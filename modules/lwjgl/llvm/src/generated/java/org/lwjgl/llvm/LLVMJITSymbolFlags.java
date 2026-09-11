@@ -13,7 +13,6 @@ import org.lwjgl.*;
 import org.lwjgl.system.*;
 
 import static org.lwjgl.system.MemoryUtil.*;
-import static org.lwjgl.system.MemoryStack.*;
 
 /**
  * <pre>{@code
@@ -36,7 +35,7 @@ public class LLVMJITSymbolFlags extends Struct<LLVMJITSymbolFlags> implements Na
         TARGETFLAGS;
 
     static {
-        Layout layout = __struct(
+        var layout = __struct(
             __member(1),
             __member(1)
         );
@@ -64,18 +63,17 @@ public class LLVMJITSymbolFlags extends Struct<LLVMJITSymbolFlags> implements Na
      * <p>The created instance holds a strong reference to the container object.</p>
      */
     public LLVMJITSymbolFlags(ByteBuffer container) {
-        super(memAddress(container), __checkContainer(container, SIZEOF));
+        __checkContainer(container, SIZEOF);
+        super(memAddress(container), container);
     }
 
     @Override
     public int sizeof() { return SIZEOF; }
 
     /** @return the value of the {@code GenericFlags} field. */
-    @NativeType("uint8_t")
-    public byte GenericFlags() { return nGenericFlags(address()); }
+    public @NativeType("uint8_t") byte GenericFlags() { return nGenericFlags(address()); }
     /** @return the value of the {@code TargetFlags} field. */
-    @NativeType("uint8_t")
-    public byte TargetFlags() { return nTargetFlags(address()); }
+    public @NativeType("uint8_t") byte TargetFlags() { return nTargetFlags(address()); }
 
     /** Sets the specified value to the {@code GenericFlags} field. */
     public LLVMJITSymbolFlags GenericFlags(@NativeType("uint8_t") byte value) { nGenericFlags(address(), value); return this; }
@@ -89,7 +87,6 @@ public class LLVMJITSymbolFlags extends Struct<LLVMJITSymbolFlags> implements Na
     ) {
         GenericFlags(GenericFlags);
         TargetFlags(TargetFlags);
-
         return this;
     }
 
@@ -119,7 +116,7 @@ public class LLVMJITSymbolFlags extends Struct<LLVMJITSymbolFlags> implements Na
 
     /** Returns a new {@code LLVMJITSymbolFlags} instance allocated with {@link BufferUtils}. */
     public static LLVMJITSymbolFlags create() {
-        ByteBuffer container = BufferUtils.createByteBuffer(SIZEOF);
+        var container = BufferUtils.createByteBuffer(SIZEOF);
         return new LLVMJITSymbolFlags(memAddress(container), container);
     }
 
@@ -157,7 +154,7 @@ public class LLVMJITSymbolFlags extends Struct<LLVMJITSymbolFlags> implements Na
      * @param capacity the buffer capacity
      */
     public static LLVMJITSymbolFlags.Buffer create(int capacity) {
-        ByteBuffer container = __create(capacity, SIZEOF);
+        var container = __create(capacity, SIZEOF);
         return new Buffer(memAddress(container), container, -1, 0, capacity, capacity);
     }
 
@@ -216,9 +213,9 @@ public class LLVMJITSymbolFlags extends Struct<LLVMJITSymbolFlags> implements Na
 
     // -----------------------------------
 
-    /** Unsafe version of {@link #GenericFlags}. */
+    /** Unsafe version of {@link #GenericFlags() GenericFlags}. */
     public static byte nGenericFlags(long struct) { return memGetByte(struct + LLVMJITSymbolFlags.GENERICFLAGS); }
-    /** Unsafe version of {@link #TargetFlags}. */
+    /** Unsafe version of {@link #TargetFlags() TargetFlags}. */
     public static byte nTargetFlags(long struct) { return memGetByte(struct + LLVMJITSymbolFlags.TARGETFLAGS); }
 
     /** Unsafe version of {@link #GenericFlags(byte) GenericFlags}. */
@@ -270,11 +267,9 @@ public class LLVMJITSymbolFlags extends Struct<LLVMJITSymbolFlags> implements Na
         }
 
         /** @return the value of the {@code GenericFlags} field. */
-        @NativeType("uint8_t")
-        public byte GenericFlags() { return LLVMJITSymbolFlags.nGenericFlags(address()); }
+        public @NativeType("uint8_t") byte GenericFlags() { return LLVMJITSymbolFlags.nGenericFlags(address()); }
         /** @return the value of the {@code TargetFlags} field. */
-        @NativeType("uint8_t")
-        public byte TargetFlags() { return LLVMJITSymbolFlags.nTargetFlags(address()); }
+        public @NativeType("uint8_t") byte TargetFlags() { return LLVMJITSymbolFlags.nTargetFlags(address()); }
 
         /** Sets the specified value to the {@code GenericFlags} field. */
         public LLVMJITSymbolFlags.Buffer GenericFlags(@NativeType("uint8_t") byte value) { LLVMJITSymbolFlags.nGenericFlags(address(), value); return this; }

@@ -61,7 +61,7 @@ public class TT_PCLT extends Struct<TT_PCLT> {
         RESERVED;
 
     static {
-        Layout layout = __struct(
+        var layout = __struct(
             __member(CLONG_SIZE),
             __member(CLONG_SIZE),
             __member(2),
@@ -115,66 +115,49 @@ public class TT_PCLT extends Struct<TT_PCLT> {
      * <p>The created instance holds a strong reference to the container object.</p>
      */
     public TT_PCLT(ByteBuffer container) {
-        super(memAddress(container), __checkContainer(container, SIZEOF));
+        __checkContainer(container, SIZEOF);
+        super(memAddress(container), container);
     }
 
     @Override
     public int sizeof() { return SIZEOF; }
 
     /** @return the value of the {@code Version} field. */
-    @NativeType("FT_Fixed")
-    public long Version() { return nVersion(address()); }
+    public @NativeType("FT_Fixed") long Version() { return nVersion(address()); }
     /** @return the value of the {@code FontNumber} field. */
-    @NativeType("FT_ULong")
-    public long FontNumber() { return nFontNumber(address()); }
+    public @NativeType("FT_ULong") long FontNumber() { return nFontNumber(address()); }
     /** @return the value of the {@code Pitch} field. */
-    @NativeType("FT_UShort")
-    public short Pitch() { return nPitch(address()); }
+    public @NativeType("FT_UShort") short Pitch() { return nPitch(address()); }
     /** @return the value of the {@code xHeight} field. */
-    @NativeType("FT_UShort")
-    public short xHeight() { return nxHeight(address()); }
+    public @NativeType("FT_UShort") short xHeight() { return nxHeight(address()); }
     /** @return the value of the {@code Style} field. */
-    @NativeType("FT_UShort")
-    public short Style() { return nStyle(address()); }
+    public @NativeType("FT_UShort") short Style() { return nStyle(address()); }
     /** @return the value of the {@code TypeFamily} field. */
-    @NativeType("FT_UShort")
-    public short TypeFamily() { return nTypeFamily(address()); }
+    public @NativeType("FT_UShort") short TypeFamily() { return nTypeFamily(address()); }
     /** @return the value of the {@code CapHeight} field. */
-    @NativeType("FT_UShort")
-    public short CapHeight() { return nCapHeight(address()); }
+    public @NativeType("FT_UShort") short CapHeight() { return nCapHeight(address()); }
     /** @return the value of the {@code SymbolSet} field. */
-    @NativeType("FT_UShort")
-    public short SymbolSet() { return nSymbolSet(address()); }
+    public @NativeType("FT_UShort") short SymbolSet() { return nSymbolSet(address()); }
     /** @return a {@link ByteBuffer} view of the {@code TypeFace} field. */
-    @NativeType("FT_Char[16]")
-    public ByteBuffer TypeFace() { return nTypeFace(address()); }
+    public @NativeType("FT_Char[16]") ByteBuffer TypeFace() { return nTypeFace(address()); }
     /** @return the value at the specified index of the {@code TypeFace} field. */
-    @NativeType("FT_Char")
-    public byte TypeFace(int index) { return nTypeFace(address(), index); }
+    public @NativeType("FT_Char") byte TypeFace(int index) { return nTypeFace(address(), index); }
     /** @return a {@link ByteBuffer} view of the {@code CharacterComplement} field. */
-    @NativeType("FT_Char[8]")
-    public ByteBuffer CharacterComplement() { return nCharacterComplement(address()); }
+    public @NativeType("FT_Char[8]") ByteBuffer CharacterComplement() { return nCharacterComplement(address()); }
     /** @return the value at the specified index of the {@code CharacterComplement} field. */
-    @NativeType("FT_Char")
-    public byte CharacterComplement(int index) { return nCharacterComplement(address(), index); }
+    public @NativeType("FT_Char") byte CharacterComplement(int index) { return nCharacterComplement(address(), index); }
     /** @return a {@link ByteBuffer} view of the {@code FileName} field. */
-    @NativeType("FT_Char[6]")
-    public ByteBuffer FileName() { return nFileName(address()); }
+    public @NativeType("FT_Char[6]") ByteBuffer FileName() { return nFileName(address()); }
     /** @return the value at the specified index of the {@code FileName} field. */
-    @NativeType("FT_Char")
-    public byte FileName(int index) { return nFileName(address(), index); }
+    public @NativeType("FT_Char") byte FileName(int index) { return nFileName(address(), index); }
     /** @return the value of the {@code StrokeWeight} field. */
-    @NativeType("FT_Char")
-    public byte StrokeWeight() { return nStrokeWeight(address()); }
+    public @NativeType("FT_Char") byte StrokeWeight() { return nStrokeWeight(address()); }
     /** @return the value of the {@code WidthType} field. */
-    @NativeType("FT_Char")
-    public byte WidthType() { return nWidthType(address()); }
+    public @NativeType("FT_Char") byte WidthType() { return nWidthType(address()); }
     /** @return the value of the {@code SerifStyle} field. */
-    @NativeType("FT_Byte")
-    public byte SerifStyle() { return nSerifStyle(address()); }
+    public @NativeType("FT_Byte") byte SerifStyle() { return nSerifStyle(address()); }
     /** @return the value of the {@code Reserved} field. */
-    @NativeType("FT_Byte")
-    public byte Reserved() { return nReserved(address()); }
+    public @NativeType("FT_Byte") byte Reserved() { return nReserved(address()); }
 
     // -----------------------------------
 
@@ -205,47 +188,41 @@ public class TT_PCLT extends Struct<TT_PCLT> {
 
     // -----------------------------------
 
-    /** Unsafe version of {@link #Version}. */
+    /** Unsafe version of {@link #Version() Version}. */
     public static long nVersion(long struct) { return memGetCLong(struct + TT_PCLT.VERSION); }
-    /** Unsafe version of {@link #FontNumber}. */
-    public static long nFontNumber(long struct) { return memGetCLong(struct + TT_PCLT.FONTNUMBER); }
-    /** Unsafe version of {@link #Pitch}. */
+    /** Unsafe version of {@link #FontNumber() FontNumber}. */
+    public static long nFontNumber(long struct) { return memGetCULong(struct + TT_PCLT.FONTNUMBER); }
+    /** Unsafe version of {@link #Pitch() Pitch}. */
     public static short nPitch(long struct) { return memGetShort(struct + TT_PCLT.PITCH); }
-    /** Unsafe version of {@link #xHeight}. */
+    /** Unsafe version of {@link #xHeight() xHeight}. */
     public static short nxHeight(long struct) { return memGetShort(struct + TT_PCLT.XHEIGHT); }
-    /** Unsafe version of {@link #Style}. */
+    /** Unsafe version of {@link #Style() Style}. */
     public static short nStyle(long struct) { return memGetShort(struct + TT_PCLT.STYLE); }
-    /** Unsafe version of {@link #TypeFamily}. */
+    /** Unsafe version of {@link #TypeFamily() TypeFamily}. */
     public static short nTypeFamily(long struct) { return memGetShort(struct + TT_PCLT.TYPEFAMILY); }
-    /** Unsafe version of {@link #CapHeight}. */
+    /** Unsafe version of {@link #CapHeight() CapHeight}. */
     public static short nCapHeight(long struct) { return memGetShort(struct + TT_PCLT.CAPHEIGHT); }
-    /** Unsafe version of {@link #SymbolSet}. */
+    /** Unsafe version of {@link #SymbolSet() SymbolSet}. */
     public static short nSymbolSet(long struct) { return memGetShort(struct + TT_PCLT.SYMBOLSET); }
-    /** Unsafe version of {@link #TypeFace}. */
+    /** Unsafe version of {@link #TypeFace() TypeFace}. */
     public static ByteBuffer nTypeFace(long struct) { return memByteBuffer(struct + TT_PCLT.TYPEFACE, 16); }
     /** Unsafe version of {@link #TypeFace(int) TypeFace}. */
-    public static byte nTypeFace(long struct, int index) {
-        return memGetByte(struct + TT_PCLT.TYPEFACE + check(index, 16) * 1);
-    }
-    /** Unsafe version of {@link #CharacterComplement}. */
+    public static byte nTypeFace(long struct, int index) { return memGetByte(struct + TT_PCLT.TYPEFACE + check(index, 16) * 1); }
+    /** Unsafe version of {@link #CharacterComplement() CharacterComplement}. */
     public static ByteBuffer nCharacterComplement(long struct) { return memByteBuffer(struct + TT_PCLT.CHARACTERCOMPLEMENT, 8); }
     /** Unsafe version of {@link #CharacterComplement(int) CharacterComplement}. */
-    public static byte nCharacterComplement(long struct, int index) {
-        return memGetByte(struct + TT_PCLT.CHARACTERCOMPLEMENT + check(index, 8) * 1);
-    }
-    /** Unsafe version of {@link #FileName}. */
+    public static byte nCharacterComplement(long struct, int index) { return memGetByte(struct + TT_PCLT.CHARACTERCOMPLEMENT + check(index, 8) * 1); }
+    /** Unsafe version of {@link #FileName() FileName}. */
     public static ByteBuffer nFileName(long struct) { return memByteBuffer(struct + TT_PCLT.FILENAME, 6); }
     /** Unsafe version of {@link #FileName(int) FileName}. */
-    public static byte nFileName(long struct, int index) {
-        return memGetByte(struct + TT_PCLT.FILENAME + check(index, 6) * 1);
-    }
-    /** Unsafe version of {@link #StrokeWeight}. */
+    public static byte nFileName(long struct, int index) { return memGetByte(struct + TT_PCLT.FILENAME + check(index, 6) * 1); }
+    /** Unsafe version of {@link #StrokeWeight() StrokeWeight}. */
     public static byte nStrokeWeight(long struct) { return memGetByte(struct + TT_PCLT.STROKEWEIGHT); }
-    /** Unsafe version of {@link #WidthType}. */
+    /** Unsafe version of {@link #WidthType() WidthType}. */
     public static byte nWidthType(long struct) { return memGetByte(struct + TT_PCLT.WIDTHTYPE); }
-    /** Unsafe version of {@link #SerifStyle}. */
+    /** Unsafe version of {@link #SerifStyle() SerifStyle}. */
     public static byte nSerifStyle(long struct) { return memGetByte(struct + TT_PCLT.SERIFSTYLE); }
-    /** Unsafe version of {@link #Reserved}. */
+    /** Unsafe version of {@link #Reserved() Reserved}. */
     public static byte nReserved(long struct) { return memGetByte(struct + TT_PCLT.RESERVED); }
 
     // -----------------------------------
@@ -292,59 +269,41 @@ public class TT_PCLT extends Struct<TT_PCLT> {
         }
 
         /** @return the value of the {@code Version} field. */
-        @NativeType("FT_Fixed")
-        public long Version() { return TT_PCLT.nVersion(address()); }
+        public @NativeType("FT_Fixed") long Version() { return TT_PCLT.nVersion(address()); }
         /** @return the value of the {@code FontNumber} field. */
-        @NativeType("FT_ULong")
-        public long FontNumber() { return TT_PCLT.nFontNumber(address()); }
+        public @NativeType("FT_ULong") long FontNumber() { return TT_PCLT.nFontNumber(address()); }
         /** @return the value of the {@code Pitch} field. */
-        @NativeType("FT_UShort")
-        public short Pitch() { return TT_PCLT.nPitch(address()); }
+        public @NativeType("FT_UShort") short Pitch() { return TT_PCLT.nPitch(address()); }
         /** @return the value of the {@code xHeight} field. */
-        @NativeType("FT_UShort")
-        public short xHeight() { return TT_PCLT.nxHeight(address()); }
+        public @NativeType("FT_UShort") short xHeight() { return TT_PCLT.nxHeight(address()); }
         /** @return the value of the {@code Style} field. */
-        @NativeType("FT_UShort")
-        public short Style() { return TT_PCLT.nStyle(address()); }
+        public @NativeType("FT_UShort") short Style() { return TT_PCLT.nStyle(address()); }
         /** @return the value of the {@code TypeFamily} field. */
-        @NativeType("FT_UShort")
-        public short TypeFamily() { return TT_PCLT.nTypeFamily(address()); }
+        public @NativeType("FT_UShort") short TypeFamily() { return TT_PCLT.nTypeFamily(address()); }
         /** @return the value of the {@code CapHeight} field. */
-        @NativeType("FT_UShort")
-        public short CapHeight() { return TT_PCLT.nCapHeight(address()); }
+        public @NativeType("FT_UShort") short CapHeight() { return TT_PCLT.nCapHeight(address()); }
         /** @return the value of the {@code SymbolSet} field. */
-        @NativeType("FT_UShort")
-        public short SymbolSet() { return TT_PCLT.nSymbolSet(address()); }
+        public @NativeType("FT_UShort") short SymbolSet() { return TT_PCLT.nSymbolSet(address()); }
         /** @return a {@link ByteBuffer} view of the {@code TypeFace} field. */
-        @NativeType("FT_Char[16]")
-        public ByteBuffer TypeFace() { return TT_PCLT.nTypeFace(address()); }
+        public @NativeType("FT_Char[16]") ByteBuffer TypeFace() { return TT_PCLT.nTypeFace(address()); }
         /** @return the value at the specified index of the {@code TypeFace} field. */
-        @NativeType("FT_Char")
-        public byte TypeFace(int index) { return TT_PCLT.nTypeFace(address(), index); }
+        public @NativeType("FT_Char") byte TypeFace(int index) { return TT_PCLT.nTypeFace(address(), index); }
         /** @return a {@link ByteBuffer} view of the {@code CharacterComplement} field. */
-        @NativeType("FT_Char[8]")
-        public ByteBuffer CharacterComplement() { return TT_PCLT.nCharacterComplement(address()); }
+        public @NativeType("FT_Char[8]") ByteBuffer CharacterComplement() { return TT_PCLT.nCharacterComplement(address()); }
         /** @return the value at the specified index of the {@code CharacterComplement} field. */
-        @NativeType("FT_Char")
-        public byte CharacterComplement(int index) { return TT_PCLT.nCharacterComplement(address(), index); }
+        public @NativeType("FT_Char") byte CharacterComplement(int index) { return TT_PCLT.nCharacterComplement(address(), index); }
         /** @return a {@link ByteBuffer} view of the {@code FileName} field. */
-        @NativeType("FT_Char[6]")
-        public ByteBuffer FileName() { return TT_PCLT.nFileName(address()); }
+        public @NativeType("FT_Char[6]") ByteBuffer FileName() { return TT_PCLT.nFileName(address()); }
         /** @return the value at the specified index of the {@code FileName} field. */
-        @NativeType("FT_Char")
-        public byte FileName(int index) { return TT_PCLT.nFileName(address(), index); }
+        public @NativeType("FT_Char") byte FileName(int index) { return TT_PCLT.nFileName(address(), index); }
         /** @return the value of the {@code StrokeWeight} field. */
-        @NativeType("FT_Char")
-        public byte StrokeWeight() { return TT_PCLT.nStrokeWeight(address()); }
+        public @NativeType("FT_Char") byte StrokeWeight() { return TT_PCLT.nStrokeWeight(address()); }
         /** @return the value of the {@code WidthType} field. */
-        @NativeType("FT_Char")
-        public byte WidthType() { return TT_PCLT.nWidthType(address()); }
+        public @NativeType("FT_Char") byte WidthType() { return TT_PCLT.nWidthType(address()); }
         /** @return the value of the {@code SerifStyle} field. */
-        @NativeType("FT_Byte")
-        public byte SerifStyle() { return TT_PCLT.nSerifStyle(address()); }
+        public @NativeType("FT_Byte") byte SerifStyle() { return TT_PCLT.nSerifStyle(address()); }
         /** @return the value of the {@code Reserved} field. */
-        @NativeType("FT_Byte")
-        public byte Reserved() { return TT_PCLT.nReserved(address()); }
+        public @NativeType("FT_Byte") byte Reserved() { return TT_PCLT.nReserved(address()); }
 
     }
 

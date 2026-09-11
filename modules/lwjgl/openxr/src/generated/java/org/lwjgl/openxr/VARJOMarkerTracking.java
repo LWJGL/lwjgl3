@@ -5,15 +5,29 @@
  */
 package org.lwjgl.openxr;
 
-import org.lwjgl.*;
+import java.lang.foreign.*;
 
+import org.lwjgl.*;
 import org.lwjgl.system.*;
+import org.lwjgl.system.ffm.*;
 
 import static org.lwjgl.system.Checks.*;
-import static org.lwjgl.system.JNI.*;
 import static org.lwjgl.system.MemoryUtil.*;
+import static org.lwjgl.system.ffm.FFM.*;
 
 public class VARJOMarkerTracking {
+
+    public static final Binding $ = ffmGenerate(Binding.class, XR.LIBRARY_CONFIG);
+
+    @FFMFunctionAddress
+    @FFMPrefix("xr")
+    public interface Binding {
+        int SetMarkerTrackingVARJO(MemorySegment __functionAddress, @FFMPointer long session, @FFMBooleanInt boolean enabled);
+        int SetMarkerTrackingTimeoutVARJO(MemorySegment __functionAddress, @FFMPointer long session, long markerId, long timeout);
+        int SetMarkerTrackingPredictionVARJO(MemorySegment __functionAddress, @FFMPointer long session, long markerId, @FFMBooleanInt boolean enable);
+        int GetMarkerSizeVARJO(MemorySegment __functionAddress, @FFMPointer long session, long markerId, @FFMPointer long size);
+        int CreateMarkerSpaceVARJO(MemorySegment __functionAddress, @FFMPointer long session, @FFMPointer long createInfo, @FFMPointer long space);
+    }
 
     public static final int XR_VARJO_marker_tracking_SPEC_VERSION = 1;
 
@@ -35,53 +49,37 @@ public class VARJOMarkerTracking {
     // --- [ xrSetMarkerTrackingVARJO ] ---
 
     /** {@code XrResult xrSetMarkerTrackingVARJO(XrSession session, XrBool32 enabled)} */
-    @NativeType("XrResult")
-    public static int xrSetMarkerTrackingVARJO(XrSession session, @NativeType("XrBool32") boolean enabled) {
-        long __functionAddress = session.getCapabilities().xrSetMarkerTrackingVARJO;
-        if (CHECKS) {
-            check(__functionAddress);
-        }
-        return callPI(session.address(), enabled ? 1 : 0, __functionAddress);
+    public static @NativeType("XrResult") int xrSetMarkerTrackingVARJO(XrSession session, @NativeType("XrBool32") boolean enabled) {
+        var __functionAddress = session.capabilities().xrSetMarkerTrackingVARJO;
+        return $.SetMarkerTrackingVARJO(__functionAddress, session.address(), enabled);
     }
 
     // --- [ xrSetMarkerTrackingTimeoutVARJO ] ---
 
     /** {@code XrResult xrSetMarkerTrackingTimeoutVARJO(XrSession session, uint64_t markerId, XrDuration timeout)} */
-    @NativeType("XrResult")
-    public static int xrSetMarkerTrackingTimeoutVARJO(XrSession session, @NativeType("uint64_t") long markerId, @NativeType("XrDuration") long timeout) {
-        long __functionAddress = session.getCapabilities().xrSetMarkerTrackingTimeoutVARJO;
-        if (CHECKS) {
-            check(__functionAddress);
-        }
-        return callPJJI(session.address(), markerId, timeout, __functionAddress);
+    public static @NativeType("XrResult") int xrSetMarkerTrackingTimeoutVARJO(XrSession session, @NativeType("uint64_t") long markerId, @NativeType("XrDuration") long timeout) {
+        var __functionAddress = session.capabilities().xrSetMarkerTrackingTimeoutVARJO;
+        return $.SetMarkerTrackingTimeoutVARJO(__functionAddress, session.address(), markerId, timeout);
     }
 
     // --- [ xrSetMarkerTrackingPredictionVARJO ] ---
 
     /** {@code XrResult xrSetMarkerTrackingPredictionVARJO(XrSession session, uint64_t markerId, XrBool32 enable)} */
-    @NativeType("XrResult")
-    public static int xrSetMarkerTrackingPredictionVARJO(XrSession session, @NativeType("uint64_t") long markerId, @NativeType("XrBool32") boolean enable) {
-        long __functionAddress = session.getCapabilities().xrSetMarkerTrackingPredictionVARJO;
-        if (CHECKS) {
-            check(__functionAddress);
-        }
-        return callPJI(session.address(), markerId, enable ? 1 : 0, __functionAddress);
+    public static @NativeType("XrResult") int xrSetMarkerTrackingPredictionVARJO(XrSession session, @NativeType("uint64_t") long markerId, @NativeType("XrBool32") boolean enable) {
+        var __functionAddress = session.capabilities().xrSetMarkerTrackingPredictionVARJO;
+        return $.SetMarkerTrackingPredictionVARJO(__functionAddress, session.address(), markerId, enable);
     }
 
     // --- [ xrGetMarkerSizeVARJO ] ---
 
     /** {@code XrResult xrGetMarkerSizeVARJO(XrSession session, uint64_t markerId, XrExtent2Df * size)} */
     public static int nxrGetMarkerSizeVARJO(XrSession session, long markerId, long size) {
-        long __functionAddress = session.getCapabilities().xrGetMarkerSizeVARJO;
-        if (CHECKS) {
-            check(__functionAddress);
-        }
-        return callPJPI(session.address(), markerId, size, __functionAddress);
+        var __functionAddress = session.capabilities().xrGetMarkerSizeVARJO;
+        return $.GetMarkerSizeVARJO(__functionAddress, session.address(), markerId, size);
     }
 
     /** {@code XrResult xrGetMarkerSizeVARJO(XrSession session, uint64_t markerId, XrExtent2Df * size)} */
-    @NativeType("XrResult")
-    public static int xrGetMarkerSizeVARJO(XrSession session, @NativeType("uint64_t") long markerId, @NativeType("XrExtent2Df *") XrExtent2Df size) {
+    public static @NativeType("XrResult") int xrGetMarkerSizeVARJO(XrSession session, @NativeType("uint64_t") long markerId, @NativeType("XrExtent2Df *") XrExtent2Df size) {
         return nxrGetMarkerSizeVARJO(session, markerId, size.address());
     }
 
@@ -89,16 +87,12 @@ public class VARJOMarkerTracking {
 
     /** {@code XrResult xrCreateMarkerSpaceVARJO(XrSession session, XrMarkerSpaceCreateInfoVARJO const * createInfo, XrSpace * space)} */
     public static int nxrCreateMarkerSpaceVARJO(XrSession session, long createInfo, long space) {
-        long __functionAddress = session.getCapabilities().xrCreateMarkerSpaceVARJO;
-        if (CHECKS) {
-            check(__functionAddress);
-        }
-        return callPPPI(session.address(), createInfo, space, __functionAddress);
+        var __functionAddress = session.capabilities().xrCreateMarkerSpaceVARJO;
+        return $.CreateMarkerSpaceVARJO(__functionAddress, session.address(), createInfo, space);
     }
 
     /** {@code XrResult xrCreateMarkerSpaceVARJO(XrSession session, XrMarkerSpaceCreateInfoVARJO const * createInfo, XrSpace * space)} */
-    @NativeType("XrResult")
-    public static int xrCreateMarkerSpaceVARJO(XrSession session, @NativeType("XrMarkerSpaceCreateInfoVARJO const *") XrMarkerSpaceCreateInfoVARJO createInfo, @NativeType("XrSpace *") PointerBuffer space) {
+    public static @NativeType("XrResult") int xrCreateMarkerSpaceVARJO(XrSession session, @NativeType("XrMarkerSpaceCreateInfoVARJO const *") XrMarkerSpaceCreateInfoVARJO createInfo, @NativeType("XrSpace *") PointerBuffer space) {
         if (CHECKS) {
             check(space, 1);
         }

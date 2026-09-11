@@ -12,9 +12,7 @@ import java.nio.*;
 import org.lwjgl.*;
 import org.lwjgl.system.*;
 
-import static org.lwjgl.system.Checks.*;
 import static org.lwjgl.system.MemoryUtil.*;
-import static org.lwjgl.system.MemoryStack.*;
 
 /**
  * <pre><code>
@@ -53,7 +51,7 @@ public class VkDescriptorDataEXT extends Struct<VkDescriptorDataEXT> implements 
         ACCELERATIONSTRUCTURE;
 
     static {
-        Layout layout = __union(
+        var layout = __union(
             __member(POINTER_SIZE),
             __member(POINTER_SIZE),
             __member(POINTER_SIZE),
@@ -97,42 +95,33 @@ public class VkDescriptorDataEXT extends Struct<VkDescriptorDataEXT> implements 
      * <p>The created instance holds a strong reference to the container object.</p>
      */
     public VkDescriptorDataEXT(ByteBuffer container) {
-        super(memAddress(container), __checkContainer(container, SIZEOF));
+        __checkContainer(container, SIZEOF);
+        super(memAddress(container), container);
     }
 
     @Override
     public int sizeof() { return SIZEOF; }
 
     /** @return a {@link LongBuffer} view of the data pointed to by the {@code pSampler} field. */
-    @NativeType("VkSampler const *")
-    public LongBuffer pSampler(int capacity) { return npSampler(address(), capacity); }
+    public @NativeType("VkSampler const *") LongBuffer pSampler(int capacity) { return npSampler(address(), capacity); }
     /** @return a {@link VkDescriptorImageInfo} view of the struct pointed to by the {@code pCombinedImageSampler} field. */
-    @NativeType("VkDescriptorImageInfo const *")
-    public VkDescriptorImageInfo pCombinedImageSampler() { return npCombinedImageSampler(address()); }
+    public @NativeType("VkDescriptorImageInfo const *") VkDescriptorImageInfo pCombinedImageSampler() { return npCombinedImageSampler(address()); }
     /** @return a {@link VkDescriptorImageInfo} view of the struct pointed to by the {@code pInputAttachmentImage} field. */
-    @NativeType("VkDescriptorImageInfo const *")
-    public VkDescriptorImageInfo pInputAttachmentImage() { return npInputAttachmentImage(address()); }
+    public @NativeType("VkDescriptorImageInfo const *") VkDescriptorImageInfo pInputAttachmentImage() { return npInputAttachmentImage(address()); }
     /** @return a {@link VkDescriptorImageInfo} view of the struct pointed to by the {@code pSampledImage} field. */
-    @NativeType("VkDescriptorImageInfo const *")
-    public @Nullable VkDescriptorImageInfo pSampledImage() { return npSampledImage(address()); }
+    public @Nullable @NativeType("VkDescriptorImageInfo const *") VkDescriptorImageInfo pSampledImage() { return npSampledImage(address()); }
     /** @return a {@link VkDescriptorImageInfo} view of the struct pointed to by the {@code pStorageImage} field. */
-    @NativeType("VkDescriptorImageInfo const *")
-    public @Nullable VkDescriptorImageInfo pStorageImage() { return npStorageImage(address()); }
+    public @Nullable @NativeType("VkDescriptorImageInfo const *") VkDescriptorImageInfo pStorageImage() { return npStorageImage(address()); }
     /** @return a {@link VkDescriptorAddressInfoEXT} view of the struct pointed to by the {@code pUniformTexelBuffer} field. */
-    @NativeType("VkDescriptorAddressInfoEXT const *")
-    public @Nullable VkDescriptorAddressInfoEXT pUniformTexelBuffer() { return npUniformTexelBuffer(address()); }
+    public @Nullable @NativeType("VkDescriptorAddressInfoEXT const *") VkDescriptorAddressInfoEXT pUniformTexelBuffer() { return npUniformTexelBuffer(address()); }
     /** @return a {@link VkDescriptorAddressInfoEXT} view of the struct pointed to by the {@code pStorageTexelBuffer} field. */
-    @NativeType("VkDescriptorAddressInfoEXT const *")
-    public @Nullable VkDescriptorAddressInfoEXT pStorageTexelBuffer() { return npStorageTexelBuffer(address()); }
+    public @Nullable @NativeType("VkDescriptorAddressInfoEXT const *") VkDescriptorAddressInfoEXT pStorageTexelBuffer() { return npStorageTexelBuffer(address()); }
     /** @return a {@link VkDescriptorAddressInfoEXT} view of the struct pointed to by the {@code pUniformBuffer} field. */
-    @NativeType("VkDescriptorAddressInfoEXT const *")
-    public @Nullable VkDescriptorAddressInfoEXT pUniformBuffer() { return npUniformBuffer(address()); }
+    public @Nullable @NativeType("VkDescriptorAddressInfoEXT const *") VkDescriptorAddressInfoEXT pUniformBuffer() { return npUniformBuffer(address()); }
     /** @return a {@link VkDescriptorAddressInfoEXT} view of the struct pointed to by the {@code pStorageBuffer} field. */
-    @NativeType("VkDescriptorAddressInfoEXT const *")
-    public @Nullable VkDescriptorAddressInfoEXT pStorageBuffer() { return npStorageBuffer(address()); }
+    public @Nullable @NativeType("VkDescriptorAddressInfoEXT const *") VkDescriptorAddressInfoEXT pStorageBuffer() { return npStorageBuffer(address()); }
     /** @return the value of the {@code accelerationStructure} field. */
-    @NativeType("VkDeviceAddress")
-    public long accelerationStructure() { return naccelerationStructure(address()); }
+    public @NativeType("VkDeviceAddress") long accelerationStructure() { return naccelerationStructure(address()); }
 
     /** Sets the address of the specified {@link LongBuffer} to the {@code pSampler} field. */
     public VkDescriptorDataEXT pSampler(@NativeType("VkSampler const *") LongBuffer value) { npSampler(address(), value); return this; }
@@ -181,7 +170,7 @@ public class VkDescriptorDataEXT extends Struct<VkDescriptorDataEXT> implements 
 
     /** Returns a new {@code VkDescriptorDataEXT} instance allocated with {@link BufferUtils}. */
     public static VkDescriptorDataEXT create() {
-        ByteBuffer container = BufferUtils.createByteBuffer(SIZEOF);
+        var container = BufferUtils.createByteBuffer(SIZEOF);
         return new VkDescriptorDataEXT(memAddress(container), container);
     }
 
@@ -219,7 +208,7 @@ public class VkDescriptorDataEXT extends Struct<VkDescriptorDataEXT> implements 
      * @param capacity the buffer capacity
      */
     public static VkDescriptorDataEXT.Buffer create(int capacity) {
-        ByteBuffer container = __create(capacity, SIZEOF);
+        var container = __create(capacity, SIZEOF);
         return new Buffer(memAddress(container), container, -1, 0, capacity, capacity);
     }
 
@@ -280,23 +269,23 @@ public class VkDescriptorDataEXT extends Struct<VkDescriptorDataEXT> implements 
 
     /** Unsafe version of {@link #pSampler(int) pSampler}. */
     public static LongBuffer npSampler(long struct, int capacity) { return memLongBuffer(memGetAddress(struct + VkDescriptorDataEXT.PSAMPLER), capacity); }
-    /** Unsafe version of {@link #pCombinedImageSampler}. */
+    /** Unsafe version of {@link #pCombinedImageSampler() pCombinedImageSampler}. */
     public static VkDescriptorImageInfo npCombinedImageSampler(long struct) { return VkDescriptorImageInfo.create(memGetAddress(struct + VkDescriptorDataEXT.PCOMBINEDIMAGESAMPLER)); }
-    /** Unsafe version of {@link #pInputAttachmentImage}. */
+    /** Unsafe version of {@link #pInputAttachmentImage() pInputAttachmentImage}. */
     public static VkDescriptorImageInfo npInputAttachmentImage(long struct) { return VkDescriptorImageInfo.create(memGetAddress(struct + VkDescriptorDataEXT.PINPUTATTACHMENTIMAGE)); }
-    /** Unsafe version of {@link #pSampledImage}. */
+    /** Unsafe version of {@link #pSampledImage() pSampledImage}. */
     public static @Nullable VkDescriptorImageInfo npSampledImage(long struct) { return VkDescriptorImageInfo.createSafe(memGetAddress(struct + VkDescriptorDataEXT.PSAMPLEDIMAGE)); }
-    /** Unsafe version of {@link #pStorageImage}. */
+    /** Unsafe version of {@link #pStorageImage() pStorageImage}. */
     public static @Nullable VkDescriptorImageInfo npStorageImage(long struct) { return VkDescriptorImageInfo.createSafe(memGetAddress(struct + VkDescriptorDataEXT.PSTORAGEIMAGE)); }
-    /** Unsafe version of {@link #pUniformTexelBuffer}. */
+    /** Unsafe version of {@link #pUniformTexelBuffer() pUniformTexelBuffer}. */
     public static @Nullable VkDescriptorAddressInfoEXT npUniformTexelBuffer(long struct) { return VkDescriptorAddressInfoEXT.createSafe(memGetAddress(struct + VkDescriptorDataEXT.PUNIFORMTEXELBUFFER)); }
-    /** Unsafe version of {@link #pStorageTexelBuffer}. */
+    /** Unsafe version of {@link #pStorageTexelBuffer() pStorageTexelBuffer}. */
     public static @Nullable VkDescriptorAddressInfoEXT npStorageTexelBuffer(long struct) { return VkDescriptorAddressInfoEXT.createSafe(memGetAddress(struct + VkDescriptorDataEXT.PSTORAGETEXELBUFFER)); }
-    /** Unsafe version of {@link #pUniformBuffer}. */
+    /** Unsafe version of {@link #pUniformBuffer() pUniformBuffer}. */
     public static @Nullable VkDescriptorAddressInfoEXT npUniformBuffer(long struct) { return VkDescriptorAddressInfoEXT.createSafe(memGetAddress(struct + VkDescriptorDataEXT.PUNIFORMBUFFER)); }
-    /** Unsafe version of {@link #pStorageBuffer}. */
+    /** Unsafe version of {@link #pStorageBuffer() pStorageBuffer}. */
     public static @Nullable VkDescriptorAddressInfoEXT npStorageBuffer(long struct) { return VkDescriptorAddressInfoEXT.createSafe(memGetAddress(struct + VkDescriptorDataEXT.PSTORAGEBUFFER)); }
-    /** Unsafe version of {@link #accelerationStructure}. */
+    /** Unsafe version of {@link #accelerationStructure() accelerationStructure}. */
     public static long naccelerationStructure(long struct) { return memGetLong(struct + VkDescriptorDataEXT.ACCELERATIONSTRUCTURE); }
 
     /** Unsafe version of {@link #pSampler(LongBuffer) pSampler}. */
@@ -364,35 +353,25 @@ public class VkDescriptorDataEXT extends Struct<VkDescriptorDataEXT> implements 
         }
 
         /** @return a {@link LongBuffer} view of the data pointed to by the {@code pSampler} field. */
-        @NativeType("VkSampler const *")
-        public LongBuffer pSampler(int capacity) { return VkDescriptorDataEXT.npSampler(address(), capacity); }
+        public @NativeType("VkSampler const *") LongBuffer pSampler(int capacity) { return VkDescriptorDataEXT.npSampler(address(), capacity); }
         /** @return a {@link VkDescriptorImageInfo} view of the struct pointed to by the {@code pCombinedImageSampler} field. */
-        @NativeType("VkDescriptorImageInfo const *")
-        public VkDescriptorImageInfo pCombinedImageSampler() { return VkDescriptorDataEXT.npCombinedImageSampler(address()); }
+        public @NativeType("VkDescriptorImageInfo const *") VkDescriptorImageInfo pCombinedImageSampler() { return VkDescriptorDataEXT.npCombinedImageSampler(address()); }
         /** @return a {@link VkDescriptorImageInfo} view of the struct pointed to by the {@code pInputAttachmentImage} field. */
-        @NativeType("VkDescriptorImageInfo const *")
-        public VkDescriptorImageInfo pInputAttachmentImage() { return VkDescriptorDataEXT.npInputAttachmentImage(address()); }
+        public @NativeType("VkDescriptorImageInfo const *") VkDescriptorImageInfo pInputAttachmentImage() { return VkDescriptorDataEXT.npInputAttachmentImage(address()); }
         /** @return a {@link VkDescriptorImageInfo} view of the struct pointed to by the {@code pSampledImage} field. */
-        @NativeType("VkDescriptorImageInfo const *")
-        public @Nullable VkDescriptorImageInfo pSampledImage() { return VkDescriptorDataEXT.npSampledImage(address()); }
+        public @Nullable @NativeType("VkDescriptorImageInfo const *") VkDescriptorImageInfo pSampledImage() { return VkDescriptorDataEXT.npSampledImage(address()); }
         /** @return a {@link VkDescriptorImageInfo} view of the struct pointed to by the {@code pStorageImage} field. */
-        @NativeType("VkDescriptorImageInfo const *")
-        public @Nullable VkDescriptorImageInfo pStorageImage() { return VkDescriptorDataEXT.npStorageImage(address()); }
+        public @Nullable @NativeType("VkDescriptorImageInfo const *") VkDescriptorImageInfo pStorageImage() { return VkDescriptorDataEXT.npStorageImage(address()); }
         /** @return a {@link VkDescriptorAddressInfoEXT} view of the struct pointed to by the {@code pUniformTexelBuffer} field. */
-        @NativeType("VkDescriptorAddressInfoEXT const *")
-        public @Nullable VkDescriptorAddressInfoEXT pUniformTexelBuffer() { return VkDescriptorDataEXT.npUniformTexelBuffer(address()); }
+        public @Nullable @NativeType("VkDescriptorAddressInfoEXT const *") VkDescriptorAddressInfoEXT pUniformTexelBuffer() { return VkDescriptorDataEXT.npUniformTexelBuffer(address()); }
         /** @return a {@link VkDescriptorAddressInfoEXT} view of the struct pointed to by the {@code pStorageTexelBuffer} field. */
-        @NativeType("VkDescriptorAddressInfoEXT const *")
-        public @Nullable VkDescriptorAddressInfoEXT pStorageTexelBuffer() { return VkDescriptorDataEXT.npStorageTexelBuffer(address()); }
+        public @Nullable @NativeType("VkDescriptorAddressInfoEXT const *") VkDescriptorAddressInfoEXT pStorageTexelBuffer() { return VkDescriptorDataEXT.npStorageTexelBuffer(address()); }
         /** @return a {@link VkDescriptorAddressInfoEXT} view of the struct pointed to by the {@code pUniformBuffer} field. */
-        @NativeType("VkDescriptorAddressInfoEXT const *")
-        public @Nullable VkDescriptorAddressInfoEXT pUniformBuffer() { return VkDescriptorDataEXT.npUniformBuffer(address()); }
+        public @Nullable @NativeType("VkDescriptorAddressInfoEXT const *") VkDescriptorAddressInfoEXT pUniformBuffer() { return VkDescriptorDataEXT.npUniformBuffer(address()); }
         /** @return a {@link VkDescriptorAddressInfoEXT} view of the struct pointed to by the {@code pStorageBuffer} field. */
-        @NativeType("VkDescriptorAddressInfoEXT const *")
-        public @Nullable VkDescriptorAddressInfoEXT pStorageBuffer() { return VkDescriptorDataEXT.npStorageBuffer(address()); }
+        public @Nullable @NativeType("VkDescriptorAddressInfoEXT const *") VkDescriptorAddressInfoEXT pStorageBuffer() { return VkDescriptorDataEXT.npStorageBuffer(address()); }
         /** @return the value of the {@code accelerationStructure} field. */
-        @NativeType("VkDeviceAddress")
-        public long accelerationStructure() { return VkDescriptorDataEXT.naccelerationStructure(address()); }
+        public @NativeType("VkDeviceAddress") long accelerationStructure() { return VkDescriptorDataEXT.naccelerationStructure(address()); }
 
         /** Sets the address of the specified {@link LongBuffer} to the {@code pSampler} field. */
         public VkDescriptorDataEXT.Buffer pSampler(@NativeType("VkSampler const *") LongBuffer value) { VkDescriptorDataEXT.npSampler(address(), value); return this; }

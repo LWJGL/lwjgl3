@@ -13,7 +13,6 @@ import org.lwjgl.*;
 import org.lwjgl.system.*;
 
 import static org.lwjgl.system.MemoryUtil.*;
-import static org.lwjgl.system.MemoryStack.*;
 
 /**
  * <pre>{@code
@@ -58,7 +57,6 @@ public class VkVertexInputBindingDivisorDescriptionEXT extends VkVertexInputBind
     ) {
         binding(binding);
         divisor(divisor);
-
         return this;
     }
 
@@ -88,7 +86,7 @@ public class VkVertexInputBindingDivisorDescriptionEXT extends VkVertexInputBind
 
     /** Returns a new {@code VkVertexInputBindingDivisorDescriptionEXT} instance allocated with {@link BufferUtils}. */
     public static VkVertexInputBindingDivisorDescriptionEXT create() {
-        ByteBuffer container = BufferUtils.createByteBuffer(SIZEOF);
+        var container = BufferUtils.createByteBuffer(SIZEOF);
         return new VkVertexInputBindingDivisorDescriptionEXT(memAddress(container), container);
     }
 
@@ -126,7 +124,7 @@ public class VkVertexInputBindingDivisorDescriptionEXT extends VkVertexInputBind
      * @param capacity the buffer capacity
      */
     public static VkVertexInputBindingDivisorDescriptionEXT.Buffer create(int capacity) {
-        ByteBuffer container = __create(capacity, SIZEOF);
+        var container = __create(capacity, SIZEOF);
         return new Buffer(memAddress(container), container, -1, 0, capacity, capacity);
     }
 

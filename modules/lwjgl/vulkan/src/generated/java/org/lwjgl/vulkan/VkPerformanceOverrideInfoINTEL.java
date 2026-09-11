@@ -13,7 +13,6 @@ import org.lwjgl.*;
 import org.lwjgl.system.*;
 
 import static org.lwjgl.system.MemoryUtil.*;
-import static org.lwjgl.system.MemoryStack.*;
 
 /**
  * <pre>{@code
@@ -42,7 +41,7 @@ public class VkPerformanceOverrideInfoINTEL extends Struct<VkPerformanceOverride
         PARAMETER;
 
     static {
-        Layout layout = __struct(
+        var layout = __struct(
             __member(4),
             __member(POINTER_SIZE),
             __member(4),
@@ -76,27 +75,23 @@ public class VkPerformanceOverrideInfoINTEL extends Struct<VkPerformanceOverride
      * <p>The created instance holds a strong reference to the container object.</p>
      */
     public VkPerformanceOverrideInfoINTEL(ByteBuffer container) {
-        super(memAddress(container), __checkContainer(container, SIZEOF));
+        __checkContainer(container, SIZEOF);
+        super(memAddress(container), container);
     }
 
     @Override
     public int sizeof() { return SIZEOF; }
 
     /** @return the value of the {@code sType} field. */
-    @NativeType("VkStructureType")
-    public int sType() { return nsType(address()); }
+    public @NativeType("VkStructureType") int sType() { return nsType(address()); }
     /** @return the value of the {@code pNext} field. */
-    @NativeType("void const *")
-    public long pNext() { return npNext(address()); }
+    public @NativeType("void const *") long pNext() { return npNext(address()); }
     /** @return the value of the {@code type} field. */
-    @NativeType("VkPerformanceOverrideTypeINTEL")
-    public int type() { return ntype(address()); }
+    public @NativeType("VkPerformanceOverrideTypeINTEL") int type() { return ntype(address()); }
     /** @return the value of the {@code enable} field. */
-    @NativeType("VkBool32")
-    public boolean enable() { return nenable(address()) != 0; }
+    public @NativeType("VkBool32") boolean enable() { return nenable(address()) != 0; }
     /** @return the value of the {@code parameter} field. */
-    @NativeType("uint64_t")
-    public long parameter() { return nparameter(address()); }
+    public @NativeType("uint64_t") long parameter() { return nparameter(address()); }
 
     /** Sets the specified value to the {@code sType} field. */
     public VkPerformanceOverrideInfoINTEL sType(@NativeType("VkStructureType") int value) { nsType(address(), value); return this; }
@@ -124,7 +119,6 @@ public class VkPerformanceOverrideInfoINTEL extends Struct<VkPerformanceOverride
         type(type);
         enable(enable);
         parameter(parameter);
-
         return this;
     }
 
@@ -154,7 +148,7 @@ public class VkPerformanceOverrideInfoINTEL extends Struct<VkPerformanceOverride
 
     /** Returns a new {@code VkPerformanceOverrideInfoINTEL} instance allocated with {@link BufferUtils}. */
     public static VkPerformanceOverrideInfoINTEL create() {
-        ByteBuffer container = BufferUtils.createByteBuffer(SIZEOF);
+        var container = BufferUtils.createByteBuffer(SIZEOF);
         return new VkPerformanceOverrideInfoINTEL(memAddress(container), container);
     }
 
@@ -192,7 +186,7 @@ public class VkPerformanceOverrideInfoINTEL extends Struct<VkPerformanceOverride
      * @param capacity the buffer capacity
      */
     public static VkPerformanceOverrideInfoINTEL.Buffer create(int capacity) {
-        ByteBuffer container = __create(capacity, SIZEOF);
+        var container = __create(capacity, SIZEOF);
         return new Buffer(memAddress(container), container, -1, 0, capacity, capacity);
     }
 
@@ -251,15 +245,15 @@ public class VkPerformanceOverrideInfoINTEL extends Struct<VkPerformanceOverride
 
     // -----------------------------------
 
-    /** Unsafe version of {@link #sType}. */
+    /** Unsafe version of {@link #sType() sType}. */
     public static int nsType(long struct) { return memGetInt(struct + VkPerformanceOverrideInfoINTEL.STYPE); }
-    /** Unsafe version of {@link #pNext}. */
+    /** Unsafe version of {@link #pNext() pNext}. */
     public static long npNext(long struct) { return memGetAddress(struct + VkPerformanceOverrideInfoINTEL.PNEXT); }
-    /** Unsafe version of {@link #type}. */
+    /** Unsafe version of {@link #type() type}. */
     public static int ntype(long struct) { return memGetInt(struct + VkPerformanceOverrideInfoINTEL.TYPE); }
-    /** Unsafe version of {@link #enable}. */
+    /** Unsafe version of {@link #enable() enable}. */
     public static int nenable(long struct) { return memGetInt(struct + VkPerformanceOverrideInfoINTEL.ENABLE); }
-    /** Unsafe version of {@link #parameter}. */
+    /** Unsafe version of {@link #parameter() parameter}. */
     public static long nparameter(long struct) { return memGetLong(struct + VkPerformanceOverrideInfoINTEL.PARAMETER); }
 
     /** Unsafe version of {@link #sType(int) sType}. */
@@ -317,20 +311,15 @@ public class VkPerformanceOverrideInfoINTEL extends Struct<VkPerformanceOverride
         }
 
         /** @return the value of the {@code sType} field. */
-        @NativeType("VkStructureType")
-        public int sType() { return VkPerformanceOverrideInfoINTEL.nsType(address()); }
+        public @NativeType("VkStructureType") int sType() { return VkPerformanceOverrideInfoINTEL.nsType(address()); }
         /** @return the value of the {@code pNext} field. */
-        @NativeType("void const *")
-        public long pNext() { return VkPerformanceOverrideInfoINTEL.npNext(address()); }
+        public @NativeType("void const *") long pNext() { return VkPerformanceOverrideInfoINTEL.npNext(address()); }
         /** @return the value of the {@code type} field. */
-        @NativeType("VkPerformanceOverrideTypeINTEL")
-        public int type() { return VkPerformanceOverrideInfoINTEL.ntype(address()); }
+        public @NativeType("VkPerformanceOverrideTypeINTEL") int type() { return VkPerformanceOverrideInfoINTEL.ntype(address()); }
         /** @return the value of the {@code enable} field. */
-        @NativeType("VkBool32")
-        public boolean enable() { return VkPerformanceOverrideInfoINTEL.nenable(address()) != 0; }
+        public @NativeType("VkBool32") boolean enable() { return VkPerformanceOverrideInfoINTEL.nenable(address()) != 0; }
         /** @return the value of the {@code parameter} field. */
-        @NativeType("uint64_t")
-        public long parameter() { return VkPerformanceOverrideInfoINTEL.nparameter(address()); }
+        public @NativeType("uint64_t") long parameter() { return VkPerformanceOverrideInfoINTEL.nparameter(address()); }
 
         /** Sets the specified value to the {@code sType} field. */
         public VkPerformanceOverrideInfoINTEL.Buffer sType(@NativeType("VkStructureType") int value) { VkPerformanceOverrideInfoINTEL.nsType(address(), value); return this; }

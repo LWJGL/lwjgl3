@@ -12,11 +12,9 @@ import java.nio.*;
 import org.lwjgl.*;
 import org.lwjgl.system.*;
 
+import static org.lwjgl.openxr.FBRenderModel.*;
 import static org.lwjgl.system.Checks.*;
 import static org.lwjgl.system.MemoryUtil.*;
-import static org.lwjgl.system.MemoryStack.*;
-
-import static org.lwjgl.openxr.FBRenderModel.*;
 
 /**
  * <pre>{@code
@@ -49,7 +47,7 @@ public class XrRenderModelPropertiesFB extends Struct<XrRenderModelPropertiesFB>
         FLAGS;
 
     static {
-        Layout layout = __struct(
+        var layout = __struct(
             __member(4),
             __member(POINTER_SIZE),
             __member(4),
@@ -87,36 +85,29 @@ public class XrRenderModelPropertiesFB extends Struct<XrRenderModelPropertiesFB>
      * <p>The created instance holds a strong reference to the container object.</p>
      */
     public XrRenderModelPropertiesFB(ByteBuffer container) {
-        super(memAddress(container), __checkContainer(container, SIZEOF));
+        __checkContainer(container, SIZEOF);
+        super(memAddress(container), container);
     }
 
     @Override
     public int sizeof() { return SIZEOF; }
 
     /** @return the value of the {@code type} field. */
-    @NativeType("XrStructureType")
-    public int type() { return ntype(address()); }
+    public @NativeType("XrStructureType") int type() { return ntype(address()); }
     /** @return the value of the {@code next} field. */
-    @NativeType("void *")
-    public long next() { return nnext(address()); }
+    public @NativeType("void *") long next() { return nnext(address()); }
     /** @return the value of the {@code vendorId} field. */
-    @NativeType("uint32_t")
-    public int vendorId() { return nvendorId(address()); }
+    public @NativeType("uint32_t") int vendorId() { return nvendorId(address()); }
     /** @return a {@link ByteBuffer} view of the {@code modelName} field. */
-    @NativeType("char[XR_MAX_RENDER_MODEL_NAME_SIZE_FB]")
-    public ByteBuffer modelName() { return nmodelName(address()); }
+    public @NativeType("char[XR_MAX_RENDER_MODEL_NAME_SIZE_FB]") ByteBuffer modelName() { return nmodelName(address()); }
     /** @return the null-terminated string stored in the {@code modelName} field. */
-    @NativeType("char[XR_MAX_RENDER_MODEL_NAME_SIZE_FB]")
-    public String modelNameString() { return nmodelNameString(address()); }
+    public @NativeType("char[XR_MAX_RENDER_MODEL_NAME_SIZE_FB]") String modelNameString() { return nmodelNameString(address()); }
     /** @return the value of the {@code modelKey} field. */
-    @NativeType("XrRenderModelKeyFB")
-    public long modelKey() { return nmodelKey(address()); }
+    public @NativeType("XrRenderModelKeyFB") long modelKey() { return nmodelKey(address()); }
     /** @return the value of the {@code modelVersion} field. */
-    @NativeType("uint32_t")
-    public int modelVersion() { return nmodelVersion(address()); }
+    public @NativeType("uint32_t") int modelVersion() { return nmodelVersion(address()); }
     /** @return the value of the {@code flags} field. */
-    @NativeType("XrRenderModelFlagsFB")
-    public long flags() { return nflags(address()); }
+    public @NativeType("XrRenderModelFlagsFB") long flags() { return nflags(address()); }
 
     /** Sets the specified value to the {@code type} field. */
     public XrRenderModelPropertiesFB type(@NativeType("XrStructureType") int value) { ntype(address(), value); return this; }
@@ -154,7 +145,6 @@ public class XrRenderModelPropertiesFB extends Struct<XrRenderModelPropertiesFB>
         modelKey(modelKey);
         modelVersion(modelVersion);
         flags(flags);
-
         return this;
     }
 
@@ -184,7 +174,7 @@ public class XrRenderModelPropertiesFB extends Struct<XrRenderModelPropertiesFB>
 
     /** Returns a new {@code XrRenderModelPropertiesFB} instance allocated with {@link BufferUtils}. */
     public static XrRenderModelPropertiesFB create() {
-        ByteBuffer container = BufferUtils.createByteBuffer(SIZEOF);
+        var container = BufferUtils.createByteBuffer(SIZEOF);
         return new XrRenderModelPropertiesFB(memAddress(container), container);
     }
 
@@ -222,7 +212,7 @@ public class XrRenderModelPropertiesFB extends Struct<XrRenderModelPropertiesFB>
      * @param capacity the buffer capacity
      */
     public static XrRenderModelPropertiesFB.Buffer create(int capacity) {
-        ByteBuffer container = __create(capacity, SIZEOF);
+        var container = __create(capacity, SIZEOF);
         return new Buffer(memAddress(container), container, -1, 0, capacity, capacity);
     }
 
@@ -281,21 +271,21 @@ public class XrRenderModelPropertiesFB extends Struct<XrRenderModelPropertiesFB>
 
     // -----------------------------------
 
-    /** Unsafe version of {@link #type}. */
+    /** Unsafe version of {@link #type() type}. */
     public static int ntype(long struct) { return memGetInt(struct + XrRenderModelPropertiesFB.TYPE); }
-    /** Unsafe version of {@link #next}. */
+    /** Unsafe version of {@link #next() next}. */
     public static long nnext(long struct) { return memGetAddress(struct + XrRenderModelPropertiesFB.NEXT); }
-    /** Unsafe version of {@link #vendorId}. */
+    /** Unsafe version of {@link #vendorId() vendorId}. */
     public static int nvendorId(long struct) { return memGetInt(struct + XrRenderModelPropertiesFB.VENDORID); }
-    /** Unsafe version of {@link #modelName}. */
+    /** Unsafe version of {@link #modelName() modelName}. */
     public static ByteBuffer nmodelName(long struct) { return memByteBuffer(struct + XrRenderModelPropertiesFB.MODELNAME, XR_MAX_RENDER_MODEL_NAME_SIZE_FB); }
-    /** Unsafe version of {@link #modelNameString}. */
+    /** Unsafe version of {@link #modelNameString() modelNameString}. */
     public static String nmodelNameString(long struct) { return memUTF8(struct + XrRenderModelPropertiesFB.MODELNAME); }
-    /** Unsafe version of {@link #modelKey}. */
+    /** Unsafe version of {@link #modelKey() modelKey}. */
     public static long nmodelKey(long struct) { return memGetLong(struct + XrRenderModelPropertiesFB.MODELKEY); }
-    /** Unsafe version of {@link #modelVersion}. */
+    /** Unsafe version of {@link #modelVersion() modelVersion}. */
     public static int nmodelVersion(long struct) { return memGetInt(struct + XrRenderModelPropertiesFB.MODELVERSION); }
-    /** Unsafe version of {@link #flags}. */
+    /** Unsafe version of {@link #flags() flags}. */
     public static long nflags(long struct) { return memGetLong(struct + XrRenderModelPropertiesFB.FLAGS); }
 
     /** Unsafe version of {@link #type(int) type}. */
@@ -363,29 +353,21 @@ public class XrRenderModelPropertiesFB extends Struct<XrRenderModelPropertiesFB>
         }
 
         /** @return the value of the {@code type} field. */
-        @NativeType("XrStructureType")
-        public int type() { return XrRenderModelPropertiesFB.ntype(address()); }
+        public @NativeType("XrStructureType") int type() { return XrRenderModelPropertiesFB.ntype(address()); }
         /** @return the value of the {@code next} field. */
-        @NativeType("void *")
-        public long next() { return XrRenderModelPropertiesFB.nnext(address()); }
+        public @NativeType("void *") long next() { return XrRenderModelPropertiesFB.nnext(address()); }
         /** @return the value of the {@code vendorId} field. */
-        @NativeType("uint32_t")
-        public int vendorId() { return XrRenderModelPropertiesFB.nvendorId(address()); }
+        public @NativeType("uint32_t") int vendorId() { return XrRenderModelPropertiesFB.nvendorId(address()); }
         /** @return a {@link ByteBuffer} view of the {@code modelName} field. */
-        @NativeType("char[XR_MAX_RENDER_MODEL_NAME_SIZE_FB]")
-        public ByteBuffer modelName() { return XrRenderModelPropertiesFB.nmodelName(address()); }
+        public @NativeType("char[XR_MAX_RENDER_MODEL_NAME_SIZE_FB]") ByteBuffer modelName() { return XrRenderModelPropertiesFB.nmodelName(address()); }
         /** @return the null-terminated string stored in the {@code modelName} field. */
-        @NativeType("char[XR_MAX_RENDER_MODEL_NAME_SIZE_FB]")
-        public String modelNameString() { return XrRenderModelPropertiesFB.nmodelNameString(address()); }
+        public @NativeType("char[XR_MAX_RENDER_MODEL_NAME_SIZE_FB]") String modelNameString() { return XrRenderModelPropertiesFB.nmodelNameString(address()); }
         /** @return the value of the {@code modelKey} field. */
-        @NativeType("XrRenderModelKeyFB")
-        public long modelKey() { return XrRenderModelPropertiesFB.nmodelKey(address()); }
+        public @NativeType("XrRenderModelKeyFB") long modelKey() { return XrRenderModelPropertiesFB.nmodelKey(address()); }
         /** @return the value of the {@code modelVersion} field. */
-        @NativeType("uint32_t")
-        public int modelVersion() { return XrRenderModelPropertiesFB.nmodelVersion(address()); }
+        public @NativeType("uint32_t") int modelVersion() { return XrRenderModelPropertiesFB.nmodelVersion(address()); }
         /** @return the value of the {@code flags} field. */
-        @NativeType("XrRenderModelFlagsFB")
-        public long flags() { return XrRenderModelPropertiesFB.nflags(address()); }
+        public @NativeType("XrRenderModelFlagsFB") long flags() { return XrRenderModelPropertiesFB.nflags(address()); }
 
         /** Sets the specified value to the {@code type} field. */
         public XrRenderModelPropertiesFB.Buffer type(@NativeType("XrStructureType") int value) { XrRenderModelPropertiesFB.ntype(address(), value); return this; }

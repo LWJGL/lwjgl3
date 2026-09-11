@@ -13,7 +13,6 @@ import org.lwjgl.*;
 import org.lwjgl.system.*;
 
 import static org.lwjgl.system.MemoryUtil.*;
-import static org.lwjgl.system.MemoryStack.*;
 
 /**
  * <pre>{@code
@@ -37,7 +36,7 @@ public class CLBufferRegion extends Struct<CLBufferRegion> implements NativeReso
         SIZE;
 
     static {
-        Layout layout = __struct(
+        var layout = __struct(
             __member(POINTER_SIZE),
             __member(POINTER_SIZE)
         );
@@ -65,18 +64,17 @@ public class CLBufferRegion extends Struct<CLBufferRegion> implements NativeReso
      * <p>The created instance holds a strong reference to the container object.</p>
      */
     public CLBufferRegion(ByteBuffer container) {
-        super(memAddress(container), __checkContainer(container, SIZEOF));
+        __checkContainer(container, SIZEOF);
+        super(memAddress(container), container);
     }
 
     @Override
     public int sizeof() { return SIZEOF; }
 
     /** @return the value of the {@code origin} field. */
-    @NativeType("size_t")
-    public long origin() { return norigin(address()); }
+    public @NativeType("size_t") long origin() { return norigin(address()); }
     /** @return the value of the {@code size} field. */
-    @NativeType("size_t")
-    public long size() { return nsize(address()); }
+    public @NativeType("size_t") long size() { return nsize(address()); }
 
     /** Sets the specified value to the {@code origin} field. */
     public CLBufferRegion origin(@NativeType("size_t") long value) { norigin(address(), value); return this; }
@@ -90,7 +88,6 @@ public class CLBufferRegion extends Struct<CLBufferRegion> implements NativeReso
     ) {
         origin(origin);
         size(size);
-
         return this;
     }
 
@@ -120,7 +117,7 @@ public class CLBufferRegion extends Struct<CLBufferRegion> implements NativeReso
 
     /** Returns a new {@code CLBufferRegion} instance allocated with {@link BufferUtils}. */
     public static CLBufferRegion create() {
-        ByteBuffer container = BufferUtils.createByteBuffer(SIZEOF);
+        var container = BufferUtils.createByteBuffer(SIZEOF);
         return new CLBufferRegion(memAddress(container), container);
     }
 
@@ -158,7 +155,7 @@ public class CLBufferRegion extends Struct<CLBufferRegion> implements NativeReso
      * @param capacity the buffer capacity
      */
     public static CLBufferRegion.Buffer create(int capacity) {
-        ByteBuffer container = __create(capacity, SIZEOF);
+        var container = __create(capacity, SIZEOF);
         return new Buffer(memAddress(container), container, -1, 0, capacity, capacity);
     }
 
@@ -217,9 +214,9 @@ public class CLBufferRegion extends Struct<CLBufferRegion> implements NativeReso
 
     // -----------------------------------
 
-    /** Unsafe version of {@link #origin}. */
+    /** Unsafe version of {@link #origin() origin}. */
     public static long norigin(long struct) { return memGetAddress(struct + CLBufferRegion.ORIGIN); }
-    /** Unsafe version of {@link #size}. */
+    /** Unsafe version of {@link #size() size}. */
     public static long nsize(long struct) { return memGetAddress(struct + CLBufferRegion.SIZE); }
 
     /** Unsafe version of {@link #origin(long) origin}. */
@@ -271,11 +268,9 @@ public class CLBufferRegion extends Struct<CLBufferRegion> implements NativeReso
         }
 
         /** @return the value of the {@code origin} field. */
-        @NativeType("size_t")
-        public long origin() { return CLBufferRegion.norigin(address()); }
+        public @NativeType("size_t") long origin() { return CLBufferRegion.norigin(address()); }
         /** @return the value of the {@code size} field. */
-        @NativeType("size_t")
-        public long size() { return CLBufferRegion.nsize(address()); }
+        public @NativeType("size_t") long size() { return CLBufferRegion.nsize(address()); }
 
         /** Sets the specified value to the {@code origin} field. */
         public CLBufferRegion.Buffer origin(@NativeType("size_t") long value) { CLBufferRegion.norigin(address(), value); return this; }

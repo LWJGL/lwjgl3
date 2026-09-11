@@ -13,7 +13,6 @@ import org.lwjgl.*;
 import org.lwjgl.system.*;
 
 import static org.lwjgl.system.MemoryUtil.*;
-import static org.lwjgl.system.MemoryStack.*;
 
 /**
  * <pre>{@code
@@ -38,7 +37,7 @@ public class XrSpatialContainerVisibleRequestInfoEXT extends Struct<XrSpatialCon
         VISIBLE;
 
     static {
-        Layout layout = __struct(
+        var layout = __struct(
             __member(4),
             __member(POINTER_SIZE),
             __member(4)
@@ -68,21 +67,19 @@ public class XrSpatialContainerVisibleRequestInfoEXT extends Struct<XrSpatialCon
      * <p>The created instance holds a strong reference to the container object.</p>
      */
     public XrSpatialContainerVisibleRequestInfoEXT(ByteBuffer container) {
-        super(memAddress(container), __checkContainer(container, SIZEOF));
+        __checkContainer(container, SIZEOF);
+        super(memAddress(container), container);
     }
 
     @Override
     public int sizeof() { return SIZEOF; }
 
     /** @return the value of the {@code type} field. */
-    @NativeType("XrStructureType")
-    public int type() { return ntype(address()); }
+    public @NativeType("XrStructureType") int type() { return ntype(address()); }
     /** @return the value of the {@code next} field. */
-    @NativeType("void const *")
-    public long next() { return nnext(address()); }
+    public @NativeType("void const *") long next() { return nnext(address()); }
     /** @return the value of the {@code visible} field. */
-    @NativeType("XrBool32")
-    public boolean visible() { return nvisible(address()) != 0; }
+    public @NativeType("XrBool32") boolean visible() { return nvisible(address()) != 0; }
 
     /** Sets the specified value to the {@code type} field. */
     public XrSpatialContainerVisibleRequestInfoEXT type(@NativeType("XrStructureType") int value) { ntype(address(), value); return this; }
@@ -102,7 +99,6 @@ public class XrSpatialContainerVisibleRequestInfoEXT extends Struct<XrSpatialCon
         type(type);
         next(next);
         visible(visible);
-
         return this;
     }
 
@@ -132,7 +128,7 @@ public class XrSpatialContainerVisibleRequestInfoEXT extends Struct<XrSpatialCon
 
     /** Returns a new {@code XrSpatialContainerVisibleRequestInfoEXT} instance allocated with {@link BufferUtils}. */
     public static XrSpatialContainerVisibleRequestInfoEXT create() {
-        ByteBuffer container = BufferUtils.createByteBuffer(SIZEOF);
+        var container = BufferUtils.createByteBuffer(SIZEOF);
         return new XrSpatialContainerVisibleRequestInfoEXT(memAddress(container), container);
     }
 
@@ -170,7 +166,7 @@ public class XrSpatialContainerVisibleRequestInfoEXT extends Struct<XrSpatialCon
      * @param capacity the buffer capacity
      */
     public static XrSpatialContainerVisibleRequestInfoEXT.Buffer create(int capacity) {
-        ByteBuffer container = __create(capacity, SIZEOF);
+        var container = __create(capacity, SIZEOF);
         return new Buffer(memAddress(container), container, -1, 0, capacity, capacity);
     }
 
@@ -229,11 +225,11 @@ public class XrSpatialContainerVisibleRequestInfoEXT extends Struct<XrSpatialCon
 
     // -----------------------------------
 
-    /** Unsafe version of {@link #type}. */
+    /** Unsafe version of {@link #type() type}. */
     public static int ntype(long struct) { return memGetInt(struct + XrSpatialContainerVisibleRequestInfoEXT.TYPE); }
-    /** Unsafe version of {@link #next}. */
+    /** Unsafe version of {@link #next() next}. */
     public static long nnext(long struct) { return memGetAddress(struct + XrSpatialContainerVisibleRequestInfoEXT.NEXT); }
-    /** Unsafe version of {@link #visible}. */
+    /** Unsafe version of {@link #visible() visible}. */
     public static int nvisible(long struct) { return memGetInt(struct + XrSpatialContainerVisibleRequestInfoEXT.VISIBLE); }
 
     /** Unsafe version of {@link #type(int) type}. */
@@ -287,14 +283,11 @@ public class XrSpatialContainerVisibleRequestInfoEXT extends Struct<XrSpatialCon
         }
 
         /** @return the value of the {@code type} field. */
-        @NativeType("XrStructureType")
-        public int type() { return XrSpatialContainerVisibleRequestInfoEXT.ntype(address()); }
+        public @NativeType("XrStructureType") int type() { return XrSpatialContainerVisibleRequestInfoEXT.ntype(address()); }
         /** @return the value of the {@code next} field. */
-        @NativeType("void const *")
-        public long next() { return XrSpatialContainerVisibleRequestInfoEXT.nnext(address()); }
+        public @NativeType("void const *") long next() { return XrSpatialContainerVisibleRequestInfoEXT.nnext(address()); }
         /** @return the value of the {@code visible} field. */
-        @NativeType("XrBool32")
-        public boolean visible() { return XrSpatialContainerVisibleRequestInfoEXT.nvisible(address()) != 0; }
+        public @NativeType("XrBool32") boolean visible() { return XrSpatialContainerVisibleRequestInfoEXT.nvisible(address()) != 0; }
 
         /** Sets the specified value to the {@code type} field. */
         public XrSpatialContainerVisibleRequestInfoEXT.Buffer type(@NativeType("XrStructureType") int value) { XrSpatialContainerVisibleRequestInfoEXT.ntype(address(), value); return this; }

@@ -12,10 +12,8 @@ import java.nio.*;
 import org.lwjgl.*;
 import org.lwjgl.system.*;
 
-import static org.lwjgl.system.MemoryUtil.*;
-import static org.lwjgl.system.MemoryStack.*;
-
 import static org.lwjgl.openxr.XR10.*;
+import static org.lwjgl.system.MemoryUtil.*;
 
 /**
  * <pre><code>
@@ -51,7 +49,7 @@ public class XrSystemProperties extends Struct<XrSystemProperties> implements Na
         XrSystemGraphicsProperties.createSafe(NULL);
         XrSystemTrackingProperties.createSafe(NULL);
 
-        Layout layout = __struct(
+        var layout = __struct(
             __member(4),
             __member(POINTER_SIZE),
             __member(8),
@@ -89,30 +87,25 @@ public class XrSystemProperties extends Struct<XrSystemProperties> implements Na
      * <p>The created instance holds a strong reference to the container object.</p>
      */
     public XrSystemProperties(ByteBuffer container) {
-        super(memAddress(container), __checkContainer(container, SIZEOF));
+        __checkContainer(container, SIZEOF);
+        super(memAddress(container), container);
     }
 
     @Override
     public int sizeof() { return SIZEOF; }
 
     /** @return the value of the {@code type} field. */
-    @NativeType("XrStructureType")
-    public int type() { return ntype(address()); }
+    public @NativeType("XrStructureType") int type() { return ntype(address()); }
     /** @return the value of the {@code next} field. */
-    @NativeType("void *")
-    public long next() { return nnext(address()); }
+    public @NativeType("void *") long next() { return nnext(address()); }
     /** @return the value of the {@code systemId} field. */
-    @NativeType("XrSystemId")
-    public long systemId() { return nsystemId(address()); }
+    public @NativeType("XrSystemId") long systemId() { return nsystemId(address()); }
     /** @return the value of the {@code vendorId} field. */
-    @NativeType("uint32_t")
-    public int vendorId() { return nvendorId(address()); }
+    public @NativeType("uint32_t") int vendorId() { return nvendorId(address()); }
     /** @return a {@link ByteBuffer} view of the {@code systemName} field. */
-    @NativeType("char[XR_MAX_SYSTEM_NAME_SIZE]")
-    public ByteBuffer systemName() { return nsystemName(address()); }
+    public @NativeType("char[XR_MAX_SYSTEM_NAME_SIZE]") ByteBuffer systemName() { return nsystemName(address()); }
     /** @return the null-terminated string stored in the {@code systemName} field. */
-    @NativeType("char[XR_MAX_SYSTEM_NAME_SIZE]")
-    public String systemNameString() { return nsystemNameString(address()); }
+    public @NativeType("char[XR_MAX_SYSTEM_NAME_SIZE]") String systemNameString() { return nsystemNameString(address()); }
     /** @return a {@link XrSystemGraphicsProperties} view of the {@code graphicsProperties} field. */
     public XrSystemGraphicsProperties graphicsProperties() { return ngraphicsProperties(address()); }
     /** @return a {@link XrSystemTrackingProperties} view of the {@code trackingProperties} field. */
@@ -270,7 +263,6 @@ public class XrSystemProperties extends Struct<XrSystemProperties> implements Na
     ) {
         type(type);
         next(next);
-
         return this;
     }
 
@@ -300,7 +292,7 @@ public class XrSystemProperties extends Struct<XrSystemProperties> implements Na
 
     /** Returns a new {@code XrSystemProperties} instance allocated with {@link BufferUtils}. */
     public static XrSystemProperties create() {
-        ByteBuffer container = BufferUtils.createByteBuffer(SIZEOF);
+        var container = BufferUtils.createByteBuffer(SIZEOF);
         return new XrSystemProperties(memAddress(container), container);
     }
 
@@ -338,7 +330,7 @@ public class XrSystemProperties extends Struct<XrSystemProperties> implements Na
      * @param capacity the buffer capacity
      */
     public static XrSystemProperties.Buffer create(int capacity) {
-        ByteBuffer container = __create(capacity, SIZEOF);
+        var container = __create(capacity, SIZEOF);
         return new Buffer(memAddress(container), container, -1, 0, capacity, capacity);
     }
 
@@ -397,21 +389,21 @@ public class XrSystemProperties extends Struct<XrSystemProperties> implements Na
 
     // -----------------------------------
 
-    /** Unsafe version of {@link #type}. */
+    /** Unsafe version of {@link #type() type}. */
     public static int ntype(long struct) { return memGetInt(struct + XrSystemProperties.TYPE); }
-    /** Unsafe version of {@link #next}. */
+    /** Unsafe version of {@link #next() next}. */
     public static long nnext(long struct) { return memGetAddress(struct + XrSystemProperties.NEXT); }
-    /** Unsafe version of {@link #systemId}. */
+    /** Unsafe version of {@link #systemId() systemId}. */
     public static long nsystemId(long struct) { return memGetLong(struct + XrSystemProperties.SYSTEMID); }
-    /** Unsafe version of {@link #vendorId}. */
+    /** Unsafe version of {@link #vendorId() vendorId}. */
     public static int nvendorId(long struct) { return memGetInt(struct + XrSystemProperties.VENDORID); }
-    /** Unsafe version of {@link #systemName}. */
+    /** Unsafe version of {@link #systemName() systemName}. */
     public static ByteBuffer nsystemName(long struct) { return memByteBuffer(struct + XrSystemProperties.SYSTEMNAME, XR_MAX_SYSTEM_NAME_SIZE); }
-    /** Unsafe version of {@link #systemNameString}. */
+    /** Unsafe version of {@link #systemNameString() systemNameString}. */
     public static String nsystemNameString(long struct) { return memUTF8(struct + XrSystemProperties.SYSTEMNAME); }
-    /** Unsafe version of {@link #graphicsProperties}. */
+    /** Unsafe version of {@link #graphicsProperties() graphicsProperties}. */
     public static XrSystemGraphicsProperties ngraphicsProperties(long struct) { return XrSystemGraphicsProperties.create(struct + XrSystemProperties.GRAPHICSPROPERTIES); }
-    /** Unsafe version of {@link #trackingProperties}. */
+    /** Unsafe version of {@link #trackingProperties() trackingProperties}. */
     public static XrSystemTrackingProperties ntrackingProperties(long struct) { return XrSystemTrackingProperties.create(struct + XrSystemProperties.TRACKINGPROPERTIES); }
 
     /** Unsafe version of {@link #type(int) type}. */
@@ -463,23 +455,17 @@ public class XrSystemProperties extends Struct<XrSystemProperties> implements Na
         }
 
         /** @return the value of the {@code type} field. */
-        @NativeType("XrStructureType")
-        public int type() { return XrSystemProperties.ntype(address()); }
+        public @NativeType("XrStructureType") int type() { return XrSystemProperties.ntype(address()); }
         /** @return the value of the {@code next} field. */
-        @NativeType("void *")
-        public long next() { return XrSystemProperties.nnext(address()); }
+        public @NativeType("void *") long next() { return XrSystemProperties.nnext(address()); }
         /** @return the value of the {@code systemId} field. */
-        @NativeType("XrSystemId")
-        public long systemId() { return XrSystemProperties.nsystemId(address()); }
+        public @NativeType("XrSystemId") long systemId() { return XrSystemProperties.nsystemId(address()); }
         /** @return the value of the {@code vendorId} field. */
-        @NativeType("uint32_t")
-        public int vendorId() { return XrSystemProperties.nvendorId(address()); }
+        public @NativeType("uint32_t") int vendorId() { return XrSystemProperties.nvendorId(address()); }
         /** @return a {@link ByteBuffer} view of the {@code systemName} field. */
-        @NativeType("char[XR_MAX_SYSTEM_NAME_SIZE]")
-        public ByteBuffer systemName() { return XrSystemProperties.nsystemName(address()); }
+        public @NativeType("char[XR_MAX_SYSTEM_NAME_SIZE]") ByteBuffer systemName() { return XrSystemProperties.nsystemName(address()); }
         /** @return the null-terminated string stored in the {@code systemName} field. */
-        @NativeType("char[XR_MAX_SYSTEM_NAME_SIZE]")
-        public String systemNameString() { return XrSystemProperties.nsystemNameString(address()); }
+        public @NativeType("char[XR_MAX_SYSTEM_NAME_SIZE]") String systemNameString() { return XrSystemProperties.nsystemNameString(address()); }
         /** @return a {@link XrSystemGraphicsProperties} view of the {@code graphicsProperties} field. */
         public XrSystemGraphicsProperties graphicsProperties() { return XrSystemProperties.ngraphicsProperties(address()); }
         /** @return a {@link XrSystemTrackingProperties} view of the {@code trackingProperties} field. */

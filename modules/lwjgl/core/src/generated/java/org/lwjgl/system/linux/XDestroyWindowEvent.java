@@ -14,7 +14,6 @@ import org.lwjgl.system.*;
 
 import static org.lwjgl.system.Checks.*;
 import static org.lwjgl.system.MemoryUtil.*;
-import static org.lwjgl.system.MemoryStack.*;
 
 /**
  * <pre>{@code
@@ -45,7 +44,7 @@ public class XDestroyWindowEvent extends Struct<XDestroyWindowEvent> implements 
         WINDOW;
 
     static {
-        Layout layout = __struct(
+        var layout = __struct(
             __member(4),
             __member(CLONG_SIZE),
             __member(4),
@@ -81,7 +80,8 @@ public class XDestroyWindowEvent extends Struct<XDestroyWindowEvent> implements 
      * <p>The created instance holds a strong reference to the container object.</p>
      */
     public XDestroyWindowEvent(ByteBuffer container) {
-        super(memAddress(container), __checkContainer(container, SIZEOF));
+        __checkContainer(container, SIZEOF);
+        super(memAddress(container), container);
     }
 
     @Override
@@ -90,20 +90,15 @@ public class XDestroyWindowEvent extends Struct<XDestroyWindowEvent> implements 
     /** @return the value of the {@code type} field. */
     public int type() { return ntype(address()); }
     /** @return the value of the {@code serial} field. */
-    @NativeType("unsigned long")
-    public long serial() { return nserial(address()); }
+    public @NativeType("unsigned long") long serial() { return nserial(address()); }
     /** @return the value of the {@code send_event} field. */
-    @NativeType("Bool")
-    public boolean send_event() { return nsend_event(address()) != 0; }
+    public @NativeType("Bool") boolean send_event() { return nsend_event(address()) != 0; }
     /** @return the value of the {@code display} field. */
-    @NativeType("Display *")
-    public long display() { return ndisplay(address()); }
+    public @NativeType("Display *") long display() { return ndisplay(address()); }
     /** @return the value of the {@code event} field. */
-    @NativeType("Window")
-    public long event() { return nevent(address()); }
+    public @NativeType("Window") long event() { return nevent(address()); }
     /** @return the value of the {@code window} field. */
-    @NativeType("Window")
-    public long window() { return nwindow(address()); }
+    public @NativeType("Window") long window() { return nwindow(address()); }
 
     /** Sets the specified value to the {@code type} field. */
     public XDestroyWindowEvent type(int value) { ntype(address(), value); return this; }
@@ -133,7 +128,6 @@ public class XDestroyWindowEvent extends Struct<XDestroyWindowEvent> implements 
         display(display);
         event(event);
         window(window);
-
         return this;
     }
 
@@ -163,7 +157,7 @@ public class XDestroyWindowEvent extends Struct<XDestroyWindowEvent> implements 
 
     /** Returns a new {@code XDestroyWindowEvent} instance allocated with {@link BufferUtils}. */
     public static XDestroyWindowEvent create() {
-        ByteBuffer container = BufferUtils.createByteBuffer(SIZEOF);
+        var container = BufferUtils.createByteBuffer(SIZEOF);
         return new XDestroyWindowEvent(memAddress(container), container);
     }
 
@@ -201,7 +195,7 @@ public class XDestroyWindowEvent extends Struct<XDestroyWindowEvent> implements 
      * @param capacity the buffer capacity
      */
     public static XDestroyWindowEvent.Buffer create(int capacity) {
-        ByteBuffer container = __create(capacity, SIZEOF);
+        var container = __create(capacity, SIZEOF);
         return new Buffer(memAddress(container), container, -1, 0, capacity, capacity);
     }
 
@@ -260,18 +254,18 @@ public class XDestroyWindowEvent extends Struct<XDestroyWindowEvent> implements 
 
     // -----------------------------------
 
-    /** Unsafe version of {@link #type}. */
+    /** Unsafe version of {@link #type() type}. */
     public static int ntype(long struct) { return memGetInt(struct + XDestroyWindowEvent.TYPE); }
-    /** Unsafe version of {@link #serial}. */
-    public static long nserial(long struct) { return memGetCLong(struct + XDestroyWindowEvent.SERIAL); }
-    /** Unsafe version of {@link #send_event}. */
+    /** Unsafe version of {@link #serial() serial}. */
+    public static long nserial(long struct) { return memGetCULong(struct + XDestroyWindowEvent.SERIAL); }
+    /** Unsafe version of {@link #send_event() send_event}. */
     public static int nsend_event(long struct) { return memGetInt(struct + XDestroyWindowEvent.SEND_EVENT); }
-    /** Unsafe version of {@link #display}. */
+    /** Unsafe version of {@link #display() display}. */
     public static long ndisplay(long struct) { return memGetAddress(struct + XDestroyWindowEvent.DISPLAY); }
-    /** Unsafe version of {@link #event}. */
-    public static long nevent(long struct) { return memGetCLong(struct + XDestroyWindowEvent.EVENT); }
-    /** Unsafe version of {@link #window}. */
-    public static long nwindow(long struct) { return memGetCLong(struct + XDestroyWindowEvent.WINDOW); }
+    /** Unsafe version of {@link #event() event}. */
+    public static long nevent(long struct) { return memGetCULong(struct + XDestroyWindowEvent.EVENT); }
+    /** Unsafe version of {@link #window() window}. */
+    public static long nwindow(long struct) { return memGetCULong(struct + XDestroyWindowEvent.WINDOW); }
 
     /** Unsafe version of {@link #type(int) type}. */
     public static void ntype(long struct, int value) { memPutInt(struct + XDestroyWindowEvent.TYPE, value); }
@@ -341,20 +335,15 @@ public class XDestroyWindowEvent extends Struct<XDestroyWindowEvent> implements 
         /** @return the value of the {@code type} field. */
         public int type() { return XDestroyWindowEvent.ntype(address()); }
         /** @return the value of the {@code serial} field. */
-        @NativeType("unsigned long")
-        public long serial() { return XDestroyWindowEvent.nserial(address()); }
+        public @NativeType("unsigned long") long serial() { return XDestroyWindowEvent.nserial(address()); }
         /** @return the value of the {@code send_event} field. */
-        @NativeType("Bool")
-        public boolean send_event() { return XDestroyWindowEvent.nsend_event(address()) != 0; }
+        public @NativeType("Bool") boolean send_event() { return XDestroyWindowEvent.nsend_event(address()) != 0; }
         /** @return the value of the {@code display} field. */
-        @NativeType("Display *")
-        public long display() { return XDestroyWindowEvent.ndisplay(address()); }
+        public @NativeType("Display *") long display() { return XDestroyWindowEvent.ndisplay(address()); }
         /** @return the value of the {@code event} field. */
-        @NativeType("Window")
-        public long event() { return XDestroyWindowEvent.nevent(address()); }
+        public @NativeType("Window") long event() { return XDestroyWindowEvent.nevent(address()); }
         /** @return the value of the {@code window} field. */
-        @NativeType("Window")
-        public long window() { return XDestroyWindowEvent.nwindow(address()); }
+        public @NativeType("Window") long window() { return XDestroyWindowEvent.nwindow(address()); }
 
         /** Sets the specified value to the {@code type} field. */
         public XDestroyWindowEvent.Buffer type(int value) { XDestroyWindowEvent.ntype(address(), value); return this; }

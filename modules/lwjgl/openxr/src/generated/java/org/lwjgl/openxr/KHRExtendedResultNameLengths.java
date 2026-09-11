@@ -5,15 +5,25 @@
  */
 package org.lwjgl.openxr;
 
+import java.lang.foreign.*;
 import java.nio.*;
 
 import org.lwjgl.system.*;
+import org.lwjgl.system.ffm.*;
 
 import static org.lwjgl.system.Checks.*;
-import static org.lwjgl.system.JNI.*;
 import static org.lwjgl.system.MemoryUtil.*;
+import static org.lwjgl.system.ffm.FFM.*;
 
 public class KHRExtendedResultNameLengths {
+
+    public static final Binding $ = ffmGenerate(Binding.class, XR.LIBRARY_CONFIG);
+
+    @FFMFunctionAddress
+    @FFMPrefix("xr")
+    public interface Binding {
+        int ResultToString2KHR(MemorySegment __functionAddress, @FFMPointer long instance, int value, @FFMPointer long buffer);
+    }
 
     public static final int XR_KHR_extended_result_name_lengths_SPEC_VERSION = 1;
 
@@ -29,16 +39,12 @@ public class KHRExtendedResultNameLengths {
 
     /** {@code XrResult xrResultToString2KHR(XrInstance instance, XrResult value, char * buffer)} */
     public static int nxrResultToString2KHR(XrInstance instance, int value, long buffer) {
-        long __functionAddress = instance.getCapabilities().xrResultToString2KHR;
-        if (CHECKS) {
-            check(__functionAddress);
-        }
-        return callPPI(instance.address(), value, buffer, __functionAddress);
+        var __functionAddress = instance.capabilities().xrResultToString2KHR;
+        return $.ResultToString2KHR(__functionAddress, instance.address(), value, buffer);
     }
 
     /** {@code XrResult xrResultToString2KHR(XrInstance instance, XrResult value, char * buffer)} */
-    @NativeType("XrResult")
-    public static int xrResultToString2KHR(XrInstance instance, @NativeType("XrResult") int value, @NativeType("char *") ByteBuffer buffer) {
+    public static @NativeType("XrResult") int xrResultToString2KHR(XrInstance instance, @NativeType("XrResult") int value, @NativeType("char *") ByteBuffer buffer) {
         if (CHECKS) {
             check(buffer, XR_MAX_RESULT_STRING_SIZE_EXTENDED_KHR);
         }

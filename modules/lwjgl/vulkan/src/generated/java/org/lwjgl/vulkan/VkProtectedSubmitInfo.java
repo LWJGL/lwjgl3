@@ -13,7 +13,6 @@ import org.lwjgl.*;
 import org.lwjgl.system.*;
 
 import static org.lwjgl.system.MemoryUtil.*;
-import static org.lwjgl.system.MemoryStack.*;
 
 /**
  * <pre>{@code
@@ -38,7 +37,7 @@ public class VkProtectedSubmitInfo extends Struct<VkProtectedSubmitInfo> impleme
         PROTECTEDSUBMIT;
 
     static {
-        Layout layout = __struct(
+        var layout = __struct(
             __member(4),
             __member(POINTER_SIZE),
             __member(4)
@@ -68,21 +67,19 @@ public class VkProtectedSubmitInfo extends Struct<VkProtectedSubmitInfo> impleme
      * <p>The created instance holds a strong reference to the container object.</p>
      */
     public VkProtectedSubmitInfo(ByteBuffer container) {
-        super(memAddress(container), __checkContainer(container, SIZEOF));
+        __checkContainer(container, SIZEOF);
+        super(memAddress(container), container);
     }
 
     @Override
     public int sizeof() { return SIZEOF; }
 
     /** @return the value of the {@code sType} field. */
-    @NativeType("VkStructureType")
-    public int sType() { return nsType(address()); }
+    public @NativeType("VkStructureType") int sType() { return nsType(address()); }
     /** @return the value of the {@code pNext} field. */
-    @NativeType("void const *")
-    public long pNext() { return npNext(address()); }
+    public @NativeType("void const *") long pNext() { return npNext(address()); }
     /** @return the value of the {@code protectedSubmit} field. */
-    @NativeType("VkBool32")
-    public boolean protectedSubmit() { return nprotectedSubmit(address()) != 0; }
+    public @NativeType("VkBool32") boolean protectedSubmit() { return nprotectedSubmit(address()) != 0; }
 
     /** Sets the specified value to the {@code sType} field. */
     public VkProtectedSubmitInfo sType(@NativeType("VkStructureType") int value) { nsType(address(), value); return this; }
@@ -102,7 +99,6 @@ public class VkProtectedSubmitInfo extends Struct<VkProtectedSubmitInfo> impleme
         sType(sType);
         pNext(pNext);
         protectedSubmit(protectedSubmit);
-
         return this;
     }
 
@@ -132,7 +128,7 @@ public class VkProtectedSubmitInfo extends Struct<VkProtectedSubmitInfo> impleme
 
     /** Returns a new {@code VkProtectedSubmitInfo} instance allocated with {@link BufferUtils}. */
     public static VkProtectedSubmitInfo create() {
-        ByteBuffer container = BufferUtils.createByteBuffer(SIZEOF);
+        var container = BufferUtils.createByteBuffer(SIZEOF);
         return new VkProtectedSubmitInfo(memAddress(container), container);
     }
 
@@ -170,7 +166,7 @@ public class VkProtectedSubmitInfo extends Struct<VkProtectedSubmitInfo> impleme
      * @param capacity the buffer capacity
      */
     public static VkProtectedSubmitInfo.Buffer create(int capacity) {
-        ByteBuffer container = __create(capacity, SIZEOF);
+        var container = __create(capacity, SIZEOF);
         return new Buffer(memAddress(container), container, -1, 0, capacity, capacity);
     }
 
@@ -229,11 +225,11 @@ public class VkProtectedSubmitInfo extends Struct<VkProtectedSubmitInfo> impleme
 
     // -----------------------------------
 
-    /** Unsafe version of {@link #sType}. */
+    /** Unsafe version of {@link #sType() sType}. */
     public static int nsType(long struct) { return memGetInt(struct + VkProtectedSubmitInfo.STYPE); }
-    /** Unsafe version of {@link #pNext}. */
+    /** Unsafe version of {@link #pNext() pNext}. */
     public static long npNext(long struct) { return memGetAddress(struct + VkProtectedSubmitInfo.PNEXT); }
-    /** Unsafe version of {@link #protectedSubmit}. */
+    /** Unsafe version of {@link #protectedSubmit() protectedSubmit}. */
     public static int nprotectedSubmit(long struct) { return memGetInt(struct + VkProtectedSubmitInfo.PROTECTEDSUBMIT); }
 
     /** Unsafe version of {@link #sType(int) sType}. */
@@ -287,14 +283,11 @@ public class VkProtectedSubmitInfo extends Struct<VkProtectedSubmitInfo> impleme
         }
 
         /** @return the value of the {@code sType} field. */
-        @NativeType("VkStructureType")
-        public int sType() { return VkProtectedSubmitInfo.nsType(address()); }
+        public @NativeType("VkStructureType") int sType() { return VkProtectedSubmitInfo.nsType(address()); }
         /** @return the value of the {@code pNext} field. */
-        @NativeType("void const *")
-        public long pNext() { return VkProtectedSubmitInfo.npNext(address()); }
+        public @NativeType("void const *") long pNext() { return VkProtectedSubmitInfo.npNext(address()); }
         /** @return the value of the {@code protectedSubmit} field. */
-        @NativeType("VkBool32")
-        public boolean protectedSubmit() { return VkProtectedSubmitInfo.nprotectedSubmit(address()) != 0; }
+        public @NativeType("VkBool32") boolean protectedSubmit() { return VkProtectedSubmitInfo.nprotectedSubmit(address()) != 0; }
 
         /** Sets the specified value to the {@code sType} field. */
         public VkProtectedSubmitInfo.Buffer sType(@NativeType("VkStructureType") int value) { VkProtectedSubmitInfo.nsType(address(), value); return this; }

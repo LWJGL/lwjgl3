@@ -14,7 +14,6 @@ import org.lwjgl.system.*;
 
 import static org.lwjgl.system.Checks.*;
 import static org.lwjgl.system.MemoryUtil.*;
-import static org.lwjgl.system.MemoryStack.*;
 
 /**
  * <pre>{@code
@@ -43,7 +42,7 @@ public class VkDebugUtilsObjectNameInfoEXT extends Struct<VkDebugUtilsObjectName
         POBJECTNAME;
 
     static {
-        Layout layout = __struct(
+        var layout = __struct(
             __member(4),
             __member(POINTER_SIZE),
             __member(4),
@@ -77,30 +76,25 @@ public class VkDebugUtilsObjectNameInfoEXT extends Struct<VkDebugUtilsObjectName
      * <p>The created instance holds a strong reference to the container object.</p>
      */
     public VkDebugUtilsObjectNameInfoEXT(ByteBuffer container) {
-        super(memAddress(container), __checkContainer(container, SIZEOF));
+        __checkContainer(container, SIZEOF);
+        super(memAddress(container), container);
     }
 
     @Override
     public int sizeof() { return SIZEOF; }
 
     /** @return the value of the {@code sType} field. */
-    @NativeType("VkStructureType")
-    public int sType() { return nsType(address()); }
+    public @NativeType("VkStructureType") int sType() { return nsType(address()); }
     /** @return the value of the {@code pNext} field. */
-    @NativeType("void const *")
-    public long pNext() { return npNext(address()); }
+    public @NativeType("void const *") long pNext() { return npNext(address()); }
     /** @return the value of the {@code objectType} field. */
-    @NativeType("VkObjectType")
-    public int objectType() { return nobjectType(address()); }
+    public @NativeType("VkObjectType") int objectType() { return nobjectType(address()); }
     /** @return the value of the {@code objectHandle} field. */
-    @NativeType("uint64_t")
-    public long objectHandle() { return nobjectHandle(address()); }
+    public @NativeType("uint64_t") long objectHandle() { return nobjectHandle(address()); }
     /** @return a {@link ByteBuffer} view of the null-terminated string pointed to by the {@code pObjectName} field. */
-    @NativeType("char const *")
-    public @Nullable ByteBuffer pObjectName() { return npObjectName(address()); }
+    public @Nullable @NativeType("char const *") ByteBuffer pObjectName() { return npObjectName(address()); }
     /** @return the null-terminated string pointed to by the {@code pObjectName} field. */
-    @NativeType("char const *")
-    public @Nullable String pObjectNameString() { return npObjectNameString(address()); }
+    public @Nullable @NativeType("char const *") String pObjectNameString() { return npObjectNameString(address()); }
 
     /** Sets the specified value to the {@code sType} field. */
     public VkDebugUtilsObjectNameInfoEXT sType(@NativeType("VkStructureType") int value) { nsType(address(), value); return this; }
@@ -128,7 +122,6 @@ public class VkDebugUtilsObjectNameInfoEXT extends Struct<VkDebugUtilsObjectName
         objectType(objectType);
         objectHandle(objectHandle);
         pObjectName(pObjectName);
-
         return this;
     }
 
@@ -158,7 +151,7 @@ public class VkDebugUtilsObjectNameInfoEXT extends Struct<VkDebugUtilsObjectName
 
     /** Returns a new {@code VkDebugUtilsObjectNameInfoEXT} instance allocated with {@link BufferUtils}. */
     public static VkDebugUtilsObjectNameInfoEXT create() {
-        ByteBuffer container = BufferUtils.createByteBuffer(SIZEOF);
+        var container = BufferUtils.createByteBuffer(SIZEOF);
         return new VkDebugUtilsObjectNameInfoEXT(memAddress(container), container);
     }
 
@@ -196,7 +189,7 @@ public class VkDebugUtilsObjectNameInfoEXT extends Struct<VkDebugUtilsObjectName
      * @param capacity the buffer capacity
      */
     public static VkDebugUtilsObjectNameInfoEXT.Buffer create(int capacity) {
-        ByteBuffer container = __create(capacity, SIZEOF);
+        var container = __create(capacity, SIZEOF);
         return new Buffer(memAddress(container), container, -1, 0, capacity, capacity);
     }
 
@@ -255,17 +248,17 @@ public class VkDebugUtilsObjectNameInfoEXT extends Struct<VkDebugUtilsObjectName
 
     // -----------------------------------
 
-    /** Unsafe version of {@link #sType}. */
+    /** Unsafe version of {@link #sType() sType}. */
     public static int nsType(long struct) { return memGetInt(struct + VkDebugUtilsObjectNameInfoEXT.STYPE); }
-    /** Unsafe version of {@link #pNext}. */
+    /** Unsafe version of {@link #pNext() pNext}. */
     public static long npNext(long struct) { return memGetAddress(struct + VkDebugUtilsObjectNameInfoEXT.PNEXT); }
-    /** Unsafe version of {@link #objectType}. */
+    /** Unsafe version of {@link #objectType() objectType}. */
     public static int nobjectType(long struct) { return memGetInt(struct + VkDebugUtilsObjectNameInfoEXT.OBJECTTYPE); }
-    /** Unsafe version of {@link #objectHandle}. */
+    /** Unsafe version of {@link #objectHandle() objectHandle}. */
     public static long nobjectHandle(long struct) { return memGetLong(struct + VkDebugUtilsObjectNameInfoEXT.OBJECTHANDLE); }
-    /** Unsafe version of {@link #pObjectName}. */
+    /** Unsafe version of {@link #pObjectName() pObjectName}. */
     public static @Nullable ByteBuffer npObjectName(long struct) { return memByteBufferNT1Safe(memGetAddress(struct + VkDebugUtilsObjectNameInfoEXT.POBJECTNAME)); }
-    /** Unsafe version of {@link #pObjectNameString}. */
+    /** Unsafe version of {@link #pObjectNameString() pObjectNameString}. */
     public static @Nullable String npObjectNameString(long struct) { return memUTF8Safe(memGetAddress(struct + VkDebugUtilsObjectNameInfoEXT.POBJECTNAME)); }
 
     /** Unsafe version of {@link #sType(int) sType}. */
@@ -278,7 +271,9 @@ public class VkDebugUtilsObjectNameInfoEXT extends Struct<VkDebugUtilsObjectName
     public static void nobjectHandle(long struct, long value) { memPutLong(struct + VkDebugUtilsObjectNameInfoEXT.OBJECTHANDLE, value); }
     /** Unsafe version of {@link #pObjectName(ByteBuffer) pObjectName}. */
     public static void npObjectName(long struct, @Nullable ByteBuffer value) {
-        if (CHECKS) { checkNT1Safe(value); }
+        if (CHECKS) {
+            checkNT1Safe(value);
+        }
         memPutAddress(struct + VkDebugUtilsObjectNameInfoEXT.POBJECTNAME, memAddressSafe(value));
     }
 
@@ -326,23 +321,17 @@ public class VkDebugUtilsObjectNameInfoEXT extends Struct<VkDebugUtilsObjectName
         }
 
         /** @return the value of the {@code sType} field. */
-        @NativeType("VkStructureType")
-        public int sType() { return VkDebugUtilsObjectNameInfoEXT.nsType(address()); }
+        public @NativeType("VkStructureType") int sType() { return VkDebugUtilsObjectNameInfoEXT.nsType(address()); }
         /** @return the value of the {@code pNext} field. */
-        @NativeType("void const *")
-        public long pNext() { return VkDebugUtilsObjectNameInfoEXT.npNext(address()); }
+        public @NativeType("void const *") long pNext() { return VkDebugUtilsObjectNameInfoEXT.npNext(address()); }
         /** @return the value of the {@code objectType} field. */
-        @NativeType("VkObjectType")
-        public int objectType() { return VkDebugUtilsObjectNameInfoEXT.nobjectType(address()); }
+        public @NativeType("VkObjectType") int objectType() { return VkDebugUtilsObjectNameInfoEXT.nobjectType(address()); }
         /** @return the value of the {@code objectHandle} field. */
-        @NativeType("uint64_t")
-        public long objectHandle() { return VkDebugUtilsObjectNameInfoEXT.nobjectHandle(address()); }
+        public @NativeType("uint64_t") long objectHandle() { return VkDebugUtilsObjectNameInfoEXT.nobjectHandle(address()); }
         /** @return a {@link ByteBuffer} view of the null-terminated string pointed to by the {@code pObjectName} field. */
-        @NativeType("char const *")
-        public @Nullable ByteBuffer pObjectName() { return VkDebugUtilsObjectNameInfoEXT.npObjectName(address()); }
+        public @Nullable @NativeType("char const *") ByteBuffer pObjectName() { return VkDebugUtilsObjectNameInfoEXT.npObjectName(address()); }
         /** @return the null-terminated string pointed to by the {@code pObjectName} field. */
-        @NativeType("char const *")
-        public @Nullable String pObjectNameString() { return VkDebugUtilsObjectNameInfoEXT.npObjectNameString(address()); }
+        public @Nullable @NativeType("char const *") String pObjectNameString() { return VkDebugUtilsObjectNameInfoEXT.npObjectNameString(address()); }
 
         /** Sets the specified value to the {@code sType} field. */
         public VkDebugUtilsObjectNameInfoEXT.Buffer sType(@NativeType("VkStructureType") int value) { VkDebugUtilsObjectNameInfoEXT.nsType(address(), value); return this; }

@@ -13,7 +13,6 @@ import org.lwjgl.*;
 import org.lwjgl.system.*;
 
 import static org.lwjgl.system.MemoryUtil.*;
-import static org.lwjgl.system.MemoryStack.*;
 
 /**
  * <pre>{@code
@@ -38,7 +37,7 @@ public class VkPhysicalDevicePushDescriptorProperties extends Struct<VkPhysicalD
         MAXPUSHDESCRIPTORS;
 
     static {
-        Layout layout = __struct(
+        var layout = __struct(
             __member(4),
             __member(POINTER_SIZE),
             __member(4)
@@ -68,21 +67,19 @@ public class VkPhysicalDevicePushDescriptorProperties extends Struct<VkPhysicalD
      * <p>The created instance holds a strong reference to the container object.</p>
      */
     public VkPhysicalDevicePushDescriptorProperties(ByteBuffer container) {
-        super(memAddress(container), __checkContainer(container, SIZEOF));
+        __checkContainer(container, SIZEOF);
+        super(memAddress(container), container);
     }
 
     @Override
     public int sizeof() { return SIZEOF; }
 
     /** @return the value of the {@code sType} field. */
-    @NativeType("VkStructureType")
-    public int sType() { return nsType(address()); }
+    public @NativeType("VkStructureType") int sType() { return nsType(address()); }
     /** @return the value of the {@code pNext} field. */
-    @NativeType("void *")
-    public long pNext() { return npNext(address()); }
+    public @NativeType("void *") long pNext() { return npNext(address()); }
     /** @return the value of the {@code maxPushDescriptors} field. */
-    @NativeType("uint32_t")
-    public int maxPushDescriptors() { return nmaxPushDescriptors(address()); }
+    public @NativeType("uint32_t") int maxPushDescriptors() { return nmaxPushDescriptors(address()); }
 
     /** Sets the specified value to the {@code sType} field. */
     public VkPhysicalDevicePushDescriptorProperties sType(@NativeType("VkStructureType") int value) { nsType(address(), value); return this; }
@@ -98,7 +95,6 @@ public class VkPhysicalDevicePushDescriptorProperties extends Struct<VkPhysicalD
     ) {
         sType(sType);
         pNext(pNext);
-
         return this;
     }
 
@@ -128,7 +124,7 @@ public class VkPhysicalDevicePushDescriptorProperties extends Struct<VkPhysicalD
 
     /** Returns a new {@code VkPhysicalDevicePushDescriptorProperties} instance allocated with {@link BufferUtils}. */
     public static VkPhysicalDevicePushDescriptorProperties create() {
-        ByteBuffer container = BufferUtils.createByteBuffer(SIZEOF);
+        var container = BufferUtils.createByteBuffer(SIZEOF);
         return new VkPhysicalDevicePushDescriptorProperties(memAddress(container), container);
     }
 
@@ -166,7 +162,7 @@ public class VkPhysicalDevicePushDescriptorProperties extends Struct<VkPhysicalD
      * @param capacity the buffer capacity
      */
     public static VkPhysicalDevicePushDescriptorProperties.Buffer create(int capacity) {
-        ByteBuffer container = __create(capacity, SIZEOF);
+        var container = __create(capacity, SIZEOF);
         return new Buffer(memAddress(container), container, -1, 0, capacity, capacity);
     }
 
@@ -225,11 +221,11 @@ public class VkPhysicalDevicePushDescriptorProperties extends Struct<VkPhysicalD
 
     // -----------------------------------
 
-    /** Unsafe version of {@link #sType}. */
+    /** Unsafe version of {@link #sType() sType}. */
     public static int nsType(long struct) { return memGetInt(struct + VkPhysicalDevicePushDescriptorProperties.STYPE); }
-    /** Unsafe version of {@link #pNext}. */
+    /** Unsafe version of {@link #pNext() pNext}. */
     public static long npNext(long struct) { return memGetAddress(struct + VkPhysicalDevicePushDescriptorProperties.PNEXT); }
-    /** Unsafe version of {@link #maxPushDescriptors}. */
+    /** Unsafe version of {@link #maxPushDescriptors() maxPushDescriptors}. */
     public static int nmaxPushDescriptors(long struct) { return memGetInt(struct + VkPhysicalDevicePushDescriptorProperties.MAXPUSHDESCRIPTORS); }
 
     /** Unsafe version of {@link #sType(int) sType}. */
@@ -281,14 +277,11 @@ public class VkPhysicalDevicePushDescriptorProperties extends Struct<VkPhysicalD
         }
 
         /** @return the value of the {@code sType} field. */
-        @NativeType("VkStructureType")
-        public int sType() { return VkPhysicalDevicePushDescriptorProperties.nsType(address()); }
+        public @NativeType("VkStructureType") int sType() { return VkPhysicalDevicePushDescriptorProperties.nsType(address()); }
         /** @return the value of the {@code pNext} field. */
-        @NativeType("void *")
-        public long pNext() { return VkPhysicalDevicePushDescriptorProperties.npNext(address()); }
+        public @NativeType("void *") long pNext() { return VkPhysicalDevicePushDescriptorProperties.npNext(address()); }
         /** @return the value of the {@code maxPushDescriptors} field. */
-        @NativeType("uint32_t")
-        public int maxPushDescriptors() { return VkPhysicalDevicePushDescriptorProperties.nmaxPushDescriptors(address()); }
+        public @NativeType("uint32_t") int maxPushDescriptors() { return VkPhysicalDevicePushDescriptorProperties.nmaxPushDescriptors(address()); }
 
         /** Sets the specified value to the {@code sType} field. */
         public VkPhysicalDevicePushDescriptorProperties.Buffer sType(@NativeType("VkStructureType") int value) { VkPhysicalDevicePushDescriptorProperties.nsType(address(), value); return this; }

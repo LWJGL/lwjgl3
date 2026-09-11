@@ -8,41 +8,31 @@ package org.lwjgl.util.ktx;
 import org.jspecify.annotations.*;
 
 import org.lwjgl.system.*;
+import org.lwjgl.system.ffm.*;
 
 import static org.lwjgl.system.MemoryUtil.*;
+import static org.lwjgl.system.ffm.FFM.*;
 
 /** Callback function: {@link #invoke ktxStream_destruct} */
-public abstract class ktxStream_destruct extends Callback implements ktxStream_destructI {
+@FunctionalInterface
+@NativeType("ktxStream_destruct")
+public interface ktxStream_destruct extends Callback {
 
-    /**
-     * Creates a {@code ktxStream_destruct} instance from the specified function pointer.
-     *
-     * @return the new {@code ktxStream_destruct}
-     */
-    public static ktxStream_destruct create(long functionPointer) { return create(Callback.get(functionPointer), functionPointer); }
+    UpcallBinder<ktxStream_destruct> $ = ffmUpcall(ktxStream_destruct.class, KTX.LazyInit.BINDER_CONFIG);
+
+    @Override
+    default UpcallBinder<ktxStream_destruct> binder() { return $; }
+
+    /** Creates a {@code ktxStream_destruct} instance from the specified function pointer. */
+    static ktxStream_destruct create(long functionPointer) { return $.container(Upcalls.get(functionPointer), functionPointer); }
 
     /** Like {@link #create(long) create}, but returns {@code null} if {@code functionPointer} is {@code NULL}. */
-    public static @Nullable ktxStream_destruct createSafe(long functionPointer) { return functionPointer == NULL ? null : create(functionPointer); }
+    static @Nullable ktxStream_destruct createSafe(long functionPointer) { return functionPointer == NULL ? null : create(functionPointer); }
 
-    /** Creates a {@code ktxStream_destruct} instance that delegates to the specified {@code ktxStream_destructI} instance. */
-    public static ktxStream_destruct create(ktxStream_destructI instance) { return create(instance, instance.address()); }
+    /** Creates a {@code ktxStream_destruct} instance that delegates to the specified callback. */
+    static ktxStream_destruct create(ktxStream_destruct instance) { return $.container(instance, instance.address()); }
 
-    private static ktxStream_destruct create(ktxStream_destructI instance, long functionPointer) {
-        return instance instanceof ktxStream_destruct
-            ? (ktxStream_destruct)instance
-            : new ktxStream_destruct(functionPointer) {
-                @Override public void invoke(long str) {
-                    instance.invoke(str);
-                }
-            };
-    }
-
-    protected ktxStream_destruct() {
-        super(DESCRIPTOR);
-    }
-
-    ktxStream_destruct(long functionPointer) {
-        super(functionPointer);
-    }
+    /** {@code void (* ktxStream_destruct) (ktxStream * str)} */
+    void invoke(@FFMPointer @NativeType("ktxStream *") long str);
 
 }

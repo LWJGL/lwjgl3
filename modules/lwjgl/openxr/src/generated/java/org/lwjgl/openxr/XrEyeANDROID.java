@@ -13,7 +13,6 @@ import org.lwjgl.*;
 import org.lwjgl.system.*;
 
 import static org.lwjgl.system.MemoryUtil.*;
-import static org.lwjgl.system.MemoryStack.*;
 
 /**
  * <pre><code>
@@ -38,7 +37,7 @@ public class XrEyeANDROID extends Struct<XrEyeANDROID> implements NativeResource
     static {
         XrPosef.createSafe(NULL);
 
-        Layout layout = __struct(
+        var layout = __struct(
             __member(4),
             __member(XrPosef.SIZEOF, XrPosef.ALIGNOF)
         );
@@ -66,15 +65,15 @@ public class XrEyeANDROID extends Struct<XrEyeANDROID> implements NativeResource
      * <p>The created instance holds a strong reference to the container object.</p>
      */
     public XrEyeANDROID(ByteBuffer container) {
-        super(memAddress(container), __checkContainer(container, SIZEOF));
+        __checkContainer(container, SIZEOF);
+        super(memAddress(container), container);
     }
 
     @Override
     public int sizeof() { return SIZEOF; }
 
     /** @return the value of the {@code eyeState} field. */
-    @NativeType("XrEyeStateANDROID")
-    public int eyeState() { return neyeState(address()); }
+    public @NativeType("XrEyeStateANDROID") int eyeState() { return neyeState(address()); }
     /** @return a {@link XrPosef} view of the {@code eyePose} field. */
     public XrPosef eyePose() { return neyePose(address()); }
 
@@ -92,7 +91,6 @@ public class XrEyeANDROID extends Struct<XrEyeANDROID> implements NativeResource
     ) {
         eyeState(eyeState);
         eyePose(eyePose);
-
         return this;
     }
 
@@ -122,7 +120,7 @@ public class XrEyeANDROID extends Struct<XrEyeANDROID> implements NativeResource
 
     /** Returns a new {@code XrEyeANDROID} instance allocated with {@link BufferUtils}. */
     public static XrEyeANDROID create() {
-        ByteBuffer container = BufferUtils.createByteBuffer(SIZEOF);
+        var container = BufferUtils.createByteBuffer(SIZEOF);
         return new XrEyeANDROID(memAddress(container), container);
     }
 
@@ -160,7 +158,7 @@ public class XrEyeANDROID extends Struct<XrEyeANDROID> implements NativeResource
      * @param capacity the buffer capacity
      */
     public static XrEyeANDROID.Buffer create(int capacity) {
-        ByteBuffer container = __create(capacity, SIZEOF);
+        var container = __create(capacity, SIZEOF);
         return new Buffer(memAddress(container), container, -1, 0, capacity, capacity);
     }
 
@@ -219,9 +217,9 @@ public class XrEyeANDROID extends Struct<XrEyeANDROID> implements NativeResource
 
     // -----------------------------------
 
-    /** Unsafe version of {@link #eyeState}. */
+    /** Unsafe version of {@link #eyeState() eyeState}. */
     public static int neyeState(long struct) { return memGetInt(struct + XrEyeANDROID.EYESTATE); }
-    /** Unsafe version of {@link #eyePose}. */
+    /** Unsafe version of {@link #eyePose() eyePose}. */
     public static XrPosef neyePose(long struct) { return XrPosef.create(struct + XrEyeANDROID.EYEPOSE); }
 
     /** Unsafe version of {@link #eyeState(int) eyeState}. */
@@ -273,8 +271,7 @@ public class XrEyeANDROID extends Struct<XrEyeANDROID> implements NativeResource
         }
 
         /** @return the value of the {@code eyeState} field. */
-        @NativeType("XrEyeStateANDROID")
-        public int eyeState() { return XrEyeANDROID.neyeState(address()); }
+        public @NativeType("XrEyeStateANDROID") int eyeState() { return XrEyeANDROID.neyeState(address()); }
         /** @return a {@link XrPosef} view of the {@code eyePose} field. */
         public XrPosef eyePose() { return XrEyeANDROID.neyePose(address()); }
 

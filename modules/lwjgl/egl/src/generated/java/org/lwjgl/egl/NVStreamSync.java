@@ -5,15 +5,27 @@
  */
 package org.lwjgl.egl;
 
+import org.jspecify.annotations.*;
+
+import java.lang.foreign.*;
 import java.nio.*;
 
 import org.lwjgl.system.*;
+import org.lwjgl.system.ffm.*;
 
 import static org.lwjgl.system.Checks.*;
-import static org.lwjgl.system.JNI.*;
 import static org.lwjgl.system.MemoryUtil.*;
+import static org.lwjgl.system.ffm.FFM.*;
 
 public class NVStreamSync {
+
+    public static final Binding $ = ffmGenerate(Binding.class, EGL.LIBRARY_CONFIG);
+
+    @FFMFunctionAddress
+    @FFMPrefix("egl")
+    public interface Binding {
+        @FFMPointer long CreateStreamSyncNV(MemorySegment __functionAddress, @FFMPointer long dpy, @FFMPointer long stream, @FFMUnsigned int type, @FFMNullable @FFMPointer long attrib_list);
+    }
 
     public static final int
         EGL_SYNC_TYPE_KHR     = 0x30F7,
@@ -27,35 +39,16 @@ public class NVStreamSync {
 
     /** {@code EGLSyncKHR eglCreateStreamSyncNV(EGLDisplay dpy, EGLStreamKHR stream, EGLenum type, EGLint const * attrib_list)} */
     public static long neglCreateStreamSyncNV(long dpy, long stream, int type, long attrib_list) {
-        long __functionAddress = EGL.getCapabilities().eglCreateStreamSyncNV;
-        if (CHECKS) {
-            check(__functionAddress);
-            check(dpy);
-            check(stream);
-        }
-        return callPPPP(dpy, stream, type, attrib_list, __functionAddress);
+        var __functionAddress = EGL.getCapabilities().eglCreateStreamSyncNV;
+        return $.CreateStreamSyncNV(__functionAddress, dpy, stream, type, attrib_list);
     }
 
     /** {@code EGLSyncKHR eglCreateStreamSyncNV(EGLDisplay dpy, EGLStreamKHR stream, EGLenum type, EGLint const * attrib_list)} */
-    @NativeType("EGLSyncKHR")
-    public static long eglCreateStreamSyncNV(@NativeType("EGLDisplay") long dpy, @NativeType("EGLStreamKHR") long stream, @NativeType("EGLenum") int type, @NativeType("EGLint const *") IntBuffer attrib_list) {
+    public static @NativeType("EGLSyncKHR") long eglCreateStreamSyncNV(@NativeType("EGLDisplay") long dpy, @NativeType("EGLStreamKHR") long stream, @NativeType("EGLenum") int type, @Nullable @NativeType("EGLint const *") IntBuffer attrib_list) {
         if (CHECKS) {
-            checkNT(attrib_list, EGL10.EGL_NONE);
+            checkNTSafe(attrib_list, EGL10.EGL_NONE);
         }
-        return neglCreateStreamSyncNV(dpy, stream, type, memAddress(attrib_list));
-    }
-
-    /** {@code EGLSyncKHR eglCreateStreamSyncNV(EGLDisplay dpy, EGLStreamKHR stream, EGLenum type, EGLint const * attrib_list)} */
-    @NativeType("EGLSyncKHR")
-    public static long eglCreateStreamSyncNV(@NativeType("EGLDisplay") long dpy, @NativeType("EGLStreamKHR") long stream, @NativeType("EGLenum") int type, @NativeType("EGLint const *") int[] attrib_list) {
-        long __functionAddress = EGL.getCapabilities().eglCreateStreamSyncNV;
-        if (CHECKS) {
-            check(__functionAddress);
-            check(dpy);
-            check(stream);
-            checkNT(attrib_list, EGL10.EGL_NONE);
-        }
-        return callPPPP(dpy, stream, type, attrib_list, __functionAddress);
+        return neglCreateStreamSyncNV(dpy, stream, type, memAddressSafe(attrib_list));
     }
 
 }

@@ -13,7 +13,6 @@ import org.lwjgl.*;
 import org.lwjgl.system.*;
 
 import static org.lwjgl.system.MemoryUtil.*;
-import static org.lwjgl.system.MemoryStack.*;
 
 /**
  * <pre><code>
@@ -44,7 +43,7 @@ public class VkPhysicalDeviceFragmentDensityMapPropertiesEXT extends Struct<VkPh
     static {
         VkExtent2D.createSafe(NULL);
 
-        Layout layout = __struct(
+        var layout = __struct(
             __member(4),
             __member(POINTER_SIZE),
             __member(VkExtent2D.SIZEOF, VkExtent2D.ALIGNOF),
@@ -78,25 +77,23 @@ public class VkPhysicalDeviceFragmentDensityMapPropertiesEXT extends Struct<VkPh
      * <p>The created instance holds a strong reference to the container object.</p>
      */
     public VkPhysicalDeviceFragmentDensityMapPropertiesEXT(ByteBuffer container) {
-        super(memAddress(container), __checkContainer(container, SIZEOF));
+        __checkContainer(container, SIZEOF);
+        super(memAddress(container), container);
     }
 
     @Override
     public int sizeof() { return SIZEOF; }
 
     /** @return the value of the {@code sType} field. */
-    @NativeType("VkStructureType")
-    public int sType() { return nsType(address()); }
+    public @NativeType("VkStructureType") int sType() { return nsType(address()); }
     /** @return the value of the {@code pNext} field. */
-    @NativeType("void *")
-    public long pNext() { return npNext(address()); }
+    public @NativeType("void *") long pNext() { return npNext(address()); }
     /** @return a {@link VkExtent2D} view of the {@code minFragmentDensityTexelSize} field. */
     public VkExtent2D minFragmentDensityTexelSize() { return nminFragmentDensityTexelSize(address()); }
     /** @return a {@link VkExtent2D} view of the {@code maxFragmentDensityTexelSize} field. */
     public VkExtent2D maxFragmentDensityTexelSize() { return nmaxFragmentDensityTexelSize(address()); }
     /** @return the value of the {@code fragmentDensityInvocations} field. */
-    @NativeType("VkBool32")
-    public boolean fragmentDensityInvocations() { return nfragmentDensityInvocations(address()) != 0; }
+    public @NativeType("VkBool32") boolean fragmentDensityInvocations() { return nfragmentDensityInvocations(address()) != 0; }
 
     /** Sets the specified value to the {@code sType} field. */
     public VkPhysicalDeviceFragmentDensityMapPropertiesEXT sType(@NativeType("VkStructureType") int value) { nsType(address(), value); return this; }
@@ -112,7 +109,6 @@ public class VkPhysicalDeviceFragmentDensityMapPropertiesEXT extends Struct<VkPh
     ) {
         sType(sType);
         pNext(pNext);
-
         return this;
     }
 
@@ -142,7 +138,7 @@ public class VkPhysicalDeviceFragmentDensityMapPropertiesEXT extends Struct<VkPh
 
     /** Returns a new {@code VkPhysicalDeviceFragmentDensityMapPropertiesEXT} instance allocated with {@link BufferUtils}. */
     public static VkPhysicalDeviceFragmentDensityMapPropertiesEXT create() {
-        ByteBuffer container = BufferUtils.createByteBuffer(SIZEOF);
+        var container = BufferUtils.createByteBuffer(SIZEOF);
         return new VkPhysicalDeviceFragmentDensityMapPropertiesEXT(memAddress(container), container);
     }
 
@@ -180,7 +176,7 @@ public class VkPhysicalDeviceFragmentDensityMapPropertiesEXT extends Struct<VkPh
      * @param capacity the buffer capacity
      */
     public static VkPhysicalDeviceFragmentDensityMapPropertiesEXT.Buffer create(int capacity) {
-        ByteBuffer container = __create(capacity, SIZEOF);
+        var container = __create(capacity, SIZEOF);
         return new Buffer(memAddress(container), container, -1, 0, capacity, capacity);
     }
 
@@ -239,15 +235,15 @@ public class VkPhysicalDeviceFragmentDensityMapPropertiesEXT extends Struct<VkPh
 
     // -----------------------------------
 
-    /** Unsafe version of {@link #sType}. */
+    /** Unsafe version of {@link #sType() sType}. */
     public static int nsType(long struct) { return memGetInt(struct + VkPhysicalDeviceFragmentDensityMapPropertiesEXT.STYPE); }
-    /** Unsafe version of {@link #pNext}. */
+    /** Unsafe version of {@link #pNext() pNext}. */
     public static long npNext(long struct) { return memGetAddress(struct + VkPhysicalDeviceFragmentDensityMapPropertiesEXT.PNEXT); }
-    /** Unsafe version of {@link #minFragmentDensityTexelSize}. */
+    /** Unsafe version of {@link #minFragmentDensityTexelSize() minFragmentDensityTexelSize}. */
     public static VkExtent2D nminFragmentDensityTexelSize(long struct) { return VkExtent2D.create(struct + VkPhysicalDeviceFragmentDensityMapPropertiesEXT.MINFRAGMENTDENSITYTEXELSIZE); }
-    /** Unsafe version of {@link #maxFragmentDensityTexelSize}. */
+    /** Unsafe version of {@link #maxFragmentDensityTexelSize() maxFragmentDensityTexelSize}. */
     public static VkExtent2D nmaxFragmentDensityTexelSize(long struct) { return VkExtent2D.create(struct + VkPhysicalDeviceFragmentDensityMapPropertiesEXT.MAXFRAGMENTDENSITYTEXELSIZE); }
-    /** Unsafe version of {@link #fragmentDensityInvocations}. */
+    /** Unsafe version of {@link #fragmentDensityInvocations() fragmentDensityInvocations}. */
     public static int nfragmentDensityInvocations(long struct) { return memGetInt(struct + VkPhysicalDeviceFragmentDensityMapPropertiesEXT.FRAGMENTDENSITYINVOCATIONS); }
 
     /** Unsafe version of {@link #sType(int) sType}. */
@@ -299,18 +295,15 @@ public class VkPhysicalDeviceFragmentDensityMapPropertiesEXT extends Struct<VkPh
         }
 
         /** @return the value of the {@code sType} field. */
-        @NativeType("VkStructureType")
-        public int sType() { return VkPhysicalDeviceFragmentDensityMapPropertiesEXT.nsType(address()); }
+        public @NativeType("VkStructureType") int sType() { return VkPhysicalDeviceFragmentDensityMapPropertiesEXT.nsType(address()); }
         /** @return the value of the {@code pNext} field. */
-        @NativeType("void *")
-        public long pNext() { return VkPhysicalDeviceFragmentDensityMapPropertiesEXT.npNext(address()); }
+        public @NativeType("void *") long pNext() { return VkPhysicalDeviceFragmentDensityMapPropertiesEXT.npNext(address()); }
         /** @return a {@link VkExtent2D} view of the {@code minFragmentDensityTexelSize} field. */
         public VkExtent2D minFragmentDensityTexelSize() { return VkPhysicalDeviceFragmentDensityMapPropertiesEXT.nminFragmentDensityTexelSize(address()); }
         /** @return a {@link VkExtent2D} view of the {@code maxFragmentDensityTexelSize} field. */
         public VkExtent2D maxFragmentDensityTexelSize() { return VkPhysicalDeviceFragmentDensityMapPropertiesEXT.nmaxFragmentDensityTexelSize(address()); }
         /** @return the value of the {@code fragmentDensityInvocations} field. */
-        @NativeType("VkBool32")
-        public boolean fragmentDensityInvocations() { return VkPhysicalDeviceFragmentDensityMapPropertiesEXT.nfragmentDensityInvocations(address()) != 0; }
+        public @NativeType("VkBool32") boolean fragmentDensityInvocations() { return VkPhysicalDeviceFragmentDensityMapPropertiesEXT.nfragmentDensityInvocations(address()) != 0; }
 
         /** Sets the specified value to the {@code sType} field. */
         public VkPhysicalDeviceFragmentDensityMapPropertiesEXT.Buffer sType(@NativeType("VkStructureType") int value) { VkPhysicalDeviceFragmentDensityMapPropertiesEXT.nsType(address(), value); return this; }

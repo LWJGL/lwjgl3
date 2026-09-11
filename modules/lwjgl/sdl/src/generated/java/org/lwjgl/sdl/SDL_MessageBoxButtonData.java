@@ -14,7 +14,6 @@ import org.lwjgl.system.*;
 
 import static org.lwjgl.system.Checks.*;
 import static org.lwjgl.system.MemoryUtil.*;
-import static org.lwjgl.system.MemoryStack.*;
 
 /**
  * <pre>{@code
@@ -39,7 +38,7 @@ public class SDL_MessageBoxButtonData extends Struct<SDL_MessageBoxButtonData> i
         TEXT;
 
     static {
-        Layout layout = __struct(
+        var layout = __struct(
             __member(4),
             __member(4),
             __member(POINTER_SIZE)
@@ -69,23 +68,21 @@ public class SDL_MessageBoxButtonData extends Struct<SDL_MessageBoxButtonData> i
      * <p>The created instance holds a strong reference to the container object.</p>
      */
     public SDL_MessageBoxButtonData(ByteBuffer container) {
-        super(memAddress(container), __checkContainer(container, SIZEOF));
+        __checkContainer(container, SIZEOF);
+        super(memAddress(container), container);
     }
 
     @Override
     public int sizeof() { return SIZEOF; }
 
     /** @return the value of the {@code flags} field. */
-    @NativeType("SDL_MessageBoxButtonFlags")
-    public int flags() { return nflags(address()); }
+    public @NativeType("SDL_MessageBoxButtonFlags") int flags() { return nflags(address()); }
     /** @return the value of the {@code buttonID} field. */
     public int buttonID() { return nbuttonID(address()); }
     /** @return a {@link ByteBuffer} view of the null-terminated string pointed to by the {@code text} field. */
-    @NativeType("char const *")
-    public ByteBuffer text() { return ntext(address()); }
+    public @NativeType("char const *") ByteBuffer text() { return ntext(address()); }
     /** @return the null-terminated string pointed to by the {@code text} field. */
-    @NativeType("char const *")
-    public String textString() { return ntextString(address()); }
+    public @NativeType("char const *") String textString() { return ntextString(address()); }
 
     /** Sets the specified value to the {@code flags} field. */
     public SDL_MessageBoxButtonData flags(@NativeType("SDL_MessageBoxButtonFlags") int value) { nflags(address(), value); return this; }
@@ -103,7 +100,6 @@ public class SDL_MessageBoxButtonData extends Struct<SDL_MessageBoxButtonData> i
         flags(flags);
         buttonID(buttonID);
         text(text);
-
         return this;
     }
 
@@ -133,7 +129,7 @@ public class SDL_MessageBoxButtonData extends Struct<SDL_MessageBoxButtonData> i
 
     /** Returns a new {@code SDL_MessageBoxButtonData} instance allocated with {@link BufferUtils}. */
     public static SDL_MessageBoxButtonData create() {
-        ByteBuffer container = BufferUtils.createByteBuffer(SIZEOF);
+        var container = BufferUtils.createByteBuffer(SIZEOF);
         return new SDL_MessageBoxButtonData(memAddress(container), container);
     }
 
@@ -171,7 +167,7 @@ public class SDL_MessageBoxButtonData extends Struct<SDL_MessageBoxButtonData> i
      * @param capacity the buffer capacity
      */
     public static SDL_MessageBoxButtonData.Buffer create(int capacity) {
-        ByteBuffer container = __create(capacity, SIZEOF);
+        var container = __create(capacity, SIZEOF);
         return new Buffer(memAddress(container), container, -1, 0, capacity, capacity);
     }
 
@@ -230,13 +226,13 @@ public class SDL_MessageBoxButtonData extends Struct<SDL_MessageBoxButtonData> i
 
     // -----------------------------------
 
-    /** Unsafe version of {@link #flags}. */
+    /** Unsafe version of {@link #flags() flags}. */
     public static int nflags(long struct) { return memGetInt(struct + SDL_MessageBoxButtonData.FLAGS); }
-    /** Unsafe version of {@link #buttonID}. */
+    /** Unsafe version of {@link #buttonID() buttonID}. */
     public static int nbuttonID(long struct) { return memGetInt(struct + SDL_MessageBoxButtonData.BUTTONID); }
-    /** Unsafe version of {@link #text}. */
+    /** Unsafe version of {@link #text() text}. */
     public static ByteBuffer ntext(long struct) { return memByteBufferNT1(memGetAddress(struct + SDL_MessageBoxButtonData.TEXT)); }
-    /** Unsafe version of {@link #textString}. */
+    /** Unsafe version of {@link #textString() textString}. */
     public static String ntextString(long struct) { return memUTF8(memGetAddress(struct + SDL_MessageBoxButtonData.TEXT)); }
 
     /** Unsafe version of {@link #flags(int) flags}. */
@@ -245,7 +241,9 @@ public class SDL_MessageBoxButtonData extends Struct<SDL_MessageBoxButtonData> i
     public static void nbuttonID(long struct, int value) { memPutInt(struct + SDL_MessageBoxButtonData.BUTTONID, value); }
     /** Unsafe version of {@link #text(ByteBuffer) text}. */
     public static void ntext(long struct, ByteBuffer value) {
-        if (CHECKS) { checkNT1(value); }
+        if (CHECKS) {
+            checkNT1(value);
+        }
         memPutAddress(struct + SDL_MessageBoxButtonData.TEXT, memAddress(value));
     }
 
@@ -302,16 +300,13 @@ public class SDL_MessageBoxButtonData extends Struct<SDL_MessageBoxButtonData> i
         }
 
         /** @return the value of the {@code flags} field. */
-        @NativeType("SDL_MessageBoxButtonFlags")
-        public int flags() { return SDL_MessageBoxButtonData.nflags(address()); }
+        public @NativeType("SDL_MessageBoxButtonFlags") int flags() { return SDL_MessageBoxButtonData.nflags(address()); }
         /** @return the value of the {@code buttonID} field. */
         public int buttonID() { return SDL_MessageBoxButtonData.nbuttonID(address()); }
         /** @return a {@link ByteBuffer} view of the null-terminated string pointed to by the {@code text} field. */
-        @NativeType("char const *")
-        public ByteBuffer text() { return SDL_MessageBoxButtonData.ntext(address()); }
+        public @NativeType("char const *") ByteBuffer text() { return SDL_MessageBoxButtonData.ntext(address()); }
         /** @return the null-terminated string pointed to by the {@code text} field. */
-        @NativeType("char const *")
-        public String textString() { return SDL_MessageBoxButtonData.ntextString(address()); }
+        public @NativeType("char const *") String textString() { return SDL_MessageBoxButtonData.ntextString(address()); }
 
         /** Sets the specified value to the {@code flags} field. */
         public SDL_MessageBoxButtonData.Buffer flags(@NativeType("SDL_MessageBoxButtonFlags") int value) { SDL_MessageBoxButtonData.nflags(address(), value); return this; }

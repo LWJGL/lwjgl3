@@ -7,15 +7,32 @@ package org.lwjgl.vulkan;
 
 import org.jspecify.annotations.*;
 
+import java.lang.foreign.*;
 import java.nio.*;
 
 import org.lwjgl.system.*;
+import org.lwjgl.system.Struct;
+import org.lwjgl.system.ffm.*;
 
 import static org.lwjgl.system.Checks.*;
-import static org.lwjgl.system.JNI.*;
 import static org.lwjgl.system.MemoryUtil.*;
+import static org.lwjgl.system.ffm.FFM.*;
 
 public class AMDXShaderEnqueue {
+
+    public static final Binding $ = ffmGenerate(Binding.class, VK.LIBRARY_CONFIG);
+
+    @FFMFunctionAddress
+    @FFMPrefix("vk")
+    public interface Binding {
+        int CreateExecutionGraphPipelinesAMDX(MemorySegment __functionAddress, @FFMPointer long device, long pipelineCache, @FFMUnsigned int createInfoCount, @FFMPointer long pCreateInfos, @FFMNullable @FFMPointer long pAllocator, @FFMPointer long pPipelines);
+        int GetExecutionGraphPipelineScratchSizeAMDX(MemorySegment __functionAddress, @FFMPointer long device, long executionGraph, @FFMPointer long pSizeInfo);
+        int GetExecutionGraphPipelineNodeIndexAMDX(MemorySegment __functionAddress, @FFMPointer long device, long executionGraph, @FFMPointer long pNodeInfo, @FFMPointer long pNodeIndex);
+        void CmdInitializeGraphScratchMemoryAMDX(MemorySegment __functionAddress, @FFMPointer long commandBuffer, long executionGraph, long scratch, long scratchSize);
+        void CmdDispatchGraphAMDX(MemorySegment __functionAddress, @FFMPointer long commandBuffer, long scratch, long scratchSize, @FFMPointer long pCountInfo);
+        void CmdDispatchGraphIndirectAMDX(MemorySegment __functionAddress, @FFMPointer long commandBuffer, long scratch, long scratchSize, @FFMPointer long pCountInfo);
+        void CmdDispatchGraphIndirectCountAMDX(MemorySegment __functionAddress, @FFMPointer long commandBuffer, long scratch, long scratchSize, long countInfo);
+    }
 
     public static final int VK_AMDX_SHADER_ENQUEUE_SPEC_VERSION = 2;
 
@@ -46,17 +63,15 @@ public class AMDXShaderEnqueue {
 
     /** {@code VkResult vkCreateExecutionGraphPipelinesAMDX(VkDevice device, VkPipelineCache pipelineCache, uint32_t createInfoCount, VkExecutionGraphPipelineCreateInfoAMDX const * pCreateInfos, VkAllocationCallbacks const * pAllocator, VkPipeline * pPipelines)} */
     public static int nvkCreateExecutionGraphPipelinesAMDX(VkDevice device, long pipelineCache, int createInfoCount, long pCreateInfos, long pAllocator, long pPipelines) {
-        long __functionAddress = device.getCapabilities().vkCreateExecutionGraphPipelinesAMDX;
+        var __functionAddress = device.capabilities().vkCreateExecutionGraphPipelinesAMDX;
         if (CHECKS) {
-            check(__functionAddress);
             Struct.validate(pCreateInfos, createInfoCount, VkExecutionGraphPipelineCreateInfoAMDX.SIZEOF, VkExecutionGraphPipelineCreateInfoAMDX::validate);
         }
-        return callPJPPPI(device.address(), pipelineCache, createInfoCount, pCreateInfos, pAllocator, pPipelines, __functionAddress);
+        return $.CreateExecutionGraphPipelinesAMDX(__functionAddress, device.address(), pipelineCache, createInfoCount, pCreateInfos, pAllocator, pPipelines);
     }
 
     /** {@code VkResult vkCreateExecutionGraphPipelinesAMDX(VkDevice device, VkPipelineCache pipelineCache, uint32_t createInfoCount, VkExecutionGraphPipelineCreateInfoAMDX const * pCreateInfos, VkAllocationCallbacks const * pAllocator, VkPipeline * pPipelines)} */
-    @NativeType("VkResult")
-    public static int vkCreateExecutionGraphPipelinesAMDX(VkDevice device, @NativeType("VkPipelineCache") long pipelineCache, @NativeType("VkExecutionGraphPipelineCreateInfoAMDX const *") VkExecutionGraphPipelineCreateInfoAMDX.Buffer pCreateInfos, @NativeType("VkAllocationCallbacks const *") @Nullable VkAllocationCallbacks pAllocator, @NativeType("VkPipeline *") LongBuffer pPipelines) {
+    public static @NativeType("VkResult") int vkCreateExecutionGraphPipelinesAMDX(VkDevice device, @NativeType("VkPipelineCache") long pipelineCache, @NativeType("VkExecutionGraphPipelineCreateInfoAMDX const *") VkExecutionGraphPipelineCreateInfoAMDX.Buffer pCreateInfos, @Nullable @NativeType("VkAllocationCallbacks const *") VkAllocationCallbacks pAllocator, @NativeType("VkPipeline *") LongBuffer pPipelines) {
         if (CHECKS) {
             check(pPipelines, pCreateInfos.remaining());
         }
@@ -67,16 +82,12 @@ public class AMDXShaderEnqueue {
 
     /** {@code VkResult vkGetExecutionGraphPipelineScratchSizeAMDX(VkDevice device, VkPipeline executionGraph, VkExecutionGraphPipelineScratchSizeAMDX * pSizeInfo)} */
     public static int nvkGetExecutionGraphPipelineScratchSizeAMDX(VkDevice device, long executionGraph, long pSizeInfo) {
-        long __functionAddress = device.getCapabilities().vkGetExecutionGraphPipelineScratchSizeAMDX;
-        if (CHECKS) {
-            check(__functionAddress);
-        }
-        return callPJPI(device.address(), executionGraph, pSizeInfo, __functionAddress);
+        var __functionAddress = device.capabilities().vkGetExecutionGraphPipelineScratchSizeAMDX;
+        return $.GetExecutionGraphPipelineScratchSizeAMDX(__functionAddress, device.address(), executionGraph, pSizeInfo);
     }
 
     /** {@code VkResult vkGetExecutionGraphPipelineScratchSizeAMDX(VkDevice device, VkPipeline executionGraph, VkExecutionGraphPipelineScratchSizeAMDX * pSizeInfo)} */
-    @NativeType("VkResult")
-    public static int vkGetExecutionGraphPipelineScratchSizeAMDX(VkDevice device, @NativeType("VkPipeline") long executionGraph, @NativeType("VkExecutionGraphPipelineScratchSizeAMDX *") VkExecutionGraphPipelineScratchSizeAMDX pSizeInfo) {
+    public static @NativeType("VkResult") int vkGetExecutionGraphPipelineScratchSizeAMDX(VkDevice device, @NativeType("VkPipeline") long executionGraph, @NativeType("VkExecutionGraphPipelineScratchSizeAMDX *") VkExecutionGraphPipelineScratchSizeAMDX pSizeInfo) {
         return nvkGetExecutionGraphPipelineScratchSizeAMDX(device, executionGraph, pSizeInfo.address());
     }
 
@@ -84,16 +95,12 @@ public class AMDXShaderEnqueue {
 
     /** {@code VkResult vkGetExecutionGraphPipelineNodeIndexAMDX(VkDevice device, VkPipeline executionGraph, VkPipelineShaderStageNodeCreateInfoAMDX const * pNodeInfo, uint32_t * pNodeIndex)} */
     public static int nvkGetExecutionGraphPipelineNodeIndexAMDX(VkDevice device, long executionGraph, long pNodeInfo, long pNodeIndex) {
-        long __functionAddress = device.getCapabilities().vkGetExecutionGraphPipelineNodeIndexAMDX;
-        if (CHECKS) {
-            check(__functionAddress);
-        }
-        return callPJPPI(device.address(), executionGraph, pNodeInfo, pNodeIndex, __functionAddress);
+        var __functionAddress = device.capabilities().vkGetExecutionGraphPipelineNodeIndexAMDX;
+        return $.GetExecutionGraphPipelineNodeIndexAMDX(__functionAddress, device.address(), executionGraph, pNodeInfo, pNodeIndex);
     }
 
     /** {@code VkResult vkGetExecutionGraphPipelineNodeIndexAMDX(VkDevice device, VkPipeline executionGraph, VkPipelineShaderStageNodeCreateInfoAMDX const * pNodeInfo, uint32_t * pNodeIndex)} */
-    @NativeType("VkResult")
-    public static int vkGetExecutionGraphPipelineNodeIndexAMDX(VkDevice device, @NativeType("VkPipeline") long executionGraph, @NativeType("VkPipelineShaderStageNodeCreateInfoAMDX const *") VkPipelineShaderStageNodeCreateInfoAMDX pNodeInfo, @NativeType("uint32_t *") IntBuffer pNodeIndex) {
+    public static @NativeType("VkResult") int vkGetExecutionGraphPipelineNodeIndexAMDX(VkDevice device, @NativeType("VkPipeline") long executionGraph, @NativeType("VkPipelineShaderStageNodeCreateInfoAMDX const *") VkPipelineShaderStageNodeCreateInfoAMDX pNodeInfo, @NativeType("uint32_t *") IntBuffer pNodeIndex) {
         if (CHECKS) {
             check(pNodeIndex, 1);
         }
@@ -104,22 +111,16 @@ public class AMDXShaderEnqueue {
 
     /** {@code void vkCmdInitializeGraphScratchMemoryAMDX(VkCommandBuffer commandBuffer, VkPipeline executionGraph, VkDeviceAddress scratch, VkDeviceSize scratchSize)} */
     public static void vkCmdInitializeGraphScratchMemoryAMDX(VkCommandBuffer commandBuffer, @NativeType("VkPipeline") long executionGraph, @NativeType("VkDeviceAddress") long scratch, @NativeType("VkDeviceSize") long scratchSize) {
-        long __functionAddress = commandBuffer.getCapabilities().vkCmdInitializeGraphScratchMemoryAMDX;
-        if (CHECKS) {
-            check(__functionAddress);
-        }
-        callPJJJV(commandBuffer.address(), executionGraph, scratch, scratchSize, __functionAddress);
+        var __functionAddress = commandBuffer.capabilities().vkCmdInitializeGraphScratchMemoryAMDX;
+        $.CmdInitializeGraphScratchMemoryAMDX(__functionAddress, commandBuffer.address(), executionGraph, scratch, scratchSize);
     }
 
     // --- [ vkCmdDispatchGraphAMDX ] ---
 
     /** {@code void vkCmdDispatchGraphAMDX(VkCommandBuffer commandBuffer, VkDeviceAddress scratch, VkDeviceSize scratchSize, VkDispatchGraphCountInfoAMDX const * pCountInfo)} */
     public static void nvkCmdDispatchGraphAMDX(VkCommandBuffer commandBuffer, long scratch, long scratchSize, long pCountInfo) {
-        long __functionAddress = commandBuffer.getCapabilities().vkCmdDispatchGraphAMDX;
-        if (CHECKS) {
-            check(__functionAddress);
-        }
-        callPJJPV(commandBuffer.address(), scratch, scratchSize, pCountInfo, __functionAddress);
+        var __functionAddress = commandBuffer.capabilities().vkCmdDispatchGraphAMDX;
+        $.CmdDispatchGraphAMDX(__functionAddress, commandBuffer.address(), scratch, scratchSize, pCountInfo);
     }
 
     /** {@code void vkCmdDispatchGraphAMDX(VkCommandBuffer commandBuffer, VkDeviceAddress scratch, VkDeviceSize scratchSize, VkDispatchGraphCountInfoAMDX const * pCountInfo)} */
@@ -131,11 +132,8 @@ public class AMDXShaderEnqueue {
 
     /** {@code void vkCmdDispatchGraphIndirectAMDX(VkCommandBuffer commandBuffer, VkDeviceAddress scratch, VkDeviceSize scratchSize, VkDispatchGraphCountInfoAMDX const * pCountInfo)} */
     public static void nvkCmdDispatchGraphIndirectAMDX(VkCommandBuffer commandBuffer, long scratch, long scratchSize, long pCountInfo) {
-        long __functionAddress = commandBuffer.getCapabilities().vkCmdDispatchGraphIndirectAMDX;
-        if (CHECKS) {
-            check(__functionAddress);
-        }
-        callPJJPV(commandBuffer.address(), scratch, scratchSize, pCountInfo, __functionAddress);
+        var __functionAddress = commandBuffer.capabilities().vkCmdDispatchGraphIndirectAMDX;
+        $.CmdDispatchGraphIndirectAMDX(__functionAddress, commandBuffer.address(), scratch, scratchSize, pCountInfo);
     }
 
     /** {@code void vkCmdDispatchGraphIndirectAMDX(VkCommandBuffer commandBuffer, VkDeviceAddress scratch, VkDeviceSize scratchSize, VkDispatchGraphCountInfoAMDX const * pCountInfo)} */
@@ -147,34 +145,8 @@ public class AMDXShaderEnqueue {
 
     /** {@code void vkCmdDispatchGraphIndirectCountAMDX(VkCommandBuffer commandBuffer, VkDeviceAddress scratch, VkDeviceSize scratchSize, VkDeviceAddress countInfo)} */
     public static void vkCmdDispatchGraphIndirectCountAMDX(VkCommandBuffer commandBuffer, @NativeType("VkDeviceAddress") long scratch, @NativeType("VkDeviceSize") long scratchSize, @NativeType("VkDeviceAddress") long countInfo) {
-        long __functionAddress = commandBuffer.getCapabilities().vkCmdDispatchGraphIndirectCountAMDX;
-        if (CHECKS) {
-            check(__functionAddress);
-        }
-        callPJJJV(commandBuffer.address(), scratch, scratchSize, countInfo, __functionAddress);
-    }
-
-    /** {@code VkResult vkCreateExecutionGraphPipelinesAMDX(VkDevice device, VkPipelineCache pipelineCache, uint32_t createInfoCount, VkExecutionGraphPipelineCreateInfoAMDX const * pCreateInfos, VkAllocationCallbacks const * pAllocator, VkPipeline * pPipelines)} */
-    @NativeType("VkResult")
-    public static int vkCreateExecutionGraphPipelinesAMDX(VkDevice device, @NativeType("VkPipelineCache") long pipelineCache, @NativeType("VkExecutionGraphPipelineCreateInfoAMDX const *") VkExecutionGraphPipelineCreateInfoAMDX.Buffer pCreateInfos, @NativeType("VkAllocationCallbacks const *") @Nullable VkAllocationCallbacks pAllocator, @NativeType("VkPipeline *") long[] pPipelines) {
-        long __functionAddress = device.getCapabilities().vkCreateExecutionGraphPipelinesAMDX;
-        if (CHECKS) {
-            check(__functionAddress);
-            check(pPipelines, pCreateInfos.remaining());
-            Struct.validate(pCreateInfos.address(), pCreateInfos.remaining(), VkExecutionGraphPipelineCreateInfoAMDX.SIZEOF, VkExecutionGraphPipelineCreateInfoAMDX::validate);
-        }
-        return callPJPPPI(device.address(), pipelineCache, pCreateInfos.remaining(), pCreateInfos.address(), memAddressSafe(pAllocator), pPipelines, __functionAddress);
-    }
-
-    /** {@code VkResult vkGetExecutionGraphPipelineNodeIndexAMDX(VkDevice device, VkPipeline executionGraph, VkPipelineShaderStageNodeCreateInfoAMDX const * pNodeInfo, uint32_t * pNodeIndex)} */
-    @NativeType("VkResult")
-    public static int vkGetExecutionGraphPipelineNodeIndexAMDX(VkDevice device, @NativeType("VkPipeline") long executionGraph, @NativeType("VkPipelineShaderStageNodeCreateInfoAMDX const *") VkPipelineShaderStageNodeCreateInfoAMDX pNodeInfo, @NativeType("uint32_t *") int[] pNodeIndex) {
-        long __functionAddress = device.getCapabilities().vkGetExecutionGraphPipelineNodeIndexAMDX;
-        if (CHECKS) {
-            check(__functionAddress);
-            check(pNodeIndex, 1);
-        }
-        return callPJPPI(device.address(), executionGraph, pNodeInfo.address(), pNodeIndex, __functionAddress);
+        var __functionAddress = commandBuffer.capabilities().vkCmdDispatchGraphIndirectCountAMDX;
+        $.CmdDispatchGraphIndirectCountAMDX(__functionAddress, commandBuffer.address(), scratch, scratchSize, countInfo);
     }
 
 }

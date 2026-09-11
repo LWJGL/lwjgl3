@@ -34,7 +34,7 @@ public class VkMemoryType extends Struct<VkMemoryType> {
         HEAPINDEX;
 
     static {
-        Layout layout = __struct(
+        var layout = __struct(
             __member(4),
             __member(4)
         );
@@ -62,18 +62,17 @@ public class VkMemoryType extends Struct<VkMemoryType> {
      * <p>The created instance holds a strong reference to the container object.</p>
      */
     public VkMemoryType(ByteBuffer container) {
-        super(memAddress(container), __checkContainer(container, SIZEOF));
+        __checkContainer(container, SIZEOF);
+        super(memAddress(container), container);
     }
 
     @Override
     public int sizeof() { return SIZEOF; }
 
     /** @return the value of the {@code propertyFlags} field. */
-    @NativeType("VkMemoryPropertyFlags")
-    public int propertyFlags() { return npropertyFlags(address()); }
+    public @NativeType("VkMemoryPropertyFlags") int propertyFlags() { return npropertyFlags(address()); }
     /** @return the value of the {@code heapIndex} field. */
-    @NativeType("uint32_t")
-    public int heapIndex() { return nheapIndex(address()); }
+    public @NativeType("uint32_t") int heapIndex() { return nheapIndex(address()); }
 
     // -----------------------------------
 
@@ -104,9 +103,9 @@ public class VkMemoryType extends Struct<VkMemoryType> {
 
     // -----------------------------------
 
-    /** Unsafe version of {@link #propertyFlags}. */
+    /** Unsafe version of {@link #propertyFlags() propertyFlags}. */
     public static int npropertyFlags(long struct) { return memGetInt(struct + VkMemoryType.PROPERTYFLAGS); }
-    /** Unsafe version of {@link #heapIndex}. */
+    /** Unsafe version of {@link #heapIndex() heapIndex}. */
     public static int nheapIndex(long struct) { return memGetInt(struct + VkMemoryType.HEAPINDEX); }
 
     // -----------------------------------
@@ -153,11 +152,9 @@ public class VkMemoryType extends Struct<VkMemoryType> {
         }
 
         /** @return the value of the {@code propertyFlags} field. */
-        @NativeType("VkMemoryPropertyFlags")
-        public int propertyFlags() { return VkMemoryType.npropertyFlags(address()); }
+        public @NativeType("VkMemoryPropertyFlags") int propertyFlags() { return VkMemoryType.npropertyFlags(address()); }
         /** @return the value of the {@code heapIndex} field. */
-        @NativeType("uint32_t")
-        public int heapIndex() { return VkMemoryType.nheapIndex(address()); }
+        public @NativeType("uint32_t") int heapIndex() { return VkMemoryType.nheapIndex(address()); }
 
     }
 

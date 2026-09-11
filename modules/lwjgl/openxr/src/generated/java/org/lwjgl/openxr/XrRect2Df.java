@@ -13,7 +13,6 @@ import org.lwjgl.*;
 import org.lwjgl.system.*;
 
 import static org.lwjgl.system.MemoryUtil.*;
-import static org.lwjgl.system.MemoryStack.*;
 
 /**
  * <pre><code>
@@ -39,7 +38,7 @@ public class XrRect2Df extends Struct<XrRect2Df> implements NativeResource {
         XrOffset2Df.createSafe(NULL);
         XrExtent2Df.createSafe(NULL);
 
-        Layout layout = __struct(
+        var layout = __struct(
             __member(XrOffset2Df.SIZEOF, XrOffset2Df.ALIGNOF),
             __member(XrExtent2Df.SIZEOF, XrExtent2Df.ALIGNOF)
         );
@@ -67,7 +66,8 @@ public class XrRect2Df extends Struct<XrRect2Df> implements NativeResource {
      * <p>The created instance holds a strong reference to the container object.</p>
      */
     public XrRect2Df(ByteBuffer container) {
-        super(memAddress(container), __checkContainer(container, SIZEOF));
+        __checkContainer(container, SIZEOF);
+        super(memAddress(container), container);
     }
 
     @Override
@@ -94,7 +94,6 @@ public class XrRect2Df extends Struct<XrRect2Df> implements NativeResource {
     ) {
         offset(offset);
         extent(extent);
-
         return this;
     }
 
@@ -124,7 +123,7 @@ public class XrRect2Df extends Struct<XrRect2Df> implements NativeResource {
 
     /** Returns a new {@code XrRect2Df} instance allocated with {@link BufferUtils}. */
     public static XrRect2Df create() {
-        ByteBuffer container = BufferUtils.createByteBuffer(SIZEOF);
+        var container = BufferUtils.createByteBuffer(SIZEOF);
         return new XrRect2Df(memAddress(container), container);
     }
 
@@ -162,7 +161,7 @@ public class XrRect2Df extends Struct<XrRect2Df> implements NativeResource {
      * @param capacity the buffer capacity
      */
     public static XrRect2Df.Buffer create(int capacity) {
-        ByteBuffer container = __create(capacity, SIZEOF);
+        var container = __create(capacity, SIZEOF);
         return new Buffer(memAddress(container), container, -1, 0, capacity, capacity);
     }
 
@@ -221,9 +220,9 @@ public class XrRect2Df extends Struct<XrRect2Df> implements NativeResource {
 
     // -----------------------------------
 
-    /** Unsafe version of {@link #offset}. */
+    /** Unsafe version of {@link #offset() offset}. */
     public static XrOffset2Df noffset(long struct) { return XrOffset2Df.create(struct + XrRect2Df.OFFSET); }
-    /** Unsafe version of {@link #extent}. */
+    /** Unsafe version of {@link #extent() extent}. */
     public static XrExtent2Df nextent(long struct) { return XrExtent2Df.create(struct + XrRect2Df.EXTENT); }
 
     /** Unsafe version of {@link #offset(XrOffset2Df) offset}. */

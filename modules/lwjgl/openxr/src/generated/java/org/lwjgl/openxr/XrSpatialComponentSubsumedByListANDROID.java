@@ -14,7 +14,6 @@ import org.lwjgl.system.*;
 
 import static org.lwjgl.system.Checks.*;
 import static org.lwjgl.system.MemoryUtil.*;
-import static org.lwjgl.system.MemoryStack.*;
 
 /**
  * <pre>{@code
@@ -41,7 +40,7 @@ public class XrSpatialComponentSubsumedByListANDROID extends Struct<XrSpatialCom
         SUBSUMEDUNIQUEIDS;
 
     static {
-        Layout layout = __struct(
+        var layout = __struct(
             __member(4),
             __member(POINTER_SIZE),
             __member(4),
@@ -73,24 +72,21 @@ public class XrSpatialComponentSubsumedByListANDROID extends Struct<XrSpatialCom
      * <p>The created instance holds a strong reference to the container object.</p>
      */
     public XrSpatialComponentSubsumedByListANDROID(ByteBuffer container) {
-        super(memAddress(container), __checkContainer(container, SIZEOF));
+        __checkContainer(container, SIZEOF);
+        super(memAddress(container), container);
     }
 
     @Override
     public int sizeof() { return SIZEOF; }
 
     /** @return the value of the {@code type} field. */
-    @NativeType("XrStructureType")
-    public int type() { return ntype(address()); }
+    public @NativeType("XrStructureType") int type() { return ntype(address()); }
     /** @return the value of the {@code next} field. */
-    @NativeType("void *")
-    public long next() { return nnext(address()); }
+    public @NativeType("void *") long next() { return nnext(address()); }
     /** @return the value of the {@code subsumedUniqueIdCount} field. */
-    @NativeType("uint32_t")
-    public int subsumedUniqueIdCount() { return nsubsumedUniqueIdCount(address()); }
+    public @NativeType("uint32_t") int subsumedUniqueIdCount() { return nsubsumedUniqueIdCount(address()); }
     /** @return a {@link LongBuffer} view of the data pointed to by the {@code subsumedUniqueIds} field. */
-    @NativeType("XrSpatialEntityIdEXT *")
-    public LongBuffer subsumedUniqueIds() { return nsubsumedUniqueIds(address()); }
+    public @NativeType("XrSpatialEntityIdEXT *") LongBuffer subsumedUniqueIds() { return nsubsumedUniqueIds(address()); }
 
     /** Sets the specified value to the {@code type} field. */
     public XrSpatialComponentSubsumedByListANDROID type(@NativeType("XrStructureType") int value) { ntype(address(), value); return this; }
@@ -110,7 +106,6 @@ public class XrSpatialComponentSubsumedByListANDROID extends Struct<XrSpatialCom
         type(type);
         next(next);
         subsumedUniqueIds(subsumedUniqueIds);
-
         return this;
     }
 
@@ -140,7 +135,7 @@ public class XrSpatialComponentSubsumedByListANDROID extends Struct<XrSpatialCom
 
     /** Returns a new {@code XrSpatialComponentSubsumedByListANDROID} instance allocated with {@link BufferUtils}. */
     public static XrSpatialComponentSubsumedByListANDROID create() {
-        ByteBuffer container = BufferUtils.createByteBuffer(SIZEOF);
+        var container = BufferUtils.createByteBuffer(SIZEOF);
         return new XrSpatialComponentSubsumedByListANDROID(memAddress(container), container);
     }
 
@@ -178,7 +173,7 @@ public class XrSpatialComponentSubsumedByListANDROID extends Struct<XrSpatialCom
      * @param capacity the buffer capacity
      */
     public static XrSpatialComponentSubsumedByListANDROID.Buffer create(int capacity) {
-        ByteBuffer container = __create(capacity, SIZEOF);
+        var container = __create(capacity, SIZEOF);
         return new Buffer(memAddress(container), container, -1, 0, capacity, capacity);
     }
 
@@ -237,11 +232,11 @@ public class XrSpatialComponentSubsumedByListANDROID extends Struct<XrSpatialCom
 
     // -----------------------------------
 
-    /** Unsafe version of {@link #type}. */
+    /** Unsafe version of {@link #type() type}. */
     public static int ntype(long struct) { return memGetInt(struct + XrSpatialComponentSubsumedByListANDROID.TYPE); }
-    /** Unsafe version of {@link #next}. */
+    /** Unsafe version of {@link #next() next}. */
     public static long nnext(long struct) { return memGetAddress(struct + XrSpatialComponentSubsumedByListANDROID.NEXT); }
-    /** Unsafe version of {@link #subsumedUniqueIdCount}. */
+    /** Unsafe version of {@link #subsumedUniqueIdCount() subsumedUniqueIdCount}. */
     public static int nsubsumedUniqueIdCount(long struct) { return memGetInt(struct + XrSpatialComponentSubsumedByListANDROID.SUBSUMEDUNIQUEIDCOUNT); }
     /** Unsafe version of {@link #subsumedUniqueIds() subsumedUniqueIds}. */
     public static LongBuffer nsubsumedUniqueIds(long struct) { return memLongBuffer(memGetAddress(struct + XrSpatialComponentSubsumedByListANDROID.SUBSUMEDUNIQUEIDS), nsubsumedUniqueIdCount(struct)); }
@@ -253,7 +248,10 @@ public class XrSpatialComponentSubsumedByListANDROID extends Struct<XrSpatialCom
     /** Sets the specified value to the {@code subsumedUniqueIdCount} field of the specified {@code struct}. */
     public static void nsubsumedUniqueIdCount(long struct, int value) { memPutInt(struct + XrSpatialComponentSubsumedByListANDROID.SUBSUMEDUNIQUEIDCOUNT, value); }
     /** Unsafe version of {@link #subsumedUniqueIds(LongBuffer) subsumedUniqueIds}. */
-    public static void nsubsumedUniqueIds(long struct, LongBuffer value) { memPutAddress(struct + XrSpatialComponentSubsumedByListANDROID.SUBSUMEDUNIQUEIDS, memAddress(value)); nsubsumedUniqueIdCount(struct, value.remaining()); }
+    public static void nsubsumedUniqueIds(long struct, LongBuffer value) {
+        memPutAddress(struct + XrSpatialComponentSubsumedByListANDROID.SUBSUMEDUNIQUEIDS, memAddress(value));
+        nsubsumedUniqueIdCount(struct, value.remaining());
+    }
 
     /**
      * Validates pointer members that should not be {@code NULL}.
@@ -308,17 +306,13 @@ public class XrSpatialComponentSubsumedByListANDROID extends Struct<XrSpatialCom
         }
 
         /** @return the value of the {@code type} field. */
-        @NativeType("XrStructureType")
-        public int type() { return XrSpatialComponentSubsumedByListANDROID.ntype(address()); }
+        public @NativeType("XrStructureType") int type() { return XrSpatialComponentSubsumedByListANDROID.ntype(address()); }
         /** @return the value of the {@code next} field. */
-        @NativeType("void *")
-        public long next() { return XrSpatialComponentSubsumedByListANDROID.nnext(address()); }
+        public @NativeType("void *") long next() { return XrSpatialComponentSubsumedByListANDROID.nnext(address()); }
         /** @return the value of the {@code subsumedUniqueIdCount} field. */
-        @NativeType("uint32_t")
-        public int subsumedUniqueIdCount() { return XrSpatialComponentSubsumedByListANDROID.nsubsumedUniqueIdCount(address()); }
+        public @NativeType("uint32_t") int subsumedUniqueIdCount() { return XrSpatialComponentSubsumedByListANDROID.nsubsumedUniqueIdCount(address()); }
         /** @return a {@link LongBuffer} view of the data pointed to by the {@code subsumedUniqueIds} field. */
-        @NativeType("XrSpatialEntityIdEXT *")
-        public LongBuffer subsumedUniqueIds() { return XrSpatialComponentSubsumedByListANDROID.nsubsumedUniqueIds(address()); }
+        public @NativeType("XrSpatialEntityIdEXT *") LongBuffer subsumedUniqueIds() { return XrSpatialComponentSubsumedByListANDROID.nsubsumedUniqueIds(address()); }
 
         /** Sets the specified value to the {@code type} field. */
         public XrSpatialComponentSubsumedByListANDROID.Buffer type(@NativeType("XrStructureType") int value) { XrSpatialComponentSubsumedByListANDROID.ntype(address(), value); return this; }

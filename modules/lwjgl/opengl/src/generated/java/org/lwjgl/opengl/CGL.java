@@ -10,73 +10,68 @@ import org.jspecify.annotations.*;
 import java.nio.*;
 
 import org.lwjgl.*;
-
 import org.lwjgl.system.*;
+import org.lwjgl.system.ffm.*;
 
-import static org.lwjgl.system.APIUtil.*;
 import static org.lwjgl.system.Checks.*;
-import static org.lwjgl.system.JNI.*;
 import static org.lwjgl.system.MemoryStack.*;
 import static org.lwjgl.system.MemoryUtil.*;
+import static org.lwjgl.system.ffm.FFM.*;
 
 public class CGL {
 
-    /** Contains the function pointers loaded from {@code GL.getFunctionProvider()}. */
-    public static final class Functions {
+    public static final Binding $ = ffmGenerate(Binding.class, GL.LIBRARY_CONFIG);
 
-        private Functions() {}
-
-        /** Function address. */
-        public static final long
-            GetCurrentContext         = apiGetFunctionAddress(GL.getFunctionProvider(), "CGLGetCurrentContext"),
-            SetCurrentContext         = apiGetFunctionAddress(GL.getFunctionProvider(), "CGLSetCurrentContext"),
-            GetShareGroup             = apiGetFunctionAddress(GL.getFunctionProvider(), "CGLGetShareGroup"),
-            ChoosePixelFormat         = apiGetFunctionAddress(GL.getFunctionProvider(), "CGLChoosePixelFormat"),
-            DestroyPixelFormat        = apiGetFunctionAddress(GL.getFunctionProvider(), "CGLDestroyPixelFormat"),
-            DescribePixelFormat       = apiGetFunctionAddress(GL.getFunctionProvider(), "CGLDescribePixelFormat"),
-            ReleasePixelFormat        = apiGetFunctionAddress(GL.getFunctionProvider(), "CGLReleasePixelFormat"),
-            RetainPixelFormat         = apiGetFunctionAddress(GL.getFunctionProvider(), "CGLRetainPixelFormat"),
-            GetPixelFormatRetainCount = apiGetFunctionAddress(GL.getFunctionProvider(), "CGLGetPixelFormatRetainCount"),
-            QueryRendererInfo         = apiGetFunctionAddress(GL.getFunctionProvider(), "CGLQueryRendererInfo"),
-            DestroyRendererInfo       = apiGetFunctionAddress(GL.getFunctionProvider(), "CGLDestroyRendererInfo"),
-            DescribeRenderer          = apiGetFunctionAddress(GL.getFunctionProvider(), "CGLDescribeRenderer"),
-            CreateContext             = apiGetFunctionAddress(GL.getFunctionProvider(), "CGLCreateContext"),
-            DestroyContext            = apiGetFunctionAddress(GL.getFunctionProvider(), "CGLDestroyContext"),
-            CopyContext               = apiGetFunctionAddress(GL.getFunctionProvider(), "CGLCopyContext"),
-            RetainContext             = apiGetFunctionAddress(GL.getFunctionProvider(), "CGLRetainContext"),
-            ReleaseContext            = apiGetFunctionAddress(GL.getFunctionProvider(), "CGLReleaseContext"),
-            GetContextRetainCount     = apiGetFunctionAddress(GL.getFunctionProvider(), "CGLGetContextRetainCount"),
-            GetPixelFormat            = apiGetFunctionAddress(GL.getFunctionProvider(), "CGLGetPixelFormat"),
-            CreatePBuffer             = apiGetFunctionAddress(GL.getFunctionProvider(), "CGLCreatePBuffer"),
-            DestroyPBuffer            = apiGetFunctionAddress(GL.getFunctionProvider(), "CGLDestroyPBuffer"),
-            DescribePBuffer           = apiGetFunctionAddress(GL.getFunctionProvider(), "CGLDescribePBuffer"),
-            TexImagePBuffer           = apiGetFunctionAddress(GL.getFunctionProvider(), "CGLTexImagePBuffer"),
-            RetainPBuffer             = apiGetFunctionAddress(GL.getFunctionProvider(), "CGLRetainPBuffer"),
-            ReleasePBuffer            = apiGetFunctionAddress(GL.getFunctionProvider(), "CGLReleasePBuffer"),
-            GetPBufferRetainCount     = apiGetFunctionAddress(GL.getFunctionProvider(), "CGLGetPBufferRetainCount"),
-            SetOffScreen              = apiGetFunctionAddress(GL.getFunctionProvider(), "CGLSetOffScreen"),
-            GetOffScreen              = apiGetFunctionAddress(GL.getFunctionProvider(), "CGLGetOffScreen"),
-            SetFullScreen             = apiGetFunctionAddress(GL.getFunctionProvider(), "CGLSetFullScreen"),
-            SetFullScreenOnDisplay    = apiGetFunctionAddress(GL.getFunctionProvider(), "CGLSetFullScreenOnDisplay"),
-            SetPBuffer                = apiGetFunctionAddress(GL.getFunctionProvider(), "CGLSetPBuffer"),
-            GetPBuffer                = apiGetFunctionAddress(GL.getFunctionProvider(), "CGLGetPBuffer"),
-            ClearDrawable             = apiGetFunctionAddress(GL.getFunctionProvider(), "CGLClearDrawable"),
-            FlushDrawable             = apiGetFunctionAddress(GL.getFunctionProvider(), "CGLFlushDrawable"),
-            Enable                    = apiGetFunctionAddress(GL.getFunctionProvider(), "CGLEnable"),
-            Disable                   = apiGetFunctionAddress(GL.getFunctionProvider(), "CGLDisable"),
-            IsEnabled                 = apiGetFunctionAddress(GL.getFunctionProvider(), "CGLIsEnabled"),
-            SetParameter              = apiGetFunctionAddress(GL.getFunctionProvider(), "CGLSetParameter"),
-            GetParameter              = apiGetFunctionAddress(GL.getFunctionProvider(), "CGLGetParameter"),
-            SetVirtualScreen          = apiGetFunctionAddress(GL.getFunctionProvider(), "CGLSetVirtualScreen"),
-            GetVirtualScreen          = apiGetFunctionAddress(GL.getFunctionProvider(), "CGLGetVirtualScreen"),
-            UpdateContext             = apiGetFunctionAddress(GL.getFunctionProvider(), "CGLUpdateContext"),
-            SetGlobalOption           = apiGetFunctionAddress(GL.getFunctionProvider(), "CGLSetGlobalOption"),
-            GetGlobalOption           = apiGetFunctionAddress(GL.getFunctionProvider(), "CGLGetGlobalOption"),
-            LockContext               = apiGetFunctionAddress(GL.getFunctionProvider(), "CGLLockContext"),
-            UnlockContext             = apiGetFunctionAddress(GL.getFunctionProvider(), "CGLUnlockContext"),
-            GetVersion                = apiGetFunctionAddress(GL.getFunctionProvider(), "CGLGetVersion"),
-            ErrorString               = apiGetFunctionAddress(GL.getFunctionProvider(), "CGLErrorString");
-
+    @FFMPrefix("CGL")
+    public interface Binding {
+        @FFMPointer long GetCurrentContext();
+        int SetCurrentContext(@FFMNullable @FFMPointer long context);
+        @FFMPointer long GetShareGroup(@FFMPointer long ctx);
+        int ChoosePixelFormat(@FFMPointer long attribs, @FFMPointer long pix, @FFMPointer long npix);
+        int DestroyPixelFormat(@FFMPointer long pix);
+        int DescribePixelFormat(@FFMPointer long pix, int pix_num, @FFMUnsigned int attrib, @FFMPointer long value);
+        void ReleasePixelFormat(@FFMPointer long pix);
+        @FFMPointer long RetainPixelFormat(@FFMPointer long pix);
+        int GetPixelFormatRetainCount(@FFMPointer long pix);
+        int QueryRendererInfo(@FFMUnsigned int display_mask, @FFMPointer long rend, @FFMPointer long nrend);
+        int DestroyRendererInfo(@FFMPointer long rend);
+        int DescribeRenderer(@FFMPointer long rend, int rend_num, @FFMUnsigned int prop, @FFMPointer long value);
+        int CreateContext(@FFMPointer long pix, @FFMNullable @FFMPointer long share, @FFMPointer long ctx);
+        int DestroyContext(@FFMPointer long ctx);
+        int CopyContext(@FFMPointer long src, @FFMPointer long dst, @FFMUnsigned int mask);
+        @FFMPointer long RetainContext(@FFMPointer long ctx);
+        void ReleaseContext(@FFMPointer long ctx);
+        int GetContextRetainCount(@FFMPointer long ctx);
+        @FFMPointer long GetPixelFormat(@FFMPointer long ctx);
+        int CreatePBuffer(int width, int height, @FFMUnsigned int target, @FFMUnsigned int internalFormat, int max_level, @FFMPointer long pbuffer);
+        int DestroyPBuffer(@FFMPointer long pbuffer);
+        int DescribePBuffer(@FFMPointer long obj, @FFMPointer long width, @FFMPointer long height, @FFMPointer long target, @FFMPointer long internalFormat, @FFMPointer long mipmap);
+        int TexImagePBuffer(@FFMPointer long ctx, @FFMPointer long pbuffer, @FFMUnsigned int source);
+        @FFMPointer long RetainPBuffer(@FFMPointer long pbuffer);
+        void ReleasePBuffer(@FFMPointer long pbuffer);
+        int GetPBufferRetainCount(@FFMPointer long pbuffer);
+        int SetOffScreen(@FFMPointer long ctx, int width, int height, int rowbytes, @FFMPointer long baseaddr);
+        int GetOffScreen(@FFMPointer long ctx, @FFMPointer long width, @FFMPointer long height, @FFMPointer long rowbytes, @FFMPointer long baseaddr);
+        int SetFullScreen(@FFMPointer long ctx);
+        int SetFullScreenOnDisplay(@FFMPointer long ctx, @FFMUnsigned int display_mask);
+        int SetPBuffer(@FFMPointer long ctx, @FFMPointer long pbuffer, @FFMUnsigned int face, int level, int screen);
+        int GetPBuffer(@FFMPointer long ctx, @FFMPointer long pbuffer, @FFMPointer long face, @FFMPointer long level, @FFMPointer long screen);
+        int ClearDrawable(@FFMPointer long ctx);
+        int FlushDrawable(@FFMPointer long ctx);
+        int Enable(@FFMPointer long ctx, @FFMUnsigned int pname);
+        int Disable(@FFMPointer long ctx, @FFMUnsigned int pname);
+        int IsEnabled(@FFMPointer long ctx, @FFMUnsigned int pname, @FFMPointer long enable);
+        int SetParameter(@FFMPointer long ctx, @FFMUnsigned int pname, @FFMPointer long params);
+        int GetParameter(@FFMPointer long ctx, @FFMUnsigned int pname, @FFMPointer long params);
+        int SetVirtualScreen(@FFMPointer long ctx, int screen);
+        int GetVirtualScreen(@FFMPointer long ctx, @FFMPointer long screen);
+        int UpdateContext(@FFMPointer long ctx);
+        int SetGlobalOption(@FFMUnsigned int pname, @FFMPointer long params);
+        int GetGlobalOption(@FFMUnsigned int pname, @FFMPointer long params);
+        int LockContext(@FFMPointer long context);
+        int UnlockContext(@FFMPointer long context);
+        void GetVersion(@FFMPointer long majorvers, @FFMPointer long minorvers);
+        @FFMPointer long ErrorString(@FFMUnsigned int error);
     }
 
     public static final int
@@ -276,304 +271,175 @@ public class CGL {
     // --- [ CGLGetCurrentContext ] ---
 
     /** {@code CGLContextObj CGLGetCurrentContext(void)} */
-    @NativeType("CGLContextObj")
-    public static long CGLGetCurrentContext() {
-        long __functionAddress = Functions.GetCurrentContext;
-        return callP(__functionAddress);
+    public static @NativeType("CGLContextObj") long CGLGetCurrentContext() {
+        return $.GetCurrentContext();
     }
 
     // --- [ CGLSetCurrentContext ] ---
 
     /** {@code CGLError CGLSetCurrentContext(CGLContextObj context)} */
-    @NativeType("CGLError")
-    public static int CGLSetCurrentContext(@NativeType("CGLContextObj") long context) {
-        long __functionAddress = Functions.SetCurrentContext;
-        return callPI(context, __functionAddress);
+    public static @NativeType("CGLError") int CGLSetCurrentContext(@NativeType("CGLContextObj") long context) {
+        return $.SetCurrentContext(context);
     }
 
     // --- [ CGLGetShareGroup ] ---
 
     /** {@code CGLShareGroupObj CGLGetShareGroup(CGLContextObj ctx)} */
-    @NativeType("CGLShareGroupObj")
-    public static long CGLGetShareGroup(@NativeType("CGLContextObj") long ctx) {
-        long __functionAddress = Functions.GetShareGroup;
-        if (CHECKS) {
-            check(ctx);
-        }
-        return callPP(ctx, __functionAddress);
+    public static @NativeType("CGLShareGroupObj") long CGLGetShareGroup(@NativeType("CGLContextObj") long ctx) {
+        return $.GetShareGroup(ctx);
     }
 
     // --- [ CGLChoosePixelFormat ] ---
 
     /** {@code CGLError CGLChoosePixelFormat(CGLPixelFormatAttribute const * attribs, CGLPixelFormatObj * pix, GLint * npix)} */
-    public static int nCGLChoosePixelFormat(long attribs, long pix, long npix) {
-        long __functionAddress = Functions.ChoosePixelFormat;
-        return callPPPI(attribs, pix, npix, __functionAddress);
-    }
-
-    /** {@code CGLError CGLChoosePixelFormat(CGLPixelFormatAttribute const * attribs, CGLPixelFormatObj * pix, GLint * npix)} */
-    @NativeType("CGLError")
-    public static int CGLChoosePixelFormat(@NativeType("CGLPixelFormatAttribute const *") IntBuffer attribs, @NativeType("CGLPixelFormatObj *") PointerBuffer pix, @NativeType("GLint *") IntBuffer npix) {
+    public static @NativeType("CGLError") int CGLChoosePixelFormat(@NativeType("CGLPixelFormatAttribute const *") IntBuffer attribs, @NativeType("CGLPixelFormatObj *") PointerBuffer pix, @NativeType("GLint *") IntBuffer npix) {
         if (CHECKS) {
             checkNT(attribs);
             check(pix, 1);
             check(npix, 1);
         }
-        return nCGLChoosePixelFormat(memAddress(attribs), memAddress(pix), memAddress(npix));
+        return $.ChoosePixelFormat(memAddress(attribs), memAddress(pix), memAddress(npix));
     }
 
     // --- [ CGLDestroyPixelFormat ] ---
 
     /** {@code CGLError CGLDestroyPixelFormat(CGLPixelFormatObj pix)} */
-    @NativeType("CGLError")
-    public static int CGLDestroyPixelFormat(@NativeType("CGLPixelFormatObj") long pix) {
-        long __functionAddress = Functions.DestroyPixelFormat;
-        if (CHECKS) {
-            check(pix);
-        }
-        return callPI(pix, __functionAddress);
+    public static @NativeType("CGLError") int CGLDestroyPixelFormat(@NativeType("CGLPixelFormatObj") long pix) {
+        return $.DestroyPixelFormat(pix);
     }
 
     // --- [ CGLDescribePixelFormat ] ---
 
     /** {@code CGLError CGLDescribePixelFormat(CGLPixelFormatObj pix, GLint pix_num, CGLPixelFormatAttribute attrib, GLint * value)} */
-    public static int nCGLDescribePixelFormat(long pix, int pix_num, int attrib, long value) {
-        long __functionAddress = Functions.DescribePixelFormat;
-        if (CHECKS) {
-            check(pix);
-        }
-        return callPPI(pix, pix_num, attrib, value, __functionAddress);
-    }
-
-    /** {@code CGLError CGLDescribePixelFormat(CGLPixelFormatObj pix, GLint pix_num, CGLPixelFormatAttribute attrib, GLint * value)} */
-    @NativeType("CGLError")
-    public static int CGLDescribePixelFormat(@NativeType("CGLPixelFormatObj") long pix, @NativeType("GLint") int pix_num, @NativeType("CGLPixelFormatAttribute") int attrib, @NativeType("GLint *") IntBuffer value) {
+    public static @NativeType("CGLError") int CGLDescribePixelFormat(@NativeType("CGLPixelFormatObj") long pix, @NativeType("GLint") int pix_num, @NativeType("CGLPixelFormatAttribute") int attrib, @NativeType("GLint *") IntBuffer value) {
         if (CHECKS) {
             check(value, 1);
         }
-        return nCGLDescribePixelFormat(pix, pix_num, attrib, memAddress(value));
+        return $.DescribePixelFormat(pix, pix_num, attrib, memAddress(value));
     }
 
     // --- [ CGLReleasePixelFormat ] ---
 
     /** {@code void CGLReleasePixelFormat(CGLPixelFormatObj pix)} */
     public static void CGLReleasePixelFormat(@NativeType("CGLPixelFormatObj") long pix) {
-        long __functionAddress = Functions.ReleasePixelFormat;
-        if (CHECKS) {
-            check(pix);
-        }
-        callPV(pix, __functionAddress);
+        $.ReleasePixelFormat(pix);
     }
 
     // --- [ CGLRetainPixelFormat ] ---
 
     /** {@code CGLPixelFormatObj CGLRetainPixelFormat(CGLPixelFormatObj pix)} */
-    @NativeType("CGLPixelFormatObj")
-    public static long CGLRetainPixelFormat(@NativeType("CGLPixelFormatObj") long pix) {
-        long __functionAddress = Functions.RetainPixelFormat;
-        if (CHECKS) {
-            check(pix);
-        }
-        return callPP(pix, __functionAddress);
+    public static @NativeType("CGLPixelFormatObj") long CGLRetainPixelFormat(@NativeType("CGLPixelFormatObj") long pix) {
+        return $.RetainPixelFormat(pix);
     }
 
     // --- [ CGLGetPixelFormatRetainCount ] ---
 
     /** {@code GLuint CGLGetPixelFormatRetainCount(CGLPixelFormatObj pix)} */
-    @NativeType("GLuint")
-    public static int CGLGetPixelFormatRetainCount(@NativeType("CGLPixelFormatObj") long pix) {
-        long __functionAddress = Functions.GetPixelFormatRetainCount;
-        if (CHECKS) {
-            check(pix);
-        }
-        return callPI(pix, __functionAddress);
+    public static @NativeType("GLuint") int CGLGetPixelFormatRetainCount(@NativeType("CGLPixelFormatObj") long pix) {
+        return $.GetPixelFormatRetainCount(pix);
     }
 
     // --- [ CGLQueryRendererInfo ] ---
 
     /** {@code CGLError CGLQueryRendererInfo(GLuint display_mask, CGLRendererInfoObj * rend, GLint * nrend)} */
-    public static int nCGLQueryRendererInfo(int display_mask, long rend, long nrend) {
-        long __functionAddress = Functions.QueryRendererInfo;
-        return callPPI(display_mask, rend, nrend, __functionAddress);
-    }
-
-    /** {@code CGLError CGLQueryRendererInfo(GLuint display_mask, CGLRendererInfoObj * rend, GLint * nrend)} */
-    @NativeType("CGLError")
-    public static int CGLQueryRendererInfo(@NativeType("GLuint") int display_mask, @NativeType("CGLRendererInfoObj *") PointerBuffer rend, @NativeType("GLint *") IntBuffer nrend) {
+    public static @NativeType("CGLError") int CGLQueryRendererInfo(@NativeType("GLuint") int display_mask, @NativeType("CGLRendererInfoObj *") PointerBuffer rend, @NativeType("GLint *") IntBuffer nrend) {
         if (CHECKS) {
             check(rend, 1);
             check(nrend, 1);
         }
-        return nCGLQueryRendererInfo(display_mask, memAddress(rend), memAddress(nrend));
+        return $.QueryRendererInfo(display_mask, memAddress(rend), memAddress(nrend));
     }
 
     // --- [ CGLDestroyRendererInfo ] ---
 
     /** {@code CGLError CGLDestroyRendererInfo(CGLRendererInfoObj rend)} */
-    @NativeType("CGLError")
-    public static int CGLDestroyRendererInfo(@NativeType("CGLRendererInfoObj") long rend) {
-        long __functionAddress = Functions.DestroyRendererInfo;
-        if (CHECKS) {
-            check(rend);
-        }
-        return callPI(rend, __functionAddress);
+    public static @NativeType("CGLError") int CGLDestroyRendererInfo(@NativeType("CGLRendererInfoObj") long rend) {
+        return $.DestroyRendererInfo(rend);
     }
 
     // --- [ CGLDescribeRenderer ] ---
 
     /** {@code CGLError CGLDescribeRenderer(CGLRendererInfoObj rend, GLint rend_num, CGLRendererProperty prop, GLint * value)} */
-    public static int nCGLDescribeRenderer(long rend, int rend_num, int prop, long value) {
-        long __functionAddress = Functions.DescribeRenderer;
-        if (CHECKS) {
-            check(rend);
-        }
-        return callPPI(rend, rend_num, prop, value, __functionAddress);
-    }
-
-    /** {@code CGLError CGLDescribeRenderer(CGLRendererInfoObj rend, GLint rend_num, CGLRendererProperty prop, GLint * value)} */
-    @NativeType("CGLError")
-    public static int CGLDescribeRenderer(@NativeType("CGLRendererInfoObj") long rend, @NativeType("GLint") int rend_num, @NativeType("CGLRendererProperty") int prop, @NativeType("GLint *") IntBuffer value) {
+    public static @NativeType("CGLError") int CGLDescribeRenderer(@NativeType("CGLRendererInfoObj") long rend, @NativeType("GLint") int rend_num, @NativeType("CGLRendererProperty") int prop, @NativeType("GLint *") IntBuffer value) {
         if (CHECKS) {
             check(value, 1);
         }
-        return nCGLDescribeRenderer(rend, rend_num, prop, memAddress(value));
+        return $.DescribeRenderer(rend, rend_num, prop, memAddress(value));
     }
 
     // --- [ CGLCreateContext ] ---
 
     /** {@code CGLError CGLCreateContext(CGLPixelFormatObj pix, CGLContextObj share, CGLContextObj * ctx)} */
-    public static int nCGLCreateContext(long pix, long share, long ctx) {
-        long __functionAddress = Functions.CreateContext;
-        if (CHECKS) {
-            check(pix);
-        }
-        return callPPPI(pix, share, ctx, __functionAddress);
-    }
-
-    /** {@code CGLError CGLCreateContext(CGLPixelFormatObj pix, CGLContextObj share, CGLContextObj * ctx)} */
-    @NativeType("CGLError")
-    public static int CGLCreateContext(@NativeType("CGLPixelFormatObj") long pix, @NativeType("CGLContextObj") long share, @NativeType("CGLContextObj *") PointerBuffer ctx) {
+    public static @NativeType("CGLError") int CGLCreateContext(@NativeType("CGLPixelFormatObj") long pix, @NativeType("CGLContextObj") long share, @NativeType("CGLContextObj *") PointerBuffer ctx) {
         if (CHECKS) {
             check(ctx, 1);
         }
-        return nCGLCreateContext(pix, share, memAddress(ctx));
+        return $.CreateContext(pix, share, memAddress(ctx));
     }
 
     // --- [ CGLDestroyContext ] ---
 
     /** {@code CGLError CGLDestroyContext(CGLContextObj ctx)} */
-    @NativeType("CGLError")
-    public static int CGLDestroyContext(@NativeType("CGLContextObj") long ctx) {
-        long __functionAddress = Functions.DestroyContext;
-        if (CHECKS) {
-            check(ctx);
-        }
-        return callPI(ctx, __functionAddress);
+    public static @NativeType("CGLError") int CGLDestroyContext(@NativeType("CGLContextObj") long ctx) {
+        return $.DestroyContext(ctx);
     }
 
     // --- [ CGLCopyContext ] ---
 
     /** {@code CGLError CGLCopyContext(CGLContextObj src, CGLContextObj dst, GLbitfield mask)} */
-    @NativeType("CGLError")
-    public static int CGLCopyContext(@NativeType("CGLContextObj") long src, @NativeType("CGLContextObj") long dst, @NativeType("GLbitfield") int mask) {
-        long __functionAddress = Functions.CopyContext;
-        if (CHECKS) {
-            check(src);
-            check(dst);
-        }
-        return callPPI(src, dst, mask, __functionAddress);
+    public static @NativeType("CGLError") int CGLCopyContext(@NativeType("CGLContextObj") long src, @NativeType("CGLContextObj") long dst, @NativeType("GLbitfield") int mask) {
+        return $.CopyContext(src, dst, mask);
     }
 
     // --- [ CGLRetainContext ] ---
 
     /** {@code CGLContextObj CGLRetainContext(CGLContextObj ctx)} */
-    @NativeType("CGLContextObj")
-    public static long CGLRetainContext(@NativeType("CGLContextObj") long ctx) {
-        long __functionAddress = Functions.RetainContext;
-        if (CHECKS) {
-            check(ctx);
-        }
-        return callPP(ctx, __functionAddress);
+    public static @NativeType("CGLContextObj") long CGLRetainContext(@NativeType("CGLContextObj") long ctx) {
+        return $.RetainContext(ctx);
     }
 
     // --- [ CGLReleaseContext ] ---
 
     /** {@code void CGLReleaseContext(CGLContextObj ctx)} */
     public static void CGLReleaseContext(@NativeType("CGLContextObj") long ctx) {
-        long __functionAddress = Functions.ReleaseContext;
-        if (CHECKS) {
-            check(ctx);
-        }
-        callPV(ctx, __functionAddress);
+        $.ReleaseContext(ctx);
     }
 
     // --- [ CGLGetContextRetainCount ] ---
 
     /** {@code GLuint CGLGetContextRetainCount(CGLContextObj ctx)} */
-    @NativeType("GLuint")
-    public static int CGLGetContextRetainCount(@NativeType("CGLContextObj") long ctx) {
-        long __functionAddress = Functions.GetContextRetainCount;
-        if (CHECKS) {
-            check(ctx);
-        }
-        return callPI(ctx, __functionAddress);
+    public static @NativeType("GLuint") int CGLGetContextRetainCount(@NativeType("CGLContextObj") long ctx) {
+        return $.GetContextRetainCount(ctx);
     }
 
     // --- [ CGLGetPixelFormat ] ---
 
     /** {@code CGLPixelFormatObj CGLGetPixelFormat(CGLContextObj ctx)} */
-    @NativeType("CGLPixelFormatObj")
-    public static long CGLGetPixelFormat(@NativeType("CGLContextObj") long ctx) {
-        long __functionAddress = Functions.GetPixelFormat;
-        if (CHECKS) {
-            check(ctx);
-        }
-        return callPP(ctx, __functionAddress);
+    public static @NativeType("CGLPixelFormatObj") long CGLGetPixelFormat(@NativeType("CGLContextObj") long ctx) {
+        return $.GetPixelFormat(ctx);
     }
 
     // --- [ CGLCreatePBuffer ] ---
 
     /** {@code CGLError CGLCreatePBuffer(GLsizei width, GLsizei height, GLenum target, GLenum internalFormat, GLint max_level, CGLPBufferObj * pbuffer)} */
-    public static int nCGLCreatePBuffer(int width, int height, int target, int internalFormat, int max_level, long pbuffer) {
-        long __functionAddress = Functions.CreatePBuffer;
-        return callPI(width, height, target, internalFormat, max_level, pbuffer, __functionAddress);
-    }
-
-    /** {@code CGLError CGLCreatePBuffer(GLsizei width, GLsizei height, GLenum target, GLenum internalFormat, GLint max_level, CGLPBufferObj * pbuffer)} */
-    @NativeType("CGLError")
-    public static int CGLCreatePBuffer(@NativeType("GLsizei") int width, @NativeType("GLsizei") int height, @NativeType("GLenum") int target, @NativeType("GLenum") int internalFormat, @NativeType("GLint") int max_level, @NativeType("CGLPBufferObj *") PointerBuffer pbuffer) {
+    public static @NativeType("CGLError") int CGLCreatePBuffer(@NativeType("GLsizei") int width, @NativeType("GLsizei") int height, @NativeType("GLenum") int target, @NativeType("GLenum") int internalFormat, @NativeType("GLint") int max_level, @NativeType("CGLPBufferObj *") PointerBuffer pbuffer) {
         if (CHECKS) {
             check(pbuffer, 1);
         }
-        return nCGLCreatePBuffer(width, height, target, internalFormat, max_level, memAddress(pbuffer));
+        return $.CreatePBuffer(width, height, target, internalFormat, max_level, memAddress(pbuffer));
     }
 
     // --- [ CGLDestroyPBuffer ] ---
 
     /** {@code CGLError CGLDestroyPBuffer(CGLPBufferObj pbuffer)} */
-    @NativeType("CGLError")
-    public static int CGLDestroyPBuffer(@NativeType("CGLPBufferObj") long pbuffer) {
-        long __functionAddress = Functions.DestroyPBuffer;
-        if (CHECKS) {
-            check(pbuffer);
-        }
-        return callPI(pbuffer, __functionAddress);
+    public static @NativeType("CGLError") int CGLDestroyPBuffer(@NativeType("CGLPBufferObj") long pbuffer) {
+        return $.DestroyPBuffer(pbuffer);
     }
 
     // --- [ CGLDescribePBuffer ] ---
 
     /** {@code CGLError CGLDescribePBuffer(CGLPBufferObj obj, GLsizei * width, GLsizei * height, GLenum * target, GLenum * internalFormat, GLint * mipmap)} */
-    public static int nCGLDescribePBuffer(long obj, long width, long height, long target, long internalFormat, long mipmap) {
-        long __functionAddress = Functions.DescribePBuffer;
-        if (CHECKS) {
-            check(obj);
-        }
-        return callPPPPPPI(obj, width, height, target, internalFormat, mipmap, __functionAddress);
-    }
-
-    /** {@code CGLError CGLDescribePBuffer(CGLPBufferObj obj, GLsizei * width, GLsizei * height, GLenum * target, GLenum * internalFormat, GLint * mipmap)} */
-    @NativeType("CGLError")
-    public static int CGLDescribePBuffer(@NativeType("CGLPBufferObj") long obj, @NativeType("GLsizei *") IntBuffer width, @NativeType("GLsizei *") IntBuffer height, @NativeType("GLenum *") IntBuffer target, @NativeType("GLenum *") IntBuffer internalFormat, @NativeType("GLint *") IntBuffer mipmap) {
+    public static @NativeType("CGLError") int CGLDescribePBuffer(@NativeType("CGLPBufferObj") long obj, @NativeType("GLsizei *") IntBuffer width, @NativeType("GLsizei *") IntBuffer height, @NativeType("GLenum *") IntBuffer target, @NativeType("GLenum *") IntBuffer internalFormat, @NativeType("GLint *") IntBuffer mipmap) {
         if (CHECKS) {
             check(width, 1);
             check(height, 1);
@@ -581,255 +447,149 @@ public class CGL {
             check(internalFormat, 1);
             check(mipmap, 1);
         }
-        return nCGLDescribePBuffer(obj, memAddress(width), memAddress(height), memAddress(target), memAddress(internalFormat), memAddress(mipmap));
+        return $.DescribePBuffer(obj, memAddress(width), memAddress(height), memAddress(target), memAddress(internalFormat), memAddress(mipmap));
     }
 
     // --- [ CGLTexImagePBuffer ] ---
 
     /** {@code CGLError CGLTexImagePBuffer(CGLContextObj ctx, CGLPBufferObj pbuffer, GLenum source)} */
-    @NativeType("CGLError")
-    public static int CGLTexImagePBuffer(@NativeType("CGLContextObj") long ctx, @NativeType("CGLPBufferObj") long pbuffer, @NativeType("GLenum") int source) {
-        long __functionAddress = Functions.TexImagePBuffer;
-        if (CHECKS) {
-            check(ctx);
-            check(pbuffer);
-        }
-        return callPPI(ctx, pbuffer, source, __functionAddress);
+    public static @NativeType("CGLError") int CGLTexImagePBuffer(@NativeType("CGLContextObj") long ctx, @NativeType("CGLPBufferObj") long pbuffer, @NativeType("GLenum") int source) {
+        return $.TexImagePBuffer(ctx, pbuffer, source);
     }
 
     // --- [ CGLRetainPBuffer ] ---
 
     /** {@code CGLPBufferObj CGLRetainPBuffer(CGLPBufferObj pbuffer)} */
-    @NativeType("CGLPBufferObj")
-    public static long CGLRetainPBuffer(@NativeType("CGLPBufferObj") long pbuffer) {
-        long __functionAddress = Functions.RetainPBuffer;
-        if (CHECKS) {
-            check(pbuffer);
-        }
-        return callPP(pbuffer, __functionAddress);
+    public static @NativeType("CGLPBufferObj") long CGLRetainPBuffer(@NativeType("CGLPBufferObj") long pbuffer) {
+        return $.RetainPBuffer(pbuffer);
     }
 
     // --- [ CGLReleasePBuffer ] ---
 
     /** {@code void CGLReleasePBuffer(CGLPBufferObj pbuffer)} */
     public static void CGLReleasePBuffer(@NativeType("CGLPBufferObj") long pbuffer) {
-        long __functionAddress = Functions.ReleasePBuffer;
-        if (CHECKS) {
-            check(pbuffer);
-        }
-        callPV(pbuffer, __functionAddress);
+        $.ReleasePBuffer(pbuffer);
     }
 
     // --- [ CGLGetPBufferRetainCount ] ---
 
     /** {@code GLuint CGLGetPBufferRetainCount(CGLPBufferObj pbuffer)} */
-    @NativeType("GLuint")
-    public static int CGLGetPBufferRetainCount(@NativeType("CGLPBufferObj") long pbuffer) {
-        long __functionAddress = Functions.GetPBufferRetainCount;
-        if (CHECKS) {
-            check(pbuffer);
-        }
-        return callPI(pbuffer, __functionAddress);
+    public static @NativeType("GLuint") int CGLGetPBufferRetainCount(@NativeType("CGLPBufferObj") long pbuffer) {
+        return $.GetPBufferRetainCount(pbuffer);
     }
 
     // --- [ CGLSetOffScreen ] ---
 
     /** {@code CGLError CGLSetOffScreen(CGLContextObj ctx, GLsizei width, GLsizei height, GLint rowbytes, void * baseaddr)} */
-    public static int nCGLSetOffScreen(long ctx, int width, int height, int rowbytes, long baseaddr) {
-        long __functionAddress = Functions.SetOffScreen;
-        if (CHECKS) {
-            check(ctx);
-        }
-        return callPPI(ctx, width, height, rowbytes, baseaddr, __functionAddress);
-    }
-
-    /** {@code CGLError CGLSetOffScreen(CGLContextObj ctx, GLsizei width, GLsizei height, GLint rowbytes, void * baseaddr)} */
-    @NativeType("CGLError")
-    public static int CGLSetOffScreen(@NativeType("CGLContextObj") long ctx, @NativeType("GLsizei") int width, @NativeType("GLsizei") int height, @NativeType("GLint") int rowbytes, @NativeType("void *") ByteBuffer baseaddr) {
+    public static @NativeType("CGLError") int CGLSetOffScreen(@NativeType("CGLContextObj") long ctx, @NativeType("GLsizei") int width, @NativeType("GLsizei") int height, @NativeType("GLint") int rowbytes, @NativeType("void *") ByteBuffer baseaddr) {
         if (CHECKS) {
             check(baseaddr, rowbytes * height);
         }
-        return nCGLSetOffScreen(ctx, width, height, rowbytes, memAddress(baseaddr));
+        return $.SetOffScreen(ctx, width, height, rowbytes, memAddress(baseaddr));
     }
 
     // --- [ CGLGetOffScreen ] ---
 
     /** {@code CGLError CGLGetOffScreen(CGLContextObj ctx, GLsizei * width, GLsizei * height, GLint * rowbytes, void ** baseaddr)} */
-    public static int nCGLGetOffScreen(long ctx, long width, long height, long rowbytes, long baseaddr) {
-        long __functionAddress = Functions.GetOffScreen;
-        if (CHECKS) {
-            check(ctx);
-        }
-        return callPPPPPI(ctx, width, height, rowbytes, baseaddr, __functionAddress);
-    }
-
-    /** {@code CGLError CGLGetOffScreen(CGLContextObj ctx, GLsizei * width, GLsizei * height, GLint * rowbytes, void ** baseaddr)} */
-    @NativeType("CGLError")
-    public static int CGLGetOffScreen(@NativeType("CGLContextObj") long ctx, @NativeType("GLsizei *") IntBuffer width, @NativeType("GLsizei *") IntBuffer height, @NativeType("GLint *") IntBuffer rowbytes, @NativeType("void **") PointerBuffer baseaddr) {
+    public static @NativeType("CGLError") int CGLGetOffScreen(@NativeType("CGLContextObj") long ctx, @NativeType("GLsizei *") IntBuffer width, @NativeType("GLsizei *") IntBuffer height, @NativeType("GLint *") IntBuffer rowbytes, @NativeType("void **") PointerBuffer baseaddr) {
         if (CHECKS) {
             check(width, 1);
             check(height, 1);
             check(rowbytes, 1);
             check(baseaddr, 1);
         }
-        return nCGLGetOffScreen(ctx, memAddress(width), memAddress(height), memAddress(rowbytes), memAddress(baseaddr));
+        return $.GetOffScreen(ctx, memAddress(width), memAddress(height), memAddress(rowbytes), memAddress(baseaddr));
     }
 
     // --- [ CGLSetFullScreen ] ---
 
     /** {@code CGLError CGLSetFullScreen(CGLContextObj ctx)} */
-    @NativeType("CGLError")
-    public static int CGLSetFullScreen(@NativeType("CGLContextObj") long ctx) {
-        long __functionAddress = Functions.SetFullScreen;
-        if (CHECKS) {
-            check(ctx);
-        }
-        return callPI(ctx, __functionAddress);
+    public static @NativeType("CGLError") int CGLSetFullScreen(@NativeType("CGLContextObj") long ctx) {
+        return $.SetFullScreen(ctx);
     }
 
     // --- [ CGLSetFullScreenOnDisplay ] ---
 
     /** {@code CGLError CGLSetFullScreenOnDisplay(CGLContextObj ctx, GLuint display_mask)} */
-    @NativeType("CGLError")
-    public static int CGLSetFullScreenOnDisplay(@NativeType("CGLContextObj") long ctx, @NativeType("GLuint") int display_mask) {
-        long __functionAddress = Functions.SetFullScreenOnDisplay;
-        if (CHECKS) {
-            check(ctx);
-        }
-        return callPI(ctx, display_mask, __functionAddress);
+    public static @NativeType("CGLError") int CGLSetFullScreenOnDisplay(@NativeType("CGLContextObj") long ctx, @NativeType("GLuint") int display_mask) {
+        return $.SetFullScreenOnDisplay(ctx, display_mask);
     }
 
     // --- [ CGLSetPBuffer ] ---
 
     /** {@code CGLError CGLSetPBuffer(CGLContextObj ctx, CGLPBufferObj pbuffer, GLenum face, GLint level, GLint screen)} */
-    @NativeType("CGLError")
-    public static int CGLSetPBuffer(@NativeType("CGLContextObj") long ctx, @NativeType("CGLPBufferObj") long pbuffer, @NativeType("GLenum") int face, @NativeType("GLint") int level, @NativeType("GLint") int screen) {
-        long __functionAddress = Functions.SetPBuffer;
-        if (CHECKS) {
-            check(ctx);
-            check(pbuffer);
-        }
-        return callPPI(ctx, pbuffer, face, level, screen, __functionAddress);
+    public static @NativeType("CGLError") int CGLSetPBuffer(@NativeType("CGLContextObj") long ctx, @NativeType("CGLPBufferObj") long pbuffer, @NativeType("GLenum") int face, @NativeType("GLint") int level, @NativeType("GLint") int screen) {
+        return $.SetPBuffer(ctx, pbuffer, face, level, screen);
     }
 
     // --- [ CGLGetPBuffer ] ---
 
     /** {@code CGLError CGLGetPBuffer(CGLContextObj ctx, CGLPBufferObj * pbuffer, GLenum * face, GLint * level, GLint * screen)} */
-    public static int nCGLGetPBuffer(long ctx, long pbuffer, long face, long level, long screen) {
-        long __functionAddress = Functions.GetPBuffer;
-        if (CHECKS) {
-            check(ctx);
-        }
-        return callPPPPPI(ctx, pbuffer, face, level, screen, __functionAddress);
-    }
-
-    /** {@code CGLError CGLGetPBuffer(CGLContextObj ctx, CGLPBufferObj * pbuffer, GLenum * face, GLint * level, GLint * screen)} */
-    @NativeType("CGLError")
-    public static int CGLGetPBuffer(@NativeType("CGLContextObj") long ctx, @NativeType("CGLPBufferObj *") PointerBuffer pbuffer, @NativeType("GLenum *") IntBuffer face, @NativeType("GLint *") IntBuffer level, @NativeType("GLint *") IntBuffer screen) {
+    public static @NativeType("CGLError") int CGLGetPBuffer(@NativeType("CGLContextObj") long ctx, @NativeType("CGLPBufferObj *") PointerBuffer pbuffer, @NativeType("GLenum *") IntBuffer face, @NativeType("GLint *") IntBuffer level, @NativeType("GLint *") IntBuffer screen) {
         if (CHECKS) {
             check(pbuffer, 1);
             check(face, 1);
             check(level, 1);
             check(screen, 1);
         }
-        return nCGLGetPBuffer(ctx, memAddress(pbuffer), memAddress(face), memAddress(level), memAddress(screen));
+        return $.GetPBuffer(ctx, memAddress(pbuffer), memAddress(face), memAddress(level), memAddress(screen));
     }
 
     // --- [ CGLClearDrawable ] ---
 
     /** {@code CGLError CGLClearDrawable(CGLContextObj ctx)} */
-    @NativeType("CGLError")
-    public static int CGLClearDrawable(@NativeType("CGLContextObj") long ctx) {
-        long __functionAddress = Functions.ClearDrawable;
-        if (CHECKS) {
-            check(ctx);
-        }
-        return callPI(ctx, __functionAddress);
+    public static @NativeType("CGLError") int CGLClearDrawable(@NativeType("CGLContextObj") long ctx) {
+        return $.ClearDrawable(ctx);
     }
 
     // --- [ CGLFlushDrawable ] ---
 
     /** {@code CGLError CGLFlushDrawable(CGLContextObj ctx)} */
-    @NativeType("CGLError")
-    public static int CGLFlushDrawable(@NativeType("CGLContextObj") long ctx) {
-        long __functionAddress = Functions.FlushDrawable;
-        if (CHECKS) {
-            check(ctx);
-        }
-        return callPI(ctx, __functionAddress);
+    public static @NativeType("CGLError") int CGLFlushDrawable(@NativeType("CGLContextObj") long ctx) {
+        return $.FlushDrawable(ctx);
     }
 
     // --- [ CGLEnable ] ---
 
     /** {@code CGLError CGLEnable(CGLContextObj ctx, CGLContextEnable pname)} */
-    @NativeType("CGLError")
-    public static int CGLEnable(@NativeType("CGLContextObj") long ctx, @NativeType("CGLContextEnable") int pname) {
-        long __functionAddress = Functions.Enable;
-        if (CHECKS) {
-            check(ctx);
-        }
-        return callPI(ctx, pname, __functionAddress);
+    public static @NativeType("CGLError") int CGLEnable(@NativeType("CGLContextObj") long ctx, @NativeType("CGLContextEnable") int pname) {
+        return $.Enable(ctx, pname);
     }
 
     // --- [ CGLDisable ] ---
 
     /** {@code CGLError CGLDisable(CGLContextObj ctx, CGLContextEnable pname)} */
-    @NativeType("CGLError")
-    public static int CGLDisable(@NativeType("CGLContextObj") long ctx, @NativeType("CGLContextEnable") int pname) {
-        long __functionAddress = Functions.Disable;
-        if (CHECKS) {
-            check(ctx);
-        }
-        return callPI(ctx, pname, __functionAddress);
+    public static @NativeType("CGLError") int CGLDisable(@NativeType("CGLContextObj") long ctx, @NativeType("CGLContextEnable") int pname) {
+        return $.Disable(ctx, pname);
     }
 
     // --- [ CGLIsEnabled ] ---
 
     /** {@code CGLError CGLIsEnabled(CGLContextObj ctx, CGLContextEnable pname, GLint * enable)} */
-    public static int nCGLIsEnabled(long ctx, int pname, long enable) {
-        long __functionAddress = Functions.IsEnabled;
-        if (CHECKS) {
-            check(ctx);
-        }
-        return callPPI(ctx, pname, enable, __functionAddress);
-    }
-
-    /** {@code CGLError CGLIsEnabled(CGLContextObj ctx, CGLContextEnable pname, GLint * enable)} */
-    @NativeType("CGLError")
-    public static int CGLIsEnabled(@NativeType("CGLContextObj") long ctx, @NativeType("CGLContextEnable") int pname, @NativeType("GLint *") IntBuffer enable) {
+    public static @NativeType("CGLError") int CGLIsEnabled(@NativeType("CGLContextObj") long ctx, @NativeType("CGLContextEnable") int pname, @NativeType("GLint *") IntBuffer enable) {
         if (CHECKS) {
             check(enable, 1);
         }
-        return nCGLIsEnabled(ctx, pname, memAddress(enable));
+        return $.IsEnabled(ctx, pname, memAddress(enable));
     }
 
     // --- [ CGLSetParameter ] ---
 
     /** {@code CGLError CGLSetParameter(CGLContextObj ctx, CGLContextParameter pname, GLint const * params)} */
-    public static int nCGLSetParameter(long ctx, int pname, long params) {
-        long __functionAddress = Functions.SetParameter;
-        if (CHECKS) {
-            check(ctx);
-        }
-        return callPPI(ctx, pname, params, __functionAddress);
-    }
-
-    /** {@code CGLError CGLSetParameter(CGLContextObj ctx, CGLContextParameter pname, GLint const * params)} */
-    @NativeType("CGLError")
-    public static int CGLSetParameter(@NativeType("CGLContextObj") long ctx, @NativeType("CGLContextParameter") int pname, @NativeType("GLint const *") IntBuffer params) {
+    public static @NativeType("CGLError") int CGLSetParameter(@NativeType("CGLContextObj") long ctx, @NativeType("CGLContextParameter") int pname, @NativeType("GLint const *") IntBuffer params) {
         if (CHECKS) {
             check(params, 1);
         }
-        return nCGLSetParameter(ctx, pname, memAddress(params));
+        return $.SetParameter(ctx, pname, memAddress(params));
     }
 
     /** {@code CGLError CGLSetParameter(CGLContextObj ctx, CGLContextParameter pname, GLint const * params)} */
-    @NativeType("CGLError")
-    public static int CGLSetParameter(@NativeType("CGLContextObj") long ctx, @NativeType("CGLContextParameter") int pname, @NativeType("GLint const *") int param) {
-        MemoryStack stack = stackGet(); int stackPointer = stack.getPointer();
+    public static @NativeType("CGLError") int CGLSetParameter(@NativeType("CGLContextObj") long ctx, @NativeType("CGLContextParameter") int pname, @NativeType("GLint const *") int param) {
+        var stack = stackGet();
+        var stackPointer = stack.getPointer();
         try {
-            IntBuffer params = stack.ints(param);
-            return nCGLSetParameter(ctx, pname, memAddress(params));
+            var params = stack.ints(param);
+            return $.SetParameter(ctx, pname, memAddress(params));
         } finally {
             stack.setPointer(stackPointer);
         }
@@ -838,91 +598,54 @@ public class CGL {
     // --- [ CGLGetParameter ] ---
 
     /** {@code CGLError CGLGetParameter(CGLContextObj ctx, CGLContextParameter pname, GLint * params)} */
-    public static int nCGLGetParameter(long ctx, int pname, long params) {
-        long __functionAddress = Functions.GetParameter;
-        if (CHECKS) {
-            check(ctx);
-        }
-        return callPPI(ctx, pname, params, __functionAddress);
-    }
-
-    /** {@code CGLError CGLGetParameter(CGLContextObj ctx, CGLContextParameter pname, GLint * params)} */
-    @NativeType("CGLError")
-    public static int CGLGetParameter(@NativeType("CGLContextObj") long ctx, @NativeType("CGLContextParameter") int pname, @NativeType("GLint *") IntBuffer params) {
+    public static @NativeType("CGLError") int CGLGetParameter(@NativeType("CGLContextObj") long ctx, @NativeType("CGLContextParameter") int pname, @NativeType("GLint *") IntBuffer params) {
         if (CHECKS) {
             check(params, 1);
         }
-        return nCGLGetParameter(ctx, pname, memAddress(params));
+        return $.GetParameter(ctx, pname, memAddress(params));
     }
 
     // --- [ CGLSetVirtualScreen ] ---
 
     /** {@code CGLError CGLSetVirtualScreen(CGLContextObj ctx, GLint screen)} */
-    @NativeType("CGLError")
-    public static int CGLSetVirtualScreen(@NativeType("CGLContextObj") long ctx, @NativeType("GLint") int screen) {
-        long __functionAddress = Functions.SetVirtualScreen;
-        if (CHECKS) {
-            check(ctx);
-        }
-        return callPI(ctx, screen, __functionAddress);
+    public static @NativeType("CGLError") int CGLSetVirtualScreen(@NativeType("CGLContextObj") long ctx, @NativeType("GLint") int screen) {
+        return $.SetVirtualScreen(ctx, screen);
     }
 
     // --- [ CGLGetVirtualScreen ] ---
 
     /** {@code CGLError CGLGetVirtualScreen(CGLContextObj ctx, GLint * screen)} */
-    public static int nCGLGetVirtualScreen(long ctx, long screen) {
-        long __functionAddress = Functions.GetVirtualScreen;
-        if (CHECKS) {
-            check(ctx);
-        }
-        return callPPI(ctx, screen, __functionAddress);
-    }
-
-    /** {@code CGLError CGLGetVirtualScreen(CGLContextObj ctx, GLint * screen)} */
-    @NativeType("CGLError")
-    public static int CGLGetVirtualScreen(@NativeType("CGLContextObj") long ctx, @NativeType("GLint *") IntBuffer screen) {
+    public static @NativeType("CGLError") int CGLGetVirtualScreen(@NativeType("CGLContextObj") long ctx, @NativeType("GLint *") IntBuffer screen) {
         if (CHECKS) {
             check(screen, 1);
         }
-        return nCGLGetVirtualScreen(ctx, memAddress(screen));
+        return $.GetVirtualScreen(ctx, memAddress(screen));
     }
 
     // --- [ CGLUpdateContext ] ---
 
     /** {@code CGLError CGLUpdateContext(CGLContextObj ctx)} */
-    @NativeType("CGLError")
-    public static int CGLUpdateContext(@NativeType("CGLContextObj") long ctx) {
-        long __functionAddress = Functions.UpdateContext;
-        if (CHECKS) {
-            check(ctx);
-        }
-        return callPI(ctx, __functionAddress);
+    public static @NativeType("CGLError") int CGLUpdateContext(@NativeType("CGLContextObj") long ctx) {
+        return $.UpdateContext(ctx);
     }
 
     // --- [ CGLSetGlobalOption ] ---
 
     /** {@code CGLError CGLSetGlobalOption(CGLGlobalOption pname, GLint const * params)} */
-    public static int nCGLSetGlobalOption(int pname, long params) {
-        long __functionAddress = Functions.SetGlobalOption;
-        return callPI(pname, params, __functionAddress);
-    }
-
-    /** {@code CGLError CGLSetGlobalOption(CGLGlobalOption pname, GLint const * params)} */
-    @NativeType("CGLError")
-    public static int CGLSetGlobalOption(@NativeType("CGLGlobalOption") int pname, @NativeType("GLint const *") IntBuffer params) {
+    public static @NativeType("CGLError") int CGLSetGlobalOption(@NativeType("CGLGlobalOption") int pname, @NativeType("GLint const *") IntBuffer params) {
         if (CHECKS) {
             check(params, 1);
         }
-        return nCGLSetGlobalOption(pname, memAddress(params));
+        return $.SetGlobalOption(pname, memAddress(params));
     }
 
     /** {@code CGLError CGLSetGlobalOption(CGLGlobalOption pname, GLint const * params)} */
-    @NativeType("CGLError")
-    public static int CGLSetGlobalOption(@NativeType("CGLGlobalOption") int pname, @NativeType("GLint const *") int param) {
-        MemoryStack stack = stackGet(); int stackPointer = stack.getPointer();
+    public static @NativeType("CGLError") int CGLSetGlobalOption(@NativeType("CGLGlobalOption") int pname, @NativeType("GLint const *") int param) {
+        var stack = stackGet();
+        var stackPointer = stack.getPointer();
         try {
-            IntBuffer params = stack.ints(param);
-            return nCGLSetGlobalOption(pname, memAddress(params));
+            var params = stack.ints(param);
+            return $.SetGlobalOption(pname, memAddress(params));
         } finally {
             stack.setPointer(stackPointer);
         }
@@ -931,51 +654,28 @@ public class CGL {
     // --- [ CGLGetGlobalOption ] ---
 
     /** {@code CGLError CGLGetGlobalOption(CGLGlobalOption pname, GLint * params)} */
-    public static int nCGLGetGlobalOption(int pname, long params) {
-        long __functionAddress = Functions.GetGlobalOption;
-        return callPI(pname, params, __functionAddress);
-    }
-
-    /** {@code CGLError CGLGetGlobalOption(CGLGlobalOption pname, GLint * params)} */
-    @NativeType("CGLError")
-    public static int CGLGetGlobalOption(@NativeType("CGLGlobalOption") int pname, @NativeType("GLint *") IntBuffer params) {
+    public static @NativeType("CGLError") int CGLGetGlobalOption(@NativeType("CGLGlobalOption") int pname, @NativeType("GLint *") IntBuffer params) {
         if (CHECKS) {
             check(params, 1);
         }
-        return nCGLGetGlobalOption(pname, memAddress(params));
+        return $.GetGlobalOption(pname, memAddress(params));
     }
 
     // --- [ CGLLockContext ] ---
 
     /** {@code CGLError CGLLockContext(CGLContextObj context)} */
-    @NativeType("CGLError")
-    public static int CGLLockContext(@NativeType("CGLContextObj") long context) {
-        long __functionAddress = Functions.LockContext;
-        if (CHECKS) {
-            check(context);
-        }
-        return callPI(context, __functionAddress);
+    public static @NativeType("CGLError") int CGLLockContext(@NativeType("CGLContextObj") long context) {
+        return $.LockContext(context);
     }
 
     // --- [ CGLUnlockContext ] ---
 
     /** {@code CGLError CGLUnlockContext(CGLContextObj context)} */
-    @NativeType("CGLError")
-    public static int CGLUnlockContext(@NativeType("CGLContextObj") long context) {
-        long __functionAddress = Functions.UnlockContext;
-        if (CHECKS) {
-            check(context);
-        }
-        return callPI(context, __functionAddress);
+    public static @NativeType("CGLError") int CGLUnlockContext(@NativeType("CGLContextObj") long context) {
+        return $.UnlockContext(context);
     }
 
     // --- [ CGLGetVersion ] ---
-
-    /** {@code void CGLGetVersion(GLint * majorvers, GLint * minorvers)} */
-    public static void nCGLGetVersion(long majorvers, long minorvers) {
-        long __functionAddress = Functions.GetVersion;
-        callPPV(majorvers, minorvers, __functionAddress);
-    }
 
     /** {@code void CGLGetVersion(GLint * majorvers, GLint * minorvers)} */
     public static void CGLGetVersion(@NativeType("GLint *") IntBuffer majorvers, @NativeType("GLint *") IntBuffer minorvers) {
@@ -983,184 +683,15 @@ public class CGL {
             check(majorvers, 1);
             check(minorvers, 1);
         }
-        nCGLGetVersion(memAddress(majorvers), memAddress(minorvers));
+        $.GetVersion(memAddress(majorvers), memAddress(minorvers));
     }
 
     // --- [ CGLErrorString ] ---
 
     /** {@code char const * CGLErrorString(CGLError error)} */
-    public static long nCGLErrorString(int error) {
-        long __functionAddress = Functions.ErrorString;
-        return callP(error, __functionAddress);
-    }
-
-    /** {@code char const * CGLErrorString(CGLError error)} */
-    @NativeType("char const *")
-    public static @Nullable String CGLErrorString(@NativeType("CGLError") int error) {
-        long __result = nCGLErrorString(error);
+    public static @Nullable @NativeType("char const *") String CGLErrorString(@NativeType("CGLError") int error) {
+        var __result = $.ErrorString(error);
         return memASCIISafe(__result);
-    }
-
-    /** {@code CGLError CGLChoosePixelFormat(CGLPixelFormatAttribute const * attribs, CGLPixelFormatObj * pix, GLint * npix)} */
-    @NativeType("CGLError")
-    public static int CGLChoosePixelFormat(@NativeType("CGLPixelFormatAttribute const *") int[] attribs, @NativeType("CGLPixelFormatObj *") PointerBuffer pix, @NativeType("GLint *") int[] npix) {
-        long __functionAddress = Functions.ChoosePixelFormat;
-        if (CHECKS) {
-            checkNT(attribs);
-            check(pix, 1);
-            check(npix, 1);
-        }
-        return callPPPI(attribs, memAddress(pix), npix, __functionAddress);
-    }
-
-    /** {@code CGLError CGLDescribePixelFormat(CGLPixelFormatObj pix, GLint pix_num, CGLPixelFormatAttribute attrib, GLint * value)} */
-    @NativeType("CGLError")
-    public static int CGLDescribePixelFormat(@NativeType("CGLPixelFormatObj") long pix, @NativeType("GLint") int pix_num, @NativeType("CGLPixelFormatAttribute") int attrib, @NativeType("GLint *") int[] value) {
-        long __functionAddress = Functions.DescribePixelFormat;
-        if (CHECKS) {
-            check(pix);
-            check(value, 1);
-        }
-        return callPPI(pix, pix_num, attrib, value, __functionAddress);
-    }
-
-    /** {@code CGLError CGLQueryRendererInfo(GLuint display_mask, CGLRendererInfoObj * rend, GLint * nrend)} */
-    @NativeType("CGLError")
-    public static int CGLQueryRendererInfo(@NativeType("GLuint") int display_mask, @NativeType("CGLRendererInfoObj *") PointerBuffer rend, @NativeType("GLint *") int[] nrend) {
-        long __functionAddress = Functions.QueryRendererInfo;
-        if (CHECKS) {
-            check(rend, 1);
-            check(nrend, 1);
-        }
-        return callPPI(display_mask, memAddress(rend), nrend, __functionAddress);
-    }
-
-    /** {@code CGLError CGLDescribeRenderer(CGLRendererInfoObj rend, GLint rend_num, CGLRendererProperty prop, GLint * value)} */
-    @NativeType("CGLError")
-    public static int CGLDescribeRenderer(@NativeType("CGLRendererInfoObj") long rend, @NativeType("GLint") int rend_num, @NativeType("CGLRendererProperty") int prop, @NativeType("GLint *") int[] value) {
-        long __functionAddress = Functions.DescribeRenderer;
-        if (CHECKS) {
-            check(rend);
-            check(value, 1);
-        }
-        return callPPI(rend, rend_num, prop, value, __functionAddress);
-    }
-
-    /** {@code CGLError CGLDescribePBuffer(CGLPBufferObj obj, GLsizei * width, GLsizei * height, GLenum * target, GLenum * internalFormat, GLint * mipmap)} */
-    @NativeType("CGLError")
-    public static int CGLDescribePBuffer(@NativeType("CGLPBufferObj") long obj, @NativeType("GLsizei *") int[] width, @NativeType("GLsizei *") int[] height, @NativeType("GLenum *") int[] target, @NativeType("GLenum *") int[] internalFormat, @NativeType("GLint *") int[] mipmap) {
-        long __functionAddress = Functions.DescribePBuffer;
-        if (CHECKS) {
-            check(obj);
-            check(width, 1);
-            check(height, 1);
-            check(target, 1);
-            check(internalFormat, 1);
-            check(mipmap, 1);
-        }
-        return callPPPPPPI(obj, width, height, target, internalFormat, mipmap, __functionAddress);
-    }
-
-    /** {@code CGLError CGLGetOffScreen(CGLContextObj ctx, GLsizei * width, GLsizei * height, GLint * rowbytes, void ** baseaddr)} */
-    @NativeType("CGLError")
-    public static int CGLGetOffScreen(@NativeType("CGLContextObj") long ctx, @NativeType("GLsizei *") int[] width, @NativeType("GLsizei *") int[] height, @NativeType("GLint *") int[] rowbytes, @NativeType("void **") PointerBuffer baseaddr) {
-        long __functionAddress = Functions.GetOffScreen;
-        if (CHECKS) {
-            check(ctx);
-            check(width, 1);
-            check(height, 1);
-            check(rowbytes, 1);
-            check(baseaddr, 1);
-        }
-        return callPPPPPI(ctx, width, height, rowbytes, memAddress(baseaddr), __functionAddress);
-    }
-
-    /** {@code CGLError CGLGetPBuffer(CGLContextObj ctx, CGLPBufferObj * pbuffer, GLenum * face, GLint * level, GLint * screen)} */
-    @NativeType("CGLError")
-    public static int CGLGetPBuffer(@NativeType("CGLContextObj") long ctx, @NativeType("CGLPBufferObj *") PointerBuffer pbuffer, @NativeType("GLenum *") int[] face, @NativeType("GLint *") int[] level, @NativeType("GLint *") int[] screen) {
-        long __functionAddress = Functions.GetPBuffer;
-        if (CHECKS) {
-            check(ctx);
-            check(pbuffer, 1);
-            check(face, 1);
-            check(level, 1);
-            check(screen, 1);
-        }
-        return callPPPPPI(ctx, memAddress(pbuffer), face, level, screen, __functionAddress);
-    }
-
-    /** {@code CGLError CGLIsEnabled(CGLContextObj ctx, CGLContextEnable pname, GLint * enable)} */
-    @NativeType("CGLError")
-    public static int CGLIsEnabled(@NativeType("CGLContextObj") long ctx, @NativeType("CGLContextEnable") int pname, @NativeType("GLint *") int[] enable) {
-        long __functionAddress = Functions.IsEnabled;
-        if (CHECKS) {
-            check(ctx);
-            check(enable, 1);
-        }
-        return callPPI(ctx, pname, enable, __functionAddress);
-    }
-
-    /** {@code CGLError CGLSetParameter(CGLContextObj ctx, CGLContextParameter pname, GLint const * params)} */
-    @NativeType("CGLError")
-    public static int CGLSetParameter(@NativeType("CGLContextObj") long ctx, @NativeType("CGLContextParameter") int pname, @NativeType("GLint const *") int[] params) {
-        long __functionAddress = Functions.SetParameter;
-        if (CHECKS) {
-            check(ctx);
-            check(params, 1);
-        }
-        return callPPI(ctx, pname, params, __functionAddress);
-    }
-
-    /** {@code CGLError CGLGetParameter(CGLContextObj ctx, CGLContextParameter pname, GLint * params)} */
-    @NativeType("CGLError")
-    public static int CGLGetParameter(@NativeType("CGLContextObj") long ctx, @NativeType("CGLContextParameter") int pname, @NativeType("GLint *") int[] params) {
-        long __functionAddress = Functions.GetParameter;
-        if (CHECKS) {
-            check(ctx);
-            check(params, 1);
-        }
-        return callPPI(ctx, pname, params, __functionAddress);
-    }
-
-    /** {@code CGLError CGLGetVirtualScreen(CGLContextObj ctx, GLint * screen)} */
-    @NativeType("CGLError")
-    public static int CGLGetVirtualScreen(@NativeType("CGLContextObj") long ctx, @NativeType("GLint *") int[] screen) {
-        long __functionAddress = Functions.GetVirtualScreen;
-        if (CHECKS) {
-            check(ctx);
-            check(screen, 1);
-        }
-        return callPPI(ctx, screen, __functionAddress);
-    }
-
-    /** {@code CGLError CGLSetGlobalOption(CGLGlobalOption pname, GLint const * params)} */
-    @NativeType("CGLError")
-    public static int CGLSetGlobalOption(@NativeType("CGLGlobalOption") int pname, @NativeType("GLint const *") int[] params) {
-        long __functionAddress = Functions.SetGlobalOption;
-        if (CHECKS) {
-            check(params, 1);
-        }
-        return callPI(pname, params, __functionAddress);
-    }
-
-    /** {@code CGLError CGLGetGlobalOption(CGLGlobalOption pname, GLint * params)} */
-    @NativeType("CGLError")
-    public static int CGLGetGlobalOption(@NativeType("CGLGlobalOption") int pname, @NativeType("GLint *") int[] params) {
-        long __functionAddress = Functions.GetGlobalOption;
-        if (CHECKS) {
-            check(params, 1);
-        }
-        return callPI(pname, params, __functionAddress);
-    }
-
-    /** {@code void CGLGetVersion(GLint * majorvers, GLint * minorvers)} */
-    public static void CGLGetVersion(@NativeType("GLint *") int[] majorvers, @NativeType("GLint *") int[] minorvers) {
-        long __functionAddress = Functions.GetVersion;
-        if (CHECKS) {
-            check(majorvers, 1);
-            check(minorvers, 1);
-        }
-        callPPV(majorvers, minorvers, __functionAddress);
     }
 
 }

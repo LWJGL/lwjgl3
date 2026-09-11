@@ -13,7 +13,6 @@ import org.lwjgl.*;
 import org.lwjgl.system.*;
 
 import static org.lwjgl.system.MemoryUtil.*;
-import static org.lwjgl.system.MemoryStack.*;
 
 /**
  * <pre>{@code
@@ -40,7 +39,7 @@ public class hb_aat_layout_feature_selector_info_t extends Struct<hb_aat_layout_
         RESERVED;
 
     static {
-        Layout layout = __struct(
+        var layout = __struct(
             __member(4),
             __member(4),
             __member(4),
@@ -72,21 +71,19 @@ public class hb_aat_layout_feature_selector_info_t extends Struct<hb_aat_layout_
      * <p>The created instance holds a strong reference to the container object.</p>
      */
     public hb_aat_layout_feature_selector_info_t(ByteBuffer container) {
-        super(memAddress(container), __checkContainer(container, SIZEOF));
+        __checkContainer(container, SIZEOF);
+        super(memAddress(container), container);
     }
 
     @Override
     public int sizeof() { return SIZEOF; }
 
     /** @return the value of the {@code name_id} field. */
-    @NativeType("hb_ot_name_id_t")
-    public int name_id() { return nname_id(address()); }
+    public @NativeType("hb_ot_name_id_t") int name_id() { return nname_id(address()); }
     /** @return the value of the {@code enable} field. */
-    @NativeType("hb_aat_layout_feature_selector_t")
-    public int enable() { return nenable(address()); }
+    public @NativeType("hb_aat_layout_feature_selector_t") int enable() { return nenable(address()); }
     /** @return the value of the {@code disable} field. */
-    @NativeType("hb_aat_layout_feature_selector_t")
-    public int disable() { return ndisable(address()); }
+    public @NativeType("hb_aat_layout_feature_selector_t") int disable() { return ndisable(address()); }
 
     /** Sets the specified value to the {@code name_id} field. */
     public hb_aat_layout_feature_selector_info_t name_id(@NativeType("hb_ot_name_id_t") int value) { nname_id(address(), value); return this; }
@@ -104,7 +101,6 @@ public class hb_aat_layout_feature_selector_info_t extends Struct<hb_aat_layout_
         name_id(name_id);
         enable(enable);
         disable(disable);
-
         return this;
     }
 
@@ -134,7 +130,7 @@ public class hb_aat_layout_feature_selector_info_t extends Struct<hb_aat_layout_
 
     /** Returns a new {@code hb_aat_layout_feature_selector_info_t} instance allocated with {@link BufferUtils}. */
     public static hb_aat_layout_feature_selector_info_t create() {
-        ByteBuffer container = BufferUtils.createByteBuffer(SIZEOF);
+        var container = BufferUtils.createByteBuffer(SIZEOF);
         return new hb_aat_layout_feature_selector_info_t(memAddress(container), container);
     }
 
@@ -172,7 +168,7 @@ public class hb_aat_layout_feature_selector_info_t extends Struct<hb_aat_layout_
      * @param capacity the buffer capacity
      */
     public static hb_aat_layout_feature_selector_info_t.Buffer create(int capacity) {
-        ByteBuffer container = __create(capacity, SIZEOF);
+        var container = __create(capacity, SIZEOF);
         return new Buffer(memAddress(container), container, -1, 0, capacity, capacity);
     }
 
@@ -231,11 +227,11 @@ public class hb_aat_layout_feature_selector_info_t extends Struct<hb_aat_layout_
 
     // -----------------------------------
 
-    /** Unsafe version of {@link #name_id}. */
+    /** Unsafe version of {@link #name_id() name_id}. */
     public static int nname_id(long struct) { return memGetInt(struct + hb_aat_layout_feature_selector_info_t.NAME_ID); }
-    /** Unsafe version of {@link #enable}. */
+    /** Unsafe version of {@link #enable() enable}. */
     public static int nenable(long struct) { return memGetInt(struct + hb_aat_layout_feature_selector_info_t.ENABLE); }
-    /** Unsafe version of {@link #disable}. */
+    /** Unsafe version of {@link #disable() disable}. */
     public static int ndisable(long struct) { return memGetInt(struct + hb_aat_layout_feature_selector_info_t.DISABLE); }
     static int nreserved(long struct) { return memGetInt(struct + hb_aat_layout_feature_selector_info_t.RESERVED); }
 
@@ -291,14 +287,11 @@ public class hb_aat_layout_feature_selector_info_t extends Struct<hb_aat_layout_
         }
 
         /** @return the value of the {@code name_id} field. */
-        @NativeType("hb_ot_name_id_t")
-        public int name_id() { return hb_aat_layout_feature_selector_info_t.nname_id(address()); }
+        public @NativeType("hb_ot_name_id_t") int name_id() { return hb_aat_layout_feature_selector_info_t.nname_id(address()); }
         /** @return the value of the {@code enable} field. */
-        @NativeType("hb_aat_layout_feature_selector_t")
-        public int enable() { return hb_aat_layout_feature_selector_info_t.nenable(address()); }
+        public @NativeType("hb_aat_layout_feature_selector_t") int enable() { return hb_aat_layout_feature_selector_info_t.nenable(address()); }
         /** @return the value of the {@code disable} field. */
-        @NativeType("hb_aat_layout_feature_selector_t")
-        public int disable() { return hb_aat_layout_feature_selector_info_t.ndisable(address()); }
+        public @NativeType("hb_aat_layout_feature_selector_t") int disable() { return hb_aat_layout_feature_selector_info_t.ndisable(address()); }
 
         /** Sets the specified value to the {@code name_id} field. */
         public hb_aat_layout_feature_selector_info_t.Buffer name_id(@NativeType("hb_ot_name_id_t") int value) { hb_aat_layout_feature_selector_info_t.nname_id(address(), value); return this; }

@@ -13,7 +13,6 @@ import org.lwjgl.*;
 import org.lwjgl.system.*;
 
 import static org.lwjgl.system.MemoryUtil.*;
-import static org.lwjgl.system.MemoryStack.*;
 
 /**
  * <pre>{@code
@@ -44,7 +43,7 @@ public class VkDescriptorUpdateTemplateEntry extends Struct<VkDescriptorUpdateTe
         STRIDE;
 
     static {
-        Layout layout = __struct(
+        var layout = __struct(
             __member(4),
             __member(4),
             __member(4),
@@ -80,30 +79,25 @@ public class VkDescriptorUpdateTemplateEntry extends Struct<VkDescriptorUpdateTe
      * <p>The created instance holds a strong reference to the container object.</p>
      */
     public VkDescriptorUpdateTemplateEntry(ByteBuffer container) {
-        super(memAddress(container), __checkContainer(container, SIZEOF));
+        __checkContainer(container, SIZEOF);
+        super(memAddress(container), container);
     }
 
     @Override
     public int sizeof() { return SIZEOF; }
 
     /** @return the value of the {@code dstBinding} field. */
-    @NativeType("uint32_t")
-    public int dstBinding() { return ndstBinding(address()); }
+    public @NativeType("uint32_t") int dstBinding() { return ndstBinding(address()); }
     /** @return the value of the {@code dstArrayElement} field. */
-    @NativeType("uint32_t")
-    public int dstArrayElement() { return ndstArrayElement(address()); }
+    public @NativeType("uint32_t") int dstArrayElement() { return ndstArrayElement(address()); }
     /** @return the value of the {@code descriptorCount} field. */
-    @NativeType("uint32_t")
-    public int descriptorCount() { return ndescriptorCount(address()); }
+    public @NativeType("uint32_t") int descriptorCount() { return ndescriptorCount(address()); }
     /** @return the value of the {@code descriptorType} field. */
-    @NativeType("VkDescriptorType")
-    public int descriptorType() { return ndescriptorType(address()); }
+    public @NativeType("VkDescriptorType") int descriptorType() { return ndescriptorType(address()); }
     /** @return the value of the {@code offset} field. */
-    @NativeType("size_t")
-    public long offset() { return noffset(address()); }
+    public @NativeType("size_t") long offset() { return noffset(address()); }
     /** @return the value of the {@code stride} field. */
-    @NativeType("size_t")
-    public long stride() { return nstride(address()); }
+    public @NativeType("size_t") long stride() { return nstride(address()); }
 
     /** Sets the specified value to the {@code dstBinding} field. */
     public VkDescriptorUpdateTemplateEntry dstBinding(@NativeType("uint32_t") int value) { ndstBinding(address(), value); return this; }
@@ -133,7 +127,6 @@ public class VkDescriptorUpdateTemplateEntry extends Struct<VkDescriptorUpdateTe
         descriptorType(descriptorType);
         offset(offset);
         stride(stride);
-
         return this;
     }
 
@@ -163,7 +156,7 @@ public class VkDescriptorUpdateTemplateEntry extends Struct<VkDescriptorUpdateTe
 
     /** Returns a new {@code VkDescriptorUpdateTemplateEntry} instance allocated with {@link BufferUtils}. */
     public static VkDescriptorUpdateTemplateEntry create() {
-        ByteBuffer container = BufferUtils.createByteBuffer(SIZEOF);
+        var container = BufferUtils.createByteBuffer(SIZEOF);
         return new VkDescriptorUpdateTemplateEntry(memAddress(container), container);
     }
 
@@ -201,7 +194,7 @@ public class VkDescriptorUpdateTemplateEntry extends Struct<VkDescriptorUpdateTe
      * @param capacity the buffer capacity
      */
     public static VkDescriptorUpdateTemplateEntry.Buffer create(int capacity) {
-        ByteBuffer container = __create(capacity, SIZEOF);
+        var container = __create(capacity, SIZEOF);
         return new Buffer(memAddress(container), container, -1, 0, capacity, capacity);
     }
 
@@ -260,17 +253,17 @@ public class VkDescriptorUpdateTemplateEntry extends Struct<VkDescriptorUpdateTe
 
     // -----------------------------------
 
-    /** Unsafe version of {@link #dstBinding}. */
+    /** Unsafe version of {@link #dstBinding() dstBinding}. */
     public static int ndstBinding(long struct) { return memGetInt(struct + VkDescriptorUpdateTemplateEntry.DSTBINDING); }
-    /** Unsafe version of {@link #dstArrayElement}. */
+    /** Unsafe version of {@link #dstArrayElement() dstArrayElement}. */
     public static int ndstArrayElement(long struct) { return memGetInt(struct + VkDescriptorUpdateTemplateEntry.DSTARRAYELEMENT); }
-    /** Unsafe version of {@link #descriptorCount}. */
+    /** Unsafe version of {@link #descriptorCount() descriptorCount}. */
     public static int ndescriptorCount(long struct) { return memGetInt(struct + VkDescriptorUpdateTemplateEntry.DESCRIPTORCOUNT); }
-    /** Unsafe version of {@link #descriptorType}. */
+    /** Unsafe version of {@link #descriptorType() descriptorType}. */
     public static int ndescriptorType(long struct) { return memGetInt(struct + VkDescriptorUpdateTemplateEntry.DESCRIPTORTYPE); }
-    /** Unsafe version of {@link #offset}. */
+    /** Unsafe version of {@link #offset() offset}. */
     public static long noffset(long struct) { return memGetAddress(struct + VkDescriptorUpdateTemplateEntry.OFFSET); }
-    /** Unsafe version of {@link #stride}. */
+    /** Unsafe version of {@link #stride() stride}. */
     public static long nstride(long struct) { return memGetAddress(struct + VkDescriptorUpdateTemplateEntry.STRIDE); }
 
     /** Unsafe version of {@link #dstBinding(int) dstBinding}. */
@@ -330,23 +323,17 @@ public class VkDescriptorUpdateTemplateEntry extends Struct<VkDescriptorUpdateTe
         }
 
         /** @return the value of the {@code dstBinding} field. */
-        @NativeType("uint32_t")
-        public int dstBinding() { return VkDescriptorUpdateTemplateEntry.ndstBinding(address()); }
+        public @NativeType("uint32_t") int dstBinding() { return VkDescriptorUpdateTemplateEntry.ndstBinding(address()); }
         /** @return the value of the {@code dstArrayElement} field. */
-        @NativeType("uint32_t")
-        public int dstArrayElement() { return VkDescriptorUpdateTemplateEntry.ndstArrayElement(address()); }
+        public @NativeType("uint32_t") int dstArrayElement() { return VkDescriptorUpdateTemplateEntry.ndstArrayElement(address()); }
         /** @return the value of the {@code descriptorCount} field. */
-        @NativeType("uint32_t")
-        public int descriptorCount() { return VkDescriptorUpdateTemplateEntry.ndescriptorCount(address()); }
+        public @NativeType("uint32_t") int descriptorCount() { return VkDescriptorUpdateTemplateEntry.ndescriptorCount(address()); }
         /** @return the value of the {@code descriptorType} field. */
-        @NativeType("VkDescriptorType")
-        public int descriptorType() { return VkDescriptorUpdateTemplateEntry.ndescriptorType(address()); }
+        public @NativeType("VkDescriptorType") int descriptorType() { return VkDescriptorUpdateTemplateEntry.ndescriptorType(address()); }
         /** @return the value of the {@code offset} field. */
-        @NativeType("size_t")
-        public long offset() { return VkDescriptorUpdateTemplateEntry.noffset(address()); }
+        public @NativeType("size_t") long offset() { return VkDescriptorUpdateTemplateEntry.noffset(address()); }
         /** @return the value of the {@code stride} field. */
-        @NativeType("size_t")
-        public long stride() { return VkDescriptorUpdateTemplateEntry.nstride(address()); }
+        public @NativeType("size_t") long stride() { return VkDescriptorUpdateTemplateEntry.nstride(address()); }
 
         /** Sets the specified value to the {@code dstBinding} field. */
         public VkDescriptorUpdateTemplateEntry.Buffer dstBinding(@NativeType("uint32_t") int value) { VkDescriptorUpdateTemplateEntry.ndstBinding(address(), value); return this; }

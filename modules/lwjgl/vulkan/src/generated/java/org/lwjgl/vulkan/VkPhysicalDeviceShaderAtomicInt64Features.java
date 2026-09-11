@@ -13,7 +13,6 @@ import org.lwjgl.*;
 import org.lwjgl.system.*;
 
 import static org.lwjgl.system.MemoryUtil.*;
-import static org.lwjgl.system.MemoryStack.*;
 
 /**
  * <pre>{@code
@@ -40,7 +39,7 @@ public class VkPhysicalDeviceShaderAtomicInt64Features extends Struct<VkPhysical
         SHADERSHAREDINT64ATOMICS;
 
     static {
-        Layout layout = __struct(
+        var layout = __struct(
             __member(4),
             __member(POINTER_SIZE),
             __member(4),
@@ -72,24 +71,21 @@ public class VkPhysicalDeviceShaderAtomicInt64Features extends Struct<VkPhysical
      * <p>The created instance holds a strong reference to the container object.</p>
      */
     public VkPhysicalDeviceShaderAtomicInt64Features(ByteBuffer container) {
-        super(memAddress(container), __checkContainer(container, SIZEOF));
+        __checkContainer(container, SIZEOF);
+        super(memAddress(container), container);
     }
 
     @Override
     public int sizeof() { return SIZEOF; }
 
     /** @return the value of the {@code sType} field. */
-    @NativeType("VkStructureType")
-    public int sType() { return nsType(address()); }
+    public @NativeType("VkStructureType") int sType() { return nsType(address()); }
     /** @return the value of the {@code pNext} field. */
-    @NativeType("void *")
-    public long pNext() { return npNext(address()); }
+    public @NativeType("void *") long pNext() { return npNext(address()); }
     /** @return the value of the {@code shaderBufferInt64Atomics} field. */
-    @NativeType("VkBool32")
-    public boolean shaderBufferInt64Atomics() { return nshaderBufferInt64Atomics(address()) != 0; }
+    public @NativeType("VkBool32") boolean shaderBufferInt64Atomics() { return nshaderBufferInt64Atomics(address()) != 0; }
     /** @return the value of the {@code shaderSharedInt64Atomics} field. */
-    @NativeType("VkBool32")
-    public boolean shaderSharedInt64Atomics() { return nshaderSharedInt64Atomics(address()) != 0; }
+    public @NativeType("VkBool32") boolean shaderSharedInt64Atomics() { return nshaderSharedInt64Atomics(address()) != 0; }
 
     /** Sets the specified value to the {@code sType} field. */
     public VkPhysicalDeviceShaderAtomicInt64Features sType(@NativeType("VkStructureType") int value) { nsType(address(), value); return this; }
@@ -113,7 +109,6 @@ public class VkPhysicalDeviceShaderAtomicInt64Features extends Struct<VkPhysical
         pNext(pNext);
         shaderBufferInt64Atomics(shaderBufferInt64Atomics);
         shaderSharedInt64Atomics(shaderSharedInt64Atomics);
-
         return this;
     }
 
@@ -143,7 +138,7 @@ public class VkPhysicalDeviceShaderAtomicInt64Features extends Struct<VkPhysical
 
     /** Returns a new {@code VkPhysicalDeviceShaderAtomicInt64Features} instance allocated with {@link BufferUtils}. */
     public static VkPhysicalDeviceShaderAtomicInt64Features create() {
-        ByteBuffer container = BufferUtils.createByteBuffer(SIZEOF);
+        var container = BufferUtils.createByteBuffer(SIZEOF);
         return new VkPhysicalDeviceShaderAtomicInt64Features(memAddress(container), container);
     }
 
@@ -181,7 +176,7 @@ public class VkPhysicalDeviceShaderAtomicInt64Features extends Struct<VkPhysical
      * @param capacity the buffer capacity
      */
     public static VkPhysicalDeviceShaderAtomicInt64Features.Buffer create(int capacity) {
-        ByteBuffer container = __create(capacity, SIZEOF);
+        var container = __create(capacity, SIZEOF);
         return new Buffer(memAddress(container), container, -1, 0, capacity, capacity);
     }
 
@@ -240,13 +235,13 @@ public class VkPhysicalDeviceShaderAtomicInt64Features extends Struct<VkPhysical
 
     // -----------------------------------
 
-    /** Unsafe version of {@link #sType}. */
+    /** Unsafe version of {@link #sType() sType}. */
     public static int nsType(long struct) { return memGetInt(struct + VkPhysicalDeviceShaderAtomicInt64Features.STYPE); }
-    /** Unsafe version of {@link #pNext}. */
+    /** Unsafe version of {@link #pNext() pNext}. */
     public static long npNext(long struct) { return memGetAddress(struct + VkPhysicalDeviceShaderAtomicInt64Features.PNEXT); }
-    /** Unsafe version of {@link #shaderBufferInt64Atomics}. */
+    /** Unsafe version of {@link #shaderBufferInt64Atomics() shaderBufferInt64Atomics}. */
     public static int nshaderBufferInt64Atomics(long struct) { return memGetInt(struct + VkPhysicalDeviceShaderAtomicInt64Features.SHADERBUFFERINT64ATOMICS); }
-    /** Unsafe version of {@link #shaderSharedInt64Atomics}. */
+    /** Unsafe version of {@link #shaderSharedInt64Atomics() shaderSharedInt64Atomics}. */
     public static int nshaderSharedInt64Atomics(long struct) { return memGetInt(struct + VkPhysicalDeviceShaderAtomicInt64Features.SHADERSHAREDINT64ATOMICS); }
 
     /** Unsafe version of {@link #sType(int) sType}. */
@@ -302,17 +297,13 @@ public class VkPhysicalDeviceShaderAtomicInt64Features extends Struct<VkPhysical
         }
 
         /** @return the value of the {@code sType} field. */
-        @NativeType("VkStructureType")
-        public int sType() { return VkPhysicalDeviceShaderAtomicInt64Features.nsType(address()); }
+        public @NativeType("VkStructureType") int sType() { return VkPhysicalDeviceShaderAtomicInt64Features.nsType(address()); }
         /** @return the value of the {@code pNext} field. */
-        @NativeType("void *")
-        public long pNext() { return VkPhysicalDeviceShaderAtomicInt64Features.npNext(address()); }
+        public @NativeType("void *") long pNext() { return VkPhysicalDeviceShaderAtomicInt64Features.npNext(address()); }
         /** @return the value of the {@code shaderBufferInt64Atomics} field. */
-        @NativeType("VkBool32")
-        public boolean shaderBufferInt64Atomics() { return VkPhysicalDeviceShaderAtomicInt64Features.nshaderBufferInt64Atomics(address()) != 0; }
+        public @NativeType("VkBool32") boolean shaderBufferInt64Atomics() { return VkPhysicalDeviceShaderAtomicInt64Features.nshaderBufferInt64Atomics(address()) != 0; }
         /** @return the value of the {@code shaderSharedInt64Atomics} field. */
-        @NativeType("VkBool32")
-        public boolean shaderSharedInt64Atomics() { return VkPhysicalDeviceShaderAtomicInt64Features.nshaderSharedInt64Atomics(address()) != 0; }
+        public @NativeType("VkBool32") boolean shaderSharedInt64Atomics() { return VkPhysicalDeviceShaderAtomicInt64Features.nshaderSharedInt64Atomics(address()) != 0; }
 
         /** Sets the specified value to the {@code sType} field. */
         public VkPhysicalDeviceShaderAtomicInt64Features.Buffer sType(@NativeType("VkStructureType") int value) { VkPhysicalDeviceShaderAtomicInt64Features.nsType(address(), value); return this; }

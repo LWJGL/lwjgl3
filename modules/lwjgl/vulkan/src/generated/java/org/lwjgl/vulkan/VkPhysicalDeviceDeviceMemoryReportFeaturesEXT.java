@@ -13,7 +13,6 @@ import org.lwjgl.*;
 import org.lwjgl.system.*;
 
 import static org.lwjgl.system.MemoryUtil.*;
-import static org.lwjgl.system.MemoryStack.*;
 
 /**
  * <pre>{@code
@@ -38,7 +37,7 @@ public class VkPhysicalDeviceDeviceMemoryReportFeaturesEXT extends Struct<VkPhys
         DEVICEMEMORYREPORT;
 
     static {
-        Layout layout = __struct(
+        var layout = __struct(
             __member(4),
             __member(POINTER_SIZE),
             __member(4)
@@ -68,21 +67,19 @@ public class VkPhysicalDeviceDeviceMemoryReportFeaturesEXT extends Struct<VkPhys
      * <p>The created instance holds a strong reference to the container object.</p>
      */
     public VkPhysicalDeviceDeviceMemoryReportFeaturesEXT(ByteBuffer container) {
-        super(memAddress(container), __checkContainer(container, SIZEOF));
+        __checkContainer(container, SIZEOF);
+        super(memAddress(container), container);
     }
 
     @Override
     public int sizeof() { return SIZEOF; }
 
     /** @return the value of the {@code sType} field. */
-    @NativeType("VkStructureType")
-    public int sType() { return nsType(address()); }
+    public @NativeType("VkStructureType") int sType() { return nsType(address()); }
     /** @return the value of the {@code pNext} field. */
-    @NativeType("void *")
-    public long pNext() { return npNext(address()); }
+    public @NativeType("void *") long pNext() { return npNext(address()); }
     /** @return the value of the {@code deviceMemoryReport} field. */
-    @NativeType("VkBool32")
-    public boolean deviceMemoryReport() { return ndeviceMemoryReport(address()) != 0; }
+    public @NativeType("VkBool32") boolean deviceMemoryReport() { return ndeviceMemoryReport(address()) != 0; }
 
     /** Sets the specified value to the {@code sType} field. */
     public VkPhysicalDeviceDeviceMemoryReportFeaturesEXT sType(@NativeType("VkStructureType") int value) { nsType(address(), value); return this; }
@@ -102,7 +99,6 @@ public class VkPhysicalDeviceDeviceMemoryReportFeaturesEXT extends Struct<VkPhys
         sType(sType);
         pNext(pNext);
         deviceMemoryReport(deviceMemoryReport);
-
         return this;
     }
 
@@ -132,7 +128,7 @@ public class VkPhysicalDeviceDeviceMemoryReportFeaturesEXT extends Struct<VkPhys
 
     /** Returns a new {@code VkPhysicalDeviceDeviceMemoryReportFeaturesEXT} instance allocated with {@link BufferUtils}. */
     public static VkPhysicalDeviceDeviceMemoryReportFeaturesEXT create() {
-        ByteBuffer container = BufferUtils.createByteBuffer(SIZEOF);
+        var container = BufferUtils.createByteBuffer(SIZEOF);
         return new VkPhysicalDeviceDeviceMemoryReportFeaturesEXT(memAddress(container), container);
     }
 
@@ -170,7 +166,7 @@ public class VkPhysicalDeviceDeviceMemoryReportFeaturesEXT extends Struct<VkPhys
      * @param capacity the buffer capacity
      */
     public static VkPhysicalDeviceDeviceMemoryReportFeaturesEXT.Buffer create(int capacity) {
-        ByteBuffer container = __create(capacity, SIZEOF);
+        var container = __create(capacity, SIZEOF);
         return new Buffer(memAddress(container), container, -1, 0, capacity, capacity);
     }
 
@@ -229,11 +225,11 @@ public class VkPhysicalDeviceDeviceMemoryReportFeaturesEXT extends Struct<VkPhys
 
     // -----------------------------------
 
-    /** Unsafe version of {@link #sType}. */
+    /** Unsafe version of {@link #sType() sType}. */
     public static int nsType(long struct) { return memGetInt(struct + VkPhysicalDeviceDeviceMemoryReportFeaturesEXT.STYPE); }
-    /** Unsafe version of {@link #pNext}. */
+    /** Unsafe version of {@link #pNext() pNext}. */
     public static long npNext(long struct) { return memGetAddress(struct + VkPhysicalDeviceDeviceMemoryReportFeaturesEXT.PNEXT); }
-    /** Unsafe version of {@link #deviceMemoryReport}. */
+    /** Unsafe version of {@link #deviceMemoryReport() deviceMemoryReport}. */
     public static int ndeviceMemoryReport(long struct) { return memGetInt(struct + VkPhysicalDeviceDeviceMemoryReportFeaturesEXT.DEVICEMEMORYREPORT); }
 
     /** Unsafe version of {@link #sType(int) sType}. */
@@ -287,14 +283,11 @@ public class VkPhysicalDeviceDeviceMemoryReportFeaturesEXT extends Struct<VkPhys
         }
 
         /** @return the value of the {@code sType} field. */
-        @NativeType("VkStructureType")
-        public int sType() { return VkPhysicalDeviceDeviceMemoryReportFeaturesEXT.nsType(address()); }
+        public @NativeType("VkStructureType") int sType() { return VkPhysicalDeviceDeviceMemoryReportFeaturesEXT.nsType(address()); }
         /** @return the value of the {@code pNext} field. */
-        @NativeType("void *")
-        public long pNext() { return VkPhysicalDeviceDeviceMemoryReportFeaturesEXT.npNext(address()); }
+        public @NativeType("void *") long pNext() { return VkPhysicalDeviceDeviceMemoryReportFeaturesEXT.npNext(address()); }
         /** @return the value of the {@code deviceMemoryReport} field. */
-        @NativeType("VkBool32")
-        public boolean deviceMemoryReport() { return VkPhysicalDeviceDeviceMemoryReportFeaturesEXT.ndeviceMemoryReport(address()) != 0; }
+        public @NativeType("VkBool32") boolean deviceMemoryReport() { return VkPhysicalDeviceDeviceMemoryReportFeaturesEXT.ndeviceMemoryReport(address()) != 0; }
 
         /** Sets the specified value to the {@code sType} field. */
         public VkPhysicalDeviceDeviceMemoryReportFeaturesEXT.Buffer sType(@NativeType("VkStructureType") int value) { VkPhysicalDeviceDeviceMemoryReportFeaturesEXT.nsType(address(), value); return this; }

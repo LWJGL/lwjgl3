@@ -13,7 +13,6 @@ import org.lwjgl.*;
 import org.lwjgl.system.*;
 
 import static org.lwjgl.system.MemoryUtil.*;
-import static org.lwjgl.system.MemoryStack.*;
 
 /**
  * <pre>{@code
@@ -40,7 +39,7 @@ public class VkMemoryUnmapInfo extends Struct<VkMemoryUnmapInfo> implements Nati
         MEMORY;
 
     static {
-        Layout layout = __struct(
+        var layout = __struct(
             __member(4),
             __member(POINTER_SIZE),
             __member(4),
@@ -72,24 +71,21 @@ public class VkMemoryUnmapInfo extends Struct<VkMemoryUnmapInfo> implements Nati
      * <p>The created instance holds a strong reference to the container object.</p>
      */
     public VkMemoryUnmapInfo(ByteBuffer container) {
-        super(memAddress(container), __checkContainer(container, SIZEOF));
+        __checkContainer(container, SIZEOF);
+        super(memAddress(container), container);
     }
 
     @Override
     public int sizeof() { return SIZEOF; }
 
     /** @return the value of the {@code sType} field. */
-    @NativeType("VkStructureType")
-    public int sType() { return nsType(address()); }
+    public @NativeType("VkStructureType") int sType() { return nsType(address()); }
     /** @return the value of the {@code pNext} field. */
-    @NativeType("void const *")
-    public long pNext() { return npNext(address()); }
+    public @NativeType("void const *") long pNext() { return npNext(address()); }
     /** @return the value of the {@code flags} field. */
-    @NativeType("VkMemoryUnmapFlags")
-    public int flags() { return nflags(address()); }
+    public @NativeType("VkMemoryUnmapFlags") int flags() { return nflags(address()); }
     /** @return the value of the {@code memory} field. */
-    @NativeType("VkDeviceMemory")
-    public long memory() { return nmemory(address()); }
+    public @NativeType("VkDeviceMemory") long memory() { return nmemory(address()); }
 
     /** Sets the specified value to the {@code sType} field. */
     public VkMemoryUnmapInfo sType(@NativeType("VkStructureType") int value) { nsType(address(), value); return this; }
@@ -113,7 +109,6 @@ public class VkMemoryUnmapInfo extends Struct<VkMemoryUnmapInfo> implements Nati
         pNext(pNext);
         flags(flags);
         memory(memory);
-
         return this;
     }
 
@@ -143,7 +138,7 @@ public class VkMemoryUnmapInfo extends Struct<VkMemoryUnmapInfo> implements Nati
 
     /** Returns a new {@code VkMemoryUnmapInfo} instance allocated with {@link BufferUtils}. */
     public static VkMemoryUnmapInfo create() {
-        ByteBuffer container = BufferUtils.createByteBuffer(SIZEOF);
+        var container = BufferUtils.createByteBuffer(SIZEOF);
         return new VkMemoryUnmapInfo(memAddress(container), container);
     }
 
@@ -181,7 +176,7 @@ public class VkMemoryUnmapInfo extends Struct<VkMemoryUnmapInfo> implements Nati
      * @param capacity the buffer capacity
      */
     public static VkMemoryUnmapInfo.Buffer create(int capacity) {
-        ByteBuffer container = __create(capacity, SIZEOF);
+        var container = __create(capacity, SIZEOF);
         return new Buffer(memAddress(container), container, -1, 0, capacity, capacity);
     }
 
@@ -240,13 +235,13 @@ public class VkMemoryUnmapInfo extends Struct<VkMemoryUnmapInfo> implements Nati
 
     // -----------------------------------
 
-    /** Unsafe version of {@link #sType}. */
+    /** Unsafe version of {@link #sType() sType}. */
     public static int nsType(long struct) { return memGetInt(struct + VkMemoryUnmapInfo.STYPE); }
-    /** Unsafe version of {@link #pNext}. */
+    /** Unsafe version of {@link #pNext() pNext}. */
     public static long npNext(long struct) { return memGetAddress(struct + VkMemoryUnmapInfo.PNEXT); }
-    /** Unsafe version of {@link #flags}. */
+    /** Unsafe version of {@link #flags() flags}. */
     public static int nflags(long struct) { return memGetInt(struct + VkMemoryUnmapInfo.FLAGS); }
-    /** Unsafe version of {@link #memory}. */
+    /** Unsafe version of {@link #memory() memory}. */
     public static long nmemory(long struct) { return memGetLong(struct + VkMemoryUnmapInfo.MEMORY); }
 
     /** Unsafe version of {@link #sType(int) sType}. */
@@ -302,17 +297,13 @@ public class VkMemoryUnmapInfo extends Struct<VkMemoryUnmapInfo> implements Nati
         }
 
         /** @return the value of the {@code sType} field. */
-        @NativeType("VkStructureType")
-        public int sType() { return VkMemoryUnmapInfo.nsType(address()); }
+        public @NativeType("VkStructureType") int sType() { return VkMemoryUnmapInfo.nsType(address()); }
         /** @return the value of the {@code pNext} field. */
-        @NativeType("void const *")
-        public long pNext() { return VkMemoryUnmapInfo.npNext(address()); }
+        public @NativeType("void const *") long pNext() { return VkMemoryUnmapInfo.npNext(address()); }
         /** @return the value of the {@code flags} field. */
-        @NativeType("VkMemoryUnmapFlags")
-        public int flags() { return VkMemoryUnmapInfo.nflags(address()); }
+        public @NativeType("VkMemoryUnmapFlags") int flags() { return VkMemoryUnmapInfo.nflags(address()); }
         /** @return the value of the {@code memory} field. */
-        @NativeType("VkDeviceMemory")
-        public long memory() { return VkMemoryUnmapInfo.nmemory(address()); }
+        public @NativeType("VkDeviceMemory") long memory() { return VkMemoryUnmapInfo.nmemory(address()); }
 
         /** Sets the specified value to the {@code sType} field. */
         public VkMemoryUnmapInfo.Buffer sType(@NativeType("VkStructureType") int value) { VkMemoryUnmapInfo.nsType(address(), value); return this; }

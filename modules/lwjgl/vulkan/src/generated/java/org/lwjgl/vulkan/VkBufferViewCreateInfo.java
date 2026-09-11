@@ -13,7 +13,6 @@ import org.lwjgl.*;
 import org.lwjgl.system.*;
 
 import static org.lwjgl.system.MemoryUtil.*;
-import static org.lwjgl.system.MemoryStack.*;
 
 /**
  * <pre>{@code
@@ -46,7 +45,7 @@ public class VkBufferViewCreateInfo extends Struct<VkBufferViewCreateInfo> imple
         RANGE;
 
     static {
-        Layout layout = __struct(
+        var layout = __struct(
             __member(4),
             __member(POINTER_SIZE),
             __member(4),
@@ -84,33 +83,27 @@ public class VkBufferViewCreateInfo extends Struct<VkBufferViewCreateInfo> imple
      * <p>The created instance holds a strong reference to the container object.</p>
      */
     public VkBufferViewCreateInfo(ByteBuffer container) {
-        super(memAddress(container), __checkContainer(container, SIZEOF));
+        __checkContainer(container, SIZEOF);
+        super(memAddress(container), container);
     }
 
     @Override
     public int sizeof() { return SIZEOF; }
 
     /** @return the value of the {@code sType} field. */
-    @NativeType("VkStructureType")
-    public int sType() { return nsType(address()); }
+    public @NativeType("VkStructureType") int sType() { return nsType(address()); }
     /** @return the value of the {@code pNext} field. */
-    @NativeType("void const *")
-    public long pNext() { return npNext(address()); }
+    public @NativeType("void const *") long pNext() { return npNext(address()); }
     /** @return the value of the {@code flags} field. */
-    @NativeType("VkBufferViewCreateFlags")
-    public int flags() { return nflags(address()); }
+    public @NativeType("VkBufferViewCreateFlags") int flags() { return nflags(address()); }
     /** @return the value of the {@code buffer} field. */
-    @NativeType("VkBuffer")
-    public long buffer() { return nbuffer(address()); }
+    public @NativeType("VkBuffer") long buffer() { return nbuffer(address()); }
     /** @return the value of the {@code format} field. */
-    @NativeType("VkFormat")
-    public int format() { return nformat(address()); }
+    public @NativeType("VkFormat") int format() { return nformat(address()); }
     /** @return the value of the {@code offset} field. */
-    @NativeType("VkDeviceSize")
-    public long offset() { return noffset(address()); }
+    public @NativeType("VkDeviceSize") long offset() { return noffset(address()); }
     /** @return the value of the {@code range} field. */
-    @NativeType("VkDeviceSize")
-    public long range() { return nrange(address()); }
+    public @NativeType("VkDeviceSize") long range() { return nrange(address()); }
 
     /** Sets the specified value to the {@code sType} field. */
     public VkBufferViewCreateInfo sType(@NativeType("VkStructureType") int value) { nsType(address(), value); return this; }
@@ -152,7 +145,6 @@ public class VkBufferViewCreateInfo extends Struct<VkBufferViewCreateInfo> imple
         format(format);
         offset(offset);
         range(range);
-
         return this;
     }
 
@@ -182,7 +174,7 @@ public class VkBufferViewCreateInfo extends Struct<VkBufferViewCreateInfo> imple
 
     /** Returns a new {@code VkBufferViewCreateInfo} instance allocated with {@link BufferUtils}. */
     public static VkBufferViewCreateInfo create() {
-        ByteBuffer container = BufferUtils.createByteBuffer(SIZEOF);
+        var container = BufferUtils.createByteBuffer(SIZEOF);
         return new VkBufferViewCreateInfo(memAddress(container), container);
     }
 
@@ -220,7 +212,7 @@ public class VkBufferViewCreateInfo extends Struct<VkBufferViewCreateInfo> imple
      * @param capacity the buffer capacity
      */
     public static VkBufferViewCreateInfo.Buffer create(int capacity) {
-        ByteBuffer container = __create(capacity, SIZEOF);
+        var container = __create(capacity, SIZEOF);
         return new Buffer(memAddress(container), container, -1, 0, capacity, capacity);
     }
 
@@ -279,19 +271,19 @@ public class VkBufferViewCreateInfo extends Struct<VkBufferViewCreateInfo> imple
 
     // -----------------------------------
 
-    /** Unsafe version of {@link #sType}. */
+    /** Unsafe version of {@link #sType() sType}. */
     public static int nsType(long struct) { return memGetInt(struct + VkBufferViewCreateInfo.STYPE); }
-    /** Unsafe version of {@link #pNext}. */
+    /** Unsafe version of {@link #pNext() pNext}. */
     public static long npNext(long struct) { return memGetAddress(struct + VkBufferViewCreateInfo.PNEXT); }
-    /** Unsafe version of {@link #flags}. */
+    /** Unsafe version of {@link #flags() flags}. */
     public static int nflags(long struct) { return memGetInt(struct + VkBufferViewCreateInfo.FLAGS); }
-    /** Unsafe version of {@link #buffer}. */
+    /** Unsafe version of {@link #buffer() buffer}. */
     public static long nbuffer(long struct) { return memGetLong(struct + VkBufferViewCreateInfo.BUFFER); }
-    /** Unsafe version of {@link #format}. */
+    /** Unsafe version of {@link #format() format}. */
     public static int nformat(long struct) { return memGetInt(struct + VkBufferViewCreateInfo.FORMAT); }
-    /** Unsafe version of {@link #offset}. */
+    /** Unsafe version of {@link #offset() offset}. */
     public static long noffset(long struct) { return memGetLong(struct + VkBufferViewCreateInfo.OFFSET); }
-    /** Unsafe version of {@link #range}. */
+    /** Unsafe version of {@link #range() range}. */
     public static long nrange(long struct) { return memGetLong(struct + VkBufferViewCreateInfo.RANGE); }
 
     /** Unsafe version of {@link #sType(int) sType}. */
@@ -353,26 +345,19 @@ public class VkBufferViewCreateInfo extends Struct<VkBufferViewCreateInfo> imple
         }
 
         /** @return the value of the {@code sType} field. */
-        @NativeType("VkStructureType")
-        public int sType() { return VkBufferViewCreateInfo.nsType(address()); }
+        public @NativeType("VkStructureType") int sType() { return VkBufferViewCreateInfo.nsType(address()); }
         /** @return the value of the {@code pNext} field. */
-        @NativeType("void const *")
-        public long pNext() { return VkBufferViewCreateInfo.npNext(address()); }
+        public @NativeType("void const *") long pNext() { return VkBufferViewCreateInfo.npNext(address()); }
         /** @return the value of the {@code flags} field. */
-        @NativeType("VkBufferViewCreateFlags")
-        public int flags() { return VkBufferViewCreateInfo.nflags(address()); }
+        public @NativeType("VkBufferViewCreateFlags") int flags() { return VkBufferViewCreateInfo.nflags(address()); }
         /** @return the value of the {@code buffer} field. */
-        @NativeType("VkBuffer")
-        public long buffer() { return VkBufferViewCreateInfo.nbuffer(address()); }
+        public @NativeType("VkBuffer") long buffer() { return VkBufferViewCreateInfo.nbuffer(address()); }
         /** @return the value of the {@code format} field. */
-        @NativeType("VkFormat")
-        public int format() { return VkBufferViewCreateInfo.nformat(address()); }
+        public @NativeType("VkFormat") int format() { return VkBufferViewCreateInfo.nformat(address()); }
         /** @return the value of the {@code offset} field. */
-        @NativeType("VkDeviceSize")
-        public long offset() { return VkBufferViewCreateInfo.noffset(address()); }
+        public @NativeType("VkDeviceSize") long offset() { return VkBufferViewCreateInfo.noffset(address()); }
         /** @return the value of the {@code range} field. */
-        @NativeType("VkDeviceSize")
-        public long range() { return VkBufferViewCreateInfo.nrange(address()); }
+        public @NativeType("VkDeviceSize") long range() { return VkBufferViewCreateInfo.nrange(address()); }
 
         /** Sets the specified value to the {@code sType} field. */
         public VkBufferViewCreateInfo.Buffer sType(@NativeType("VkStructureType") int value) { VkBufferViewCreateInfo.nsType(address(), value); return this; }

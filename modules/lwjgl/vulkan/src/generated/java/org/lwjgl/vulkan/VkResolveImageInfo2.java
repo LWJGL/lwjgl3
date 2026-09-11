@@ -14,7 +14,6 @@ import org.lwjgl.system.*;
 
 import static org.lwjgl.system.Checks.*;
 import static org.lwjgl.system.MemoryUtil.*;
-import static org.lwjgl.system.MemoryStack.*;
 
 /**
  * <pre><code>
@@ -49,7 +48,7 @@ public class VkResolveImageInfo2 extends Struct<VkResolveImageInfo2> implements 
         PREGIONS;
 
     static {
-        Layout layout = __struct(
+        var layout = __struct(
             __member(4),
             __member(POINTER_SIZE),
             __member(8),
@@ -89,36 +88,29 @@ public class VkResolveImageInfo2 extends Struct<VkResolveImageInfo2> implements 
      * <p>The created instance holds a strong reference to the container object.</p>
      */
     public VkResolveImageInfo2(ByteBuffer container) {
-        super(memAddress(container), __checkContainer(container, SIZEOF));
+        __checkContainer(container, SIZEOF);
+        super(memAddress(container), container);
     }
 
     @Override
     public int sizeof() { return SIZEOF; }
 
     /** @return the value of the {@code sType} field. */
-    @NativeType("VkStructureType")
-    public int sType() { return nsType(address()); }
+    public @NativeType("VkStructureType") int sType() { return nsType(address()); }
     /** @return the value of the {@code pNext} field. */
-    @NativeType("void const *")
-    public long pNext() { return npNext(address()); }
+    public @NativeType("void const *") long pNext() { return npNext(address()); }
     /** @return the value of the {@code srcImage} field. */
-    @NativeType("VkImage")
-    public long srcImage() { return nsrcImage(address()); }
+    public @NativeType("VkImage") long srcImage() { return nsrcImage(address()); }
     /** @return the value of the {@code srcImageLayout} field. */
-    @NativeType("VkImageLayout")
-    public int srcImageLayout() { return nsrcImageLayout(address()); }
+    public @NativeType("VkImageLayout") int srcImageLayout() { return nsrcImageLayout(address()); }
     /** @return the value of the {@code dstImage} field. */
-    @NativeType("VkImage")
-    public long dstImage() { return ndstImage(address()); }
+    public @NativeType("VkImage") long dstImage() { return ndstImage(address()); }
     /** @return the value of the {@code dstImageLayout} field. */
-    @NativeType("VkImageLayout")
-    public int dstImageLayout() { return ndstImageLayout(address()); }
+    public @NativeType("VkImageLayout") int dstImageLayout() { return ndstImageLayout(address()); }
     /** @return the value of the {@code regionCount} field. */
-    @NativeType("uint32_t")
-    public int regionCount() { return nregionCount(address()); }
+    public @NativeType("uint32_t") int regionCount() { return nregionCount(address()); }
     /** @return a {@link VkImageResolve2.Buffer} view of the struct array pointed to by the {@code pRegions} field. */
-    @NativeType("VkImageResolve2 const *")
-    public VkImageResolve2.Buffer pRegions() { return npRegions(address()); }
+    public @NativeType("VkImageResolve2 const *") VkImageResolve2.Buffer pRegions() { return npRegions(address()); }
 
     /** Sets the specified value to the {@code sType} field. */
     public VkResolveImageInfo2 sType(@NativeType("VkStructureType") int value) { nsType(address(), value); return this; }
@@ -156,7 +148,6 @@ public class VkResolveImageInfo2 extends Struct<VkResolveImageInfo2> implements 
         dstImage(dstImage);
         dstImageLayout(dstImageLayout);
         pRegions(pRegions);
-
         return this;
     }
 
@@ -186,7 +177,7 @@ public class VkResolveImageInfo2 extends Struct<VkResolveImageInfo2> implements 
 
     /** Returns a new {@code VkResolveImageInfo2} instance allocated with {@link BufferUtils}. */
     public static VkResolveImageInfo2 create() {
-        ByteBuffer container = BufferUtils.createByteBuffer(SIZEOF);
+        var container = BufferUtils.createByteBuffer(SIZEOF);
         return new VkResolveImageInfo2(memAddress(container), container);
     }
 
@@ -224,7 +215,7 @@ public class VkResolveImageInfo2 extends Struct<VkResolveImageInfo2> implements 
      * @param capacity the buffer capacity
      */
     public static VkResolveImageInfo2.Buffer create(int capacity) {
-        ByteBuffer container = __create(capacity, SIZEOF);
+        var container = __create(capacity, SIZEOF);
         return new Buffer(memAddress(container), container, -1, 0, capacity, capacity);
     }
 
@@ -283,21 +274,21 @@ public class VkResolveImageInfo2 extends Struct<VkResolveImageInfo2> implements 
 
     // -----------------------------------
 
-    /** Unsafe version of {@link #sType}. */
+    /** Unsafe version of {@link #sType() sType}. */
     public static int nsType(long struct) { return memGetInt(struct + VkResolveImageInfo2.STYPE); }
-    /** Unsafe version of {@link #pNext}. */
+    /** Unsafe version of {@link #pNext() pNext}. */
     public static long npNext(long struct) { return memGetAddress(struct + VkResolveImageInfo2.PNEXT); }
-    /** Unsafe version of {@link #srcImage}. */
+    /** Unsafe version of {@link #srcImage() srcImage}. */
     public static long nsrcImage(long struct) { return memGetLong(struct + VkResolveImageInfo2.SRCIMAGE); }
-    /** Unsafe version of {@link #srcImageLayout}. */
+    /** Unsafe version of {@link #srcImageLayout() srcImageLayout}. */
     public static int nsrcImageLayout(long struct) { return memGetInt(struct + VkResolveImageInfo2.SRCIMAGELAYOUT); }
-    /** Unsafe version of {@link #dstImage}. */
+    /** Unsafe version of {@link #dstImage() dstImage}. */
     public static long ndstImage(long struct) { return memGetLong(struct + VkResolveImageInfo2.DSTIMAGE); }
-    /** Unsafe version of {@link #dstImageLayout}. */
+    /** Unsafe version of {@link #dstImageLayout() dstImageLayout}. */
     public static int ndstImageLayout(long struct) { return memGetInt(struct + VkResolveImageInfo2.DSTIMAGELAYOUT); }
-    /** Unsafe version of {@link #regionCount}. */
+    /** Unsafe version of {@link #regionCount() regionCount}. */
     public static int nregionCount(long struct) { return memGetInt(struct + VkResolveImageInfo2.REGIONCOUNT); }
-    /** Unsafe version of {@link #pRegions}. */
+    /** Unsafe version of {@link #pRegions() pRegions}. */
     public static VkImageResolve2.Buffer npRegions(long struct) { return VkImageResolve2.create(memGetAddress(struct + VkResolveImageInfo2.PREGIONS), nregionCount(struct)); }
 
     /** Unsafe version of {@link #sType(int) sType}. */
@@ -315,7 +306,10 @@ public class VkResolveImageInfo2 extends Struct<VkResolveImageInfo2> implements 
     /** Sets the specified value to the {@code regionCount} field of the specified {@code struct}. */
     public static void nregionCount(long struct, int value) { memPutInt(struct + VkResolveImageInfo2.REGIONCOUNT, value); }
     /** Unsafe version of {@link #pRegions(VkImageResolve2.Buffer) pRegions}. */
-    public static void npRegions(long struct, VkImageResolve2.Buffer value) { memPutAddress(struct + VkResolveImageInfo2.PREGIONS, value.address()); nregionCount(struct, value.remaining()); }
+    public static void npRegions(long struct, VkImageResolve2.Buffer value) {
+        memPutAddress(struct + VkResolveImageInfo2.PREGIONS, value.address());
+        nregionCount(struct, value.remaining());
+    }
 
     /**
      * Validates pointer members that should not be {@code NULL}.
@@ -370,29 +364,21 @@ public class VkResolveImageInfo2 extends Struct<VkResolveImageInfo2> implements 
         }
 
         /** @return the value of the {@code sType} field. */
-        @NativeType("VkStructureType")
-        public int sType() { return VkResolveImageInfo2.nsType(address()); }
+        public @NativeType("VkStructureType") int sType() { return VkResolveImageInfo2.nsType(address()); }
         /** @return the value of the {@code pNext} field. */
-        @NativeType("void const *")
-        public long pNext() { return VkResolveImageInfo2.npNext(address()); }
+        public @NativeType("void const *") long pNext() { return VkResolveImageInfo2.npNext(address()); }
         /** @return the value of the {@code srcImage} field. */
-        @NativeType("VkImage")
-        public long srcImage() { return VkResolveImageInfo2.nsrcImage(address()); }
+        public @NativeType("VkImage") long srcImage() { return VkResolveImageInfo2.nsrcImage(address()); }
         /** @return the value of the {@code srcImageLayout} field. */
-        @NativeType("VkImageLayout")
-        public int srcImageLayout() { return VkResolveImageInfo2.nsrcImageLayout(address()); }
+        public @NativeType("VkImageLayout") int srcImageLayout() { return VkResolveImageInfo2.nsrcImageLayout(address()); }
         /** @return the value of the {@code dstImage} field. */
-        @NativeType("VkImage")
-        public long dstImage() { return VkResolveImageInfo2.ndstImage(address()); }
+        public @NativeType("VkImage") long dstImage() { return VkResolveImageInfo2.ndstImage(address()); }
         /** @return the value of the {@code dstImageLayout} field. */
-        @NativeType("VkImageLayout")
-        public int dstImageLayout() { return VkResolveImageInfo2.ndstImageLayout(address()); }
+        public @NativeType("VkImageLayout") int dstImageLayout() { return VkResolveImageInfo2.ndstImageLayout(address()); }
         /** @return the value of the {@code regionCount} field. */
-        @NativeType("uint32_t")
-        public int regionCount() { return VkResolveImageInfo2.nregionCount(address()); }
+        public @NativeType("uint32_t") int regionCount() { return VkResolveImageInfo2.nregionCount(address()); }
         /** @return a {@link VkImageResolve2.Buffer} view of the struct array pointed to by the {@code pRegions} field. */
-        @NativeType("VkImageResolve2 const *")
-        public VkImageResolve2.Buffer pRegions() { return VkResolveImageInfo2.npRegions(address()); }
+        public @NativeType("VkImageResolve2 const *") VkImageResolve2.Buffer pRegions() { return VkResolveImageInfo2.npRegions(address()); }
 
         /** Sets the specified value to the {@code sType} field. */
         public VkResolveImageInfo2.Buffer sType(@NativeType("VkStructureType") int value) { VkResolveImageInfo2.nsType(address(), value); return this; }

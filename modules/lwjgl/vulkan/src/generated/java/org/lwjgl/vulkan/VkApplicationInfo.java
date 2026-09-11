@@ -14,7 +14,6 @@ import org.lwjgl.system.*;
 
 import static org.lwjgl.system.Checks.*;
 import static org.lwjgl.system.MemoryUtil.*;
-import static org.lwjgl.system.MemoryStack.*;
 
 /**
  * <pre>{@code
@@ -47,7 +46,7 @@ public class VkApplicationInfo extends Struct<VkApplicationInfo> implements Nati
         APIVERSION;
 
     static {
-        Layout layout = __struct(
+        var layout = __struct(
             __member(4),
             __member(POINTER_SIZE),
             __member(POINTER_SIZE),
@@ -85,39 +84,31 @@ public class VkApplicationInfo extends Struct<VkApplicationInfo> implements Nati
      * <p>The created instance holds a strong reference to the container object.</p>
      */
     public VkApplicationInfo(ByteBuffer container) {
-        super(memAddress(container), __checkContainer(container, SIZEOF));
+        __checkContainer(container, SIZEOF);
+        super(memAddress(container), container);
     }
 
     @Override
     public int sizeof() { return SIZEOF; }
 
     /** @return the value of the {@code sType} field. */
-    @NativeType("VkStructureType")
-    public int sType() { return nsType(address()); }
+    public @NativeType("VkStructureType") int sType() { return nsType(address()); }
     /** @return the value of the {@code pNext} field. */
-    @NativeType("void const *")
-    public long pNext() { return npNext(address()); }
+    public @NativeType("void const *") long pNext() { return npNext(address()); }
     /** @return a {@link ByteBuffer} view of the null-terminated string pointed to by the {@code pApplicationName} field. */
-    @NativeType("char const *")
-    public @Nullable ByteBuffer pApplicationName() { return npApplicationName(address()); }
+    public @Nullable @NativeType("char const *") ByteBuffer pApplicationName() { return npApplicationName(address()); }
     /** @return the null-terminated string pointed to by the {@code pApplicationName} field. */
-    @NativeType("char const *")
-    public @Nullable String pApplicationNameString() { return npApplicationNameString(address()); }
+    public @Nullable @NativeType("char const *") String pApplicationNameString() { return npApplicationNameString(address()); }
     /** @return the value of the {@code applicationVersion} field. */
-    @NativeType("uint32_t")
-    public int applicationVersion() { return napplicationVersion(address()); }
+    public @NativeType("uint32_t") int applicationVersion() { return napplicationVersion(address()); }
     /** @return a {@link ByteBuffer} view of the null-terminated string pointed to by the {@code pEngineName} field. */
-    @NativeType("char const *")
-    public @Nullable ByteBuffer pEngineName() { return npEngineName(address()); }
+    public @Nullable @NativeType("char const *") ByteBuffer pEngineName() { return npEngineName(address()); }
     /** @return the null-terminated string pointed to by the {@code pEngineName} field. */
-    @NativeType("char const *")
-    public @Nullable String pEngineNameString() { return npEngineNameString(address()); }
+    public @Nullable @NativeType("char const *") String pEngineNameString() { return npEngineNameString(address()); }
     /** @return the value of the {@code engineVersion} field. */
-    @NativeType("uint32_t")
-    public int engineVersion() { return nengineVersion(address()); }
+    public @NativeType("uint32_t") int engineVersion() { return nengineVersion(address()); }
     /** @return the value of the {@code apiVersion} field. */
-    @NativeType("uint32_t")
-    public int apiVersion() { return napiVersion(address()); }
+    public @NativeType("uint32_t") int apiVersion() { return napiVersion(address()); }
 
     /** Sets the specified value to the {@code sType} field. */
     public VkApplicationInfo sType(@NativeType("VkStructureType") int value) { nsType(address(), value); return this; }
@@ -153,7 +144,6 @@ public class VkApplicationInfo extends Struct<VkApplicationInfo> implements Nati
         pEngineName(pEngineName);
         engineVersion(engineVersion);
         apiVersion(apiVersion);
-
         return this;
     }
 
@@ -183,7 +173,7 @@ public class VkApplicationInfo extends Struct<VkApplicationInfo> implements Nati
 
     /** Returns a new {@code VkApplicationInfo} instance allocated with {@link BufferUtils}. */
     public static VkApplicationInfo create() {
-        ByteBuffer container = BufferUtils.createByteBuffer(SIZEOF);
+        var container = BufferUtils.createByteBuffer(SIZEOF);
         return new VkApplicationInfo(memAddress(container), container);
     }
 
@@ -221,7 +211,7 @@ public class VkApplicationInfo extends Struct<VkApplicationInfo> implements Nati
      * @param capacity the buffer capacity
      */
     public static VkApplicationInfo.Buffer create(int capacity) {
-        ByteBuffer container = __create(capacity, SIZEOF);
+        var container = __create(capacity, SIZEOF);
         return new Buffer(memAddress(container), container, -1, 0, capacity, capacity);
     }
 
@@ -280,23 +270,23 @@ public class VkApplicationInfo extends Struct<VkApplicationInfo> implements Nati
 
     // -----------------------------------
 
-    /** Unsafe version of {@link #sType}. */
+    /** Unsafe version of {@link #sType() sType}. */
     public static int nsType(long struct) { return memGetInt(struct + VkApplicationInfo.STYPE); }
-    /** Unsafe version of {@link #pNext}. */
+    /** Unsafe version of {@link #pNext() pNext}. */
     public static long npNext(long struct) { return memGetAddress(struct + VkApplicationInfo.PNEXT); }
-    /** Unsafe version of {@link #pApplicationName}. */
+    /** Unsafe version of {@link #pApplicationName() pApplicationName}. */
     public static @Nullable ByteBuffer npApplicationName(long struct) { return memByteBufferNT1Safe(memGetAddress(struct + VkApplicationInfo.PAPPLICATIONNAME)); }
-    /** Unsafe version of {@link #pApplicationNameString}. */
+    /** Unsafe version of {@link #pApplicationNameString() pApplicationNameString}. */
     public static @Nullable String npApplicationNameString(long struct) { return memUTF8Safe(memGetAddress(struct + VkApplicationInfo.PAPPLICATIONNAME)); }
-    /** Unsafe version of {@link #applicationVersion}. */
+    /** Unsafe version of {@link #applicationVersion() applicationVersion}. */
     public static int napplicationVersion(long struct) { return memGetInt(struct + VkApplicationInfo.APPLICATIONVERSION); }
-    /** Unsafe version of {@link #pEngineName}. */
+    /** Unsafe version of {@link #pEngineName() pEngineName}. */
     public static @Nullable ByteBuffer npEngineName(long struct) { return memByteBufferNT1Safe(memGetAddress(struct + VkApplicationInfo.PENGINENAME)); }
-    /** Unsafe version of {@link #pEngineNameString}. */
+    /** Unsafe version of {@link #pEngineNameString() pEngineNameString}. */
     public static @Nullable String npEngineNameString(long struct) { return memUTF8Safe(memGetAddress(struct + VkApplicationInfo.PENGINENAME)); }
-    /** Unsafe version of {@link #engineVersion}. */
+    /** Unsafe version of {@link #engineVersion() engineVersion}. */
     public static int nengineVersion(long struct) { return memGetInt(struct + VkApplicationInfo.ENGINEVERSION); }
-    /** Unsafe version of {@link #apiVersion}. */
+    /** Unsafe version of {@link #apiVersion() apiVersion}. */
     public static int napiVersion(long struct) { return memGetInt(struct + VkApplicationInfo.APIVERSION); }
 
     /** Unsafe version of {@link #sType(int) sType}. */
@@ -305,14 +295,18 @@ public class VkApplicationInfo extends Struct<VkApplicationInfo> implements Nati
     public static void npNext(long struct, long value) { memPutAddress(struct + VkApplicationInfo.PNEXT, value); }
     /** Unsafe version of {@link #pApplicationName(ByteBuffer) pApplicationName}. */
     public static void npApplicationName(long struct, @Nullable ByteBuffer value) {
-        if (CHECKS) { checkNT1Safe(value); }
+        if (CHECKS) {
+            checkNT1Safe(value);
+        }
         memPutAddress(struct + VkApplicationInfo.PAPPLICATIONNAME, memAddressSafe(value));
     }
     /** Unsafe version of {@link #applicationVersion(int) applicationVersion}. */
     public static void napplicationVersion(long struct, int value) { memPutInt(struct + VkApplicationInfo.APPLICATIONVERSION, value); }
     /** Unsafe version of {@link #pEngineName(ByteBuffer) pEngineName}. */
     public static void npEngineName(long struct, @Nullable ByteBuffer value) {
-        if (CHECKS) { checkNT1Safe(value); }
+        if (CHECKS) {
+            checkNT1Safe(value);
+        }
         memPutAddress(struct + VkApplicationInfo.PENGINENAME, memAddressSafe(value));
     }
     /** Unsafe version of {@link #engineVersion(int) engineVersion}. */
@@ -364,32 +358,23 @@ public class VkApplicationInfo extends Struct<VkApplicationInfo> implements Nati
         }
 
         /** @return the value of the {@code sType} field. */
-        @NativeType("VkStructureType")
-        public int sType() { return VkApplicationInfo.nsType(address()); }
+        public @NativeType("VkStructureType") int sType() { return VkApplicationInfo.nsType(address()); }
         /** @return the value of the {@code pNext} field. */
-        @NativeType("void const *")
-        public long pNext() { return VkApplicationInfo.npNext(address()); }
+        public @NativeType("void const *") long pNext() { return VkApplicationInfo.npNext(address()); }
         /** @return a {@link ByteBuffer} view of the null-terminated string pointed to by the {@code pApplicationName} field. */
-        @NativeType("char const *")
-        public @Nullable ByteBuffer pApplicationName() { return VkApplicationInfo.npApplicationName(address()); }
+        public @Nullable @NativeType("char const *") ByteBuffer pApplicationName() { return VkApplicationInfo.npApplicationName(address()); }
         /** @return the null-terminated string pointed to by the {@code pApplicationName} field. */
-        @NativeType("char const *")
-        public @Nullable String pApplicationNameString() { return VkApplicationInfo.npApplicationNameString(address()); }
+        public @Nullable @NativeType("char const *") String pApplicationNameString() { return VkApplicationInfo.npApplicationNameString(address()); }
         /** @return the value of the {@code applicationVersion} field. */
-        @NativeType("uint32_t")
-        public int applicationVersion() { return VkApplicationInfo.napplicationVersion(address()); }
+        public @NativeType("uint32_t") int applicationVersion() { return VkApplicationInfo.napplicationVersion(address()); }
         /** @return a {@link ByteBuffer} view of the null-terminated string pointed to by the {@code pEngineName} field. */
-        @NativeType("char const *")
-        public @Nullable ByteBuffer pEngineName() { return VkApplicationInfo.npEngineName(address()); }
+        public @Nullable @NativeType("char const *") ByteBuffer pEngineName() { return VkApplicationInfo.npEngineName(address()); }
         /** @return the null-terminated string pointed to by the {@code pEngineName} field. */
-        @NativeType("char const *")
-        public @Nullable String pEngineNameString() { return VkApplicationInfo.npEngineNameString(address()); }
+        public @Nullable @NativeType("char const *") String pEngineNameString() { return VkApplicationInfo.npEngineNameString(address()); }
         /** @return the value of the {@code engineVersion} field. */
-        @NativeType("uint32_t")
-        public int engineVersion() { return VkApplicationInfo.nengineVersion(address()); }
+        public @NativeType("uint32_t") int engineVersion() { return VkApplicationInfo.nengineVersion(address()); }
         /** @return the value of the {@code apiVersion} field. */
-        @NativeType("uint32_t")
-        public int apiVersion() { return VkApplicationInfo.napiVersion(address()); }
+        public @NativeType("uint32_t") int apiVersion() { return VkApplicationInfo.napiVersion(address()); }
 
         /** Sets the specified value to the {@code sType} field. */
         public VkApplicationInfo.Buffer sType(@NativeType("VkStructureType") int value) { VkApplicationInfo.nsType(address(), value); return this; }

@@ -12,9 +12,7 @@ import java.nio.*;
 import org.lwjgl.*;
 import org.lwjgl.system.*;
 
-import static org.lwjgl.system.Checks.*;
 import static org.lwjgl.system.MemoryUtil.*;
-import static org.lwjgl.system.MemoryStack.*;
 
 /**
  * <pre><code>
@@ -75,7 +73,6 @@ public class VkPipelineCreationFeedbackCreateInfoEXT extends VkPipelineCreationF
         pNext(pNext);
         pPipelineCreationFeedback(pPipelineCreationFeedback);
         pPipelineStageCreationFeedbacks(pPipelineStageCreationFeedbacks);
-
         return this;
     }
 
@@ -105,7 +102,7 @@ public class VkPipelineCreationFeedbackCreateInfoEXT extends VkPipelineCreationF
 
     /** Returns a new {@code VkPipelineCreationFeedbackCreateInfoEXT} instance allocated with {@link BufferUtils}. */
     public static VkPipelineCreationFeedbackCreateInfoEXT create() {
-        ByteBuffer container = BufferUtils.createByteBuffer(SIZEOF);
+        var container = BufferUtils.createByteBuffer(SIZEOF);
         return new VkPipelineCreationFeedbackCreateInfoEXT(memAddress(container), container);
     }
 
@@ -143,7 +140,7 @@ public class VkPipelineCreationFeedbackCreateInfoEXT extends VkPipelineCreationF
      * @param capacity the buffer capacity
      */
     public static VkPipelineCreationFeedbackCreateInfoEXT.Buffer create(int capacity) {
-        ByteBuffer container = __create(capacity, SIZEOF);
+        var container = __create(capacity, SIZEOF);
         return new Buffer(memAddress(container), container, -1, 0, capacity, capacity);
     }
 

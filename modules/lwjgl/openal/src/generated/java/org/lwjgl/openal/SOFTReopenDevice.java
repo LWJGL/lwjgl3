@@ -7,16 +7,26 @@ package org.lwjgl.openal;
 
 import org.jspecify.annotations.*;
 
+import java.lang.foreign.*;
 import java.nio.*;
 
 import org.lwjgl.system.*;
+import org.lwjgl.system.ffm.*;
 
 import static org.lwjgl.system.Checks.*;
-import static org.lwjgl.system.JNI.*;
 import static org.lwjgl.system.MemoryStack.*;
 import static org.lwjgl.system.MemoryUtil.*;
+import static org.lwjgl.system.ffm.FFM.*;
 
 public class SOFTReopenDevice {
+
+    public static final Binding $ = ffmGenerate(Binding.class, ALC.LIBRARY_CONFIG);
+
+    @FFMFunctionAddress
+    @FFMPrefix("alc")
+    public interface Binding {
+        boolean ReopenDeviceSOFT(MemorySegment __functionAddress, @FFMPointer long device, @FFMNullable @FFMPointer long deviceName, @FFMNullable @FFMPointer long attribs);
+    }
 
     protected SOFTReopenDevice() {
         throw new UnsupportedOperationException();
@@ -26,17 +36,12 @@ public class SOFTReopenDevice {
 
     /** {@code ALCboolean alcReopenDeviceSOFT(ALCdevice * device, ALCchar const * deviceName, ALCint const * attribs)} */
     public static boolean nalcReopenDeviceSOFT(long device, long deviceName, long attribs) {
-		long __functionAddress = ALC.getICD().alcReopenDeviceSOFT;
-        if (CHECKS) {
-            check(__functionAddress);
-            check(device);
-        }
-        return invokePPPZ(device, deviceName, attribs, __functionAddress);
+        var __functionAddress = ALC.getICD().alcReopenDeviceSOFT;
+        return $.ReopenDeviceSOFT(__functionAddress, device, deviceName, attribs);
     }
 
     /** {@code ALCboolean alcReopenDeviceSOFT(ALCdevice * device, ALCchar const * deviceName, ALCint const * attribs)} */
-    @NativeType("ALCboolean")
-    public static boolean alcReopenDeviceSOFT(@NativeType("ALCdevice *") long device, @NativeType("ALCchar const *") @Nullable ByteBuffer deviceName, @NativeType("ALCint const *") @Nullable IntBuffer attribs) {
+    public static @NativeType("ALCboolean") boolean alcReopenDeviceSOFT(@NativeType("ALCdevice *") long device, @Nullable @NativeType("ALCchar const *") ByteBuffer deviceName, @Nullable @NativeType("ALCint const *") IntBuffer attribs) {
         if (CHECKS) {
             checkNT1Safe(deviceName);
             checkNTSafe(attribs);
@@ -45,48 +50,16 @@ public class SOFTReopenDevice {
     }
 
     /** {@code ALCboolean alcReopenDeviceSOFT(ALCdevice * device, ALCchar const * deviceName, ALCint const * attribs)} */
-    @NativeType("ALCboolean")
-    public static boolean alcReopenDeviceSOFT(@NativeType("ALCdevice *") long device, @NativeType("ALCchar const *") @Nullable CharSequence deviceName, @NativeType("ALCint const *") @Nullable IntBuffer attribs) {
+    public static @NativeType("ALCboolean") boolean alcReopenDeviceSOFT(@NativeType("ALCdevice *") long device, @Nullable @NativeType("ALCchar const *") CharSequence deviceName, @Nullable @NativeType("ALCint const *") IntBuffer attribs) {
         if (CHECKS) {
             checkNTSafe(attribs);
         }
-        MemoryStack stack = stackGet(); int stackPointer = stack.getPointer();
+        var stack = stackGet();
+        var stackPointer = stack.getPointer();
         try {
             stack.nUTF8Safe(deviceName, true);
-            long deviceNameEncoded = deviceName == null ? NULL : stack.getPointerAddress();
+            var deviceNameEncoded = deviceName == null ? NULL : stack.getPointerAddress();
             return nalcReopenDeviceSOFT(device, deviceNameEncoded, memAddressSafe(attribs));
-        } finally {
-            stack.setPointer(stackPointer);
-        }
-    }
-
-    /** {@code ALCboolean alcReopenDeviceSOFT(ALCdevice * device, ALCchar const * deviceName, ALCint const * attribs)} */
-    @NativeType("ALCboolean")
-    public static boolean alcReopenDeviceSOFT(@NativeType("ALCdevice *") long device, @NativeType("ALCchar const *") @Nullable ByteBuffer deviceName, @NativeType("ALCint const *") int @Nullable [] attribs) {
-		long __functionAddress = ALC.getICD().alcReopenDeviceSOFT;
-        if (CHECKS) {
-            check(__functionAddress);
-            check(device);
-            checkNT1Safe(deviceName);
-            checkNTSafe(attribs);
-        }
-        return invokePPPZ(device, memAddressSafe(deviceName), attribs, __functionAddress);
-    }
-
-    /** {@code ALCboolean alcReopenDeviceSOFT(ALCdevice * device, ALCchar const * deviceName, ALCint const * attribs)} */
-    @NativeType("ALCboolean")
-    public static boolean alcReopenDeviceSOFT(@NativeType("ALCdevice *") long device, @NativeType("ALCchar const *") @Nullable CharSequence deviceName, @NativeType("ALCint const *") int @Nullable [] attribs) {
-		long __functionAddress = ALC.getICD().alcReopenDeviceSOFT;
-        if (CHECKS) {
-            check(__functionAddress);
-            check(device);
-            checkNTSafe(attribs);
-        }
-        MemoryStack stack = stackGet(); int stackPointer = stack.getPointer();
-        try {
-            stack.nUTF8Safe(deviceName, true);
-            long deviceNameEncoded = deviceName == null ? NULL : stack.getPointerAddress();
-            return invokePPPZ(device, deviceNameEncoded, attribs, __functionAddress);
         } finally {
             stack.setPointer(stackPointer);
         }

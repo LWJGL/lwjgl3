@@ -14,7 +14,6 @@ import org.lwjgl.system.*;
 
 import static org.lwjgl.system.Checks.*;
 import static org.lwjgl.system.MemoryUtil.*;
-import static org.lwjgl.system.MemoryStack.*;
 
 /**
  * <pre><code>
@@ -47,7 +46,7 @@ public class VkAccelerationStructureInfoNV extends Struct<VkAccelerationStructur
         PGEOMETRIES;
 
     static {
-        Layout layout = __struct(
+        var layout = __struct(
             __member(4),
             __member(POINTER_SIZE),
             __member(4),
@@ -85,33 +84,27 @@ public class VkAccelerationStructureInfoNV extends Struct<VkAccelerationStructur
      * <p>The created instance holds a strong reference to the container object.</p>
      */
     public VkAccelerationStructureInfoNV(ByteBuffer container) {
-        super(memAddress(container), __checkContainer(container, SIZEOF));
+        __checkContainer(container, SIZEOF);
+        super(memAddress(container), container);
     }
 
     @Override
     public int sizeof() { return SIZEOF; }
 
     /** @return the value of the {@code sType} field. */
-    @NativeType("VkStructureType")
-    public int sType() { return nsType(address()); }
+    public @NativeType("VkStructureType") int sType() { return nsType(address()); }
     /** @return the value of the {@code pNext} field. */
-    @NativeType("void const *")
-    public long pNext() { return npNext(address()); }
+    public @NativeType("void const *") long pNext() { return npNext(address()); }
     /** @return the value of the {@code type} field. */
-    @NativeType("VkAccelerationStructureTypeNV")
-    public int type() { return ntype(address()); }
+    public @NativeType("VkAccelerationStructureTypeNV") int type() { return ntype(address()); }
     /** @return the value of the {@code flags} field. */
-    @NativeType("VkBuildAccelerationStructureFlagsKHR")
-    public int flags() { return nflags(address()); }
+    public @NativeType("VkBuildAccelerationStructureFlagsKHR") int flags() { return nflags(address()); }
     /** @return the value of the {@code instanceCount} field. */
-    @NativeType("uint32_t")
-    public int instanceCount() { return ninstanceCount(address()); }
+    public @NativeType("uint32_t") int instanceCount() { return ninstanceCount(address()); }
     /** @return the value of the {@code geometryCount} field. */
-    @NativeType("uint32_t")
-    public int geometryCount() { return ngeometryCount(address()); }
+    public @NativeType("uint32_t") int geometryCount() { return ngeometryCount(address()); }
     /** @return a {@link VkGeometryNV.Buffer} view of the struct array pointed to by the {@code pGeometries} field. */
-    @NativeType("VkGeometryNV const *")
-    public VkGeometryNV.@Nullable Buffer pGeometries() { return npGeometries(address()); }
+    public @NativeType("VkGeometryNV const *") VkGeometryNV.@Nullable Buffer pGeometries() { return npGeometries(address()); }
 
     /** Sets the specified value to the {@code sType} field. */
     public VkAccelerationStructureInfoNV sType(@NativeType("VkStructureType") int value) { nsType(address(), value); return this; }
@@ -143,7 +136,6 @@ public class VkAccelerationStructureInfoNV extends Struct<VkAccelerationStructur
         flags(flags);
         instanceCount(instanceCount);
         pGeometries(pGeometries);
-
         return this;
     }
 
@@ -173,7 +165,7 @@ public class VkAccelerationStructureInfoNV extends Struct<VkAccelerationStructur
 
     /** Returns a new {@code VkAccelerationStructureInfoNV} instance allocated with {@link BufferUtils}. */
     public static VkAccelerationStructureInfoNV create() {
-        ByteBuffer container = BufferUtils.createByteBuffer(SIZEOF);
+        var container = BufferUtils.createByteBuffer(SIZEOF);
         return new VkAccelerationStructureInfoNV(memAddress(container), container);
     }
 
@@ -211,7 +203,7 @@ public class VkAccelerationStructureInfoNV extends Struct<VkAccelerationStructur
      * @param capacity the buffer capacity
      */
     public static VkAccelerationStructureInfoNV.Buffer create(int capacity) {
-        ByteBuffer container = __create(capacity, SIZEOF);
+        var container = __create(capacity, SIZEOF);
         return new Buffer(memAddress(container), container, -1, 0, capacity, capacity);
     }
 
@@ -270,19 +262,19 @@ public class VkAccelerationStructureInfoNV extends Struct<VkAccelerationStructur
 
     // -----------------------------------
 
-    /** Unsafe version of {@link #sType}. */
+    /** Unsafe version of {@link #sType() sType}. */
     public static int nsType(long struct) { return memGetInt(struct + VkAccelerationStructureInfoNV.STYPE); }
-    /** Unsafe version of {@link #pNext}. */
+    /** Unsafe version of {@link #pNext() pNext}. */
     public static long npNext(long struct) { return memGetAddress(struct + VkAccelerationStructureInfoNV.PNEXT); }
-    /** Unsafe version of {@link #type}. */
+    /** Unsafe version of {@link #type() type}. */
     public static int ntype(long struct) { return memGetInt(struct + VkAccelerationStructureInfoNV.TYPE); }
-    /** Unsafe version of {@link #flags}. */
+    /** Unsafe version of {@link #flags() flags}. */
     public static int nflags(long struct) { return memGetInt(struct + VkAccelerationStructureInfoNV.FLAGS); }
-    /** Unsafe version of {@link #instanceCount}. */
+    /** Unsafe version of {@link #instanceCount() instanceCount}. */
     public static int ninstanceCount(long struct) { return memGetInt(struct + VkAccelerationStructureInfoNV.INSTANCECOUNT); }
-    /** Unsafe version of {@link #geometryCount}. */
+    /** Unsafe version of {@link #geometryCount() geometryCount}. */
     public static int ngeometryCount(long struct) { return memGetInt(struct + VkAccelerationStructureInfoNV.GEOMETRYCOUNT); }
-    /** Unsafe version of {@link #pGeometries}. */
+    /** Unsafe version of {@link #pGeometries() pGeometries}. */
     public static VkGeometryNV.@Nullable Buffer npGeometries(long struct) { return VkGeometryNV.createSafe(memGetAddress(struct + VkAccelerationStructureInfoNV.PGEOMETRIES), ngeometryCount(struct)); }
 
     /** Unsafe version of {@link #sType(int) sType}. */
@@ -298,7 +290,10 @@ public class VkAccelerationStructureInfoNV extends Struct<VkAccelerationStructur
     /** Sets the specified value to the {@code geometryCount} field of the specified {@code struct}. */
     public static void ngeometryCount(long struct, int value) { memPutInt(struct + VkAccelerationStructureInfoNV.GEOMETRYCOUNT, value); }
     /** Unsafe version of {@link #pGeometries(VkGeometryNV.Buffer) pGeometries}. */
-    public static void npGeometries(long struct, VkGeometryNV.@Nullable Buffer value) { memPutAddress(struct + VkAccelerationStructureInfoNV.PGEOMETRIES, memAddressSafe(value)); ngeometryCount(struct, value == null ? 0 : value.remaining()); }
+    public static void npGeometries(long struct, VkGeometryNV.@Nullable Buffer value) {
+        memPutAddress(struct + VkAccelerationStructureInfoNV.PGEOMETRIES, memAddressSafe(value));
+        ngeometryCount(struct, value == null ? 0 : value.remaining());
+    }
 
     /**
      * Validates pointer members that should not be {@code NULL}.
@@ -355,26 +350,19 @@ public class VkAccelerationStructureInfoNV extends Struct<VkAccelerationStructur
         }
 
         /** @return the value of the {@code sType} field. */
-        @NativeType("VkStructureType")
-        public int sType() { return VkAccelerationStructureInfoNV.nsType(address()); }
+        public @NativeType("VkStructureType") int sType() { return VkAccelerationStructureInfoNV.nsType(address()); }
         /** @return the value of the {@code pNext} field. */
-        @NativeType("void const *")
-        public long pNext() { return VkAccelerationStructureInfoNV.npNext(address()); }
+        public @NativeType("void const *") long pNext() { return VkAccelerationStructureInfoNV.npNext(address()); }
         /** @return the value of the {@code type} field. */
-        @NativeType("VkAccelerationStructureTypeNV")
-        public int type() { return VkAccelerationStructureInfoNV.ntype(address()); }
+        public @NativeType("VkAccelerationStructureTypeNV") int type() { return VkAccelerationStructureInfoNV.ntype(address()); }
         /** @return the value of the {@code flags} field. */
-        @NativeType("VkBuildAccelerationStructureFlagsKHR")
-        public int flags() { return VkAccelerationStructureInfoNV.nflags(address()); }
+        public @NativeType("VkBuildAccelerationStructureFlagsKHR") int flags() { return VkAccelerationStructureInfoNV.nflags(address()); }
         /** @return the value of the {@code instanceCount} field. */
-        @NativeType("uint32_t")
-        public int instanceCount() { return VkAccelerationStructureInfoNV.ninstanceCount(address()); }
+        public @NativeType("uint32_t") int instanceCount() { return VkAccelerationStructureInfoNV.ninstanceCount(address()); }
         /** @return the value of the {@code geometryCount} field. */
-        @NativeType("uint32_t")
-        public int geometryCount() { return VkAccelerationStructureInfoNV.ngeometryCount(address()); }
+        public @NativeType("uint32_t") int geometryCount() { return VkAccelerationStructureInfoNV.ngeometryCount(address()); }
         /** @return a {@link VkGeometryNV.Buffer} view of the struct array pointed to by the {@code pGeometries} field. */
-        @NativeType("VkGeometryNV const *")
-        public VkGeometryNV.@Nullable Buffer pGeometries() { return VkAccelerationStructureInfoNV.npGeometries(address()); }
+        public @NativeType("VkGeometryNV const *") VkGeometryNV.@Nullable Buffer pGeometries() { return VkAccelerationStructureInfoNV.npGeometries(address()); }
 
         /** Sets the specified value to the {@code sType} field. */
         public VkAccelerationStructureInfoNV.Buffer sType(@NativeType("VkStructureType") int value) { VkAccelerationStructureInfoNV.nsType(address(), value); return this; }

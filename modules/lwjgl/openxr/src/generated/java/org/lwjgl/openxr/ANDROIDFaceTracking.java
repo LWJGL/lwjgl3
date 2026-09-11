@@ -5,17 +5,29 @@
  */
 package org.lwjgl.openxr;
 
+import java.lang.foreign.*;
 import java.nio.*;
 
 import org.lwjgl.*;
-
 import org.lwjgl.system.*;
+import org.lwjgl.system.ffm.*;
 
 import static org.lwjgl.system.Checks.*;
-import static org.lwjgl.system.JNI.*;
 import static org.lwjgl.system.MemoryUtil.*;
+import static org.lwjgl.system.ffm.FFM.*;
 
 public class ANDROIDFaceTracking {
+
+    public static final Binding $ = ffmGenerate(Binding.class, XR.LIBRARY_CONFIG);
+
+    @FFMFunctionAddress
+    @FFMPrefix("xr")
+    public interface Binding {
+        int CreateFaceTrackerANDROID(MemorySegment __functionAddress, @FFMPointer long session, @FFMPointer long createInfo, @FFMPointer long faceTracker);
+        int DestroyFaceTrackerANDROID(MemorySegment __functionAddress, @FFMPointer long faceTracker);
+        int GetFaceStateANDROID(MemorySegment __functionAddress, @FFMPointer long faceTracker, @FFMPointer long getInfo, @FFMPointer long faceStateOutput);
+        int GetFaceCalibrationStateANDROID(MemorySegment __functionAddress, @FFMPointer long faceTracker, @FFMPointer long faceIsCalibratedOutput);
+    }
 
     public static final int XR_ANDROID_face_tracking_SPEC_VERSION = 1;
 
@@ -123,16 +135,12 @@ public class ANDROIDFaceTracking {
 
     /** {@code XrResult xrCreateFaceTrackerANDROID(XrSession session, XrFaceTrackerCreateInfoANDROID const * createInfo, XrFaceTrackerANDROID * faceTracker)} */
     public static int nxrCreateFaceTrackerANDROID(XrSession session, long createInfo, long faceTracker) {
-        long __functionAddress = session.getCapabilities().xrCreateFaceTrackerANDROID;
-        if (CHECKS) {
-            check(__functionAddress);
-        }
-        return callPPPI(session.address(), createInfo, faceTracker, __functionAddress);
+        var __functionAddress = session.capabilities().xrCreateFaceTrackerANDROID;
+        return $.CreateFaceTrackerANDROID(__functionAddress, session.address(), createInfo, faceTracker);
     }
 
     /** {@code XrResult xrCreateFaceTrackerANDROID(XrSession session, XrFaceTrackerCreateInfoANDROID const * createInfo, XrFaceTrackerANDROID * faceTracker)} */
-    @NativeType("XrResult")
-    public static int xrCreateFaceTrackerANDROID(XrSession session, @NativeType("XrFaceTrackerCreateInfoANDROID const *") XrFaceTrackerCreateInfoANDROID createInfo, @NativeType("XrFaceTrackerANDROID *") PointerBuffer faceTracker) {
+    public static @NativeType("XrResult") int xrCreateFaceTrackerANDROID(XrSession session, @NativeType("XrFaceTrackerCreateInfoANDROID const *") XrFaceTrackerCreateInfoANDROID createInfo, @NativeType("XrFaceTrackerANDROID *") PointerBuffer faceTracker) {
         if (CHECKS) {
             check(faceTracker, 1);
         }
@@ -142,29 +150,21 @@ public class ANDROIDFaceTracking {
     // --- [ xrDestroyFaceTrackerANDROID ] ---
 
     /** {@code XrResult xrDestroyFaceTrackerANDROID(XrFaceTrackerANDROID faceTracker)} */
-    @NativeType("XrResult")
-    public static int xrDestroyFaceTrackerANDROID(XrFaceTrackerANDROID faceTracker) {
-        long __functionAddress = faceTracker.getCapabilities().xrDestroyFaceTrackerANDROID;
-        if (CHECKS) {
-            check(__functionAddress);
-        }
-        return callPI(faceTracker.address(), __functionAddress);
+    public static @NativeType("XrResult") int xrDestroyFaceTrackerANDROID(XrFaceTrackerANDROID faceTracker) {
+        var __functionAddress = faceTracker.capabilities().xrDestroyFaceTrackerANDROID;
+        return $.DestroyFaceTrackerANDROID(__functionAddress, faceTracker.address());
     }
 
     // --- [ xrGetFaceStateANDROID ] ---
 
     /** {@code XrResult xrGetFaceStateANDROID(XrFaceTrackerANDROID faceTracker, XrFaceStateGetInfoANDROID const * getInfo, XrFaceStateANDROID * faceStateOutput)} */
     public static int nxrGetFaceStateANDROID(XrFaceTrackerANDROID faceTracker, long getInfo, long faceStateOutput) {
-        long __functionAddress = faceTracker.getCapabilities().xrGetFaceStateANDROID;
-        if (CHECKS) {
-            check(__functionAddress);
-        }
-        return callPPPI(faceTracker.address(), getInfo, faceStateOutput, __functionAddress);
+        var __functionAddress = faceTracker.capabilities().xrGetFaceStateANDROID;
+        return $.GetFaceStateANDROID(__functionAddress, faceTracker.address(), getInfo, faceStateOutput);
     }
 
     /** {@code XrResult xrGetFaceStateANDROID(XrFaceTrackerANDROID faceTracker, XrFaceStateGetInfoANDROID const * getInfo, XrFaceStateANDROID * faceStateOutput)} */
-    @NativeType("XrResult")
-    public static int xrGetFaceStateANDROID(XrFaceTrackerANDROID faceTracker, @NativeType("XrFaceStateGetInfoANDROID const *") XrFaceStateGetInfoANDROID getInfo, @NativeType("XrFaceStateANDROID *") XrFaceStateANDROID faceStateOutput) {
+    public static @NativeType("XrResult") int xrGetFaceStateANDROID(XrFaceTrackerANDROID faceTracker, @NativeType("XrFaceStateGetInfoANDROID const *") XrFaceStateGetInfoANDROID getInfo, @NativeType("XrFaceStateANDROID *") XrFaceStateANDROID faceStateOutput) {
         return nxrGetFaceStateANDROID(faceTracker, getInfo.address(), faceStateOutput.address());
     }
 
@@ -172,16 +172,12 @@ public class ANDROIDFaceTracking {
 
     /** {@code XrResult xrGetFaceCalibrationStateANDROID(XrFaceTrackerANDROID faceTracker, XrBool32 * faceIsCalibratedOutput)} */
     public static int nxrGetFaceCalibrationStateANDROID(XrFaceTrackerANDROID faceTracker, long faceIsCalibratedOutput) {
-        long __functionAddress = faceTracker.getCapabilities().xrGetFaceCalibrationStateANDROID;
-        if (CHECKS) {
-            check(__functionAddress);
-        }
-        return callPPI(faceTracker.address(), faceIsCalibratedOutput, __functionAddress);
+        var __functionAddress = faceTracker.capabilities().xrGetFaceCalibrationStateANDROID;
+        return $.GetFaceCalibrationStateANDROID(__functionAddress, faceTracker.address(), faceIsCalibratedOutput);
     }
 
     /** {@code XrResult xrGetFaceCalibrationStateANDROID(XrFaceTrackerANDROID faceTracker, XrBool32 * faceIsCalibratedOutput)} */
-    @NativeType("XrResult")
-    public static int xrGetFaceCalibrationStateANDROID(XrFaceTrackerANDROID faceTracker, @NativeType("XrBool32 *") IntBuffer faceIsCalibratedOutput) {
+    public static @NativeType("XrResult") int xrGetFaceCalibrationStateANDROID(XrFaceTrackerANDROID faceTracker, @NativeType("XrBool32 *") IntBuffer faceIsCalibratedOutput) {
         if (CHECKS) {
             check(faceIsCalibratedOutput, 1);
         }

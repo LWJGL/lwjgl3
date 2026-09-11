@@ -7,17 +7,35 @@ package org.lwjgl.openxr;
 
 import org.jspecify.annotations.*;
 
+import java.lang.foreign.*;
 import java.nio.*;
 
 import org.lwjgl.*;
-
 import org.lwjgl.system.*;
+import org.lwjgl.system.ffm.*;
 
 import static org.lwjgl.system.Checks.*;
-import static org.lwjgl.system.JNI.*;
 import static org.lwjgl.system.MemoryUtil.*;
+import static org.lwjgl.system.ffm.FFM.*;
 
 public class METAEnvironmentDepth {
+
+    public static final Binding $ = ffmGenerate(Binding.class, XR.LIBRARY_CONFIG);
+
+    @FFMFunctionAddress
+    @FFMPrefix("xr")
+    public interface Binding {
+        int CreateEnvironmentDepthProviderMETA(MemorySegment __functionAddress, @FFMPointer long session, @FFMPointer long createInfo, @FFMPointer long environmentDepthProvider);
+        int DestroyEnvironmentDepthProviderMETA(MemorySegment __functionAddress, @FFMPointer long environmentDepthProvider);
+        int StartEnvironmentDepthProviderMETA(MemorySegment __functionAddress, @FFMPointer long environmentDepthProvider);
+        int StopEnvironmentDepthProviderMETA(MemorySegment __functionAddress, @FFMPointer long environmentDepthProvider);
+        int CreateEnvironmentDepthSwapchainMETA(MemorySegment __functionAddress, @FFMPointer long environmentDepthProvider, @FFMPointer long createInfo, @FFMPointer long swapchain);
+        int DestroyEnvironmentDepthSwapchainMETA(MemorySegment __functionAddress, @FFMPointer long swapchain);
+        int EnumerateEnvironmentDepthSwapchainImagesMETA(MemorySegment __functionAddress, @FFMPointer long swapchain, @FFMUnsigned int imageCapacityInput, @FFMPointer long imageCountOutput, @FFMNullable @FFMPointer long images);
+        int GetEnvironmentDepthSwapchainStateMETA(MemorySegment __functionAddress, @FFMPointer long swapchain, @FFMPointer long state);
+        int AcquireEnvironmentDepthImageMETA(MemorySegment __functionAddress, @FFMPointer long environmentDepthProvider, @FFMPointer long acquireInfo, @FFMPointer long environmentDepthImage);
+        int SetEnvironmentDepthHandRemovalMETA(MemorySegment __functionAddress, @FFMPointer long environmentDepthProvider, @FFMPointer long setInfo);
+    }
 
     public static final int XR_META_environment_depth_SPEC_VERSION = 2;
 
@@ -48,16 +66,12 @@ public class METAEnvironmentDepth {
 
     /** {@code XrResult xrCreateEnvironmentDepthProviderMETA(XrSession session, XrEnvironmentDepthProviderCreateInfoMETA const * createInfo, XrEnvironmentDepthProviderMETA * environmentDepthProvider)} */
     public static int nxrCreateEnvironmentDepthProviderMETA(XrSession session, long createInfo, long environmentDepthProvider) {
-        long __functionAddress = session.getCapabilities().xrCreateEnvironmentDepthProviderMETA;
-        if (CHECKS) {
-            check(__functionAddress);
-        }
-        return callPPPI(session.address(), createInfo, environmentDepthProvider, __functionAddress);
+        var __functionAddress = session.capabilities().xrCreateEnvironmentDepthProviderMETA;
+        return $.CreateEnvironmentDepthProviderMETA(__functionAddress, session.address(), createInfo, environmentDepthProvider);
     }
 
     /** {@code XrResult xrCreateEnvironmentDepthProviderMETA(XrSession session, XrEnvironmentDepthProviderCreateInfoMETA const * createInfo, XrEnvironmentDepthProviderMETA * environmentDepthProvider)} */
-    @NativeType("XrResult")
-    public static int xrCreateEnvironmentDepthProviderMETA(XrSession session, @NativeType("XrEnvironmentDepthProviderCreateInfoMETA const *") XrEnvironmentDepthProviderCreateInfoMETA createInfo, @NativeType("XrEnvironmentDepthProviderMETA *") PointerBuffer environmentDepthProvider) {
+    public static @NativeType("XrResult") int xrCreateEnvironmentDepthProviderMETA(XrSession session, @NativeType("XrEnvironmentDepthProviderCreateInfoMETA const *") XrEnvironmentDepthProviderCreateInfoMETA createInfo, @NativeType("XrEnvironmentDepthProviderMETA *") PointerBuffer environmentDepthProvider) {
         if (CHECKS) {
             check(environmentDepthProvider, 1);
         }
@@ -67,53 +81,37 @@ public class METAEnvironmentDepth {
     // --- [ xrDestroyEnvironmentDepthProviderMETA ] ---
 
     /** {@code XrResult xrDestroyEnvironmentDepthProviderMETA(XrEnvironmentDepthProviderMETA environmentDepthProvider)} */
-    @NativeType("XrResult")
-    public static int xrDestroyEnvironmentDepthProviderMETA(XrEnvironmentDepthProviderMETA environmentDepthProvider) {
-        long __functionAddress = environmentDepthProvider.getCapabilities().xrDestroyEnvironmentDepthProviderMETA;
-        if (CHECKS) {
-            check(__functionAddress);
-        }
-        return callPI(environmentDepthProvider.address(), __functionAddress);
+    public static @NativeType("XrResult") int xrDestroyEnvironmentDepthProviderMETA(XrEnvironmentDepthProviderMETA environmentDepthProvider) {
+        var __functionAddress = environmentDepthProvider.capabilities().xrDestroyEnvironmentDepthProviderMETA;
+        return $.DestroyEnvironmentDepthProviderMETA(__functionAddress, environmentDepthProvider.address());
     }
 
     // --- [ xrStartEnvironmentDepthProviderMETA ] ---
 
     /** {@code XrResult xrStartEnvironmentDepthProviderMETA(XrEnvironmentDepthProviderMETA environmentDepthProvider)} */
-    @NativeType("XrResult")
-    public static int xrStartEnvironmentDepthProviderMETA(XrEnvironmentDepthProviderMETA environmentDepthProvider) {
-        long __functionAddress = environmentDepthProvider.getCapabilities().xrStartEnvironmentDepthProviderMETA;
-        if (CHECKS) {
-            check(__functionAddress);
-        }
-        return callPI(environmentDepthProvider.address(), __functionAddress);
+    public static @NativeType("XrResult") int xrStartEnvironmentDepthProviderMETA(XrEnvironmentDepthProviderMETA environmentDepthProvider) {
+        var __functionAddress = environmentDepthProvider.capabilities().xrStartEnvironmentDepthProviderMETA;
+        return $.StartEnvironmentDepthProviderMETA(__functionAddress, environmentDepthProvider.address());
     }
 
     // --- [ xrStopEnvironmentDepthProviderMETA ] ---
 
     /** {@code XrResult xrStopEnvironmentDepthProviderMETA(XrEnvironmentDepthProviderMETA environmentDepthProvider)} */
-    @NativeType("XrResult")
-    public static int xrStopEnvironmentDepthProviderMETA(XrEnvironmentDepthProviderMETA environmentDepthProvider) {
-        long __functionAddress = environmentDepthProvider.getCapabilities().xrStopEnvironmentDepthProviderMETA;
-        if (CHECKS) {
-            check(__functionAddress);
-        }
-        return callPI(environmentDepthProvider.address(), __functionAddress);
+    public static @NativeType("XrResult") int xrStopEnvironmentDepthProviderMETA(XrEnvironmentDepthProviderMETA environmentDepthProvider) {
+        var __functionAddress = environmentDepthProvider.capabilities().xrStopEnvironmentDepthProviderMETA;
+        return $.StopEnvironmentDepthProviderMETA(__functionAddress, environmentDepthProvider.address());
     }
 
     // --- [ xrCreateEnvironmentDepthSwapchainMETA ] ---
 
     /** {@code XrResult xrCreateEnvironmentDepthSwapchainMETA(XrEnvironmentDepthProviderMETA environmentDepthProvider, XrEnvironmentDepthSwapchainCreateInfoMETA const * createInfo, XrEnvironmentDepthSwapchainMETA * swapchain)} */
     public static int nxrCreateEnvironmentDepthSwapchainMETA(XrEnvironmentDepthProviderMETA environmentDepthProvider, long createInfo, long swapchain) {
-        long __functionAddress = environmentDepthProvider.getCapabilities().xrCreateEnvironmentDepthSwapchainMETA;
-        if (CHECKS) {
-            check(__functionAddress);
-        }
-        return callPPPI(environmentDepthProvider.address(), createInfo, swapchain, __functionAddress);
+        var __functionAddress = environmentDepthProvider.capabilities().xrCreateEnvironmentDepthSwapchainMETA;
+        return $.CreateEnvironmentDepthSwapchainMETA(__functionAddress, environmentDepthProvider.address(), createInfo, swapchain);
     }
 
     /** {@code XrResult xrCreateEnvironmentDepthSwapchainMETA(XrEnvironmentDepthProviderMETA environmentDepthProvider, XrEnvironmentDepthSwapchainCreateInfoMETA const * createInfo, XrEnvironmentDepthSwapchainMETA * swapchain)} */
-    @NativeType("XrResult")
-    public static int xrCreateEnvironmentDepthSwapchainMETA(XrEnvironmentDepthProviderMETA environmentDepthProvider, @NativeType("XrEnvironmentDepthSwapchainCreateInfoMETA const *") XrEnvironmentDepthSwapchainCreateInfoMETA createInfo, @NativeType("XrEnvironmentDepthSwapchainMETA *") PointerBuffer swapchain) {
+    public static @NativeType("XrResult") int xrCreateEnvironmentDepthSwapchainMETA(XrEnvironmentDepthProviderMETA environmentDepthProvider, @NativeType("XrEnvironmentDepthSwapchainCreateInfoMETA const *") XrEnvironmentDepthSwapchainCreateInfoMETA createInfo, @NativeType("XrEnvironmentDepthSwapchainMETA *") PointerBuffer swapchain) {
         if (CHECKS) {
             check(swapchain, 1);
         }
@@ -123,29 +121,21 @@ public class METAEnvironmentDepth {
     // --- [ xrDestroyEnvironmentDepthSwapchainMETA ] ---
 
     /** {@code XrResult xrDestroyEnvironmentDepthSwapchainMETA(XrEnvironmentDepthSwapchainMETA swapchain)} */
-    @NativeType("XrResult")
-    public static int xrDestroyEnvironmentDepthSwapchainMETA(XrEnvironmentDepthSwapchainMETA swapchain) {
-        long __functionAddress = swapchain.getCapabilities().xrDestroyEnvironmentDepthSwapchainMETA;
-        if (CHECKS) {
-            check(__functionAddress);
-        }
-        return callPI(swapchain.address(), __functionAddress);
+    public static @NativeType("XrResult") int xrDestroyEnvironmentDepthSwapchainMETA(XrEnvironmentDepthSwapchainMETA swapchain) {
+        var __functionAddress = swapchain.capabilities().xrDestroyEnvironmentDepthSwapchainMETA;
+        return $.DestroyEnvironmentDepthSwapchainMETA(__functionAddress, swapchain.address());
     }
 
     // --- [ xrEnumerateEnvironmentDepthSwapchainImagesMETA ] ---
 
     /** {@code XrResult xrEnumerateEnvironmentDepthSwapchainImagesMETA(XrEnvironmentDepthSwapchainMETA swapchain, uint32_t imageCapacityInput, uint32_t * imageCountOutput, XrSwapchainImageBaseHeader * images)} */
     public static int nxrEnumerateEnvironmentDepthSwapchainImagesMETA(XrEnvironmentDepthSwapchainMETA swapchain, int imageCapacityInput, long imageCountOutput, long images) {
-        long __functionAddress = swapchain.getCapabilities().xrEnumerateEnvironmentDepthSwapchainImagesMETA;
-        if (CHECKS) {
-            check(__functionAddress);
-        }
-        return callPPPI(swapchain.address(), imageCapacityInput, imageCountOutput, images, __functionAddress);
+        var __functionAddress = swapchain.capabilities().xrEnumerateEnvironmentDepthSwapchainImagesMETA;
+        return $.EnumerateEnvironmentDepthSwapchainImagesMETA(__functionAddress, swapchain.address(), imageCapacityInput, imageCountOutput, images);
     }
 
     /** {@code XrResult xrEnumerateEnvironmentDepthSwapchainImagesMETA(XrEnvironmentDepthSwapchainMETA swapchain, uint32_t imageCapacityInput, uint32_t * imageCountOutput, XrSwapchainImageBaseHeader * images)} */
-    @NativeType("XrResult")
-    public static int xrEnumerateEnvironmentDepthSwapchainImagesMETA(XrEnvironmentDepthSwapchainMETA swapchain, @NativeType("uint32_t *") IntBuffer imageCountOutput, @NativeType("XrSwapchainImageBaseHeader *") XrSwapchainImageBaseHeader.@Nullable Buffer images) {
+    public static @NativeType("XrResult") int xrEnumerateEnvironmentDepthSwapchainImagesMETA(XrEnvironmentDepthSwapchainMETA swapchain, @NativeType("uint32_t *") IntBuffer imageCountOutput, @NativeType("XrSwapchainImageBaseHeader *") XrSwapchainImageBaseHeader.@Nullable Buffer images) {
         if (CHECKS) {
             check(imageCountOutput, 1);
         }
@@ -156,16 +146,12 @@ public class METAEnvironmentDepth {
 
     /** {@code XrResult xrGetEnvironmentDepthSwapchainStateMETA(XrEnvironmentDepthSwapchainMETA swapchain, XrEnvironmentDepthSwapchainStateMETA * state)} */
     public static int nxrGetEnvironmentDepthSwapchainStateMETA(XrEnvironmentDepthSwapchainMETA swapchain, long state) {
-        long __functionAddress = swapchain.getCapabilities().xrGetEnvironmentDepthSwapchainStateMETA;
-        if (CHECKS) {
-            check(__functionAddress);
-        }
-        return callPPI(swapchain.address(), state, __functionAddress);
+        var __functionAddress = swapchain.capabilities().xrGetEnvironmentDepthSwapchainStateMETA;
+        return $.GetEnvironmentDepthSwapchainStateMETA(__functionAddress, swapchain.address(), state);
     }
 
     /** {@code XrResult xrGetEnvironmentDepthSwapchainStateMETA(XrEnvironmentDepthSwapchainMETA swapchain, XrEnvironmentDepthSwapchainStateMETA * state)} */
-    @NativeType("XrResult")
-    public static int xrGetEnvironmentDepthSwapchainStateMETA(XrEnvironmentDepthSwapchainMETA swapchain, @NativeType("XrEnvironmentDepthSwapchainStateMETA *") XrEnvironmentDepthSwapchainStateMETA state) {
+    public static @NativeType("XrResult") int xrGetEnvironmentDepthSwapchainStateMETA(XrEnvironmentDepthSwapchainMETA swapchain, @NativeType("XrEnvironmentDepthSwapchainStateMETA *") XrEnvironmentDepthSwapchainStateMETA state) {
         return nxrGetEnvironmentDepthSwapchainStateMETA(swapchain, state.address());
     }
 
@@ -173,17 +159,15 @@ public class METAEnvironmentDepth {
 
     /** {@code XrResult xrAcquireEnvironmentDepthImageMETA(XrEnvironmentDepthProviderMETA environmentDepthProvider, XrEnvironmentDepthImageAcquireInfoMETA const * acquireInfo, XrEnvironmentDepthImageMETA * environmentDepthImage)} */
     public static int nxrAcquireEnvironmentDepthImageMETA(XrEnvironmentDepthProviderMETA environmentDepthProvider, long acquireInfo, long environmentDepthImage) {
-        long __functionAddress = environmentDepthProvider.getCapabilities().xrAcquireEnvironmentDepthImageMETA;
+        var __functionAddress = environmentDepthProvider.capabilities().xrAcquireEnvironmentDepthImageMETA;
         if (CHECKS) {
-            check(__functionAddress);
             XrEnvironmentDepthImageAcquireInfoMETA.validate(acquireInfo);
         }
-        return callPPPI(environmentDepthProvider.address(), acquireInfo, environmentDepthImage, __functionAddress);
+        return $.AcquireEnvironmentDepthImageMETA(__functionAddress, environmentDepthProvider.address(), acquireInfo, environmentDepthImage);
     }
 
     /** {@code XrResult xrAcquireEnvironmentDepthImageMETA(XrEnvironmentDepthProviderMETA environmentDepthProvider, XrEnvironmentDepthImageAcquireInfoMETA const * acquireInfo, XrEnvironmentDepthImageMETA * environmentDepthImage)} */
-    @NativeType("XrResult")
-    public static int xrAcquireEnvironmentDepthImageMETA(XrEnvironmentDepthProviderMETA environmentDepthProvider, @NativeType("XrEnvironmentDepthImageAcquireInfoMETA const *") XrEnvironmentDepthImageAcquireInfoMETA acquireInfo, @NativeType("XrEnvironmentDepthImageMETA *") XrEnvironmentDepthImageMETA environmentDepthImage) {
+    public static @NativeType("XrResult") int xrAcquireEnvironmentDepthImageMETA(XrEnvironmentDepthProviderMETA environmentDepthProvider, @NativeType("XrEnvironmentDepthImageAcquireInfoMETA const *") XrEnvironmentDepthImageAcquireInfoMETA acquireInfo, @NativeType("XrEnvironmentDepthImageMETA *") XrEnvironmentDepthImageMETA environmentDepthImage) {
         return nxrAcquireEnvironmentDepthImageMETA(environmentDepthProvider, acquireInfo.address(), environmentDepthImage.address());
     }
 
@@ -191,16 +175,12 @@ public class METAEnvironmentDepth {
 
     /** {@code XrResult xrSetEnvironmentDepthHandRemovalMETA(XrEnvironmentDepthProviderMETA environmentDepthProvider, XrEnvironmentDepthHandRemovalSetInfoMETA const * setInfo)} */
     public static int nxrSetEnvironmentDepthHandRemovalMETA(XrEnvironmentDepthProviderMETA environmentDepthProvider, long setInfo) {
-        long __functionAddress = environmentDepthProvider.getCapabilities().xrSetEnvironmentDepthHandRemovalMETA;
-        if (CHECKS) {
-            check(__functionAddress);
-        }
-        return callPPI(environmentDepthProvider.address(), setInfo, __functionAddress);
+        var __functionAddress = environmentDepthProvider.capabilities().xrSetEnvironmentDepthHandRemovalMETA;
+        return $.SetEnvironmentDepthHandRemovalMETA(__functionAddress, environmentDepthProvider.address(), setInfo);
     }
 
     /** {@code XrResult xrSetEnvironmentDepthHandRemovalMETA(XrEnvironmentDepthProviderMETA environmentDepthProvider, XrEnvironmentDepthHandRemovalSetInfoMETA const * setInfo)} */
-    @NativeType("XrResult")
-    public static int xrSetEnvironmentDepthHandRemovalMETA(XrEnvironmentDepthProviderMETA environmentDepthProvider, @NativeType("XrEnvironmentDepthHandRemovalSetInfoMETA const *") XrEnvironmentDepthHandRemovalSetInfoMETA setInfo) {
+    public static @NativeType("XrResult") int xrSetEnvironmentDepthHandRemovalMETA(XrEnvironmentDepthProviderMETA environmentDepthProvider, @NativeType("XrEnvironmentDepthHandRemovalSetInfoMETA const *") XrEnvironmentDepthHandRemovalSetInfoMETA setInfo) {
         return nxrSetEnvironmentDepthHandRemovalMETA(environmentDepthProvider, setInfo.address());
     }
 

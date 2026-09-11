@@ -14,7 +14,6 @@ import org.lwjgl.system.*;
 
 import static org.lwjgl.system.Checks.*;
 import static org.lwjgl.system.MemoryUtil.*;
-import static org.lwjgl.system.MemoryStack.*;
 
 /**
  * <pre><code>
@@ -48,7 +47,7 @@ public class XrGeometryInstanceTransformFB extends Struct<XrGeometryInstanceTran
         XrPosef.createSafe(NULL);
         XrVector3f.createSafe(NULL);
 
-        Layout layout = __struct(
+        var layout = __struct(
             __member(4),
             __member(POINTER_SIZE),
             __member(POINTER_SIZE),
@@ -84,24 +83,21 @@ public class XrGeometryInstanceTransformFB extends Struct<XrGeometryInstanceTran
      * <p>The created instance holds a strong reference to the container object.</p>
      */
     public XrGeometryInstanceTransformFB(ByteBuffer container) {
-        super(memAddress(container), __checkContainer(container, SIZEOF));
+        __checkContainer(container, SIZEOF);
+        super(memAddress(container), container);
     }
 
     @Override
     public int sizeof() { return SIZEOF; }
 
     /** @return the value of the {@code type} field. */
-    @NativeType("XrStructureType")
-    public int type() { return ntype(address()); }
+    public @NativeType("XrStructureType") int type() { return ntype(address()); }
     /** @return the value of the {@code next} field. */
-    @NativeType("void const *")
-    public long next() { return nnext(address()); }
+    public @NativeType("void const *") long next() { return nnext(address()); }
     /** @return the value of the {@code baseSpace} field. */
-    @NativeType("XrSpace")
-    public long baseSpace() { return nbaseSpace(address()); }
+    public @NativeType("XrSpace") long baseSpace() { return nbaseSpace(address()); }
     /** @return the value of the {@code time} field. */
-    @NativeType("XrTime")
-    public long time() { return ntime(address()); }
+    public @NativeType("XrTime") long time() { return ntime(address()); }
     /** @return a {@link XrPosef} view of the {@code pose} field. */
     public XrPosef pose() { return npose(address()); }
     /** @return a {@link XrVector3f} view of the {@code scale} field. */
@@ -141,7 +137,6 @@ public class XrGeometryInstanceTransformFB extends Struct<XrGeometryInstanceTran
         time(time);
         pose(pose);
         scale(scale);
-
         return this;
     }
 
@@ -171,7 +166,7 @@ public class XrGeometryInstanceTransformFB extends Struct<XrGeometryInstanceTran
 
     /** Returns a new {@code XrGeometryInstanceTransformFB} instance allocated with {@link BufferUtils}. */
     public static XrGeometryInstanceTransformFB create() {
-        ByteBuffer container = BufferUtils.createByteBuffer(SIZEOF);
+        var container = BufferUtils.createByteBuffer(SIZEOF);
         return new XrGeometryInstanceTransformFB(memAddress(container), container);
     }
 
@@ -209,7 +204,7 @@ public class XrGeometryInstanceTransformFB extends Struct<XrGeometryInstanceTran
      * @param capacity the buffer capacity
      */
     public static XrGeometryInstanceTransformFB.Buffer create(int capacity) {
-        ByteBuffer container = __create(capacity, SIZEOF);
+        var container = __create(capacity, SIZEOF);
         return new Buffer(memAddress(container), container, -1, 0, capacity, capacity);
     }
 
@@ -268,17 +263,17 @@ public class XrGeometryInstanceTransformFB extends Struct<XrGeometryInstanceTran
 
     // -----------------------------------
 
-    /** Unsafe version of {@link #type}. */
+    /** Unsafe version of {@link #type() type}. */
     public static int ntype(long struct) { return memGetInt(struct + XrGeometryInstanceTransformFB.TYPE); }
-    /** Unsafe version of {@link #next}. */
+    /** Unsafe version of {@link #next() next}. */
     public static long nnext(long struct) { return memGetAddress(struct + XrGeometryInstanceTransformFB.NEXT); }
-    /** Unsafe version of {@link #baseSpace}. */
+    /** Unsafe version of {@link #baseSpace() baseSpace}. */
     public static long nbaseSpace(long struct) { return memGetAddress(struct + XrGeometryInstanceTransformFB.BASESPACE); }
-    /** Unsafe version of {@link #time}. */
+    /** Unsafe version of {@link #time() time}. */
     public static long ntime(long struct) { return memGetLong(struct + XrGeometryInstanceTransformFB.TIME); }
-    /** Unsafe version of {@link #pose}. */
+    /** Unsafe version of {@link #pose() pose}. */
     public static XrPosef npose(long struct) { return XrPosef.create(struct + XrGeometryInstanceTransformFB.POSE); }
-    /** Unsafe version of {@link #scale}. */
+    /** Unsafe version of {@link #scale() scale}. */
     public static XrVector3f nscale(long struct) { return XrVector3f.create(struct + XrGeometryInstanceTransformFB.SCALE); }
 
     /** Unsafe version of {@link #type(int) type}. */
@@ -347,17 +342,13 @@ public class XrGeometryInstanceTransformFB extends Struct<XrGeometryInstanceTran
         }
 
         /** @return the value of the {@code type} field. */
-        @NativeType("XrStructureType")
-        public int type() { return XrGeometryInstanceTransformFB.ntype(address()); }
+        public @NativeType("XrStructureType") int type() { return XrGeometryInstanceTransformFB.ntype(address()); }
         /** @return the value of the {@code next} field. */
-        @NativeType("void const *")
-        public long next() { return XrGeometryInstanceTransformFB.nnext(address()); }
+        public @NativeType("void const *") long next() { return XrGeometryInstanceTransformFB.nnext(address()); }
         /** @return the value of the {@code baseSpace} field. */
-        @NativeType("XrSpace")
-        public long baseSpace() { return XrGeometryInstanceTransformFB.nbaseSpace(address()); }
+        public @NativeType("XrSpace") long baseSpace() { return XrGeometryInstanceTransformFB.nbaseSpace(address()); }
         /** @return the value of the {@code time} field. */
-        @NativeType("XrTime")
-        public long time() { return XrGeometryInstanceTransformFB.ntime(address()); }
+        public @NativeType("XrTime") long time() { return XrGeometryInstanceTransformFB.ntime(address()); }
         /** @return a {@link XrPosef} view of the {@code pose} field. */
         public XrPosef pose() { return XrGeometryInstanceTransformFB.npose(address()); }
         /** @return a {@link XrVector3f} view of the {@code scale} field. */

@@ -13,7 +13,6 @@ import org.lwjgl.*;
 import org.lwjgl.system.*;
 
 import static org.lwjgl.system.MemoryUtil.*;
-import static org.lwjgl.system.MemoryStack.*;
 
 /**
  * <pre>{@code
@@ -36,7 +35,7 @@ public class VkSampleLocationEXT extends Struct<VkSampleLocationEXT> implements 
         Y;
 
     static {
-        Layout layout = __struct(
+        var layout = __struct(
             __member(4),
             __member(4)
         );
@@ -64,7 +63,8 @@ public class VkSampleLocationEXT extends Struct<VkSampleLocationEXT> implements 
      * <p>The created instance holds a strong reference to the container object.</p>
      */
     public VkSampleLocationEXT(ByteBuffer container) {
-        super(memAddress(container), __checkContainer(container, SIZEOF));
+        __checkContainer(container, SIZEOF);
+        super(memAddress(container), container);
     }
 
     @Override
@@ -87,7 +87,6 @@ public class VkSampleLocationEXT extends Struct<VkSampleLocationEXT> implements 
     ) {
         x(x);
         y(y);
-
         return this;
     }
 
@@ -117,7 +116,7 @@ public class VkSampleLocationEXT extends Struct<VkSampleLocationEXT> implements 
 
     /** Returns a new {@code VkSampleLocationEXT} instance allocated with {@link BufferUtils}. */
     public static VkSampleLocationEXT create() {
-        ByteBuffer container = BufferUtils.createByteBuffer(SIZEOF);
+        var container = BufferUtils.createByteBuffer(SIZEOF);
         return new VkSampleLocationEXT(memAddress(container), container);
     }
 
@@ -155,7 +154,7 @@ public class VkSampleLocationEXT extends Struct<VkSampleLocationEXT> implements 
      * @param capacity the buffer capacity
      */
     public static VkSampleLocationEXT.Buffer create(int capacity) {
-        ByteBuffer container = __create(capacity, SIZEOF);
+        var container = __create(capacity, SIZEOF);
         return new Buffer(memAddress(container), container, -1, 0, capacity, capacity);
     }
 
@@ -214,9 +213,9 @@ public class VkSampleLocationEXT extends Struct<VkSampleLocationEXT> implements 
 
     // -----------------------------------
 
-    /** Unsafe version of {@link #x}. */
+    /** Unsafe version of {@link #x() x}. */
     public static float nx(long struct) { return memGetFloat(struct + VkSampleLocationEXT.X); }
-    /** Unsafe version of {@link #y}. */
+    /** Unsafe version of {@link #y() y}. */
     public static float ny(long struct) { return memGetFloat(struct + VkSampleLocationEXT.Y); }
 
     /** Unsafe version of {@link #x(float) x}. */

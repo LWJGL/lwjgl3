@@ -14,7 +14,6 @@ import org.lwjgl.system.*;
 
 import static org.lwjgl.system.Checks.*;
 import static org.lwjgl.system.MemoryUtil.*;
-import static org.lwjgl.system.MemoryStack.*;
 
 /**
  * <pre><code>
@@ -47,7 +46,7 @@ public class StdVideoEncodeAV1ReferenceInfo extends Struct<StdVideoEncodeAV1Refe
     static {
         StdVideoEncodeAV1ReferenceInfoFlags.createSafe(NULL);
 
-        Layout layout = __struct(
+        var layout = __struct(
             __member(StdVideoEncodeAV1ReferenceInfoFlags.SIZEOF, StdVideoEncodeAV1ReferenceInfoFlags.ALIGNOF),
             __member(4),
             __member(4),
@@ -83,7 +82,8 @@ public class StdVideoEncodeAV1ReferenceInfo extends Struct<StdVideoEncodeAV1Refe
      * <p>The created instance holds a strong reference to the container object.</p>
      */
     public StdVideoEncodeAV1ReferenceInfo(ByteBuffer container) {
-        super(memAddress(container), __checkContainer(container, SIZEOF));
+        __checkContainer(container, SIZEOF);
+        super(memAddress(container), container);
     }
 
     @Override
@@ -92,17 +92,13 @@ public class StdVideoEncodeAV1ReferenceInfo extends Struct<StdVideoEncodeAV1Refe
     /** @return a {@link StdVideoEncodeAV1ReferenceInfoFlags} view of the {@code flags} field. */
     public StdVideoEncodeAV1ReferenceInfoFlags flags() { return nflags(address()); }
     /** @return the value of the {@code RefFrameId} field. */
-    @NativeType("uint32_t")
-    public int RefFrameId() { return nRefFrameId(address()); }
+    public @NativeType("uint32_t") int RefFrameId() { return nRefFrameId(address()); }
     /** @return the value of the {@code frame_type} field. */
-    @NativeType("StdVideoAV1FrameType")
-    public int frame_type() { return nframe_type(address()); }
+    public @NativeType("StdVideoAV1FrameType") int frame_type() { return nframe_type(address()); }
     /** @return the value of the {@code OrderHint} field. */
-    @NativeType("uint8_t")
-    public byte OrderHint() { return nOrderHint(address()); }
+    public @NativeType("uint8_t") byte OrderHint() { return nOrderHint(address()); }
     /** @return a {@link StdVideoEncodeAV1ExtensionHeader} view of the struct pointed to by the {@code pExtensionHeader} field. */
-    @NativeType("StdVideoEncodeAV1ExtensionHeader const *")
-    public StdVideoEncodeAV1ExtensionHeader pExtensionHeader() { return npExtensionHeader(address()); }
+    public @NativeType("StdVideoEncodeAV1ExtensionHeader const *") StdVideoEncodeAV1ExtensionHeader pExtensionHeader() { return npExtensionHeader(address()); }
 
     /** Copies the specified {@link StdVideoEncodeAV1ReferenceInfoFlags} to the {@code flags} field. */
     public StdVideoEncodeAV1ReferenceInfo flags(StdVideoEncodeAV1ReferenceInfoFlags value) { nflags(address(), value); return this; }
@@ -130,7 +126,6 @@ public class StdVideoEncodeAV1ReferenceInfo extends Struct<StdVideoEncodeAV1Refe
         frame_type(frame_type);
         OrderHint(OrderHint);
         pExtensionHeader(pExtensionHeader);
-
         return this;
     }
 
@@ -160,7 +155,7 @@ public class StdVideoEncodeAV1ReferenceInfo extends Struct<StdVideoEncodeAV1Refe
 
     /** Returns a new {@code StdVideoEncodeAV1ReferenceInfo} instance allocated with {@link BufferUtils}. */
     public static StdVideoEncodeAV1ReferenceInfo create() {
-        ByteBuffer container = BufferUtils.createByteBuffer(SIZEOF);
+        var container = BufferUtils.createByteBuffer(SIZEOF);
         return new StdVideoEncodeAV1ReferenceInfo(memAddress(container), container);
     }
 
@@ -198,7 +193,7 @@ public class StdVideoEncodeAV1ReferenceInfo extends Struct<StdVideoEncodeAV1Refe
      * @param capacity the buffer capacity
      */
     public static StdVideoEncodeAV1ReferenceInfo.Buffer create(int capacity) {
-        ByteBuffer container = __create(capacity, SIZEOF);
+        var container = __create(capacity, SIZEOF);
         return new Buffer(memAddress(container), container, -1, 0, capacity, capacity);
     }
 
@@ -257,19 +252,17 @@ public class StdVideoEncodeAV1ReferenceInfo extends Struct<StdVideoEncodeAV1Refe
 
     // -----------------------------------
 
-    /** Unsafe version of {@link #flags}. */
+    /** Unsafe version of {@link #flags() flags}. */
     public static StdVideoEncodeAV1ReferenceInfoFlags nflags(long struct) { return StdVideoEncodeAV1ReferenceInfoFlags.create(struct + StdVideoEncodeAV1ReferenceInfo.FLAGS); }
-    /** Unsafe version of {@link #RefFrameId}. */
+    /** Unsafe version of {@link #RefFrameId() RefFrameId}. */
     public static int nRefFrameId(long struct) { return memGetInt(struct + StdVideoEncodeAV1ReferenceInfo.REFFRAMEID); }
-    /** Unsafe version of {@link #frame_type}. */
+    /** Unsafe version of {@link #frame_type() frame_type}. */
     public static int nframe_type(long struct) { return memGetInt(struct + StdVideoEncodeAV1ReferenceInfo.FRAME_TYPE); }
-    /** Unsafe version of {@link #OrderHint}. */
+    /** Unsafe version of {@link #OrderHint() OrderHint}. */
     public static byte nOrderHint(long struct) { return memGetByte(struct + StdVideoEncodeAV1ReferenceInfo.ORDERHINT); }
     static ByteBuffer nreserved1(long struct) { return memByteBuffer(struct + StdVideoEncodeAV1ReferenceInfo.RESERVED1, 3); }
-    static byte nreserved1(long struct, int index) {
-        return memGetByte(struct + StdVideoEncodeAV1ReferenceInfo.RESERVED1 + check(index, 3) * 1);
-    }
-    /** Unsafe version of {@link #pExtensionHeader}. */
+    static byte nreserved1(long struct, int index) { return memGetByte(struct + StdVideoEncodeAV1ReferenceInfo.RESERVED1 + check(index, 3) * 1); }
+    /** Unsafe version of {@link #pExtensionHeader() pExtensionHeader}. */
     public static StdVideoEncodeAV1ExtensionHeader npExtensionHeader(long struct) { return StdVideoEncodeAV1ExtensionHeader.create(memGetAddress(struct + StdVideoEncodeAV1ReferenceInfo.PEXTENSIONHEADER)); }
 
     /** Unsafe version of {@link #flags(StdVideoEncodeAV1ReferenceInfoFlags) flags}. */
@@ -281,12 +274,12 @@ public class StdVideoEncodeAV1ReferenceInfo extends Struct<StdVideoEncodeAV1Refe
     /** Unsafe version of {@link #OrderHint(byte) OrderHint}. */
     public static void nOrderHint(long struct, byte value) { memPutByte(struct + StdVideoEncodeAV1ReferenceInfo.ORDERHINT, value); }
     static void nreserved1(long struct, ByteBuffer value) {
-        if (CHECKS) { checkGT(value, 3); }
+        if (CHECKS) {
+            checkGT(value, 3);
+        }
         memCopy(memAddress(value), struct + StdVideoEncodeAV1ReferenceInfo.RESERVED1, value.remaining() * 1);
     }
-    static void nreserved1(long struct, int index, byte value) {
-        memPutByte(struct + StdVideoEncodeAV1ReferenceInfo.RESERVED1 + check(index, 3) * 1, value);
-    }
+    static void nreserved1(long struct, int index, byte value) { memPutByte(struct + StdVideoEncodeAV1ReferenceInfo.RESERVED1 + check(index, 3) * 1, value); }
     /** Unsafe version of {@link #pExtensionHeader(StdVideoEncodeAV1ExtensionHeader) pExtensionHeader}. */
     public static void npExtensionHeader(long struct, StdVideoEncodeAV1ExtensionHeader value) { memPutAddress(struct + StdVideoEncodeAV1ReferenceInfo.PEXTENSIONHEADER, value.address()); }
 
@@ -345,17 +338,13 @@ public class StdVideoEncodeAV1ReferenceInfo extends Struct<StdVideoEncodeAV1Refe
         /** @return a {@link StdVideoEncodeAV1ReferenceInfoFlags} view of the {@code flags} field. */
         public StdVideoEncodeAV1ReferenceInfoFlags flags() { return StdVideoEncodeAV1ReferenceInfo.nflags(address()); }
         /** @return the value of the {@code RefFrameId} field. */
-        @NativeType("uint32_t")
-        public int RefFrameId() { return StdVideoEncodeAV1ReferenceInfo.nRefFrameId(address()); }
+        public @NativeType("uint32_t") int RefFrameId() { return StdVideoEncodeAV1ReferenceInfo.nRefFrameId(address()); }
         /** @return the value of the {@code frame_type} field. */
-        @NativeType("StdVideoAV1FrameType")
-        public int frame_type() { return StdVideoEncodeAV1ReferenceInfo.nframe_type(address()); }
+        public @NativeType("StdVideoAV1FrameType") int frame_type() { return StdVideoEncodeAV1ReferenceInfo.nframe_type(address()); }
         /** @return the value of the {@code OrderHint} field. */
-        @NativeType("uint8_t")
-        public byte OrderHint() { return StdVideoEncodeAV1ReferenceInfo.nOrderHint(address()); }
+        public @NativeType("uint8_t") byte OrderHint() { return StdVideoEncodeAV1ReferenceInfo.nOrderHint(address()); }
         /** @return a {@link StdVideoEncodeAV1ExtensionHeader} view of the struct pointed to by the {@code pExtensionHeader} field. */
-        @NativeType("StdVideoEncodeAV1ExtensionHeader const *")
-        public StdVideoEncodeAV1ExtensionHeader pExtensionHeader() { return StdVideoEncodeAV1ReferenceInfo.npExtensionHeader(address()); }
+        public @NativeType("StdVideoEncodeAV1ExtensionHeader const *") StdVideoEncodeAV1ExtensionHeader pExtensionHeader() { return StdVideoEncodeAV1ReferenceInfo.npExtensionHeader(address()); }
 
         /** Copies the specified {@link StdVideoEncodeAV1ReferenceInfoFlags} to the {@code flags} field. */
         public StdVideoEncodeAV1ReferenceInfo.Buffer flags(StdVideoEncodeAV1ReferenceInfoFlags value) { StdVideoEncodeAV1ReferenceInfo.nflags(address(), value); return this; }

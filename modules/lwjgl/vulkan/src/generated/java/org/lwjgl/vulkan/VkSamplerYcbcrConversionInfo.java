@@ -13,7 +13,6 @@ import org.lwjgl.*;
 import org.lwjgl.system.*;
 
 import static org.lwjgl.system.MemoryUtil.*;
-import static org.lwjgl.system.MemoryStack.*;
 
 /**
  * <pre>{@code
@@ -38,7 +37,7 @@ public class VkSamplerYcbcrConversionInfo extends Struct<VkSamplerYcbcrConversio
         CONVERSION;
 
     static {
-        Layout layout = __struct(
+        var layout = __struct(
             __member(4),
             __member(POINTER_SIZE),
             __member(8)
@@ -68,21 +67,19 @@ public class VkSamplerYcbcrConversionInfo extends Struct<VkSamplerYcbcrConversio
      * <p>The created instance holds a strong reference to the container object.</p>
      */
     public VkSamplerYcbcrConversionInfo(ByteBuffer container) {
-        super(memAddress(container), __checkContainer(container, SIZEOF));
+        __checkContainer(container, SIZEOF);
+        super(memAddress(container), container);
     }
 
     @Override
     public int sizeof() { return SIZEOF; }
 
     /** @return the value of the {@code sType} field. */
-    @NativeType("VkStructureType")
-    public int sType() { return nsType(address()); }
+    public @NativeType("VkStructureType") int sType() { return nsType(address()); }
     /** @return the value of the {@code pNext} field. */
-    @NativeType("void const *")
-    public long pNext() { return npNext(address()); }
+    public @NativeType("void const *") long pNext() { return npNext(address()); }
     /** @return the value of the {@code conversion} field. */
-    @NativeType("VkSamplerYcbcrConversion")
-    public long conversion() { return nconversion(address()); }
+    public @NativeType("VkSamplerYcbcrConversion") long conversion() { return nconversion(address()); }
 
     /** Sets the specified value to the {@code sType} field. */
     public VkSamplerYcbcrConversionInfo sType(@NativeType("VkStructureType") int value) { nsType(address(), value); return this; }
@@ -102,7 +99,6 @@ public class VkSamplerYcbcrConversionInfo extends Struct<VkSamplerYcbcrConversio
         sType(sType);
         pNext(pNext);
         conversion(conversion);
-
         return this;
     }
 
@@ -132,7 +128,7 @@ public class VkSamplerYcbcrConversionInfo extends Struct<VkSamplerYcbcrConversio
 
     /** Returns a new {@code VkSamplerYcbcrConversionInfo} instance allocated with {@link BufferUtils}. */
     public static VkSamplerYcbcrConversionInfo create() {
-        ByteBuffer container = BufferUtils.createByteBuffer(SIZEOF);
+        var container = BufferUtils.createByteBuffer(SIZEOF);
         return new VkSamplerYcbcrConversionInfo(memAddress(container), container);
     }
 
@@ -170,7 +166,7 @@ public class VkSamplerYcbcrConversionInfo extends Struct<VkSamplerYcbcrConversio
      * @param capacity the buffer capacity
      */
     public static VkSamplerYcbcrConversionInfo.Buffer create(int capacity) {
-        ByteBuffer container = __create(capacity, SIZEOF);
+        var container = __create(capacity, SIZEOF);
         return new Buffer(memAddress(container), container, -1, 0, capacity, capacity);
     }
 
@@ -229,11 +225,11 @@ public class VkSamplerYcbcrConversionInfo extends Struct<VkSamplerYcbcrConversio
 
     // -----------------------------------
 
-    /** Unsafe version of {@link #sType}. */
+    /** Unsafe version of {@link #sType() sType}. */
     public static int nsType(long struct) { return memGetInt(struct + VkSamplerYcbcrConversionInfo.STYPE); }
-    /** Unsafe version of {@link #pNext}. */
+    /** Unsafe version of {@link #pNext() pNext}. */
     public static long npNext(long struct) { return memGetAddress(struct + VkSamplerYcbcrConversionInfo.PNEXT); }
-    /** Unsafe version of {@link #conversion}. */
+    /** Unsafe version of {@link #conversion() conversion}. */
     public static long nconversion(long struct) { return memGetLong(struct + VkSamplerYcbcrConversionInfo.CONVERSION); }
 
     /** Unsafe version of {@link #sType(int) sType}. */
@@ -287,14 +283,11 @@ public class VkSamplerYcbcrConversionInfo extends Struct<VkSamplerYcbcrConversio
         }
 
         /** @return the value of the {@code sType} field. */
-        @NativeType("VkStructureType")
-        public int sType() { return VkSamplerYcbcrConversionInfo.nsType(address()); }
+        public @NativeType("VkStructureType") int sType() { return VkSamplerYcbcrConversionInfo.nsType(address()); }
         /** @return the value of the {@code pNext} field. */
-        @NativeType("void const *")
-        public long pNext() { return VkSamplerYcbcrConversionInfo.npNext(address()); }
+        public @NativeType("void const *") long pNext() { return VkSamplerYcbcrConversionInfo.npNext(address()); }
         /** @return the value of the {@code conversion} field. */
-        @NativeType("VkSamplerYcbcrConversion")
-        public long conversion() { return VkSamplerYcbcrConversionInfo.nconversion(address()); }
+        public @NativeType("VkSamplerYcbcrConversion") long conversion() { return VkSamplerYcbcrConversionInfo.nconversion(address()); }
 
         /** Sets the specified value to the {@code sType} field. */
         public VkSamplerYcbcrConversionInfo.Buffer sType(@NativeType("VkStructureType") int value) { VkSamplerYcbcrConversionInfo.nsType(address(), value); return this; }

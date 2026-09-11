@@ -10,7 +10,6 @@ import java.nio.*;
 import org.lwjgl.system.*;
 
 import static org.lwjgl.system.Checks.*;
-import static org.lwjgl.system.JNI.*;
 import static org.lwjgl.system.MemoryUtil.*;
 
 public class ARBTransposeMatrix {
@@ -77,46 +76,6 @@ public class ARBTransposeMatrix {
             check(m, 16);
         }
         nglMultTransposeMatrixdARB(memAddress(m));
-    }
-
-    /** {@code void glLoadTransposeMatrixfARB(GLfloat const * m)} */
-    public static void glLoadTransposeMatrixfARB(@NativeType("GLfloat const *") float[] m) {
-        long __functionAddress = GL.getICD().glLoadTransposeMatrixfARB;
-        if (CHECKS) {
-            check(__functionAddress);
-            check(m, 16);
-        }
-        callPV(m, __functionAddress);
-    }
-
-    /** {@code void glLoadTransposeMatrixdARB(GLdouble const * m)} */
-    public static void glLoadTransposeMatrixdARB(@NativeType("GLdouble const *") double[] m) {
-        long __functionAddress = GL.getICD().glLoadTransposeMatrixdARB;
-        if (CHECKS) {
-            check(__functionAddress);
-            check(m, 16);
-        }
-        callPV(m, __functionAddress);
-    }
-
-    /** {@code void glMultTransposeMatrixfARB(GLfloat const * m)} */
-    public static void glMultTransposeMatrixfARB(@NativeType("GLfloat const *") float[] m) {
-        long __functionAddress = GL.getICD().glMultTransposeMatrixfARB;
-        if (CHECKS) {
-            check(__functionAddress);
-            check(m, 16);
-        }
-        callPV(m, __functionAddress);
-    }
-
-    /** {@code void glMultTransposeMatrixdARB(GLdouble const * m)} */
-    public static void glMultTransposeMatrixdARB(@NativeType("GLdouble const *") double[] m) {
-        long __functionAddress = GL.getICD().glMultTransposeMatrixdARB;
-        if (CHECKS) {
-            check(__functionAddress);
-            check(m, 16);
-        }
-        callPV(m, __functionAddress);
     }
 
 }

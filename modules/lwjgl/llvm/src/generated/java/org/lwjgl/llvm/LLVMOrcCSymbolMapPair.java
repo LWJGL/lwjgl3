@@ -14,7 +14,6 @@ import org.lwjgl.system.*;
 
 import static org.lwjgl.system.Checks.*;
 import static org.lwjgl.system.MemoryUtil.*;
-import static org.lwjgl.system.MemoryStack.*;
 
 /**
  * <pre><code>
@@ -39,7 +38,7 @@ public class LLVMOrcCSymbolMapPair extends Struct<LLVMOrcCSymbolMapPair> impleme
     static {
         LLVMJITEvaluatedSymbol.createSafe(NULL);
 
-        Layout layout = __struct(
+        var layout = __struct(
             __member(POINTER_SIZE),
             __member(LLVMJITEvaluatedSymbol.SIZEOF, LLVMJITEvaluatedSymbol.ALIGNOF)
         );
@@ -67,15 +66,15 @@ public class LLVMOrcCSymbolMapPair extends Struct<LLVMOrcCSymbolMapPair> impleme
      * <p>The created instance holds a strong reference to the container object.</p>
      */
     public LLVMOrcCSymbolMapPair(ByteBuffer container) {
-        super(memAddress(container), __checkContainer(container, SIZEOF));
+        __checkContainer(container, SIZEOF);
+        super(memAddress(container), container);
     }
 
     @Override
     public int sizeof() { return SIZEOF; }
 
     /** @return the value of the {@code Name} field. */
-    @NativeType("LLVMOrcSymbolStringPoolEntryRef")
-    public long Name() { return nName(address()); }
+    public @NativeType("LLVMOrcSymbolStringPoolEntryRef") long Name() { return nName(address()); }
     /** @return a {@link LLVMJITEvaluatedSymbol} view of the {@code Sym} field. */
     public LLVMJITEvaluatedSymbol Sym() { return nSym(address()); }
 
@@ -93,7 +92,6 @@ public class LLVMOrcCSymbolMapPair extends Struct<LLVMOrcCSymbolMapPair> impleme
     ) {
         Name(Name);
         Sym(Sym);
-
         return this;
     }
 
@@ -123,7 +121,7 @@ public class LLVMOrcCSymbolMapPair extends Struct<LLVMOrcCSymbolMapPair> impleme
 
     /** Returns a new {@code LLVMOrcCSymbolMapPair} instance allocated with {@link BufferUtils}. */
     public static LLVMOrcCSymbolMapPair create() {
-        ByteBuffer container = BufferUtils.createByteBuffer(SIZEOF);
+        var container = BufferUtils.createByteBuffer(SIZEOF);
         return new LLVMOrcCSymbolMapPair(memAddress(container), container);
     }
 
@@ -161,7 +159,7 @@ public class LLVMOrcCSymbolMapPair extends Struct<LLVMOrcCSymbolMapPair> impleme
      * @param capacity the buffer capacity
      */
     public static LLVMOrcCSymbolMapPair.Buffer create(int capacity) {
-        ByteBuffer container = __create(capacity, SIZEOF);
+        var container = __create(capacity, SIZEOF);
         return new Buffer(memAddress(container), container, -1, 0, capacity, capacity);
     }
 
@@ -220,9 +218,9 @@ public class LLVMOrcCSymbolMapPair extends Struct<LLVMOrcCSymbolMapPair> impleme
 
     // -----------------------------------
 
-    /** Unsafe version of {@link #Name}. */
+    /** Unsafe version of {@link #Name() Name}. */
     public static long nName(long struct) { return memGetAddress(struct + LLVMOrcCSymbolMapPair.NAME); }
-    /** Unsafe version of {@link #Sym}. */
+    /** Unsafe version of {@link #Sym() Sym}. */
     public static LLVMJITEvaluatedSymbol nSym(long struct) { return LLVMJITEvaluatedSymbol.create(struct + LLVMOrcCSymbolMapPair.SYM); }
 
     /** Unsafe version of {@link #Name(long) Name}. */
@@ -283,8 +281,7 @@ public class LLVMOrcCSymbolMapPair extends Struct<LLVMOrcCSymbolMapPair> impleme
         }
 
         /** @return the value of the {@code Name} field. */
-        @NativeType("LLVMOrcSymbolStringPoolEntryRef")
-        public long Name() { return LLVMOrcCSymbolMapPair.nName(address()); }
+        public @NativeType("LLVMOrcSymbolStringPoolEntryRef") long Name() { return LLVMOrcCSymbolMapPair.nName(address()); }
         /** @return a {@link LLVMJITEvaluatedSymbol} view of the {@code Sym} field. */
         public LLVMJITEvaluatedSymbol Sym() { return LLVMOrcCSymbolMapPair.nSym(address()); }
 

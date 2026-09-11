@@ -14,7 +14,6 @@ import org.lwjgl.system.*;
 
 import static org.lwjgl.system.Checks.*;
 import static org.lwjgl.system.MemoryUtil.*;
-import static org.lwjgl.system.MemoryStack.*;
 
 /**
  * <pre>{@code
@@ -53,7 +52,7 @@ public class XrLightEstimationDataEnvironmentTextureRawBD extends Struct<XrLight
         BACKCUBEMAPFACEBUFFER;
 
     static {
-        Layout layout = __struct(
+        var layout = __struct(
             __member(4),
             __member(POINTER_SIZE),
             __member(4),
@@ -97,42 +96,33 @@ public class XrLightEstimationDataEnvironmentTextureRawBD extends Struct<XrLight
      * <p>The created instance holds a strong reference to the container object.</p>
      */
     public XrLightEstimationDataEnvironmentTextureRawBD(ByteBuffer container) {
-        super(memAddress(container), __checkContainer(container, SIZEOF));
+        __checkContainer(container, SIZEOF);
+        super(memAddress(container), container);
     }
 
     @Override
     public int sizeof() { return SIZEOF; }
 
     /** @return the value of the {@code type} field. */
-    @NativeType("XrStructureType")
-    public int type() { return ntype(address()); }
+    public @NativeType("XrStructureType") int type() { return ntype(address()); }
     /** @return the value of the {@code next} field. */
-    @NativeType("void const *")
-    public long next() { return nnext(address()); }
+    public @NativeType("void const *") long next() { return nnext(address()); }
     /** @return the value of the {@code pixelFormat} field. */
-    @NativeType("XrEnvironmentTexturePixelFormatBD")
-    public int pixelFormat() { return npixelFormat(address()); }
+    public @NativeType("XrEnvironmentTexturePixelFormatBD") int pixelFormat() { return npixelFormat(address()); }
     /** @return the value of the {@code cubemapFaceBufferSize} field. */
-    @NativeType("uint32_t")
-    public int cubemapFaceBufferSize() { return ncubemapFaceBufferSize(address()); }
+    public @NativeType("uint32_t") int cubemapFaceBufferSize() { return ncubemapFaceBufferSize(address()); }
     /** @return a {@link ByteBuffer} view of the data pointed to by the {@code rightCubemapFaceBuffer} field. */
-    @NativeType("uint8_t *")
-    public ByteBuffer rightCubemapFaceBuffer() { return nrightCubemapFaceBuffer(address()); }
+    public @NativeType("uint8_t *") ByteBuffer rightCubemapFaceBuffer() { return nrightCubemapFaceBuffer(address()); }
     /** @return a {@link ByteBuffer} view of the data pointed to by the {@code leftCubemapFaceBuffer} field. */
-    @NativeType("uint8_t *")
-    public ByteBuffer leftCubemapFaceBuffer() { return nleftCubemapFaceBuffer(address()); }
+    public @NativeType("uint8_t *") ByteBuffer leftCubemapFaceBuffer() { return nleftCubemapFaceBuffer(address()); }
     /** @return a {@link ByteBuffer} view of the data pointed to by the {@code topCubemapFaceBuffer} field. */
-    @NativeType("uint8_t *")
-    public ByteBuffer topCubemapFaceBuffer() { return ntopCubemapFaceBuffer(address()); }
+    public @NativeType("uint8_t *") ByteBuffer topCubemapFaceBuffer() { return ntopCubemapFaceBuffer(address()); }
     /** @return a {@link ByteBuffer} view of the data pointed to by the {@code bottomCubemapFaceBuffer} field. */
-    @NativeType("uint8_t *")
-    public ByteBuffer bottomCubemapFaceBuffer() { return nbottomCubemapFaceBuffer(address()); }
+    public @NativeType("uint8_t *") ByteBuffer bottomCubemapFaceBuffer() { return nbottomCubemapFaceBuffer(address()); }
     /** @return a {@link ByteBuffer} view of the data pointed to by the {@code frontCubemapFaceBuffer} field. */
-    @NativeType("uint8_t *")
-    public ByteBuffer frontCubemapFaceBuffer() { return nfrontCubemapFaceBuffer(address()); }
+    public @NativeType("uint8_t *") ByteBuffer frontCubemapFaceBuffer() { return nfrontCubemapFaceBuffer(address()); }
     /** @return a {@link ByteBuffer} view of the data pointed to by the {@code backCubemapFaceBuffer} field. */
-    @NativeType("uint8_t *")
-    public ByteBuffer backCubemapFaceBuffer() { return nbackCubemapFaceBuffer(address()); }
+    public @NativeType("uint8_t *") ByteBuffer backCubemapFaceBuffer() { return nbackCubemapFaceBuffer(address()); }
 
     /** Sets the specified value to the {@code type} field. */
     public XrLightEstimationDataEnvironmentTextureRawBD type(@NativeType("XrStructureType") int value) { ntype(address(), value); return this; }
@@ -180,7 +170,6 @@ public class XrLightEstimationDataEnvironmentTextureRawBD extends Struct<XrLight
         bottomCubemapFaceBuffer(bottomCubemapFaceBuffer);
         frontCubemapFaceBuffer(frontCubemapFaceBuffer);
         backCubemapFaceBuffer(backCubemapFaceBuffer);
-
         return this;
     }
 
@@ -210,7 +199,7 @@ public class XrLightEstimationDataEnvironmentTextureRawBD extends Struct<XrLight
 
     /** Returns a new {@code XrLightEstimationDataEnvironmentTextureRawBD} instance allocated with {@link BufferUtils}. */
     public static XrLightEstimationDataEnvironmentTextureRawBD create() {
-        ByteBuffer container = BufferUtils.createByteBuffer(SIZEOF);
+        var container = BufferUtils.createByteBuffer(SIZEOF);
         return new XrLightEstimationDataEnvironmentTextureRawBD(memAddress(container), container);
     }
 
@@ -248,7 +237,7 @@ public class XrLightEstimationDataEnvironmentTextureRawBD extends Struct<XrLight
      * @param capacity the buffer capacity
      */
     public static XrLightEstimationDataEnvironmentTextureRawBD.Buffer create(int capacity) {
-        ByteBuffer container = __create(capacity, SIZEOF);
+        var container = __create(capacity, SIZEOF);
         return new Buffer(memAddress(container), container, -1, 0, capacity, capacity);
     }
 
@@ -307,13 +296,13 @@ public class XrLightEstimationDataEnvironmentTextureRawBD extends Struct<XrLight
 
     // -----------------------------------
 
-    /** Unsafe version of {@link #type}. */
+    /** Unsafe version of {@link #type() type}. */
     public static int ntype(long struct) { return memGetInt(struct + XrLightEstimationDataEnvironmentTextureRawBD.TYPE); }
-    /** Unsafe version of {@link #next}. */
+    /** Unsafe version of {@link #next() next}. */
     public static long nnext(long struct) { return memGetAddress(struct + XrLightEstimationDataEnvironmentTextureRawBD.NEXT); }
-    /** Unsafe version of {@link #pixelFormat}. */
+    /** Unsafe version of {@link #pixelFormat() pixelFormat}. */
     public static int npixelFormat(long struct) { return memGetInt(struct + XrLightEstimationDataEnvironmentTextureRawBD.PIXELFORMAT); }
-    /** Unsafe version of {@link #cubemapFaceBufferSize}. */
+    /** Unsafe version of {@link #cubemapFaceBufferSize() cubemapFaceBufferSize}. */
     public static int ncubemapFaceBufferSize(long struct) { return memGetInt(struct + XrLightEstimationDataEnvironmentTextureRawBD.CUBEMAPFACEBUFFERSIZE); }
     /** Unsafe version of {@link #rightCubemapFaceBuffer() rightCubemapFaceBuffer}. */
     public static ByteBuffer nrightCubemapFaceBuffer(long struct) { return memByteBuffer(memGetAddress(struct + XrLightEstimationDataEnvironmentTextureRawBD.RIGHTCUBEMAPFACEBUFFER), ncubemapFaceBufferSize(struct)); }
@@ -407,35 +396,25 @@ public class XrLightEstimationDataEnvironmentTextureRawBD extends Struct<XrLight
         }
 
         /** @return the value of the {@code type} field. */
-        @NativeType("XrStructureType")
-        public int type() { return XrLightEstimationDataEnvironmentTextureRawBD.ntype(address()); }
+        public @NativeType("XrStructureType") int type() { return XrLightEstimationDataEnvironmentTextureRawBD.ntype(address()); }
         /** @return the value of the {@code next} field. */
-        @NativeType("void const *")
-        public long next() { return XrLightEstimationDataEnvironmentTextureRawBD.nnext(address()); }
+        public @NativeType("void const *") long next() { return XrLightEstimationDataEnvironmentTextureRawBD.nnext(address()); }
         /** @return the value of the {@code pixelFormat} field. */
-        @NativeType("XrEnvironmentTexturePixelFormatBD")
-        public int pixelFormat() { return XrLightEstimationDataEnvironmentTextureRawBD.npixelFormat(address()); }
+        public @NativeType("XrEnvironmentTexturePixelFormatBD") int pixelFormat() { return XrLightEstimationDataEnvironmentTextureRawBD.npixelFormat(address()); }
         /** @return the value of the {@code cubemapFaceBufferSize} field. */
-        @NativeType("uint32_t")
-        public int cubemapFaceBufferSize() { return XrLightEstimationDataEnvironmentTextureRawBD.ncubemapFaceBufferSize(address()); }
+        public @NativeType("uint32_t") int cubemapFaceBufferSize() { return XrLightEstimationDataEnvironmentTextureRawBD.ncubemapFaceBufferSize(address()); }
         /** @return a {@link ByteBuffer} view of the data pointed to by the {@code rightCubemapFaceBuffer} field. */
-        @NativeType("uint8_t *")
-        public ByteBuffer rightCubemapFaceBuffer() { return XrLightEstimationDataEnvironmentTextureRawBD.nrightCubemapFaceBuffer(address()); }
+        public @NativeType("uint8_t *") ByteBuffer rightCubemapFaceBuffer() { return XrLightEstimationDataEnvironmentTextureRawBD.nrightCubemapFaceBuffer(address()); }
         /** @return a {@link ByteBuffer} view of the data pointed to by the {@code leftCubemapFaceBuffer} field. */
-        @NativeType("uint8_t *")
-        public ByteBuffer leftCubemapFaceBuffer() { return XrLightEstimationDataEnvironmentTextureRawBD.nleftCubemapFaceBuffer(address()); }
+        public @NativeType("uint8_t *") ByteBuffer leftCubemapFaceBuffer() { return XrLightEstimationDataEnvironmentTextureRawBD.nleftCubemapFaceBuffer(address()); }
         /** @return a {@link ByteBuffer} view of the data pointed to by the {@code topCubemapFaceBuffer} field. */
-        @NativeType("uint8_t *")
-        public ByteBuffer topCubemapFaceBuffer() { return XrLightEstimationDataEnvironmentTextureRawBD.ntopCubemapFaceBuffer(address()); }
+        public @NativeType("uint8_t *") ByteBuffer topCubemapFaceBuffer() { return XrLightEstimationDataEnvironmentTextureRawBD.ntopCubemapFaceBuffer(address()); }
         /** @return a {@link ByteBuffer} view of the data pointed to by the {@code bottomCubemapFaceBuffer} field. */
-        @NativeType("uint8_t *")
-        public ByteBuffer bottomCubemapFaceBuffer() { return XrLightEstimationDataEnvironmentTextureRawBD.nbottomCubemapFaceBuffer(address()); }
+        public @NativeType("uint8_t *") ByteBuffer bottomCubemapFaceBuffer() { return XrLightEstimationDataEnvironmentTextureRawBD.nbottomCubemapFaceBuffer(address()); }
         /** @return a {@link ByteBuffer} view of the data pointed to by the {@code frontCubemapFaceBuffer} field. */
-        @NativeType("uint8_t *")
-        public ByteBuffer frontCubemapFaceBuffer() { return XrLightEstimationDataEnvironmentTextureRawBD.nfrontCubemapFaceBuffer(address()); }
+        public @NativeType("uint8_t *") ByteBuffer frontCubemapFaceBuffer() { return XrLightEstimationDataEnvironmentTextureRawBD.nfrontCubemapFaceBuffer(address()); }
         /** @return a {@link ByteBuffer} view of the data pointed to by the {@code backCubemapFaceBuffer} field. */
-        @NativeType("uint8_t *")
-        public ByteBuffer backCubemapFaceBuffer() { return XrLightEstimationDataEnvironmentTextureRawBD.nbackCubemapFaceBuffer(address()); }
+        public @NativeType("uint8_t *") ByteBuffer backCubemapFaceBuffer() { return XrLightEstimationDataEnvironmentTextureRawBD.nbackCubemapFaceBuffer(address()); }
 
         /** Sets the specified value to the {@code type} field. */
         public XrLightEstimationDataEnvironmentTextureRawBD.Buffer type(@NativeType("XrStructureType") int value) { XrLightEstimationDataEnvironmentTextureRawBD.ntype(address(), value); return this; }

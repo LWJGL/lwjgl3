@@ -41,7 +41,7 @@ public class CXIdxIBOutletCollectionAttrInfo extends Struct<CXIdxIBOutletCollect
         CXCursor.createSafe(NULL);
         CXIdxLoc.createSafe(NULL);
 
-        Layout layout = __struct(
+        var layout = __struct(
             __member(POINTER_SIZE),
             __member(POINTER_SIZE),
             __member(CXCursor.SIZEOF, CXCursor.ALIGNOF),
@@ -73,18 +73,17 @@ public class CXIdxIBOutletCollectionAttrInfo extends Struct<CXIdxIBOutletCollect
      * <p>The created instance holds a strong reference to the container object.</p>
      */
     public CXIdxIBOutletCollectionAttrInfo(ByteBuffer container) {
-        super(memAddress(container), __checkContainer(container, SIZEOF));
+        __checkContainer(container, SIZEOF);
+        super(memAddress(container), container);
     }
 
     @Override
     public int sizeof() { return SIZEOF; }
 
     /** @return a {@link CXIdxAttrInfo} view of the struct pointed to by the {@code attrInfo} field. */
-    @NativeType("CXIdxAttrInfo const *")
-    public CXIdxAttrInfo attrInfo() { return nattrInfo(address()); }
+    public @NativeType("CXIdxAttrInfo const *") CXIdxAttrInfo attrInfo() { return nattrInfo(address()); }
     /** @return a {@link CXIdxEntityInfo} view of the struct pointed to by the {@code objcClass} field. */
-    @NativeType("CXIdxEntityInfo const *")
-    public CXIdxEntityInfo objcClass() { return nobjcClass(address()); }
+    public @NativeType("CXIdxEntityInfo const *") CXIdxEntityInfo objcClass() { return nobjcClass(address()); }
     /** @return a {@link CXCursor} view of the {@code classCursor} field. */
     public CXCursor classCursor() { return nclassCursor(address()); }
     /** @return a {@link CXIdxLoc} view of the {@code classLoc} field. */
@@ -119,13 +118,13 @@ public class CXIdxIBOutletCollectionAttrInfo extends Struct<CXIdxIBOutletCollect
 
     // -----------------------------------
 
-    /** Unsafe version of {@link #attrInfo}. */
+    /** Unsafe version of {@link #attrInfo() attrInfo}. */
     public static CXIdxAttrInfo nattrInfo(long struct) { return CXIdxAttrInfo.create(memGetAddress(struct + CXIdxIBOutletCollectionAttrInfo.ATTRINFO)); }
-    /** Unsafe version of {@link #objcClass}. */
+    /** Unsafe version of {@link #objcClass() objcClass}. */
     public static CXIdxEntityInfo nobjcClass(long struct) { return CXIdxEntityInfo.create(memGetAddress(struct + CXIdxIBOutletCollectionAttrInfo.OBJCCLASS)); }
-    /** Unsafe version of {@link #classCursor}. */
+    /** Unsafe version of {@link #classCursor() classCursor}. */
     public static CXCursor nclassCursor(long struct) { return CXCursor.create(struct + CXIdxIBOutletCollectionAttrInfo.CLASSCURSOR); }
-    /** Unsafe version of {@link #classLoc}. */
+    /** Unsafe version of {@link #classLoc() classLoc}. */
     public static CXIdxLoc nclassLoc(long struct) { return CXIdxLoc.create(struct + CXIdxIBOutletCollectionAttrInfo.CLASSLOC); }
 
     // -----------------------------------
@@ -172,11 +171,9 @@ public class CXIdxIBOutletCollectionAttrInfo extends Struct<CXIdxIBOutletCollect
         }
 
         /** @return a {@link CXIdxAttrInfo} view of the struct pointed to by the {@code attrInfo} field. */
-        @NativeType("CXIdxAttrInfo const *")
-        public CXIdxAttrInfo attrInfo() { return CXIdxIBOutletCollectionAttrInfo.nattrInfo(address()); }
+        public @NativeType("CXIdxAttrInfo const *") CXIdxAttrInfo attrInfo() { return CXIdxIBOutletCollectionAttrInfo.nattrInfo(address()); }
         /** @return a {@link CXIdxEntityInfo} view of the struct pointed to by the {@code objcClass} field. */
-        @NativeType("CXIdxEntityInfo const *")
-        public CXIdxEntityInfo objcClass() { return CXIdxIBOutletCollectionAttrInfo.nobjcClass(address()); }
+        public @NativeType("CXIdxEntityInfo const *") CXIdxEntityInfo objcClass() { return CXIdxIBOutletCollectionAttrInfo.nobjcClass(address()); }
         /** @return a {@link CXCursor} view of the {@code classCursor} field. */
         public CXCursor classCursor() { return CXIdxIBOutletCollectionAttrInfo.nclassCursor(address()); }
         /** @return a {@link CXIdxLoc} view of the {@code classLoc} field. */

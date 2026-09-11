@@ -5,16 +5,26 @@
  */
 package org.lwjgl.openal;
 
+import java.lang.foreign.*;
 import java.nio.*;
 
 import org.lwjgl.system.*;
+import org.lwjgl.system.ffm.*;
 
 import static org.lwjgl.system.Checks.*;
-import static org.lwjgl.system.JNI.*;
 import static org.lwjgl.system.MemoryStack.*;
 import static org.lwjgl.system.MemoryUtil.*;
+import static org.lwjgl.system.ffm.FFM.*;
 
 public class EXTDirectContext {
+
+    public static final Binding $ = ffmGenerate(Binding.class, ALC.LIBRARY_CONFIG);
+
+    @FFMFunctionAddress
+    @FFMPrefix("alc")
+    public interface Binding {
+        @FFMPointer long GetProcAddress2(MemorySegment __functionAddress, @FFMNullable @FFMPointer long device, @FFMPointer long funcName);
+    }
 
     protected EXTDirectContext() {
         throw new UnsupportedOperationException();
@@ -24,16 +34,12 @@ public class EXTDirectContext {
 
     /** {@code ALCvoid * alcGetProcAddress2(ALCdevice * device, ALchar const * funcName)} */
     public static long nalcGetProcAddress2(long device, long funcName) {
-		long __functionAddress = ALC.getICD().alcGetProcAddress2;
-        if (CHECKS) {
-            check(__functionAddress);
-        }
-        return invokePPP(device, funcName, __functionAddress);
+        var __functionAddress = ALC.getICD().alcGetProcAddress2;
+        return $.GetProcAddress2(__functionAddress, device, funcName);
     }
 
     /** {@code ALCvoid * alcGetProcAddress2(ALCdevice * device, ALchar const * funcName)} */
-    @NativeType("ALCvoid *")
-    public static long alcGetProcAddress2(@NativeType("ALCdevice *") long device, @NativeType("ALchar const *") ByteBuffer funcName) {
+    public static @NativeType("ALCvoid *") long alcGetProcAddress2(@NativeType("ALCdevice *") long device, @NativeType("ALchar const *") ByteBuffer funcName) {
         if (CHECKS) {
             checkNT1(funcName);
         }
@@ -41,12 +47,12 @@ public class EXTDirectContext {
     }
 
     /** {@code ALCvoid * alcGetProcAddress2(ALCdevice * device, ALchar const * funcName)} */
-    @NativeType("ALCvoid *")
-    public static long alcGetProcAddress2(@NativeType("ALCdevice *") long device, @NativeType("ALchar const *") CharSequence funcName) {
-        MemoryStack stack = stackGet(); int stackPointer = stack.getPointer();
+    public static @NativeType("ALCvoid *") long alcGetProcAddress2(@NativeType("ALCdevice *") long device, @NativeType("ALchar const *") CharSequence funcName) {
+        var stack = stackGet();
+        var stackPointer = stack.getPointer();
         try {
             stack.nASCII(funcName, true);
-            long funcNameEncoded = stack.getPointerAddress();
+            var funcNameEncoded = stack.getPointerAddress();
             return nalcGetProcAddress2(device, funcNameEncoded);
         } finally {
             stack.setPointer(stackPointer);

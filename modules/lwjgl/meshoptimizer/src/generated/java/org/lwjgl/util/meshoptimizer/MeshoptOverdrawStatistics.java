@@ -11,9 +11,11 @@ import java.nio.*;
 
 import org.lwjgl.*;
 import org.lwjgl.system.*;
+import org.lwjgl.system.Struct;
+import org.lwjgl.system.ffm.*;
 
 import static org.lwjgl.system.MemoryUtil.*;
-import static org.lwjgl.system.MemoryStack.*;
+import static org.lwjgl.system.ffm.FFM.*;
 
 /**
  * <pre>{@code
@@ -39,7 +41,7 @@ public class MeshoptOverdrawStatistics extends Struct<MeshoptOverdrawStatistics>
         OVERDRAW;
 
     static {
-        Layout layout = __struct(
+        var layout = __struct(
             __member(4),
             __member(4),
             __member(4)
@@ -52,6 +54,16 @@ public class MeshoptOverdrawStatistics extends Struct<MeshoptOverdrawStatistics>
         PIXELS_SHADED = layout.offsetof(1);
         OVERDRAW = layout.offsetof(2);
     }
+
+    /** Native layout model for by-value calls. */
+    public interface FFM {}
+
+    /** The FFM binder for this struct. */
+    public static final StructBinder<FFM> $ = ffmStruct(FFM.class, MeshOptimizer.LazyInit.BINDER_CONFIG)
+        .m("pixels_covered", uint32_t)
+        .m("pixels_shaded", uint32_t)
+        .m("overdraw", float32)
+        .build();
 
     protected MeshoptOverdrawStatistics(long address, @Nullable ByteBuffer container) {
         super(address, container);
@@ -69,18 +81,17 @@ public class MeshoptOverdrawStatistics extends Struct<MeshoptOverdrawStatistics>
      * <p>The created instance holds a strong reference to the container object.</p>
      */
     public MeshoptOverdrawStatistics(ByteBuffer container) {
-        super(memAddress(container), __checkContainer(container, SIZEOF));
+        __checkContainer(container, SIZEOF);
+        super(memAddress(container), container);
     }
 
     @Override
     public int sizeof() { return SIZEOF; }
 
     /** @return the value of the {@code pixels_covered} field. */
-    @NativeType("unsigned int")
-    public int pixels_covered() { return npixels_covered(address()); }
+    public @NativeType("unsigned int") int pixels_covered() { return npixels_covered(address()); }
     /** @return the value of the {@code pixels_shaded} field. */
-    @NativeType("unsigned int")
-    public int pixels_shaded() { return npixels_shaded(address()); }
+    public @NativeType("unsigned int") int pixels_shaded() { return npixels_shaded(address()); }
     /** @return the value of the {@code overdraw} field. */
     public float overdraw() { return noverdraw(address()); }
 
@@ -98,7 +109,7 @@ public class MeshoptOverdrawStatistics extends Struct<MeshoptOverdrawStatistics>
 
     /** Returns a new {@code MeshoptOverdrawStatistics} instance allocated with {@link BufferUtils}. */
     public static MeshoptOverdrawStatistics create() {
-        ByteBuffer container = BufferUtils.createByteBuffer(SIZEOF);
+        var container = BufferUtils.createByteBuffer(SIZEOF);
         return new MeshoptOverdrawStatistics(memAddress(container), container);
     }
 
@@ -136,7 +147,7 @@ public class MeshoptOverdrawStatistics extends Struct<MeshoptOverdrawStatistics>
      * @param capacity the buffer capacity
      */
     public static MeshoptOverdrawStatistics.Buffer create(int capacity) {
-        ByteBuffer container = __create(capacity, SIZEOF);
+        var container = __create(capacity, SIZEOF);
         return new Buffer(memAddress(container), container, -1, 0, capacity, capacity);
     }
 
@@ -195,11 +206,11 @@ public class MeshoptOverdrawStatistics extends Struct<MeshoptOverdrawStatistics>
 
     // -----------------------------------
 
-    /** Unsafe version of {@link #pixels_covered}. */
+    /** Unsafe version of {@link #pixels_covered() pixels_covered}. */
     public static int npixels_covered(long struct) { return memGetInt(struct + MeshoptOverdrawStatistics.PIXELS_COVERED); }
-    /** Unsafe version of {@link #pixels_shaded}. */
+    /** Unsafe version of {@link #pixels_shaded() pixels_shaded}. */
     public static int npixels_shaded(long struct) { return memGetInt(struct + MeshoptOverdrawStatistics.PIXELS_SHADED); }
-    /** Unsafe version of {@link #overdraw}. */
+    /** Unsafe version of {@link #overdraw() overdraw}. */
     public static float noverdraw(long struct) { return memGetFloat(struct + MeshoptOverdrawStatistics.OVERDRAW); }
 
     // -----------------------------------
@@ -246,11 +257,9 @@ public class MeshoptOverdrawStatistics extends Struct<MeshoptOverdrawStatistics>
         }
 
         /** @return the value of the {@code pixels_covered} field. */
-        @NativeType("unsigned int")
-        public int pixels_covered() { return MeshoptOverdrawStatistics.npixels_covered(address()); }
+        public @NativeType("unsigned int") int pixels_covered() { return MeshoptOverdrawStatistics.npixels_covered(address()); }
         /** @return the value of the {@code pixels_shaded} field. */
-        @NativeType("unsigned int")
-        public int pixels_shaded() { return MeshoptOverdrawStatistics.npixels_shaded(address()); }
+        public @NativeType("unsigned int") int pixels_shaded() { return MeshoptOverdrawStatistics.npixels_shaded(address()); }
         /** @return the value of the {@code overdraw} field. */
         public float overdraw() { return MeshoptOverdrawStatistics.noverdraw(address()); }
 

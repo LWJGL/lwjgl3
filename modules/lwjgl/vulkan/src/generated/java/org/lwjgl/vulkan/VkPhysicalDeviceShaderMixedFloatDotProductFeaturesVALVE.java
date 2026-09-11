@@ -13,7 +13,6 @@ import org.lwjgl.*;
 import org.lwjgl.system.*;
 
 import static org.lwjgl.system.MemoryUtil.*;
-import static org.lwjgl.system.MemoryStack.*;
 
 /**
  * <pre>{@code
@@ -44,7 +43,7 @@ public class VkPhysicalDeviceShaderMixedFloatDotProductFeaturesVALVE extends Str
         SHADERMIXEDFLOATDOTPRODUCTFLOAT8ACCFLOAT32;
 
     static {
-        Layout layout = __struct(
+        var layout = __struct(
             __member(4),
             __member(POINTER_SIZE),
             __member(4),
@@ -80,30 +79,25 @@ public class VkPhysicalDeviceShaderMixedFloatDotProductFeaturesVALVE extends Str
      * <p>The created instance holds a strong reference to the container object.</p>
      */
     public VkPhysicalDeviceShaderMixedFloatDotProductFeaturesVALVE(ByteBuffer container) {
-        super(memAddress(container), __checkContainer(container, SIZEOF));
+        __checkContainer(container, SIZEOF);
+        super(memAddress(container), container);
     }
 
     @Override
     public int sizeof() { return SIZEOF; }
 
     /** @return the value of the {@code sType} field. */
-    @NativeType("VkStructureType")
-    public int sType() { return nsType(address()); }
+    public @NativeType("VkStructureType") int sType() { return nsType(address()); }
     /** @return the value of the {@code pNext} field. */
-    @NativeType("void *")
-    public long pNext() { return npNext(address()); }
+    public @NativeType("void *") long pNext() { return npNext(address()); }
     /** @return the value of the {@code shaderMixedFloatDotProductFloat16AccFloat32} field. */
-    @NativeType("VkBool32")
-    public boolean shaderMixedFloatDotProductFloat16AccFloat32() { return nshaderMixedFloatDotProductFloat16AccFloat32(address()) != 0; }
+    public @NativeType("VkBool32") boolean shaderMixedFloatDotProductFloat16AccFloat32() { return nshaderMixedFloatDotProductFloat16AccFloat32(address()) != 0; }
     /** @return the value of the {@code shaderMixedFloatDotProductFloat16AccFloat16} field. */
-    @NativeType("VkBool32")
-    public boolean shaderMixedFloatDotProductFloat16AccFloat16() { return nshaderMixedFloatDotProductFloat16AccFloat16(address()) != 0; }
+    public @NativeType("VkBool32") boolean shaderMixedFloatDotProductFloat16AccFloat16() { return nshaderMixedFloatDotProductFloat16AccFloat16(address()) != 0; }
     /** @return the value of the {@code shaderMixedFloatDotProductBFloat16Acc} field. */
-    @NativeType("VkBool32")
-    public boolean shaderMixedFloatDotProductBFloat16Acc() { return nshaderMixedFloatDotProductBFloat16Acc(address()) != 0; }
+    public @NativeType("VkBool32") boolean shaderMixedFloatDotProductBFloat16Acc() { return nshaderMixedFloatDotProductBFloat16Acc(address()) != 0; }
     /** @return the value of the {@code shaderMixedFloatDotProductFloat8AccFloat32} field. */
-    @NativeType("VkBool32")
-    public boolean shaderMixedFloatDotProductFloat8AccFloat32() { return nshaderMixedFloatDotProductFloat8AccFloat32(address()) != 0; }
+    public @NativeType("VkBool32") boolean shaderMixedFloatDotProductFloat8AccFloat32() { return nshaderMixedFloatDotProductFloat8AccFloat32(address()) != 0; }
 
     /** Sets the specified value to the {@code sType} field. */
     public VkPhysicalDeviceShaderMixedFloatDotProductFeaturesVALVE sType(@NativeType("VkStructureType") int value) { nsType(address(), value); return this; }
@@ -135,7 +129,6 @@ public class VkPhysicalDeviceShaderMixedFloatDotProductFeaturesVALVE extends Str
         shaderMixedFloatDotProductFloat16AccFloat16(shaderMixedFloatDotProductFloat16AccFloat16);
         shaderMixedFloatDotProductBFloat16Acc(shaderMixedFloatDotProductBFloat16Acc);
         shaderMixedFloatDotProductFloat8AccFloat32(shaderMixedFloatDotProductFloat8AccFloat32);
-
         return this;
     }
 
@@ -165,7 +158,7 @@ public class VkPhysicalDeviceShaderMixedFloatDotProductFeaturesVALVE extends Str
 
     /** Returns a new {@code VkPhysicalDeviceShaderMixedFloatDotProductFeaturesVALVE} instance allocated with {@link BufferUtils}. */
     public static VkPhysicalDeviceShaderMixedFloatDotProductFeaturesVALVE create() {
-        ByteBuffer container = BufferUtils.createByteBuffer(SIZEOF);
+        var container = BufferUtils.createByteBuffer(SIZEOF);
         return new VkPhysicalDeviceShaderMixedFloatDotProductFeaturesVALVE(memAddress(container), container);
     }
 
@@ -203,7 +196,7 @@ public class VkPhysicalDeviceShaderMixedFloatDotProductFeaturesVALVE extends Str
      * @param capacity the buffer capacity
      */
     public static VkPhysicalDeviceShaderMixedFloatDotProductFeaturesVALVE.Buffer create(int capacity) {
-        ByteBuffer container = __create(capacity, SIZEOF);
+        var container = __create(capacity, SIZEOF);
         return new Buffer(memAddress(container), container, -1, 0, capacity, capacity);
     }
 
@@ -262,17 +255,17 @@ public class VkPhysicalDeviceShaderMixedFloatDotProductFeaturesVALVE extends Str
 
     // -----------------------------------
 
-    /** Unsafe version of {@link #sType}. */
+    /** Unsafe version of {@link #sType() sType}. */
     public static int nsType(long struct) { return memGetInt(struct + VkPhysicalDeviceShaderMixedFloatDotProductFeaturesVALVE.STYPE); }
-    /** Unsafe version of {@link #pNext}. */
+    /** Unsafe version of {@link #pNext() pNext}. */
     public static long npNext(long struct) { return memGetAddress(struct + VkPhysicalDeviceShaderMixedFloatDotProductFeaturesVALVE.PNEXT); }
-    /** Unsafe version of {@link #shaderMixedFloatDotProductFloat16AccFloat32}. */
+    /** Unsafe version of {@link #shaderMixedFloatDotProductFloat16AccFloat32() shaderMixedFloatDotProductFloat16AccFloat32}. */
     public static int nshaderMixedFloatDotProductFloat16AccFloat32(long struct) { return memGetInt(struct + VkPhysicalDeviceShaderMixedFloatDotProductFeaturesVALVE.SHADERMIXEDFLOATDOTPRODUCTFLOAT16ACCFLOAT32); }
-    /** Unsafe version of {@link #shaderMixedFloatDotProductFloat16AccFloat16}. */
+    /** Unsafe version of {@link #shaderMixedFloatDotProductFloat16AccFloat16() shaderMixedFloatDotProductFloat16AccFloat16}. */
     public static int nshaderMixedFloatDotProductFloat16AccFloat16(long struct) { return memGetInt(struct + VkPhysicalDeviceShaderMixedFloatDotProductFeaturesVALVE.SHADERMIXEDFLOATDOTPRODUCTFLOAT16ACCFLOAT16); }
-    /** Unsafe version of {@link #shaderMixedFloatDotProductBFloat16Acc}. */
+    /** Unsafe version of {@link #shaderMixedFloatDotProductBFloat16Acc() shaderMixedFloatDotProductBFloat16Acc}. */
     public static int nshaderMixedFloatDotProductBFloat16Acc(long struct) { return memGetInt(struct + VkPhysicalDeviceShaderMixedFloatDotProductFeaturesVALVE.SHADERMIXEDFLOATDOTPRODUCTBFLOAT16ACC); }
-    /** Unsafe version of {@link #shaderMixedFloatDotProductFloat8AccFloat32}. */
+    /** Unsafe version of {@link #shaderMixedFloatDotProductFloat8AccFloat32() shaderMixedFloatDotProductFloat8AccFloat32}. */
     public static int nshaderMixedFloatDotProductFloat8AccFloat32(long struct) { return memGetInt(struct + VkPhysicalDeviceShaderMixedFloatDotProductFeaturesVALVE.SHADERMIXEDFLOATDOTPRODUCTFLOAT8ACCFLOAT32); }
 
     /** Unsafe version of {@link #sType(int) sType}. */
@@ -332,23 +325,17 @@ public class VkPhysicalDeviceShaderMixedFloatDotProductFeaturesVALVE extends Str
         }
 
         /** @return the value of the {@code sType} field. */
-        @NativeType("VkStructureType")
-        public int sType() { return VkPhysicalDeviceShaderMixedFloatDotProductFeaturesVALVE.nsType(address()); }
+        public @NativeType("VkStructureType") int sType() { return VkPhysicalDeviceShaderMixedFloatDotProductFeaturesVALVE.nsType(address()); }
         /** @return the value of the {@code pNext} field. */
-        @NativeType("void *")
-        public long pNext() { return VkPhysicalDeviceShaderMixedFloatDotProductFeaturesVALVE.npNext(address()); }
+        public @NativeType("void *") long pNext() { return VkPhysicalDeviceShaderMixedFloatDotProductFeaturesVALVE.npNext(address()); }
         /** @return the value of the {@code shaderMixedFloatDotProductFloat16AccFloat32} field. */
-        @NativeType("VkBool32")
-        public boolean shaderMixedFloatDotProductFloat16AccFloat32() { return VkPhysicalDeviceShaderMixedFloatDotProductFeaturesVALVE.nshaderMixedFloatDotProductFloat16AccFloat32(address()) != 0; }
+        public @NativeType("VkBool32") boolean shaderMixedFloatDotProductFloat16AccFloat32() { return VkPhysicalDeviceShaderMixedFloatDotProductFeaturesVALVE.nshaderMixedFloatDotProductFloat16AccFloat32(address()) != 0; }
         /** @return the value of the {@code shaderMixedFloatDotProductFloat16AccFloat16} field. */
-        @NativeType("VkBool32")
-        public boolean shaderMixedFloatDotProductFloat16AccFloat16() { return VkPhysicalDeviceShaderMixedFloatDotProductFeaturesVALVE.nshaderMixedFloatDotProductFloat16AccFloat16(address()) != 0; }
+        public @NativeType("VkBool32") boolean shaderMixedFloatDotProductFloat16AccFloat16() { return VkPhysicalDeviceShaderMixedFloatDotProductFeaturesVALVE.nshaderMixedFloatDotProductFloat16AccFloat16(address()) != 0; }
         /** @return the value of the {@code shaderMixedFloatDotProductBFloat16Acc} field. */
-        @NativeType("VkBool32")
-        public boolean shaderMixedFloatDotProductBFloat16Acc() { return VkPhysicalDeviceShaderMixedFloatDotProductFeaturesVALVE.nshaderMixedFloatDotProductBFloat16Acc(address()) != 0; }
+        public @NativeType("VkBool32") boolean shaderMixedFloatDotProductBFloat16Acc() { return VkPhysicalDeviceShaderMixedFloatDotProductFeaturesVALVE.nshaderMixedFloatDotProductBFloat16Acc(address()) != 0; }
         /** @return the value of the {@code shaderMixedFloatDotProductFloat8AccFloat32} field. */
-        @NativeType("VkBool32")
-        public boolean shaderMixedFloatDotProductFloat8AccFloat32() { return VkPhysicalDeviceShaderMixedFloatDotProductFeaturesVALVE.nshaderMixedFloatDotProductFloat8AccFloat32(address()) != 0; }
+        public @NativeType("VkBool32") boolean shaderMixedFloatDotProductFloat8AccFloat32() { return VkPhysicalDeviceShaderMixedFloatDotProductFeaturesVALVE.nshaderMixedFloatDotProductFloat8AccFloat32(address()) != 0; }
 
         /** Sets the specified value to the {@code sType} field. */
         public VkPhysicalDeviceShaderMixedFloatDotProductFeaturesVALVE.Buffer sType(@NativeType("VkStructureType") int value) { VkPhysicalDeviceShaderMixedFloatDotProductFeaturesVALVE.nsType(address(), value); return this; }

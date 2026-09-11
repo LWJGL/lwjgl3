@@ -7,15 +7,54 @@ package org.lwjgl.vulkan;
 
 import org.jspecify.annotations.*;
 
+import java.lang.foreign.*;
 import java.nio.*;
 
 import org.lwjgl.system.*;
+import org.lwjgl.system.ffm.*;
 
-import static org.lwjgl.system.Checks.*;
-import static org.lwjgl.system.JNI.*;
 import static org.lwjgl.system.MemoryUtil.*;
+import static org.lwjgl.system.ffm.FFM.*;
 
 public class EXTExtendedDynamicState3 {
+
+    public static final Binding $ = ffmGenerate(Binding.class, VK.LIBRARY_CONFIG);
+
+    @FFMFunctionAddress
+    @FFMPrefix("vk")
+    public interface Binding {
+        void CmdSetDepthClampEnableEXT(MemorySegment __functionAddress, @FFMPointer long commandBuffer, @FFMBooleanInt boolean depthClampEnable);
+        void CmdSetPolygonModeEXT(MemorySegment __functionAddress, @FFMPointer long commandBuffer, @FFMUnsigned int polygonMode);
+        void CmdSetRasterizationSamplesEXT(MemorySegment __functionAddress, @FFMPointer long commandBuffer, @FFMUnsigned int rasterizationSamples);
+        void CmdSetSampleMaskEXT(MemorySegment __functionAddress, @FFMPointer long commandBuffer, @FFMUnsigned int samples, @FFMNullable @FFMPointer long pSampleMask);
+        void CmdSetAlphaToCoverageEnableEXT(MemorySegment __functionAddress, @FFMPointer long commandBuffer, @FFMBooleanInt boolean alphaToCoverageEnable);
+        void CmdSetAlphaToOneEnableEXT(MemorySegment __functionAddress, @FFMPointer long commandBuffer, @FFMBooleanInt boolean alphaToOneEnable);
+        void CmdSetLogicOpEnableEXT(MemorySegment __functionAddress, @FFMPointer long commandBuffer, @FFMBooleanInt boolean logicOpEnable);
+        void CmdSetColorBlendEnableEXT(MemorySegment __functionAddress, @FFMPointer long commandBuffer, @FFMUnsigned int firstAttachment, @FFMUnsigned int attachmentCount, @FFMPointer long pColorBlendEnables);
+        void CmdSetColorBlendEquationEXT(MemorySegment __functionAddress, @FFMPointer long commandBuffer, @FFMUnsigned int firstAttachment, @FFMUnsigned int attachmentCount, @FFMPointer long pColorBlendEquations);
+        void CmdSetColorWriteMaskEXT(MemorySegment __functionAddress, @FFMPointer long commandBuffer, @FFMUnsigned int firstAttachment, @FFMUnsigned int attachmentCount, @FFMPointer long pColorWriteMasks);
+        void CmdSetTessellationDomainOriginEXT(MemorySegment __functionAddress, @FFMPointer long commandBuffer, @FFMUnsigned int domainOrigin);
+        void CmdSetRasterizationStreamEXT(MemorySegment __functionAddress, @FFMPointer long commandBuffer, @FFMUnsigned int rasterizationStream);
+        void CmdSetConservativeRasterizationModeEXT(MemorySegment __functionAddress, @FFMPointer long commandBuffer, @FFMUnsigned int conservativeRasterizationMode);
+        void CmdSetExtraPrimitiveOverestimationSizeEXT(MemorySegment __functionAddress, @FFMPointer long commandBuffer, float extraPrimitiveOverestimationSize);
+        void CmdSetDepthClipEnableEXT(MemorySegment __functionAddress, @FFMPointer long commandBuffer, @FFMBooleanInt boolean depthClipEnable);
+        void CmdSetSampleLocationsEnableEXT(MemorySegment __functionAddress, @FFMPointer long commandBuffer, @FFMBooleanInt boolean sampleLocationsEnable);
+        void CmdSetColorBlendAdvancedEXT(MemorySegment __functionAddress, @FFMPointer long commandBuffer, @FFMUnsigned int firstAttachment, @FFMUnsigned int attachmentCount, @FFMPointer long pColorBlendAdvanced);
+        void CmdSetProvokingVertexModeEXT(MemorySegment __functionAddress, @FFMPointer long commandBuffer, @FFMUnsigned int provokingVertexMode);
+        void CmdSetLineRasterizationModeEXT(MemorySegment __functionAddress, @FFMPointer long commandBuffer, @FFMUnsigned int lineRasterizationMode);
+        void CmdSetLineStippleEnableEXT(MemorySegment __functionAddress, @FFMPointer long commandBuffer, @FFMBooleanInt boolean stippledLineEnable);
+        void CmdSetDepthClipNegativeOneToOneEXT(MemorySegment __functionAddress, @FFMPointer long commandBuffer, @FFMBooleanInt boolean negativeOneToOne);
+        void CmdSetViewportWScalingEnableNV(MemorySegment __functionAddress, @FFMPointer long commandBuffer, @FFMBooleanInt boolean viewportWScalingEnable);
+        void CmdSetViewportSwizzleNV(MemorySegment __functionAddress, @FFMPointer long commandBuffer, @FFMUnsigned int firstViewport, @FFMUnsigned int viewportCount, @FFMPointer long pViewportSwizzles);
+        void CmdSetCoverageToColorEnableNV(MemorySegment __functionAddress, @FFMPointer long commandBuffer, @FFMBooleanInt boolean coverageToColorEnable);
+        void CmdSetCoverageToColorLocationNV(MemorySegment __functionAddress, @FFMPointer long commandBuffer, @FFMUnsigned int coverageToColorLocation);
+        void CmdSetCoverageModulationModeNV(MemorySegment __functionAddress, @FFMPointer long commandBuffer, @FFMUnsigned int coverageModulationMode);
+        void CmdSetCoverageModulationTableEnableNV(MemorySegment __functionAddress, @FFMPointer long commandBuffer, @FFMBooleanInt boolean coverageModulationTableEnable);
+        void CmdSetCoverageModulationTableNV(MemorySegment __functionAddress, @FFMPointer long commandBuffer, @FFMUnsigned int coverageModulationTableCount, @FFMPointer long pCoverageModulationTable);
+        void CmdSetShadingRateImageEnableNV(MemorySegment __functionAddress, @FFMPointer long commandBuffer, @FFMBooleanInt boolean shadingRateImageEnable);
+        void CmdSetRepresentativeFragmentTestEnableNV(MemorySegment __functionAddress, @FFMPointer long commandBuffer, @FFMBooleanInt boolean representativeFragmentTestEnable);
+        void CmdSetCoverageReductionModeNV(MemorySegment __functionAddress, @FFMPointer long commandBuffer, @FFMUnsigned int coverageReductionMode);
+    }
 
     public static final int VK_EXT_EXTENDED_DYNAMIC_STATE_3_SPEC_VERSION = 2;
 
@@ -66,48 +105,36 @@ public class EXTExtendedDynamicState3 {
 
     /** {@code void vkCmdSetDepthClampEnableEXT(VkCommandBuffer commandBuffer, VkBool32 depthClampEnable)} */
     public static void vkCmdSetDepthClampEnableEXT(VkCommandBuffer commandBuffer, @NativeType("VkBool32") boolean depthClampEnable) {
-        long __functionAddress = commandBuffer.getCapabilities().vkCmdSetDepthClampEnableEXT;
-        if (CHECKS) {
-            check(__functionAddress);
-        }
-        callPV(commandBuffer.address(), depthClampEnable ? 1 : 0, __functionAddress);
+        var __functionAddress = commandBuffer.capabilities().vkCmdSetDepthClampEnableEXT;
+        $.CmdSetDepthClampEnableEXT(__functionAddress, commandBuffer.address(), depthClampEnable);
     }
 
     // --- [ vkCmdSetPolygonModeEXT ] ---
 
     /** {@code void vkCmdSetPolygonModeEXT(VkCommandBuffer commandBuffer, VkPolygonMode polygonMode)} */
     public static void vkCmdSetPolygonModeEXT(VkCommandBuffer commandBuffer, @NativeType("VkPolygonMode") int polygonMode) {
-        long __functionAddress = commandBuffer.getCapabilities().vkCmdSetPolygonModeEXT;
-        if (CHECKS) {
-            check(__functionAddress);
-        }
-        callPV(commandBuffer.address(), polygonMode, __functionAddress);
+        var __functionAddress = commandBuffer.capabilities().vkCmdSetPolygonModeEXT;
+        $.CmdSetPolygonModeEXT(__functionAddress, commandBuffer.address(), polygonMode);
     }
 
     // --- [ vkCmdSetRasterizationSamplesEXT ] ---
 
     /** {@code void vkCmdSetRasterizationSamplesEXT(VkCommandBuffer commandBuffer, VkSampleCountFlagBits rasterizationSamples)} */
     public static void vkCmdSetRasterizationSamplesEXT(VkCommandBuffer commandBuffer, @NativeType("VkSampleCountFlagBits") int rasterizationSamples) {
-        long __functionAddress = commandBuffer.getCapabilities().vkCmdSetRasterizationSamplesEXT;
-        if (CHECKS) {
-            check(__functionAddress);
-        }
-        callPV(commandBuffer.address(), rasterizationSamples, __functionAddress);
+        var __functionAddress = commandBuffer.capabilities().vkCmdSetRasterizationSamplesEXT;
+        $.CmdSetRasterizationSamplesEXT(__functionAddress, commandBuffer.address(), rasterizationSamples);
     }
 
     // --- [ vkCmdSetSampleMaskEXT ] ---
 
     /** {@code void vkCmdSetSampleMaskEXT(VkCommandBuffer commandBuffer, VkSampleCountFlagBits samples, VkSampleMask const * pSampleMask)} */
     public static void nvkCmdSetSampleMaskEXT(VkCommandBuffer commandBuffer, int samples, long pSampleMask) {
-        long __functionAddress = commandBuffer.getCapabilities().vkCmdSetSampleMaskEXT;
-        if (CHECKS) {
-            check(__functionAddress);
-        }
-        callPPV(commandBuffer.address(), samples, pSampleMask, __functionAddress);
+        var __functionAddress = commandBuffer.capabilities().vkCmdSetSampleMaskEXT;
+        $.CmdSetSampleMaskEXT(__functionAddress, commandBuffer.address(), samples, pSampleMask);
     }
 
     /** {@code void vkCmdSetSampleMaskEXT(VkCommandBuffer commandBuffer, VkSampleCountFlagBits samples, VkSampleMask const * pSampleMask)} */
-    public static void vkCmdSetSampleMaskEXT(VkCommandBuffer commandBuffer, @NativeType("VkSampleCountFlagBits") int samples, @NativeType("VkSampleMask const *") @Nullable IntBuffer pSampleMask) {
+    public static void vkCmdSetSampleMaskEXT(VkCommandBuffer commandBuffer, @NativeType("VkSampleCountFlagBits") int samples, @Nullable @NativeType("VkSampleMask const *") IntBuffer pSampleMask) {
         nvkCmdSetSampleMaskEXT(commandBuffer, samples, memAddressSafe(pSampleMask));
     }
 
@@ -115,44 +142,32 @@ public class EXTExtendedDynamicState3 {
 
     /** {@code void vkCmdSetAlphaToCoverageEnableEXT(VkCommandBuffer commandBuffer, VkBool32 alphaToCoverageEnable)} */
     public static void vkCmdSetAlphaToCoverageEnableEXT(VkCommandBuffer commandBuffer, @NativeType("VkBool32") boolean alphaToCoverageEnable) {
-        long __functionAddress = commandBuffer.getCapabilities().vkCmdSetAlphaToCoverageEnableEXT;
-        if (CHECKS) {
-            check(__functionAddress);
-        }
-        callPV(commandBuffer.address(), alphaToCoverageEnable ? 1 : 0, __functionAddress);
+        var __functionAddress = commandBuffer.capabilities().vkCmdSetAlphaToCoverageEnableEXT;
+        $.CmdSetAlphaToCoverageEnableEXT(__functionAddress, commandBuffer.address(), alphaToCoverageEnable);
     }
 
     // --- [ vkCmdSetAlphaToOneEnableEXT ] ---
 
     /** {@code void vkCmdSetAlphaToOneEnableEXT(VkCommandBuffer commandBuffer, VkBool32 alphaToOneEnable)} */
     public static void vkCmdSetAlphaToOneEnableEXT(VkCommandBuffer commandBuffer, @NativeType("VkBool32") boolean alphaToOneEnable) {
-        long __functionAddress = commandBuffer.getCapabilities().vkCmdSetAlphaToOneEnableEXT;
-        if (CHECKS) {
-            check(__functionAddress);
-        }
-        callPV(commandBuffer.address(), alphaToOneEnable ? 1 : 0, __functionAddress);
+        var __functionAddress = commandBuffer.capabilities().vkCmdSetAlphaToOneEnableEXT;
+        $.CmdSetAlphaToOneEnableEXT(__functionAddress, commandBuffer.address(), alphaToOneEnable);
     }
 
     // --- [ vkCmdSetLogicOpEnableEXT ] ---
 
     /** {@code void vkCmdSetLogicOpEnableEXT(VkCommandBuffer commandBuffer, VkBool32 logicOpEnable)} */
     public static void vkCmdSetLogicOpEnableEXT(VkCommandBuffer commandBuffer, @NativeType("VkBool32") boolean logicOpEnable) {
-        long __functionAddress = commandBuffer.getCapabilities().vkCmdSetLogicOpEnableEXT;
-        if (CHECKS) {
-            check(__functionAddress);
-        }
-        callPV(commandBuffer.address(), logicOpEnable ? 1 : 0, __functionAddress);
+        var __functionAddress = commandBuffer.capabilities().vkCmdSetLogicOpEnableEXT;
+        $.CmdSetLogicOpEnableEXT(__functionAddress, commandBuffer.address(), logicOpEnable);
     }
 
     // --- [ vkCmdSetColorBlendEnableEXT ] ---
 
     /** {@code void vkCmdSetColorBlendEnableEXT(VkCommandBuffer commandBuffer, uint32_t firstAttachment, uint32_t attachmentCount, VkBool32 const * pColorBlendEnables)} */
     public static void nvkCmdSetColorBlendEnableEXT(VkCommandBuffer commandBuffer, int firstAttachment, int attachmentCount, long pColorBlendEnables) {
-        long __functionAddress = commandBuffer.getCapabilities().vkCmdSetColorBlendEnableEXT;
-        if (CHECKS) {
-            check(__functionAddress);
-        }
-        callPPV(commandBuffer.address(), firstAttachment, attachmentCount, pColorBlendEnables, __functionAddress);
+        var __functionAddress = commandBuffer.capabilities().vkCmdSetColorBlendEnableEXT;
+        $.CmdSetColorBlendEnableEXT(__functionAddress, commandBuffer.address(), firstAttachment, attachmentCount, pColorBlendEnables);
     }
 
     /** {@code void vkCmdSetColorBlendEnableEXT(VkCommandBuffer commandBuffer, uint32_t firstAttachment, uint32_t attachmentCount, VkBool32 const * pColorBlendEnables)} */
@@ -164,11 +179,8 @@ public class EXTExtendedDynamicState3 {
 
     /** {@code void vkCmdSetColorBlendEquationEXT(VkCommandBuffer commandBuffer, uint32_t firstAttachment, uint32_t attachmentCount, VkColorBlendEquationEXT const * pColorBlendEquations)} */
     public static void nvkCmdSetColorBlendEquationEXT(VkCommandBuffer commandBuffer, int firstAttachment, int attachmentCount, long pColorBlendEquations) {
-        long __functionAddress = commandBuffer.getCapabilities().vkCmdSetColorBlendEquationEXT;
-        if (CHECKS) {
-            check(__functionAddress);
-        }
-        callPPV(commandBuffer.address(), firstAttachment, attachmentCount, pColorBlendEquations, __functionAddress);
+        var __functionAddress = commandBuffer.capabilities().vkCmdSetColorBlendEquationEXT;
+        $.CmdSetColorBlendEquationEXT(__functionAddress, commandBuffer.address(), firstAttachment, attachmentCount, pColorBlendEquations);
     }
 
     /** {@code void vkCmdSetColorBlendEquationEXT(VkCommandBuffer commandBuffer, uint32_t firstAttachment, uint32_t attachmentCount, VkColorBlendEquationEXT const * pColorBlendEquations)} */
@@ -180,11 +192,8 @@ public class EXTExtendedDynamicState3 {
 
     /** {@code void vkCmdSetColorWriteMaskEXT(VkCommandBuffer commandBuffer, uint32_t firstAttachment, uint32_t attachmentCount, VkColorComponentFlags const * pColorWriteMasks)} */
     public static void nvkCmdSetColorWriteMaskEXT(VkCommandBuffer commandBuffer, int firstAttachment, int attachmentCount, long pColorWriteMasks) {
-        long __functionAddress = commandBuffer.getCapabilities().vkCmdSetColorWriteMaskEXT;
-        if (CHECKS) {
-            check(__functionAddress);
-        }
-        callPPV(commandBuffer.address(), firstAttachment, attachmentCount, pColorWriteMasks, __functionAddress);
+        var __functionAddress = commandBuffer.capabilities().vkCmdSetColorWriteMaskEXT;
+        $.CmdSetColorWriteMaskEXT(__functionAddress, commandBuffer.address(), firstAttachment, attachmentCount, pColorWriteMasks);
     }
 
     /** {@code void vkCmdSetColorWriteMaskEXT(VkCommandBuffer commandBuffer, uint32_t firstAttachment, uint32_t attachmentCount, VkColorComponentFlags const * pColorWriteMasks)} */
@@ -196,77 +205,56 @@ public class EXTExtendedDynamicState3 {
 
     /** {@code void vkCmdSetTessellationDomainOriginEXT(VkCommandBuffer commandBuffer, VkTessellationDomainOrigin domainOrigin)} */
     public static void vkCmdSetTessellationDomainOriginEXT(VkCommandBuffer commandBuffer, @NativeType("VkTessellationDomainOrigin") int domainOrigin) {
-        long __functionAddress = commandBuffer.getCapabilities().vkCmdSetTessellationDomainOriginEXT;
-        if (CHECKS) {
-            check(__functionAddress);
-        }
-        callPV(commandBuffer.address(), domainOrigin, __functionAddress);
+        var __functionAddress = commandBuffer.capabilities().vkCmdSetTessellationDomainOriginEXT;
+        $.CmdSetTessellationDomainOriginEXT(__functionAddress, commandBuffer.address(), domainOrigin);
     }
 
     // --- [ vkCmdSetRasterizationStreamEXT ] ---
 
     /** {@code void vkCmdSetRasterizationStreamEXT(VkCommandBuffer commandBuffer, uint32_t rasterizationStream)} */
     public static void vkCmdSetRasterizationStreamEXT(VkCommandBuffer commandBuffer, @NativeType("uint32_t") int rasterizationStream) {
-        long __functionAddress = commandBuffer.getCapabilities().vkCmdSetRasterizationStreamEXT;
-        if (CHECKS) {
-            check(__functionAddress);
-        }
-        callPV(commandBuffer.address(), rasterizationStream, __functionAddress);
+        var __functionAddress = commandBuffer.capabilities().vkCmdSetRasterizationStreamEXT;
+        $.CmdSetRasterizationStreamEXT(__functionAddress, commandBuffer.address(), rasterizationStream);
     }
 
     // --- [ vkCmdSetConservativeRasterizationModeEXT ] ---
 
     /** {@code void vkCmdSetConservativeRasterizationModeEXT(VkCommandBuffer commandBuffer, VkConservativeRasterizationModeEXT conservativeRasterizationMode)} */
     public static void vkCmdSetConservativeRasterizationModeEXT(VkCommandBuffer commandBuffer, @NativeType("VkConservativeRasterizationModeEXT") int conservativeRasterizationMode) {
-        long __functionAddress = commandBuffer.getCapabilities().vkCmdSetConservativeRasterizationModeEXT;
-        if (CHECKS) {
-            check(__functionAddress);
-        }
-        callPV(commandBuffer.address(), conservativeRasterizationMode, __functionAddress);
+        var __functionAddress = commandBuffer.capabilities().vkCmdSetConservativeRasterizationModeEXT;
+        $.CmdSetConservativeRasterizationModeEXT(__functionAddress, commandBuffer.address(), conservativeRasterizationMode);
     }
 
     // --- [ vkCmdSetExtraPrimitiveOverestimationSizeEXT ] ---
 
     /** {@code void vkCmdSetExtraPrimitiveOverestimationSizeEXT(VkCommandBuffer commandBuffer, float extraPrimitiveOverestimationSize)} */
     public static void vkCmdSetExtraPrimitiveOverestimationSizeEXT(VkCommandBuffer commandBuffer, float extraPrimitiveOverestimationSize) {
-        long __functionAddress = commandBuffer.getCapabilities().vkCmdSetExtraPrimitiveOverestimationSizeEXT;
-        if (CHECKS) {
-            check(__functionAddress);
-        }
-        callPV(commandBuffer.address(), extraPrimitiveOverestimationSize, __functionAddress);
+        var __functionAddress = commandBuffer.capabilities().vkCmdSetExtraPrimitiveOverestimationSizeEXT;
+        $.CmdSetExtraPrimitiveOverestimationSizeEXT(__functionAddress, commandBuffer.address(), extraPrimitiveOverestimationSize);
     }
 
     // --- [ vkCmdSetDepthClipEnableEXT ] ---
 
     /** {@code void vkCmdSetDepthClipEnableEXT(VkCommandBuffer commandBuffer, VkBool32 depthClipEnable)} */
     public static void vkCmdSetDepthClipEnableEXT(VkCommandBuffer commandBuffer, @NativeType("VkBool32") boolean depthClipEnable) {
-        long __functionAddress = commandBuffer.getCapabilities().vkCmdSetDepthClipEnableEXT;
-        if (CHECKS) {
-            check(__functionAddress);
-        }
-        callPV(commandBuffer.address(), depthClipEnable ? 1 : 0, __functionAddress);
+        var __functionAddress = commandBuffer.capabilities().vkCmdSetDepthClipEnableEXT;
+        $.CmdSetDepthClipEnableEXT(__functionAddress, commandBuffer.address(), depthClipEnable);
     }
 
     // --- [ vkCmdSetSampleLocationsEnableEXT ] ---
 
     /** {@code void vkCmdSetSampleLocationsEnableEXT(VkCommandBuffer commandBuffer, VkBool32 sampleLocationsEnable)} */
     public static void vkCmdSetSampleLocationsEnableEXT(VkCommandBuffer commandBuffer, @NativeType("VkBool32") boolean sampleLocationsEnable) {
-        long __functionAddress = commandBuffer.getCapabilities().vkCmdSetSampleLocationsEnableEXT;
-        if (CHECKS) {
-            check(__functionAddress);
-        }
-        callPV(commandBuffer.address(), sampleLocationsEnable ? 1 : 0, __functionAddress);
+        var __functionAddress = commandBuffer.capabilities().vkCmdSetSampleLocationsEnableEXT;
+        $.CmdSetSampleLocationsEnableEXT(__functionAddress, commandBuffer.address(), sampleLocationsEnable);
     }
 
     // --- [ vkCmdSetColorBlendAdvancedEXT ] ---
 
     /** {@code void vkCmdSetColorBlendAdvancedEXT(VkCommandBuffer commandBuffer, uint32_t firstAttachment, uint32_t attachmentCount, VkColorBlendAdvancedEXT const * pColorBlendAdvanced)} */
     public static void nvkCmdSetColorBlendAdvancedEXT(VkCommandBuffer commandBuffer, int firstAttachment, int attachmentCount, long pColorBlendAdvanced) {
-        long __functionAddress = commandBuffer.getCapabilities().vkCmdSetColorBlendAdvancedEXT;
-        if (CHECKS) {
-            check(__functionAddress);
-        }
-        callPPV(commandBuffer.address(), firstAttachment, attachmentCount, pColorBlendAdvanced, __functionAddress);
+        var __functionAddress = commandBuffer.capabilities().vkCmdSetColorBlendAdvancedEXT;
+        $.CmdSetColorBlendAdvancedEXT(__functionAddress, commandBuffer.address(), firstAttachment, attachmentCount, pColorBlendAdvanced);
     }
 
     /** {@code void vkCmdSetColorBlendAdvancedEXT(VkCommandBuffer commandBuffer, uint32_t firstAttachment, uint32_t attachmentCount, VkColorBlendAdvancedEXT const * pColorBlendAdvanced)} */
@@ -278,66 +266,48 @@ public class EXTExtendedDynamicState3 {
 
     /** {@code void vkCmdSetProvokingVertexModeEXT(VkCommandBuffer commandBuffer, VkProvokingVertexModeEXT provokingVertexMode)} */
     public static void vkCmdSetProvokingVertexModeEXT(VkCommandBuffer commandBuffer, @NativeType("VkProvokingVertexModeEXT") int provokingVertexMode) {
-        long __functionAddress = commandBuffer.getCapabilities().vkCmdSetProvokingVertexModeEXT;
-        if (CHECKS) {
-            check(__functionAddress);
-        }
-        callPV(commandBuffer.address(), provokingVertexMode, __functionAddress);
+        var __functionAddress = commandBuffer.capabilities().vkCmdSetProvokingVertexModeEXT;
+        $.CmdSetProvokingVertexModeEXT(__functionAddress, commandBuffer.address(), provokingVertexMode);
     }
 
     // --- [ vkCmdSetLineRasterizationModeEXT ] ---
 
     /** {@code void vkCmdSetLineRasterizationModeEXT(VkCommandBuffer commandBuffer, VkLineRasterizationModeEXT lineRasterizationMode)} */
     public static void vkCmdSetLineRasterizationModeEXT(VkCommandBuffer commandBuffer, @NativeType("VkLineRasterizationModeEXT") int lineRasterizationMode) {
-        long __functionAddress = commandBuffer.getCapabilities().vkCmdSetLineRasterizationModeEXT;
-        if (CHECKS) {
-            check(__functionAddress);
-        }
-        callPV(commandBuffer.address(), lineRasterizationMode, __functionAddress);
+        var __functionAddress = commandBuffer.capabilities().vkCmdSetLineRasterizationModeEXT;
+        $.CmdSetLineRasterizationModeEXT(__functionAddress, commandBuffer.address(), lineRasterizationMode);
     }
 
     // --- [ vkCmdSetLineStippleEnableEXT ] ---
 
     /** {@code void vkCmdSetLineStippleEnableEXT(VkCommandBuffer commandBuffer, VkBool32 stippledLineEnable)} */
     public static void vkCmdSetLineStippleEnableEXT(VkCommandBuffer commandBuffer, @NativeType("VkBool32") boolean stippledLineEnable) {
-        long __functionAddress = commandBuffer.getCapabilities().vkCmdSetLineStippleEnableEXT;
-        if (CHECKS) {
-            check(__functionAddress);
-        }
-        callPV(commandBuffer.address(), stippledLineEnable ? 1 : 0, __functionAddress);
+        var __functionAddress = commandBuffer.capabilities().vkCmdSetLineStippleEnableEXT;
+        $.CmdSetLineStippleEnableEXT(__functionAddress, commandBuffer.address(), stippledLineEnable);
     }
 
     // --- [ vkCmdSetDepthClipNegativeOneToOneEXT ] ---
 
     /** {@code void vkCmdSetDepthClipNegativeOneToOneEXT(VkCommandBuffer commandBuffer, VkBool32 negativeOneToOne)} */
     public static void vkCmdSetDepthClipNegativeOneToOneEXT(VkCommandBuffer commandBuffer, @NativeType("VkBool32") boolean negativeOneToOne) {
-        long __functionAddress = commandBuffer.getCapabilities().vkCmdSetDepthClipNegativeOneToOneEXT;
-        if (CHECKS) {
-            check(__functionAddress);
-        }
-        callPV(commandBuffer.address(), negativeOneToOne ? 1 : 0, __functionAddress);
+        var __functionAddress = commandBuffer.capabilities().vkCmdSetDepthClipNegativeOneToOneEXT;
+        $.CmdSetDepthClipNegativeOneToOneEXT(__functionAddress, commandBuffer.address(), negativeOneToOne);
     }
 
     // --- [ vkCmdSetViewportWScalingEnableNV ] ---
 
     /** {@code void vkCmdSetViewportWScalingEnableNV(VkCommandBuffer commandBuffer, VkBool32 viewportWScalingEnable)} */
     public static void vkCmdSetViewportWScalingEnableNV(VkCommandBuffer commandBuffer, @NativeType("VkBool32") boolean viewportWScalingEnable) {
-        long __functionAddress = commandBuffer.getCapabilities().vkCmdSetViewportWScalingEnableNV;
-        if (CHECKS) {
-            check(__functionAddress);
-        }
-        callPV(commandBuffer.address(), viewportWScalingEnable ? 1 : 0, __functionAddress);
+        var __functionAddress = commandBuffer.capabilities().vkCmdSetViewportWScalingEnableNV;
+        $.CmdSetViewportWScalingEnableNV(__functionAddress, commandBuffer.address(), viewportWScalingEnable);
     }
 
     // --- [ vkCmdSetViewportSwizzleNV ] ---
 
     /** {@code void vkCmdSetViewportSwizzleNV(VkCommandBuffer commandBuffer, uint32_t firstViewport, uint32_t viewportCount, VkViewportSwizzleNV const * pViewportSwizzles)} */
     public static void nvkCmdSetViewportSwizzleNV(VkCommandBuffer commandBuffer, int firstViewport, int viewportCount, long pViewportSwizzles) {
-        long __functionAddress = commandBuffer.getCapabilities().vkCmdSetViewportSwizzleNV;
-        if (CHECKS) {
-            check(__functionAddress);
-        }
-        callPPV(commandBuffer.address(), firstViewport, viewportCount, pViewportSwizzles, __functionAddress);
+        var __functionAddress = commandBuffer.capabilities().vkCmdSetViewportSwizzleNV;
+        $.CmdSetViewportSwizzleNV(__functionAddress, commandBuffer.address(), firstViewport, viewportCount, pViewportSwizzles);
     }
 
     /** {@code void vkCmdSetViewportSwizzleNV(VkCommandBuffer commandBuffer, uint32_t firstViewport, uint32_t viewportCount, VkViewportSwizzleNV const * pViewportSwizzles)} */
@@ -349,55 +319,40 @@ public class EXTExtendedDynamicState3 {
 
     /** {@code void vkCmdSetCoverageToColorEnableNV(VkCommandBuffer commandBuffer, VkBool32 coverageToColorEnable)} */
     public static void vkCmdSetCoverageToColorEnableNV(VkCommandBuffer commandBuffer, @NativeType("VkBool32") boolean coverageToColorEnable) {
-        long __functionAddress = commandBuffer.getCapabilities().vkCmdSetCoverageToColorEnableNV;
-        if (CHECKS) {
-            check(__functionAddress);
-        }
-        callPV(commandBuffer.address(), coverageToColorEnable ? 1 : 0, __functionAddress);
+        var __functionAddress = commandBuffer.capabilities().vkCmdSetCoverageToColorEnableNV;
+        $.CmdSetCoverageToColorEnableNV(__functionAddress, commandBuffer.address(), coverageToColorEnable);
     }
 
     // --- [ vkCmdSetCoverageToColorLocationNV ] ---
 
     /** {@code void vkCmdSetCoverageToColorLocationNV(VkCommandBuffer commandBuffer, uint32_t coverageToColorLocation)} */
     public static void vkCmdSetCoverageToColorLocationNV(VkCommandBuffer commandBuffer, @NativeType("uint32_t") int coverageToColorLocation) {
-        long __functionAddress = commandBuffer.getCapabilities().vkCmdSetCoverageToColorLocationNV;
-        if (CHECKS) {
-            check(__functionAddress);
-        }
-        callPV(commandBuffer.address(), coverageToColorLocation, __functionAddress);
+        var __functionAddress = commandBuffer.capabilities().vkCmdSetCoverageToColorLocationNV;
+        $.CmdSetCoverageToColorLocationNV(__functionAddress, commandBuffer.address(), coverageToColorLocation);
     }
 
     // --- [ vkCmdSetCoverageModulationModeNV ] ---
 
     /** {@code void vkCmdSetCoverageModulationModeNV(VkCommandBuffer commandBuffer, VkCoverageModulationModeNV coverageModulationMode)} */
     public static void vkCmdSetCoverageModulationModeNV(VkCommandBuffer commandBuffer, @NativeType("VkCoverageModulationModeNV") int coverageModulationMode) {
-        long __functionAddress = commandBuffer.getCapabilities().vkCmdSetCoverageModulationModeNV;
-        if (CHECKS) {
-            check(__functionAddress);
-        }
-        callPV(commandBuffer.address(), coverageModulationMode, __functionAddress);
+        var __functionAddress = commandBuffer.capabilities().vkCmdSetCoverageModulationModeNV;
+        $.CmdSetCoverageModulationModeNV(__functionAddress, commandBuffer.address(), coverageModulationMode);
     }
 
     // --- [ vkCmdSetCoverageModulationTableEnableNV ] ---
 
     /** {@code void vkCmdSetCoverageModulationTableEnableNV(VkCommandBuffer commandBuffer, VkBool32 coverageModulationTableEnable)} */
     public static void vkCmdSetCoverageModulationTableEnableNV(VkCommandBuffer commandBuffer, @NativeType("VkBool32") boolean coverageModulationTableEnable) {
-        long __functionAddress = commandBuffer.getCapabilities().vkCmdSetCoverageModulationTableEnableNV;
-        if (CHECKS) {
-            check(__functionAddress);
-        }
-        callPV(commandBuffer.address(), coverageModulationTableEnable ? 1 : 0, __functionAddress);
+        var __functionAddress = commandBuffer.capabilities().vkCmdSetCoverageModulationTableEnableNV;
+        $.CmdSetCoverageModulationTableEnableNV(__functionAddress, commandBuffer.address(), coverageModulationTableEnable);
     }
 
     // --- [ vkCmdSetCoverageModulationTableNV ] ---
 
     /** {@code void vkCmdSetCoverageModulationTableNV(VkCommandBuffer commandBuffer, uint32_t coverageModulationTableCount, float const * pCoverageModulationTable)} */
     public static void nvkCmdSetCoverageModulationTableNV(VkCommandBuffer commandBuffer, int coverageModulationTableCount, long pCoverageModulationTable) {
-        long __functionAddress = commandBuffer.getCapabilities().vkCmdSetCoverageModulationTableNV;
-        if (CHECKS) {
-            check(__functionAddress);
-        }
-        callPPV(commandBuffer.address(), coverageModulationTableCount, pCoverageModulationTable, __functionAddress);
+        var __functionAddress = commandBuffer.capabilities().vkCmdSetCoverageModulationTableNV;
+        $.CmdSetCoverageModulationTableNV(__functionAddress, commandBuffer.address(), coverageModulationTableCount, pCoverageModulationTable);
     }
 
     /** {@code void vkCmdSetCoverageModulationTableNV(VkCommandBuffer commandBuffer, uint32_t coverageModulationTableCount, float const * pCoverageModulationTable)} */
@@ -409,69 +364,24 @@ public class EXTExtendedDynamicState3 {
 
     /** {@code void vkCmdSetShadingRateImageEnableNV(VkCommandBuffer commandBuffer, VkBool32 shadingRateImageEnable)} */
     public static void vkCmdSetShadingRateImageEnableNV(VkCommandBuffer commandBuffer, @NativeType("VkBool32") boolean shadingRateImageEnable) {
-        long __functionAddress = commandBuffer.getCapabilities().vkCmdSetShadingRateImageEnableNV;
-        if (CHECKS) {
-            check(__functionAddress);
-        }
-        callPV(commandBuffer.address(), shadingRateImageEnable ? 1 : 0, __functionAddress);
+        var __functionAddress = commandBuffer.capabilities().vkCmdSetShadingRateImageEnableNV;
+        $.CmdSetShadingRateImageEnableNV(__functionAddress, commandBuffer.address(), shadingRateImageEnable);
     }
 
     // --- [ vkCmdSetRepresentativeFragmentTestEnableNV ] ---
 
     /** {@code void vkCmdSetRepresentativeFragmentTestEnableNV(VkCommandBuffer commandBuffer, VkBool32 representativeFragmentTestEnable)} */
     public static void vkCmdSetRepresentativeFragmentTestEnableNV(VkCommandBuffer commandBuffer, @NativeType("VkBool32") boolean representativeFragmentTestEnable) {
-        long __functionAddress = commandBuffer.getCapabilities().vkCmdSetRepresentativeFragmentTestEnableNV;
-        if (CHECKS) {
-            check(__functionAddress);
-        }
-        callPV(commandBuffer.address(), representativeFragmentTestEnable ? 1 : 0, __functionAddress);
+        var __functionAddress = commandBuffer.capabilities().vkCmdSetRepresentativeFragmentTestEnableNV;
+        $.CmdSetRepresentativeFragmentTestEnableNV(__functionAddress, commandBuffer.address(), representativeFragmentTestEnable);
     }
 
     // --- [ vkCmdSetCoverageReductionModeNV ] ---
 
     /** {@code void vkCmdSetCoverageReductionModeNV(VkCommandBuffer commandBuffer, VkCoverageReductionModeNV coverageReductionMode)} */
     public static void vkCmdSetCoverageReductionModeNV(VkCommandBuffer commandBuffer, @NativeType("VkCoverageReductionModeNV") int coverageReductionMode) {
-        long __functionAddress = commandBuffer.getCapabilities().vkCmdSetCoverageReductionModeNV;
-        if (CHECKS) {
-            check(__functionAddress);
-        }
-        callPV(commandBuffer.address(), coverageReductionMode, __functionAddress);
-    }
-
-    /** {@code void vkCmdSetSampleMaskEXT(VkCommandBuffer commandBuffer, VkSampleCountFlagBits samples, VkSampleMask const * pSampleMask)} */
-    public static void vkCmdSetSampleMaskEXT(VkCommandBuffer commandBuffer, @NativeType("VkSampleCountFlagBits") int samples, @NativeType("VkSampleMask const *") int @Nullable [] pSampleMask) {
-        long __functionAddress = commandBuffer.getCapabilities().vkCmdSetSampleMaskEXT;
-        if (CHECKS) {
-            check(__functionAddress);
-        }
-        callPPV(commandBuffer.address(), samples, pSampleMask, __functionAddress);
-    }
-
-    /** {@code void vkCmdSetColorBlendEnableEXT(VkCommandBuffer commandBuffer, uint32_t firstAttachment, uint32_t attachmentCount, VkBool32 const * pColorBlendEnables)} */
-    public static void vkCmdSetColorBlendEnableEXT(VkCommandBuffer commandBuffer, @NativeType("uint32_t") int firstAttachment, @NativeType("VkBool32 const *") int[] pColorBlendEnables) {
-        long __functionAddress = commandBuffer.getCapabilities().vkCmdSetColorBlendEnableEXT;
-        if (CHECKS) {
-            check(__functionAddress);
-        }
-        callPPV(commandBuffer.address(), firstAttachment, pColorBlendEnables.length, pColorBlendEnables, __functionAddress);
-    }
-
-    /** {@code void vkCmdSetColorWriteMaskEXT(VkCommandBuffer commandBuffer, uint32_t firstAttachment, uint32_t attachmentCount, VkColorComponentFlags const * pColorWriteMasks)} */
-    public static void vkCmdSetColorWriteMaskEXT(VkCommandBuffer commandBuffer, @NativeType("uint32_t") int firstAttachment, @NativeType("VkColorComponentFlags const *") int[] pColorWriteMasks) {
-        long __functionAddress = commandBuffer.getCapabilities().vkCmdSetColorWriteMaskEXT;
-        if (CHECKS) {
-            check(__functionAddress);
-        }
-        callPPV(commandBuffer.address(), firstAttachment, pColorWriteMasks.length, pColorWriteMasks, __functionAddress);
-    }
-
-    /** {@code void vkCmdSetCoverageModulationTableNV(VkCommandBuffer commandBuffer, uint32_t coverageModulationTableCount, float const * pCoverageModulationTable)} */
-    public static void vkCmdSetCoverageModulationTableNV(VkCommandBuffer commandBuffer, @NativeType("float const *") float[] pCoverageModulationTable) {
-        long __functionAddress = commandBuffer.getCapabilities().vkCmdSetCoverageModulationTableNV;
-        if (CHECKS) {
-            check(__functionAddress);
-        }
-        callPPV(commandBuffer.address(), pCoverageModulationTable.length, pCoverageModulationTable, __functionAddress);
+        var __functionAddress = commandBuffer.capabilities().vkCmdSetCoverageReductionModeNV;
+        $.CmdSetCoverageReductionModeNV(__functionAddress, commandBuffer.address(), coverageReductionMode);
     }
 
 }

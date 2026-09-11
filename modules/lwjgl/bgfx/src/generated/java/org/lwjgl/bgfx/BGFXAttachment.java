@@ -13,7 +13,6 @@ import org.lwjgl.*;
 import org.lwjgl.system.*;
 
 import static org.lwjgl.system.MemoryUtil.*;
-import static org.lwjgl.system.MemoryStack.*;
 
 /**
  * <pre>{@code
@@ -45,7 +44,7 @@ public class BGFXAttachment extends Struct<BGFXAttachment> implements NativeReso
         RESOLVE;
 
     static {
-        Layout layout = __struct(
+        var layout = __struct(
             __member(4),
             __member(2),
             __member(2),
@@ -81,30 +80,25 @@ public class BGFXAttachment extends Struct<BGFXAttachment> implements NativeReso
      * <p>The created instance holds a strong reference to the container object.</p>
      */
     public BGFXAttachment(ByteBuffer container) {
-        super(memAddress(container), __checkContainer(container, SIZEOF));
+        __checkContainer(container, SIZEOF);
+        super(memAddress(container), container);
     }
 
     @Override
     public int sizeof() { return SIZEOF; }
 
     /** @return the value of the {@code access} field. */
-    @NativeType("bgfx_access_t")
-    public int access() { return naccess(address()); }
+    public @NativeType("bgfx_access_t") int access() { return naccess(address()); }
     /** @return the value of the {@code handle} field. */
-    @NativeType("bgfx_texture_handle_t")
-    public short handle() { return nhandle(address()); }
+    public @NativeType("bgfx_texture_handle_t") short handle() { return nhandle(address()); }
     /** @return the value of the {@code mip} field. */
-    @NativeType("uint16_t")
-    public short mip() { return nmip(address()); }
+    public @NativeType("uint16_t") short mip() { return nmip(address()); }
     /** @return the value of the {@code layer} field. */
-    @NativeType("uint16_t")
-    public short layer() { return nlayer(address()); }
+    public @NativeType("uint16_t") short layer() { return nlayer(address()); }
     /** @return the value of the {@code numLayers} field. */
-    @NativeType("uint16_t")
-    public short numLayers() { return nnumLayers(address()); }
+    public @NativeType("uint16_t") short numLayers() { return nnumLayers(address()); }
     /** @return the value of the {@code resolve} field. */
-    @NativeType("uint8_t")
-    public byte resolve() { return nresolve(address()); }
+    public @NativeType("uint8_t") byte resolve() { return nresolve(address()); }
 
     /** Sets the specified value to the {@code access} field. */
     public BGFXAttachment access(@NativeType("bgfx_access_t") int value) { naccess(address(), value); return this; }
@@ -134,7 +128,6 @@ public class BGFXAttachment extends Struct<BGFXAttachment> implements NativeReso
         layer(layer);
         numLayers(numLayers);
         resolve(resolve);
-
         return this;
     }
 
@@ -164,7 +157,7 @@ public class BGFXAttachment extends Struct<BGFXAttachment> implements NativeReso
 
     /** Returns a new {@code BGFXAttachment} instance allocated with {@link BufferUtils}. */
     public static BGFXAttachment create() {
-        ByteBuffer container = BufferUtils.createByteBuffer(SIZEOF);
+        var container = BufferUtils.createByteBuffer(SIZEOF);
         return new BGFXAttachment(memAddress(container), container);
     }
 
@@ -202,7 +195,7 @@ public class BGFXAttachment extends Struct<BGFXAttachment> implements NativeReso
      * @param capacity the buffer capacity
      */
     public static BGFXAttachment.Buffer create(int capacity) {
-        ByteBuffer container = __create(capacity, SIZEOF);
+        var container = __create(capacity, SIZEOF);
         return new Buffer(memAddress(container), container, -1, 0, capacity, capacity);
     }
 
@@ -261,17 +254,17 @@ public class BGFXAttachment extends Struct<BGFXAttachment> implements NativeReso
 
     // -----------------------------------
 
-    /** Unsafe version of {@link #access}. */
+    /** Unsafe version of {@link #access() access}. */
     public static int naccess(long struct) { return memGetInt(struct + BGFXAttachment.ACCESS); }
-    /** Unsafe version of {@link #handle}. */
+    /** Unsafe version of {@link #handle() handle}. */
     public static short nhandle(long struct) { return memGetShort(struct + BGFXAttachment.HANDLE); }
-    /** Unsafe version of {@link #mip}. */
+    /** Unsafe version of {@link #mip() mip}. */
     public static short nmip(long struct) { return memGetShort(struct + BGFXAttachment.MIP); }
-    /** Unsafe version of {@link #layer}. */
+    /** Unsafe version of {@link #layer() layer}. */
     public static short nlayer(long struct) { return memGetShort(struct + BGFXAttachment.LAYER); }
-    /** Unsafe version of {@link #numLayers}. */
+    /** Unsafe version of {@link #numLayers() numLayers}. */
     public static short nnumLayers(long struct) { return memGetShort(struct + BGFXAttachment.NUMLAYERS); }
-    /** Unsafe version of {@link #resolve}. */
+    /** Unsafe version of {@link #resolve() resolve}. */
     public static byte nresolve(long struct) { return memGetByte(struct + BGFXAttachment.RESOLVE); }
 
     /** Unsafe version of {@link #access(int) access}. */
@@ -331,23 +324,17 @@ public class BGFXAttachment extends Struct<BGFXAttachment> implements NativeReso
         }
 
         /** @return the value of the {@code access} field. */
-        @NativeType("bgfx_access_t")
-        public int access() { return BGFXAttachment.naccess(address()); }
+        public @NativeType("bgfx_access_t") int access() { return BGFXAttachment.naccess(address()); }
         /** @return the value of the {@code handle} field. */
-        @NativeType("bgfx_texture_handle_t")
-        public short handle() { return BGFXAttachment.nhandle(address()); }
+        public @NativeType("bgfx_texture_handle_t") short handle() { return BGFXAttachment.nhandle(address()); }
         /** @return the value of the {@code mip} field. */
-        @NativeType("uint16_t")
-        public short mip() { return BGFXAttachment.nmip(address()); }
+        public @NativeType("uint16_t") short mip() { return BGFXAttachment.nmip(address()); }
         /** @return the value of the {@code layer} field. */
-        @NativeType("uint16_t")
-        public short layer() { return BGFXAttachment.nlayer(address()); }
+        public @NativeType("uint16_t") short layer() { return BGFXAttachment.nlayer(address()); }
         /** @return the value of the {@code numLayers} field. */
-        @NativeType("uint16_t")
-        public short numLayers() { return BGFXAttachment.nnumLayers(address()); }
+        public @NativeType("uint16_t") short numLayers() { return BGFXAttachment.nnumLayers(address()); }
         /** @return the value of the {@code resolve} field. */
-        @NativeType("uint8_t")
-        public byte resolve() { return BGFXAttachment.nresolve(address()); }
+        public @NativeType("uint8_t") byte resolve() { return BGFXAttachment.nresolve(address()); }
 
         /** Sets the specified value to the {@code access} field. */
         public BGFXAttachment.Buffer access(@NativeType("bgfx_access_t") int value) { BGFXAttachment.naccess(address(), value); return this; }

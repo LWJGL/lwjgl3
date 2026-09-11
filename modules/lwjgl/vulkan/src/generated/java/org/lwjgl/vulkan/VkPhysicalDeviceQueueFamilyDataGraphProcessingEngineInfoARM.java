@@ -13,7 +13,6 @@ import org.lwjgl.*;
 import org.lwjgl.system.*;
 
 import static org.lwjgl.system.MemoryUtil.*;
-import static org.lwjgl.system.MemoryStack.*;
 
 /**
  * <pre>{@code
@@ -40,7 +39,7 @@ public class VkPhysicalDeviceQueueFamilyDataGraphProcessingEngineInfoARM extends
         ENGINETYPE;
 
     static {
-        Layout layout = __struct(
+        var layout = __struct(
             __member(4),
             __member(POINTER_SIZE),
             __member(4),
@@ -72,24 +71,21 @@ public class VkPhysicalDeviceQueueFamilyDataGraphProcessingEngineInfoARM extends
      * <p>The created instance holds a strong reference to the container object.</p>
      */
     public VkPhysicalDeviceQueueFamilyDataGraphProcessingEngineInfoARM(ByteBuffer container) {
-        super(memAddress(container), __checkContainer(container, SIZEOF));
+        __checkContainer(container, SIZEOF);
+        super(memAddress(container), container);
     }
 
     @Override
     public int sizeof() { return SIZEOF; }
 
     /** @return the value of the {@code sType} field. */
-    @NativeType("VkStructureType")
-    public int sType() { return nsType(address()); }
+    public @NativeType("VkStructureType") int sType() { return nsType(address()); }
     /** @return the value of the {@code pNext} field. */
-    @NativeType("void const *")
-    public long pNext() { return npNext(address()); }
+    public @NativeType("void const *") long pNext() { return npNext(address()); }
     /** @return the value of the {@code queueFamilyIndex} field. */
-    @NativeType("uint32_t")
-    public int queueFamilyIndex() { return nqueueFamilyIndex(address()); }
+    public @NativeType("uint32_t") int queueFamilyIndex() { return nqueueFamilyIndex(address()); }
     /** @return the value of the {@code engineType} field. */
-    @NativeType("VkPhysicalDeviceDataGraphProcessingEngineTypeARM")
-    public int engineType() { return nengineType(address()); }
+    public @NativeType("VkPhysicalDeviceDataGraphProcessingEngineTypeARM") int engineType() { return nengineType(address()); }
 
     /** Sets the specified value to the {@code sType} field. */
     public VkPhysicalDeviceQueueFamilyDataGraphProcessingEngineInfoARM sType(@NativeType("VkStructureType") int value) { nsType(address(), value); return this; }
@@ -113,7 +109,6 @@ public class VkPhysicalDeviceQueueFamilyDataGraphProcessingEngineInfoARM extends
         pNext(pNext);
         queueFamilyIndex(queueFamilyIndex);
         engineType(engineType);
-
         return this;
     }
 
@@ -143,7 +138,7 @@ public class VkPhysicalDeviceQueueFamilyDataGraphProcessingEngineInfoARM extends
 
     /** Returns a new {@code VkPhysicalDeviceQueueFamilyDataGraphProcessingEngineInfoARM} instance allocated with {@link BufferUtils}. */
     public static VkPhysicalDeviceQueueFamilyDataGraphProcessingEngineInfoARM create() {
-        ByteBuffer container = BufferUtils.createByteBuffer(SIZEOF);
+        var container = BufferUtils.createByteBuffer(SIZEOF);
         return new VkPhysicalDeviceQueueFamilyDataGraphProcessingEngineInfoARM(memAddress(container), container);
     }
 
@@ -181,7 +176,7 @@ public class VkPhysicalDeviceQueueFamilyDataGraphProcessingEngineInfoARM extends
      * @param capacity the buffer capacity
      */
     public static VkPhysicalDeviceQueueFamilyDataGraphProcessingEngineInfoARM.Buffer create(int capacity) {
-        ByteBuffer container = __create(capacity, SIZEOF);
+        var container = __create(capacity, SIZEOF);
         return new Buffer(memAddress(container), container, -1, 0, capacity, capacity);
     }
 
@@ -240,13 +235,13 @@ public class VkPhysicalDeviceQueueFamilyDataGraphProcessingEngineInfoARM extends
 
     // -----------------------------------
 
-    /** Unsafe version of {@link #sType}. */
+    /** Unsafe version of {@link #sType() sType}. */
     public static int nsType(long struct) { return memGetInt(struct + VkPhysicalDeviceQueueFamilyDataGraphProcessingEngineInfoARM.STYPE); }
-    /** Unsafe version of {@link #pNext}. */
+    /** Unsafe version of {@link #pNext() pNext}. */
     public static long npNext(long struct) { return memGetAddress(struct + VkPhysicalDeviceQueueFamilyDataGraphProcessingEngineInfoARM.PNEXT); }
-    /** Unsafe version of {@link #queueFamilyIndex}. */
+    /** Unsafe version of {@link #queueFamilyIndex() queueFamilyIndex}. */
     public static int nqueueFamilyIndex(long struct) { return memGetInt(struct + VkPhysicalDeviceQueueFamilyDataGraphProcessingEngineInfoARM.QUEUEFAMILYINDEX); }
-    /** Unsafe version of {@link #engineType}. */
+    /** Unsafe version of {@link #engineType() engineType}. */
     public static int nengineType(long struct) { return memGetInt(struct + VkPhysicalDeviceQueueFamilyDataGraphProcessingEngineInfoARM.ENGINETYPE); }
 
     /** Unsafe version of {@link #sType(int) sType}. */
@@ -302,17 +297,13 @@ public class VkPhysicalDeviceQueueFamilyDataGraphProcessingEngineInfoARM extends
         }
 
         /** @return the value of the {@code sType} field. */
-        @NativeType("VkStructureType")
-        public int sType() { return VkPhysicalDeviceQueueFamilyDataGraphProcessingEngineInfoARM.nsType(address()); }
+        public @NativeType("VkStructureType") int sType() { return VkPhysicalDeviceQueueFamilyDataGraphProcessingEngineInfoARM.nsType(address()); }
         /** @return the value of the {@code pNext} field. */
-        @NativeType("void const *")
-        public long pNext() { return VkPhysicalDeviceQueueFamilyDataGraphProcessingEngineInfoARM.npNext(address()); }
+        public @NativeType("void const *") long pNext() { return VkPhysicalDeviceQueueFamilyDataGraphProcessingEngineInfoARM.npNext(address()); }
         /** @return the value of the {@code queueFamilyIndex} field. */
-        @NativeType("uint32_t")
-        public int queueFamilyIndex() { return VkPhysicalDeviceQueueFamilyDataGraphProcessingEngineInfoARM.nqueueFamilyIndex(address()); }
+        public @NativeType("uint32_t") int queueFamilyIndex() { return VkPhysicalDeviceQueueFamilyDataGraphProcessingEngineInfoARM.nqueueFamilyIndex(address()); }
         /** @return the value of the {@code engineType} field. */
-        @NativeType("VkPhysicalDeviceDataGraphProcessingEngineTypeARM")
-        public int engineType() { return VkPhysicalDeviceQueueFamilyDataGraphProcessingEngineInfoARM.nengineType(address()); }
+        public @NativeType("VkPhysicalDeviceDataGraphProcessingEngineTypeARM") int engineType() { return VkPhysicalDeviceQueueFamilyDataGraphProcessingEngineInfoARM.nengineType(address()); }
 
         /** Sets the specified value to the {@code sType} field. */
         public VkPhysicalDeviceQueueFamilyDataGraphProcessingEngineInfoARM.Buffer sType(@NativeType("VkStructureType") int value) { VkPhysicalDeviceQueueFamilyDataGraphProcessingEngineInfoARM.nsType(address(), value); return this; }

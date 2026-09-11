@@ -13,7 +13,6 @@ import org.lwjgl.*;
 import org.lwjgl.system.*;
 
 import static org.lwjgl.system.MemoryUtil.*;
-import static org.lwjgl.system.MemoryStack.*;
 
 /**
  * <pre><code>
@@ -40,7 +39,7 @@ public class VkSparseImageMemoryRequirements2 extends Struct<VkSparseImageMemory
     static {
         VkSparseImageMemoryRequirements.createSafe(NULL);
 
-        Layout layout = __struct(
+        var layout = __struct(
             __member(4),
             __member(POINTER_SIZE),
             __member(VkSparseImageMemoryRequirements.SIZEOF, VkSparseImageMemoryRequirements.ALIGNOF)
@@ -70,18 +69,17 @@ public class VkSparseImageMemoryRequirements2 extends Struct<VkSparseImageMemory
      * <p>The created instance holds a strong reference to the container object.</p>
      */
     public VkSparseImageMemoryRequirements2(ByteBuffer container) {
-        super(memAddress(container), __checkContainer(container, SIZEOF));
+        __checkContainer(container, SIZEOF);
+        super(memAddress(container), container);
     }
 
     @Override
     public int sizeof() { return SIZEOF; }
 
     /** @return the value of the {@code sType} field. */
-    @NativeType("VkStructureType")
-    public int sType() { return nsType(address()); }
+    public @NativeType("VkStructureType") int sType() { return nsType(address()); }
     /** @return the value of the {@code pNext} field. */
-    @NativeType("void *")
-    public long pNext() { return npNext(address()); }
+    public @NativeType("void *") long pNext() { return npNext(address()); }
     /** @return a {@link VkSparseImageMemoryRequirements} view of the {@code memoryRequirements} field. */
     public VkSparseImageMemoryRequirements memoryRequirements() { return nmemoryRequirements(address()); }
 
@@ -99,7 +97,6 @@ public class VkSparseImageMemoryRequirements2 extends Struct<VkSparseImageMemory
     ) {
         sType(sType);
         pNext(pNext);
-
         return this;
     }
 
@@ -129,7 +126,7 @@ public class VkSparseImageMemoryRequirements2 extends Struct<VkSparseImageMemory
 
     /** Returns a new {@code VkSparseImageMemoryRequirements2} instance allocated with {@link BufferUtils}. */
     public static VkSparseImageMemoryRequirements2 create() {
-        ByteBuffer container = BufferUtils.createByteBuffer(SIZEOF);
+        var container = BufferUtils.createByteBuffer(SIZEOF);
         return new VkSparseImageMemoryRequirements2(memAddress(container), container);
     }
 
@@ -167,7 +164,7 @@ public class VkSparseImageMemoryRequirements2 extends Struct<VkSparseImageMemory
      * @param capacity the buffer capacity
      */
     public static VkSparseImageMemoryRequirements2.Buffer create(int capacity) {
-        ByteBuffer container = __create(capacity, SIZEOF);
+        var container = __create(capacity, SIZEOF);
         return new Buffer(memAddress(container), container, -1, 0, capacity, capacity);
     }
 
@@ -226,11 +223,11 @@ public class VkSparseImageMemoryRequirements2 extends Struct<VkSparseImageMemory
 
     // -----------------------------------
 
-    /** Unsafe version of {@link #sType}. */
+    /** Unsafe version of {@link #sType() sType}. */
     public static int nsType(long struct) { return memGetInt(struct + VkSparseImageMemoryRequirements2.STYPE); }
-    /** Unsafe version of {@link #pNext}. */
+    /** Unsafe version of {@link #pNext() pNext}. */
     public static long npNext(long struct) { return memGetAddress(struct + VkSparseImageMemoryRequirements2.PNEXT); }
-    /** Unsafe version of {@link #memoryRequirements}. */
+    /** Unsafe version of {@link #memoryRequirements() memoryRequirements}. */
     public static VkSparseImageMemoryRequirements nmemoryRequirements(long struct) { return VkSparseImageMemoryRequirements.create(struct + VkSparseImageMemoryRequirements2.MEMORYREQUIREMENTS); }
 
     /** Unsafe version of {@link #sType(int) sType}. */
@@ -282,11 +279,9 @@ public class VkSparseImageMemoryRequirements2 extends Struct<VkSparseImageMemory
         }
 
         /** @return the value of the {@code sType} field. */
-        @NativeType("VkStructureType")
-        public int sType() { return VkSparseImageMemoryRequirements2.nsType(address()); }
+        public @NativeType("VkStructureType") int sType() { return VkSparseImageMemoryRequirements2.nsType(address()); }
         /** @return the value of the {@code pNext} field. */
-        @NativeType("void *")
-        public long pNext() { return VkSparseImageMemoryRequirements2.npNext(address()); }
+        public @NativeType("void *") long pNext() { return VkSparseImageMemoryRequirements2.npNext(address()); }
         /** @return a {@link VkSparseImageMemoryRequirements} view of the {@code memoryRequirements} field. */
         public VkSparseImageMemoryRequirements memoryRequirements() { return VkSparseImageMemoryRequirements2.nmemoryRequirements(address()); }
 

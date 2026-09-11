@@ -5,15 +5,27 @@
  */
 package org.lwjgl.openxr;
 
-import org.lwjgl.*;
+import java.lang.foreign.*;
 
+import org.lwjgl.*;
 import org.lwjgl.system.*;
+import org.lwjgl.system.ffm.*;
 
 import static org.lwjgl.system.Checks.*;
-import static org.lwjgl.system.JNI.*;
 import static org.lwjgl.system.MemoryUtil.*;
+import static org.lwjgl.system.ffm.FFM.*;
 
 public class HTCFacialTracking {
+
+    public static final Binding $ = ffmGenerate(Binding.class, XR.LIBRARY_CONFIG);
+
+    @FFMFunctionAddress
+    @FFMPrefix("xr")
+    public interface Binding {
+        int CreateFacialTrackerHTC(MemorySegment __functionAddress, @FFMPointer long session, @FFMPointer long createInfo, @FFMPointer long facialTracker);
+        int DestroyFacialTrackerHTC(MemorySegment __functionAddress, @FFMPointer long facialTracker);
+        int GetFacialExpressionsHTC(MemorySegment __functionAddress, @FFMPointer long facialTracker, @FFMPointer long facialExpressions);
+    }
 
     public static final int XR_HTC_facial_tracking_SPEC_VERSION = 3;
 
@@ -101,16 +113,12 @@ public class HTCFacialTracking {
 
     /** {@code XrResult xrCreateFacialTrackerHTC(XrSession session, XrFacialTrackerCreateInfoHTC const * createInfo, XrFacialTrackerHTC * facialTracker)} */
     public static int nxrCreateFacialTrackerHTC(XrSession session, long createInfo, long facialTracker) {
-        long __functionAddress = session.getCapabilities().xrCreateFacialTrackerHTC;
-        if (CHECKS) {
-            check(__functionAddress);
-        }
-        return callPPPI(session.address(), createInfo, facialTracker, __functionAddress);
+        var __functionAddress = session.capabilities().xrCreateFacialTrackerHTC;
+        return $.CreateFacialTrackerHTC(__functionAddress, session.address(), createInfo, facialTracker);
     }
 
     /** {@code XrResult xrCreateFacialTrackerHTC(XrSession session, XrFacialTrackerCreateInfoHTC const * createInfo, XrFacialTrackerHTC * facialTracker)} */
-    @NativeType("XrResult")
-    public static int xrCreateFacialTrackerHTC(XrSession session, @NativeType("XrFacialTrackerCreateInfoHTC const *") XrFacialTrackerCreateInfoHTC createInfo, @NativeType("XrFacialTrackerHTC *") PointerBuffer facialTracker) {
+    public static @NativeType("XrResult") int xrCreateFacialTrackerHTC(XrSession session, @NativeType("XrFacialTrackerCreateInfoHTC const *") XrFacialTrackerCreateInfoHTC createInfo, @NativeType("XrFacialTrackerHTC *") PointerBuffer facialTracker) {
         if (CHECKS) {
             check(facialTracker, 1);
         }
@@ -120,29 +128,21 @@ public class HTCFacialTracking {
     // --- [ xrDestroyFacialTrackerHTC ] ---
 
     /** {@code XrResult xrDestroyFacialTrackerHTC(XrFacialTrackerHTC facialTracker)} */
-    @NativeType("XrResult")
-    public static int xrDestroyFacialTrackerHTC(XrFacialTrackerHTC facialTracker) {
-        long __functionAddress = facialTracker.getCapabilities().xrDestroyFacialTrackerHTC;
-        if (CHECKS) {
-            check(__functionAddress);
-        }
-        return callPI(facialTracker.address(), __functionAddress);
+    public static @NativeType("XrResult") int xrDestroyFacialTrackerHTC(XrFacialTrackerHTC facialTracker) {
+        var __functionAddress = facialTracker.capabilities().xrDestroyFacialTrackerHTC;
+        return $.DestroyFacialTrackerHTC(__functionAddress, facialTracker.address());
     }
 
     // --- [ xrGetFacialExpressionsHTC ] ---
 
     /** {@code XrResult xrGetFacialExpressionsHTC(XrFacialTrackerHTC facialTracker, XrFacialExpressionsHTC * facialExpressions)} */
     public static int nxrGetFacialExpressionsHTC(XrFacialTrackerHTC facialTracker, long facialExpressions) {
-        long __functionAddress = facialTracker.getCapabilities().xrGetFacialExpressionsHTC;
-        if (CHECKS) {
-            check(__functionAddress);
-        }
-        return callPPI(facialTracker.address(), facialExpressions, __functionAddress);
+        var __functionAddress = facialTracker.capabilities().xrGetFacialExpressionsHTC;
+        return $.GetFacialExpressionsHTC(__functionAddress, facialTracker.address(), facialExpressions);
     }
 
     /** {@code XrResult xrGetFacialExpressionsHTC(XrFacialTrackerHTC facialTracker, XrFacialExpressionsHTC * facialExpressions)} */
-    @NativeType("XrResult")
-    public static int xrGetFacialExpressionsHTC(XrFacialTrackerHTC facialTracker, @NativeType("XrFacialExpressionsHTC *") XrFacialExpressionsHTC facialExpressions) {
+    public static @NativeType("XrResult") int xrGetFacialExpressionsHTC(XrFacialTrackerHTC facialTracker, @NativeType("XrFacialExpressionsHTC *") XrFacialExpressionsHTC facialExpressions) {
         return nxrGetFacialExpressionsHTC(facialTracker, facialExpressions.address());
     }
 

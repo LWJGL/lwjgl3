@@ -13,7 +13,6 @@ import org.lwjgl.*;
 import org.lwjgl.system.*;
 
 import static org.lwjgl.system.MemoryUtil.*;
-import static org.lwjgl.system.MemoryStack.*;
 
 /**
  * <pre>{@code
@@ -42,7 +41,7 @@ public class VkDescriptorAddressInfoEXT extends Struct<VkDescriptorAddressInfoEX
         FORMAT;
 
     static {
-        Layout layout = __struct(
+        var layout = __struct(
             __member(4),
             __member(POINTER_SIZE),
             __member(8),
@@ -76,27 +75,23 @@ public class VkDescriptorAddressInfoEXT extends Struct<VkDescriptorAddressInfoEX
      * <p>The created instance holds a strong reference to the container object.</p>
      */
     public VkDescriptorAddressInfoEXT(ByteBuffer container) {
-        super(memAddress(container), __checkContainer(container, SIZEOF));
+        __checkContainer(container, SIZEOF);
+        super(memAddress(container), container);
     }
 
     @Override
     public int sizeof() { return SIZEOF; }
 
     /** @return the value of the {@code sType} field. */
-    @NativeType("VkStructureType")
-    public int sType() { return nsType(address()); }
+    public @NativeType("VkStructureType") int sType() { return nsType(address()); }
     /** @return the value of the {@code pNext} field. */
-    @NativeType("void *")
-    public long pNext() { return npNext(address()); }
+    public @NativeType("void *") long pNext() { return npNext(address()); }
     /** @return the value of the {@code address} field. */
-    @NativeType("VkDeviceAddress")
-    public long address$() { return naddress$(address()); }
+    public @NativeType("VkDeviceAddress") long address$() { return naddress$(address()); }
     /** @return the value of the {@code range} field. */
-    @NativeType("VkDeviceSize")
-    public long range() { return nrange(address()); }
+    public @NativeType("VkDeviceSize") long range() { return nrange(address()); }
     /** @return the value of the {@code format} field. */
-    @NativeType("VkFormat")
-    public int format() { return nformat(address()); }
+    public @NativeType("VkFormat") int format() { return nformat(address()); }
 
     /** Sets the specified value to the {@code sType} field. */
     public VkDescriptorAddressInfoEXT sType(@NativeType("VkStructureType") int value) { nsType(address(), value); return this; }
@@ -124,7 +119,6 @@ public class VkDescriptorAddressInfoEXT extends Struct<VkDescriptorAddressInfoEX
         address$(address$);
         range(range);
         format(format);
-
         return this;
     }
 
@@ -154,7 +148,7 @@ public class VkDescriptorAddressInfoEXT extends Struct<VkDescriptorAddressInfoEX
 
     /** Returns a new {@code VkDescriptorAddressInfoEXT} instance allocated with {@link BufferUtils}. */
     public static VkDescriptorAddressInfoEXT create() {
-        ByteBuffer container = BufferUtils.createByteBuffer(SIZEOF);
+        var container = BufferUtils.createByteBuffer(SIZEOF);
         return new VkDescriptorAddressInfoEXT(memAddress(container), container);
     }
 
@@ -192,7 +186,7 @@ public class VkDescriptorAddressInfoEXT extends Struct<VkDescriptorAddressInfoEX
      * @param capacity the buffer capacity
      */
     public static VkDescriptorAddressInfoEXT.Buffer create(int capacity) {
-        ByteBuffer container = __create(capacity, SIZEOF);
+        var container = __create(capacity, SIZEOF);
         return new Buffer(memAddress(container), container, -1, 0, capacity, capacity);
     }
 
@@ -251,15 +245,15 @@ public class VkDescriptorAddressInfoEXT extends Struct<VkDescriptorAddressInfoEX
 
     // -----------------------------------
 
-    /** Unsafe version of {@link #sType}. */
+    /** Unsafe version of {@link #sType() sType}. */
     public static int nsType(long struct) { return memGetInt(struct + VkDescriptorAddressInfoEXT.STYPE); }
-    /** Unsafe version of {@link #pNext}. */
+    /** Unsafe version of {@link #pNext() pNext}. */
     public static long npNext(long struct) { return memGetAddress(struct + VkDescriptorAddressInfoEXT.PNEXT); }
-    /** Unsafe version of {@link #address$}. */
+    /** Unsafe version of {@link #address$() address$}. */
     public static long naddress$(long struct) { return memGetLong(struct + VkDescriptorAddressInfoEXT.ADDRESS); }
-    /** Unsafe version of {@link #range}. */
+    /** Unsafe version of {@link #range() range}. */
     public static long nrange(long struct) { return memGetLong(struct + VkDescriptorAddressInfoEXT.RANGE); }
-    /** Unsafe version of {@link #format}. */
+    /** Unsafe version of {@link #format() format}. */
     public static int nformat(long struct) { return memGetInt(struct + VkDescriptorAddressInfoEXT.FORMAT); }
 
     /** Unsafe version of {@link #sType(int) sType}. */
@@ -317,20 +311,15 @@ public class VkDescriptorAddressInfoEXT extends Struct<VkDescriptorAddressInfoEX
         }
 
         /** @return the value of the {@code sType} field. */
-        @NativeType("VkStructureType")
-        public int sType() { return VkDescriptorAddressInfoEXT.nsType(address()); }
+        public @NativeType("VkStructureType") int sType() { return VkDescriptorAddressInfoEXT.nsType(address()); }
         /** @return the value of the {@code pNext} field. */
-        @NativeType("void *")
-        public long pNext() { return VkDescriptorAddressInfoEXT.npNext(address()); }
+        public @NativeType("void *") long pNext() { return VkDescriptorAddressInfoEXT.npNext(address()); }
         /** @return the value of the {@code address} field. */
-        @NativeType("VkDeviceAddress")
-        public long address$() { return VkDescriptorAddressInfoEXT.naddress$(address()); }
+        public @NativeType("VkDeviceAddress") long address$() { return VkDescriptorAddressInfoEXT.naddress$(address()); }
         /** @return the value of the {@code range} field. */
-        @NativeType("VkDeviceSize")
-        public long range() { return VkDescriptorAddressInfoEXT.nrange(address()); }
+        public @NativeType("VkDeviceSize") long range() { return VkDescriptorAddressInfoEXT.nrange(address()); }
         /** @return the value of the {@code format} field. */
-        @NativeType("VkFormat")
-        public int format() { return VkDescriptorAddressInfoEXT.nformat(address()); }
+        public @NativeType("VkFormat") int format() { return VkDescriptorAddressInfoEXT.nformat(address()); }
 
         /** Sets the specified value to the {@code sType} field. */
         public VkDescriptorAddressInfoEXT.Buffer sType(@NativeType("VkStructureType") int value) { VkDescriptorAddressInfoEXT.nsType(address(), value); return this; }

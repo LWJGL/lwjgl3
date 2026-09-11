@@ -13,7 +13,6 @@ import org.lwjgl.*;
 import org.lwjgl.system.*;
 
 import static org.lwjgl.system.MemoryUtil.*;
-import static org.lwjgl.system.MemoryStack.*;
 
 /**
  * <pre>{@code
@@ -44,7 +43,7 @@ public class VkPipelineRasterizationLineStateCreateInfo extends Struct<VkPipelin
         LINESTIPPLEPATTERN;
 
     static {
-        Layout layout = __struct(
+        var layout = __struct(
             __member(4),
             __member(POINTER_SIZE),
             __member(4),
@@ -80,30 +79,25 @@ public class VkPipelineRasterizationLineStateCreateInfo extends Struct<VkPipelin
      * <p>The created instance holds a strong reference to the container object.</p>
      */
     public VkPipelineRasterizationLineStateCreateInfo(ByteBuffer container) {
-        super(memAddress(container), __checkContainer(container, SIZEOF));
+        __checkContainer(container, SIZEOF);
+        super(memAddress(container), container);
     }
 
     @Override
     public int sizeof() { return SIZEOF; }
 
     /** @return the value of the {@code sType} field. */
-    @NativeType("VkStructureType")
-    public int sType() { return nsType(address()); }
+    public @NativeType("VkStructureType") int sType() { return nsType(address()); }
     /** @return the value of the {@code pNext} field. */
-    @NativeType("void const *")
-    public long pNext() { return npNext(address()); }
+    public @NativeType("void const *") long pNext() { return npNext(address()); }
     /** @return the value of the {@code lineRasterizationMode} field. */
-    @NativeType("VkLineRasterizationMode")
-    public int lineRasterizationMode() { return nlineRasterizationMode(address()); }
+    public @NativeType("VkLineRasterizationMode") int lineRasterizationMode() { return nlineRasterizationMode(address()); }
     /** @return the value of the {@code stippledLineEnable} field. */
-    @NativeType("VkBool32")
-    public boolean stippledLineEnable() { return nstippledLineEnable(address()) != 0; }
+    public @NativeType("VkBool32") boolean stippledLineEnable() { return nstippledLineEnable(address()) != 0; }
     /** @return the value of the {@code lineStippleFactor} field. */
-    @NativeType("uint32_t")
-    public int lineStippleFactor() { return nlineStippleFactor(address()); }
+    public @NativeType("uint32_t") int lineStippleFactor() { return nlineStippleFactor(address()); }
     /** @return the value of the {@code lineStipplePattern} field. */
-    @NativeType("uint16_t")
-    public short lineStipplePattern() { return nlineStipplePattern(address()); }
+    public @NativeType("uint16_t") short lineStipplePattern() { return nlineStipplePattern(address()); }
 
     /** Sets the specified value to the {@code sType} field. */
     public VkPipelineRasterizationLineStateCreateInfo sType(@NativeType("VkStructureType") int value) { nsType(address(), value); return this; }
@@ -135,7 +129,6 @@ public class VkPipelineRasterizationLineStateCreateInfo extends Struct<VkPipelin
         stippledLineEnable(stippledLineEnable);
         lineStippleFactor(lineStippleFactor);
         lineStipplePattern(lineStipplePattern);
-
         return this;
     }
 
@@ -165,7 +158,7 @@ public class VkPipelineRasterizationLineStateCreateInfo extends Struct<VkPipelin
 
     /** Returns a new {@code VkPipelineRasterizationLineStateCreateInfo} instance allocated with {@link BufferUtils}. */
     public static VkPipelineRasterizationLineStateCreateInfo create() {
-        ByteBuffer container = BufferUtils.createByteBuffer(SIZEOF);
+        var container = BufferUtils.createByteBuffer(SIZEOF);
         return new VkPipelineRasterizationLineStateCreateInfo(memAddress(container), container);
     }
 
@@ -203,7 +196,7 @@ public class VkPipelineRasterizationLineStateCreateInfo extends Struct<VkPipelin
      * @param capacity the buffer capacity
      */
     public static VkPipelineRasterizationLineStateCreateInfo.Buffer create(int capacity) {
-        ByteBuffer container = __create(capacity, SIZEOF);
+        var container = __create(capacity, SIZEOF);
         return new Buffer(memAddress(container), container, -1, 0, capacity, capacity);
     }
 
@@ -262,17 +255,17 @@ public class VkPipelineRasterizationLineStateCreateInfo extends Struct<VkPipelin
 
     // -----------------------------------
 
-    /** Unsafe version of {@link #sType}. */
+    /** Unsafe version of {@link #sType() sType}. */
     public static int nsType(long struct) { return memGetInt(struct + VkPipelineRasterizationLineStateCreateInfo.STYPE); }
-    /** Unsafe version of {@link #pNext}. */
+    /** Unsafe version of {@link #pNext() pNext}. */
     public static long npNext(long struct) { return memGetAddress(struct + VkPipelineRasterizationLineStateCreateInfo.PNEXT); }
-    /** Unsafe version of {@link #lineRasterizationMode}. */
+    /** Unsafe version of {@link #lineRasterizationMode() lineRasterizationMode}. */
     public static int nlineRasterizationMode(long struct) { return memGetInt(struct + VkPipelineRasterizationLineStateCreateInfo.LINERASTERIZATIONMODE); }
-    /** Unsafe version of {@link #stippledLineEnable}. */
+    /** Unsafe version of {@link #stippledLineEnable() stippledLineEnable}. */
     public static int nstippledLineEnable(long struct) { return memGetInt(struct + VkPipelineRasterizationLineStateCreateInfo.STIPPLEDLINEENABLE); }
-    /** Unsafe version of {@link #lineStippleFactor}. */
+    /** Unsafe version of {@link #lineStippleFactor() lineStippleFactor}. */
     public static int nlineStippleFactor(long struct) { return memGetInt(struct + VkPipelineRasterizationLineStateCreateInfo.LINESTIPPLEFACTOR); }
-    /** Unsafe version of {@link #lineStipplePattern}. */
+    /** Unsafe version of {@link #lineStipplePattern() lineStipplePattern}. */
     public static short nlineStipplePattern(long struct) { return memGetShort(struct + VkPipelineRasterizationLineStateCreateInfo.LINESTIPPLEPATTERN); }
 
     /** Unsafe version of {@link #sType(int) sType}. */
@@ -332,23 +325,17 @@ public class VkPipelineRasterizationLineStateCreateInfo extends Struct<VkPipelin
         }
 
         /** @return the value of the {@code sType} field. */
-        @NativeType("VkStructureType")
-        public int sType() { return VkPipelineRasterizationLineStateCreateInfo.nsType(address()); }
+        public @NativeType("VkStructureType") int sType() { return VkPipelineRasterizationLineStateCreateInfo.nsType(address()); }
         /** @return the value of the {@code pNext} field. */
-        @NativeType("void const *")
-        public long pNext() { return VkPipelineRasterizationLineStateCreateInfo.npNext(address()); }
+        public @NativeType("void const *") long pNext() { return VkPipelineRasterizationLineStateCreateInfo.npNext(address()); }
         /** @return the value of the {@code lineRasterizationMode} field. */
-        @NativeType("VkLineRasterizationMode")
-        public int lineRasterizationMode() { return VkPipelineRasterizationLineStateCreateInfo.nlineRasterizationMode(address()); }
+        public @NativeType("VkLineRasterizationMode") int lineRasterizationMode() { return VkPipelineRasterizationLineStateCreateInfo.nlineRasterizationMode(address()); }
         /** @return the value of the {@code stippledLineEnable} field. */
-        @NativeType("VkBool32")
-        public boolean stippledLineEnable() { return VkPipelineRasterizationLineStateCreateInfo.nstippledLineEnable(address()) != 0; }
+        public @NativeType("VkBool32") boolean stippledLineEnable() { return VkPipelineRasterizationLineStateCreateInfo.nstippledLineEnable(address()) != 0; }
         /** @return the value of the {@code lineStippleFactor} field. */
-        @NativeType("uint32_t")
-        public int lineStippleFactor() { return VkPipelineRasterizationLineStateCreateInfo.nlineStippleFactor(address()); }
+        public @NativeType("uint32_t") int lineStippleFactor() { return VkPipelineRasterizationLineStateCreateInfo.nlineStippleFactor(address()); }
         /** @return the value of the {@code lineStipplePattern} field. */
-        @NativeType("uint16_t")
-        public short lineStipplePattern() { return VkPipelineRasterizationLineStateCreateInfo.nlineStipplePattern(address()); }
+        public @NativeType("uint16_t") short lineStipplePattern() { return VkPipelineRasterizationLineStateCreateInfo.nlineStipplePattern(address()); }
 
         /** Sets the specified value to the {@code sType} field. */
         public VkPipelineRasterizationLineStateCreateInfo.Buffer sType(@NativeType("VkStructureType") int value) { VkPipelineRasterizationLineStateCreateInfo.nsType(address(), value); return this; }

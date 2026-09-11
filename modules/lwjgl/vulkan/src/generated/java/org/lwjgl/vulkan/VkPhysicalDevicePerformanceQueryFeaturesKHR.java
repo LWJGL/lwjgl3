@@ -13,7 +13,6 @@ import org.lwjgl.*;
 import org.lwjgl.system.*;
 
 import static org.lwjgl.system.MemoryUtil.*;
-import static org.lwjgl.system.MemoryStack.*;
 
 /**
  * <pre>{@code
@@ -40,7 +39,7 @@ public class VkPhysicalDevicePerformanceQueryFeaturesKHR extends Struct<VkPhysic
         PERFORMANCECOUNTERMULTIPLEQUERYPOOLS;
 
     static {
-        Layout layout = __struct(
+        var layout = __struct(
             __member(4),
             __member(POINTER_SIZE),
             __member(4),
@@ -72,24 +71,21 @@ public class VkPhysicalDevicePerformanceQueryFeaturesKHR extends Struct<VkPhysic
      * <p>The created instance holds a strong reference to the container object.</p>
      */
     public VkPhysicalDevicePerformanceQueryFeaturesKHR(ByteBuffer container) {
-        super(memAddress(container), __checkContainer(container, SIZEOF));
+        __checkContainer(container, SIZEOF);
+        super(memAddress(container), container);
     }
 
     @Override
     public int sizeof() { return SIZEOF; }
 
     /** @return the value of the {@code sType} field. */
-    @NativeType("VkStructureType")
-    public int sType() { return nsType(address()); }
+    public @NativeType("VkStructureType") int sType() { return nsType(address()); }
     /** @return the value of the {@code pNext} field. */
-    @NativeType("void *")
-    public long pNext() { return npNext(address()); }
+    public @NativeType("void *") long pNext() { return npNext(address()); }
     /** @return the value of the {@code performanceCounterQueryPools} field. */
-    @NativeType("VkBool32")
-    public boolean performanceCounterQueryPools() { return nperformanceCounterQueryPools(address()) != 0; }
+    public @NativeType("VkBool32") boolean performanceCounterQueryPools() { return nperformanceCounterQueryPools(address()) != 0; }
     /** @return the value of the {@code performanceCounterMultipleQueryPools} field. */
-    @NativeType("VkBool32")
-    public boolean performanceCounterMultipleQueryPools() { return nperformanceCounterMultipleQueryPools(address()) != 0; }
+    public @NativeType("VkBool32") boolean performanceCounterMultipleQueryPools() { return nperformanceCounterMultipleQueryPools(address()) != 0; }
 
     /** Sets the specified value to the {@code sType} field. */
     public VkPhysicalDevicePerformanceQueryFeaturesKHR sType(@NativeType("VkStructureType") int value) { nsType(address(), value); return this; }
@@ -113,7 +109,6 @@ public class VkPhysicalDevicePerformanceQueryFeaturesKHR extends Struct<VkPhysic
         pNext(pNext);
         performanceCounterQueryPools(performanceCounterQueryPools);
         performanceCounterMultipleQueryPools(performanceCounterMultipleQueryPools);
-
         return this;
     }
 
@@ -143,7 +138,7 @@ public class VkPhysicalDevicePerformanceQueryFeaturesKHR extends Struct<VkPhysic
 
     /** Returns a new {@code VkPhysicalDevicePerformanceQueryFeaturesKHR} instance allocated with {@link BufferUtils}. */
     public static VkPhysicalDevicePerformanceQueryFeaturesKHR create() {
-        ByteBuffer container = BufferUtils.createByteBuffer(SIZEOF);
+        var container = BufferUtils.createByteBuffer(SIZEOF);
         return new VkPhysicalDevicePerformanceQueryFeaturesKHR(memAddress(container), container);
     }
 
@@ -181,7 +176,7 @@ public class VkPhysicalDevicePerformanceQueryFeaturesKHR extends Struct<VkPhysic
      * @param capacity the buffer capacity
      */
     public static VkPhysicalDevicePerformanceQueryFeaturesKHR.Buffer create(int capacity) {
-        ByteBuffer container = __create(capacity, SIZEOF);
+        var container = __create(capacity, SIZEOF);
         return new Buffer(memAddress(container), container, -1, 0, capacity, capacity);
     }
 
@@ -240,13 +235,13 @@ public class VkPhysicalDevicePerformanceQueryFeaturesKHR extends Struct<VkPhysic
 
     // -----------------------------------
 
-    /** Unsafe version of {@link #sType}. */
+    /** Unsafe version of {@link #sType() sType}. */
     public static int nsType(long struct) { return memGetInt(struct + VkPhysicalDevicePerformanceQueryFeaturesKHR.STYPE); }
-    /** Unsafe version of {@link #pNext}. */
+    /** Unsafe version of {@link #pNext() pNext}. */
     public static long npNext(long struct) { return memGetAddress(struct + VkPhysicalDevicePerformanceQueryFeaturesKHR.PNEXT); }
-    /** Unsafe version of {@link #performanceCounterQueryPools}. */
+    /** Unsafe version of {@link #performanceCounterQueryPools() performanceCounterQueryPools}. */
     public static int nperformanceCounterQueryPools(long struct) { return memGetInt(struct + VkPhysicalDevicePerformanceQueryFeaturesKHR.PERFORMANCECOUNTERQUERYPOOLS); }
-    /** Unsafe version of {@link #performanceCounterMultipleQueryPools}. */
+    /** Unsafe version of {@link #performanceCounterMultipleQueryPools() performanceCounterMultipleQueryPools}. */
     public static int nperformanceCounterMultipleQueryPools(long struct) { return memGetInt(struct + VkPhysicalDevicePerformanceQueryFeaturesKHR.PERFORMANCECOUNTERMULTIPLEQUERYPOOLS); }
 
     /** Unsafe version of {@link #sType(int) sType}. */
@@ -302,17 +297,13 @@ public class VkPhysicalDevicePerformanceQueryFeaturesKHR extends Struct<VkPhysic
         }
 
         /** @return the value of the {@code sType} field. */
-        @NativeType("VkStructureType")
-        public int sType() { return VkPhysicalDevicePerformanceQueryFeaturesKHR.nsType(address()); }
+        public @NativeType("VkStructureType") int sType() { return VkPhysicalDevicePerformanceQueryFeaturesKHR.nsType(address()); }
         /** @return the value of the {@code pNext} field. */
-        @NativeType("void *")
-        public long pNext() { return VkPhysicalDevicePerformanceQueryFeaturesKHR.npNext(address()); }
+        public @NativeType("void *") long pNext() { return VkPhysicalDevicePerformanceQueryFeaturesKHR.npNext(address()); }
         /** @return the value of the {@code performanceCounterQueryPools} field. */
-        @NativeType("VkBool32")
-        public boolean performanceCounterQueryPools() { return VkPhysicalDevicePerformanceQueryFeaturesKHR.nperformanceCounterQueryPools(address()) != 0; }
+        public @NativeType("VkBool32") boolean performanceCounterQueryPools() { return VkPhysicalDevicePerformanceQueryFeaturesKHR.nperformanceCounterQueryPools(address()) != 0; }
         /** @return the value of the {@code performanceCounterMultipleQueryPools} field. */
-        @NativeType("VkBool32")
-        public boolean performanceCounterMultipleQueryPools() { return VkPhysicalDevicePerformanceQueryFeaturesKHR.nperformanceCounterMultipleQueryPools(address()) != 0; }
+        public @NativeType("VkBool32") boolean performanceCounterMultipleQueryPools() { return VkPhysicalDevicePerformanceQueryFeaturesKHR.nperformanceCounterMultipleQueryPools(address()) != 0; }
 
         /** Sets the specified value to the {@code sType} field. */
         public VkPhysicalDevicePerformanceQueryFeaturesKHR.Buffer sType(@NativeType("VkStructureType") int value) { VkPhysicalDevicePerformanceQueryFeaturesKHR.nsType(address(), value); return this; }

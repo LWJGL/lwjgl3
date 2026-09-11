@@ -13,7 +13,6 @@ import org.lwjgl.*;
 import org.lwjgl.system.*;
 
 import static org.lwjgl.system.MemoryUtil.*;
-import static org.lwjgl.system.MemoryStack.*;
 
 /**
  * <pre>{@code
@@ -40,7 +39,7 @@ public class SDL_GPUIndirectDrawCommand extends Struct<SDL_GPUIndirectDrawComman
         FIRST_INSTANCE;
 
     static {
-        Layout layout = __struct(
+        var layout = __struct(
             __member(4),
             __member(4),
             __member(4),
@@ -72,24 +71,21 @@ public class SDL_GPUIndirectDrawCommand extends Struct<SDL_GPUIndirectDrawComman
      * <p>The created instance holds a strong reference to the container object.</p>
      */
     public SDL_GPUIndirectDrawCommand(ByteBuffer container) {
-        super(memAddress(container), __checkContainer(container, SIZEOF));
+        __checkContainer(container, SIZEOF);
+        super(memAddress(container), container);
     }
 
     @Override
     public int sizeof() { return SIZEOF; }
 
     /** @return the value of the {@code num_vertices} field. */
-    @NativeType("Uint32")
-    public int num_vertices() { return nnum_vertices(address()); }
+    public @NativeType("Uint32") int num_vertices() { return nnum_vertices(address()); }
     /** @return the value of the {@code num_instances} field. */
-    @NativeType("Uint32")
-    public int num_instances() { return nnum_instances(address()); }
+    public @NativeType("Uint32") int num_instances() { return nnum_instances(address()); }
     /** @return the value of the {@code first_vertex} field. */
-    @NativeType("Uint32")
-    public int first_vertex() { return nfirst_vertex(address()); }
+    public @NativeType("Uint32") int first_vertex() { return nfirst_vertex(address()); }
     /** @return the value of the {@code first_instance} field. */
-    @NativeType("Uint32")
-    public int first_instance() { return nfirst_instance(address()); }
+    public @NativeType("Uint32") int first_instance() { return nfirst_instance(address()); }
 
     /** Sets the specified value to the {@code num_vertices} field. */
     public SDL_GPUIndirectDrawCommand num_vertices(@NativeType("Uint32") int value) { nnum_vertices(address(), value); return this; }
@@ -111,7 +107,6 @@ public class SDL_GPUIndirectDrawCommand extends Struct<SDL_GPUIndirectDrawComman
         num_instances(num_instances);
         first_vertex(first_vertex);
         first_instance(first_instance);
-
         return this;
     }
 
@@ -141,7 +136,7 @@ public class SDL_GPUIndirectDrawCommand extends Struct<SDL_GPUIndirectDrawComman
 
     /** Returns a new {@code SDL_GPUIndirectDrawCommand} instance allocated with {@link BufferUtils}. */
     public static SDL_GPUIndirectDrawCommand create() {
-        ByteBuffer container = BufferUtils.createByteBuffer(SIZEOF);
+        var container = BufferUtils.createByteBuffer(SIZEOF);
         return new SDL_GPUIndirectDrawCommand(memAddress(container), container);
     }
 
@@ -179,7 +174,7 @@ public class SDL_GPUIndirectDrawCommand extends Struct<SDL_GPUIndirectDrawComman
      * @param capacity the buffer capacity
      */
     public static SDL_GPUIndirectDrawCommand.Buffer create(int capacity) {
-        ByteBuffer container = __create(capacity, SIZEOF);
+        var container = __create(capacity, SIZEOF);
         return new Buffer(memAddress(container), container, -1, 0, capacity, capacity);
     }
 
@@ -238,13 +233,13 @@ public class SDL_GPUIndirectDrawCommand extends Struct<SDL_GPUIndirectDrawComman
 
     // -----------------------------------
 
-    /** Unsafe version of {@link #num_vertices}. */
+    /** Unsafe version of {@link #num_vertices() num_vertices}. */
     public static int nnum_vertices(long struct) { return memGetInt(struct + SDL_GPUIndirectDrawCommand.NUM_VERTICES); }
-    /** Unsafe version of {@link #num_instances}. */
+    /** Unsafe version of {@link #num_instances() num_instances}. */
     public static int nnum_instances(long struct) { return memGetInt(struct + SDL_GPUIndirectDrawCommand.NUM_INSTANCES); }
-    /** Unsafe version of {@link #first_vertex}. */
+    /** Unsafe version of {@link #first_vertex() first_vertex}. */
     public static int nfirst_vertex(long struct) { return memGetInt(struct + SDL_GPUIndirectDrawCommand.FIRST_VERTEX); }
-    /** Unsafe version of {@link #first_instance}. */
+    /** Unsafe version of {@link #first_instance() first_instance}. */
     public static int nfirst_instance(long struct) { return memGetInt(struct + SDL_GPUIndirectDrawCommand.FIRST_INSTANCE); }
 
     /** Unsafe version of {@link #num_vertices(int) num_vertices}. */
@@ -300,17 +295,13 @@ public class SDL_GPUIndirectDrawCommand extends Struct<SDL_GPUIndirectDrawComman
         }
 
         /** @return the value of the {@code num_vertices} field. */
-        @NativeType("Uint32")
-        public int num_vertices() { return SDL_GPUIndirectDrawCommand.nnum_vertices(address()); }
+        public @NativeType("Uint32") int num_vertices() { return SDL_GPUIndirectDrawCommand.nnum_vertices(address()); }
         /** @return the value of the {@code num_instances} field. */
-        @NativeType("Uint32")
-        public int num_instances() { return SDL_GPUIndirectDrawCommand.nnum_instances(address()); }
+        public @NativeType("Uint32") int num_instances() { return SDL_GPUIndirectDrawCommand.nnum_instances(address()); }
         /** @return the value of the {@code first_vertex} field. */
-        @NativeType("Uint32")
-        public int first_vertex() { return SDL_GPUIndirectDrawCommand.nfirst_vertex(address()); }
+        public @NativeType("Uint32") int first_vertex() { return SDL_GPUIndirectDrawCommand.nfirst_vertex(address()); }
         /** @return the value of the {@code first_instance} field. */
-        @NativeType("Uint32")
-        public int first_instance() { return SDL_GPUIndirectDrawCommand.nfirst_instance(address()); }
+        public @NativeType("Uint32") int first_instance() { return SDL_GPUIndirectDrawCommand.nfirst_instance(address()); }
 
         /** Sets the specified value to the {@code num_vertices} field. */
         public SDL_GPUIndirectDrawCommand.Buffer num_vertices(@NativeType("Uint32") int value) { SDL_GPUIndirectDrawCommand.nnum_vertices(address(), value); return this; }

@@ -5,12 +5,24 @@
  */
 package org.lwjgl.vulkan;
 
-import org.lwjgl.system.*;
+import java.lang.foreign.*;
 
-import static org.lwjgl.system.Checks.*;
-import static org.lwjgl.system.JNI.*;
+import org.lwjgl.system.*;
+import org.lwjgl.system.ffm.*;
+
+import static org.lwjgl.system.ffm.FFM.*;
 
 public class NVMeshShader {
+
+    public static final Binding $ = ffmGenerate(Binding.class, VK.LIBRARY_CONFIG);
+
+    @FFMFunctionAddress
+    @FFMPrefix("vk")
+    public interface Binding {
+        void CmdDrawMeshTasksNV(MemorySegment __functionAddress, @FFMPointer long commandBuffer, @FFMUnsigned int taskCount, @FFMUnsigned int firstTask);
+        void CmdDrawMeshTasksIndirectNV(MemorySegment __functionAddress, @FFMPointer long commandBuffer, long buffer, long offset, @FFMUnsigned int drawCount, @FFMUnsigned int stride);
+        void CmdDrawMeshTasksIndirectCountNV(MemorySegment __functionAddress, @FFMPointer long commandBuffer, long buffer, long offset, long countBuffer, long countBufferOffset, @FFMUnsigned int maxDrawCount, @FFMUnsigned int stride);
+    }
 
     public static final int VK_NV_MESH_SHADER_SPEC_VERSION = 1;
 
@@ -40,33 +52,24 @@ public class NVMeshShader {
 
     /** {@code void vkCmdDrawMeshTasksNV(VkCommandBuffer commandBuffer, uint32_t taskCount, uint32_t firstTask)} */
     public static void vkCmdDrawMeshTasksNV(VkCommandBuffer commandBuffer, @NativeType("uint32_t") int taskCount, @NativeType("uint32_t") int firstTask) {
-        long __functionAddress = commandBuffer.getCapabilities().vkCmdDrawMeshTasksNV;
-        if (CHECKS) {
-            check(__functionAddress);
-        }
-        callPV(commandBuffer.address(), taskCount, firstTask, __functionAddress);
+        var __functionAddress = commandBuffer.capabilities().vkCmdDrawMeshTasksNV;
+        $.CmdDrawMeshTasksNV(__functionAddress, commandBuffer.address(), taskCount, firstTask);
     }
 
     // --- [ vkCmdDrawMeshTasksIndirectNV ] ---
 
     /** {@code void vkCmdDrawMeshTasksIndirectNV(VkCommandBuffer commandBuffer, VkBuffer buffer, VkDeviceSize offset, uint32_t drawCount, uint32_t stride)} */
     public static void vkCmdDrawMeshTasksIndirectNV(VkCommandBuffer commandBuffer, @NativeType("VkBuffer") long buffer, @NativeType("VkDeviceSize") long offset, @NativeType("uint32_t") int drawCount, @NativeType("uint32_t") int stride) {
-        long __functionAddress = commandBuffer.getCapabilities().vkCmdDrawMeshTasksIndirectNV;
-        if (CHECKS) {
-            check(__functionAddress);
-        }
-        callPJJV(commandBuffer.address(), buffer, offset, drawCount, stride, __functionAddress);
+        var __functionAddress = commandBuffer.capabilities().vkCmdDrawMeshTasksIndirectNV;
+        $.CmdDrawMeshTasksIndirectNV(__functionAddress, commandBuffer.address(), buffer, offset, drawCount, stride);
     }
 
     // --- [ vkCmdDrawMeshTasksIndirectCountNV ] ---
 
     /** {@code void vkCmdDrawMeshTasksIndirectCountNV(VkCommandBuffer commandBuffer, VkBuffer buffer, VkDeviceSize offset, VkBuffer countBuffer, VkDeviceSize countBufferOffset, uint32_t maxDrawCount, uint32_t stride)} */
     public static void vkCmdDrawMeshTasksIndirectCountNV(VkCommandBuffer commandBuffer, @NativeType("VkBuffer") long buffer, @NativeType("VkDeviceSize") long offset, @NativeType("VkBuffer") long countBuffer, @NativeType("VkDeviceSize") long countBufferOffset, @NativeType("uint32_t") int maxDrawCount, @NativeType("uint32_t") int stride) {
-        long __functionAddress = commandBuffer.getCapabilities().vkCmdDrawMeshTasksIndirectCountNV;
-        if (CHECKS) {
-            check(__functionAddress);
-        }
-        callPJJJJV(commandBuffer.address(), buffer, offset, countBuffer, countBufferOffset, maxDrawCount, stride, __functionAddress);
+        var __functionAddress = commandBuffer.capabilities().vkCmdDrawMeshTasksIndirectCountNV;
+        $.CmdDrawMeshTasksIndirectCountNV(__functionAddress, commandBuffer.address(), buffer, offset, countBuffer, countBufferOffset, maxDrawCount, stride);
     }
 
 }

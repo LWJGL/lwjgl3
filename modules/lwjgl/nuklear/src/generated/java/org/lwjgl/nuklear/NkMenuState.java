@@ -43,7 +43,7 @@ public class NkMenuState extends Struct<NkMenuState> {
     static {
         NkScroll.createSafe(NULL);
 
-        Layout layout = __struct(
+        var layout = __struct(
             __member(4),
             __member(4),
             __member(4),
@@ -77,7 +77,8 @@ public class NkMenuState extends Struct<NkMenuState> {
      * <p>The created instance holds a strong reference to the container object.</p>
      */
     public NkMenuState(ByteBuffer container) {
-        super(memAddress(container), __checkContainer(container, SIZEOF));
+        __checkContainer(container, SIZEOF);
+        super(memAddress(container), container);
     }
 
     @Override
@@ -92,8 +93,7 @@ public class NkMenuState extends Struct<NkMenuState> {
     /** @return the value of the {@code h} field. */
     public float h() { return nh(address()); }
     /** @return a {@link NkScroll} view of the {@code offset} field. */
-    @NativeType("struct nk_scroll")
-    public NkScroll offset() { return noffset(address()); }
+    public @NativeType("struct nk_scroll") NkScroll offset() { return noffset(address()); }
 
     // -----------------------------------
 
@@ -124,15 +124,15 @@ public class NkMenuState extends Struct<NkMenuState> {
 
     // -----------------------------------
 
-    /** Unsafe version of {@link #x}. */
+    /** Unsafe version of {@link #x() x}. */
     public static float nx(long struct) { return memGetFloat(struct + NkMenuState.X); }
-    /** Unsafe version of {@link #y}. */
+    /** Unsafe version of {@link #y() y}. */
     public static float ny(long struct) { return memGetFloat(struct + NkMenuState.Y); }
-    /** Unsafe version of {@link #w}. */
+    /** Unsafe version of {@link #w() w}. */
     public static float nw(long struct) { return memGetFloat(struct + NkMenuState.W); }
-    /** Unsafe version of {@link #h}. */
+    /** Unsafe version of {@link #h() h}. */
     public static float nh(long struct) { return memGetFloat(struct + NkMenuState.H); }
-    /** Unsafe version of {@link #offset}. */
+    /** Unsafe version of {@link #offset() offset}. */
     public static NkScroll noffset(long struct) { return NkScroll.create(struct + NkMenuState.OFFSET); }
 
     // -----------------------------------
@@ -187,8 +187,7 @@ public class NkMenuState extends Struct<NkMenuState> {
         /** @return the value of the {@code h} field. */
         public float h() { return NkMenuState.nh(address()); }
         /** @return a {@link NkScroll} view of the {@code offset} field. */
-        @NativeType("struct nk_scroll")
-        public NkScroll offset() { return NkMenuState.noffset(address()); }
+        public @NativeType("struct nk_scroll") NkScroll offset() { return NkMenuState.noffset(address()); }
 
     }
 

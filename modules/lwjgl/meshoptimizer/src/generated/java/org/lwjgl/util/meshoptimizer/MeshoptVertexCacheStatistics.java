@@ -11,9 +11,11 @@ import java.nio.*;
 
 import org.lwjgl.*;
 import org.lwjgl.system.*;
+import org.lwjgl.system.Struct;
+import org.lwjgl.system.ffm.*;
 
 import static org.lwjgl.system.MemoryUtil.*;
-import static org.lwjgl.system.MemoryStack.*;
+import static org.lwjgl.system.ffm.FFM.*;
 
 /**
  * <pre>{@code
@@ -41,7 +43,7 @@ public class MeshoptVertexCacheStatistics extends Struct<MeshoptVertexCacheStati
         ATVR;
 
     static {
-        Layout layout = __struct(
+        var layout = __struct(
             __member(4),
             __member(4),
             __member(4),
@@ -56,6 +58,17 @@ public class MeshoptVertexCacheStatistics extends Struct<MeshoptVertexCacheStati
         ACMR = layout.offsetof(2);
         ATVR = layout.offsetof(3);
     }
+
+    /** Native layout model for by-value calls. */
+    public interface FFM {}
+
+    /** The FFM binder for this struct. */
+    public static final StructBinder<FFM> $ = ffmStruct(FFM.class, MeshOptimizer.LazyInit.BINDER_CONFIG)
+        .m("vertices_transformed", uint32_t)
+        .m("warps_executed", uint32_t)
+        .m("acmr", float32)
+        .m("atvr", float32)
+        .build();
 
     protected MeshoptVertexCacheStatistics(long address, @Nullable ByteBuffer container) {
         super(address, container);
@@ -73,18 +86,17 @@ public class MeshoptVertexCacheStatistics extends Struct<MeshoptVertexCacheStati
      * <p>The created instance holds a strong reference to the container object.</p>
      */
     public MeshoptVertexCacheStatistics(ByteBuffer container) {
-        super(memAddress(container), __checkContainer(container, SIZEOF));
+        __checkContainer(container, SIZEOF);
+        super(memAddress(container), container);
     }
 
     @Override
     public int sizeof() { return SIZEOF; }
 
     /** @return the value of the {@code vertices_transformed} field. */
-    @NativeType("unsigned int")
-    public int vertices_transformed() { return nvertices_transformed(address()); }
+    public @NativeType("unsigned int") int vertices_transformed() { return nvertices_transformed(address()); }
     /** @return the value of the {@code warps_executed} field. */
-    @NativeType("unsigned int")
-    public int warps_executed() { return nwarps_executed(address()); }
+    public @NativeType("unsigned int") int warps_executed() { return nwarps_executed(address()); }
     /** @return the value of the {@code acmr} field. */
     public float acmr() { return nacmr(address()); }
     /** @return the value of the {@code atvr} field. */
@@ -104,7 +116,7 @@ public class MeshoptVertexCacheStatistics extends Struct<MeshoptVertexCacheStati
 
     /** Returns a new {@code MeshoptVertexCacheStatistics} instance allocated with {@link BufferUtils}. */
     public static MeshoptVertexCacheStatistics create() {
-        ByteBuffer container = BufferUtils.createByteBuffer(SIZEOF);
+        var container = BufferUtils.createByteBuffer(SIZEOF);
         return new MeshoptVertexCacheStatistics(memAddress(container), container);
     }
 
@@ -142,7 +154,7 @@ public class MeshoptVertexCacheStatistics extends Struct<MeshoptVertexCacheStati
      * @param capacity the buffer capacity
      */
     public static MeshoptVertexCacheStatistics.Buffer create(int capacity) {
-        ByteBuffer container = __create(capacity, SIZEOF);
+        var container = __create(capacity, SIZEOF);
         return new Buffer(memAddress(container), container, -1, 0, capacity, capacity);
     }
 
@@ -201,13 +213,13 @@ public class MeshoptVertexCacheStatistics extends Struct<MeshoptVertexCacheStati
 
     // -----------------------------------
 
-    /** Unsafe version of {@link #vertices_transformed}. */
+    /** Unsafe version of {@link #vertices_transformed() vertices_transformed}. */
     public static int nvertices_transformed(long struct) { return memGetInt(struct + MeshoptVertexCacheStatistics.VERTICES_TRANSFORMED); }
-    /** Unsafe version of {@link #warps_executed}. */
+    /** Unsafe version of {@link #warps_executed() warps_executed}. */
     public static int nwarps_executed(long struct) { return memGetInt(struct + MeshoptVertexCacheStatistics.WARPS_EXECUTED); }
-    /** Unsafe version of {@link #acmr}. */
+    /** Unsafe version of {@link #acmr() acmr}. */
     public static float nacmr(long struct) { return memGetFloat(struct + MeshoptVertexCacheStatistics.ACMR); }
-    /** Unsafe version of {@link #atvr}. */
+    /** Unsafe version of {@link #atvr() atvr}. */
     public static float natvr(long struct) { return memGetFloat(struct + MeshoptVertexCacheStatistics.ATVR); }
 
     // -----------------------------------
@@ -254,11 +266,9 @@ public class MeshoptVertexCacheStatistics extends Struct<MeshoptVertexCacheStati
         }
 
         /** @return the value of the {@code vertices_transformed} field. */
-        @NativeType("unsigned int")
-        public int vertices_transformed() { return MeshoptVertexCacheStatistics.nvertices_transformed(address()); }
+        public @NativeType("unsigned int") int vertices_transformed() { return MeshoptVertexCacheStatistics.nvertices_transformed(address()); }
         /** @return the value of the {@code warps_executed} field. */
-        @NativeType("unsigned int")
-        public int warps_executed() { return MeshoptVertexCacheStatistics.nwarps_executed(address()); }
+        public @NativeType("unsigned int") int warps_executed() { return MeshoptVertexCacheStatistics.nwarps_executed(address()); }
         /** @return the value of the {@code acmr} field. */
         public float acmr() { return MeshoptVertexCacheStatistics.nacmr(address()); }
         /** @return the value of the {@code atvr} field. */

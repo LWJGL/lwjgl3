@@ -14,7 +14,6 @@ import org.lwjgl.system.*;
 
 import static org.lwjgl.system.Checks.*;
 import static org.lwjgl.system.MemoryUtil.*;
-import static org.lwjgl.system.MemoryStack.*;
 
 /**
  * <pre><code>
@@ -45,7 +44,7 @@ public class XrSpatialBoundsFrustumfANDROID extends Struct<XrSpatialBoundsFrustu
     static {
         XrFrustumf.createSafe(NULL);
 
-        Layout layout = __struct(
+        var layout = __struct(
             __member(4),
             __member(POINTER_SIZE),
             __member(POINTER_SIZE),
@@ -79,24 +78,21 @@ public class XrSpatialBoundsFrustumfANDROID extends Struct<XrSpatialBoundsFrustu
      * <p>The created instance holds a strong reference to the container object.</p>
      */
     public XrSpatialBoundsFrustumfANDROID(ByteBuffer container) {
-        super(memAddress(container), __checkContainer(container, SIZEOF));
+        __checkContainer(container, SIZEOF);
+        super(memAddress(container), container);
     }
 
     @Override
     public int sizeof() { return SIZEOF; }
 
     /** @return the value of the {@code type} field. */
-    @NativeType("XrStructureType")
-    public int type() { return ntype(address()); }
+    public @NativeType("XrStructureType") int type() { return ntype(address()); }
     /** @return the value of the {@code next} field. */
-    @NativeType("void const *")
-    public long next() { return nnext(address()); }
+    public @NativeType("void const *") long next() { return nnext(address()); }
     /** @return the value of the {@code space} field. */
-    @NativeType("XrSpace")
-    public long space() { return nspace(address()); }
+    public @NativeType("XrSpace") long space() { return nspace(address()); }
     /** @return the value of the {@code time} field. */
-    @NativeType("XrTime")
-    public long time() { return ntime(address()); }
+    public @NativeType("XrTime") long time() { return ntime(address()); }
     /** @return a {@link XrFrustumf} view of the {@code frustum} field. */
     public XrFrustumf frustum() { return nfrustum(address()); }
 
@@ -128,7 +124,6 @@ public class XrSpatialBoundsFrustumfANDROID extends Struct<XrSpatialBoundsFrustu
         space(space);
         time(time);
         frustum(frustum);
-
         return this;
     }
 
@@ -158,7 +153,7 @@ public class XrSpatialBoundsFrustumfANDROID extends Struct<XrSpatialBoundsFrustu
 
     /** Returns a new {@code XrSpatialBoundsFrustumfANDROID} instance allocated with {@link BufferUtils}. */
     public static XrSpatialBoundsFrustumfANDROID create() {
-        ByteBuffer container = BufferUtils.createByteBuffer(SIZEOF);
+        var container = BufferUtils.createByteBuffer(SIZEOF);
         return new XrSpatialBoundsFrustumfANDROID(memAddress(container), container);
     }
 
@@ -196,7 +191,7 @@ public class XrSpatialBoundsFrustumfANDROID extends Struct<XrSpatialBoundsFrustu
      * @param capacity the buffer capacity
      */
     public static XrSpatialBoundsFrustumfANDROID.Buffer create(int capacity) {
-        ByteBuffer container = __create(capacity, SIZEOF);
+        var container = __create(capacity, SIZEOF);
         return new Buffer(memAddress(container), container, -1, 0, capacity, capacity);
     }
 
@@ -255,15 +250,15 @@ public class XrSpatialBoundsFrustumfANDROID extends Struct<XrSpatialBoundsFrustu
 
     // -----------------------------------
 
-    /** Unsafe version of {@link #type}. */
+    /** Unsafe version of {@link #type() type}. */
     public static int ntype(long struct) { return memGetInt(struct + XrSpatialBoundsFrustumfANDROID.TYPE); }
-    /** Unsafe version of {@link #next}. */
+    /** Unsafe version of {@link #next() next}. */
     public static long nnext(long struct) { return memGetAddress(struct + XrSpatialBoundsFrustumfANDROID.NEXT); }
-    /** Unsafe version of {@link #space}. */
+    /** Unsafe version of {@link #space() space}. */
     public static long nspace(long struct) { return memGetAddress(struct + XrSpatialBoundsFrustumfANDROID.SPACE); }
-    /** Unsafe version of {@link #time}. */
+    /** Unsafe version of {@link #time() time}. */
     public static long ntime(long struct) { return memGetLong(struct + XrSpatialBoundsFrustumfANDROID.TIME); }
-    /** Unsafe version of {@link #frustum}. */
+    /** Unsafe version of {@link #frustum() frustum}. */
     public static XrFrustumf nfrustum(long struct) { return XrFrustumf.create(struct + XrSpatialBoundsFrustumfANDROID.FRUSTUM); }
 
     /** Unsafe version of {@link #type(int) type}. */
@@ -330,17 +325,13 @@ public class XrSpatialBoundsFrustumfANDROID extends Struct<XrSpatialBoundsFrustu
         }
 
         /** @return the value of the {@code type} field. */
-        @NativeType("XrStructureType")
-        public int type() { return XrSpatialBoundsFrustumfANDROID.ntype(address()); }
+        public @NativeType("XrStructureType") int type() { return XrSpatialBoundsFrustumfANDROID.ntype(address()); }
         /** @return the value of the {@code next} field. */
-        @NativeType("void const *")
-        public long next() { return XrSpatialBoundsFrustumfANDROID.nnext(address()); }
+        public @NativeType("void const *") long next() { return XrSpatialBoundsFrustumfANDROID.nnext(address()); }
         /** @return the value of the {@code space} field. */
-        @NativeType("XrSpace")
-        public long space() { return XrSpatialBoundsFrustumfANDROID.nspace(address()); }
+        public @NativeType("XrSpace") long space() { return XrSpatialBoundsFrustumfANDROID.nspace(address()); }
         /** @return the value of the {@code time} field. */
-        @NativeType("XrTime")
-        public long time() { return XrSpatialBoundsFrustumfANDROID.ntime(address()); }
+        public @NativeType("XrTime") long time() { return XrSpatialBoundsFrustumfANDROID.ntime(address()); }
         /** @return a {@link XrFrustumf} view of the {@code frustum} field. */
         public XrFrustumf frustum() { return XrSpatialBoundsFrustumfANDROID.nfrustum(address()); }
 

@@ -14,7 +14,6 @@ import org.lwjgl.system.*;
 
 import static org.lwjgl.system.Checks.*;
 import static org.lwjgl.system.MemoryUtil.*;
-import static org.lwjgl.system.MemoryStack.*;
 
 /**
  * <pre>{@code
@@ -41,7 +40,7 @@ public class XrCreateCameraCaptureSessionCompletionBD extends Struct<XrCreateCam
         CAPTURESESSION;
 
     static {
-        Layout layout = __struct(
+        var layout = __struct(
             __member(4),
             __member(POINTER_SIZE),
             __member(4),
@@ -73,24 +72,21 @@ public class XrCreateCameraCaptureSessionCompletionBD extends Struct<XrCreateCam
      * <p>The created instance holds a strong reference to the container object.</p>
      */
     public XrCreateCameraCaptureSessionCompletionBD(ByteBuffer container) {
-        super(memAddress(container), __checkContainer(container, SIZEOF));
+        __checkContainer(container, SIZEOF);
+        super(memAddress(container), container);
     }
 
     @Override
     public int sizeof() { return SIZEOF; }
 
     /** @return the value of the {@code type} field. */
-    @NativeType("XrStructureType")
-    public int type() { return ntype(address()); }
+    public @NativeType("XrStructureType") int type() { return ntype(address()); }
     /** @return the value of the {@code next} field. */
-    @NativeType("void *")
-    public long next() { return nnext(address()); }
+    public @NativeType("void *") long next() { return nnext(address()); }
     /** @return the value of the {@code futureResult} field. */
-    @NativeType("XrResult")
-    public int futureResult() { return nfutureResult(address()); }
+    public @NativeType("XrResult") int futureResult() { return nfutureResult(address()); }
     /** @return the value of the {@code captureSession} field. */
-    @NativeType("XrCameraCaptureSessionBD")
-    public long captureSession() { return ncaptureSession(address()); }
+    public @NativeType("XrCameraCaptureSessionBD") long captureSession() { return ncaptureSession(address()); }
 
     /** Sets the specified value to the {@code type} field. */
     public XrCreateCameraCaptureSessionCompletionBD type(@NativeType("XrStructureType") int value) { ntype(address(), value); return this; }
@@ -114,7 +110,6 @@ public class XrCreateCameraCaptureSessionCompletionBD extends Struct<XrCreateCam
         next(next);
         futureResult(futureResult);
         captureSession(captureSession);
-
         return this;
     }
 
@@ -144,7 +139,7 @@ public class XrCreateCameraCaptureSessionCompletionBD extends Struct<XrCreateCam
 
     /** Returns a new {@code XrCreateCameraCaptureSessionCompletionBD} instance allocated with {@link BufferUtils}. */
     public static XrCreateCameraCaptureSessionCompletionBD create() {
-        ByteBuffer container = BufferUtils.createByteBuffer(SIZEOF);
+        var container = BufferUtils.createByteBuffer(SIZEOF);
         return new XrCreateCameraCaptureSessionCompletionBD(memAddress(container), container);
     }
 
@@ -187,7 +182,7 @@ public class XrCreateCameraCaptureSessionCompletionBD extends Struct<XrCreateCam
      * @param capacity the buffer capacity
      */
     public static XrCreateCameraCaptureSessionCompletionBD.Buffer create(int capacity) {
-        ByteBuffer container = __create(capacity, SIZEOF);
+        var container = __create(capacity, SIZEOF);
         return new Buffer(memAddress(container), container, -1, 0, capacity, capacity);
     }
 
@@ -251,13 +246,13 @@ public class XrCreateCameraCaptureSessionCompletionBD extends Struct<XrCreateCam
 
     // -----------------------------------
 
-    /** Unsafe version of {@link #type}. */
+    /** Unsafe version of {@link #type() type}. */
     public static int ntype(long struct) { return memGetInt(struct + XrCreateCameraCaptureSessionCompletionBD.TYPE); }
-    /** Unsafe version of {@link #next}. */
+    /** Unsafe version of {@link #next() next}. */
     public static long nnext(long struct) { return memGetAddress(struct + XrCreateCameraCaptureSessionCompletionBD.NEXT); }
-    /** Unsafe version of {@link #futureResult}. */
+    /** Unsafe version of {@link #futureResult() futureResult}. */
     public static int nfutureResult(long struct) { return memGetInt(struct + XrCreateCameraCaptureSessionCompletionBD.FUTURERESULT); }
-    /** Unsafe version of {@link #captureSession}. */
+    /** Unsafe version of {@link #captureSession() captureSession}. */
     public static long ncaptureSession(long struct) { return memGetAddress(struct + XrCreateCameraCaptureSessionCompletionBD.CAPTURESESSION); }
 
     /** Unsafe version of {@link #type(int) type}. */
@@ -322,17 +317,13 @@ public class XrCreateCameraCaptureSessionCompletionBD extends Struct<XrCreateCam
         }
 
         /** @return the value of the {@code type} field. */
-        @NativeType("XrStructureType")
-        public int type() { return XrCreateCameraCaptureSessionCompletionBD.ntype(address()); }
+        public @NativeType("XrStructureType") int type() { return XrCreateCameraCaptureSessionCompletionBD.ntype(address()); }
         /** @return the value of the {@code next} field. */
-        @NativeType("void *")
-        public long next() { return XrCreateCameraCaptureSessionCompletionBD.nnext(address()); }
+        public @NativeType("void *") long next() { return XrCreateCameraCaptureSessionCompletionBD.nnext(address()); }
         /** @return the value of the {@code futureResult} field. */
-        @NativeType("XrResult")
-        public int futureResult() { return XrCreateCameraCaptureSessionCompletionBD.nfutureResult(address()); }
+        public @NativeType("XrResult") int futureResult() { return XrCreateCameraCaptureSessionCompletionBD.nfutureResult(address()); }
         /** @return the value of the {@code captureSession} field. */
-        @NativeType("XrCameraCaptureSessionBD")
-        public long captureSession() { return XrCreateCameraCaptureSessionCompletionBD.ncaptureSession(address()); }
+        public @NativeType("XrCameraCaptureSessionBD") long captureSession() { return XrCreateCameraCaptureSessionCompletionBD.ncaptureSession(address()); }
 
         /** Sets the specified value to the {@code type} field. */
         public XrCreateCameraCaptureSessionCompletionBD.Buffer type(@NativeType("XrStructureType") int value) { XrCreateCameraCaptureSessionCompletionBD.ntype(address(), value); return this; }

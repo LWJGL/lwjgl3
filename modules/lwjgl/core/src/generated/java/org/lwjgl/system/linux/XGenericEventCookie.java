@@ -14,7 +14,6 @@ import org.lwjgl.system.*;
 
 import static org.lwjgl.system.Checks.*;
 import static org.lwjgl.system.MemoryUtil.*;
-import static org.lwjgl.system.MemoryStack.*;
 
 /**
  * <pre>{@code
@@ -49,7 +48,7 @@ public class XGenericEventCookie extends Struct<XGenericEventCookie> implements 
         DATA;
 
     static {
-        Layout layout = __struct(
+        var layout = __struct(
             __member(4),
             __member(CLONG_SIZE),
             __member(4),
@@ -89,7 +88,8 @@ public class XGenericEventCookie extends Struct<XGenericEventCookie> implements 
      * <p>The created instance holds a strong reference to the container object.</p>
      */
     public XGenericEventCookie(ByteBuffer container) {
-        super(memAddress(container), __checkContainer(container, SIZEOF));
+        __checkContainer(container, SIZEOF);
+        super(memAddress(container), container);
     }
 
     @Override
@@ -98,24 +98,19 @@ public class XGenericEventCookie extends Struct<XGenericEventCookie> implements 
     /** @return the value of the {@code type} field. */
     public int type() { return ntype(address()); }
     /** @return the value of the {@code serial} field. */
-    @NativeType("unsigned long")
-    public long serial() { return nserial(address()); }
+    public @NativeType("unsigned long") long serial() { return nserial(address()); }
     /** @return the value of the {@code send_event} field. */
-    @NativeType("Bool")
-    public boolean send_event() { return nsend_event(address()) != 0; }
+    public @NativeType("Bool") boolean send_event() { return nsend_event(address()) != 0; }
     /** @return the value of the {@code display} field. */
-    @NativeType("Display *")
-    public long display() { return ndisplay(address()); }
+    public @NativeType("Display *") long display() { return ndisplay(address()); }
     /** @return the value of the {@code extension} field. */
     public int extension() { return nextension(address()); }
     /** @return the value of the {@code evtype} field. */
     public int evtype() { return nevtype(address()); }
     /** @return the value of the {@code cookie} field. */
-    @NativeType("unsigned int")
-    public int cookie() { return ncookie(address()); }
+    public @NativeType("unsigned int") int cookie() { return ncookie(address()); }
     /** @return a {@link ByteBuffer} view of the data pointed to by the {@code data} field. */
-    @NativeType("void *")
-    public ByteBuffer data(int capacity) { return ndata(address(), capacity); }
+    public @NativeType("void *") ByteBuffer data(int capacity) { return ndata(address(), capacity); }
 
     /** Sets the specified value to the {@code type} field. */
     public XGenericEventCookie type(int value) { ntype(address(), value); return this; }
@@ -153,7 +148,6 @@ public class XGenericEventCookie extends Struct<XGenericEventCookie> implements 
         evtype(evtype);
         cookie(cookie);
         data(data);
-
         return this;
     }
 
@@ -183,7 +177,7 @@ public class XGenericEventCookie extends Struct<XGenericEventCookie> implements 
 
     /** Returns a new {@code XGenericEventCookie} instance allocated with {@link BufferUtils}. */
     public static XGenericEventCookie create() {
-        ByteBuffer container = BufferUtils.createByteBuffer(SIZEOF);
+        var container = BufferUtils.createByteBuffer(SIZEOF);
         return new XGenericEventCookie(memAddress(container), container);
     }
 
@@ -221,7 +215,7 @@ public class XGenericEventCookie extends Struct<XGenericEventCookie> implements 
      * @param capacity the buffer capacity
      */
     public static XGenericEventCookie.Buffer create(int capacity) {
-        ByteBuffer container = __create(capacity, SIZEOF);
+        var container = __create(capacity, SIZEOF);
         return new Buffer(memAddress(container), container, -1, 0, capacity, capacity);
     }
 
@@ -280,19 +274,19 @@ public class XGenericEventCookie extends Struct<XGenericEventCookie> implements 
 
     // -----------------------------------
 
-    /** Unsafe version of {@link #type}. */
+    /** Unsafe version of {@link #type() type}. */
     public static int ntype(long struct) { return memGetInt(struct + XGenericEventCookie.TYPE); }
-    /** Unsafe version of {@link #serial}. */
-    public static long nserial(long struct) { return memGetCLong(struct + XGenericEventCookie.SERIAL); }
-    /** Unsafe version of {@link #send_event}. */
+    /** Unsafe version of {@link #serial() serial}. */
+    public static long nserial(long struct) { return memGetCULong(struct + XGenericEventCookie.SERIAL); }
+    /** Unsafe version of {@link #send_event() send_event}. */
     public static int nsend_event(long struct) { return memGetInt(struct + XGenericEventCookie.SEND_EVENT); }
-    /** Unsafe version of {@link #display}. */
+    /** Unsafe version of {@link #display() display}. */
     public static long ndisplay(long struct) { return memGetAddress(struct + XGenericEventCookie.DISPLAY); }
-    /** Unsafe version of {@link #extension}. */
+    /** Unsafe version of {@link #extension() extension}. */
     public static int nextension(long struct) { return memGetInt(struct + XGenericEventCookie.EXTENSION); }
-    /** Unsafe version of {@link #evtype}. */
+    /** Unsafe version of {@link #evtype() evtype}. */
     public static int nevtype(long struct) { return memGetInt(struct + XGenericEventCookie.EVTYPE); }
-    /** Unsafe version of {@link #cookie}. */
+    /** Unsafe version of {@link #cookie() cookie}. */
     public static int ncookie(long struct) { return memGetInt(struct + XGenericEventCookie.COOKIE); }
     /** Unsafe version of {@link #data(int) data}. */
     public static ByteBuffer ndata(long struct, int capacity) { return memByteBuffer(memGetAddress(struct + XGenericEventCookie.DATA), capacity); }
@@ -370,24 +364,19 @@ public class XGenericEventCookie extends Struct<XGenericEventCookie> implements 
         /** @return the value of the {@code type} field. */
         public int type() { return XGenericEventCookie.ntype(address()); }
         /** @return the value of the {@code serial} field. */
-        @NativeType("unsigned long")
-        public long serial() { return XGenericEventCookie.nserial(address()); }
+        public @NativeType("unsigned long") long serial() { return XGenericEventCookie.nserial(address()); }
         /** @return the value of the {@code send_event} field. */
-        @NativeType("Bool")
-        public boolean send_event() { return XGenericEventCookie.nsend_event(address()) != 0; }
+        public @NativeType("Bool") boolean send_event() { return XGenericEventCookie.nsend_event(address()) != 0; }
         /** @return the value of the {@code display} field. */
-        @NativeType("Display *")
-        public long display() { return XGenericEventCookie.ndisplay(address()); }
+        public @NativeType("Display *") long display() { return XGenericEventCookie.ndisplay(address()); }
         /** @return the value of the {@code extension} field. */
         public int extension() { return XGenericEventCookie.nextension(address()); }
         /** @return the value of the {@code evtype} field. */
         public int evtype() { return XGenericEventCookie.nevtype(address()); }
         /** @return the value of the {@code cookie} field. */
-        @NativeType("unsigned int")
-        public int cookie() { return XGenericEventCookie.ncookie(address()); }
+        public @NativeType("unsigned int") int cookie() { return XGenericEventCookie.ncookie(address()); }
         /** @return a {@link ByteBuffer} view of the data pointed to by the {@code data} field. */
-        @NativeType("void *")
-        public ByteBuffer data(int capacity) { return XGenericEventCookie.ndata(address(), capacity); }
+        public @NativeType("void *") ByteBuffer data(int capacity) { return XGenericEventCookie.ndata(address(), capacity); }
 
         /** Sets the specified value to the {@code type} field. */
         public XGenericEventCookie.Buffer type(int value) { XGenericEventCookie.ntype(address(), value); return this; }

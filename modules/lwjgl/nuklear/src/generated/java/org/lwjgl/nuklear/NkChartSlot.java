@@ -54,7 +54,7 @@ public class NkChartSlot extends Struct<NkChartSlot> {
         NkColor.createSafe(NULL);
         NkVec2.createSafe(NULL);
 
-        Layout layout = __struct(
+        var layout = __struct(
             __member(4),
             __member(NkColor.SIZEOF, NkColor.ALIGNOF),
             __member(NkColor.SIZEOF, NkColor.ALIGNOF),
@@ -98,21 +98,19 @@ public class NkChartSlot extends Struct<NkChartSlot> {
      * <p>The created instance holds a strong reference to the container object.</p>
      */
     public NkChartSlot(ByteBuffer container) {
-        super(memAddress(container), __checkContainer(container, SIZEOF));
+        __checkContainer(container, SIZEOF);
+        super(memAddress(container), container);
     }
 
     @Override
     public int sizeof() { return SIZEOF; }
 
     /** @return the value of the {@code type} field. */
-    @NativeType("enum nk_chart_type")
-    public int type() { return ntype(address()); }
+    public @NativeType("enum nk_chart_type") int type() { return ntype(address()); }
     /** @return a {@link NkColor} view of the {@code color} field. */
-    @NativeType("struct nk_color")
-    public NkColor color() { return ncolor(address()); }
+    public @NativeType("struct nk_color") NkColor color() { return ncolor(address()); }
     /** @return a {@link NkColor} view of the {@code highlight} field. */
-    @NativeType("struct nk_color")
-    public NkColor highlight() { return nhighlight(address()); }
+    public @NativeType("struct nk_color") NkColor highlight() { return nhighlight(address()); }
     /** @return the value of the {@code min} field. */
     public float min() { return nmin(address()); }
     /** @return the value of the {@code max} field. */
@@ -122,13 +120,11 @@ public class NkChartSlot extends Struct<NkChartSlot> {
     /** @return the value of the {@code count} field. */
     public int count() { return ncount(address()); }
     /** @return a {@link NkVec2} view of the {@code last} field. */
-    @NativeType("struct nk_vec2")
-    public NkVec2 last() { return nlast(address()); }
+    public @NativeType("struct nk_vec2") NkVec2 last() { return nlast(address()); }
     /** @return the value of the {@code index} field. */
     public int index() { return nindex(address()); }
     /** @return the value of the {@code show_markers} field. */
-    @NativeType("nk_bool")
-    public boolean show_markers() { return nshow_markers(address()); }
+    public @NativeType("nk_bool") boolean show_markers() { return nshow_markers(address()); }
 
     // -----------------------------------
 
@@ -159,25 +155,25 @@ public class NkChartSlot extends Struct<NkChartSlot> {
 
     // -----------------------------------
 
-    /** Unsafe version of {@link #type}. */
+    /** Unsafe version of {@link #type() type}. */
     public static int ntype(long struct) { return memGetInt(struct + NkChartSlot.TYPE); }
-    /** Unsafe version of {@link #color}. */
+    /** Unsafe version of {@link #color() color}. */
     public static NkColor ncolor(long struct) { return NkColor.create(struct + NkChartSlot.COLOR); }
-    /** Unsafe version of {@link #highlight}. */
+    /** Unsafe version of {@link #highlight() highlight}. */
     public static NkColor nhighlight(long struct) { return NkColor.create(struct + NkChartSlot.HIGHLIGHT); }
-    /** Unsafe version of {@link #min}. */
+    /** Unsafe version of {@link #min() min}. */
     public static float nmin(long struct) { return memGetFloat(struct + NkChartSlot.MIN); }
-    /** Unsafe version of {@link #max}. */
+    /** Unsafe version of {@link #max() max}. */
     public static float nmax(long struct) { return memGetFloat(struct + NkChartSlot.MAX); }
-    /** Unsafe version of {@link #range}. */
+    /** Unsafe version of {@link #range() range}. */
     public static float nrange(long struct) { return memGetFloat(struct + NkChartSlot.RANGE); }
-    /** Unsafe version of {@link #count}. */
+    /** Unsafe version of {@link #count() count}. */
     public static int ncount(long struct) { return memGetInt(struct + NkChartSlot.COUNT); }
-    /** Unsafe version of {@link #last}. */
+    /** Unsafe version of {@link #last() last}. */
     public static NkVec2 nlast(long struct) { return NkVec2.create(struct + NkChartSlot.LAST); }
-    /** Unsafe version of {@link #index}. */
+    /** Unsafe version of {@link #index() index}. */
     public static int nindex(long struct) { return memGetInt(struct + NkChartSlot.INDEX); }
-    /** Unsafe version of {@link #show_markers}. */
+    /** Unsafe version of {@link #show_markers() show_markers}. */
     public static boolean nshow_markers(long struct) { return memGetByte(struct + NkChartSlot.SHOW_MARKERS) != 0; }
 
     // -----------------------------------
@@ -224,14 +220,11 @@ public class NkChartSlot extends Struct<NkChartSlot> {
         }
 
         /** @return the value of the {@code type} field. */
-        @NativeType("enum nk_chart_type")
-        public int type() { return NkChartSlot.ntype(address()); }
+        public @NativeType("enum nk_chart_type") int type() { return NkChartSlot.ntype(address()); }
         /** @return a {@link NkColor} view of the {@code color} field. */
-        @NativeType("struct nk_color")
-        public NkColor color() { return NkChartSlot.ncolor(address()); }
+        public @NativeType("struct nk_color") NkColor color() { return NkChartSlot.ncolor(address()); }
         /** @return a {@link NkColor} view of the {@code highlight} field. */
-        @NativeType("struct nk_color")
-        public NkColor highlight() { return NkChartSlot.nhighlight(address()); }
+        public @NativeType("struct nk_color") NkColor highlight() { return NkChartSlot.nhighlight(address()); }
         /** @return the value of the {@code min} field. */
         public float min() { return NkChartSlot.nmin(address()); }
         /** @return the value of the {@code max} field. */
@@ -241,13 +234,11 @@ public class NkChartSlot extends Struct<NkChartSlot> {
         /** @return the value of the {@code count} field. */
         public int count() { return NkChartSlot.ncount(address()); }
         /** @return a {@link NkVec2} view of the {@code last} field. */
-        @NativeType("struct nk_vec2")
-        public NkVec2 last() { return NkChartSlot.nlast(address()); }
+        public @NativeType("struct nk_vec2") NkVec2 last() { return NkChartSlot.nlast(address()); }
         /** @return the value of the {@code index} field. */
         public int index() { return NkChartSlot.nindex(address()); }
         /** @return the value of the {@code show_markers} field. */
-        @NativeType("nk_bool")
-        public boolean show_markers() { return NkChartSlot.nshow_markers(address()); }
+        public @NativeType("nk_bool") boolean show_markers() { return NkChartSlot.nshow_markers(address()); }
 
     }
 

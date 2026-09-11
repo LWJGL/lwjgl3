@@ -13,14 +13,13 @@ import org.lwjgl.*;
 import org.lwjgl.system.*;
 
 import static org.lwjgl.system.MemoryUtil.*;
-import static org.lwjgl.system.MemoryStack.*;
 
 /**
  * <pre><code>
  * struct SQL_INTERVAL_STRUCT {
  *     SQLINTERVAL interval_type;
  *     SQLSMALLINT interval_sign;
- *     struct {
+ *     union {
  *         {@link SQL_YEAR_MONTH_STRUCT SQL_YEAR_MONTH_STRUCT} year_month;
  *         {@link SQL_DAY_SECOND_STRUCT SQL_DAY_SECOND_STRUCT} day_second;
  *     } intval;
@@ -43,10 +42,10 @@ public class SQL_INTERVAL_STRUCT extends Struct<SQL_INTERVAL_STRUCT> implements 
             INTVAL_DAY_SECOND;
 
     static {
-        Layout layout = __struct(
+        var layout = __struct(
             __member(4),
             __member(2),
-            __struct(
+            __union(
                 __member(SQL_YEAR_MONTH_STRUCT.SIZEOF, SQL_YEAR_MONTH_STRUCT.ALIGNOF),
                 __member(SQL_DAY_SECOND_STRUCT.SIZEOF, SQL_DAY_SECOND_STRUCT.ALIGNOF)
             )
@@ -78,18 +77,17 @@ public class SQL_INTERVAL_STRUCT extends Struct<SQL_INTERVAL_STRUCT> implements 
      * <p>The created instance holds a strong reference to the container object.</p>
      */
     public SQL_INTERVAL_STRUCT(ByteBuffer container) {
-        super(memAddress(container), __checkContainer(container, SIZEOF));
+        __checkContainer(container, SIZEOF);
+        super(memAddress(container), container);
     }
 
     @Override
     public int sizeof() { return SIZEOF; }
 
     /** @return the value of the {@code interval_type} field. */
-    @NativeType("SQLINTERVAL")
-    public int interval_type() { return ninterval_type(address()); }
+    public @NativeType("SQLINTERVAL") int interval_type() { return ninterval_type(address()); }
     /** @return the value of the {@code interval_sign} field. */
-    @NativeType("SQLSMALLINT")
-    public short interval_sign() { return ninterval_sign(address()); }
+    public @NativeType("SQLSMALLINT") short interval_sign() { return ninterval_sign(address()); }
     /** @return a {@link SQL_YEAR_MONTH_STRUCT} view of the {@code intval.year_month} field. */
     public SQL_YEAR_MONTH_STRUCT intval_year_month() { return nintval_year_month(address()); }
     /** @return a {@link SQL_DAY_SECOND_STRUCT} view of the {@code intval.day_second} field. */
@@ -107,21 +105,6 @@ public class SQL_INTERVAL_STRUCT extends Struct<SQL_INTERVAL_STRUCT> implements 
     public SQL_INTERVAL_STRUCT intval_day_second(SQL_DAY_SECOND_STRUCT value) { nintval_day_second(address(), value); return this; }
     /** Passes the {@code day_second} field to the specified {@link java.util.function.Consumer Consumer}. */
     public SQL_INTERVAL_STRUCT intval_day_second(java.util.function.Consumer<SQL_DAY_SECOND_STRUCT> consumer) { consumer.accept(intval_day_second()); return this; }
-
-    /** Initializes this struct with the specified values. */
-    public SQL_INTERVAL_STRUCT set(
-        int interval_type,
-        short interval_sign,
-        SQL_YEAR_MONTH_STRUCT intval_year_month,
-        SQL_DAY_SECOND_STRUCT intval_day_second
-    ) {
-        interval_type(interval_type);
-        interval_sign(interval_sign);
-        intval_year_month(intval_year_month);
-        intval_day_second(intval_day_second);
-
-        return this;
-    }
 
     /**
      * Copies the specified struct data to this struct.
@@ -149,7 +132,7 @@ public class SQL_INTERVAL_STRUCT extends Struct<SQL_INTERVAL_STRUCT> implements 
 
     /** Returns a new {@code SQL_INTERVAL_STRUCT} instance allocated with {@link BufferUtils}. */
     public static SQL_INTERVAL_STRUCT create() {
-        ByteBuffer container = BufferUtils.createByteBuffer(SIZEOF);
+        var container = BufferUtils.createByteBuffer(SIZEOF);
         return new SQL_INTERVAL_STRUCT(memAddress(container), container);
     }
 
@@ -187,7 +170,7 @@ public class SQL_INTERVAL_STRUCT extends Struct<SQL_INTERVAL_STRUCT> implements 
      * @param capacity the buffer capacity
      */
     public static SQL_INTERVAL_STRUCT.Buffer create(int capacity) {
-        ByteBuffer container = __create(capacity, SIZEOF);
+        var container = __create(capacity, SIZEOF);
         return new Buffer(memAddress(container), container, -1, 0, capacity, capacity);
     }
 
@@ -246,13 +229,13 @@ public class SQL_INTERVAL_STRUCT extends Struct<SQL_INTERVAL_STRUCT> implements 
 
     // -----------------------------------
 
-    /** Unsafe version of {@link #interval_type}. */
+    /** Unsafe version of {@link #interval_type() interval_type}. */
     public static int ninterval_type(long struct) { return memGetInt(struct + SQL_INTERVAL_STRUCT.INTERVAL_TYPE); }
-    /** Unsafe version of {@link #interval_sign}. */
+    /** Unsafe version of {@link #interval_sign() interval_sign}. */
     public static short ninterval_sign(long struct) { return memGetShort(struct + SQL_INTERVAL_STRUCT.INTERVAL_SIGN); }
-    /** Unsafe version of {@link #intval_year_month}. */
+    /** Unsafe version of {@link #intval_year_month() intval_year_month}. */
     public static SQL_YEAR_MONTH_STRUCT nintval_year_month(long struct) { return SQL_YEAR_MONTH_STRUCT.create(struct + SQL_INTERVAL_STRUCT.INTVAL_YEAR_MONTH); }
-    /** Unsafe version of {@link #intval_day_second}. */
+    /** Unsafe version of {@link #intval_day_second() intval_day_second}. */
     public static SQL_DAY_SECOND_STRUCT nintval_day_second(long struct) { return SQL_DAY_SECOND_STRUCT.create(struct + SQL_INTERVAL_STRUCT.INTVAL_DAY_SECOND); }
 
     /** Unsafe version of {@link #interval_type(int) interval_type}. */
@@ -308,11 +291,9 @@ public class SQL_INTERVAL_STRUCT extends Struct<SQL_INTERVAL_STRUCT> implements 
         }
 
         /** @return the value of the {@code interval_type} field. */
-        @NativeType("SQLINTERVAL")
-        public int interval_type() { return SQL_INTERVAL_STRUCT.ninterval_type(address()); }
+        public @NativeType("SQLINTERVAL") int interval_type() { return SQL_INTERVAL_STRUCT.ninterval_type(address()); }
         /** @return the value of the {@code interval_sign} field. */
-        @NativeType("SQLSMALLINT")
-        public short interval_sign() { return SQL_INTERVAL_STRUCT.ninterval_sign(address()); }
+        public @NativeType("SQLSMALLINT") short interval_sign() { return SQL_INTERVAL_STRUCT.ninterval_sign(address()); }
         /** @return a {@link SQL_YEAR_MONTH_STRUCT} view of the {@code intval.year_month} field. */
         public SQL_YEAR_MONTH_STRUCT intval_year_month() { return SQL_INTERVAL_STRUCT.nintval_year_month(address()); }
         /** @return a {@link SQL_DAY_SECOND_STRUCT} view of the {@code intval.day_second} field. */

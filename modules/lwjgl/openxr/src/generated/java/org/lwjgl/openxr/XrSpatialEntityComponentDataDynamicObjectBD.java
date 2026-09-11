@@ -13,7 +13,6 @@ import org.lwjgl.*;
 import org.lwjgl.system.*;
 
 import static org.lwjgl.system.MemoryUtil.*;
-import static org.lwjgl.system.MemoryStack.*;
 
 /**
  * <pre><code>
@@ -40,7 +39,7 @@ public class XrSpatialEntityComponentDataDynamicObjectBD extends Struct<XrSpatia
     static {
         XrDynamicObjectDataBD.createSafe(NULL);
 
-        Layout layout = __struct(
+        var layout = __struct(
             __member(4),
             __member(POINTER_SIZE),
             __member(XrDynamicObjectDataBD.SIZEOF, XrDynamicObjectDataBD.ALIGNOF)
@@ -70,18 +69,17 @@ public class XrSpatialEntityComponentDataDynamicObjectBD extends Struct<XrSpatia
      * <p>The created instance holds a strong reference to the container object.</p>
      */
     public XrSpatialEntityComponentDataDynamicObjectBD(ByteBuffer container) {
-        super(memAddress(container), __checkContainer(container, SIZEOF));
+        __checkContainer(container, SIZEOF);
+        super(memAddress(container), container);
     }
 
     @Override
     public int sizeof() { return SIZEOF; }
 
     /** @return the value of the {@code type} field. */
-    @NativeType("XrStructureType")
-    public int type() { return ntype(address()); }
+    public @NativeType("XrStructureType") int type() { return ntype(address()); }
     /** @return the value of the {@code next} field. */
-    @NativeType("void *")
-    public long next() { return nnext(address()); }
+    public @NativeType("void *") long next() { return nnext(address()); }
     /** @return a {@link XrDynamicObjectDataBD} view of the {@code data} field. */
     public XrDynamicObjectDataBD data() { return ndata(address()); }
 
@@ -105,7 +103,6 @@ public class XrSpatialEntityComponentDataDynamicObjectBD extends Struct<XrSpatia
         type(type);
         next(next);
         data(data);
-
         return this;
     }
 
@@ -135,7 +132,7 @@ public class XrSpatialEntityComponentDataDynamicObjectBD extends Struct<XrSpatia
 
     /** Returns a new {@code XrSpatialEntityComponentDataDynamicObjectBD} instance allocated with {@link BufferUtils}. */
     public static XrSpatialEntityComponentDataDynamicObjectBD create() {
-        ByteBuffer container = BufferUtils.createByteBuffer(SIZEOF);
+        var container = BufferUtils.createByteBuffer(SIZEOF);
         return new XrSpatialEntityComponentDataDynamicObjectBD(memAddress(container), container);
     }
 
@@ -173,7 +170,7 @@ public class XrSpatialEntityComponentDataDynamicObjectBD extends Struct<XrSpatia
      * @param capacity the buffer capacity
      */
     public static XrSpatialEntityComponentDataDynamicObjectBD.Buffer create(int capacity) {
-        ByteBuffer container = __create(capacity, SIZEOF);
+        var container = __create(capacity, SIZEOF);
         return new Buffer(memAddress(container), container, -1, 0, capacity, capacity);
     }
 
@@ -232,11 +229,11 @@ public class XrSpatialEntityComponentDataDynamicObjectBD extends Struct<XrSpatia
 
     // -----------------------------------
 
-    /** Unsafe version of {@link #type}. */
+    /** Unsafe version of {@link #type() type}. */
     public static int ntype(long struct) { return memGetInt(struct + XrSpatialEntityComponentDataDynamicObjectBD.TYPE); }
-    /** Unsafe version of {@link #next}. */
+    /** Unsafe version of {@link #next() next}. */
     public static long nnext(long struct) { return memGetAddress(struct + XrSpatialEntityComponentDataDynamicObjectBD.NEXT); }
-    /** Unsafe version of {@link #data}. */
+    /** Unsafe version of {@link #data() data}. */
     public static XrDynamicObjectDataBD ndata(long struct) { return XrDynamicObjectDataBD.create(struct + XrSpatialEntityComponentDataDynamicObjectBD.DATA); }
 
     /** Unsafe version of {@link #type(int) type}. */
@@ -290,11 +287,9 @@ public class XrSpatialEntityComponentDataDynamicObjectBD extends Struct<XrSpatia
         }
 
         /** @return the value of the {@code type} field. */
-        @NativeType("XrStructureType")
-        public int type() { return XrSpatialEntityComponentDataDynamicObjectBD.ntype(address()); }
+        public @NativeType("XrStructureType") int type() { return XrSpatialEntityComponentDataDynamicObjectBD.ntype(address()); }
         /** @return the value of the {@code next} field. */
-        @NativeType("void *")
-        public long next() { return XrSpatialEntityComponentDataDynamicObjectBD.nnext(address()); }
+        public @NativeType("void *") long next() { return XrSpatialEntityComponentDataDynamicObjectBD.nnext(address()); }
         /** @return a {@link XrDynamicObjectDataBD} view of the {@code data} field. */
         public XrDynamicObjectDataBD data() { return XrSpatialEntityComponentDataDynamicObjectBD.ndata(address()); }
 

@@ -37,7 +37,7 @@ public class AIColor3D extends Struct<AIColor3D> {
         B;
 
     static {
-        Layout layout = __struct(
+        var layout = __struct(
             __member(4),
             __member(4),
             __member(4)
@@ -67,7 +67,8 @@ public class AIColor3D extends Struct<AIColor3D> {
      * <p>The created instance holds a strong reference to the container object.</p>
      */
     public AIColor3D(ByteBuffer container) {
-        super(memAddress(container), __checkContainer(container, SIZEOF));
+        __checkContainer(container, SIZEOF);
+        super(memAddress(container), container);
     }
 
     @Override
@@ -109,11 +110,11 @@ public class AIColor3D extends Struct<AIColor3D> {
 
     // -----------------------------------
 
-    /** Unsafe version of {@link #r}. */
+    /** Unsafe version of {@link #r() r}. */
     public static float nr(long struct) { return memGetFloat(struct + AIColor3D.R); }
-    /** Unsafe version of {@link #g}. */
+    /** Unsafe version of {@link #g() g}. */
     public static float ng(long struct) { return memGetFloat(struct + AIColor3D.G); }
-    /** Unsafe version of {@link #b}. */
+    /** Unsafe version of {@link #b() b}. */
     public static float nb(long struct) { return memGetFloat(struct + AIColor3D.B); }
 
     // -----------------------------------

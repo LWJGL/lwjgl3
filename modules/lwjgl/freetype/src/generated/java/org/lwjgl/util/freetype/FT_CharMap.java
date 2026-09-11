@@ -39,7 +39,7 @@ public class FT_CharMap extends Struct<FT_CharMap> {
         ENCODING_ID;
 
     static {
-        Layout layout = __struct(
+        var layout = __struct(
             __member(POINTER_SIZE),
             __member(4),
             __member(2),
@@ -71,7 +71,8 @@ public class FT_CharMap extends Struct<FT_CharMap> {
      * <p>The created instance holds a strong reference to the container object.</p>
      */
     public FT_CharMap(ByteBuffer container) {
-        super(memAddress(container), __checkContainer(container, SIZEOF));
+        __checkContainer(container, SIZEOF);
+        super(memAddress(container), container);
     }
 
     @Override
@@ -80,14 +81,11 @@ public class FT_CharMap extends Struct<FT_CharMap> {
     /** @return a {@link FT_Face} view of the struct pointed to by the {@code face} field. */
     public FT_Face face() { return nface(address()); }
     /** @return the value of the {@code encoding} field. */
-    @NativeType("FT_Encoding")
-    public int encoding() { return nencoding(address()); }
+    public @NativeType("FT_Encoding") int encoding() { return nencoding(address()); }
     /** @return the value of the {@code platform_id} field. */
-    @NativeType("FT_UShort")
-    public short platform_id() { return nplatform_id(address()); }
+    public @NativeType("FT_UShort") short platform_id() { return nplatform_id(address()); }
     /** @return the value of the {@code encoding_id} field. */
-    @NativeType("FT_UShort")
-    public short encoding_id() { return nencoding_id(address()); }
+    public @NativeType("FT_UShort") short encoding_id() { return nencoding_id(address()); }
 
     // -----------------------------------
 
@@ -118,13 +116,13 @@ public class FT_CharMap extends Struct<FT_CharMap> {
 
     // -----------------------------------
 
-    /** Unsafe version of {@link #face}. */
+    /** Unsafe version of {@link #face() face}. */
     public static FT_Face nface(long struct) { return FT_Face.create(memGetAddress(struct + FT_CharMap.FACE)); }
-    /** Unsafe version of {@link #encoding}. */
+    /** Unsafe version of {@link #encoding() encoding}. */
     public static int nencoding(long struct) { return memGetInt(struct + FT_CharMap.ENCODING); }
-    /** Unsafe version of {@link #platform_id}. */
+    /** Unsafe version of {@link #platform_id() platform_id}. */
     public static short nplatform_id(long struct) { return memGetShort(struct + FT_CharMap.PLATFORM_ID); }
-    /** Unsafe version of {@link #encoding_id}. */
+    /** Unsafe version of {@link #encoding_id() encoding_id}. */
     public static short nencoding_id(long struct) { return memGetShort(struct + FT_CharMap.ENCODING_ID); }
 
     // -----------------------------------
@@ -173,14 +171,11 @@ public class FT_CharMap extends Struct<FT_CharMap> {
         /** @return a {@link FT_Face} view of the struct pointed to by the {@code face} field. */
         public FT_Face face() { return FT_CharMap.nface(address()); }
         /** @return the value of the {@code encoding} field. */
-        @NativeType("FT_Encoding")
-        public int encoding() { return FT_CharMap.nencoding(address()); }
+        public @NativeType("FT_Encoding") int encoding() { return FT_CharMap.nencoding(address()); }
         /** @return the value of the {@code platform_id} field. */
-        @NativeType("FT_UShort")
-        public short platform_id() { return FT_CharMap.nplatform_id(address()); }
+        public @NativeType("FT_UShort") short platform_id() { return FT_CharMap.nplatform_id(address()); }
         /** @return the value of the {@code encoding_id} field. */
-        @NativeType("FT_UShort")
-        public short encoding_id() { return FT_CharMap.nencoding_id(address()); }
+        public @NativeType("FT_UShort") short encoding_id() { return FT_CharMap.nencoding_id(address()); }
 
     }
 

@@ -5,19 +5,29 @@
  */
 package org.lwjgl.openxr;
 
+import java.lang.foreign.*;
 import java.nio.*;
 
 import org.lwjgl.*;
-
 import org.lwjgl.system.*;
+import org.lwjgl.system.ffm.*;
 
 import static org.lwjgl.system.Checks.*;
-import static org.lwjgl.system.JNI.*;
 import static org.lwjgl.system.MemoryUtil.*;
-
-import org.lwjgl.vulkan.*;
+import static org.lwjgl.system.ffm.FFM.*;
 
 public class KHRVulkanEnable2 {
+
+    public static final Binding $ = ffmGenerate(Binding.class, XR.LIBRARY_CONFIG);
+
+    @FFMFunctionAddress
+    @FFMPrefix("xr")
+    public interface Binding {
+        int CreateVulkanInstanceKHR(MemorySegment __functionAddress, @FFMPointer long instance, @FFMPointer long createInfo, @FFMPointer long vulkanInstance, @FFMPointer long vulkanResult);
+        int CreateVulkanDeviceKHR(MemorySegment __functionAddress, @FFMPointer long instance, @FFMPointer long createInfo, @FFMPointer long vulkanDevice, @FFMPointer long vulkanResult);
+        int GetVulkanGraphicsDevice2KHR(MemorySegment __functionAddress, @FFMPointer long instance, @FFMPointer long getInfo, @FFMPointer long vulkanPhysicalDevice);
+        int GetVulkanGraphicsRequirements2KHR(MemorySegment __functionAddress, @FFMPointer long instance, long systemId, @FFMPointer long graphicsRequirements);
+    }
 
     public static final int XR_KHR_vulkan_enable2_SPEC_VERSION = 4;
 
@@ -39,17 +49,15 @@ public class KHRVulkanEnable2 {
 
     /** {@code XrResult xrCreateVulkanInstanceKHR(XrInstance instance, XrVulkanInstanceCreateInfoKHR const * createInfo, VkInstance * vulkanInstance, VkResult * vulkanResult)} */
     public static int nxrCreateVulkanInstanceKHR(XrInstance instance, long createInfo, long vulkanInstance, long vulkanResult) {
-        long __functionAddress = instance.getCapabilities().xrCreateVulkanInstanceKHR;
+        var __functionAddress = instance.capabilities().xrCreateVulkanInstanceKHR;
         if (CHECKS) {
-            check(__functionAddress);
             XrVulkanInstanceCreateInfoKHR.validate(createInfo);
         }
-        return callPPPPI(instance.address(), createInfo, vulkanInstance, vulkanResult, __functionAddress);
+        return $.CreateVulkanInstanceKHR(__functionAddress, instance.address(), createInfo, vulkanInstance, vulkanResult);
     }
 
     /** {@code XrResult xrCreateVulkanInstanceKHR(XrInstance instance, XrVulkanInstanceCreateInfoKHR const * createInfo, VkInstance * vulkanInstance, VkResult * vulkanResult)} */
-    @NativeType("XrResult")
-    public static int xrCreateVulkanInstanceKHR(XrInstance instance, @NativeType("XrVulkanInstanceCreateInfoKHR const *") XrVulkanInstanceCreateInfoKHR createInfo, @NativeType("VkInstance *") PointerBuffer vulkanInstance, @NativeType("VkResult *") IntBuffer vulkanResult) {
+    public static @NativeType("XrResult") int xrCreateVulkanInstanceKHR(XrInstance instance, @NativeType("XrVulkanInstanceCreateInfoKHR const *") XrVulkanInstanceCreateInfoKHR createInfo, @NativeType("VkInstance *") PointerBuffer vulkanInstance, @NativeType("VkResult *") IntBuffer vulkanResult) {
         if (CHECKS) {
             check(vulkanInstance, 1);
             check(vulkanResult, 1);
@@ -61,17 +69,15 @@ public class KHRVulkanEnable2 {
 
     /** {@code XrResult xrCreateVulkanDeviceKHR(XrInstance instance, XrVulkanDeviceCreateInfoKHR const * createInfo, VkDevice * vulkanDevice, VkResult * vulkanResult)} */
     public static int nxrCreateVulkanDeviceKHR(XrInstance instance, long createInfo, long vulkanDevice, long vulkanResult) {
-        long __functionAddress = instance.getCapabilities().xrCreateVulkanDeviceKHR;
+        var __functionAddress = instance.capabilities().xrCreateVulkanDeviceKHR;
         if (CHECKS) {
-            check(__functionAddress);
             XrVulkanDeviceCreateInfoKHR.validate(createInfo);
         }
-        return callPPPPI(instance.address(), createInfo, vulkanDevice, vulkanResult, __functionAddress);
+        return $.CreateVulkanDeviceKHR(__functionAddress, instance.address(), createInfo, vulkanDevice, vulkanResult);
     }
 
     /** {@code XrResult xrCreateVulkanDeviceKHR(XrInstance instance, XrVulkanDeviceCreateInfoKHR const * createInfo, VkDevice * vulkanDevice, VkResult * vulkanResult)} */
-    @NativeType("XrResult")
-    public static int xrCreateVulkanDeviceKHR(XrInstance instance, @NativeType("XrVulkanDeviceCreateInfoKHR const *") XrVulkanDeviceCreateInfoKHR createInfo, @NativeType("VkDevice *") PointerBuffer vulkanDevice, @NativeType("VkResult *") IntBuffer vulkanResult) {
+    public static @NativeType("XrResult") int xrCreateVulkanDeviceKHR(XrInstance instance, @NativeType("XrVulkanDeviceCreateInfoKHR const *") XrVulkanDeviceCreateInfoKHR createInfo, @NativeType("VkDevice *") PointerBuffer vulkanDevice, @NativeType("VkResult *") IntBuffer vulkanResult) {
         if (CHECKS) {
             check(vulkanDevice, 1);
             check(vulkanResult, 1);
@@ -83,17 +89,15 @@ public class KHRVulkanEnable2 {
 
     /** {@code XrResult xrGetVulkanGraphicsDevice2KHR(XrInstance instance, XrVulkanGraphicsDeviceGetInfoKHR const * getInfo, VkPhysicalDevice * vulkanPhysicalDevice)} */
     public static int nxrGetVulkanGraphicsDevice2KHR(XrInstance instance, long getInfo, long vulkanPhysicalDevice) {
-        long __functionAddress = instance.getCapabilities().xrGetVulkanGraphicsDevice2KHR;
+        var __functionAddress = instance.capabilities().xrGetVulkanGraphicsDevice2KHR;
         if (CHECKS) {
-            check(__functionAddress);
             XrVulkanGraphicsDeviceGetInfoKHR.validate(getInfo);
         }
-        return callPPPI(instance.address(), getInfo, vulkanPhysicalDevice, __functionAddress);
+        return $.GetVulkanGraphicsDevice2KHR(__functionAddress, instance.address(), getInfo, vulkanPhysicalDevice);
     }
 
     /** {@code XrResult xrGetVulkanGraphicsDevice2KHR(XrInstance instance, XrVulkanGraphicsDeviceGetInfoKHR const * getInfo, VkPhysicalDevice * vulkanPhysicalDevice)} */
-    @NativeType("XrResult")
-    public static int xrGetVulkanGraphicsDevice2KHR(XrInstance instance, @NativeType("XrVulkanGraphicsDeviceGetInfoKHR const *") XrVulkanGraphicsDeviceGetInfoKHR getInfo, @NativeType("VkPhysicalDevice *") PointerBuffer vulkanPhysicalDevice) {
+    public static @NativeType("XrResult") int xrGetVulkanGraphicsDevice2KHR(XrInstance instance, @NativeType("XrVulkanGraphicsDeviceGetInfoKHR const *") XrVulkanGraphicsDeviceGetInfoKHR getInfo, @NativeType("VkPhysicalDevice *") PointerBuffer vulkanPhysicalDevice) {
         if (CHECKS) {
             check(vulkanPhysicalDevice, 1);
         }
@@ -104,16 +108,12 @@ public class KHRVulkanEnable2 {
 
     /** {@code XrResult xrGetVulkanGraphicsRequirements2KHR(XrInstance instance, XrSystemId systemId, XrGraphicsRequirementsVulkanKHR * graphicsRequirements)} */
     public static int nxrGetVulkanGraphicsRequirements2KHR(XrInstance instance, long systemId, long graphicsRequirements) {
-        long __functionAddress = instance.getCapabilities().xrGetVulkanGraphicsRequirements2KHR;
-        if (CHECKS) {
-            check(__functionAddress);
-        }
-        return callPJPI(instance.address(), systemId, graphicsRequirements, __functionAddress);
+        var __functionAddress = instance.capabilities().xrGetVulkanGraphicsRequirements2KHR;
+        return $.GetVulkanGraphicsRequirements2KHR(__functionAddress, instance.address(), systemId, graphicsRequirements);
     }
 
     /** {@code XrResult xrGetVulkanGraphicsRequirements2KHR(XrInstance instance, XrSystemId systemId, XrGraphicsRequirementsVulkanKHR * graphicsRequirements)} */
-    @NativeType("XrResult")
-    public static int xrGetVulkanGraphicsRequirements2KHR(XrInstance instance, @NativeType("XrSystemId") long systemId, @NativeType("XrGraphicsRequirementsVulkanKHR *") XrGraphicsRequirementsVulkanKHR graphicsRequirements) {
+    public static @NativeType("XrResult") int xrGetVulkanGraphicsRequirements2KHR(XrInstance instance, @NativeType("XrSystemId") long systemId, @NativeType("XrGraphicsRequirementsVulkanKHR *") XrGraphicsRequirementsVulkanKHR graphicsRequirements) {
         return nxrGetVulkanGraphicsRequirements2KHR(instance, systemId, graphicsRequirements.address());
     }
 

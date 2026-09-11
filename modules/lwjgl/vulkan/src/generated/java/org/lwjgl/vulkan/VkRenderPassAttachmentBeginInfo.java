@@ -14,7 +14,6 @@ import org.lwjgl.system.*;
 
 import static org.lwjgl.system.Checks.*;
 import static org.lwjgl.system.MemoryUtil.*;
-import static org.lwjgl.system.MemoryStack.*;
 
 /**
  * <pre>{@code
@@ -41,7 +40,7 @@ public class VkRenderPassAttachmentBeginInfo extends Struct<VkRenderPassAttachme
         PATTACHMENTS;
 
     static {
-        Layout layout = __struct(
+        var layout = __struct(
             __member(4),
             __member(POINTER_SIZE),
             __member(4),
@@ -73,24 +72,21 @@ public class VkRenderPassAttachmentBeginInfo extends Struct<VkRenderPassAttachme
      * <p>The created instance holds a strong reference to the container object.</p>
      */
     public VkRenderPassAttachmentBeginInfo(ByteBuffer container) {
-        super(memAddress(container), __checkContainer(container, SIZEOF));
+        __checkContainer(container, SIZEOF);
+        super(memAddress(container), container);
     }
 
     @Override
     public int sizeof() { return SIZEOF; }
 
     /** @return the value of the {@code sType} field. */
-    @NativeType("VkStructureType")
-    public int sType() { return nsType(address()); }
+    public @NativeType("VkStructureType") int sType() { return nsType(address()); }
     /** @return the value of the {@code pNext} field. */
-    @NativeType("void const *")
-    public long pNext() { return npNext(address()); }
+    public @NativeType("void const *") long pNext() { return npNext(address()); }
     /** @return the value of the {@code attachmentCount} field. */
-    @NativeType("uint32_t")
-    public int attachmentCount() { return nattachmentCount(address()); }
+    public @NativeType("uint32_t") int attachmentCount() { return nattachmentCount(address()); }
     /** @return a {@link LongBuffer} view of the data pointed to by the {@code pAttachments} field. */
-    @NativeType("VkImageView const *")
-    public @Nullable LongBuffer pAttachments() { return npAttachments(address()); }
+    public @Nullable @NativeType("VkImageView const *") LongBuffer pAttachments() { return npAttachments(address()); }
 
     /** Sets the specified value to the {@code sType} field. */
     public VkRenderPassAttachmentBeginInfo sType(@NativeType("VkStructureType") int value) { nsType(address(), value); return this; }
@@ -110,7 +106,6 @@ public class VkRenderPassAttachmentBeginInfo extends Struct<VkRenderPassAttachme
         sType(sType);
         pNext(pNext);
         pAttachments(pAttachments);
-
         return this;
     }
 
@@ -140,7 +135,7 @@ public class VkRenderPassAttachmentBeginInfo extends Struct<VkRenderPassAttachme
 
     /** Returns a new {@code VkRenderPassAttachmentBeginInfo} instance allocated with {@link BufferUtils}. */
     public static VkRenderPassAttachmentBeginInfo create() {
-        ByteBuffer container = BufferUtils.createByteBuffer(SIZEOF);
+        var container = BufferUtils.createByteBuffer(SIZEOF);
         return new VkRenderPassAttachmentBeginInfo(memAddress(container), container);
     }
 
@@ -178,7 +173,7 @@ public class VkRenderPassAttachmentBeginInfo extends Struct<VkRenderPassAttachme
      * @param capacity the buffer capacity
      */
     public static VkRenderPassAttachmentBeginInfo.Buffer create(int capacity) {
-        ByteBuffer container = __create(capacity, SIZEOF);
+        var container = __create(capacity, SIZEOF);
         return new Buffer(memAddress(container), container, -1, 0, capacity, capacity);
     }
 
@@ -237,11 +232,11 @@ public class VkRenderPassAttachmentBeginInfo extends Struct<VkRenderPassAttachme
 
     // -----------------------------------
 
-    /** Unsafe version of {@link #sType}. */
+    /** Unsafe version of {@link #sType() sType}. */
     public static int nsType(long struct) { return memGetInt(struct + VkRenderPassAttachmentBeginInfo.STYPE); }
-    /** Unsafe version of {@link #pNext}. */
+    /** Unsafe version of {@link #pNext() pNext}. */
     public static long npNext(long struct) { return memGetAddress(struct + VkRenderPassAttachmentBeginInfo.PNEXT); }
-    /** Unsafe version of {@link #attachmentCount}. */
+    /** Unsafe version of {@link #attachmentCount() attachmentCount}. */
     public static int nattachmentCount(long struct) { return memGetInt(struct + VkRenderPassAttachmentBeginInfo.ATTACHMENTCOUNT); }
     /** Unsafe version of {@link #pAttachments() pAttachments}. */
     public static @Nullable LongBuffer npAttachments(long struct) { return memLongBufferSafe(memGetAddress(struct + VkRenderPassAttachmentBeginInfo.PATTACHMENTS), nattachmentCount(struct)); }
@@ -253,7 +248,10 @@ public class VkRenderPassAttachmentBeginInfo extends Struct<VkRenderPassAttachme
     /** Sets the specified value to the {@code attachmentCount} field of the specified {@code struct}. */
     public static void nattachmentCount(long struct, int value) { memPutInt(struct + VkRenderPassAttachmentBeginInfo.ATTACHMENTCOUNT, value); }
     /** Unsafe version of {@link #pAttachments(LongBuffer) pAttachments}. */
-    public static void npAttachments(long struct, @Nullable LongBuffer value) { memPutAddress(struct + VkRenderPassAttachmentBeginInfo.PATTACHMENTS, memAddressSafe(value)); nattachmentCount(struct, value == null ? 0 : value.remaining()); }
+    public static void npAttachments(long struct, @Nullable LongBuffer value) {
+        memPutAddress(struct + VkRenderPassAttachmentBeginInfo.PATTACHMENTS, memAddressSafe(value));
+        nattachmentCount(struct, value == null ? 0 : value.remaining());
+    }
 
     /**
      * Validates pointer members that should not be {@code NULL}.
@@ -310,17 +308,13 @@ public class VkRenderPassAttachmentBeginInfo extends Struct<VkRenderPassAttachme
         }
 
         /** @return the value of the {@code sType} field. */
-        @NativeType("VkStructureType")
-        public int sType() { return VkRenderPassAttachmentBeginInfo.nsType(address()); }
+        public @NativeType("VkStructureType") int sType() { return VkRenderPassAttachmentBeginInfo.nsType(address()); }
         /** @return the value of the {@code pNext} field. */
-        @NativeType("void const *")
-        public long pNext() { return VkRenderPassAttachmentBeginInfo.npNext(address()); }
+        public @NativeType("void const *") long pNext() { return VkRenderPassAttachmentBeginInfo.npNext(address()); }
         /** @return the value of the {@code attachmentCount} field. */
-        @NativeType("uint32_t")
-        public int attachmentCount() { return VkRenderPassAttachmentBeginInfo.nattachmentCount(address()); }
+        public @NativeType("uint32_t") int attachmentCount() { return VkRenderPassAttachmentBeginInfo.nattachmentCount(address()); }
         /** @return a {@link LongBuffer} view of the data pointed to by the {@code pAttachments} field. */
-        @NativeType("VkImageView const *")
-        public @Nullable LongBuffer pAttachments() { return VkRenderPassAttachmentBeginInfo.npAttachments(address()); }
+        public @Nullable @NativeType("VkImageView const *") LongBuffer pAttachments() { return VkRenderPassAttachmentBeginInfo.npAttachments(address()); }
 
         /** Sets the specified value to the {@code sType} field. */
         public VkRenderPassAttachmentBeginInfo.Buffer sType(@NativeType("VkStructureType") int value) { VkRenderPassAttachmentBeginInfo.nsType(address(), value); return this; }

@@ -14,7 +14,6 @@ import org.lwjgl.system.*;
 
 import static org.lwjgl.system.Checks.*;
 import static org.lwjgl.system.MemoryUtil.*;
-import static org.lwjgl.system.MemoryStack.*;
 
 /**
  * <pre><code>
@@ -41,7 +40,7 @@ public class XrShareSpacesRecipientGroupsMETA extends Struct<XrShareSpacesRecipi
         GROUPS;
 
     static {
-        Layout layout = __struct(
+        var layout = __struct(
             __member(4),
             __member(POINTER_SIZE),
             __member(4),
@@ -73,24 +72,21 @@ public class XrShareSpacesRecipientGroupsMETA extends Struct<XrShareSpacesRecipi
      * <p>The created instance holds a strong reference to the container object.</p>
      */
     public XrShareSpacesRecipientGroupsMETA(ByteBuffer container) {
-        super(memAddress(container), __checkContainer(container, SIZEOF));
+        __checkContainer(container, SIZEOF);
+        super(memAddress(container), container);
     }
 
     @Override
     public int sizeof() { return SIZEOF; }
 
     /** @return the value of the {@code type} field. */
-    @NativeType("XrStructureType")
-    public int type() { return ntype(address()); }
+    public @NativeType("XrStructureType") int type() { return ntype(address()); }
     /** @return the value of the {@code next} field. */
-    @NativeType("void const *")
-    public long next() { return nnext(address()); }
+    public @NativeType("void const *") long next() { return nnext(address()); }
     /** @return the value of the {@code groupCount} field. */
-    @NativeType("uint32_t")
-    public int groupCount() { return ngroupCount(address()); }
+    public @NativeType("uint32_t") int groupCount() { return ngroupCount(address()); }
     /** @return a {@link XrUuid.Buffer} view of the struct array pointed to by the {@code groups} field. */
-    @NativeType("XrUuid *")
-    public XrUuid.Buffer groups() { return ngroups(address()); }
+    public @NativeType("XrUuid *") XrUuid.Buffer groups() { return ngroups(address()); }
 
     /** Sets the specified value to the {@code type} field. */
     public XrShareSpacesRecipientGroupsMETA type(@NativeType("XrStructureType") int value) { ntype(address(), value); return this; }
@@ -110,7 +106,6 @@ public class XrShareSpacesRecipientGroupsMETA extends Struct<XrShareSpacesRecipi
         type(type);
         next(next);
         groups(groups);
-
         return this;
     }
 
@@ -140,7 +135,7 @@ public class XrShareSpacesRecipientGroupsMETA extends Struct<XrShareSpacesRecipi
 
     /** Returns a new {@code XrShareSpacesRecipientGroupsMETA} instance allocated with {@link BufferUtils}. */
     public static XrShareSpacesRecipientGroupsMETA create() {
-        ByteBuffer container = BufferUtils.createByteBuffer(SIZEOF);
+        var container = BufferUtils.createByteBuffer(SIZEOF);
         return new XrShareSpacesRecipientGroupsMETA(memAddress(container), container);
     }
 
@@ -183,7 +178,7 @@ public class XrShareSpacesRecipientGroupsMETA extends Struct<XrShareSpacesRecipi
      * @param capacity the buffer capacity
      */
     public static XrShareSpacesRecipientGroupsMETA.Buffer create(int capacity) {
-        ByteBuffer container = __create(capacity, SIZEOF);
+        var container = __create(capacity, SIZEOF);
         return new Buffer(memAddress(container), container, -1, 0, capacity, capacity);
     }
 
@@ -247,13 +242,13 @@ public class XrShareSpacesRecipientGroupsMETA extends Struct<XrShareSpacesRecipi
 
     // -----------------------------------
 
-    /** Unsafe version of {@link #type}. */
+    /** Unsafe version of {@link #type() type}. */
     public static int ntype(long struct) { return memGetInt(struct + XrShareSpacesRecipientGroupsMETA.TYPE); }
-    /** Unsafe version of {@link #next}. */
+    /** Unsafe version of {@link #next() next}. */
     public static long nnext(long struct) { return memGetAddress(struct + XrShareSpacesRecipientGroupsMETA.NEXT); }
-    /** Unsafe version of {@link #groupCount}. */
+    /** Unsafe version of {@link #groupCount() groupCount}. */
     public static int ngroupCount(long struct) { return memGetInt(struct + XrShareSpacesRecipientGroupsMETA.GROUPCOUNT); }
-    /** Unsafe version of {@link #groups}. */
+    /** Unsafe version of {@link #groups() groups}. */
     public static XrUuid.Buffer ngroups(long struct) { return XrUuid.create(memGetAddress(struct + XrShareSpacesRecipientGroupsMETA.GROUPS), ngroupCount(struct)); }
 
     /** Unsafe version of {@link #type(int) type}. */
@@ -263,7 +258,10 @@ public class XrShareSpacesRecipientGroupsMETA extends Struct<XrShareSpacesRecipi
     /** Sets the specified value to the {@code groupCount} field of the specified {@code struct}. */
     public static void ngroupCount(long struct, int value) { memPutInt(struct + XrShareSpacesRecipientGroupsMETA.GROUPCOUNT, value); }
     /** Unsafe version of {@link #groups(XrUuid.Buffer) groups}. */
-    public static void ngroups(long struct, XrUuid.Buffer value) { memPutAddress(struct + XrShareSpacesRecipientGroupsMETA.GROUPS, value.address()); ngroupCount(struct, value.remaining()); }
+    public static void ngroups(long struct, XrUuid.Buffer value) {
+        memPutAddress(struct + XrShareSpacesRecipientGroupsMETA.GROUPS, value.address());
+        ngroupCount(struct, value.remaining());
+    }
 
     /**
      * Validates pointer members that should not be {@code NULL}.
@@ -318,17 +316,13 @@ public class XrShareSpacesRecipientGroupsMETA extends Struct<XrShareSpacesRecipi
         }
 
         /** @return the value of the {@code type} field. */
-        @NativeType("XrStructureType")
-        public int type() { return XrShareSpacesRecipientGroupsMETA.ntype(address()); }
+        public @NativeType("XrStructureType") int type() { return XrShareSpacesRecipientGroupsMETA.ntype(address()); }
         /** @return the value of the {@code next} field. */
-        @NativeType("void const *")
-        public long next() { return XrShareSpacesRecipientGroupsMETA.nnext(address()); }
+        public @NativeType("void const *") long next() { return XrShareSpacesRecipientGroupsMETA.nnext(address()); }
         /** @return the value of the {@code groupCount} field. */
-        @NativeType("uint32_t")
-        public int groupCount() { return XrShareSpacesRecipientGroupsMETA.ngroupCount(address()); }
+        public @NativeType("uint32_t") int groupCount() { return XrShareSpacesRecipientGroupsMETA.ngroupCount(address()); }
         /** @return a {@link XrUuid.Buffer} view of the struct array pointed to by the {@code groups} field. */
-        @NativeType("XrUuid *")
-        public XrUuid.Buffer groups() { return XrShareSpacesRecipientGroupsMETA.ngroups(address()); }
+        public @NativeType("XrUuid *") XrUuid.Buffer groups() { return XrShareSpacesRecipientGroupsMETA.ngroups(address()); }
 
         /** Sets the specified value to the {@code type} field. */
         public XrShareSpacesRecipientGroupsMETA.Buffer type(@NativeType("XrStructureType") int value) { XrShareSpacesRecipientGroupsMETA.ntype(address(), value); return this; }

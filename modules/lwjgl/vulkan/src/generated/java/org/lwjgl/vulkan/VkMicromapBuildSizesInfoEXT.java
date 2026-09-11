@@ -13,7 +13,6 @@ import org.lwjgl.*;
 import org.lwjgl.system.*;
 
 import static org.lwjgl.system.MemoryUtil.*;
-import static org.lwjgl.system.MemoryStack.*;
 
 /**
  * <pre>{@code
@@ -42,7 +41,7 @@ public class VkMicromapBuildSizesInfoEXT extends Struct<VkMicromapBuildSizesInfo
         DISCARDABLE;
 
     static {
-        Layout layout = __struct(
+        var layout = __struct(
             __member(4),
             __member(POINTER_SIZE),
             __member(8),
@@ -76,27 +75,23 @@ public class VkMicromapBuildSizesInfoEXT extends Struct<VkMicromapBuildSizesInfo
      * <p>The created instance holds a strong reference to the container object.</p>
      */
     public VkMicromapBuildSizesInfoEXT(ByteBuffer container) {
-        super(memAddress(container), __checkContainer(container, SIZEOF));
+        __checkContainer(container, SIZEOF);
+        super(memAddress(container), container);
     }
 
     @Override
     public int sizeof() { return SIZEOF; }
 
     /** @return the value of the {@code sType} field. */
-    @NativeType("VkStructureType")
-    public int sType() { return nsType(address()); }
+    public @NativeType("VkStructureType") int sType() { return nsType(address()); }
     /** @return the value of the {@code pNext} field. */
-    @NativeType("void const *")
-    public long pNext() { return npNext(address()); }
+    public @NativeType("void const *") long pNext() { return npNext(address()); }
     /** @return the value of the {@code micromapSize} field. */
-    @NativeType("VkDeviceSize")
-    public long micromapSize() { return nmicromapSize(address()); }
+    public @NativeType("VkDeviceSize") long micromapSize() { return nmicromapSize(address()); }
     /** @return the value of the {@code buildScratchSize} field. */
-    @NativeType("VkDeviceSize")
-    public long buildScratchSize() { return nbuildScratchSize(address()); }
+    public @NativeType("VkDeviceSize") long buildScratchSize() { return nbuildScratchSize(address()); }
     /** @return the value of the {@code discardable} field. */
-    @NativeType("VkBool32")
-    public boolean discardable() { return ndiscardable(address()) != 0; }
+    public @NativeType("VkBool32") boolean discardable() { return ndiscardable(address()) != 0; }
 
     /** Sets the specified value to the {@code sType} field. */
     public VkMicromapBuildSizesInfoEXT sType(@NativeType("VkStructureType") int value) { nsType(address(), value); return this; }
@@ -124,7 +119,6 @@ public class VkMicromapBuildSizesInfoEXT extends Struct<VkMicromapBuildSizesInfo
         micromapSize(micromapSize);
         buildScratchSize(buildScratchSize);
         discardable(discardable);
-
         return this;
     }
 
@@ -154,7 +148,7 @@ public class VkMicromapBuildSizesInfoEXT extends Struct<VkMicromapBuildSizesInfo
 
     /** Returns a new {@code VkMicromapBuildSizesInfoEXT} instance allocated with {@link BufferUtils}. */
     public static VkMicromapBuildSizesInfoEXT create() {
-        ByteBuffer container = BufferUtils.createByteBuffer(SIZEOF);
+        var container = BufferUtils.createByteBuffer(SIZEOF);
         return new VkMicromapBuildSizesInfoEXT(memAddress(container), container);
     }
 
@@ -192,7 +186,7 @@ public class VkMicromapBuildSizesInfoEXT extends Struct<VkMicromapBuildSizesInfo
      * @param capacity the buffer capacity
      */
     public static VkMicromapBuildSizesInfoEXT.Buffer create(int capacity) {
-        ByteBuffer container = __create(capacity, SIZEOF);
+        var container = __create(capacity, SIZEOF);
         return new Buffer(memAddress(container), container, -1, 0, capacity, capacity);
     }
 
@@ -251,15 +245,15 @@ public class VkMicromapBuildSizesInfoEXT extends Struct<VkMicromapBuildSizesInfo
 
     // -----------------------------------
 
-    /** Unsafe version of {@link #sType}. */
+    /** Unsafe version of {@link #sType() sType}. */
     public static int nsType(long struct) { return memGetInt(struct + VkMicromapBuildSizesInfoEXT.STYPE); }
-    /** Unsafe version of {@link #pNext}. */
+    /** Unsafe version of {@link #pNext() pNext}. */
     public static long npNext(long struct) { return memGetAddress(struct + VkMicromapBuildSizesInfoEXT.PNEXT); }
-    /** Unsafe version of {@link #micromapSize}. */
+    /** Unsafe version of {@link #micromapSize() micromapSize}. */
     public static long nmicromapSize(long struct) { return memGetLong(struct + VkMicromapBuildSizesInfoEXT.MICROMAPSIZE); }
-    /** Unsafe version of {@link #buildScratchSize}. */
+    /** Unsafe version of {@link #buildScratchSize() buildScratchSize}. */
     public static long nbuildScratchSize(long struct) { return memGetLong(struct + VkMicromapBuildSizesInfoEXT.BUILDSCRATCHSIZE); }
-    /** Unsafe version of {@link #discardable}. */
+    /** Unsafe version of {@link #discardable() discardable}. */
     public static int ndiscardable(long struct) { return memGetInt(struct + VkMicromapBuildSizesInfoEXT.DISCARDABLE); }
 
     /** Unsafe version of {@link #sType(int) sType}. */
@@ -317,20 +311,15 @@ public class VkMicromapBuildSizesInfoEXT extends Struct<VkMicromapBuildSizesInfo
         }
 
         /** @return the value of the {@code sType} field. */
-        @NativeType("VkStructureType")
-        public int sType() { return VkMicromapBuildSizesInfoEXT.nsType(address()); }
+        public @NativeType("VkStructureType") int sType() { return VkMicromapBuildSizesInfoEXT.nsType(address()); }
         /** @return the value of the {@code pNext} field. */
-        @NativeType("void const *")
-        public long pNext() { return VkMicromapBuildSizesInfoEXT.npNext(address()); }
+        public @NativeType("void const *") long pNext() { return VkMicromapBuildSizesInfoEXT.npNext(address()); }
         /** @return the value of the {@code micromapSize} field. */
-        @NativeType("VkDeviceSize")
-        public long micromapSize() { return VkMicromapBuildSizesInfoEXT.nmicromapSize(address()); }
+        public @NativeType("VkDeviceSize") long micromapSize() { return VkMicromapBuildSizesInfoEXT.nmicromapSize(address()); }
         /** @return the value of the {@code buildScratchSize} field. */
-        @NativeType("VkDeviceSize")
-        public long buildScratchSize() { return VkMicromapBuildSizesInfoEXT.nbuildScratchSize(address()); }
+        public @NativeType("VkDeviceSize") long buildScratchSize() { return VkMicromapBuildSizesInfoEXT.nbuildScratchSize(address()); }
         /** @return the value of the {@code discardable} field. */
-        @NativeType("VkBool32")
-        public boolean discardable() { return VkMicromapBuildSizesInfoEXT.ndiscardable(address()) != 0; }
+        public @NativeType("VkBool32") boolean discardable() { return VkMicromapBuildSizesInfoEXT.ndiscardable(address()) != 0; }
 
         /** Sets the specified value to the {@code sType} field. */
         public VkMicromapBuildSizesInfoEXT.Buffer sType(@NativeType("VkStructureType") int value) { VkMicromapBuildSizesInfoEXT.nsType(address(), value); return this; }

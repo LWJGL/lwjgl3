@@ -13,7 +13,6 @@ import org.lwjgl.*;
 import org.lwjgl.system.*;
 
 import static org.lwjgl.system.MemoryUtil.*;
-import static org.lwjgl.system.MemoryStack.*;
 
 /**
  * <pre>{@code
@@ -42,7 +41,7 @@ public class VkSwapchainPresentScalingCreateInfoKHR extends Struct<VkSwapchainPr
         PRESENTGRAVITYY;
 
     static {
-        Layout layout = __struct(
+        var layout = __struct(
             __member(4),
             __member(POINTER_SIZE),
             __member(4),
@@ -76,27 +75,23 @@ public class VkSwapchainPresentScalingCreateInfoKHR extends Struct<VkSwapchainPr
      * <p>The created instance holds a strong reference to the container object.</p>
      */
     public VkSwapchainPresentScalingCreateInfoKHR(ByteBuffer container) {
-        super(memAddress(container), __checkContainer(container, SIZEOF));
+        __checkContainer(container, SIZEOF);
+        super(memAddress(container), container);
     }
 
     @Override
     public int sizeof() { return SIZEOF; }
 
     /** @return the value of the {@code sType} field. */
-    @NativeType("VkStructureType")
-    public int sType() { return nsType(address()); }
+    public @NativeType("VkStructureType") int sType() { return nsType(address()); }
     /** @return the value of the {@code pNext} field. */
-    @NativeType("void const *")
-    public long pNext() { return npNext(address()); }
+    public @NativeType("void const *") long pNext() { return npNext(address()); }
     /** @return the value of the {@code scalingBehavior} field. */
-    @NativeType("VkPresentScalingFlagsKHR")
-    public int scalingBehavior() { return nscalingBehavior(address()); }
+    public @NativeType("VkPresentScalingFlagsKHR") int scalingBehavior() { return nscalingBehavior(address()); }
     /** @return the value of the {@code presentGravityX} field. */
-    @NativeType("VkPresentGravityFlagsKHR")
-    public int presentGravityX() { return npresentGravityX(address()); }
+    public @NativeType("VkPresentGravityFlagsKHR") int presentGravityX() { return npresentGravityX(address()); }
     /** @return the value of the {@code presentGravityY} field. */
-    @NativeType("VkPresentGravityFlagsKHR")
-    public int presentGravityY() { return npresentGravityY(address()); }
+    public @NativeType("VkPresentGravityFlagsKHR") int presentGravityY() { return npresentGravityY(address()); }
 
     /** Sets the specified value to the {@code sType} field. */
     public VkSwapchainPresentScalingCreateInfoKHR sType(@NativeType("VkStructureType") int value) { nsType(address(), value); return this; }
@@ -124,7 +119,6 @@ public class VkSwapchainPresentScalingCreateInfoKHR extends Struct<VkSwapchainPr
         scalingBehavior(scalingBehavior);
         presentGravityX(presentGravityX);
         presentGravityY(presentGravityY);
-
         return this;
     }
 
@@ -154,7 +148,7 @@ public class VkSwapchainPresentScalingCreateInfoKHR extends Struct<VkSwapchainPr
 
     /** Returns a new {@code VkSwapchainPresentScalingCreateInfoKHR} instance allocated with {@link BufferUtils}. */
     public static VkSwapchainPresentScalingCreateInfoKHR create() {
-        ByteBuffer container = BufferUtils.createByteBuffer(SIZEOF);
+        var container = BufferUtils.createByteBuffer(SIZEOF);
         return new VkSwapchainPresentScalingCreateInfoKHR(memAddress(container), container);
     }
 
@@ -192,7 +186,7 @@ public class VkSwapchainPresentScalingCreateInfoKHR extends Struct<VkSwapchainPr
      * @param capacity the buffer capacity
      */
     public static VkSwapchainPresentScalingCreateInfoKHR.Buffer create(int capacity) {
-        ByteBuffer container = __create(capacity, SIZEOF);
+        var container = __create(capacity, SIZEOF);
         return new Buffer(memAddress(container), container, -1, 0, capacity, capacity);
     }
 
@@ -251,15 +245,15 @@ public class VkSwapchainPresentScalingCreateInfoKHR extends Struct<VkSwapchainPr
 
     // -----------------------------------
 
-    /** Unsafe version of {@link #sType}. */
+    /** Unsafe version of {@link #sType() sType}. */
     public static int nsType(long struct) { return memGetInt(struct + VkSwapchainPresentScalingCreateInfoKHR.STYPE); }
-    /** Unsafe version of {@link #pNext}. */
+    /** Unsafe version of {@link #pNext() pNext}. */
     public static long npNext(long struct) { return memGetAddress(struct + VkSwapchainPresentScalingCreateInfoKHR.PNEXT); }
-    /** Unsafe version of {@link #scalingBehavior}. */
+    /** Unsafe version of {@link #scalingBehavior() scalingBehavior}. */
     public static int nscalingBehavior(long struct) { return memGetInt(struct + VkSwapchainPresentScalingCreateInfoKHR.SCALINGBEHAVIOR); }
-    /** Unsafe version of {@link #presentGravityX}. */
+    /** Unsafe version of {@link #presentGravityX() presentGravityX}. */
     public static int npresentGravityX(long struct) { return memGetInt(struct + VkSwapchainPresentScalingCreateInfoKHR.PRESENTGRAVITYX); }
-    /** Unsafe version of {@link #presentGravityY}. */
+    /** Unsafe version of {@link #presentGravityY() presentGravityY}. */
     public static int npresentGravityY(long struct) { return memGetInt(struct + VkSwapchainPresentScalingCreateInfoKHR.PRESENTGRAVITYY); }
 
     /** Unsafe version of {@link #sType(int) sType}. */
@@ -317,20 +311,15 @@ public class VkSwapchainPresentScalingCreateInfoKHR extends Struct<VkSwapchainPr
         }
 
         /** @return the value of the {@code sType} field. */
-        @NativeType("VkStructureType")
-        public int sType() { return VkSwapchainPresentScalingCreateInfoKHR.nsType(address()); }
+        public @NativeType("VkStructureType") int sType() { return VkSwapchainPresentScalingCreateInfoKHR.nsType(address()); }
         /** @return the value of the {@code pNext} field. */
-        @NativeType("void const *")
-        public long pNext() { return VkSwapchainPresentScalingCreateInfoKHR.npNext(address()); }
+        public @NativeType("void const *") long pNext() { return VkSwapchainPresentScalingCreateInfoKHR.npNext(address()); }
         /** @return the value of the {@code scalingBehavior} field. */
-        @NativeType("VkPresentScalingFlagsKHR")
-        public int scalingBehavior() { return VkSwapchainPresentScalingCreateInfoKHR.nscalingBehavior(address()); }
+        public @NativeType("VkPresentScalingFlagsKHR") int scalingBehavior() { return VkSwapchainPresentScalingCreateInfoKHR.nscalingBehavior(address()); }
         /** @return the value of the {@code presentGravityX} field. */
-        @NativeType("VkPresentGravityFlagsKHR")
-        public int presentGravityX() { return VkSwapchainPresentScalingCreateInfoKHR.npresentGravityX(address()); }
+        public @NativeType("VkPresentGravityFlagsKHR") int presentGravityX() { return VkSwapchainPresentScalingCreateInfoKHR.npresentGravityX(address()); }
         /** @return the value of the {@code presentGravityY} field. */
-        @NativeType("VkPresentGravityFlagsKHR")
-        public int presentGravityY() { return VkSwapchainPresentScalingCreateInfoKHR.npresentGravityY(address()); }
+        public @NativeType("VkPresentGravityFlagsKHR") int presentGravityY() { return VkSwapchainPresentScalingCreateInfoKHR.npresentGravityY(address()); }
 
         /** Sets the specified value to the {@code sType} field. */
         public VkSwapchainPresentScalingCreateInfoKHR.Buffer sType(@NativeType("VkStructureType") int value) { VkSwapchainPresentScalingCreateInfoKHR.nsType(address(), value); return this; }

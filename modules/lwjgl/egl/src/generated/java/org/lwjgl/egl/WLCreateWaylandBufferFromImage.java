@@ -5,12 +5,22 @@
  */
 package org.lwjgl.egl;
 
-import org.lwjgl.system.*;
+import java.lang.foreign.*;
 
-import static org.lwjgl.system.Checks.*;
-import static org.lwjgl.system.JNI.*;
+import org.lwjgl.system.*;
+import org.lwjgl.system.ffm.*;
+
+import static org.lwjgl.system.ffm.FFM.*;
 
 public class WLCreateWaylandBufferFromImage {
+
+    public static final Binding $ = ffmGenerate(Binding.class, EGL.LIBRARY_CONFIG);
+
+    @FFMFunctionAddress
+    @FFMPrefix("egl")
+    public interface Binding {
+        @FFMPointer long CreateWaylandBufferFromImageWL(MemorySegment __functionAddress, @FFMPointer long dpy, @FFMPointer long image);
+    }
 
     protected WLCreateWaylandBufferFromImage() {
         throw new UnsupportedOperationException();
@@ -19,15 +29,9 @@ public class WLCreateWaylandBufferFromImage {
     // --- [ eglCreateWaylandBufferFromImageWL ] ---
 
     /** {@code struct wl_buffer * eglCreateWaylandBufferFromImageWL(EGLDisplay dpy, EGLImageKHR image)} */
-    @NativeType("struct wl_buffer *")
-    public static long eglCreateWaylandBufferFromImageWL(@NativeType("EGLDisplay") long dpy, @NativeType("EGLImageKHR") long image) {
-        long __functionAddress = EGL.getCapabilities().eglCreateWaylandBufferFromImageWL;
-        if (CHECKS) {
-            check(__functionAddress);
-            check(dpy);
-            check(image);
-        }
-        return callPPP(dpy, image, __functionAddress);
+    public static @NativeType("struct wl_buffer *") long eglCreateWaylandBufferFromImageWL(@NativeType("EGLDisplay") long dpy, @NativeType("EGLImageKHR") long image) {
+        var __functionAddress = EGL.getCapabilities().eglCreateWaylandBufferFromImageWL;
+        return $.CreateWaylandBufferFromImageWL(__functionAddress, dpy, image);
     }
 
 }

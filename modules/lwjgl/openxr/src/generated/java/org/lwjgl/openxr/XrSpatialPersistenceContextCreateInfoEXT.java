@@ -13,7 +13,6 @@ import org.lwjgl.*;
 import org.lwjgl.system.*;
 
 import static org.lwjgl.system.MemoryUtil.*;
-import static org.lwjgl.system.MemoryStack.*;
 
 /**
  * <pre>{@code
@@ -38,7 +37,7 @@ public class XrSpatialPersistenceContextCreateInfoEXT extends Struct<XrSpatialPe
         SCOPE;
 
     static {
-        Layout layout = __struct(
+        var layout = __struct(
             __member(4),
             __member(POINTER_SIZE),
             __member(4)
@@ -68,21 +67,19 @@ public class XrSpatialPersistenceContextCreateInfoEXT extends Struct<XrSpatialPe
      * <p>The created instance holds a strong reference to the container object.</p>
      */
     public XrSpatialPersistenceContextCreateInfoEXT(ByteBuffer container) {
-        super(memAddress(container), __checkContainer(container, SIZEOF));
+        __checkContainer(container, SIZEOF);
+        super(memAddress(container), container);
     }
 
     @Override
     public int sizeof() { return SIZEOF; }
 
     /** @return the value of the {@code type} field. */
-    @NativeType("XrStructureType")
-    public int type() { return ntype(address()); }
+    public @NativeType("XrStructureType") int type() { return ntype(address()); }
     /** @return the value of the {@code next} field. */
-    @NativeType("void const *")
-    public long next() { return nnext(address()); }
+    public @NativeType("void const *") long next() { return nnext(address()); }
     /** @return the value of the {@code scope} field. */
-    @NativeType("XrSpatialPersistenceScopeEXT")
-    public int scope() { return nscope(address()); }
+    public @NativeType("XrSpatialPersistenceScopeEXT") int scope() { return nscope(address()); }
 
     /** Sets the specified value to the {@code type} field. */
     public XrSpatialPersistenceContextCreateInfoEXT type(@NativeType("XrStructureType") int value) { ntype(address(), value); return this; }
@@ -102,7 +99,6 @@ public class XrSpatialPersistenceContextCreateInfoEXT extends Struct<XrSpatialPe
         type(type);
         next(next);
         scope(scope);
-
         return this;
     }
 
@@ -132,7 +128,7 @@ public class XrSpatialPersistenceContextCreateInfoEXT extends Struct<XrSpatialPe
 
     /** Returns a new {@code XrSpatialPersistenceContextCreateInfoEXT} instance allocated with {@link BufferUtils}. */
     public static XrSpatialPersistenceContextCreateInfoEXT create() {
-        ByteBuffer container = BufferUtils.createByteBuffer(SIZEOF);
+        var container = BufferUtils.createByteBuffer(SIZEOF);
         return new XrSpatialPersistenceContextCreateInfoEXT(memAddress(container), container);
     }
 
@@ -170,7 +166,7 @@ public class XrSpatialPersistenceContextCreateInfoEXT extends Struct<XrSpatialPe
      * @param capacity the buffer capacity
      */
     public static XrSpatialPersistenceContextCreateInfoEXT.Buffer create(int capacity) {
-        ByteBuffer container = __create(capacity, SIZEOF);
+        var container = __create(capacity, SIZEOF);
         return new Buffer(memAddress(container), container, -1, 0, capacity, capacity);
     }
 
@@ -229,11 +225,11 @@ public class XrSpatialPersistenceContextCreateInfoEXT extends Struct<XrSpatialPe
 
     // -----------------------------------
 
-    /** Unsafe version of {@link #type}. */
+    /** Unsafe version of {@link #type() type}. */
     public static int ntype(long struct) { return memGetInt(struct + XrSpatialPersistenceContextCreateInfoEXT.TYPE); }
-    /** Unsafe version of {@link #next}. */
+    /** Unsafe version of {@link #next() next}. */
     public static long nnext(long struct) { return memGetAddress(struct + XrSpatialPersistenceContextCreateInfoEXT.NEXT); }
-    /** Unsafe version of {@link #scope}. */
+    /** Unsafe version of {@link #scope() scope}. */
     public static int nscope(long struct) { return memGetInt(struct + XrSpatialPersistenceContextCreateInfoEXT.SCOPE); }
 
     /** Unsafe version of {@link #type(int) type}. */
@@ -287,14 +283,11 @@ public class XrSpatialPersistenceContextCreateInfoEXT extends Struct<XrSpatialPe
         }
 
         /** @return the value of the {@code type} field. */
-        @NativeType("XrStructureType")
-        public int type() { return XrSpatialPersistenceContextCreateInfoEXT.ntype(address()); }
+        public @NativeType("XrStructureType") int type() { return XrSpatialPersistenceContextCreateInfoEXT.ntype(address()); }
         /** @return the value of the {@code next} field. */
-        @NativeType("void const *")
-        public long next() { return XrSpatialPersistenceContextCreateInfoEXT.nnext(address()); }
+        public @NativeType("void const *") long next() { return XrSpatialPersistenceContextCreateInfoEXT.nnext(address()); }
         /** @return the value of the {@code scope} field. */
-        @NativeType("XrSpatialPersistenceScopeEXT")
-        public int scope() { return XrSpatialPersistenceContextCreateInfoEXT.nscope(address()); }
+        public @NativeType("XrSpatialPersistenceScopeEXT") int scope() { return XrSpatialPersistenceContextCreateInfoEXT.nscope(address()); }
 
         /** Sets the specified value to the {@code type} field. */
         public XrSpatialPersistenceContextCreateInfoEXT.Buffer type(@NativeType("XrStructureType") int value) { XrSpatialPersistenceContextCreateInfoEXT.ntype(address(), value); return this; }

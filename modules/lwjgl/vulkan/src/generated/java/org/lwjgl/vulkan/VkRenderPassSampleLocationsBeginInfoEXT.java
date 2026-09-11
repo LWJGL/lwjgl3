@@ -14,7 +14,6 @@ import org.lwjgl.system.*;
 
 import static org.lwjgl.system.Checks.*;
 import static org.lwjgl.system.MemoryUtil.*;
-import static org.lwjgl.system.MemoryStack.*;
 
 /**
  * <pre><code>
@@ -45,7 +44,7 @@ public class VkRenderPassSampleLocationsBeginInfoEXT extends Struct<VkRenderPass
         PPOSTSUBPASSSAMPLELOCATIONS;
 
     static {
-        Layout layout = __struct(
+        var layout = __struct(
             __member(4),
             __member(POINTER_SIZE),
             __member(4),
@@ -81,30 +80,25 @@ public class VkRenderPassSampleLocationsBeginInfoEXT extends Struct<VkRenderPass
      * <p>The created instance holds a strong reference to the container object.</p>
      */
     public VkRenderPassSampleLocationsBeginInfoEXT(ByteBuffer container) {
-        super(memAddress(container), __checkContainer(container, SIZEOF));
+        __checkContainer(container, SIZEOF);
+        super(memAddress(container), container);
     }
 
     @Override
     public int sizeof() { return SIZEOF; }
 
     /** @return the value of the {@code sType} field. */
-    @NativeType("VkStructureType")
-    public int sType() { return nsType(address()); }
+    public @NativeType("VkStructureType") int sType() { return nsType(address()); }
     /** @return the value of the {@code pNext} field. */
-    @NativeType("void const *")
-    public long pNext() { return npNext(address()); }
+    public @NativeType("void const *") long pNext() { return npNext(address()); }
     /** @return the value of the {@code attachmentInitialSampleLocationsCount} field. */
-    @NativeType("uint32_t")
-    public int attachmentInitialSampleLocationsCount() { return nattachmentInitialSampleLocationsCount(address()); }
+    public @NativeType("uint32_t") int attachmentInitialSampleLocationsCount() { return nattachmentInitialSampleLocationsCount(address()); }
     /** @return a {@link VkAttachmentSampleLocationsEXT.Buffer} view of the struct array pointed to by the {@code pAttachmentInitialSampleLocations} field. */
-    @NativeType("VkAttachmentSampleLocationsEXT const *")
-    public VkAttachmentSampleLocationsEXT.@Nullable Buffer pAttachmentInitialSampleLocations() { return npAttachmentInitialSampleLocations(address()); }
+    public @NativeType("VkAttachmentSampleLocationsEXT const *") VkAttachmentSampleLocationsEXT.@Nullable Buffer pAttachmentInitialSampleLocations() { return npAttachmentInitialSampleLocations(address()); }
     /** @return the value of the {@code postSubpassSampleLocationsCount} field. */
-    @NativeType("uint32_t")
-    public int postSubpassSampleLocationsCount() { return npostSubpassSampleLocationsCount(address()); }
+    public @NativeType("uint32_t") int postSubpassSampleLocationsCount() { return npostSubpassSampleLocationsCount(address()); }
     /** @return a {@link VkSubpassSampleLocationsEXT.Buffer} view of the struct array pointed to by the {@code pPostSubpassSampleLocations} field. */
-    @NativeType("VkSubpassSampleLocationsEXT const *")
-    public VkSubpassSampleLocationsEXT.@Nullable Buffer pPostSubpassSampleLocations() { return npPostSubpassSampleLocations(address()); }
+    public @NativeType("VkSubpassSampleLocationsEXT const *") VkSubpassSampleLocationsEXT.@Nullable Buffer pPostSubpassSampleLocations() { return npPostSubpassSampleLocations(address()); }
 
     /** Sets the specified value to the {@code sType} field. */
     public VkRenderPassSampleLocationsBeginInfoEXT sType(@NativeType("VkStructureType") int value) { nsType(address(), value); return this; }
@@ -128,7 +122,6 @@ public class VkRenderPassSampleLocationsBeginInfoEXT extends Struct<VkRenderPass
         pNext(pNext);
         pAttachmentInitialSampleLocations(pAttachmentInitialSampleLocations);
         pPostSubpassSampleLocations(pPostSubpassSampleLocations);
-
         return this;
     }
 
@@ -158,7 +151,7 @@ public class VkRenderPassSampleLocationsBeginInfoEXT extends Struct<VkRenderPass
 
     /** Returns a new {@code VkRenderPassSampleLocationsBeginInfoEXT} instance allocated with {@link BufferUtils}. */
     public static VkRenderPassSampleLocationsBeginInfoEXT create() {
-        ByteBuffer container = BufferUtils.createByteBuffer(SIZEOF);
+        var container = BufferUtils.createByteBuffer(SIZEOF);
         return new VkRenderPassSampleLocationsBeginInfoEXT(memAddress(container), container);
     }
 
@@ -196,7 +189,7 @@ public class VkRenderPassSampleLocationsBeginInfoEXT extends Struct<VkRenderPass
      * @param capacity the buffer capacity
      */
     public static VkRenderPassSampleLocationsBeginInfoEXT.Buffer create(int capacity) {
-        ByteBuffer container = __create(capacity, SIZEOF);
+        var container = __create(capacity, SIZEOF);
         return new Buffer(memAddress(container), container, -1, 0, capacity, capacity);
     }
 
@@ -255,17 +248,17 @@ public class VkRenderPassSampleLocationsBeginInfoEXT extends Struct<VkRenderPass
 
     // -----------------------------------
 
-    /** Unsafe version of {@link #sType}. */
+    /** Unsafe version of {@link #sType() sType}. */
     public static int nsType(long struct) { return memGetInt(struct + VkRenderPassSampleLocationsBeginInfoEXT.STYPE); }
-    /** Unsafe version of {@link #pNext}. */
+    /** Unsafe version of {@link #pNext() pNext}. */
     public static long npNext(long struct) { return memGetAddress(struct + VkRenderPassSampleLocationsBeginInfoEXT.PNEXT); }
-    /** Unsafe version of {@link #attachmentInitialSampleLocationsCount}. */
+    /** Unsafe version of {@link #attachmentInitialSampleLocationsCount() attachmentInitialSampleLocationsCount}. */
     public static int nattachmentInitialSampleLocationsCount(long struct) { return memGetInt(struct + VkRenderPassSampleLocationsBeginInfoEXT.ATTACHMENTINITIALSAMPLELOCATIONSCOUNT); }
-    /** Unsafe version of {@link #pAttachmentInitialSampleLocations}. */
+    /** Unsafe version of {@link #pAttachmentInitialSampleLocations() pAttachmentInitialSampleLocations}. */
     public static VkAttachmentSampleLocationsEXT.@Nullable Buffer npAttachmentInitialSampleLocations(long struct) { return VkAttachmentSampleLocationsEXT.createSafe(memGetAddress(struct + VkRenderPassSampleLocationsBeginInfoEXT.PATTACHMENTINITIALSAMPLELOCATIONS), nattachmentInitialSampleLocationsCount(struct)); }
-    /** Unsafe version of {@link #postSubpassSampleLocationsCount}. */
+    /** Unsafe version of {@link #postSubpassSampleLocationsCount() postSubpassSampleLocationsCount}. */
     public static int npostSubpassSampleLocationsCount(long struct) { return memGetInt(struct + VkRenderPassSampleLocationsBeginInfoEXT.POSTSUBPASSSAMPLELOCATIONSCOUNT); }
-    /** Unsafe version of {@link #pPostSubpassSampleLocations}. */
+    /** Unsafe version of {@link #pPostSubpassSampleLocations() pPostSubpassSampleLocations}. */
     public static VkSubpassSampleLocationsEXT.@Nullable Buffer npPostSubpassSampleLocations(long struct) { return VkSubpassSampleLocationsEXT.createSafe(memGetAddress(struct + VkRenderPassSampleLocationsBeginInfoEXT.PPOSTSUBPASSSAMPLELOCATIONS), npostSubpassSampleLocationsCount(struct)); }
 
     /** Unsafe version of {@link #sType(int) sType}. */
@@ -275,11 +268,17 @@ public class VkRenderPassSampleLocationsBeginInfoEXT extends Struct<VkRenderPass
     /** Sets the specified value to the {@code attachmentInitialSampleLocationsCount} field of the specified {@code struct}. */
     public static void nattachmentInitialSampleLocationsCount(long struct, int value) { memPutInt(struct + VkRenderPassSampleLocationsBeginInfoEXT.ATTACHMENTINITIALSAMPLELOCATIONSCOUNT, value); }
     /** Unsafe version of {@link #pAttachmentInitialSampleLocations(VkAttachmentSampleLocationsEXT.Buffer) pAttachmentInitialSampleLocations}. */
-    public static void npAttachmentInitialSampleLocations(long struct, VkAttachmentSampleLocationsEXT.@Nullable Buffer value) { memPutAddress(struct + VkRenderPassSampleLocationsBeginInfoEXT.PATTACHMENTINITIALSAMPLELOCATIONS, memAddressSafe(value)); nattachmentInitialSampleLocationsCount(struct, value == null ? 0 : value.remaining()); }
+    public static void npAttachmentInitialSampleLocations(long struct, VkAttachmentSampleLocationsEXT.@Nullable Buffer value) {
+        memPutAddress(struct + VkRenderPassSampleLocationsBeginInfoEXT.PATTACHMENTINITIALSAMPLELOCATIONS, memAddressSafe(value));
+        nattachmentInitialSampleLocationsCount(struct, value == null ? 0 : value.remaining());
+    }
     /** Sets the specified value to the {@code postSubpassSampleLocationsCount} field of the specified {@code struct}. */
     public static void npostSubpassSampleLocationsCount(long struct, int value) { memPutInt(struct + VkRenderPassSampleLocationsBeginInfoEXT.POSTSUBPASSSAMPLELOCATIONSCOUNT, value); }
     /** Unsafe version of {@link #pPostSubpassSampleLocations(VkSubpassSampleLocationsEXT.Buffer) pPostSubpassSampleLocations}. */
-    public static void npPostSubpassSampleLocations(long struct, VkSubpassSampleLocationsEXT.@Nullable Buffer value) { memPutAddress(struct + VkRenderPassSampleLocationsBeginInfoEXT.PPOSTSUBPASSSAMPLELOCATIONS, memAddressSafe(value)); npostSubpassSampleLocationsCount(struct, value == null ? 0 : value.remaining()); }
+    public static void npPostSubpassSampleLocations(long struct, VkSubpassSampleLocationsEXT.@Nullable Buffer value) {
+        memPutAddress(struct + VkRenderPassSampleLocationsBeginInfoEXT.PPOSTSUBPASSSAMPLELOCATIONS, memAddressSafe(value));
+        npostSubpassSampleLocationsCount(struct, value == null ? 0 : value.remaining());
+    }
 
     /**
      * Validates pointer members that should not be {@code NULL}.
@@ -289,13 +288,13 @@ public class VkRenderPassSampleLocationsBeginInfoEXT extends Struct<VkRenderPass
     public static void validate(long struct) {
         int attachmentInitialSampleLocationsCount = nattachmentInitialSampleLocationsCount(struct);
         if (attachmentInitialSampleLocationsCount != 0) {
-            long pAttachmentInitialSampleLocations = memGetAddress(struct + VkRenderPassSampleLocationsBeginInfoEXT.PATTACHMENTINITIALSAMPLELOCATIONS);
+            var pAttachmentInitialSampleLocations = memGetAddress(struct + VkRenderPassSampleLocationsBeginInfoEXT.PATTACHMENTINITIALSAMPLELOCATIONS);
             check(pAttachmentInitialSampleLocations);
             validate(pAttachmentInitialSampleLocations, attachmentInitialSampleLocationsCount, VkAttachmentSampleLocationsEXT.SIZEOF, VkAttachmentSampleLocationsEXT::validate);
         }
         int postSubpassSampleLocationsCount = npostSubpassSampleLocationsCount(struct);
         if (postSubpassSampleLocationsCount != 0) {
-            long pPostSubpassSampleLocations = memGetAddress(struct + VkRenderPassSampleLocationsBeginInfoEXT.PPOSTSUBPASSSAMPLELOCATIONS);
+            var pPostSubpassSampleLocations = memGetAddress(struct + VkRenderPassSampleLocationsBeginInfoEXT.PPOSTSUBPASSSAMPLELOCATIONS);
             check(pPostSubpassSampleLocations);
             validate(pPostSubpassSampleLocations, postSubpassSampleLocationsCount, VkSubpassSampleLocationsEXT.SIZEOF, VkSubpassSampleLocationsEXT::validate);
         }
@@ -345,23 +344,17 @@ public class VkRenderPassSampleLocationsBeginInfoEXT extends Struct<VkRenderPass
         }
 
         /** @return the value of the {@code sType} field. */
-        @NativeType("VkStructureType")
-        public int sType() { return VkRenderPassSampleLocationsBeginInfoEXT.nsType(address()); }
+        public @NativeType("VkStructureType") int sType() { return VkRenderPassSampleLocationsBeginInfoEXT.nsType(address()); }
         /** @return the value of the {@code pNext} field. */
-        @NativeType("void const *")
-        public long pNext() { return VkRenderPassSampleLocationsBeginInfoEXT.npNext(address()); }
+        public @NativeType("void const *") long pNext() { return VkRenderPassSampleLocationsBeginInfoEXT.npNext(address()); }
         /** @return the value of the {@code attachmentInitialSampleLocationsCount} field. */
-        @NativeType("uint32_t")
-        public int attachmentInitialSampleLocationsCount() { return VkRenderPassSampleLocationsBeginInfoEXT.nattachmentInitialSampleLocationsCount(address()); }
+        public @NativeType("uint32_t") int attachmentInitialSampleLocationsCount() { return VkRenderPassSampleLocationsBeginInfoEXT.nattachmentInitialSampleLocationsCount(address()); }
         /** @return a {@link VkAttachmentSampleLocationsEXT.Buffer} view of the struct array pointed to by the {@code pAttachmentInitialSampleLocations} field. */
-        @NativeType("VkAttachmentSampleLocationsEXT const *")
-        public VkAttachmentSampleLocationsEXT.@Nullable Buffer pAttachmentInitialSampleLocations() { return VkRenderPassSampleLocationsBeginInfoEXT.npAttachmentInitialSampleLocations(address()); }
+        public @NativeType("VkAttachmentSampleLocationsEXT const *") VkAttachmentSampleLocationsEXT.@Nullable Buffer pAttachmentInitialSampleLocations() { return VkRenderPassSampleLocationsBeginInfoEXT.npAttachmentInitialSampleLocations(address()); }
         /** @return the value of the {@code postSubpassSampleLocationsCount} field. */
-        @NativeType("uint32_t")
-        public int postSubpassSampleLocationsCount() { return VkRenderPassSampleLocationsBeginInfoEXT.npostSubpassSampleLocationsCount(address()); }
+        public @NativeType("uint32_t") int postSubpassSampleLocationsCount() { return VkRenderPassSampleLocationsBeginInfoEXT.npostSubpassSampleLocationsCount(address()); }
         /** @return a {@link VkSubpassSampleLocationsEXT.Buffer} view of the struct array pointed to by the {@code pPostSubpassSampleLocations} field. */
-        @NativeType("VkSubpassSampleLocationsEXT const *")
-        public VkSubpassSampleLocationsEXT.@Nullable Buffer pPostSubpassSampleLocations() { return VkRenderPassSampleLocationsBeginInfoEXT.npPostSubpassSampleLocations(address()); }
+        public @NativeType("VkSubpassSampleLocationsEXT const *") VkSubpassSampleLocationsEXT.@Nullable Buffer pPostSubpassSampleLocations() { return VkRenderPassSampleLocationsBeginInfoEXT.npPostSubpassSampleLocations(address()); }
 
         /** Sets the specified value to the {@code sType} field. */
         public VkRenderPassSampleLocationsBeginInfoEXT.Buffer sType(@NativeType("VkStructureType") int value) { VkRenderPassSampleLocationsBeginInfoEXT.nsType(address(), value); return this; }

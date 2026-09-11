@@ -13,7 +13,6 @@ import org.lwjgl.*;
 import org.lwjgl.system.*;
 
 import static org.lwjgl.system.MemoryUtil.*;
-import static org.lwjgl.system.MemoryStack.*;
 
 /**
  * <pre>{@code
@@ -44,7 +43,7 @@ public class SDL_CameraSpec extends Struct<SDL_CameraSpec> implements NativeReso
         FRAMERATE_DENOMINATOR;
 
     static {
-        Layout layout = __struct(
+        var layout = __struct(
             __member(4),
             __member(4),
             __member(4),
@@ -80,18 +79,17 @@ public class SDL_CameraSpec extends Struct<SDL_CameraSpec> implements NativeReso
      * <p>The created instance holds a strong reference to the container object.</p>
      */
     public SDL_CameraSpec(ByteBuffer container) {
-        super(memAddress(container), __checkContainer(container, SIZEOF));
+        __checkContainer(container, SIZEOF);
+        super(memAddress(container), container);
     }
 
     @Override
     public int sizeof() { return SIZEOF; }
 
     /** @return the value of the {@code format} field. */
-    @NativeType("SDL_PixelFormat")
-    public int format() { return nformat(address()); }
+    public @NativeType("SDL_PixelFormat") int format() { return nformat(address()); }
     /** @return the value of the {@code colorspace} field. */
-    @NativeType("SDL_Colorspace")
-    public int colorspace() { return ncolorspace(address()); }
+    public @NativeType("SDL_Colorspace") int colorspace() { return ncolorspace(address()); }
     /** @return the value of the {@code width} field. */
     public int width() { return nwidth(address()); }
     /** @return the value of the {@code height} field. */
@@ -129,7 +127,6 @@ public class SDL_CameraSpec extends Struct<SDL_CameraSpec> implements NativeReso
         height(height);
         framerate_numerator(framerate_numerator);
         framerate_denominator(framerate_denominator);
-
         return this;
     }
 
@@ -159,7 +156,7 @@ public class SDL_CameraSpec extends Struct<SDL_CameraSpec> implements NativeReso
 
     /** Returns a new {@code SDL_CameraSpec} instance allocated with {@link BufferUtils}. */
     public static SDL_CameraSpec create() {
-        ByteBuffer container = BufferUtils.createByteBuffer(SIZEOF);
+        var container = BufferUtils.createByteBuffer(SIZEOF);
         return new SDL_CameraSpec(memAddress(container), container);
     }
 
@@ -197,7 +194,7 @@ public class SDL_CameraSpec extends Struct<SDL_CameraSpec> implements NativeReso
      * @param capacity the buffer capacity
      */
     public static SDL_CameraSpec.Buffer create(int capacity) {
-        ByteBuffer container = __create(capacity, SIZEOF);
+        var container = __create(capacity, SIZEOF);
         return new Buffer(memAddress(container), container, -1, 0, capacity, capacity);
     }
 
@@ -256,17 +253,17 @@ public class SDL_CameraSpec extends Struct<SDL_CameraSpec> implements NativeReso
 
     // -----------------------------------
 
-    /** Unsafe version of {@link #format}. */
+    /** Unsafe version of {@link #format() format}. */
     public static int nformat(long struct) { return memGetInt(struct + SDL_CameraSpec.FORMAT); }
-    /** Unsafe version of {@link #colorspace}. */
+    /** Unsafe version of {@link #colorspace() colorspace}. */
     public static int ncolorspace(long struct) { return memGetInt(struct + SDL_CameraSpec.COLORSPACE); }
-    /** Unsafe version of {@link #width}. */
+    /** Unsafe version of {@link #width() width}. */
     public static int nwidth(long struct) { return memGetInt(struct + SDL_CameraSpec.WIDTH); }
-    /** Unsafe version of {@link #height}. */
+    /** Unsafe version of {@link #height() height}. */
     public static int nheight(long struct) { return memGetInt(struct + SDL_CameraSpec.HEIGHT); }
-    /** Unsafe version of {@link #framerate_numerator}. */
+    /** Unsafe version of {@link #framerate_numerator() framerate_numerator}. */
     public static int nframerate_numerator(long struct) { return memGetInt(struct + SDL_CameraSpec.FRAMERATE_NUMERATOR); }
-    /** Unsafe version of {@link #framerate_denominator}. */
+    /** Unsafe version of {@link #framerate_denominator() framerate_denominator}. */
     public static int nframerate_denominator(long struct) { return memGetInt(struct + SDL_CameraSpec.FRAMERATE_DENOMINATOR); }
 
     /** Unsafe version of {@link #format(int) format}. */
@@ -326,11 +323,9 @@ public class SDL_CameraSpec extends Struct<SDL_CameraSpec> implements NativeReso
         }
 
         /** @return the value of the {@code format} field. */
-        @NativeType("SDL_PixelFormat")
-        public int format() { return SDL_CameraSpec.nformat(address()); }
+        public @NativeType("SDL_PixelFormat") int format() { return SDL_CameraSpec.nformat(address()); }
         /** @return the value of the {@code colorspace} field. */
-        @NativeType("SDL_Colorspace")
-        public int colorspace() { return SDL_CameraSpec.ncolorspace(address()); }
+        public @NativeType("SDL_Colorspace") int colorspace() { return SDL_CameraSpec.ncolorspace(address()); }
         /** @return the value of the {@code width} field. */
         public int width() { return SDL_CameraSpec.nwidth(address()); }
         /** @return the value of the {@code height} field. */

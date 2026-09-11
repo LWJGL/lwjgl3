@@ -13,7 +13,6 @@ import org.lwjgl.*;
 import org.lwjgl.system.*;
 
 import static org.lwjgl.system.MemoryUtil.*;
-import static org.lwjgl.system.MemoryStack.*;
 
 /**
  * <pre><code>
@@ -42,7 +41,7 @@ public class VkAntiLagDataAMD extends Struct<VkAntiLagDataAMD> implements Native
         PPRESENTATIONINFO;
 
     static {
-        Layout layout = __struct(
+        var layout = __struct(
             __member(4),
             __member(POINTER_SIZE),
             __member(4),
@@ -76,27 +75,23 @@ public class VkAntiLagDataAMD extends Struct<VkAntiLagDataAMD> implements Native
      * <p>The created instance holds a strong reference to the container object.</p>
      */
     public VkAntiLagDataAMD(ByteBuffer container) {
-        super(memAddress(container), __checkContainer(container, SIZEOF));
+        __checkContainer(container, SIZEOF);
+        super(memAddress(container), container);
     }
 
     @Override
     public int sizeof() { return SIZEOF; }
 
     /** @return the value of the {@code sType} field. */
-    @NativeType("VkStructureType")
-    public int sType() { return nsType(address()); }
+    public @NativeType("VkStructureType") int sType() { return nsType(address()); }
     /** @return the value of the {@code pNext} field. */
-    @NativeType("void const *")
-    public long pNext() { return npNext(address()); }
+    public @NativeType("void const *") long pNext() { return npNext(address()); }
     /** @return the value of the {@code mode} field. */
-    @NativeType("VkAntiLagModeAMD")
-    public int mode() { return nmode(address()); }
+    public @NativeType("VkAntiLagModeAMD") int mode() { return nmode(address()); }
     /** @return the value of the {@code maxFPS} field. */
-    @NativeType("uint32_t")
-    public int maxFPS() { return nmaxFPS(address()); }
+    public @NativeType("uint32_t") int maxFPS() { return nmaxFPS(address()); }
     /** @return a {@link VkAntiLagPresentationInfoAMD} view of the struct pointed to by the {@code pPresentationInfo} field. */
-    @NativeType("VkAntiLagPresentationInfoAMD const *")
-    public @Nullable VkAntiLagPresentationInfoAMD pPresentationInfo() { return npPresentationInfo(address()); }
+    public @Nullable @NativeType("VkAntiLagPresentationInfoAMD const *") VkAntiLagPresentationInfoAMD pPresentationInfo() { return npPresentationInfo(address()); }
 
     /** Sets the specified value to the {@code sType} field. */
     public VkAntiLagDataAMD sType(@NativeType("VkStructureType") int value) { nsType(address(), value); return this; }
@@ -124,7 +119,6 @@ public class VkAntiLagDataAMD extends Struct<VkAntiLagDataAMD> implements Native
         mode(mode);
         maxFPS(maxFPS);
         pPresentationInfo(pPresentationInfo);
-
         return this;
     }
 
@@ -154,7 +148,7 @@ public class VkAntiLagDataAMD extends Struct<VkAntiLagDataAMD> implements Native
 
     /** Returns a new {@code VkAntiLagDataAMD} instance allocated with {@link BufferUtils}. */
     public static VkAntiLagDataAMD create() {
-        ByteBuffer container = BufferUtils.createByteBuffer(SIZEOF);
+        var container = BufferUtils.createByteBuffer(SIZEOF);
         return new VkAntiLagDataAMD(memAddress(container), container);
     }
 
@@ -192,7 +186,7 @@ public class VkAntiLagDataAMD extends Struct<VkAntiLagDataAMD> implements Native
      * @param capacity the buffer capacity
      */
     public static VkAntiLagDataAMD.Buffer create(int capacity) {
-        ByteBuffer container = __create(capacity, SIZEOF);
+        var container = __create(capacity, SIZEOF);
         return new Buffer(memAddress(container), container, -1, 0, capacity, capacity);
     }
 
@@ -251,15 +245,15 @@ public class VkAntiLagDataAMD extends Struct<VkAntiLagDataAMD> implements Native
 
     // -----------------------------------
 
-    /** Unsafe version of {@link #sType}. */
+    /** Unsafe version of {@link #sType() sType}. */
     public static int nsType(long struct) { return memGetInt(struct + VkAntiLagDataAMD.STYPE); }
-    /** Unsafe version of {@link #pNext}. */
+    /** Unsafe version of {@link #pNext() pNext}. */
     public static long npNext(long struct) { return memGetAddress(struct + VkAntiLagDataAMD.PNEXT); }
-    /** Unsafe version of {@link #mode}. */
+    /** Unsafe version of {@link #mode() mode}. */
     public static int nmode(long struct) { return memGetInt(struct + VkAntiLagDataAMD.MODE); }
-    /** Unsafe version of {@link #maxFPS}. */
+    /** Unsafe version of {@link #maxFPS() maxFPS}. */
     public static int nmaxFPS(long struct) { return memGetInt(struct + VkAntiLagDataAMD.MAXFPS); }
-    /** Unsafe version of {@link #pPresentationInfo}. */
+    /** Unsafe version of {@link #pPresentationInfo() pPresentationInfo}. */
     public static @Nullable VkAntiLagPresentationInfoAMD npPresentationInfo(long struct) { return VkAntiLagPresentationInfoAMD.createSafe(memGetAddress(struct + VkAntiLagDataAMD.PPRESENTATIONINFO)); }
 
     /** Unsafe version of {@link #sType(int) sType}. */
@@ -317,20 +311,15 @@ public class VkAntiLagDataAMD extends Struct<VkAntiLagDataAMD> implements Native
         }
 
         /** @return the value of the {@code sType} field. */
-        @NativeType("VkStructureType")
-        public int sType() { return VkAntiLagDataAMD.nsType(address()); }
+        public @NativeType("VkStructureType") int sType() { return VkAntiLagDataAMD.nsType(address()); }
         /** @return the value of the {@code pNext} field. */
-        @NativeType("void const *")
-        public long pNext() { return VkAntiLagDataAMD.npNext(address()); }
+        public @NativeType("void const *") long pNext() { return VkAntiLagDataAMD.npNext(address()); }
         /** @return the value of the {@code mode} field. */
-        @NativeType("VkAntiLagModeAMD")
-        public int mode() { return VkAntiLagDataAMD.nmode(address()); }
+        public @NativeType("VkAntiLagModeAMD") int mode() { return VkAntiLagDataAMD.nmode(address()); }
         /** @return the value of the {@code maxFPS} field. */
-        @NativeType("uint32_t")
-        public int maxFPS() { return VkAntiLagDataAMD.nmaxFPS(address()); }
+        public @NativeType("uint32_t") int maxFPS() { return VkAntiLagDataAMD.nmaxFPS(address()); }
         /** @return a {@link VkAntiLagPresentationInfoAMD} view of the struct pointed to by the {@code pPresentationInfo} field. */
-        @NativeType("VkAntiLagPresentationInfoAMD const *")
-        public @Nullable VkAntiLagPresentationInfoAMD pPresentationInfo() { return VkAntiLagDataAMD.npPresentationInfo(address()); }
+        public @Nullable @NativeType("VkAntiLagPresentationInfoAMD const *") VkAntiLagPresentationInfoAMD pPresentationInfo() { return VkAntiLagDataAMD.npPresentationInfo(address()); }
 
         /** Sets the specified value to the {@code sType} field. */
         public VkAntiLagDataAMD.Buffer sType(@NativeType("VkStructureType") int value) { VkAntiLagDataAMD.nsType(address(), value); return this; }

@@ -14,7 +14,6 @@ import org.lwjgl.system.*;
 
 import static org.lwjgl.system.Checks.*;
 import static org.lwjgl.system.MemoryUtil.*;
-import static org.lwjgl.system.MemoryStack.*;
 
 /**
  * <pre>{@code
@@ -41,7 +40,7 @@ public class XrEnvironmentDepthImageAcquireInfoMETA extends Struct<XrEnvironment
         DISPLAYTIME;
 
     static {
-        Layout layout = __struct(
+        var layout = __struct(
             __member(4),
             __member(POINTER_SIZE),
             __member(POINTER_SIZE),
@@ -73,24 +72,21 @@ public class XrEnvironmentDepthImageAcquireInfoMETA extends Struct<XrEnvironment
      * <p>The created instance holds a strong reference to the container object.</p>
      */
     public XrEnvironmentDepthImageAcquireInfoMETA(ByteBuffer container) {
-        super(memAddress(container), __checkContainer(container, SIZEOF));
+        __checkContainer(container, SIZEOF);
+        super(memAddress(container), container);
     }
 
     @Override
     public int sizeof() { return SIZEOF; }
 
     /** @return the value of the {@code type} field. */
-    @NativeType("XrStructureType")
-    public int type() { return ntype(address()); }
+    public @NativeType("XrStructureType") int type() { return ntype(address()); }
     /** @return the value of the {@code next} field. */
-    @NativeType("void const *")
-    public long next() { return nnext(address()); }
+    public @NativeType("void const *") long next() { return nnext(address()); }
     /** @return the value of the {@code space} field. */
-    @NativeType("XrSpace")
-    public long space() { return nspace(address()); }
+    public @NativeType("XrSpace") long space() { return nspace(address()); }
     /** @return the value of the {@code displayTime} field. */
-    @NativeType("XrTime")
-    public long displayTime() { return ndisplayTime(address()); }
+    public @NativeType("XrTime") long displayTime() { return ndisplayTime(address()); }
 
     /** Sets the specified value to the {@code type} field. */
     public XrEnvironmentDepthImageAcquireInfoMETA type(@NativeType("XrStructureType") int value) { ntype(address(), value); return this; }
@@ -114,7 +110,6 @@ public class XrEnvironmentDepthImageAcquireInfoMETA extends Struct<XrEnvironment
         next(next);
         space(space);
         displayTime(displayTime);
-
         return this;
     }
 
@@ -144,7 +139,7 @@ public class XrEnvironmentDepthImageAcquireInfoMETA extends Struct<XrEnvironment
 
     /** Returns a new {@code XrEnvironmentDepthImageAcquireInfoMETA} instance allocated with {@link BufferUtils}. */
     public static XrEnvironmentDepthImageAcquireInfoMETA create() {
-        ByteBuffer container = BufferUtils.createByteBuffer(SIZEOF);
+        var container = BufferUtils.createByteBuffer(SIZEOF);
         return new XrEnvironmentDepthImageAcquireInfoMETA(memAddress(container), container);
     }
 
@@ -182,7 +177,7 @@ public class XrEnvironmentDepthImageAcquireInfoMETA extends Struct<XrEnvironment
      * @param capacity the buffer capacity
      */
     public static XrEnvironmentDepthImageAcquireInfoMETA.Buffer create(int capacity) {
-        ByteBuffer container = __create(capacity, SIZEOF);
+        var container = __create(capacity, SIZEOF);
         return new Buffer(memAddress(container), container, -1, 0, capacity, capacity);
     }
 
@@ -241,13 +236,13 @@ public class XrEnvironmentDepthImageAcquireInfoMETA extends Struct<XrEnvironment
 
     // -----------------------------------
 
-    /** Unsafe version of {@link #type}. */
+    /** Unsafe version of {@link #type() type}. */
     public static int ntype(long struct) { return memGetInt(struct + XrEnvironmentDepthImageAcquireInfoMETA.TYPE); }
-    /** Unsafe version of {@link #next}. */
+    /** Unsafe version of {@link #next() next}. */
     public static long nnext(long struct) { return memGetAddress(struct + XrEnvironmentDepthImageAcquireInfoMETA.NEXT); }
-    /** Unsafe version of {@link #space}. */
+    /** Unsafe version of {@link #space() space}. */
     public static long nspace(long struct) { return memGetAddress(struct + XrEnvironmentDepthImageAcquireInfoMETA.SPACE); }
-    /** Unsafe version of {@link #displayTime}. */
+    /** Unsafe version of {@link #displayTime() displayTime}. */
     public static long ndisplayTime(long struct) { return memGetLong(struct + XrEnvironmentDepthImageAcquireInfoMETA.DISPLAYTIME); }
 
     /** Unsafe version of {@link #type(int) type}. */
@@ -312,17 +307,13 @@ public class XrEnvironmentDepthImageAcquireInfoMETA extends Struct<XrEnvironment
         }
 
         /** @return the value of the {@code type} field. */
-        @NativeType("XrStructureType")
-        public int type() { return XrEnvironmentDepthImageAcquireInfoMETA.ntype(address()); }
+        public @NativeType("XrStructureType") int type() { return XrEnvironmentDepthImageAcquireInfoMETA.ntype(address()); }
         /** @return the value of the {@code next} field. */
-        @NativeType("void const *")
-        public long next() { return XrEnvironmentDepthImageAcquireInfoMETA.nnext(address()); }
+        public @NativeType("void const *") long next() { return XrEnvironmentDepthImageAcquireInfoMETA.nnext(address()); }
         /** @return the value of the {@code space} field. */
-        @NativeType("XrSpace")
-        public long space() { return XrEnvironmentDepthImageAcquireInfoMETA.nspace(address()); }
+        public @NativeType("XrSpace") long space() { return XrEnvironmentDepthImageAcquireInfoMETA.nspace(address()); }
         /** @return the value of the {@code displayTime} field. */
-        @NativeType("XrTime")
-        public long displayTime() { return XrEnvironmentDepthImageAcquireInfoMETA.ndisplayTime(address()); }
+        public @NativeType("XrTime") long displayTime() { return XrEnvironmentDepthImageAcquireInfoMETA.ndisplayTime(address()); }
 
         /** Sets the specified value to the {@code type} field. */
         public XrEnvironmentDepthImageAcquireInfoMETA.Buffer type(@NativeType("XrStructureType") int value) { XrEnvironmentDepthImageAcquireInfoMETA.ntype(address(), value); return this; }

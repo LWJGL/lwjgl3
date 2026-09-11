@@ -5,12 +5,22 @@
  */
 package org.lwjgl.openxr;
 
-import org.lwjgl.system.*;
+import java.lang.foreign.*;
 
-import static org.lwjgl.system.Checks.*;
-import static org.lwjgl.system.JNI.*;
+import org.lwjgl.system.*;
+import org.lwjgl.system.ffm.*;
+
+import static org.lwjgl.system.ffm.FFM.*;
 
 public class VARJOEnvironmentDepthEstimation {
+
+    public static final Binding $ = ffmGenerate(Binding.class, XR.LIBRARY_CONFIG);
+
+    @FFMFunctionAddress
+    @FFMPrefix("xr")
+    public interface Binding {
+        int SetEnvironmentDepthEstimationVARJO(MemorySegment __functionAddress, @FFMPointer long session, @FFMBooleanInt boolean enabled);
+    }
 
     public static final int XR_VARJO_environment_depth_estimation_SPEC_VERSION = 1;
 
@@ -23,13 +33,9 @@ public class VARJOEnvironmentDepthEstimation {
     // --- [ xrSetEnvironmentDepthEstimationVARJO ] ---
 
     /** {@code XrResult xrSetEnvironmentDepthEstimationVARJO(XrSession session, XrBool32 enabled)} */
-    @NativeType("XrResult")
-    public static int xrSetEnvironmentDepthEstimationVARJO(XrSession session, @NativeType("XrBool32") boolean enabled) {
-        long __functionAddress = session.getCapabilities().xrSetEnvironmentDepthEstimationVARJO;
-        if (CHECKS) {
-            check(__functionAddress);
-        }
-        return callPI(session.address(), enabled ? 1 : 0, __functionAddress);
+    public static @NativeType("XrResult") int xrSetEnvironmentDepthEstimationVARJO(XrSession session, @NativeType("XrBool32") boolean enabled) {
+        var __functionAddress = session.capabilities().xrSetEnvironmentDepthEstimationVARJO;
+        return $.SetEnvironmentDepthEstimationVARJO(__functionAddress, session.address(), enabled);
     }
 
 }

@@ -11,10 +11,12 @@ import java.nio.*;
 
 import org.lwjgl.*;
 import org.lwjgl.system.*;
+import org.lwjgl.system.Struct;
+import org.lwjgl.system.ffm.*;
 
 import static org.lwjgl.system.Checks.*;
 import static org.lwjgl.system.MemoryUtil.*;
-import static org.lwjgl.system.MemoryStack.*;
+import static org.lwjgl.system.ffm.FFM.*;
 
 /**
  * <pre>{@code
@@ -38,7 +40,7 @@ public class MeshoptCoverageStatistics extends Struct<MeshoptCoverageStatistics>
         EXTENT;
 
     static {
-        Layout layout = __struct(
+        var layout = __struct(
             __array(4, 3),
             __member(4)
         );
@@ -49,6 +51,15 @@ public class MeshoptCoverageStatistics extends Struct<MeshoptCoverageStatistics>
         COVERAGE = layout.offsetof(0);
         EXTENT = layout.offsetof(1);
     }
+
+    /** Native layout model for by-value calls. */
+    public interface FFM {}
+
+    /** The FFM binder for this struct. */
+    public static final StructBinder<FFM> $ = ffmStruct(FFM.class, MeshOptimizer.LazyInit.BINDER_CONFIG)
+        .m("coverage", float32.array(3))
+        .m("extent", float32)
+        .build();
 
     protected MeshoptCoverageStatistics(long address, @Nullable ByteBuffer container) {
         super(address, container);
@@ -66,15 +77,15 @@ public class MeshoptCoverageStatistics extends Struct<MeshoptCoverageStatistics>
      * <p>The created instance holds a strong reference to the container object.</p>
      */
     public MeshoptCoverageStatistics(ByteBuffer container) {
-        super(memAddress(container), __checkContainer(container, SIZEOF));
+        __checkContainer(container, SIZEOF);
+        super(memAddress(container), container);
     }
 
     @Override
     public int sizeof() { return SIZEOF; }
 
     /** @return a {@link FloatBuffer} view of the {@code coverage} field. */
-    @NativeType("float[3]")
-    public FloatBuffer coverage() { return ncoverage(address()); }
+    public @NativeType("float[3]") FloatBuffer coverage() { return ncoverage(address()); }
     /** @return the value at the specified index of the {@code coverage} field. */
     public float coverage(int index) { return ncoverage(address(), index); }
     /** @return the value of the {@code extent} field. */
@@ -94,7 +105,7 @@ public class MeshoptCoverageStatistics extends Struct<MeshoptCoverageStatistics>
 
     /** Returns a new {@code MeshoptCoverageStatistics} instance allocated with {@link BufferUtils}. */
     public static MeshoptCoverageStatistics create() {
-        ByteBuffer container = BufferUtils.createByteBuffer(SIZEOF);
+        var container = BufferUtils.createByteBuffer(SIZEOF);
         return new MeshoptCoverageStatistics(memAddress(container), container);
     }
 
@@ -132,7 +143,7 @@ public class MeshoptCoverageStatistics extends Struct<MeshoptCoverageStatistics>
      * @param capacity the buffer capacity
      */
     public static MeshoptCoverageStatistics.Buffer create(int capacity) {
-        ByteBuffer container = __create(capacity, SIZEOF);
+        var container = __create(capacity, SIZEOF);
         return new Buffer(memAddress(container), container, -1, 0, capacity, capacity);
     }
 
@@ -191,13 +202,11 @@ public class MeshoptCoverageStatistics extends Struct<MeshoptCoverageStatistics>
 
     // -----------------------------------
 
-    /** Unsafe version of {@link #coverage}. */
+    /** Unsafe version of {@link #coverage() coverage}. */
     public static FloatBuffer ncoverage(long struct) { return memFloatBuffer(struct + MeshoptCoverageStatistics.COVERAGE, 3); }
     /** Unsafe version of {@link #coverage(int) coverage}. */
-    public static float ncoverage(long struct, int index) {
-        return memGetFloat(struct + MeshoptCoverageStatistics.COVERAGE + check(index, 3) * 4);
-    }
-    /** Unsafe version of {@link #extent}. */
+    public static float ncoverage(long struct, int index) { return memGetFloat(struct + MeshoptCoverageStatistics.COVERAGE + check(index, 3) * 4); }
+    /** Unsafe version of {@link #extent() extent}. */
     public static float nextent(long struct) { return memGetFloat(struct + MeshoptCoverageStatistics.EXTENT); }
 
     // -----------------------------------
@@ -244,8 +253,7 @@ public class MeshoptCoverageStatistics extends Struct<MeshoptCoverageStatistics>
         }
 
         /** @return a {@link FloatBuffer} view of the {@code coverage} field. */
-        @NativeType("float[3]")
-        public FloatBuffer coverage() { return MeshoptCoverageStatistics.ncoverage(address()); }
+        public @NativeType("float[3]") FloatBuffer coverage() { return MeshoptCoverageStatistics.ncoverage(address()); }
         /** @return the value at the specified index of the {@code coverage} field. */
         public float coverage(int index) { return MeshoptCoverageStatistics.ncoverage(address(), index); }
         /** @return the value of the {@code extent} field. */

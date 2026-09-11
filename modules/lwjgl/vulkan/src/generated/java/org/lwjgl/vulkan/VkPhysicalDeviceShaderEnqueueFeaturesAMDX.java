@@ -13,7 +13,6 @@ import org.lwjgl.*;
 import org.lwjgl.system.*;
 
 import static org.lwjgl.system.MemoryUtil.*;
-import static org.lwjgl.system.MemoryStack.*;
 
 /**
  * <pre>{@code
@@ -40,7 +39,7 @@ public class VkPhysicalDeviceShaderEnqueueFeaturesAMDX extends Struct<VkPhysical
         SHADERMESHENQUEUE;
 
     static {
-        Layout layout = __struct(
+        var layout = __struct(
             __member(4),
             __member(POINTER_SIZE),
             __member(4),
@@ -72,24 +71,21 @@ public class VkPhysicalDeviceShaderEnqueueFeaturesAMDX extends Struct<VkPhysical
      * <p>The created instance holds a strong reference to the container object.</p>
      */
     public VkPhysicalDeviceShaderEnqueueFeaturesAMDX(ByteBuffer container) {
-        super(memAddress(container), __checkContainer(container, SIZEOF));
+        __checkContainer(container, SIZEOF);
+        super(memAddress(container), container);
     }
 
     @Override
     public int sizeof() { return SIZEOF; }
 
     /** @return the value of the {@code sType} field. */
-    @NativeType("VkStructureType")
-    public int sType() { return nsType(address()); }
+    public @NativeType("VkStructureType") int sType() { return nsType(address()); }
     /** @return the value of the {@code pNext} field. */
-    @NativeType("void *")
-    public long pNext() { return npNext(address()); }
+    public @NativeType("void *") long pNext() { return npNext(address()); }
     /** @return the value of the {@code shaderEnqueue} field. */
-    @NativeType("VkBool32")
-    public boolean shaderEnqueue() { return nshaderEnqueue(address()) != 0; }
+    public @NativeType("VkBool32") boolean shaderEnqueue() { return nshaderEnqueue(address()) != 0; }
     /** @return the value of the {@code shaderMeshEnqueue} field. */
-    @NativeType("VkBool32")
-    public boolean shaderMeshEnqueue() { return nshaderMeshEnqueue(address()) != 0; }
+    public @NativeType("VkBool32") boolean shaderMeshEnqueue() { return nshaderMeshEnqueue(address()) != 0; }
 
     /** Sets the specified value to the {@code sType} field. */
     public VkPhysicalDeviceShaderEnqueueFeaturesAMDX sType(@NativeType("VkStructureType") int value) { nsType(address(), value); return this; }
@@ -113,7 +109,6 @@ public class VkPhysicalDeviceShaderEnqueueFeaturesAMDX extends Struct<VkPhysical
         pNext(pNext);
         shaderEnqueue(shaderEnqueue);
         shaderMeshEnqueue(shaderMeshEnqueue);
-
         return this;
     }
 
@@ -143,7 +138,7 @@ public class VkPhysicalDeviceShaderEnqueueFeaturesAMDX extends Struct<VkPhysical
 
     /** Returns a new {@code VkPhysicalDeviceShaderEnqueueFeaturesAMDX} instance allocated with {@link BufferUtils}. */
     public static VkPhysicalDeviceShaderEnqueueFeaturesAMDX create() {
-        ByteBuffer container = BufferUtils.createByteBuffer(SIZEOF);
+        var container = BufferUtils.createByteBuffer(SIZEOF);
         return new VkPhysicalDeviceShaderEnqueueFeaturesAMDX(memAddress(container), container);
     }
 
@@ -181,7 +176,7 @@ public class VkPhysicalDeviceShaderEnqueueFeaturesAMDX extends Struct<VkPhysical
      * @param capacity the buffer capacity
      */
     public static VkPhysicalDeviceShaderEnqueueFeaturesAMDX.Buffer create(int capacity) {
-        ByteBuffer container = __create(capacity, SIZEOF);
+        var container = __create(capacity, SIZEOF);
         return new Buffer(memAddress(container), container, -1, 0, capacity, capacity);
     }
 
@@ -240,13 +235,13 @@ public class VkPhysicalDeviceShaderEnqueueFeaturesAMDX extends Struct<VkPhysical
 
     // -----------------------------------
 
-    /** Unsafe version of {@link #sType}. */
+    /** Unsafe version of {@link #sType() sType}. */
     public static int nsType(long struct) { return memGetInt(struct + VkPhysicalDeviceShaderEnqueueFeaturesAMDX.STYPE); }
-    /** Unsafe version of {@link #pNext}. */
+    /** Unsafe version of {@link #pNext() pNext}. */
     public static long npNext(long struct) { return memGetAddress(struct + VkPhysicalDeviceShaderEnqueueFeaturesAMDX.PNEXT); }
-    /** Unsafe version of {@link #shaderEnqueue}. */
+    /** Unsafe version of {@link #shaderEnqueue() shaderEnqueue}. */
     public static int nshaderEnqueue(long struct) { return memGetInt(struct + VkPhysicalDeviceShaderEnqueueFeaturesAMDX.SHADERENQUEUE); }
-    /** Unsafe version of {@link #shaderMeshEnqueue}. */
+    /** Unsafe version of {@link #shaderMeshEnqueue() shaderMeshEnqueue}. */
     public static int nshaderMeshEnqueue(long struct) { return memGetInt(struct + VkPhysicalDeviceShaderEnqueueFeaturesAMDX.SHADERMESHENQUEUE); }
 
     /** Unsafe version of {@link #sType(int) sType}. */
@@ -302,17 +297,13 @@ public class VkPhysicalDeviceShaderEnqueueFeaturesAMDX extends Struct<VkPhysical
         }
 
         /** @return the value of the {@code sType} field. */
-        @NativeType("VkStructureType")
-        public int sType() { return VkPhysicalDeviceShaderEnqueueFeaturesAMDX.nsType(address()); }
+        public @NativeType("VkStructureType") int sType() { return VkPhysicalDeviceShaderEnqueueFeaturesAMDX.nsType(address()); }
         /** @return the value of the {@code pNext} field. */
-        @NativeType("void *")
-        public long pNext() { return VkPhysicalDeviceShaderEnqueueFeaturesAMDX.npNext(address()); }
+        public @NativeType("void *") long pNext() { return VkPhysicalDeviceShaderEnqueueFeaturesAMDX.npNext(address()); }
         /** @return the value of the {@code shaderEnqueue} field. */
-        @NativeType("VkBool32")
-        public boolean shaderEnqueue() { return VkPhysicalDeviceShaderEnqueueFeaturesAMDX.nshaderEnqueue(address()) != 0; }
+        public @NativeType("VkBool32") boolean shaderEnqueue() { return VkPhysicalDeviceShaderEnqueueFeaturesAMDX.nshaderEnqueue(address()) != 0; }
         /** @return the value of the {@code shaderMeshEnqueue} field. */
-        @NativeType("VkBool32")
-        public boolean shaderMeshEnqueue() { return VkPhysicalDeviceShaderEnqueueFeaturesAMDX.nshaderMeshEnqueue(address()) != 0; }
+        public @NativeType("VkBool32") boolean shaderMeshEnqueue() { return VkPhysicalDeviceShaderEnqueueFeaturesAMDX.nshaderMeshEnqueue(address()) != 0; }
 
         /** Sets the specified value to the {@code sType} field. */
         public VkPhysicalDeviceShaderEnqueueFeaturesAMDX.Buffer sType(@NativeType("VkStructureType") int value) { VkPhysicalDeviceShaderEnqueueFeaturesAMDX.nsType(address(), value); return this; }

@@ -38,7 +38,7 @@ public class FT_OutlineGlyph extends Struct<FT_OutlineGlyph> {
         FT_Glyph.createSafe(NULL);
         FT_Outline.createSafe(NULL);
 
-        Layout layout = __struct(
+        var layout = __struct(
             __member(FT_Glyph.SIZEOF, FT_Glyph.ALIGNOF),
             __member(FT_Outline.SIZEOF, FT_Outline.ALIGNOF)
         );
@@ -66,15 +66,15 @@ public class FT_OutlineGlyph extends Struct<FT_OutlineGlyph> {
      * <p>The created instance holds a strong reference to the container object.</p>
      */
     public FT_OutlineGlyph(ByteBuffer container) {
-        super(memAddress(container), __checkContainer(container, SIZEOF));
+        __checkContainer(container, SIZEOF);
+        super(memAddress(container), container);
     }
 
     @Override
     public int sizeof() { return SIZEOF; }
 
     /** @return a {@link FT_Glyph} view of the {@code root} field. */
-    @NativeType("FT_GlyphRec")
-    public FT_Glyph root() { return nroot(address()); }
+    public @NativeType("FT_GlyphRec") FT_Glyph root() { return nroot(address()); }
     /** @return a {@link FT_Outline} view of the {@code outline} field. */
     public FT_Outline outline() { return noutline(address()); }
 
@@ -107,9 +107,9 @@ public class FT_OutlineGlyph extends Struct<FT_OutlineGlyph> {
 
     // -----------------------------------
 
-    /** Unsafe version of {@link #root}. */
+    /** Unsafe version of {@link #root() root}. */
     public static FT_Glyph nroot(long struct) { return FT_Glyph.create(struct + FT_OutlineGlyph.ROOT); }
-    /** Unsafe version of {@link #outline}. */
+    /** Unsafe version of {@link #outline() outline}. */
     public static FT_Outline noutline(long struct) { return FT_Outline.create(struct + FT_OutlineGlyph.OUTLINE); }
 
     // -----------------------------------
@@ -156,8 +156,7 @@ public class FT_OutlineGlyph extends Struct<FT_OutlineGlyph> {
         }
 
         /** @return a {@link FT_Glyph} view of the {@code root} field. */
-        @NativeType("FT_GlyphRec")
-        public FT_Glyph root() { return FT_OutlineGlyph.nroot(address()); }
+        public @NativeType("FT_GlyphRec") FT_Glyph root() { return FT_OutlineGlyph.nroot(address()); }
         /** @return a {@link FT_Outline} view of the {@code outline} field. */
         public FT_Outline outline() { return FT_OutlineGlyph.noutline(address()); }
 

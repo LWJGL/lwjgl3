@@ -14,7 +14,6 @@ import org.lwjgl.system.*;
 
 import static org.lwjgl.system.Checks.*;
 import static org.lwjgl.system.MemoryUtil.*;
-import static org.lwjgl.system.MemoryStack.*;
 
 /**
  * <pre><code>
@@ -41,7 +40,7 @@ public class VkRenderPassInputAttachmentAspectCreateInfo extends Struct<VkRender
         PASPECTREFERENCES;
 
     static {
-        Layout layout = __struct(
+        var layout = __struct(
             __member(4),
             __member(POINTER_SIZE),
             __member(4),
@@ -73,24 +72,21 @@ public class VkRenderPassInputAttachmentAspectCreateInfo extends Struct<VkRender
      * <p>The created instance holds a strong reference to the container object.</p>
      */
     public VkRenderPassInputAttachmentAspectCreateInfo(ByteBuffer container) {
-        super(memAddress(container), __checkContainer(container, SIZEOF));
+        __checkContainer(container, SIZEOF);
+        super(memAddress(container), container);
     }
 
     @Override
     public int sizeof() { return SIZEOF; }
 
     /** @return the value of the {@code sType} field. */
-    @NativeType("VkStructureType")
-    public int sType() { return nsType(address()); }
+    public @NativeType("VkStructureType") int sType() { return nsType(address()); }
     /** @return the value of the {@code pNext} field. */
-    @NativeType("void const *")
-    public long pNext() { return npNext(address()); }
+    public @NativeType("void const *") long pNext() { return npNext(address()); }
     /** @return the value of the {@code aspectReferenceCount} field. */
-    @NativeType("uint32_t")
-    public int aspectReferenceCount() { return naspectReferenceCount(address()); }
+    public @NativeType("uint32_t") int aspectReferenceCount() { return naspectReferenceCount(address()); }
     /** @return a {@link VkInputAttachmentAspectReference.Buffer} view of the struct array pointed to by the {@code pAspectReferences} field. */
-    @NativeType("VkInputAttachmentAspectReference const *")
-    public VkInputAttachmentAspectReference.Buffer pAspectReferences() { return npAspectReferences(address()); }
+    public @NativeType("VkInputAttachmentAspectReference const *") VkInputAttachmentAspectReference.Buffer pAspectReferences() { return npAspectReferences(address()); }
 
     /** Sets the specified value to the {@code sType} field. */
     public VkRenderPassInputAttachmentAspectCreateInfo sType(@NativeType("VkStructureType") int value) { nsType(address(), value); return this; }
@@ -110,7 +106,6 @@ public class VkRenderPassInputAttachmentAspectCreateInfo extends Struct<VkRender
         sType(sType);
         pNext(pNext);
         pAspectReferences(pAspectReferences);
-
         return this;
     }
 
@@ -140,7 +135,7 @@ public class VkRenderPassInputAttachmentAspectCreateInfo extends Struct<VkRender
 
     /** Returns a new {@code VkRenderPassInputAttachmentAspectCreateInfo} instance allocated with {@link BufferUtils}. */
     public static VkRenderPassInputAttachmentAspectCreateInfo create() {
-        ByteBuffer container = BufferUtils.createByteBuffer(SIZEOF);
+        var container = BufferUtils.createByteBuffer(SIZEOF);
         return new VkRenderPassInputAttachmentAspectCreateInfo(memAddress(container), container);
     }
 
@@ -178,7 +173,7 @@ public class VkRenderPassInputAttachmentAspectCreateInfo extends Struct<VkRender
      * @param capacity the buffer capacity
      */
     public static VkRenderPassInputAttachmentAspectCreateInfo.Buffer create(int capacity) {
-        ByteBuffer container = __create(capacity, SIZEOF);
+        var container = __create(capacity, SIZEOF);
         return new Buffer(memAddress(container), container, -1, 0, capacity, capacity);
     }
 
@@ -237,13 +232,13 @@ public class VkRenderPassInputAttachmentAspectCreateInfo extends Struct<VkRender
 
     // -----------------------------------
 
-    /** Unsafe version of {@link #sType}. */
+    /** Unsafe version of {@link #sType() sType}. */
     public static int nsType(long struct) { return memGetInt(struct + VkRenderPassInputAttachmentAspectCreateInfo.STYPE); }
-    /** Unsafe version of {@link #pNext}. */
+    /** Unsafe version of {@link #pNext() pNext}. */
     public static long npNext(long struct) { return memGetAddress(struct + VkRenderPassInputAttachmentAspectCreateInfo.PNEXT); }
-    /** Unsafe version of {@link #aspectReferenceCount}. */
+    /** Unsafe version of {@link #aspectReferenceCount() aspectReferenceCount}. */
     public static int naspectReferenceCount(long struct) { return memGetInt(struct + VkRenderPassInputAttachmentAspectCreateInfo.ASPECTREFERENCECOUNT); }
-    /** Unsafe version of {@link #pAspectReferences}. */
+    /** Unsafe version of {@link #pAspectReferences() pAspectReferences}. */
     public static VkInputAttachmentAspectReference.Buffer npAspectReferences(long struct) { return VkInputAttachmentAspectReference.create(memGetAddress(struct + VkRenderPassInputAttachmentAspectCreateInfo.PASPECTREFERENCES), naspectReferenceCount(struct)); }
 
     /** Unsafe version of {@link #sType(int) sType}. */
@@ -253,7 +248,10 @@ public class VkRenderPassInputAttachmentAspectCreateInfo extends Struct<VkRender
     /** Sets the specified value to the {@code aspectReferenceCount} field of the specified {@code struct}. */
     public static void naspectReferenceCount(long struct, int value) { memPutInt(struct + VkRenderPassInputAttachmentAspectCreateInfo.ASPECTREFERENCECOUNT, value); }
     /** Unsafe version of {@link #pAspectReferences(VkInputAttachmentAspectReference.Buffer) pAspectReferences}. */
-    public static void npAspectReferences(long struct, VkInputAttachmentAspectReference.Buffer value) { memPutAddress(struct + VkRenderPassInputAttachmentAspectCreateInfo.PASPECTREFERENCES, value.address()); naspectReferenceCount(struct, value.remaining()); }
+    public static void npAspectReferences(long struct, VkInputAttachmentAspectReference.Buffer value) {
+        memPutAddress(struct + VkRenderPassInputAttachmentAspectCreateInfo.PASPECTREFERENCES, value.address());
+        naspectReferenceCount(struct, value.remaining());
+    }
 
     /**
      * Validates pointer members that should not be {@code NULL}.
@@ -308,17 +306,13 @@ public class VkRenderPassInputAttachmentAspectCreateInfo extends Struct<VkRender
         }
 
         /** @return the value of the {@code sType} field. */
-        @NativeType("VkStructureType")
-        public int sType() { return VkRenderPassInputAttachmentAspectCreateInfo.nsType(address()); }
+        public @NativeType("VkStructureType") int sType() { return VkRenderPassInputAttachmentAspectCreateInfo.nsType(address()); }
         /** @return the value of the {@code pNext} field. */
-        @NativeType("void const *")
-        public long pNext() { return VkRenderPassInputAttachmentAspectCreateInfo.npNext(address()); }
+        public @NativeType("void const *") long pNext() { return VkRenderPassInputAttachmentAspectCreateInfo.npNext(address()); }
         /** @return the value of the {@code aspectReferenceCount} field. */
-        @NativeType("uint32_t")
-        public int aspectReferenceCount() { return VkRenderPassInputAttachmentAspectCreateInfo.naspectReferenceCount(address()); }
+        public @NativeType("uint32_t") int aspectReferenceCount() { return VkRenderPassInputAttachmentAspectCreateInfo.naspectReferenceCount(address()); }
         /** @return a {@link VkInputAttachmentAspectReference.Buffer} view of the struct array pointed to by the {@code pAspectReferences} field. */
-        @NativeType("VkInputAttachmentAspectReference const *")
-        public VkInputAttachmentAspectReference.Buffer pAspectReferences() { return VkRenderPassInputAttachmentAspectCreateInfo.npAspectReferences(address()); }
+        public @NativeType("VkInputAttachmentAspectReference const *") VkInputAttachmentAspectReference.Buffer pAspectReferences() { return VkRenderPassInputAttachmentAspectCreateInfo.npAspectReferences(address()); }
 
         /** Sets the specified value to the {@code sType} field. */
         public VkRenderPassInputAttachmentAspectCreateInfo.Buffer sType(@NativeType("VkStructureType") int value) { VkRenderPassInputAttachmentAspectCreateInfo.nsType(address(), value); return this; }

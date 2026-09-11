@@ -13,7 +13,6 @@ import org.lwjgl.*;
 import org.lwjgl.system.*;
 
 import static org.lwjgl.system.MemoryUtil.*;
-import static org.lwjgl.system.MemoryStack.*;
 
 /**
  * <pre>{@code
@@ -38,7 +37,7 @@ public class VkClusterAccelerationStructureBuildClustersBottomLevelInfoNV extend
         CLUSTERREFERENCES;
 
     static {
-        Layout layout = __struct(
+        var layout = __struct(
             __member(4),
             __member(4),
             __member(8)
@@ -68,21 +67,19 @@ public class VkClusterAccelerationStructureBuildClustersBottomLevelInfoNV extend
      * <p>The created instance holds a strong reference to the container object.</p>
      */
     public VkClusterAccelerationStructureBuildClustersBottomLevelInfoNV(ByteBuffer container) {
-        super(memAddress(container), __checkContainer(container, SIZEOF));
+        __checkContainer(container, SIZEOF);
+        super(memAddress(container), container);
     }
 
     @Override
     public int sizeof() { return SIZEOF; }
 
     /** @return the value of the {@code clusterReferencesCount} field. */
-    @NativeType("uint32_t")
-    public int clusterReferencesCount() { return nclusterReferencesCount(address()); }
+    public @NativeType("uint32_t") int clusterReferencesCount() { return nclusterReferencesCount(address()); }
     /** @return the value of the {@code clusterReferencesStride} field. */
-    @NativeType("uint32_t")
-    public int clusterReferencesStride() { return nclusterReferencesStride(address()); }
+    public @NativeType("uint32_t") int clusterReferencesStride() { return nclusterReferencesStride(address()); }
     /** @return the value of the {@code clusterReferences} field. */
-    @NativeType("VkDeviceAddress")
-    public long clusterReferences() { return nclusterReferences(address()); }
+    public @NativeType("VkDeviceAddress") long clusterReferences() { return nclusterReferences(address()); }
 
     /** Sets the specified value to the {@code clusterReferencesCount} field. */
     public VkClusterAccelerationStructureBuildClustersBottomLevelInfoNV clusterReferencesCount(@NativeType("uint32_t") int value) { nclusterReferencesCount(address(), value); return this; }
@@ -100,7 +97,6 @@ public class VkClusterAccelerationStructureBuildClustersBottomLevelInfoNV extend
         clusterReferencesCount(clusterReferencesCount);
         clusterReferencesStride(clusterReferencesStride);
         clusterReferences(clusterReferences);
-
         return this;
     }
 
@@ -130,7 +126,7 @@ public class VkClusterAccelerationStructureBuildClustersBottomLevelInfoNV extend
 
     /** Returns a new {@code VkClusterAccelerationStructureBuildClustersBottomLevelInfoNV} instance allocated with {@link BufferUtils}. */
     public static VkClusterAccelerationStructureBuildClustersBottomLevelInfoNV create() {
-        ByteBuffer container = BufferUtils.createByteBuffer(SIZEOF);
+        var container = BufferUtils.createByteBuffer(SIZEOF);
         return new VkClusterAccelerationStructureBuildClustersBottomLevelInfoNV(memAddress(container), container);
     }
 
@@ -168,7 +164,7 @@ public class VkClusterAccelerationStructureBuildClustersBottomLevelInfoNV extend
      * @param capacity the buffer capacity
      */
     public static VkClusterAccelerationStructureBuildClustersBottomLevelInfoNV.Buffer create(int capacity) {
-        ByteBuffer container = __create(capacity, SIZEOF);
+        var container = __create(capacity, SIZEOF);
         return new Buffer(memAddress(container), container, -1, 0, capacity, capacity);
     }
 
@@ -227,11 +223,11 @@ public class VkClusterAccelerationStructureBuildClustersBottomLevelInfoNV extend
 
     // -----------------------------------
 
-    /** Unsafe version of {@link #clusterReferencesCount}. */
+    /** Unsafe version of {@link #clusterReferencesCount() clusterReferencesCount}. */
     public static int nclusterReferencesCount(long struct) { return memGetInt(struct + VkClusterAccelerationStructureBuildClustersBottomLevelInfoNV.CLUSTERREFERENCESCOUNT); }
-    /** Unsafe version of {@link #clusterReferencesStride}. */
+    /** Unsafe version of {@link #clusterReferencesStride() clusterReferencesStride}. */
     public static int nclusterReferencesStride(long struct) { return memGetInt(struct + VkClusterAccelerationStructureBuildClustersBottomLevelInfoNV.CLUSTERREFERENCESSTRIDE); }
-    /** Unsafe version of {@link #clusterReferences}. */
+    /** Unsafe version of {@link #clusterReferences() clusterReferences}. */
     public static long nclusterReferences(long struct) { return memGetLong(struct + VkClusterAccelerationStructureBuildClustersBottomLevelInfoNV.CLUSTERREFERENCES); }
 
     /** Unsafe version of {@link #clusterReferencesCount(int) clusterReferencesCount}. */
@@ -285,14 +281,11 @@ public class VkClusterAccelerationStructureBuildClustersBottomLevelInfoNV extend
         }
 
         /** @return the value of the {@code clusterReferencesCount} field. */
-        @NativeType("uint32_t")
-        public int clusterReferencesCount() { return VkClusterAccelerationStructureBuildClustersBottomLevelInfoNV.nclusterReferencesCount(address()); }
+        public @NativeType("uint32_t") int clusterReferencesCount() { return VkClusterAccelerationStructureBuildClustersBottomLevelInfoNV.nclusterReferencesCount(address()); }
         /** @return the value of the {@code clusterReferencesStride} field. */
-        @NativeType("uint32_t")
-        public int clusterReferencesStride() { return VkClusterAccelerationStructureBuildClustersBottomLevelInfoNV.nclusterReferencesStride(address()); }
+        public @NativeType("uint32_t") int clusterReferencesStride() { return VkClusterAccelerationStructureBuildClustersBottomLevelInfoNV.nclusterReferencesStride(address()); }
         /** @return the value of the {@code clusterReferences} field. */
-        @NativeType("VkDeviceAddress")
-        public long clusterReferences() { return VkClusterAccelerationStructureBuildClustersBottomLevelInfoNV.nclusterReferences(address()); }
+        public @NativeType("VkDeviceAddress") long clusterReferences() { return VkClusterAccelerationStructureBuildClustersBottomLevelInfoNV.nclusterReferences(address()); }
 
         /** Sets the specified value to the {@code clusterReferencesCount} field. */
         public VkClusterAccelerationStructureBuildClustersBottomLevelInfoNV.Buffer clusterReferencesCount(@NativeType("uint32_t") int value) { VkClusterAccelerationStructureBuildClustersBottomLevelInfoNV.nclusterReferencesCount(address(), value); return this; }

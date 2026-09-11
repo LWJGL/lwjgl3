@@ -13,7 +13,6 @@ import org.lwjgl.*;
 import org.lwjgl.system.*;
 
 import static org.lwjgl.system.MemoryUtil.*;
-import static org.lwjgl.system.MemoryStack.*;
 
 /**
  * <pre>{@code
@@ -42,7 +41,7 @@ public class XrSpaceComponentStatusSetInfoFB extends Struct<XrSpaceComponentStat
         TIMEOUT;
 
     static {
-        Layout layout = __struct(
+        var layout = __struct(
             __member(4),
             __member(POINTER_SIZE),
             __member(4),
@@ -76,27 +75,23 @@ public class XrSpaceComponentStatusSetInfoFB extends Struct<XrSpaceComponentStat
      * <p>The created instance holds a strong reference to the container object.</p>
      */
     public XrSpaceComponentStatusSetInfoFB(ByteBuffer container) {
-        super(memAddress(container), __checkContainer(container, SIZEOF));
+        __checkContainer(container, SIZEOF);
+        super(memAddress(container), container);
     }
 
     @Override
     public int sizeof() { return SIZEOF; }
 
     /** @return the value of the {@code type} field. */
-    @NativeType("XrStructureType")
-    public int type() { return ntype(address()); }
+    public @NativeType("XrStructureType") int type() { return ntype(address()); }
     /** @return the value of the {@code next} field. */
-    @NativeType("void const *")
-    public long next() { return nnext(address()); }
+    public @NativeType("void const *") long next() { return nnext(address()); }
     /** @return the value of the {@code componentType} field. */
-    @NativeType("XrSpaceComponentTypeFB")
-    public int componentType() { return ncomponentType(address()); }
+    public @NativeType("XrSpaceComponentTypeFB") int componentType() { return ncomponentType(address()); }
     /** @return the value of the {@code enabled} field. */
-    @NativeType("XrBool32")
-    public boolean enabled() { return nenabled(address()) != 0; }
+    public @NativeType("XrBool32") boolean enabled() { return nenabled(address()) != 0; }
     /** @return the value of the {@code timeout} field. */
-    @NativeType("XrDuration")
-    public long timeout() { return ntimeout(address()); }
+    public @NativeType("XrDuration") long timeout() { return ntimeout(address()); }
 
     /** Sets the specified value to the {@code type} field. */
     public XrSpaceComponentStatusSetInfoFB type(@NativeType("XrStructureType") int value) { ntype(address(), value); return this; }
@@ -124,7 +119,6 @@ public class XrSpaceComponentStatusSetInfoFB extends Struct<XrSpaceComponentStat
         componentType(componentType);
         enabled(enabled);
         timeout(timeout);
-
         return this;
     }
 
@@ -154,7 +148,7 @@ public class XrSpaceComponentStatusSetInfoFB extends Struct<XrSpaceComponentStat
 
     /** Returns a new {@code XrSpaceComponentStatusSetInfoFB} instance allocated with {@link BufferUtils}. */
     public static XrSpaceComponentStatusSetInfoFB create() {
-        ByteBuffer container = BufferUtils.createByteBuffer(SIZEOF);
+        var container = BufferUtils.createByteBuffer(SIZEOF);
         return new XrSpaceComponentStatusSetInfoFB(memAddress(container), container);
     }
 
@@ -192,7 +186,7 @@ public class XrSpaceComponentStatusSetInfoFB extends Struct<XrSpaceComponentStat
      * @param capacity the buffer capacity
      */
     public static XrSpaceComponentStatusSetInfoFB.Buffer create(int capacity) {
-        ByteBuffer container = __create(capacity, SIZEOF);
+        var container = __create(capacity, SIZEOF);
         return new Buffer(memAddress(container), container, -1, 0, capacity, capacity);
     }
 
@@ -251,15 +245,15 @@ public class XrSpaceComponentStatusSetInfoFB extends Struct<XrSpaceComponentStat
 
     // -----------------------------------
 
-    /** Unsafe version of {@link #type}. */
+    /** Unsafe version of {@link #type() type}. */
     public static int ntype(long struct) { return memGetInt(struct + XrSpaceComponentStatusSetInfoFB.TYPE); }
-    /** Unsafe version of {@link #next}. */
+    /** Unsafe version of {@link #next() next}. */
     public static long nnext(long struct) { return memGetAddress(struct + XrSpaceComponentStatusSetInfoFB.NEXT); }
-    /** Unsafe version of {@link #componentType}. */
+    /** Unsafe version of {@link #componentType() componentType}. */
     public static int ncomponentType(long struct) { return memGetInt(struct + XrSpaceComponentStatusSetInfoFB.COMPONENTTYPE); }
-    /** Unsafe version of {@link #enabled}. */
+    /** Unsafe version of {@link #enabled() enabled}. */
     public static int nenabled(long struct) { return memGetInt(struct + XrSpaceComponentStatusSetInfoFB.ENABLED); }
-    /** Unsafe version of {@link #timeout}. */
+    /** Unsafe version of {@link #timeout() timeout}. */
     public static long ntimeout(long struct) { return memGetLong(struct + XrSpaceComponentStatusSetInfoFB.TIMEOUT); }
 
     /** Unsafe version of {@link #type(int) type}. */
@@ -317,20 +311,15 @@ public class XrSpaceComponentStatusSetInfoFB extends Struct<XrSpaceComponentStat
         }
 
         /** @return the value of the {@code type} field. */
-        @NativeType("XrStructureType")
-        public int type() { return XrSpaceComponentStatusSetInfoFB.ntype(address()); }
+        public @NativeType("XrStructureType") int type() { return XrSpaceComponentStatusSetInfoFB.ntype(address()); }
         /** @return the value of the {@code next} field. */
-        @NativeType("void const *")
-        public long next() { return XrSpaceComponentStatusSetInfoFB.nnext(address()); }
+        public @NativeType("void const *") long next() { return XrSpaceComponentStatusSetInfoFB.nnext(address()); }
         /** @return the value of the {@code componentType} field. */
-        @NativeType("XrSpaceComponentTypeFB")
-        public int componentType() { return XrSpaceComponentStatusSetInfoFB.ncomponentType(address()); }
+        public @NativeType("XrSpaceComponentTypeFB") int componentType() { return XrSpaceComponentStatusSetInfoFB.ncomponentType(address()); }
         /** @return the value of the {@code enabled} field. */
-        @NativeType("XrBool32")
-        public boolean enabled() { return XrSpaceComponentStatusSetInfoFB.nenabled(address()) != 0; }
+        public @NativeType("XrBool32") boolean enabled() { return XrSpaceComponentStatusSetInfoFB.nenabled(address()) != 0; }
         /** @return the value of the {@code timeout} field. */
-        @NativeType("XrDuration")
-        public long timeout() { return XrSpaceComponentStatusSetInfoFB.ntimeout(address()); }
+        public @NativeType("XrDuration") long timeout() { return XrSpaceComponentStatusSetInfoFB.ntimeout(address()); }
 
         /** Sets the specified value to the {@code type} field. */
         public XrSpaceComponentStatusSetInfoFB.Buffer type(@NativeType("XrStructureType") int value) { XrSpaceComponentStatusSetInfoFB.ntype(address(), value); return this; }

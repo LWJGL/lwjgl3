@@ -5,16 +5,33 @@
  */
 package org.lwjgl.openal;
 
-import org.lwjgl.*;
+import java.lang.foreign.*;
 
+import org.lwjgl.*;
 import org.lwjgl.system.*;
+import org.lwjgl.system.ffm.*;
 
 import static org.lwjgl.system.Checks.*;
-import static org.lwjgl.system.JNI.*;
 import static org.lwjgl.system.MemoryStack.*;
 import static org.lwjgl.system.MemoryUtil.*;
+import static org.lwjgl.system.ffm.FFM.*;
 
 public class SOFTCallbackBuffer {
+
+    public static final Binding $ = ffmGenerate(Binding.class, ALC.LIBRARY_CONFIG);
+
+    @FFMFunctionAddress
+    @FFMPrefix("al")
+    public interface Binding {
+        void BufferCallbackSOFT(MemorySegment __functionAddress, @FFMUnsigned int buffer, int format, int freq, @FFMPointer long callback, @FFMPointer long userptr);
+        void BufferCallbackDirectSOFT(MemorySegment __functionAddress, @FFMPointer long context, @FFMUnsigned int buffer, int format, int freq, @FFMPointer long callback, @FFMPointer long userptr);
+        void GetBufferPtrSOFT(MemorySegment __functionAddress, @FFMUnsigned int buffer, int param, @FFMPointer long ptr);
+        void GetBufferPtrDirectSOFT(MemorySegment __functionAddress, @FFMPointer long context, @FFMUnsigned int buffer, int param, @FFMPointer long ptr);
+        void GetBuffer3PtrSOFT(MemorySegment __functionAddress, @FFMUnsigned int buffer, int param, @FFMPointer long ptr0, @FFMPointer long ptr1, @FFMPointer long ptr2);
+        void GetBuffer3PtrDirectSOFT(MemorySegment __functionAddress, @FFMPointer long context, @FFMUnsigned int buffer, int param, @FFMPointer long ptr0, @FFMPointer long ptr1, @FFMPointer long ptr2);
+        void GetBufferPtrvSOFT(MemorySegment __functionAddress, @FFMUnsigned int buffer, int param, @FFMPointer long ptr);
+        void GetBufferPtrvDirectSOFT(MemorySegment __functionAddress, @FFMPointer long context, @FFMUnsigned int buffer, int param, @FFMPointer long ptr);
+    }
 
     public static final int
         AL_BUFFER_CALLBACK_FUNCTION_SOFT   = 0x19A0,
@@ -28,17 +45,12 @@ public class SOFTCallbackBuffer {
 
     /** {@code ALvoid alBufferCallbackSOFT(ALuint buffer, ALenum format, ALsizei freq, ALBUFFERCALLBACKTYPESOFT callback, ALvoid * userptr)} */
     public static void nalBufferCallbackSOFT(int buffer, int format, int freq, long callback, long userptr) {
-        long __functionAddress = AL.getICD().alBufferCallbackSOFT;
-        if (CHECKS) {
-            check(__functionAddress);
-            check(userptr);
-        }
-        invokePPV(buffer, format, freq, callback, userptr, __functionAddress);
+        var __functionAddress = AL.getICD().alBufferCallbackSOFT;
+        $.BufferCallbackSOFT(__functionAddress, buffer, format, freq, callback, userptr);
     }
 
     /** {@code ALvoid alBufferCallbackSOFT(ALuint buffer, ALenum format, ALsizei freq, ALBUFFERCALLBACKTYPESOFT callback, ALvoid * userptr)} */
-    @NativeType("ALvoid")
-    public static void alBufferCallbackSOFT(@NativeType("ALuint") int buffer, @NativeType("ALenum") int format, @NativeType("ALsizei") int freq, @NativeType("ALBUFFERCALLBACKTYPESOFT") SOFTCallbackBufferTypeI callback, @NativeType("ALvoid *") long userptr) {
+    public static @NativeType("ALvoid") void alBufferCallbackSOFT(@NativeType("ALuint") int buffer, @NativeType("ALenum") int format, @NativeType("ALsizei") int freq, @NativeType("ALBUFFERCALLBACKTYPESOFT") SOFTCallbackBufferType callback, @NativeType("ALvoid *") long userptr) {
         nalBufferCallbackSOFT(buffer, format, freq, callback.address(), userptr);
     }
 
@@ -46,18 +58,12 @@ public class SOFTCallbackBuffer {
 
     /** {@code ALvoid alBufferCallbackDirectSOFT(ALCcontext * context, ALuint buffer, ALenum format, ALsizei freq, ALBUFFERCALLBACKTYPESOFT callback, ALvoid * userptr)} */
     public static void nalBufferCallbackDirectSOFT(long context, int buffer, int format, int freq, long callback, long userptr) {
-        long __functionAddress = AL.getICD().alBufferCallbackDirectSOFT;
-        if (CHECKS) {
-            check(__functionAddress);
-            check(context);
-            check(userptr);
-        }
-        invokePPPV(context, buffer, format, freq, callback, userptr, __functionAddress);
+        var __functionAddress = AL.getICD().alBufferCallbackDirectSOFT;
+        $.BufferCallbackDirectSOFT(__functionAddress, context, buffer, format, freq, callback, userptr);
     }
 
     /** {@code ALvoid alBufferCallbackDirectSOFT(ALCcontext * context, ALuint buffer, ALenum format, ALsizei freq, ALBUFFERCALLBACKTYPESOFT callback, ALvoid * userptr)} */
-    @NativeType("ALvoid")
-    public static void alBufferCallbackDirectSOFT(@NativeType("ALCcontext *") long context, @NativeType("ALuint") int buffer, @NativeType("ALenum") int format, @NativeType("ALsizei") int freq, @NativeType("ALBUFFERCALLBACKTYPESOFT") SOFTCallbackBufferTypeI callback, @NativeType("ALvoid *") long userptr) {
+    public static @NativeType("ALvoid") void alBufferCallbackDirectSOFT(@NativeType("ALCcontext *") long context, @NativeType("ALuint") int buffer, @NativeType("ALenum") int format, @NativeType("ALsizei") int freq, @NativeType("ALBUFFERCALLBACKTYPESOFT") SOFTCallbackBufferType callback, @NativeType("ALvoid *") long userptr) {
         nalBufferCallbackDirectSOFT(context, buffer, format, freq, callback.address(), userptr);
     }
 
@@ -65,16 +71,12 @@ public class SOFTCallbackBuffer {
 
     /** {@code ALvoid alGetBufferPtrSOFT(ALuint buffer, ALenum param, ALvoid ** ptr)} */
     public static void nalGetBufferPtrSOFT(int buffer, int param, long ptr) {
-        long __functionAddress = AL.getICD().alGetBufferPtrSOFT;
-        if (CHECKS) {
-            check(__functionAddress);
-        }
-        invokePV(buffer, param, ptr, __functionAddress);
+        var __functionAddress = AL.getICD().alGetBufferPtrSOFT;
+        $.GetBufferPtrSOFT(__functionAddress, buffer, param, ptr);
     }
 
     /** {@code ALvoid alGetBufferPtrSOFT(ALuint buffer, ALenum param, ALvoid ** ptr)} */
-    @NativeType("ALvoid")
-    public static void alGetBufferPtrSOFT(@NativeType("ALuint") int buffer, @NativeType("ALenum") int param, @NativeType("ALvoid **") PointerBuffer ptr) {
+    public static @NativeType("ALvoid") void alGetBufferPtrSOFT(@NativeType("ALuint") int buffer, @NativeType("ALenum") int param, @NativeType("ALvoid **") PointerBuffer ptr) {
         if (CHECKS) {
             check(ptr, 1);
         }
@@ -82,11 +84,11 @@ public class SOFTCallbackBuffer {
     }
 
     /** {@code ALvoid alGetBufferPtrSOFT(ALuint buffer, ALenum param, ALvoid ** ptr)} */
-    @NativeType("ALvoid")
-    public static long alGetBufferPtrSOFT(@NativeType("ALuint") int buffer, @NativeType("ALenum") int param) {
-        MemoryStack stack = stackGet(); int stackPointer = stack.getPointer();
+    public static @NativeType("ALvoid") long alGetBufferPtrSOFT(@NativeType("ALuint") int buffer, @NativeType("ALenum") int param) {
+        var stack = stackGet();
+        var stackPointer = stack.getPointer();
         try {
-            PointerBuffer ptr = stack.callocPointer(1);
+            var ptr = stack.callocPointer(1);
             nalGetBufferPtrSOFT(buffer, param, memAddress(ptr));
             return ptr.get(0);
         } finally {
@@ -98,17 +100,12 @@ public class SOFTCallbackBuffer {
 
     /** {@code ALvoid alGetBufferPtrDirectSOFT(ALCcontext * context, ALuint buffer, ALenum param, ALvoid ** ptr)} */
     public static void nalGetBufferPtrDirectSOFT(long context, int buffer, int param, long ptr) {
-        long __functionAddress = AL.getICD().alGetBufferPtrDirectSOFT;
-        if (CHECKS) {
-            check(__functionAddress);
-            check(context);
-        }
-        invokePPV(context, buffer, param, ptr, __functionAddress);
+        var __functionAddress = AL.getICD().alGetBufferPtrDirectSOFT;
+        $.GetBufferPtrDirectSOFT(__functionAddress, context, buffer, param, ptr);
     }
 
     /** {@code ALvoid alGetBufferPtrDirectSOFT(ALCcontext * context, ALuint buffer, ALenum param, ALvoid ** ptr)} */
-    @NativeType("ALvoid")
-    public static void alGetBufferPtrDirectSOFT(@NativeType("ALCcontext *") long context, @NativeType("ALuint") int buffer, @NativeType("ALenum") int param, @NativeType("ALvoid **") PointerBuffer ptr) {
+    public static @NativeType("ALvoid") void alGetBufferPtrDirectSOFT(@NativeType("ALCcontext *") long context, @NativeType("ALuint") int buffer, @NativeType("ALenum") int param, @NativeType("ALvoid **") PointerBuffer ptr) {
         if (CHECKS) {
             check(ptr, 1);
         }
@@ -116,11 +113,11 @@ public class SOFTCallbackBuffer {
     }
 
     /** {@code ALvoid alGetBufferPtrDirectSOFT(ALCcontext * context, ALuint buffer, ALenum param, ALvoid ** ptr)} */
-    @NativeType("ALvoid")
-    public static long alGetBufferPtrDirectSOFT(@NativeType("ALCcontext *") long context, @NativeType("ALuint") int buffer, @NativeType("ALenum") int param) {
-        MemoryStack stack = stackGet(); int stackPointer = stack.getPointer();
+    public static @NativeType("ALvoid") long alGetBufferPtrDirectSOFT(@NativeType("ALCcontext *") long context, @NativeType("ALuint") int buffer, @NativeType("ALenum") int param) {
+        var stack = stackGet();
+        var stackPointer = stack.getPointer();
         try {
-            PointerBuffer ptr = stack.callocPointer(1);
+            var ptr = stack.callocPointer(1);
             nalGetBufferPtrDirectSOFT(context, buffer, param, memAddress(ptr));
             return ptr.get(0);
         } finally {
@@ -132,16 +129,12 @@ public class SOFTCallbackBuffer {
 
     /** {@code ALvoid alGetBuffer3PtrSOFT(ALuint buffer, ALenum param, ALvoid ** ptr0, ALvoid ** ptr1, ALvoid ** ptr2)} */
     public static void nalGetBuffer3PtrSOFT(int buffer, int param, long ptr0, long ptr1, long ptr2) {
-        long __functionAddress = AL.getICD().alGetBuffer3PtrSOFT;
-        if (CHECKS) {
-            check(__functionAddress);
-        }
-        invokePPPV(buffer, param, ptr0, ptr1, ptr2, __functionAddress);
+        var __functionAddress = AL.getICD().alGetBuffer3PtrSOFT;
+        $.GetBuffer3PtrSOFT(__functionAddress, buffer, param, ptr0, ptr1, ptr2);
     }
 
     /** {@code ALvoid alGetBuffer3PtrSOFT(ALuint buffer, ALenum param, ALvoid ** ptr0, ALvoid ** ptr1, ALvoid ** ptr2)} */
-    @NativeType("ALvoid")
-    public static void alGetBuffer3PtrSOFT(@NativeType("ALuint") int buffer, @NativeType("ALenum") int param, @NativeType("ALvoid **") PointerBuffer ptr0, @NativeType("ALvoid **") PointerBuffer ptr1, @NativeType("ALvoid **") PointerBuffer ptr2) {
+    public static @NativeType("ALvoid") void alGetBuffer3PtrSOFT(@NativeType("ALuint") int buffer, @NativeType("ALenum") int param, @NativeType("ALvoid **") PointerBuffer ptr0, @NativeType("ALvoid **") PointerBuffer ptr1, @NativeType("ALvoid **") PointerBuffer ptr2) {
         if (CHECKS) {
             check(ptr0, 1);
             check(ptr1, 1);
@@ -154,17 +147,12 @@ public class SOFTCallbackBuffer {
 
     /** {@code ALvoid alGetBuffer3PtrDirectSOFT(ALCcontext * context, ALuint buffer, ALenum param, ALvoid ** ptr0, ALvoid ** ptr1, ALvoid ** ptr2)} */
     public static void nalGetBuffer3PtrDirectSOFT(long context, int buffer, int param, long ptr0, long ptr1, long ptr2) {
-        long __functionAddress = AL.getICD().alGetBuffer3PtrDirectSOFT;
-        if (CHECKS) {
-            check(__functionAddress);
-            check(context);
-        }
-        invokePPPPV(context, buffer, param, ptr0, ptr1, ptr2, __functionAddress);
+        var __functionAddress = AL.getICD().alGetBuffer3PtrDirectSOFT;
+        $.GetBuffer3PtrDirectSOFT(__functionAddress, context, buffer, param, ptr0, ptr1, ptr2);
     }
 
     /** {@code ALvoid alGetBuffer3PtrDirectSOFT(ALCcontext * context, ALuint buffer, ALenum param, ALvoid ** ptr0, ALvoid ** ptr1, ALvoid ** ptr2)} */
-    @NativeType("ALvoid")
-    public static void alGetBuffer3PtrDirectSOFT(@NativeType("ALCcontext *") long context, @NativeType("ALuint") int buffer, @NativeType("ALenum") int param, @NativeType("ALvoid **") PointerBuffer ptr0, @NativeType("ALvoid **") PointerBuffer ptr1, @NativeType("ALvoid **") PointerBuffer ptr2) {
+    public static @NativeType("ALvoid") void alGetBuffer3PtrDirectSOFT(@NativeType("ALCcontext *") long context, @NativeType("ALuint") int buffer, @NativeType("ALenum") int param, @NativeType("ALvoid **") PointerBuffer ptr0, @NativeType("ALvoid **") PointerBuffer ptr1, @NativeType("ALvoid **") PointerBuffer ptr2) {
         if (CHECKS) {
             check(ptr0, 1);
             check(ptr1, 1);
@@ -177,16 +165,12 @@ public class SOFTCallbackBuffer {
 
     /** {@code ALvoid alGetBufferPtrvSOFT(ALuint buffer, ALenum param, ALvoid ** ptr)} */
     public static void nalGetBufferPtrvSOFT(int buffer, int param, long ptr) {
-        long __functionAddress = AL.getICD().alGetBufferPtrvSOFT;
-        if (CHECKS) {
-            check(__functionAddress);
-        }
-        invokePV(buffer, param, ptr, __functionAddress);
+        var __functionAddress = AL.getICD().alGetBufferPtrvSOFT;
+        $.GetBufferPtrvSOFT(__functionAddress, buffer, param, ptr);
     }
 
     /** {@code ALvoid alGetBufferPtrvSOFT(ALuint buffer, ALenum param, ALvoid ** ptr)} */
-    @NativeType("ALvoid")
-    public static void alGetBufferPtrvSOFT(@NativeType("ALuint") int buffer, @NativeType("ALenum") int param, @NativeType("ALvoid **") PointerBuffer ptr) {
+    public static @NativeType("ALvoid") void alGetBufferPtrvSOFT(@NativeType("ALuint") int buffer, @NativeType("ALenum") int param, @NativeType("ALvoid **") PointerBuffer ptr) {
         if (CHECKS) {
             check(ptr, 1);
         }
@@ -197,17 +181,12 @@ public class SOFTCallbackBuffer {
 
     /** {@code ALvoid alGetBufferPtrvDirectSOFT(ALCcontext * context, ALuint buffer, ALenum param, ALvoid ** ptr)} */
     public static void nalGetBufferPtrvDirectSOFT(long context, int buffer, int param, long ptr) {
-        long __functionAddress = AL.getICD().alGetBufferPtrvDirectSOFT;
-        if (CHECKS) {
-            check(__functionAddress);
-            check(context);
-        }
-        invokePPV(context, buffer, param, ptr, __functionAddress);
+        var __functionAddress = AL.getICD().alGetBufferPtrvDirectSOFT;
+        $.GetBufferPtrvDirectSOFT(__functionAddress, context, buffer, param, ptr);
     }
 
     /** {@code ALvoid alGetBufferPtrvDirectSOFT(ALCcontext * context, ALuint buffer, ALenum param, ALvoid ** ptr)} */
-    @NativeType("ALvoid")
-    public static void alGetBufferPtrvDirectSOFT(@NativeType("ALCcontext *") long context, @NativeType("ALuint") int buffer, @NativeType("ALenum") int param, @NativeType("ALvoid **") PointerBuffer ptr) {
+    public static @NativeType("ALvoid") void alGetBufferPtrvDirectSOFT(@NativeType("ALCcontext *") long context, @NativeType("ALuint") int buffer, @NativeType("ALenum") int param, @NativeType("ALvoid **") PointerBuffer ptr) {
         if (CHECKS) {
             check(ptr, 1);
         }

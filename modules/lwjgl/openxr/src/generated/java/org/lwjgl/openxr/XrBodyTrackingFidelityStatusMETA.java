@@ -13,7 +13,6 @@ import org.lwjgl.*;
 import org.lwjgl.system.*;
 
 import static org.lwjgl.system.MemoryUtil.*;
-import static org.lwjgl.system.MemoryStack.*;
 
 /**
  * <pre>{@code
@@ -38,7 +37,7 @@ public class XrBodyTrackingFidelityStatusMETA extends Struct<XrBodyTrackingFidel
         FIDELITY;
 
     static {
-        Layout layout = __struct(
+        var layout = __struct(
             __member(4),
             __member(POINTER_SIZE),
             __member(4)
@@ -68,21 +67,19 @@ public class XrBodyTrackingFidelityStatusMETA extends Struct<XrBodyTrackingFidel
      * <p>The created instance holds a strong reference to the container object.</p>
      */
     public XrBodyTrackingFidelityStatusMETA(ByteBuffer container) {
-        super(memAddress(container), __checkContainer(container, SIZEOF));
+        __checkContainer(container, SIZEOF);
+        super(memAddress(container), container);
     }
 
     @Override
     public int sizeof() { return SIZEOF; }
 
     /** @return the value of the {@code type} field. */
-    @NativeType("XrStructureType")
-    public int type() { return ntype(address()); }
+    public @NativeType("XrStructureType") int type() { return ntype(address()); }
     /** @return the value of the {@code next} field. */
-    @NativeType("void *")
-    public long next() { return nnext(address()); }
+    public @NativeType("void *") long next() { return nnext(address()); }
     /** @return the value of the {@code fidelity} field. */
-    @NativeType("XrBodyTrackingFidelityMETA")
-    public int fidelity() { return nfidelity(address()); }
+    public @NativeType("XrBodyTrackingFidelityMETA") int fidelity() { return nfidelity(address()); }
 
     /** Sets the specified value to the {@code type} field. */
     public XrBodyTrackingFidelityStatusMETA type(@NativeType("XrStructureType") int value) { ntype(address(), value); return this; }
@@ -98,7 +95,6 @@ public class XrBodyTrackingFidelityStatusMETA extends Struct<XrBodyTrackingFidel
     ) {
         type(type);
         next(next);
-
         return this;
     }
 
@@ -128,7 +124,7 @@ public class XrBodyTrackingFidelityStatusMETA extends Struct<XrBodyTrackingFidel
 
     /** Returns a new {@code XrBodyTrackingFidelityStatusMETA} instance allocated with {@link BufferUtils}. */
     public static XrBodyTrackingFidelityStatusMETA create() {
-        ByteBuffer container = BufferUtils.createByteBuffer(SIZEOF);
+        var container = BufferUtils.createByteBuffer(SIZEOF);
         return new XrBodyTrackingFidelityStatusMETA(memAddress(container), container);
     }
 
@@ -166,7 +162,7 @@ public class XrBodyTrackingFidelityStatusMETA extends Struct<XrBodyTrackingFidel
      * @param capacity the buffer capacity
      */
     public static XrBodyTrackingFidelityStatusMETA.Buffer create(int capacity) {
-        ByteBuffer container = __create(capacity, SIZEOF);
+        var container = __create(capacity, SIZEOF);
         return new Buffer(memAddress(container), container, -1, 0, capacity, capacity);
     }
 
@@ -225,11 +221,11 @@ public class XrBodyTrackingFidelityStatusMETA extends Struct<XrBodyTrackingFidel
 
     // -----------------------------------
 
-    /** Unsafe version of {@link #type}. */
+    /** Unsafe version of {@link #type() type}. */
     public static int ntype(long struct) { return memGetInt(struct + XrBodyTrackingFidelityStatusMETA.TYPE); }
-    /** Unsafe version of {@link #next}. */
+    /** Unsafe version of {@link #next() next}. */
     public static long nnext(long struct) { return memGetAddress(struct + XrBodyTrackingFidelityStatusMETA.NEXT); }
-    /** Unsafe version of {@link #fidelity}. */
+    /** Unsafe version of {@link #fidelity() fidelity}. */
     public static int nfidelity(long struct) { return memGetInt(struct + XrBodyTrackingFidelityStatusMETA.FIDELITY); }
 
     /** Unsafe version of {@link #type(int) type}. */
@@ -281,14 +277,11 @@ public class XrBodyTrackingFidelityStatusMETA extends Struct<XrBodyTrackingFidel
         }
 
         /** @return the value of the {@code type} field. */
-        @NativeType("XrStructureType")
-        public int type() { return XrBodyTrackingFidelityStatusMETA.ntype(address()); }
+        public @NativeType("XrStructureType") int type() { return XrBodyTrackingFidelityStatusMETA.ntype(address()); }
         /** @return the value of the {@code next} field. */
-        @NativeType("void *")
-        public long next() { return XrBodyTrackingFidelityStatusMETA.nnext(address()); }
+        public @NativeType("void *") long next() { return XrBodyTrackingFidelityStatusMETA.nnext(address()); }
         /** @return the value of the {@code fidelity} field. */
-        @NativeType("XrBodyTrackingFidelityMETA")
-        public int fidelity() { return XrBodyTrackingFidelityStatusMETA.nfidelity(address()); }
+        public @NativeType("XrBodyTrackingFidelityMETA") int fidelity() { return XrBodyTrackingFidelityStatusMETA.nfidelity(address()); }
 
         /** Sets the specified value to the {@code type} field. */
         public XrBodyTrackingFidelityStatusMETA.Buffer type(@NativeType("XrStructureType") int value) { XrBodyTrackingFidelityStatusMETA.ntype(address(), value); return this; }

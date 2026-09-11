@@ -8,41 +8,31 @@ package org.lwjgl.sdl;
 import org.jspecify.annotations.*;
 
 import org.lwjgl.system.*;
+import org.lwjgl.system.ffm.*;
 
 import static org.lwjgl.system.MemoryUtil.*;
+import static org.lwjgl.system.ffm.FFM.*;
 
 /** Callback function: {@link #invoke SDL_AudioStreamDataCompleteCallback} */
-public abstract class SDL_AudioStreamDataCompleteCallback extends Callback implements SDL_AudioStreamDataCompleteCallbackI {
+@FunctionalInterface
+@NativeType("SDL_AudioStreamDataCompleteCallback")
+public interface SDL_AudioStreamDataCompleteCallback extends Callback {
 
-    /**
-     * Creates a {@code SDL_AudioStreamDataCompleteCallback} instance from the specified function pointer.
-     *
-     * @return the new {@code SDL_AudioStreamDataCompleteCallback}
-     */
-    public static SDL_AudioStreamDataCompleteCallback create(long functionPointer) { return create(Callback.get(functionPointer), functionPointer); }
+    UpcallBinder<SDL_AudioStreamDataCompleteCallback> $ = ffmUpcall(SDL_AudioStreamDataCompleteCallback.class, SDL.LazyInit.BINDER_CONFIG);
+
+    @Override
+    default UpcallBinder<SDL_AudioStreamDataCompleteCallback> binder() { return $; }
+
+    /** Creates a {@code SDL_AudioStreamDataCompleteCallback} instance from the specified function pointer. */
+    static SDL_AudioStreamDataCompleteCallback create(long functionPointer) { return $.container(Upcalls.get(functionPointer), functionPointer); }
 
     /** Like {@link #create(long) create}, but returns {@code null} if {@code functionPointer} is {@code NULL}. */
-    public static @Nullable SDL_AudioStreamDataCompleteCallback createSafe(long functionPointer) { return functionPointer == NULL ? null : create(functionPointer); }
+    static @Nullable SDL_AudioStreamDataCompleteCallback createSafe(long functionPointer) { return functionPointer == NULL ? null : create(functionPointer); }
 
-    /** Creates a {@code SDL_AudioStreamDataCompleteCallback} instance that delegates to the specified {@code SDL_AudioStreamDataCompleteCallbackI} instance. */
-    public static SDL_AudioStreamDataCompleteCallback create(SDL_AudioStreamDataCompleteCallbackI instance) { return create(instance, instance.address()); }
+    /** Creates a {@code SDL_AudioStreamDataCompleteCallback} instance that delegates to the specified callback. */
+    static SDL_AudioStreamDataCompleteCallback create(SDL_AudioStreamDataCompleteCallback instance) { return $.container(instance, instance.address()); }
 
-    private static SDL_AudioStreamDataCompleteCallback create(SDL_AudioStreamDataCompleteCallbackI instance, long functionPointer) {
-        return instance instanceof SDL_AudioStreamDataCompleteCallback
-            ? (SDL_AudioStreamDataCompleteCallback)instance
-            : new SDL_AudioStreamDataCompleteCallback(functionPointer) {
-                @Override public void invoke(long userdata, long buf, int buflen) {
-                    instance.invoke(userdata, buf, buflen);
-                }
-            };
-    }
-
-    protected SDL_AudioStreamDataCompleteCallback() {
-        super(DESCRIPTOR);
-    }
-
-    SDL_AudioStreamDataCompleteCallback(long functionPointer) {
-        super(functionPointer);
-    }
+    /** {@code void (* SDL_AudioStreamDataCompleteCallback) (void * userdata, void const * buf, int buflen)} */
+    void invoke(@FFMPointer @NativeType("void *") long userdata, @FFMPointer @NativeType("void const *") long buf, int buflen);
 
 }

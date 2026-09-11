@@ -13,7 +13,6 @@ import org.lwjgl.*;
 import org.lwjgl.system.*;
 
 import static org.lwjgl.system.MemoryUtil.*;
-import static org.lwjgl.system.MemoryStack.*;
 
 /**
  * <pre>{@code
@@ -38,7 +37,7 @@ public class XrFuturePollResultEXT extends Struct<XrFuturePollResultEXT> impleme
         STATE;
 
     static {
-        Layout layout = __struct(
+        var layout = __struct(
             __member(4),
             __member(POINTER_SIZE),
             __member(4)
@@ -68,21 +67,19 @@ public class XrFuturePollResultEXT extends Struct<XrFuturePollResultEXT> impleme
      * <p>The created instance holds a strong reference to the container object.</p>
      */
     public XrFuturePollResultEXT(ByteBuffer container) {
-        super(memAddress(container), __checkContainer(container, SIZEOF));
+        __checkContainer(container, SIZEOF);
+        super(memAddress(container), container);
     }
 
     @Override
     public int sizeof() { return SIZEOF; }
 
     /** @return the value of the {@code type} field. */
-    @NativeType("XrStructureType")
-    public int type() { return ntype(address()); }
+    public @NativeType("XrStructureType") int type() { return ntype(address()); }
     /** @return the value of the {@code next} field. */
-    @NativeType("void *")
-    public long next() { return nnext(address()); }
+    public @NativeType("void *") long next() { return nnext(address()); }
     /** @return the value of the {@code state} field. */
-    @NativeType("XrFutureStateEXT")
-    public int state() { return nstate(address()); }
+    public @NativeType("XrFutureStateEXT") int state() { return nstate(address()); }
 
     /** Sets the specified value to the {@code type} field. */
     public XrFuturePollResultEXT type(@NativeType("XrStructureType") int value) { ntype(address(), value); return this; }
@@ -100,7 +97,6 @@ public class XrFuturePollResultEXT extends Struct<XrFuturePollResultEXT> impleme
     ) {
         type(type);
         next(next);
-
         return this;
     }
 
@@ -130,7 +126,7 @@ public class XrFuturePollResultEXT extends Struct<XrFuturePollResultEXT> impleme
 
     /** Returns a new {@code XrFuturePollResultEXT} instance allocated with {@link BufferUtils}. */
     public static XrFuturePollResultEXT create() {
-        ByteBuffer container = BufferUtils.createByteBuffer(SIZEOF);
+        var container = BufferUtils.createByteBuffer(SIZEOF);
         return new XrFuturePollResultEXT(memAddress(container), container);
     }
 
@@ -168,7 +164,7 @@ public class XrFuturePollResultEXT extends Struct<XrFuturePollResultEXT> impleme
      * @param capacity the buffer capacity
      */
     public static XrFuturePollResultEXT.Buffer create(int capacity) {
-        ByteBuffer container = __create(capacity, SIZEOF);
+        var container = __create(capacity, SIZEOF);
         return new Buffer(memAddress(container), container, -1, 0, capacity, capacity);
     }
 
@@ -227,11 +223,11 @@ public class XrFuturePollResultEXT extends Struct<XrFuturePollResultEXT> impleme
 
     // -----------------------------------
 
-    /** Unsafe version of {@link #type}. */
+    /** Unsafe version of {@link #type() type}. */
     public static int ntype(long struct) { return memGetInt(struct + XrFuturePollResultEXT.TYPE); }
-    /** Unsafe version of {@link #next}. */
+    /** Unsafe version of {@link #next() next}. */
     public static long nnext(long struct) { return memGetAddress(struct + XrFuturePollResultEXT.NEXT); }
-    /** Unsafe version of {@link #state}. */
+    /** Unsafe version of {@link #state() state}. */
     public static int nstate(long struct) { return memGetInt(struct + XrFuturePollResultEXT.STATE); }
 
     /** Unsafe version of {@link #type(int) type}. */
@@ -283,14 +279,11 @@ public class XrFuturePollResultEXT extends Struct<XrFuturePollResultEXT> impleme
         }
 
         /** @return the value of the {@code type} field. */
-        @NativeType("XrStructureType")
-        public int type() { return XrFuturePollResultEXT.ntype(address()); }
+        public @NativeType("XrStructureType") int type() { return XrFuturePollResultEXT.ntype(address()); }
         /** @return the value of the {@code next} field. */
-        @NativeType("void *")
-        public long next() { return XrFuturePollResultEXT.nnext(address()); }
+        public @NativeType("void *") long next() { return XrFuturePollResultEXT.nnext(address()); }
         /** @return the value of the {@code state} field. */
-        @NativeType("XrFutureStateEXT")
-        public int state() { return XrFuturePollResultEXT.nstate(address()); }
+        public @NativeType("XrFutureStateEXT") int state() { return XrFuturePollResultEXT.nstate(address()); }
 
         /** Sets the specified value to the {@code type} field. */
         public XrFuturePollResultEXT.Buffer type(@NativeType("XrStructureType") int value) { XrFuturePollResultEXT.ntype(address(), value); return this; }

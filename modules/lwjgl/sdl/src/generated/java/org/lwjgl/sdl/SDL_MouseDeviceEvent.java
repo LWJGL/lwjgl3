@@ -13,7 +13,6 @@ import org.lwjgl.*;
 import org.lwjgl.system.*;
 
 import static org.lwjgl.system.MemoryUtil.*;
-import static org.lwjgl.system.MemoryStack.*;
 
 /**
  * <pre>{@code
@@ -40,7 +39,7 @@ public class SDL_MouseDeviceEvent extends Struct<SDL_MouseDeviceEvent> implement
         WHICH;
 
     static {
-        Layout layout = __struct(
+        var layout = __struct(
             __member(4),
             __member(4),
             __member(8),
@@ -72,21 +71,19 @@ public class SDL_MouseDeviceEvent extends Struct<SDL_MouseDeviceEvent> implement
      * <p>The created instance holds a strong reference to the container object.</p>
      */
     public SDL_MouseDeviceEvent(ByteBuffer container) {
-        super(memAddress(container), __checkContainer(container, SIZEOF));
+        __checkContainer(container, SIZEOF);
+        super(memAddress(container), container);
     }
 
     @Override
     public int sizeof() { return SIZEOF; }
 
     /** @return the value of the {@code type} field. */
-    @NativeType("SDL_EventType")
-    public int type() { return ntype(address()); }
+    public @NativeType("SDL_EventType") int type() { return ntype(address()); }
     /** @return the value of the {@code timestamp} field. */
-    @NativeType("Uint64")
-    public long timestamp() { return ntimestamp(address()); }
+    public @NativeType("Uint64") long timestamp() { return ntimestamp(address()); }
     /** @return the value of the {@code which} field. */
-    @NativeType("SDL_MouseID")
-    public int which() { return nwhich(address()); }
+    public @NativeType("SDL_MouseID") int which() { return nwhich(address()); }
 
     /** Sets the specified value to the {@code type} field. */
     public SDL_MouseDeviceEvent type(@NativeType("SDL_EventType") int value) { ntype(address(), value); return this; }
@@ -104,7 +101,6 @@ public class SDL_MouseDeviceEvent extends Struct<SDL_MouseDeviceEvent> implement
         type(type);
         timestamp(timestamp);
         which(which);
-
         return this;
     }
 
@@ -134,7 +130,7 @@ public class SDL_MouseDeviceEvent extends Struct<SDL_MouseDeviceEvent> implement
 
     /** Returns a new {@code SDL_MouseDeviceEvent} instance allocated with {@link BufferUtils}. */
     public static SDL_MouseDeviceEvent create() {
-        ByteBuffer container = BufferUtils.createByteBuffer(SIZEOF);
+        var container = BufferUtils.createByteBuffer(SIZEOF);
         return new SDL_MouseDeviceEvent(memAddress(container), container);
     }
 
@@ -172,7 +168,7 @@ public class SDL_MouseDeviceEvent extends Struct<SDL_MouseDeviceEvent> implement
      * @param capacity the buffer capacity
      */
     public static SDL_MouseDeviceEvent.Buffer create(int capacity) {
-        ByteBuffer container = __create(capacity, SIZEOF);
+        var container = __create(capacity, SIZEOF);
         return new Buffer(memAddress(container), container, -1, 0, capacity, capacity);
     }
 
@@ -231,12 +227,12 @@ public class SDL_MouseDeviceEvent extends Struct<SDL_MouseDeviceEvent> implement
 
     // -----------------------------------
 
-    /** Unsafe version of {@link #type}. */
+    /** Unsafe version of {@link #type() type}. */
     public static int ntype(long struct) { return memGetInt(struct + SDL_MouseDeviceEvent.TYPE); }
     static int nreserved(long struct) { return memGetInt(struct + SDL_MouseDeviceEvent.RESERVED); }
-    /** Unsafe version of {@link #timestamp}. */
+    /** Unsafe version of {@link #timestamp() timestamp}. */
     public static long ntimestamp(long struct) { return memGetLong(struct + SDL_MouseDeviceEvent.TIMESTAMP); }
-    /** Unsafe version of {@link #which}. */
+    /** Unsafe version of {@link #which() which}. */
     public static int nwhich(long struct) { return memGetInt(struct + SDL_MouseDeviceEvent.WHICH); }
 
     /** Unsafe version of {@link #type(int) type}. */
@@ -291,14 +287,11 @@ public class SDL_MouseDeviceEvent extends Struct<SDL_MouseDeviceEvent> implement
         }
 
         /** @return the value of the {@code type} field. */
-        @NativeType("SDL_EventType")
-        public int type() { return SDL_MouseDeviceEvent.ntype(address()); }
+        public @NativeType("SDL_EventType") int type() { return SDL_MouseDeviceEvent.ntype(address()); }
         /** @return the value of the {@code timestamp} field. */
-        @NativeType("Uint64")
-        public long timestamp() { return SDL_MouseDeviceEvent.ntimestamp(address()); }
+        public @NativeType("Uint64") long timestamp() { return SDL_MouseDeviceEvent.ntimestamp(address()); }
         /** @return the value of the {@code which} field. */
-        @NativeType("SDL_MouseID")
-        public int which() { return SDL_MouseDeviceEvent.nwhich(address()); }
+        public @NativeType("SDL_MouseID") int which() { return SDL_MouseDeviceEvent.nwhich(address()); }
 
         /** Sets the specified value to the {@code type} field. */
         public SDL_MouseDeviceEvent.Buffer type(@NativeType("SDL_EventType") int value) { SDL_MouseDeviceEvent.ntype(address(), value); return this; }

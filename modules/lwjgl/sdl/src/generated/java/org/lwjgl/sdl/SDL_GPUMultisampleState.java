@@ -13,7 +13,6 @@ import org.lwjgl.*;
 import org.lwjgl.system.*;
 
 import static org.lwjgl.system.MemoryUtil.*;
-import static org.lwjgl.system.MemoryStack.*;
 
 /**
  * <pre>{@code
@@ -44,7 +43,7 @@ public class SDL_GPUMultisampleState extends Struct<SDL_GPUMultisampleState> imp
         PADDING3;
 
     static {
-        Layout layout = __struct(
+        var layout = __struct(
             __member(4),
             __member(4),
             __member(1),
@@ -80,24 +79,21 @@ public class SDL_GPUMultisampleState extends Struct<SDL_GPUMultisampleState> imp
      * <p>The created instance holds a strong reference to the container object.</p>
      */
     public SDL_GPUMultisampleState(ByteBuffer container) {
-        super(memAddress(container), __checkContainer(container, SIZEOF));
+        __checkContainer(container, SIZEOF);
+        super(memAddress(container), container);
     }
 
     @Override
     public int sizeof() { return SIZEOF; }
 
     /** @return the value of the {@code sample_count} field. */
-    @NativeType("SDL_GPUSampleCount")
-    public int sample_count() { return nsample_count(address()); }
+    public @NativeType("SDL_GPUSampleCount") int sample_count() { return nsample_count(address()); }
     /** @return the value of the {@code sample_mask} field. */
-    @NativeType("Uint32")
-    public int sample_mask() { return nsample_mask(address()); }
+    public @NativeType("Uint32") int sample_mask() { return nsample_mask(address()); }
     /** @return the value of the {@code enable_mask} field. */
-    @NativeType("bool")
-    public boolean enable_mask() { return nenable_mask(address()); }
+    public @NativeType("bool") boolean enable_mask() { return nenable_mask(address()); }
     /** @return the value of the {@code enable_alpha_to_coverage} field. */
-    @NativeType("bool")
-    public boolean enable_alpha_to_coverage() { return nenable_alpha_to_coverage(address()); }
+    public @NativeType("bool") boolean enable_alpha_to_coverage() { return nenable_alpha_to_coverage(address()); }
 
     /** Sets the specified value to the {@code sample_count} field. */
     public SDL_GPUMultisampleState sample_count(@NativeType("SDL_GPUSampleCount") int value) { nsample_count(address(), value); return this; }
@@ -119,7 +115,6 @@ public class SDL_GPUMultisampleState extends Struct<SDL_GPUMultisampleState> imp
         sample_mask(sample_mask);
         enable_mask(enable_mask);
         enable_alpha_to_coverage(enable_alpha_to_coverage);
-
         return this;
     }
 
@@ -149,7 +144,7 @@ public class SDL_GPUMultisampleState extends Struct<SDL_GPUMultisampleState> imp
 
     /** Returns a new {@code SDL_GPUMultisampleState} instance allocated with {@link BufferUtils}. */
     public static SDL_GPUMultisampleState create() {
-        ByteBuffer container = BufferUtils.createByteBuffer(SIZEOF);
+        var container = BufferUtils.createByteBuffer(SIZEOF);
         return new SDL_GPUMultisampleState(memAddress(container), container);
     }
 
@@ -187,7 +182,7 @@ public class SDL_GPUMultisampleState extends Struct<SDL_GPUMultisampleState> imp
      * @param capacity the buffer capacity
      */
     public static SDL_GPUMultisampleState.Buffer create(int capacity) {
-        ByteBuffer container = __create(capacity, SIZEOF);
+        var container = __create(capacity, SIZEOF);
         return new Buffer(memAddress(container), container, -1, 0, capacity, capacity);
     }
 
@@ -246,13 +241,13 @@ public class SDL_GPUMultisampleState extends Struct<SDL_GPUMultisampleState> imp
 
     // -----------------------------------
 
-    /** Unsafe version of {@link #sample_count}. */
+    /** Unsafe version of {@link #sample_count() sample_count}. */
     public static int nsample_count(long struct) { return memGetInt(struct + SDL_GPUMultisampleState.SAMPLE_COUNT); }
-    /** Unsafe version of {@link #sample_mask}. */
+    /** Unsafe version of {@link #sample_mask() sample_mask}. */
     public static int nsample_mask(long struct) { return memGetInt(struct + SDL_GPUMultisampleState.SAMPLE_MASK); }
-    /** Unsafe version of {@link #enable_mask}. */
+    /** Unsafe version of {@link #enable_mask() enable_mask}. */
     public static boolean nenable_mask(long struct) { return memGetByte(struct + SDL_GPUMultisampleState.ENABLE_MASK) != 0; }
-    /** Unsafe version of {@link #enable_alpha_to_coverage}. */
+    /** Unsafe version of {@link #enable_alpha_to_coverage() enable_alpha_to_coverage}. */
     public static boolean nenable_alpha_to_coverage(long struct) { return memGetByte(struct + SDL_GPUMultisampleState.ENABLE_ALPHA_TO_COVERAGE) != 0; }
     static byte npadding2(long struct) { return memGetByte(struct + SDL_GPUMultisampleState.PADDING2); }
     static byte npadding3(long struct) { return memGetByte(struct + SDL_GPUMultisampleState.PADDING3); }
@@ -312,17 +307,13 @@ public class SDL_GPUMultisampleState extends Struct<SDL_GPUMultisampleState> imp
         }
 
         /** @return the value of the {@code sample_count} field. */
-        @NativeType("SDL_GPUSampleCount")
-        public int sample_count() { return SDL_GPUMultisampleState.nsample_count(address()); }
+        public @NativeType("SDL_GPUSampleCount") int sample_count() { return SDL_GPUMultisampleState.nsample_count(address()); }
         /** @return the value of the {@code sample_mask} field. */
-        @NativeType("Uint32")
-        public int sample_mask() { return SDL_GPUMultisampleState.nsample_mask(address()); }
+        public @NativeType("Uint32") int sample_mask() { return SDL_GPUMultisampleState.nsample_mask(address()); }
         /** @return the value of the {@code enable_mask} field. */
-        @NativeType("bool")
-        public boolean enable_mask() { return SDL_GPUMultisampleState.nenable_mask(address()); }
+        public @NativeType("bool") boolean enable_mask() { return SDL_GPUMultisampleState.nenable_mask(address()); }
         /** @return the value of the {@code enable_alpha_to_coverage} field. */
-        @NativeType("bool")
-        public boolean enable_alpha_to_coverage() { return SDL_GPUMultisampleState.nenable_alpha_to_coverage(address()); }
+        public @NativeType("bool") boolean enable_alpha_to_coverage() { return SDL_GPUMultisampleState.nenable_alpha_to_coverage(address()); }
 
         /** Sets the specified value to the {@code sample_count} field. */
         public SDL_GPUMultisampleState.Buffer sample_count(@NativeType("SDL_GPUSampleCount") int value) { SDL_GPUMultisampleState.nsample_count(address(), value); return this; }

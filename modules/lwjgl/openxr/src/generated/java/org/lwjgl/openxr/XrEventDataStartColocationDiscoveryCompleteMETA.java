@@ -13,7 +13,6 @@ import org.lwjgl.*;
 import org.lwjgl.system.*;
 
 import static org.lwjgl.system.MemoryUtil.*;
-import static org.lwjgl.system.MemoryStack.*;
 
 /**
  * <pre>{@code
@@ -40,7 +39,7 @@ public class XrEventDataStartColocationDiscoveryCompleteMETA extends Struct<XrEv
         RESULT;
 
     static {
-        Layout layout = __struct(
+        var layout = __struct(
             __member(4),
             __member(POINTER_SIZE),
             __member(8),
@@ -72,24 +71,21 @@ public class XrEventDataStartColocationDiscoveryCompleteMETA extends Struct<XrEv
      * <p>The created instance holds a strong reference to the container object.</p>
      */
     public XrEventDataStartColocationDiscoveryCompleteMETA(ByteBuffer container) {
-        super(memAddress(container), __checkContainer(container, SIZEOF));
+        __checkContainer(container, SIZEOF);
+        super(memAddress(container), container);
     }
 
     @Override
     public int sizeof() { return SIZEOF; }
 
     /** @return the value of the {@code type} field. */
-    @NativeType("XrStructureType")
-    public int type() { return ntype(address()); }
+    public @NativeType("XrStructureType") int type() { return ntype(address()); }
     /** @return the value of the {@code next} field. */
-    @NativeType("void const *")
-    public long next() { return nnext(address()); }
+    public @NativeType("void const *") long next() { return nnext(address()); }
     /** @return the value of the {@code discoveryRequestId} field. */
-    @NativeType("XrAsyncRequestIdFB")
-    public long discoveryRequestId() { return ndiscoveryRequestId(address()); }
+    public @NativeType("XrAsyncRequestIdFB") long discoveryRequestId() { return ndiscoveryRequestId(address()); }
     /** @return the value of the {@code result} field. */
-    @NativeType("XrResult")
-    public int result() { return nresult(address()); }
+    public @NativeType("XrResult") int result() { return nresult(address()); }
 
     /** Sets the specified value to the {@code type} field. */
     public XrEventDataStartColocationDiscoveryCompleteMETA type(@NativeType("XrStructureType") int value) { ntype(address(), value); return this; }
@@ -105,7 +101,6 @@ public class XrEventDataStartColocationDiscoveryCompleteMETA extends Struct<XrEv
     ) {
         type(type);
         next(next);
-
         return this;
     }
 
@@ -135,7 +130,7 @@ public class XrEventDataStartColocationDiscoveryCompleteMETA extends Struct<XrEv
 
     /** Returns a new {@code XrEventDataStartColocationDiscoveryCompleteMETA} instance allocated with {@link BufferUtils}. */
     public static XrEventDataStartColocationDiscoveryCompleteMETA create() {
-        ByteBuffer container = BufferUtils.createByteBuffer(SIZEOF);
+        var container = BufferUtils.createByteBuffer(SIZEOF);
         return new XrEventDataStartColocationDiscoveryCompleteMETA(memAddress(container), container);
     }
 
@@ -178,7 +173,7 @@ public class XrEventDataStartColocationDiscoveryCompleteMETA extends Struct<XrEv
      * @param capacity the buffer capacity
      */
     public static XrEventDataStartColocationDiscoveryCompleteMETA.Buffer create(int capacity) {
-        ByteBuffer container = __create(capacity, SIZEOF);
+        var container = __create(capacity, SIZEOF);
         return new Buffer(memAddress(container), container, -1, 0, capacity, capacity);
     }
 
@@ -242,13 +237,13 @@ public class XrEventDataStartColocationDiscoveryCompleteMETA extends Struct<XrEv
 
     // -----------------------------------
 
-    /** Unsafe version of {@link #type}. */
+    /** Unsafe version of {@link #type() type}. */
     public static int ntype(long struct) { return memGetInt(struct + XrEventDataStartColocationDiscoveryCompleteMETA.TYPE); }
-    /** Unsafe version of {@link #next}. */
+    /** Unsafe version of {@link #next() next}. */
     public static long nnext(long struct) { return memGetAddress(struct + XrEventDataStartColocationDiscoveryCompleteMETA.NEXT); }
-    /** Unsafe version of {@link #discoveryRequestId}. */
+    /** Unsafe version of {@link #discoveryRequestId() discoveryRequestId}. */
     public static long ndiscoveryRequestId(long struct) { return memGetLong(struct + XrEventDataStartColocationDiscoveryCompleteMETA.DISCOVERYREQUESTID); }
-    /** Unsafe version of {@link #result}. */
+    /** Unsafe version of {@link #result() result}. */
     public static int nresult(long struct) { return memGetInt(struct + XrEventDataStartColocationDiscoveryCompleteMETA.RESULT); }
 
     /** Unsafe version of {@link #type(int) type}. */
@@ -300,17 +295,13 @@ public class XrEventDataStartColocationDiscoveryCompleteMETA extends Struct<XrEv
         }
 
         /** @return the value of the {@code type} field. */
-        @NativeType("XrStructureType")
-        public int type() { return XrEventDataStartColocationDiscoveryCompleteMETA.ntype(address()); }
+        public @NativeType("XrStructureType") int type() { return XrEventDataStartColocationDiscoveryCompleteMETA.ntype(address()); }
         /** @return the value of the {@code next} field. */
-        @NativeType("void const *")
-        public long next() { return XrEventDataStartColocationDiscoveryCompleteMETA.nnext(address()); }
+        public @NativeType("void const *") long next() { return XrEventDataStartColocationDiscoveryCompleteMETA.nnext(address()); }
         /** @return the value of the {@code discoveryRequestId} field. */
-        @NativeType("XrAsyncRequestIdFB")
-        public long discoveryRequestId() { return XrEventDataStartColocationDiscoveryCompleteMETA.ndiscoveryRequestId(address()); }
+        public @NativeType("XrAsyncRequestIdFB") long discoveryRequestId() { return XrEventDataStartColocationDiscoveryCompleteMETA.ndiscoveryRequestId(address()); }
         /** @return the value of the {@code result} field. */
-        @NativeType("XrResult")
-        public int result() { return XrEventDataStartColocationDiscoveryCompleteMETA.nresult(address()); }
+        public @NativeType("XrResult") int result() { return XrEventDataStartColocationDiscoveryCompleteMETA.nresult(address()); }
 
         /** Sets the specified value to the {@code type} field. */
         public XrEventDataStartColocationDiscoveryCompleteMETA.Buffer type(@NativeType("XrStructureType") int value) { XrEventDataStartColocationDiscoveryCompleteMETA.ntype(address(), value); return this; }

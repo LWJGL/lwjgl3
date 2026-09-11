@@ -14,7 +14,6 @@ import org.lwjgl.system.*;
 
 import static org.lwjgl.system.Checks.*;
 import static org.lwjgl.system.MemoryUtil.*;
-import static org.lwjgl.system.MemoryStack.*;
 
 /**
  * <pre>{@code
@@ -49,7 +48,7 @@ public class VkTensorDescriptionARM extends Struct<VkTensorDescriptionARM> imple
         USAGE;
 
     static {
-        Layout layout = __struct(
+        var layout = __struct(
             __member(4),
             __member(POINTER_SIZE),
             __member(4),
@@ -89,36 +88,29 @@ public class VkTensorDescriptionARM extends Struct<VkTensorDescriptionARM> imple
      * <p>The created instance holds a strong reference to the container object.</p>
      */
     public VkTensorDescriptionARM(ByteBuffer container) {
-        super(memAddress(container), __checkContainer(container, SIZEOF));
+        __checkContainer(container, SIZEOF);
+        super(memAddress(container), container);
     }
 
     @Override
     public int sizeof() { return SIZEOF; }
 
     /** @return the value of the {@code sType} field. */
-    @NativeType("VkStructureType")
-    public int sType() { return nsType(address()); }
+    public @NativeType("VkStructureType") int sType() { return nsType(address()); }
     /** @return the value of the {@code pNext} field. */
-    @NativeType("void const *")
-    public long pNext() { return npNext(address()); }
+    public @NativeType("void const *") long pNext() { return npNext(address()); }
     /** @return the value of the {@code tiling} field. */
-    @NativeType("VkTensorTilingARM")
-    public int tiling() { return ntiling(address()); }
+    public @NativeType("VkTensorTilingARM") int tiling() { return ntiling(address()); }
     /** @return the value of the {@code format} field. */
-    @NativeType("VkFormat")
-    public int format() { return nformat(address()); }
+    public @NativeType("VkFormat") int format() { return nformat(address()); }
     /** @return the value of the {@code dimensionCount} field. */
-    @NativeType("uint32_t")
-    public int dimensionCount() { return ndimensionCount(address()); }
+    public @NativeType("uint32_t") int dimensionCount() { return ndimensionCount(address()); }
     /** @return a {@link LongBuffer} view of the data pointed to by the {@code pDimensions} field. */
-    @NativeType("int64_t const *")
-    public LongBuffer pDimensions() { return npDimensions(address()); }
+    public @NativeType("int64_t const *") LongBuffer pDimensions() { return npDimensions(address()); }
     /** @return a {@link LongBuffer} view of the data pointed to by the {@code pStrides} field. */
-    @NativeType("int64_t const *")
-    public @Nullable LongBuffer pStrides() { return npStrides(address()); }
+    public @Nullable @NativeType("int64_t const *") LongBuffer pStrides() { return npStrides(address()); }
     /** @return the value of the {@code usage} field. */
-    @NativeType("VkTensorUsageFlagsARM")
-    public long usage() { return nusage(address()); }
+    public @NativeType("VkTensorUsageFlagsARM") long usage() { return nusage(address()); }
 
     /** Sets the specified value to the {@code sType} field. */
     public VkTensorDescriptionARM sType(@NativeType("VkStructureType") int value) { nsType(address(), value); return this; }
@@ -158,7 +150,6 @@ public class VkTensorDescriptionARM extends Struct<VkTensorDescriptionARM> imple
         pDimensions(pDimensions);
         pStrides(pStrides);
         usage(usage);
-
         return this;
     }
 
@@ -188,7 +179,7 @@ public class VkTensorDescriptionARM extends Struct<VkTensorDescriptionARM> imple
 
     /** Returns a new {@code VkTensorDescriptionARM} instance allocated with {@link BufferUtils}. */
     public static VkTensorDescriptionARM create() {
-        ByteBuffer container = BufferUtils.createByteBuffer(SIZEOF);
+        var container = BufferUtils.createByteBuffer(SIZEOF);
         return new VkTensorDescriptionARM(memAddress(container), container);
     }
 
@@ -226,7 +217,7 @@ public class VkTensorDescriptionARM extends Struct<VkTensorDescriptionARM> imple
      * @param capacity the buffer capacity
      */
     public static VkTensorDescriptionARM.Buffer create(int capacity) {
-        ByteBuffer container = __create(capacity, SIZEOF);
+        var container = __create(capacity, SIZEOF);
         return new Buffer(memAddress(container), container, -1, 0, capacity, capacity);
     }
 
@@ -285,21 +276,21 @@ public class VkTensorDescriptionARM extends Struct<VkTensorDescriptionARM> imple
 
     // -----------------------------------
 
-    /** Unsafe version of {@link #sType}. */
+    /** Unsafe version of {@link #sType() sType}. */
     public static int nsType(long struct) { return memGetInt(struct + VkTensorDescriptionARM.STYPE); }
-    /** Unsafe version of {@link #pNext}. */
+    /** Unsafe version of {@link #pNext() pNext}. */
     public static long npNext(long struct) { return memGetAddress(struct + VkTensorDescriptionARM.PNEXT); }
-    /** Unsafe version of {@link #tiling}. */
+    /** Unsafe version of {@link #tiling() tiling}. */
     public static int ntiling(long struct) { return memGetInt(struct + VkTensorDescriptionARM.TILING); }
-    /** Unsafe version of {@link #format}. */
+    /** Unsafe version of {@link #format() format}. */
     public static int nformat(long struct) { return memGetInt(struct + VkTensorDescriptionARM.FORMAT); }
-    /** Unsafe version of {@link #dimensionCount}. */
+    /** Unsafe version of {@link #dimensionCount() dimensionCount}. */
     public static int ndimensionCount(long struct) { return memGetInt(struct + VkTensorDescriptionARM.DIMENSIONCOUNT); }
     /** Unsafe version of {@link #pDimensions() pDimensions}. */
     public static LongBuffer npDimensions(long struct) { return memLongBuffer(memGetAddress(struct + VkTensorDescriptionARM.PDIMENSIONS), ndimensionCount(struct)); }
     /** Unsafe version of {@link #pStrides() pStrides}. */
     public static @Nullable LongBuffer npStrides(long struct) { return memLongBufferSafe(memGetAddress(struct + VkTensorDescriptionARM.PSTRIDES), ndimensionCount(struct)); }
-    /** Unsafe version of {@link #usage}. */
+    /** Unsafe version of {@link #usage() usage}. */
     public static long nusage(long struct) { return memGetLong(struct + VkTensorDescriptionARM.USAGE); }
 
     /** Unsafe version of {@link #sType(int) sType}. */
@@ -372,29 +363,21 @@ public class VkTensorDescriptionARM extends Struct<VkTensorDescriptionARM> imple
         }
 
         /** @return the value of the {@code sType} field. */
-        @NativeType("VkStructureType")
-        public int sType() { return VkTensorDescriptionARM.nsType(address()); }
+        public @NativeType("VkStructureType") int sType() { return VkTensorDescriptionARM.nsType(address()); }
         /** @return the value of the {@code pNext} field. */
-        @NativeType("void const *")
-        public long pNext() { return VkTensorDescriptionARM.npNext(address()); }
+        public @NativeType("void const *") long pNext() { return VkTensorDescriptionARM.npNext(address()); }
         /** @return the value of the {@code tiling} field. */
-        @NativeType("VkTensorTilingARM")
-        public int tiling() { return VkTensorDescriptionARM.ntiling(address()); }
+        public @NativeType("VkTensorTilingARM") int tiling() { return VkTensorDescriptionARM.ntiling(address()); }
         /** @return the value of the {@code format} field. */
-        @NativeType("VkFormat")
-        public int format() { return VkTensorDescriptionARM.nformat(address()); }
+        public @NativeType("VkFormat") int format() { return VkTensorDescriptionARM.nformat(address()); }
         /** @return the value of the {@code dimensionCount} field. */
-        @NativeType("uint32_t")
-        public int dimensionCount() { return VkTensorDescriptionARM.ndimensionCount(address()); }
+        public @NativeType("uint32_t") int dimensionCount() { return VkTensorDescriptionARM.ndimensionCount(address()); }
         /** @return a {@link LongBuffer} view of the data pointed to by the {@code pDimensions} field. */
-        @NativeType("int64_t const *")
-        public LongBuffer pDimensions() { return VkTensorDescriptionARM.npDimensions(address()); }
+        public @NativeType("int64_t const *") LongBuffer pDimensions() { return VkTensorDescriptionARM.npDimensions(address()); }
         /** @return a {@link LongBuffer} view of the data pointed to by the {@code pStrides} field. */
-        @NativeType("int64_t const *")
-        public @Nullable LongBuffer pStrides() { return VkTensorDescriptionARM.npStrides(address()); }
+        public @Nullable @NativeType("int64_t const *") LongBuffer pStrides() { return VkTensorDescriptionARM.npStrides(address()); }
         /** @return the value of the {@code usage} field. */
-        @NativeType("VkTensorUsageFlagsARM")
-        public long usage() { return VkTensorDescriptionARM.nusage(address()); }
+        public @NativeType("VkTensorUsageFlagsARM") long usage() { return VkTensorDescriptionARM.nusage(address()); }
 
         /** Sets the specified value to the {@code sType} field. */
         public VkTensorDescriptionARM.Buffer sType(@NativeType("VkStructureType") int value) { VkTensorDescriptionARM.nsType(address(), value); return this; }

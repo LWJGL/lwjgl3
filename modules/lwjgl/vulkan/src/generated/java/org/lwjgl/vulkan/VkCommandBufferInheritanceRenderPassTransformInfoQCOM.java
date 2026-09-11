@@ -13,7 +13,6 @@ import org.lwjgl.*;
 import org.lwjgl.system.*;
 
 import static org.lwjgl.system.MemoryUtil.*;
-import static org.lwjgl.system.MemoryStack.*;
 
 /**
  * <pre><code>
@@ -42,7 +41,7 @@ public class VkCommandBufferInheritanceRenderPassTransformInfoQCOM extends Struc
     static {
         VkRect2D.createSafe(NULL);
 
-        Layout layout = __struct(
+        var layout = __struct(
             __member(4),
             __member(POINTER_SIZE),
             __member(4),
@@ -74,21 +73,19 @@ public class VkCommandBufferInheritanceRenderPassTransformInfoQCOM extends Struc
      * <p>The created instance holds a strong reference to the container object.</p>
      */
     public VkCommandBufferInheritanceRenderPassTransformInfoQCOM(ByteBuffer container) {
-        super(memAddress(container), __checkContainer(container, SIZEOF));
+        __checkContainer(container, SIZEOF);
+        super(memAddress(container), container);
     }
 
     @Override
     public int sizeof() { return SIZEOF; }
 
     /** @return the value of the {@code sType} field. */
-    @NativeType("VkStructureType")
-    public int sType() { return nsType(address()); }
+    public @NativeType("VkStructureType") int sType() { return nsType(address()); }
     /** @return the value of the {@code pNext} field. */
-    @NativeType("void const *")
-    public long pNext() { return npNext(address()); }
+    public @NativeType("void const *") long pNext() { return npNext(address()); }
     /** @return the value of the {@code transform} field. */
-    @NativeType("VkSurfaceTransformFlagBitsKHR")
-    public int transform() { return ntransform(address()); }
+    public @NativeType("VkSurfaceTransformFlagBitsKHR") int transform() { return ntransform(address()); }
     /** @return a {@link VkRect2D} view of the {@code renderArea} field. */
     public VkRect2D renderArea() { return nrenderArea(address()); }
 
@@ -116,7 +113,6 @@ public class VkCommandBufferInheritanceRenderPassTransformInfoQCOM extends Struc
         pNext(pNext);
         transform(transform);
         renderArea(renderArea);
-
         return this;
     }
 
@@ -146,7 +142,7 @@ public class VkCommandBufferInheritanceRenderPassTransformInfoQCOM extends Struc
 
     /** Returns a new {@code VkCommandBufferInheritanceRenderPassTransformInfoQCOM} instance allocated with {@link BufferUtils}. */
     public static VkCommandBufferInheritanceRenderPassTransformInfoQCOM create() {
-        ByteBuffer container = BufferUtils.createByteBuffer(SIZEOF);
+        var container = BufferUtils.createByteBuffer(SIZEOF);
         return new VkCommandBufferInheritanceRenderPassTransformInfoQCOM(memAddress(container), container);
     }
 
@@ -184,7 +180,7 @@ public class VkCommandBufferInheritanceRenderPassTransformInfoQCOM extends Struc
      * @param capacity the buffer capacity
      */
     public static VkCommandBufferInheritanceRenderPassTransformInfoQCOM.Buffer create(int capacity) {
-        ByteBuffer container = __create(capacity, SIZEOF);
+        var container = __create(capacity, SIZEOF);
         return new Buffer(memAddress(container), container, -1, 0, capacity, capacity);
     }
 
@@ -243,13 +239,13 @@ public class VkCommandBufferInheritanceRenderPassTransformInfoQCOM extends Struc
 
     // -----------------------------------
 
-    /** Unsafe version of {@link #sType}. */
+    /** Unsafe version of {@link #sType() sType}. */
     public static int nsType(long struct) { return memGetInt(struct + VkCommandBufferInheritanceRenderPassTransformInfoQCOM.STYPE); }
-    /** Unsafe version of {@link #pNext}. */
+    /** Unsafe version of {@link #pNext() pNext}. */
     public static long npNext(long struct) { return memGetAddress(struct + VkCommandBufferInheritanceRenderPassTransformInfoQCOM.PNEXT); }
-    /** Unsafe version of {@link #transform}. */
+    /** Unsafe version of {@link #transform() transform}. */
     public static int ntransform(long struct) { return memGetInt(struct + VkCommandBufferInheritanceRenderPassTransformInfoQCOM.TRANSFORM); }
-    /** Unsafe version of {@link #renderArea}. */
+    /** Unsafe version of {@link #renderArea() renderArea}. */
     public static VkRect2D nrenderArea(long struct) { return VkRect2D.create(struct + VkCommandBufferInheritanceRenderPassTransformInfoQCOM.RENDERAREA); }
 
     /** Unsafe version of {@link #sType(int) sType}. */
@@ -305,14 +301,11 @@ public class VkCommandBufferInheritanceRenderPassTransformInfoQCOM extends Struc
         }
 
         /** @return the value of the {@code sType} field. */
-        @NativeType("VkStructureType")
-        public int sType() { return VkCommandBufferInheritanceRenderPassTransformInfoQCOM.nsType(address()); }
+        public @NativeType("VkStructureType") int sType() { return VkCommandBufferInheritanceRenderPassTransformInfoQCOM.nsType(address()); }
         /** @return the value of the {@code pNext} field. */
-        @NativeType("void const *")
-        public long pNext() { return VkCommandBufferInheritanceRenderPassTransformInfoQCOM.npNext(address()); }
+        public @NativeType("void const *") long pNext() { return VkCommandBufferInheritanceRenderPassTransformInfoQCOM.npNext(address()); }
         /** @return the value of the {@code transform} field. */
-        @NativeType("VkSurfaceTransformFlagBitsKHR")
-        public int transform() { return VkCommandBufferInheritanceRenderPassTransformInfoQCOM.ntransform(address()); }
+        public @NativeType("VkSurfaceTransformFlagBitsKHR") int transform() { return VkCommandBufferInheritanceRenderPassTransformInfoQCOM.ntransform(address()); }
         /** @return a {@link VkRect2D} view of the {@code renderArea} field. */
         public VkRect2D renderArea() { return VkCommandBufferInheritanceRenderPassTransformInfoQCOM.nrenderArea(address()); }
 

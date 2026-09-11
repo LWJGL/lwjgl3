@@ -5,12 +5,23 @@
  */
 package org.lwjgl.openxr;
 
+import java.lang.foreign.*;
+
 import org.lwjgl.system.*;
+import org.lwjgl.system.ffm.*;
 
 import static org.lwjgl.system.Checks.*;
-import static org.lwjgl.system.JNI.*;
+import static org.lwjgl.system.ffm.FFM.*;
 
 public class METATilePropertiesHint {
+
+    public static final Binding $ = ffmGenerate(Binding.class, XR.LIBRARY_CONFIG);
+
+    @FFMFunctionAddress
+    @FFMPrefix("xr")
+    public interface Binding {
+        int SetTilePropertiesHintMETA(MemorySegment __functionAddress, @FFMPointer long session, @FFMPointer long properties);
+    }
 
     public static final int XR_META_tile_properties_hint_SPEC_VERSION = 1;
 
@@ -28,17 +39,15 @@ public class METATilePropertiesHint {
 
     /** {@code XrResult xrSetTilePropertiesHintMETA(XrSession session, XrTilePropertiesHintMETA const * properties)} */
     public static int nxrSetTilePropertiesHintMETA(XrSession session, long properties) {
-        long __functionAddress = session.getCapabilities().xrSetTilePropertiesHintMETA;
+        var __functionAddress = session.capabilities().xrSetTilePropertiesHintMETA;
         if (CHECKS) {
-            check(__functionAddress);
             XrTilePropertiesHintMETA.validate(properties);
         }
-        return callPPI(session.address(), properties, __functionAddress);
+        return $.SetTilePropertiesHintMETA(__functionAddress, session.address(), properties);
     }
 
     /** {@code XrResult xrSetTilePropertiesHintMETA(XrSession session, XrTilePropertiesHintMETA const * properties)} */
-    @NativeType("XrResult")
-    public static int xrSetTilePropertiesHintMETA(XrSession session, @NativeType("XrTilePropertiesHintMETA const *") XrTilePropertiesHintMETA properties) {
+    public static @NativeType("XrResult") int xrSetTilePropertiesHintMETA(XrSession session, @NativeType("XrTilePropertiesHintMETA const *") XrTilePropertiesHintMETA properties) {
         return nxrSetTilePropertiesHintMETA(session, properties.address());
     }
 

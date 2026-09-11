@@ -5,26 +5,27 @@
  */
 package org.lwjgl.opengl;
 
-import org.lwjgl.system.*;
-import java.util.Set;
+import java.lang.foreign.*;
+import java.util.*;
 
-import static org.lwjgl.system.APIUtil.*;
+import org.lwjgl.system.*;
+
 import static org.lwjgl.system.Checks.*;
 
 public final class GLXCapabilities {
 
     // GLX11
-    public final long
+    public final MemorySegment
         glXQueryExtensionsString,
         glXGetClientString,
         glXQueryServerString;
 
     // GLX12
-    public final long
+    public final MemorySegment
         glXGetCurrentDisplay;
 
     // GLX13
-    public final long
+    public final MemorySegment
         glXGetFBConfigs,
         glXChooseFBConfig,
         glXGetFBConfigAttrib,
@@ -43,11 +44,11 @@ public final class GLXCapabilities {
         glXGetSelectedEvent;
 
     // GLX14
-    public final long
+    public final MemorySegment
         glXGetProcAddress;
 
     // GLX_AMD_gpu_association
-    public final long
+    public final MemorySegment
         glXBlitContextFramebufferAMD,
         glXCreateAssociatedContextAMD,
         glXCreateAssociatedContextAttribsAMD,
@@ -59,15 +60,15 @@ public final class GLXCapabilities {
         glXMakeAssociatedContextCurrentAMD;
 
     // GLX_ARB_create_context
-    public final long
+    public final MemorySegment
         glXCreateContextAttribsARB;
 
     // GLX_ARB_get_proc_address
-    public final long
+    public final MemorySegment
         glXGetProcAddressARB;
 
     // GLX_EXT_import_context
-    public final long
+    public final MemorySegment
         glXGetCurrentDisplayEXT,
         glXQueryContextInfoEXT,
         glXGetContextIDEXT,
@@ -75,29 +76,29 @@ public final class GLXCapabilities {
         glXFreeContextEXT;
 
     // GLX_EXT_swap_control
-    public final long
+    public final MemorySegment
         glXSwapIntervalEXT;
 
     // GLX_EXT_texture_from_pixmap
-    public final long
+    public final MemorySegment
         glXBindTexImageEXT,
         glXReleaseTexImageEXT;
 
     // GLX_NV_copy_buffer
-    public final long
+    public final MemorySegment
         glXCopyBufferSubDataNV,
         glXNamedCopyBufferSubDataNV;
 
     // GLX_NV_copy_image
-    public final long
+    public final MemorySegment
         glXCopyImageSubDataNV;
 
     // GLX_NV_delay_before_swap
-    public final long
+    public final MemorySegment
         glXDelayBeforeSwapNV;
 
     // GLX_NV_swap_group
-    public final long
+    public final MemorySegment
         glXJoinSwapGroupNV,
         glXBindSwapBarrierNV,
         glXQuerySwapGroupNV,
@@ -106,21 +107,21 @@ public final class GLXCapabilities {
         glXResetFrameCountNV;
 
     // GLX_SGI_make_current_read
-    public final long
+    public final MemorySegment
         glXMakeCurrentReadSGI,
         glXGetCurrentReadDrawableSGI;
 
     // GLX_SGI_swap_control
-    public final long
+    public final MemorySegment
         glXSwapIntervalSGI;
 
     // GLX_SGI_video_sync
-    public final long
+    public final MemorySegment
         glXGetVideoSyncSGI,
         glXWaitVideoSyncSGI;
 
     // GLX_SGIX_fbconfig
-    public final long
+    public final MemorySegment
         glXGetFBConfigAttribSGIX,
         glXChooseFBConfigSGIX,
         glXCreateGLXPixmapWithConfigSGIX,
@@ -129,7 +130,7 @@ public final class GLXCapabilities {
         glXGetFBConfigFromVisualSGIX;
 
     // GLX_SGIX_pbuffer
-    public final long
+    public final MemorySegment
         glXCreateGLXPbufferSGIX,
         glXDestroyGLXPbufferSGIX,
         glXQueryGLXPbufferSGIX,
@@ -137,12 +138,12 @@ public final class GLXCapabilities {
         glXGetSelectedEventSGIX;
 
     // GLX_SGIX_swap_barrier
-    public final long
+    public final MemorySegment
         glXBindSwapBarrierSGIX,
         glXQueryMaxSwapBarriersSGIX;
 
     // GLX_SGIX_swap_group
-    public final long
+    public final MemorySegment
         glXJoinSwapGroupSGIX;
 
     /** When true, {@code GLX11} is supported. */
@@ -243,7 +244,8 @@ public final class GLXCapabilities {
     public final boolean GLX_SGIX_swap_group;
 
     GLXCapabilities(FunctionProvider provider, Set<String> ext) {
-        long[] caps = new long[69];
+        var caps = new MemorySegment[69];
+        Arrays.fill(caps, MemorySegment.NULL);
 
         GLX11 = check_GLX11(provider, caps, ext);
         GLX12 = check_GLX12(provider, caps, ext);
@@ -365,7 +367,7 @@ public final class GLXCapabilities {
         glXJoinSwapGroupSGIX = caps[68];
     }
 
-    private static boolean check_GLX11(FunctionProvider provider, long[] caps, Set<String> ext) {
+    private static boolean check_GLX11(FunctionProvider provider, MemorySegment[] caps, Set<String> ext) {
         if (!ext.contains("GLX11")) {
             return false;
         }
@@ -377,7 +379,7 @@ public final class GLXCapabilities {
         ) || reportMissing("GLX", "GLX11");
     }
 
-    private static boolean check_GLX12(FunctionProvider provider, long[] caps, Set<String> ext) {
+    private static boolean check_GLX12(FunctionProvider provider, MemorySegment[] caps, Set<String> ext) {
         if (!ext.contains("GLX12")) {
             return false;
         }
@@ -389,7 +391,7 @@ public final class GLXCapabilities {
         ) || reportMissing("GLX", "GLX12");
     }
 
-    private static boolean check_GLX13(FunctionProvider provider, long[] caps, Set<String> ext) {
+    private static boolean check_GLX13(FunctionProvider provider, MemorySegment[] caps, Set<String> ext) {
         if (!ext.contains("GLX13")) {
             return false;
         }
@@ -397,13 +399,13 @@ public final class GLXCapabilities {
         return checkFunctions(provider, caps, new int[] {
             4, 5, 6, 7, 8, 9, 10, 11, 12, 13, 14, 15, 16, 17, 18, 19
         },
-            "glXGetFBConfigs", "glXChooseFBConfig", "glXGetFBConfigAttrib", "glXGetVisualFromFBConfig", "glXCreateWindow", "glXCreatePixmap", 
-            "glXDestroyPixmap", "glXCreatePbuffer", "glXDestroyPbuffer", "glXQueryDrawable", "glXCreateNewContext", "glXMakeContextCurrent", 
+            "glXGetFBConfigs", "glXChooseFBConfig", "glXGetFBConfigAttrib", "glXGetVisualFromFBConfig", "glXCreateWindow", "glXCreatePixmap",
+            "glXDestroyPixmap", "glXCreatePbuffer", "glXDestroyPbuffer", "glXQueryDrawable", "glXCreateNewContext", "glXMakeContextCurrent",
             "glXGetCurrentReadDrawable", "glXQueryContext", "glXSelectEvent", "glXGetSelectedEvent"
         ) || reportMissing("GLX", "GLX13");
     }
 
-    private static boolean check_GLX14(FunctionProvider provider, long[] caps, Set<String> ext) {
+    private static boolean check_GLX14(FunctionProvider provider, MemorySegment[] caps, Set<String> ext) {
         if (!ext.contains("GLX14")) {
             return false;
         }
@@ -415,7 +417,7 @@ public final class GLXCapabilities {
         ) || reportMissing("GLX", "GLX14");
     }
 
-    private static boolean check_GLX_AMD_gpu_association(FunctionProvider provider, long[] caps, Set<String> ext) {
+    private static boolean check_GLX_AMD_gpu_association(FunctionProvider provider, MemorySegment[] caps, Set<String> ext) {
         if (!ext.contains("GLX_AMD_gpu_association")) {
             return false;
         }
@@ -423,12 +425,12 @@ public final class GLXCapabilities {
         return checkFunctions(provider, caps, new int[] {
             21, 22, 23, 24, 25, 26, 27, 28, 29
         },
-            "glXBlitContextFramebufferAMD", "glXCreateAssociatedContextAMD", "glXCreateAssociatedContextAttribsAMD", "glXDeleteAssociatedContextAMD", 
+            "glXBlitContextFramebufferAMD", "glXCreateAssociatedContextAMD", "glXCreateAssociatedContextAttribsAMD", "glXDeleteAssociatedContextAMD",
             "glXGetContextGPUIDAMD", "glXGetCurrentAssociatedContextAMD", "glXGetGPUIDsAMD", "glXGetGPUInfoAMD", "glXMakeAssociatedContextCurrentAMD"
         ) || reportMissing("GLX", "GLX_AMD_gpu_association");
     }
 
-    private static boolean check_GLX_ARB_create_context(FunctionProvider provider, long[] caps, Set<String> ext) {
+    private static boolean check_GLX_ARB_create_context(FunctionProvider provider, MemorySegment[] caps, Set<String> ext) {
         if (!ext.contains("GLX_ARB_create_context")) {
             return false;
         }
@@ -440,7 +442,7 @@ public final class GLXCapabilities {
         ) || reportMissing("GLX", "GLX_ARB_create_context");
     }
 
-    private static boolean check_GLX_ARB_get_proc_address(FunctionProvider provider, long[] caps, Set<String> ext) {
+    private static boolean check_GLX_ARB_get_proc_address(FunctionProvider provider, MemorySegment[] caps, Set<String> ext) {
         if (!ext.contains("GLX_ARB_get_proc_address")) {
             return false;
         }
@@ -452,7 +454,7 @@ public final class GLXCapabilities {
         ) || reportMissing("GLX", "GLX_ARB_get_proc_address");
     }
 
-    private static boolean check_GLX_EXT_import_context(FunctionProvider provider, long[] caps, Set<String> ext) {
+    private static boolean check_GLX_EXT_import_context(FunctionProvider provider, MemorySegment[] caps, Set<String> ext) {
         if (!ext.contains("GLX_EXT_import_context")) {
             return false;
         }
@@ -464,7 +466,7 @@ public final class GLXCapabilities {
         ) || reportMissing("GLX", "GLX_EXT_import_context");
     }
 
-    private static boolean check_GLX_EXT_swap_control(FunctionProvider provider, long[] caps, Set<String> ext) {
+    private static boolean check_GLX_EXT_swap_control(FunctionProvider provider, MemorySegment[] caps, Set<String> ext) {
         if (!ext.contains("GLX_EXT_swap_control")) {
             return false;
         }
@@ -476,7 +478,7 @@ public final class GLXCapabilities {
         ) || reportMissing("GLX", "GLX_EXT_swap_control");
     }
 
-    private static boolean check_GLX_EXT_texture_from_pixmap(FunctionProvider provider, long[] caps, Set<String> ext) {
+    private static boolean check_GLX_EXT_texture_from_pixmap(FunctionProvider provider, MemorySegment[] caps, Set<String> ext) {
         if (!ext.contains("GLX_EXT_texture_from_pixmap")) {
             return false;
         }
@@ -488,7 +490,7 @@ public final class GLXCapabilities {
         ) || reportMissing("GLX", "GLX_EXT_texture_from_pixmap");
     }
 
-    private static boolean check_GLX_NV_copy_buffer(FunctionProvider provider, long[] caps, Set<String> ext) {
+    private static boolean check_GLX_NV_copy_buffer(FunctionProvider provider, MemorySegment[] caps, Set<String> ext) {
         if (!ext.contains("GLX_NV_copy_buffer")) {
             return false;
         }
@@ -500,7 +502,7 @@ public final class GLXCapabilities {
         ) || reportMissing("GLX", "GLX_NV_copy_buffer");
     }
 
-    private static boolean check_GLX_NV_copy_image(FunctionProvider provider, long[] caps, Set<String> ext) {
+    private static boolean check_GLX_NV_copy_image(FunctionProvider provider, MemorySegment[] caps, Set<String> ext) {
         if (!ext.contains("GLX_NV_copy_image")) {
             return false;
         }
@@ -512,7 +514,7 @@ public final class GLXCapabilities {
         ) || reportMissing("GLX", "GLX_NV_copy_image");
     }
 
-    private static boolean check_GLX_NV_delay_before_swap(FunctionProvider provider, long[] caps, Set<String> ext) {
+    private static boolean check_GLX_NV_delay_before_swap(FunctionProvider provider, MemorySegment[] caps, Set<String> ext) {
         if (!ext.contains("GLX_NV_delay_before_swap")) {
             return false;
         }
@@ -524,7 +526,7 @@ public final class GLXCapabilities {
         ) || reportMissing("GLX", "GLX_NV_delay_before_swap");
     }
 
-    private static boolean check_GLX_NV_swap_group(FunctionProvider provider, long[] caps, Set<String> ext) {
+    private static boolean check_GLX_NV_swap_group(FunctionProvider provider, MemorySegment[] caps, Set<String> ext) {
         if (!ext.contains("GLX_NV_swap_group")) {
             return false;
         }
@@ -536,7 +538,7 @@ public final class GLXCapabilities {
         ) || reportMissing("GLX", "GLX_NV_swap_group");
     }
 
-    private static boolean check_GLX_SGI_make_current_read(FunctionProvider provider, long[] caps, Set<String> ext) {
+    private static boolean check_GLX_SGI_make_current_read(FunctionProvider provider, MemorySegment[] caps, Set<String> ext) {
         if (!ext.contains("GLX_SGI_make_current_read")) {
             return false;
         }
@@ -548,7 +550,7 @@ public final class GLXCapabilities {
         ) || reportMissing("GLX", "GLX_SGI_make_current_read");
     }
 
-    private static boolean check_GLX_SGI_swap_control(FunctionProvider provider, long[] caps, Set<String> ext) {
+    private static boolean check_GLX_SGI_swap_control(FunctionProvider provider, MemorySegment[] caps, Set<String> ext) {
         if (!ext.contains("GLX_SGI_swap_control")) {
             return false;
         }
@@ -560,7 +562,7 @@ public final class GLXCapabilities {
         ) || reportMissing("GLX", "GLX_SGI_swap_control");
     }
 
-    private static boolean check_GLX_SGI_video_sync(FunctionProvider provider, long[] caps, Set<String> ext) {
+    private static boolean check_GLX_SGI_video_sync(FunctionProvider provider, MemorySegment[] caps, Set<String> ext) {
         if (!ext.contains("GLX_SGI_video_sync")) {
             return false;
         }
@@ -572,7 +574,7 @@ public final class GLXCapabilities {
         ) || reportMissing("GLX", "GLX_SGI_video_sync");
     }
 
-    private static boolean check_GLX_SGIX_fbconfig(FunctionProvider provider, long[] caps, Set<String> ext) {
+    private static boolean check_GLX_SGIX_fbconfig(FunctionProvider provider, MemorySegment[] caps, Set<String> ext) {
         if (!ext.contains("GLX_SGIX_fbconfig")) {
             return false;
         }
@@ -580,12 +582,12 @@ public final class GLXCapabilities {
         return checkFunctions(provider, caps, new int[] {
             55, 56, 57, 58, 59, 60
         },
-            "glXGetFBConfigAttribSGIX", "glXChooseFBConfigSGIX", "glXCreateGLXPixmapWithConfigSGIX", "glXCreateContextWithConfigSGIX", 
+            "glXGetFBConfigAttribSGIX", "glXChooseFBConfigSGIX", "glXCreateGLXPixmapWithConfigSGIX", "glXCreateContextWithConfigSGIX",
             "glXGetVisualFromFBConfigSGIX", "glXGetFBConfigFromVisualSGIX"
         ) || reportMissing("GLX", "GLX_SGIX_fbconfig");
     }
 
-    private static boolean check_GLX_SGIX_pbuffer(FunctionProvider provider, long[] caps, Set<String> ext) {
+    private static boolean check_GLX_SGIX_pbuffer(FunctionProvider provider, MemorySegment[] caps, Set<String> ext) {
         if (!ext.contains("GLX_SGIX_pbuffer")) {
             return false;
         }
@@ -597,7 +599,7 @@ public final class GLXCapabilities {
         ) || reportMissing("GLX", "GLX_SGIX_pbuffer");
     }
 
-    private static boolean check_GLX_SGIX_swap_barrier(FunctionProvider provider, long[] caps, Set<String> ext) {
+    private static boolean check_GLX_SGIX_swap_barrier(FunctionProvider provider, MemorySegment[] caps, Set<String> ext) {
         if (!ext.contains("GLX_SGIX_swap_barrier")) {
             return false;
         }
@@ -609,7 +611,7 @@ public final class GLXCapabilities {
         ) || reportMissing("GLX", "GLX_SGIX_swap_barrier");
     }
 
-    private static boolean check_GLX_SGIX_swap_group(FunctionProvider provider, long[] caps, Set<String> ext) {
+    private static boolean check_GLX_SGIX_swap_group(FunctionProvider provider, MemorySegment[] caps, Set<String> ext) {
         if (!ext.contains("GLX_SGIX_swap_group")) {
             return false;
         }

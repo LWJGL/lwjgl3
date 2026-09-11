@@ -14,7 +14,6 @@ import org.lwjgl.system.*;
 
 import static org.lwjgl.system.Checks.*;
 import static org.lwjgl.system.MemoryUtil.*;
-import static org.lwjgl.system.MemoryStack.*;
 
 /**
  * <pre>{@code
@@ -37,7 +36,7 @@ public class XrPassthroughColorLutDataMETA extends Struct<XrPassthroughColorLutD
         BUFFER;
 
     static {
-        Layout layout = __struct(
+        var layout = __struct(
             __member(4),
             __member(POINTER_SIZE)
         );
@@ -65,18 +64,17 @@ public class XrPassthroughColorLutDataMETA extends Struct<XrPassthroughColorLutD
      * <p>The created instance holds a strong reference to the container object.</p>
      */
     public XrPassthroughColorLutDataMETA(ByteBuffer container) {
-        super(memAddress(container), __checkContainer(container, SIZEOF));
+        __checkContainer(container, SIZEOF);
+        super(memAddress(container), container);
     }
 
     @Override
     public int sizeof() { return SIZEOF; }
 
     /** @return the value of the {@code bufferSize} field. */
-    @NativeType("uint32_t")
-    public int bufferSize() { return nbufferSize(address()); }
+    public @NativeType("uint32_t") int bufferSize() { return nbufferSize(address()); }
     /** @return a {@link ByteBuffer} view of the data pointed to by the {@code buffer} field. */
-    @NativeType("uint8_t const *")
-    public ByteBuffer buffer() { return nbuffer(address()); }
+    public @NativeType("uint8_t const *") ByteBuffer buffer() { return nbuffer(address()); }
 
     /** Sets the address of the specified {@link ByteBuffer} to the {@code buffer} field. */
     public XrPassthroughColorLutDataMETA buffer(@NativeType("uint8_t const *") ByteBuffer value) { nbuffer(address(), value); return this; }
@@ -107,7 +105,7 @@ public class XrPassthroughColorLutDataMETA extends Struct<XrPassthroughColorLutD
 
     /** Returns a new {@code XrPassthroughColorLutDataMETA} instance allocated with {@link BufferUtils}. */
     public static XrPassthroughColorLutDataMETA create() {
-        ByteBuffer container = BufferUtils.createByteBuffer(SIZEOF);
+        var container = BufferUtils.createByteBuffer(SIZEOF);
         return new XrPassthroughColorLutDataMETA(memAddress(container), container);
     }
 
@@ -145,7 +143,7 @@ public class XrPassthroughColorLutDataMETA extends Struct<XrPassthroughColorLutD
      * @param capacity the buffer capacity
      */
     public static XrPassthroughColorLutDataMETA.Buffer create(int capacity) {
-        ByteBuffer container = __create(capacity, SIZEOF);
+        var container = __create(capacity, SIZEOF);
         return new Buffer(memAddress(container), container, -1, 0, capacity, capacity);
     }
 
@@ -204,7 +202,7 @@ public class XrPassthroughColorLutDataMETA extends Struct<XrPassthroughColorLutD
 
     // -----------------------------------
 
-    /** Unsafe version of {@link #bufferSize}. */
+    /** Unsafe version of {@link #bufferSize() bufferSize}. */
     public static int nbufferSize(long struct) { return memGetInt(struct + XrPassthroughColorLutDataMETA.BUFFERSIZE); }
     /** Unsafe version of {@link #buffer() buffer}. */
     public static ByteBuffer nbuffer(long struct) { return memByteBuffer(memGetAddress(struct + XrPassthroughColorLutDataMETA.BUFFER), nbufferSize(struct)); }
@@ -212,7 +210,10 @@ public class XrPassthroughColorLutDataMETA extends Struct<XrPassthroughColorLutD
     /** Sets the specified value to the {@code bufferSize} field of the specified {@code struct}. */
     public static void nbufferSize(long struct, int value) { memPutInt(struct + XrPassthroughColorLutDataMETA.BUFFERSIZE, value); }
     /** Unsafe version of {@link #buffer(ByteBuffer) buffer}. */
-    public static void nbuffer(long struct, ByteBuffer value) { memPutAddress(struct + XrPassthroughColorLutDataMETA.BUFFER, memAddress(value)); nbufferSize(struct, value.remaining()); }
+    public static void nbuffer(long struct, ByteBuffer value) {
+        memPutAddress(struct + XrPassthroughColorLutDataMETA.BUFFER, memAddress(value));
+        nbufferSize(struct, value.remaining());
+    }
 
     /**
      * Validates pointer members that should not be {@code NULL}.
@@ -267,11 +268,9 @@ public class XrPassthroughColorLutDataMETA extends Struct<XrPassthroughColorLutD
         }
 
         /** @return the value of the {@code bufferSize} field. */
-        @NativeType("uint32_t")
-        public int bufferSize() { return XrPassthroughColorLutDataMETA.nbufferSize(address()); }
+        public @NativeType("uint32_t") int bufferSize() { return XrPassthroughColorLutDataMETA.nbufferSize(address()); }
         /** @return a {@link ByteBuffer} view of the data pointed to by the {@code buffer} field. */
-        @NativeType("uint8_t const *")
-        public ByteBuffer buffer() { return XrPassthroughColorLutDataMETA.nbuffer(address()); }
+        public @NativeType("uint8_t const *") ByteBuffer buffer() { return XrPassthroughColorLutDataMETA.nbuffer(address()); }
 
         /** Sets the address of the specified {@link ByteBuffer} to the {@code buffer} field. */
         public XrPassthroughColorLutDataMETA.Buffer buffer(@NativeType("uint8_t const *") ByteBuffer value) { XrPassthroughColorLutDataMETA.nbuffer(address(), value); return this; }

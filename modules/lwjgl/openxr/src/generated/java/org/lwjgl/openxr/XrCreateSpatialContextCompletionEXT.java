@@ -13,7 +13,6 @@ import org.lwjgl.*;
 import org.lwjgl.system.*;
 
 import static org.lwjgl.system.MemoryUtil.*;
-import static org.lwjgl.system.MemoryStack.*;
 
 /**
  * <pre>{@code
@@ -40,7 +39,7 @@ public class XrCreateSpatialContextCompletionEXT extends Struct<XrCreateSpatialC
         SPATIALCONTEXT;
 
     static {
-        Layout layout = __struct(
+        var layout = __struct(
             __member(4),
             __member(POINTER_SIZE),
             __member(4),
@@ -72,24 +71,21 @@ public class XrCreateSpatialContextCompletionEXT extends Struct<XrCreateSpatialC
      * <p>The created instance holds a strong reference to the container object.</p>
      */
     public XrCreateSpatialContextCompletionEXT(ByteBuffer container) {
-        super(memAddress(container), __checkContainer(container, SIZEOF));
+        __checkContainer(container, SIZEOF);
+        super(memAddress(container), container);
     }
 
     @Override
     public int sizeof() { return SIZEOF; }
 
     /** @return the value of the {@code type} field. */
-    @NativeType("XrStructureType")
-    public int type() { return ntype(address()); }
+    public @NativeType("XrStructureType") int type() { return ntype(address()); }
     /** @return the value of the {@code next} field. */
-    @NativeType("void *")
-    public long next() { return nnext(address()); }
+    public @NativeType("void *") long next() { return nnext(address()); }
     /** @return the value of the {@code futureResult} field. */
-    @NativeType("XrResult")
-    public int futureResult() { return nfutureResult(address()); }
+    public @NativeType("XrResult") int futureResult() { return nfutureResult(address()); }
     /** @return the value of the {@code spatialContext} field. */
-    @NativeType("XrSpatialContextEXT")
-    public long spatialContext() { return nspatialContext(address()); }
+    public @NativeType("XrSpatialContextEXT") long spatialContext() { return nspatialContext(address()); }
 
     /** Sets the specified value to the {@code type} field. */
     public XrCreateSpatialContextCompletionEXT type(@NativeType("XrStructureType") int value) { ntype(address(), value); return this; }
@@ -107,13 +103,12 @@ public class XrCreateSpatialContextCompletionEXT extends Struct<XrCreateSpatialC
         int type,
         long next,
         int futureResult,
-        XrSpatialContextEXT spatialContext
+        @Nullable XrSpatialContextEXT spatialContext
     ) {
         type(type);
         next(next);
         futureResult(futureResult);
         spatialContext(spatialContext);
-
         return this;
     }
 
@@ -143,7 +138,7 @@ public class XrCreateSpatialContextCompletionEXT extends Struct<XrCreateSpatialC
 
     /** Returns a new {@code XrCreateSpatialContextCompletionEXT} instance allocated with {@link BufferUtils}. */
     public static XrCreateSpatialContextCompletionEXT create() {
-        ByteBuffer container = BufferUtils.createByteBuffer(SIZEOF);
+        var container = BufferUtils.createByteBuffer(SIZEOF);
         return new XrCreateSpatialContextCompletionEXT(memAddress(container), container);
     }
 
@@ -186,7 +181,7 @@ public class XrCreateSpatialContextCompletionEXT extends Struct<XrCreateSpatialC
      * @param capacity the buffer capacity
      */
     public static XrCreateSpatialContextCompletionEXT.Buffer create(int capacity) {
-        ByteBuffer container = __create(capacity, SIZEOF);
+        var container = __create(capacity, SIZEOF);
         return new Buffer(memAddress(container), container, -1, 0, capacity, capacity);
     }
 
@@ -250,13 +245,13 @@ public class XrCreateSpatialContextCompletionEXT extends Struct<XrCreateSpatialC
 
     // -----------------------------------
 
-    /** Unsafe version of {@link #type}. */
+    /** Unsafe version of {@link #type() type}. */
     public static int ntype(long struct) { return memGetInt(struct + XrCreateSpatialContextCompletionEXT.TYPE); }
-    /** Unsafe version of {@link #next}. */
+    /** Unsafe version of {@link #next() next}. */
     public static long nnext(long struct) { return memGetAddress(struct + XrCreateSpatialContextCompletionEXT.NEXT); }
-    /** Unsafe version of {@link #futureResult}. */
+    /** Unsafe version of {@link #futureResult() futureResult}. */
     public static int nfutureResult(long struct) { return memGetInt(struct + XrCreateSpatialContextCompletionEXT.FUTURERESULT); }
-    /** Unsafe version of {@link #spatialContext}. */
+    /** Unsafe version of {@link #spatialContext() spatialContext}. */
     public static long nspatialContext(long struct) { return memGetAddress(struct + XrCreateSpatialContextCompletionEXT.SPATIALCONTEXT); }
 
     /** Unsafe version of {@link #type(int) type}. */
@@ -312,17 +307,13 @@ public class XrCreateSpatialContextCompletionEXT extends Struct<XrCreateSpatialC
         }
 
         /** @return the value of the {@code type} field. */
-        @NativeType("XrStructureType")
-        public int type() { return XrCreateSpatialContextCompletionEXT.ntype(address()); }
+        public @NativeType("XrStructureType") int type() { return XrCreateSpatialContextCompletionEXT.ntype(address()); }
         /** @return the value of the {@code next} field. */
-        @NativeType("void *")
-        public long next() { return XrCreateSpatialContextCompletionEXT.nnext(address()); }
+        public @NativeType("void *") long next() { return XrCreateSpatialContextCompletionEXT.nnext(address()); }
         /** @return the value of the {@code futureResult} field. */
-        @NativeType("XrResult")
-        public int futureResult() { return XrCreateSpatialContextCompletionEXT.nfutureResult(address()); }
+        public @NativeType("XrResult") int futureResult() { return XrCreateSpatialContextCompletionEXT.nfutureResult(address()); }
         /** @return the value of the {@code spatialContext} field. */
-        @NativeType("XrSpatialContextEXT")
-        public long spatialContext() { return XrCreateSpatialContextCompletionEXT.nspatialContext(address()); }
+        public @NativeType("XrSpatialContextEXT") long spatialContext() { return XrCreateSpatialContextCompletionEXT.nspatialContext(address()); }
 
         /** Sets the specified value to the {@code type} field. */
         public XrCreateSpatialContextCompletionEXT.Buffer type(@NativeType("XrStructureType") int value) { XrCreateSpatialContextCompletionEXT.ntype(address(), value); return this; }

@@ -13,7 +13,6 @@ import org.lwjgl.*;
 import org.lwjgl.system.*;
 
 import static org.lwjgl.system.MemoryUtil.*;
-import static org.lwjgl.system.MemoryStack.*;
 
 /**
  * <pre>{@code
@@ -40,7 +39,7 @@ public class XrSystemEnvironmentDepthPropertiesMETA extends Struct<XrSystemEnvir
         SUPPORTSHANDREMOVAL;
 
     static {
-        Layout layout = __struct(
+        var layout = __struct(
             __member(4),
             __member(POINTER_SIZE),
             __member(4),
@@ -72,24 +71,21 @@ public class XrSystemEnvironmentDepthPropertiesMETA extends Struct<XrSystemEnvir
      * <p>The created instance holds a strong reference to the container object.</p>
      */
     public XrSystemEnvironmentDepthPropertiesMETA(ByteBuffer container) {
-        super(memAddress(container), __checkContainer(container, SIZEOF));
+        __checkContainer(container, SIZEOF);
+        super(memAddress(container), container);
     }
 
     @Override
     public int sizeof() { return SIZEOF; }
 
     /** @return the value of the {@code type} field. */
-    @NativeType("XrStructureType")
-    public int type() { return ntype(address()); }
+    public @NativeType("XrStructureType") int type() { return ntype(address()); }
     /** @return the value of the {@code next} field. */
-    @NativeType("void *")
-    public long next() { return nnext(address()); }
+    public @NativeType("void *") long next() { return nnext(address()); }
     /** @return the value of the {@code supportsEnvironmentDepth} field. */
-    @NativeType("XrBool32")
-    public boolean supportsEnvironmentDepth() { return nsupportsEnvironmentDepth(address()) != 0; }
+    public @NativeType("XrBool32") boolean supportsEnvironmentDepth() { return nsupportsEnvironmentDepth(address()) != 0; }
     /** @return the value of the {@code supportsHandRemoval} field. */
-    @NativeType("XrBool32")
-    public boolean supportsHandRemoval() { return nsupportsHandRemoval(address()) != 0; }
+    public @NativeType("XrBool32") boolean supportsHandRemoval() { return nsupportsHandRemoval(address()) != 0; }
 
     /** Sets the specified value to the {@code type} field. */
     public XrSystemEnvironmentDepthPropertiesMETA type(@NativeType("XrStructureType") int value) { ntype(address(), value); return this; }
@@ -105,7 +101,6 @@ public class XrSystemEnvironmentDepthPropertiesMETA extends Struct<XrSystemEnvir
     ) {
         type(type);
         next(next);
-
         return this;
     }
 
@@ -135,7 +130,7 @@ public class XrSystemEnvironmentDepthPropertiesMETA extends Struct<XrSystemEnvir
 
     /** Returns a new {@code XrSystemEnvironmentDepthPropertiesMETA} instance allocated with {@link BufferUtils}. */
     public static XrSystemEnvironmentDepthPropertiesMETA create() {
-        ByteBuffer container = BufferUtils.createByteBuffer(SIZEOF);
+        var container = BufferUtils.createByteBuffer(SIZEOF);
         return new XrSystemEnvironmentDepthPropertiesMETA(memAddress(container), container);
     }
 
@@ -173,7 +168,7 @@ public class XrSystemEnvironmentDepthPropertiesMETA extends Struct<XrSystemEnvir
      * @param capacity the buffer capacity
      */
     public static XrSystemEnvironmentDepthPropertiesMETA.Buffer create(int capacity) {
-        ByteBuffer container = __create(capacity, SIZEOF);
+        var container = __create(capacity, SIZEOF);
         return new Buffer(memAddress(container), container, -1, 0, capacity, capacity);
     }
 
@@ -232,13 +227,13 @@ public class XrSystemEnvironmentDepthPropertiesMETA extends Struct<XrSystemEnvir
 
     // -----------------------------------
 
-    /** Unsafe version of {@link #type}. */
+    /** Unsafe version of {@link #type() type}. */
     public static int ntype(long struct) { return memGetInt(struct + XrSystemEnvironmentDepthPropertiesMETA.TYPE); }
-    /** Unsafe version of {@link #next}. */
+    /** Unsafe version of {@link #next() next}. */
     public static long nnext(long struct) { return memGetAddress(struct + XrSystemEnvironmentDepthPropertiesMETA.NEXT); }
-    /** Unsafe version of {@link #supportsEnvironmentDepth}. */
+    /** Unsafe version of {@link #supportsEnvironmentDepth() supportsEnvironmentDepth}. */
     public static int nsupportsEnvironmentDepth(long struct) { return memGetInt(struct + XrSystemEnvironmentDepthPropertiesMETA.SUPPORTSENVIRONMENTDEPTH); }
-    /** Unsafe version of {@link #supportsHandRemoval}. */
+    /** Unsafe version of {@link #supportsHandRemoval() supportsHandRemoval}. */
     public static int nsupportsHandRemoval(long struct) { return memGetInt(struct + XrSystemEnvironmentDepthPropertiesMETA.SUPPORTSHANDREMOVAL); }
 
     /** Unsafe version of {@link #type(int) type}. */
@@ -290,17 +285,13 @@ public class XrSystemEnvironmentDepthPropertiesMETA extends Struct<XrSystemEnvir
         }
 
         /** @return the value of the {@code type} field. */
-        @NativeType("XrStructureType")
-        public int type() { return XrSystemEnvironmentDepthPropertiesMETA.ntype(address()); }
+        public @NativeType("XrStructureType") int type() { return XrSystemEnvironmentDepthPropertiesMETA.ntype(address()); }
         /** @return the value of the {@code next} field. */
-        @NativeType("void *")
-        public long next() { return XrSystemEnvironmentDepthPropertiesMETA.nnext(address()); }
+        public @NativeType("void *") long next() { return XrSystemEnvironmentDepthPropertiesMETA.nnext(address()); }
         /** @return the value of the {@code supportsEnvironmentDepth} field. */
-        @NativeType("XrBool32")
-        public boolean supportsEnvironmentDepth() { return XrSystemEnvironmentDepthPropertiesMETA.nsupportsEnvironmentDepth(address()) != 0; }
+        public @NativeType("XrBool32") boolean supportsEnvironmentDepth() { return XrSystemEnvironmentDepthPropertiesMETA.nsupportsEnvironmentDepth(address()) != 0; }
         /** @return the value of the {@code supportsHandRemoval} field. */
-        @NativeType("XrBool32")
-        public boolean supportsHandRemoval() { return XrSystemEnvironmentDepthPropertiesMETA.nsupportsHandRemoval(address()) != 0; }
+        public @NativeType("XrBool32") boolean supportsHandRemoval() { return XrSystemEnvironmentDepthPropertiesMETA.nsupportsHandRemoval(address()) != 0; }
 
         /** Sets the specified value to the {@code type} field. */
         public XrSystemEnvironmentDepthPropertiesMETA.Buffer type(@NativeType("XrStructureType") int value) { XrSystemEnvironmentDepthPropertiesMETA.ntype(address(), value); return this; }

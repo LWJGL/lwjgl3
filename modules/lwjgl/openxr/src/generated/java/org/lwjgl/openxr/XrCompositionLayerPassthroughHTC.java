@@ -14,7 +14,6 @@ import org.lwjgl.system.*;
 
 import static org.lwjgl.system.Checks.*;
 import static org.lwjgl.system.MemoryUtil.*;
-import static org.lwjgl.system.MemoryStack.*;
 
 /**
  * <pre><code>
@@ -47,7 +46,7 @@ public class XrCompositionLayerPassthroughHTC extends Struct<XrCompositionLayerP
     static {
         XrPassthroughColorHTC.createSafe(NULL);
 
-        Layout layout = __struct(
+        var layout = __struct(
             __member(4),
             __member(POINTER_SIZE),
             __member(8),
@@ -83,27 +82,23 @@ public class XrCompositionLayerPassthroughHTC extends Struct<XrCompositionLayerP
      * <p>The created instance holds a strong reference to the container object.</p>
      */
     public XrCompositionLayerPassthroughHTC(ByteBuffer container) {
-        super(memAddress(container), __checkContainer(container, SIZEOF));
+        __checkContainer(container, SIZEOF);
+        super(memAddress(container), container);
     }
 
     @Override
     public int sizeof() { return SIZEOF; }
 
     /** @return the value of the {@code type} field. */
-    @NativeType("XrStructureType")
-    public int type() { return ntype(address()); }
+    public @NativeType("XrStructureType") int type() { return ntype(address()); }
     /** @return the value of the {@code next} field. */
-    @NativeType("void const *")
-    public long next() { return nnext(address()); }
+    public @NativeType("void const *") long next() { return nnext(address()); }
     /** @return the value of the {@code layerFlags} field. */
-    @NativeType("XrCompositionLayerFlags")
-    public long layerFlags() { return nlayerFlags(address()); }
+    public @NativeType("XrCompositionLayerFlags") long layerFlags() { return nlayerFlags(address()); }
     /** @return the value of the {@code space} field. */
-    @NativeType("XrSpace")
-    public long space() { return nspace(address()); }
+    public @NativeType("XrSpace") long space() { return nspace(address()); }
     /** @return the value of the {@code passthrough} field. */
-    @NativeType("XrPassthroughHTC")
-    public long passthrough() { return npassthrough(address()); }
+    public @NativeType("XrPassthroughHTC") long passthrough() { return npassthrough(address()); }
     /** @return a {@link XrPassthroughColorHTC} view of the {@code color} field. */
     public XrPassthroughColorHTC color() { return ncolor(address()); }
 
@@ -141,7 +136,6 @@ public class XrCompositionLayerPassthroughHTC extends Struct<XrCompositionLayerP
         space(space);
         passthrough(passthrough);
         color(color);
-
         return this;
     }
 
@@ -171,7 +165,7 @@ public class XrCompositionLayerPassthroughHTC extends Struct<XrCompositionLayerP
 
     /** Returns a new {@code XrCompositionLayerPassthroughHTC} instance allocated with {@link BufferUtils}. */
     public static XrCompositionLayerPassthroughHTC create() {
-        ByteBuffer container = BufferUtils.createByteBuffer(SIZEOF);
+        var container = BufferUtils.createByteBuffer(SIZEOF);
         return new XrCompositionLayerPassthroughHTC(memAddress(container), container);
     }
 
@@ -214,7 +208,7 @@ public class XrCompositionLayerPassthroughHTC extends Struct<XrCompositionLayerP
      * @param capacity the buffer capacity
      */
     public static XrCompositionLayerPassthroughHTC.Buffer create(int capacity) {
-        ByteBuffer container = __create(capacity, SIZEOF);
+        var container = __create(capacity, SIZEOF);
         return new Buffer(memAddress(container), container, -1, 0, capacity, capacity);
     }
 
@@ -278,17 +272,17 @@ public class XrCompositionLayerPassthroughHTC extends Struct<XrCompositionLayerP
 
     // -----------------------------------
 
-    /** Unsafe version of {@link #type}. */
+    /** Unsafe version of {@link #type() type}. */
     public static int ntype(long struct) { return memGetInt(struct + XrCompositionLayerPassthroughHTC.TYPE); }
-    /** Unsafe version of {@link #next}. */
+    /** Unsafe version of {@link #next() next}. */
     public static long nnext(long struct) { return memGetAddress(struct + XrCompositionLayerPassthroughHTC.NEXT); }
-    /** Unsafe version of {@link #layerFlags}. */
+    /** Unsafe version of {@link #layerFlags() layerFlags}. */
     public static long nlayerFlags(long struct) { return memGetLong(struct + XrCompositionLayerPassthroughHTC.LAYERFLAGS); }
-    /** Unsafe version of {@link #space}. */
+    /** Unsafe version of {@link #space() space}. */
     public static long nspace(long struct) { return memGetAddress(struct + XrCompositionLayerPassthroughHTC.SPACE); }
-    /** Unsafe version of {@link #passthrough}. */
+    /** Unsafe version of {@link #passthrough() passthrough}. */
     public static long npassthrough(long struct) { return memGetAddress(struct + XrCompositionLayerPassthroughHTC.PASSTHROUGH); }
-    /** Unsafe version of {@link #color}. */
+    /** Unsafe version of {@link #color() color}. */
     public static XrPassthroughColorHTC ncolor(long struct) { return XrPassthroughColorHTC.create(struct + XrCompositionLayerPassthroughHTC.COLOR); }
 
     /** Unsafe version of {@link #type(int) type}. */
@@ -358,20 +352,15 @@ public class XrCompositionLayerPassthroughHTC extends Struct<XrCompositionLayerP
         }
 
         /** @return the value of the {@code type} field. */
-        @NativeType("XrStructureType")
-        public int type() { return XrCompositionLayerPassthroughHTC.ntype(address()); }
+        public @NativeType("XrStructureType") int type() { return XrCompositionLayerPassthroughHTC.ntype(address()); }
         /** @return the value of the {@code next} field. */
-        @NativeType("void const *")
-        public long next() { return XrCompositionLayerPassthroughHTC.nnext(address()); }
+        public @NativeType("void const *") long next() { return XrCompositionLayerPassthroughHTC.nnext(address()); }
         /** @return the value of the {@code layerFlags} field. */
-        @NativeType("XrCompositionLayerFlags")
-        public long layerFlags() { return XrCompositionLayerPassthroughHTC.nlayerFlags(address()); }
+        public @NativeType("XrCompositionLayerFlags") long layerFlags() { return XrCompositionLayerPassthroughHTC.nlayerFlags(address()); }
         /** @return the value of the {@code space} field. */
-        @NativeType("XrSpace")
-        public long space() { return XrCompositionLayerPassthroughHTC.nspace(address()); }
+        public @NativeType("XrSpace") long space() { return XrCompositionLayerPassthroughHTC.nspace(address()); }
         /** @return the value of the {@code passthrough} field. */
-        @NativeType("XrPassthroughHTC")
-        public long passthrough() { return XrCompositionLayerPassthroughHTC.npassthrough(address()); }
+        public @NativeType("XrPassthroughHTC") long passthrough() { return XrCompositionLayerPassthroughHTC.npassthrough(address()); }
         /** @return a {@link XrPassthroughColorHTC} view of the {@code color} field. */
         public XrPassthroughColorHTC color() { return XrCompositionLayerPassthroughHTC.ncolor(address()); }
 

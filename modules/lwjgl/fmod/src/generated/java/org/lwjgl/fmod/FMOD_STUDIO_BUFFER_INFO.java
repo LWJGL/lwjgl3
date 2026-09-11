@@ -13,7 +13,6 @@ import org.lwjgl.*;
 import org.lwjgl.system.*;
 
 import static org.lwjgl.system.MemoryUtil.*;
-import static org.lwjgl.system.MemoryStack.*;
 
 /**
  * <pre>{@code
@@ -42,7 +41,7 @@ public class FMOD_STUDIO_BUFFER_INFO extends Struct<FMOD_STUDIO_BUFFER_INFO> imp
         STALLTIME;
 
     static {
-        Layout layout = __struct(
+        var layout = __struct(
             __member(4),
             __member(4),
             __member(4),
@@ -76,7 +75,8 @@ public class FMOD_STUDIO_BUFFER_INFO extends Struct<FMOD_STUDIO_BUFFER_INFO> imp
      * <p>The created instance holds a strong reference to the container object.</p>
      */
     public FMOD_STUDIO_BUFFER_INFO(ByteBuffer container) {
-        super(memAddress(container), __checkContainer(container, SIZEOF));
+        __checkContainer(container, SIZEOF);
+        super(memAddress(container), container);
     }
 
     @Override
@@ -117,7 +117,6 @@ public class FMOD_STUDIO_BUFFER_INFO extends Struct<FMOD_STUDIO_BUFFER_INFO> imp
         capacity$(capacity$);
         stallcount(stallcount);
         stalltime(stalltime);
-
         return this;
     }
 
@@ -147,7 +146,7 @@ public class FMOD_STUDIO_BUFFER_INFO extends Struct<FMOD_STUDIO_BUFFER_INFO> imp
 
     /** Returns a new {@code FMOD_STUDIO_BUFFER_INFO} instance allocated with {@link BufferUtils}. */
     public static FMOD_STUDIO_BUFFER_INFO create() {
-        ByteBuffer container = BufferUtils.createByteBuffer(SIZEOF);
+        var container = BufferUtils.createByteBuffer(SIZEOF);
         return new FMOD_STUDIO_BUFFER_INFO(memAddress(container), container);
     }
 
@@ -185,7 +184,7 @@ public class FMOD_STUDIO_BUFFER_INFO extends Struct<FMOD_STUDIO_BUFFER_INFO> imp
      * @param capacity the buffer capacity
      */
     public static FMOD_STUDIO_BUFFER_INFO.Buffer create(int capacity) {
-        ByteBuffer container = __create(capacity, SIZEOF);
+        var container = __create(capacity, SIZEOF);
         return new Buffer(memAddress(container), container, -1, 0, capacity, capacity);
     }
 
@@ -244,15 +243,15 @@ public class FMOD_STUDIO_BUFFER_INFO extends Struct<FMOD_STUDIO_BUFFER_INFO> imp
 
     // -----------------------------------
 
-    /** Unsafe version of {@link #currentusage}. */
+    /** Unsafe version of {@link #currentusage() currentusage}. */
     public static int ncurrentusage(long struct) { return memGetInt(struct + FMOD_STUDIO_BUFFER_INFO.CURRENTUSAGE); }
-    /** Unsafe version of {@link #peakusage}. */
+    /** Unsafe version of {@link #peakusage() peakusage}. */
     public static int npeakusage(long struct) { return memGetInt(struct + FMOD_STUDIO_BUFFER_INFO.PEAKUSAGE); }
-    /** Unsafe version of {@link #capacity$}. */
+    /** Unsafe version of {@link #capacity$() capacity$}. */
     public static int ncapacity$(long struct) { return memGetInt(struct + FMOD_STUDIO_BUFFER_INFO.CAPACITY); }
-    /** Unsafe version of {@link #stallcount}. */
+    /** Unsafe version of {@link #stallcount() stallcount}. */
     public static int nstallcount(long struct) { return memGetInt(struct + FMOD_STUDIO_BUFFER_INFO.STALLCOUNT); }
-    /** Unsafe version of {@link #stalltime}. */
+    /** Unsafe version of {@link #stalltime() stalltime}. */
     public static float nstalltime(long struct) { return memGetFloat(struct + FMOD_STUDIO_BUFFER_INFO.STALLTIME); }
 
     /** Unsafe version of {@link #currentusage(int) currentusage}. */

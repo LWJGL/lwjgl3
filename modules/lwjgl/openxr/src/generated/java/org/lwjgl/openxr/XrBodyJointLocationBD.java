@@ -13,7 +13,6 @@ import org.lwjgl.*;
 import org.lwjgl.system.*;
 
 import static org.lwjgl.system.MemoryUtil.*;
-import static org.lwjgl.system.MemoryStack.*;
 
 /**
  * <pre><code>
@@ -38,7 +37,7 @@ public class XrBodyJointLocationBD extends Struct<XrBodyJointLocationBD> impleme
     static {
         XrPosef.createSafe(NULL);
 
-        Layout layout = __struct(
+        var layout = __struct(
             __member(8),
             __member(XrPosef.SIZEOF, XrPosef.ALIGNOF)
         );
@@ -66,15 +65,15 @@ public class XrBodyJointLocationBD extends Struct<XrBodyJointLocationBD> impleme
      * <p>The created instance holds a strong reference to the container object.</p>
      */
     public XrBodyJointLocationBD(ByteBuffer container) {
-        super(memAddress(container), __checkContainer(container, SIZEOF));
+        __checkContainer(container, SIZEOF);
+        super(memAddress(container), container);
     }
 
     @Override
     public int sizeof() { return SIZEOF; }
 
     /** @return the value of the {@code locationFlags} field. */
-    @NativeType("XrSpaceLocationFlags")
-    public long locationFlags() { return nlocationFlags(address()); }
+    public @NativeType("XrSpaceLocationFlags") long locationFlags() { return nlocationFlags(address()); }
     /** @return a {@link XrPosef} view of the {@code pose} field. */
     public XrPosef pose() { return npose(address()); }
 
@@ -92,7 +91,6 @@ public class XrBodyJointLocationBD extends Struct<XrBodyJointLocationBD> impleme
     ) {
         locationFlags(locationFlags);
         pose(pose);
-
         return this;
     }
 
@@ -122,7 +120,7 @@ public class XrBodyJointLocationBD extends Struct<XrBodyJointLocationBD> impleme
 
     /** Returns a new {@code XrBodyJointLocationBD} instance allocated with {@link BufferUtils}. */
     public static XrBodyJointLocationBD create() {
-        ByteBuffer container = BufferUtils.createByteBuffer(SIZEOF);
+        var container = BufferUtils.createByteBuffer(SIZEOF);
         return new XrBodyJointLocationBD(memAddress(container), container);
     }
 
@@ -160,7 +158,7 @@ public class XrBodyJointLocationBD extends Struct<XrBodyJointLocationBD> impleme
      * @param capacity the buffer capacity
      */
     public static XrBodyJointLocationBD.Buffer create(int capacity) {
-        ByteBuffer container = __create(capacity, SIZEOF);
+        var container = __create(capacity, SIZEOF);
         return new Buffer(memAddress(container), container, -1, 0, capacity, capacity);
     }
 
@@ -219,9 +217,9 @@ public class XrBodyJointLocationBD extends Struct<XrBodyJointLocationBD> impleme
 
     // -----------------------------------
 
-    /** Unsafe version of {@link #locationFlags}. */
+    /** Unsafe version of {@link #locationFlags() locationFlags}. */
     public static long nlocationFlags(long struct) { return memGetLong(struct + XrBodyJointLocationBD.LOCATIONFLAGS); }
-    /** Unsafe version of {@link #pose}. */
+    /** Unsafe version of {@link #pose() pose}. */
     public static XrPosef npose(long struct) { return XrPosef.create(struct + XrBodyJointLocationBD.POSE); }
 
     /** Unsafe version of {@link #locationFlags(long) locationFlags}. */
@@ -273,8 +271,7 @@ public class XrBodyJointLocationBD extends Struct<XrBodyJointLocationBD> impleme
         }
 
         /** @return the value of the {@code locationFlags} field. */
-        @NativeType("XrSpaceLocationFlags")
-        public long locationFlags() { return XrBodyJointLocationBD.nlocationFlags(address()); }
+        public @NativeType("XrSpaceLocationFlags") long locationFlags() { return XrBodyJointLocationBD.nlocationFlags(address()); }
         /** @return a {@link XrPosef} view of the {@code pose} field. */
         public XrPosef pose() { return XrBodyJointLocationBD.npose(address()); }
 

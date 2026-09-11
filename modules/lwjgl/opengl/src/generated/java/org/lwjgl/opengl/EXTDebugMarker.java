@@ -32,10 +32,11 @@ public class EXTDebugMarker {
 
     /** {@code void glInsertEventMarkerEXT(GLsizei length, GLchar const * marker)} */
     public static void glInsertEventMarkerEXT(@NativeType("GLchar const *") CharSequence marker) {
-        MemoryStack stack = stackGet(); int stackPointer = stack.getPointer();
+        var stack = stackGet();
+        var stackPointer = stack.getPointer();
         try {
-            int markerEncodedLength = stack.nUTF8(marker, false);
-            long markerEncoded = stack.getPointerAddress();
+            var markerEncodedLength = stack.nUTF8(marker, false);
+            var markerEncoded = stack.getPointerAddress();
             nglInsertEventMarkerEXT(markerEncodedLength, markerEncoded);
         } finally {
             stack.setPointer(stackPointer);
@@ -54,10 +55,11 @@ public class EXTDebugMarker {
 
     /** {@code void glPushGroupMarkerEXT(GLsizei length, GLchar const * marker)} */
     public static void glPushGroupMarkerEXT(@NativeType("GLchar const *") CharSequence marker) {
-        MemoryStack stack = stackGet(); int stackPointer = stack.getPointer();
+        var stack = stackGet();
+        var stackPointer = stack.getPointer();
         try {
-            int markerEncodedLength = stack.nUTF8(marker, false);
-            long markerEncoded = stack.getPointerAddress();
+            var markerEncodedLength = stack.nUTF8(marker, false);
+            var markerEncoded = stack.getPointerAddress();
             nglPushGroupMarkerEXT(markerEncodedLength, markerEncoded);
         } finally {
             stack.setPointer(stackPointer);

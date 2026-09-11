@@ -10,33 +10,29 @@ import org.jspecify.annotations.*;
 import java.nio.*;
 
 import org.lwjgl.system.*;
+import org.lwjgl.system.ffm.*;
 
-import static org.lwjgl.system.APIUtil.*;
 import static org.lwjgl.system.Checks.*;
-import static org.lwjgl.system.JNI.*;
 import static org.lwjgl.system.MemoryStack.*;
 import static org.lwjgl.system.MemoryUtil.*;
+import static org.lwjgl.system.ffm.FFM.*;
 
 public class SDLInit {
 
-    /** Contains the function pointers loaded from {@code SDL.getLibrary()}. */
-    public static final class Functions {
+    public static final Binding $ = ffmGenerate(Binding.class, SDL.LIBRARY_CONFIG);
 
-        private Functions() {}
-
-        /** Function address. */
-        public static final long
-            Init                   = apiGetFunctionAddress(SDL.getLibrary(), "SDL_Init"),
-            InitSubSystem          = apiGetFunctionAddress(SDL.getLibrary(), "SDL_InitSubSystem"),
-            QuitSubSystem          = apiGetFunctionAddress(SDL.getLibrary(), "SDL_QuitSubSystem"),
-            WasInit                = apiGetFunctionAddress(SDL.getLibrary(), "SDL_WasInit"),
-            Quit                   = apiGetFunctionAddress(SDL.getLibrary(), "SDL_Quit"),
-            IsMainThread           = apiGetFunctionAddress(SDL.getLibrary(), "SDL_IsMainThread"),
-            RunOnMainThread        = apiGetFunctionAddress(SDL.getLibrary(), "SDL_RunOnMainThread"),
-            SetAppMetadata         = apiGetFunctionAddress(SDL.getLibrary(), "SDL_SetAppMetadata"),
-            SetAppMetadataProperty = apiGetFunctionAddress(SDL.getLibrary(), "SDL_SetAppMetadataProperty"),
-            GetAppMetadataProperty = apiGetFunctionAddress(SDL.getLibrary(), "SDL_GetAppMetadataProperty");
-
+    @FFMPrefix("SDL_")
+    public interface Binding {
+        boolean Init(@FFMUnsigned int flags);
+        boolean InitSubSystem(@FFMUnsigned int flags);
+        void QuitSubSystem(@FFMUnsigned int flags);
+        int WasInit(@FFMUnsigned int flags);
+        void Quit();
+        boolean IsMainThread();
+        boolean RunOnMainThread(@FFMPointer long callback, @FFMNullable @FFMPointer long userdata, boolean wait_complete);
+        boolean SetAppMetadata(@FFMNullable @FFMPointer long appname, @FFMNullable @FFMPointer long appversion, @FFMNullable @FFMPointer long appidentifier);
+        boolean SetAppMetadataProperty(@FFMPointer long name, @FFMPointer long value);
+        @FFMPointer long GetAppMetadataProperty(@FFMPointer long name);
     }
 
     public static final int
@@ -70,100 +66,76 @@ public class SDLInit {
     // --- [ SDL_Init ] ---
 
     /** {@code bool SDL_Init(SDL_InitFlags flags)} */
-    @NativeType("bool")
-    public static boolean SDL_Init(@NativeType("SDL_InitFlags") int flags) {
-        long __functionAddress = Functions.Init;
-        return invokeZ(flags, __functionAddress);
+    public static @NativeType("bool") boolean SDL_Init(@NativeType("SDL_InitFlags") int flags) {
+        return $.Init(flags);
     }
 
     // --- [ SDL_InitSubSystem ] ---
 
     /** {@code bool SDL_InitSubSystem(SDL_InitFlags flags)} */
-    @NativeType("bool")
-    public static boolean SDL_InitSubSystem(@NativeType("SDL_InitFlags") int flags) {
-        long __functionAddress = Functions.InitSubSystem;
-        return invokeZ(flags, __functionAddress);
+    public static @NativeType("bool") boolean SDL_InitSubSystem(@NativeType("SDL_InitFlags") int flags) {
+        return $.InitSubSystem(flags);
     }
 
     // --- [ SDL_QuitSubSystem ] ---
 
     /** {@code void SDL_QuitSubSystem(SDL_InitFlags flags)} */
     public static void SDL_QuitSubSystem(@NativeType("SDL_InitFlags") int flags) {
-        long __functionAddress = Functions.QuitSubSystem;
-        invokeV(flags, __functionAddress);
+        $.QuitSubSystem(flags);
     }
 
     // --- [ SDL_WasInit ] ---
 
     /** {@code SDL_InitFlags SDL_WasInit(SDL_InitFlags flags)} */
-    @NativeType("SDL_InitFlags")
-    public static int SDL_WasInit(@NativeType("SDL_InitFlags") int flags) {
-        long __functionAddress = Functions.WasInit;
-        return invokeI(flags, __functionAddress);
+    public static @NativeType("SDL_InitFlags") int SDL_WasInit(@NativeType("SDL_InitFlags") int flags) {
+        return $.WasInit(flags);
     }
 
     // --- [ SDL_Quit ] ---
 
     /** {@code void SDL_Quit(void)} */
     public static void SDL_Quit() {
-        long __functionAddress = Functions.Quit;
-        invokeV(__functionAddress);
+        $.Quit();
     }
 
     // --- [ SDL_IsMainThread ] ---
 
     /** {@code bool SDL_IsMainThread(void)} */
-    @NativeType("bool")
-    public static boolean SDL_IsMainThread() {
-        long __functionAddress = Functions.IsMainThread;
-        return invokeZ(__functionAddress);
+    public static @NativeType("bool") boolean SDL_IsMainThread() {
+        return $.IsMainThread();
     }
 
     // --- [ SDL_RunOnMainThread ] ---
 
     /** {@code bool SDL_RunOnMainThread(SDL_MainThreadCallback callback, void * userdata, bool wait_complete)} */
-    public static boolean nSDL_RunOnMainThread(long callback, long userdata, boolean wait_complete) {
-        long __functionAddress = Functions.RunOnMainThread;
-        return invokePPZ(callback, userdata, wait_complete, __functionAddress);
-    }
-
-    /** {@code bool SDL_RunOnMainThread(SDL_MainThreadCallback callback, void * userdata, bool wait_complete)} */
-    @NativeType("bool")
-    public static boolean SDL_RunOnMainThread(@NativeType("SDL_MainThreadCallback") SDL_MainThreadCallbackI callback, @NativeType("void *") long userdata, @NativeType("bool") boolean wait_complete) {
-        return nSDL_RunOnMainThread(callback.address(), userdata, wait_complete);
+    public static @NativeType("bool") boolean SDL_RunOnMainThread(SDL_MainThreadCallback callback, @NativeType("void *") long userdata, @NativeType("bool") boolean wait_complete) {
+        return $.RunOnMainThread(callback.address(), userdata, wait_complete);
     }
 
     // --- [ SDL_SetAppMetadata ] ---
 
     /** {@code bool SDL_SetAppMetadata(char const * appname, char const * appversion, char const * appidentifier)} */
-    public static boolean nSDL_SetAppMetadata(long appname, long appversion, long appidentifier) {
-        long __functionAddress = Functions.SetAppMetadata;
-        return invokePPPZ(appname, appversion, appidentifier, __functionAddress);
-    }
-
-    /** {@code bool SDL_SetAppMetadata(char const * appname, char const * appversion, char const * appidentifier)} */
-    @NativeType("bool")
-    public static boolean SDL_SetAppMetadata(@NativeType("char const *") @Nullable ByteBuffer appname, @NativeType("char const *") @Nullable ByteBuffer appversion, @NativeType("char const *") @Nullable ByteBuffer appidentifier) {
+    public static @NativeType("bool") boolean SDL_SetAppMetadata(@Nullable @NativeType("char const *") ByteBuffer appname, @Nullable @NativeType("char const *") ByteBuffer appversion, @Nullable @NativeType("char const *") ByteBuffer appidentifier) {
         if (CHECKS) {
             checkNT1Safe(appname);
             checkNT1Safe(appversion);
             checkNT1Safe(appidentifier);
         }
-        return nSDL_SetAppMetadata(memAddressSafe(appname), memAddressSafe(appversion), memAddressSafe(appidentifier));
+        return $.SetAppMetadata(memAddressSafe(appname), memAddressSafe(appversion), memAddressSafe(appidentifier));
     }
 
     /** {@code bool SDL_SetAppMetadata(char const * appname, char const * appversion, char const * appidentifier)} */
-    @NativeType("bool")
-    public static boolean SDL_SetAppMetadata(@NativeType("char const *") @Nullable CharSequence appname, @NativeType("char const *") @Nullable CharSequence appversion, @NativeType("char const *") @Nullable CharSequence appidentifier) {
-        MemoryStack stack = stackGet(); int stackPointer = stack.getPointer();
+    public static @NativeType("bool") boolean SDL_SetAppMetadata(@Nullable @NativeType("char const *") CharSequence appname, @Nullable @NativeType("char const *") CharSequence appversion, @Nullable @NativeType("char const *") CharSequence appidentifier) {
+        var stack = stackGet();
+        var stackPointer = stack.getPointer();
         try {
             stack.nUTF8Safe(appname, true);
-            long appnameEncoded = appname == null ? NULL : stack.getPointerAddress();
+            var appnameEncoded = appname == null ? NULL : stack.getPointerAddress();
             stack.nUTF8Safe(appversion, true);
-            long appversionEncoded = appversion == null ? NULL : stack.getPointerAddress();
+            var appversionEncoded = appversion == null ? NULL : stack.getPointerAddress();
             stack.nUTF8Safe(appidentifier, true);
-            long appidentifierEncoded = appidentifier == null ? NULL : stack.getPointerAddress();
-            return nSDL_SetAppMetadata(appnameEncoded, appversionEncoded, appidentifierEncoded);
+            var appidentifierEncoded = appidentifier == null ? NULL : stack.getPointerAddress();
+            return $.SetAppMetadata(appnameEncoded, appversionEncoded, appidentifierEncoded);
         } finally {
             stack.setPointer(stackPointer);
         }
@@ -172,31 +144,24 @@ public class SDLInit {
     // --- [ SDL_SetAppMetadataProperty ] ---
 
     /** {@code bool SDL_SetAppMetadataProperty(char const * name, char const * value)} */
-    public static boolean nSDL_SetAppMetadataProperty(long name, long value) {
-        long __functionAddress = Functions.SetAppMetadataProperty;
-        return invokePPZ(name, value, __functionAddress);
-    }
-
-    /** {@code bool SDL_SetAppMetadataProperty(char const * name, char const * value)} */
-    @NativeType("bool")
-    public static boolean SDL_SetAppMetadataProperty(@NativeType("char const *") ByteBuffer name, @NativeType("char const *") ByteBuffer value) {
+    public static @NativeType("bool") boolean SDL_SetAppMetadataProperty(@NativeType("char const *") ByteBuffer name, @NativeType("char const *") ByteBuffer value) {
         if (CHECKS) {
             checkNT1(name);
             checkNT1(value);
         }
-        return nSDL_SetAppMetadataProperty(memAddress(name), memAddress(value));
+        return $.SetAppMetadataProperty(memAddress(name), memAddress(value));
     }
 
     /** {@code bool SDL_SetAppMetadataProperty(char const * name, char const * value)} */
-    @NativeType("bool")
-    public static boolean SDL_SetAppMetadataProperty(@NativeType("char const *") CharSequence name, @NativeType("char const *") CharSequence value) {
-        MemoryStack stack = stackGet(); int stackPointer = stack.getPointer();
+    public static @NativeType("bool") boolean SDL_SetAppMetadataProperty(@NativeType("char const *") CharSequence name, @NativeType("char const *") CharSequence value) {
+        var stack = stackGet();
+        var stackPointer = stack.getPointer();
         try {
             stack.nASCII(name, true);
-            long nameEncoded = stack.getPointerAddress();
+            var nameEncoded = stack.getPointerAddress();
             stack.nUTF8(value, true);
-            long valueEncoded = stack.getPointerAddress();
-            return nSDL_SetAppMetadataProperty(nameEncoded, valueEncoded);
+            var valueEncoded = stack.getPointerAddress();
+            return $.SetAppMetadataProperty(nameEncoded, valueEncoded);
         } finally {
             stack.setPointer(stackPointer);
         }
@@ -205,29 +170,22 @@ public class SDLInit {
     // --- [ SDL_GetAppMetadataProperty ] ---
 
     /** {@code char const * SDL_GetAppMetadataProperty(char const * name)} */
-    public static long nSDL_GetAppMetadataProperty(long name) {
-        long __functionAddress = Functions.GetAppMetadataProperty;
-        return invokePP(name, __functionAddress);
-    }
-
-    /** {@code char const * SDL_GetAppMetadataProperty(char const * name)} */
-    @NativeType("char const *")
-    public static @Nullable String SDL_GetAppMetadataProperty(@NativeType("char const *") ByteBuffer name) {
+    public static @Nullable @NativeType("char const *") String SDL_GetAppMetadataProperty(@NativeType("char const *") ByteBuffer name) {
         if (CHECKS) {
             checkNT1(name);
         }
-        long __result = nSDL_GetAppMetadataProperty(memAddress(name));
+        var __result = $.GetAppMetadataProperty(memAddress(name));
         return memUTF8Safe(__result);
     }
 
     /** {@code char const * SDL_GetAppMetadataProperty(char const * name)} */
-    @NativeType("char const *")
-    public static @Nullable String SDL_GetAppMetadataProperty(@NativeType("char const *") CharSequence name) {
-        MemoryStack stack = stackGet(); int stackPointer = stack.getPointer();
+    public static @Nullable @NativeType("char const *") String SDL_GetAppMetadataProperty(@NativeType("char const *") CharSequence name) {
+        var stack = stackGet();
+        var stackPointer = stack.getPointer();
         try {
             stack.nASCII(name, true);
-            long nameEncoded = stack.getPointerAddress();
-            long __result = nSDL_GetAppMetadataProperty(nameEncoded);
+            var nameEncoded = stack.getPointerAddress();
+            var __result = $.GetAppMetadataProperty(nameEncoded);
             return memUTF8Safe(__result);
         } finally {
             stack.setPointer(stackPointer);

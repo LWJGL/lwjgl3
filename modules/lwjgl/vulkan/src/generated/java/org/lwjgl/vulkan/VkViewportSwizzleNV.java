@@ -13,7 +13,6 @@ import org.lwjgl.*;
 import org.lwjgl.system.*;
 
 import static org.lwjgl.system.MemoryUtil.*;
-import static org.lwjgl.system.MemoryStack.*;
 
 /**
  * <pre>{@code
@@ -40,7 +39,7 @@ public class VkViewportSwizzleNV extends Struct<VkViewportSwizzleNV> implements 
         W;
 
     static {
-        Layout layout = __struct(
+        var layout = __struct(
             __member(4),
             __member(4),
             __member(4),
@@ -72,24 +71,21 @@ public class VkViewportSwizzleNV extends Struct<VkViewportSwizzleNV> implements 
      * <p>The created instance holds a strong reference to the container object.</p>
      */
     public VkViewportSwizzleNV(ByteBuffer container) {
-        super(memAddress(container), __checkContainer(container, SIZEOF));
+        __checkContainer(container, SIZEOF);
+        super(memAddress(container), container);
     }
 
     @Override
     public int sizeof() { return SIZEOF; }
 
     /** @return the value of the {@code x} field. */
-    @NativeType("VkViewportCoordinateSwizzleNV")
-    public int x() { return nx(address()); }
+    public @NativeType("VkViewportCoordinateSwizzleNV") int x() { return nx(address()); }
     /** @return the value of the {@code y} field. */
-    @NativeType("VkViewportCoordinateSwizzleNV")
-    public int y() { return ny(address()); }
+    public @NativeType("VkViewportCoordinateSwizzleNV") int y() { return ny(address()); }
     /** @return the value of the {@code z} field. */
-    @NativeType("VkViewportCoordinateSwizzleNV")
-    public int z() { return nz(address()); }
+    public @NativeType("VkViewportCoordinateSwizzleNV") int z() { return nz(address()); }
     /** @return the value of the {@code w} field. */
-    @NativeType("VkViewportCoordinateSwizzleNV")
-    public int w() { return nw(address()); }
+    public @NativeType("VkViewportCoordinateSwizzleNV") int w() { return nw(address()); }
 
     /** Sets the specified value to the {@code x} field. */
     public VkViewportSwizzleNV x(@NativeType("VkViewportCoordinateSwizzleNV") int value) { nx(address(), value); return this; }
@@ -111,7 +107,6 @@ public class VkViewportSwizzleNV extends Struct<VkViewportSwizzleNV> implements 
         y(y);
         z(z);
         w(w);
-
         return this;
     }
 
@@ -141,7 +136,7 @@ public class VkViewportSwizzleNV extends Struct<VkViewportSwizzleNV> implements 
 
     /** Returns a new {@code VkViewportSwizzleNV} instance allocated with {@link BufferUtils}. */
     public static VkViewportSwizzleNV create() {
-        ByteBuffer container = BufferUtils.createByteBuffer(SIZEOF);
+        var container = BufferUtils.createByteBuffer(SIZEOF);
         return new VkViewportSwizzleNV(memAddress(container), container);
     }
 
@@ -179,7 +174,7 @@ public class VkViewportSwizzleNV extends Struct<VkViewportSwizzleNV> implements 
      * @param capacity the buffer capacity
      */
     public static VkViewportSwizzleNV.Buffer create(int capacity) {
-        ByteBuffer container = __create(capacity, SIZEOF);
+        var container = __create(capacity, SIZEOF);
         return new Buffer(memAddress(container), container, -1, 0, capacity, capacity);
     }
 
@@ -238,13 +233,13 @@ public class VkViewportSwizzleNV extends Struct<VkViewportSwizzleNV> implements 
 
     // -----------------------------------
 
-    /** Unsafe version of {@link #x}. */
+    /** Unsafe version of {@link #x() x}. */
     public static int nx(long struct) { return memGetInt(struct + VkViewportSwizzleNV.X); }
-    /** Unsafe version of {@link #y}. */
+    /** Unsafe version of {@link #y() y}. */
     public static int ny(long struct) { return memGetInt(struct + VkViewportSwizzleNV.Y); }
-    /** Unsafe version of {@link #z}. */
+    /** Unsafe version of {@link #z() z}. */
     public static int nz(long struct) { return memGetInt(struct + VkViewportSwizzleNV.Z); }
-    /** Unsafe version of {@link #w}. */
+    /** Unsafe version of {@link #w() w}. */
     public static int nw(long struct) { return memGetInt(struct + VkViewportSwizzleNV.W); }
 
     /** Unsafe version of {@link #x(int) x}. */
@@ -300,17 +295,13 @@ public class VkViewportSwizzleNV extends Struct<VkViewportSwizzleNV> implements 
         }
 
         /** @return the value of the {@code x} field. */
-        @NativeType("VkViewportCoordinateSwizzleNV")
-        public int x() { return VkViewportSwizzleNV.nx(address()); }
+        public @NativeType("VkViewportCoordinateSwizzleNV") int x() { return VkViewportSwizzleNV.nx(address()); }
         /** @return the value of the {@code y} field. */
-        @NativeType("VkViewportCoordinateSwizzleNV")
-        public int y() { return VkViewportSwizzleNV.ny(address()); }
+        public @NativeType("VkViewportCoordinateSwizzleNV") int y() { return VkViewportSwizzleNV.ny(address()); }
         /** @return the value of the {@code z} field. */
-        @NativeType("VkViewportCoordinateSwizzleNV")
-        public int z() { return VkViewportSwizzleNV.nz(address()); }
+        public @NativeType("VkViewportCoordinateSwizzleNV") int z() { return VkViewportSwizzleNV.nz(address()); }
         /** @return the value of the {@code w} field. */
-        @NativeType("VkViewportCoordinateSwizzleNV")
-        public int w() { return VkViewportSwizzleNV.nw(address()); }
+        public @NativeType("VkViewportCoordinateSwizzleNV") int w() { return VkViewportSwizzleNV.nw(address()); }
 
         /** Sets the specified value to the {@code x} field. */
         public VkViewportSwizzleNV.Buffer x(@NativeType("VkViewportCoordinateSwizzleNV") int value) { VkViewportSwizzleNV.nx(address(), value); return this; }

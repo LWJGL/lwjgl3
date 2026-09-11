@@ -14,7 +14,6 @@ import org.lwjgl.system.*;
 
 import static org.lwjgl.system.Checks.*;
 import static org.lwjgl.system.MemoryUtil.*;
-import static org.lwjgl.system.MemoryStack.*;
 
 /**
  * <pre><code>
@@ -47,7 +46,7 @@ public class XrVirtualKeyboardLocationInfoMETA extends Struct<XrVirtualKeyboardL
     static {
         XrPosef.createSafe(NULL);
 
-        Layout layout = __struct(
+        var layout = __struct(
             __member(4),
             __member(POINTER_SIZE),
             __member(4),
@@ -83,24 +82,21 @@ public class XrVirtualKeyboardLocationInfoMETA extends Struct<XrVirtualKeyboardL
      * <p>The created instance holds a strong reference to the container object.</p>
      */
     public XrVirtualKeyboardLocationInfoMETA(ByteBuffer container) {
-        super(memAddress(container), __checkContainer(container, SIZEOF));
+        __checkContainer(container, SIZEOF);
+        super(memAddress(container), container);
     }
 
     @Override
     public int sizeof() { return SIZEOF; }
 
     /** @return the value of the {@code type} field. */
-    @NativeType("XrStructureType")
-    public int type() { return ntype(address()); }
+    public @NativeType("XrStructureType") int type() { return ntype(address()); }
     /** @return the value of the {@code next} field. */
-    @NativeType("void const *")
-    public long next() { return nnext(address()); }
+    public @NativeType("void const *") long next() { return nnext(address()); }
     /** @return the value of the {@code locationType} field. */
-    @NativeType("XrVirtualKeyboardLocationTypeMETA")
-    public int locationType() { return nlocationType(address()); }
+    public @NativeType("XrVirtualKeyboardLocationTypeMETA") int locationType() { return nlocationType(address()); }
     /** @return the value of the {@code space} field. */
-    @NativeType("XrSpace")
-    public long space() { return nspace(address()); }
+    public @NativeType("XrSpace") long space() { return nspace(address()); }
     /** @return a {@link XrPosef} view of the {@code poseInSpace} field. */
     public XrPosef poseInSpace() { return nposeInSpace(address()); }
     /** @return the value of the {@code scale} field. */
@@ -138,7 +134,6 @@ public class XrVirtualKeyboardLocationInfoMETA extends Struct<XrVirtualKeyboardL
         space(space);
         poseInSpace(poseInSpace);
         scale(scale);
-
         return this;
     }
 
@@ -168,7 +163,7 @@ public class XrVirtualKeyboardLocationInfoMETA extends Struct<XrVirtualKeyboardL
 
     /** Returns a new {@code XrVirtualKeyboardLocationInfoMETA} instance allocated with {@link BufferUtils}. */
     public static XrVirtualKeyboardLocationInfoMETA create() {
-        ByteBuffer container = BufferUtils.createByteBuffer(SIZEOF);
+        var container = BufferUtils.createByteBuffer(SIZEOF);
         return new XrVirtualKeyboardLocationInfoMETA(memAddress(container), container);
     }
 
@@ -206,7 +201,7 @@ public class XrVirtualKeyboardLocationInfoMETA extends Struct<XrVirtualKeyboardL
      * @param capacity the buffer capacity
      */
     public static XrVirtualKeyboardLocationInfoMETA.Buffer create(int capacity) {
-        ByteBuffer container = __create(capacity, SIZEOF);
+        var container = __create(capacity, SIZEOF);
         return new Buffer(memAddress(container), container, -1, 0, capacity, capacity);
     }
 
@@ -265,17 +260,17 @@ public class XrVirtualKeyboardLocationInfoMETA extends Struct<XrVirtualKeyboardL
 
     // -----------------------------------
 
-    /** Unsafe version of {@link #type}. */
+    /** Unsafe version of {@link #type() type}. */
     public static int ntype(long struct) { return memGetInt(struct + XrVirtualKeyboardLocationInfoMETA.TYPE); }
-    /** Unsafe version of {@link #next}. */
+    /** Unsafe version of {@link #next() next}. */
     public static long nnext(long struct) { return memGetAddress(struct + XrVirtualKeyboardLocationInfoMETA.NEXT); }
-    /** Unsafe version of {@link #locationType}. */
+    /** Unsafe version of {@link #locationType() locationType}. */
     public static int nlocationType(long struct) { return memGetInt(struct + XrVirtualKeyboardLocationInfoMETA.LOCATIONTYPE); }
-    /** Unsafe version of {@link #space}. */
+    /** Unsafe version of {@link #space() space}. */
     public static long nspace(long struct) { return memGetAddress(struct + XrVirtualKeyboardLocationInfoMETA.SPACE); }
-    /** Unsafe version of {@link #poseInSpace}. */
+    /** Unsafe version of {@link #poseInSpace() poseInSpace}. */
     public static XrPosef nposeInSpace(long struct) { return XrPosef.create(struct + XrVirtualKeyboardLocationInfoMETA.POSEINSPACE); }
-    /** Unsafe version of {@link #scale}. */
+    /** Unsafe version of {@link #scale() scale}. */
     public static float nscale(long struct) { return memGetFloat(struct + XrVirtualKeyboardLocationInfoMETA.SCALE); }
 
     /** Unsafe version of {@link #type(int) type}. */
@@ -344,17 +339,13 @@ public class XrVirtualKeyboardLocationInfoMETA extends Struct<XrVirtualKeyboardL
         }
 
         /** @return the value of the {@code type} field. */
-        @NativeType("XrStructureType")
-        public int type() { return XrVirtualKeyboardLocationInfoMETA.ntype(address()); }
+        public @NativeType("XrStructureType") int type() { return XrVirtualKeyboardLocationInfoMETA.ntype(address()); }
         /** @return the value of the {@code next} field. */
-        @NativeType("void const *")
-        public long next() { return XrVirtualKeyboardLocationInfoMETA.nnext(address()); }
+        public @NativeType("void const *") long next() { return XrVirtualKeyboardLocationInfoMETA.nnext(address()); }
         /** @return the value of the {@code locationType} field. */
-        @NativeType("XrVirtualKeyboardLocationTypeMETA")
-        public int locationType() { return XrVirtualKeyboardLocationInfoMETA.nlocationType(address()); }
+        public @NativeType("XrVirtualKeyboardLocationTypeMETA") int locationType() { return XrVirtualKeyboardLocationInfoMETA.nlocationType(address()); }
         /** @return the value of the {@code space} field. */
-        @NativeType("XrSpace")
-        public long space() { return XrVirtualKeyboardLocationInfoMETA.nspace(address()); }
+        public @NativeType("XrSpace") long space() { return XrVirtualKeyboardLocationInfoMETA.nspace(address()); }
         /** @return a {@link XrPosef} view of the {@code poseInSpace} field. */
         public XrPosef poseInSpace() { return XrVirtualKeyboardLocationInfoMETA.nposeInSpace(address()); }
         /** @return the value of the {@code scale} field. */

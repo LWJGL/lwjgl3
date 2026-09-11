@@ -39,7 +39,7 @@ public class NkCommand extends Struct<NkCommand> {
     static {
         NkHandle.createSafe(NULL);
 
-        Layout layout = __struct(
+        var layout = __struct(
             __member(4),
             __member(POINTER_SIZE),
             __member(NkHandle.SIZEOF, NkHandle.ALIGNOF)
@@ -69,21 +69,19 @@ public class NkCommand extends Struct<NkCommand> {
      * <p>The created instance holds a strong reference to the container object.</p>
      */
     public NkCommand(ByteBuffer container) {
-        super(memAddress(container), __checkContainer(container, SIZEOF));
+        __checkContainer(container, SIZEOF);
+        super(memAddress(container), container);
     }
 
     @Override
     public int sizeof() { return SIZEOF; }
 
     /** @return the value of the {@code type} field. */
-    @NativeType("enum nk_command_type")
-    public int type() { return ntype(address()); }
+    public @NativeType("enum nk_command_type") int type() { return ntype(address()); }
     /** @return the value of the {@code next} field. */
-    @NativeType("nk_size")
-    public long next() { return nnext(address()); }
+    public @NativeType("nk_size") long next() { return nnext(address()); }
     /** @return a {@link NkHandle} view of the {@code userdata} field. */
-    @NativeType("nk_handle")
-    public NkHandle userdata() { return nuserdata(address()); }
+    public @NativeType("nk_handle") NkHandle userdata() { return nuserdata(address()); }
 
     // -----------------------------------
 
@@ -114,11 +112,11 @@ public class NkCommand extends Struct<NkCommand> {
 
     // -----------------------------------
 
-    /** Unsafe version of {@link #type}. */
+    /** Unsafe version of {@link #type() type}. */
     public static int ntype(long struct) { return memGetInt(struct + NkCommand.TYPE); }
-    /** Unsafe version of {@link #next}. */
+    /** Unsafe version of {@link #next() next}. */
     public static long nnext(long struct) { return memGetAddress(struct + NkCommand.NEXT); }
-    /** Unsafe version of {@link #userdata}. */
+    /** Unsafe version of {@link #userdata() userdata}. */
     public static NkHandle nuserdata(long struct) { return NkHandle.create(struct + NkCommand.USERDATA); }
 
     // -----------------------------------
@@ -165,14 +163,11 @@ public class NkCommand extends Struct<NkCommand> {
         }
 
         /** @return the value of the {@code type} field. */
-        @NativeType("enum nk_command_type")
-        public int type() { return NkCommand.ntype(address()); }
+        public @NativeType("enum nk_command_type") int type() { return NkCommand.ntype(address()); }
         /** @return the value of the {@code next} field. */
-        @NativeType("nk_size")
-        public long next() { return NkCommand.nnext(address()); }
+        public @NativeType("nk_size") long next() { return NkCommand.nnext(address()); }
         /** @return a {@link NkHandle} view of the {@code userdata} field. */
-        @NativeType("nk_handle")
-        public NkHandle userdata() { return NkCommand.nuserdata(address()); }
+        public @NativeType("nk_handle") NkHandle userdata() { return NkCommand.nuserdata(address()); }
 
     }
 

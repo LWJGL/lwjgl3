@@ -13,7 +13,6 @@ import org.lwjgl.*;
 import org.lwjgl.system.*;
 
 import static org.lwjgl.system.MemoryUtil.*;
-import static org.lwjgl.system.MemoryStack.*;
 
 /**
  * <pre>{@code
@@ -41,7 +40,7 @@ public class JAWTRectangle extends Struct<JAWTRectangle> implements NativeResour
         HEIGHT;
 
     static {
-        Layout layout = __struct(
+        var layout = __struct(
             __member(4),
             __member(4),
             __member(4),
@@ -73,24 +72,21 @@ public class JAWTRectangle extends Struct<JAWTRectangle> implements NativeResour
      * <p>The created instance holds a strong reference to the container object.</p>
      */
     public JAWTRectangle(ByteBuffer container) {
-        super(memAddress(container), __checkContainer(container, SIZEOF));
+        __checkContainer(container, SIZEOF);
+        super(memAddress(container), container);
     }
 
     @Override
     public int sizeof() { return SIZEOF; }
 
     /** @return the value of the {@code x} field. */
-    @NativeType("jint")
-    public int x() { return nx(address()); }
+    public @NativeType("jint") int x() { return nx(address()); }
     /** @return the value of the {@code y} field. */
-    @NativeType("jint")
-    public int y() { return ny(address()); }
+    public @NativeType("jint") int y() { return ny(address()); }
     /** @return the value of the {@code width} field. */
-    @NativeType("jint")
-    public int width() { return nwidth(address()); }
+    public @NativeType("jint") int width() { return nwidth(address()); }
     /** @return the value of the {@code height} field. */
-    @NativeType("jint")
-    public int height() { return nheight(address()); }
+    public @NativeType("jint") int height() { return nheight(address()); }
 
     /** Sets the specified value to the {@code x} field. */
     public JAWTRectangle x(@NativeType("jint") int value) { nx(address(), value); return this; }
@@ -112,7 +108,6 @@ public class JAWTRectangle extends Struct<JAWTRectangle> implements NativeResour
         y(y);
         width(width);
         height(height);
-
         return this;
     }
 
@@ -142,7 +137,7 @@ public class JAWTRectangle extends Struct<JAWTRectangle> implements NativeResour
 
     /** Returns a new {@code JAWTRectangle} instance allocated with {@link BufferUtils}. */
     public static JAWTRectangle create() {
-        ByteBuffer container = BufferUtils.createByteBuffer(SIZEOF);
+        var container = BufferUtils.createByteBuffer(SIZEOF);
         return new JAWTRectangle(memAddress(container), container);
     }
 
@@ -180,7 +175,7 @@ public class JAWTRectangle extends Struct<JAWTRectangle> implements NativeResour
      * @param capacity the buffer capacity
      */
     public static JAWTRectangle.Buffer create(int capacity) {
-        ByteBuffer container = __create(capacity, SIZEOF);
+        var container = __create(capacity, SIZEOF);
         return new Buffer(memAddress(container), container, -1, 0, capacity, capacity);
     }
 
@@ -239,13 +234,13 @@ public class JAWTRectangle extends Struct<JAWTRectangle> implements NativeResour
 
     // -----------------------------------
 
-    /** Unsafe version of {@link #x}. */
+    /** Unsafe version of {@link #x() x}. */
     public static int nx(long struct) { return memGetInt(struct + JAWTRectangle.X); }
-    /** Unsafe version of {@link #y}. */
+    /** Unsafe version of {@link #y() y}. */
     public static int ny(long struct) { return memGetInt(struct + JAWTRectangle.Y); }
-    /** Unsafe version of {@link #width}. */
+    /** Unsafe version of {@link #width() width}. */
     public static int nwidth(long struct) { return memGetInt(struct + JAWTRectangle.WIDTH); }
-    /** Unsafe version of {@link #height}. */
+    /** Unsafe version of {@link #height() height}. */
     public static int nheight(long struct) { return memGetInt(struct + JAWTRectangle.HEIGHT); }
 
     /** Unsafe version of {@link #x(int) x}. */
@@ -301,17 +296,13 @@ public class JAWTRectangle extends Struct<JAWTRectangle> implements NativeResour
         }
 
         /** @return the value of the {@code x} field. */
-        @NativeType("jint")
-        public int x() { return JAWTRectangle.nx(address()); }
+        public @NativeType("jint") int x() { return JAWTRectangle.nx(address()); }
         /** @return the value of the {@code y} field. */
-        @NativeType("jint")
-        public int y() { return JAWTRectangle.ny(address()); }
+        public @NativeType("jint") int y() { return JAWTRectangle.ny(address()); }
         /** @return the value of the {@code width} field. */
-        @NativeType("jint")
-        public int width() { return JAWTRectangle.nwidth(address()); }
+        public @NativeType("jint") int width() { return JAWTRectangle.nwidth(address()); }
         /** @return the value of the {@code height} field. */
-        @NativeType("jint")
-        public int height() { return JAWTRectangle.nheight(address()); }
+        public @NativeType("jint") int height() { return JAWTRectangle.nheight(address()); }
 
         /** Sets the specified value to the {@code x} field. */
         public JAWTRectangle.Buffer x(@NativeType("jint") int value) { JAWTRectangle.nx(address(), value); return this; }

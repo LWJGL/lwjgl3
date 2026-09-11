@@ -7,15 +7,26 @@ package org.lwjgl.vulkan;
 
 import org.jspecify.annotations.*;
 
+import java.lang.foreign.*;
 import java.nio.*;
 
 import org.lwjgl.system.*;
+import org.lwjgl.system.ffm.*;
 
 import static org.lwjgl.system.Checks.*;
-import static org.lwjgl.system.JNI.*;
 import static org.lwjgl.system.MemoryUtil.*;
+import static org.lwjgl.system.ffm.FFM.*;
 
 public class ARMDataGraphOpticalFlow {
+
+    public static final Binding $ = ffmGenerate(Binding.class, VK.LIBRARY_CONFIG);
+
+    @FFMFunctionAddress
+    @FFMPrefix("vk")
+    public interface Binding {
+        int GetPhysicalDeviceQueueFamilyDataGraphOpticalFlowImageFormatsARM(MemorySegment __functionAddress, @FFMPointer long physicalDevice, @FFMUnsigned int queueFamilyIndex, @FFMPointer long pQueueFamilyDataGraphProperties, @FFMPointer long pOpticalFlowImageFormatInfo, @FFMPointer long pFormatCount, @FFMNullable @FFMPointer long pImageFormatProperties);
+        int GetPhysicalDeviceQueueFamilyDataGraphEngineOperationPropertiesARM(MemorySegment __functionAddress, @FFMPointer long physicalDevice, @FFMUnsigned int queueFamilyIndex, @FFMPointer long pQueueFamilyDataGraphProperties, @FFMNullable @FFMPointer long pProperties);
+    }
 
     public static final int VK_ARM_DATA_GRAPH_OPTICAL_FLOW_SPEC_VERSION = 1;
 
@@ -92,16 +103,12 @@ public class ARMDataGraphOpticalFlow {
 
     /** {@code VkResult vkGetPhysicalDeviceQueueFamilyDataGraphOpticalFlowImageFormatsARM(VkPhysicalDevice physicalDevice, uint32_t queueFamilyIndex, VkQueueFamilyDataGraphPropertiesARM const * pQueueFamilyDataGraphProperties, VkDataGraphOpticalFlowImageFormatInfoARM const * pOpticalFlowImageFormatInfo, uint32_t * pFormatCount, VkDataGraphOpticalFlowImageFormatPropertiesARM * pImageFormatProperties)} */
     public static int nvkGetPhysicalDeviceQueueFamilyDataGraphOpticalFlowImageFormatsARM(VkPhysicalDevice physicalDevice, int queueFamilyIndex, long pQueueFamilyDataGraphProperties, long pOpticalFlowImageFormatInfo, long pFormatCount, long pImageFormatProperties) {
-        long __functionAddress = physicalDevice.getCapabilities().vkGetPhysicalDeviceQueueFamilyDataGraphOpticalFlowImageFormatsARM;
-        if (CHECKS) {
-            check(__functionAddress);
-        }
-        return callPPPPPI(physicalDevice.address(), queueFamilyIndex, pQueueFamilyDataGraphProperties, pOpticalFlowImageFormatInfo, pFormatCount, pImageFormatProperties, __functionAddress);
+        var __functionAddress = physicalDevice.capabilities().vkGetPhysicalDeviceQueueFamilyDataGraphOpticalFlowImageFormatsARM;
+        return $.GetPhysicalDeviceQueueFamilyDataGraphOpticalFlowImageFormatsARM(__functionAddress, physicalDevice.address(), queueFamilyIndex, pQueueFamilyDataGraphProperties, pOpticalFlowImageFormatInfo, pFormatCount, pImageFormatProperties);
     }
 
     /** {@code VkResult vkGetPhysicalDeviceQueueFamilyDataGraphOpticalFlowImageFormatsARM(VkPhysicalDevice physicalDevice, uint32_t queueFamilyIndex, VkQueueFamilyDataGraphPropertiesARM const * pQueueFamilyDataGraphProperties, VkDataGraphOpticalFlowImageFormatInfoARM const * pOpticalFlowImageFormatInfo, uint32_t * pFormatCount, VkDataGraphOpticalFlowImageFormatPropertiesARM * pImageFormatProperties)} */
-    @NativeType("VkResult")
-    public static int vkGetPhysicalDeviceQueueFamilyDataGraphOpticalFlowImageFormatsARM(VkPhysicalDevice physicalDevice, @NativeType("uint32_t") int queueFamilyIndex, @NativeType("VkQueueFamilyDataGraphPropertiesARM const *") VkQueueFamilyDataGraphPropertiesARM pQueueFamilyDataGraphProperties, @NativeType("VkDataGraphOpticalFlowImageFormatInfoARM const *") VkDataGraphOpticalFlowImageFormatInfoARM pOpticalFlowImageFormatInfo, @NativeType("uint32_t *") IntBuffer pFormatCount, @NativeType("VkDataGraphOpticalFlowImageFormatPropertiesARM *") VkDataGraphOpticalFlowImageFormatPropertiesARM.@Nullable Buffer pImageFormatProperties) {
+    public static @NativeType("VkResult") int vkGetPhysicalDeviceQueueFamilyDataGraphOpticalFlowImageFormatsARM(VkPhysicalDevice physicalDevice, @NativeType("uint32_t") int queueFamilyIndex, @NativeType("VkQueueFamilyDataGraphPropertiesARM const *") VkQueueFamilyDataGraphPropertiesARM pQueueFamilyDataGraphProperties, @NativeType("VkDataGraphOpticalFlowImageFormatInfoARM const *") VkDataGraphOpticalFlowImageFormatInfoARM pOpticalFlowImageFormatInfo, @NativeType("uint32_t *") IntBuffer pFormatCount, @NativeType("VkDataGraphOpticalFlowImageFormatPropertiesARM *") VkDataGraphOpticalFlowImageFormatPropertiesARM.@Nullable Buffer pImageFormatProperties) {
         if (CHECKS) {
             check(pFormatCount, 1);
             checkSafe(pImageFormatProperties, pFormatCount.get(pFormatCount.position()));
@@ -113,29 +120,13 @@ public class ARMDataGraphOpticalFlow {
 
     /** {@code VkResult vkGetPhysicalDeviceQueueFamilyDataGraphEngineOperationPropertiesARM(VkPhysicalDevice physicalDevice, uint32_t queueFamilyIndex, VkQueueFamilyDataGraphPropertiesARM const * pQueueFamilyDataGraphProperties, VkBaseOutStructure * pProperties)} */
     public static int nvkGetPhysicalDeviceQueueFamilyDataGraphEngineOperationPropertiesARM(VkPhysicalDevice physicalDevice, int queueFamilyIndex, long pQueueFamilyDataGraphProperties, long pProperties) {
-        long __functionAddress = physicalDevice.getCapabilities().vkGetPhysicalDeviceQueueFamilyDataGraphEngineOperationPropertiesARM;
-        if (CHECKS) {
-            check(__functionAddress);
-        }
-        return callPPPI(physicalDevice.address(), queueFamilyIndex, pQueueFamilyDataGraphProperties, pProperties, __functionAddress);
+        var __functionAddress = physicalDevice.capabilities().vkGetPhysicalDeviceQueueFamilyDataGraphEngineOperationPropertiesARM;
+        return $.GetPhysicalDeviceQueueFamilyDataGraphEngineOperationPropertiesARM(__functionAddress, physicalDevice.address(), queueFamilyIndex, pQueueFamilyDataGraphProperties, pProperties);
     }
 
     /** {@code VkResult vkGetPhysicalDeviceQueueFamilyDataGraphEngineOperationPropertiesARM(VkPhysicalDevice physicalDevice, uint32_t queueFamilyIndex, VkQueueFamilyDataGraphPropertiesARM const * pQueueFamilyDataGraphProperties, VkBaseOutStructure * pProperties)} */
-    @NativeType("VkResult")
-    public static int vkGetPhysicalDeviceQueueFamilyDataGraphEngineOperationPropertiesARM(VkPhysicalDevice physicalDevice, @NativeType("uint32_t") int queueFamilyIndex, @NativeType("VkQueueFamilyDataGraphPropertiesARM const *") VkQueueFamilyDataGraphPropertiesARM pQueueFamilyDataGraphProperties, @NativeType("VkBaseOutStructure *") @Nullable VkBaseOutStructure pProperties) {
+    public static @NativeType("VkResult") int vkGetPhysicalDeviceQueueFamilyDataGraphEngineOperationPropertiesARM(VkPhysicalDevice physicalDevice, @NativeType("uint32_t") int queueFamilyIndex, @NativeType("VkQueueFamilyDataGraphPropertiesARM const *") VkQueueFamilyDataGraphPropertiesARM pQueueFamilyDataGraphProperties, @Nullable @NativeType("VkBaseOutStructure *") VkBaseOutStructure pProperties) {
         return nvkGetPhysicalDeviceQueueFamilyDataGraphEngineOperationPropertiesARM(physicalDevice, queueFamilyIndex, pQueueFamilyDataGraphProperties.address(), memAddressSafe(pProperties));
-    }
-
-    /** {@code VkResult vkGetPhysicalDeviceQueueFamilyDataGraphOpticalFlowImageFormatsARM(VkPhysicalDevice physicalDevice, uint32_t queueFamilyIndex, VkQueueFamilyDataGraphPropertiesARM const * pQueueFamilyDataGraphProperties, VkDataGraphOpticalFlowImageFormatInfoARM const * pOpticalFlowImageFormatInfo, uint32_t * pFormatCount, VkDataGraphOpticalFlowImageFormatPropertiesARM * pImageFormatProperties)} */
-    @NativeType("VkResult")
-    public static int vkGetPhysicalDeviceQueueFamilyDataGraphOpticalFlowImageFormatsARM(VkPhysicalDevice physicalDevice, @NativeType("uint32_t") int queueFamilyIndex, @NativeType("VkQueueFamilyDataGraphPropertiesARM const *") VkQueueFamilyDataGraphPropertiesARM pQueueFamilyDataGraphProperties, @NativeType("VkDataGraphOpticalFlowImageFormatInfoARM const *") VkDataGraphOpticalFlowImageFormatInfoARM pOpticalFlowImageFormatInfo, @NativeType("uint32_t *") int[] pFormatCount, @NativeType("VkDataGraphOpticalFlowImageFormatPropertiesARM *") VkDataGraphOpticalFlowImageFormatPropertiesARM.@Nullable Buffer pImageFormatProperties) {
-        long __functionAddress = physicalDevice.getCapabilities().vkGetPhysicalDeviceQueueFamilyDataGraphOpticalFlowImageFormatsARM;
-        if (CHECKS) {
-            check(__functionAddress);
-            check(pFormatCount, 1);
-            checkSafe(pImageFormatProperties, pFormatCount[0]);
-        }
-        return callPPPPPI(physicalDevice.address(), queueFamilyIndex, pQueueFamilyDataGraphProperties.address(), pOpticalFlowImageFormatInfo.address(), pFormatCount, memAddressSafe(pImageFormatProperties), __functionAddress);
     }
 
 }

@@ -10,35 +10,30 @@ import org.jspecify.annotations.*;
 import java.nio.*;
 
 import org.lwjgl.system.*;
-
-import static org.lwjgl.system.APIUtil.*;
-import static org.lwjgl.system.Checks.*;
-import static org.lwjgl.system.JNI.*;
-import static org.lwjgl.system.MemoryUtil.*;
+import org.lwjgl.system.ffm.*;
 
 import static org.lwjgl.sdl.SDLStdinc.*;
+import static org.lwjgl.system.Checks.*;
+import static org.lwjgl.system.MemoryUtil.*;
+import static org.lwjgl.system.ffm.FFM.*;
 
 public class SDLPixels {
 
-    /** Contains the function pointers loaded from {@code SDL.getLibrary()}. */
-    public static final class Functions {
+    public static final Binding $ = ffmGenerate(Binding.class, SDL.LIBRARY_CONFIG);
 
-        private Functions() {}
-
-        /** Function address. */
-        public static final long
-            GetPixelFormatName     = apiGetFunctionAddress(SDL.getLibrary(), "SDL_GetPixelFormatName"),
-            GetMasksForPixelFormat = apiGetFunctionAddress(SDL.getLibrary(), "SDL_GetMasksForPixelFormat"),
-            GetPixelFormatForMasks = apiGetFunctionAddress(SDL.getLibrary(), "SDL_GetPixelFormatForMasks"),
-            GetPixelFormatDetails  = apiGetFunctionAddress(SDL.getLibrary(), "SDL_GetPixelFormatDetails"),
-            CreatePalette          = apiGetFunctionAddress(SDL.getLibrary(), "SDL_CreatePalette"),
-            SetPaletteColors       = apiGetFunctionAddress(SDL.getLibrary(), "SDL_SetPaletteColors"),
-            DestroyPalette         = apiGetFunctionAddress(SDL.getLibrary(), "SDL_DestroyPalette"),
-            MapRGB                 = apiGetFunctionAddress(SDL.getLibrary(), "SDL_MapRGB"),
-            MapRGBA                = apiGetFunctionAddress(SDL.getLibrary(), "SDL_MapRGBA"),
-            GetRGB                 = apiGetFunctionAddress(SDL.getLibrary(), "SDL_GetRGB"),
-            GetRGBA                = apiGetFunctionAddress(SDL.getLibrary(), "SDL_GetRGBA");
-
+    @FFMPrefix("SDL_")
+    public interface Binding {
+        @FFMPointer long GetPixelFormatName(@FFMUnsigned int format);
+        boolean GetMasksForPixelFormat(@FFMUnsigned int format, @FFMPointer long bpp, @FFMPointer long Rmask, @FFMPointer long Gmask, @FFMPointer long Bmask, @FFMPointer long Amask);
+        int GetPixelFormatForMasks(int bpp, @FFMUnsigned int Rmask, @FFMUnsigned int Gmask, @FFMUnsigned int Bmask, @FFMUnsigned int Amask);
+        @FFMPointer long GetPixelFormatDetails(@FFMUnsigned int format);
+        @FFMPointer long CreatePalette(int ncolors);
+        boolean SetPaletteColors(@FFMPointer long palette, @FFMPointer long colors, int firstcolor, int ncolors);
+        void DestroyPalette(@FFMPointer long palette);
+        int MapRGB(@FFMPointer long format, @FFMNullable @FFMPointer long palette, @FFMUnsigned byte r, @FFMUnsigned byte g, @FFMUnsigned byte b);
+        int MapRGBA(@FFMPointer long format, @FFMNullable @FFMPointer long palette, @FFMUnsigned byte r, @FFMUnsigned byte g, @FFMUnsigned byte b, @FFMUnsigned byte a);
+        void GetRGB(@FFMUnsigned int pixel, @FFMPointer long format, @FFMNullable @FFMPointer long palette, @FFMNullable @FFMPointer long r, @FFMNullable @FFMPointer long g, @FFMNullable @FFMPointer long b);
+        void GetRGBA(@FFMUnsigned int pixel, @FFMPointer long format, @FFMNullable @FFMPointer long palette, @FFMNullable @FFMPointer long r, @FFMNullable @FFMPointer long g, @FFMNullable @FFMPointer long b, @FFMNullable @FFMPointer long a);
     }
 
     public static final int
@@ -267,29 +262,15 @@ public class SDLPixels {
     // --- [ SDL_GetPixelFormatName ] ---
 
     /** {@code char const * SDL_GetPixelFormatName(SDL_PixelFormat format)} */
-    public static long nSDL_GetPixelFormatName(int format) {
-        long __functionAddress = Functions.GetPixelFormatName;
-        return invokeP(format, __functionAddress);
-    }
-
-    /** {@code char const * SDL_GetPixelFormatName(SDL_PixelFormat format)} */
-    @NativeType("char const *")
-    public static @Nullable String SDL_GetPixelFormatName(@NativeType("SDL_PixelFormat") int format) {
-        long __result = nSDL_GetPixelFormatName(format);
+    public static @Nullable @NativeType("char const *") String SDL_GetPixelFormatName(@NativeType("SDL_PixelFormat") int format) {
+        var __result = $.GetPixelFormatName(format);
         return memASCIISafe(__result);
     }
 
     // --- [ SDL_GetMasksForPixelFormat ] ---
 
     /** {@code bool SDL_GetMasksForPixelFormat(SDL_PixelFormat format, int * bpp, Uint32 * Rmask, Uint32 * Gmask, Uint32 * Bmask, Uint32 * Amask)} */
-    public static boolean nSDL_GetMasksForPixelFormat(int format, long bpp, long Rmask, long Gmask, long Bmask, long Amask) {
-        long __functionAddress = Functions.GetMasksForPixelFormat;
-        return invokePPPPPZ(format, bpp, Rmask, Gmask, Bmask, Amask, __functionAddress);
-    }
-
-    /** {@code bool SDL_GetMasksForPixelFormat(SDL_PixelFormat format, int * bpp, Uint32 * Rmask, Uint32 * Gmask, Uint32 * Bmask, Uint32 * Amask)} */
-    @NativeType("bool")
-    public static boolean SDL_GetMasksForPixelFormat(@NativeType("SDL_PixelFormat") int format, @NativeType("int *") IntBuffer bpp, @NativeType("Uint32 *") IntBuffer Rmask, @NativeType("Uint32 *") IntBuffer Gmask, @NativeType("Uint32 *") IntBuffer Bmask, @NativeType("Uint32 *") IntBuffer Amask) {
+    public static @NativeType("bool") boolean SDL_GetMasksForPixelFormat(@NativeType("SDL_PixelFormat") int format, @NativeType("int *") IntBuffer bpp, @NativeType("Uint32 *") IntBuffer Rmask, @NativeType("Uint32 *") IntBuffer Gmask, @NativeType("Uint32 *") IntBuffer Bmask, @NativeType("Uint32 *") IntBuffer Amask) {
         if (CHECKS) {
             check(bpp, 1);
             check(Rmask, 1);
@@ -297,201 +278,138 @@ public class SDLPixels {
             check(Bmask, 1);
             check(Amask, 1);
         }
-        return nSDL_GetMasksForPixelFormat(format, memAddress(bpp), memAddress(Rmask), memAddress(Gmask), memAddress(Bmask), memAddress(Amask));
+        return $.GetMasksForPixelFormat(format, memAddress(bpp), memAddress(Rmask), memAddress(Gmask), memAddress(Bmask), memAddress(Amask));
     }
 
     // --- [ SDL_GetPixelFormatForMasks ] ---
 
     /** {@code SDL_PixelFormat SDL_GetPixelFormatForMasks(int bpp, Uint32 Rmask, Uint32 Gmask, Uint32 Bmask, Uint32 Amask)} */
-    @NativeType("SDL_PixelFormat")
-    public static int SDL_GetPixelFormatForMasks(int bpp, @NativeType("Uint32") int Rmask, @NativeType("Uint32") int Gmask, @NativeType("Uint32") int Bmask, @NativeType("Uint32") int Amask) {
-        long __functionAddress = Functions.GetPixelFormatForMasks;
-        return invokeI(bpp, Rmask, Gmask, Bmask, Amask, __functionAddress);
+    public static @NativeType("SDL_PixelFormat") int SDL_GetPixelFormatForMasks(int bpp, @NativeType("Uint32") int Rmask, @NativeType("Uint32") int Gmask, @NativeType("Uint32") int Bmask, @NativeType("Uint32") int Amask) {
+        return $.GetPixelFormatForMasks(bpp, Rmask, Gmask, Bmask, Amask);
     }
 
     // --- [ SDL_GetPixelFormatDetails ] ---
 
     /** {@code SDL_PixelFormatDetails const * SDL_GetPixelFormatDetails(SDL_PixelFormat format)} */
-    public static long nSDL_GetPixelFormatDetails(int format) {
-        long __functionAddress = Functions.GetPixelFormatDetails;
-        return invokeP(format, __functionAddress);
-    }
-
-    /** {@code SDL_PixelFormatDetails const * SDL_GetPixelFormatDetails(SDL_PixelFormat format)} */
-    @NativeType("SDL_PixelFormatDetails const *")
-    public static @Nullable SDL_PixelFormatDetails SDL_GetPixelFormatDetails(@NativeType("SDL_PixelFormat") int format) {
-        long __result = nSDL_GetPixelFormatDetails(format);
+    public static @Nullable @NativeType("SDL_PixelFormatDetails const *") SDL_PixelFormatDetails SDL_GetPixelFormatDetails(@NativeType("SDL_PixelFormat") int format) {
+        var __result = $.GetPixelFormatDetails(format);
         return SDL_PixelFormatDetails.createSafe(__result);
     }
 
     // --- [ SDL_CreatePalette ] ---
 
     /** {@code SDL_Palette * SDL_CreatePalette(int ncolors)} */
-    public static long nSDL_CreatePalette(int ncolors) {
-        long __functionAddress = Functions.CreatePalette;
-        return invokeP(ncolors, __functionAddress);
-    }
-
-    /** {@code SDL_Palette * SDL_CreatePalette(int ncolors)} */
-    @NativeType("SDL_Palette *")
-    public static @Nullable SDL_Palette SDL_CreatePalette(int ncolors) {
-        long __result = nSDL_CreatePalette(ncolors);
+    public static @Nullable @NativeType("SDL_Palette *") SDL_Palette SDL_CreatePalette(int ncolors) {
+        var __result = $.CreatePalette(ncolors);
         return SDL_Palette.createSafe(__result);
     }
 
     // --- [ SDL_SetPaletteColors ] ---
 
     /** {@code bool SDL_SetPaletteColors(SDL_Palette * palette, SDL_Color const * colors, int firstcolor, int ncolors)} */
-    public static boolean nSDL_SetPaletteColors(long palette, long colors, int firstcolor, int ncolors) {
-        long __functionAddress = Functions.SetPaletteColors;
-        return invokePPZ(palette, colors, firstcolor, ncolors, __functionAddress);
-    }
-
-    /** {@code bool SDL_SetPaletteColors(SDL_Palette * palette, SDL_Color const * colors, int firstcolor, int ncolors)} */
-    @NativeType("bool")
-    public static boolean SDL_SetPaletteColors(@NativeType("SDL_Palette *") SDL_Palette palette, @NativeType("SDL_Color const *") SDL_Color.Buffer colors, int firstcolor) {
-        return nSDL_SetPaletteColors(palette.address(), colors.address(), firstcolor, colors.remaining());
+    public static @NativeType("bool") boolean SDL_SetPaletteColors(@NativeType("SDL_Palette *") SDL_Palette palette, @NativeType("SDL_Color const *") SDL_Color.Buffer colors, int firstcolor) {
+        return $.SetPaletteColors(palette.address(), colors.address(), firstcolor, colors.remaining());
     }
 
     // --- [ SDL_DestroyPalette ] ---
 
     /** {@code void SDL_DestroyPalette(SDL_Palette * palette)} */
-    public static void nSDL_DestroyPalette(long palette) {
-        long __functionAddress = Functions.DestroyPalette;
-        invokePV(palette, __functionAddress);
-    }
-
-    /** {@code void SDL_DestroyPalette(SDL_Palette * palette)} */
     public static void SDL_DestroyPalette(@NativeType("SDL_Palette *") SDL_Palette palette) {
-        nSDL_DestroyPalette(palette.address());
+        $.DestroyPalette(palette.address());
     }
 
     // --- [ SDL_MapRGB ] ---
 
     /** {@code Uint32 SDL_MapRGB(SDL_PixelFormatDetails const * format, SDL_Palette const * palette, Uint8 r, Uint8 g, Uint8 b)} */
-    public static int nSDL_MapRGB(long format, long palette, byte r, byte g, byte b) {
-        long __functionAddress = Functions.MapRGB;
-        return invokePPUUUI(format, palette, r, g, b, __functionAddress);
-    }
-
-    /** {@code Uint32 SDL_MapRGB(SDL_PixelFormatDetails const * format, SDL_Palette const * palette, Uint8 r, Uint8 g, Uint8 b)} */
-    @NativeType("Uint32")
-    public static int SDL_MapRGB(@NativeType("SDL_PixelFormatDetails const *") SDL_PixelFormatDetails format, @NativeType("SDL_Palette const *") @Nullable SDL_Palette palette, @NativeType("Uint8") byte r, @NativeType("Uint8") byte g, @NativeType("Uint8") byte b) {
-        return nSDL_MapRGB(format.address(), memAddressSafe(palette), r, g, b);
+    public static @NativeType("Uint32") int SDL_MapRGB(@NativeType("SDL_PixelFormatDetails const *") SDL_PixelFormatDetails format, @Nullable @NativeType("SDL_Palette const *") SDL_Palette palette, @NativeType("Uint8") byte r, @NativeType("Uint8") byte g, @NativeType("Uint8") byte b) {
+        return $.MapRGB(format.address(), memAddressSafe(palette), r, g, b);
     }
 
     // --- [ SDL_MapRGBA ] ---
 
     /** {@code Uint32 SDL_MapRGBA(SDL_PixelFormatDetails const * format, SDL_Palette const * palette, Uint8 r, Uint8 g, Uint8 b, Uint8 a)} */
-    public static int nSDL_MapRGBA(long format, long palette, byte r, byte g, byte b, byte a) {
-        long __functionAddress = Functions.MapRGBA;
-        return invokePPUUUUI(format, palette, r, g, b, a, __functionAddress);
-    }
-
-    /** {@code Uint32 SDL_MapRGBA(SDL_PixelFormatDetails const * format, SDL_Palette const * palette, Uint8 r, Uint8 g, Uint8 b, Uint8 a)} */
-    @NativeType("Uint32")
-    public static int SDL_MapRGBA(@NativeType("SDL_PixelFormatDetails const *") SDL_PixelFormatDetails format, @NativeType("SDL_Palette const *") @Nullable SDL_Palette palette, @NativeType("Uint8") byte r, @NativeType("Uint8") byte g, @NativeType("Uint8") byte b, @NativeType("Uint8") byte a) {
-        return nSDL_MapRGBA(format.address(), memAddressSafe(palette), r, g, b, a);
+    public static @NativeType("Uint32") int SDL_MapRGBA(@NativeType("SDL_PixelFormatDetails const *") SDL_PixelFormatDetails format, @Nullable @NativeType("SDL_Palette const *") SDL_Palette palette, @NativeType("Uint8") byte r, @NativeType("Uint8") byte g, @NativeType("Uint8") byte b, @NativeType("Uint8") byte a) {
+        return $.MapRGBA(format.address(), memAddressSafe(palette), r, g, b, a);
     }
 
     // --- [ SDL_GetRGB ] ---
 
     /** {@code void SDL_GetRGB(Uint32 pixel, SDL_PixelFormatDetails const * format, SDL_Palette const * palette, Uint8 * r, Uint8 * g, Uint8 * b)} */
-    public static void nSDL_GetRGB(int pixel, long format, long palette, long r, long g, long b) {
-        long __functionAddress = Functions.GetRGB;
-        invokePPPPPV(pixel, format, palette, r, g, b, __functionAddress);
-    }
-
-    /** {@code void SDL_GetRGB(Uint32 pixel, SDL_PixelFormatDetails const * format, SDL_Palette const * palette, Uint8 * r, Uint8 * g, Uint8 * b)} */
-    public static void SDL_GetRGB(@NativeType("Uint32") int pixel, @NativeType("SDL_PixelFormatDetails const *") SDL_PixelFormatDetails format, @NativeType("SDL_Palette const *") @Nullable SDL_Palette palette, @NativeType("Uint8 *") @Nullable ByteBuffer r, @NativeType("Uint8 *") @Nullable ByteBuffer g, @NativeType("Uint8 *") @Nullable ByteBuffer b) {
+    public static void SDL_GetRGB(@NativeType("Uint32") int pixel, @NativeType("SDL_PixelFormatDetails const *") SDL_PixelFormatDetails format, @Nullable @NativeType("SDL_Palette const *") SDL_Palette palette, @Nullable @NativeType("Uint8 *") ByteBuffer r, @Nullable @NativeType("Uint8 *") ByteBuffer g, @Nullable @NativeType("Uint8 *") ByteBuffer b) {
         if (CHECKS) {
             checkSafe(r, 1);
             checkSafe(g, 1);
             checkSafe(b, 1);
         }
-        nSDL_GetRGB(pixel, format.address(), memAddressSafe(palette), memAddressSafe(r), memAddressSafe(g), memAddressSafe(b));
+        $.GetRGB(pixel, format.address(), memAddressSafe(palette), memAddressSafe(r), memAddressSafe(g), memAddressSafe(b));
     }
 
     // --- [ SDL_GetRGBA ] ---
 
     /** {@code void SDL_GetRGBA(Uint32 pixel, SDL_PixelFormatDetails const * format, SDL_Palette const * palette, Uint8 * r, Uint8 * g, Uint8 * b, Uint8 * a)} */
-    public static void nSDL_GetRGBA(int pixel, long format, long palette, long r, long g, long b, long a) {
-        long __functionAddress = Functions.GetRGBA;
-        invokePPPPPPV(pixel, format, palette, r, g, b, a, __functionAddress);
-    }
-
-    /** {@code void SDL_GetRGBA(Uint32 pixel, SDL_PixelFormatDetails const * format, SDL_Palette const * palette, Uint8 * r, Uint8 * g, Uint8 * b, Uint8 * a)} */
-    public static void SDL_GetRGBA(@NativeType("Uint32") int pixel, @NativeType("SDL_PixelFormatDetails const *") SDL_PixelFormatDetails format, @NativeType("SDL_Palette const *") @Nullable SDL_Palette palette, @NativeType("Uint8 *") @Nullable ByteBuffer r, @NativeType("Uint8 *") @Nullable ByteBuffer g, @NativeType("Uint8 *") @Nullable ByteBuffer b, @NativeType("Uint8 *") @Nullable ByteBuffer a) {
+    public static void SDL_GetRGBA(@NativeType("Uint32") int pixel, @NativeType("SDL_PixelFormatDetails const *") SDL_PixelFormatDetails format, @Nullable @NativeType("SDL_Palette const *") SDL_Palette palette, @Nullable @NativeType("Uint8 *") ByteBuffer r, @Nullable @NativeType("Uint8 *") ByteBuffer g, @Nullable @NativeType("Uint8 *") ByteBuffer b, @Nullable @NativeType("Uint8 *") ByteBuffer a) {
         if (CHECKS) {
             checkSafe(r, 1);
             checkSafe(g, 1);
             checkSafe(b, 1);
             checkSafe(a, 1);
         }
-        nSDL_GetRGBA(pixel, format.address(), memAddressSafe(palette), memAddressSafe(r), memAddressSafe(g), memAddressSafe(b), memAddressSafe(a));
+        $.GetRGBA(pixel, format.address(), memAddressSafe(palette), memAddressSafe(r), memAddressSafe(g), memAddressSafe(b), memAddressSafe(a));
     }
 
     // --- [ SDL_DEFINE_PIXELFOURCC ] ---
 
     /** {@code uint32_t SDL_DEFINE_PIXELFOURCC(uint8_t A, uint8_t B, uint8_t C, uint8_t D)} */
-    @NativeType("uint32_t")
-    public static int SDL_DEFINE_PIXELFOURCC(@NativeType("uint8_t") byte A, @NativeType("uint8_t") byte B, @NativeType("uint8_t") byte C, @NativeType("uint8_t") byte D) {
+    public static @NativeType("uint32_t") int SDL_DEFINE_PIXELFOURCC(@NativeType("uint8_t") byte A, @NativeType("uint8_t") byte B, @NativeType("uint8_t") byte C, @NativeType("uint8_t") byte D) {
         return SDL_FOURCC(A, B, C, D);
     }
 
     // --- [ SDL_DEFINE_PIXELFORMAT ] ---
 
     /** {@code SDL_PixelFormat SDL_DEFINE_PIXELFORMAT(SDL_PixelType type, SDL_BitmapOrder order, SDL_PackedLayout layout, uint32_t bits, uint32_t bytes)} */
-    @NativeType("SDL_PixelFormat")
-    public static int SDL_DEFINE_PIXELFORMAT(@NativeType("SDL_PixelType") int type, @NativeType("SDL_BitmapOrder") int order, @NativeType("SDL_PackedLayout") int layout, @NativeType("uint32_t") int bits, @NativeType("uint32_t") int bytes) {
+    public static @NativeType("SDL_PixelFormat") int SDL_DEFINE_PIXELFORMAT(@NativeType("SDL_PixelType") int type, @NativeType("SDL_BitmapOrder") int order, @NativeType("SDL_PackedLayout") int layout, @NativeType("uint32_t") int bits, @NativeType("uint32_t") int bytes) {
         return (1 << 28) | (type << 24) | (order << 20) | (layout << 16) | ((bits & 0xFF) << 8) | ((bytes & 0xFF) << 0);
     }
 
     // --- [ SDL_PIXELFLAG ] ---
 
     /** {@code uint32_t SDL_PIXELFLAG(SDL_PixelFormat format)} */
-    @NativeType("uint32_t")
-    public static int SDL_PIXELFLAG(@NativeType("SDL_PixelFormat") int format) {
+    public static @NativeType("uint32_t") int SDL_PIXELFLAG(@NativeType("SDL_PixelFormat") int format) {
         return (format >> 28) & 0x0F;
     }
 
     // --- [ SDL_PIXELTYPE ] ---
 
     /** {@code SDL_PixelType SDL_PIXELTYPE(SDL_PixelFormat format)} */
-    @NativeType("SDL_PixelType")
-    public static int SDL_PIXELTYPE(@NativeType("SDL_PixelFormat") int format) {
+    public static @NativeType("SDL_PixelType") int SDL_PIXELTYPE(@NativeType("SDL_PixelFormat") int format) {
         return (format >> 24) & 0x0F;
     }
 
     // --- [ SDL_PIXELORDER ] ---
 
     /** {@code SDL_BitmapOrder SDL_PIXELORDER(SDL_PixelFormat format)} */
-    @NativeType("SDL_BitmapOrder")
-    public static int SDL_PIXELORDER(@NativeType("SDL_PixelFormat") int format) {
+    public static @NativeType("SDL_BitmapOrder") int SDL_PIXELORDER(@NativeType("SDL_PixelFormat") int format) {
         return (format >> 20) & 0x0F;
     }
 
     // --- [ SDL_PIXELLAYOUT ] ---
 
     /** {@code SDL_PackedLayout SDL_PIXELLAYOUT(SDL_PixelFormat format)} */
-    @NativeType("SDL_PackedLayout")
-    public static int SDL_PIXELLAYOUT(@NativeType("SDL_PixelFormat") int format) {
+    public static @NativeType("SDL_PackedLayout") int SDL_PIXELLAYOUT(@NativeType("SDL_PixelFormat") int format) {
         return (format >> 16) & 0x0F;
     }
 
     // --- [ SDL_BITSPERPIXEL ] ---
 
     /** {@code uint32_t SDL_BITSPERPIXEL(SDL_PixelFormat format)} */
-    @NativeType("uint32_t")
-    public static int SDL_BITSPERPIXEL(@NativeType("SDL_PixelFormat") int format) {
+    public static @NativeType("uint32_t") int SDL_BITSPERPIXEL(@NativeType("SDL_PixelFormat") int format) {
         return SDL_ISPIXELFORMAT_FOURCC(format) ? 0 : ((format >> 8) & 0xFF);
     }
 
     // --- [ SDL_BYTESPERPIXEL ] ---
 
     /** {@code uint32_t SDL_BYTESPERPIXEL(SDL_PixelFormat format)} */
-    @NativeType("uint32_t")
-    public static int SDL_BYTESPERPIXEL(@NativeType("SDL_PixelFormat") int format) {
+    public static @NativeType("uint32_t") int SDL_BYTESPERPIXEL(@NativeType("SDL_PixelFormat") int format) {
         return SDL_ISPIXELFORMAT_FOURCC(format) ?
             (
                 (format == SDL_PIXELFORMAT_YUY2) ||
@@ -504,8 +422,7 @@ public class SDLPixels {
     // --- [ SDL_ISPIXELFORMAT_INDEXED ] ---
 
     /** {@code bool SDL_ISPIXELFORMAT_INDEXED(SDL_PixelFormat format)} */
-    @NativeType("bool")
-    public static boolean SDL_ISPIXELFORMAT_INDEXED(@NativeType("SDL_PixelFormat") int format) {
+    public static @NativeType("bool") boolean SDL_ISPIXELFORMAT_INDEXED(@NativeType("SDL_PixelFormat") int format) {
         return !SDL_ISPIXELFORMAT_FOURCC(format) &&
                (
                    SDL_PIXELTYPE(format) == SDL_PIXELTYPE_INDEX1 ||
@@ -518,8 +435,7 @@ public class SDLPixels {
     // --- [ SDL_ISPIXELFORMAT_PACKED ] ---
 
     /** {@code bool SDL_ISPIXELFORMAT_PACKED(SDL_PixelFormat format)} */
-    @NativeType("bool")
-    public static boolean SDL_ISPIXELFORMAT_PACKED(@NativeType("SDL_PixelFormat") int format) {
+    public static @NativeType("bool") boolean SDL_ISPIXELFORMAT_PACKED(@NativeType("SDL_PixelFormat") int format) {
         return !SDL_ISPIXELFORMAT_FOURCC(format) &&
                (
                    SDL_PIXELTYPE(format) == SDL_PIXELTYPE_PACKED8 ||
@@ -531,8 +447,7 @@ public class SDLPixels {
     // --- [ SDL_ISPIXELFORMAT_ARRAY ] ---
 
     /** {@code bool SDL_ISPIXELFORMAT_ARRAY(SDL_PixelFormat format)} */
-    @NativeType("bool")
-    public static boolean SDL_ISPIXELFORMAT_ARRAY(@NativeType("SDL_PixelFormat") int format) {
+    public static @NativeType("bool") boolean SDL_ISPIXELFORMAT_ARRAY(@NativeType("SDL_PixelFormat") int format) {
         return !SDL_ISPIXELFORMAT_FOURCC(format) &&
                (
                    SDL_PIXELTYPE(format) == SDL_PIXELTYPE_ARRAYU8 ||
@@ -546,8 +461,7 @@ public class SDLPixels {
     // --- [ SDL_ISPIXELFORMAT_10BIT ] ---
 
     /** {@code bool SDL_ISPIXELFORMAT_10BIT(SDL_PixelFormat format)} */
-    @NativeType("bool")
-    public static boolean SDL_ISPIXELFORMAT_10BIT(@NativeType("SDL_PixelFormat") int format) {
+    public static @NativeType("bool") boolean SDL_ISPIXELFORMAT_10BIT(@NativeType("SDL_PixelFormat") int format) {
         return !SDL_ISPIXELFORMAT_FOURCC(format) &&
                SDL_PIXELTYPE(format) == SDL_PIXELTYPE_PACKED32 &&
                SDL_PIXELLAYOUT(format) == SDL_PACKEDLAYOUT_2101010;
@@ -556,8 +470,7 @@ public class SDLPixels {
     // --- [ SDL_ISPIXELFORMAT_FLOAT ] ---
 
     /** {@code bool SDL_ISPIXELFORMAT_FLOAT(SDL_PixelFormat format)} */
-    @NativeType("bool")
-    public static boolean SDL_ISPIXELFORMAT_FLOAT(@NativeType("SDL_PixelFormat") int format) {
+    public static @NativeType("bool") boolean SDL_ISPIXELFORMAT_FLOAT(@NativeType("SDL_PixelFormat") int format) {
         return !SDL_ISPIXELFORMAT_FOURCC(format) &&
                (
                    SDL_PIXELTYPE(format) == SDL_PIXELTYPE_ARRAYF16 ||
@@ -568,8 +481,7 @@ public class SDLPixels {
     // --- [ SDL_ISPIXELFORMAT_ALPHA ] ---
 
     /** {@code bool SDL_ISPIXELFORMAT_ALPHA(SDL_PixelFormat format)} */
-    @NativeType("bool")
-    public static boolean SDL_ISPIXELFORMAT_ALPHA(@NativeType("SDL_PixelFormat") int format) {
+    public static @NativeType("bool") boolean SDL_ISPIXELFORMAT_ALPHA(@NativeType("SDL_PixelFormat") int format) {
         return SDL_ISPIXELFORMAT_PACKED(format) &&
                (
                    SDL_PIXELORDER(format) == SDL_PACKEDORDER_ARGB ||
@@ -589,104 +501,91 @@ public class SDLPixels {
     // --- [ SDL_ISPIXELFORMAT_FOURCC ] ---
 
     /** {@code bool SDL_ISPIXELFORMAT_FOURCC(SDL_PixelFormat format)} */
-    @NativeType("bool")
-    public static boolean SDL_ISPIXELFORMAT_FOURCC(@NativeType("SDL_PixelFormat") int format) {
+    public static @NativeType("bool") boolean SDL_ISPIXELFORMAT_FOURCC(@NativeType("SDL_PixelFormat") int format) {
         return format != 0 && SDL_PIXELFLAG(format) != 1;
     }
 
     // --- [ SDL_DEFINE_COLORSPACE ] ---
 
     /** {@code SDL_Colorspace SDL_DEFINE_COLORSPACE(SDL_ColorType type, SDL_ColorRange range, SDL_ColorPrimaries primaries, SDL_TransferCharacteristics transfer, SDL_MatrixCoefficients matrix, SDL_ChromaLocation chroma)} */
-    @NativeType("SDL_Colorspace")
-    public static int SDL_DEFINE_COLORSPACE(@NativeType("SDL_ColorType") int type, @NativeType("SDL_ColorRange") int range, @NativeType("SDL_ColorPrimaries") int primaries, @NativeType("SDL_TransferCharacteristics") int transfer, @NativeType("SDL_MatrixCoefficients") int matrix, @NativeType("SDL_ChromaLocation") int chroma) {
+    public static @NativeType("SDL_Colorspace") int SDL_DEFINE_COLORSPACE(@NativeType("SDL_ColorType") int type, @NativeType("SDL_ColorRange") int range, @NativeType("SDL_ColorPrimaries") int primaries, @NativeType("SDL_TransferCharacteristics") int transfer, @NativeType("SDL_MatrixCoefficients") int matrix, @NativeType("SDL_ChromaLocation") int chroma) {
         return (type << 28) | (range << 24) | (chroma << 20) | (primaries << 10) | (transfer << 5) | (matrix << 0);
     }
 
     // --- [ SDL_COLORSPACETYPE ] ---
 
     /** {@code SDL_ColorType SDL_COLORSPACETYPE(SDL_Colorspace cspace)} */
-    @NativeType("SDL_ColorType")
-    public static int SDL_COLORSPACETYPE(@NativeType("SDL_Colorspace") int cspace) {
+    public static @NativeType("SDL_ColorType") int SDL_COLORSPACETYPE(@NativeType("SDL_Colorspace") int cspace) {
         return (cspace >> 28) & 0x0F;
     }
 
     // --- [ SDL_COLORSPACERANGE ] ---
 
     /** {@code SDL_ColorRange SDL_COLORSPACERANGE(SDL_Colorspace cspace)} */
-    @NativeType("SDL_ColorRange")
-    public static int SDL_COLORSPACERANGE(@NativeType("SDL_Colorspace") int cspace) {
+    public static @NativeType("SDL_ColorRange") int SDL_COLORSPACERANGE(@NativeType("SDL_Colorspace") int cspace) {
         return (cspace >> 24) & 0x0F;
     }
 
     // --- [ SDL_COLORSPACECHROMA ] ---
 
     /** {@code SDL_ChromaLocation SDL_COLORSPACECHROMA(SDL_Colorspace cspace)} */
-    @NativeType("SDL_ChromaLocation")
-    public static int SDL_COLORSPACECHROMA(@NativeType("SDL_Colorspace") int cspace) {
+    public static @NativeType("SDL_ChromaLocation") int SDL_COLORSPACECHROMA(@NativeType("SDL_Colorspace") int cspace) {
         return (cspace >> 20) & 0x0F;
     }
 
     // --- [ SDL_COLORSPACEPRIMARIES ] ---
 
     /** {@code SDL_ColorPrimaries SDL_COLORSPACEPRIMARIES(SDL_Colorspace cspace)} */
-    @NativeType("SDL_ColorPrimaries")
-    public static int SDL_COLORSPACEPRIMARIES(@NativeType("SDL_Colorspace") int cspace) {
+    public static @NativeType("SDL_ColorPrimaries") int SDL_COLORSPACEPRIMARIES(@NativeType("SDL_Colorspace") int cspace) {
         return (cspace >> 10) & 0x1F;
     }
 
     // --- [ SDL_COLORSPACETRANSFER ] ---
 
     /** {@code SDL_TransferCharacteristics SDL_COLORSPACETRANSFER(SDL_Colorspace cspace)} */
-    @NativeType("SDL_TransferCharacteristics")
-    public static int SDL_COLORSPACETRANSFER(@NativeType("SDL_Colorspace") int cspace) {
+    public static @NativeType("SDL_TransferCharacteristics") int SDL_COLORSPACETRANSFER(@NativeType("SDL_Colorspace") int cspace) {
         return (cspace >> 5) & 0x1F;
     }
 
     // --- [ SDL_COLORSPACEMATRIX ] ---
 
     /** {@code SDL_MatrixCoefficients SDL_COLORSPACEMATRIX(SDL_Colorspace cspace)} */
-    @NativeType("SDL_MatrixCoefficients")
-    public static int SDL_COLORSPACEMATRIX(@NativeType("SDL_Colorspace") int cspace) {
+    public static @NativeType("SDL_MatrixCoefficients") int SDL_COLORSPACEMATRIX(@NativeType("SDL_Colorspace") int cspace) {
         return cspace & 0x1F;
     }
 
     // --- [ SDL_ISCOLORSPACE_MATRIX_BT601 ] ---
 
     /** {@code bool SDL_ISCOLORSPACE_MATRIX_BT601(SDL_Colorspace cspace)} */
-    @NativeType("bool")
-    public static boolean SDL_ISCOLORSPACE_MATRIX_BT601(@NativeType("SDL_Colorspace") int cspace) {
+    public static @NativeType("bool") boolean SDL_ISCOLORSPACE_MATRIX_BT601(@NativeType("SDL_Colorspace") int cspace) {
         return SDL_COLORSPACEMATRIX(cspace) == SDL_MATRIX_COEFFICIENTS_BT601 || SDL_COLORSPACEMATRIX(cspace) == SDL_MATRIX_COEFFICIENTS_BT470BG;
     }
 
     // --- [ SDL_ISCOLORSPACE_MATRIX_BT709 ] ---
 
     /** {@code bool SDL_ISCOLORSPACE_MATRIX_BT709(SDL_Colorspace cspace)} */
-    @NativeType("bool")
-    public static boolean SDL_ISCOLORSPACE_MATRIX_BT709(@NativeType("SDL_Colorspace") int cspace) {
+    public static @NativeType("bool") boolean SDL_ISCOLORSPACE_MATRIX_BT709(@NativeType("SDL_Colorspace") int cspace) {
         return SDL_COLORSPACEMATRIX(cspace) == SDL_MATRIX_COEFFICIENTS_BT709;
     }
 
     // --- [ SDL_ISCOLORSPACE_MATRIX_BT2020_NCL ] ---
 
     /** {@code bool SDL_ISCOLORSPACE_MATRIX_BT2020_NCL(SDL_Colorspace cspace)} */
-    @NativeType("bool")
-    public static boolean SDL_ISCOLORSPACE_MATRIX_BT2020_NCL(@NativeType("SDL_Colorspace") int cspace) {
+    public static @NativeType("bool") boolean SDL_ISCOLORSPACE_MATRIX_BT2020_NCL(@NativeType("SDL_Colorspace") int cspace) {
         return SDL_COLORSPACEMATRIX(cspace) == SDL_MATRIX_COEFFICIENTS_BT2020_NCL;
     }
 
     // --- [ SDL_ISCOLORSPACE_LIMITED_RANGE ] ---
 
     /** {@code bool SDL_ISCOLORSPACE_LIMITED_RANGE(SDL_Colorspace cspace)} */
-    @NativeType("bool")
-    public static boolean SDL_ISCOLORSPACE_LIMITED_RANGE(@NativeType("SDL_Colorspace") int cspace) {
+    public static @NativeType("bool") boolean SDL_ISCOLORSPACE_LIMITED_RANGE(@NativeType("SDL_Colorspace") int cspace) {
         return SDL_COLORSPACERANGE(cspace) != SDL_COLOR_RANGE_FULL;
     }
 
     // --- [ SDL_ISCOLORSPACE_FULL_RANGE ] ---
 
     /** {@code bool SDL_ISCOLORSPACE_FULL_RANGE(SDL_Colorspace cspace)} */
-    @NativeType("bool")
-    public static boolean SDL_ISCOLORSPACE_FULL_RANGE(@NativeType("SDL_Colorspace") int cspace) {
+    public static @NativeType("bool") boolean SDL_ISCOLORSPACE_FULL_RANGE(@NativeType("SDL_Colorspace") int cspace) {
         return SDL_COLORSPACERANGE(cspace) == SDL_COLOR_RANGE_FULL;
     }
 

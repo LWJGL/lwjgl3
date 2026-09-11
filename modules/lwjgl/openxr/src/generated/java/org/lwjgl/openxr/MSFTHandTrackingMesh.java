@@ -5,15 +5,26 @@
  */
 package org.lwjgl.openxr;
 
-import org.lwjgl.*;
+import java.lang.foreign.*;
 
+import org.lwjgl.*;
 import org.lwjgl.system.*;
+import org.lwjgl.system.ffm.*;
 
 import static org.lwjgl.system.Checks.*;
-import static org.lwjgl.system.JNI.*;
 import static org.lwjgl.system.MemoryUtil.*;
+import static org.lwjgl.system.ffm.FFM.*;
 
 public class MSFTHandTrackingMesh {
+
+    public static final Binding $ = ffmGenerate(Binding.class, XR.LIBRARY_CONFIG);
+
+    @FFMFunctionAddress
+    @FFMPrefix("xr")
+    public interface Binding {
+        int CreateHandMeshSpaceMSFT(MemorySegment __functionAddress, @FFMPointer long handTracker, @FFMPointer long createInfo, @FFMPointer long space);
+        int UpdateHandMeshMSFT(MemorySegment __functionAddress, @FFMPointer long handTracker, @FFMPointer long updateInfo, @FFMPointer long handMesh);
+    }
 
     public static final int XR_MSFT_hand_tracking_mesh_SPEC_VERSION = 4;
 
@@ -38,16 +49,12 @@ public class MSFTHandTrackingMesh {
 
     /** {@code XrResult xrCreateHandMeshSpaceMSFT(XrHandTrackerEXT handTracker, XrHandMeshSpaceCreateInfoMSFT const * createInfo, XrSpace * space)} */
     public static int nxrCreateHandMeshSpaceMSFT(XrHandTrackerEXT handTracker, long createInfo, long space) {
-        long __functionAddress = handTracker.getCapabilities().xrCreateHandMeshSpaceMSFT;
-        if (CHECKS) {
-            check(__functionAddress);
-        }
-        return callPPPI(handTracker.address(), createInfo, space, __functionAddress);
+        var __functionAddress = handTracker.capabilities().xrCreateHandMeshSpaceMSFT;
+        return $.CreateHandMeshSpaceMSFT(__functionAddress, handTracker.address(), createInfo, space);
     }
 
     /** {@code XrResult xrCreateHandMeshSpaceMSFT(XrHandTrackerEXT handTracker, XrHandMeshSpaceCreateInfoMSFT const * createInfo, XrSpace * space)} */
-    @NativeType("XrResult")
-    public static int xrCreateHandMeshSpaceMSFT(XrHandTrackerEXT handTracker, @NativeType("XrHandMeshSpaceCreateInfoMSFT const *") XrHandMeshSpaceCreateInfoMSFT createInfo, @NativeType("XrSpace *") PointerBuffer space) {
+    public static @NativeType("XrResult") int xrCreateHandMeshSpaceMSFT(XrHandTrackerEXT handTracker, @NativeType("XrHandMeshSpaceCreateInfoMSFT const *") XrHandMeshSpaceCreateInfoMSFT createInfo, @NativeType("XrSpace *") PointerBuffer space) {
         if (CHECKS) {
             check(space, 1);
         }
@@ -58,16 +65,12 @@ public class MSFTHandTrackingMesh {
 
     /** {@code XrResult xrUpdateHandMeshMSFT(XrHandTrackerEXT handTracker, XrHandMeshUpdateInfoMSFT const * updateInfo, XrHandMeshMSFT * handMesh)} */
     public static int nxrUpdateHandMeshMSFT(XrHandTrackerEXT handTracker, long updateInfo, long handMesh) {
-        long __functionAddress = handTracker.getCapabilities().xrUpdateHandMeshMSFT;
-        if (CHECKS) {
-            check(__functionAddress);
-        }
-        return callPPPI(handTracker.address(), updateInfo, handMesh, __functionAddress);
+        var __functionAddress = handTracker.capabilities().xrUpdateHandMeshMSFT;
+        return $.UpdateHandMeshMSFT(__functionAddress, handTracker.address(), updateInfo, handMesh);
     }
 
     /** {@code XrResult xrUpdateHandMeshMSFT(XrHandTrackerEXT handTracker, XrHandMeshUpdateInfoMSFT const * updateInfo, XrHandMeshMSFT * handMesh)} */
-    @NativeType("XrResult")
-    public static int xrUpdateHandMeshMSFT(XrHandTrackerEXT handTracker, @NativeType("XrHandMeshUpdateInfoMSFT const *") XrHandMeshUpdateInfoMSFT updateInfo, @NativeType("XrHandMeshMSFT *") XrHandMeshMSFT handMesh) {
+    public static @NativeType("XrResult") int xrUpdateHandMeshMSFT(XrHandTrackerEXT handTracker, @NativeType("XrHandMeshUpdateInfoMSFT const *") XrHandMeshUpdateInfoMSFT updateInfo, @NativeType("XrHandMeshMSFT *") XrHandMeshMSFT handMesh) {
         return nxrUpdateHandMeshMSFT(handTracker, updateInfo.address(), handMesh.address());
     }
 

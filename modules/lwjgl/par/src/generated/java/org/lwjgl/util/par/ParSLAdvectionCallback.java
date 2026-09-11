@@ -8,41 +8,31 @@ package org.lwjgl.util.par;
 import org.jspecify.annotations.*;
 
 import org.lwjgl.system.*;
+import org.lwjgl.system.ffm.*;
 
 import static org.lwjgl.system.MemoryUtil.*;
+import static org.lwjgl.system.ffm.FFM.*;
 
 /** Callback function: {@link #invoke parsl_advection_callback} */
-public abstract class ParSLAdvectionCallback extends Callback implements ParSLAdvectionCallbackI {
+@FunctionalInterface
+@NativeType("parsl_advection_callback")
+public interface ParSLAdvectionCallback extends Callback {
 
-    /**
-     * Creates a {@code ParSLAdvectionCallback} instance from the specified function pointer.
-     *
-     * @return the new {@code ParSLAdvectionCallback}
-     */
-    public static ParSLAdvectionCallback create(long functionPointer) { return create(Callback.get(functionPointer), functionPointer); }
+    UpcallBinder<ParSLAdvectionCallback> $ = ffmUpcall(ParSLAdvectionCallback.class, ParShapes.LazyInit.BINDER_CONFIG);
+
+    @Override
+    default UpcallBinder<ParSLAdvectionCallback> binder() { return $; }
+
+    /** Creates a {@code ParSLAdvectionCallback} instance from the specified function pointer. */
+    static ParSLAdvectionCallback create(long functionPointer) { return $.container(Upcalls.get(functionPointer), functionPointer); }
 
     /** Like {@link #create(long) create}, but returns {@code null} if {@code functionPointer} is {@code NULL}. */
-    public static @Nullable ParSLAdvectionCallback createSafe(long functionPointer) { return functionPointer == NULL ? null : create(functionPointer); }
+    static @Nullable ParSLAdvectionCallback createSafe(long functionPointer) { return functionPointer == NULL ? null : create(functionPointer); }
 
-    /** Creates a {@code ParSLAdvectionCallback} instance that delegates to the specified {@code ParSLAdvectionCallbackI} instance. */
-    public static ParSLAdvectionCallback create(ParSLAdvectionCallbackI instance) { return create(instance, instance.address()); }
+    /** Creates a {@code ParSLAdvectionCallback} instance that delegates to the specified callback. */
+    static ParSLAdvectionCallback create(ParSLAdvectionCallback instance) { return $.container(instance, instance.address()); }
 
-    private static ParSLAdvectionCallback create(ParSLAdvectionCallbackI instance, long functionPointer) {
-        return instance instanceof ParSLAdvectionCallback
-            ? (ParSLAdvectionCallback)instance
-            : new ParSLAdvectionCallback(functionPointer) {
-                @Override public void invoke(long point, long userdata) {
-                    instance.invoke(point, userdata);
-                }
-            };
-    }
-
-    protected ParSLAdvectionCallback() {
-        super(DESCRIPTOR);
-    }
-
-    ParSLAdvectionCallback(long functionPointer) {
-        super(functionPointer);
-    }
+    /** {@code void (* parsl_advection_callback) (parsl_position * point, void * userdata)} */
+    void invoke(@FFMPointer @NativeType("parsl_position *") long point, @FFMPointer @NativeType("void *") long userdata);
 
 }

@@ -7,15 +7,27 @@ package org.lwjgl.vulkan;
 
 import org.jspecify.annotations.*;
 
+import java.lang.foreign.*;
 import java.nio.*;
 
 import org.lwjgl.system.*;
+import org.lwjgl.system.ffm.*;
 
 import static org.lwjgl.system.Checks.*;
-import static org.lwjgl.system.JNI.*;
 import static org.lwjgl.system.MemoryUtil.*;
+import static org.lwjgl.system.ffm.FFM.*;
 
 public class KHRPipelineExecutableProperties {
+
+    public static final Binding $ = ffmGenerate(Binding.class, VK.LIBRARY_CONFIG);
+
+    @FFMFunctionAddress
+    @FFMPrefix("vk")
+    public interface Binding {
+        int GetPipelineExecutablePropertiesKHR(MemorySegment __functionAddress, @FFMPointer long device, @FFMPointer long pPipelineInfo, @FFMPointer long pExecutableCount, @FFMNullable @FFMPointer long pProperties);
+        int GetPipelineExecutableStatisticsKHR(MemorySegment __functionAddress, @FFMPointer long device, @FFMPointer long pExecutableInfo, @FFMPointer long pStatisticCount, @FFMNullable @FFMPointer long pStatistics);
+        int GetPipelineExecutableInternalRepresentationsKHR(MemorySegment __functionAddress, @FFMPointer long device, @FFMPointer long pExecutableInfo, @FFMPointer long pInternalRepresentationCount, @FFMNullable @FFMPointer long pInternalRepresentations);
+    }
 
     public static final int VK_KHR_PIPELINE_EXECUTABLE_PROPERTIES_SPEC_VERSION = 1;
 
@@ -47,16 +59,12 @@ public class KHRPipelineExecutableProperties {
 
     /** {@code VkResult vkGetPipelineExecutablePropertiesKHR(VkDevice device, VkPipelineInfoKHR const * pPipelineInfo, uint32_t * pExecutableCount, VkPipelineExecutablePropertiesKHR * pProperties)} */
     public static int nvkGetPipelineExecutablePropertiesKHR(VkDevice device, long pPipelineInfo, long pExecutableCount, long pProperties) {
-        long __functionAddress = device.getCapabilities().vkGetPipelineExecutablePropertiesKHR;
-        if (CHECKS) {
-            check(__functionAddress);
-        }
-        return callPPPPI(device.address(), pPipelineInfo, pExecutableCount, pProperties, __functionAddress);
+        var __functionAddress = device.capabilities().vkGetPipelineExecutablePropertiesKHR;
+        return $.GetPipelineExecutablePropertiesKHR(__functionAddress, device.address(), pPipelineInfo, pExecutableCount, pProperties);
     }
 
     /** {@code VkResult vkGetPipelineExecutablePropertiesKHR(VkDevice device, VkPipelineInfoKHR const * pPipelineInfo, uint32_t * pExecutableCount, VkPipelineExecutablePropertiesKHR * pProperties)} */
-    @NativeType("VkResult")
-    public static int vkGetPipelineExecutablePropertiesKHR(VkDevice device, @NativeType("VkPipelineInfoKHR const *") VkPipelineInfoKHR pPipelineInfo, @NativeType("uint32_t *") IntBuffer pExecutableCount, @NativeType("VkPipelineExecutablePropertiesKHR *") VkPipelineExecutablePropertiesKHR.@Nullable Buffer pProperties) {
+    public static @NativeType("VkResult") int vkGetPipelineExecutablePropertiesKHR(VkDevice device, @NativeType("VkPipelineInfoKHR const *") VkPipelineInfoKHR pPipelineInfo, @NativeType("uint32_t *") IntBuffer pExecutableCount, @NativeType("VkPipelineExecutablePropertiesKHR *") VkPipelineExecutablePropertiesKHR.@Nullable Buffer pProperties) {
         if (CHECKS) {
             check(pExecutableCount, 1);
             checkSafe(pProperties, pExecutableCount.get(pExecutableCount.position()));
@@ -68,16 +76,12 @@ public class KHRPipelineExecutableProperties {
 
     /** {@code VkResult vkGetPipelineExecutableStatisticsKHR(VkDevice device, VkPipelineExecutableInfoKHR const * pExecutableInfo, uint32_t * pStatisticCount, VkPipelineExecutableStatisticKHR * pStatistics)} */
     public static int nvkGetPipelineExecutableStatisticsKHR(VkDevice device, long pExecutableInfo, long pStatisticCount, long pStatistics) {
-        long __functionAddress = device.getCapabilities().vkGetPipelineExecutableStatisticsKHR;
-        if (CHECKS) {
-            check(__functionAddress);
-        }
-        return callPPPPI(device.address(), pExecutableInfo, pStatisticCount, pStatistics, __functionAddress);
+        var __functionAddress = device.capabilities().vkGetPipelineExecutableStatisticsKHR;
+        return $.GetPipelineExecutableStatisticsKHR(__functionAddress, device.address(), pExecutableInfo, pStatisticCount, pStatistics);
     }
 
     /** {@code VkResult vkGetPipelineExecutableStatisticsKHR(VkDevice device, VkPipelineExecutableInfoKHR const * pExecutableInfo, uint32_t * pStatisticCount, VkPipelineExecutableStatisticKHR * pStatistics)} */
-    @NativeType("VkResult")
-    public static int vkGetPipelineExecutableStatisticsKHR(VkDevice device, @NativeType("VkPipelineExecutableInfoKHR const *") VkPipelineExecutableInfoKHR pExecutableInfo, @NativeType("uint32_t *") IntBuffer pStatisticCount, @NativeType("VkPipelineExecutableStatisticKHR *") VkPipelineExecutableStatisticKHR.@Nullable Buffer pStatistics) {
+    public static @NativeType("VkResult") int vkGetPipelineExecutableStatisticsKHR(VkDevice device, @NativeType("VkPipelineExecutableInfoKHR const *") VkPipelineExecutableInfoKHR pExecutableInfo, @NativeType("uint32_t *") IntBuffer pStatisticCount, @NativeType("VkPipelineExecutableStatisticKHR *") VkPipelineExecutableStatisticKHR.@Nullable Buffer pStatistics) {
         if (CHECKS) {
             check(pStatisticCount, 1);
             checkSafe(pStatistics, pStatisticCount.get(pStatisticCount.position()));
@@ -89,57 +93,17 @@ public class KHRPipelineExecutableProperties {
 
     /** {@code VkResult vkGetPipelineExecutableInternalRepresentationsKHR(VkDevice device, VkPipelineExecutableInfoKHR const * pExecutableInfo, uint32_t * pInternalRepresentationCount, VkPipelineExecutableInternalRepresentationKHR * pInternalRepresentations)} */
     public static int nvkGetPipelineExecutableInternalRepresentationsKHR(VkDevice device, long pExecutableInfo, long pInternalRepresentationCount, long pInternalRepresentations) {
-        long __functionAddress = device.getCapabilities().vkGetPipelineExecutableInternalRepresentationsKHR;
-        if (CHECKS) {
-            check(__functionAddress);
-        }
-        return callPPPPI(device.address(), pExecutableInfo, pInternalRepresentationCount, pInternalRepresentations, __functionAddress);
+        var __functionAddress = device.capabilities().vkGetPipelineExecutableInternalRepresentationsKHR;
+        return $.GetPipelineExecutableInternalRepresentationsKHR(__functionAddress, device.address(), pExecutableInfo, pInternalRepresentationCount, pInternalRepresentations);
     }
 
     /** {@code VkResult vkGetPipelineExecutableInternalRepresentationsKHR(VkDevice device, VkPipelineExecutableInfoKHR const * pExecutableInfo, uint32_t * pInternalRepresentationCount, VkPipelineExecutableInternalRepresentationKHR * pInternalRepresentations)} */
-    @NativeType("VkResult")
-    public static int vkGetPipelineExecutableInternalRepresentationsKHR(VkDevice device, @NativeType("VkPipelineExecutableInfoKHR const *") VkPipelineExecutableInfoKHR pExecutableInfo, @NativeType("uint32_t *") IntBuffer pInternalRepresentationCount, @NativeType("VkPipelineExecutableInternalRepresentationKHR *") VkPipelineExecutableInternalRepresentationKHR.@Nullable Buffer pInternalRepresentations) {
+    public static @NativeType("VkResult") int vkGetPipelineExecutableInternalRepresentationsKHR(VkDevice device, @NativeType("VkPipelineExecutableInfoKHR const *") VkPipelineExecutableInfoKHR pExecutableInfo, @NativeType("uint32_t *") IntBuffer pInternalRepresentationCount, @NativeType("VkPipelineExecutableInternalRepresentationKHR *") VkPipelineExecutableInternalRepresentationKHR.@Nullable Buffer pInternalRepresentations) {
         if (CHECKS) {
             check(pInternalRepresentationCount, 1);
             checkSafe(pInternalRepresentations, pInternalRepresentationCount.get(pInternalRepresentationCount.position()));
         }
         return nvkGetPipelineExecutableInternalRepresentationsKHR(device, pExecutableInfo.address(), memAddress(pInternalRepresentationCount), memAddressSafe(pInternalRepresentations));
-    }
-
-    /** {@code VkResult vkGetPipelineExecutablePropertiesKHR(VkDevice device, VkPipelineInfoKHR const * pPipelineInfo, uint32_t * pExecutableCount, VkPipelineExecutablePropertiesKHR * pProperties)} */
-    @NativeType("VkResult")
-    public static int vkGetPipelineExecutablePropertiesKHR(VkDevice device, @NativeType("VkPipelineInfoKHR const *") VkPipelineInfoKHR pPipelineInfo, @NativeType("uint32_t *") int[] pExecutableCount, @NativeType("VkPipelineExecutablePropertiesKHR *") VkPipelineExecutablePropertiesKHR.@Nullable Buffer pProperties) {
-        long __functionAddress = device.getCapabilities().vkGetPipelineExecutablePropertiesKHR;
-        if (CHECKS) {
-            check(__functionAddress);
-            check(pExecutableCount, 1);
-            checkSafe(pProperties, pExecutableCount[0]);
-        }
-        return callPPPPI(device.address(), pPipelineInfo.address(), pExecutableCount, memAddressSafe(pProperties), __functionAddress);
-    }
-
-    /** {@code VkResult vkGetPipelineExecutableStatisticsKHR(VkDevice device, VkPipelineExecutableInfoKHR const * pExecutableInfo, uint32_t * pStatisticCount, VkPipelineExecutableStatisticKHR * pStatistics)} */
-    @NativeType("VkResult")
-    public static int vkGetPipelineExecutableStatisticsKHR(VkDevice device, @NativeType("VkPipelineExecutableInfoKHR const *") VkPipelineExecutableInfoKHR pExecutableInfo, @NativeType("uint32_t *") int[] pStatisticCount, @NativeType("VkPipelineExecutableStatisticKHR *") VkPipelineExecutableStatisticKHR.@Nullable Buffer pStatistics) {
-        long __functionAddress = device.getCapabilities().vkGetPipelineExecutableStatisticsKHR;
-        if (CHECKS) {
-            check(__functionAddress);
-            check(pStatisticCount, 1);
-            checkSafe(pStatistics, pStatisticCount[0]);
-        }
-        return callPPPPI(device.address(), pExecutableInfo.address(), pStatisticCount, memAddressSafe(pStatistics), __functionAddress);
-    }
-
-    /** {@code VkResult vkGetPipelineExecutableInternalRepresentationsKHR(VkDevice device, VkPipelineExecutableInfoKHR const * pExecutableInfo, uint32_t * pInternalRepresentationCount, VkPipelineExecutableInternalRepresentationKHR * pInternalRepresentations)} */
-    @NativeType("VkResult")
-    public static int vkGetPipelineExecutableInternalRepresentationsKHR(VkDevice device, @NativeType("VkPipelineExecutableInfoKHR const *") VkPipelineExecutableInfoKHR pExecutableInfo, @NativeType("uint32_t *") int[] pInternalRepresentationCount, @NativeType("VkPipelineExecutableInternalRepresentationKHR *") VkPipelineExecutableInternalRepresentationKHR.@Nullable Buffer pInternalRepresentations) {
-        long __functionAddress = device.getCapabilities().vkGetPipelineExecutableInternalRepresentationsKHR;
-        if (CHECKS) {
-            check(__functionAddress);
-            check(pInternalRepresentationCount, 1);
-            checkSafe(pInternalRepresentations, pInternalRepresentationCount[0]);
-        }
-        return callPPPPI(device.address(), pExecutableInfo.address(), pInternalRepresentationCount, memAddressSafe(pInternalRepresentations), __functionAddress);
     }
 
 }

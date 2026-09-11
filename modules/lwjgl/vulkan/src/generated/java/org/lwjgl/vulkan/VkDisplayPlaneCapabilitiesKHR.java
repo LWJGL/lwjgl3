@@ -13,7 +13,6 @@ import org.lwjgl.*;
 import org.lwjgl.system.*;
 
 import static org.lwjgl.system.MemoryUtil.*;
-import static org.lwjgl.system.MemoryStack.*;
 
 /**
  * <pre><code>
@@ -53,7 +52,7 @@ public class VkDisplayPlaneCapabilitiesKHR extends Struct<VkDisplayPlaneCapabili
         VkOffset2D.createSafe(NULL);
         VkExtent2D.createSafe(NULL);
 
-        Layout layout = __struct(
+        var layout = __struct(
             __member(4),
             __member(VkOffset2D.SIZEOF, VkOffset2D.ALIGNOF),
             __member(VkOffset2D.SIZEOF, VkOffset2D.ALIGNOF),
@@ -95,15 +94,15 @@ public class VkDisplayPlaneCapabilitiesKHR extends Struct<VkDisplayPlaneCapabili
      * <p>The created instance holds a strong reference to the container object.</p>
      */
     public VkDisplayPlaneCapabilitiesKHR(ByteBuffer container) {
-        super(memAddress(container), __checkContainer(container, SIZEOF));
+        __checkContainer(container, SIZEOF);
+        super(memAddress(container), container);
     }
 
     @Override
     public int sizeof() { return SIZEOF; }
 
     /** @return the value of the {@code supportedAlpha} field. */
-    @NativeType("VkDisplayPlaneAlphaFlagsKHR")
-    public int supportedAlpha() { return nsupportedAlpha(address()); }
+    public @NativeType("VkDisplayPlaneAlphaFlagsKHR") int supportedAlpha() { return nsupportedAlpha(address()); }
     /** @return a {@link VkOffset2D} view of the {@code minSrcPosition} field. */
     public VkOffset2D minSrcPosition() { return nminSrcPosition(address()); }
     /** @return a {@link VkOffset2D} view of the {@code maxSrcPosition} field. */
@@ -135,7 +134,7 @@ public class VkDisplayPlaneCapabilitiesKHR extends Struct<VkDisplayPlaneCapabili
 
     /** Returns a new {@code VkDisplayPlaneCapabilitiesKHR} instance allocated with {@link BufferUtils}. */
     public static VkDisplayPlaneCapabilitiesKHR create() {
-        ByteBuffer container = BufferUtils.createByteBuffer(SIZEOF);
+        var container = BufferUtils.createByteBuffer(SIZEOF);
         return new VkDisplayPlaneCapabilitiesKHR(memAddress(container), container);
     }
 
@@ -173,7 +172,7 @@ public class VkDisplayPlaneCapabilitiesKHR extends Struct<VkDisplayPlaneCapabili
      * @param capacity the buffer capacity
      */
     public static VkDisplayPlaneCapabilitiesKHR.Buffer create(int capacity) {
-        ByteBuffer container = __create(capacity, SIZEOF);
+        var container = __create(capacity, SIZEOF);
         return new Buffer(memAddress(container), container, -1, 0, capacity, capacity);
     }
 
@@ -232,23 +231,23 @@ public class VkDisplayPlaneCapabilitiesKHR extends Struct<VkDisplayPlaneCapabili
 
     // -----------------------------------
 
-    /** Unsafe version of {@link #supportedAlpha}. */
+    /** Unsafe version of {@link #supportedAlpha() supportedAlpha}. */
     public static int nsupportedAlpha(long struct) { return memGetInt(struct + VkDisplayPlaneCapabilitiesKHR.SUPPORTEDALPHA); }
-    /** Unsafe version of {@link #minSrcPosition}. */
+    /** Unsafe version of {@link #minSrcPosition() minSrcPosition}. */
     public static VkOffset2D nminSrcPosition(long struct) { return VkOffset2D.create(struct + VkDisplayPlaneCapabilitiesKHR.MINSRCPOSITION); }
-    /** Unsafe version of {@link #maxSrcPosition}. */
+    /** Unsafe version of {@link #maxSrcPosition() maxSrcPosition}. */
     public static VkOffset2D nmaxSrcPosition(long struct) { return VkOffset2D.create(struct + VkDisplayPlaneCapabilitiesKHR.MAXSRCPOSITION); }
-    /** Unsafe version of {@link #minSrcExtent}. */
+    /** Unsafe version of {@link #minSrcExtent() minSrcExtent}. */
     public static VkExtent2D nminSrcExtent(long struct) { return VkExtent2D.create(struct + VkDisplayPlaneCapabilitiesKHR.MINSRCEXTENT); }
-    /** Unsafe version of {@link #maxSrcExtent}. */
+    /** Unsafe version of {@link #maxSrcExtent() maxSrcExtent}. */
     public static VkExtent2D nmaxSrcExtent(long struct) { return VkExtent2D.create(struct + VkDisplayPlaneCapabilitiesKHR.MAXSRCEXTENT); }
-    /** Unsafe version of {@link #minDstPosition}. */
+    /** Unsafe version of {@link #minDstPosition() minDstPosition}. */
     public static VkOffset2D nminDstPosition(long struct) { return VkOffset2D.create(struct + VkDisplayPlaneCapabilitiesKHR.MINDSTPOSITION); }
-    /** Unsafe version of {@link #maxDstPosition}. */
+    /** Unsafe version of {@link #maxDstPosition() maxDstPosition}. */
     public static VkOffset2D nmaxDstPosition(long struct) { return VkOffset2D.create(struct + VkDisplayPlaneCapabilitiesKHR.MAXDSTPOSITION); }
-    /** Unsafe version of {@link #minDstExtent}. */
+    /** Unsafe version of {@link #minDstExtent() minDstExtent}. */
     public static VkExtent2D nminDstExtent(long struct) { return VkExtent2D.create(struct + VkDisplayPlaneCapabilitiesKHR.MINDSTEXTENT); }
-    /** Unsafe version of {@link #maxDstExtent}. */
+    /** Unsafe version of {@link #maxDstExtent() maxDstExtent}. */
     public static VkExtent2D nmaxDstExtent(long struct) { return VkExtent2D.create(struct + VkDisplayPlaneCapabilitiesKHR.MAXDSTEXTENT); }
 
     // -----------------------------------
@@ -295,8 +294,7 @@ public class VkDisplayPlaneCapabilitiesKHR extends Struct<VkDisplayPlaneCapabili
         }
 
         /** @return the value of the {@code supportedAlpha} field. */
-        @NativeType("VkDisplayPlaneAlphaFlagsKHR")
-        public int supportedAlpha() { return VkDisplayPlaneCapabilitiesKHR.nsupportedAlpha(address()); }
+        public @NativeType("VkDisplayPlaneAlphaFlagsKHR") int supportedAlpha() { return VkDisplayPlaneCapabilitiesKHR.nsupportedAlpha(address()); }
         /** @return a {@link VkOffset2D} view of the {@code minSrcPosition} field. */
         public VkOffset2D minSrcPosition() { return VkDisplayPlaneCapabilitiesKHR.nminSrcPosition(address()); }
         /** @return a {@link VkOffset2D} view of the {@code maxSrcPosition} field. */

@@ -40,7 +40,7 @@ public class CXIdxImportedASTFileInfo extends Struct<CXIdxImportedASTFileInfo> {
     static {
         CXIdxLoc.createSafe(NULL);
 
-        Layout layout = __struct(
+        var layout = __struct(
             __member(POINTER_SIZE),
             __member(POINTER_SIZE),
             __member(CXIdxLoc.SIZEOF, CXIdxLoc.ALIGNOF),
@@ -72,23 +72,21 @@ public class CXIdxImportedASTFileInfo extends Struct<CXIdxImportedASTFileInfo> {
      * <p>The created instance holds a strong reference to the container object.</p>
      */
     public CXIdxImportedASTFileInfo(ByteBuffer container) {
-        super(memAddress(container), __checkContainer(container, SIZEOF));
+        __checkContainer(container, SIZEOF);
+        super(memAddress(container), container);
     }
 
     @Override
     public int sizeof() { return SIZEOF; }
 
     /** @return the value of the {@code file} field. */
-    @NativeType("CXFile")
-    public long file() { return nfile(address()); }
+    public @NativeType("CXFile") long file() { return nfile(address()); }
     /** @return the value of the {@code module} field. */
-    @NativeType("CXModule")
-    public long module() { return nmodule(address()); }
+    public @NativeType("CXModule") long module() { return nmodule(address()); }
     /** @return a {@link CXIdxLoc} view of the {@code loc} field. */
     public CXIdxLoc loc() { return nloc(address()); }
     /** @return the value of the {@code isImplicit} field. */
-    @NativeType("int")
-    public boolean isImplicit() { return nisImplicit(address()) != 0; }
+    public @NativeType("int") boolean isImplicit() { return nisImplicit(address()) != 0; }
 
     // -----------------------------------
 
@@ -119,13 +117,13 @@ public class CXIdxImportedASTFileInfo extends Struct<CXIdxImportedASTFileInfo> {
 
     // -----------------------------------
 
-    /** Unsafe version of {@link #file}. */
+    /** Unsafe version of {@link #file() file}. */
     public static long nfile(long struct) { return memGetAddress(struct + CXIdxImportedASTFileInfo.FILE); }
-    /** Unsafe version of {@link #module}. */
+    /** Unsafe version of {@link #module() module}. */
     public static long nmodule(long struct) { return memGetAddress(struct + CXIdxImportedASTFileInfo.MODULE); }
-    /** Unsafe version of {@link #loc}. */
+    /** Unsafe version of {@link #loc() loc}. */
     public static CXIdxLoc nloc(long struct) { return CXIdxLoc.create(struct + CXIdxImportedASTFileInfo.LOC); }
-    /** Unsafe version of {@link #isImplicit}. */
+    /** Unsafe version of {@link #isImplicit() isImplicit}. */
     public static int nisImplicit(long struct) { return memGetInt(struct + CXIdxImportedASTFileInfo.ISIMPLICIT); }
 
     // -----------------------------------
@@ -172,16 +170,13 @@ public class CXIdxImportedASTFileInfo extends Struct<CXIdxImportedASTFileInfo> {
         }
 
         /** @return the value of the {@code file} field. */
-        @NativeType("CXFile")
-        public long file() { return CXIdxImportedASTFileInfo.nfile(address()); }
+        public @NativeType("CXFile") long file() { return CXIdxImportedASTFileInfo.nfile(address()); }
         /** @return the value of the {@code module} field. */
-        @NativeType("CXModule")
-        public long module() { return CXIdxImportedASTFileInfo.nmodule(address()); }
+        public @NativeType("CXModule") long module() { return CXIdxImportedASTFileInfo.nmodule(address()); }
         /** @return a {@link CXIdxLoc} view of the {@code loc} field. */
         public CXIdxLoc loc() { return CXIdxImportedASTFileInfo.nloc(address()); }
         /** @return the value of the {@code isImplicit} field. */
-        @NativeType("int")
-        public boolean isImplicit() { return CXIdxImportedASTFileInfo.nisImplicit(address()) != 0; }
+        public @NativeType("int") boolean isImplicit() { return CXIdxImportedASTFileInfo.nisImplicit(address()) != 0; }
 
     }
 

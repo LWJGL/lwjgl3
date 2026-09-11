@@ -13,7 +13,6 @@ import org.lwjgl.*;
 import org.lwjgl.system.*;
 
 import static org.lwjgl.system.MemoryUtil.*;
-import static org.lwjgl.system.MemoryStack.*;
 
 /**
  * <pre><code>
@@ -44,7 +43,7 @@ public class VkCopyMemoryToAccelerationStructureInfoKHR extends Struct<VkCopyMem
     static {
         VkDeviceOrHostAddressConstKHR.createSafe(NULL);
 
-        Layout layout = __struct(
+        var layout = __struct(
             __member(4),
             __member(POINTER_SIZE),
             __member(VkDeviceOrHostAddressConstKHR.SIZEOF, VkDeviceOrHostAddressConstKHR.ALIGNOF),
@@ -78,26 +77,23 @@ public class VkCopyMemoryToAccelerationStructureInfoKHR extends Struct<VkCopyMem
      * <p>The created instance holds a strong reference to the container object.</p>
      */
     public VkCopyMemoryToAccelerationStructureInfoKHR(ByteBuffer container) {
-        super(memAddress(container), __checkContainer(container, SIZEOF));
+        __checkContainer(container, SIZEOF);
+        super(memAddress(container), container);
     }
 
     @Override
     public int sizeof() { return SIZEOF; }
 
     /** @return the value of the {@code sType} field. */
-    @NativeType("VkStructureType")
-    public int sType() { return nsType(address()); }
+    public @NativeType("VkStructureType") int sType() { return nsType(address()); }
     /** @return the value of the {@code pNext} field. */
-    @NativeType("void const *")
-    public long pNext() { return npNext(address()); }
+    public @NativeType("void const *") long pNext() { return npNext(address()); }
     /** @return a {@link VkDeviceOrHostAddressConstKHR} view of the {@code src} field. */
     public VkDeviceOrHostAddressConstKHR src() { return nsrc(address()); }
     /** @return the value of the {@code dst} field. */
-    @NativeType("VkAccelerationStructureKHR")
-    public long dst() { return ndst(address()); }
+    public @NativeType("VkAccelerationStructureKHR") long dst() { return ndst(address()); }
     /** @return the value of the {@code mode} field. */
-    @NativeType("VkCopyAccelerationStructureModeKHR")
-    public int mode() { return nmode(address()); }
+    public @NativeType("VkCopyAccelerationStructureModeKHR") int mode() { return nmode(address()); }
 
     /** Sets the specified value to the {@code sType} field. */
     public VkCopyMemoryToAccelerationStructureInfoKHR sType(@NativeType("VkStructureType") int value) { nsType(address(), value); return this; }
@@ -127,7 +123,6 @@ public class VkCopyMemoryToAccelerationStructureInfoKHR extends Struct<VkCopyMem
         src(src);
         dst(dst);
         mode(mode);
-
         return this;
     }
 
@@ -157,7 +152,7 @@ public class VkCopyMemoryToAccelerationStructureInfoKHR extends Struct<VkCopyMem
 
     /** Returns a new {@code VkCopyMemoryToAccelerationStructureInfoKHR} instance allocated with {@link BufferUtils}. */
     public static VkCopyMemoryToAccelerationStructureInfoKHR create() {
-        ByteBuffer container = BufferUtils.createByteBuffer(SIZEOF);
+        var container = BufferUtils.createByteBuffer(SIZEOF);
         return new VkCopyMemoryToAccelerationStructureInfoKHR(memAddress(container), container);
     }
 
@@ -195,7 +190,7 @@ public class VkCopyMemoryToAccelerationStructureInfoKHR extends Struct<VkCopyMem
      * @param capacity the buffer capacity
      */
     public static VkCopyMemoryToAccelerationStructureInfoKHR.Buffer create(int capacity) {
-        ByteBuffer container = __create(capacity, SIZEOF);
+        var container = __create(capacity, SIZEOF);
         return new Buffer(memAddress(container), container, -1, 0, capacity, capacity);
     }
 
@@ -254,15 +249,15 @@ public class VkCopyMemoryToAccelerationStructureInfoKHR extends Struct<VkCopyMem
 
     // -----------------------------------
 
-    /** Unsafe version of {@link #sType}. */
+    /** Unsafe version of {@link #sType() sType}. */
     public static int nsType(long struct) { return memGetInt(struct + VkCopyMemoryToAccelerationStructureInfoKHR.STYPE); }
-    /** Unsafe version of {@link #pNext}. */
+    /** Unsafe version of {@link #pNext() pNext}. */
     public static long npNext(long struct) { return memGetAddress(struct + VkCopyMemoryToAccelerationStructureInfoKHR.PNEXT); }
-    /** Unsafe version of {@link #src}. */
+    /** Unsafe version of {@link #src() src}. */
     public static VkDeviceOrHostAddressConstKHR nsrc(long struct) { return VkDeviceOrHostAddressConstKHR.create(struct + VkCopyMemoryToAccelerationStructureInfoKHR.SRC); }
-    /** Unsafe version of {@link #dst}. */
+    /** Unsafe version of {@link #dst() dst}. */
     public static long ndst(long struct) { return memGetLong(struct + VkCopyMemoryToAccelerationStructureInfoKHR.DST); }
-    /** Unsafe version of {@link #mode}. */
+    /** Unsafe version of {@link #mode() mode}. */
     public static int nmode(long struct) { return memGetInt(struct + VkCopyMemoryToAccelerationStructureInfoKHR.MODE); }
 
     /** Unsafe version of {@link #sType(int) sType}. */
@@ -320,19 +315,15 @@ public class VkCopyMemoryToAccelerationStructureInfoKHR extends Struct<VkCopyMem
         }
 
         /** @return the value of the {@code sType} field. */
-        @NativeType("VkStructureType")
-        public int sType() { return VkCopyMemoryToAccelerationStructureInfoKHR.nsType(address()); }
+        public @NativeType("VkStructureType") int sType() { return VkCopyMemoryToAccelerationStructureInfoKHR.nsType(address()); }
         /** @return the value of the {@code pNext} field. */
-        @NativeType("void const *")
-        public long pNext() { return VkCopyMemoryToAccelerationStructureInfoKHR.npNext(address()); }
+        public @NativeType("void const *") long pNext() { return VkCopyMemoryToAccelerationStructureInfoKHR.npNext(address()); }
         /** @return a {@link VkDeviceOrHostAddressConstKHR} view of the {@code src} field. */
         public VkDeviceOrHostAddressConstKHR src() { return VkCopyMemoryToAccelerationStructureInfoKHR.nsrc(address()); }
         /** @return the value of the {@code dst} field. */
-        @NativeType("VkAccelerationStructureKHR")
-        public long dst() { return VkCopyMemoryToAccelerationStructureInfoKHR.ndst(address()); }
+        public @NativeType("VkAccelerationStructureKHR") long dst() { return VkCopyMemoryToAccelerationStructureInfoKHR.ndst(address()); }
         /** @return the value of the {@code mode} field. */
-        @NativeType("VkCopyAccelerationStructureModeKHR")
-        public int mode() { return VkCopyMemoryToAccelerationStructureInfoKHR.nmode(address()); }
+        public @NativeType("VkCopyAccelerationStructureModeKHR") int mode() { return VkCopyMemoryToAccelerationStructureInfoKHR.nmode(address()); }
 
         /** Sets the specified value to the {@code sType} field. */
         public VkCopyMemoryToAccelerationStructureInfoKHR.Buffer sType(@NativeType("VkStructureType") int value) { VkCopyMemoryToAccelerationStructureInfoKHR.nsType(address(), value); return this; }

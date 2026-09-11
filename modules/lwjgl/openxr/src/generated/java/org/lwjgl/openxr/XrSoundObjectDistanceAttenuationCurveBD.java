@@ -14,7 +14,6 @@ import org.lwjgl.system.*;
 
 import static org.lwjgl.system.Checks.*;
 import static org.lwjgl.system.MemoryUtil.*;
-import static org.lwjgl.system.MemoryStack.*;
 
 /**
  * <pre><code>
@@ -41,7 +40,7 @@ public class XrSoundObjectDistanceAttenuationCurveBD extends Struct<XrSoundObjec
         CURVEPOINTS;
 
     static {
-        Layout layout = __struct(
+        var layout = __struct(
             __member(4),
             __member(POINTER_SIZE),
             __member(4),
@@ -73,24 +72,21 @@ public class XrSoundObjectDistanceAttenuationCurveBD extends Struct<XrSoundObjec
      * <p>The created instance holds a strong reference to the container object.</p>
      */
     public XrSoundObjectDistanceAttenuationCurveBD(ByteBuffer container) {
-        super(memAddress(container), __checkContainer(container, SIZEOF));
+        __checkContainer(container, SIZEOF);
+        super(memAddress(container), container);
     }
 
     @Override
     public int sizeof() { return SIZEOF; }
 
     /** @return the value of the {@code type} field. */
-    @NativeType("XrStructureType")
-    public int type() { return ntype(address()); }
+    public @NativeType("XrStructureType") int type() { return ntype(address()); }
     /** @return the value of the {@code next} field. */
-    @NativeType("void const *")
-    public long next() { return nnext(address()); }
+    public @NativeType("void const *") long next() { return nnext(address()); }
     /** @return the value of the {@code curvePointCount} field. */
-    @NativeType("uint32_t")
-    public int curvePointCount() { return ncurvePointCount(address()); }
+    public @NativeType("uint32_t") int curvePointCount() { return ncurvePointCount(address()); }
     /** @return a {@link XrAttenuationCurvePointBD.Buffer} view of the struct array pointed to by the {@code curvePoints} field. */
-    @NativeType("XrAttenuationCurvePointBD *")
-    public XrAttenuationCurvePointBD.Buffer curvePoints() { return ncurvePoints(address()); }
+    public @NativeType("XrAttenuationCurvePointBD *") XrAttenuationCurvePointBD.Buffer curvePoints() { return ncurvePoints(address()); }
 
     /** Sets the specified value to the {@code type} field. */
     public XrSoundObjectDistanceAttenuationCurveBD type(@NativeType("XrStructureType") int value) { ntype(address(), value); return this; }
@@ -110,7 +106,6 @@ public class XrSoundObjectDistanceAttenuationCurveBD extends Struct<XrSoundObjec
         type(type);
         next(next);
         curvePoints(curvePoints);
-
         return this;
     }
 
@@ -140,7 +135,7 @@ public class XrSoundObjectDistanceAttenuationCurveBD extends Struct<XrSoundObjec
 
     /** Returns a new {@code XrSoundObjectDistanceAttenuationCurveBD} instance allocated with {@link BufferUtils}. */
     public static XrSoundObjectDistanceAttenuationCurveBD create() {
-        ByteBuffer container = BufferUtils.createByteBuffer(SIZEOF);
+        var container = BufferUtils.createByteBuffer(SIZEOF);
         return new XrSoundObjectDistanceAttenuationCurveBD(memAddress(container), container);
     }
 
@@ -178,7 +173,7 @@ public class XrSoundObjectDistanceAttenuationCurveBD extends Struct<XrSoundObjec
      * @param capacity the buffer capacity
      */
     public static XrSoundObjectDistanceAttenuationCurveBD.Buffer create(int capacity) {
-        ByteBuffer container = __create(capacity, SIZEOF);
+        var container = __create(capacity, SIZEOF);
         return new Buffer(memAddress(container), container, -1, 0, capacity, capacity);
     }
 
@@ -237,13 +232,13 @@ public class XrSoundObjectDistanceAttenuationCurveBD extends Struct<XrSoundObjec
 
     // -----------------------------------
 
-    /** Unsafe version of {@link #type}. */
+    /** Unsafe version of {@link #type() type}. */
     public static int ntype(long struct) { return memGetInt(struct + XrSoundObjectDistanceAttenuationCurveBD.TYPE); }
-    /** Unsafe version of {@link #next}. */
+    /** Unsafe version of {@link #next() next}. */
     public static long nnext(long struct) { return memGetAddress(struct + XrSoundObjectDistanceAttenuationCurveBD.NEXT); }
-    /** Unsafe version of {@link #curvePointCount}. */
+    /** Unsafe version of {@link #curvePointCount() curvePointCount}. */
     public static int ncurvePointCount(long struct) { return memGetInt(struct + XrSoundObjectDistanceAttenuationCurveBD.CURVEPOINTCOUNT); }
-    /** Unsafe version of {@link #curvePoints}. */
+    /** Unsafe version of {@link #curvePoints() curvePoints}. */
     public static XrAttenuationCurvePointBD.Buffer ncurvePoints(long struct) { return XrAttenuationCurvePointBD.create(memGetAddress(struct + XrSoundObjectDistanceAttenuationCurveBD.CURVEPOINTS), ncurvePointCount(struct)); }
 
     /** Unsafe version of {@link #type(int) type}. */
@@ -253,7 +248,10 @@ public class XrSoundObjectDistanceAttenuationCurveBD extends Struct<XrSoundObjec
     /** Sets the specified value to the {@code curvePointCount} field of the specified {@code struct}. */
     public static void ncurvePointCount(long struct, int value) { memPutInt(struct + XrSoundObjectDistanceAttenuationCurveBD.CURVEPOINTCOUNT, value); }
     /** Unsafe version of {@link #curvePoints(XrAttenuationCurvePointBD.Buffer) curvePoints}. */
-    public static void ncurvePoints(long struct, XrAttenuationCurvePointBD.Buffer value) { memPutAddress(struct + XrSoundObjectDistanceAttenuationCurveBD.CURVEPOINTS, value.address()); ncurvePointCount(struct, value.remaining()); }
+    public static void ncurvePoints(long struct, XrAttenuationCurvePointBD.Buffer value) {
+        memPutAddress(struct + XrSoundObjectDistanceAttenuationCurveBD.CURVEPOINTS, value.address());
+        ncurvePointCount(struct, value.remaining());
+    }
 
     /**
      * Validates pointer members that should not be {@code NULL}.
@@ -308,17 +306,13 @@ public class XrSoundObjectDistanceAttenuationCurveBD extends Struct<XrSoundObjec
         }
 
         /** @return the value of the {@code type} field. */
-        @NativeType("XrStructureType")
-        public int type() { return XrSoundObjectDistanceAttenuationCurveBD.ntype(address()); }
+        public @NativeType("XrStructureType") int type() { return XrSoundObjectDistanceAttenuationCurveBD.ntype(address()); }
         /** @return the value of the {@code next} field. */
-        @NativeType("void const *")
-        public long next() { return XrSoundObjectDistanceAttenuationCurveBD.nnext(address()); }
+        public @NativeType("void const *") long next() { return XrSoundObjectDistanceAttenuationCurveBD.nnext(address()); }
         /** @return the value of the {@code curvePointCount} field. */
-        @NativeType("uint32_t")
-        public int curvePointCount() { return XrSoundObjectDistanceAttenuationCurveBD.ncurvePointCount(address()); }
+        public @NativeType("uint32_t") int curvePointCount() { return XrSoundObjectDistanceAttenuationCurveBD.ncurvePointCount(address()); }
         /** @return a {@link XrAttenuationCurvePointBD.Buffer} view of the struct array pointed to by the {@code curvePoints} field. */
-        @NativeType("XrAttenuationCurvePointBD *")
-        public XrAttenuationCurvePointBD.Buffer curvePoints() { return XrSoundObjectDistanceAttenuationCurveBD.ncurvePoints(address()); }
+        public @NativeType("XrAttenuationCurvePointBD *") XrAttenuationCurvePointBD.Buffer curvePoints() { return XrSoundObjectDistanceAttenuationCurveBD.ncurvePoints(address()); }
 
         /** Sets the specified value to the {@code type} field. */
         public XrSoundObjectDistanceAttenuationCurveBD.Buffer type(@NativeType("XrStructureType") int value) { XrSoundObjectDistanceAttenuationCurveBD.ntype(address(), value); return this; }

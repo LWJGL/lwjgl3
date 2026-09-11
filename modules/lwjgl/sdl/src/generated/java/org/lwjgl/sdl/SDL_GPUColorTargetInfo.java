@@ -14,7 +14,6 @@ import org.lwjgl.system.*;
 
 import static org.lwjgl.system.Checks.*;
 import static org.lwjgl.system.MemoryUtil.*;
-import static org.lwjgl.system.MemoryStack.*;
 
 /**
  * <pre><code>
@@ -61,7 +60,7 @@ public class SDL_GPUColorTargetInfo extends Struct<SDL_GPUColorTargetInfo> imple
     static {
         SDL_FColor.createSafe(NULL);
 
-        Layout layout = __struct(
+        var layout = __struct(
             __member(POINTER_SIZE),
             __member(4),
             __member(4),
@@ -111,44 +110,35 @@ public class SDL_GPUColorTargetInfo extends Struct<SDL_GPUColorTargetInfo> imple
      * <p>The created instance holds a strong reference to the container object.</p>
      */
     public SDL_GPUColorTargetInfo(ByteBuffer container) {
-        super(memAddress(container), __checkContainer(container, SIZEOF));
+        __checkContainer(container, SIZEOF);
+        super(memAddress(container), container);
     }
 
     @Override
     public int sizeof() { return SIZEOF; }
 
     /** @return the value of the {@code texture} field. */
-    @NativeType("SDL_GPUTexture *")
-    public long texture() { return ntexture(address()); }
+    public @NativeType("SDL_GPUTexture *") long texture() { return ntexture(address()); }
     /** @return the value of the {@code mip_level} field. */
-    @NativeType("Uint32")
-    public int mip_level() { return nmip_level(address()); }
+    public @NativeType("Uint32") int mip_level() { return nmip_level(address()); }
     /** @return the value of the {@code layer_or_depth_plane} field. */
-    @NativeType("Uint32")
-    public int layer_or_depth_plane() { return nlayer_or_depth_plane(address()); }
+    public @NativeType("Uint32") int layer_or_depth_plane() { return nlayer_or_depth_plane(address()); }
     /** @return a {@link SDL_FColor} view of the {@code clear_color} field. */
     public SDL_FColor clear_color() { return nclear_color(address()); }
     /** @return the value of the {@code load_op} field. */
-    @NativeType("SDL_GPULoadOp")
-    public int load_op() { return nload_op(address()); }
+    public @NativeType("SDL_GPULoadOp") int load_op() { return nload_op(address()); }
     /** @return the value of the {@code store_op} field. */
-    @NativeType("SDL_GPUStoreOp")
-    public int store_op() { return nstore_op(address()); }
+    public @NativeType("SDL_GPUStoreOp") int store_op() { return nstore_op(address()); }
     /** @return the value of the {@code resolve_texture} field. */
-    @NativeType("SDL_GPUTexture *")
-    public long resolve_texture() { return nresolve_texture(address()); }
+    public @NativeType("SDL_GPUTexture *") long resolve_texture() { return nresolve_texture(address()); }
     /** @return the value of the {@code resolve_mip_level} field. */
-    @NativeType("Uint32")
-    public int resolve_mip_level() { return nresolve_mip_level(address()); }
+    public @NativeType("Uint32") int resolve_mip_level() { return nresolve_mip_level(address()); }
     /** @return the value of the {@code resolve_layer} field. */
-    @NativeType("Uint32")
-    public int resolve_layer() { return nresolve_layer(address()); }
+    public @NativeType("Uint32") int resolve_layer() { return nresolve_layer(address()); }
     /** @return the value of the {@code cycle} field. */
-    @NativeType("bool")
-    public boolean cycle() { return ncycle(address()); }
+    public @NativeType("bool") boolean cycle() { return ncycle(address()); }
     /** @return the value of the {@code cycle_resolve_texture} field. */
-    @NativeType("bool")
-    public boolean cycle_resolve_texture() { return ncycle_resolve_texture(address()); }
+    public @NativeType("bool") boolean cycle_resolve_texture() { return ncycle_resolve_texture(address()); }
 
     /** Sets the specified value to the {@code texture} field. */
     public SDL_GPUColorTargetInfo texture(@NativeType("SDL_GPUTexture *") long value) { ntexture(address(), value); return this; }
@@ -200,7 +190,6 @@ public class SDL_GPUColorTargetInfo extends Struct<SDL_GPUColorTargetInfo> imple
         resolve_layer(resolve_layer);
         cycle(cycle);
         cycle_resolve_texture(cycle_resolve_texture);
-
         return this;
     }
 
@@ -230,7 +219,7 @@ public class SDL_GPUColorTargetInfo extends Struct<SDL_GPUColorTargetInfo> imple
 
     /** Returns a new {@code SDL_GPUColorTargetInfo} instance allocated with {@link BufferUtils}. */
     public static SDL_GPUColorTargetInfo create() {
-        ByteBuffer container = BufferUtils.createByteBuffer(SIZEOF);
+        var container = BufferUtils.createByteBuffer(SIZEOF);
         return new SDL_GPUColorTargetInfo(memAddress(container), container);
     }
 
@@ -268,7 +257,7 @@ public class SDL_GPUColorTargetInfo extends Struct<SDL_GPUColorTargetInfo> imple
      * @param capacity the buffer capacity
      */
     public static SDL_GPUColorTargetInfo.Buffer create(int capacity) {
-        ByteBuffer container = __create(capacity, SIZEOF);
+        var container = __create(capacity, SIZEOF);
         return new Buffer(memAddress(container), container, -1, 0, capacity, capacity);
     }
 
@@ -327,27 +316,27 @@ public class SDL_GPUColorTargetInfo extends Struct<SDL_GPUColorTargetInfo> imple
 
     // -----------------------------------
 
-    /** Unsafe version of {@link #texture}. */
+    /** Unsafe version of {@link #texture() texture}. */
     public static long ntexture(long struct) { return memGetAddress(struct + SDL_GPUColorTargetInfo.TEXTURE); }
-    /** Unsafe version of {@link #mip_level}. */
+    /** Unsafe version of {@link #mip_level() mip_level}. */
     public static int nmip_level(long struct) { return memGetInt(struct + SDL_GPUColorTargetInfo.MIP_LEVEL); }
-    /** Unsafe version of {@link #layer_or_depth_plane}. */
+    /** Unsafe version of {@link #layer_or_depth_plane() layer_or_depth_plane}. */
     public static int nlayer_or_depth_plane(long struct) { return memGetInt(struct + SDL_GPUColorTargetInfo.LAYER_OR_DEPTH_PLANE); }
-    /** Unsafe version of {@link #clear_color}. */
+    /** Unsafe version of {@link #clear_color() clear_color}. */
     public static SDL_FColor nclear_color(long struct) { return SDL_FColor.create(struct + SDL_GPUColorTargetInfo.CLEAR_COLOR); }
-    /** Unsafe version of {@link #load_op}. */
+    /** Unsafe version of {@link #load_op() load_op}. */
     public static int nload_op(long struct) { return memGetInt(struct + SDL_GPUColorTargetInfo.LOAD_OP); }
-    /** Unsafe version of {@link #store_op}. */
+    /** Unsafe version of {@link #store_op() store_op}. */
     public static int nstore_op(long struct) { return memGetInt(struct + SDL_GPUColorTargetInfo.STORE_OP); }
-    /** Unsafe version of {@link #resolve_texture}. */
+    /** Unsafe version of {@link #resolve_texture() resolve_texture}. */
     public static long nresolve_texture(long struct) { return memGetAddress(struct + SDL_GPUColorTargetInfo.RESOLVE_TEXTURE); }
-    /** Unsafe version of {@link #resolve_mip_level}. */
+    /** Unsafe version of {@link #resolve_mip_level() resolve_mip_level}. */
     public static int nresolve_mip_level(long struct) { return memGetInt(struct + SDL_GPUColorTargetInfo.RESOLVE_MIP_LEVEL); }
-    /** Unsafe version of {@link #resolve_layer}. */
+    /** Unsafe version of {@link #resolve_layer() resolve_layer}. */
     public static int nresolve_layer(long struct) { return memGetInt(struct + SDL_GPUColorTargetInfo.RESOLVE_LAYER); }
-    /** Unsafe version of {@link #cycle}. */
+    /** Unsafe version of {@link #cycle() cycle}. */
     public static boolean ncycle(long struct) { return memGetByte(struct + SDL_GPUColorTargetInfo.CYCLE) != 0; }
-    /** Unsafe version of {@link #cycle_resolve_texture}. */
+    /** Unsafe version of {@link #cycle_resolve_texture() cycle_resolve_texture}. */
     public static boolean ncycle_resolve_texture(long struct) { return memGetByte(struct + SDL_GPUColorTargetInfo.CYCLE_RESOLVE_TEXTURE) != 0; }
     static byte npadding1(long struct) { return memGetByte(struct + SDL_GPUColorTargetInfo.PADDING1); }
     static byte npadding2(long struct) { return memGetByte(struct + SDL_GPUColorTargetInfo.PADDING2); }
@@ -430,37 +419,27 @@ public class SDL_GPUColorTargetInfo extends Struct<SDL_GPUColorTargetInfo> imple
         }
 
         /** @return the value of the {@code texture} field. */
-        @NativeType("SDL_GPUTexture *")
-        public long texture() { return SDL_GPUColorTargetInfo.ntexture(address()); }
+        public @NativeType("SDL_GPUTexture *") long texture() { return SDL_GPUColorTargetInfo.ntexture(address()); }
         /** @return the value of the {@code mip_level} field. */
-        @NativeType("Uint32")
-        public int mip_level() { return SDL_GPUColorTargetInfo.nmip_level(address()); }
+        public @NativeType("Uint32") int mip_level() { return SDL_GPUColorTargetInfo.nmip_level(address()); }
         /** @return the value of the {@code layer_or_depth_plane} field. */
-        @NativeType("Uint32")
-        public int layer_or_depth_plane() { return SDL_GPUColorTargetInfo.nlayer_or_depth_plane(address()); }
+        public @NativeType("Uint32") int layer_or_depth_plane() { return SDL_GPUColorTargetInfo.nlayer_or_depth_plane(address()); }
         /** @return a {@link SDL_FColor} view of the {@code clear_color} field. */
         public SDL_FColor clear_color() { return SDL_GPUColorTargetInfo.nclear_color(address()); }
         /** @return the value of the {@code load_op} field. */
-        @NativeType("SDL_GPULoadOp")
-        public int load_op() { return SDL_GPUColorTargetInfo.nload_op(address()); }
+        public @NativeType("SDL_GPULoadOp") int load_op() { return SDL_GPUColorTargetInfo.nload_op(address()); }
         /** @return the value of the {@code store_op} field. */
-        @NativeType("SDL_GPUStoreOp")
-        public int store_op() { return SDL_GPUColorTargetInfo.nstore_op(address()); }
+        public @NativeType("SDL_GPUStoreOp") int store_op() { return SDL_GPUColorTargetInfo.nstore_op(address()); }
         /** @return the value of the {@code resolve_texture} field. */
-        @NativeType("SDL_GPUTexture *")
-        public long resolve_texture() { return SDL_GPUColorTargetInfo.nresolve_texture(address()); }
+        public @NativeType("SDL_GPUTexture *") long resolve_texture() { return SDL_GPUColorTargetInfo.nresolve_texture(address()); }
         /** @return the value of the {@code resolve_mip_level} field. */
-        @NativeType("Uint32")
-        public int resolve_mip_level() { return SDL_GPUColorTargetInfo.nresolve_mip_level(address()); }
+        public @NativeType("Uint32") int resolve_mip_level() { return SDL_GPUColorTargetInfo.nresolve_mip_level(address()); }
         /** @return the value of the {@code resolve_layer} field. */
-        @NativeType("Uint32")
-        public int resolve_layer() { return SDL_GPUColorTargetInfo.nresolve_layer(address()); }
+        public @NativeType("Uint32") int resolve_layer() { return SDL_GPUColorTargetInfo.nresolve_layer(address()); }
         /** @return the value of the {@code cycle} field. */
-        @NativeType("bool")
-        public boolean cycle() { return SDL_GPUColorTargetInfo.ncycle(address()); }
+        public @NativeType("bool") boolean cycle() { return SDL_GPUColorTargetInfo.ncycle(address()); }
         /** @return the value of the {@code cycle_resolve_texture} field. */
-        @NativeType("bool")
-        public boolean cycle_resolve_texture() { return SDL_GPUColorTargetInfo.ncycle_resolve_texture(address()); }
+        public @NativeType("bool") boolean cycle_resolve_texture() { return SDL_GPUColorTargetInfo.ncycle_resolve_texture(address()); }
 
         /** Sets the specified value to the {@code texture} field. */
         public SDL_GPUColorTargetInfo.Buffer texture(@NativeType("SDL_GPUTexture *") long value) { SDL_GPUColorTargetInfo.ntexture(address(), value); return this; }

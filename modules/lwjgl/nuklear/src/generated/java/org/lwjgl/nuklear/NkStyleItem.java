@@ -11,9 +11,11 @@ import java.nio.*;
 
 import org.lwjgl.*;
 import org.lwjgl.system.*;
+import org.lwjgl.system.Struct;
+import org.lwjgl.system.ffm.*;
 
 import static org.lwjgl.system.MemoryUtil.*;
-import static org.lwjgl.system.MemoryStack.*;
+import static org.lwjgl.system.ffm.FFM.*;
 
 /**
  * <pre><code>
@@ -39,7 +41,7 @@ public class NkStyleItem extends Struct<NkStyleItem> implements NativeResource {
     static {
         NkStyleItemData.createSafe(NULL);
 
-        Layout layout = __struct(
+        var layout = __struct(
             __member(4),
             __member(NkStyleItemData.SIZEOF, NkStyleItemData.ALIGNOF)
         );
@@ -50,6 +52,15 @@ public class NkStyleItem extends Struct<NkStyleItem> implements NativeResource {
         TYPE = layout.offsetof(0);
         DATA = layout.offsetof(1);
     }
+
+    /** Native layout model for by-value calls. */
+    public interface FFM {}
+
+    /** The FFM binder for this struct. */
+    public static final StructBinder<FFM> $ = ffmStruct(FFM.class, Nuklear.LazyInit.BINDER_CONFIG)
+        .m("type", uint32_t)
+        .m("data", NkStyleItemData.$)
+        .build();
 
     protected NkStyleItem(long address, @Nullable ByteBuffer container) {
         super(address, container);
@@ -67,18 +78,17 @@ public class NkStyleItem extends Struct<NkStyleItem> implements NativeResource {
      * <p>The created instance holds a strong reference to the container object.</p>
      */
     public NkStyleItem(ByteBuffer container) {
-        super(memAddress(container), __checkContainer(container, SIZEOF));
+        __checkContainer(container, SIZEOF);
+        super(memAddress(container), container);
     }
 
     @Override
     public int sizeof() { return SIZEOF; }
 
     /** @return the value of the {@code type} field. */
-    @NativeType("enum nk_style_item_type")
-    public int type() { return ntype(address()); }
+    public @NativeType("enum nk_style_item_type") int type() { return ntype(address()); }
     /** @return a {@link NkStyleItemData} view of the {@code data} field. */
-    @NativeType("union nk_style_item_data")
-    public NkStyleItemData data() { return ndata(address()); }
+    public @NativeType("union nk_style_item_data") NkStyleItemData data() { return ndata(address()); }
 
     /** Sets the specified value to the {@code type} field. */
     public NkStyleItem type(@NativeType("enum nk_style_item_type") int value) { ntype(address(), value); return this; }
@@ -94,7 +104,6 @@ public class NkStyleItem extends Struct<NkStyleItem> implements NativeResource {
     ) {
         type(type);
         data(data);
-
         return this;
     }
 
@@ -124,7 +133,7 @@ public class NkStyleItem extends Struct<NkStyleItem> implements NativeResource {
 
     /** Returns a new {@code NkStyleItem} instance allocated with {@link BufferUtils}. */
     public static NkStyleItem create() {
-        ByteBuffer container = BufferUtils.createByteBuffer(SIZEOF);
+        var container = BufferUtils.createByteBuffer(SIZEOF);
         return new NkStyleItem(memAddress(container), container);
     }
 
@@ -162,7 +171,7 @@ public class NkStyleItem extends Struct<NkStyleItem> implements NativeResource {
      * @param capacity the buffer capacity
      */
     public static NkStyleItem.Buffer create(int capacity) {
-        ByteBuffer container = __create(capacity, SIZEOF);
+        var container = __create(capacity, SIZEOF);
         return new Buffer(memAddress(container), container, -1, 0, capacity, capacity);
     }
 
@@ -221,9 +230,9 @@ public class NkStyleItem extends Struct<NkStyleItem> implements NativeResource {
 
     // -----------------------------------
 
-    /** Unsafe version of {@link #type}. */
+    /** Unsafe version of {@link #type() type}. */
     public static int ntype(long struct) { return memGetInt(struct + NkStyleItem.TYPE); }
-    /** Unsafe version of {@link #data}. */
+    /** Unsafe version of {@link #data() data}. */
     public static NkStyleItemData ndata(long struct) { return NkStyleItemData.create(struct + NkStyleItem.DATA); }
 
     /** Unsafe version of {@link #type(int) type}. */
@@ -275,11 +284,9 @@ public class NkStyleItem extends Struct<NkStyleItem> implements NativeResource {
         }
 
         /** @return the value of the {@code type} field. */
-        @NativeType("enum nk_style_item_type")
-        public int type() { return NkStyleItem.ntype(address()); }
+        public @NativeType("enum nk_style_item_type") int type() { return NkStyleItem.ntype(address()); }
         /** @return a {@link NkStyleItemData} view of the {@code data} field. */
-        @NativeType("union nk_style_item_data")
-        public NkStyleItemData data() { return NkStyleItem.ndata(address()); }
+        public @NativeType("union nk_style_item_data") NkStyleItemData data() { return NkStyleItem.ndata(address()); }
 
         /** Sets the specified value to the {@code type} field. */
         public NkStyleItem.Buffer type(@NativeType("enum nk_style_item_type") int value) { NkStyleItem.ntype(address(), value); return this; }

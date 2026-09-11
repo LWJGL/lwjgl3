@@ -7,15 +7,26 @@ package org.lwjgl.vulkan;
 
 import org.jspecify.annotations.*;
 
+import java.lang.foreign.*;
 import java.nio.*;
 
 import org.lwjgl.system.*;
+import org.lwjgl.system.ffm.*;
 
 import static org.lwjgl.system.Checks.*;
-import static org.lwjgl.system.JNI.*;
 import static org.lwjgl.system.MemoryUtil.*;
+import static org.lwjgl.system.ffm.FFM.*;
 
 public class EXTCalibratedTimestamps {
+
+    public static final Binding $ = ffmGenerate(Binding.class, VK.LIBRARY_CONFIG);
+
+    @FFMFunctionAddress
+    @FFMPrefix("vk")
+    public interface Binding {
+        int GetPhysicalDeviceCalibrateableTimeDomainsEXT(MemorySegment __functionAddress, @FFMPointer long physicalDevice, @FFMPointer long pTimeDomainCount, @FFMNullable @FFMPointer long pTimeDomains);
+        int GetCalibratedTimestampsEXT(MemorySegment __functionAddress, @FFMPointer long device, @FFMUnsigned int timestampCount, @FFMPointer long pTimestampInfos, @FFMPointer long pTimestamps, @FFMPointer long pMaxDeviation);
+    }
 
     public static final int VK_EXT_CALIBRATED_TIMESTAMPS_SPEC_VERSION = 2;
 
@@ -37,16 +48,12 @@ public class EXTCalibratedTimestamps {
 
     /** {@code VkResult vkGetPhysicalDeviceCalibrateableTimeDomainsEXT(VkPhysicalDevice physicalDevice, uint32_t * pTimeDomainCount, VkTimeDomainKHR * pTimeDomains)} */
     public static int nvkGetPhysicalDeviceCalibrateableTimeDomainsEXT(VkPhysicalDevice physicalDevice, long pTimeDomainCount, long pTimeDomains) {
-        long __functionAddress = physicalDevice.getCapabilities().vkGetPhysicalDeviceCalibrateableTimeDomainsEXT;
-        if (CHECKS) {
-            check(__functionAddress);
-        }
-        return callPPPI(physicalDevice.address(), pTimeDomainCount, pTimeDomains, __functionAddress);
+        var __functionAddress = physicalDevice.capabilities().vkGetPhysicalDeviceCalibrateableTimeDomainsEXT;
+        return $.GetPhysicalDeviceCalibrateableTimeDomainsEXT(__functionAddress, physicalDevice.address(), pTimeDomainCount, pTimeDomains);
     }
 
     /** {@code VkResult vkGetPhysicalDeviceCalibrateableTimeDomainsEXT(VkPhysicalDevice physicalDevice, uint32_t * pTimeDomainCount, VkTimeDomainKHR * pTimeDomains)} */
-    @NativeType("VkResult")
-    public static int vkGetPhysicalDeviceCalibrateableTimeDomainsEXT(VkPhysicalDevice physicalDevice, @NativeType("uint32_t *") IntBuffer pTimeDomainCount, @NativeType("VkTimeDomainKHR *") @Nullable IntBuffer pTimeDomains) {
+    public static @NativeType("VkResult") int vkGetPhysicalDeviceCalibrateableTimeDomainsEXT(VkPhysicalDevice physicalDevice, @NativeType("uint32_t *") IntBuffer pTimeDomainCount, @Nullable @NativeType("VkTimeDomainKHR *") IntBuffer pTimeDomains) {
         if (CHECKS) {
             check(pTimeDomainCount, 1);
             checkSafe(pTimeDomains, pTimeDomainCount.get(pTimeDomainCount.position()));
@@ -58,45 +65,17 @@ public class EXTCalibratedTimestamps {
 
     /** {@code VkResult vkGetCalibratedTimestampsEXT(VkDevice device, uint32_t timestampCount, VkCalibratedTimestampInfoKHR const * pTimestampInfos, uint64_t * pTimestamps, uint64_t * pMaxDeviation)} */
     public static int nvkGetCalibratedTimestampsEXT(VkDevice device, int timestampCount, long pTimestampInfos, long pTimestamps, long pMaxDeviation) {
-        long __functionAddress = device.getCapabilities().vkGetCalibratedTimestampsEXT;
-        if (CHECKS) {
-            check(__functionAddress);
-        }
-        return callPPPPI(device.address(), timestampCount, pTimestampInfos, pTimestamps, pMaxDeviation, __functionAddress);
+        var __functionAddress = device.capabilities().vkGetCalibratedTimestampsEXT;
+        return $.GetCalibratedTimestampsEXT(__functionAddress, device.address(), timestampCount, pTimestampInfos, pTimestamps, pMaxDeviation);
     }
 
     /** {@code VkResult vkGetCalibratedTimestampsEXT(VkDevice device, uint32_t timestampCount, VkCalibratedTimestampInfoKHR const * pTimestampInfos, uint64_t * pTimestamps, uint64_t * pMaxDeviation)} */
-    @NativeType("VkResult")
-    public static int vkGetCalibratedTimestampsEXT(VkDevice device, @NativeType("VkCalibratedTimestampInfoKHR const *") VkCalibratedTimestampInfoKHR.Buffer pTimestampInfos, @NativeType("uint64_t *") LongBuffer pTimestamps, @NativeType("uint64_t *") LongBuffer pMaxDeviation) {
+    public static @NativeType("VkResult") int vkGetCalibratedTimestampsEXT(VkDevice device, @NativeType("VkCalibratedTimestampInfoKHR const *") VkCalibratedTimestampInfoKHR.Buffer pTimestampInfos, @NativeType("uint64_t *") LongBuffer pTimestamps, @NativeType("uint64_t *") LongBuffer pMaxDeviation) {
         if (CHECKS) {
             check(pTimestamps, pTimestampInfos.remaining());
             check(pMaxDeviation, 1);
         }
         return nvkGetCalibratedTimestampsEXT(device, pTimestampInfos.remaining(), pTimestampInfos.address(), memAddress(pTimestamps), memAddress(pMaxDeviation));
-    }
-
-    /** {@code VkResult vkGetPhysicalDeviceCalibrateableTimeDomainsEXT(VkPhysicalDevice physicalDevice, uint32_t * pTimeDomainCount, VkTimeDomainKHR * pTimeDomains)} */
-    @NativeType("VkResult")
-    public static int vkGetPhysicalDeviceCalibrateableTimeDomainsEXT(VkPhysicalDevice physicalDevice, @NativeType("uint32_t *") int[] pTimeDomainCount, @NativeType("VkTimeDomainKHR *") int @Nullable [] pTimeDomains) {
-        long __functionAddress = physicalDevice.getCapabilities().vkGetPhysicalDeviceCalibrateableTimeDomainsEXT;
-        if (CHECKS) {
-            check(__functionAddress);
-            check(pTimeDomainCount, 1);
-            checkSafe(pTimeDomains, pTimeDomainCount[0]);
-        }
-        return callPPPI(physicalDevice.address(), pTimeDomainCount, pTimeDomains, __functionAddress);
-    }
-
-    /** {@code VkResult vkGetCalibratedTimestampsEXT(VkDevice device, uint32_t timestampCount, VkCalibratedTimestampInfoKHR const * pTimestampInfos, uint64_t * pTimestamps, uint64_t * pMaxDeviation)} */
-    @NativeType("VkResult")
-    public static int vkGetCalibratedTimestampsEXT(VkDevice device, @NativeType("VkCalibratedTimestampInfoKHR const *") VkCalibratedTimestampInfoKHR.Buffer pTimestampInfos, @NativeType("uint64_t *") long[] pTimestamps, @NativeType("uint64_t *") long[] pMaxDeviation) {
-        long __functionAddress = device.getCapabilities().vkGetCalibratedTimestampsEXT;
-        if (CHECKS) {
-            check(__functionAddress);
-            check(pTimestamps, pTimestampInfos.remaining());
-            check(pMaxDeviation, 1);
-        }
-        return callPPPPI(device.address(), pTimestampInfos.remaining(), pTimestampInfos.address(), pTimestamps, pMaxDeviation, __functionAddress);
     }
 
 }

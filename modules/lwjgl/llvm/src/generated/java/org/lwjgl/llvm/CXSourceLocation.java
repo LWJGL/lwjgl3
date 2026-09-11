@@ -11,10 +11,12 @@ import java.nio.*;
 
 import org.lwjgl.*;
 import org.lwjgl.system.*;
+import org.lwjgl.system.Struct;
+import org.lwjgl.system.ffm.*;
 
 import static org.lwjgl.system.Checks.*;
 import static org.lwjgl.system.MemoryUtil.*;
-import static org.lwjgl.system.MemoryStack.*;
+import static org.lwjgl.system.ffm.FFM.*;
 
 /**
  * <pre>{@code
@@ -37,7 +39,7 @@ public class CXSourceLocation extends Struct<CXSourceLocation> implements Native
         INT_DATA;
 
     static {
-        Layout layout = __struct(
+        var layout = __struct(
             __array(POINTER_SIZE, 2),
             __member(4)
         );
@@ -48,6 +50,15 @@ public class CXSourceLocation extends Struct<CXSourceLocation> implements Native
         PTR_DATA = layout.offsetof(0);
         INT_DATA = layout.offsetof(1);
     }
+
+    /** Native layout model for by-value calls. */
+    public interface FFM {}
+
+    /** The FFM binder for this struct. */
+    public static final StructBinder<FFM> $ = ffmStruct(FFM.class, LLVMCore.LazyInit.BINDER_CONFIG)
+        .m("ptr_data", opaque.p().array(2))
+        .m("int_data", uint32_t)
+        .build();
 
     protected CXSourceLocation(long address, @Nullable ByteBuffer container) {
         super(address, container);
@@ -65,21 +76,19 @@ public class CXSourceLocation extends Struct<CXSourceLocation> implements Native
      * <p>The created instance holds a strong reference to the container object.</p>
      */
     public CXSourceLocation(ByteBuffer container) {
-        super(memAddress(container), __checkContainer(container, SIZEOF));
+        __checkContainer(container, SIZEOF);
+        super(memAddress(container), container);
     }
 
     @Override
     public int sizeof() { return SIZEOF; }
 
     /** @return a {@link PointerBuffer} view of the {@code ptr_data} field. */
-    @NativeType("void const *[2]")
-    public PointerBuffer ptr_data() { return nptr_data(address()); }
+    public @NativeType("void const *[2]") PointerBuffer ptr_data() { return nptr_data(address()); }
     /** @return the value at the specified index of the {@code ptr_data} field. */
-    @NativeType("void const *")
-    public long ptr_data(int index) { return nptr_data(address(), index); }
+    public @NativeType("void const *") long ptr_data(int index) { return nptr_data(address(), index); }
     /** @return the value of the {@code int_data} field. */
-    @NativeType("unsigned")
-    public int int_data() { return nint_data(address()); }
+    public @NativeType("unsigned") int int_data() { return nint_data(address()); }
 
     // -----------------------------------
 
@@ -95,7 +104,7 @@ public class CXSourceLocation extends Struct<CXSourceLocation> implements Native
 
     /** Returns a new {@code CXSourceLocation} instance allocated with {@link BufferUtils}. */
     public static CXSourceLocation create() {
-        ByteBuffer container = BufferUtils.createByteBuffer(SIZEOF);
+        var container = BufferUtils.createByteBuffer(SIZEOF);
         return new CXSourceLocation(memAddress(container), container);
     }
 
@@ -133,7 +142,7 @@ public class CXSourceLocation extends Struct<CXSourceLocation> implements Native
      * @param capacity the buffer capacity
      */
     public static CXSourceLocation.Buffer create(int capacity) {
-        ByteBuffer container = __create(capacity, SIZEOF);
+        var container = __create(capacity, SIZEOF);
         return new Buffer(memAddress(container), container, -1, 0, capacity, capacity);
     }
 
@@ -192,13 +201,11 @@ public class CXSourceLocation extends Struct<CXSourceLocation> implements Native
 
     // -----------------------------------
 
-    /** Unsafe version of {@link #ptr_data}. */
+    /** Unsafe version of {@link #ptr_data() ptr_data}. */
     public static PointerBuffer nptr_data(long struct) { return memPointerBuffer(struct + CXSourceLocation.PTR_DATA, 2); }
     /** Unsafe version of {@link #ptr_data(int) ptr_data}. */
-    public static long nptr_data(long struct, int index) {
-        return memGetAddress(struct + CXSourceLocation.PTR_DATA + check(index, 2) * POINTER_SIZE);
-    }
-    /** Unsafe version of {@link #int_data}. */
+    public static long nptr_data(long struct, int index) { return memGetAddress(struct + CXSourceLocation.PTR_DATA + check(index, 2) * POINTER_SIZE); }
+    /** Unsafe version of {@link #int_data() int_data}. */
     public static int nint_data(long struct) { return memGetInt(struct + CXSourceLocation.INT_DATA); }
 
     // -----------------------------------
@@ -245,14 +252,11 @@ public class CXSourceLocation extends Struct<CXSourceLocation> implements Native
         }
 
         /** @return a {@link PointerBuffer} view of the {@code ptr_data} field. */
-        @NativeType("void const *[2]")
-        public PointerBuffer ptr_data() { return CXSourceLocation.nptr_data(address()); }
+        public @NativeType("void const *[2]") PointerBuffer ptr_data() { return CXSourceLocation.nptr_data(address()); }
         /** @return the value at the specified index of the {@code ptr_data} field. */
-        @NativeType("void const *")
-        public long ptr_data(int index) { return CXSourceLocation.nptr_data(address(), index); }
+        public @NativeType("void const *") long ptr_data(int index) { return CXSourceLocation.nptr_data(address(), index); }
         /** @return the value of the {@code int_data} field. */
-        @NativeType("unsigned")
-        public int int_data() { return CXSourceLocation.nint_data(address()); }
+        public @NativeType("unsigned") int int_data() { return CXSourceLocation.nint_data(address()); }
 
     }
 

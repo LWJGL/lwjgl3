@@ -11,12 +11,10 @@ import java.nio.*;
 
 import org.lwjgl.*;
 import org.lwjgl.system.*;
+import org.lwjgl.vulkan.*;
 
 import static org.lwjgl.system.Checks.*;
 import static org.lwjgl.system.MemoryUtil.*;
-import static org.lwjgl.system.MemoryStack.*;
-
-import org.lwjgl.vulkan.*;
 
 /**
  * <pre><code>
@@ -57,7 +55,7 @@ public class VmaAllocatorCreateInfo extends Struct<VmaAllocatorCreateInfo> imple
         PTYPEEXTERNALMEMORYHANDLETYPES;
 
     static {
-        Layout layout = __struct(
+        var layout = __struct(
             __member(4),
             __member(POINTER_SIZE),
             __member(POINTER_SIZE),
@@ -103,45 +101,35 @@ public class VmaAllocatorCreateInfo extends Struct<VmaAllocatorCreateInfo> imple
      * <p>The created instance holds a strong reference to the container object.</p>
      */
     public VmaAllocatorCreateInfo(ByteBuffer container) {
-        super(memAddress(container), __checkContainer(container, SIZEOF));
+        __checkContainer(container, SIZEOF);
+        super(memAddress(container), container);
     }
 
     @Override
     public int sizeof() { return SIZEOF; }
 
     /** @return the value of the {@code flags} field. */
-    @NativeType("VmaAllocatorCreateFlags")
-    public int flags() { return nflags(address()); }
+    public @NativeType("VmaAllocatorCreateFlags") int flags() { return nflags(address()); }
     /** @return the value of the {@code physicalDevice} field. */
-    @NativeType("VkPhysicalDevice")
-    public long physicalDevice() { return nphysicalDevice(address()); }
+    public @NativeType("VkPhysicalDevice") long physicalDevice() { return nphysicalDevice(address()); }
     /** @return the value of the {@code device} field. */
-    @NativeType("VkDevice")
-    public long device() { return ndevice(address()); }
+    public @NativeType("VkDevice") long device() { return ndevice(address()); }
     /** @return the value of the {@code preferredLargeHeapBlockSize} field. */
-    @NativeType("VkDeviceSize")
-    public long preferredLargeHeapBlockSize() { return npreferredLargeHeapBlockSize(address()); }
+    public @NativeType("VkDeviceSize") long preferredLargeHeapBlockSize() { return npreferredLargeHeapBlockSize(address()); }
     /** @return a {@link VkAllocationCallbacks} view of the struct pointed to by the {@code pAllocationCallbacks} field. */
-    @NativeType("VkAllocationCallbacks const *")
-    public @Nullable VkAllocationCallbacks pAllocationCallbacks() { return npAllocationCallbacks(address()); }
+    public @Nullable @NativeType("VkAllocationCallbacks const *") VkAllocationCallbacks pAllocationCallbacks() { return npAllocationCallbacks(address()); }
     /** @return a {@link VmaDeviceMemoryCallbacks} view of the struct pointed to by the {@code pDeviceMemoryCallbacks} field. */
-    @NativeType("VmaDeviceMemoryCallbacks const *")
-    public @Nullable VmaDeviceMemoryCallbacks pDeviceMemoryCallbacks() { return npDeviceMemoryCallbacks(address()); }
+    public @Nullable @NativeType("VmaDeviceMemoryCallbacks const *") VmaDeviceMemoryCallbacks pDeviceMemoryCallbacks() { return npDeviceMemoryCallbacks(address()); }
     /** @return a {@link LongBuffer} view of the data pointed to by the {@code pHeapSizeLimit} field. */
-    @NativeType("VkDeviceSize const *")
-    public @Nullable LongBuffer pHeapSizeLimit(int capacity) { return npHeapSizeLimit(address(), capacity); }
+    public @Nullable @NativeType("VkDeviceSize const *") LongBuffer pHeapSizeLimit(int capacity) { return npHeapSizeLimit(address(), capacity); }
     /** @return a {@link VmaVulkanFunctions} view of the struct pointed to by the {@code pVulkanFunctions} field. */
-    @NativeType("VmaVulkanFunctions const *")
-    public VmaVulkanFunctions pVulkanFunctions() { return npVulkanFunctions(address()); }
+    public @NativeType("VmaVulkanFunctions const *") VmaVulkanFunctions pVulkanFunctions() { return npVulkanFunctions(address()); }
     /** @return the value of the {@code instance} field. */
-    @NativeType("VkInstance")
-    public long instance() { return ninstance(address()); }
+    public @NativeType("VkInstance") long instance() { return ninstance(address()); }
     /** @return the value of the {@code vulkanApiVersion} field. */
-    @NativeType("uint32_t")
-    public int vulkanApiVersion() { return nvulkanApiVersion(address()); }
+    public @NativeType("uint32_t") int vulkanApiVersion() { return nvulkanApiVersion(address()); }
     /** @return a {@link IntBuffer} view of the data pointed to by the {@code pTypeExternalMemoryHandleTypes} field. */
-    @NativeType("VkExternalMemoryHandleTypeFlagsKHR const *")
-    public @Nullable IntBuffer pTypeExternalMemoryHandleTypes(int capacity) { return npTypeExternalMemoryHandleTypes(address(), capacity); }
+    public @Nullable @NativeType("VkExternalMemoryHandleTypeFlagsKHR const *") IntBuffer pTypeExternalMemoryHandleTypes(int capacity) { return npTypeExternalMemoryHandleTypes(address(), capacity); }
 
     /** Sets the specified value to the {@code flags} field. */
     public VmaAllocatorCreateInfo flags(@NativeType("VmaAllocatorCreateFlags") int value) { nflags(address(), value); return this; }
@@ -191,7 +179,6 @@ public class VmaAllocatorCreateInfo extends Struct<VmaAllocatorCreateInfo> imple
         instance(instance);
         vulkanApiVersion(vulkanApiVersion);
         pTypeExternalMemoryHandleTypes(pTypeExternalMemoryHandleTypes);
-
         return this;
     }
 
@@ -221,7 +208,7 @@ public class VmaAllocatorCreateInfo extends Struct<VmaAllocatorCreateInfo> imple
 
     /** Returns a new {@code VmaAllocatorCreateInfo} instance allocated with {@link BufferUtils}. */
     public static VmaAllocatorCreateInfo create() {
-        ByteBuffer container = BufferUtils.createByteBuffer(SIZEOF);
+        var container = BufferUtils.createByteBuffer(SIZEOF);
         return new VmaAllocatorCreateInfo(memAddress(container), container);
     }
 
@@ -255,25 +242,25 @@ public class VmaAllocatorCreateInfo extends Struct<VmaAllocatorCreateInfo> imple
 
     // -----------------------------------
 
-    /** Unsafe version of {@link #flags}. */
+    /** Unsafe version of {@link #flags() flags}. */
     public static int nflags(long struct) { return memGetInt(struct + VmaAllocatorCreateInfo.FLAGS); }
-    /** Unsafe version of {@link #physicalDevice}. */
+    /** Unsafe version of {@link #physicalDevice() physicalDevice}. */
     public static long nphysicalDevice(long struct) { return memGetAddress(struct + VmaAllocatorCreateInfo.PHYSICALDEVICE); }
-    /** Unsafe version of {@link #device}. */
+    /** Unsafe version of {@link #device() device}. */
     public static long ndevice(long struct) { return memGetAddress(struct + VmaAllocatorCreateInfo.DEVICE); }
-    /** Unsafe version of {@link #preferredLargeHeapBlockSize}. */
+    /** Unsafe version of {@link #preferredLargeHeapBlockSize() preferredLargeHeapBlockSize}. */
     public static long npreferredLargeHeapBlockSize(long struct) { return memGetLong(struct + VmaAllocatorCreateInfo.PREFERREDLARGEHEAPBLOCKSIZE); }
-    /** Unsafe version of {@link #pAllocationCallbacks}. */
+    /** Unsafe version of {@link #pAllocationCallbacks() pAllocationCallbacks}. */
     public static @Nullable VkAllocationCallbacks npAllocationCallbacks(long struct) { return VkAllocationCallbacks.createSafe(memGetAddress(struct + VmaAllocatorCreateInfo.PALLOCATIONCALLBACKS)); }
-    /** Unsafe version of {@link #pDeviceMemoryCallbacks}. */
+    /** Unsafe version of {@link #pDeviceMemoryCallbacks() pDeviceMemoryCallbacks}. */
     public static @Nullable VmaDeviceMemoryCallbacks npDeviceMemoryCallbacks(long struct) { return VmaDeviceMemoryCallbacks.createSafe(memGetAddress(struct + VmaAllocatorCreateInfo.PDEVICEMEMORYCALLBACKS)); }
     /** Unsafe version of {@link #pHeapSizeLimit(int) pHeapSizeLimit}. */
     public static @Nullable LongBuffer npHeapSizeLimit(long struct, int capacity) { return memLongBufferSafe(memGetAddress(struct + VmaAllocatorCreateInfo.PHEAPSIZELIMIT), capacity); }
-    /** Unsafe version of {@link #pVulkanFunctions}. */
+    /** Unsafe version of {@link #pVulkanFunctions() pVulkanFunctions}. */
     public static VmaVulkanFunctions npVulkanFunctions(long struct) { return VmaVulkanFunctions.create(memGetAddress(struct + VmaAllocatorCreateInfo.PVULKANFUNCTIONS)); }
-    /** Unsafe version of {@link #instance}. */
+    /** Unsafe version of {@link #instance() instance}. */
     public static long ninstance(long struct) { return memGetAddress(struct + VmaAllocatorCreateInfo.INSTANCE); }
-    /** Unsafe version of {@link #vulkanApiVersion}. */
+    /** Unsafe version of {@link #vulkanApiVersion() vulkanApiVersion}. */
     public static int nvulkanApiVersion(long struct) { return memGetInt(struct + VmaAllocatorCreateInfo.VULKANAPIVERSION); }
     /** Unsafe version of {@link #pTypeExternalMemoryHandleTypes(int) pTypeExternalMemoryHandleTypes}. */
     public static @Nullable IntBuffer npTypeExternalMemoryHandleTypes(long struct, int capacity) { return memIntBufferSafe(memGetAddress(struct + VmaAllocatorCreateInfo.PTYPEEXTERNALMEMORYHANDLETYPES), capacity); }
@@ -309,7 +296,7 @@ public class VmaAllocatorCreateInfo extends Struct<VmaAllocatorCreateInfo> imple
     public static void validate(long struct) {
         check(memGetAddress(struct + VmaAllocatorCreateInfo.PHYSICALDEVICE));
         check(memGetAddress(struct + VmaAllocatorCreateInfo.DEVICE));
-        long pVulkanFunctions = memGetAddress(struct + VmaAllocatorCreateInfo.PVULKANFUNCTIONS);
+        var pVulkanFunctions = memGetAddress(struct + VmaAllocatorCreateInfo.PVULKANFUNCTIONS);
         check(pVulkanFunctions);
         VmaVulkanFunctions.validate(pVulkanFunctions);
         check(memGetAddress(struct + VmaAllocatorCreateInfo.INSTANCE));

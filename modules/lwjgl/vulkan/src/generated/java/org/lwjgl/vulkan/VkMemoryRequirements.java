@@ -13,7 +13,6 @@ import org.lwjgl.*;
 import org.lwjgl.system.*;
 
 import static org.lwjgl.system.MemoryUtil.*;
-import static org.lwjgl.system.MemoryStack.*;
 
 /**
  * <pre>{@code
@@ -38,7 +37,7 @@ public class VkMemoryRequirements extends Struct<VkMemoryRequirements> implement
         MEMORYTYPEBITS;
 
     static {
-        Layout layout = __struct(
+        var layout = __struct(
             __member(8),
             __member(8),
             __member(4)
@@ -68,21 +67,19 @@ public class VkMemoryRequirements extends Struct<VkMemoryRequirements> implement
      * <p>The created instance holds a strong reference to the container object.</p>
      */
     public VkMemoryRequirements(ByteBuffer container) {
-        super(memAddress(container), __checkContainer(container, SIZEOF));
+        __checkContainer(container, SIZEOF);
+        super(memAddress(container), container);
     }
 
     @Override
     public int sizeof() { return SIZEOF; }
 
     /** @return the value of the {@code size} field. */
-    @NativeType("VkDeviceSize")
-    public long size() { return nsize(address()); }
+    public @NativeType("VkDeviceSize") long size() { return nsize(address()); }
     /** @return the value of the {@code alignment} field. */
-    @NativeType("VkDeviceSize")
-    public long alignment() { return nalignment(address()); }
+    public @NativeType("VkDeviceSize") long alignment() { return nalignment(address()); }
     /** @return the value of the {@code memoryTypeBits} field. */
-    @NativeType("uint32_t")
-    public int memoryTypeBits() { return nmemoryTypeBits(address()); }
+    public @NativeType("uint32_t") int memoryTypeBits() { return nmemoryTypeBits(address()); }
 
     /** Sets the specified value to the {@code size} field. */
     public VkMemoryRequirements size(@NativeType("VkDeviceSize") long value) { nsize(address(), value); return this; }
@@ -100,7 +97,6 @@ public class VkMemoryRequirements extends Struct<VkMemoryRequirements> implement
         size(size);
         alignment(alignment);
         memoryTypeBits(memoryTypeBits);
-
         return this;
     }
 
@@ -130,7 +126,7 @@ public class VkMemoryRequirements extends Struct<VkMemoryRequirements> implement
 
     /** Returns a new {@code VkMemoryRequirements} instance allocated with {@link BufferUtils}. */
     public static VkMemoryRequirements create() {
-        ByteBuffer container = BufferUtils.createByteBuffer(SIZEOF);
+        var container = BufferUtils.createByteBuffer(SIZEOF);
         return new VkMemoryRequirements(memAddress(container), container);
     }
 
@@ -168,7 +164,7 @@ public class VkMemoryRequirements extends Struct<VkMemoryRequirements> implement
      * @param capacity the buffer capacity
      */
     public static VkMemoryRequirements.Buffer create(int capacity) {
-        ByteBuffer container = __create(capacity, SIZEOF);
+        var container = __create(capacity, SIZEOF);
         return new Buffer(memAddress(container), container, -1, 0, capacity, capacity);
     }
 
@@ -227,11 +223,11 @@ public class VkMemoryRequirements extends Struct<VkMemoryRequirements> implement
 
     // -----------------------------------
 
-    /** Unsafe version of {@link #size}. */
+    /** Unsafe version of {@link #size() size}. */
     public static long nsize(long struct) { return memGetLong(struct + VkMemoryRequirements.SIZE); }
-    /** Unsafe version of {@link #alignment}. */
+    /** Unsafe version of {@link #alignment() alignment}. */
     public static long nalignment(long struct) { return memGetLong(struct + VkMemoryRequirements.ALIGNMENT); }
-    /** Unsafe version of {@link #memoryTypeBits}. */
+    /** Unsafe version of {@link #memoryTypeBits() memoryTypeBits}. */
     public static int nmemoryTypeBits(long struct) { return memGetInt(struct + VkMemoryRequirements.MEMORYTYPEBITS); }
 
     /** Unsafe version of {@link #size(long) size}. */
@@ -285,14 +281,11 @@ public class VkMemoryRequirements extends Struct<VkMemoryRequirements> implement
         }
 
         /** @return the value of the {@code size} field. */
-        @NativeType("VkDeviceSize")
-        public long size() { return VkMemoryRequirements.nsize(address()); }
+        public @NativeType("VkDeviceSize") long size() { return VkMemoryRequirements.nsize(address()); }
         /** @return the value of the {@code alignment} field. */
-        @NativeType("VkDeviceSize")
-        public long alignment() { return VkMemoryRequirements.nalignment(address()); }
+        public @NativeType("VkDeviceSize") long alignment() { return VkMemoryRequirements.nalignment(address()); }
         /** @return the value of the {@code memoryTypeBits} field. */
-        @NativeType("uint32_t")
-        public int memoryTypeBits() { return VkMemoryRequirements.nmemoryTypeBits(address()); }
+        public @NativeType("uint32_t") int memoryTypeBits() { return VkMemoryRequirements.nmemoryTypeBits(address()); }
 
         /** Sets the specified value to the {@code size} field. */
         public VkMemoryRequirements.Buffer size(@NativeType("VkDeviceSize") long value) { VkMemoryRequirements.nsize(address(), value); return this; }

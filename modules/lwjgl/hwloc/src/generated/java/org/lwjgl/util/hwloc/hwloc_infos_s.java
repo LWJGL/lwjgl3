@@ -13,7 +13,6 @@ import org.lwjgl.*;
 import org.lwjgl.system.*;
 
 import static org.lwjgl.system.MemoryUtil.*;
-import static org.lwjgl.system.MemoryStack.*;
 
 /**
  * <pre><code>
@@ -39,7 +38,7 @@ public class hwloc_infos_s extends Struct<hwloc_infos_s> implements NativeResour
         ALLOCATED;
 
     static {
-        Layout layout = __struct(
+        var layout = __struct(
             __member(POINTER_SIZE),
             __member(4),
             __member(4)
@@ -69,18 +68,17 @@ public class hwloc_infos_s extends Struct<hwloc_infos_s> implements NativeResour
      * <p>The created instance holds a strong reference to the container object.</p>
      */
     public hwloc_infos_s(ByteBuffer container) {
-        super(memAddress(container), __checkContainer(container, SIZEOF));
+        __checkContainer(container, SIZEOF);
+        super(memAddress(container), container);
     }
 
     @Override
     public int sizeof() { return SIZEOF; }
 
     /** @return a {@link hwloc_info_s.Buffer} view of the struct array pointed to by the {@code array} field. */
-    @NativeType("struct hwloc_info_s *")
-    public hwloc_info_s.@Nullable Buffer array() { return narray(address()); }
+    public @NativeType("struct hwloc_info_s *") hwloc_info_s.@Nullable Buffer array() { return narray(address()); }
     /** @return the value of the {@code count} field. */
-    @NativeType("unsigned")
-    public int count() { return ncount(address()); }
+    public @NativeType("unsigned") int count() { return ncount(address()); }
 
     // -----------------------------------
 
@@ -96,7 +94,7 @@ public class hwloc_infos_s extends Struct<hwloc_infos_s> implements NativeResour
 
     /** Returns a new {@code hwloc_infos_s} instance allocated with {@link BufferUtils}. */
     public static hwloc_infos_s create() {
-        ByteBuffer container = BufferUtils.createByteBuffer(SIZEOF);
+        var container = BufferUtils.createByteBuffer(SIZEOF);
         return new hwloc_infos_s(memAddress(container), container);
     }
 
@@ -134,7 +132,7 @@ public class hwloc_infos_s extends Struct<hwloc_infos_s> implements NativeResour
      * @param capacity the buffer capacity
      */
     public static hwloc_infos_s.Buffer create(int capacity) {
-        ByteBuffer container = __create(capacity, SIZEOF);
+        var container = __create(capacity, SIZEOF);
         return new Buffer(memAddress(container), container, -1, 0, capacity, capacity);
     }
 
@@ -193,9 +191,9 @@ public class hwloc_infos_s extends Struct<hwloc_infos_s> implements NativeResour
 
     // -----------------------------------
 
-    /** Unsafe version of {@link #array}. */
+    /** Unsafe version of {@link #array() array}. */
     public static hwloc_info_s.@Nullable Buffer narray(long struct) { return hwloc_info_s.createSafe(memGetAddress(struct + hwloc_infos_s.ARRAY), ncount(struct)); }
-    /** Unsafe version of {@link #count}. */
+    /** Unsafe version of {@link #count() count}. */
     public static int ncount(long struct) { return memGetInt(struct + hwloc_infos_s.COUNT); }
     static int nallocated(long struct) { return memGetInt(struct + hwloc_infos_s.ALLOCATED); }
 
@@ -243,11 +241,9 @@ public class hwloc_infos_s extends Struct<hwloc_infos_s> implements NativeResour
         }
 
         /** @return a {@link hwloc_info_s.Buffer} view of the struct array pointed to by the {@code array} field. */
-        @NativeType("struct hwloc_info_s *")
-        public hwloc_info_s.@Nullable Buffer array() { return hwloc_infos_s.narray(address()); }
+        public @NativeType("struct hwloc_info_s *") hwloc_info_s.@Nullable Buffer array() { return hwloc_infos_s.narray(address()); }
         /** @return the value of the {@code count} field. */
-        @NativeType("unsigned")
-        public int count() { return hwloc_infos_s.ncount(address()); }
+        public @NativeType("unsigned") int count() { return hwloc_infos_s.ncount(address()); }
 
     }
 

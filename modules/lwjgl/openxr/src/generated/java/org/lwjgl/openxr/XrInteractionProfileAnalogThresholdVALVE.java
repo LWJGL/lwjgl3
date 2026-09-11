@@ -14,7 +14,6 @@ import org.lwjgl.system.*;
 
 import static org.lwjgl.system.Checks.*;
 import static org.lwjgl.system.MemoryUtil.*;
-import static org.lwjgl.system.MemoryStack.*;
 
 /**
  * <pre><code>
@@ -49,7 +48,7 @@ public class XrInteractionProfileAnalogThresholdVALVE extends Struct<XrInteracti
         OFFHAPTIC;
 
     static {
-        Layout layout = __struct(
+        var layout = __struct(
             __member(4),
             __member(POINTER_SIZE),
             __member(POINTER_SIZE),
@@ -89,34 +88,29 @@ public class XrInteractionProfileAnalogThresholdVALVE extends Struct<XrInteracti
      * <p>The created instance holds a strong reference to the container object.</p>
      */
     public XrInteractionProfileAnalogThresholdVALVE(ByteBuffer container) {
-        super(memAddress(container), __checkContainer(container, SIZEOF));
+        __checkContainer(container, SIZEOF);
+        super(memAddress(container), container);
     }
 
     @Override
     public int sizeof() { return SIZEOF; }
 
     /** @return the value of the {@code type} field. */
-    @NativeType("XrStructureType")
-    public int type() { return ntype(address()); }
+    public @NativeType("XrStructureType") int type() { return ntype(address()); }
     /** @return the value of the {@code next} field. */
-    @NativeType("void const *")
-    public long next() { return nnext(address()); }
+    public @NativeType("void const *") long next() { return nnext(address()); }
     /** @return the value of the {@code action} field. */
-    @NativeType("XrAction")
-    public long action() { return naction(address()); }
+    public @NativeType("XrAction") long action() { return naction(address()); }
     /** @return the value of the {@code binding} field. */
-    @NativeType("XrPath")
-    public long binding() { return nbinding(address()); }
+    public @NativeType("XrPath") long binding() { return nbinding(address()); }
     /** @return the value of the {@code onThreshold} field. */
     public float onThreshold() { return nonThreshold(address()); }
     /** @return the value of the {@code offThreshold} field. */
     public float offThreshold() { return noffThreshold(address()); }
     /** @return a {@link XrHapticBaseHeader} view of the struct pointed to by the {@code onHaptic} field. */
-    @NativeType("XrHapticBaseHeader const *")
-    public @Nullable XrHapticBaseHeader onHaptic() { return nonHaptic(address()); }
+    public @Nullable @NativeType("XrHapticBaseHeader const *") XrHapticBaseHeader onHaptic() { return nonHaptic(address()); }
     /** @return a {@link XrHapticBaseHeader} view of the struct pointed to by the {@code offHaptic} field. */
-    @NativeType("XrHapticBaseHeader const *")
-    public @Nullable XrHapticBaseHeader offHaptic() { return noffHaptic(address()); }
+    public @Nullable @NativeType("XrHapticBaseHeader const *") XrHapticBaseHeader offHaptic() { return noffHaptic(address()); }
 
     /** Sets the specified value to the {@code type} field. */
     public XrInteractionProfileAnalogThresholdVALVE type(@NativeType("XrStructureType") int value) { ntype(address(), value); return this; }
@@ -156,7 +150,6 @@ public class XrInteractionProfileAnalogThresholdVALVE extends Struct<XrInteracti
         offThreshold(offThreshold);
         onHaptic(onHaptic);
         offHaptic(offHaptic);
-
         return this;
     }
 
@@ -186,7 +179,7 @@ public class XrInteractionProfileAnalogThresholdVALVE extends Struct<XrInteracti
 
     /** Returns a new {@code XrInteractionProfileAnalogThresholdVALVE} instance allocated with {@link BufferUtils}. */
     public static XrInteractionProfileAnalogThresholdVALVE create() {
-        ByteBuffer container = BufferUtils.createByteBuffer(SIZEOF);
+        var container = BufferUtils.createByteBuffer(SIZEOF);
         return new XrInteractionProfileAnalogThresholdVALVE(memAddress(container), container);
     }
 
@@ -229,7 +222,7 @@ public class XrInteractionProfileAnalogThresholdVALVE extends Struct<XrInteracti
      * @param capacity the buffer capacity
      */
     public static XrInteractionProfileAnalogThresholdVALVE.Buffer create(int capacity) {
-        ByteBuffer container = __create(capacity, SIZEOF);
+        var container = __create(capacity, SIZEOF);
         return new Buffer(memAddress(container), container, -1, 0, capacity, capacity);
     }
 
@@ -293,21 +286,21 @@ public class XrInteractionProfileAnalogThresholdVALVE extends Struct<XrInteracti
 
     // -----------------------------------
 
-    /** Unsafe version of {@link #type}. */
+    /** Unsafe version of {@link #type() type}. */
     public static int ntype(long struct) { return memGetInt(struct + XrInteractionProfileAnalogThresholdVALVE.TYPE); }
-    /** Unsafe version of {@link #next}. */
+    /** Unsafe version of {@link #next() next}. */
     public static long nnext(long struct) { return memGetAddress(struct + XrInteractionProfileAnalogThresholdVALVE.NEXT); }
-    /** Unsafe version of {@link #action}. */
+    /** Unsafe version of {@link #action() action}. */
     public static long naction(long struct) { return memGetAddress(struct + XrInteractionProfileAnalogThresholdVALVE.ACTION); }
-    /** Unsafe version of {@link #binding}. */
+    /** Unsafe version of {@link #binding() binding}. */
     public static long nbinding(long struct) { return memGetLong(struct + XrInteractionProfileAnalogThresholdVALVE.BINDING); }
-    /** Unsafe version of {@link #onThreshold}. */
+    /** Unsafe version of {@link #onThreshold() onThreshold}. */
     public static float nonThreshold(long struct) { return memGetFloat(struct + XrInteractionProfileAnalogThresholdVALVE.ONTHRESHOLD); }
-    /** Unsafe version of {@link #offThreshold}. */
+    /** Unsafe version of {@link #offThreshold() offThreshold}. */
     public static float noffThreshold(long struct) { return memGetFloat(struct + XrInteractionProfileAnalogThresholdVALVE.OFFTHRESHOLD); }
-    /** Unsafe version of {@link #onHaptic}. */
+    /** Unsafe version of {@link #onHaptic() onHaptic}. */
     public static @Nullable XrHapticBaseHeader nonHaptic(long struct) { return XrHapticBaseHeader.createSafe(memGetAddress(struct + XrInteractionProfileAnalogThresholdVALVE.ONHAPTIC)); }
-    /** Unsafe version of {@link #offHaptic}. */
+    /** Unsafe version of {@link #offHaptic() offHaptic}. */
     public static @Nullable XrHapticBaseHeader noffHaptic(long struct) { return XrHapticBaseHeader.createSafe(memGetAddress(struct + XrInteractionProfileAnalogThresholdVALVE.OFFHAPTIC)); }
 
     /** Unsafe version of {@link #type(int) type}. */
@@ -380,27 +373,21 @@ public class XrInteractionProfileAnalogThresholdVALVE extends Struct<XrInteracti
         }
 
         /** @return the value of the {@code type} field. */
-        @NativeType("XrStructureType")
-        public int type() { return XrInteractionProfileAnalogThresholdVALVE.ntype(address()); }
+        public @NativeType("XrStructureType") int type() { return XrInteractionProfileAnalogThresholdVALVE.ntype(address()); }
         /** @return the value of the {@code next} field. */
-        @NativeType("void const *")
-        public long next() { return XrInteractionProfileAnalogThresholdVALVE.nnext(address()); }
+        public @NativeType("void const *") long next() { return XrInteractionProfileAnalogThresholdVALVE.nnext(address()); }
         /** @return the value of the {@code action} field. */
-        @NativeType("XrAction")
-        public long action() { return XrInteractionProfileAnalogThresholdVALVE.naction(address()); }
+        public @NativeType("XrAction") long action() { return XrInteractionProfileAnalogThresholdVALVE.naction(address()); }
         /** @return the value of the {@code binding} field. */
-        @NativeType("XrPath")
-        public long binding() { return XrInteractionProfileAnalogThresholdVALVE.nbinding(address()); }
+        public @NativeType("XrPath") long binding() { return XrInteractionProfileAnalogThresholdVALVE.nbinding(address()); }
         /** @return the value of the {@code onThreshold} field. */
         public float onThreshold() { return XrInteractionProfileAnalogThresholdVALVE.nonThreshold(address()); }
         /** @return the value of the {@code offThreshold} field. */
         public float offThreshold() { return XrInteractionProfileAnalogThresholdVALVE.noffThreshold(address()); }
         /** @return a {@link XrHapticBaseHeader} view of the struct pointed to by the {@code onHaptic} field. */
-        @NativeType("XrHapticBaseHeader const *")
-        public @Nullable XrHapticBaseHeader onHaptic() { return XrInteractionProfileAnalogThresholdVALVE.nonHaptic(address()); }
+        public @Nullable @NativeType("XrHapticBaseHeader const *") XrHapticBaseHeader onHaptic() { return XrInteractionProfileAnalogThresholdVALVE.nonHaptic(address()); }
         /** @return a {@link XrHapticBaseHeader} view of the struct pointed to by the {@code offHaptic} field. */
-        @NativeType("XrHapticBaseHeader const *")
-        public @Nullable XrHapticBaseHeader offHaptic() { return XrInteractionProfileAnalogThresholdVALVE.noffHaptic(address()); }
+        public @Nullable @NativeType("XrHapticBaseHeader const *") XrHapticBaseHeader offHaptic() { return XrInteractionProfileAnalogThresholdVALVE.noffHaptic(address()); }
 
         /** Sets the specified value to the {@code type} field. */
         public XrInteractionProfileAnalogThresholdVALVE.Buffer type(@NativeType("XrStructureType") int value) { XrInteractionProfileAnalogThresholdVALVE.ntype(address(), value); return this; }

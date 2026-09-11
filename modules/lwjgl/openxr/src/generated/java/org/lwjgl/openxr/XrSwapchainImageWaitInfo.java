@@ -13,7 +13,6 @@ import org.lwjgl.*;
 import org.lwjgl.system.*;
 
 import static org.lwjgl.system.MemoryUtil.*;
-import static org.lwjgl.system.MemoryStack.*;
 
 /**
  * <pre>{@code
@@ -38,7 +37,7 @@ public class XrSwapchainImageWaitInfo extends Struct<XrSwapchainImageWaitInfo> i
         TIMEOUT;
 
     static {
-        Layout layout = __struct(
+        var layout = __struct(
             __member(4),
             __member(POINTER_SIZE),
             __member(8)
@@ -68,21 +67,19 @@ public class XrSwapchainImageWaitInfo extends Struct<XrSwapchainImageWaitInfo> i
      * <p>The created instance holds a strong reference to the container object.</p>
      */
     public XrSwapchainImageWaitInfo(ByteBuffer container) {
-        super(memAddress(container), __checkContainer(container, SIZEOF));
+        __checkContainer(container, SIZEOF);
+        super(memAddress(container), container);
     }
 
     @Override
     public int sizeof() { return SIZEOF; }
 
     /** @return the value of the {@code type} field. */
-    @NativeType("XrStructureType")
-    public int type() { return ntype(address()); }
+    public @NativeType("XrStructureType") int type() { return ntype(address()); }
     /** @return the value of the {@code next} field. */
-    @NativeType("void const *")
-    public long next() { return nnext(address()); }
+    public @NativeType("void const *") long next() { return nnext(address()); }
     /** @return the value of the {@code timeout} field. */
-    @NativeType("XrDuration")
-    public long timeout() { return ntimeout(address()); }
+    public @NativeType("XrDuration") long timeout() { return ntimeout(address()); }
 
     /** Sets the specified value to the {@code type} field. */
     public XrSwapchainImageWaitInfo type(@NativeType("XrStructureType") int value) { ntype(address(), value); return this; }
@@ -102,7 +99,6 @@ public class XrSwapchainImageWaitInfo extends Struct<XrSwapchainImageWaitInfo> i
         type(type);
         next(next);
         timeout(timeout);
-
         return this;
     }
 
@@ -132,7 +128,7 @@ public class XrSwapchainImageWaitInfo extends Struct<XrSwapchainImageWaitInfo> i
 
     /** Returns a new {@code XrSwapchainImageWaitInfo} instance allocated with {@link BufferUtils}. */
     public static XrSwapchainImageWaitInfo create() {
-        ByteBuffer container = BufferUtils.createByteBuffer(SIZEOF);
+        var container = BufferUtils.createByteBuffer(SIZEOF);
         return new XrSwapchainImageWaitInfo(memAddress(container), container);
     }
 
@@ -170,7 +166,7 @@ public class XrSwapchainImageWaitInfo extends Struct<XrSwapchainImageWaitInfo> i
      * @param capacity the buffer capacity
      */
     public static XrSwapchainImageWaitInfo.Buffer create(int capacity) {
-        ByteBuffer container = __create(capacity, SIZEOF);
+        var container = __create(capacity, SIZEOF);
         return new Buffer(memAddress(container), container, -1, 0, capacity, capacity);
     }
 
@@ -229,11 +225,11 @@ public class XrSwapchainImageWaitInfo extends Struct<XrSwapchainImageWaitInfo> i
 
     // -----------------------------------
 
-    /** Unsafe version of {@link #type}. */
+    /** Unsafe version of {@link #type() type}. */
     public static int ntype(long struct) { return memGetInt(struct + XrSwapchainImageWaitInfo.TYPE); }
-    /** Unsafe version of {@link #next}. */
+    /** Unsafe version of {@link #next() next}. */
     public static long nnext(long struct) { return memGetAddress(struct + XrSwapchainImageWaitInfo.NEXT); }
-    /** Unsafe version of {@link #timeout}. */
+    /** Unsafe version of {@link #timeout() timeout}. */
     public static long ntimeout(long struct) { return memGetLong(struct + XrSwapchainImageWaitInfo.TIMEOUT); }
 
     /** Unsafe version of {@link #type(int) type}. */
@@ -287,14 +283,11 @@ public class XrSwapchainImageWaitInfo extends Struct<XrSwapchainImageWaitInfo> i
         }
 
         /** @return the value of the {@code type} field. */
-        @NativeType("XrStructureType")
-        public int type() { return XrSwapchainImageWaitInfo.ntype(address()); }
+        public @NativeType("XrStructureType") int type() { return XrSwapchainImageWaitInfo.ntype(address()); }
         /** @return the value of the {@code next} field. */
-        @NativeType("void const *")
-        public long next() { return XrSwapchainImageWaitInfo.nnext(address()); }
+        public @NativeType("void const *") long next() { return XrSwapchainImageWaitInfo.nnext(address()); }
         /** @return the value of the {@code timeout} field. */
-        @NativeType("XrDuration")
-        public long timeout() { return XrSwapchainImageWaitInfo.ntimeout(address()); }
+        public @NativeType("XrDuration") long timeout() { return XrSwapchainImageWaitInfo.ntimeout(address()); }
 
         /** Sets the specified value to the {@code type} field. */
         public XrSwapchainImageWaitInfo.Buffer type(@NativeType("XrStructureType") int value) { XrSwapchainImageWaitInfo.ntype(address(), value); return this; }

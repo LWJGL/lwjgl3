@@ -13,7 +13,6 @@ import org.lwjgl.*;
 import org.lwjgl.system.*;
 
 import static org.lwjgl.system.MemoryUtil.*;
-import static org.lwjgl.system.MemoryStack.*;
 
 /**
  * <pre><code>
@@ -62,7 +61,7 @@ public class VkDescriptorMappingSourceDataEXT extends Struct<VkDescriptorMapping
         VkDescriptorMappingSourceIndirectAddressEXT.createSafe(NULL);
         VkDescriptorMappingSourceShaderRecordIndexEXT.createSafe(NULL);
 
-        Layout layout = __union(
+        var layout = __union(
             __member(VkDescriptorMappingSourceConstantOffsetEXT.SIZEOF, VkDescriptorMappingSourceConstantOffsetEXT.ALIGNOF),
             __member(VkDescriptorMappingSourcePushIndexEXT.SIZEOF, VkDescriptorMappingSourcePushIndexEXT.ALIGNOF),
             __member(VkDescriptorMappingSourceIndirectIndexEXT.SIZEOF, VkDescriptorMappingSourceIndirectIndexEXT.ALIGNOF),
@@ -108,7 +107,8 @@ public class VkDescriptorMappingSourceDataEXT extends Struct<VkDescriptorMapping
      * <p>The created instance holds a strong reference to the container object.</p>
      */
     public VkDescriptorMappingSourceDataEXT(ByteBuffer container) {
-        super(memAddress(container), __checkContainer(container, SIZEOF));
+        __checkContainer(container, SIZEOF);
+        super(memAddress(container), container);
     }
 
     @Override
@@ -125,21 +125,17 @@ public class VkDescriptorMappingSourceDataEXT extends Struct<VkDescriptorMapping
     /** @return a {@link VkDescriptorMappingSourceHeapDataEXT} view of the {@code heapData} field. */
     public VkDescriptorMappingSourceHeapDataEXT heapData() { return nheapData(address()); }
     /** @return the value of the {@code pushDataOffset} field. */
-    @NativeType("uint32_t")
-    public int pushDataOffset() { return npushDataOffset(address()); }
+    public @NativeType("uint32_t") int pushDataOffset() { return npushDataOffset(address()); }
     /** @return the value of the {@code pushAddressOffset} field. */
-    @NativeType("uint32_t")
-    public int pushAddressOffset() { return npushAddressOffset(address()); }
+    public @NativeType("uint32_t") int pushAddressOffset() { return npushAddressOffset(address()); }
     /** @return a {@link VkDescriptorMappingSourceIndirectAddressEXT} view of the {@code indirectAddress} field. */
     public VkDescriptorMappingSourceIndirectAddressEXT indirectAddress() { return nindirectAddress(address()); }
     /** @return a {@link VkDescriptorMappingSourceShaderRecordIndexEXT} view of the {@code shaderRecordIndex} field. */
     public VkDescriptorMappingSourceShaderRecordIndexEXT shaderRecordIndex() { return nshaderRecordIndex(address()); }
     /** @return the value of the {@code shaderRecordDataOffset} field. */
-    @NativeType("uint32_t")
-    public int shaderRecordDataOffset() { return nshaderRecordDataOffset(address()); }
+    public @NativeType("uint32_t") int shaderRecordDataOffset() { return nshaderRecordDataOffset(address()); }
     /** @return the value of the {@code shaderRecordAddressOffset} field. */
-    @NativeType("uint32_t")
-    public int shaderRecordAddressOffset() { return nshaderRecordAddressOffset(address()); }
+    public @NativeType("uint32_t") int shaderRecordAddressOffset() { return nshaderRecordAddressOffset(address()); }
 
     /** Copies the specified {@link VkDescriptorMappingSourceConstantOffsetEXT} to the {@code constantOffset} field. */
     public VkDescriptorMappingSourceDataEXT constantOffset(VkDescriptorMappingSourceConstantOffsetEXT value) { nconstantOffset(address(), value); return this; }
@@ -204,7 +200,7 @@ public class VkDescriptorMappingSourceDataEXT extends Struct<VkDescriptorMapping
 
     /** Returns a new {@code VkDescriptorMappingSourceDataEXT} instance allocated with {@link BufferUtils}. */
     public static VkDescriptorMappingSourceDataEXT create() {
-        ByteBuffer container = BufferUtils.createByteBuffer(SIZEOF);
+        var container = BufferUtils.createByteBuffer(SIZEOF);
         return new VkDescriptorMappingSourceDataEXT(memAddress(container), container);
     }
 
@@ -242,7 +238,7 @@ public class VkDescriptorMappingSourceDataEXT extends Struct<VkDescriptorMapping
      * @param capacity the buffer capacity
      */
     public static VkDescriptorMappingSourceDataEXT.Buffer create(int capacity) {
-        ByteBuffer container = __create(capacity, SIZEOF);
+        var container = __create(capacity, SIZEOF);
         return new Buffer(memAddress(container), container, -1, 0, capacity, capacity);
     }
 
@@ -301,27 +297,27 @@ public class VkDescriptorMappingSourceDataEXT extends Struct<VkDescriptorMapping
 
     // -----------------------------------
 
-    /** Unsafe version of {@link #constantOffset}. */
+    /** Unsafe version of {@link #constantOffset() constantOffset}. */
     public static VkDescriptorMappingSourceConstantOffsetEXT nconstantOffset(long struct) { return VkDescriptorMappingSourceConstantOffsetEXT.create(struct + VkDescriptorMappingSourceDataEXT.CONSTANTOFFSET); }
-    /** Unsafe version of {@link #pushIndex}. */
+    /** Unsafe version of {@link #pushIndex() pushIndex}. */
     public static VkDescriptorMappingSourcePushIndexEXT npushIndex(long struct) { return VkDescriptorMappingSourcePushIndexEXT.create(struct + VkDescriptorMappingSourceDataEXT.PUSHINDEX); }
-    /** Unsafe version of {@link #indirectIndex}. */
+    /** Unsafe version of {@link #indirectIndex() indirectIndex}. */
     public static VkDescriptorMappingSourceIndirectIndexEXT nindirectIndex(long struct) { return VkDescriptorMappingSourceIndirectIndexEXT.create(struct + VkDescriptorMappingSourceDataEXT.INDIRECTINDEX); }
-    /** Unsafe version of {@link #indirectIndexArray}. */
+    /** Unsafe version of {@link #indirectIndexArray() indirectIndexArray}. */
     public static VkDescriptorMappingSourceIndirectIndexArrayEXT nindirectIndexArray(long struct) { return VkDescriptorMappingSourceIndirectIndexArrayEXT.create(struct + VkDescriptorMappingSourceDataEXT.INDIRECTINDEXARRAY); }
-    /** Unsafe version of {@link #heapData}. */
+    /** Unsafe version of {@link #heapData() heapData}. */
     public static VkDescriptorMappingSourceHeapDataEXT nheapData(long struct) { return VkDescriptorMappingSourceHeapDataEXT.create(struct + VkDescriptorMappingSourceDataEXT.HEAPDATA); }
-    /** Unsafe version of {@link #pushDataOffset}. */
+    /** Unsafe version of {@link #pushDataOffset() pushDataOffset}. */
     public static int npushDataOffset(long struct) { return memGetInt(struct + VkDescriptorMappingSourceDataEXT.PUSHDATAOFFSET); }
-    /** Unsafe version of {@link #pushAddressOffset}. */
+    /** Unsafe version of {@link #pushAddressOffset() pushAddressOffset}. */
     public static int npushAddressOffset(long struct) { return memGetInt(struct + VkDescriptorMappingSourceDataEXT.PUSHADDRESSOFFSET); }
-    /** Unsafe version of {@link #indirectAddress}. */
+    /** Unsafe version of {@link #indirectAddress() indirectAddress}. */
     public static VkDescriptorMappingSourceIndirectAddressEXT nindirectAddress(long struct) { return VkDescriptorMappingSourceIndirectAddressEXT.create(struct + VkDescriptorMappingSourceDataEXT.INDIRECTADDRESS); }
-    /** Unsafe version of {@link #shaderRecordIndex}. */
+    /** Unsafe version of {@link #shaderRecordIndex() shaderRecordIndex}. */
     public static VkDescriptorMappingSourceShaderRecordIndexEXT nshaderRecordIndex(long struct) { return VkDescriptorMappingSourceShaderRecordIndexEXT.create(struct + VkDescriptorMappingSourceDataEXT.SHADERRECORDINDEX); }
-    /** Unsafe version of {@link #shaderRecordDataOffset}. */
+    /** Unsafe version of {@link #shaderRecordDataOffset() shaderRecordDataOffset}. */
     public static int nshaderRecordDataOffset(long struct) { return memGetInt(struct + VkDescriptorMappingSourceDataEXT.SHADERRECORDDATAOFFSET); }
-    /** Unsafe version of {@link #shaderRecordAddressOffset}. */
+    /** Unsafe version of {@link #shaderRecordAddressOffset() shaderRecordAddressOffset}. */
     public static int nshaderRecordAddressOffset(long struct) { return memGetInt(struct + VkDescriptorMappingSourceDataEXT.SHADERRECORDADDRESSOFFSET); }
 
     /** Unsafe version of {@link #constantOffset(VkDescriptorMappingSourceConstantOffsetEXT) constantOffset}. */
@@ -401,21 +397,17 @@ public class VkDescriptorMappingSourceDataEXT extends Struct<VkDescriptorMapping
         /** @return a {@link VkDescriptorMappingSourceHeapDataEXT} view of the {@code heapData} field. */
         public VkDescriptorMappingSourceHeapDataEXT heapData() { return VkDescriptorMappingSourceDataEXT.nheapData(address()); }
         /** @return the value of the {@code pushDataOffset} field. */
-        @NativeType("uint32_t")
-        public int pushDataOffset() { return VkDescriptorMappingSourceDataEXT.npushDataOffset(address()); }
+        public @NativeType("uint32_t") int pushDataOffset() { return VkDescriptorMappingSourceDataEXT.npushDataOffset(address()); }
         /** @return the value of the {@code pushAddressOffset} field. */
-        @NativeType("uint32_t")
-        public int pushAddressOffset() { return VkDescriptorMappingSourceDataEXT.npushAddressOffset(address()); }
+        public @NativeType("uint32_t") int pushAddressOffset() { return VkDescriptorMappingSourceDataEXT.npushAddressOffset(address()); }
         /** @return a {@link VkDescriptorMappingSourceIndirectAddressEXT} view of the {@code indirectAddress} field. */
         public VkDescriptorMappingSourceIndirectAddressEXT indirectAddress() { return VkDescriptorMappingSourceDataEXT.nindirectAddress(address()); }
         /** @return a {@link VkDescriptorMappingSourceShaderRecordIndexEXT} view of the {@code shaderRecordIndex} field. */
         public VkDescriptorMappingSourceShaderRecordIndexEXT shaderRecordIndex() { return VkDescriptorMappingSourceDataEXT.nshaderRecordIndex(address()); }
         /** @return the value of the {@code shaderRecordDataOffset} field. */
-        @NativeType("uint32_t")
-        public int shaderRecordDataOffset() { return VkDescriptorMappingSourceDataEXT.nshaderRecordDataOffset(address()); }
+        public @NativeType("uint32_t") int shaderRecordDataOffset() { return VkDescriptorMappingSourceDataEXT.nshaderRecordDataOffset(address()); }
         /** @return the value of the {@code shaderRecordAddressOffset} field. */
-        @NativeType("uint32_t")
-        public int shaderRecordAddressOffset() { return VkDescriptorMappingSourceDataEXT.nshaderRecordAddressOffset(address()); }
+        public @NativeType("uint32_t") int shaderRecordAddressOffset() { return VkDescriptorMappingSourceDataEXT.nshaderRecordAddressOffset(address()); }
 
         /** Copies the specified {@link VkDescriptorMappingSourceConstantOffsetEXT} to the {@code constantOffset} field. */
         public VkDescriptorMappingSourceDataEXT.Buffer constantOffset(VkDescriptorMappingSourceConstantOffsetEXT value) { VkDescriptorMappingSourceDataEXT.nconstantOffset(address(), value); return this; }

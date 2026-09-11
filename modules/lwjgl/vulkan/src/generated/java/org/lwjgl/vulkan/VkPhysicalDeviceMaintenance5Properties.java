@@ -13,7 +13,6 @@ import org.lwjgl.*;
 import org.lwjgl.system.*;
 
 import static org.lwjgl.system.MemoryUtil.*;
-import static org.lwjgl.system.MemoryStack.*;
 
 /**
  * <pre>{@code
@@ -48,7 +47,7 @@ public class VkPhysicalDeviceMaintenance5Properties extends Struct<VkPhysicalDev
         NONSTRICTWIDELINESUSEPARALLELOGRAM;
 
     static {
-        Layout layout = __struct(
+        var layout = __struct(
             __member(4),
             __member(POINTER_SIZE),
             __member(4),
@@ -88,36 +87,29 @@ public class VkPhysicalDeviceMaintenance5Properties extends Struct<VkPhysicalDev
      * <p>The created instance holds a strong reference to the container object.</p>
      */
     public VkPhysicalDeviceMaintenance5Properties(ByteBuffer container) {
-        super(memAddress(container), __checkContainer(container, SIZEOF));
+        __checkContainer(container, SIZEOF);
+        super(memAddress(container), container);
     }
 
     @Override
     public int sizeof() { return SIZEOF; }
 
     /** @return the value of the {@code sType} field. */
-    @NativeType("VkStructureType")
-    public int sType() { return nsType(address()); }
+    public @NativeType("VkStructureType") int sType() { return nsType(address()); }
     /** @return the value of the {@code pNext} field. */
-    @NativeType("void *")
-    public long pNext() { return npNext(address()); }
+    public @NativeType("void *") long pNext() { return npNext(address()); }
     /** @return the value of the {@code earlyFragmentMultisampleCoverageAfterSampleCounting} field. */
-    @NativeType("VkBool32")
-    public boolean earlyFragmentMultisampleCoverageAfterSampleCounting() { return nearlyFragmentMultisampleCoverageAfterSampleCounting(address()) != 0; }
+    public @NativeType("VkBool32") boolean earlyFragmentMultisampleCoverageAfterSampleCounting() { return nearlyFragmentMultisampleCoverageAfterSampleCounting(address()) != 0; }
     /** @return the value of the {@code earlyFragmentSampleMaskTestBeforeSampleCounting} field. */
-    @NativeType("VkBool32")
-    public boolean earlyFragmentSampleMaskTestBeforeSampleCounting() { return nearlyFragmentSampleMaskTestBeforeSampleCounting(address()) != 0; }
+    public @NativeType("VkBool32") boolean earlyFragmentSampleMaskTestBeforeSampleCounting() { return nearlyFragmentSampleMaskTestBeforeSampleCounting(address()) != 0; }
     /** @return the value of the {@code depthStencilSwizzleOneSupport} field. */
-    @NativeType("VkBool32")
-    public boolean depthStencilSwizzleOneSupport() { return ndepthStencilSwizzleOneSupport(address()) != 0; }
+    public @NativeType("VkBool32") boolean depthStencilSwizzleOneSupport() { return ndepthStencilSwizzleOneSupport(address()) != 0; }
     /** @return the value of the {@code polygonModePointSize} field. */
-    @NativeType("VkBool32")
-    public boolean polygonModePointSize() { return npolygonModePointSize(address()) != 0; }
+    public @NativeType("VkBool32") boolean polygonModePointSize() { return npolygonModePointSize(address()) != 0; }
     /** @return the value of the {@code nonStrictSinglePixelWideLinesUseParallelogram} field. */
-    @NativeType("VkBool32")
-    public boolean nonStrictSinglePixelWideLinesUseParallelogram() { return nnonStrictSinglePixelWideLinesUseParallelogram(address()) != 0; }
+    public @NativeType("VkBool32") boolean nonStrictSinglePixelWideLinesUseParallelogram() { return nnonStrictSinglePixelWideLinesUseParallelogram(address()) != 0; }
     /** @return the value of the {@code nonStrictWideLinesUseParallelogram} field. */
-    @NativeType("VkBool32")
-    public boolean nonStrictWideLinesUseParallelogram() { return nnonStrictWideLinesUseParallelogram(address()) != 0; }
+    public @NativeType("VkBool32") boolean nonStrictWideLinesUseParallelogram() { return nnonStrictWideLinesUseParallelogram(address()) != 0; }
 
     /** Sets the specified value to the {@code sType} field. */
     public VkPhysicalDeviceMaintenance5Properties sType(@NativeType("VkStructureType") int value) { nsType(address(), value); return this; }
@@ -133,7 +125,6 @@ public class VkPhysicalDeviceMaintenance5Properties extends Struct<VkPhysicalDev
     ) {
         sType(sType);
         pNext(pNext);
-
         return this;
     }
 
@@ -163,7 +154,7 @@ public class VkPhysicalDeviceMaintenance5Properties extends Struct<VkPhysicalDev
 
     /** Returns a new {@code VkPhysicalDeviceMaintenance5Properties} instance allocated with {@link BufferUtils}. */
     public static VkPhysicalDeviceMaintenance5Properties create() {
-        ByteBuffer container = BufferUtils.createByteBuffer(SIZEOF);
+        var container = BufferUtils.createByteBuffer(SIZEOF);
         return new VkPhysicalDeviceMaintenance5Properties(memAddress(container), container);
     }
 
@@ -201,7 +192,7 @@ public class VkPhysicalDeviceMaintenance5Properties extends Struct<VkPhysicalDev
      * @param capacity the buffer capacity
      */
     public static VkPhysicalDeviceMaintenance5Properties.Buffer create(int capacity) {
-        ByteBuffer container = __create(capacity, SIZEOF);
+        var container = __create(capacity, SIZEOF);
         return new Buffer(memAddress(container), container, -1, 0, capacity, capacity);
     }
 
@@ -260,21 +251,21 @@ public class VkPhysicalDeviceMaintenance5Properties extends Struct<VkPhysicalDev
 
     // -----------------------------------
 
-    /** Unsafe version of {@link #sType}. */
+    /** Unsafe version of {@link #sType() sType}. */
     public static int nsType(long struct) { return memGetInt(struct + VkPhysicalDeviceMaintenance5Properties.STYPE); }
-    /** Unsafe version of {@link #pNext}. */
+    /** Unsafe version of {@link #pNext() pNext}. */
     public static long npNext(long struct) { return memGetAddress(struct + VkPhysicalDeviceMaintenance5Properties.PNEXT); }
-    /** Unsafe version of {@link #earlyFragmentMultisampleCoverageAfterSampleCounting}. */
+    /** Unsafe version of {@link #earlyFragmentMultisampleCoverageAfterSampleCounting() earlyFragmentMultisampleCoverageAfterSampleCounting}. */
     public static int nearlyFragmentMultisampleCoverageAfterSampleCounting(long struct) { return memGetInt(struct + VkPhysicalDeviceMaintenance5Properties.EARLYFRAGMENTMULTISAMPLECOVERAGEAFTERSAMPLECOUNTING); }
-    /** Unsafe version of {@link #earlyFragmentSampleMaskTestBeforeSampleCounting}. */
+    /** Unsafe version of {@link #earlyFragmentSampleMaskTestBeforeSampleCounting() earlyFragmentSampleMaskTestBeforeSampleCounting}. */
     public static int nearlyFragmentSampleMaskTestBeforeSampleCounting(long struct) { return memGetInt(struct + VkPhysicalDeviceMaintenance5Properties.EARLYFRAGMENTSAMPLEMASKTESTBEFORESAMPLECOUNTING); }
-    /** Unsafe version of {@link #depthStencilSwizzleOneSupport}. */
+    /** Unsafe version of {@link #depthStencilSwizzleOneSupport() depthStencilSwizzleOneSupport}. */
     public static int ndepthStencilSwizzleOneSupport(long struct) { return memGetInt(struct + VkPhysicalDeviceMaintenance5Properties.DEPTHSTENCILSWIZZLEONESUPPORT); }
-    /** Unsafe version of {@link #polygonModePointSize}. */
+    /** Unsafe version of {@link #polygonModePointSize() polygonModePointSize}. */
     public static int npolygonModePointSize(long struct) { return memGetInt(struct + VkPhysicalDeviceMaintenance5Properties.POLYGONMODEPOINTSIZE); }
-    /** Unsafe version of {@link #nonStrictSinglePixelWideLinesUseParallelogram}. */
+    /** Unsafe version of {@link #nonStrictSinglePixelWideLinesUseParallelogram() nonStrictSinglePixelWideLinesUseParallelogram}. */
     public static int nnonStrictSinglePixelWideLinesUseParallelogram(long struct) { return memGetInt(struct + VkPhysicalDeviceMaintenance5Properties.NONSTRICTSINGLEPIXELWIDELINESUSEPARALLELOGRAM); }
-    /** Unsafe version of {@link #nonStrictWideLinesUseParallelogram}. */
+    /** Unsafe version of {@link #nonStrictWideLinesUseParallelogram() nonStrictWideLinesUseParallelogram}. */
     public static int nnonStrictWideLinesUseParallelogram(long struct) { return memGetInt(struct + VkPhysicalDeviceMaintenance5Properties.NONSTRICTWIDELINESUSEPARALLELOGRAM); }
 
     /** Unsafe version of {@link #sType(int) sType}. */
@@ -326,29 +317,21 @@ public class VkPhysicalDeviceMaintenance5Properties extends Struct<VkPhysicalDev
         }
 
         /** @return the value of the {@code sType} field. */
-        @NativeType("VkStructureType")
-        public int sType() { return VkPhysicalDeviceMaintenance5Properties.nsType(address()); }
+        public @NativeType("VkStructureType") int sType() { return VkPhysicalDeviceMaintenance5Properties.nsType(address()); }
         /** @return the value of the {@code pNext} field. */
-        @NativeType("void *")
-        public long pNext() { return VkPhysicalDeviceMaintenance5Properties.npNext(address()); }
+        public @NativeType("void *") long pNext() { return VkPhysicalDeviceMaintenance5Properties.npNext(address()); }
         /** @return the value of the {@code earlyFragmentMultisampleCoverageAfterSampleCounting} field. */
-        @NativeType("VkBool32")
-        public boolean earlyFragmentMultisampleCoverageAfterSampleCounting() { return VkPhysicalDeviceMaintenance5Properties.nearlyFragmentMultisampleCoverageAfterSampleCounting(address()) != 0; }
+        public @NativeType("VkBool32") boolean earlyFragmentMultisampleCoverageAfterSampleCounting() { return VkPhysicalDeviceMaintenance5Properties.nearlyFragmentMultisampleCoverageAfterSampleCounting(address()) != 0; }
         /** @return the value of the {@code earlyFragmentSampleMaskTestBeforeSampleCounting} field. */
-        @NativeType("VkBool32")
-        public boolean earlyFragmentSampleMaskTestBeforeSampleCounting() { return VkPhysicalDeviceMaintenance5Properties.nearlyFragmentSampleMaskTestBeforeSampleCounting(address()) != 0; }
+        public @NativeType("VkBool32") boolean earlyFragmentSampleMaskTestBeforeSampleCounting() { return VkPhysicalDeviceMaintenance5Properties.nearlyFragmentSampleMaskTestBeforeSampleCounting(address()) != 0; }
         /** @return the value of the {@code depthStencilSwizzleOneSupport} field. */
-        @NativeType("VkBool32")
-        public boolean depthStencilSwizzleOneSupport() { return VkPhysicalDeviceMaintenance5Properties.ndepthStencilSwizzleOneSupport(address()) != 0; }
+        public @NativeType("VkBool32") boolean depthStencilSwizzleOneSupport() { return VkPhysicalDeviceMaintenance5Properties.ndepthStencilSwizzleOneSupport(address()) != 0; }
         /** @return the value of the {@code polygonModePointSize} field. */
-        @NativeType("VkBool32")
-        public boolean polygonModePointSize() { return VkPhysicalDeviceMaintenance5Properties.npolygonModePointSize(address()) != 0; }
+        public @NativeType("VkBool32") boolean polygonModePointSize() { return VkPhysicalDeviceMaintenance5Properties.npolygonModePointSize(address()) != 0; }
         /** @return the value of the {@code nonStrictSinglePixelWideLinesUseParallelogram} field. */
-        @NativeType("VkBool32")
-        public boolean nonStrictSinglePixelWideLinesUseParallelogram() { return VkPhysicalDeviceMaintenance5Properties.nnonStrictSinglePixelWideLinesUseParallelogram(address()) != 0; }
+        public @NativeType("VkBool32") boolean nonStrictSinglePixelWideLinesUseParallelogram() { return VkPhysicalDeviceMaintenance5Properties.nnonStrictSinglePixelWideLinesUseParallelogram(address()) != 0; }
         /** @return the value of the {@code nonStrictWideLinesUseParallelogram} field. */
-        @NativeType("VkBool32")
-        public boolean nonStrictWideLinesUseParallelogram() { return VkPhysicalDeviceMaintenance5Properties.nnonStrictWideLinesUseParallelogram(address()) != 0; }
+        public @NativeType("VkBool32") boolean nonStrictWideLinesUseParallelogram() { return VkPhysicalDeviceMaintenance5Properties.nnonStrictWideLinesUseParallelogram(address()) != 0; }
 
         /** Sets the specified value to the {@code sType} field. */
         public VkPhysicalDeviceMaintenance5Properties.Buffer sType(@NativeType("VkStructureType") int value) { VkPhysicalDeviceMaintenance5Properties.nsType(address(), value); return this; }

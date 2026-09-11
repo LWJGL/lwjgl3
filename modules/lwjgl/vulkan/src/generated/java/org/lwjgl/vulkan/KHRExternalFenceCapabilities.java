@@ -5,12 +5,22 @@
  */
 package org.lwjgl.vulkan;
 
-import org.lwjgl.system.*;
+import java.lang.foreign.*;
 
-import static org.lwjgl.system.Checks.*;
-import static org.lwjgl.system.JNI.*;
+import org.lwjgl.system.*;
+import org.lwjgl.system.ffm.*;
+
+import static org.lwjgl.system.ffm.FFM.*;
 
 public class KHRExternalFenceCapabilities {
+
+    public static final Binding $ = ffmGenerate(Binding.class, VK.LIBRARY_CONFIG);
+
+    @FFMFunctionAddress
+    @FFMPrefix("vk")
+    public interface Binding {
+        void GetPhysicalDeviceExternalFencePropertiesKHR(MemorySegment __functionAddress, @FFMPointer long physicalDevice, @FFMPointer long pExternalFenceInfo, @FFMPointer long pExternalFenceProperties);
+    }
 
     public static final int VK_KHR_EXTERNAL_FENCE_CAPABILITIES_SPEC_VERSION = 1;
 
@@ -41,11 +51,8 @@ public class KHRExternalFenceCapabilities {
 
     /** {@code void vkGetPhysicalDeviceExternalFencePropertiesKHR(VkPhysicalDevice physicalDevice, VkPhysicalDeviceExternalFenceInfo const * pExternalFenceInfo, VkExternalFenceProperties * pExternalFenceProperties)} */
     public static void nvkGetPhysicalDeviceExternalFencePropertiesKHR(VkPhysicalDevice physicalDevice, long pExternalFenceInfo, long pExternalFenceProperties) {
-        long __functionAddress = physicalDevice.getCapabilities().vkGetPhysicalDeviceExternalFencePropertiesKHR;
-        if (CHECKS) {
-            check(__functionAddress);
-        }
-        callPPPV(physicalDevice.address(), pExternalFenceInfo, pExternalFenceProperties, __functionAddress);
+        var __functionAddress = physicalDevice.capabilities().vkGetPhysicalDeviceExternalFencePropertiesKHR;
+        $.GetPhysicalDeviceExternalFencePropertiesKHR(__functionAddress, physicalDevice.address(), pExternalFenceInfo, pExternalFenceProperties);
     }
 
     /** {@code void vkGetPhysicalDeviceExternalFencePropertiesKHR(VkPhysicalDevice physicalDevice, VkPhysicalDeviceExternalFenceInfo const * pExternalFenceInfo, VkExternalFenceProperties * pExternalFenceProperties)} */

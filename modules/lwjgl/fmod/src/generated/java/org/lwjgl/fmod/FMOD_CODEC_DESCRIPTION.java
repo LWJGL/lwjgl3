@@ -14,7 +14,6 @@ import org.lwjgl.system.*;
 
 import static org.lwjgl.system.Checks.*;
 import static org.lwjgl.system.MemoryUtil.*;
-import static org.lwjgl.system.MemoryStack.*;
 
 /**
  * <pre><code>
@@ -24,14 +23,14 @@ import static org.lwjgl.system.MemoryStack.*;
  *     unsigned int version;
  *     int defaultasstream;
  *     FMOD_TIMEUNIT timeunits;
- *     {@link FMOD_CODEC_OPEN_CALLBACKI FMOD_CODEC_OPEN_CALLBACK} open;
- *     {@link FMOD_CODEC_CLOSE_CALLBACKI FMOD_CODEC_CLOSE_CALLBACK} close;
- *     {@link FMOD_CODEC_READ_CALLBACKI FMOD_CODEC_READ_CALLBACK} read;
- *     {@link FMOD_CODEC_GETLENGTH_CALLBACKI FMOD_CODEC_GETLENGTH_CALLBACK} getlength;
- *     {@link FMOD_CODEC_SETPOSITION_CALLBACKI FMOD_CODEC_SETPOSITION_CALLBACK} setposition;
- *     {@link FMOD_CODEC_GETPOSITION_CALLBACKI FMOD_CODEC_GETPOSITION_CALLBACK} getposition;
- *     {@link FMOD_CODEC_SOUNDCREATE_CALLBACKI FMOD_CODEC_SOUNDCREATE_CALLBACK} soundcreate;
- *     {@link FMOD_CODEC_GETWAVEFORMAT_CALLBACKI FMOD_CODEC_GETWAVEFORMAT_CALLBACK} getwaveformat;
+ *     {@link FMOD_CODEC_OPEN_CALLBACK FMOD_CODEC_OPEN_CALLBACK} open;
+ *     {@link FMOD_CODEC_CLOSE_CALLBACK FMOD_CODEC_CLOSE_CALLBACK} close;
+ *     {@link FMOD_CODEC_READ_CALLBACK FMOD_CODEC_READ_CALLBACK} read;
+ *     {@link FMOD_CODEC_GETLENGTH_CALLBACK FMOD_CODEC_GETLENGTH_CALLBACK} getlength;
+ *     {@link FMOD_CODEC_SETPOSITION_CALLBACK FMOD_CODEC_SETPOSITION_CALLBACK} setposition;
+ *     {@link FMOD_CODEC_GETPOSITION_CALLBACK FMOD_CODEC_GETPOSITION_CALLBACK} getposition;
+ *     {@link FMOD_CODEC_SOUNDCREATE_CALLBACK FMOD_CODEC_SOUNDCREATE_CALLBACK} soundcreate;
+ *     {@link FMOD_CODEC_GETWAVEFORMAT_CALLBACK FMOD_CODEC_GETWAVEFORMAT_CALLBACK} getwaveformat;
  * }</code></pre>
  */
 public class FMOD_CODEC_DESCRIPTION extends Struct<FMOD_CODEC_DESCRIPTION> implements NativeResource {
@@ -59,16 +58,16 @@ public class FMOD_CODEC_DESCRIPTION extends Struct<FMOD_CODEC_DESCRIPTION> imple
         GETWAVEFORMAT;
 
     static {
-        java.util.Objects.requireNonNull(FMOD_CODEC_OPEN_CALLBACKI.DESCRIPTOR);
-        java.util.Objects.requireNonNull(FMOD_CODEC_CLOSE_CALLBACKI.DESCRIPTOR);
-        java.util.Objects.requireNonNull(FMOD_CODEC_READ_CALLBACKI.DESCRIPTOR);
-        java.util.Objects.requireNonNull(FMOD_CODEC_GETLENGTH_CALLBACKI.DESCRIPTOR);
-        java.util.Objects.requireNonNull(FMOD_CODEC_SETPOSITION_CALLBACKI.DESCRIPTOR);
-        java.util.Objects.requireNonNull(FMOD_CODEC_GETPOSITION_CALLBACKI.DESCRIPTOR);
-        java.util.Objects.requireNonNull(FMOD_CODEC_SOUNDCREATE_CALLBACKI.DESCRIPTOR);
-        java.util.Objects.requireNonNull(FMOD_CODEC_GETWAVEFORMAT_CALLBACKI.DESCRIPTOR);
+        java.util.Objects.requireNonNull(FMOD_CODEC_OPEN_CALLBACK.$);
+        java.util.Objects.requireNonNull(FMOD_CODEC_CLOSE_CALLBACK.$);
+        java.util.Objects.requireNonNull(FMOD_CODEC_READ_CALLBACK.$);
+        java.util.Objects.requireNonNull(FMOD_CODEC_GETLENGTH_CALLBACK.$);
+        java.util.Objects.requireNonNull(FMOD_CODEC_SETPOSITION_CALLBACK.$);
+        java.util.Objects.requireNonNull(FMOD_CODEC_GETPOSITION_CALLBACK.$);
+        java.util.Objects.requireNonNull(FMOD_CODEC_SOUNDCREATE_CALLBACK.$);
+        java.util.Objects.requireNonNull(FMOD_CODEC_GETWAVEFORMAT_CALLBACK.$);
 
-        Layout layout = __struct(
+        var layout = __struct(
             __member(4),
             __member(POINTER_SIZE),
             __member(4),
@@ -118,29 +117,25 @@ public class FMOD_CODEC_DESCRIPTION extends Struct<FMOD_CODEC_DESCRIPTION> imple
      * <p>The created instance holds a strong reference to the container object.</p>
      */
     public FMOD_CODEC_DESCRIPTION(ByteBuffer container) {
-        super(memAddress(container), __checkContainer(container, SIZEOF));
+        __checkContainer(container, SIZEOF);
+        super(memAddress(container), container);
     }
 
     @Override
     public int sizeof() { return SIZEOF; }
 
     /** @return the value of the {@code apiversion} field. */
-    @NativeType("unsigned int")
-    public int apiversion() { return napiversion(address()); }
+    public @NativeType("unsigned int") int apiversion() { return napiversion(address()); }
     /** @return a {@link ByteBuffer} view of the null-terminated string pointed to by the {@code name} field. */
-    @NativeType("char const *")
-    public ByteBuffer name() { return nname(address()); }
+    public @NativeType("char const *") ByteBuffer name() { return nname(address()); }
     /** @return the null-terminated string pointed to by the {@code name} field. */
-    @NativeType("char const *")
-    public String nameString() { return nnameString(address()); }
+    public @NativeType("char const *") String nameString() { return nnameString(address()); }
     /** @return the value of the {@code version} field. */
-    @NativeType("unsigned int")
-    public int version() { return nversion(address()); }
+    public @NativeType("unsigned int") int version() { return nversion(address()); }
     /** @return the value of the {@code defaultasstream} field. */
     public int defaultasstream() { return ndefaultasstream(address()); }
     /** @return the value of the {@code timeunits} field. */
-    @NativeType("FMOD_TIMEUNIT")
-    public int timeunits() { return ntimeunits(address()); }
+    public @NativeType("FMOD_TIMEUNIT") int timeunits() { return ntimeunits(address()); }
     /** @return the value of the {@code open} field. */
     public FMOD_CODEC_OPEN_CALLBACK open() { return nopen(address()); }
     /** @return the value of the {@code close} field. */
@@ -169,21 +164,21 @@ public class FMOD_CODEC_DESCRIPTION extends Struct<FMOD_CODEC_DESCRIPTION> imple
     /** Sets the specified value to the {@code timeunits} field. */
     public FMOD_CODEC_DESCRIPTION timeunits(@NativeType("FMOD_TIMEUNIT") int value) { ntimeunits(address(), value); return this; }
     /** Sets the specified value to the {@code open} field. */
-    public FMOD_CODEC_DESCRIPTION open(@NativeType("FMOD_CODEC_OPEN_CALLBACK") FMOD_CODEC_OPEN_CALLBACKI value) { nopen(address(), value); return this; }
+    public FMOD_CODEC_DESCRIPTION open(FMOD_CODEC_OPEN_CALLBACK value) { nopen(address(), value); return this; }
     /** Sets the specified value to the {@code close} field. */
-    public FMOD_CODEC_DESCRIPTION close$(@NativeType("FMOD_CODEC_CLOSE_CALLBACK") FMOD_CODEC_CLOSE_CALLBACKI value) { nclose$(address(), value); return this; }
+    public FMOD_CODEC_DESCRIPTION close$(FMOD_CODEC_CLOSE_CALLBACK value) { nclose$(address(), value); return this; }
     /** Sets the specified value to the {@code read} field. */
-    public FMOD_CODEC_DESCRIPTION read(@NativeType("FMOD_CODEC_READ_CALLBACK") FMOD_CODEC_READ_CALLBACKI value) { nread(address(), value); return this; }
+    public FMOD_CODEC_DESCRIPTION read(FMOD_CODEC_READ_CALLBACK value) { nread(address(), value); return this; }
     /** Sets the specified value to the {@code getlength} field. */
-    public FMOD_CODEC_DESCRIPTION getlength(@NativeType("FMOD_CODEC_GETLENGTH_CALLBACK") FMOD_CODEC_GETLENGTH_CALLBACKI value) { ngetlength(address(), value); return this; }
+    public FMOD_CODEC_DESCRIPTION getlength(FMOD_CODEC_GETLENGTH_CALLBACK value) { ngetlength(address(), value); return this; }
     /** Sets the specified value to the {@code setposition} field. */
-    public FMOD_CODEC_DESCRIPTION setposition(@NativeType("FMOD_CODEC_SETPOSITION_CALLBACK") FMOD_CODEC_SETPOSITION_CALLBACKI value) { nsetposition(address(), value); return this; }
+    public FMOD_CODEC_DESCRIPTION setposition(FMOD_CODEC_SETPOSITION_CALLBACK value) { nsetposition(address(), value); return this; }
     /** Sets the specified value to the {@code getposition} field. */
-    public FMOD_CODEC_DESCRIPTION getposition(@NativeType("FMOD_CODEC_GETPOSITION_CALLBACK") FMOD_CODEC_GETPOSITION_CALLBACKI value) { ngetposition(address(), value); return this; }
+    public FMOD_CODEC_DESCRIPTION getposition(FMOD_CODEC_GETPOSITION_CALLBACK value) { ngetposition(address(), value); return this; }
     /** Sets the specified value to the {@code soundcreate} field. */
-    public FMOD_CODEC_DESCRIPTION soundcreate(@NativeType("FMOD_CODEC_SOUNDCREATE_CALLBACK") FMOD_CODEC_SOUNDCREATE_CALLBACKI value) { nsoundcreate(address(), value); return this; }
+    public FMOD_CODEC_DESCRIPTION soundcreate(FMOD_CODEC_SOUNDCREATE_CALLBACK value) { nsoundcreate(address(), value); return this; }
     /** Sets the specified value to the {@code getwaveformat} field. */
-    public FMOD_CODEC_DESCRIPTION getwaveformat(@NativeType("FMOD_CODEC_GETWAVEFORMAT_CALLBACK") FMOD_CODEC_GETWAVEFORMAT_CALLBACKI value) { ngetwaveformat(address(), value); return this; }
+    public FMOD_CODEC_DESCRIPTION getwaveformat(FMOD_CODEC_GETWAVEFORMAT_CALLBACK value) { ngetwaveformat(address(), value); return this; }
 
     /** Initializes this struct with the specified values. */
     public FMOD_CODEC_DESCRIPTION set(
@@ -192,14 +187,14 @@ public class FMOD_CODEC_DESCRIPTION extends Struct<FMOD_CODEC_DESCRIPTION> imple
         int version,
         int defaultasstream,
         int timeunits,
-        FMOD_CODEC_OPEN_CALLBACKI open,
-        FMOD_CODEC_CLOSE_CALLBACKI close$,
-        FMOD_CODEC_READ_CALLBACKI read,
-        FMOD_CODEC_GETLENGTH_CALLBACKI getlength,
-        FMOD_CODEC_SETPOSITION_CALLBACKI setposition,
-        FMOD_CODEC_GETPOSITION_CALLBACKI getposition,
-        FMOD_CODEC_SOUNDCREATE_CALLBACKI soundcreate,
-        FMOD_CODEC_GETWAVEFORMAT_CALLBACKI getwaveformat
+        FMOD_CODEC_OPEN_CALLBACK open,
+        FMOD_CODEC_CLOSE_CALLBACK close$,
+        FMOD_CODEC_READ_CALLBACK read,
+        FMOD_CODEC_GETLENGTH_CALLBACK getlength,
+        FMOD_CODEC_SETPOSITION_CALLBACK setposition,
+        FMOD_CODEC_GETPOSITION_CALLBACK getposition,
+        FMOD_CODEC_SOUNDCREATE_CALLBACK soundcreate,
+        FMOD_CODEC_GETWAVEFORMAT_CALLBACK getwaveformat
     ) {
         apiversion(apiversion);
         name(name);
@@ -214,7 +209,6 @@ public class FMOD_CODEC_DESCRIPTION extends Struct<FMOD_CODEC_DESCRIPTION> imple
         getposition(getposition);
         soundcreate(soundcreate);
         getwaveformat(getwaveformat);
-
         return this;
     }
 
@@ -244,7 +238,7 @@ public class FMOD_CODEC_DESCRIPTION extends Struct<FMOD_CODEC_DESCRIPTION> imple
 
     /** Returns a new {@code FMOD_CODEC_DESCRIPTION} instance allocated with {@link BufferUtils}. */
     public static FMOD_CODEC_DESCRIPTION create() {
-        ByteBuffer container = BufferUtils.createByteBuffer(SIZEOF);
+        var container = BufferUtils.createByteBuffer(SIZEOF);
         return new FMOD_CODEC_DESCRIPTION(memAddress(container), container);
     }
 
@@ -282,7 +276,7 @@ public class FMOD_CODEC_DESCRIPTION extends Struct<FMOD_CODEC_DESCRIPTION> imple
      * @param capacity the buffer capacity
      */
     public static FMOD_CODEC_DESCRIPTION.Buffer create(int capacity) {
-        ByteBuffer container = __create(capacity, SIZEOF);
+        var container = __create(capacity, SIZEOF);
         return new Buffer(memAddress(container), container, -1, 0, capacity, capacity);
     }
 
@@ -341,40 +335,42 @@ public class FMOD_CODEC_DESCRIPTION extends Struct<FMOD_CODEC_DESCRIPTION> imple
 
     // -----------------------------------
 
-    /** Unsafe version of {@link #apiversion}. */
+    /** Unsafe version of {@link #apiversion() apiversion}. */
     public static int napiversion(long struct) { return memGetInt(struct + FMOD_CODEC_DESCRIPTION.APIVERSION); }
-    /** Unsafe version of {@link #name}. */
+    /** Unsafe version of {@link #name() name}. */
     public static ByteBuffer nname(long struct) { return memByteBufferNT1(memGetAddress(struct + FMOD_CODEC_DESCRIPTION.NAME)); }
-    /** Unsafe version of {@link #nameString}. */
+    /** Unsafe version of {@link #nameString() nameString}. */
     public static String nnameString(long struct) { return memUTF8(memGetAddress(struct + FMOD_CODEC_DESCRIPTION.NAME)); }
-    /** Unsafe version of {@link #version}. */
+    /** Unsafe version of {@link #version() version}. */
     public static int nversion(long struct) { return memGetInt(struct + FMOD_CODEC_DESCRIPTION.VERSION); }
-    /** Unsafe version of {@link #defaultasstream}. */
+    /** Unsafe version of {@link #defaultasstream() defaultasstream}. */
     public static int ndefaultasstream(long struct) { return memGetInt(struct + FMOD_CODEC_DESCRIPTION.DEFAULTASSTREAM); }
-    /** Unsafe version of {@link #timeunits}. */
+    /** Unsafe version of {@link #timeunits() timeunits}. */
     public static int ntimeunits(long struct) { return memGetInt(struct + FMOD_CODEC_DESCRIPTION.TIMEUNITS); }
-    /** Unsafe version of {@link #open}. */
+    /** Unsafe version of {@link #open() open}. */
     public static FMOD_CODEC_OPEN_CALLBACK nopen(long struct) { return FMOD_CODEC_OPEN_CALLBACK.create(memGetAddress(struct + FMOD_CODEC_DESCRIPTION.OPEN)); }
-    /** Unsafe version of {@link #close$}. */
+    /** Unsafe version of {@link #close$() close$}. */
     public static FMOD_CODEC_CLOSE_CALLBACK nclose$(long struct) { return FMOD_CODEC_CLOSE_CALLBACK.create(memGetAddress(struct + FMOD_CODEC_DESCRIPTION.CLOSE)); }
-    /** Unsafe version of {@link #read}. */
+    /** Unsafe version of {@link #read() read}. */
     public static FMOD_CODEC_READ_CALLBACK nread(long struct) { return FMOD_CODEC_READ_CALLBACK.create(memGetAddress(struct + FMOD_CODEC_DESCRIPTION.READ)); }
-    /** Unsafe version of {@link #getlength}. */
+    /** Unsafe version of {@link #getlength() getlength}. */
     public static FMOD_CODEC_GETLENGTH_CALLBACK ngetlength(long struct) { return FMOD_CODEC_GETLENGTH_CALLBACK.create(memGetAddress(struct + FMOD_CODEC_DESCRIPTION.GETLENGTH)); }
-    /** Unsafe version of {@link #setposition}. */
+    /** Unsafe version of {@link #setposition() setposition}. */
     public static FMOD_CODEC_SETPOSITION_CALLBACK nsetposition(long struct) { return FMOD_CODEC_SETPOSITION_CALLBACK.create(memGetAddress(struct + FMOD_CODEC_DESCRIPTION.SETPOSITION)); }
-    /** Unsafe version of {@link #getposition}. */
+    /** Unsafe version of {@link #getposition() getposition}. */
     public static FMOD_CODEC_GETPOSITION_CALLBACK ngetposition(long struct) { return FMOD_CODEC_GETPOSITION_CALLBACK.create(memGetAddress(struct + FMOD_CODEC_DESCRIPTION.GETPOSITION)); }
-    /** Unsafe version of {@link #soundcreate}. */
+    /** Unsafe version of {@link #soundcreate() soundcreate}. */
     public static FMOD_CODEC_SOUNDCREATE_CALLBACK nsoundcreate(long struct) { return FMOD_CODEC_SOUNDCREATE_CALLBACK.create(memGetAddress(struct + FMOD_CODEC_DESCRIPTION.SOUNDCREATE)); }
-    /** Unsafe version of {@link #getwaveformat}. */
+    /** Unsafe version of {@link #getwaveformat() getwaveformat}. */
     public static FMOD_CODEC_GETWAVEFORMAT_CALLBACK ngetwaveformat(long struct) { return FMOD_CODEC_GETWAVEFORMAT_CALLBACK.create(memGetAddress(struct + FMOD_CODEC_DESCRIPTION.GETWAVEFORMAT)); }
 
     /** Unsafe version of {@link #apiversion(int) apiversion}. */
     public static void napiversion(long struct, int value) { memPutInt(struct + FMOD_CODEC_DESCRIPTION.APIVERSION, value); }
     /** Unsafe version of {@link #name(ByteBuffer) name}. */
     public static void nname(long struct, ByteBuffer value) {
-        if (CHECKS) { checkNT1(value); }
+        if (CHECKS) {
+            checkNT1(value);
+        }
         memPutAddress(struct + FMOD_CODEC_DESCRIPTION.NAME, memAddress(value));
     }
     /** Unsafe version of {@link #version(int) version}. */
@@ -383,22 +379,22 @@ public class FMOD_CODEC_DESCRIPTION extends Struct<FMOD_CODEC_DESCRIPTION> imple
     public static void ndefaultasstream(long struct, int value) { memPutInt(struct + FMOD_CODEC_DESCRIPTION.DEFAULTASSTREAM, value); }
     /** Unsafe version of {@link #timeunits(int) timeunits}. */
     public static void ntimeunits(long struct, int value) { memPutInt(struct + FMOD_CODEC_DESCRIPTION.TIMEUNITS, value); }
-    /** Unsafe version of {@link #open(FMOD_CODEC_OPEN_CALLBACKI) open}. */
-    public static void nopen(long struct, FMOD_CODEC_OPEN_CALLBACKI value) { memPutAddress(struct + FMOD_CODEC_DESCRIPTION.OPEN, value.address()); }
-    /** Unsafe version of {@link #close$(FMOD_CODEC_CLOSE_CALLBACKI) close$}. */
-    public static void nclose$(long struct, FMOD_CODEC_CLOSE_CALLBACKI value) { memPutAddress(struct + FMOD_CODEC_DESCRIPTION.CLOSE, value.address()); }
-    /** Unsafe version of {@link #read(FMOD_CODEC_READ_CALLBACKI) read}. */
-    public static void nread(long struct, FMOD_CODEC_READ_CALLBACKI value) { memPutAddress(struct + FMOD_CODEC_DESCRIPTION.READ, value.address()); }
-    /** Unsafe version of {@link #getlength(FMOD_CODEC_GETLENGTH_CALLBACKI) getlength}. */
-    public static void ngetlength(long struct, FMOD_CODEC_GETLENGTH_CALLBACKI value) { memPutAddress(struct + FMOD_CODEC_DESCRIPTION.GETLENGTH, value.address()); }
-    /** Unsafe version of {@link #setposition(FMOD_CODEC_SETPOSITION_CALLBACKI) setposition}. */
-    public static void nsetposition(long struct, FMOD_CODEC_SETPOSITION_CALLBACKI value) { memPutAddress(struct + FMOD_CODEC_DESCRIPTION.SETPOSITION, value.address()); }
-    /** Unsafe version of {@link #getposition(FMOD_CODEC_GETPOSITION_CALLBACKI) getposition}. */
-    public static void ngetposition(long struct, FMOD_CODEC_GETPOSITION_CALLBACKI value) { memPutAddress(struct + FMOD_CODEC_DESCRIPTION.GETPOSITION, value.address()); }
-    /** Unsafe version of {@link #soundcreate(FMOD_CODEC_SOUNDCREATE_CALLBACKI) soundcreate}. */
-    public static void nsoundcreate(long struct, FMOD_CODEC_SOUNDCREATE_CALLBACKI value) { memPutAddress(struct + FMOD_CODEC_DESCRIPTION.SOUNDCREATE, value.address()); }
-    /** Unsafe version of {@link #getwaveformat(FMOD_CODEC_GETWAVEFORMAT_CALLBACKI) getwaveformat}. */
-    public static void ngetwaveformat(long struct, FMOD_CODEC_GETWAVEFORMAT_CALLBACKI value) { memPutAddress(struct + FMOD_CODEC_DESCRIPTION.GETWAVEFORMAT, value.address()); }
+    /** Unsafe version of {@link #open(FMOD_CODEC_OPEN_CALLBACK) open}. */
+    public static void nopen(long struct, FMOD_CODEC_OPEN_CALLBACK value) { memPutAddress(struct + FMOD_CODEC_DESCRIPTION.OPEN, value.address()); }
+    /** Unsafe version of {@link #close$(FMOD_CODEC_CLOSE_CALLBACK) close$}. */
+    public static void nclose$(long struct, FMOD_CODEC_CLOSE_CALLBACK value) { memPutAddress(struct + FMOD_CODEC_DESCRIPTION.CLOSE, value.address()); }
+    /** Unsafe version of {@link #read(FMOD_CODEC_READ_CALLBACK) read}. */
+    public static void nread(long struct, FMOD_CODEC_READ_CALLBACK value) { memPutAddress(struct + FMOD_CODEC_DESCRIPTION.READ, value.address()); }
+    /** Unsafe version of {@link #getlength(FMOD_CODEC_GETLENGTH_CALLBACK) getlength}. */
+    public static void ngetlength(long struct, FMOD_CODEC_GETLENGTH_CALLBACK value) { memPutAddress(struct + FMOD_CODEC_DESCRIPTION.GETLENGTH, value.address()); }
+    /** Unsafe version of {@link #setposition(FMOD_CODEC_SETPOSITION_CALLBACK) setposition}. */
+    public static void nsetposition(long struct, FMOD_CODEC_SETPOSITION_CALLBACK value) { memPutAddress(struct + FMOD_CODEC_DESCRIPTION.SETPOSITION, value.address()); }
+    /** Unsafe version of {@link #getposition(FMOD_CODEC_GETPOSITION_CALLBACK) getposition}. */
+    public static void ngetposition(long struct, FMOD_CODEC_GETPOSITION_CALLBACK value) { memPutAddress(struct + FMOD_CODEC_DESCRIPTION.GETPOSITION, value.address()); }
+    /** Unsafe version of {@link #soundcreate(FMOD_CODEC_SOUNDCREATE_CALLBACK) soundcreate}. */
+    public static void nsoundcreate(long struct, FMOD_CODEC_SOUNDCREATE_CALLBACK value) { memPutAddress(struct + FMOD_CODEC_DESCRIPTION.SOUNDCREATE, value.address()); }
+    /** Unsafe version of {@link #getwaveformat(FMOD_CODEC_GETWAVEFORMAT_CALLBACK) getwaveformat}. */
+    public static void ngetwaveformat(long struct, FMOD_CODEC_GETWAVEFORMAT_CALLBACK value) { memPutAddress(struct + FMOD_CODEC_DESCRIPTION.GETWAVEFORMAT, value.address()); }
 
     /**
      * Validates pointer members that should not be {@code NULL}.
@@ -461,22 +457,17 @@ public class FMOD_CODEC_DESCRIPTION extends Struct<FMOD_CODEC_DESCRIPTION> imple
         }
 
         /** @return the value of the {@code apiversion} field. */
-        @NativeType("unsigned int")
-        public int apiversion() { return FMOD_CODEC_DESCRIPTION.napiversion(address()); }
+        public @NativeType("unsigned int") int apiversion() { return FMOD_CODEC_DESCRIPTION.napiversion(address()); }
         /** @return a {@link ByteBuffer} view of the null-terminated string pointed to by the {@code name} field. */
-        @NativeType("char const *")
-        public ByteBuffer name() { return FMOD_CODEC_DESCRIPTION.nname(address()); }
+        public @NativeType("char const *") ByteBuffer name() { return FMOD_CODEC_DESCRIPTION.nname(address()); }
         /** @return the null-terminated string pointed to by the {@code name} field. */
-        @NativeType("char const *")
-        public String nameString() { return FMOD_CODEC_DESCRIPTION.nnameString(address()); }
+        public @NativeType("char const *") String nameString() { return FMOD_CODEC_DESCRIPTION.nnameString(address()); }
         /** @return the value of the {@code version} field. */
-        @NativeType("unsigned int")
-        public int version() { return FMOD_CODEC_DESCRIPTION.nversion(address()); }
+        public @NativeType("unsigned int") int version() { return FMOD_CODEC_DESCRIPTION.nversion(address()); }
         /** @return the value of the {@code defaultasstream} field. */
         public int defaultasstream() { return FMOD_CODEC_DESCRIPTION.ndefaultasstream(address()); }
         /** @return the value of the {@code timeunits} field. */
-        @NativeType("FMOD_TIMEUNIT")
-        public int timeunits() { return FMOD_CODEC_DESCRIPTION.ntimeunits(address()); }
+        public @NativeType("FMOD_TIMEUNIT") int timeunits() { return FMOD_CODEC_DESCRIPTION.ntimeunits(address()); }
         /** @return the value of the {@code open} field. */
         public FMOD_CODEC_OPEN_CALLBACK open() { return FMOD_CODEC_DESCRIPTION.nopen(address()); }
         /** @return the value of the {@code close} field. */
@@ -505,21 +496,21 @@ public class FMOD_CODEC_DESCRIPTION extends Struct<FMOD_CODEC_DESCRIPTION> imple
         /** Sets the specified value to the {@code timeunits} field. */
         public FMOD_CODEC_DESCRIPTION.Buffer timeunits(@NativeType("FMOD_TIMEUNIT") int value) { FMOD_CODEC_DESCRIPTION.ntimeunits(address(), value); return this; }
         /** Sets the specified value to the {@code open} field. */
-        public FMOD_CODEC_DESCRIPTION.Buffer open(@NativeType("FMOD_CODEC_OPEN_CALLBACK") FMOD_CODEC_OPEN_CALLBACKI value) { FMOD_CODEC_DESCRIPTION.nopen(address(), value); return this; }
+        public FMOD_CODEC_DESCRIPTION.Buffer open(FMOD_CODEC_OPEN_CALLBACK value) { FMOD_CODEC_DESCRIPTION.nopen(address(), value); return this; }
         /** Sets the specified value to the {@code close} field. */
-        public FMOD_CODEC_DESCRIPTION.Buffer close$(@NativeType("FMOD_CODEC_CLOSE_CALLBACK") FMOD_CODEC_CLOSE_CALLBACKI value) { FMOD_CODEC_DESCRIPTION.nclose$(address(), value); return this; }
+        public FMOD_CODEC_DESCRIPTION.Buffer close$(FMOD_CODEC_CLOSE_CALLBACK value) { FMOD_CODEC_DESCRIPTION.nclose$(address(), value); return this; }
         /** Sets the specified value to the {@code read} field. */
-        public FMOD_CODEC_DESCRIPTION.Buffer read(@NativeType("FMOD_CODEC_READ_CALLBACK") FMOD_CODEC_READ_CALLBACKI value) { FMOD_CODEC_DESCRIPTION.nread(address(), value); return this; }
+        public FMOD_CODEC_DESCRIPTION.Buffer read(FMOD_CODEC_READ_CALLBACK value) { FMOD_CODEC_DESCRIPTION.nread(address(), value); return this; }
         /** Sets the specified value to the {@code getlength} field. */
-        public FMOD_CODEC_DESCRIPTION.Buffer getlength(@NativeType("FMOD_CODEC_GETLENGTH_CALLBACK") FMOD_CODEC_GETLENGTH_CALLBACKI value) { FMOD_CODEC_DESCRIPTION.ngetlength(address(), value); return this; }
+        public FMOD_CODEC_DESCRIPTION.Buffer getlength(FMOD_CODEC_GETLENGTH_CALLBACK value) { FMOD_CODEC_DESCRIPTION.ngetlength(address(), value); return this; }
         /** Sets the specified value to the {@code setposition} field. */
-        public FMOD_CODEC_DESCRIPTION.Buffer setposition(@NativeType("FMOD_CODEC_SETPOSITION_CALLBACK") FMOD_CODEC_SETPOSITION_CALLBACKI value) { FMOD_CODEC_DESCRIPTION.nsetposition(address(), value); return this; }
+        public FMOD_CODEC_DESCRIPTION.Buffer setposition(FMOD_CODEC_SETPOSITION_CALLBACK value) { FMOD_CODEC_DESCRIPTION.nsetposition(address(), value); return this; }
         /** Sets the specified value to the {@code getposition} field. */
-        public FMOD_CODEC_DESCRIPTION.Buffer getposition(@NativeType("FMOD_CODEC_GETPOSITION_CALLBACK") FMOD_CODEC_GETPOSITION_CALLBACKI value) { FMOD_CODEC_DESCRIPTION.ngetposition(address(), value); return this; }
+        public FMOD_CODEC_DESCRIPTION.Buffer getposition(FMOD_CODEC_GETPOSITION_CALLBACK value) { FMOD_CODEC_DESCRIPTION.ngetposition(address(), value); return this; }
         /** Sets the specified value to the {@code soundcreate} field. */
-        public FMOD_CODEC_DESCRIPTION.Buffer soundcreate(@NativeType("FMOD_CODEC_SOUNDCREATE_CALLBACK") FMOD_CODEC_SOUNDCREATE_CALLBACKI value) { FMOD_CODEC_DESCRIPTION.nsoundcreate(address(), value); return this; }
+        public FMOD_CODEC_DESCRIPTION.Buffer soundcreate(FMOD_CODEC_SOUNDCREATE_CALLBACK value) { FMOD_CODEC_DESCRIPTION.nsoundcreate(address(), value); return this; }
         /** Sets the specified value to the {@code getwaveformat} field. */
-        public FMOD_CODEC_DESCRIPTION.Buffer getwaveformat(@NativeType("FMOD_CODEC_GETWAVEFORMAT_CALLBACK") FMOD_CODEC_GETWAVEFORMAT_CALLBACKI value) { FMOD_CODEC_DESCRIPTION.ngetwaveformat(address(), value); return this; }
+        public FMOD_CODEC_DESCRIPTION.Buffer getwaveformat(FMOD_CODEC_GETWAVEFORMAT_CALLBACK value) { FMOD_CODEC_DESCRIPTION.ngetwaveformat(address(), value); return this; }
 
     }
 

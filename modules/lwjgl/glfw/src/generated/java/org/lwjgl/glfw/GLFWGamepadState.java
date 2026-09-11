@@ -14,7 +14,6 @@ import org.lwjgl.system.*;
 
 import static org.lwjgl.system.Checks.*;
 import static org.lwjgl.system.MemoryUtil.*;
-import static org.lwjgl.system.MemoryStack.*;
 
 /**
  * <pre>{@code
@@ -38,7 +37,7 @@ public class GLFWGamepadState extends Struct<GLFWGamepadState> implements Native
         AXES;
 
     static {
-        Layout layout = __struct(
+        var layout = __struct(
             __array(1, 15),
             __array(4, 6)
         );
@@ -66,21 +65,19 @@ public class GLFWGamepadState extends Struct<GLFWGamepadState> implements Native
      * <p>The created instance holds a strong reference to the container object.</p>
      */
     public GLFWGamepadState(ByteBuffer container) {
-        super(memAddress(container), __checkContainer(container, SIZEOF));
+        __checkContainer(container, SIZEOF);
+        super(memAddress(container), container);
     }
 
     @Override
     public int sizeof() { return SIZEOF; }
 
     /** @return a {@link ByteBuffer} view of the {@code buttons} field. */
-    @NativeType("unsigned char[15]")
-    public ByteBuffer buttons() { return nbuttons(address()); }
+    public @NativeType("unsigned char[15]") ByteBuffer buttons() { return nbuttons(address()); }
     /** @return the value at the specified index of the {@code buttons} field. */
-    @NativeType("unsigned char")
-    public byte buttons(int index) { return nbuttons(address(), index); }
+    public @NativeType("unsigned char") byte buttons(int index) { return nbuttons(address(), index); }
     /** @return a {@link FloatBuffer} view of the {@code axes} field. */
-    @NativeType("float[6]")
-    public FloatBuffer axes() { return naxes(address()); }
+    public @NativeType("float[6]") FloatBuffer axes() { return naxes(address()); }
     /** @return the value at the specified index of the {@code axes} field. */
     public float axes(int index) { return naxes(address(), index); }
 
@@ -100,7 +97,6 @@ public class GLFWGamepadState extends Struct<GLFWGamepadState> implements Native
     ) {
         buttons(buttons);
         axes(axes);
-
         return this;
     }
 
@@ -130,7 +126,7 @@ public class GLFWGamepadState extends Struct<GLFWGamepadState> implements Native
 
     /** Returns a new {@code GLFWGamepadState} instance allocated with {@link BufferUtils}. */
     public static GLFWGamepadState create() {
-        ByteBuffer container = BufferUtils.createByteBuffer(SIZEOF);
+        var container = BufferUtils.createByteBuffer(SIZEOF);
         return new GLFWGamepadState(memAddress(container), container);
     }
 
@@ -168,7 +164,7 @@ public class GLFWGamepadState extends Struct<GLFWGamepadState> implements Native
      * @param capacity the buffer capacity
      */
     public static GLFWGamepadState.Buffer create(int capacity) {
-        ByteBuffer container = __create(capacity, SIZEOF);
+        var container = __create(capacity, SIZEOF);
         return new Buffer(memAddress(container), container, -1, 0, capacity, capacity);
     }
 
@@ -227,37 +223,33 @@ public class GLFWGamepadState extends Struct<GLFWGamepadState> implements Native
 
     // -----------------------------------
 
-    /** Unsafe version of {@link #buttons}. */
+    /** Unsafe version of {@link #buttons() buttons}. */
     public static ByteBuffer nbuttons(long struct) { return memByteBuffer(struct + GLFWGamepadState.BUTTONS, 15); }
     /** Unsafe version of {@link #buttons(int) buttons}. */
-    public static byte nbuttons(long struct, int index) {
-        return memGetByte(struct + GLFWGamepadState.BUTTONS + check(index, 15) * 1);
-    }
-    /** Unsafe version of {@link #axes}. */
+    public static byte nbuttons(long struct, int index) { return memGetByte(struct + GLFWGamepadState.BUTTONS + check(index, 15) * 1); }
+    /** Unsafe version of {@link #axes() axes}. */
     public static FloatBuffer naxes(long struct) { return memFloatBuffer(struct + GLFWGamepadState.AXES, 6); }
     /** Unsafe version of {@link #axes(int) axes}. */
-    public static float naxes(long struct, int index) {
-        return memGetFloat(struct + GLFWGamepadState.AXES + check(index, 6) * 4);
-    }
+    public static float naxes(long struct, int index) { return memGetFloat(struct + GLFWGamepadState.AXES + check(index, 6) * 4); }
 
     /** Unsafe version of {@link #buttons(ByteBuffer) buttons}. */
     public static void nbuttons(long struct, ByteBuffer value) {
-        if (CHECKS) { checkGT(value, 15); }
+        if (CHECKS) {
+            checkGT(value, 15);
+        }
         memCopy(memAddress(value), struct + GLFWGamepadState.BUTTONS, value.remaining() * 1);
     }
     /** Unsafe version of {@link #buttons(int, byte) buttons}. */
-    public static void nbuttons(long struct, int index, byte value) {
-        memPutByte(struct + GLFWGamepadState.BUTTONS + check(index, 15) * 1, value);
-    }
+    public static void nbuttons(long struct, int index, byte value) { memPutByte(struct + GLFWGamepadState.BUTTONS + check(index, 15) * 1, value); }
     /** Unsafe version of {@link #axes(FloatBuffer) axes}. */
     public static void naxes(long struct, FloatBuffer value) {
-        if (CHECKS) { checkGT(value, 6); }
+        if (CHECKS) {
+            checkGT(value, 6);
+        }
         memCopy(memAddress(value), struct + GLFWGamepadState.AXES, value.remaining() * 4);
     }
     /** Unsafe version of {@link #axes(int, float) axes}. */
-    public static void naxes(long struct, int index, float value) {
-        memPutFloat(struct + GLFWGamepadState.AXES + check(index, 6) * 4, value);
-    }
+    public static void naxes(long struct, int index, float value) { memPutFloat(struct + GLFWGamepadState.AXES + check(index, 6) * 4, value); }
 
     // -----------------------------------
 
@@ -303,14 +295,11 @@ public class GLFWGamepadState extends Struct<GLFWGamepadState> implements Native
         }
 
         /** @return a {@link ByteBuffer} view of the {@code buttons} field. */
-        @NativeType("unsigned char[15]")
-        public ByteBuffer buttons() { return GLFWGamepadState.nbuttons(address()); }
+        public @NativeType("unsigned char[15]") ByteBuffer buttons() { return GLFWGamepadState.nbuttons(address()); }
         /** @return the value at the specified index of the {@code buttons} field. */
-        @NativeType("unsigned char")
-        public byte buttons(int index) { return GLFWGamepadState.nbuttons(address(), index); }
+        public @NativeType("unsigned char") byte buttons(int index) { return GLFWGamepadState.nbuttons(address(), index); }
         /** @return a {@link FloatBuffer} view of the {@code axes} field. */
-        @NativeType("float[6]")
-        public FloatBuffer axes() { return GLFWGamepadState.naxes(address()); }
+        public @NativeType("float[6]") FloatBuffer axes() { return GLFWGamepadState.naxes(address()); }
         /** @return the value at the specified index of the {@code axes} field. */
         public float axes(int index) { return GLFWGamepadState.naxes(address(), index); }
 

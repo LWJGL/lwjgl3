@@ -38,7 +38,7 @@ public class hwloc_topology_diff_obj_attr_uint64_s extends Struct<hwloc_topology
         NEWVALUE;
 
     static {
-        Layout layout = __struct(
+        var layout = __struct(
             __member(4),
             __member(8),
             __member(8),
@@ -70,24 +70,21 @@ public class hwloc_topology_diff_obj_attr_uint64_s extends Struct<hwloc_topology
      * <p>The created instance holds a strong reference to the container object.</p>
      */
     public hwloc_topology_diff_obj_attr_uint64_s(ByteBuffer container) {
-        super(memAddress(container), __checkContainer(container, SIZEOF));
+        __checkContainer(container, SIZEOF);
+        super(memAddress(container), container);
     }
 
     @Override
     public int sizeof() { return SIZEOF; }
 
     /** @return the value of the {@code type} field. */
-    @NativeType("hwloc_topology_diff_obj_attr_type_t")
-    public int type() { return ntype(address()); }
+    public @NativeType("hwloc_topology_diff_obj_attr_type_t") int type() { return ntype(address()); }
     /** @return the value of the {@code index} field. */
-    @NativeType("hwloc_uint64_t")
-    public long index() { return nindex(address()); }
+    public @NativeType("hwloc_uint64_t") long index() { return nindex(address()); }
     /** @return the value of the {@code oldvalue} field. */
-    @NativeType("hwloc_uint64_t")
-    public long oldvalue() { return noldvalue(address()); }
+    public @NativeType("hwloc_uint64_t") long oldvalue() { return noldvalue(address()); }
     /** @return the value of the {@code newvalue} field. */
-    @NativeType("hwloc_uint64_t")
-    public long newvalue() { return nnewvalue(address()); }
+    public @NativeType("hwloc_uint64_t") long newvalue() { return nnewvalue(address()); }
 
     // -----------------------------------
 
@@ -118,13 +115,13 @@ public class hwloc_topology_diff_obj_attr_uint64_s extends Struct<hwloc_topology
 
     // -----------------------------------
 
-    /** Unsafe version of {@link #type}. */
+    /** Unsafe version of {@link #type() type}. */
     public static int ntype(long struct) { return memGetInt(struct + hwloc_topology_diff_obj_attr_uint64_s.TYPE); }
-    /** Unsafe version of {@link #index}. */
+    /** Unsafe version of {@link #index() index}. */
     public static long nindex(long struct) { return memGetLong(struct + hwloc_topology_diff_obj_attr_uint64_s.INDEX); }
-    /** Unsafe version of {@link #oldvalue}. */
+    /** Unsafe version of {@link #oldvalue() oldvalue}. */
     public static long noldvalue(long struct) { return memGetLong(struct + hwloc_topology_diff_obj_attr_uint64_s.OLDVALUE); }
-    /** Unsafe version of {@link #newvalue}. */
+    /** Unsafe version of {@link #newvalue() newvalue}. */
     public static long nnewvalue(long struct) { return memGetLong(struct + hwloc_topology_diff_obj_attr_uint64_s.NEWVALUE); }
 
     // -----------------------------------
@@ -171,17 +168,13 @@ public class hwloc_topology_diff_obj_attr_uint64_s extends Struct<hwloc_topology
         }
 
         /** @return the value of the {@code type} field. */
-        @NativeType("hwloc_topology_diff_obj_attr_type_t")
-        public int type() { return hwloc_topology_diff_obj_attr_uint64_s.ntype(address()); }
+        public @NativeType("hwloc_topology_diff_obj_attr_type_t") int type() { return hwloc_topology_diff_obj_attr_uint64_s.ntype(address()); }
         /** @return the value of the {@code index} field. */
-        @NativeType("hwloc_uint64_t")
-        public long index() { return hwloc_topology_diff_obj_attr_uint64_s.nindex(address()); }
+        public @NativeType("hwloc_uint64_t") long index() { return hwloc_topology_diff_obj_attr_uint64_s.nindex(address()); }
         /** @return the value of the {@code oldvalue} field. */
-        @NativeType("hwloc_uint64_t")
-        public long oldvalue() { return hwloc_topology_diff_obj_attr_uint64_s.noldvalue(address()); }
+        public @NativeType("hwloc_uint64_t") long oldvalue() { return hwloc_topology_diff_obj_attr_uint64_s.noldvalue(address()); }
         /** @return the value of the {@code newvalue} field. */
-        @NativeType("hwloc_uint64_t")
-        public long newvalue() { return hwloc_topology_diff_obj_attr_uint64_s.nnewvalue(address()); }
+        public @NativeType("hwloc_uint64_t") long newvalue() { return hwloc_topology_diff_obj_attr_uint64_s.nnewvalue(address()); }
 
     }
 

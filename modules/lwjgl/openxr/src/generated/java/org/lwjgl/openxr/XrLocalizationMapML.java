@@ -12,11 +12,9 @@ import java.nio.*;
 import org.lwjgl.*;
 import org.lwjgl.system.*;
 
+import static org.lwjgl.openxr.MLLocalizationMap.*;
 import static org.lwjgl.system.Checks.*;
 import static org.lwjgl.system.MemoryUtil.*;
-import static org.lwjgl.system.MemoryStack.*;
-
-import static org.lwjgl.openxr.MLLocalizationMap.*;
 
 /**
  * <pre><code>
@@ -47,7 +45,7 @@ public class XrLocalizationMapML extends Struct<XrLocalizationMapML> implements 
     static {
         XrUuidEXT.createSafe(NULL);
 
-        Layout layout = __struct(
+        var layout = __struct(
             __member(4),
             __member(POINTER_SIZE),
             __array(1, XR_MAX_LOCALIZATION_MAP_NAME_LENGTH_ML),
@@ -81,29 +79,25 @@ public class XrLocalizationMapML extends Struct<XrLocalizationMapML> implements 
      * <p>The created instance holds a strong reference to the container object.</p>
      */
     public XrLocalizationMapML(ByteBuffer container) {
-        super(memAddress(container), __checkContainer(container, SIZEOF));
+        __checkContainer(container, SIZEOF);
+        super(memAddress(container), container);
     }
 
     @Override
     public int sizeof() { return SIZEOF; }
 
     /** @return the value of the {@code type} field. */
-    @NativeType("XrStructureType")
-    public int type() { return ntype(address()); }
+    public @NativeType("XrStructureType") int type() { return ntype(address()); }
     /** @return the value of the {@code next} field. */
-    @NativeType("void *")
-    public long next() { return nnext(address()); }
+    public @NativeType("void *") long next() { return nnext(address()); }
     /** @return a {@link ByteBuffer} view of the {@code name} field. */
-    @NativeType("char[XR_MAX_LOCALIZATION_MAP_NAME_LENGTH_ML]")
-    public ByteBuffer name() { return nname(address()); }
+    public @NativeType("char[XR_MAX_LOCALIZATION_MAP_NAME_LENGTH_ML]") ByteBuffer name() { return nname(address()); }
     /** @return the null-terminated string stored in the {@code name} field. */
-    @NativeType("char[XR_MAX_LOCALIZATION_MAP_NAME_LENGTH_ML]")
-    public String nameString() { return nnameString(address()); }
+    public @NativeType("char[XR_MAX_LOCALIZATION_MAP_NAME_LENGTH_ML]") String nameString() { return nnameString(address()); }
     /** @return a {@link XrUuidEXT} view of the {@code mapUuid} field. */
     public XrUuidEXT mapUuid() { return nmapUuid(address()); }
     /** @return the value of the {@code mapType} field. */
-    @NativeType("XrLocalizationMapTypeML")
-    public int mapType() { return nmapType(address()); }
+    public @NativeType("XrLocalizationMapTypeML") int mapType() { return nmapType(address()); }
 
     /** Sets the specified value to the {@code type} field. */
     public XrLocalizationMapML type(@NativeType("XrStructureType") int value) { ntype(address(), value); return this; }
@@ -133,7 +127,6 @@ public class XrLocalizationMapML extends Struct<XrLocalizationMapML> implements 
         name(name);
         mapUuid(mapUuid);
         mapType(mapType);
-
         return this;
     }
 
@@ -163,7 +156,7 @@ public class XrLocalizationMapML extends Struct<XrLocalizationMapML> implements 
 
     /** Returns a new {@code XrLocalizationMapML} instance allocated with {@link BufferUtils}. */
     public static XrLocalizationMapML create() {
-        ByteBuffer container = BufferUtils.createByteBuffer(SIZEOF);
+        var container = BufferUtils.createByteBuffer(SIZEOF);
         return new XrLocalizationMapML(memAddress(container), container);
     }
 
@@ -201,7 +194,7 @@ public class XrLocalizationMapML extends Struct<XrLocalizationMapML> implements 
      * @param capacity the buffer capacity
      */
     public static XrLocalizationMapML.Buffer create(int capacity) {
-        ByteBuffer container = __create(capacity, SIZEOF);
+        var container = __create(capacity, SIZEOF);
         return new Buffer(memAddress(container), container, -1, 0, capacity, capacity);
     }
 
@@ -260,17 +253,17 @@ public class XrLocalizationMapML extends Struct<XrLocalizationMapML> implements 
 
     // -----------------------------------
 
-    /** Unsafe version of {@link #type}. */
+    /** Unsafe version of {@link #type() type}. */
     public static int ntype(long struct) { return memGetInt(struct + XrLocalizationMapML.TYPE); }
-    /** Unsafe version of {@link #next}. */
+    /** Unsafe version of {@link #next() next}. */
     public static long nnext(long struct) { return memGetAddress(struct + XrLocalizationMapML.NEXT); }
-    /** Unsafe version of {@link #name}. */
+    /** Unsafe version of {@link #name() name}. */
     public static ByteBuffer nname(long struct) { return memByteBuffer(struct + XrLocalizationMapML.NAME, XR_MAX_LOCALIZATION_MAP_NAME_LENGTH_ML); }
-    /** Unsafe version of {@link #nameString}. */
+    /** Unsafe version of {@link #nameString() nameString}. */
     public static String nnameString(long struct) { return memUTF8(struct + XrLocalizationMapML.NAME); }
-    /** Unsafe version of {@link #mapUuid}. */
+    /** Unsafe version of {@link #mapUuid() mapUuid}. */
     public static XrUuidEXT nmapUuid(long struct) { return XrUuidEXT.create(struct + XrLocalizationMapML.MAPUUID); }
-    /** Unsafe version of {@link #mapType}. */
+    /** Unsafe version of {@link #mapType() mapType}. */
     public static int nmapType(long struct) { return memGetInt(struct + XrLocalizationMapML.MAPTYPE); }
 
     /** Unsafe version of {@link #type(int) type}. */
@@ -334,22 +327,17 @@ public class XrLocalizationMapML extends Struct<XrLocalizationMapML> implements 
         }
 
         /** @return the value of the {@code type} field. */
-        @NativeType("XrStructureType")
-        public int type() { return XrLocalizationMapML.ntype(address()); }
+        public @NativeType("XrStructureType") int type() { return XrLocalizationMapML.ntype(address()); }
         /** @return the value of the {@code next} field. */
-        @NativeType("void *")
-        public long next() { return XrLocalizationMapML.nnext(address()); }
+        public @NativeType("void *") long next() { return XrLocalizationMapML.nnext(address()); }
         /** @return a {@link ByteBuffer} view of the {@code name} field. */
-        @NativeType("char[XR_MAX_LOCALIZATION_MAP_NAME_LENGTH_ML]")
-        public ByteBuffer name() { return XrLocalizationMapML.nname(address()); }
+        public @NativeType("char[XR_MAX_LOCALIZATION_MAP_NAME_LENGTH_ML]") ByteBuffer name() { return XrLocalizationMapML.nname(address()); }
         /** @return the null-terminated string stored in the {@code name} field. */
-        @NativeType("char[XR_MAX_LOCALIZATION_MAP_NAME_LENGTH_ML]")
-        public String nameString() { return XrLocalizationMapML.nnameString(address()); }
+        public @NativeType("char[XR_MAX_LOCALIZATION_MAP_NAME_LENGTH_ML]") String nameString() { return XrLocalizationMapML.nnameString(address()); }
         /** @return a {@link XrUuidEXT} view of the {@code mapUuid} field. */
         public XrUuidEXT mapUuid() { return XrLocalizationMapML.nmapUuid(address()); }
         /** @return the value of the {@code mapType} field. */
-        @NativeType("XrLocalizationMapTypeML")
-        public int mapType() { return XrLocalizationMapML.nmapType(address()); }
+        public @NativeType("XrLocalizationMapTypeML") int mapType() { return XrLocalizationMapML.nmapType(address()); }
 
         /** Sets the specified value to the {@code type} field. */
         public XrLocalizationMapML.Buffer type(@NativeType("XrStructureType") int value) { XrLocalizationMapML.ntype(address(), value); return this; }

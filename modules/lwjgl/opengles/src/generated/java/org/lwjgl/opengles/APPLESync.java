@@ -12,7 +12,6 @@ import java.nio.*;
 import org.lwjgl.system.*;
 
 import static org.lwjgl.system.Checks.*;
-import static org.lwjgl.system.JNI.*;
 import static org.lwjgl.system.MemoryStack.*;
 import static org.lwjgl.system.MemoryUtil.*;
 
@@ -55,8 +54,7 @@ public class APPLESync {
     // --- [ glFenceSyncAPPLE ] ---
 
     /** {@code GLsync glFenceSyncAPPLE(GLenum condition, GLbitfield flags)} */
-    @NativeType("GLsync")
-    public static native long glFenceSyncAPPLE(@NativeType("GLenum") int condition, @NativeType("GLbitfield") int flags);
+    public static native @NativeType("GLsync") long glFenceSyncAPPLE(@NativeType("GLenum") int condition, @NativeType("GLbitfield") int flags);
 
     // --- [ glIsSyncAPPLE ] ---
 
@@ -64,8 +62,7 @@ public class APPLESync {
     public static native boolean nglIsSyncAPPLE(long sync);
 
     /** {@code GLboolean glIsSyncAPPLE(GLsync sync)} */
-    @NativeType("GLboolean")
-    public static boolean glIsSyncAPPLE(@NativeType("GLsync") long sync) {
+    public static @NativeType("GLboolean") boolean glIsSyncAPPLE(@NativeType("GLsync") long sync) {
         if (CHECKS) {
             check(sync);
         }
@@ -91,8 +88,7 @@ public class APPLESync {
     public static native int nglClientWaitSyncAPPLE(long sync, int flags, long timeout);
 
     /** {@code GLenum glClientWaitSyncAPPLE(GLsync sync, GLbitfield flags, GLuint64 timeout)} */
-    @NativeType("GLenum")
-    public static int glClientWaitSyncAPPLE(@NativeType("GLsync") long sync, @NativeType("GLbitfield") int flags, @NativeType("GLuint64") long timeout) {
+    public static @NativeType("GLenum") int glClientWaitSyncAPPLE(@NativeType("GLsync") long sync, @NativeType("GLbitfield") int flags, @NativeType("GLuint64") long timeout) {
         if (CHECKS) {
             check(sync);
         }
@@ -126,11 +122,11 @@ public class APPLESync {
     }
 
     /** {@code void glGetInteger64vAPPLE(GLenum pname, GLint64 * params)} */
-    @NativeType("void")
-    public static long glGetInteger64APPLE(@NativeType("GLenum") int pname) {
-        MemoryStack stack = stackGet(); int stackPointer = stack.getPointer();
+    public static @NativeType("void") long glGetInteger64APPLE(@NativeType("GLenum") int pname) {
+        var stack = stackGet();
+        var stackPointer = stack.getPointer();
         try {
-            LongBuffer params = stack.callocLong(1);
+            var params = stack.callocLong(1);
             nglGetInteger64vAPPLE(pname, memAddress(params));
             return params.get(0);
         } finally {
@@ -144,7 +140,7 @@ public class APPLESync {
     public static native void nglGetSyncivAPPLE(long sync, int pname, int bufSize, long length, long values);
 
     /** {@code void glGetSyncivAPPLE(GLsync sync, GLenum pname, GLsizei bufSize, GLsizei * length, GLint * values)} */
-    public static void glGetSyncivAPPLE(@NativeType("GLsync") long sync, @NativeType("GLenum") int pname, @NativeType("GLsizei *") @Nullable IntBuffer length, @NativeType("GLint *") IntBuffer values) {
+    public static void glGetSyncivAPPLE(@NativeType("GLsync") long sync, @NativeType("GLenum") int pname, @Nullable @NativeType("GLsizei *") IntBuffer length, @NativeType("GLint *") IntBuffer values) {
         if (CHECKS) {
             check(sync);
             checkSafe(length, 1);
@@ -153,41 +149,20 @@ public class APPLESync {
     }
 
     /** {@code void glGetSyncivAPPLE(GLsync sync, GLenum pname, GLsizei bufSize, GLsizei * length, GLint * values)} */
-    @NativeType("void")
-    public static int glGetSynciAPPLE(@NativeType("GLsync") long sync, @NativeType("GLenum") int pname, @NativeType("GLsizei *") @Nullable IntBuffer length) {
+    public static @NativeType("void") int glGetSynciAPPLE(@NativeType("GLsync") long sync, @NativeType("GLenum") int pname, @Nullable @NativeType("GLsizei *") IntBuffer length) {
         if (CHECKS) {
             check(sync);
             checkSafe(length, 1);
         }
-        MemoryStack stack = stackGet(); int stackPointer = stack.getPointer();
+        var stack = stackGet();
+        var stackPointer = stack.getPointer();
         try {
-            IntBuffer values = stack.callocInt(1);
+            var values = stack.callocInt(1);
             nglGetSyncivAPPLE(sync, pname, 1, memAddressSafe(length), memAddress(values));
             return values.get(0);
         } finally {
             stack.setPointer(stackPointer);
         }
-    }
-
-    /** {@code void glGetInteger64vAPPLE(GLenum pname, GLint64 * params)} */
-    public static void glGetInteger64vAPPLE(@NativeType("GLenum") int pname, @NativeType("GLint64 *") long[] params) {
-        long __functionAddress = GLES.getICD().glGetInteger64vAPPLE;
-        if (CHECKS) {
-            check(__functionAddress);
-            check(params, 1);
-        }
-        callPV(pname, params, __functionAddress);
-    }
-
-    /** {@code void glGetSyncivAPPLE(GLsync sync, GLenum pname, GLsizei bufSize, GLsizei * length, GLint * values)} */
-    public static void glGetSyncivAPPLE(@NativeType("GLsync") long sync, @NativeType("GLenum") int pname, @NativeType("GLsizei *") int @Nullable [] length, @NativeType("GLint *") int[] values) {
-        long __functionAddress = GLES.getICD().glGetSyncivAPPLE;
-        if (CHECKS) {
-            check(__functionAddress);
-            check(sync);
-            checkSafe(length, 1);
-        }
-        callPPPV(sync, pname, values.length, length, values, __functionAddress);
     }
 
 }

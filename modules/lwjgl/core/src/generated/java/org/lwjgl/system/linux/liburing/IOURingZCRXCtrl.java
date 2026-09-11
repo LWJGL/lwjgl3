@@ -14,7 +14,6 @@ import org.lwjgl.system.*;
 
 import static org.lwjgl.system.Checks.*;
 import static org.lwjgl.system.MemoryUtil.*;
-import static org.lwjgl.system.MemoryStack.*;
 
 /**
  * <pre><code>
@@ -46,7 +45,7 @@ public class IOURingZCRXCtrl extends Struct<IOURingZCRXCtrl> implements NativeRe
         ZC_FLUSH;
 
     static {
-        Layout layout = __struct(
+        var layout = __struct(
             __member(4),
             __member(4),
             __array(8, 2),
@@ -82,24 +81,21 @@ public class IOURingZCRXCtrl extends Struct<IOURingZCRXCtrl> implements NativeRe
      * <p>The created instance holds a strong reference to the container object.</p>
      */
     public IOURingZCRXCtrl(ByteBuffer container) {
-        super(memAddress(container), __checkContainer(container, SIZEOF));
+        __checkContainer(container, SIZEOF);
+        super(memAddress(container), container);
     }
 
     @Override
     public int sizeof() { return SIZEOF; }
 
     /** @return the value of the {@code zcrx_id} field. */
-    @NativeType("__u32")
-    public int zcrx_id() { return nzcrx_id(address()); }
+    public @NativeType("__u32") int zcrx_id() { return nzcrx_id(address()); }
     /** @return the value of the {@code op} field. */
-    @NativeType("__u32")
-    public int op() { return nop(address()); }
+    public @NativeType("__u32") int op() { return nop(address()); }
     /** @return a {@link IOURingZCRXCtrlExport} view of the {@code zc_export} field. */
-    @NativeType("struct zcrx_ctrl_export")
-    public IOURingZCRXCtrlExport zc_export() { return nzc_export(address()); }
+    public @NativeType("struct zcrx_ctrl_export") IOURingZCRXCtrlExport zc_export() { return nzc_export(address()); }
     /** @return a {@link IOURingZCRXCtrlFlushRQ} view of the {@code zc_flush} field. */
-    @NativeType("struct zcrx_ctrl_flush_rq")
-    public IOURingZCRXCtrlFlushRQ zc_flush() { return nzc_flush(address()); }
+    public @NativeType("struct zcrx_ctrl_flush_rq") IOURingZCRXCtrlFlushRQ zc_flush() { return nzc_flush(address()); }
 
     /** Sets the specified value to the {@code zcrx_id} field. */
     public IOURingZCRXCtrl zcrx_id(@NativeType("__u32") int value) { nzcrx_id(address(), value); return this; }
@@ -140,7 +136,7 @@ public class IOURingZCRXCtrl extends Struct<IOURingZCRXCtrl> implements NativeRe
 
     /** Returns a new {@code IOURingZCRXCtrl} instance allocated with {@link BufferUtils}. */
     public static IOURingZCRXCtrl create() {
-        ByteBuffer container = BufferUtils.createByteBuffer(SIZEOF);
+        var container = BufferUtils.createByteBuffer(SIZEOF);
         return new IOURingZCRXCtrl(memAddress(container), container);
     }
 
@@ -178,7 +174,7 @@ public class IOURingZCRXCtrl extends Struct<IOURingZCRXCtrl> implements NativeRe
      * @param capacity the buffer capacity
      */
     public static IOURingZCRXCtrl.Buffer create(int capacity) {
-        ByteBuffer container = __create(capacity, SIZEOF);
+        var container = __create(capacity, SIZEOF);
         return new Buffer(memAddress(container), container, -1, 0, capacity, capacity);
     }
 
@@ -237,17 +233,15 @@ public class IOURingZCRXCtrl extends Struct<IOURingZCRXCtrl> implements NativeRe
 
     // -----------------------------------
 
-    /** Unsafe version of {@link #zcrx_id}. */
+    /** Unsafe version of {@link #zcrx_id() zcrx_id}. */
     public static int nzcrx_id(long struct) { return memGetInt(struct + IOURingZCRXCtrl.ZCRX_ID); }
-    /** Unsafe version of {@link #op}. */
+    /** Unsafe version of {@link #op() op}. */
     public static int nop(long struct) { return memGetInt(struct + IOURingZCRXCtrl.OP); }
     static LongBuffer n__resv(long struct) { return memLongBuffer(struct + IOURingZCRXCtrl.__RESV, 2); }
-    static long n__resv(long struct, int index) {
-        return memGetLong(struct + IOURingZCRXCtrl.__RESV + check(index, 2) * 8);
-    }
-    /** Unsafe version of {@link #zc_export}. */
+    static long n__resv(long struct, int index) { return memGetLong(struct + IOURingZCRXCtrl.__RESV + check(index, 2) * 8); }
+    /** Unsafe version of {@link #zc_export() zc_export}. */
     public static IOURingZCRXCtrlExport nzc_export(long struct) { return IOURingZCRXCtrlExport.create(struct + IOURingZCRXCtrl.ZC_EXPORT); }
-    /** Unsafe version of {@link #zc_flush}. */
+    /** Unsafe version of {@link #zc_flush() zc_flush}. */
     public static IOURingZCRXCtrlFlushRQ nzc_flush(long struct) { return IOURingZCRXCtrlFlushRQ.create(struct + IOURingZCRXCtrl.ZC_FLUSH); }
 
     /** Unsafe version of {@link #zcrx_id(int) zcrx_id}. */
@@ -255,12 +249,12 @@ public class IOURingZCRXCtrl extends Struct<IOURingZCRXCtrl> implements NativeRe
     /** Unsafe version of {@link #op(int) op}. */
     public static void nop(long struct, int value) { memPutInt(struct + IOURingZCRXCtrl.OP, value); }
     static void n__resv(long struct, LongBuffer value) {
-        if (CHECKS) { checkGT(value, 2); }
+        if (CHECKS) {
+            checkGT(value, 2);
+        }
         memCopy(memAddress(value), struct + IOURingZCRXCtrl.__RESV, value.remaining() * 8);
     }
-    static void n__resv(long struct, int index, long value) {
-        memPutLong(struct + IOURingZCRXCtrl.__RESV + check(index, 2) * 8, value);
-    }
+    static void n__resv(long struct, int index, long value) { memPutLong(struct + IOURingZCRXCtrl.__RESV + check(index, 2) * 8, value); }
     /** Unsafe version of {@link #zc_export(IOURingZCRXCtrlExport) zc_export}. */
     public static void nzc_export(long struct, IOURingZCRXCtrlExport value) { memCopy(value.address(), struct + IOURingZCRXCtrl.ZC_EXPORT, IOURingZCRXCtrlExport.SIZEOF); }
     /** Unsafe version of {@link #zc_flush(IOURingZCRXCtrlFlushRQ) zc_flush}. */
@@ -310,17 +304,13 @@ public class IOURingZCRXCtrl extends Struct<IOURingZCRXCtrl> implements NativeRe
         }
 
         /** @return the value of the {@code zcrx_id} field. */
-        @NativeType("__u32")
-        public int zcrx_id() { return IOURingZCRXCtrl.nzcrx_id(address()); }
+        public @NativeType("__u32") int zcrx_id() { return IOURingZCRXCtrl.nzcrx_id(address()); }
         /** @return the value of the {@code op} field. */
-        @NativeType("__u32")
-        public int op() { return IOURingZCRXCtrl.nop(address()); }
+        public @NativeType("__u32") int op() { return IOURingZCRXCtrl.nop(address()); }
         /** @return a {@link IOURingZCRXCtrlExport} view of the {@code zc_export} field. */
-        @NativeType("struct zcrx_ctrl_export")
-        public IOURingZCRXCtrlExport zc_export() { return IOURingZCRXCtrl.nzc_export(address()); }
+        public @NativeType("struct zcrx_ctrl_export") IOURingZCRXCtrlExport zc_export() { return IOURingZCRXCtrl.nzc_export(address()); }
         /** @return a {@link IOURingZCRXCtrlFlushRQ} view of the {@code zc_flush} field. */
-        @NativeType("struct zcrx_ctrl_flush_rq")
-        public IOURingZCRXCtrlFlushRQ zc_flush() { return IOURingZCRXCtrl.nzc_flush(address()); }
+        public @NativeType("struct zcrx_ctrl_flush_rq") IOURingZCRXCtrlFlushRQ zc_flush() { return IOURingZCRXCtrl.nzc_flush(address()); }
 
         /** Sets the specified value to the {@code zcrx_id} field. */
         public IOURingZCRXCtrl.Buffer zcrx_id(@NativeType("__u32") int value) { IOURingZCRXCtrl.nzcrx_id(address(), value); return this; }

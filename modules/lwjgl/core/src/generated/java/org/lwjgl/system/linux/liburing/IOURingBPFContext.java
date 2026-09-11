@@ -14,7 +14,6 @@ import org.lwjgl.system.*;
 
 import static org.lwjgl.system.Checks.*;
 import static org.lwjgl.system.MemoryUtil.*;
-import static org.lwjgl.system.MemoryStack.*;
 
 /**
  * <pre>{@code
@@ -64,7 +63,7 @@ public class IOURingBPFContext extends Struct<IOURingBPFContext> implements Nati
             OPEN_RESOLVE;
 
     static {
-        Layout layout = __struct(
+        var layout = __struct(
             __member(8),
             __member(1),
             __member(1),
@@ -118,42 +117,33 @@ public class IOURingBPFContext extends Struct<IOURingBPFContext> implements Nati
      * <p>The created instance holds a strong reference to the container object.</p>
      */
     public IOURingBPFContext(ByteBuffer container) {
-        super(memAddress(container), __checkContainer(container, SIZEOF));
+        __checkContainer(container, SIZEOF);
+        super(memAddress(container), container);
     }
 
     @Override
     public int sizeof() { return SIZEOF; }
 
     /** @return the value of the {@code user_data} field. */
-    @NativeType("__u64")
-    public long user_data() { return nuser_data(address()); }
+    public @NativeType("__u64") long user_data() { return nuser_data(address()); }
     /** @return the value of the {@code opcode} field. */
-    @NativeType("__u8")
-    public byte opcode() { return nopcode(address()); }
+    public @NativeType("__u8") byte opcode() { return nopcode(address()); }
     /** @return the value of the {@code sqe_flags} field. */
-    @NativeType("__u8")
-    public byte sqe_flags() { return nsqe_flags(address()); }
+    public @NativeType("__u8") byte sqe_flags() { return nsqe_flags(address()); }
     /** @return the value of the {@code pdu_size} field. */
-    @NativeType("__u8")
-    public byte pdu_size() { return npdu_size(address()); }
+    public @NativeType("__u8") byte pdu_size() { return npdu_size(address()); }
     /** @return the value of the {@code socket.family} field. */
-    @NativeType("__u32")
-    public int socket_family() { return nsocket_family(address()); }
+    public @NativeType("__u32") int socket_family() { return nsocket_family(address()); }
     /** @return the value of the {@code socket.type} field. */
-    @NativeType("__u32")
-    public int socket_type() { return nsocket_type(address()); }
+    public @NativeType("__u32") int socket_type() { return nsocket_type(address()); }
     /** @return the value of the {@code socket.protocol} field. */
-    @NativeType("__u32")
-    public int socket_protocol() { return nsocket_protocol(address()); }
+    public @NativeType("__u32") int socket_protocol() { return nsocket_protocol(address()); }
     /** @return the value of the {@code open.flags} field. */
-    @NativeType("__u64")
-    public long open_flags() { return nopen_flags(address()); }
+    public @NativeType("__u64") long open_flags() { return nopen_flags(address()); }
     /** @return the value of the {@code open.mode} field. */
-    @NativeType("__u64")
-    public long open_mode() { return nopen_mode(address()); }
+    public @NativeType("__u64") long open_mode() { return nopen_mode(address()); }
     /** @return the value of the {@code open.resolve} field. */
-    @NativeType("__u64")
-    public long open_resolve() { return nopen_resolve(address()); }
+    public @NativeType("__u64") long open_resolve() { return nopen_resolve(address()); }
 
     /** Sets the specified value to the {@code user_data} field. */
     public IOURingBPFContext user_data(@NativeType("__u64") long value) { nuser_data(address(), value); return this; }
@@ -202,7 +192,7 @@ public class IOURingBPFContext extends Struct<IOURingBPFContext> implements Nati
 
     /** Returns a new {@code IOURingBPFContext} instance allocated with {@link BufferUtils}. */
     public static IOURingBPFContext create() {
-        ByteBuffer container = BufferUtils.createByteBuffer(SIZEOF);
+        var container = BufferUtils.createByteBuffer(SIZEOF);
         return new IOURingBPFContext(memAddress(container), container);
     }
 
@@ -240,7 +230,7 @@ public class IOURingBPFContext extends Struct<IOURingBPFContext> implements Nati
      * @param capacity the buffer capacity
      */
     public static IOURingBPFContext.Buffer create(int capacity) {
-        ByteBuffer container = __create(capacity, SIZEOF);
+        var container = __create(capacity, SIZEOF);
         return new Buffer(memAddress(container), container, -1, 0, capacity, capacity);
     }
 
@@ -299,29 +289,27 @@ public class IOURingBPFContext extends Struct<IOURingBPFContext> implements Nati
 
     // -----------------------------------
 
-    /** Unsafe version of {@link #user_data}. */
+    /** Unsafe version of {@link #user_data() user_data}. */
     public static long nuser_data(long struct) { return memGetLong(struct + IOURingBPFContext.USER_DATA); }
-    /** Unsafe version of {@link #opcode}. */
+    /** Unsafe version of {@link #opcode() opcode}. */
     public static byte nopcode(long struct) { return memGetByte(struct + IOURingBPFContext.OPCODE); }
-    /** Unsafe version of {@link #sqe_flags}. */
+    /** Unsafe version of {@link #sqe_flags() sqe_flags}. */
     public static byte nsqe_flags(long struct) { return memGetByte(struct + IOURingBPFContext.SQE_FLAGS); }
-    /** Unsafe version of {@link #pdu_size}. */
+    /** Unsafe version of {@link #pdu_size() pdu_size}. */
     public static byte npdu_size(long struct) { return memGetByte(struct + IOURingBPFContext.PDU_SIZE); }
     static ByteBuffer npad(long struct) { return memByteBuffer(struct + IOURingBPFContext.PAD, 5); }
-    static byte npad(long struct, int index) {
-        return memGetByte(struct + IOURingBPFContext.PAD + check(index, 5) * 1);
-    }
-    /** Unsafe version of {@link #socket_family}. */
+    static byte npad(long struct, int index) { return memGetByte(struct + IOURingBPFContext.PAD + check(index, 5) * 1); }
+    /** Unsafe version of {@link #socket_family() socket_family}. */
     public static int nsocket_family(long struct) { return memGetInt(struct + IOURingBPFContext.SOCKET_FAMILY); }
-    /** Unsafe version of {@link #socket_type}. */
+    /** Unsafe version of {@link #socket_type() socket_type}. */
     public static int nsocket_type(long struct) { return memGetInt(struct + IOURingBPFContext.SOCKET_TYPE); }
-    /** Unsafe version of {@link #socket_protocol}. */
+    /** Unsafe version of {@link #socket_protocol() socket_protocol}. */
     public static int nsocket_protocol(long struct) { return memGetInt(struct + IOURingBPFContext.SOCKET_PROTOCOL); }
-    /** Unsafe version of {@link #open_flags}. */
+    /** Unsafe version of {@link #open_flags() open_flags}. */
     public static long nopen_flags(long struct) { return memGetLong(struct + IOURingBPFContext.OPEN_FLAGS); }
-    /** Unsafe version of {@link #open_mode}. */
+    /** Unsafe version of {@link #open_mode() open_mode}. */
     public static long nopen_mode(long struct) { return memGetLong(struct + IOURingBPFContext.OPEN_MODE); }
-    /** Unsafe version of {@link #open_resolve}. */
+    /** Unsafe version of {@link #open_resolve() open_resolve}. */
     public static long nopen_resolve(long struct) { return memGetLong(struct + IOURingBPFContext.OPEN_RESOLVE); }
 
     /** Unsafe version of {@link #user_data(long) user_data}. */
@@ -333,12 +321,12 @@ public class IOURingBPFContext extends Struct<IOURingBPFContext> implements Nati
     /** Unsafe version of {@link #pdu_size(byte) pdu_size}. */
     public static void npdu_size(long struct, byte value) { memPutByte(struct + IOURingBPFContext.PDU_SIZE, value); }
     static void npad(long struct, ByteBuffer value) {
-        if (CHECKS) { checkGT(value, 5); }
+        if (CHECKS) {
+            checkGT(value, 5);
+        }
         memCopy(memAddress(value), struct + IOURingBPFContext.PAD, value.remaining() * 1);
     }
-    static void npad(long struct, int index, byte value) {
-        memPutByte(struct + IOURingBPFContext.PAD + check(index, 5) * 1, value);
-    }
+    static void npad(long struct, int index, byte value) { memPutByte(struct + IOURingBPFContext.PAD + check(index, 5) * 1, value); }
     /** Unsafe version of {@link #socket_family(int) socket_family}. */
     public static void nsocket_family(long struct, int value) { memPutInt(struct + IOURingBPFContext.SOCKET_FAMILY, value); }
     /** Unsafe version of {@link #socket_type(int) socket_type}. */
@@ -396,35 +384,25 @@ public class IOURingBPFContext extends Struct<IOURingBPFContext> implements Nati
         }
 
         /** @return the value of the {@code user_data} field. */
-        @NativeType("__u64")
-        public long user_data() { return IOURingBPFContext.nuser_data(address()); }
+        public @NativeType("__u64") long user_data() { return IOURingBPFContext.nuser_data(address()); }
         /** @return the value of the {@code opcode} field. */
-        @NativeType("__u8")
-        public byte opcode() { return IOURingBPFContext.nopcode(address()); }
+        public @NativeType("__u8") byte opcode() { return IOURingBPFContext.nopcode(address()); }
         /** @return the value of the {@code sqe_flags} field. */
-        @NativeType("__u8")
-        public byte sqe_flags() { return IOURingBPFContext.nsqe_flags(address()); }
+        public @NativeType("__u8") byte sqe_flags() { return IOURingBPFContext.nsqe_flags(address()); }
         /** @return the value of the {@code pdu_size} field. */
-        @NativeType("__u8")
-        public byte pdu_size() { return IOURingBPFContext.npdu_size(address()); }
+        public @NativeType("__u8") byte pdu_size() { return IOURingBPFContext.npdu_size(address()); }
         /** @return the value of the {@code socket.family} field. */
-        @NativeType("__u32")
-        public int socket_family() { return IOURingBPFContext.nsocket_family(address()); }
+        public @NativeType("__u32") int socket_family() { return IOURingBPFContext.nsocket_family(address()); }
         /** @return the value of the {@code socket.type} field. */
-        @NativeType("__u32")
-        public int socket_type() { return IOURingBPFContext.nsocket_type(address()); }
+        public @NativeType("__u32") int socket_type() { return IOURingBPFContext.nsocket_type(address()); }
         /** @return the value of the {@code socket.protocol} field. */
-        @NativeType("__u32")
-        public int socket_protocol() { return IOURingBPFContext.nsocket_protocol(address()); }
+        public @NativeType("__u32") int socket_protocol() { return IOURingBPFContext.nsocket_protocol(address()); }
         /** @return the value of the {@code open.flags} field. */
-        @NativeType("__u64")
-        public long open_flags() { return IOURingBPFContext.nopen_flags(address()); }
+        public @NativeType("__u64") long open_flags() { return IOURingBPFContext.nopen_flags(address()); }
         /** @return the value of the {@code open.mode} field. */
-        @NativeType("__u64")
-        public long open_mode() { return IOURingBPFContext.nopen_mode(address()); }
+        public @NativeType("__u64") long open_mode() { return IOURingBPFContext.nopen_mode(address()); }
         /** @return the value of the {@code open.resolve} field. */
-        @NativeType("__u64")
-        public long open_resolve() { return IOURingBPFContext.nopen_resolve(address()); }
+        public @NativeType("__u64") long open_resolve() { return IOURingBPFContext.nopen_resolve(address()); }
 
         /** Sets the specified value to the {@code user_data} field. */
         public IOURingBPFContext.Buffer user_data(@NativeType("__u64") long value) { IOURingBPFContext.nuser_data(address(), value); return this; }

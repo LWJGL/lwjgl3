@@ -6,19 +6,19 @@
 #include "common_tools.h"
 #include "opengles.h"
 
-typedef jlong (APIENTRY *glGetTextureHandleNVPROC) (jint);
-typedef jlong (APIENTRY *glGetTextureSamplerHandleNVPROC) (jint, jint);
-typedef void (APIENTRY *glMakeTextureHandleResidentNVPROC) (jlong);
-typedef void (APIENTRY *glMakeTextureHandleNonResidentNVPROC) (jlong);
-typedef jlong (APIENTRY *glGetImageHandleNVPROC) (jint, jint, jboolean, jint, jint);
-typedef void (APIENTRY *glMakeImageHandleResidentNVPROC) (jlong, jint);
-typedef void (APIENTRY *glMakeImageHandleNonResidentNVPROC) (jlong);
-typedef void (APIENTRY *glUniformHandleui64NVPROC) (jint, jlong);
-typedef void (APIENTRY *glUniformHandleui64vNVPROC) (jint, jint, uintptr_t);
-typedef void (APIENTRY *glProgramUniformHandleui64NVPROC) (jint, jint, jlong);
-typedef void (APIENTRY *glProgramUniformHandleui64vNVPROC) (jint, jint, jint, uintptr_t);
-typedef jboolean (APIENTRY *glIsTextureHandleResidentNVPROC) (jlong);
-typedef jboolean (APIENTRY *glIsImageHandleResidentNVPROC) (jlong);
+typedef jlong (*glGetTextureHandleNVPROC) (jint);
+typedef jlong (*glGetTextureSamplerHandleNVPROC) (jint, jint);
+typedef void (*glMakeTextureHandleResidentNVPROC) (jlong);
+typedef void (*glMakeTextureHandleNonResidentNVPROC) (jlong);
+typedef jlong (*glGetImageHandleNVPROC) (jint, jint, jboolean, jint, jint);
+typedef void (*glMakeImageHandleResidentNVPROC) (jlong, jint);
+typedef void (*glMakeImageHandleNonResidentNVPROC) (jlong);
+typedef void (*glUniformHandleui64NVPROC) (jint, jlong);
+typedef void (*glUniformHandleui64vNVPROC) (jint, jint, uintptr_t);
+typedef void (*glProgramUniformHandleui64NVPROC) (jint, jint, jlong);
+typedef void (*glProgramUniformHandleui64vNVPROC) (jint, jint, jint, uintptr_t);
+typedef jboolean (*glIsTextureHandleResidentNVPROC) (jlong);
+typedef jboolean (*glIsImageHandleResidentNVPROC) (jlong);
 
 EXTERN_C_ENTER
 
@@ -70,7 +70,7 @@ JNIEXPORT void JNICALL Java_org_lwjgl_opengles_NVBindlessTexture_glUniformHandle
     glUniformHandleui64NV(location, value);
 }
 
-JNIEXPORT void JNICALL Java_org_lwjgl_opengles_NVBindlessTexture_nglUniformHandleui64vNV__IIJ(JNIEnv *__env, jclass clazz, jint location, jint count, jlong valuesAddress) {
+JNIEXPORT void JNICALL Java_org_lwjgl_opengles_NVBindlessTexture_nglUniformHandleui64vNV(JNIEnv *__env, jclass clazz, jint location, jint count, jlong valuesAddress) {
     glUniformHandleui64vNVPROC glUniformHandleui64vNV = (glUniformHandleui64vNVPROC)tlsGetFunction(615);
     uintptr_t values = (uintptr_t)valuesAddress;
     UNUSED_PARAM(clazz)
@@ -83,7 +83,7 @@ JNIEXPORT void JNICALL Java_org_lwjgl_opengles_NVBindlessTexture_glProgramUnifor
     glProgramUniformHandleui64NV(program, location, value);
 }
 
-JNIEXPORT void JNICALL Java_org_lwjgl_opengles_NVBindlessTexture_nglProgramUniformHandleui64vNV__IIIJ(JNIEnv *__env, jclass clazz, jint program, jint location, jint count, jlong valuesAddress) {
+JNIEXPORT void JNICALL Java_org_lwjgl_opengles_NVBindlessTexture_nglProgramUniformHandleui64vNV(JNIEnv *__env, jclass clazz, jint program, jint location, jint count, jlong valuesAddress) {
     glProgramUniformHandleui64vNVPROC glProgramUniformHandleui64vNV = (glProgramUniformHandleui64vNVPROC)tlsGetFunction(617);
     uintptr_t values = (uintptr_t)valuesAddress;
     UNUSED_PARAM(clazz)

@@ -11,12 +11,10 @@ import java.nio.*;
 
 import org.lwjgl.*;
 import org.lwjgl.system.*;
+import org.lwjgl.vulkan.video.*;
 
 import static org.lwjgl.system.Checks.*;
 import static org.lwjgl.system.MemoryUtil.*;
-import static org.lwjgl.system.MemoryStack.*;
-
-import org.lwjgl.vulkan.video.*;
 
 /**
  * <pre><code>
@@ -41,7 +39,7 @@ public class VkVideoDecodeAV1SessionParametersCreateInfoKHR extends Struct<VkVid
         PSTDSEQUENCEHEADER;
 
     static {
-        Layout layout = __struct(
+        var layout = __struct(
             __member(4),
             __member(POINTER_SIZE),
             __member(POINTER_SIZE)
@@ -71,21 +69,19 @@ public class VkVideoDecodeAV1SessionParametersCreateInfoKHR extends Struct<VkVid
      * <p>The created instance holds a strong reference to the container object.</p>
      */
     public VkVideoDecodeAV1SessionParametersCreateInfoKHR(ByteBuffer container) {
-        super(memAddress(container), __checkContainer(container, SIZEOF));
+        __checkContainer(container, SIZEOF);
+        super(memAddress(container), container);
     }
 
     @Override
     public int sizeof() { return SIZEOF; }
 
     /** @return the value of the {@code sType} field. */
-    @NativeType("VkStructureType")
-    public int sType() { return nsType(address()); }
+    public @NativeType("VkStructureType") int sType() { return nsType(address()); }
     /** @return the value of the {@code pNext} field. */
-    @NativeType("void const *")
-    public long pNext() { return npNext(address()); }
+    public @NativeType("void const *") long pNext() { return npNext(address()); }
     /** @return a {@link StdVideoAV1SequenceHeader} view of the struct pointed to by the {@code pStdSequenceHeader} field. */
-    @NativeType("StdVideoAV1SequenceHeader const *")
-    public StdVideoAV1SequenceHeader pStdSequenceHeader() { return npStdSequenceHeader(address()); }
+    public @NativeType("StdVideoAV1SequenceHeader const *") StdVideoAV1SequenceHeader pStdSequenceHeader() { return npStdSequenceHeader(address()); }
 
     /** Sets the specified value to the {@code sType} field. */
     public VkVideoDecodeAV1SessionParametersCreateInfoKHR sType(@NativeType("VkStructureType") int value) { nsType(address(), value); return this; }
@@ -105,7 +101,6 @@ public class VkVideoDecodeAV1SessionParametersCreateInfoKHR extends Struct<VkVid
         sType(sType);
         pNext(pNext);
         pStdSequenceHeader(pStdSequenceHeader);
-
         return this;
     }
 
@@ -135,7 +130,7 @@ public class VkVideoDecodeAV1SessionParametersCreateInfoKHR extends Struct<VkVid
 
     /** Returns a new {@code VkVideoDecodeAV1SessionParametersCreateInfoKHR} instance allocated with {@link BufferUtils}. */
     public static VkVideoDecodeAV1SessionParametersCreateInfoKHR create() {
-        ByteBuffer container = BufferUtils.createByteBuffer(SIZEOF);
+        var container = BufferUtils.createByteBuffer(SIZEOF);
         return new VkVideoDecodeAV1SessionParametersCreateInfoKHR(memAddress(container), container);
     }
 
@@ -173,7 +168,7 @@ public class VkVideoDecodeAV1SessionParametersCreateInfoKHR extends Struct<VkVid
      * @param capacity the buffer capacity
      */
     public static VkVideoDecodeAV1SessionParametersCreateInfoKHR.Buffer create(int capacity) {
-        ByteBuffer container = __create(capacity, SIZEOF);
+        var container = __create(capacity, SIZEOF);
         return new Buffer(memAddress(container), container, -1, 0, capacity, capacity);
     }
 
@@ -232,11 +227,11 @@ public class VkVideoDecodeAV1SessionParametersCreateInfoKHR extends Struct<VkVid
 
     // -----------------------------------
 
-    /** Unsafe version of {@link #sType}. */
+    /** Unsafe version of {@link #sType() sType}. */
     public static int nsType(long struct) { return memGetInt(struct + VkVideoDecodeAV1SessionParametersCreateInfoKHR.STYPE); }
-    /** Unsafe version of {@link #pNext}. */
+    /** Unsafe version of {@link #pNext() pNext}. */
     public static long npNext(long struct) { return memGetAddress(struct + VkVideoDecodeAV1SessionParametersCreateInfoKHR.PNEXT); }
-    /** Unsafe version of {@link #pStdSequenceHeader}. */
+    /** Unsafe version of {@link #pStdSequenceHeader() pStdSequenceHeader}. */
     public static StdVideoAV1SequenceHeader npStdSequenceHeader(long struct) { return StdVideoAV1SequenceHeader.create(memGetAddress(struct + VkVideoDecodeAV1SessionParametersCreateInfoKHR.PSTDSEQUENCEHEADER)); }
 
     /** Unsafe version of {@link #sType(int) sType}. */
@@ -252,7 +247,7 @@ public class VkVideoDecodeAV1SessionParametersCreateInfoKHR extends Struct<VkVid
      * @param struct the struct to validate
      */
     public static void validate(long struct) {
-        long pStdSequenceHeader = memGetAddress(struct + VkVideoDecodeAV1SessionParametersCreateInfoKHR.PSTDSEQUENCEHEADER);
+        var pStdSequenceHeader = memGetAddress(struct + VkVideoDecodeAV1SessionParametersCreateInfoKHR.PSTDSEQUENCEHEADER);
         check(pStdSequenceHeader);
         StdVideoAV1SequenceHeader.validate(pStdSequenceHeader);
     }
@@ -301,14 +296,11 @@ public class VkVideoDecodeAV1SessionParametersCreateInfoKHR extends Struct<VkVid
         }
 
         /** @return the value of the {@code sType} field. */
-        @NativeType("VkStructureType")
-        public int sType() { return VkVideoDecodeAV1SessionParametersCreateInfoKHR.nsType(address()); }
+        public @NativeType("VkStructureType") int sType() { return VkVideoDecodeAV1SessionParametersCreateInfoKHR.nsType(address()); }
         /** @return the value of the {@code pNext} field. */
-        @NativeType("void const *")
-        public long pNext() { return VkVideoDecodeAV1SessionParametersCreateInfoKHR.npNext(address()); }
+        public @NativeType("void const *") long pNext() { return VkVideoDecodeAV1SessionParametersCreateInfoKHR.npNext(address()); }
         /** @return a {@link StdVideoAV1SequenceHeader} view of the struct pointed to by the {@code pStdSequenceHeader} field. */
-        @NativeType("StdVideoAV1SequenceHeader const *")
-        public StdVideoAV1SequenceHeader pStdSequenceHeader() { return VkVideoDecodeAV1SessionParametersCreateInfoKHR.npStdSequenceHeader(address()); }
+        public @NativeType("StdVideoAV1SequenceHeader const *") StdVideoAV1SequenceHeader pStdSequenceHeader() { return VkVideoDecodeAV1SessionParametersCreateInfoKHR.npStdSequenceHeader(address()); }
 
         /** Sets the specified value to the {@code sType} field. */
         public VkVideoDecodeAV1SessionParametersCreateInfoKHR.Buffer sType(@NativeType("VkStructureType") int value) { VkVideoDecodeAV1SessionParametersCreateInfoKHR.nsType(address(), value); return this; }

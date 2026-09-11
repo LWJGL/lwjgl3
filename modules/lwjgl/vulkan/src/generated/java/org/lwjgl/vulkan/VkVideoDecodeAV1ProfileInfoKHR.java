@@ -13,9 +13,6 @@ import org.lwjgl.*;
 import org.lwjgl.system.*;
 
 import static org.lwjgl.system.MemoryUtil.*;
-import static org.lwjgl.system.MemoryStack.*;
-
-import org.lwjgl.vulkan.video.*;
 
 /**
  * <pre>{@code
@@ -42,7 +39,7 @@ public class VkVideoDecodeAV1ProfileInfoKHR extends Struct<VkVideoDecodeAV1Profi
         FILMGRAINSUPPORT;
 
     static {
-        Layout layout = __struct(
+        var layout = __struct(
             __member(4),
             __member(POINTER_SIZE),
             __member(4),
@@ -74,24 +71,21 @@ public class VkVideoDecodeAV1ProfileInfoKHR extends Struct<VkVideoDecodeAV1Profi
      * <p>The created instance holds a strong reference to the container object.</p>
      */
     public VkVideoDecodeAV1ProfileInfoKHR(ByteBuffer container) {
-        super(memAddress(container), __checkContainer(container, SIZEOF));
+        __checkContainer(container, SIZEOF);
+        super(memAddress(container), container);
     }
 
     @Override
     public int sizeof() { return SIZEOF; }
 
     /** @return the value of the {@code sType} field. */
-    @NativeType("VkStructureType")
-    public int sType() { return nsType(address()); }
+    public @NativeType("VkStructureType") int sType() { return nsType(address()); }
     /** @return the value of the {@code pNext} field. */
-    @NativeType("void const *")
-    public long pNext() { return npNext(address()); }
+    public @NativeType("void const *") long pNext() { return npNext(address()); }
     /** @return the value of the {@code stdProfile} field. */
-    @NativeType("StdVideoAV1Profile")
-    public int stdProfile() { return nstdProfile(address()); }
+    public @NativeType("StdVideoAV1Profile") int stdProfile() { return nstdProfile(address()); }
     /** @return the value of the {@code filmGrainSupport} field. */
-    @NativeType("VkBool32")
-    public boolean filmGrainSupport() { return nfilmGrainSupport(address()) != 0; }
+    public @NativeType("VkBool32") boolean filmGrainSupport() { return nfilmGrainSupport(address()) != 0; }
 
     /** Sets the specified value to the {@code sType} field. */
     public VkVideoDecodeAV1ProfileInfoKHR sType(@NativeType("VkStructureType") int value) { nsType(address(), value); return this; }
@@ -115,7 +109,6 @@ public class VkVideoDecodeAV1ProfileInfoKHR extends Struct<VkVideoDecodeAV1Profi
         pNext(pNext);
         stdProfile(stdProfile);
         filmGrainSupport(filmGrainSupport);
-
         return this;
     }
 
@@ -145,7 +138,7 @@ public class VkVideoDecodeAV1ProfileInfoKHR extends Struct<VkVideoDecodeAV1Profi
 
     /** Returns a new {@code VkVideoDecodeAV1ProfileInfoKHR} instance allocated with {@link BufferUtils}. */
     public static VkVideoDecodeAV1ProfileInfoKHR create() {
-        ByteBuffer container = BufferUtils.createByteBuffer(SIZEOF);
+        var container = BufferUtils.createByteBuffer(SIZEOF);
         return new VkVideoDecodeAV1ProfileInfoKHR(memAddress(container), container);
     }
 
@@ -183,7 +176,7 @@ public class VkVideoDecodeAV1ProfileInfoKHR extends Struct<VkVideoDecodeAV1Profi
      * @param capacity the buffer capacity
      */
     public static VkVideoDecodeAV1ProfileInfoKHR.Buffer create(int capacity) {
-        ByteBuffer container = __create(capacity, SIZEOF);
+        var container = __create(capacity, SIZEOF);
         return new Buffer(memAddress(container), container, -1, 0, capacity, capacity);
     }
 
@@ -242,13 +235,13 @@ public class VkVideoDecodeAV1ProfileInfoKHR extends Struct<VkVideoDecodeAV1Profi
 
     // -----------------------------------
 
-    /** Unsafe version of {@link #sType}. */
+    /** Unsafe version of {@link #sType() sType}. */
     public static int nsType(long struct) { return memGetInt(struct + VkVideoDecodeAV1ProfileInfoKHR.STYPE); }
-    /** Unsafe version of {@link #pNext}. */
+    /** Unsafe version of {@link #pNext() pNext}. */
     public static long npNext(long struct) { return memGetAddress(struct + VkVideoDecodeAV1ProfileInfoKHR.PNEXT); }
-    /** Unsafe version of {@link #stdProfile}. */
+    /** Unsafe version of {@link #stdProfile() stdProfile}. */
     public static int nstdProfile(long struct) { return memGetInt(struct + VkVideoDecodeAV1ProfileInfoKHR.STDPROFILE); }
-    /** Unsafe version of {@link #filmGrainSupport}. */
+    /** Unsafe version of {@link #filmGrainSupport() filmGrainSupport}. */
     public static int nfilmGrainSupport(long struct) { return memGetInt(struct + VkVideoDecodeAV1ProfileInfoKHR.FILMGRAINSUPPORT); }
 
     /** Unsafe version of {@link #sType(int) sType}. */
@@ -304,17 +297,13 @@ public class VkVideoDecodeAV1ProfileInfoKHR extends Struct<VkVideoDecodeAV1Profi
         }
 
         /** @return the value of the {@code sType} field. */
-        @NativeType("VkStructureType")
-        public int sType() { return VkVideoDecodeAV1ProfileInfoKHR.nsType(address()); }
+        public @NativeType("VkStructureType") int sType() { return VkVideoDecodeAV1ProfileInfoKHR.nsType(address()); }
         /** @return the value of the {@code pNext} field. */
-        @NativeType("void const *")
-        public long pNext() { return VkVideoDecodeAV1ProfileInfoKHR.npNext(address()); }
+        public @NativeType("void const *") long pNext() { return VkVideoDecodeAV1ProfileInfoKHR.npNext(address()); }
         /** @return the value of the {@code stdProfile} field. */
-        @NativeType("StdVideoAV1Profile")
-        public int stdProfile() { return VkVideoDecodeAV1ProfileInfoKHR.nstdProfile(address()); }
+        public @NativeType("StdVideoAV1Profile") int stdProfile() { return VkVideoDecodeAV1ProfileInfoKHR.nstdProfile(address()); }
         /** @return the value of the {@code filmGrainSupport} field. */
-        @NativeType("VkBool32")
-        public boolean filmGrainSupport() { return VkVideoDecodeAV1ProfileInfoKHR.nfilmGrainSupport(address()) != 0; }
+        public @NativeType("VkBool32") boolean filmGrainSupport() { return VkVideoDecodeAV1ProfileInfoKHR.nfilmGrainSupport(address()) != 0; }
 
         /** Sets the specified value to the {@code sType} field. */
         public VkVideoDecodeAV1ProfileInfoKHR.Buffer sType(@NativeType("VkStructureType") int value) { VkVideoDecodeAV1ProfileInfoKHR.nsType(address(), value); return this; }

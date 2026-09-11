@@ -13,7 +13,6 @@ import org.lwjgl.*;
 import org.lwjgl.system.*;
 
 import static org.lwjgl.system.MemoryUtil.*;
-import static org.lwjgl.system.MemoryStack.*;
 
 /**
  * <pre>{@code
@@ -38,7 +37,7 @@ public class VkPhysicalDevicePushConstantBankFeaturesNV extends Struct<VkPhysica
         PUSHCONSTANTBANK;
 
     static {
-        Layout layout = __struct(
+        var layout = __struct(
             __member(4),
             __member(POINTER_SIZE),
             __member(4)
@@ -68,21 +67,19 @@ public class VkPhysicalDevicePushConstantBankFeaturesNV extends Struct<VkPhysica
      * <p>The created instance holds a strong reference to the container object.</p>
      */
     public VkPhysicalDevicePushConstantBankFeaturesNV(ByteBuffer container) {
-        super(memAddress(container), __checkContainer(container, SIZEOF));
+        __checkContainer(container, SIZEOF);
+        super(memAddress(container), container);
     }
 
     @Override
     public int sizeof() { return SIZEOF; }
 
     /** @return the value of the {@code sType} field. */
-    @NativeType("VkStructureType")
-    public int sType() { return nsType(address()); }
+    public @NativeType("VkStructureType") int sType() { return nsType(address()); }
     /** @return the value of the {@code pNext} field. */
-    @NativeType("void *")
-    public long pNext() { return npNext(address()); }
+    public @NativeType("void *") long pNext() { return npNext(address()); }
     /** @return the value of the {@code pushConstantBank} field. */
-    @NativeType("VkBool32")
-    public boolean pushConstantBank() { return npushConstantBank(address()) != 0; }
+    public @NativeType("VkBool32") boolean pushConstantBank() { return npushConstantBank(address()) != 0; }
 
     /** Sets the specified value to the {@code sType} field. */
     public VkPhysicalDevicePushConstantBankFeaturesNV sType(@NativeType("VkStructureType") int value) { nsType(address(), value); return this; }
@@ -102,7 +99,6 @@ public class VkPhysicalDevicePushConstantBankFeaturesNV extends Struct<VkPhysica
         sType(sType);
         pNext(pNext);
         pushConstantBank(pushConstantBank);
-
         return this;
     }
 
@@ -132,7 +128,7 @@ public class VkPhysicalDevicePushConstantBankFeaturesNV extends Struct<VkPhysica
 
     /** Returns a new {@code VkPhysicalDevicePushConstantBankFeaturesNV} instance allocated with {@link BufferUtils}. */
     public static VkPhysicalDevicePushConstantBankFeaturesNV create() {
-        ByteBuffer container = BufferUtils.createByteBuffer(SIZEOF);
+        var container = BufferUtils.createByteBuffer(SIZEOF);
         return new VkPhysicalDevicePushConstantBankFeaturesNV(memAddress(container), container);
     }
 
@@ -170,7 +166,7 @@ public class VkPhysicalDevicePushConstantBankFeaturesNV extends Struct<VkPhysica
      * @param capacity the buffer capacity
      */
     public static VkPhysicalDevicePushConstantBankFeaturesNV.Buffer create(int capacity) {
-        ByteBuffer container = __create(capacity, SIZEOF);
+        var container = __create(capacity, SIZEOF);
         return new Buffer(memAddress(container), container, -1, 0, capacity, capacity);
     }
 
@@ -229,11 +225,11 @@ public class VkPhysicalDevicePushConstantBankFeaturesNV extends Struct<VkPhysica
 
     // -----------------------------------
 
-    /** Unsafe version of {@link #sType}. */
+    /** Unsafe version of {@link #sType() sType}. */
     public static int nsType(long struct) { return memGetInt(struct + VkPhysicalDevicePushConstantBankFeaturesNV.STYPE); }
-    /** Unsafe version of {@link #pNext}. */
+    /** Unsafe version of {@link #pNext() pNext}. */
     public static long npNext(long struct) { return memGetAddress(struct + VkPhysicalDevicePushConstantBankFeaturesNV.PNEXT); }
-    /** Unsafe version of {@link #pushConstantBank}. */
+    /** Unsafe version of {@link #pushConstantBank() pushConstantBank}. */
     public static int npushConstantBank(long struct) { return memGetInt(struct + VkPhysicalDevicePushConstantBankFeaturesNV.PUSHCONSTANTBANK); }
 
     /** Unsafe version of {@link #sType(int) sType}. */
@@ -287,14 +283,11 @@ public class VkPhysicalDevicePushConstantBankFeaturesNV extends Struct<VkPhysica
         }
 
         /** @return the value of the {@code sType} field. */
-        @NativeType("VkStructureType")
-        public int sType() { return VkPhysicalDevicePushConstantBankFeaturesNV.nsType(address()); }
+        public @NativeType("VkStructureType") int sType() { return VkPhysicalDevicePushConstantBankFeaturesNV.nsType(address()); }
         /** @return the value of the {@code pNext} field. */
-        @NativeType("void *")
-        public long pNext() { return VkPhysicalDevicePushConstantBankFeaturesNV.npNext(address()); }
+        public @NativeType("void *") long pNext() { return VkPhysicalDevicePushConstantBankFeaturesNV.npNext(address()); }
         /** @return the value of the {@code pushConstantBank} field. */
-        @NativeType("VkBool32")
-        public boolean pushConstantBank() { return VkPhysicalDevicePushConstantBankFeaturesNV.npushConstantBank(address()) != 0; }
+        public @NativeType("VkBool32") boolean pushConstantBank() { return VkPhysicalDevicePushConstantBankFeaturesNV.npushConstantBank(address()) != 0; }
 
         /** Sets the specified value to the {@code sType} field. */
         public VkPhysicalDevicePushConstantBankFeaturesNV.Buffer sType(@NativeType("VkStructureType") int value) { VkPhysicalDevicePushConstantBankFeaturesNV.nsType(address(), value); return this; }

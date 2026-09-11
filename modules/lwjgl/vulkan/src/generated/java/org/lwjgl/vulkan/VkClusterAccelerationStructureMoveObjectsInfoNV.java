@@ -13,7 +13,6 @@ import org.lwjgl.*;
 import org.lwjgl.system.*;
 
 import static org.lwjgl.system.MemoryUtil.*;
-import static org.lwjgl.system.MemoryStack.*;
 
 /**
  * <pre>{@code
@@ -34,7 +33,7 @@ public class VkClusterAccelerationStructureMoveObjectsInfoNV extends Struct<VkCl
         SRCACCELERATIONSTRUCTURE;
 
     static {
-        Layout layout = __struct(
+        var layout = __struct(
             __member(8)
         );
 
@@ -60,15 +59,15 @@ public class VkClusterAccelerationStructureMoveObjectsInfoNV extends Struct<VkCl
      * <p>The created instance holds a strong reference to the container object.</p>
      */
     public VkClusterAccelerationStructureMoveObjectsInfoNV(ByteBuffer container) {
-        super(memAddress(container), __checkContainer(container, SIZEOF));
+        __checkContainer(container, SIZEOF);
+        super(memAddress(container), container);
     }
 
     @Override
     public int sizeof() { return SIZEOF; }
 
     /** @return the value of the {@code srcAccelerationStructure} field. */
-    @NativeType("VkDeviceAddress")
-    public long srcAccelerationStructure() { return nsrcAccelerationStructure(address()); }
+    public @NativeType("VkDeviceAddress") long srcAccelerationStructure() { return nsrcAccelerationStructure(address()); }
 
     /** Sets the specified value to the {@code srcAccelerationStructure} field. */
     public VkClusterAccelerationStructureMoveObjectsInfoNV srcAccelerationStructure(@NativeType("VkDeviceAddress") long value) { nsrcAccelerationStructure(address(), value); return this; }
@@ -99,7 +98,7 @@ public class VkClusterAccelerationStructureMoveObjectsInfoNV extends Struct<VkCl
 
     /** Returns a new {@code VkClusterAccelerationStructureMoveObjectsInfoNV} instance allocated with {@link BufferUtils}. */
     public static VkClusterAccelerationStructureMoveObjectsInfoNV create() {
-        ByteBuffer container = BufferUtils.createByteBuffer(SIZEOF);
+        var container = BufferUtils.createByteBuffer(SIZEOF);
         return new VkClusterAccelerationStructureMoveObjectsInfoNV(memAddress(container), container);
     }
 
@@ -137,7 +136,7 @@ public class VkClusterAccelerationStructureMoveObjectsInfoNV extends Struct<VkCl
      * @param capacity the buffer capacity
      */
     public static VkClusterAccelerationStructureMoveObjectsInfoNV.Buffer create(int capacity) {
-        ByteBuffer container = __create(capacity, SIZEOF);
+        var container = __create(capacity, SIZEOF);
         return new Buffer(memAddress(container), container, -1, 0, capacity, capacity);
     }
 
@@ -196,7 +195,7 @@ public class VkClusterAccelerationStructureMoveObjectsInfoNV extends Struct<VkCl
 
     // -----------------------------------
 
-    /** Unsafe version of {@link #srcAccelerationStructure}. */
+    /** Unsafe version of {@link #srcAccelerationStructure() srcAccelerationStructure}. */
     public static long nsrcAccelerationStructure(long struct) { return memGetLong(struct + VkClusterAccelerationStructureMoveObjectsInfoNV.SRCACCELERATIONSTRUCTURE); }
 
     /** Unsafe version of {@link #srcAccelerationStructure(long) srcAccelerationStructure}. */
@@ -246,8 +245,7 @@ public class VkClusterAccelerationStructureMoveObjectsInfoNV extends Struct<VkCl
         }
 
         /** @return the value of the {@code srcAccelerationStructure} field. */
-        @NativeType("VkDeviceAddress")
-        public long srcAccelerationStructure() { return VkClusterAccelerationStructureMoveObjectsInfoNV.nsrcAccelerationStructure(address()); }
+        public @NativeType("VkDeviceAddress") long srcAccelerationStructure() { return VkClusterAccelerationStructureMoveObjectsInfoNV.nsrcAccelerationStructure(address()); }
 
         /** Sets the specified value to the {@code srcAccelerationStructure} field. */
         public VkClusterAccelerationStructureMoveObjectsInfoNV.Buffer srcAccelerationStructure(@NativeType("VkDeviceAddress") long value) { VkClusterAccelerationStructureMoveObjectsInfoNV.nsrcAccelerationStructure(address(), value); return this; }

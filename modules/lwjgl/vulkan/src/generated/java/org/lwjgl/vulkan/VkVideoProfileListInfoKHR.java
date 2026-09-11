@@ -14,7 +14,6 @@ import org.lwjgl.system.*;
 
 import static org.lwjgl.system.Checks.*;
 import static org.lwjgl.system.MemoryUtil.*;
-import static org.lwjgl.system.MemoryStack.*;
 
 /**
  * <pre><code>
@@ -41,7 +40,7 @@ public class VkVideoProfileListInfoKHR extends Struct<VkVideoProfileListInfoKHR>
         PPROFILES;
 
     static {
-        Layout layout = __struct(
+        var layout = __struct(
             __member(4),
             __member(POINTER_SIZE),
             __member(4),
@@ -73,24 +72,21 @@ public class VkVideoProfileListInfoKHR extends Struct<VkVideoProfileListInfoKHR>
      * <p>The created instance holds a strong reference to the container object.</p>
      */
     public VkVideoProfileListInfoKHR(ByteBuffer container) {
-        super(memAddress(container), __checkContainer(container, SIZEOF));
+        __checkContainer(container, SIZEOF);
+        super(memAddress(container), container);
     }
 
     @Override
     public int sizeof() { return SIZEOF; }
 
     /** @return the value of the {@code sType} field. */
-    @NativeType("VkStructureType")
-    public int sType() { return nsType(address()); }
+    public @NativeType("VkStructureType") int sType() { return nsType(address()); }
     /** @return the value of the {@code pNext} field. */
-    @NativeType("void const *")
-    public long pNext() { return npNext(address()); }
+    public @NativeType("void const *") long pNext() { return npNext(address()); }
     /** @return the value of the {@code profileCount} field. */
-    @NativeType("uint32_t")
-    public int profileCount() { return nprofileCount(address()); }
+    public @NativeType("uint32_t") int profileCount() { return nprofileCount(address()); }
     /** @return a {@link VkVideoProfileInfoKHR.Buffer} view of the struct array pointed to by the {@code pProfiles} field. */
-    @NativeType("VkVideoProfileInfoKHR const *")
-    public VkVideoProfileInfoKHR.@Nullable Buffer pProfiles() { return npProfiles(address()); }
+    public @NativeType("VkVideoProfileInfoKHR const *") VkVideoProfileInfoKHR.@Nullable Buffer pProfiles() { return npProfiles(address()); }
 
     /** Sets the specified value to the {@code sType} field. */
     public VkVideoProfileListInfoKHR sType(@NativeType("VkStructureType") int value) { nsType(address(), value); return this; }
@@ -110,7 +106,6 @@ public class VkVideoProfileListInfoKHR extends Struct<VkVideoProfileListInfoKHR>
         sType(sType);
         pNext(pNext);
         pProfiles(pProfiles);
-
         return this;
     }
 
@@ -140,7 +135,7 @@ public class VkVideoProfileListInfoKHR extends Struct<VkVideoProfileListInfoKHR>
 
     /** Returns a new {@code VkVideoProfileListInfoKHR} instance allocated with {@link BufferUtils}. */
     public static VkVideoProfileListInfoKHR create() {
-        ByteBuffer container = BufferUtils.createByteBuffer(SIZEOF);
+        var container = BufferUtils.createByteBuffer(SIZEOF);
         return new VkVideoProfileListInfoKHR(memAddress(container), container);
     }
 
@@ -178,7 +173,7 @@ public class VkVideoProfileListInfoKHR extends Struct<VkVideoProfileListInfoKHR>
      * @param capacity the buffer capacity
      */
     public static VkVideoProfileListInfoKHR.Buffer create(int capacity) {
-        ByteBuffer container = __create(capacity, SIZEOF);
+        var container = __create(capacity, SIZEOF);
         return new Buffer(memAddress(container), container, -1, 0, capacity, capacity);
     }
 
@@ -237,13 +232,13 @@ public class VkVideoProfileListInfoKHR extends Struct<VkVideoProfileListInfoKHR>
 
     // -----------------------------------
 
-    /** Unsafe version of {@link #sType}. */
+    /** Unsafe version of {@link #sType() sType}. */
     public static int nsType(long struct) { return memGetInt(struct + VkVideoProfileListInfoKHR.STYPE); }
-    /** Unsafe version of {@link #pNext}. */
+    /** Unsafe version of {@link #pNext() pNext}. */
     public static long npNext(long struct) { return memGetAddress(struct + VkVideoProfileListInfoKHR.PNEXT); }
-    /** Unsafe version of {@link #profileCount}. */
+    /** Unsafe version of {@link #profileCount() profileCount}. */
     public static int nprofileCount(long struct) { return memGetInt(struct + VkVideoProfileListInfoKHR.PROFILECOUNT); }
-    /** Unsafe version of {@link #pProfiles}. */
+    /** Unsafe version of {@link #pProfiles() pProfiles}. */
     public static VkVideoProfileInfoKHR.@Nullable Buffer npProfiles(long struct) { return VkVideoProfileInfoKHR.createSafe(memGetAddress(struct + VkVideoProfileListInfoKHR.PPROFILES), nprofileCount(struct)); }
 
     /** Unsafe version of {@link #sType(int) sType}. */
@@ -253,7 +248,10 @@ public class VkVideoProfileListInfoKHR extends Struct<VkVideoProfileListInfoKHR>
     /** Sets the specified value to the {@code profileCount} field of the specified {@code struct}. */
     public static void nprofileCount(long struct, int value) { memPutInt(struct + VkVideoProfileListInfoKHR.PROFILECOUNT, value); }
     /** Unsafe version of {@link #pProfiles(VkVideoProfileInfoKHR.Buffer) pProfiles}. */
-    public static void npProfiles(long struct, VkVideoProfileInfoKHR.@Nullable Buffer value) { memPutAddress(struct + VkVideoProfileListInfoKHR.PPROFILES, memAddressSafe(value)); nprofileCount(struct, value == null ? 0 : value.remaining()); }
+    public static void npProfiles(long struct, VkVideoProfileInfoKHR.@Nullable Buffer value) {
+        memPutAddress(struct + VkVideoProfileListInfoKHR.PPROFILES, memAddressSafe(value));
+        nprofileCount(struct, value == null ? 0 : value.remaining());
+    }
 
     /**
      * Validates pointer members that should not be {@code NULL}.
@@ -310,17 +308,13 @@ public class VkVideoProfileListInfoKHR extends Struct<VkVideoProfileListInfoKHR>
         }
 
         /** @return the value of the {@code sType} field. */
-        @NativeType("VkStructureType")
-        public int sType() { return VkVideoProfileListInfoKHR.nsType(address()); }
+        public @NativeType("VkStructureType") int sType() { return VkVideoProfileListInfoKHR.nsType(address()); }
         /** @return the value of the {@code pNext} field. */
-        @NativeType("void const *")
-        public long pNext() { return VkVideoProfileListInfoKHR.npNext(address()); }
+        public @NativeType("void const *") long pNext() { return VkVideoProfileListInfoKHR.npNext(address()); }
         /** @return the value of the {@code profileCount} field. */
-        @NativeType("uint32_t")
-        public int profileCount() { return VkVideoProfileListInfoKHR.nprofileCount(address()); }
+        public @NativeType("uint32_t") int profileCount() { return VkVideoProfileListInfoKHR.nprofileCount(address()); }
         /** @return a {@link VkVideoProfileInfoKHR.Buffer} view of the struct array pointed to by the {@code pProfiles} field. */
-        @NativeType("VkVideoProfileInfoKHR const *")
-        public VkVideoProfileInfoKHR.@Nullable Buffer pProfiles() { return VkVideoProfileListInfoKHR.npProfiles(address()); }
+        public @NativeType("VkVideoProfileInfoKHR const *") VkVideoProfileInfoKHR.@Nullable Buffer pProfiles() { return VkVideoProfileListInfoKHR.npProfiles(address()); }
 
         /** Sets the specified value to the {@code sType} field. */
         public VkVideoProfileListInfoKHR.Buffer sType(@NativeType("VkStructureType") int value) { VkVideoProfileListInfoKHR.nsType(address(), value); return this; }

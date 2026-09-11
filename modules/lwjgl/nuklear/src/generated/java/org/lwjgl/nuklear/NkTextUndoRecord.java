@@ -39,7 +39,7 @@ public class NkTextUndoRecord extends Struct<NkTextUndoRecord> {
         CHAR_STORAGE;
 
     static {
-        Layout layout = __struct(
+        var layout = __struct(
             __member(4),
             __member(2),
             __member(2),
@@ -71,7 +71,8 @@ public class NkTextUndoRecord extends Struct<NkTextUndoRecord> {
      * <p>The created instance holds a strong reference to the container object.</p>
      */
     public NkTextUndoRecord(ByteBuffer container) {
-        super(memAddress(container), __checkContainer(container, SIZEOF));
+        __checkContainer(container, SIZEOF);
+        super(memAddress(container), container);
     }
 
     @Override
@@ -115,13 +116,13 @@ public class NkTextUndoRecord extends Struct<NkTextUndoRecord> {
 
     // -----------------------------------
 
-    /** Unsafe version of {@link #where}. */
+    /** Unsafe version of {@link #where() where}. */
     public static int nwhere(long struct) { return memGetInt(struct + NkTextUndoRecord.WHERE); }
-    /** Unsafe version of {@link #insert_length}. */
+    /** Unsafe version of {@link #insert_length() insert_length}. */
     public static short ninsert_length(long struct) { return memGetShort(struct + NkTextUndoRecord.INSERT_LENGTH); }
-    /** Unsafe version of {@link #delete_length}. */
+    /** Unsafe version of {@link #delete_length() delete_length}. */
     public static short ndelete_length(long struct) { return memGetShort(struct + NkTextUndoRecord.DELETE_LENGTH); }
-    /** Unsafe version of {@link #char_storage}. */
+    /** Unsafe version of {@link #char_storage() char_storage}. */
     public static short nchar_storage(long struct) { return memGetShort(struct + NkTextUndoRecord.CHAR_STORAGE); }
 
     // -----------------------------------

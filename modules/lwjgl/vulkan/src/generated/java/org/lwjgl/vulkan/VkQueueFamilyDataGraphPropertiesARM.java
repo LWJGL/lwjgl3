@@ -13,7 +13,6 @@ import org.lwjgl.*;
 import org.lwjgl.system.*;
 
 import static org.lwjgl.system.MemoryUtil.*;
-import static org.lwjgl.system.MemoryStack.*;
 
 /**
  * <pre><code>
@@ -43,7 +42,7 @@ public class VkQueueFamilyDataGraphPropertiesARM extends Struct<VkQueueFamilyDat
         VkPhysicalDeviceDataGraphProcessingEngineARM.createSafe(NULL);
         VkPhysicalDeviceDataGraphOperationSupportARM.createSafe(NULL);
 
-        Layout layout = __struct(
+        var layout = __struct(
             __member(4),
             __member(POINTER_SIZE),
             __member(VkPhysicalDeviceDataGraphProcessingEngineARM.SIZEOF, VkPhysicalDeviceDataGraphProcessingEngineARM.ALIGNOF),
@@ -75,18 +74,17 @@ public class VkQueueFamilyDataGraphPropertiesARM extends Struct<VkQueueFamilyDat
      * <p>The created instance holds a strong reference to the container object.</p>
      */
     public VkQueueFamilyDataGraphPropertiesARM(ByteBuffer container) {
-        super(memAddress(container), __checkContainer(container, SIZEOF));
+        __checkContainer(container, SIZEOF);
+        super(memAddress(container), container);
     }
 
     @Override
     public int sizeof() { return SIZEOF; }
 
     /** @return the value of the {@code sType} field. */
-    @NativeType("VkStructureType")
-    public int sType() { return nsType(address()); }
+    public @NativeType("VkStructureType") int sType() { return nsType(address()); }
     /** @return the value of the {@code pNext} field. */
-    @NativeType("void *")
-    public long pNext() { return npNext(address()); }
+    public @NativeType("void *") long pNext() { return npNext(address()); }
     /** @return a {@link VkPhysicalDeviceDataGraphProcessingEngineARM} view of the {@code engine} field. */
     public VkPhysicalDeviceDataGraphProcessingEngineARM engine() { return nengine(address()); }
     /** @return a {@link VkPhysicalDeviceDataGraphOperationSupportARM} view of the {@code operation} field. */
@@ -106,7 +104,6 @@ public class VkQueueFamilyDataGraphPropertiesARM extends Struct<VkQueueFamilyDat
     ) {
         sType(sType);
         pNext(pNext);
-
         return this;
     }
 
@@ -136,7 +133,7 @@ public class VkQueueFamilyDataGraphPropertiesARM extends Struct<VkQueueFamilyDat
 
     /** Returns a new {@code VkQueueFamilyDataGraphPropertiesARM} instance allocated with {@link BufferUtils}. */
     public static VkQueueFamilyDataGraphPropertiesARM create() {
-        ByteBuffer container = BufferUtils.createByteBuffer(SIZEOF);
+        var container = BufferUtils.createByteBuffer(SIZEOF);
         return new VkQueueFamilyDataGraphPropertiesARM(memAddress(container), container);
     }
 
@@ -174,7 +171,7 @@ public class VkQueueFamilyDataGraphPropertiesARM extends Struct<VkQueueFamilyDat
      * @param capacity the buffer capacity
      */
     public static VkQueueFamilyDataGraphPropertiesARM.Buffer create(int capacity) {
-        ByteBuffer container = __create(capacity, SIZEOF);
+        var container = __create(capacity, SIZEOF);
         return new Buffer(memAddress(container), container, -1, 0, capacity, capacity);
     }
 
@@ -233,13 +230,13 @@ public class VkQueueFamilyDataGraphPropertiesARM extends Struct<VkQueueFamilyDat
 
     // -----------------------------------
 
-    /** Unsafe version of {@link #sType}. */
+    /** Unsafe version of {@link #sType() sType}. */
     public static int nsType(long struct) { return memGetInt(struct + VkQueueFamilyDataGraphPropertiesARM.STYPE); }
-    /** Unsafe version of {@link #pNext}. */
+    /** Unsafe version of {@link #pNext() pNext}. */
     public static long npNext(long struct) { return memGetAddress(struct + VkQueueFamilyDataGraphPropertiesARM.PNEXT); }
-    /** Unsafe version of {@link #engine}. */
+    /** Unsafe version of {@link #engine() engine}. */
     public static VkPhysicalDeviceDataGraphProcessingEngineARM nengine(long struct) { return VkPhysicalDeviceDataGraphProcessingEngineARM.create(struct + VkQueueFamilyDataGraphPropertiesARM.ENGINE); }
-    /** Unsafe version of {@link #operation}. */
+    /** Unsafe version of {@link #operation() operation}. */
     public static VkPhysicalDeviceDataGraphOperationSupportARM noperation(long struct) { return VkPhysicalDeviceDataGraphOperationSupportARM.create(struct + VkQueueFamilyDataGraphPropertiesARM.OPERATION); }
 
     /** Unsafe version of {@link #sType(int) sType}. */
@@ -291,11 +288,9 @@ public class VkQueueFamilyDataGraphPropertiesARM extends Struct<VkQueueFamilyDat
         }
 
         /** @return the value of the {@code sType} field. */
-        @NativeType("VkStructureType")
-        public int sType() { return VkQueueFamilyDataGraphPropertiesARM.nsType(address()); }
+        public @NativeType("VkStructureType") int sType() { return VkQueueFamilyDataGraphPropertiesARM.nsType(address()); }
         /** @return the value of the {@code pNext} field. */
-        @NativeType("void *")
-        public long pNext() { return VkQueueFamilyDataGraphPropertiesARM.npNext(address()); }
+        public @NativeType("void *") long pNext() { return VkQueueFamilyDataGraphPropertiesARM.npNext(address()); }
         /** @return a {@link VkPhysicalDeviceDataGraphProcessingEngineARM} view of the {@code engine} field. */
         public VkPhysicalDeviceDataGraphProcessingEngineARM engine() { return VkQueueFamilyDataGraphPropertiesARM.nengine(address()); }
         /** @return a {@link VkPhysicalDeviceDataGraphOperationSupportARM} view of the {@code operation} field. */

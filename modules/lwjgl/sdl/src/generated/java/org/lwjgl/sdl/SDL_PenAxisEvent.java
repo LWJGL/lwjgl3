@@ -13,7 +13,6 @@ import org.lwjgl.*;
 import org.lwjgl.system.*;
 
 import static org.lwjgl.system.MemoryUtil.*;
-import static org.lwjgl.system.MemoryStack.*;
 
 /**
  * <pre>{@code
@@ -52,7 +51,7 @@ public class SDL_PenAxisEvent extends Struct<SDL_PenAxisEvent> implements Native
         VALUE;
 
     static {
-        Layout layout = __struct(
+        var layout = __struct(
             __member(4),
             __member(4),
             __member(8),
@@ -96,34 +95,29 @@ public class SDL_PenAxisEvent extends Struct<SDL_PenAxisEvent> implements Native
      * <p>The created instance holds a strong reference to the container object.</p>
      */
     public SDL_PenAxisEvent(ByteBuffer container) {
-        super(memAddress(container), __checkContainer(container, SIZEOF));
+        __checkContainer(container, SIZEOF);
+        super(memAddress(container), container);
     }
 
     @Override
     public int sizeof() { return SIZEOF; }
 
     /** @return the value of the {@code type} field. */
-    @NativeType("SDL_EventType")
-    public int type() { return ntype(address()); }
+    public @NativeType("SDL_EventType") int type() { return ntype(address()); }
     /** @return the value of the {@code timestamp} field. */
-    @NativeType("Uint64")
-    public long timestamp() { return ntimestamp(address()); }
+    public @NativeType("Uint64") long timestamp() { return ntimestamp(address()); }
     /** @return the value of the {@code windowID} field. */
-    @NativeType("SDL_WindowID")
-    public int windowID() { return nwindowID(address()); }
+    public @NativeType("SDL_WindowID") int windowID() { return nwindowID(address()); }
     /** @return the value of the {@code which} field. */
-    @NativeType("SDL_PenID")
-    public int which() { return nwhich(address()); }
+    public @NativeType("SDL_PenID") int which() { return nwhich(address()); }
     /** @return the value of the {@code pen_state} field. */
-    @NativeType("SDL_PenInputFlags")
-    public int pen_state() { return npen_state(address()); }
+    public @NativeType("SDL_PenInputFlags") int pen_state() { return npen_state(address()); }
     /** @return the value of the {@code x} field. */
     public float x() { return nx(address()); }
     /** @return the value of the {@code y} field. */
     public float y() { return ny(address()); }
     /** @return the value of the {@code axis} field. */
-    @NativeType("SDL_PenAxis")
-    public int axis() { return naxis(address()); }
+    public @NativeType("SDL_PenAxis") int axis() { return naxis(address()); }
     /** @return the value of the {@code value} field. */
     public float value() { return nvalue(address()); }
 
@@ -167,7 +161,6 @@ public class SDL_PenAxisEvent extends Struct<SDL_PenAxisEvent> implements Native
         y(y);
         axis(axis);
         value(value);
-
         return this;
     }
 
@@ -197,7 +190,7 @@ public class SDL_PenAxisEvent extends Struct<SDL_PenAxisEvent> implements Native
 
     /** Returns a new {@code SDL_PenAxisEvent} instance allocated with {@link BufferUtils}. */
     public static SDL_PenAxisEvent create() {
-        ByteBuffer container = BufferUtils.createByteBuffer(SIZEOF);
+        var container = BufferUtils.createByteBuffer(SIZEOF);
         return new SDL_PenAxisEvent(memAddress(container), container);
     }
 
@@ -235,7 +228,7 @@ public class SDL_PenAxisEvent extends Struct<SDL_PenAxisEvent> implements Native
      * @param capacity the buffer capacity
      */
     public static SDL_PenAxisEvent.Buffer create(int capacity) {
-        ByteBuffer container = __create(capacity, SIZEOF);
+        var container = __create(capacity, SIZEOF);
         return new Buffer(memAddress(container), container, -1, 0, capacity, capacity);
     }
 
@@ -294,24 +287,24 @@ public class SDL_PenAxisEvent extends Struct<SDL_PenAxisEvent> implements Native
 
     // -----------------------------------
 
-    /** Unsafe version of {@link #type}. */
+    /** Unsafe version of {@link #type() type}. */
     public static int ntype(long struct) { return memGetInt(struct + SDL_PenAxisEvent.TYPE); }
     static int nreserved(long struct) { return memGetInt(struct + SDL_PenAxisEvent.RESERVED); }
-    /** Unsafe version of {@link #timestamp}. */
+    /** Unsafe version of {@link #timestamp() timestamp}. */
     public static long ntimestamp(long struct) { return memGetLong(struct + SDL_PenAxisEvent.TIMESTAMP); }
-    /** Unsafe version of {@link #windowID}. */
+    /** Unsafe version of {@link #windowID() windowID}. */
     public static int nwindowID(long struct) { return memGetInt(struct + SDL_PenAxisEvent.WINDOWID); }
-    /** Unsafe version of {@link #which}. */
+    /** Unsafe version of {@link #which() which}. */
     public static int nwhich(long struct) { return memGetInt(struct + SDL_PenAxisEvent.WHICH); }
-    /** Unsafe version of {@link #pen_state}. */
+    /** Unsafe version of {@link #pen_state() pen_state}. */
     public static int npen_state(long struct) { return memGetInt(struct + SDL_PenAxisEvent.PEN_STATE); }
-    /** Unsafe version of {@link #x}. */
+    /** Unsafe version of {@link #x() x}. */
     public static float nx(long struct) { return memGetFloat(struct + SDL_PenAxisEvent.X); }
-    /** Unsafe version of {@link #y}. */
+    /** Unsafe version of {@link #y() y}. */
     public static float ny(long struct) { return memGetFloat(struct + SDL_PenAxisEvent.Y); }
-    /** Unsafe version of {@link #axis}. */
+    /** Unsafe version of {@link #axis() axis}. */
     public static int naxis(long struct) { return memGetInt(struct + SDL_PenAxisEvent.AXIS); }
-    /** Unsafe version of {@link #value}. */
+    /** Unsafe version of {@link #value() value}. */
     public static float nvalue(long struct) { return memGetFloat(struct + SDL_PenAxisEvent.VALUE); }
 
     /** Unsafe version of {@link #type(int) type}. */
@@ -378,27 +371,21 @@ public class SDL_PenAxisEvent extends Struct<SDL_PenAxisEvent> implements Native
         }
 
         /** @return the value of the {@code type} field. */
-        @NativeType("SDL_EventType")
-        public int type() { return SDL_PenAxisEvent.ntype(address()); }
+        public @NativeType("SDL_EventType") int type() { return SDL_PenAxisEvent.ntype(address()); }
         /** @return the value of the {@code timestamp} field. */
-        @NativeType("Uint64")
-        public long timestamp() { return SDL_PenAxisEvent.ntimestamp(address()); }
+        public @NativeType("Uint64") long timestamp() { return SDL_PenAxisEvent.ntimestamp(address()); }
         /** @return the value of the {@code windowID} field. */
-        @NativeType("SDL_WindowID")
-        public int windowID() { return SDL_PenAxisEvent.nwindowID(address()); }
+        public @NativeType("SDL_WindowID") int windowID() { return SDL_PenAxisEvent.nwindowID(address()); }
         /** @return the value of the {@code which} field. */
-        @NativeType("SDL_PenID")
-        public int which() { return SDL_PenAxisEvent.nwhich(address()); }
+        public @NativeType("SDL_PenID") int which() { return SDL_PenAxisEvent.nwhich(address()); }
         /** @return the value of the {@code pen_state} field. */
-        @NativeType("SDL_PenInputFlags")
-        public int pen_state() { return SDL_PenAxisEvent.npen_state(address()); }
+        public @NativeType("SDL_PenInputFlags") int pen_state() { return SDL_PenAxisEvent.npen_state(address()); }
         /** @return the value of the {@code x} field. */
         public float x() { return SDL_PenAxisEvent.nx(address()); }
         /** @return the value of the {@code y} field. */
         public float y() { return SDL_PenAxisEvent.ny(address()); }
         /** @return the value of the {@code axis} field. */
-        @NativeType("SDL_PenAxis")
-        public int axis() { return SDL_PenAxisEvent.naxis(address()); }
+        public @NativeType("SDL_PenAxis") int axis() { return SDL_PenAxisEvent.naxis(address()); }
         /** @return the value of the {@code value} field. */
         public float value() { return SDL_PenAxisEvent.nvalue(address()); }
 

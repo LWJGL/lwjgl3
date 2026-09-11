@@ -13,7 +13,6 @@ import org.lwjgl.*;
 import org.lwjgl.system.*;
 
 import static org.lwjgl.system.MemoryUtil.*;
-import static org.lwjgl.system.MemoryStack.*;
 
 /**
  * <pre>{@code
@@ -38,7 +37,7 @@ public class SDL_GPUIndirectDispatchCommand extends Struct<SDL_GPUIndirectDispat
         GROUPCOUNT_Z;
 
     static {
-        Layout layout = __struct(
+        var layout = __struct(
             __member(4),
             __member(4),
             __member(4)
@@ -68,21 +67,19 @@ public class SDL_GPUIndirectDispatchCommand extends Struct<SDL_GPUIndirectDispat
      * <p>The created instance holds a strong reference to the container object.</p>
      */
     public SDL_GPUIndirectDispatchCommand(ByteBuffer container) {
-        super(memAddress(container), __checkContainer(container, SIZEOF));
+        __checkContainer(container, SIZEOF);
+        super(memAddress(container), container);
     }
 
     @Override
     public int sizeof() { return SIZEOF; }
 
     /** @return the value of the {@code groupcount_x} field. */
-    @NativeType("Uint32")
-    public int groupcount_x() { return ngroupcount_x(address()); }
+    public @NativeType("Uint32") int groupcount_x() { return ngroupcount_x(address()); }
     /** @return the value of the {@code groupcount_y} field. */
-    @NativeType("Uint32")
-    public int groupcount_y() { return ngroupcount_y(address()); }
+    public @NativeType("Uint32") int groupcount_y() { return ngroupcount_y(address()); }
     /** @return the value of the {@code groupcount_z} field. */
-    @NativeType("Uint32")
-    public int groupcount_z() { return ngroupcount_z(address()); }
+    public @NativeType("Uint32") int groupcount_z() { return ngroupcount_z(address()); }
 
     /** Sets the specified value to the {@code groupcount_x} field. */
     public SDL_GPUIndirectDispatchCommand groupcount_x(@NativeType("Uint32") int value) { ngroupcount_x(address(), value); return this; }
@@ -100,7 +97,6 @@ public class SDL_GPUIndirectDispatchCommand extends Struct<SDL_GPUIndirectDispat
         groupcount_x(groupcount_x);
         groupcount_y(groupcount_y);
         groupcount_z(groupcount_z);
-
         return this;
     }
 
@@ -130,7 +126,7 @@ public class SDL_GPUIndirectDispatchCommand extends Struct<SDL_GPUIndirectDispat
 
     /** Returns a new {@code SDL_GPUIndirectDispatchCommand} instance allocated with {@link BufferUtils}. */
     public static SDL_GPUIndirectDispatchCommand create() {
-        ByteBuffer container = BufferUtils.createByteBuffer(SIZEOF);
+        var container = BufferUtils.createByteBuffer(SIZEOF);
         return new SDL_GPUIndirectDispatchCommand(memAddress(container), container);
     }
 
@@ -168,7 +164,7 @@ public class SDL_GPUIndirectDispatchCommand extends Struct<SDL_GPUIndirectDispat
      * @param capacity the buffer capacity
      */
     public static SDL_GPUIndirectDispatchCommand.Buffer create(int capacity) {
-        ByteBuffer container = __create(capacity, SIZEOF);
+        var container = __create(capacity, SIZEOF);
         return new Buffer(memAddress(container), container, -1, 0, capacity, capacity);
     }
 
@@ -227,11 +223,11 @@ public class SDL_GPUIndirectDispatchCommand extends Struct<SDL_GPUIndirectDispat
 
     // -----------------------------------
 
-    /** Unsafe version of {@link #groupcount_x}. */
+    /** Unsafe version of {@link #groupcount_x() groupcount_x}. */
     public static int ngroupcount_x(long struct) { return memGetInt(struct + SDL_GPUIndirectDispatchCommand.GROUPCOUNT_X); }
-    /** Unsafe version of {@link #groupcount_y}. */
+    /** Unsafe version of {@link #groupcount_y() groupcount_y}. */
     public static int ngroupcount_y(long struct) { return memGetInt(struct + SDL_GPUIndirectDispatchCommand.GROUPCOUNT_Y); }
-    /** Unsafe version of {@link #groupcount_z}. */
+    /** Unsafe version of {@link #groupcount_z() groupcount_z}. */
     public static int ngroupcount_z(long struct) { return memGetInt(struct + SDL_GPUIndirectDispatchCommand.GROUPCOUNT_Z); }
 
     /** Unsafe version of {@link #groupcount_x(int) groupcount_x}. */
@@ -285,14 +281,11 @@ public class SDL_GPUIndirectDispatchCommand extends Struct<SDL_GPUIndirectDispat
         }
 
         /** @return the value of the {@code groupcount_x} field. */
-        @NativeType("Uint32")
-        public int groupcount_x() { return SDL_GPUIndirectDispatchCommand.ngroupcount_x(address()); }
+        public @NativeType("Uint32") int groupcount_x() { return SDL_GPUIndirectDispatchCommand.ngroupcount_x(address()); }
         /** @return the value of the {@code groupcount_y} field. */
-        @NativeType("Uint32")
-        public int groupcount_y() { return SDL_GPUIndirectDispatchCommand.ngroupcount_y(address()); }
+        public @NativeType("Uint32") int groupcount_y() { return SDL_GPUIndirectDispatchCommand.ngroupcount_y(address()); }
         /** @return the value of the {@code groupcount_z} field. */
-        @NativeType("Uint32")
-        public int groupcount_z() { return SDL_GPUIndirectDispatchCommand.ngroupcount_z(address()); }
+        public @NativeType("Uint32") int groupcount_z() { return SDL_GPUIndirectDispatchCommand.ngroupcount_z(address()); }
 
         /** Sets the specified value to the {@code groupcount_x} field. */
         public SDL_GPUIndirectDispatchCommand.Buffer groupcount_x(@NativeType("Uint32") int value) { SDL_GPUIndirectDispatchCommand.ngroupcount_x(address(), value); return this; }

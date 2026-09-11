@@ -8,41 +8,31 @@ package org.lwjgl.util.vma;
 import org.jspecify.annotations.*;
 
 import org.lwjgl.system.*;
+import org.lwjgl.system.ffm.*;
 
 import static org.lwjgl.system.MemoryUtil.*;
+import static org.lwjgl.system.ffm.FFM.*;
 
 /** Callback function: {@link #invoke PFN_vmaCheckDefragmentationBreakFunction} */
-public abstract class VmaCheckDefragmentationBreakFunction extends Callback implements VmaCheckDefragmentationBreakFunctionI {
+@FunctionalInterface
+@NativeType("PFN_vmaCheckDefragmentationBreakFunction")
+public interface VmaCheckDefragmentationBreakFunction extends Callback {
 
-    /**
-     * Creates a {@code VmaCheckDefragmentationBreakFunction} instance from the specified function pointer.
-     *
-     * @return the new {@code VmaCheckDefragmentationBreakFunction}
-     */
-    public static VmaCheckDefragmentationBreakFunction create(long functionPointer) { return create(Callback.get(functionPointer), functionPointer); }
+    UpcallBinder<VmaCheckDefragmentationBreakFunction> $ = ffmUpcall(VmaCheckDefragmentationBreakFunction.class, Vma.LazyInit.BINDER_CONFIG);
+
+    @Override
+    default UpcallBinder<VmaCheckDefragmentationBreakFunction> binder() { return $; }
+
+    /** Creates a {@code VmaCheckDefragmentationBreakFunction} instance from the specified function pointer. */
+    static VmaCheckDefragmentationBreakFunction create(long functionPointer) { return $.container(Upcalls.get(functionPointer), functionPointer); }
 
     /** Like {@link #create(long) create}, but returns {@code null} if {@code functionPointer} is {@code NULL}. */
-    public static @Nullable VmaCheckDefragmentationBreakFunction createSafe(long functionPointer) { return functionPointer == NULL ? null : create(functionPointer); }
+    static @Nullable VmaCheckDefragmentationBreakFunction createSafe(long functionPointer) { return functionPointer == NULL ? null : create(functionPointer); }
 
-    /** Creates a {@code VmaCheckDefragmentationBreakFunction} instance that delegates to the specified {@code VmaCheckDefragmentationBreakFunctionI} instance. */
-    public static VmaCheckDefragmentationBreakFunction create(VmaCheckDefragmentationBreakFunctionI instance) { return create(instance, instance.address()); }
+    /** Creates a {@code VmaCheckDefragmentationBreakFunction} instance that delegates to the specified callback. */
+    static VmaCheckDefragmentationBreakFunction create(VmaCheckDefragmentationBreakFunction instance) { return $.container(instance, instance.address()); }
 
-    private static VmaCheckDefragmentationBreakFunction create(VmaCheckDefragmentationBreakFunctionI instance, long functionPointer) {
-        return instance instanceof VmaCheckDefragmentationBreakFunction
-            ? (VmaCheckDefragmentationBreakFunction)instance
-            : new VmaCheckDefragmentationBreakFunction(functionPointer) {
-                @Override public int invoke(long pUserData) {
-                    return instance.invoke(pUserData);
-                }
-            };
-    }
-
-    protected VmaCheckDefragmentationBreakFunction() {
-        super(DESCRIPTOR);
-    }
-
-    VmaCheckDefragmentationBreakFunction(long functionPointer) {
-        super(functionPointer);
-    }
+    /** {@code VkBool32 (* PFN_vmaCheckDefragmentationBreakFunction) (void * pUserData)} */
+    @NativeType("VkBool32") int invoke(@FFMPointer @NativeType("void *") long pUserData);
 
 }

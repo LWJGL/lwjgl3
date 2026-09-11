@@ -13,7 +13,6 @@ import org.lwjgl.*;
 import org.lwjgl.system.*;
 
 import static org.lwjgl.system.MemoryUtil.*;
-import static org.lwjgl.system.MemoryStack.*;
 
 /**
  * <pre><code>
@@ -70,7 +69,7 @@ public class VkSwapchainCreateInfoKHR extends Struct<VkSwapchainCreateInfoKHR> i
     static {
         VkExtent2D.createSafe(NULL);
 
-        Layout layout = __struct(
+        var layout = __struct(
             __member(4),
             __member(POINTER_SIZE),
             __member(4),
@@ -130,65 +129,49 @@ public class VkSwapchainCreateInfoKHR extends Struct<VkSwapchainCreateInfoKHR> i
      * <p>The created instance holds a strong reference to the container object.</p>
      */
     public VkSwapchainCreateInfoKHR(ByteBuffer container) {
-        super(memAddress(container), __checkContainer(container, SIZEOF));
+        __checkContainer(container, SIZEOF);
+        super(memAddress(container), container);
     }
 
     @Override
     public int sizeof() { return SIZEOF; }
 
     /** @return the value of the {@code sType} field. */
-    @NativeType("VkStructureType")
-    public int sType() { return nsType(address()); }
+    public @NativeType("VkStructureType") int sType() { return nsType(address()); }
     /** @return the value of the {@code pNext} field. */
-    @NativeType("void const *")
-    public long pNext() { return npNext(address()); }
+    public @NativeType("void const *") long pNext() { return npNext(address()); }
     /** @return the value of the {@code flags} field. */
-    @NativeType("VkSwapchainCreateFlagsKHR")
-    public int flags() { return nflags(address()); }
+    public @NativeType("VkSwapchainCreateFlagsKHR") int flags() { return nflags(address()); }
     /** @return the value of the {@code surface} field. */
-    @NativeType("VkSurfaceKHR")
-    public long surface() { return nsurface(address()); }
+    public @NativeType("VkSurfaceKHR") long surface() { return nsurface(address()); }
     /** @return the value of the {@code minImageCount} field. */
-    @NativeType("uint32_t")
-    public int minImageCount() { return nminImageCount(address()); }
+    public @NativeType("uint32_t") int minImageCount() { return nminImageCount(address()); }
     /** @return the value of the {@code imageFormat} field. */
-    @NativeType("VkFormat")
-    public int imageFormat() { return nimageFormat(address()); }
+    public @NativeType("VkFormat") int imageFormat() { return nimageFormat(address()); }
     /** @return the value of the {@code imageColorSpace} field. */
-    @NativeType("VkColorSpaceKHR")
-    public int imageColorSpace() { return nimageColorSpace(address()); }
+    public @NativeType("VkColorSpaceKHR") int imageColorSpace() { return nimageColorSpace(address()); }
     /** @return a {@link VkExtent2D} view of the {@code imageExtent} field. */
     public VkExtent2D imageExtent() { return nimageExtent(address()); }
     /** @return the value of the {@code imageArrayLayers} field. */
-    @NativeType("uint32_t")
-    public int imageArrayLayers() { return nimageArrayLayers(address()); }
+    public @NativeType("uint32_t") int imageArrayLayers() { return nimageArrayLayers(address()); }
     /** @return the value of the {@code imageUsage} field. */
-    @NativeType("VkImageUsageFlags")
-    public int imageUsage() { return nimageUsage(address()); }
+    public @NativeType("VkImageUsageFlags") int imageUsage() { return nimageUsage(address()); }
     /** @return the value of the {@code imageSharingMode} field. */
-    @NativeType("VkSharingMode")
-    public int imageSharingMode() { return nimageSharingMode(address()); }
+    public @NativeType("VkSharingMode") int imageSharingMode() { return nimageSharingMode(address()); }
     /** @return the value of the {@code queueFamilyIndexCount} field. */
-    @NativeType("uint32_t")
-    public int queueFamilyIndexCount() { return nqueueFamilyIndexCount(address()); }
+    public @NativeType("uint32_t") int queueFamilyIndexCount() { return nqueueFamilyIndexCount(address()); }
     /** @return a {@link IntBuffer} view of the data pointed to by the {@code pQueueFamilyIndices} field. */
-    @NativeType("uint32_t const *")
-    public @Nullable IntBuffer pQueueFamilyIndices() { return npQueueFamilyIndices(address()); }
+    public @Nullable @NativeType("uint32_t const *") IntBuffer pQueueFamilyIndices() { return npQueueFamilyIndices(address()); }
     /** @return the value of the {@code preTransform} field. */
-    @NativeType("VkSurfaceTransformFlagBitsKHR")
-    public int preTransform() { return npreTransform(address()); }
+    public @NativeType("VkSurfaceTransformFlagBitsKHR") int preTransform() { return npreTransform(address()); }
     /** @return the value of the {@code compositeAlpha} field. */
-    @NativeType("VkCompositeAlphaFlagBitsKHR")
-    public int compositeAlpha() { return ncompositeAlpha(address()); }
+    public @NativeType("VkCompositeAlphaFlagBitsKHR") int compositeAlpha() { return ncompositeAlpha(address()); }
     /** @return the value of the {@code presentMode} field. */
-    @NativeType("VkPresentModeKHR")
-    public int presentMode() { return npresentMode(address()); }
+    public @NativeType("VkPresentModeKHR") int presentMode() { return npresentMode(address()); }
     /** @return the value of the {@code clipped} field. */
-    @NativeType("VkBool32")
-    public boolean clipped() { return nclipped(address()) != 0; }
+    public @NativeType("VkBool32") boolean clipped() { return nclipped(address()) != 0; }
     /** @return the value of the {@code oldSwapchain} field. */
-    @NativeType("VkSwapchainKHR")
-    public long oldSwapchain() { return noldSwapchain(address()); }
+    public @NativeType("VkSwapchainKHR") long oldSwapchain() { return noldSwapchain(address()); }
 
     /** Sets the specified value to the {@code sType} field. */
     public VkSwapchainCreateInfoKHR sType(@NativeType("VkStructureType") int value) { nsType(address(), value); return this; }
@@ -300,7 +283,6 @@ public class VkSwapchainCreateInfoKHR extends Struct<VkSwapchainCreateInfoKHR> i
         presentMode(presentMode);
         clipped(clipped);
         oldSwapchain(oldSwapchain);
-
         return this;
     }
 
@@ -330,7 +312,7 @@ public class VkSwapchainCreateInfoKHR extends Struct<VkSwapchainCreateInfoKHR> i
 
     /** Returns a new {@code VkSwapchainCreateInfoKHR} instance allocated with {@link BufferUtils}. */
     public static VkSwapchainCreateInfoKHR create() {
-        ByteBuffer container = BufferUtils.createByteBuffer(SIZEOF);
+        var container = BufferUtils.createByteBuffer(SIZEOF);
         return new VkSwapchainCreateInfoKHR(memAddress(container), container);
     }
 
@@ -368,7 +350,7 @@ public class VkSwapchainCreateInfoKHR extends Struct<VkSwapchainCreateInfoKHR> i
      * @param capacity the buffer capacity
      */
     public static VkSwapchainCreateInfoKHR.Buffer create(int capacity) {
-        ByteBuffer container = __create(capacity, SIZEOF);
+        var container = __create(capacity, SIZEOF);
         return new Buffer(memAddress(container), container, -1, 0, capacity, capacity);
     }
 
@@ -427,41 +409,41 @@ public class VkSwapchainCreateInfoKHR extends Struct<VkSwapchainCreateInfoKHR> i
 
     // -----------------------------------
 
-    /** Unsafe version of {@link #sType}. */
+    /** Unsafe version of {@link #sType() sType}. */
     public static int nsType(long struct) { return memGetInt(struct + VkSwapchainCreateInfoKHR.STYPE); }
-    /** Unsafe version of {@link #pNext}. */
+    /** Unsafe version of {@link #pNext() pNext}. */
     public static long npNext(long struct) { return memGetAddress(struct + VkSwapchainCreateInfoKHR.PNEXT); }
-    /** Unsafe version of {@link #flags}. */
+    /** Unsafe version of {@link #flags() flags}. */
     public static int nflags(long struct) { return memGetInt(struct + VkSwapchainCreateInfoKHR.FLAGS); }
-    /** Unsafe version of {@link #surface}. */
+    /** Unsafe version of {@link #surface() surface}. */
     public static long nsurface(long struct) { return memGetLong(struct + VkSwapchainCreateInfoKHR.SURFACE); }
-    /** Unsafe version of {@link #minImageCount}. */
+    /** Unsafe version of {@link #minImageCount() minImageCount}. */
     public static int nminImageCount(long struct) { return memGetInt(struct + VkSwapchainCreateInfoKHR.MINIMAGECOUNT); }
-    /** Unsafe version of {@link #imageFormat}. */
+    /** Unsafe version of {@link #imageFormat() imageFormat}. */
     public static int nimageFormat(long struct) { return memGetInt(struct + VkSwapchainCreateInfoKHR.IMAGEFORMAT); }
-    /** Unsafe version of {@link #imageColorSpace}. */
+    /** Unsafe version of {@link #imageColorSpace() imageColorSpace}. */
     public static int nimageColorSpace(long struct) { return memGetInt(struct + VkSwapchainCreateInfoKHR.IMAGECOLORSPACE); }
-    /** Unsafe version of {@link #imageExtent}. */
+    /** Unsafe version of {@link #imageExtent() imageExtent}. */
     public static VkExtent2D nimageExtent(long struct) { return VkExtent2D.create(struct + VkSwapchainCreateInfoKHR.IMAGEEXTENT); }
-    /** Unsafe version of {@link #imageArrayLayers}. */
+    /** Unsafe version of {@link #imageArrayLayers() imageArrayLayers}. */
     public static int nimageArrayLayers(long struct) { return memGetInt(struct + VkSwapchainCreateInfoKHR.IMAGEARRAYLAYERS); }
-    /** Unsafe version of {@link #imageUsage}. */
+    /** Unsafe version of {@link #imageUsage() imageUsage}. */
     public static int nimageUsage(long struct) { return memGetInt(struct + VkSwapchainCreateInfoKHR.IMAGEUSAGE); }
-    /** Unsafe version of {@link #imageSharingMode}. */
+    /** Unsafe version of {@link #imageSharingMode() imageSharingMode}. */
     public static int nimageSharingMode(long struct) { return memGetInt(struct + VkSwapchainCreateInfoKHR.IMAGESHARINGMODE); }
-    /** Unsafe version of {@link #queueFamilyIndexCount}. */
+    /** Unsafe version of {@link #queueFamilyIndexCount() queueFamilyIndexCount}. */
     public static int nqueueFamilyIndexCount(long struct) { return memGetInt(struct + VkSwapchainCreateInfoKHR.QUEUEFAMILYINDEXCOUNT); }
     /** Unsafe version of {@link #pQueueFamilyIndices() pQueueFamilyIndices}. */
     public static @Nullable IntBuffer npQueueFamilyIndices(long struct) { return memIntBufferSafe(memGetAddress(struct + VkSwapchainCreateInfoKHR.PQUEUEFAMILYINDICES), nqueueFamilyIndexCount(struct)); }
-    /** Unsafe version of {@link #preTransform}. */
+    /** Unsafe version of {@link #preTransform() preTransform}. */
     public static int npreTransform(long struct) { return memGetInt(struct + VkSwapchainCreateInfoKHR.PRETRANSFORM); }
-    /** Unsafe version of {@link #compositeAlpha}. */
+    /** Unsafe version of {@link #compositeAlpha() compositeAlpha}. */
     public static int ncompositeAlpha(long struct) { return memGetInt(struct + VkSwapchainCreateInfoKHR.COMPOSITEALPHA); }
-    /** Unsafe version of {@link #presentMode}. */
+    /** Unsafe version of {@link #presentMode() presentMode}. */
     public static int npresentMode(long struct) { return memGetInt(struct + VkSwapchainCreateInfoKHR.PRESENTMODE); }
-    /** Unsafe version of {@link #clipped}. */
+    /** Unsafe version of {@link #clipped() clipped}. */
     public static int nclipped(long struct) { return memGetInt(struct + VkSwapchainCreateInfoKHR.CLIPPED); }
-    /** Unsafe version of {@link #oldSwapchain}. */
+    /** Unsafe version of {@link #oldSwapchain() oldSwapchain}. */
     public static long noldSwapchain(long struct) { return memGetLong(struct + VkSwapchainCreateInfoKHR.OLDSWAPCHAIN); }
 
     /** Unsafe version of {@link #sType(int) sType}. */
@@ -489,7 +471,12 @@ public class VkSwapchainCreateInfoKHR extends Struct<VkSwapchainCreateInfoKHR> i
     /** Sets the specified value to the {@code queueFamilyIndexCount} field of the specified {@code struct}. */
     public static void nqueueFamilyIndexCount(long struct, int value) { memPutInt(struct + VkSwapchainCreateInfoKHR.QUEUEFAMILYINDEXCOUNT, value); }
     /** Unsafe version of {@link #pQueueFamilyIndices(IntBuffer) pQueueFamilyIndices}. */
-    public static void npQueueFamilyIndices(long struct, @Nullable IntBuffer value) { memPutAddress(struct + VkSwapchainCreateInfoKHR.PQUEUEFAMILYINDICES, memAddressSafe(value)); if (value != null) { nqueueFamilyIndexCount(struct, value.remaining()); } }
+    public static void npQueueFamilyIndices(long struct, @Nullable IntBuffer value) {
+        memPutAddress(struct + VkSwapchainCreateInfoKHR.PQUEUEFAMILYINDICES, memAddressSafe(value));
+        if (value != null) {
+            nqueueFamilyIndexCount(struct, value.remaining());
+        }
+    }
     /** Unsafe version of {@link #preTransform(int) preTransform}. */
     public static void npreTransform(long struct, int value) { memPutInt(struct + VkSwapchainCreateInfoKHR.PRETRANSFORM, value); }
     /** Unsafe version of {@link #compositeAlpha(int) compositeAlpha}. */
@@ -545,58 +532,41 @@ public class VkSwapchainCreateInfoKHR extends Struct<VkSwapchainCreateInfoKHR> i
         }
 
         /** @return the value of the {@code sType} field. */
-        @NativeType("VkStructureType")
-        public int sType() { return VkSwapchainCreateInfoKHR.nsType(address()); }
+        public @NativeType("VkStructureType") int sType() { return VkSwapchainCreateInfoKHR.nsType(address()); }
         /** @return the value of the {@code pNext} field. */
-        @NativeType("void const *")
-        public long pNext() { return VkSwapchainCreateInfoKHR.npNext(address()); }
+        public @NativeType("void const *") long pNext() { return VkSwapchainCreateInfoKHR.npNext(address()); }
         /** @return the value of the {@code flags} field. */
-        @NativeType("VkSwapchainCreateFlagsKHR")
-        public int flags() { return VkSwapchainCreateInfoKHR.nflags(address()); }
+        public @NativeType("VkSwapchainCreateFlagsKHR") int flags() { return VkSwapchainCreateInfoKHR.nflags(address()); }
         /** @return the value of the {@code surface} field. */
-        @NativeType("VkSurfaceKHR")
-        public long surface() { return VkSwapchainCreateInfoKHR.nsurface(address()); }
+        public @NativeType("VkSurfaceKHR") long surface() { return VkSwapchainCreateInfoKHR.nsurface(address()); }
         /** @return the value of the {@code minImageCount} field. */
-        @NativeType("uint32_t")
-        public int minImageCount() { return VkSwapchainCreateInfoKHR.nminImageCount(address()); }
+        public @NativeType("uint32_t") int minImageCount() { return VkSwapchainCreateInfoKHR.nminImageCount(address()); }
         /** @return the value of the {@code imageFormat} field. */
-        @NativeType("VkFormat")
-        public int imageFormat() { return VkSwapchainCreateInfoKHR.nimageFormat(address()); }
+        public @NativeType("VkFormat") int imageFormat() { return VkSwapchainCreateInfoKHR.nimageFormat(address()); }
         /** @return the value of the {@code imageColorSpace} field. */
-        @NativeType("VkColorSpaceKHR")
-        public int imageColorSpace() { return VkSwapchainCreateInfoKHR.nimageColorSpace(address()); }
+        public @NativeType("VkColorSpaceKHR") int imageColorSpace() { return VkSwapchainCreateInfoKHR.nimageColorSpace(address()); }
         /** @return a {@link VkExtent2D} view of the {@code imageExtent} field. */
         public VkExtent2D imageExtent() { return VkSwapchainCreateInfoKHR.nimageExtent(address()); }
         /** @return the value of the {@code imageArrayLayers} field. */
-        @NativeType("uint32_t")
-        public int imageArrayLayers() { return VkSwapchainCreateInfoKHR.nimageArrayLayers(address()); }
+        public @NativeType("uint32_t") int imageArrayLayers() { return VkSwapchainCreateInfoKHR.nimageArrayLayers(address()); }
         /** @return the value of the {@code imageUsage} field. */
-        @NativeType("VkImageUsageFlags")
-        public int imageUsage() { return VkSwapchainCreateInfoKHR.nimageUsage(address()); }
+        public @NativeType("VkImageUsageFlags") int imageUsage() { return VkSwapchainCreateInfoKHR.nimageUsage(address()); }
         /** @return the value of the {@code imageSharingMode} field. */
-        @NativeType("VkSharingMode")
-        public int imageSharingMode() { return VkSwapchainCreateInfoKHR.nimageSharingMode(address()); }
+        public @NativeType("VkSharingMode") int imageSharingMode() { return VkSwapchainCreateInfoKHR.nimageSharingMode(address()); }
         /** @return the value of the {@code queueFamilyIndexCount} field. */
-        @NativeType("uint32_t")
-        public int queueFamilyIndexCount() { return VkSwapchainCreateInfoKHR.nqueueFamilyIndexCount(address()); }
+        public @NativeType("uint32_t") int queueFamilyIndexCount() { return VkSwapchainCreateInfoKHR.nqueueFamilyIndexCount(address()); }
         /** @return a {@link IntBuffer} view of the data pointed to by the {@code pQueueFamilyIndices} field. */
-        @NativeType("uint32_t const *")
-        public @Nullable IntBuffer pQueueFamilyIndices() { return VkSwapchainCreateInfoKHR.npQueueFamilyIndices(address()); }
+        public @Nullable @NativeType("uint32_t const *") IntBuffer pQueueFamilyIndices() { return VkSwapchainCreateInfoKHR.npQueueFamilyIndices(address()); }
         /** @return the value of the {@code preTransform} field. */
-        @NativeType("VkSurfaceTransformFlagBitsKHR")
-        public int preTransform() { return VkSwapchainCreateInfoKHR.npreTransform(address()); }
+        public @NativeType("VkSurfaceTransformFlagBitsKHR") int preTransform() { return VkSwapchainCreateInfoKHR.npreTransform(address()); }
         /** @return the value of the {@code compositeAlpha} field. */
-        @NativeType("VkCompositeAlphaFlagBitsKHR")
-        public int compositeAlpha() { return VkSwapchainCreateInfoKHR.ncompositeAlpha(address()); }
+        public @NativeType("VkCompositeAlphaFlagBitsKHR") int compositeAlpha() { return VkSwapchainCreateInfoKHR.ncompositeAlpha(address()); }
         /** @return the value of the {@code presentMode} field. */
-        @NativeType("VkPresentModeKHR")
-        public int presentMode() { return VkSwapchainCreateInfoKHR.npresentMode(address()); }
+        public @NativeType("VkPresentModeKHR") int presentMode() { return VkSwapchainCreateInfoKHR.npresentMode(address()); }
         /** @return the value of the {@code clipped} field. */
-        @NativeType("VkBool32")
-        public boolean clipped() { return VkSwapchainCreateInfoKHR.nclipped(address()) != 0; }
+        public @NativeType("VkBool32") boolean clipped() { return VkSwapchainCreateInfoKHR.nclipped(address()) != 0; }
         /** @return the value of the {@code oldSwapchain} field. */
-        @NativeType("VkSwapchainKHR")
-        public long oldSwapchain() { return VkSwapchainCreateInfoKHR.noldSwapchain(address()); }
+        public @NativeType("VkSwapchainKHR") long oldSwapchain() { return VkSwapchainCreateInfoKHR.noldSwapchain(address()); }
 
         /** Sets the specified value to the {@code sType} field. */
         public VkSwapchainCreateInfoKHR.Buffer sType(@NativeType("VkStructureType") int value) { VkSwapchainCreateInfoKHR.nsType(address(), value); return this; }

@@ -13,7 +13,6 @@ import org.lwjgl.*;
 import org.lwjgl.system.*;
 
 import static org.lwjgl.system.MemoryUtil.*;
-import static org.lwjgl.system.MemoryStack.*;
 
 /**
  * <pre>{@code
@@ -42,7 +41,7 @@ public class VkPhysicalDeviceDescriptorBufferTensorPropertiesARM extends Struct<
         TENSORDESCRIPTORSIZE;
 
     static {
-        Layout layout = __struct(
+        var layout = __struct(
             __member(4),
             __member(POINTER_SIZE),
             __member(POINTER_SIZE),
@@ -76,27 +75,23 @@ public class VkPhysicalDeviceDescriptorBufferTensorPropertiesARM extends Struct<
      * <p>The created instance holds a strong reference to the container object.</p>
      */
     public VkPhysicalDeviceDescriptorBufferTensorPropertiesARM(ByteBuffer container) {
-        super(memAddress(container), __checkContainer(container, SIZEOF));
+        __checkContainer(container, SIZEOF);
+        super(memAddress(container), container);
     }
 
     @Override
     public int sizeof() { return SIZEOF; }
 
     /** @return the value of the {@code sType} field. */
-    @NativeType("VkStructureType")
-    public int sType() { return nsType(address()); }
+    public @NativeType("VkStructureType") int sType() { return nsType(address()); }
     /** @return the value of the {@code pNext} field. */
-    @NativeType("void *")
-    public long pNext() { return npNext(address()); }
+    public @NativeType("void *") long pNext() { return npNext(address()); }
     /** @return the value of the {@code tensorCaptureReplayDescriptorDataSize} field. */
-    @NativeType("size_t")
-    public long tensorCaptureReplayDescriptorDataSize() { return ntensorCaptureReplayDescriptorDataSize(address()); }
+    public @NativeType("size_t") long tensorCaptureReplayDescriptorDataSize() { return ntensorCaptureReplayDescriptorDataSize(address()); }
     /** @return the value of the {@code tensorViewCaptureReplayDescriptorDataSize} field. */
-    @NativeType("size_t")
-    public long tensorViewCaptureReplayDescriptorDataSize() { return ntensorViewCaptureReplayDescriptorDataSize(address()); }
+    public @NativeType("size_t") long tensorViewCaptureReplayDescriptorDataSize() { return ntensorViewCaptureReplayDescriptorDataSize(address()); }
     /** @return the value of the {@code tensorDescriptorSize} field. */
-    @NativeType("size_t")
-    public long tensorDescriptorSize() { return ntensorDescriptorSize(address()); }
+    public @NativeType("size_t") long tensorDescriptorSize() { return ntensorDescriptorSize(address()); }
 
     /** Sets the specified value to the {@code sType} field. */
     public VkPhysicalDeviceDescriptorBufferTensorPropertiesARM sType(@NativeType("VkStructureType") int value) { nsType(address(), value); return this; }
@@ -124,7 +119,6 @@ public class VkPhysicalDeviceDescriptorBufferTensorPropertiesARM extends Struct<
         tensorCaptureReplayDescriptorDataSize(tensorCaptureReplayDescriptorDataSize);
         tensorViewCaptureReplayDescriptorDataSize(tensorViewCaptureReplayDescriptorDataSize);
         tensorDescriptorSize(tensorDescriptorSize);
-
         return this;
     }
 
@@ -154,7 +148,7 @@ public class VkPhysicalDeviceDescriptorBufferTensorPropertiesARM extends Struct<
 
     /** Returns a new {@code VkPhysicalDeviceDescriptorBufferTensorPropertiesARM} instance allocated with {@link BufferUtils}. */
     public static VkPhysicalDeviceDescriptorBufferTensorPropertiesARM create() {
-        ByteBuffer container = BufferUtils.createByteBuffer(SIZEOF);
+        var container = BufferUtils.createByteBuffer(SIZEOF);
         return new VkPhysicalDeviceDescriptorBufferTensorPropertiesARM(memAddress(container), container);
     }
 
@@ -192,7 +186,7 @@ public class VkPhysicalDeviceDescriptorBufferTensorPropertiesARM extends Struct<
      * @param capacity the buffer capacity
      */
     public static VkPhysicalDeviceDescriptorBufferTensorPropertiesARM.Buffer create(int capacity) {
-        ByteBuffer container = __create(capacity, SIZEOF);
+        var container = __create(capacity, SIZEOF);
         return new Buffer(memAddress(container), container, -1, 0, capacity, capacity);
     }
 
@@ -251,15 +245,15 @@ public class VkPhysicalDeviceDescriptorBufferTensorPropertiesARM extends Struct<
 
     // -----------------------------------
 
-    /** Unsafe version of {@link #sType}. */
+    /** Unsafe version of {@link #sType() sType}. */
     public static int nsType(long struct) { return memGetInt(struct + VkPhysicalDeviceDescriptorBufferTensorPropertiesARM.STYPE); }
-    /** Unsafe version of {@link #pNext}. */
+    /** Unsafe version of {@link #pNext() pNext}. */
     public static long npNext(long struct) { return memGetAddress(struct + VkPhysicalDeviceDescriptorBufferTensorPropertiesARM.PNEXT); }
-    /** Unsafe version of {@link #tensorCaptureReplayDescriptorDataSize}. */
+    /** Unsafe version of {@link #tensorCaptureReplayDescriptorDataSize() tensorCaptureReplayDescriptorDataSize}. */
     public static long ntensorCaptureReplayDescriptorDataSize(long struct) { return memGetAddress(struct + VkPhysicalDeviceDescriptorBufferTensorPropertiesARM.TENSORCAPTUREREPLAYDESCRIPTORDATASIZE); }
-    /** Unsafe version of {@link #tensorViewCaptureReplayDescriptorDataSize}. */
+    /** Unsafe version of {@link #tensorViewCaptureReplayDescriptorDataSize() tensorViewCaptureReplayDescriptorDataSize}. */
     public static long ntensorViewCaptureReplayDescriptorDataSize(long struct) { return memGetAddress(struct + VkPhysicalDeviceDescriptorBufferTensorPropertiesARM.TENSORVIEWCAPTUREREPLAYDESCRIPTORDATASIZE); }
-    /** Unsafe version of {@link #tensorDescriptorSize}. */
+    /** Unsafe version of {@link #tensorDescriptorSize() tensorDescriptorSize}. */
     public static long ntensorDescriptorSize(long struct) { return memGetAddress(struct + VkPhysicalDeviceDescriptorBufferTensorPropertiesARM.TENSORDESCRIPTORSIZE); }
 
     /** Unsafe version of {@link #sType(int) sType}. */
@@ -317,20 +311,15 @@ public class VkPhysicalDeviceDescriptorBufferTensorPropertiesARM extends Struct<
         }
 
         /** @return the value of the {@code sType} field. */
-        @NativeType("VkStructureType")
-        public int sType() { return VkPhysicalDeviceDescriptorBufferTensorPropertiesARM.nsType(address()); }
+        public @NativeType("VkStructureType") int sType() { return VkPhysicalDeviceDescriptorBufferTensorPropertiesARM.nsType(address()); }
         /** @return the value of the {@code pNext} field. */
-        @NativeType("void *")
-        public long pNext() { return VkPhysicalDeviceDescriptorBufferTensorPropertiesARM.npNext(address()); }
+        public @NativeType("void *") long pNext() { return VkPhysicalDeviceDescriptorBufferTensorPropertiesARM.npNext(address()); }
         /** @return the value of the {@code tensorCaptureReplayDescriptorDataSize} field. */
-        @NativeType("size_t")
-        public long tensorCaptureReplayDescriptorDataSize() { return VkPhysicalDeviceDescriptorBufferTensorPropertiesARM.ntensorCaptureReplayDescriptorDataSize(address()); }
+        public @NativeType("size_t") long tensorCaptureReplayDescriptorDataSize() { return VkPhysicalDeviceDescriptorBufferTensorPropertiesARM.ntensorCaptureReplayDescriptorDataSize(address()); }
         /** @return the value of the {@code tensorViewCaptureReplayDescriptorDataSize} field. */
-        @NativeType("size_t")
-        public long tensorViewCaptureReplayDescriptorDataSize() { return VkPhysicalDeviceDescriptorBufferTensorPropertiesARM.ntensorViewCaptureReplayDescriptorDataSize(address()); }
+        public @NativeType("size_t") long tensorViewCaptureReplayDescriptorDataSize() { return VkPhysicalDeviceDescriptorBufferTensorPropertiesARM.ntensorViewCaptureReplayDescriptorDataSize(address()); }
         /** @return the value of the {@code tensorDescriptorSize} field. */
-        @NativeType("size_t")
-        public long tensorDescriptorSize() { return VkPhysicalDeviceDescriptorBufferTensorPropertiesARM.ntensorDescriptorSize(address()); }
+        public @NativeType("size_t") long tensorDescriptorSize() { return VkPhysicalDeviceDescriptorBufferTensorPropertiesARM.ntensorDescriptorSize(address()); }
 
         /** Sets the specified value to the {@code sType} field. */
         public VkPhysicalDeviceDescriptorBufferTensorPropertiesARM.Buffer sType(@NativeType("VkStructureType") int value) { VkPhysicalDeviceDescriptorBufferTensorPropertiesARM.nsType(address(), value); return this; }

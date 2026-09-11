@@ -14,7 +14,6 @@ import org.lwjgl.system.*;
 
 import static org.lwjgl.system.Checks.*;
 import static org.lwjgl.system.MemoryUtil.*;
-import static org.lwjgl.system.MemoryStack.*;
 
 /**
  * <pre>{@code
@@ -41,7 +40,7 @@ public class XrCreateSpatialImageTrackingDatabaseCompletionEXT extends Struct<Xr
         DATABASE;
 
     static {
-        Layout layout = __struct(
+        var layout = __struct(
             __member(4),
             __member(POINTER_SIZE),
             __member(4),
@@ -73,24 +72,21 @@ public class XrCreateSpatialImageTrackingDatabaseCompletionEXT extends Struct<Xr
      * <p>The created instance holds a strong reference to the container object.</p>
      */
     public XrCreateSpatialImageTrackingDatabaseCompletionEXT(ByteBuffer container) {
-        super(memAddress(container), __checkContainer(container, SIZEOF));
+        __checkContainer(container, SIZEOF);
+        super(memAddress(container), container);
     }
 
     @Override
     public int sizeof() { return SIZEOF; }
 
     /** @return the value of the {@code type} field. */
-    @NativeType("XrStructureType")
-    public int type() { return ntype(address()); }
+    public @NativeType("XrStructureType") int type() { return ntype(address()); }
     /** @return the value of the {@code next} field. */
-    @NativeType("void *")
-    public long next() { return nnext(address()); }
+    public @NativeType("void *") long next() { return nnext(address()); }
     /** @return the value of the {@code futureResult} field. */
-    @NativeType("XrResult")
-    public int futureResult() { return nfutureResult(address()); }
+    public @NativeType("XrResult") int futureResult() { return nfutureResult(address()); }
     /** @return the value of the {@code database} field. */
-    @NativeType("XrSpatialImageTrackingDatabaseEXT")
-    public long database() { return ndatabase(address()); }
+    public @NativeType("XrSpatialImageTrackingDatabaseEXT") long database() { return ndatabase(address()); }
 
     /** Sets the specified value to the {@code type} field. */
     public XrCreateSpatialImageTrackingDatabaseCompletionEXT type(@NativeType("XrStructureType") int value) { ntype(address(), value); return this; }
@@ -114,7 +110,6 @@ public class XrCreateSpatialImageTrackingDatabaseCompletionEXT extends Struct<Xr
         next(next);
         futureResult(futureResult);
         database(database);
-
         return this;
     }
 
@@ -144,7 +139,7 @@ public class XrCreateSpatialImageTrackingDatabaseCompletionEXT extends Struct<Xr
 
     /** Returns a new {@code XrCreateSpatialImageTrackingDatabaseCompletionEXT} instance allocated with {@link BufferUtils}. */
     public static XrCreateSpatialImageTrackingDatabaseCompletionEXT create() {
-        ByteBuffer container = BufferUtils.createByteBuffer(SIZEOF);
+        var container = BufferUtils.createByteBuffer(SIZEOF);
         return new XrCreateSpatialImageTrackingDatabaseCompletionEXT(memAddress(container), container);
     }
 
@@ -187,7 +182,7 @@ public class XrCreateSpatialImageTrackingDatabaseCompletionEXT extends Struct<Xr
      * @param capacity the buffer capacity
      */
     public static XrCreateSpatialImageTrackingDatabaseCompletionEXT.Buffer create(int capacity) {
-        ByteBuffer container = __create(capacity, SIZEOF);
+        var container = __create(capacity, SIZEOF);
         return new Buffer(memAddress(container), container, -1, 0, capacity, capacity);
     }
 
@@ -251,13 +246,13 @@ public class XrCreateSpatialImageTrackingDatabaseCompletionEXT extends Struct<Xr
 
     // -----------------------------------
 
-    /** Unsafe version of {@link #type}. */
+    /** Unsafe version of {@link #type() type}. */
     public static int ntype(long struct) { return memGetInt(struct + XrCreateSpatialImageTrackingDatabaseCompletionEXT.TYPE); }
-    /** Unsafe version of {@link #next}. */
+    /** Unsafe version of {@link #next() next}. */
     public static long nnext(long struct) { return memGetAddress(struct + XrCreateSpatialImageTrackingDatabaseCompletionEXT.NEXT); }
-    /** Unsafe version of {@link #futureResult}. */
+    /** Unsafe version of {@link #futureResult() futureResult}. */
     public static int nfutureResult(long struct) { return memGetInt(struct + XrCreateSpatialImageTrackingDatabaseCompletionEXT.FUTURERESULT); }
-    /** Unsafe version of {@link #database}. */
+    /** Unsafe version of {@link #database() database}. */
     public static long ndatabase(long struct) { return memGetAddress(struct + XrCreateSpatialImageTrackingDatabaseCompletionEXT.DATABASE); }
 
     /** Unsafe version of {@link #type(int) type}. */
@@ -322,17 +317,13 @@ public class XrCreateSpatialImageTrackingDatabaseCompletionEXT extends Struct<Xr
         }
 
         /** @return the value of the {@code type} field. */
-        @NativeType("XrStructureType")
-        public int type() { return XrCreateSpatialImageTrackingDatabaseCompletionEXT.ntype(address()); }
+        public @NativeType("XrStructureType") int type() { return XrCreateSpatialImageTrackingDatabaseCompletionEXT.ntype(address()); }
         /** @return the value of the {@code next} field. */
-        @NativeType("void *")
-        public long next() { return XrCreateSpatialImageTrackingDatabaseCompletionEXT.nnext(address()); }
+        public @NativeType("void *") long next() { return XrCreateSpatialImageTrackingDatabaseCompletionEXT.nnext(address()); }
         /** @return the value of the {@code futureResult} field. */
-        @NativeType("XrResult")
-        public int futureResult() { return XrCreateSpatialImageTrackingDatabaseCompletionEXT.nfutureResult(address()); }
+        public @NativeType("XrResult") int futureResult() { return XrCreateSpatialImageTrackingDatabaseCompletionEXT.nfutureResult(address()); }
         /** @return the value of the {@code database} field. */
-        @NativeType("XrSpatialImageTrackingDatabaseEXT")
-        public long database() { return XrCreateSpatialImageTrackingDatabaseCompletionEXT.ndatabase(address()); }
+        public @NativeType("XrSpatialImageTrackingDatabaseEXT") long database() { return XrCreateSpatialImageTrackingDatabaseCompletionEXT.ndatabase(address()); }
 
         /** Sets the specified value to the {@code type} field. */
         public XrCreateSpatialImageTrackingDatabaseCompletionEXT.Buffer type(@NativeType("XrStructureType") int value) { XrCreateSpatialImageTrackingDatabaseCompletionEXT.ntype(address(), value); return this; }

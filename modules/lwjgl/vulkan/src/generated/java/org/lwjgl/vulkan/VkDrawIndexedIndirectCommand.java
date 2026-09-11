@@ -13,7 +13,6 @@ import org.lwjgl.*;
 import org.lwjgl.system.*;
 
 import static org.lwjgl.system.MemoryUtil.*;
-import static org.lwjgl.system.MemoryStack.*;
 
 /**
  * <pre>{@code
@@ -42,7 +41,7 @@ public class VkDrawIndexedIndirectCommand extends Struct<VkDrawIndexedIndirectCo
         FIRSTINSTANCE;
 
     static {
-        Layout layout = __struct(
+        var layout = __struct(
             __member(4),
             __member(4),
             __member(4),
@@ -76,27 +75,23 @@ public class VkDrawIndexedIndirectCommand extends Struct<VkDrawIndexedIndirectCo
      * <p>The created instance holds a strong reference to the container object.</p>
      */
     public VkDrawIndexedIndirectCommand(ByteBuffer container) {
-        super(memAddress(container), __checkContainer(container, SIZEOF));
+        __checkContainer(container, SIZEOF);
+        super(memAddress(container), container);
     }
 
     @Override
     public int sizeof() { return SIZEOF; }
 
     /** @return the value of the {@code indexCount} field. */
-    @NativeType("uint32_t")
-    public int indexCount() { return nindexCount(address()); }
+    public @NativeType("uint32_t") int indexCount() { return nindexCount(address()); }
     /** @return the value of the {@code instanceCount} field. */
-    @NativeType("uint32_t")
-    public int instanceCount() { return ninstanceCount(address()); }
+    public @NativeType("uint32_t") int instanceCount() { return ninstanceCount(address()); }
     /** @return the value of the {@code firstIndex} field. */
-    @NativeType("uint32_t")
-    public int firstIndex() { return nfirstIndex(address()); }
+    public @NativeType("uint32_t") int firstIndex() { return nfirstIndex(address()); }
     /** @return the value of the {@code vertexOffset} field. */
-    @NativeType("int32_t")
-    public int vertexOffset() { return nvertexOffset(address()); }
+    public @NativeType("int32_t") int vertexOffset() { return nvertexOffset(address()); }
     /** @return the value of the {@code firstInstance} field. */
-    @NativeType("uint32_t")
-    public int firstInstance() { return nfirstInstance(address()); }
+    public @NativeType("uint32_t") int firstInstance() { return nfirstInstance(address()); }
 
     /** Sets the specified value to the {@code indexCount} field. */
     public VkDrawIndexedIndirectCommand indexCount(@NativeType("uint32_t") int value) { nindexCount(address(), value); return this; }
@@ -122,7 +117,6 @@ public class VkDrawIndexedIndirectCommand extends Struct<VkDrawIndexedIndirectCo
         firstIndex(firstIndex);
         vertexOffset(vertexOffset);
         firstInstance(firstInstance);
-
         return this;
     }
 
@@ -152,7 +146,7 @@ public class VkDrawIndexedIndirectCommand extends Struct<VkDrawIndexedIndirectCo
 
     /** Returns a new {@code VkDrawIndexedIndirectCommand} instance allocated with {@link BufferUtils}. */
     public static VkDrawIndexedIndirectCommand create() {
-        ByteBuffer container = BufferUtils.createByteBuffer(SIZEOF);
+        var container = BufferUtils.createByteBuffer(SIZEOF);
         return new VkDrawIndexedIndirectCommand(memAddress(container), container);
     }
 
@@ -190,7 +184,7 @@ public class VkDrawIndexedIndirectCommand extends Struct<VkDrawIndexedIndirectCo
      * @param capacity the buffer capacity
      */
     public static VkDrawIndexedIndirectCommand.Buffer create(int capacity) {
-        ByteBuffer container = __create(capacity, SIZEOF);
+        var container = __create(capacity, SIZEOF);
         return new Buffer(memAddress(container), container, -1, 0, capacity, capacity);
     }
 
@@ -249,15 +243,15 @@ public class VkDrawIndexedIndirectCommand extends Struct<VkDrawIndexedIndirectCo
 
     // -----------------------------------
 
-    /** Unsafe version of {@link #indexCount}. */
+    /** Unsafe version of {@link #indexCount() indexCount}. */
     public static int nindexCount(long struct) { return memGetInt(struct + VkDrawIndexedIndirectCommand.INDEXCOUNT); }
-    /** Unsafe version of {@link #instanceCount}. */
+    /** Unsafe version of {@link #instanceCount() instanceCount}. */
     public static int ninstanceCount(long struct) { return memGetInt(struct + VkDrawIndexedIndirectCommand.INSTANCECOUNT); }
-    /** Unsafe version of {@link #firstIndex}. */
+    /** Unsafe version of {@link #firstIndex() firstIndex}. */
     public static int nfirstIndex(long struct) { return memGetInt(struct + VkDrawIndexedIndirectCommand.FIRSTINDEX); }
-    /** Unsafe version of {@link #vertexOffset}. */
+    /** Unsafe version of {@link #vertexOffset() vertexOffset}. */
     public static int nvertexOffset(long struct) { return memGetInt(struct + VkDrawIndexedIndirectCommand.VERTEXOFFSET); }
-    /** Unsafe version of {@link #firstInstance}. */
+    /** Unsafe version of {@link #firstInstance() firstInstance}. */
     public static int nfirstInstance(long struct) { return memGetInt(struct + VkDrawIndexedIndirectCommand.FIRSTINSTANCE); }
 
     /** Unsafe version of {@link #indexCount(int) indexCount}. */
@@ -315,20 +309,15 @@ public class VkDrawIndexedIndirectCommand extends Struct<VkDrawIndexedIndirectCo
         }
 
         /** @return the value of the {@code indexCount} field. */
-        @NativeType("uint32_t")
-        public int indexCount() { return VkDrawIndexedIndirectCommand.nindexCount(address()); }
+        public @NativeType("uint32_t") int indexCount() { return VkDrawIndexedIndirectCommand.nindexCount(address()); }
         /** @return the value of the {@code instanceCount} field. */
-        @NativeType("uint32_t")
-        public int instanceCount() { return VkDrawIndexedIndirectCommand.ninstanceCount(address()); }
+        public @NativeType("uint32_t") int instanceCount() { return VkDrawIndexedIndirectCommand.ninstanceCount(address()); }
         /** @return the value of the {@code firstIndex} field. */
-        @NativeType("uint32_t")
-        public int firstIndex() { return VkDrawIndexedIndirectCommand.nfirstIndex(address()); }
+        public @NativeType("uint32_t") int firstIndex() { return VkDrawIndexedIndirectCommand.nfirstIndex(address()); }
         /** @return the value of the {@code vertexOffset} field. */
-        @NativeType("int32_t")
-        public int vertexOffset() { return VkDrawIndexedIndirectCommand.nvertexOffset(address()); }
+        public @NativeType("int32_t") int vertexOffset() { return VkDrawIndexedIndirectCommand.nvertexOffset(address()); }
         /** @return the value of the {@code firstInstance} field. */
-        @NativeType("uint32_t")
-        public int firstInstance() { return VkDrawIndexedIndirectCommand.nfirstInstance(address()); }
+        public @NativeType("uint32_t") int firstInstance() { return VkDrawIndexedIndirectCommand.nfirstInstance(address()); }
 
         /** Sets the specified value to the {@code indexCount} field. */
         public VkDrawIndexedIndirectCommand.Buffer indexCount(@NativeType("uint32_t") int value) { VkDrawIndexedIndirectCommand.nindexCount(address(), value); return this; }

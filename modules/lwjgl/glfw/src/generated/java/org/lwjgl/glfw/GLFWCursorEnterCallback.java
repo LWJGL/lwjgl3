@@ -8,47 +8,36 @@ package org.lwjgl.glfw;
 import org.jspecify.annotations.*;
 
 import org.lwjgl.system.*;
-
-import static org.lwjgl.system.MemoryUtil.*;
+import org.lwjgl.system.ffm.*;
 
 import static org.lwjgl.glfw.GLFW.*;
+import static org.lwjgl.system.MemoryUtil.*;
+import static org.lwjgl.system.ffm.FFM.*;
 
 /** Callback function: {@link #invoke GLFWcursorenterfun} */
-public abstract class GLFWCursorEnterCallback extends Callback implements GLFWCursorEnterCallbackI {
+@FunctionalInterface
+@NativeType("GLFWcursorenterfun")
+public interface GLFWCursorEnterCallback extends Callback {
 
-    /**
-     * Creates a {@code GLFWCursorEnterCallback} instance from the specified function pointer.
-     *
-     * @return the new {@code GLFWCursorEnterCallback}
-     */
-    public static GLFWCursorEnterCallback create(long functionPointer) { return create(Callback.get(functionPointer), functionPointer); }
+    UpcallBinder<GLFWCursorEnterCallback> $ = ffmUpcall(GLFWCursorEnterCallback.class, GLFW.LazyInit.BINDER_CONFIG);
+
+    @Override
+    default UpcallBinder<GLFWCursorEnterCallback> binder() { return $; }
+
+    /** Creates a {@code GLFWCursorEnterCallback} instance from the specified function pointer. */
+    static GLFWCursorEnterCallback create(long functionPointer) { return $.container(Upcalls.get(functionPointer), functionPointer); }
 
     /** Like {@link #create(long) create}, but returns {@code null} if {@code functionPointer} is {@code NULL}. */
-    public static @Nullable GLFWCursorEnterCallback createSafe(long functionPointer) { return functionPointer == NULL ? null : create(functionPointer); }
+    static @Nullable GLFWCursorEnterCallback createSafe(long functionPointer) { return functionPointer == NULL ? null : create(functionPointer); }
 
-    /** Creates a {@code GLFWCursorEnterCallback} instance that delegates to the specified {@code GLFWCursorEnterCallbackI} instance. */
-    public static GLFWCursorEnterCallback create(GLFWCursorEnterCallbackI instance) { return create(instance, instance.address()); }
+    /** Creates a {@code GLFWCursorEnterCallback} instance that delegates to the specified callback. */
+    static GLFWCursorEnterCallback create(GLFWCursorEnterCallback instance) { return $.container(instance, instance.address()); }
 
-    private static GLFWCursorEnterCallback create(GLFWCursorEnterCallbackI instance, long functionPointer) {
-        return instance instanceof GLFWCursorEnterCallback
-            ? (GLFWCursorEnterCallback)instance
-            : new GLFWCursorEnterCallback(functionPointer) {
-                @Override public void invoke(long window, boolean entered) {
-                    instance.invoke(window, entered);
-                }
-            };
-    }
-
-    protected GLFWCursorEnterCallback() {
-        super(DESCRIPTOR);
-    }
-
-    GLFWCursorEnterCallback(long functionPointer) {
-        super(functionPointer);
-    }
+    /** {@code void (* GLFWcursorenterfun) (GLFWwindow * window, int entered)} */
+    void invoke(@FFMPointer @NativeType("GLFWwindow *") long window, @FFMBooleanInt @NativeType("int") boolean entered);
 
     /** See {@link GLFW#glfwSetCursorEnterCallback SetCursorEnterCallback}. */
-    public GLFWCursorEnterCallback set(long window) {
+    default GLFWCursorEnterCallback set(long window) {
         glfwSetCursorEnterCallback(window, this);
         return this;
     }

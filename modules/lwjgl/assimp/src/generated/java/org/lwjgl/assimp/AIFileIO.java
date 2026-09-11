@@ -14,13 +14,12 @@ import org.lwjgl.system.*;
 
 import static org.lwjgl.system.Checks.*;
 import static org.lwjgl.system.MemoryUtil.*;
-import static org.lwjgl.system.MemoryStack.*;
 
 /**
  * <pre><code>
  * struct aiFileIO {
- *     {@link AIFileOpenProcI aiFileOpenProc} OpenProc;
- *     {@link AIFileCloseProcI aiFileCloseProc} CloseProc;
+ *     {@link AIFileOpenProc aiFileOpenProc} OpenProc;
+ *     {@link AIFileCloseProc aiFileCloseProc} CloseProc;
  *     aiUserData UserData;
  * }</code></pre>
  */
@@ -40,10 +39,10 @@ public class AIFileIO extends Struct<AIFileIO> implements NativeResource {
         USERDATA;
 
     static {
-        java.util.Objects.requireNonNull(AIFileOpenProcI.DESCRIPTOR);
-        java.util.Objects.requireNonNull(AIFileCloseProcI.DESCRIPTOR);
+        java.util.Objects.requireNonNull(AIFileOpenProc.$);
+        java.util.Objects.requireNonNull(AIFileCloseProc.$);
 
-        Layout layout = __struct(
+        var layout = __struct(
             __member(POINTER_SIZE),
             __member(POINTER_SIZE),
             __member(POINTER_SIZE)
@@ -73,39 +72,36 @@ public class AIFileIO extends Struct<AIFileIO> implements NativeResource {
      * <p>The created instance holds a strong reference to the container object.</p>
      */
     public AIFileIO(ByteBuffer container) {
-        super(memAddress(container), __checkContainer(container, SIZEOF));
+        __checkContainer(container, SIZEOF);
+        super(memAddress(container), container);
     }
 
     @Override
     public int sizeof() { return SIZEOF; }
 
     /** @return the value of the {@code OpenProc} field. */
-    @NativeType("aiFileOpenProc")
-    public AIFileOpenProc OpenProc() { return nOpenProc(address()); }
+    public @NativeType("aiFileOpenProc") AIFileOpenProc OpenProc() { return nOpenProc(address()); }
     /** @return the value of the {@code CloseProc} field. */
-    @NativeType("aiFileCloseProc")
-    public AIFileCloseProc CloseProc() { return nCloseProc(address()); }
+    public @NativeType("aiFileCloseProc") AIFileCloseProc CloseProc() { return nCloseProc(address()); }
     /** @return the value of the {@code UserData} field. */
-    @NativeType("aiUserData")
-    public long UserData() { return nUserData(address()); }
+    public @NativeType("aiUserData") long UserData() { return nUserData(address()); }
 
     /** Sets the specified value to the {@code OpenProc} field. */
-    public AIFileIO OpenProc(@NativeType("aiFileOpenProc") AIFileOpenProcI value) { nOpenProc(address(), value); return this; }
+    public AIFileIO OpenProc(@NativeType("aiFileOpenProc") AIFileOpenProc value) { nOpenProc(address(), value); return this; }
     /** Sets the specified value to the {@code CloseProc} field. */
-    public AIFileIO CloseProc(@NativeType("aiFileCloseProc") AIFileCloseProcI value) { nCloseProc(address(), value); return this; }
+    public AIFileIO CloseProc(@NativeType("aiFileCloseProc") AIFileCloseProc value) { nCloseProc(address(), value); return this; }
     /** Sets the specified value to the {@code UserData} field. */
     public AIFileIO UserData(@NativeType("aiUserData") long value) { nUserData(address(), value); return this; }
 
     /** Initializes this struct with the specified values. */
     public AIFileIO set(
-        AIFileOpenProcI OpenProc,
-        AIFileCloseProcI CloseProc,
+        AIFileOpenProc OpenProc,
+        AIFileCloseProc CloseProc,
         long UserData
     ) {
         OpenProc(OpenProc);
         CloseProc(CloseProc);
         UserData(UserData);
-
         return this;
     }
 
@@ -135,7 +131,7 @@ public class AIFileIO extends Struct<AIFileIO> implements NativeResource {
 
     /** Returns a new {@code AIFileIO} instance allocated with {@link BufferUtils}. */
     public static AIFileIO create() {
-        ByteBuffer container = BufferUtils.createByteBuffer(SIZEOF);
+        var container = BufferUtils.createByteBuffer(SIZEOF);
         return new AIFileIO(memAddress(container), container);
     }
 
@@ -173,7 +169,7 @@ public class AIFileIO extends Struct<AIFileIO> implements NativeResource {
      * @param capacity the buffer capacity
      */
     public static AIFileIO.Buffer create(int capacity) {
-        ByteBuffer container = __create(capacity, SIZEOF);
+        var container = __create(capacity, SIZEOF);
         return new Buffer(memAddress(container), container, -1, 0, capacity, capacity);
     }
 
@@ -232,17 +228,17 @@ public class AIFileIO extends Struct<AIFileIO> implements NativeResource {
 
     // -----------------------------------
 
-    /** Unsafe version of {@link #OpenProc}. */
+    /** Unsafe version of {@link #OpenProc() OpenProc}. */
     public static AIFileOpenProc nOpenProc(long struct) { return AIFileOpenProc.create(memGetAddress(struct + AIFileIO.OPENPROC)); }
-    /** Unsafe version of {@link #CloseProc}. */
+    /** Unsafe version of {@link #CloseProc() CloseProc}. */
     public static AIFileCloseProc nCloseProc(long struct) { return AIFileCloseProc.create(memGetAddress(struct + AIFileIO.CLOSEPROC)); }
-    /** Unsafe version of {@link #UserData}. */
+    /** Unsafe version of {@link #UserData() UserData}. */
     public static long nUserData(long struct) { return memGetAddress(struct + AIFileIO.USERDATA); }
 
-    /** Unsafe version of {@link #OpenProc(AIFileOpenProcI) OpenProc}. */
-    public static void nOpenProc(long struct, AIFileOpenProcI value) { memPutAddress(struct + AIFileIO.OPENPROC, value.address()); }
-    /** Unsafe version of {@link #CloseProc(AIFileCloseProcI) CloseProc}. */
-    public static void nCloseProc(long struct, AIFileCloseProcI value) { memPutAddress(struct + AIFileIO.CLOSEPROC, value.address()); }
+    /** Unsafe version of {@link #OpenProc(AIFileOpenProc) OpenProc}. */
+    public static void nOpenProc(long struct, AIFileOpenProc value) { memPutAddress(struct + AIFileIO.OPENPROC, value.address()); }
+    /** Unsafe version of {@link #CloseProc(AIFileCloseProc) CloseProc}. */
+    public static void nCloseProc(long struct, AIFileCloseProc value) { memPutAddress(struct + AIFileIO.CLOSEPROC, value.address()); }
     /** Unsafe version of {@link #UserData(long) UserData}. */
     public static void nUserData(long struct, long value) { memPutAddress(struct + AIFileIO.USERDATA, value); }
 
@@ -300,19 +296,16 @@ public class AIFileIO extends Struct<AIFileIO> implements NativeResource {
         }
 
         /** @return the value of the {@code OpenProc} field. */
-        @NativeType("aiFileOpenProc")
-        public AIFileOpenProc OpenProc() { return AIFileIO.nOpenProc(address()); }
+        public @NativeType("aiFileOpenProc") AIFileOpenProc OpenProc() { return AIFileIO.nOpenProc(address()); }
         /** @return the value of the {@code CloseProc} field. */
-        @NativeType("aiFileCloseProc")
-        public AIFileCloseProc CloseProc() { return AIFileIO.nCloseProc(address()); }
+        public @NativeType("aiFileCloseProc") AIFileCloseProc CloseProc() { return AIFileIO.nCloseProc(address()); }
         /** @return the value of the {@code UserData} field. */
-        @NativeType("aiUserData")
-        public long UserData() { return AIFileIO.nUserData(address()); }
+        public @NativeType("aiUserData") long UserData() { return AIFileIO.nUserData(address()); }
 
         /** Sets the specified value to the {@code OpenProc} field. */
-        public AIFileIO.Buffer OpenProc(@NativeType("aiFileOpenProc") AIFileOpenProcI value) { AIFileIO.nOpenProc(address(), value); return this; }
+        public AIFileIO.Buffer OpenProc(@NativeType("aiFileOpenProc") AIFileOpenProc value) { AIFileIO.nOpenProc(address(), value); return this; }
         /** Sets the specified value to the {@code CloseProc} field. */
-        public AIFileIO.Buffer CloseProc(@NativeType("aiFileCloseProc") AIFileCloseProcI value) { AIFileIO.nCloseProc(address(), value); return this; }
+        public AIFileIO.Buffer CloseProc(@NativeType("aiFileCloseProc") AIFileCloseProc value) { AIFileIO.nCloseProc(address(), value); return this; }
         /** Sets the specified value to the {@code UserData} field. */
         public AIFileIO.Buffer UserData(@NativeType("aiUserData") long value) { AIFileIO.nUserData(address(), value); return this; }
 

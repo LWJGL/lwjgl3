@@ -14,7 +14,6 @@ import org.lwjgl.system.*;
 
 import static org.lwjgl.system.Checks.*;
 import static org.lwjgl.system.MemoryUtil.*;
-import static org.lwjgl.system.MemoryStack.*;
 
 /**
  * <pre><code>
@@ -41,7 +40,7 @@ public class XrBodySkeletonFB extends Struct<XrBodySkeletonFB> implements Native
         JOINTS;
 
     static {
-        Layout layout = __struct(
+        var layout = __struct(
             __member(4),
             __member(POINTER_SIZE),
             __member(4),
@@ -73,24 +72,21 @@ public class XrBodySkeletonFB extends Struct<XrBodySkeletonFB> implements Native
      * <p>The created instance holds a strong reference to the container object.</p>
      */
     public XrBodySkeletonFB(ByteBuffer container) {
-        super(memAddress(container), __checkContainer(container, SIZEOF));
+        __checkContainer(container, SIZEOF);
+        super(memAddress(container), container);
     }
 
     @Override
     public int sizeof() { return SIZEOF; }
 
     /** @return the value of the {@code type} field. */
-    @NativeType("XrStructureType")
-    public int type() { return ntype(address()); }
+    public @NativeType("XrStructureType") int type() { return ntype(address()); }
     /** @return the value of the {@code next} field. */
-    @NativeType("void *")
-    public long next() { return nnext(address()); }
+    public @NativeType("void *") long next() { return nnext(address()); }
     /** @return the value of the {@code jointCount} field. */
-    @NativeType("uint32_t")
-    public int jointCount() { return njointCount(address()); }
+    public @NativeType("uint32_t") int jointCount() { return njointCount(address()); }
     /** @return a {@link XrBodySkeletonJointFB.Buffer} view of the struct array pointed to by the {@code joints} field. */
-    @NativeType("XrBodySkeletonJointFB *")
-    public XrBodySkeletonJointFB.Buffer joints() { return njoints(address()); }
+    public @NativeType("XrBodySkeletonJointFB *") XrBodySkeletonJointFB.Buffer joints() { return njoints(address()); }
 
     /** Sets the specified value to the {@code type} field. */
     public XrBodySkeletonFB type(@NativeType("XrStructureType") int value) { ntype(address(), value); return this; }
@@ -110,7 +106,6 @@ public class XrBodySkeletonFB extends Struct<XrBodySkeletonFB> implements Native
         type(type);
         next(next);
         joints(joints);
-
         return this;
     }
 
@@ -140,7 +135,7 @@ public class XrBodySkeletonFB extends Struct<XrBodySkeletonFB> implements Native
 
     /** Returns a new {@code XrBodySkeletonFB} instance allocated with {@link BufferUtils}. */
     public static XrBodySkeletonFB create() {
-        ByteBuffer container = BufferUtils.createByteBuffer(SIZEOF);
+        var container = BufferUtils.createByteBuffer(SIZEOF);
         return new XrBodySkeletonFB(memAddress(container), container);
     }
 
@@ -178,7 +173,7 @@ public class XrBodySkeletonFB extends Struct<XrBodySkeletonFB> implements Native
      * @param capacity the buffer capacity
      */
     public static XrBodySkeletonFB.Buffer create(int capacity) {
-        ByteBuffer container = __create(capacity, SIZEOF);
+        var container = __create(capacity, SIZEOF);
         return new Buffer(memAddress(container), container, -1, 0, capacity, capacity);
     }
 
@@ -237,13 +232,13 @@ public class XrBodySkeletonFB extends Struct<XrBodySkeletonFB> implements Native
 
     // -----------------------------------
 
-    /** Unsafe version of {@link #type}. */
+    /** Unsafe version of {@link #type() type}. */
     public static int ntype(long struct) { return memGetInt(struct + XrBodySkeletonFB.TYPE); }
-    /** Unsafe version of {@link #next}. */
+    /** Unsafe version of {@link #next() next}. */
     public static long nnext(long struct) { return memGetAddress(struct + XrBodySkeletonFB.NEXT); }
-    /** Unsafe version of {@link #jointCount}. */
+    /** Unsafe version of {@link #jointCount() jointCount}. */
     public static int njointCount(long struct) { return memGetInt(struct + XrBodySkeletonFB.JOINTCOUNT); }
-    /** Unsafe version of {@link #joints}. */
+    /** Unsafe version of {@link #joints() joints}. */
     public static XrBodySkeletonJointFB.Buffer njoints(long struct) { return XrBodySkeletonJointFB.create(memGetAddress(struct + XrBodySkeletonFB.JOINTS), njointCount(struct)); }
 
     /** Unsafe version of {@link #type(int) type}. */
@@ -253,7 +248,10 @@ public class XrBodySkeletonFB extends Struct<XrBodySkeletonFB> implements Native
     /** Sets the specified value to the {@code jointCount} field of the specified {@code struct}. */
     public static void njointCount(long struct, int value) { memPutInt(struct + XrBodySkeletonFB.JOINTCOUNT, value); }
     /** Unsafe version of {@link #joints(XrBodySkeletonJointFB.Buffer) joints}. */
-    public static void njoints(long struct, XrBodySkeletonJointFB.Buffer value) { memPutAddress(struct + XrBodySkeletonFB.JOINTS, value.address()); njointCount(struct, value.remaining()); }
+    public static void njoints(long struct, XrBodySkeletonJointFB.Buffer value) {
+        memPutAddress(struct + XrBodySkeletonFB.JOINTS, value.address());
+        njointCount(struct, value.remaining());
+    }
 
     /**
      * Validates pointer members that should not be {@code NULL}.
@@ -308,17 +306,13 @@ public class XrBodySkeletonFB extends Struct<XrBodySkeletonFB> implements Native
         }
 
         /** @return the value of the {@code type} field. */
-        @NativeType("XrStructureType")
-        public int type() { return XrBodySkeletonFB.ntype(address()); }
+        public @NativeType("XrStructureType") int type() { return XrBodySkeletonFB.ntype(address()); }
         /** @return the value of the {@code next} field. */
-        @NativeType("void *")
-        public long next() { return XrBodySkeletonFB.nnext(address()); }
+        public @NativeType("void *") long next() { return XrBodySkeletonFB.nnext(address()); }
         /** @return the value of the {@code jointCount} field. */
-        @NativeType("uint32_t")
-        public int jointCount() { return XrBodySkeletonFB.njointCount(address()); }
+        public @NativeType("uint32_t") int jointCount() { return XrBodySkeletonFB.njointCount(address()); }
         /** @return a {@link XrBodySkeletonJointFB.Buffer} view of the struct array pointed to by the {@code joints} field. */
-        @NativeType("XrBodySkeletonJointFB *")
-        public XrBodySkeletonJointFB.Buffer joints() { return XrBodySkeletonFB.njoints(address()); }
+        public @NativeType("XrBodySkeletonJointFB *") XrBodySkeletonJointFB.Buffer joints() { return XrBodySkeletonFB.njoints(address()); }
 
         /** Sets the specified value to the {@code type} field. */
         public XrBodySkeletonFB.Buffer type(@NativeType("XrStructureType") int value) { XrBodySkeletonFB.ntype(address(), value); return this; }

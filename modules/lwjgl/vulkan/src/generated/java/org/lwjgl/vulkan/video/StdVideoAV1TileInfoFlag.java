@@ -13,7 +13,6 @@ import org.lwjgl.*;
 import org.lwjgl.system.*;
 
 import static org.lwjgl.system.MemoryUtil.*;
-import static org.lwjgl.system.MemoryStack.*;
 
 /**
  * <pre>{@code
@@ -36,7 +35,7 @@ public class StdVideoAV1TileInfoFlag extends Struct<StdVideoAV1TileInfoFlag> imp
         BITFIELD1;
 
     static {
-        Layout layout = __struct(
+        var layout = __struct(
             __member(4),
             __member(4)
         );
@@ -64,15 +63,15 @@ public class StdVideoAV1TileInfoFlag extends Struct<StdVideoAV1TileInfoFlag> imp
      * <p>The created instance holds a strong reference to the container object.</p>
      */
     public StdVideoAV1TileInfoFlag(ByteBuffer container) {
-        super(memAddress(container), __checkContainer(container, SIZEOF));
+        __checkContainer(container, SIZEOF);
+        super(memAddress(container), container);
     }
 
     @Override
     public int sizeof() { return SIZEOF; }
 
     /** @return the value of the {@code uniform_tile_spacing_flag} field. */
-    @NativeType("uint32_t")
-    public boolean uniform_tile_spacing_flag() { return nuniform_tile_spacing_flag(address()) != 0; }
+    public @NativeType("uint32_t") boolean uniform_tile_spacing_flag() { return nuniform_tile_spacing_flag(address()) != 0; }
 
     /** Sets the specified value to the {@code uniform_tile_spacing_flag} field. */
     public StdVideoAV1TileInfoFlag uniform_tile_spacing_flag(@NativeType("uint32_t") boolean value) { nuniform_tile_spacing_flag(address(), value ? 1 : 0); return this; }
@@ -103,7 +102,7 @@ public class StdVideoAV1TileInfoFlag extends Struct<StdVideoAV1TileInfoFlag> imp
 
     /** Returns a new {@code StdVideoAV1TileInfoFlag} instance allocated with {@link BufferUtils}. */
     public static StdVideoAV1TileInfoFlag create() {
-        ByteBuffer container = BufferUtils.createByteBuffer(SIZEOF);
+        var container = BufferUtils.createByteBuffer(SIZEOF);
         return new StdVideoAV1TileInfoFlag(memAddress(container), container);
     }
 
@@ -141,7 +140,7 @@ public class StdVideoAV1TileInfoFlag extends Struct<StdVideoAV1TileInfoFlag> imp
      * @param capacity the buffer capacity
      */
     public static StdVideoAV1TileInfoFlag.Buffer create(int capacity) {
-        ByteBuffer container = __create(capacity, SIZEOF);
+        var container = __create(capacity, SIZEOF);
         return new Buffer(memAddress(container), container, -1, 0, capacity, capacity);
     }
 
@@ -201,7 +200,7 @@ public class StdVideoAV1TileInfoFlag extends Struct<StdVideoAV1TileInfoFlag> imp
     // -----------------------------------
 
     static int nbitfield0(long struct) { return memGetInt(struct + StdVideoAV1TileInfoFlag.BITFIELD0); }
-    /** Unsafe version of {@link #uniform_tile_spacing_flag}. */
+    /** Unsafe version of {@link #uniform_tile_spacing_flag() uniform_tile_spacing_flag}. */
     public static int nuniform_tile_spacing_flag(long struct) { return nbitfield0(struct) & 0x00_00_00_01; }
     static int nbitfield1(long struct) { return memGetInt(struct + StdVideoAV1TileInfoFlag.BITFIELD1); }
     static int nreserved(long struct) { return nbitfield1(struct) & 0x7F_FF_FF_FF; }
@@ -256,8 +255,7 @@ public class StdVideoAV1TileInfoFlag extends Struct<StdVideoAV1TileInfoFlag> imp
         }
 
         /** @return the value of the {@code uniform_tile_spacing_flag} field. */
-        @NativeType("uint32_t")
-        public boolean uniform_tile_spacing_flag() { return StdVideoAV1TileInfoFlag.nuniform_tile_spacing_flag(address()) != 0; }
+        public @NativeType("uint32_t") boolean uniform_tile_spacing_flag() { return StdVideoAV1TileInfoFlag.nuniform_tile_spacing_flag(address()) != 0; }
 
         /** Sets the specified value to the {@code uniform_tile_spacing_flag} field. */
         public StdVideoAV1TileInfoFlag.Buffer uniform_tile_spacing_flag(@NativeType("uint32_t") boolean value) { StdVideoAV1TileInfoFlag.nuniform_tile_spacing_flag(address(), value ? 1 : 0); return this; }

@@ -120,8 +120,7 @@ public class ARBViewportArray {
     }
 
     /** {@code void glGetFloati_v(GLenum target, GLuint index, GLfloat * data)} */
-    @NativeType("void")
-    public static float glGetFloati(@NativeType("GLenum") int target, @NativeType("GLuint") int index) {
+    public static @NativeType("void") float glGetFloati(@NativeType("GLenum") int target, @NativeType("GLuint") int index) {
         return GL41C.glGetFloati(target, index);
     }
 
@@ -138,44 +137,8 @@ public class ARBViewportArray {
     }
 
     /** {@code void glGetDoublei_v(GLenum target, GLuint index, GLdouble * data)} */
-    @NativeType("void")
-    public static double glGetDoublei(@NativeType("GLenum") int target, @NativeType("GLuint") int index) {
+    public static @NativeType("void") double glGetDoublei(@NativeType("GLenum") int target, @NativeType("GLuint") int index) {
         return GL41C.glGetDoublei(target, index);
-    }
-
-    /** {@code void glViewportArrayv(GLuint first, GLsizei count, GLfloat const * v)} */
-    public static void glViewportArrayv(@NativeType("GLuint") int first, @NativeType("GLfloat const *") float[] v) {
-        GL41C.glViewportArrayv(first, v);
-    }
-
-    /** {@code void glViewportIndexedfv(GLuint index, GLfloat const * v)} */
-    public static void glViewportIndexedfv(@NativeType("GLuint") int index, @NativeType("GLfloat const *") float[] v) {
-        GL41C.glViewportIndexedfv(index, v);
-    }
-
-    /** {@code void glScissorArrayv(GLuint first, GLsizei count, GLint const * v)} */
-    public static void glScissorArrayv(@NativeType("GLuint") int first, @NativeType("GLint const *") int[] v) {
-        GL41C.glScissorArrayv(first, v);
-    }
-
-    /** {@code void glScissorIndexedv(GLuint index, GLint const * v)} */
-    public static void glScissorIndexedv(@NativeType("GLuint") int index, @NativeType("GLint const *") int[] v) {
-        GL41C.glScissorIndexedv(index, v);
-    }
-
-    /** {@code void glDepthRangeArrayv(GLuint first, GLsizei count, GLdouble const * v)} */
-    public static void glDepthRangeArrayv(@NativeType("GLuint") int first, @NativeType("GLdouble const *") double[] v) {
-        GL41C.glDepthRangeArrayv(first, v);
-    }
-
-    /** {@code void glGetFloati_v(GLenum target, GLuint index, GLfloat * data)} */
-    public static void glGetFloati_v(@NativeType("GLenum") int target, @NativeType("GLuint") int index, @NativeType("GLfloat *") float[] data) {
-        GL41C.glGetFloati_v(target, index, data);
-    }
-
-    /** {@code void glGetDoublei_v(GLenum target, GLuint index, GLdouble * data)} */
-    public static void glGetDoublei_v(@NativeType("GLenum") int target, @NativeType("GLuint") int index, @NativeType("GLdouble *") double[] data) {
-        GL41C.glGetDoublei_v(target, index, data);
     }
 
 }

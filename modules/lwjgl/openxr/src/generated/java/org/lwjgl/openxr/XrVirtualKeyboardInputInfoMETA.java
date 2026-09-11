@@ -13,7 +13,6 @@ import org.lwjgl.*;
 import org.lwjgl.system.*;
 
 import static org.lwjgl.system.MemoryUtil.*;
-import static org.lwjgl.system.MemoryStack.*;
 
 /**
  * <pre><code>
@@ -46,7 +45,7 @@ public class XrVirtualKeyboardInputInfoMETA extends Struct<XrVirtualKeyboardInpu
     static {
         XrPosef.createSafe(NULL);
 
-        Layout layout = __struct(
+        var layout = __struct(
             __member(4),
             __member(POINTER_SIZE),
             __member(4),
@@ -82,29 +81,25 @@ public class XrVirtualKeyboardInputInfoMETA extends Struct<XrVirtualKeyboardInpu
      * <p>The created instance holds a strong reference to the container object.</p>
      */
     public XrVirtualKeyboardInputInfoMETA(ByteBuffer container) {
-        super(memAddress(container), __checkContainer(container, SIZEOF));
+        __checkContainer(container, SIZEOF);
+        super(memAddress(container), container);
     }
 
     @Override
     public int sizeof() { return SIZEOF; }
 
     /** @return the value of the {@code type} field. */
-    @NativeType("XrStructureType")
-    public int type() { return ntype(address()); }
+    public @NativeType("XrStructureType") int type() { return ntype(address()); }
     /** @return the value of the {@code next} field. */
-    @NativeType("void const *")
-    public long next() { return nnext(address()); }
+    public @NativeType("void const *") long next() { return nnext(address()); }
     /** @return the value of the {@code inputSource} field. */
-    @NativeType("XrVirtualKeyboardInputSourceMETA")
-    public int inputSource() { return ninputSource(address()); }
+    public @NativeType("XrVirtualKeyboardInputSourceMETA") int inputSource() { return ninputSource(address()); }
     /** @return the value of the {@code inputSpace} field. */
-    @NativeType("XrSpace")
-    public long inputSpace() { return ninputSpace(address()); }
+    public @NativeType("XrSpace") long inputSpace() { return ninputSpace(address()); }
     /** @return a {@link XrPosef} view of the {@code inputPoseInSpace} field. */
     public XrPosef inputPoseInSpace() { return ninputPoseInSpace(address()); }
     /** @return the value of the {@code inputState} field. */
-    @NativeType("XrVirtualKeyboardInputStateFlagsMETA")
-    public long inputState() { return ninputState(address()); }
+    public @NativeType("XrVirtualKeyboardInputStateFlagsMETA") long inputState() { return ninputState(address()); }
 
     /** Sets the specified value to the {@code type} field. */
     public XrVirtualKeyboardInputInfoMETA type(@NativeType("XrStructureType") int value) { ntype(address(), value); return this; }
@@ -128,7 +123,7 @@ public class XrVirtualKeyboardInputInfoMETA extends Struct<XrVirtualKeyboardInpu
         int type,
         long next,
         int inputSource,
-        XrSpace inputSpace,
+        @Nullable XrSpace inputSpace,
         XrPosef inputPoseInSpace,
         long inputState
     ) {
@@ -138,7 +133,6 @@ public class XrVirtualKeyboardInputInfoMETA extends Struct<XrVirtualKeyboardInpu
         inputSpace(inputSpace);
         inputPoseInSpace(inputPoseInSpace);
         inputState(inputState);
-
         return this;
     }
 
@@ -168,7 +162,7 @@ public class XrVirtualKeyboardInputInfoMETA extends Struct<XrVirtualKeyboardInpu
 
     /** Returns a new {@code XrVirtualKeyboardInputInfoMETA} instance allocated with {@link BufferUtils}. */
     public static XrVirtualKeyboardInputInfoMETA create() {
-        ByteBuffer container = BufferUtils.createByteBuffer(SIZEOF);
+        var container = BufferUtils.createByteBuffer(SIZEOF);
         return new XrVirtualKeyboardInputInfoMETA(memAddress(container), container);
     }
 
@@ -206,7 +200,7 @@ public class XrVirtualKeyboardInputInfoMETA extends Struct<XrVirtualKeyboardInpu
      * @param capacity the buffer capacity
      */
     public static XrVirtualKeyboardInputInfoMETA.Buffer create(int capacity) {
-        ByteBuffer container = __create(capacity, SIZEOF);
+        var container = __create(capacity, SIZEOF);
         return new Buffer(memAddress(container), container, -1, 0, capacity, capacity);
     }
 
@@ -265,17 +259,17 @@ public class XrVirtualKeyboardInputInfoMETA extends Struct<XrVirtualKeyboardInpu
 
     // -----------------------------------
 
-    /** Unsafe version of {@link #type}. */
+    /** Unsafe version of {@link #type() type}. */
     public static int ntype(long struct) { return memGetInt(struct + XrVirtualKeyboardInputInfoMETA.TYPE); }
-    /** Unsafe version of {@link #next}. */
+    /** Unsafe version of {@link #next() next}. */
     public static long nnext(long struct) { return memGetAddress(struct + XrVirtualKeyboardInputInfoMETA.NEXT); }
-    /** Unsafe version of {@link #inputSource}. */
+    /** Unsafe version of {@link #inputSource() inputSource}. */
     public static int ninputSource(long struct) { return memGetInt(struct + XrVirtualKeyboardInputInfoMETA.INPUTSOURCE); }
-    /** Unsafe version of {@link #inputSpace}. */
+    /** Unsafe version of {@link #inputSpace() inputSpace}. */
     public static long ninputSpace(long struct) { return memGetAddress(struct + XrVirtualKeyboardInputInfoMETA.INPUTSPACE); }
-    /** Unsafe version of {@link #inputPoseInSpace}. */
+    /** Unsafe version of {@link #inputPoseInSpace() inputPoseInSpace}. */
     public static XrPosef ninputPoseInSpace(long struct) { return XrPosef.create(struct + XrVirtualKeyboardInputInfoMETA.INPUTPOSEINSPACE); }
-    /** Unsafe version of {@link #inputState}. */
+    /** Unsafe version of {@link #inputState() inputState}. */
     public static long ninputState(long struct) { return memGetLong(struct + XrVirtualKeyboardInputInfoMETA.INPUTSTATE); }
 
     /** Unsafe version of {@link #type(int) type}. */
@@ -335,22 +329,17 @@ public class XrVirtualKeyboardInputInfoMETA extends Struct<XrVirtualKeyboardInpu
         }
 
         /** @return the value of the {@code type} field. */
-        @NativeType("XrStructureType")
-        public int type() { return XrVirtualKeyboardInputInfoMETA.ntype(address()); }
+        public @NativeType("XrStructureType") int type() { return XrVirtualKeyboardInputInfoMETA.ntype(address()); }
         /** @return the value of the {@code next} field. */
-        @NativeType("void const *")
-        public long next() { return XrVirtualKeyboardInputInfoMETA.nnext(address()); }
+        public @NativeType("void const *") long next() { return XrVirtualKeyboardInputInfoMETA.nnext(address()); }
         /** @return the value of the {@code inputSource} field. */
-        @NativeType("XrVirtualKeyboardInputSourceMETA")
-        public int inputSource() { return XrVirtualKeyboardInputInfoMETA.ninputSource(address()); }
+        public @NativeType("XrVirtualKeyboardInputSourceMETA") int inputSource() { return XrVirtualKeyboardInputInfoMETA.ninputSource(address()); }
         /** @return the value of the {@code inputSpace} field. */
-        @NativeType("XrSpace")
-        public long inputSpace() { return XrVirtualKeyboardInputInfoMETA.ninputSpace(address()); }
+        public @NativeType("XrSpace") long inputSpace() { return XrVirtualKeyboardInputInfoMETA.ninputSpace(address()); }
         /** @return a {@link XrPosef} view of the {@code inputPoseInSpace} field. */
         public XrPosef inputPoseInSpace() { return XrVirtualKeyboardInputInfoMETA.ninputPoseInSpace(address()); }
         /** @return the value of the {@code inputState} field. */
-        @NativeType("XrVirtualKeyboardInputStateFlagsMETA")
-        public long inputState() { return XrVirtualKeyboardInputInfoMETA.ninputState(address()); }
+        public @NativeType("XrVirtualKeyboardInputStateFlagsMETA") long inputState() { return XrVirtualKeyboardInputInfoMETA.ninputState(address()); }
 
         /** Sets the specified value to the {@code type} field. */
         public XrVirtualKeyboardInputInfoMETA.Buffer type(@NativeType("XrStructureType") int value) { XrVirtualKeyboardInputInfoMETA.ntype(address(), value); return this; }

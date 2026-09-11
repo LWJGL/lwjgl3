@@ -8,47 +8,36 @@ package org.lwjgl.glfw;
 import org.jspecify.annotations.*;
 
 import org.lwjgl.system.*;
-
-import static org.lwjgl.system.MemoryUtil.*;
+import org.lwjgl.system.ffm.*;
 
 import static org.lwjgl.glfw.GLFW.*;
+import static org.lwjgl.system.MemoryUtil.*;
+import static org.lwjgl.system.ffm.FFM.*;
 
 /** Callback function: {@link #invoke GLFWkeyfun} */
-public abstract class GLFWKeyCallback extends Callback implements GLFWKeyCallbackI {
+@FunctionalInterface
+@NativeType("GLFWkeyfun")
+public interface GLFWKeyCallback extends Callback {
 
-    /**
-     * Creates a {@code GLFWKeyCallback} instance from the specified function pointer.
-     *
-     * @return the new {@code GLFWKeyCallback}
-     */
-    public static GLFWKeyCallback create(long functionPointer) { return create(Callback.get(functionPointer), functionPointer); }
+    UpcallBinder<GLFWKeyCallback> $ = ffmUpcall(GLFWKeyCallback.class, GLFW.LazyInit.BINDER_CONFIG);
+
+    @Override
+    default UpcallBinder<GLFWKeyCallback> binder() { return $; }
+
+    /** Creates a {@code GLFWKeyCallback} instance from the specified function pointer. */
+    static GLFWKeyCallback create(long functionPointer) { return $.container(Upcalls.get(functionPointer), functionPointer); }
 
     /** Like {@link #create(long) create}, but returns {@code null} if {@code functionPointer} is {@code NULL}. */
-    public static @Nullable GLFWKeyCallback createSafe(long functionPointer) { return functionPointer == NULL ? null : create(functionPointer); }
+    static @Nullable GLFWKeyCallback createSafe(long functionPointer) { return functionPointer == NULL ? null : create(functionPointer); }
 
-    /** Creates a {@code GLFWKeyCallback} instance that delegates to the specified {@code GLFWKeyCallbackI} instance. */
-    public static GLFWKeyCallback create(GLFWKeyCallbackI instance) { return create(instance, instance.address()); }
+    /** Creates a {@code GLFWKeyCallback} instance that delegates to the specified callback. */
+    static GLFWKeyCallback create(GLFWKeyCallback instance) { return $.container(instance, instance.address()); }
 
-    private static GLFWKeyCallback create(GLFWKeyCallbackI instance, long functionPointer) {
-        return instance instanceof GLFWKeyCallback
-            ? (GLFWKeyCallback)instance
-            : new GLFWKeyCallback(functionPointer) {
-                @Override public void invoke(long window, int key, int scancode, int action, int mods) {
-                    instance.invoke(window, key, scancode, action, mods);
-                }
-            };
-    }
-
-    protected GLFWKeyCallback() {
-        super(DESCRIPTOR);
-    }
-
-    GLFWKeyCallback(long functionPointer) {
-        super(functionPointer);
-    }
+    /** {@code void (* GLFWkeyfun) (GLFWwindow * window, int key, int scancode, int action, int mods)} */
+    void invoke(@FFMPointer @NativeType("GLFWwindow *") long window, int key, int scancode, int action, int mods);
 
     /** See {@link GLFW#glfwSetKeyCallback SetKeyCallback}. */
-    public GLFWKeyCallback set(long window) {
+    default GLFWKeyCallback set(long window) {
         glfwSetKeyCallback(window, this);
         return this;
     }

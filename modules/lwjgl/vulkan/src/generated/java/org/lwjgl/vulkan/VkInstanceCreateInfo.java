@@ -14,7 +14,6 @@ import org.lwjgl.system.*;
 
 import static org.lwjgl.system.Checks.*;
 import static org.lwjgl.system.MemoryUtil.*;
-import static org.lwjgl.system.MemoryStack.*;
 
 /**
  * <pre><code>
@@ -49,7 +48,7 @@ public class VkInstanceCreateInfo extends Struct<VkInstanceCreateInfo> implement
         PPENABLEDEXTENSIONNAMES;
 
     static {
-        Layout layout = __struct(
+        var layout = __struct(
             __member(4),
             __member(POINTER_SIZE),
             __member(4),
@@ -89,36 +88,29 @@ public class VkInstanceCreateInfo extends Struct<VkInstanceCreateInfo> implement
      * <p>The created instance holds a strong reference to the container object.</p>
      */
     public VkInstanceCreateInfo(ByteBuffer container) {
-        super(memAddress(container), __checkContainer(container, SIZEOF));
+        __checkContainer(container, SIZEOF);
+        super(memAddress(container), container);
     }
 
     @Override
     public int sizeof() { return SIZEOF; }
 
     /** @return the value of the {@code sType} field. */
-    @NativeType("VkStructureType")
-    public int sType() { return nsType(address()); }
+    public @NativeType("VkStructureType") int sType() { return nsType(address()); }
     /** @return the value of the {@code pNext} field. */
-    @NativeType("void const *")
-    public long pNext() { return npNext(address()); }
+    public @NativeType("void const *") long pNext() { return npNext(address()); }
     /** @return the value of the {@code flags} field. */
-    @NativeType("VkInstanceCreateFlags")
-    public int flags() { return nflags(address()); }
+    public @NativeType("VkInstanceCreateFlags") int flags() { return nflags(address()); }
     /** @return a {@link VkApplicationInfo} view of the struct pointed to by the {@code pApplicationInfo} field. */
-    @NativeType("VkApplicationInfo const *")
-    public @Nullable VkApplicationInfo pApplicationInfo() { return npApplicationInfo(address()); }
+    public @Nullable @NativeType("VkApplicationInfo const *") VkApplicationInfo pApplicationInfo() { return npApplicationInfo(address()); }
     /** @return the value of the {@code enabledLayerCount} field. */
-    @NativeType("uint32_t")
-    public int enabledLayerCount() { return nenabledLayerCount(address()); }
+    public @NativeType("uint32_t") int enabledLayerCount() { return nenabledLayerCount(address()); }
     /** @return a {@link PointerBuffer} view of the data pointed to by the {@code ppEnabledLayerNames} field. */
-    @NativeType("char const * const *")
-    public @Nullable PointerBuffer ppEnabledLayerNames() { return nppEnabledLayerNames(address()); }
+    public @Nullable @NativeType("char const * const *") PointerBuffer ppEnabledLayerNames() { return nppEnabledLayerNames(address()); }
     /** @return the value of the {@code enabledExtensionCount} field. */
-    @NativeType("uint32_t")
-    public int enabledExtensionCount() { return nenabledExtensionCount(address()); }
+    public @NativeType("uint32_t") int enabledExtensionCount() { return nenabledExtensionCount(address()); }
     /** @return a {@link PointerBuffer} view of the data pointed to by the {@code ppEnabledExtensionNames} field. */
-    @NativeType("char const * const *")
-    public @Nullable PointerBuffer ppEnabledExtensionNames() { return nppEnabledExtensionNames(address()); }
+    public @Nullable @NativeType("char const * const *") PointerBuffer ppEnabledExtensionNames() { return nppEnabledExtensionNames(address()); }
 
     /** Sets the specified value to the {@code sType} field. */
     public VkInstanceCreateInfo sType(@NativeType("VkStructureType") int value) { nsType(address(), value); return this; }
@@ -164,7 +156,6 @@ public class VkInstanceCreateInfo extends Struct<VkInstanceCreateInfo> implement
         pApplicationInfo(pApplicationInfo);
         ppEnabledLayerNames(ppEnabledLayerNames);
         ppEnabledExtensionNames(ppEnabledExtensionNames);
-
         return this;
     }
 
@@ -194,7 +185,7 @@ public class VkInstanceCreateInfo extends Struct<VkInstanceCreateInfo> implement
 
     /** Returns a new {@code VkInstanceCreateInfo} instance allocated with {@link BufferUtils}. */
     public static VkInstanceCreateInfo create() {
-        ByteBuffer container = BufferUtils.createByteBuffer(SIZEOF);
+        var container = BufferUtils.createByteBuffer(SIZEOF);
         return new VkInstanceCreateInfo(memAddress(container), container);
     }
 
@@ -232,7 +223,7 @@ public class VkInstanceCreateInfo extends Struct<VkInstanceCreateInfo> implement
      * @param capacity the buffer capacity
      */
     public static VkInstanceCreateInfo.Buffer create(int capacity) {
-        ByteBuffer container = __create(capacity, SIZEOF);
+        var container = __create(capacity, SIZEOF);
         return new Buffer(memAddress(container), container, -1, 0, capacity, capacity);
     }
 
@@ -291,19 +282,19 @@ public class VkInstanceCreateInfo extends Struct<VkInstanceCreateInfo> implement
 
     // -----------------------------------
 
-    /** Unsafe version of {@link #sType}. */
+    /** Unsafe version of {@link #sType() sType}. */
     public static int nsType(long struct) { return memGetInt(struct + VkInstanceCreateInfo.STYPE); }
-    /** Unsafe version of {@link #pNext}. */
+    /** Unsafe version of {@link #pNext() pNext}. */
     public static long npNext(long struct) { return memGetAddress(struct + VkInstanceCreateInfo.PNEXT); }
-    /** Unsafe version of {@link #flags}. */
+    /** Unsafe version of {@link #flags() flags}. */
     public static int nflags(long struct) { return memGetInt(struct + VkInstanceCreateInfo.FLAGS); }
-    /** Unsafe version of {@link #pApplicationInfo}. */
+    /** Unsafe version of {@link #pApplicationInfo() pApplicationInfo}. */
     public static @Nullable VkApplicationInfo npApplicationInfo(long struct) { return VkApplicationInfo.createSafe(memGetAddress(struct + VkInstanceCreateInfo.PAPPLICATIONINFO)); }
-    /** Unsafe version of {@link #enabledLayerCount}. */
+    /** Unsafe version of {@link #enabledLayerCount() enabledLayerCount}. */
     public static int nenabledLayerCount(long struct) { return memGetInt(struct + VkInstanceCreateInfo.ENABLEDLAYERCOUNT); }
     /** Unsafe version of {@link #ppEnabledLayerNames() ppEnabledLayerNames}. */
     public static @Nullable PointerBuffer nppEnabledLayerNames(long struct) { return memPointerBufferSafe(memGetAddress(struct + VkInstanceCreateInfo.PPENABLEDLAYERNAMES), nenabledLayerCount(struct)); }
-    /** Unsafe version of {@link #enabledExtensionCount}. */
+    /** Unsafe version of {@link #enabledExtensionCount() enabledExtensionCount}. */
     public static int nenabledExtensionCount(long struct) { return memGetInt(struct + VkInstanceCreateInfo.ENABLEDEXTENSIONCOUNT); }
     /** Unsafe version of {@link #ppEnabledExtensionNames() ppEnabledExtensionNames}. */
     public static @Nullable PointerBuffer nppEnabledExtensionNames(long struct) { return memPointerBufferSafe(memGetAddress(struct + VkInstanceCreateInfo.PPENABLEDEXTENSIONNAMES), nenabledExtensionCount(struct)); }
@@ -319,11 +310,17 @@ public class VkInstanceCreateInfo extends Struct<VkInstanceCreateInfo> implement
     /** Sets the specified value to the {@code enabledLayerCount} field of the specified {@code struct}. */
     public static void nenabledLayerCount(long struct, int value) { memPutInt(struct + VkInstanceCreateInfo.ENABLEDLAYERCOUNT, value); }
     /** Unsafe version of {@link #ppEnabledLayerNames(PointerBuffer) ppEnabledLayerNames}. */
-    public static void nppEnabledLayerNames(long struct, @Nullable PointerBuffer value) { memPutAddress(struct + VkInstanceCreateInfo.PPENABLEDLAYERNAMES, memAddressSafe(value)); nenabledLayerCount(struct, value == null ? 0 : value.remaining()); }
+    public static void nppEnabledLayerNames(long struct, @Nullable PointerBuffer value) {
+        memPutAddress(struct + VkInstanceCreateInfo.PPENABLEDLAYERNAMES, memAddressSafe(value));
+        nenabledLayerCount(struct, value == null ? 0 : value.remaining());
+    }
     /** Sets the specified value to the {@code enabledExtensionCount} field of the specified {@code struct}. */
     public static void nenabledExtensionCount(long struct, int value) { memPutInt(struct + VkInstanceCreateInfo.ENABLEDEXTENSIONCOUNT, value); }
     /** Unsafe version of {@link #ppEnabledExtensionNames(PointerBuffer) ppEnabledExtensionNames}. */
-    public static void nppEnabledExtensionNames(long struct, @Nullable PointerBuffer value) { memPutAddress(struct + VkInstanceCreateInfo.PPENABLEDEXTENSIONNAMES, memAddressSafe(value)); nenabledExtensionCount(struct, value == null ? 0 : value.remaining()); }
+    public static void nppEnabledExtensionNames(long struct, @Nullable PointerBuffer value) {
+        memPutAddress(struct + VkInstanceCreateInfo.PPENABLEDEXTENSIONNAMES, memAddressSafe(value));
+        nenabledExtensionCount(struct, value == null ? 0 : value.remaining());
+    }
 
     /**
      * Validates pointer members that should not be {@code NULL}.
@@ -383,29 +380,21 @@ public class VkInstanceCreateInfo extends Struct<VkInstanceCreateInfo> implement
         }
 
         /** @return the value of the {@code sType} field. */
-        @NativeType("VkStructureType")
-        public int sType() { return VkInstanceCreateInfo.nsType(address()); }
+        public @NativeType("VkStructureType") int sType() { return VkInstanceCreateInfo.nsType(address()); }
         /** @return the value of the {@code pNext} field. */
-        @NativeType("void const *")
-        public long pNext() { return VkInstanceCreateInfo.npNext(address()); }
+        public @NativeType("void const *") long pNext() { return VkInstanceCreateInfo.npNext(address()); }
         /** @return the value of the {@code flags} field. */
-        @NativeType("VkInstanceCreateFlags")
-        public int flags() { return VkInstanceCreateInfo.nflags(address()); }
+        public @NativeType("VkInstanceCreateFlags") int flags() { return VkInstanceCreateInfo.nflags(address()); }
         /** @return a {@link VkApplicationInfo} view of the struct pointed to by the {@code pApplicationInfo} field. */
-        @NativeType("VkApplicationInfo const *")
-        public @Nullable VkApplicationInfo pApplicationInfo() { return VkInstanceCreateInfo.npApplicationInfo(address()); }
+        public @Nullable @NativeType("VkApplicationInfo const *") VkApplicationInfo pApplicationInfo() { return VkInstanceCreateInfo.npApplicationInfo(address()); }
         /** @return the value of the {@code enabledLayerCount} field. */
-        @NativeType("uint32_t")
-        public int enabledLayerCount() { return VkInstanceCreateInfo.nenabledLayerCount(address()); }
+        public @NativeType("uint32_t") int enabledLayerCount() { return VkInstanceCreateInfo.nenabledLayerCount(address()); }
         /** @return a {@link PointerBuffer} view of the data pointed to by the {@code ppEnabledLayerNames} field. */
-        @NativeType("char const * const *")
-        public @Nullable PointerBuffer ppEnabledLayerNames() { return VkInstanceCreateInfo.nppEnabledLayerNames(address()); }
+        public @Nullable @NativeType("char const * const *") PointerBuffer ppEnabledLayerNames() { return VkInstanceCreateInfo.nppEnabledLayerNames(address()); }
         /** @return the value of the {@code enabledExtensionCount} field. */
-        @NativeType("uint32_t")
-        public int enabledExtensionCount() { return VkInstanceCreateInfo.nenabledExtensionCount(address()); }
+        public @NativeType("uint32_t") int enabledExtensionCount() { return VkInstanceCreateInfo.nenabledExtensionCount(address()); }
         /** @return a {@link PointerBuffer} view of the data pointed to by the {@code ppEnabledExtensionNames} field. */
-        @NativeType("char const * const *")
-        public @Nullable PointerBuffer ppEnabledExtensionNames() { return VkInstanceCreateInfo.nppEnabledExtensionNames(address()); }
+        public @Nullable @NativeType("char const * const *") PointerBuffer ppEnabledExtensionNames() { return VkInstanceCreateInfo.nppEnabledExtensionNames(address()); }
 
         /** Sets the specified value to the {@code sType} field. */
         public VkInstanceCreateInfo.Buffer sType(@NativeType("VkStructureType") int value) { VkInstanceCreateInfo.nsType(address(), value); return this; }

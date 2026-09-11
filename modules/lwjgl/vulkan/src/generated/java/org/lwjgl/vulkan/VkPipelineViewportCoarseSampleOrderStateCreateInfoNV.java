@@ -14,7 +14,6 @@ import org.lwjgl.system.*;
 
 import static org.lwjgl.system.Checks.*;
 import static org.lwjgl.system.MemoryUtil.*;
-import static org.lwjgl.system.MemoryStack.*;
 
 /**
  * <pre><code>
@@ -43,7 +42,7 @@ public class VkPipelineViewportCoarseSampleOrderStateCreateInfoNV extends Struct
         PCUSTOMSAMPLEORDERS;
 
     static {
-        Layout layout = __struct(
+        var layout = __struct(
             __member(4),
             __member(POINTER_SIZE),
             __member(4),
@@ -77,27 +76,23 @@ public class VkPipelineViewportCoarseSampleOrderStateCreateInfoNV extends Struct
      * <p>The created instance holds a strong reference to the container object.</p>
      */
     public VkPipelineViewportCoarseSampleOrderStateCreateInfoNV(ByteBuffer container) {
-        super(memAddress(container), __checkContainer(container, SIZEOF));
+        __checkContainer(container, SIZEOF);
+        super(memAddress(container), container);
     }
 
     @Override
     public int sizeof() { return SIZEOF; }
 
     /** @return the value of the {@code sType} field. */
-    @NativeType("VkStructureType")
-    public int sType() { return nsType(address()); }
+    public @NativeType("VkStructureType") int sType() { return nsType(address()); }
     /** @return the value of the {@code pNext} field. */
-    @NativeType("void const *")
-    public long pNext() { return npNext(address()); }
+    public @NativeType("void const *") long pNext() { return npNext(address()); }
     /** @return the value of the {@code sampleOrderType} field. */
-    @NativeType("VkCoarseSampleOrderTypeNV")
-    public int sampleOrderType() { return nsampleOrderType(address()); }
+    public @NativeType("VkCoarseSampleOrderTypeNV") int sampleOrderType() { return nsampleOrderType(address()); }
     /** @return the value of the {@code customSampleOrderCount} field. */
-    @NativeType("uint32_t")
-    public int customSampleOrderCount() { return ncustomSampleOrderCount(address()); }
+    public @NativeType("uint32_t") int customSampleOrderCount() { return ncustomSampleOrderCount(address()); }
     /** @return a {@link VkCoarseSampleOrderCustomNV.Buffer} view of the struct array pointed to by the {@code pCustomSampleOrders} field. */
-    @NativeType("VkCoarseSampleOrderCustomNV const *")
-    public VkCoarseSampleOrderCustomNV.@Nullable Buffer pCustomSampleOrders() { return npCustomSampleOrders(address()); }
+    public @NativeType("VkCoarseSampleOrderCustomNV const *") VkCoarseSampleOrderCustomNV.@Nullable Buffer pCustomSampleOrders() { return npCustomSampleOrders(address()); }
 
     /** Sets the specified value to the {@code sType} field. */
     public VkPipelineViewportCoarseSampleOrderStateCreateInfoNV sType(@NativeType("VkStructureType") int value) { nsType(address(), value); return this; }
@@ -121,7 +116,6 @@ public class VkPipelineViewportCoarseSampleOrderStateCreateInfoNV extends Struct
         pNext(pNext);
         sampleOrderType(sampleOrderType);
         pCustomSampleOrders(pCustomSampleOrders);
-
         return this;
     }
 
@@ -151,7 +145,7 @@ public class VkPipelineViewportCoarseSampleOrderStateCreateInfoNV extends Struct
 
     /** Returns a new {@code VkPipelineViewportCoarseSampleOrderStateCreateInfoNV} instance allocated with {@link BufferUtils}. */
     public static VkPipelineViewportCoarseSampleOrderStateCreateInfoNV create() {
-        ByteBuffer container = BufferUtils.createByteBuffer(SIZEOF);
+        var container = BufferUtils.createByteBuffer(SIZEOF);
         return new VkPipelineViewportCoarseSampleOrderStateCreateInfoNV(memAddress(container), container);
     }
 
@@ -189,7 +183,7 @@ public class VkPipelineViewportCoarseSampleOrderStateCreateInfoNV extends Struct
      * @param capacity the buffer capacity
      */
     public static VkPipelineViewportCoarseSampleOrderStateCreateInfoNV.Buffer create(int capacity) {
-        ByteBuffer container = __create(capacity, SIZEOF);
+        var container = __create(capacity, SIZEOF);
         return new Buffer(memAddress(container), container, -1, 0, capacity, capacity);
     }
 
@@ -248,15 +242,15 @@ public class VkPipelineViewportCoarseSampleOrderStateCreateInfoNV extends Struct
 
     // -----------------------------------
 
-    /** Unsafe version of {@link #sType}. */
+    /** Unsafe version of {@link #sType() sType}. */
     public static int nsType(long struct) { return memGetInt(struct + VkPipelineViewportCoarseSampleOrderStateCreateInfoNV.STYPE); }
-    /** Unsafe version of {@link #pNext}. */
+    /** Unsafe version of {@link #pNext() pNext}. */
     public static long npNext(long struct) { return memGetAddress(struct + VkPipelineViewportCoarseSampleOrderStateCreateInfoNV.PNEXT); }
-    /** Unsafe version of {@link #sampleOrderType}. */
+    /** Unsafe version of {@link #sampleOrderType() sampleOrderType}. */
     public static int nsampleOrderType(long struct) { return memGetInt(struct + VkPipelineViewportCoarseSampleOrderStateCreateInfoNV.SAMPLEORDERTYPE); }
-    /** Unsafe version of {@link #customSampleOrderCount}. */
+    /** Unsafe version of {@link #customSampleOrderCount() customSampleOrderCount}. */
     public static int ncustomSampleOrderCount(long struct) { return memGetInt(struct + VkPipelineViewportCoarseSampleOrderStateCreateInfoNV.CUSTOMSAMPLEORDERCOUNT); }
-    /** Unsafe version of {@link #pCustomSampleOrders}. */
+    /** Unsafe version of {@link #pCustomSampleOrders() pCustomSampleOrders}. */
     public static VkCoarseSampleOrderCustomNV.@Nullable Buffer npCustomSampleOrders(long struct) { return VkCoarseSampleOrderCustomNV.createSafe(memGetAddress(struct + VkPipelineViewportCoarseSampleOrderStateCreateInfoNV.PCUSTOMSAMPLEORDERS), ncustomSampleOrderCount(struct)); }
 
     /** Unsafe version of {@link #sType(int) sType}. */
@@ -268,7 +262,10 @@ public class VkPipelineViewportCoarseSampleOrderStateCreateInfoNV extends Struct
     /** Sets the specified value to the {@code customSampleOrderCount} field of the specified {@code struct}. */
     public static void ncustomSampleOrderCount(long struct, int value) { memPutInt(struct + VkPipelineViewportCoarseSampleOrderStateCreateInfoNV.CUSTOMSAMPLEORDERCOUNT, value); }
     /** Unsafe version of {@link #pCustomSampleOrders(VkCoarseSampleOrderCustomNV.Buffer) pCustomSampleOrders}. */
-    public static void npCustomSampleOrders(long struct, VkCoarseSampleOrderCustomNV.@Nullable Buffer value) { memPutAddress(struct + VkPipelineViewportCoarseSampleOrderStateCreateInfoNV.PCUSTOMSAMPLEORDERS, memAddressSafe(value)); ncustomSampleOrderCount(struct, value == null ? 0 : value.remaining()); }
+    public static void npCustomSampleOrders(long struct, VkCoarseSampleOrderCustomNV.@Nullable Buffer value) {
+        memPutAddress(struct + VkPipelineViewportCoarseSampleOrderStateCreateInfoNV.PCUSTOMSAMPLEORDERS, memAddressSafe(value));
+        ncustomSampleOrderCount(struct, value == null ? 0 : value.remaining());
+    }
 
     /**
      * Validates pointer members that should not be {@code NULL}.
@@ -278,7 +275,7 @@ public class VkPipelineViewportCoarseSampleOrderStateCreateInfoNV extends Struct
     public static void validate(long struct) {
         int customSampleOrderCount = ncustomSampleOrderCount(struct);
         if (customSampleOrderCount != 0) {
-            long pCustomSampleOrders = memGetAddress(struct + VkPipelineViewportCoarseSampleOrderStateCreateInfoNV.PCUSTOMSAMPLEORDERS);
+            var pCustomSampleOrders = memGetAddress(struct + VkPipelineViewportCoarseSampleOrderStateCreateInfoNV.PCUSTOMSAMPLEORDERS);
             check(pCustomSampleOrders);
             validate(pCustomSampleOrders, customSampleOrderCount, VkCoarseSampleOrderCustomNV.SIZEOF, VkCoarseSampleOrderCustomNV::validate);
         }
@@ -328,20 +325,15 @@ public class VkPipelineViewportCoarseSampleOrderStateCreateInfoNV extends Struct
         }
 
         /** @return the value of the {@code sType} field. */
-        @NativeType("VkStructureType")
-        public int sType() { return VkPipelineViewportCoarseSampleOrderStateCreateInfoNV.nsType(address()); }
+        public @NativeType("VkStructureType") int sType() { return VkPipelineViewportCoarseSampleOrderStateCreateInfoNV.nsType(address()); }
         /** @return the value of the {@code pNext} field. */
-        @NativeType("void const *")
-        public long pNext() { return VkPipelineViewportCoarseSampleOrderStateCreateInfoNV.npNext(address()); }
+        public @NativeType("void const *") long pNext() { return VkPipelineViewportCoarseSampleOrderStateCreateInfoNV.npNext(address()); }
         /** @return the value of the {@code sampleOrderType} field. */
-        @NativeType("VkCoarseSampleOrderTypeNV")
-        public int sampleOrderType() { return VkPipelineViewportCoarseSampleOrderStateCreateInfoNV.nsampleOrderType(address()); }
+        public @NativeType("VkCoarseSampleOrderTypeNV") int sampleOrderType() { return VkPipelineViewportCoarseSampleOrderStateCreateInfoNV.nsampleOrderType(address()); }
         /** @return the value of the {@code customSampleOrderCount} field. */
-        @NativeType("uint32_t")
-        public int customSampleOrderCount() { return VkPipelineViewportCoarseSampleOrderStateCreateInfoNV.ncustomSampleOrderCount(address()); }
+        public @NativeType("uint32_t") int customSampleOrderCount() { return VkPipelineViewportCoarseSampleOrderStateCreateInfoNV.ncustomSampleOrderCount(address()); }
         /** @return a {@link VkCoarseSampleOrderCustomNV.Buffer} view of the struct array pointed to by the {@code pCustomSampleOrders} field. */
-        @NativeType("VkCoarseSampleOrderCustomNV const *")
-        public VkCoarseSampleOrderCustomNV.@Nullable Buffer pCustomSampleOrders() { return VkPipelineViewportCoarseSampleOrderStateCreateInfoNV.npCustomSampleOrders(address()); }
+        public @NativeType("VkCoarseSampleOrderCustomNV const *") VkCoarseSampleOrderCustomNV.@Nullable Buffer pCustomSampleOrders() { return VkPipelineViewportCoarseSampleOrderStateCreateInfoNV.npCustomSampleOrders(address()); }
 
         /** Sets the specified value to the {@code sType} field. */
         public VkPipelineViewportCoarseSampleOrderStateCreateInfoNV.Buffer sType(@NativeType("VkStructureType") int value) { VkPipelineViewportCoarseSampleOrderStateCreateInfoNV.nsType(address(), value); return this; }

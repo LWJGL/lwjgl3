@@ -14,7 +14,6 @@ import org.lwjgl.system.*;
 
 import static org.lwjgl.system.Checks.*;
 import static org.lwjgl.system.MemoryUtil.*;
-import static org.lwjgl.system.MemoryStack.*;
 
 /**
  * <pre>{@code
@@ -49,7 +48,7 @@ public class FSBANK_SUBSOUND extends Struct<FSBANK_SUBSOUND> implements NativeRe
         PERCENTOPTIMIZEDRATE;
 
     static {
-        Layout layout = __struct(
+        var layout = __struct(
             __member(POINTER_SIZE),
             __member(POINTER_SIZE),
             __member(POINTER_SIZE),
@@ -89,30 +88,25 @@ public class FSBANK_SUBSOUND extends Struct<FSBANK_SUBSOUND> implements NativeRe
      * <p>The created instance holds a strong reference to the container object.</p>
      */
     public FSBANK_SUBSOUND(ByteBuffer container) {
-        super(memAddress(container), __checkContainer(container, SIZEOF));
+        __checkContainer(container, SIZEOF);
+        super(memAddress(container), container);
     }
 
     @Override
     public int sizeof() { return SIZEOF; }
 
     /** @return a {@link PointerBuffer} view of the data pointed to by the {@code fileNames} field. */
-    @NativeType("char const * const *")
-    public PointerBuffer fileNames() { return nfileNames(address()); }
+    public @NativeType("char const * const *") PointerBuffer fileNames() { return nfileNames(address()); }
     /** @return a {@link PointerBuffer} view of the data pointed to by the {@code fileData} field. */
-    @NativeType("void const * const *")
-    public PointerBuffer fileData() { return nfileData(address()); }
+    public @NativeType("void const * const *") PointerBuffer fileData() { return nfileData(address()); }
     /** @return a {@link IntBuffer} view of the data pointed to by the {@code fileDataLengths} field. */
-    @NativeType("unsigned int const *")
-    public IntBuffer fileDataLengths() { return nfileDataLengths(address()); }
+    public @NativeType("unsigned int const *") IntBuffer fileDataLengths() { return nfileDataLengths(address()); }
     /** @return the value of the {@code numFiles} field. */
-    @NativeType("unsigned int")
-    public int numFiles() { return nnumFiles(address()); }
+    public @NativeType("unsigned int") int numFiles() { return nnumFiles(address()); }
     /** @return the value of the {@code overrideFlags} field. */
-    @NativeType("FSBANK_BUILDFLAGS")
-    public int overrideFlags() { return noverrideFlags(address()); }
+    public @NativeType("FSBANK_BUILDFLAGS") int overrideFlags() { return noverrideFlags(address()); }
     /** @return the value of the {@code overrideQuality} field. */
-    @NativeType("unsigned int")
-    public int overrideQuality() { return noverrideQuality(address()); }
+    public @NativeType("unsigned int") int overrideQuality() { return noverrideQuality(address()); }
     /** @return the value of the {@code desiredSampleRate} field. */
     public float desiredSampleRate() { return ndesiredSampleRate(address()); }
     /** @return the value of the {@code percentOptimizedRate} field. */
@@ -154,7 +148,6 @@ public class FSBANK_SUBSOUND extends Struct<FSBANK_SUBSOUND> implements NativeRe
         overrideQuality(overrideQuality);
         desiredSampleRate(desiredSampleRate);
         percentOptimizedRate(percentOptimizedRate);
-
         return this;
     }
 
@@ -184,7 +177,7 @@ public class FSBANK_SUBSOUND extends Struct<FSBANK_SUBSOUND> implements NativeRe
 
     /** Returns a new {@code FSBANK_SUBSOUND} instance allocated with {@link BufferUtils}. */
     public static FSBANK_SUBSOUND create() {
-        ByteBuffer container = BufferUtils.createByteBuffer(SIZEOF);
+        var container = BufferUtils.createByteBuffer(SIZEOF);
         return new FSBANK_SUBSOUND(memAddress(container), container);
     }
 
@@ -222,7 +215,7 @@ public class FSBANK_SUBSOUND extends Struct<FSBANK_SUBSOUND> implements NativeRe
      * @param capacity the buffer capacity
      */
     public static FSBANK_SUBSOUND.Buffer create(int capacity) {
-        ByteBuffer container = __create(capacity, SIZEOF);
+        var container = __create(capacity, SIZEOF);
         return new Buffer(memAddress(container), container, -1, 0, capacity, capacity);
     }
 
@@ -287,15 +280,15 @@ public class FSBANK_SUBSOUND extends Struct<FSBANK_SUBSOUND> implements NativeRe
     public static PointerBuffer nfileData(long struct) { return memPointerBuffer(memGetAddress(struct + FSBANK_SUBSOUND.FILEDATA), nnumFiles(struct)); }
     /** Unsafe version of {@link #fileDataLengths() fileDataLengths}. */
     public static IntBuffer nfileDataLengths(long struct) { return memIntBuffer(memGetAddress(struct + FSBANK_SUBSOUND.FILEDATALENGTHS), nnumFiles(struct)); }
-    /** Unsafe version of {@link #numFiles}. */
+    /** Unsafe version of {@link #numFiles() numFiles}. */
     public static int nnumFiles(long struct) { return memGetInt(struct + FSBANK_SUBSOUND.NUMFILES); }
-    /** Unsafe version of {@link #overrideFlags}. */
+    /** Unsafe version of {@link #overrideFlags() overrideFlags}. */
     public static int noverrideFlags(long struct) { return memGetInt(struct + FSBANK_SUBSOUND.OVERRIDEFLAGS); }
-    /** Unsafe version of {@link #overrideQuality}. */
+    /** Unsafe version of {@link #overrideQuality() overrideQuality}. */
     public static int noverrideQuality(long struct) { return memGetInt(struct + FSBANK_SUBSOUND.OVERRIDEQUALITY); }
-    /** Unsafe version of {@link #desiredSampleRate}. */
+    /** Unsafe version of {@link #desiredSampleRate() desiredSampleRate}. */
     public static float ndesiredSampleRate(long struct) { return memGetFloat(struct + FSBANK_SUBSOUND.DESIREDSAMPLERATE); }
-    /** Unsafe version of {@link #percentOptimizedRate}. */
+    /** Unsafe version of {@link #percentOptimizedRate() percentOptimizedRate}. */
     public static float npercentOptimizedRate(long struct) { return memGetFloat(struct + FSBANK_SUBSOUND.PERCENTOPTIMIZEDRATE); }
 
     /** Unsafe version of {@link #fileNames(PointerBuffer) fileNames}. */
@@ -370,23 +363,17 @@ public class FSBANK_SUBSOUND extends Struct<FSBANK_SUBSOUND> implements NativeRe
         }
 
         /** @return a {@link PointerBuffer} view of the data pointed to by the {@code fileNames} field. */
-        @NativeType("char const * const *")
-        public PointerBuffer fileNames() { return FSBANK_SUBSOUND.nfileNames(address()); }
+        public @NativeType("char const * const *") PointerBuffer fileNames() { return FSBANK_SUBSOUND.nfileNames(address()); }
         /** @return a {@link PointerBuffer} view of the data pointed to by the {@code fileData} field. */
-        @NativeType("void const * const *")
-        public PointerBuffer fileData() { return FSBANK_SUBSOUND.nfileData(address()); }
+        public @NativeType("void const * const *") PointerBuffer fileData() { return FSBANK_SUBSOUND.nfileData(address()); }
         /** @return a {@link IntBuffer} view of the data pointed to by the {@code fileDataLengths} field. */
-        @NativeType("unsigned int const *")
-        public IntBuffer fileDataLengths() { return FSBANK_SUBSOUND.nfileDataLengths(address()); }
+        public @NativeType("unsigned int const *") IntBuffer fileDataLengths() { return FSBANK_SUBSOUND.nfileDataLengths(address()); }
         /** @return the value of the {@code numFiles} field. */
-        @NativeType("unsigned int")
-        public int numFiles() { return FSBANK_SUBSOUND.nnumFiles(address()); }
+        public @NativeType("unsigned int") int numFiles() { return FSBANK_SUBSOUND.nnumFiles(address()); }
         /** @return the value of the {@code overrideFlags} field. */
-        @NativeType("FSBANK_BUILDFLAGS")
-        public int overrideFlags() { return FSBANK_SUBSOUND.noverrideFlags(address()); }
+        public @NativeType("FSBANK_BUILDFLAGS") int overrideFlags() { return FSBANK_SUBSOUND.noverrideFlags(address()); }
         /** @return the value of the {@code overrideQuality} field. */
-        @NativeType("unsigned int")
-        public int overrideQuality() { return FSBANK_SUBSOUND.noverrideQuality(address()); }
+        public @NativeType("unsigned int") int overrideQuality() { return FSBANK_SUBSOUND.noverrideQuality(address()); }
         /** @return the value of the {@code desiredSampleRate} field. */
         public float desiredSampleRate() { return FSBANK_SUBSOUND.ndesiredSampleRate(address()); }
         /** @return the value of the {@code percentOptimizedRate} field. */

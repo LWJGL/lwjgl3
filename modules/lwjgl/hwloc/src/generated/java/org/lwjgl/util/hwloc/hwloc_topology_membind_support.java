@@ -63,7 +63,7 @@ public class hwloc_topology_membind_support extends Struct<hwloc_topology_membin
         MIGRATE_MEMBIND;
 
     static {
-        Layout layout = __struct(
+        var layout = __struct(
             __member(1),
             __member(1),
             __member(1),
@@ -119,60 +119,45 @@ public class hwloc_topology_membind_support extends Struct<hwloc_topology_membin
      * <p>The created instance holds a strong reference to the container object.</p>
      */
     public hwloc_topology_membind_support(ByteBuffer container) {
-        super(memAddress(container), __checkContainer(container, SIZEOF));
+        __checkContainer(container, SIZEOF);
+        super(memAddress(container), container);
     }
 
     @Override
     public int sizeof() { return SIZEOF; }
 
     /** @return the value of the {@code set_thisproc_membind} field. */
-    @NativeType("unsigned char")
-    public boolean set_thisproc_membind() { return nset_thisproc_membind(address()); }
+    public @NativeType("unsigned char") boolean set_thisproc_membind() { return nset_thisproc_membind(address()); }
     /** @return the value of the {@code get_thisproc_membind} field. */
-    @NativeType("unsigned char")
-    public boolean get_thisproc_membind() { return nget_thisproc_membind(address()); }
+    public @NativeType("unsigned char") boolean get_thisproc_membind() { return nget_thisproc_membind(address()); }
     /** @return the value of the {@code set_proc_membind} field. */
-    @NativeType("unsigned char")
-    public boolean set_proc_membind() { return nset_proc_membind(address()); }
+    public @NativeType("unsigned char") boolean set_proc_membind() { return nset_proc_membind(address()); }
     /** @return the value of the {@code get_proc_membind} field. */
-    @NativeType("unsigned char")
-    public boolean get_proc_membind() { return nget_proc_membind(address()); }
+    public @NativeType("unsigned char") boolean get_proc_membind() { return nget_proc_membind(address()); }
     /** @return the value of the {@code set_thisthread_membind} field. */
-    @NativeType("unsigned char")
-    public boolean set_thisthread_membind() { return nset_thisthread_membind(address()); }
+    public @NativeType("unsigned char") boolean set_thisthread_membind() { return nset_thisthread_membind(address()); }
     /** @return the value of the {@code get_thisthread_membind} field. */
-    @NativeType("unsigned char")
-    public boolean get_thisthread_membind() { return nget_thisthread_membind(address()); }
+    public @NativeType("unsigned char") boolean get_thisthread_membind() { return nget_thisthread_membind(address()); }
     /** @return the value of the {@code alloc_membind} field. */
-    @NativeType("unsigned char")
-    public boolean alloc_membind() { return nalloc_membind(address()); }
+    public @NativeType("unsigned char") boolean alloc_membind() { return nalloc_membind(address()); }
     /** @return the value of the {@code set_area_membind} field. */
-    @NativeType("unsigned char")
-    public boolean set_area_membind() { return nset_area_membind(address()); }
+    public @NativeType("unsigned char") boolean set_area_membind() { return nset_area_membind(address()); }
     /** @return the value of the {@code get_area_membind} field. */
-    @NativeType("unsigned char")
-    public boolean get_area_membind() { return nget_area_membind(address()); }
+    public @NativeType("unsigned char") boolean get_area_membind() { return nget_area_membind(address()); }
     /** @return the value of the {@code get_area_memlocation} field. */
-    @NativeType("unsigned char")
-    public boolean get_area_memlocation() { return nget_area_memlocation(address()); }
+    public @NativeType("unsigned char") boolean get_area_memlocation() { return nget_area_memlocation(address()); }
     /** @return the value of the {@code firsttouch_membind} field. */
-    @NativeType("unsigned char")
-    public boolean firsttouch_membind() { return nfirsttouch_membind(address()); }
+    public @NativeType("unsigned char") boolean firsttouch_membind() { return nfirsttouch_membind(address()); }
     /** @return the value of the {@code bind_membind} field. */
-    @NativeType("unsigned char")
-    public boolean bind_membind() { return nbind_membind(address()); }
+    public @NativeType("unsigned char") boolean bind_membind() { return nbind_membind(address()); }
     /** @return the value of the {@code interleave_membind} field. */
-    @NativeType("unsigned char")
-    public boolean interleave_membind() { return ninterleave_membind(address()); }
+    public @NativeType("unsigned char") boolean interleave_membind() { return ninterleave_membind(address()); }
     /** @return the value of the {@code weighted_interleave_membind} field. */
-    @NativeType("unsigned char")
-    public boolean weighted_interleave_membind() { return nweighted_interleave_membind(address()); }
+    public @NativeType("unsigned char") boolean weighted_interleave_membind() { return nweighted_interleave_membind(address()); }
     /** @return the value of the {@code nexttouch_membind} field. */
-    @NativeType("unsigned char")
-    public boolean nexttouch_membind() { return nnexttouch_membind(address()); }
+    public @NativeType("unsigned char") boolean nexttouch_membind() { return nnexttouch_membind(address()); }
     /** @return the value of the {@code migrate_membind} field. */
-    @NativeType("unsigned char")
-    public boolean migrate_membind() { return nmigrate_membind(address()); }
+    public @NativeType("unsigned char") boolean migrate_membind() { return nmigrate_membind(address()); }
 
     // -----------------------------------
 
@@ -203,37 +188,37 @@ public class hwloc_topology_membind_support extends Struct<hwloc_topology_membin
 
     // -----------------------------------
 
-    /** Unsafe version of {@link #set_thisproc_membind}. */
+    /** Unsafe version of {@link #set_thisproc_membind() set_thisproc_membind}. */
     public static boolean nset_thisproc_membind(long struct) { return memGetByte(struct + hwloc_topology_membind_support.SET_THISPROC_MEMBIND) != 0; }
-    /** Unsafe version of {@link #get_thisproc_membind}. */
+    /** Unsafe version of {@link #get_thisproc_membind() get_thisproc_membind}. */
     public static boolean nget_thisproc_membind(long struct) { return memGetByte(struct + hwloc_topology_membind_support.GET_THISPROC_MEMBIND) != 0; }
-    /** Unsafe version of {@link #set_proc_membind}. */
+    /** Unsafe version of {@link #set_proc_membind() set_proc_membind}. */
     public static boolean nset_proc_membind(long struct) { return memGetByte(struct + hwloc_topology_membind_support.SET_PROC_MEMBIND) != 0; }
-    /** Unsafe version of {@link #get_proc_membind}. */
+    /** Unsafe version of {@link #get_proc_membind() get_proc_membind}. */
     public static boolean nget_proc_membind(long struct) { return memGetByte(struct + hwloc_topology_membind_support.GET_PROC_MEMBIND) != 0; }
-    /** Unsafe version of {@link #set_thisthread_membind}. */
+    /** Unsafe version of {@link #set_thisthread_membind() set_thisthread_membind}. */
     public static boolean nset_thisthread_membind(long struct) { return memGetByte(struct + hwloc_topology_membind_support.SET_THISTHREAD_MEMBIND) != 0; }
-    /** Unsafe version of {@link #get_thisthread_membind}. */
+    /** Unsafe version of {@link #get_thisthread_membind() get_thisthread_membind}. */
     public static boolean nget_thisthread_membind(long struct) { return memGetByte(struct + hwloc_topology_membind_support.GET_THISTHREAD_MEMBIND) != 0; }
-    /** Unsafe version of {@link #alloc_membind}. */
+    /** Unsafe version of {@link #alloc_membind() alloc_membind}. */
     public static boolean nalloc_membind(long struct) { return memGetByte(struct + hwloc_topology_membind_support.ALLOC_MEMBIND) != 0; }
-    /** Unsafe version of {@link #set_area_membind}. */
+    /** Unsafe version of {@link #set_area_membind() set_area_membind}. */
     public static boolean nset_area_membind(long struct) { return memGetByte(struct + hwloc_topology_membind_support.SET_AREA_MEMBIND) != 0; }
-    /** Unsafe version of {@link #get_area_membind}. */
+    /** Unsafe version of {@link #get_area_membind() get_area_membind}. */
     public static boolean nget_area_membind(long struct) { return memGetByte(struct + hwloc_topology_membind_support.GET_AREA_MEMBIND) != 0; }
-    /** Unsafe version of {@link #get_area_memlocation}. */
+    /** Unsafe version of {@link #get_area_memlocation() get_area_memlocation}. */
     public static boolean nget_area_memlocation(long struct) { return memGetByte(struct + hwloc_topology_membind_support.GET_AREA_MEMLOCATION) != 0; }
-    /** Unsafe version of {@link #firsttouch_membind}. */
+    /** Unsafe version of {@link #firsttouch_membind() firsttouch_membind}. */
     public static boolean nfirsttouch_membind(long struct) { return memGetByte(struct + hwloc_topology_membind_support.FIRSTTOUCH_MEMBIND) != 0; }
-    /** Unsafe version of {@link #bind_membind}. */
+    /** Unsafe version of {@link #bind_membind() bind_membind}. */
     public static boolean nbind_membind(long struct) { return memGetByte(struct + hwloc_topology_membind_support.BIND_MEMBIND) != 0; }
-    /** Unsafe version of {@link #interleave_membind}. */
+    /** Unsafe version of {@link #interleave_membind() interleave_membind}. */
     public static boolean ninterleave_membind(long struct) { return memGetByte(struct + hwloc_topology_membind_support.INTERLEAVE_MEMBIND) != 0; }
-    /** Unsafe version of {@link #weighted_interleave_membind}. */
+    /** Unsafe version of {@link #weighted_interleave_membind() weighted_interleave_membind}. */
     public static boolean nweighted_interleave_membind(long struct) { return memGetByte(struct + hwloc_topology_membind_support.WEIGHTED_INTERLEAVE_MEMBIND) != 0; }
-    /** Unsafe version of {@link #nexttouch_membind}. */
+    /** Unsafe version of {@link #nexttouch_membind() nexttouch_membind}. */
     public static boolean nnexttouch_membind(long struct) { return memGetByte(struct + hwloc_topology_membind_support.NEXTTOUCH_MEMBIND) != 0; }
-    /** Unsafe version of {@link #migrate_membind}. */
+    /** Unsafe version of {@link #migrate_membind() migrate_membind}. */
     public static boolean nmigrate_membind(long struct) { return memGetByte(struct + hwloc_topology_membind_support.MIGRATE_MEMBIND) != 0; }
 
     // -----------------------------------
@@ -280,53 +265,37 @@ public class hwloc_topology_membind_support extends Struct<hwloc_topology_membin
         }
 
         /** @return the value of the {@code set_thisproc_membind} field. */
-        @NativeType("unsigned char")
-        public boolean set_thisproc_membind() { return hwloc_topology_membind_support.nset_thisproc_membind(address()); }
+        public @NativeType("unsigned char") boolean set_thisproc_membind() { return hwloc_topology_membind_support.nset_thisproc_membind(address()); }
         /** @return the value of the {@code get_thisproc_membind} field. */
-        @NativeType("unsigned char")
-        public boolean get_thisproc_membind() { return hwloc_topology_membind_support.nget_thisproc_membind(address()); }
+        public @NativeType("unsigned char") boolean get_thisproc_membind() { return hwloc_topology_membind_support.nget_thisproc_membind(address()); }
         /** @return the value of the {@code set_proc_membind} field. */
-        @NativeType("unsigned char")
-        public boolean set_proc_membind() { return hwloc_topology_membind_support.nset_proc_membind(address()); }
+        public @NativeType("unsigned char") boolean set_proc_membind() { return hwloc_topology_membind_support.nset_proc_membind(address()); }
         /** @return the value of the {@code get_proc_membind} field. */
-        @NativeType("unsigned char")
-        public boolean get_proc_membind() { return hwloc_topology_membind_support.nget_proc_membind(address()); }
+        public @NativeType("unsigned char") boolean get_proc_membind() { return hwloc_topology_membind_support.nget_proc_membind(address()); }
         /** @return the value of the {@code set_thisthread_membind} field. */
-        @NativeType("unsigned char")
-        public boolean set_thisthread_membind() { return hwloc_topology_membind_support.nset_thisthread_membind(address()); }
+        public @NativeType("unsigned char") boolean set_thisthread_membind() { return hwloc_topology_membind_support.nset_thisthread_membind(address()); }
         /** @return the value of the {@code get_thisthread_membind} field. */
-        @NativeType("unsigned char")
-        public boolean get_thisthread_membind() { return hwloc_topology_membind_support.nget_thisthread_membind(address()); }
+        public @NativeType("unsigned char") boolean get_thisthread_membind() { return hwloc_topology_membind_support.nget_thisthread_membind(address()); }
         /** @return the value of the {@code alloc_membind} field. */
-        @NativeType("unsigned char")
-        public boolean alloc_membind() { return hwloc_topology_membind_support.nalloc_membind(address()); }
+        public @NativeType("unsigned char") boolean alloc_membind() { return hwloc_topology_membind_support.nalloc_membind(address()); }
         /** @return the value of the {@code set_area_membind} field. */
-        @NativeType("unsigned char")
-        public boolean set_area_membind() { return hwloc_topology_membind_support.nset_area_membind(address()); }
+        public @NativeType("unsigned char") boolean set_area_membind() { return hwloc_topology_membind_support.nset_area_membind(address()); }
         /** @return the value of the {@code get_area_membind} field. */
-        @NativeType("unsigned char")
-        public boolean get_area_membind() { return hwloc_topology_membind_support.nget_area_membind(address()); }
+        public @NativeType("unsigned char") boolean get_area_membind() { return hwloc_topology_membind_support.nget_area_membind(address()); }
         /** @return the value of the {@code get_area_memlocation} field. */
-        @NativeType("unsigned char")
-        public boolean get_area_memlocation() { return hwloc_topology_membind_support.nget_area_memlocation(address()); }
+        public @NativeType("unsigned char") boolean get_area_memlocation() { return hwloc_topology_membind_support.nget_area_memlocation(address()); }
         /** @return the value of the {@code firsttouch_membind} field. */
-        @NativeType("unsigned char")
-        public boolean firsttouch_membind() { return hwloc_topology_membind_support.nfirsttouch_membind(address()); }
+        public @NativeType("unsigned char") boolean firsttouch_membind() { return hwloc_topology_membind_support.nfirsttouch_membind(address()); }
         /** @return the value of the {@code bind_membind} field. */
-        @NativeType("unsigned char")
-        public boolean bind_membind() { return hwloc_topology_membind_support.nbind_membind(address()); }
+        public @NativeType("unsigned char") boolean bind_membind() { return hwloc_topology_membind_support.nbind_membind(address()); }
         /** @return the value of the {@code interleave_membind} field. */
-        @NativeType("unsigned char")
-        public boolean interleave_membind() { return hwloc_topology_membind_support.ninterleave_membind(address()); }
+        public @NativeType("unsigned char") boolean interleave_membind() { return hwloc_topology_membind_support.ninterleave_membind(address()); }
         /** @return the value of the {@code weighted_interleave_membind} field. */
-        @NativeType("unsigned char")
-        public boolean weighted_interleave_membind() { return hwloc_topology_membind_support.nweighted_interleave_membind(address()); }
+        public @NativeType("unsigned char") boolean weighted_interleave_membind() { return hwloc_topology_membind_support.nweighted_interleave_membind(address()); }
         /** @return the value of the {@code nexttouch_membind} field. */
-        @NativeType("unsigned char")
-        public boolean nexttouch_membind() { return hwloc_topology_membind_support.nnexttouch_membind(address()); }
+        public @NativeType("unsigned char") boolean nexttouch_membind() { return hwloc_topology_membind_support.nnexttouch_membind(address()); }
         /** @return the value of the {@code migrate_membind} field. */
-        @NativeType("unsigned char")
-        public boolean migrate_membind() { return hwloc_topology_membind_support.nmigrate_membind(address()); }
+        public @NativeType("unsigned char") boolean migrate_membind() { return hwloc_topology_membind_support.nmigrate_membind(address()); }
 
     }
 

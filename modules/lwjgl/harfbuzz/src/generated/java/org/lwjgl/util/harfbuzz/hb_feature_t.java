@@ -13,7 +13,6 @@ import org.lwjgl.*;
 import org.lwjgl.system.*;
 
 import static org.lwjgl.system.MemoryUtil.*;
-import static org.lwjgl.system.MemoryStack.*;
 
 /**
  * <pre>{@code
@@ -40,7 +39,7 @@ public class hb_feature_t extends Struct<hb_feature_t> implements NativeResource
         END;
 
     static {
-        Layout layout = __struct(
+        var layout = __struct(
             __member(4),
             __member(4),
             __member(4),
@@ -72,24 +71,21 @@ public class hb_feature_t extends Struct<hb_feature_t> implements NativeResource
      * <p>The created instance holds a strong reference to the container object.</p>
      */
     public hb_feature_t(ByteBuffer container) {
-        super(memAddress(container), __checkContainer(container, SIZEOF));
+        __checkContainer(container, SIZEOF);
+        super(memAddress(container), container);
     }
 
     @Override
     public int sizeof() { return SIZEOF; }
 
     /** @return the value of the {@code tag} field. */
-    @NativeType("hb_tag_t")
-    public int tag() { return ntag(address()); }
+    public @NativeType("hb_tag_t") int tag() { return ntag(address()); }
     /** @return the value of the {@code value} field. */
-    @NativeType("uint32_t")
-    public int value() { return nvalue(address()); }
+    public @NativeType("uint32_t") int value() { return nvalue(address()); }
     /** @return the value of the {@code start} field. */
-    @NativeType("unsigned int")
-    public int start() { return nstart(address()); }
+    public @NativeType("unsigned int") int start() { return nstart(address()); }
     /** @return the value of the {@code end} field. */
-    @NativeType("unsigned int")
-    public int end() { return nend(address()); }
+    public @NativeType("unsigned int") int end() { return nend(address()); }
 
     /** Sets the specified value to the {@code tag} field. */
     public hb_feature_t tag(@NativeType("hb_tag_t") int value) { ntag(address(), value); return this; }
@@ -111,7 +107,6 @@ public class hb_feature_t extends Struct<hb_feature_t> implements NativeResource
         value(value);
         start(start);
         end(end);
-
         return this;
     }
 
@@ -141,7 +136,7 @@ public class hb_feature_t extends Struct<hb_feature_t> implements NativeResource
 
     /** Returns a new {@code hb_feature_t} instance allocated with {@link BufferUtils}. */
     public static hb_feature_t create() {
-        ByteBuffer container = BufferUtils.createByteBuffer(SIZEOF);
+        var container = BufferUtils.createByteBuffer(SIZEOF);
         return new hb_feature_t(memAddress(container), container);
     }
 
@@ -179,7 +174,7 @@ public class hb_feature_t extends Struct<hb_feature_t> implements NativeResource
      * @param capacity the buffer capacity
      */
     public static hb_feature_t.Buffer create(int capacity) {
-        ByteBuffer container = __create(capacity, SIZEOF);
+        var container = __create(capacity, SIZEOF);
         return new Buffer(memAddress(container), container, -1, 0, capacity, capacity);
     }
 
@@ -238,13 +233,13 @@ public class hb_feature_t extends Struct<hb_feature_t> implements NativeResource
 
     // -----------------------------------
 
-    /** Unsafe version of {@link #tag}. */
+    /** Unsafe version of {@link #tag() tag}. */
     public static int ntag(long struct) { return memGetInt(struct + hb_feature_t.TAG); }
-    /** Unsafe version of {@link #value}. */
+    /** Unsafe version of {@link #value() value}. */
     public static int nvalue(long struct) { return memGetInt(struct + hb_feature_t.VALUE); }
-    /** Unsafe version of {@link #start}. */
+    /** Unsafe version of {@link #start() start}. */
     public static int nstart(long struct) { return memGetInt(struct + hb_feature_t.START); }
-    /** Unsafe version of {@link #end}. */
+    /** Unsafe version of {@link #end() end}. */
     public static int nend(long struct) { return memGetInt(struct + hb_feature_t.END); }
 
     /** Unsafe version of {@link #tag(int) tag}. */
@@ -300,17 +295,13 @@ public class hb_feature_t extends Struct<hb_feature_t> implements NativeResource
         }
 
         /** @return the value of the {@code tag} field. */
-        @NativeType("hb_tag_t")
-        public int tag() { return hb_feature_t.ntag(address()); }
+        public @NativeType("hb_tag_t") int tag() { return hb_feature_t.ntag(address()); }
         /** @return the value of the {@code value} field. */
-        @NativeType("uint32_t")
-        public int value() { return hb_feature_t.nvalue(address()); }
+        public @NativeType("uint32_t") int value() { return hb_feature_t.nvalue(address()); }
         /** @return the value of the {@code start} field. */
-        @NativeType("unsigned int")
-        public int start() { return hb_feature_t.nstart(address()); }
+        public @NativeType("unsigned int") int start() { return hb_feature_t.nstart(address()); }
         /** @return the value of the {@code end} field. */
-        @NativeType("unsigned int")
-        public int end() { return hb_feature_t.nend(address()); }
+        public @NativeType("unsigned int") int end() { return hb_feature_t.nend(address()); }
 
         /** Sets the specified value to the {@code tag} field. */
         public hb_feature_t.Buffer tag(@NativeType("hb_tag_t") int value) { hb_feature_t.ntag(address(), value); return this; }

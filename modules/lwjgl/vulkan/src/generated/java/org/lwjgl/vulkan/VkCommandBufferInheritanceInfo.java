@@ -13,7 +13,6 @@ import org.lwjgl.*;
 import org.lwjgl.system.*;
 
 import static org.lwjgl.system.MemoryUtil.*;
-import static org.lwjgl.system.MemoryStack.*;
 
 /**
  * <pre>{@code
@@ -48,7 +47,7 @@ public class VkCommandBufferInheritanceInfo extends Struct<VkCommandBufferInheri
         PIPELINESTATISTICS;
 
     static {
-        Layout layout = __struct(
+        var layout = __struct(
             __member(4),
             __member(POINTER_SIZE),
             __member(8),
@@ -88,36 +87,29 @@ public class VkCommandBufferInheritanceInfo extends Struct<VkCommandBufferInheri
      * <p>The created instance holds a strong reference to the container object.</p>
      */
     public VkCommandBufferInheritanceInfo(ByteBuffer container) {
-        super(memAddress(container), __checkContainer(container, SIZEOF));
+        __checkContainer(container, SIZEOF);
+        super(memAddress(container), container);
     }
 
     @Override
     public int sizeof() { return SIZEOF; }
 
     /** @return the value of the {@code sType} field. */
-    @NativeType("VkStructureType")
-    public int sType() { return nsType(address()); }
+    public @NativeType("VkStructureType") int sType() { return nsType(address()); }
     /** @return the value of the {@code pNext} field. */
-    @NativeType("void const *")
-    public long pNext() { return npNext(address()); }
+    public @NativeType("void const *") long pNext() { return npNext(address()); }
     /** @return the value of the {@code renderPass} field. */
-    @NativeType("VkRenderPass")
-    public long renderPass() { return nrenderPass(address()); }
+    public @NativeType("VkRenderPass") long renderPass() { return nrenderPass(address()); }
     /** @return the value of the {@code subpass} field. */
-    @NativeType("uint32_t")
-    public int subpass() { return nsubpass(address()); }
+    public @NativeType("uint32_t") int subpass() { return nsubpass(address()); }
     /** @return the value of the {@code framebuffer} field. */
-    @NativeType("VkFramebuffer")
-    public long framebuffer() { return nframebuffer(address()); }
+    public @NativeType("VkFramebuffer") long framebuffer() { return nframebuffer(address()); }
     /** @return the value of the {@code occlusionQueryEnable} field. */
-    @NativeType("VkBool32")
-    public boolean occlusionQueryEnable() { return nocclusionQueryEnable(address()) != 0; }
+    public @NativeType("VkBool32") boolean occlusionQueryEnable() { return nocclusionQueryEnable(address()) != 0; }
     /** @return the value of the {@code queryFlags} field. */
-    @NativeType("VkQueryControlFlags")
-    public int queryFlags() { return nqueryFlags(address()); }
+    public @NativeType("VkQueryControlFlags") int queryFlags() { return nqueryFlags(address()); }
     /** @return the value of the {@code pipelineStatistics} field. */
-    @NativeType("VkQueryPipelineStatisticFlags")
-    public int pipelineStatistics() { return npipelineStatistics(address()); }
+    public @NativeType("VkQueryPipelineStatisticFlags") int pipelineStatistics() { return npipelineStatistics(address()); }
 
     /** Sets the specified value to the {@code sType} field. */
     public VkCommandBufferInheritanceInfo sType(@NativeType("VkStructureType") int value) { nsType(address(), value); return this; }
@@ -191,7 +183,6 @@ public class VkCommandBufferInheritanceInfo extends Struct<VkCommandBufferInheri
         occlusionQueryEnable(occlusionQueryEnable);
         queryFlags(queryFlags);
         pipelineStatistics(pipelineStatistics);
-
         return this;
     }
 
@@ -221,7 +212,7 @@ public class VkCommandBufferInheritanceInfo extends Struct<VkCommandBufferInheri
 
     /** Returns a new {@code VkCommandBufferInheritanceInfo} instance allocated with {@link BufferUtils}. */
     public static VkCommandBufferInheritanceInfo create() {
-        ByteBuffer container = BufferUtils.createByteBuffer(SIZEOF);
+        var container = BufferUtils.createByteBuffer(SIZEOF);
         return new VkCommandBufferInheritanceInfo(memAddress(container), container);
     }
 
@@ -259,7 +250,7 @@ public class VkCommandBufferInheritanceInfo extends Struct<VkCommandBufferInheri
      * @param capacity the buffer capacity
      */
     public static VkCommandBufferInheritanceInfo.Buffer create(int capacity) {
-        ByteBuffer container = __create(capacity, SIZEOF);
+        var container = __create(capacity, SIZEOF);
         return new Buffer(memAddress(container), container, -1, 0, capacity, capacity);
     }
 
@@ -318,21 +309,21 @@ public class VkCommandBufferInheritanceInfo extends Struct<VkCommandBufferInheri
 
     // -----------------------------------
 
-    /** Unsafe version of {@link #sType}. */
+    /** Unsafe version of {@link #sType() sType}. */
     public static int nsType(long struct) { return memGetInt(struct + VkCommandBufferInheritanceInfo.STYPE); }
-    /** Unsafe version of {@link #pNext}. */
+    /** Unsafe version of {@link #pNext() pNext}. */
     public static long npNext(long struct) { return memGetAddress(struct + VkCommandBufferInheritanceInfo.PNEXT); }
-    /** Unsafe version of {@link #renderPass}. */
+    /** Unsafe version of {@link #renderPass() renderPass}. */
     public static long nrenderPass(long struct) { return memGetLong(struct + VkCommandBufferInheritanceInfo.RENDERPASS); }
-    /** Unsafe version of {@link #subpass}. */
+    /** Unsafe version of {@link #subpass() subpass}. */
     public static int nsubpass(long struct) { return memGetInt(struct + VkCommandBufferInheritanceInfo.SUBPASS); }
-    /** Unsafe version of {@link #framebuffer}. */
+    /** Unsafe version of {@link #framebuffer() framebuffer}. */
     public static long nframebuffer(long struct) { return memGetLong(struct + VkCommandBufferInheritanceInfo.FRAMEBUFFER); }
-    /** Unsafe version of {@link #occlusionQueryEnable}. */
+    /** Unsafe version of {@link #occlusionQueryEnable() occlusionQueryEnable}. */
     public static int nocclusionQueryEnable(long struct) { return memGetInt(struct + VkCommandBufferInheritanceInfo.OCCLUSIONQUERYENABLE); }
-    /** Unsafe version of {@link #queryFlags}. */
+    /** Unsafe version of {@link #queryFlags() queryFlags}. */
     public static int nqueryFlags(long struct) { return memGetInt(struct + VkCommandBufferInheritanceInfo.QUERYFLAGS); }
-    /** Unsafe version of {@link #pipelineStatistics}. */
+    /** Unsafe version of {@link #pipelineStatistics() pipelineStatistics}. */
     public static int npipelineStatistics(long struct) { return memGetInt(struct + VkCommandBufferInheritanceInfo.PIPELINESTATISTICS); }
 
     /** Unsafe version of {@link #sType(int) sType}. */
@@ -396,29 +387,21 @@ public class VkCommandBufferInheritanceInfo extends Struct<VkCommandBufferInheri
         }
 
         /** @return the value of the {@code sType} field. */
-        @NativeType("VkStructureType")
-        public int sType() { return VkCommandBufferInheritanceInfo.nsType(address()); }
+        public @NativeType("VkStructureType") int sType() { return VkCommandBufferInheritanceInfo.nsType(address()); }
         /** @return the value of the {@code pNext} field. */
-        @NativeType("void const *")
-        public long pNext() { return VkCommandBufferInheritanceInfo.npNext(address()); }
+        public @NativeType("void const *") long pNext() { return VkCommandBufferInheritanceInfo.npNext(address()); }
         /** @return the value of the {@code renderPass} field. */
-        @NativeType("VkRenderPass")
-        public long renderPass() { return VkCommandBufferInheritanceInfo.nrenderPass(address()); }
+        public @NativeType("VkRenderPass") long renderPass() { return VkCommandBufferInheritanceInfo.nrenderPass(address()); }
         /** @return the value of the {@code subpass} field. */
-        @NativeType("uint32_t")
-        public int subpass() { return VkCommandBufferInheritanceInfo.nsubpass(address()); }
+        public @NativeType("uint32_t") int subpass() { return VkCommandBufferInheritanceInfo.nsubpass(address()); }
         /** @return the value of the {@code framebuffer} field. */
-        @NativeType("VkFramebuffer")
-        public long framebuffer() { return VkCommandBufferInheritanceInfo.nframebuffer(address()); }
+        public @NativeType("VkFramebuffer") long framebuffer() { return VkCommandBufferInheritanceInfo.nframebuffer(address()); }
         /** @return the value of the {@code occlusionQueryEnable} field. */
-        @NativeType("VkBool32")
-        public boolean occlusionQueryEnable() { return VkCommandBufferInheritanceInfo.nocclusionQueryEnable(address()) != 0; }
+        public @NativeType("VkBool32") boolean occlusionQueryEnable() { return VkCommandBufferInheritanceInfo.nocclusionQueryEnable(address()) != 0; }
         /** @return the value of the {@code queryFlags} field. */
-        @NativeType("VkQueryControlFlags")
-        public int queryFlags() { return VkCommandBufferInheritanceInfo.nqueryFlags(address()); }
+        public @NativeType("VkQueryControlFlags") int queryFlags() { return VkCommandBufferInheritanceInfo.nqueryFlags(address()); }
         /** @return the value of the {@code pipelineStatistics} field. */
-        @NativeType("VkQueryPipelineStatisticFlags")
-        public int pipelineStatistics() { return VkCommandBufferInheritanceInfo.npipelineStatistics(address()); }
+        public @NativeType("VkQueryPipelineStatisticFlags") int pipelineStatistics() { return VkCommandBufferInheritanceInfo.npipelineStatistics(address()); }
 
         /** Sets the specified value to the {@code sType} field. */
         public VkCommandBufferInheritanceInfo.Buffer sType(@NativeType("VkStructureType") int value) { VkCommandBufferInheritanceInfo.nsType(address(), value); return this; }

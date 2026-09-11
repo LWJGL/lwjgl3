@@ -13,7 +13,6 @@ import org.lwjgl.*;
 import org.lwjgl.system.*;
 
 import static org.lwjgl.system.MemoryUtil.*;
-import static org.lwjgl.system.MemoryStack.*;
 
 /**
  * <pre>{@code
@@ -39,7 +38,7 @@ public class IOURingZCRXRQE extends Struct<IOURingZCRXRQE> implements NativeReso
         __PAD;
 
     static {
-        Layout layout = __struct(
+        var layout = __struct(
             __member(8),
             __member(4),
             __member(4)
@@ -69,18 +68,17 @@ public class IOURingZCRXRQE extends Struct<IOURingZCRXRQE> implements NativeReso
      * <p>The created instance holds a strong reference to the container object.</p>
      */
     public IOURingZCRXRQE(ByteBuffer container) {
-        super(memAddress(container), __checkContainer(container, SIZEOF));
+        __checkContainer(container, SIZEOF);
+        super(memAddress(container), container);
     }
 
     @Override
     public int sizeof() { return SIZEOF; }
 
     /** @return the value of the {@code off} field. */
-    @NativeType("__u64")
-    public long off() { return noff(address()); }
+    public @NativeType("__u64") long off() { return noff(address()); }
     /** @return the value of the {@code len} field. */
-    @NativeType("__u32")
-    public int len() { return nlen(address()); }
+    public @NativeType("__u32") int len() { return nlen(address()); }
 
     /** Sets the specified value to the {@code off} field. */
     public IOURingZCRXRQE off(@NativeType("__u64") long value) { noff(address(), value); return this; }
@@ -94,7 +92,6 @@ public class IOURingZCRXRQE extends Struct<IOURingZCRXRQE> implements NativeReso
     ) {
         off(off);
         len(len);
-
         return this;
     }
 
@@ -124,7 +121,7 @@ public class IOURingZCRXRQE extends Struct<IOURingZCRXRQE> implements NativeReso
 
     /** Returns a new {@code IOURingZCRXRQE} instance allocated with {@link BufferUtils}. */
     public static IOURingZCRXRQE create() {
-        ByteBuffer container = BufferUtils.createByteBuffer(SIZEOF);
+        var container = BufferUtils.createByteBuffer(SIZEOF);
         return new IOURingZCRXRQE(memAddress(container), container);
     }
 
@@ -162,7 +159,7 @@ public class IOURingZCRXRQE extends Struct<IOURingZCRXRQE> implements NativeReso
      * @param capacity the buffer capacity
      */
     public static IOURingZCRXRQE.Buffer create(int capacity) {
-        ByteBuffer container = __create(capacity, SIZEOF);
+        var container = __create(capacity, SIZEOF);
         return new Buffer(memAddress(container), container, -1, 0, capacity, capacity);
     }
 
@@ -221,9 +218,9 @@ public class IOURingZCRXRQE extends Struct<IOURingZCRXRQE> implements NativeReso
 
     // -----------------------------------
 
-    /** Unsafe version of {@link #off}. */
+    /** Unsafe version of {@link #off() off}. */
     public static long noff(long struct) { return memGetLong(struct + IOURingZCRXRQE.OFF); }
-    /** Unsafe version of {@link #len}. */
+    /** Unsafe version of {@link #len() len}. */
     public static int nlen(long struct) { return memGetInt(struct + IOURingZCRXRQE.LEN); }
     static int n__pad(long struct) { return memGetInt(struct + IOURingZCRXRQE.__PAD); }
 
@@ -277,11 +274,9 @@ public class IOURingZCRXRQE extends Struct<IOURingZCRXRQE> implements NativeReso
         }
 
         /** @return the value of the {@code off} field. */
-        @NativeType("__u64")
-        public long off() { return IOURingZCRXRQE.noff(address()); }
+        public @NativeType("__u64") long off() { return IOURingZCRXRQE.noff(address()); }
         /** @return the value of the {@code len} field. */
-        @NativeType("__u32")
-        public int len() { return IOURingZCRXRQE.nlen(address()); }
+        public @NativeType("__u32") int len() { return IOURingZCRXRQE.nlen(address()); }
 
         /** Sets the specified value to the {@code off} field. */
         public IOURingZCRXRQE.Buffer off(@NativeType("__u64") long value) { IOURingZCRXRQE.noff(address(), value); return this; }

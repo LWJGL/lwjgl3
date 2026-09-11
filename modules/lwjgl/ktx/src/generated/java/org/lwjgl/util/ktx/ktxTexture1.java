@@ -13,7 +13,6 @@ import org.lwjgl.*;
 import org.lwjgl.system.*;
 
 import static org.lwjgl.system.MemoryUtil.*;
-import static org.lwjgl.system.MemoryStack.*;
 
 /**
  * <pre><code>
@@ -86,7 +85,7 @@ public class ktxTexture1 extends Struct<ktxTexture1> implements NativeResource {
     static {
         ktxOrientation.createSafe(NULL);
 
-        Layout layout = __struct(
+        var layout = __struct(
             __member(4),
             __member(POINTER_SIZE),
             __member(POINTER_SIZE),
@@ -162,87 +161,63 @@ public class ktxTexture1 extends Struct<ktxTexture1> implements NativeResource {
      * <p>The created instance holds a strong reference to the container object.</p>
      */
     public ktxTexture1(ByteBuffer container) {
-        super(memAddress(container), __checkContainer(container, SIZEOF));
+        __checkContainer(container, SIZEOF);
+        super(memAddress(container), container);
     }
 
     @Override
     public int sizeof() { return SIZEOF; }
 
     /** @return the value of the {@code classId} field. */
-    @NativeType("class_id")
-    public int classId() { return nclassId(address()); }
+    public @NativeType("class_id") int classId() { return nclassId(address()); }
     /** @return a {@link ktxTexture_vtbl} view of the struct pointed to by the {@code vtbl} field. */
-    @NativeType("struct ktxTexture_vtbl *")
-    public ktxTexture_vtbl vtbl() { return nvtbl(address()); }
+    public @NativeType("struct ktxTexture_vtbl *") ktxTexture_vtbl vtbl() { return nvtbl(address()); }
     /** @return the value of the {@code vvtbl} field. */
-    @NativeType("struct ktxTexture_vvtbl *")
-    public long vvtbl() { return nvvtbl(address()); }
+    public @NativeType("struct ktxTexture_vvtbl *") long vvtbl() { return nvvtbl(address()); }
     /** @return a {@link PointerBuffer} view of the data pointed to by the {@code _protected} field. */
-    @NativeType("struct ktxTexture_protected *")
-    public PointerBuffer _protected(int capacity) { return n_protected(address(), capacity); }
+    public @NativeType("struct ktxTexture_protected *") PointerBuffer _protected(int capacity) { return n_protected(address(), capacity); }
     /** @return the value of the {@code isArray} field. */
-    @NativeType("ktx_bool_t")
-    public boolean isArray() { return nisArray(address()); }
+    public @NativeType("ktx_bool_t") boolean isArray() { return nisArray(address()); }
     /** @return the value of the {@code isCubemap} field. */
-    @NativeType("ktx_bool_t")
-    public boolean isCubemap() { return nisCubemap(address()); }
+    public @NativeType("ktx_bool_t") boolean isCubemap() { return nisCubemap(address()); }
     /** @return the value of the {@code isCompressed} field. */
-    @NativeType("ktx_bool_t")
-    public boolean isCompressed() { return nisCompressed(address()); }
+    public @NativeType("ktx_bool_t") boolean isCompressed() { return nisCompressed(address()); }
     /** @return the value of the {@code generateMipmaps} field. */
-    @NativeType("ktx_bool_t")
-    public boolean generateMipmaps() { return ngenerateMipmaps(address()); }
+    public @NativeType("ktx_bool_t") boolean generateMipmaps() { return ngenerateMipmaps(address()); }
     /** @return the value of the {@code baseWidth} field. */
-    @NativeType("ktx_uint32_t")
-    public int baseWidth() { return nbaseWidth(address()); }
+    public @NativeType("ktx_uint32_t") int baseWidth() { return nbaseWidth(address()); }
     /** @return the value of the {@code baseHeight} field. */
-    @NativeType("ktx_uint32_t")
-    public int baseHeight() { return nbaseHeight(address()); }
+    public @NativeType("ktx_uint32_t") int baseHeight() { return nbaseHeight(address()); }
     /** @return the value of the {@code baseDepth} field. */
-    @NativeType("ktx_uint32_t")
-    public int baseDepth() { return nbaseDepth(address()); }
+    public @NativeType("ktx_uint32_t") int baseDepth() { return nbaseDepth(address()); }
     /** @return the value of the {@code numDimensions} field. */
-    @NativeType("ktx_uint32_t")
-    public int numDimensions() { return nnumDimensions(address()); }
+    public @NativeType("ktx_uint32_t") int numDimensions() { return nnumDimensions(address()); }
     /** @return the value of the {@code numLevels} field. */
-    @NativeType("ktx_uint32_t")
-    public int numLevels() { return nnumLevels(address()); }
+    public @NativeType("ktx_uint32_t") int numLevels() { return nnumLevels(address()); }
     /** @return the value of the {@code numLayers} field. */
-    @NativeType("ktx_uint32_t")
-    public int numLayers() { return nnumLayers(address()); }
+    public @NativeType("ktx_uint32_t") int numLayers() { return nnumLayers(address()); }
     /** @return the value of the {@code numFaces} field. */
-    @NativeType("ktx_uint32_t")
-    public int numFaces() { return nnumFaces(address()); }
+    public @NativeType("ktx_uint32_t") int numFaces() { return nnumFaces(address()); }
     /** @return a {@link ktxOrientation} view of the {@code orientation} field. */
-    @NativeType("struct ktxOrientation")
-    public ktxOrientation orientation() { return norientation(address()); }
+    public @NativeType("struct ktxOrientation") ktxOrientation orientation() { return norientation(address()); }
     /** @return the value of the {@code kvDataHead} field. */
-    @NativeType("ktxHashList")
-    public long kvDataHead() { return nkvDataHead(address()); }
+    public @NativeType("ktxHashList") long kvDataHead() { return nkvDataHead(address()); }
     /** @return the value of the {@code kvDataLen} field. */
-    @NativeType("ktx_uint32_t")
-    public int kvDataLen() { return nkvDataLen(address()); }
+    public @NativeType("ktx_uint32_t") int kvDataLen() { return nkvDataLen(address()); }
     /** @return a {@link ByteBuffer} view of the data pointed to by the {@code kvData} field. */
-    @NativeType("ktx_uint8_t *")
-    public @Nullable ByteBuffer kvData() { return nkvData(address()); }
+    public @Nullable @NativeType("ktx_uint8_t *") ByteBuffer kvData() { return nkvData(address()); }
     /** @return the value of the {@code dataSize} field. */
-    @NativeType("ktx_size_t")
-    public long dataSize() { return ndataSize(address()); }
+    public @NativeType("ktx_size_t") long dataSize() { return ndataSize(address()); }
     /** @return a {@link ByteBuffer} view of the data pointed to by the {@code pData} field. */
-    @NativeType("ktx_uint8_t *")
-    public ByteBuffer pData() { return npData(address()); }
+    public @NativeType("ktx_uint8_t *") ByteBuffer pData() { return npData(address()); }
     /** @return the value of the {@code glFormat} field. */
-    @NativeType("ktx_uint32_t")
-    public int glFormat() { return nglFormat(address()); }
+    public @NativeType("ktx_uint32_t") int glFormat() { return nglFormat(address()); }
     /** @return the value of the {@code glInternalformat} field. */
-    @NativeType("ktx_uint32_t")
-    public int glInternalformat() { return nglInternalformat(address()); }
+    public @NativeType("ktx_uint32_t") int glInternalformat() { return nglInternalformat(address()); }
     /** @return the value of the {@code glBaseInternalformat} field. */
-    @NativeType("ktx_uint32_t")
-    public int glBaseInternalformat() { return nglBaseInternalformat(address()); }
+    public @NativeType("ktx_uint32_t") int glBaseInternalformat() { return nglBaseInternalformat(address()); }
     /** @return the value of the {@code glType} field. */
-    @NativeType("ktx_uint32_t")
-    public int glType() { return nglType(address()); }
+    public @NativeType("ktx_uint32_t") int glType() { return nglType(address()); }
 
     // -----------------------------------
 
@@ -258,7 +233,7 @@ public class ktxTexture1 extends Struct<ktxTexture1> implements NativeResource {
 
     /** Returns a new {@code ktxTexture1} instance allocated with {@link BufferUtils}. */
     public static ktxTexture1 create() {
-        ByteBuffer container = BufferUtils.createByteBuffer(SIZEOF);
+        var container = BufferUtils.createByteBuffer(SIZEOF);
         return new ktxTexture1(memAddress(container), container);
     }
 
@@ -296,7 +271,7 @@ public class ktxTexture1 extends Struct<ktxTexture1> implements NativeResource {
      * @param capacity the buffer capacity
      */
     public static ktxTexture1.Buffer create(int capacity) {
-        ByteBuffer container = __create(capacity, SIZEOF);
+        var container = __create(capacity, SIZEOF);
         return new Buffer(memAddress(container), container, -1, 0, capacity, capacity);
     }
 
@@ -355,55 +330,55 @@ public class ktxTexture1 extends Struct<ktxTexture1> implements NativeResource {
 
     // -----------------------------------
 
-    /** Unsafe version of {@link #classId}. */
+    /** Unsafe version of {@link #classId() classId}. */
     public static int nclassId(long struct) { return memGetInt(struct + ktxTexture1.CLASSID); }
-    /** Unsafe version of {@link #vtbl}. */
+    /** Unsafe version of {@link #vtbl() vtbl}. */
     public static ktxTexture_vtbl nvtbl(long struct) { return ktxTexture_vtbl.create(memGetAddress(struct + ktxTexture1.VTBL)); }
-    /** Unsafe version of {@link #vvtbl}. */
+    /** Unsafe version of {@link #vvtbl() vvtbl}. */
     public static long nvvtbl(long struct) { return memGetAddress(struct + ktxTexture1.VVTBL); }
     /** Unsafe version of {@link #_protected(int) _protected}. */
     public static PointerBuffer n_protected(long struct, int capacity) { return memPointerBuffer(memGetAddress(struct + ktxTexture1._PROTECTED), capacity); }
-    /** Unsafe version of {@link #isArray}. */
+    /** Unsafe version of {@link #isArray() isArray}. */
     public static boolean nisArray(long struct) { return memGetByte(struct + ktxTexture1.ISARRAY) != 0; }
-    /** Unsafe version of {@link #isCubemap}. */
+    /** Unsafe version of {@link #isCubemap() isCubemap}. */
     public static boolean nisCubemap(long struct) { return memGetByte(struct + ktxTexture1.ISCUBEMAP) != 0; }
-    /** Unsafe version of {@link #isCompressed}. */
+    /** Unsafe version of {@link #isCompressed() isCompressed}. */
     public static boolean nisCompressed(long struct) { return memGetByte(struct + ktxTexture1.ISCOMPRESSED) != 0; }
-    /** Unsafe version of {@link #generateMipmaps}. */
+    /** Unsafe version of {@link #generateMipmaps() generateMipmaps}. */
     public static boolean ngenerateMipmaps(long struct) { return memGetByte(struct + ktxTexture1.GENERATEMIPMAPS) != 0; }
-    /** Unsafe version of {@link #baseWidth}. */
+    /** Unsafe version of {@link #baseWidth() baseWidth}. */
     public static int nbaseWidth(long struct) { return memGetInt(struct + ktxTexture1.BASEWIDTH); }
-    /** Unsafe version of {@link #baseHeight}. */
+    /** Unsafe version of {@link #baseHeight() baseHeight}. */
     public static int nbaseHeight(long struct) { return memGetInt(struct + ktxTexture1.BASEHEIGHT); }
-    /** Unsafe version of {@link #baseDepth}. */
+    /** Unsafe version of {@link #baseDepth() baseDepth}. */
     public static int nbaseDepth(long struct) { return memGetInt(struct + ktxTexture1.BASEDEPTH); }
-    /** Unsafe version of {@link #numDimensions}. */
+    /** Unsafe version of {@link #numDimensions() numDimensions}. */
     public static int nnumDimensions(long struct) { return memGetInt(struct + ktxTexture1.NUMDIMENSIONS); }
-    /** Unsafe version of {@link #numLevels}. */
+    /** Unsafe version of {@link #numLevels() numLevels}. */
     public static int nnumLevels(long struct) { return memGetInt(struct + ktxTexture1.NUMLEVELS); }
-    /** Unsafe version of {@link #numLayers}. */
+    /** Unsafe version of {@link #numLayers() numLayers}. */
     public static int nnumLayers(long struct) { return memGetInt(struct + ktxTexture1.NUMLAYERS); }
-    /** Unsafe version of {@link #numFaces}. */
+    /** Unsafe version of {@link #numFaces() numFaces}. */
     public static int nnumFaces(long struct) { return memGetInt(struct + ktxTexture1.NUMFACES); }
-    /** Unsafe version of {@link #orientation}. */
+    /** Unsafe version of {@link #orientation() orientation}. */
     public static ktxOrientation norientation(long struct) { return ktxOrientation.create(struct + ktxTexture1.ORIENTATION); }
-    /** Unsafe version of {@link #kvDataHead}. */
+    /** Unsafe version of {@link #kvDataHead() kvDataHead}. */
     public static long nkvDataHead(long struct) { return memGetAddress(struct + ktxTexture1.KVDATAHEAD); }
-    /** Unsafe version of {@link #kvDataLen}. */
+    /** Unsafe version of {@link #kvDataLen() kvDataLen}. */
     public static int nkvDataLen(long struct) { return memGetInt(struct + ktxTexture1.KVDATALEN); }
     /** Unsafe version of {@link #kvData() kvData}. */
     public static @Nullable ByteBuffer nkvData(long struct) { return memByteBufferSafe(memGetAddress(struct + ktxTexture1.KVDATA), nkvDataLen(struct)); }
-    /** Unsafe version of {@link #dataSize}. */
+    /** Unsafe version of {@link #dataSize() dataSize}. */
     public static long ndataSize(long struct) { return memGetAddress(struct + ktxTexture1.DATASIZE); }
     /** Unsafe version of {@link #pData() pData}. */
     public static ByteBuffer npData(long struct) { return memByteBuffer(memGetAddress(struct + ktxTexture1.PDATA), (int)ndataSize(struct)); }
-    /** Unsafe version of {@link #glFormat}. */
+    /** Unsafe version of {@link #glFormat() glFormat}. */
     public static int nglFormat(long struct) { return memGetInt(struct + ktxTexture1.GLFORMAT); }
-    /** Unsafe version of {@link #glInternalformat}. */
+    /** Unsafe version of {@link #glInternalformat() glInternalformat}. */
     public static int nglInternalformat(long struct) { return memGetInt(struct + ktxTexture1.GLINTERNALFORMAT); }
-    /** Unsafe version of {@link #glBaseInternalformat}. */
+    /** Unsafe version of {@link #glBaseInternalformat() glBaseInternalformat}. */
     public static int nglBaseInternalformat(long struct) { return memGetInt(struct + ktxTexture1.GLBASEINTERNALFORMAT); }
-    /** Unsafe version of {@link #glType}. */
+    /** Unsafe version of {@link #glType() glType}. */
     public static int nglType(long struct) { return memGetInt(struct + ktxTexture1.GLTYPE); }
     static PointerBuffer n_private(long struct, int capacity) { return memPointerBuffer(memGetAddress(struct + ktxTexture1._PRIVATE), capacity); }
 
@@ -451,80 +426,55 @@ public class ktxTexture1 extends Struct<ktxTexture1> implements NativeResource {
         }
 
         /** @return the value of the {@code classId} field. */
-        @NativeType("class_id")
-        public int classId() { return ktxTexture1.nclassId(address()); }
+        public @NativeType("class_id") int classId() { return ktxTexture1.nclassId(address()); }
         /** @return a {@link ktxTexture_vtbl} view of the struct pointed to by the {@code vtbl} field. */
-        @NativeType("struct ktxTexture_vtbl *")
-        public ktxTexture_vtbl vtbl() { return ktxTexture1.nvtbl(address()); }
+        public @NativeType("struct ktxTexture_vtbl *") ktxTexture_vtbl vtbl() { return ktxTexture1.nvtbl(address()); }
         /** @return the value of the {@code vvtbl} field. */
-        @NativeType("struct ktxTexture_vvtbl *")
-        public long vvtbl() { return ktxTexture1.nvvtbl(address()); }
+        public @NativeType("struct ktxTexture_vvtbl *") long vvtbl() { return ktxTexture1.nvvtbl(address()); }
         /** @return a {@link PointerBuffer} view of the data pointed to by the {@code _protected} field. */
-        @NativeType("struct ktxTexture_protected *")
-        public PointerBuffer _protected(int capacity) { return ktxTexture1.n_protected(address(), capacity); }
+        public @NativeType("struct ktxTexture_protected *") PointerBuffer _protected(int capacity) { return ktxTexture1.n_protected(address(), capacity); }
         /** @return the value of the {@code isArray} field. */
-        @NativeType("ktx_bool_t")
-        public boolean isArray() { return ktxTexture1.nisArray(address()); }
+        public @NativeType("ktx_bool_t") boolean isArray() { return ktxTexture1.nisArray(address()); }
         /** @return the value of the {@code isCubemap} field. */
-        @NativeType("ktx_bool_t")
-        public boolean isCubemap() { return ktxTexture1.nisCubemap(address()); }
+        public @NativeType("ktx_bool_t") boolean isCubemap() { return ktxTexture1.nisCubemap(address()); }
         /** @return the value of the {@code isCompressed} field. */
-        @NativeType("ktx_bool_t")
-        public boolean isCompressed() { return ktxTexture1.nisCompressed(address()); }
+        public @NativeType("ktx_bool_t") boolean isCompressed() { return ktxTexture1.nisCompressed(address()); }
         /** @return the value of the {@code generateMipmaps} field. */
-        @NativeType("ktx_bool_t")
-        public boolean generateMipmaps() { return ktxTexture1.ngenerateMipmaps(address()); }
+        public @NativeType("ktx_bool_t") boolean generateMipmaps() { return ktxTexture1.ngenerateMipmaps(address()); }
         /** @return the value of the {@code baseWidth} field. */
-        @NativeType("ktx_uint32_t")
-        public int baseWidth() { return ktxTexture1.nbaseWidth(address()); }
+        public @NativeType("ktx_uint32_t") int baseWidth() { return ktxTexture1.nbaseWidth(address()); }
         /** @return the value of the {@code baseHeight} field. */
-        @NativeType("ktx_uint32_t")
-        public int baseHeight() { return ktxTexture1.nbaseHeight(address()); }
+        public @NativeType("ktx_uint32_t") int baseHeight() { return ktxTexture1.nbaseHeight(address()); }
         /** @return the value of the {@code baseDepth} field. */
-        @NativeType("ktx_uint32_t")
-        public int baseDepth() { return ktxTexture1.nbaseDepth(address()); }
+        public @NativeType("ktx_uint32_t") int baseDepth() { return ktxTexture1.nbaseDepth(address()); }
         /** @return the value of the {@code numDimensions} field. */
-        @NativeType("ktx_uint32_t")
-        public int numDimensions() { return ktxTexture1.nnumDimensions(address()); }
+        public @NativeType("ktx_uint32_t") int numDimensions() { return ktxTexture1.nnumDimensions(address()); }
         /** @return the value of the {@code numLevels} field. */
-        @NativeType("ktx_uint32_t")
-        public int numLevels() { return ktxTexture1.nnumLevels(address()); }
+        public @NativeType("ktx_uint32_t") int numLevels() { return ktxTexture1.nnumLevels(address()); }
         /** @return the value of the {@code numLayers} field. */
-        @NativeType("ktx_uint32_t")
-        public int numLayers() { return ktxTexture1.nnumLayers(address()); }
+        public @NativeType("ktx_uint32_t") int numLayers() { return ktxTexture1.nnumLayers(address()); }
         /** @return the value of the {@code numFaces} field. */
-        @NativeType("ktx_uint32_t")
-        public int numFaces() { return ktxTexture1.nnumFaces(address()); }
+        public @NativeType("ktx_uint32_t") int numFaces() { return ktxTexture1.nnumFaces(address()); }
         /** @return a {@link ktxOrientation} view of the {@code orientation} field. */
-        @NativeType("struct ktxOrientation")
-        public ktxOrientation orientation() { return ktxTexture1.norientation(address()); }
+        public @NativeType("struct ktxOrientation") ktxOrientation orientation() { return ktxTexture1.norientation(address()); }
         /** @return the value of the {@code kvDataHead} field. */
-        @NativeType("ktxHashList")
-        public long kvDataHead() { return ktxTexture1.nkvDataHead(address()); }
+        public @NativeType("ktxHashList") long kvDataHead() { return ktxTexture1.nkvDataHead(address()); }
         /** @return the value of the {@code kvDataLen} field. */
-        @NativeType("ktx_uint32_t")
-        public int kvDataLen() { return ktxTexture1.nkvDataLen(address()); }
+        public @NativeType("ktx_uint32_t") int kvDataLen() { return ktxTexture1.nkvDataLen(address()); }
         /** @return a {@link ByteBuffer} view of the data pointed to by the {@code kvData} field. */
-        @NativeType("ktx_uint8_t *")
-        public @Nullable ByteBuffer kvData() { return ktxTexture1.nkvData(address()); }
+        public @Nullable @NativeType("ktx_uint8_t *") ByteBuffer kvData() { return ktxTexture1.nkvData(address()); }
         /** @return the value of the {@code dataSize} field. */
-        @NativeType("ktx_size_t")
-        public long dataSize() { return ktxTexture1.ndataSize(address()); }
+        public @NativeType("ktx_size_t") long dataSize() { return ktxTexture1.ndataSize(address()); }
         /** @return a {@link ByteBuffer} view of the data pointed to by the {@code pData} field. */
-        @NativeType("ktx_uint8_t *")
-        public ByteBuffer pData() { return ktxTexture1.npData(address()); }
+        public @NativeType("ktx_uint8_t *") ByteBuffer pData() { return ktxTexture1.npData(address()); }
         /** @return the value of the {@code glFormat} field. */
-        @NativeType("ktx_uint32_t")
-        public int glFormat() { return ktxTexture1.nglFormat(address()); }
+        public @NativeType("ktx_uint32_t") int glFormat() { return ktxTexture1.nglFormat(address()); }
         /** @return the value of the {@code glInternalformat} field. */
-        @NativeType("ktx_uint32_t")
-        public int glInternalformat() { return ktxTexture1.nglInternalformat(address()); }
+        public @NativeType("ktx_uint32_t") int glInternalformat() { return ktxTexture1.nglInternalformat(address()); }
         /** @return the value of the {@code glBaseInternalformat} field. */
-        @NativeType("ktx_uint32_t")
-        public int glBaseInternalformat() { return ktxTexture1.nglBaseInternalformat(address()); }
+        public @NativeType("ktx_uint32_t") int glBaseInternalformat() { return ktxTexture1.nglBaseInternalformat(address()); }
         /** @return the value of the {@code glType} field. */
-        @NativeType("ktx_uint32_t")
-        public int glType() { return ktxTexture1.nglType(address()); }
+        public @NativeType("ktx_uint32_t") int glType() { return ktxTexture1.nglType(address()); }
 
     }
 

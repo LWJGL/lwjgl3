@@ -5,15 +5,30 @@
  */
 package org.lwjgl.openxr;
 
+import java.lang.foreign.*;
 import java.nio.*;
 
 import org.lwjgl.system.*;
+import org.lwjgl.system.ffm.*;
 
 import static org.lwjgl.system.Checks.*;
-import static org.lwjgl.system.JNI.*;
 import static org.lwjgl.system.MemoryUtil.*;
+import static org.lwjgl.system.ffm.FFM.*;
 
 public class ANDROIDTrackablesImage {
+
+    public static final Binding $ = ffmGenerate(Binding.class, XR.LIBRARY_CONFIG);
+
+    @FFMFunctionAddress
+    @FFMPrefix("xr")
+    public interface Binding {
+        int CreateTrackableImageDatabaseAsyncANDROID(MemorySegment __functionAddress, @FFMPointer long session, @FFMPointer long createInfo, @FFMPointer long future);
+        int CreateTrackableImageDatabaseCompleteANDROID(MemorySegment __functionAddress, @FFMPointer long session, long future, @FFMPointer long completion);
+        int DestroyTrackableImageDatabaseANDROID(MemorySegment __functionAddress, @FFMPointer long database);
+        int AddTrackableImageDatabaseANDROID(MemorySegment __functionAddress, @FFMPointer long tracker, @FFMPointer long database);
+        int RemoveTrackableImageDatabaseANDROID(MemorySegment __functionAddress, @FFMPointer long tracker, @FFMPointer long database);
+        int GetTrackableImageANDROID(MemorySegment __functionAddress, @FFMPointer long tracker, @FFMPointer long getInfo, @FFMPointer long trackable);
+    }
 
     public static final int XR_ANDROID_trackables_image_SPEC_VERSION = 1;
 
@@ -48,17 +63,15 @@ public class ANDROIDTrackablesImage {
 
     /** {@code XrResult xrCreateTrackableImageDatabaseAsyncANDROID(XrSession session, XrTrackableImageDatabaseCreateInfoANDROID const * createInfo, XrFutureEXT * future)} */
     public static int nxrCreateTrackableImageDatabaseAsyncANDROID(XrSession session, long createInfo, long future) {
-        long __functionAddress = session.getCapabilities().xrCreateTrackableImageDatabaseAsyncANDROID;
+        var __functionAddress = session.capabilities().xrCreateTrackableImageDatabaseAsyncANDROID;
         if (CHECKS) {
-            check(__functionAddress);
             XrTrackableImageDatabaseCreateInfoANDROID.validate(createInfo);
         }
-        return callPPPI(session.address(), createInfo, future, __functionAddress);
+        return $.CreateTrackableImageDatabaseAsyncANDROID(__functionAddress, session.address(), createInfo, future);
     }
 
     /** {@code XrResult xrCreateTrackableImageDatabaseAsyncANDROID(XrSession session, XrTrackableImageDatabaseCreateInfoANDROID const * createInfo, XrFutureEXT * future)} */
-    @NativeType("XrResult")
-    public static int xrCreateTrackableImageDatabaseAsyncANDROID(XrSession session, @NativeType("XrTrackableImageDatabaseCreateInfoANDROID const *") XrTrackableImageDatabaseCreateInfoANDROID createInfo, @NativeType("XrFutureEXT *") LongBuffer future) {
+    public static @NativeType("XrResult") int xrCreateTrackableImageDatabaseAsyncANDROID(XrSession session, @NativeType("XrTrackableImageDatabaseCreateInfoANDROID const *") XrTrackableImageDatabaseCreateInfoANDROID createInfo, @NativeType("XrFutureEXT *") LongBuffer future) {
         if (CHECKS) {
             check(future, 1);
         }
@@ -69,70 +82,52 @@ public class ANDROIDTrackablesImage {
 
     /** {@code XrResult xrCreateTrackableImageDatabaseCompleteANDROID(XrSession session, XrFutureEXT future, XrCreateTrackableImageDatabaseCompletionANDROID * completion)} */
     public static int nxrCreateTrackableImageDatabaseCompleteANDROID(XrSession session, long future, long completion) {
-        long __functionAddress = session.getCapabilities().xrCreateTrackableImageDatabaseCompleteANDROID;
-        if (CHECKS) {
-            check(__functionAddress);
-        }
-        return callPJPI(session.address(), future, completion, __functionAddress);
+        var __functionAddress = session.capabilities().xrCreateTrackableImageDatabaseCompleteANDROID;
+        return $.CreateTrackableImageDatabaseCompleteANDROID(__functionAddress, session.address(), future, completion);
     }
 
     /** {@code XrResult xrCreateTrackableImageDatabaseCompleteANDROID(XrSession session, XrFutureEXT future, XrCreateTrackableImageDatabaseCompletionANDROID * completion)} */
-    @NativeType("XrResult")
-    public static int xrCreateTrackableImageDatabaseCompleteANDROID(XrSession session, @NativeType("XrFutureEXT") long future, @NativeType("XrCreateTrackableImageDatabaseCompletionANDROID *") XrCreateTrackableImageDatabaseCompletionANDROID completion) {
+    public static @NativeType("XrResult") int xrCreateTrackableImageDatabaseCompleteANDROID(XrSession session, @NativeType("XrFutureEXT") long future, @NativeType("XrCreateTrackableImageDatabaseCompletionANDROID *") XrCreateTrackableImageDatabaseCompletionANDROID completion) {
         return nxrCreateTrackableImageDatabaseCompleteANDROID(session, future, completion.address());
     }
 
     // --- [ xrDestroyTrackableImageDatabaseANDROID ] ---
 
     /** {@code XrResult xrDestroyTrackableImageDatabaseANDROID(XrTrackableImageDatabaseANDROID database)} */
-    @NativeType("XrResult")
-    public static int xrDestroyTrackableImageDatabaseANDROID(XrTrackableImageDatabaseANDROID database) {
-        long __functionAddress = database.getCapabilities().xrDestroyTrackableImageDatabaseANDROID;
-        if (CHECKS) {
-            check(__functionAddress);
-        }
-        return callPI(database.address(), __functionAddress);
+    public static @NativeType("XrResult") int xrDestroyTrackableImageDatabaseANDROID(XrTrackableImageDatabaseANDROID database) {
+        var __functionAddress = database.capabilities().xrDestroyTrackableImageDatabaseANDROID;
+        return $.DestroyTrackableImageDatabaseANDROID(__functionAddress, database.address());
     }
 
     // --- [ xrAddTrackableImageDatabaseANDROID ] ---
 
     /** {@code XrResult xrAddTrackableImageDatabaseANDROID(XrTrackableTrackerANDROID tracker, XrTrackableImageDatabaseANDROID database)} */
-    @NativeType("XrResult")
-    public static int xrAddTrackableImageDatabaseANDROID(XrTrackableTrackerANDROID tracker, XrTrackableImageDatabaseANDROID database) {
-        long __functionAddress = tracker.getCapabilities().xrAddTrackableImageDatabaseANDROID;
-        if (CHECKS) {
-            check(__functionAddress);
-        }
-        return callPPI(tracker.address(), database.address(), __functionAddress);
+    public static @NativeType("XrResult") int xrAddTrackableImageDatabaseANDROID(XrTrackableTrackerANDROID tracker, XrTrackableImageDatabaseANDROID database) {
+        var __functionAddress = tracker.capabilities().xrAddTrackableImageDatabaseANDROID;
+        return $.AddTrackableImageDatabaseANDROID(__functionAddress, tracker.address(), database.address());
     }
 
     // --- [ xrRemoveTrackableImageDatabaseANDROID ] ---
 
     /** {@code XrResult xrRemoveTrackableImageDatabaseANDROID(XrTrackableTrackerANDROID tracker, XrTrackableImageDatabaseANDROID database)} */
-    @NativeType("XrResult")
-    public static int xrRemoveTrackableImageDatabaseANDROID(XrTrackableTrackerANDROID tracker, XrTrackableImageDatabaseANDROID database) {
-        long __functionAddress = tracker.getCapabilities().xrRemoveTrackableImageDatabaseANDROID;
-        if (CHECKS) {
-            check(__functionAddress);
-        }
-        return callPPI(tracker.address(), database.address(), __functionAddress);
+    public static @NativeType("XrResult") int xrRemoveTrackableImageDatabaseANDROID(XrTrackableTrackerANDROID tracker, XrTrackableImageDatabaseANDROID database) {
+        var __functionAddress = tracker.capabilities().xrRemoveTrackableImageDatabaseANDROID;
+        return $.RemoveTrackableImageDatabaseANDROID(__functionAddress, tracker.address(), database.address());
     }
 
     // --- [ xrGetTrackableImageANDROID ] ---
 
     /** {@code XrResult xrGetTrackableImageANDROID(XrTrackableTrackerANDROID tracker, XrTrackableGetInfoANDROID const * getInfo, XrTrackableImageANDROID * trackable)} */
     public static int nxrGetTrackableImageANDROID(XrTrackableTrackerANDROID tracker, long getInfo, long trackable) {
-        long __functionAddress = tracker.getCapabilities().xrGetTrackableImageANDROID;
+        var __functionAddress = tracker.capabilities().xrGetTrackableImageANDROID;
         if (CHECKS) {
-            check(__functionAddress);
             XrTrackableGetInfoANDROID.validate(getInfo);
         }
-        return callPPPI(tracker.address(), getInfo, trackable, __functionAddress);
+        return $.GetTrackableImageANDROID(__functionAddress, tracker.address(), getInfo, trackable);
     }
 
     /** {@code XrResult xrGetTrackableImageANDROID(XrTrackableTrackerANDROID tracker, XrTrackableGetInfoANDROID const * getInfo, XrTrackableImageANDROID * trackable)} */
-    @NativeType("XrResult")
-    public static int xrGetTrackableImageANDROID(XrTrackableTrackerANDROID tracker, @NativeType("XrTrackableGetInfoANDROID const *") XrTrackableGetInfoANDROID getInfo, @NativeType("XrTrackableImageANDROID *") XrTrackableImageANDROID trackable) {
+    public static @NativeType("XrResult") int xrGetTrackableImageANDROID(XrTrackableTrackerANDROID tracker, @NativeType("XrTrackableGetInfoANDROID const *") XrTrackableGetInfoANDROID getInfo, @NativeType("XrTrackableImageANDROID *") XrTrackableImageANDROID trackable) {
         return nxrGetTrackableImageANDROID(tracker, getInfo.address(), trackable.address());
     }
 

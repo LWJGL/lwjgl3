@@ -13,7 +13,6 @@ import org.lwjgl.*;
 import org.lwjgl.system.*;
 
 import static org.lwjgl.system.MemoryUtil.*;
-import static org.lwjgl.system.MemoryStack.*;
 
 /**
  * <pre><code>
@@ -42,7 +41,7 @@ public class VkVideoSessionMemoryRequirementsKHR extends Struct<VkVideoSessionMe
     static {
         VkMemoryRequirements.createSafe(NULL);
 
-        Layout layout = __struct(
+        var layout = __struct(
             __member(4),
             __member(POINTER_SIZE),
             __member(4),
@@ -74,21 +73,19 @@ public class VkVideoSessionMemoryRequirementsKHR extends Struct<VkVideoSessionMe
      * <p>The created instance holds a strong reference to the container object.</p>
      */
     public VkVideoSessionMemoryRequirementsKHR(ByteBuffer container) {
-        super(memAddress(container), __checkContainer(container, SIZEOF));
+        __checkContainer(container, SIZEOF);
+        super(memAddress(container), container);
     }
 
     @Override
     public int sizeof() { return SIZEOF; }
 
     /** @return the value of the {@code sType} field. */
-    @NativeType("VkStructureType")
-    public int sType() { return nsType(address()); }
+    public @NativeType("VkStructureType") int sType() { return nsType(address()); }
     /** @return the value of the {@code pNext} field. */
-    @NativeType("void *")
-    public long pNext() { return npNext(address()); }
+    public @NativeType("void *") long pNext() { return npNext(address()); }
     /** @return the value of the {@code memoryBindIndex} field. */
-    @NativeType("uint32_t")
-    public int memoryBindIndex() { return nmemoryBindIndex(address()); }
+    public @NativeType("uint32_t") int memoryBindIndex() { return nmemoryBindIndex(address()); }
     /** @return a {@link VkMemoryRequirements} view of the {@code memoryRequirements} field. */
     public VkMemoryRequirements memoryRequirements() { return nmemoryRequirements(address()); }
 
@@ -106,7 +103,6 @@ public class VkVideoSessionMemoryRequirementsKHR extends Struct<VkVideoSessionMe
     ) {
         sType(sType);
         pNext(pNext);
-
         return this;
     }
 
@@ -136,7 +132,7 @@ public class VkVideoSessionMemoryRequirementsKHR extends Struct<VkVideoSessionMe
 
     /** Returns a new {@code VkVideoSessionMemoryRequirementsKHR} instance allocated with {@link BufferUtils}. */
     public static VkVideoSessionMemoryRequirementsKHR create() {
-        ByteBuffer container = BufferUtils.createByteBuffer(SIZEOF);
+        var container = BufferUtils.createByteBuffer(SIZEOF);
         return new VkVideoSessionMemoryRequirementsKHR(memAddress(container), container);
     }
 
@@ -174,7 +170,7 @@ public class VkVideoSessionMemoryRequirementsKHR extends Struct<VkVideoSessionMe
      * @param capacity the buffer capacity
      */
     public static VkVideoSessionMemoryRequirementsKHR.Buffer create(int capacity) {
-        ByteBuffer container = __create(capacity, SIZEOF);
+        var container = __create(capacity, SIZEOF);
         return new Buffer(memAddress(container), container, -1, 0, capacity, capacity);
     }
 
@@ -233,13 +229,13 @@ public class VkVideoSessionMemoryRequirementsKHR extends Struct<VkVideoSessionMe
 
     // -----------------------------------
 
-    /** Unsafe version of {@link #sType}. */
+    /** Unsafe version of {@link #sType() sType}. */
     public static int nsType(long struct) { return memGetInt(struct + VkVideoSessionMemoryRequirementsKHR.STYPE); }
-    /** Unsafe version of {@link #pNext}. */
+    /** Unsafe version of {@link #pNext() pNext}. */
     public static long npNext(long struct) { return memGetAddress(struct + VkVideoSessionMemoryRequirementsKHR.PNEXT); }
-    /** Unsafe version of {@link #memoryBindIndex}. */
+    /** Unsafe version of {@link #memoryBindIndex() memoryBindIndex}. */
     public static int nmemoryBindIndex(long struct) { return memGetInt(struct + VkVideoSessionMemoryRequirementsKHR.MEMORYBINDINDEX); }
-    /** Unsafe version of {@link #memoryRequirements}. */
+    /** Unsafe version of {@link #memoryRequirements() memoryRequirements}. */
     public static VkMemoryRequirements nmemoryRequirements(long struct) { return VkMemoryRequirements.create(struct + VkVideoSessionMemoryRequirementsKHR.MEMORYREQUIREMENTS); }
 
     /** Unsafe version of {@link #sType(int) sType}. */
@@ -291,14 +287,11 @@ public class VkVideoSessionMemoryRequirementsKHR extends Struct<VkVideoSessionMe
         }
 
         /** @return the value of the {@code sType} field. */
-        @NativeType("VkStructureType")
-        public int sType() { return VkVideoSessionMemoryRequirementsKHR.nsType(address()); }
+        public @NativeType("VkStructureType") int sType() { return VkVideoSessionMemoryRequirementsKHR.nsType(address()); }
         /** @return the value of the {@code pNext} field. */
-        @NativeType("void *")
-        public long pNext() { return VkVideoSessionMemoryRequirementsKHR.npNext(address()); }
+        public @NativeType("void *") long pNext() { return VkVideoSessionMemoryRequirementsKHR.npNext(address()); }
         /** @return the value of the {@code memoryBindIndex} field. */
-        @NativeType("uint32_t")
-        public int memoryBindIndex() { return VkVideoSessionMemoryRequirementsKHR.nmemoryBindIndex(address()); }
+        public @NativeType("uint32_t") int memoryBindIndex() { return VkVideoSessionMemoryRequirementsKHR.nmemoryBindIndex(address()); }
         /** @return a {@link VkMemoryRequirements} view of the {@code memoryRequirements} field. */
         public VkMemoryRequirements memoryRequirements() { return VkVideoSessionMemoryRequirementsKHR.nmemoryRequirements(address()); }
 

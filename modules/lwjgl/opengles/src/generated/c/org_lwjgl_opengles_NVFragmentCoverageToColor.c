@@ -6,7 +6,7 @@
 #include "common_tools.h"
 #include "opengles.h"
 
-typedef void (APIENTRY *glFragmentCoverageColorNVPROC) (jint);
+typedef void (*glFragmentCoverageColorNVPROC) (jint);
 
 EXTERN_C_ENTER
 

@@ -13,9 +13,6 @@ import org.lwjgl.*;
 import org.lwjgl.system.*;
 
 import static org.lwjgl.system.MemoryUtil.*;
-import static org.lwjgl.system.MemoryStack.*;
-
-import org.lwjgl.vulkan.video.*;
 
 /**
  * <pre>{@code
@@ -42,7 +39,7 @@ public class VkVideoEncodeH265SessionCreateInfoKHR extends Struct<VkVideoEncodeH
         MAXLEVELIDC;
 
     static {
-        Layout layout = __struct(
+        var layout = __struct(
             __member(4),
             __member(POINTER_SIZE),
             __member(4),
@@ -74,24 +71,21 @@ public class VkVideoEncodeH265SessionCreateInfoKHR extends Struct<VkVideoEncodeH
      * <p>The created instance holds a strong reference to the container object.</p>
      */
     public VkVideoEncodeH265SessionCreateInfoKHR(ByteBuffer container) {
-        super(memAddress(container), __checkContainer(container, SIZEOF));
+        __checkContainer(container, SIZEOF);
+        super(memAddress(container), container);
     }
 
     @Override
     public int sizeof() { return SIZEOF; }
 
     /** @return the value of the {@code sType} field. */
-    @NativeType("VkStructureType")
-    public int sType() { return nsType(address()); }
+    public @NativeType("VkStructureType") int sType() { return nsType(address()); }
     /** @return the value of the {@code pNext} field. */
-    @NativeType("void const *")
-    public long pNext() { return npNext(address()); }
+    public @NativeType("void const *") long pNext() { return npNext(address()); }
     /** @return the value of the {@code useMaxLevelIdc} field. */
-    @NativeType("VkBool32")
-    public boolean useMaxLevelIdc() { return nuseMaxLevelIdc(address()) != 0; }
+    public @NativeType("VkBool32") boolean useMaxLevelIdc() { return nuseMaxLevelIdc(address()) != 0; }
     /** @return the value of the {@code maxLevelIdc} field. */
-    @NativeType("StdVideoH265LevelIdc")
-    public int maxLevelIdc() { return nmaxLevelIdc(address()); }
+    public @NativeType("StdVideoH265LevelIdc") int maxLevelIdc() { return nmaxLevelIdc(address()); }
 
     /** Sets the specified value to the {@code sType} field. */
     public VkVideoEncodeH265SessionCreateInfoKHR sType(@NativeType("VkStructureType") int value) { nsType(address(), value); return this; }
@@ -115,7 +109,6 @@ public class VkVideoEncodeH265SessionCreateInfoKHR extends Struct<VkVideoEncodeH
         pNext(pNext);
         useMaxLevelIdc(useMaxLevelIdc);
         maxLevelIdc(maxLevelIdc);
-
         return this;
     }
 
@@ -145,7 +138,7 @@ public class VkVideoEncodeH265SessionCreateInfoKHR extends Struct<VkVideoEncodeH
 
     /** Returns a new {@code VkVideoEncodeH265SessionCreateInfoKHR} instance allocated with {@link BufferUtils}. */
     public static VkVideoEncodeH265SessionCreateInfoKHR create() {
-        ByteBuffer container = BufferUtils.createByteBuffer(SIZEOF);
+        var container = BufferUtils.createByteBuffer(SIZEOF);
         return new VkVideoEncodeH265SessionCreateInfoKHR(memAddress(container), container);
     }
 
@@ -183,7 +176,7 @@ public class VkVideoEncodeH265SessionCreateInfoKHR extends Struct<VkVideoEncodeH
      * @param capacity the buffer capacity
      */
     public static VkVideoEncodeH265SessionCreateInfoKHR.Buffer create(int capacity) {
-        ByteBuffer container = __create(capacity, SIZEOF);
+        var container = __create(capacity, SIZEOF);
         return new Buffer(memAddress(container), container, -1, 0, capacity, capacity);
     }
 
@@ -242,13 +235,13 @@ public class VkVideoEncodeH265SessionCreateInfoKHR extends Struct<VkVideoEncodeH
 
     // -----------------------------------
 
-    /** Unsafe version of {@link #sType}. */
+    /** Unsafe version of {@link #sType() sType}. */
     public static int nsType(long struct) { return memGetInt(struct + VkVideoEncodeH265SessionCreateInfoKHR.STYPE); }
-    /** Unsafe version of {@link #pNext}. */
+    /** Unsafe version of {@link #pNext() pNext}. */
     public static long npNext(long struct) { return memGetAddress(struct + VkVideoEncodeH265SessionCreateInfoKHR.PNEXT); }
-    /** Unsafe version of {@link #useMaxLevelIdc}. */
+    /** Unsafe version of {@link #useMaxLevelIdc() useMaxLevelIdc}. */
     public static int nuseMaxLevelIdc(long struct) { return memGetInt(struct + VkVideoEncodeH265SessionCreateInfoKHR.USEMAXLEVELIDC); }
-    /** Unsafe version of {@link #maxLevelIdc}. */
+    /** Unsafe version of {@link #maxLevelIdc() maxLevelIdc}. */
     public static int nmaxLevelIdc(long struct) { return memGetInt(struct + VkVideoEncodeH265SessionCreateInfoKHR.MAXLEVELIDC); }
 
     /** Unsafe version of {@link #sType(int) sType}. */
@@ -304,17 +297,13 @@ public class VkVideoEncodeH265SessionCreateInfoKHR extends Struct<VkVideoEncodeH
         }
 
         /** @return the value of the {@code sType} field. */
-        @NativeType("VkStructureType")
-        public int sType() { return VkVideoEncodeH265SessionCreateInfoKHR.nsType(address()); }
+        public @NativeType("VkStructureType") int sType() { return VkVideoEncodeH265SessionCreateInfoKHR.nsType(address()); }
         /** @return the value of the {@code pNext} field. */
-        @NativeType("void const *")
-        public long pNext() { return VkVideoEncodeH265SessionCreateInfoKHR.npNext(address()); }
+        public @NativeType("void const *") long pNext() { return VkVideoEncodeH265SessionCreateInfoKHR.npNext(address()); }
         /** @return the value of the {@code useMaxLevelIdc} field. */
-        @NativeType("VkBool32")
-        public boolean useMaxLevelIdc() { return VkVideoEncodeH265SessionCreateInfoKHR.nuseMaxLevelIdc(address()) != 0; }
+        public @NativeType("VkBool32") boolean useMaxLevelIdc() { return VkVideoEncodeH265SessionCreateInfoKHR.nuseMaxLevelIdc(address()) != 0; }
         /** @return the value of the {@code maxLevelIdc} field. */
-        @NativeType("StdVideoH265LevelIdc")
-        public int maxLevelIdc() { return VkVideoEncodeH265SessionCreateInfoKHR.nmaxLevelIdc(address()); }
+        public @NativeType("StdVideoH265LevelIdc") int maxLevelIdc() { return VkVideoEncodeH265SessionCreateInfoKHR.nmaxLevelIdc(address()); }
 
         /** Sets the specified value to the {@code sType} field. */
         public VkVideoEncodeH265SessionCreateInfoKHR.Buffer sType(@NativeType("VkStructureType") int value) { VkVideoEncodeH265SessionCreateInfoKHR.nsType(address(), value); return this; }

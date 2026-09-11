@@ -14,7 +14,6 @@ import org.lwjgl.system.*;
 
 import static org.lwjgl.system.Checks.*;
 import static org.lwjgl.system.MemoryUtil.*;
-import static org.lwjgl.system.MemoryStack.*;
 
 /**
  * <pre><code>
@@ -43,7 +42,7 @@ public class VkDirectDriverLoadingListLUNARG extends Struct<VkDirectDriverLoadin
         PDRIVERS;
 
     static {
-        Layout layout = __struct(
+        var layout = __struct(
             __member(4),
             __member(POINTER_SIZE),
             __member(4),
@@ -77,27 +76,23 @@ public class VkDirectDriverLoadingListLUNARG extends Struct<VkDirectDriverLoadin
      * <p>The created instance holds a strong reference to the container object.</p>
      */
     public VkDirectDriverLoadingListLUNARG(ByteBuffer container) {
-        super(memAddress(container), __checkContainer(container, SIZEOF));
+        __checkContainer(container, SIZEOF);
+        super(memAddress(container), container);
     }
 
     @Override
     public int sizeof() { return SIZEOF; }
 
     /** @return the value of the {@code sType} field. */
-    @NativeType("VkStructureType")
-    public int sType() { return nsType(address()); }
+    public @NativeType("VkStructureType") int sType() { return nsType(address()); }
     /** @return the value of the {@code pNext} field. */
-    @NativeType("void const *")
-    public long pNext() { return npNext(address()); }
+    public @NativeType("void const *") long pNext() { return npNext(address()); }
     /** @return the value of the {@code mode} field. */
-    @NativeType("VkDirectDriverLoadingModeLUNARG")
-    public int mode() { return nmode(address()); }
+    public @NativeType("VkDirectDriverLoadingModeLUNARG") int mode() { return nmode(address()); }
     /** @return the value of the {@code driverCount} field. */
-    @NativeType("uint32_t")
-    public int driverCount() { return ndriverCount(address()); }
+    public @NativeType("uint32_t") int driverCount() { return ndriverCount(address()); }
     /** @return a {@link VkDirectDriverLoadingInfoLUNARG.Buffer} view of the struct array pointed to by the {@code pDrivers} field. */
-    @NativeType("VkDirectDriverLoadingInfoLUNARG const *")
-    public VkDirectDriverLoadingInfoLUNARG.Buffer pDrivers() { return npDrivers(address()); }
+    public @NativeType("VkDirectDriverLoadingInfoLUNARG const *") VkDirectDriverLoadingInfoLUNARG.Buffer pDrivers() { return npDrivers(address()); }
 
     /** Sets the specified value to the {@code sType} field. */
     public VkDirectDriverLoadingListLUNARG sType(@NativeType("VkStructureType") int value) { nsType(address(), value); return this; }
@@ -121,7 +116,6 @@ public class VkDirectDriverLoadingListLUNARG extends Struct<VkDirectDriverLoadin
         pNext(pNext);
         mode(mode);
         pDrivers(pDrivers);
-
         return this;
     }
 
@@ -151,7 +145,7 @@ public class VkDirectDriverLoadingListLUNARG extends Struct<VkDirectDriverLoadin
 
     /** Returns a new {@code VkDirectDriverLoadingListLUNARG} instance allocated with {@link BufferUtils}. */
     public static VkDirectDriverLoadingListLUNARG create() {
-        ByteBuffer container = BufferUtils.createByteBuffer(SIZEOF);
+        var container = BufferUtils.createByteBuffer(SIZEOF);
         return new VkDirectDriverLoadingListLUNARG(memAddress(container), container);
     }
 
@@ -189,7 +183,7 @@ public class VkDirectDriverLoadingListLUNARG extends Struct<VkDirectDriverLoadin
      * @param capacity the buffer capacity
      */
     public static VkDirectDriverLoadingListLUNARG.Buffer create(int capacity) {
-        ByteBuffer container = __create(capacity, SIZEOF);
+        var container = __create(capacity, SIZEOF);
         return new Buffer(memAddress(container), container, -1, 0, capacity, capacity);
     }
 
@@ -248,15 +242,15 @@ public class VkDirectDriverLoadingListLUNARG extends Struct<VkDirectDriverLoadin
 
     // -----------------------------------
 
-    /** Unsafe version of {@link #sType}. */
+    /** Unsafe version of {@link #sType() sType}. */
     public static int nsType(long struct) { return memGetInt(struct + VkDirectDriverLoadingListLUNARG.STYPE); }
-    /** Unsafe version of {@link #pNext}. */
+    /** Unsafe version of {@link #pNext() pNext}. */
     public static long npNext(long struct) { return memGetAddress(struct + VkDirectDriverLoadingListLUNARG.PNEXT); }
-    /** Unsafe version of {@link #mode}. */
+    /** Unsafe version of {@link #mode() mode}. */
     public static int nmode(long struct) { return memGetInt(struct + VkDirectDriverLoadingListLUNARG.MODE); }
-    /** Unsafe version of {@link #driverCount}. */
+    /** Unsafe version of {@link #driverCount() driverCount}. */
     public static int ndriverCount(long struct) { return memGetInt(struct + VkDirectDriverLoadingListLUNARG.DRIVERCOUNT); }
-    /** Unsafe version of {@link #pDrivers}. */
+    /** Unsafe version of {@link #pDrivers() pDrivers}. */
     public static VkDirectDriverLoadingInfoLUNARG.Buffer npDrivers(long struct) { return VkDirectDriverLoadingInfoLUNARG.create(memGetAddress(struct + VkDirectDriverLoadingListLUNARG.PDRIVERS), ndriverCount(struct)); }
 
     /** Unsafe version of {@link #sType(int) sType}. */
@@ -268,7 +262,10 @@ public class VkDirectDriverLoadingListLUNARG extends Struct<VkDirectDriverLoadin
     /** Sets the specified value to the {@code driverCount} field of the specified {@code struct}. */
     public static void ndriverCount(long struct, int value) { memPutInt(struct + VkDirectDriverLoadingListLUNARG.DRIVERCOUNT, value); }
     /** Unsafe version of {@link #pDrivers(VkDirectDriverLoadingInfoLUNARG.Buffer) pDrivers}. */
-    public static void npDrivers(long struct, VkDirectDriverLoadingInfoLUNARG.Buffer value) { memPutAddress(struct + VkDirectDriverLoadingListLUNARG.PDRIVERS, value.address()); ndriverCount(struct, value.remaining()); }
+    public static void npDrivers(long struct, VkDirectDriverLoadingInfoLUNARG.Buffer value) {
+        memPutAddress(struct + VkDirectDriverLoadingListLUNARG.PDRIVERS, value.address());
+        ndriverCount(struct, value.remaining());
+    }
 
     /**
      * Validates pointer members that should not be {@code NULL}.
@@ -277,7 +274,7 @@ public class VkDirectDriverLoadingListLUNARG extends Struct<VkDirectDriverLoadin
      */
     public static void validate(long struct) {
         int driverCount = ndriverCount(struct);
-        long pDrivers = memGetAddress(struct + VkDirectDriverLoadingListLUNARG.PDRIVERS);
+        var pDrivers = memGetAddress(struct + VkDirectDriverLoadingListLUNARG.PDRIVERS);
         check(pDrivers);
         validate(pDrivers, driverCount, VkDirectDriverLoadingInfoLUNARG.SIZEOF, VkDirectDriverLoadingInfoLUNARG::validate);
     }
@@ -326,20 +323,15 @@ public class VkDirectDriverLoadingListLUNARG extends Struct<VkDirectDriverLoadin
         }
 
         /** @return the value of the {@code sType} field. */
-        @NativeType("VkStructureType")
-        public int sType() { return VkDirectDriverLoadingListLUNARG.nsType(address()); }
+        public @NativeType("VkStructureType") int sType() { return VkDirectDriverLoadingListLUNARG.nsType(address()); }
         /** @return the value of the {@code pNext} field. */
-        @NativeType("void const *")
-        public long pNext() { return VkDirectDriverLoadingListLUNARG.npNext(address()); }
+        public @NativeType("void const *") long pNext() { return VkDirectDriverLoadingListLUNARG.npNext(address()); }
         /** @return the value of the {@code mode} field. */
-        @NativeType("VkDirectDriverLoadingModeLUNARG")
-        public int mode() { return VkDirectDriverLoadingListLUNARG.nmode(address()); }
+        public @NativeType("VkDirectDriverLoadingModeLUNARG") int mode() { return VkDirectDriverLoadingListLUNARG.nmode(address()); }
         /** @return the value of the {@code driverCount} field. */
-        @NativeType("uint32_t")
-        public int driverCount() { return VkDirectDriverLoadingListLUNARG.ndriverCount(address()); }
+        public @NativeType("uint32_t") int driverCount() { return VkDirectDriverLoadingListLUNARG.ndriverCount(address()); }
         /** @return a {@link VkDirectDriverLoadingInfoLUNARG.Buffer} view of the struct array pointed to by the {@code pDrivers} field. */
-        @NativeType("VkDirectDriverLoadingInfoLUNARG const *")
-        public VkDirectDriverLoadingInfoLUNARG.Buffer pDrivers() { return VkDirectDriverLoadingListLUNARG.npDrivers(address()); }
+        public @NativeType("VkDirectDriverLoadingInfoLUNARG const *") VkDirectDriverLoadingInfoLUNARG.Buffer pDrivers() { return VkDirectDriverLoadingListLUNARG.npDrivers(address()); }
 
         /** Sets the specified value to the {@code sType} field. */
         public VkDirectDriverLoadingListLUNARG.Buffer sType(@NativeType("VkStructureType") int value) { VkDirectDriverLoadingListLUNARG.nsType(address(), value); return this; }

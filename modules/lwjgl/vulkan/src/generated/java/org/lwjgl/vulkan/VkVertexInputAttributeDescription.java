@@ -13,7 +13,6 @@ import org.lwjgl.*;
 import org.lwjgl.system.*;
 
 import static org.lwjgl.system.MemoryUtil.*;
-import static org.lwjgl.system.MemoryStack.*;
 
 /**
  * <pre>{@code
@@ -40,7 +39,7 @@ public class VkVertexInputAttributeDescription extends Struct<VkVertexInputAttri
         OFFSET;
 
     static {
-        Layout layout = __struct(
+        var layout = __struct(
             __member(4),
             __member(4),
             __member(4),
@@ -72,24 +71,21 @@ public class VkVertexInputAttributeDescription extends Struct<VkVertexInputAttri
      * <p>The created instance holds a strong reference to the container object.</p>
      */
     public VkVertexInputAttributeDescription(ByteBuffer container) {
-        super(memAddress(container), __checkContainer(container, SIZEOF));
+        __checkContainer(container, SIZEOF);
+        super(memAddress(container), container);
     }
 
     @Override
     public int sizeof() { return SIZEOF; }
 
     /** @return the value of the {@code location} field. */
-    @NativeType("uint32_t")
-    public int location() { return nlocation(address()); }
+    public @NativeType("uint32_t") int location() { return nlocation(address()); }
     /** @return the value of the {@code binding} field. */
-    @NativeType("uint32_t")
-    public int binding() { return nbinding(address()); }
+    public @NativeType("uint32_t") int binding() { return nbinding(address()); }
     /** @return the value of the {@code format} field. */
-    @NativeType("VkFormat")
-    public int format() { return nformat(address()); }
+    public @NativeType("VkFormat") int format() { return nformat(address()); }
     /** @return the value of the {@code offset} field. */
-    @NativeType("uint32_t")
-    public int offset() { return noffset(address()); }
+    public @NativeType("uint32_t") int offset() { return noffset(address()); }
 
     /** Sets the specified value to the {@code location} field. */
     public VkVertexInputAttributeDescription location(@NativeType("uint32_t") int value) { nlocation(address(), value); return this; }
@@ -111,7 +107,6 @@ public class VkVertexInputAttributeDescription extends Struct<VkVertexInputAttri
         binding(binding);
         format(format);
         offset(offset);
-
         return this;
     }
 
@@ -141,7 +136,7 @@ public class VkVertexInputAttributeDescription extends Struct<VkVertexInputAttri
 
     /** Returns a new {@code VkVertexInputAttributeDescription} instance allocated with {@link BufferUtils}. */
     public static VkVertexInputAttributeDescription create() {
-        ByteBuffer container = BufferUtils.createByteBuffer(SIZEOF);
+        var container = BufferUtils.createByteBuffer(SIZEOF);
         return new VkVertexInputAttributeDescription(memAddress(container), container);
     }
 
@@ -179,7 +174,7 @@ public class VkVertexInputAttributeDescription extends Struct<VkVertexInputAttri
      * @param capacity the buffer capacity
      */
     public static VkVertexInputAttributeDescription.Buffer create(int capacity) {
-        ByteBuffer container = __create(capacity, SIZEOF);
+        var container = __create(capacity, SIZEOF);
         return new Buffer(memAddress(container), container, -1, 0, capacity, capacity);
     }
 
@@ -238,13 +233,13 @@ public class VkVertexInputAttributeDescription extends Struct<VkVertexInputAttri
 
     // -----------------------------------
 
-    /** Unsafe version of {@link #location}. */
+    /** Unsafe version of {@link #location() location}. */
     public static int nlocation(long struct) { return memGetInt(struct + VkVertexInputAttributeDescription.LOCATION); }
-    /** Unsafe version of {@link #binding}. */
+    /** Unsafe version of {@link #binding() binding}. */
     public static int nbinding(long struct) { return memGetInt(struct + VkVertexInputAttributeDescription.BINDING); }
-    /** Unsafe version of {@link #format}. */
+    /** Unsafe version of {@link #format() format}. */
     public static int nformat(long struct) { return memGetInt(struct + VkVertexInputAttributeDescription.FORMAT); }
-    /** Unsafe version of {@link #offset}. */
+    /** Unsafe version of {@link #offset() offset}. */
     public static int noffset(long struct) { return memGetInt(struct + VkVertexInputAttributeDescription.OFFSET); }
 
     /** Unsafe version of {@link #location(int) location}. */
@@ -300,17 +295,13 @@ public class VkVertexInputAttributeDescription extends Struct<VkVertexInputAttri
         }
 
         /** @return the value of the {@code location} field. */
-        @NativeType("uint32_t")
-        public int location() { return VkVertexInputAttributeDescription.nlocation(address()); }
+        public @NativeType("uint32_t") int location() { return VkVertexInputAttributeDescription.nlocation(address()); }
         /** @return the value of the {@code binding} field. */
-        @NativeType("uint32_t")
-        public int binding() { return VkVertexInputAttributeDescription.nbinding(address()); }
+        public @NativeType("uint32_t") int binding() { return VkVertexInputAttributeDescription.nbinding(address()); }
         /** @return the value of the {@code format} field. */
-        @NativeType("VkFormat")
-        public int format() { return VkVertexInputAttributeDescription.nformat(address()); }
+        public @NativeType("VkFormat") int format() { return VkVertexInputAttributeDescription.nformat(address()); }
         /** @return the value of the {@code offset} field. */
-        @NativeType("uint32_t")
-        public int offset() { return VkVertexInputAttributeDescription.noffset(address()); }
+        public @NativeType("uint32_t") int offset() { return VkVertexInputAttributeDescription.noffset(address()); }
 
         /** Sets the specified value to the {@code location} field. */
         public VkVertexInputAttributeDescription.Buffer location(@NativeType("uint32_t") int value) { VkVertexInputAttributeDescription.nlocation(address(), value); return this; }

@@ -5,12 +5,22 @@
  */
 package org.lwjgl.egl;
 
-import org.lwjgl.system.*;
+import java.lang.foreign.*;
 
-import static org.lwjgl.system.Checks.*;
-import static org.lwjgl.system.JNI.*;
+import org.lwjgl.system.*;
+import org.lwjgl.system.ffm.*;
+
+import static org.lwjgl.system.ffm.FFM.*;
 
 public class EXTDisplayAlloc {
+
+    public static final Binding $ = ffmGenerate(Binding.class, EGL.LIBRARY_CONFIG);
+
+    @FFMFunctionAddress
+    @FFMPrefix("egl")
+    public interface Binding {
+        @FFMBooleanInt boolean DestroyDisplayEXT(MemorySegment __functionAddress, @FFMPointer long dpy);
+    }
 
     public static final int EGL_ALLOC_NEW_DISPLAY_EXT = 0x3379;
 
@@ -21,14 +31,9 @@ public class EXTDisplayAlloc {
     // --- [ eglDestroyDisplayEXT ] ---
 
     /** {@code EGLBoolean eglDestroyDisplayEXT(EGLDisplay dpy)} */
-    @NativeType("EGLBoolean")
-    public static boolean eglDestroyDisplayEXT(@NativeType("EGLDisplay") long dpy) {
-        long __functionAddress = EGL.getCapabilities().eglDestroyDisplayEXT;
-        if (CHECKS) {
-            check(__functionAddress);
-            check(dpy);
-        }
-        return callPI(dpy, __functionAddress) != 0;
+    public static @NativeType("EGLBoolean") boolean eglDestroyDisplayEXT(@NativeType("EGLDisplay") long dpy) {
+        var __functionAddress = EGL.getCapabilities().eglDestroyDisplayEXT;
+        return $.DestroyDisplayEXT(__functionAddress, dpy);
     }
 
 }

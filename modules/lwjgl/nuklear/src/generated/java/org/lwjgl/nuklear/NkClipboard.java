@@ -13,14 +13,13 @@ import org.lwjgl.*;
 import org.lwjgl.system.*;
 
 import static org.lwjgl.system.MemoryUtil.*;
-import static org.lwjgl.system.MemoryStack.*;
 
 /**
  * <pre><code>
  * struct nk_clipboard {
  *     {@link NkHandle nk_handle} userdata;
- *     {@link NkPluginPasteI nk_plugin_paste} paste;
- *     {@link NkPluginCopyI nk_plugin_copy} copy;
+ *     {@link NkPluginPaste nk_plugin_paste} paste;
+ *     {@link NkPluginCopy nk_plugin_copy} copy;
  * }</code></pre>
  */
 @NativeType("struct nk_clipboard")
@@ -40,10 +39,10 @@ public class NkClipboard extends Struct<NkClipboard> implements NativeResource {
 
     static {
         NkHandle.createSafe(NULL);
-        java.util.Objects.requireNonNull(NkPluginPasteI.DESCRIPTOR);
-        java.util.Objects.requireNonNull(NkPluginCopyI.DESCRIPTOR);
+        java.util.Objects.requireNonNull(NkPluginPaste.$);
+        java.util.Objects.requireNonNull(NkPluginCopy.$);
 
-        Layout layout = __struct(
+        var layout = __struct(
             __member(NkHandle.SIZEOF, NkHandle.ALIGNOF),
             __member(POINTER_SIZE),
             __member(POINTER_SIZE)
@@ -73,41 +72,38 @@ public class NkClipboard extends Struct<NkClipboard> implements NativeResource {
      * <p>The created instance holds a strong reference to the container object.</p>
      */
     public NkClipboard(ByteBuffer container) {
-        super(memAddress(container), __checkContainer(container, SIZEOF));
+        __checkContainer(container, SIZEOF);
+        super(memAddress(container), container);
     }
 
     @Override
     public int sizeof() { return SIZEOF; }
 
     /** @return a {@link NkHandle} view of the {@code userdata} field. */
-    @NativeType("nk_handle")
-    public NkHandle userdata() { return nuserdata(address()); }
+    public @NativeType("nk_handle") NkHandle userdata() { return nuserdata(address()); }
     /** @return the value of the {@code paste} field. */
-    @NativeType("nk_plugin_paste")
-    public @Nullable NkPluginPaste paste() { return npaste(address()); }
+    public @Nullable @NativeType("nk_plugin_paste") NkPluginPaste paste() { return npaste(address()); }
     /** @return the value of the {@code copy} field. */
-    @NativeType("nk_plugin_copy")
-    public @Nullable NkPluginCopy copy() { return ncopy(address()); }
+    public @Nullable @NativeType("nk_plugin_copy") NkPluginCopy copy() { return ncopy(address()); }
 
     /** Copies the specified {@link NkHandle} to the {@code userdata} field. */
     public NkClipboard userdata(@NativeType("nk_handle") NkHandle value) { nuserdata(address(), value); return this; }
     /** Passes the {@code userdata} field to the specified {@link java.util.function.Consumer Consumer}. */
     public NkClipboard userdata(java.util.function.Consumer<NkHandle> consumer) { consumer.accept(userdata()); return this; }
     /** Sets the specified value to the {@code paste} field. */
-    public NkClipboard paste(@Nullable @NativeType("nk_plugin_paste") NkPluginPasteI value) { npaste(address(), value); return this; }
+    public NkClipboard paste(@Nullable @NativeType("nk_plugin_paste") NkPluginPaste value) { npaste(address(), value); return this; }
     /** Sets the specified value to the {@code copy} field. */
-    public NkClipboard copy(@Nullable @NativeType("nk_plugin_copy") NkPluginCopyI value) { ncopy(address(), value); return this; }
+    public NkClipboard copy(@Nullable @NativeType("nk_plugin_copy") NkPluginCopy value) { ncopy(address(), value); return this; }
 
     /** Initializes this struct with the specified values. */
     public NkClipboard set(
         NkHandle userdata,
-        NkPluginPasteI paste,
-        NkPluginCopyI copy
+        @Nullable NkPluginPaste paste,
+        @Nullable NkPluginCopy copy
     ) {
         userdata(userdata);
         paste(paste);
         copy(copy);
-
         return this;
     }
 
@@ -137,7 +133,7 @@ public class NkClipboard extends Struct<NkClipboard> implements NativeResource {
 
     /** Returns a new {@code NkClipboard} instance allocated with {@link BufferUtils}. */
     public static NkClipboard create() {
-        ByteBuffer container = BufferUtils.createByteBuffer(SIZEOF);
+        var container = BufferUtils.createByteBuffer(SIZEOF);
         return new NkClipboard(memAddress(container), container);
     }
 
@@ -175,7 +171,7 @@ public class NkClipboard extends Struct<NkClipboard> implements NativeResource {
      * @param capacity the buffer capacity
      */
     public static NkClipboard.Buffer create(int capacity) {
-        ByteBuffer container = __create(capacity, SIZEOF);
+        var container = __create(capacity, SIZEOF);
         return new Buffer(memAddress(container), container, -1, 0, capacity, capacity);
     }
 
@@ -234,19 +230,19 @@ public class NkClipboard extends Struct<NkClipboard> implements NativeResource {
 
     // -----------------------------------
 
-    /** Unsafe version of {@link #userdata}. */
+    /** Unsafe version of {@link #userdata() userdata}. */
     public static NkHandle nuserdata(long struct) { return NkHandle.create(struct + NkClipboard.USERDATA); }
-    /** Unsafe version of {@link #paste}. */
+    /** Unsafe version of {@link #paste() paste}. */
     public static @Nullable NkPluginPaste npaste(long struct) { return NkPluginPaste.createSafe(memGetAddress(struct + NkClipboard.PASTE)); }
-    /** Unsafe version of {@link #copy}. */
+    /** Unsafe version of {@link #copy() copy}. */
     public static @Nullable NkPluginCopy ncopy(long struct) { return NkPluginCopy.createSafe(memGetAddress(struct + NkClipboard.COPY)); }
 
     /** Unsafe version of {@link #userdata(NkHandle) userdata}. */
     public static void nuserdata(long struct, NkHandle value) { memCopy(value.address(), struct + NkClipboard.USERDATA, NkHandle.SIZEOF); }
-    /** Unsafe version of {@link #paste(NkPluginPasteI) paste}. */
-    public static void npaste(long struct, @Nullable NkPluginPasteI value) { memPutAddress(struct + NkClipboard.PASTE, memAddressSafe(value)); }
-    /** Unsafe version of {@link #copy(NkPluginCopyI) copy}. */
-    public static void ncopy(long struct, @Nullable NkPluginCopyI value) { memPutAddress(struct + NkClipboard.COPY, memAddressSafe(value)); }
+    /** Unsafe version of {@link #paste(NkPluginPaste) paste}. */
+    public static void npaste(long struct, @Nullable NkPluginPaste value) { memPutAddress(struct + NkClipboard.PASTE, memAddressSafe(value)); }
+    /** Unsafe version of {@link #copy(NkPluginCopy) copy}. */
+    public static void ncopy(long struct, @Nullable NkPluginCopy value) { memPutAddress(struct + NkClipboard.COPY, memAddressSafe(value)); }
 
     // -----------------------------------
 
@@ -292,23 +288,20 @@ public class NkClipboard extends Struct<NkClipboard> implements NativeResource {
         }
 
         /** @return a {@link NkHandle} view of the {@code userdata} field. */
-        @NativeType("nk_handle")
-        public NkHandle userdata() { return NkClipboard.nuserdata(address()); }
+        public @NativeType("nk_handle") NkHandle userdata() { return NkClipboard.nuserdata(address()); }
         /** @return the value of the {@code paste} field. */
-        @NativeType("nk_plugin_paste")
-        public @Nullable NkPluginPaste paste() { return NkClipboard.npaste(address()); }
+        public @Nullable @NativeType("nk_plugin_paste") NkPluginPaste paste() { return NkClipboard.npaste(address()); }
         /** @return the value of the {@code copy} field. */
-        @NativeType("nk_plugin_copy")
-        public @Nullable NkPluginCopy copy() { return NkClipboard.ncopy(address()); }
+        public @Nullable @NativeType("nk_plugin_copy") NkPluginCopy copy() { return NkClipboard.ncopy(address()); }
 
         /** Copies the specified {@link NkHandle} to the {@code userdata} field. */
         public NkClipboard.Buffer userdata(@NativeType("nk_handle") NkHandle value) { NkClipboard.nuserdata(address(), value); return this; }
         /** Passes the {@code userdata} field to the specified {@link java.util.function.Consumer Consumer}. */
         public NkClipboard.Buffer userdata(java.util.function.Consumer<NkHandle> consumer) { consumer.accept(userdata()); return this; }
         /** Sets the specified value to the {@code paste} field. */
-        public NkClipboard.Buffer paste(@Nullable @NativeType("nk_plugin_paste") NkPluginPasteI value) { NkClipboard.npaste(address(), value); return this; }
+        public NkClipboard.Buffer paste(@Nullable @NativeType("nk_plugin_paste") NkPluginPaste value) { NkClipboard.npaste(address(), value); return this; }
         /** Sets the specified value to the {@code copy} field. */
-        public NkClipboard.Buffer copy(@Nullable @NativeType("nk_plugin_copy") NkPluginCopyI value) { NkClipboard.ncopy(address(), value); return this; }
+        public NkClipboard.Buffer copy(@Nullable @NativeType("nk_plugin_copy") NkPluginCopy value) { NkClipboard.ncopy(address(), value); return this; }
 
     }
 

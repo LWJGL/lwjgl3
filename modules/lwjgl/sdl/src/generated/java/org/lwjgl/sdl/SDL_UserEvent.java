@@ -13,7 +13,6 @@ import org.lwjgl.*;
 import org.lwjgl.system.*;
 
 import static org.lwjgl.system.MemoryUtil.*;
-import static org.lwjgl.system.MemoryStack.*;
 
 /**
  * <pre>{@code
@@ -46,7 +45,7 @@ public class SDL_UserEvent extends Struct<SDL_UserEvent> implements NativeResour
         DATA2;
 
     static {
-        Layout layout = __struct(
+        var layout = __struct(
             __member(4),
             __member(4),
             __member(8),
@@ -84,30 +83,25 @@ public class SDL_UserEvent extends Struct<SDL_UserEvent> implements NativeResour
      * <p>The created instance holds a strong reference to the container object.</p>
      */
     public SDL_UserEvent(ByteBuffer container) {
-        super(memAddress(container), __checkContainer(container, SIZEOF));
+        __checkContainer(container, SIZEOF);
+        super(memAddress(container), container);
     }
 
     @Override
     public int sizeof() { return SIZEOF; }
 
     /** @return the value of the {@code type} field. */
-    @NativeType("Uint32")
-    public int type() { return ntype(address()); }
+    public @NativeType("Uint32") int type() { return ntype(address()); }
     /** @return the value of the {@code timestamp} field. */
-    @NativeType("Uint64")
-    public long timestamp() { return ntimestamp(address()); }
+    public @NativeType("Uint64") long timestamp() { return ntimestamp(address()); }
     /** @return the value of the {@code windowID} field. */
-    @NativeType("SDL_WindowID")
-    public int windowID() { return nwindowID(address()); }
+    public @NativeType("SDL_WindowID") int windowID() { return nwindowID(address()); }
     /** @return the value of the {@code code} field. */
-    @NativeType("Sint32")
-    public int code() { return ncode(address()); }
+    public @NativeType("Sint32") int code() { return ncode(address()); }
     /** @return the value of the {@code data1} field. */
-    @NativeType("void *")
-    public long data1() { return ndata1(address()); }
+    public @NativeType("void *") long data1() { return ndata1(address()); }
     /** @return the value of the {@code data2} field. */
-    @NativeType("void *")
-    public long data2() { return ndata2(address()); }
+    public @NativeType("void *") long data2() { return ndata2(address()); }
 
     /** Sets the specified value to the {@code type} field. */
     public SDL_UserEvent type(@NativeType("Uint32") int value) { ntype(address(), value); return this; }
@@ -137,7 +131,6 @@ public class SDL_UserEvent extends Struct<SDL_UserEvent> implements NativeResour
         code(code);
         data1(data1);
         data2(data2);
-
         return this;
     }
 
@@ -167,7 +160,7 @@ public class SDL_UserEvent extends Struct<SDL_UserEvent> implements NativeResour
 
     /** Returns a new {@code SDL_UserEvent} instance allocated with {@link BufferUtils}. */
     public static SDL_UserEvent create() {
-        ByteBuffer container = BufferUtils.createByteBuffer(SIZEOF);
+        var container = BufferUtils.createByteBuffer(SIZEOF);
         return new SDL_UserEvent(memAddress(container), container);
     }
 
@@ -205,7 +198,7 @@ public class SDL_UserEvent extends Struct<SDL_UserEvent> implements NativeResour
      * @param capacity the buffer capacity
      */
     public static SDL_UserEvent.Buffer create(int capacity) {
-        ByteBuffer container = __create(capacity, SIZEOF);
+        var container = __create(capacity, SIZEOF);
         return new Buffer(memAddress(container), container, -1, 0, capacity, capacity);
     }
 
@@ -264,18 +257,18 @@ public class SDL_UserEvent extends Struct<SDL_UserEvent> implements NativeResour
 
     // -----------------------------------
 
-    /** Unsafe version of {@link #type}. */
+    /** Unsafe version of {@link #type() type}. */
     public static int ntype(long struct) { return memGetInt(struct + SDL_UserEvent.TYPE); }
     static int nreserved(long struct) { return memGetInt(struct + SDL_UserEvent.RESERVED); }
-    /** Unsafe version of {@link #timestamp}. */
+    /** Unsafe version of {@link #timestamp() timestamp}. */
     public static long ntimestamp(long struct) { return memGetLong(struct + SDL_UserEvent.TIMESTAMP); }
-    /** Unsafe version of {@link #windowID}. */
+    /** Unsafe version of {@link #windowID() windowID}. */
     public static int nwindowID(long struct) { return memGetInt(struct + SDL_UserEvent.WINDOWID); }
-    /** Unsafe version of {@link #code}. */
+    /** Unsafe version of {@link #code() code}. */
     public static int ncode(long struct) { return memGetInt(struct + SDL_UserEvent.CODE); }
-    /** Unsafe version of {@link #data1}. */
+    /** Unsafe version of {@link #data1() data1}. */
     public static long ndata1(long struct) { return memGetAddress(struct + SDL_UserEvent.DATA1); }
-    /** Unsafe version of {@link #data2}. */
+    /** Unsafe version of {@link #data2() data2}. */
     public static long ndata2(long struct) { return memGetAddress(struct + SDL_UserEvent.DATA2); }
 
     /** Unsafe version of {@link #type(int) type}. */
@@ -336,23 +329,17 @@ public class SDL_UserEvent extends Struct<SDL_UserEvent> implements NativeResour
         }
 
         /** @return the value of the {@code type} field. */
-        @NativeType("Uint32")
-        public int type() { return SDL_UserEvent.ntype(address()); }
+        public @NativeType("Uint32") int type() { return SDL_UserEvent.ntype(address()); }
         /** @return the value of the {@code timestamp} field. */
-        @NativeType("Uint64")
-        public long timestamp() { return SDL_UserEvent.ntimestamp(address()); }
+        public @NativeType("Uint64") long timestamp() { return SDL_UserEvent.ntimestamp(address()); }
         /** @return the value of the {@code windowID} field. */
-        @NativeType("SDL_WindowID")
-        public int windowID() { return SDL_UserEvent.nwindowID(address()); }
+        public @NativeType("SDL_WindowID") int windowID() { return SDL_UserEvent.nwindowID(address()); }
         /** @return the value of the {@code code} field. */
-        @NativeType("Sint32")
-        public int code() { return SDL_UserEvent.ncode(address()); }
+        public @NativeType("Sint32") int code() { return SDL_UserEvent.ncode(address()); }
         /** @return the value of the {@code data1} field. */
-        @NativeType("void *")
-        public long data1() { return SDL_UserEvent.ndata1(address()); }
+        public @NativeType("void *") long data1() { return SDL_UserEvent.ndata1(address()); }
         /** @return the value of the {@code data2} field. */
-        @NativeType("void *")
-        public long data2() { return SDL_UserEvent.ndata2(address()); }
+        public @NativeType("void *") long data2() { return SDL_UserEvent.ndata2(address()); }
 
         /** Sets the specified value to the {@code type} field. */
         public SDL_UserEvent.Buffer type(@NativeType("Uint32") int value) { SDL_UserEvent.ntype(address(), value); return this; }

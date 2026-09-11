@@ -14,9 +14,6 @@ import org.lwjgl.system.*;
 
 import static org.lwjgl.system.Checks.*;
 import static org.lwjgl.system.MemoryUtil.*;
-import static org.lwjgl.system.MemoryStack.*;
-
-import org.lwjgl.egl.*;
 
 /**
  * <pre>{@code
@@ -47,7 +44,7 @@ public class XrGraphicsBindingEGLMNDX extends Struct<XrGraphicsBindingEGLMNDX> i
         CONTEXT;
 
     static {
-        Layout layout = __struct(
+        var layout = __struct(
             __member(4),
             __member(POINTER_SIZE),
             __member(POINTER_SIZE),
@@ -83,30 +80,25 @@ public class XrGraphicsBindingEGLMNDX extends Struct<XrGraphicsBindingEGLMNDX> i
      * <p>The created instance holds a strong reference to the container object.</p>
      */
     public XrGraphicsBindingEGLMNDX(ByteBuffer container) {
-        super(memAddress(container), __checkContainer(container, SIZEOF));
+        __checkContainer(container, SIZEOF);
+        super(memAddress(container), container);
     }
 
     @Override
     public int sizeof() { return SIZEOF; }
 
     /** @return the value of the {@code type} field. */
-    @NativeType("XrStructureType")
-    public int type() { return ntype(address()); }
+    public @NativeType("XrStructureType") int type() { return ntype(address()); }
     /** @return the value of the {@code next} field. */
-    @NativeType("void const *")
-    public long next() { return nnext(address()); }
+    public @NativeType("void const *") long next() { return nnext(address()); }
     /** @return the value of the {@code getProcAddress} field. */
-    @NativeType("PFN_xrEglGetProcAddressMNDX")
-    public long getProcAddress() { return ngetProcAddress(address()); }
+    public @NativeType("PFN_xrEglGetProcAddressMNDX") long getProcAddress() { return ngetProcAddress(address()); }
     /** @return the value of the {@code display} field. */
-    @NativeType("EGLDisplay")
-    public long display() { return ndisplay(address()); }
+    public @NativeType("EGLDisplay") long display() { return ndisplay(address()); }
     /** @return the value of the {@code config} field. */
-    @NativeType("EGLConfig")
-    public long config() { return nconfig(address()); }
+    public @NativeType("EGLConfig") long config() { return nconfig(address()); }
     /** @return the value of the {@code context} field. */
-    @NativeType("EGLContext")
-    public long context() { return ncontext(address()); }
+    public @NativeType("EGLContext") long context() { return ncontext(address()); }
 
     /** Sets the specified value to the {@code type} field. */
     public XrGraphicsBindingEGLMNDX type(@NativeType("XrStructureType") int value) { ntype(address(), value); return this; }
@@ -138,7 +130,6 @@ public class XrGraphicsBindingEGLMNDX extends Struct<XrGraphicsBindingEGLMNDX> i
         display(display);
         config(config);
         context(context);
-
         return this;
     }
 
@@ -168,7 +159,7 @@ public class XrGraphicsBindingEGLMNDX extends Struct<XrGraphicsBindingEGLMNDX> i
 
     /** Returns a new {@code XrGraphicsBindingEGLMNDX} instance allocated with {@link BufferUtils}. */
     public static XrGraphicsBindingEGLMNDX create() {
-        ByteBuffer container = BufferUtils.createByteBuffer(SIZEOF);
+        var container = BufferUtils.createByteBuffer(SIZEOF);
         return new XrGraphicsBindingEGLMNDX(memAddress(container), container);
     }
 
@@ -206,7 +197,7 @@ public class XrGraphicsBindingEGLMNDX extends Struct<XrGraphicsBindingEGLMNDX> i
      * @param capacity the buffer capacity
      */
     public static XrGraphicsBindingEGLMNDX.Buffer create(int capacity) {
-        ByteBuffer container = __create(capacity, SIZEOF);
+        var container = __create(capacity, SIZEOF);
         return new Buffer(memAddress(container), container, -1, 0, capacity, capacity);
     }
 
@@ -265,17 +256,17 @@ public class XrGraphicsBindingEGLMNDX extends Struct<XrGraphicsBindingEGLMNDX> i
 
     // -----------------------------------
 
-    /** Unsafe version of {@link #type}. */
+    /** Unsafe version of {@link #type() type}. */
     public static int ntype(long struct) { return memGetInt(struct + XrGraphicsBindingEGLMNDX.TYPE); }
-    /** Unsafe version of {@link #next}. */
+    /** Unsafe version of {@link #next() next}. */
     public static long nnext(long struct) { return memGetAddress(struct + XrGraphicsBindingEGLMNDX.NEXT); }
-    /** Unsafe version of {@link #getProcAddress}. */
+    /** Unsafe version of {@link #getProcAddress() getProcAddress}. */
     public static long ngetProcAddress(long struct) { return memGetAddress(struct + XrGraphicsBindingEGLMNDX.GETPROCADDRESS); }
-    /** Unsafe version of {@link #display}. */
+    /** Unsafe version of {@link #display() display}. */
     public static long ndisplay(long struct) { return memGetAddress(struct + XrGraphicsBindingEGLMNDX.DISPLAY); }
-    /** Unsafe version of {@link #config}. */
+    /** Unsafe version of {@link #config() config}. */
     public static long nconfig(long struct) { return memGetAddress(struct + XrGraphicsBindingEGLMNDX.CONFIG); }
-    /** Unsafe version of {@link #context}. */
+    /** Unsafe version of {@link #context() context}. */
     public static long ncontext(long struct) { return memGetAddress(struct + XrGraphicsBindingEGLMNDX.CONTEXT); }
 
     /** Unsafe version of {@link #type(int) type}. */
@@ -347,23 +338,17 @@ public class XrGraphicsBindingEGLMNDX extends Struct<XrGraphicsBindingEGLMNDX> i
         }
 
         /** @return the value of the {@code type} field. */
-        @NativeType("XrStructureType")
-        public int type() { return XrGraphicsBindingEGLMNDX.ntype(address()); }
+        public @NativeType("XrStructureType") int type() { return XrGraphicsBindingEGLMNDX.ntype(address()); }
         /** @return the value of the {@code next} field. */
-        @NativeType("void const *")
-        public long next() { return XrGraphicsBindingEGLMNDX.nnext(address()); }
+        public @NativeType("void const *") long next() { return XrGraphicsBindingEGLMNDX.nnext(address()); }
         /** @return the value of the {@code getProcAddress} field. */
-        @NativeType("PFN_xrEglGetProcAddressMNDX")
-        public long getProcAddress() { return XrGraphicsBindingEGLMNDX.ngetProcAddress(address()); }
+        public @NativeType("PFN_xrEglGetProcAddressMNDX") long getProcAddress() { return XrGraphicsBindingEGLMNDX.ngetProcAddress(address()); }
         /** @return the value of the {@code display} field. */
-        @NativeType("EGLDisplay")
-        public long display() { return XrGraphicsBindingEGLMNDX.ndisplay(address()); }
+        public @NativeType("EGLDisplay") long display() { return XrGraphicsBindingEGLMNDX.ndisplay(address()); }
         /** @return the value of the {@code config} field. */
-        @NativeType("EGLConfig")
-        public long config() { return XrGraphicsBindingEGLMNDX.nconfig(address()); }
+        public @NativeType("EGLConfig") long config() { return XrGraphicsBindingEGLMNDX.nconfig(address()); }
         /** @return the value of the {@code context} field. */
-        @NativeType("EGLContext")
-        public long context() { return XrGraphicsBindingEGLMNDX.ncontext(address()); }
+        public @NativeType("EGLContext") long context() { return XrGraphicsBindingEGLMNDX.ncontext(address()); }
 
         /** Sets the specified value to the {@code type} field. */
         public XrGraphicsBindingEGLMNDX.Buffer type(@NativeType("XrStructureType") int value) { XrGraphicsBindingEGLMNDX.ntype(address(), value); return this; }

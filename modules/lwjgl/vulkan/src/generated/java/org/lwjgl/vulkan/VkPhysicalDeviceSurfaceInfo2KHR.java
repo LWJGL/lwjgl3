@@ -13,7 +13,6 @@ import org.lwjgl.*;
 import org.lwjgl.system.*;
 
 import static org.lwjgl.system.MemoryUtil.*;
-import static org.lwjgl.system.MemoryStack.*;
 
 /**
  * <pre>{@code
@@ -38,7 +37,7 @@ public class VkPhysicalDeviceSurfaceInfo2KHR extends Struct<VkPhysicalDeviceSurf
         SURFACE;
 
     static {
-        Layout layout = __struct(
+        var layout = __struct(
             __member(4),
             __member(POINTER_SIZE),
             __member(8)
@@ -68,21 +67,19 @@ public class VkPhysicalDeviceSurfaceInfo2KHR extends Struct<VkPhysicalDeviceSurf
      * <p>The created instance holds a strong reference to the container object.</p>
      */
     public VkPhysicalDeviceSurfaceInfo2KHR(ByteBuffer container) {
-        super(memAddress(container), __checkContainer(container, SIZEOF));
+        __checkContainer(container, SIZEOF);
+        super(memAddress(container), container);
     }
 
     @Override
     public int sizeof() { return SIZEOF; }
 
     /** @return the value of the {@code sType} field. */
-    @NativeType("VkStructureType")
-    public int sType() { return nsType(address()); }
+    public @NativeType("VkStructureType") int sType() { return nsType(address()); }
     /** @return the value of the {@code pNext} field. */
-    @NativeType("void const *")
-    public long pNext() { return npNext(address()); }
+    public @NativeType("void const *") long pNext() { return npNext(address()); }
     /** @return the value of the {@code surface} field. */
-    @NativeType("VkSurfaceKHR")
-    public long surface() { return nsurface(address()); }
+    public @NativeType("VkSurfaceKHR") long surface() { return nsurface(address()); }
 
     /** Sets the specified value to the {@code sType} field. */
     public VkPhysicalDeviceSurfaceInfo2KHR sType(@NativeType("VkStructureType") int value) { nsType(address(), value); return this; }
@@ -110,7 +107,6 @@ public class VkPhysicalDeviceSurfaceInfo2KHR extends Struct<VkPhysicalDeviceSurf
         sType(sType);
         pNext(pNext);
         surface(surface);
-
         return this;
     }
 
@@ -140,7 +136,7 @@ public class VkPhysicalDeviceSurfaceInfo2KHR extends Struct<VkPhysicalDeviceSurf
 
     /** Returns a new {@code VkPhysicalDeviceSurfaceInfo2KHR} instance allocated with {@link BufferUtils}. */
     public static VkPhysicalDeviceSurfaceInfo2KHR create() {
-        ByteBuffer container = BufferUtils.createByteBuffer(SIZEOF);
+        var container = BufferUtils.createByteBuffer(SIZEOF);
         return new VkPhysicalDeviceSurfaceInfo2KHR(memAddress(container), container);
     }
 
@@ -178,7 +174,7 @@ public class VkPhysicalDeviceSurfaceInfo2KHR extends Struct<VkPhysicalDeviceSurf
      * @param capacity the buffer capacity
      */
     public static VkPhysicalDeviceSurfaceInfo2KHR.Buffer create(int capacity) {
-        ByteBuffer container = __create(capacity, SIZEOF);
+        var container = __create(capacity, SIZEOF);
         return new Buffer(memAddress(container), container, -1, 0, capacity, capacity);
     }
 
@@ -237,11 +233,11 @@ public class VkPhysicalDeviceSurfaceInfo2KHR extends Struct<VkPhysicalDeviceSurf
 
     // -----------------------------------
 
-    /** Unsafe version of {@link #sType}. */
+    /** Unsafe version of {@link #sType() sType}. */
     public static int nsType(long struct) { return memGetInt(struct + VkPhysicalDeviceSurfaceInfo2KHR.STYPE); }
-    /** Unsafe version of {@link #pNext}. */
+    /** Unsafe version of {@link #pNext() pNext}. */
     public static long npNext(long struct) { return memGetAddress(struct + VkPhysicalDeviceSurfaceInfo2KHR.PNEXT); }
-    /** Unsafe version of {@link #surface}. */
+    /** Unsafe version of {@link #surface() surface}. */
     public static long nsurface(long struct) { return memGetLong(struct + VkPhysicalDeviceSurfaceInfo2KHR.SURFACE); }
 
     /** Unsafe version of {@link #sType(int) sType}. */
@@ -295,14 +291,11 @@ public class VkPhysicalDeviceSurfaceInfo2KHR extends Struct<VkPhysicalDeviceSurf
         }
 
         /** @return the value of the {@code sType} field. */
-        @NativeType("VkStructureType")
-        public int sType() { return VkPhysicalDeviceSurfaceInfo2KHR.nsType(address()); }
+        public @NativeType("VkStructureType") int sType() { return VkPhysicalDeviceSurfaceInfo2KHR.nsType(address()); }
         /** @return the value of the {@code pNext} field. */
-        @NativeType("void const *")
-        public long pNext() { return VkPhysicalDeviceSurfaceInfo2KHR.npNext(address()); }
+        public @NativeType("void const *") long pNext() { return VkPhysicalDeviceSurfaceInfo2KHR.npNext(address()); }
         /** @return the value of the {@code surface} field. */
-        @NativeType("VkSurfaceKHR")
-        public long surface() { return VkPhysicalDeviceSurfaceInfo2KHR.nsurface(address()); }
+        public @NativeType("VkSurfaceKHR") long surface() { return VkPhysicalDeviceSurfaceInfo2KHR.nsurface(address()); }
 
         /** Sets the specified value to the {@code sType} field. */
         public VkPhysicalDeviceSurfaceInfo2KHR.Buffer sType(@NativeType("VkStructureType") int value) { VkPhysicalDeviceSurfaceInfo2KHR.nsType(address(), value); return this; }

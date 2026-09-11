@@ -8,41 +8,31 @@ package org.lwjgl.sdl;
 import org.jspecify.annotations.*;
 
 import org.lwjgl.system.*;
+import org.lwjgl.system.ffm.*;
 
 import static org.lwjgl.system.MemoryUtil.*;
+import static org.lwjgl.system.ffm.FFM.*;
 
 /** Callback function: {@link #invoke (* anonymous)} */
-public abstract class SDL_StorageInterfaceReadFileCallback extends Callback implements SDL_StorageInterfaceReadFileCallbackI {
+@FunctionalInterface
+@NativeType("bool (*) (void *, char const *, void *, Uint64)")
+public interface SDL_StorageInterfaceReadFileCallback extends Callback {
 
-    /**
-     * Creates a {@code SDL_StorageInterfaceReadFileCallback} instance from the specified function pointer.
-     *
-     * @return the new {@code SDL_StorageInterfaceReadFileCallback}
-     */
-    public static SDL_StorageInterfaceReadFileCallback create(long functionPointer) { return create(Callback.get(functionPointer), functionPointer); }
+    UpcallBinder<SDL_StorageInterfaceReadFileCallback> $ = ffmUpcall(SDL_StorageInterfaceReadFileCallback.class, SDL.LazyInit.BINDER_CONFIG);
+
+    @Override
+    default UpcallBinder<SDL_StorageInterfaceReadFileCallback> binder() { return $; }
+
+    /** Creates a {@code SDL_StorageInterfaceReadFileCallback} instance from the specified function pointer. */
+    static SDL_StorageInterfaceReadFileCallback create(long functionPointer) { return $.container(Upcalls.get(functionPointer), functionPointer); }
 
     /** Like {@link #create(long) create}, but returns {@code null} if {@code functionPointer} is {@code NULL}. */
-    public static @Nullable SDL_StorageInterfaceReadFileCallback createSafe(long functionPointer) { return functionPointer == NULL ? null : create(functionPointer); }
+    static @Nullable SDL_StorageInterfaceReadFileCallback createSafe(long functionPointer) { return functionPointer == NULL ? null : create(functionPointer); }
 
-    /** Creates a {@code SDL_StorageInterfaceReadFileCallback} instance that delegates to the specified {@code SDL_StorageInterfaceReadFileCallbackI} instance. */
-    public static SDL_StorageInterfaceReadFileCallback create(SDL_StorageInterfaceReadFileCallbackI instance) { return create(instance, instance.address()); }
+    /** Creates a {@code SDL_StorageInterfaceReadFileCallback} instance that delegates to the specified callback. */
+    static SDL_StorageInterfaceReadFileCallback create(SDL_StorageInterfaceReadFileCallback instance) { return $.container(instance, instance.address()); }
 
-    private static SDL_StorageInterfaceReadFileCallback create(SDL_StorageInterfaceReadFileCallbackI instance, long functionPointer) {
-        return instance instanceof SDL_StorageInterfaceReadFileCallback
-            ? (SDL_StorageInterfaceReadFileCallback)instance
-            : new SDL_StorageInterfaceReadFileCallback(functionPointer) {
-                @Override public boolean invoke(long userdata, long path, long destination, long length) {
-                    return instance.invoke(userdata, path, destination, length);
-                }
-            };
-    }
-
-    protected SDL_StorageInterfaceReadFileCallback() {
-        super(DESCRIPTOR);
-    }
-
-    SDL_StorageInterfaceReadFileCallback(long functionPointer) {
-        super(functionPointer);
-    }
+    /** {@code bool (*) (void * userdata, char const * path, void * destination, Uint64 length)} */
+    @NativeType("bool") boolean invoke(@FFMPointer @NativeType("void *") long userdata, @FFMPointer @NativeType("char const *") long path, @FFMPointer @NativeType("void *") long destination, @NativeType("Uint64") long length);
 
 }

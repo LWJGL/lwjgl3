@@ -39,7 +39,7 @@ public class CXIdxObjCProtocolRefInfo extends Struct<CXIdxObjCProtocolRefInfo> {
         CXCursor.createSafe(NULL);
         CXIdxLoc.createSafe(NULL);
 
-        Layout layout = __struct(
+        var layout = __struct(
             __member(POINTER_SIZE),
             __member(CXCursor.SIZEOF, CXCursor.ALIGNOF),
             __member(CXIdxLoc.SIZEOF, CXIdxLoc.ALIGNOF)
@@ -69,15 +69,15 @@ public class CXIdxObjCProtocolRefInfo extends Struct<CXIdxObjCProtocolRefInfo> {
      * <p>The created instance holds a strong reference to the container object.</p>
      */
     public CXIdxObjCProtocolRefInfo(ByteBuffer container) {
-        super(memAddress(container), __checkContainer(container, SIZEOF));
+        __checkContainer(container, SIZEOF);
+        super(memAddress(container), container);
     }
 
     @Override
     public int sizeof() { return SIZEOF; }
 
     /** @return a {@link CXIdxEntityInfo} view of the struct pointed to by the {@code protocol} field. */
-    @NativeType("CXIdxEntityInfo const *")
-    public CXIdxEntityInfo protocol() { return nprotocol(address()); }
+    public @NativeType("CXIdxEntityInfo const *") CXIdxEntityInfo protocol() { return nprotocol(address()); }
     /** @return a {@link CXCursor} view of the {@code cursor} field. */
     public CXCursor cursor() { return ncursor(address()); }
     /** @return a {@link CXIdxLoc} view of the {@code loc} field. */
@@ -112,11 +112,11 @@ public class CXIdxObjCProtocolRefInfo extends Struct<CXIdxObjCProtocolRefInfo> {
 
     // -----------------------------------
 
-    /** Unsafe version of {@link #protocol}. */
+    /** Unsafe version of {@link #protocol() protocol}. */
     public static CXIdxEntityInfo nprotocol(long struct) { return CXIdxEntityInfo.create(memGetAddress(struct + CXIdxObjCProtocolRefInfo.PROTOCOL)); }
-    /** Unsafe version of {@link #cursor}. */
+    /** Unsafe version of {@link #cursor() cursor}. */
     public static CXCursor ncursor(long struct) { return CXCursor.create(struct + CXIdxObjCProtocolRefInfo.CURSOR); }
-    /** Unsafe version of {@link #loc}. */
+    /** Unsafe version of {@link #loc() loc}. */
     public static CXIdxLoc nloc(long struct) { return CXIdxLoc.create(struct + CXIdxObjCProtocolRefInfo.LOC); }
 
     // -----------------------------------
@@ -163,8 +163,7 @@ public class CXIdxObjCProtocolRefInfo extends Struct<CXIdxObjCProtocolRefInfo> {
         }
 
         /** @return a {@link CXIdxEntityInfo} view of the struct pointed to by the {@code protocol} field. */
-        @NativeType("CXIdxEntityInfo const *")
-        public CXIdxEntityInfo protocol() { return CXIdxObjCProtocolRefInfo.nprotocol(address()); }
+        public @NativeType("CXIdxEntityInfo const *") CXIdxEntityInfo protocol() { return CXIdxObjCProtocolRefInfo.nprotocol(address()); }
         /** @return a {@link CXCursor} view of the {@code cursor} field. */
         public CXCursor cursor() { return CXIdxObjCProtocolRefInfo.ncursor(address()); }
         /** @return a {@link CXIdxLoc} view of the {@code loc} field. */

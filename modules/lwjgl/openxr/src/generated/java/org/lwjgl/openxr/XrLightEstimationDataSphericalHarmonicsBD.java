@@ -13,7 +13,6 @@ import org.lwjgl.*;
 import org.lwjgl.system.*;
 
 import static org.lwjgl.system.MemoryUtil.*;
-import static org.lwjgl.system.MemoryStack.*;
 
 /**
  * <pre>{@code
@@ -44,7 +43,7 @@ public class XrLightEstimationDataSphericalHarmonicsBD extends Struct<XrLightEst
         COEFFICIENTS;
 
     static {
-        Layout layout = __struct(
+        var layout = __struct(
             __member(4),
             __member(POINTER_SIZE),
             __member(4),
@@ -80,30 +79,25 @@ public class XrLightEstimationDataSphericalHarmonicsBD extends Struct<XrLightEst
      * <p>The created instance holds a strong reference to the container object.</p>
      */
     public XrLightEstimationDataSphericalHarmonicsBD(ByteBuffer container) {
-        super(memAddress(container), __checkContainer(container, SIZEOF));
+        __checkContainer(container, SIZEOF);
+        super(memAddress(container), container);
     }
 
     @Override
     public int sizeof() { return SIZEOF; }
 
     /** @return the value of the {@code type} field. */
-    @NativeType("XrStructureType")
-    public int type() { return ntype(address()); }
+    public @NativeType("XrStructureType") int type() { return ntype(address()); }
     /** @return the value of the {@code next} field. */
-    @NativeType("void const *")
-    public long next() { return nnext(address()); }
+    public @NativeType("void const *") long next() { return nnext(address()); }
     /** @return the value of the {@code kind} field. */
-    @NativeType("XrSphericalHarmonicsKindBD")
-    public int kind() { return nkind(address()); }
+    public @NativeType("XrSphericalHarmonicsKindBD") int kind() { return nkind(address()); }
     /** @return the value of the {@code coefficientCapacityInput} field. */
-    @NativeType("uint32_t")
-    public int coefficientCapacityInput() { return ncoefficientCapacityInput(address()); }
+    public @NativeType("uint32_t") int coefficientCapacityInput() { return ncoefficientCapacityInput(address()); }
     /** @return the value of the {@code coefficientCountOutput} field. */
-    @NativeType("uint32_t")
-    public int coefficientCountOutput() { return ncoefficientCountOutput(address()); }
+    public @NativeType("uint32_t") int coefficientCountOutput() { return ncoefficientCountOutput(address()); }
     /** @return a {@link FloatBuffer} view of the data pointed to by the {@code coefficients} field. */
-    @NativeType("float *")
-    public @Nullable FloatBuffer coefficients() { return ncoefficients(address()); }
+    public @Nullable @NativeType("float *") FloatBuffer coefficients() { return ncoefficients(address()); }
 
     /** Sets the specified value to the {@code type} field. */
     public XrLightEstimationDataSphericalHarmonicsBD type(@NativeType("XrStructureType") int value) { ntype(address(), value); return this; }
@@ -135,7 +129,6 @@ public class XrLightEstimationDataSphericalHarmonicsBD extends Struct<XrLightEst
         coefficientCapacityInput(coefficientCapacityInput);
         coefficientCountOutput(coefficientCountOutput);
         coefficients(coefficients);
-
         return this;
     }
 
@@ -165,7 +158,7 @@ public class XrLightEstimationDataSphericalHarmonicsBD extends Struct<XrLightEst
 
     /** Returns a new {@code XrLightEstimationDataSphericalHarmonicsBD} instance allocated with {@link BufferUtils}. */
     public static XrLightEstimationDataSphericalHarmonicsBD create() {
-        ByteBuffer container = BufferUtils.createByteBuffer(SIZEOF);
+        var container = BufferUtils.createByteBuffer(SIZEOF);
         return new XrLightEstimationDataSphericalHarmonicsBD(memAddress(container), container);
     }
 
@@ -203,7 +196,7 @@ public class XrLightEstimationDataSphericalHarmonicsBD extends Struct<XrLightEst
      * @param capacity the buffer capacity
      */
     public static XrLightEstimationDataSphericalHarmonicsBD.Buffer create(int capacity) {
-        ByteBuffer container = __create(capacity, SIZEOF);
+        var container = __create(capacity, SIZEOF);
         return new Buffer(memAddress(container), container, -1, 0, capacity, capacity);
     }
 
@@ -262,15 +255,15 @@ public class XrLightEstimationDataSphericalHarmonicsBD extends Struct<XrLightEst
 
     // -----------------------------------
 
-    /** Unsafe version of {@link #type}. */
+    /** Unsafe version of {@link #type() type}. */
     public static int ntype(long struct) { return memGetInt(struct + XrLightEstimationDataSphericalHarmonicsBD.TYPE); }
-    /** Unsafe version of {@link #next}. */
+    /** Unsafe version of {@link #next() next}. */
     public static long nnext(long struct) { return memGetAddress(struct + XrLightEstimationDataSphericalHarmonicsBD.NEXT); }
-    /** Unsafe version of {@link #kind}. */
+    /** Unsafe version of {@link #kind() kind}. */
     public static int nkind(long struct) { return memGetInt(struct + XrLightEstimationDataSphericalHarmonicsBD.KIND); }
-    /** Unsafe version of {@link #coefficientCapacityInput}. */
+    /** Unsafe version of {@link #coefficientCapacityInput() coefficientCapacityInput}. */
     public static int ncoefficientCapacityInput(long struct) { return memGetInt(struct + XrLightEstimationDataSphericalHarmonicsBD.COEFFICIENTCAPACITYINPUT); }
-    /** Unsafe version of {@link #coefficientCountOutput}. */
+    /** Unsafe version of {@link #coefficientCountOutput() coefficientCountOutput}. */
     public static int ncoefficientCountOutput(long struct) { return memGetInt(struct + XrLightEstimationDataSphericalHarmonicsBD.COEFFICIENTCOUNTOUTPUT); }
     /** Unsafe version of {@link #coefficients() coefficients}. */
     public static @Nullable FloatBuffer ncoefficients(long struct) { return memFloatBufferSafe(memGetAddress(struct + XrLightEstimationDataSphericalHarmonicsBD.COEFFICIENTS), ncoefficientCapacityInput(struct)); }
@@ -286,7 +279,12 @@ public class XrLightEstimationDataSphericalHarmonicsBD extends Struct<XrLightEst
     /** Unsafe version of {@link #coefficientCountOutput(int) coefficientCountOutput}. */
     public static void ncoefficientCountOutput(long struct, int value) { memPutInt(struct + XrLightEstimationDataSphericalHarmonicsBD.COEFFICIENTCOUNTOUTPUT, value); }
     /** Unsafe version of {@link #coefficients(FloatBuffer) coefficients}. */
-    public static void ncoefficients(long struct, @Nullable FloatBuffer value) { memPutAddress(struct + XrLightEstimationDataSphericalHarmonicsBD.COEFFICIENTS, memAddressSafe(value)); if (value != null) { ncoefficientCapacityInput(struct, value.remaining()); } }
+    public static void ncoefficients(long struct, @Nullable FloatBuffer value) {
+        memPutAddress(struct + XrLightEstimationDataSphericalHarmonicsBD.COEFFICIENTS, memAddressSafe(value));
+        if (value != null) {
+            ncoefficientCapacityInput(struct, value.remaining());
+        }
+    }
 
     // -----------------------------------
 
@@ -332,23 +330,17 @@ public class XrLightEstimationDataSphericalHarmonicsBD extends Struct<XrLightEst
         }
 
         /** @return the value of the {@code type} field. */
-        @NativeType("XrStructureType")
-        public int type() { return XrLightEstimationDataSphericalHarmonicsBD.ntype(address()); }
+        public @NativeType("XrStructureType") int type() { return XrLightEstimationDataSphericalHarmonicsBD.ntype(address()); }
         /** @return the value of the {@code next} field. */
-        @NativeType("void const *")
-        public long next() { return XrLightEstimationDataSphericalHarmonicsBD.nnext(address()); }
+        public @NativeType("void const *") long next() { return XrLightEstimationDataSphericalHarmonicsBD.nnext(address()); }
         /** @return the value of the {@code kind} field. */
-        @NativeType("XrSphericalHarmonicsKindBD")
-        public int kind() { return XrLightEstimationDataSphericalHarmonicsBD.nkind(address()); }
+        public @NativeType("XrSphericalHarmonicsKindBD") int kind() { return XrLightEstimationDataSphericalHarmonicsBD.nkind(address()); }
         /** @return the value of the {@code coefficientCapacityInput} field. */
-        @NativeType("uint32_t")
-        public int coefficientCapacityInput() { return XrLightEstimationDataSphericalHarmonicsBD.ncoefficientCapacityInput(address()); }
+        public @NativeType("uint32_t") int coefficientCapacityInput() { return XrLightEstimationDataSphericalHarmonicsBD.ncoefficientCapacityInput(address()); }
         /** @return the value of the {@code coefficientCountOutput} field. */
-        @NativeType("uint32_t")
-        public int coefficientCountOutput() { return XrLightEstimationDataSphericalHarmonicsBD.ncoefficientCountOutput(address()); }
+        public @NativeType("uint32_t") int coefficientCountOutput() { return XrLightEstimationDataSphericalHarmonicsBD.ncoefficientCountOutput(address()); }
         /** @return a {@link FloatBuffer} view of the data pointed to by the {@code coefficients} field. */
-        @NativeType("float *")
-        public @Nullable FloatBuffer coefficients() { return XrLightEstimationDataSphericalHarmonicsBD.ncoefficients(address()); }
+        public @Nullable @NativeType("float *") FloatBuffer coefficients() { return XrLightEstimationDataSphericalHarmonicsBD.ncoefficients(address()); }
 
         /** Sets the specified value to the {@code type} field. */
         public XrLightEstimationDataSphericalHarmonicsBD.Buffer type(@NativeType("XrStructureType") int value) { XrLightEstimationDataSphericalHarmonicsBD.ntype(address(), value); return this; }

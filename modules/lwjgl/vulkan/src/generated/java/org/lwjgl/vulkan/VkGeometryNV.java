@@ -13,7 +13,6 @@ import org.lwjgl.*;
 import org.lwjgl.system.*;
 
 import static org.lwjgl.system.MemoryUtil.*;
-import static org.lwjgl.system.MemoryStack.*;
 
 /**
  * <pre><code>
@@ -44,7 +43,7 @@ public class VkGeometryNV extends Struct<VkGeometryNV> implements NativeResource
     static {
         VkGeometryDataNV.createSafe(NULL);
 
-        Layout layout = __struct(
+        var layout = __struct(
             __member(4),
             __member(POINTER_SIZE),
             __member(4),
@@ -78,26 +77,23 @@ public class VkGeometryNV extends Struct<VkGeometryNV> implements NativeResource
      * <p>The created instance holds a strong reference to the container object.</p>
      */
     public VkGeometryNV(ByteBuffer container) {
-        super(memAddress(container), __checkContainer(container, SIZEOF));
+        __checkContainer(container, SIZEOF);
+        super(memAddress(container), container);
     }
 
     @Override
     public int sizeof() { return SIZEOF; }
 
     /** @return the value of the {@code sType} field. */
-    @NativeType("VkStructureType")
-    public int sType() { return nsType(address()); }
+    public @NativeType("VkStructureType") int sType() { return nsType(address()); }
     /** @return the value of the {@code pNext} field. */
-    @NativeType("void const *")
-    public long pNext() { return npNext(address()); }
+    public @NativeType("void const *") long pNext() { return npNext(address()); }
     /** @return the value of the {@code geometryType} field. */
-    @NativeType("VkGeometryTypeKHR")
-    public int geometryType() { return ngeometryType(address()); }
+    public @NativeType("VkGeometryTypeKHR") int geometryType() { return ngeometryType(address()); }
     /** @return a {@link VkGeometryDataNV} view of the {@code geometry} field. */
     public VkGeometryDataNV geometry() { return ngeometry(address()); }
     /** @return the value of the {@code flags} field. */
-    @NativeType("VkGeometryFlagsKHR")
-    public int flags() { return nflags(address()); }
+    public @NativeType("VkGeometryFlagsKHR") int flags() { return nflags(address()); }
 
     /** Sets the specified value to the {@code sType} field. */
     public VkGeometryNV sType(@NativeType("VkStructureType") int value) { nsType(address(), value); return this; }
@@ -127,7 +123,6 @@ public class VkGeometryNV extends Struct<VkGeometryNV> implements NativeResource
         geometryType(geometryType);
         geometry(geometry);
         flags(flags);
-
         return this;
     }
 
@@ -157,7 +152,7 @@ public class VkGeometryNV extends Struct<VkGeometryNV> implements NativeResource
 
     /** Returns a new {@code VkGeometryNV} instance allocated with {@link BufferUtils}. */
     public static VkGeometryNV create() {
-        ByteBuffer container = BufferUtils.createByteBuffer(SIZEOF);
+        var container = BufferUtils.createByteBuffer(SIZEOF);
         return new VkGeometryNV(memAddress(container), container);
     }
 
@@ -195,7 +190,7 @@ public class VkGeometryNV extends Struct<VkGeometryNV> implements NativeResource
      * @param capacity the buffer capacity
      */
     public static VkGeometryNV.Buffer create(int capacity) {
-        ByteBuffer container = __create(capacity, SIZEOF);
+        var container = __create(capacity, SIZEOF);
         return new Buffer(memAddress(container), container, -1, 0, capacity, capacity);
     }
 
@@ -254,15 +249,15 @@ public class VkGeometryNV extends Struct<VkGeometryNV> implements NativeResource
 
     // -----------------------------------
 
-    /** Unsafe version of {@link #sType}. */
+    /** Unsafe version of {@link #sType() sType}. */
     public static int nsType(long struct) { return memGetInt(struct + VkGeometryNV.STYPE); }
-    /** Unsafe version of {@link #pNext}. */
+    /** Unsafe version of {@link #pNext() pNext}. */
     public static long npNext(long struct) { return memGetAddress(struct + VkGeometryNV.PNEXT); }
-    /** Unsafe version of {@link #geometryType}. */
+    /** Unsafe version of {@link #geometryType() geometryType}. */
     public static int ngeometryType(long struct) { return memGetInt(struct + VkGeometryNV.GEOMETRYTYPE); }
-    /** Unsafe version of {@link #geometry}. */
+    /** Unsafe version of {@link #geometry() geometry}. */
     public static VkGeometryDataNV ngeometry(long struct) { return VkGeometryDataNV.create(struct + VkGeometryNV.GEOMETRY); }
-    /** Unsafe version of {@link #flags}. */
+    /** Unsafe version of {@link #flags() flags}. */
     public static int nflags(long struct) { return memGetInt(struct + VkGeometryNV.FLAGS); }
 
     /** Unsafe version of {@link #sType(int) sType}. */
@@ -320,19 +315,15 @@ public class VkGeometryNV extends Struct<VkGeometryNV> implements NativeResource
         }
 
         /** @return the value of the {@code sType} field. */
-        @NativeType("VkStructureType")
-        public int sType() { return VkGeometryNV.nsType(address()); }
+        public @NativeType("VkStructureType") int sType() { return VkGeometryNV.nsType(address()); }
         /** @return the value of the {@code pNext} field. */
-        @NativeType("void const *")
-        public long pNext() { return VkGeometryNV.npNext(address()); }
+        public @NativeType("void const *") long pNext() { return VkGeometryNV.npNext(address()); }
         /** @return the value of the {@code geometryType} field. */
-        @NativeType("VkGeometryTypeKHR")
-        public int geometryType() { return VkGeometryNV.ngeometryType(address()); }
+        public @NativeType("VkGeometryTypeKHR") int geometryType() { return VkGeometryNV.ngeometryType(address()); }
         /** @return a {@link VkGeometryDataNV} view of the {@code geometry} field. */
         public VkGeometryDataNV geometry() { return VkGeometryNV.ngeometry(address()); }
         /** @return the value of the {@code flags} field. */
-        @NativeType("VkGeometryFlagsKHR")
-        public int flags() { return VkGeometryNV.nflags(address()); }
+        public @NativeType("VkGeometryFlagsKHR") int flags() { return VkGeometryNV.nflags(address()); }
 
         /** Sets the specified value to the {@code sType} field. */
         public VkGeometryNV.Buffer sType(@NativeType("VkStructureType") int value) { VkGeometryNV.nsType(address(), value); return this; }

@@ -5,15 +5,24 @@
  */
 package org.lwjgl.vulkan;
 
+import java.lang.foreign.*;
 import java.nio.*;
 
 import org.lwjgl.system.*;
+import org.lwjgl.system.ffm.*;
 
-import static org.lwjgl.system.Checks.*;
-import static org.lwjgl.system.JNI.*;
 import static org.lwjgl.system.MemoryUtil.*;
+import static org.lwjgl.system.ffm.FFM.*;
 
 public class EXTColorWriteEnable {
+
+    public static final Binding $ = ffmGenerate(Binding.class, VK.LIBRARY_CONFIG);
+
+    @FFMFunctionAddress
+    @FFMPrefix("vk")
+    public interface Binding {
+        void CmdSetColorWriteEnableEXT(MemorySegment __functionAddress, @FFMPointer long commandBuffer, @FFMUnsigned int attachmentCount, @FFMPointer long pColorWriteEnables);
+    }
 
     public static final int VK_EXT_COLOR_WRITE_ENABLE_SPEC_VERSION = 1;
 
@@ -33,25 +42,13 @@ public class EXTColorWriteEnable {
 
     /** {@code void vkCmdSetColorWriteEnableEXT(VkCommandBuffer commandBuffer, uint32_t attachmentCount, VkBool32 const * pColorWriteEnables)} */
     public static void nvkCmdSetColorWriteEnableEXT(VkCommandBuffer commandBuffer, int attachmentCount, long pColorWriteEnables) {
-        long __functionAddress = commandBuffer.getCapabilities().vkCmdSetColorWriteEnableEXT;
-        if (CHECKS) {
-            check(__functionAddress);
-        }
-        callPPV(commandBuffer.address(), attachmentCount, pColorWriteEnables, __functionAddress);
+        var __functionAddress = commandBuffer.capabilities().vkCmdSetColorWriteEnableEXT;
+        $.CmdSetColorWriteEnableEXT(__functionAddress, commandBuffer.address(), attachmentCount, pColorWriteEnables);
     }
 
     /** {@code void vkCmdSetColorWriteEnableEXT(VkCommandBuffer commandBuffer, uint32_t attachmentCount, VkBool32 const * pColorWriteEnables)} */
     public static void vkCmdSetColorWriteEnableEXT(VkCommandBuffer commandBuffer, @NativeType("VkBool32 const *") IntBuffer pColorWriteEnables) {
         nvkCmdSetColorWriteEnableEXT(commandBuffer, pColorWriteEnables.remaining(), memAddress(pColorWriteEnables));
-    }
-
-    /** {@code void vkCmdSetColorWriteEnableEXT(VkCommandBuffer commandBuffer, uint32_t attachmentCount, VkBool32 const * pColorWriteEnables)} */
-    public static void vkCmdSetColorWriteEnableEXT(VkCommandBuffer commandBuffer, @NativeType("VkBool32 const *") int[] pColorWriteEnables) {
-        long __functionAddress = commandBuffer.getCapabilities().vkCmdSetColorWriteEnableEXT;
-        if (CHECKS) {
-            check(__functionAddress);
-        }
-        callPPV(commandBuffer.address(), pColorWriteEnables.length, pColorWriteEnables, __functionAddress);
     }
 
 }

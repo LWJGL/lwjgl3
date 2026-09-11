@@ -13,7 +13,6 @@ import org.lwjgl.*;
 import org.lwjgl.system.*;
 
 import static org.lwjgl.system.MemoryUtil.*;
-import static org.lwjgl.system.MemoryStack.*;
 
 /**
  * <pre>{@code
@@ -42,7 +41,7 @@ public class SDL_PathInfo extends Struct<SDL_PathInfo> implements NativeResource
         ACCESS_TIME;
 
     static {
-        Layout layout = __struct(
+        var layout = __struct(
             __member(4),
             __member(8),
             __member(8),
@@ -76,27 +75,23 @@ public class SDL_PathInfo extends Struct<SDL_PathInfo> implements NativeResource
      * <p>The created instance holds a strong reference to the container object.</p>
      */
     public SDL_PathInfo(ByteBuffer container) {
-        super(memAddress(container), __checkContainer(container, SIZEOF));
+        __checkContainer(container, SIZEOF);
+        super(memAddress(container), container);
     }
 
     @Override
     public int sizeof() { return SIZEOF; }
 
     /** @return the value of the {@code type} field. */
-    @NativeType("SDL_PathType")
-    public int type() { return ntype(address()); }
+    public @NativeType("SDL_PathType") int type() { return ntype(address()); }
     /** @return the value of the {@code size} field. */
-    @NativeType("Uint64")
-    public long size() { return nsize(address()); }
+    public @NativeType("Uint64") long size() { return nsize(address()); }
     /** @return the value of the {@code create_time} field. */
-    @NativeType("SDL_Time")
-    public long create_time() { return ncreate_time(address()); }
+    public @NativeType("SDL_Time") long create_time() { return ncreate_time(address()); }
     /** @return the value of the {@code modify_time} field. */
-    @NativeType("SDL_Time")
-    public long modify_time() { return nmodify_time(address()); }
+    public @NativeType("SDL_Time") long modify_time() { return nmodify_time(address()); }
     /** @return the value of the {@code access_time} field. */
-    @NativeType("SDL_Time")
-    public long access_time() { return naccess_time(address()); }
+    public @NativeType("SDL_Time") long access_time() { return naccess_time(address()); }
 
     /** Sets the specified value to the {@code type} field. */
     public SDL_PathInfo type(@NativeType("SDL_PathType") int value) { ntype(address(), value); return this; }
@@ -122,7 +117,6 @@ public class SDL_PathInfo extends Struct<SDL_PathInfo> implements NativeResource
         create_time(create_time);
         modify_time(modify_time);
         access_time(access_time);
-
         return this;
     }
 
@@ -152,7 +146,7 @@ public class SDL_PathInfo extends Struct<SDL_PathInfo> implements NativeResource
 
     /** Returns a new {@code SDL_PathInfo} instance allocated with {@link BufferUtils}. */
     public static SDL_PathInfo create() {
-        ByteBuffer container = BufferUtils.createByteBuffer(SIZEOF);
+        var container = BufferUtils.createByteBuffer(SIZEOF);
         return new SDL_PathInfo(memAddress(container), container);
     }
 
@@ -190,7 +184,7 @@ public class SDL_PathInfo extends Struct<SDL_PathInfo> implements NativeResource
      * @param capacity the buffer capacity
      */
     public static SDL_PathInfo.Buffer create(int capacity) {
-        ByteBuffer container = __create(capacity, SIZEOF);
+        var container = __create(capacity, SIZEOF);
         return new Buffer(memAddress(container), container, -1, 0, capacity, capacity);
     }
 
@@ -249,15 +243,15 @@ public class SDL_PathInfo extends Struct<SDL_PathInfo> implements NativeResource
 
     // -----------------------------------
 
-    /** Unsafe version of {@link #type}. */
+    /** Unsafe version of {@link #type() type}. */
     public static int ntype(long struct) { return memGetInt(struct + SDL_PathInfo.TYPE); }
-    /** Unsafe version of {@link #size}. */
+    /** Unsafe version of {@link #size() size}. */
     public static long nsize(long struct) { return memGetLong(struct + SDL_PathInfo.SIZE); }
-    /** Unsafe version of {@link #create_time}. */
+    /** Unsafe version of {@link #create_time() create_time}. */
     public static long ncreate_time(long struct) { return memGetLong(struct + SDL_PathInfo.CREATE_TIME); }
-    /** Unsafe version of {@link #modify_time}. */
+    /** Unsafe version of {@link #modify_time() modify_time}. */
     public static long nmodify_time(long struct) { return memGetLong(struct + SDL_PathInfo.MODIFY_TIME); }
-    /** Unsafe version of {@link #access_time}. */
+    /** Unsafe version of {@link #access_time() access_time}. */
     public static long naccess_time(long struct) { return memGetLong(struct + SDL_PathInfo.ACCESS_TIME); }
 
     /** Unsafe version of {@link #type(int) type}. */
@@ -315,20 +309,15 @@ public class SDL_PathInfo extends Struct<SDL_PathInfo> implements NativeResource
         }
 
         /** @return the value of the {@code type} field. */
-        @NativeType("SDL_PathType")
-        public int type() { return SDL_PathInfo.ntype(address()); }
+        public @NativeType("SDL_PathType") int type() { return SDL_PathInfo.ntype(address()); }
         /** @return the value of the {@code size} field. */
-        @NativeType("Uint64")
-        public long size() { return SDL_PathInfo.nsize(address()); }
+        public @NativeType("Uint64") long size() { return SDL_PathInfo.nsize(address()); }
         /** @return the value of the {@code create_time} field. */
-        @NativeType("SDL_Time")
-        public long create_time() { return SDL_PathInfo.ncreate_time(address()); }
+        public @NativeType("SDL_Time") long create_time() { return SDL_PathInfo.ncreate_time(address()); }
         /** @return the value of the {@code modify_time} field. */
-        @NativeType("SDL_Time")
-        public long modify_time() { return SDL_PathInfo.nmodify_time(address()); }
+        public @NativeType("SDL_Time") long modify_time() { return SDL_PathInfo.nmodify_time(address()); }
         /** @return the value of the {@code access_time} field. */
-        @NativeType("SDL_Time")
-        public long access_time() { return SDL_PathInfo.naccess_time(address()); }
+        public @NativeType("SDL_Time") long access_time() { return SDL_PathInfo.naccess_time(address()); }
 
         /** Sets the specified value to the {@code type} field. */
         public SDL_PathInfo.Buffer type(@NativeType("SDL_PathType") int value) { SDL_PathInfo.ntype(address(), value); return this; }

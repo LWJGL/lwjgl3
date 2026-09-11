@@ -7,15 +7,30 @@ package org.lwjgl.vulkan;
 
 import org.jspecify.annotations.*;
 
+import java.lang.foreign.*;
 import java.nio.*;
 
 import org.lwjgl.system.*;
+import org.lwjgl.system.ffm.*;
 
 import static org.lwjgl.system.Checks.*;
-import static org.lwjgl.system.JNI.*;
 import static org.lwjgl.system.MemoryUtil.*;
+import static org.lwjgl.system.ffm.FFM.*;
 
 public class EXTTransformFeedback {
+
+    public static final Binding $ = ffmGenerate(Binding.class, VK.LIBRARY_CONFIG);
+
+    @FFMFunctionAddress
+    @FFMPrefix("vk")
+    public interface Binding {
+        void CmdBindTransformFeedbackBuffersEXT(MemorySegment __functionAddress, @FFMPointer long commandBuffer, @FFMUnsigned int firstBinding, @FFMUnsigned int bindingCount, @FFMPointer long pBuffers, @FFMPointer long pOffsets, @FFMNullable @FFMPointer long pSizes);
+        void CmdBeginTransformFeedbackEXT(MemorySegment __functionAddress, @FFMPointer long commandBuffer, @FFMUnsigned int firstCounterBuffer, @FFMUnsigned int counterBufferCount, @FFMNullable @FFMPointer long pCounterBuffers, @FFMNullable @FFMPointer long pCounterBufferOffsets);
+        void CmdEndTransformFeedbackEXT(MemorySegment __functionAddress, @FFMPointer long commandBuffer, @FFMUnsigned int firstCounterBuffer, @FFMUnsigned int counterBufferCount, @FFMNullable @FFMPointer long pCounterBuffers, @FFMNullable @FFMPointer long pCounterBufferOffsets);
+        void CmdBeginQueryIndexedEXT(MemorySegment __functionAddress, @FFMPointer long commandBuffer, long queryPool, @FFMUnsigned int query, @FFMUnsigned int flags, @FFMUnsigned int index);
+        void CmdEndQueryIndexedEXT(MemorySegment __functionAddress, @FFMPointer long commandBuffer, long queryPool, @FFMUnsigned int query, @FFMUnsigned int index);
+        void CmdDrawIndirectByteCountEXT(MemorySegment __functionAddress, @FFMPointer long commandBuffer, @FFMUnsigned int instanceCount, @FFMUnsigned int firstInstance, long counterBuffer, long counterBufferOffset, @FFMUnsigned int counterOffset, @FFMUnsigned int vertexStride);
+    }
 
     public static final int VK_EXT_TRANSFORM_FEEDBACK_SPEC_VERSION = 1;
 
@@ -47,15 +62,12 @@ public class EXTTransformFeedback {
 
     /** {@code void vkCmdBindTransformFeedbackBuffersEXT(VkCommandBuffer commandBuffer, uint32_t firstBinding, uint32_t bindingCount, VkBuffer const * pBuffers, VkDeviceSize const * pOffsets, VkDeviceSize const * pSizes)} */
     public static void nvkCmdBindTransformFeedbackBuffersEXT(VkCommandBuffer commandBuffer, int firstBinding, int bindingCount, long pBuffers, long pOffsets, long pSizes) {
-        long __functionAddress = commandBuffer.getCapabilities().vkCmdBindTransformFeedbackBuffersEXT;
-        if (CHECKS) {
-            check(__functionAddress);
-        }
-        callPPPPV(commandBuffer.address(), firstBinding, bindingCount, pBuffers, pOffsets, pSizes, __functionAddress);
+        var __functionAddress = commandBuffer.capabilities().vkCmdBindTransformFeedbackBuffersEXT;
+        $.CmdBindTransformFeedbackBuffersEXT(__functionAddress, commandBuffer.address(), firstBinding, bindingCount, pBuffers, pOffsets, pSizes);
     }
 
     /** {@code void vkCmdBindTransformFeedbackBuffersEXT(VkCommandBuffer commandBuffer, uint32_t firstBinding, uint32_t bindingCount, VkBuffer const * pBuffers, VkDeviceSize const * pOffsets, VkDeviceSize const * pSizes)} */
-    public static void vkCmdBindTransformFeedbackBuffersEXT(VkCommandBuffer commandBuffer, @NativeType("uint32_t") int firstBinding, @NativeType("VkBuffer const *") LongBuffer pBuffers, @NativeType("VkDeviceSize const *") LongBuffer pOffsets, @NativeType("VkDeviceSize const *") @Nullable LongBuffer pSizes) {
+    public static void vkCmdBindTransformFeedbackBuffersEXT(VkCommandBuffer commandBuffer, @NativeType("uint32_t") int firstBinding, @NativeType("VkBuffer const *") LongBuffer pBuffers, @NativeType("VkDeviceSize const *") LongBuffer pOffsets, @Nullable @NativeType("VkDeviceSize const *") LongBuffer pSizes) {
         if (CHECKS) {
             check(pOffsets, pBuffers.remaining());
             checkSafe(pSizes, pBuffers.remaining());
@@ -67,15 +79,12 @@ public class EXTTransformFeedback {
 
     /** {@code void vkCmdBeginTransformFeedbackEXT(VkCommandBuffer commandBuffer, uint32_t firstCounterBuffer, uint32_t counterBufferCount, VkBuffer const * pCounterBuffers, VkDeviceSize const * pCounterBufferOffsets)} */
     public static void nvkCmdBeginTransformFeedbackEXT(VkCommandBuffer commandBuffer, int firstCounterBuffer, int counterBufferCount, long pCounterBuffers, long pCounterBufferOffsets) {
-        long __functionAddress = commandBuffer.getCapabilities().vkCmdBeginTransformFeedbackEXT;
-        if (CHECKS) {
-            check(__functionAddress);
-        }
-        callPPPV(commandBuffer.address(), firstCounterBuffer, counterBufferCount, pCounterBuffers, pCounterBufferOffsets, __functionAddress);
+        var __functionAddress = commandBuffer.capabilities().vkCmdBeginTransformFeedbackEXT;
+        $.CmdBeginTransformFeedbackEXT(__functionAddress, commandBuffer.address(), firstCounterBuffer, counterBufferCount, pCounterBuffers, pCounterBufferOffsets);
     }
 
     /** {@code void vkCmdBeginTransformFeedbackEXT(VkCommandBuffer commandBuffer, uint32_t firstCounterBuffer, uint32_t counterBufferCount, VkBuffer const * pCounterBuffers, VkDeviceSize const * pCounterBufferOffsets)} */
-    public static void vkCmdBeginTransformFeedbackEXT(VkCommandBuffer commandBuffer, @NativeType("uint32_t") int firstCounterBuffer, @NativeType("VkBuffer const *") @Nullable LongBuffer pCounterBuffers, @NativeType("VkDeviceSize const *") @Nullable LongBuffer pCounterBufferOffsets) {
+    public static void vkCmdBeginTransformFeedbackEXT(VkCommandBuffer commandBuffer, @NativeType("uint32_t") int firstCounterBuffer, @Nullable @NativeType("VkBuffer const *") LongBuffer pCounterBuffers, @Nullable @NativeType("VkDeviceSize const *") LongBuffer pCounterBufferOffsets) {
         if (CHECKS) {
             checkSafe(pCounterBufferOffsets, remainingSafe(pCounterBuffers));
         }
@@ -86,15 +95,12 @@ public class EXTTransformFeedback {
 
     /** {@code void vkCmdEndTransformFeedbackEXT(VkCommandBuffer commandBuffer, uint32_t firstCounterBuffer, uint32_t counterBufferCount, VkBuffer const * pCounterBuffers, VkDeviceSize const * pCounterBufferOffsets)} */
     public static void nvkCmdEndTransformFeedbackEXT(VkCommandBuffer commandBuffer, int firstCounterBuffer, int counterBufferCount, long pCounterBuffers, long pCounterBufferOffsets) {
-        long __functionAddress = commandBuffer.getCapabilities().vkCmdEndTransformFeedbackEXT;
-        if (CHECKS) {
-            check(__functionAddress);
-        }
-        callPPPV(commandBuffer.address(), firstCounterBuffer, counterBufferCount, pCounterBuffers, pCounterBufferOffsets, __functionAddress);
+        var __functionAddress = commandBuffer.capabilities().vkCmdEndTransformFeedbackEXT;
+        $.CmdEndTransformFeedbackEXT(__functionAddress, commandBuffer.address(), firstCounterBuffer, counterBufferCount, pCounterBuffers, pCounterBufferOffsets);
     }
 
     /** {@code void vkCmdEndTransformFeedbackEXT(VkCommandBuffer commandBuffer, uint32_t firstCounterBuffer, uint32_t counterBufferCount, VkBuffer const * pCounterBuffers, VkDeviceSize const * pCounterBufferOffsets)} */
-    public static void vkCmdEndTransformFeedbackEXT(VkCommandBuffer commandBuffer, @NativeType("uint32_t") int firstCounterBuffer, @NativeType("VkBuffer const *") @Nullable LongBuffer pCounterBuffers, @NativeType("VkDeviceSize const *") @Nullable LongBuffer pCounterBufferOffsets) {
+    public static void vkCmdEndTransformFeedbackEXT(VkCommandBuffer commandBuffer, @NativeType("uint32_t") int firstCounterBuffer, @Nullable @NativeType("VkBuffer const *") LongBuffer pCounterBuffers, @Nullable @NativeType("VkDeviceSize const *") LongBuffer pCounterBufferOffsets) {
         if (CHECKS) {
             checkSafe(pCounterBufferOffsets, remainingSafe(pCounterBuffers));
         }
@@ -105,64 +111,24 @@ public class EXTTransformFeedback {
 
     /** {@code void vkCmdBeginQueryIndexedEXT(VkCommandBuffer commandBuffer, VkQueryPool queryPool, uint32_t query, VkQueryControlFlags flags, uint32_t index)} */
     public static void vkCmdBeginQueryIndexedEXT(VkCommandBuffer commandBuffer, @NativeType("VkQueryPool") long queryPool, @NativeType("uint32_t") int query, @NativeType("VkQueryControlFlags") int flags, @NativeType("uint32_t") int index) {
-        long __functionAddress = commandBuffer.getCapabilities().vkCmdBeginQueryIndexedEXT;
-        if (CHECKS) {
-            check(__functionAddress);
-        }
-        callPJV(commandBuffer.address(), queryPool, query, flags, index, __functionAddress);
+        var __functionAddress = commandBuffer.capabilities().vkCmdBeginQueryIndexedEXT;
+        $.CmdBeginQueryIndexedEXT(__functionAddress, commandBuffer.address(), queryPool, query, flags, index);
     }
 
     // --- [ vkCmdEndQueryIndexedEXT ] ---
 
     /** {@code void vkCmdEndQueryIndexedEXT(VkCommandBuffer commandBuffer, VkQueryPool queryPool, uint32_t query, uint32_t index)} */
     public static void vkCmdEndQueryIndexedEXT(VkCommandBuffer commandBuffer, @NativeType("VkQueryPool") long queryPool, @NativeType("uint32_t") int query, @NativeType("uint32_t") int index) {
-        long __functionAddress = commandBuffer.getCapabilities().vkCmdEndQueryIndexedEXT;
-        if (CHECKS) {
-            check(__functionAddress);
-        }
-        callPJV(commandBuffer.address(), queryPool, query, index, __functionAddress);
+        var __functionAddress = commandBuffer.capabilities().vkCmdEndQueryIndexedEXT;
+        $.CmdEndQueryIndexedEXT(__functionAddress, commandBuffer.address(), queryPool, query, index);
     }
 
     // --- [ vkCmdDrawIndirectByteCountEXT ] ---
 
     /** {@code void vkCmdDrawIndirectByteCountEXT(VkCommandBuffer commandBuffer, uint32_t instanceCount, uint32_t firstInstance, VkBuffer counterBuffer, VkDeviceSize counterBufferOffset, uint32_t counterOffset, uint32_t vertexStride)} */
     public static void vkCmdDrawIndirectByteCountEXT(VkCommandBuffer commandBuffer, @NativeType("uint32_t") int instanceCount, @NativeType("uint32_t") int firstInstance, @NativeType("VkBuffer") long counterBuffer, @NativeType("VkDeviceSize") long counterBufferOffset, @NativeType("uint32_t") int counterOffset, @NativeType("uint32_t") int vertexStride) {
-        long __functionAddress = commandBuffer.getCapabilities().vkCmdDrawIndirectByteCountEXT;
-        if (CHECKS) {
-            check(__functionAddress);
-        }
-        callPJJV(commandBuffer.address(), instanceCount, firstInstance, counterBuffer, counterBufferOffset, counterOffset, vertexStride, __functionAddress);
-    }
-
-    /** {@code void vkCmdBindTransformFeedbackBuffersEXT(VkCommandBuffer commandBuffer, uint32_t firstBinding, uint32_t bindingCount, VkBuffer const * pBuffers, VkDeviceSize const * pOffsets, VkDeviceSize const * pSizes)} */
-    public static void vkCmdBindTransformFeedbackBuffersEXT(VkCommandBuffer commandBuffer, @NativeType("uint32_t") int firstBinding, @NativeType("VkBuffer const *") long[] pBuffers, @NativeType("VkDeviceSize const *") long[] pOffsets, @NativeType("VkDeviceSize const *") long @Nullable [] pSizes) {
-        long __functionAddress = commandBuffer.getCapabilities().vkCmdBindTransformFeedbackBuffersEXT;
-        if (CHECKS) {
-            check(__functionAddress);
-            check(pOffsets, pBuffers.length);
-            checkSafe(pSizes, pBuffers.length);
-        }
-        callPPPPV(commandBuffer.address(), firstBinding, pBuffers.length, pBuffers, pOffsets, pSizes, __functionAddress);
-    }
-
-    /** {@code void vkCmdBeginTransformFeedbackEXT(VkCommandBuffer commandBuffer, uint32_t firstCounterBuffer, uint32_t counterBufferCount, VkBuffer const * pCounterBuffers, VkDeviceSize const * pCounterBufferOffsets)} */
-    public static void vkCmdBeginTransformFeedbackEXT(VkCommandBuffer commandBuffer, @NativeType("uint32_t") int firstCounterBuffer, @NativeType("VkBuffer const *") long @Nullable [] pCounterBuffers, @NativeType("VkDeviceSize const *") long @Nullable [] pCounterBufferOffsets) {
-        long __functionAddress = commandBuffer.getCapabilities().vkCmdBeginTransformFeedbackEXT;
-        if (CHECKS) {
-            check(__functionAddress);
-            checkSafe(pCounterBufferOffsets, lengthSafe(pCounterBuffers));
-        }
-        callPPPV(commandBuffer.address(), firstCounterBuffer, lengthSafe(pCounterBuffers), pCounterBuffers, pCounterBufferOffsets, __functionAddress);
-    }
-
-    /** {@code void vkCmdEndTransformFeedbackEXT(VkCommandBuffer commandBuffer, uint32_t firstCounterBuffer, uint32_t counterBufferCount, VkBuffer const * pCounterBuffers, VkDeviceSize const * pCounterBufferOffsets)} */
-    public static void vkCmdEndTransformFeedbackEXT(VkCommandBuffer commandBuffer, @NativeType("uint32_t") int firstCounterBuffer, @NativeType("VkBuffer const *") long @Nullable [] pCounterBuffers, @NativeType("VkDeviceSize const *") long @Nullable [] pCounterBufferOffsets) {
-        long __functionAddress = commandBuffer.getCapabilities().vkCmdEndTransformFeedbackEXT;
-        if (CHECKS) {
-            check(__functionAddress);
-            checkSafe(pCounterBufferOffsets, lengthSafe(pCounterBuffers));
-        }
-        callPPPV(commandBuffer.address(), firstCounterBuffer, lengthSafe(pCounterBuffers), pCounterBuffers, pCounterBufferOffsets, __functionAddress);
+        var __functionAddress = commandBuffer.capabilities().vkCmdDrawIndirectByteCountEXT;
+        $.CmdDrawIndirectByteCountEXT(__functionAddress, commandBuffer.address(), instanceCount, firstInstance, counterBuffer, counterBufferOffset, counterOffset, vertexStride);
     }
 
 }

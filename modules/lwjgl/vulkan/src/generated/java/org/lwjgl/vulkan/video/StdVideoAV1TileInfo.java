@@ -14,7 +14,6 @@ import org.lwjgl.system.*;
 
 import static org.lwjgl.system.Checks.*;
 import static org.lwjgl.system.MemoryUtil.*;
-import static org.lwjgl.system.MemoryStack.*;
 
 /**
  * <pre><code>
@@ -55,7 +54,7 @@ public class StdVideoAV1TileInfo extends Struct<StdVideoAV1TileInfo> implements 
     static {
         StdVideoAV1TileInfoFlag.createSafe(NULL);
 
-        Layout layout = __struct(
+        var layout = __struct(
             __member(StdVideoAV1TileInfoFlag.SIZEOF, StdVideoAV1TileInfoFlag.ALIGNOF),
             __member(1),
             __member(1),
@@ -99,7 +98,8 @@ public class StdVideoAV1TileInfo extends Struct<StdVideoAV1TileInfo> implements 
      * <p>The created instance holds a strong reference to the container object.</p>
      */
     public StdVideoAV1TileInfo(ByteBuffer container) {
-        super(memAddress(container), __checkContainer(container, SIZEOF));
+        __checkContainer(container, SIZEOF);
+        super(memAddress(container), container);
     }
 
     @Override
@@ -108,29 +108,21 @@ public class StdVideoAV1TileInfo extends Struct<StdVideoAV1TileInfo> implements 
     /** @return a {@link StdVideoAV1TileInfoFlag} view of the {@code flags} field. */
     public StdVideoAV1TileInfoFlag flags() { return nflags(address()); }
     /** @return the value of the {@code TileCols} field. */
-    @NativeType("uint8_t")
-    public byte TileCols() { return nTileCols(address()); }
+    public @NativeType("uint8_t") byte TileCols() { return nTileCols(address()); }
     /** @return the value of the {@code TileRows} field. */
-    @NativeType("uint8_t")
-    public byte TileRows() { return nTileRows(address()); }
+    public @NativeType("uint8_t") byte TileRows() { return nTileRows(address()); }
     /** @return the value of the {@code context_update_tile_id} field. */
-    @NativeType("uint16_t")
-    public short context_update_tile_id() { return ncontext_update_tile_id(address()); }
+    public @NativeType("uint16_t") short context_update_tile_id() { return ncontext_update_tile_id(address()); }
     /** @return the value of the {@code tile_size_bytes_minus_1} field. */
-    @NativeType("uint8_t")
-    public byte tile_size_bytes_minus_1() { return ntile_size_bytes_minus_1(address()); }
+    public @NativeType("uint8_t") byte tile_size_bytes_minus_1() { return ntile_size_bytes_minus_1(address()); }
     /** @return a {@link ShortBuffer} view of the data pointed to by the {@code pMiColStarts} field. */
-    @NativeType("uint16_t const *")
-    public ShortBuffer pMiColStarts() { return npMiColStarts(address()); }
+    public @NativeType("uint16_t const *") ShortBuffer pMiColStarts() { return npMiColStarts(address()); }
     /** @return a {@link ShortBuffer} view of the data pointed to by the {@code pMiRowStarts} field. */
-    @NativeType("uint16_t const *")
-    public ShortBuffer pMiRowStarts() { return npMiRowStarts(address()); }
+    public @NativeType("uint16_t const *") ShortBuffer pMiRowStarts() { return npMiRowStarts(address()); }
     /** @return a {@link ShortBuffer} view of the data pointed to by the {@code pWidthInSbsMinus1} field. */
-    @NativeType("uint16_t const *")
-    public ShortBuffer pWidthInSbsMinus1() { return npWidthInSbsMinus1(address()); }
+    public @NativeType("uint16_t const *") ShortBuffer pWidthInSbsMinus1() { return npWidthInSbsMinus1(address()); }
     /** @return a {@link ShortBuffer} view of the data pointed to by the {@code pHeightInSbsMinus1} field. */
-    @NativeType("uint16_t const *")
-    public ShortBuffer pHeightInSbsMinus1() { return npHeightInSbsMinus1(address()); }
+    public @NativeType("uint16_t const *") ShortBuffer pHeightInSbsMinus1() { return npHeightInSbsMinus1(address()); }
 
     /** Copies the specified {@link StdVideoAV1TileInfoFlag} to the {@code flags} field. */
     public StdVideoAV1TileInfo flags(StdVideoAV1TileInfoFlag value) { nflags(address(), value); return this; }
@@ -174,7 +166,6 @@ public class StdVideoAV1TileInfo extends Struct<StdVideoAV1TileInfo> implements 
         pMiRowStarts(pMiRowStarts);
         pWidthInSbsMinus1(pWidthInSbsMinus1);
         pHeightInSbsMinus1(pHeightInSbsMinus1);
-
         return this;
     }
 
@@ -204,7 +195,7 @@ public class StdVideoAV1TileInfo extends Struct<StdVideoAV1TileInfo> implements 
 
     /** Returns a new {@code StdVideoAV1TileInfo} instance allocated with {@link BufferUtils}. */
     public static StdVideoAV1TileInfo create() {
-        ByteBuffer container = BufferUtils.createByteBuffer(SIZEOF);
+        var container = BufferUtils.createByteBuffer(SIZEOF);
         return new StdVideoAV1TileInfo(memAddress(container), container);
     }
 
@@ -242,7 +233,7 @@ public class StdVideoAV1TileInfo extends Struct<StdVideoAV1TileInfo> implements 
      * @param capacity the buffer capacity
      */
     public static StdVideoAV1TileInfo.Buffer create(int capacity) {
-        ByteBuffer container = __create(capacity, SIZEOF);
+        var container = __create(capacity, SIZEOF);
         return new Buffer(memAddress(container), container, -1, 0, capacity, capacity);
     }
 
@@ -301,20 +292,18 @@ public class StdVideoAV1TileInfo extends Struct<StdVideoAV1TileInfo> implements 
 
     // -----------------------------------
 
-    /** Unsafe version of {@link #flags}. */
+    /** Unsafe version of {@link #flags() flags}. */
     public static StdVideoAV1TileInfoFlag nflags(long struct) { return StdVideoAV1TileInfoFlag.create(struct + StdVideoAV1TileInfo.FLAGS); }
-    /** Unsafe version of {@link #TileCols}. */
+    /** Unsafe version of {@link #TileCols() TileCols}. */
     public static byte nTileCols(long struct) { return memGetByte(struct + StdVideoAV1TileInfo.TILECOLS); }
-    /** Unsafe version of {@link #TileRows}. */
+    /** Unsafe version of {@link #TileRows() TileRows}. */
     public static byte nTileRows(long struct) { return memGetByte(struct + StdVideoAV1TileInfo.TILEROWS); }
-    /** Unsafe version of {@link #context_update_tile_id}. */
+    /** Unsafe version of {@link #context_update_tile_id() context_update_tile_id}. */
     public static short ncontext_update_tile_id(long struct) { return memGetShort(struct + StdVideoAV1TileInfo.CONTEXT_UPDATE_TILE_ID); }
-    /** Unsafe version of {@link #tile_size_bytes_minus_1}. */
+    /** Unsafe version of {@link #tile_size_bytes_minus_1() tile_size_bytes_minus_1}. */
     public static byte ntile_size_bytes_minus_1(long struct) { return memGetByte(struct + StdVideoAV1TileInfo.TILE_SIZE_BYTES_MINUS_1); }
     static ByteBuffer nreserved1(long struct) { return memByteBuffer(struct + StdVideoAV1TileInfo.RESERVED1, 7); }
-    static byte nreserved1(long struct, int index) {
-        return memGetByte(struct + StdVideoAV1TileInfo.RESERVED1 + check(index, 7) * 1);
-    }
+    static byte nreserved1(long struct, int index) { return memGetByte(struct + StdVideoAV1TileInfo.RESERVED1 + check(index, 7) * 1); }
     /** Unsafe version of {@link #pMiColStarts() pMiColStarts}. */
     public static ShortBuffer npMiColStarts(long struct) { return memShortBuffer(memGetAddress(struct + StdVideoAV1TileInfo.PMICOLSTARTS), Byte.toUnsignedInt(nTileCols(struct))); }
     /** Unsafe version of {@link #pMiRowStarts() pMiRowStarts}. */
@@ -335,12 +324,12 @@ public class StdVideoAV1TileInfo extends Struct<StdVideoAV1TileInfo> implements 
     /** Unsafe version of {@link #tile_size_bytes_minus_1(byte) tile_size_bytes_minus_1}. */
     public static void ntile_size_bytes_minus_1(long struct, byte value) { memPutByte(struct + StdVideoAV1TileInfo.TILE_SIZE_BYTES_MINUS_1, value); }
     static void nreserved1(long struct, ByteBuffer value) {
-        if (CHECKS) { checkGT(value, 7); }
+        if (CHECKS) {
+            checkGT(value, 7);
+        }
         memCopy(memAddress(value), struct + StdVideoAV1TileInfo.RESERVED1, value.remaining() * 1);
     }
-    static void nreserved1(long struct, int index, byte value) {
-        memPutByte(struct + StdVideoAV1TileInfo.RESERVED1 + check(index, 7) * 1, value);
-    }
+    static void nreserved1(long struct, int index, byte value) { memPutByte(struct + StdVideoAV1TileInfo.RESERVED1 + check(index, 7) * 1, value); }
     /** Unsafe version of {@link #pMiColStarts(ShortBuffer) pMiColStarts}. */
     public static void npMiColStarts(long struct, ShortBuffer value) { memPutAddress(struct + StdVideoAV1TileInfo.PMICOLSTARTS, memAddress(value)); }
     /** Unsafe version of {@link #pMiRowStarts(ShortBuffer) pMiRowStarts}. */
@@ -408,29 +397,21 @@ public class StdVideoAV1TileInfo extends Struct<StdVideoAV1TileInfo> implements 
         /** @return a {@link StdVideoAV1TileInfoFlag} view of the {@code flags} field. */
         public StdVideoAV1TileInfoFlag flags() { return StdVideoAV1TileInfo.nflags(address()); }
         /** @return the value of the {@code TileCols} field. */
-        @NativeType("uint8_t")
-        public byte TileCols() { return StdVideoAV1TileInfo.nTileCols(address()); }
+        public @NativeType("uint8_t") byte TileCols() { return StdVideoAV1TileInfo.nTileCols(address()); }
         /** @return the value of the {@code TileRows} field. */
-        @NativeType("uint8_t")
-        public byte TileRows() { return StdVideoAV1TileInfo.nTileRows(address()); }
+        public @NativeType("uint8_t") byte TileRows() { return StdVideoAV1TileInfo.nTileRows(address()); }
         /** @return the value of the {@code context_update_tile_id} field. */
-        @NativeType("uint16_t")
-        public short context_update_tile_id() { return StdVideoAV1TileInfo.ncontext_update_tile_id(address()); }
+        public @NativeType("uint16_t") short context_update_tile_id() { return StdVideoAV1TileInfo.ncontext_update_tile_id(address()); }
         /** @return the value of the {@code tile_size_bytes_minus_1} field. */
-        @NativeType("uint8_t")
-        public byte tile_size_bytes_minus_1() { return StdVideoAV1TileInfo.ntile_size_bytes_minus_1(address()); }
+        public @NativeType("uint8_t") byte tile_size_bytes_minus_1() { return StdVideoAV1TileInfo.ntile_size_bytes_minus_1(address()); }
         /** @return a {@link ShortBuffer} view of the data pointed to by the {@code pMiColStarts} field. */
-        @NativeType("uint16_t const *")
-        public ShortBuffer pMiColStarts() { return StdVideoAV1TileInfo.npMiColStarts(address()); }
+        public @NativeType("uint16_t const *") ShortBuffer pMiColStarts() { return StdVideoAV1TileInfo.npMiColStarts(address()); }
         /** @return a {@link ShortBuffer} view of the data pointed to by the {@code pMiRowStarts} field. */
-        @NativeType("uint16_t const *")
-        public ShortBuffer pMiRowStarts() { return StdVideoAV1TileInfo.npMiRowStarts(address()); }
+        public @NativeType("uint16_t const *") ShortBuffer pMiRowStarts() { return StdVideoAV1TileInfo.npMiRowStarts(address()); }
         /** @return a {@link ShortBuffer} view of the data pointed to by the {@code pWidthInSbsMinus1} field. */
-        @NativeType("uint16_t const *")
-        public ShortBuffer pWidthInSbsMinus1() { return StdVideoAV1TileInfo.npWidthInSbsMinus1(address()); }
+        public @NativeType("uint16_t const *") ShortBuffer pWidthInSbsMinus1() { return StdVideoAV1TileInfo.npWidthInSbsMinus1(address()); }
         /** @return a {@link ShortBuffer} view of the data pointed to by the {@code pHeightInSbsMinus1} field. */
-        @NativeType("uint16_t const *")
-        public ShortBuffer pHeightInSbsMinus1() { return StdVideoAV1TileInfo.npHeightInSbsMinus1(address()); }
+        public @NativeType("uint16_t const *") ShortBuffer pHeightInSbsMinus1() { return StdVideoAV1TileInfo.npHeightInSbsMinus1(address()); }
 
         /** Copies the specified {@link StdVideoAV1TileInfoFlag} to the {@code flags} field. */
         public StdVideoAV1TileInfo.Buffer flags(StdVideoAV1TileInfoFlag value) { StdVideoAV1TileInfo.nflags(address(), value); return this; }

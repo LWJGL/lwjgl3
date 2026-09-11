@@ -12,11 +12,9 @@ import java.nio.*;
 import org.lwjgl.*;
 import org.lwjgl.system.*;
 
+import static org.lwjgl.openxr.XR10.*;
 import static org.lwjgl.system.Checks.*;
 import static org.lwjgl.system.MemoryUtil.*;
-import static org.lwjgl.system.MemoryStack.*;
-
-import static org.lwjgl.openxr.XR10.*;
 
 /**
  * <pre>{@code
@@ -45,7 +43,7 @@ public class XrApplicationInfo extends Struct<XrApplicationInfo> implements Nati
         APIVERSION;
 
     static {
-        Layout layout = __struct(
+        var layout = __struct(
             __array(1, XR_MAX_APPLICATION_NAME_SIZE),
             __member(4),
             __array(1, XR_MAX_ENGINE_NAME_SIZE),
@@ -79,33 +77,27 @@ public class XrApplicationInfo extends Struct<XrApplicationInfo> implements Nati
      * <p>The created instance holds a strong reference to the container object.</p>
      */
     public XrApplicationInfo(ByteBuffer container) {
-        super(memAddress(container), __checkContainer(container, SIZEOF));
+        __checkContainer(container, SIZEOF);
+        super(memAddress(container), container);
     }
 
     @Override
     public int sizeof() { return SIZEOF; }
 
     /** @return a {@link ByteBuffer} view of the {@code applicationName} field. */
-    @NativeType("char[XR_MAX_APPLICATION_NAME_SIZE]")
-    public ByteBuffer applicationName() { return napplicationName(address()); }
+    public @NativeType("char[XR_MAX_APPLICATION_NAME_SIZE]") ByteBuffer applicationName() { return napplicationName(address()); }
     /** @return the null-terminated string stored in the {@code applicationName} field. */
-    @NativeType("char[XR_MAX_APPLICATION_NAME_SIZE]")
-    public String applicationNameString() { return napplicationNameString(address()); }
+    public @NativeType("char[XR_MAX_APPLICATION_NAME_SIZE]") String applicationNameString() { return napplicationNameString(address()); }
     /** @return the value of the {@code applicationVersion} field. */
-    @NativeType("uint32_t")
-    public int applicationVersion() { return napplicationVersion(address()); }
+    public @NativeType("uint32_t") int applicationVersion() { return napplicationVersion(address()); }
     /** @return a {@link ByteBuffer} view of the {@code engineName} field. */
-    @NativeType("char[XR_MAX_ENGINE_NAME_SIZE]")
-    public ByteBuffer engineName() { return nengineName(address()); }
+    public @NativeType("char[XR_MAX_ENGINE_NAME_SIZE]") ByteBuffer engineName() { return nengineName(address()); }
     /** @return the null-terminated string stored in the {@code engineName} field. */
-    @NativeType("char[XR_MAX_ENGINE_NAME_SIZE]")
-    public String engineNameString() { return nengineNameString(address()); }
+    public @NativeType("char[XR_MAX_ENGINE_NAME_SIZE]") String engineNameString() { return nengineNameString(address()); }
     /** @return the value of the {@code engineVersion} field. */
-    @NativeType("uint32_t")
-    public int engineVersion() { return nengineVersion(address()); }
+    public @NativeType("uint32_t") int engineVersion() { return nengineVersion(address()); }
     /** @return the value of the {@code apiVersion} field. */
-    @NativeType("XrVersion")
-    public long apiVersion() { return napiVersion(address()); }
+    public @NativeType("XrVersion") long apiVersion() { return napiVersion(address()); }
 
     /** Copies the specified encoded string to the {@code applicationName} field. */
     public XrApplicationInfo applicationName(@NativeType("char[XR_MAX_APPLICATION_NAME_SIZE]") ByteBuffer value) { napplicationName(address(), value); return this; }
@@ -131,7 +123,6 @@ public class XrApplicationInfo extends Struct<XrApplicationInfo> implements Nati
         engineName(engineName);
         engineVersion(engineVersion);
         apiVersion(apiVersion);
-
         return this;
     }
 
@@ -161,7 +152,7 @@ public class XrApplicationInfo extends Struct<XrApplicationInfo> implements Nati
 
     /** Returns a new {@code XrApplicationInfo} instance allocated with {@link BufferUtils}. */
     public static XrApplicationInfo create() {
-        ByteBuffer container = BufferUtils.createByteBuffer(SIZEOF);
+        var container = BufferUtils.createByteBuffer(SIZEOF);
         return new XrApplicationInfo(memAddress(container), container);
     }
 
@@ -199,7 +190,7 @@ public class XrApplicationInfo extends Struct<XrApplicationInfo> implements Nati
      * @param capacity the buffer capacity
      */
     public static XrApplicationInfo.Buffer create(int capacity) {
-        ByteBuffer container = __create(capacity, SIZEOF);
+        var container = __create(capacity, SIZEOF);
         return new Buffer(memAddress(container), container, -1, 0, capacity, capacity);
     }
 
@@ -258,19 +249,19 @@ public class XrApplicationInfo extends Struct<XrApplicationInfo> implements Nati
 
     // -----------------------------------
 
-    /** Unsafe version of {@link #applicationName}. */
+    /** Unsafe version of {@link #applicationName() applicationName}. */
     public static ByteBuffer napplicationName(long struct) { return memByteBuffer(struct + XrApplicationInfo.APPLICATIONNAME, XR_MAX_APPLICATION_NAME_SIZE); }
-    /** Unsafe version of {@link #applicationNameString}. */
+    /** Unsafe version of {@link #applicationNameString() applicationNameString}. */
     public static String napplicationNameString(long struct) { return memUTF8(struct + XrApplicationInfo.APPLICATIONNAME); }
-    /** Unsafe version of {@link #applicationVersion}. */
+    /** Unsafe version of {@link #applicationVersion() applicationVersion}. */
     public static int napplicationVersion(long struct) { return memGetInt(struct + XrApplicationInfo.APPLICATIONVERSION); }
-    /** Unsafe version of {@link #engineName}. */
+    /** Unsafe version of {@link #engineName() engineName}. */
     public static ByteBuffer nengineName(long struct) { return memByteBuffer(struct + XrApplicationInfo.ENGINENAME, XR_MAX_ENGINE_NAME_SIZE); }
-    /** Unsafe version of {@link #engineNameString}. */
+    /** Unsafe version of {@link #engineNameString() engineNameString}. */
     public static String nengineNameString(long struct) { return memUTF8(struct + XrApplicationInfo.ENGINENAME); }
-    /** Unsafe version of {@link #engineVersion}. */
+    /** Unsafe version of {@link #engineVersion() engineVersion}. */
     public static int nengineVersion(long struct) { return memGetInt(struct + XrApplicationInfo.ENGINEVERSION); }
-    /** Unsafe version of {@link #apiVersion}. */
+    /** Unsafe version of {@link #apiVersion() apiVersion}. */
     public static long napiVersion(long struct) { return memGetLong(struct + XrApplicationInfo.APIVERSION); }
 
     /** Unsafe version of {@link #applicationName(ByteBuffer) applicationName}. */
@@ -340,26 +331,19 @@ public class XrApplicationInfo extends Struct<XrApplicationInfo> implements Nati
         }
 
         /** @return a {@link ByteBuffer} view of the {@code applicationName} field. */
-        @NativeType("char[XR_MAX_APPLICATION_NAME_SIZE]")
-        public ByteBuffer applicationName() { return XrApplicationInfo.napplicationName(address()); }
+        public @NativeType("char[XR_MAX_APPLICATION_NAME_SIZE]") ByteBuffer applicationName() { return XrApplicationInfo.napplicationName(address()); }
         /** @return the null-terminated string stored in the {@code applicationName} field. */
-        @NativeType("char[XR_MAX_APPLICATION_NAME_SIZE]")
-        public String applicationNameString() { return XrApplicationInfo.napplicationNameString(address()); }
+        public @NativeType("char[XR_MAX_APPLICATION_NAME_SIZE]") String applicationNameString() { return XrApplicationInfo.napplicationNameString(address()); }
         /** @return the value of the {@code applicationVersion} field. */
-        @NativeType("uint32_t")
-        public int applicationVersion() { return XrApplicationInfo.napplicationVersion(address()); }
+        public @NativeType("uint32_t") int applicationVersion() { return XrApplicationInfo.napplicationVersion(address()); }
         /** @return a {@link ByteBuffer} view of the {@code engineName} field. */
-        @NativeType("char[XR_MAX_ENGINE_NAME_SIZE]")
-        public ByteBuffer engineName() { return XrApplicationInfo.nengineName(address()); }
+        public @NativeType("char[XR_MAX_ENGINE_NAME_SIZE]") ByteBuffer engineName() { return XrApplicationInfo.nengineName(address()); }
         /** @return the null-terminated string stored in the {@code engineName} field. */
-        @NativeType("char[XR_MAX_ENGINE_NAME_SIZE]")
-        public String engineNameString() { return XrApplicationInfo.nengineNameString(address()); }
+        public @NativeType("char[XR_MAX_ENGINE_NAME_SIZE]") String engineNameString() { return XrApplicationInfo.nengineNameString(address()); }
         /** @return the value of the {@code engineVersion} field. */
-        @NativeType("uint32_t")
-        public int engineVersion() { return XrApplicationInfo.nengineVersion(address()); }
+        public @NativeType("uint32_t") int engineVersion() { return XrApplicationInfo.nengineVersion(address()); }
         /** @return the value of the {@code apiVersion} field. */
-        @NativeType("XrVersion")
-        public long apiVersion() { return XrApplicationInfo.napiVersion(address()); }
+        public @NativeType("XrVersion") long apiVersion() { return XrApplicationInfo.napiVersion(address()); }
 
         /** Copies the specified encoded string to the {@code applicationName} field. */
         public XrApplicationInfo.Buffer applicationName(@NativeType("char[XR_MAX_APPLICATION_NAME_SIZE]") ByteBuffer value) { XrApplicationInfo.napplicationName(address(), value); return this; }

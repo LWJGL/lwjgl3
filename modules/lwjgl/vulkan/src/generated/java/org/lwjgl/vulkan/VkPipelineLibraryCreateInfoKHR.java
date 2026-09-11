@@ -14,7 +14,6 @@ import org.lwjgl.system.*;
 
 import static org.lwjgl.system.Checks.*;
 import static org.lwjgl.system.MemoryUtil.*;
-import static org.lwjgl.system.MemoryStack.*;
 
 /**
  * <pre>{@code
@@ -41,7 +40,7 @@ public class VkPipelineLibraryCreateInfoKHR extends Struct<VkPipelineLibraryCrea
         PLIBRARIES;
 
     static {
-        Layout layout = __struct(
+        var layout = __struct(
             __member(4),
             __member(POINTER_SIZE),
             __member(4),
@@ -73,24 +72,21 @@ public class VkPipelineLibraryCreateInfoKHR extends Struct<VkPipelineLibraryCrea
      * <p>The created instance holds a strong reference to the container object.</p>
      */
     public VkPipelineLibraryCreateInfoKHR(ByteBuffer container) {
-        super(memAddress(container), __checkContainer(container, SIZEOF));
+        __checkContainer(container, SIZEOF);
+        super(memAddress(container), container);
     }
 
     @Override
     public int sizeof() { return SIZEOF; }
 
     /** @return the value of the {@code sType} field. */
-    @NativeType("VkStructureType")
-    public int sType() { return nsType(address()); }
+    public @NativeType("VkStructureType") int sType() { return nsType(address()); }
     /** @return the value of the {@code pNext} field. */
-    @NativeType("void const *")
-    public long pNext() { return npNext(address()); }
+    public @NativeType("void const *") long pNext() { return npNext(address()); }
     /** @return the value of the {@code libraryCount} field. */
-    @NativeType("uint32_t")
-    public int libraryCount() { return nlibraryCount(address()); }
+    public @NativeType("uint32_t") int libraryCount() { return nlibraryCount(address()); }
     /** @return a {@link LongBuffer} view of the data pointed to by the {@code pLibraries} field. */
-    @NativeType("VkPipeline const *")
-    public @Nullable LongBuffer pLibraries() { return npLibraries(address()); }
+    public @Nullable @NativeType("VkPipeline const *") LongBuffer pLibraries() { return npLibraries(address()); }
 
     /** Sets the specified value to the {@code sType} field. */
     public VkPipelineLibraryCreateInfoKHR sType(@NativeType("VkStructureType") int value) { nsType(address(), value); return this; }
@@ -110,7 +106,6 @@ public class VkPipelineLibraryCreateInfoKHR extends Struct<VkPipelineLibraryCrea
         sType(sType);
         pNext(pNext);
         pLibraries(pLibraries);
-
         return this;
     }
 
@@ -140,7 +135,7 @@ public class VkPipelineLibraryCreateInfoKHR extends Struct<VkPipelineLibraryCrea
 
     /** Returns a new {@code VkPipelineLibraryCreateInfoKHR} instance allocated with {@link BufferUtils}. */
     public static VkPipelineLibraryCreateInfoKHR create() {
-        ByteBuffer container = BufferUtils.createByteBuffer(SIZEOF);
+        var container = BufferUtils.createByteBuffer(SIZEOF);
         return new VkPipelineLibraryCreateInfoKHR(memAddress(container), container);
     }
 
@@ -178,7 +173,7 @@ public class VkPipelineLibraryCreateInfoKHR extends Struct<VkPipelineLibraryCrea
      * @param capacity the buffer capacity
      */
     public static VkPipelineLibraryCreateInfoKHR.Buffer create(int capacity) {
-        ByteBuffer container = __create(capacity, SIZEOF);
+        var container = __create(capacity, SIZEOF);
         return new Buffer(memAddress(container), container, -1, 0, capacity, capacity);
     }
 
@@ -237,11 +232,11 @@ public class VkPipelineLibraryCreateInfoKHR extends Struct<VkPipelineLibraryCrea
 
     // -----------------------------------
 
-    /** Unsafe version of {@link #sType}. */
+    /** Unsafe version of {@link #sType() sType}. */
     public static int nsType(long struct) { return memGetInt(struct + VkPipelineLibraryCreateInfoKHR.STYPE); }
-    /** Unsafe version of {@link #pNext}. */
+    /** Unsafe version of {@link #pNext() pNext}. */
     public static long npNext(long struct) { return memGetAddress(struct + VkPipelineLibraryCreateInfoKHR.PNEXT); }
-    /** Unsafe version of {@link #libraryCount}. */
+    /** Unsafe version of {@link #libraryCount() libraryCount}. */
     public static int nlibraryCount(long struct) { return memGetInt(struct + VkPipelineLibraryCreateInfoKHR.LIBRARYCOUNT); }
     /** Unsafe version of {@link #pLibraries() pLibraries}. */
     public static @Nullable LongBuffer npLibraries(long struct) { return memLongBufferSafe(memGetAddress(struct + VkPipelineLibraryCreateInfoKHR.PLIBRARIES), nlibraryCount(struct)); }
@@ -253,7 +248,10 @@ public class VkPipelineLibraryCreateInfoKHR extends Struct<VkPipelineLibraryCrea
     /** Sets the specified value to the {@code libraryCount} field of the specified {@code struct}. */
     public static void nlibraryCount(long struct, int value) { memPutInt(struct + VkPipelineLibraryCreateInfoKHR.LIBRARYCOUNT, value); }
     /** Unsafe version of {@link #pLibraries(LongBuffer) pLibraries}. */
-    public static void npLibraries(long struct, @Nullable LongBuffer value) { memPutAddress(struct + VkPipelineLibraryCreateInfoKHR.PLIBRARIES, memAddressSafe(value)); nlibraryCount(struct, value == null ? 0 : value.remaining()); }
+    public static void npLibraries(long struct, @Nullable LongBuffer value) {
+        memPutAddress(struct + VkPipelineLibraryCreateInfoKHR.PLIBRARIES, memAddressSafe(value));
+        nlibraryCount(struct, value == null ? 0 : value.remaining());
+    }
 
     /**
      * Validates pointer members that should not be {@code NULL}.
@@ -310,17 +308,13 @@ public class VkPipelineLibraryCreateInfoKHR extends Struct<VkPipelineLibraryCrea
         }
 
         /** @return the value of the {@code sType} field. */
-        @NativeType("VkStructureType")
-        public int sType() { return VkPipelineLibraryCreateInfoKHR.nsType(address()); }
+        public @NativeType("VkStructureType") int sType() { return VkPipelineLibraryCreateInfoKHR.nsType(address()); }
         /** @return the value of the {@code pNext} field. */
-        @NativeType("void const *")
-        public long pNext() { return VkPipelineLibraryCreateInfoKHR.npNext(address()); }
+        public @NativeType("void const *") long pNext() { return VkPipelineLibraryCreateInfoKHR.npNext(address()); }
         /** @return the value of the {@code libraryCount} field. */
-        @NativeType("uint32_t")
-        public int libraryCount() { return VkPipelineLibraryCreateInfoKHR.nlibraryCount(address()); }
+        public @NativeType("uint32_t") int libraryCount() { return VkPipelineLibraryCreateInfoKHR.nlibraryCount(address()); }
         /** @return a {@link LongBuffer} view of the data pointed to by the {@code pLibraries} field. */
-        @NativeType("VkPipeline const *")
-        public @Nullable LongBuffer pLibraries() { return VkPipelineLibraryCreateInfoKHR.npLibraries(address()); }
+        public @Nullable @NativeType("VkPipeline const *") LongBuffer pLibraries() { return VkPipelineLibraryCreateInfoKHR.npLibraries(address()); }
 
         /** Sets the specified value to the {@code sType} field. */
         public VkPipelineLibraryCreateInfoKHR.Buffer sType(@NativeType("VkStructureType") int value) { VkPipelineLibraryCreateInfoKHR.nsType(address(), value); return this; }

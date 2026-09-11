@@ -14,7 +14,6 @@ import org.lwjgl.system.*;
 
 import static org.lwjgl.system.Checks.*;
 import static org.lwjgl.system.MemoryUtil.*;
-import static org.lwjgl.system.MemoryStack.*;
 
 /**
  * <pre>{@code
@@ -46,7 +45,7 @@ public class IOUringRegionDesc extends Struct<IOUringRegionDesc> implements Nati
         __RESV;
 
     static {
-        Layout layout = __struct(
+        var layout = __struct(
             __member(8),
             __member(8),
             __member(4),
@@ -82,27 +81,23 @@ public class IOUringRegionDesc extends Struct<IOUringRegionDesc> implements Nati
      * <p>The created instance holds a strong reference to the container object.</p>
      */
     public IOUringRegionDesc(ByteBuffer container) {
-        super(memAddress(container), __checkContainer(container, SIZEOF));
+        __checkContainer(container, SIZEOF);
+        super(memAddress(container), container);
     }
 
     @Override
     public int sizeof() { return SIZEOF; }
 
     /** @return the value of the {@code user_addr} field. */
-    @NativeType("__u64")
-    public long user_addr() { return nuser_addr(address()); }
+    public @NativeType("__u64") long user_addr() { return nuser_addr(address()); }
     /** @return the value of the {@code size} field. */
-    @NativeType("__u64")
-    public long size() { return nsize(address()); }
+    public @NativeType("__u64") long size() { return nsize(address()); }
     /** @return the value of the {@code flags} field. */
-    @NativeType("__u32")
-    public int flags() { return nflags(address()); }
+    public @NativeType("__u32") int flags() { return nflags(address()); }
     /** @return the value of the {@code id} field. */
-    @NativeType("__u32")
-    public int id() { return nid(address()); }
+    public @NativeType("__u32") int id() { return nid(address()); }
     /** @return the value of the {@code mmap_offset} field. */
-    @NativeType("__u64")
-    public long mmap_offset() { return nmmap_offset(address()); }
+    public @NativeType("__u64") long mmap_offset() { return nmmap_offset(address()); }
 
     /** Sets the specified value to the {@code user_addr} field. */
     public IOUringRegionDesc user_addr(@NativeType("__u64") long value) { nuser_addr(address(), value); return this; }
@@ -128,7 +123,6 @@ public class IOUringRegionDesc extends Struct<IOUringRegionDesc> implements Nati
         flags(flags);
         id(id);
         mmap_offset(mmap_offset);
-
         return this;
     }
 
@@ -158,7 +152,7 @@ public class IOUringRegionDesc extends Struct<IOUringRegionDesc> implements Nati
 
     /** Returns a new {@code IOUringRegionDesc} instance allocated with {@link BufferUtils}. */
     public static IOUringRegionDesc create() {
-        ByteBuffer container = BufferUtils.createByteBuffer(SIZEOF);
+        var container = BufferUtils.createByteBuffer(SIZEOF);
         return new IOUringRegionDesc(memAddress(container), container);
     }
 
@@ -196,7 +190,7 @@ public class IOUringRegionDesc extends Struct<IOUringRegionDesc> implements Nati
      * @param capacity the buffer capacity
      */
     public static IOUringRegionDesc.Buffer create(int capacity) {
-        ByteBuffer container = __create(capacity, SIZEOF);
+        var container = __create(capacity, SIZEOF);
         return new Buffer(memAddress(container), container, -1, 0, capacity, capacity);
     }
 
@@ -255,20 +249,18 @@ public class IOUringRegionDesc extends Struct<IOUringRegionDesc> implements Nati
 
     // -----------------------------------
 
-    /** Unsafe version of {@link #user_addr}. */
+    /** Unsafe version of {@link #user_addr() user_addr}. */
     public static long nuser_addr(long struct) { return memGetLong(struct + IOUringRegionDesc.USER_ADDR); }
-    /** Unsafe version of {@link #size}. */
+    /** Unsafe version of {@link #size() size}. */
     public static long nsize(long struct) { return memGetLong(struct + IOUringRegionDesc.SIZE); }
-    /** Unsafe version of {@link #flags}. */
+    /** Unsafe version of {@link #flags() flags}. */
     public static int nflags(long struct) { return memGetInt(struct + IOUringRegionDesc.FLAGS); }
-    /** Unsafe version of {@link #id}. */
+    /** Unsafe version of {@link #id() id}. */
     public static int nid(long struct) { return memGetInt(struct + IOUringRegionDesc.ID); }
-    /** Unsafe version of {@link #mmap_offset}. */
+    /** Unsafe version of {@link #mmap_offset() mmap_offset}. */
     public static long nmmap_offset(long struct) { return memGetLong(struct + IOUringRegionDesc.MMAP_OFFSET); }
     static LongBuffer n__resv(long struct) { return memLongBuffer(struct + IOUringRegionDesc.__RESV, 4); }
-    static long n__resv(long struct, int index) {
-        return memGetLong(struct + IOUringRegionDesc.__RESV + check(index, 4) * 8);
-    }
+    static long n__resv(long struct, int index) { return memGetLong(struct + IOUringRegionDesc.__RESV + check(index, 4) * 8); }
 
     /** Unsafe version of {@link #user_addr(long) user_addr}. */
     public static void nuser_addr(long struct, long value) { memPutLong(struct + IOUringRegionDesc.USER_ADDR, value); }
@@ -281,12 +273,12 @@ public class IOUringRegionDesc extends Struct<IOUringRegionDesc> implements Nati
     /** Unsafe version of {@link #mmap_offset(long) mmap_offset}. */
     public static void nmmap_offset(long struct, long value) { memPutLong(struct + IOUringRegionDesc.MMAP_OFFSET, value); }
     static void n__resv(long struct, LongBuffer value) {
-        if (CHECKS) { checkGT(value, 4); }
+        if (CHECKS) {
+            checkGT(value, 4);
+        }
         memCopy(memAddress(value), struct + IOUringRegionDesc.__RESV, value.remaining() * 8);
     }
-    static void n__resv(long struct, int index, long value) {
-        memPutLong(struct + IOUringRegionDesc.__RESV + check(index, 4) * 8, value);
-    }
+    static void n__resv(long struct, int index, long value) { memPutLong(struct + IOUringRegionDesc.__RESV + check(index, 4) * 8, value); }
 
     // -----------------------------------
 
@@ -332,20 +324,15 @@ public class IOUringRegionDesc extends Struct<IOUringRegionDesc> implements Nati
         }
 
         /** @return the value of the {@code user_addr} field. */
-        @NativeType("__u64")
-        public long user_addr() { return IOUringRegionDesc.nuser_addr(address()); }
+        public @NativeType("__u64") long user_addr() { return IOUringRegionDesc.nuser_addr(address()); }
         /** @return the value of the {@code size} field. */
-        @NativeType("__u64")
-        public long size() { return IOUringRegionDesc.nsize(address()); }
+        public @NativeType("__u64") long size() { return IOUringRegionDesc.nsize(address()); }
         /** @return the value of the {@code flags} field. */
-        @NativeType("__u32")
-        public int flags() { return IOUringRegionDesc.nflags(address()); }
+        public @NativeType("__u32") int flags() { return IOUringRegionDesc.nflags(address()); }
         /** @return the value of the {@code id} field. */
-        @NativeType("__u32")
-        public int id() { return IOUringRegionDesc.nid(address()); }
+        public @NativeType("__u32") int id() { return IOUringRegionDesc.nid(address()); }
         /** @return the value of the {@code mmap_offset} field. */
-        @NativeType("__u64")
-        public long mmap_offset() { return IOUringRegionDesc.nmmap_offset(address()); }
+        public @NativeType("__u64") long mmap_offset() { return IOUringRegionDesc.nmmap_offset(address()); }
 
         /** Sets the specified value to the {@code user_addr} field. */
         public IOUringRegionDesc.Buffer user_addr(@NativeType("__u64") long value) { IOUringRegionDesc.nuser_addr(address(), value); return this; }

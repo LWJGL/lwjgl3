@@ -5,15 +5,26 @@
  */
 package org.lwjgl.openxr;
 
-import org.lwjgl.*;
+import java.lang.foreign.*;
 
+import org.lwjgl.*;
 import org.lwjgl.system.*;
+import org.lwjgl.system.ffm.*;
 
 import static org.lwjgl.system.Checks.*;
-import static org.lwjgl.system.JNI.*;
 import static org.lwjgl.system.MemoryUtil.*;
+import static org.lwjgl.system.ffm.FFM.*;
 
 public class FBFoveation {
+
+    public static final Binding $ = ffmGenerate(Binding.class, XR.LIBRARY_CONFIG);
+
+    @FFMFunctionAddress
+    @FFMPrefix("xr")
+    public interface Binding {
+        int CreateFoveationProfileFB(MemorySegment __functionAddress, @FFMPointer long session, @FFMPointer long createInfo, @FFMPointer long profile);
+        int DestroyFoveationProfileFB(MemorySegment __functionAddress, @FFMPointer long profile);
+    }
 
     public static final int XR_FB_foveation_SPEC_VERSION = 1;
 
@@ -26,9 +37,9 @@ public class FBFoveation {
         XR_TYPE_SWAPCHAIN_CREATE_INFO_FOVEATION_FB = 1000114001,
         XR_TYPE_SWAPCHAIN_STATE_FOVEATION_FB       = 1000114002;
 
-    public static final int
-        XR_SWAPCHAIN_CREATE_FOVEATION_SCALED_BIN_BIT_FB           = 0x1,
-        XR_SWAPCHAIN_CREATE_FOVEATION_FRAGMENT_DENSITY_MAP_BIT_FB = 0x2;
+    public static final long
+        XR_SWAPCHAIN_CREATE_FOVEATION_SCALED_BIN_BIT_FB           = 0x1L,
+        XR_SWAPCHAIN_CREATE_FOVEATION_FRAGMENT_DENSITY_MAP_BIT_FB = 0x2L;
 
     protected FBFoveation() {
         throw new UnsupportedOperationException();
@@ -38,16 +49,12 @@ public class FBFoveation {
 
     /** {@code XrResult xrCreateFoveationProfileFB(XrSession session, XrFoveationProfileCreateInfoFB const * createInfo, XrFoveationProfileFB * profile)} */
     public static int nxrCreateFoveationProfileFB(XrSession session, long createInfo, long profile) {
-        long __functionAddress = session.getCapabilities().xrCreateFoveationProfileFB;
-        if (CHECKS) {
-            check(__functionAddress);
-        }
-        return callPPPI(session.address(), createInfo, profile, __functionAddress);
+        var __functionAddress = session.capabilities().xrCreateFoveationProfileFB;
+        return $.CreateFoveationProfileFB(__functionAddress, session.address(), createInfo, profile);
     }
 
     /** {@code XrResult xrCreateFoveationProfileFB(XrSession session, XrFoveationProfileCreateInfoFB const * createInfo, XrFoveationProfileFB * profile)} */
-    @NativeType("XrResult")
-    public static int xrCreateFoveationProfileFB(XrSession session, @NativeType("XrFoveationProfileCreateInfoFB const *") XrFoveationProfileCreateInfoFB createInfo, @NativeType("XrFoveationProfileFB *") PointerBuffer profile) {
+    public static @NativeType("XrResult") int xrCreateFoveationProfileFB(XrSession session, @NativeType("XrFoveationProfileCreateInfoFB const *") XrFoveationProfileCreateInfoFB createInfo, @NativeType("XrFoveationProfileFB *") PointerBuffer profile) {
         if (CHECKS) {
             check(profile, 1);
         }
@@ -57,13 +64,9 @@ public class FBFoveation {
     // --- [ xrDestroyFoveationProfileFB ] ---
 
     /** {@code XrResult xrDestroyFoveationProfileFB(XrFoveationProfileFB profile)} */
-    @NativeType("XrResult")
-    public static int xrDestroyFoveationProfileFB(XrFoveationProfileFB profile) {
-        long __functionAddress = profile.getCapabilities().xrDestroyFoveationProfileFB;
-        if (CHECKS) {
-            check(__functionAddress);
-        }
-        return callPI(profile.address(), __functionAddress);
+    public static @NativeType("XrResult") int xrDestroyFoveationProfileFB(XrFoveationProfileFB profile) {
+        var __functionAddress = profile.capabilities().xrDestroyFoveationProfileFB;
+        return $.DestroyFoveationProfileFB(__functionAddress, profile.address());
     }
 
 }

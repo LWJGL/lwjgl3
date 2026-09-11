@@ -13,7 +13,6 @@ import org.lwjgl.*;
 import org.lwjgl.system.*;
 
 import static org.lwjgl.system.MemoryUtil.*;
-import static org.lwjgl.system.MemoryStack.*;
 
 /**
  * <pre>{@code
@@ -51,7 +50,7 @@ public class AIMatrix3x3 extends Struct<AIMatrix3x3> implements NativeResource {
         C3;
 
     static {
-        Layout layout = __struct(
+        var layout = __struct(
             __member(4),
             __member(4),
             __member(4),
@@ -93,7 +92,8 @@ public class AIMatrix3x3 extends Struct<AIMatrix3x3> implements NativeResource {
      * <p>The created instance holds a strong reference to the container object.</p>
      */
     public AIMatrix3x3(ByteBuffer container) {
-        super(memAddress(container), __checkContainer(container, SIZEOF));
+        __checkContainer(container, SIZEOF);
+        super(memAddress(container), container);
     }
 
     @Override
@@ -158,7 +158,6 @@ public class AIMatrix3x3 extends Struct<AIMatrix3x3> implements NativeResource {
         c1(c1);
         c2(c2);
         c3(c3);
-
         return this;
     }
 
@@ -188,7 +187,7 @@ public class AIMatrix3x3 extends Struct<AIMatrix3x3> implements NativeResource {
 
     /** Returns a new {@code AIMatrix3x3} instance allocated with {@link BufferUtils}. */
     public static AIMatrix3x3 create() {
-        ByteBuffer container = BufferUtils.createByteBuffer(SIZEOF);
+        var container = BufferUtils.createByteBuffer(SIZEOF);
         return new AIMatrix3x3(memAddress(container), container);
     }
 
@@ -226,7 +225,7 @@ public class AIMatrix3x3 extends Struct<AIMatrix3x3> implements NativeResource {
      * @param capacity the buffer capacity
      */
     public static AIMatrix3x3.Buffer create(int capacity) {
-        ByteBuffer container = __create(capacity, SIZEOF);
+        var container = __create(capacity, SIZEOF);
         return new Buffer(memAddress(container), container, -1, 0, capacity, capacity);
     }
 
@@ -285,23 +284,23 @@ public class AIMatrix3x3 extends Struct<AIMatrix3x3> implements NativeResource {
 
     // -----------------------------------
 
-    /** Unsafe version of {@link #a1}. */
+    /** Unsafe version of {@link #a1() a1}. */
     public static float na1(long struct) { return memGetFloat(struct + AIMatrix3x3.A1); }
-    /** Unsafe version of {@link #a2}. */
+    /** Unsafe version of {@link #a2() a2}. */
     public static float na2(long struct) { return memGetFloat(struct + AIMatrix3x3.A2); }
-    /** Unsafe version of {@link #a3}. */
+    /** Unsafe version of {@link #a3() a3}. */
     public static float na3(long struct) { return memGetFloat(struct + AIMatrix3x3.A3); }
-    /** Unsafe version of {@link #b1}. */
+    /** Unsafe version of {@link #b1() b1}. */
     public static float nb1(long struct) { return memGetFloat(struct + AIMatrix3x3.B1); }
-    /** Unsafe version of {@link #b2}. */
+    /** Unsafe version of {@link #b2() b2}. */
     public static float nb2(long struct) { return memGetFloat(struct + AIMatrix3x3.B2); }
-    /** Unsafe version of {@link #b3}. */
+    /** Unsafe version of {@link #b3() b3}. */
     public static float nb3(long struct) { return memGetFloat(struct + AIMatrix3x3.B3); }
-    /** Unsafe version of {@link #c1}. */
+    /** Unsafe version of {@link #c1() c1}. */
     public static float nc1(long struct) { return memGetFloat(struct + AIMatrix3x3.C1); }
-    /** Unsafe version of {@link #c2}. */
+    /** Unsafe version of {@link #c2() c2}. */
     public static float nc2(long struct) { return memGetFloat(struct + AIMatrix3x3.C2); }
-    /** Unsafe version of {@link #c3}. */
+    /** Unsafe version of {@link #c3() c3}. */
     public static float nc3(long struct) { return memGetFloat(struct + AIMatrix3x3.C3); }
 
     /** Unsafe version of {@link #a1(float) a1}. */

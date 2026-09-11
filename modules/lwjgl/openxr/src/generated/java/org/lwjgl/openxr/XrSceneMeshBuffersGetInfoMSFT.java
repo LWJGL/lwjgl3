@@ -13,7 +13,6 @@ import org.lwjgl.*;
 import org.lwjgl.system.*;
 
 import static org.lwjgl.system.MemoryUtil.*;
-import static org.lwjgl.system.MemoryStack.*;
 
 /**
  * <pre>{@code
@@ -38,7 +37,7 @@ public class XrSceneMeshBuffersGetInfoMSFT extends Struct<XrSceneMeshBuffersGetI
         MESHBUFFERID;
 
     static {
-        Layout layout = __struct(
+        var layout = __struct(
             __member(4),
             __member(POINTER_SIZE),
             __member(8)
@@ -68,21 +67,19 @@ public class XrSceneMeshBuffersGetInfoMSFT extends Struct<XrSceneMeshBuffersGetI
      * <p>The created instance holds a strong reference to the container object.</p>
      */
     public XrSceneMeshBuffersGetInfoMSFT(ByteBuffer container) {
-        super(memAddress(container), __checkContainer(container, SIZEOF));
+        __checkContainer(container, SIZEOF);
+        super(memAddress(container), container);
     }
 
     @Override
     public int sizeof() { return SIZEOF; }
 
     /** @return the value of the {@code type} field. */
-    @NativeType("XrStructureType")
-    public int type() { return ntype(address()); }
+    public @NativeType("XrStructureType") int type() { return ntype(address()); }
     /** @return the value of the {@code next} field. */
-    @NativeType("void const *")
-    public long next() { return nnext(address()); }
+    public @NativeType("void const *") long next() { return nnext(address()); }
     /** @return the value of the {@code meshBufferId} field. */
-    @NativeType("uint64_t")
-    public long meshBufferId() { return nmeshBufferId(address()); }
+    public @NativeType("uint64_t") long meshBufferId() { return nmeshBufferId(address()); }
 
     /** Sets the specified value to the {@code type} field. */
     public XrSceneMeshBuffersGetInfoMSFT type(@NativeType("XrStructureType") int value) { ntype(address(), value); return this; }
@@ -102,7 +99,6 @@ public class XrSceneMeshBuffersGetInfoMSFT extends Struct<XrSceneMeshBuffersGetI
         type(type);
         next(next);
         meshBufferId(meshBufferId);
-
         return this;
     }
 
@@ -132,7 +128,7 @@ public class XrSceneMeshBuffersGetInfoMSFT extends Struct<XrSceneMeshBuffersGetI
 
     /** Returns a new {@code XrSceneMeshBuffersGetInfoMSFT} instance allocated with {@link BufferUtils}. */
     public static XrSceneMeshBuffersGetInfoMSFT create() {
-        ByteBuffer container = BufferUtils.createByteBuffer(SIZEOF);
+        var container = BufferUtils.createByteBuffer(SIZEOF);
         return new XrSceneMeshBuffersGetInfoMSFT(memAddress(container), container);
     }
 
@@ -170,7 +166,7 @@ public class XrSceneMeshBuffersGetInfoMSFT extends Struct<XrSceneMeshBuffersGetI
      * @param capacity the buffer capacity
      */
     public static XrSceneMeshBuffersGetInfoMSFT.Buffer create(int capacity) {
-        ByteBuffer container = __create(capacity, SIZEOF);
+        var container = __create(capacity, SIZEOF);
         return new Buffer(memAddress(container), container, -1, 0, capacity, capacity);
     }
 
@@ -229,11 +225,11 @@ public class XrSceneMeshBuffersGetInfoMSFT extends Struct<XrSceneMeshBuffersGetI
 
     // -----------------------------------
 
-    /** Unsafe version of {@link #type}. */
+    /** Unsafe version of {@link #type() type}. */
     public static int ntype(long struct) { return memGetInt(struct + XrSceneMeshBuffersGetInfoMSFT.TYPE); }
-    /** Unsafe version of {@link #next}. */
+    /** Unsafe version of {@link #next() next}. */
     public static long nnext(long struct) { return memGetAddress(struct + XrSceneMeshBuffersGetInfoMSFT.NEXT); }
-    /** Unsafe version of {@link #meshBufferId}. */
+    /** Unsafe version of {@link #meshBufferId() meshBufferId}. */
     public static long nmeshBufferId(long struct) { return memGetLong(struct + XrSceneMeshBuffersGetInfoMSFT.MESHBUFFERID); }
 
     /** Unsafe version of {@link #type(int) type}. */
@@ -287,14 +283,11 @@ public class XrSceneMeshBuffersGetInfoMSFT extends Struct<XrSceneMeshBuffersGetI
         }
 
         /** @return the value of the {@code type} field. */
-        @NativeType("XrStructureType")
-        public int type() { return XrSceneMeshBuffersGetInfoMSFT.ntype(address()); }
+        public @NativeType("XrStructureType") int type() { return XrSceneMeshBuffersGetInfoMSFT.ntype(address()); }
         /** @return the value of the {@code next} field. */
-        @NativeType("void const *")
-        public long next() { return XrSceneMeshBuffersGetInfoMSFT.nnext(address()); }
+        public @NativeType("void const *") long next() { return XrSceneMeshBuffersGetInfoMSFT.nnext(address()); }
         /** @return the value of the {@code meshBufferId} field. */
-        @NativeType("uint64_t")
-        public long meshBufferId() { return XrSceneMeshBuffersGetInfoMSFT.nmeshBufferId(address()); }
+        public @NativeType("uint64_t") long meshBufferId() { return XrSceneMeshBuffersGetInfoMSFT.nmeshBufferId(address()); }
 
         /** Sets the specified value to the {@code type} field. */
         public XrSceneMeshBuffersGetInfoMSFT.Buffer type(@NativeType("XrStructureType") int value) { XrSceneMeshBuffersGetInfoMSFT.ntype(address(), value); return this; }

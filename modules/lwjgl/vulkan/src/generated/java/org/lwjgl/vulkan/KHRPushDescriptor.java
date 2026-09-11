@@ -5,12 +5,23 @@
  */
 package org.lwjgl.vulkan;
 
-import org.lwjgl.system.*;
+import java.lang.foreign.*;
 
-import static org.lwjgl.system.Checks.*;
-import static org.lwjgl.system.JNI.*;
+import org.lwjgl.system.*;
+import org.lwjgl.system.ffm.*;
+
+import static org.lwjgl.system.ffm.FFM.*;
 
 public class KHRPushDescriptor {
+
+    public static final Binding $ = ffmGenerate(Binding.class, VK.LIBRARY_CONFIG);
+
+    @FFMFunctionAddress
+    @FFMPrefix("vk")
+    public interface Binding {
+        void CmdPushDescriptorSetKHR(MemorySegment __functionAddress, @FFMPointer long commandBuffer, @FFMUnsigned int pipelineBindPoint, long layout, @FFMUnsigned int set, @FFMUnsigned int descriptorWriteCount, @FFMPointer long pDescriptorWrites);
+        void CmdPushDescriptorSetWithTemplateKHR(MemorySegment __functionAddress, @FFMPointer long commandBuffer, long descriptorUpdateTemplate, long layout, @FFMUnsigned int set, @FFMNullable @FFMPointer long pData);
+    }
 
     public static final int VK_KHR_PUSH_DESCRIPTOR_SPEC_VERSION = 2;
 
@@ -30,11 +41,8 @@ public class KHRPushDescriptor {
 
     /** {@code void vkCmdPushDescriptorSetKHR(VkCommandBuffer commandBuffer, VkPipelineBindPoint pipelineBindPoint, VkPipelineLayout layout, uint32_t set, uint32_t descriptorWriteCount, VkWriteDescriptorSet const * pDescriptorWrites)} */
     public static void nvkCmdPushDescriptorSetKHR(VkCommandBuffer commandBuffer, int pipelineBindPoint, long layout, int set, int descriptorWriteCount, long pDescriptorWrites) {
-        long __functionAddress = commandBuffer.getCapabilities().vkCmdPushDescriptorSetKHR;
-        if (CHECKS) {
-            check(__functionAddress);
-        }
-        callPJPV(commandBuffer.address(), pipelineBindPoint, layout, set, descriptorWriteCount, pDescriptorWrites, __functionAddress);
+        var __functionAddress = commandBuffer.capabilities().vkCmdPushDescriptorSetKHR;
+        $.CmdPushDescriptorSetKHR(__functionAddress, commandBuffer.address(), pipelineBindPoint, layout, set, descriptorWriteCount, pDescriptorWrites);
     }
 
     /** {@code void vkCmdPushDescriptorSetKHR(VkCommandBuffer commandBuffer, VkPipelineBindPoint pipelineBindPoint, VkPipelineLayout layout, uint32_t set, uint32_t descriptorWriteCount, VkWriteDescriptorSet const * pDescriptorWrites)} */
@@ -46,11 +54,8 @@ public class KHRPushDescriptor {
 
     /** {@code void vkCmdPushDescriptorSetWithTemplateKHR(VkCommandBuffer commandBuffer, VkDescriptorUpdateTemplate descriptorUpdateTemplate, VkPipelineLayout layout, uint32_t set, void const * pData)} */
     public static void vkCmdPushDescriptorSetWithTemplateKHR(VkCommandBuffer commandBuffer, @NativeType("VkDescriptorUpdateTemplate") long descriptorUpdateTemplate, @NativeType("VkPipelineLayout") long layout, @NativeType("uint32_t") int set, @NativeType("void const *") long pData) {
-        long __functionAddress = commandBuffer.getCapabilities().vkCmdPushDescriptorSetWithTemplateKHR;
-        if (CHECKS) {
-            check(__functionAddress);
-        }
-        callPJJPV(commandBuffer.address(), descriptorUpdateTemplate, layout, set, pData, __functionAddress);
+        var __functionAddress = commandBuffer.capabilities().vkCmdPushDescriptorSetWithTemplateKHR;
+        $.CmdPushDescriptorSetWithTemplateKHR(__functionAddress, commandBuffer.address(), descriptorUpdateTemplate, layout, set, pData);
     }
 
 }

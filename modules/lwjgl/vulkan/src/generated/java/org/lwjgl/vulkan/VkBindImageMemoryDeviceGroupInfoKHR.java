@@ -12,9 +12,7 @@ import java.nio.*;
 import org.lwjgl.*;
 import org.lwjgl.system.*;
 
-import static org.lwjgl.system.Checks.*;
 import static org.lwjgl.system.MemoryUtil.*;
-import static org.lwjgl.system.MemoryStack.*;
 
 /**
  * <pre><code>
@@ -76,7 +74,6 @@ public class VkBindImageMemoryDeviceGroupInfoKHR extends VkBindImageMemoryDevice
         pNext(pNext);
         pDeviceIndices(pDeviceIndices);
         pSplitInstanceBindRegions(pSplitInstanceBindRegions);
-
         return this;
     }
 
@@ -106,7 +103,7 @@ public class VkBindImageMemoryDeviceGroupInfoKHR extends VkBindImageMemoryDevice
 
     /** Returns a new {@code VkBindImageMemoryDeviceGroupInfoKHR} instance allocated with {@link BufferUtils}. */
     public static VkBindImageMemoryDeviceGroupInfoKHR create() {
-        ByteBuffer container = BufferUtils.createByteBuffer(SIZEOF);
+        var container = BufferUtils.createByteBuffer(SIZEOF);
         return new VkBindImageMemoryDeviceGroupInfoKHR(memAddress(container), container);
     }
 
@@ -144,7 +141,7 @@ public class VkBindImageMemoryDeviceGroupInfoKHR extends VkBindImageMemoryDevice
      * @param capacity the buffer capacity
      */
     public static VkBindImageMemoryDeviceGroupInfoKHR.Buffer create(int capacity) {
-        ByteBuffer container = __create(capacity, SIZEOF);
+        var container = __create(capacity, SIZEOF);
         return new Buffer(memAddress(container), container, -1, 0, capacity, capacity);
     }
 

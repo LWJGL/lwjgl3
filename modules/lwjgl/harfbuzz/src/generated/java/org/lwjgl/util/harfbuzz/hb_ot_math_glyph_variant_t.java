@@ -13,7 +13,6 @@ import org.lwjgl.*;
 import org.lwjgl.system.*;
 
 import static org.lwjgl.system.MemoryUtil.*;
-import static org.lwjgl.system.MemoryStack.*;
 
 /**
  * <pre>{@code
@@ -36,7 +35,7 @@ public class hb_ot_math_glyph_variant_t extends Struct<hb_ot_math_glyph_variant_
         ADVANCE;
 
     static {
-        Layout layout = __struct(
+        var layout = __struct(
             __member(4),
             __member(4)
         );
@@ -64,18 +63,17 @@ public class hb_ot_math_glyph_variant_t extends Struct<hb_ot_math_glyph_variant_
      * <p>The created instance holds a strong reference to the container object.</p>
      */
     public hb_ot_math_glyph_variant_t(ByteBuffer container) {
-        super(memAddress(container), __checkContainer(container, SIZEOF));
+        __checkContainer(container, SIZEOF);
+        super(memAddress(container), container);
     }
 
     @Override
     public int sizeof() { return SIZEOF; }
 
     /** @return the value of the {@code glyph} field. */
-    @NativeType("hb_codepoint_t")
-    public int glyph() { return nglyph(address()); }
+    public @NativeType("hb_codepoint_t") int glyph() { return nglyph(address()); }
     /** @return the value of the {@code advance} field. */
-    @NativeType("hb_position_t")
-    public int advance() { return nadvance(address()); }
+    public @NativeType("hb_position_t") int advance() { return nadvance(address()); }
 
     /** Sets the specified value to the {@code glyph} field. */
     public hb_ot_math_glyph_variant_t glyph(@NativeType("hb_codepoint_t") int value) { nglyph(address(), value); return this; }
@@ -89,7 +87,6 @@ public class hb_ot_math_glyph_variant_t extends Struct<hb_ot_math_glyph_variant_
     ) {
         glyph(glyph);
         advance(advance);
-
         return this;
     }
 
@@ -119,7 +116,7 @@ public class hb_ot_math_glyph_variant_t extends Struct<hb_ot_math_glyph_variant_
 
     /** Returns a new {@code hb_ot_math_glyph_variant_t} instance allocated with {@link BufferUtils}. */
     public static hb_ot_math_glyph_variant_t create() {
-        ByteBuffer container = BufferUtils.createByteBuffer(SIZEOF);
+        var container = BufferUtils.createByteBuffer(SIZEOF);
         return new hb_ot_math_glyph_variant_t(memAddress(container), container);
     }
 
@@ -157,7 +154,7 @@ public class hb_ot_math_glyph_variant_t extends Struct<hb_ot_math_glyph_variant_
      * @param capacity the buffer capacity
      */
     public static hb_ot_math_glyph_variant_t.Buffer create(int capacity) {
-        ByteBuffer container = __create(capacity, SIZEOF);
+        var container = __create(capacity, SIZEOF);
         return new Buffer(memAddress(container), container, -1, 0, capacity, capacity);
     }
 
@@ -216,9 +213,9 @@ public class hb_ot_math_glyph_variant_t extends Struct<hb_ot_math_glyph_variant_
 
     // -----------------------------------
 
-    /** Unsafe version of {@link #glyph}. */
+    /** Unsafe version of {@link #glyph() glyph}. */
     public static int nglyph(long struct) { return memGetInt(struct + hb_ot_math_glyph_variant_t.GLYPH); }
-    /** Unsafe version of {@link #advance}. */
+    /** Unsafe version of {@link #advance() advance}. */
     public static int nadvance(long struct) { return memGetInt(struct + hb_ot_math_glyph_variant_t.ADVANCE); }
 
     /** Unsafe version of {@link #glyph(int) glyph}. */
@@ -270,11 +267,9 @@ public class hb_ot_math_glyph_variant_t extends Struct<hb_ot_math_glyph_variant_
         }
 
         /** @return the value of the {@code glyph} field. */
-        @NativeType("hb_codepoint_t")
-        public int glyph() { return hb_ot_math_glyph_variant_t.nglyph(address()); }
+        public @NativeType("hb_codepoint_t") int glyph() { return hb_ot_math_glyph_variant_t.nglyph(address()); }
         /** @return the value of the {@code advance} field. */
-        @NativeType("hb_position_t")
-        public int advance() { return hb_ot_math_glyph_variant_t.nadvance(address()); }
+        public @NativeType("hb_position_t") int advance() { return hb_ot_math_glyph_variant_t.nadvance(address()); }
 
         /** Sets the specified value to the {@code glyph} field. */
         public hb_ot_math_glyph_variant_t.Buffer glyph(@NativeType("hb_codepoint_t") int value) { hb_ot_math_glyph_variant_t.nglyph(address(), value); return this; }

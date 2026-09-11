@@ -43,7 +43,7 @@ public class ParShapesMesh extends Struct<ParShapesMesh> {
         TCOORDS;
 
     static {
-        Layout layout = __struct(
+        var layout = __struct(
             __member(POINTER_SIZE),
             __member(4),
             __member(POINTER_SIZE),
@@ -79,28 +79,25 @@ public class ParShapesMesh extends Struct<ParShapesMesh> {
      * <p>The created instance holds a strong reference to the container object.</p>
      */
     public ParShapesMesh(ByteBuffer container) {
-        super(memAddress(container), __checkContainer(container, SIZEOF));
+        __checkContainer(container, SIZEOF);
+        super(memAddress(container), container);
     }
 
     @Override
     public int sizeof() { return SIZEOF; }
 
     /** @return a {@link FloatBuffer} view of the data pointed to by the {@code points} field. */
-    @NativeType("float *")
-    public FloatBuffer points(int capacity) { return npoints(address(), capacity); }
+    public @NativeType("float *") FloatBuffer points(int capacity) { return npoints(address(), capacity); }
     /** @return the value of the {@code npoints} field. */
     public int npoints() { return nnpoints(address()); }
     /** @return a {@link IntBuffer} view of the data pointed to by the {@code triangles} field. */
-    @NativeType("PAR_SHAPES_T *")
-    public IntBuffer triangles(int capacity) { return ntriangles(address(), capacity); }
+    public @NativeType("PAR_SHAPES_T *") IntBuffer triangles(int capacity) { return ntriangles(address(), capacity); }
     /** @return the value of the {@code ntriangles} field. */
     public int ntriangles() { return nntriangles(address()); }
     /** @return a {@link FloatBuffer} view of the data pointed to by the {@code normals} field. */
-    @NativeType("float *")
-    public @Nullable FloatBuffer normals(int capacity) { return nnormals(address(), capacity); }
+    public @Nullable @NativeType("float *") FloatBuffer normals(int capacity) { return nnormals(address(), capacity); }
     /** @return a {@link FloatBuffer} view of the data pointed to by the {@code tcoords} field. */
-    @NativeType("float *")
-    public @Nullable FloatBuffer tcoords(int capacity) { return ntcoords(address(), capacity); }
+    public @Nullable @NativeType("float *") FloatBuffer tcoords(int capacity) { return ntcoords(address(), capacity); }
 
     // -----------------------------------
 
@@ -133,11 +130,11 @@ public class ParShapesMesh extends Struct<ParShapesMesh> {
 
     /** Unsafe version of {@link #points(int) points}. */
     public static FloatBuffer npoints(long struct, int capacity) { return memFloatBuffer(memGetAddress(struct + ParShapesMesh.POINTS), capacity); }
-    /** Unsafe version of {@link #npoints}. */
+    /** Unsafe version of {@link #npoints() npoints}. */
     public static int nnpoints(long struct) { return memGetInt(struct + ParShapesMesh.NPOINTS); }
     /** Unsafe version of {@link #triangles(int) triangles}. */
     public static IntBuffer ntriangles(long struct, int capacity) { return memIntBuffer(memGetAddress(struct + ParShapesMesh.TRIANGLES), capacity); }
-    /** Unsafe version of {@link #ntriangles}. */
+    /** Unsafe version of {@link #ntriangles() ntriangles}. */
     public static int nntriangles(long struct) { return memGetInt(struct + ParShapesMesh.NTRIANGLES); }
     /** Unsafe version of {@link #normals(int) normals}. */
     public static @Nullable FloatBuffer nnormals(long struct, int capacity) { return memFloatBufferSafe(memGetAddress(struct + ParShapesMesh.NORMALS), capacity); }
@@ -188,21 +185,17 @@ public class ParShapesMesh extends Struct<ParShapesMesh> {
         }
 
         /** @return a {@link FloatBuffer} view of the data pointed to by the {@code points} field. */
-        @NativeType("float *")
-        public FloatBuffer points(int capacity) { return ParShapesMesh.npoints(address(), capacity); }
+        public @NativeType("float *") FloatBuffer points(int capacity) { return ParShapesMesh.npoints(address(), capacity); }
         /** @return the value of the {@code npoints} field. */
         public int npoints() { return ParShapesMesh.nnpoints(address()); }
         /** @return a {@link IntBuffer} view of the data pointed to by the {@code triangles} field. */
-        @NativeType("PAR_SHAPES_T *")
-        public IntBuffer triangles(int capacity) { return ParShapesMesh.ntriangles(address(), capacity); }
+        public @NativeType("PAR_SHAPES_T *") IntBuffer triangles(int capacity) { return ParShapesMesh.ntriangles(address(), capacity); }
         /** @return the value of the {@code ntriangles} field. */
         public int ntriangles() { return ParShapesMesh.nntriangles(address()); }
         /** @return a {@link FloatBuffer} view of the data pointed to by the {@code normals} field. */
-        @NativeType("float *")
-        public @Nullable FloatBuffer normals(int capacity) { return ParShapesMesh.nnormals(address(), capacity); }
+        public @Nullable @NativeType("float *") FloatBuffer normals(int capacity) { return ParShapesMesh.nnormals(address(), capacity); }
         /** @return a {@link FloatBuffer} view of the data pointed to by the {@code tcoords} field. */
-        @NativeType("float *")
-        public @Nullable FloatBuffer tcoords(int capacity) { return ParShapesMesh.ntcoords(address(), capacity); }
+        public @Nullable @NativeType("float *") FloatBuffer tcoords(int capacity) { return ParShapesMesh.ntcoords(address(), capacity); }
 
     }
 

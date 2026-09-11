@@ -14,7 +14,6 @@ import org.lwjgl.system.*;
 
 import static org.lwjgl.system.Checks.*;
 import static org.lwjgl.system.MemoryUtil.*;
-import static org.lwjgl.system.MemoryStack.*;
 
 /**
  * <pre>{@code
@@ -40,7 +39,7 @@ public class LLVMOpInfoSymbol1 extends Struct<LLVMOpInfoSymbol1> implements Nati
         VALUE;
 
     static {
-        Layout layout = __struct(
+        var layout = __struct(
             __member(8),
             __member(POINTER_SIZE),
             __member(8)
@@ -70,24 +69,21 @@ public class LLVMOpInfoSymbol1 extends Struct<LLVMOpInfoSymbol1> implements Nati
      * <p>The created instance holds a strong reference to the container object.</p>
      */
     public LLVMOpInfoSymbol1(ByteBuffer container) {
-        super(memAddress(container), __checkContainer(container, SIZEOF));
+        __checkContainer(container, SIZEOF);
+        super(memAddress(container), container);
     }
 
     @Override
     public int sizeof() { return SIZEOF; }
 
     /** @return the value of the {@code Present} field. */
-    @NativeType("uint64_t")
-    public long Present() { return nPresent(address()); }
+    public @NativeType("uint64_t") long Present() { return nPresent(address()); }
     /** @return a {@link ByteBuffer} view of the null-terminated string pointed to by the {@code Name} field. */
-    @NativeType("char const *")
-    public @Nullable ByteBuffer Name() { return nName(address()); }
+    public @Nullable @NativeType("char const *") ByteBuffer Name() { return nName(address()); }
     /** @return the null-terminated string pointed to by the {@code Name} field. */
-    @NativeType("char const *")
-    public @Nullable String NameString() { return nNameString(address()); }
+    public @Nullable @NativeType("char const *") String NameString() { return nNameString(address()); }
     /** @return the value of the {@code Value} field. */
-    @NativeType("uint64_t")
-    public long Value() { return nValue(address()); }
+    public @NativeType("uint64_t") long Value() { return nValue(address()); }
 
     /** Sets the specified value to the {@code Present} field. */
     public LLVMOpInfoSymbol1 Present(@NativeType("uint64_t") long value) { nPresent(address(), value); return this; }
@@ -105,7 +101,6 @@ public class LLVMOpInfoSymbol1 extends Struct<LLVMOpInfoSymbol1> implements Nati
         Present(Present);
         Name(Name);
         Value(Value);
-
         return this;
     }
 
@@ -135,7 +130,7 @@ public class LLVMOpInfoSymbol1 extends Struct<LLVMOpInfoSymbol1> implements Nati
 
     /** Returns a new {@code LLVMOpInfoSymbol1} instance allocated with {@link BufferUtils}. */
     public static LLVMOpInfoSymbol1 create() {
-        ByteBuffer container = BufferUtils.createByteBuffer(SIZEOF);
+        var container = BufferUtils.createByteBuffer(SIZEOF);
         return new LLVMOpInfoSymbol1(memAddress(container), container);
     }
 
@@ -173,7 +168,7 @@ public class LLVMOpInfoSymbol1 extends Struct<LLVMOpInfoSymbol1> implements Nati
      * @param capacity the buffer capacity
      */
     public static LLVMOpInfoSymbol1.Buffer create(int capacity) {
-        ByteBuffer container = __create(capacity, SIZEOF);
+        var container = __create(capacity, SIZEOF);
         return new Buffer(memAddress(container), container, -1, 0, capacity, capacity);
     }
 
@@ -232,20 +227,22 @@ public class LLVMOpInfoSymbol1 extends Struct<LLVMOpInfoSymbol1> implements Nati
 
     // -----------------------------------
 
-    /** Unsafe version of {@link #Present}. */
+    /** Unsafe version of {@link #Present() Present}. */
     public static long nPresent(long struct) { return memGetLong(struct + LLVMOpInfoSymbol1.PRESENT); }
-    /** Unsafe version of {@link #Name}. */
+    /** Unsafe version of {@link #Name() Name}. */
     public static @Nullable ByteBuffer nName(long struct) { return memByteBufferNT1Safe(memGetAddress(struct + LLVMOpInfoSymbol1.NAME)); }
-    /** Unsafe version of {@link #NameString}. */
+    /** Unsafe version of {@link #NameString() NameString}. */
     public static @Nullable String nNameString(long struct) { return memUTF8Safe(memGetAddress(struct + LLVMOpInfoSymbol1.NAME)); }
-    /** Unsafe version of {@link #Value}. */
+    /** Unsafe version of {@link #Value() Value}. */
     public static long nValue(long struct) { return memGetLong(struct + LLVMOpInfoSymbol1.VALUE); }
 
     /** Unsafe version of {@link #Present(long) Present}. */
     public static void nPresent(long struct, long value) { memPutLong(struct + LLVMOpInfoSymbol1.PRESENT, value); }
     /** Unsafe version of {@link #Name(ByteBuffer) Name}. */
     public static void nName(long struct, @Nullable ByteBuffer value) {
-        if (CHECKS) { checkNT1Safe(value); }
+        if (CHECKS) {
+            checkNT1Safe(value);
+        }
         memPutAddress(struct + LLVMOpInfoSymbol1.NAME, memAddressSafe(value));
     }
     /** Unsafe version of {@link #Value(long) Value}. */
@@ -295,17 +292,13 @@ public class LLVMOpInfoSymbol1 extends Struct<LLVMOpInfoSymbol1> implements Nati
         }
 
         /** @return the value of the {@code Present} field. */
-        @NativeType("uint64_t")
-        public long Present() { return LLVMOpInfoSymbol1.nPresent(address()); }
+        public @NativeType("uint64_t") long Present() { return LLVMOpInfoSymbol1.nPresent(address()); }
         /** @return a {@link ByteBuffer} view of the null-terminated string pointed to by the {@code Name} field. */
-        @NativeType("char const *")
-        public @Nullable ByteBuffer Name() { return LLVMOpInfoSymbol1.nName(address()); }
+        public @Nullable @NativeType("char const *") ByteBuffer Name() { return LLVMOpInfoSymbol1.nName(address()); }
         /** @return the null-terminated string pointed to by the {@code Name} field. */
-        @NativeType("char const *")
-        public @Nullable String NameString() { return LLVMOpInfoSymbol1.nNameString(address()); }
+        public @Nullable @NativeType("char const *") String NameString() { return LLVMOpInfoSymbol1.nNameString(address()); }
         /** @return the value of the {@code Value} field. */
-        @NativeType("uint64_t")
-        public long Value() { return LLVMOpInfoSymbol1.nValue(address()); }
+        public @NativeType("uint64_t") long Value() { return LLVMOpInfoSymbol1.nValue(address()); }
 
         /** Sets the specified value to the {@code Present} field. */
         public LLVMOpInfoSymbol1.Buffer Present(@NativeType("uint64_t") long value) { LLVMOpInfoSymbol1.nPresent(address(), value); return this; }

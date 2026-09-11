@@ -13,7 +13,6 @@ import org.lwjgl.*;
 import org.lwjgl.system.*;
 
 import static org.lwjgl.system.MemoryUtil.*;
-import static org.lwjgl.system.MemoryStack.*;
 
 /**
  * <pre><code>
@@ -40,7 +39,7 @@ public class VkClearAttachment extends Struct<VkClearAttachment> implements Nati
     static {
         VkClearValue.createSafe(NULL);
 
-        Layout layout = __struct(
+        var layout = __struct(
             __member(4),
             __member(4),
             __member(VkClearValue.SIZEOF, VkClearValue.ALIGNOF)
@@ -70,18 +69,17 @@ public class VkClearAttachment extends Struct<VkClearAttachment> implements Nati
      * <p>The created instance holds a strong reference to the container object.</p>
      */
     public VkClearAttachment(ByteBuffer container) {
-        super(memAddress(container), __checkContainer(container, SIZEOF));
+        __checkContainer(container, SIZEOF);
+        super(memAddress(container), container);
     }
 
     @Override
     public int sizeof() { return SIZEOF; }
 
     /** @return the value of the {@code aspectMask} field. */
-    @NativeType("VkImageAspectFlags")
-    public int aspectMask() { return naspectMask(address()); }
+    public @NativeType("VkImageAspectFlags") int aspectMask() { return naspectMask(address()); }
     /** @return the value of the {@code colorAttachment} field. */
-    @NativeType("uint32_t")
-    public int colorAttachment() { return ncolorAttachment(address()); }
+    public @NativeType("uint32_t") int colorAttachment() { return ncolorAttachment(address()); }
     /** @return a {@link VkClearValue} view of the {@code clearValue} field. */
     public VkClearValue clearValue() { return nclearValue(address()); }
 
@@ -103,7 +101,6 @@ public class VkClearAttachment extends Struct<VkClearAttachment> implements Nati
         aspectMask(aspectMask);
         colorAttachment(colorAttachment);
         clearValue(clearValue);
-
         return this;
     }
 
@@ -133,7 +130,7 @@ public class VkClearAttachment extends Struct<VkClearAttachment> implements Nati
 
     /** Returns a new {@code VkClearAttachment} instance allocated with {@link BufferUtils}. */
     public static VkClearAttachment create() {
-        ByteBuffer container = BufferUtils.createByteBuffer(SIZEOF);
+        var container = BufferUtils.createByteBuffer(SIZEOF);
         return new VkClearAttachment(memAddress(container), container);
     }
 
@@ -171,7 +168,7 @@ public class VkClearAttachment extends Struct<VkClearAttachment> implements Nati
      * @param capacity the buffer capacity
      */
     public static VkClearAttachment.Buffer create(int capacity) {
-        ByteBuffer container = __create(capacity, SIZEOF);
+        var container = __create(capacity, SIZEOF);
         return new Buffer(memAddress(container), container, -1, 0, capacity, capacity);
     }
 
@@ -230,11 +227,11 @@ public class VkClearAttachment extends Struct<VkClearAttachment> implements Nati
 
     // -----------------------------------
 
-    /** Unsafe version of {@link #aspectMask}. */
+    /** Unsafe version of {@link #aspectMask() aspectMask}. */
     public static int naspectMask(long struct) { return memGetInt(struct + VkClearAttachment.ASPECTMASK); }
-    /** Unsafe version of {@link #colorAttachment}. */
+    /** Unsafe version of {@link #colorAttachment() colorAttachment}. */
     public static int ncolorAttachment(long struct) { return memGetInt(struct + VkClearAttachment.COLORATTACHMENT); }
-    /** Unsafe version of {@link #clearValue}. */
+    /** Unsafe version of {@link #clearValue() clearValue}. */
     public static VkClearValue nclearValue(long struct) { return VkClearValue.create(struct + VkClearAttachment.CLEARVALUE); }
 
     /** Unsafe version of {@link #aspectMask(int) aspectMask}. */
@@ -288,11 +285,9 @@ public class VkClearAttachment extends Struct<VkClearAttachment> implements Nati
         }
 
         /** @return the value of the {@code aspectMask} field. */
-        @NativeType("VkImageAspectFlags")
-        public int aspectMask() { return VkClearAttachment.naspectMask(address()); }
+        public @NativeType("VkImageAspectFlags") int aspectMask() { return VkClearAttachment.naspectMask(address()); }
         /** @return the value of the {@code colorAttachment} field. */
-        @NativeType("uint32_t")
-        public int colorAttachment() { return VkClearAttachment.ncolorAttachment(address()); }
+        public @NativeType("uint32_t") int colorAttachment() { return VkClearAttachment.ncolorAttachment(address()); }
         /** @return a {@link VkClearValue} view of the {@code clearValue} field. */
         public VkClearValue clearValue() { return VkClearAttachment.nclearValue(address()); }
 

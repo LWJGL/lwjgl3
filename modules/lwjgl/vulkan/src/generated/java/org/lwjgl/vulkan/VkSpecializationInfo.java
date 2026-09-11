@@ -14,7 +14,6 @@ import org.lwjgl.system.*;
 
 import static org.lwjgl.system.Checks.*;
 import static org.lwjgl.system.MemoryUtil.*;
-import static org.lwjgl.system.MemoryStack.*;
 
 /**
  * <pre><code>
@@ -41,7 +40,7 @@ public class VkSpecializationInfo extends Struct<VkSpecializationInfo> implement
         PDATA;
 
     static {
-        Layout layout = __struct(
+        var layout = __struct(
             __member(4),
             __member(POINTER_SIZE),
             __member(POINTER_SIZE),
@@ -73,24 +72,21 @@ public class VkSpecializationInfo extends Struct<VkSpecializationInfo> implement
      * <p>The created instance holds a strong reference to the container object.</p>
      */
     public VkSpecializationInfo(ByteBuffer container) {
-        super(memAddress(container), __checkContainer(container, SIZEOF));
+        __checkContainer(container, SIZEOF);
+        super(memAddress(container), container);
     }
 
     @Override
     public int sizeof() { return SIZEOF; }
 
     /** @return the value of the {@code mapEntryCount} field. */
-    @NativeType("uint32_t")
-    public int mapEntryCount() { return nmapEntryCount(address()); }
+    public @NativeType("uint32_t") int mapEntryCount() { return nmapEntryCount(address()); }
     /** @return a {@link VkSpecializationMapEntry.Buffer} view of the struct array pointed to by the {@code pMapEntries} field. */
-    @NativeType("VkSpecializationMapEntry const *")
-    public VkSpecializationMapEntry.@Nullable Buffer pMapEntries() { return npMapEntries(address()); }
+    public @NativeType("VkSpecializationMapEntry const *") VkSpecializationMapEntry.@Nullable Buffer pMapEntries() { return npMapEntries(address()); }
     /** @return the value of the {@code dataSize} field. */
-    @NativeType("size_t")
-    public long dataSize() { return ndataSize(address()); }
+    public @NativeType("size_t") long dataSize() { return ndataSize(address()); }
     /** @return a {@link ByteBuffer} view of the data pointed to by the {@code pData} field. */
-    @NativeType("void const *")
-    public @Nullable ByteBuffer pData() { return npData(address()); }
+    public @Nullable @NativeType("void const *") ByteBuffer pData() { return npData(address()); }
 
     /** Sets the address of the specified {@link VkSpecializationMapEntry.Buffer} to the {@code pMapEntries} field. */
     public VkSpecializationInfo pMapEntries(@NativeType("VkSpecializationMapEntry const *") VkSpecializationMapEntry.@Nullable Buffer value) { npMapEntries(address(), value); return this; }
@@ -104,7 +100,6 @@ public class VkSpecializationInfo extends Struct<VkSpecializationInfo> implement
     ) {
         pMapEntries(pMapEntries);
         pData(pData);
-
         return this;
     }
 
@@ -134,7 +129,7 @@ public class VkSpecializationInfo extends Struct<VkSpecializationInfo> implement
 
     /** Returns a new {@code VkSpecializationInfo} instance allocated with {@link BufferUtils}. */
     public static VkSpecializationInfo create() {
-        ByteBuffer container = BufferUtils.createByteBuffer(SIZEOF);
+        var container = BufferUtils.createByteBuffer(SIZEOF);
         return new VkSpecializationInfo(memAddress(container), container);
     }
 
@@ -172,7 +167,7 @@ public class VkSpecializationInfo extends Struct<VkSpecializationInfo> implement
      * @param capacity the buffer capacity
      */
     public static VkSpecializationInfo.Buffer create(int capacity) {
-        ByteBuffer container = __create(capacity, SIZEOF);
+        var container = __create(capacity, SIZEOF);
         return new Buffer(memAddress(container), container, -1, 0, capacity, capacity);
     }
 
@@ -231,11 +226,11 @@ public class VkSpecializationInfo extends Struct<VkSpecializationInfo> implement
 
     // -----------------------------------
 
-    /** Unsafe version of {@link #mapEntryCount}. */
+    /** Unsafe version of {@link #mapEntryCount() mapEntryCount}. */
     public static int nmapEntryCount(long struct) { return memGetInt(struct + VkSpecializationInfo.MAPENTRYCOUNT); }
-    /** Unsafe version of {@link #pMapEntries}. */
+    /** Unsafe version of {@link #pMapEntries() pMapEntries}. */
     public static VkSpecializationMapEntry.@Nullable Buffer npMapEntries(long struct) { return VkSpecializationMapEntry.createSafe(memGetAddress(struct + VkSpecializationInfo.PMAPENTRIES), nmapEntryCount(struct)); }
-    /** Unsafe version of {@link #dataSize}. */
+    /** Unsafe version of {@link #dataSize() dataSize}. */
     public static long ndataSize(long struct) { return memGetAddress(struct + VkSpecializationInfo.DATASIZE); }
     /** Unsafe version of {@link #pData() pData}. */
     public static @Nullable ByteBuffer npData(long struct) { return memByteBufferSafe(memGetAddress(struct + VkSpecializationInfo.PDATA), (int)ndataSize(struct)); }
@@ -243,11 +238,17 @@ public class VkSpecializationInfo extends Struct<VkSpecializationInfo> implement
     /** Sets the specified value to the {@code mapEntryCount} field of the specified {@code struct}. */
     public static void nmapEntryCount(long struct, int value) { memPutInt(struct + VkSpecializationInfo.MAPENTRYCOUNT, value); }
     /** Unsafe version of {@link #pMapEntries(VkSpecializationMapEntry.Buffer) pMapEntries}. */
-    public static void npMapEntries(long struct, VkSpecializationMapEntry.@Nullable Buffer value) { memPutAddress(struct + VkSpecializationInfo.PMAPENTRIES, memAddressSafe(value)); nmapEntryCount(struct, value == null ? 0 : value.remaining()); }
+    public static void npMapEntries(long struct, VkSpecializationMapEntry.@Nullable Buffer value) {
+        memPutAddress(struct + VkSpecializationInfo.PMAPENTRIES, memAddressSafe(value));
+        nmapEntryCount(struct, value == null ? 0 : value.remaining());
+    }
     /** Sets the specified value to the {@code dataSize} field of the specified {@code struct}. */
     public static void ndataSize(long struct, long value) { memPutAddress(struct + VkSpecializationInfo.DATASIZE, value); }
     /** Unsafe version of {@link #pData(ByteBuffer) pData}. */
-    public static void npData(long struct, @Nullable ByteBuffer value) { memPutAddress(struct + VkSpecializationInfo.PDATA, memAddressSafe(value)); ndataSize(struct, value == null ? 0 : value.remaining()); }
+    public static void npData(long struct, @Nullable ByteBuffer value) {
+        memPutAddress(struct + VkSpecializationInfo.PDATA, memAddressSafe(value));
+        ndataSize(struct, value == null ? 0 : value.remaining());
+    }
 
     /**
      * Validates pointer members that should not be {@code NULL}.
@@ -307,17 +308,13 @@ public class VkSpecializationInfo extends Struct<VkSpecializationInfo> implement
         }
 
         /** @return the value of the {@code mapEntryCount} field. */
-        @NativeType("uint32_t")
-        public int mapEntryCount() { return VkSpecializationInfo.nmapEntryCount(address()); }
+        public @NativeType("uint32_t") int mapEntryCount() { return VkSpecializationInfo.nmapEntryCount(address()); }
         /** @return a {@link VkSpecializationMapEntry.Buffer} view of the struct array pointed to by the {@code pMapEntries} field. */
-        @NativeType("VkSpecializationMapEntry const *")
-        public VkSpecializationMapEntry.@Nullable Buffer pMapEntries() { return VkSpecializationInfo.npMapEntries(address()); }
+        public @NativeType("VkSpecializationMapEntry const *") VkSpecializationMapEntry.@Nullable Buffer pMapEntries() { return VkSpecializationInfo.npMapEntries(address()); }
         /** @return the value of the {@code dataSize} field. */
-        @NativeType("size_t")
-        public long dataSize() { return VkSpecializationInfo.ndataSize(address()); }
+        public @NativeType("size_t") long dataSize() { return VkSpecializationInfo.ndataSize(address()); }
         /** @return a {@link ByteBuffer} view of the data pointed to by the {@code pData} field. */
-        @NativeType("void const *")
-        public @Nullable ByteBuffer pData() { return VkSpecializationInfo.npData(address()); }
+        public @Nullable @NativeType("void const *") ByteBuffer pData() { return VkSpecializationInfo.npData(address()); }
 
         /** Sets the address of the specified {@link VkSpecializationMapEntry.Buffer} to the {@code pMapEntries} field. */
         public VkSpecializationInfo.Buffer pMapEntries(@NativeType("VkSpecializationMapEntry const *") VkSpecializationMapEntry.@Nullable Buffer value) { VkSpecializationInfo.npMapEntries(address(), value); return this; }

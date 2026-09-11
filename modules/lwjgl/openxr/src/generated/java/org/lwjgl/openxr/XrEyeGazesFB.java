@@ -12,11 +12,9 @@ import java.nio.*;
 import org.lwjgl.*;
 import org.lwjgl.system.*;
 
+import static org.lwjgl.openxr.FBEyeTrackingSocial.*;
 import static org.lwjgl.system.Checks.*;
 import static org.lwjgl.system.MemoryUtil.*;
-import static org.lwjgl.system.MemoryStack.*;
-
-import static org.lwjgl.openxr.FBEyeTrackingSocial.*;
 
 /**
  * <pre><code>
@@ -45,7 +43,7 @@ public class XrEyeGazesFB extends Struct<XrEyeGazesFB> implements NativeResource
     static {
         XrEyeGazeFB.createSafe(NULL);
 
-        Layout layout = __struct(
+        var layout = __struct(
             __member(4),
             __member(POINTER_SIZE),
             __array(XrEyeGazeFB.SIZEOF, XrEyeGazeFB.ALIGNOF, XR_EYE_POSITION_COUNT_FB),
@@ -77,26 +75,23 @@ public class XrEyeGazesFB extends Struct<XrEyeGazesFB> implements NativeResource
      * <p>The created instance holds a strong reference to the container object.</p>
      */
     public XrEyeGazesFB(ByteBuffer container) {
-        super(memAddress(container), __checkContainer(container, SIZEOF));
+        __checkContainer(container, SIZEOF);
+        super(memAddress(container), container);
     }
 
     @Override
     public int sizeof() { return SIZEOF; }
 
     /** @return the value of the {@code type} field. */
-    @NativeType("XrStructureType")
-    public int type() { return ntype(address()); }
+    public @NativeType("XrStructureType") int type() { return ntype(address()); }
     /** @return the value of the {@code next} field. */
-    @NativeType("void *")
-    public long next() { return nnext(address()); }
+    public @NativeType("void *") long next() { return nnext(address()); }
     /** @return a {@link XrEyeGazeFB}.Buffer view of the {@code gaze} field. */
-    @NativeType("XrEyeGazeFB[XR_EYE_POSITION_COUNT_FB]")
-    public XrEyeGazeFB.Buffer gaze() { return ngaze(address()); }
+    public @NativeType("XrEyeGazeFB[XR_EYE_POSITION_COUNT_FB]") XrEyeGazeFB.Buffer gaze() { return ngaze(address()); }
     /** @return a {@link XrEyeGazeFB} view of the struct at the specified index of the {@code gaze} field. */
     public XrEyeGazeFB gaze(int index) { return ngaze(address(), index); }
     /** @return the value of the {@code time} field. */
-    @NativeType("XrTime")
-    public long time() { return ntime(address()); }
+    public @NativeType("XrTime") long time() { return ntime(address()); }
 
     /** Sets the specified value to the {@code type} field. */
     public XrEyeGazesFB type(@NativeType("XrStructureType") int value) { ntype(address(), value); return this; }
@@ -126,7 +121,6 @@ public class XrEyeGazesFB extends Struct<XrEyeGazesFB> implements NativeResource
         next(next);
         gaze(gaze);
         time(time);
-
         return this;
     }
 
@@ -156,7 +150,7 @@ public class XrEyeGazesFB extends Struct<XrEyeGazesFB> implements NativeResource
 
     /** Returns a new {@code XrEyeGazesFB} instance allocated with {@link BufferUtils}. */
     public static XrEyeGazesFB create() {
-        ByteBuffer container = BufferUtils.createByteBuffer(SIZEOF);
+        var container = BufferUtils.createByteBuffer(SIZEOF);
         return new XrEyeGazesFB(memAddress(container), container);
     }
 
@@ -194,7 +188,7 @@ public class XrEyeGazesFB extends Struct<XrEyeGazesFB> implements NativeResource
      * @param capacity the buffer capacity
      */
     public static XrEyeGazesFB.Buffer create(int capacity) {
-        ByteBuffer container = __create(capacity, SIZEOF);
+        var container = __create(capacity, SIZEOF);
         return new Buffer(memAddress(container), container, -1, 0, capacity, capacity);
     }
 
@@ -253,17 +247,15 @@ public class XrEyeGazesFB extends Struct<XrEyeGazesFB> implements NativeResource
 
     // -----------------------------------
 
-    /** Unsafe version of {@link #type}. */
+    /** Unsafe version of {@link #type() type}. */
     public static int ntype(long struct) { return memGetInt(struct + XrEyeGazesFB.TYPE); }
-    /** Unsafe version of {@link #next}. */
+    /** Unsafe version of {@link #next() next}. */
     public static long nnext(long struct) { return memGetAddress(struct + XrEyeGazesFB.NEXT); }
-    /** Unsafe version of {@link #gaze}. */
+    /** Unsafe version of {@link #gaze() gaze}. */
     public static XrEyeGazeFB.Buffer ngaze(long struct) { return XrEyeGazeFB.create(struct + XrEyeGazesFB.GAZE, XR_EYE_POSITION_COUNT_FB); }
     /** Unsafe version of {@link #gaze(int) gaze}. */
-    public static XrEyeGazeFB ngaze(long struct, int index) {
-        return XrEyeGazeFB.create(struct + XrEyeGazesFB.GAZE + check(index, XR_EYE_POSITION_COUNT_FB) * XrEyeGazeFB.SIZEOF);
-    }
-    /** Unsafe version of {@link #time}. */
+    public static XrEyeGazeFB ngaze(long struct, int index) { return XrEyeGazeFB.create(struct + XrEyeGazesFB.GAZE + check(index, XR_EYE_POSITION_COUNT_FB) * XrEyeGazeFB.SIZEOF); }
+    /** Unsafe version of {@link #time() time}. */
     public static long ntime(long struct) { return memGetLong(struct + XrEyeGazesFB.TIME); }
 
     /** Unsafe version of {@link #type(int) type}. */
@@ -272,13 +264,13 @@ public class XrEyeGazesFB extends Struct<XrEyeGazesFB> implements NativeResource
     public static void nnext(long struct, long value) { memPutAddress(struct + XrEyeGazesFB.NEXT, value); }
     /** Unsafe version of {@link #gaze(XrEyeGazeFB.Buffer) gaze}. */
     public static void ngaze(long struct, XrEyeGazeFB.Buffer value) {
-        if (CHECKS) { checkGT(value, XR_EYE_POSITION_COUNT_FB); }
+        if (CHECKS) {
+            checkGT(value, XR_EYE_POSITION_COUNT_FB);
+        }
         memCopy(value.address(), struct + XrEyeGazesFB.GAZE, value.remaining() * XrEyeGazeFB.SIZEOF);
     }
     /** Unsafe version of {@link #gaze(int, XrEyeGazeFB) gaze}. */
-    public static void ngaze(long struct, int index, XrEyeGazeFB value) {
-        memCopy(value.address(), struct + XrEyeGazesFB.GAZE + check(index, XR_EYE_POSITION_COUNT_FB) * XrEyeGazeFB.SIZEOF, XrEyeGazeFB.SIZEOF);
-    }
+    public static void ngaze(long struct, int index, XrEyeGazeFB value) { memCopy(value.address(), struct + XrEyeGazesFB.GAZE + check(index, XR_EYE_POSITION_COUNT_FB) * XrEyeGazeFB.SIZEOF, XrEyeGazeFB.SIZEOF); }
     /** Unsafe version of {@link #time(long) time}. */
     public static void ntime(long struct, long value) { memPutLong(struct + XrEyeGazesFB.TIME, value); }
 
@@ -326,19 +318,15 @@ public class XrEyeGazesFB extends Struct<XrEyeGazesFB> implements NativeResource
         }
 
         /** @return the value of the {@code type} field. */
-        @NativeType("XrStructureType")
-        public int type() { return XrEyeGazesFB.ntype(address()); }
+        public @NativeType("XrStructureType") int type() { return XrEyeGazesFB.ntype(address()); }
         /** @return the value of the {@code next} field. */
-        @NativeType("void *")
-        public long next() { return XrEyeGazesFB.nnext(address()); }
+        public @NativeType("void *") long next() { return XrEyeGazesFB.nnext(address()); }
         /** @return a {@link XrEyeGazeFB}.Buffer view of the {@code gaze} field. */
-        @NativeType("XrEyeGazeFB[XR_EYE_POSITION_COUNT_FB]")
-        public XrEyeGazeFB.Buffer gaze() { return XrEyeGazesFB.ngaze(address()); }
+        public @NativeType("XrEyeGazeFB[XR_EYE_POSITION_COUNT_FB]") XrEyeGazeFB.Buffer gaze() { return XrEyeGazesFB.ngaze(address()); }
         /** @return a {@link XrEyeGazeFB} view of the struct at the specified index of the {@code gaze} field. */
         public XrEyeGazeFB gaze(int index) { return XrEyeGazesFB.ngaze(address(), index); }
         /** @return the value of the {@code time} field. */
-        @NativeType("XrTime")
-        public long time() { return XrEyeGazesFB.ntime(address()); }
+        public @NativeType("XrTime") long time() { return XrEyeGazesFB.ntime(address()); }
 
         /** Sets the specified value to the {@code type} field. */
         public XrEyeGazesFB.Buffer type(@NativeType("XrStructureType") int value) { XrEyeGazesFB.ntype(address(), value); return this; }

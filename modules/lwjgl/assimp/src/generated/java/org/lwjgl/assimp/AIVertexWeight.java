@@ -13,7 +13,6 @@ import org.lwjgl.*;
 import org.lwjgl.system.*;
 
 import static org.lwjgl.system.MemoryUtil.*;
-import static org.lwjgl.system.MemoryStack.*;
 
 /**
  * <pre>{@code
@@ -37,7 +36,7 @@ public class AIVertexWeight extends Struct<AIVertexWeight> implements NativeReso
         MWEIGHT;
 
     static {
-        Layout layout = __struct(
+        var layout = __struct(
             __member(4),
             __member(4)
         );
@@ -65,15 +64,15 @@ public class AIVertexWeight extends Struct<AIVertexWeight> implements NativeReso
      * <p>The created instance holds a strong reference to the container object.</p>
      */
     public AIVertexWeight(ByteBuffer container) {
-        super(memAddress(container), __checkContainer(container, SIZEOF));
+        __checkContainer(container, SIZEOF);
+        super(memAddress(container), container);
     }
 
     @Override
     public int sizeof() { return SIZEOF; }
 
     /** @return the value of the {@code mVertexId} field. */
-    @NativeType("unsigned int")
-    public int mVertexId() { return nmVertexId(address()); }
+    public @NativeType("unsigned int") int mVertexId() { return nmVertexId(address()); }
     /** @return the value of the {@code mWeight} field. */
     public float mWeight() { return nmWeight(address()); }
 
@@ -89,7 +88,6 @@ public class AIVertexWeight extends Struct<AIVertexWeight> implements NativeReso
     ) {
         mVertexId(mVertexId);
         mWeight(mWeight);
-
         return this;
     }
 
@@ -119,7 +117,7 @@ public class AIVertexWeight extends Struct<AIVertexWeight> implements NativeReso
 
     /** Returns a new {@code AIVertexWeight} instance allocated with {@link BufferUtils}. */
     public static AIVertexWeight create() {
-        ByteBuffer container = BufferUtils.createByteBuffer(SIZEOF);
+        var container = BufferUtils.createByteBuffer(SIZEOF);
         return new AIVertexWeight(memAddress(container), container);
     }
 
@@ -157,7 +155,7 @@ public class AIVertexWeight extends Struct<AIVertexWeight> implements NativeReso
      * @param capacity the buffer capacity
      */
     public static AIVertexWeight.Buffer create(int capacity) {
-        ByteBuffer container = __create(capacity, SIZEOF);
+        var container = __create(capacity, SIZEOF);
         return new Buffer(memAddress(container), container, -1, 0, capacity, capacity);
     }
 
@@ -216,9 +214,9 @@ public class AIVertexWeight extends Struct<AIVertexWeight> implements NativeReso
 
     // -----------------------------------
 
-    /** Unsafe version of {@link #mVertexId}. */
+    /** Unsafe version of {@link #mVertexId() mVertexId}. */
     public static int nmVertexId(long struct) { return memGetInt(struct + AIVertexWeight.MVERTEXID); }
-    /** Unsafe version of {@link #mWeight}. */
+    /** Unsafe version of {@link #mWeight() mWeight}. */
     public static float nmWeight(long struct) { return memGetFloat(struct + AIVertexWeight.MWEIGHT); }
 
     /** Unsafe version of {@link #mVertexId(int) mVertexId}. */
@@ -270,8 +268,7 @@ public class AIVertexWeight extends Struct<AIVertexWeight> implements NativeReso
         }
 
         /** @return the value of the {@code mVertexId} field. */
-        @NativeType("unsigned int")
-        public int mVertexId() { return AIVertexWeight.nmVertexId(address()); }
+        public @NativeType("unsigned int") int mVertexId() { return AIVertexWeight.nmVertexId(address()); }
         /** @return the value of the {@code mWeight} field. */
         public float mWeight() { return AIVertexWeight.nmWeight(address()); }
 

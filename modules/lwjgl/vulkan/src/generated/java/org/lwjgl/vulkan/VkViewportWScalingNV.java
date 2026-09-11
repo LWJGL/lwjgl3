@@ -13,7 +13,6 @@ import org.lwjgl.*;
 import org.lwjgl.system.*;
 
 import static org.lwjgl.system.MemoryUtil.*;
-import static org.lwjgl.system.MemoryStack.*;
 
 /**
  * <pre>{@code
@@ -36,7 +35,7 @@ public class VkViewportWScalingNV extends Struct<VkViewportWScalingNV> implement
         YCOEFF;
 
     static {
-        Layout layout = __struct(
+        var layout = __struct(
             __member(4),
             __member(4)
         );
@@ -64,7 +63,8 @@ public class VkViewportWScalingNV extends Struct<VkViewportWScalingNV> implement
      * <p>The created instance holds a strong reference to the container object.</p>
      */
     public VkViewportWScalingNV(ByteBuffer container) {
-        super(memAddress(container), __checkContainer(container, SIZEOF));
+        __checkContainer(container, SIZEOF);
+        super(memAddress(container), container);
     }
 
     @Override
@@ -87,7 +87,6 @@ public class VkViewportWScalingNV extends Struct<VkViewportWScalingNV> implement
     ) {
         xcoeff(xcoeff);
         ycoeff(ycoeff);
-
         return this;
     }
 
@@ -117,7 +116,7 @@ public class VkViewportWScalingNV extends Struct<VkViewportWScalingNV> implement
 
     /** Returns a new {@code VkViewportWScalingNV} instance allocated with {@link BufferUtils}. */
     public static VkViewportWScalingNV create() {
-        ByteBuffer container = BufferUtils.createByteBuffer(SIZEOF);
+        var container = BufferUtils.createByteBuffer(SIZEOF);
         return new VkViewportWScalingNV(memAddress(container), container);
     }
 
@@ -155,7 +154,7 @@ public class VkViewportWScalingNV extends Struct<VkViewportWScalingNV> implement
      * @param capacity the buffer capacity
      */
     public static VkViewportWScalingNV.Buffer create(int capacity) {
-        ByteBuffer container = __create(capacity, SIZEOF);
+        var container = __create(capacity, SIZEOF);
         return new Buffer(memAddress(container), container, -1, 0, capacity, capacity);
     }
 
@@ -214,9 +213,9 @@ public class VkViewportWScalingNV extends Struct<VkViewportWScalingNV> implement
 
     // -----------------------------------
 
-    /** Unsafe version of {@link #xcoeff}. */
+    /** Unsafe version of {@link #xcoeff() xcoeff}. */
     public static float nxcoeff(long struct) { return memGetFloat(struct + VkViewportWScalingNV.XCOEFF); }
-    /** Unsafe version of {@link #ycoeff}. */
+    /** Unsafe version of {@link #ycoeff() ycoeff}. */
     public static float nycoeff(long struct) { return memGetFloat(struct + VkViewportWScalingNV.YCOEFF); }
 
     /** Unsafe version of {@link #xcoeff(float) xcoeff}. */

@@ -7,15 +7,25 @@ package org.lwjgl.egl;
 
 import org.jspecify.annotations.*;
 
+import java.lang.foreign.*;
 import java.nio.*;
 
 import org.lwjgl.system.*;
+import org.lwjgl.system.ffm.*;
 
 import static org.lwjgl.system.Checks.*;
-import static org.lwjgl.system.JNI.*;
 import static org.lwjgl.system.MemoryUtil.*;
+import static org.lwjgl.system.ffm.FFM.*;
 
 public class ANDROIDCreateNativeClientBuffer {
+
+    public static final Binding $ = ffmGenerate(Binding.class, EGL.LIBRARY_CONFIG);
+
+    @FFMFunctionAddress
+    @FFMPrefix("egl")
+    public interface Binding {
+        @FFMPointer long CreateNativeClientBufferANDROID(MemorySegment __functionAddress, @FFMNullable @FFMPointer long attrib_list);
+    }
 
     public static final int EGL_NATIVE_BUFFER_USAGE_ANDROID = 0x3143;
 
@@ -32,31 +42,16 @@ public class ANDROIDCreateNativeClientBuffer {
 
     /** {@code EGLClientBuffer eglCreateNativeClientBufferANDROID(EGLint const * attrib_list)} */
     public static long neglCreateNativeClientBufferANDROID(long attrib_list) {
-        long __functionAddress = EGL.getCapabilities().eglCreateNativeClientBufferANDROID;
-        if (CHECKS) {
-            check(__functionAddress);
-        }
-        return callPP(attrib_list, __functionAddress);
+        var __functionAddress = EGL.getCapabilities().eglCreateNativeClientBufferANDROID;
+        return $.CreateNativeClientBufferANDROID(__functionAddress, attrib_list);
     }
 
     /** {@code EGLClientBuffer eglCreateNativeClientBufferANDROID(EGLint const * attrib_list)} */
-    @NativeType("EGLClientBuffer")
-    public static long eglCreateNativeClientBufferANDROID(@NativeType("EGLint const *") @Nullable IntBuffer attrib_list) {
+    public static @NativeType("EGLClientBuffer") long eglCreateNativeClientBufferANDROID(@Nullable @NativeType("EGLint const *") IntBuffer attrib_list) {
         if (CHECKS) {
             checkNTSafe(attrib_list, EGL10.EGL_NONE);
         }
         return neglCreateNativeClientBufferANDROID(memAddressSafe(attrib_list));
-    }
-
-    /** {@code EGLClientBuffer eglCreateNativeClientBufferANDROID(EGLint const * attrib_list)} */
-    @NativeType("EGLClientBuffer")
-    public static long eglCreateNativeClientBufferANDROID(@NativeType("EGLint const *") int @Nullable [] attrib_list) {
-        long __functionAddress = EGL.getCapabilities().eglCreateNativeClientBufferANDROID;
-        if (CHECKS) {
-            check(__functionAddress);
-            checkNTSafe(attrib_list, EGL10.EGL_NONE);
-        }
-        return callPP(attrib_list, __functionAddress);
     }
 
 }

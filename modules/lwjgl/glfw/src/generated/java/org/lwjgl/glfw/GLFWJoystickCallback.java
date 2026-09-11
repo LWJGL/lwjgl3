@@ -8,47 +8,36 @@ package org.lwjgl.glfw;
 import org.jspecify.annotations.*;
 
 import org.lwjgl.system.*;
-
-import static org.lwjgl.system.MemoryUtil.*;
+import org.lwjgl.system.ffm.*;
 
 import static org.lwjgl.glfw.GLFW.*;
+import static org.lwjgl.system.MemoryUtil.*;
+import static org.lwjgl.system.ffm.FFM.*;
 
 /** Callback function: {@link #invoke GLFWjoystickfun} */
-public abstract class GLFWJoystickCallback extends Callback implements GLFWJoystickCallbackI {
+@FunctionalInterface
+@NativeType("GLFWjoystickfun")
+public interface GLFWJoystickCallback extends Callback {
 
-    /**
-     * Creates a {@code GLFWJoystickCallback} instance from the specified function pointer.
-     *
-     * @return the new {@code GLFWJoystickCallback}
-     */
-    public static GLFWJoystickCallback create(long functionPointer) { return create(Callback.get(functionPointer), functionPointer); }
+    UpcallBinder<GLFWJoystickCallback> $ = ffmUpcall(GLFWJoystickCallback.class, GLFW.LazyInit.BINDER_CONFIG);
+
+    @Override
+    default UpcallBinder<GLFWJoystickCallback> binder() { return $; }
+
+    /** Creates a {@code GLFWJoystickCallback} instance from the specified function pointer. */
+    static GLFWJoystickCallback create(long functionPointer) { return $.container(Upcalls.get(functionPointer), functionPointer); }
 
     /** Like {@link #create(long) create}, but returns {@code null} if {@code functionPointer} is {@code NULL}. */
-    public static @Nullable GLFWJoystickCallback createSafe(long functionPointer) { return functionPointer == NULL ? null : create(functionPointer); }
+    static @Nullable GLFWJoystickCallback createSafe(long functionPointer) { return functionPointer == NULL ? null : create(functionPointer); }
 
-    /** Creates a {@code GLFWJoystickCallback} instance that delegates to the specified {@code GLFWJoystickCallbackI} instance. */
-    public static GLFWJoystickCallback create(GLFWJoystickCallbackI instance) { return create(instance, instance.address()); }
+    /** Creates a {@code GLFWJoystickCallback} instance that delegates to the specified callback. */
+    static GLFWJoystickCallback create(GLFWJoystickCallback instance) { return $.container(instance, instance.address()); }
 
-    private static GLFWJoystickCallback create(GLFWJoystickCallbackI instance, long functionPointer) {
-        return instance instanceof GLFWJoystickCallback
-            ? (GLFWJoystickCallback)instance
-            : new GLFWJoystickCallback(functionPointer) {
-                @Override public void invoke(int jid, int event) {
-                    instance.invoke(jid, event);
-                }
-            };
-    }
-
-    protected GLFWJoystickCallback() {
-        super(DESCRIPTOR);
-    }
-
-    GLFWJoystickCallback(long functionPointer) {
-        super(functionPointer);
-    }
+    /** {@code void (* GLFWjoystickfun) (int jid, int event)} */
+    void invoke(int jid, int event);
 
     /** See {@link GLFW#glfwSetJoystickCallback SetJoystickCallback}. */
-    public GLFWJoystickCallback set() {
+    default GLFWJoystickCallback set() {
         glfwSetJoystickCallback(this);
         return this;
     }

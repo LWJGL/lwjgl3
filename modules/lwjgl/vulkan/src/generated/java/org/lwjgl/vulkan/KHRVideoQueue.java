@@ -7,15 +7,36 @@ package org.lwjgl.vulkan;
 
 import org.jspecify.annotations.*;
 
+import java.lang.foreign.*;
 import java.nio.*;
 
 import org.lwjgl.system.*;
+import org.lwjgl.system.ffm.*;
 
 import static org.lwjgl.system.Checks.*;
-import static org.lwjgl.system.JNI.*;
 import static org.lwjgl.system.MemoryUtil.*;
+import static org.lwjgl.system.ffm.FFM.*;
 
 public class KHRVideoQueue {
+
+    public static final Binding $ = ffmGenerate(Binding.class, VK.LIBRARY_CONFIG);
+
+    @FFMFunctionAddress
+    @FFMPrefix("vk")
+    public interface Binding {
+        int GetPhysicalDeviceVideoCapabilitiesKHR(MemorySegment __functionAddress, @FFMPointer long physicalDevice, @FFMPointer long pVideoProfile, @FFMPointer long pCapabilities);
+        int GetPhysicalDeviceVideoFormatPropertiesKHR(MemorySegment __functionAddress, @FFMPointer long physicalDevice, @FFMPointer long pVideoFormatInfo, @FFMPointer long pVideoFormatPropertyCount, @FFMNullable @FFMPointer long pVideoFormatProperties);
+        int CreateVideoSessionKHR(MemorySegment __functionAddress, @FFMPointer long device, @FFMPointer long pCreateInfo, @FFMNullable @FFMPointer long pAllocator, @FFMPointer long pVideoSession);
+        void DestroyVideoSessionKHR(MemorySegment __functionAddress, @FFMPointer long device, long videoSession, @FFMNullable @FFMPointer long pAllocator);
+        int GetVideoSessionMemoryRequirementsKHR(MemorySegment __functionAddress, @FFMPointer long device, long videoSession, @FFMPointer long pMemoryRequirementsCount, @FFMNullable @FFMPointer long pMemoryRequirements);
+        int BindVideoSessionMemoryKHR(MemorySegment __functionAddress, @FFMPointer long device, long videoSession, @FFMUnsigned int bindSessionMemoryInfoCount, @FFMPointer long pBindSessionMemoryInfos);
+        int CreateVideoSessionParametersKHR(MemorySegment __functionAddress, @FFMPointer long device, @FFMPointer long pCreateInfo, @FFMNullable @FFMPointer long pAllocator, @FFMPointer long pVideoSessionParameters);
+        int UpdateVideoSessionParametersKHR(MemorySegment __functionAddress, @FFMPointer long device, long videoSessionParameters, @FFMPointer long pUpdateInfo);
+        void DestroyVideoSessionParametersKHR(MemorySegment __functionAddress, @FFMPointer long device, long videoSessionParameters, @FFMNullable @FFMPointer long pAllocator);
+        void CmdBeginVideoCodingKHR(MemorySegment __functionAddress, @FFMPointer long commandBuffer, @FFMPointer long pBeginInfo);
+        void CmdEndVideoCodingKHR(MemorySegment __functionAddress, @FFMPointer long commandBuffer, @FFMPointer long pEndCodingInfo);
+        void CmdControlVideoCodingKHR(MemorySegment __functionAddress, @FFMPointer long commandBuffer, @FFMPointer long pCodingControlInfo);
+    }
 
     public static final int VK_KHR_VIDEO_QUEUE_SPEC_VERSION = 8;
 
@@ -92,16 +113,12 @@ public class KHRVideoQueue {
 
     /** {@code VkResult vkGetPhysicalDeviceVideoCapabilitiesKHR(VkPhysicalDevice physicalDevice, VkVideoProfileInfoKHR const * pVideoProfile, VkVideoCapabilitiesKHR * pCapabilities)} */
     public static int nvkGetPhysicalDeviceVideoCapabilitiesKHR(VkPhysicalDevice physicalDevice, long pVideoProfile, long pCapabilities) {
-        long __functionAddress = physicalDevice.getCapabilities().vkGetPhysicalDeviceVideoCapabilitiesKHR;
-        if (CHECKS) {
-            check(__functionAddress);
-        }
-        return callPPPI(physicalDevice.address(), pVideoProfile, pCapabilities, __functionAddress);
+        var __functionAddress = physicalDevice.capabilities().vkGetPhysicalDeviceVideoCapabilitiesKHR;
+        return $.GetPhysicalDeviceVideoCapabilitiesKHR(__functionAddress, physicalDevice.address(), pVideoProfile, pCapabilities);
     }
 
     /** {@code VkResult vkGetPhysicalDeviceVideoCapabilitiesKHR(VkPhysicalDevice physicalDevice, VkVideoProfileInfoKHR const * pVideoProfile, VkVideoCapabilitiesKHR * pCapabilities)} */
-    @NativeType("VkResult")
-    public static int vkGetPhysicalDeviceVideoCapabilitiesKHR(VkPhysicalDevice physicalDevice, @NativeType("VkVideoProfileInfoKHR const *") VkVideoProfileInfoKHR pVideoProfile, @NativeType("VkVideoCapabilitiesKHR *") VkVideoCapabilitiesKHR pCapabilities) {
+    public static @NativeType("VkResult") int vkGetPhysicalDeviceVideoCapabilitiesKHR(VkPhysicalDevice physicalDevice, @NativeType("VkVideoProfileInfoKHR const *") VkVideoProfileInfoKHR pVideoProfile, @NativeType("VkVideoCapabilitiesKHR *") VkVideoCapabilitiesKHR pCapabilities) {
         return nvkGetPhysicalDeviceVideoCapabilitiesKHR(physicalDevice, pVideoProfile.address(), pCapabilities.address());
     }
 
@@ -109,16 +126,12 @@ public class KHRVideoQueue {
 
     /** {@code VkResult vkGetPhysicalDeviceVideoFormatPropertiesKHR(VkPhysicalDevice physicalDevice, VkPhysicalDeviceVideoFormatInfoKHR const * pVideoFormatInfo, uint32_t * pVideoFormatPropertyCount, VkVideoFormatPropertiesKHR * pVideoFormatProperties)} */
     public static int nvkGetPhysicalDeviceVideoFormatPropertiesKHR(VkPhysicalDevice physicalDevice, long pVideoFormatInfo, long pVideoFormatPropertyCount, long pVideoFormatProperties) {
-        long __functionAddress = physicalDevice.getCapabilities().vkGetPhysicalDeviceVideoFormatPropertiesKHR;
-        if (CHECKS) {
-            check(__functionAddress);
-        }
-        return callPPPPI(physicalDevice.address(), pVideoFormatInfo, pVideoFormatPropertyCount, pVideoFormatProperties, __functionAddress);
+        var __functionAddress = physicalDevice.capabilities().vkGetPhysicalDeviceVideoFormatPropertiesKHR;
+        return $.GetPhysicalDeviceVideoFormatPropertiesKHR(__functionAddress, physicalDevice.address(), pVideoFormatInfo, pVideoFormatPropertyCount, pVideoFormatProperties);
     }
 
     /** {@code VkResult vkGetPhysicalDeviceVideoFormatPropertiesKHR(VkPhysicalDevice physicalDevice, VkPhysicalDeviceVideoFormatInfoKHR const * pVideoFormatInfo, uint32_t * pVideoFormatPropertyCount, VkVideoFormatPropertiesKHR * pVideoFormatProperties)} */
-    @NativeType("VkResult")
-    public static int vkGetPhysicalDeviceVideoFormatPropertiesKHR(VkPhysicalDevice physicalDevice, @NativeType("VkPhysicalDeviceVideoFormatInfoKHR const *") VkPhysicalDeviceVideoFormatInfoKHR pVideoFormatInfo, @NativeType("uint32_t *") IntBuffer pVideoFormatPropertyCount, @NativeType("VkVideoFormatPropertiesKHR *") VkVideoFormatPropertiesKHR.@Nullable Buffer pVideoFormatProperties) {
+    public static @NativeType("VkResult") int vkGetPhysicalDeviceVideoFormatPropertiesKHR(VkPhysicalDevice physicalDevice, @NativeType("VkPhysicalDeviceVideoFormatInfoKHR const *") VkPhysicalDeviceVideoFormatInfoKHR pVideoFormatInfo, @NativeType("uint32_t *") IntBuffer pVideoFormatPropertyCount, @NativeType("VkVideoFormatPropertiesKHR *") VkVideoFormatPropertiesKHR.@Nullable Buffer pVideoFormatProperties) {
         if (CHECKS) {
             check(pVideoFormatPropertyCount, 1);
             checkSafe(pVideoFormatProperties, pVideoFormatPropertyCount.get(pVideoFormatPropertyCount.position()));
@@ -130,17 +143,15 @@ public class KHRVideoQueue {
 
     /** {@code VkResult vkCreateVideoSessionKHR(VkDevice device, VkVideoSessionCreateInfoKHR const * pCreateInfo, VkAllocationCallbacks const * pAllocator, VkVideoSessionKHR * pVideoSession)} */
     public static int nvkCreateVideoSessionKHR(VkDevice device, long pCreateInfo, long pAllocator, long pVideoSession) {
-        long __functionAddress = device.getCapabilities().vkCreateVideoSessionKHR;
+        var __functionAddress = device.capabilities().vkCreateVideoSessionKHR;
         if (CHECKS) {
-            check(__functionAddress);
             VkVideoSessionCreateInfoKHR.validate(pCreateInfo);
         }
-        return callPPPPI(device.address(), pCreateInfo, pAllocator, pVideoSession, __functionAddress);
+        return $.CreateVideoSessionKHR(__functionAddress, device.address(), pCreateInfo, pAllocator, pVideoSession);
     }
 
     /** {@code VkResult vkCreateVideoSessionKHR(VkDevice device, VkVideoSessionCreateInfoKHR const * pCreateInfo, VkAllocationCallbacks const * pAllocator, VkVideoSessionKHR * pVideoSession)} */
-    @NativeType("VkResult")
-    public static int vkCreateVideoSessionKHR(VkDevice device, @NativeType("VkVideoSessionCreateInfoKHR const *") VkVideoSessionCreateInfoKHR pCreateInfo, @NativeType("VkAllocationCallbacks const *") @Nullable VkAllocationCallbacks pAllocator, @NativeType("VkVideoSessionKHR *") LongBuffer pVideoSession) {
+    public static @NativeType("VkResult") int vkCreateVideoSessionKHR(VkDevice device, @NativeType("VkVideoSessionCreateInfoKHR const *") VkVideoSessionCreateInfoKHR pCreateInfo, @Nullable @NativeType("VkAllocationCallbacks const *") VkAllocationCallbacks pAllocator, @NativeType("VkVideoSessionKHR *") LongBuffer pVideoSession) {
         if (CHECKS) {
             check(pVideoSession, 1);
         }
@@ -151,15 +162,12 @@ public class KHRVideoQueue {
 
     /** {@code void vkDestroyVideoSessionKHR(VkDevice device, VkVideoSessionKHR videoSession, VkAllocationCallbacks const * pAllocator)} */
     public static void nvkDestroyVideoSessionKHR(VkDevice device, long videoSession, long pAllocator) {
-        long __functionAddress = device.getCapabilities().vkDestroyVideoSessionKHR;
-        if (CHECKS) {
-            check(__functionAddress);
-        }
-        callPJPV(device.address(), videoSession, pAllocator, __functionAddress);
+        var __functionAddress = device.capabilities().vkDestroyVideoSessionKHR;
+        $.DestroyVideoSessionKHR(__functionAddress, device.address(), videoSession, pAllocator);
     }
 
     /** {@code void vkDestroyVideoSessionKHR(VkDevice device, VkVideoSessionKHR videoSession, VkAllocationCallbacks const * pAllocator)} */
-    public static void vkDestroyVideoSessionKHR(VkDevice device, @NativeType("VkVideoSessionKHR") long videoSession, @NativeType("VkAllocationCallbacks const *") @Nullable VkAllocationCallbacks pAllocator) {
+    public static void vkDestroyVideoSessionKHR(VkDevice device, @NativeType("VkVideoSessionKHR") long videoSession, @Nullable @NativeType("VkAllocationCallbacks const *") VkAllocationCallbacks pAllocator) {
         nvkDestroyVideoSessionKHR(device, videoSession, memAddressSafe(pAllocator));
     }
 
@@ -167,16 +175,12 @@ public class KHRVideoQueue {
 
     /** {@code VkResult vkGetVideoSessionMemoryRequirementsKHR(VkDevice device, VkVideoSessionKHR videoSession, uint32_t * pMemoryRequirementsCount, VkVideoSessionMemoryRequirementsKHR * pMemoryRequirements)} */
     public static int nvkGetVideoSessionMemoryRequirementsKHR(VkDevice device, long videoSession, long pMemoryRequirementsCount, long pMemoryRequirements) {
-        long __functionAddress = device.getCapabilities().vkGetVideoSessionMemoryRequirementsKHR;
-        if (CHECKS) {
-            check(__functionAddress);
-        }
-        return callPJPPI(device.address(), videoSession, pMemoryRequirementsCount, pMemoryRequirements, __functionAddress);
+        var __functionAddress = device.capabilities().vkGetVideoSessionMemoryRequirementsKHR;
+        return $.GetVideoSessionMemoryRequirementsKHR(__functionAddress, device.address(), videoSession, pMemoryRequirementsCount, pMemoryRequirements);
     }
 
     /** {@code VkResult vkGetVideoSessionMemoryRequirementsKHR(VkDevice device, VkVideoSessionKHR videoSession, uint32_t * pMemoryRequirementsCount, VkVideoSessionMemoryRequirementsKHR * pMemoryRequirements)} */
-    @NativeType("VkResult")
-    public static int vkGetVideoSessionMemoryRequirementsKHR(VkDevice device, @NativeType("VkVideoSessionKHR") long videoSession, @NativeType("uint32_t *") IntBuffer pMemoryRequirementsCount, @NativeType("VkVideoSessionMemoryRequirementsKHR *") VkVideoSessionMemoryRequirementsKHR.@Nullable Buffer pMemoryRequirements) {
+    public static @NativeType("VkResult") int vkGetVideoSessionMemoryRequirementsKHR(VkDevice device, @NativeType("VkVideoSessionKHR") long videoSession, @NativeType("uint32_t *") IntBuffer pMemoryRequirementsCount, @NativeType("VkVideoSessionMemoryRequirementsKHR *") VkVideoSessionMemoryRequirementsKHR.@Nullable Buffer pMemoryRequirements) {
         if (CHECKS) {
             check(pMemoryRequirementsCount, 1);
             checkSafe(pMemoryRequirements, pMemoryRequirementsCount.get(pMemoryRequirementsCount.position()));
@@ -188,16 +192,12 @@ public class KHRVideoQueue {
 
     /** {@code VkResult vkBindVideoSessionMemoryKHR(VkDevice device, VkVideoSessionKHR videoSession, uint32_t bindSessionMemoryInfoCount, VkBindVideoSessionMemoryInfoKHR const * pBindSessionMemoryInfos)} */
     public static int nvkBindVideoSessionMemoryKHR(VkDevice device, long videoSession, int bindSessionMemoryInfoCount, long pBindSessionMemoryInfos) {
-        long __functionAddress = device.getCapabilities().vkBindVideoSessionMemoryKHR;
-        if (CHECKS) {
-            check(__functionAddress);
-        }
-        return callPJPI(device.address(), videoSession, bindSessionMemoryInfoCount, pBindSessionMemoryInfos, __functionAddress);
+        var __functionAddress = device.capabilities().vkBindVideoSessionMemoryKHR;
+        return $.BindVideoSessionMemoryKHR(__functionAddress, device.address(), videoSession, bindSessionMemoryInfoCount, pBindSessionMemoryInfos);
     }
 
     /** {@code VkResult vkBindVideoSessionMemoryKHR(VkDevice device, VkVideoSessionKHR videoSession, uint32_t bindSessionMemoryInfoCount, VkBindVideoSessionMemoryInfoKHR const * pBindSessionMemoryInfos)} */
-    @NativeType("VkResult")
-    public static int vkBindVideoSessionMemoryKHR(VkDevice device, @NativeType("VkVideoSessionKHR") long videoSession, @NativeType("VkBindVideoSessionMemoryInfoKHR const *") VkBindVideoSessionMemoryInfoKHR.Buffer pBindSessionMemoryInfos) {
+    public static @NativeType("VkResult") int vkBindVideoSessionMemoryKHR(VkDevice device, @NativeType("VkVideoSessionKHR") long videoSession, @NativeType("VkBindVideoSessionMemoryInfoKHR const *") VkBindVideoSessionMemoryInfoKHR.Buffer pBindSessionMemoryInfos) {
         return nvkBindVideoSessionMemoryKHR(device, videoSession, pBindSessionMemoryInfos.remaining(), pBindSessionMemoryInfos.address());
     }
 
@@ -205,16 +205,12 @@ public class KHRVideoQueue {
 
     /** {@code VkResult vkCreateVideoSessionParametersKHR(VkDevice device, VkVideoSessionParametersCreateInfoKHR const * pCreateInfo, VkAllocationCallbacks const * pAllocator, VkVideoSessionParametersKHR * pVideoSessionParameters)} */
     public static int nvkCreateVideoSessionParametersKHR(VkDevice device, long pCreateInfo, long pAllocator, long pVideoSessionParameters) {
-        long __functionAddress = device.getCapabilities().vkCreateVideoSessionParametersKHR;
-        if (CHECKS) {
-            check(__functionAddress);
-        }
-        return callPPPPI(device.address(), pCreateInfo, pAllocator, pVideoSessionParameters, __functionAddress);
+        var __functionAddress = device.capabilities().vkCreateVideoSessionParametersKHR;
+        return $.CreateVideoSessionParametersKHR(__functionAddress, device.address(), pCreateInfo, pAllocator, pVideoSessionParameters);
     }
 
     /** {@code VkResult vkCreateVideoSessionParametersKHR(VkDevice device, VkVideoSessionParametersCreateInfoKHR const * pCreateInfo, VkAllocationCallbacks const * pAllocator, VkVideoSessionParametersKHR * pVideoSessionParameters)} */
-    @NativeType("VkResult")
-    public static int vkCreateVideoSessionParametersKHR(VkDevice device, @NativeType("VkVideoSessionParametersCreateInfoKHR const *") VkVideoSessionParametersCreateInfoKHR pCreateInfo, @NativeType("VkAllocationCallbacks const *") @Nullable VkAllocationCallbacks pAllocator, @NativeType("VkVideoSessionParametersKHR *") LongBuffer pVideoSessionParameters) {
+    public static @NativeType("VkResult") int vkCreateVideoSessionParametersKHR(VkDevice device, @NativeType("VkVideoSessionParametersCreateInfoKHR const *") VkVideoSessionParametersCreateInfoKHR pCreateInfo, @Nullable @NativeType("VkAllocationCallbacks const *") VkAllocationCallbacks pAllocator, @NativeType("VkVideoSessionParametersKHR *") LongBuffer pVideoSessionParameters) {
         if (CHECKS) {
             check(pVideoSessionParameters, 1);
         }
@@ -225,16 +221,12 @@ public class KHRVideoQueue {
 
     /** {@code VkResult vkUpdateVideoSessionParametersKHR(VkDevice device, VkVideoSessionParametersKHR videoSessionParameters, VkVideoSessionParametersUpdateInfoKHR const * pUpdateInfo)} */
     public static int nvkUpdateVideoSessionParametersKHR(VkDevice device, long videoSessionParameters, long pUpdateInfo) {
-        long __functionAddress = device.getCapabilities().vkUpdateVideoSessionParametersKHR;
-        if (CHECKS) {
-            check(__functionAddress);
-        }
-        return callPJPI(device.address(), videoSessionParameters, pUpdateInfo, __functionAddress);
+        var __functionAddress = device.capabilities().vkUpdateVideoSessionParametersKHR;
+        return $.UpdateVideoSessionParametersKHR(__functionAddress, device.address(), videoSessionParameters, pUpdateInfo);
     }
 
     /** {@code VkResult vkUpdateVideoSessionParametersKHR(VkDevice device, VkVideoSessionParametersKHR videoSessionParameters, VkVideoSessionParametersUpdateInfoKHR const * pUpdateInfo)} */
-    @NativeType("VkResult")
-    public static int vkUpdateVideoSessionParametersKHR(VkDevice device, @NativeType("VkVideoSessionParametersKHR") long videoSessionParameters, @NativeType("VkVideoSessionParametersUpdateInfoKHR const *") VkVideoSessionParametersUpdateInfoKHR pUpdateInfo) {
+    public static @NativeType("VkResult") int vkUpdateVideoSessionParametersKHR(VkDevice device, @NativeType("VkVideoSessionParametersKHR") long videoSessionParameters, @NativeType("VkVideoSessionParametersUpdateInfoKHR const *") VkVideoSessionParametersUpdateInfoKHR pUpdateInfo) {
         return nvkUpdateVideoSessionParametersKHR(device, videoSessionParameters, pUpdateInfo.address());
     }
 
@@ -242,15 +234,12 @@ public class KHRVideoQueue {
 
     /** {@code void vkDestroyVideoSessionParametersKHR(VkDevice device, VkVideoSessionParametersKHR videoSessionParameters, VkAllocationCallbacks const * pAllocator)} */
     public static void nvkDestroyVideoSessionParametersKHR(VkDevice device, long videoSessionParameters, long pAllocator) {
-        long __functionAddress = device.getCapabilities().vkDestroyVideoSessionParametersKHR;
-        if (CHECKS) {
-            check(__functionAddress);
-        }
-        callPJPV(device.address(), videoSessionParameters, pAllocator, __functionAddress);
+        var __functionAddress = device.capabilities().vkDestroyVideoSessionParametersKHR;
+        $.DestroyVideoSessionParametersKHR(__functionAddress, device.address(), videoSessionParameters, pAllocator);
     }
 
     /** {@code void vkDestroyVideoSessionParametersKHR(VkDevice device, VkVideoSessionParametersKHR videoSessionParameters, VkAllocationCallbacks const * pAllocator)} */
-    public static void vkDestroyVideoSessionParametersKHR(VkDevice device, @NativeType("VkVideoSessionParametersKHR") long videoSessionParameters, @NativeType("VkAllocationCallbacks const *") @Nullable VkAllocationCallbacks pAllocator) {
+    public static void vkDestroyVideoSessionParametersKHR(VkDevice device, @NativeType("VkVideoSessionParametersKHR") long videoSessionParameters, @Nullable @NativeType("VkAllocationCallbacks const *") VkAllocationCallbacks pAllocator) {
         nvkDestroyVideoSessionParametersKHR(device, videoSessionParameters, memAddressSafe(pAllocator));
     }
 
@@ -258,12 +247,11 @@ public class KHRVideoQueue {
 
     /** {@code void vkCmdBeginVideoCodingKHR(VkCommandBuffer commandBuffer, VkVideoBeginCodingInfoKHR const * pBeginInfo)} */
     public static void nvkCmdBeginVideoCodingKHR(VkCommandBuffer commandBuffer, long pBeginInfo) {
-        long __functionAddress = commandBuffer.getCapabilities().vkCmdBeginVideoCodingKHR;
+        var __functionAddress = commandBuffer.capabilities().vkCmdBeginVideoCodingKHR;
         if (CHECKS) {
-            check(__functionAddress);
             VkVideoBeginCodingInfoKHR.validate(pBeginInfo);
         }
-        callPPV(commandBuffer.address(), pBeginInfo, __functionAddress);
+        $.CmdBeginVideoCodingKHR(__functionAddress, commandBuffer.address(), pBeginInfo);
     }
 
     /** {@code void vkCmdBeginVideoCodingKHR(VkCommandBuffer commandBuffer, VkVideoBeginCodingInfoKHR const * pBeginInfo)} */
@@ -275,11 +263,8 @@ public class KHRVideoQueue {
 
     /** {@code void vkCmdEndVideoCodingKHR(VkCommandBuffer commandBuffer, VkVideoEndCodingInfoKHR const * pEndCodingInfo)} */
     public static void nvkCmdEndVideoCodingKHR(VkCommandBuffer commandBuffer, long pEndCodingInfo) {
-        long __functionAddress = commandBuffer.getCapabilities().vkCmdEndVideoCodingKHR;
-        if (CHECKS) {
-            check(__functionAddress);
-        }
-        callPPV(commandBuffer.address(), pEndCodingInfo, __functionAddress);
+        var __functionAddress = commandBuffer.capabilities().vkCmdEndVideoCodingKHR;
+        $.CmdEndVideoCodingKHR(__functionAddress, commandBuffer.address(), pEndCodingInfo);
     }
 
     /** {@code void vkCmdEndVideoCodingKHR(VkCommandBuffer commandBuffer, VkVideoEndCodingInfoKHR const * pEndCodingInfo)} */
@@ -291,63 +276,13 @@ public class KHRVideoQueue {
 
     /** {@code void vkCmdControlVideoCodingKHR(VkCommandBuffer commandBuffer, VkVideoCodingControlInfoKHR const * pCodingControlInfo)} */
     public static void nvkCmdControlVideoCodingKHR(VkCommandBuffer commandBuffer, long pCodingControlInfo) {
-        long __functionAddress = commandBuffer.getCapabilities().vkCmdControlVideoCodingKHR;
-        if (CHECKS) {
-            check(__functionAddress);
-        }
-        callPPV(commandBuffer.address(), pCodingControlInfo, __functionAddress);
+        var __functionAddress = commandBuffer.capabilities().vkCmdControlVideoCodingKHR;
+        $.CmdControlVideoCodingKHR(__functionAddress, commandBuffer.address(), pCodingControlInfo);
     }
 
     /** {@code void vkCmdControlVideoCodingKHR(VkCommandBuffer commandBuffer, VkVideoCodingControlInfoKHR const * pCodingControlInfo)} */
     public static void vkCmdControlVideoCodingKHR(VkCommandBuffer commandBuffer, @NativeType("VkVideoCodingControlInfoKHR const *") VkVideoCodingControlInfoKHR pCodingControlInfo) {
         nvkCmdControlVideoCodingKHR(commandBuffer, pCodingControlInfo.address());
-    }
-
-    /** {@code VkResult vkGetPhysicalDeviceVideoFormatPropertiesKHR(VkPhysicalDevice physicalDevice, VkPhysicalDeviceVideoFormatInfoKHR const * pVideoFormatInfo, uint32_t * pVideoFormatPropertyCount, VkVideoFormatPropertiesKHR * pVideoFormatProperties)} */
-    @NativeType("VkResult")
-    public static int vkGetPhysicalDeviceVideoFormatPropertiesKHR(VkPhysicalDevice physicalDevice, @NativeType("VkPhysicalDeviceVideoFormatInfoKHR const *") VkPhysicalDeviceVideoFormatInfoKHR pVideoFormatInfo, @NativeType("uint32_t *") int[] pVideoFormatPropertyCount, @NativeType("VkVideoFormatPropertiesKHR *") VkVideoFormatPropertiesKHR.@Nullable Buffer pVideoFormatProperties) {
-        long __functionAddress = physicalDevice.getCapabilities().vkGetPhysicalDeviceVideoFormatPropertiesKHR;
-        if (CHECKS) {
-            check(__functionAddress);
-            check(pVideoFormatPropertyCount, 1);
-            checkSafe(pVideoFormatProperties, pVideoFormatPropertyCount[0]);
-        }
-        return callPPPPI(physicalDevice.address(), pVideoFormatInfo.address(), pVideoFormatPropertyCount, memAddressSafe(pVideoFormatProperties), __functionAddress);
-    }
-
-    /** {@code VkResult vkCreateVideoSessionKHR(VkDevice device, VkVideoSessionCreateInfoKHR const * pCreateInfo, VkAllocationCallbacks const * pAllocator, VkVideoSessionKHR * pVideoSession)} */
-    @NativeType("VkResult")
-    public static int vkCreateVideoSessionKHR(VkDevice device, @NativeType("VkVideoSessionCreateInfoKHR const *") VkVideoSessionCreateInfoKHR pCreateInfo, @NativeType("VkAllocationCallbacks const *") @Nullable VkAllocationCallbacks pAllocator, @NativeType("VkVideoSessionKHR *") long[] pVideoSession) {
-        long __functionAddress = device.getCapabilities().vkCreateVideoSessionKHR;
-        if (CHECKS) {
-            check(__functionAddress);
-            check(pVideoSession, 1);
-            VkVideoSessionCreateInfoKHR.validate(pCreateInfo.address());
-        }
-        return callPPPPI(device.address(), pCreateInfo.address(), memAddressSafe(pAllocator), pVideoSession, __functionAddress);
-    }
-
-    /** {@code VkResult vkGetVideoSessionMemoryRequirementsKHR(VkDevice device, VkVideoSessionKHR videoSession, uint32_t * pMemoryRequirementsCount, VkVideoSessionMemoryRequirementsKHR * pMemoryRequirements)} */
-    @NativeType("VkResult")
-    public static int vkGetVideoSessionMemoryRequirementsKHR(VkDevice device, @NativeType("VkVideoSessionKHR") long videoSession, @NativeType("uint32_t *") int[] pMemoryRequirementsCount, @NativeType("VkVideoSessionMemoryRequirementsKHR *") VkVideoSessionMemoryRequirementsKHR.@Nullable Buffer pMemoryRequirements) {
-        long __functionAddress = device.getCapabilities().vkGetVideoSessionMemoryRequirementsKHR;
-        if (CHECKS) {
-            check(__functionAddress);
-            check(pMemoryRequirementsCount, 1);
-            checkSafe(pMemoryRequirements, pMemoryRequirementsCount[0]);
-        }
-        return callPJPPI(device.address(), videoSession, pMemoryRequirementsCount, memAddressSafe(pMemoryRequirements), __functionAddress);
-    }
-
-    /** {@code VkResult vkCreateVideoSessionParametersKHR(VkDevice device, VkVideoSessionParametersCreateInfoKHR const * pCreateInfo, VkAllocationCallbacks const * pAllocator, VkVideoSessionParametersKHR * pVideoSessionParameters)} */
-    @NativeType("VkResult")
-    public static int vkCreateVideoSessionParametersKHR(VkDevice device, @NativeType("VkVideoSessionParametersCreateInfoKHR const *") VkVideoSessionParametersCreateInfoKHR pCreateInfo, @NativeType("VkAllocationCallbacks const *") @Nullable VkAllocationCallbacks pAllocator, @NativeType("VkVideoSessionParametersKHR *") long[] pVideoSessionParameters) {
-        long __functionAddress = device.getCapabilities().vkCreateVideoSessionParametersKHR;
-        if (CHECKS) {
-            check(__functionAddress);
-            check(pVideoSessionParameters, 1);
-        }
-        return callPPPPI(device.address(), pCreateInfo.address(), memAddressSafe(pAllocator), pVideoSessionParameters, __functionAddress);
     }
 
 }

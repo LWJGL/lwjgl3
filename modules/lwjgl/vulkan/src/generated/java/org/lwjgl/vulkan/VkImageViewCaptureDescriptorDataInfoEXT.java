@@ -13,7 +13,6 @@ import org.lwjgl.*;
 import org.lwjgl.system.*;
 
 import static org.lwjgl.system.MemoryUtil.*;
-import static org.lwjgl.system.MemoryStack.*;
 
 /**
  * <pre>{@code
@@ -38,7 +37,7 @@ public class VkImageViewCaptureDescriptorDataInfoEXT extends Struct<VkImageViewC
         IMAGEVIEW;
 
     static {
-        Layout layout = __struct(
+        var layout = __struct(
             __member(4),
             __member(POINTER_SIZE),
             __member(8)
@@ -68,21 +67,19 @@ public class VkImageViewCaptureDescriptorDataInfoEXT extends Struct<VkImageViewC
      * <p>The created instance holds a strong reference to the container object.</p>
      */
     public VkImageViewCaptureDescriptorDataInfoEXT(ByteBuffer container) {
-        super(memAddress(container), __checkContainer(container, SIZEOF));
+        __checkContainer(container, SIZEOF);
+        super(memAddress(container), container);
     }
 
     @Override
     public int sizeof() { return SIZEOF; }
 
     /** @return the value of the {@code sType} field. */
-    @NativeType("VkStructureType")
-    public int sType() { return nsType(address()); }
+    public @NativeType("VkStructureType") int sType() { return nsType(address()); }
     /** @return the value of the {@code pNext} field. */
-    @NativeType("void const *")
-    public long pNext() { return npNext(address()); }
+    public @NativeType("void const *") long pNext() { return npNext(address()); }
     /** @return the value of the {@code imageView} field. */
-    @NativeType("VkImageView")
-    public long imageView() { return nimageView(address()); }
+    public @NativeType("VkImageView") long imageView() { return nimageView(address()); }
 
     /** Sets the specified value to the {@code sType} field. */
     public VkImageViewCaptureDescriptorDataInfoEXT sType(@NativeType("VkStructureType") int value) { nsType(address(), value); return this; }
@@ -102,7 +99,6 @@ public class VkImageViewCaptureDescriptorDataInfoEXT extends Struct<VkImageViewC
         sType(sType);
         pNext(pNext);
         imageView(imageView);
-
         return this;
     }
 
@@ -132,7 +128,7 @@ public class VkImageViewCaptureDescriptorDataInfoEXT extends Struct<VkImageViewC
 
     /** Returns a new {@code VkImageViewCaptureDescriptorDataInfoEXT} instance allocated with {@link BufferUtils}. */
     public static VkImageViewCaptureDescriptorDataInfoEXT create() {
-        ByteBuffer container = BufferUtils.createByteBuffer(SIZEOF);
+        var container = BufferUtils.createByteBuffer(SIZEOF);
         return new VkImageViewCaptureDescriptorDataInfoEXT(memAddress(container), container);
     }
 
@@ -170,7 +166,7 @@ public class VkImageViewCaptureDescriptorDataInfoEXT extends Struct<VkImageViewC
      * @param capacity the buffer capacity
      */
     public static VkImageViewCaptureDescriptorDataInfoEXT.Buffer create(int capacity) {
-        ByteBuffer container = __create(capacity, SIZEOF);
+        var container = __create(capacity, SIZEOF);
         return new Buffer(memAddress(container), container, -1, 0, capacity, capacity);
     }
 
@@ -229,11 +225,11 @@ public class VkImageViewCaptureDescriptorDataInfoEXT extends Struct<VkImageViewC
 
     // -----------------------------------
 
-    /** Unsafe version of {@link #sType}. */
+    /** Unsafe version of {@link #sType() sType}. */
     public static int nsType(long struct) { return memGetInt(struct + VkImageViewCaptureDescriptorDataInfoEXT.STYPE); }
-    /** Unsafe version of {@link #pNext}. */
+    /** Unsafe version of {@link #pNext() pNext}. */
     public static long npNext(long struct) { return memGetAddress(struct + VkImageViewCaptureDescriptorDataInfoEXT.PNEXT); }
-    /** Unsafe version of {@link #imageView}. */
+    /** Unsafe version of {@link #imageView() imageView}. */
     public static long nimageView(long struct) { return memGetLong(struct + VkImageViewCaptureDescriptorDataInfoEXT.IMAGEVIEW); }
 
     /** Unsafe version of {@link #sType(int) sType}. */
@@ -287,14 +283,11 @@ public class VkImageViewCaptureDescriptorDataInfoEXT extends Struct<VkImageViewC
         }
 
         /** @return the value of the {@code sType} field. */
-        @NativeType("VkStructureType")
-        public int sType() { return VkImageViewCaptureDescriptorDataInfoEXT.nsType(address()); }
+        public @NativeType("VkStructureType") int sType() { return VkImageViewCaptureDescriptorDataInfoEXT.nsType(address()); }
         /** @return the value of the {@code pNext} field. */
-        @NativeType("void const *")
-        public long pNext() { return VkImageViewCaptureDescriptorDataInfoEXT.npNext(address()); }
+        public @NativeType("void const *") long pNext() { return VkImageViewCaptureDescriptorDataInfoEXT.npNext(address()); }
         /** @return the value of the {@code imageView} field. */
-        @NativeType("VkImageView")
-        public long imageView() { return VkImageViewCaptureDescriptorDataInfoEXT.nimageView(address()); }
+        public @NativeType("VkImageView") long imageView() { return VkImageViewCaptureDescriptorDataInfoEXT.nimageView(address()); }
 
         /** Sets the specified value to the {@code sType} field. */
         public VkImageViewCaptureDescriptorDataInfoEXT.Buffer sType(@NativeType("VkStructureType") int value) { VkImageViewCaptureDescriptorDataInfoEXT.nsType(address(), value); return this; }

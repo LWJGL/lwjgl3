@@ -13,7 +13,6 @@ import org.lwjgl.*;
 import org.lwjgl.system.*;
 
 import static org.lwjgl.system.MemoryUtil.*;
-import static org.lwjgl.system.MemoryStack.*;
 
 /**
  * <pre><code>
@@ -41,7 +40,7 @@ public class VkRectLayerKHR extends Struct<VkRectLayerKHR> implements NativeReso
         VkOffset2D.createSafe(NULL);
         VkExtent2D.createSafe(NULL);
 
-        Layout layout = __struct(
+        var layout = __struct(
             __member(VkOffset2D.SIZEOF, VkOffset2D.ALIGNOF),
             __member(VkExtent2D.SIZEOF, VkExtent2D.ALIGNOF),
             __member(4)
@@ -71,7 +70,8 @@ public class VkRectLayerKHR extends Struct<VkRectLayerKHR> implements NativeReso
      * <p>The created instance holds a strong reference to the container object.</p>
      */
     public VkRectLayerKHR(ByteBuffer container) {
-        super(memAddress(container), __checkContainer(container, SIZEOF));
+        __checkContainer(container, SIZEOF);
+        super(memAddress(container), container);
     }
 
     @Override
@@ -82,8 +82,7 @@ public class VkRectLayerKHR extends Struct<VkRectLayerKHR> implements NativeReso
     /** @return a {@link VkExtent2D} view of the {@code extent} field. */
     public VkExtent2D extent() { return nextent(address()); }
     /** @return the value of the {@code layer} field. */
-    @NativeType("uint32_t")
-    public int layer() { return nlayer(address()); }
+    public @NativeType("uint32_t") int layer() { return nlayer(address()); }
 
     /** Copies the specified {@link VkOffset2D} to the {@code offset} field. */
     public VkRectLayerKHR offset(VkOffset2D value) { noffset(address(), value); return this; }
@@ -105,7 +104,6 @@ public class VkRectLayerKHR extends Struct<VkRectLayerKHR> implements NativeReso
         offset(offset);
         extent(extent);
         layer(layer);
-
         return this;
     }
 
@@ -135,7 +133,7 @@ public class VkRectLayerKHR extends Struct<VkRectLayerKHR> implements NativeReso
 
     /** Returns a new {@code VkRectLayerKHR} instance allocated with {@link BufferUtils}. */
     public static VkRectLayerKHR create() {
-        ByteBuffer container = BufferUtils.createByteBuffer(SIZEOF);
+        var container = BufferUtils.createByteBuffer(SIZEOF);
         return new VkRectLayerKHR(memAddress(container), container);
     }
 
@@ -173,7 +171,7 @@ public class VkRectLayerKHR extends Struct<VkRectLayerKHR> implements NativeReso
      * @param capacity the buffer capacity
      */
     public static VkRectLayerKHR.Buffer create(int capacity) {
-        ByteBuffer container = __create(capacity, SIZEOF);
+        var container = __create(capacity, SIZEOF);
         return new Buffer(memAddress(container), container, -1, 0, capacity, capacity);
     }
 
@@ -232,11 +230,11 @@ public class VkRectLayerKHR extends Struct<VkRectLayerKHR> implements NativeReso
 
     // -----------------------------------
 
-    /** Unsafe version of {@link #offset}. */
+    /** Unsafe version of {@link #offset() offset}. */
     public static VkOffset2D noffset(long struct) { return VkOffset2D.create(struct + VkRectLayerKHR.OFFSET); }
-    /** Unsafe version of {@link #extent}. */
+    /** Unsafe version of {@link #extent() extent}. */
     public static VkExtent2D nextent(long struct) { return VkExtent2D.create(struct + VkRectLayerKHR.EXTENT); }
-    /** Unsafe version of {@link #layer}. */
+    /** Unsafe version of {@link #layer() layer}. */
     public static int nlayer(long struct) { return memGetInt(struct + VkRectLayerKHR.LAYER); }
 
     /** Unsafe version of {@link #offset(VkOffset2D) offset}. */
@@ -294,8 +292,7 @@ public class VkRectLayerKHR extends Struct<VkRectLayerKHR> implements NativeReso
         /** @return a {@link VkExtent2D} view of the {@code extent} field. */
         public VkExtent2D extent() { return VkRectLayerKHR.nextent(address()); }
         /** @return the value of the {@code layer} field. */
-        @NativeType("uint32_t")
-        public int layer() { return VkRectLayerKHR.nlayer(address()); }
+        public @NativeType("uint32_t") int layer() { return VkRectLayerKHR.nlayer(address()); }
 
         /** Copies the specified {@link VkOffset2D} to the {@code offset} field. */
         public VkRectLayerKHR.Buffer offset(VkOffset2D value) { VkRectLayerKHR.noffset(address(), value); return this; }

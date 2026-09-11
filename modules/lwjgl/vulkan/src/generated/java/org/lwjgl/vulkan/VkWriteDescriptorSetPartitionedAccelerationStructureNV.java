@@ -13,7 +13,6 @@ import org.lwjgl.*;
 import org.lwjgl.system.*;
 
 import static org.lwjgl.system.MemoryUtil.*;
-import static org.lwjgl.system.MemoryStack.*;
 
 /**
  * <pre>{@code
@@ -40,7 +39,7 @@ public class VkWriteDescriptorSetPartitionedAccelerationStructureNV extends Stru
         PACCELERATIONSTRUCTURES;
 
     static {
-        Layout layout = __struct(
+        var layout = __struct(
             __member(4),
             __member(POINTER_SIZE),
             __member(4),
@@ -72,24 +71,21 @@ public class VkWriteDescriptorSetPartitionedAccelerationStructureNV extends Stru
      * <p>The created instance holds a strong reference to the container object.</p>
      */
     public VkWriteDescriptorSetPartitionedAccelerationStructureNV(ByteBuffer container) {
-        super(memAddress(container), __checkContainer(container, SIZEOF));
+        __checkContainer(container, SIZEOF);
+        super(memAddress(container), container);
     }
 
     @Override
     public int sizeof() { return SIZEOF; }
 
     /** @return the value of the {@code sType} field. */
-    @NativeType("VkStructureType")
-    public int sType() { return nsType(address()); }
+    public @NativeType("VkStructureType") int sType() { return nsType(address()); }
     /** @return the value of the {@code pNext} field. */
-    @NativeType("void *")
-    public long pNext() { return npNext(address()); }
+    public @NativeType("void *") long pNext() { return npNext(address()); }
     /** @return the value of the {@code accelerationStructureCount} field. */
-    @NativeType("uint32_t")
-    public int accelerationStructureCount() { return naccelerationStructureCount(address()); }
+    public @NativeType("uint32_t") int accelerationStructureCount() { return naccelerationStructureCount(address()); }
     /** @return a {@link LongBuffer} view of the data pointed to by the {@code pAccelerationStructures} field. */
-    @NativeType("VkDeviceAddress const *")
-    public @Nullable LongBuffer pAccelerationStructures() { return npAccelerationStructures(address()); }
+    public @Nullable @NativeType("VkDeviceAddress const *") LongBuffer pAccelerationStructures() { return npAccelerationStructures(address()); }
 
     /** Sets the specified value to the {@code sType} field. */
     public VkWriteDescriptorSetPartitionedAccelerationStructureNV sType(@NativeType("VkStructureType") int value) { nsType(address(), value); return this; }
@@ -113,7 +109,6 @@ public class VkWriteDescriptorSetPartitionedAccelerationStructureNV extends Stru
         pNext(pNext);
         accelerationStructureCount(accelerationStructureCount);
         pAccelerationStructures(pAccelerationStructures);
-
         return this;
     }
 
@@ -143,7 +138,7 @@ public class VkWriteDescriptorSetPartitionedAccelerationStructureNV extends Stru
 
     /** Returns a new {@code VkWriteDescriptorSetPartitionedAccelerationStructureNV} instance allocated with {@link BufferUtils}. */
     public static VkWriteDescriptorSetPartitionedAccelerationStructureNV create() {
-        ByteBuffer container = BufferUtils.createByteBuffer(SIZEOF);
+        var container = BufferUtils.createByteBuffer(SIZEOF);
         return new VkWriteDescriptorSetPartitionedAccelerationStructureNV(memAddress(container), container);
     }
 
@@ -181,7 +176,7 @@ public class VkWriteDescriptorSetPartitionedAccelerationStructureNV extends Stru
      * @param capacity the buffer capacity
      */
     public static VkWriteDescriptorSetPartitionedAccelerationStructureNV.Buffer create(int capacity) {
-        ByteBuffer container = __create(capacity, SIZEOF);
+        var container = __create(capacity, SIZEOF);
         return new Buffer(memAddress(container), container, -1, 0, capacity, capacity);
     }
 
@@ -240,11 +235,11 @@ public class VkWriteDescriptorSetPartitionedAccelerationStructureNV extends Stru
 
     // -----------------------------------
 
-    /** Unsafe version of {@link #sType}. */
+    /** Unsafe version of {@link #sType() sType}. */
     public static int nsType(long struct) { return memGetInt(struct + VkWriteDescriptorSetPartitionedAccelerationStructureNV.STYPE); }
-    /** Unsafe version of {@link #pNext}. */
+    /** Unsafe version of {@link #pNext() pNext}. */
     public static long npNext(long struct) { return memGetAddress(struct + VkWriteDescriptorSetPartitionedAccelerationStructureNV.PNEXT); }
-    /** Unsafe version of {@link #accelerationStructureCount}. */
+    /** Unsafe version of {@link #accelerationStructureCount() accelerationStructureCount}. */
     public static int naccelerationStructureCount(long struct) { return memGetInt(struct + VkWriteDescriptorSetPartitionedAccelerationStructureNV.ACCELERATIONSTRUCTURECOUNT); }
     /** Unsafe version of {@link #pAccelerationStructures() pAccelerationStructures}. */
     public static @Nullable LongBuffer npAccelerationStructures(long struct) { return memLongBufferSafe(memGetAddress(struct + VkWriteDescriptorSetPartitionedAccelerationStructureNV.PACCELERATIONSTRUCTURES), naccelerationStructureCount(struct)); }
@@ -256,7 +251,12 @@ public class VkWriteDescriptorSetPartitionedAccelerationStructureNV extends Stru
     /** Sets the specified value to the {@code accelerationStructureCount} field of the specified {@code struct}. */
     public static void naccelerationStructureCount(long struct, int value) { memPutInt(struct + VkWriteDescriptorSetPartitionedAccelerationStructureNV.ACCELERATIONSTRUCTURECOUNT, value); }
     /** Unsafe version of {@link #pAccelerationStructures(LongBuffer) pAccelerationStructures}. */
-    public static void npAccelerationStructures(long struct, @Nullable LongBuffer value) { memPutAddress(struct + VkWriteDescriptorSetPartitionedAccelerationStructureNV.PACCELERATIONSTRUCTURES, memAddressSafe(value)); if (value != null) { naccelerationStructureCount(struct, value.remaining()); } }
+    public static void npAccelerationStructures(long struct, @Nullable LongBuffer value) {
+        memPutAddress(struct + VkWriteDescriptorSetPartitionedAccelerationStructureNV.PACCELERATIONSTRUCTURES, memAddressSafe(value));
+        if (value != null) {
+            naccelerationStructureCount(struct, value.remaining());
+        }
+    }
 
     // -----------------------------------
 
@@ -302,17 +302,13 @@ public class VkWriteDescriptorSetPartitionedAccelerationStructureNV extends Stru
         }
 
         /** @return the value of the {@code sType} field. */
-        @NativeType("VkStructureType")
-        public int sType() { return VkWriteDescriptorSetPartitionedAccelerationStructureNV.nsType(address()); }
+        public @NativeType("VkStructureType") int sType() { return VkWriteDescriptorSetPartitionedAccelerationStructureNV.nsType(address()); }
         /** @return the value of the {@code pNext} field. */
-        @NativeType("void *")
-        public long pNext() { return VkWriteDescriptorSetPartitionedAccelerationStructureNV.npNext(address()); }
+        public @NativeType("void *") long pNext() { return VkWriteDescriptorSetPartitionedAccelerationStructureNV.npNext(address()); }
         /** @return the value of the {@code accelerationStructureCount} field. */
-        @NativeType("uint32_t")
-        public int accelerationStructureCount() { return VkWriteDescriptorSetPartitionedAccelerationStructureNV.naccelerationStructureCount(address()); }
+        public @NativeType("uint32_t") int accelerationStructureCount() { return VkWriteDescriptorSetPartitionedAccelerationStructureNV.naccelerationStructureCount(address()); }
         /** @return a {@link LongBuffer} view of the data pointed to by the {@code pAccelerationStructures} field. */
-        @NativeType("VkDeviceAddress const *")
-        public @Nullable LongBuffer pAccelerationStructures() { return VkWriteDescriptorSetPartitionedAccelerationStructureNV.npAccelerationStructures(address()); }
+        public @Nullable @NativeType("VkDeviceAddress const *") LongBuffer pAccelerationStructures() { return VkWriteDescriptorSetPartitionedAccelerationStructureNV.npAccelerationStructures(address()); }
 
         /** Sets the specified value to the {@code sType} field. */
         public VkWriteDescriptorSetPartitionedAccelerationStructureNV.Buffer sType(@NativeType("VkStructureType") int value) { VkWriteDescriptorSetPartitionedAccelerationStructureNV.nsType(address(), value); return this; }

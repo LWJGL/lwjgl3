@@ -7,15 +7,26 @@ package org.lwjgl.vulkan;
 
 import org.jspecify.annotations.*;
 
+import java.lang.foreign.*;
 import java.nio.*;
 
 import org.lwjgl.system.*;
+import org.lwjgl.system.ffm.*;
 
 import static org.lwjgl.system.Checks.*;
-import static org.lwjgl.system.JNI.*;
 import static org.lwjgl.system.MemoryUtil.*;
+import static org.lwjgl.system.ffm.FFM.*;
 
 public class KHRFragmentShadingRate {
+
+    public static final Binding $ = ffmGenerate(Binding.class, VK.LIBRARY_CONFIG);
+
+    @FFMFunctionAddress
+    @FFMPrefix("vk")
+    public interface Binding {
+        int GetPhysicalDeviceFragmentShadingRatesKHR(MemorySegment __functionAddress, @FFMPointer long physicalDevice, @FFMPointer long pFragmentShadingRateCount, @FFMNullable @FFMPointer long pFragmentShadingRates);
+        void CmdSetFragmentShadingRateKHR(MemorySegment __functionAddress, @FFMPointer long commandBuffer, @FFMPointer long pFragmentSize, @FFMPointer long combinerOps);
+    }
 
     public static final int VK_KHR_FRAGMENT_SHADING_RATE_SPEC_VERSION = 2;
 
@@ -62,16 +73,12 @@ public class KHRFragmentShadingRate {
 
     /** {@code VkResult vkGetPhysicalDeviceFragmentShadingRatesKHR(VkPhysicalDevice physicalDevice, uint32_t * pFragmentShadingRateCount, VkPhysicalDeviceFragmentShadingRateKHR * pFragmentShadingRates)} */
     public static int nvkGetPhysicalDeviceFragmentShadingRatesKHR(VkPhysicalDevice physicalDevice, long pFragmentShadingRateCount, long pFragmentShadingRates) {
-        long __functionAddress = physicalDevice.getCapabilities().vkGetPhysicalDeviceFragmentShadingRatesKHR;
-        if (CHECKS) {
-            check(__functionAddress);
-        }
-        return callPPPI(physicalDevice.address(), pFragmentShadingRateCount, pFragmentShadingRates, __functionAddress);
+        var __functionAddress = physicalDevice.capabilities().vkGetPhysicalDeviceFragmentShadingRatesKHR;
+        return $.GetPhysicalDeviceFragmentShadingRatesKHR(__functionAddress, physicalDevice.address(), pFragmentShadingRateCount, pFragmentShadingRates);
     }
 
     /** {@code VkResult vkGetPhysicalDeviceFragmentShadingRatesKHR(VkPhysicalDevice physicalDevice, uint32_t * pFragmentShadingRateCount, VkPhysicalDeviceFragmentShadingRateKHR * pFragmentShadingRates)} */
-    @NativeType("VkResult")
-    public static int vkGetPhysicalDeviceFragmentShadingRatesKHR(VkPhysicalDevice physicalDevice, @NativeType("uint32_t *") IntBuffer pFragmentShadingRateCount, @NativeType("VkPhysicalDeviceFragmentShadingRateKHR *") VkPhysicalDeviceFragmentShadingRateKHR.@Nullable Buffer pFragmentShadingRates) {
+    public static @NativeType("VkResult") int vkGetPhysicalDeviceFragmentShadingRatesKHR(VkPhysicalDevice physicalDevice, @NativeType("uint32_t *") IntBuffer pFragmentShadingRateCount, @NativeType("VkPhysicalDeviceFragmentShadingRateKHR *") VkPhysicalDeviceFragmentShadingRateKHR.@Nullable Buffer pFragmentShadingRates) {
         if (CHECKS) {
             check(pFragmentShadingRateCount, 1);
             checkSafe(pFragmentShadingRates, pFragmentShadingRateCount.get(pFragmentShadingRateCount.position()));
@@ -83,11 +90,8 @@ public class KHRFragmentShadingRate {
 
     /** {@code void vkCmdSetFragmentShadingRateKHR(VkCommandBuffer commandBuffer, VkExtent2D const * pFragmentSize, VkFragmentShadingRateCombinerOpKHR const * combinerOps)} */
     public static void nvkCmdSetFragmentShadingRateKHR(VkCommandBuffer commandBuffer, long pFragmentSize, long combinerOps) {
-        long __functionAddress = commandBuffer.getCapabilities().vkCmdSetFragmentShadingRateKHR;
-        if (CHECKS) {
-            check(__functionAddress);
-        }
-        callPPPV(commandBuffer.address(), pFragmentSize, combinerOps, __functionAddress);
+        var __functionAddress = commandBuffer.capabilities().vkCmdSetFragmentShadingRateKHR;
+        $.CmdSetFragmentShadingRateKHR(__functionAddress, commandBuffer.address(), pFragmentSize, combinerOps);
     }
 
     /** {@code void vkCmdSetFragmentShadingRateKHR(VkCommandBuffer commandBuffer, VkExtent2D const * pFragmentSize, VkFragmentShadingRateCombinerOpKHR const * combinerOps)} */
@@ -96,28 +100,6 @@ public class KHRFragmentShadingRate {
             check(combinerOps, 2);
         }
         nvkCmdSetFragmentShadingRateKHR(commandBuffer, pFragmentSize.address(), memAddress(combinerOps));
-    }
-
-    /** {@code VkResult vkGetPhysicalDeviceFragmentShadingRatesKHR(VkPhysicalDevice physicalDevice, uint32_t * pFragmentShadingRateCount, VkPhysicalDeviceFragmentShadingRateKHR * pFragmentShadingRates)} */
-    @NativeType("VkResult")
-    public static int vkGetPhysicalDeviceFragmentShadingRatesKHR(VkPhysicalDevice physicalDevice, @NativeType("uint32_t *") int[] pFragmentShadingRateCount, @NativeType("VkPhysicalDeviceFragmentShadingRateKHR *") VkPhysicalDeviceFragmentShadingRateKHR.@Nullable Buffer pFragmentShadingRates) {
-        long __functionAddress = physicalDevice.getCapabilities().vkGetPhysicalDeviceFragmentShadingRatesKHR;
-        if (CHECKS) {
-            check(__functionAddress);
-            check(pFragmentShadingRateCount, 1);
-            checkSafe(pFragmentShadingRates, pFragmentShadingRateCount[0]);
-        }
-        return callPPPI(physicalDevice.address(), pFragmentShadingRateCount, memAddressSafe(pFragmentShadingRates), __functionAddress);
-    }
-
-    /** {@code void vkCmdSetFragmentShadingRateKHR(VkCommandBuffer commandBuffer, VkExtent2D const * pFragmentSize, VkFragmentShadingRateCombinerOpKHR const * combinerOps)} */
-    public static void vkCmdSetFragmentShadingRateKHR(VkCommandBuffer commandBuffer, @NativeType("VkExtent2D const *") VkExtent2D pFragmentSize, @NativeType("VkFragmentShadingRateCombinerOpKHR const *") int[] combinerOps) {
-        long __functionAddress = commandBuffer.getCapabilities().vkCmdSetFragmentShadingRateKHR;
-        if (CHECKS) {
-            check(__functionAddress);
-            check(combinerOps, 2);
-        }
-        callPPPV(commandBuffer.address(), pFragmentSize.address(), combinerOps, __functionAddress);
     }
 
 }

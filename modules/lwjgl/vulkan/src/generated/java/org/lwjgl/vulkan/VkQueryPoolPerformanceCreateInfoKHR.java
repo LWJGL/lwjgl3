@@ -14,7 +14,6 @@ import org.lwjgl.system.*;
 
 import static org.lwjgl.system.Checks.*;
 import static org.lwjgl.system.MemoryUtil.*;
-import static org.lwjgl.system.MemoryStack.*;
 
 /**
  * <pre>{@code
@@ -43,7 +42,7 @@ public class VkQueryPoolPerformanceCreateInfoKHR extends Struct<VkQueryPoolPerfo
         PCOUNTERINDICES;
 
     static {
-        Layout layout = __struct(
+        var layout = __struct(
             __member(4),
             __member(POINTER_SIZE),
             __member(4),
@@ -77,27 +76,23 @@ public class VkQueryPoolPerformanceCreateInfoKHR extends Struct<VkQueryPoolPerfo
      * <p>The created instance holds a strong reference to the container object.</p>
      */
     public VkQueryPoolPerformanceCreateInfoKHR(ByteBuffer container) {
-        super(memAddress(container), __checkContainer(container, SIZEOF));
+        __checkContainer(container, SIZEOF);
+        super(memAddress(container), container);
     }
 
     @Override
     public int sizeof() { return SIZEOF; }
 
     /** @return the value of the {@code sType} field. */
-    @NativeType("VkStructureType")
-    public int sType() { return nsType(address()); }
+    public @NativeType("VkStructureType") int sType() { return nsType(address()); }
     /** @return the value of the {@code pNext} field. */
-    @NativeType("void const *")
-    public long pNext() { return npNext(address()); }
+    public @NativeType("void const *") long pNext() { return npNext(address()); }
     /** @return the value of the {@code queueFamilyIndex} field. */
-    @NativeType("uint32_t")
-    public int queueFamilyIndex() { return nqueueFamilyIndex(address()); }
+    public @NativeType("uint32_t") int queueFamilyIndex() { return nqueueFamilyIndex(address()); }
     /** @return the value of the {@code counterIndexCount} field. */
-    @NativeType("uint32_t")
-    public int counterIndexCount() { return ncounterIndexCount(address()); }
+    public @NativeType("uint32_t") int counterIndexCount() { return ncounterIndexCount(address()); }
     /** @return a {@link IntBuffer} view of the data pointed to by the {@code pCounterIndices} field. */
-    @NativeType("uint32_t const *")
-    public IntBuffer pCounterIndices() { return npCounterIndices(address()); }
+    public @NativeType("uint32_t const *") IntBuffer pCounterIndices() { return npCounterIndices(address()); }
 
     /** Sets the specified value to the {@code sType} field. */
     public VkQueryPoolPerformanceCreateInfoKHR sType(@NativeType("VkStructureType") int value) { nsType(address(), value); return this; }
@@ -121,7 +116,6 @@ public class VkQueryPoolPerformanceCreateInfoKHR extends Struct<VkQueryPoolPerfo
         pNext(pNext);
         queueFamilyIndex(queueFamilyIndex);
         pCounterIndices(pCounterIndices);
-
         return this;
     }
 
@@ -151,7 +145,7 @@ public class VkQueryPoolPerformanceCreateInfoKHR extends Struct<VkQueryPoolPerfo
 
     /** Returns a new {@code VkQueryPoolPerformanceCreateInfoKHR} instance allocated with {@link BufferUtils}. */
     public static VkQueryPoolPerformanceCreateInfoKHR create() {
-        ByteBuffer container = BufferUtils.createByteBuffer(SIZEOF);
+        var container = BufferUtils.createByteBuffer(SIZEOF);
         return new VkQueryPoolPerformanceCreateInfoKHR(memAddress(container), container);
     }
 
@@ -189,7 +183,7 @@ public class VkQueryPoolPerformanceCreateInfoKHR extends Struct<VkQueryPoolPerfo
      * @param capacity the buffer capacity
      */
     public static VkQueryPoolPerformanceCreateInfoKHR.Buffer create(int capacity) {
-        ByteBuffer container = __create(capacity, SIZEOF);
+        var container = __create(capacity, SIZEOF);
         return new Buffer(memAddress(container), container, -1, 0, capacity, capacity);
     }
 
@@ -248,13 +242,13 @@ public class VkQueryPoolPerformanceCreateInfoKHR extends Struct<VkQueryPoolPerfo
 
     // -----------------------------------
 
-    /** Unsafe version of {@link #sType}. */
+    /** Unsafe version of {@link #sType() sType}. */
     public static int nsType(long struct) { return memGetInt(struct + VkQueryPoolPerformanceCreateInfoKHR.STYPE); }
-    /** Unsafe version of {@link #pNext}. */
+    /** Unsafe version of {@link #pNext() pNext}. */
     public static long npNext(long struct) { return memGetAddress(struct + VkQueryPoolPerformanceCreateInfoKHR.PNEXT); }
-    /** Unsafe version of {@link #queueFamilyIndex}. */
+    /** Unsafe version of {@link #queueFamilyIndex() queueFamilyIndex}. */
     public static int nqueueFamilyIndex(long struct) { return memGetInt(struct + VkQueryPoolPerformanceCreateInfoKHR.QUEUEFAMILYINDEX); }
-    /** Unsafe version of {@link #counterIndexCount}. */
+    /** Unsafe version of {@link #counterIndexCount() counterIndexCount}. */
     public static int ncounterIndexCount(long struct) { return memGetInt(struct + VkQueryPoolPerformanceCreateInfoKHR.COUNTERINDEXCOUNT); }
     /** Unsafe version of {@link #pCounterIndices() pCounterIndices}. */
     public static IntBuffer npCounterIndices(long struct) { return memIntBuffer(memGetAddress(struct + VkQueryPoolPerformanceCreateInfoKHR.PCOUNTERINDICES), ncounterIndexCount(struct)); }
@@ -268,7 +262,10 @@ public class VkQueryPoolPerformanceCreateInfoKHR extends Struct<VkQueryPoolPerfo
     /** Sets the specified value to the {@code counterIndexCount} field of the specified {@code struct}. */
     public static void ncounterIndexCount(long struct, int value) { memPutInt(struct + VkQueryPoolPerformanceCreateInfoKHR.COUNTERINDEXCOUNT, value); }
     /** Unsafe version of {@link #pCounterIndices(IntBuffer) pCounterIndices}. */
-    public static void npCounterIndices(long struct, IntBuffer value) { memPutAddress(struct + VkQueryPoolPerformanceCreateInfoKHR.PCOUNTERINDICES, memAddress(value)); ncounterIndexCount(struct, value.remaining()); }
+    public static void npCounterIndices(long struct, IntBuffer value) {
+        memPutAddress(struct + VkQueryPoolPerformanceCreateInfoKHR.PCOUNTERINDICES, memAddress(value));
+        ncounterIndexCount(struct, value.remaining());
+    }
 
     /**
      * Validates pointer members that should not be {@code NULL}.
@@ -323,20 +320,15 @@ public class VkQueryPoolPerformanceCreateInfoKHR extends Struct<VkQueryPoolPerfo
         }
 
         /** @return the value of the {@code sType} field. */
-        @NativeType("VkStructureType")
-        public int sType() { return VkQueryPoolPerformanceCreateInfoKHR.nsType(address()); }
+        public @NativeType("VkStructureType") int sType() { return VkQueryPoolPerformanceCreateInfoKHR.nsType(address()); }
         /** @return the value of the {@code pNext} field. */
-        @NativeType("void const *")
-        public long pNext() { return VkQueryPoolPerformanceCreateInfoKHR.npNext(address()); }
+        public @NativeType("void const *") long pNext() { return VkQueryPoolPerformanceCreateInfoKHR.npNext(address()); }
         /** @return the value of the {@code queueFamilyIndex} field. */
-        @NativeType("uint32_t")
-        public int queueFamilyIndex() { return VkQueryPoolPerformanceCreateInfoKHR.nqueueFamilyIndex(address()); }
+        public @NativeType("uint32_t") int queueFamilyIndex() { return VkQueryPoolPerformanceCreateInfoKHR.nqueueFamilyIndex(address()); }
         /** @return the value of the {@code counterIndexCount} field. */
-        @NativeType("uint32_t")
-        public int counterIndexCount() { return VkQueryPoolPerformanceCreateInfoKHR.ncounterIndexCount(address()); }
+        public @NativeType("uint32_t") int counterIndexCount() { return VkQueryPoolPerformanceCreateInfoKHR.ncounterIndexCount(address()); }
         /** @return a {@link IntBuffer} view of the data pointed to by the {@code pCounterIndices} field. */
-        @NativeType("uint32_t const *")
-        public IntBuffer pCounterIndices() { return VkQueryPoolPerformanceCreateInfoKHR.npCounterIndices(address()); }
+        public @NativeType("uint32_t const *") IntBuffer pCounterIndices() { return VkQueryPoolPerformanceCreateInfoKHR.npCounterIndices(address()); }
 
         /** Sets the specified value to the {@code sType} field. */
         public VkQueryPoolPerformanceCreateInfoKHR.Buffer sType(@NativeType("VkStructureType") int value) { VkQueryPoolPerformanceCreateInfoKHR.nsType(address(), value); return this; }

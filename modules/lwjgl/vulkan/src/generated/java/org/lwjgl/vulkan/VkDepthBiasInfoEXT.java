@@ -13,7 +13,6 @@ import org.lwjgl.*;
 import org.lwjgl.system.*;
 
 import static org.lwjgl.system.MemoryUtil.*;
-import static org.lwjgl.system.MemoryStack.*;
 
 /**
  * <pre>{@code
@@ -42,7 +41,7 @@ public class VkDepthBiasInfoEXT extends Struct<VkDepthBiasInfoEXT> implements Na
         DEPTHBIASSLOPEFACTOR;
 
     static {
-        Layout layout = __struct(
+        var layout = __struct(
             __member(4),
             __member(POINTER_SIZE),
             __member(4),
@@ -76,18 +75,17 @@ public class VkDepthBiasInfoEXT extends Struct<VkDepthBiasInfoEXT> implements Na
      * <p>The created instance holds a strong reference to the container object.</p>
      */
     public VkDepthBiasInfoEXT(ByteBuffer container) {
-        super(memAddress(container), __checkContainer(container, SIZEOF));
+        __checkContainer(container, SIZEOF);
+        super(memAddress(container), container);
     }
 
     @Override
     public int sizeof() { return SIZEOF; }
 
     /** @return the value of the {@code sType} field. */
-    @NativeType("VkStructureType")
-    public int sType() { return nsType(address()); }
+    public @NativeType("VkStructureType") int sType() { return nsType(address()); }
     /** @return the value of the {@code pNext} field. */
-    @NativeType("void const *")
-    public long pNext() { return npNext(address()); }
+    public @NativeType("void const *") long pNext() { return npNext(address()); }
     /** @return the value of the {@code depthBiasConstantFactor} field. */
     public float depthBiasConstantFactor() { return ndepthBiasConstantFactor(address()); }
     /** @return the value of the {@code depthBiasClamp} field. */
@@ -123,7 +121,6 @@ public class VkDepthBiasInfoEXT extends Struct<VkDepthBiasInfoEXT> implements Na
         depthBiasConstantFactor(depthBiasConstantFactor);
         depthBiasClamp(depthBiasClamp);
         depthBiasSlopeFactor(depthBiasSlopeFactor);
-
         return this;
     }
 
@@ -153,7 +150,7 @@ public class VkDepthBiasInfoEXT extends Struct<VkDepthBiasInfoEXT> implements Na
 
     /** Returns a new {@code VkDepthBiasInfoEXT} instance allocated with {@link BufferUtils}. */
     public static VkDepthBiasInfoEXT create() {
-        ByteBuffer container = BufferUtils.createByteBuffer(SIZEOF);
+        var container = BufferUtils.createByteBuffer(SIZEOF);
         return new VkDepthBiasInfoEXT(memAddress(container), container);
     }
 
@@ -191,7 +188,7 @@ public class VkDepthBiasInfoEXT extends Struct<VkDepthBiasInfoEXT> implements Na
      * @param capacity the buffer capacity
      */
     public static VkDepthBiasInfoEXT.Buffer create(int capacity) {
-        ByteBuffer container = __create(capacity, SIZEOF);
+        var container = __create(capacity, SIZEOF);
         return new Buffer(memAddress(container), container, -1, 0, capacity, capacity);
     }
 
@@ -250,15 +247,15 @@ public class VkDepthBiasInfoEXT extends Struct<VkDepthBiasInfoEXT> implements Na
 
     // -----------------------------------
 
-    /** Unsafe version of {@link #sType}. */
+    /** Unsafe version of {@link #sType() sType}. */
     public static int nsType(long struct) { return memGetInt(struct + VkDepthBiasInfoEXT.STYPE); }
-    /** Unsafe version of {@link #pNext}. */
+    /** Unsafe version of {@link #pNext() pNext}. */
     public static long npNext(long struct) { return memGetAddress(struct + VkDepthBiasInfoEXT.PNEXT); }
-    /** Unsafe version of {@link #depthBiasConstantFactor}. */
+    /** Unsafe version of {@link #depthBiasConstantFactor() depthBiasConstantFactor}. */
     public static float ndepthBiasConstantFactor(long struct) { return memGetFloat(struct + VkDepthBiasInfoEXT.DEPTHBIASCONSTANTFACTOR); }
-    /** Unsafe version of {@link #depthBiasClamp}. */
+    /** Unsafe version of {@link #depthBiasClamp() depthBiasClamp}. */
     public static float ndepthBiasClamp(long struct) { return memGetFloat(struct + VkDepthBiasInfoEXT.DEPTHBIASCLAMP); }
-    /** Unsafe version of {@link #depthBiasSlopeFactor}. */
+    /** Unsafe version of {@link #depthBiasSlopeFactor() depthBiasSlopeFactor}. */
     public static float ndepthBiasSlopeFactor(long struct) { return memGetFloat(struct + VkDepthBiasInfoEXT.DEPTHBIASSLOPEFACTOR); }
 
     /** Unsafe version of {@link #sType(int) sType}. */
@@ -316,11 +313,9 @@ public class VkDepthBiasInfoEXT extends Struct<VkDepthBiasInfoEXT> implements Na
         }
 
         /** @return the value of the {@code sType} field. */
-        @NativeType("VkStructureType")
-        public int sType() { return VkDepthBiasInfoEXT.nsType(address()); }
+        public @NativeType("VkStructureType") int sType() { return VkDepthBiasInfoEXT.nsType(address()); }
         /** @return the value of the {@code pNext} field. */
-        @NativeType("void const *")
-        public long pNext() { return VkDepthBiasInfoEXT.npNext(address()); }
+        public @NativeType("void const *") long pNext() { return VkDepthBiasInfoEXT.npNext(address()); }
         /** @return the value of the {@code depthBiasConstantFactor} field. */
         public float depthBiasConstantFactor() { return VkDepthBiasInfoEXT.ndepthBiasConstantFactor(address()); }
         /** @return the value of the {@code depthBiasClamp} field. */

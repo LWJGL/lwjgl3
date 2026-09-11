@@ -13,7 +13,6 @@ import org.lwjgl.*;
 import org.lwjgl.system.*;
 
 import static org.lwjgl.system.MemoryUtil.*;
-import static org.lwjgl.system.MemoryStack.*;
 
 /**
  * <pre><code>
@@ -44,7 +43,7 @@ public class XrSpaceVelocity extends Struct<XrSpaceVelocity> implements NativeRe
     static {
         XrVector3f.createSafe(NULL);
 
-        Layout layout = __struct(
+        var layout = __struct(
             __member(4),
             __member(POINTER_SIZE),
             __member(8),
@@ -78,21 +77,19 @@ public class XrSpaceVelocity extends Struct<XrSpaceVelocity> implements NativeRe
      * <p>The created instance holds a strong reference to the container object.</p>
      */
     public XrSpaceVelocity(ByteBuffer container) {
-        super(memAddress(container), __checkContainer(container, SIZEOF));
+        __checkContainer(container, SIZEOF);
+        super(memAddress(container), container);
     }
 
     @Override
     public int sizeof() { return SIZEOF; }
 
     /** @return the value of the {@code type} field. */
-    @NativeType("XrStructureType")
-    public int type() { return ntype(address()); }
+    public @NativeType("XrStructureType") int type() { return ntype(address()); }
     /** @return the value of the {@code next} field. */
-    @NativeType("void *")
-    public long next() { return nnext(address()); }
+    public @NativeType("void *") long next() { return nnext(address()); }
     /** @return the value of the {@code velocityFlags} field. */
-    @NativeType("XrSpaceVelocityFlags")
-    public long velocityFlags() { return nvelocityFlags(address()); }
+    public @NativeType("XrSpaceVelocityFlags") long velocityFlags() { return nvelocityFlags(address()); }
     /** @return a {@link XrVector3f} view of the {@code linearVelocity} field. */
     public XrVector3f linearVelocity() { return nlinearVelocity(address()); }
     /** @return a {@link XrVector3f} view of the {@code angularVelocity} field. */
@@ -128,7 +125,6 @@ public class XrSpaceVelocity extends Struct<XrSpaceVelocity> implements NativeRe
         velocityFlags(velocityFlags);
         linearVelocity(linearVelocity);
         angularVelocity(angularVelocity);
-
         return this;
     }
 
@@ -158,7 +154,7 @@ public class XrSpaceVelocity extends Struct<XrSpaceVelocity> implements NativeRe
 
     /** Returns a new {@code XrSpaceVelocity} instance allocated with {@link BufferUtils}. */
     public static XrSpaceVelocity create() {
-        ByteBuffer container = BufferUtils.createByteBuffer(SIZEOF);
+        var container = BufferUtils.createByteBuffer(SIZEOF);
         return new XrSpaceVelocity(memAddress(container), container);
     }
 
@@ -196,7 +192,7 @@ public class XrSpaceVelocity extends Struct<XrSpaceVelocity> implements NativeRe
      * @param capacity the buffer capacity
      */
     public static XrSpaceVelocity.Buffer create(int capacity) {
-        ByteBuffer container = __create(capacity, SIZEOF);
+        var container = __create(capacity, SIZEOF);
         return new Buffer(memAddress(container), container, -1, 0, capacity, capacity);
     }
 
@@ -255,15 +251,15 @@ public class XrSpaceVelocity extends Struct<XrSpaceVelocity> implements NativeRe
 
     // -----------------------------------
 
-    /** Unsafe version of {@link #type}. */
+    /** Unsafe version of {@link #type() type}. */
     public static int ntype(long struct) { return memGetInt(struct + XrSpaceVelocity.TYPE); }
-    /** Unsafe version of {@link #next}. */
+    /** Unsafe version of {@link #next() next}. */
     public static long nnext(long struct) { return memGetAddress(struct + XrSpaceVelocity.NEXT); }
-    /** Unsafe version of {@link #velocityFlags}. */
+    /** Unsafe version of {@link #velocityFlags() velocityFlags}. */
     public static long nvelocityFlags(long struct) { return memGetLong(struct + XrSpaceVelocity.VELOCITYFLAGS); }
-    /** Unsafe version of {@link #linearVelocity}. */
+    /** Unsafe version of {@link #linearVelocity() linearVelocity}. */
     public static XrVector3f nlinearVelocity(long struct) { return XrVector3f.create(struct + XrSpaceVelocity.LINEARVELOCITY); }
-    /** Unsafe version of {@link #angularVelocity}. */
+    /** Unsafe version of {@link #angularVelocity() angularVelocity}. */
     public static XrVector3f nangularVelocity(long struct) { return XrVector3f.create(struct + XrSpaceVelocity.ANGULARVELOCITY); }
 
     /** Unsafe version of {@link #type(int) type}. */
@@ -321,14 +317,11 @@ public class XrSpaceVelocity extends Struct<XrSpaceVelocity> implements NativeRe
         }
 
         /** @return the value of the {@code type} field. */
-        @NativeType("XrStructureType")
-        public int type() { return XrSpaceVelocity.ntype(address()); }
+        public @NativeType("XrStructureType") int type() { return XrSpaceVelocity.ntype(address()); }
         /** @return the value of the {@code next} field. */
-        @NativeType("void *")
-        public long next() { return XrSpaceVelocity.nnext(address()); }
+        public @NativeType("void *") long next() { return XrSpaceVelocity.nnext(address()); }
         /** @return the value of the {@code velocityFlags} field. */
-        @NativeType("XrSpaceVelocityFlags")
-        public long velocityFlags() { return XrSpaceVelocity.nvelocityFlags(address()); }
+        public @NativeType("XrSpaceVelocityFlags") long velocityFlags() { return XrSpaceVelocity.nvelocityFlags(address()); }
         /** @return a {@link XrVector3f} view of the {@code linearVelocity} field. */
         public XrVector3f linearVelocity() { return XrSpaceVelocity.nlinearVelocity(address()); }
         /** @return a {@link XrVector3f} view of the {@code angularVelocity} field. */

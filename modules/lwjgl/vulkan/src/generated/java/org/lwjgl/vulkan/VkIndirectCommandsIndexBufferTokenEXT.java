@@ -13,7 +13,6 @@ import org.lwjgl.*;
 import org.lwjgl.system.*;
 
 import static org.lwjgl.system.MemoryUtil.*;
-import static org.lwjgl.system.MemoryStack.*;
 
 /**
  * <pre>{@code
@@ -34,7 +33,7 @@ public class VkIndirectCommandsIndexBufferTokenEXT extends Struct<VkIndirectComm
         MODE;
 
     static {
-        Layout layout = __struct(
+        var layout = __struct(
             __member(4)
         );
 
@@ -60,15 +59,15 @@ public class VkIndirectCommandsIndexBufferTokenEXT extends Struct<VkIndirectComm
      * <p>The created instance holds a strong reference to the container object.</p>
      */
     public VkIndirectCommandsIndexBufferTokenEXT(ByteBuffer container) {
-        super(memAddress(container), __checkContainer(container, SIZEOF));
+        __checkContainer(container, SIZEOF);
+        super(memAddress(container), container);
     }
 
     @Override
     public int sizeof() { return SIZEOF; }
 
     /** @return the value of the {@code mode} field. */
-    @NativeType("VkIndirectCommandsInputModeFlagBitsEXT")
-    public int mode() { return nmode(address()); }
+    public @NativeType("VkIndirectCommandsInputModeFlagBitsEXT") int mode() { return nmode(address()); }
 
     /** Sets the specified value to the {@code mode} field. */
     public VkIndirectCommandsIndexBufferTokenEXT mode(@NativeType("VkIndirectCommandsInputModeFlagBitsEXT") int value) { nmode(address(), value); return this; }
@@ -99,7 +98,7 @@ public class VkIndirectCommandsIndexBufferTokenEXT extends Struct<VkIndirectComm
 
     /** Returns a new {@code VkIndirectCommandsIndexBufferTokenEXT} instance allocated with {@link BufferUtils}. */
     public static VkIndirectCommandsIndexBufferTokenEXT create() {
-        ByteBuffer container = BufferUtils.createByteBuffer(SIZEOF);
+        var container = BufferUtils.createByteBuffer(SIZEOF);
         return new VkIndirectCommandsIndexBufferTokenEXT(memAddress(container), container);
     }
 
@@ -137,7 +136,7 @@ public class VkIndirectCommandsIndexBufferTokenEXT extends Struct<VkIndirectComm
      * @param capacity the buffer capacity
      */
     public static VkIndirectCommandsIndexBufferTokenEXT.Buffer create(int capacity) {
-        ByteBuffer container = __create(capacity, SIZEOF);
+        var container = __create(capacity, SIZEOF);
         return new Buffer(memAddress(container), container, -1, 0, capacity, capacity);
     }
 
@@ -196,7 +195,7 @@ public class VkIndirectCommandsIndexBufferTokenEXT extends Struct<VkIndirectComm
 
     // -----------------------------------
 
-    /** Unsafe version of {@link #mode}. */
+    /** Unsafe version of {@link #mode() mode}. */
     public static int nmode(long struct) { return memGetInt(struct + VkIndirectCommandsIndexBufferTokenEXT.MODE); }
 
     /** Unsafe version of {@link #mode(int) mode}. */
@@ -246,8 +245,7 @@ public class VkIndirectCommandsIndexBufferTokenEXT extends Struct<VkIndirectComm
         }
 
         /** @return the value of the {@code mode} field. */
-        @NativeType("VkIndirectCommandsInputModeFlagBitsEXT")
-        public int mode() { return VkIndirectCommandsIndexBufferTokenEXT.nmode(address()); }
+        public @NativeType("VkIndirectCommandsInputModeFlagBitsEXT") int mode() { return VkIndirectCommandsIndexBufferTokenEXT.nmode(address()); }
 
         /** Sets the specified value to the {@code mode} field. */
         public VkIndirectCommandsIndexBufferTokenEXT.Buffer mode(@NativeType("VkIndirectCommandsInputModeFlagBitsEXT") int value) { VkIndirectCommandsIndexBufferTokenEXT.nmode(address(), value); return this; }

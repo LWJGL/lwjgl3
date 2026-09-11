@@ -14,7 +14,6 @@ import org.lwjgl.system.*;
 
 import static org.lwjgl.system.Checks.*;
 import static org.lwjgl.system.MemoryUtil.*;
-import static org.lwjgl.system.MemoryStack.*;
 
 /**
  * <pre>{@code
@@ -46,7 +45,7 @@ public class BGFXVideoDecoderInit extends Struct<BGFXVideoDecoderInit> implement
         FLAGS;
 
     static {
-        Layout layout = __struct(
+        var layout = __struct(
             __member(4),
             __member(4),
             __member(POINTER_SIZE),
@@ -82,30 +81,25 @@ public class BGFXVideoDecoderInit extends Struct<BGFXVideoDecoderInit> implement
      * <p>The created instance holds a strong reference to the container object.</p>
      */
     public BGFXVideoDecoderInit(ByteBuffer container) {
-        super(memAddress(container), __checkContainer(container, SIZEOF));
+        __checkContainer(container, SIZEOF);
+        super(memAddress(container), container);
     }
 
     @Override
     public int sizeof() { return SIZEOF; }
 
     /** @return the value of the {@code magic} field. */
-    @NativeType("uint32_t")
-    public int magic() { return nmagic(address()); }
+    public @NativeType("uint32_t") int magic() { return nmagic(address()); }
     /** @return the value of the {@code codec} field. */
-    @NativeType("bgfx_video_codec_t")
-    public int codec() { return ncodec(address()); }
+    public @NativeType("bgfx_video_codec_t") int codec() { return ncodec(address()); }
     /** @return a {@link ByteBuffer} view of the data pointed to by the {@code parameterSets} field. */
-    @NativeType("uint8_t const *")
-    public ByteBuffer parameterSets() { return nparameterSets(address()); }
+    public @NativeType("uint8_t const *") ByteBuffer parameterSets() { return nparameterSets(address()); }
     /** @return the value of the {@code parameterSetsSize} field. */
-    @NativeType("uint32_t")
-    public int parameterSetsSize() { return nparameterSetsSize(address()); }
+    public @NativeType("uint32_t") int parameterSetsSize() { return nparameterSetsSize(address()); }
     /** @return the value of the {@code cachedAuBytes} field. */
-    @NativeType("uint32_t")
-    public int cachedAuBytes() { return ncachedAuBytes(address()); }
+    public @NativeType("uint32_t") int cachedAuBytes() { return ncachedAuBytes(address()); }
     /** @return the value of the {@code flags} field. */
-    @NativeType("uint8_t")
-    public byte flags() { return nflags(address()); }
+    public @NativeType("uint8_t") byte flags() { return nflags(address()); }
 
     /** Sets the specified value to the {@code magic} field. */
     public BGFXVideoDecoderInit magic(@NativeType("uint32_t") int value) { nmagic(address(), value); return this; }
@@ -131,7 +125,6 @@ public class BGFXVideoDecoderInit extends Struct<BGFXVideoDecoderInit> implement
         parameterSets(parameterSets);
         cachedAuBytes(cachedAuBytes);
         flags(flags);
-
         return this;
     }
 
@@ -161,7 +154,7 @@ public class BGFXVideoDecoderInit extends Struct<BGFXVideoDecoderInit> implement
 
     /** Returns a new {@code BGFXVideoDecoderInit} instance allocated with {@link BufferUtils}. */
     public static BGFXVideoDecoderInit create() {
-        ByteBuffer container = BufferUtils.createByteBuffer(SIZEOF);
+        var container = BufferUtils.createByteBuffer(SIZEOF);
         return new BGFXVideoDecoderInit(memAddress(container), container);
     }
 
@@ -199,7 +192,7 @@ public class BGFXVideoDecoderInit extends Struct<BGFXVideoDecoderInit> implement
      * @param capacity the buffer capacity
      */
     public static BGFXVideoDecoderInit.Buffer create(int capacity) {
-        ByteBuffer container = __create(capacity, SIZEOF);
+        var container = __create(capacity, SIZEOF);
         return new Buffer(memAddress(container), container, -1, 0, capacity, capacity);
     }
 
@@ -258,17 +251,17 @@ public class BGFXVideoDecoderInit extends Struct<BGFXVideoDecoderInit> implement
 
     // -----------------------------------
 
-    /** Unsafe version of {@link #magic}. */
+    /** Unsafe version of {@link #magic() magic}. */
     public static int nmagic(long struct) { return memGetInt(struct + BGFXVideoDecoderInit.MAGIC); }
-    /** Unsafe version of {@link #codec}. */
+    /** Unsafe version of {@link #codec() codec}. */
     public static int ncodec(long struct) { return memGetInt(struct + BGFXVideoDecoderInit.CODEC); }
     /** Unsafe version of {@link #parameterSets() parameterSets}. */
     public static ByteBuffer nparameterSets(long struct) { return memByteBuffer(memGetAddress(struct + BGFXVideoDecoderInit.PARAMETERSETS), nparameterSetsSize(struct)); }
-    /** Unsafe version of {@link #parameterSetsSize}. */
+    /** Unsafe version of {@link #parameterSetsSize() parameterSetsSize}. */
     public static int nparameterSetsSize(long struct) { return memGetInt(struct + BGFXVideoDecoderInit.PARAMETERSETSSIZE); }
-    /** Unsafe version of {@link #cachedAuBytes}. */
+    /** Unsafe version of {@link #cachedAuBytes() cachedAuBytes}. */
     public static int ncachedAuBytes(long struct) { return memGetInt(struct + BGFXVideoDecoderInit.CACHEDAUBYTES); }
-    /** Unsafe version of {@link #flags}. */
+    /** Unsafe version of {@link #flags() flags}. */
     public static byte nflags(long struct) { return memGetByte(struct + BGFXVideoDecoderInit.FLAGS); }
 
     /** Unsafe version of {@link #magic(int) magic}. */
@@ -276,7 +269,10 @@ public class BGFXVideoDecoderInit extends Struct<BGFXVideoDecoderInit> implement
     /** Unsafe version of {@link #codec(int) codec}. */
     public static void ncodec(long struct, int value) { memPutInt(struct + BGFXVideoDecoderInit.CODEC, value); }
     /** Unsafe version of {@link #parameterSets(ByteBuffer) parameterSets}. */
-    public static void nparameterSets(long struct, ByteBuffer value) { memPutAddress(struct + BGFXVideoDecoderInit.PARAMETERSETS, memAddress(value)); nparameterSetsSize(struct, value.remaining()); }
+    public static void nparameterSets(long struct, ByteBuffer value) {
+        memPutAddress(struct + BGFXVideoDecoderInit.PARAMETERSETS, memAddress(value));
+        nparameterSetsSize(struct, value.remaining());
+    }
     /** Sets the specified value to the {@code parameterSetsSize} field of the specified {@code struct}. */
     public static void nparameterSetsSize(long struct, int value) { memPutInt(struct + BGFXVideoDecoderInit.PARAMETERSETSSIZE, value); }
     /** Unsafe version of {@link #cachedAuBytes(int) cachedAuBytes}. */
@@ -337,23 +333,17 @@ public class BGFXVideoDecoderInit extends Struct<BGFXVideoDecoderInit> implement
         }
 
         /** @return the value of the {@code magic} field. */
-        @NativeType("uint32_t")
-        public int magic() { return BGFXVideoDecoderInit.nmagic(address()); }
+        public @NativeType("uint32_t") int magic() { return BGFXVideoDecoderInit.nmagic(address()); }
         /** @return the value of the {@code codec} field. */
-        @NativeType("bgfx_video_codec_t")
-        public int codec() { return BGFXVideoDecoderInit.ncodec(address()); }
+        public @NativeType("bgfx_video_codec_t") int codec() { return BGFXVideoDecoderInit.ncodec(address()); }
         /** @return a {@link ByteBuffer} view of the data pointed to by the {@code parameterSets} field. */
-        @NativeType("uint8_t const *")
-        public ByteBuffer parameterSets() { return BGFXVideoDecoderInit.nparameterSets(address()); }
+        public @NativeType("uint8_t const *") ByteBuffer parameterSets() { return BGFXVideoDecoderInit.nparameterSets(address()); }
         /** @return the value of the {@code parameterSetsSize} field. */
-        @NativeType("uint32_t")
-        public int parameterSetsSize() { return BGFXVideoDecoderInit.nparameterSetsSize(address()); }
+        public @NativeType("uint32_t") int parameterSetsSize() { return BGFXVideoDecoderInit.nparameterSetsSize(address()); }
         /** @return the value of the {@code cachedAuBytes} field. */
-        @NativeType("uint32_t")
-        public int cachedAuBytes() { return BGFXVideoDecoderInit.ncachedAuBytes(address()); }
+        public @NativeType("uint32_t") int cachedAuBytes() { return BGFXVideoDecoderInit.ncachedAuBytes(address()); }
         /** @return the value of the {@code flags} field. */
-        @NativeType("uint8_t")
-        public byte flags() { return BGFXVideoDecoderInit.nflags(address()); }
+        public @NativeType("uint8_t") byte flags() { return BGFXVideoDecoderInit.nflags(address()); }
 
         /** Sets the specified value to the {@code magic} field. */
         public BGFXVideoDecoderInit.Buffer magic(@NativeType("uint32_t") int value) { BGFXVideoDecoderInit.nmagic(address(), value); return this; }

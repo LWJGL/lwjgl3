@@ -5,25 +5,20 @@
  */
 package org.lwjgl.openxr;
 
-/** Wraps an {@code XrSceneMeshingTrackerANDROID} handle. */
-public class XrSceneMeshingTrackerANDROID extends DispatchableHandle {
+/**
+ * Wraps an {@code XrSceneMeshingTrackerANDROID} handle.
+ *
+ * @param address the native {@code XrSceneMeshingTrackerANDROID} handle
+ * @param session the {@code XrSession} from which {@code address} was created
+ */
+public record XrSceneMeshingTrackerANDROID(
+    long address,
+    XrSession session
+) implements DispatchableHandle {
 
-    private final XrSession session;
-
-    /**
-     * Creates an {@code XrSceneMeshingTrackerANDROID} using the specified native handle and {@code XrSession}.
-     *
-     * @param handle  the native {@code XrSceneMeshingTrackerANDROID} handle
-     * @param session the {@code XrSession} from which {@code handle} was created
-     */
-    public XrSceneMeshingTrackerANDROID(long handle, XrSession session) {
-        super(handle, session.getCapabilities());
-        this.session = session;
-    }
-
-    /** Returns the {@code XrSession} from which this handle was created. */
-    public XrSession getSession() {
-        return session;
+    @Override
+    public XRCapabilities capabilities() {
+        return session.capabilities();
     }
 
 }

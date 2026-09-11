@@ -14,7 +14,6 @@ import org.lwjgl.system.*;
 
 import static org.lwjgl.system.Checks.*;
 import static org.lwjgl.system.MemoryUtil.*;
-import static org.lwjgl.system.MemoryStack.*;
 
 /**
  * <pre><code>
@@ -41,7 +40,7 @@ public class XrSpatialComponentBounded2DListEXT extends Struct<XrSpatialComponen
         BOUNDS;
 
     static {
-        Layout layout = __struct(
+        var layout = __struct(
             __member(4),
             __member(POINTER_SIZE),
             __member(4),
@@ -73,24 +72,21 @@ public class XrSpatialComponentBounded2DListEXT extends Struct<XrSpatialComponen
      * <p>The created instance holds a strong reference to the container object.</p>
      */
     public XrSpatialComponentBounded2DListEXT(ByteBuffer container) {
-        super(memAddress(container), __checkContainer(container, SIZEOF));
+        __checkContainer(container, SIZEOF);
+        super(memAddress(container), container);
     }
 
     @Override
     public int sizeof() { return SIZEOF; }
 
     /** @return the value of the {@code type} field. */
-    @NativeType("XrStructureType")
-    public int type() { return ntype(address()); }
+    public @NativeType("XrStructureType") int type() { return ntype(address()); }
     /** @return the value of the {@code next} field. */
-    @NativeType("void *")
-    public long next() { return nnext(address()); }
+    public @NativeType("void *") long next() { return nnext(address()); }
     /** @return the value of the {@code boundCount} field. */
-    @NativeType("uint32_t")
-    public int boundCount() { return nboundCount(address()); }
+    public @NativeType("uint32_t") int boundCount() { return nboundCount(address()); }
     /** @return a {@link XrSpatialBounded2DDataEXT.Buffer} view of the struct array pointed to by the {@code bounds} field. */
-    @NativeType("XrSpatialBounded2DDataEXT *")
-    public XrSpatialBounded2DDataEXT.Buffer bounds() { return nbounds(address()); }
+    public @NativeType("XrSpatialBounded2DDataEXT *") XrSpatialBounded2DDataEXT.Buffer bounds() { return nbounds(address()); }
 
     /** Sets the specified value to the {@code type} field. */
     public XrSpatialComponentBounded2DListEXT type(@NativeType("XrStructureType") int value) { ntype(address(), value); return this; }
@@ -110,7 +106,6 @@ public class XrSpatialComponentBounded2DListEXT extends Struct<XrSpatialComponen
         type(type);
         next(next);
         bounds(bounds);
-
         return this;
     }
 
@@ -140,7 +135,7 @@ public class XrSpatialComponentBounded2DListEXT extends Struct<XrSpatialComponen
 
     /** Returns a new {@code XrSpatialComponentBounded2DListEXT} instance allocated with {@link BufferUtils}. */
     public static XrSpatialComponentBounded2DListEXT create() {
-        ByteBuffer container = BufferUtils.createByteBuffer(SIZEOF);
+        var container = BufferUtils.createByteBuffer(SIZEOF);
         return new XrSpatialComponentBounded2DListEXT(memAddress(container), container);
     }
 
@@ -178,7 +173,7 @@ public class XrSpatialComponentBounded2DListEXT extends Struct<XrSpatialComponen
      * @param capacity the buffer capacity
      */
     public static XrSpatialComponentBounded2DListEXT.Buffer create(int capacity) {
-        ByteBuffer container = __create(capacity, SIZEOF);
+        var container = __create(capacity, SIZEOF);
         return new Buffer(memAddress(container), container, -1, 0, capacity, capacity);
     }
 
@@ -237,13 +232,13 @@ public class XrSpatialComponentBounded2DListEXT extends Struct<XrSpatialComponen
 
     // -----------------------------------
 
-    /** Unsafe version of {@link #type}. */
+    /** Unsafe version of {@link #type() type}. */
     public static int ntype(long struct) { return memGetInt(struct + XrSpatialComponentBounded2DListEXT.TYPE); }
-    /** Unsafe version of {@link #next}. */
+    /** Unsafe version of {@link #next() next}. */
     public static long nnext(long struct) { return memGetAddress(struct + XrSpatialComponentBounded2DListEXT.NEXT); }
-    /** Unsafe version of {@link #boundCount}. */
+    /** Unsafe version of {@link #boundCount() boundCount}. */
     public static int nboundCount(long struct) { return memGetInt(struct + XrSpatialComponentBounded2DListEXT.BOUNDCOUNT); }
-    /** Unsafe version of {@link #bounds}. */
+    /** Unsafe version of {@link #bounds() bounds}. */
     public static XrSpatialBounded2DDataEXT.Buffer nbounds(long struct) { return XrSpatialBounded2DDataEXT.create(memGetAddress(struct + XrSpatialComponentBounded2DListEXT.BOUNDS), nboundCount(struct)); }
 
     /** Unsafe version of {@link #type(int) type}. */
@@ -253,7 +248,10 @@ public class XrSpatialComponentBounded2DListEXT extends Struct<XrSpatialComponen
     /** Sets the specified value to the {@code boundCount} field of the specified {@code struct}. */
     public static void nboundCount(long struct, int value) { memPutInt(struct + XrSpatialComponentBounded2DListEXT.BOUNDCOUNT, value); }
     /** Unsafe version of {@link #bounds(XrSpatialBounded2DDataEXT.Buffer) bounds}. */
-    public static void nbounds(long struct, XrSpatialBounded2DDataEXT.Buffer value) { memPutAddress(struct + XrSpatialComponentBounded2DListEXT.BOUNDS, value.address()); nboundCount(struct, value.remaining()); }
+    public static void nbounds(long struct, XrSpatialBounded2DDataEXT.Buffer value) {
+        memPutAddress(struct + XrSpatialComponentBounded2DListEXT.BOUNDS, value.address());
+        nboundCount(struct, value.remaining());
+    }
 
     /**
      * Validates pointer members that should not be {@code NULL}.
@@ -308,17 +306,13 @@ public class XrSpatialComponentBounded2DListEXT extends Struct<XrSpatialComponen
         }
 
         /** @return the value of the {@code type} field. */
-        @NativeType("XrStructureType")
-        public int type() { return XrSpatialComponentBounded2DListEXT.ntype(address()); }
+        public @NativeType("XrStructureType") int type() { return XrSpatialComponentBounded2DListEXT.ntype(address()); }
         /** @return the value of the {@code next} field. */
-        @NativeType("void *")
-        public long next() { return XrSpatialComponentBounded2DListEXT.nnext(address()); }
+        public @NativeType("void *") long next() { return XrSpatialComponentBounded2DListEXT.nnext(address()); }
         /** @return the value of the {@code boundCount} field. */
-        @NativeType("uint32_t")
-        public int boundCount() { return XrSpatialComponentBounded2DListEXT.nboundCount(address()); }
+        public @NativeType("uint32_t") int boundCount() { return XrSpatialComponentBounded2DListEXT.nboundCount(address()); }
         /** @return a {@link XrSpatialBounded2DDataEXT.Buffer} view of the struct array pointed to by the {@code bounds} field. */
-        @NativeType("XrSpatialBounded2DDataEXT *")
-        public XrSpatialBounded2DDataEXT.Buffer bounds() { return XrSpatialComponentBounded2DListEXT.nbounds(address()); }
+        public @NativeType("XrSpatialBounded2DDataEXT *") XrSpatialBounded2DDataEXT.Buffer bounds() { return XrSpatialComponentBounded2DListEXT.nbounds(address()); }
 
         /** Sets the specified value to the {@code type} field. */
         public XrSpatialComponentBounded2DListEXT.Buffer type(@NativeType("XrStructureType") int value) { XrSpatialComponentBounded2DListEXT.ntype(address(), value); return this; }

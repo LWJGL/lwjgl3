@@ -7,15 +7,28 @@ package org.lwjgl.vulkan;
 
 import org.jspecify.annotations.*;
 
+import java.lang.foreign.*;
 import java.nio.*;
 
 import org.lwjgl.system.*;
+import org.lwjgl.system.ffm.*;
 
 import static org.lwjgl.system.Checks.*;
-import static org.lwjgl.system.JNI.*;
 import static org.lwjgl.system.MemoryUtil.*;
+import static org.lwjgl.system.ffm.FFM.*;
 
 public class EXTFullScreenExclusive {
+
+    public static final Binding $ = ffmGenerate(Binding.class, VK.LIBRARY_CONFIG);
+
+    @FFMFunctionAddress
+    @FFMPrefix("vk")
+    public interface Binding {
+        int GetPhysicalDeviceSurfacePresentModes2EXT(MemorySegment __functionAddress, @FFMPointer long physicalDevice, @FFMPointer long pSurfaceInfo, @FFMPointer long pPresentModeCount, @FFMNullable @FFMPointer long pPresentModes);
+        int AcquireFullScreenExclusiveModeEXT(MemorySegment __functionAddress, @FFMPointer long device, long swapchain);
+        int ReleaseFullScreenExclusiveModeEXT(MemorySegment __functionAddress, @FFMPointer long device, long swapchain);
+        int GetDeviceGroupSurfacePresentModes2EXT(MemorySegment __functionAddress, @FFMPointer long device, @FFMPointer long pSurfaceInfo, @FFMPointer long pModes);
+    }
 
     public static final int VK_EXT_FULL_SCREEN_EXCLUSIVE_SPEC_VERSION = 4;
 
@@ -42,16 +55,12 @@ public class EXTFullScreenExclusive {
 
     /** {@code VkResult vkGetPhysicalDeviceSurfacePresentModes2EXT(VkPhysicalDevice physicalDevice, VkPhysicalDeviceSurfaceInfo2KHR const * pSurfaceInfo, uint32_t * pPresentModeCount, VkPresentModeKHR * pPresentModes)} */
     public static int nvkGetPhysicalDeviceSurfacePresentModes2EXT(VkPhysicalDevice physicalDevice, long pSurfaceInfo, long pPresentModeCount, long pPresentModes) {
-        long __functionAddress = physicalDevice.getCapabilities().vkGetPhysicalDeviceSurfacePresentModes2EXT;
-        if (CHECKS) {
-            check(__functionAddress);
-        }
-        return callPPPPI(physicalDevice.address(), pSurfaceInfo, pPresentModeCount, pPresentModes, __functionAddress);
+        var __functionAddress = physicalDevice.capabilities().vkGetPhysicalDeviceSurfacePresentModes2EXT;
+        return $.GetPhysicalDeviceSurfacePresentModes2EXT(__functionAddress, physicalDevice.address(), pSurfaceInfo, pPresentModeCount, pPresentModes);
     }
 
     /** {@code VkResult vkGetPhysicalDeviceSurfacePresentModes2EXT(VkPhysicalDevice physicalDevice, VkPhysicalDeviceSurfaceInfo2KHR const * pSurfaceInfo, uint32_t * pPresentModeCount, VkPresentModeKHR * pPresentModes)} */
-    @NativeType("VkResult")
-    public static int vkGetPhysicalDeviceSurfacePresentModes2EXT(VkPhysicalDevice physicalDevice, @NativeType("VkPhysicalDeviceSurfaceInfo2KHR const *") VkPhysicalDeviceSurfaceInfo2KHR pSurfaceInfo, @NativeType("uint32_t *") IntBuffer pPresentModeCount, @NativeType("VkPresentModeKHR *") @Nullable IntBuffer pPresentModes) {
+    public static @NativeType("VkResult") int vkGetPhysicalDeviceSurfacePresentModes2EXT(VkPhysicalDevice physicalDevice, @NativeType("VkPhysicalDeviceSurfaceInfo2KHR const *") VkPhysicalDeviceSurfaceInfo2KHR pSurfaceInfo, @NativeType("uint32_t *") IntBuffer pPresentModeCount, @Nullable @NativeType("VkPresentModeKHR *") IntBuffer pPresentModes) {
         if (CHECKS) {
             check(pPresentModeCount, 1);
             checkSafe(pPresentModes, pPresentModeCount.get(pPresentModeCount.position()));
@@ -62,68 +71,33 @@ public class EXTFullScreenExclusive {
     // --- [ vkAcquireFullScreenExclusiveModeEXT ] ---
 
     /** {@code VkResult vkAcquireFullScreenExclusiveModeEXT(VkDevice device, VkSwapchainKHR swapchain)} */
-    @NativeType("VkResult")
-    public static int vkAcquireFullScreenExclusiveModeEXT(VkDevice device, @NativeType("VkSwapchainKHR") long swapchain) {
-        long __functionAddress = device.getCapabilities().vkAcquireFullScreenExclusiveModeEXT;
-        if (CHECKS) {
-            check(__functionAddress);
-        }
-        return callPJI(device.address(), swapchain, __functionAddress);
+    public static @NativeType("VkResult") int vkAcquireFullScreenExclusiveModeEXT(VkDevice device, @NativeType("VkSwapchainKHR") long swapchain) {
+        var __functionAddress = device.capabilities().vkAcquireFullScreenExclusiveModeEXT;
+        return $.AcquireFullScreenExclusiveModeEXT(__functionAddress, device.address(), swapchain);
     }
 
     // --- [ vkReleaseFullScreenExclusiveModeEXT ] ---
 
     /** {@code VkResult vkReleaseFullScreenExclusiveModeEXT(VkDevice device, VkSwapchainKHR swapchain)} */
-    @NativeType("VkResult")
-    public static int vkReleaseFullScreenExclusiveModeEXT(VkDevice device, @NativeType("VkSwapchainKHR") long swapchain) {
-        long __functionAddress = device.getCapabilities().vkReleaseFullScreenExclusiveModeEXT;
-        if (CHECKS) {
-            check(__functionAddress);
-        }
-        return callPJI(device.address(), swapchain, __functionAddress);
+    public static @NativeType("VkResult") int vkReleaseFullScreenExclusiveModeEXT(VkDevice device, @NativeType("VkSwapchainKHR") long swapchain) {
+        var __functionAddress = device.capabilities().vkReleaseFullScreenExclusiveModeEXT;
+        return $.ReleaseFullScreenExclusiveModeEXT(__functionAddress, device.address(), swapchain);
     }
 
     // --- [ vkGetDeviceGroupSurfacePresentModes2EXT ] ---
 
     /** {@code VkResult vkGetDeviceGroupSurfacePresentModes2EXT(VkDevice device, VkPhysicalDeviceSurfaceInfo2KHR const * pSurfaceInfo, VkDeviceGroupPresentModeFlagsKHR * pModes)} */
     public static int nvkGetDeviceGroupSurfacePresentModes2EXT(VkDevice device, long pSurfaceInfo, long pModes) {
-        long __functionAddress = device.getCapabilities().vkGetDeviceGroupSurfacePresentModes2EXT;
-        if (CHECKS) {
-            check(__functionAddress);
-        }
-        return callPPPI(device.address(), pSurfaceInfo, pModes, __functionAddress);
+        var __functionAddress = device.capabilities().vkGetDeviceGroupSurfacePresentModes2EXT;
+        return $.GetDeviceGroupSurfacePresentModes2EXT(__functionAddress, device.address(), pSurfaceInfo, pModes);
     }
 
     /** {@code VkResult vkGetDeviceGroupSurfacePresentModes2EXT(VkDevice device, VkPhysicalDeviceSurfaceInfo2KHR const * pSurfaceInfo, VkDeviceGroupPresentModeFlagsKHR * pModes)} */
-    @NativeType("VkResult")
-    public static int vkGetDeviceGroupSurfacePresentModes2EXT(VkDevice device, @NativeType("VkPhysicalDeviceSurfaceInfo2KHR const *") VkPhysicalDeviceSurfaceInfo2KHR pSurfaceInfo, @NativeType("VkDeviceGroupPresentModeFlagsKHR *") IntBuffer pModes) {
+    public static @NativeType("VkResult") int vkGetDeviceGroupSurfacePresentModes2EXT(VkDevice device, @NativeType("VkPhysicalDeviceSurfaceInfo2KHR const *") VkPhysicalDeviceSurfaceInfo2KHR pSurfaceInfo, @NativeType("VkDeviceGroupPresentModeFlagsKHR *") IntBuffer pModes) {
         if (CHECKS) {
             check(pModes, 1);
         }
         return nvkGetDeviceGroupSurfacePresentModes2EXT(device, pSurfaceInfo.address(), memAddress(pModes));
-    }
-
-    /** {@code VkResult vkGetPhysicalDeviceSurfacePresentModes2EXT(VkPhysicalDevice physicalDevice, VkPhysicalDeviceSurfaceInfo2KHR const * pSurfaceInfo, uint32_t * pPresentModeCount, VkPresentModeKHR * pPresentModes)} */
-    @NativeType("VkResult")
-    public static int vkGetPhysicalDeviceSurfacePresentModes2EXT(VkPhysicalDevice physicalDevice, @NativeType("VkPhysicalDeviceSurfaceInfo2KHR const *") VkPhysicalDeviceSurfaceInfo2KHR pSurfaceInfo, @NativeType("uint32_t *") int[] pPresentModeCount, @NativeType("VkPresentModeKHR *") int @Nullable [] pPresentModes) {
-        long __functionAddress = physicalDevice.getCapabilities().vkGetPhysicalDeviceSurfacePresentModes2EXT;
-        if (CHECKS) {
-            check(__functionAddress);
-            check(pPresentModeCount, 1);
-            checkSafe(pPresentModes, pPresentModeCount[0]);
-        }
-        return callPPPPI(physicalDevice.address(), pSurfaceInfo.address(), pPresentModeCount, pPresentModes, __functionAddress);
-    }
-
-    /** {@code VkResult vkGetDeviceGroupSurfacePresentModes2EXT(VkDevice device, VkPhysicalDeviceSurfaceInfo2KHR const * pSurfaceInfo, VkDeviceGroupPresentModeFlagsKHR * pModes)} */
-    @NativeType("VkResult")
-    public static int vkGetDeviceGroupSurfacePresentModes2EXT(VkDevice device, @NativeType("VkPhysicalDeviceSurfaceInfo2KHR const *") VkPhysicalDeviceSurfaceInfo2KHR pSurfaceInfo, @NativeType("VkDeviceGroupPresentModeFlagsKHR *") int[] pModes) {
-        long __functionAddress = device.getCapabilities().vkGetDeviceGroupSurfacePresentModes2EXT;
-        if (CHECKS) {
-            check(__functionAddress);
-            check(pModes, 1);
-        }
-        return callPPPI(device.address(), pSurfaceInfo.address(), pModes, __functionAddress);
     }
 
 }

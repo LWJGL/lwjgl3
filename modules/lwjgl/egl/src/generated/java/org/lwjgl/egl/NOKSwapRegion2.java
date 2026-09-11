@@ -7,15 +7,25 @@ package org.lwjgl.egl;
 
 import org.jspecify.annotations.*;
 
+import java.lang.foreign.*;
 import java.nio.*;
 
 import org.lwjgl.system.*;
+import org.lwjgl.system.ffm.*;
 
 import static org.lwjgl.system.Checks.*;
-import static org.lwjgl.system.JNI.*;
 import static org.lwjgl.system.MemoryUtil.*;
+import static org.lwjgl.system.ffm.FFM.*;
 
 public class NOKSwapRegion2 {
+
+    public static final Binding $ = ffmGenerate(Binding.class, EGL.LIBRARY_CONFIG);
+
+    @FFMFunctionAddress
+    @FFMPrefix("egl")
+    public interface Binding {
+        @FFMBooleanInt boolean SwapBuffersRegion2NOK(MemorySegment __functionAddress, @FFMPointer long dpy, @FFMPointer long surface, int numRects, @FFMNullable @FFMPointer long rects);
+    }
 
     protected NOKSwapRegion2() {
         throw new UnsupportedOperationException();
@@ -25,31 +35,13 @@ public class NOKSwapRegion2 {
 
     /** {@code EGLBoolean eglSwapBuffersRegion2NOK(EGLDisplay dpy, EGLSurface surface, EGLint numRects, EGLint const * rects)} */
     public static int neglSwapBuffersRegion2NOK(long dpy, long surface, int numRects, long rects) {
-        long __functionAddress = EGL.getCapabilities().eglSwapBuffersRegion2NOK;
-        if (CHECKS) {
-            check(__functionAddress);
-            check(dpy);
-            check(surface);
-        }
-        return callPPPI(dpy, surface, numRects, rects, __functionAddress);
+        var __functionAddress = EGL.getCapabilities().eglSwapBuffersRegion2NOK;
+        return $.SwapBuffersRegion2NOK(__functionAddress, dpy, surface, numRects, rects) ? 1 : 0;
     }
 
     /** {@code EGLBoolean eglSwapBuffersRegion2NOK(EGLDisplay dpy, EGLSurface surface, EGLint numRects, EGLint const * rects)} */
-    @NativeType("EGLBoolean")
-    public static boolean eglSwapBuffersRegion2NOK(@NativeType("EGLDisplay") long dpy, @NativeType("EGLSurface") long surface, @NativeType("EGLint const *") @Nullable IntBuffer rects) {
+    public static @NativeType("EGLBoolean") boolean eglSwapBuffersRegion2NOK(@NativeType("EGLDisplay") long dpy, @NativeType("EGLSurface") long surface, @Nullable @NativeType("EGLint const *") IntBuffer rects) {
         return neglSwapBuffersRegion2NOK(dpy, surface, remainingSafe(rects), memAddressSafe(rects)) != 0;
-    }
-
-    /** {@code EGLBoolean eglSwapBuffersRegion2NOK(EGLDisplay dpy, EGLSurface surface, EGLint numRects, EGLint const * rects)} */
-    @NativeType("EGLBoolean")
-    public static boolean eglSwapBuffersRegion2NOK(@NativeType("EGLDisplay") long dpy, @NativeType("EGLSurface") long surface, @NativeType("EGLint const *") int @Nullable [] rects) {
-        long __functionAddress = EGL.getCapabilities().eglSwapBuffersRegion2NOK;
-        if (CHECKS) {
-            check(__functionAddress);
-            check(dpy);
-            check(surface);
-        }
-        return callPPPI(dpy, surface, lengthSafe(rects), rects, __functionAddress) != 0;
     }
 
 }

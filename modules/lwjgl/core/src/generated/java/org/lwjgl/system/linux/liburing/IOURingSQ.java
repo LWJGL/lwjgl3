@@ -14,7 +14,6 @@ import org.lwjgl.system.*;
 
 import static org.lwjgl.system.Checks.*;
 import static org.lwjgl.system.MemoryUtil.*;
-import static org.lwjgl.system.MemoryStack.*;
 
 /**
  * <pre><code>
@@ -66,7 +65,7 @@ public class IOURingSQ extends Struct<IOURingSQ> implements NativeResource {
         PAD;
 
     static {
-        Layout layout = __struct(
+        var layout = __struct(
             __member(POINTER_SIZE),
             __member(POINTER_SIZE),
             __member(POINTER_SIZE),
@@ -122,57 +121,43 @@ public class IOURingSQ extends Struct<IOURingSQ> implements NativeResource {
      * <p>The created instance holds a strong reference to the container object.</p>
      */
     public IOURingSQ(ByteBuffer container) {
-        super(memAddress(container), __checkContainer(container, SIZEOF));
+        __checkContainer(container, SIZEOF);
+        super(memAddress(container), container);
     }
 
     @Override
     public int sizeof() { return SIZEOF; }
 
     /** @return a {@link IntBuffer} view of the data pointed to by the {@code khead} field. */
-    @NativeType("unsigned *")
-    public IntBuffer khead(int capacity) { return nkhead(address(), capacity); }
+    public @NativeType("unsigned *") IntBuffer khead(int capacity) { return nkhead(address(), capacity); }
     /** @return a {@link IntBuffer} view of the data pointed to by the {@code ktail} field. */
-    @NativeType("unsigned *")
-    public IntBuffer ktail(int capacity) { return nktail(address(), capacity); }
+    public @NativeType("unsigned *") IntBuffer ktail(int capacity) { return nktail(address(), capacity); }
     /** @return a {@link IntBuffer} view of the data pointed to by the {@code kring_mask} field. */
-    @NativeType("unsigned *")
-    public IntBuffer kring_mask(int capacity) { return nkring_mask(address(), capacity); }
+    public @NativeType("unsigned *") IntBuffer kring_mask(int capacity) { return nkring_mask(address(), capacity); }
     /** @return a {@link IntBuffer} view of the data pointed to by the {@code kring_entries} field. */
-    @NativeType("unsigned *")
-    public IntBuffer kring_entries(int capacity) { return nkring_entries(address(), capacity); }
+    public @NativeType("unsigned *") IntBuffer kring_entries(int capacity) { return nkring_entries(address(), capacity); }
     /** @return a {@link IntBuffer} view of the data pointed to by the {@code kflags} field. */
-    @NativeType("unsigned *")
-    public IntBuffer kflags(int capacity) { return nkflags(address(), capacity); }
+    public @NativeType("unsigned *") IntBuffer kflags(int capacity) { return nkflags(address(), capacity); }
     /** @return a {@link IntBuffer} view of the data pointed to by the {@code kdropped} field. */
-    @NativeType("unsigned *")
-    public IntBuffer kdropped(int capacity) { return nkdropped(address(), capacity); }
+    public @NativeType("unsigned *") IntBuffer kdropped(int capacity) { return nkdropped(address(), capacity); }
     /** @return a {@link IntBuffer} view of the data pointed to by the {@code array} field. */
-    @NativeType("unsigned *")
-    public IntBuffer array(int capacity) { return narray(address(), capacity); }
+    public @NativeType("unsigned *") IntBuffer array(int capacity) { return narray(address(), capacity); }
     /** @return a {@link IOURingSQE} view of the struct pointed to by the {@code sqes} field. */
-    @NativeType("struct io_uring_sqe *")
-    public IOURingSQE sqes() { return nsqes(address()); }
+    public @NativeType("struct io_uring_sqe *") IOURingSQE sqes() { return nsqes(address()); }
     /** @return the value of the {@code sqe_head} field. */
-    @NativeType("unsigned")
-    public int sqe_head() { return nsqe_head(address()); }
+    public @NativeType("unsigned") int sqe_head() { return nsqe_head(address()); }
     /** @return the value of the {@code sqe_tail} field. */
-    @NativeType("unsigned")
-    public int sqe_tail() { return nsqe_tail(address()); }
+    public @NativeType("unsigned") int sqe_tail() { return nsqe_tail(address()); }
     /** @return the value of the {@code ring_sz} field. */
-    @NativeType("size_t")
-    public long ring_sz() { return nring_sz(address()); }
+    public @NativeType("size_t") long ring_sz() { return nring_sz(address()); }
     /** @return a {@link ByteBuffer} view of the data pointed to by the {@code ring_ptr} field. */
-    @NativeType("void *")
-    public ByteBuffer ring_ptr() { return nring_ptr(address()); }
+    public @NativeType("void *") ByteBuffer ring_ptr() { return nring_ptr(address()); }
     /** @return the value of the {@code ring_mask} field. */
-    @NativeType("unsigned")
-    public int ring_mask() { return nring_mask(address()); }
+    public @NativeType("unsigned") int ring_mask() { return nring_mask(address()); }
     /** @return the value of the {@code ring_entries} field. */
-    @NativeType("unsigned")
-    public int ring_entries() { return nring_entries(address()); }
+    public @NativeType("unsigned") int ring_entries() { return nring_entries(address()); }
     /** @return the value of the {@code sqes_sz} field. */
-    @NativeType("unsigned")
-    public int sqes_sz() { return nsqes_sz(address()); }
+    public @NativeType("unsigned") int sqes_sz() { return nsqes_sz(address()); }
 
     /** Sets the address of the specified {@link IntBuffer} to the {@code khead} field. */
     public IOURingSQ khead(@NativeType("unsigned *") IntBuffer value) { nkhead(address(), value); return this; }
@@ -234,7 +219,6 @@ public class IOURingSQ extends Struct<IOURingSQ> implements NativeResource {
         ring_mask(ring_mask);
         ring_entries(ring_entries);
         sqes_sz(sqes_sz);
-
         return this;
     }
 
@@ -264,7 +248,7 @@ public class IOURingSQ extends Struct<IOURingSQ> implements NativeResource {
 
     /** Returns a new {@code IOURingSQ} instance allocated with {@link BufferUtils}. */
     public static IOURingSQ create() {
-        ByteBuffer container = BufferUtils.createByteBuffer(SIZEOF);
+        var container = BufferUtils.createByteBuffer(SIZEOF);
         return new IOURingSQ(memAddress(container), container);
     }
 
@@ -302,7 +286,7 @@ public class IOURingSQ extends Struct<IOURingSQ> implements NativeResource {
      * @param capacity the buffer capacity
      */
     public static IOURingSQ.Buffer create(int capacity) {
-        ByteBuffer container = __create(capacity, SIZEOF);
+        var container = __create(capacity, SIZEOF);
         return new Buffer(memAddress(container), container, -1, 0, capacity, capacity);
     }
 
@@ -375,21 +359,21 @@ public class IOURingSQ extends Struct<IOURingSQ> implements NativeResource {
     public static IntBuffer nkdropped(long struct, int capacity) { return memIntBuffer(memGetAddress(struct + IOURingSQ.KDROPPED), capacity); }
     /** Unsafe version of {@link #array(int) array}. */
     public static IntBuffer narray(long struct, int capacity) { return memIntBuffer(memGetAddress(struct + IOURingSQ.ARRAY), capacity); }
-    /** Unsafe version of {@link #sqes}. */
+    /** Unsafe version of {@link #sqes() sqes}. */
     public static IOURingSQE nsqes(long struct) { return IOURingSQE.create(memGetAddress(struct + IOURingSQ.SQES)); }
-    /** Unsafe version of {@link #sqe_head}. */
+    /** Unsafe version of {@link #sqe_head() sqe_head}. */
     public static int nsqe_head(long struct) { return memGetInt(struct + IOURingSQ.SQE_HEAD); }
-    /** Unsafe version of {@link #sqe_tail}. */
+    /** Unsafe version of {@link #sqe_tail() sqe_tail}. */
     public static int nsqe_tail(long struct) { return memGetInt(struct + IOURingSQ.SQE_TAIL); }
-    /** Unsafe version of {@link #ring_sz}. */
+    /** Unsafe version of {@link #ring_sz() ring_sz}. */
     public static long nring_sz(long struct) { return memGetAddress(struct + IOURingSQ.RING_SZ); }
     /** Unsafe version of {@link #ring_ptr() ring_ptr}. */
     public static ByteBuffer nring_ptr(long struct) { return memByteBuffer(memGetAddress(struct + IOURingSQ.RING_PTR), (int)nring_sz(struct)); }
-    /** Unsafe version of {@link #ring_mask}. */
+    /** Unsafe version of {@link #ring_mask() ring_mask}. */
     public static int nring_mask(long struct) { return memGetInt(struct + IOURingSQ.RING_MASK); }
-    /** Unsafe version of {@link #ring_entries}. */
+    /** Unsafe version of {@link #ring_entries() ring_entries}. */
     public static int nring_entries(long struct) { return memGetInt(struct + IOURingSQ.RING_ENTRIES); }
-    /** Unsafe version of {@link #sqes_sz}. */
+    /** Unsafe version of {@link #sqes_sz() sqes_sz}. */
     public static int nsqes_sz(long struct) { return memGetInt(struct + IOURingSQ.SQES_SZ); }
     static int npad(long struct) { return memGetInt(struct + IOURingSQ.PAD); }
 
@@ -416,7 +400,10 @@ public class IOURingSQ extends Struct<IOURingSQ> implements NativeResource {
     /** Sets the specified value to the {@code ring_sz} field of the specified {@code struct}. */
     public static void nring_sz(long struct, long value) { memPutAddress(struct + IOURingSQ.RING_SZ, value); }
     /** Unsafe version of {@link #ring_ptr(ByteBuffer) ring_ptr}. */
-    public static void nring_ptr(long struct, ByteBuffer value) { memPutAddress(struct + IOURingSQ.RING_PTR, memAddress(value)); nring_sz(struct, value.remaining()); }
+    public static void nring_ptr(long struct, ByteBuffer value) {
+        memPutAddress(struct + IOURingSQ.RING_PTR, memAddress(value));
+        nring_sz(struct, value.remaining());
+    }
     /** Unsafe version of {@link #ring_mask(int) ring_mask}. */
     public static void nring_mask(long struct, int value) { memPutInt(struct + IOURingSQ.RING_MASK, value); }
     /** Unsafe version of {@link #ring_entries(int) ring_entries}. */
@@ -486,50 +473,35 @@ public class IOURingSQ extends Struct<IOURingSQ> implements NativeResource {
         }
 
         /** @return a {@link IntBuffer} view of the data pointed to by the {@code khead} field. */
-        @NativeType("unsigned *")
-        public IntBuffer khead(int capacity) { return IOURingSQ.nkhead(address(), capacity); }
+        public @NativeType("unsigned *") IntBuffer khead(int capacity) { return IOURingSQ.nkhead(address(), capacity); }
         /** @return a {@link IntBuffer} view of the data pointed to by the {@code ktail} field. */
-        @NativeType("unsigned *")
-        public IntBuffer ktail(int capacity) { return IOURingSQ.nktail(address(), capacity); }
+        public @NativeType("unsigned *") IntBuffer ktail(int capacity) { return IOURingSQ.nktail(address(), capacity); }
         /** @return a {@link IntBuffer} view of the data pointed to by the {@code kring_mask} field. */
-        @NativeType("unsigned *")
-        public IntBuffer kring_mask(int capacity) { return IOURingSQ.nkring_mask(address(), capacity); }
+        public @NativeType("unsigned *") IntBuffer kring_mask(int capacity) { return IOURingSQ.nkring_mask(address(), capacity); }
         /** @return a {@link IntBuffer} view of the data pointed to by the {@code kring_entries} field. */
-        @NativeType("unsigned *")
-        public IntBuffer kring_entries(int capacity) { return IOURingSQ.nkring_entries(address(), capacity); }
+        public @NativeType("unsigned *") IntBuffer kring_entries(int capacity) { return IOURingSQ.nkring_entries(address(), capacity); }
         /** @return a {@link IntBuffer} view of the data pointed to by the {@code kflags} field. */
-        @NativeType("unsigned *")
-        public IntBuffer kflags(int capacity) { return IOURingSQ.nkflags(address(), capacity); }
+        public @NativeType("unsigned *") IntBuffer kflags(int capacity) { return IOURingSQ.nkflags(address(), capacity); }
         /** @return a {@link IntBuffer} view of the data pointed to by the {@code kdropped} field. */
-        @NativeType("unsigned *")
-        public IntBuffer kdropped(int capacity) { return IOURingSQ.nkdropped(address(), capacity); }
+        public @NativeType("unsigned *") IntBuffer kdropped(int capacity) { return IOURingSQ.nkdropped(address(), capacity); }
         /** @return a {@link IntBuffer} view of the data pointed to by the {@code array} field. */
-        @NativeType("unsigned *")
-        public IntBuffer array(int capacity) { return IOURingSQ.narray(address(), capacity); }
+        public @NativeType("unsigned *") IntBuffer array(int capacity) { return IOURingSQ.narray(address(), capacity); }
         /** @return a {@link IOURingSQE} view of the struct pointed to by the {@code sqes} field. */
-        @NativeType("struct io_uring_sqe *")
-        public IOURingSQE sqes() { return IOURingSQ.nsqes(address()); }
+        public @NativeType("struct io_uring_sqe *") IOURingSQE sqes() { return IOURingSQ.nsqes(address()); }
         /** @return the value of the {@code sqe_head} field. */
-        @NativeType("unsigned")
-        public int sqe_head() { return IOURingSQ.nsqe_head(address()); }
+        public @NativeType("unsigned") int sqe_head() { return IOURingSQ.nsqe_head(address()); }
         /** @return the value of the {@code sqe_tail} field. */
-        @NativeType("unsigned")
-        public int sqe_tail() { return IOURingSQ.nsqe_tail(address()); }
+        public @NativeType("unsigned") int sqe_tail() { return IOURingSQ.nsqe_tail(address()); }
         /** @return the value of the {@code ring_sz} field. */
-        @NativeType("size_t")
-        public long ring_sz() { return IOURingSQ.nring_sz(address()); }
+        public @NativeType("size_t") long ring_sz() { return IOURingSQ.nring_sz(address()); }
         /** @return a {@link ByteBuffer} view of the data pointed to by the {@code ring_ptr} field. */
-        @NativeType("void *")
-        public ByteBuffer ring_ptr() { return IOURingSQ.nring_ptr(address()); }
+        public @NativeType("void *") ByteBuffer ring_ptr() { return IOURingSQ.nring_ptr(address()); }
         /** @return the value of the {@code ring_mask} field. */
-        @NativeType("unsigned")
-        public int ring_mask() { return IOURingSQ.nring_mask(address()); }
+        public @NativeType("unsigned") int ring_mask() { return IOURingSQ.nring_mask(address()); }
         /** @return the value of the {@code ring_entries} field. */
-        @NativeType("unsigned")
-        public int ring_entries() { return IOURingSQ.nring_entries(address()); }
+        public @NativeType("unsigned") int ring_entries() { return IOURingSQ.nring_entries(address()); }
         /** @return the value of the {@code sqes_sz} field. */
-        @NativeType("unsigned")
-        public int sqes_sz() { return IOURingSQ.nsqes_sz(address()); }
+        public @NativeType("unsigned") int sqes_sz() { return IOURingSQ.nsqes_sz(address()); }
 
         /** Sets the address of the specified {@link IntBuffer} to the {@code khead} field. */
         public IOURingSQ.Buffer khead(@NativeType("unsigned *") IntBuffer value) { IOURingSQ.nkhead(address(), value); return this; }

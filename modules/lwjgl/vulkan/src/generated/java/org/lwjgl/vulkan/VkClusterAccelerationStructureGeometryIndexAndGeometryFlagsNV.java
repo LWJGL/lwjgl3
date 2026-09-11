@@ -13,7 +13,6 @@ import org.lwjgl.*;
 import org.lwjgl.system.*;
 
 import static org.lwjgl.system.MemoryUtil.*;
-import static org.lwjgl.system.MemoryStack.*;
 
 /**
  * <pre>{@code
@@ -36,7 +35,7 @@ public class VkClusterAccelerationStructureGeometryIndexAndGeometryFlagsNV exten
         BITFIELD0;
 
     static {
-        Layout layout = __struct(
+        var layout = __struct(
             __member(4)
         );
 
@@ -62,21 +61,19 @@ public class VkClusterAccelerationStructureGeometryIndexAndGeometryFlagsNV exten
      * <p>The created instance holds a strong reference to the container object.</p>
      */
     public VkClusterAccelerationStructureGeometryIndexAndGeometryFlagsNV(ByteBuffer container) {
-        super(memAddress(container), __checkContainer(container, SIZEOF));
+        __checkContainer(container, SIZEOF);
+        super(memAddress(container), container);
     }
 
     @Override
     public int sizeof() { return SIZEOF; }
 
     /** @return the value of the {@code geometryIndex} field. */
-    @NativeType("uint32_t")
-    public int geometryIndex() { return ngeometryIndex(address()); }
+    public @NativeType("uint32_t") int geometryIndex() { return ngeometryIndex(address()); }
     /** @return the value of the {@code reserved} field. */
-    @NativeType("uint32_t")
-    public int reserved() { return nreserved(address()); }
+    public @NativeType("uint32_t") int reserved() { return nreserved(address()); }
     /** @return the value of the {@code geometryFlags} field. */
-    @NativeType("uint32_t")
-    public int geometryFlags() { return ngeometryFlags(address()); }
+    public @NativeType("uint32_t") int geometryFlags() { return ngeometryFlags(address()); }
 
     /** Sets the specified value to the {@code geometryIndex} field. */
     public VkClusterAccelerationStructureGeometryIndexAndGeometryFlagsNV geometryIndex(@NativeType("uint32_t") int value) { ngeometryIndex(address(), value); return this; }
@@ -94,7 +91,6 @@ public class VkClusterAccelerationStructureGeometryIndexAndGeometryFlagsNV exten
         geometryIndex(geometryIndex);
         reserved(reserved);
         geometryFlags(geometryFlags);
-
         return this;
     }
 
@@ -124,7 +120,7 @@ public class VkClusterAccelerationStructureGeometryIndexAndGeometryFlagsNV exten
 
     /** Returns a new {@code VkClusterAccelerationStructureGeometryIndexAndGeometryFlagsNV} instance allocated with {@link BufferUtils}. */
     public static VkClusterAccelerationStructureGeometryIndexAndGeometryFlagsNV create() {
-        ByteBuffer container = BufferUtils.createByteBuffer(SIZEOF);
+        var container = BufferUtils.createByteBuffer(SIZEOF);
         return new VkClusterAccelerationStructureGeometryIndexAndGeometryFlagsNV(memAddress(container), container);
     }
 
@@ -162,7 +158,7 @@ public class VkClusterAccelerationStructureGeometryIndexAndGeometryFlagsNV exten
      * @param capacity the buffer capacity
      */
     public static VkClusterAccelerationStructureGeometryIndexAndGeometryFlagsNV.Buffer create(int capacity) {
-        ByteBuffer container = __create(capacity, SIZEOF);
+        var container = __create(capacity, SIZEOF);
         return new Buffer(memAddress(container), container, -1, 0, capacity, capacity);
     }
 
@@ -222,11 +218,11 @@ public class VkClusterAccelerationStructureGeometryIndexAndGeometryFlagsNV exten
     // -----------------------------------
 
     static int nbitfield0(long struct) { return memGetInt(struct + VkClusterAccelerationStructureGeometryIndexAndGeometryFlagsNV.BITFIELD0); }
-    /** Unsafe version of {@link #geometryIndex}. */
+    /** Unsafe version of {@link #geometryIndex() geometryIndex}. */
     public static int ngeometryIndex(long struct) { return nbitfield0(struct) & 0x00_FF_FF_FF; }
-    /** Unsafe version of {@link #reserved}. */
+    /** Unsafe version of {@link #reserved() reserved}. */
     public static int nreserved(long struct) { return (nbitfield0(struct) & 0x1F_00_00_00) >>> 24; }
-    /** Unsafe version of {@link #geometryFlags}. */
+    /** Unsafe version of {@link #geometryFlags() geometryFlags}. */
     public static int ngeometryFlags(long struct) { return nbitfield0(struct) >>> 29; }
 
     static void nbitfield0(long struct, int value) { memPutInt(struct + VkClusterAccelerationStructureGeometryIndexAndGeometryFlagsNV.BITFIELD0, value); }
@@ -281,14 +277,11 @@ public class VkClusterAccelerationStructureGeometryIndexAndGeometryFlagsNV exten
         }
 
         /** @return the value of the {@code geometryIndex} field. */
-        @NativeType("uint32_t")
-        public int geometryIndex() { return VkClusterAccelerationStructureGeometryIndexAndGeometryFlagsNV.ngeometryIndex(address()); }
+        public @NativeType("uint32_t") int geometryIndex() { return VkClusterAccelerationStructureGeometryIndexAndGeometryFlagsNV.ngeometryIndex(address()); }
         /** @return the value of the {@code reserved} field. */
-        @NativeType("uint32_t")
-        public int reserved() { return VkClusterAccelerationStructureGeometryIndexAndGeometryFlagsNV.nreserved(address()); }
+        public @NativeType("uint32_t") int reserved() { return VkClusterAccelerationStructureGeometryIndexAndGeometryFlagsNV.nreserved(address()); }
         /** @return the value of the {@code geometryFlags} field. */
-        @NativeType("uint32_t")
-        public int geometryFlags() { return VkClusterAccelerationStructureGeometryIndexAndGeometryFlagsNV.ngeometryFlags(address()); }
+        public @NativeType("uint32_t") int geometryFlags() { return VkClusterAccelerationStructureGeometryIndexAndGeometryFlagsNV.ngeometryFlags(address()); }
 
         /** Sets the specified value to the {@code geometryIndex} field. */
         public VkClusterAccelerationStructureGeometryIndexAndGeometryFlagsNV.Buffer geometryIndex(@NativeType("uint32_t") int value) { VkClusterAccelerationStructureGeometryIndexAndGeometryFlagsNV.ngeometryIndex(address(), value); return this; }

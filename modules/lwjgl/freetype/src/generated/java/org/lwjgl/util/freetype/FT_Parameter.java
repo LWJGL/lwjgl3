@@ -13,7 +13,6 @@ import org.lwjgl.*;
 import org.lwjgl.system.*;
 
 import static org.lwjgl.system.MemoryUtil.*;
-import static org.lwjgl.system.MemoryStack.*;
 
 /**
  * <pre>{@code
@@ -36,7 +35,7 @@ public class FT_Parameter extends Struct<FT_Parameter> implements NativeResource
         DATA;
 
     static {
-        Layout layout = __struct(
+        var layout = __struct(
             __member(CLONG_SIZE),
             __member(POINTER_SIZE)
         );
@@ -64,18 +63,17 @@ public class FT_Parameter extends Struct<FT_Parameter> implements NativeResource
      * <p>The created instance holds a strong reference to the container object.</p>
      */
     public FT_Parameter(ByteBuffer container) {
-        super(memAddress(container), __checkContainer(container, SIZEOF));
+        __checkContainer(container, SIZEOF);
+        super(memAddress(container), container);
     }
 
     @Override
     public int sizeof() { return SIZEOF; }
 
     /** @return the value of the {@code tag} field. */
-    @NativeType("FT_ULong")
-    public long tag() { return ntag(address()); }
+    public @NativeType("FT_ULong") long tag() { return ntag(address()); }
     /** @return a {@link ByteBuffer} view of the data pointed to by the {@code data} field. */
-    @NativeType("FT_Pointer")
-    public @Nullable ByteBuffer data(int capacity) { return ndata(address(), capacity); }
+    public @Nullable @NativeType("FT_Pointer") ByteBuffer data(int capacity) { return ndata(address(), capacity); }
 
     /** Sets the specified value to the {@code tag} field. */
     public FT_Parameter tag(@NativeType("FT_ULong") long value) { ntag(address(), value); return this; }
@@ -89,7 +87,6 @@ public class FT_Parameter extends Struct<FT_Parameter> implements NativeResource
     ) {
         tag(tag);
         data(data);
-
         return this;
     }
 
@@ -119,7 +116,7 @@ public class FT_Parameter extends Struct<FT_Parameter> implements NativeResource
 
     /** Returns a new {@code FT_Parameter} instance allocated with {@link BufferUtils}. */
     public static FT_Parameter create() {
-        ByteBuffer container = BufferUtils.createByteBuffer(SIZEOF);
+        var container = BufferUtils.createByteBuffer(SIZEOF);
         return new FT_Parameter(memAddress(container), container);
     }
 
@@ -157,7 +154,7 @@ public class FT_Parameter extends Struct<FT_Parameter> implements NativeResource
      * @param capacity the buffer capacity
      */
     public static FT_Parameter.Buffer create(int capacity) {
-        ByteBuffer container = __create(capacity, SIZEOF);
+        var container = __create(capacity, SIZEOF);
         return new Buffer(memAddress(container), container, -1, 0, capacity, capacity);
     }
 
@@ -216,8 +213,8 @@ public class FT_Parameter extends Struct<FT_Parameter> implements NativeResource
 
     // -----------------------------------
 
-    /** Unsafe version of {@link #tag}. */
-    public static long ntag(long struct) { return memGetCLong(struct + FT_Parameter.TAG); }
+    /** Unsafe version of {@link #tag() tag}. */
+    public static long ntag(long struct) { return memGetCULong(struct + FT_Parameter.TAG); }
     /** Unsafe version of {@link #data(int) data}. */
     public static @Nullable ByteBuffer ndata(long struct, int capacity) { return memByteBufferSafe(memGetAddress(struct + FT_Parameter.DATA), capacity); }
 
@@ -270,11 +267,9 @@ public class FT_Parameter extends Struct<FT_Parameter> implements NativeResource
         }
 
         /** @return the value of the {@code tag} field. */
-        @NativeType("FT_ULong")
-        public long tag() { return FT_Parameter.ntag(address()); }
+        public @NativeType("FT_ULong") long tag() { return FT_Parameter.ntag(address()); }
         /** @return a {@link ByteBuffer} view of the data pointed to by the {@code data} field. */
-        @NativeType("FT_Pointer")
-        public @Nullable ByteBuffer data(int capacity) { return FT_Parameter.ndata(address(), capacity); }
+        public @Nullable @NativeType("FT_Pointer") ByteBuffer data(int capacity) { return FT_Parameter.ndata(address(), capacity); }
 
         /** Sets the specified value to the {@code tag} field. */
         public FT_Parameter.Buffer tag(@NativeType("FT_ULong") long value) { FT_Parameter.ntag(address(), value); return this; }

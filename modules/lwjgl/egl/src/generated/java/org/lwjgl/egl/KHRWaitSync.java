@@ -5,12 +5,22 @@
  */
 package org.lwjgl.egl;
 
-import org.lwjgl.system.*;
+import java.lang.foreign.*;
 
-import static org.lwjgl.system.Checks.*;
-import static org.lwjgl.system.JNI.*;
+import org.lwjgl.system.*;
+import org.lwjgl.system.ffm.*;
+
+import static org.lwjgl.system.ffm.FFM.*;
 
 public class KHRWaitSync {
+
+    public static final Binding $ = ffmGenerate(Binding.class, EGL.LIBRARY_CONFIG);
+
+    @FFMFunctionAddress
+    @FFMPrefix("egl")
+    public interface Binding {
+        int WaitSyncKHR(MemorySegment __functionAddress, @FFMPointer long dpy, @FFMPointer long sync, int flags);
+    }
 
     protected KHRWaitSync() {
         throw new UnsupportedOperationException();
@@ -19,15 +29,9 @@ public class KHRWaitSync {
     // --- [ eglWaitSyncKHR ] ---
 
     /** {@code EGLint eglWaitSyncKHR(EGLDisplay dpy, EGLSyncKHR sync, EGLint flags)} */
-    @NativeType("EGLint")
-    public static int eglWaitSyncKHR(@NativeType("EGLDisplay") long dpy, @NativeType("EGLSyncKHR") long sync, @NativeType("EGLint") int flags) {
-        long __functionAddress = EGL.getCapabilities().eglWaitSyncKHR;
-        if (CHECKS) {
-            check(__functionAddress);
-            check(dpy);
-            check(sync);
-        }
-        return callPPI(dpy, sync, flags, __functionAddress);
+    public static @NativeType("EGLint") int eglWaitSyncKHR(@NativeType("EGLDisplay") long dpy, @NativeType("EGLSyncKHR") long sync, @NativeType("EGLint") int flags) {
+        var __functionAddress = EGL.getCapabilities().eglWaitSyncKHR;
+        return $.WaitSyncKHR(__functionAddress, dpy, sync, flags);
     }
 
 }

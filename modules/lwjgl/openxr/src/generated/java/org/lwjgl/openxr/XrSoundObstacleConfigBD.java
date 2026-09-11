@@ -14,7 +14,6 @@ import org.lwjgl.system.*;
 
 import static org.lwjgl.system.Checks.*;
 import static org.lwjgl.system.MemoryUtil.*;
-import static org.lwjgl.system.MemoryStack.*;
 
 /**
  * <pre><code>
@@ -49,7 +48,7 @@ public class XrSoundObstacleConfigBD extends Struct<XrSoundObstacleConfigBD> imp
     static {
         XrPosef.createSafe(NULL);
 
-        Layout layout = __struct(
+        var layout = __struct(
             __member(4),
             __member(POINTER_SIZE),
             __member(4),
@@ -87,32 +86,27 @@ public class XrSoundObstacleConfigBD extends Struct<XrSoundObstacleConfigBD> imp
      * <p>The created instance holds a strong reference to the container object.</p>
      */
     public XrSoundObstacleConfigBD(ByteBuffer container) {
-        super(memAddress(container), __checkContainer(container, SIZEOF));
+        __checkContainer(container, SIZEOF);
+        super(memAddress(container), container);
     }
 
     @Override
     public int sizeof() { return SIZEOF; }
 
     /** @return the value of the {@code type} field. */
-    @NativeType("XrStructureType")
-    public int type() { return ntype(address()); }
+    public @NativeType("XrStructureType") int type() { return ntype(address()); }
     /** @return the value of the {@code next} field. */
-    @NativeType("void const *")
-    public long next() { return nnext(address()); }
+    public @NativeType("void const *") long next() { return nnext(address()); }
     /** @return the value of the {@code enabled} field. */
-    @NativeType("XrBool32")
-    public boolean enabled() { return nenabled(address()) != 0; }
+    public @NativeType("XrBool32") boolean enabled() { return nenabled(address()) != 0; }
     /** @return a {@link XrPosef} view of the {@code pose} field. */
     public XrPosef pose() { return npose(address()); }
     /** @return the value of the {@code baseSpace} field. */
-    @NativeType("XrSpace")
-    public long baseSpace() { return nbaseSpace(address()); }
+    public @NativeType("XrSpace") long baseSpace() { return nbaseSpace(address()); }
     /** @return the value of the {@code materialCount} field. */
-    @NativeType("uint32_t")
-    public int materialCount() { return nmaterialCount(address()); }
+    public @NativeType("uint32_t") int materialCount() { return nmaterialCount(address()); }
     /** @return a {@link PointerBuffer} view of the data pointed to by the {@code materials} field. */
-    @NativeType("XrSoundObstacleMaterialBD *")
-    public PointerBuffer materials() { return nmaterials(address()); }
+    public @NativeType("XrSoundObstacleMaterialBD *") PointerBuffer materials() { return nmaterials(address()); }
 
     /** Sets the specified value to the {@code type} field. */
     public XrSoundObstacleConfigBD type(@NativeType("XrStructureType") int value) { ntype(address(), value); return this; }
@@ -146,7 +140,6 @@ public class XrSoundObstacleConfigBD extends Struct<XrSoundObstacleConfigBD> imp
         pose(pose);
         baseSpace(baseSpace);
         materials(materials);
-
         return this;
     }
 
@@ -176,7 +169,7 @@ public class XrSoundObstacleConfigBD extends Struct<XrSoundObstacleConfigBD> imp
 
     /** Returns a new {@code XrSoundObstacleConfigBD} instance allocated with {@link BufferUtils}. */
     public static XrSoundObstacleConfigBD create() {
-        ByteBuffer container = BufferUtils.createByteBuffer(SIZEOF);
+        var container = BufferUtils.createByteBuffer(SIZEOF);
         return new XrSoundObstacleConfigBD(memAddress(container), container);
     }
 
@@ -214,7 +207,7 @@ public class XrSoundObstacleConfigBD extends Struct<XrSoundObstacleConfigBD> imp
      * @param capacity the buffer capacity
      */
     public static XrSoundObstacleConfigBD.Buffer create(int capacity) {
-        ByteBuffer container = __create(capacity, SIZEOF);
+        var container = __create(capacity, SIZEOF);
         return new Buffer(memAddress(container), container, -1, 0, capacity, capacity);
     }
 
@@ -273,17 +266,17 @@ public class XrSoundObstacleConfigBD extends Struct<XrSoundObstacleConfigBD> imp
 
     // -----------------------------------
 
-    /** Unsafe version of {@link #type}. */
+    /** Unsafe version of {@link #type() type}. */
     public static int ntype(long struct) { return memGetInt(struct + XrSoundObstacleConfigBD.TYPE); }
-    /** Unsafe version of {@link #next}. */
+    /** Unsafe version of {@link #next() next}. */
     public static long nnext(long struct) { return memGetAddress(struct + XrSoundObstacleConfigBD.NEXT); }
-    /** Unsafe version of {@link #enabled}. */
+    /** Unsafe version of {@link #enabled() enabled}. */
     public static int nenabled(long struct) { return memGetInt(struct + XrSoundObstacleConfigBD.ENABLED); }
-    /** Unsafe version of {@link #pose}. */
+    /** Unsafe version of {@link #pose() pose}. */
     public static XrPosef npose(long struct) { return XrPosef.create(struct + XrSoundObstacleConfigBD.POSE); }
-    /** Unsafe version of {@link #baseSpace}. */
+    /** Unsafe version of {@link #baseSpace() baseSpace}. */
     public static long nbaseSpace(long struct) { return memGetAddress(struct + XrSoundObstacleConfigBD.BASESPACE); }
-    /** Unsafe version of {@link #materialCount}. */
+    /** Unsafe version of {@link #materialCount() materialCount}. */
     public static int nmaterialCount(long struct) { return memGetInt(struct + XrSoundObstacleConfigBD.MATERIALCOUNT); }
     /** Unsafe version of {@link #materials() materials}. */
     public static PointerBuffer nmaterials(long struct) { return memPointerBuffer(memGetAddress(struct + XrSoundObstacleConfigBD.MATERIALS), nmaterialCount(struct)); }
@@ -301,7 +294,10 @@ public class XrSoundObstacleConfigBD extends Struct<XrSoundObstacleConfigBD> imp
     /** Sets the specified value to the {@code materialCount} field of the specified {@code struct}. */
     public static void nmaterialCount(long struct, int value) { memPutInt(struct + XrSoundObstacleConfigBD.MATERIALCOUNT, value); }
     /** Unsafe version of {@link #materials(PointerBuffer) materials}. */
-    public static void nmaterials(long struct, PointerBuffer value) { memPutAddress(struct + XrSoundObstacleConfigBD.MATERIALS, memAddress(value)); nmaterialCount(struct, value.remaining()); }
+    public static void nmaterials(long struct, PointerBuffer value) {
+        memPutAddress(struct + XrSoundObstacleConfigBD.MATERIALS, memAddress(value));
+        nmaterialCount(struct, value.remaining());
+    }
 
     /**
      * Validates pointer members that should not be {@code NULL}.
@@ -357,25 +353,19 @@ public class XrSoundObstacleConfigBD extends Struct<XrSoundObstacleConfigBD> imp
         }
 
         /** @return the value of the {@code type} field. */
-        @NativeType("XrStructureType")
-        public int type() { return XrSoundObstacleConfigBD.ntype(address()); }
+        public @NativeType("XrStructureType") int type() { return XrSoundObstacleConfigBD.ntype(address()); }
         /** @return the value of the {@code next} field. */
-        @NativeType("void const *")
-        public long next() { return XrSoundObstacleConfigBD.nnext(address()); }
+        public @NativeType("void const *") long next() { return XrSoundObstacleConfigBD.nnext(address()); }
         /** @return the value of the {@code enabled} field. */
-        @NativeType("XrBool32")
-        public boolean enabled() { return XrSoundObstacleConfigBD.nenabled(address()) != 0; }
+        public @NativeType("XrBool32") boolean enabled() { return XrSoundObstacleConfigBD.nenabled(address()) != 0; }
         /** @return a {@link XrPosef} view of the {@code pose} field. */
         public XrPosef pose() { return XrSoundObstacleConfigBD.npose(address()); }
         /** @return the value of the {@code baseSpace} field. */
-        @NativeType("XrSpace")
-        public long baseSpace() { return XrSoundObstacleConfigBD.nbaseSpace(address()); }
+        public @NativeType("XrSpace") long baseSpace() { return XrSoundObstacleConfigBD.nbaseSpace(address()); }
         /** @return the value of the {@code materialCount} field. */
-        @NativeType("uint32_t")
-        public int materialCount() { return XrSoundObstacleConfigBD.nmaterialCount(address()); }
+        public @NativeType("uint32_t") int materialCount() { return XrSoundObstacleConfigBD.nmaterialCount(address()); }
         /** @return a {@link PointerBuffer} view of the data pointed to by the {@code materials} field. */
-        @NativeType("XrSoundObstacleMaterialBD *")
-        public PointerBuffer materials() { return XrSoundObstacleConfigBD.nmaterials(address()); }
+        public @NativeType("XrSoundObstacleMaterialBD *") PointerBuffer materials() { return XrSoundObstacleConfigBD.nmaterials(address()); }
 
         /** Sets the specified value to the {@code type} field. */
         public XrSoundObstacleConfigBD.Buffer type(@NativeType("XrStructureType") int value) { XrSoundObstacleConfigBD.ntype(address(), value); return this; }

@@ -13,7 +13,6 @@ import org.lwjgl.*;
 import org.lwjgl.system.*;
 
 import static org.lwjgl.system.MemoryUtil.*;
-import static org.lwjgl.system.MemoryStack.*;
 
 /**
  * <pre>{@code
@@ -37,7 +36,7 @@ public class NFDWindowHandle extends Struct<NFDWindowHandle> implements NativeRe
         HANDLE;
 
     static {
-        Layout layout = __struct(
+        var layout = __struct(
             __member(POINTER_SIZE),
             __member(POINTER_SIZE)
         );
@@ -65,18 +64,17 @@ public class NFDWindowHandle extends Struct<NFDWindowHandle> implements NativeRe
      * <p>The created instance holds a strong reference to the container object.</p>
      */
     public NFDWindowHandle(ByteBuffer container) {
-        super(memAddress(container), __checkContainer(container, SIZEOF));
+        __checkContainer(container, SIZEOF);
+        super(memAddress(container), container);
     }
 
     @Override
     public int sizeof() { return SIZEOF; }
 
     /** @return the value of the {@code type} field. */
-    @NativeType("size_t")
-    public long type() { return ntype(address()); }
+    public @NativeType("size_t") long type() { return ntype(address()); }
     /** @return the value of the {@code handle} field. */
-    @NativeType("void *")
-    public long handle() { return nhandle(address()); }
+    public @NativeType("void *") long handle() { return nhandle(address()); }
 
     /** Sets the specified value to the {@code type} field. */
     public NFDWindowHandle type(@NativeType("size_t") long value) { ntype(address(), value); return this; }
@@ -90,7 +88,6 @@ public class NFDWindowHandle extends Struct<NFDWindowHandle> implements NativeRe
     ) {
         type(type);
         handle(handle);
-
         return this;
     }
 
@@ -120,7 +117,7 @@ public class NFDWindowHandle extends Struct<NFDWindowHandle> implements NativeRe
 
     /** Returns a new {@code NFDWindowHandle} instance allocated with {@link BufferUtils}. */
     public static NFDWindowHandle create() {
-        ByteBuffer container = BufferUtils.createByteBuffer(SIZEOF);
+        var container = BufferUtils.createByteBuffer(SIZEOF);
         return new NFDWindowHandle(memAddress(container), container);
     }
 
@@ -158,7 +155,7 @@ public class NFDWindowHandle extends Struct<NFDWindowHandle> implements NativeRe
      * @param capacity the buffer capacity
      */
     public static NFDWindowHandle.Buffer create(int capacity) {
-        ByteBuffer container = __create(capacity, SIZEOF);
+        var container = __create(capacity, SIZEOF);
         return new Buffer(memAddress(container), container, -1, 0, capacity, capacity);
     }
 
@@ -217,9 +214,9 @@ public class NFDWindowHandle extends Struct<NFDWindowHandle> implements NativeRe
 
     // -----------------------------------
 
-    /** Unsafe version of {@link #type}. */
+    /** Unsafe version of {@link #type() type}. */
     public static long ntype(long struct) { return memGetAddress(struct + NFDWindowHandle.TYPE); }
-    /** Unsafe version of {@link #handle}. */
+    /** Unsafe version of {@link #handle() handle}. */
     public static long nhandle(long struct) { return memGetAddress(struct + NFDWindowHandle.HANDLE); }
 
     /** Unsafe version of {@link #type(long) type}. */
@@ -271,11 +268,9 @@ public class NFDWindowHandle extends Struct<NFDWindowHandle> implements NativeRe
         }
 
         /** @return the value of the {@code type} field. */
-        @NativeType("size_t")
-        public long type() { return NFDWindowHandle.ntype(address()); }
+        public @NativeType("size_t") long type() { return NFDWindowHandle.ntype(address()); }
         /** @return the value of the {@code handle} field. */
-        @NativeType("void *")
-        public long handle() { return NFDWindowHandle.nhandle(address()); }
+        public @NativeType("void *") long handle() { return NFDWindowHandle.nhandle(address()); }
 
         /** Sets the specified value to the {@code type} field. */
         public NFDWindowHandle.Buffer type(@NativeType("size_t") long value) { NFDWindowHandle.ntype(address(), value); return this; }

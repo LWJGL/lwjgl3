@@ -13,7 +13,6 @@ import org.lwjgl.*;
 import org.lwjgl.system.*;
 
 import static org.lwjgl.system.MemoryUtil.*;
-import static org.lwjgl.system.MemoryStack.*;
 
 /**
  * <pre>{@code
@@ -49,7 +48,7 @@ public class BGFXTextureRegion extends Struct<BGFXTextureRegion> implements Nati
         DEPTH;
 
     static {
-        Layout layout = __struct(
+        var layout = __struct(
             __member(2),
             __member(1),
             __member(2),
@@ -89,36 +88,29 @@ public class BGFXTextureRegion extends Struct<BGFXTextureRegion> implements Nati
      * <p>The created instance holds a strong reference to the container object.</p>
      */
     public BGFXTextureRegion(ByteBuffer container) {
-        super(memAddress(container), __checkContainer(container, SIZEOF));
+        __checkContainer(container, SIZEOF);
+        super(memAddress(container), container);
     }
 
     @Override
     public int sizeof() { return SIZEOF; }
 
     /** @return the value of the {@code handle} field. */
-    @NativeType("bgfx_texture_handle_t")
-    public short handle() { return nhandle(address()); }
+    public @NativeType("bgfx_texture_handle_t") short handle() { return nhandle(address()); }
     /** @return the value of the {@code mip} field. */
-    @NativeType("uint8_t")
-    public byte mip() { return nmip(address()); }
+    public @NativeType("uint8_t") byte mip() { return nmip(address()); }
     /** @return the value of the {@code x} field. */
-    @NativeType("uint16_t")
-    public short x() { return nx(address()); }
+    public @NativeType("uint16_t") short x() { return nx(address()); }
     /** @return the value of the {@code y} field. */
-    @NativeType("uint16_t")
-    public short y() { return ny(address()); }
+    public @NativeType("uint16_t") short y() { return ny(address()); }
     /** @return the value of the {@code z} field. */
-    @NativeType("uint16_t")
-    public short z() { return nz(address()); }
+    public @NativeType("uint16_t") short z() { return nz(address()); }
     /** @return the value of the {@code width} field. */
-    @NativeType("uint16_t")
-    public short width() { return nwidth(address()); }
+    public @NativeType("uint16_t") short width() { return nwidth(address()); }
     /** @return the value of the {@code height} field. */
-    @NativeType("uint16_t")
-    public short height() { return nheight(address()); }
+    public @NativeType("uint16_t") short height() { return nheight(address()); }
     /** @return the value of the {@code depth} field. */
-    @NativeType("uint16_t")
-    public short depth() { return ndepth(address()); }
+    public @NativeType("uint16_t") short depth() { return ndepth(address()); }
 
     /** Sets the specified value to the {@code handle} field. */
     public BGFXTextureRegion handle(@NativeType("bgfx_texture_handle_t") short value) { nhandle(address(), value); return this; }
@@ -156,7 +148,6 @@ public class BGFXTextureRegion extends Struct<BGFXTextureRegion> implements Nati
         width(width);
         height(height);
         depth(depth);
-
         return this;
     }
 
@@ -186,7 +177,7 @@ public class BGFXTextureRegion extends Struct<BGFXTextureRegion> implements Nati
 
     /** Returns a new {@code BGFXTextureRegion} instance allocated with {@link BufferUtils}. */
     public static BGFXTextureRegion create() {
-        ByteBuffer container = BufferUtils.createByteBuffer(SIZEOF);
+        var container = BufferUtils.createByteBuffer(SIZEOF);
         return new BGFXTextureRegion(memAddress(container), container);
     }
 
@@ -224,7 +215,7 @@ public class BGFXTextureRegion extends Struct<BGFXTextureRegion> implements Nati
      * @param capacity the buffer capacity
      */
     public static BGFXTextureRegion.Buffer create(int capacity) {
-        ByteBuffer container = __create(capacity, SIZEOF);
+        var container = __create(capacity, SIZEOF);
         return new Buffer(memAddress(container), container, -1, 0, capacity, capacity);
     }
 
@@ -283,21 +274,21 @@ public class BGFXTextureRegion extends Struct<BGFXTextureRegion> implements Nati
 
     // -----------------------------------
 
-    /** Unsafe version of {@link #handle}. */
+    /** Unsafe version of {@link #handle() handle}. */
     public static short nhandle(long struct) { return memGetShort(struct + BGFXTextureRegion.HANDLE); }
-    /** Unsafe version of {@link #mip}. */
+    /** Unsafe version of {@link #mip() mip}. */
     public static byte nmip(long struct) { return memGetByte(struct + BGFXTextureRegion.MIP); }
-    /** Unsafe version of {@link #x}. */
+    /** Unsafe version of {@link #x() x}. */
     public static short nx(long struct) { return memGetShort(struct + BGFXTextureRegion.X); }
-    /** Unsafe version of {@link #y}. */
+    /** Unsafe version of {@link #y() y}. */
     public static short ny(long struct) { return memGetShort(struct + BGFXTextureRegion.Y); }
-    /** Unsafe version of {@link #z}. */
+    /** Unsafe version of {@link #z() z}. */
     public static short nz(long struct) { return memGetShort(struct + BGFXTextureRegion.Z); }
-    /** Unsafe version of {@link #width}. */
+    /** Unsafe version of {@link #width() width}. */
     public static short nwidth(long struct) { return memGetShort(struct + BGFXTextureRegion.WIDTH); }
-    /** Unsafe version of {@link #height}. */
+    /** Unsafe version of {@link #height() height}. */
     public static short nheight(long struct) { return memGetShort(struct + BGFXTextureRegion.HEIGHT); }
-    /** Unsafe version of {@link #depth}. */
+    /** Unsafe version of {@link #depth() depth}. */
     public static short ndepth(long struct) { return memGetShort(struct + BGFXTextureRegion.DEPTH); }
 
     /** Unsafe version of {@link #handle(short) handle}. */
@@ -361,29 +352,21 @@ public class BGFXTextureRegion extends Struct<BGFXTextureRegion> implements Nati
         }
 
         /** @return the value of the {@code handle} field. */
-        @NativeType("bgfx_texture_handle_t")
-        public short handle() { return BGFXTextureRegion.nhandle(address()); }
+        public @NativeType("bgfx_texture_handle_t") short handle() { return BGFXTextureRegion.nhandle(address()); }
         /** @return the value of the {@code mip} field. */
-        @NativeType("uint8_t")
-        public byte mip() { return BGFXTextureRegion.nmip(address()); }
+        public @NativeType("uint8_t") byte mip() { return BGFXTextureRegion.nmip(address()); }
         /** @return the value of the {@code x} field. */
-        @NativeType("uint16_t")
-        public short x() { return BGFXTextureRegion.nx(address()); }
+        public @NativeType("uint16_t") short x() { return BGFXTextureRegion.nx(address()); }
         /** @return the value of the {@code y} field. */
-        @NativeType("uint16_t")
-        public short y() { return BGFXTextureRegion.ny(address()); }
+        public @NativeType("uint16_t") short y() { return BGFXTextureRegion.ny(address()); }
         /** @return the value of the {@code z} field. */
-        @NativeType("uint16_t")
-        public short z() { return BGFXTextureRegion.nz(address()); }
+        public @NativeType("uint16_t") short z() { return BGFXTextureRegion.nz(address()); }
         /** @return the value of the {@code width} field. */
-        @NativeType("uint16_t")
-        public short width() { return BGFXTextureRegion.nwidth(address()); }
+        public @NativeType("uint16_t") short width() { return BGFXTextureRegion.nwidth(address()); }
         /** @return the value of the {@code height} field. */
-        @NativeType("uint16_t")
-        public short height() { return BGFXTextureRegion.nheight(address()); }
+        public @NativeType("uint16_t") short height() { return BGFXTextureRegion.nheight(address()); }
         /** @return the value of the {@code depth} field. */
-        @NativeType("uint16_t")
-        public short depth() { return BGFXTextureRegion.ndepth(address()); }
+        public @NativeType("uint16_t") short depth() { return BGFXTextureRegion.ndepth(address()); }
 
         /** Sets the specified value to the {@code handle} field. */
         public BGFXTextureRegion.Buffer handle(@NativeType("bgfx_texture_handle_t") short value) { BGFXTextureRegion.nhandle(address(), value); return this; }

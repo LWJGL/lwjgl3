@@ -10,7 +10,6 @@ import org.jspecify.annotations.*;
 import java.nio.*;
 
 import org.lwjgl.*;
-
 import org.lwjgl.system.*;
 
 public class GL41 extends GL40 {
@@ -106,8 +105,7 @@ public class GL41 extends GL40 {
     }
 
     /** {@code void glGetShaderPrecisionFormat(GLenum shadertype, GLenum precisiontype, GLint * range, GLint * precision)} */
-    @NativeType("void")
-    public static int glGetShaderPrecisionFormat(@NativeType("GLenum") int shadertype, @NativeType("GLenum") int precisiontype, @NativeType("GLint *") IntBuffer range) {
+    public static @NativeType("void") int glGetShaderPrecisionFormat(@NativeType("GLenum") int shadertype, @NativeType("GLenum") int precisiontype, @NativeType("GLint *") IntBuffer range) {
         return GL41C.glGetShaderPrecisionFormat(shadertype, precisiontype, range);
     }
 
@@ -133,7 +131,7 @@ public class GL41 extends GL40 {
     }
 
     /** {@code void glGetProgramBinary(GLuint program, GLsizei bufSize, GLsizei * length, GLenum * binaryFormat, void * binary)} */
-    public static void glGetProgramBinary(@NativeType("GLuint") int program, @NativeType("GLsizei *") @Nullable IntBuffer length, @NativeType("GLenum *") IntBuffer binaryFormat, @NativeType("void *") ByteBuffer binary) {
+    public static void glGetProgramBinary(@NativeType("GLuint") int program, @Nullable @NativeType("GLsizei *") IntBuffer length, @NativeType("GLenum *") IntBuffer binaryFormat, @NativeType("void *") ByteBuffer binary) {
         GL41C.glGetProgramBinary(program, length, binaryFormat, binary);
     }
 
@@ -178,20 +176,17 @@ public class GL41 extends GL40 {
     }
 
     /** {@code GLuint glCreateShaderProgramv(GLenum type, GLsizei count, GLchar const * const * strings)} */
-    @NativeType("GLuint")
-    public static int glCreateShaderProgramv(@NativeType("GLenum") int type, @NativeType("GLchar const * const *") PointerBuffer strings) {
+    public static @NativeType("GLuint") int glCreateShaderProgramv(@NativeType("GLenum") int type, @NativeType("GLchar const * const *") PointerBuffer strings) {
         return GL41C.glCreateShaderProgramv(type, strings);
     }
 
     /** {@code GLuint glCreateShaderProgramv(GLenum type, GLsizei count, GLchar const * const * strings)} */
-    @NativeType("GLuint")
-    public static int glCreateShaderProgramv(@NativeType("GLenum") int type, @NativeType("GLchar const * const *") CharSequence... strings) {
+    public static @NativeType("GLuint") int glCreateShaderProgramv(@NativeType("GLenum") int type, @NativeType("GLchar const * const *") CharSequence... strings) {
         return GL41C.glCreateShaderProgramv(type, strings);
     }
 
     /** {@code GLuint glCreateShaderProgramv(GLenum type, GLsizei count, GLchar const * const * strings)} */
-    @NativeType("GLuint")
-    public static int glCreateShaderProgramv(@NativeType("GLenum") int type, @NativeType("GLchar const * const *") CharSequence string) {
+    public static @NativeType("GLuint") int glCreateShaderProgramv(@NativeType("GLenum") int type, @NativeType("GLchar const * const *") CharSequence string) {
         return GL41C.glCreateShaderProgramv(type, string);
     }
 
@@ -232,16 +227,14 @@ public class GL41 extends GL40 {
     }
 
     /** {@code void glGenProgramPipelines(GLsizei n, GLuint * pipelines)} */
-    @NativeType("void")
-    public static int glGenProgramPipelines() {
+    public static @NativeType("void") int glGenProgramPipelines() {
         return GL41C.glGenProgramPipelines();
     }
 
     // --- [ glIsProgramPipeline ] ---
 
     /** {@code GLboolean glIsProgramPipeline(GLuint pipeline)} */
-    @NativeType("GLboolean")
-    public static boolean glIsProgramPipeline(@NativeType("GLuint") int pipeline) {
+    public static @NativeType("GLboolean") boolean glIsProgramPipeline(@NativeType("GLuint") int pipeline) {
         return GL41C.glIsProgramPipeline(pipeline);
     }
 
@@ -258,8 +251,7 @@ public class GL41 extends GL40 {
     }
 
     /** {@code void glGetProgramPipelineiv(GLuint pipeline, GLenum pname, GLint * params)} */
-    @NativeType("void")
-    public static int glGetProgramPipelinei(@NativeType("GLuint") int pipeline, @NativeType("GLenum") int pname) {
+    public static @NativeType("void") int glGetProgramPipelinei(@NativeType("GLuint") int pipeline, @NativeType("GLenum") int pname) {
         return GL41C.glGetProgramPipelinei(pipeline, pname);
     }
 
@@ -798,19 +790,17 @@ public class GL41 extends GL40 {
     }
 
     /** {@code void glGetProgramPipelineInfoLog(GLuint pipeline, GLsizei bufSize, GLsizei * length, GLchar * infoLog)} */
-    public static void glGetProgramPipelineInfoLog(@NativeType("GLuint") int pipeline, @NativeType("GLsizei *") @Nullable IntBuffer length, @NativeType("GLchar *") ByteBuffer infoLog) {
+    public static void glGetProgramPipelineInfoLog(@NativeType("GLuint") int pipeline, @Nullable @NativeType("GLsizei *") IntBuffer length, @NativeType("GLchar *") ByteBuffer infoLog) {
         GL41C.glGetProgramPipelineInfoLog(pipeline, length, infoLog);
     }
 
     /** {@code void glGetProgramPipelineInfoLog(GLuint pipeline, GLsizei bufSize, GLsizei * length, GLchar * infoLog)} */
-    @NativeType("void")
-    public static String glGetProgramPipelineInfoLog(@NativeType("GLuint") int pipeline, @NativeType("GLsizei") int bufSize) {
+    public static @NativeType("void") String glGetProgramPipelineInfoLog(@NativeType("GLuint") int pipeline, @NativeType("GLsizei") int bufSize) {
         return GL41C.glGetProgramPipelineInfoLog(pipeline, bufSize);
     }
 
     /** {@code void glGetProgramPipelineInfoLog(GLuint pipeline, GLsizei bufSize, GLsizei * length, GLchar * infoLog)} */
-    @NativeType("void")
-    public static String glGetProgramPipelineInfoLog(@NativeType("GLuint") int pipeline) {
+    public static @NativeType("void") String glGetProgramPipelineInfoLog(@NativeType("GLuint") int pipeline) {
         return glGetProgramPipelineInfoLog(pipeline, glGetProgramPipelinei(pipeline, GL20.GL_INFO_LOG_LENGTH));
     }
 
@@ -1018,8 +1008,7 @@ public class GL41 extends GL40 {
     }
 
     /** {@code void glGetFloati_v(GLenum target, GLuint index, GLfloat * data)} */
-    @NativeType("void")
-    public static float glGetFloati(@NativeType("GLenum") int target, @NativeType("GLuint") int index) {
+    public static @NativeType("void") float glGetFloati(@NativeType("GLenum") int target, @NativeType("GLuint") int index) {
         return GL41C.glGetFloati(target, index);
     }
 
@@ -1036,274 +1025,8 @@ public class GL41 extends GL40 {
     }
 
     /** {@code void glGetDoublei_v(GLenum target, GLuint index, GLdouble * data)} */
-    @NativeType("void")
-    public static double glGetDoublei(@NativeType("GLenum") int target, @NativeType("GLuint") int index) {
+    public static @NativeType("void") double glGetDoublei(@NativeType("GLenum") int target, @NativeType("GLuint") int index) {
         return GL41C.glGetDoublei(target, index);
-    }
-
-    /** {@code void glShaderBinary(GLsizei count, GLuint const * shaders, GLenum binaryformat, void const * binary, GLsizei length)} */
-    public static void glShaderBinary(@NativeType("GLuint const *") int[] shaders, @NativeType("GLenum") int binaryformat, @NativeType("void const *") ByteBuffer binary) {
-        GL41C.glShaderBinary(shaders, binaryformat, binary);
-    }
-
-    /** {@code void glGetShaderPrecisionFormat(GLenum shadertype, GLenum precisiontype, GLint * range, GLint * precision)} */
-    public static void glGetShaderPrecisionFormat(@NativeType("GLenum") int shadertype, @NativeType("GLenum") int precisiontype, @NativeType("GLint *") int[] range, @NativeType("GLint *") int[] precision) {
-        GL41C.glGetShaderPrecisionFormat(shadertype, precisiontype, range, precision);
-    }
-
-    /** {@code void glGetProgramBinary(GLuint program, GLsizei bufSize, GLsizei * length, GLenum * binaryFormat, void * binary)} */
-    public static void glGetProgramBinary(@NativeType("GLuint") int program, @NativeType("GLsizei *") int @Nullable [] length, @NativeType("GLenum *") int[] binaryFormat, @NativeType("void *") ByteBuffer binary) {
-        GL41C.glGetProgramBinary(program, length, binaryFormat, binary);
-    }
-
-    /** {@code void glDeleteProgramPipelines(GLsizei n, GLuint const * pipelines)} */
-    public static void glDeleteProgramPipelines(@NativeType("GLuint const *") int[] pipelines) {
-        GL41C.glDeleteProgramPipelines(pipelines);
-    }
-
-    /** {@code void glGenProgramPipelines(GLsizei n, GLuint * pipelines)} */
-    public static void glGenProgramPipelines(@NativeType("GLuint *") int[] pipelines) {
-        GL41C.glGenProgramPipelines(pipelines);
-    }
-
-    /** {@code void glGetProgramPipelineiv(GLuint pipeline, GLenum pname, GLint * params)} */
-    public static void glGetProgramPipelineiv(@NativeType("GLuint") int pipeline, @NativeType("GLenum") int pname, @NativeType("GLint *") int[] params) {
-        GL41C.glGetProgramPipelineiv(pipeline, pname, params);
-    }
-
-    /** {@code void glProgramUniform1iv(GLuint program, GLint location, GLsizei count, GLint const * value)} */
-    public static void glProgramUniform1iv(@NativeType("GLuint") int program, @NativeType("GLint") int location, @NativeType("GLint const *") int[] value) {
-        GL41C.glProgramUniform1iv(program, location, value);
-    }
-
-    /** {@code void glProgramUniform2iv(GLuint program, GLint location, GLsizei count, GLint const * value)} */
-    public static void glProgramUniform2iv(@NativeType("GLuint") int program, @NativeType("GLint") int location, @NativeType("GLint const *") int[] value) {
-        GL41C.glProgramUniform2iv(program, location, value);
-    }
-
-    /** {@code void glProgramUniform3iv(GLuint program, GLint location, GLsizei count, GLint const * value)} */
-    public static void glProgramUniform3iv(@NativeType("GLuint") int program, @NativeType("GLint") int location, @NativeType("GLint const *") int[] value) {
-        GL41C.glProgramUniform3iv(program, location, value);
-    }
-
-    /** {@code void glProgramUniform4iv(GLuint program, GLint location, GLsizei count, GLint const * value)} */
-    public static void glProgramUniform4iv(@NativeType("GLuint") int program, @NativeType("GLint") int location, @NativeType("GLint const *") int[] value) {
-        GL41C.glProgramUniform4iv(program, location, value);
-    }
-
-    /** {@code void glProgramUniform1uiv(GLuint program, GLint location, GLsizei count, GLuint const * value)} */
-    public static void glProgramUniform1uiv(@NativeType("GLuint") int program, @NativeType("GLint") int location, @NativeType("GLuint const *") int[] value) {
-        GL41C.glProgramUniform1uiv(program, location, value);
-    }
-
-    /** {@code void glProgramUniform2uiv(GLuint program, GLint location, GLsizei count, GLuint const * value)} */
-    public static void glProgramUniform2uiv(@NativeType("GLuint") int program, @NativeType("GLint") int location, @NativeType("GLuint const *") int[] value) {
-        GL41C.glProgramUniform2uiv(program, location, value);
-    }
-
-    /** {@code void glProgramUniform3uiv(GLuint program, GLint location, GLsizei count, GLuint const * value)} */
-    public static void glProgramUniform3uiv(@NativeType("GLuint") int program, @NativeType("GLint") int location, @NativeType("GLuint const *") int[] value) {
-        GL41C.glProgramUniform3uiv(program, location, value);
-    }
-
-    /** {@code void glProgramUniform4uiv(GLuint program, GLint location, GLsizei count, GLuint const * value)} */
-    public static void glProgramUniform4uiv(@NativeType("GLuint") int program, @NativeType("GLint") int location, @NativeType("GLuint const *") int[] value) {
-        GL41C.glProgramUniform4uiv(program, location, value);
-    }
-
-    /** {@code void glProgramUniform1fv(GLuint program, GLint location, GLsizei count, GLfloat const * value)} */
-    public static void glProgramUniform1fv(@NativeType("GLuint") int program, @NativeType("GLint") int location, @NativeType("GLfloat const *") float[] value) {
-        GL41C.glProgramUniform1fv(program, location, value);
-    }
-
-    /** {@code void glProgramUniform2fv(GLuint program, GLint location, GLsizei count, GLfloat const * value)} */
-    public static void glProgramUniform2fv(@NativeType("GLuint") int program, @NativeType("GLint") int location, @NativeType("GLfloat const *") float[] value) {
-        GL41C.glProgramUniform2fv(program, location, value);
-    }
-
-    /** {@code void glProgramUniform3fv(GLuint program, GLint location, GLsizei count, GLfloat const * value)} */
-    public static void glProgramUniform3fv(@NativeType("GLuint") int program, @NativeType("GLint") int location, @NativeType("GLfloat const *") float[] value) {
-        GL41C.glProgramUniform3fv(program, location, value);
-    }
-
-    /** {@code void glProgramUniform4fv(GLuint program, GLint location, GLsizei count, GLfloat const * value)} */
-    public static void glProgramUniform4fv(@NativeType("GLuint") int program, @NativeType("GLint") int location, @NativeType("GLfloat const *") float[] value) {
-        GL41C.glProgramUniform4fv(program, location, value);
-    }
-
-    /** {@code void glProgramUniform1dv(GLuint program, GLint location, GLsizei count, GLdouble const * value)} */
-    public static void glProgramUniform1dv(@NativeType("GLuint") int program, @NativeType("GLint") int location, @NativeType("GLdouble const *") double[] value) {
-        GL41C.glProgramUniform1dv(program, location, value);
-    }
-
-    /** {@code void glProgramUniform2dv(GLuint program, GLint location, GLsizei count, GLdouble const * value)} */
-    public static void glProgramUniform2dv(@NativeType("GLuint") int program, @NativeType("GLint") int location, @NativeType("GLdouble const *") double[] value) {
-        GL41C.glProgramUniform2dv(program, location, value);
-    }
-
-    /** {@code void glProgramUniform3dv(GLuint program, GLint location, GLsizei count, GLdouble const * value)} */
-    public static void glProgramUniform3dv(@NativeType("GLuint") int program, @NativeType("GLint") int location, @NativeType("GLdouble const *") double[] value) {
-        GL41C.glProgramUniform3dv(program, location, value);
-    }
-
-    /** {@code void glProgramUniform4dv(GLuint program, GLint location, GLsizei count, GLdouble const * value)} */
-    public static void glProgramUniform4dv(@NativeType("GLuint") int program, @NativeType("GLint") int location, @NativeType("GLdouble const *") double[] value) {
-        GL41C.glProgramUniform4dv(program, location, value);
-    }
-
-    /** {@code void glProgramUniformMatrix2fv(GLuint program, GLint location, GLsizei count, GLboolean transpose, GLfloat const * value)} */
-    public static void glProgramUniformMatrix2fv(@NativeType("GLuint") int program, @NativeType("GLint") int location, @NativeType("GLboolean") boolean transpose, @NativeType("GLfloat const *") float[] value) {
-        GL41C.glProgramUniformMatrix2fv(program, location, transpose, value);
-    }
-
-    /** {@code void glProgramUniformMatrix3fv(GLuint program, GLint location, GLsizei count, GLboolean transpose, GLfloat const * value)} */
-    public static void glProgramUniformMatrix3fv(@NativeType("GLuint") int program, @NativeType("GLint") int location, @NativeType("GLboolean") boolean transpose, @NativeType("GLfloat const *") float[] value) {
-        GL41C.glProgramUniformMatrix3fv(program, location, transpose, value);
-    }
-
-    /** {@code void glProgramUniformMatrix4fv(GLuint program, GLint location, GLsizei count, GLboolean transpose, GLfloat const * value)} */
-    public static void glProgramUniformMatrix4fv(@NativeType("GLuint") int program, @NativeType("GLint") int location, @NativeType("GLboolean") boolean transpose, @NativeType("GLfloat const *") float[] value) {
-        GL41C.glProgramUniformMatrix4fv(program, location, transpose, value);
-    }
-
-    /** {@code void glProgramUniformMatrix2dv(GLuint program, GLint location, GLsizei count, GLboolean transpose, GLdouble const * value)} */
-    public static void glProgramUniformMatrix2dv(@NativeType("GLuint") int program, @NativeType("GLint") int location, @NativeType("GLboolean") boolean transpose, @NativeType("GLdouble const *") double[] value) {
-        GL41C.glProgramUniformMatrix2dv(program, location, transpose, value);
-    }
-
-    /** {@code void glProgramUniformMatrix3dv(GLuint program, GLint location, GLsizei count, GLboolean transpose, GLdouble const * value)} */
-    public static void glProgramUniformMatrix3dv(@NativeType("GLuint") int program, @NativeType("GLint") int location, @NativeType("GLboolean") boolean transpose, @NativeType("GLdouble const *") double[] value) {
-        GL41C.glProgramUniformMatrix3dv(program, location, transpose, value);
-    }
-
-    /** {@code void glProgramUniformMatrix4dv(GLuint program, GLint location, GLsizei count, GLboolean transpose, GLdouble const * value)} */
-    public static void glProgramUniformMatrix4dv(@NativeType("GLuint") int program, @NativeType("GLint") int location, @NativeType("GLboolean") boolean transpose, @NativeType("GLdouble const *") double[] value) {
-        GL41C.glProgramUniformMatrix4dv(program, location, transpose, value);
-    }
-
-    /** {@code void glProgramUniformMatrix2x3fv(GLuint program, GLint location, GLsizei count, GLboolean transpose, GLfloat const * value)} */
-    public static void glProgramUniformMatrix2x3fv(@NativeType("GLuint") int program, @NativeType("GLint") int location, @NativeType("GLboolean") boolean transpose, @NativeType("GLfloat const *") float[] value) {
-        GL41C.glProgramUniformMatrix2x3fv(program, location, transpose, value);
-    }
-
-    /** {@code void glProgramUniformMatrix3x2fv(GLuint program, GLint location, GLsizei count, GLboolean transpose, GLfloat const * value)} */
-    public static void glProgramUniformMatrix3x2fv(@NativeType("GLuint") int program, @NativeType("GLint") int location, @NativeType("GLboolean") boolean transpose, @NativeType("GLfloat const *") float[] value) {
-        GL41C.glProgramUniformMatrix3x2fv(program, location, transpose, value);
-    }
-
-    /** {@code void glProgramUniformMatrix2x4fv(GLuint program, GLint location, GLsizei count, GLboolean transpose, GLfloat const * value)} */
-    public static void glProgramUniformMatrix2x4fv(@NativeType("GLuint") int program, @NativeType("GLint") int location, @NativeType("GLboolean") boolean transpose, @NativeType("GLfloat const *") float[] value) {
-        GL41C.glProgramUniformMatrix2x4fv(program, location, transpose, value);
-    }
-
-    /** {@code void glProgramUniformMatrix4x2fv(GLuint program, GLint location, GLsizei count, GLboolean transpose, GLfloat const * value)} */
-    public static void glProgramUniformMatrix4x2fv(@NativeType("GLuint") int program, @NativeType("GLint") int location, @NativeType("GLboolean") boolean transpose, @NativeType("GLfloat const *") float[] value) {
-        GL41C.glProgramUniformMatrix4x2fv(program, location, transpose, value);
-    }
-
-    /** {@code void glProgramUniformMatrix3x4fv(GLuint program, GLint location, GLsizei count, GLboolean transpose, GLfloat const * value)} */
-    public static void glProgramUniformMatrix3x4fv(@NativeType("GLuint") int program, @NativeType("GLint") int location, @NativeType("GLboolean") boolean transpose, @NativeType("GLfloat const *") float[] value) {
-        GL41C.glProgramUniformMatrix3x4fv(program, location, transpose, value);
-    }
-
-    /** {@code void glProgramUniformMatrix4x3fv(GLuint program, GLint location, GLsizei count, GLboolean transpose, GLfloat const * value)} */
-    public static void glProgramUniformMatrix4x3fv(@NativeType("GLuint") int program, @NativeType("GLint") int location, @NativeType("GLboolean") boolean transpose, @NativeType("GLfloat const *") float[] value) {
-        GL41C.glProgramUniformMatrix4x3fv(program, location, transpose, value);
-    }
-
-    /** {@code void glProgramUniformMatrix2x3dv(GLuint program, GLint location, GLsizei count, GLboolean transpose, GLdouble const * value)} */
-    public static void glProgramUniformMatrix2x3dv(@NativeType("GLuint") int program, @NativeType("GLint") int location, @NativeType("GLboolean") boolean transpose, @NativeType("GLdouble const *") double[] value) {
-        GL41C.glProgramUniformMatrix2x3dv(program, location, transpose, value);
-    }
-
-    /** {@code void glProgramUniformMatrix3x2dv(GLuint program, GLint location, GLsizei count, GLboolean transpose, GLdouble const * value)} */
-    public static void glProgramUniformMatrix3x2dv(@NativeType("GLuint") int program, @NativeType("GLint") int location, @NativeType("GLboolean") boolean transpose, @NativeType("GLdouble const *") double[] value) {
-        GL41C.glProgramUniformMatrix3x2dv(program, location, transpose, value);
-    }
-
-    /** {@code void glProgramUniformMatrix2x4dv(GLuint program, GLint location, GLsizei count, GLboolean transpose, GLdouble const * value)} */
-    public static void glProgramUniformMatrix2x4dv(@NativeType("GLuint") int program, @NativeType("GLint") int location, @NativeType("GLboolean") boolean transpose, @NativeType("GLdouble const *") double[] value) {
-        GL41C.glProgramUniformMatrix2x4dv(program, location, transpose, value);
-    }
-
-    /** {@code void glProgramUniformMatrix4x2dv(GLuint program, GLint location, GLsizei count, GLboolean transpose, GLdouble const * value)} */
-    public static void glProgramUniformMatrix4x2dv(@NativeType("GLuint") int program, @NativeType("GLint") int location, @NativeType("GLboolean") boolean transpose, @NativeType("GLdouble const *") double[] value) {
-        GL41C.glProgramUniformMatrix4x2dv(program, location, transpose, value);
-    }
-
-    /** {@code void glProgramUniformMatrix3x4dv(GLuint program, GLint location, GLsizei count, GLboolean transpose, GLdouble const * value)} */
-    public static void glProgramUniformMatrix3x4dv(@NativeType("GLuint") int program, @NativeType("GLint") int location, @NativeType("GLboolean") boolean transpose, @NativeType("GLdouble const *") double[] value) {
-        GL41C.glProgramUniformMatrix3x4dv(program, location, transpose, value);
-    }
-
-    /** {@code void glProgramUniformMatrix4x3dv(GLuint program, GLint location, GLsizei count, GLboolean transpose, GLdouble const * value)} */
-    public static void glProgramUniformMatrix4x3dv(@NativeType("GLuint") int program, @NativeType("GLint") int location, @NativeType("GLboolean") boolean transpose, @NativeType("GLdouble const *") double[] value) {
-        GL41C.glProgramUniformMatrix4x3dv(program, location, transpose, value);
-    }
-
-    /** {@code void glGetProgramPipelineInfoLog(GLuint pipeline, GLsizei bufSize, GLsizei * length, GLchar * infoLog)} */
-    public static void glGetProgramPipelineInfoLog(@NativeType("GLuint") int pipeline, @NativeType("GLsizei *") int @Nullable [] length, @NativeType("GLchar *") ByteBuffer infoLog) {
-        GL41C.glGetProgramPipelineInfoLog(pipeline, length, infoLog);
-    }
-
-    /** {@code void glVertexAttribL1dv(GLuint index, GLdouble const * v)} */
-    public static void glVertexAttribL1dv(@NativeType("GLuint") int index, @NativeType("GLdouble const *") double[] v) {
-        GL41C.glVertexAttribL1dv(index, v);
-    }
-
-    /** {@code void glVertexAttribL2dv(GLuint index, GLdouble const * v)} */
-    public static void glVertexAttribL2dv(@NativeType("GLuint") int index, @NativeType("GLdouble const *") double[] v) {
-        GL41C.glVertexAttribL2dv(index, v);
-    }
-
-    /** {@code void glVertexAttribL3dv(GLuint index, GLdouble const * v)} */
-    public static void glVertexAttribL3dv(@NativeType("GLuint") int index, @NativeType("GLdouble const *") double[] v) {
-        GL41C.glVertexAttribL3dv(index, v);
-    }
-
-    /** {@code void glVertexAttribL4dv(GLuint index, GLdouble const * v)} */
-    public static void glVertexAttribL4dv(@NativeType("GLuint") int index, @NativeType("GLdouble const *") double[] v) {
-        GL41C.glVertexAttribL4dv(index, v);
-    }
-
-    /** {@code void glGetVertexAttribLdv(GLuint index, GLenum pname, GLdouble * params)} */
-    public static void glGetVertexAttribLdv(@NativeType("GLuint") int index, @NativeType("GLenum") int pname, @NativeType("GLdouble *") double[] params) {
-        GL41C.glGetVertexAttribLdv(index, pname, params);
-    }
-
-    /** {@code void glViewportArrayv(GLuint first, GLsizei count, GLfloat const * v)} */
-    public static void glViewportArrayv(@NativeType("GLuint") int first, @NativeType("GLfloat const *") float[] v) {
-        GL41C.glViewportArrayv(first, v);
-    }
-
-    /** {@code void glViewportIndexedfv(GLuint index, GLfloat const * v)} */
-    public static void glViewportIndexedfv(@NativeType("GLuint") int index, @NativeType("GLfloat const *") float[] v) {
-        GL41C.glViewportIndexedfv(index, v);
-    }
-
-    /** {@code void glScissorArrayv(GLuint first, GLsizei count, GLint const * v)} */
-    public static void glScissorArrayv(@NativeType("GLuint") int first, @NativeType("GLint const *") int[] v) {
-        GL41C.glScissorArrayv(first, v);
-    }
-
-    /** {@code void glScissorIndexedv(GLuint index, GLint const * v)} */
-    public static void glScissorIndexedv(@NativeType("GLuint") int index, @NativeType("GLint const *") int[] v) {
-        GL41C.glScissorIndexedv(index, v);
-    }
-
-    /** {@code void glDepthRangeArrayv(GLuint first, GLsizei count, GLdouble const * v)} */
-    public static void glDepthRangeArrayv(@NativeType("GLuint") int first, @NativeType("GLdouble const *") double[] v) {
-        GL41C.glDepthRangeArrayv(first, v);
-    }
-
-    /** {@code void glGetFloati_v(GLenum target, GLuint index, GLfloat * data)} */
-    public static void glGetFloati_v(@NativeType("GLenum") int target, @NativeType("GLuint") int index, @NativeType("GLfloat *") float[] data) {
-        GL41C.glGetFloati_v(target, index, data);
-    }
-
-    /** {@code void glGetDoublei_v(GLenum target, GLuint index, GLdouble * data)} */
-    public static void glGetDoublei_v(@NativeType("GLenum") int target, @NativeType("GLuint") int index, @NativeType("GLdouble *") double[] data) {
-        GL41C.glGetDoublei_v(target, index, data);
     }
 
 }

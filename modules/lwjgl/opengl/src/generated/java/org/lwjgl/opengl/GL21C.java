@@ -9,8 +9,6 @@ import java.nio.*;
 
 import org.lwjgl.system.*;
 
-import static org.lwjgl.system.Checks.*;
-import static org.lwjgl.system.JNI.*;
 import static org.lwjgl.system.MemoryUtil.*;
 
 public class GL21C extends GL20C {
@@ -103,60 +101,6 @@ public class GL21C extends GL20C {
     /** {@code void glUniformMatrix4x3fv(GLint location, GLsizei count, GLboolean transpose, GLfloat const * value)} */
     public static void glUniformMatrix4x3fv(@NativeType("GLint") int location, @NativeType("GLboolean") boolean transpose, @NativeType("GLfloat const *") FloatBuffer value) {
         nglUniformMatrix4x3fv(location, value.remaining() / 12, transpose, memAddress(value));
-    }
-
-    /** {@code void glUniformMatrix2x3fv(GLint location, GLsizei count, GLboolean transpose, GLfloat const * value)} */
-    public static void glUniformMatrix2x3fv(@NativeType("GLint") int location, @NativeType("GLboolean") boolean transpose, @NativeType("GLfloat const *") float[] value) {
-        long __functionAddress = GL.getICD().glUniformMatrix2x3fv;
-        if (CHECKS) {
-            check(__functionAddress);
-        }
-        callPV(location, value.length / 6, transpose, value, __functionAddress);
-    }
-
-    /** {@code void glUniformMatrix3x2fv(GLint location, GLsizei count, GLboolean transpose, GLfloat const * value)} */
-    public static void glUniformMatrix3x2fv(@NativeType("GLint") int location, @NativeType("GLboolean") boolean transpose, @NativeType("GLfloat const *") float[] value) {
-        long __functionAddress = GL.getICD().glUniformMatrix3x2fv;
-        if (CHECKS) {
-            check(__functionAddress);
-        }
-        callPV(location, value.length / 6, transpose, value, __functionAddress);
-    }
-
-    /** {@code void glUniformMatrix2x4fv(GLint location, GLsizei count, GLboolean transpose, GLfloat const * value)} */
-    public static void glUniformMatrix2x4fv(@NativeType("GLint") int location, @NativeType("GLboolean") boolean transpose, @NativeType("GLfloat const *") float[] value) {
-        long __functionAddress = GL.getICD().glUniformMatrix2x4fv;
-        if (CHECKS) {
-            check(__functionAddress);
-        }
-        callPV(location, value.length >> 3, transpose, value, __functionAddress);
-    }
-
-    /** {@code void glUniformMatrix4x2fv(GLint location, GLsizei count, GLboolean transpose, GLfloat const * value)} */
-    public static void glUniformMatrix4x2fv(@NativeType("GLint") int location, @NativeType("GLboolean") boolean transpose, @NativeType("GLfloat const *") float[] value) {
-        long __functionAddress = GL.getICD().glUniformMatrix4x2fv;
-        if (CHECKS) {
-            check(__functionAddress);
-        }
-        callPV(location, value.length >> 3, transpose, value, __functionAddress);
-    }
-
-    /** {@code void glUniformMatrix3x4fv(GLint location, GLsizei count, GLboolean transpose, GLfloat const * value)} */
-    public static void glUniformMatrix3x4fv(@NativeType("GLint") int location, @NativeType("GLboolean") boolean transpose, @NativeType("GLfloat const *") float[] value) {
-        long __functionAddress = GL.getICD().glUniformMatrix3x4fv;
-        if (CHECKS) {
-            check(__functionAddress);
-        }
-        callPV(location, value.length / 12, transpose, value, __functionAddress);
-    }
-
-    /** {@code void glUniformMatrix4x3fv(GLint location, GLsizei count, GLboolean transpose, GLfloat const * value)} */
-    public static void glUniformMatrix4x3fv(@NativeType("GLint") int location, @NativeType("GLboolean") boolean transpose, @NativeType("GLfloat const *") float[] value) {
-        long __functionAddress = GL.getICD().glUniformMatrix4x3fv;
-        if (CHECKS) {
-            check(__functionAddress);
-        }
-        callPV(location, value.length / 12, transpose, value, __functionAddress);
     }
 
 }

@@ -13,7 +13,6 @@ import org.lwjgl.*;
 import org.lwjgl.system.*;
 
 import static org.lwjgl.system.MemoryUtil.*;
-import static org.lwjgl.system.MemoryStack.*;
 
 /**
  * <pre>{@code
@@ -36,7 +35,7 @@ public class VkDisplayPlanePropertiesKHR extends Struct<VkDisplayPlaneProperties
         CURRENTSTACKINDEX;
 
     static {
-        Layout layout = __struct(
+        var layout = __struct(
             __member(8),
             __member(4)
         );
@@ -64,18 +63,17 @@ public class VkDisplayPlanePropertiesKHR extends Struct<VkDisplayPlaneProperties
      * <p>The created instance holds a strong reference to the container object.</p>
      */
     public VkDisplayPlanePropertiesKHR(ByteBuffer container) {
-        super(memAddress(container), __checkContainer(container, SIZEOF));
+        __checkContainer(container, SIZEOF);
+        super(memAddress(container), container);
     }
 
     @Override
     public int sizeof() { return SIZEOF; }
 
     /** @return the value of the {@code currentDisplay} field. */
-    @NativeType("VkDisplayKHR")
-    public long currentDisplay() { return ncurrentDisplay(address()); }
+    public @NativeType("VkDisplayKHR") long currentDisplay() { return ncurrentDisplay(address()); }
     /** @return the value of the {@code currentStackIndex} field. */
-    @NativeType("uint32_t")
-    public int currentStackIndex() { return ncurrentStackIndex(address()); }
+    public @NativeType("uint32_t") int currentStackIndex() { return ncurrentStackIndex(address()); }
 
     // -----------------------------------
 
@@ -91,7 +89,7 @@ public class VkDisplayPlanePropertiesKHR extends Struct<VkDisplayPlaneProperties
 
     /** Returns a new {@code VkDisplayPlanePropertiesKHR} instance allocated with {@link BufferUtils}. */
     public static VkDisplayPlanePropertiesKHR create() {
-        ByteBuffer container = BufferUtils.createByteBuffer(SIZEOF);
+        var container = BufferUtils.createByteBuffer(SIZEOF);
         return new VkDisplayPlanePropertiesKHR(memAddress(container), container);
     }
 
@@ -129,7 +127,7 @@ public class VkDisplayPlanePropertiesKHR extends Struct<VkDisplayPlaneProperties
      * @param capacity the buffer capacity
      */
     public static VkDisplayPlanePropertiesKHR.Buffer create(int capacity) {
-        ByteBuffer container = __create(capacity, SIZEOF);
+        var container = __create(capacity, SIZEOF);
         return new Buffer(memAddress(container), container, -1, 0, capacity, capacity);
     }
 
@@ -188,9 +186,9 @@ public class VkDisplayPlanePropertiesKHR extends Struct<VkDisplayPlaneProperties
 
     // -----------------------------------
 
-    /** Unsafe version of {@link #currentDisplay}. */
+    /** Unsafe version of {@link #currentDisplay() currentDisplay}. */
     public static long ncurrentDisplay(long struct) { return memGetLong(struct + VkDisplayPlanePropertiesKHR.CURRENTDISPLAY); }
-    /** Unsafe version of {@link #currentStackIndex}. */
+    /** Unsafe version of {@link #currentStackIndex() currentStackIndex}. */
     public static int ncurrentStackIndex(long struct) { return memGetInt(struct + VkDisplayPlanePropertiesKHR.CURRENTSTACKINDEX); }
 
     // -----------------------------------
@@ -237,11 +235,9 @@ public class VkDisplayPlanePropertiesKHR extends Struct<VkDisplayPlaneProperties
         }
 
         /** @return the value of the {@code currentDisplay} field. */
-        @NativeType("VkDisplayKHR")
-        public long currentDisplay() { return VkDisplayPlanePropertiesKHR.ncurrentDisplay(address()); }
+        public @NativeType("VkDisplayKHR") long currentDisplay() { return VkDisplayPlanePropertiesKHR.ncurrentDisplay(address()); }
         /** @return the value of the {@code currentStackIndex} field. */
-        @NativeType("uint32_t")
-        public int currentStackIndex() { return VkDisplayPlanePropertiesKHR.ncurrentStackIndex(address()); }
+        public @NativeType("uint32_t") int currentStackIndex() { return VkDisplayPlanePropertiesKHR.ncurrentStackIndex(address()); }
 
     }
 

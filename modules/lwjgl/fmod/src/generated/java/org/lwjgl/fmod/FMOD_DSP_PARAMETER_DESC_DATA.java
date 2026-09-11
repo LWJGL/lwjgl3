@@ -13,7 +13,6 @@ import org.lwjgl.*;
 import org.lwjgl.system.*;
 
 import static org.lwjgl.system.MemoryUtil.*;
-import static org.lwjgl.system.MemoryStack.*;
 
 /**
  * <pre>{@code
@@ -34,7 +33,7 @@ public class FMOD_DSP_PARAMETER_DESC_DATA extends Struct<FMOD_DSP_PARAMETER_DESC
         DATATYPE;
 
     static {
-        Layout layout = __struct(
+        var layout = __struct(
             __member(4)
         );
 
@@ -60,7 +59,8 @@ public class FMOD_DSP_PARAMETER_DESC_DATA extends Struct<FMOD_DSP_PARAMETER_DESC
      * <p>The created instance holds a strong reference to the container object.</p>
      */
     public FMOD_DSP_PARAMETER_DESC_DATA(ByteBuffer container) {
-        super(memAddress(container), __checkContainer(container, SIZEOF));
+        __checkContainer(container, SIZEOF);
+        super(memAddress(container), container);
     }
 
     @Override
@@ -98,7 +98,7 @@ public class FMOD_DSP_PARAMETER_DESC_DATA extends Struct<FMOD_DSP_PARAMETER_DESC
 
     /** Returns a new {@code FMOD_DSP_PARAMETER_DESC_DATA} instance allocated with {@link BufferUtils}. */
     public static FMOD_DSP_PARAMETER_DESC_DATA create() {
-        ByteBuffer container = BufferUtils.createByteBuffer(SIZEOF);
+        var container = BufferUtils.createByteBuffer(SIZEOF);
         return new FMOD_DSP_PARAMETER_DESC_DATA(memAddress(container), container);
     }
 
@@ -136,7 +136,7 @@ public class FMOD_DSP_PARAMETER_DESC_DATA extends Struct<FMOD_DSP_PARAMETER_DESC
      * @param capacity the buffer capacity
      */
     public static FMOD_DSP_PARAMETER_DESC_DATA.Buffer create(int capacity) {
-        ByteBuffer container = __create(capacity, SIZEOF);
+        var container = __create(capacity, SIZEOF);
         return new Buffer(memAddress(container), container, -1, 0, capacity, capacity);
     }
 
@@ -195,7 +195,7 @@ public class FMOD_DSP_PARAMETER_DESC_DATA extends Struct<FMOD_DSP_PARAMETER_DESC
 
     // -----------------------------------
 
-    /** Unsafe version of {@link #datatype}. */
+    /** Unsafe version of {@link #datatype() datatype}. */
     public static int ndatatype(long struct) { return memGetInt(struct + FMOD_DSP_PARAMETER_DESC_DATA.DATATYPE); }
 
     /** Unsafe version of {@link #datatype(int) datatype}. */

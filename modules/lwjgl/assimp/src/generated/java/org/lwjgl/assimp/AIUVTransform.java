@@ -13,7 +13,6 @@ import org.lwjgl.*;
 import org.lwjgl.system.*;
 
 import static org.lwjgl.system.MemoryUtil.*;
-import static org.lwjgl.system.MemoryStack.*;
 
 /**
  * <pre><code>
@@ -41,7 +40,7 @@ public class AIUVTransform extends Struct<AIUVTransform> implements NativeResour
     static {
         AIVector2D.createSafe(NULL);
 
-        Layout layout = __struct(
+        var layout = __struct(
             __member(AIVector2D.SIZEOF, AIVector2D.ALIGNOF),
             __member(AIVector2D.SIZEOF, AIVector2D.ALIGNOF),
             __member(4)
@@ -71,18 +70,17 @@ public class AIUVTransform extends Struct<AIUVTransform> implements NativeResour
      * <p>The created instance holds a strong reference to the container object.</p>
      */
     public AIUVTransform(ByteBuffer container) {
-        super(memAddress(container), __checkContainer(container, SIZEOF));
+        __checkContainer(container, SIZEOF);
+        super(memAddress(container), container);
     }
 
     @Override
     public int sizeof() { return SIZEOF; }
 
     /** @return a {@link AIVector2D} view of the {@code mTranslation} field. */
-    @NativeType("struct aiVector2D")
-    public AIVector2D mTranslation() { return nmTranslation(address()); }
+    public @NativeType("struct aiVector2D") AIVector2D mTranslation() { return nmTranslation(address()); }
     /** @return a {@link AIVector2D} view of the {@code mScaling} field. */
-    @NativeType("struct aiVector2D")
-    public AIVector2D mScaling() { return nmScaling(address()); }
+    public @NativeType("struct aiVector2D") AIVector2D mScaling() { return nmScaling(address()); }
     /** @return the value of the {@code mRotation} field. */
     public float mRotation() { return nmRotation(address()); }
 
@@ -100,7 +98,7 @@ public class AIUVTransform extends Struct<AIUVTransform> implements NativeResour
 
     /** Returns a new {@code AIUVTransform} instance allocated with {@link BufferUtils}. */
     public static AIUVTransform create() {
-        ByteBuffer container = BufferUtils.createByteBuffer(SIZEOF);
+        var container = BufferUtils.createByteBuffer(SIZEOF);
         return new AIUVTransform(memAddress(container), container);
     }
 
@@ -138,7 +136,7 @@ public class AIUVTransform extends Struct<AIUVTransform> implements NativeResour
      * @param capacity the buffer capacity
      */
     public static AIUVTransform.Buffer create(int capacity) {
-        ByteBuffer container = __create(capacity, SIZEOF);
+        var container = __create(capacity, SIZEOF);
         return new Buffer(memAddress(container), container, -1, 0, capacity, capacity);
     }
 
@@ -197,11 +195,11 @@ public class AIUVTransform extends Struct<AIUVTransform> implements NativeResour
 
     // -----------------------------------
 
-    /** Unsafe version of {@link #mTranslation}. */
+    /** Unsafe version of {@link #mTranslation() mTranslation}. */
     public static AIVector2D nmTranslation(long struct) { return AIVector2D.create(struct + AIUVTransform.MTRANSLATION); }
-    /** Unsafe version of {@link #mScaling}. */
+    /** Unsafe version of {@link #mScaling() mScaling}. */
     public static AIVector2D nmScaling(long struct) { return AIVector2D.create(struct + AIUVTransform.MSCALING); }
-    /** Unsafe version of {@link #mRotation}. */
+    /** Unsafe version of {@link #mRotation() mRotation}. */
     public static float nmRotation(long struct) { return memGetFloat(struct + AIUVTransform.MROTATION); }
 
     // -----------------------------------
@@ -248,11 +246,9 @@ public class AIUVTransform extends Struct<AIUVTransform> implements NativeResour
         }
 
         /** @return a {@link AIVector2D} view of the {@code mTranslation} field. */
-        @NativeType("struct aiVector2D")
-        public AIVector2D mTranslation() { return AIUVTransform.nmTranslation(address()); }
+        public @NativeType("struct aiVector2D") AIVector2D mTranslation() { return AIUVTransform.nmTranslation(address()); }
         /** @return a {@link AIVector2D} view of the {@code mScaling} field. */
-        @NativeType("struct aiVector2D")
-        public AIVector2D mScaling() { return AIUVTransform.nmScaling(address()); }
+        public @NativeType("struct aiVector2D") AIVector2D mScaling() { return AIUVTransform.nmScaling(address()); }
         /** @return the value of the {@code mRotation} field. */
         public float mRotation() { return AIUVTransform.nmRotation(address()); }
 

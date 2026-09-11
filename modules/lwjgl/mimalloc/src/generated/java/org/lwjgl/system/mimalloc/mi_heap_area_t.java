@@ -14,7 +14,6 @@ import org.lwjgl.system.*;
 
 import static org.lwjgl.system.Checks.*;
 import static org.lwjgl.system.MemoryUtil.*;
-import static org.lwjgl.system.MemoryStack.*;
 
 /**
  * <pre>{@code
@@ -47,7 +46,7 @@ public class mi_heap_area_t extends Struct<mi_heap_area_t> implements NativeReso
         RESERVED1;
 
     static {
-        Layout layout = __struct(
+        var layout = __struct(
             __member(POINTER_SIZE),
             __member(POINTER_SIZE),
             __member(POINTER_SIZE),
@@ -85,30 +84,25 @@ public class mi_heap_area_t extends Struct<mi_heap_area_t> implements NativeReso
      * <p>The created instance holds a strong reference to the container object.</p>
      */
     public mi_heap_area_t(ByteBuffer container) {
-        super(memAddress(container), __checkContainer(container, SIZEOF));
+        __checkContainer(container, SIZEOF);
+        super(memAddress(container), container);
     }
 
     @Override
     public int sizeof() { return SIZEOF; }
 
     /** @return the value of the {@code blocks} field. */
-    @NativeType("void *")
-    public long blocks() { return nblocks(address()); }
+    public @NativeType("void *") long blocks() { return nblocks(address()); }
     /** @return the value of the {@code reserved} field. */
-    @NativeType("size_t")
-    public long reserved() { return nreserved(address()); }
+    public @NativeType("size_t") long reserved() { return nreserved(address()); }
     /** @return the value of the {@code committed} field. */
-    @NativeType("size_t")
-    public long committed() { return ncommitted(address()); }
+    public @NativeType("size_t") long committed() { return ncommitted(address()); }
     /** @return the value of the {@code used} field. */
-    @NativeType("size_t")
-    public long used() { return nused(address()); }
+    public @NativeType("size_t") long used() { return nused(address()); }
     /** @return the value of the {@code block_size} field. */
-    @NativeType("size_t")
-    public long block_size() { return nblock_size(address()); }
+    public @NativeType("size_t") long block_size() { return nblock_size(address()); }
     /** @return the value of the {@code full_block_size} field. */
-    @NativeType("size_t")
-    public long full_block_size() { return nfull_block_size(address()); }
+    public @NativeType("size_t") long full_block_size() { return nfull_block_size(address()); }
 
     /** Sets the specified value to the {@code blocks} field. */
     public mi_heap_area_t blocks(@NativeType("void *") long value) { nblocks(address(), value); return this; }
@@ -138,7 +132,6 @@ public class mi_heap_area_t extends Struct<mi_heap_area_t> implements NativeReso
         used(used);
         block_size(block_size);
         full_block_size(full_block_size);
-
         return this;
     }
 
@@ -168,7 +161,7 @@ public class mi_heap_area_t extends Struct<mi_heap_area_t> implements NativeReso
 
     /** Returns a new {@code mi_heap_area_t} instance allocated with {@link BufferUtils}. */
     public static mi_heap_area_t create() {
-        ByteBuffer container = BufferUtils.createByteBuffer(SIZEOF);
+        var container = BufferUtils.createByteBuffer(SIZEOF);
         return new mi_heap_area_t(memAddress(container), container);
     }
 
@@ -206,7 +199,7 @@ public class mi_heap_area_t extends Struct<mi_heap_area_t> implements NativeReso
      * @param capacity the buffer capacity
      */
     public static mi_heap_area_t.Buffer create(int capacity) {
-        ByteBuffer container = __create(capacity, SIZEOF);
+        var container = __create(capacity, SIZEOF);
         return new Buffer(memAddress(container), container, -1, 0, capacity, capacity);
     }
 
@@ -265,17 +258,17 @@ public class mi_heap_area_t extends Struct<mi_heap_area_t> implements NativeReso
 
     // -----------------------------------
 
-    /** Unsafe version of {@link #blocks}. */
+    /** Unsafe version of {@link #blocks() blocks}. */
     public static long nblocks(long struct) { return memGetAddress(struct + mi_heap_area_t.BLOCKS); }
-    /** Unsafe version of {@link #reserved}. */
+    /** Unsafe version of {@link #reserved() reserved}. */
     public static long nreserved(long struct) { return memGetAddress(struct + mi_heap_area_t.RESERVED); }
-    /** Unsafe version of {@link #committed}. */
+    /** Unsafe version of {@link #committed() committed}. */
     public static long ncommitted(long struct) { return memGetAddress(struct + mi_heap_area_t.COMMITTED); }
-    /** Unsafe version of {@link #used}. */
+    /** Unsafe version of {@link #used() used}. */
     public static long nused(long struct) { return memGetAddress(struct + mi_heap_area_t.USED); }
-    /** Unsafe version of {@link #block_size}. */
+    /** Unsafe version of {@link #block_size() block_size}. */
     public static long nblock_size(long struct) { return memGetAddress(struct + mi_heap_area_t.BLOCK_SIZE); }
-    /** Unsafe version of {@link #full_block_size}. */
+    /** Unsafe version of {@link #full_block_size() full_block_size}. */
     public static long nfull_block_size(long struct) { return memGetAddress(struct + mi_heap_area_t.FULL_BLOCK_SIZE); }
     static long nreserved1(long struct) { return memGetAddress(struct + mi_heap_area_t.RESERVED1); }
 
@@ -346,23 +339,17 @@ public class mi_heap_area_t extends Struct<mi_heap_area_t> implements NativeReso
         }
 
         /** @return the value of the {@code blocks} field. */
-        @NativeType("void *")
-        public long blocks() { return mi_heap_area_t.nblocks(address()); }
+        public @NativeType("void *") long blocks() { return mi_heap_area_t.nblocks(address()); }
         /** @return the value of the {@code reserved} field. */
-        @NativeType("size_t")
-        public long reserved() { return mi_heap_area_t.nreserved(address()); }
+        public @NativeType("size_t") long reserved() { return mi_heap_area_t.nreserved(address()); }
         /** @return the value of the {@code committed} field. */
-        @NativeType("size_t")
-        public long committed() { return mi_heap_area_t.ncommitted(address()); }
+        public @NativeType("size_t") long committed() { return mi_heap_area_t.ncommitted(address()); }
         /** @return the value of the {@code used} field. */
-        @NativeType("size_t")
-        public long used() { return mi_heap_area_t.nused(address()); }
+        public @NativeType("size_t") long used() { return mi_heap_area_t.nused(address()); }
         /** @return the value of the {@code block_size} field. */
-        @NativeType("size_t")
-        public long block_size() { return mi_heap_area_t.nblock_size(address()); }
+        public @NativeType("size_t") long block_size() { return mi_heap_area_t.nblock_size(address()); }
         /** @return the value of the {@code full_block_size} field. */
-        @NativeType("size_t")
-        public long full_block_size() { return mi_heap_area_t.nfull_block_size(address()); }
+        public @NativeType("size_t") long full_block_size() { return mi_heap_area_t.nfull_block_size(address()); }
 
         /** Sets the specified value to the {@code blocks} field. */
         public mi_heap_area_t.Buffer blocks(@NativeType("void *") long value) { mi_heap_area_t.nblocks(address(), value); return this; }

@@ -14,7 +14,6 @@ import org.lwjgl.system.*;
 
 import static org.lwjgl.system.Checks.*;
 import static org.lwjgl.system.MemoryUtil.*;
-import static org.lwjgl.system.MemoryStack.*;
 
 /**
  * <pre><code>
@@ -45,7 +44,7 @@ public class FT_Size extends Struct<FT_Size> implements NativeResource {
         FT_Generic.createSafe(NULL);
         FT_Size_Metrics.createSafe(NULL);
 
-        Layout layout = __struct(
+        var layout = __struct(
             __member(POINTER_SIZE),
             __member(FT_Generic.SIZEOF, FT_Generic.ALIGNOF),
             __member(FT_Size_Metrics.SIZEOF, FT_Size_Metrics.ALIGNOF),
@@ -77,7 +76,8 @@ public class FT_Size extends Struct<FT_Size> implements NativeResource {
      * <p>The created instance holds a strong reference to the container object.</p>
      */
     public FT_Size(ByteBuffer container) {
-        super(memAddress(container), __checkContainer(container, SIZEOF));
+        __checkContainer(container, SIZEOF);
+        super(memAddress(container), container);
     }
 
     @Override
@@ -108,7 +108,6 @@ public class FT_Size extends Struct<FT_Size> implements NativeResource {
         face(face);
         generic(generic);
         metrics(metrics);
-
         return this;
     }
 
@@ -138,7 +137,7 @@ public class FT_Size extends Struct<FT_Size> implements NativeResource {
 
     /** Returns a new {@code FT_Size} instance allocated with {@link BufferUtils}. */
     public static FT_Size create() {
-        ByteBuffer container = BufferUtils.createByteBuffer(SIZEOF);
+        var container = BufferUtils.createByteBuffer(SIZEOF);
         return new FT_Size(memAddress(container), container);
     }
 
@@ -176,7 +175,7 @@ public class FT_Size extends Struct<FT_Size> implements NativeResource {
      * @param capacity the buffer capacity
      */
     public static FT_Size.Buffer create(int capacity) {
-        ByteBuffer container = __create(capacity, SIZEOF);
+        var container = __create(capacity, SIZEOF);
         return new Buffer(memAddress(container), container, -1, 0, capacity, capacity);
     }
 
@@ -235,11 +234,11 @@ public class FT_Size extends Struct<FT_Size> implements NativeResource {
 
     // -----------------------------------
 
-    /** Unsafe version of {@link #face}. */
+    /** Unsafe version of {@link #face() face}. */
     public static FT_Face nface(long struct) { return FT_Face.create(memGetAddress(struct + FT_Size.FACE)); }
-    /** Unsafe version of {@link #generic}. */
+    /** Unsafe version of {@link #generic() generic}. */
     public static FT_Generic ngeneric(long struct) { return FT_Generic.create(struct + FT_Size.GENERIC); }
-    /** Unsafe version of {@link #metrics}. */
+    /** Unsafe version of {@link #metrics() metrics}. */
     public static FT_Size_Metrics nmetrics(long struct) { return FT_Size_Metrics.create(struct + FT_Size.METRICS); }
     static FT_Size_Internal ninternal(long struct) { return FT_Size_Internal.create(memGetAddress(struct + FT_Size.INTERNAL)); }
 

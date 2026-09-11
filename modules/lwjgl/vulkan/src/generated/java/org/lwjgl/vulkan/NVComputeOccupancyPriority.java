@@ -5,12 +5,22 @@
  */
 package org.lwjgl.vulkan;
 
-import org.lwjgl.system.*;
+import java.lang.foreign.*;
 
-import static org.lwjgl.system.Checks.*;
-import static org.lwjgl.system.JNI.*;
+import org.lwjgl.system.*;
+import org.lwjgl.system.ffm.*;
+
+import static org.lwjgl.system.ffm.FFM.*;
 
 public class NVComputeOccupancyPriority {
+
+    public static final Binding $ = ffmGenerate(Binding.class, VK.LIBRARY_CONFIG);
+
+    @FFMFunctionAddress
+    @FFMPrefix("vk")
+    public interface Binding {
+        void CmdSetComputeOccupancyPriorityNV(MemorySegment __functionAddress, @FFMPointer long commandBuffer, @FFMPointer long pParameters);
+    }
 
     public static final int VK_NV_COMPUTE_OCCUPANCY_PRIORITY_SPEC_VERSION = 1;
 
@@ -33,11 +43,8 @@ public class NVComputeOccupancyPriority {
 
     /** {@code void vkCmdSetComputeOccupancyPriorityNV(VkCommandBuffer commandBuffer, VkComputeOccupancyPriorityParametersNV const * pParameters)} */
     public static void nvkCmdSetComputeOccupancyPriorityNV(VkCommandBuffer commandBuffer, long pParameters) {
-        long __functionAddress = commandBuffer.getCapabilities().vkCmdSetComputeOccupancyPriorityNV;
-        if (CHECKS) {
-            check(__functionAddress);
-        }
-        callPPV(commandBuffer.address(), pParameters, __functionAddress);
+        var __functionAddress = commandBuffer.capabilities().vkCmdSetComputeOccupancyPriorityNV;
+        $.CmdSetComputeOccupancyPriorityNV(__functionAddress, commandBuffer.address(), pParameters);
     }
 
     /** {@code void vkCmdSetComputeOccupancyPriorityNV(VkCommandBuffer commandBuffer, VkComputeOccupancyPriorityParametersNV const * pParameters)} */

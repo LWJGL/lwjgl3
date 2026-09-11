@@ -5,12 +5,22 @@
  */
 package org.lwjgl.opencl;
 
-import org.lwjgl.system.*;
+import java.lang.foreign.*;
 
-import static org.lwjgl.system.Checks.*;
-import static org.lwjgl.system.JNI.*;
+import org.lwjgl.system.*;
+import org.lwjgl.system.ffm.*;
+
+import static org.lwjgl.system.ffm.FFM.*;
 
 public class pocl_content_size {
+
+    public static final Binding $ = ffmGenerate(Binding.class, CL.LIBRARY_CONFIG);
+
+    @FFMFunctionAddress
+    @FFMPrefix("cl")
+    public interface Binding {
+        int SetContentSizeBufferPoCL(MemorySegment __functionAddress, @FFMPointer long buffer, @FFMPointer long content_size_buffer);
+    }
 
     protected pocl_content_size() {
         throw new UnsupportedOperationException();
@@ -19,15 +29,9 @@ public class pocl_content_size {
     // --- [ clSetContentSizeBufferPoCL ] ---
 
     /** {@code cl_int clSetContentSizeBufferPoCL(cl_mem buffer, cl_mem content_size_buffer)} */
-    @NativeType("cl_int")
-    public static int clSetContentSizeBufferPoCL(@NativeType("cl_mem") long buffer, @NativeType("cl_mem") long content_size_buffer) {
-        long __functionAddress = CL.getICD().clSetContentSizeBufferPoCL;
-        if (CHECKS) {
-            check(__functionAddress);
-            check(buffer);
-            check(content_size_buffer);
-        }
-        return callPPI(buffer, content_size_buffer, __functionAddress);
+    public static @NativeType("cl_int") int clSetContentSizeBufferPoCL(@NativeType("cl_mem") long buffer, @NativeType("cl_mem") long content_size_buffer) {
+        var __functionAddress = CL.getICD().clSetContentSizeBufferPoCL;
+        return $.SetContentSizeBufferPoCL(__functionAddress, buffer, content_size_buffer);
     }
 
 }

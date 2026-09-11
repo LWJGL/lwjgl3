@@ -6,24 +6,24 @@
 #include "common_tools.h"
 #include "opengles.h"
 
-typedef void (APIENTRY *glDeleteFencesNVPROC) (jint, uintptr_t);
-typedef void (APIENTRY *glGenFencesNVPROC) (jint, uintptr_t);
-typedef jboolean (APIENTRY *glIsFenceNVPROC) (jint);
-typedef jboolean (APIENTRY *glTestFenceNVPROC) (jint);
-typedef void (APIENTRY *glGetFenceivNVPROC) (jint, jint, uintptr_t);
-typedef void (APIENTRY *glFinishFenceNVPROC) (jint);
-typedef void (APIENTRY *glSetFenceNVPROC) (jint, jint);
+typedef void (*glDeleteFencesNVPROC) (jint, uintptr_t);
+typedef void (*glGenFencesNVPROC) (jint, uintptr_t);
+typedef jboolean (*glIsFenceNVPROC) (jint);
+typedef jboolean (*glTestFenceNVPROC) (jint);
+typedef void (*glGetFenceivNVPROC) (jint, jint, uintptr_t);
+typedef void (*glFinishFenceNVPROC) (jint);
+typedef void (*glSetFenceNVPROC) (jint, jint);
 
 EXTERN_C_ENTER
 
-JNIEXPORT void JNICALL Java_org_lwjgl_opengles_NVFence_nglDeleteFencesNV__IJ(JNIEnv *__env, jclass clazz, jint n, jlong fencesAddress) {
+JNIEXPORT void JNICALL Java_org_lwjgl_opengles_NVFence_nglDeleteFencesNV(JNIEnv *__env, jclass clazz, jint n, jlong fencesAddress) {
     glDeleteFencesNVPROC glDeleteFencesNV = (glDeleteFencesNVPROC)tlsGetFunction(638);
     uintptr_t fences = (uintptr_t)fencesAddress;
     UNUSED_PARAM(clazz)
     glDeleteFencesNV(n, fences);
 }
 
-JNIEXPORT void JNICALL Java_org_lwjgl_opengles_NVFence_nglGenFencesNV__IJ(JNIEnv *__env, jclass clazz, jint n, jlong fencesAddress) {
+JNIEXPORT void JNICALL Java_org_lwjgl_opengles_NVFence_nglGenFencesNV(JNIEnv *__env, jclass clazz, jint n, jlong fencesAddress) {
     glGenFencesNVPROC glGenFencesNV = (glGenFencesNVPROC)tlsGetFunction(639);
     uintptr_t fences = (uintptr_t)fencesAddress;
     UNUSED_PARAM(clazz)
@@ -42,7 +42,7 @@ JNIEXPORT jboolean JNICALL Java_org_lwjgl_opengles_NVFence_glTestFenceNV(JNIEnv 
     return glTestFenceNV(fence);
 }
 
-JNIEXPORT void JNICALL Java_org_lwjgl_opengles_NVFence_nglGetFenceivNV__IIJ(JNIEnv *__env, jclass clazz, jint fence, jint pname, jlong paramsAddress) {
+JNIEXPORT void JNICALL Java_org_lwjgl_opengles_NVFence_nglGetFenceivNV(JNIEnv *__env, jclass clazz, jint fence, jint pname, jlong paramsAddress) {
     glGetFenceivNVPROC glGetFenceivNV = (glGetFenceivNVPROC)tlsGetFunction(642);
     uintptr_t params = (uintptr_t)paramsAddress;
     UNUSED_PARAM(clazz)

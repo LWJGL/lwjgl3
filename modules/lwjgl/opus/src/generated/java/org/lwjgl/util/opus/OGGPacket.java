@@ -43,7 +43,7 @@ public class OGGPacket extends Struct<OGGPacket> {
         PACKETNO;
 
     static {
-        Layout layout = __struct(
+        var layout = __struct(
             __member(POINTER_SIZE),
             __member(CLONG_SIZE),
             __member(CLONG_SIZE),
@@ -79,15 +79,15 @@ public class OGGPacket extends Struct<OGGPacket> {
      * <p>The created instance holds a strong reference to the container object.</p>
      */
     public OGGPacket(ByteBuffer container) {
-        super(memAddress(container), __checkContainer(container, SIZEOF));
+        __checkContainer(container, SIZEOF);
+        super(memAddress(container), container);
     }
 
     @Override
     public int sizeof() { return SIZEOF; }
 
     /** @return a {@link ByteBuffer} view of the data pointed to by the {@code packet} field. */
-    @NativeType("unsigned char *")
-    public ByteBuffer packet() { return npacket(address()); }
+    public @NativeType("unsigned char *") ByteBuffer packet() { return npacket(address()); }
     /** @return the value of the {@code bytes} field. */
     public long bytes() { return nbytes(address()); }
     /** @return the value of the {@code b_o_s} field. */
@@ -95,11 +95,9 @@ public class OGGPacket extends Struct<OGGPacket> {
     /** @return the value of the {@code e_o_s} field. */
     public long e_o_s() { return ne_o_s(address()); }
     /** @return the value of the {@code granulepos} field. */
-    @NativeType("ogg_int64_t")
-    public long granulepos() { return ngranulepos(address()); }
+    public @NativeType("ogg_int64_t") long granulepos() { return ngranulepos(address()); }
     /** @return the value of the {@code packetno} field. */
-    @NativeType("ogg_int64_t")
-    public long packetno() { return npacketno(address()); }
+    public @NativeType("ogg_int64_t") long packetno() { return npacketno(address()); }
 
     // -----------------------------------
 
@@ -132,15 +130,15 @@ public class OGGPacket extends Struct<OGGPacket> {
 
     /** Unsafe version of {@link #packet() packet}. */
     public static ByteBuffer npacket(long struct) { return memByteBuffer(memGetAddress(struct + OGGPacket.PACKET), (int)nbytes(struct)); }
-    /** Unsafe version of {@link #bytes}. */
+    /** Unsafe version of {@link #bytes() bytes}. */
     public static long nbytes(long struct) { return memGetCLong(struct + OGGPacket.BYTES); }
-    /** Unsafe version of {@link #b_o_s}. */
+    /** Unsafe version of {@link #b_o_s() b_o_s}. */
     public static long nb_o_s(long struct) { return memGetCLong(struct + OGGPacket.B_O_S); }
-    /** Unsafe version of {@link #e_o_s}. */
+    /** Unsafe version of {@link #e_o_s() e_o_s}. */
     public static long ne_o_s(long struct) { return memGetCLong(struct + OGGPacket.E_O_S); }
-    /** Unsafe version of {@link #granulepos}. */
+    /** Unsafe version of {@link #granulepos() granulepos}. */
     public static long ngranulepos(long struct) { return memGetLong(struct + OGGPacket.GRANULEPOS); }
-    /** Unsafe version of {@link #packetno}. */
+    /** Unsafe version of {@link #packetno() packetno}. */
     public static long npacketno(long struct) { return memGetLong(struct + OGGPacket.PACKETNO); }
 
     // -----------------------------------
@@ -187,8 +185,7 @@ public class OGGPacket extends Struct<OGGPacket> {
         }
 
         /** @return a {@link ByteBuffer} view of the data pointed to by the {@code packet} field. */
-        @NativeType("unsigned char *")
-        public ByteBuffer packet() { return OGGPacket.npacket(address()); }
+        public @NativeType("unsigned char *") ByteBuffer packet() { return OGGPacket.npacket(address()); }
         /** @return the value of the {@code bytes} field. */
         public long bytes() { return OGGPacket.nbytes(address()); }
         /** @return the value of the {@code b_o_s} field. */
@@ -196,11 +193,9 @@ public class OGGPacket extends Struct<OGGPacket> {
         /** @return the value of the {@code e_o_s} field. */
         public long e_o_s() { return OGGPacket.ne_o_s(address()); }
         /** @return the value of the {@code granulepos} field. */
-        @NativeType("ogg_int64_t")
-        public long granulepos() { return OGGPacket.ngranulepos(address()); }
+        public @NativeType("ogg_int64_t") long granulepos() { return OGGPacket.ngranulepos(address()); }
         /** @return the value of the {@code packetno} field. */
-        @NativeType("ogg_int64_t")
-        public long packetno() { return OGGPacket.npacketno(address()); }
+        public @NativeType("ogg_int64_t") long packetno() { return OGGPacket.npacketno(address()); }
 
     }
 

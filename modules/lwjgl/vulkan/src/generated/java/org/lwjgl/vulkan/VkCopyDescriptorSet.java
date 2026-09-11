@@ -13,7 +13,6 @@ import org.lwjgl.*;
 import org.lwjgl.system.*;
 
 import static org.lwjgl.system.MemoryUtil.*;
-import static org.lwjgl.system.MemoryStack.*;
 
 /**
  * <pre>{@code
@@ -50,7 +49,7 @@ public class VkCopyDescriptorSet extends Struct<VkCopyDescriptorSet> implements 
         DESCRIPTORCOUNT;
 
     static {
-        Layout layout = __struct(
+        var layout = __struct(
             __member(4),
             __member(POINTER_SIZE),
             __member(8),
@@ -92,39 +91,31 @@ public class VkCopyDescriptorSet extends Struct<VkCopyDescriptorSet> implements 
      * <p>The created instance holds a strong reference to the container object.</p>
      */
     public VkCopyDescriptorSet(ByteBuffer container) {
-        super(memAddress(container), __checkContainer(container, SIZEOF));
+        __checkContainer(container, SIZEOF);
+        super(memAddress(container), container);
     }
 
     @Override
     public int sizeof() { return SIZEOF; }
 
     /** @return the value of the {@code sType} field. */
-    @NativeType("VkStructureType")
-    public int sType() { return nsType(address()); }
+    public @NativeType("VkStructureType") int sType() { return nsType(address()); }
     /** @return the value of the {@code pNext} field. */
-    @NativeType("void const *")
-    public long pNext() { return npNext(address()); }
+    public @NativeType("void const *") long pNext() { return npNext(address()); }
     /** @return the value of the {@code srcSet} field. */
-    @NativeType("VkDescriptorSet")
-    public long srcSet() { return nsrcSet(address()); }
+    public @NativeType("VkDescriptorSet") long srcSet() { return nsrcSet(address()); }
     /** @return the value of the {@code srcBinding} field. */
-    @NativeType("uint32_t")
-    public int srcBinding() { return nsrcBinding(address()); }
+    public @NativeType("uint32_t") int srcBinding() { return nsrcBinding(address()); }
     /** @return the value of the {@code srcArrayElement} field. */
-    @NativeType("uint32_t")
-    public int srcArrayElement() { return nsrcArrayElement(address()); }
+    public @NativeType("uint32_t") int srcArrayElement() { return nsrcArrayElement(address()); }
     /** @return the value of the {@code dstSet} field. */
-    @NativeType("VkDescriptorSet")
-    public long dstSet() { return ndstSet(address()); }
+    public @NativeType("VkDescriptorSet") long dstSet() { return ndstSet(address()); }
     /** @return the value of the {@code dstBinding} field. */
-    @NativeType("uint32_t")
-    public int dstBinding() { return ndstBinding(address()); }
+    public @NativeType("uint32_t") int dstBinding() { return ndstBinding(address()); }
     /** @return the value of the {@code dstArrayElement} field. */
-    @NativeType("uint32_t")
-    public int dstArrayElement() { return ndstArrayElement(address()); }
+    public @NativeType("uint32_t") int dstArrayElement() { return ndstArrayElement(address()); }
     /** @return the value of the {@code descriptorCount} field. */
-    @NativeType("uint32_t")
-    public int descriptorCount() { return ndescriptorCount(address()); }
+    public @NativeType("uint32_t") int descriptorCount() { return ndescriptorCount(address()); }
 
     /** Sets the specified value to the {@code sType} field. */
     public VkCopyDescriptorSet sType(@NativeType("VkStructureType") int value) { nsType(address(), value); return this; }
@@ -168,7 +159,6 @@ public class VkCopyDescriptorSet extends Struct<VkCopyDescriptorSet> implements 
         dstBinding(dstBinding);
         dstArrayElement(dstArrayElement);
         descriptorCount(descriptorCount);
-
         return this;
     }
 
@@ -198,7 +188,7 @@ public class VkCopyDescriptorSet extends Struct<VkCopyDescriptorSet> implements 
 
     /** Returns a new {@code VkCopyDescriptorSet} instance allocated with {@link BufferUtils}. */
     public static VkCopyDescriptorSet create() {
-        ByteBuffer container = BufferUtils.createByteBuffer(SIZEOF);
+        var container = BufferUtils.createByteBuffer(SIZEOF);
         return new VkCopyDescriptorSet(memAddress(container), container);
     }
 
@@ -236,7 +226,7 @@ public class VkCopyDescriptorSet extends Struct<VkCopyDescriptorSet> implements 
      * @param capacity the buffer capacity
      */
     public static VkCopyDescriptorSet.Buffer create(int capacity) {
-        ByteBuffer container = __create(capacity, SIZEOF);
+        var container = __create(capacity, SIZEOF);
         return new Buffer(memAddress(container), container, -1, 0, capacity, capacity);
     }
 
@@ -295,23 +285,23 @@ public class VkCopyDescriptorSet extends Struct<VkCopyDescriptorSet> implements 
 
     // -----------------------------------
 
-    /** Unsafe version of {@link #sType}. */
+    /** Unsafe version of {@link #sType() sType}. */
     public static int nsType(long struct) { return memGetInt(struct + VkCopyDescriptorSet.STYPE); }
-    /** Unsafe version of {@link #pNext}. */
+    /** Unsafe version of {@link #pNext() pNext}. */
     public static long npNext(long struct) { return memGetAddress(struct + VkCopyDescriptorSet.PNEXT); }
-    /** Unsafe version of {@link #srcSet}. */
+    /** Unsafe version of {@link #srcSet() srcSet}. */
     public static long nsrcSet(long struct) { return memGetLong(struct + VkCopyDescriptorSet.SRCSET); }
-    /** Unsafe version of {@link #srcBinding}. */
+    /** Unsafe version of {@link #srcBinding() srcBinding}. */
     public static int nsrcBinding(long struct) { return memGetInt(struct + VkCopyDescriptorSet.SRCBINDING); }
-    /** Unsafe version of {@link #srcArrayElement}. */
+    /** Unsafe version of {@link #srcArrayElement() srcArrayElement}. */
     public static int nsrcArrayElement(long struct) { return memGetInt(struct + VkCopyDescriptorSet.SRCARRAYELEMENT); }
-    /** Unsafe version of {@link #dstSet}. */
+    /** Unsafe version of {@link #dstSet() dstSet}. */
     public static long ndstSet(long struct) { return memGetLong(struct + VkCopyDescriptorSet.DSTSET); }
-    /** Unsafe version of {@link #dstBinding}. */
+    /** Unsafe version of {@link #dstBinding() dstBinding}. */
     public static int ndstBinding(long struct) { return memGetInt(struct + VkCopyDescriptorSet.DSTBINDING); }
-    /** Unsafe version of {@link #dstArrayElement}. */
+    /** Unsafe version of {@link #dstArrayElement() dstArrayElement}. */
     public static int ndstArrayElement(long struct) { return memGetInt(struct + VkCopyDescriptorSet.DSTARRAYELEMENT); }
-    /** Unsafe version of {@link #descriptorCount}. */
+    /** Unsafe version of {@link #descriptorCount() descriptorCount}. */
     public static int ndescriptorCount(long struct) { return memGetInt(struct + VkCopyDescriptorSet.DESCRIPTORCOUNT); }
 
     /** Unsafe version of {@link #sType(int) sType}. */
@@ -377,32 +367,23 @@ public class VkCopyDescriptorSet extends Struct<VkCopyDescriptorSet> implements 
         }
 
         /** @return the value of the {@code sType} field. */
-        @NativeType("VkStructureType")
-        public int sType() { return VkCopyDescriptorSet.nsType(address()); }
+        public @NativeType("VkStructureType") int sType() { return VkCopyDescriptorSet.nsType(address()); }
         /** @return the value of the {@code pNext} field. */
-        @NativeType("void const *")
-        public long pNext() { return VkCopyDescriptorSet.npNext(address()); }
+        public @NativeType("void const *") long pNext() { return VkCopyDescriptorSet.npNext(address()); }
         /** @return the value of the {@code srcSet} field. */
-        @NativeType("VkDescriptorSet")
-        public long srcSet() { return VkCopyDescriptorSet.nsrcSet(address()); }
+        public @NativeType("VkDescriptorSet") long srcSet() { return VkCopyDescriptorSet.nsrcSet(address()); }
         /** @return the value of the {@code srcBinding} field. */
-        @NativeType("uint32_t")
-        public int srcBinding() { return VkCopyDescriptorSet.nsrcBinding(address()); }
+        public @NativeType("uint32_t") int srcBinding() { return VkCopyDescriptorSet.nsrcBinding(address()); }
         /** @return the value of the {@code srcArrayElement} field. */
-        @NativeType("uint32_t")
-        public int srcArrayElement() { return VkCopyDescriptorSet.nsrcArrayElement(address()); }
+        public @NativeType("uint32_t") int srcArrayElement() { return VkCopyDescriptorSet.nsrcArrayElement(address()); }
         /** @return the value of the {@code dstSet} field. */
-        @NativeType("VkDescriptorSet")
-        public long dstSet() { return VkCopyDescriptorSet.ndstSet(address()); }
+        public @NativeType("VkDescriptorSet") long dstSet() { return VkCopyDescriptorSet.ndstSet(address()); }
         /** @return the value of the {@code dstBinding} field. */
-        @NativeType("uint32_t")
-        public int dstBinding() { return VkCopyDescriptorSet.ndstBinding(address()); }
+        public @NativeType("uint32_t") int dstBinding() { return VkCopyDescriptorSet.ndstBinding(address()); }
         /** @return the value of the {@code dstArrayElement} field. */
-        @NativeType("uint32_t")
-        public int dstArrayElement() { return VkCopyDescriptorSet.ndstArrayElement(address()); }
+        public @NativeType("uint32_t") int dstArrayElement() { return VkCopyDescriptorSet.ndstArrayElement(address()); }
         /** @return the value of the {@code descriptorCount} field. */
-        @NativeType("uint32_t")
-        public int descriptorCount() { return VkCopyDescriptorSet.ndescriptorCount(address()); }
+        public @NativeType("uint32_t") int descriptorCount() { return VkCopyDescriptorSet.ndescriptorCount(address()); }
 
         /** Sets the specified value to the {@code sType} field. */
         public VkCopyDescriptorSet.Buffer sType(@NativeType("VkStructureType") int value) { VkCopyDescriptorSet.nsType(address(), value); return this; }

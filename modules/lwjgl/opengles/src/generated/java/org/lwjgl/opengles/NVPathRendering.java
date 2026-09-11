@@ -11,12 +11,10 @@ import java.nio.*;
 
 import org.lwjgl.system.*;
 
+import static org.lwjgl.opengles.GLES20.*;
 import static org.lwjgl.system.Checks.*;
-import static org.lwjgl.system.JNI.*;
 import static org.lwjgl.system.MemoryStack.*;
 import static org.lwjgl.system.MemoryUtil.*;
-
-import static org.lwjgl.opengles.GLES20.*;
 
 public class NVPathRendering {
 
@@ -241,12 +239,12 @@ public class NVPathRendering {
 
     /** {@code void glPathCommandsNV(GLuint path, GLsizei numCommands, GLubyte const * commands, GLsizei numCoords, GLenum coordType, void const * coords)} */
     public static void glPathCommandsNV(@NativeType("GLuint") int path, @NativeType("GLubyte const *") ByteBuffer commands, @NativeType("GLenum") int coordType, @NativeType("void const *") ShortBuffer coords) {
-        nglPathCommandsNV(path, commands.remaining(), memAddress(commands), (int)(((long)coords.remaining() << 1) >> GLESChecks.typeToByteShift(coordType)), coordType, memAddress(coords));
+        nglPathCommandsNV(path, commands.remaining(), memAddress(commands), (int)((long)coords.remaining() << 1 >> GLESChecks.typeToByteShift(coordType)), coordType, memAddress(coords));
     }
 
     /** {@code void glPathCommandsNV(GLuint path, GLsizei numCommands, GLubyte const * commands, GLsizei numCoords, GLenum coordType, void const * coords)} */
     public static void glPathCommandsNV(@NativeType("GLuint") int path, @NativeType("GLubyte const *") ByteBuffer commands, @NativeType("GLenum") int coordType, @NativeType("void const *") FloatBuffer coords) {
-        nglPathCommandsNV(path, commands.remaining(), memAddress(commands), (int)(((long)coords.remaining() << 2) >> GLESChecks.typeToByteShift(coordType)), coordType, memAddress(coords));
+        nglPathCommandsNV(path, commands.remaining(), memAddress(commands), (int)((long)coords.remaining() << 2 >> GLESChecks.typeToByteShift(coordType)), coordType, memAddress(coords));
     }
 
     // --- [ glPathCoordsNV ] ---
@@ -261,12 +259,12 @@ public class NVPathRendering {
 
     /** {@code void glPathCoordsNV(GLuint path, GLsizei numCoords, GLenum coordType, void const * coords)} */
     public static void glPathCoordsNV(@NativeType("GLuint") int path, @NativeType("GLenum") int coordType, @NativeType("void const *") ShortBuffer coords) {
-        nglPathCoordsNV(path, (int)(((long)coords.remaining() << 1) >> GLESChecks.typeToByteShift(coordType)), coordType, memAddress(coords));
+        nglPathCoordsNV(path, (int)((long)coords.remaining() << 1 >> GLESChecks.typeToByteShift(coordType)), coordType, memAddress(coords));
     }
 
     /** {@code void glPathCoordsNV(GLuint path, GLsizei numCoords, GLenum coordType, void const * coords)} */
     public static void glPathCoordsNV(@NativeType("GLuint") int path, @NativeType("GLenum") int coordType, @NativeType("void const *") FloatBuffer coords) {
-        nglPathCoordsNV(path, (int)(((long)coords.remaining() << 2) >> GLESChecks.typeToByteShift(coordType)), coordType, memAddress(coords));
+        nglPathCoordsNV(path, (int)((long)coords.remaining() << 2 >> GLESChecks.typeToByteShift(coordType)), coordType, memAddress(coords));
     }
 
     // --- [ glPathSubCommandsNV ] ---
@@ -281,12 +279,12 @@ public class NVPathRendering {
 
     /** {@code void glPathSubCommandsNV(GLuint path, GLsizei commandStart, GLsizei commandsToDelete, GLsizei numCommands, GLubyte const * commands, GLsizei numCoords, GLenum coordType, void const * coords)} */
     public static void glPathSubCommandsNV(@NativeType("GLuint") int path, @NativeType("GLsizei") int commandStart, @NativeType("GLsizei") int commandsToDelete, @NativeType("GLubyte const *") ByteBuffer commands, @NativeType("GLenum") int coordType, @NativeType("void const *") ShortBuffer coords) {
-        nglPathSubCommandsNV(path, commandStart, commandsToDelete, commands.remaining(), memAddress(commands), (int)(((long)coords.remaining() << 1) >> GLESChecks.typeToByteShift(coordType)), coordType, memAddress(coords));
+        nglPathSubCommandsNV(path, commandStart, commandsToDelete, commands.remaining(), memAddress(commands), (int)((long)coords.remaining() << 1 >> GLESChecks.typeToByteShift(coordType)), coordType, memAddress(coords));
     }
 
     /** {@code void glPathSubCommandsNV(GLuint path, GLsizei commandStart, GLsizei commandsToDelete, GLsizei numCommands, GLubyte const * commands, GLsizei numCoords, GLenum coordType, void const * coords)} */
     public static void glPathSubCommandsNV(@NativeType("GLuint") int path, @NativeType("GLsizei") int commandStart, @NativeType("GLsizei") int commandsToDelete, @NativeType("GLubyte const *") ByteBuffer commands, @NativeType("GLenum") int coordType, @NativeType("void const *") FloatBuffer coords) {
-        nglPathSubCommandsNV(path, commandStart, commandsToDelete, commands.remaining(), memAddress(commands), (int)(((long)coords.remaining() << 2) >> GLESChecks.typeToByteShift(coordType)), coordType, memAddress(coords));
+        nglPathSubCommandsNV(path, commandStart, commandsToDelete, commands.remaining(), memAddress(commands), (int)((long)coords.remaining() << 2 >> GLESChecks.typeToByteShift(coordType)), coordType, memAddress(coords));
     }
 
     // --- [ glPathSubCoordsNV ] ---
@@ -301,12 +299,12 @@ public class NVPathRendering {
 
     /** {@code void glPathSubCoordsNV(GLuint path, GLsizei coordStart, GLsizei numCoords, GLenum coordType, void const * coords)} */
     public static void glPathSubCoordsNV(@NativeType("GLuint") int path, @NativeType("GLsizei") int coordStart, @NativeType("GLenum") int coordType, @NativeType("void const *") ShortBuffer coords) {
-        nglPathSubCoordsNV(path, coordStart, (int)(((long)coords.remaining() << 1) >> GLESChecks.typeToByteShift(coordType)), coordType, memAddress(coords));
+        nglPathSubCoordsNV(path, coordStart, (int)((long)coords.remaining() << 1 >> GLESChecks.typeToByteShift(coordType)), coordType, memAddress(coords));
     }
 
     /** {@code void glPathSubCoordsNV(GLuint path, GLsizei coordStart, GLsizei numCoords, GLenum coordType, void const * coords)} */
     public static void glPathSubCoordsNV(@NativeType("GLuint") int path, @NativeType("GLsizei") int coordStart, @NativeType("GLenum") int coordType, @NativeType("void const *") FloatBuffer coords) {
-        nglPathSubCoordsNV(path, coordStart, (int)(((long)coords.remaining() << 2) >> GLESChecks.typeToByteShift(coordType)), coordType, memAddress(coords));
+        nglPathSubCoordsNV(path, coordStart, (int)((long)coords.remaining() << 2 >> GLESChecks.typeToByteShift(coordType)), coordType, memAddress(coords));
     }
 
     // --- [ glPathStringNV ] ---
@@ -351,8 +349,7 @@ public class NVPathRendering {
     public static native int nglPathGlyphIndexArrayNV(int firstPathName, int fontTarget, long fontName, int fontStyle, int firstGlyphIndex, int numGlyphs, int pathParameterTemplate, float emScale);
 
     /** {@code GLenum glPathGlyphIndexArrayNV(GLuint firstPathName, GLenum fontTarget, void const * fontName, GLbitfield fontStyle, GLuint firstGlyphIndex, GLsizei numGlyphs, GLuint pathParameterTemplate, GLfloat emScale)} */
-    @NativeType("GLenum")
-    public static int glPathGlyphIndexArrayNV(@NativeType("GLuint") int firstPathName, @NativeType("GLenum") int fontTarget, @NativeType("void const *") ByteBuffer fontName, @NativeType("GLbitfield") int fontStyle, @NativeType("GLuint") int firstGlyphIndex, @NativeType("GLsizei") int numGlyphs, @NativeType("GLuint") int pathParameterTemplate, @NativeType("GLfloat") float emScale) {
+    public static @NativeType("GLenum") int glPathGlyphIndexArrayNV(@NativeType("GLuint") int firstPathName, @NativeType("GLenum") int fontTarget, @NativeType("void const *") ByteBuffer fontName, @NativeType("GLbitfield") int fontStyle, @NativeType("GLuint") int firstGlyphIndex, @NativeType("GLsizei") int numGlyphs, @NativeType("GLuint") int pathParameterTemplate, @NativeType("GLfloat") float emScale) {
         if (CHECKS) {
             checkNT1(fontName);
         }
@@ -365,8 +362,7 @@ public class NVPathRendering {
     public static native int nglPathMemoryGlyphIndexArrayNV(int firstPathName, int fontTarget, long fontSize, long fontData, int faceIndex, int firstGlyphIndex, int numGlyphs, int pathParameterTemplate, float emScale);
 
     /** {@code GLenum glPathMemoryGlyphIndexArrayNV(GLuint firstPathName, GLenum fontTarget, GLsizeiptr fontSize, void const * fontData, GLsizei faceIndex, GLuint firstGlyphIndex, GLsizei numGlyphs, GLuint pathParameterTemplate, GLfloat emScale)} */
-    @NativeType("GLenum")
-    public static int glPathMemoryGlyphIndexArrayNV(@NativeType("GLuint") int firstPathName, @NativeType("GLenum") int fontTarget, @NativeType("void const *") ByteBuffer fontData, @NativeType("GLsizei") int faceIndex, @NativeType("GLuint") int firstGlyphIndex, @NativeType("GLsizei") int numGlyphs, @NativeType("GLuint") int pathParameterTemplate, @NativeType("GLfloat") float emScale) {
+    public static @NativeType("GLenum") int glPathMemoryGlyphIndexArrayNV(@NativeType("GLuint") int firstPathName, @NativeType("GLenum") int fontTarget, @NativeType("void const *") ByteBuffer fontData, @NativeType("GLsizei") int faceIndex, @NativeType("GLuint") int firstGlyphIndex, @NativeType("GLsizei") int numGlyphs, @NativeType("GLuint") int pathParameterTemplate, @NativeType("GLfloat") float emScale) {
         return nglPathMemoryGlyphIndexArrayNV(firstPathName, fontTarget, fontData.remaining(), memAddress(fontData), faceIndex, firstGlyphIndex, numGlyphs, pathParameterTemplate, emScale);
     }
 
@@ -455,8 +451,7 @@ public class NVPathRendering {
     // --- [ glGenPathsNV ] ---
 
     /** {@code GLuint glGenPathsNV(GLsizei range)} */
-    @NativeType("GLuint")
-    public static native int glGenPathsNV(@NativeType("GLsizei") int range);
+    public static native @NativeType("GLuint") int glGenPathsNV(@NativeType("GLsizei") int range);
 
     // --- [ glDeletePathsNV ] ---
 
@@ -466,8 +461,7 @@ public class NVPathRendering {
     // --- [ glIsPathNV ] ---
 
     /** {@code GLboolean glIsPathNV(GLuint path)} */
-    @NativeType("GLboolean")
-    public static native boolean glIsPathNV(@NativeType("GLuint") int path);
+    public static native @NativeType("GLboolean") boolean glIsPathNV(@NativeType("GLuint") int path);
 
     // --- [ glPathStencilFuncNV ] ---
 
@@ -600,16 +594,16 @@ public class NVPathRendering {
 
     // --- [ glPathGlyphIndexRangeNV ] ---
 
-    /** {@code GLenum glPathGlyphIndexRangeNV(GLenum fontTarget, void const * fontName, GLbitfield fontStyle, GLuint pathParameterTemplate, GLfloat emScale, GLuint baseAndCount)} */
-    public static native int nglPathGlyphIndexRangeNV(int fontTarget, long fontName, int fontStyle, int pathParameterTemplate, float emScale, int baseAndCount);
+    /** {@code GLenum glPathGlyphIndexRangeNV(GLenum fontTarget, void const * fontName, GLbitfield fontStyle, GLuint pathParameterTemplate, GLfloat emScale, GLuint * baseAndCount)} */
+    public static native int nglPathGlyphIndexRangeNV(int fontTarget, long fontName, int fontStyle, int pathParameterTemplate, float emScale, long baseAndCount);
 
-    /** {@code GLenum glPathGlyphIndexRangeNV(GLenum fontTarget, void const * fontName, GLbitfield fontStyle, GLuint pathParameterTemplate, GLfloat emScale, GLuint baseAndCount)} */
-    @NativeType("GLenum")
-    public static int glPathGlyphIndexRangeNV(@NativeType("GLenum") int fontTarget, @NativeType("void const *") ByteBuffer fontName, @NativeType("GLbitfield") int fontStyle, @NativeType("GLuint") int pathParameterTemplate, @NativeType("GLfloat") float emScale, @NativeType("GLuint") int baseAndCount) {
+    /** {@code GLenum glPathGlyphIndexRangeNV(GLenum fontTarget, void const * fontName, GLbitfield fontStyle, GLuint pathParameterTemplate, GLfloat emScale, GLuint * baseAndCount)} */
+    public static @NativeType("GLenum") int glPathGlyphIndexRangeNV(@NativeType("GLenum") int fontTarget, @NativeType("void const *") ByteBuffer fontName, @NativeType("GLbitfield") int fontStyle, @NativeType("GLuint") int pathParameterTemplate, @NativeType("GLfloat") float emScale, @NativeType("GLuint *") IntBuffer baseAndCount) {
         if (CHECKS) {
             checkNT1(fontName);
+            check(baseAndCount, 2);
         }
-        return nglPathGlyphIndexRangeNV(fontTarget, memAddress(fontName), fontStyle, pathParameterTemplate, emScale, baseAndCount);
+        return nglPathGlyphIndexRangeNV(fontTarget, memAddress(fontName), fontStyle, pathParameterTemplate, emScale, memAddress(baseAndCount));
     }
 
     // --- [ glProgramPathFragmentInputGenNV ] ---
@@ -639,11 +633,11 @@ public class NVPathRendering {
     }
 
     /** {@code void glGetPathParameterivNV(GLuint path, GLenum pname, GLint * value)} */
-    @NativeType("void")
-    public static int glGetPathParameteriNV(@NativeType("GLuint") int path, @NativeType("GLenum") int pname) {
-        MemoryStack stack = stackGet(); int stackPointer = stack.getPointer();
+    public static @NativeType("void") int glGetPathParameteriNV(@NativeType("GLuint") int path, @NativeType("GLenum") int pname) {
+        var stack = stackGet();
+        var stackPointer = stack.getPointer();
         try {
-            IntBuffer value = stack.callocInt(1);
+            var value = stack.callocInt(1);
             nglGetPathParameterivNV(path, pname, memAddress(value));
             return value.get(0);
         } finally {
@@ -665,11 +659,11 @@ public class NVPathRendering {
     }
 
     /** {@code void glGetPathParameterfvNV(GLuint path, GLenum pname, GLfloat * value)} */
-    @NativeType("void")
-    public static float glGetPathParameterfNV(@NativeType("GLuint") int path, @NativeType("GLenum") int pname) {
-        MemoryStack stack = stackGet(); int stackPointer = stack.getPointer();
+    public static @NativeType("void") float glGetPathParameterfNV(@NativeType("GLuint") int path, @NativeType("GLenum") int pname) {
+        var stack = stackGet();
+        var stackPointer = stack.getPointer();
         try {
-            FloatBuffer value = stack.callocFloat(1);
+            var value = stack.callocFloat(1);
             nglGetPathParameterfvNV(path, pname, memAddress(value));
             return value.get(0);
         } finally {
@@ -766,20 +760,17 @@ public class NVPathRendering {
     // --- [ glIsPointInFillPathNV ] ---
 
     /** {@code GLboolean glIsPointInFillPathNV(GLuint path, GLuint mask, GLfloat x, GLfloat y)} */
-    @NativeType("GLboolean")
-    public static native boolean glIsPointInFillPathNV(@NativeType("GLuint") int path, @NativeType("GLuint") int mask, @NativeType("GLfloat") float x, @NativeType("GLfloat") float y);
+    public static native @NativeType("GLboolean") boolean glIsPointInFillPathNV(@NativeType("GLuint") int path, @NativeType("GLuint") int mask, @NativeType("GLfloat") float x, @NativeType("GLfloat") float y);
 
     // --- [ glIsPointInStrokePathNV ] ---
 
     /** {@code GLboolean glIsPointInStrokePathNV(GLuint path, GLfloat x, GLfloat y)} */
-    @NativeType("GLboolean")
-    public static native boolean glIsPointInStrokePathNV(@NativeType("GLuint") int path, @NativeType("GLfloat") float x, @NativeType("GLfloat") float y);
+    public static native @NativeType("GLboolean") boolean glIsPointInStrokePathNV(@NativeType("GLuint") int path, @NativeType("GLfloat") float x, @NativeType("GLfloat") float y);
 
     // --- [ glGetPathLengthNV ] ---
 
     /** {@code GLfloat glGetPathLengthNV(GLuint path, GLsizei startSegment, GLsizei numSegments)} */
-    @NativeType("GLfloat")
-    public static native float glGetPathLengthNV(@NativeType("GLuint") int path, @NativeType("GLsizei") int startSegment, @NativeType("GLsizei") int numSegments);
+    public static native @NativeType("GLfloat") float glGetPathLengthNV(@NativeType("GLuint") int path, @NativeType("GLsizei") int startSegment, @NativeType("GLsizei") int numSegments);
 
     // --- [ glPointAlongPathNV ] ---
 
@@ -787,8 +778,7 @@ public class NVPathRendering {
     public static native boolean nglPointAlongPathNV(int path, int startSegment, int numSegments, float distance, long x, long y, long tangentX, long tangentY);
 
     /** {@code GLboolean glPointAlongPathNV(GLuint path, GLsizei startSegment, GLsizei numSegments, GLfloat distance, GLfloat * x, GLfloat * y, GLfloat * tangentX, GLfloat * tangentY)} */
-    @NativeType("GLboolean")
-    public static boolean glPointAlongPathNV(@NativeType("GLuint") int path, @NativeType("GLsizei") int startSegment, @NativeType("GLsizei") int numSegments, @NativeType("GLfloat") float distance, @NativeType("GLfloat *") @Nullable FloatBuffer x, @NativeType("GLfloat *") @Nullable FloatBuffer y, @NativeType("GLfloat *") @Nullable FloatBuffer tangentX, @NativeType("GLfloat *") @Nullable FloatBuffer tangentY) {
+    public static @NativeType("GLboolean") boolean glPointAlongPathNV(@NativeType("GLuint") int path, @NativeType("GLsizei") int startSegment, @NativeType("GLsizei") int numSegments, @NativeType("GLfloat") float distance, @Nullable @NativeType("GLfloat *") FloatBuffer x, @Nullable @NativeType("GLfloat *") FloatBuffer y, @Nullable @NativeType("GLfloat *") FloatBuffer tangentX, @Nullable @NativeType("GLfloat *") FloatBuffer tangentY) {
         if (CHECKS) {
             checkSafe(x, 1);
             checkSafe(y, 1);
@@ -882,463 +872,63 @@ public class NVPathRendering {
     public static native void nglGetProgramResourcefvNV(int program, int programInterface, int index, int propCount, long props, int bufSize, long length, long params);
 
     /** {@code void glGetProgramResourcefvNV(GLuint program, GLenum programInterface, GLuint index, GLsizei propCount, GLenum const * props, GLsizei bufSize, GLsizei * length, GLfloat * params)} */
-    public static void glGetProgramResourcefvNV(@NativeType("GLuint") int program, @NativeType("GLenum") int programInterface, @NativeType("GLuint") int index, @NativeType("GLenum const *") IntBuffer props, @NativeType("GLsizei *") @Nullable IntBuffer length, @NativeType("GLfloat *") FloatBuffer params) {
+    public static void glGetProgramResourcefvNV(@NativeType("GLuint") int program, @NativeType("GLenum") int programInterface, @NativeType("GLuint") int index, @NativeType("GLenum const *") IntBuffer props, @Nullable @NativeType("GLsizei *") IntBuffer length, @NativeType("GLfloat *") FloatBuffer params) {
         if (CHECKS) {
             checkSafe(length, 1);
         }
         nglGetProgramResourcefvNV(program, programInterface, index, props.remaining(), memAddress(props), params.remaining(), memAddressSafe(length), memAddress(params));
     }
 
-    /** {@code void glPathCommandsNV(GLuint path, GLsizei numCommands, GLubyte const * commands, GLsizei numCoords, GLenum coordType, void const * coords)} */
-    public static void glPathCommandsNV(@NativeType("GLuint") int path, @NativeType("GLubyte const *") ByteBuffer commands, @NativeType("GLenum") int coordType, @NativeType("void const *") short[] coords) {
-        long __functionAddress = GLES.getICD().glPathCommandsNV;
-        if (CHECKS) {
-            check(__functionAddress);
-        }
-        callPPV(path, commands.remaining(), memAddress(commands), coords.length, coordType, coords, __functionAddress);
-    }
-
-    /** {@code void glPathCommandsNV(GLuint path, GLsizei numCommands, GLubyte const * commands, GLsizei numCoords, GLenum coordType, void const * coords)} */
-    public static void glPathCommandsNV(@NativeType("GLuint") int path, @NativeType("GLubyte const *") ByteBuffer commands, @NativeType("GLenum") int coordType, @NativeType("void const *") float[] coords) {
-        long __functionAddress = GLES.getICD().glPathCommandsNV;
-        if (CHECKS) {
-            check(__functionAddress);
-        }
-        callPPV(path, commands.remaining(), memAddress(commands), coords.length, coordType, coords, __functionAddress);
-    }
-
-    /** {@code void glPathCoordsNV(GLuint path, GLsizei numCoords, GLenum coordType, void const * coords)} */
-    public static void glPathCoordsNV(@NativeType("GLuint") int path, @NativeType("GLenum") int coordType, @NativeType("void const *") short[] coords) {
-        long __functionAddress = GLES.getICD().glPathCoordsNV;
-        if (CHECKS) {
-            check(__functionAddress);
-        }
-        callPV(path, coords.length, coordType, coords, __functionAddress);
-    }
-
-    /** {@code void glPathCoordsNV(GLuint path, GLsizei numCoords, GLenum coordType, void const * coords)} */
-    public static void glPathCoordsNV(@NativeType("GLuint") int path, @NativeType("GLenum") int coordType, @NativeType("void const *") float[] coords) {
-        long __functionAddress = GLES.getICD().glPathCoordsNV;
-        if (CHECKS) {
-            check(__functionAddress);
-        }
-        callPV(path, coords.length, coordType, coords, __functionAddress);
-    }
-
-    /** {@code void glPathSubCommandsNV(GLuint path, GLsizei commandStart, GLsizei commandsToDelete, GLsizei numCommands, GLubyte const * commands, GLsizei numCoords, GLenum coordType, void const * coords)} */
-    public static void glPathSubCommandsNV(@NativeType("GLuint") int path, @NativeType("GLsizei") int commandStart, @NativeType("GLsizei") int commandsToDelete, @NativeType("GLubyte const *") ByteBuffer commands, @NativeType("GLenum") int coordType, @NativeType("void const *") short[] coords) {
-        long __functionAddress = GLES.getICD().glPathSubCommandsNV;
-        if (CHECKS) {
-            check(__functionAddress);
-        }
-        callPPV(path, commandStart, commandsToDelete, commands.remaining(), memAddress(commands), coords.length, coordType, coords, __functionAddress);
-    }
-
-    /** {@code void glPathSubCommandsNV(GLuint path, GLsizei commandStart, GLsizei commandsToDelete, GLsizei numCommands, GLubyte const * commands, GLsizei numCoords, GLenum coordType, void const * coords)} */
-    public static void glPathSubCommandsNV(@NativeType("GLuint") int path, @NativeType("GLsizei") int commandStart, @NativeType("GLsizei") int commandsToDelete, @NativeType("GLubyte const *") ByteBuffer commands, @NativeType("GLenum") int coordType, @NativeType("void const *") float[] coords) {
-        long __functionAddress = GLES.getICD().glPathSubCommandsNV;
-        if (CHECKS) {
-            check(__functionAddress);
-        }
-        callPPV(path, commandStart, commandsToDelete, commands.remaining(), memAddress(commands), coords.length, coordType, coords, __functionAddress);
-    }
-
-    /** {@code void glPathSubCoordsNV(GLuint path, GLsizei coordStart, GLsizei numCoords, GLenum coordType, void const * coords)} */
-    public static void glPathSubCoordsNV(@NativeType("GLuint") int path, @NativeType("GLsizei") int coordStart, @NativeType("GLenum") int coordType, @NativeType("void const *") short[] coords) {
-        long __functionAddress = GLES.getICD().glPathSubCoordsNV;
-        if (CHECKS) {
-            check(__functionAddress);
-        }
-        callPV(path, coordStart, coords.length, coordType, coords, __functionAddress);
-    }
-
-    /** {@code void glPathSubCoordsNV(GLuint path, GLsizei coordStart, GLsizei numCoords, GLenum coordType, void const * coords)} */
-    public static void glPathSubCoordsNV(@NativeType("GLuint") int path, @NativeType("GLsizei") int coordStart, @NativeType("GLenum") int coordType, @NativeType("void const *") float[] coords) {
-        long __functionAddress = GLES.getICD().glPathSubCoordsNV;
-        if (CHECKS) {
-            check(__functionAddress);
-        }
-        callPV(path, coordStart, coords.length, coordType, coords, __functionAddress);
-    }
-
-    /** {@code void glWeightPathsNV(GLuint resultPath, GLsizei numPaths, GLuint const * paths, GLfloat const * weights)} */
-    public static void glWeightPathsNV(@NativeType("GLuint") int resultPath, @NativeType("GLuint const *") int[] paths, @NativeType("GLfloat const *") float[] weights) {
-        long __functionAddress = GLES.getICD().glWeightPathsNV;
-        if (CHECKS) {
-            check(__functionAddress);
-            check(weights, paths.length);
-        }
-        callPPV(resultPath, paths.length, paths, weights, __functionAddress);
-    }
-
-    /** {@code void glTransformPathNV(GLuint resultPath, GLuint srcPath, GLenum transformType, GLfloat const * transformValues)} */
-    public static void glTransformPathNV(@NativeType("GLuint") int resultPath, @NativeType("GLuint") int srcPath, @NativeType("GLenum") int transformType, @NativeType("GLfloat const *") float[] transformValues) {
-        long __functionAddress = GLES.getICD().glTransformPathNV;
-        if (CHECKS) {
-            check(__functionAddress);
-            check(transformValues, transformTypeToElements(transformType));
-        }
-        callPV(resultPath, srcPath, transformType, transformValues, __functionAddress);
-    }
-
-    /** {@code void glPathParameterivNV(GLuint path, GLenum pname, GLint const * value)} */
-    public static void glPathParameterivNV(@NativeType("GLuint") int path, @NativeType("GLenum") int pname, @NativeType("GLint const *") int[] value) {
-        long __functionAddress = GLES.getICD().glPathParameterivNV;
-        if (CHECKS) {
-            check(__functionAddress);
-            check(value, 1);
-        }
-        callPV(path, pname, value, __functionAddress);
-    }
-
-    /** {@code void glPathParameterfvNV(GLuint path, GLenum pname, GLfloat const * value)} */
-    public static void glPathParameterfvNV(@NativeType("GLuint") int path, @NativeType("GLenum") int pname, @NativeType("GLfloat const *") float[] value) {
-        long __functionAddress = GLES.getICD().glPathParameterfvNV;
-        if (CHECKS) {
-            check(__functionAddress);
-            check(value, 1);
-        }
-        callPV(path, pname, value, __functionAddress);
-    }
-
-    /** {@code void glPathDashArrayNV(GLuint path, GLsizei dashCount, GLfloat const * dashArray)} */
-    public static void glPathDashArrayNV(@NativeType("GLuint") int path, @NativeType("GLfloat const *") float[] dashArray) {
-        long __functionAddress = GLES.getICD().glPathDashArrayNV;
-        if (CHECKS) {
-            check(__functionAddress);
-        }
-        callPV(path, dashArray.length, dashArray, __functionAddress);
-    }
-
-    /** {@code void glStencilFillPathInstancedNV(GLsizei numPaths, GLenum pathNameType, void const * paths, GLuint pathBase, GLenum fillMode, GLuint mask, GLenum transformType, GLfloat const * transformValues)} */
-    public static void glStencilFillPathInstancedNV(@NativeType("GLenum") int pathNameType, @NativeType("void const *") ByteBuffer paths, @NativeType("GLuint") int pathBase, @NativeType("GLenum") int fillMode, @NativeType("GLuint") int mask, @NativeType("GLenum") int transformType, @NativeType("GLfloat const *") float[] transformValues) {
-        long __functionAddress = GLES.getICD().glStencilFillPathInstancedNV;
-        int numPaths = paths.remaining() / pathNameTypeToBytes(pathNameType);
-        if (CHECKS) {
-            check(__functionAddress);
-            check(transformValues, numPaths * transformTypeToElements(transformType));
-        }
-        callPPV(numPaths, pathNameType, memAddress(paths), pathBase, fillMode, mask, transformType, transformValues, __functionAddress);
-    }
-
-    /** {@code void glStencilStrokePathInstancedNV(GLsizei numPaths, GLenum pathNameType, void const * paths, GLuint pathBase, GLint reference, GLuint mask, GLenum transformType, GLfloat const * transformValues)} */
-    public static void glStencilStrokePathInstancedNV(@NativeType("GLenum") int pathNameType, @NativeType("void const *") ByteBuffer paths, @NativeType("GLuint") int pathBase, @NativeType("GLint") int reference, @NativeType("GLuint") int mask, @NativeType("GLenum") int transformType, @NativeType("GLfloat const *") float[] transformValues) {
-        long __functionAddress = GLES.getICD().glStencilStrokePathInstancedNV;
-        int numPaths = paths.remaining() / pathNameTypeToBytes(pathNameType);
-        if (CHECKS) {
-            check(__functionAddress);
-            check(transformValues, numPaths * transformTypeToElements(transformType));
-        }
-        callPPV(numPaths, pathNameType, memAddress(paths), pathBase, reference, mask, transformType, transformValues, __functionAddress);
-    }
-
-    /** {@code void glCoverFillPathInstancedNV(GLsizei numPaths, GLenum pathNameType, void const * paths, GLuint pathBase, GLenum coverMode, GLenum transformType, GLfloat const * transformValues)} */
-    public static void glCoverFillPathInstancedNV(@NativeType("GLenum") int pathNameType, @NativeType("void const *") ByteBuffer paths, @NativeType("GLuint") int pathBase, @NativeType("GLenum") int coverMode, @NativeType("GLenum") int transformType, @NativeType("GLfloat const *") float[] transformValues) {
-        long __functionAddress = GLES.getICD().glCoverFillPathInstancedNV;
-        int numPaths = paths.remaining() / pathNameTypeToBytes(pathNameType);
-        if (CHECKS) {
-            check(__functionAddress);
-            check(transformValues, numPaths * transformTypeToElements(transformType));
-        }
-        callPPV(numPaths, pathNameType, memAddress(paths), pathBase, coverMode, transformType, transformValues, __functionAddress);
-    }
-
-    /** {@code void glCoverStrokePathInstancedNV(GLsizei numPaths, GLenum pathNameType, void const * paths, GLuint pathBase, GLenum coverMode, GLenum transformType, GLfloat const * transformValues)} */
-    public static void glCoverStrokePathInstancedNV(@NativeType("GLenum") int pathNameType, @NativeType("void const *") ByteBuffer paths, @NativeType("GLuint") int pathBase, @NativeType("GLenum") int coverMode, @NativeType("GLenum") int transformType, @NativeType("GLfloat const *") float[] transformValues) {
-        long __functionAddress = GLES.getICD().glCoverStrokePathInstancedNV;
-        int numPaths = paths.remaining() / pathNameTypeToBytes(pathNameType);
-        if (CHECKS) {
-            check(__functionAddress);
-            check(transformValues, numPaths * transformTypeToElements(transformType));
-        }
-        callPPV(numPaths, pathNameType, memAddress(paths), pathBase, coverMode, transformType, transformValues, __functionAddress);
-    }
-
-    /** {@code void glStencilThenCoverFillPathInstancedNV(GLsizei numPaths, GLenum pathNameType, void const * paths, GLuint pathBase, GLenum fillMode, GLuint mask, GLenum coverMode, GLenum transformType, GLfloat const * transformValues)} */
-    public static void glStencilThenCoverFillPathInstancedNV(@NativeType("GLenum") int pathNameType, @NativeType("void const *") ByteBuffer paths, @NativeType("GLuint") int pathBase, @NativeType("GLenum") int fillMode, @NativeType("GLuint") int mask, @NativeType("GLenum") int coverMode, @NativeType("GLenum") int transformType, @NativeType("GLfloat const *") float[] transformValues) {
-        long __functionAddress = GLES.getICD().glStencilThenCoverFillPathInstancedNV;
-        int numPaths = paths.remaining() / pathNameTypeToBytes(pathNameType);
-        if (CHECKS) {
-            check(__functionAddress);
-            check(transformValues, numPaths * transformTypeToElements(transformType));
-        }
-        callPPV(numPaths, pathNameType, memAddress(paths), pathBase, fillMode, mask, coverMode, transformType, transformValues, __functionAddress);
-    }
-
-    /** {@code void glStencilThenCoverStrokePathInstancedNV(GLsizei numPaths, GLenum pathNameType, void const * paths, GLuint pathBase, GLint reference, GLuint mask, GLenum coverMode, GLenum transformType, GLfloat const * transformValues)} */
-    public static void glStencilThenCoverStrokePathInstancedNV(@NativeType("GLenum") int pathNameType, @NativeType("void const *") ByteBuffer paths, @NativeType("GLuint") int pathBase, @NativeType("GLint") int reference, @NativeType("GLuint") int mask, @NativeType("GLenum") int coverMode, @NativeType("GLenum") int transformType, @NativeType("GLfloat const *") float[] transformValues) {
-        long __functionAddress = GLES.getICD().glStencilThenCoverStrokePathInstancedNV;
-        int numPaths = paths.remaining() / pathNameTypeToBytes(pathNameType);
-        if (CHECKS) {
-            check(__functionAddress);
-            check(transformValues, numPaths * transformTypeToElements(transformType));
-        }
-        callPPV(numPaths, pathNameType, memAddress(paths), pathBase, reference, mask, coverMode, transformType, transformValues, __functionAddress);
-    }
-
-    /** {@code void glProgramPathFragmentInputGenNV(GLuint program, GLint location, GLenum genMode, GLint components, GLfloat const * coeffs)} */
-    public static void glProgramPathFragmentInputGenNV(@NativeType("GLuint") int program, @NativeType("GLint") int location, @NativeType("GLenum") int genMode, @NativeType("GLint") int components, @NativeType("GLfloat const *") float[] coeffs) {
-        long __functionAddress = GLES.getICD().glProgramPathFragmentInputGenNV;
-        if (CHECKS) {
-            check(__functionAddress);
-            check(coeffs, genModeToElements(genMode) * components);
-        }
-        callPV(program, location, genMode, components, coeffs, __functionAddress);
-    }
-
-    /** {@code void glGetPathParameterivNV(GLuint path, GLenum pname, GLint * value)} */
-    public static void glGetPathParameterivNV(@NativeType("GLuint") int path, @NativeType("GLenum") int pname, @NativeType("GLint *") int[] value) {
-        long __functionAddress = GLES.getICD().glGetPathParameterivNV;
-        if (CHECKS) {
-            check(__functionAddress);
-            check(value, 1);
-        }
-        callPV(path, pname, value, __functionAddress);
-    }
-
-    /** {@code void glGetPathParameterfvNV(GLuint path, GLenum pname, GLfloat * value)} */
-    public static void glGetPathParameterfvNV(@NativeType("GLuint") int path, @NativeType("GLenum") int pname, @NativeType("GLfloat *") float[] value) {
-        long __functionAddress = GLES.getICD().glGetPathParameterfvNV;
-        if (CHECKS) {
-            check(__functionAddress);
-            check(value, 1);
-        }
-        callPV(path, pname, value, __functionAddress);
-    }
-
-    /** {@code void glGetPathCoordsNV(GLuint path, GLfloat * coords)} */
-    public static void glGetPathCoordsNV(@NativeType("GLuint") int path, @NativeType("GLfloat *") float[] coords) {
-        long __functionAddress = GLES.getICD().glGetPathCoordsNV;
-        if (CHECKS) {
-            check(__functionAddress);
-            if (DEBUG) {
-                check(coords, glGetPathParameteriNV(path, GL_PATH_COORD_COUNT_NV));
-            }
-        }
-        callPV(path, coords, __functionAddress);
-    }
-
-    /** {@code void glGetPathDashArrayNV(GLuint path, GLfloat * dashArray)} */
-    public static void glGetPathDashArrayNV(@NativeType("GLuint") int path, @NativeType("GLfloat *") float[] dashArray) {
-        long __functionAddress = GLES.getICD().glGetPathDashArrayNV;
-        if (CHECKS) {
-            check(__functionAddress);
-            if (DEBUG) {
-                check(dashArray, glGetPathParameteriNV(path, GL_PATH_DASH_ARRAY_COUNT_NV));
-            }
-        }
-        callPV(path, dashArray, __functionAddress);
-    }
-
-    /** {@code void glGetPathMetricsNV(GLbitfield metricQueryMask, GLsizei numPaths, GLenum pathNameType, void const * paths, GLuint pathBase, GLsizei stride, GLfloat * metrics)} */
-    public static void glGetPathMetricsNV(@NativeType("GLbitfield") int metricQueryMask, @NativeType("GLenum") int pathNameType, @NativeType("void const *") ByteBuffer paths, @NativeType("GLuint") int pathBase, @NativeType("GLsizei") int stride, @NativeType("GLfloat *") float[] metrics) {
-        long __functionAddress = GLES.getICD().glGetPathMetricsNV;
-        int numPaths = paths.remaining() / pathNameTypeToBytes(pathNameType);
-        if (CHECKS) {
-            check(__functionAddress);
-            check(metrics, numPaths * (stride == 0 ? Integer.bitCount(metricQueryMask) : (stride >> 2)));
-        }
-        callPPV(metricQueryMask, numPaths, pathNameType, memAddress(paths), pathBase, stride, metrics, __functionAddress);
-    }
-
-    /** {@code void glGetPathMetricRangeNV(GLbitfield metricQueryMask, GLuint firstPathName, GLsizei numPaths, GLsizei stride, GLfloat * metrics)} */
-    public static void glGetPathMetricRangeNV(@NativeType("GLbitfield") int metricQueryMask, @NativeType("GLuint") int firstPathName, @NativeType("GLsizei") int numPaths, @NativeType("GLsizei") int stride, @NativeType("GLfloat *") float[] metrics) {
-        long __functionAddress = GLES.getICD().glGetPathMetricRangeNV;
-        if (CHECKS) {
-            check(__functionAddress);
-            check(metrics, numPaths * (stride == 0 ? Integer.bitCount(metricQueryMask) : (stride >> 2)));
-        }
-        callPV(metricQueryMask, firstPathName, numPaths, stride, metrics, __functionAddress);
-    }
-
-    /** {@code void glGetPathSpacingNV(GLenum pathListMode, GLsizei numPaths, GLenum pathNameType, void const * paths, GLuint pathBase, GLfloat advanceScale, GLfloat kerningScale, GLenum transformType, GLfloat * returnedSpacing)} */
-    public static void glGetPathSpacingNV(@NativeType("GLenum") int pathListMode, @NativeType("GLenum") int pathNameType, @NativeType("void const *") ByteBuffer paths, @NativeType("GLuint") int pathBase, @NativeType("GLfloat") float advanceScale, @NativeType("GLfloat") float kerningScale, @NativeType("GLenum") int transformType, @NativeType("GLfloat *") float[] returnedSpacing) {
-        long __functionAddress = GLES.getICD().glGetPathSpacingNV;
-        int numPaths = paths.remaining() / pathNameTypeToBytes(pathNameType);
-        if (CHECKS) {
-            check(__functionAddress);
-            check(returnedSpacing, (numPaths - 1) * (transformType == GL_TRANSLATE_X_NV ? 1 : 2));
-        }
-        callPPV(pathListMode, numPaths, pathNameType, memAddress(paths), pathBase, advanceScale, kerningScale, transformType, returnedSpacing, __functionAddress);
-    }
-
-    /** {@code GLboolean glPointAlongPathNV(GLuint path, GLsizei startSegment, GLsizei numSegments, GLfloat distance, GLfloat * x, GLfloat * y, GLfloat * tangentX, GLfloat * tangentY)} */
-    @NativeType("GLboolean")
-    public static boolean glPointAlongPathNV(@NativeType("GLuint") int path, @NativeType("GLsizei") int startSegment, @NativeType("GLsizei") int numSegments, @NativeType("GLfloat") float distance, @NativeType("GLfloat *") float @Nullable [] x, @NativeType("GLfloat *") float @Nullable [] y, @NativeType("GLfloat *") float @Nullable [] tangentX, @NativeType("GLfloat *") float @Nullable [] tangentY) {
-        long __functionAddress = GLES.getICD().glPointAlongPathNV;
-        if (CHECKS) {
-            check(__functionAddress);
-            checkSafe(x, 1);
-            checkSafe(y, 1);
-            checkSafe(tangentX, 1);
-            checkSafe(tangentY, 1);
-        }
-        return callPPPPZ(path, startSegment, numSegments, distance, x, y, tangentX, tangentY, __functionAddress);
-    }
-
-    /** {@code void glMatrixLoad3x2fNV(GLenum matrixMode, GLfloat const * m)} */
-    public static void glMatrixLoad3x2fNV(@NativeType("GLenum") int matrixMode, @NativeType("GLfloat const *") float[] m) {
-        long __functionAddress = GLES.getICD().glMatrixLoad3x2fNV;
-        if (CHECKS) {
-            check(__functionAddress);
-            check(m, 6);
-        }
-        callPV(matrixMode, m, __functionAddress);
-    }
-
-    /** {@code void glMatrixLoad3x3fNV(GLenum matrixMode, GLfloat const * m)} */
-    public static void glMatrixLoad3x3fNV(@NativeType("GLenum") int matrixMode, @NativeType("GLfloat const *") float[] m) {
-        long __functionAddress = GLES.getICD().glMatrixLoad3x3fNV;
-        if (CHECKS) {
-            check(__functionAddress);
-            check(m, 9);
-        }
-        callPV(matrixMode, m, __functionAddress);
-    }
-
-    /** {@code void glMatrixLoadTranspose3x3fNV(GLenum matrixMode, GLfloat const * m)} */
-    public static void glMatrixLoadTranspose3x3fNV(@NativeType("GLenum") int matrixMode, @NativeType("GLfloat const *") float[] m) {
-        long __functionAddress = GLES.getICD().glMatrixLoadTranspose3x3fNV;
-        if (CHECKS) {
-            check(__functionAddress);
-            check(m, 9);
-        }
-        callPV(matrixMode, m, __functionAddress);
-    }
-
-    /** {@code void glMatrixMult3x2fNV(GLenum matrixMode, GLfloat const * m)} */
-    public static void glMatrixMult3x2fNV(@NativeType("GLenum") int matrixMode, @NativeType("GLfloat const *") float[] m) {
-        long __functionAddress = GLES.getICD().glMatrixMult3x2fNV;
-        if (CHECKS) {
-            check(__functionAddress);
-            check(m, 6);
-        }
-        callPV(matrixMode, m, __functionAddress);
-    }
-
-    /** {@code void glMatrixMult3x3fNV(GLenum matrixMode, GLfloat const * m)} */
-    public static void glMatrixMult3x3fNV(@NativeType("GLenum") int matrixMode, @NativeType("GLfloat const *") float[] m) {
-        long __functionAddress = GLES.getICD().glMatrixMult3x3fNV;
-        if (CHECKS) {
-            check(__functionAddress);
-            check(m, 9);
-        }
-        callPV(matrixMode, m, __functionAddress);
-    }
-
-    /** {@code void glMatrixMultTranspose3x3fNV(GLenum matrixMode, GLfloat const * m)} */
-    public static void glMatrixMultTranspose3x3fNV(@NativeType("GLenum") int matrixMode, @NativeType("GLfloat const *") float[] m) {
-        long __functionAddress = GLES.getICD().glMatrixMultTranspose3x3fNV;
-        if (CHECKS) {
-            check(__functionAddress);
-            check(m, 9);
-        }
-        callPV(matrixMode, m, __functionAddress);
-    }
-
-    /** {@code void glGetProgramResourcefvNV(GLuint program, GLenum programInterface, GLuint index, GLsizei propCount, GLenum const * props, GLsizei bufSize, GLsizei * length, GLfloat * params)} */
-    public static void glGetProgramResourcefvNV(@NativeType("GLuint") int program, @NativeType("GLenum") int programInterface, @NativeType("GLuint") int index, @NativeType("GLenum const *") int[] props, @NativeType("GLsizei *") int @Nullable [] length, @NativeType("GLfloat *") float[] params) {
-        long __functionAddress = GLES.getICD().glGetProgramResourcefvNV;
-        if (CHECKS) {
-            check(__functionAddress);
-            checkSafe(length, 1);
-        }
-        callPPPV(program, programInterface, index, props.length, props, params.length, length, params, __functionAddress);
-    }
-
     private static int charcodeTypeToBytes(int type) {
-        switch ( type ) {
-            case GL_UNSIGNED_BYTE:
-            case GL_UTF8_NV:
-                return 1;
-            case GL_UNSIGNED_SHORT:
-            case GL_2_BYTES_NV:
-            case GL_UTF16_NV:
-                return 2;
-            case GL_3_BYTES_NV:
-                return 3;
-            case GL_UNSIGNED_INT:
-            case GL_4_BYTES_NV:
-                return 4;
-            default:
-                throw new IllegalArgumentException(String.format("Unsupported charcode type: 0x%X", type));
-        }
+        return switch (type) {
+            case GL_UNSIGNED_BYTE, GL_UTF8_NV -> 1;
+            case GL_UNSIGNED_SHORT, GL_2_BYTES_NV, GL_UTF16_NV -> 2;
+            case GL_3_BYTES_NV -> 3;
+            case GL_UNSIGNED_INT, GL_4_BYTES_NV -> 4;
+            default -> throw new IllegalArgumentException(String.format("Unsupported charcode type: 0x%X", type));
+        };
     }
 
     private static int pathNameTypeToBytes(int type) {
-        switch ( type ) {
-            case GL_BYTE:
-            case GL_UNSIGNED_BYTE:
-            case GL_UTF8_NV:
-                return 1;
-            case GL_SHORT:
-            case GL_UNSIGNED_SHORT:
-            case GL_2_BYTES_NV:
-            case GL_UTF16_NV:
-                return 2;
-            case GL_3_BYTES_NV:
-                return 3;
-            case GL_INT:
-            case GL_UNSIGNED_INT:
-            case GL_4_BYTES_NV:
-                return 4;
-            default:
-                throw new IllegalArgumentException(String.format("Unsupported path name type: 0x%X", type));
-        }
+        return switch (type) {
+            case GL_BYTE, GL_UNSIGNED_BYTE, GL_UTF8_NV -> 1;
+            case GL_SHORT, GL_UNSIGNED_SHORT, GL_2_BYTES_NV, GL_UTF16_NV -> 2;
+            case GL_3_BYTES_NV -> 3;
+            case GL_INT, GL_UNSIGNED_INT, GL_4_BYTES_NV -> 4;
+            default -> throw new IllegalArgumentException(String.format("Unsupported path name type: 0x%X", type));
+        };
     }
 
     private static int transformTypeToElements(int type) {
-        switch ( type ) {
-            case GL_NONE:
-                return 0;
-            case GL_TRANSLATE_X_NV:
-            case GL_TRANSLATE_Y_NV:
-                return 1;
-            case GL_TRANSLATE_2D_NV:
-                return 2;
-            case GL_TRANSLATE_3D_NV:
-                return 3;
-            case GL_AFFINE_2D_NV:
-            case GL_TRANSPOSE_AFFINE_2D_NV:
-                return 6;
-            case GL_AFFINE_3D_NV:
-            case GL_TRANSPOSE_AFFINE_3D_NV:
-                return 12;
-            default:
-                throw new IllegalArgumentException(String.format("Unsupported transform type: 0x%X", type));
-        }
+        return switch (type) {
+            case GL_NONE -> 0;
+            case GL_TRANSLATE_X_NV, GL_TRANSLATE_Y_NV -> 1;
+            case GL_TRANSLATE_2D_NV -> 2;
+            case GL_TRANSLATE_3D_NV -> 3;
+            case GL_AFFINE_2D_NV, GL_TRANSPOSE_AFFINE_2D_NV -> 6;
+            case GL_AFFINE_3D_NV, GL_TRANSPOSE_AFFINE_3D_NV -> 12;
+            default -> throw new IllegalArgumentException(String.format("Unsupported transform type: 0x%X", type));
+        };
     }
 
     private static int colorFormatToComponents(int colorFormat) {
-        switch ( colorFormat ) {
-            case GL_LUMINANCE:
-            case GL_ALPHA:
-                return 1;
-            case GL_LUMINANCE_ALPHA:
-                return 2;
-            case GL_RGB:
-                return 3;
-            case GL_RGBA:
-                return 4;
-            default:
-                throw new IllegalArgumentException(String.format("Unsupported colorFormat specified: 0x%X", colorFormat));
-        }
+        return switch (colorFormat) {
+            case GL_LUMINANCE, GL_ALPHA -> 1;
+            case GL_LUMINANCE_ALPHA -> 2;
+            case GL_RGB -> 3;
+            case GL_RGBA -> 4;
+            default -> throw new IllegalArgumentException(String.format("Unsupported colorFormat specified: 0x%X", colorFormat));
+        };
     }
 
     private static int genModeToElements(int genMode) {
-        switch ( genMode ) {
-            case GL_NONE:
-                return 0;
-            case GL_CONSTANT_NV:
-                return 1;
-            case GL_OBJECT_LINEAR_NV:
-            case GL_PATH_OBJECT_BOUNDING_BOX_NV:
-                return 3;
-            case GL_EYE_LINEAR_NV:
-                return 4;
-            default:
-                throw new IllegalArgumentException(String.format("Unsupported genMode specified: 0x%X", genMode));
-        }
+        return switch (genMode) {
+            case GL_NONE -> 0;
+            case GL_CONSTANT_NV -> 1;
+            case GL_OBJECT_LINEAR_NV, GL_PATH_OBJECT_BOUNDING_BOX_NV -> 3;
+            case GL_EYE_LINEAR_NV -> 4;
+            default -> throw new IllegalArgumentException(String.format("Unsupported genMode specified: 0x%X", genMode));
+        };
     }
 
 }

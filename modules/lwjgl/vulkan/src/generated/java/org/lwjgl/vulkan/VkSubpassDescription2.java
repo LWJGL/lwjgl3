@@ -14,7 +14,6 @@ import org.lwjgl.system.*;
 
 import static org.lwjgl.system.Checks.*;
 import static org.lwjgl.system.MemoryUtil.*;
-import static org.lwjgl.system.MemoryStack.*;
 
 /**
  * <pre><code>
@@ -59,7 +58,7 @@ public class VkSubpassDescription2 extends Struct<VkSubpassDescription2> impleme
         PPRESERVEATTACHMENTS;
 
     static {
-        Layout layout = __struct(
+        var layout = __struct(
             __member(4),
             __member(POINTER_SIZE),
             __member(4),
@@ -109,51 +108,39 @@ public class VkSubpassDescription2 extends Struct<VkSubpassDescription2> impleme
      * <p>The created instance holds a strong reference to the container object.</p>
      */
     public VkSubpassDescription2(ByteBuffer container) {
-        super(memAddress(container), __checkContainer(container, SIZEOF));
+        __checkContainer(container, SIZEOF);
+        super(memAddress(container), container);
     }
 
     @Override
     public int sizeof() { return SIZEOF; }
 
     /** @return the value of the {@code sType} field. */
-    @NativeType("VkStructureType")
-    public int sType() { return nsType(address()); }
+    public @NativeType("VkStructureType") int sType() { return nsType(address()); }
     /** @return the value of the {@code pNext} field. */
-    @NativeType("void const *")
-    public long pNext() { return npNext(address()); }
+    public @NativeType("void const *") long pNext() { return npNext(address()); }
     /** @return the value of the {@code flags} field. */
-    @NativeType("VkSubpassDescriptionFlags")
-    public int flags() { return nflags(address()); }
+    public @NativeType("VkSubpassDescriptionFlags") int flags() { return nflags(address()); }
     /** @return the value of the {@code pipelineBindPoint} field. */
-    @NativeType("VkPipelineBindPoint")
-    public int pipelineBindPoint() { return npipelineBindPoint(address()); }
+    public @NativeType("VkPipelineBindPoint") int pipelineBindPoint() { return npipelineBindPoint(address()); }
     /** @return the value of the {@code viewMask} field. */
-    @NativeType("uint32_t")
-    public int viewMask() { return nviewMask(address()); }
+    public @NativeType("uint32_t") int viewMask() { return nviewMask(address()); }
     /** @return the value of the {@code inputAttachmentCount} field. */
-    @NativeType("uint32_t")
-    public int inputAttachmentCount() { return ninputAttachmentCount(address()); }
+    public @NativeType("uint32_t") int inputAttachmentCount() { return ninputAttachmentCount(address()); }
     /** @return a {@link VkAttachmentReference2.Buffer} view of the struct array pointed to by the {@code pInputAttachments} field. */
-    @NativeType("VkAttachmentReference2 const *")
-    public VkAttachmentReference2.@Nullable Buffer pInputAttachments() { return npInputAttachments(address()); }
+    public @NativeType("VkAttachmentReference2 const *") VkAttachmentReference2.@Nullable Buffer pInputAttachments() { return npInputAttachments(address()); }
     /** @return the value of the {@code colorAttachmentCount} field. */
-    @NativeType("uint32_t")
-    public int colorAttachmentCount() { return ncolorAttachmentCount(address()); }
+    public @NativeType("uint32_t") int colorAttachmentCount() { return ncolorAttachmentCount(address()); }
     /** @return a {@link VkAttachmentReference2.Buffer} view of the struct array pointed to by the {@code pColorAttachments} field. */
-    @NativeType("VkAttachmentReference2 const *")
-    public VkAttachmentReference2.@Nullable Buffer pColorAttachments() { return npColorAttachments(address()); }
+    public @NativeType("VkAttachmentReference2 const *") VkAttachmentReference2.@Nullable Buffer pColorAttachments() { return npColorAttachments(address()); }
     /** @return a {@link VkAttachmentReference2.Buffer} view of the struct array pointed to by the {@code pResolveAttachments} field. */
-    @NativeType("VkAttachmentReference2 const *")
-    public VkAttachmentReference2.@Nullable Buffer pResolveAttachments() { return npResolveAttachments(address()); }
+    public @NativeType("VkAttachmentReference2 const *") VkAttachmentReference2.@Nullable Buffer pResolveAttachments() { return npResolveAttachments(address()); }
     /** @return a {@link VkAttachmentReference2} view of the struct pointed to by the {@code pDepthStencilAttachment} field. */
-    @NativeType("VkAttachmentReference2 const *")
-    public @Nullable VkAttachmentReference2 pDepthStencilAttachment() { return npDepthStencilAttachment(address()); }
+    public @Nullable @NativeType("VkAttachmentReference2 const *") VkAttachmentReference2 pDepthStencilAttachment() { return npDepthStencilAttachment(address()); }
     /** @return the value of the {@code preserveAttachmentCount} field. */
-    @NativeType("uint32_t")
-    public int preserveAttachmentCount() { return npreserveAttachmentCount(address()); }
+    public @NativeType("uint32_t") int preserveAttachmentCount() { return npreserveAttachmentCount(address()); }
     /** @return a {@link IntBuffer} view of the data pointed to by the {@code pPreserveAttachments} field. */
-    @NativeType("uint32_t const *")
-    public @Nullable IntBuffer pPreserveAttachments() { return npPreserveAttachments(address()); }
+    public @Nullable @NativeType("uint32_t const *") IntBuffer pPreserveAttachments() { return npPreserveAttachments(address()); }
 
     /** Sets the specified value to the {@code sType} field. */
     public VkSubpassDescription2 sType(@NativeType("VkStructureType") int value) { nsType(address(), value); return this; }
@@ -217,7 +204,6 @@ public class VkSubpassDescription2 extends Struct<VkSubpassDescription2> impleme
         pResolveAttachments(pResolveAttachments);
         pDepthStencilAttachment(pDepthStencilAttachment);
         pPreserveAttachments(pPreserveAttachments);
-
         return this;
     }
 
@@ -247,7 +233,7 @@ public class VkSubpassDescription2 extends Struct<VkSubpassDescription2> impleme
 
     /** Returns a new {@code VkSubpassDescription2} instance allocated with {@link BufferUtils}. */
     public static VkSubpassDescription2 create() {
-        ByteBuffer container = BufferUtils.createByteBuffer(SIZEOF);
+        var container = BufferUtils.createByteBuffer(SIZEOF);
         return new VkSubpassDescription2(memAddress(container), container);
     }
 
@@ -285,7 +271,7 @@ public class VkSubpassDescription2 extends Struct<VkSubpassDescription2> impleme
      * @param capacity the buffer capacity
      */
     public static VkSubpassDescription2.Buffer create(int capacity) {
-        ByteBuffer container = __create(capacity, SIZEOF);
+        var container = __create(capacity, SIZEOF);
         return new Buffer(memAddress(container), container, -1, 0, capacity, capacity);
     }
 
@@ -344,29 +330,29 @@ public class VkSubpassDescription2 extends Struct<VkSubpassDescription2> impleme
 
     // -----------------------------------
 
-    /** Unsafe version of {@link #sType}. */
+    /** Unsafe version of {@link #sType() sType}. */
     public static int nsType(long struct) { return memGetInt(struct + VkSubpassDescription2.STYPE); }
-    /** Unsafe version of {@link #pNext}. */
+    /** Unsafe version of {@link #pNext() pNext}. */
     public static long npNext(long struct) { return memGetAddress(struct + VkSubpassDescription2.PNEXT); }
-    /** Unsafe version of {@link #flags}. */
+    /** Unsafe version of {@link #flags() flags}. */
     public static int nflags(long struct) { return memGetInt(struct + VkSubpassDescription2.FLAGS); }
-    /** Unsafe version of {@link #pipelineBindPoint}. */
+    /** Unsafe version of {@link #pipelineBindPoint() pipelineBindPoint}. */
     public static int npipelineBindPoint(long struct) { return memGetInt(struct + VkSubpassDescription2.PIPELINEBINDPOINT); }
-    /** Unsafe version of {@link #viewMask}. */
+    /** Unsafe version of {@link #viewMask() viewMask}. */
     public static int nviewMask(long struct) { return memGetInt(struct + VkSubpassDescription2.VIEWMASK); }
-    /** Unsafe version of {@link #inputAttachmentCount}. */
+    /** Unsafe version of {@link #inputAttachmentCount() inputAttachmentCount}. */
     public static int ninputAttachmentCount(long struct) { return memGetInt(struct + VkSubpassDescription2.INPUTATTACHMENTCOUNT); }
-    /** Unsafe version of {@link #pInputAttachments}. */
+    /** Unsafe version of {@link #pInputAttachments() pInputAttachments}. */
     public static VkAttachmentReference2.@Nullable Buffer npInputAttachments(long struct) { return VkAttachmentReference2.createSafe(memGetAddress(struct + VkSubpassDescription2.PINPUTATTACHMENTS), ninputAttachmentCount(struct)); }
-    /** Unsafe version of {@link #colorAttachmentCount}. */
+    /** Unsafe version of {@link #colorAttachmentCount() colorAttachmentCount}. */
     public static int ncolorAttachmentCount(long struct) { return memGetInt(struct + VkSubpassDescription2.COLORATTACHMENTCOUNT); }
-    /** Unsafe version of {@link #pColorAttachments}. */
+    /** Unsafe version of {@link #pColorAttachments() pColorAttachments}. */
     public static VkAttachmentReference2.@Nullable Buffer npColorAttachments(long struct) { return VkAttachmentReference2.createSafe(memGetAddress(struct + VkSubpassDescription2.PCOLORATTACHMENTS), ncolorAttachmentCount(struct)); }
-    /** Unsafe version of {@link #pResolveAttachments}. */
+    /** Unsafe version of {@link #pResolveAttachments() pResolveAttachments}. */
     public static VkAttachmentReference2.@Nullable Buffer npResolveAttachments(long struct) { return VkAttachmentReference2.createSafe(memGetAddress(struct + VkSubpassDescription2.PRESOLVEATTACHMENTS), ncolorAttachmentCount(struct)); }
-    /** Unsafe version of {@link #pDepthStencilAttachment}. */
+    /** Unsafe version of {@link #pDepthStencilAttachment() pDepthStencilAttachment}. */
     public static @Nullable VkAttachmentReference2 npDepthStencilAttachment(long struct) { return VkAttachmentReference2.createSafe(memGetAddress(struct + VkSubpassDescription2.PDEPTHSTENCILATTACHMENT)); }
-    /** Unsafe version of {@link #preserveAttachmentCount}. */
+    /** Unsafe version of {@link #preserveAttachmentCount() preserveAttachmentCount}. */
     public static int npreserveAttachmentCount(long struct) { return memGetInt(struct + VkSubpassDescription2.PRESERVEATTACHMENTCOUNT); }
     /** Unsafe version of {@link #pPreserveAttachments() pPreserveAttachments}. */
     public static @Nullable IntBuffer npPreserveAttachments(long struct) { return memIntBufferSafe(memGetAddress(struct + VkSubpassDescription2.PPRESERVEATTACHMENTS), npreserveAttachmentCount(struct)); }
@@ -384,7 +370,10 @@ public class VkSubpassDescription2 extends Struct<VkSubpassDescription2> impleme
     /** Sets the specified value to the {@code inputAttachmentCount} field of the specified {@code struct}. */
     public static void ninputAttachmentCount(long struct, int value) { memPutInt(struct + VkSubpassDescription2.INPUTATTACHMENTCOUNT, value); }
     /** Unsafe version of {@link #pInputAttachments(VkAttachmentReference2.Buffer) pInputAttachments}. */
-    public static void npInputAttachments(long struct, VkAttachmentReference2.@Nullable Buffer value) { memPutAddress(struct + VkSubpassDescription2.PINPUTATTACHMENTS, memAddressSafe(value)); ninputAttachmentCount(struct, value == null ? 0 : value.remaining()); }
+    public static void npInputAttachments(long struct, VkAttachmentReference2.@Nullable Buffer value) {
+        memPutAddress(struct + VkSubpassDescription2.PINPUTATTACHMENTS, memAddressSafe(value));
+        ninputAttachmentCount(struct, value == null ? 0 : value.remaining());
+    }
     /** Sets the specified value to the {@code colorAttachmentCount} field of the specified {@code struct}. */
     public static void ncolorAttachmentCount(long struct, int value) { memPutInt(struct + VkSubpassDescription2.COLORATTACHMENTCOUNT, value); }
     /** Unsafe version of {@link #pColorAttachments(VkAttachmentReference2.Buffer) pColorAttachments}. */
@@ -396,7 +385,10 @@ public class VkSubpassDescription2 extends Struct<VkSubpassDescription2> impleme
     /** Sets the specified value to the {@code preserveAttachmentCount} field of the specified {@code struct}. */
     public static void npreserveAttachmentCount(long struct, int value) { memPutInt(struct + VkSubpassDescription2.PRESERVEATTACHMENTCOUNT, value); }
     /** Unsafe version of {@link #pPreserveAttachments(IntBuffer) pPreserveAttachments}. */
-    public static void npPreserveAttachments(long struct, @Nullable IntBuffer value) { memPutAddress(struct + VkSubpassDescription2.PPRESERVEATTACHMENTS, memAddressSafe(value)); npreserveAttachmentCount(struct, value == null ? 0 : value.remaining()); }
+    public static void npPreserveAttachments(long struct, @Nullable IntBuffer value) {
+        memPutAddress(struct + VkSubpassDescription2.PPRESERVEATTACHMENTS, memAddressSafe(value));
+        npreserveAttachmentCount(struct, value == null ? 0 : value.remaining());
+    }
 
     /**
      * Validates pointer members that should not be {@code NULL}.
@@ -459,44 +451,31 @@ public class VkSubpassDescription2 extends Struct<VkSubpassDescription2> impleme
         }
 
         /** @return the value of the {@code sType} field. */
-        @NativeType("VkStructureType")
-        public int sType() { return VkSubpassDescription2.nsType(address()); }
+        public @NativeType("VkStructureType") int sType() { return VkSubpassDescription2.nsType(address()); }
         /** @return the value of the {@code pNext} field. */
-        @NativeType("void const *")
-        public long pNext() { return VkSubpassDescription2.npNext(address()); }
+        public @NativeType("void const *") long pNext() { return VkSubpassDescription2.npNext(address()); }
         /** @return the value of the {@code flags} field. */
-        @NativeType("VkSubpassDescriptionFlags")
-        public int flags() { return VkSubpassDescription2.nflags(address()); }
+        public @NativeType("VkSubpassDescriptionFlags") int flags() { return VkSubpassDescription2.nflags(address()); }
         /** @return the value of the {@code pipelineBindPoint} field. */
-        @NativeType("VkPipelineBindPoint")
-        public int pipelineBindPoint() { return VkSubpassDescription2.npipelineBindPoint(address()); }
+        public @NativeType("VkPipelineBindPoint") int pipelineBindPoint() { return VkSubpassDescription2.npipelineBindPoint(address()); }
         /** @return the value of the {@code viewMask} field. */
-        @NativeType("uint32_t")
-        public int viewMask() { return VkSubpassDescription2.nviewMask(address()); }
+        public @NativeType("uint32_t") int viewMask() { return VkSubpassDescription2.nviewMask(address()); }
         /** @return the value of the {@code inputAttachmentCount} field. */
-        @NativeType("uint32_t")
-        public int inputAttachmentCount() { return VkSubpassDescription2.ninputAttachmentCount(address()); }
+        public @NativeType("uint32_t") int inputAttachmentCount() { return VkSubpassDescription2.ninputAttachmentCount(address()); }
         /** @return a {@link VkAttachmentReference2.Buffer} view of the struct array pointed to by the {@code pInputAttachments} field. */
-        @NativeType("VkAttachmentReference2 const *")
-        public VkAttachmentReference2.@Nullable Buffer pInputAttachments() { return VkSubpassDescription2.npInputAttachments(address()); }
+        public @NativeType("VkAttachmentReference2 const *") VkAttachmentReference2.@Nullable Buffer pInputAttachments() { return VkSubpassDescription2.npInputAttachments(address()); }
         /** @return the value of the {@code colorAttachmentCount} field. */
-        @NativeType("uint32_t")
-        public int colorAttachmentCount() { return VkSubpassDescription2.ncolorAttachmentCount(address()); }
+        public @NativeType("uint32_t") int colorAttachmentCount() { return VkSubpassDescription2.ncolorAttachmentCount(address()); }
         /** @return a {@link VkAttachmentReference2.Buffer} view of the struct array pointed to by the {@code pColorAttachments} field. */
-        @NativeType("VkAttachmentReference2 const *")
-        public VkAttachmentReference2.@Nullable Buffer pColorAttachments() { return VkSubpassDescription2.npColorAttachments(address()); }
+        public @NativeType("VkAttachmentReference2 const *") VkAttachmentReference2.@Nullable Buffer pColorAttachments() { return VkSubpassDescription2.npColorAttachments(address()); }
         /** @return a {@link VkAttachmentReference2.Buffer} view of the struct array pointed to by the {@code pResolveAttachments} field. */
-        @NativeType("VkAttachmentReference2 const *")
-        public VkAttachmentReference2.@Nullable Buffer pResolveAttachments() { return VkSubpassDescription2.npResolveAttachments(address()); }
+        public @NativeType("VkAttachmentReference2 const *") VkAttachmentReference2.@Nullable Buffer pResolveAttachments() { return VkSubpassDescription2.npResolveAttachments(address()); }
         /** @return a {@link VkAttachmentReference2} view of the struct pointed to by the {@code pDepthStencilAttachment} field. */
-        @NativeType("VkAttachmentReference2 const *")
-        public @Nullable VkAttachmentReference2 pDepthStencilAttachment() { return VkSubpassDescription2.npDepthStencilAttachment(address()); }
+        public @Nullable @NativeType("VkAttachmentReference2 const *") VkAttachmentReference2 pDepthStencilAttachment() { return VkSubpassDescription2.npDepthStencilAttachment(address()); }
         /** @return the value of the {@code preserveAttachmentCount} field. */
-        @NativeType("uint32_t")
-        public int preserveAttachmentCount() { return VkSubpassDescription2.npreserveAttachmentCount(address()); }
+        public @NativeType("uint32_t") int preserveAttachmentCount() { return VkSubpassDescription2.npreserveAttachmentCount(address()); }
         /** @return a {@link IntBuffer} view of the data pointed to by the {@code pPreserveAttachments} field. */
-        @NativeType("uint32_t const *")
-        public @Nullable IntBuffer pPreserveAttachments() { return VkSubpassDescription2.npPreserveAttachments(address()); }
+        public @Nullable @NativeType("uint32_t const *") IntBuffer pPreserveAttachments() { return VkSubpassDescription2.npPreserveAttachments(address()); }
 
         /** Sets the specified value to the {@code sType} field. */
         public VkSubpassDescription2.Buffer sType(@NativeType("VkStructureType") int value) { VkSubpassDescription2.nsType(address(), value); return this; }

@@ -14,7 +14,6 @@ import org.lwjgl.system.*;
 
 import static org.lwjgl.system.Checks.*;
 import static org.lwjgl.system.MemoryUtil.*;
-import static org.lwjgl.system.MemoryStack.*;
 
 /**
  * <pre>{@code
@@ -40,7 +39,7 @@ public class GLFWImage extends Struct<GLFWImage> implements NativeResource {
         PIXELS;
 
     static {
-        Layout layout = __struct(
+        var layout = __struct(
             __member(4),
             __member(4),
             __member(POINTER_SIZE)
@@ -70,7 +69,8 @@ public class GLFWImage extends Struct<GLFWImage> implements NativeResource {
      * <p>The created instance holds a strong reference to the container object.</p>
      */
     public GLFWImage(ByteBuffer container) {
-        super(memAddress(container), __checkContainer(container, SIZEOF));
+        __checkContainer(container, SIZEOF);
+        super(memAddress(container), container);
     }
 
     @Override
@@ -81,8 +81,7 @@ public class GLFWImage extends Struct<GLFWImage> implements NativeResource {
     /** @return the value of the {@code height} field. */
     public int height() { return nheight(address()); }
     /** @return a {@link ByteBuffer} view of the data pointed to by the {@code pixels} field. */
-    @NativeType("unsigned char *")
-    public ByteBuffer pixels(int capacity) { return npixels(address(), capacity); }
+    public @NativeType("unsigned char *") ByteBuffer pixels(int capacity) { return npixels(address(), capacity); }
 
     /** Sets the specified value to the {@code width} field. */
     public GLFWImage width(int value) { nwidth(address(), value); return this; }
@@ -100,7 +99,6 @@ public class GLFWImage extends Struct<GLFWImage> implements NativeResource {
         width(width);
         height(height);
         pixels(pixels);
-
         return this;
     }
 
@@ -130,7 +128,7 @@ public class GLFWImage extends Struct<GLFWImage> implements NativeResource {
 
     /** Returns a new {@code GLFWImage} instance allocated with {@link BufferUtils}. */
     public static GLFWImage create() {
-        ByteBuffer container = BufferUtils.createByteBuffer(SIZEOF);
+        var container = BufferUtils.createByteBuffer(SIZEOF);
         return new GLFWImage(memAddress(container), container);
     }
 
@@ -168,7 +166,7 @@ public class GLFWImage extends Struct<GLFWImage> implements NativeResource {
      * @param capacity the buffer capacity
      */
     public static GLFWImage.Buffer create(int capacity) {
-        ByteBuffer container = __create(capacity, SIZEOF);
+        var container = __create(capacity, SIZEOF);
         return new Buffer(memAddress(container), container, -1, 0, capacity, capacity);
     }
 
@@ -227,9 +225,9 @@ public class GLFWImage extends Struct<GLFWImage> implements NativeResource {
 
     // -----------------------------------
 
-    /** Unsafe version of {@link #width}. */
+    /** Unsafe version of {@link #width() width}. */
     public static int nwidth(long struct) { return memGetInt(struct + GLFWImage.WIDTH); }
-    /** Unsafe version of {@link #height}. */
+    /** Unsafe version of {@link #height() height}. */
     public static int nheight(long struct) { return memGetInt(struct + GLFWImage.HEIGHT); }
     /** Unsafe version of {@link #pixels(int) pixels}. */
     public static ByteBuffer npixels(long struct, int capacity) { return memByteBuffer(memGetAddress(struct + GLFWImage.PIXELS), capacity); }
@@ -298,8 +296,7 @@ public class GLFWImage extends Struct<GLFWImage> implements NativeResource {
         /** @return the value of the {@code height} field. */
         public int height() { return GLFWImage.nheight(address()); }
         /** @return a {@link ByteBuffer} view of the data pointed to by the {@code pixels} field. */
-        @NativeType("unsigned char *")
-        public ByteBuffer pixels(int capacity) { return GLFWImage.npixels(address(), capacity); }
+        public @NativeType("unsigned char *") ByteBuffer pixels(int capacity) { return GLFWImage.npixels(address(), capacity); }
 
         /** Sets the specified value to the {@code width} field. */
         public GLFWImage.Buffer width(int value) { GLFWImage.nwidth(address(), value); return this; }

@@ -5,8 +5,6 @@
  */
 package org.lwjgl.sdl;
 
-import org.lwjgl.system.*;
-
 public final class SDLScancode {
 
     public static final int

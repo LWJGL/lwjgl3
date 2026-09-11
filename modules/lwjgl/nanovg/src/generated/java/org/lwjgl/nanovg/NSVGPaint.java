@@ -39,7 +39,7 @@ public class NSVGPaint extends Struct<NSVGPaint> {
         GRADIENT;
 
     static {
-        Layout layout = __struct(
+        var layout = __struct(
             __member(1),
             __union(
                 __member(4),
@@ -71,21 +71,19 @@ public class NSVGPaint extends Struct<NSVGPaint> {
      * <p>The created instance holds a strong reference to the container object.</p>
      */
     public NSVGPaint(ByteBuffer container) {
-        super(memAddress(container), __checkContainer(container, SIZEOF));
+        __checkContainer(container, SIZEOF);
+        super(memAddress(container), container);
     }
 
     @Override
     public int sizeof() { return SIZEOF; }
 
     /** @return the value of the {@code type} field. */
-    @NativeType("signed char")
-    public byte type() { return ntype(address()); }
+    public @NativeType("signed char") byte type() { return ntype(address()); }
     /** @return the value of the {@code color} field. */
-    @NativeType("unsigned int")
-    public int color() { return ncolor(address()); }
+    public @NativeType("unsigned int") int color() { return ncolor(address()); }
     /** @return a {@link NSVGGradient} view of the struct pointed to by the {@code gradient} field. */
-    @NativeType("NSVGgradient *")
-    public NSVGGradient gradient() { return ngradient(address()); }
+    public @NativeType("NSVGgradient *") NSVGGradient gradient() { return ngradient(address()); }
 
     // -----------------------------------
 
@@ -116,11 +114,11 @@ public class NSVGPaint extends Struct<NSVGPaint> {
 
     // -----------------------------------
 
-    /** Unsafe version of {@link #type}. */
+    /** Unsafe version of {@link #type() type}. */
     public static byte ntype(long struct) { return memGetByte(struct + NSVGPaint.TYPE); }
-    /** Unsafe version of {@link #color}. */
+    /** Unsafe version of {@link #color() color}. */
     public static int ncolor(long struct) { return memGetInt(struct + NSVGPaint.COLOR); }
-    /** Unsafe version of {@link #gradient}. */
+    /** Unsafe version of {@link #gradient() gradient}. */
     public static NSVGGradient ngradient(long struct) { return NSVGGradient.create(memGetAddress(struct + NSVGPaint.GRADIENT)); }
 
     // -----------------------------------
@@ -167,14 +165,11 @@ public class NSVGPaint extends Struct<NSVGPaint> {
         }
 
         /** @return the value of the {@code type} field. */
-        @NativeType("signed char")
-        public byte type() { return NSVGPaint.ntype(address()); }
+        public @NativeType("signed char") byte type() { return NSVGPaint.ntype(address()); }
         /** @return the value of the {@code color} field. */
-        @NativeType("unsigned int")
-        public int color() { return NSVGPaint.ncolor(address()); }
+        public @NativeType("unsigned int") int color() { return NSVGPaint.ncolor(address()); }
         /** @return a {@link NSVGGradient} view of the struct pointed to by the {@code gradient} field. */
-        @NativeType("NSVGgradient *")
-        public NSVGGradient gradient() { return NSVGPaint.ngradient(address()); }
+        public @NativeType("NSVGgradient *") NSVGGradient gradient() { return NSVGPaint.ngradient(address()); }
 
     }
 

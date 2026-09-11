@@ -13,7 +13,6 @@ import org.lwjgl.*;
 import org.lwjgl.system.*;
 
 import static org.lwjgl.system.MemoryUtil.*;
-import static org.lwjgl.system.MemoryStack.*;
 
 /**
  * <pre>{@code
@@ -42,7 +41,7 @@ public class EXRVersion extends Struct<EXRVersion> implements NativeResource {
         MULTIPART;
 
     static {
-        Layout layout = __struct(
+        var layout = __struct(
             __member(4),
             __member(4),
             __member(4),
@@ -76,7 +75,8 @@ public class EXRVersion extends Struct<EXRVersion> implements NativeResource {
      * <p>The created instance holds a strong reference to the container object.</p>
      */
     public EXRVersion(ByteBuffer container) {
-        super(memAddress(container), __checkContainer(container, SIZEOF));
+        __checkContainer(container, SIZEOF);
+        super(memAddress(container), container);
     }
 
     @Override
@@ -85,17 +85,13 @@ public class EXRVersion extends Struct<EXRVersion> implements NativeResource {
     /** @return the value of the {@code version} field. */
     public int version() { return nversion(address()); }
     /** @return the value of the {@code tiled} field. */
-    @NativeType("int")
-    public boolean tiled() { return ntiled(address()) != 0; }
+    public @NativeType("int") boolean tiled() { return ntiled(address()) != 0; }
     /** @return the value of the {@code long_name} field. */
-    @NativeType("int")
-    public boolean long_name() { return nlong_name(address()) != 0; }
+    public @NativeType("int") boolean long_name() { return nlong_name(address()) != 0; }
     /** @return the value of the {@code non_image} field. */
-    @NativeType("int")
-    public boolean non_image() { return nnon_image(address()) != 0; }
+    public @NativeType("int") boolean non_image() { return nnon_image(address()) != 0; }
     /** @return the value of the {@code multipart} field. */
-    @NativeType("int")
-    public boolean multipart() { return nmultipart(address()) != 0; }
+    public @NativeType("int") boolean multipart() { return nmultipart(address()) != 0; }
 
     /** Sets the specified value to the {@code version} field. */
     public EXRVersion version(int value) { nversion(address(), value); return this; }
@@ -121,7 +117,6 @@ public class EXRVersion extends Struct<EXRVersion> implements NativeResource {
         long_name(long_name);
         non_image(non_image);
         multipart(multipart);
-
         return this;
     }
 
@@ -151,7 +146,7 @@ public class EXRVersion extends Struct<EXRVersion> implements NativeResource {
 
     /** Returns a new {@code EXRVersion} instance allocated with {@link BufferUtils}. */
     public static EXRVersion create() {
-        ByteBuffer container = BufferUtils.createByteBuffer(SIZEOF);
+        var container = BufferUtils.createByteBuffer(SIZEOF);
         return new EXRVersion(memAddress(container), container);
     }
 
@@ -189,7 +184,7 @@ public class EXRVersion extends Struct<EXRVersion> implements NativeResource {
      * @param capacity the buffer capacity
      */
     public static EXRVersion.Buffer create(int capacity) {
-        ByteBuffer container = __create(capacity, SIZEOF);
+        var container = __create(capacity, SIZEOF);
         return new Buffer(memAddress(container), container, -1, 0, capacity, capacity);
     }
 
@@ -248,15 +243,15 @@ public class EXRVersion extends Struct<EXRVersion> implements NativeResource {
 
     // -----------------------------------
 
-    /** Unsafe version of {@link #version}. */
+    /** Unsafe version of {@link #version() version}. */
     public static int nversion(long struct) { return memGetInt(struct + EXRVersion.VERSION); }
-    /** Unsafe version of {@link #tiled}. */
+    /** Unsafe version of {@link #tiled() tiled}. */
     public static int ntiled(long struct) { return memGetInt(struct + EXRVersion.TILED); }
-    /** Unsafe version of {@link #long_name}. */
+    /** Unsafe version of {@link #long_name() long_name}. */
     public static int nlong_name(long struct) { return memGetInt(struct + EXRVersion.LONG_NAME); }
-    /** Unsafe version of {@link #non_image}. */
+    /** Unsafe version of {@link #non_image() non_image}. */
     public static int nnon_image(long struct) { return memGetInt(struct + EXRVersion.NON_IMAGE); }
-    /** Unsafe version of {@link #multipart}. */
+    /** Unsafe version of {@link #multipart() multipart}. */
     public static int nmultipart(long struct) { return memGetInt(struct + EXRVersion.MULTIPART); }
 
     /** Unsafe version of {@link #version(int) version}. */
@@ -316,17 +311,13 @@ public class EXRVersion extends Struct<EXRVersion> implements NativeResource {
         /** @return the value of the {@code version} field. */
         public int version() { return EXRVersion.nversion(address()); }
         /** @return the value of the {@code tiled} field. */
-        @NativeType("int")
-        public boolean tiled() { return EXRVersion.ntiled(address()) != 0; }
+        public @NativeType("int") boolean tiled() { return EXRVersion.ntiled(address()) != 0; }
         /** @return the value of the {@code long_name} field. */
-        @NativeType("int")
-        public boolean long_name() { return EXRVersion.nlong_name(address()) != 0; }
+        public @NativeType("int") boolean long_name() { return EXRVersion.nlong_name(address()) != 0; }
         /** @return the value of the {@code non_image} field. */
-        @NativeType("int")
-        public boolean non_image() { return EXRVersion.nnon_image(address()) != 0; }
+        public @NativeType("int") boolean non_image() { return EXRVersion.nnon_image(address()) != 0; }
         /** @return the value of the {@code multipart} field. */
-        @NativeType("int")
-        public boolean multipart() { return EXRVersion.nmultipart(address()) != 0; }
+        public @NativeType("int") boolean multipart() { return EXRVersion.nmultipart(address()) != 0; }
 
         /** Sets the specified value to the {@code version} field. */
         public EXRVersion.Buffer version(int value) { EXRVersion.nversion(address(), value); return this; }

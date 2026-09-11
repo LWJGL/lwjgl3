@@ -10,7 +10,6 @@ import org.jspecify.annotations.*;
 import java.nio.*;
 
 import org.lwjgl.*;
-
 import org.lwjgl.system.*;
 
 import static org.lwjgl.system.APIUtil.*;
@@ -40,32 +39,28 @@ public class OESMapbuffer {
     public static native long nglMapBufferOES(int target, int access);
 
     /** {@code void * glMapBufferOES(GLenum target, GLenum access)} */
-    @NativeType("void *")
-    public static @Nullable ByteBuffer glMapBufferOES(@NativeType("GLenum") int target, @NativeType("GLenum") int access) {
-        long __result = nglMapBufferOES(target, access);
+    public static @Nullable @NativeType("void *") ByteBuffer glMapBufferOES(@NativeType("GLenum") int target, @NativeType("GLenum") int access) {
+        var __result = nglMapBufferOES(target, access);
         return memByteBufferSafe(__result, GLES20.glGetBufferParameteri(target, GLES20.GL_BUFFER_SIZE));
     }
 
     /** {@code void * glMapBufferOES(GLenum target, GLenum access)} */
-    @NativeType("void *")
-    public static @Nullable ByteBuffer glMapBufferOES(@NativeType("GLenum") int target, @NativeType("GLenum") int access, @Nullable ByteBuffer old_buffer) {
-        long __result = nglMapBufferOES(target, access);
-        int length = GLES20.glGetBufferParameteri(target, GLES20.GL_BUFFER_SIZE);
+    public static @Nullable @NativeType("void *") ByteBuffer glMapBufferOES(@NativeType("GLenum") int target, @NativeType("GLenum") int access, @Nullable ByteBuffer old_buffer) {
+        var __result = nglMapBufferOES(target, access);
+        var length = GLES20.glGetBufferParameteri(target, GLES20.GL_BUFFER_SIZE);
         return apiGetMappedBuffer(old_buffer, __result, length);
     }
 
     /** {@code void * glMapBufferOES(GLenum target, GLenum access)} */
-    @NativeType("void *")
-    public static @Nullable ByteBuffer glMapBufferOES(@NativeType("GLenum") int target, @NativeType("GLenum") int access, long length, @Nullable ByteBuffer old_buffer) {
-        long __result = nglMapBufferOES(target, access);
+    public static @Nullable @NativeType("void *") ByteBuffer glMapBufferOES(@NativeType("GLenum") int target, @NativeType("GLenum") int access, long length, @Nullable ByteBuffer old_buffer) {
+        var __result = nglMapBufferOES(target, access);
         return apiGetMappedBuffer(old_buffer, __result, (int)length);
     }
 
     // --- [ glUnmapBufferOES ] ---
 
     /** {@code GLboolean glUnmapBufferOES(GLenum target)} */
-    @NativeType("GLboolean")
-    public static native boolean glUnmapBufferOES(@NativeType("GLenum") int target);
+    public static native @NativeType("GLboolean") boolean glUnmapBufferOES(@NativeType("GLenum") int target);
 
     // --- [ glGetBufferPointervOES ] ---
 
@@ -81,11 +76,11 @@ public class OESMapbuffer {
     }
 
     /** {@code void glGetBufferPointervOES(GLenum target, GLenum pname, void ** params)} */
-    @NativeType("void")
-    public static long glGetBufferPointerOES(@NativeType("GLenum") int target, @NativeType("GLenum") int pname) {
-        MemoryStack stack = stackGet(); int stackPointer = stack.getPointer();
+    public static @NativeType("void") long glGetBufferPointerOES(@NativeType("GLenum") int target, @NativeType("GLenum") int pname) {
+        var stack = stackGet();
+        var stackPointer = stack.getPointer();
         try {
-            PointerBuffer params = stack.callocPointer(1);
+            var params = stack.callocPointer(1);
             nglGetBufferPointervOES(target, pname, memAddress(params));
             return params.get(0);
         } finally {

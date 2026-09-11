@@ -7,15 +7,25 @@ package org.lwjgl.opengl;
 
 import org.jspecify.annotations.*;
 
+import java.lang.foreign.*;
 import java.nio.*;
 
 import org.lwjgl.system.*;
+import org.lwjgl.system.ffm.*;
 
 import static org.lwjgl.system.Checks.*;
-import static org.lwjgl.system.JNI.*;
 import static org.lwjgl.system.MemoryUtil.*;
+import static org.lwjgl.system.ffm.FFM.*;
 
 public class WGLARBCreateContext {
+
+    public static final Binding $ = ffmGenerate(Binding.class, GL.LIBRARY_CONFIG);
+
+    @FFMFunctionAddress
+    @FFMPrefix("wgl")
+    public interface Binding {
+        @FFMPointer long CreateContextAttribsARB(MemorySegment __functionAddress, @FFMPointer long hdc, @FFMNullable @FFMPointer long shareContext, @FFMNullable @FFMPointer long attribList);
+    }
 
     public static final int
         WGL_CONTEXT_MAJOR_VERSION_ARB = 0x2091,
@@ -37,33 +47,16 @@ public class WGLARBCreateContext {
 
     /** {@code HGLRC wglCreateContextAttribsARB(HDC hdc, HGLRC shareContext, int const * attribList)} */
     public static long nwglCreateContextAttribsARB(long hdc, long shareContext, long attribList) {
-        long __functionAddress = GL.getCapabilitiesWGL().wglCreateContextAttribsARB;
-        if (CHECKS) {
-            check(__functionAddress);
-            check(hdc);
-        }
-        return callPPPP(hdc, shareContext, attribList, __functionAddress);
+        var __functionAddress = GL.getCapabilitiesWGL().wglCreateContextAttribsARB;
+        return $.CreateContextAttribsARB(__functionAddress, hdc, shareContext, attribList);
     }
 
     /** {@code HGLRC wglCreateContextAttribsARB(HDC hdc, HGLRC shareContext, int const * attribList)} */
-    @NativeType("HGLRC")
-    public static long wglCreateContextAttribsARB(@NativeType("HDC") long hdc, @NativeType("HGLRC") long shareContext, @NativeType("int const *") @Nullable IntBuffer attribList) {
+    public static @NativeType("HGLRC") long wglCreateContextAttribsARB(@NativeType("HDC") long hdc, @NativeType("HGLRC") long shareContext, @Nullable @NativeType("int const *") IntBuffer attribList) {
         if (CHECKS) {
             checkNTSafe(attribList);
         }
         return nwglCreateContextAttribsARB(hdc, shareContext, memAddressSafe(attribList));
-    }
-
-    /** {@code HGLRC wglCreateContextAttribsARB(HDC hdc, HGLRC shareContext, int const * attribList)} */
-    @NativeType("HGLRC")
-    public static long wglCreateContextAttribsARB(@NativeType("HDC") long hdc, @NativeType("HGLRC") long shareContext, @NativeType("int const *") int @Nullable [] attribList) {
-        long __functionAddress = GL.getCapabilitiesWGL().wglCreateContextAttribsARB;
-        if (CHECKS) {
-            check(__functionAddress);
-            check(hdc);
-            checkNTSafe(attribList);
-        }
-        return callPPPP(hdc, shareContext, attribList, __functionAddress);
     }
 
 }

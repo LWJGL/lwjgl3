@@ -13,7 +13,6 @@ import org.lwjgl.*;
 import org.lwjgl.system.*;
 
 import static org.lwjgl.system.MemoryUtil.*;
-import static org.lwjgl.system.MemoryStack.*;
 
 /**
  * <pre>{@code
@@ -36,7 +35,7 @@ public class StdVideoEncodeH264SliceHeaderFlags extends Struct<StdVideoEncodeH26
         BITFIELD0;
 
     static {
-        Layout layout = __struct(
+        var layout = __struct(
             __member(4)
         );
 
@@ -62,18 +61,17 @@ public class StdVideoEncodeH264SliceHeaderFlags extends Struct<StdVideoEncodeH26
      * <p>The created instance holds a strong reference to the container object.</p>
      */
     public StdVideoEncodeH264SliceHeaderFlags(ByteBuffer container) {
-        super(memAddress(container), __checkContainer(container, SIZEOF));
+        __checkContainer(container, SIZEOF);
+        super(memAddress(container), container);
     }
 
     @Override
     public int sizeof() { return SIZEOF; }
 
     /** @return the value of the {@code direct_spatial_mv_pred_flag} field. */
-    @NativeType("uint32_t")
-    public boolean direct_spatial_mv_pred_flag() { return ndirect_spatial_mv_pred_flag(address()) != 0; }
+    public @NativeType("uint32_t") boolean direct_spatial_mv_pred_flag() { return ndirect_spatial_mv_pred_flag(address()) != 0; }
     /** @return the value of the {@code num_ref_idx_active_override_flag} field. */
-    @NativeType("uint32_t")
-    public boolean num_ref_idx_active_override_flag() { return nnum_ref_idx_active_override_flag(address()) != 0; }
+    public @NativeType("uint32_t") boolean num_ref_idx_active_override_flag() { return nnum_ref_idx_active_override_flag(address()) != 0; }
 
     /** Sets the specified value to the {@code direct_spatial_mv_pred_flag} field. */
     public StdVideoEncodeH264SliceHeaderFlags direct_spatial_mv_pred_flag(@NativeType("uint32_t") boolean value) { ndirect_spatial_mv_pred_flag(address(), value ? 1 : 0); return this; }
@@ -87,7 +85,6 @@ public class StdVideoEncodeH264SliceHeaderFlags extends Struct<StdVideoEncodeH26
     ) {
         direct_spatial_mv_pred_flag(direct_spatial_mv_pred_flag);
         num_ref_idx_active_override_flag(num_ref_idx_active_override_flag);
-
         return this;
     }
 
@@ -117,7 +114,7 @@ public class StdVideoEncodeH264SliceHeaderFlags extends Struct<StdVideoEncodeH26
 
     /** Returns a new {@code StdVideoEncodeH264SliceHeaderFlags} instance allocated with {@link BufferUtils}. */
     public static StdVideoEncodeH264SliceHeaderFlags create() {
-        ByteBuffer container = BufferUtils.createByteBuffer(SIZEOF);
+        var container = BufferUtils.createByteBuffer(SIZEOF);
         return new StdVideoEncodeH264SliceHeaderFlags(memAddress(container), container);
     }
 
@@ -155,7 +152,7 @@ public class StdVideoEncodeH264SliceHeaderFlags extends Struct<StdVideoEncodeH26
      * @param capacity the buffer capacity
      */
     public static StdVideoEncodeH264SliceHeaderFlags.Buffer create(int capacity) {
-        ByteBuffer container = __create(capacity, SIZEOF);
+        var container = __create(capacity, SIZEOF);
         return new Buffer(memAddress(container), container, -1, 0, capacity, capacity);
     }
 
@@ -215,9 +212,9 @@ public class StdVideoEncodeH264SliceHeaderFlags extends Struct<StdVideoEncodeH26
     // -----------------------------------
 
     static int nbitfield0(long struct) { return memGetInt(struct + StdVideoEncodeH264SliceHeaderFlags.BITFIELD0); }
-    /** Unsafe version of {@link #direct_spatial_mv_pred_flag}. */
+    /** Unsafe version of {@link #direct_spatial_mv_pred_flag() direct_spatial_mv_pred_flag}. */
     public static int ndirect_spatial_mv_pred_flag(long struct) { return nbitfield0(struct) & 0x00_00_00_01; }
-    /** Unsafe version of {@link #num_ref_idx_active_override_flag}. */
+    /** Unsafe version of {@link #num_ref_idx_active_override_flag() num_ref_idx_active_override_flag}. */
     public static int nnum_ref_idx_active_override_flag(long struct) { return (nbitfield0(struct) & 0x00_00_00_02) >>> 1; }
     static int nreserved(long struct) { return nbitfield0(struct) >>> 2; }
 
@@ -272,11 +269,9 @@ public class StdVideoEncodeH264SliceHeaderFlags extends Struct<StdVideoEncodeH26
         }
 
         /** @return the value of the {@code direct_spatial_mv_pred_flag} field. */
-        @NativeType("uint32_t")
-        public boolean direct_spatial_mv_pred_flag() { return StdVideoEncodeH264SliceHeaderFlags.ndirect_spatial_mv_pred_flag(address()) != 0; }
+        public @NativeType("uint32_t") boolean direct_spatial_mv_pred_flag() { return StdVideoEncodeH264SliceHeaderFlags.ndirect_spatial_mv_pred_flag(address()) != 0; }
         /** @return the value of the {@code num_ref_idx_active_override_flag} field. */
-        @NativeType("uint32_t")
-        public boolean num_ref_idx_active_override_flag() { return StdVideoEncodeH264SliceHeaderFlags.nnum_ref_idx_active_override_flag(address()) != 0; }
+        public @NativeType("uint32_t") boolean num_ref_idx_active_override_flag() { return StdVideoEncodeH264SliceHeaderFlags.nnum_ref_idx_active_override_flag(address()) != 0; }
 
         /** Sets the specified value to the {@code direct_spatial_mv_pred_flag} field. */
         public StdVideoEncodeH264SliceHeaderFlags.Buffer direct_spatial_mv_pred_flag(@NativeType("uint32_t") boolean value) { StdVideoEncodeH264SliceHeaderFlags.ndirect_spatial_mv_pred_flag(address(), value ? 1 : 0); return this; }

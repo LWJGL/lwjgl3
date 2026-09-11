@@ -13,7 +13,6 @@ import org.lwjgl.*;
 import org.lwjgl.system.*;
 
 import static org.lwjgl.system.MemoryUtil.*;
-import static org.lwjgl.system.MemoryStack.*;
 
 /**
  * <pre>{@code
@@ -67,7 +66,6 @@ public class VkPhysicalDeviceIndexTypeUint8FeaturesKHR extends VkPhysicalDeviceI
         sType(sType);
         pNext(pNext);
         indexTypeUint8(indexTypeUint8);
-
         return this;
     }
 
@@ -97,7 +95,7 @@ public class VkPhysicalDeviceIndexTypeUint8FeaturesKHR extends VkPhysicalDeviceI
 
     /** Returns a new {@code VkPhysicalDeviceIndexTypeUint8FeaturesKHR} instance allocated with {@link BufferUtils}. */
     public static VkPhysicalDeviceIndexTypeUint8FeaturesKHR create() {
-        ByteBuffer container = BufferUtils.createByteBuffer(SIZEOF);
+        var container = BufferUtils.createByteBuffer(SIZEOF);
         return new VkPhysicalDeviceIndexTypeUint8FeaturesKHR(memAddress(container), container);
     }
 
@@ -135,7 +133,7 @@ public class VkPhysicalDeviceIndexTypeUint8FeaturesKHR extends VkPhysicalDeviceI
      * @param capacity the buffer capacity
      */
     public static VkPhysicalDeviceIndexTypeUint8FeaturesKHR.Buffer create(int capacity) {
-        ByteBuffer container = __create(capacity, SIZEOF);
+        var container = __create(capacity, SIZEOF);
         return new Buffer(memAddress(container), container, -1, 0, capacity, capacity);
     }
 

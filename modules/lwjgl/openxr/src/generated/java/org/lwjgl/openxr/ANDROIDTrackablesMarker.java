@@ -5,12 +5,23 @@
  */
 package org.lwjgl.openxr;
 
+import java.lang.foreign.*;
+
 import org.lwjgl.system.*;
+import org.lwjgl.system.ffm.*;
 
 import static org.lwjgl.system.Checks.*;
-import static org.lwjgl.system.JNI.*;
+import static org.lwjgl.system.ffm.FFM.*;
 
 public class ANDROIDTrackablesMarker {
+
+    public static final Binding $ = ffmGenerate(Binding.class, XR.LIBRARY_CONFIG);
+
+    @FFMFunctionAddress
+    @FFMPrefix("xr")
+    public interface Binding {
+        int GetTrackableMarkerANDROID(MemorySegment __functionAddress, @FFMPointer long tracker, @FFMPointer long getInfo, @FFMPointer long markerOutput);
+    }
 
     public static final int XR_ANDROID_trackables_marker_SPEC_VERSION = 1;
 
@@ -57,17 +68,15 @@ public class ANDROIDTrackablesMarker {
 
     /** {@code XrResult xrGetTrackableMarkerANDROID(XrTrackableTrackerANDROID tracker, XrTrackableGetInfoANDROID const * getInfo, XrTrackableMarkerANDROID * markerOutput)} */
     public static int nxrGetTrackableMarkerANDROID(XrTrackableTrackerANDROID tracker, long getInfo, long markerOutput) {
-        long __functionAddress = tracker.getCapabilities().xrGetTrackableMarkerANDROID;
+        var __functionAddress = tracker.capabilities().xrGetTrackableMarkerANDROID;
         if (CHECKS) {
-            check(__functionAddress);
             XrTrackableGetInfoANDROID.validate(getInfo);
         }
-        return callPPPI(tracker.address(), getInfo, markerOutput, __functionAddress);
+        return $.GetTrackableMarkerANDROID(__functionAddress, tracker.address(), getInfo, markerOutput);
     }
 
     /** {@code XrResult xrGetTrackableMarkerANDROID(XrTrackableTrackerANDROID tracker, XrTrackableGetInfoANDROID const * getInfo, XrTrackableMarkerANDROID * markerOutput)} */
-    @NativeType("XrResult")
-    public static int xrGetTrackableMarkerANDROID(XrTrackableTrackerANDROID tracker, @NativeType("XrTrackableGetInfoANDROID const *") XrTrackableGetInfoANDROID getInfo, @NativeType("XrTrackableMarkerANDROID *") XrTrackableMarkerANDROID markerOutput) {
+    public static @NativeType("XrResult") int xrGetTrackableMarkerANDROID(XrTrackableTrackerANDROID tracker, @NativeType("XrTrackableGetInfoANDROID const *") XrTrackableGetInfoANDROID getInfo, @NativeType("XrTrackableMarkerANDROID *") XrTrackableMarkerANDROID markerOutput) {
         return nxrGetTrackableMarkerANDROID(tracker, getInfo.address(), markerOutput.address());
     }
 

@@ -5,15 +5,27 @@
  */
 package org.lwjgl.openxr;
 
-import org.lwjgl.*;
+import java.lang.foreign.*;
 
+import org.lwjgl.*;
 import org.lwjgl.system.*;
+import org.lwjgl.system.ffm.*;
 
 import static org.lwjgl.system.Checks.*;
-import static org.lwjgl.system.JNI.*;
 import static org.lwjgl.system.MemoryUtil.*;
+import static org.lwjgl.system.ffm.FFM.*;
 
 public class EXTHandTracking {
+
+    public static final Binding $ = ffmGenerate(Binding.class, XR.LIBRARY_CONFIG);
+
+    @FFMFunctionAddress
+    @FFMPrefix("xr")
+    public interface Binding {
+        int CreateHandTrackerEXT(MemorySegment __functionAddress, @FFMPointer long session, @FFMPointer long createInfo, @FFMPointer long handTracker);
+        int DestroyHandTrackerEXT(MemorySegment __functionAddress, @FFMPointer long handTracker);
+        int LocateHandJointsEXT(MemorySegment __functionAddress, @FFMPointer long handTracker, @FFMPointer long locateInfo, @FFMPointer long locations);
+    }
 
     public static final int XR_EXT_hand_tracking_SPEC_VERSION = 4;
 
@@ -72,16 +84,12 @@ public class EXTHandTracking {
 
     /** {@code XrResult xrCreateHandTrackerEXT(XrSession session, XrHandTrackerCreateInfoEXT const * createInfo, XrHandTrackerEXT * handTracker)} */
     public static int nxrCreateHandTrackerEXT(XrSession session, long createInfo, long handTracker) {
-        long __functionAddress = session.getCapabilities().xrCreateHandTrackerEXT;
-        if (CHECKS) {
-            check(__functionAddress);
-        }
-        return callPPPI(session.address(), createInfo, handTracker, __functionAddress);
+        var __functionAddress = session.capabilities().xrCreateHandTrackerEXT;
+        return $.CreateHandTrackerEXT(__functionAddress, session.address(), createInfo, handTracker);
     }
 
     /** {@code XrResult xrCreateHandTrackerEXT(XrSession session, XrHandTrackerCreateInfoEXT const * createInfo, XrHandTrackerEXT * handTracker)} */
-    @NativeType("XrResult")
-    public static int xrCreateHandTrackerEXT(XrSession session, @NativeType("XrHandTrackerCreateInfoEXT const *") XrHandTrackerCreateInfoEXT createInfo, @NativeType("XrHandTrackerEXT *") PointerBuffer handTracker) {
+    public static @NativeType("XrResult") int xrCreateHandTrackerEXT(XrSession session, @NativeType("XrHandTrackerCreateInfoEXT const *") XrHandTrackerCreateInfoEXT createInfo, @NativeType("XrHandTrackerEXT *") PointerBuffer handTracker) {
         if (CHECKS) {
             check(handTracker, 1);
         }
@@ -91,30 +99,24 @@ public class EXTHandTracking {
     // --- [ xrDestroyHandTrackerEXT ] ---
 
     /** {@code XrResult xrDestroyHandTrackerEXT(XrHandTrackerEXT handTracker)} */
-    @NativeType("XrResult")
-    public static int xrDestroyHandTrackerEXT(XrHandTrackerEXT handTracker) {
-        long __functionAddress = handTracker.getCapabilities().xrDestroyHandTrackerEXT;
-        if (CHECKS) {
-            check(__functionAddress);
-        }
-        return callPI(handTracker.address(), __functionAddress);
+    public static @NativeType("XrResult") int xrDestroyHandTrackerEXT(XrHandTrackerEXT handTracker) {
+        var __functionAddress = handTracker.capabilities().xrDestroyHandTrackerEXT;
+        return $.DestroyHandTrackerEXT(__functionAddress, handTracker.address());
     }
 
     // --- [ xrLocateHandJointsEXT ] ---
 
     /** {@code XrResult xrLocateHandJointsEXT(XrHandTrackerEXT handTracker, XrHandJointsLocateInfoEXT const * locateInfo, XrHandJointLocationsEXT * locations)} */
     public static int nxrLocateHandJointsEXT(XrHandTrackerEXT handTracker, long locateInfo, long locations) {
-        long __functionAddress = handTracker.getCapabilities().xrLocateHandJointsEXT;
+        var __functionAddress = handTracker.capabilities().xrLocateHandJointsEXT;
         if (CHECKS) {
-            check(__functionAddress);
             XrHandJointsLocateInfoEXT.validate(locateInfo);
         }
-        return callPPPI(handTracker.address(), locateInfo, locations, __functionAddress);
+        return $.LocateHandJointsEXT(__functionAddress, handTracker.address(), locateInfo, locations);
     }
 
     /** {@code XrResult xrLocateHandJointsEXT(XrHandTrackerEXT handTracker, XrHandJointsLocateInfoEXT const * locateInfo, XrHandJointLocationsEXT * locations)} */
-    @NativeType("XrResult")
-    public static int xrLocateHandJointsEXT(XrHandTrackerEXT handTracker, @NativeType("XrHandJointsLocateInfoEXT const *") XrHandJointsLocateInfoEXT locateInfo, @NativeType("XrHandJointLocationsEXT *") XrHandJointLocationsEXT locations) {
+    public static @NativeType("XrResult") int xrLocateHandJointsEXT(XrHandTrackerEXT handTracker, @NativeType("XrHandJointsLocateInfoEXT const *") XrHandJointsLocateInfoEXT locateInfo, @NativeType("XrHandJointLocationsEXT *") XrHandJointLocationsEXT locations) {
         return nxrLocateHandJointsEXT(handTracker, locateInfo.address(), locations.address());
     }
 

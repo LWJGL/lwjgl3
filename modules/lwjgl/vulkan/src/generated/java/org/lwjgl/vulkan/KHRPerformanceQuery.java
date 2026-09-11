@@ -7,15 +7,28 @@ package org.lwjgl.vulkan;
 
 import org.jspecify.annotations.*;
 
+import java.lang.foreign.*;
 import java.nio.*;
 
 import org.lwjgl.system.*;
+import org.lwjgl.system.ffm.*;
 
 import static org.lwjgl.system.Checks.*;
-import static org.lwjgl.system.JNI.*;
 import static org.lwjgl.system.MemoryUtil.*;
+import static org.lwjgl.system.ffm.FFM.*;
 
 public class KHRPerformanceQuery {
+
+    public static final Binding $ = ffmGenerate(Binding.class, VK.LIBRARY_CONFIG);
+
+    @FFMFunctionAddress
+    @FFMPrefix("vk")
+    public interface Binding {
+        int EnumeratePhysicalDeviceQueueFamilyPerformanceQueryCountersKHR(MemorySegment __functionAddress, @FFMPointer long physicalDevice, @FFMUnsigned int queueFamilyIndex, @FFMPointer long pCounterCount, @FFMNullable @FFMPointer long pCounters, @FFMNullable @FFMPointer long pCounterDescriptions);
+        void GetPhysicalDeviceQueueFamilyPerformanceQueryPassesKHR(MemorySegment __functionAddress, @FFMPointer long physicalDevice, @FFMPointer long pPerformanceQueryCreateInfo, @FFMPointer long pNumPasses);
+        int AcquireProfilingLockKHR(MemorySegment __functionAddress, @FFMPointer long device, @FFMPointer long pInfo);
+        void ReleaseProfilingLockKHR(MemorySegment __functionAddress, @FFMPointer long device);
+    }
 
     public static final int VK_KHR_PERFORMANCE_QUERY_SPEC_VERSION = 1;
 
@@ -75,16 +88,12 @@ public class KHRPerformanceQuery {
 
     /** {@code VkResult vkEnumeratePhysicalDeviceQueueFamilyPerformanceQueryCountersKHR(VkPhysicalDevice physicalDevice, uint32_t queueFamilyIndex, uint32_t * pCounterCount, VkPerformanceCounterKHR * pCounters, VkPerformanceCounterDescriptionKHR * pCounterDescriptions)} */
     public static int nvkEnumeratePhysicalDeviceQueueFamilyPerformanceQueryCountersKHR(VkPhysicalDevice physicalDevice, int queueFamilyIndex, long pCounterCount, long pCounters, long pCounterDescriptions) {
-        long __functionAddress = physicalDevice.getCapabilities().vkEnumeratePhysicalDeviceQueueFamilyPerformanceQueryCountersKHR;
-        if (CHECKS) {
-            check(__functionAddress);
-        }
-        return callPPPPI(physicalDevice.address(), queueFamilyIndex, pCounterCount, pCounters, pCounterDescriptions, __functionAddress);
+        var __functionAddress = physicalDevice.capabilities().vkEnumeratePhysicalDeviceQueueFamilyPerformanceQueryCountersKHR;
+        return $.EnumeratePhysicalDeviceQueueFamilyPerformanceQueryCountersKHR(__functionAddress, physicalDevice.address(), queueFamilyIndex, pCounterCount, pCounters, pCounterDescriptions);
     }
 
     /** {@code VkResult vkEnumeratePhysicalDeviceQueueFamilyPerformanceQueryCountersKHR(VkPhysicalDevice physicalDevice, uint32_t queueFamilyIndex, uint32_t * pCounterCount, VkPerformanceCounterKHR * pCounters, VkPerformanceCounterDescriptionKHR * pCounterDescriptions)} */
-    @NativeType("VkResult")
-    public static int vkEnumeratePhysicalDeviceQueueFamilyPerformanceQueryCountersKHR(VkPhysicalDevice physicalDevice, @NativeType("uint32_t") int queueFamilyIndex, @NativeType("uint32_t *") IntBuffer pCounterCount, @NativeType("VkPerformanceCounterKHR *") VkPerformanceCounterKHR.@Nullable Buffer pCounters, @NativeType("VkPerformanceCounterDescriptionKHR *") VkPerformanceCounterDescriptionKHR.@Nullable Buffer pCounterDescriptions) {
+    public static @NativeType("VkResult") int vkEnumeratePhysicalDeviceQueueFamilyPerformanceQueryCountersKHR(VkPhysicalDevice physicalDevice, @NativeType("uint32_t") int queueFamilyIndex, @NativeType("uint32_t *") IntBuffer pCounterCount, @NativeType("VkPerformanceCounterKHR *") VkPerformanceCounterKHR.@Nullable Buffer pCounters, @NativeType("VkPerformanceCounterDescriptionKHR *") VkPerformanceCounterDescriptionKHR.@Nullable Buffer pCounterDescriptions) {
         if (CHECKS) {
             check(pCounterCount, 1);
             checkSafe(pCounters, pCounterCount.get(pCounterCount.position()));
@@ -97,12 +106,11 @@ public class KHRPerformanceQuery {
 
     /** {@code void vkGetPhysicalDeviceQueueFamilyPerformanceQueryPassesKHR(VkPhysicalDevice physicalDevice, VkQueryPoolPerformanceCreateInfoKHR const * pPerformanceQueryCreateInfo, uint32_t * pNumPasses)} */
     public static void nvkGetPhysicalDeviceQueueFamilyPerformanceQueryPassesKHR(VkPhysicalDevice physicalDevice, long pPerformanceQueryCreateInfo, long pNumPasses) {
-        long __functionAddress = physicalDevice.getCapabilities().vkGetPhysicalDeviceQueueFamilyPerformanceQueryPassesKHR;
+        var __functionAddress = physicalDevice.capabilities().vkGetPhysicalDeviceQueueFamilyPerformanceQueryPassesKHR;
         if (CHECKS) {
-            check(__functionAddress);
             VkQueryPoolPerformanceCreateInfoKHR.validate(pPerformanceQueryCreateInfo);
         }
-        callPPPV(physicalDevice.address(), pPerformanceQueryCreateInfo, pNumPasses, __functionAddress);
+        $.GetPhysicalDeviceQueueFamilyPerformanceQueryPassesKHR(__functionAddress, physicalDevice.address(), pPerformanceQueryCreateInfo, pNumPasses);
     }
 
     /** {@code void vkGetPhysicalDeviceQueueFamilyPerformanceQueryPassesKHR(VkPhysicalDevice physicalDevice, VkQueryPoolPerformanceCreateInfoKHR const * pPerformanceQueryCreateInfo, uint32_t * pNumPasses)} */
@@ -117,16 +125,12 @@ public class KHRPerformanceQuery {
 
     /** {@code VkResult vkAcquireProfilingLockKHR(VkDevice device, VkAcquireProfilingLockInfoKHR const * pInfo)} */
     public static int nvkAcquireProfilingLockKHR(VkDevice device, long pInfo) {
-        long __functionAddress = device.getCapabilities().vkAcquireProfilingLockKHR;
-        if (CHECKS) {
-            check(__functionAddress);
-        }
-        return callPPI(device.address(), pInfo, __functionAddress);
+        var __functionAddress = device.capabilities().vkAcquireProfilingLockKHR;
+        return $.AcquireProfilingLockKHR(__functionAddress, device.address(), pInfo);
     }
 
     /** {@code VkResult vkAcquireProfilingLockKHR(VkDevice device, VkAcquireProfilingLockInfoKHR const * pInfo)} */
-    @NativeType("VkResult")
-    public static int vkAcquireProfilingLockKHR(VkDevice device, @NativeType("VkAcquireProfilingLockInfoKHR const *") VkAcquireProfilingLockInfoKHR pInfo) {
+    public static @NativeType("VkResult") int vkAcquireProfilingLockKHR(VkDevice device, @NativeType("VkAcquireProfilingLockInfoKHR const *") VkAcquireProfilingLockInfoKHR pInfo) {
         return nvkAcquireProfilingLockKHR(device, pInfo.address());
     }
 
@@ -134,35 +138,8 @@ public class KHRPerformanceQuery {
 
     /** {@code void vkReleaseProfilingLockKHR(VkDevice device)} */
     public static void vkReleaseProfilingLockKHR(VkDevice device) {
-        long __functionAddress = device.getCapabilities().vkReleaseProfilingLockKHR;
-        if (CHECKS) {
-            check(__functionAddress);
-        }
-        callPV(device.address(), __functionAddress);
-    }
-
-    /** {@code VkResult vkEnumeratePhysicalDeviceQueueFamilyPerformanceQueryCountersKHR(VkPhysicalDevice physicalDevice, uint32_t queueFamilyIndex, uint32_t * pCounterCount, VkPerformanceCounterKHR * pCounters, VkPerformanceCounterDescriptionKHR * pCounterDescriptions)} */
-    @NativeType("VkResult")
-    public static int vkEnumeratePhysicalDeviceQueueFamilyPerformanceQueryCountersKHR(VkPhysicalDevice physicalDevice, @NativeType("uint32_t") int queueFamilyIndex, @NativeType("uint32_t *") int[] pCounterCount, @NativeType("VkPerformanceCounterKHR *") VkPerformanceCounterKHR.@Nullable Buffer pCounters, @NativeType("VkPerformanceCounterDescriptionKHR *") VkPerformanceCounterDescriptionKHR.@Nullable Buffer pCounterDescriptions) {
-        long __functionAddress = physicalDevice.getCapabilities().vkEnumeratePhysicalDeviceQueueFamilyPerformanceQueryCountersKHR;
-        if (CHECKS) {
-            check(__functionAddress);
-            check(pCounterCount, 1);
-            checkSafe(pCounters, pCounterCount[0]);
-            checkSafe(pCounterDescriptions, pCounterCount[0]);
-        }
-        return callPPPPI(physicalDevice.address(), queueFamilyIndex, pCounterCount, memAddressSafe(pCounters), memAddressSafe(pCounterDescriptions), __functionAddress);
-    }
-
-    /** {@code void vkGetPhysicalDeviceQueueFamilyPerformanceQueryPassesKHR(VkPhysicalDevice physicalDevice, VkQueryPoolPerformanceCreateInfoKHR const * pPerformanceQueryCreateInfo, uint32_t * pNumPasses)} */
-    public static void vkGetPhysicalDeviceQueueFamilyPerformanceQueryPassesKHR(VkPhysicalDevice physicalDevice, @NativeType("VkQueryPoolPerformanceCreateInfoKHR const *") VkQueryPoolPerformanceCreateInfoKHR pPerformanceQueryCreateInfo, @NativeType("uint32_t *") int[] pNumPasses) {
-        long __functionAddress = physicalDevice.getCapabilities().vkGetPhysicalDeviceQueueFamilyPerformanceQueryPassesKHR;
-        if (CHECKS) {
-            check(__functionAddress);
-            check(pNumPasses, 1);
-            VkQueryPoolPerformanceCreateInfoKHR.validate(pPerformanceQueryCreateInfo.address());
-        }
-        callPPPV(physicalDevice.address(), pPerformanceQueryCreateInfo.address(), pNumPasses, __functionAddress);
+        var __functionAddress = device.capabilities().vkReleaseProfilingLockKHR;
+        $.ReleaseProfilingLockKHR(__functionAddress, device.address());
     }
 
 }

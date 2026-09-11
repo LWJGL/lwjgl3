@@ -53,7 +53,7 @@ public class hwloc_bridge_attr_s extends Struct<hwloc_bridge_attr_s> {
         DEPTH;
 
     static {
-        Layout layout = __struct(
+        var layout = __struct(
             __union(
                 __member(hwloc_pcidev_attr_s.SIZEOF, hwloc_pcidev_attr_s.ALIGNOF)
             ),
@@ -100,7 +100,8 @@ public class hwloc_bridge_attr_s extends Struct<hwloc_bridge_attr_s> {
      * <p>The created instance holds a strong reference to the container object.</p>
      */
     public hwloc_bridge_attr_s(ByteBuffer container) {
-        super(memAddress(container), __checkContainer(container, SIZEOF));
+        __checkContainer(container, SIZEOF);
+        super(memAddress(container), container);
     }
 
     @Override
@@ -109,23 +110,17 @@ public class hwloc_bridge_attr_s extends Struct<hwloc_bridge_attr_s> {
     /** @return a {@link hwloc_pcidev_attr_s} view of the {@code upstream.pci} field. */
     public hwloc_pcidev_attr_s upstream_pci() { return nupstream_pci(address()); }
     /** @return the value of the {@code upstream_type} field. */
-    @NativeType("hwloc_obj_bridge_type_t")
-    public int upstream_type() { return nupstream_type(address()); }
+    public @NativeType("hwloc_obj_bridge_type_t") int upstream_type() { return nupstream_type(address()); }
     /** @return the value of the {@code downstream.pci.domain} field. */
-    @NativeType("unsigned int")
-    public int downstream_pci_domain() { return ndownstream_pci_domain(address()); }
+    public @NativeType("unsigned int") int downstream_pci_domain() { return ndownstream_pci_domain(address()); }
     /** @return the value of the {@code downstream.pci.secondary_bus} field. */
-    @NativeType("unsigned char")
-    public byte downstream_pci_secondary_bus() { return ndownstream_pci_secondary_bus(address()); }
+    public @NativeType("unsigned char") byte downstream_pci_secondary_bus() { return ndownstream_pci_secondary_bus(address()); }
     /** @return the value of the {@code downstream.pci.subordinate_bus} field. */
-    @NativeType("unsigned char")
-    public byte downstream_pci_subordinate_bus() { return ndownstream_pci_subordinate_bus(address()); }
+    public @NativeType("unsigned char") byte downstream_pci_subordinate_bus() { return ndownstream_pci_subordinate_bus(address()); }
     /** @return the value of the {@code downstream_type} field. */
-    @NativeType("hwloc_obj_bridge_type_t")
-    public int downstream_type() { return ndownstream_type(address()); }
+    public @NativeType("hwloc_obj_bridge_type_t") int downstream_type() { return ndownstream_type(address()); }
     /** @return the value of the {@code depth} field. */
-    @NativeType("unsigned")
-    public int depth() { return ndepth(address()); }
+    public @NativeType("unsigned") int depth() { return ndepth(address()); }
 
     // -----------------------------------
 
@@ -156,19 +151,19 @@ public class hwloc_bridge_attr_s extends Struct<hwloc_bridge_attr_s> {
 
     // -----------------------------------
 
-    /** Unsafe version of {@link #upstream_pci}. */
+    /** Unsafe version of {@link #upstream_pci() upstream_pci}. */
     public static hwloc_pcidev_attr_s nupstream_pci(long struct) { return hwloc_pcidev_attr_s.create(struct + hwloc_bridge_attr_s.UPSTREAM_PCI); }
-    /** Unsafe version of {@link #upstream_type}. */
+    /** Unsafe version of {@link #upstream_type() upstream_type}. */
     public static int nupstream_type(long struct) { return memGetInt(struct + hwloc_bridge_attr_s.UPSTREAM_TYPE); }
-    /** Unsafe version of {@link #downstream_pci_domain}. */
+    /** Unsafe version of {@link #downstream_pci_domain() downstream_pci_domain}. */
     public static int ndownstream_pci_domain(long struct) { return memGetInt(struct + hwloc_bridge_attr_s.DOWNSTREAM_PCI_DOMAIN); }
-    /** Unsafe version of {@link #downstream_pci_secondary_bus}. */
+    /** Unsafe version of {@link #downstream_pci_secondary_bus() downstream_pci_secondary_bus}. */
     public static byte ndownstream_pci_secondary_bus(long struct) { return memGetByte(struct + hwloc_bridge_attr_s.DOWNSTREAM_PCI_SECONDARY_BUS); }
-    /** Unsafe version of {@link #downstream_pci_subordinate_bus}. */
+    /** Unsafe version of {@link #downstream_pci_subordinate_bus() downstream_pci_subordinate_bus}. */
     public static byte ndownstream_pci_subordinate_bus(long struct) { return memGetByte(struct + hwloc_bridge_attr_s.DOWNSTREAM_PCI_SUBORDINATE_BUS); }
-    /** Unsafe version of {@link #downstream_type}. */
+    /** Unsafe version of {@link #downstream_type() downstream_type}. */
     public static int ndownstream_type(long struct) { return memGetInt(struct + hwloc_bridge_attr_s.DOWNSTREAM_TYPE); }
-    /** Unsafe version of {@link #depth}. */
+    /** Unsafe version of {@link #depth() depth}. */
     public static int ndepth(long struct) { return memGetInt(struct + hwloc_bridge_attr_s.DEPTH); }
 
     // -----------------------------------
@@ -217,23 +212,17 @@ public class hwloc_bridge_attr_s extends Struct<hwloc_bridge_attr_s> {
         /** @return a {@link hwloc_pcidev_attr_s} view of the {@code upstream.pci} field. */
         public hwloc_pcidev_attr_s upstream_pci() { return hwloc_bridge_attr_s.nupstream_pci(address()); }
         /** @return the value of the {@code upstream_type} field. */
-        @NativeType("hwloc_obj_bridge_type_t")
-        public int upstream_type() { return hwloc_bridge_attr_s.nupstream_type(address()); }
+        public @NativeType("hwloc_obj_bridge_type_t") int upstream_type() { return hwloc_bridge_attr_s.nupstream_type(address()); }
         /** @return the value of the {@code downstream.pci.domain} field. */
-        @NativeType("unsigned int")
-        public int downstream_pci_domain() { return hwloc_bridge_attr_s.ndownstream_pci_domain(address()); }
+        public @NativeType("unsigned int") int downstream_pci_domain() { return hwloc_bridge_attr_s.ndownstream_pci_domain(address()); }
         /** @return the value of the {@code downstream.pci.secondary_bus} field. */
-        @NativeType("unsigned char")
-        public byte downstream_pci_secondary_bus() { return hwloc_bridge_attr_s.ndownstream_pci_secondary_bus(address()); }
+        public @NativeType("unsigned char") byte downstream_pci_secondary_bus() { return hwloc_bridge_attr_s.ndownstream_pci_secondary_bus(address()); }
         /** @return the value of the {@code downstream.pci.subordinate_bus} field. */
-        @NativeType("unsigned char")
-        public byte downstream_pci_subordinate_bus() { return hwloc_bridge_attr_s.ndownstream_pci_subordinate_bus(address()); }
+        public @NativeType("unsigned char") byte downstream_pci_subordinate_bus() { return hwloc_bridge_attr_s.ndownstream_pci_subordinate_bus(address()); }
         /** @return the value of the {@code downstream_type} field. */
-        @NativeType("hwloc_obj_bridge_type_t")
-        public int downstream_type() { return hwloc_bridge_attr_s.ndownstream_type(address()); }
+        public @NativeType("hwloc_obj_bridge_type_t") int downstream_type() { return hwloc_bridge_attr_s.ndownstream_type(address()); }
         /** @return the value of the {@code depth} field. */
-        @NativeType("unsigned")
-        public int depth() { return hwloc_bridge_attr_s.ndepth(address()); }
+        public @NativeType("unsigned") int depth() { return hwloc_bridge_attr_s.ndepth(address()); }
 
     }
 

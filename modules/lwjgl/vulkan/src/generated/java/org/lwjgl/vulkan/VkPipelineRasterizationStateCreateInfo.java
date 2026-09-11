@@ -13,7 +13,6 @@ import org.lwjgl.*;
 import org.lwjgl.system.*;
 
 import static org.lwjgl.system.MemoryUtil.*;
-import static org.lwjgl.system.MemoryStack.*;
 
 /**
  * <pre>{@code
@@ -58,7 +57,7 @@ public class VkPipelineRasterizationStateCreateInfo extends Struct<VkPipelineRas
         LINEWIDTH;
 
     static {
-        Layout layout = __struct(
+        var layout = __struct(
             __member(4),
             __member(POINTER_SIZE),
             __member(4),
@@ -108,39 +107,31 @@ public class VkPipelineRasterizationStateCreateInfo extends Struct<VkPipelineRas
      * <p>The created instance holds a strong reference to the container object.</p>
      */
     public VkPipelineRasterizationStateCreateInfo(ByteBuffer container) {
-        super(memAddress(container), __checkContainer(container, SIZEOF));
+        __checkContainer(container, SIZEOF);
+        super(memAddress(container), container);
     }
 
     @Override
     public int sizeof() { return SIZEOF; }
 
     /** @return the value of the {@code sType} field. */
-    @NativeType("VkStructureType")
-    public int sType() { return nsType(address()); }
+    public @NativeType("VkStructureType") int sType() { return nsType(address()); }
     /** @return the value of the {@code pNext} field. */
-    @NativeType("void const *")
-    public long pNext() { return npNext(address()); }
+    public @NativeType("void const *") long pNext() { return npNext(address()); }
     /** @return the value of the {@code flags} field. */
-    @NativeType("VkPipelineRasterizationStateCreateFlags")
-    public int flags() { return nflags(address()); }
+    public @NativeType("VkPipelineRasterizationStateCreateFlags") int flags() { return nflags(address()); }
     /** @return the value of the {@code depthClampEnable} field. */
-    @NativeType("VkBool32")
-    public boolean depthClampEnable() { return ndepthClampEnable(address()) != 0; }
+    public @NativeType("VkBool32") boolean depthClampEnable() { return ndepthClampEnable(address()) != 0; }
     /** @return the value of the {@code rasterizerDiscardEnable} field. */
-    @NativeType("VkBool32")
-    public boolean rasterizerDiscardEnable() { return nrasterizerDiscardEnable(address()) != 0; }
+    public @NativeType("VkBool32") boolean rasterizerDiscardEnable() { return nrasterizerDiscardEnable(address()) != 0; }
     /** @return the value of the {@code polygonMode} field. */
-    @NativeType("VkPolygonMode")
-    public int polygonMode() { return npolygonMode(address()); }
+    public @NativeType("VkPolygonMode") int polygonMode() { return npolygonMode(address()); }
     /** @return the value of the {@code cullMode} field. */
-    @NativeType("VkCullModeFlags")
-    public int cullMode() { return ncullMode(address()); }
+    public @NativeType("VkCullModeFlags") int cullMode() { return ncullMode(address()); }
     /** @return the value of the {@code frontFace} field. */
-    @NativeType("VkFrontFace")
-    public int frontFace() { return nfrontFace(address()); }
+    public @NativeType("VkFrontFace") int frontFace() { return nfrontFace(address()); }
     /** @return the value of the {@code depthBiasEnable} field. */
-    @NativeType("VkBool32")
-    public boolean depthBiasEnable() { return ndepthBiasEnable(address()) != 0; }
+    public @NativeType("VkBool32") boolean depthBiasEnable() { return ndepthBiasEnable(address()) != 0; }
     /** @return the value of the {@code depthBiasConstantFactor} field. */
     public float depthBiasConstantFactor() { return ndepthBiasConstantFactor(address()); }
     /** @return the value of the {@code depthBiasClamp} field. */
@@ -226,7 +217,6 @@ public class VkPipelineRasterizationStateCreateInfo extends Struct<VkPipelineRas
         depthBiasClamp(depthBiasClamp);
         depthBiasSlopeFactor(depthBiasSlopeFactor);
         lineWidth(lineWidth);
-
         return this;
     }
 
@@ -256,7 +246,7 @@ public class VkPipelineRasterizationStateCreateInfo extends Struct<VkPipelineRas
 
     /** Returns a new {@code VkPipelineRasterizationStateCreateInfo} instance allocated with {@link BufferUtils}. */
     public static VkPipelineRasterizationStateCreateInfo create() {
-        ByteBuffer container = BufferUtils.createByteBuffer(SIZEOF);
+        var container = BufferUtils.createByteBuffer(SIZEOF);
         return new VkPipelineRasterizationStateCreateInfo(memAddress(container), container);
     }
 
@@ -294,7 +284,7 @@ public class VkPipelineRasterizationStateCreateInfo extends Struct<VkPipelineRas
      * @param capacity the buffer capacity
      */
     public static VkPipelineRasterizationStateCreateInfo.Buffer create(int capacity) {
-        ByteBuffer container = __create(capacity, SIZEOF);
+        var container = __create(capacity, SIZEOF);
         return new Buffer(memAddress(container), container, -1, 0, capacity, capacity);
     }
 
@@ -353,31 +343,31 @@ public class VkPipelineRasterizationStateCreateInfo extends Struct<VkPipelineRas
 
     // -----------------------------------
 
-    /** Unsafe version of {@link #sType}. */
+    /** Unsafe version of {@link #sType() sType}. */
     public static int nsType(long struct) { return memGetInt(struct + VkPipelineRasterizationStateCreateInfo.STYPE); }
-    /** Unsafe version of {@link #pNext}. */
+    /** Unsafe version of {@link #pNext() pNext}. */
     public static long npNext(long struct) { return memGetAddress(struct + VkPipelineRasterizationStateCreateInfo.PNEXT); }
-    /** Unsafe version of {@link #flags}. */
+    /** Unsafe version of {@link #flags() flags}. */
     public static int nflags(long struct) { return memGetInt(struct + VkPipelineRasterizationStateCreateInfo.FLAGS); }
-    /** Unsafe version of {@link #depthClampEnable}. */
+    /** Unsafe version of {@link #depthClampEnable() depthClampEnable}. */
     public static int ndepthClampEnable(long struct) { return memGetInt(struct + VkPipelineRasterizationStateCreateInfo.DEPTHCLAMPENABLE); }
-    /** Unsafe version of {@link #rasterizerDiscardEnable}. */
+    /** Unsafe version of {@link #rasterizerDiscardEnable() rasterizerDiscardEnable}. */
     public static int nrasterizerDiscardEnable(long struct) { return memGetInt(struct + VkPipelineRasterizationStateCreateInfo.RASTERIZERDISCARDENABLE); }
-    /** Unsafe version of {@link #polygonMode}. */
+    /** Unsafe version of {@link #polygonMode() polygonMode}. */
     public static int npolygonMode(long struct) { return memGetInt(struct + VkPipelineRasterizationStateCreateInfo.POLYGONMODE); }
-    /** Unsafe version of {@link #cullMode}. */
+    /** Unsafe version of {@link #cullMode() cullMode}. */
     public static int ncullMode(long struct) { return memGetInt(struct + VkPipelineRasterizationStateCreateInfo.CULLMODE); }
-    /** Unsafe version of {@link #frontFace}. */
+    /** Unsafe version of {@link #frontFace() frontFace}. */
     public static int nfrontFace(long struct) { return memGetInt(struct + VkPipelineRasterizationStateCreateInfo.FRONTFACE); }
-    /** Unsafe version of {@link #depthBiasEnable}. */
+    /** Unsafe version of {@link #depthBiasEnable() depthBiasEnable}. */
     public static int ndepthBiasEnable(long struct) { return memGetInt(struct + VkPipelineRasterizationStateCreateInfo.DEPTHBIASENABLE); }
-    /** Unsafe version of {@link #depthBiasConstantFactor}. */
+    /** Unsafe version of {@link #depthBiasConstantFactor() depthBiasConstantFactor}. */
     public static float ndepthBiasConstantFactor(long struct) { return memGetFloat(struct + VkPipelineRasterizationStateCreateInfo.DEPTHBIASCONSTANTFACTOR); }
-    /** Unsafe version of {@link #depthBiasClamp}. */
+    /** Unsafe version of {@link #depthBiasClamp() depthBiasClamp}. */
     public static float ndepthBiasClamp(long struct) { return memGetFloat(struct + VkPipelineRasterizationStateCreateInfo.DEPTHBIASCLAMP); }
-    /** Unsafe version of {@link #depthBiasSlopeFactor}. */
+    /** Unsafe version of {@link #depthBiasSlopeFactor() depthBiasSlopeFactor}. */
     public static float ndepthBiasSlopeFactor(long struct) { return memGetFloat(struct + VkPipelineRasterizationStateCreateInfo.DEPTHBIASSLOPEFACTOR); }
-    /** Unsafe version of {@link #lineWidth}. */
+    /** Unsafe version of {@link #lineWidth() lineWidth}. */
     public static float nlineWidth(long struct) { return memGetFloat(struct + VkPipelineRasterizationStateCreateInfo.LINEWIDTH); }
 
     /** Unsafe version of {@link #sType(int) sType}. */
@@ -451,32 +441,23 @@ public class VkPipelineRasterizationStateCreateInfo extends Struct<VkPipelineRas
         }
 
         /** @return the value of the {@code sType} field. */
-        @NativeType("VkStructureType")
-        public int sType() { return VkPipelineRasterizationStateCreateInfo.nsType(address()); }
+        public @NativeType("VkStructureType") int sType() { return VkPipelineRasterizationStateCreateInfo.nsType(address()); }
         /** @return the value of the {@code pNext} field. */
-        @NativeType("void const *")
-        public long pNext() { return VkPipelineRasterizationStateCreateInfo.npNext(address()); }
+        public @NativeType("void const *") long pNext() { return VkPipelineRasterizationStateCreateInfo.npNext(address()); }
         /** @return the value of the {@code flags} field. */
-        @NativeType("VkPipelineRasterizationStateCreateFlags")
-        public int flags() { return VkPipelineRasterizationStateCreateInfo.nflags(address()); }
+        public @NativeType("VkPipelineRasterizationStateCreateFlags") int flags() { return VkPipelineRasterizationStateCreateInfo.nflags(address()); }
         /** @return the value of the {@code depthClampEnable} field. */
-        @NativeType("VkBool32")
-        public boolean depthClampEnable() { return VkPipelineRasterizationStateCreateInfo.ndepthClampEnable(address()) != 0; }
+        public @NativeType("VkBool32") boolean depthClampEnable() { return VkPipelineRasterizationStateCreateInfo.ndepthClampEnable(address()) != 0; }
         /** @return the value of the {@code rasterizerDiscardEnable} field. */
-        @NativeType("VkBool32")
-        public boolean rasterizerDiscardEnable() { return VkPipelineRasterizationStateCreateInfo.nrasterizerDiscardEnable(address()) != 0; }
+        public @NativeType("VkBool32") boolean rasterizerDiscardEnable() { return VkPipelineRasterizationStateCreateInfo.nrasterizerDiscardEnable(address()) != 0; }
         /** @return the value of the {@code polygonMode} field. */
-        @NativeType("VkPolygonMode")
-        public int polygonMode() { return VkPipelineRasterizationStateCreateInfo.npolygonMode(address()); }
+        public @NativeType("VkPolygonMode") int polygonMode() { return VkPipelineRasterizationStateCreateInfo.npolygonMode(address()); }
         /** @return the value of the {@code cullMode} field. */
-        @NativeType("VkCullModeFlags")
-        public int cullMode() { return VkPipelineRasterizationStateCreateInfo.ncullMode(address()); }
+        public @NativeType("VkCullModeFlags") int cullMode() { return VkPipelineRasterizationStateCreateInfo.ncullMode(address()); }
         /** @return the value of the {@code frontFace} field. */
-        @NativeType("VkFrontFace")
-        public int frontFace() { return VkPipelineRasterizationStateCreateInfo.nfrontFace(address()); }
+        public @NativeType("VkFrontFace") int frontFace() { return VkPipelineRasterizationStateCreateInfo.nfrontFace(address()); }
         /** @return the value of the {@code depthBiasEnable} field. */
-        @NativeType("VkBool32")
-        public boolean depthBiasEnable() { return VkPipelineRasterizationStateCreateInfo.ndepthBiasEnable(address()) != 0; }
+        public @NativeType("VkBool32") boolean depthBiasEnable() { return VkPipelineRasterizationStateCreateInfo.ndepthBiasEnable(address()) != 0; }
         /** @return the value of the {@code depthBiasConstantFactor} field. */
         public float depthBiasConstantFactor() { return VkPipelineRasterizationStateCreateInfo.ndepthBiasConstantFactor(address()); }
         /** @return the value of the {@code depthBiasClamp} field. */

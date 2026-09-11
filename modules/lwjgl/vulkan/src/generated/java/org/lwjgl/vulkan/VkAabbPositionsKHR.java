@@ -13,7 +13,6 @@ import org.lwjgl.*;
 import org.lwjgl.system.*;
 
 import static org.lwjgl.system.MemoryUtil.*;
-import static org.lwjgl.system.MemoryStack.*;
 
 /**
  * <pre>{@code
@@ -44,7 +43,7 @@ public class VkAabbPositionsKHR extends Struct<VkAabbPositionsKHR> implements Na
         MAXZ;
 
     static {
-        Layout layout = __struct(
+        var layout = __struct(
             __member(4),
             __member(4),
             __member(4),
@@ -80,7 +79,8 @@ public class VkAabbPositionsKHR extends Struct<VkAabbPositionsKHR> implements Na
      * <p>The created instance holds a strong reference to the container object.</p>
      */
     public VkAabbPositionsKHR(ByteBuffer container) {
-        super(memAddress(container), __checkContainer(container, SIZEOF));
+        __checkContainer(container, SIZEOF);
+        super(memAddress(container), container);
     }
 
     @Override
@@ -127,7 +127,6 @@ public class VkAabbPositionsKHR extends Struct<VkAabbPositionsKHR> implements Na
         maxX(maxX);
         maxY(maxY);
         maxZ(maxZ);
-
         return this;
     }
 
@@ -157,7 +156,7 @@ public class VkAabbPositionsKHR extends Struct<VkAabbPositionsKHR> implements Na
 
     /** Returns a new {@code VkAabbPositionsKHR} instance allocated with {@link BufferUtils}. */
     public static VkAabbPositionsKHR create() {
-        ByteBuffer container = BufferUtils.createByteBuffer(SIZEOF);
+        var container = BufferUtils.createByteBuffer(SIZEOF);
         return new VkAabbPositionsKHR(memAddress(container), container);
     }
 
@@ -195,7 +194,7 @@ public class VkAabbPositionsKHR extends Struct<VkAabbPositionsKHR> implements Na
      * @param capacity the buffer capacity
      */
     public static VkAabbPositionsKHR.Buffer create(int capacity) {
-        ByteBuffer container = __create(capacity, SIZEOF);
+        var container = __create(capacity, SIZEOF);
         return new Buffer(memAddress(container), container, -1, 0, capacity, capacity);
     }
 
@@ -254,17 +253,17 @@ public class VkAabbPositionsKHR extends Struct<VkAabbPositionsKHR> implements Na
 
     // -----------------------------------
 
-    /** Unsafe version of {@link #minX}. */
+    /** Unsafe version of {@link #minX() minX}. */
     public static float nminX(long struct) { return memGetFloat(struct + VkAabbPositionsKHR.MINX); }
-    /** Unsafe version of {@link #minY}. */
+    /** Unsafe version of {@link #minY() minY}. */
     public static float nminY(long struct) { return memGetFloat(struct + VkAabbPositionsKHR.MINY); }
-    /** Unsafe version of {@link #minZ}. */
+    /** Unsafe version of {@link #minZ() minZ}. */
     public static float nminZ(long struct) { return memGetFloat(struct + VkAabbPositionsKHR.MINZ); }
-    /** Unsafe version of {@link #maxX}. */
+    /** Unsafe version of {@link #maxX() maxX}. */
     public static float nmaxX(long struct) { return memGetFloat(struct + VkAabbPositionsKHR.MAXX); }
-    /** Unsafe version of {@link #maxY}. */
+    /** Unsafe version of {@link #maxY() maxY}. */
     public static float nmaxY(long struct) { return memGetFloat(struct + VkAabbPositionsKHR.MAXY); }
-    /** Unsafe version of {@link #maxZ}. */
+    /** Unsafe version of {@link #maxZ() maxZ}. */
     public static float nmaxZ(long struct) { return memGetFloat(struct + VkAabbPositionsKHR.MAXZ); }
 
     /** Unsafe version of {@link #minX(float) minX}. */

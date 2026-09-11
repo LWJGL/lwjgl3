@@ -8,41 +8,31 @@ package org.lwjgl.llvm;
 import org.jspecify.annotations.*;
 
 import org.lwjgl.system.*;
+import org.lwjgl.system.ffm.*;
 
 import static org.lwjgl.system.MemoryUtil.*;
+import static org.lwjgl.system.ffm.FFM.*;
 
 /** Callback function: {@link #invoke LLVMOrcCAPIDefinitionGeneratorTryToGenerateFunction} */
-public abstract class LLVMOrcCAPIDefinitionGeneratorTryToGenerateFunction extends Callback implements LLVMOrcCAPIDefinitionGeneratorTryToGenerateFunctionI {
+@FunctionalInterface
+@NativeType("LLVMOrcCAPIDefinitionGeneratorTryToGenerateFunction")
+public interface LLVMOrcCAPIDefinitionGeneratorTryToGenerateFunction extends Callback {
 
-    /**
-     * Creates a {@code LLVMOrcCAPIDefinitionGeneratorTryToGenerateFunction} instance from the specified function pointer.
-     *
-     * @return the new {@code LLVMOrcCAPIDefinitionGeneratorTryToGenerateFunction}
-     */
-    public static LLVMOrcCAPIDefinitionGeneratorTryToGenerateFunction create(long functionPointer) { return create(Callback.get(functionPointer), functionPointer); }
+    UpcallBinder<LLVMOrcCAPIDefinitionGeneratorTryToGenerateFunction> $ = ffmUpcall(LLVMOrcCAPIDefinitionGeneratorTryToGenerateFunction.class, LLVMCore.LazyInit.BINDER_CONFIG);
+
+    @Override
+    default UpcallBinder<LLVMOrcCAPIDefinitionGeneratorTryToGenerateFunction> binder() { return $; }
+
+    /** Creates a {@code LLVMOrcCAPIDefinitionGeneratorTryToGenerateFunction} instance from the specified function pointer. */
+    static LLVMOrcCAPIDefinitionGeneratorTryToGenerateFunction create(long functionPointer) { return $.container(Upcalls.get(functionPointer), functionPointer); }
 
     /** Like {@link #create(long) create}, but returns {@code null} if {@code functionPointer} is {@code NULL}. */
-    public static @Nullable LLVMOrcCAPIDefinitionGeneratorTryToGenerateFunction createSafe(long functionPointer) { return functionPointer == NULL ? null : create(functionPointer); }
+    static @Nullable LLVMOrcCAPIDefinitionGeneratorTryToGenerateFunction createSafe(long functionPointer) { return functionPointer == NULL ? null : create(functionPointer); }
 
-    /** Creates a {@code LLVMOrcCAPIDefinitionGeneratorTryToGenerateFunction} instance that delegates to the specified {@code LLVMOrcCAPIDefinitionGeneratorTryToGenerateFunctionI} instance. */
-    public static LLVMOrcCAPIDefinitionGeneratorTryToGenerateFunction create(LLVMOrcCAPIDefinitionGeneratorTryToGenerateFunctionI instance) { return create(instance, instance.address()); }
+    /** Creates a {@code LLVMOrcCAPIDefinitionGeneratorTryToGenerateFunction} instance that delegates to the specified callback. */
+    static LLVMOrcCAPIDefinitionGeneratorTryToGenerateFunction create(LLVMOrcCAPIDefinitionGeneratorTryToGenerateFunction instance) { return $.container(instance, instance.address()); }
 
-    private static LLVMOrcCAPIDefinitionGeneratorTryToGenerateFunction create(LLVMOrcCAPIDefinitionGeneratorTryToGenerateFunctionI instance, long functionPointer) {
-        return instance instanceof LLVMOrcCAPIDefinitionGeneratorTryToGenerateFunction
-            ? (LLVMOrcCAPIDefinitionGeneratorTryToGenerateFunction)instance
-            : new LLVMOrcCAPIDefinitionGeneratorTryToGenerateFunction(functionPointer) {
-                @Override public long invoke(long GeneratorObj, long Ctx, long LookupState, int Kind, long JD, int JDLookupFlags, long LookupSet, long LookupSetSize) {
-                    return instance.invoke(GeneratorObj, Ctx, LookupState, Kind, JD, JDLookupFlags, LookupSet, LookupSetSize);
-                }
-            };
-    }
-
-    protected LLVMOrcCAPIDefinitionGeneratorTryToGenerateFunction() {
-        super(DESCRIPTOR);
-    }
-
-    LLVMOrcCAPIDefinitionGeneratorTryToGenerateFunction(long functionPointer) {
-        super(functionPointer);
-    }
+    /** {@code LLVMErrorRef (* LLVMOrcCAPIDefinitionGeneratorTryToGenerateFunction) (LLVMOrcDefinitionGeneratorRef GeneratorObj, void * Ctx, LLVMOrcLookupStateRef * LookupState, LLVMOrcLookupKind Kind, LLVMOrcJITDylibRef JD, LLVMOrcJITDylibLookupFlags JDLookupFlags, LLVMOrcCLookupSet LookupSet, size_t LookupSetSize)} */
+    @FFMPointer @NativeType("LLVMErrorRef") long invoke(@FFMPointer @NativeType("LLVMOrcDefinitionGeneratorRef") long GeneratorObj, @FFMPointer @NativeType("void *") long Ctx, @FFMPointer @NativeType("LLVMOrcLookupStateRef *") long LookupState, @NativeType("LLVMOrcLookupKind") int Kind, @FFMPointer @NativeType("LLVMOrcJITDylibRef") long JD, @NativeType("LLVMOrcJITDylibLookupFlags") int JDLookupFlags, @FFMPointer @NativeType("LLVMOrcCLookupSet") long LookupSet, @FFMPointer @NativeType("size_t") long LookupSetSize);
 
 }

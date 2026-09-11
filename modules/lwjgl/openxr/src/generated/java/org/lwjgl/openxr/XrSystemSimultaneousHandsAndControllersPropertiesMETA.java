@@ -13,7 +13,6 @@ import org.lwjgl.*;
 import org.lwjgl.system.*;
 
 import static org.lwjgl.system.MemoryUtil.*;
-import static org.lwjgl.system.MemoryStack.*;
 
 /**
  * <pre>{@code
@@ -38,7 +37,7 @@ public class XrSystemSimultaneousHandsAndControllersPropertiesMETA extends Struc
         SUPPORTSSIMULTANEOUSHANDSANDCONTROLLERS;
 
     static {
-        Layout layout = __struct(
+        var layout = __struct(
             __member(4),
             __member(POINTER_SIZE),
             __member(4)
@@ -68,21 +67,19 @@ public class XrSystemSimultaneousHandsAndControllersPropertiesMETA extends Struc
      * <p>The created instance holds a strong reference to the container object.</p>
      */
     public XrSystemSimultaneousHandsAndControllersPropertiesMETA(ByteBuffer container) {
-        super(memAddress(container), __checkContainer(container, SIZEOF));
+        __checkContainer(container, SIZEOF);
+        super(memAddress(container), container);
     }
 
     @Override
     public int sizeof() { return SIZEOF; }
 
     /** @return the value of the {@code type} field. */
-    @NativeType("XrStructureType")
-    public int type() { return ntype(address()); }
+    public @NativeType("XrStructureType") int type() { return ntype(address()); }
     /** @return the value of the {@code next} field. */
-    @NativeType("void *")
-    public long next() { return nnext(address()); }
+    public @NativeType("void *") long next() { return nnext(address()); }
     /** @return the value of the {@code supportsSimultaneousHandsAndControllers} field. */
-    @NativeType("XrBool32")
-    public boolean supportsSimultaneousHandsAndControllers() { return nsupportsSimultaneousHandsAndControllers(address()) != 0; }
+    public @NativeType("XrBool32") boolean supportsSimultaneousHandsAndControllers() { return nsupportsSimultaneousHandsAndControllers(address()) != 0; }
 
     /** Sets the specified value to the {@code type} field. */
     public XrSystemSimultaneousHandsAndControllersPropertiesMETA type(@NativeType("XrStructureType") int value) { ntype(address(), value); return this; }
@@ -98,7 +95,6 @@ public class XrSystemSimultaneousHandsAndControllersPropertiesMETA extends Struc
     ) {
         type(type);
         next(next);
-
         return this;
     }
 
@@ -128,7 +124,7 @@ public class XrSystemSimultaneousHandsAndControllersPropertiesMETA extends Struc
 
     /** Returns a new {@code XrSystemSimultaneousHandsAndControllersPropertiesMETA} instance allocated with {@link BufferUtils}. */
     public static XrSystemSimultaneousHandsAndControllersPropertiesMETA create() {
-        ByteBuffer container = BufferUtils.createByteBuffer(SIZEOF);
+        var container = BufferUtils.createByteBuffer(SIZEOF);
         return new XrSystemSimultaneousHandsAndControllersPropertiesMETA(memAddress(container), container);
     }
 
@@ -166,7 +162,7 @@ public class XrSystemSimultaneousHandsAndControllersPropertiesMETA extends Struc
      * @param capacity the buffer capacity
      */
     public static XrSystemSimultaneousHandsAndControllersPropertiesMETA.Buffer create(int capacity) {
-        ByteBuffer container = __create(capacity, SIZEOF);
+        var container = __create(capacity, SIZEOF);
         return new Buffer(memAddress(container), container, -1, 0, capacity, capacity);
     }
 
@@ -225,11 +221,11 @@ public class XrSystemSimultaneousHandsAndControllersPropertiesMETA extends Struc
 
     // -----------------------------------
 
-    /** Unsafe version of {@link #type}. */
+    /** Unsafe version of {@link #type() type}. */
     public static int ntype(long struct) { return memGetInt(struct + XrSystemSimultaneousHandsAndControllersPropertiesMETA.TYPE); }
-    /** Unsafe version of {@link #next}. */
+    /** Unsafe version of {@link #next() next}. */
     public static long nnext(long struct) { return memGetAddress(struct + XrSystemSimultaneousHandsAndControllersPropertiesMETA.NEXT); }
-    /** Unsafe version of {@link #supportsSimultaneousHandsAndControllers}. */
+    /** Unsafe version of {@link #supportsSimultaneousHandsAndControllers() supportsSimultaneousHandsAndControllers}. */
     public static int nsupportsSimultaneousHandsAndControllers(long struct) { return memGetInt(struct + XrSystemSimultaneousHandsAndControllersPropertiesMETA.SUPPORTSSIMULTANEOUSHANDSANDCONTROLLERS); }
 
     /** Unsafe version of {@link #type(int) type}. */
@@ -281,14 +277,11 @@ public class XrSystemSimultaneousHandsAndControllersPropertiesMETA extends Struc
         }
 
         /** @return the value of the {@code type} field. */
-        @NativeType("XrStructureType")
-        public int type() { return XrSystemSimultaneousHandsAndControllersPropertiesMETA.ntype(address()); }
+        public @NativeType("XrStructureType") int type() { return XrSystemSimultaneousHandsAndControllersPropertiesMETA.ntype(address()); }
         /** @return the value of the {@code next} field. */
-        @NativeType("void *")
-        public long next() { return XrSystemSimultaneousHandsAndControllersPropertiesMETA.nnext(address()); }
+        public @NativeType("void *") long next() { return XrSystemSimultaneousHandsAndControllersPropertiesMETA.nnext(address()); }
         /** @return the value of the {@code supportsSimultaneousHandsAndControllers} field. */
-        @NativeType("XrBool32")
-        public boolean supportsSimultaneousHandsAndControllers() { return XrSystemSimultaneousHandsAndControllersPropertiesMETA.nsupportsSimultaneousHandsAndControllers(address()) != 0; }
+        public @NativeType("XrBool32") boolean supportsSimultaneousHandsAndControllers() { return XrSystemSimultaneousHandsAndControllersPropertiesMETA.nsupportsSimultaneousHandsAndControllers(address()) != 0; }
 
         /** Sets the specified value to the {@code type} field. */
         public XrSystemSimultaneousHandsAndControllersPropertiesMETA.Buffer type(@NativeType("XrStructureType") int value) { XrSystemSimultaneousHandsAndControllersPropertiesMETA.ntype(address(), value); return this; }

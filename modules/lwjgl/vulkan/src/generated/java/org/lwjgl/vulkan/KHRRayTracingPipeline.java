@@ -7,15 +7,32 @@ package org.lwjgl.vulkan;
 
 import org.jspecify.annotations.*;
 
+import java.lang.foreign.*;
 import java.nio.*;
 
 import org.lwjgl.system.*;
+import org.lwjgl.system.Struct;
+import org.lwjgl.system.ffm.*;
 
 import static org.lwjgl.system.Checks.*;
-import static org.lwjgl.system.JNI.*;
 import static org.lwjgl.system.MemoryUtil.*;
+import static org.lwjgl.system.ffm.FFM.*;
 
 public class KHRRayTracingPipeline {
+
+    public static final Binding $ = ffmGenerate(Binding.class, VK.LIBRARY_CONFIG);
+
+    @FFMFunctionAddress
+    @FFMPrefix("vk")
+    public interface Binding {
+        void CmdTraceRaysKHR(MemorySegment __functionAddress, @FFMPointer long commandBuffer, @FFMPointer long pRaygenShaderBindingTable, @FFMPointer long pMissShaderBindingTable, @FFMPointer long pHitShaderBindingTable, @FFMPointer long pCallableShaderBindingTable, @FFMUnsigned int width, @FFMUnsigned int height, @FFMUnsigned int depth);
+        int CreateRayTracingPipelinesKHR(MemorySegment __functionAddress, @FFMPointer long device, long deferredOperation, long pipelineCache, @FFMUnsigned int createInfoCount, @FFMPointer long pCreateInfos, @FFMNullable @FFMPointer long pAllocator, @FFMPointer long pPipelines);
+        int GetRayTracingShaderGroupHandlesKHR(MemorySegment __functionAddress, @FFMPointer long device, long pipeline, @FFMUnsigned int firstGroup, @FFMUnsigned int groupCount, long dataSize, @FFMPointer long pData);
+        int GetRayTracingCaptureReplayShaderGroupHandlesKHR(MemorySegment __functionAddress, @FFMPointer long device, long pipeline, @FFMUnsigned int firstGroup, @FFMUnsigned int groupCount, long dataSize, @FFMPointer long pData);
+        void CmdTraceRaysIndirectKHR(MemorySegment __functionAddress, @FFMPointer long commandBuffer, @FFMPointer long pRaygenShaderBindingTable, @FFMPointer long pMissShaderBindingTable, @FFMPointer long pHitShaderBindingTable, @FFMPointer long pCallableShaderBindingTable, long indirectDeviceAddress);
+        long GetRayTracingShaderGroupStackSizeKHR(MemorySegment __functionAddress, @FFMPointer long device, long pipeline, @FFMUnsigned int group, @FFMUnsigned int groupShader);
+        void CmdSetRayTracingPipelineStackSizeKHR(MemorySegment __functionAddress, @FFMPointer long commandBuffer, @FFMUnsigned int pipelineStackSize);
+    }
 
     public static final int VK_KHR_RAY_TRACING_PIPELINE_SPEC_VERSION = 1;
 
@@ -76,11 +93,8 @@ public class KHRRayTracingPipeline {
 
     /** {@code void vkCmdTraceRaysKHR(VkCommandBuffer commandBuffer, VkStridedDeviceAddressRegionKHR const * pRaygenShaderBindingTable, VkStridedDeviceAddressRegionKHR const * pMissShaderBindingTable, VkStridedDeviceAddressRegionKHR const * pHitShaderBindingTable, VkStridedDeviceAddressRegionKHR const * pCallableShaderBindingTable, uint32_t width, uint32_t height, uint32_t depth)} */
     public static void nvkCmdTraceRaysKHR(VkCommandBuffer commandBuffer, long pRaygenShaderBindingTable, long pMissShaderBindingTable, long pHitShaderBindingTable, long pCallableShaderBindingTable, int width, int height, int depth) {
-        long __functionAddress = commandBuffer.getCapabilities().vkCmdTraceRaysKHR;
-        if (CHECKS) {
-            check(__functionAddress);
-        }
-        callPPPPPV(commandBuffer.address(), pRaygenShaderBindingTable, pMissShaderBindingTable, pHitShaderBindingTable, pCallableShaderBindingTable, width, height, depth, __functionAddress);
+        var __functionAddress = commandBuffer.capabilities().vkCmdTraceRaysKHR;
+        $.CmdTraceRaysKHR(__functionAddress, commandBuffer.address(), pRaygenShaderBindingTable, pMissShaderBindingTable, pHitShaderBindingTable, pCallableShaderBindingTable, width, height, depth);
     }
 
     /** {@code void vkCmdTraceRaysKHR(VkCommandBuffer commandBuffer, VkStridedDeviceAddressRegionKHR const * pRaygenShaderBindingTable, VkStridedDeviceAddressRegionKHR const * pMissShaderBindingTable, VkStridedDeviceAddressRegionKHR const * pHitShaderBindingTable, VkStridedDeviceAddressRegionKHR const * pCallableShaderBindingTable, uint32_t width, uint32_t height, uint32_t depth)} */
@@ -92,17 +106,15 @@ public class KHRRayTracingPipeline {
 
     /** {@code VkResult vkCreateRayTracingPipelinesKHR(VkDevice device, VkDeferredOperationKHR deferredOperation, VkPipelineCache pipelineCache, uint32_t createInfoCount, VkRayTracingPipelineCreateInfoKHR const * pCreateInfos, VkAllocationCallbacks const * pAllocator, VkPipeline * pPipelines)} */
     public static int nvkCreateRayTracingPipelinesKHR(VkDevice device, long deferredOperation, long pipelineCache, int createInfoCount, long pCreateInfos, long pAllocator, long pPipelines) {
-        long __functionAddress = device.getCapabilities().vkCreateRayTracingPipelinesKHR;
+        var __functionAddress = device.capabilities().vkCreateRayTracingPipelinesKHR;
         if (CHECKS) {
-            check(__functionAddress);
             Struct.validate(pCreateInfos, createInfoCount, VkRayTracingPipelineCreateInfoKHR.SIZEOF, VkRayTracingPipelineCreateInfoKHR::validate);
         }
-        return callPJJPPPI(device.address(), deferredOperation, pipelineCache, createInfoCount, pCreateInfos, pAllocator, pPipelines, __functionAddress);
+        return $.CreateRayTracingPipelinesKHR(__functionAddress, device.address(), deferredOperation, pipelineCache, createInfoCount, pCreateInfos, pAllocator, pPipelines);
     }
 
     /** {@code VkResult vkCreateRayTracingPipelinesKHR(VkDevice device, VkDeferredOperationKHR deferredOperation, VkPipelineCache pipelineCache, uint32_t createInfoCount, VkRayTracingPipelineCreateInfoKHR const * pCreateInfos, VkAllocationCallbacks const * pAllocator, VkPipeline * pPipelines)} */
-    @NativeType("VkResult")
-    public static int vkCreateRayTracingPipelinesKHR(VkDevice device, @NativeType("VkDeferredOperationKHR") long deferredOperation, @NativeType("VkPipelineCache") long pipelineCache, @NativeType("VkRayTracingPipelineCreateInfoKHR const *") VkRayTracingPipelineCreateInfoKHR.Buffer pCreateInfos, @NativeType("VkAllocationCallbacks const *") @Nullable VkAllocationCallbacks pAllocator, @NativeType("VkPipeline *") LongBuffer pPipelines) {
+    public static @NativeType("VkResult") int vkCreateRayTracingPipelinesKHR(VkDevice device, @NativeType("VkDeferredOperationKHR") long deferredOperation, @NativeType("VkPipelineCache") long pipelineCache, @NativeType("VkRayTracingPipelineCreateInfoKHR const *") VkRayTracingPipelineCreateInfoKHR.Buffer pCreateInfos, @Nullable @NativeType("VkAllocationCallbacks const *") VkAllocationCallbacks pAllocator, @NativeType("VkPipeline *") LongBuffer pPipelines) {
         if (CHECKS) {
             check(pPipelines, pCreateInfos.remaining());
         }
@@ -113,16 +125,12 @@ public class KHRRayTracingPipeline {
 
     /** {@code VkResult vkGetRayTracingShaderGroupHandlesKHR(VkDevice device, VkPipeline pipeline, uint32_t firstGroup, uint32_t groupCount, size_t dataSize, void * pData)} */
     public static int nvkGetRayTracingShaderGroupHandlesKHR(VkDevice device, long pipeline, int firstGroup, int groupCount, long dataSize, long pData) {
-        long __functionAddress = device.getCapabilities().vkGetRayTracingShaderGroupHandlesKHR;
-        if (CHECKS) {
-            check(__functionAddress);
-        }
-        return callPJPPI(device.address(), pipeline, firstGroup, groupCount, dataSize, pData, __functionAddress);
+        var __functionAddress = device.capabilities().vkGetRayTracingShaderGroupHandlesKHR;
+        return $.GetRayTracingShaderGroupHandlesKHR(__functionAddress, device.address(), pipeline, firstGroup, groupCount, dataSize, pData);
     }
 
     /** {@code VkResult vkGetRayTracingShaderGroupHandlesKHR(VkDevice device, VkPipeline pipeline, uint32_t firstGroup, uint32_t groupCount, size_t dataSize, void * pData)} */
-    @NativeType("VkResult")
-    public static int vkGetRayTracingShaderGroupHandlesKHR(VkDevice device, @NativeType("VkPipeline") long pipeline, @NativeType("uint32_t") int firstGroup, @NativeType("uint32_t") int groupCount, @NativeType("void *") ByteBuffer pData) {
+    public static @NativeType("VkResult") int vkGetRayTracingShaderGroupHandlesKHR(VkDevice device, @NativeType("VkPipeline") long pipeline, @NativeType("uint32_t") int firstGroup, @NativeType("uint32_t") int groupCount, @NativeType("void *") ByteBuffer pData) {
         return nvkGetRayTracingShaderGroupHandlesKHR(device, pipeline, firstGroup, groupCount, pData.remaining(), memAddress(pData));
     }
 
@@ -130,16 +138,12 @@ public class KHRRayTracingPipeline {
 
     /** {@code VkResult vkGetRayTracingCaptureReplayShaderGroupHandlesKHR(VkDevice device, VkPipeline pipeline, uint32_t firstGroup, uint32_t groupCount, size_t dataSize, void * pData)} */
     public static int nvkGetRayTracingCaptureReplayShaderGroupHandlesKHR(VkDevice device, long pipeline, int firstGroup, int groupCount, long dataSize, long pData) {
-        long __functionAddress = device.getCapabilities().vkGetRayTracingCaptureReplayShaderGroupHandlesKHR;
-        if (CHECKS) {
-            check(__functionAddress);
-        }
-        return callPJPPI(device.address(), pipeline, firstGroup, groupCount, dataSize, pData, __functionAddress);
+        var __functionAddress = device.capabilities().vkGetRayTracingCaptureReplayShaderGroupHandlesKHR;
+        return $.GetRayTracingCaptureReplayShaderGroupHandlesKHR(__functionAddress, device.address(), pipeline, firstGroup, groupCount, dataSize, pData);
     }
 
     /** {@code VkResult vkGetRayTracingCaptureReplayShaderGroupHandlesKHR(VkDevice device, VkPipeline pipeline, uint32_t firstGroup, uint32_t groupCount, size_t dataSize, void * pData)} */
-    @NativeType("VkResult")
-    public static int vkGetRayTracingCaptureReplayShaderGroupHandlesKHR(VkDevice device, @NativeType("VkPipeline") long pipeline, @NativeType("uint32_t") int firstGroup, @NativeType("uint32_t") int groupCount, @NativeType("void *") ByteBuffer pData) {
+    public static @NativeType("VkResult") int vkGetRayTracingCaptureReplayShaderGroupHandlesKHR(VkDevice device, @NativeType("VkPipeline") long pipeline, @NativeType("uint32_t") int firstGroup, @NativeType("uint32_t") int groupCount, @NativeType("void *") ByteBuffer pData) {
         return nvkGetRayTracingCaptureReplayShaderGroupHandlesKHR(device, pipeline, firstGroup, groupCount, pData.remaining(), memAddress(pData));
     }
 
@@ -147,11 +151,8 @@ public class KHRRayTracingPipeline {
 
     /** {@code void vkCmdTraceRaysIndirectKHR(VkCommandBuffer commandBuffer, VkStridedDeviceAddressRegionKHR const * pRaygenShaderBindingTable, VkStridedDeviceAddressRegionKHR const * pMissShaderBindingTable, VkStridedDeviceAddressRegionKHR const * pHitShaderBindingTable, VkStridedDeviceAddressRegionKHR const * pCallableShaderBindingTable, VkDeviceAddress indirectDeviceAddress)} */
     public static void nvkCmdTraceRaysIndirectKHR(VkCommandBuffer commandBuffer, long pRaygenShaderBindingTable, long pMissShaderBindingTable, long pHitShaderBindingTable, long pCallableShaderBindingTable, long indirectDeviceAddress) {
-        long __functionAddress = commandBuffer.getCapabilities().vkCmdTraceRaysIndirectKHR;
-        if (CHECKS) {
-            check(__functionAddress);
-        }
-        callPPPPPJV(commandBuffer.address(), pRaygenShaderBindingTable, pMissShaderBindingTable, pHitShaderBindingTable, pCallableShaderBindingTable, indirectDeviceAddress, __functionAddress);
+        var __functionAddress = commandBuffer.capabilities().vkCmdTraceRaysIndirectKHR;
+        $.CmdTraceRaysIndirectKHR(__functionAddress, commandBuffer.address(), pRaygenShaderBindingTable, pMissShaderBindingTable, pHitShaderBindingTable, pCallableShaderBindingTable, indirectDeviceAddress);
     }
 
     /** {@code void vkCmdTraceRaysIndirectKHR(VkCommandBuffer commandBuffer, VkStridedDeviceAddressRegionKHR const * pRaygenShaderBindingTable, VkStridedDeviceAddressRegionKHR const * pMissShaderBindingTable, VkStridedDeviceAddressRegionKHR const * pHitShaderBindingTable, VkStridedDeviceAddressRegionKHR const * pCallableShaderBindingTable, VkDeviceAddress indirectDeviceAddress)} */
@@ -162,36 +163,17 @@ public class KHRRayTracingPipeline {
     // --- [ vkGetRayTracingShaderGroupStackSizeKHR ] ---
 
     /** {@code VkDeviceSize vkGetRayTracingShaderGroupStackSizeKHR(VkDevice device, VkPipeline pipeline, uint32_t group, VkShaderGroupShaderKHR groupShader)} */
-    @NativeType("VkDeviceSize")
-    public static long vkGetRayTracingShaderGroupStackSizeKHR(VkDevice device, @NativeType("VkPipeline") long pipeline, @NativeType("uint32_t") int group, @NativeType("VkShaderGroupShaderKHR") int groupShader) {
-        long __functionAddress = device.getCapabilities().vkGetRayTracingShaderGroupStackSizeKHR;
-        if (CHECKS) {
-            check(__functionAddress);
-        }
-        return callPJJ(device.address(), pipeline, group, groupShader, __functionAddress);
+    public static @NativeType("VkDeviceSize") long vkGetRayTracingShaderGroupStackSizeKHR(VkDevice device, @NativeType("VkPipeline") long pipeline, @NativeType("uint32_t") int group, @NativeType("VkShaderGroupShaderKHR") int groupShader) {
+        var __functionAddress = device.capabilities().vkGetRayTracingShaderGroupStackSizeKHR;
+        return $.GetRayTracingShaderGroupStackSizeKHR(__functionAddress, device.address(), pipeline, group, groupShader);
     }
 
     // --- [ vkCmdSetRayTracingPipelineStackSizeKHR ] ---
 
     /** {@code void vkCmdSetRayTracingPipelineStackSizeKHR(VkCommandBuffer commandBuffer, uint32_t pipelineStackSize)} */
     public static void vkCmdSetRayTracingPipelineStackSizeKHR(VkCommandBuffer commandBuffer, @NativeType("uint32_t") int pipelineStackSize) {
-        long __functionAddress = commandBuffer.getCapabilities().vkCmdSetRayTracingPipelineStackSizeKHR;
-        if (CHECKS) {
-            check(__functionAddress);
-        }
-        callPV(commandBuffer.address(), pipelineStackSize, __functionAddress);
-    }
-
-    /** {@code VkResult vkCreateRayTracingPipelinesKHR(VkDevice device, VkDeferredOperationKHR deferredOperation, VkPipelineCache pipelineCache, uint32_t createInfoCount, VkRayTracingPipelineCreateInfoKHR const * pCreateInfos, VkAllocationCallbacks const * pAllocator, VkPipeline * pPipelines)} */
-    @NativeType("VkResult")
-    public static int vkCreateRayTracingPipelinesKHR(VkDevice device, @NativeType("VkDeferredOperationKHR") long deferredOperation, @NativeType("VkPipelineCache") long pipelineCache, @NativeType("VkRayTracingPipelineCreateInfoKHR const *") VkRayTracingPipelineCreateInfoKHR.Buffer pCreateInfos, @NativeType("VkAllocationCallbacks const *") @Nullable VkAllocationCallbacks pAllocator, @NativeType("VkPipeline *") long[] pPipelines) {
-        long __functionAddress = device.getCapabilities().vkCreateRayTracingPipelinesKHR;
-        if (CHECKS) {
-            check(__functionAddress);
-            check(pPipelines, pCreateInfos.remaining());
-            Struct.validate(pCreateInfos.address(), pCreateInfos.remaining(), VkRayTracingPipelineCreateInfoKHR.SIZEOF, VkRayTracingPipelineCreateInfoKHR::validate);
-        }
-        return callPJJPPPI(device.address(), deferredOperation, pipelineCache, pCreateInfos.remaining(), pCreateInfos.address(), memAddressSafe(pAllocator), pPipelines, __functionAddress);
+        var __functionAddress = commandBuffer.capabilities().vkCmdSetRayTracingPipelineStackSizeKHR;
+        $.CmdSetRayTracingPipelineStackSizeKHR(__functionAddress, commandBuffer.address(), pipelineStackSize);
     }
 
 }

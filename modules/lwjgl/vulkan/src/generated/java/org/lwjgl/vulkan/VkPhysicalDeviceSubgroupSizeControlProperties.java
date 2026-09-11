@@ -13,7 +13,6 @@ import org.lwjgl.*;
 import org.lwjgl.system.*;
 
 import static org.lwjgl.system.MemoryUtil.*;
-import static org.lwjgl.system.MemoryStack.*;
 
 /**
  * <pre>{@code
@@ -44,7 +43,7 @@ public class VkPhysicalDeviceSubgroupSizeControlProperties extends Struct<VkPhys
         REQUIREDSUBGROUPSIZESTAGES;
 
     static {
-        Layout layout = __struct(
+        var layout = __struct(
             __member(4),
             __member(POINTER_SIZE),
             __member(4),
@@ -80,30 +79,25 @@ public class VkPhysicalDeviceSubgroupSizeControlProperties extends Struct<VkPhys
      * <p>The created instance holds a strong reference to the container object.</p>
      */
     public VkPhysicalDeviceSubgroupSizeControlProperties(ByteBuffer container) {
-        super(memAddress(container), __checkContainer(container, SIZEOF));
+        __checkContainer(container, SIZEOF);
+        super(memAddress(container), container);
     }
 
     @Override
     public int sizeof() { return SIZEOF; }
 
     /** @return the value of the {@code sType} field. */
-    @NativeType("VkStructureType")
-    public int sType() { return nsType(address()); }
+    public @NativeType("VkStructureType") int sType() { return nsType(address()); }
     /** @return the value of the {@code pNext} field. */
-    @NativeType("void *")
-    public long pNext() { return npNext(address()); }
+    public @NativeType("void *") long pNext() { return npNext(address()); }
     /** @return the value of the {@code minSubgroupSize} field. */
-    @NativeType("uint32_t")
-    public int minSubgroupSize() { return nminSubgroupSize(address()); }
+    public @NativeType("uint32_t") int minSubgroupSize() { return nminSubgroupSize(address()); }
     /** @return the value of the {@code maxSubgroupSize} field. */
-    @NativeType("uint32_t")
-    public int maxSubgroupSize() { return nmaxSubgroupSize(address()); }
+    public @NativeType("uint32_t") int maxSubgroupSize() { return nmaxSubgroupSize(address()); }
     /** @return the value of the {@code maxComputeWorkgroupSubgroups} field. */
-    @NativeType("uint32_t")
-    public int maxComputeWorkgroupSubgroups() { return nmaxComputeWorkgroupSubgroups(address()); }
+    public @NativeType("uint32_t") int maxComputeWorkgroupSubgroups() { return nmaxComputeWorkgroupSubgroups(address()); }
     /** @return the value of the {@code requiredSubgroupSizeStages} field. */
-    @NativeType("VkShaderStageFlags")
-    public int requiredSubgroupSizeStages() { return nrequiredSubgroupSizeStages(address()); }
+    public @NativeType("VkShaderStageFlags") int requiredSubgroupSizeStages() { return nrequiredSubgroupSizeStages(address()); }
 
     /** Sets the specified value to the {@code sType} field. */
     public VkPhysicalDeviceSubgroupSizeControlProperties sType(@NativeType("VkStructureType") int value) { nsType(address(), value); return this; }
@@ -119,7 +113,6 @@ public class VkPhysicalDeviceSubgroupSizeControlProperties extends Struct<VkPhys
     ) {
         sType(sType);
         pNext(pNext);
-
         return this;
     }
 
@@ -149,7 +142,7 @@ public class VkPhysicalDeviceSubgroupSizeControlProperties extends Struct<VkPhys
 
     /** Returns a new {@code VkPhysicalDeviceSubgroupSizeControlProperties} instance allocated with {@link BufferUtils}. */
     public static VkPhysicalDeviceSubgroupSizeControlProperties create() {
-        ByteBuffer container = BufferUtils.createByteBuffer(SIZEOF);
+        var container = BufferUtils.createByteBuffer(SIZEOF);
         return new VkPhysicalDeviceSubgroupSizeControlProperties(memAddress(container), container);
     }
 
@@ -187,7 +180,7 @@ public class VkPhysicalDeviceSubgroupSizeControlProperties extends Struct<VkPhys
      * @param capacity the buffer capacity
      */
     public static VkPhysicalDeviceSubgroupSizeControlProperties.Buffer create(int capacity) {
-        ByteBuffer container = __create(capacity, SIZEOF);
+        var container = __create(capacity, SIZEOF);
         return new Buffer(memAddress(container), container, -1, 0, capacity, capacity);
     }
 
@@ -246,17 +239,17 @@ public class VkPhysicalDeviceSubgroupSizeControlProperties extends Struct<VkPhys
 
     // -----------------------------------
 
-    /** Unsafe version of {@link #sType}. */
+    /** Unsafe version of {@link #sType() sType}. */
     public static int nsType(long struct) { return memGetInt(struct + VkPhysicalDeviceSubgroupSizeControlProperties.STYPE); }
-    /** Unsafe version of {@link #pNext}. */
+    /** Unsafe version of {@link #pNext() pNext}. */
     public static long npNext(long struct) { return memGetAddress(struct + VkPhysicalDeviceSubgroupSizeControlProperties.PNEXT); }
-    /** Unsafe version of {@link #minSubgroupSize}. */
+    /** Unsafe version of {@link #minSubgroupSize() minSubgroupSize}. */
     public static int nminSubgroupSize(long struct) { return memGetInt(struct + VkPhysicalDeviceSubgroupSizeControlProperties.MINSUBGROUPSIZE); }
-    /** Unsafe version of {@link #maxSubgroupSize}. */
+    /** Unsafe version of {@link #maxSubgroupSize() maxSubgroupSize}. */
     public static int nmaxSubgroupSize(long struct) { return memGetInt(struct + VkPhysicalDeviceSubgroupSizeControlProperties.MAXSUBGROUPSIZE); }
-    /** Unsafe version of {@link #maxComputeWorkgroupSubgroups}. */
+    /** Unsafe version of {@link #maxComputeWorkgroupSubgroups() maxComputeWorkgroupSubgroups}. */
     public static int nmaxComputeWorkgroupSubgroups(long struct) { return memGetInt(struct + VkPhysicalDeviceSubgroupSizeControlProperties.MAXCOMPUTEWORKGROUPSUBGROUPS); }
-    /** Unsafe version of {@link #requiredSubgroupSizeStages}. */
+    /** Unsafe version of {@link #requiredSubgroupSizeStages() requiredSubgroupSizeStages}. */
     public static int nrequiredSubgroupSizeStages(long struct) { return memGetInt(struct + VkPhysicalDeviceSubgroupSizeControlProperties.REQUIREDSUBGROUPSIZESTAGES); }
 
     /** Unsafe version of {@link #sType(int) sType}. */
@@ -308,23 +301,17 @@ public class VkPhysicalDeviceSubgroupSizeControlProperties extends Struct<VkPhys
         }
 
         /** @return the value of the {@code sType} field. */
-        @NativeType("VkStructureType")
-        public int sType() { return VkPhysicalDeviceSubgroupSizeControlProperties.nsType(address()); }
+        public @NativeType("VkStructureType") int sType() { return VkPhysicalDeviceSubgroupSizeControlProperties.nsType(address()); }
         /** @return the value of the {@code pNext} field. */
-        @NativeType("void *")
-        public long pNext() { return VkPhysicalDeviceSubgroupSizeControlProperties.npNext(address()); }
+        public @NativeType("void *") long pNext() { return VkPhysicalDeviceSubgroupSizeControlProperties.npNext(address()); }
         /** @return the value of the {@code minSubgroupSize} field. */
-        @NativeType("uint32_t")
-        public int minSubgroupSize() { return VkPhysicalDeviceSubgroupSizeControlProperties.nminSubgroupSize(address()); }
+        public @NativeType("uint32_t") int minSubgroupSize() { return VkPhysicalDeviceSubgroupSizeControlProperties.nminSubgroupSize(address()); }
         /** @return the value of the {@code maxSubgroupSize} field. */
-        @NativeType("uint32_t")
-        public int maxSubgroupSize() { return VkPhysicalDeviceSubgroupSizeControlProperties.nmaxSubgroupSize(address()); }
+        public @NativeType("uint32_t") int maxSubgroupSize() { return VkPhysicalDeviceSubgroupSizeControlProperties.nmaxSubgroupSize(address()); }
         /** @return the value of the {@code maxComputeWorkgroupSubgroups} field. */
-        @NativeType("uint32_t")
-        public int maxComputeWorkgroupSubgroups() { return VkPhysicalDeviceSubgroupSizeControlProperties.nmaxComputeWorkgroupSubgroups(address()); }
+        public @NativeType("uint32_t") int maxComputeWorkgroupSubgroups() { return VkPhysicalDeviceSubgroupSizeControlProperties.nmaxComputeWorkgroupSubgroups(address()); }
         /** @return the value of the {@code requiredSubgroupSizeStages} field. */
-        @NativeType("VkShaderStageFlags")
-        public int requiredSubgroupSizeStages() { return VkPhysicalDeviceSubgroupSizeControlProperties.nrequiredSubgroupSizeStages(address()); }
+        public @NativeType("VkShaderStageFlags") int requiredSubgroupSizeStages() { return VkPhysicalDeviceSubgroupSizeControlProperties.nrequiredSubgroupSizeStages(address()); }
 
         /** Sets the specified value to the {@code sType} field. */
         public VkPhysicalDeviceSubgroupSizeControlProperties.Buffer sType(@NativeType("VkStructureType") int value) { VkPhysicalDeviceSubgroupSizeControlProperties.nsType(address(), value); return this; }

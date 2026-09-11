@@ -13,7 +13,6 @@ import org.lwjgl.*;
 import org.lwjgl.system.*;
 
 import static org.lwjgl.system.MemoryUtil.*;
-import static org.lwjgl.system.MemoryStack.*;
 
 /**
  * <pre>{@code
@@ -42,7 +41,7 @@ public class XrRenderModelBufferFB extends Struct<XrRenderModelBufferFB> impleme
         BUFFER;
 
     static {
-        Layout layout = __struct(
+        var layout = __struct(
             __member(4),
             __member(POINTER_SIZE),
             __member(4),
@@ -76,27 +75,23 @@ public class XrRenderModelBufferFB extends Struct<XrRenderModelBufferFB> impleme
      * <p>The created instance holds a strong reference to the container object.</p>
      */
     public XrRenderModelBufferFB(ByteBuffer container) {
-        super(memAddress(container), __checkContainer(container, SIZEOF));
+        __checkContainer(container, SIZEOF);
+        super(memAddress(container), container);
     }
 
     @Override
     public int sizeof() { return SIZEOF; }
 
     /** @return the value of the {@code type} field. */
-    @NativeType("XrStructureType")
-    public int type() { return ntype(address()); }
+    public @NativeType("XrStructureType") int type() { return ntype(address()); }
     /** @return the value of the {@code next} field. */
-    @NativeType("void *")
-    public long next() { return nnext(address()); }
+    public @NativeType("void *") long next() { return nnext(address()); }
     /** @return the value of the {@code bufferCapacityInput} field. */
-    @NativeType("uint32_t")
-    public int bufferCapacityInput() { return nbufferCapacityInput(address()); }
+    public @NativeType("uint32_t") int bufferCapacityInput() { return nbufferCapacityInput(address()); }
     /** @return the value of the {@code bufferCountOutput} field. */
-    @NativeType("uint32_t")
-    public int bufferCountOutput() { return nbufferCountOutput(address()); }
+    public @NativeType("uint32_t") int bufferCountOutput() { return nbufferCountOutput(address()); }
     /** @return a {@link ByteBuffer} view of the data pointed to by the {@code buffer} field. */
-    @NativeType("uint8_t *")
-    public @Nullable ByteBuffer buffer() { return nbuffer(address()); }
+    public @Nullable @NativeType("uint8_t *") ByteBuffer buffer() { return nbuffer(address()); }
 
     /** Sets the specified value to the {@code type} field. */
     public XrRenderModelBufferFB type(@NativeType("XrStructureType") int value) { ntype(address(), value); return this; }
@@ -124,7 +119,6 @@ public class XrRenderModelBufferFB extends Struct<XrRenderModelBufferFB> impleme
         bufferCapacityInput(bufferCapacityInput);
         bufferCountOutput(bufferCountOutput);
         buffer(buffer);
-
         return this;
     }
 
@@ -154,7 +148,7 @@ public class XrRenderModelBufferFB extends Struct<XrRenderModelBufferFB> impleme
 
     /** Returns a new {@code XrRenderModelBufferFB} instance allocated with {@link BufferUtils}. */
     public static XrRenderModelBufferFB create() {
-        ByteBuffer container = BufferUtils.createByteBuffer(SIZEOF);
+        var container = BufferUtils.createByteBuffer(SIZEOF);
         return new XrRenderModelBufferFB(memAddress(container), container);
     }
 
@@ -192,7 +186,7 @@ public class XrRenderModelBufferFB extends Struct<XrRenderModelBufferFB> impleme
      * @param capacity the buffer capacity
      */
     public static XrRenderModelBufferFB.Buffer create(int capacity) {
-        ByteBuffer container = __create(capacity, SIZEOF);
+        var container = __create(capacity, SIZEOF);
         return new Buffer(memAddress(container), container, -1, 0, capacity, capacity);
     }
 
@@ -251,13 +245,13 @@ public class XrRenderModelBufferFB extends Struct<XrRenderModelBufferFB> impleme
 
     // -----------------------------------
 
-    /** Unsafe version of {@link #type}. */
+    /** Unsafe version of {@link #type() type}. */
     public static int ntype(long struct) { return memGetInt(struct + XrRenderModelBufferFB.TYPE); }
-    /** Unsafe version of {@link #next}. */
+    /** Unsafe version of {@link #next() next}. */
     public static long nnext(long struct) { return memGetAddress(struct + XrRenderModelBufferFB.NEXT); }
-    /** Unsafe version of {@link #bufferCapacityInput}. */
+    /** Unsafe version of {@link #bufferCapacityInput() bufferCapacityInput}. */
     public static int nbufferCapacityInput(long struct) { return memGetInt(struct + XrRenderModelBufferFB.BUFFERCAPACITYINPUT); }
-    /** Unsafe version of {@link #bufferCountOutput}. */
+    /** Unsafe version of {@link #bufferCountOutput() bufferCountOutput}. */
     public static int nbufferCountOutput(long struct) { return memGetInt(struct + XrRenderModelBufferFB.BUFFERCOUNTOUTPUT); }
     /** Unsafe version of {@link #buffer() buffer}. */
     public static @Nullable ByteBuffer nbuffer(long struct) { return memByteBufferSafe(memGetAddress(struct + XrRenderModelBufferFB.BUFFER), nbufferCapacityInput(struct)); }
@@ -271,7 +265,12 @@ public class XrRenderModelBufferFB extends Struct<XrRenderModelBufferFB> impleme
     /** Unsafe version of {@link #bufferCountOutput(int) bufferCountOutput}. */
     public static void nbufferCountOutput(long struct, int value) { memPutInt(struct + XrRenderModelBufferFB.BUFFERCOUNTOUTPUT, value); }
     /** Unsafe version of {@link #buffer(ByteBuffer) buffer}. */
-    public static void nbuffer(long struct, @Nullable ByteBuffer value) { memPutAddress(struct + XrRenderModelBufferFB.BUFFER, memAddressSafe(value)); if (value != null) { nbufferCapacityInput(struct, value.remaining()); } }
+    public static void nbuffer(long struct, @Nullable ByteBuffer value) {
+        memPutAddress(struct + XrRenderModelBufferFB.BUFFER, memAddressSafe(value));
+        if (value != null) {
+            nbufferCapacityInput(struct, value.remaining());
+        }
+    }
 
     // -----------------------------------
 
@@ -317,20 +316,15 @@ public class XrRenderModelBufferFB extends Struct<XrRenderModelBufferFB> impleme
         }
 
         /** @return the value of the {@code type} field. */
-        @NativeType("XrStructureType")
-        public int type() { return XrRenderModelBufferFB.ntype(address()); }
+        public @NativeType("XrStructureType") int type() { return XrRenderModelBufferFB.ntype(address()); }
         /** @return the value of the {@code next} field. */
-        @NativeType("void *")
-        public long next() { return XrRenderModelBufferFB.nnext(address()); }
+        public @NativeType("void *") long next() { return XrRenderModelBufferFB.nnext(address()); }
         /** @return the value of the {@code bufferCapacityInput} field. */
-        @NativeType("uint32_t")
-        public int bufferCapacityInput() { return XrRenderModelBufferFB.nbufferCapacityInput(address()); }
+        public @NativeType("uint32_t") int bufferCapacityInput() { return XrRenderModelBufferFB.nbufferCapacityInput(address()); }
         /** @return the value of the {@code bufferCountOutput} field. */
-        @NativeType("uint32_t")
-        public int bufferCountOutput() { return XrRenderModelBufferFB.nbufferCountOutput(address()); }
+        public @NativeType("uint32_t") int bufferCountOutput() { return XrRenderModelBufferFB.nbufferCountOutput(address()); }
         /** @return a {@link ByteBuffer} view of the data pointed to by the {@code buffer} field. */
-        @NativeType("uint8_t *")
-        public @Nullable ByteBuffer buffer() { return XrRenderModelBufferFB.nbuffer(address()); }
+        public @Nullable @NativeType("uint8_t *") ByteBuffer buffer() { return XrRenderModelBufferFB.nbuffer(address()); }
 
         /** Sets the specified value to the {@code type} field. */
         public XrRenderModelBufferFB.Buffer type(@NativeType("XrStructureType") int value) { XrRenderModelBufferFB.ntype(address(), value); return this; }

@@ -13,7 +13,6 @@ import org.lwjgl.*;
 import org.lwjgl.system.*;
 
 import static org.lwjgl.system.MemoryUtil.*;
-import static org.lwjgl.system.MemoryStack.*;
 
 /**
  * <pre>{@code
@@ -38,7 +37,7 @@ public class XrViewLocateFoveatedRenderingVARJO extends Struct<XrViewLocateFovea
         FOVEATEDRENDERINGACTIVE;
 
     static {
-        Layout layout = __struct(
+        var layout = __struct(
             __member(4),
             __member(POINTER_SIZE),
             __member(4)
@@ -68,21 +67,19 @@ public class XrViewLocateFoveatedRenderingVARJO extends Struct<XrViewLocateFovea
      * <p>The created instance holds a strong reference to the container object.</p>
      */
     public XrViewLocateFoveatedRenderingVARJO(ByteBuffer container) {
-        super(memAddress(container), __checkContainer(container, SIZEOF));
+        __checkContainer(container, SIZEOF);
+        super(memAddress(container), container);
     }
 
     @Override
     public int sizeof() { return SIZEOF; }
 
     /** @return the value of the {@code type} field. */
-    @NativeType("XrStructureType")
-    public int type() { return ntype(address()); }
+    public @NativeType("XrStructureType") int type() { return ntype(address()); }
     /** @return the value of the {@code next} field. */
-    @NativeType("void const *")
-    public long next() { return nnext(address()); }
+    public @NativeType("void const *") long next() { return nnext(address()); }
     /** @return the value of the {@code foveatedRenderingActive} field. */
-    @NativeType("XrBool32")
-    public boolean foveatedRenderingActive() { return nfoveatedRenderingActive(address()) != 0; }
+    public @NativeType("XrBool32") boolean foveatedRenderingActive() { return nfoveatedRenderingActive(address()) != 0; }
 
     /** Sets the specified value to the {@code type} field. */
     public XrViewLocateFoveatedRenderingVARJO type(@NativeType("XrStructureType") int value) { ntype(address(), value); return this; }
@@ -102,7 +99,6 @@ public class XrViewLocateFoveatedRenderingVARJO extends Struct<XrViewLocateFovea
         type(type);
         next(next);
         foveatedRenderingActive(foveatedRenderingActive);
-
         return this;
     }
 
@@ -132,7 +128,7 @@ public class XrViewLocateFoveatedRenderingVARJO extends Struct<XrViewLocateFovea
 
     /** Returns a new {@code XrViewLocateFoveatedRenderingVARJO} instance allocated with {@link BufferUtils}. */
     public static XrViewLocateFoveatedRenderingVARJO create() {
-        ByteBuffer container = BufferUtils.createByteBuffer(SIZEOF);
+        var container = BufferUtils.createByteBuffer(SIZEOF);
         return new XrViewLocateFoveatedRenderingVARJO(memAddress(container), container);
     }
 
@@ -170,7 +166,7 @@ public class XrViewLocateFoveatedRenderingVARJO extends Struct<XrViewLocateFovea
      * @param capacity the buffer capacity
      */
     public static XrViewLocateFoveatedRenderingVARJO.Buffer create(int capacity) {
-        ByteBuffer container = __create(capacity, SIZEOF);
+        var container = __create(capacity, SIZEOF);
         return new Buffer(memAddress(container), container, -1, 0, capacity, capacity);
     }
 
@@ -229,11 +225,11 @@ public class XrViewLocateFoveatedRenderingVARJO extends Struct<XrViewLocateFovea
 
     // -----------------------------------
 
-    /** Unsafe version of {@link #type}. */
+    /** Unsafe version of {@link #type() type}. */
     public static int ntype(long struct) { return memGetInt(struct + XrViewLocateFoveatedRenderingVARJO.TYPE); }
-    /** Unsafe version of {@link #next}. */
+    /** Unsafe version of {@link #next() next}. */
     public static long nnext(long struct) { return memGetAddress(struct + XrViewLocateFoveatedRenderingVARJO.NEXT); }
-    /** Unsafe version of {@link #foveatedRenderingActive}. */
+    /** Unsafe version of {@link #foveatedRenderingActive() foveatedRenderingActive}. */
     public static int nfoveatedRenderingActive(long struct) { return memGetInt(struct + XrViewLocateFoveatedRenderingVARJO.FOVEATEDRENDERINGACTIVE); }
 
     /** Unsafe version of {@link #type(int) type}. */
@@ -287,14 +283,11 @@ public class XrViewLocateFoveatedRenderingVARJO extends Struct<XrViewLocateFovea
         }
 
         /** @return the value of the {@code type} field. */
-        @NativeType("XrStructureType")
-        public int type() { return XrViewLocateFoveatedRenderingVARJO.ntype(address()); }
+        public @NativeType("XrStructureType") int type() { return XrViewLocateFoveatedRenderingVARJO.ntype(address()); }
         /** @return the value of the {@code next} field. */
-        @NativeType("void const *")
-        public long next() { return XrViewLocateFoveatedRenderingVARJO.nnext(address()); }
+        public @NativeType("void const *") long next() { return XrViewLocateFoveatedRenderingVARJO.nnext(address()); }
         /** @return the value of the {@code foveatedRenderingActive} field. */
-        @NativeType("XrBool32")
-        public boolean foveatedRenderingActive() { return XrViewLocateFoveatedRenderingVARJO.nfoveatedRenderingActive(address()) != 0; }
+        public @NativeType("XrBool32") boolean foveatedRenderingActive() { return XrViewLocateFoveatedRenderingVARJO.nfoveatedRenderingActive(address()) != 0; }
 
         /** Sets the specified value to the {@code type} field. */
         public XrViewLocateFoveatedRenderingVARJO.Buffer type(@NativeType("XrStructureType") int value) { XrViewLocateFoveatedRenderingVARJO.ntype(address(), value); return this; }

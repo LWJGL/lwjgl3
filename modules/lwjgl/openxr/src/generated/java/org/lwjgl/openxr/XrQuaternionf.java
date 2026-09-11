@@ -11,9 +11,11 @@ import java.nio.*;
 
 import org.lwjgl.*;
 import org.lwjgl.system.*;
+import org.lwjgl.system.Struct;
+import org.lwjgl.system.ffm.*;
 
 import static org.lwjgl.system.MemoryUtil.*;
-import static org.lwjgl.system.MemoryStack.*;
+import static org.lwjgl.system.ffm.FFM.*;
 
 /**
  * <pre>{@code
@@ -40,7 +42,7 @@ public class XrQuaternionf extends Struct<XrQuaternionf> implements NativeResour
         W;
 
     static {
-        Layout layout = __struct(
+        var layout = __struct(
             __member(4),
             __member(4),
             __member(4),
@@ -55,6 +57,17 @@ public class XrQuaternionf extends Struct<XrQuaternionf> implements NativeResour
         Z = layout.offsetof(2);
         W = layout.offsetof(3);
     }
+
+    /** Native layout model for by-value calls. */
+    public interface FFM {}
+
+    /** The FFM binder for this struct. */
+    public static final StructBinder<FFM> $ = ffmStruct(FFM.class, XR.LazyInit.BINDER_CONFIG)
+        .m("x", float32)
+        .m("y", float32)
+        .m("z", float32)
+        .m("w", float32)
+        .build();
 
     protected XrQuaternionf(long address, @Nullable ByteBuffer container) {
         super(address, container);
@@ -72,7 +85,8 @@ public class XrQuaternionf extends Struct<XrQuaternionf> implements NativeResour
      * <p>The created instance holds a strong reference to the container object.</p>
      */
     public XrQuaternionf(ByteBuffer container) {
-        super(memAddress(container), __checkContainer(container, SIZEOF));
+        __checkContainer(container, SIZEOF);
+        super(memAddress(container), container);
     }
 
     @Override
@@ -107,7 +121,6 @@ public class XrQuaternionf extends Struct<XrQuaternionf> implements NativeResour
         y(y);
         z(z);
         w(w);
-
         return this;
     }
 
@@ -137,7 +150,7 @@ public class XrQuaternionf extends Struct<XrQuaternionf> implements NativeResour
 
     /** Returns a new {@code XrQuaternionf} instance allocated with {@link BufferUtils}. */
     public static XrQuaternionf create() {
-        ByteBuffer container = BufferUtils.createByteBuffer(SIZEOF);
+        var container = BufferUtils.createByteBuffer(SIZEOF);
         return new XrQuaternionf(memAddress(container), container);
     }
 
@@ -175,7 +188,7 @@ public class XrQuaternionf extends Struct<XrQuaternionf> implements NativeResour
      * @param capacity the buffer capacity
      */
     public static XrQuaternionf.Buffer create(int capacity) {
-        ByteBuffer container = __create(capacity, SIZEOF);
+        var container = __create(capacity, SIZEOF);
         return new Buffer(memAddress(container), container, -1, 0, capacity, capacity);
     }
 
@@ -234,13 +247,13 @@ public class XrQuaternionf extends Struct<XrQuaternionf> implements NativeResour
 
     // -----------------------------------
 
-    /** Unsafe version of {@link #x}. */
+    /** Unsafe version of {@link #x() x}. */
     public static float nx(long struct) { return memGetFloat(struct + XrQuaternionf.X); }
-    /** Unsafe version of {@link #y}. */
+    /** Unsafe version of {@link #y() y}. */
     public static float ny(long struct) { return memGetFloat(struct + XrQuaternionf.Y); }
-    /** Unsafe version of {@link #z}. */
+    /** Unsafe version of {@link #z() z}. */
     public static float nz(long struct) { return memGetFloat(struct + XrQuaternionf.Z); }
-    /** Unsafe version of {@link #w}. */
+    /** Unsafe version of {@link #w() w}. */
     public static float nw(long struct) { return memGetFloat(struct + XrQuaternionf.W); }
 
     /** Unsafe version of {@link #x(float) x}. */

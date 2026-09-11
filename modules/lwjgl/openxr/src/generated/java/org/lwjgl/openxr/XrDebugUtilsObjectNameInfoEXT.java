@@ -14,7 +14,6 @@ import org.lwjgl.system.*;
 
 import static org.lwjgl.system.Checks.*;
 import static org.lwjgl.system.MemoryUtil.*;
-import static org.lwjgl.system.MemoryStack.*;
 
 /**
  * <pre>{@code
@@ -43,7 +42,7 @@ public class XrDebugUtilsObjectNameInfoEXT extends Struct<XrDebugUtilsObjectName
         OBJECTNAME;
 
     static {
-        Layout layout = __struct(
+        var layout = __struct(
             __member(4),
             __member(POINTER_SIZE),
             __member(4),
@@ -77,30 +76,25 @@ public class XrDebugUtilsObjectNameInfoEXT extends Struct<XrDebugUtilsObjectName
      * <p>The created instance holds a strong reference to the container object.</p>
      */
     public XrDebugUtilsObjectNameInfoEXT(ByteBuffer container) {
-        super(memAddress(container), __checkContainer(container, SIZEOF));
+        __checkContainer(container, SIZEOF);
+        super(memAddress(container), container);
     }
 
     @Override
     public int sizeof() { return SIZEOF; }
 
     /** @return the value of the {@code type} field. */
-    @NativeType("XrStructureType")
-    public int type() { return ntype(address()); }
+    public @NativeType("XrStructureType") int type() { return ntype(address()); }
     /** @return the value of the {@code next} field. */
-    @NativeType("void const *")
-    public long next() { return nnext(address()); }
+    public @NativeType("void const *") long next() { return nnext(address()); }
     /** @return the value of the {@code objectType} field. */
-    @NativeType("XrObjectType")
-    public int objectType() { return nobjectType(address()); }
+    public @NativeType("XrObjectType") int objectType() { return nobjectType(address()); }
     /** @return the value of the {@code objectHandle} field. */
-    @NativeType("uint64_t")
-    public long objectHandle() { return nobjectHandle(address()); }
+    public @NativeType("uint64_t") long objectHandle() { return nobjectHandle(address()); }
     /** @return a {@link ByteBuffer} view of the null-terminated string pointed to by the {@code objectName} field. */
-    @NativeType("char const *")
-    public @Nullable ByteBuffer objectName() { return nobjectName(address()); }
+    public @Nullable @NativeType("char const *") ByteBuffer objectName() { return nobjectName(address()); }
     /** @return the null-terminated string pointed to by the {@code objectName} field. */
-    @NativeType("char const *")
-    public @Nullable String objectNameString() { return nobjectNameString(address()); }
+    public @Nullable @NativeType("char const *") String objectNameString() { return nobjectNameString(address()); }
 
     /** Sets the specified value to the {@code type} field. */
     public XrDebugUtilsObjectNameInfoEXT type(@NativeType("XrStructureType") int value) { ntype(address(), value); return this; }
@@ -128,7 +122,6 @@ public class XrDebugUtilsObjectNameInfoEXT extends Struct<XrDebugUtilsObjectName
         objectType(objectType);
         objectHandle(objectHandle);
         objectName(objectName);
-
         return this;
     }
 
@@ -158,7 +151,7 @@ public class XrDebugUtilsObjectNameInfoEXT extends Struct<XrDebugUtilsObjectName
 
     /** Returns a new {@code XrDebugUtilsObjectNameInfoEXT} instance allocated with {@link BufferUtils}. */
     public static XrDebugUtilsObjectNameInfoEXT create() {
-        ByteBuffer container = BufferUtils.createByteBuffer(SIZEOF);
+        var container = BufferUtils.createByteBuffer(SIZEOF);
         return new XrDebugUtilsObjectNameInfoEXT(memAddress(container), container);
     }
 
@@ -196,7 +189,7 @@ public class XrDebugUtilsObjectNameInfoEXT extends Struct<XrDebugUtilsObjectName
      * @param capacity the buffer capacity
      */
     public static XrDebugUtilsObjectNameInfoEXT.Buffer create(int capacity) {
-        ByteBuffer container = __create(capacity, SIZEOF);
+        var container = __create(capacity, SIZEOF);
         return new Buffer(memAddress(container), container, -1, 0, capacity, capacity);
     }
 
@@ -255,17 +248,17 @@ public class XrDebugUtilsObjectNameInfoEXT extends Struct<XrDebugUtilsObjectName
 
     // -----------------------------------
 
-    /** Unsafe version of {@link #type}. */
+    /** Unsafe version of {@link #type() type}. */
     public static int ntype(long struct) { return memGetInt(struct + XrDebugUtilsObjectNameInfoEXT.TYPE); }
-    /** Unsafe version of {@link #next}. */
+    /** Unsafe version of {@link #next() next}. */
     public static long nnext(long struct) { return memGetAddress(struct + XrDebugUtilsObjectNameInfoEXT.NEXT); }
-    /** Unsafe version of {@link #objectType}. */
+    /** Unsafe version of {@link #objectType() objectType}. */
     public static int nobjectType(long struct) { return memGetInt(struct + XrDebugUtilsObjectNameInfoEXT.OBJECTTYPE); }
-    /** Unsafe version of {@link #objectHandle}. */
+    /** Unsafe version of {@link #objectHandle() objectHandle}. */
     public static long nobjectHandle(long struct) { return memGetLong(struct + XrDebugUtilsObjectNameInfoEXT.OBJECTHANDLE); }
-    /** Unsafe version of {@link #objectName}. */
+    /** Unsafe version of {@link #objectName() objectName}. */
     public static @Nullable ByteBuffer nobjectName(long struct) { return memByteBufferNT1Safe(memGetAddress(struct + XrDebugUtilsObjectNameInfoEXT.OBJECTNAME)); }
-    /** Unsafe version of {@link #objectNameString}. */
+    /** Unsafe version of {@link #objectNameString() objectNameString}. */
     public static @Nullable String nobjectNameString(long struct) { return memUTF8Safe(memGetAddress(struct + XrDebugUtilsObjectNameInfoEXT.OBJECTNAME)); }
 
     /** Unsafe version of {@link #type(int) type}. */
@@ -278,7 +271,9 @@ public class XrDebugUtilsObjectNameInfoEXT extends Struct<XrDebugUtilsObjectName
     public static void nobjectHandle(long struct, long value) { memPutLong(struct + XrDebugUtilsObjectNameInfoEXT.OBJECTHANDLE, value); }
     /** Unsafe version of {@link #objectName(ByteBuffer) objectName}. */
     public static void nobjectName(long struct, @Nullable ByteBuffer value) {
-        if (CHECKS) { checkNT1Safe(value); }
+        if (CHECKS) {
+            checkNT1Safe(value);
+        }
         memPutAddress(struct + XrDebugUtilsObjectNameInfoEXT.OBJECTNAME, memAddressSafe(value));
     }
 
@@ -326,23 +321,17 @@ public class XrDebugUtilsObjectNameInfoEXT extends Struct<XrDebugUtilsObjectName
         }
 
         /** @return the value of the {@code type} field. */
-        @NativeType("XrStructureType")
-        public int type() { return XrDebugUtilsObjectNameInfoEXT.ntype(address()); }
+        public @NativeType("XrStructureType") int type() { return XrDebugUtilsObjectNameInfoEXT.ntype(address()); }
         /** @return the value of the {@code next} field. */
-        @NativeType("void const *")
-        public long next() { return XrDebugUtilsObjectNameInfoEXT.nnext(address()); }
+        public @NativeType("void const *") long next() { return XrDebugUtilsObjectNameInfoEXT.nnext(address()); }
         /** @return the value of the {@code objectType} field. */
-        @NativeType("XrObjectType")
-        public int objectType() { return XrDebugUtilsObjectNameInfoEXT.nobjectType(address()); }
+        public @NativeType("XrObjectType") int objectType() { return XrDebugUtilsObjectNameInfoEXT.nobjectType(address()); }
         /** @return the value of the {@code objectHandle} field. */
-        @NativeType("uint64_t")
-        public long objectHandle() { return XrDebugUtilsObjectNameInfoEXT.nobjectHandle(address()); }
+        public @NativeType("uint64_t") long objectHandle() { return XrDebugUtilsObjectNameInfoEXT.nobjectHandle(address()); }
         /** @return a {@link ByteBuffer} view of the null-terminated string pointed to by the {@code objectName} field. */
-        @NativeType("char const *")
-        public @Nullable ByteBuffer objectName() { return XrDebugUtilsObjectNameInfoEXT.nobjectName(address()); }
+        public @Nullable @NativeType("char const *") ByteBuffer objectName() { return XrDebugUtilsObjectNameInfoEXT.nobjectName(address()); }
         /** @return the null-terminated string pointed to by the {@code objectName} field. */
-        @NativeType("char const *")
-        public @Nullable String objectNameString() { return XrDebugUtilsObjectNameInfoEXT.nobjectNameString(address()); }
+        public @Nullable @NativeType("char const *") String objectNameString() { return XrDebugUtilsObjectNameInfoEXT.nobjectNameString(address()); }
 
         /** Sets the specified value to the {@code type} field. */
         public XrDebugUtilsObjectNameInfoEXT.Buffer type(@NativeType("XrStructureType") int value) { XrDebugUtilsObjectNameInfoEXT.ntype(address(), value); return this; }

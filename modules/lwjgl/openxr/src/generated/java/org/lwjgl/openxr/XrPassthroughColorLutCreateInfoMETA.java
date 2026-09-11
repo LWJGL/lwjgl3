@@ -13,7 +13,6 @@ import org.lwjgl.*;
 import org.lwjgl.system.*;
 
 import static org.lwjgl.system.MemoryUtil.*;
-import static org.lwjgl.system.MemoryStack.*;
 
 /**
  * <pre><code>
@@ -44,7 +43,7 @@ public class XrPassthroughColorLutCreateInfoMETA extends Struct<XrPassthroughCol
     static {
         XrPassthroughColorLutDataMETA.createSafe(NULL);
 
-        Layout layout = __struct(
+        var layout = __struct(
             __member(4),
             __member(POINTER_SIZE),
             __member(4),
@@ -78,24 +77,21 @@ public class XrPassthroughColorLutCreateInfoMETA extends Struct<XrPassthroughCol
      * <p>The created instance holds a strong reference to the container object.</p>
      */
     public XrPassthroughColorLutCreateInfoMETA(ByteBuffer container) {
-        super(memAddress(container), __checkContainer(container, SIZEOF));
+        __checkContainer(container, SIZEOF);
+        super(memAddress(container), container);
     }
 
     @Override
     public int sizeof() { return SIZEOF; }
 
     /** @return the value of the {@code type} field. */
-    @NativeType("XrStructureType")
-    public int type() { return ntype(address()); }
+    public @NativeType("XrStructureType") int type() { return ntype(address()); }
     /** @return the value of the {@code next} field. */
-    @NativeType("void const *")
-    public long next() { return nnext(address()); }
+    public @NativeType("void const *") long next() { return nnext(address()); }
     /** @return the value of the {@code channels} field. */
-    @NativeType("XrPassthroughColorLutChannelsMETA")
-    public int channels() { return nchannels(address()); }
+    public @NativeType("XrPassthroughColorLutChannelsMETA") int channels() { return nchannels(address()); }
     /** @return the value of the {@code resolution} field. */
-    @NativeType("uint32_t")
-    public int resolution() { return nresolution(address()); }
+    public @NativeType("uint32_t") int resolution() { return nresolution(address()); }
     /** @return a {@link XrPassthroughColorLutDataMETA} view of the {@code data} field. */
     public XrPassthroughColorLutDataMETA data() { return ndata(address()); }
 
@@ -127,7 +123,6 @@ public class XrPassthroughColorLutCreateInfoMETA extends Struct<XrPassthroughCol
         channels(channels);
         resolution(resolution);
         data(data);
-
         return this;
     }
 
@@ -157,7 +152,7 @@ public class XrPassthroughColorLutCreateInfoMETA extends Struct<XrPassthroughCol
 
     /** Returns a new {@code XrPassthroughColorLutCreateInfoMETA} instance allocated with {@link BufferUtils}. */
     public static XrPassthroughColorLutCreateInfoMETA create() {
-        ByteBuffer container = BufferUtils.createByteBuffer(SIZEOF);
+        var container = BufferUtils.createByteBuffer(SIZEOF);
         return new XrPassthroughColorLutCreateInfoMETA(memAddress(container), container);
     }
 
@@ -195,7 +190,7 @@ public class XrPassthroughColorLutCreateInfoMETA extends Struct<XrPassthroughCol
      * @param capacity the buffer capacity
      */
     public static XrPassthroughColorLutCreateInfoMETA.Buffer create(int capacity) {
-        ByteBuffer container = __create(capacity, SIZEOF);
+        var container = __create(capacity, SIZEOF);
         return new Buffer(memAddress(container), container, -1, 0, capacity, capacity);
     }
 
@@ -254,15 +249,15 @@ public class XrPassthroughColorLutCreateInfoMETA extends Struct<XrPassthroughCol
 
     // -----------------------------------
 
-    /** Unsafe version of {@link #type}. */
+    /** Unsafe version of {@link #type() type}. */
     public static int ntype(long struct) { return memGetInt(struct + XrPassthroughColorLutCreateInfoMETA.TYPE); }
-    /** Unsafe version of {@link #next}. */
+    /** Unsafe version of {@link #next() next}. */
     public static long nnext(long struct) { return memGetAddress(struct + XrPassthroughColorLutCreateInfoMETA.NEXT); }
-    /** Unsafe version of {@link #channels}. */
+    /** Unsafe version of {@link #channels() channels}. */
     public static int nchannels(long struct) { return memGetInt(struct + XrPassthroughColorLutCreateInfoMETA.CHANNELS); }
-    /** Unsafe version of {@link #resolution}. */
+    /** Unsafe version of {@link #resolution() resolution}. */
     public static int nresolution(long struct) { return memGetInt(struct + XrPassthroughColorLutCreateInfoMETA.RESOLUTION); }
-    /** Unsafe version of {@link #data}. */
+    /** Unsafe version of {@link #data() data}. */
     public static XrPassthroughColorLutDataMETA ndata(long struct) { return XrPassthroughColorLutDataMETA.create(struct + XrPassthroughColorLutCreateInfoMETA.DATA); }
 
     /** Unsafe version of {@link #type(int) type}. */
@@ -329,17 +324,13 @@ public class XrPassthroughColorLutCreateInfoMETA extends Struct<XrPassthroughCol
         }
 
         /** @return the value of the {@code type} field. */
-        @NativeType("XrStructureType")
-        public int type() { return XrPassthroughColorLutCreateInfoMETA.ntype(address()); }
+        public @NativeType("XrStructureType") int type() { return XrPassthroughColorLutCreateInfoMETA.ntype(address()); }
         /** @return the value of the {@code next} field. */
-        @NativeType("void const *")
-        public long next() { return XrPassthroughColorLutCreateInfoMETA.nnext(address()); }
+        public @NativeType("void const *") long next() { return XrPassthroughColorLutCreateInfoMETA.nnext(address()); }
         /** @return the value of the {@code channels} field. */
-        @NativeType("XrPassthroughColorLutChannelsMETA")
-        public int channels() { return XrPassthroughColorLutCreateInfoMETA.nchannels(address()); }
+        public @NativeType("XrPassthroughColorLutChannelsMETA") int channels() { return XrPassthroughColorLutCreateInfoMETA.nchannels(address()); }
         /** @return the value of the {@code resolution} field. */
-        @NativeType("uint32_t")
-        public int resolution() { return XrPassthroughColorLutCreateInfoMETA.nresolution(address()); }
+        public @NativeType("uint32_t") int resolution() { return XrPassthroughColorLutCreateInfoMETA.nresolution(address()); }
         /** @return a {@link XrPassthroughColorLutDataMETA} view of the {@code data} field. */
         public XrPassthroughColorLutDataMETA data() { return XrPassthroughColorLutCreateInfoMETA.ndata(address()); }
 

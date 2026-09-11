@@ -5,17 +5,28 @@
  */
 package org.lwjgl.egl;
 
+import java.lang.foreign.*;
 import java.nio.*;
 
 import org.lwjgl.*;
-
 import org.lwjgl.system.*;
+import org.lwjgl.system.ffm.*;
 
 import static org.lwjgl.system.Checks.*;
-import static org.lwjgl.system.JNI.*;
 import static org.lwjgl.system.MemoryUtil.*;
+import static org.lwjgl.system.ffm.FFM.*;
 
 public class NVStreamMetadata {
+
+    public static final Binding $ = ffmGenerate(Binding.class, EGL.LIBRARY_CONFIG);
+
+    @FFMFunctionAddress
+    @FFMPrefix("egl")
+    public interface Binding {
+        @FFMBooleanInt boolean QueryDisplayAttribNV(MemorySegment __functionAddress, @FFMPointer long dpy, int attribute, @FFMPointer long value);
+        @FFMBooleanInt boolean SetStreamMetadataNV(MemorySegment __functionAddress, @FFMPointer long dpy, @FFMPointer long stream, int n, int offset, int size, @FFMPointer long data);
+        @FFMBooleanInt boolean QueryStreamMetadataNV(MemorySegment __functionAddress, @FFMPointer long dpy, @FFMPointer long stream, @FFMUnsigned int name, int n, int offset, int size, @FFMPointer long data);
+    }
 
     public static final int
         EGL_MAX_STREAM_METADATA_BLOCKS_NV     = 0x3250,
@@ -45,17 +56,12 @@ public class NVStreamMetadata {
 
     /** {@code EGLBoolean eglQueryDisplayAttribNV(EGLDisplay dpy, EGLint attribute, EGLAttrib * value)} */
     public static int neglQueryDisplayAttribNV(long dpy, int attribute, long value) {
-        long __functionAddress = EGL.getCapabilities().eglQueryDisplayAttribNV;
-        if (CHECKS) {
-            check(__functionAddress);
-            check(dpy);
-        }
-        return callPPI(dpy, attribute, value, __functionAddress);
+        var __functionAddress = EGL.getCapabilities().eglQueryDisplayAttribNV;
+        return $.QueryDisplayAttribNV(__functionAddress, dpy, attribute, value) ? 1 : 0;
     }
 
     /** {@code EGLBoolean eglQueryDisplayAttribNV(EGLDisplay dpy, EGLint attribute, EGLAttrib * value)} */
-    @NativeType("EGLBoolean")
-    public static boolean eglQueryDisplayAttribNV(@NativeType("EGLDisplay") long dpy, @NativeType("EGLint") int attribute, @NativeType("EGLAttrib *") PointerBuffer value) {
+    public static @NativeType("EGLBoolean") boolean eglQueryDisplayAttribNV(@NativeType("EGLDisplay") long dpy, @NativeType("EGLint") int attribute, @NativeType("EGLAttrib *") PointerBuffer value) {
         if (CHECKS) {
             check(value, 1);
         }
@@ -66,18 +72,12 @@ public class NVStreamMetadata {
 
     /** {@code EGLBoolean eglSetStreamMetadataNV(EGLDisplay dpy, EGLStreamKHR stream, EGLint n, EGLint offset, EGLint size, void const * data)} */
     public static int neglSetStreamMetadataNV(long dpy, long stream, int n, int offset, int size, long data) {
-        long __functionAddress = EGL.getCapabilities().eglSetStreamMetadataNV;
-        if (CHECKS) {
-            check(__functionAddress);
-            check(dpy);
-            check(stream);
-        }
-        return callPPPI(dpy, stream, n, offset, size, data, __functionAddress);
+        var __functionAddress = EGL.getCapabilities().eglSetStreamMetadataNV;
+        return $.SetStreamMetadataNV(__functionAddress, dpy, stream, n, offset, size, data) ? 1 : 0;
     }
 
     /** {@code EGLBoolean eglSetStreamMetadataNV(EGLDisplay dpy, EGLStreamKHR stream, EGLint n, EGLint offset, EGLint size, void const * data)} */
-    @NativeType("EGLBoolean")
-    public static boolean eglSetStreamMetadataNV(@NativeType("EGLDisplay") long dpy, @NativeType("EGLStreamKHR") long stream, @NativeType("EGLint") int n, @NativeType("EGLint") int offset, @NativeType("void const *") ByteBuffer data) {
+    public static @NativeType("EGLBoolean") boolean eglSetStreamMetadataNV(@NativeType("EGLDisplay") long dpy, @NativeType("EGLStreamKHR") long stream, @NativeType("EGLint") int n, @NativeType("EGLint") int offset, @NativeType("void const *") ByteBuffer data) {
         return neglSetStreamMetadataNV(dpy, stream, n, offset, data.remaining(), memAddress(data)) != 0;
     }
 
@@ -85,18 +85,12 @@ public class NVStreamMetadata {
 
     /** {@code EGLBoolean eglQueryStreamMetadataNV(EGLDisplay dpy, EGLStreamKHR stream, EGLenum name, EGLint n, EGLint offset, EGLint size, void * data)} */
     public static int neglQueryStreamMetadataNV(long dpy, long stream, int name, int n, int offset, int size, long data) {
-        long __functionAddress = EGL.getCapabilities().eglQueryStreamMetadataNV;
-        if (CHECKS) {
-            check(__functionAddress);
-            check(dpy);
-            check(stream);
-        }
-        return callPPPI(dpy, stream, name, n, offset, size, data, __functionAddress);
+        var __functionAddress = EGL.getCapabilities().eglQueryStreamMetadataNV;
+        return $.QueryStreamMetadataNV(__functionAddress, dpy, stream, name, n, offset, size, data) ? 1 : 0;
     }
 
     /** {@code EGLBoolean eglQueryStreamMetadataNV(EGLDisplay dpy, EGLStreamKHR stream, EGLenum name, EGLint n, EGLint offset, EGLint size, void * data)} */
-    @NativeType("EGLBoolean")
-    public static boolean eglQueryStreamMetadataNV(@NativeType("EGLDisplay") long dpy, @NativeType("EGLStreamKHR") long stream, @NativeType("EGLenum") int name, @NativeType("EGLint") int n, @NativeType("EGLint") int offset, @NativeType("void *") ByteBuffer data) {
+    public static @NativeType("EGLBoolean") boolean eglQueryStreamMetadataNV(@NativeType("EGLDisplay") long dpy, @NativeType("EGLStreamKHR") long stream, @NativeType("EGLenum") int name, @NativeType("EGLint") int n, @NativeType("EGLint") int offset, @NativeType("void *") ByteBuffer data) {
         return neglQueryStreamMetadataNV(dpy, stream, name, n, offset, data.remaining(), memAddress(data)) != 0;
     }
 

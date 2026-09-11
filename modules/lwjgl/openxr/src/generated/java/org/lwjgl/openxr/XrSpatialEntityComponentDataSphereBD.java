@@ -13,7 +13,6 @@ import org.lwjgl.*;
 import org.lwjgl.system.*;
 
 import static org.lwjgl.system.MemoryUtil.*;
-import static org.lwjgl.system.MemoryStack.*;
 
 /**
  * <pre><code>
@@ -40,7 +39,7 @@ public class XrSpatialEntityComponentDataSphereBD extends Struct<XrSpatialEntity
     static {
         XrSpheref.createSafe(NULL);
 
-        Layout layout = __struct(
+        var layout = __struct(
             __member(4),
             __member(POINTER_SIZE),
             __member(XrSpheref.SIZEOF, XrSpheref.ALIGNOF)
@@ -70,18 +69,17 @@ public class XrSpatialEntityComponentDataSphereBD extends Struct<XrSpatialEntity
      * <p>The created instance holds a strong reference to the container object.</p>
      */
     public XrSpatialEntityComponentDataSphereBD(ByteBuffer container) {
-        super(memAddress(container), __checkContainer(container, SIZEOF));
+        __checkContainer(container, SIZEOF);
+        super(memAddress(container), container);
     }
 
     @Override
     public int sizeof() { return SIZEOF; }
 
     /** @return the value of the {@code type} field. */
-    @NativeType("XrStructureType")
-    public int type() { return ntype(address()); }
+    public @NativeType("XrStructureType") int type() { return ntype(address()); }
     /** @return the value of the {@code next} field. */
-    @NativeType("void *")
-    public long next() { return nnext(address()); }
+    public @NativeType("void *") long next() { return nnext(address()); }
     /** @return a {@link XrSpheref} view of the {@code sphere} field. */
     public XrSpheref sphere() { return nsphere(address()); }
 
@@ -105,7 +103,6 @@ public class XrSpatialEntityComponentDataSphereBD extends Struct<XrSpatialEntity
         type(type);
         next(next);
         sphere(sphere);
-
         return this;
     }
 
@@ -135,7 +132,7 @@ public class XrSpatialEntityComponentDataSphereBD extends Struct<XrSpatialEntity
 
     /** Returns a new {@code XrSpatialEntityComponentDataSphereBD} instance allocated with {@link BufferUtils}. */
     public static XrSpatialEntityComponentDataSphereBD create() {
-        ByteBuffer container = BufferUtils.createByteBuffer(SIZEOF);
+        var container = BufferUtils.createByteBuffer(SIZEOF);
         return new XrSpatialEntityComponentDataSphereBD(memAddress(container), container);
     }
 
@@ -173,7 +170,7 @@ public class XrSpatialEntityComponentDataSphereBD extends Struct<XrSpatialEntity
      * @param capacity the buffer capacity
      */
     public static XrSpatialEntityComponentDataSphereBD.Buffer create(int capacity) {
-        ByteBuffer container = __create(capacity, SIZEOF);
+        var container = __create(capacity, SIZEOF);
         return new Buffer(memAddress(container), container, -1, 0, capacity, capacity);
     }
 
@@ -232,11 +229,11 @@ public class XrSpatialEntityComponentDataSphereBD extends Struct<XrSpatialEntity
 
     // -----------------------------------
 
-    /** Unsafe version of {@link #type}. */
+    /** Unsafe version of {@link #type() type}. */
     public static int ntype(long struct) { return memGetInt(struct + XrSpatialEntityComponentDataSphereBD.TYPE); }
-    /** Unsafe version of {@link #next}. */
+    /** Unsafe version of {@link #next() next}. */
     public static long nnext(long struct) { return memGetAddress(struct + XrSpatialEntityComponentDataSphereBD.NEXT); }
-    /** Unsafe version of {@link #sphere}. */
+    /** Unsafe version of {@link #sphere() sphere}. */
     public static XrSpheref nsphere(long struct) { return XrSpheref.create(struct + XrSpatialEntityComponentDataSphereBD.SPHERE); }
 
     /** Unsafe version of {@link #type(int) type}. */
@@ -290,11 +287,9 @@ public class XrSpatialEntityComponentDataSphereBD extends Struct<XrSpatialEntity
         }
 
         /** @return the value of the {@code type} field. */
-        @NativeType("XrStructureType")
-        public int type() { return XrSpatialEntityComponentDataSphereBD.ntype(address()); }
+        public @NativeType("XrStructureType") int type() { return XrSpatialEntityComponentDataSphereBD.ntype(address()); }
         /** @return the value of the {@code next} field. */
-        @NativeType("void *")
-        public long next() { return XrSpatialEntityComponentDataSphereBD.nnext(address()); }
+        public @NativeType("void *") long next() { return XrSpatialEntityComponentDataSphereBD.nnext(address()); }
         /** @return a {@link XrSpheref} view of the {@code sphere} field. */
         public XrSpheref sphere() { return XrSpatialEntityComponentDataSphereBD.nsphere(address()); }
 

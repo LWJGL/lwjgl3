@@ -5,17 +5,26 @@
  */
 package org.lwjgl.vulkan;
 
-import org.lwjgl.*;
+import java.lang.foreign.*;
 
+import org.lwjgl.*;
 import org.lwjgl.system.*;
+import org.lwjgl.system.ffm.*;
 
 import static org.lwjgl.system.Checks.*;
-import static org.lwjgl.system.JNI.*;
 import static org.lwjgl.system.MemoryUtil.*;
-
-import org.lwjgl.system.windows.*;
+import static org.lwjgl.system.ffm.FFM.*;
 
 public class KHRExternalSemaphoreWin32 {
+
+    public static final Binding $ = ffmGenerate(Binding.class, VK.LIBRARY_CONFIG);
+
+    @FFMFunctionAddress
+    @FFMPrefix("vk")
+    public interface Binding {
+        int ImportSemaphoreWin32HandleKHR(MemorySegment __functionAddress, @FFMPointer long device, @FFMPointer long pImportSemaphoreWin32HandleInfo);
+        int GetSemaphoreWin32HandleKHR(MemorySegment __functionAddress, @FFMPointer long device, @FFMPointer long pGetWin32HandleInfo, @FFMPointer long pHandle);
+    }
 
     public static final int VK_KHR_EXTERNAL_SEMAPHORE_WIN32_SPEC_VERSION = 1;
 
@@ -35,17 +44,12 @@ public class KHRExternalSemaphoreWin32 {
 
     /** {@code VkResult vkImportSemaphoreWin32HandleKHR(VkDevice device, VkImportSemaphoreWin32HandleInfoKHR const * pImportSemaphoreWin32HandleInfo)} */
     public static int nvkImportSemaphoreWin32HandleKHR(VkDevice device, long pImportSemaphoreWin32HandleInfo) {
-        long __functionAddress = device.getCapabilities().vkImportSemaphoreWin32HandleKHR;
-        if (CHECKS) {
-            check(__functionAddress);
-            VkImportSemaphoreWin32HandleInfoKHR.validate(pImportSemaphoreWin32HandleInfo);
-        }
-        return callPPI(device.address(), pImportSemaphoreWin32HandleInfo, __functionAddress);
+        var __functionAddress = device.capabilities().vkImportSemaphoreWin32HandleKHR;
+        return $.ImportSemaphoreWin32HandleKHR(__functionAddress, device.address(), pImportSemaphoreWin32HandleInfo);
     }
 
     /** {@code VkResult vkImportSemaphoreWin32HandleKHR(VkDevice device, VkImportSemaphoreWin32HandleInfoKHR const * pImportSemaphoreWin32HandleInfo)} */
-    @NativeType("VkResult")
-    public static int vkImportSemaphoreWin32HandleKHR(VkDevice device, @NativeType("VkImportSemaphoreWin32HandleInfoKHR const *") VkImportSemaphoreWin32HandleInfoKHR pImportSemaphoreWin32HandleInfo) {
+    public static @NativeType("VkResult") int vkImportSemaphoreWin32HandleKHR(VkDevice device, @NativeType("VkImportSemaphoreWin32HandleInfoKHR const *") VkImportSemaphoreWin32HandleInfoKHR pImportSemaphoreWin32HandleInfo) {
         return nvkImportSemaphoreWin32HandleKHR(device, pImportSemaphoreWin32HandleInfo.address());
     }
 
@@ -53,16 +57,12 @@ public class KHRExternalSemaphoreWin32 {
 
     /** {@code VkResult vkGetSemaphoreWin32HandleKHR(VkDevice device, VkSemaphoreGetWin32HandleInfoKHR const * pGetWin32HandleInfo, HANDLE * pHandle)} */
     public static int nvkGetSemaphoreWin32HandleKHR(VkDevice device, long pGetWin32HandleInfo, long pHandle) {
-        long __functionAddress = device.getCapabilities().vkGetSemaphoreWin32HandleKHR;
-        if (CHECKS) {
-            check(__functionAddress);
-        }
-        return callPPPI(device.address(), pGetWin32HandleInfo, pHandle, __functionAddress);
+        var __functionAddress = device.capabilities().vkGetSemaphoreWin32HandleKHR;
+        return $.GetSemaphoreWin32HandleKHR(__functionAddress, device.address(), pGetWin32HandleInfo, pHandle);
     }
 
     /** {@code VkResult vkGetSemaphoreWin32HandleKHR(VkDevice device, VkSemaphoreGetWin32HandleInfoKHR const * pGetWin32HandleInfo, HANDLE * pHandle)} */
-    @NativeType("VkResult")
-    public static int vkGetSemaphoreWin32HandleKHR(VkDevice device, @NativeType("VkSemaphoreGetWin32HandleInfoKHR const *") VkSemaphoreGetWin32HandleInfoKHR pGetWin32HandleInfo, @NativeType("HANDLE *") PointerBuffer pHandle) {
+    public static @NativeType("VkResult") int vkGetSemaphoreWin32HandleKHR(VkDevice device, @NativeType("VkSemaphoreGetWin32HandleInfoKHR const *") VkSemaphoreGetWin32HandleInfoKHR pGetWin32HandleInfo, @NativeType("HANDLE *") PointerBuffer pHandle) {
         if (CHECKS) {
             check(pHandle, 1);
         }

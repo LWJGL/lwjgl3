@@ -14,7 +14,6 @@ import org.lwjgl.system.*;
 
 import static org.lwjgl.system.Checks.*;
 import static org.lwjgl.system.MemoryUtil.*;
-import static org.lwjgl.system.MemoryStack.*;
 
 /**
  * <pre>{@code
@@ -49,7 +48,7 @@ public class rpmalloc_config_t extends Struct<rpmalloc_config_t> implements Nati
         DISABLE_THP;
 
     static {
-        Layout layout = __struct(
+        var layout = __struct(
             __member(POINTER_SIZE),
             __member(4),
             __member(4),
@@ -89,42 +88,33 @@ public class rpmalloc_config_t extends Struct<rpmalloc_config_t> implements Nati
      * <p>The created instance holds a strong reference to the container object.</p>
      */
     public rpmalloc_config_t(ByteBuffer container) {
-        super(memAddress(container), __checkContainer(container, SIZEOF));
+        __checkContainer(container, SIZEOF);
+        super(memAddress(container), container);
     }
 
     @Override
     public int sizeof() { return SIZEOF; }
 
     /** @return the value of the {@code page_size} field. */
-    @NativeType("size_t")
-    public long page_size() { return npage_size(address()); }
+    public @NativeType("size_t") long page_size() { return npage_size(address()); }
     /** @return the value of the {@code enable_huge_pages} field. */
-    @NativeType("int")
-    public boolean enable_huge_pages() { return nenable_huge_pages(address()) != 0; }
+    public @NativeType("int") boolean enable_huge_pages() { return nenable_huge_pages(address()) != 0; }
     /** @return the value of the {@code enable_thp} field. */
-    @NativeType("int")
-    public boolean enable_thp() { return nenable_thp(address()) != 0; }
+    public @NativeType("int") boolean enable_thp() { return nenable_thp(address()) != 0; }
     /** @return the value of the {@code disable_decommit} field. */
-    @NativeType("int")
-    public boolean disable_decommit() { return ndisable_decommit(address()) != 0; }
+    public @NativeType("int") boolean disable_decommit() { return ndisable_decommit(address()) != 0; }
     /** @return a {@link ByteBuffer} view of the null-terminated string pointed to by the {@code page_name} field. */
-    @NativeType("char const *")
-    public @Nullable ByteBuffer page_name() { return npage_name(address()); }
+    public @Nullable @NativeType("char const *") ByteBuffer page_name() { return npage_name(address()); }
     /** @return the null-terminated string pointed to by the {@code page_name} field. */
-    @NativeType("char const *")
-    public @Nullable String page_nameString() { return npage_nameString(address()); }
+    public @Nullable @NativeType("char const *") String page_nameString() { return npage_nameString(address()); }
     /** @return a {@link ByteBuffer} view of the null-terminated string pointed to by the {@code huge_page_name} field. */
-    @NativeType("char const *")
-    public @Nullable ByteBuffer huge_page_name() { return nhuge_page_name(address()); }
+    public @Nullable @NativeType("char const *") ByteBuffer huge_page_name() { return nhuge_page_name(address()); }
     /** @return the null-terminated string pointed to by the {@code huge_page_name} field. */
-    @NativeType("char const *")
-    public @Nullable String huge_page_nameString() { return nhuge_page_nameString(address()); }
+    public @Nullable @NativeType("char const *") String huge_page_nameString() { return nhuge_page_nameString(address()); }
     /** @return the value of the {@code unmap_on_finalize} field. */
-    @NativeType("int")
-    public boolean unmap_on_finalize() { return nunmap_on_finalize(address()) != 0; }
+    public @NativeType("int") boolean unmap_on_finalize() { return nunmap_on_finalize(address()) != 0; }
     /** @return the value of the {@code disable_thp} field. */
-    @NativeType("int")
-    public boolean disable_thp() { return ndisable_thp(address()) != 0; }
+    public @NativeType("int") boolean disable_thp() { return ndisable_thp(address()) != 0; }
 
     /** Sets the specified value to the {@code page_size} field. */
     public rpmalloc_config_t page_size(@NativeType("size_t") long value) { npage_size(address(), value); return this; }
@@ -162,7 +152,6 @@ public class rpmalloc_config_t extends Struct<rpmalloc_config_t> implements Nati
         huge_page_name(huge_page_name);
         unmap_on_finalize(unmap_on_finalize);
         disable_thp(disable_thp);
-
         return this;
     }
 
@@ -192,7 +181,7 @@ public class rpmalloc_config_t extends Struct<rpmalloc_config_t> implements Nati
 
     /** Returns a new {@code rpmalloc_config_t} instance allocated with {@link BufferUtils}. */
     public static rpmalloc_config_t create() {
-        ByteBuffer container = BufferUtils.createByteBuffer(SIZEOF);
+        var container = BufferUtils.createByteBuffer(SIZEOF);
         return new rpmalloc_config_t(memAddress(container), container);
     }
 
@@ -226,25 +215,25 @@ public class rpmalloc_config_t extends Struct<rpmalloc_config_t> implements Nati
 
     // -----------------------------------
 
-    /** Unsafe version of {@link #page_size}. */
+    /** Unsafe version of {@link #page_size() page_size}. */
     public static long npage_size(long struct) { return memGetAddress(struct + rpmalloc_config_t.PAGE_SIZE); }
-    /** Unsafe version of {@link #enable_huge_pages}. */
+    /** Unsafe version of {@link #enable_huge_pages() enable_huge_pages}. */
     public static int nenable_huge_pages(long struct) { return memGetInt(struct + rpmalloc_config_t.ENABLE_HUGE_PAGES); }
-    /** Unsafe version of {@link #enable_thp}. */
+    /** Unsafe version of {@link #enable_thp() enable_thp}. */
     public static int nenable_thp(long struct) { return memGetInt(struct + rpmalloc_config_t.ENABLE_THP); }
-    /** Unsafe version of {@link #disable_decommit}. */
+    /** Unsafe version of {@link #disable_decommit() disable_decommit}. */
     public static int ndisable_decommit(long struct) { return memGetInt(struct + rpmalloc_config_t.DISABLE_DECOMMIT); }
-    /** Unsafe version of {@link #page_name}. */
+    /** Unsafe version of {@link #page_name() page_name}. */
     public static @Nullable ByteBuffer npage_name(long struct) { return memByteBufferNT1Safe(memGetAddress(struct + rpmalloc_config_t.PAGE_NAME)); }
-    /** Unsafe version of {@link #page_nameString}. */
+    /** Unsafe version of {@link #page_nameString() page_nameString}. */
     public static @Nullable String npage_nameString(long struct) { return memASCIISafe(memGetAddress(struct + rpmalloc_config_t.PAGE_NAME)); }
-    /** Unsafe version of {@link #huge_page_name}. */
+    /** Unsafe version of {@link #huge_page_name() huge_page_name}. */
     public static @Nullable ByteBuffer nhuge_page_name(long struct) { return memByteBufferNT1Safe(memGetAddress(struct + rpmalloc_config_t.HUGE_PAGE_NAME)); }
-    /** Unsafe version of {@link #huge_page_nameString}. */
+    /** Unsafe version of {@link #huge_page_nameString() huge_page_nameString}. */
     public static @Nullable String nhuge_page_nameString(long struct) { return memASCIISafe(memGetAddress(struct + rpmalloc_config_t.HUGE_PAGE_NAME)); }
-    /** Unsafe version of {@link #unmap_on_finalize}. */
+    /** Unsafe version of {@link #unmap_on_finalize() unmap_on_finalize}. */
     public static int nunmap_on_finalize(long struct) { return memGetInt(struct + rpmalloc_config_t.UNMAP_ON_FINALIZE); }
-    /** Unsafe version of {@link #disable_thp}. */
+    /** Unsafe version of {@link #disable_thp() disable_thp}. */
     public static int ndisable_thp(long struct) { return memGetInt(struct + rpmalloc_config_t.DISABLE_THP); }
 
     /** Unsafe version of {@link #page_size(long) page_size}. */
@@ -257,12 +246,16 @@ public class rpmalloc_config_t extends Struct<rpmalloc_config_t> implements Nati
     public static void ndisable_decommit(long struct, int value) { memPutInt(struct + rpmalloc_config_t.DISABLE_DECOMMIT, value); }
     /** Unsafe version of {@link #page_name(ByteBuffer) page_name}. */
     public static void npage_name(long struct, @Nullable ByteBuffer value) {
-        if (CHECKS) { checkNT1Safe(value); }
+        if (CHECKS) {
+            checkNT1Safe(value);
+        }
         memPutAddress(struct + rpmalloc_config_t.PAGE_NAME, memAddressSafe(value));
     }
     /** Unsafe version of {@link #huge_page_name(ByteBuffer) huge_page_name}. */
     public static void nhuge_page_name(long struct, @Nullable ByteBuffer value) {
-        if (CHECKS) { checkNT1Safe(value); }
+        if (CHECKS) {
+            checkNT1Safe(value);
+        }
         memPutAddress(struct + rpmalloc_config_t.HUGE_PAGE_NAME, memAddressSafe(value));
     }
     /** Unsafe version of {@link #unmap_on_finalize(boolean) unmap_on_finalize}. */

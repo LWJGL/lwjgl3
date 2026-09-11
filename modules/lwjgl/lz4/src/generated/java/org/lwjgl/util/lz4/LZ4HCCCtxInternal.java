@@ -13,7 +13,6 @@ import org.lwjgl.system.*;
 
 import static org.lwjgl.system.Checks.*;
 import static org.lwjgl.system.MemoryUtil.*;
-
 import static org.lwjgl.util.lz4.LZ4HC.*;
 
 /**
@@ -30,7 +29,7 @@ import static org.lwjgl.util.lz4.LZ4HC.*;
  *     short compressionLevel;
  *     LZ4_i8 favorDecSpeed;
  *     LZ4_i8 dirty;
- *     {@link LZ4HCCCtxInternal LZ4HC_CCtx_internal} * const dictCtx;
+ *     {@link LZ4HCCCtxInternal LZ4HC_CCtx_internal} const * dictCtx;
  * }</code></pre>
  */
 @NativeType("struct LZ4HC_CCtx_internal")
@@ -58,7 +57,7 @@ public class LZ4HCCCtxInternal extends Struct<LZ4HCCCtxInternal> {
         DICTCTX;
 
     static {
-        Layout layout = __struct(
+        var layout = __struct(
             __array(4, LZ4HC_HASHTABLESIZE),
             __array(2, LZ4HC_MAXD),
             __member(POINTER_SIZE),
@@ -106,53 +105,41 @@ public class LZ4HCCCtxInternal extends Struct<LZ4HCCCtxInternal> {
      * <p>The created instance holds a strong reference to the container object.</p>
      */
     public LZ4HCCCtxInternal(ByteBuffer container) {
-        super(memAddress(container), __checkContainer(container, SIZEOF));
+        __checkContainer(container, SIZEOF);
+        super(memAddress(container), container);
     }
 
     @Override
     public int sizeof() { return SIZEOF; }
 
     /** @return a {@link IntBuffer} view of the {@code hashTable} field. */
-    @NativeType("LZ4_u32[LZ4HC_HASHTABLESIZE]")
-    public IntBuffer hashTable() { return nhashTable(address()); }
+    public @NativeType("LZ4_u32[LZ4HC_HASHTABLESIZE]") IntBuffer hashTable() { return nhashTable(address()); }
     /** @return the value at the specified index of the {@code hashTable} field. */
-    @NativeType("LZ4_u32")
-    public int hashTable(int index) { return nhashTable(address(), index); }
+    public @NativeType("LZ4_u32") int hashTable(int index) { return nhashTable(address(), index); }
     /** @return a {@link ShortBuffer} view of the {@code chainTable} field. */
-    @NativeType("LZ4_u16[LZ4HC_MAXD]")
-    public ShortBuffer chainTable() { return nchainTable(address()); }
+    public @NativeType("LZ4_u16[LZ4HC_MAXD]") ShortBuffer chainTable() { return nchainTable(address()); }
     /** @return the value at the specified index of the {@code chainTable} field. */
-    @NativeType("LZ4_u16")
-    public short chainTable(int index) { return nchainTable(address(), index); }
+    public @NativeType("LZ4_u16") short chainTable(int index) { return nchainTable(address(), index); }
     /** @return a {@link ByteBuffer} view of the data pointed to by the {@code end} field. */
-    @NativeType("LZ4_byte const *")
-    public ByteBuffer end(int capacity) { return nend(address(), capacity); }
+    public @NativeType("LZ4_byte const *") ByteBuffer end(int capacity) { return nend(address(), capacity); }
     /** @return a {@link ByteBuffer} view of the data pointed to by the {@code prefixStart} field. */
-    @NativeType("LZ4_byte const *")
-    public ByteBuffer prefixStart(int capacity) { return nprefixStart(address(), capacity); }
+    public @NativeType("LZ4_byte const *") ByteBuffer prefixStart(int capacity) { return nprefixStart(address(), capacity); }
     /** @return a {@link ByteBuffer} view of the data pointed to by the {@code dictStart} field. */
-    @NativeType("LZ4_byte const *")
-    public ByteBuffer dictStart(int capacity) { return ndictStart(address(), capacity); }
+    public @NativeType("LZ4_byte const *") ByteBuffer dictStart(int capacity) { return ndictStart(address(), capacity); }
     /** @return the value of the {@code dictLimit} field. */
-    @NativeType("LZ4_u32")
-    public int dictLimit() { return ndictLimit(address()); }
+    public @NativeType("LZ4_u32") int dictLimit() { return ndictLimit(address()); }
     /** @return the value of the {@code lowLimit} field. */
-    @NativeType("LZ4_u32")
-    public int lowLimit() { return nlowLimit(address()); }
+    public @NativeType("LZ4_u32") int lowLimit() { return nlowLimit(address()); }
     /** @return the value of the {@code nextToUpdate} field. */
-    @NativeType("LZ4_u32")
-    public int nextToUpdate() { return nnextToUpdate(address()); }
+    public @NativeType("LZ4_u32") int nextToUpdate() { return nnextToUpdate(address()); }
     /** @return the value of the {@code compressionLevel} field. */
     public short compressionLevel() { return ncompressionLevel(address()); }
     /** @return the value of the {@code favorDecSpeed} field. */
-    @NativeType("LZ4_i8")
-    public byte favorDecSpeed() { return nfavorDecSpeed(address()); }
+    public @NativeType("LZ4_i8") byte favorDecSpeed() { return nfavorDecSpeed(address()); }
     /** @return the value of the {@code dirty} field. */
-    @NativeType("LZ4_i8")
-    public byte dirty() { return ndirty(address()); }
+    public @NativeType("LZ4_i8") byte dirty() { return ndirty(address()); }
     /** @return a {@link LZ4HCCCtxInternal} view of the struct pointed to by the {@code dictCtx} field. */
-    @NativeType("LZ4HC_CCtx_internal * const")
-    public LZ4HCCCtxInternal dictCtx() { return ndictCtx(address()); }
+    public @NativeType("LZ4HC_CCtx_internal const *") LZ4HCCCtxInternal dictCtx() { return ndictCtx(address()); }
 
     // -----------------------------------
 
@@ -183,37 +170,33 @@ public class LZ4HCCCtxInternal extends Struct<LZ4HCCCtxInternal> {
 
     // -----------------------------------
 
-    /** Unsafe version of {@link #hashTable}. */
+    /** Unsafe version of {@link #hashTable() hashTable}. */
     public static IntBuffer nhashTable(long struct) { return memIntBuffer(struct + LZ4HCCCtxInternal.HASHTABLE, LZ4HC_HASHTABLESIZE); }
     /** Unsafe version of {@link #hashTable(int) hashTable}. */
-    public static int nhashTable(long struct, int index) {
-        return memGetInt(struct + LZ4HCCCtxInternal.HASHTABLE + check(index, LZ4HC_HASHTABLESIZE) * 4);
-    }
-    /** Unsafe version of {@link #chainTable}. */
+    public static int nhashTable(long struct, int index) { return memGetInt(struct + LZ4HCCCtxInternal.HASHTABLE + check(index, LZ4HC_HASHTABLESIZE) * 4); }
+    /** Unsafe version of {@link #chainTable() chainTable}. */
     public static ShortBuffer nchainTable(long struct) { return memShortBuffer(struct + LZ4HCCCtxInternal.CHAINTABLE, LZ4HC_MAXD); }
     /** Unsafe version of {@link #chainTable(int) chainTable}. */
-    public static short nchainTable(long struct, int index) {
-        return memGetShort(struct + LZ4HCCCtxInternal.CHAINTABLE + check(index, LZ4HC_MAXD) * 2);
-    }
+    public static short nchainTable(long struct, int index) { return memGetShort(struct + LZ4HCCCtxInternal.CHAINTABLE + check(index, LZ4HC_MAXD) * 2); }
     /** Unsafe version of {@link #end(int) end}. */
     public static ByteBuffer nend(long struct, int capacity) { return memByteBuffer(memGetAddress(struct + LZ4HCCCtxInternal.END), capacity); }
     /** Unsafe version of {@link #prefixStart(int) prefixStart}. */
     public static ByteBuffer nprefixStart(long struct, int capacity) { return memByteBuffer(memGetAddress(struct + LZ4HCCCtxInternal.PREFIXSTART), capacity); }
     /** Unsafe version of {@link #dictStart(int) dictStart}. */
     public static ByteBuffer ndictStart(long struct, int capacity) { return memByteBuffer(memGetAddress(struct + LZ4HCCCtxInternal.DICTSTART), capacity); }
-    /** Unsafe version of {@link #dictLimit}. */
+    /** Unsafe version of {@link #dictLimit() dictLimit}. */
     public static int ndictLimit(long struct) { return memGetInt(struct + LZ4HCCCtxInternal.DICTLIMIT); }
-    /** Unsafe version of {@link #lowLimit}. */
+    /** Unsafe version of {@link #lowLimit() lowLimit}. */
     public static int nlowLimit(long struct) { return memGetInt(struct + LZ4HCCCtxInternal.LOWLIMIT); }
-    /** Unsafe version of {@link #nextToUpdate}. */
+    /** Unsafe version of {@link #nextToUpdate() nextToUpdate}. */
     public static int nnextToUpdate(long struct) { return memGetInt(struct + LZ4HCCCtxInternal.NEXTTOUPDATE); }
-    /** Unsafe version of {@link #compressionLevel}. */
+    /** Unsafe version of {@link #compressionLevel() compressionLevel}. */
     public static short ncompressionLevel(long struct) { return memGetShort(struct + LZ4HCCCtxInternal.COMPRESSIONLEVEL); }
-    /** Unsafe version of {@link #favorDecSpeed}. */
+    /** Unsafe version of {@link #favorDecSpeed() favorDecSpeed}. */
     public static byte nfavorDecSpeed(long struct) { return memGetByte(struct + LZ4HCCCtxInternal.FAVORDECSPEED); }
-    /** Unsafe version of {@link #dirty}. */
+    /** Unsafe version of {@link #dirty() dirty}. */
     public static byte ndirty(long struct) { return memGetByte(struct + LZ4HCCCtxInternal.DIRTY); }
-    /** Unsafe version of {@link #dictCtx}. */
+    /** Unsafe version of {@link #dictCtx() dictCtx}. */
     public static LZ4HCCCtxInternal ndictCtx(long struct) { return LZ4HCCCtxInternal.create(memGetAddress(struct + LZ4HCCCtxInternal.DICTCTX)); }
 
     // -----------------------------------
@@ -260,46 +243,33 @@ public class LZ4HCCCtxInternal extends Struct<LZ4HCCCtxInternal> {
         }
 
         /** @return a {@link IntBuffer} view of the {@code hashTable} field. */
-        @NativeType("LZ4_u32[LZ4HC_HASHTABLESIZE]")
-        public IntBuffer hashTable() { return LZ4HCCCtxInternal.nhashTable(address()); }
+        public @NativeType("LZ4_u32[LZ4HC_HASHTABLESIZE]") IntBuffer hashTable() { return LZ4HCCCtxInternal.nhashTable(address()); }
         /** @return the value at the specified index of the {@code hashTable} field. */
-        @NativeType("LZ4_u32")
-        public int hashTable(int index) { return LZ4HCCCtxInternal.nhashTable(address(), index); }
+        public @NativeType("LZ4_u32") int hashTable(int index) { return LZ4HCCCtxInternal.nhashTable(address(), index); }
         /** @return a {@link ShortBuffer} view of the {@code chainTable} field. */
-        @NativeType("LZ4_u16[LZ4HC_MAXD]")
-        public ShortBuffer chainTable() { return LZ4HCCCtxInternal.nchainTable(address()); }
+        public @NativeType("LZ4_u16[LZ4HC_MAXD]") ShortBuffer chainTable() { return LZ4HCCCtxInternal.nchainTable(address()); }
         /** @return the value at the specified index of the {@code chainTable} field. */
-        @NativeType("LZ4_u16")
-        public short chainTable(int index) { return LZ4HCCCtxInternal.nchainTable(address(), index); }
+        public @NativeType("LZ4_u16") short chainTable(int index) { return LZ4HCCCtxInternal.nchainTable(address(), index); }
         /** @return a {@link ByteBuffer} view of the data pointed to by the {@code end} field. */
-        @NativeType("LZ4_byte const *")
-        public ByteBuffer end(int capacity) { return LZ4HCCCtxInternal.nend(address(), capacity); }
+        public @NativeType("LZ4_byte const *") ByteBuffer end(int capacity) { return LZ4HCCCtxInternal.nend(address(), capacity); }
         /** @return a {@link ByteBuffer} view of the data pointed to by the {@code prefixStart} field. */
-        @NativeType("LZ4_byte const *")
-        public ByteBuffer prefixStart(int capacity) { return LZ4HCCCtxInternal.nprefixStart(address(), capacity); }
+        public @NativeType("LZ4_byte const *") ByteBuffer prefixStart(int capacity) { return LZ4HCCCtxInternal.nprefixStart(address(), capacity); }
         /** @return a {@link ByteBuffer} view of the data pointed to by the {@code dictStart} field. */
-        @NativeType("LZ4_byte const *")
-        public ByteBuffer dictStart(int capacity) { return LZ4HCCCtxInternal.ndictStart(address(), capacity); }
+        public @NativeType("LZ4_byte const *") ByteBuffer dictStart(int capacity) { return LZ4HCCCtxInternal.ndictStart(address(), capacity); }
         /** @return the value of the {@code dictLimit} field. */
-        @NativeType("LZ4_u32")
-        public int dictLimit() { return LZ4HCCCtxInternal.ndictLimit(address()); }
+        public @NativeType("LZ4_u32") int dictLimit() { return LZ4HCCCtxInternal.ndictLimit(address()); }
         /** @return the value of the {@code lowLimit} field. */
-        @NativeType("LZ4_u32")
-        public int lowLimit() { return LZ4HCCCtxInternal.nlowLimit(address()); }
+        public @NativeType("LZ4_u32") int lowLimit() { return LZ4HCCCtxInternal.nlowLimit(address()); }
         /** @return the value of the {@code nextToUpdate} field. */
-        @NativeType("LZ4_u32")
-        public int nextToUpdate() { return LZ4HCCCtxInternal.nnextToUpdate(address()); }
+        public @NativeType("LZ4_u32") int nextToUpdate() { return LZ4HCCCtxInternal.nnextToUpdate(address()); }
         /** @return the value of the {@code compressionLevel} field. */
         public short compressionLevel() { return LZ4HCCCtxInternal.ncompressionLevel(address()); }
         /** @return the value of the {@code favorDecSpeed} field. */
-        @NativeType("LZ4_i8")
-        public byte favorDecSpeed() { return LZ4HCCCtxInternal.nfavorDecSpeed(address()); }
+        public @NativeType("LZ4_i8") byte favorDecSpeed() { return LZ4HCCCtxInternal.nfavorDecSpeed(address()); }
         /** @return the value of the {@code dirty} field. */
-        @NativeType("LZ4_i8")
-        public byte dirty() { return LZ4HCCCtxInternal.ndirty(address()); }
+        public @NativeType("LZ4_i8") byte dirty() { return LZ4HCCCtxInternal.ndirty(address()); }
         /** @return a {@link LZ4HCCCtxInternal} view of the struct pointed to by the {@code dictCtx} field. */
-        @NativeType("LZ4HC_CCtx_internal * const")
-        public LZ4HCCCtxInternal dictCtx() { return LZ4HCCCtxInternal.ndictCtx(address()); }
+        public @NativeType("LZ4HC_CCtx_internal const *") LZ4HCCCtxInternal dictCtx() { return LZ4HCCCtxInternal.ndictCtx(address()); }
 
     }
 

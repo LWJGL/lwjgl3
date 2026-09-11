@@ -14,7 +14,6 @@ import org.lwjgl.system.*;
 
 import static org.lwjgl.system.Checks.*;
 import static org.lwjgl.system.MemoryUtil.*;
-import static org.lwjgl.system.MemoryStack.*;
 
 /**
  * <pre>{@code
@@ -45,7 +44,7 @@ public class VkValidationFeaturesEXT extends Struct<VkValidationFeaturesEXT> imp
         PDISABLEDVALIDATIONFEATURES;
 
     static {
-        Layout layout = __struct(
+        var layout = __struct(
             __member(4),
             __member(POINTER_SIZE),
             __member(4),
@@ -81,30 +80,25 @@ public class VkValidationFeaturesEXT extends Struct<VkValidationFeaturesEXT> imp
      * <p>The created instance holds a strong reference to the container object.</p>
      */
     public VkValidationFeaturesEXT(ByteBuffer container) {
-        super(memAddress(container), __checkContainer(container, SIZEOF));
+        __checkContainer(container, SIZEOF);
+        super(memAddress(container), container);
     }
 
     @Override
     public int sizeof() { return SIZEOF; }
 
     /** @return the value of the {@code sType} field. */
-    @NativeType("VkStructureType")
-    public int sType() { return nsType(address()); }
+    public @NativeType("VkStructureType") int sType() { return nsType(address()); }
     /** @return the value of the {@code pNext} field. */
-    @NativeType("void const *")
-    public long pNext() { return npNext(address()); }
+    public @NativeType("void const *") long pNext() { return npNext(address()); }
     /** @return the value of the {@code enabledValidationFeatureCount} field. */
-    @NativeType("uint32_t")
-    public int enabledValidationFeatureCount() { return nenabledValidationFeatureCount(address()); }
+    public @NativeType("uint32_t") int enabledValidationFeatureCount() { return nenabledValidationFeatureCount(address()); }
     /** @return a {@link IntBuffer} view of the data pointed to by the {@code pEnabledValidationFeatures} field. */
-    @NativeType("VkValidationFeatureEnableEXT const *")
-    public @Nullable IntBuffer pEnabledValidationFeatures() { return npEnabledValidationFeatures(address()); }
+    public @Nullable @NativeType("VkValidationFeatureEnableEXT const *") IntBuffer pEnabledValidationFeatures() { return npEnabledValidationFeatures(address()); }
     /** @return the value of the {@code disabledValidationFeatureCount} field. */
-    @NativeType("uint32_t")
-    public int disabledValidationFeatureCount() { return ndisabledValidationFeatureCount(address()); }
+    public @NativeType("uint32_t") int disabledValidationFeatureCount() { return ndisabledValidationFeatureCount(address()); }
     /** @return a {@link IntBuffer} view of the data pointed to by the {@code pDisabledValidationFeatures} field. */
-    @NativeType("VkValidationFeatureDisableEXT const *")
-    public @Nullable IntBuffer pDisabledValidationFeatures() { return npDisabledValidationFeatures(address()); }
+    public @Nullable @NativeType("VkValidationFeatureDisableEXT const *") IntBuffer pDisabledValidationFeatures() { return npDisabledValidationFeatures(address()); }
 
     /** Sets the specified value to the {@code sType} field. */
     public VkValidationFeaturesEXT sType(@NativeType("VkStructureType") int value) { nsType(address(), value); return this; }
@@ -128,7 +122,6 @@ public class VkValidationFeaturesEXT extends Struct<VkValidationFeaturesEXT> imp
         pNext(pNext);
         pEnabledValidationFeatures(pEnabledValidationFeatures);
         pDisabledValidationFeatures(pDisabledValidationFeatures);
-
         return this;
     }
 
@@ -158,7 +151,7 @@ public class VkValidationFeaturesEXT extends Struct<VkValidationFeaturesEXT> imp
 
     /** Returns a new {@code VkValidationFeaturesEXT} instance allocated with {@link BufferUtils}. */
     public static VkValidationFeaturesEXT create() {
-        ByteBuffer container = BufferUtils.createByteBuffer(SIZEOF);
+        var container = BufferUtils.createByteBuffer(SIZEOF);
         return new VkValidationFeaturesEXT(memAddress(container), container);
     }
 
@@ -196,7 +189,7 @@ public class VkValidationFeaturesEXT extends Struct<VkValidationFeaturesEXT> imp
      * @param capacity the buffer capacity
      */
     public static VkValidationFeaturesEXT.Buffer create(int capacity) {
-        ByteBuffer container = __create(capacity, SIZEOF);
+        var container = __create(capacity, SIZEOF);
         return new Buffer(memAddress(container), container, -1, 0, capacity, capacity);
     }
 
@@ -255,15 +248,15 @@ public class VkValidationFeaturesEXT extends Struct<VkValidationFeaturesEXT> imp
 
     // -----------------------------------
 
-    /** Unsafe version of {@link #sType}. */
+    /** Unsafe version of {@link #sType() sType}. */
     public static int nsType(long struct) { return memGetInt(struct + VkValidationFeaturesEXT.STYPE); }
-    /** Unsafe version of {@link #pNext}. */
+    /** Unsafe version of {@link #pNext() pNext}. */
     public static long npNext(long struct) { return memGetAddress(struct + VkValidationFeaturesEXT.PNEXT); }
-    /** Unsafe version of {@link #enabledValidationFeatureCount}. */
+    /** Unsafe version of {@link #enabledValidationFeatureCount() enabledValidationFeatureCount}. */
     public static int nenabledValidationFeatureCount(long struct) { return memGetInt(struct + VkValidationFeaturesEXT.ENABLEDVALIDATIONFEATURECOUNT); }
     /** Unsafe version of {@link #pEnabledValidationFeatures() pEnabledValidationFeatures}. */
     public static @Nullable IntBuffer npEnabledValidationFeatures(long struct) { return memIntBufferSafe(memGetAddress(struct + VkValidationFeaturesEXT.PENABLEDVALIDATIONFEATURES), nenabledValidationFeatureCount(struct)); }
-    /** Unsafe version of {@link #disabledValidationFeatureCount}. */
+    /** Unsafe version of {@link #disabledValidationFeatureCount() disabledValidationFeatureCount}. */
     public static int ndisabledValidationFeatureCount(long struct) { return memGetInt(struct + VkValidationFeaturesEXT.DISABLEDVALIDATIONFEATURECOUNT); }
     /** Unsafe version of {@link #pDisabledValidationFeatures() pDisabledValidationFeatures}. */
     public static @Nullable IntBuffer npDisabledValidationFeatures(long struct) { return memIntBufferSafe(memGetAddress(struct + VkValidationFeaturesEXT.PDISABLEDVALIDATIONFEATURES), ndisabledValidationFeatureCount(struct)); }
@@ -275,11 +268,17 @@ public class VkValidationFeaturesEXT extends Struct<VkValidationFeaturesEXT> imp
     /** Sets the specified value to the {@code enabledValidationFeatureCount} field of the specified {@code struct}. */
     public static void nenabledValidationFeatureCount(long struct, int value) { memPutInt(struct + VkValidationFeaturesEXT.ENABLEDVALIDATIONFEATURECOUNT, value); }
     /** Unsafe version of {@link #pEnabledValidationFeatures(IntBuffer) pEnabledValidationFeatures}. */
-    public static void npEnabledValidationFeatures(long struct, @Nullable IntBuffer value) { memPutAddress(struct + VkValidationFeaturesEXT.PENABLEDVALIDATIONFEATURES, memAddressSafe(value)); nenabledValidationFeatureCount(struct, value == null ? 0 : value.remaining()); }
+    public static void npEnabledValidationFeatures(long struct, @Nullable IntBuffer value) {
+        memPutAddress(struct + VkValidationFeaturesEXT.PENABLEDVALIDATIONFEATURES, memAddressSafe(value));
+        nenabledValidationFeatureCount(struct, value == null ? 0 : value.remaining());
+    }
     /** Sets the specified value to the {@code disabledValidationFeatureCount} field of the specified {@code struct}. */
     public static void ndisabledValidationFeatureCount(long struct, int value) { memPutInt(struct + VkValidationFeaturesEXT.DISABLEDVALIDATIONFEATURECOUNT, value); }
     /** Unsafe version of {@link #pDisabledValidationFeatures(IntBuffer) pDisabledValidationFeatures}. */
-    public static void npDisabledValidationFeatures(long struct, @Nullable IntBuffer value) { memPutAddress(struct + VkValidationFeaturesEXT.PDISABLEDVALIDATIONFEATURES, memAddressSafe(value)); ndisabledValidationFeatureCount(struct, value == null ? 0 : value.remaining()); }
+    public static void npDisabledValidationFeatures(long struct, @Nullable IntBuffer value) {
+        memPutAddress(struct + VkValidationFeaturesEXT.PDISABLEDVALIDATIONFEATURES, memAddressSafe(value));
+        ndisabledValidationFeatureCount(struct, value == null ? 0 : value.remaining());
+    }
 
     /**
      * Validates pointer members that should not be {@code NULL}.
@@ -339,23 +338,17 @@ public class VkValidationFeaturesEXT extends Struct<VkValidationFeaturesEXT> imp
         }
 
         /** @return the value of the {@code sType} field. */
-        @NativeType("VkStructureType")
-        public int sType() { return VkValidationFeaturesEXT.nsType(address()); }
+        public @NativeType("VkStructureType") int sType() { return VkValidationFeaturesEXT.nsType(address()); }
         /** @return the value of the {@code pNext} field. */
-        @NativeType("void const *")
-        public long pNext() { return VkValidationFeaturesEXT.npNext(address()); }
+        public @NativeType("void const *") long pNext() { return VkValidationFeaturesEXT.npNext(address()); }
         /** @return the value of the {@code enabledValidationFeatureCount} field. */
-        @NativeType("uint32_t")
-        public int enabledValidationFeatureCount() { return VkValidationFeaturesEXT.nenabledValidationFeatureCount(address()); }
+        public @NativeType("uint32_t") int enabledValidationFeatureCount() { return VkValidationFeaturesEXT.nenabledValidationFeatureCount(address()); }
         /** @return a {@link IntBuffer} view of the data pointed to by the {@code pEnabledValidationFeatures} field. */
-        @NativeType("VkValidationFeatureEnableEXT const *")
-        public @Nullable IntBuffer pEnabledValidationFeatures() { return VkValidationFeaturesEXT.npEnabledValidationFeatures(address()); }
+        public @Nullable @NativeType("VkValidationFeatureEnableEXT const *") IntBuffer pEnabledValidationFeatures() { return VkValidationFeaturesEXT.npEnabledValidationFeatures(address()); }
         /** @return the value of the {@code disabledValidationFeatureCount} field. */
-        @NativeType("uint32_t")
-        public int disabledValidationFeatureCount() { return VkValidationFeaturesEXT.ndisabledValidationFeatureCount(address()); }
+        public @NativeType("uint32_t") int disabledValidationFeatureCount() { return VkValidationFeaturesEXT.ndisabledValidationFeatureCount(address()); }
         /** @return a {@link IntBuffer} view of the data pointed to by the {@code pDisabledValidationFeatures} field. */
-        @NativeType("VkValidationFeatureDisableEXT const *")
-        public @Nullable IntBuffer pDisabledValidationFeatures() { return VkValidationFeaturesEXT.npDisabledValidationFeatures(address()); }
+        public @Nullable @NativeType("VkValidationFeatureDisableEXT const *") IntBuffer pDisabledValidationFeatures() { return VkValidationFeaturesEXT.npDisabledValidationFeatures(address()); }
 
         /** Sets the specified value to the {@code sType} field. */
         public VkValidationFeaturesEXT.Buffer sType(@NativeType("VkStructureType") int value) { VkValidationFeaturesEXT.nsType(address(), value); return this; }

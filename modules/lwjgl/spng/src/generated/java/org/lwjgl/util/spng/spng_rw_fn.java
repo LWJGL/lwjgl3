@@ -8,41 +8,31 @@ package org.lwjgl.util.spng;
 import org.jspecify.annotations.*;
 
 import org.lwjgl.system.*;
+import org.lwjgl.system.ffm.*;
 
 import static org.lwjgl.system.MemoryUtil.*;
+import static org.lwjgl.system.ffm.FFM.*;
 
 /** Callback function: {@link #invoke spng_rw_fn *} */
-public abstract class spng_rw_fn extends Callback implements spng_rw_fnI {
+@FunctionalInterface
+@NativeType("spng_rw_fn *")
+public interface spng_rw_fn extends Callback {
 
-    /**
-     * Creates a {@code spng_rw_fn} instance from the specified function pointer.
-     *
-     * @return the new {@code spng_rw_fn}
-     */
-    public static spng_rw_fn create(long functionPointer) { return create(Callback.get(functionPointer), functionPointer); }
+    UpcallBinder<spng_rw_fn> $ = ffmUpcall(spng_rw_fn.class, SPNG.LazyInit.BINDER_CONFIG);
+
+    @Override
+    default UpcallBinder<spng_rw_fn> binder() { return $; }
+
+    /** Creates a {@code spng_rw_fn} instance from the specified function pointer. */
+    static spng_rw_fn create(long functionPointer) { return $.container(Upcalls.get(functionPointer), functionPointer); }
 
     /** Like {@link #create(long) create}, but returns {@code null} if {@code functionPointer} is {@code NULL}. */
-    public static @Nullable spng_rw_fn createSafe(long functionPointer) { return functionPointer == NULL ? null : create(functionPointer); }
+    static @Nullable spng_rw_fn createSafe(long functionPointer) { return functionPointer == NULL ? null : create(functionPointer); }
 
-    /** Creates a {@code spng_rw_fn} instance that delegates to the specified {@code spng_rw_fnI} instance. */
-    public static spng_rw_fn create(spng_rw_fnI instance) { return create(instance, instance.address()); }
+    /** Creates a {@code spng_rw_fn} instance that delegates to the specified callback. */
+    static spng_rw_fn create(spng_rw_fn instance) { return $.container(instance, instance.address()); }
 
-    private static spng_rw_fn create(spng_rw_fnI instance, long functionPointer) {
-        return instance instanceof spng_rw_fn
-            ? (spng_rw_fn)instance
-            : new spng_rw_fn(functionPointer) {
-                @Override public int invoke(long ctx, long user, long dst_src, long length) {
-                    return instance.invoke(ctx, user, dst_src, length);
-                }
-            };
-    }
-
-    protected spng_rw_fn() {
-        super(DESCRIPTOR);
-    }
-
-    spng_rw_fn(long functionPointer) {
-        super(functionPointer);
-    }
+    /** {@code int (* spng_rw_fn *) (spng_ctx * ctx, void * user, void * dst_src, size_t length)} */
+    int invoke(@FFMPointer @NativeType("spng_ctx *") long ctx, @FFMPointer @NativeType("void *") long user, @FFMPointer @NativeType("void *") long dst_src, @FFMPointer @NativeType("size_t") long length);
 
 }

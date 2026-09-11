@@ -13,7 +13,6 @@ import org.lwjgl.*;
 import org.lwjgl.system.*;
 
 import static org.lwjgl.system.MemoryUtil.*;
-import static org.lwjgl.system.MemoryStack.*;
 
 /**
  * <pre><code>
@@ -50,7 +49,7 @@ public class XrWorldMeshBlockStateML extends Struct<XrWorldMeshBlockStateML> imp
         XrPosef.createSafe(NULL);
         XrExtent3DfEXT.createSafe(NULL);
 
-        Layout layout = __struct(
+        var layout = __struct(
             __member(4),
             __member(POINTER_SIZE),
             __member(XrUuidEXT.SIZEOF, XrUuidEXT.ALIGNOF),
@@ -88,18 +87,17 @@ public class XrWorldMeshBlockStateML extends Struct<XrWorldMeshBlockStateML> imp
      * <p>The created instance holds a strong reference to the container object.</p>
      */
     public XrWorldMeshBlockStateML(ByteBuffer container) {
-        super(memAddress(container), __checkContainer(container, SIZEOF));
+        __checkContainer(container, SIZEOF);
+        super(memAddress(container), container);
     }
 
     @Override
     public int sizeof() { return SIZEOF; }
 
     /** @return the value of the {@code type} field. */
-    @NativeType("XrStructureType")
-    public int type() { return ntype(address()); }
+    public @NativeType("XrStructureType") int type() { return ntype(address()); }
     /** @return the value of the {@code next} field. */
-    @NativeType("void *")
-    public long next() { return nnext(address()); }
+    public @NativeType("void *") long next() { return nnext(address()); }
     /** @return a {@link XrUuidEXT} view of the {@code uuid} field. */
     public XrUuidEXT uuid() { return nuuid(address()); }
     /** @return a {@link XrPosef} view of the {@code meshBoundingBoxCenter} field. */
@@ -107,11 +105,9 @@ public class XrWorldMeshBlockStateML extends Struct<XrWorldMeshBlockStateML> imp
     /** @return a {@link XrExtent3DfEXT} view of the {@code meshBoundingBoxExtents} field. */
     public XrExtent3DfEXT meshBoundingBoxExtents() { return nmeshBoundingBoxExtents(address()); }
     /** @return the value of the {@code lastUpdateTime} field. */
-    @NativeType("XrTime")
-    public long lastUpdateTime() { return nlastUpdateTime(address()); }
+    public @NativeType("XrTime") long lastUpdateTime() { return nlastUpdateTime(address()); }
     /** @return the value of the {@code status} field. */
-    @NativeType("XrWorldMeshBlockStatusML")
-    public int status() { return nstatus(address()); }
+    public @NativeType("XrWorldMeshBlockStatusML") int status() { return nstatus(address()); }
 
     /** Sets the specified value to the {@code type} field. */
     public XrWorldMeshBlockStateML type(@NativeType("XrStructureType") int value) { ntype(address(), value); return this; }
@@ -153,7 +149,6 @@ public class XrWorldMeshBlockStateML extends Struct<XrWorldMeshBlockStateML> imp
         meshBoundingBoxExtents(meshBoundingBoxExtents);
         lastUpdateTime(lastUpdateTime);
         status(status);
-
         return this;
     }
 
@@ -183,7 +178,7 @@ public class XrWorldMeshBlockStateML extends Struct<XrWorldMeshBlockStateML> imp
 
     /** Returns a new {@code XrWorldMeshBlockStateML} instance allocated with {@link BufferUtils}. */
     public static XrWorldMeshBlockStateML create() {
-        ByteBuffer container = BufferUtils.createByteBuffer(SIZEOF);
+        var container = BufferUtils.createByteBuffer(SIZEOF);
         return new XrWorldMeshBlockStateML(memAddress(container), container);
     }
 
@@ -221,7 +216,7 @@ public class XrWorldMeshBlockStateML extends Struct<XrWorldMeshBlockStateML> imp
      * @param capacity the buffer capacity
      */
     public static XrWorldMeshBlockStateML.Buffer create(int capacity) {
-        ByteBuffer container = __create(capacity, SIZEOF);
+        var container = __create(capacity, SIZEOF);
         return new Buffer(memAddress(container), container, -1, 0, capacity, capacity);
     }
 
@@ -280,19 +275,19 @@ public class XrWorldMeshBlockStateML extends Struct<XrWorldMeshBlockStateML> imp
 
     // -----------------------------------
 
-    /** Unsafe version of {@link #type}. */
+    /** Unsafe version of {@link #type() type}. */
     public static int ntype(long struct) { return memGetInt(struct + XrWorldMeshBlockStateML.TYPE); }
-    /** Unsafe version of {@link #next}. */
+    /** Unsafe version of {@link #next() next}. */
     public static long nnext(long struct) { return memGetAddress(struct + XrWorldMeshBlockStateML.NEXT); }
-    /** Unsafe version of {@link #uuid}. */
+    /** Unsafe version of {@link #uuid() uuid}. */
     public static XrUuidEXT nuuid(long struct) { return XrUuidEXT.create(struct + XrWorldMeshBlockStateML.UUID); }
-    /** Unsafe version of {@link #meshBoundingBoxCenter}. */
+    /** Unsafe version of {@link #meshBoundingBoxCenter() meshBoundingBoxCenter}. */
     public static XrPosef nmeshBoundingBoxCenter(long struct) { return XrPosef.create(struct + XrWorldMeshBlockStateML.MESHBOUNDINGBOXCENTER); }
-    /** Unsafe version of {@link #meshBoundingBoxExtents}. */
+    /** Unsafe version of {@link #meshBoundingBoxExtents() meshBoundingBoxExtents}. */
     public static XrExtent3DfEXT nmeshBoundingBoxExtents(long struct) { return XrExtent3DfEXT.create(struct + XrWorldMeshBlockStateML.MESHBOUNDINGBOXEXTENTS); }
-    /** Unsafe version of {@link #lastUpdateTime}. */
+    /** Unsafe version of {@link #lastUpdateTime() lastUpdateTime}. */
     public static long nlastUpdateTime(long struct) { return memGetLong(struct + XrWorldMeshBlockStateML.LASTUPDATETIME); }
-    /** Unsafe version of {@link #status}. */
+    /** Unsafe version of {@link #status() status}. */
     public static int nstatus(long struct) { return memGetInt(struct + XrWorldMeshBlockStateML.STATUS); }
 
     /** Unsafe version of {@link #type(int) type}. */
@@ -354,11 +349,9 @@ public class XrWorldMeshBlockStateML extends Struct<XrWorldMeshBlockStateML> imp
         }
 
         /** @return the value of the {@code type} field. */
-        @NativeType("XrStructureType")
-        public int type() { return XrWorldMeshBlockStateML.ntype(address()); }
+        public @NativeType("XrStructureType") int type() { return XrWorldMeshBlockStateML.ntype(address()); }
         /** @return the value of the {@code next} field. */
-        @NativeType("void *")
-        public long next() { return XrWorldMeshBlockStateML.nnext(address()); }
+        public @NativeType("void *") long next() { return XrWorldMeshBlockStateML.nnext(address()); }
         /** @return a {@link XrUuidEXT} view of the {@code uuid} field. */
         public XrUuidEXT uuid() { return XrWorldMeshBlockStateML.nuuid(address()); }
         /** @return a {@link XrPosef} view of the {@code meshBoundingBoxCenter} field. */
@@ -366,11 +359,9 @@ public class XrWorldMeshBlockStateML extends Struct<XrWorldMeshBlockStateML> imp
         /** @return a {@link XrExtent3DfEXT} view of the {@code meshBoundingBoxExtents} field. */
         public XrExtent3DfEXT meshBoundingBoxExtents() { return XrWorldMeshBlockStateML.nmeshBoundingBoxExtents(address()); }
         /** @return the value of the {@code lastUpdateTime} field. */
-        @NativeType("XrTime")
-        public long lastUpdateTime() { return XrWorldMeshBlockStateML.nlastUpdateTime(address()); }
+        public @NativeType("XrTime") long lastUpdateTime() { return XrWorldMeshBlockStateML.nlastUpdateTime(address()); }
         /** @return the value of the {@code status} field. */
-        @NativeType("XrWorldMeshBlockStatusML")
-        public int status() { return XrWorldMeshBlockStateML.nstatus(address()); }
+        public @NativeType("XrWorldMeshBlockStatusML") int status() { return XrWorldMeshBlockStateML.nstatus(address()); }
 
         /** Sets the specified value to the {@code type} field. */
         public XrWorldMeshBlockStateML.Buffer type(@NativeType("XrStructureType") int value) { XrWorldMeshBlockStateML.ntype(address(), value); return this; }

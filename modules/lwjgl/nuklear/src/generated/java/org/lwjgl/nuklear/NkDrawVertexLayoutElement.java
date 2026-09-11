@@ -13,7 +13,6 @@ import org.lwjgl.*;
 import org.lwjgl.system.*;
 
 import static org.lwjgl.system.MemoryUtil.*;
-import static org.lwjgl.system.MemoryStack.*;
 
 /**
  * <pre>{@code
@@ -39,7 +38,7 @@ public class NkDrawVertexLayoutElement extends Struct<NkDrawVertexLayoutElement>
         OFFSET;
 
     static {
-        Layout layout = __struct(
+        var layout = __struct(
             __member(4),
             __member(4),
             __member(POINTER_SIZE)
@@ -69,21 +68,19 @@ public class NkDrawVertexLayoutElement extends Struct<NkDrawVertexLayoutElement>
      * <p>The created instance holds a strong reference to the container object.</p>
      */
     public NkDrawVertexLayoutElement(ByteBuffer container) {
-        super(memAddress(container), __checkContainer(container, SIZEOF));
+        __checkContainer(container, SIZEOF);
+        super(memAddress(container), container);
     }
 
     @Override
     public int sizeof() { return SIZEOF; }
 
     /** @return the value of the {@code attribute} field. */
-    @NativeType("enum nk_draw_vertex_layout_attribute")
-    public int attribute() { return nattribute(address()); }
+    public @NativeType("enum nk_draw_vertex_layout_attribute") int attribute() { return nattribute(address()); }
     /** @return the value of the {@code format} field. */
-    @NativeType("enum nk_draw_vertex_layout_format")
-    public int format() { return nformat(address()); }
+    public @NativeType("enum nk_draw_vertex_layout_format") int format() { return nformat(address()); }
     /** @return the value of the {@code offset} field. */
-    @NativeType("nk_size")
-    public long offset() { return noffset(address()); }
+    public @NativeType("nk_size") long offset() { return noffset(address()); }
 
     /** Sets the specified value to the {@code attribute} field. */
     public NkDrawVertexLayoutElement attribute(@NativeType("enum nk_draw_vertex_layout_attribute") int value) { nattribute(address(), value); return this; }
@@ -101,7 +98,6 @@ public class NkDrawVertexLayoutElement extends Struct<NkDrawVertexLayoutElement>
         attribute(attribute);
         format(format);
         offset(offset);
-
         return this;
     }
 
@@ -131,7 +127,7 @@ public class NkDrawVertexLayoutElement extends Struct<NkDrawVertexLayoutElement>
 
     /** Returns a new {@code NkDrawVertexLayoutElement} instance allocated with {@link BufferUtils}. */
     public static NkDrawVertexLayoutElement create() {
-        ByteBuffer container = BufferUtils.createByteBuffer(SIZEOF);
+        var container = BufferUtils.createByteBuffer(SIZEOF);
         return new NkDrawVertexLayoutElement(memAddress(container), container);
     }
 
@@ -169,7 +165,7 @@ public class NkDrawVertexLayoutElement extends Struct<NkDrawVertexLayoutElement>
      * @param capacity the buffer capacity
      */
     public static NkDrawVertexLayoutElement.Buffer create(int capacity) {
-        ByteBuffer container = __create(capacity, SIZEOF);
+        var container = __create(capacity, SIZEOF);
         return new Buffer(memAddress(container), container, -1, 0, capacity, capacity);
     }
 
@@ -228,11 +224,11 @@ public class NkDrawVertexLayoutElement extends Struct<NkDrawVertexLayoutElement>
 
     // -----------------------------------
 
-    /** Unsafe version of {@link #attribute}. */
+    /** Unsafe version of {@link #attribute() attribute}. */
     public static int nattribute(long struct) { return memGetInt(struct + NkDrawVertexLayoutElement.ATTRIBUTE); }
-    /** Unsafe version of {@link #format}. */
+    /** Unsafe version of {@link #format() format}. */
     public static int nformat(long struct) { return memGetInt(struct + NkDrawVertexLayoutElement.FORMAT); }
-    /** Unsafe version of {@link #offset}. */
+    /** Unsafe version of {@link #offset() offset}. */
     public static long noffset(long struct) { return memGetAddress(struct + NkDrawVertexLayoutElement.OFFSET); }
 
     /** Unsafe version of {@link #attribute(int) attribute}. */
@@ -286,14 +282,11 @@ public class NkDrawVertexLayoutElement extends Struct<NkDrawVertexLayoutElement>
         }
 
         /** @return the value of the {@code attribute} field. */
-        @NativeType("enum nk_draw_vertex_layout_attribute")
-        public int attribute() { return NkDrawVertexLayoutElement.nattribute(address()); }
+        public @NativeType("enum nk_draw_vertex_layout_attribute") int attribute() { return NkDrawVertexLayoutElement.nattribute(address()); }
         /** @return the value of the {@code format} field. */
-        @NativeType("enum nk_draw_vertex_layout_format")
-        public int format() { return NkDrawVertexLayoutElement.nformat(address()); }
+        public @NativeType("enum nk_draw_vertex_layout_format") int format() { return NkDrawVertexLayoutElement.nformat(address()); }
         /** @return the value of the {@code offset} field. */
-        @NativeType("nk_size")
-        public long offset() { return NkDrawVertexLayoutElement.noffset(address()); }
+        public @NativeType("nk_size") long offset() { return NkDrawVertexLayoutElement.noffset(address()); }
 
         /** Sets the specified value to the {@code attribute} field. */
         public NkDrawVertexLayoutElement.Buffer attribute(@NativeType("enum nk_draw_vertex_layout_attribute") int value) { NkDrawVertexLayoutElement.nattribute(address(), value); return this; }

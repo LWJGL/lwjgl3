@@ -5,12 +5,22 @@
  */
 package org.lwjgl.openxr;
 
-import org.lwjgl.system.*;
+import java.lang.foreign.*;
 
-import static org.lwjgl.system.Checks.*;
-import static org.lwjgl.system.JNI.*;
+import org.lwjgl.system.*;
+import org.lwjgl.system.ffm.*;
+
+import static org.lwjgl.system.ffm.FFM.*;
 
 public class QCOMTrackingOptimizationSettings {
+
+    public static final Binding $ = ffmGenerate(Binding.class, XR.LIBRARY_CONFIG);
+
+    @FFMFunctionAddress
+    @FFMPrefix("xr")
+    public interface Binding {
+        int SetTrackingOptimizationSettingsHintQCOM(MemorySegment __functionAddress, @FFMPointer long session, @FFMUnsigned int domain, @FFMUnsigned int hint);
+    }
 
     public static final int XR_QCOM_tracking_optimization_settings_SPEC_VERSION = 2;
 
@@ -38,13 +48,9 @@ public class QCOMTrackingOptimizationSettings {
     // --- [ xrSetTrackingOptimizationSettingsHintQCOM ] ---
 
     /** {@code XrResult xrSetTrackingOptimizationSettingsHintQCOM(XrSession session, XrTrackingOptimizationSettingsDomainQCOM domain, XrTrackingOptimizationSettingsHintQCOM hint)} */
-    @NativeType("XrResult")
-    public static int xrSetTrackingOptimizationSettingsHintQCOM(XrSession session, @NativeType("XrTrackingOptimizationSettingsDomainQCOM") int domain, @NativeType("XrTrackingOptimizationSettingsHintQCOM") int hint) {
-        long __functionAddress = session.getCapabilities().xrSetTrackingOptimizationSettingsHintQCOM;
-        if (CHECKS) {
-            check(__functionAddress);
-        }
-        return callPI(session.address(), domain, hint, __functionAddress);
+    public static @NativeType("XrResult") int xrSetTrackingOptimizationSettingsHintQCOM(XrSession session, @NativeType("XrTrackingOptimizationSettingsDomainQCOM") int domain, @NativeType("XrTrackingOptimizationSettingsHintQCOM") int hint) {
+        var __functionAddress = session.capabilities().xrSetTrackingOptimizationSettingsHintQCOM;
+        return $.SetTrackingOptimizationSettingsHintQCOM(__functionAddress, session.address(), domain, hint);
     }
 
 }

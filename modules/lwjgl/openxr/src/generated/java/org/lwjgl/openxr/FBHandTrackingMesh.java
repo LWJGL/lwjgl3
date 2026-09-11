@@ -5,12 +5,22 @@
  */
 package org.lwjgl.openxr;
 
-import org.lwjgl.system.*;
+import java.lang.foreign.*;
 
-import static org.lwjgl.system.Checks.*;
-import static org.lwjgl.system.JNI.*;
+import org.lwjgl.system.*;
+import org.lwjgl.system.ffm.*;
+
+import static org.lwjgl.system.ffm.FFM.*;
 
 public class FBHandTrackingMesh {
+
+    public static final Binding $ = ffmGenerate(Binding.class, XR.LIBRARY_CONFIG);
+
+    @FFMFunctionAddress
+    @FFMPrefix("xr")
+    public interface Binding {
+        int GetHandMeshFB(MemorySegment __functionAddress, @FFMPointer long handTracker, @FFMPointer long mesh);
+    }
 
     public static final int XR_FB_hand_tracking_mesh_SPEC_VERSION = 3;
 
@@ -28,16 +38,12 @@ public class FBHandTrackingMesh {
 
     /** {@code XrResult xrGetHandMeshFB(XrHandTrackerEXT handTracker, XrHandTrackingMeshFB * mesh)} */
     public static int nxrGetHandMeshFB(XrHandTrackerEXT handTracker, long mesh) {
-        long __functionAddress = handTracker.getCapabilities().xrGetHandMeshFB;
-        if (CHECKS) {
-            check(__functionAddress);
-        }
-        return callPPI(handTracker.address(), mesh, __functionAddress);
+        var __functionAddress = handTracker.capabilities().xrGetHandMeshFB;
+        return $.GetHandMeshFB(__functionAddress, handTracker.address(), mesh);
     }
 
     /** {@code XrResult xrGetHandMeshFB(XrHandTrackerEXT handTracker, XrHandTrackingMeshFB * mesh)} */
-    @NativeType("XrResult")
-    public static int xrGetHandMeshFB(XrHandTrackerEXT handTracker, @NativeType("XrHandTrackingMeshFB *") XrHandTrackingMeshFB mesh) {
+    public static @NativeType("XrResult") int xrGetHandMeshFB(XrHandTrackerEXT handTracker, @NativeType("XrHandTrackingMeshFB *") XrHandTrackingMeshFB mesh) {
         return nxrGetHandMeshFB(handTracker, mesh.address());
     }
 

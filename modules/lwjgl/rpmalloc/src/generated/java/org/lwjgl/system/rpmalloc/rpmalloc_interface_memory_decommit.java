@@ -8,41 +8,31 @@ package org.lwjgl.system.rpmalloc;
 import org.jspecify.annotations.*;
 
 import org.lwjgl.system.*;
+import org.lwjgl.system.ffm.*;
 
 import static org.lwjgl.system.MemoryUtil.*;
+import static org.lwjgl.system.ffm.FFM.*;
 
 /** Callback function: {@link #invoke (* anonymous)} */
-public abstract class rpmalloc_interface_memory_decommit extends Callback implements rpmalloc_interface_memory_decommitI {
+@FunctionalInterface
+@NativeType("int (*) (void *, size_t)")
+public interface rpmalloc_interface_memory_decommit extends Callback {
 
-    /**
-     * Creates a {@code rpmalloc_interface_memory_decommit} instance from the specified function pointer.
-     *
-     * @return the new {@code rpmalloc_interface_memory_decommit}
-     */
-    public static rpmalloc_interface_memory_decommit create(long functionPointer) { return create(Callback.get(functionPointer), functionPointer); }
+    UpcallBinder<rpmalloc_interface_memory_decommit> $ = ffmUpcall(rpmalloc_interface_memory_decommit.class, RPmalloc.LazyInit.BINDER_CONFIG);
+
+    @Override
+    default UpcallBinder<rpmalloc_interface_memory_decommit> binder() { return $; }
+
+    /** Creates a {@code rpmalloc_interface_memory_decommit} instance from the specified function pointer. */
+    static rpmalloc_interface_memory_decommit create(long functionPointer) { return $.container(Upcalls.get(functionPointer), functionPointer); }
 
     /** Like {@link #create(long) create}, but returns {@code null} if {@code functionPointer} is {@code NULL}. */
-    public static @Nullable rpmalloc_interface_memory_decommit createSafe(long functionPointer) { return functionPointer == NULL ? null : create(functionPointer); }
+    static @Nullable rpmalloc_interface_memory_decommit createSafe(long functionPointer) { return functionPointer == NULL ? null : create(functionPointer); }
 
-    /** Creates a {@code rpmalloc_interface_memory_decommit} instance that delegates to the specified {@code rpmalloc_interface_memory_decommitI} instance. */
-    public static rpmalloc_interface_memory_decommit create(rpmalloc_interface_memory_decommitI instance) { return create(instance, instance.address()); }
+    /** Creates a {@code rpmalloc_interface_memory_decommit} instance that delegates to the specified callback. */
+    static rpmalloc_interface_memory_decommit create(rpmalloc_interface_memory_decommit instance) { return $.container(instance, instance.address()); }
 
-    private static rpmalloc_interface_memory_decommit create(rpmalloc_interface_memory_decommitI instance, long functionPointer) {
-        return instance instanceof rpmalloc_interface_memory_decommit
-            ? (rpmalloc_interface_memory_decommit)instance
-            : new rpmalloc_interface_memory_decommit(functionPointer) {
-                @Override public int invoke(long address, long size) {
-                    return instance.invoke(address, size);
-                }
-            };
-    }
-
-    protected rpmalloc_interface_memory_decommit() {
-        super(DESCRIPTOR);
-    }
-
-    rpmalloc_interface_memory_decommit(long functionPointer) {
-        super(functionPointer);
-    }
+    /** {@code int (*) (void * address, size_t size)} */
+    int invoke(@FFMPointer @NativeType("void *") long address, @FFMPointer @NativeType("size_t") long size);
 
 }

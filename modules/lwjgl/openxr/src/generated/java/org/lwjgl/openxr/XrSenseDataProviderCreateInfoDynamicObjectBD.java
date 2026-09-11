@@ -14,7 +14,6 @@ import org.lwjgl.system.*;
 
 import static org.lwjgl.system.Checks.*;
 import static org.lwjgl.system.MemoryUtil.*;
-import static org.lwjgl.system.MemoryStack.*;
 
 /**
  * <pre>{@code
@@ -41,7 +40,7 @@ public class XrSenseDataProviderCreateInfoDynamicObjectBD extends Struct<XrSense
         TRACKINGTYPES;
 
     static {
-        Layout layout = __struct(
+        var layout = __struct(
             __member(4),
             __member(POINTER_SIZE),
             __member(4),
@@ -73,24 +72,21 @@ public class XrSenseDataProviderCreateInfoDynamicObjectBD extends Struct<XrSense
      * <p>The created instance holds a strong reference to the container object.</p>
      */
     public XrSenseDataProviderCreateInfoDynamicObjectBD(ByteBuffer container) {
-        super(memAddress(container), __checkContainer(container, SIZEOF));
+        __checkContainer(container, SIZEOF);
+        super(memAddress(container), container);
     }
 
     @Override
     public int sizeof() { return SIZEOF; }
 
     /** @return the value of the {@code type} field. */
-    @NativeType("XrStructureType")
-    public int type() { return ntype(address()); }
+    public @NativeType("XrStructureType") int type() { return ntype(address()); }
     /** @return the value of the {@code next} field. */
-    @NativeType("void const *")
-    public long next() { return nnext(address()); }
+    public @NativeType("void const *") long next() { return nnext(address()); }
     /** @return the value of the {@code trackingTypeCount} field. */
-    @NativeType("uint32_t")
-    public int trackingTypeCount() { return ntrackingTypeCount(address()); }
+    public @NativeType("uint32_t") int trackingTypeCount() { return ntrackingTypeCount(address()); }
     /** @return a {@link IntBuffer} view of the data pointed to by the {@code trackingTypes} field. */
-    @NativeType("XrDynamicObjectTypeBD const *")
-    public IntBuffer trackingTypes() { return ntrackingTypes(address()); }
+    public @NativeType("XrDynamicObjectTypeBD const *") IntBuffer trackingTypes() { return ntrackingTypes(address()); }
 
     /** Sets the specified value to the {@code type} field. */
     public XrSenseDataProviderCreateInfoDynamicObjectBD type(@NativeType("XrStructureType") int value) { ntype(address(), value); return this; }
@@ -110,7 +106,6 @@ public class XrSenseDataProviderCreateInfoDynamicObjectBD extends Struct<XrSense
         type(type);
         next(next);
         trackingTypes(trackingTypes);
-
         return this;
     }
 
@@ -140,7 +135,7 @@ public class XrSenseDataProviderCreateInfoDynamicObjectBD extends Struct<XrSense
 
     /** Returns a new {@code XrSenseDataProviderCreateInfoDynamicObjectBD} instance allocated with {@link BufferUtils}. */
     public static XrSenseDataProviderCreateInfoDynamicObjectBD create() {
-        ByteBuffer container = BufferUtils.createByteBuffer(SIZEOF);
+        var container = BufferUtils.createByteBuffer(SIZEOF);
         return new XrSenseDataProviderCreateInfoDynamicObjectBD(memAddress(container), container);
     }
 
@@ -178,7 +173,7 @@ public class XrSenseDataProviderCreateInfoDynamicObjectBD extends Struct<XrSense
      * @param capacity the buffer capacity
      */
     public static XrSenseDataProviderCreateInfoDynamicObjectBD.Buffer create(int capacity) {
-        ByteBuffer container = __create(capacity, SIZEOF);
+        var container = __create(capacity, SIZEOF);
         return new Buffer(memAddress(container), container, -1, 0, capacity, capacity);
     }
 
@@ -237,11 +232,11 @@ public class XrSenseDataProviderCreateInfoDynamicObjectBD extends Struct<XrSense
 
     // -----------------------------------
 
-    /** Unsafe version of {@link #type}. */
+    /** Unsafe version of {@link #type() type}. */
     public static int ntype(long struct) { return memGetInt(struct + XrSenseDataProviderCreateInfoDynamicObjectBD.TYPE); }
-    /** Unsafe version of {@link #next}. */
+    /** Unsafe version of {@link #next() next}. */
     public static long nnext(long struct) { return memGetAddress(struct + XrSenseDataProviderCreateInfoDynamicObjectBD.NEXT); }
-    /** Unsafe version of {@link #trackingTypeCount}. */
+    /** Unsafe version of {@link #trackingTypeCount() trackingTypeCount}. */
     public static int ntrackingTypeCount(long struct) { return memGetInt(struct + XrSenseDataProviderCreateInfoDynamicObjectBD.TRACKINGTYPECOUNT); }
     /** Unsafe version of {@link #trackingTypes() trackingTypes}. */
     public static IntBuffer ntrackingTypes(long struct) { return memIntBuffer(memGetAddress(struct + XrSenseDataProviderCreateInfoDynamicObjectBD.TRACKINGTYPES), ntrackingTypeCount(struct)); }
@@ -253,7 +248,10 @@ public class XrSenseDataProviderCreateInfoDynamicObjectBD extends Struct<XrSense
     /** Sets the specified value to the {@code trackingTypeCount} field of the specified {@code struct}. */
     public static void ntrackingTypeCount(long struct, int value) { memPutInt(struct + XrSenseDataProviderCreateInfoDynamicObjectBD.TRACKINGTYPECOUNT, value); }
     /** Unsafe version of {@link #trackingTypes(IntBuffer) trackingTypes}. */
-    public static void ntrackingTypes(long struct, IntBuffer value) { memPutAddress(struct + XrSenseDataProviderCreateInfoDynamicObjectBD.TRACKINGTYPES, memAddress(value)); ntrackingTypeCount(struct, value.remaining()); }
+    public static void ntrackingTypes(long struct, IntBuffer value) {
+        memPutAddress(struct + XrSenseDataProviderCreateInfoDynamicObjectBD.TRACKINGTYPES, memAddress(value));
+        ntrackingTypeCount(struct, value.remaining());
+    }
 
     /**
      * Validates pointer members that should not be {@code NULL}.
@@ -308,17 +306,13 @@ public class XrSenseDataProviderCreateInfoDynamicObjectBD extends Struct<XrSense
         }
 
         /** @return the value of the {@code type} field. */
-        @NativeType("XrStructureType")
-        public int type() { return XrSenseDataProviderCreateInfoDynamicObjectBD.ntype(address()); }
+        public @NativeType("XrStructureType") int type() { return XrSenseDataProviderCreateInfoDynamicObjectBD.ntype(address()); }
         /** @return the value of the {@code next} field. */
-        @NativeType("void const *")
-        public long next() { return XrSenseDataProviderCreateInfoDynamicObjectBD.nnext(address()); }
+        public @NativeType("void const *") long next() { return XrSenseDataProviderCreateInfoDynamicObjectBD.nnext(address()); }
         /** @return the value of the {@code trackingTypeCount} field. */
-        @NativeType("uint32_t")
-        public int trackingTypeCount() { return XrSenseDataProviderCreateInfoDynamicObjectBD.ntrackingTypeCount(address()); }
+        public @NativeType("uint32_t") int trackingTypeCount() { return XrSenseDataProviderCreateInfoDynamicObjectBD.ntrackingTypeCount(address()); }
         /** @return a {@link IntBuffer} view of the data pointed to by the {@code trackingTypes} field. */
-        @NativeType("XrDynamicObjectTypeBD const *")
-        public IntBuffer trackingTypes() { return XrSenseDataProviderCreateInfoDynamicObjectBD.ntrackingTypes(address()); }
+        public @NativeType("XrDynamicObjectTypeBD const *") IntBuffer trackingTypes() { return XrSenseDataProviderCreateInfoDynamicObjectBD.ntrackingTypes(address()); }
 
         /** Sets the specified value to the {@code type} field. */
         public XrSenseDataProviderCreateInfoDynamicObjectBD.Buffer type(@NativeType("XrStructureType") int value) { XrSenseDataProviderCreateInfoDynamicObjectBD.ntype(address(), value); return this; }

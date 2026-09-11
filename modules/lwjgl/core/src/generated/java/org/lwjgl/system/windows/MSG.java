@@ -13,7 +13,6 @@ import org.lwjgl.*;
 import org.lwjgl.system.*;
 
 import static org.lwjgl.system.MemoryUtil.*;
-import static org.lwjgl.system.MemoryStack.*;
 
 /**
  * <pre><code>
@@ -46,7 +45,7 @@ public class MSG extends Struct<MSG> implements NativeResource {
     static {
         POINT.createSafe(NULL);
 
-        Layout layout = __struct(
+        var layout = __struct(
             __member(POINTER_SIZE),
             __member(4),
             __member(POINTER_SIZE),
@@ -82,27 +81,23 @@ public class MSG extends Struct<MSG> implements NativeResource {
      * <p>The created instance holds a strong reference to the container object.</p>
      */
     public MSG(ByteBuffer container) {
-        super(memAddress(container), __checkContainer(container, SIZEOF));
+        __checkContainer(container, SIZEOF);
+        super(memAddress(container), container);
     }
 
     @Override
     public int sizeof() { return SIZEOF; }
 
     /** @return the value of the {@code hwnd} field. */
-    @NativeType("HWND")
-    public long hwnd() { return nhwnd(address()); }
+    public @NativeType("HWND") long hwnd() { return nhwnd(address()); }
     /** @return the value of the {@code message} field. */
-    @NativeType("UINT")
-    public int message() { return nmessage(address()); }
+    public @NativeType("UINT") int message() { return nmessage(address()); }
     /** @return the value of the {@code wParam} field. */
-    @NativeType("WPARAM")
-    public long wParam() { return nwParam(address()); }
+    public @NativeType("WPARAM") long wParam() { return nwParam(address()); }
     /** @return the value of the {@code lParam} field. */
-    @NativeType("LPARAM")
-    public long lParam() { return nlParam(address()); }
+    public @NativeType("LPARAM") long lParam() { return nlParam(address()); }
     /** @return the value of the {@code time} field. */
-    @NativeType("DWORD")
-    public int time() { return ntime(address()); }
+    public @NativeType("DWORD") int time() { return ntime(address()); }
     /** @return a {@link POINT} view of the {@code pt} field. */
     public POINT pt() { return npt(address()); }
 
@@ -136,7 +131,6 @@ public class MSG extends Struct<MSG> implements NativeResource {
         lParam(lParam);
         time(time);
         pt(pt);
-
         return this;
     }
 
@@ -166,7 +160,7 @@ public class MSG extends Struct<MSG> implements NativeResource {
 
     /** Returns a new {@code MSG} instance allocated with {@link BufferUtils}. */
     public static MSG create() {
-        ByteBuffer container = BufferUtils.createByteBuffer(SIZEOF);
+        var container = BufferUtils.createByteBuffer(SIZEOF);
         return new MSG(memAddress(container), container);
     }
 
@@ -204,7 +198,7 @@ public class MSG extends Struct<MSG> implements NativeResource {
      * @param capacity the buffer capacity
      */
     public static MSG.Buffer create(int capacity) {
-        ByteBuffer container = __create(capacity, SIZEOF);
+        var container = __create(capacity, SIZEOF);
         return new Buffer(memAddress(container), container, -1, 0, capacity, capacity);
     }
 
@@ -263,17 +257,17 @@ public class MSG extends Struct<MSG> implements NativeResource {
 
     // -----------------------------------
 
-    /** Unsafe version of {@link #hwnd}. */
+    /** Unsafe version of {@link #hwnd() hwnd}. */
     public static long nhwnd(long struct) { return memGetAddress(struct + MSG.HWND); }
-    /** Unsafe version of {@link #message}. */
+    /** Unsafe version of {@link #message() message}. */
     public static int nmessage(long struct) { return memGetInt(struct + MSG.MESSAGE); }
-    /** Unsafe version of {@link #wParam}. */
+    /** Unsafe version of {@link #wParam() wParam}. */
     public static long nwParam(long struct) { return memGetAddress(struct + MSG.WPARAM); }
-    /** Unsafe version of {@link #lParam}. */
+    /** Unsafe version of {@link #lParam() lParam}. */
     public static long nlParam(long struct) { return memGetAddress(struct + MSG.LPARAM); }
-    /** Unsafe version of {@link #time}. */
+    /** Unsafe version of {@link #time() time}. */
     public static int ntime(long struct) { return memGetInt(struct + MSG.TIME); }
-    /** Unsafe version of {@link #pt}. */
+    /** Unsafe version of {@link #pt() pt}. */
     public static POINT npt(long struct) { return POINT.create(struct + MSG.PT); }
 
     /** Unsafe version of {@link #hwnd(long) hwnd}. */
@@ -333,20 +327,15 @@ public class MSG extends Struct<MSG> implements NativeResource {
         }
 
         /** @return the value of the {@code hwnd} field. */
-        @NativeType("HWND")
-        public long hwnd() { return MSG.nhwnd(address()); }
+        public @NativeType("HWND") long hwnd() { return MSG.nhwnd(address()); }
         /** @return the value of the {@code message} field. */
-        @NativeType("UINT")
-        public int message() { return MSG.nmessage(address()); }
+        public @NativeType("UINT") int message() { return MSG.nmessage(address()); }
         /** @return the value of the {@code wParam} field. */
-        @NativeType("WPARAM")
-        public long wParam() { return MSG.nwParam(address()); }
+        public @NativeType("WPARAM") long wParam() { return MSG.nwParam(address()); }
         /** @return the value of the {@code lParam} field. */
-        @NativeType("LPARAM")
-        public long lParam() { return MSG.nlParam(address()); }
+        public @NativeType("LPARAM") long lParam() { return MSG.nlParam(address()); }
         /** @return the value of the {@code time} field. */
-        @NativeType("DWORD")
-        public int time() { return MSG.ntime(address()); }
+        public @NativeType("DWORD") int time() { return MSG.ntime(address()); }
         /** @return a {@link POINT} view of the {@code pt} field. */
         public POINT pt() { return MSG.npt(address()); }
 

@@ -12,10 +12,8 @@ import java.nio.*;
 import org.lwjgl.*;
 import org.lwjgl.system.*;
 
-import static org.lwjgl.system.MemoryUtil.*;
-import static org.lwjgl.system.MemoryStack.*;
-
 import static org.lwjgl.openxr.XR10.*;
+import static org.lwjgl.system.MemoryUtil.*;
 
 /**
  * <pre>{@code
@@ -42,7 +40,7 @@ public class XrExtensionProperties extends Struct<XrExtensionProperties> impleme
         EXTENSIONVERSION;
 
     static {
-        Layout layout = __struct(
+        var layout = __struct(
             __member(4),
             __member(POINTER_SIZE),
             __array(1, XR_MAX_EXTENSION_NAME_SIZE),
@@ -74,27 +72,23 @@ public class XrExtensionProperties extends Struct<XrExtensionProperties> impleme
      * <p>The created instance holds a strong reference to the container object.</p>
      */
     public XrExtensionProperties(ByteBuffer container) {
-        super(memAddress(container), __checkContainer(container, SIZEOF));
+        __checkContainer(container, SIZEOF);
+        super(memAddress(container), container);
     }
 
     @Override
     public int sizeof() { return SIZEOF; }
 
     /** @return the value of the {@code type} field. */
-    @NativeType("XrStructureType")
-    public int type() { return ntype(address()); }
+    public @NativeType("XrStructureType") int type() { return ntype(address()); }
     /** @return the value of the {@code next} field. */
-    @NativeType("void *")
-    public long next() { return nnext(address()); }
+    public @NativeType("void *") long next() { return nnext(address()); }
     /** @return a {@link ByteBuffer} view of the {@code extensionName} field. */
-    @NativeType("char[XR_MAX_EXTENSION_NAME_SIZE]")
-    public ByteBuffer extensionName() { return nextensionName(address()); }
+    public @NativeType("char[XR_MAX_EXTENSION_NAME_SIZE]") ByteBuffer extensionName() { return nextensionName(address()); }
     /** @return the null-terminated string stored in the {@code extensionName} field. */
-    @NativeType("char[XR_MAX_EXTENSION_NAME_SIZE]")
-    public String extensionNameString() { return nextensionNameString(address()); }
+    public @NativeType("char[XR_MAX_EXTENSION_NAME_SIZE]") String extensionNameString() { return nextensionNameString(address()); }
     /** @return the value of the {@code extensionVersion} field. */
-    @NativeType("uint32_t")
-    public int extensionVersion() { return nextensionVersion(address()); }
+    public @NativeType("uint32_t") int extensionVersion() { return nextensionVersion(address()); }
 
     /** Sets the specified value to the {@code type} field. */
     public XrExtensionProperties type(@NativeType("XrStructureType") int value) { ntype(address(), value); return this; }
@@ -110,7 +104,6 @@ public class XrExtensionProperties extends Struct<XrExtensionProperties> impleme
     ) {
         type(type);
         next(next);
-
         return this;
     }
 
@@ -140,7 +133,7 @@ public class XrExtensionProperties extends Struct<XrExtensionProperties> impleme
 
     /** Returns a new {@code XrExtensionProperties} instance allocated with {@link BufferUtils}. */
     public static XrExtensionProperties create() {
-        ByteBuffer container = BufferUtils.createByteBuffer(SIZEOF);
+        var container = BufferUtils.createByteBuffer(SIZEOF);
         return new XrExtensionProperties(memAddress(container), container);
     }
 
@@ -178,7 +171,7 @@ public class XrExtensionProperties extends Struct<XrExtensionProperties> impleme
      * @param capacity the buffer capacity
      */
     public static XrExtensionProperties.Buffer create(int capacity) {
-        ByteBuffer container = __create(capacity, SIZEOF);
+        var container = __create(capacity, SIZEOF);
         return new Buffer(memAddress(container), container, -1, 0, capacity, capacity);
     }
 
@@ -237,15 +230,15 @@ public class XrExtensionProperties extends Struct<XrExtensionProperties> impleme
 
     // -----------------------------------
 
-    /** Unsafe version of {@link #type}. */
+    /** Unsafe version of {@link #type() type}. */
     public static int ntype(long struct) { return memGetInt(struct + XrExtensionProperties.TYPE); }
-    /** Unsafe version of {@link #next}. */
+    /** Unsafe version of {@link #next() next}. */
     public static long nnext(long struct) { return memGetAddress(struct + XrExtensionProperties.NEXT); }
-    /** Unsafe version of {@link #extensionName}. */
+    /** Unsafe version of {@link #extensionName() extensionName}. */
     public static ByteBuffer nextensionName(long struct) { return memByteBuffer(struct + XrExtensionProperties.EXTENSIONNAME, XR_MAX_EXTENSION_NAME_SIZE); }
-    /** Unsafe version of {@link #extensionNameString}. */
+    /** Unsafe version of {@link #extensionNameString() extensionNameString}. */
     public static String nextensionNameString(long struct) { return memUTF8(struct + XrExtensionProperties.EXTENSIONNAME); }
-    /** Unsafe version of {@link #extensionVersion}. */
+    /** Unsafe version of {@link #extensionVersion() extensionVersion}. */
     public static int nextensionVersion(long struct) { return memGetInt(struct + XrExtensionProperties.EXTENSIONVERSION); }
 
     /** Unsafe version of {@link #type(int) type}. */
@@ -297,20 +290,15 @@ public class XrExtensionProperties extends Struct<XrExtensionProperties> impleme
         }
 
         /** @return the value of the {@code type} field. */
-        @NativeType("XrStructureType")
-        public int type() { return XrExtensionProperties.ntype(address()); }
+        public @NativeType("XrStructureType") int type() { return XrExtensionProperties.ntype(address()); }
         /** @return the value of the {@code next} field. */
-        @NativeType("void *")
-        public long next() { return XrExtensionProperties.nnext(address()); }
+        public @NativeType("void *") long next() { return XrExtensionProperties.nnext(address()); }
         /** @return a {@link ByteBuffer} view of the {@code extensionName} field. */
-        @NativeType("char[XR_MAX_EXTENSION_NAME_SIZE]")
-        public ByteBuffer extensionName() { return XrExtensionProperties.nextensionName(address()); }
+        public @NativeType("char[XR_MAX_EXTENSION_NAME_SIZE]") ByteBuffer extensionName() { return XrExtensionProperties.nextensionName(address()); }
         /** @return the null-terminated string stored in the {@code extensionName} field. */
-        @NativeType("char[XR_MAX_EXTENSION_NAME_SIZE]")
-        public String extensionNameString() { return XrExtensionProperties.nextensionNameString(address()); }
+        public @NativeType("char[XR_MAX_EXTENSION_NAME_SIZE]") String extensionNameString() { return XrExtensionProperties.nextensionNameString(address()); }
         /** @return the value of the {@code extensionVersion} field. */
-        @NativeType("uint32_t")
-        public int extensionVersion() { return XrExtensionProperties.nextensionVersion(address()); }
+        public @NativeType("uint32_t") int extensionVersion() { return XrExtensionProperties.nextensionVersion(address()); }
 
         /** Sets the specified value to the {@code type} field. */
         public XrExtensionProperties.Buffer type(@NativeType("XrStructureType") int value) { XrExtensionProperties.ntype(address(), value); return this; }

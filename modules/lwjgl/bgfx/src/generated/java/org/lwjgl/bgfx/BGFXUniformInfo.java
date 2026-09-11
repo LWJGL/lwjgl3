@@ -14,7 +14,6 @@ import org.lwjgl.system.*;
 
 import static org.lwjgl.system.Checks.*;
 import static org.lwjgl.system.MemoryUtil.*;
-import static org.lwjgl.system.MemoryStack.*;
 
 /**
  * <pre>{@code
@@ -40,7 +39,7 @@ public class BGFXUniformInfo extends Struct<BGFXUniformInfo> implements NativeRe
         NUM;
 
     static {
-        Layout layout = __struct(
+        var layout = __struct(
             __array(1, 256),
             __member(4),
             __member(2)
@@ -70,24 +69,21 @@ public class BGFXUniformInfo extends Struct<BGFXUniformInfo> implements NativeRe
      * <p>The created instance holds a strong reference to the container object.</p>
      */
     public BGFXUniformInfo(ByteBuffer container) {
-        super(memAddress(container), __checkContainer(container, SIZEOF));
+        __checkContainer(container, SIZEOF);
+        super(memAddress(container), container);
     }
 
     @Override
     public int sizeof() { return SIZEOF; }
 
     /** @return a {@link ByteBuffer} view of the {@code name} field. */
-    @NativeType("char[256]")
-    public ByteBuffer name() { return nname(address()); }
+    public @NativeType("char[256]") ByteBuffer name() { return nname(address()); }
     /** @return the null-terminated string stored in the {@code name} field. */
-    @NativeType("char[256]")
-    public String nameString() { return nnameString(address()); }
+    public @NativeType("char[256]") String nameString() { return nnameString(address()); }
     /** @return the value of the {@code type} field. */
-    @NativeType("bgfx_uniform_type_t")
-    public int type() { return ntype(address()); }
+    public @NativeType("bgfx_uniform_type_t") int type() { return ntype(address()); }
     /** @return the value of the {@code num} field. */
-    @NativeType("uint16_t")
-    public short num() { return nnum(address()); }
+    public @NativeType("uint16_t") short num() { return nnum(address()); }
 
     /** Copies the specified encoded string to the {@code name} field. */
     public BGFXUniformInfo name(@NativeType("char[256]") ByteBuffer value) { nname(address(), value); return this; }
@@ -105,7 +101,6 @@ public class BGFXUniformInfo extends Struct<BGFXUniformInfo> implements NativeRe
         name(name);
         type(type);
         num(num);
-
         return this;
     }
 
@@ -135,7 +130,7 @@ public class BGFXUniformInfo extends Struct<BGFXUniformInfo> implements NativeRe
 
     /** Returns a new {@code BGFXUniformInfo} instance allocated with {@link BufferUtils}. */
     public static BGFXUniformInfo create() {
-        ByteBuffer container = BufferUtils.createByteBuffer(SIZEOF);
+        var container = BufferUtils.createByteBuffer(SIZEOF);
         return new BGFXUniformInfo(memAddress(container), container);
     }
 
@@ -173,7 +168,7 @@ public class BGFXUniformInfo extends Struct<BGFXUniformInfo> implements NativeRe
      * @param capacity the buffer capacity
      */
     public static BGFXUniformInfo.Buffer create(int capacity) {
-        ByteBuffer container = __create(capacity, SIZEOF);
+        var container = __create(capacity, SIZEOF);
         return new Buffer(memAddress(container), container, -1, 0, capacity, capacity);
     }
 
@@ -232,13 +227,13 @@ public class BGFXUniformInfo extends Struct<BGFXUniformInfo> implements NativeRe
 
     // -----------------------------------
 
-    /** Unsafe version of {@link #name}. */
+    /** Unsafe version of {@link #name() name}. */
     public static ByteBuffer nname(long struct) { return memByteBuffer(struct + BGFXUniformInfo.NAME, 256); }
-    /** Unsafe version of {@link #nameString}. */
+    /** Unsafe version of {@link #nameString() nameString}. */
     public static String nnameString(long struct) { return memASCII(struct + BGFXUniformInfo.NAME); }
-    /** Unsafe version of {@link #type}. */
+    /** Unsafe version of {@link #type() type}. */
     public static int ntype(long struct) { return memGetInt(struct + BGFXUniformInfo.TYPE); }
-    /** Unsafe version of {@link #num}. */
+    /** Unsafe version of {@link #num() num}. */
     public static short nnum(long struct) { return memGetShort(struct + BGFXUniformInfo.NUM); }
 
     /** Unsafe version of {@link #name(ByteBuffer) name}. */
@@ -298,17 +293,13 @@ public class BGFXUniformInfo extends Struct<BGFXUniformInfo> implements NativeRe
         }
 
         /** @return a {@link ByteBuffer} view of the {@code name} field. */
-        @NativeType("char[256]")
-        public ByteBuffer name() { return BGFXUniformInfo.nname(address()); }
+        public @NativeType("char[256]") ByteBuffer name() { return BGFXUniformInfo.nname(address()); }
         /** @return the null-terminated string stored in the {@code name} field. */
-        @NativeType("char[256]")
-        public String nameString() { return BGFXUniformInfo.nnameString(address()); }
+        public @NativeType("char[256]") String nameString() { return BGFXUniformInfo.nnameString(address()); }
         /** @return the value of the {@code type} field. */
-        @NativeType("bgfx_uniform_type_t")
-        public int type() { return BGFXUniformInfo.ntype(address()); }
+        public @NativeType("bgfx_uniform_type_t") int type() { return BGFXUniformInfo.ntype(address()); }
         /** @return the value of the {@code num} field. */
-        @NativeType("uint16_t")
-        public short num() { return BGFXUniformInfo.nnum(address()); }
+        public @NativeType("uint16_t") short num() { return BGFXUniformInfo.nnum(address()); }
 
         /** Copies the specified encoded string to the {@code name} field. */
         public BGFXUniformInfo.Buffer name(@NativeType("char[256]") ByteBuffer value) { BGFXUniformInfo.nname(address(), value); return this; }

@@ -13,7 +13,6 @@ import org.lwjgl.*;
 import org.lwjgl.system.*;
 
 import static org.lwjgl.system.MemoryUtil.*;
-import static org.lwjgl.system.MemoryStack.*;
 
 /**
  * <pre>{@code
@@ -38,7 +37,7 @@ public class VkPhysicalDeviceShaderAbortFeaturesKHR extends Struct<VkPhysicalDev
         SHADERABORT;
 
     static {
-        Layout layout = __struct(
+        var layout = __struct(
             __member(4),
             __member(POINTER_SIZE),
             __member(4)
@@ -68,21 +67,19 @@ public class VkPhysicalDeviceShaderAbortFeaturesKHR extends Struct<VkPhysicalDev
      * <p>The created instance holds a strong reference to the container object.</p>
      */
     public VkPhysicalDeviceShaderAbortFeaturesKHR(ByteBuffer container) {
-        super(memAddress(container), __checkContainer(container, SIZEOF));
+        __checkContainer(container, SIZEOF);
+        super(memAddress(container), container);
     }
 
     @Override
     public int sizeof() { return SIZEOF; }
 
     /** @return the value of the {@code sType} field. */
-    @NativeType("VkStructureType")
-    public int sType() { return nsType(address()); }
+    public @NativeType("VkStructureType") int sType() { return nsType(address()); }
     /** @return the value of the {@code pNext} field. */
-    @NativeType("void *")
-    public long pNext() { return npNext(address()); }
+    public @NativeType("void *") long pNext() { return npNext(address()); }
     /** @return the value of the {@code shaderAbort} field. */
-    @NativeType("VkBool32")
-    public boolean shaderAbort() { return nshaderAbort(address()) != 0; }
+    public @NativeType("VkBool32") boolean shaderAbort() { return nshaderAbort(address()) != 0; }
 
     /** Sets the specified value to the {@code sType} field. */
     public VkPhysicalDeviceShaderAbortFeaturesKHR sType(@NativeType("VkStructureType") int value) { nsType(address(), value); return this; }
@@ -102,7 +99,6 @@ public class VkPhysicalDeviceShaderAbortFeaturesKHR extends Struct<VkPhysicalDev
         sType(sType);
         pNext(pNext);
         shaderAbort(shaderAbort);
-
         return this;
     }
 
@@ -132,7 +128,7 @@ public class VkPhysicalDeviceShaderAbortFeaturesKHR extends Struct<VkPhysicalDev
 
     /** Returns a new {@code VkPhysicalDeviceShaderAbortFeaturesKHR} instance allocated with {@link BufferUtils}. */
     public static VkPhysicalDeviceShaderAbortFeaturesKHR create() {
-        ByteBuffer container = BufferUtils.createByteBuffer(SIZEOF);
+        var container = BufferUtils.createByteBuffer(SIZEOF);
         return new VkPhysicalDeviceShaderAbortFeaturesKHR(memAddress(container), container);
     }
 
@@ -170,7 +166,7 @@ public class VkPhysicalDeviceShaderAbortFeaturesKHR extends Struct<VkPhysicalDev
      * @param capacity the buffer capacity
      */
     public static VkPhysicalDeviceShaderAbortFeaturesKHR.Buffer create(int capacity) {
-        ByteBuffer container = __create(capacity, SIZEOF);
+        var container = __create(capacity, SIZEOF);
         return new Buffer(memAddress(container), container, -1, 0, capacity, capacity);
     }
 
@@ -229,11 +225,11 @@ public class VkPhysicalDeviceShaderAbortFeaturesKHR extends Struct<VkPhysicalDev
 
     // -----------------------------------
 
-    /** Unsafe version of {@link #sType}. */
+    /** Unsafe version of {@link #sType() sType}. */
     public static int nsType(long struct) { return memGetInt(struct + VkPhysicalDeviceShaderAbortFeaturesKHR.STYPE); }
-    /** Unsafe version of {@link #pNext}. */
+    /** Unsafe version of {@link #pNext() pNext}. */
     public static long npNext(long struct) { return memGetAddress(struct + VkPhysicalDeviceShaderAbortFeaturesKHR.PNEXT); }
-    /** Unsafe version of {@link #shaderAbort}. */
+    /** Unsafe version of {@link #shaderAbort() shaderAbort}. */
     public static int nshaderAbort(long struct) { return memGetInt(struct + VkPhysicalDeviceShaderAbortFeaturesKHR.SHADERABORT); }
 
     /** Unsafe version of {@link #sType(int) sType}. */
@@ -287,14 +283,11 @@ public class VkPhysicalDeviceShaderAbortFeaturesKHR extends Struct<VkPhysicalDev
         }
 
         /** @return the value of the {@code sType} field. */
-        @NativeType("VkStructureType")
-        public int sType() { return VkPhysicalDeviceShaderAbortFeaturesKHR.nsType(address()); }
+        public @NativeType("VkStructureType") int sType() { return VkPhysicalDeviceShaderAbortFeaturesKHR.nsType(address()); }
         /** @return the value of the {@code pNext} field. */
-        @NativeType("void *")
-        public long pNext() { return VkPhysicalDeviceShaderAbortFeaturesKHR.npNext(address()); }
+        public @NativeType("void *") long pNext() { return VkPhysicalDeviceShaderAbortFeaturesKHR.npNext(address()); }
         /** @return the value of the {@code shaderAbort} field. */
-        @NativeType("VkBool32")
-        public boolean shaderAbort() { return VkPhysicalDeviceShaderAbortFeaturesKHR.nshaderAbort(address()) != 0; }
+        public @NativeType("VkBool32") boolean shaderAbort() { return VkPhysicalDeviceShaderAbortFeaturesKHR.nshaderAbort(address()) != 0; }
 
         /** Sets the specified value to the {@code sType} field. */
         public VkPhysicalDeviceShaderAbortFeaturesKHR.Buffer sType(@NativeType("VkStructureType") int value) { VkPhysicalDeviceShaderAbortFeaturesKHR.nsType(address(), value); return this; }

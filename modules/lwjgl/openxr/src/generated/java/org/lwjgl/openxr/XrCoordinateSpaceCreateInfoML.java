@@ -13,7 +13,6 @@ import org.lwjgl.*;
 import org.lwjgl.system.*;
 
 import static org.lwjgl.system.MemoryUtil.*;
-import static org.lwjgl.system.MemoryStack.*;
 
 /**
  * <pre><code>
@@ -43,7 +42,7 @@ public class XrCoordinateSpaceCreateInfoML extends Struct<XrCoordinateSpaceCreat
         MLCoordinateFrameUID.createSafe(NULL);
         XrPosef.createSafe(NULL);
 
-        Layout layout = __struct(
+        var layout = __struct(
             __member(4),
             __member(POINTER_SIZE),
             __member(MLCoordinateFrameUID.SIZEOF, MLCoordinateFrameUID.ALIGNOF),
@@ -75,18 +74,17 @@ public class XrCoordinateSpaceCreateInfoML extends Struct<XrCoordinateSpaceCreat
      * <p>The created instance holds a strong reference to the container object.</p>
      */
     public XrCoordinateSpaceCreateInfoML(ByteBuffer container) {
-        super(memAddress(container), __checkContainer(container, SIZEOF));
+        __checkContainer(container, SIZEOF);
+        super(memAddress(container), container);
     }
 
     @Override
     public int sizeof() { return SIZEOF; }
 
     /** @return the value of the {@code type} field. */
-    @NativeType("XrStructureType")
-    public int type() { return ntype(address()); }
+    public @NativeType("XrStructureType") int type() { return ntype(address()); }
     /** @return the value of the {@code next} field. */
-    @NativeType("void const *")
-    public long next() { return nnext(address()); }
+    public @NativeType("void const *") long next() { return nnext(address()); }
     /** @return a {@link MLCoordinateFrameUID} view of the {@code cfuid} field. */
     public MLCoordinateFrameUID cfuid() { return ncfuid(address()); }
     /** @return a {@link XrPosef} view of the {@code poseInCoordinateSpace} field. */
@@ -116,7 +114,6 @@ public class XrCoordinateSpaceCreateInfoML extends Struct<XrCoordinateSpaceCreat
         next(next);
         cfuid(cfuid);
         poseInCoordinateSpace(poseInCoordinateSpace);
-
         return this;
     }
 
@@ -146,7 +143,7 @@ public class XrCoordinateSpaceCreateInfoML extends Struct<XrCoordinateSpaceCreat
 
     /** Returns a new {@code XrCoordinateSpaceCreateInfoML} instance allocated with {@link BufferUtils}. */
     public static XrCoordinateSpaceCreateInfoML create() {
-        ByteBuffer container = BufferUtils.createByteBuffer(SIZEOF);
+        var container = BufferUtils.createByteBuffer(SIZEOF);
         return new XrCoordinateSpaceCreateInfoML(memAddress(container), container);
     }
 
@@ -184,7 +181,7 @@ public class XrCoordinateSpaceCreateInfoML extends Struct<XrCoordinateSpaceCreat
      * @param capacity the buffer capacity
      */
     public static XrCoordinateSpaceCreateInfoML.Buffer create(int capacity) {
-        ByteBuffer container = __create(capacity, SIZEOF);
+        var container = __create(capacity, SIZEOF);
         return new Buffer(memAddress(container), container, -1, 0, capacity, capacity);
     }
 
@@ -243,13 +240,13 @@ public class XrCoordinateSpaceCreateInfoML extends Struct<XrCoordinateSpaceCreat
 
     // -----------------------------------
 
-    /** Unsafe version of {@link #type}. */
+    /** Unsafe version of {@link #type() type}. */
     public static int ntype(long struct) { return memGetInt(struct + XrCoordinateSpaceCreateInfoML.TYPE); }
-    /** Unsafe version of {@link #next}. */
+    /** Unsafe version of {@link #next() next}. */
     public static long nnext(long struct) { return memGetAddress(struct + XrCoordinateSpaceCreateInfoML.NEXT); }
-    /** Unsafe version of {@link #cfuid}. */
+    /** Unsafe version of {@link #cfuid() cfuid}. */
     public static MLCoordinateFrameUID ncfuid(long struct) { return MLCoordinateFrameUID.create(struct + XrCoordinateSpaceCreateInfoML.CFUID); }
-    /** Unsafe version of {@link #poseInCoordinateSpace}. */
+    /** Unsafe version of {@link #poseInCoordinateSpace() poseInCoordinateSpace}. */
     public static XrPosef nposeInCoordinateSpace(long struct) { return XrPosef.create(struct + XrCoordinateSpaceCreateInfoML.POSEINCOORDINATESPACE); }
 
     /** Unsafe version of {@link #type(int) type}. */
@@ -305,11 +302,9 @@ public class XrCoordinateSpaceCreateInfoML extends Struct<XrCoordinateSpaceCreat
         }
 
         /** @return the value of the {@code type} field. */
-        @NativeType("XrStructureType")
-        public int type() { return XrCoordinateSpaceCreateInfoML.ntype(address()); }
+        public @NativeType("XrStructureType") int type() { return XrCoordinateSpaceCreateInfoML.ntype(address()); }
         /** @return the value of the {@code next} field. */
-        @NativeType("void const *")
-        public long next() { return XrCoordinateSpaceCreateInfoML.nnext(address()); }
+        public @NativeType("void const *") long next() { return XrCoordinateSpaceCreateInfoML.nnext(address()); }
         /** @return a {@link MLCoordinateFrameUID} view of the {@code cfuid} field. */
         public MLCoordinateFrameUID cfuid() { return XrCoordinateSpaceCreateInfoML.ncfuid(address()); }
         /** @return a {@link XrPosef} view of the {@code poseInCoordinateSpace} field. */

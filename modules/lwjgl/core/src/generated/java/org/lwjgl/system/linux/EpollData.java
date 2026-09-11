@@ -14,7 +14,6 @@ import org.lwjgl.system.*;
 
 import static org.lwjgl.system.Checks.*;
 import static org.lwjgl.system.MemoryUtil.*;
-import static org.lwjgl.system.MemoryStack.*;
 
 /**
  * <pre>{@code
@@ -42,7 +41,7 @@ public class EpollData extends Struct<EpollData> implements NativeResource {
         U64;
 
     static {
-        Layout layout = __union(
+        var layout = __union(
             __member(POINTER_SIZE),
             __member(4),
             __member(4),
@@ -74,23 +73,21 @@ public class EpollData extends Struct<EpollData> implements NativeResource {
      * <p>The created instance holds a strong reference to the container object.</p>
      */
     public EpollData(ByteBuffer container) {
-        super(memAddress(container), __checkContainer(container, SIZEOF));
+        __checkContainer(container, SIZEOF);
+        super(memAddress(container), container);
     }
 
     @Override
     public int sizeof() { return SIZEOF; }
 
     /** @return the value of the {@code ptr} field. */
-    @NativeType("void *")
-    public long ptr() { return nptr(address()); }
+    public @NativeType("void *") long ptr() { return nptr(address()); }
     /** @return the value of the {@code fd} field. */
     public int fd() { return nfd(address()); }
     /** @return the value of the {@code u32} field. */
-    @NativeType("uint32_t")
-    public int u32() { return nu32(address()); }
+    public @NativeType("uint32_t") int u32() { return nu32(address()); }
     /** @return the value of the {@code u64} field. */
-    @NativeType("uint64_t")
-    public long u64() { return nu64(address()); }
+    public @NativeType("uint64_t") long u64() { return nu64(address()); }
 
     /** Sets the specified value to the {@code ptr} field. */
     public EpollData ptr(@NativeType("void *") long value) { nptr(address(), value); return this; }
@@ -127,7 +124,7 @@ public class EpollData extends Struct<EpollData> implements NativeResource {
 
     /** Returns a new {@code EpollData} instance allocated with {@link BufferUtils}. */
     public static EpollData create() {
-        ByteBuffer container = BufferUtils.createByteBuffer(SIZEOF);
+        var container = BufferUtils.createByteBuffer(SIZEOF);
         return new EpollData(memAddress(container), container);
     }
 
@@ -165,7 +162,7 @@ public class EpollData extends Struct<EpollData> implements NativeResource {
      * @param capacity the buffer capacity
      */
     public static EpollData.Buffer create(int capacity) {
-        ByteBuffer container = __create(capacity, SIZEOF);
+        var container = __create(capacity, SIZEOF);
         return new Buffer(memAddress(container), container, -1, 0, capacity, capacity);
     }
 
@@ -224,13 +221,13 @@ public class EpollData extends Struct<EpollData> implements NativeResource {
 
     // -----------------------------------
 
-    /** Unsafe version of {@link #ptr}. */
+    /** Unsafe version of {@link #ptr() ptr}. */
     public static long nptr(long struct) { return memGetAddress(struct + EpollData.PTR); }
-    /** Unsafe version of {@link #fd}. */
+    /** Unsafe version of {@link #fd() fd}. */
     public static int nfd(long struct) { return memGetInt(struct + EpollData.FD); }
-    /** Unsafe version of {@link #u32}. */
+    /** Unsafe version of {@link #u32() u32}. */
     public static int nu32(long struct) { return memGetInt(struct + EpollData.U32); }
-    /** Unsafe version of {@link #u64}. */
+    /** Unsafe version of {@link #u64() u64}. */
     public static long nu64(long struct) { return memGetLong(struct + EpollData.U64); }
 
     /** Unsafe version of {@link #ptr(long) ptr}. */
@@ -286,16 +283,13 @@ public class EpollData extends Struct<EpollData> implements NativeResource {
         }
 
         /** @return the value of the {@code ptr} field. */
-        @NativeType("void *")
-        public long ptr() { return EpollData.nptr(address()); }
+        public @NativeType("void *") long ptr() { return EpollData.nptr(address()); }
         /** @return the value of the {@code fd} field. */
         public int fd() { return EpollData.nfd(address()); }
         /** @return the value of the {@code u32} field. */
-        @NativeType("uint32_t")
-        public int u32() { return EpollData.nu32(address()); }
+        public @NativeType("uint32_t") int u32() { return EpollData.nu32(address()); }
         /** @return the value of the {@code u64} field. */
-        @NativeType("uint64_t")
-        public long u64() { return EpollData.nu64(address()); }
+        public @NativeType("uint64_t") long u64() { return EpollData.nu64(address()); }
 
         /** Sets the specified value to the {@code ptr} field. */
         public EpollData.Buffer ptr(@NativeType("void *") long value) { EpollData.nptr(address(), value); return this; }

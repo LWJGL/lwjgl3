@@ -6,12 +6,12 @@
 #include "common_tools.h"
 #include "opengl.h"
 
-typedef uintptr_t (APIENTRY *glCreateSyncFromCLeventARBPROC) (uintptr_t, uintptr_t, jint);
+typedef uintptr_t (*glCreateSyncFromCLeventARBPROC) (uintptr_t, uintptr_t, jint);
 
 EXTERN_C_ENTER
 
 JNIEXPORT jlong JNICALL Java_org_lwjgl_opengl_ARBCLEvent_nglCreateSyncFromCLeventARB(JNIEnv *__env, jclass clazz, jlong contextAddress, jlong eventAddress, jint flags) {
-    glCreateSyncFromCLeventARBPROC glCreateSyncFromCLeventARB = (glCreateSyncFromCLeventARBPROC)tlsGetFunction(1162);
+    glCreateSyncFromCLeventARBPROC glCreateSyncFromCLeventARB = (glCreateSyncFromCLeventARBPROC)tlsGetFunction(1166);
     uintptr_t context = (uintptr_t)contextAddress;
     uintptr_t event = (uintptr_t)eventAddress;
     UNUSED_PARAM(clazz)

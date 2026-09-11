@@ -13,7 +13,6 @@ import org.lwjgl.*;
 import org.lwjgl.system.*;
 
 import static org.lwjgl.system.MemoryUtil.*;
-import static org.lwjgl.system.MemoryStack.*;
 
 /**
  * <pre>{@code
@@ -46,7 +45,7 @@ public class VkPhysicalDevicePipelineBinaryPropertiesKHR extends Struct<VkPhysic
         PIPELINEBINARYCOMPRESSEDDATA;
 
     static {
-        Layout layout = __struct(
+        var layout = __struct(
             __member(4),
             __member(POINTER_SIZE),
             __member(4),
@@ -84,33 +83,27 @@ public class VkPhysicalDevicePipelineBinaryPropertiesKHR extends Struct<VkPhysic
      * <p>The created instance holds a strong reference to the container object.</p>
      */
     public VkPhysicalDevicePipelineBinaryPropertiesKHR(ByteBuffer container) {
-        super(memAddress(container), __checkContainer(container, SIZEOF));
+        __checkContainer(container, SIZEOF);
+        super(memAddress(container), container);
     }
 
     @Override
     public int sizeof() { return SIZEOF; }
 
     /** @return the value of the {@code sType} field. */
-    @NativeType("VkStructureType")
-    public int sType() { return nsType(address()); }
+    public @NativeType("VkStructureType") int sType() { return nsType(address()); }
     /** @return the value of the {@code pNext} field. */
-    @NativeType("void *")
-    public long pNext() { return npNext(address()); }
+    public @NativeType("void *") long pNext() { return npNext(address()); }
     /** @return the value of the {@code pipelineBinaryInternalCache} field. */
-    @NativeType("VkBool32")
-    public boolean pipelineBinaryInternalCache() { return npipelineBinaryInternalCache(address()) != 0; }
+    public @NativeType("VkBool32") boolean pipelineBinaryInternalCache() { return npipelineBinaryInternalCache(address()) != 0; }
     /** @return the value of the {@code pipelineBinaryInternalCacheControl} field. */
-    @NativeType("VkBool32")
-    public boolean pipelineBinaryInternalCacheControl() { return npipelineBinaryInternalCacheControl(address()) != 0; }
+    public @NativeType("VkBool32") boolean pipelineBinaryInternalCacheControl() { return npipelineBinaryInternalCacheControl(address()) != 0; }
     /** @return the value of the {@code pipelineBinaryPrefersInternalCache} field. */
-    @NativeType("VkBool32")
-    public boolean pipelineBinaryPrefersInternalCache() { return npipelineBinaryPrefersInternalCache(address()) != 0; }
+    public @NativeType("VkBool32") boolean pipelineBinaryPrefersInternalCache() { return npipelineBinaryPrefersInternalCache(address()) != 0; }
     /** @return the value of the {@code pipelineBinaryPrecompiledInternalCache} field. */
-    @NativeType("VkBool32")
-    public boolean pipelineBinaryPrecompiledInternalCache() { return npipelineBinaryPrecompiledInternalCache(address()) != 0; }
+    public @NativeType("VkBool32") boolean pipelineBinaryPrecompiledInternalCache() { return npipelineBinaryPrecompiledInternalCache(address()) != 0; }
     /** @return the value of the {@code pipelineBinaryCompressedData} field. */
-    @NativeType("VkBool32")
-    public boolean pipelineBinaryCompressedData() { return npipelineBinaryCompressedData(address()) != 0; }
+    public @NativeType("VkBool32") boolean pipelineBinaryCompressedData() { return npipelineBinaryCompressedData(address()) != 0; }
 
     /** Sets the specified value to the {@code sType} field. */
     public VkPhysicalDevicePipelineBinaryPropertiesKHR sType(@NativeType("VkStructureType") int value) { nsType(address(), value); return this; }
@@ -126,7 +119,6 @@ public class VkPhysicalDevicePipelineBinaryPropertiesKHR extends Struct<VkPhysic
     ) {
         sType(sType);
         pNext(pNext);
-
         return this;
     }
 
@@ -156,7 +148,7 @@ public class VkPhysicalDevicePipelineBinaryPropertiesKHR extends Struct<VkPhysic
 
     /** Returns a new {@code VkPhysicalDevicePipelineBinaryPropertiesKHR} instance allocated with {@link BufferUtils}. */
     public static VkPhysicalDevicePipelineBinaryPropertiesKHR create() {
-        ByteBuffer container = BufferUtils.createByteBuffer(SIZEOF);
+        var container = BufferUtils.createByteBuffer(SIZEOF);
         return new VkPhysicalDevicePipelineBinaryPropertiesKHR(memAddress(container), container);
     }
 
@@ -194,7 +186,7 @@ public class VkPhysicalDevicePipelineBinaryPropertiesKHR extends Struct<VkPhysic
      * @param capacity the buffer capacity
      */
     public static VkPhysicalDevicePipelineBinaryPropertiesKHR.Buffer create(int capacity) {
-        ByteBuffer container = __create(capacity, SIZEOF);
+        var container = __create(capacity, SIZEOF);
         return new Buffer(memAddress(container), container, -1, 0, capacity, capacity);
     }
 
@@ -253,19 +245,19 @@ public class VkPhysicalDevicePipelineBinaryPropertiesKHR extends Struct<VkPhysic
 
     // -----------------------------------
 
-    /** Unsafe version of {@link #sType}. */
+    /** Unsafe version of {@link #sType() sType}. */
     public static int nsType(long struct) { return memGetInt(struct + VkPhysicalDevicePipelineBinaryPropertiesKHR.STYPE); }
-    /** Unsafe version of {@link #pNext}. */
+    /** Unsafe version of {@link #pNext() pNext}. */
     public static long npNext(long struct) { return memGetAddress(struct + VkPhysicalDevicePipelineBinaryPropertiesKHR.PNEXT); }
-    /** Unsafe version of {@link #pipelineBinaryInternalCache}. */
+    /** Unsafe version of {@link #pipelineBinaryInternalCache() pipelineBinaryInternalCache}. */
     public static int npipelineBinaryInternalCache(long struct) { return memGetInt(struct + VkPhysicalDevicePipelineBinaryPropertiesKHR.PIPELINEBINARYINTERNALCACHE); }
-    /** Unsafe version of {@link #pipelineBinaryInternalCacheControl}. */
+    /** Unsafe version of {@link #pipelineBinaryInternalCacheControl() pipelineBinaryInternalCacheControl}. */
     public static int npipelineBinaryInternalCacheControl(long struct) { return memGetInt(struct + VkPhysicalDevicePipelineBinaryPropertiesKHR.PIPELINEBINARYINTERNALCACHECONTROL); }
-    /** Unsafe version of {@link #pipelineBinaryPrefersInternalCache}. */
+    /** Unsafe version of {@link #pipelineBinaryPrefersInternalCache() pipelineBinaryPrefersInternalCache}. */
     public static int npipelineBinaryPrefersInternalCache(long struct) { return memGetInt(struct + VkPhysicalDevicePipelineBinaryPropertiesKHR.PIPELINEBINARYPREFERSINTERNALCACHE); }
-    /** Unsafe version of {@link #pipelineBinaryPrecompiledInternalCache}. */
+    /** Unsafe version of {@link #pipelineBinaryPrecompiledInternalCache() pipelineBinaryPrecompiledInternalCache}. */
     public static int npipelineBinaryPrecompiledInternalCache(long struct) { return memGetInt(struct + VkPhysicalDevicePipelineBinaryPropertiesKHR.PIPELINEBINARYPRECOMPILEDINTERNALCACHE); }
-    /** Unsafe version of {@link #pipelineBinaryCompressedData}. */
+    /** Unsafe version of {@link #pipelineBinaryCompressedData() pipelineBinaryCompressedData}. */
     public static int npipelineBinaryCompressedData(long struct) { return memGetInt(struct + VkPhysicalDevicePipelineBinaryPropertiesKHR.PIPELINEBINARYCOMPRESSEDDATA); }
 
     /** Unsafe version of {@link #sType(int) sType}. */
@@ -317,26 +309,19 @@ public class VkPhysicalDevicePipelineBinaryPropertiesKHR extends Struct<VkPhysic
         }
 
         /** @return the value of the {@code sType} field. */
-        @NativeType("VkStructureType")
-        public int sType() { return VkPhysicalDevicePipelineBinaryPropertiesKHR.nsType(address()); }
+        public @NativeType("VkStructureType") int sType() { return VkPhysicalDevicePipelineBinaryPropertiesKHR.nsType(address()); }
         /** @return the value of the {@code pNext} field. */
-        @NativeType("void *")
-        public long pNext() { return VkPhysicalDevicePipelineBinaryPropertiesKHR.npNext(address()); }
+        public @NativeType("void *") long pNext() { return VkPhysicalDevicePipelineBinaryPropertiesKHR.npNext(address()); }
         /** @return the value of the {@code pipelineBinaryInternalCache} field. */
-        @NativeType("VkBool32")
-        public boolean pipelineBinaryInternalCache() { return VkPhysicalDevicePipelineBinaryPropertiesKHR.npipelineBinaryInternalCache(address()) != 0; }
+        public @NativeType("VkBool32") boolean pipelineBinaryInternalCache() { return VkPhysicalDevicePipelineBinaryPropertiesKHR.npipelineBinaryInternalCache(address()) != 0; }
         /** @return the value of the {@code pipelineBinaryInternalCacheControl} field. */
-        @NativeType("VkBool32")
-        public boolean pipelineBinaryInternalCacheControl() { return VkPhysicalDevicePipelineBinaryPropertiesKHR.npipelineBinaryInternalCacheControl(address()) != 0; }
+        public @NativeType("VkBool32") boolean pipelineBinaryInternalCacheControl() { return VkPhysicalDevicePipelineBinaryPropertiesKHR.npipelineBinaryInternalCacheControl(address()) != 0; }
         /** @return the value of the {@code pipelineBinaryPrefersInternalCache} field. */
-        @NativeType("VkBool32")
-        public boolean pipelineBinaryPrefersInternalCache() { return VkPhysicalDevicePipelineBinaryPropertiesKHR.npipelineBinaryPrefersInternalCache(address()) != 0; }
+        public @NativeType("VkBool32") boolean pipelineBinaryPrefersInternalCache() { return VkPhysicalDevicePipelineBinaryPropertiesKHR.npipelineBinaryPrefersInternalCache(address()) != 0; }
         /** @return the value of the {@code pipelineBinaryPrecompiledInternalCache} field. */
-        @NativeType("VkBool32")
-        public boolean pipelineBinaryPrecompiledInternalCache() { return VkPhysicalDevicePipelineBinaryPropertiesKHR.npipelineBinaryPrecompiledInternalCache(address()) != 0; }
+        public @NativeType("VkBool32") boolean pipelineBinaryPrecompiledInternalCache() { return VkPhysicalDevicePipelineBinaryPropertiesKHR.npipelineBinaryPrecompiledInternalCache(address()) != 0; }
         /** @return the value of the {@code pipelineBinaryCompressedData} field. */
-        @NativeType("VkBool32")
-        public boolean pipelineBinaryCompressedData() { return VkPhysicalDevicePipelineBinaryPropertiesKHR.npipelineBinaryCompressedData(address()) != 0; }
+        public @NativeType("VkBool32") boolean pipelineBinaryCompressedData() { return VkPhysicalDevicePipelineBinaryPropertiesKHR.npipelineBinaryCompressedData(address()) != 0; }
 
         /** Sets the specified value to the {@code sType} field. */
         public VkPhysicalDevicePipelineBinaryPropertiesKHR.Buffer sType(@NativeType("VkStructureType") int value) { VkPhysicalDevicePipelineBinaryPropertiesKHR.nsType(address(), value); return this; }

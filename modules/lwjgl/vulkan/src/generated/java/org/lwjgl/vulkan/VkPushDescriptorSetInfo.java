@@ -14,7 +14,6 @@ import org.lwjgl.system.*;
 
 import static org.lwjgl.system.Checks.*;
 import static org.lwjgl.system.MemoryUtil.*;
-import static org.lwjgl.system.MemoryStack.*;
 
 /**
  * <pre><code>
@@ -47,7 +46,7 @@ public class VkPushDescriptorSetInfo extends Struct<VkPushDescriptorSetInfo> imp
         PDESCRIPTORWRITES;
 
     static {
-        Layout layout = __struct(
+        var layout = __struct(
             __member(4),
             __member(POINTER_SIZE),
             __member(4),
@@ -85,33 +84,27 @@ public class VkPushDescriptorSetInfo extends Struct<VkPushDescriptorSetInfo> imp
      * <p>The created instance holds a strong reference to the container object.</p>
      */
     public VkPushDescriptorSetInfo(ByteBuffer container) {
-        super(memAddress(container), __checkContainer(container, SIZEOF));
+        __checkContainer(container, SIZEOF);
+        super(memAddress(container), container);
     }
 
     @Override
     public int sizeof() { return SIZEOF; }
 
     /** @return the value of the {@code sType} field. */
-    @NativeType("VkStructureType")
-    public int sType() { return nsType(address()); }
+    public @NativeType("VkStructureType") int sType() { return nsType(address()); }
     /** @return the value of the {@code pNext} field. */
-    @NativeType("void const *")
-    public long pNext() { return npNext(address()); }
+    public @NativeType("void const *") long pNext() { return npNext(address()); }
     /** @return the value of the {@code stageFlags} field. */
-    @NativeType("VkShaderStageFlags")
-    public int stageFlags() { return nstageFlags(address()); }
+    public @NativeType("VkShaderStageFlags") int stageFlags() { return nstageFlags(address()); }
     /** @return the value of the {@code layout} field. */
-    @NativeType("VkPipelineLayout")
-    public long layout() { return nlayout(address()); }
+    public @NativeType("VkPipelineLayout") long layout() { return nlayout(address()); }
     /** @return the value of the {@code set} field. */
-    @NativeType("uint32_t")
-    public int set() { return nset(address()); }
+    public @NativeType("uint32_t") int set() { return nset(address()); }
     /** @return the value of the {@code descriptorWriteCount} field. */
-    @NativeType("uint32_t")
-    public int descriptorWriteCount() { return ndescriptorWriteCount(address()); }
+    public @NativeType("uint32_t") int descriptorWriteCount() { return ndescriptorWriteCount(address()); }
     /** @return a {@link VkWriteDescriptorSet.Buffer} view of the struct array pointed to by the {@code pDescriptorWrites} field. */
-    @NativeType("VkWriteDescriptorSet const *")
-    public VkWriteDescriptorSet.Buffer pDescriptorWrites() { return npDescriptorWrites(address()); }
+    public @NativeType("VkWriteDescriptorSet const *") VkWriteDescriptorSet.Buffer pDescriptorWrites() { return npDescriptorWrites(address()); }
 
     /** Sets the specified value to the {@code sType} field. */
     public VkPushDescriptorSetInfo sType(@NativeType("VkStructureType") int value) { nsType(address(), value); return this; }
@@ -145,7 +138,6 @@ public class VkPushDescriptorSetInfo extends Struct<VkPushDescriptorSetInfo> imp
         layout(layout);
         set(set);
         pDescriptorWrites(pDescriptorWrites);
-
         return this;
     }
 
@@ -175,7 +167,7 @@ public class VkPushDescriptorSetInfo extends Struct<VkPushDescriptorSetInfo> imp
 
     /** Returns a new {@code VkPushDescriptorSetInfo} instance allocated with {@link BufferUtils}. */
     public static VkPushDescriptorSetInfo create() {
-        ByteBuffer container = BufferUtils.createByteBuffer(SIZEOF);
+        var container = BufferUtils.createByteBuffer(SIZEOF);
         return new VkPushDescriptorSetInfo(memAddress(container), container);
     }
 
@@ -213,7 +205,7 @@ public class VkPushDescriptorSetInfo extends Struct<VkPushDescriptorSetInfo> imp
      * @param capacity the buffer capacity
      */
     public static VkPushDescriptorSetInfo.Buffer create(int capacity) {
-        ByteBuffer container = __create(capacity, SIZEOF);
+        var container = __create(capacity, SIZEOF);
         return new Buffer(memAddress(container), container, -1, 0, capacity, capacity);
     }
 
@@ -272,19 +264,19 @@ public class VkPushDescriptorSetInfo extends Struct<VkPushDescriptorSetInfo> imp
 
     // -----------------------------------
 
-    /** Unsafe version of {@link #sType}. */
+    /** Unsafe version of {@link #sType() sType}. */
     public static int nsType(long struct) { return memGetInt(struct + VkPushDescriptorSetInfo.STYPE); }
-    /** Unsafe version of {@link #pNext}. */
+    /** Unsafe version of {@link #pNext() pNext}. */
     public static long npNext(long struct) { return memGetAddress(struct + VkPushDescriptorSetInfo.PNEXT); }
-    /** Unsafe version of {@link #stageFlags}. */
+    /** Unsafe version of {@link #stageFlags() stageFlags}. */
     public static int nstageFlags(long struct) { return memGetInt(struct + VkPushDescriptorSetInfo.STAGEFLAGS); }
-    /** Unsafe version of {@link #layout}. */
+    /** Unsafe version of {@link #layout() layout}. */
     public static long nlayout(long struct) { return memGetLong(struct + VkPushDescriptorSetInfo.LAYOUT); }
-    /** Unsafe version of {@link #set}. */
+    /** Unsafe version of {@link #set() set}. */
     public static int nset(long struct) { return memGetInt(struct + VkPushDescriptorSetInfo.SET); }
-    /** Unsafe version of {@link #descriptorWriteCount}. */
+    /** Unsafe version of {@link #descriptorWriteCount() descriptorWriteCount}. */
     public static int ndescriptorWriteCount(long struct) { return memGetInt(struct + VkPushDescriptorSetInfo.DESCRIPTORWRITECOUNT); }
-    /** Unsafe version of {@link #pDescriptorWrites}. */
+    /** Unsafe version of {@link #pDescriptorWrites() pDescriptorWrites}. */
     public static VkWriteDescriptorSet.Buffer npDescriptorWrites(long struct) { return VkWriteDescriptorSet.create(memGetAddress(struct + VkPushDescriptorSetInfo.PDESCRIPTORWRITES), ndescriptorWriteCount(struct)); }
 
     /** Unsafe version of {@link #sType(int) sType}. */
@@ -300,7 +292,10 @@ public class VkPushDescriptorSetInfo extends Struct<VkPushDescriptorSetInfo> imp
     /** Sets the specified value to the {@code descriptorWriteCount} field of the specified {@code struct}. */
     public static void ndescriptorWriteCount(long struct, int value) { memPutInt(struct + VkPushDescriptorSetInfo.DESCRIPTORWRITECOUNT, value); }
     /** Unsafe version of {@link #pDescriptorWrites(VkWriteDescriptorSet.Buffer) pDescriptorWrites}. */
-    public static void npDescriptorWrites(long struct, VkWriteDescriptorSet.Buffer value) { memPutAddress(struct + VkPushDescriptorSetInfo.PDESCRIPTORWRITES, value.address()); ndescriptorWriteCount(struct, value.remaining()); }
+    public static void npDescriptorWrites(long struct, VkWriteDescriptorSet.Buffer value) {
+        memPutAddress(struct + VkPushDescriptorSetInfo.PDESCRIPTORWRITES, value.address());
+        ndescriptorWriteCount(struct, value.remaining());
+    }
 
     /**
      * Validates pointer members that should not be {@code NULL}.
@@ -355,26 +350,19 @@ public class VkPushDescriptorSetInfo extends Struct<VkPushDescriptorSetInfo> imp
         }
 
         /** @return the value of the {@code sType} field. */
-        @NativeType("VkStructureType")
-        public int sType() { return VkPushDescriptorSetInfo.nsType(address()); }
+        public @NativeType("VkStructureType") int sType() { return VkPushDescriptorSetInfo.nsType(address()); }
         /** @return the value of the {@code pNext} field. */
-        @NativeType("void const *")
-        public long pNext() { return VkPushDescriptorSetInfo.npNext(address()); }
+        public @NativeType("void const *") long pNext() { return VkPushDescriptorSetInfo.npNext(address()); }
         /** @return the value of the {@code stageFlags} field. */
-        @NativeType("VkShaderStageFlags")
-        public int stageFlags() { return VkPushDescriptorSetInfo.nstageFlags(address()); }
+        public @NativeType("VkShaderStageFlags") int stageFlags() { return VkPushDescriptorSetInfo.nstageFlags(address()); }
         /** @return the value of the {@code layout} field. */
-        @NativeType("VkPipelineLayout")
-        public long layout() { return VkPushDescriptorSetInfo.nlayout(address()); }
+        public @NativeType("VkPipelineLayout") long layout() { return VkPushDescriptorSetInfo.nlayout(address()); }
         /** @return the value of the {@code set} field. */
-        @NativeType("uint32_t")
-        public int set() { return VkPushDescriptorSetInfo.nset(address()); }
+        public @NativeType("uint32_t") int set() { return VkPushDescriptorSetInfo.nset(address()); }
         /** @return the value of the {@code descriptorWriteCount} field. */
-        @NativeType("uint32_t")
-        public int descriptorWriteCount() { return VkPushDescriptorSetInfo.ndescriptorWriteCount(address()); }
+        public @NativeType("uint32_t") int descriptorWriteCount() { return VkPushDescriptorSetInfo.ndescriptorWriteCount(address()); }
         /** @return a {@link VkWriteDescriptorSet.Buffer} view of the struct array pointed to by the {@code pDescriptorWrites} field. */
-        @NativeType("VkWriteDescriptorSet const *")
-        public VkWriteDescriptorSet.Buffer pDescriptorWrites() { return VkPushDescriptorSetInfo.npDescriptorWrites(address()); }
+        public @NativeType("VkWriteDescriptorSet const *") VkWriteDescriptorSet.Buffer pDescriptorWrites() { return VkPushDescriptorSetInfo.npDescriptorWrites(address()); }
 
         /** Sets the specified value to the {@code sType} field. */
         public VkPushDescriptorSetInfo.Buffer sType(@NativeType("VkStructureType") int value) { VkPushDescriptorSetInfo.nsType(address(), value); return this; }

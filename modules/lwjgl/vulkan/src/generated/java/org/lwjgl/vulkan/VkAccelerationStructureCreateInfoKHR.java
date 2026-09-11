@@ -13,7 +13,6 @@ import org.lwjgl.*;
 import org.lwjgl.system.*;
 
 import static org.lwjgl.system.MemoryUtil.*;
-import static org.lwjgl.system.MemoryStack.*;
 
 /**
  * <pre>{@code
@@ -48,7 +47,7 @@ public class VkAccelerationStructureCreateInfoKHR extends Struct<VkAccelerationS
         DEVICEADDRESS;
 
     static {
-        Layout layout = __struct(
+        var layout = __struct(
             __member(4),
             __member(POINTER_SIZE),
             __member(4),
@@ -88,36 +87,29 @@ public class VkAccelerationStructureCreateInfoKHR extends Struct<VkAccelerationS
      * <p>The created instance holds a strong reference to the container object.</p>
      */
     public VkAccelerationStructureCreateInfoKHR(ByteBuffer container) {
-        super(memAddress(container), __checkContainer(container, SIZEOF));
+        __checkContainer(container, SIZEOF);
+        super(memAddress(container), container);
     }
 
     @Override
     public int sizeof() { return SIZEOF; }
 
     /** @return the value of the {@code sType} field. */
-    @NativeType("VkStructureType")
-    public int sType() { return nsType(address()); }
+    public @NativeType("VkStructureType") int sType() { return nsType(address()); }
     /** @return the value of the {@code pNext} field. */
-    @NativeType("void const *")
-    public long pNext() { return npNext(address()); }
+    public @NativeType("void const *") long pNext() { return npNext(address()); }
     /** @return the value of the {@code createFlags} field. */
-    @NativeType("VkAccelerationStructureCreateFlagsKHR")
-    public int createFlags() { return ncreateFlags(address()); }
+    public @NativeType("VkAccelerationStructureCreateFlagsKHR") int createFlags() { return ncreateFlags(address()); }
     /** @return the value of the {@code buffer} field. */
-    @NativeType("VkBuffer")
-    public long buffer() { return nbuffer(address()); }
+    public @NativeType("VkBuffer") long buffer() { return nbuffer(address()); }
     /** @return the value of the {@code offset} field. */
-    @NativeType("VkDeviceSize")
-    public long offset() { return noffset(address()); }
+    public @NativeType("VkDeviceSize") long offset() { return noffset(address()); }
     /** @return the value of the {@code size} field. */
-    @NativeType("VkDeviceSize")
-    public long size() { return nsize(address()); }
+    public @NativeType("VkDeviceSize") long size() { return nsize(address()); }
     /** @return the value of the {@code type} field. */
-    @NativeType("VkAccelerationStructureTypeKHR")
-    public int type() { return ntype(address()); }
+    public @NativeType("VkAccelerationStructureTypeKHR") int type() { return ntype(address()); }
     /** @return the value of the {@code deviceAddress} field. */
-    @NativeType("VkDeviceAddress")
-    public long deviceAddress() { return ndeviceAddress(address()); }
+    public @NativeType("VkDeviceAddress") long deviceAddress() { return ndeviceAddress(address()); }
 
     /** Sets the specified value to the {@code sType} field. */
     public VkAccelerationStructureCreateInfoKHR sType(@NativeType("VkStructureType") int value) { nsType(address(), value); return this; }
@@ -161,7 +153,6 @@ public class VkAccelerationStructureCreateInfoKHR extends Struct<VkAccelerationS
         size(size);
         type(type);
         deviceAddress(deviceAddress);
-
         return this;
     }
 
@@ -191,7 +182,7 @@ public class VkAccelerationStructureCreateInfoKHR extends Struct<VkAccelerationS
 
     /** Returns a new {@code VkAccelerationStructureCreateInfoKHR} instance allocated with {@link BufferUtils}. */
     public static VkAccelerationStructureCreateInfoKHR create() {
-        ByteBuffer container = BufferUtils.createByteBuffer(SIZEOF);
+        var container = BufferUtils.createByteBuffer(SIZEOF);
         return new VkAccelerationStructureCreateInfoKHR(memAddress(container), container);
     }
 
@@ -229,7 +220,7 @@ public class VkAccelerationStructureCreateInfoKHR extends Struct<VkAccelerationS
      * @param capacity the buffer capacity
      */
     public static VkAccelerationStructureCreateInfoKHR.Buffer create(int capacity) {
-        ByteBuffer container = __create(capacity, SIZEOF);
+        var container = __create(capacity, SIZEOF);
         return new Buffer(memAddress(container), container, -1, 0, capacity, capacity);
     }
 
@@ -288,21 +279,21 @@ public class VkAccelerationStructureCreateInfoKHR extends Struct<VkAccelerationS
 
     // -----------------------------------
 
-    /** Unsafe version of {@link #sType}. */
+    /** Unsafe version of {@link #sType() sType}. */
     public static int nsType(long struct) { return memGetInt(struct + VkAccelerationStructureCreateInfoKHR.STYPE); }
-    /** Unsafe version of {@link #pNext}. */
+    /** Unsafe version of {@link #pNext() pNext}. */
     public static long npNext(long struct) { return memGetAddress(struct + VkAccelerationStructureCreateInfoKHR.PNEXT); }
-    /** Unsafe version of {@link #createFlags}. */
+    /** Unsafe version of {@link #createFlags() createFlags}. */
     public static int ncreateFlags(long struct) { return memGetInt(struct + VkAccelerationStructureCreateInfoKHR.CREATEFLAGS); }
-    /** Unsafe version of {@link #buffer}. */
+    /** Unsafe version of {@link #buffer() buffer}. */
     public static long nbuffer(long struct) { return memGetLong(struct + VkAccelerationStructureCreateInfoKHR.BUFFER); }
-    /** Unsafe version of {@link #offset}. */
+    /** Unsafe version of {@link #offset() offset}. */
     public static long noffset(long struct) { return memGetLong(struct + VkAccelerationStructureCreateInfoKHR.OFFSET); }
-    /** Unsafe version of {@link #size}. */
+    /** Unsafe version of {@link #size() size}. */
     public static long nsize(long struct) { return memGetLong(struct + VkAccelerationStructureCreateInfoKHR.SIZE); }
-    /** Unsafe version of {@link #type}. */
+    /** Unsafe version of {@link #type() type}. */
     public static int ntype(long struct) { return memGetInt(struct + VkAccelerationStructureCreateInfoKHR.TYPE); }
-    /** Unsafe version of {@link #deviceAddress}. */
+    /** Unsafe version of {@link #deviceAddress() deviceAddress}. */
     public static long ndeviceAddress(long struct) { return memGetLong(struct + VkAccelerationStructureCreateInfoKHR.DEVICEADDRESS); }
 
     /** Unsafe version of {@link #sType(int) sType}. */
@@ -366,29 +357,21 @@ public class VkAccelerationStructureCreateInfoKHR extends Struct<VkAccelerationS
         }
 
         /** @return the value of the {@code sType} field. */
-        @NativeType("VkStructureType")
-        public int sType() { return VkAccelerationStructureCreateInfoKHR.nsType(address()); }
+        public @NativeType("VkStructureType") int sType() { return VkAccelerationStructureCreateInfoKHR.nsType(address()); }
         /** @return the value of the {@code pNext} field. */
-        @NativeType("void const *")
-        public long pNext() { return VkAccelerationStructureCreateInfoKHR.npNext(address()); }
+        public @NativeType("void const *") long pNext() { return VkAccelerationStructureCreateInfoKHR.npNext(address()); }
         /** @return the value of the {@code createFlags} field. */
-        @NativeType("VkAccelerationStructureCreateFlagsKHR")
-        public int createFlags() { return VkAccelerationStructureCreateInfoKHR.ncreateFlags(address()); }
+        public @NativeType("VkAccelerationStructureCreateFlagsKHR") int createFlags() { return VkAccelerationStructureCreateInfoKHR.ncreateFlags(address()); }
         /** @return the value of the {@code buffer} field. */
-        @NativeType("VkBuffer")
-        public long buffer() { return VkAccelerationStructureCreateInfoKHR.nbuffer(address()); }
+        public @NativeType("VkBuffer") long buffer() { return VkAccelerationStructureCreateInfoKHR.nbuffer(address()); }
         /** @return the value of the {@code offset} field. */
-        @NativeType("VkDeviceSize")
-        public long offset() { return VkAccelerationStructureCreateInfoKHR.noffset(address()); }
+        public @NativeType("VkDeviceSize") long offset() { return VkAccelerationStructureCreateInfoKHR.noffset(address()); }
         /** @return the value of the {@code size} field. */
-        @NativeType("VkDeviceSize")
-        public long size() { return VkAccelerationStructureCreateInfoKHR.nsize(address()); }
+        public @NativeType("VkDeviceSize") long size() { return VkAccelerationStructureCreateInfoKHR.nsize(address()); }
         /** @return the value of the {@code type} field. */
-        @NativeType("VkAccelerationStructureTypeKHR")
-        public int type() { return VkAccelerationStructureCreateInfoKHR.ntype(address()); }
+        public @NativeType("VkAccelerationStructureTypeKHR") int type() { return VkAccelerationStructureCreateInfoKHR.ntype(address()); }
         /** @return the value of the {@code deviceAddress} field. */
-        @NativeType("VkDeviceAddress")
-        public long deviceAddress() { return VkAccelerationStructureCreateInfoKHR.ndeviceAddress(address()); }
+        public @NativeType("VkDeviceAddress") long deviceAddress() { return VkAccelerationStructureCreateInfoKHR.ndeviceAddress(address()); }
 
         /** Sets the specified value to the {@code sType} field. */
         public VkAccelerationStructureCreateInfoKHR.Buffer sType(@NativeType("VkStructureType") int value) { VkAccelerationStructureCreateInfoKHR.nsType(address(), value); return this; }

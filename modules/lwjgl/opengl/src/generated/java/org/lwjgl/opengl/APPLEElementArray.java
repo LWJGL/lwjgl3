@@ -10,7 +10,6 @@ import java.nio.*;
 import org.lwjgl.system.*;
 
 import static org.lwjgl.system.Checks.*;
-import static org.lwjgl.system.JNI.*;
 import static org.lwjgl.system.MemoryUtil.*;
 
 public class APPLEElementArray {
@@ -91,26 +90,6 @@ public class APPLEElementArray {
             check(count, first.remaining());
         }
         nglMultiDrawRangeElementArrayAPPLE(mode, start, end, memAddress(first), memAddress(count), first.remaining());
-    }
-
-    /** {@code void glMultiDrawElementArrayAPPLE(GLenum mode, GLint const * first, GLsizei const * count, GLsizei primcount)} */
-    public static void glMultiDrawElementArrayAPPLE(@NativeType("GLenum") int mode, @NativeType("GLint const *") int[] first, @NativeType("GLsizei const *") int[] count) {
-        long __functionAddress = GL.getICD().glMultiDrawElementArrayAPPLE;
-        if (CHECKS) {
-            check(__functionAddress);
-            check(count, first.length);
-        }
-        callPPV(mode, first, count, first.length, __functionAddress);
-    }
-
-    /** {@code void glMultiDrawRangeElementArrayAPPLE(GLenum mode, GLuint start, GLuint end, GLint const * first, GLsizei const * count, GLsizei primcount)} */
-    public static void glMultiDrawRangeElementArrayAPPLE(@NativeType("GLenum") int mode, @NativeType("GLuint") int start, @NativeType("GLuint") int end, @NativeType("GLint const *") int[] first, @NativeType("GLsizei const *") int[] count) {
-        long __functionAddress = GL.getICD().glMultiDrawRangeElementArrayAPPLE;
-        if (CHECKS) {
-            check(__functionAddress);
-            check(count, first.length);
-        }
-        callPPV(mode, start, end, first, count, first.length, __functionAddress);
     }
 
 }

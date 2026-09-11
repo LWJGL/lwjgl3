@@ -13,7 +13,6 @@ import org.lwjgl.*;
 import org.lwjgl.system.*;
 
 import static org.lwjgl.system.MemoryUtil.*;
-import static org.lwjgl.system.MemoryStack.*;
 
 /**
  * <pre>{@code
@@ -38,7 +37,7 @@ public class VkPhysicalDeviceTimelineSemaphoreProperties extends Struct<VkPhysic
         MAXTIMELINESEMAPHOREVALUEDIFFERENCE;
 
     static {
-        Layout layout = __struct(
+        var layout = __struct(
             __member(4),
             __member(POINTER_SIZE),
             __member(8)
@@ -68,21 +67,19 @@ public class VkPhysicalDeviceTimelineSemaphoreProperties extends Struct<VkPhysic
      * <p>The created instance holds a strong reference to the container object.</p>
      */
     public VkPhysicalDeviceTimelineSemaphoreProperties(ByteBuffer container) {
-        super(memAddress(container), __checkContainer(container, SIZEOF));
+        __checkContainer(container, SIZEOF);
+        super(memAddress(container), container);
     }
 
     @Override
     public int sizeof() { return SIZEOF; }
 
     /** @return the value of the {@code sType} field. */
-    @NativeType("VkStructureType")
-    public int sType() { return nsType(address()); }
+    public @NativeType("VkStructureType") int sType() { return nsType(address()); }
     /** @return the value of the {@code pNext} field. */
-    @NativeType("void *")
-    public long pNext() { return npNext(address()); }
+    public @NativeType("void *") long pNext() { return npNext(address()); }
     /** @return the value of the {@code maxTimelineSemaphoreValueDifference} field. */
-    @NativeType("uint64_t")
-    public long maxTimelineSemaphoreValueDifference() { return nmaxTimelineSemaphoreValueDifference(address()); }
+    public @NativeType("uint64_t") long maxTimelineSemaphoreValueDifference() { return nmaxTimelineSemaphoreValueDifference(address()); }
 
     /** Sets the specified value to the {@code sType} field. */
     public VkPhysicalDeviceTimelineSemaphoreProperties sType(@NativeType("VkStructureType") int value) { nsType(address(), value); return this; }
@@ -98,7 +95,6 @@ public class VkPhysicalDeviceTimelineSemaphoreProperties extends Struct<VkPhysic
     ) {
         sType(sType);
         pNext(pNext);
-
         return this;
     }
 
@@ -128,7 +124,7 @@ public class VkPhysicalDeviceTimelineSemaphoreProperties extends Struct<VkPhysic
 
     /** Returns a new {@code VkPhysicalDeviceTimelineSemaphoreProperties} instance allocated with {@link BufferUtils}. */
     public static VkPhysicalDeviceTimelineSemaphoreProperties create() {
-        ByteBuffer container = BufferUtils.createByteBuffer(SIZEOF);
+        var container = BufferUtils.createByteBuffer(SIZEOF);
         return new VkPhysicalDeviceTimelineSemaphoreProperties(memAddress(container), container);
     }
 
@@ -166,7 +162,7 @@ public class VkPhysicalDeviceTimelineSemaphoreProperties extends Struct<VkPhysic
      * @param capacity the buffer capacity
      */
     public static VkPhysicalDeviceTimelineSemaphoreProperties.Buffer create(int capacity) {
-        ByteBuffer container = __create(capacity, SIZEOF);
+        var container = __create(capacity, SIZEOF);
         return new Buffer(memAddress(container), container, -1, 0, capacity, capacity);
     }
 
@@ -225,11 +221,11 @@ public class VkPhysicalDeviceTimelineSemaphoreProperties extends Struct<VkPhysic
 
     // -----------------------------------
 
-    /** Unsafe version of {@link #sType}. */
+    /** Unsafe version of {@link #sType() sType}. */
     public static int nsType(long struct) { return memGetInt(struct + VkPhysicalDeviceTimelineSemaphoreProperties.STYPE); }
-    /** Unsafe version of {@link #pNext}. */
+    /** Unsafe version of {@link #pNext() pNext}. */
     public static long npNext(long struct) { return memGetAddress(struct + VkPhysicalDeviceTimelineSemaphoreProperties.PNEXT); }
-    /** Unsafe version of {@link #maxTimelineSemaphoreValueDifference}. */
+    /** Unsafe version of {@link #maxTimelineSemaphoreValueDifference() maxTimelineSemaphoreValueDifference}. */
     public static long nmaxTimelineSemaphoreValueDifference(long struct) { return memGetLong(struct + VkPhysicalDeviceTimelineSemaphoreProperties.MAXTIMELINESEMAPHOREVALUEDIFFERENCE); }
 
     /** Unsafe version of {@link #sType(int) sType}. */
@@ -281,14 +277,11 @@ public class VkPhysicalDeviceTimelineSemaphoreProperties extends Struct<VkPhysic
         }
 
         /** @return the value of the {@code sType} field. */
-        @NativeType("VkStructureType")
-        public int sType() { return VkPhysicalDeviceTimelineSemaphoreProperties.nsType(address()); }
+        public @NativeType("VkStructureType") int sType() { return VkPhysicalDeviceTimelineSemaphoreProperties.nsType(address()); }
         /** @return the value of the {@code pNext} field. */
-        @NativeType("void *")
-        public long pNext() { return VkPhysicalDeviceTimelineSemaphoreProperties.npNext(address()); }
+        public @NativeType("void *") long pNext() { return VkPhysicalDeviceTimelineSemaphoreProperties.npNext(address()); }
         /** @return the value of the {@code maxTimelineSemaphoreValueDifference} field. */
-        @NativeType("uint64_t")
-        public long maxTimelineSemaphoreValueDifference() { return VkPhysicalDeviceTimelineSemaphoreProperties.nmaxTimelineSemaphoreValueDifference(address()); }
+        public @NativeType("uint64_t") long maxTimelineSemaphoreValueDifference() { return VkPhysicalDeviceTimelineSemaphoreProperties.nmaxTimelineSemaphoreValueDifference(address()); }
 
         /** Sets the specified value to the {@code sType} field. */
         public VkPhysicalDeviceTimelineSemaphoreProperties.Buffer sType(@NativeType("VkStructureType") int value) { VkPhysicalDeviceTimelineSemaphoreProperties.nsType(address(), value); return this; }

@@ -11,12 +11,10 @@ import java.nio.*;
 
 import org.lwjgl.*;
 import org.lwjgl.system.*;
+import org.lwjgl.vulkan.*;
 
 import static org.lwjgl.system.Checks.*;
 import static org.lwjgl.system.MemoryUtil.*;
-import static org.lwjgl.system.MemoryStack.*;
-
-import org.lwjgl.vulkan.*;
 
 /**
  * <pre><code>
@@ -51,7 +49,7 @@ public class XrVulkanDeviceCreateInfoKHR extends Struct<XrVulkanDeviceCreateInfo
         VULKANALLOCATOR;
 
     static {
-        Layout layout = __struct(
+        var layout = __struct(
             __member(4),
             __member(POINTER_SIZE),
             __member(8),
@@ -91,36 +89,29 @@ public class XrVulkanDeviceCreateInfoKHR extends Struct<XrVulkanDeviceCreateInfo
      * <p>The created instance holds a strong reference to the container object.</p>
      */
     public XrVulkanDeviceCreateInfoKHR(ByteBuffer container) {
-        super(memAddress(container), __checkContainer(container, SIZEOF));
+        __checkContainer(container, SIZEOF);
+        super(memAddress(container), container);
     }
 
     @Override
     public int sizeof() { return SIZEOF; }
 
     /** @return the value of the {@code type} field. */
-    @NativeType("XrStructureType")
-    public int type() { return ntype(address()); }
+    public @NativeType("XrStructureType") int type() { return ntype(address()); }
     /** @return the value of the {@code next} field. */
-    @NativeType("void const *")
-    public long next() { return nnext(address()); }
+    public @NativeType("void const *") long next() { return nnext(address()); }
     /** @return the value of the {@code systemId} field. */
-    @NativeType("XrSystemId")
-    public long systemId() { return nsystemId(address()); }
+    public @NativeType("XrSystemId") long systemId() { return nsystemId(address()); }
     /** @return the value of the {@code createFlags} field. */
-    @NativeType("XrVulkanDeviceCreateFlagsKHR")
-    public long createFlags() { return ncreateFlags(address()); }
+    public @NativeType("XrVulkanDeviceCreateFlagsKHR") long createFlags() { return ncreateFlags(address()); }
     /** @return the value of the {@code pfnGetInstanceProcAddr} field. */
-    @NativeType("PFN_vkGetInstanceProcAddr")
-    public long pfnGetInstanceProcAddr() { return npfnGetInstanceProcAddr(address()); }
+    public @NativeType("PFN_vkGetInstanceProcAddr") long pfnGetInstanceProcAddr() { return npfnGetInstanceProcAddr(address()); }
     /** @return the value of the {@code vulkanPhysicalDevice} field. */
-    @NativeType("VkPhysicalDevice")
-    public long vulkanPhysicalDevice() { return nvulkanPhysicalDevice(address()); }
+    public @NativeType("VkPhysicalDevice") long vulkanPhysicalDevice() { return nvulkanPhysicalDevice(address()); }
     /** @return a {@link VkDeviceCreateInfo} view of the struct pointed to by the {@code vulkanCreateInfo} field. */
-    @NativeType("VkDeviceCreateInfo const *")
-    public VkDeviceCreateInfo vulkanCreateInfo() { return nvulkanCreateInfo(address()); }
+    public @NativeType("VkDeviceCreateInfo const *") VkDeviceCreateInfo vulkanCreateInfo() { return nvulkanCreateInfo(address()); }
     /** @return a {@link VkAllocationCallbacks} view of the struct pointed to by the {@code vulkanAllocator} field. */
-    @NativeType("VkAllocationCallbacks const *")
-    public @Nullable VkAllocationCallbacks vulkanAllocator() { return nvulkanAllocator(address()); }
+    public @Nullable @NativeType("VkAllocationCallbacks const *") VkAllocationCallbacks vulkanAllocator() { return nvulkanAllocator(address()); }
 
     /** Sets the specified value to the {@code type} field. */
     public XrVulkanDeviceCreateInfoKHR type(@NativeType("XrStructureType") int value) { ntype(address(), value); return this; }
@@ -160,7 +151,6 @@ public class XrVulkanDeviceCreateInfoKHR extends Struct<XrVulkanDeviceCreateInfo
         vulkanPhysicalDevice(vulkanPhysicalDevice);
         vulkanCreateInfo(vulkanCreateInfo);
         vulkanAllocator(vulkanAllocator);
-
         return this;
     }
 
@@ -190,7 +180,7 @@ public class XrVulkanDeviceCreateInfoKHR extends Struct<XrVulkanDeviceCreateInfo
 
     /** Returns a new {@code XrVulkanDeviceCreateInfoKHR} instance allocated with {@link BufferUtils}. */
     public static XrVulkanDeviceCreateInfoKHR create() {
-        ByteBuffer container = BufferUtils.createByteBuffer(SIZEOF);
+        var container = BufferUtils.createByteBuffer(SIZEOF);
         return new XrVulkanDeviceCreateInfoKHR(memAddress(container), container);
     }
 
@@ -228,7 +218,7 @@ public class XrVulkanDeviceCreateInfoKHR extends Struct<XrVulkanDeviceCreateInfo
      * @param capacity the buffer capacity
      */
     public static XrVulkanDeviceCreateInfoKHR.Buffer create(int capacity) {
-        ByteBuffer container = __create(capacity, SIZEOF);
+        var container = __create(capacity, SIZEOF);
         return new Buffer(memAddress(container), container, -1, 0, capacity, capacity);
     }
 
@@ -287,21 +277,21 @@ public class XrVulkanDeviceCreateInfoKHR extends Struct<XrVulkanDeviceCreateInfo
 
     // -----------------------------------
 
-    /** Unsafe version of {@link #type}. */
+    /** Unsafe version of {@link #type() type}. */
     public static int ntype(long struct) { return memGetInt(struct + XrVulkanDeviceCreateInfoKHR.TYPE); }
-    /** Unsafe version of {@link #next}. */
+    /** Unsafe version of {@link #next() next}. */
     public static long nnext(long struct) { return memGetAddress(struct + XrVulkanDeviceCreateInfoKHR.NEXT); }
-    /** Unsafe version of {@link #systemId}. */
+    /** Unsafe version of {@link #systemId() systemId}. */
     public static long nsystemId(long struct) { return memGetLong(struct + XrVulkanDeviceCreateInfoKHR.SYSTEMID); }
-    /** Unsafe version of {@link #createFlags}. */
+    /** Unsafe version of {@link #createFlags() createFlags}. */
     public static long ncreateFlags(long struct) { return memGetLong(struct + XrVulkanDeviceCreateInfoKHR.CREATEFLAGS); }
-    /** Unsafe version of {@link #pfnGetInstanceProcAddr}. */
+    /** Unsafe version of {@link #pfnGetInstanceProcAddr() pfnGetInstanceProcAddr}. */
     public static long npfnGetInstanceProcAddr(long struct) { return memGetAddress(struct + XrVulkanDeviceCreateInfoKHR.PFNGETINSTANCEPROCADDR); }
-    /** Unsafe version of {@link #vulkanPhysicalDevice}. */
+    /** Unsafe version of {@link #vulkanPhysicalDevice() vulkanPhysicalDevice}. */
     public static long nvulkanPhysicalDevice(long struct) { return memGetAddress(struct + XrVulkanDeviceCreateInfoKHR.VULKANPHYSICALDEVICE); }
-    /** Unsafe version of {@link #vulkanCreateInfo}. */
+    /** Unsafe version of {@link #vulkanCreateInfo() vulkanCreateInfo}. */
     public static VkDeviceCreateInfo nvulkanCreateInfo(long struct) { return VkDeviceCreateInfo.create(memGetAddress(struct + XrVulkanDeviceCreateInfoKHR.VULKANCREATEINFO)); }
-    /** Unsafe version of {@link #vulkanAllocator}. */
+    /** Unsafe version of {@link #vulkanAllocator() vulkanAllocator}. */
     public static @Nullable VkAllocationCallbacks nvulkanAllocator(long struct) { return VkAllocationCallbacks.createSafe(memGetAddress(struct + XrVulkanDeviceCreateInfoKHR.VULKANALLOCATOR)); }
 
     /** Unsafe version of {@link #type(int) type}. */
@@ -329,7 +319,7 @@ public class XrVulkanDeviceCreateInfoKHR extends Struct<XrVulkanDeviceCreateInfo
     public static void validate(long struct) {
         check(memGetAddress(struct + XrVulkanDeviceCreateInfoKHR.PFNGETINSTANCEPROCADDR));
         check(memGetAddress(struct + XrVulkanDeviceCreateInfoKHR.VULKANPHYSICALDEVICE));
-        long vulkanCreateInfo = memGetAddress(struct + XrVulkanDeviceCreateInfoKHR.VULKANCREATEINFO);
+        var vulkanCreateInfo = memGetAddress(struct + XrVulkanDeviceCreateInfoKHR.VULKANCREATEINFO);
         check(vulkanCreateInfo);
         VkDeviceCreateInfo.validate(vulkanCreateInfo);
     }
@@ -378,29 +368,21 @@ public class XrVulkanDeviceCreateInfoKHR extends Struct<XrVulkanDeviceCreateInfo
         }
 
         /** @return the value of the {@code type} field. */
-        @NativeType("XrStructureType")
-        public int type() { return XrVulkanDeviceCreateInfoKHR.ntype(address()); }
+        public @NativeType("XrStructureType") int type() { return XrVulkanDeviceCreateInfoKHR.ntype(address()); }
         /** @return the value of the {@code next} field. */
-        @NativeType("void const *")
-        public long next() { return XrVulkanDeviceCreateInfoKHR.nnext(address()); }
+        public @NativeType("void const *") long next() { return XrVulkanDeviceCreateInfoKHR.nnext(address()); }
         /** @return the value of the {@code systemId} field. */
-        @NativeType("XrSystemId")
-        public long systemId() { return XrVulkanDeviceCreateInfoKHR.nsystemId(address()); }
+        public @NativeType("XrSystemId") long systemId() { return XrVulkanDeviceCreateInfoKHR.nsystemId(address()); }
         /** @return the value of the {@code createFlags} field. */
-        @NativeType("XrVulkanDeviceCreateFlagsKHR")
-        public long createFlags() { return XrVulkanDeviceCreateInfoKHR.ncreateFlags(address()); }
+        public @NativeType("XrVulkanDeviceCreateFlagsKHR") long createFlags() { return XrVulkanDeviceCreateInfoKHR.ncreateFlags(address()); }
         /** @return the value of the {@code pfnGetInstanceProcAddr} field. */
-        @NativeType("PFN_vkGetInstanceProcAddr")
-        public long pfnGetInstanceProcAddr() { return XrVulkanDeviceCreateInfoKHR.npfnGetInstanceProcAddr(address()); }
+        public @NativeType("PFN_vkGetInstanceProcAddr") long pfnGetInstanceProcAddr() { return XrVulkanDeviceCreateInfoKHR.npfnGetInstanceProcAddr(address()); }
         /** @return the value of the {@code vulkanPhysicalDevice} field. */
-        @NativeType("VkPhysicalDevice")
-        public long vulkanPhysicalDevice() { return XrVulkanDeviceCreateInfoKHR.nvulkanPhysicalDevice(address()); }
+        public @NativeType("VkPhysicalDevice") long vulkanPhysicalDevice() { return XrVulkanDeviceCreateInfoKHR.nvulkanPhysicalDevice(address()); }
         /** @return a {@link VkDeviceCreateInfo} view of the struct pointed to by the {@code vulkanCreateInfo} field. */
-        @NativeType("VkDeviceCreateInfo const *")
-        public VkDeviceCreateInfo vulkanCreateInfo() { return XrVulkanDeviceCreateInfoKHR.nvulkanCreateInfo(address()); }
+        public @NativeType("VkDeviceCreateInfo const *") VkDeviceCreateInfo vulkanCreateInfo() { return XrVulkanDeviceCreateInfoKHR.nvulkanCreateInfo(address()); }
         /** @return a {@link VkAllocationCallbacks} view of the struct pointed to by the {@code vulkanAllocator} field. */
-        @NativeType("VkAllocationCallbacks const *")
-        public @Nullable VkAllocationCallbacks vulkanAllocator() { return XrVulkanDeviceCreateInfoKHR.nvulkanAllocator(address()); }
+        public @Nullable @NativeType("VkAllocationCallbacks const *") VkAllocationCallbacks vulkanAllocator() { return XrVulkanDeviceCreateInfoKHR.nvulkanAllocator(address()); }
 
         /** Sets the specified value to the {@code type} field. */
         public XrVulkanDeviceCreateInfoKHR.Buffer type(@NativeType("XrStructureType") int value) { XrVulkanDeviceCreateInfoKHR.ntype(address(), value); return this; }

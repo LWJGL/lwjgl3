@@ -13,7 +13,6 @@ import org.lwjgl.*;
 import org.lwjgl.system.*;
 
 import static org.lwjgl.system.MemoryUtil.*;
-import static org.lwjgl.system.MemoryStack.*;
 
 /**
  * <pre>{@code
@@ -46,7 +45,7 @@ public class VkVideoEncodeH265RateControlInfoKHR extends Struct<VkVideoEncodeH26
         SUBLAYERCOUNT;
 
     static {
-        Layout layout = __struct(
+        var layout = __struct(
             __member(4),
             __member(POINTER_SIZE),
             __member(4),
@@ -84,33 +83,27 @@ public class VkVideoEncodeH265RateControlInfoKHR extends Struct<VkVideoEncodeH26
      * <p>The created instance holds a strong reference to the container object.</p>
      */
     public VkVideoEncodeH265RateControlInfoKHR(ByteBuffer container) {
-        super(memAddress(container), __checkContainer(container, SIZEOF));
+        __checkContainer(container, SIZEOF);
+        super(memAddress(container), container);
     }
 
     @Override
     public int sizeof() { return SIZEOF; }
 
     /** @return the value of the {@code sType} field. */
-    @NativeType("VkStructureType")
-    public int sType() { return nsType(address()); }
+    public @NativeType("VkStructureType") int sType() { return nsType(address()); }
     /** @return the value of the {@code pNext} field. */
-    @NativeType("void const *")
-    public long pNext() { return npNext(address()); }
+    public @NativeType("void const *") long pNext() { return npNext(address()); }
     /** @return the value of the {@code flags} field. */
-    @NativeType("VkVideoEncodeH265RateControlFlagsKHR")
-    public int flags() { return nflags(address()); }
+    public @NativeType("VkVideoEncodeH265RateControlFlagsKHR") int flags() { return nflags(address()); }
     /** @return the value of the {@code gopFrameCount} field. */
-    @NativeType("uint32_t")
-    public int gopFrameCount() { return ngopFrameCount(address()); }
+    public @NativeType("uint32_t") int gopFrameCount() { return ngopFrameCount(address()); }
     /** @return the value of the {@code idrPeriod} field. */
-    @NativeType("uint32_t")
-    public int idrPeriod() { return nidrPeriod(address()); }
+    public @NativeType("uint32_t") int idrPeriod() { return nidrPeriod(address()); }
     /** @return the value of the {@code consecutiveBFrameCount} field. */
-    @NativeType("uint32_t")
-    public int consecutiveBFrameCount() { return nconsecutiveBFrameCount(address()); }
+    public @NativeType("uint32_t") int consecutiveBFrameCount() { return nconsecutiveBFrameCount(address()); }
     /** @return the value of the {@code subLayerCount} field. */
-    @NativeType("uint32_t")
-    public int subLayerCount() { return nsubLayerCount(address()); }
+    public @NativeType("uint32_t") int subLayerCount() { return nsubLayerCount(address()); }
 
     /** Sets the specified value to the {@code sType} field. */
     public VkVideoEncodeH265RateControlInfoKHR sType(@NativeType("VkStructureType") int value) { nsType(address(), value); return this; }
@@ -146,7 +139,6 @@ public class VkVideoEncodeH265RateControlInfoKHR extends Struct<VkVideoEncodeH26
         idrPeriod(idrPeriod);
         consecutiveBFrameCount(consecutiveBFrameCount);
         subLayerCount(subLayerCount);
-
         return this;
     }
 
@@ -176,7 +168,7 @@ public class VkVideoEncodeH265RateControlInfoKHR extends Struct<VkVideoEncodeH26
 
     /** Returns a new {@code VkVideoEncodeH265RateControlInfoKHR} instance allocated with {@link BufferUtils}. */
     public static VkVideoEncodeH265RateControlInfoKHR create() {
-        ByteBuffer container = BufferUtils.createByteBuffer(SIZEOF);
+        var container = BufferUtils.createByteBuffer(SIZEOF);
         return new VkVideoEncodeH265RateControlInfoKHR(memAddress(container), container);
     }
 
@@ -214,7 +206,7 @@ public class VkVideoEncodeH265RateControlInfoKHR extends Struct<VkVideoEncodeH26
      * @param capacity the buffer capacity
      */
     public static VkVideoEncodeH265RateControlInfoKHR.Buffer create(int capacity) {
-        ByteBuffer container = __create(capacity, SIZEOF);
+        var container = __create(capacity, SIZEOF);
         return new Buffer(memAddress(container), container, -1, 0, capacity, capacity);
     }
 
@@ -273,19 +265,19 @@ public class VkVideoEncodeH265RateControlInfoKHR extends Struct<VkVideoEncodeH26
 
     // -----------------------------------
 
-    /** Unsafe version of {@link #sType}. */
+    /** Unsafe version of {@link #sType() sType}. */
     public static int nsType(long struct) { return memGetInt(struct + VkVideoEncodeH265RateControlInfoKHR.STYPE); }
-    /** Unsafe version of {@link #pNext}. */
+    /** Unsafe version of {@link #pNext() pNext}. */
     public static long npNext(long struct) { return memGetAddress(struct + VkVideoEncodeH265RateControlInfoKHR.PNEXT); }
-    /** Unsafe version of {@link #flags}. */
+    /** Unsafe version of {@link #flags() flags}. */
     public static int nflags(long struct) { return memGetInt(struct + VkVideoEncodeH265RateControlInfoKHR.FLAGS); }
-    /** Unsafe version of {@link #gopFrameCount}. */
+    /** Unsafe version of {@link #gopFrameCount() gopFrameCount}. */
     public static int ngopFrameCount(long struct) { return memGetInt(struct + VkVideoEncodeH265RateControlInfoKHR.GOPFRAMECOUNT); }
-    /** Unsafe version of {@link #idrPeriod}. */
+    /** Unsafe version of {@link #idrPeriod() idrPeriod}. */
     public static int nidrPeriod(long struct) { return memGetInt(struct + VkVideoEncodeH265RateControlInfoKHR.IDRPERIOD); }
-    /** Unsafe version of {@link #consecutiveBFrameCount}. */
+    /** Unsafe version of {@link #consecutiveBFrameCount() consecutiveBFrameCount}. */
     public static int nconsecutiveBFrameCount(long struct) { return memGetInt(struct + VkVideoEncodeH265RateControlInfoKHR.CONSECUTIVEBFRAMECOUNT); }
-    /** Unsafe version of {@link #subLayerCount}. */
+    /** Unsafe version of {@link #subLayerCount() subLayerCount}. */
     public static int nsubLayerCount(long struct) { return memGetInt(struct + VkVideoEncodeH265RateControlInfoKHR.SUBLAYERCOUNT); }
 
     /** Unsafe version of {@link #sType(int) sType}. */
@@ -347,26 +339,19 @@ public class VkVideoEncodeH265RateControlInfoKHR extends Struct<VkVideoEncodeH26
         }
 
         /** @return the value of the {@code sType} field. */
-        @NativeType("VkStructureType")
-        public int sType() { return VkVideoEncodeH265RateControlInfoKHR.nsType(address()); }
+        public @NativeType("VkStructureType") int sType() { return VkVideoEncodeH265RateControlInfoKHR.nsType(address()); }
         /** @return the value of the {@code pNext} field. */
-        @NativeType("void const *")
-        public long pNext() { return VkVideoEncodeH265RateControlInfoKHR.npNext(address()); }
+        public @NativeType("void const *") long pNext() { return VkVideoEncodeH265RateControlInfoKHR.npNext(address()); }
         /** @return the value of the {@code flags} field. */
-        @NativeType("VkVideoEncodeH265RateControlFlagsKHR")
-        public int flags() { return VkVideoEncodeH265RateControlInfoKHR.nflags(address()); }
+        public @NativeType("VkVideoEncodeH265RateControlFlagsKHR") int flags() { return VkVideoEncodeH265RateControlInfoKHR.nflags(address()); }
         /** @return the value of the {@code gopFrameCount} field. */
-        @NativeType("uint32_t")
-        public int gopFrameCount() { return VkVideoEncodeH265RateControlInfoKHR.ngopFrameCount(address()); }
+        public @NativeType("uint32_t") int gopFrameCount() { return VkVideoEncodeH265RateControlInfoKHR.ngopFrameCount(address()); }
         /** @return the value of the {@code idrPeriod} field. */
-        @NativeType("uint32_t")
-        public int idrPeriod() { return VkVideoEncodeH265RateControlInfoKHR.nidrPeriod(address()); }
+        public @NativeType("uint32_t") int idrPeriod() { return VkVideoEncodeH265RateControlInfoKHR.nidrPeriod(address()); }
         /** @return the value of the {@code consecutiveBFrameCount} field. */
-        @NativeType("uint32_t")
-        public int consecutiveBFrameCount() { return VkVideoEncodeH265RateControlInfoKHR.nconsecutiveBFrameCount(address()); }
+        public @NativeType("uint32_t") int consecutiveBFrameCount() { return VkVideoEncodeH265RateControlInfoKHR.nconsecutiveBFrameCount(address()); }
         /** @return the value of the {@code subLayerCount} field. */
-        @NativeType("uint32_t")
-        public int subLayerCount() { return VkVideoEncodeH265RateControlInfoKHR.nsubLayerCount(address()); }
+        public @NativeType("uint32_t") int subLayerCount() { return VkVideoEncodeH265RateControlInfoKHR.nsubLayerCount(address()); }
 
         /** Sets the specified value to the {@code sType} field. */
         public VkVideoEncodeH265RateControlInfoKHR.Buffer sType(@NativeType("VkStructureType") int value) { VkVideoEncodeH265RateControlInfoKHR.nsType(address(), value); return this; }

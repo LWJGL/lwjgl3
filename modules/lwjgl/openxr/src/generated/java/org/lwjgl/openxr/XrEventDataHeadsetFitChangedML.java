@@ -13,7 +13,6 @@ import org.lwjgl.*;
 import org.lwjgl.system.*;
 
 import static org.lwjgl.system.MemoryUtil.*;
-import static org.lwjgl.system.MemoryStack.*;
 
 /**
  * <pre>{@code
@@ -40,7 +39,7 @@ public class XrEventDataHeadsetFitChangedML extends Struct<XrEventDataHeadsetFit
         TIME;
 
     static {
-        Layout layout = __struct(
+        var layout = __struct(
             __member(4),
             __member(POINTER_SIZE),
             __member(4),
@@ -72,24 +71,21 @@ public class XrEventDataHeadsetFitChangedML extends Struct<XrEventDataHeadsetFit
      * <p>The created instance holds a strong reference to the container object.</p>
      */
     public XrEventDataHeadsetFitChangedML(ByteBuffer container) {
-        super(memAddress(container), __checkContainer(container, SIZEOF));
+        __checkContainer(container, SIZEOF);
+        super(memAddress(container), container);
     }
 
     @Override
     public int sizeof() { return SIZEOF; }
 
     /** @return the value of the {@code type} field. */
-    @NativeType("XrStructureType")
-    public int type() { return ntype(address()); }
+    public @NativeType("XrStructureType") int type() { return ntype(address()); }
     /** @return the value of the {@code next} field. */
-    @NativeType("void const *")
-    public long next() { return nnext(address()); }
+    public @NativeType("void const *") long next() { return nnext(address()); }
     /** @return the value of the {@code status} field. */
-    @NativeType("XrHeadsetFitStatusML")
-    public int status() { return nstatus(address()); }
+    public @NativeType("XrHeadsetFitStatusML") int status() { return nstatus(address()); }
     /** @return the value of the {@code time} field. */
-    @NativeType("XrTime")
-    public long time() { return ntime(address()); }
+    public @NativeType("XrTime") long time() { return ntime(address()); }
 
     /** Sets the specified value to the {@code type} field. */
     public XrEventDataHeadsetFitChangedML type(@NativeType("XrStructureType") int value) { ntype(address(), value); return this; }
@@ -105,7 +101,6 @@ public class XrEventDataHeadsetFitChangedML extends Struct<XrEventDataHeadsetFit
     ) {
         type(type);
         next(next);
-
         return this;
     }
 
@@ -135,7 +130,7 @@ public class XrEventDataHeadsetFitChangedML extends Struct<XrEventDataHeadsetFit
 
     /** Returns a new {@code XrEventDataHeadsetFitChangedML} instance allocated with {@link BufferUtils}. */
     public static XrEventDataHeadsetFitChangedML create() {
-        ByteBuffer container = BufferUtils.createByteBuffer(SIZEOF);
+        var container = BufferUtils.createByteBuffer(SIZEOF);
         return new XrEventDataHeadsetFitChangedML(memAddress(container), container);
     }
 
@@ -178,7 +173,7 @@ public class XrEventDataHeadsetFitChangedML extends Struct<XrEventDataHeadsetFit
      * @param capacity the buffer capacity
      */
     public static XrEventDataHeadsetFitChangedML.Buffer create(int capacity) {
-        ByteBuffer container = __create(capacity, SIZEOF);
+        var container = __create(capacity, SIZEOF);
         return new Buffer(memAddress(container), container, -1, 0, capacity, capacity);
     }
 
@@ -242,13 +237,13 @@ public class XrEventDataHeadsetFitChangedML extends Struct<XrEventDataHeadsetFit
 
     // -----------------------------------
 
-    /** Unsafe version of {@link #type}. */
+    /** Unsafe version of {@link #type() type}. */
     public static int ntype(long struct) { return memGetInt(struct + XrEventDataHeadsetFitChangedML.TYPE); }
-    /** Unsafe version of {@link #next}. */
+    /** Unsafe version of {@link #next() next}. */
     public static long nnext(long struct) { return memGetAddress(struct + XrEventDataHeadsetFitChangedML.NEXT); }
-    /** Unsafe version of {@link #status}. */
+    /** Unsafe version of {@link #status() status}. */
     public static int nstatus(long struct) { return memGetInt(struct + XrEventDataHeadsetFitChangedML.STATUS); }
-    /** Unsafe version of {@link #time}. */
+    /** Unsafe version of {@link #time() time}. */
     public static long ntime(long struct) { return memGetLong(struct + XrEventDataHeadsetFitChangedML.TIME); }
 
     /** Unsafe version of {@link #type(int) type}. */
@@ -300,17 +295,13 @@ public class XrEventDataHeadsetFitChangedML extends Struct<XrEventDataHeadsetFit
         }
 
         /** @return the value of the {@code type} field. */
-        @NativeType("XrStructureType")
-        public int type() { return XrEventDataHeadsetFitChangedML.ntype(address()); }
+        public @NativeType("XrStructureType") int type() { return XrEventDataHeadsetFitChangedML.ntype(address()); }
         /** @return the value of the {@code next} field. */
-        @NativeType("void const *")
-        public long next() { return XrEventDataHeadsetFitChangedML.nnext(address()); }
+        public @NativeType("void const *") long next() { return XrEventDataHeadsetFitChangedML.nnext(address()); }
         /** @return the value of the {@code status} field. */
-        @NativeType("XrHeadsetFitStatusML")
-        public int status() { return XrEventDataHeadsetFitChangedML.nstatus(address()); }
+        public @NativeType("XrHeadsetFitStatusML") int status() { return XrEventDataHeadsetFitChangedML.nstatus(address()); }
         /** @return the value of the {@code time} field. */
-        @NativeType("XrTime")
-        public long time() { return XrEventDataHeadsetFitChangedML.ntime(address()); }
+        public @NativeType("XrTime") long time() { return XrEventDataHeadsetFitChangedML.ntime(address()); }
 
         /** Sets the specified value to the {@code type} field. */
         public XrEventDataHeadsetFitChangedML.Buffer type(@NativeType("XrStructureType") int value) { XrEventDataHeadsetFitChangedML.ntype(address(), value); return this; }

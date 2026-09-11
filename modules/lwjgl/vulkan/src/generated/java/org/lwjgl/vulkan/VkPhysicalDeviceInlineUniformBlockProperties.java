@@ -13,7 +13,6 @@ import org.lwjgl.*;
 import org.lwjgl.system.*;
 
 import static org.lwjgl.system.MemoryUtil.*;
-import static org.lwjgl.system.MemoryStack.*;
 
 /**
  * <pre>{@code
@@ -46,7 +45,7 @@ public class VkPhysicalDeviceInlineUniformBlockProperties extends Struct<VkPhysi
         MAXDESCRIPTORSETUPDATEAFTERBINDINLINEUNIFORMBLOCKS;
 
     static {
-        Layout layout = __struct(
+        var layout = __struct(
             __member(4),
             __member(POINTER_SIZE),
             __member(4),
@@ -84,33 +83,27 @@ public class VkPhysicalDeviceInlineUniformBlockProperties extends Struct<VkPhysi
      * <p>The created instance holds a strong reference to the container object.</p>
      */
     public VkPhysicalDeviceInlineUniformBlockProperties(ByteBuffer container) {
-        super(memAddress(container), __checkContainer(container, SIZEOF));
+        __checkContainer(container, SIZEOF);
+        super(memAddress(container), container);
     }
 
     @Override
     public int sizeof() { return SIZEOF; }
 
     /** @return the value of the {@code sType} field. */
-    @NativeType("VkStructureType")
-    public int sType() { return nsType(address()); }
+    public @NativeType("VkStructureType") int sType() { return nsType(address()); }
     /** @return the value of the {@code pNext} field. */
-    @NativeType("void *")
-    public long pNext() { return npNext(address()); }
+    public @NativeType("void *") long pNext() { return npNext(address()); }
     /** @return the value of the {@code maxInlineUniformBlockSize} field. */
-    @NativeType("uint32_t")
-    public int maxInlineUniformBlockSize() { return nmaxInlineUniformBlockSize(address()); }
+    public @NativeType("uint32_t") int maxInlineUniformBlockSize() { return nmaxInlineUniformBlockSize(address()); }
     /** @return the value of the {@code maxPerStageDescriptorInlineUniformBlocks} field. */
-    @NativeType("uint32_t")
-    public int maxPerStageDescriptorInlineUniformBlocks() { return nmaxPerStageDescriptorInlineUniformBlocks(address()); }
+    public @NativeType("uint32_t") int maxPerStageDescriptorInlineUniformBlocks() { return nmaxPerStageDescriptorInlineUniformBlocks(address()); }
     /** @return the value of the {@code maxPerStageDescriptorUpdateAfterBindInlineUniformBlocks} field. */
-    @NativeType("uint32_t")
-    public int maxPerStageDescriptorUpdateAfterBindInlineUniformBlocks() { return nmaxPerStageDescriptorUpdateAfterBindInlineUniformBlocks(address()); }
+    public @NativeType("uint32_t") int maxPerStageDescriptorUpdateAfterBindInlineUniformBlocks() { return nmaxPerStageDescriptorUpdateAfterBindInlineUniformBlocks(address()); }
     /** @return the value of the {@code maxDescriptorSetInlineUniformBlocks} field. */
-    @NativeType("uint32_t")
-    public int maxDescriptorSetInlineUniformBlocks() { return nmaxDescriptorSetInlineUniformBlocks(address()); }
+    public @NativeType("uint32_t") int maxDescriptorSetInlineUniformBlocks() { return nmaxDescriptorSetInlineUniformBlocks(address()); }
     /** @return the value of the {@code maxDescriptorSetUpdateAfterBindInlineUniformBlocks} field. */
-    @NativeType("uint32_t")
-    public int maxDescriptorSetUpdateAfterBindInlineUniformBlocks() { return nmaxDescriptorSetUpdateAfterBindInlineUniformBlocks(address()); }
+    public @NativeType("uint32_t") int maxDescriptorSetUpdateAfterBindInlineUniformBlocks() { return nmaxDescriptorSetUpdateAfterBindInlineUniformBlocks(address()); }
 
     /** Sets the specified value to the {@code sType} field. */
     public VkPhysicalDeviceInlineUniformBlockProperties sType(@NativeType("VkStructureType") int value) { nsType(address(), value); return this; }
@@ -126,7 +119,6 @@ public class VkPhysicalDeviceInlineUniformBlockProperties extends Struct<VkPhysi
     ) {
         sType(sType);
         pNext(pNext);
-
         return this;
     }
 
@@ -156,7 +148,7 @@ public class VkPhysicalDeviceInlineUniformBlockProperties extends Struct<VkPhysi
 
     /** Returns a new {@code VkPhysicalDeviceInlineUniformBlockProperties} instance allocated with {@link BufferUtils}. */
     public static VkPhysicalDeviceInlineUniformBlockProperties create() {
-        ByteBuffer container = BufferUtils.createByteBuffer(SIZEOF);
+        var container = BufferUtils.createByteBuffer(SIZEOF);
         return new VkPhysicalDeviceInlineUniformBlockProperties(memAddress(container), container);
     }
 
@@ -194,7 +186,7 @@ public class VkPhysicalDeviceInlineUniformBlockProperties extends Struct<VkPhysi
      * @param capacity the buffer capacity
      */
     public static VkPhysicalDeviceInlineUniformBlockProperties.Buffer create(int capacity) {
-        ByteBuffer container = __create(capacity, SIZEOF);
+        var container = __create(capacity, SIZEOF);
         return new Buffer(memAddress(container), container, -1, 0, capacity, capacity);
     }
 
@@ -253,19 +245,19 @@ public class VkPhysicalDeviceInlineUniformBlockProperties extends Struct<VkPhysi
 
     // -----------------------------------
 
-    /** Unsafe version of {@link #sType}. */
+    /** Unsafe version of {@link #sType() sType}. */
     public static int nsType(long struct) { return memGetInt(struct + VkPhysicalDeviceInlineUniformBlockProperties.STYPE); }
-    /** Unsafe version of {@link #pNext}. */
+    /** Unsafe version of {@link #pNext() pNext}. */
     public static long npNext(long struct) { return memGetAddress(struct + VkPhysicalDeviceInlineUniformBlockProperties.PNEXT); }
-    /** Unsafe version of {@link #maxInlineUniformBlockSize}. */
+    /** Unsafe version of {@link #maxInlineUniformBlockSize() maxInlineUniformBlockSize}. */
     public static int nmaxInlineUniformBlockSize(long struct) { return memGetInt(struct + VkPhysicalDeviceInlineUniformBlockProperties.MAXINLINEUNIFORMBLOCKSIZE); }
-    /** Unsafe version of {@link #maxPerStageDescriptorInlineUniformBlocks}. */
+    /** Unsafe version of {@link #maxPerStageDescriptorInlineUniformBlocks() maxPerStageDescriptorInlineUniformBlocks}. */
     public static int nmaxPerStageDescriptorInlineUniformBlocks(long struct) { return memGetInt(struct + VkPhysicalDeviceInlineUniformBlockProperties.MAXPERSTAGEDESCRIPTORINLINEUNIFORMBLOCKS); }
-    /** Unsafe version of {@link #maxPerStageDescriptorUpdateAfterBindInlineUniformBlocks}. */
+    /** Unsafe version of {@link #maxPerStageDescriptorUpdateAfterBindInlineUniformBlocks() maxPerStageDescriptorUpdateAfterBindInlineUniformBlocks}. */
     public static int nmaxPerStageDescriptorUpdateAfterBindInlineUniformBlocks(long struct) { return memGetInt(struct + VkPhysicalDeviceInlineUniformBlockProperties.MAXPERSTAGEDESCRIPTORUPDATEAFTERBINDINLINEUNIFORMBLOCKS); }
-    /** Unsafe version of {@link #maxDescriptorSetInlineUniformBlocks}. */
+    /** Unsafe version of {@link #maxDescriptorSetInlineUniformBlocks() maxDescriptorSetInlineUniformBlocks}. */
     public static int nmaxDescriptorSetInlineUniformBlocks(long struct) { return memGetInt(struct + VkPhysicalDeviceInlineUniformBlockProperties.MAXDESCRIPTORSETINLINEUNIFORMBLOCKS); }
-    /** Unsafe version of {@link #maxDescriptorSetUpdateAfterBindInlineUniformBlocks}. */
+    /** Unsafe version of {@link #maxDescriptorSetUpdateAfterBindInlineUniformBlocks() maxDescriptorSetUpdateAfterBindInlineUniformBlocks}. */
     public static int nmaxDescriptorSetUpdateAfterBindInlineUniformBlocks(long struct) { return memGetInt(struct + VkPhysicalDeviceInlineUniformBlockProperties.MAXDESCRIPTORSETUPDATEAFTERBINDINLINEUNIFORMBLOCKS); }
 
     /** Unsafe version of {@link #sType(int) sType}. */
@@ -317,26 +309,19 @@ public class VkPhysicalDeviceInlineUniformBlockProperties extends Struct<VkPhysi
         }
 
         /** @return the value of the {@code sType} field. */
-        @NativeType("VkStructureType")
-        public int sType() { return VkPhysicalDeviceInlineUniformBlockProperties.nsType(address()); }
+        public @NativeType("VkStructureType") int sType() { return VkPhysicalDeviceInlineUniformBlockProperties.nsType(address()); }
         /** @return the value of the {@code pNext} field. */
-        @NativeType("void *")
-        public long pNext() { return VkPhysicalDeviceInlineUniformBlockProperties.npNext(address()); }
+        public @NativeType("void *") long pNext() { return VkPhysicalDeviceInlineUniformBlockProperties.npNext(address()); }
         /** @return the value of the {@code maxInlineUniformBlockSize} field. */
-        @NativeType("uint32_t")
-        public int maxInlineUniformBlockSize() { return VkPhysicalDeviceInlineUniformBlockProperties.nmaxInlineUniformBlockSize(address()); }
+        public @NativeType("uint32_t") int maxInlineUniformBlockSize() { return VkPhysicalDeviceInlineUniformBlockProperties.nmaxInlineUniformBlockSize(address()); }
         /** @return the value of the {@code maxPerStageDescriptorInlineUniformBlocks} field. */
-        @NativeType("uint32_t")
-        public int maxPerStageDescriptorInlineUniformBlocks() { return VkPhysicalDeviceInlineUniformBlockProperties.nmaxPerStageDescriptorInlineUniformBlocks(address()); }
+        public @NativeType("uint32_t") int maxPerStageDescriptorInlineUniformBlocks() { return VkPhysicalDeviceInlineUniformBlockProperties.nmaxPerStageDescriptorInlineUniformBlocks(address()); }
         /** @return the value of the {@code maxPerStageDescriptorUpdateAfterBindInlineUniformBlocks} field. */
-        @NativeType("uint32_t")
-        public int maxPerStageDescriptorUpdateAfterBindInlineUniformBlocks() { return VkPhysicalDeviceInlineUniformBlockProperties.nmaxPerStageDescriptorUpdateAfterBindInlineUniformBlocks(address()); }
+        public @NativeType("uint32_t") int maxPerStageDescriptorUpdateAfterBindInlineUniformBlocks() { return VkPhysicalDeviceInlineUniformBlockProperties.nmaxPerStageDescriptorUpdateAfterBindInlineUniformBlocks(address()); }
         /** @return the value of the {@code maxDescriptorSetInlineUniformBlocks} field. */
-        @NativeType("uint32_t")
-        public int maxDescriptorSetInlineUniformBlocks() { return VkPhysicalDeviceInlineUniformBlockProperties.nmaxDescriptorSetInlineUniformBlocks(address()); }
+        public @NativeType("uint32_t") int maxDescriptorSetInlineUniformBlocks() { return VkPhysicalDeviceInlineUniformBlockProperties.nmaxDescriptorSetInlineUniformBlocks(address()); }
         /** @return the value of the {@code maxDescriptorSetUpdateAfterBindInlineUniformBlocks} field. */
-        @NativeType("uint32_t")
-        public int maxDescriptorSetUpdateAfterBindInlineUniformBlocks() { return VkPhysicalDeviceInlineUniformBlockProperties.nmaxDescriptorSetUpdateAfterBindInlineUniformBlocks(address()); }
+        public @NativeType("uint32_t") int maxDescriptorSetUpdateAfterBindInlineUniformBlocks() { return VkPhysicalDeviceInlineUniformBlockProperties.nmaxDescriptorSetUpdateAfterBindInlineUniformBlocks(address()); }
 
         /** Sets the specified value to the {@code sType} field. */
         public VkPhysicalDeviceInlineUniformBlockProperties.Buffer sType(@NativeType("VkStructureType") int value) { VkPhysicalDeviceInlineUniformBlockProperties.nsType(address(), value); return this; }

@@ -13,7 +13,6 @@ import org.lwjgl.*;
 import org.lwjgl.system.*;
 
 import static org.lwjgl.system.MemoryUtil.*;
-import static org.lwjgl.system.MemoryStack.*;
 
 /**
  * <pre>{@code
@@ -38,7 +37,7 @@ public class VkImageStencilUsageCreateInfo extends Struct<VkImageStencilUsageCre
         STENCILUSAGE;
 
     static {
-        Layout layout = __struct(
+        var layout = __struct(
             __member(4),
             __member(POINTER_SIZE),
             __member(4)
@@ -68,21 +67,19 @@ public class VkImageStencilUsageCreateInfo extends Struct<VkImageStencilUsageCre
      * <p>The created instance holds a strong reference to the container object.</p>
      */
     public VkImageStencilUsageCreateInfo(ByteBuffer container) {
-        super(memAddress(container), __checkContainer(container, SIZEOF));
+        __checkContainer(container, SIZEOF);
+        super(memAddress(container), container);
     }
 
     @Override
     public int sizeof() { return SIZEOF; }
 
     /** @return the value of the {@code sType} field. */
-    @NativeType("VkStructureType")
-    public int sType() { return nsType(address()); }
+    public @NativeType("VkStructureType") int sType() { return nsType(address()); }
     /** @return the value of the {@code pNext} field. */
-    @NativeType("void const *")
-    public long pNext() { return npNext(address()); }
+    public @NativeType("void const *") long pNext() { return npNext(address()); }
     /** @return the value of the {@code stencilUsage} field. */
-    @NativeType("VkImageUsageFlags")
-    public int stencilUsage() { return nstencilUsage(address()); }
+    public @NativeType("VkImageUsageFlags") int stencilUsage() { return nstencilUsage(address()); }
 
     /** Sets the specified value to the {@code sType} field. */
     public VkImageStencilUsageCreateInfo sType(@NativeType("VkStructureType") int value) { nsType(address(), value); return this; }
@@ -102,7 +99,6 @@ public class VkImageStencilUsageCreateInfo extends Struct<VkImageStencilUsageCre
         sType(sType);
         pNext(pNext);
         stencilUsage(stencilUsage);
-
         return this;
     }
 
@@ -132,7 +128,7 @@ public class VkImageStencilUsageCreateInfo extends Struct<VkImageStencilUsageCre
 
     /** Returns a new {@code VkImageStencilUsageCreateInfo} instance allocated with {@link BufferUtils}. */
     public static VkImageStencilUsageCreateInfo create() {
-        ByteBuffer container = BufferUtils.createByteBuffer(SIZEOF);
+        var container = BufferUtils.createByteBuffer(SIZEOF);
         return new VkImageStencilUsageCreateInfo(memAddress(container), container);
     }
 
@@ -170,7 +166,7 @@ public class VkImageStencilUsageCreateInfo extends Struct<VkImageStencilUsageCre
      * @param capacity the buffer capacity
      */
     public static VkImageStencilUsageCreateInfo.Buffer create(int capacity) {
-        ByteBuffer container = __create(capacity, SIZEOF);
+        var container = __create(capacity, SIZEOF);
         return new Buffer(memAddress(container), container, -1, 0, capacity, capacity);
     }
 
@@ -229,11 +225,11 @@ public class VkImageStencilUsageCreateInfo extends Struct<VkImageStencilUsageCre
 
     // -----------------------------------
 
-    /** Unsafe version of {@link #sType}. */
+    /** Unsafe version of {@link #sType() sType}. */
     public static int nsType(long struct) { return memGetInt(struct + VkImageStencilUsageCreateInfo.STYPE); }
-    /** Unsafe version of {@link #pNext}. */
+    /** Unsafe version of {@link #pNext() pNext}. */
     public static long npNext(long struct) { return memGetAddress(struct + VkImageStencilUsageCreateInfo.PNEXT); }
-    /** Unsafe version of {@link #stencilUsage}. */
+    /** Unsafe version of {@link #stencilUsage() stencilUsage}. */
     public static int nstencilUsage(long struct) { return memGetInt(struct + VkImageStencilUsageCreateInfo.STENCILUSAGE); }
 
     /** Unsafe version of {@link #sType(int) sType}. */
@@ -287,14 +283,11 @@ public class VkImageStencilUsageCreateInfo extends Struct<VkImageStencilUsageCre
         }
 
         /** @return the value of the {@code sType} field. */
-        @NativeType("VkStructureType")
-        public int sType() { return VkImageStencilUsageCreateInfo.nsType(address()); }
+        public @NativeType("VkStructureType") int sType() { return VkImageStencilUsageCreateInfo.nsType(address()); }
         /** @return the value of the {@code pNext} field. */
-        @NativeType("void const *")
-        public long pNext() { return VkImageStencilUsageCreateInfo.npNext(address()); }
+        public @NativeType("void const *") long pNext() { return VkImageStencilUsageCreateInfo.npNext(address()); }
         /** @return the value of the {@code stencilUsage} field. */
-        @NativeType("VkImageUsageFlags")
-        public int stencilUsage() { return VkImageStencilUsageCreateInfo.nstencilUsage(address()); }
+        public @NativeType("VkImageUsageFlags") int stencilUsage() { return VkImageStencilUsageCreateInfo.nstencilUsage(address()); }
 
         /** Sets the specified value to the {@code sType} field. */
         public VkImageStencilUsageCreateInfo.Buffer sType(@NativeType("VkStructureType") int value) { VkImageStencilUsageCreateInfo.nsType(address(), value); return this; }

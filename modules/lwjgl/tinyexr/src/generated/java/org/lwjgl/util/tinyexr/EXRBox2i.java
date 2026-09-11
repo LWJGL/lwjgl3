@@ -13,7 +13,6 @@ import org.lwjgl.*;
 import org.lwjgl.system.*;
 
 import static org.lwjgl.system.MemoryUtil.*;
-import static org.lwjgl.system.MemoryStack.*;
 
 /**
  * <pre>{@code
@@ -40,7 +39,7 @@ public class EXRBox2i extends Struct<EXRBox2i> implements NativeResource {
         MAX_Y;
 
     static {
-        Layout layout = __struct(
+        var layout = __struct(
             __member(4),
             __member(4),
             __member(4),
@@ -72,7 +71,8 @@ public class EXRBox2i extends Struct<EXRBox2i> implements NativeResource {
      * <p>The created instance holds a strong reference to the container object.</p>
      */
     public EXRBox2i(ByteBuffer container) {
-        super(memAddress(container), __checkContainer(container, SIZEOF));
+        __checkContainer(container, SIZEOF);
+        super(memAddress(container), container);
     }
 
     @Override
@@ -107,7 +107,6 @@ public class EXRBox2i extends Struct<EXRBox2i> implements NativeResource {
         min_y(min_y);
         max_x(max_x);
         max_y(max_y);
-
         return this;
     }
 
@@ -137,7 +136,7 @@ public class EXRBox2i extends Struct<EXRBox2i> implements NativeResource {
 
     /** Returns a new {@code EXRBox2i} instance allocated with {@link BufferUtils}. */
     public static EXRBox2i create() {
-        ByteBuffer container = BufferUtils.createByteBuffer(SIZEOF);
+        var container = BufferUtils.createByteBuffer(SIZEOF);
         return new EXRBox2i(memAddress(container), container);
     }
 
@@ -175,7 +174,7 @@ public class EXRBox2i extends Struct<EXRBox2i> implements NativeResource {
      * @param capacity the buffer capacity
      */
     public static EXRBox2i.Buffer create(int capacity) {
-        ByteBuffer container = __create(capacity, SIZEOF);
+        var container = __create(capacity, SIZEOF);
         return new Buffer(memAddress(container), container, -1, 0, capacity, capacity);
     }
 
@@ -234,13 +233,13 @@ public class EXRBox2i extends Struct<EXRBox2i> implements NativeResource {
 
     // -----------------------------------
 
-    /** Unsafe version of {@link #min_x}. */
+    /** Unsafe version of {@link #min_x() min_x}. */
     public static int nmin_x(long struct) { return memGetInt(struct + EXRBox2i.MIN_X); }
-    /** Unsafe version of {@link #min_y}. */
+    /** Unsafe version of {@link #min_y() min_y}. */
     public static int nmin_y(long struct) { return memGetInt(struct + EXRBox2i.MIN_Y); }
-    /** Unsafe version of {@link #max_x}. */
+    /** Unsafe version of {@link #max_x() max_x}. */
     public static int nmax_x(long struct) { return memGetInt(struct + EXRBox2i.MAX_X); }
-    /** Unsafe version of {@link #max_y}. */
+    /** Unsafe version of {@link #max_y() max_y}. */
     public static int nmax_y(long struct) { return memGetInt(struct + EXRBox2i.MAX_Y); }
 
     /** Unsafe version of {@link #min_x(int) min_x}. */

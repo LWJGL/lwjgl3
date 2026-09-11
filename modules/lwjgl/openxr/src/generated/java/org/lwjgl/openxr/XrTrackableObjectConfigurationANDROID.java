@@ -14,7 +14,6 @@ import org.lwjgl.system.*;
 
 import static org.lwjgl.system.Checks.*;
 import static org.lwjgl.system.MemoryUtil.*;
-import static org.lwjgl.system.MemoryStack.*;
 
 /**
  * <pre>{@code
@@ -41,7 +40,7 @@ public class XrTrackableObjectConfigurationANDROID extends Struct<XrTrackableObj
         ACTIVELABELS;
 
     static {
-        Layout layout = __struct(
+        var layout = __struct(
             __member(4),
             __member(POINTER_SIZE),
             __member(4),
@@ -73,24 +72,21 @@ public class XrTrackableObjectConfigurationANDROID extends Struct<XrTrackableObj
      * <p>The created instance holds a strong reference to the container object.</p>
      */
     public XrTrackableObjectConfigurationANDROID(ByteBuffer container) {
-        super(memAddress(container), __checkContainer(container, SIZEOF));
+        __checkContainer(container, SIZEOF);
+        super(memAddress(container), container);
     }
 
     @Override
     public int sizeof() { return SIZEOF; }
 
     /** @return the value of the {@code type} field. */
-    @NativeType("XrStructureType")
-    public int type() { return ntype(address()); }
+    public @NativeType("XrStructureType") int type() { return ntype(address()); }
     /** @return the value of the {@code next} field. */
-    @NativeType("void *")
-    public long next() { return nnext(address()); }
+    public @NativeType("void *") long next() { return nnext(address()); }
     /** @return the value of the {@code labelCount} field. */
-    @NativeType("uint32_t")
-    public int labelCount() { return nlabelCount(address()); }
+    public @NativeType("uint32_t") int labelCount() { return nlabelCount(address()); }
     /** @return a {@link IntBuffer} view of the data pointed to by the {@code activeLabels} field. */
-    @NativeType("XrObjectLabelANDROID const *")
-    public IntBuffer activeLabels() { return nactiveLabels(address()); }
+    public @NativeType("XrObjectLabelANDROID const *") IntBuffer activeLabels() { return nactiveLabels(address()); }
 
     /** Sets the specified value to the {@code type} field. */
     public XrTrackableObjectConfigurationANDROID type(@NativeType("XrStructureType") int value) { ntype(address(), value); return this; }
@@ -110,7 +106,6 @@ public class XrTrackableObjectConfigurationANDROID extends Struct<XrTrackableObj
         type(type);
         next(next);
         activeLabels(activeLabels);
-
         return this;
     }
 
@@ -140,7 +135,7 @@ public class XrTrackableObjectConfigurationANDROID extends Struct<XrTrackableObj
 
     /** Returns a new {@code XrTrackableObjectConfigurationANDROID} instance allocated with {@link BufferUtils}. */
     public static XrTrackableObjectConfigurationANDROID create() {
-        ByteBuffer container = BufferUtils.createByteBuffer(SIZEOF);
+        var container = BufferUtils.createByteBuffer(SIZEOF);
         return new XrTrackableObjectConfigurationANDROID(memAddress(container), container);
     }
 
@@ -178,7 +173,7 @@ public class XrTrackableObjectConfigurationANDROID extends Struct<XrTrackableObj
      * @param capacity the buffer capacity
      */
     public static XrTrackableObjectConfigurationANDROID.Buffer create(int capacity) {
-        ByteBuffer container = __create(capacity, SIZEOF);
+        var container = __create(capacity, SIZEOF);
         return new Buffer(memAddress(container), container, -1, 0, capacity, capacity);
     }
 
@@ -237,11 +232,11 @@ public class XrTrackableObjectConfigurationANDROID extends Struct<XrTrackableObj
 
     // -----------------------------------
 
-    /** Unsafe version of {@link #type}. */
+    /** Unsafe version of {@link #type() type}. */
     public static int ntype(long struct) { return memGetInt(struct + XrTrackableObjectConfigurationANDROID.TYPE); }
-    /** Unsafe version of {@link #next}. */
+    /** Unsafe version of {@link #next() next}. */
     public static long nnext(long struct) { return memGetAddress(struct + XrTrackableObjectConfigurationANDROID.NEXT); }
-    /** Unsafe version of {@link #labelCount}. */
+    /** Unsafe version of {@link #labelCount() labelCount}. */
     public static int nlabelCount(long struct) { return memGetInt(struct + XrTrackableObjectConfigurationANDROID.LABELCOUNT); }
     /** Unsafe version of {@link #activeLabels() activeLabels}. */
     public static IntBuffer nactiveLabels(long struct) { return memIntBuffer(memGetAddress(struct + XrTrackableObjectConfigurationANDROID.ACTIVELABELS), nlabelCount(struct)); }
@@ -253,7 +248,10 @@ public class XrTrackableObjectConfigurationANDROID extends Struct<XrTrackableObj
     /** Sets the specified value to the {@code labelCount} field of the specified {@code struct}. */
     public static void nlabelCount(long struct, int value) { memPutInt(struct + XrTrackableObjectConfigurationANDROID.LABELCOUNT, value); }
     /** Unsafe version of {@link #activeLabels(IntBuffer) activeLabels}. */
-    public static void nactiveLabels(long struct, IntBuffer value) { memPutAddress(struct + XrTrackableObjectConfigurationANDROID.ACTIVELABELS, memAddress(value)); nlabelCount(struct, value.remaining()); }
+    public static void nactiveLabels(long struct, IntBuffer value) {
+        memPutAddress(struct + XrTrackableObjectConfigurationANDROID.ACTIVELABELS, memAddress(value));
+        nlabelCount(struct, value.remaining());
+    }
 
     /**
      * Validates pointer members that should not be {@code NULL}.
@@ -308,17 +306,13 @@ public class XrTrackableObjectConfigurationANDROID extends Struct<XrTrackableObj
         }
 
         /** @return the value of the {@code type} field. */
-        @NativeType("XrStructureType")
-        public int type() { return XrTrackableObjectConfigurationANDROID.ntype(address()); }
+        public @NativeType("XrStructureType") int type() { return XrTrackableObjectConfigurationANDROID.ntype(address()); }
         /** @return the value of the {@code next} field. */
-        @NativeType("void *")
-        public long next() { return XrTrackableObjectConfigurationANDROID.nnext(address()); }
+        public @NativeType("void *") long next() { return XrTrackableObjectConfigurationANDROID.nnext(address()); }
         /** @return the value of the {@code labelCount} field. */
-        @NativeType("uint32_t")
-        public int labelCount() { return XrTrackableObjectConfigurationANDROID.nlabelCount(address()); }
+        public @NativeType("uint32_t") int labelCount() { return XrTrackableObjectConfigurationANDROID.nlabelCount(address()); }
         /** @return a {@link IntBuffer} view of the data pointed to by the {@code activeLabels} field. */
-        @NativeType("XrObjectLabelANDROID const *")
-        public IntBuffer activeLabels() { return XrTrackableObjectConfigurationANDROID.nactiveLabels(address()); }
+        public @NativeType("XrObjectLabelANDROID const *") IntBuffer activeLabels() { return XrTrackableObjectConfigurationANDROID.nactiveLabels(address()); }
 
         /** Sets the specified value to the {@code type} field. */
         public XrTrackableObjectConfigurationANDROID.Buffer type(@NativeType("XrStructureType") int value) { XrTrackableObjectConfigurationANDROID.ntype(address(), value); return this; }

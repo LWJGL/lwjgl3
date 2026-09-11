@@ -13,7 +13,6 @@ import org.lwjgl.*;
 import org.lwjgl.system.*;
 
 import static org.lwjgl.system.MemoryUtil.*;
-import static org.lwjgl.system.MemoryStack.*;
 
 /**
  * <pre><code>
@@ -48,7 +47,7 @@ public class VkCopyMemoryToImageIndirectCommandKHR extends Struct<VkCopyMemoryTo
         VkOffset3D.createSafe(NULL);
         VkExtent3D.createSafe(NULL);
 
-        Layout layout = __struct(
+        var layout = __struct(
             __member(8),
             __member(4),
             __member(4),
@@ -84,21 +83,19 @@ public class VkCopyMemoryToImageIndirectCommandKHR extends Struct<VkCopyMemoryTo
      * <p>The created instance holds a strong reference to the container object.</p>
      */
     public VkCopyMemoryToImageIndirectCommandKHR(ByteBuffer container) {
-        super(memAddress(container), __checkContainer(container, SIZEOF));
+        __checkContainer(container, SIZEOF);
+        super(memAddress(container), container);
     }
 
     @Override
     public int sizeof() { return SIZEOF; }
 
     /** @return the value of the {@code srcAddress} field. */
-    @NativeType("VkDeviceAddress")
-    public long srcAddress() { return nsrcAddress(address()); }
+    public @NativeType("VkDeviceAddress") long srcAddress() { return nsrcAddress(address()); }
     /** @return the value of the {@code bufferRowLength} field. */
-    @NativeType("uint32_t")
-    public int bufferRowLength() { return nbufferRowLength(address()); }
+    public @NativeType("uint32_t") int bufferRowLength() { return nbufferRowLength(address()); }
     /** @return the value of the {@code bufferImageHeight} field. */
-    @NativeType("uint32_t")
-    public int bufferImageHeight() { return nbufferImageHeight(address()); }
+    public @NativeType("uint32_t") int bufferImageHeight() { return nbufferImageHeight(address()); }
     /** @return a {@link VkImageSubresourceLayers} view of the {@code imageSubresource} field. */
     public VkImageSubresourceLayers imageSubresource() { return nimageSubresource(address()); }
     /** @return a {@link VkOffset3D} view of the {@code imageOffset} field. */
@@ -140,7 +137,6 @@ public class VkCopyMemoryToImageIndirectCommandKHR extends Struct<VkCopyMemoryTo
         imageSubresource(imageSubresource);
         imageOffset(imageOffset);
         imageExtent(imageExtent);
-
         return this;
     }
 
@@ -170,7 +166,7 @@ public class VkCopyMemoryToImageIndirectCommandKHR extends Struct<VkCopyMemoryTo
 
     /** Returns a new {@code VkCopyMemoryToImageIndirectCommandKHR} instance allocated with {@link BufferUtils}. */
     public static VkCopyMemoryToImageIndirectCommandKHR create() {
-        ByteBuffer container = BufferUtils.createByteBuffer(SIZEOF);
+        var container = BufferUtils.createByteBuffer(SIZEOF);
         return new VkCopyMemoryToImageIndirectCommandKHR(memAddress(container), container);
     }
 
@@ -208,7 +204,7 @@ public class VkCopyMemoryToImageIndirectCommandKHR extends Struct<VkCopyMemoryTo
      * @param capacity the buffer capacity
      */
     public static VkCopyMemoryToImageIndirectCommandKHR.Buffer create(int capacity) {
-        ByteBuffer container = __create(capacity, SIZEOF);
+        var container = __create(capacity, SIZEOF);
         return new Buffer(memAddress(container), container, -1, 0, capacity, capacity);
     }
 
@@ -267,17 +263,17 @@ public class VkCopyMemoryToImageIndirectCommandKHR extends Struct<VkCopyMemoryTo
 
     // -----------------------------------
 
-    /** Unsafe version of {@link #srcAddress}. */
+    /** Unsafe version of {@link #srcAddress() srcAddress}. */
     public static long nsrcAddress(long struct) { return memGetLong(struct + VkCopyMemoryToImageIndirectCommandKHR.SRCADDRESS); }
-    /** Unsafe version of {@link #bufferRowLength}. */
+    /** Unsafe version of {@link #bufferRowLength() bufferRowLength}. */
     public static int nbufferRowLength(long struct) { return memGetInt(struct + VkCopyMemoryToImageIndirectCommandKHR.BUFFERROWLENGTH); }
-    /** Unsafe version of {@link #bufferImageHeight}. */
+    /** Unsafe version of {@link #bufferImageHeight() bufferImageHeight}. */
     public static int nbufferImageHeight(long struct) { return memGetInt(struct + VkCopyMemoryToImageIndirectCommandKHR.BUFFERIMAGEHEIGHT); }
-    /** Unsafe version of {@link #imageSubresource}. */
+    /** Unsafe version of {@link #imageSubresource() imageSubresource}. */
     public static VkImageSubresourceLayers nimageSubresource(long struct) { return VkImageSubresourceLayers.create(struct + VkCopyMemoryToImageIndirectCommandKHR.IMAGESUBRESOURCE); }
-    /** Unsafe version of {@link #imageOffset}. */
+    /** Unsafe version of {@link #imageOffset() imageOffset}. */
     public static VkOffset3D nimageOffset(long struct) { return VkOffset3D.create(struct + VkCopyMemoryToImageIndirectCommandKHR.IMAGEOFFSET); }
-    /** Unsafe version of {@link #imageExtent}. */
+    /** Unsafe version of {@link #imageExtent() imageExtent}. */
     public static VkExtent3D nimageExtent(long struct) { return VkExtent3D.create(struct + VkCopyMemoryToImageIndirectCommandKHR.IMAGEEXTENT); }
 
     /** Unsafe version of {@link #srcAddress(long) srcAddress}. */
@@ -337,14 +333,11 @@ public class VkCopyMemoryToImageIndirectCommandKHR extends Struct<VkCopyMemoryTo
         }
 
         /** @return the value of the {@code srcAddress} field. */
-        @NativeType("VkDeviceAddress")
-        public long srcAddress() { return VkCopyMemoryToImageIndirectCommandKHR.nsrcAddress(address()); }
+        public @NativeType("VkDeviceAddress") long srcAddress() { return VkCopyMemoryToImageIndirectCommandKHR.nsrcAddress(address()); }
         /** @return the value of the {@code bufferRowLength} field. */
-        @NativeType("uint32_t")
-        public int bufferRowLength() { return VkCopyMemoryToImageIndirectCommandKHR.nbufferRowLength(address()); }
+        public @NativeType("uint32_t") int bufferRowLength() { return VkCopyMemoryToImageIndirectCommandKHR.nbufferRowLength(address()); }
         /** @return the value of the {@code bufferImageHeight} field. */
-        @NativeType("uint32_t")
-        public int bufferImageHeight() { return VkCopyMemoryToImageIndirectCommandKHR.nbufferImageHeight(address()); }
+        public @NativeType("uint32_t") int bufferImageHeight() { return VkCopyMemoryToImageIndirectCommandKHR.nbufferImageHeight(address()); }
         /** @return a {@link VkImageSubresourceLayers} view of the {@code imageSubresource} field. */
         public VkImageSubresourceLayers imageSubresource() { return VkCopyMemoryToImageIndirectCommandKHR.nimageSubresource(address()); }
         /** @return a {@link VkOffset3D} view of the {@code imageOffset} field. */

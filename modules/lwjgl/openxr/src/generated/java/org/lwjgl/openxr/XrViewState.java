@@ -13,7 +13,6 @@ import org.lwjgl.*;
 import org.lwjgl.system.*;
 
 import static org.lwjgl.system.MemoryUtil.*;
-import static org.lwjgl.system.MemoryStack.*;
 
 /**
  * <pre>{@code
@@ -38,7 +37,7 @@ public class XrViewState extends Struct<XrViewState> implements NativeResource {
         VIEWSTATEFLAGS;
 
     static {
-        Layout layout = __struct(
+        var layout = __struct(
             __member(4),
             __member(POINTER_SIZE),
             __member(8)
@@ -68,21 +67,19 @@ public class XrViewState extends Struct<XrViewState> implements NativeResource {
      * <p>The created instance holds a strong reference to the container object.</p>
      */
     public XrViewState(ByteBuffer container) {
-        super(memAddress(container), __checkContainer(container, SIZEOF));
+        __checkContainer(container, SIZEOF);
+        super(memAddress(container), container);
     }
 
     @Override
     public int sizeof() { return SIZEOF; }
 
     /** @return the value of the {@code type} field. */
-    @NativeType("XrStructureType")
-    public int type() { return ntype(address()); }
+    public @NativeType("XrStructureType") int type() { return ntype(address()); }
     /** @return the value of the {@code next} field. */
-    @NativeType("void *")
-    public long next() { return nnext(address()); }
+    public @NativeType("void *") long next() { return nnext(address()); }
     /** @return the value of the {@code viewStateFlags} field. */
-    @NativeType("XrViewStateFlags")
-    public long viewStateFlags() { return nviewStateFlags(address()); }
+    public @NativeType("XrViewStateFlags") long viewStateFlags() { return nviewStateFlags(address()); }
 
     /** Sets the specified value to the {@code type} field. */
     public XrViewState type(@NativeType("XrStructureType") int value) { ntype(address(), value); return this; }
@@ -102,7 +99,6 @@ public class XrViewState extends Struct<XrViewState> implements NativeResource {
         type(type);
         next(next);
         viewStateFlags(viewStateFlags);
-
         return this;
     }
 
@@ -132,7 +128,7 @@ public class XrViewState extends Struct<XrViewState> implements NativeResource {
 
     /** Returns a new {@code XrViewState} instance allocated with {@link BufferUtils}. */
     public static XrViewState create() {
-        ByteBuffer container = BufferUtils.createByteBuffer(SIZEOF);
+        var container = BufferUtils.createByteBuffer(SIZEOF);
         return new XrViewState(memAddress(container), container);
     }
 
@@ -170,7 +166,7 @@ public class XrViewState extends Struct<XrViewState> implements NativeResource {
      * @param capacity the buffer capacity
      */
     public static XrViewState.Buffer create(int capacity) {
-        ByteBuffer container = __create(capacity, SIZEOF);
+        var container = __create(capacity, SIZEOF);
         return new Buffer(memAddress(container), container, -1, 0, capacity, capacity);
     }
 
@@ -229,11 +225,11 @@ public class XrViewState extends Struct<XrViewState> implements NativeResource {
 
     // -----------------------------------
 
-    /** Unsafe version of {@link #type}. */
+    /** Unsafe version of {@link #type() type}. */
     public static int ntype(long struct) { return memGetInt(struct + XrViewState.TYPE); }
-    /** Unsafe version of {@link #next}. */
+    /** Unsafe version of {@link #next() next}. */
     public static long nnext(long struct) { return memGetAddress(struct + XrViewState.NEXT); }
-    /** Unsafe version of {@link #viewStateFlags}. */
+    /** Unsafe version of {@link #viewStateFlags() viewStateFlags}. */
     public static long nviewStateFlags(long struct) { return memGetLong(struct + XrViewState.VIEWSTATEFLAGS); }
 
     /** Unsafe version of {@link #type(int) type}. */
@@ -287,14 +283,11 @@ public class XrViewState extends Struct<XrViewState> implements NativeResource {
         }
 
         /** @return the value of the {@code type} field. */
-        @NativeType("XrStructureType")
-        public int type() { return XrViewState.ntype(address()); }
+        public @NativeType("XrStructureType") int type() { return XrViewState.ntype(address()); }
         /** @return the value of the {@code next} field. */
-        @NativeType("void *")
-        public long next() { return XrViewState.nnext(address()); }
+        public @NativeType("void *") long next() { return XrViewState.nnext(address()); }
         /** @return the value of the {@code viewStateFlags} field. */
-        @NativeType("XrViewStateFlags")
-        public long viewStateFlags() { return XrViewState.nviewStateFlags(address()); }
+        public @NativeType("XrViewStateFlags") long viewStateFlags() { return XrViewState.nviewStateFlags(address()); }
 
         /** Sets the specified value to the {@code type} field. */
         public XrViewState.Buffer type(@NativeType("XrStructureType") int value) { XrViewState.ntype(address(), value); return this; }

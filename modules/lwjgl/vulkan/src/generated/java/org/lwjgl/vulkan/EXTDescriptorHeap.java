@@ -5,15 +5,35 @@
  */
 package org.lwjgl.vulkan;
 
+import java.lang.foreign.*;
 import java.nio.*;
 
 import org.lwjgl.system.*;
+import org.lwjgl.system.Struct;
+import org.lwjgl.system.ffm.*;
 
 import static org.lwjgl.system.Checks.*;
-import static org.lwjgl.system.JNI.*;
 import static org.lwjgl.system.MemoryUtil.*;
+import static org.lwjgl.system.ffm.FFM.*;
 
 public class EXTDescriptorHeap {
+
+    public static final Binding $ = ffmGenerate(Binding.class, VK.LIBRARY_CONFIG);
+
+    @FFMFunctionAddress
+    @FFMPrefix("vk")
+    public interface Binding {
+        int WriteSamplerDescriptorsEXT(MemorySegment __functionAddress, @FFMPointer long device, @FFMUnsigned int samplerCount, @FFMPointer long pSamplers, @FFMPointer long pDescriptors);
+        int WriteResourceDescriptorsEXT(MemorySegment __functionAddress, @FFMPointer long device, @FFMUnsigned int resourceCount, @FFMPointer long pResources, @FFMPointer long pDescriptors);
+        void CmdBindSamplerHeapEXT(MemorySegment __functionAddress, @FFMPointer long commandBuffer, @FFMPointer long pBindInfo);
+        void CmdBindResourceHeapEXT(MemorySegment __functionAddress, @FFMPointer long commandBuffer, @FFMPointer long pBindInfo);
+        void CmdPushDataEXT(MemorySegment __functionAddress, @FFMPointer long commandBuffer, @FFMPointer long pPushDataInfo);
+        int GetImageOpaqueCaptureDataEXT(MemorySegment __functionAddress, @FFMPointer long device, @FFMUnsigned int imageCount, @FFMPointer long pImages, @FFMPointer long pDatas);
+        long GetPhysicalDeviceDescriptorSizeEXT(MemorySegment __functionAddress, @FFMPointer long physicalDevice, @FFMUnsigned int descriptorType);
+        int RegisterCustomBorderColorEXT(MemorySegment __functionAddress, @FFMPointer long device, @FFMPointer long pBorderColor, @FFMBooleanInt boolean requestIndex, @FFMPointer long pIndex);
+        void UnregisterCustomBorderColorEXT(MemorySegment __functionAddress, @FFMPointer long device, @FFMUnsigned int index);
+        int GetTensorOpaqueCaptureDataARM(MemorySegment __functionAddress, @FFMPointer long device, @FFMUnsigned int tensorCount, @FFMPointer long pTensors, @FFMPointer long pDatas);
+    }
 
     public static final int VK_EXT_DESCRIPTOR_HEAP_SPEC_VERSION = 1;
 
@@ -92,17 +112,15 @@ public class EXTDescriptorHeap {
 
     /** {@code VkResult vkWriteSamplerDescriptorsEXT(VkDevice device, uint32_t samplerCount, VkSamplerCreateInfo const * pSamplers, VkHostAddressRangeEXT const * pDescriptors)} */
     public static int nvkWriteSamplerDescriptorsEXT(VkDevice device, int samplerCount, long pSamplers, long pDescriptors) {
-        long __functionAddress = device.getCapabilities().vkWriteSamplerDescriptorsEXT;
+        var __functionAddress = device.capabilities().vkWriteSamplerDescriptorsEXT;
         if (CHECKS) {
-            check(__functionAddress);
             Struct.validate(pDescriptors, samplerCount, VkHostAddressRangeEXT.SIZEOF, VkHostAddressRangeEXT::validate);
         }
-        return callPPPI(device.address(), samplerCount, pSamplers, pDescriptors, __functionAddress);
+        return $.WriteSamplerDescriptorsEXT(__functionAddress, device.address(), samplerCount, pSamplers, pDescriptors);
     }
 
     /** {@code VkResult vkWriteSamplerDescriptorsEXT(VkDevice device, uint32_t samplerCount, VkSamplerCreateInfo const * pSamplers, VkHostAddressRangeEXT const * pDescriptors)} */
-    @NativeType("VkResult")
-    public static int vkWriteSamplerDescriptorsEXT(VkDevice device, @NativeType("VkSamplerCreateInfo const *") VkSamplerCreateInfo.Buffer pSamplers, @NativeType("VkHostAddressRangeEXT const *") VkHostAddressRangeEXT.Buffer pDescriptors) {
+    public static @NativeType("VkResult") int vkWriteSamplerDescriptorsEXT(VkDevice device, @NativeType("VkSamplerCreateInfo const *") VkSamplerCreateInfo.Buffer pSamplers, @NativeType("VkHostAddressRangeEXT const *") VkHostAddressRangeEXT.Buffer pDescriptors) {
         if (CHECKS) {
             check(pDescriptors, pSamplers.remaining());
         }
@@ -113,17 +131,15 @@ public class EXTDescriptorHeap {
 
     /** {@code VkResult vkWriteResourceDescriptorsEXT(VkDevice device, uint32_t resourceCount, VkResourceDescriptorInfoEXT const * pResources, VkHostAddressRangeEXT const * pDescriptors)} */
     public static int nvkWriteResourceDescriptorsEXT(VkDevice device, int resourceCount, long pResources, long pDescriptors) {
-        long __functionAddress = device.getCapabilities().vkWriteResourceDescriptorsEXT;
+        var __functionAddress = device.capabilities().vkWriteResourceDescriptorsEXT;
         if (CHECKS) {
-            check(__functionAddress);
             Struct.validate(pDescriptors, resourceCount, VkHostAddressRangeEXT.SIZEOF, VkHostAddressRangeEXT::validate);
         }
-        return callPPPI(device.address(), resourceCount, pResources, pDescriptors, __functionAddress);
+        return $.WriteResourceDescriptorsEXT(__functionAddress, device.address(), resourceCount, pResources, pDescriptors);
     }
 
     /** {@code VkResult vkWriteResourceDescriptorsEXT(VkDevice device, uint32_t resourceCount, VkResourceDescriptorInfoEXT const * pResources, VkHostAddressRangeEXT const * pDescriptors)} */
-    @NativeType("VkResult")
-    public static int vkWriteResourceDescriptorsEXT(VkDevice device, @NativeType("VkResourceDescriptorInfoEXT const *") VkResourceDescriptorInfoEXT.Buffer pResources, @NativeType("VkHostAddressRangeEXT const *") VkHostAddressRangeEXT.Buffer pDescriptors) {
+    public static @NativeType("VkResult") int vkWriteResourceDescriptorsEXT(VkDevice device, @NativeType("VkResourceDescriptorInfoEXT const *") VkResourceDescriptorInfoEXT.Buffer pResources, @NativeType("VkHostAddressRangeEXT const *") VkHostAddressRangeEXT.Buffer pDescriptors) {
         if (CHECKS) {
             check(pDescriptors, pResources.remaining());
         }
@@ -134,11 +150,8 @@ public class EXTDescriptorHeap {
 
     /** {@code void vkCmdBindSamplerHeapEXT(VkCommandBuffer commandBuffer, VkBindHeapInfoEXT const * pBindInfo)} */
     public static void nvkCmdBindSamplerHeapEXT(VkCommandBuffer commandBuffer, long pBindInfo) {
-        long __functionAddress = commandBuffer.getCapabilities().vkCmdBindSamplerHeapEXT;
-        if (CHECKS) {
-            check(__functionAddress);
-        }
-        callPPV(commandBuffer.address(), pBindInfo, __functionAddress);
+        var __functionAddress = commandBuffer.capabilities().vkCmdBindSamplerHeapEXT;
+        $.CmdBindSamplerHeapEXT(__functionAddress, commandBuffer.address(), pBindInfo);
     }
 
     /** {@code void vkCmdBindSamplerHeapEXT(VkCommandBuffer commandBuffer, VkBindHeapInfoEXT const * pBindInfo)} */
@@ -150,11 +163,8 @@ public class EXTDescriptorHeap {
 
     /** {@code void vkCmdBindResourceHeapEXT(VkCommandBuffer commandBuffer, VkBindHeapInfoEXT const * pBindInfo)} */
     public static void nvkCmdBindResourceHeapEXT(VkCommandBuffer commandBuffer, long pBindInfo) {
-        long __functionAddress = commandBuffer.getCapabilities().vkCmdBindResourceHeapEXT;
-        if (CHECKS) {
-            check(__functionAddress);
-        }
-        callPPV(commandBuffer.address(), pBindInfo, __functionAddress);
+        var __functionAddress = commandBuffer.capabilities().vkCmdBindResourceHeapEXT;
+        $.CmdBindResourceHeapEXT(__functionAddress, commandBuffer.address(), pBindInfo);
     }
 
     /** {@code void vkCmdBindResourceHeapEXT(VkCommandBuffer commandBuffer, VkBindHeapInfoEXT const * pBindInfo)} */
@@ -166,12 +176,11 @@ public class EXTDescriptorHeap {
 
     /** {@code void vkCmdPushDataEXT(VkCommandBuffer commandBuffer, VkPushDataInfoEXT const * pPushDataInfo)} */
     public static void nvkCmdPushDataEXT(VkCommandBuffer commandBuffer, long pPushDataInfo) {
-        long __functionAddress = commandBuffer.getCapabilities().vkCmdPushDataEXT;
+        var __functionAddress = commandBuffer.capabilities().vkCmdPushDataEXT;
         if (CHECKS) {
-            check(__functionAddress);
             VkPushDataInfoEXT.validate(pPushDataInfo);
         }
-        callPPV(commandBuffer.address(), pPushDataInfo, __functionAddress);
+        $.CmdPushDataEXT(__functionAddress, commandBuffer.address(), pPushDataInfo);
     }
 
     /** {@code void vkCmdPushDataEXT(VkCommandBuffer commandBuffer, VkPushDataInfoEXT const * pPushDataInfo)} */
@@ -183,16 +192,12 @@ public class EXTDescriptorHeap {
 
     /** {@code VkResult vkGetImageOpaqueCaptureDataEXT(VkDevice device, uint32_t imageCount, VkImage const * pImages, VkHostAddressRangeEXT * pDatas)} */
     public static int nvkGetImageOpaqueCaptureDataEXT(VkDevice device, int imageCount, long pImages, long pDatas) {
-        long __functionAddress = device.getCapabilities().vkGetImageOpaqueCaptureDataEXT;
-        if (CHECKS) {
-            check(__functionAddress);
-        }
-        return callPPPI(device.address(), imageCount, pImages, pDatas, __functionAddress);
+        var __functionAddress = device.capabilities().vkGetImageOpaqueCaptureDataEXT;
+        return $.GetImageOpaqueCaptureDataEXT(__functionAddress, device.address(), imageCount, pImages, pDatas);
     }
 
     /** {@code VkResult vkGetImageOpaqueCaptureDataEXT(VkDevice device, uint32_t imageCount, VkImage const * pImages, VkHostAddressRangeEXT * pDatas)} */
-    @NativeType("VkResult")
-    public static int vkGetImageOpaqueCaptureDataEXT(VkDevice device, @NativeType("VkImage const *") LongBuffer pImages, @NativeType("VkHostAddressRangeEXT *") VkHostAddressRangeEXT.Buffer pDatas) {
+    public static @NativeType("VkResult") int vkGetImageOpaqueCaptureDataEXT(VkDevice device, @NativeType("VkImage const *") LongBuffer pImages, @NativeType("VkHostAddressRangeEXT *") VkHostAddressRangeEXT.Buffer pDatas) {
         if (CHECKS) {
             check(pDatas, pImages.remaining());
         }
@@ -202,29 +207,21 @@ public class EXTDescriptorHeap {
     // --- [ vkGetPhysicalDeviceDescriptorSizeEXT ] ---
 
     /** {@code VkDeviceSize vkGetPhysicalDeviceDescriptorSizeEXT(VkPhysicalDevice physicalDevice, VkDescriptorType descriptorType)} */
-    @NativeType("VkDeviceSize")
-    public static long vkGetPhysicalDeviceDescriptorSizeEXT(VkPhysicalDevice physicalDevice, @NativeType("VkDescriptorType") int descriptorType) {
-        long __functionAddress = physicalDevice.getCapabilities().vkGetPhysicalDeviceDescriptorSizeEXT;
-        if (CHECKS) {
-            check(__functionAddress);
-        }
-        return callPJ(physicalDevice.address(), descriptorType, __functionAddress);
+    public static @NativeType("VkDeviceSize") long vkGetPhysicalDeviceDescriptorSizeEXT(VkPhysicalDevice physicalDevice, @NativeType("VkDescriptorType") int descriptorType) {
+        var __functionAddress = physicalDevice.capabilities().vkGetPhysicalDeviceDescriptorSizeEXT;
+        return $.GetPhysicalDeviceDescriptorSizeEXT(__functionAddress, physicalDevice.address(), descriptorType);
     }
 
     // --- [ vkRegisterCustomBorderColorEXT ] ---
 
     /** {@code VkResult vkRegisterCustomBorderColorEXT(VkDevice device, VkSamplerCustomBorderColorCreateInfoEXT const * pBorderColor, VkBool32 requestIndex, uint32_t * pIndex)} */
     public static int nvkRegisterCustomBorderColorEXT(VkDevice device, long pBorderColor, int requestIndex, long pIndex) {
-        long __functionAddress = device.getCapabilities().vkRegisterCustomBorderColorEXT;
-        if (CHECKS) {
-            check(__functionAddress);
-        }
-        return callPPPI(device.address(), pBorderColor, requestIndex, pIndex, __functionAddress);
+        var __functionAddress = device.capabilities().vkRegisterCustomBorderColorEXT;
+        return $.RegisterCustomBorderColorEXT(__functionAddress, device.address(), pBorderColor, requestIndex != 0, pIndex);
     }
 
     /** {@code VkResult vkRegisterCustomBorderColorEXT(VkDevice device, VkSamplerCustomBorderColorCreateInfoEXT const * pBorderColor, VkBool32 requestIndex, uint32_t * pIndex)} */
-    @NativeType("VkResult")
-    public static int vkRegisterCustomBorderColorEXT(VkDevice device, @NativeType("VkSamplerCustomBorderColorCreateInfoEXT const *") VkSamplerCustomBorderColorCreateInfoEXT pBorderColor, @NativeType("VkBool32") boolean requestIndex, @NativeType("uint32_t *") IntBuffer pIndex) {
+    public static @NativeType("VkResult") int vkRegisterCustomBorderColorEXT(VkDevice device, @NativeType("VkSamplerCustomBorderColorCreateInfoEXT const *") VkSamplerCustomBorderColorCreateInfoEXT pBorderColor, @NativeType("VkBool32") boolean requestIndex, @NativeType("uint32_t *") IntBuffer pIndex) {
         if (CHECKS) {
             check(pIndex, 1);
         }
@@ -235,64 +232,24 @@ public class EXTDescriptorHeap {
 
     /** {@code void vkUnregisterCustomBorderColorEXT(VkDevice device, uint32_t index)} */
     public static void vkUnregisterCustomBorderColorEXT(VkDevice device, @NativeType("uint32_t") int index) {
-        long __functionAddress = device.getCapabilities().vkUnregisterCustomBorderColorEXT;
-        if (CHECKS) {
-            check(__functionAddress);
-        }
-        callPV(device.address(), index, __functionAddress);
+        var __functionAddress = device.capabilities().vkUnregisterCustomBorderColorEXT;
+        $.UnregisterCustomBorderColorEXT(__functionAddress, device.address(), index);
     }
 
     // --- [ vkGetTensorOpaqueCaptureDataARM ] ---
 
     /** {@code VkResult vkGetTensorOpaqueCaptureDataARM(VkDevice device, uint32_t tensorCount, VkTensorARM const * pTensors, VkHostAddressRangeEXT * pDatas)} */
     public static int nvkGetTensorOpaqueCaptureDataARM(VkDevice device, int tensorCount, long pTensors, long pDatas) {
-        long __functionAddress = device.getCapabilities().vkGetTensorOpaqueCaptureDataARM;
-        if (CHECKS) {
-            check(__functionAddress);
-        }
-        return callPPPI(device.address(), tensorCount, pTensors, pDatas, __functionAddress);
+        var __functionAddress = device.capabilities().vkGetTensorOpaqueCaptureDataARM;
+        return $.GetTensorOpaqueCaptureDataARM(__functionAddress, device.address(), tensorCount, pTensors, pDatas);
     }
 
     /** {@code VkResult vkGetTensorOpaqueCaptureDataARM(VkDevice device, uint32_t tensorCount, VkTensorARM const * pTensors, VkHostAddressRangeEXT * pDatas)} */
-    @NativeType("VkResult")
-    public static int vkGetTensorOpaqueCaptureDataARM(VkDevice device, @NativeType("VkTensorARM const *") LongBuffer pTensors, @NativeType("VkHostAddressRangeEXT *") VkHostAddressRangeEXT.Buffer pDatas) {
+    public static @NativeType("VkResult") int vkGetTensorOpaqueCaptureDataARM(VkDevice device, @NativeType("VkTensorARM const *") LongBuffer pTensors, @NativeType("VkHostAddressRangeEXT *") VkHostAddressRangeEXT.Buffer pDatas) {
         if (CHECKS) {
             check(pDatas, pTensors.remaining());
         }
         return nvkGetTensorOpaqueCaptureDataARM(device, pTensors.remaining(), memAddress(pTensors), pDatas.address());
-    }
-
-    /** {@code VkResult vkGetImageOpaqueCaptureDataEXT(VkDevice device, uint32_t imageCount, VkImage const * pImages, VkHostAddressRangeEXT * pDatas)} */
-    @NativeType("VkResult")
-    public static int vkGetImageOpaqueCaptureDataEXT(VkDevice device, @NativeType("VkImage const *") long[] pImages, @NativeType("VkHostAddressRangeEXT *") VkHostAddressRangeEXT.Buffer pDatas) {
-        long __functionAddress = device.getCapabilities().vkGetImageOpaqueCaptureDataEXT;
-        if (CHECKS) {
-            check(__functionAddress);
-            check(pDatas, pImages.length);
-        }
-        return callPPPI(device.address(), pImages.length, pImages, pDatas.address(), __functionAddress);
-    }
-
-    /** {@code VkResult vkRegisterCustomBorderColorEXT(VkDevice device, VkSamplerCustomBorderColorCreateInfoEXT const * pBorderColor, VkBool32 requestIndex, uint32_t * pIndex)} */
-    @NativeType("VkResult")
-    public static int vkRegisterCustomBorderColorEXT(VkDevice device, @NativeType("VkSamplerCustomBorderColorCreateInfoEXT const *") VkSamplerCustomBorderColorCreateInfoEXT pBorderColor, @NativeType("VkBool32") boolean requestIndex, @NativeType("uint32_t *") int[] pIndex) {
-        long __functionAddress = device.getCapabilities().vkRegisterCustomBorderColorEXT;
-        if (CHECKS) {
-            check(__functionAddress);
-            check(pIndex, 1);
-        }
-        return callPPPI(device.address(), pBorderColor.address(), requestIndex ? 1 : 0, pIndex, __functionAddress);
-    }
-
-    /** {@code VkResult vkGetTensorOpaqueCaptureDataARM(VkDevice device, uint32_t tensorCount, VkTensorARM const * pTensors, VkHostAddressRangeEXT * pDatas)} */
-    @NativeType("VkResult")
-    public static int vkGetTensorOpaqueCaptureDataARM(VkDevice device, @NativeType("VkTensorARM const *") long[] pTensors, @NativeType("VkHostAddressRangeEXT *") VkHostAddressRangeEXT.Buffer pDatas) {
-        long __functionAddress = device.getCapabilities().vkGetTensorOpaqueCaptureDataARM;
-        if (CHECKS) {
-            check(__functionAddress);
-            check(pDatas, pTensors.length);
-        }
-        return callPPPI(device.address(), pTensors.length, pTensors, pDatas.address(), __functionAddress);
     }
 
 }

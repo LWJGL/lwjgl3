@@ -14,7 +14,6 @@ import org.lwjgl.system.*;
 
 import static org.lwjgl.system.Checks.*;
 import static org.lwjgl.system.MemoryUtil.*;
-import static org.lwjgl.system.MemoryStack.*;
 
 /**
  * <pre><code>
@@ -57,7 +56,7 @@ public class IOURingParams extends Struct<IOURingParams> implements NativeResour
         IOSQRingOffsets.createSafe(NULL);
         IOCQRingOffsets.createSafe(NULL);
 
-        Layout layout = __struct(
+        var layout = __struct(
             __member(4),
             __member(4),
             __member(4),
@@ -101,39 +100,31 @@ public class IOURingParams extends Struct<IOURingParams> implements NativeResour
      * <p>The created instance holds a strong reference to the container object.</p>
      */
     public IOURingParams(ByteBuffer container) {
-        super(memAddress(container), __checkContainer(container, SIZEOF));
+        __checkContainer(container, SIZEOF);
+        super(memAddress(container), container);
     }
 
     @Override
     public int sizeof() { return SIZEOF; }
 
     /** @return the value of the {@code sq_entries} field. */
-    @NativeType("__u32")
-    public int sq_entries() { return nsq_entries(address()); }
+    public @NativeType("__u32") int sq_entries() { return nsq_entries(address()); }
     /** @return the value of the {@code cq_entries} field. */
-    @NativeType("__u32")
-    public int cq_entries() { return ncq_entries(address()); }
+    public @NativeType("__u32") int cq_entries() { return ncq_entries(address()); }
     /** @return the value of the {@code flags} field. */
-    @NativeType("__u32")
-    public int flags() { return nflags(address()); }
+    public @NativeType("__u32") int flags() { return nflags(address()); }
     /** @return the value of the {@code sq_thread_cpu} field. */
-    @NativeType("__u32")
-    public int sq_thread_cpu() { return nsq_thread_cpu(address()); }
+    public @NativeType("__u32") int sq_thread_cpu() { return nsq_thread_cpu(address()); }
     /** @return the value of the {@code sq_thread_idle} field. */
-    @NativeType("__u32")
-    public int sq_thread_idle() { return nsq_thread_idle(address()); }
+    public @NativeType("__u32") int sq_thread_idle() { return nsq_thread_idle(address()); }
     /** @return the value of the {@code features} field. */
-    @NativeType("__u32")
-    public int features() { return nfeatures(address()); }
+    public @NativeType("__u32") int features() { return nfeatures(address()); }
     /** @return the value of the {@code wq_fd} field. */
-    @NativeType("__u32")
-    public int wq_fd() { return nwq_fd(address()); }
+    public @NativeType("__u32") int wq_fd() { return nwq_fd(address()); }
     /** @return a {@link IOSQRingOffsets} view of the {@code sq_off} field. */
-    @NativeType("struct io_sqring_offsets")
-    public IOSQRingOffsets sq_off() { return nsq_off(address()); }
+    public @NativeType("struct io_sqring_offsets") IOSQRingOffsets sq_off() { return nsq_off(address()); }
     /** @return a {@link IOCQRingOffsets} view of the {@code cq_off} field. */
-    @NativeType("struct io_cqring_offsets")
-    public IOCQRingOffsets cq_off() { return ncq_off(address()); }
+    public @NativeType("struct io_cqring_offsets") IOCQRingOffsets cq_off() { return ncq_off(address()); }
 
     /** Sets the specified value to the {@code sq_entries} field. */
     public IOURingParams sq_entries(@NativeType("__u32") int value) { nsq_entries(address(), value); return this; }
@@ -179,7 +170,6 @@ public class IOURingParams extends Struct<IOURingParams> implements NativeResour
         wq_fd(wq_fd);
         sq_off(sq_off);
         cq_off(cq_off);
-
         return this;
     }
 
@@ -209,7 +199,7 @@ public class IOURingParams extends Struct<IOURingParams> implements NativeResour
 
     /** Returns a new {@code IOURingParams} instance allocated with {@link BufferUtils}. */
     public static IOURingParams create() {
-        ByteBuffer container = BufferUtils.createByteBuffer(SIZEOF);
+        var container = BufferUtils.createByteBuffer(SIZEOF);
         return new IOURingParams(memAddress(container), container);
     }
 
@@ -247,7 +237,7 @@ public class IOURingParams extends Struct<IOURingParams> implements NativeResour
      * @param capacity the buffer capacity
      */
     public static IOURingParams.Buffer create(int capacity) {
-        ByteBuffer container = __create(capacity, SIZEOF);
+        var container = __create(capacity, SIZEOF);
         return new Buffer(memAddress(container), container, -1, 0, capacity, capacity);
     }
 
@@ -306,27 +296,25 @@ public class IOURingParams extends Struct<IOURingParams> implements NativeResour
 
     // -----------------------------------
 
-    /** Unsafe version of {@link #sq_entries}. */
+    /** Unsafe version of {@link #sq_entries() sq_entries}. */
     public static int nsq_entries(long struct) { return memGetInt(struct + IOURingParams.SQ_ENTRIES); }
-    /** Unsafe version of {@link #cq_entries}. */
+    /** Unsafe version of {@link #cq_entries() cq_entries}. */
     public static int ncq_entries(long struct) { return memGetInt(struct + IOURingParams.CQ_ENTRIES); }
-    /** Unsafe version of {@link #flags}. */
+    /** Unsafe version of {@link #flags() flags}. */
     public static int nflags(long struct) { return memGetInt(struct + IOURingParams.FLAGS); }
-    /** Unsafe version of {@link #sq_thread_cpu}. */
+    /** Unsafe version of {@link #sq_thread_cpu() sq_thread_cpu}. */
     public static int nsq_thread_cpu(long struct) { return memGetInt(struct + IOURingParams.SQ_THREAD_CPU); }
-    /** Unsafe version of {@link #sq_thread_idle}. */
+    /** Unsafe version of {@link #sq_thread_idle() sq_thread_idle}. */
     public static int nsq_thread_idle(long struct) { return memGetInt(struct + IOURingParams.SQ_THREAD_IDLE); }
-    /** Unsafe version of {@link #features}. */
+    /** Unsafe version of {@link #features() features}. */
     public static int nfeatures(long struct) { return memGetInt(struct + IOURingParams.FEATURES); }
-    /** Unsafe version of {@link #wq_fd}. */
+    /** Unsafe version of {@link #wq_fd() wq_fd}. */
     public static int nwq_fd(long struct) { return memGetInt(struct + IOURingParams.WQ_FD); }
     static IntBuffer nresv(long struct) { return memIntBuffer(struct + IOURingParams.RESV, 3); }
-    static int nresv(long struct, int index) {
-        return memGetInt(struct + IOURingParams.RESV + check(index, 3) * 4);
-    }
-    /** Unsafe version of {@link #sq_off}. */
+    static int nresv(long struct, int index) { return memGetInt(struct + IOURingParams.RESV + check(index, 3) * 4); }
+    /** Unsafe version of {@link #sq_off() sq_off}. */
     public static IOSQRingOffsets nsq_off(long struct) { return IOSQRingOffsets.create(struct + IOURingParams.SQ_OFF); }
-    /** Unsafe version of {@link #cq_off}. */
+    /** Unsafe version of {@link #cq_off() cq_off}. */
     public static IOCQRingOffsets ncq_off(long struct) { return IOCQRingOffsets.create(struct + IOURingParams.CQ_OFF); }
 
     /** Unsafe version of {@link #sq_entries(int) sq_entries}. */
@@ -344,12 +332,12 @@ public class IOURingParams extends Struct<IOURingParams> implements NativeResour
     /** Unsafe version of {@link #wq_fd(int) wq_fd}. */
     public static void nwq_fd(long struct, int value) { memPutInt(struct + IOURingParams.WQ_FD, value); }
     static void nresv(long struct, IntBuffer value) {
-        if (CHECKS) { checkGT(value, 3); }
+        if (CHECKS) {
+            checkGT(value, 3);
+        }
         memCopy(memAddress(value), struct + IOURingParams.RESV, value.remaining() * 4);
     }
-    static void nresv(long struct, int index, int value) {
-        memPutInt(struct + IOURingParams.RESV + check(index, 3) * 4, value);
-    }
+    static void nresv(long struct, int index, int value) { memPutInt(struct + IOURingParams.RESV + check(index, 3) * 4, value); }
     /** Unsafe version of {@link #sq_off(IOSQRingOffsets) sq_off}. */
     public static void nsq_off(long struct, IOSQRingOffsets value) { memCopy(value.address(), struct + IOURingParams.SQ_OFF, IOSQRingOffsets.SIZEOF); }
     /** Unsafe version of {@link #cq_off(IOCQRingOffsets) cq_off}. */
@@ -399,32 +387,23 @@ public class IOURingParams extends Struct<IOURingParams> implements NativeResour
         }
 
         /** @return the value of the {@code sq_entries} field. */
-        @NativeType("__u32")
-        public int sq_entries() { return IOURingParams.nsq_entries(address()); }
+        public @NativeType("__u32") int sq_entries() { return IOURingParams.nsq_entries(address()); }
         /** @return the value of the {@code cq_entries} field. */
-        @NativeType("__u32")
-        public int cq_entries() { return IOURingParams.ncq_entries(address()); }
+        public @NativeType("__u32") int cq_entries() { return IOURingParams.ncq_entries(address()); }
         /** @return the value of the {@code flags} field. */
-        @NativeType("__u32")
-        public int flags() { return IOURingParams.nflags(address()); }
+        public @NativeType("__u32") int flags() { return IOURingParams.nflags(address()); }
         /** @return the value of the {@code sq_thread_cpu} field. */
-        @NativeType("__u32")
-        public int sq_thread_cpu() { return IOURingParams.nsq_thread_cpu(address()); }
+        public @NativeType("__u32") int sq_thread_cpu() { return IOURingParams.nsq_thread_cpu(address()); }
         /** @return the value of the {@code sq_thread_idle} field. */
-        @NativeType("__u32")
-        public int sq_thread_idle() { return IOURingParams.nsq_thread_idle(address()); }
+        public @NativeType("__u32") int sq_thread_idle() { return IOURingParams.nsq_thread_idle(address()); }
         /** @return the value of the {@code features} field. */
-        @NativeType("__u32")
-        public int features() { return IOURingParams.nfeatures(address()); }
+        public @NativeType("__u32") int features() { return IOURingParams.nfeatures(address()); }
         /** @return the value of the {@code wq_fd} field. */
-        @NativeType("__u32")
-        public int wq_fd() { return IOURingParams.nwq_fd(address()); }
+        public @NativeType("__u32") int wq_fd() { return IOURingParams.nwq_fd(address()); }
         /** @return a {@link IOSQRingOffsets} view of the {@code sq_off} field. */
-        @NativeType("struct io_sqring_offsets")
-        public IOSQRingOffsets sq_off() { return IOURingParams.nsq_off(address()); }
+        public @NativeType("struct io_sqring_offsets") IOSQRingOffsets sq_off() { return IOURingParams.nsq_off(address()); }
         /** @return a {@link IOCQRingOffsets} view of the {@code cq_off} field. */
-        @NativeType("struct io_cqring_offsets")
-        public IOCQRingOffsets cq_off() { return IOURingParams.ncq_off(address()); }
+        public @NativeType("struct io_cqring_offsets") IOCQRingOffsets cq_off() { return IOURingParams.ncq_off(address()); }
 
         /** Sets the specified value to the {@code sq_entries} field. */
         public IOURingParams.Buffer sq_entries(@NativeType("__u32") int value) { IOURingParams.nsq_entries(address(), value); return this; }

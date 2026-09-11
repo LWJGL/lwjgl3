@@ -7,15 +7,28 @@ package org.lwjgl.vulkan;
 
 import org.jspecify.annotations.*;
 
+import java.lang.foreign.*;
 import java.nio.*;
 
 import org.lwjgl.system.*;
+import org.lwjgl.system.ffm.*;
 
 import static org.lwjgl.system.Checks.*;
-import static org.lwjgl.system.JNI.*;
 import static org.lwjgl.system.MemoryUtil.*;
+import static org.lwjgl.system.ffm.FFM.*;
 
 public class KHRDescriptorUpdateTemplate {
+
+    public static final Binding $ = ffmGenerate(Binding.class, VK.LIBRARY_CONFIG);
+
+    @FFMFunctionAddress
+    @FFMPrefix("vk")
+    public interface Binding {
+        int CreateDescriptorUpdateTemplateKHR(MemorySegment __functionAddress, @FFMPointer long device, @FFMPointer long pCreateInfo, @FFMNullable @FFMPointer long pAllocator, @FFMPointer long pDescriptorUpdateTemplate);
+        void DestroyDescriptorUpdateTemplateKHR(MemorySegment __functionAddress, @FFMPointer long device, long descriptorUpdateTemplate, @FFMNullable @FFMPointer long pAllocator);
+        void UpdateDescriptorSetWithTemplateKHR(MemorySegment __functionAddress, @FFMPointer long device, long descriptorSet, long descriptorUpdateTemplate, @FFMNullable @FFMPointer long pData);
+        void CmdPushDescriptorSetWithTemplateKHR(MemorySegment __functionAddress, @FFMPointer long commandBuffer, long descriptorUpdateTemplate, long layout, @FFMUnsigned int set, @FFMNullable @FFMPointer long pData);
+    }
 
     public static final int VK_KHR_DESCRIPTOR_UPDATE_TEMPLATE_SPEC_VERSION = 1;
 
@@ -39,17 +52,15 @@ public class KHRDescriptorUpdateTemplate {
 
     /** {@code VkResult vkCreateDescriptorUpdateTemplateKHR(VkDevice device, VkDescriptorUpdateTemplateCreateInfo const * pCreateInfo, VkAllocationCallbacks const * pAllocator, VkDescriptorUpdateTemplate * pDescriptorUpdateTemplate)} */
     public static int nvkCreateDescriptorUpdateTemplateKHR(VkDevice device, long pCreateInfo, long pAllocator, long pDescriptorUpdateTemplate) {
-        long __functionAddress = device.getCapabilities().vkCreateDescriptorUpdateTemplateKHR;
+        var __functionAddress = device.capabilities().vkCreateDescriptorUpdateTemplateKHR;
         if (CHECKS) {
-            check(__functionAddress);
             VkDescriptorUpdateTemplateCreateInfo.validate(pCreateInfo);
         }
-        return callPPPPI(device.address(), pCreateInfo, pAllocator, pDescriptorUpdateTemplate, __functionAddress);
+        return $.CreateDescriptorUpdateTemplateKHR(__functionAddress, device.address(), pCreateInfo, pAllocator, pDescriptorUpdateTemplate);
     }
 
     /** {@code VkResult vkCreateDescriptorUpdateTemplateKHR(VkDevice device, VkDescriptorUpdateTemplateCreateInfo const * pCreateInfo, VkAllocationCallbacks const * pAllocator, VkDescriptorUpdateTemplate * pDescriptorUpdateTemplate)} */
-    @NativeType("VkResult")
-    public static int vkCreateDescriptorUpdateTemplateKHR(VkDevice device, @NativeType("VkDescriptorUpdateTemplateCreateInfo const *") VkDescriptorUpdateTemplateCreateInfo pCreateInfo, @NativeType("VkAllocationCallbacks const *") @Nullable VkAllocationCallbacks pAllocator, @NativeType("VkDescriptorUpdateTemplate *") LongBuffer pDescriptorUpdateTemplate) {
+    public static @NativeType("VkResult") int vkCreateDescriptorUpdateTemplateKHR(VkDevice device, @NativeType("VkDescriptorUpdateTemplateCreateInfo const *") VkDescriptorUpdateTemplateCreateInfo pCreateInfo, @Nullable @NativeType("VkAllocationCallbacks const *") VkAllocationCallbacks pAllocator, @NativeType("VkDescriptorUpdateTemplate *") LongBuffer pDescriptorUpdateTemplate) {
         if (CHECKS) {
             check(pDescriptorUpdateTemplate, 1);
         }
@@ -60,15 +71,12 @@ public class KHRDescriptorUpdateTemplate {
 
     /** {@code void vkDestroyDescriptorUpdateTemplateKHR(VkDevice device, VkDescriptorUpdateTemplate descriptorUpdateTemplate, VkAllocationCallbacks const * pAllocator)} */
     public static void nvkDestroyDescriptorUpdateTemplateKHR(VkDevice device, long descriptorUpdateTemplate, long pAllocator) {
-        long __functionAddress = device.getCapabilities().vkDestroyDescriptorUpdateTemplateKHR;
-        if (CHECKS) {
-            check(__functionAddress);
-        }
-        callPJPV(device.address(), descriptorUpdateTemplate, pAllocator, __functionAddress);
+        var __functionAddress = device.capabilities().vkDestroyDescriptorUpdateTemplateKHR;
+        $.DestroyDescriptorUpdateTemplateKHR(__functionAddress, device.address(), descriptorUpdateTemplate, pAllocator);
     }
 
     /** {@code void vkDestroyDescriptorUpdateTemplateKHR(VkDevice device, VkDescriptorUpdateTemplate descriptorUpdateTemplate, VkAllocationCallbacks const * pAllocator)} */
-    public static void vkDestroyDescriptorUpdateTemplateKHR(VkDevice device, @NativeType("VkDescriptorUpdateTemplate") long descriptorUpdateTemplate, @NativeType("VkAllocationCallbacks const *") @Nullable VkAllocationCallbacks pAllocator) {
+    public static void vkDestroyDescriptorUpdateTemplateKHR(VkDevice device, @NativeType("VkDescriptorUpdateTemplate") long descriptorUpdateTemplate, @Nullable @NativeType("VkAllocationCallbacks const *") VkAllocationCallbacks pAllocator) {
         nvkDestroyDescriptorUpdateTemplateKHR(device, descriptorUpdateTemplate, memAddressSafe(pAllocator));
     }
 
@@ -76,34 +84,16 @@ public class KHRDescriptorUpdateTemplate {
 
     /** {@code void vkUpdateDescriptorSetWithTemplateKHR(VkDevice device, VkDescriptorSet descriptorSet, VkDescriptorUpdateTemplate descriptorUpdateTemplate, void const * pData)} */
     public static void vkUpdateDescriptorSetWithTemplateKHR(VkDevice device, @NativeType("VkDescriptorSet") long descriptorSet, @NativeType("VkDescriptorUpdateTemplate") long descriptorUpdateTemplate, @NativeType("void const *") long pData) {
-        long __functionAddress = device.getCapabilities().vkUpdateDescriptorSetWithTemplateKHR;
-        if (CHECKS) {
-            check(__functionAddress);
-        }
-        callPJJPV(device.address(), descriptorSet, descriptorUpdateTemplate, pData, __functionAddress);
+        var __functionAddress = device.capabilities().vkUpdateDescriptorSetWithTemplateKHR;
+        $.UpdateDescriptorSetWithTemplateKHR(__functionAddress, device.address(), descriptorSet, descriptorUpdateTemplate, pData);
     }
 
     // --- [ vkCmdPushDescriptorSetWithTemplateKHR ] ---
 
     /** {@code void vkCmdPushDescriptorSetWithTemplateKHR(VkCommandBuffer commandBuffer, VkDescriptorUpdateTemplate descriptorUpdateTemplate, VkPipelineLayout layout, uint32_t set, void const * pData)} */
     public static void vkCmdPushDescriptorSetWithTemplateKHR(VkCommandBuffer commandBuffer, @NativeType("VkDescriptorUpdateTemplate") long descriptorUpdateTemplate, @NativeType("VkPipelineLayout") long layout, @NativeType("uint32_t") int set, @NativeType("void const *") long pData) {
-        long __functionAddress = commandBuffer.getCapabilities().vkCmdPushDescriptorSetWithTemplateKHR;
-        if (CHECKS) {
-            check(__functionAddress);
-        }
-        callPJJPV(commandBuffer.address(), descriptorUpdateTemplate, layout, set, pData, __functionAddress);
-    }
-
-    /** {@code VkResult vkCreateDescriptorUpdateTemplateKHR(VkDevice device, VkDescriptorUpdateTemplateCreateInfo const * pCreateInfo, VkAllocationCallbacks const * pAllocator, VkDescriptorUpdateTemplate * pDescriptorUpdateTemplate)} */
-    @NativeType("VkResult")
-    public static int vkCreateDescriptorUpdateTemplateKHR(VkDevice device, @NativeType("VkDescriptorUpdateTemplateCreateInfo const *") VkDescriptorUpdateTemplateCreateInfo pCreateInfo, @NativeType("VkAllocationCallbacks const *") @Nullable VkAllocationCallbacks pAllocator, @NativeType("VkDescriptorUpdateTemplate *") long[] pDescriptorUpdateTemplate) {
-        long __functionAddress = device.getCapabilities().vkCreateDescriptorUpdateTemplateKHR;
-        if (CHECKS) {
-            check(__functionAddress);
-            check(pDescriptorUpdateTemplate, 1);
-            VkDescriptorUpdateTemplateCreateInfo.validate(pCreateInfo.address());
-        }
-        return callPPPPI(device.address(), pCreateInfo.address(), memAddressSafe(pAllocator), pDescriptorUpdateTemplate, __functionAddress);
+        var __functionAddress = commandBuffer.capabilities().vkCmdPushDescriptorSetWithTemplateKHR;
+        $.CmdPushDescriptorSetWithTemplateKHR(__functionAddress, commandBuffer.address(), descriptorUpdateTemplate, layout, set, pData);
     }
 
 }

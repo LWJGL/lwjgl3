@@ -6,23 +6,18 @@
 package org.lwjgl.util.hwloc;
 
 import org.lwjgl.system.*;
+import org.lwjgl.system.ffm.*;
 
-import static org.lwjgl.system.APIUtil.*;
-import static org.lwjgl.system.Checks.*;
-import static org.lwjgl.system.JNI.*;
+import static org.lwjgl.system.ffm.FFM.*;
 
 public class HWLocWindows {
 
-    /** Contains the function pointers loaded from {@code HWLoc.getLibrary()}. */
-    public static final class Functions {
+    public static final Binding $ = ffmGenerate(Binding.class, HWLoc.LIBRARY_CONFIG);
 
-        private Functions() {}
-
-        /** Function address. */
-        public static final long
-            windows_get_nr_processor_groups    = apiGetFunctionAddress(HWLoc.getLibrary(), "hwloc_windows_get_nr_processor_groups"),
-            windows_get_processor_group_cpuset = apiGetFunctionAddress(HWLoc.getLibrary(), "hwloc_windows_get_processor_group_cpuset");
-
+    @FFMPrefix("hwloc_")
+    public interface Binding {
+        int windows_get_nr_processor_groups(@FFMPointer long topology, @FFMCLong @FFMUnsigned long flags);
+        int windows_get_processor_group_cpuset(@FFMPointer long topology, @FFMUnsigned int pg_index, @FFMPointer long cpuset, @FFMCLong @FFMUnsigned long flags);
     }
 
     protected HWLocWindows() {
@@ -33,23 +28,14 @@ public class HWLocWindows {
 
     /** {@code int hwloc_windows_get_nr_processor_groups(hwloc_topology_t topology, unsigned long flags)} */
     public static int hwloc_windows_get_nr_processor_groups(@NativeType("hwloc_topology_t") long topology, @NativeType("unsigned long") long flags) {
-        long __functionAddress = Functions.windows_get_nr_processor_groups;
-        if (CHECKS) {
-            check(topology);
-        }
-        return invokePNI(topology, flags, __functionAddress);
+        return $.windows_get_nr_processor_groups(topology, flags);
     }
 
     // --- [ hwloc_windows_get_processor_group_cpuset ] ---
 
     /** {@code int hwloc_windows_get_processor_group_cpuset(hwloc_topology_t topology, unsigned pg_index, hwloc_cpuset_t cpuset, unsigned long flags)} */
     public static int hwloc_windows_get_processor_group_cpuset(@NativeType("hwloc_topology_t") long topology, @NativeType("unsigned") int pg_index, @NativeType("hwloc_cpuset_t") long cpuset, @NativeType("unsigned long") long flags) {
-        long __functionAddress = Functions.windows_get_processor_group_cpuset;
-        if (CHECKS) {
-            check(topology);
-            check(cpuset);
-        }
-        return invokePPNI(topology, pg_index, cpuset, flags, __functionAddress);
+        return $.windows_get_processor_group_cpuset(topology, pg_index, cpuset, flags);
     }
 
 }

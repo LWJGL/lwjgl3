@@ -13,7 +13,6 @@ import org.lwjgl.*;
 import org.lwjgl.system.*;
 
 import static org.lwjgl.system.MemoryUtil.*;
-import static org.lwjgl.system.MemoryStack.*;
 
 /**
  * <pre>{@code
@@ -44,7 +43,7 @@ public class VkPhysicalDevicePCIBusInfoPropertiesEXT extends Struct<VkPhysicalDe
         PCIFUNCTION;
 
     static {
-        Layout layout = __struct(
+        var layout = __struct(
             __member(4),
             __member(POINTER_SIZE),
             __member(4),
@@ -80,30 +79,25 @@ public class VkPhysicalDevicePCIBusInfoPropertiesEXT extends Struct<VkPhysicalDe
      * <p>The created instance holds a strong reference to the container object.</p>
      */
     public VkPhysicalDevicePCIBusInfoPropertiesEXT(ByteBuffer container) {
-        super(memAddress(container), __checkContainer(container, SIZEOF));
+        __checkContainer(container, SIZEOF);
+        super(memAddress(container), container);
     }
 
     @Override
     public int sizeof() { return SIZEOF; }
 
     /** @return the value of the {@code sType} field. */
-    @NativeType("VkStructureType")
-    public int sType() { return nsType(address()); }
+    public @NativeType("VkStructureType") int sType() { return nsType(address()); }
     /** @return the value of the {@code pNext} field. */
-    @NativeType("void *")
-    public long pNext() { return npNext(address()); }
+    public @NativeType("void *") long pNext() { return npNext(address()); }
     /** @return the value of the {@code pciDomain} field. */
-    @NativeType("uint32_t")
-    public int pciDomain() { return npciDomain(address()); }
+    public @NativeType("uint32_t") int pciDomain() { return npciDomain(address()); }
     /** @return the value of the {@code pciBus} field. */
-    @NativeType("uint32_t")
-    public int pciBus() { return npciBus(address()); }
+    public @NativeType("uint32_t") int pciBus() { return npciBus(address()); }
     /** @return the value of the {@code pciDevice} field. */
-    @NativeType("uint32_t")
-    public int pciDevice() { return npciDevice(address()); }
+    public @NativeType("uint32_t") int pciDevice() { return npciDevice(address()); }
     /** @return the value of the {@code pciFunction} field. */
-    @NativeType("uint32_t")
-    public int pciFunction() { return npciFunction(address()); }
+    public @NativeType("uint32_t") int pciFunction() { return npciFunction(address()); }
 
     /** Sets the specified value to the {@code sType} field. */
     public VkPhysicalDevicePCIBusInfoPropertiesEXT sType(@NativeType("VkStructureType") int value) { nsType(address(), value); return this; }
@@ -119,7 +113,6 @@ public class VkPhysicalDevicePCIBusInfoPropertiesEXT extends Struct<VkPhysicalDe
     ) {
         sType(sType);
         pNext(pNext);
-
         return this;
     }
 
@@ -149,7 +142,7 @@ public class VkPhysicalDevicePCIBusInfoPropertiesEXT extends Struct<VkPhysicalDe
 
     /** Returns a new {@code VkPhysicalDevicePCIBusInfoPropertiesEXT} instance allocated with {@link BufferUtils}. */
     public static VkPhysicalDevicePCIBusInfoPropertiesEXT create() {
-        ByteBuffer container = BufferUtils.createByteBuffer(SIZEOF);
+        var container = BufferUtils.createByteBuffer(SIZEOF);
         return new VkPhysicalDevicePCIBusInfoPropertiesEXT(memAddress(container), container);
     }
 
@@ -187,7 +180,7 @@ public class VkPhysicalDevicePCIBusInfoPropertiesEXT extends Struct<VkPhysicalDe
      * @param capacity the buffer capacity
      */
     public static VkPhysicalDevicePCIBusInfoPropertiesEXT.Buffer create(int capacity) {
-        ByteBuffer container = __create(capacity, SIZEOF);
+        var container = __create(capacity, SIZEOF);
         return new Buffer(memAddress(container), container, -1, 0, capacity, capacity);
     }
 
@@ -246,17 +239,17 @@ public class VkPhysicalDevicePCIBusInfoPropertiesEXT extends Struct<VkPhysicalDe
 
     // -----------------------------------
 
-    /** Unsafe version of {@link #sType}. */
+    /** Unsafe version of {@link #sType() sType}. */
     public static int nsType(long struct) { return memGetInt(struct + VkPhysicalDevicePCIBusInfoPropertiesEXT.STYPE); }
-    /** Unsafe version of {@link #pNext}. */
+    /** Unsafe version of {@link #pNext() pNext}. */
     public static long npNext(long struct) { return memGetAddress(struct + VkPhysicalDevicePCIBusInfoPropertiesEXT.PNEXT); }
-    /** Unsafe version of {@link #pciDomain}. */
+    /** Unsafe version of {@link #pciDomain() pciDomain}. */
     public static int npciDomain(long struct) { return memGetInt(struct + VkPhysicalDevicePCIBusInfoPropertiesEXT.PCIDOMAIN); }
-    /** Unsafe version of {@link #pciBus}. */
+    /** Unsafe version of {@link #pciBus() pciBus}. */
     public static int npciBus(long struct) { return memGetInt(struct + VkPhysicalDevicePCIBusInfoPropertiesEXT.PCIBUS); }
-    /** Unsafe version of {@link #pciDevice}. */
+    /** Unsafe version of {@link #pciDevice() pciDevice}. */
     public static int npciDevice(long struct) { return memGetInt(struct + VkPhysicalDevicePCIBusInfoPropertiesEXT.PCIDEVICE); }
-    /** Unsafe version of {@link #pciFunction}. */
+    /** Unsafe version of {@link #pciFunction() pciFunction}. */
     public static int npciFunction(long struct) { return memGetInt(struct + VkPhysicalDevicePCIBusInfoPropertiesEXT.PCIFUNCTION); }
 
     /** Unsafe version of {@link #sType(int) sType}. */
@@ -308,23 +301,17 @@ public class VkPhysicalDevicePCIBusInfoPropertiesEXT extends Struct<VkPhysicalDe
         }
 
         /** @return the value of the {@code sType} field. */
-        @NativeType("VkStructureType")
-        public int sType() { return VkPhysicalDevicePCIBusInfoPropertiesEXT.nsType(address()); }
+        public @NativeType("VkStructureType") int sType() { return VkPhysicalDevicePCIBusInfoPropertiesEXT.nsType(address()); }
         /** @return the value of the {@code pNext} field. */
-        @NativeType("void *")
-        public long pNext() { return VkPhysicalDevicePCIBusInfoPropertiesEXT.npNext(address()); }
+        public @NativeType("void *") long pNext() { return VkPhysicalDevicePCIBusInfoPropertiesEXT.npNext(address()); }
         /** @return the value of the {@code pciDomain} field. */
-        @NativeType("uint32_t")
-        public int pciDomain() { return VkPhysicalDevicePCIBusInfoPropertiesEXT.npciDomain(address()); }
+        public @NativeType("uint32_t") int pciDomain() { return VkPhysicalDevicePCIBusInfoPropertiesEXT.npciDomain(address()); }
         /** @return the value of the {@code pciBus} field. */
-        @NativeType("uint32_t")
-        public int pciBus() { return VkPhysicalDevicePCIBusInfoPropertiesEXT.npciBus(address()); }
+        public @NativeType("uint32_t") int pciBus() { return VkPhysicalDevicePCIBusInfoPropertiesEXT.npciBus(address()); }
         /** @return the value of the {@code pciDevice} field. */
-        @NativeType("uint32_t")
-        public int pciDevice() { return VkPhysicalDevicePCIBusInfoPropertiesEXT.npciDevice(address()); }
+        public @NativeType("uint32_t") int pciDevice() { return VkPhysicalDevicePCIBusInfoPropertiesEXT.npciDevice(address()); }
         /** @return the value of the {@code pciFunction} field. */
-        @NativeType("uint32_t")
-        public int pciFunction() { return VkPhysicalDevicePCIBusInfoPropertiesEXT.npciFunction(address()); }
+        public @NativeType("uint32_t") int pciFunction() { return VkPhysicalDevicePCIBusInfoPropertiesEXT.npciFunction(address()); }
 
         /** Sets the specified value to the {@code sType} field. */
         public VkPhysicalDevicePCIBusInfoPropertiesEXT.Buffer sType(@NativeType("VkStructureType") int value) { VkPhysicalDevicePCIBusInfoPropertiesEXT.nsType(address(), value); return this; }

@@ -13,7 +13,6 @@ import org.lwjgl.*;
 import org.lwjgl.system.*;
 
 import static org.lwjgl.system.MemoryUtil.*;
-import static org.lwjgl.system.MemoryStack.*;
 
 /**
  * <pre>{@code
@@ -56,7 +55,7 @@ public class VkPhysicalDeviceTransformFeedbackPropertiesEXT extends Struct<VkPhy
         TRANSFORMFEEDBACKDRAW;
 
     static {
-        Layout layout = __struct(
+        var layout = __struct(
             __member(4),
             __member(POINTER_SIZE),
             __member(4),
@@ -104,48 +103,37 @@ public class VkPhysicalDeviceTransformFeedbackPropertiesEXT extends Struct<VkPhy
      * <p>The created instance holds a strong reference to the container object.</p>
      */
     public VkPhysicalDeviceTransformFeedbackPropertiesEXT(ByteBuffer container) {
-        super(memAddress(container), __checkContainer(container, SIZEOF));
+        __checkContainer(container, SIZEOF);
+        super(memAddress(container), container);
     }
 
     @Override
     public int sizeof() { return SIZEOF; }
 
     /** @return the value of the {@code sType} field. */
-    @NativeType("VkStructureType")
-    public int sType() { return nsType(address()); }
+    public @NativeType("VkStructureType") int sType() { return nsType(address()); }
     /** @return the value of the {@code pNext} field. */
-    @NativeType("void *")
-    public long pNext() { return npNext(address()); }
+    public @NativeType("void *") long pNext() { return npNext(address()); }
     /** @return the value of the {@code maxTransformFeedbackStreams} field. */
-    @NativeType("uint32_t")
-    public int maxTransformFeedbackStreams() { return nmaxTransformFeedbackStreams(address()); }
+    public @NativeType("uint32_t") int maxTransformFeedbackStreams() { return nmaxTransformFeedbackStreams(address()); }
     /** @return the value of the {@code maxTransformFeedbackBuffers} field. */
-    @NativeType("uint32_t")
-    public int maxTransformFeedbackBuffers() { return nmaxTransformFeedbackBuffers(address()); }
+    public @NativeType("uint32_t") int maxTransformFeedbackBuffers() { return nmaxTransformFeedbackBuffers(address()); }
     /** @return the value of the {@code maxTransformFeedbackBufferSize} field. */
-    @NativeType("VkDeviceSize")
-    public long maxTransformFeedbackBufferSize() { return nmaxTransformFeedbackBufferSize(address()); }
+    public @NativeType("VkDeviceSize") long maxTransformFeedbackBufferSize() { return nmaxTransformFeedbackBufferSize(address()); }
     /** @return the value of the {@code maxTransformFeedbackStreamDataSize} field. */
-    @NativeType("uint32_t")
-    public int maxTransformFeedbackStreamDataSize() { return nmaxTransformFeedbackStreamDataSize(address()); }
+    public @NativeType("uint32_t") int maxTransformFeedbackStreamDataSize() { return nmaxTransformFeedbackStreamDataSize(address()); }
     /** @return the value of the {@code maxTransformFeedbackBufferDataSize} field. */
-    @NativeType("uint32_t")
-    public int maxTransformFeedbackBufferDataSize() { return nmaxTransformFeedbackBufferDataSize(address()); }
+    public @NativeType("uint32_t") int maxTransformFeedbackBufferDataSize() { return nmaxTransformFeedbackBufferDataSize(address()); }
     /** @return the value of the {@code maxTransformFeedbackBufferDataStride} field. */
-    @NativeType("uint32_t")
-    public int maxTransformFeedbackBufferDataStride() { return nmaxTransformFeedbackBufferDataStride(address()); }
+    public @NativeType("uint32_t") int maxTransformFeedbackBufferDataStride() { return nmaxTransformFeedbackBufferDataStride(address()); }
     /** @return the value of the {@code transformFeedbackQueries} field. */
-    @NativeType("VkBool32")
-    public boolean transformFeedbackQueries() { return ntransformFeedbackQueries(address()) != 0; }
+    public @NativeType("VkBool32") boolean transformFeedbackQueries() { return ntransformFeedbackQueries(address()) != 0; }
     /** @return the value of the {@code transformFeedbackStreamsLinesTriangles} field. */
-    @NativeType("VkBool32")
-    public boolean transformFeedbackStreamsLinesTriangles() { return ntransformFeedbackStreamsLinesTriangles(address()) != 0; }
+    public @NativeType("VkBool32") boolean transformFeedbackStreamsLinesTriangles() { return ntransformFeedbackStreamsLinesTriangles(address()) != 0; }
     /** @return the value of the {@code transformFeedbackRasterizationStreamSelect} field. */
-    @NativeType("VkBool32")
-    public boolean transformFeedbackRasterizationStreamSelect() { return ntransformFeedbackRasterizationStreamSelect(address()) != 0; }
+    public @NativeType("VkBool32") boolean transformFeedbackRasterizationStreamSelect() { return ntransformFeedbackRasterizationStreamSelect(address()) != 0; }
     /** @return the value of the {@code transformFeedbackDraw} field. */
-    @NativeType("VkBool32")
-    public boolean transformFeedbackDraw() { return ntransformFeedbackDraw(address()) != 0; }
+    public @NativeType("VkBool32") boolean transformFeedbackDraw() { return ntransformFeedbackDraw(address()) != 0; }
 
     /** Sets the specified value to the {@code sType} field. */
     public VkPhysicalDeviceTransformFeedbackPropertiesEXT sType(@NativeType("VkStructureType") int value) { nsType(address(), value); return this; }
@@ -161,7 +149,6 @@ public class VkPhysicalDeviceTransformFeedbackPropertiesEXT extends Struct<VkPhy
     ) {
         sType(sType);
         pNext(pNext);
-
         return this;
     }
 
@@ -191,7 +178,7 @@ public class VkPhysicalDeviceTransformFeedbackPropertiesEXT extends Struct<VkPhy
 
     /** Returns a new {@code VkPhysicalDeviceTransformFeedbackPropertiesEXT} instance allocated with {@link BufferUtils}. */
     public static VkPhysicalDeviceTransformFeedbackPropertiesEXT create() {
-        ByteBuffer container = BufferUtils.createByteBuffer(SIZEOF);
+        var container = BufferUtils.createByteBuffer(SIZEOF);
         return new VkPhysicalDeviceTransformFeedbackPropertiesEXT(memAddress(container), container);
     }
 
@@ -229,7 +216,7 @@ public class VkPhysicalDeviceTransformFeedbackPropertiesEXT extends Struct<VkPhy
      * @param capacity the buffer capacity
      */
     public static VkPhysicalDeviceTransformFeedbackPropertiesEXT.Buffer create(int capacity) {
-        ByteBuffer container = __create(capacity, SIZEOF);
+        var container = __create(capacity, SIZEOF);
         return new Buffer(memAddress(container), container, -1, 0, capacity, capacity);
     }
 
@@ -288,29 +275,29 @@ public class VkPhysicalDeviceTransformFeedbackPropertiesEXT extends Struct<VkPhy
 
     // -----------------------------------
 
-    /** Unsafe version of {@link #sType}. */
+    /** Unsafe version of {@link #sType() sType}. */
     public static int nsType(long struct) { return memGetInt(struct + VkPhysicalDeviceTransformFeedbackPropertiesEXT.STYPE); }
-    /** Unsafe version of {@link #pNext}. */
+    /** Unsafe version of {@link #pNext() pNext}. */
     public static long npNext(long struct) { return memGetAddress(struct + VkPhysicalDeviceTransformFeedbackPropertiesEXT.PNEXT); }
-    /** Unsafe version of {@link #maxTransformFeedbackStreams}. */
+    /** Unsafe version of {@link #maxTransformFeedbackStreams() maxTransformFeedbackStreams}. */
     public static int nmaxTransformFeedbackStreams(long struct) { return memGetInt(struct + VkPhysicalDeviceTransformFeedbackPropertiesEXT.MAXTRANSFORMFEEDBACKSTREAMS); }
-    /** Unsafe version of {@link #maxTransformFeedbackBuffers}. */
+    /** Unsafe version of {@link #maxTransformFeedbackBuffers() maxTransformFeedbackBuffers}. */
     public static int nmaxTransformFeedbackBuffers(long struct) { return memGetInt(struct + VkPhysicalDeviceTransformFeedbackPropertiesEXT.MAXTRANSFORMFEEDBACKBUFFERS); }
-    /** Unsafe version of {@link #maxTransformFeedbackBufferSize}. */
+    /** Unsafe version of {@link #maxTransformFeedbackBufferSize() maxTransformFeedbackBufferSize}. */
     public static long nmaxTransformFeedbackBufferSize(long struct) { return memGetLong(struct + VkPhysicalDeviceTransformFeedbackPropertiesEXT.MAXTRANSFORMFEEDBACKBUFFERSIZE); }
-    /** Unsafe version of {@link #maxTransformFeedbackStreamDataSize}. */
+    /** Unsafe version of {@link #maxTransformFeedbackStreamDataSize() maxTransformFeedbackStreamDataSize}. */
     public static int nmaxTransformFeedbackStreamDataSize(long struct) { return memGetInt(struct + VkPhysicalDeviceTransformFeedbackPropertiesEXT.MAXTRANSFORMFEEDBACKSTREAMDATASIZE); }
-    /** Unsafe version of {@link #maxTransformFeedbackBufferDataSize}. */
+    /** Unsafe version of {@link #maxTransformFeedbackBufferDataSize() maxTransformFeedbackBufferDataSize}. */
     public static int nmaxTransformFeedbackBufferDataSize(long struct) { return memGetInt(struct + VkPhysicalDeviceTransformFeedbackPropertiesEXT.MAXTRANSFORMFEEDBACKBUFFERDATASIZE); }
-    /** Unsafe version of {@link #maxTransformFeedbackBufferDataStride}. */
+    /** Unsafe version of {@link #maxTransformFeedbackBufferDataStride() maxTransformFeedbackBufferDataStride}. */
     public static int nmaxTransformFeedbackBufferDataStride(long struct) { return memGetInt(struct + VkPhysicalDeviceTransformFeedbackPropertiesEXT.MAXTRANSFORMFEEDBACKBUFFERDATASTRIDE); }
-    /** Unsafe version of {@link #transformFeedbackQueries}. */
+    /** Unsafe version of {@link #transformFeedbackQueries() transformFeedbackQueries}. */
     public static int ntransformFeedbackQueries(long struct) { return memGetInt(struct + VkPhysicalDeviceTransformFeedbackPropertiesEXT.TRANSFORMFEEDBACKQUERIES); }
-    /** Unsafe version of {@link #transformFeedbackStreamsLinesTriangles}. */
+    /** Unsafe version of {@link #transformFeedbackStreamsLinesTriangles() transformFeedbackStreamsLinesTriangles}. */
     public static int ntransformFeedbackStreamsLinesTriangles(long struct) { return memGetInt(struct + VkPhysicalDeviceTransformFeedbackPropertiesEXT.TRANSFORMFEEDBACKSTREAMSLINESTRIANGLES); }
-    /** Unsafe version of {@link #transformFeedbackRasterizationStreamSelect}. */
+    /** Unsafe version of {@link #transformFeedbackRasterizationStreamSelect() transformFeedbackRasterizationStreamSelect}. */
     public static int ntransformFeedbackRasterizationStreamSelect(long struct) { return memGetInt(struct + VkPhysicalDeviceTransformFeedbackPropertiesEXT.TRANSFORMFEEDBACKRASTERIZATIONSTREAMSELECT); }
-    /** Unsafe version of {@link #transformFeedbackDraw}. */
+    /** Unsafe version of {@link #transformFeedbackDraw() transformFeedbackDraw}. */
     public static int ntransformFeedbackDraw(long struct) { return memGetInt(struct + VkPhysicalDeviceTransformFeedbackPropertiesEXT.TRANSFORMFEEDBACKDRAW); }
 
     /** Unsafe version of {@link #sType(int) sType}. */
@@ -362,41 +349,29 @@ public class VkPhysicalDeviceTransformFeedbackPropertiesEXT extends Struct<VkPhy
         }
 
         /** @return the value of the {@code sType} field. */
-        @NativeType("VkStructureType")
-        public int sType() { return VkPhysicalDeviceTransformFeedbackPropertiesEXT.nsType(address()); }
+        public @NativeType("VkStructureType") int sType() { return VkPhysicalDeviceTransformFeedbackPropertiesEXT.nsType(address()); }
         /** @return the value of the {@code pNext} field. */
-        @NativeType("void *")
-        public long pNext() { return VkPhysicalDeviceTransformFeedbackPropertiesEXT.npNext(address()); }
+        public @NativeType("void *") long pNext() { return VkPhysicalDeviceTransformFeedbackPropertiesEXT.npNext(address()); }
         /** @return the value of the {@code maxTransformFeedbackStreams} field. */
-        @NativeType("uint32_t")
-        public int maxTransformFeedbackStreams() { return VkPhysicalDeviceTransformFeedbackPropertiesEXT.nmaxTransformFeedbackStreams(address()); }
+        public @NativeType("uint32_t") int maxTransformFeedbackStreams() { return VkPhysicalDeviceTransformFeedbackPropertiesEXT.nmaxTransformFeedbackStreams(address()); }
         /** @return the value of the {@code maxTransformFeedbackBuffers} field. */
-        @NativeType("uint32_t")
-        public int maxTransformFeedbackBuffers() { return VkPhysicalDeviceTransformFeedbackPropertiesEXT.nmaxTransformFeedbackBuffers(address()); }
+        public @NativeType("uint32_t") int maxTransformFeedbackBuffers() { return VkPhysicalDeviceTransformFeedbackPropertiesEXT.nmaxTransformFeedbackBuffers(address()); }
         /** @return the value of the {@code maxTransformFeedbackBufferSize} field. */
-        @NativeType("VkDeviceSize")
-        public long maxTransformFeedbackBufferSize() { return VkPhysicalDeviceTransformFeedbackPropertiesEXT.nmaxTransformFeedbackBufferSize(address()); }
+        public @NativeType("VkDeviceSize") long maxTransformFeedbackBufferSize() { return VkPhysicalDeviceTransformFeedbackPropertiesEXT.nmaxTransformFeedbackBufferSize(address()); }
         /** @return the value of the {@code maxTransformFeedbackStreamDataSize} field. */
-        @NativeType("uint32_t")
-        public int maxTransformFeedbackStreamDataSize() { return VkPhysicalDeviceTransformFeedbackPropertiesEXT.nmaxTransformFeedbackStreamDataSize(address()); }
+        public @NativeType("uint32_t") int maxTransformFeedbackStreamDataSize() { return VkPhysicalDeviceTransformFeedbackPropertiesEXT.nmaxTransformFeedbackStreamDataSize(address()); }
         /** @return the value of the {@code maxTransformFeedbackBufferDataSize} field. */
-        @NativeType("uint32_t")
-        public int maxTransformFeedbackBufferDataSize() { return VkPhysicalDeviceTransformFeedbackPropertiesEXT.nmaxTransformFeedbackBufferDataSize(address()); }
+        public @NativeType("uint32_t") int maxTransformFeedbackBufferDataSize() { return VkPhysicalDeviceTransformFeedbackPropertiesEXT.nmaxTransformFeedbackBufferDataSize(address()); }
         /** @return the value of the {@code maxTransformFeedbackBufferDataStride} field. */
-        @NativeType("uint32_t")
-        public int maxTransformFeedbackBufferDataStride() { return VkPhysicalDeviceTransformFeedbackPropertiesEXT.nmaxTransformFeedbackBufferDataStride(address()); }
+        public @NativeType("uint32_t") int maxTransformFeedbackBufferDataStride() { return VkPhysicalDeviceTransformFeedbackPropertiesEXT.nmaxTransformFeedbackBufferDataStride(address()); }
         /** @return the value of the {@code transformFeedbackQueries} field. */
-        @NativeType("VkBool32")
-        public boolean transformFeedbackQueries() { return VkPhysicalDeviceTransformFeedbackPropertiesEXT.ntransformFeedbackQueries(address()) != 0; }
+        public @NativeType("VkBool32") boolean transformFeedbackQueries() { return VkPhysicalDeviceTransformFeedbackPropertiesEXT.ntransformFeedbackQueries(address()) != 0; }
         /** @return the value of the {@code transformFeedbackStreamsLinesTriangles} field. */
-        @NativeType("VkBool32")
-        public boolean transformFeedbackStreamsLinesTriangles() { return VkPhysicalDeviceTransformFeedbackPropertiesEXT.ntransformFeedbackStreamsLinesTriangles(address()) != 0; }
+        public @NativeType("VkBool32") boolean transformFeedbackStreamsLinesTriangles() { return VkPhysicalDeviceTransformFeedbackPropertiesEXT.ntransformFeedbackStreamsLinesTriangles(address()) != 0; }
         /** @return the value of the {@code transformFeedbackRasterizationStreamSelect} field. */
-        @NativeType("VkBool32")
-        public boolean transformFeedbackRasterizationStreamSelect() { return VkPhysicalDeviceTransformFeedbackPropertiesEXT.ntransformFeedbackRasterizationStreamSelect(address()) != 0; }
+        public @NativeType("VkBool32") boolean transformFeedbackRasterizationStreamSelect() { return VkPhysicalDeviceTransformFeedbackPropertiesEXT.ntransformFeedbackRasterizationStreamSelect(address()) != 0; }
         /** @return the value of the {@code transformFeedbackDraw} field. */
-        @NativeType("VkBool32")
-        public boolean transformFeedbackDraw() { return VkPhysicalDeviceTransformFeedbackPropertiesEXT.ntransformFeedbackDraw(address()) != 0; }
+        public @NativeType("VkBool32") boolean transformFeedbackDraw() { return VkPhysicalDeviceTransformFeedbackPropertiesEXT.ntransformFeedbackDraw(address()) != 0; }
 
         /** Sets the specified value to the {@code sType} field. */
         public VkPhysicalDeviceTransformFeedbackPropertiesEXT.Buffer sType(@NativeType("VkStructureType") int value) { VkPhysicalDeviceTransformFeedbackPropertiesEXT.nsType(address(), value); return this; }

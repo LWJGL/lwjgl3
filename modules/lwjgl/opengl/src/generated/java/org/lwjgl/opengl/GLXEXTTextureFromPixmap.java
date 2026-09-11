@@ -7,15 +7,26 @@ package org.lwjgl.opengl;
 
 import org.jspecify.annotations.*;
 
+import java.lang.foreign.*;
 import java.nio.*;
 
 import org.lwjgl.system.*;
+import org.lwjgl.system.ffm.*;
 
 import static org.lwjgl.system.Checks.*;
-import static org.lwjgl.system.JNI.*;
 import static org.lwjgl.system.MemoryUtil.*;
+import static org.lwjgl.system.ffm.FFM.*;
 
 public class GLXEXTTextureFromPixmap {
+
+    public static final Binding $ = ffmGenerate(Binding.class, GL.LIBRARY_CONFIG);
+
+    @FFMFunctionAddress
+    @FFMPrefix("glX")
+    public interface Binding {
+        void BindTexImageEXT(MemorySegment __functionAddress, @FFMPointer long display, @FFMPointer long drawable, int buffer, @FFMNullable @FFMPointer long attrib_list);
+        void ReleaseTexImageEXT(MemorySegment __functionAddress, @FFMPointer long display, @FFMPointer long drawable, int buffer);
+    }
 
     public static final int
         GLX_BIND_TO_TEXTURE_RGB_EXT     = 0x20D0,
@@ -70,17 +81,12 @@ public class GLXEXTTextureFromPixmap {
 
     /** {@code void glXBindTexImageEXT(Display * display, GLXDrawable drawable, int buffer, int const * attrib_list)} */
     public static void nglXBindTexImageEXT(long display, long drawable, int buffer, long attrib_list) {
-        long __functionAddress = GL.getCapabilitiesGLXClient().glXBindTexImageEXT;
-        if (CHECKS) {
-            check(__functionAddress);
-            check(display);
-            check(drawable);
-        }
-        callPPPV(display, drawable, buffer, attrib_list, __functionAddress);
+        var __functionAddress = GL.getCapabilitiesGLXClient().glXBindTexImageEXT;
+        $.BindTexImageEXT(__functionAddress, display, drawable, buffer, attrib_list);
     }
 
     /** {@code void glXBindTexImageEXT(Display * display, GLXDrawable drawable, int buffer, int const * attrib_list)} */
-    public static void glXBindTexImageEXT(@NativeType("Display *") long display, @NativeType("GLXDrawable") long drawable, int buffer, @NativeType("int const *") @Nullable IntBuffer attrib_list) {
+    public static void glXBindTexImageEXT(@NativeType("Display *") long display, @NativeType("GLXDrawable") long drawable, int buffer, @Nullable @NativeType("int const *") IntBuffer attrib_list) {
         if (CHECKS) {
             checkNTSafe(attrib_list);
         }
@@ -91,25 +97,8 @@ public class GLXEXTTextureFromPixmap {
 
     /** {@code void glXReleaseTexImageEXT(Display * display, GLXDrawable drawable, int buffer)} */
     public static void glXReleaseTexImageEXT(@NativeType("Display *") long display, @NativeType("GLXDrawable") long drawable, int buffer) {
-        long __functionAddress = GL.getCapabilitiesGLXClient().glXReleaseTexImageEXT;
-        if (CHECKS) {
-            check(__functionAddress);
-            check(display);
-            check(drawable);
-        }
-        callPPV(display, drawable, buffer, __functionAddress);
-    }
-
-    /** {@code void glXBindTexImageEXT(Display * display, GLXDrawable drawable, int buffer, int const * attrib_list)} */
-    public static void glXBindTexImageEXT(@NativeType("Display *") long display, @NativeType("GLXDrawable") long drawable, int buffer, @NativeType("int const *") int @Nullable [] attrib_list) {
-        long __functionAddress = GL.getCapabilitiesGLXClient().glXBindTexImageEXT;
-        if (CHECKS) {
-            check(__functionAddress);
-            check(display);
-            check(drawable);
-            checkNTSafe(attrib_list);
-        }
-        callPPPV(display, drawable, buffer, attrib_list, __functionAddress);
+        var __functionAddress = GL.getCapabilitiesGLXClient().glXReleaseTexImageEXT;
+        $.ReleaseTexImageEXT(__functionAddress, display, drawable, buffer);
     }
 
 }

@@ -14,7 +14,6 @@ import org.lwjgl.system.*;
 
 import static org.lwjgl.system.Checks.*;
 import static org.lwjgl.system.MemoryUtil.*;
-import static org.lwjgl.system.MemoryStack.*;
 
 /**
  * <pre>{@code
@@ -42,7 +41,7 @@ public class AIMeshMorphKey extends Struct<AIMeshMorphKey> implements NativeReso
         MNUMVALUESANDWEIGHTS;
 
     static {
-        Layout layout = __struct(
+        var layout = __struct(
             __member(8),
             __member(POINTER_SIZE),
             __member(POINTER_SIZE),
@@ -74,7 +73,8 @@ public class AIMeshMorphKey extends Struct<AIMeshMorphKey> implements NativeReso
      * <p>The created instance holds a strong reference to the container object.</p>
      */
     public AIMeshMorphKey(ByteBuffer container) {
-        super(memAddress(container), __checkContainer(container, SIZEOF));
+        __checkContainer(container, SIZEOF);
+        super(memAddress(container), container);
     }
 
     @Override
@@ -83,14 +83,11 @@ public class AIMeshMorphKey extends Struct<AIMeshMorphKey> implements NativeReso
     /** @return the value of the {@code mTime} field. */
     public double mTime() { return nmTime(address()); }
     /** @return a {@link IntBuffer} view of the data pointed to by the {@code mValues} field. */
-    @NativeType("unsigned int *")
-    public IntBuffer mValues() { return nmValues(address()); }
+    public @NativeType("unsigned int *") IntBuffer mValues() { return nmValues(address()); }
     /** @return a {@link DoubleBuffer} view of the data pointed to by the {@code mWeights} field. */
-    @NativeType("double *")
-    public DoubleBuffer mWeights() { return nmWeights(address()); }
+    public @NativeType("double *") DoubleBuffer mWeights() { return nmWeights(address()); }
     /** @return the value of the {@code mNumValuesAndWeights} field. */
-    @NativeType("unsigned int")
-    public int mNumValuesAndWeights() { return nmNumValuesAndWeights(address()); }
+    public @NativeType("unsigned int") int mNumValuesAndWeights() { return nmNumValuesAndWeights(address()); }
 
     /** Sets the specified value to the {@code mTime} field. */
     public AIMeshMorphKey mTime(double value) { nmTime(address(), value); return this; }
@@ -112,7 +109,6 @@ public class AIMeshMorphKey extends Struct<AIMeshMorphKey> implements NativeReso
         mValues(mValues);
         mWeights(mWeights);
         mNumValuesAndWeights(mNumValuesAndWeights);
-
         return this;
     }
 
@@ -142,7 +138,7 @@ public class AIMeshMorphKey extends Struct<AIMeshMorphKey> implements NativeReso
 
     /** Returns a new {@code AIMeshMorphKey} instance allocated with {@link BufferUtils}. */
     public static AIMeshMorphKey create() {
-        ByteBuffer container = BufferUtils.createByteBuffer(SIZEOF);
+        var container = BufferUtils.createByteBuffer(SIZEOF);
         return new AIMeshMorphKey(memAddress(container), container);
     }
 
@@ -180,7 +176,7 @@ public class AIMeshMorphKey extends Struct<AIMeshMorphKey> implements NativeReso
      * @param capacity the buffer capacity
      */
     public static AIMeshMorphKey.Buffer create(int capacity) {
-        ByteBuffer container = __create(capacity, SIZEOF);
+        var container = __create(capacity, SIZEOF);
         return new Buffer(memAddress(container), container, -1, 0, capacity, capacity);
     }
 
@@ -239,13 +235,13 @@ public class AIMeshMorphKey extends Struct<AIMeshMorphKey> implements NativeReso
 
     // -----------------------------------
 
-    /** Unsafe version of {@link #mTime}. */
+    /** Unsafe version of {@link #mTime() mTime}. */
     public static double nmTime(long struct) { return memGetDouble(struct + AIMeshMorphKey.MTIME); }
     /** Unsafe version of {@link #mValues() mValues}. */
     public static IntBuffer nmValues(long struct) { return memIntBuffer(memGetAddress(struct + AIMeshMorphKey.MVALUES), nmNumValuesAndWeights(struct)); }
     /** Unsafe version of {@link #mWeights() mWeights}. */
     public static DoubleBuffer nmWeights(long struct) { return memDoubleBuffer(memGetAddress(struct + AIMeshMorphKey.MWEIGHTS), nmNumValuesAndWeights(struct)); }
-    /** Unsafe version of {@link #mNumValuesAndWeights}. */
+    /** Unsafe version of {@link #mNumValuesAndWeights() mNumValuesAndWeights}. */
     public static int nmNumValuesAndWeights(long struct) { return memGetInt(struct + AIMeshMorphKey.MNUMVALUESANDWEIGHTS); }
 
     /** Unsafe version of {@link #mTime(double) mTime}. */
@@ -313,14 +309,11 @@ public class AIMeshMorphKey extends Struct<AIMeshMorphKey> implements NativeReso
         /** @return the value of the {@code mTime} field. */
         public double mTime() { return AIMeshMorphKey.nmTime(address()); }
         /** @return a {@link IntBuffer} view of the data pointed to by the {@code mValues} field. */
-        @NativeType("unsigned int *")
-        public IntBuffer mValues() { return AIMeshMorphKey.nmValues(address()); }
+        public @NativeType("unsigned int *") IntBuffer mValues() { return AIMeshMorphKey.nmValues(address()); }
         /** @return a {@link DoubleBuffer} view of the data pointed to by the {@code mWeights} field. */
-        @NativeType("double *")
-        public DoubleBuffer mWeights() { return AIMeshMorphKey.nmWeights(address()); }
+        public @NativeType("double *") DoubleBuffer mWeights() { return AIMeshMorphKey.nmWeights(address()); }
         /** @return the value of the {@code mNumValuesAndWeights} field. */
-        @NativeType("unsigned int")
-        public int mNumValuesAndWeights() { return AIMeshMorphKey.nmNumValuesAndWeights(address()); }
+        public @NativeType("unsigned int") int mNumValuesAndWeights() { return AIMeshMorphKey.nmNumValuesAndWeights(address()); }
 
         /** Sets the specified value to the {@code mTime} field. */
         public AIMeshMorphKey.Buffer mTime(double value) { AIMeshMorphKey.nmTime(address(), value); return this; }

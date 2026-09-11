@@ -13,7 +13,6 @@ import org.lwjgl.*;
 import org.lwjgl.system.*;
 
 import static org.lwjgl.system.MemoryUtil.*;
-import static org.lwjgl.system.MemoryStack.*;
 
 /**
  * <pre>{@code
@@ -44,7 +43,7 @@ public class XrFacialExpressionBlendShapePropertiesML extends Struct<XrFacialExp
         TIME;
 
     static {
-        Layout layout = __struct(
+        var layout = __struct(
             __member(4),
             __member(POINTER_SIZE),
             __member(4),
@@ -80,29 +79,25 @@ public class XrFacialExpressionBlendShapePropertiesML extends Struct<XrFacialExp
      * <p>The created instance holds a strong reference to the container object.</p>
      */
     public XrFacialExpressionBlendShapePropertiesML(ByteBuffer container) {
-        super(memAddress(container), __checkContainer(container, SIZEOF));
+        __checkContainer(container, SIZEOF);
+        super(memAddress(container), container);
     }
 
     @Override
     public int sizeof() { return SIZEOF; }
 
     /** @return the value of the {@code type} field. */
-    @NativeType("XrStructureType")
-    public int type() { return ntype(address()); }
+    public @NativeType("XrStructureType") int type() { return ntype(address()); }
     /** @return the value of the {@code next} field. */
-    @NativeType("void *")
-    public long next() { return nnext(address()); }
+    public @NativeType("void *") long next() { return nnext(address()); }
     /** @return the value of the {@code requestedFacialBlendShape} field. */
-    @NativeType("XrFacialBlendShapeML")
-    public int requestedFacialBlendShape() { return nrequestedFacialBlendShape(address()); }
+    public @NativeType("XrFacialBlendShapeML") int requestedFacialBlendShape() { return nrequestedFacialBlendShape(address()); }
     /** @return the value of the {@code weight} field. */
     public float weight() { return nweight(address()); }
     /** @return the value of the {@code flags} field. */
-    @NativeType("XrFacialExpressionBlendShapePropertiesFlagsML")
-    public long flags() { return nflags(address()); }
+    public @NativeType("XrFacialExpressionBlendShapePropertiesFlagsML") long flags() { return nflags(address()); }
     /** @return the value of the {@code time} field. */
-    @NativeType("XrTime")
-    public long time() { return ntime(address()); }
+    public @NativeType("XrTime") long time() { return ntime(address()); }
 
     /** Sets the specified value to the {@code type} field. */
     public XrFacialExpressionBlendShapePropertiesML type(@NativeType("XrStructureType") int value) { ntype(address(), value); return this; }
@@ -134,7 +129,6 @@ public class XrFacialExpressionBlendShapePropertiesML extends Struct<XrFacialExp
         weight(weight);
         flags(flags);
         time(time);
-
         return this;
     }
 
@@ -164,7 +158,7 @@ public class XrFacialExpressionBlendShapePropertiesML extends Struct<XrFacialExp
 
     /** Returns a new {@code XrFacialExpressionBlendShapePropertiesML} instance allocated with {@link BufferUtils}. */
     public static XrFacialExpressionBlendShapePropertiesML create() {
-        ByteBuffer container = BufferUtils.createByteBuffer(SIZEOF);
+        var container = BufferUtils.createByteBuffer(SIZEOF);
         return new XrFacialExpressionBlendShapePropertiesML(memAddress(container), container);
     }
 
@@ -202,7 +196,7 @@ public class XrFacialExpressionBlendShapePropertiesML extends Struct<XrFacialExp
      * @param capacity the buffer capacity
      */
     public static XrFacialExpressionBlendShapePropertiesML.Buffer create(int capacity) {
-        ByteBuffer container = __create(capacity, SIZEOF);
+        var container = __create(capacity, SIZEOF);
         return new Buffer(memAddress(container), container, -1, 0, capacity, capacity);
     }
 
@@ -261,17 +255,17 @@ public class XrFacialExpressionBlendShapePropertiesML extends Struct<XrFacialExp
 
     // -----------------------------------
 
-    /** Unsafe version of {@link #type}. */
+    /** Unsafe version of {@link #type() type}. */
     public static int ntype(long struct) { return memGetInt(struct + XrFacialExpressionBlendShapePropertiesML.TYPE); }
-    /** Unsafe version of {@link #next}. */
+    /** Unsafe version of {@link #next() next}. */
     public static long nnext(long struct) { return memGetAddress(struct + XrFacialExpressionBlendShapePropertiesML.NEXT); }
-    /** Unsafe version of {@link #requestedFacialBlendShape}. */
+    /** Unsafe version of {@link #requestedFacialBlendShape() requestedFacialBlendShape}. */
     public static int nrequestedFacialBlendShape(long struct) { return memGetInt(struct + XrFacialExpressionBlendShapePropertiesML.REQUESTEDFACIALBLENDSHAPE); }
-    /** Unsafe version of {@link #weight}. */
+    /** Unsafe version of {@link #weight() weight}. */
     public static float nweight(long struct) { return memGetFloat(struct + XrFacialExpressionBlendShapePropertiesML.WEIGHT); }
-    /** Unsafe version of {@link #flags}. */
+    /** Unsafe version of {@link #flags() flags}. */
     public static long nflags(long struct) { return memGetLong(struct + XrFacialExpressionBlendShapePropertiesML.FLAGS); }
-    /** Unsafe version of {@link #time}. */
+    /** Unsafe version of {@link #time() time}. */
     public static long ntime(long struct) { return memGetLong(struct + XrFacialExpressionBlendShapePropertiesML.TIME); }
 
     /** Unsafe version of {@link #type(int) type}. */
@@ -331,22 +325,17 @@ public class XrFacialExpressionBlendShapePropertiesML extends Struct<XrFacialExp
         }
 
         /** @return the value of the {@code type} field. */
-        @NativeType("XrStructureType")
-        public int type() { return XrFacialExpressionBlendShapePropertiesML.ntype(address()); }
+        public @NativeType("XrStructureType") int type() { return XrFacialExpressionBlendShapePropertiesML.ntype(address()); }
         /** @return the value of the {@code next} field. */
-        @NativeType("void *")
-        public long next() { return XrFacialExpressionBlendShapePropertiesML.nnext(address()); }
+        public @NativeType("void *") long next() { return XrFacialExpressionBlendShapePropertiesML.nnext(address()); }
         /** @return the value of the {@code requestedFacialBlendShape} field. */
-        @NativeType("XrFacialBlendShapeML")
-        public int requestedFacialBlendShape() { return XrFacialExpressionBlendShapePropertiesML.nrequestedFacialBlendShape(address()); }
+        public @NativeType("XrFacialBlendShapeML") int requestedFacialBlendShape() { return XrFacialExpressionBlendShapePropertiesML.nrequestedFacialBlendShape(address()); }
         /** @return the value of the {@code weight} field. */
         public float weight() { return XrFacialExpressionBlendShapePropertiesML.nweight(address()); }
         /** @return the value of the {@code flags} field. */
-        @NativeType("XrFacialExpressionBlendShapePropertiesFlagsML")
-        public long flags() { return XrFacialExpressionBlendShapePropertiesML.nflags(address()); }
+        public @NativeType("XrFacialExpressionBlendShapePropertiesFlagsML") long flags() { return XrFacialExpressionBlendShapePropertiesML.nflags(address()); }
         /** @return the value of the {@code time} field. */
-        @NativeType("XrTime")
-        public long time() { return XrFacialExpressionBlendShapePropertiesML.ntime(address()); }
+        public @NativeType("XrTime") long time() { return XrFacialExpressionBlendShapePropertiesML.ntime(address()); }
 
         /** Sets the specified value to the {@code type} field. */
         public XrFacialExpressionBlendShapePropertiesML.Buffer type(@NativeType("XrStructureType") int value) { XrFacialExpressionBlendShapePropertiesML.ntype(address(), value); return this; }

@@ -13,7 +13,6 @@ import org.lwjgl.*;
 import org.lwjgl.system.*;
 
 import static org.lwjgl.system.MemoryUtil.*;
-import static org.lwjgl.system.MemoryStack.*;
 
 /**
  * <pre>{@code
@@ -64,7 +63,7 @@ public class VkLatencyTimingsFrameReportNV extends Struct<VkLatencyTimingsFrameR
         GPURENDERENDTIMEUS;
 
     static {
-        Layout layout = __struct(
+        var layout = __struct(
             __member(4),
             __member(POINTER_SIZE),
             __member(8),
@@ -120,60 +119,45 @@ public class VkLatencyTimingsFrameReportNV extends Struct<VkLatencyTimingsFrameR
      * <p>The created instance holds a strong reference to the container object.</p>
      */
     public VkLatencyTimingsFrameReportNV(ByteBuffer container) {
-        super(memAddress(container), __checkContainer(container, SIZEOF));
+        __checkContainer(container, SIZEOF);
+        super(memAddress(container), container);
     }
 
     @Override
     public int sizeof() { return SIZEOF; }
 
     /** @return the value of the {@code sType} field. */
-    @NativeType("VkStructureType")
-    public int sType() { return nsType(address()); }
+    public @NativeType("VkStructureType") int sType() { return nsType(address()); }
     /** @return the value of the {@code pNext} field. */
-    @NativeType("void *")
-    public long pNext() { return npNext(address()); }
+    public @NativeType("void *") long pNext() { return npNext(address()); }
     /** @return the value of the {@code presentID} field. */
-    @NativeType("uint64_t")
-    public long presentID() { return npresentID(address()); }
+    public @NativeType("uint64_t") long presentID() { return npresentID(address()); }
     /** @return the value of the {@code inputSampleTimeUs} field. */
-    @NativeType("uint64_t")
-    public long inputSampleTimeUs() { return ninputSampleTimeUs(address()); }
+    public @NativeType("uint64_t") long inputSampleTimeUs() { return ninputSampleTimeUs(address()); }
     /** @return the value of the {@code simStartTimeUs} field. */
-    @NativeType("uint64_t")
-    public long simStartTimeUs() { return nsimStartTimeUs(address()); }
+    public @NativeType("uint64_t") long simStartTimeUs() { return nsimStartTimeUs(address()); }
     /** @return the value of the {@code simEndTimeUs} field. */
-    @NativeType("uint64_t")
-    public long simEndTimeUs() { return nsimEndTimeUs(address()); }
+    public @NativeType("uint64_t") long simEndTimeUs() { return nsimEndTimeUs(address()); }
     /** @return the value of the {@code renderSubmitStartTimeUs} field. */
-    @NativeType("uint64_t")
-    public long renderSubmitStartTimeUs() { return nrenderSubmitStartTimeUs(address()); }
+    public @NativeType("uint64_t") long renderSubmitStartTimeUs() { return nrenderSubmitStartTimeUs(address()); }
     /** @return the value of the {@code renderSubmitEndTimeUs} field. */
-    @NativeType("uint64_t")
-    public long renderSubmitEndTimeUs() { return nrenderSubmitEndTimeUs(address()); }
+    public @NativeType("uint64_t") long renderSubmitEndTimeUs() { return nrenderSubmitEndTimeUs(address()); }
     /** @return the value of the {@code presentStartTimeUs} field. */
-    @NativeType("uint64_t")
-    public long presentStartTimeUs() { return npresentStartTimeUs(address()); }
+    public @NativeType("uint64_t") long presentStartTimeUs() { return npresentStartTimeUs(address()); }
     /** @return the value of the {@code presentEndTimeUs} field. */
-    @NativeType("uint64_t")
-    public long presentEndTimeUs() { return npresentEndTimeUs(address()); }
+    public @NativeType("uint64_t") long presentEndTimeUs() { return npresentEndTimeUs(address()); }
     /** @return the value of the {@code driverStartTimeUs} field. */
-    @NativeType("uint64_t")
-    public long driverStartTimeUs() { return ndriverStartTimeUs(address()); }
+    public @NativeType("uint64_t") long driverStartTimeUs() { return ndriverStartTimeUs(address()); }
     /** @return the value of the {@code driverEndTimeUs} field. */
-    @NativeType("uint64_t")
-    public long driverEndTimeUs() { return ndriverEndTimeUs(address()); }
+    public @NativeType("uint64_t") long driverEndTimeUs() { return ndriverEndTimeUs(address()); }
     /** @return the value of the {@code osRenderQueueStartTimeUs} field. */
-    @NativeType("uint64_t")
-    public long osRenderQueueStartTimeUs() { return nosRenderQueueStartTimeUs(address()); }
+    public @NativeType("uint64_t") long osRenderQueueStartTimeUs() { return nosRenderQueueStartTimeUs(address()); }
     /** @return the value of the {@code osRenderQueueEndTimeUs} field. */
-    @NativeType("uint64_t")
-    public long osRenderQueueEndTimeUs() { return nosRenderQueueEndTimeUs(address()); }
+    public @NativeType("uint64_t") long osRenderQueueEndTimeUs() { return nosRenderQueueEndTimeUs(address()); }
     /** @return the value of the {@code gpuRenderStartTimeUs} field. */
-    @NativeType("uint64_t")
-    public long gpuRenderStartTimeUs() { return ngpuRenderStartTimeUs(address()); }
+    public @NativeType("uint64_t") long gpuRenderStartTimeUs() { return ngpuRenderStartTimeUs(address()); }
     /** @return the value of the {@code gpuRenderEndTimeUs} field. */
-    @NativeType("uint64_t")
-    public long gpuRenderEndTimeUs() { return ngpuRenderEndTimeUs(address()); }
+    public @NativeType("uint64_t") long gpuRenderEndTimeUs() { return ngpuRenderEndTimeUs(address()); }
 
     /** Sets the specified value to the {@code sType} field. */
     public VkLatencyTimingsFrameReportNV sType(@NativeType("VkStructureType") int value) { nsType(address(), value); return this; }
@@ -189,7 +173,6 @@ public class VkLatencyTimingsFrameReportNV extends Struct<VkLatencyTimingsFrameR
     ) {
         sType(sType);
         pNext(pNext);
-
         return this;
     }
 
@@ -219,7 +202,7 @@ public class VkLatencyTimingsFrameReportNV extends Struct<VkLatencyTimingsFrameR
 
     /** Returns a new {@code VkLatencyTimingsFrameReportNV} instance allocated with {@link BufferUtils}. */
     public static VkLatencyTimingsFrameReportNV create() {
-        ByteBuffer container = BufferUtils.createByteBuffer(SIZEOF);
+        var container = BufferUtils.createByteBuffer(SIZEOF);
         return new VkLatencyTimingsFrameReportNV(memAddress(container), container);
     }
 
@@ -257,7 +240,7 @@ public class VkLatencyTimingsFrameReportNV extends Struct<VkLatencyTimingsFrameR
      * @param capacity the buffer capacity
      */
     public static VkLatencyTimingsFrameReportNV.Buffer create(int capacity) {
-        ByteBuffer container = __create(capacity, SIZEOF);
+        var container = __create(capacity, SIZEOF);
         return new Buffer(memAddress(container), container, -1, 0, capacity, capacity);
     }
 
@@ -316,37 +299,37 @@ public class VkLatencyTimingsFrameReportNV extends Struct<VkLatencyTimingsFrameR
 
     // -----------------------------------
 
-    /** Unsafe version of {@link #sType}. */
+    /** Unsafe version of {@link #sType() sType}. */
     public static int nsType(long struct) { return memGetInt(struct + VkLatencyTimingsFrameReportNV.STYPE); }
-    /** Unsafe version of {@link #pNext}. */
+    /** Unsafe version of {@link #pNext() pNext}. */
     public static long npNext(long struct) { return memGetAddress(struct + VkLatencyTimingsFrameReportNV.PNEXT); }
-    /** Unsafe version of {@link #presentID}. */
+    /** Unsafe version of {@link #presentID() presentID}. */
     public static long npresentID(long struct) { return memGetLong(struct + VkLatencyTimingsFrameReportNV.PRESENTID); }
-    /** Unsafe version of {@link #inputSampleTimeUs}. */
+    /** Unsafe version of {@link #inputSampleTimeUs() inputSampleTimeUs}. */
     public static long ninputSampleTimeUs(long struct) { return memGetLong(struct + VkLatencyTimingsFrameReportNV.INPUTSAMPLETIMEUS); }
-    /** Unsafe version of {@link #simStartTimeUs}. */
+    /** Unsafe version of {@link #simStartTimeUs() simStartTimeUs}. */
     public static long nsimStartTimeUs(long struct) { return memGetLong(struct + VkLatencyTimingsFrameReportNV.SIMSTARTTIMEUS); }
-    /** Unsafe version of {@link #simEndTimeUs}. */
+    /** Unsafe version of {@link #simEndTimeUs() simEndTimeUs}. */
     public static long nsimEndTimeUs(long struct) { return memGetLong(struct + VkLatencyTimingsFrameReportNV.SIMENDTIMEUS); }
-    /** Unsafe version of {@link #renderSubmitStartTimeUs}. */
+    /** Unsafe version of {@link #renderSubmitStartTimeUs() renderSubmitStartTimeUs}. */
     public static long nrenderSubmitStartTimeUs(long struct) { return memGetLong(struct + VkLatencyTimingsFrameReportNV.RENDERSUBMITSTARTTIMEUS); }
-    /** Unsafe version of {@link #renderSubmitEndTimeUs}. */
+    /** Unsafe version of {@link #renderSubmitEndTimeUs() renderSubmitEndTimeUs}. */
     public static long nrenderSubmitEndTimeUs(long struct) { return memGetLong(struct + VkLatencyTimingsFrameReportNV.RENDERSUBMITENDTIMEUS); }
-    /** Unsafe version of {@link #presentStartTimeUs}. */
+    /** Unsafe version of {@link #presentStartTimeUs() presentStartTimeUs}. */
     public static long npresentStartTimeUs(long struct) { return memGetLong(struct + VkLatencyTimingsFrameReportNV.PRESENTSTARTTIMEUS); }
-    /** Unsafe version of {@link #presentEndTimeUs}. */
+    /** Unsafe version of {@link #presentEndTimeUs() presentEndTimeUs}. */
     public static long npresentEndTimeUs(long struct) { return memGetLong(struct + VkLatencyTimingsFrameReportNV.PRESENTENDTIMEUS); }
-    /** Unsafe version of {@link #driverStartTimeUs}. */
+    /** Unsafe version of {@link #driverStartTimeUs() driverStartTimeUs}. */
     public static long ndriverStartTimeUs(long struct) { return memGetLong(struct + VkLatencyTimingsFrameReportNV.DRIVERSTARTTIMEUS); }
-    /** Unsafe version of {@link #driverEndTimeUs}. */
+    /** Unsafe version of {@link #driverEndTimeUs() driverEndTimeUs}. */
     public static long ndriverEndTimeUs(long struct) { return memGetLong(struct + VkLatencyTimingsFrameReportNV.DRIVERENDTIMEUS); }
-    /** Unsafe version of {@link #osRenderQueueStartTimeUs}. */
+    /** Unsafe version of {@link #osRenderQueueStartTimeUs() osRenderQueueStartTimeUs}. */
     public static long nosRenderQueueStartTimeUs(long struct) { return memGetLong(struct + VkLatencyTimingsFrameReportNV.OSRENDERQUEUESTARTTIMEUS); }
-    /** Unsafe version of {@link #osRenderQueueEndTimeUs}. */
+    /** Unsafe version of {@link #osRenderQueueEndTimeUs() osRenderQueueEndTimeUs}. */
     public static long nosRenderQueueEndTimeUs(long struct) { return memGetLong(struct + VkLatencyTimingsFrameReportNV.OSRENDERQUEUEENDTIMEUS); }
-    /** Unsafe version of {@link #gpuRenderStartTimeUs}. */
+    /** Unsafe version of {@link #gpuRenderStartTimeUs() gpuRenderStartTimeUs}. */
     public static long ngpuRenderStartTimeUs(long struct) { return memGetLong(struct + VkLatencyTimingsFrameReportNV.GPURENDERSTARTTIMEUS); }
-    /** Unsafe version of {@link #gpuRenderEndTimeUs}. */
+    /** Unsafe version of {@link #gpuRenderEndTimeUs() gpuRenderEndTimeUs}. */
     public static long ngpuRenderEndTimeUs(long struct) { return memGetLong(struct + VkLatencyTimingsFrameReportNV.GPURENDERENDTIMEUS); }
 
     /** Unsafe version of {@link #sType(int) sType}. */
@@ -398,53 +381,37 @@ public class VkLatencyTimingsFrameReportNV extends Struct<VkLatencyTimingsFrameR
         }
 
         /** @return the value of the {@code sType} field. */
-        @NativeType("VkStructureType")
-        public int sType() { return VkLatencyTimingsFrameReportNV.nsType(address()); }
+        public @NativeType("VkStructureType") int sType() { return VkLatencyTimingsFrameReportNV.nsType(address()); }
         /** @return the value of the {@code pNext} field. */
-        @NativeType("void *")
-        public long pNext() { return VkLatencyTimingsFrameReportNV.npNext(address()); }
+        public @NativeType("void *") long pNext() { return VkLatencyTimingsFrameReportNV.npNext(address()); }
         /** @return the value of the {@code presentID} field. */
-        @NativeType("uint64_t")
-        public long presentID() { return VkLatencyTimingsFrameReportNV.npresentID(address()); }
+        public @NativeType("uint64_t") long presentID() { return VkLatencyTimingsFrameReportNV.npresentID(address()); }
         /** @return the value of the {@code inputSampleTimeUs} field. */
-        @NativeType("uint64_t")
-        public long inputSampleTimeUs() { return VkLatencyTimingsFrameReportNV.ninputSampleTimeUs(address()); }
+        public @NativeType("uint64_t") long inputSampleTimeUs() { return VkLatencyTimingsFrameReportNV.ninputSampleTimeUs(address()); }
         /** @return the value of the {@code simStartTimeUs} field. */
-        @NativeType("uint64_t")
-        public long simStartTimeUs() { return VkLatencyTimingsFrameReportNV.nsimStartTimeUs(address()); }
+        public @NativeType("uint64_t") long simStartTimeUs() { return VkLatencyTimingsFrameReportNV.nsimStartTimeUs(address()); }
         /** @return the value of the {@code simEndTimeUs} field. */
-        @NativeType("uint64_t")
-        public long simEndTimeUs() { return VkLatencyTimingsFrameReportNV.nsimEndTimeUs(address()); }
+        public @NativeType("uint64_t") long simEndTimeUs() { return VkLatencyTimingsFrameReportNV.nsimEndTimeUs(address()); }
         /** @return the value of the {@code renderSubmitStartTimeUs} field. */
-        @NativeType("uint64_t")
-        public long renderSubmitStartTimeUs() { return VkLatencyTimingsFrameReportNV.nrenderSubmitStartTimeUs(address()); }
+        public @NativeType("uint64_t") long renderSubmitStartTimeUs() { return VkLatencyTimingsFrameReportNV.nrenderSubmitStartTimeUs(address()); }
         /** @return the value of the {@code renderSubmitEndTimeUs} field. */
-        @NativeType("uint64_t")
-        public long renderSubmitEndTimeUs() { return VkLatencyTimingsFrameReportNV.nrenderSubmitEndTimeUs(address()); }
+        public @NativeType("uint64_t") long renderSubmitEndTimeUs() { return VkLatencyTimingsFrameReportNV.nrenderSubmitEndTimeUs(address()); }
         /** @return the value of the {@code presentStartTimeUs} field. */
-        @NativeType("uint64_t")
-        public long presentStartTimeUs() { return VkLatencyTimingsFrameReportNV.npresentStartTimeUs(address()); }
+        public @NativeType("uint64_t") long presentStartTimeUs() { return VkLatencyTimingsFrameReportNV.npresentStartTimeUs(address()); }
         /** @return the value of the {@code presentEndTimeUs} field. */
-        @NativeType("uint64_t")
-        public long presentEndTimeUs() { return VkLatencyTimingsFrameReportNV.npresentEndTimeUs(address()); }
+        public @NativeType("uint64_t") long presentEndTimeUs() { return VkLatencyTimingsFrameReportNV.npresentEndTimeUs(address()); }
         /** @return the value of the {@code driverStartTimeUs} field. */
-        @NativeType("uint64_t")
-        public long driverStartTimeUs() { return VkLatencyTimingsFrameReportNV.ndriverStartTimeUs(address()); }
+        public @NativeType("uint64_t") long driverStartTimeUs() { return VkLatencyTimingsFrameReportNV.ndriverStartTimeUs(address()); }
         /** @return the value of the {@code driverEndTimeUs} field. */
-        @NativeType("uint64_t")
-        public long driverEndTimeUs() { return VkLatencyTimingsFrameReportNV.ndriverEndTimeUs(address()); }
+        public @NativeType("uint64_t") long driverEndTimeUs() { return VkLatencyTimingsFrameReportNV.ndriverEndTimeUs(address()); }
         /** @return the value of the {@code osRenderQueueStartTimeUs} field. */
-        @NativeType("uint64_t")
-        public long osRenderQueueStartTimeUs() { return VkLatencyTimingsFrameReportNV.nosRenderQueueStartTimeUs(address()); }
+        public @NativeType("uint64_t") long osRenderQueueStartTimeUs() { return VkLatencyTimingsFrameReportNV.nosRenderQueueStartTimeUs(address()); }
         /** @return the value of the {@code osRenderQueueEndTimeUs} field. */
-        @NativeType("uint64_t")
-        public long osRenderQueueEndTimeUs() { return VkLatencyTimingsFrameReportNV.nosRenderQueueEndTimeUs(address()); }
+        public @NativeType("uint64_t") long osRenderQueueEndTimeUs() { return VkLatencyTimingsFrameReportNV.nosRenderQueueEndTimeUs(address()); }
         /** @return the value of the {@code gpuRenderStartTimeUs} field. */
-        @NativeType("uint64_t")
-        public long gpuRenderStartTimeUs() { return VkLatencyTimingsFrameReportNV.ngpuRenderStartTimeUs(address()); }
+        public @NativeType("uint64_t") long gpuRenderStartTimeUs() { return VkLatencyTimingsFrameReportNV.ngpuRenderStartTimeUs(address()); }
         /** @return the value of the {@code gpuRenderEndTimeUs} field. */
-        @NativeType("uint64_t")
-        public long gpuRenderEndTimeUs() { return VkLatencyTimingsFrameReportNV.ngpuRenderEndTimeUs(address()); }
+        public @NativeType("uint64_t") long gpuRenderEndTimeUs() { return VkLatencyTimingsFrameReportNV.ngpuRenderEndTimeUs(address()); }
 
         /** Sets the specified value to the {@code sType} field. */
         public VkLatencyTimingsFrameReportNV.Buffer sType(@NativeType("VkStructureType") int value) { VkLatencyTimingsFrameReportNV.nsType(address(), value); return this; }

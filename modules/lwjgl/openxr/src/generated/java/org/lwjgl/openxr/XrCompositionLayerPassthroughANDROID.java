@@ -14,7 +14,6 @@ import org.lwjgl.system.*;
 
 import static org.lwjgl.system.Checks.*;
 import static org.lwjgl.system.MemoryUtil.*;
-import static org.lwjgl.system.MemoryStack.*;
 
 /**
  * <pre><code>
@@ -52,7 +51,7 @@ public class XrCompositionLayerPassthroughANDROID extends Struct<XrCompositionLa
         XrPosef.createSafe(NULL);
         XrVector3f.createSafe(NULL);
 
-        Layout layout = __struct(
+        var layout = __struct(
             __member(4),
             __member(POINTER_SIZE),
             __member(8),
@@ -92,24 +91,21 @@ public class XrCompositionLayerPassthroughANDROID extends Struct<XrCompositionLa
      * <p>The created instance holds a strong reference to the container object.</p>
      */
     public XrCompositionLayerPassthroughANDROID(ByteBuffer container) {
-        super(memAddress(container), __checkContainer(container, SIZEOF));
+        __checkContainer(container, SIZEOF);
+        super(memAddress(container), container);
     }
 
     @Override
     public int sizeof() { return SIZEOF; }
 
     /** @return the value of the {@code type} field. */
-    @NativeType("XrStructureType")
-    public int type() { return ntype(address()); }
+    public @NativeType("XrStructureType") int type() { return ntype(address()); }
     /** @return the value of the {@code next} field. */
-    @NativeType("void const *")
-    public long next() { return nnext(address()); }
+    public @NativeType("void const *") long next() { return nnext(address()); }
     /** @return the value of the {@code layerFlags} field. */
-    @NativeType("XrCompositionLayerFlags")
-    public long layerFlags() { return nlayerFlags(address()); }
+    public @NativeType("XrCompositionLayerFlags") long layerFlags() { return nlayerFlags(address()); }
     /** @return the value of the {@code space} field. */
-    @NativeType("XrSpace")
-    public long space() { return nspace(address()); }
+    public @NativeType("XrSpace") long space() { return nspace(address()); }
     /** @return a {@link XrPosef} view of the {@code pose} field. */
     public XrPosef pose() { return npose(address()); }
     /** @return a {@link XrVector3f} view of the {@code scale} field. */
@@ -117,8 +113,7 @@ public class XrCompositionLayerPassthroughANDROID extends Struct<XrCompositionLa
     /** @return the value of the {@code opacity} field. */
     public float opacity() { return nopacity(address()); }
     /** @return the value of the {@code layer} field. */
-    @NativeType("XrPassthroughLayerANDROID")
-    public long layer() { return nlayer(address()); }
+    public @NativeType("XrPassthroughLayerANDROID") long layer() { return nlayer(address()); }
 
     /** Sets the specified value to the {@code type} field. */
     public XrCompositionLayerPassthroughANDROID type(@NativeType("XrStructureType") int value) { ntype(address(), value); return this; }
@@ -162,7 +157,6 @@ public class XrCompositionLayerPassthroughANDROID extends Struct<XrCompositionLa
         scale(scale);
         opacity(opacity);
         layer(layer);
-
         return this;
     }
 
@@ -192,7 +186,7 @@ public class XrCompositionLayerPassthroughANDROID extends Struct<XrCompositionLa
 
     /** Returns a new {@code XrCompositionLayerPassthroughANDROID} instance allocated with {@link BufferUtils}. */
     public static XrCompositionLayerPassthroughANDROID create() {
-        ByteBuffer container = BufferUtils.createByteBuffer(SIZEOF);
+        var container = BufferUtils.createByteBuffer(SIZEOF);
         return new XrCompositionLayerPassthroughANDROID(memAddress(container), container);
     }
 
@@ -235,7 +229,7 @@ public class XrCompositionLayerPassthroughANDROID extends Struct<XrCompositionLa
      * @param capacity the buffer capacity
      */
     public static XrCompositionLayerPassthroughANDROID.Buffer create(int capacity) {
-        ByteBuffer container = __create(capacity, SIZEOF);
+        var container = __create(capacity, SIZEOF);
         return new Buffer(memAddress(container), container, -1, 0, capacity, capacity);
     }
 
@@ -299,21 +293,21 @@ public class XrCompositionLayerPassthroughANDROID extends Struct<XrCompositionLa
 
     // -----------------------------------
 
-    /** Unsafe version of {@link #type}. */
+    /** Unsafe version of {@link #type() type}. */
     public static int ntype(long struct) { return memGetInt(struct + XrCompositionLayerPassthroughANDROID.TYPE); }
-    /** Unsafe version of {@link #next}. */
+    /** Unsafe version of {@link #next() next}. */
     public static long nnext(long struct) { return memGetAddress(struct + XrCompositionLayerPassthroughANDROID.NEXT); }
-    /** Unsafe version of {@link #layerFlags}. */
+    /** Unsafe version of {@link #layerFlags() layerFlags}. */
     public static long nlayerFlags(long struct) { return memGetLong(struct + XrCompositionLayerPassthroughANDROID.LAYERFLAGS); }
-    /** Unsafe version of {@link #space}. */
+    /** Unsafe version of {@link #space() space}. */
     public static long nspace(long struct) { return memGetAddress(struct + XrCompositionLayerPassthroughANDROID.SPACE); }
-    /** Unsafe version of {@link #pose}. */
+    /** Unsafe version of {@link #pose() pose}. */
     public static XrPosef npose(long struct) { return XrPosef.create(struct + XrCompositionLayerPassthroughANDROID.POSE); }
-    /** Unsafe version of {@link #scale}. */
+    /** Unsafe version of {@link #scale() scale}. */
     public static XrVector3f nscale(long struct) { return XrVector3f.create(struct + XrCompositionLayerPassthroughANDROID.SCALE); }
-    /** Unsafe version of {@link #opacity}. */
+    /** Unsafe version of {@link #opacity() opacity}. */
     public static float nopacity(long struct) { return memGetFloat(struct + XrCompositionLayerPassthroughANDROID.OPACITY); }
-    /** Unsafe version of {@link #layer}. */
+    /** Unsafe version of {@link #layer() layer}. */
     public static long nlayer(long struct) { return memGetAddress(struct + XrCompositionLayerPassthroughANDROID.LAYER); }
 
     /** Unsafe version of {@link #type(int) type}. */
@@ -387,17 +381,13 @@ public class XrCompositionLayerPassthroughANDROID extends Struct<XrCompositionLa
         }
 
         /** @return the value of the {@code type} field. */
-        @NativeType("XrStructureType")
-        public int type() { return XrCompositionLayerPassthroughANDROID.ntype(address()); }
+        public @NativeType("XrStructureType") int type() { return XrCompositionLayerPassthroughANDROID.ntype(address()); }
         /** @return the value of the {@code next} field. */
-        @NativeType("void const *")
-        public long next() { return XrCompositionLayerPassthroughANDROID.nnext(address()); }
+        public @NativeType("void const *") long next() { return XrCompositionLayerPassthroughANDROID.nnext(address()); }
         /** @return the value of the {@code layerFlags} field. */
-        @NativeType("XrCompositionLayerFlags")
-        public long layerFlags() { return XrCompositionLayerPassthroughANDROID.nlayerFlags(address()); }
+        public @NativeType("XrCompositionLayerFlags") long layerFlags() { return XrCompositionLayerPassthroughANDROID.nlayerFlags(address()); }
         /** @return the value of the {@code space} field. */
-        @NativeType("XrSpace")
-        public long space() { return XrCompositionLayerPassthroughANDROID.nspace(address()); }
+        public @NativeType("XrSpace") long space() { return XrCompositionLayerPassthroughANDROID.nspace(address()); }
         /** @return a {@link XrPosef} view of the {@code pose} field. */
         public XrPosef pose() { return XrCompositionLayerPassthroughANDROID.npose(address()); }
         /** @return a {@link XrVector3f} view of the {@code scale} field. */
@@ -405,8 +395,7 @@ public class XrCompositionLayerPassthroughANDROID extends Struct<XrCompositionLa
         /** @return the value of the {@code opacity} field. */
         public float opacity() { return XrCompositionLayerPassthroughANDROID.nopacity(address()); }
         /** @return the value of the {@code layer} field. */
-        @NativeType("XrPassthroughLayerANDROID")
-        public long layer() { return XrCompositionLayerPassthroughANDROID.nlayer(address()); }
+        public @NativeType("XrPassthroughLayerANDROID") long layer() { return XrCompositionLayerPassthroughANDROID.nlayer(address()); }
 
         /** Sets the specified value to the {@code type} field. */
         public XrCompositionLayerPassthroughANDROID.Buffer type(@NativeType("XrStructureType") int value) { XrCompositionLayerPassthroughANDROID.ntype(address(), value); return this; }

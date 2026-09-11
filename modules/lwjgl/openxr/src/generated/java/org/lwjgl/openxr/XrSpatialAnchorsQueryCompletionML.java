@@ -13,7 +13,6 @@ import org.lwjgl.*;
 import org.lwjgl.system.*;
 
 import static org.lwjgl.system.MemoryUtil.*;
-import static org.lwjgl.system.MemoryStack.*;
 
 /**
  * <pre><code>
@@ -44,7 +43,7 @@ public class XrSpatialAnchorsQueryCompletionML extends Struct<XrSpatialAnchorsQu
         UUIDS;
 
     static {
-        Layout layout = __struct(
+        var layout = __struct(
             __member(4),
             __member(POINTER_SIZE),
             __member(4),
@@ -80,30 +79,25 @@ public class XrSpatialAnchorsQueryCompletionML extends Struct<XrSpatialAnchorsQu
      * <p>The created instance holds a strong reference to the container object.</p>
      */
     public XrSpatialAnchorsQueryCompletionML(ByteBuffer container) {
-        super(memAddress(container), __checkContainer(container, SIZEOF));
+        __checkContainer(container, SIZEOF);
+        super(memAddress(container), container);
     }
 
     @Override
     public int sizeof() { return SIZEOF; }
 
     /** @return the value of the {@code type} field. */
-    @NativeType("XrStructureType")
-    public int type() { return ntype(address()); }
+    public @NativeType("XrStructureType") int type() { return ntype(address()); }
     /** @return the value of the {@code next} field. */
-    @NativeType("void *")
-    public long next() { return nnext(address()); }
+    public @NativeType("void *") long next() { return nnext(address()); }
     /** @return the value of the {@code futureResult} field. */
-    @NativeType("XrResult")
-    public int futureResult() { return nfutureResult(address()); }
+    public @NativeType("XrResult") int futureResult() { return nfutureResult(address()); }
     /** @return the value of the {@code uuidCapacityInput} field. */
-    @NativeType("uint32_t")
-    public int uuidCapacityInput() { return nuuidCapacityInput(address()); }
+    public @NativeType("uint32_t") int uuidCapacityInput() { return nuuidCapacityInput(address()); }
     /** @return the value of the {@code uuidCountOutput} field. */
-    @NativeType("uint32_t")
-    public int uuidCountOutput() { return nuuidCountOutput(address()); }
+    public @NativeType("uint32_t") int uuidCountOutput() { return nuuidCountOutput(address()); }
     /** @return a {@link XrUuidEXT.Buffer} view of the struct array pointed to by the {@code uuids} field. */
-    @NativeType("XrUuidEXT *")
-    public XrUuidEXT.@Nullable Buffer uuids() { return nuuids(address()); }
+    public @NativeType("XrUuidEXT *") XrUuidEXT.@Nullable Buffer uuids() { return nuuids(address()); }
 
     /** Sets the specified value to the {@code type} field. */
     public XrSpatialAnchorsQueryCompletionML type(@NativeType("XrStructureType") int value) { ntype(address(), value); return this; }
@@ -135,7 +129,6 @@ public class XrSpatialAnchorsQueryCompletionML extends Struct<XrSpatialAnchorsQu
         uuidCapacityInput(uuidCapacityInput);
         uuidCountOutput(uuidCountOutput);
         uuids(uuids);
-
         return this;
     }
 
@@ -165,7 +158,7 @@ public class XrSpatialAnchorsQueryCompletionML extends Struct<XrSpatialAnchorsQu
 
     /** Returns a new {@code XrSpatialAnchorsQueryCompletionML} instance allocated with {@link BufferUtils}. */
     public static XrSpatialAnchorsQueryCompletionML create() {
-        ByteBuffer container = BufferUtils.createByteBuffer(SIZEOF);
+        var container = BufferUtils.createByteBuffer(SIZEOF);
         return new XrSpatialAnchorsQueryCompletionML(memAddress(container), container);
     }
 
@@ -208,7 +201,7 @@ public class XrSpatialAnchorsQueryCompletionML extends Struct<XrSpatialAnchorsQu
      * @param capacity the buffer capacity
      */
     public static XrSpatialAnchorsQueryCompletionML.Buffer create(int capacity) {
-        ByteBuffer container = __create(capacity, SIZEOF);
+        var container = __create(capacity, SIZEOF);
         return new Buffer(memAddress(container), container, -1, 0, capacity, capacity);
     }
 
@@ -272,17 +265,17 @@ public class XrSpatialAnchorsQueryCompletionML extends Struct<XrSpatialAnchorsQu
 
     // -----------------------------------
 
-    /** Unsafe version of {@link #type}. */
+    /** Unsafe version of {@link #type() type}. */
     public static int ntype(long struct) { return memGetInt(struct + XrSpatialAnchorsQueryCompletionML.TYPE); }
-    /** Unsafe version of {@link #next}. */
+    /** Unsafe version of {@link #next() next}. */
     public static long nnext(long struct) { return memGetAddress(struct + XrSpatialAnchorsQueryCompletionML.NEXT); }
-    /** Unsafe version of {@link #futureResult}. */
+    /** Unsafe version of {@link #futureResult() futureResult}. */
     public static int nfutureResult(long struct) { return memGetInt(struct + XrSpatialAnchorsQueryCompletionML.FUTURERESULT); }
-    /** Unsafe version of {@link #uuidCapacityInput}. */
+    /** Unsafe version of {@link #uuidCapacityInput() uuidCapacityInput}. */
     public static int nuuidCapacityInput(long struct) { return memGetInt(struct + XrSpatialAnchorsQueryCompletionML.UUIDCAPACITYINPUT); }
-    /** Unsafe version of {@link #uuidCountOutput}. */
+    /** Unsafe version of {@link #uuidCountOutput() uuidCountOutput}. */
     public static int nuuidCountOutput(long struct) { return memGetInt(struct + XrSpatialAnchorsQueryCompletionML.UUIDCOUNTOUTPUT); }
-    /** Unsafe version of {@link #uuids}. */
+    /** Unsafe version of {@link #uuids() uuids}. */
     public static XrUuidEXT.@Nullable Buffer nuuids(long struct) { return XrUuidEXT.createSafe(memGetAddress(struct + XrSpatialAnchorsQueryCompletionML.UUIDS), nuuidCapacityInput(struct)); }
 
     /** Unsafe version of {@link #type(int) type}. */
@@ -296,7 +289,12 @@ public class XrSpatialAnchorsQueryCompletionML extends Struct<XrSpatialAnchorsQu
     /** Unsafe version of {@link #uuidCountOutput(int) uuidCountOutput}. */
     public static void nuuidCountOutput(long struct, int value) { memPutInt(struct + XrSpatialAnchorsQueryCompletionML.UUIDCOUNTOUTPUT, value); }
     /** Unsafe version of {@link #uuids(XrUuidEXT.Buffer) uuids}. */
-    public static void nuuids(long struct, XrUuidEXT.@Nullable Buffer value) { memPutAddress(struct + XrSpatialAnchorsQueryCompletionML.UUIDS, memAddressSafe(value)); if (value != null) { nuuidCapacityInput(struct, value.remaining()); } }
+    public static void nuuids(long struct, XrUuidEXT.@Nullable Buffer value) {
+        memPutAddress(struct + XrSpatialAnchorsQueryCompletionML.UUIDS, memAddressSafe(value));
+        if (value != null) {
+            nuuidCapacityInput(struct, value.remaining());
+        }
+    }
 
     // -----------------------------------
 
@@ -342,23 +340,17 @@ public class XrSpatialAnchorsQueryCompletionML extends Struct<XrSpatialAnchorsQu
         }
 
         /** @return the value of the {@code type} field. */
-        @NativeType("XrStructureType")
-        public int type() { return XrSpatialAnchorsQueryCompletionML.ntype(address()); }
+        public @NativeType("XrStructureType") int type() { return XrSpatialAnchorsQueryCompletionML.ntype(address()); }
         /** @return the value of the {@code next} field. */
-        @NativeType("void *")
-        public long next() { return XrSpatialAnchorsQueryCompletionML.nnext(address()); }
+        public @NativeType("void *") long next() { return XrSpatialAnchorsQueryCompletionML.nnext(address()); }
         /** @return the value of the {@code futureResult} field. */
-        @NativeType("XrResult")
-        public int futureResult() { return XrSpatialAnchorsQueryCompletionML.nfutureResult(address()); }
+        public @NativeType("XrResult") int futureResult() { return XrSpatialAnchorsQueryCompletionML.nfutureResult(address()); }
         /** @return the value of the {@code uuidCapacityInput} field. */
-        @NativeType("uint32_t")
-        public int uuidCapacityInput() { return XrSpatialAnchorsQueryCompletionML.nuuidCapacityInput(address()); }
+        public @NativeType("uint32_t") int uuidCapacityInput() { return XrSpatialAnchorsQueryCompletionML.nuuidCapacityInput(address()); }
         /** @return the value of the {@code uuidCountOutput} field. */
-        @NativeType("uint32_t")
-        public int uuidCountOutput() { return XrSpatialAnchorsQueryCompletionML.nuuidCountOutput(address()); }
+        public @NativeType("uint32_t") int uuidCountOutput() { return XrSpatialAnchorsQueryCompletionML.nuuidCountOutput(address()); }
         /** @return a {@link XrUuidEXT.Buffer} view of the struct array pointed to by the {@code uuids} field. */
-        @NativeType("XrUuidEXT *")
-        public XrUuidEXT.@Nullable Buffer uuids() { return XrSpatialAnchorsQueryCompletionML.nuuids(address()); }
+        public @NativeType("XrUuidEXT *") XrUuidEXT.@Nullable Buffer uuids() { return XrSpatialAnchorsQueryCompletionML.nuuids(address()); }
 
         /** Sets the specified value to the {@code type} field. */
         public XrSpatialAnchorsQueryCompletionML.Buffer type(@NativeType("XrStructureType") int value) { XrSpatialAnchorsQueryCompletionML.ntype(address(), value); return this; }

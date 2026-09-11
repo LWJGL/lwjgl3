@@ -13,7 +13,6 @@ import org.lwjgl.*;
 import org.lwjgl.system.*;
 
 import static org.lwjgl.system.MemoryUtil.*;
-import static org.lwjgl.system.MemoryStack.*;
 
 /**
  * <pre>{@code
@@ -41,7 +40,7 @@ public class LZ4FDecompressOptions extends Struct<LZ4FDecompressOptions> impleme
         RESERVED0;
 
     static {
-        Layout layout = __struct(
+        var layout = __struct(
             __member(4),
             __member(4),
             __member(4),
@@ -73,24 +72,21 @@ public class LZ4FDecompressOptions extends Struct<LZ4FDecompressOptions> impleme
      * <p>The created instance holds a strong reference to the container object.</p>
      */
     public LZ4FDecompressOptions(ByteBuffer container) {
-        super(memAddress(container), __checkContainer(container, SIZEOF));
+        __checkContainer(container, SIZEOF);
+        super(memAddress(container), container);
     }
 
     @Override
     public int sizeof() { return SIZEOF; }
 
     /** @return the value of the {@code stableDst} field. */
-    @NativeType("unsigned")
-    public int stableDst() { return nstableDst(address()); }
+    public @NativeType("unsigned") int stableDst() { return nstableDst(address()); }
     /** @return the value of the {@code skipChecksums} field. */
-    @NativeType("unsigned")
-    public int skipChecksums() { return nskipChecksums(address()); }
+    public @NativeType("unsigned") int skipChecksums() { return nskipChecksums(address()); }
     /** @return the value of the {@code reserved1} field. */
-    @NativeType("unsigned")
-    public int reserved1() { return nreserved1(address()); }
+    public @NativeType("unsigned") int reserved1() { return nreserved1(address()); }
     /** @return the value of the {@code reserved0} field. */
-    @NativeType("unsigned")
-    public int reserved0() { return nreserved0(address()); }
+    public @NativeType("unsigned") int reserved0() { return nreserved0(address()); }
 
     /** Sets the specified value to the {@code stableDst} field. */
     public LZ4FDecompressOptions stableDst(@NativeType("unsigned") int value) { nstableDst(address(), value); return this; }
@@ -112,7 +108,6 @@ public class LZ4FDecompressOptions extends Struct<LZ4FDecompressOptions> impleme
         skipChecksums(skipChecksums);
         reserved1(reserved1);
         reserved0(reserved0);
-
         return this;
     }
 
@@ -142,7 +137,7 @@ public class LZ4FDecompressOptions extends Struct<LZ4FDecompressOptions> impleme
 
     /** Returns a new {@code LZ4FDecompressOptions} instance allocated with {@link BufferUtils}. */
     public static LZ4FDecompressOptions create() {
-        ByteBuffer container = BufferUtils.createByteBuffer(SIZEOF);
+        var container = BufferUtils.createByteBuffer(SIZEOF);
         return new LZ4FDecompressOptions(memAddress(container), container);
     }
 
@@ -180,7 +175,7 @@ public class LZ4FDecompressOptions extends Struct<LZ4FDecompressOptions> impleme
      * @param capacity the buffer capacity
      */
     public static LZ4FDecompressOptions.Buffer create(int capacity) {
-        ByteBuffer container = __create(capacity, SIZEOF);
+        var container = __create(capacity, SIZEOF);
         return new Buffer(memAddress(container), container, -1, 0, capacity, capacity);
     }
 
@@ -239,13 +234,13 @@ public class LZ4FDecompressOptions extends Struct<LZ4FDecompressOptions> impleme
 
     // -----------------------------------
 
-    /** Unsafe version of {@link #stableDst}. */
+    /** Unsafe version of {@link #stableDst() stableDst}. */
     public static int nstableDst(long struct) { return memGetInt(struct + LZ4FDecompressOptions.STABLEDST); }
-    /** Unsafe version of {@link #skipChecksums}. */
+    /** Unsafe version of {@link #skipChecksums() skipChecksums}. */
     public static int nskipChecksums(long struct) { return memGetInt(struct + LZ4FDecompressOptions.SKIPCHECKSUMS); }
-    /** Unsafe version of {@link #reserved1}. */
+    /** Unsafe version of {@link #reserved1() reserved1}. */
     public static int nreserved1(long struct) { return memGetInt(struct + LZ4FDecompressOptions.RESERVED1); }
-    /** Unsafe version of {@link #reserved0}. */
+    /** Unsafe version of {@link #reserved0() reserved0}. */
     public static int nreserved0(long struct) { return memGetInt(struct + LZ4FDecompressOptions.RESERVED0); }
 
     /** Unsafe version of {@link #stableDst(int) stableDst}. */
@@ -301,17 +296,13 @@ public class LZ4FDecompressOptions extends Struct<LZ4FDecompressOptions> impleme
         }
 
         /** @return the value of the {@code stableDst} field. */
-        @NativeType("unsigned")
-        public int stableDst() { return LZ4FDecompressOptions.nstableDst(address()); }
+        public @NativeType("unsigned") int stableDst() { return LZ4FDecompressOptions.nstableDst(address()); }
         /** @return the value of the {@code skipChecksums} field. */
-        @NativeType("unsigned")
-        public int skipChecksums() { return LZ4FDecompressOptions.nskipChecksums(address()); }
+        public @NativeType("unsigned") int skipChecksums() { return LZ4FDecompressOptions.nskipChecksums(address()); }
         /** @return the value of the {@code reserved1} field. */
-        @NativeType("unsigned")
-        public int reserved1() { return LZ4FDecompressOptions.nreserved1(address()); }
+        public @NativeType("unsigned") int reserved1() { return LZ4FDecompressOptions.nreserved1(address()); }
         /** @return the value of the {@code reserved0} field. */
-        @NativeType("unsigned")
-        public int reserved0() { return LZ4FDecompressOptions.nreserved0(address()); }
+        public @NativeType("unsigned") int reserved0() { return LZ4FDecompressOptions.nreserved0(address()); }
 
         /** Sets the specified value to the {@code stableDst} field. */
         public LZ4FDecompressOptions.Buffer stableDst(@NativeType("unsigned") int value) { LZ4FDecompressOptions.nstableDst(address(), value); return this; }

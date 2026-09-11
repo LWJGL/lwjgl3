@@ -13,7 +13,6 @@ import org.lwjgl.*;
 import org.lwjgl.system.*;
 
 import static org.lwjgl.system.MemoryUtil.*;
-import static org.lwjgl.system.MemoryStack.*;
 
 /**
  * <pre>{@code
@@ -36,7 +35,7 @@ public class CXCompletionResult extends Struct<CXCompletionResult> implements Na
         COMPLETIONSTRING;
 
     static {
-        Layout layout = __struct(
+        var layout = __struct(
             __member(4),
             __member(POINTER_SIZE)
         );
@@ -64,18 +63,17 @@ public class CXCompletionResult extends Struct<CXCompletionResult> implements Na
      * <p>The created instance holds a strong reference to the container object.</p>
      */
     public CXCompletionResult(ByteBuffer container) {
-        super(memAddress(container), __checkContainer(container, SIZEOF));
+        __checkContainer(container, SIZEOF);
+        super(memAddress(container), container);
     }
 
     @Override
     public int sizeof() { return SIZEOF; }
 
     /** @return the value of the {@code CursorKind} field. */
-    @NativeType("enum CXCursorKind")
-    public int CursorKind() { return nCursorKind(address()); }
+    public @NativeType("enum CXCursorKind") int CursorKind() { return nCursorKind(address()); }
     /** @return the value of the {@code CompletionString} field. */
-    @NativeType("CXCompletionString")
-    public long CompletionString() { return nCompletionString(address()); }
+    public @NativeType("CXCompletionString") long CompletionString() { return nCompletionString(address()); }
 
     // -----------------------------------
 
@@ -91,7 +89,7 @@ public class CXCompletionResult extends Struct<CXCompletionResult> implements Na
 
     /** Returns a new {@code CXCompletionResult} instance allocated with {@link BufferUtils}. */
     public static CXCompletionResult create() {
-        ByteBuffer container = BufferUtils.createByteBuffer(SIZEOF);
+        var container = BufferUtils.createByteBuffer(SIZEOF);
         return new CXCompletionResult(memAddress(container), container);
     }
 
@@ -129,7 +127,7 @@ public class CXCompletionResult extends Struct<CXCompletionResult> implements Na
      * @param capacity the buffer capacity
      */
     public static CXCompletionResult.Buffer create(int capacity) {
-        ByteBuffer container = __create(capacity, SIZEOF);
+        var container = __create(capacity, SIZEOF);
         return new Buffer(memAddress(container), container, -1, 0, capacity, capacity);
     }
 
@@ -188,9 +186,9 @@ public class CXCompletionResult extends Struct<CXCompletionResult> implements Na
 
     // -----------------------------------
 
-    /** Unsafe version of {@link #CursorKind}. */
+    /** Unsafe version of {@link #CursorKind() CursorKind}. */
     public static int nCursorKind(long struct) { return memGetInt(struct + CXCompletionResult.CURSORKIND); }
-    /** Unsafe version of {@link #CompletionString}. */
+    /** Unsafe version of {@link #CompletionString() CompletionString}. */
     public static long nCompletionString(long struct) { return memGetAddress(struct + CXCompletionResult.COMPLETIONSTRING); }
 
     // -----------------------------------
@@ -237,11 +235,9 @@ public class CXCompletionResult extends Struct<CXCompletionResult> implements Na
         }
 
         /** @return the value of the {@code CursorKind} field. */
-        @NativeType("enum CXCursorKind")
-        public int CursorKind() { return CXCompletionResult.nCursorKind(address()); }
+        public @NativeType("enum CXCursorKind") int CursorKind() { return CXCompletionResult.nCursorKind(address()); }
         /** @return the value of the {@code CompletionString} field. */
-        @NativeType("CXCompletionString")
-        public long CompletionString() { return CXCompletionResult.nCompletionString(address()); }
+        public @NativeType("CXCompletionString") long CompletionString() { return CXCompletionResult.nCompletionString(address()); }
 
     }
 

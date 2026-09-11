@@ -7,9 +7,6 @@ package org.lwjgl.sdl;
 
 import org.lwjgl.system.*;
 
-import static org.lwjgl.system.APIUtil.*;
-import static org.lwjgl.system.JNI.*;
-
 public class SDLKeycode {
 
     public static final int SDLK_EXTENDED_MASK = 1 << 29;
@@ -301,8 +298,7 @@ public class SDLKeycode {
     // --- [ SDL_SCANCODE_TO_KEYCODE ] ---
 
     /** {@code uint32_t SDL_SCANCODE_TO_KEYCODE(uint32_t X)} */
-    @NativeType("uint32_t")
-    public static int SDL_SCANCODE_TO_KEYCODE(@NativeType("uint32_t") int X) {
+    public static @NativeType("uint32_t") int SDL_SCANCODE_TO_KEYCODE(@NativeType("uint32_t") int X) {
         return X | SDLK_SCANCODE_MASK;
     }
 

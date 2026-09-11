@@ -14,7 +14,6 @@ import org.lwjgl.system.*;
 
 import static org.lwjgl.system.Checks.*;
 import static org.lwjgl.system.MemoryUtil.*;
-import static org.lwjgl.system.MemoryStack.*;
 
 /**
  * <pre><code>
@@ -41,7 +40,7 @@ public class VkLayerSettingsCreateInfoEXT extends Struct<VkLayerSettingsCreateIn
         PSETTINGS;
 
     static {
-        Layout layout = __struct(
+        var layout = __struct(
             __member(4),
             __member(POINTER_SIZE),
             __member(4),
@@ -73,24 +72,21 @@ public class VkLayerSettingsCreateInfoEXT extends Struct<VkLayerSettingsCreateIn
      * <p>The created instance holds a strong reference to the container object.</p>
      */
     public VkLayerSettingsCreateInfoEXT(ByteBuffer container) {
-        super(memAddress(container), __checkContainer(container, SIZEOF));
+        __checkContainer(container, SIZEOF);
+        super(memAddress(container), container);
     }
 
     @Override
     public int sizeof() { return SIZEOF; }
 
     /** @return the value of the {@code sType} field. */
-    @NativeType("VkStructureType")
-    public int sType() { return nsType(address()); }
+    public @NativeType("VkStructureType") int sType() { return nsType(address()); }
     /** @return the value of the {@code pNext} field. */
-    @NativeType("void const *")
-    public long pNext() { return npNext(address()); }
+    public @NativeType("void const *") long pNext() { return npNext(address()); }
     /** @return the value of the {@code settingCount} field. */
-    @NativeType("uint32_t")
-    public int settingCount() { return nsettingCount(address()); }
+    public @NativeType("uint32_t") int settingCount() { return nsettingCount(address()); }
     /** @return a {@link VkLayerSettingEXT.Buffer} view of the struct array pointed to by the {@code pSettings} field. */
-    @NativeType("VkLayerSettingEXT const *")
-    public VkLayerSettingEXT.@Nullable Buffer pSettings() { return npSettings(address()); }
+    public @NativeType("VkLayerSettingEXT const *") VkLayerSettingEXT.@Nullable Buffer pSettings() { return npSettings(address()); }
 
     /** Sets the specified value to the {@code sType} field. */
     public VkLayerSettingsCreateInfoEXT sType(@NativeType("VkStructureType") int value) { nsType(address(), value); return this; }
@@ -110,7 +106,6 @@ public class VkLayerSettingsCreateInfoEXT extends Struct<VkLayerSettingsCreateIn
         sType(sType);
         pNext(pNext);
         pSettings(pSettings);
-
         return this;
     }
 
@@ -140,7 +135,7 @@ public class VkLayerSettingsCreateInfoEXT extends Struct<VkLayerSettingsCreateIn
 
     /** Returns a new {@code VkLayerSettingsCreateInfoEXT} instance allocated with {@link BufferUtils}. */
     public static VkLayerSettingsCreateInfoEXT create() {
-        ByteBuffer container = BufferUtils.createByteBuffer(SIZEOF);
+        var container = BufferUtils.createByteBuffer(SIZEOF);
         return new VkLayerSettingsCreateInfoEXT(memAddress(container), container);
     }
 
@@ -178,7 +173,7 @@ public class VkLayerSettingsCreateInfoEXT extends Struct<VkLayerSettingsCreateIn
      * @param capacity the buffer capacity
      */
     public static VkLayerSettingsCreateInfoEXT.Buffer create(int capacity) {
-        ByteBuffer container = __create(capacity, SIZEOF);
+        var container = __create(capacity, SIZEOF);
         return new Buffer(memAddress(container), container, -1, 0, capacity, capacity);
     }
 
@@ -237,13 +232,13 @@ public class VkLayerSettingsCreateInfoEXT extends Struct<VkLayerSettingsCreateIn
 
     // -----------------------------------
 
-    /** Unsafe version of {@link #sType}. */
+    /** Unsafe version of {@link #sType() sType}. */
     public static int nsType(long struct) { return memGetInt(struct + VkLayerSettingsCreateInfoEXT.STYPE); }
-    /** Unsafe version of {@link #pNext}. */
+    /** Unsafe version of {@link #pNext() pNext}. */
     public static long npNext(long struct) { return memGetAddress(struct + VkLayerSettingsCreateInfoEXT.PNEXT); }
-    /** Unsafe version of {@link #settingCount}. */
+    /** Unsafe version of {@link #settingCount() settingCount}. */
     public static int nsettingCount(long struct) { return memGetInt(struct + VkLayerSettingsCreateInfoEXT.SETTINGCOUNT); }
-    /** Unsafe version of {@link #pSettings}. */
+    /** Unsafe version of {@link #pSettings() pSettings}. */
     public static VkLayerSettingEXT.@Nullable Buffer npSettings(long struct) { return VkLayerSettingEXT.createSafe(memGetAddress(struct + VkLayerSettingsCreateInfoEXT.PSETTINGS), nsettingCount(struct)); }
 
     /** Unsafe version of {@link #sType(int) sType}. */
@@ -253,7 +248,10 @@ public class VkLayerSettingsCreateInfoEXT extends Struct<VkLayerSettingsCreateIn
     /** Sets the specified value to the {@code settingCount} field of the specified {@code struct}. */
     public static void nsettingCount(long struct, int value) { memPutInt(struct + VkLayerSettingsCreateInfoEXT.SETTINGCOUNT, value); }
     /** Unsafe version of {@link #pSettings(VkLayerSettingEXT.Buffer) pSettings}. */
-    public static void npSettings(long struct, VkLayerSettingEXT.@Nullable Buffer value) { memPutAddress(struct + VkLayerSettingsCreateInfoEXT.PSETTINGS, memAddressSafe(value)); nsettingCount(struct, value == null ? 0 : value.remaining()); }
+    public static void npSettings(long struct, VkLayerSettingEXT.@Nullable Buffer value) {
+        memPutAddress(struct + VkLayerSettingsCreateInfoEXT.PSETTINGS, memAddressSafe(value));
+        nsettingCount(struct, value == null ? 0 : value.remaining());
+    }
 
     /**
      * Validates pointer members that should not be {@code NULL}.
@@ -263,7 +261,7 @@ public class VkLayerSettingsCreateInfoEXT extends Struct<VkLayerSettingsCreateIn
     public static void validate(long struct) {
         int settingCount = nsettingCount(struct);
         if (settingCount != 0) {
-            long pSettings = memGetAddress(struct + VkLayerSettingsCreateInfoEXT.PSETTINGS);
+            var pSettings = memGetAddress(struct + VkLayerSettingsCreateInfoEXT.PSETTINGS);
             check(pSettings);
             validate(pSettings, settingCount, VkLayerSettingEXT.SIZEOF, VkLayerSettingEXT::validate);
         }
@@ -313,17 +311,13 @@ public class VkLayerSettingsCreateInfoEXT extends Struct<VkLayerSettingsCreateIn
         }
 
         /** @return the value of the {@code sType} field. */
-        @NativeType("VkStructureType")
-        public int sType() { return VkLayerSettingsCreateInfoEXT.nsType(address()); }
+        public @NativeType("VkStructureType") int sType() { return VkLayerSettingsCreateInfoEXT.nsType(address()); }
         /** @return the value of the {@code pNext} field. */
-        @NativeType("void const *")
-        public long pNext() { return VkLayerSettingsCreateInfoEXT.npNext(address()); }
+        public @NativeType("void const *") long pNext() { return VkLayerSettingsCreateInfoEXT.npNext(address()); }
         /** @return the value of the {@code settingCount} field. */
-        @NativeType("uint32_t")
-        public int settingCount() { return VkLayerSettingsCreateInfoEXT.nsettingCount(address()); }
+        public @NativeType("uint32_t") int settingCount() { return VkLayerSettingsCreateInfoEXT.nsettingCount(address()); }
         /** @return a {@link VkLayerSettingEXT.Buffer} view of the struct array pointed to by the {@code pSettings} field. */
-        @NativeType("VkLayerSettingEXT const *")
-        public VkLayerSettingEXT.@Nullable Buffer pSettings() { return VkLayerSettingsCreateInfoEXT.npSettings(address()); }
+        public @NativeType("VkLayerSettingEXT const *") VkLayerSettingEXT.@Nullable Buffer pSettings() { return VkLayerSettingsCreateInfoEXT.npSettings(address()); }
 
         /** Sets the specified value to the {@code sType} field. */
         public VkLayerSettingsCreateInfoEXT.Buffer sType(@NativeType("VkStructureType") int value) { VkLayerSettingsCreateInfoEXT.nsType(address(), value); return this; }

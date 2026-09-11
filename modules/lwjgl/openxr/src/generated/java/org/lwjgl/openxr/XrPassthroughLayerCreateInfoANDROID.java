@@ -13,7 +13,6 @@ import org.lwjgl.*;
 import org.lwjgl.system.*;
 
 import static org.lwjgl.system.MemoryUtil.*;
-import static org.lwjgl.system.MemoryStack.*;
 
 /**
  * <pre>{@code
@@ -40,7 +39,7 @@ public class XrPassthroughLayerCreateInfoANDROID extends Struct<XrPassthroughLay
         INDEXCAPACITY;
 
     static {
-        Layout layout = __struct(
+        var layout = __struct(
             __member(4),
             __member(POINTER_SIZE),
             __member(4),
@@ -72,24 +71,21 @@ public class XrPassthroughLayerCreateInfoANDROID extends Struct<XrPassthroughLay
      * <p>The created instance holds a strong reference to the container object.</p>
      */
     public XrPassthroughLayerCreateInfoANDROID(ByteBuffer container) {
-        super(memAddress(container), __checkContainer(container, SIZEOF));
+        __checkContainer(container, SIZEOF);
+        super(memAddress(container), container);
     }
 
     @Override
     public int sizeof() { return SIZEOF; }
 
     /** @return the value of the {@code type} field. */
-    @NativeType("XrStructureType")
-    public int type() { return ntype(address()); }
+    public @NativeType("XrStructureType") int type() { return ntype(address()); }
     /** @return the value of the {@code next} field. */
-    @NativeType("void const *")
-    public long next() { return nnext(address()); }
+    public @NativeType("void const *") long next() { return nnext(address()); }
     /** @return the value of the {@code vertexCapacity} field. */
-    @NativeType("uint32_t")
-    public int vertexCapacity() { return nvertexCapacity(address()); }
+    public @NativeType("uint32_t") int vertexCapacity() { return nvertexCapacity(address()); }
     /** @return the value of the {@code indexCapacity} field. */
-    @NativeType("uint32_t")
-    public int indexCapacity() { return nindexCapacity(address()); }
+    public @NativeType("uint32_t") int indexCapacity() { return nindexCapacity(address()); }
 
     /** Sets the specified value to the {@code type} field. */
     public XrPassthroughLayerCreateInfoANDROID type(@NativeType("XrStructureType") int value) { ntype(address(), value); return this; }
@@ -115,7 +111,6 @@ public class XrPassthroughLayerCreateInfoANDROID extends Struct<XrPassthroughLay
         next(next);
         vertexCapacity(vertexCapacity);
         indexCapacity(indexCapacity);
-
         return this;
     }
 
@@ -145,7 +140,7 @@ public class XrPassthroughLayerCreateInfoANDROID extends Struct<XrPassthroughLay
 
     /** Returns a new {@code XrPassthroughLayerCreateInfoANDROID} instance allocated with {@link BufferUtils}. */
     public static XrPassthroughLayerCreateInfoANDROID create() {
-        ByteBuffer container = BufferUtils.createByteBuffer(SIZEOF);
+        var container = BufferUtils.createByteBuffer(SIZEOF);
         return new XrPassthroughLayerCreateInfoANDROID(memAddress(container), container);
     }
 
@@ -183,7 +178,7 @@ public class XrPassthroughLayerCreateInfoANDROID extends Struct<XrPassthroughLay
      * @param capacity the buffer capacity
      */
     public static XrPassthroughLayerCreateInfoANDROID.Buffer create(int capacity) {
-        ByteBuffer container = __create(capacity, SIZEOF);
+        var container = __create(capacity, SIZEOF);
         return new Buffer(memAddress(container), container, -1, 0, capacity, capacity);
     }
 
@@ -242,13 +237,13 @@ public class XrPassthroughLayerCreateInfoANDROID extends Struct<XrPassthroughLay
 
     // -----------------------------------
 
-    /** Unsafe version of {@link #type}. */
+    /** Unsafe version of {@link #type() type}. */
     public static int ntype(long struct) { return memGetInt(struct + XrPassthroughLayerCreateInfoANDROID.TYPE); }
-    /** Unsafe version of {@link #next}. */
+    /** Unsafe version of {@link #next() next}. */
     public static long nnext(long struct) { return memGetAddress(struct + XrPassthroughLayerCreateInfoANDROID.NEXT); }
-    /** Unsafe version of {@link #vertexCapacity}. */
+    /** Unsafe version of {@link #vertexCapacity() vertexCapacity}. */
     public static int nvertexCapacity(long struct) { return memGetInt(struct + XrPassthroughLayerCreateInfoANDROID.VERTEXCAPACITY); }
-    /** Unsafe version of {@link #indexCapacity}. */
+    /** Unsafe version of {@link #indexCapacity() indexCapacity}. */
     public static int nindexCapacity(long struct) { return memGetInt(struct + XrPassthroughLayerCreateInfoANDROID.INDEXCAPACITY); }
 
     /** Unsafe version of {@link #type(int) type}. */
@@ -304,17 +299,13 @@ public class XrPassthroughLayerCreateInfoANDROID extends Struct<XrPassthroughLay
         }
 
         /** @return the value of the {@code type} field. */
-        @NativeType("XrStructureType")
-        public int type() { return XrPassthroughLayerCreateInfoANDROID.ntype(address()); }
+        public @NativeType("XrStructureType") int type() { return XrPassthroughLayerCreateInfoANDROID.ntype(address()); }
         /** @return the value of the {@code next} field. */
-        @NativeType("void const *")
-        public long next() { return XrPassthroughLayerCreateInfoANDROID.nnext(address()); }
+        public @NativeType("void const *") long next() { return XrPassthroughLayerCreateInfoANDROID.nnext(address()); }
         /** @return the value of the {@code vertexCapacity} field. */
-        @NativeType("uint32_t")
-        public int vertexCapacity() { return XrPassthroughLayerCreateInfoANDROID.nvertexCapacity(address()); }
+        public @NativeType("uint32_t") int vertexCapacity() { return XrPassthroughLayerCreateInfoANDROID.nvertexCapacity(address()); }
         /** @return the value of the {@code indexCapacity} field. */
-        @NativeType("uint32_t")
-        public int indexCapacity() { return XrPassthroughLayerCreateInfoANDROID.nindexCapacity(address()); }
+        public @NativeType("uint32_t") int indexCapacity() { return XrPassthroughLayerCreateInfoANDROID.nindexCapacity(address()); }
 
         /** Sets the specified value to the {@code type} field. */
         public XrPassthroughLayerCreateInfoANDROID.Buffer type(@NativeType("XrStructureType") int value) { XrPassthroughLayerCreateInfoANDROID.ntype(address(), value); return this; }

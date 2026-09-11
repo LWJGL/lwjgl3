@@ -13,7 +13,6 @@ import org.lwjgl.*;
 import org.lwjgl.system.*;
 
 import static org.lwjgl.system.MemoryUtil.*;
-import static org.lwjgl.system.MemoryStack.*;
 
 /**
  * <pre><code>
@@ -50,7 +49,7 @@ public class VkDescriptorSetAndBindingMappingEXT extends Struct<VkDescriptorSetA
     static {
         VkDescriptorMappingSourceDataEXT.createSafe(NULL);
 
-        Layout layout = __struct(
+        var layout = __struct(
             __member(4),
             __member(POINTER_SIZE),
             __member(4),
@@ -90,33 +89,27 @@ public class VkDescriptorSetAndBindingMappingEXT extends Struct<VkDescriptorSetA
      * <p>The created instance holds a strong reference to the container object.</p>
      */
     public VkDescriptorSetAndBindingMappingEXT(ByteBuffer container) {
-        super(memAddress(container), __checkContainer(container, SIZEOF));
+        __checkContainer(container, SIZEOF);
+        super(memAddress(container), container);
     }
 
     @Override
     public int sizeof() { return SIZEOF; }
 
     /** @return the value of the {@code sType} field. */
-    @NativeType("VkStructureType")
-    public int sType() { return nsType(address()); }
+    public @NativeType("VkStructureType") int sType() { return nsType(address()); }
     /** @return the value of the {@code pNext} field. */
-    @NativeType("void const *")
-    public long pNext() { return npNext(address()); }
+    public @NativeType("void const *") long pNext() { return npNext(address()); }
     /** @return the value of the {@code descriptorSet} field. */
-    @NativeType("uint32_t")
-    public int descriptorSet() { return ndescriptorSet(address()); }
+    public @NativeType("uint32_t") int descriptorSet() { return ndescriptorSet(address()); }
     /** @return the value of the {@code firstBinding} field. */
-    @NativeType("uint32_t")
-    public int firstBinding() { return nfirstBinding(address()); }
+    public @NativeType("uint32_t") int firstBinding() { return nfirstBinding(address()); }
     /** @return the value of the {@code bindingCount} field. */
-    @NativeType("uint32_t")
-    public int bindingCount() { return nbindingCount(address()); }
+    public @NativeType("uint32_t") int bindingCount() { return nbindingCount(address()); }
     /** @return the value of the {@code resourceMask} field. */
-    @NativeType("VkSpirvResourceTypeFlagsEXT")
-    public int resourceMask() { return nresourceMask(address()); }
+    public @NativeType("VkSpirvResourceTypeFlagsEXT") int resourceMask() { return nresourceMask(address()); }
     /** @return the value of the {@code source} field. */
-    @NativeType("VkDescriptorMappingSourceEXT")
-    public int source() { return nsource(address()); }
+    public @NativeType("VkDescriptorMappingSourceEXT") int source() { return nsource(address()); }
     /** @return a {@link VkDescriptorMappingSourceDataEXT} view of the {@code sourceData} field. */
     public VkDescriptorMappingSourceDataEXT sourceData() { return nsourceData(address()); }
 
@@ -162,7 +155,6 @@ public class VkDescriptorSetAndBindingMappingEXT extends Struct<VkDescriptorSetA
         resourceMask(resourceMask);
         source(source);
         sourceData(sourceData);
-
         return this;
     }
 
@@ -192,7 +184,7 @@ public class VkDescriptorSetAndBindingMappingEXT extends Struct<VkDescriptorSetA
 
     /** Returns a new {@code VkDescriptorSetAndBindingMappingEXT} instance allocated with {@link BufferUtils}. */
     public static VkDescriptorSetAndBindingMappingEXT create() {
-        ByteBuffer container = BufferUtils.createByteBuffer(SIZEOF);
+        var container = BufferUtils.createByteBuffer(SIZEOF);
         return new VkDescriptorSetAndBindingMappingEXT(memAddress(container), container);
     }
 
@@ -230,7 +222,7 @@ public class VkDescriptorSetAndBindingMappingEXT extends Struct<VkDescriptorSetA
      * @param capacity the buffer capacity
      */
     public static VkDescriptorSetAndBindingMappingEXT.Buffer create(int capacity) {
-        ByteBuffer container = __create(capacity, SIZEOF);
+        var container = __create(capacity, SIZEOF);
         return new Buffer(memAddress(container), container, -1, 0, capacity, capacity);
     }
 
@@ -289,21 +281,21 @@ public class VkDescriptorSetAndBindingMappingEXT extends Struct<VkDescriptorSetA
 
     // -----------------------------------
 
-    /** Unsafe version of {@link #sType}. */
+    /** Unsafe version of {@link #sType() sType}. */
     public static int nsType(long struct) { return memGetInt(struct + VkDescriptorSetAndBindingMappingEXT.STYPE); }
-    /** Unsafe version of {@link #pNext}. */
+    /** Unsafe version of {@link #pNext() pNext}. */
     public static long npNext(long struct) { return memGetAddress(struct + VkDescriptorSetAndBindingMappingEXT.PNEXT); }
-    /** Unsafe version of {@link #descriptorSet}. */
+    /** Unsafe version of {@link #descriptorSet() descriptorSet}. */
     public static int ndescriptorSet(long struct) { return memGetInt(struct + VkDescriptorSetAndBindingMappingEXT.DESCRIPTORSET); }
-    /** Unsafe version of {@link #firstBinding}. */
+    /** Unsafe version of {@link #firstBinding() firstBinding}. */
     public static int nfirstBinding(long struct) { return memGetInt(struct + VkDescriptorSetAndBindingMappingEXT.FIRSTBINDING); }
-    /** Unsafe version of {@link #bindingCount}. */
+    /** Unsafe version of {@link #bindingCount() bindingCount}. */
     public static int nbindingCount(long struct) { return memGetInt(struct + VkDescriptorSetAndBindingMappingEXT.BINDINGCOUNT); }
-    /** Unsafe version of {@link #resourceMask}. */
+    /** Unsafe version of {@link #resourceMask() resourceMask}. */
     public static int nresourceMask(long struct) { return memGetInt(struct + VkDescriptorSetAndBindingMappingEXT.RESOURCEMASK); }
-    /** Unsafe version of {@link #source}. */
+    /** Unsafe version of {@link #source() source}. */
     public static int nsource(long struct) { return memGetInt(struct + VkDescriptorSetAndBindingMappingEXT.SOURCE); }
-    /** Unsafe version of {@link #sourceData}. */
+    /** Unsafe version of {@link #sourceData() sourceData}. */
     public static VkDescriptorMappingSourceDataEXT nsourceData(long struct) { return VkDescriptorMappingSourceDataEXT.create(struct + VkDescriptorSetAndBindingMappingEXT.SOURCEDATA); }
 
     /** Unsafe version of {@link #sType(int) sType}. */
@@ -367,26 +359,19 @@ public class VkDescriptorSetAndBindingMappingEXT extends Struct<VkDescriptorSetA
         }
 
         /** @return the value of the {@code sType} field. */
-        @NativeType("VkStructureType")
-        public int sType() { return VkDescriptorSetAndBindingMappingEXT.nsType(address()); }
+        public @NativeType("VkStructureType") int sType() { return VkDescriptorSetAndBindingMappingEXT.nsType(address()); }
         /** @return the value of the {@code pNext} field. */
-        @NativeType("void const *")
-        public long pNext() { return VkDescriptorSetAndBindingMappingEXT.npNext(address()); }
+        public @NativeType("void const *") long pNext() { return VkDescriptorSetAndBindingMappingEXT.npNext(address()); }
         /** @return the value of the {@code descriptorSet} field. */
-        @NativeType("uint32_t")
-        public int descriptorSet() { return VkDescriptorSetAndBindingMappingEXT.ndescriptorSet(address()); }
+        public @NativeType("uint32_t") int descriptorSet() { return VkDescriptorSetAndBindingMappingEXT.ndescriptorSet(address()); }
         /** @return the value of the {@code firstBinding} field. */
-        @NativeType("uint32_t")
-        public int firstBinding() { return VkDescriptorSetAndBindingMappingEXT.nfirstBinding(address()); }
+        public @NativeType("uint32_t") int firstBinding() { return VkDescriptorSetAndBindingMappingEXT.nfirstBinding(address()); }
         /** @return the value of the {@code bindingCount} field. */
-        @NativeType("uint32_t")
-        public int bindingCount() { return VkDescriptorSetAndBindingMappingEXT.nbindingCount(address()); }
+        public @NativeType("uint32_t") int bindingCount() { return VkDescriptorSetAndBindingMappingEXT.nbindingCount(address()); }
         /** @return the value of the {@code resourceMask} field. */
-        @NativeType("VkSpirvResourceTypeFlagsEXT")
-        public int resourceMask() { return VkDescriptorSetAndBindingMappingEXT.nresourceMask(address()); }
+        public @NativeType("VkSpirvResourceTypeFlagsEXT") int resourceMask() { return VkDescriptorSetAndBindingMappingEXT.nresourceMask(address()); }
         /** @return the value of the {@code source} field. */
-        @NativeType("VkDescriptorMappingSourceEXT")
-        public int source() { return VkDescriptorSetAndBindingMappingEXT.nsource(address()); }
+        public @NativeType("VkDescriptorMappingSourceEXT") int source() { return VkDescriptorSetAndBindingMappingEXT.nsource(address()); }
         /** @return a {@link VkDescriptorMappingSourceDataEXT} view of the {@code sourceData} field. */
         public VkDescriptorMappingSourceDataEXT sourceData() { return VkDescriptorSetAndBindingMappingEXT.nsourceData(address()); }
 

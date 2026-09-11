@@ -13,7 +13,6 @@ import org.lwjgl.*;
 import org.lwjgl.system.*;
 
 import static org.lwjgl.system.MemoryUtil.*;
-import static org.lwjgl.system.MemoryStack.*;
 
 /**
  * <pre><code>
@@ -44,7 +43,7 @@ public class VkPipelineDiscardRectangleStateCreateInfoEXT extends Struct<VkPipel
         PDISCARDRECTANGLES;
 
     static {
-        Layout layout = __struct(
+        var layout = __struct(
             __member(4),
             __member(POINTER_SIZE),
             __member(4),
@@ -80,30 +79,25 @@ public class VkPipelineDiscardRectangleStateCreateInfoEXT extends Struct<VkPipel
      * <p>The created instance holds a strong reference to the container object.</p>
      */
     public VkPipelineDiscardRectangleStateCreateInfoEXT(ByteBuffer container) {
-        super(memAddress(container), __checkContainer(container, SIZEOF));
+        __checkContainer(container, SIZEOF);
+        super(memAddress(container), container);
     }
 
     @Override
     public int sizeof() { return SIZEOF; }
 
     /** @return the value of the {@code sType} field. */
-    @NativeType("VkStructureType")
-    public int sType() { return nsType(address()); }
+    public @NativeType("VkStructureType") int sType() { return nsType(address()); }
     /** @return the value of the {@code pNext} field. */
-    @NativeType("void const *")
-    public long pNext() { return npNext(address()); }
+    public @NativeType("void const *") long pNext() { return npNext(address()); }
     /** @return the value of the {@code flags} field. */
-    @NativeType("VkPipelineDiscardRectangleStateCreateFlagsEXT")
-    public int flags() { return nflags(address()); }
+    public @NativeType("VkPipelineDiscardRectangleStateCreateFlagsEXT") int flags() { return nflags(address()); }
     /** @return the value of the {@code discardRectangleMode} field. */
-    @NativeType("VkDiscardRectangleModeEXT")
-    public int discardRectangleMode() { return ndiscardRectangleMode(address()); }
+    public @NativeType("VkDiscardRectangleModeEXT") int discardRectangleMode() { return ndiscardRectangleMode(address()); }
     /** @return the value of the {@code discardRectangleCount} field. */
-    @NativeType("uint32_t")
-    public int discardRectangleCount() { return ndiscardRectangleCount(address()); }
+    public @NativeType("uint32_t") int discardRectangleCount() { return ndiscardRectangleCount(address()); }
     /** @return a {@link VkRect2D.Buffer} view of the struct array pointed to by the {@code pDiscardRectangles} field. */
-    @NativeType("VkRect2D const *")
-    public VkRect2D.@Nullable Buffer pDiscardRectangles() { return npDiscardRectangles(address()); }
+    public @NativeType("VkRect2D const *") VkRect2D.@Nullable Buffer pDiscardRectangles() { return npDiscardRectangles(address()); }
 
     /** Sets the specified value to the {@code sType} field. */
     public VkPipelineDiscardRectangleStateCreateInfoEXT sType(@NativeType("VkStructureType") int value) { nsType(address(), value); return this; }
@@ -135,7 +129,6 @@ public class VkPipelineDiscardRectangleStateCreateInfoEXT extends Struct<VkPipel
         discardRectangleMode(discardRectangleMode);
         discardRectangleCount(discardRectangleCount);
         pDiscardRectangles(pDiscardRectangles);
-
         return this;
     }
 
@@ -165,7 +158,7 @@ public class VkPipelineDiscardRectangleStateCreateInfoEXT extends Struct<VkPipel
 
     /** Returns a new {@code VkPipelineDiscardRectangleStateCreateInfoEXT} instance allocated with {@link BufferUtils}. */
     public static VkPipelineDiscardRectangleStateCreateInfoEXT create() {
-        ByteBuffer container = BufferUtils.createByteBuffer(SIZEOF);
+        var container = BufferUtils.createByteBuffer(SIZEOF);
         return new VkPipelineDiscardRectangleStateCreateInfoEXT(memAddress(container), container);
     }
 
@@ -203,7 +196,7 @@ public class VkPipelineDiscardRectangleStateCreateInfoEXT extends Struct<VkPipel
      * @param capacity the buffer capacity
      */
     public static VkPipelineDiscardRectangleStateCreateInfoEXT.Buffer create(int capacity) {
-        ByteBuffer container = __create(capacity, SIZEOF);
+        var container = __create(capacity, SIZEOF);
         return new Buffer(memAddress(container), container, -1, 0, capacity, capacity);
     }
 
@@ -262,17 +255,17 @@ public class VkPipelineDiscardRectangleStateCreateInfoEXT extends Struct<VkPipel
 
     // -----------------------------------
 
-    /** Unsafe version of {@link #sType}. */
+    /** Unsafe version of {@link #sType() sType}. */
     public static int nsType(long struct) { return memGetInt(struct + VkPipelineDiscardRectangleStateCreateInfoEXT.STYPE); }
-    /** Unsafe version of {@link #pNext}. */
+    /** Unsafe version of {@link #pNext() pNext}. */
     public static long npNext(long struct) { return memGetAddress(struct + VkPipelineDiscardRectangleStateCreateInfoEXT.PNEXT); }
-    /** Unsafe version of {@link #flags}. */
+    /** Unsafe version of {@link #flags() flags}. */
     public static int nflags(long struct) { return memGetInt(struct + VkPipelineDiscardRectangleStateCreateInfoEXT.FLAGS); }
-    /** Unsafe version of {@link #discardRectangleMode}. */
+    /** Unsafe version of {@link #discardRectangleMode() discardRectangleMode}. */
     public static int ndiscardRectangleMode(long struct) { return memGetInt(struct + VkPipelineDiscardRectangleStateCreateInfoEXT.DISCARDRECTANGLEMODE); }
-    /** Unsafe version of {@link #discardRectangleCount}. */
+    /** Unsafe version of {@link #discardRectangleCount() discardRectangleCount}. */
     public static int ndiscardRectangleCount(long struct) { return memGetInt(struct + VkPipelineDiscardRectangleStateCreateInfoEXT.DISCARDRECTANGLECOUNT); }
-    /** Unsafe version of {@link #pDiscardRectangles}. */
+    /** Unsafe version of {@link #pDiscardRectangles() pDiscardRectangles}. */
     public static VkRect2D.@Nullable Buffer npDiscardRectangles(long struct) { return VkRect2D.createSafe(memGetAddress(struct + VkPipelineDiscardRectangleStateCreateInfoEXT.PDISCARDRECTANGLES), ndiscardRectangleCount(struct)); }
 
     /** Unsafe version of {@link #sType(int) sType}. */
@@ -286,7 +279,12 @@ public class VkPipelineDiscardRectangleStateCreateInfoEXT extends Struct<VkPipel
     /** Sets the specified value to the {@code discardRectangleCount} field of the specified {@code struct}. */
     public static void ndiscardRectangleCount(long struct, int value) { memPutInt(struct + VkPipelineDiscardRectangleStateCreateInfoEXT.DISCARDRECTANGLECOUNT, value); }
     /** Unsafe version of {@link #pDiscardRectangles(VkRect2D.Buffer) pDiscardRectangles}. */
-    public static void npDiscardRectangles(long struct, VkRect2D.@Nullable Buffer value) { memPutAddress(struct + VkPipelineDiscardRectangleStateCreateInfoEXT.PDISCARDRECTANGLES, memAddressSafe(value)); if (value != null) { ndiscardRectangleCount(struct, value.remaining()); } }
+    public static void npDiscardRectangles(long struct, VkRect2D.@Nullable Buffer value) {
+        memPutAddress(struct + VkPipelineDiscardRectangleStateCreateInfoEXT.PDISCARDRECTANGLES, memAddressSafe(value));
+        if (value != null) {
+            ndiscardRectangleCount(struct, value.remaining());
+        }
+    }
 
     // -----------------------------------
 
@@ -332,23 +330,17 @@ public class VkPipelineDiscardRectangleStateCreateInfoEXT extends Struct<VkPipel
         }
 
         /** @return the value of the {@code sType} field. */
-        @NativeType("VkStructureType")
-        public int sType() { return VkPipelineDiscardRectangleStateCreateInfoEXT.nsType(address()); }
+        public @NativeType("VkStructureType") int sType() { return VkPipelineDiscardRectangleStateCreateInfoEXT.nsType(address()); }
         /** @return the value of the {@code pNext} field. */
-        @NativeType("void const *")
-        public long pNext() { return VkPipelineDiscardRectangleStateCreateInfoEXT.npNext(address()); }
+        public @NativeType("void const *") long pNext() { return VkPipelineDiscardRectangleStateCreateInfoEXT.npNext(address()); }
         /** @return the value of the {@code flags} field. */
-        @NativeType("VkPipelineDiscardRectangleStateCreateFlagsEXT")
-        public int flags() { return VkPipelineDiscardRectangleStateCreateInfoEXT.nflags(address()); }
+        public @NativeType("VkPipelineDiscardRectangleStateCreateFlagsEXT") int flags() { return VkPipelineDiscardRectangleStateCreateInfoEXT.nflags(address()); }
         /** @return the value of the {@code discardRectangleMode} field. */
-        @NativeType("VkDiscardRectangleModeEXT")
-        public int discardRectangleMode() { return VkPipelineDiscardRectangleStateCreateInfoEXT.ndiscardRectangleMode(address()); }
+        public @NativeType("VkDiscardRectangleModeEXT") int discardRectangleMode() { return VkPipelineDiscardRectangleStateCreateInfoEXT.ndiscardRectangleMode(address()); }
         /** @return the value of the {@code discardRectangleCount} field. */
-        @NativeType("uint32_t")
-        public int discardRectangleCount() { return VkPipelineDiscardRectangleStateCreateInfoEXT.ndiscardRectangleCount(address()); }
+        public @NativeType("uint32_t") int discardRectangleCount() { return VkPipelineDiscardRectangleStateCreateInfoEXT.ndiscardRectangleCount(address()); }
         /** @return a {@link VkRect2D.Buffer} view of the struct array pointed to by the {@code pDiscardRectangles} field. */
-        @NativeType("VkRect2D const *")
-        public VkRect2D.@Nullable Buffer pDiscardRectangles() { return VkPipelineDiscardRectangleStateCreateInfoEXT.npDiscardRectangles(address()); }
+        public @NativeType("VkRect2D const *") VkRect2D.@Nullable Buffer pDiscardRectangles() { return VkPipelineDiscardRectangleStateCreateInfoEXT.npDiscardRectangles(address()); }
 
         /** Sets the specified value to the {@code sType} field. */
         public VkPipelineDiscardRectangleStateCreateInfoEXT.Buffer sType(@NativeType("VkStructureType") int value) { VkPipelineDiscardRectangleStateCreateInfoEXT.nsType(address(), value); return this; }

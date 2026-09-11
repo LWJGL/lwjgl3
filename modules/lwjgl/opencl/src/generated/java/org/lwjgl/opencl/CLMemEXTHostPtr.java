@@ -13,7 +13,6 @@ import org.lwjgl.*;
 import org.lwjgl.system.*;
 
 import static org.lwjgl.system.MemoryUtil.*;
-import static org.lwjgl.system.MemoryStack.*;
 
 /**
  * <pre>{@code
@@ -37,7 +36,7 @@ public class CLMemEXTHostPtr extends Struct<CLMemEXTHostPtr> implements NativeRe
         HOST_CACHE_POLICY;
 
     static {
-        Layout layout = __struct(
+        var layout = __struct(
             __member(4),
             __member(4)
         );
@@ -65,18 +64,17 @@ public class CLMemEXTHostPtr extends Struct<CLMemEXTHostPtr> implements NativeRe
      * <p>The created instance holds a strong reference to the container object.</p>
      */
     public CLMemEXTHostPtr(ByteBuffer container) {
-        super(memAddress(container), __checkContainer(container, SIZEOF));
+        __checkContainer(container, SIZEOF);
+        super(memAddress(container), container);
     }
 
     @Override
     public int sizeof() { return SIZEOF; }
 
     /** @return the value of the {@code allocation_type} field. */
-    @NativeType("cl_uint")
-    public int allocation_type() { return nallocation_type(address()); }
+    public @NativeType("cl_uint") int allocation_type() { return nallocation_type(address()); }
     /** @return the value of the {@code host_cache_policy} field. */
-    @NativeType("cl_uint")
-    public int host_cache_policy() { return nhost_cache_policy(address()); }
+    public @NativeType("cl_uint") int host_cache_policy() { return nhost_cache_policy(address()); }
 
     /** Sets the specified value to the {@code allocation_type} field. */
     public CLMemEXTHostPtr allocation_type(@NativeType("cl_uint") int value) { nallocation_type(address(), value); return this; }
@@ -90,7 +88,6 @@ public class CLMemEXTHostPtr extends Struct<CLMemEXTHostPtr> implements NativeRe
     ) {
         allocation_type(allocation_type);
         host_cache_policy(host_cache_policy);
-
         return this;
     }
 
@@ -120,7 +117,7 @@ public class CLMemEXTHostPtr extends Struct<CLMemEXTHostPtr> implements NativeRe
 
     /** Returns a new {@code CLMemEXTHostPtr} instance allocated with {@link BufferUtils}. */
     public static CLMemEXTHostPtr create() {
-        ByteBuffer container = BufferUtils.createByteBuffer(SIZEOF);
+        var container = BufferUtils.createByteBuffer(SIZEOF);
         return new CLMemEXTHostPtr(memAddress(container), container);
     }
 
@@ -158,7 +155,7 @@ public class CLMemEXTHostPtr extends Struct<CLMemEXTHostPtr> implements NativeRe
      * @param capacity the buffer capacity
      */
     public static CLMemEXTHostPtr.Buffer create(int capacity) {
-        ByteBuffer container = __create(capacity, SIZEOF);
+        var container = __create(capacity, SIZEOF);
         return new Buffer(memAddress(container), container, -1, 0, capacity, capacity);
     }
 
@@ -217,9 +214,9 @@ public class CLMemEXTHostPtr extends Struct<CLMemEXTHostPtr> implements NativeRe
 
     // -----------------------------------
 
-    /** Unsafe version of {@link #allocation_type}. */
+    /** Unsafe version of {@link #allocation_type() allocation_type}. */
     public static int nallocation_type(long struct) { return memGetInt(struct + CLMemEXTHostPtr.ALLOCATION_TYPE); }
-    /** Unsafe version of {@link #host_cache_policy}. */
+    /** Unsafe version of {@link #host_cache_policy() host_cache_policy}. */
     public static int nhost_cache_policy(long struct) { return memGetInt(struct + CLMemEXTHostPtr.HOST_CACHE_POLICY); }
 
     /** Unsafe version of {@link #allocation_type(int) allocation_type}. */
@@ -271,11 +268,9 @@ public class CLMemEXTHostPtr extends Struct<CLMemEXTHostPtr> implements NativeRe
         }
 
         /** @return the value of the {@code allocation_type} field. */
-        @NativeType("cl_uint")
-        public int allocation_type() { return CLMemEXTHostPtr.nallocation_type(address()); }
+        public @NativeType("cl_uint") int allocation_type() { return CLMemEXTHostPtr.nallocation_type(address()); }
         /** @return the value of the {@code host_cache_policy} field. */
-        @NativeType("cl_uint")
-        public int host_cache_policy() { return CLMemEXTHostPtr.nhost_cache_policy(address()); }
+        public @NativeType("cl_uint") int host_cache_policy() { return CLMemEXTHostPtr.nhost_cache_policy(address()); }
 
         /** Sets the specified value to the {@code allocation_type} field. */
         public CLMemEXTHostPtr.Buffer allocation_type(@NativeType("cl_uint") int value) { CLMemEXTHostPtr.nallocation_type(address(), value); return this; }

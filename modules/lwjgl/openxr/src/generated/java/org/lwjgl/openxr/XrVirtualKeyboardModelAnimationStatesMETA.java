@@ -13,7 +13,6 @@ import org.lwjgl.*;
 import org.lwjgl.system.*;
 
 import static org.lwjgl.system.MemoryUtil.*;
-import static org.lwjgl.system.MemoryStack.*;
 
 /**
  * <pre><code>
@@ -42,7 +41,7 @@ public class XrVirtualKeyboardModelAnimationStatesMETA extends Struct<XrVirtualK
         STATES;
 
     static {
-        Layout layout = __struct(
+        var layout = __struct(
             __member(4),
             __member(POINTER_SIZE),
             __member(4),
@@ -76,27 +75,23 @@ public class XrVirtualKeyboardModelAnimationStatesMETA extends Struct<XrVirtualK
      * <p>The created instance holds a strong reference to the container object.</p>
      */
     public XrVirtualKeyboardModelAnimationStatesMETA(ByteBuffer container) {
-        super(memAddress(container), __checkContainer(container, SIZEOF));
+        __checkContainer(container, SIZEOF);
+        super(memAddress(container), container);
     }
 
     @Override
     public int sizeof() { return SIZEOF; }
 
     /** @return the value of the {@code type} field. */
-    @NativeType("XrStructureType")
-    public int type() { return ntype(address()); }
+    public @NativeType("XrStructureType") int type() { return ntype(address()); }
     /** @return the value of the {@code next} field. */
-    @NativeType("void *")
-    public long next() { return nnext(address()); }
+    public @NativeType("void *") long next() { return nnext(address()); }
     /** @return the value of the {@code stateCapacityInput} field. */
-    @NativeType("uint32_t")
-    public int stateCapacityInput() { return nstateCapacityInput(address()); }
+    public @NativeType("uint32_t") int stateCapacityInput() { return nstateCapacityInput(address()); }
     /** @return the value of the {@code stateCountOutput} field. */
-    @NativeType("uint32_t")
-    public int stateCountOutput() { return nstateCountOutput(address()); }
+    public @NativeType("uint32_t") int stateCountOutput() { return nstateCountOutput(address()); }
     /** @return a {@link XrVirtualKeyboardAnimationStateMETA.Buffer} view of the struct array pointed to by the {@code states} field. */
-    @NativeType("XrVirtualKeyboardAnimationStateMETA *")
-    public XrVirtualKeyboardAnimationStateMETA.@Nullable Buffer states() { return nstates(address()); }
+    public @NativeType("XrVirtualKeyboardAnimationStateMETA *") XrVirtualKeyboardAnimationStateMETA.@Nullable Buffer states() { return nstates(address()); }
 
     /** Sets the specified value to the {@code type} field. */
     public XrVirtualKeyboardModelAnimationStatesMETA type(@NativeType("XrStructureType") int value) { ntype(address(), value); return this; }
@@ -124,7 +119,6 @@ public class XrVirtualKeyboardModelAnimationStatesMETA extends Struct<XrVirtualK
         stateCapacityInput(stateCapacityInput);
         stateCountOutput(stateCountOutput);
         states(states);
-
         return this;
     }
 
@@ -154,7 +148,7 @@ public class XrVirtualKeyboardModelAnimationStatesMETA extends Struct<XrVirtualK
 
     /** Returns a new {@code XrVirtualKeyboardModelAnimationStatesMETA} instance allocated with {@link BufferUtils}. */
     public static XrVirtualKeyboardModelAnimationStatesMETA create() {
-        ByteBuffer container = BufferUtils.createByteBuffer(SIZEOF);
+        var container = BufferUtils.createByteBuffer(SIZEOF);
         return new XrVirtualKeyboardModelAnimationStatesMETA(memAddress(container), container);
     }
 
@@ -192,7 +186,7 @@ public class XrVirtualKeyboardModelAnimationStatesMETA extends Struct<XrVirtualK
      * @param capacity the buffer capacity
      */
     public static XrVirtualKeyboardModelAnimationStatesMETA.Buffer create(int capacity) {
-        ByteBuffer container = __create(capacity, SIZEOF);
+        var container = __create(capacity, SIZEOF);
         return new Buffer(memAddress(container), container, -1, 0, capacity, capacity);
     }
 
@@ -251,15 +245,15 @@ public class XrVirtualKeyboardModelAnimationStatesMETA extends Struct<XrVirtualK
 
     // -----------------------------------
 
-    /** Unsafe version of {@link #type}. */
+    /** Unsafe version of {@link #type() type}. */
     public static int ntype(long struct) { return memGetInt(struct + XrVirtualKeyboardModelAnimationStatesMETA.TYPE); }
-    /** Unsafe version of {@link #next}. */
+    /** Unsafe version of {@link #next() next}. */
     public static long nnext(long struct) { return memGetAddress(struct + XrVirtualKeyboardModelAnimationStatesMETA.NEXT); }
-    /** Unsafe version of {@link #stateCapacityInput}. */
+    /** Unsafe version of {@link #stateCapacityInput() stateCapacityInput}. */
     public static int nstateCapacityInput(long struct) { return memGetInt(struct + XrVirtualKeyboardModelAnimationStatesMETA.STATECAPACITYINPUT); }
-    /** Unsafe version of {@link #stateCountOutput}. */
+    /** Unsafe version of {@link #stateCountOutput() stateCountOutput}. */
     public static int nstateCountOutput(long struct) { return memGetInt(struct + XrVirtualKeyboardModelAnimationStatesMETA.STATECOUNTOUTPUT); }
-    /** Unsafe version of {@link #states}. */
+    /** Unsafe version of {@link #states() states}. */
     public static XrVirtualKeyboardAnimationStateMETA.@Nullable Buffer nstates(long struct) { return XrVirtualKeyboardAnimationStateMETA.createSafe(memGetAddress(struct + XrVirtualKeyboardModelAnimationStatesMETA.STATES), nstateCapacityInput(struct)); }
 
     /** Unsafe version of {@link #type(int) type}. */
@@ -271,7 +265,12 @@ public class XrVirtualKeyboardModelAnimationStatesMETA extends Struct<XrVirtualK
     /** Unsafe version of {@link #stateCountOutput(int) stateCountOutput}. */
     public static void nstateCountOutput(long struct, int value) { memPutInt(struct + XrVirtualKeyboardModelAnimationStatesMETA.STATECOUNTOUTPUT, value); }
     /** Unsafe version of {@link #states(XrVirtualKeyboardAnimationStateMETA.Buffer) states}. */
-    public static void nstates(long struct, XrVirtualKeyboardAnimationStateMETA.@Nullable Buffer value) { memPutAddress(struct + XrVirtualKeyboardModelAnimationStatesMETA.STATES, memAddressSafe(value)); if (value != null) { nstateCapacityInput(struct, value.remaining()); } }
+    public static void nstates(long struct, XrVirtualKeyboardAnimationStateMETA.@Nullable Buffer value) {
+        memPutAddress(struct + XrVirtualKeyboardModelAnimationStatesMETA.STATES, memAddressSafe(value));
+        if (value != null) {
+            nstateCapacityInput(struct, value.remaining());
+        }
+    }
 
     // -----------------------------------
 
@@ -317,20 +316,15 @@ public class XrVirtualKeyboardModelAnimationStatesMETA extends Struct<XrVirtualK
         }
 
         /** @return the value of the {@code type} field. */
-        @NativeType("XrStructureType")
-        public int type() { return XrVirtualKeyboardModelAnimationStatesMETA.ntype(address()); }
+        public @NativeType("XrStructureType") int type() { return XrVirtualKeyboardModelAnimationStatesMETA.ntype(address()); }
         /** @return the value of the {@code next} field. */
-        @NativeType("void *")
-        public long next() { return XrVirtualKeyboardModelAnimationStatesMETA.nnext(address()); }
+        public @NativeType("void *") long next() { return XrVirtualKeyboardModelAnimationStatesMETA.nnext(address()); }
         /** @return the value of the {@code stateCapacityInput} field. */
-        @NativeType("uint32_t")
-        public int stateCapacityInput() { return XrVirtualKeyboardModelAnimationStatesMETA.nstateCapacityInput(address()); }
+        public @NativeType("uint32_t") int stateCapacityInput() { return XrVirtualKeyboardModelAnimationStatesMETA.nstateCapacityInput(address()); }
         /** @return the value of the {@code stateCountOutput} field. */
-        @NativeType("uint32_t")
-        public int stateCountOutput() { return XrVirtualKeyboardModelAnimationStatesMETA.nstateCountOutput(address()); }
+        public @NativeType("uint32_t") int stateCountOutput() { return XrVirtualKeyboardModelAnimationStatesMETA.nstateCountOutput(address()); }
         /** @return a {@link XrVirtualKeyboardAnimationStateMETA.Buffer} view of the struct array pointed to by the {@code states} field. */
-        @NativeType("XrVirtualKeyboardAnimationStateMETA *")
-        public XrVirtualKeyboardAnimationStateMETA.@Nullable Buffer states() { return XrVirtualKeyboardModelAnimationStatesMETA.nstates(address()); }
+        public @NativeType("XrVirtualKeyboardAnimationStateMETA *") XrVirtualKeyboardAnimationStateMETA.@Nullable Buffer states() { return XrVirtualKeyboardModelAnimationStatesMETA.nstates(address()); }
 
         /** Sets the specified value to the {@code type} field. */
         public XrVirtualKeyboardModelAnimationStatesMETA.Buffer type(@NativeType("XrStructureType") int value) { XrVirtualKeyboardModelAnimationStatesMETA.ntype(address(), value); return this; }

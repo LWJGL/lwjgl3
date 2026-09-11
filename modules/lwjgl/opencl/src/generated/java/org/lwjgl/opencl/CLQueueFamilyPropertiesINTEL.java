@@ -13,7 +13,6 @@ import org.lwjgl.*;
 import org.lwjgl.system.*;
 
 import static org.lwjgl.system.MemoryUtil.*;
-import static org.lwjgl.system.MemoryStack.*;
 
 /**
  * <pre>{@code
@@ -41,7 +40,7 @@ public class CLQueueFamilyPropertiesINTEL extends Struct<CLQueueFamilyProperties
         NAME;
 
     static {
-        Layout layout = __struct(
+        var layout = __struct(
             __member(8),
             __member(8),
             __member(4),
@@ -73,27 +72,23 @@ public class CLQueueFamilyPropertiesINTEL extends Struct<CLQueueFamilyProperties
      * <p>The created instance holds a strong reference to the container object.</p>
      */
     public CLQueueFamilyPropertiesINTEL(ByteBuffer container) {
-        super(memAddress(container), __checkContainer(container, SIZEOF));
+        __checkContainer(container, SIZEOF);
+        super(memAddress(container), container);
     }
 
     @Override
     public int sizeof() { return SIZEOF; }
 
     /** @return the value of the {@code properties} field. */
-    @NativeType("cl_command_queue_properties")
-    public long properties() { return nproperties(address()); }
+    public @NativeType("cl_command_queue_properties") long properties() { return nproperties(address()); }
     /** @return the value of the {@code capabilities} field. */
-    @NativeType("cl_command_queue_capabilities_intel")
-    public long capabilities() { return ncapabilities(address()); }
+    public @NativeType("cl_command_queue_capabilities_intel") long capabilities() { return ncapabilities(address()); }
     /** @return the value of the {@code count} field. */
-    @NativeType("cl_uint")
-    public int count() { return ncount(address()); }
+    public @NativeType("cl_uint") int count() { return ncount(address()); }
     /** @return a {@link ByteBuffer} view of the {@code name} field. */
-    @NativeType("char[64]")
-    public ByteBuffer name() { return nname(address()); }
+    public @NativeType("char[64]") ByteBuffer name() { return nname(address()); }
     /** @return the null-terminated string stored in the {@code name} field. */
-    @NativeType("char[64]")
-    public String nameString() { return nnameString(address()); }
+    public @NativeType("char[64]") String nameString() { return nnameString(address()); }
 
     // -----------------------------------
 
@@ -109,7 +104,7 @@ public class CLQueueFamilyPropertiesINTEL extends Struct<CLQueueFamilyProperties
 
     /** Returns a new {@code CLQueueFamilyPropertiesINTEL} instance allocated with {@link BufferUtils}. */
     public static CLQueueFamilyPropertiesINTEL create() {
-        ByteBuffer container = BufferUtils.createByteBuffer(SIZEOF);
+        var container = BufferUtils.createByteBuffer(SIZEOF);
         return new CLQueueFamilyPropertiesINTEL(memAddress(container), container);
     }
 
@@ -147,7 +142,7 @@ public class CLQueueFamilyPropertiesINTEL extends Struct<CLQueueFamilyProperties
      * @param capacity the buffer capacity
      */
     public static CLQueueFamilyPropertiesINTEL.Buffer create(int capacity) {
-        ByteBuffer container = __create(capacity, SIZEOF);
+        var container = __create(capacity, SIZEOF);
         return new Buffer(memAddress(container), container, -1, 0, capacity, capacity);
     }
 
@@ -206,15 +201,15 @@ public class CLQueueFamilyPropertiesINTEL extends Struct<CLQueueFamilyProperties
 
     // -----------------------------------
 
-    /** Unsafe version of {@link #properties}. */
+    /** Unsafe version of {@link #properties() properties}. */
     public static long nproperties(long struct) { return memGetLong(struct + CLQueueFamilyPropertiesINTEL.PROPERTIES); }
-    /** Unsafe version of {@link #capabilities}. */
+    /** Unsafe version of {@link #capabilities() capabilities}. */
     public static long ncapabilities(long struct) { return memGetLong(struct + CLQueueFamilyPropertiesINTEL.CAPABILITIES); }
-    /** Unsafe version of {@link #count}. */
+    /** Unsafe version of {@link #count() count}. */
     public static int ncount(long struct) { return memGetInt(struct + CLQueueFamilyPropertiesINTEL.COUNT); }
-    /** Unsafe version of {@link #name}. */
+    /** Unsafe version of {@link #name() name}. */
     public static ByteBuffer nname(long struct) { return memByteBuffer(struct + CLQueueFamilyPropertiesINTEL.NAME, 64); }
-    /** Unsafe version of {@link #nameString}. */
+    /** Unsafe version of {@link #nameString() nameString}. */
     public static String nnameString(long struct) { return memASCII(struct + CLQueueFamilyPropertiesINTEL.NAME); }
 
     // -----------------------------------
@@ -261,20 +256,15 @@ public class CLQueueFamilyPropertiesINTEL extends Struct<CLQueueFamilyProperties
         }
 
         /** @return the value of the {@code properties} field. */
-        @NativeType("cl_command_queue_properties")
-        public long properties() { return CLQueueFamilyPropertiesINTEL.nproperties(address()); }
+        public @NativeType("cl_command_queue_properties") long properties() { return CLQueueFamilyPropertiesINTEL.nproperties(address()); }
         /** @return the value of the {@code capabilities} field. */
-        @NativeType("cl_command_queue_capabilities_intel")
-        public long capabilities() { return CLQueueFamilyPropertiesINTEL.ncapabilities(address()); }
+        public @NativeType("cl_command_queue_capabilities_intel") long capabilities() { return CLQueueFamilyPropertiesINTEL.ncapabilities(address()); }
         /** @return the value of the {@code count} field. */
-        @NativeType("cl_uint")
-        public int count() { return CLQueueFamilyPropertiesINTEL.ncount(address()); }
+        public @NativeType("cl_uint") int count() { return CLQueueFamilyPropertiesINTEL.ncount(address()); }
         /** @return a {@link ByteBuffer} view of the {@code name} field. */
-        @NativeType("char[64]")
-        public ByteBuffer name() { return CLQueueFamilyPropertiesINTEL.nname(address()); }
+        public @NativeType("char[64]") ByteBuffer name() { return CLQueueFamilyPropertiesINTEL.nname(address()); }
         /** @return the null-terminated string stored in the {@code name} field. */
-        @NativeType("char[64]")
-        public String nameString() { return CLQueueFamilyPropertiesINTEL.nnameString(address()); }
+        public @NativeType("char[64]") String nameString() { return CLQueueFamilyPropertiesINTEL.nnameString(address()); }
 
     }
 

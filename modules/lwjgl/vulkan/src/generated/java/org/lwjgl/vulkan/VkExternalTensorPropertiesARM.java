@@ -13,7 +13,6 @@ import org.lwjgl.*;
 import org.lwjgl.system.*;
 
 import static org.lwjgl.system.MemoryUtil.*;
-import static org.lwjgl.system.MemoryStack.*;
 
 /**
  * <pre><code>
@@ -40,7 +39,7 @@ public class VkExternalTensorPropertiesARM extends Struct<VkExternalTensorProper
     static {
         VkExternalMemoryProperties.createSafe(NULL);
 
-        Layout layout = __struct(
+        var layout = __struct(
             __member(4),
             __member(POINTER_SIZE),
             __member(VkExternalMemoryProperties.SIZEOF, VkExternalMemoryProperties.ALIGNOF)
@@ -70,18 +69,17 @@ public class VkExternalTensorPropertiesARM extends Struct<VkExternalTensorProper
      * <p>The created instance holds a strong reference to the container object.</p>
      */
     public VkExternalTensorPropertiesARM(ByteBuffer container) {
-        super(memAddress(container), __checkContainer(container, SIZEOF));
+        __checkContainer(container, SIZEOF);
+        super(memAddress(container), container);
     }
 
     @Override
     public int sizeof() { return SIZEOF; }
 
     /** @return the value of the {@code sType} field. */
-    @NativeType("VkStructureType")
-    public int sType() { return nsType(address()); }
+    public @NativeType("VkStructureType") int sType() { return nsType(address()); }
     /** @return the value of the {@code pNext} field. */
-    @NativeType("void const *")
-    public long pNext() { return npNext(address()); }
+    public @NativeType("void const *") long pNext() { return npNext(address()); }
     /** @return a {@link VkExternalMemoryProperties} view of the {@code externalMemoryProperties} field. */
     public VkExternalMemoryProperties externalMemoryProperties() { return nexternalMemoryProperties(address()); }
 
@@ -103,7 +101,6 @@ public class VkExternalTensorPropertiesARM extends Struct<VkExternalTensorProper
         sType(sType);
         pNext(pNext);
         externalMemoryProperties(externalMemoryProperties);
-
         return this;
     }
 
@@ -133,7 +130,7 @@ public class VkExternalTensorPropertiesARM extends Struct<VkExternalTensorProper
 
     /** Returns a new {@code VkExternalTensorPropertiesARM} instance allocated with {@link BufferUtils}. */
     public static VkExternalTensorPropertiesARM create() {
-        ByteBuffer container = BufferUtils.createByteBuffer(SIZEOF);
+        var container = BufferUtils.createByteBuffer(SIZEOF);
         return new VkExternalTensorPropertiesARM(memAddress(container), container);
     }
 
@@ -171,7 +168,7 @@ public class VkExternalTensorPropertiesARM extends Struct<VkExternalTensorProper
      * @param capacity the buffer capacity
      */
     public static VkExternalTensorPropertiesARM.Buffer create(int capacity) {
-        ByteBuffer container = __create(capacity, SIZEOF);
+        var container = __create(capacity, SIZEOF);
         return new Buffer(memAddress(container), container, -1, 0, capacity, capacity);
     }
 
@@ -230,11 +227,11 @@ public class VkExternalTensorPropertiesARM extends Struct<VkExternalTensorProper
 
     // -----------------------------------
 
-    /** Unsafe version of {@link #sType}. */
+    /** Unsafe version of {@link #sType() sType}. */
     public static int nsType(long struct) { return memGetInt(struct + VkExternalTensorPropertiesARM.STYPE); }
-    /** Unsafe version of {@link #pNext}. */
+    /** Unsafe version of {@link #pNext() pNext}. */
     public static long npNext(long struct) { return memGetAddress(struct + VkExternalTensorPropertiesARM.PNEXT); }
-    /** Unsafe version of {@link #externalMemoryProperties}. */
+    /** Unsafe version of {@link #externalMemoryProperties() externalMemoryProperties}. */
     public static VkExternalMemoryProperties nexternalMemoryProperties(long struct) { return VkExternalMemoryProperties.create(struct + VkExternalTensorPropertiesARM.EXTERNALMEMORYPROPERTIES); }
 
     /** Unsafe version of {@link #sType(int) sType}. */
@@ -288,11 +285,9 @@ public class VkExternalTensorPropertiesARM extends Struct<VkExternalTensorProper
         }
 
         /** @return the value of the {@code sType} field. */
-        @NativeType("VkStructureType")
-        public int sType() { return VkExternalTensorPropertiesARM.nsType(address()); }
+        public @NativeType("VkStructureType") int sType() { return VkExternalTensorPropertiesARM.nsType(address()); }
         /** @return the value of the {@code pNext} field. */
-        @NativeType("void const *")
-        public long pNext() { return VkExternalTensorPropertiesARM.npNext(address()); }
+        public @NativeType("void const *") long pNext() { return VkExternalTensorPropertiesARM.npNext(address()); }
         /** @return a {@link VkExternalMemoryProperties} view of the {@code externalMemoryProperties} field. */
         public VkExternalMemoryProperties externalMemoryProperties() { return VkExternalTensorPropertiesARM.nexternalMemoryProperties(address()); }
 

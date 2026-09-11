@@ -13,7 +13,6 @@ import org.lwjgl.*;
 import org.lwjgl.system.*;
 
 import static org.lwjgl.system.MemoryUtil.*;
-import static org.lwjgl.system.MemoryStack.*;
 
 /**
  * <pre>{@code
@@ -49,7 +48,7 @@ public class spng_chrm_int extends Struct<spng_chrm_int> implements NativeResour
         BLUE_Y;
 
     static {
-        Layout layout = __struct(
+        var layout = __struct(
             __member(4),
             __member(4),
             __member(4),
@@ -89,36 +88,29 @@ public class spng_chrm_int extends Struct<spng_chrm_int> implements NativeResour
      * <p>The created instance holds a strong reference to the container object.</p>
      */
     public spng_chrm_int(ByteBuffer container) {
-        super(memAddress(container), __checkContainer(container, SIZEOF));
+        __checkContainer(container, SIZEOF);
+        super(memAddress(container), container);
     }
 
     @Override
     public int sizeof() { return SIZEOF; }
 
     /** @return the value of the {@code white_point_x} field. */
-    @NativeType("uint32_t")
-    public int white_point_x() { return nwhite_point_x(address()); }
+    public @NativeType("uint32_t") int white_point_x() { return nwhite_point_x(address()); }
     /** @return the value of the {@code white_point_y} field. */
-    @NativeType("uint32_t")
-    public int white_point_y() { return nwhite_point_y(address()); }
+    public @NativeType("uint32_t") int white_point_y() { return nwhite_point_y(address()); }
     /** @return the value of the {@code red_x} field. */
-    @NativeType("uint32_t")
-    public int red_x() { return nred_x(address()); }
+    public @NativeType("uint32_t") int red_x() { return nred_x(address()); }
     /** @return the value of the {@code red_y} field. */
-    @NativeType("uint32_t")
-    public int red_y() { return nred_y(address()); }
+    public @NativeType("uint32_t") int red_y() { return nred_y(address()); }
     /** @return the value of the {@code green_x} field. */
-    @NativeType("uint32_t")
-    public int green_x() { return ngreen_x(address()); }
+    public @NativeType("uint32_t") int green_x() { return ngreen_x(address()); }
     /** @return the value of the {@code green_y} field. */
-    @NativeType("uint32_t")
-    public int green_y() { return ngreen_y(address()); }
+    public @NativeType("uint32_t") int green_y() { return ngreen_y(address()); }
     /** @return the value of the {@code blue_x} field. */
-    @NativeType("uint32_t")
-    public int blue_x() { return nblue_x(address()); }
+    public @NativeType("uint32_t") int blue_x() { return nblue_x(address()); }
     /** @return the value of the {@code blue_y} field. */
-    @NativeType("uint32_t")
-    public int blue_y() { return nblue_y(address()); }
+    public @NativeType("uint32_t") int blue_y() { return nblue_y(address()); }
 
     /** Sets the specified value to the {@code white_point_x} field. */
     public spng_chrm_int white_point_x(@NativeType("uint32_t") int value) { nwhite_point_x(address(), value); return this; }
@@ -156,7 +148,6 @@ public class spng_chrm_int extends Struct<spng_chrm_int> implements NativeResour
         green_y(green_y);
         blue_x(blue_x);
         blue_y(blue_y);
-
         return this;
     }
 
@@ -186,7 +177,7 @@ public class spng_chrm_int extends Struct<spng_chrm_int> implements NativeResour
 
     /** Returns a new {@code spng_chrm_int} instance allocated with {@link BufferUtils}. */
     public static spng_chrm_int create() {
-        ByteBuffer container = BufferUtils.createByteBuffer(SIZEOF);
+        var container = BufferUtils.createByteBuffer(SIZEOF);
         return new spng_chrm_int(memAddress(container), container);
     }
 
@@ -224,7 +215,7 @@ public class spng_chrm_int extends Struct<spng_chrm_int> implements NativeResour
      * @param capacity the buffer capacity
      */
     public static spng_chrm_int.Buffer create(int capacity) {
-        ByteBuffer container = __create(capacity, SIZEOF);
+        var container = __create(capacity, SIZEOF);
         return new Buffer(memAddress(container), container, -1, 0, capacity, capacity);
     }
 
@@ -283,21 +274,21 @@ public class spng_chrm_int extends Struct<spng_chrm_int> implements NativeResour
 
     // -----------------------------------
 
-    /** Unsafe version of {@link #white_point_x}. */
+    /** Unsafe version of {@link #white_point_x() white_point_x}. */
     public static int nwhite_point_x(long struct) { return memGetInt(struct + spng_chrm_int.WHITE_POINT_X); }
-    /** Unsafe version of {@link #white_point_y}. */
+    /** Unsafe version of {@link #white_point_y() white_point_y}. */
     public static int nwhite_point_y(long struct) { return memGetInt(struct + spng_chrm_int.WHITE_POINT_Y); }
-    /** Unsafe version of {@link #red_x}. */
+    /** Unsafe version of {@link #red_x() red_x}. */
     public static int nred_x(long struct) { return memGetInt(struct + spng_chrm_int.RED_X); }
-    /** Unsafe version of {@link #red_y}. */
+    /** Unsafe version of {@link #red_y() red_y}. */
     public static int nred_y(long struct) { return memGetInt(struct + spng_chrm_int.RED_Y); }
-    /** Unsafe version of {@link #green_x}. */
+    /** Unsafe version of {@link #green_x() green_x}. */
     public static int ngreen_x(long struct) { return memGetInt(struct + spng_chrm_int.GREEN_X); }
-    /** Unsafe version of {@link #green_y}. */
+    /** Unsafe version of {@link #green_y() green_y}. */
     public static int ngreen_y(long struct) { return memGetInt(struct + spng_chrm_int.GREEN_Y); }
-    /** Unsafe version of {@link #blue_x}. */
+    /** Unsafe version of {@link #blue_x() blue_x}. */
     public static int nblue_x(long struct) { return memGetInt(struct + spng_chrm_int.BLUE_X); }
-    /** Unsafe version of {@link #blue_y}. */
+    /** Unsafe version of {@link #blue_y() blue_y}. */
     public static int nblue_y(long struct) { return memGetInt(struct + spng_chrm_int.BLUE_Y); }
 
     /** Unsafe version of {@link #white_point_x(int) white_point_x}. */
@@ -361,29 +352,21 @@ public class spng_chrm_int extends Struct<spng_chrm_int> implements NativeResour
         }
 
         /** @return the value of the {@code white_point_x} field. */
-        @NativeType("uint32_t")
-        public int white_point_x() { return spng_chrm_int.nwhite_point_x(address()); }
+        public @NativeType("uint32_t") int white_point_x() { return spng_chrm_int.nwhite_point_x(address()); }
         /** @return the value of the {@code white_point_y} field. */
-        @NativeType("uint32_t")
-        public int white_point_y() { return spng_chrm_int.nwhite_point_y(address()); }
+        public @NativeType("uint32_t") int white_point_y() { return spng_chrm_int.nwhite_point_y(address()); }
         /** @return the value of the {@code red_x} field. */
-        @NativeType("uint32_t")
-        public int red_x() { return spng_chrm_int.nred_x(address()); }
+        public @NativeType("uint32_t") int red_x() { return spng_chrm_int.nred_x(address()); }
         /** @return the value of the {@code red_y} field. */
-        @NativeType("uint32_t")
-        public int red_y() { return spng_chrm_int.nred_y(address()); }
+        public @NativeType("uint32_t") int red_y() { return spng_chrm_int.nred_y(address()); }
         /** @return the value of the {@code green_x} field. */
-        @NativeType("uint32_t")
-        public int green_x() { return spng_chrm_int.ngreen_x(address()); }
+        public @NativeType("uint32_t") int green_x() { return spng_chrm_int.ngreen_x(address()); }
         /** @return the value of the {@code green_y} field. */
-        @NativeType("uint32_t")
-        public int green_y() { return spng_chrm_int.ngreen_y(address()); }
+        public @NativeType("uint32_t") int green_y() { return spng_chrm_int.ngreen_y(address()); }
         /** @return the value of the {@code blue_x} field. */
-        @NativeType("uint32_t")
-        public int blue_x() { return spng_chrm_int.nblue_x(address()); }
+        public @NativeType("uint32_t") int blue_x() { return spng_chrm_int.nblue_x(address()); }
         /** @return the value of the {@code blue_y} field. */
-        @NativeType("uint32_t")
-        public int blue_y() { return spng_chrm_int.nblue_y(address()); }
+        public @NativeType("uint32_t") int blue_y() { return spng_chrm_int.nblue_y(address()); }
 
         /** Sets the specified value to the {@code white_point_x} field. */
         public spng_chrm_int.Buffer white_point_x(@NativeType("uint32_t") int value) { spng_chrm_int.nwhite_point_x(address(), value); return this; }

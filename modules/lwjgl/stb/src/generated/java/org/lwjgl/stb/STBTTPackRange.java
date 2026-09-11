@@ -14,7 +14,6 @@ import org.lwjgl.system.*;
 
 import static org.lwjgl.system.Checks.*;
 import static org.lwjgl.system.MemoryUtil.*;
-import static org.lwjgl.system.MemoryStack.*;
 
 /**
  * <pre><code>
@@ -48,7 +47,7 @@ public class STBTTPackRange extends Struct<STBTTPackRange> implements NativeReso
         V_OVERSAMPLE;
 
     static {
-        Layout layout = __struct(
+        var layout = __struct(
             __member(4),
             __member(4),
             __member(POINTER_SIZE),
@@ -86,7 +85,8 @@ public class STBTTPackRange extends Struct<STBTTPackRange> implements NativeReso
      * <p>The created instance holds a strong reference to the container object.</p>
      */
     public STBTTPackRange(ByteBuffer container) {
-        super(memAddress(container), __checkContainer(container, SIZEOF));
+        __checkContainer(container, SIZEOF);
+        super(memAddress(container), container);
     }
 
     @Override
@@ -97,19 +97,15 @@ public class STBTTPackRange extends Struct<STBTTPackRange> implements NativeReso
     /** @return the value of the {@code first_unicode_codepoint_in_range} field. */
     public int first_unicode_codepoint_in_range() { return nfirst_unicode_codepoint_in_range(address()); }
     /** @return a {@link IntBuffer} view of the data pointed to by the {@code array_of_unicode_codepoints} field. */
-    @NativeType("int *")
-    public @Nullable IntBuffer array_of_unicode_codepoints() { return narray_of_unicode_codepoints(address()); }
+    public @Nullable @NativeType("int *") IntBuffer array_of_unicode_codepoints() { return narray_of_unicode_codepoints(address()); }
     /** @return the value of the {@code num_chars} field. */
     public int num_chars() { return nnum_chars(address()); }
     /** @return a {@link STBTTPackedchar.Buffer} view of the struct array pointed to by the {@code chardata_for_range} field. */
-    @NativeType("stbtt_packedchar *")
-    public STBTTPackedchar.Buffer chardata_for_range() { return nchardata_for_range(address()); }
+    public @NativeType("stbtt_packedchar *") STBTTPackedchar.Buffer chardata_for_range() { return nchardata_for_range(address()); }
     /** @return the value of the {@code h_oversample} field. */
-    @NativeType("unsigned char")
-    public byte h_oversample() { return nh_oversample(address()); }
+    public @NativeType("unsigned char") byte h_oversample() { return nh_oversample(address()); }
     /** @return the value of the {@code v_oversample} field. */
-    @NativeType("unsigned char")
-    public byte v_oversample() { return nv_oversample(address()); }
+    public @NativeType("unsigned char") byte v_oversample() { return nv_oversample(address()); }
 
     /** Sets the specified value to the {@code font_size} field. */
     public STBTTPackRange font_size(float value) { nfont_size(address(), value); return this; }
@@ -143,7 +139,6 @@ public class STBTTPackRange extends Struct<STBTTPackRange> implements NativeReso
         chardata_for_range(chardata_for_range);
         h_oversample(h_oversample);
         v_oversample(v_oversample);
-
         return this;
     }
 
@@ -173,7 +168,7 @@ public class STBTTPackRange extends Struct<STBTTPackRange> implements NativeReso
 
     /** Returns a new {@code STBTTPackRange} instance allocated with {@link BufferUtils}. */
     public static STBTTPackRange create() {
-        ByteBuffer container = BufferUtils.createByteBuffer(SIZEOF);
+        var container = BufferUtils.createByteBuffer(SIZEOF);
         return new STBTTPackRange(memAddress(container), container);
     }
 
@@ -211,7 +206,7 @@ public class STBTTPackRange extends Struct<STBTTPackRange> implements NativeReso
      * @param capacity the buffer capacity
      */
     public static STBTTPackRange.Buffer create(int capacity) {
-        ByteBuffer container = __create(capacity, SIZEOF);
+        var container = __create(capacity, SIZEOF);
         return new Buffer(memAddress(container), container, -1, 0, capacity, capacity);
     }
 
@@ -270,19 +265,19 @@ public class STBTTPackRange extends Struct<STBTTPackRange> implements NativeReso
 
     // -----------------------------------
 
-    /** Unsafe version of {@link #font_size}. */
+    /** Unsafe version of {@link #font_size() font_size}. */
     public static float nfont_size(long struct) { return memGetFloat(struct + STBTTPackRange.FONT_SIZE); }
-    /** Unsafe version of {@link #first_unicode_codepoint_in_range}. */
+    /** Unsafe version of {@link #first_unicode_codepoint_in_range() first_unicode_codepoint_in_range}. */
     public static int nfirst_unicode_codepoint_in_range(long struct) { return memGetInt(struct + STBTTPackRange.FIRST_UNICODE_CODEPOINT_IN_RANGE); }
     /** Unsafe version of {@link #array_of_unicode_codepoints() array_of_unicode_codepoints}. */
     public static @Nullable IntBuffer narray_of_unicode_codepoints(long struct) { return memIntBufferSafe(memGetAddress(struct + STBTTPackRange.ARRAY_OF_UNICODE_CODEPOINTS), nnum_chars(struct)); }
-    /** Unsafe version of {@link #num_chars}. */
+    /** Unsafe version of {@link #num_chars() num_chars}. */
     public static int nnum_chars(long struct) { return memGetInt(struct + STBTTPackRange.NUM_CHARS); }
-    /** Unsafe version of {@link #chardata_for_range}. */
+    /** Unsafe version of {@link #chardata_for_range() chardata_for_range}. */
     public static STBTTPackedchar.Buffer nchardata_for_range(long struct) { return STBTTPackedchar.create(memGetAddress(struct + STBTTPackRange.CHARDATA_FOR_RANGE), nnum_chars(struct)); }
-    /** Unsafe version of {@link #h_oversample}. */
+    /** Unsafe version of {@link #h_oversample() h_oversample}. */
     public static byte nh_oversample(long struct) { return memGetByte(struct + STBTTPackRange.H_OVERSAMPLE); }
-    /** Unsafe version of {@link #v_oversample}. */
+    /** Unsafe version of {@link #v_oversample() v_oversample}. */
     public static byte nv_oversample(long struct) { return memGetByte(struct + STBTTPackRange.V_OVERSAMPLE); }
 
     /** Unsafe version of {@link #font_size(float) font_size}. */
@@ -357,19 +352,15 @@ public class STBTTPackRange extends Struct<STBTTPackRange> implements NativeReso
         /** @return the value of the {@code first_unicode_codepoint_in_range} field. */
         public int first_unicode_codepoint_in_range() { return STBTTPackRange.nfirst_unicode_codepoint_in_range(address()); }
         /** @return a {@link IntBuffer} view of the data pointed to by the {@code array_of_unicode_codepoints} field. */
-        @NativeType("int *")
-        public @Nullable IntBuffer array_of_unicode_codepoints() { return STBTTPackRange.narray_of_unicode_codepoints(address()); }
+        public @Nullable @NativeType("int *") IntBuffer array_of_unicode_codepoints() { return STBTTPackRange.narray_of_unicode_codepoints(address()); }
         /** @return the value of the {@code num_chars} field. */
         public int num_chars() { return STBTTPackRange.nnum_chars(address()); }
         /** @return a {@link STBTTPackedchar.Buffer} view of the struct array pointed to by the {@code chardata_for_range} field. */
-        @NativeType("stbtt_packedchar *")
-        public STBTTPackedchar.Buffer chardata_for_range() { return STBTTPackRange.nchardata_for_range(address()); }
+        public @NativeType("stbtt_packedchar *") STBTTPackedchar.Buffer chardata_for_range() { return STBTTPackRange.nchardata_for_range(address()); }
         /** @return the value of the {@code h_oversample} field. */
-        @NativeType("unsigned char")
-        public byte h_oversample() { return STBTTPackRange.nh_oversample(address()); }
+        public @NativeType("unsigned char") byte h_oversample() { return STBTTPackRange.nh_oversample(address()); }
         /** @return the value of the {@code v_oversample} field. */
-        @NativeType("unsigned char")
-        public byte v_oversample() { return STBTTPackRange.nv_oversample(address()); }
+        public @NativeType("unsigned char") byte v_oversample() { return STBTTPackRange.nv_oversample(address()); }
 
         /** Sets the specified value to the {@code font_size} field. */
         public STBTTPackRange.Buffer font_size(float value) { STBTTPackRange.nfont_size(address(), value); return this; }

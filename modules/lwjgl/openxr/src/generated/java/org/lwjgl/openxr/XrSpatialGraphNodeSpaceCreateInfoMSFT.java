@@ -12,11 +12,9 @@ import java.nio.*;
 import org.lwjgl.*;
 import org.lwjgl.system.*;
 
+import static org.lwjgl.openxr.MSFTSpatialGraphBridge.*;
 import static org.lwjgl.system.Checks.*;
 import static org.lwjgl.system.MemoryUtil.*;
-import static org.lwjgl.system.MemoryStack.*;
-
-import static org.lwjgl.openxr.MSFTSpatialGraphBridge.*;
 
 /**
  * <pre><code>
@@ -47,7 +45,7 @@ public class XrSpatialGraphNodeSpaceCreateInfoMSFT extends Struct<XrSpatialGraph
     static {
         XrPosef.createSafe(NULL);
 
-        Layout layout = __struct(
+        var layout = __struct(
             __member(4),
             __member(POINTER_SIZE),
             __member(4),
@@ -81,27 +79,23 @@ public class XrSpatialGraphNodeSpaceCreateInfoMSFT extends Struct<XrSpatialGraph
      * <p>The created instance holds a strong reference to the container object.</p>
      */
     public XrSpatialGraphNodeSpaceCreateInfoMSFT(ByteBuffer container) {
-        super(memAddress(container), __checkContainer(container, SIZEOF));
+        __checkContainer(container, SIZEOF);
+        super(memAddress(container), container);
     }
 
     @Override
     public int sizeof() { return SIZEOF; }
 
     /** @return the value of the {@code type} field. */
-    @NativeType("XrStructureType")
-    public int type() { return ntype(address()); }
+    public @NativeType("XrStructureType") int type() { return ntype(address()); }
     /** @return the value of the {@code next} field. */
-    @NativeType("void const *")
-    public long next() { return nnext(address()); }
+    public @NativeType("void const *") long next() { return nnext(address()); }
     /** @return the value of the {@code nodeType} field. */
-    @NativeType("XrSpatialGraphNodeTypeMSFT")
-    public int nodeType() { return nnodeType(address()); }
+    public @NativeType("XrSpatialGraphNodeTypeMSFT") int nodeType() { return nnodeType(address()); }
     /** @return a {@link ByteBuffer} view of the {@code nodeId} field. */
-    @NativeType("uint8_t[XR_GUID_SIZE_MSFT]")
-    public ByteBuffer nodeId() { return nnodeId(address()); }
+    public @NativeType("uint8_t[XR_GUID_SIZE_MSFT]") ByteBuffer nodeId() { return nnodeId(address()); }
     /** @return the value at the specified index of the {@code nodeId} field. */
-    @NativeType("uint8_t")
-    public byte nodeId(int index) { return nnodeId(address(), index); }
+    public @NativeType("uint8_t") byte nodeId(int index) { return nnodeId(address(), index); }
     /** @return a {@link XrPosef} view of the {@code pose} field. */
     public XrPosef pose() { return npose(address()); }
 
@@ -135,7 +129,6 @@ public class XrSpatialGraphNodeSpaceCreateInfoMSFT extends Struct<XrSpatialGraph
         nodeType(nodeType);
         nodeId(nodeId);
         pose(pose);
-
         return this;
     }
 
@@ -165,7 +158,7 @@ public class XrSpatialGraphNodeSpaceCreateInfoMSFT extends Struct<XrSpatialGraph
 
     /** Returns a new {@code XrSpatialGraphNodeSpaceCreateInfoMSFT} instance allocated with {@link BufferUtils}. */
     public static XrSpatialGraphNodeSpaceCreateInfoMSFT create() {
-        ByteBuffer container = BufferUtils.createByteBuffer(SIZEOF);
+        var container = BufferUtils.createByteBuffer(SIZEOF);
         return new XrSpatialGraphNodeSpaceCreateInfoMSFT(memAddress(container), container);
     }
 
@@ -203,7 +196,7 @@ public class XrSpatialGraphNodeSpaceCreateInfoMSFT extends Struct<XrSpatialGraph
      * @param capacity the buffer capacity
      */
     public static XrSpatialGraphNodeSpaceCreateInfoMSFT.Buffer create(int capacity) {
-        ByteBuffer container = __create(capacity, SIZEOF);
+        var container = __create(capacity, SIZEOF);
         return new Buffer(memAddress(container), container, -1, 0, capacity, capacity);
     }
 
@@ -262,19 +255,17 @@ public class XrSpatialGraphNodeSpaceCreateInfoMSFT extends Struct<XrSpatialGraph
 
     // -----------------------------------
 
-    /** Unsafe version of {@link #type}. */
+    /** Unsafe version of {@link #type() type}. */
     public static int ntype(long struct) { return memGetInt(struct + XrSpatialGraphNodeSpaceCreateInfoMSFT.TYPE); }
-    /** Unsafe version of {@link #next}. */
+    /** Unsafe version of {@link #next() next}. */
     public static long nnext(long struct) { return memGetAddress(struct + XrSpatialGraphNodeSpaceCreateInfoMSFT.NEXT); }
-    /** Unsafe version of {@link #nodeType}. */
+    /** Unsafe version of {@link #nodeType() nodeType}. */
     public static int nnodeType(long struct) { return memGetInt(struct + XrSpatialGraphNodeSpaceCreateInfoMSFT.NODETYPE); }
-    /** Unsafe version of {@link #nodeId}. */
+    /** Unsafe version of {@link #nodeId() nodeId}. */
     public static ByteBuffer nnodeId(long struct) { return memByteBuffer(struct + XrSpatialGraphNodeSpaceCreateInfoMSFT.NODEID, XR_GUID_SIZE_MSFT); }
     /** Unsafe version of {@link #nodeId(int) nodeId}. */
-    public static byte nnodeId(long struct, int index) {
-        return memGetByte(struct + XrSpatialGraphNodeSpaceCreateInfoMSFT.NODEID + check(index, XR_GUID_SIZE_MSFT) * 1);
-    }
-    /** Unsafe version of {@link #pose}. */
+    public static byte nnodeId(long struct, int index) { return memGetByte(struct + XrSpatialGraphNodeSpaceCreateInfoMSFT.NODEID + check(index, XR_GUID_SIZE_MSFT) * 1); }
+    /** Unsafe version of {@link #pose() pose}. */
     public static XrPosef npose(long struct) { return XrPosef.create(struct + XrSpatialGraphNodeSpaceCreateInfoMSFT.POSE); }
 
     /** Unsafe version of {@link #type(int) type}. */
@@ -285,13 +276,13 @@ public class XrSpatialGraphNodeSpaceCreateInfoMSFT extends Struct<XrSpatialGraph
     public static void nnodeType(long struct, int value) { memPutInt(struct + XrSpatialGraphNodeSpaceCreateInfoMSFT.NODETYPE, value); }
     /** Unsafe version of {@link #nodeId(ByteBuffer) nodeId}. */
     public static void nnodeId(long struct, ByteBuffer value) {
-        if (CHECKS) { checkGT(value, XR_GUID_SIZE_MSFT); }
+        if (CHECKS) {
+            checkGT(value, XR_GUID_SIZE_MSFT);
+        }
         memCopy(memAddress(value), struct + XrSpatialGraphNodeSpaceCreateInfoMSFT.NODEID, value.remaining() * 1);
     }
     /** Unsafe version of {@link #nodeId(int, byte) nodeId}. */
-    public static void nnodeId(long struct, int index, byte value) {
-        memPutByte(struct + XrSpatialGraphNodeSpaceCreateInfoMSFT.NODEID + check(index, XR_GUID_SIZE_MSFT) * 1, value);
-    }
+    public static void nnodeId(long struct, int index, byte value) { memPutByte(struct + XrSpatialGraphNodeSpaceCreateInfoMSFT.NODEID + check(index, XR_GUID_SIZE_MSFT) * 1, value); }
     /** Unsafe version of {@link #pose(XrPosef) pose}. */
     public static void npose(long struct, XrPosef value) { memCopy(value.address(), struct + XrSpatialGraphNodeSpaceCreateInfoMSFT.POSE, XrPosef.SIZEOF); }
 
@@ -339,20 +330,15 @@ public class XrSpatialGraphNodeSpaceCreateInfoMSFT extends Struct<XrSpatialGraph
         }
 
         /** @return the value of the {@code type} field. */
-        @NativeType("XrStructureType")
-        public int type() { return XrSpatialGraphNodeSpaceCreateInfoMSFT.ntype(address()); }
+        public @NativeType("XrStructureType") int type() { return XrSpatialGraphNodeSpaceCreateInfoMSFT.ntype(address()); }
         /** @return the value of the {@code next} field. */
-        @NativeType("void const *")
-        public long next() { return XrSpatialGraphNodeSpaceCreateInfoMSFT.nnext(address()); }
+        public @NativeType("void const *") long next() { return XrSpatialGraphNodeSpaceCreateInfoMSFT.nnext(address()); }
         /** @return the value of the {@code nodeType} field. */
-        @NativeType("XrSpatialGraphNodeTypeMSFT")
-        public int nodeType() { return XrSpatialGraphNodeSpaceCreateInfoMSFT.nnodeType(address()); }
+        public @NativeType("XrSpatialGraphNodeTypeMSFT") int nodeType() { return XrSpatialGraphNodeSpaceCreateInfoMSFT.nnodeType(address()); }
         /** @return a {@link ByteBuffer} view of the {@code nodeId} field. */
-        @NativeType("uint8_t[XR_GUID_SIZE_MSFT]")
-        public ByteBuffer nodeId() { return XrSpatialGraphNodeSpaceCreateInfoMSFT.nnodeId(address()); }
+        public @NativeType("uint8_t[XR_GUID_SIZE_MSFT]") ByteBuffer nodeId() { return XrSpatialGraphNodeSpaceCreateInfoMSFT.nnodeId(address()); }
         /** @return the value at the specified index of the {@code nodeId} field. */
-        @NativeType("uint8_t")
-        public byte nodeId(int index) { return XrSpatialGraphNodeSpaceCreateInfoMSFT.nnodeId(address(), index); }
+        public @NativeType("uint8_t") byte nodeId(int index) { return XrSpatialGraphNodeSpaceCreateInfoMSFT.nnodeId(address(), index); }
         /** @return a {@link XrPosef} view of the {@code pose} field. */
         public XrPosef pose() { return XrSpatialGraphNodeSpaceCreateInfoMSFT.npose(address()); }
 

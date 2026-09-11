@@ -13,7 +13,6 @@ import org.lwjgl.*;
 import org.lwjgl.system.*;
 
 import static org.lwjgl.system.MemoryUtil.*;
-import static org.lwjgl.system.MemoryStack.*;
 
 /**
  * <pre>{@code
@@ -40,7 +39,7 @@ public class VkVideoEncodeIntraRefreshInfoKHR extends Struct<VkVideoEncodeIntraR
         INTRAREFRESHINDEX;
 
     static {
-        Layout layout = __struct(
+        var layout = __struct(
             __member(4),
             __member(POINTER_SIZE),
             __member(4),
@@ -72,24 +71,21 @@ public class VkVideoEncodeIntraRefreshInfoKHR extends Struct<VkVideoEncodeIntraR
      * <p>The created instance holds a strong reference to the container object.</p>
      */
     public VkVideoEncodeIntraRefreshInfoKHR(ByteBuffer container) {
-        super(memAddress(container), __checkContainer(container, SIZEOF));
+        __checkContainer(container, SIZEOF);
+        super(memAddress(container), container);
     }
 
     @Override
     public int sizeof() { return SIZEOF; }
 
     /** @return the value of the {@code sType} field. */
-    @NativeType("VkStructureType")
-    public int sType() { return nsType(address()); }
+    public @NativeType("VkStructureType") int sType() { return nsType(address()); }
     /** @return the value of the {@code pNext} field. */
-    @NativeType("void const *")
-    public long pNext() { return npNext(address()); }
+    public @NativeType("void const *") long pNext() { return npNext(address()); }
     /** @return the value of the {@code intraRefreshCycleDuration} field. */
-    @NativeType("uint32_t")
-    public int intraRefreshCycleDuration() { return nintraRefreshCycleDuration(address()); }
+    public @NativeType("uint32_t") int intraRefreshCycleDuration() { return nintraRefreshCycleDuration(address()); }
     /** @return the value of the {@code intraRefreshIndex} field. */
-    @NativeType("uint32_t")
-    public int intraRefreshIndex() { return nintraRefreshIndex(address()); }
+    public @NativeType("uint32_t") int intraRefreshIndex() { return nintraRefreshIndex(address()); }
 
     /** Sets the specified value to the {@code sType} field. */
     public VkVideoEncodeIntraRefreshInfoKHR sType(@NativeType("VkStructureType") int value) { nsType(address(), value); return this; }
@@ -113,7 +109,6 @@ public class VkVideoEncodeIntraRefreshInfoKHR extends Struct<VkVideoEncodeIntraR
         pNext(pNext);
         intraRefreshCycleDuration(intraRefreshCycleDuration);
         intraRefreshIndex(intraRefreshIndex);
-
         return this;
     }
 
@@ -143,7 +138,7 @@ public class VkVideoEncodeIntraRefreshInfoKHR extends Struct<VkVideoEncodeIntraR
 
     /** Returns a new {@code VkVideoEncodeIntraRefreshInfoKHR} instance allocated with {@link BufferUtils}. */
     public static VkVideoEncodeIntraRefreshInfoKHR create() {
-        ByteBuffer container = BufferUtils.createByteBuffer(SIZEOF);
+        var container = BufferUtils.createByteBuffer(SIZEOF);
         return new VkVideoEncodeIntraRefreshInfoKHR(memAddress(container), container);
     }
 
@@ -181,7 +176,7 @@ public class VkVideoEncodeIntraRefreshInfoKHR extends Struct<VkVideoEncodeIntraR
      * @param capacity the buffer capacity
      */
     public static VkVideoEncodeIntraRefreshInfoKHR.Buffer create(int capacity) {
-        ByteBuffer container = __create(capacity, SIZEOF);
+        var container = __create(capacity, SIZEOF);
         return new Buffer(memAddress(container), container, -1, 0, capacity, capacity);
     }
 
@@ -240,13 +235,13 @@ public class VkVideoEncodeIntraRefreshInfoKHR extends Struct<VkVideoEncodeIntraR
 
     // -----------------------------------
 
-    /** Unsafe version of {@link #sType}. */
+    /** Unsafe version of {@link #sType() sType}. */
     public static int nsType(long struct) { return memGetInt(struct + VkVideoEncodeIntraRefreshInfoKHR.STYPE); }
-    /** Unsafe version of {@link #pNext}. */
+    /** Unsafe version of {@link #pNext() pNext}. */
     public static long npNext(long struct) { return memGetAddress(struct + VkVideoEncodeIntraRefreshInfoKHR.PNEXT); }
-    /** Unsafe version of {@link #intraRefreshCycleDuration}. */
+    /** Unsafe version of {@link #intraRefreshCycleDuration() intraRefreshCycleDuration}. */
     public static int nintraRefreshCycleDuration(long struct) { return memGetInt(struct + VkVideoEncodeIntraRefreshInfoKHR.INTRAREFRESHCYCLEDURATION); }
-    /** Unsafe version of {@link #intraRefreshIndex}. */
+    /** Unsafe version of {@link #intraRefreshIndex() intraRefreshIndex}. */
     public static int nintraRefreshIndex(long struct) { return memGetInt(struct + VkVideoEncodeIntraRefreshInfoKHR.INTRAREFRESHINDEX); }
 
     /** Unsafe version of {@link #sType(int) sType}. */
@@ -302,17 +297,13 @@ public class VkVideoEncodeIntraRefreshInfoKHR extends Struct<VkVideoEncodeIntraR
         }
 
         /** @return the value of the {@code sType} field. */
-        @NativeType("VkStructureType")
-        public int sType() { return VkVideoEncodeIntraRefreshInfoKHR.nsType(address()); }
+        public @NativeType("VkStructureType") int sType() { return VkVideoEncodeIntraRefreshInfoKHR.nsType(address()); }
         /** @return the value of the {@code pNext} field. */
-        @NativeType("void const *")
-        public long pNext() { return VkVideoEncodeIntraRefreshInfoKHR.npNext(address()); }
+        public @NativeType("void const *") long pNext() { return VkVideoEncodeIntraRefreshInfoKHR.npNext(address()); }
         /** @return the value of the {@code intraRefreshCycleDuration} field. */
-        @NativeType("uint32_t")
-        public int intraRefreshCycleDuration() { return VkVideoEncodeIntraRefreshInfoKHR.nintraRefreshCycleDuration(address()); }
+        public @NativeType("uint32_t") int intraRefreshCycleDuration() { return VkVideoEncodeIntraRefreshInfoKHR.nintraRefreshCycleDuration(address()); }
         /** @return the value of the {@code intraRefreshIndex} field. */
-        @NativeType("uint32_t")
-        public int intraRefreshIndex() { return VkVideoEncodeIntraRefreshInfoKHR.nintraRefreshIndex(address()); }
+        public @NativeType("uint32_t") int intraRefreshIndex() { return VkVideoEncodeIntraRefreshInfoKHR.nintraRefreshIndex(address()); }
 
         /** Sets the specified value to the {@code sType} field. */
         public VkVideoEncodeIntraRefreshInfoKHR.Buffer sType(@NativeType("VkStructureType") int value) { VkVideoEncodeIntraRefreshInfoKHR.nsType(address(), value); return this; }

@@ -12,9 +12,7 @@ import java.nio.*;
 import org.lwjgl.*;
 import org.lwjgl.system.*;
 
-import static org.lwjgl.system.Checks.*;
 import static org.lwjgl.system.MemoryUtil.*;
-import static org.lwjgl.system.MemoryStack.*;
 
 /**
  * <pre><code>
@@ -37,7 +35,7 @@ public class VkIndirectExecutionSetInfoEXT extends Struct<VkIndirectExecutionSet
         PSHADERINFO;
 
     static {
-        Layout layout = __union(
+        var layout = __union(
             __member(POINTER_SIZE),
             __member(POINTER_SIZE)
         );
@@ -65,18 +63,17 @@ public class VkIndirectExecutionSetInfoEXT extends Struct<VkIndirectExecutionSet
      * <p>The created instance holds a strong reference to the container object.</p>
      */
     public VkIndirectExecutionSetInfoEXT(ByteBuffer container) {
-        super(memAddress(container), __checkContainer(container, SIZEOF));
+        __checkContainer(container, SIZEOF);
+        super(memAddress(container), container);
     }
 
     @Override
     public int sizeof() { return SIZEOF; }
 
     /** @return a {@link VkIndirectExecutionSetPipelineInfoEXT} view of the struct pointed to by the {@code pPipelineInfo} field. */
-    @NativeType("VkIndirectExecutionSetPipelineInfoEXT const *")
-    public VkIndirectExecutionSetPipelineInfoEXT pPipelineInfo() { return npPipelineInfo(address()); }
+    public @NativeType("VkIndirectExecutionSetPipelineInfoEXT const *") VkIndirectExecutionSetPipelineInfoEXT pPipelineInfo() { return npPipelineInfo(address()); }
     /** @return a {@link VkIndirectExecutionSetShaderInfoEXT} view of the struct pointed to by the {@code pShaderInfo} field. */
-    @NativeType("VkIndirectExecutionSetShaderInfoEXT const *")
-    public VkIndirectExecutionSetShaderInfoEXT pShaderInfo() { return npShaderInfo(address()); }
+    public @NativeType("VkIndirectExecutionSetShaderInfoEXT const *") VkIndirectExecutionSetShaderInfoEXT pShaderInfo() { return npShaderInfo(address()); }
 
     /** Sets the address of the specified {@link VkIndirectExecutionSetPipelineInfoEXT} to the {@code pPipelineInfo} field. */
     public VkIndirectExecutionSetInfoEXT pPipelineInfo(@NativeType("VkIndirectExecutionSetPipelineInfoEXT const *") VkIndirectExecutionSetPipelineInfoEXT value) { npPipelineInfo(address(), value); return this; }
@@ -109,7 +106,7 @@ public class VkIndirectExecutionSetInfoEXT extends Struct<VkIndirectExecutionSet
 
     /** Returns a new {@code VkIndirectExecutionSetInfoEXT} instance allocated with {@link BufferUtils}. */
     public static VkIndirectExecutionSetInfoEXT create() {
-        ByteBuffer container = BufferUtils.createByteBuffer(SIZEOF);
+        var container = BufferUtils.createByteBuffer(SIZEOF);
         return new VkIndirectExecutionSetInfoEXT(memAddress(container), container);
     }
 
@@ -147,7 +144,7 @@ public class VkIndirectExecutionSetInfoEXT extends Struct<VkIndirectExecutionSet
      * @param capacity the buffer capacity
      */
     public static VkIndirectExecutionSetInfoEXT.Buffer create(int capacity) {
-        ByteBuffer container = __create(capacity, SIZEOF);
+        var container = __create(capacity, SIZEOF);
         return new Buffer(memAddress(container), container, -1, 0, capacity, capacity);
     }
 
@@ -206,9 +203,9 @@ public class VkIndirectExecutionSetInfoEXT extends Struct<VkIndirectExecutionSet
 
     // -----------------------------------
 
-    /** Unsafe version of {@link #pPipelineInfo}. */
+    /** Unsafe version of {@link #pPipelineInfo() pPipelineInfo}. */
     public static VkIndirectExecutionSetPipelineInfoEXT npPipelineInfo(long struct) { return VkIndirectExecutionSetPipelineInfoEXT.create(memGetAddress(struct + VkIndirectExecutionSetInfoEXT.PPIPELINEINFO)); }
-    /** Unsafe version of {@link #pShaderInfo}. */
+    /** Unsafe version of {@link #pShaderInfo() pShaderInfo}. */
     public static VkIndirectExecutionSetShaderInfoEXT npShaderInfo(long struct) { return VkIndirectExecutionSetShaderInfoEXT.create(memGetAddress(struct + VkIndirectExecutionSetInfoEXT.PSHADERINFO)); }
 
     /** Unsafe version of {@link #pPipelineInfo(VkIndirectExecutionSetPipelineInfoEXT) pPipelineInfo}. */
@@ -260,11 +257,9 @@ public class VkIndirectExecutionSetInfoEXT extends Struct<VkIndirectExecutionSet
         }
 
         /** @return a {@link VkIndirectExecutionSetPipelineInfoEXT} view of the struct pointed to by the {@code pPipelineInfo} field. */
-        @NativeType("VkIndirectExecutionSetPipelineInfoEXT const *")
-        public VkIndirectExecutionSetPipelineInfoEXT pPipelineInfo() { return VkIndirectExecutionSetInfoEXT.npPipelineInfo(address()); }
+        public @NativeType("VkIndirectExecutionSetPipelineInfoEXT const *") VkIndirectExecutionSetPipelineInfoEXT pPipelineInfo() { return VkIndirectExecutionSetInfoEXT.npPipelineInfo(address()); }
         /** @return a {@link VkIndirectExecutionSetShaderInfoEXT} view of the struct pointed to by the {@code pShaderInfo} field. */
-        @NativeType("VkIndirectExecutionSetShaderInfoEXT const *")
-        public VkIndirectExecutionSetShaderInfoEXT pShaderInfo() { return VkIndirectExecutionSetInfoEXT.npShaderInfo(address()); }
+        public @NativeType("VkIndirectExecutionSetShaderInfoEXT const *") VkIndirectExecutionSetShaderInfoEXT pShaderInfo() { return VkIndirectExecutionSetInfoEXT.npShaderInfo(address()); }
 
         /** Sets the address of the specified {@link VkIndirectExecutionSetPipelineInfoEXT} to the {@code pPipelineInfo} field. */
         public VkIndirectExecutionSetInfoEXT.Buffer pPipelineInfo(@NativeType("VkIndirectExecutionSetPipelineInfoEXT const *") VkIndirectExecutionSetPipelineInfoEXT value) { VkIndirectExecutionSetInfoEXT.npPipelineInfo(address(), value); return this; }

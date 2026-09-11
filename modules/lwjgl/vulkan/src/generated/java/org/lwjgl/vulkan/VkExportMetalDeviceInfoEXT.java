@@ -14,7 +14,6 @@ import org.lwjgl.system.*;
 
 import static org.lwjgl.system.Checks.*;
 import static org.lwjgl.system.MemoryUtil.*;
-import static org.lwjgl.system.MemoryStack.*;
 
 /**
  * <pre>{@code
@@ -39,7 +38,7 @@ public class VkExportMetalDeviceInfoEXT extends Struct<VkExportMetalDeviceInfoEX
         MTLDEVICE;
 
     static {
-        Layout layout = __struct(
+        var layout = __struct(
             __member(4),
             __member(POINTER_SIZE),
             __member(POINTER_SIZE)
@@ -69,21 +68,19 @@ public class VkExportMetalDeviceInfoEXT extends Struct<VkExportMetalDeviceInfoEX
      * <p>The created instance holds a strong reference to the container object.</p>
      */
     public VkExportMetalDeviceInfoEXT(ByteBuffer container) {
-        super(memAddress(container), __checkContainer(container, SIZEOF));
+        __checkContainer(container, SIZEOF);
+        super(memAddress(container), container);
     }
 
     @Override
     public int sizeof() { return SIZEOF; }
 
     /** @return the value of the {@code sType} field. */
-    @NativeType("VkStructureType")
-    public int sType() { return nsType(address()); }
+    public @NativeType("VkStructureType") int sType() { return nsType(address()); }
     /** @return the value of the {@code pNext} field. */
-    @NativeType("void const *")
-    public long pNext() { return npNext(address()); }
+    public @NativeType("void const *") long pNext() { return npNext(address()); }
     /** @return the value of the {@code mtlDevice} field. */
-    @NativeType("MTLDevice_id")
-    public long mtlDevice() { return nmtlDevice(address()); }
+    public @NativeType("MTLDevice_id") long mtlDevice() { return nmtlDevice(address()); }
 
     /** Sets the specified value to the {@code sType} field. */
     public VkExportMetalDeviceInfoEXT sType(@NativeType("VkStructureType") int value) { nsType(address(), value); return this; }
@@ -103,7 +100,6 @@ public class VkExportMetalDeviceInfoEXT extends Struct<VkExportMetalDeviceInfoEX
         sType(sType);
         pNext(pNext);
         mtlDevice(mtlDevice);
-
         return this;
     }
 
@@ -133,7 +129,7 @@ public class VkExportMetalDeviceInfoEXT extends Struct<VkExportMetalDeviceInfoEX
 
     /** Returns a new {@code VkExportMetalDeviceInfoEXT} instance allocated with {@link BufferUtils}. */
     public static VkExportMetalDeviceInfoEXT create() {
-        ByteBuffer container = BufferUtils.createByteBuffer(SIZEOF);
+        var container = BufferUtils.createByteBuffer(SIZEOF);
         return new VkExportMetalDeviceInfoEXT(memAddress(container), container);
     }
 
@@ -171,7 +167,7 @@ public class VkExportMetalDeviceInfoEXT extends Struct<VkExportMetalDeviceInfoEX
      * @param capacity the buffer capacity
      */
     public static VkExportMetalDeviceInfoEXT.Buffer create(int capacity) {
-        ByteBuffer container = __create(capacity, SIZEOF);
+        var container = __create(capacity, SIZEOF);
         return new Buffer(memAddress(container), container, -1, 0, capacity, capacity);
     }
 
@@ -230,11 +226,11 @@ public class VkExportMetalDeviceInfoEXT extends Struct<VkExportMetalDeviceInfoEX
 
     // -----------------------------------
 
-    /** Unsafe version of {@link #sType}. */
+    /** Unsafe version of {@link #sType() sType}. */
     public static int nsType(long struct) { return memGetInt(struct + VkExportMetalDeviceInfoEXT.STYPE); }
-    /** Unsafe version of {@link #pNext}. */
+    /** Unsafe version of {@link #pNext() pNext}. */
     public static long npNext(long struct) { return memGetAddress(struct + VkExportMetalDeviceInfoEXT.PNEXT); }
-    /** Unsafe version of {@link #mtlDevice}. */
+    /** Unsafe version of {@link #mtlDevice() mtlDevice}. */
     public static long nmtlDevice(long struct) { return memGetAddress(struct + VkExportMetalDeviceInfoEXT.MTLDEVICE); }
 
     /** Unsafe version of {@link #sType(int) sType}. */
@@ -297,14 +293,11 @@ public class VkExportMetalDeviceInfoEXT extends Struct<VkExportMetalDeviceInfoEX
         }
 
         /** @return the value of the {@code sType} field. */
-        @NativeType("VkStructureType")
-        public int sType() { return VkExportMetalDeviceInfoEXT.nsType(address()); }
+        public @NativeType("VkStructureType") int sType() { return VkExportMetalDeviceInfoEXT.nsType(address()); }
         /** @return the value of the {@code pNext} field. */
-        @NativeType("void const *")
-        public long pNext() { return VkExportMetalDeviceInfoEXT.npNext(address()); }
+        public @NativeType("void const *") long pNext() { return VkExportMetalDeviceInfoEXT.npNext(address()); }
         /** @return the value of the {@code mtlDevice} field. */
-        @NativeType("MTLDevice_id")
-        public long mtlDevice() { return VkExportMetalDeviceInfoEXT.nmtlDevice(address()); }
+        public @NativeType("MTLDevice_id") long mtlDevice() { return VkExportMetalDeviceInfoEXT.nmtlDevice(address()); }
 
         /** Sets the specified value to the {@code sType} field. */
         public VkExportMetalDeviceInfoEXT.Buffer sType(@NativeType("VkStructureType") int value) { VkExportMetalDeviceInfoEXT.nsType(address(), value); return this; }

@@ -8,41 +8,31 @@ package org.lwjgl.stb;
 import org.jspecify.annotations.*;
 
 import org.lwjgl.system.*;
+import org.lwjgl.system.ffm.*;
 
 import static org.lwjgl.system.MemoryUtil.*;
+import static org.lwjgl.system.ffm.FFM.*;
 
 /** Callback function: {@link #invoke (* anonymous)} */
-public abstract class STBIZlibCompress extends Callback implements STBIZlibCompressI {
+@FunctionalInterface
+@NativeType("unsigned char * (*) (unsigned char *, int, int *, int)")
+public interface STBIZlibCompress extends Callback {
 
-    /**
-     * Creates a {@code STBIZlibCompress} instance from the specified function pointer.
-     *
-     * @return the new {@code STBIZlibCompress}
-     */
-    public static STBIZlibCompress create(long functionPointer) { return create(Callback.get(functionPointer), functionPointer); }
+    UpcallBinder<STBIZlibCompress> $ = ffmUpcall(STBIZlibCompress.class, STB.LazyInit.BINDER_CONFIG);
+
+    @Override
+    default UpcallBinder<STBIZlibCompress> binder() { return $; }
+
+    /** Creates a {@code STBIZlibCompress} instance from the specified function pointer. */
+    static STBIZlibCompress create(long functionPointer) { return $.container(Upcalls.get(functionPointer), functionPointer); }
 
     /** Like {@link #create(long) create}, but returns {@code null} if {@code functionPointer} is {@code NULL}. */
-    public static @Nullable STBIZlibCompress createSafe(long functionPointer) { return functionPointer == NULL ? null : create(functionPointer); }
+    static @Nullable STBIZlibCompress createSafe(long functionPointer) { return functionPointer == NULL ? null : create(functionPointer); }
 
-    /** Creates a {@code STBIZlibCompress} instance that delegates to the specified {@code STBIZlibCompressI} instance. */
-    public static STBIZlibCompress create(STBIZlibCompressI instance) { return create(instance, instance.address()); }
+    /** Creates a {@code STBIZlibCompress} instance that delegates to the specified callback. */
+    static STBIZlibCompress create(STBIZlibCompress instance) { return $.container(instance, instance.address()); }
 
-    private static STBIZlibCompress create(STBIZlibCompressI instance, long functionPointer) {
-        return instance instanceof STBIZlibCompress
-            ? (STBIZlibCompress)instance
-            : new STBIZlibCompress(functionPointer) {
-                @Override public long invoke(long data, int data_len, long out_len, int quality) {
-                    return instance.invoke(data, data_len, out_len, quality);
-                }
-            };
-    }
-
-    protected STBIZlibCompress() {
-        super(DESCRIPTOR);
-    }
-
-    STBIZlibCompress(long functionPointer) {
-        super(functionPointer);
-    }
+    /** {@code unsigned char * (*) (unsigned char * data, int data_len, int * out_len, int quality)} */
+    @FFMPointer @NativeType("unsigned char *") long invoke(@FFMPointer @NativeType("unsigned char *") long data, int data_len, @FFMPointer @NativeType("int *") long out_len, int quality);
 
 }

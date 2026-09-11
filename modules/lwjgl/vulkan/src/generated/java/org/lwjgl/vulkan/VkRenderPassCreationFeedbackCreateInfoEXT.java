@@ -14,7 +14,6 @@ import org.lwjgl.system.*;
 
 import static org.lwjgl.system.Checks.*;
 import static org.lwjgl.system.MemoryUtil.*;
-import static org.lwjgl.system.MemoryStack.*;
 
 /**
  * <pre><code>
@@ -39,7 +38,7 @@ public class VkRenderPassCreationFeedbackCreateInfoEXT extends Struct<VkRenderPa
         PRENDERPASSFEEDBACK;
 
     static {
-        Layout layout = __struct(
+        var layout = __struct(
             __member(4),
             __member(POINTER_SIZE),
             __member(POINTER_SIZE)
@@ -69,21 +68,19 @@ public class VkRenderPassCreationFeedbackCreateInfoEXT extends Struct<VkRenderPa
      * <p>The created instance holds a strong reference to the container object.</p>
      */
     public VkRenderPassCreationFeedbackCreateInfoEXT(ByteBuffer container) {
-        super(memAddress(container), __checkContainer(container, SIZEOF));
+        __checkContainer(container, SIZEOF);
+        super(memAddress(container), container);
     }
 
     @Override
     public int sizeof() { return SIZEOF; }
 
     /** @return the value of the {@code sType} field. */
-    @NativeType("VkStructureType")
-    public int sType() { return nsType(address()); }
+    public @NativeType("VkStructureType") int sType() { return nsType(address()); }
     /** @return the value of the {@code pNext} field. */
-    @NativeType("void const *")
-    public long pNext() { return npNext(address()); }
+    public @NativeType("void const *") long pNext() { return npNext(address()); }
     /** @return a {@link VkRenderPassCreationFeedbackInfoEXT} view of the struct pointed to by the {@code pRenderPassFeedback} field. */
-    @NativeType("VkRenderPassCreationFeedbackInfoEXT *")
-    public VkRenderPassCreationFeedbackInfoEXT pRenderPassFeedback() { return npRenderPassFeedback(address()); }
+    public @NativeType("VkRenderPassCreationFeedbackInfoEXT *") VkRenderPassCreationFeedbackInfoEXT pRenderPassFeedback() { return npRenderPassFeedback(address()); }
 
     /** Sets the specified value to the {@code sType} field. */
     public VkRenderPassCreationFeedbackCreateInfoEXT sType(@NativeType("VkStructureType") int value) { nsType(address(), value); return this; }
@@ -103,7 +100,6 @@ public class VkRenderPassCreationFeedbackCreateInfoEXT extends Struct<VkRenderPa
         sType(sType);
         pNext(pNext);
         pRenderPassFeedback(pRenderPassFeedback);
-
         return this;
     }
 
@@ -133,7 +129,7 @@ public class VkRenderPassCreationFeedbackCreateInfoEXT extends Struct<VkRenderPa
 
     /** Returns a new {@code VkRenderPassCreationFeedbackCreateInfoEXT} instance allocated with {@link BufferUtils}. */
     public static VkRenderPassCreationFeedbackCreateInfoEXT create() {
-        ByteBuffer container = BufferUtils.createByteBuffer(SIZEOF);
+        var container = BufferUtils.createByteBuffer(SIZEOF);
         return new VkRenderPassCreationFeedbackCreateInfoEXT(memAddress(container), container);
     }
 
@@ -171,7 +167,7 @@ public class VkRenderPassCreationFeedbackCreateInfoEXT extends Struct<VkRenderPa
      * @param capacity the buffer capacity
      */
     public static VkRenderPassCreationFeedbackCreateInfoEXT.Buffer create(int capacity) {
-        ByteBuffer container = __create(capacity, SIZEOF);
+        var container = __create(capacity, SIZEOF);
         return new Buffer(memAddress(container), container, -1, 0, capacity, capacity);
     }
 
@@ -230,11 +226,11 @@ public class VkRenderPassCreationFeedbackCreateInfoEXT extends Struct<VkRenderPa
 
     // -----------------------------------
 
-    /** Unsafe version of {@link #sType}. */
+    /** Unsafe version of {@link #sType() sType}. */
     public static int nsType(long struct) { return memGetInt(struct + VkRenderPassCreationFeedbackCreateInfoEXT.STYPE); }
-    /** Unsafe version of {@link #pNext}. */
+    /** Unsafe version of {@link #pNext() pNext}. */
     public static long npNext(long struct) { return memGetAddress(struct + VkRenderPassCreationFeedbackCreateInfoEXT.PNEXT); }
-    /** Unsafe version of {@link #pRenderPassFeedback}. */
+    /** Unsafe version of {@link #pRenderPassFeedback() pRenderPassFeedback}. */
     public static VkRenderPassCreationFeedbackInfoEXT npRenderPassFeedback(long struct) { return VkRenderPassCreationFeedbackInfoEXT.create(memGetAddress(struct + VkRenderPassCreationFeedbackCreateInfoEXT.PRENDERPASSFEEDBACK)); }
 
     /** Unsafe version of {@link #sType(int) sType}. */
@@ -297,14 +293,11 @@ public class VkRenderPassCreationFeedbackCreateInfoEXT extends Struct<VkRenderPa
         }
 
         /** @return the value of the {@code sType} field. */
-        @NativeType("VkStructureType")
-        public int sType() { return VkRenderPassCreationFeedbackCreateInfoEXT.nsType(address()); }
+        public @NativeType("VkStructureType") int sType() { return VkRenderPassCreationFeedbackCreateInfoEXT.nsType(address()); }
         /** @return the value of the {@code pNext} field. */
-        @NativeType("void const *")
-        public long pNext() { return VkRenderPassCreationFeedbackCreateInfoEXT.npNext(address()); }
+        public @NativeType("void const *") long pNext() { return VkRenderPassCreationFeedbackCreateInfoEXT.npNext(address()); }
         /** @return a {@link VkRenderPassCreationFeedbackInfoEXT} view of the struct pointed to by the {@code pRenderPassFeedback} field. */
-        @NativeType("VkRenderPassCreationFeedbackInfoEXT *")
-        public VkRenderPassCreationFeedbackInfoEXT pRenderPassFeedback() { return VkRenderPassCreationFeedbackCreateInfoEXT.npRenderPassFeedback(address()); }
+        public @NativeType("VkRenderPassCreationFeedbackInfoEXT *") VkRenderPassCreationFeedbackInfoEXT pRenderPassFeedback() { return VkRenderPassCreationFeedbackCreateInfoEXT.npRenderPassFeedback(address()); }
 
         /** Sets the specified value to the {@code sType} field. */
         public VkRenderPassCreationFeedbackCreateInfoEXT.Buffer sType(@NativeType("VkStructureType") int value) { VkRenderPassCreationFeedbackCreateInfoEXT.nsType(address(), value); return this; }

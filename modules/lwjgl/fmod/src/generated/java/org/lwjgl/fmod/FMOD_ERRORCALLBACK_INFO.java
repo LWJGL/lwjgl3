@@ -14,7 +14,6 @@ import org.lwjgl.system.*;
 
 import static org.lwjgl.system.Checks.*;
 import static org.lwjgl.system.MemoryUtil.*;
-import static org.lwjgl.system.MemoryStack.*;
 
 /**
  * <pre>{@code
@@ -43,7 +42,7 @@ public class FMOD_ERRORCALLBACK_INFO extends Struct<FMOD_ERRORCALLBACK_INFO> imp
         FUNCTIONPARAMS;
 
     static {
-        Layout layout = __struct(
+        var layout = __struct(
             __member(4),
             __member(4),
             __member(POINTER_SIZE),
@@ -77,33 +76,27 @@ public class FMOD_ERRORCALLBACK_INFO extends Struct<FMOD_ERRORCALLBACK_INFO> imp
      * <p>The created instance holds a strong reference to the container object.</p>
      */
     public FMOD_ERRORCALLBACK_INFO(ByteBuffer container) {
-        super(memAddress(container), __checkContainer(container, SIZEOF));
+        __checkContainer(container, SIZEOF);
+        super(memAddress(container), container);
     }
 
     @Override
     public int sizeof() { return SIZEOF; }
 
     /** @return the value of the {@code result} field. */
-    @NativeType("FMOD_RESULT")
-    public int result() { return nresult(address()); }
+    public @NativeType("FMOD_RESULT") int result() { return nresult(address()); }
     /** @return the value of the {@code instancetype} field. */
-    @NativeType("FMOD_ERRORCALLBACK_INSTANCETYPE")
-    public int instancetype() { return ninstancetype(address()); }
+    public @NativeType("FMOD_ERRORCALLBACK_INSTANCETYPE") int instancetype() { return ninstancetype(address()); }
     /** @return the value of the {@code instance} field. */
-    @NativeType("void *")
-    public long instance() { return ninstance(address()); }
+    public @NativeType("void *") long instance() { return ninstance(address()); }
     /** @return a {@link ByteBuffer} view of the null-terminated string pointed to by the {@code functionname} field. */
-    @NativeType("char const *")
-    public ByteBuffer functionname() { return nfunctionname(address()); }
+    public @NativeType("char const *") ByteBuffer functionname() { return nfunctionname(address()); }
     /** @return the null-terminated string pointed to by the {@code functionname} field. */
-    @NativeType("char const *")
-    public String functionnameString() { return nfunctionnameString(address()); }
+    public @NativeType("char const *") String functionnameString() { return nfunctionnameString(address()); }
     /** @return a {@link ByteBuffer} view of the null-terminated string pointed to by the {@code functionparams} field. */
-    @NativeType("char const *")
-    public ByteBuffer functionparams() { return nfunctionparams(address()); }
+    public @NativeType("char const *") ByteBuffer functionparams() { return nfunctionparams(address()); }
     /** @return the null-terminated string pointed to by the {@code functionparams} field. */
-    @NativeType("char const *")
-    public String functionparamsString() { return nfunctionparamsString(address()); }
+    public @NativeType("char const *") String functionparamsString() { return nfunctionparamsString(address()); }
 
     /** Sets the specified value to the {@code result} field. */
     public FMOD_ERRORCALLBACK_INFO result(@NativeType("FMOD_RESULT") int value) { nresult(address(), value); return this; }
@@ -129,7 +122,6 @@ public class FMOD_ERRORCALLBACK_INFO extends Struct<FMOD_ERRORCALLBACK_INFO> imp
         instance(instance);
         functionname(functionname);
         functionparams(functionparams);
-
         return this;
     }
 
@@ -159,7 +151,7 @@ public class FMOD_ERRORCALLBACK_INFO extends Struct<FMOD_ERRORCALLBACK_INFO> imp
 
     /** Returns a new {@code FMOD_ERRORCALLBACK_INFO} instance allocated with {@link BufferUtils}. */
     public static FMOD_ERRORCALLBACK_INFO create() {
-        ByteBuffer container = BufferUtils.createByteBuffer(SIZEOF);
+        var container = BufferUtils.createByteBuffer(SIZEOF);
         return new FMOD_ERRORCALLBACK_INFO(memAddress(container), container);
     }
 
@@ -197,7 +189,7 @@ public class FMOD_ERRORCALLBACK_INFO extends Struct<FMOD_ERRORCALLBACK_INFO> imp
      * @param capacity the buffer capacity
      */
     public static FMOD_ERRORCALLBACK_INFO.Buffer create(int capacity) {
-        ByteBuffer container = __create(capacity, SIZEOF);
+        var container = __create(capacity, SIZEOF);
         return new Buffer(memAddress(container), container, -1, 0, capacity, capacity);
     }
 
@@ -256,19 +248,19 @@ public class FMOD_ERRORCALLBACK_INFO extends Struct<FMOD_ERRORCALLBACK_INFO> imp
 
     // -----------------------------------
 
-    /** Unsafe version of {@link #result}. */
+    /** Unsafe version of {@link #result() result}. */
     public static int nresult(long struct) { return memGetInt(struct + FMOD_ERRORCALLBACK_INFO.RESULT); }
-    /** Unsafe version of {@link #instancetype}. */
+    /** Unsafe version of {@link #instancetype() instancetype}. */
     public static int ninstancetype(long struct) { return memGetInt(struct + FMOD_ERRORCALLBACK_INFO.INSTANCETYPE); }
-    /** Unsafe version of {@link #instance}. */
+    /** Unsafe version of {@link #instance() instance}. */
     public static long ninstance(long struct) { return memGetAddress(struct + FMOD_ERRORCALLBACK_INFO.INSTANCE); }
-    /** Unsafe version of {@link #functionname}. */
+    /** Unsafe version of {@link #functionname() functionname}. */
     public static ByteBuffer nfunctionname(long struct) { return memByteBufferNT1(memGetAddress(struct + FMOD_ERRORCALLBACK_INFO.FUNCTIONNAME)); }
-    /** Unsafe version of {@link #functionnameString}. */
+    /** Unsafe version of {@link #functionnameString() functionnameString}. */
     public static String nfunctionnameString(long struct) { return memUTF8(memGetAddress(struct + FMOD_ERRORCALLBACK_INFO.FUNCTIONNAME)); }
-    /** Unsafe version of {@link #functionparams}. */
+    /** Unsafe version of {@link #functionparams() functionparams}. */
     public static ByteBuffer nfunctionparams(long struct) { return memByteBufferNT1(memGetAddress(struct + FMOD_ERRORCALLBACK_INFO.FUNCTIONPARAMS)); }
-    /** Unsafe version of {@link #functionparamsString}. */
+    /** Unsafe version of {@link #functionparamsString() functionparamsString}. */
     public static String nfunctionparamsString(long struct) { return memUTF8(memGetAddress(struct + FMOD_ERRORCALLBACK_INFO.FUNCTIONPARAMS)); }
 
     /** Unsafe version of {@link #result(int) result}. */
@@ -279,12 +271,16 @@ public class FMOD_ERRORCALLBACK_INFO extends Struct<FMOD_ERRORCALLBACK_INFO> imp
     public static void ninstance(long struct, long value) { memPutAddress(struct + FMOD_ERRORCALLBACK_INFO.INSTANCE, check(value)); }
     /** Unsafe version of {@link #functionname(ByteBuffer) functionname}. */
     public static void nfunctionname(long struct, ByteBuffer value) {
-        if (CHECKS) { checkNT1(value); }
+        if (CHECKS) {
+            checkNT1(value);
+        }
         memPutAddress(struct + FMOD_ERRORCALLBACK_INFO.FUNCTIONNAME, memAddress(value));
     }
     /** Unsafe version of {@link #functionparams(ByteBuffer) functionparams}. */
     public static void nfunctionparams(long struct, ByteBuffer value) {
-        if (CHECKS) { checkNT1(value); }
+        if (CHECKS) {
+            checkNT1(value);
+        }
         memPutAddress(struct + FMOD_ERRORCALLBACK_INFO.FUNCTIONPARAMS, memAddress(value));
     }
 
@@ -343,26 +339,19 @@ public class FMOD_ERRORCALLBACK_INFO extends Struct<FMOD_ERRORCALLBACK_INFO> imp
         }
 
         /** @return the value of the {@code result} field. */
-        @NativeType("FMOD_RESULT")
-        public int result() { return FMOD_ERRORCALLBACK_INFO.nresult(address()); }
+        public @NativeType("FMOD_RESULT") int result() { return FMOD_ERRORCALLBACK_INFO.nresult(address()); }
         /** @return the value of the {@code instancetype} field. */
-        @NativeType("FMOD_ERRORCALLBACK_INSTANCETYPE")
-        public int instancetype() { return FMOD_ERRORCALLBACK_INFO.ninstancetype(address()); }
+        public @NativeType("FMOD_ERRORCALLBACK_INSTANCETYPE") int instancetype() { return FMOD_ERRORCALLBACK_INFO.ninstancetype(address()); }
         /** @return the value of the {@code instance} field. */
-        @NativeType("void *")
-        public long instance() { return FMOD_ERRORCALLBACK_INFO.ninstance(address()); }
+        public @NativeType("void *") long instance() { return FMOD_ERRORCALLBACK_INFO.ninstance(address()); }
         /** @return a {@link ByteBuffer} view of the null-terminated string pointed to by the {@code functionname} field. */
-        @NativeType("char const *")
-        public ByteBuffer functionname() { return FMOD_ERRORCALLBACK_INFO.nfunctionname(address()); }
+        public @NativeType("char const *") ByteBuffer functionname() { return FMOD_ERRORCALLBACK_INFO.nfunctionname(address()); }
         /** @return the null-terminated string pointed to by the {@code functionname} field. */
-        @NativeType("char const *")
-        public String functionnameString() { return FMOD_ERRORCALLBACK_INFO.nfunctionnameString(address()); }
+        public @NativeType("char const *") String functionnameString() { return FMOD_ERRORCALLBACK_INFO.nfunctionnameString(address()); }
         /** @return a {@link ByteBuffer} view of the null-terminated string pointed to by the {@code functionparams} field. */
-        @NativeType("char const *")
-        public ByteBuffer functionparams() { return FMOD_ERRORCALLBACK_INFO.nfunctionparams(address()); }
+        public @NativeType("char const *") ByteBuffer functionparams() { return FMOD_ERRORCALLBACK_INFO.nfunctionparams(address()); }
         /** @return the null-terminated string pointed to by the {@code functionparams} field. */
-        @NativeType("char const *")
-        public String functionparamsString() { return FMOD_ERRORCALLBACK_INFO.nfunctionparamsString(address()); }
+        public @NativeType("char const *") String functionparamsString() { return FMOD_ERRORCALLBACK_INFO.nfunctionparamsString(address()); }
 
         /** Sets the specified value to the {@code result} field. */
         public FMOD_ERRORCALLBACK_INFO.Buffer result(@NativeType("FMOD_RESULT") int value) { FMOD_ERRORCALLBACK_INFO.nresult(address(), value); return this; }

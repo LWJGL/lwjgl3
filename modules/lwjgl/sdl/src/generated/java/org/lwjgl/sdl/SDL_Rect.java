@@ -13,7 +13,6 @@ import org.lwjgl.*;
 import org.lwjgl.system.*;
 
 import static org.lwjgl.system.MemoryUtil.*;
-import static org.lwjgl.system.MemoryStack.*;
 
 /**
  * <pre>{@code
@@ -40,7 +39,7 @@ public class SDL_Rect extends Struct<SDL_Rect> implements NativeResource {
         H;
 
     static {
-        Layout layout = __struct(
+        var layout = __struct(
             __member(4),
             __member(4),
             __member(4),
@@ -72,7 +71,8 @@ public class SDL_Rect extends Struct<SDL_Rect> implements NativeResource {
      * <p>The created instance holds a strong reference to the container object.</p>
      */
     public SDL_Rect(ByteBuffer container) {
-        super(memAddress(container), __checkContainer(container, SIZEOF));
+        __checkContainer(container, SIZEOF);
+        super(memAddress(container), container);
     }
 
     @Override
@@ -107,7 +107,6 @@ public class SDL_Rect extends Struct<SDL_Rect> implements NativeResource {
         y(y);
         w(w);
         h(h);
-
         return this;
     }
 
@@ -137,7 +136,7 @@ public class SDL_Rect extends Struct<SDL_Rect> implements NativeResource {
 
     /** Returns a new {@code SDL_Rect} instance allocated with {@link BufferUtils}. */
     public static SDL_Rect create() {
-        ByteBuffer container = BufferUtils.createByteBuffer(SIZEOF);
+        var container = BufferUtils.createByteBuffer(SIZEOF);
         return new SDL_Rect(memAddress(container), container);
     }
 
@@ -175,7 +174,7 @@ public class SDL_Rect extends Struct<SDL_Rect> implements NativeResource {
      * @param capacity the buffer capacity
      */
     public static SDL_Rect.Buffer create(int capacity) {
-        ByteBuffer container = __create(capacity, SIZEOF);
+        var container = __create(capacity, SIZEOF);
         return new Buffer(memAddress(container), container, -1, 0, capacity, capacity);
     }
 
@@ -234,13 +233,13 @@ public class SDL_Rect extends Struct<SDL_Rect> implements NativeResource {
 
     // -----------------------------------
 
-    /** Unsafe version of {@link #x}. */
+    /** Unsafe version of {@link #x() x}. */
     public static int nx(long struct) { return memGetInt(struct + SDL_Rect.X); }
-    /** Unsafe version of {@link #y}. */
+    /** Unsafe version of {@link #y() y}. */
     public static int ny(long struct) { return memGetInt(struct + SDL_Rect.Y); }
-    /** Unsafe version of {@link #w}. */
+    /** Unsafe version of {@link #w() w}. */
     public static int nw(long struct) { return memGetInt(struct + SDL_Rect.W); }
-    /** Unsafe version of {@link #h}. */
+    /** Unsafe version of {@link #h() h}. */
     public static int nh(long struct) { return memGetInt(struct + SDL_Rect.H); }
 
     /** Unsafe version of {@link #x(int) x}. */

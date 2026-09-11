@@ -14,7 +14,6 @@ import org.lwjgl.system.*;
 
 import static org.lwjgl.system.Checks.*;
 import static org.lwjgl.system.MemoryUtil.*;
-import static org.lwjgl.system.MemoryStack.*;
 
 /**
  * <pre><code>
@@ -43,7 +42,7 @@ public class XrSpatialAnchorsCreateInfoFromUuidsML extends Struct<XrSpatialAncho
         UUIDS;
 
     static {
-        Layout layout = __struct(
+        var layout = __struct(
             __member(4),
             __member(POINTER_SIZE),
             __member(POINTER_SIZE),
@@ -77,27 +76,23 @@ public class XrSpatialAnchorsCreateInfoFromUuidsML extends Struct<XrSpatialAncho
      * <p>The created instance holds a strong reference to the container object.</p>
      */
     public XrSpatialAnchorsCreateInfoFromUuidsML(ByteBuffer container) {
-        super(memAddress(container), __checkContainer(container, SIZEOF));
+        __checkContainer(container, SIZEOF);
+        super(memAddress(container), container);
     }
 
     @Override
     public int sizeof() { return SIZEOF; }
 
     /** @return the value of the {@code type} field. */
-    @NativeType("XrStructureType")
-    public int type() { return ntype(address()); }
+    public @NativeType("XrStructureType") int type() { return ntype(address()); }
     /** @return the value of the {@code next} field. */
-    @NativeType("void const *")
-    public long next() { return nnext(address()); }
+    public @NativeType("void const *") long next() { return nnext(address()); }
     /** @return the value of the {@code storage} field. */
-    @NativeType("XrSpatialAnchorsStorageML")
-    public long storage() { return nstorage(address()); }
+    public @NativeType("XrSpatialAnchorsStorageML") long storage() { return nstorage(address()); }
     /** @return the value of the {@code uuidCount} field. */
-    @NativeType("uint32_t")
-    public int uuidCount() { return nuuidCount(address()); }
+    public @NativeType("uint32_t") int uuidCount() { return nuuidCount(address()); }
     /** @return a {@link XrUuidEXT.Buffer} view of the struct array pointed to by the {@code uuids} field. */
-    @NativeType("XrUuidEXT const *")
-    public XrUuidEXT.Buffer uuids() { return nuuids(address()); }
+    public @NativeType("XrUuidEXT const *") XrUuidEXT.Buffer uuids() { return nuuids(address()); }
 
     /** Sets the specified value to the {@code type} field. */
     public XrSpatialAnchorsCreateInfoFromUuidsML type(@NativeType("XrStructureType") int value) { ntype(address(), value); return this; }
@@ -121,7 +116,6 @@ public class XrSpatialAnchorsCreateInfoFromUuidsML extends Struct<XrSpatialAncho
         next(next);
         storage(storage);
         uuids(uuids);
-
         return this;
     }
 
@@ -151,7 +145,7 @@ public class XrSpatialAnchorsCreateInfoFromUuidsML extends Struct<XrSpatialAncho
 
     /** Returns a new {@code XrSpatialAnchorsCreateInfoFromUuidsML} instance allocated with {@link BufferUtils}. */
     public static XrSpatialAnchorsCreateInfoFromUuidsML create() {
-        ByteBuffer container = BufferUtils.createByteBuffer(SIZEOF);
+        var container = BufferUtils.createByteBuffer(SIZEOF);
         return new XrSpatialAnchorsCreateInfoFromUuidsML(memAddress(container), container);
     }
 
@@ -194,7 +188,7 @@ public class XrSpatialAnchorsCreateInfoFromUuidsML extends Struct<XrSpatialAncho
      * @param capacity the buffer capacity
      */
     public static XrSpatialAnchorsCreateInfoFromUuidsML.Buffer create(int capacity) {
-        ByteBuffer container = __create(capacity, SIZEOF);
+        var container = __create(capacity, SIZEOF);
         return new Buffer(memAddress(container), container, -1, 0, capacity, capacity);
     }
 
@@ -258,15 +252,15 @@ public class XrSpatialAnchorsCreateInfoFromUuidsML extends Struct<XrSpatialAncho
 
     // -----------------------------------
 
-    /** Unsafe version of {@link #type}. */
+    /** Unsafe version of {@link #type() type}. */
     public static int ntype(long struct) { return memGetInt(struct + XrSpatialAnchorsCreateInfoFromUuidsML.TYPE); }
-    /** Unsafe version of {@link #next}. */
+    /** Unsafe version of {@link #next() next}. */
     public static long nnext(long struct) { return memGetAddress(struct + XrSpatialAnchorsCreateInfoFromUuidsML.NEXT); }
-    /** Unsafe version of {@link #storage}. */
+    /** Unsafe version of {@link #storage() storage}. */
     public static long nstorage(long struct) { return memGetAddress(struct + XrSpatialAnchorsCreateInfoFromUuidsML.STORAGE); }
-    /** Unsafe version of {@link #uuidCount}. */
+    /** Unsafe version of {@link #uuidCount() uuidCount}. */
     public static int nuuidCount(long struct) { return memGetInt(struct + XrSpatialAnchorsCreateInfoFromUuidsML.UUIDCOUNT); }
-    /** Unsafe version of {@link #uuids}. */
+    /** Unsafe version of {@link #uuids() uuids}. */
     public static XrUuidEXT.Buffer nuuids(long struct) { return XrUuidEXT.create(memGetAddress(struct + XrSpatialAnchorsCreateInfoFromUuidsML.UUIDS), nuuidCount(struct)); }
 
     /** Unsafe version of {@link #type(int) type}. */
@@ -278,7 +272,10 @@ public class XrSpatialAnchorsCreateInfoFromUuidsML extends Struct<XrSpatialAncho
     /** Sets the specified value to the {@code uuidCount} field of the specified {@code struct}. */
     public static void nuuidCount(long struct, int value) { memPutInt(struct + XrSpatialAnchorsCreateInfoFromUuidsML.UUIDCOUNT, value); }
     /** Unsafe version of {@link #uuids(XrUuidEXT.Buffer) uuids}. */
-    public static void nuuids(long struct, XrUuidEXT.Buffer value) { memPutAddress(struct + XrSpatialAnchorsCreateInfoFromUuidsML.UUIDS, value.address()); nuuidCount(struct, value.remaining()); }
+    public static void nuuids(long struct, XrUuidEXT.Buffer value) {
+        memPutAddress(struct + XrSpatialAnchorsCreateInfoFromUuidsML.UUIDS, value.address());
+        nuuidCount(struct, value.remaining());
+    }
 
     /**
      * Validates pointer members that should not be {@code NULL}.
@@ -334,20 +331,15 @@ public class XrSpatialAnchorsCreateInfoFromUuidsML extends Struct<XrSpatialAncho
         }
 
         /** @return the value of the {@code type} field. */
-        @NativeType("XrStructureType")
-        public int type() { return XrSpatialAnchorsCreateInfoFromUuidsML.ntype(address()); }
+        public @NativeType("XrStructureType") int type() { return XrSpatialAnchorsCreateInfoFromUuidsML.ntype(address()); }
         /** @return the value of the {@code next} field. */
-        @NativeType("void const *")
-        public long next() { return XrSpatialAnchorsCreateInfoFromUuidsML.nnext(address()); }
+        public @NativeType("void const *") long next() { return XrSpatialAnchorsCreateInfoFromUuidsML.nnext(address()); }
         /** @return the value of the {@code storage} field. */
-        @NativeType("XrSpatialAnchorsStorageML")
-        public long storage() { return XrSpatialAnchorsCreateInfoFromUuidsML.nstorage(address()); }
+        public @NativeType("XrSpatialAnchorsStorageML") long storage() { return XrSpatialAnchorsCreateInfoFromUuidsML.nstorage(address()); }
         /** @return the value of the {@code uuidCount} field. */
-        @NativeType("uint32_t")
-        public int uuidCount() { return XrSpatialAnchorsCreateInfoFromUuidsML.nuuidCount(address()); }
+        public @NativeType("uint32_t") int uuidCount() { return XrSpatialAnchorsCreateInfoFromUuidsML.nuuidCount(address()); }
         /** @return a {@link XrUuidEXT.Buffer} view of the struct array pointed to by the {@code uuids} field. */
-        @NativeType("XrUuidEXT const *")
-        public XrUuidEXT.Buffer uuids() { return XrSpatialAnchorsCreateInfoFromUuidsML.nuuids(address()); }
+        public @NativeType("XrUuidEXT const *") XrUuidEXT.Buffer uuids() { return XrSpatialAnchorsCreateInfoFromUuidsML.nuuids(address()); }
 
         /** Sets the specified value to the {@code type} field. */
         public XrSpatialAnchorsCreateInfoFromUuidsML.Buffer type(@NativeType("XrStructureType") int value) { XrSpatialAnchorsCreateInfoFromUuidsML.ntype(address(), value); return this; }

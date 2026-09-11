@@ -13,7 +13,6 @@ import org.lwjgl.*;
 import org.lwjgl.system.*;
 
 import static org.lwjgl.system.MemoryUtil.*;
-import static org.lwjgl.system.MemoryStack.*;
 
 /**
  * <pre>{@code
@@ -38,7 +37,7 @@ public class VkVertexInputBindingDescription extends Struct<VkVertexInputBinding
         INPUTRATE;
 
     static {
-        Layout layout = __struct(
+        var layout = __struct(
             __member(4),
             __member(4),
             __member(4)
@@ -68,21 +67,19 @@ public class VkVertexInputBindingDescription extends Struct<VkVertexInputBinding
      * <p>The created instance holds a strong reference to the container object.</p>
      */
     public VkVertexInputBindingDescription(ByteBuffer container) {
-        super(memAddress(container), __checkContainer(container, SIZEOF));
+        __checkContainer(container, SIZEOF);
+        super(memAddress(container), container);
     }
 
     @Override
     public int sizeof() { return SIZEOF; }
 
     /** @return the value of the {@code binding} field. */
-    @NativeType("uint32_t")
-    public int binding() { return nbinding(address()); }
+    public @NativeType("uint32_t") int binding() { return nbinding(address()); }
     /** @return the value of the {@code stride} field. */
-    @NativeType("uint32_t")
-    public int stride() { return nstride(address()); }
+    public @NativeType("uint32_t") int stride() { return nstride(address()); }
     /** @return the value of the {@code inputRate} field. */
-    @NativeType("VkVertexInputRate")
-    public int inputRate() { return ninputRate(address()); }
+    public @NativeType("VkVertexInputRate") int inputRate() { return ninputRate(address()); }
 
     /** Sets the specified value to the {@code binding} field. */
     public VkVertexInputBindingDescription binding(@NativeType("uint32_t") int value) { nbinding(address(), value); return this; }
@@ -100,7 +97,6 @@ public class VkVertexInputBindingDescription extends Struct<VkVertexInputBinding
         binding(binding);
         stride(stride);
         inputRate(inputRate);
-
         return this;
     }
 
@@ -130,7 +126,7 @@ public class VkVertexInputBindingDescription extends Struct<VkVertexInputBinding
 
     /** Returns a new {@code VkVertexInputBindingDescription} instance allocated with {@link BufferUtils}. */
     public static VkVertexInputBindingDescription create() {
-        ByteBuffer container = BufferUtils.createByteBuffer(SIZEOF);
+        var container = BufferUtils.createByteBuffer(SIZEOF);
         return new VkVertexInputBindingDescription(memAddress(container), container);
     }
 
@@ -168,7 +164,7 @@ public class VkVertexInputBindingDescription extends Struct<VkVertexInputBinding
      * @param capacity the buffer capacity
      */
     public static VkVertexInputBindingDescription.Buffer create(int capacity) {
-        ByteBuffer container = __create(capacity, SIZEOF);
+        var container = __create(capacity, SIZEOF);
         return new Buffer(memAddress(container), container, -1, 0, capacity, capacity);
     }
 
@@ -227,11 +223,11 @@ public class VkVertexInputBindingDescription extends Struct<VkVertexInputBinding
 
     // -----------------------------------
 
-    /** Unsafe version of {@link #binding}. */
+    /** Unsafe version of {@link #binding() binding}. */
     public static int nbinding(long struct) { return memGetInt(struct + VkVertexInputBindingDescription.BINDING); }
-    /** Unsafe version of {@link #stride}. */
+    /** Unsafe version of {@link #stride() stride}. */
     public static int nstride(long struct) { return memGetInt(struct + VkVertexInputBindingDescription.STRIDE); }
-    /** Unsafe version of {@link #inputRate}. */
+    /** Unsafe version of {@link #inputRate() inputRate}. */
     public static int ninputRate(long struct) { return memGetInt(struct + VkVertexInputBindingDescription.INPUTRATE); }
 
     /** Unsafe version of {@link #binding(int) binding}. */
@@ -285,14 +281,11 @@ public class VkVertexInputBindingDescription extends Struct<VkVertexInputBinding
         }
 
         /** @return the value of the {@code binding} field. */
-        @NativeType("uint32_t")
-        public int binding() { return VkVertexInputBindingDescription.nbinding(address()); }
+        public @NativeType("uint32_t") int binding() { return VkVertexInputBindingDescription.nbinding(address()); }
         /** @return the value of the {@code stride} field. */
-        @NativeType("uint32_t")
-        public int stride() { return VkVertexInputBindingDescription.nstride(address()); }
+        public @NativeType("uint32_t") int stride() { return VkVertexInputBindingDescription.nstride(address()); }
         /** @return the value of the {@code inputRate} field. */
-        @NativeType("VkVertexInputRate")
-        public int inputRate() { return VkVertexInputBindingDescription.ninputRate(address()); }
+        public @NativeType("VkVertexInputRate") int inputRate() { return VkVertexInputBindingDescription.ninputRate(address()); }
 
         /** Sets the specified value to the {@code binding} field. */
         public VkVertexInputBindingDescription.Buffer binding(@NativeType("uint32_t") int value) { VkVertexInputBindingDescription.nbinding(address(), value); return this; }

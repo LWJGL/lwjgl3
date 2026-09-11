@@ -13,7 +13,6 @@ import org.lwjgl.*;
 import org.lwjgl.system.*;
 
 import static org.lwjgl.system.MemoryUtil.*;
-import static org.lwjgl.system.MemoryStack.*;
 
 /**
  * <pre>{@code
@@ -42,7 +41,7 @@ public class VkPhysicalDeviceFragmentShadingRateEnumsFeaturesNV extends Struct<V
         NOINVOCATIONFRAGMENTSHADINGRATES;
 
     static {
-        Layout layout = __struct(
+        var layout = __struct(
             __member(4),
             __member(POINTER_SIZE),
             __member(4),
@@ -76,27 +75,23 @@ public class VkPhysicalDeviceFragmentShadingRateEnumsFeaturesNV extends Struct<V
      * <p>The created instance holds a strong reference to the container object.</p>
      */
     public VkPhysicalDeviceFragmentShadingRateEnumsFeaturesNV(ByteBuffer container) {
-        super(memAddress(container), __checkContainer(container, SIZEOF));
+        __checkContainer(container, SIZEOF);
+        super(memAddress(container), container);
     }
 
     @Override
     public int sizeof() { return SIZEOF; }
 
     /** @return the value of the {@code sType} field. */
-    @NativeType("VkStructureType")
-    public int sType() { return nsType(address()); }
+    public @NativeType("VkStructureType") int sType() { return nsType(address()); }
     /** @return the value of the {@code pNext} field. */
-    @NativeType("void *")
-    public long pNext() { return npNext(address()); }
+    public @NativeType("void *") long pNext() { return npNext(address()); }
     /** @return the value of the {@code fragmentShadingRateEnums} field. */
-    @NativeType("VkBool32")
-    public boolean fragmentShadingRateEnums() { return nfragmentShadingRateEnums(address()) != 0; }
+    public @NativeType("VkBool32") boolean fragmentShadingRateEnums() { return nfragmentShadingRateEnums(address()) != 0; }
     /** @return the value of the {@code supersampleFragmentShadingRates} field. */
-    @NativeType("VkBool32")
-    public boolean supersampleFragmentShadingRates() { return nsupersampleFragmentShadingRates(address()) != 0; }
+    public @NativeType("VkBool32") boolean supersampleFragmentShadingRates() { return nsupersampleFragmentShadingRates(address()) != 0; }
     /** @return the value of the {@code noInvocationFragmentShadingRates} field. */
-    @NativeType("VkBool32")
-    public boolean noInvocationFragmentShadingRates() { return nnoInvocationFragmentShadingRates(address()) != 0; }
+    public @NativeType("VkBool32") boolean noInvocationFragmentShadingRates() { return nnoInvocationFragmentShadingRates(address()) != 0; }
 
     /** Sets the specified value to the {@code sType} field. */
     public VkPhysicalDeviceFragmentShadingRateEnumsFeaturesNV sType(@NativeType("VkStructureType") int value) { nsType(address(), value); return this; }
@@ -124,7 +119,6 @@ public class VkPhysicalDeviceFragmentShadingRateEnumsFeaturesNV extends Struct<V
         fragmentShadingRateEnums(fragmentShadingRateEnums);
         supersampleFragmentShadingRates(supersampleFragmentShadingRates);
         noInvocationFragmentShadingRates(noInvocationFragmentShadingRates);
-
         return this;
     }
 
@@ -154,7 +148,7 @@ public class VkPhysicalDeviceFragmentShadingRateEnumsFeaturesNV extends Struct<V
 
     /** Returns a new {@code VkPhysicalDeviceFragmentShadingRateEnumsFeaturesNV} instance allocated with {@link BufferUtils}. */
     public static VkPhysicalDeviceFragmentShadingRateEnumsFeaturesNV create() {
-        ByteBuffer container = BufferUtils.createByteBuffer(SIZEOF);
+        var container = BufferUtils.createByteBuffer(SIZEOF);
         return new VkPhysicalDeviceFragmentShadingRateEnumsFeaturesNV(memAddress(container), container);
     }
 
@@ -192,7 +186,7 @@ public class VkPhysicalDeviceFragmentShadingRateEnumsFeaturesNV extends Struct<V
      * @param capacity the buffer capacity
      */
     public static VkPhysicalDeviceFragmentShadingRateEnumsFeaturesNV.Buffer create(int capacity) {
-        ByteBuffer container = __create(capacity, SIZEOF);
+        var container = __create(capacity, SIZEOF);
         return new Buffer(memAddress(container), container, -1, 0, capacity, capacity);
     }
 
@@ -251,15 +245,15 @@ public class VkPhysicalDeviceFragmentShadingRateEnumsFeaturesNV extends Struct<V
 
     // -----------------------------------
 
-    /** Unsafe version of {@link #sType}. */
+    /** Unsafe version of {@link #sType() sType}. */
     public static int nsType(long struct) { return memGetInt(struct + VkPhysicalDeviceFragmentShadingRateEnumsFeaturesNV.STYPE); }
-    /** Unsafe version of {@link #pNext}. */
+    /** Unsafe version of {@link #pNext() pNext}. */
     public static long npNext(long struct) { return memGetAddress(struct + VkPhysicalDeviceFragmentShadingRateEnumsFeaturesNV.PNEXT); }
-    /** Unsafe version of {@link #fragmentShadingRateEnums}. */
+    /** Unsafe version of {@link #fragmentShadingRateEnums() fragmentShadingRateEnums}. */
     public static int nfragmentShadingRateEnums(long struct) { return memGetInt(struct + VkPhysicalDeviceFragmentShadingRateEnumsFeaturesNV.FRAGMENTSHADINGRATEENUMS); }
-    /** Unsafe version of {@link #supersampleFragmentShadingRates}. */
+    /** Unsafe version of {@link #supersampleFragmentShadingRates() supersampleFragmentShadingRates}. */
     public static int nsupersampleFragmentShadingRates(long struct) { return memGetInt(struct + VkPhysicalDeviceFragmentShadingRateEnumsFeaturesNV.SUPERSAMPLEFRAGMENTSHADINGRATES); }
-    /** Unsafe version of {@link #noInvocationFragmentShadingRates}. */
+    /** Unsafe version of {@link #noInvocationFragmentShadingRates() noInvocationFragmentShadingRates}. */
     public static int nnoInvocationFragmentShadingRates(long struct) { return memGetInt(struct + VkPhysicalDeviceFragmentShadingRateEnumsFeaturesNV.NOINVOCATIONFRAGMENTSHADINGRATES); }
 
     /** Unsafe version of {@link #sType(int) sType}. */
@@ -317,20 +311,15 @@ public class VkPhysicalDeviceFragmentShadingRateEnumsFeaturesNV extends Struct<V
         }
 
         /** @return the value of the {@code sType} field. */
-        @NativeType("VkStructureType")
-        public int sType() { return VkPhysicalDeviceFragmentShadingRateEnumsFeaturesNV.nsType(address()); }
+        public @NativeType("VkStructureType") int sType() { return VkPhysicalDeviceFragmentShadingRateEnumsFeaturesNV.nsType(address()); }
         /** @return the value of the {@code pNext} field. */
-        @NativeType("void *")
-        public long pNext() { return VkPhysicalDeviceFragmentShadingRateEnumsFeaturesNV.npNext(address()); }
+        public @NativeType("void *") long pNext() { return VkPhysicalDeviceFragmentShadingRateEnumsFeaturesNV.npNext(address()); }
         /** @return the value of the {@code fragmentShadingRateEnums} field. */
-        @NativeType("VkBool32")
-        public boolean fragmentShadingRateEnums() { return VkPhysicalDeviceFragmentShadingRateEnumsFeaturesNV.nfragmentShadingRateEnums(address()) != 0; }
+        public @NativeType("VkBool32") boolean fragmentShadingRateEnums() { return VkPhysicalDeviceFragmentShadingRateEnumsFeaturesNV.nfragmentShadingRateEnums(address()) != 0; }
         /** @return the value of the {@code supersampleFragmentShadingRates} field. */
-        @NativeType("VkBool32")
-        public boolean supersampleFragmentShadingRates() { return VkPhysicalDeviceFragmentShadingRateEnumsFeaturesNV.nsupersampleFragmentShadingRates(address()) != 0; }
+        public @NativeType("VkBool32") boolean supersampleFragmentShadingRates() { return VkPhysicalDeviceFragmentShadingRateEnumsFeaturesNV.nsupersampleFragmentShadingRates(address()) != 0; }
         /** @return the value of the {@code noInvocationFragmentShadingRates} field. */
-        @NativeType("VkBool32")
-        public boolean noInvocationFragmentShadingRates() { return VkPhysicalDeviceFragmentShadingRateEnumsFeaturesNV.nnoInvocationFragmentShadingRates(address()) != 0; }
+        public @NativeType("VkBool32") boolean noInvocationFragmentShadingRates() { return VkPhysicalDeviceFragmentShadingRateEnumsFeaturesNV.nnoInvocationFragmentShadingRates(address()) != 0; }
 
         /** Sets the specified value to the {@code sType} field. */
         public VkPhysicalDeviceFragmentShadingRateEnumsFeaturesNV.Buffer sType(@NativeType("VkStructureType") int value) { VkPhysicalDeviceFragmentShadingRateEnumsFeaturesNV.nsType(address(), value); return this; }

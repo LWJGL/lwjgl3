@@ -13,7 +13,6 @@ import org.lwjgl.*;
 import org.lwjgl.system.*;
 
 import static org.lwjgl.system.MemoryUtil.*;
-import static org.lwjgl.system.MemoryStack.*;
 
 /**
  * <pre>{@code
@@ -60,7 +59,7 @@ public class VkPhysicalDeviceVulkan11Features extends Struct<VkPhysicalDeviceVul
         SHADERDRAWPARAMETERS;
 
     static {
-        Layout layout = __struct(
+        var layout = __struct(
             __member(4),
             __member(POINTER_SIZE),
             __member(4),
@@ -112,54 +111,41 @@ public class VkPhysicalDeviceVulkan11Features extends Struct<VkPhysicalDeviceVul
      * <p>The created instance holds a strong reference to the container object.</p>
      */
     public VkPhysicalDeviceVulkan11Features(ByteBuffer container) {
-        super(memAddress(container), __checkContainer(container, SIZEOF));
+        __checkContainer(container, SIZEOF);
+        super(memAddress(container), container);
     }
 
     @Override
     public int sizeof() { return SIZEOF; }
 
     /** @return the value of the {@code sType} field. */
-    @NativeType("VkStructureType")
-    public int sType() { return nsType(address()); }
+    public @NativeType("VkStructureType") int sType() { return nsType(address()); }
     /** @return the value of the {@code pNext} field. */
-    @NativeType("void *")
-    public long pNext() { return npNext(address()); }
+    public @NativeType("void *") long pNext() { return npNext(address()); }
     /** @return the value of the {@code storageBuffer16BitAccess} field. */
-    @NativeType("VkBool32")
-    public boolean storageBuffer16BitAccess() { return nstorageBuffer16BitAccess(address()) != 0; }
+    public @NativeType("VkBool32") boolean storageBuffer16BitAccess() { return nstorageBuffer16BitAccess(address()) != 0; }
     /** @return the value of the {@code uniformAndStorageBuffer16BitAccess} field. */
-    @NativeType("VkBool32")
-    public boolean uniformAndStorageBuffer16BitAccess() { return nuniformAndStorageBuffer16BitAccess(address()) != 0; }
+    public @NativeType("VkBool32") boolean uniformAndStorageBuffer16BitAccess() { return nuniformAndStorageBuffer16BitAccess(address()) != 0; }
     /** @return the value of the {@code storagePushConstant16} field. */
-    @NativeType("VkBool32")
-    public boolean storagePushConstant16() { return nstoragePushConstant16(address()) != 0; }
+    public @NativeType("VkBool32") boolean storagePushConstant16() { return nstoragePushConstant16(address()) != 0; }
     /** @return the value of the {@code storageInputOutput16} field. */
-    @NativeType("VkBool32")
-    public boolean storageInputOutput16() { return nstorageInputOutput16(address()) != 0; }
+    public @NativeType("VkBool32") boolean storageInputOutput16() { return nstorageInputOutput16(address()) != 0; }
     /** @return the value of the {@code multiview} field. */
-    @NativeType("VkBool32")
-    public boolean multiview() { return nmultiview(address()) != 0; }
+    public @NativeType("VkBool32") boolean multiview() { return nmultiview(address()) != 0; }
     /** @return the value of the {@code multiviewGeometryShader} field. */
-    @NativeType("VkBool32")
-    public boolean multiviewGeometryShader() { return nmultiviewGeometryShader(address()) != 0; }
+    public @NativeType("VkBool32") boolean multiviewGeometryShader() { return nmultiviewGeometryShader(address()) != 0; }
     /** @return the value of the {@code multiviewTessellationShader} field. */
-    @NativeType("VkBool32")
-    public boolean multiviewTessellationShader() { return nmultiviewTessellationShader(address()) != 0; }
+    public @NativeType("VkBool32") boolean multiviewTessellationShader() { return nmultiviewTessellationShader(address()) != 0; }
     /** @return the value of the {@code variablePointersStorageBuffer} field. */
-    @NativeType("VkBool32")
-    public boolean variablePointersStorageBuffer() { return nvariablePointersStorageBuffer(address()) != 0; }
+    public @NativeType("VkBool32") boolean variablePointersStorageBuffer() { return nvariablePointersStorageBuffer(address()) != 0; }
     /** @return the value of the {@code variablePointers} field. */
-    @NativeType("VkBool32")
-    public boolean variablePointers() { return nvariablePointers(address()) != 0; }
+    public @NativeType("VkBool32") boolean variablePointers() { return nvariablePointers(address()) != 0; }
     /** @return the value of the {@code protectedMemory} field. */
-    @NativeType("VkBool32")
-    public boolean protectedMemory() { return nprotectedMemory(address()) != 0; }
+    public @NativeType("VkBool32") boolean protectedMemory() { return nprotectedMemory(address()) != 0; }
     /** @return the value of the {@code samplerYcbcrConversion} field. */
-    @NativeType("VkBool32")
-    public boolean samplerYcbcrConversion() { return nsamplerYcbcrConversion(address()) != 0; }
+    public @NativeType("VkBool32") boolean samplerYcbcrConversion() { return nsamplerYcbcrConversion(address()) != 0; }
     /** @return the value of the {@code shaderDrawParameters} field. */
-    @NativeType("VkBool32")
-    public boolean shaderDrawParameters() { return nshaderDrawParameters(address()) != 0; }
+    public @NativeType("VkBool32") boolean shaderDrawParameters() { return nshaderDrawParameters(address()) != 0; }
 
     /** Sets the specified value to the {@code sType} field. */
     public VkPhysicalDeviceVulkan11Features sType(@NativeType("VkStructureType") int value) { nsType(address(), value); return this; }
@@ -223,7 +209,6 @@ public class VkPhysicalDeviceVulkan11Features extends Struct<VkPhysicalDeviceVul
         protectedMemory(protectedMemory);
         samplerYcbcrConversion(samplerYcbcrConversion);
         shaderDrawParameters(shaderDrawParameters);
-
         return this;
     }
 
@@ -253,7 +238,7 @@ public class VkPhysicalDeviceVulkan11Features extends Struct<VkPhysicalDeviceVul
 
     /** Returns a new {@code VkPhysicalDeviceVulkan11Features} instance allocated with {@link BufferUtils}. */
     public static VkPhysicalDeviceVulkan11Features create() {
-        ByteBuffer container = BufferUtils.createByteBuffer(SIZEOF);
+        var container = BufferUtils.createByteBuffer(SIZEOF);
         return new VkPhysicalDeviceVulkan11Features(memAddress(container), container);
     }
 
@@ -291,7 +276,7 @@ public class VkPhysicalDeviceVulkan11Features extends Struct<VkPhysicalDeviceVul
      * @param capacity the buffer capacity
      */
     public static VkPhysicalDeviceVulkan11Features.Buffer create(int capacity) {
-        ByteBuffer container = __create(capacity, SIZEOF);
+        var container = __create(capacity, SIZEOF);
         return new Buffer(memAddress(container), container, -1, 0, capacity, capacity);
     }
 
@@ -350,33 +335,33 @@ public class VkPhysicalDeviceVulkan11Features extends Struct<VkPhysicalDeviceVul
 
     // -----------------------------------
 
-    /** Unsafe version of {@link #sType}. */
+    /** Unsafe version of {@link #sType() sType}. */
     public static int nsType(long struct) { return memGetInt(struct + VkPhysicalDeviceVulkan11Features.STYPE); }
-    /** Unsafe version of {@link #pNext}. */
+    /** Unsafe version of {@link #pNext() pNext}. */
     public static long npNext(long struct) { return memGetAddress(struct + VkPhysicalDeviceVulkan11Features.PNEXT); }
-    /** Unsafe version of {@link #storageBuffer16BitAccess}. */
+    /** Unsafe version of {@link #storageBuffer16BitAccess() storageBuffer16BitAccess}. */
     public static int nstorageBuffer16BitAccess(long struct) { return memGetInt(struct + VkPhysicalDeviceVulkan11Features.STORAGEBUFFER16BITACCESS); }
-    /** Unsafe version of {@link #uniformAndStorageBuffer16BitAccess}. */
+    /** Unsafe version of {@link #uniformAndStorageBuffer16BitAccess() uniformAndStorageBuffer16BitAccess}. */
     public static int nuniformAndStorageBuffer16BitAccess(long struct) { return memGetInt(struct + VkPhysicalDeviceVulkan11Features.UNIFORMANDSTORAGEBUFFER16BITACCESS); }
-    /** Unsafe version of {@link #storagePushConstant16}. */
+    /** Unsafe version of {@link #storagePushConstant16() storagePushConstant16}. */
     public static int nstoragePushConstant16(long struct) { return memGetInt(struct + VkPhysicalDeviceVulkan11Features.STORAGEPUSHCONSTANT16); }
-    /** Unsafe version of {@link #storageInputOutput16}. */
+    /** Unsafe version of {@link #storageInputOutput16() storageInputOutput16}. */
     public static int nstorageInputOutput16(long struct) { return memGetInt(struct + VkPhysicalDeviceVulkan11Features.STORAGEINPUTOUTPUT16); }
-    /** Unsafe version of {@link #multiview}. */
+    /** Unsafe version of {@link #multiview() multiview}. */
     public static int nmultiview(long struct) { return memGetInt(struct + VkPhysicalDeviceVulkan11Features.MULTIVIEW); }
-    /** Unsafe version of {@link #multiviewGeometryShader}. */
+    /** Unsafe version of {@link #multiviewGeometryShader() multiviewGeometryShader}. */
     public static int nmultiviewGeometryShader(long struct) { return memGetInt(struct + VkPhysicalDeviceVulkan11Features.MULTIVIEWGEOMETRYSHADER); }
-    /** Unsafe version of {@link #multiviewTessellationShader}. */
+    /** Unsafe version of {@link #multiviewTessellationShader() multiviewTessellationShader}. */
     public static int nmultiviewTessellationShader(long struct) { return memGetInt(struct + VkPhysicalDeviceVulkan11Features.MULTIVIEWTESSELLATIONSHADER); }
-    /** Unsafe version of {@link #variablePointersStorageBuffer}. */
+    /** Unsafe version of {@link #variablePointersStorageBuffer() variablePointersStorageBuffer}. */
     public static int nvariablePointersStorageBuffer(long struct) { return memGetInt(struct + VkPhysicalDeviceVulkan11Features.VARIABLEPOINTERSSTORAGEBUFFER); }
-    /** Unsafe version of {@link #variablePointers}. */
+    /** Unsafe version of {@link #variablePointers() variablePointers}. */
     public static int nvariablePointers(long struct) { return memGetInt(struct + VkPhysicalDeviceVulkan11Features.VARIABLEPOINTERS); }
-    /** Unsafe version of {@link #protectedMemory}. */
+    /** Unsafe version of {@link #protectedMemory() protectedMemory}. */
     public static int nprotectedMemory(long struct) { return memGetInt(struct + VkPhysicalDeviceVulkan11Features.PROTECTEDMEMORY); }
-    /** Unsafe version of {@link #samplerYcbcrConversion}. */
+    /** Unsafe version of {@link #samplerYcbcrConversion() samplerYcbcrConversion}. */
     public static int nsamplerYcbcrConversion(long struct) { return memGetInt(struct + VkPhysicalDeviceVulkan11Features.SAMPLERYCBCRCONVERSION); }
-    /** Unsafe version of {@link #shaderDrawParameters}. */
+    /** Unsafe version of {@link #shaderDrawParameters() shaderDrawParameters}. */
     public static int nshaderDrawParameters(long struct) { return memGetInt(struct + VkPhysicalDeviceVulkan11Features.SHADERDRAWPARAMETERS); }
 
     /** Unsafe version of {@link #sType(int) sType}. */
@@ -452,47 +437,33 @@ public class VkPhysicalDeviceVulkan11Features extends Struct<VkPhysicalDeviceVul
         }
 
         /** @return the value of the {@code sType} field. */
-        @NativeType("VkStructureType")
-        public int sType() { return VkPhysicalDeviceVulkan11Features.nsType(address()); }
+        public @NativeType("VkStructureType") int sType() { return VkPhysicalDeviceVulkan11Features.nsType(address()); }
         /** @return the value of the {@code pNext} field. */
-        @NativeType("void *")
-        public long pNext() { return VkPhysicalDeviceVulkan11Features.npNext(address()); }
+        public @NativeType("void *") long pNext() { return VkPhysicalDeviceVulkan11Features.npNext(address()); }
         /** @return the value of the {@code storageBuffer16BitAccess} field. */
-        @NativeType("VkBool32")
-        public boolean storageBuffer16BitAccess() { return VkPhysicalDeviceVulkan11Features.nstorageBuffer16BitAccess(address()) != 0; }
+        public @NativeType("VkBool32") boolean storageBuffer16BitAccess() { return VkPhysicalDeviceVulkan11Features.nstorageBuffer16BitAccess(address()) != 0; }
         /** @return the value of the {@code uniformAndStorageBuffer16BitAccess} field. */
-        @NativeType("VkBool32")
-        public boolean uniformAndStorageBuffer16BitAccess() { return VkPhysicalDeviceVulkan11Features.nuniformAndStorageBuffer16BitAccess(address()) != 0; }
+        public @NativeType("VkBool32") boolean uniformAndStorageBuffer16BitAccess() { return VkPhysicalDeviceVulkan11Features.nuniformAndStorageBuffer16BitAccess(address()) != 0; }
         /** @return the value of the {@code storagePushConstant16} field. */
-        @NativeType("VkBool32")
-        public boolean storagePushConstant16() { return VkPhysicalDeviceVulkan11Features.nstoragePushConstant16(address()) != 0; }
+        public @NativeType("VkBool32") boolean storagePushConstant16() { return VkPhysicalDeviceVulkan11Features.nstoragePushConstant16(address()) != 0; }
         /** @return the value of the {@code storageInputOutput16} field. */
-        @NativeType("VkBool32")
-        public boolean storageInputOutput16() { return VkPhysicalDeviceVulkan11Features.nstorageInputOutput16(address()) != 0; }
+        public @NativeType("VkBool32") boolean storageInputOutput16() { return VkPhysicalDeviceVulkan11Features.nstorageInputOutput16(address()) != 0; }
         /** @return the value of the {@code multiview} field. */
-        @NativeType("VkBool32")
-        public boolean multiview() { return VkPhysicalDeviceVulkan11Features.nmultiview(address()) != 0; }
+        public @NativeType("VkBool32") boolean multiview() { return VkPhysicalDeviceVulkan11Features.nmultiview(address()) != 0; }
         /** @return the value of the {@code multiviewGeometryShader} field. */
-        @NativeType("VkBool32")
-        public boolean multiviewGeometryShader() { return VkPhysicalDeviceVulkan11Features.nmultiviewGeometryShader(address()) != 0; }
+        public @NativeType("VkBool32") boolean multiviewGeometryShader() { return VkPhysicalDeviceVulkan11Features.nmultiviewGeometryShader(address()) != 0; }
         /** @return the value of the {@code multiviewTessellationShader} field. */
-        @NativeType("VkBool32")
-        public boolean multiviewTessellationShader() { return VkPhysicalDeviceVulkan11Features.nmultiviewTessellationShader(address()) != 0; }
+        public @NativeType("VkBool32") boolean multiviewTessellationShader() { return VkPhysicalDeviceVulkan11Features.nmultiviewTessellationShader(address()) != 0; }
         /** @return the value of the {@code variablePointersStorageBuffer} field. */
-        @NativeType("VkBool32")
-        public boolean variablePointersStorageBuffer() { return VkPhysicalDeviceVulkan11Features.nvariablePointersStorageBuffer(address()) != 0; }
+        public @NativeType("VkBool32") boolean variablePointersStorageBuffer() { return VkPhysicalDeviceVulkan11Features.nvariablePointersStorageBuffer(address()) != 0; }
         /** @return the value of the {@code variablePointers} field. */
-        @NativeType("VkBool32")
-        public boolean variablePointers() { return VkPhysicalDeviceVulkan11Features.nvariablePointers(address()) != 0; }
+        public @NativeType("VkBool32") boolean variablePointers() { return VkPhysicalDeviceVulkan11Features.nvariablePointers(address()) != 0; }
         /** @return the value of the {@code protectedMemory} field. */
-        @NativeType("VkBool32")
-        public boolean protectedMemory() { return VkPhysicalDeviceVulkan11Features.nprotectedMemory(address()) != 0; }
+        public @NativeType("VkBool32") boolean protectedMemory() { return VkPhysicalDeviceVulkan11Features.nprotectedMemory(address()) != 0; }
         /** @return the value of the {@code samplerYcbcrConversion} field. */
-        @NativeType("VkBool32")
-        public boolean samplerYcbcrConversion() { return VkPhysicalDeviceVulkan11Features.nsamplerYcbcrConversion(address()) != 0; }
+        public @NativeType("VkBool32") boolean samplerYcbcrConversion() { return VkPhysicalDeviceVulkan11Features.nsamplerYcbcrConversion(address()) != 0; }
         /** @return the value of the {@code shaderDrawParameters} field. */
-        @NativeType("VkBool32")
-        public boolean shaderDrawParameters() { return VkPhysicalDeviceVulkan11Features.nshaderDrawParameters(address()) != 0; }
+        public @NativeType("VkBool32") boolean shaderDrawParameters() { return VkPhysicalDeviceVulkan11Features.nshaderDrawParameters(address()) != 0; }
 
         /** Sets the specified value to the {@code sType} field. */
         public VkPhysicalDeviceVulkan11Features.Buffer sType(@NativeType("VkStructureType") int value) { VkPhysicalDeviceVulkan11Features.nsType(address(), value); return this; }

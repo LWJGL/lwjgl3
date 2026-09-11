@@ -5,32 +5,26 @@
  */
 package org.lwjgl.glfw;
 
-import org.lwjgl.*;
+import org.jspecify.annotations.*;
 
+import org.lwjgl.*;
 import org.lwjgl.system.*;
+import org.lwjgl.system.ffm.*;
 
 import static org.lwjgl.system.APIUtil.*;
 import static org.lwjgl.system.Checks.*;
-import static org.lwjgl.system.JNI.*;
 import static org.lwjgl.system.MemoryUtil.*;
-
-import org.jspecify.annotations.*;
-
-import static org.lwjgl.system.MemoryUtil.*;
+import static org.lwjgl.system.ffm.FFM.*;
 
 public class GLFWNativeGLX {
 
-    /** Contains the function pointers loaded from {@code GLFW.getLibrary()}. */
-    public static final class Functions {
+    public static final Binding $ = ffmGenerate(Binding.class, GLFW.LIBRARY_CONFIG);
 
-        private Functions() {}
-
-        /** Function address. */
-        public static final long
-            GetGLXContext  = apiGetFunctionAddress(GLFW.getLibrary(), "glfwGetGLXContext"),
-            GetGLXWindow   = apiGetFunctionAddress(GLFW.getLibrary(), "glfwGetGLXWindow"),
-            GetGLXFBConfig = apiGetFunctionAddress(GLFW.getLibrary(), "glfwGetGLXFBConfig");
-
+    @FFMPrefix("glfw")
+    public interface Binding {
+        @FFMPointer long GetGLXContext(@FFMPointer long window);
+        @FFMPointer long GetGLXWindow(@FFMPointer long window);
+        @FFMBooleanInt boolean GetGLXFBConfig(@FFMPointer long window, @FFMPointer long config);
     }
 
     protected GLFWNativeGLX() {
@@ -40,45 +34,25 @@ public class GLFWNativeGLX {
     // --- [ glfwGetGLXContext ] ---
 
     /** {@code GLXContext glfwGetGLXContext(GLFWwindow * window)} */
-    @NativeType("GLXContext")
-    public static long glfwGetGLXContext(@NativeType("GLFWwindow *") long window) {
-        long __functionAddress = Functions.GetGLXContext;
-        if (CHECKS) {
-            check(window);
-        }
-        return invokePP(window, __functionAddress);
+    public static @NativeType("GLXContext") long glfwGetGLXContext(@NativeType("GLFWwindow *") long window) {
+        return $.GetGLXContext(window);
     }
 
     // --- [ glfwGetGLXWindow ] ---
 
     /** {@code GLXWindow glfwGetGLXWindow(GLFWwindow * window)} */
-    @NativeType("GLXWindow")
-    public static long glfwGetGLXWindow(@NativeType("GLFWwindow *") long window) {
-        long __functionAddress = Functions.GetGLXWindow;
-        if (CHECKS) {
-            check(window);
-        }
-        return invokePP(window, __functionAddress);
+    public static @NativeType("GLXWindow") long glfwGetGLXWindow(@NativeType("GLFWwindow *") long window) {
+        return $.GetGLXWindow(window);
     }
 
     // --- [ glfwGetGLXFBConfig ] ---
 
     /** {@code int glfwGetGLXFBConfig(GLFWwindow * window, GLXFBConfig * config)} */
-    public static int nglfwGetGLXFBConfig(long window, long config) {
-        long __functionAddress = Functions.GetGLXFBConfig;
-        if (CHECKS) {
-            check(window);
-        }
-        return invokePPI(window, config, __functionAddress);
-    }
-
-    /** {@code int glfwGetGLXFBConfig(GLFWwindow * window, GLXFBConfig * config)} */
-    @NativeType("int")
-    public static boolean glfwGetGLXFBConfig(@NativeType("GLFWwindow *") long window, @NativeType("GLXFBConfig *") PointerBuffer config) {
+    public static @NativeType("int") boolean glfwGetGLXFBConfig(@NativeType("GLFWwindow *") long window, @NativeType("GLXFBConfig *") PointerBuffer config) {
         if (CHECKS) {
             check(config, 1);
         }
-        return nglfwGetGLXFBConfig(window, memAddress(config)) != 0;
+        return $.GetGLXFBConfig(window, memAddress(config));
     }
 
     /**
@@ -89,12 +63,12 @@ public class GLFWNativeGLX {
      * @param sharedLibrary a {@code FunctionProvider} instance that will be cast to {@code SharedLibrary}
      */
     public static void setPath(FunctionProvider sharedLibrary) {
-        if (!(sharedLibrary instanceof SharedLibrary)) {
+        if (!(sharedLibrary instanceof SharedLibrary library)) {
             apiLog("GLFW OpenGL path override not set: Function provider is not a shared library.");
             return;
         }
 
-        String path = ((SharedLibrary)sharedLibrary).getPath();
+        var path = library.getPath();
         if (path == null) {
             apiLog("GLFW OpenGL path override not set: Could not resolve the shared library path.");
             return;

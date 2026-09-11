@@ -10,7 +10,6 @@ import java.nio.*;
 import org.lwjgl.system.*;
 
 import static org.lwjgl.system.Checks.*;
-import static org.lwjgl.system.JNI.*;
 import static org.lwjgl.system.MemoryStack.*;
 import static org.lwjgl.system.MemoryUtil.*;
 
@@ -286,11 +285,11 @@ public class ARBGPUShaderInt64 {
     }
 
     /** {@code void glGetUniformi64vARB(GLuint program, GLint location, GLint64 * params)} */
-    @NativeType("void")
-    public static long glGetUniformi64vARB(@NativeType("GLuint") int program, @NativeType("GLint") int location) {
-        MemoryStack stack = stackGet(); int stackPointer = stack.getPointer();
+    public static @NativeType("void") long glGetUniformi64vARB(@NativeType("GLuint") int program, @NativeType("GLint") int location) {
+        var stack = stackGet();
+        var stackPointer = stack.getPointer();
         try {
-            LongBuffer params = stack.callocLong(1);
+            var params = stack.callocLong(1);
             nglGetUniformi64vARB(program, location, memAddress(params));
             return params.get(0);
         } finally {
@@ -312,11 +311,11 @@ public class ARBGPUShaderInt64 {
     }
 
     /** {@code void glGetUniformui64vARB(GLuint program, GLint location, GLuint64 * params)} */
-    @NativeType("void")
-    public static long glGetUniformui64vARB(@NativeType("GLuint") int program, @NativeType("GLint") int location) {
-        MemoryStack stack = stackGet(); int stackPointer = stack.getPointer();
+    public static @NativeType("void") long glGetUniformui64vARB(@NativeType("GLuint") int program, @NativeType("GLint") int location) {
+        var stack = stackGet();
+        var stackPointer = stack.getPointer();
         try {
-            LongBuffer params = stack.callocLong(1);
+            var params = stack.callocLong(1);
             nglGetUniformui64vARB(program, location, memAddress(params));
             return params.get(0);
         } finally {
@@ -331,16 +330,16 @@ public class ARBGPUShaderInt64 {
 
     /** {@code void glGetnUniformi64vARB(GLuint program, GLint location, GLsizei bufSize, GLint64 * params)} */
     public static void glGetnUniformi64vARB(@NativeType("GLuint") int program, @NativeType("GLint") int location, @NativeType("GLint64 *") LongBuffer params) {
-        nglGetnUniformi64vARB(program, location, params.remaining(), memAddress(params));
+        nglGetnUniformi64vARB(program, location, params.remaining() << 3, memAddress(params));
     }
 
     /** {@code void glGetnUniformi64vARB(GLuint program, GLint location, GLsizei bufSize, GLint64 * params)} */
-    @NativeType("void")
-    public static long glGetnUniformi64vARB(@NativeType("GLuint") int program, @NativeType("GLint") int location) {
-        MemoryStack stack = stackGet(); int stackPointer = stack.getPointer();
+    public static @NativeType("void") long glGetnUniformi64vARB(@NativeType("GLuint") int program, @NativeType("GLint") int location) {
+        var stack = stackGet();
+        var stackPointer = stack.getPointer();
         try {
-            LongBuffer params = stack.callocLong(1);
-            nglGetnUniformi64vARB(program, location, 1, memAddress(params));
+            var params = stack.callocLong(1);
+            nglGetnUniformi64vARB(program, location, 1 << 3, memAddress(params));
             return params.get(0);
         } finally {
             stack.setPointer(stackPointer);
@@ -354,202 +353,20 @@ public class ARBGPUShaderInt64 {
 
     /** {@code void glGetnUniformui64vARB(GLuint program, GLint location, GLsizei bufSize, GLuint64 * params)} */
     public static void glGetnUniformui64vARB(@NativeType("GLuint") int program, @NativeType("GLint") int location, @NativeType("GLuint64 *") LongBuffer params) {
-        nglGetnUniformui64vARB(program, location, params.remaining(), memAddress(params));
+        nglGetnUniformui64vARB(program, location, params.remaining() << 3, memAddress(params));
     }
 
     /** {@code void glGetnUniformui64vARB(GLuint program, GLint location, GLsizei bufSize, GLuint64 * params)} */
-    @NativeType("void")
-    public static long glGetnUniformui64vARB(@NativeType("GLuint") int program, @NativeType("GLint") int location) {
-        MemoryStack stack = stackGet(); int stackPointer = stack.getPointer();
+    public static @NativeType("void") long glGetnUniformui64vARB(@NativeType("GLuint") int program, @NativeType("GLint") int location) {
+        var stack = stackGet();
+        var stackPointer = stack.getPointer();
         try {
-            LongBuffer params = stack.callocLong(1);
-            nglGetnUniformui64vARB(program, location, 1, memAddress(params));
+            var params = stack.callocLong(1);
+            nglGetnUniformui64vARB(program, location, 1 << 3, memAddress(params));
             return params.get(0);
         } finally {
             stack.setPointer(stackPointer);
         }
-    }
-
-    /** {@code void glUniform1i64vARB(GLint location, GLsizei count, GLint64 * value)} */
-    public static void glUniform1i64vARB(@NativeType("GLint") int location, @NativeType("GLint64 *") long[] value) {
-        long __functionAddress = GL.getICD().glUniform1i64vARB;
-        if (CHECKS) {
-            check(__functionAddress);
-        }
-        callPV(location, value.length, value, __functionAddress);
-    }
-
-    /** {@code void glProgramUniform1i64vARB(GLuint program, GLint location, GLsizei count, GLint64 * value)} */
-    public static void glProgramUniform1i64vARB(@NativeType("GLuint") int program, @NativeType("GLint") int location, @NativeType("GLint64 *") long[] value) {
-        long __functionAddress = GL.getICD().glProgramUniform1i64vARB;
-        if (CHECKS) {
-            check(__functionAddress);
-        }
-        callPV(program, location, value.length, value, __functionAddress);
-    }
-
-    /** {@code void glUniform2i64vARB(GLint location, GLsizei count, GLint64 * value)} */
-    public static void glUniform2i64vARB(@NativeType("GLint") int location, @NativeType("GLint64 *") long[] value) {
-        long __functionAddress = GL.getICD().glUniform2i64vARB;
-        if (CHECKS) {
-            check(__functionAddress);
-        }
-        callPV(location, value.length >> 1, value, __functionAddress);
-    }
-
-    /** {@code void glProgramUniform2i64vARB(GLuint program, GLint location, GLsizei count, GLint64 * value)} */
-    public static void glProgramUniform2i64vARB(@NativeType("GLuint") int program, @NativeType("GLint") int location, @NativeType("GLint64 *") long[] value) {
-        long __functionAddress = GL.getICD().glProgramUniform2i64vARB;
-        if (CHECKS) {
-            check(__functionAddress);
-        }
-        callPV(program, location, value.length >> 1, value, __functionAddress);
-    }
-
-    /** {@code void glUniform3i64vARB(GLint location, GLsizei count, GLint64 * value)} */
-    public static void glUniform3i64vARB(@NativeType("GLint") int location, @NativeType("GLint64 *") long[] value) {
-        long __functionAddress = GL.getICD().glUniform3i64vARB;
-        if (CHECKS) {
-            check(__functionAddress);
-        }
-        callPV(location, value.length / 3, value, __functionAddress);
-    }
-
-    /** {@code void glProgramUniform3i64vARB(GLuint program, GLint location, GLsizei count, GLint64 * value)} */
-    public static void glProgramUniform3i64vARB(@NativeType("GLuint") int program, @NativeType("GLint") int location, @NativeType("GLint64 *") long[] value) {
-        long __functionAddress = GL.getICD().glProgramUniform3i64vARB;
-        if (CHECKS) {
-            check(__functionAddress);
-        }
-        callPV(program, location, value.length / 3, value, __functionAddress);
-    }
-
-    /** {@code void glUniform4i64vARB(GLint location, GLsizei count, GLint64 * value)} */
-    public static void glUniform4i64vARB(@NativeType("GLint") int location, @NativeType("GLint64 *") long[] value) {
-        long __functionAddress = GL.getICD().glUniform4i64vARB;
-        if (CHECKS) {
-            check(__functionAddress);
-        }
-        callPV(location, value.length >> 2, value, __functionAddress);
-    }
-
-    /** {@code void glProgramUniform4i64vARB(GLuint program, GLint location, GLsizei count, GLint64 * value)} */
-    public static void glProgramUniform4i64vARB(@NativeType("GLuint") int program, @NativeType("GLint") int location, @NativeType("GLint64 *") long[] value) {
-        long __functionAddress = GL.getICD().glProgramUniform4i64vARB;
-        if (CHECKS) {
-            check(__functionAddress);
-        }
-        callPV(program, location, value.length >> 2, value, __functionAddress);
-    }
-
-    /** {@code void glUniform1ui64vARB(GLint location, GLsizei count, GLuint64 const * value)} */
-    public static void glUniform1ui64vARB(@NativeType("GLint") int location, @NativeType("GLuint64 const *") long[] value) {
-        long __functionAddress = GL.getICD().glUniform1ui64vARB;
-        if (CHECKS) {
-            check(__functionAddress);
-        }
-        callPV(location, value.length, value, __functionAddress);
-    }
-
-    /** {@code void glProgramUniform1ui64vARB(GLuint program, GLint location, GLsizei count, GLuint64 const * value)} */
-    public static void glProgramUniform1ui64vARB(@NativeType("GLuint") int program, @NativeType("GLint") int location, @NativeType("GLuint64 const *") long[] value) {
-        long __functionAddress = GL.getICD().glProgramUniform1ui64vARB;
-        if (CHECKS) {
-            check(__functionAddress);
-        }
-        callPV(program, location, value.length, value, __functionAddress);
-    }
-
-    /** {@code void glUniform2ui64vARB(GLint location, GLsizei count, GLuint64 const * value)} */
-    public static void glUniform2ui64vARB(@NativeType("GLint") int location, @NativeType("GLuint64 const *") long[] value) {
-        long __functionAddress = GL.getICD().glUniform2ui64vARB;
-        if (CHECKS) {
-            check(__functionAddress);
-        }
-        callPV(location, value.length >> 1, value, __functionAddress);
-    }
-
-    /** {@code void glProgramUniform2ui64vARB(GLuint program, GLint location, GLsizei count, GLuint64 const * value)} */
-    public static void glProgramUniform2ui64vARB(@NativeType("GLuint") int program, @NativeType("GLint") int location, @NativeType("GLuint64 const *") long[] value) {
-        long __functionAddress = GL.getICD().glProgramUniform2ui64vARB;
-        if (CHECKS) {
-            check(__functionAddress);
-        }
-        callPV(program, location, value.length >> 1, value, __functionAddress);
-    }
-
-    /** {@code void glUniform3ui64vARB(GLint location, GLsizei count, GLuint64 const * value)} */
-    public static void glUniform3ui64vARB(@NativeType("GLint") int location, @NativeType("GLuint64 const *") long[] value) {
-        long __functionAddress = GL.getICD().glUniform3ui64vARB;
-        if (CHECKS) {
-            check(__functionAddress);
-        }
-        callPV(location, value.length / 3, value, __functionAddress);
-    }
-
-    /** {@code void glProgramUniform3ui64vARB(GLuint program, GLint location, GLsizei count, GLuint64 const * value)} */
-    public static void glProgramUniform3ui64vARB(@NativeType("GLuint") int program, @NativeType("GLint") int location, @NativeType("GLuint64 const *") long[] value) {
-        long __functionAddress = GL.getICD().glProgramUniform3ui64vARB;
-        if (CHECKS) {
-            check(__functionAddress);
-        }
-        callPV(program, location, value.length / 3, value, __functionAddress);
-    }
-
-    /** {@code void glUniform4ui64vARB(GLint location, GLsizei count, GLuint64 const * value)} */
-    public static void glUniform4ui64vARB(@NativeType("GLint") int location, @NativeType("GLuint64 const *") long[] value) {
-        long __functionAddress = GL.getICD().glUniform4ui64vARB;
-        if (CHECKS) {
-            check(__functionAddress);
-        }
-        callPV(location, value.length >> 2, value, __functionAddress);
-    }
-
-    /** {@code void glProgramUniform4ui64vARB(GLuint program, GLint location, GLsizei count, GLuint64 const * value)} */
-    public static void glProgramUniform4ui64vARB(@NativeType("GLuint") int program, @NativeType("GLint") int location, @NativeType("GLuint64 const *") long[] value) {
-        long __functionAddress = GL.getICD().glProgramUniform4ui64vARB;
-        if (CHECKS) {
-            check(__functionAddress);
-        }
-        callPV(program, location, value.length >> 2, value, __functionAddress);
-    }
-
-    /** {@code void glGetUniformi64vARB(GLuint program, GLint location, GLint64 * params)} */
-    public static void glGetUniformi64vARB(@NativeType("GLuint") int program, @NativeType("GLint") int location, @NativeType("GLint64 *") long[] params) {
-        long __functionAddress = GL.getICD().glGetUniformi64vARB;
-        if (CHECKS) {
-            check(__functionAddress);
-            check(params, 1);
-        }
-        callPV(program, location, params, __functionAddress);
-    }
-
-    /** {@code void glGetUniformui64vARB(GLuint program, GLint location, GLuint64 * params)} */
-    public static void glGetUniformui64vARB(@NativeType("GLuint") int program, @NativeType("GLint") int location, @NativeType("GLuint64 *") long[] params) {
-        long __functionAddress = GL.getICD().glGetUniformui64vARB;
-        if (CHECKS) {
-            check(__functionAddress);
-            check(params, 1);
-        }
-        callPV(program, location, params, __functionAddress);
-    }
-
-    /** {@code void glGetnUniformi64vARB(GLuint program, GLint location, GLsizei bufSize, GLint64 * params)} */
-    public static void glGetnUniformi64vARB(@NativeType("GLuint") int program, @NativeType("GLint") int location, @NativeType("GLint64 *") long[] params) {
-        long __functionAddress = GL.getICD().glGetnUniformi64vARB;
-        if (CHECKS) {
-            check(__functionAddress);
-        }
-        callPV(program, location, params.length, params, __functionAddress);
-    }
-
-    /** {@code void glGetnUniformui64vARB(GLuint program, GLint location, GLsizei bufSize, GLuint64 * params)} */
-    public static void glGetnUniformui64vARB(@NativeType("GLuint") int program, @NativeType("GLint") int location, @NativeType("GLuint64 *") long[] params) {
-        long __functionAddress = GL.getICD().glGetnUniformui64vARB;
-        if (CHECKS) {
-            check(__functionAddress);
-        }
-        callPV(program, location, params.length, params, __functionAddress);
     }
 
 }

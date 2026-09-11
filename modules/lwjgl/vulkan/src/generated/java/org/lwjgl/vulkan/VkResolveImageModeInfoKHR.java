@@ -13,7 +13,6 @@ import org.lwjgl.*;
 import org.lwjgl.system.*;
 
 import static org.lwjgl.system.MemoryUtil.*;
-import static org.lwjgl.system.MemoryStack.*;
 
 /**
  * <pre>{@code
@@ -42,7 +41,7 @@ public class VkResolveImageModeInfoKHR extends Struct<VkResolveImageModeInfoKHR>
         STENCILRESOLVEMODE;
 
     static {
-        Layout layout = __struct(
+        var layout = __struct(
             __member(4),
             __member(POINTER_SIZE),
             __member(4),
@@ -76,27 +75,23 @@ public class VkResolveImageModeInfoKHR extends Struct<VkResolveImageModeInfoKHR>
      * <p>The created instance holds a strong reference to the container object.</p>
      */
     public VkResolveImageModeInfoKHR(ByteBuffer container) {
-        super(memAddress(container), __checkContainer(container, SIZEOF));
+        __checkContainer(container, SIZEOF);
+        super(memAddress(container), container);
     }
 
     @Override
     public int sizeof() { return SIZEOF; }
 
     /** @return the value of the {@code sType} field. */
-    @NativeType("VkStructureType")
-    public int sType() { return nsType(address()); }
+    public @NativeType("VkStructureType") int sType() { return nsType(address()); }
     /** @return the value of the {@code pNext} field. */
-    @NativeType("void const *")
-    public long pNext() { return npNext(address()); }
+    public @NativeType("void const *") long pNext() { return npNext(address()); }
     /** @return the value of the {@code flags} field. */
-    @NativeType("VkResolveImageFlagsKHR")
-    public int flags() { return nflags(address()); }
+    public @NativeType("VkResolveImageFlagsKHR") int flags() { return nflags(address()); }
     /** @return the value of the {@code resolveMode} field. */
-    @NativeType("VkResolveModeFlagBits")
-    public int resolveMode() { return nresolveMode(address()); }
+    public @NativeType("VkResolveModeFlagBits") int resolveMode() { return nresolveMode(address()); }
     /** @return the value of the {@code stencilResolveMode} field. */
-    @NativeType("VkResolveModeFlagBits")
-    public int stencilResolveMode() { return nstencilResolveMode(address()); }
+    public @NativeType("VkResolveModeFlagBits") int stencilResolveMode() { return nstencilResolveMode(address()); }
 
     /** Sets the specified value to the {@code sType} field. */
     public VkResolveImageModeInfoKHR sType(@NativeType("VkStructureType") int value) { nsType(address(), value); return this; }
@@ -124,7 +119,6 @@ public class VkResolveImageModeInfoKHR extends Struct<VkResolveImageModeInfoKHR>
         flags(flags);
         resolveMode(resolveMode);
         stencilResolveMode(stencilResolveMode);
-
         return this;
     }
 
@@ -154,7 +148,7 @@ public class VkResolveImageModeInfoKHR extends Struct<VkResolveImageModeInfoKHR>
 
     /** Returns a new {@code VkResolveImageModeInfoKHR} instance allocated with {@link BufferUtils}. */
     public static VkResolveImageModeInfoKHR create() {
-        ByteBuffer container = BufferUtils.createByteBuffer(SIZEOF);
+        var container = BufferUtils.createByteBuffer(SIZEOF);
         return new VkResolveImageModeInfoKHR(memAddress(container), container);
     }
 
@@ -192,7 +186,7 @@ public class VkResolveImageModeInfoKHR extends Struct<VkResolveImageModeInfoKHR>
      * @param capacity the buffer capacity
      */
     public static VkResolveImageModeInfoKHR.Buffer create(int capacity) {
-        ByteBuffer container = __create(capacity, SIZEOF);
+        var container = __create(capacity, SIZEOF);
         return new Buffer(memAddress(container), container, -1, 0, capacity, capacity);
     }
 
@@ -251,15 +245,15 @@ public class VkResolveImageModeInfoKHR extends Struct<VkResolveImageModeInfoKHR>
 
     // -----------------------------------
 
-    /** Unsafe version of {@link #sType}. */
+    /** Unsafe version of {@link #sType() sType}. */
     public static int nsType(long struct) { return memGetInt(struct + VkResolveImageModeInfoKHR.STYPE); }
-    /** Unsafe version of {@link #pNext}. */
+    /** Unsafe version of {@link #pNext() pNext}. */
     public static long npNext(long struct) { return memGetAddress(struct + VkResolveImageModeInfoKHR.PNEXT); }
-    /** Unsafe version of {@link #flags}. */
+    /** Unsafe version of {@link #flags() flags}. */
     public static int nflags(long struct) { return memGetInt(struct + VkResolveImageModeInfoKHR.FLAGS); }
-    /** Unsafe version of {@link #resolveMode}. */
+    /** Unsafe version of {@link #resolveMode() resolveMode}. */
     public static int nresolveMode(long struct) { return memGetInt(struct + VkResolveImageModeInfoKHR.RESOLVEMODE); }
-    /** Unsafe version of {@link #stencilResolveMode}. */
+    /** Unsafe version of {@link #stencilResolveMode() stencilResolveMode}. */
     public static int nstencilResolveMode(long struct) { return memGetInt(struct + VkResolveImageModeInfoKHR.STENCILRESOLVEMODE); }
 
     /** Unsafe version of {@link #sType(int) sType}. */
@@ -317,20 +311,15 @@ public class VkResolveImageModeInfoKHR extends Struct<VkResolveImageModeInfoKHR>
         }
 
         /** @return the value of the {@code sType} field. */
-        @NativeType("VkStructureType")
-        public int sType() { return VkResolveImageModeInfoKHR.nsType(address()); }
+        public @NativeType("VkStructureType") int sType() { return VkResolveImageModeInfoKHR.nsType(address()); }
         /** @return the value of the {@code pNext} field. */
-        @NativeType("void const *")
-        public long pNext() { return VkResolveImageModeInfoKHR.npNext(address()); }
+        public @NativeType("void const *") long pNext() { return VkResolveImageModeInfoKHR.npNext(address()); }
         /** @return the value of the {@code flags} field. */
-        @NativeType("VkResolveImageFlagsKHR")
-        public int flags() { return VkResolveImageModeInfoKHR.nflags(address()); }
+        public @NativeType("VkResolveImageFlagsKHR") int flags() { return VkResolveImageModeInfoKHR.nflags(address()); }
         /** @return the value of the {@code resolveMode} field. */
-        @NativeType("VkResolveModeFlagBits")
-        public int resolveMode() { return VkResolveImageModeInfoKHR.nresolveMode(address()); }
+        public @NativeType("VkResolveModeFlagBits") int resolveMode() { return VkResolveImageModeInfoKHR.nresolveMode(address()); }
         /** @return the value of the {@code stencilResolveMode} field. */
-        @NativeType("VkResolveModeFlagBits")
-        public int stencilResolveMode() { return VkResolveImageModeInfoKHR.nstencilResolveMode(address()); }
+        public @NativeType("VkResolveModeFlagBits") int stencilResolveMode() { return VkResolveImageModeInfoKHR.nstencilResolveMode(address()); }
 
         /** Sets the specified value to the {@code sType} field. */
         public VkResolveImageModeInfoKHR.Buffer sType(@NativeType("VkStructureType") int value) { VkResolveImageModeInfoKHR.nsType(address(), value); return this; }

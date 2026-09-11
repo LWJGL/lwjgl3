@@ -13,7 +13,6 @@ import org.lwjgl.*;
 import org.lwjgl.system.*;
 
 import static org.lwjgl.system.MemoryUtil.*;
-import static org.lwjgl.system.MemoryStack.*;
 
 /**
  * <pre><code>
@@ -42,7 +41,7 @@ public class XrMarkerSpaceCreateInfoVARJO extends Struct<XrMarkerSpaceCreateInfo
     static {
         XrPosef.createSafe(NULL);
 
-        Layout layout = __struct(
+        var layout = __struct(
             __member(4),
             __member(POINTER_SIZE),
             __member(8),
@@ -74,21 +73,19 @@ public class XrMarkerSpaceCreateInfoVARJO extends Struct<XrMarkerSpaceCreateInfo
      * <p>The created instance holds a strong reference to the container object.</p>
      */
     public XrMarkerSpaceCreateInfoVARJO(ByteBuffer container) {
-        super(memAddress(container), __checkContainer(container, SIZEOF));
+        __checkContainer(container, SIZEOF);
+        super(memAddress(container), container);
     }
 
     @Override
     public int sizeof() { return SIZEOF; }
 
     /** @return the value of the {@code type} field. */
-    @NativeType("XrStructureType")
-    public int type() { return ntype(address()); }
+    public @NativeType("XrStructureType") int type() { return ntype(address()); }
     /** @return the value of the {@code next} field. */
-    @NativeType("void const *")
-    public long next() { return nnext(address()); }
+    public @NativeType("void const *") long next() { return nnext(address()); }
     /** @return the value of the {@code markerId} field. */
-    @NativeType("uint64_t")
-    public long markerId() { return nmarkerId(address()); }
+    public @NativeType("uint64_t") long markerId() { return nmarkerId(address()); }
     /** @return a {@link XrPosef} view of the {@code poseInMarkerSpace} field. */
     public XrPosef poseInMarkerSpace() { return nposeInMarkerSpace(address()); }
 
@@ -116,7 +113,6 @@ public class XrMarkerSpaceCreateInfoVARJO extends Struct<XrMarkerSpaceCreateInfo
         next(next);
         markerId(markerId);
         poseInMarkerSpace(poseInMarkerSpace);
-
         return this;
     }
 
@@ -146,7 +142,7 @@ public class XrMarkerSpaceCreateInfoVARJO extends Struct<XrMarkerSpaceCreateInfo
 
     /** Returns a new {@code XrMarkerSpaceCreateInfoVARJO} instance allocated with {@link BufferUtils}. */
     public static XrMarkerSpaceCreateInfoVARJO create() {
-        ByteBuffer container = BufferUtils.createByteBuffer(SIZEOF);
+        var container = BufferUtils.createByteBuffer(SIZEOF);
         return new XrMarkerSpaceCreateInfoVARJO(memAddress(container), container);
     }
 
@@ -184,7 +180,7 @@ public class XrMarkerSpaceCreateInfoVARJO extends Struct<XrMarkerSpaceCreateInfo
      * @param capacity the buffer capacity
      */
     public static XrMarkerSpaceCreateInfoVARJO.Buffer create(int capacity) {
-        ByteBuffer container = __create(capacity, SIZEOF);
+        var container = __create(capacity, SIZEOF);
         return new Buffer(memAddress(container), container, -1, 0, capacity, capacity);
     }
 
@@ -243,13 +239,13 @@ public class XrMarkerSpaceCreateInfoVARJO extends Struct<XrMarkerSpaceCreateInfo
 
     // -----------------------------------
 
-    /** Unsafe version of {@link #type}. */
+    /** Unsafe version of {@link #type() type}. */
     public static int ntype(long struct) { return memGetInt(struct + XrMarkerSpaceCreateInfoVARJO.TYPE); }
-    /** Unsafe version of {@link #next}. */
+    /** Unsafe version of {@link #next() next}. */
     public static long nnext(long struct) { return memGetAddress(struct + XrMarkerSpaceCreateInfoVARJO.NEXT); }
-    /** Unsafe version of {@link #markerId}. */
+    /** Unsafe version of {@link #markerId() markerId}. */
     public static long nmarkerId(long struct) { return memGetLong(struct + XrMarkerSpaceCreateInfoVARJO.MARKERID); }
-    /** Unsafe version of {@link #poseInMarkerSpace}. */
+    /** Unsafe version of {@link #poseInMarkerSpace() poseInMarkerSpace}. */
     public static XrPosef nposeInMarkerSpace(long struct) { return XrPosef.create(struct + XrMarkerSpaceCreateInfoVARJO.POSEINMARKERSPACE); }
 
     /** Unsafe version of {@link #type(int) type}. */
@@ -305,14 +301,11 @@ public class XrMarkerSpaceCreateInfoVARJO extends Struct<XrMarkerSpaceCreateInfo
         }
 
         /** @return the value of the {@code type} field. */
-        @NativeType("XrStructureType")
-        public int type() { return XrMarkerSpaceCreateInfoVARJO.ntype(address()); }
+        public @NativeType("XrStructureType") int type() { return XrMarkerSpaceCreateInfoVARJO.ntype(address()); }
         /** @return the value of the {@code next} field. */
-        @NativeType("void const *")
-        public long next() { return XrMarkerSpaceCreateInfoVARJO.nnext(address()); }
+        public @NativeType("void const *") long next() { return XrMarkerSpaceCreateInfoVARJO.nnext(address()); }
         /** @return the value of the {@code markerId} field. */
-        @NativeType("uint64_t")
-        public long markerId() { return XrMarkerSpaceCreateInfoVARJO.nmarkerId(address()); }
+        public @NativeType("uint64_t") long markerId() { return XrMarkerSpaceCreateInfoVARJO.nmarkerId(address()); }
         /** @return a {@link XrPosef} view of the {@code poseInMarkerSpace} field. */
         public XrPosef poseInMarkerSpace() { return XrMarkerSpaceCreateInfoVARJO.nposeInMarkerSpace(address()); }
 

@@ -13,7 +13,6 @@ import org.lwjgl.*;
 import org.lwjgl.system.*;
 
 import static org.lwjgl.system.MemoryUtil.*;
-import static org.lwjgl.system.MemoryStack.*;
 
 /**
  * <pre>{@code
@@ -40,7 +39,7 @@ public class VkPresentWait2InfoKHR extends Struct<VkPresentWait2InfoKHR> impleme
         TIMEOUT;
 
     static {
-        Layout layout = __struct(
+        var layout = __struct(
             __member(4),
             __member(POINTER_SIZE),
             __member(8),
@@ -72,24 +71,21 @@ public class VkPresentWait2InfoKHR extends Struct<VkPresentWait2InfoKHR> impleme
      * <p>The created instance holds a strong reference to the container object.</p>
      */
     public VkPresentWait2InfoKHR(ByteBuffer container) {
-        super(memAddress(container), __checkContainer(container, SIZEOF));
+        __checkContainer(container, SIZEOF);
+        super(memAddress(container), container);
     }
 
     @Override
     public int sizeof() { return SIZEOF; }
 
     /** @return the value of the {@code sType} field. */
-    @NativeType("VkStructureType")
-    public int sType() { return nsType(address()); }
+    public @NativeType("VkStructureType") int sType() { return nsType(address()); }
     /** @return the value of the {@code pNext} field. */
-    @NativeType("void const *")
-    public long pNext() { return npNext(address()); }
+    public @NativeType("void const *") long pNext() { return npNext(address()); }
     /** @return the value of the {@code presentId} field. */
-    @NativeType("uint64_t")
-    public long presentId() { return npresentId(address()); }
+    public @NativeType("uint64_t") long presentId() { return npresentId(address()); }
     /** @return the value of the {@code timeout} field. */
-    @NativeType("uint64_t")
-    public long timeout() { return ntimeout(address()); }
+    public @NativeType("uint64_t") long timeout() { return ntimeout(address()); }
 
     /** Sets the specified value to the {@code sType} field. */
     public VkPresentWait2InfoKHR sType(@NativeType("VkStructureType") int value) { nsType(address(), value); return this; }
@@ -113,7 +109,6 @@ public class VkPresentWait2InfoKHR extends Struct<VkPresentWait2InfoKHR> impleme
         pNext(pNext);
         presentId(presentId);
         timeout(timeout);
-
         return this;
     }
 
@@ -143,7 +138,7 @@ public class VkPresentWait2InfoKHR extends Struct<VkPresentWait2InfoKHR> impleme
 
     /** Returns a new {@code VkPresentWait2InfoKHR} instance allocated with {@link BufferUtils}. */
     public static VkPresentWait2InfoKHR create() {
-        ByteBuffer container = BufferUtils.createByteBuffer(SIZEOF);
+        var container = BufferUtils.createByteBuffer(SIZEOF);
         return new VkPresentWait2InfoKHR(memAddress(container), container);
     }
 
@@ -181,7 +176,7 @@ public class VkPresentWait2InfoKHR extends Struct<VkPresentWait2InfoKHR> impleme
      * @param capacity the buffer capacity
      */
     public static VkPresentWait2InfoKHR.Buffer create(int capacity) {
-        ByteBuffer container = __create(capacity, SIZEOF);
+        var container = __create(capacity, SIZEOF);
         return new Buffer(memAddress(container), container, -1, 0, capacity, capacity);
     }
 
@@ -240,13 +235,13 @@ public class VkPresentWait2InfoKHR extends Struct<VkPresentWait2InfoKHR> impleme
 
     // -----------------------------------
 
-    /** Unsafe version of {@link #sType}. */
+    /** Unsafe version of {@link #sType() sType}. */
     public static int nsType(long struct) { return memGetInt(struct + VkPresentWait2InfoKHR.STYPE); }
-    /** Unsafe version of {@link #pNext}. */
+    /** Unsafe version of {@link #pNext() pNext}. */
     public static long npNext(long struct) { return memGetAddress(struct + VkPresentWait2InfoKHR.PNEXT); }
-    /** Unsafe version of {@link #presentId}. */
+    /** Unsafe version of {@link #presentId() presentId}. */
     public static long npresentId(long struct) { return memGetLong(struct + VkPresentWait2InfoKHR.PRESENTID); }
-    /** Unsafe version of {@link #timeout}. */
+    /** Unsafe version of {@link #timeout() timeout}. */
     public static long ntimeout(long struct) { return memGetLong(struct + VkPresentWait2InfoKHR.TIMEOUT); }
 
     /** Unsafe version of {@link #sType(int) sType}. */
@@ -302,17 +297,13 @@ public class VkPresentWait2InfoKHR extends Struct<VkPresentWait2InfoKHR> impleme
         }
 
         /** @return the value of the {@code sType} field. */
-        @NativeType("VkStructureType")
-        public int sType() { return VkPresentWait2InfoKHR.nsType(address()); }
+        public @NativeType("VkStructureType") int sType() { return VkPresentWait2InfoKHR.nsType(address()); }
         /** @return the value of the {@code pNext} field. */
-        @NativeType("void const *")
-        public long pNext() { return VkPresentWait2InfoKHR.npNext(address()); }
+        public @NativeType("void const *") long pNext() { return VkPresentWait2InfoKHR.npNext(address()); }
         /** @return the value of the {@code presentId} field. */
-        @NativeType("uint64_t")
-        public long presentId() { return VkPresentWait2InfoKHR.npresentId(address()); }
+        public @NativeType("uint64_t") long presentId() { return VkPresentWait2InfoKHR.npresentId(address()); }
         /** @return the value of the {@code timeout} field. */
-        @NativeType("uint64_t")
-        public long timeout() { return VkPresentWait2InfoKHR.ntimeout(address()); }
+        public @NativeType("uint64_t") long timeout() { return VkPresentWait2InfoKHR.ntimeout(address()); }
 
         /** Sets the specified value to the {@code sType} field. */
         public VkPresentWait2InfoKHR.Buffer sType(@NativeType("VkStructureType") int value) { VkPresentWait2InfoKHR.nsType(address(), value); return this; }

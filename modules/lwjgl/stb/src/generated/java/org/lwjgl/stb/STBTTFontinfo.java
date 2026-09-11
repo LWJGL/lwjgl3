@@ -13,8 +13,32 @@ import org.lwjgl.*;
 import org.lwjgl.system.*;
 
 import static org.lwjgl.system.MemoryUtil.*;
-import static org.lwjgl.system.MemoryStack.*;
 
+/**
+ * <pre><code>
+ * struct stbtt_fontinfo {
+ *     void * userdata;
+ *     unsigned char * data;
+ *     int fontstart;
+ *     int numGlyphs;
+ *     int loca;
+ *     int head;
+ *     int glyf;
+ *     int hhea;
+ *     int hmtx;
+ *     int kern;
+ *     int gpos;
+ *     int svg;
+ *     int index_map;
+ *     int indexToLocFormat;
+ *     {@link STBTTBuf stbtt__buf} cff;
+ *     {@link STBTTBuf stbtt__buf} charstrings;
+ *     {@link STBTTBuf stbtt__buf} gsubrs;
+ *     {@link STBTTBuf stbtt__buf} subrs;
+ *     {@link STBTTBuf stbtt__buf} fontdicts;
+ *     {@link STBTTBuf stbtt__buf} fdselect;
+ * }</code></pre>
+ */
 @NativeType("struct stbtt_fontinfo")
 public class STBTTFontinfo extends Struct<STBTTFontinfo> implements NativeResource {
 
@@ -24,17 +48,79 @@ public class STBTTFontinfo extends Struct<STBTTFontinfo> implements NativeResour
     /** The struct alignment in bytes. */
     public static final int ALIGNOF;
 
+    /** The struct member offsets. */
+    public static final int
+        USERDATA,
+        DATA,
+        FONTSTART,
+        NUMGLYPHS,
+        LOCA,
+        HEAD,
+        GLYF,
+        HHEA,
+        HMTX,
+        KERN,
+        GPOS,
+        SVG,
+        INDEX_MAP,
+        INDEXTOLOCFORMAT,
+        CFF,
+        CHARSTRINGS,
+        GSUBRS,
+        SUBRS,
+        FONTDICTS,
+        FDSELECT;
+
     static {
-        LibSTB.initialize();
+        STBTTBuf.createSafe(NULL);
 
-        try (MemoryStack stack = stackPush()) {
-            IntBuffer offsets = stack.mallocInt(1);
-            SIZEOF = offsets(memAddress(offsets));
-            ALIGNOF = offsets.get(0);
-        }
+        var layout = __struct(
+            __member(POINTER_SIZE),
+            __member(POINTER_SIZE),
+            __member(4),
+            __member(4),
+            __member(4),
+            __member(4),
+            __member(4),
+            __member(4),
+            __member(4),
+            __member(4),
+            __member(4),
+            __member(4),
+            __member(4),
+            __member(4),
+            __member(STBTTBuf.SIZEOF, STBTTBuf.ALIGNOF),
+            __member(STBTTBuf.SIZEOF, STBTTBuf.ALIGNOF),
+            __member(STBTTBuf.SIZEOF, STBTTBuf.ALIGNOF),
+            __member(STBTTBuf.SIZEOF, STBTTBuf.ALIGNOF),
+            __member(STBTTBuf.SIZEOF, STBTTBuf.ALIGNOF),
+            __member(STBTTBuf.SIZEOF, STBTTBuf.ALIGNOF)
+        );
+
+        SIZEOF = layout.getSize();
+        ALIGNOF = layout.getAlignment();
+
+        USERDATA = layout.offsetof(0);
+        DATA = layout.offsetof(1);
+        FONTSTART = layout.offsetof(2);
+        NUMGLYPHS = layout.offsetof(3);
+        LOCA = layout.offsetof(4);
+        HEAD = layout.offsetof(5);
+        GLYF = layout.offsetof(6);
+        HHEA = layout.offsetof(7);
+        HMTX = layout.offsetof(8);
+        KERN = layout.offsetof(9);
+        GPOS = layout.offsetof(10);
+        SVG = layout.offsetof(11);
+        INDEX_MAP = layout.offsetof(12);
+        INDEXTOLOCFORMAT = layout.offsetof(13);
+        CFF = layout.offsetof(14);
+        CHARSTRINGS = layout.offsetof(15);
+        GSUBRS = layout.offsetof(16);
+        SUBRS = layout.offsetof(17);
+        FONTDICTS = layout.offsetof(18);
+        FDSELECT = layout.offsetof(19);
     }
-
-    private static native int offsets(long buffer);
 
     protected STBTTFontinfo(long address, @Nullable ByteBuffer container) {
         super(address, container);
@@ -52,7 +138,8 @@ public class STBTTFontinfo extends Struct<STBTTFontinfo> implements NativeResour
      * <p>The created instance holds a strong reference to the container object.</p>
      */
     public STBTTFontinfo(ByteBuffer container) {
-        super(memAddress(container), __checkContainer(container, SIZEOF));
+        __checkContainer(container, SIZEOF);
+        super(memAddress(container), container);
     }
 
     @Override
@@ -72,7 +159,7 @@ public class STBTTFontinfo extends Struct<STBTTFontinfo> implements NativeResour
 
     /** Returns a new {@code STBTTFontinfo} instance allocated with {@link BufferUtils}. */
     public static STBTTFontinfo create() {
-        ByteBuffer container = BufferUtils.createByteBuffer(SIZEOF);
+        var container = BufferUtils.createByteBuffer(SIZEOF);
         return new STBTTFontinfo(memAddress(container), container);
     }
 
@@ -110,7 +197,7 @@ public class STBTTFontinfo extends Struct<STBTTFontinfo> implements NativeResour
      * @param capacity the buffer capacity
      */
     public static STBTTFontinfo.Buffer create(int capacity) {
-        ByteBuffer container = __create(capacity, SIZEOF);
+        var container = __create(capacity, SIZEOF);
         return new Buffer(memAddress(container), container, -1, 0, capacity, capacity);
     }
 
@@ -168,6 +255,27 @@ public class STBTTFontinfo extends Struct<STBTTFontinfo> implements NativeResour
     }
 
     // -----------------------------------
+
+    static long nuserdata(long struct) { return memGetAddress(struct + STBTTFontinfo.USERDATA); }
+    static ByteBuffer ndata(long struct, int capacity) { return memByteBuffer(memGetAddress(struct + STBTTFontinfo.DATA), capacity); }
+    static int nfontstart(long struct) { return memGetInt(struct + STBTTFontinfo.FONTSTART); }
+    static int nnumGlyphs(long struct) { return memGetInt(struct + STBTTFontinfo.NUMGLYPHS); }
+    static int nloca(long struct) { return memGetInt(struct + STBTTFontinfo.LOCA); }
+    static int nhead(long struct) { return memGetInt(struct + STBTTFontinfo.HEAD); }
+    static int nglyf(long struct) { return memGetInt(struct + STBTTFontinfo.GLYF); }
+    static int nhhea(long struct) { return memGetInt(struct + STBTTFontinfo.HHEA); }
+    static int nhmtx(long struct) { return memGetInt(struct + STBTTFontinfo.HMTX); }
+    static int nkern(long struct) { return memGetInt(struct + STBTTFontinfo.KERN); }
+    static int ngpos(long struct) { return memGetInt(struct + STBTTFontinfo.GPOS); }
+    static int nsvg(long struct) { return memGetInt(struct + STBTTFontinfo.SVG); }
+    static int nindex_map(long struct) { return memGetInt(struct + STBTTFontinfo.INDEX_MAP); }
+    static int nindexToLocFormat(long struct) { return memGetInt(struct + STBTTFontinfo.INDEXTOLOCFORMAT); }
+    static STBTTBuf ncff(long struct) { return STBTTBuf.create(struct + STBTTFontinfo.CFF); }
+    static STBTTBuf ncharstrings(long struct) { return STBTTBuf.create(struct + STBTTFontinfo.CHARSTRINGS); }
+    static STBTTBuf ngsubrs(long struct) { return STBTTBuf.create(struct + STBTTFontinfo.GSUBRS); }
+    static STBTTBuf nsubrs(long struct) { return STBTTBuf.create(struct + STBTTFontinfo.SUBRS); }
+    static STBTTBuf nfontdicts(long struct) { return STBTTBuf.create(struct + STBTTFontinfo.FONTDICTS); }
+    static STBTTBuf nfdselect(long struct) { return STBTTBuf.create(struct + STBTTFontinfo.FDSELECT); }
 
     // -----------------------------------
 

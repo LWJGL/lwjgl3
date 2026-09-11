@@ -13,7 +13,6 @@ import org.lwjgl.*;
 import org.lwjgl.system.*;
 
 import static org.lwjgl.system.MemoryUtil.*;
-import static org.lwjgl.system.MemoryStack.*;
 
 /**
  * <pre>{@code
@@ -42,7 +41,7 @@ public class VkVideoEncodeUsageInfoKHR extends Struct<VkVideoEncodeUsageInfoKHR>
         TUNINGMODE;
 
     static {
-        Layout layout = __struct(
+        var layout = __struct(
             __member(4),
             __member(POINTER_SIZE),
             __member(4),
@@ -76,27 +75,23 @@ public class VkVideoEncodeUsageInfoKHR extends Struct<VkVideoEncodeUsageInfoKHR>
      * <p>The created instance holds a strong reference to the container object.</p>
      */
     public VkVideoEncodeUsageInfoKHR(ByteBuffer container) {
-        super(memAddress(container), __checkContainer(container, SIZEOF));
+        __checkContainer(container, SIZEOF);
+        super(memAddress(container), container);
     }
 
     @Override
     public int sizeof() { return SIZEOF; }
 
     /** @return the value of the {@code sType} field. */
-    @NativeType("VkStructureType")
-    public int sType() { return nsType(address()); }
+    public @NativeType("VkStructureType") int sType() { return nsType(address()); }
     /** @return the value of the {@code pNext} field. */
-    @NativeType("void const *")
-    public long pNext() { return npNext(address()); }
+    public @NativeType("void const *") long pNext() { return npNext(address()); }
     /** @return the value of the {@code videoUsageHints} field. */
-    @NativeType("VkVideoEncodeUsageFlagsKHR")
-    public int videoUsageHints() { return nvideoUsageHints(address()); }
+    public @NativeType("VkVideoEncodeUsageFlagsKHR") int videoUsageHints() { return nvideoUsageHints(address()); }
     /** @return the value of the {@code videoContentHints} field. */
-    @NativeType("VkVideoEncodeContentFlagsKHR")
-    public int videoContentHints() { return nvideoContentHints(address()); }
+    public @NativeType("VkVideoEncodeContentFlagsKHR") int videoContentHints() { return nvideoContentHints(address()); }
     /** @return the value of the {@code tuningMode} field. */
-    @NativeType("VkVideoEncodeTuningModeKHR")
-    public int tuningMode() { return ntuningMode(address()); }
+    public @NativeType("VkVideoEncodeTuningModeKHR") int tuningMode() { return ntuningMode(address()); }
 
     /** Sets the specified value to the {@code sType} field. */
     public VkVideoEncodeUsageInfoKHR sType(@NativeType("VkStructureType") int value) { nsType(address(), value); return this; }
@@ -124,7 +119,6 @@ public class VkVideoEncodeUsageInfoKHR extends Struct<VkVideoEncodeUsageInfoKHR>
         videoUsageHints(videoUsageHints);
         videoContentHints(videoContentHints);
         tuningMode(tuningMode);
-
         return this;
     }
 
@@ -154,7 +148,7 @@ public class VkVideoEncodeUsageInfoKHR extends Struct<VkVideoEncodeUsageInfoKHR>
 
     /** Returns a new {@code VkVideoEncodeUsageInfoKHR} instance allocated with {@link BufferUtils}. */
     public static VkVideoEncodeUsageInfoKHR create() {
-        ByteBuffer container = BufferUtils.createByteBuffer(SIZEOF);
+        var container = BufferUtils.createByteBuffer(SIZEOF);
         return new VkVideoEncodeUsageInfoKHR(memAddress(container), container);
     }
 
@@ -192,7 +186,7 @@ public class VkVideoEncodeUsageInfoKHR extends Struct<VkVideoEncodeUsageInfoKHR>
      * @param capacity the buffer capacity
      */
     public static VkVideoEncodeUsageInfoKHR.Buffer create(int capacity) {
-        ByteBuffer container = __create(capacity, SIZEOF);
+        var container = __create(capacity, SIZEOF);
         return new Buffer(memAddress(container), container, -1, 0, capacity, capacity);
     }
 
@@ -251,15 +245,15 @@ public class VkVideoEncodeUsageInfoKHR extends Struct<VkVideoEncodeUsageInfoKHR>
 
     // -----------------------------------
 
-    /** Unsafe version of {@link #sType}. */
+    /** Unsafe version of {@link #sType() sType}. */
     public static int nsType(long struct) { return memGetInt(struct + VkVideoEncodeUsageInfoKHR.STYPE); }
-    /** Unsafe version of {@link #pNext}. */
+    /** Unsafe version of {@link #pNext() pNext}. */
     public static long npNext(long struct) { return memGetAddress(struct + VkVideoEncodeUsageInfoKHR.PNEXT); }
-    /** Unsafe version of {@link #videoUsageHints}. */
+    /** Unsafe version of {@link #videoUsageHints() videoUsageHints}. */
     public static int nvideoUsageHints(long struct) { return memGetInt(struct + VkVideoEncodeUsageInfoKHR.VIDEOUSAGEHINTS); }
-    /** Unsafe version of {@link #videoContentHints}. */
+    /** Unsafe version of {@link #videoContentHints() videoContentHints}. */
     public static int nvideoContentHints(long struct) { return memGetInt(struct + VkVideoEncodeUsageInfoKHR.VIDEOCONTENTHINTS); }
-    /** Unsafe version of {@link #tuningMode}. */
+    /** Unsafe version of {@link #tuningMode() tuningMode}. */
     public static int ntuningMode(long struct) { return memGetInt(struct + VkVideoEncodeUsageInfoKHR.TUNINGMODE); }
 
     /** Unsafe version of {@link #sType(int) sType}. */
@@ -317,20 +311,15 @@ public class VkVideoEncodeUsageInfoKHR extends Struct<VkVideoEncodeUsageInfoKHR>
         }
 
         /** @return the value of the {@code sType} field. */
-        @NativeType("VkStructureType")
-        public int sType() { return VkVideoEncodeUsageInfoKHR.nsType(address()); }
+        public @NativeType("VkStructureType") int sType() { return VkVideoEncodeUsageInfoKHR.nsType(address()); }
         /** @return the value of the {@code pNext} field. */
-        @NativeType("void const *")
-        public long pNext() { return VkVideoEncodeUsageInfoKHR.npNext(address()); }
+        public @NativeType("void const *") long pNext() { return VkVideoEncodeUsageInfoKHR.npNext(address()); }
         /** @return the value of the {@code videoUsageHints} field. */
-        @NativeType("VkVideoEncodeUsageFlagsKHR")
-        public int videoUsageHints() { return VkVideoEncodeUsageInfoKHR.nvideoUsageHints(address()); }
+        public @NativeType("VkVideoEncodeUsageFlagsKHR") int videoUsageHints() { return VkVideoEncodeUsageInfoKHR.nvideoUsageHints(address()); }
         /** @return the value of the {@code videoContentHints} field. */
-        @NativeType("VkVideoEncodeContentFlagsKHR")
-        public int videoContentHints() { return VkVideoEncodeUsageInfoKHR.nvideoContentHints(address()); }
+        public @NativeType("VkVideoEncodeContentFlagsKHR") int videoContentHints() { return VkVideoEncodeUsageInfoKHR.nvideoContentHints(address()); }
         /** @return the value of the {@code tuningMode} field. */
-        @NativeType("VkVideoEncodeTuningModeKHR")
-        public int tuningMode() { return VkVideoEncodeUsageInfoKHR.ntuningMode(address()); }
+        public @NativeType("VkVideoEncodeTuningModeKHR") int tuningMode() { return VkVideoEncodeUsageInfoKHR.ntuningMode(address()); }
 
         /** Sets the specified value to the {@code sType} field. */
         public VkVideoEncodeUsageInfoKHR.Buffer sType(@NativeType("VkStructureType") int value) { VkVideoEncodeUsageInfoKHR.nsType(address(), value); return this; }

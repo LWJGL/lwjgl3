@@ -12,11 +12,9 @@ import java.nio.*;
 import org.lwjgl.*;
 import org.lwjgl.system.*;
 
+import static org.lwjgl.openxr.FBHandTrackingCapsules.*;
 import static org.lwjgl.system.Checks.*;
 import static org.lwjgl.system.MemoryUtil.*;
-import static org.lwjgl.system.MemoryStack.*;
-
-import static org.lwjgl.openxr.FBHandTrackingCapsules.*;
 
 /**
  * <pre><code>
@@ -43,7 +41,7 @@ public class XrHandTrackingCapsulesStateFB extends Struct<XrHandTrackingCapsules
     static {
         XrHandCapsuleFB.createSafe(NULL);
 
-        Layout layout = __struct(
+        var layout = __struct(
             __member(4),
             __member(POINTER_SIZE),
             __array(XrHandCapsuleFB.SIZEOF, XrHandCapsuleFB.ALIGNOF, XR_HAND_TRACKING_CAPSULE_COUNT_FB)
@@ -73,21 +71,19 @@ public class XrHandTrackingCapsulesStateFB extends Struct<XrHandTrackingCapsules
      * <p>The created instance holds a strong reference to the container object.</p>
      */
     public XrHandTrackingCapsulesStateFB(ByteBuffer container) {
-        super(memAddress(container), __checkContainer(container, SIZEOF));
+        __checkContainer(container, SIZEOF);
+        super(memAddress(container), container);
     }
 
     @Override
     public int sizeof() { return SIZEOF; }
 
     /** @return the value of the {@code type} field. */
-    @NativeType("XrStructureType")
-    public int type() { return ntype(address()); }
+    public @NativeType("XrStructureType") int type() { return ntype(address()); }
     /** @return the value of the {@code next} field. */
-    @NativeType("void *")
-    public long next() { return nnext(address()); }
+    public @NativeType("void *") long next() { return nnext(address()); }
     /** @return a {@link XrHandCapsuleFB}.Buffer view of the {@code capsules} field. */
-    @NativeType("XrHandCapsuleFB[XR_HAND_TRACKING_CAPSULE_COUNT_FB]")
-    public XrHandCapsuleFB.Buffer capsules() { return ncapsules(address()); }
+    public @NativeType("XrHandCapsuleFB[XR_HAND_TRACKING_CAPSULE_COUNT_FB]") XrHandCapsuleFB.Buffer capsules() { return ncapsules(address()); }
     /** @return a {@link XrHandCapsuleFB} view of the struct at the specified index of the {@code capsules} field. */
     public XrHandCapsuleFB capsules(int index) { return ncapsules(address(), index); }
 
@@ -105,7 +101,6 @@ public class XrHandTrackingCapsulesStateFB extends Struct<XrHandTrackingCapsules
     ) {
         type(type);
         next(next);
-
         return this;
     }
 
@@ -135,7 +130,7 @@ public class XrHandTrackingCapsulesStateFB extends Struct<XrHandTrackingCapsules
 
     /** Returns a new {@code XrHandTrackingCapsulesStateFB} instance allocated with {@link BufferUtils}. */
     public static XrHandTrackingCapsulesStateFB create() {
-        ByteBuffer container = BufferUtils.createByteBuffer(SIZEOF);
+        var container = BufferUtils.createByteBuffer(SIZEOF);
         return new XrHandTrackingCapsulesStateFB(memAddress(container), container);
     }
 
@@ -173,7 +168,7 @@ public class XrHandTrackingCapsulesStateFB extends Struct<XrHandTrackingCapsules
      * @param capacity the buffer capacity
      */
     public static XrHandTrackingCapsulesStateFB.Buffer create(int capacity) {
-        ByteBuffer container = __create(capacity, SIZEOF);
+        var container = __create(capacity, SIZEOF);
         return new Buffer(memAddress(container), container, -1, 0, capacity, capacity);
     }
 
@@ -232,16 +227,14 @@ public class XrHandTrackingCapsulesStateFB extends Struct<XrHandTrackingCapsules
 
     // -----------------------------------
 
-    /** Unsafe version of {@link #type}. */
+    /** Unsafe version of {@link #type() type}. */
     public static int ntype(long struct) { return memGetInt(struct + XrHandTrackingCapsulesStateFB.TYPE); }
-    /** Unsafe version of {@link #next}. */
+    /** Unsafe version of {@link #next() next}. */
     public static long nnext(long struct) { return memGetAddress(struct + XrHandTrackingCapsulesStateFB.NEXT); }
-    /** Unsafe version of {@link #capsules}. */
+    /** Unsafe version of {@link #capsules() capsules}. */
     public static XrHandCapsuleFB.Buffer ncapsules(long struct) { return XrHandCapsuleFB.create(struct + XrHandTrackingCapsulesStateFB.CAPSULES, XR_HAND_TRACKING_CAPSULE_COUNT_FB); }
     /** Unsafe version of {@link #capsules(int) capsules}. */
-    public static XrHandCapsuleFB ncapsules(long struct, int index) {
-        return XrHandCapsuleFB.create(struct + XrHandTrackingCapsulesStateFB.CAPSULES + check(index, XR_HAND_TRACKING_CAPSULE_COUNT_FB) * XrHandCapsuleFB.SIZEOF);
-    }
+    public static XrHandCapsuleFB ncapsules(long struct, int index) { return XrHandCapsuleFB.create(struct + XrHandTrackingCapsulesStateFB.CAPSULES + check(index, XR_HAND_TRACKING_CAPSULE_COUNT_FB) * XrHandCapsuleFB.SIZEOF); }
 
     /** Unsafe version of {@link #type(int) type}. */
     public static void ntype(long struct, int value) { memPutInt(struct + XrHandTrackingCapsulesStateFB.TYPE, value); }
@@ -292,14 +285,11 @@ public class XrHandTrackingCapsulesStateFB extends Struct<XrHandTrackingCapsules
         }
 
         /** @return the value of the {@code type} field. */
-        @NativeType("XrStructureType")
-        public int type() { return XrHandTrackingCapsulesStateFB.ntype(address()); }
+        public @NativeType("XrStructureType") int type() { return XrHandTrackingCapsulesStateFB.ntype(address()); }
         /** @return the value of the {@code next} field. */
-        @NativeType("void *")
-        public long next() { return XrHandTrackingCapsulesStateFB.nnext(address()); }
+        public @NativeType("void *") long next() { return XrHandTrackingCapsulesStateFB.nnext(address()); }
         /** @return a {@link XrHandCapsuleFB}.Buffer view of the {@code capsules} field. */
-        @NativeType("XrHandCapsuleFB[XR_HAND_TRACKING_CAPSULE_COUNT_FB]")
-        public XrHandCapsuleFB.Buffer capsules() { return XrHandTrackingCapsulesStateFB.ncapsules(address()); }
+        public @NativeType("XrHandCapsuleFB[XR_HAND_TRACKING_CAPSULE_COUNT_FB]") XrHandCapsuleFB.Buffer capsules() { return XrHandTrackingCapsulesStateFB.ncapsules(address()); }
         /** @return a {@link XrHandCapsuleFB} view of the struct at the specified index of the {@code capsules} field. */
         public XrHandCapsuleFB capsules(int index) { return XrHandTrackingCapsulesStateFB.ncapsules(address(), index); }
 

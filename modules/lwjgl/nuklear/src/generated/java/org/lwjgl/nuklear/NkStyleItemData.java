@@ -11,9 +11,11 @@ import java.nio.*;
 
 import org.lwjgl.*;
 import org.lwjgl.system.*;
+import org.lwjgl.system.Struct;
+import org.lwjgl.system.ffm.*;
 
 import static org.lwjgl.system.MemoryUtil.*;
-import static org.lwjgl.system.MemoryStack.*;
+import static org.lwjgl.system.ffm.FFM.*;
 
 /**
  * <pre><code>
@@ -43,7 +45,7 @@ public class NkStyleItemData extends Struct<NkStyleItemData> implements NativeRe
         NkImage.createSafe(NULL);
         NkNineSlice.createSafe(NULL);
 
-        Layout layout = __union(
+        var layout = __union(
             __member(NkColor.SIZEOF, NkColor.ALIGNOF),
             __member(NkImage.SIZEOF, NkImage.ALIGNOF),
             __member(NkNineSlice.SIZEOF, NkNineSlice.ALIGNOF)
@@ -56,6 +58,16 @@ public class NkStyleItemData extends Struct<NkStyleItemData> implements NativeRe
         IMAGE = layout.offsetof(1);
         SLICE = layout.offsetof(2);
     }
+
+    /** Native layout model for by-value calls. */
+    public interface FFM {}
+
+    /** The FFM binder for this struct. */
+    public static final UnionBinder<FFM> $ = ffmUnion(FFM.class, Nuklear.LazyInit.BINDER_CONFIG)
+        .m("color", NkColor.$)
+        .m("image", NkImage.$)
+        .m("slice", NkNineSlice.$)
+        .build();
 
     protected NkStyleItemData(long address, @Nullable ByteBuffer container) {
         super(address, container);
@@ -73,21 +85,19 @@ public class NkStyleItemData extends Struct<NkStyleItemData> implements NativeRe
      * <p>The created instance holds a strong reference to the container object.</p>
      */
     public NkStyleItemData(ByteBuffer container) {
-        super(memAddress(container), __checkContainer(container, SIZEOF));
+        __checkContainer(container, SIZEOF);
+        super(memAddress(container), container);
     }
 
     @Override
     public int sizeof() { return SIZEOF; }
 
     /** @return a {@link NkColor} view of the {@code color} field. */
-    @NativeType("struct nk_color")
-    public NkColor color() { return ncolor(address()); }
+    public @NativeType("struct nk_color") NkColor color() { return ncolor(address()); }
     /** @return a {@link NkImage} view of the {@code image} field. */
-    @NativeType("struct nk_image")
-    public NkImage image() { return nimage(address()); }
+    public @NativeType("struct nk_image") NkImage image() { return nimage(address()); }
     /** @return a {@link NkNineSlice} view of the {@code slice} field. */
-    @NativeType("struct nk_nine_slice")
-    public NkNineSlice slice$() { return nslice$(address()); }
+    public @NativeType("struct nk_nine_slice") NkNineSlice slice$() { return nslice$(address()); }
 
     /** Copies the specified {@link NkColor} to the {@code color} field. */
     public NkStyleItemData color(@NativeType("struct nk_color") NkColor value) { ncolor(address(), value); return this; }
@@ -128,7 +138,7 @@ public class NkStyleItemData extends Struct<NkStyleItemData> implements NativeRe
 
     /** Returns a new {@code NkStyleItemData} instance allocated with {@link BufferUtils}. */
     public static NkStyleItemData create() {
-        ByteBuffer container = BufferUtils.createByteBuffer(SIZEOF);
+        var container = BufferUtils.createByteBuffer(SIZEOF);
         return new NkStyleItemData(memAddress(container), container);
     }
 
@@ -166,7 +176,7 @@ public class NkStyleItemData extends Struct<NkStyleItemData> implements NativeRe
      * @param capacity the buffer capacity
      */
     public static NkStyleItemData.Buffer create(int capacity) {
-        ByteBuffer container = __create(capacity, SIZEOF);
+        var container = __create(capacity, SIZEOF);
         return new Buffer(memAddress(container), container, -1, 0, capacity, capacity);
     }
 
@@ -225,11 +235,11 @@ public class NkStyleItemData extends Struct<NkStyleItemData> implements NativeRe
 
     // -----------------------------------
 
-    /** Unsafe version of {@link #color}. */
+    /** Unsafe version of {@link #color() color}. */
     public static NkColor ncolor(long struct) { return NkColor.create(struct + NkStyleItemData.COLOR); }
-    /** Unsafe version of {@link #image}. */
+    /** Unsafe version of {@link #image() image}. */
     public static NkImage nimage(long struct) { return NkImage.create(struct + NkStyleItemData.IMAGE); }
-    /** Unsafe version of {@link #slice$}. */
+    /** Unsafe version of {@link #slice$() slice$}. */
     public static NkNineSlice nslice$(long struct) { return NkNineSlice.create(struct + NkStyleItemData.SLICE); }
 
     /** Unsafe version of {@link #color(NkColor) color}. */
@@ -283,14 +293,11 @@ public class NkStyleItemData extends Struct<NkStyleItemData> implements NativeRe
         }
 
         /** @return a {@link NkColor} view of the {@code color} field. */
-        @NativeType("struct nk_color")
-        public NkColor color() { return NkStyleItemData.ncolor(address()); }
+        public @NativeType("struct nk_color") NkColor color() { return NkStyleItemData.ncolor(address()); }
         /** @return a {@link NkImage} view of the {@code image} field. */
-        @NativeType("struct nk_image")
-        public NkImage image() { return NkStyleItemData.nimage(address()); }
+        public @NativeType("struct nk_image") NkImage image() { return NkStyleItemData.nimage(address()); }
         /** @return a {@link NkNineSlice} view of the {@code slice} field. */
-        @NativeType("struct nk_nine_slice")
-        public NkNineSlice slice$() { return NkStyleItemData.nslice$(address()); }
+        public @NativeType("struct nk_nine_slice") NkNineSlice slice$() { return NkStyleItemData.nslice$(address()); }
 
         /** Copies the specified {@link NkColor} to the {@code color} field. */
         public NkStyleItemData.Buffer color(@NativeType("struct nk_color") NkColor value) { NkStyleItemData.ncolor(address(), value); return this; }

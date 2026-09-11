@@ -14,7 +14,6 @@ import org.lwjgl.system.*;
 
 import static org.lwjgl.system.Checks.*;
 import static org.lwjgl.system.MemoryUtil.*;
-import static org.lwjgl.system.MemoryStack.*;
 
 /**
  * <pre><code>
@@ -41,7 +40,7 @@ public class VkTensorDependencyInfoARM extends Struct<VkTensorDependencyInfoARM>
         PTENSORMEMORYBARRIERS;
 
     static {
-        Layout layout = __struct(
+        var layout = __struct(
             __member(4),
             __member(POINTER_SIZE),
             __member(4),
@@ -73,24 +72,21 @@ public class VkTensorDependencyInfoARM extends Struct<VkTensorDependencyInfoARM>
      * <p>The created instance holds a strong reference to the container object.</p>
      */
     public VkTensorDependencyInfoARM(ByteBuffer container) {
-        super(memAddress(container), __checkContainer(container, SIZEOF));
+        __checkContainer(container, SIZEOF);
+        super(memAddress(container), container);
     }
 
     @Override
     public int sizeof() { return SIZEOF; }
 
     /** @return the value of the {@code sType} field. */
-    @NativeType("VkStructureType")
-    public int sType() { return nsType(address()); }
+    public @NativeType("VkStructureType") int sType() { return nsType(address()); }
     /** @return the value of the {@code pNext} field. */
-    @NativeType("void const *")
-    public long pNext() { return npNext(address()); }
+    public @NativeType("void const *") long pNext() { return npNext(address()); }
     /** @return the value of the {@code tensorMemoryBarrierCount} field. */
-    @NativeType("uint32_t")
-    public int tensorMemoryBarrierCount() { return ntensorMemoryBarrierCount(address()); }
+    public @NativeType("uint32_t") int tensorMemoryBarrierCount() { return ntensorMemoryBarrierCount(address()); }
     /** @return a {@link VkTensorMemoryBarrierARM.Buffer} view of the struct array pointed to by the {@code pTensorMemoryBarriers} field. */
-    @NativeType("VkTensorMemoryBarrierARM const *")
-    public VkTensorMemoryBarrierARM.Buffer pTensorMemoryBarriers() { return npTensorMemoryBarriers(address()); }
+    public @NativeType("VkTensorMemoryBarrierARM const *") VkTensorMemoryBarrierARM.Buffer pTensorMemoryBarriers() { return npTensorMemoryBarriers(address()); }
 
     /** Sets the specified value to the {@code sType} field. */
     public VkTensorDependencyInfoARM sType(@NativeType("VkStructureType") int value) { nsType(address(), value); return this; }
@@ -110,7 +106,6 @@ public class VkTensorDependencyInfoARM extends Struct<VkTensorDependencyInfoARM>
         sType(sType);
         pNext(pNext);
         pTensorMemoryBarriers(pTensorMemoryBarriers);
-
         return this;
     }
 
@@ -140,7 +135,7 @@ public class VkTensorDependencyInfoARM extends Struct<VkTensorDependencyInfoARM>
 
     /** Returns a new {@code VkTensorDependencyInfoARM} instance allocated with {@link BufferUtils}. */
     public static VkTensorDependencyInfoARM create() {
-        ByteBuffer container = BufferUtils.createByteBuffer(SIZEOF);
+        var container = BufferUtils.createByteBuffer(SIZEOF);
         return new VkTensorDependencyInfoARM(memAddress(container), container);
     }
 
@@ -178,7 +173,7 @@ public class VkTensorDependencyInfoARM extends Struct<VkTensorDependencyInfoARM>
      * @param capacity the buffer capacity
      */
     public static VkTensorDependencyInfoARM.Buffer create(int capacity) {
-        ByteBuffer container = __create(capacity, SIZEOF);
+        var container = __create(capacity, SIZEOF);
         return new Buffer(memAddress(container), container, -1, 0, capacity, capacity);
     }
 
@@ -237,13 +232,13 @@ public class VkTensorDependencyInfoARM extends Struct<VkTensorDependencyInfoARM>
 
     // -----------------------------------
 
-    /** Unsafe version of {@link #sType}. */
+    /** Unsafe version of {@link #sType() sType}. */
     public static int nsType(long struct) { return memGetInt(struct + VkTensorDependencyInfoARM.STYPE); }
-    /** Unsafe version of {@link #pNext}. */
+    /** Unsafe version of {@link #pNext() pNext}. */
     public static long npNext(long struct) { return memGetAddress(struct + VkTensorDependencyInfoARM.PNEXT); }
-    /** Unsafe version of {@link #tensorMemoryBarrierCount}. */
+    /** Unsafe version of {@link #tensorMemoryBarrierCount() tensorMemoryBarrierCount}. */
     public static int ntensorMemoryBarrierCount(long struct) { return memGetInt(struct + VkTensorDependencyInfoARM.TENSORMEMORYBARRIERCOUNT); }
-    /** Unsafe version of {@link #pTensorMemoryBarriers}. */
+    /** Unsafe version of {@link #pTensorMemoryBarriers() pTensorMemoryBarriers}. */
     public static VkTensorMemoryBarrierARM.Buffer npTensorMemoryBarriers(long struct) { return VkTensorMemoryBarrierARM.create(memGetAddress(struct + VkTensorDependencyInfoARM.PTENSORMEMORYBARRIERS), ntensorMemoryBarrierCount(struct)); }
 
     /** Unsafe version of {@link #sType(int) sType}. */
@@ -253,7 +248,10 @@ public class VkTensorDependencyInfoARM extends Struct<VkTensorDependencyInfoARM>
     /** Sets the specified value to the {@code tensorMemoryBarrierCount} field of the specified {@code struct}. */
     public static void ntensorMemoryBarrierCount(long struct, int value) { memPutInt(struct + VkTensorDependencyInfoARM.TENSORMEMORYBARRIERCOUNT, value); }
     /** Unsafe version of {@link #pTensorMemoryBarriers(VkTensorMemoryBarrierARM.Buffer) pTensorMemoryBarriers}. */
-    public static void npTensorMemoryBarriers(long struct, VkTensorMemoryBarrierARM.Buffer value) { memPutAddress(struct + VkTensorDependencyInfoARM.PTENSORMEMORYBARRIERS, value.address()); ntensorMemoryBarrierCount(struct, value.remaining()); }
+    public static void npTensorMemoryBarriers(long struct, VkTensorMemoryBarrierARM.Buffer value) {
+        memPutAddress(struct + VkTensorDependencyInfoARM.PTENSORMEMORYBARRIERS, value.address());
+        ntensorMemoryBarrierCount(struct, value.remaining());
+    }
 
     /**
      * Validates pointer members that should not be {@code NULL}.
@@ -308,17 +306,13 @@ public class VkTensorDependencyInfoARM extends Struct<VkTensorDependencyInfoARM>
         }
 
         /** @return the value of the {@code sType} field. */
-        @NativeType("VkStructureType")
-        public int sType() { return VkTensorDependencyInfoARM.nsType(address()); }
+        public @NativeType("VkStructureType") int sType() { return VkTensorDependencyInfoARM.nsType(address()); }
         /** @return the value of the {@code pNext} field. */
-        @NativeType("void const *")
-        public long pNext() { return VkTensorDependencyInfoARM.npNext(address()); }
+        public @NativeType("void const *") long pNext() { return VkTensorDependencyInfoARM.npNext(address()); }
         /** @return the value of the {@code tensorMemoryBarrierCount} field. */
-        @NativeType("uint32_t")
-        public int tensorMemoryBarrierCount() { return VkTensorDependencyInfoARM.ntensorMemoryBarrierCount(address()); }
+        public @NativeType("uint32_t") int tensorMemoryBarrierCount() { return VkTensorDependencyInfoARM.ntensorMemoryBarrierCount(address()); }
         /** @return a {@link VkTensorMemoryBarrierARM.Buffer} view of the struct array pointed to by the {@code pTensorMemoryBarriers} field. */
-        @NativeType("VkTensorMemoryBarrierARM const *")
-        public VkTensorMemoryBarrierARM.Buffer pTensorMemoryBarriers() { return VkTensorDependencyInfoARM.npTensorMemoryBarriers(address()); }
+        public @NativeType("VkTensorMemoryBarrierARM const *") VkTensorMemoryBarrierARM.Buffer pTensorMemoryBarriers() { return VkTensorDependencyInfoARM.npTensorMemoryBarriers(address()); }
 
         /** Sets the specified value to the {@code sType} field. */
         public VkTensorDependencyInfoARM.Buffer sType(@NativeType("VkStructureType") int value) { VkTensorDependencyInfoARM.nsType(address(), value); return this; }

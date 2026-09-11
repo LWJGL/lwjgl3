@@ -5,12 +5,23 @@
  */
 package org.lwjgl.vulkan;
 
-import org.lwjgl.system.*;
+import java.lang.foreign.*;
 
-import static org.lwjgl.system.Checks.*;
-import static org.lwjgl.system.JNI.*;
+import org.lwjgl.system.*;
+import org.lwjgl.system.ffm.*;
+
+import static org.lwjgl.system.ffm.FFM.*;
 
 public class NVClusterAccelerationStructure {
+
+    public static final Binding $ = ffmGenerate(Binding.class, VK.LIBRARY_CONFIG);
+
+    @FFMFunctionAddress
+    @FFMPrefix("vk")
+    public interface Binding {
+        void GetClusterAccelerationStructureBuildSizesNV(MemorySegment __functionAddress, @FFMPointer long device, @FFMPointer long pInfo, @FFMPointer long pSizeInfo);
+        void CmdBuildClusterAccelerationStructureIndirectNV(MemorySegment __functionAddress, @FFMPointer long commandBuffer, @FFMPointer long pCommandInfos);
+    }
 
     public static final int VK_NV_CLUSTER_ACCELERATION_STRUCTURE_SPEC_VERSION = 4;
 
@@ -77,11 +88,8 @@ public class NVClusterAccelerationStructure {
 
     /** {@code void vkGetClusterAccelerationStructureBuildSizesNV(VkDevice device, VkClusterAccelerationStructureInputInfoNV const * pInfo, VkAccelerationStructureBuildSizesInfoKHR * pSizeInfo)} */
     public static void nvkGetClusterAccelerationStructureBuildSizesNV(VkDevice device, long pInfo, long pSizeInfo) {
-        long __functionAddress = device.getCapabilities().vkGetClusterAccelerationStructureBuildSizesNV;
-        if (CHECKS) {
-            check(__functionAddress);
-        }
-        callPPPV(device.address(), pInfo, pSizeInfo, __functionAddress);
+        var __functionAddress = device.capabilities().vkGetClusterAccelerationStructureBuildSizesNV;
+        $.GetClusterAccelerationStructureBuildSizesNV(__functionAddress, device.address(), pInfo, pSizeInfo);
     }
 
     /** {@code void vkGetClusterAccelerationStructureBuildSizesNV(VkDevice device, VkClusterAccelerationStructureInputInfoNV const * pInfo, VkAccelerationStructureBuildSizesInfoKHR * pSizeInfo)} */
@@ -93,11 +101,8 @@ public class NVClusterAccelerationStructure {
 
     /** {@code void vkCmdBuildClusterAccelerationStructureIndirectNV(VkCommandBuffer commandBuffer, VkClusterAccelerationStructureCommandsInfoNV const * pCommandInfos)} */
     public static void nvkCmdBuildClusterAccelerationStructureIndirectNV(VkCommandBuffer commandBuffer, long pCommandInfos) {
-        long __functionAddress = commandBuffer.getCapabilities().vkCmdBuildClusterAccelerationStructureIndirectNV;
-        if (CHECKS) {
-            check(__functionAddress);
-        }
-        callPPV(commandBuffer.address(), pCommandInfos, __functionAddress);
+        var __functionAddress = commandBuffer.capabilities().vkCmdBuildClusterAccelerationStructureIndirectNV;
+        $.CmdBuildClusterAccelerationStructureIndirectNV(__functionAddress, commandBuffer.address(), pCommandInfos);
     }
 
     /** {@code void vkCmdBuildClusterAccelerationStructureIndirectNV(VkCommandBuffer commandBuffer, VkClusterAccelerationStructureCommandsInfoNV const * pCommandInfos)} */

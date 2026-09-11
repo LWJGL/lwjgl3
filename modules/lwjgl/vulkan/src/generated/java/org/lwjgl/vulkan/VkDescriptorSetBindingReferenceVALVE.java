@@ -13,7 +13,6 @@ import org.lwjgl.*;
 import org.lwjgl.system.*;
 
 import static org.lwjgl.system.MemoryUtil.*;
-import static org.lwjgl.system.MemoryStack.*;
 
 /**
  * <pre>{@code
@@ -40,7 +39,7 @@ public class VkDescriptorSetBindingReferenceVALVE extends Struct<VkDescriptorSet
         BINDING;
 
     static {
-        Layout layout = __struct(
+        var layout = __struct(
             __member(4),
             __member(POINTER_SIZE),
             __member(8),
@@ -72,24 +71,21 @@ public class VkDescriptorSetBindingReferenceVALVE extends Struct<VkDescriptorSet
      * <p>The created instance holds a strong reference to the container object.</p>
      */
     public VkDescriptorSetBindingReferenceVALVE(ByteBuffer container) {
-        super(memAddress(container), __checkContainer(container, SIZEOF));
+        __checkContainer(container, SIZEOF);
+        super(memAddress(container), container);
     }
 
     @Override
     public int sizeof() { return SIZEOF; }
 
     /** @return the value of the {@code sType} field. */
-    @NativeType("VkStructureType")
-    public int sType() { return nsType(address()); }
+    public @NativeType("VkStructureType") int sType() { return nsType(address()); }
     /** @return the value of the {@code pNext} field. */
-    @NativeType("void const *")
-    public long pNext() { return npNext(address()); }
+    public @NativeType("void const *") long pNext() { return npNext(address()); }
     /** @return the value of the {@code descriptorSetLayout} field. */
-    @NativeType("VkDescriptorSetLayout")
-    public long descriptorSetLayout() { return ndescriptorSetLayout(address()); }
+    public @NativeType("VkDescriptorSetLayout") long descriptorSetLayout() { return ndescriptorSetLayout(address()); }
     /** @return the value of the {@code binding} field. */
-    @NativeType("uint32_t")
-    public int binding() { return nbinding(address()); }
+    public @NativeType("uint32_t") int binding() { return nbinding(address()); }
 
     /** Sets the specified value to the {@code sType} field. */
     public VkDescriptorSetBindingReferenceVALVE sType(@NativeType("VkStructureType") int value) { nsType(address(), value); return this; }
@@ -113,7 +109,6 @@ public class VkDescriptorSetBindingReferenceVALVE extends Struct<VkDescriptorSet
         pNext(pNext);
         descriptorSetLayout(descriptorSetLayout);
         binding(binding);
-
         return this;
     }
 
@@ -143,7 +138,7 @@ public class VkDescriptorSetBindingReferenceVALVE extends Struct<VkDescriptorSet
 
     /** Returns a new {@code VkDescriptorSetBindingReferenceVALVE} instance allocated with {@link BufferUtils}. */
     public static VkDescriptorSetBindingReferenceVALVE create() {
-        ByteBuffer container = BufferUtils.createByteBuffer(SIZEOF);
+        var container = BufferUtils.createByteBuffer(SIZEOF);
         return new VkDescriptorSetBindingReferenceVALVE(memAddress(container), container);
     }
 
@@ -181,7 +176,7 @@ public class VkDescriptorSetBindingReferenceVALVE extends Struct<VkDescriptorSet
      * @param capacity the buffer capacity
      */
     public static VkDescriptorSetBindingReferenceVALVE.Buffer create(int capacity) {
-        ByteBuffer container = __create(capacity, SIZEOF);
+        var container = __create(capacity, SIZEOF);
         return new Buffer(memAddress(container), container, -1, 0, capacity, capacity);
     }
 
@@ -240,13 +235,13 @@ public class VkDescriptorSetBindingReferenceVALVE extends Struct<VkDescriptorSet
 
     // -----------------------------------
 
-    /** Unsafe version of {@link #sType}. */
+    /** Unsafe version of {@link #sType() sType}. */
     public static int nsType(long struct) { return memGetInt(struct + VkDescriptorSetBindingReferenceVALVE.STYPE); }
-    /** Unsafe version of {@link #pNext}. */
+    /** Unsafe version of {@link #pNext() pNext}. */
     public static long npNext(long struct) { return memGetAddress(struct + VkDescriptorSetBindingReferenceVALVE.PNEXT); }
-    /** Unsafe version of {@link #descriptorSetLayout}. */
+    /** Unsafe version of {@link #descriptorSetLayout() descriptorSetLayout}. */
     public static long ndescriptorSetLayout(long struct) { return memGetLong(struct + VkDescriptorSetBindingReferenceVALVE.DESCRIPTORSETLAYOUT); }
-    /** Unsafe version of {@link #binding}. */
+    /** Unsafe version of {@link #binding() binding}. */
     public static int nbinding(long struct) { return memGetInt(struct + VkDescriptorSetBindingReferenceVALVE.BINDING); }
 
     /** Unsafe version of {@link #sType(int) sType}. */
@@ -302,17 +297,13 @@ public class VkDescriptorSetBindingReferenceVALVE extends Struct<VkDescriptorSet
         }
 
         /** @return the value of the {@code sType} field. */
-        @NativeType("VkStructureType")
-        public int sType() { return VkDescriptorSetBindingReferenceVALVE.nsType(address()); }
+        public @NativeType("VkStructureType") int sType() { return VkDescriptorSetBindingReferenceVALVE.nsType(address()); }
         /** @return the value of the {@code pNext} field. */
-        @NativeType("void const *")
-        public long pNext() { return VkDescriptorSetBindingReferenceVALVE.npNext(address()); }
+        public @NativeType("void const *") long pNext() { return VkDescriptorSetBindingReferenceVALVE.npNext(address()); }
         /** @return the value of the {@code descriptorSetLayout} field. */
-        @NativeType("VkDescriptorSetLayout")
-        public long descriptorSetLayout() { return VkDescriptorSetBindingReferenceVALVE.ndescriptorSetLayout(address()); }
+        public @NativeType("VkDescriptorSetLayout") long descriptorSetLayout() { return VkDescriptorSetBindingReferenceVALVE.ndescriptorSetLayout(address()); }
         /** @return the value of the {@code binding} field. */
-        @NativeType("uint32_t")
-        public int binding() { return VkDescriptorSetBindingReferenceVALVE.nbinding(address()); }
+        public @NativeType("uint32_t") int binding() { return VkDescriptorSetBindingReferenceVALVE.nbinding(address()); }
 
         /** Sets the specified value to the {@code sType} field. */
         public VkDescriptorSetBindingReferenceVALVE.Buffer sType(@NativeType("VkStructureType") int value) { VkDescriptorSetBindingReferenceVALVE.nsType(address(), value); return this; }

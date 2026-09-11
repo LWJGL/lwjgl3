@@ -46,7 +46,7 @@ public class GLXStereoNotifyEventEXT extends Struct<GLXStereoNotifyEventEXT> {
         STEREO_TREE;
 
     static {
-        Layout layout = __struct(
+        var layout = __struct(
             __member(4),
             __member(CLONG_SIZE),
             __member(4),
@@ -86,7 +86,8 @@ public class GLXStereoNotifyEventEXT extends Struct<GLXStereoNotifyEventEXT> {
      * <p>The created instance holds a strong reference to the container object.</p>
      */
     public GLXStereoNotifyEventEXT(ByteBuffer container) {
-        super(memAddress(container), __checkContainer(container, SIZEOF));
+        __checkContainer(container, SIZEOF);
+        super(memAddress(container), container);
     }
 
     @Override
@@ -95,24 +96,19 @@ public class GLXStereoNotifyEventEXT extends Struct<GLXStereoNotifyEventEXT> {
     /** @return the value of the {@code type} field. */
     public int type() { return ntype(address()); }
     /** @return the value of the {@code serial} field. */
-    @NativeType("unsigned long")
-    public long serial() { return nserial(address()); }
+    public @NativeType("unsigned long") long serial() { return nserial(address()); }
     /** @return the value of the {@code send_event} field. */
-    @NativeType("Bool")
-    public boolean send_event() { return nsend_event(address()) != 0; }
+    public @NativeType("Bool") boolean send_event() { return nsend_event(address()) != 0; }
     /** @return the value of the {@code display} field. */
-    @NativeType("Display *")
-    public long display() { return ndisplay(address()); }
+    public @NativeType("Display *") long display() { return ndisplay(address()); }
     /** @return the value of the {@code extension} field. */
     public int extension() { return nextension(address()); }
     /** @return the value of the {@code evtype} field. */
     public int evtype() { return nevtype(address()); }
     /** @return the value of the {@code window} field. */
-    @NativeType("GLXDrawable")
-    public long window() { return nwindow(address()); }
+    public @NativeType("GLXDrawable") long window() { return nwindow(address()); }
     /** @return the value of the {@code stereo_tree} field. */
-    @NativeType("Bool")
-    public boolean stereo_tree() { return nstereo_tree(address()) != 0; }
+    public @NativeType("Bool") boolean stereo_tree() { return nstereo_tree(address()) != 0; }
 
     // -----------------------------------
 
@@ -143,21 +139,21 @@ public class GLXStereoNotifyEventEXT extends Struct<GLXStereoNotifyEventEXT> {
 
     // -----------------------------------
 
-    /** Unsafe version of {@link #type}. */
+    /** Unsafe version of {@link #type() type}. */
     public static int ntype(long struct) { return memGetInt(struct + GLXStereoNotifyEventEXT.TYPE); }
-    /** Unsafe version of {@link #serial}. */
-    public static long nserial(long struct) { return memGetCLong(struct + GLXStereoNotifyEventEXT.SERIAL); }
-    /** Unsafe version of {@link #send_event}. */
+    /** Unsafe version of {@link #serial() serial}. */
+    public static long nserial(long struct) { return memGetCULong(struct + GLXStereoNotifyEventEXT.SERIAL); }
+    /** Unsafe version of {@link #send_event() send_event}. */
     public static int nsend_event(long struct) { return memGetInt(struct + GLXStereoNotifyEventEXT.SEND_EVENT); }
-    /** Unsafe version of {@link #display}. */
+    /** Unsafe version of {@link #display() display}. */
     public static long ndisplay(long struct) { return memGetAddress(struct + GLXStereoNotifyEventEXT.DISPLAY); }
-    /** Unsafe version of {@link #extension}. */
+    /** Unsafe version of {@link #extension() extension}. */
     public static int nextension(long struct) { return memGetInt(struct + GLXStereoNotifyEventEXT.EXTENSION); }
-    /** Unsafe version of {@link #evtype}. */
+    /** Unsafe version of {@link #evtype() evtype}. */
     public static int nevtype(long struct) { return memGetInt(struct + GLXStereoNotifyEventEXT.EVTYPE); }
-    /** Unsafe version of {@link #window}. */
+    /** Unsafe version of {@link #window() window}. */
     public static long nwindow(long struct) { return memGetAddress(struct + GLXStereoNotifyEventEXT.WINDOW); }
-    /** Unsafe version of {@link #stereo_tree}. */
+    /** Unsafe version of {@link #stereo_tree() stereo_tree}. */
     public static int nstereo_tree(long struct) { return memGetInt(struct + GLXStereoNotifyEventEXT.STEREO_TREE); }
 
     // -----------------------------------
@@ -206,24 +202,19 @@ public class GLXStereoNotifyEventEXT extends Struct<GLXStereoNotifyEventEXT> {
         /** @return the value of the {@code type} field. */
         public int type() { return GLXStereoNotifyEventEXT.ntype(address()); }
         /** @return the value of the {@code serial} field. */
-        @NativeType("unsigned long")
-        public long serial() { return GLXStereoNotifyEventEXT.nserial(address()); }
+        public @NativeType("unsigned long") long serial() { return GLXStereoNotifyEventEXT.nserial(address()); }
         /** @return the value of the {@code send_event} field. */
-        @NativeType("Bool")
-        public boolean send_event() { return GLXStereoNotifyEventEXT.nsend_event(address()) != 0; }
+        public @NativeType("Bool") boolean send_event() { return GLXStereoNotifyEventEXT.nsend_event(address()) != 0; }
         /** @return the value of the {@code display} field. */
-        @NativeType("Display *")
-        public long display() { return GLXStereoNotifyEventEXT.ndisplay(address()); }
+        public @NativeType("Display *") long display() { return GLXStereoNotifyEventEXT.ndisplay(address()); }
         /** @return the value of the {@code extension} field. */
         public int extension() { return GLXStereoNotifyEventEXT.nextension(address()); }
         /** @return the value of the {@code evtype} field. */
         public int evtype() { return GLXStereoNotifyEventEXT.nevtype(address()); }
         /** @return the value of the {@code window} field. */
-        @NativeType("GLXDrawable")
-        public long window() { return GLXStereoNotifyEventEXT.nwindow(address()); }
+        public @NativeType("GLXDrawable") long window() { return GLXStereoNotifyEventEXT.nwindow(address()); }
         /** @return the value of the {@code stereo_tree} field. */
-        @NativeType("Bool")
-        public boolean stereo_tree() { return GLXStereoNotifyEventEXT.nstereo_tree(address()) != 0; }
+        public @NativeType("Bool") boolean stereo_tree() { return GLXStereoNotifyEventEXT.nstereo_tree(address()) != 0; }
 
     }
 

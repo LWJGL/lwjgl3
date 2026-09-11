@@ -13,7 +13,6 @@ import org.lwjgl.*;
 import org.lwjgl.system.*;
 
 import static org.lwjgl.system.MemoryUtil.*;
-import static org.lwjgl.system.MemoryStack.*;
 
 /**
  * <pre>{@code
@@ -38,7 +37,7 @@ public class VkPhysicalDeviceSwapchainMaintenance1FeaturesKHR extends Struct<VkP
         SWAPCHAINMAINTENANCE1;
 
     static {
-        Layout layout = __struct(
+        var layout = __struct(
             __member(4),
             __member(POINTER_SIZE),
             __member(4)
@@ -68,21 +67,19 @@ public class VkPhysicalDeviceSwapchainMaintenance1FeaturesKHR extends Struct<VkP
      * <p>The created instance holds a strong reference to the container object.</p>
      */
     public VkPhysicalDeviceSwapchainMaintenance1FeaturesKHR(ByteBuffer container) {
-        super(memAddress(container), __checkContainer(container, SIZEOF));
+        __checkContainer(container, SIZEOF);
+        super(memAddress(container), container);
     }
 
     @Override
     public int sizeof() { return SIZEOF; }
 
     /** @return the value of the {@code sType} field. */
-    @NativeType("VkStructureType")
-    public int sType() { return nsType(address()); }
+    public @NativeType("VkStructureType") int sType() { return nsType(address()); }
     /** @return the value of the {@code pNext} field. */
-    @NativeType("void *")
-    public long pNext() { return npNext(address()); }
+    public @NativeType("void *") long pNext() { return npNext(address()); }
     /** @return the value of the {@code swapchainMaintenance1} field. */
-    @NativeType("VkBool32")
-    public boolean swapchainMaintenance1() { return nswapchainMaintenance1(address()) != 0; }
+    public @NativeType("VkBool32") boolean swapchainMaintenance1() { return nswapchainMaintenance1(address()) != 0; }
 
     /** Sets the specified value to the {@code sType} field. */
     public VkPhysicalDeviceSwapchainMaintenance1FeaturesKHR sType(@NativeType("VkStructureType") int value) { nsType(address(), value); return this; }
@@ -102,7 +99,6 @@ public class VkPhysicalDeviceSwapchainMaintenance1FeaturesKHR extends Struct<VkP
         sType(sType);
         pNext(pNext);
         swapchainMaintenance1(swapchainMaintenance1);
-
         return this;
     }
 
@@ -132,7 +128,7 @@ public class VkPhysicalDeviceSwapchainMaintenance1FeaturesKHR extends Struct<VkP
 
     /** Returns a new {@code VkPhysicalDeviceSwapchainMaintenance1FeaturesKHR} instance allocated with {@link BufferUtils}. */
     public static VkPhysicalDeviceSwapchainMaintenance1FeaturesKHR create() {
-        ByteBuffer container = BufferUtils.createByteBuffer(SIZEOF);
+        var container = BufferUtils.createByteBuffer(SIZEOF);
         return new VkPhysicalDeviceSwapchainMaintenance1FeaturesKHR(memAddress(container), container);
     }
 
@@ -170,7 +166,7 @@ public class VkPhysicalDeviceSwapchainMaintenance1FeaturesKHR extends Struct<VkP
      * @param capacity the buffer capacity
      */
     public static VkPhysicalDeviceSwapchainMaintenance1FeaturesKHR.Buffer create(int capacity) {
-        ByteBuffer container = __create(capacity, SIZEOF);
+        var container = __create(capacity, SIZEOF);
         return new Buffer(memAddress(container), container, -1, 0, capacity, capacity);
     }
 
@@ -229,11 +225,11 @@ public class VkPhysicalDeviceSwapchainMaintenance1FeaturesKHR extends Struct<VkP
 
     // -----------------------------------
 
-    /** Unsafe version of {@link #sType}. */
+    /** Unsafe version of {@link #sType() sType}. */
     public static int nsType(long struct) { return memGetInt(struct + VkPhysicalDeviceSwapchainMaintenance1FeaturesKHR.STYPE); }
-    /** Unsafe version of {@link #pNext}. */
+    /** Unsafe version of {@link #pNext() pNext}. */
     public static long npNext(long struct) { return memGetAddress(struct + VkPhysicalDeviceSwapchainMaintenance1FeaturesKHR.PNEXT); }
-    /** Unsafe version of {@link #swapchainMaintenance1}. */
+    /** Unsafe version of {@link #swapchainMaintenance1() swapchainMaintenance1}. */
     public static int nswapchainMaintenance1(long struct) { return memGetInt(struct + VkPhysicalDeviceSwapchainMaintenance1FeaturesKHR.SWAPCHAINMAINTENANCE1); }
 
     /** Unsafe version of {@link #sType(int) sType}. */
@@ -287,14 +283,11 @@ public class VkPhysicalDeviceSwapchainMaintenance1FeaturesKHR extends Struct<VkP
         }
 
         /** @return the value of the {@code sType} field. */
-        @NativeType("VkStructureType")
-        public int sType() { return VkPhysicalDeviceSwapchainMaintenance1FeaturesKHR.nsType(address()); }
+        public @NativeType("VkStructureType") int sType() { return VkPhysicalDeviceSwapchainMaintenance1FeaturesKHR.nsType(address()); }
         /** @return the value of the {@code pNext} field. */
-        @NativeType("void *")
-        public long pNext() { return VkPhysicalDeviceSwapchainMaintenance1FeaturesKHR.npNext(address()); }
+        public @NativeType("void *") long pNext() { return VkPhysicalDeviceSwapchainMaintenance1FeaturesKHR.npNext(address()); }
         /** @return the value of the {@code swapchainMaintenance1} field. */
-        @NativeType("VkBool32")
-        public boolean swapchainMaintenance1() { return VkPhysicalDeviceSwapchainMaintenance1FeaturesKHR.nswapchainMaintenance1(address()) != 0; }
+        public @NativeType("VkBool32") boolean swapchainMaintenance1() { return VkPhysicalDeviceSwapchainMaintenance1FeaturesKHR.nswapchainMaintenance1(address()) != 0; }
 
         /** Sets the specified value to the {@code sType} field. */
         public VkPhysicalDeviceSwapchainMaintenance1FeaturesKHR.Buffer sType(@NativeType("VkStructureType") int value) { VkPhysicalDeviceSwapchainMaintenance1FeaturesKHR.nsType(address(), value); return this; }

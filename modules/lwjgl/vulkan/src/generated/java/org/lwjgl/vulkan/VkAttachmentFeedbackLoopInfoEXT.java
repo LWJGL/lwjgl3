@@ -13,7 +13,6 @@ import org.lwjgl.*;
 import org.lwjgl.system.*;
 
 import static org.lwjgl.system.MemoryUtil.*;
-import static org.lwjgl.system.MemoryStack.*;
 
 /**
  * <pre>{@code
@@ -38,7 +37,7 @@ public class VkAttachmentFeedbackLoopInfoEXT extends Struct<VkAttachmentFeedback
         FEEDBACKLOOPENABLE;
 
     static {
-        Layout layout = __struct(
+        var layout = __struct(
             __member(4),
             __member(POINTER_SIZE),
             __member(4)
@@ -68,21 +67,19 @@ public class VkAttachmentFeedbackLoopInfoEXT extends Struct<VkAttachmentFeedback
      * <p>The created instance holds a strong reference to the container object.</p>
      */
     public VkAttachmentFeedbackLoopInfoEXT(ByteBuffer container) {
-        super(memAddress(container), __checkContainer(container, SIZEOF));
+        __checkContainer(container, SIZEOF);
+        super(memAddress(container), container);
     }
 
     @Override
     public int sizeof() { return SIZEOF; }
 
     /** @return the value of the {@code sType} field. */
-    @NativeType("VkStructureType")
-    public int sType() { return nsType(address()); }
+    public @NativeType("VkStructureType") int sType() { return nsType(address()); }
     /** @return the value of the {@code pNext} field. */
-    @NativeType("void const *")
-    public long pNext() { return npNext(address()); }
+    public @NativeType("void const *") long pNext() { return npNext(address()); }
     /** @return the value of the {@code feedbackLoopEnable} field. */
-    @NativeType("VkBool32")
-    public boolean feedbackLoopEnable() { return nfeedbackLoopEnable(address()) != 0; }
+    public @NativeType("VkBool32") boolean feedbackLoopEnable() { return nfeedbackLoopEnable(address()) != 0; }
 
     /** Sets the specified value to the {@code sType} field. */
     public VkAttachmentFeedbackLoopInfoEXT sType(@NativeType("VkStructureType") int value) { nsType(address(), value); return this; }
@@ -102,7 +99,6 @@ public class VkAttachmentFeedbackLoopInfoEXT extends Struct<VkAttachmentFeedback
         sType(sType);
         pNext(pNext);
         feedbackLoopEnable(feedbackLoopEnable);
-
         return this;
     }
 
@@ -132,7 +128,7 @@ public class VkAttachmentFeedbackLoopInfoEXT extends Struct<VkAttachmentFeedback
 
     /** Returns a new {@code VkAttachmentFeedbackLoopInfoEXT} instance allocated with {@link BufferUtils}. */
     public static VkAttachmentFeedbackLoopInfoEXT create() {
-        ByteBuffer container = BufferUtils.createByteBuffer(SIZEOF);
+        var container = BufferUtils.createByteBuffer(SIZEOF);
         return new VkAttachmentFeedbackLoopInfoEXT(memAddress(container), container);
     }
 
@@ -170,7 +166,7 @@ public class VkAttachmentFeedbackLoopInfoEXT extends Struct<VkAttachmentFeedback
      * @param capacity the buffer capacity
      */
     public static VkAttachmentFeedbackLoopInfoEXT.Buffer create(int capacity) {
-        ByteBuffer container = __create(capacity, SIZEOF);
+        var container = __create(capacity, SIZEOF);
         return new Buffer(memAddress(container), container, -1, 0, capacity, capacity);
     }
 
@@ -229,11 +225,11 @@ public class VkAttachmentFeedbackLoopInfoEXT extends Struct<VkAttachmentFeedback
 
     // -----------------------------------
 
-    /** Unsafe version of {@link #sType}. */
+    /** Unsafe version of {@link #sType() sType}. */
     public static int nsType(long struct) { return memGetInt(struct + VkAttachmentFeedbackLoopInfoEXT.STYPE); }
-    /** Unsafe version of {@link #pNext}. */
+    /** Unsafe version of {@link #pNext() pNext}. */
     public static long npNext(long struct) { return memGetAddress(struct + VkAttachmentFeedbackLoopInfoEXT.PNEXT); }
-    /** Unsafe version of {@link #feedbackLoopEnable}. */
+    /** Unsafe version of {@link #feedbackLoopEnable() feedbackLoopEnable}. */
     public static int nfeedbackLoopEnable(long struct) { return memGetInt(struct + VkAttachmentFeedbackLoopInfoEXT.FEEDBACKLOOPENABLE); }
 
     /** Unsafe version of {@link #sType(int) sType}. */
@@ -287,14 +283,11 @@ public class VkAttachmentFeedbackLoopInfoEXT extends Struct<VkAttachmentFeedback
         }
 
         /** @return the value of the {@code sType} field. */
-        @NativeType("VkStructureType")
-        public int sType() { return VkAttachmentFeedbackLoopInfoEXT.nsType(address()); }
+        public @NativeType("VkStructureType") int sType() { return VkAttachmentFeedbackLoopInfoEXT.nsType(address()); }
         /** @return the value of the {@code pNext} field. */
-        @NativeType("void const *")
-        public long pNext() { return VkAttachmentFeedbackLoopInfoEXT.npNext(address()); }
+        public @NativeType("void const *") long pNext() { return VkAttachmentFeedbackLoopInfoEXT.npNext(address()); }
         /** @return the value of the {@code feedbackLoopEnable} field. */
-        @NativeType("VkBool32")
-        public boolean feedbackLoopEnable() { return VkAttachmentFeedbackLoopInfoEXT.nfeedbackLoopEnable(address()) != 0; }
+        public @NativeType("VkBool32") boolean feedbackLoopEnable() { return VkAttachmentFeedbackLoopInfoEXT.nfeedbackLoopEnable(address()) != 0; }
 
         /** Sets the specified value to the {@code sType} field. */
         public VkAttachmentFeedbackLoopInfoEXT.Buffer sType(@NativeType("VkStructureType") int value) { VkAttachmentFeedbackLoopInfoEXT.nsType(address(), value); return this; }

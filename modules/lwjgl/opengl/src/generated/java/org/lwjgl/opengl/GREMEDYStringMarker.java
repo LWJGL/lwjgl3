@@ -32,10 +32,11 @@ public class GREMEDYStringMarker {
 
     /** {@code void glStringMarkerGREMEDY(GLsizei len, GLchar const * string)} */
     public static void glStringMarkerGREMEDY(@NativeType("GLchar const *") CharSequence string) {
-        MemoryStack stack = stackGet(); int stackPointer = stack.getPointer();
+        var stack = stackGet();
+        var stackPointer = stack.getPointer();
         try {
-            int stringEncodedLength = stack.nUTF8(string, false);
-            long stringEncoded = stack.getPointerAddress();
+            var stringEncodedLength = stack.nUTF8(string, false);
+            var stringEncoded = stack.getPointerAddress();
             nglStringMarkerGREMEDY(stringEncodedLength, stringEncoded);
         } finally {
             stack.setPointer(stackPointer);

@@ -13,7 +13,6 @@ import org.lwjgl.*;
 import org.lwjgl.system.*;
 
 import static org.lwjgl.system.MemoryUtil.*;
-import static org.lwjgl.system.MemoryStack.*;
 
 /**
  * <pre>{@code
@@ -39,7 +38,7 @@ public class SpvcCombinedImageSampler extends Struct<SpvcCombinedImageSampler> i
         SAMPLER_ID;
 
     static {
-        Layout layout = __struct(
+        var layout = __struct(
             __member(4),
             __member(4),
             __member(4)
@@ -69,21 +68,19 @@ public class SpvcCombinedImageSampler extends Struct<SpvcCombinedImageSampler> i
      * <p>The created instance holds a strong reference to the container object.</p>
      */
     public SpvcCombinedImageSampler(ByteBuffer container) {
-        super(memAddress(container), __checkContainer(container, SIZEOF));
+        __checkContainer(container, SIZEOF);
+        super(memAddress(container), container);
     }
 
     @Override
     public int sizeof() { return SIZEOF; }
 
     /** @return the value of the {@code combined_id} field. */
-    @NativeType("spvc_variable_id")
-    public int combined_id() { return ncombined_id(address()); }
+    public @NativeType("spvc_variable_id") int combined_id() { return ncombined_id(address()); }
     /** @return the value of the {@code image_id} field. */
-    @NativeType("spvc_variable_id")
-    public int image_id() { return nimage_id(address()); }
+    public @NativeType("spvc_variable_id") int image_id() { return nimage_id(address()); }
     /** @return the value of the {@code sampler_id} field. */
-    @NativeType("spvc_variable_id")
-    public int sampler_id() { return nsampler_id(address()); }
+    public @NativeType("spvc_variable_id") int sampler_id() { return nsampler_id(address()); }
 
     /** Sets the specified value to the {@code combined_id} field. */
     public SpvcCombinedImageSampler combined_id(@NativeType("spvc_variable_id") int value) { ncombined_id(address(), value); return this; }
@@ -101,7 +98,6 @@ public class SpvcCombinedImageSampler extends Struct<SpvcCombinedImageSampler> i
         combined_id(combined_id);
         image_id(image_id);
         sampler_id(sampler_id);
-
         return this;
     }
 
@@ -131,7 +127,7 @@ public class SpvcCombinedImageSampler extends Struct<SpvcCombinedImageSampler> i
 
     /** Returns a new {@code SpvcCombinedImageSampler} instance allocated with {@link BufferUtils}. */
     public static SpvcCombinedImageSampler create() {
-        ByteBuffer container = BufferUtils.createByteBuffer(SIZEOF);
+        var container = BufferUtils.createByteBuffer(SIZEOF);
         return new SpvcCombinedImageSampler(memAddress(container), container);
     }
 
@@ -169,7 +165,7 @@ public class SpvcCombinedImageSampler extends Struct<SpvcCombinedImageSampler> i
      * @param capacity the buffer capacity
      */
     public static SpvcCombinedImageSampler.Buffer create(int capacity) {
-        ByteBuffer container = __create(capacity, SIZEOF);
+        var container = __create(capacity, SIZEOF);
         return new Buffer(memAddress(container), container, -1, 0, capacity, capacity);
     }
 
@@ -228,11 +224,11 @@ public class SpvcCombinedImageSampler extends Struct<SpvcCombinedImageSampler> i
 
     // -----------------------------------
 
-    /** Unsafe version of {@link #combined_id}. */
+    /** Unsafe version of {@link #combined_id() combined_id}. */
     public static int ncombined_id(long struct) { return memGetInt(struct + SpvcCombinedImageSampler.COMBINED_ID); }
-    /** Unsafe version of {@link #image_id}. */
+    /** Unsafe version of {@link #image_id() image_id}. */
     public static int nimage_id(long struct) { return memGetInt(struct + SpvcCombinedImageSampler.IMAGE_ID); }
-    /** Unsafe version of {@link #sampler_id}. */
+    /** Unsafe version of {@link #sampler_id() sampler_id}. */
     public static int nsampler_id(long struct) { return memGetInt(struct + SpvcCombinedImageSampler.SAMPLER_ID); }
 
     /** Unsafe version of {@link #combined_id(int) combined_id}. */
@@ -286,14 +282,11 @@ public class SpvcCombinedImageSampler extends Struct<SpvcCombinedImageSampler> i
         }
 
         /** @return the value of the {@code combined_id} field. */
-        @NativeType("spvc_variable_id")
-        public int combined_id() { return SpvcCombinedImageSampler.ncombined_id(address()); }
+        public @NativeType("spvc_variable_id") int combined_id() { return SpvcCombinedImageSampler.ncombined_id(address()); }
         /** @return the value of the {@code image_id} field. */
-        @NativeType("spvc_variable_id")
-        public int image_id() { return SpvcCombinedImageSampler.nimage_id(address()); }
+        public @NativeType("spvc_variable_id") int image_id() { return SpvcCombinedImageSampler.nimage_id(address()); }
         /** @return the value of the {@code sampler_id} field. */
-        @NativeType("spvc_variable_id")
-        public int sampler_id() { return SpvcCombinedImageSampler.nsampler_id(address()); }
+        public @NativeType("spvc_variable_id") int sampler_id() { return SpvcCombinedImageSampler.nsampler_id(address()); }
 
         /** Sets the specified value to the {@code combined_id} field. */
         public SpvcCombinedImageSampler.Buffer combined_id(@NativeType("spvc_variable_id") int value) { SpvcCombinedImageSampler.ncombined_id(address(), value); return this; }

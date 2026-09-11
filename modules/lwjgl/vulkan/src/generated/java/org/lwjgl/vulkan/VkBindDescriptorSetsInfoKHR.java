@@ -12,9 +12,7 @@ import java.nio.*;
 import org.lwjgl.*;
 import org.lwjgl.system.*;
 
-import static org.lwjgl.system.Checks.*;
 import static org.lwjgl.system.MemoryUtil.*;
-import static org.lwjgl.system.MemoryStack.*;
 
 /**
  * <pre>{@code
@@ -99,7 +97,6 @@ public class VkBindDescriptorSetsInfoKHR extends VkBindDescriptorSetsInfo {
         pDescriptorSets(pDescriptorSets);
         dynamicOffsetCount(dynamicOffsetCount);
         pDynamicOffsets(pDynamicOffsets);
-
         return this;
     }
 
@@ -129,7 +126,7 @@ public class VkBindDescriptorSetsInfoKHR extends VkBindDescriptorSetsInfo {
 
     /** Returns a new {@code VkBindDescriptorSetsInfoKHR} instance allocated with {@link BufferUtils}. */
     public static VkBindDescriptorSetsInfoKHR create() {
-        ByteBuffer container = BufferUtils.createByteBuffer(SIZEOF);
+        var container = BufferUtils.createByteBuffer(SIZEOF);
         return new VkBindDescriptorSetsInfoKHR(memAddress(container), container);
     }
 
@@ -167,7 +164,7 @@ public class VkBindDescriptorSetsInfoKHR extends VkBindDescriptorSetsInfo {
      * @param capacity the buffer capacity
      */
     public static VkBindDescriptorSetsInfoKHR.Buffer create(int capacity) {
-        ByteBuffer container = __create(capacity, SIZEOF);
+        var container = __create(capacity, SIZEOF);
         return new Buffer(memAddress(container), container, -1, 0, capacity, capacity);
     }
 

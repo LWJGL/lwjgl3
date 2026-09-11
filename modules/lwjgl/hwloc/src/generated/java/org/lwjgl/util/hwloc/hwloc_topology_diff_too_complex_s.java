@@ -38,7 +38,7 @@ public class hwloc_topology_diff_too_complex_s extends Struct<hwloc_topology_dif
         OBJ_INDEX;
 
     static {
-        Layout layout = __struct(
+        var layout = __struct(
             __member(4),
             __member(POINTER_SIZE),
             __member(4),
@@ -70,23 +70,21 @@ public class hwloc_topology_diff_too_complex_s extends Struct<hwloc_topology_dif
      * <p>The created instance holds a strong reference to the container object.</p>
      */
     public hwloc_topology_diff_too_complex_s(ByteBuffer container) {
-        super(memAddress(container), __checkContainer(container, SIZEOF));
+        __checkContainer(container, SIZEOF);
+        super(memAddress(container), container);
     }
 
     @Override
     public int sizeof() { return SIZEOF; }
 
     /** @return the value of the {@code type} field. */
-    @NativeType("hwloc_topology_diff_type_t")
-    public int type() { return ntype(address()); }
+    public @NativeType("hwloc_topology_diff_type_t") int type() { return ntype(address()); }
     /** @return a {@link hwloc_topology_diff_u} view of the struct pointed to by the {@code next} field. */
-    @NativeType("struct hwloc_topology_diff_u *")
-    public @Nullable hwloc_topology_diff_u next() { return nnext(address()); }
+    public @Nullable @NativeType("struct hwloc_topology_diff_u *") hwloc_topology_diff_u next() { return nnext(address()); }
     /** @return the value of the {@code obj_depth} field. */
     public int obj_depth() { return nobj_depth(address()); }
     /** @return the value of the {@code obj_index} field. */
-    @NativeType("unsigned int")
-    public int obj_index() { return nobj_index(address()); }
+    public @NativeType("unsigned int") int obj_index() { return nobj_index(address()); }
 
     // -----------------------------------
 
@@ -117,13 +115,13 @@ public class hwloc_topology_diff_too_complex_s extends Struct<hwloc_topology_dif
 
     // -----------------------------------
 
-    /** Unsafe version of {@link #type}. */
+    /** Unsafe version of {@link #type() type}. */
     public static int ntype(long struct) { return memGetInt(struct + hwloc_topology_diff_too_complex_s.TYPE); }
-    /** Unsafe version of {@link #next}. */
+    /** Unsafe version of {@link #next() next}. */
     public static @Nullable hwloc_topology_diff_u nnext(long struct) { return hwloc_topology_diff_u.createSafe(memGetAddress(struct + hwloc_topology_diff_too_complex_s.NEXT)); }
-    /** Unsafe version of {@link #obj_depth}. */
+    /** Unsafe version of {@link #obj_depth() obj_depth}. */
     public static int nobj_depth(long struct) { return memGetInt(struct + hwloc_topology_diff_too_complex_s.OBJ_DEPTH); }
-    /** Unsafe version of {@link #obj_index}. */
+    /** Unsafe version of {@link #obj_index() obj_index}. */
     public static int nobj_index(long struct) { return memGetInt(struct + hwloc_topology_diff_too_complex_s.OBJ_INDEX); }
 
     // -----------------------------------
@@ -170,16 +168,13 @@ public class hwloc_topology_diff_too_complex_s extends Struct<hwloc_topology_dif
         }
 
         /** @return the value of the {@code type} field. */
-        @NativeType("hwloc_topology_diff_type_t")
-        public int type() { return hwloc_topology_diff_too_complex_s.ntype(address()); }
+        public @NativeType("hwloc_topology_diff_type_t") int type() { return hwloc_topology_diff_too_complex_s.ntype(address()); }
         /** @return a {@link hwloc_topology_diff_u} view of the struct pointed to by the {@code next} field. */
-        @NativeType("struct hwloc_topology_diff_u *")
-        public @Nullable hwloc_topology_diff_u next() { return hwloc_topology_diff_too_complex_s.nnext(address()); }
+        public @Nullable @NativeType("struct hwloc_topology_diff_u *") hwloc_topology_diff_u next() { return hwloc_topology_diff_too_complex_s.nnext(address()); }
         /** @return the value of the {@code obj_depth} field. */
         public int obj_depth() { return hwloc_topology_diff_too_complex_s.nobj_depth(address()); }
         /** @return the value of the {@code obj_index} field. */
-        @NativeType("unsigned int")
-        public int obj_index() { return hwloc_topology_diff_too_complex_s.nobj_index(address()); }
+        public @NativeType("unsigned int") int obj_index() { return hwloc_topology_diff_too_complex_s.nobj_index(address()); }
 
     }
 

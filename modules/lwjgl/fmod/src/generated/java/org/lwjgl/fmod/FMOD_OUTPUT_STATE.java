@@ -14,18 +14,17 @@ import org.lwjgl.system.*;
 
 import static org.lwjgl.system.Checks.*;
 import static org.lwjgl.system.MemoryUtil.*;
-import static org.lwjgl.system.MemoryStack.*;
 
 /**
  * <pre><code>
  * struct FMOD_OUTPUT_STATE {
  *     void * plugindata;
- *     {@link FMOD_OUTPUT_READFROMMIXER_FUNCI FMOD_OUTPUT_READFROMMIXER_FUNC} readfrommixer;
- *     {@link FMOD_OUTPUT_ALLOC_FUNCI FMOD_OUTPUT_ALLOC_FUNC} alloc;
- *     {@link FMOD_OUTPUT_FREE_FUNCI FMOD_OUTPUT_FREE_FUNC} free;
- *     {@link FMOD_OUTPUT_LOG_FUNCI FMOD_OUTPUT_LOG_FUNC} log;
- *     {@link FMOD_OUTPUT_COPYPORT_FUNCI FMOD_OUTPUT_COPYPORT_FUNC} copyport;
- *     {@link FMOD_OUTPUT_REQUESTRESET_FUNCI FMOD_OUTPUT_REQUESTRESET_FUNC} requestreset;
+ *     {@link FMOD_OUTPUT_READFROMMIXER_FUNC FMOD_OUTPUT_READFROMMIXER_FUNC} readfrommixer;
+ *     {@link FMOD_OUTPUT_ALLOC_FUNC FMOD_OUTPUT_ALLOC_FUNC} alloc;
+ *     {@link FMOD_OUTPUT_FREE_FUNC FMOD_OUTPUT_FREE_FUNC} free;
+ *     {@link FMOD_OUTPUT_LOG_FUNC FMOD_OUTPUT_LOG_FUNC} log;
+ *     {@link FMOD_OUTPUT_COPYPORT_FUNC FMOD_OUTPUT_COPYPORT_FUNC} copyport;
+ *     {@link FMOD_OUTPUT_REQUESTRESET_FUNC FMOD_OUTPUT_REQUESTRESET_FUNC} requestreset;
  * }</code></pre>
  */
 @NativeType("struct FMOD_OUTPUT_STATE")
@@ -48,14 +47,14 @@ public class FMOD_OUTPUT_STATE extends Struct<FMOD_OUTPUT_STATE> implements Nati
         REQUESTRESET;
 
     static {
-        java.util.Objects.requireNonNull(FMOD_OUTPUT_READFROMMIXER_FUNCI.DESCRIPTOR);
-        java.util.Objects.requireNonNull(FMOD_OUTPUT_ALLOC_FUNCI.DESCRIPTOR);
-        java.util.Objects.requireNonNull(FMOD_OUTPUT_FREE_FUNCI.DESCRIPTOR);
-        java.util.Objects.requireNonNull(FMOD_OUTPUT_LOG_FUNCI.DESCRIPTOR);
-        java.util.Objects.requireNonNull(FMOD_OUTPUT_COPYPORT_FUNCI.DESCRIPTOR);
-        java.util.Objects.requireNonNull(FMOD_OUTPUT_REQUESTRESET_FUNCI.DESCRIPTOR);
+        java.util.Objects.requireNonNull(FMOD_OUTPUT_READFROMMIXER_FUNC.$);
+        java.util.Objects.requireNonNull(FMOD_OUTPUT_ALLOC_FUNC.$);
+        java.util.Objects.requireNonNull(FMOD_OUTPUT_FREE_FUNC.$);
+        java.util.Objects.requireNonNull(FMOD_OUTPUT_LOG_FUNC.$);
+        java.util.Objects.requireNonNull(FMOD_OUTPUT_COPYPORT_FUNC.$);
+        java.util.Objects.requireNonNull(FMOD_OUTPUT_REQUESTRESET_FUNC.$);
 
-        Layout layout = __struct(
+        var layout = __struct(
             __member(POINTER_SIZE),
             __member(POINTER_SIZE),
             __member(POINTER_SIZE),
@@ -93,15 +92,15 @@ public class FMOD_OUTPUT_STATE extends Struct<FMOD_OUTPUT_STATE> implements Nati
      * <p>The created instance holds a strong reference to the container object.</p>
      */
     public FMOD_OUTPUT_STATE(ByteBuffer container) {
-        super(memAddress(container), __checkContainer(container, SIZEOF));
+        __checkContainer(container, SIZEOF);
+        super(memAddress(container), container);
     }
 
     @Override
     public int sizeof() { return SIZEOF; }
 
     /** @return the value of the {@code plugindata} field. */
-    @NativeType("void *")
-    public long plugindata() { return nplugindata(address()); }
+    public @NativeType("void *") long plugindata() { return nplugindata(address()); }
     /** @return the value of the {@code readfrommixer} field. */
     public FMOD_OUTPUT_READFROMMIXER_FUNC readfrommixer() { return nreadfrommixer(address()); }
     /** @return the value of the {@code alloc} field. */
@@ -118,27 +117,27 @@ public class FMOD_OUTPUT_STATE extends Struct<FMOD_OUTPUT_STATE> implements Nati
     /** Sets the specified value to the {@code plugindata} field. */
     public FMOD_OUTPUT_STATE plugindata(@NativeType("void *") long value) { nplugindata(address(), value); return this; }
     /** Sets the specified value to the {@code readfrommixer} field. */
-    public FMOD_OUTPUT_STATE readfrommixer(@NativeType("FMOD_OUTPUT_READFROMMIXER_FUNC") FMOD_OUTPUT_READFROMMIXER_FUNCI value) { nreadfrommixer(address(), value); return this; }
+    public FMOD_OUTPUT_STATE readfrommixer(FMOD_OUTPUT_READFROMMIXER_FUNC value) { nreadfrommixer(address(), value); return this; }
     /** Sets the specified value to the {@code alloc} field. */
-    public FMOD_OUTPUT_STATE alloc(@NativeType("FMOD_OUTPUT_ALLOC_FUNC") FMOD_OUTPUT_ALLOC_FUNCI value) { nalloc(address(), value); return this; }
+    public FMOD_OUTPUT_STATE alloc(FMOD_OUTPUT_ALLOC_FUNC value) { nalloc(address(), value); return this; }
     /** Sets the specified value to the {@code free} field. */
-    public FMOD_OUTPUT_STATE free$(@NativeType("FMOD_OUTPUT_FREE_FUNC") FMOD_OUTPUT_FREE_FUNCI value) { nfree$(address(), value); return this; }
+    public FMOD_OUTPUT_STATE free$(FMOD_OUTPUT_FREE_FUNC value) { nfree$(address(), value); return this; }
     /** Sets the specified value to the {@code log} field. */
-    public FMOD_OUTPUT_STATE log(@NativeType("FMOD_OUTPUT_LOG_FUNC") FMOD_OUTPUT_LOG_FUNCI value) { nlog(address(), value); return this; }
+    public FMOD_OUTPUT_STATE log(FMOD_OUTPUT_LOG_FUNC value) { nlog(address(), value); return this; }
     /** Sets the specified value to the {@code copyport} field. */
-    public FMOD_OUTPUT_STATE copyport(@NativeType("FMOD_OUTPUT_COPYPORT_FUNC") FMOD_OUTPUT_COPYPORT_FUNCI value) { ncopyport(address(), value); return this; }
+    public FMOD_OUTPUT_STATE copyport(FMOD_OUTPUT_COPYPORT_FUNC value) { ncopyport(address(), value); return this; }
     /** Sets the specified value to the {@code requestreset} field. */
-    public FMOD_OUTPUT_STATE requestreset(@NativeType("FMOD_OUTPUT_REQUESTRESET_FUNC") FMOD_OUTPUT_REQUESTRESET_FUNCI value) { nrequestreset(address(), value); return this; }
+    public FMOD_OUTPUT_STATE requestreset(FMOD_OUTPUT_REQUESTRESET_FUNC value) { nrequestreset(address(), value); return this; }
 
     /** Initializes this struct with the specified values. */
     public FMOD_OUTPUT_STATE set(
         long plugindata,
-        FMOD_OUTPUT_READFROMMIXER_FUNCI readfrommixer,
-        FMOD_OUTPUT_ALLOC_FUNCI alloc,
-        FMOD_OUTPUT_FREE_FUNCI free$,
-        FMOD_OUTPUT_LOG_FUNCI log,
-        FMOD_OUTPUT_COPYPORT_FUNCI copyport,
-        FMOD_OUTPUT_REQUESTRESET_FUNCI requestreset
+        FMOD_OUTPUT_READFROMMIXER_FUNC readfrommixer,
+        FMOD_OUTPUT_ALLOC_FUNC alloc,
+        FMOD_OUTPUT_FREE_FUNC free$,
+        FMOD_OUTPUT_LOG_FUNC log,
+        FMOD_OUTPUT_COPYPORT_FUNC copyport,
+        FMOD_OUTPUT_REQUESTRESET_FUNC requestreset
     ) {
         plugindata(plugindata);
         readfrommixer(readfrommixer);
@@ -147,7 +146,6 @@ public class FMOD_OUTPUT_STATE extends Struct<FMOD_OUTPUT_STATE> implements Nati
         log(log);
         copyport(copyport);
         requestreset(requestreset);
-
         return this;
     }
 
@@ -177,7 +175,7 @@ public class FMOD_OUTPUT_STATE extends Struct<FMOD_OUTPUT_STATE> implements Nati
 
     /** Returns a new {@code FMOD_OUTPUT_STATE} instance allocated with {@link BufferUtils}. */
     public static FMOD_OUTPUT_STATE create() {
-        ByteBuffer container = BufferUtils.createByteBuffer(SIZEOF);
+        var container = BufferUtils.createByteBuffer(SIZEOF);
         return new FMOD_OUTPUT_STATE(memAddress(container), container);
     }
 
@@ -215,7 +213,7 @@ public class FMOD_OUTPUT_STATE extends Struct<FMOD_OUTPUT_STATE> implements Nati
      * @param capacity the buffer capacity
      */
     public static FMOD_OUTPUT_STATE.Buffer create(int capacity) {
-        ByteBuffer container = __create(capacity, SIZEOF);
+        var container = __create(capacity, SIZEOF);
         return new Buffer(memAddress(container), container, -1, 0, capacity, capacity);
     }
 
@@ -274,35 +272,35 @@ public class FMOD_OUTPUT_STATE extends Struct<FMOD_OUTPUT_STATE> implements Nati
 
     // -----------------------------------
 
-    /** Unsafe version of {@link #plugindata}. */
+    /** Unsafe version of {@link #plugindata() plugindata}. */
     public static long nplugindata(long struct) { return memGetAddress(struct + FMOD_OUTPUT_STATE.PLUGINDATA); }
-    /** Unsafe version of {@link #readfrommixer}. */
+    /** Unsafe version of {@link #readfrommixer() readfrommixer}. */
     public static FMOD_OUTPUT_READFROMMIXER_FUNC nreadfrommixer(long struct) { return FMOD_OUTPUT_READFROMMIXER_FUNC.create(memGetAddress(struct + FMOD_OUTPUT_STATE.READFROMMIXER)); }
-    /** Unsafe version of {@link #alloc}. */
+    /** Unsafe version of {@link #alloc() alloc}. */
     public static FMOD_OUTPUT_ALLOC_FUNC nalloc(long struct) { return FMOD_OUTPUT_ALLOC_FUNC.create(memGetAddress(struct + FMOD_OUTPUT_STATE.ALLOC)); }
-    /** Unsafe version of {@link #free$}. */
+    /** Unsafe version of {@link #free$() free$}. */
     public static FMOD_OUTPUT_FREE_FUNC nfree$(long struct) { return FMOD_OUTPUT_FREE_FUNC.create(memGetAddress(struct + FMOD_OUTPUT_STATE.FREE)); }
-    /** Unsafe version of {@link #log}. */
+    /** Unsafe version of {@link #log() log}. */
     public static FMOD_OUTPUT_LOG_FUNC nlog(long struct) { return FMOD_OUTPUT_LOG_FUNC.create(memGetAddress(struct + FMOD_OUTPUT_STATE.LOG)); }
-    /** Unsafe version of {@link #copyport}. */
+    /** Unsafe version of {@link #copyport() copyport}. */
     public static FMOD_OUTPUT_COPYPORT_FUNC ncopyport(long struct) { return FMOD_OUTPUT_COPYPORT_FUNC.create(memGetAddress(struct + FMOD_OUTPUT_STATE.COPYPORT)); }
-    /** Unsafe version of {@link #requestreset}. */
+    /** Unsafe version of {@link #requestreset() requestreset}. */
     public static FMOD_OUTPUT_REQUESTRESET_FUNC nrequestreset(long struct) { return FMOD_OUTPUT_REQUESTRESET_FUNC.create(memGetAddress(struct + FMOD_OUTPUT_STATE.REQUESTRESET)); }
 
     /** Unsafe version of {@link #plugindata(long) plugindata}. */
     public static void nplugindata(long struct, long value) { memPutAddress(struct + FMOD_OUTPUT_STATE.PLUGINDATA, check(value)); }
-    /** Unsafe version of {@link #readfrommixer(FMOD_OUTPUT_READFROMMIXER_FUNCI) readfrommixer}. */
-    public static void nreadfrommixer(long struct, FMOD_OUTPUT_READFROMMIXER_FUNCI value) { memPutAddress(struct + FMOD_OUTPUT_STATE.READFROMMIXER, value.address()); }
-    /** Unsafe version of {@link #alloc(FMOD_OUTPUT_ALLOC_FUNCI) alloc}. */
-    public static void nalloc(long struct, FMOD_OUTPUT_ALLOC_FUNCI value) { memPutAddress(struct + FMOD_OUTPUT_STATE.ALLOC, value.address()); }
-    /** Unsafe version of {@link #free$(FMOD_OUTPUT_FREE_FUNCI) free$}. */
-    public static void nfree$(long struct, FMOD_OUTPUT_FREE_FUNCI value) { memPutAddress(struct + FMOD_OUTPUT_STATE.FREE, value.address()); }
-    /** Unsafe version of {@link #log(FMOD_OUTPUT_LOG_FUNCI) log}. */
-    public static void nlog(long struct, FMOD_OUTPUT_LOG_FUNCI value) { memPutAddress(struct + FMOD_OUTPUT_STATE.LOG, value.address()); }
-    /** Unsafe version of {@link #copyport(FMOD_OUTPUT_COPYPORT_FUNCI) copyport}. */
-    public static void ncopyport(long struct, FMOD_OUTPUT_COPYPORT_FUNCI value) { memPutAddress(struct + FMOD_OUTPUT_STATE.COPYPORT, value.address()); }
-    /** Unsafe version of {@link #requestreset(FMOD_OUTPUT_REQUESTRESET_FUNCI) requestreset}. */
-    public static void nrequestreset(long struct, FMOD_OUTPUT_REQUESTRESET_FUNCI value) { memPutAddress(struct + FMOD_OUTPUT_STATE.REQUESTRESET, value.address()); }
+    /** Unsafe version of {@link #readfrommixer(FMOD_OUTPUT_READFROMMIXER_FUNC) readfrommixer}. */
+    public static void nreadfrommixer(long struct, FMOD_OUTPUT_READFROMMIXER_FUNC value) { memPutAddress(struct + FMOD_OUTPUT_STATE.READFROMMIXER, value.address()); }
+    /** Unsafe version of {@link #alloc(FMOD_OUTPUT_ALLOC_FUNC) alloc}. */
+    public static void nalloc(long struct, FMOD_OUTPUT_ALLOC_FUNC value) { memPutAddress(struct + FMOD_OUTPUT_STATE.ALLOC, value.address()); }
+    /** Unsafe version of {@link #free$(FMOD_OUTPUT_FREE_FUNC) free$}. */
+    public static void nfree$(long struct, FMOD_OUTPUT_FREE_FUNC value) { memPutAddress(struct + FMOD_OUTPUT_STATE.FREE, value.address()); }
+    /** Unsafe version of {@link #log(FMOD_OUTPUT_LOG_FUNC) log}. */
+    public static void nlog(long struct, FMOD_OUTPUT_LOG_FUNC value) { memPutAddress(struct + FMOD_OUTPUT_STATE.LOG, value.address()); }
+    /** Unsafe version of {@link #copyport(FMOD_OUTPUT_COPYPORT_FUNC) copyport}. */
+    public static void ncopyport(long struct, FMOD_OUTPUT_COPYPORT_FUNC value) { memPutAddress(struct + FMOD_OUTPUT_STATE.COPYPORT, value.address()); }
+    /** Unsafe version of {@link #requestreset(FMOD_OUTPUT_REQUESTRESET_FUNC) requestreset}. */
+    public static void nrequestreset(long struct, FMOD_OUTPUT_REQUESTRESET_FUNC value) { memPutAddress(struct + FMOD_OUTPUT_STATE.REQUESTRESET, value.address()); }
 
     /**
      * Validates pointer members that should not be {@code NULL}.
@@ -363,8 +361,7 @@ public class FMOD_OUTPUT_STATE extends Struct<FMOD_OUTPUT_STATE> implements Nati
         }
 
         /** @return the value of the {@code plugindata} field. */
-        @NativeType("void *")
-        public long plugindata() { return FMOD_OUTPUT_STATE.nplugindata(address()); }
+        public @NativeType("void *") long plugindata() { return FMOD_OUTPUT_STATE.nplugindata(address()); }
         /** @return the value of the {@code readfrommixer} field. */
         public FMOD_OUTPUT_READFROMMIXER_FUNC readfrommixer() { return FMOD_OUTPUT_STATE.nreadfrommixer(address()); }
         /** @return the value of the {@code alloc} field. */
@@ -381,17 +378,17 @@ public class FMOD_OUTPUT_STATE extends Struct<FMOD_OUTPUT_STATE> implements Nati
         /** Sets the specified value to the {@code plugindata} field. */
         public FMOD_OUTPUT_STATE.Buffer plugindata(@NativeType("void *") long value) { FMOD_OUTPUT_STATE.nplugindata(address(), value); return this; }
         /** Sets the specified value to the {@code readfrommixer} field. */
-        public FMOD_OUTPUT_STATE.Buffer readfrommixer(@NativeType("FMOD_OUTPUT_READFROMMIXER_FUNC") FMOD_OUTPUT_READFROMMIXER_FUNCI value) { FMOD_OUTPUT_STATE.nreadfrommixer(address(), value); return this; }
+        public FMOD_OUTPUT_STATE.Buffer readfrommixer(FMOD_OUTPUT_READFROMMIXER_FUNC value) { FMOD_OUTPUT_STATE.nreadfrommixer(address(), value); return this; }
         /** Sets the specified value to the {@code alloc} field. */
-        public FMOD_OUTPUT_STATE.Buffer alloc(@NativeType("FMOD_OUTPUT_ALLOC_FUNC") FMOD_OUTPUT_ALLOC_FUNCI value) { FMOD_OUTPUT_STATE.nalloc(address(), value); return this; }
+        public FMOD_OUTPUT_STATE.Buffer alloc(FMOD_OUTPUT_ALLOC_FUNC value) { FMOD_OUTPUT_STATE.nalloc(address(), value); return this; }
         /** Sets the specified value to the {@code free} field. */
-        public FMOD_OUTPUT_STATE.Buffer free$(@NativeType("FMOD_OUTPUT_FREE_FUNC") FMOD_OUTPUT_FREE_FUNCI value) { FMOD_OUTPUT_STATE.nfree$(address(), value); return this; }
+        public FMOD_OUTPUT_STATE.Buffer free$(FMOD_OUTPUT_FREE_FUNC value) { FMOD_OUTPUT_STATE.nfree$(address(), value); return this; }
         /** Sets the specified value to the {@code log} field. */
-        public FMOD_OUTPUT_STATE.Buffer log(@NativeType("FMOD_OUTPUT_LOG_FUNC") FMOD_OUTPUT_LOG_FUNCI value) { FMOD_OUTPUT_STATE.nlog(address(), value); return this; }
+        public FMOD_OUTPUT_STATE.Buffer log(FMOD_OUTPUT_LOG_FUNC value) { FMOD_OUTPUT_STATE.nlog(address(), value); return this; }
         /** Sets the specified value to the {@code copyport} field. */
-        public FMOD_OUTPUT_STATE.Buffer copyport(@NativeType("FMOD_OUTPUT_COPYPORT_FUNC") FMOD_OUTPUT_COPYPORT_FUNCI value) { FMOD_OUTPUT_STATE.ncopyport(address(), value); return this; }
+        public FMOD_OUTPUT_STATE.Buffer copyport(FMOD_OUTPUT_COPYPORT_FUNC value) { FMOD_OUTPUT_STATE.ncopyport(address(), value); return this; }
         /** Sets the specified value to the {@code requestreset} field. */
-        public FMOD_OUTPUT_STATE.Buffer requestreset(@NativeType("FMOD_OUTPUT_REQUESTRESET_FUNC") FMOD_OUTPUT_REQUESTRESET_FUNCI value) { FMOD_OUTPUT_STATE.nrequestreset(address(), value); return this; }
+        public FMOD_OUTPUT_STATE.Buffer requestreset(FMOD_OUTPUT_REQUESTRESET_FUNC value) { FMOD_OUTPUT_STATE.nrequestreset(address(), value); return this; }
 
     }
 

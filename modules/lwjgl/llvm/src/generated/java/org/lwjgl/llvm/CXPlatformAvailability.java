@@ -13,7 +13,6 @@ import org.lwjgl.*;
 import org.lwjgl.system.*;
 
 import static org.lwjgl.system.MemoryUtil.*;
-import static org.lwjgl.system.MemoryStack.*;
 
 /**
  * <pre><code>
@@ -47,7 +46,7 @@ public class CXPlatformAvailability extends Struct<CXPlatformAvailability> imple
         CXString.createSafe(NULL);
         CXVersion.createSafe(NULL);
 
-        Layout layout = __struct(
+        var layout = __struct(
             __member(CXString.SIZEOF, CXString.ALIGNOF),
             __member(CXVersion.SIZEOF, CXVersion.ALIGNOF),
             __member(CXVersion.SIZEOF, CXVersion.ALIGNOF),
@@ -83,7 +82,8 @@ public class CXPlatformAvailability extends Struct<CXPlatformAvailability> imple
      * <p>The created instance holds a strong reference to the container object.</p>
      */
     public CXPlatformAvailability(ByteBuffer container) {
-        super(memAddress(container), __checkContainer(container, SIZEOF));
+        __checkContainer(container, SIZEOF);
+        super(memAddress(container), container);
     }
 
     @Override
@@ -116,7 +116,7 @@ public class CXPlatformAvailability extends Struct<CXPlatformAvailability> imple
 
     /** Returns a new {@code CXPlatformAvailability} instance allocated with {@link BufferUtils}. */
     public static CXPlatformAvailability create() {
-        ByteBuffer container = BufferUtils.createByteBuffer(SIZEOF);
+        var container = BufferUtils.createByteBuffer(SIZEOF);
         return new CXPlatformAvailability(memAddress(container), container);
     }
 
@@ -154,7 +154,7 @@ public class CXPlatformAvailability extends Struct<CXPlatformAvailability> imple
      * @param capacity the buffer capacity
      */
     public static CXPlatformAvailability.Buffer create(int capacity) {
-        ByteBuffer container = __create(capacity, SIZEOF);
+        var container = __create(capacity, SIZEOF);
         return new Buffer(memAddress(container), container, -1, 0, capacity, capacity);
     }
 
@@ -213,17 +213,17 @@ public class CXPlatformAvailability extends Struct<CXPlatformAvailability> imple
 
     // -----------------------------------
 
-    /** Unsafe version of {@link #Platform}. */
+    /** Unsafe version of {@link #Platform() Platform}. */
     public static CXString nPlatform(long struct) { return CXString.create(struct + CXPlatformAvailability.PLATFORM); }
-    /** Unsafe version of {@link #Introduced}. */
+    /** Unsafe version of {@link #Introduced() Introduced}. */
     public static CXVersion nIntroduced(long struct) { return CXVersion.create(struct + CXPlatformAvailability.INTRODUCED); }
-    /** Unsafe version of {@link #Deprecated}. */
+    /** Unsafe version of {@link #Deprecated() Deprecated}. */
     public static CXVersion nDeprecated(long struct) { return CXVersion.create(struct + CXPlatformAvailability.DEPRECATED); }
-    /** Unsafe version of {@link #Obsoleted}. */
+    /** Unsafe version of {@link #Obsoleted() Obsoleted}. */
     public static CXVersion nObsoleted(long struct) { return CXVersion.create(struct + CXPlatformAvailability.OBSOLETED); }
-    /** Unsafe version of {@link #Unavailable}. */
+    /** Unsafe version of {@link #Unavailable() Unavailable}. */
     public static int nUnavailable(long struct) { return memGetInt(struct + CXPlatformAvailability.UNAVAILABLE); }
-    /** Unsafe version of {@link #Message}. */
+    /** Unsafe version of {@link #Message() Message}. */
     public static CXString nMessage(long struct) { return CXString.create(struct + CXPlatformAvailability.MESSAGE); }
 
     // -----------------------------------

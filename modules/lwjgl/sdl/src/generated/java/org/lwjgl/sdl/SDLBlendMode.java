@@ -6,21 +6,17 @@
 package org.lwjgl.sdl;
 
 import org.lwjgl.system.*;
+import org.lwjgl.system.ffm.*;
 
-import static org.lwjgl.system.APIUtil.*;
-import static org.lwjgl.system.JNI.*;
+import static org.lwjgl.system.ffm.FFM.*;
 
 public class SDLBlendMode {
 
-    /** Contains the function pointers loaded from {@code SDL.getLibrary()}. */
-    public static final class Functions {
+    public static final Binding $ = ffmGenerate(Binding.class, SDL.LIBRARY_CONFIG);
 
-        private Functions() {}
-
-        /** Function address. */
-        public static final long
-            ComposeCustomBlendMode = apiGetFunctionAddress(SDL.getLibrary(), "SDL_ComposeCustomBlendMode");
-
+    @FFMPrefix("SDL_")
+    public interface Binding {
+        int ComposeCustomBlendMode(@FFMUnsigned int srcColorFactor, @FFMUnsigned int dstColorFactor, @FFMUnsigned int colorOperation, @FFMUnsigned int srcAlphaFactor, @FFMUnsigned int dstAlphaFactor, @FFMUnsigned int alphaOperation);
     }
 
     public static final int
@@ -59,10 +55,8 @@ public class SDLBlendMode {
     // --- [ SDL_ComposeCustomBlendMode ] ---
 
     /** {@code SDL_BlendMode SDL_ComposeCustomBlendMode(SDL_BlendFactor srcColorFactor, SDL_BlendFactor dstColorFactor, SDL_BlendOperation colorOperation, SDL_BlendFactor srcAlphaFactor, SDL_BlendFactor dstAlphaFactor, SDL_BlendOperation alphaOperation)} */
-    @NativeType("SDL_BlendMode")
-    public static int SDL_ComposeCustomBlendMode(@NativeType("SDL_BlendFactor") int srcColorFactor, @NativeType("SDL_BlendFactor") int dstColorFactor, @NativeType("SDL_BlendOperation") int colorOperation, @NativeType("SDL_BlendFactor") int srcAlphaFactor, @NativeType("SDL_BlendFactor") int dstAlphaFactor, @NativeType("SDL_BlendOperation") int alphaOperation) {
-        long __functionAddress = Functions.ComposeCustomBlendMode;
-        return invokeI(srcColorFactor, dstColorFactor, colorOperation, srcAlphaFactor, dstAlphaFactor, alphaOperation, __functionAddress);
+    public static @NativeType("SDL_BlendMode") int SDL_ComposeCustomBlendMode(@NativeType("SDL_BlendFactor") int srcColorFactor, @NativeType("SDL_BlendFactor") int dstColorFactor, @NativeType("SDL_BlendOperation") int colorOperation, @NativeType("SDL_BlendFactor") int srcAlphaFactor, @NativeType("SDL_BlendFactor") int dstAlphaFactor, @NativeType("SDL_BlendOperation") int alphaOperation) {
+        return $.ComposeCustomBlendMode(srcColorFactor, dstColorFactor, colorOperation, srcAlphaFactor, dstAlphaFactor, alphaOperation);
     }
 
 }

@@ -41,7 +41,7 @@ public class XrSceneMarkerMSFT extends Struct<XrSceneMarkerMSFT> {
         XrOffset2Df.createSafe(NULL);
         XrExtent2Df.createSafe(NULL);
 
-        Layout layout = __struct(
+        var layout = __struct(
             __member(4),
             __member(8),
             __member(XrOffset2Df.SIZEOF, XrOffset2Df.ALIGNOF),
@@ -73,18 +73,17 @@ public class XrSceneMarkerMSFT extends Struct<XrSceneMarkerMSFT> {
      * <p>The created instance holds a strong reference to the container object.</p>
      */
     public XrSceneMarkerMSFT(ByteBuffer container) {
-        super(memAddress(container), __checkContainer(container, SIZEOF));
+        __checkContainer(container, SIZEOF);
+        super(memAddress(container), container);
     }
 
     @Override
     public int sizeof() { return SIZEOF; }
 
     /** @return the value of the {@code markerType} field. */
-    @NativeType("XrSceneMarkerTypeMSFT")
-    public int markerType() { return nmarkerType(address()); }
+    public @NativeType("XrSceneMarkerTypeMSFT") int markerType() { return nmarkerType(address()); }
     /** @return the value of the {@code lastSeenTime} field. */
-    @NativeType("XrTime")
-    public long lastSeenTime() { return nlastSeenTime(address()); }
+    public @NativeType("XrTime") long lastSeenTime() { return nlastSeenTime(address()); }
     /** @return a {@link XrOffset2Df} view of the {@code center} field. */
     public XrOffset2Df center() { return ncenter(address()); }
     /** @return a {@link XrExtent2Df} view of the {@code size} field. */
@@ -119,13 +118,13 @@ public class XrSceneMarkerMSFT extends Struct<XrSceneMarkerMSFT> {
 
     // -----------------------------------
 
-    /** Unsafe version of {@link #markerType}. */
+    /** Unsafe version of {@link #markerType() markerType}. */
     public static int nmarkerType(long struct) { return memGetInt(struct + XrSceneMarkerMSFT.MARKERTYPE); }
-    /** Unsafe version of {@link #lastSeenTime}. */
+    /** Unsafe version of {@link #lastSeenTime() lastSeenTime}. */
     public static long nlastSeenTime(long struct) { return memGetLong(struct + XrSceneMarkerMSFT.LASTSEENTIME); }
-    /** Unsafe version of {@link #center}. */
+    /** Unsafe version of {@link #center() center}. */
     public static XrOffset2Df ncenter(long struct) { return XrOffset2Df.create(struct + XrSceneMarkerMSFT.CENTER); }
-    /** Unsafe version of {@link #size}. */
+    /** Unsafe version of {@link #size() size}. */
     public static XrExtent2Df nsize(long struct) { return XrExtent2Df.create(struct + XrSceneMarkerMSFT.SIZE); }
 
     // -----------------------------------
@@ -172,11 +171,9 @@ public class XrSceneMarkerMSFT extends Struct<XrSceneMarkerMSFT> {
         }
 
         /** @return the value of the {@code markerType} field. */
-        @NativeType("XrSceneMarkerTypeMSFT")
-        public int markerType() { return XrSceneMarkerMSFT.nmarkerType(address()); }
+        public @NativeType("XrSceneMarkerTypeMSFT") int markerType() { return XrSceneMarkerMSFT.nmarkerType(address()); }
         /** @return the value of the {@code lastSeenTime} field. */
-        @NativeType("XrTime")
-        public long lastSeenTime() { return XrSceneMarkerMSFT.nlastSeenTime(address()); }
+        public @NativeType("XrTime") long lastSeenTime() { return XrSceneMarkerMSFT.nlastSeenTime(address()); }
         /** @return a {@link XrOffset2Df} view of the {@code center} field. */
         public XrOffset2Df center() { return XrSceneMarkerMSFT.ncenter(address()); }
         /** @return a {@link XrExtent2Df} view of the {@code size} field. */

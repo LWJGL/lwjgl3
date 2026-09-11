@@ -14,7 +14,6 @@ import org.lwjgl.system.*;
 
 import static org.lwjgl.system.Checks.*;
 import static org.lwjgl.system.MemoryUtil.*;
-import static org.lwjgl.system.MemoryStack.*;
 
 /**
  * <pre>{@code
@@ -41,7 +40,7 @@ public class XrSpatialComponentPlaneAlignmentListEXT extends Struct<XrSpatialCom
         PLANEALIGNMENTS;
 
     static {
-        Layout layout = __struct(
+        var layout = __struct(
             __member(4),
             __member(POINTER_SIZE),
             __member(4),
@@ -73,24 +72,21 @@ public class XrSpatialComponentPlaneAlignmentListEXT extends Struct<XrSpatialCom
      * <p>The created instance holds a strong reference to the container object.</p>
      */
     public XrSpatialComponentPlaneAlignmentListEXT(ByteBuffer container) {
-        super(memAddress(container), __checkContainer(container, SIZEOF));
+        __checkContainer(container, SIZEOF);
+        super(memAddress(container), container);
     }
 
     @Override
     public int sizeof() { return SIZEOF; }
 
     /** @return the value of the {@code type} field. */
-    @NativeType("XrStructureType")
-    public int type() { return ntype(address()); }
+    public @NativeType("XrStructureType") int type() { return ntype(address()); }
     /** @return the value of the {@code next} field. */
-    @NativeType("void *")
-    public long next() { return nnext(address()); }
+    public @NativeType("void *") long next() { return nnext(address()); }
     /** @return the value of the {@code planeAlignmentCount} field. */
-    @NativeType("uint32_t")
-    public int planeAlignmentCount() { return nplaneAlignmentCount(address()); }
+    public @NativeType("uint32_t") int planeAlignmentCount() { return nplaneAlignmentCount(address()); }
     /** @return a {@link IntBuffer} view of the data pointed to by the {@code planeAlignments} field. */
-    @NativeType("XrSpatialPlaneAlignmentEXT *")
-    public IntBuffer planeAlignments() { return nplaneAlignments(address()); }
+    public @NativeType("XrSpatialPlaneAlignmentEXT *") IntBuffer planeAlignments() { return nplaneAlignments(address()); }
 
     /** Sets the specified value to the {@code type} field. */
     public XrSpatialComponentPlaneAlignmentListEXT type(@NativeType("XrStructureType") int value) { ntype(address(), value); return this; }
@@ -110,7 +106,6 @@ public class XrSpatialComponentPlaneAlignmentListEXT extends Struct<XrSpatialCom
         type(type);
         next(next);
         planeAlignments(planeAlignments);
-
         return this;
     }
 
@@ -140,7 +135,7 @@ public class XrSpatialComponentPlaneAlignmentListEXT extends Struct<XrSpatialCom
 
     /** Returns a new {@code XrSpatialComponentPlaneAlignmentListEXT} instance allocated with {@link BufferUtils}. */
     public static XrSpatialComponentPlaneAlignmentListEXT create() {
-        ByteBuffer container = BufferUtils.createByteBuffer(SIZEOF);
+        var container = BufferUtils.createByteBuffer(SIZEOF);
         return new XrSpatialComponentPlaneAlignmentListEXT(memAddress(container), container);
     }
 
@@ -178,7 +173,7 @@ public class XrSpatialComponentPlaneAlignmentListEXT extends Struct<XrSpatialCom
      * @param capacity the buffer capacity
      */
     public static XrSpatialComponentPlaneAlignmentListEXT.Buffer create(int capacity) {
-        ByteBuffer container = __create(capacity, SIZEOF);
+        var container = __create(capacity, SIZEOF);
         return new Buffer(memAddress(container), container, -1, 0, capacity, capacity);
     }
 
@@ -237,11 +232,11 @@ public class XrSpatialComponentPlaneAlignmentListEXT extends Struct<XrSpatialCom
 
     // -----------------------------------
 
-    /** Unsafe version of {@link #type}. */
+    /** Unsafe version of {@link #type() type}. */
     public static int ntype(long struct) { return memGetInt(struct + XrSpatialComponentPlaneAlignmentListEXT.TYPE); }
-    /** Unsafe version of {@link #next}. */
+    /** Unsafe version of {@link #next() next}. */
     public static long nnext(long struct) { return memGetAddress(struct + XrSpatialComponentPlaneAlignmentListEXT.NEXT); }
-    /** Unsafe version of {@link #planeAlignmentCount}. */
+    /** Unsafe version of {@link #planeAlignmentCount() planeAlignmentCount}. */
     public static int nplaneAlignmentCount(long struct) { return memGetInt(struct + XrSpatialComponentPlaneAlignmentListEXT.PLANEALIGNMENTCOUNT); }
     /** Unsafe version of {@link #planeAlignments() planeAlignments}. */
     public static IntBuffer nplaneAlignments(long struct) { return memIntBuffer(memGetAddress(struct + XrSpatialComponentPlaneAlignmentListEXT.PLANEALIGNMENTS), nplaneAlignmentCount(struct)); }
@@ -253,7 +248,10 @@ public class XrSpatialComponentPlaneAlignmentListEXT extends Struct<XrSpatialCom
     /** Sets the specified value to the {@code planeAlignmentCount} field of the specified {@code struct}. */
     public static void nplaneAlignmentCount(long struct, int value) { memPutInt(struct + XrSpatialComponentPlaneAlignmentListEXT.PLANEALIGNMENTCOUNT, value); }
     /** Unsafe version of {@link #planeAlignments(IntBuffer) planeAlignments}. */
-    public static void nplaneAlignments(long struct, IntBuffer value) { memPutAddress(struct + XrSpatialComponentPlaneAlignmentListEXT.PLANEALIGNMENTS, memAddress(value)); nplaneAlignmentCount(struct, value.remaining()); }
+    public static void nplaneAlignments(long struct, IntBuffer value) {
+        memPutAddress(struct + XrSpatialComponentPlaneAlignmentListEXT.PLANEALIGNMENTS, memAddress(value));
+        nplaneAlignmentCount(struct, value.remaining());
+    }
 
     /**
      * Validates pointer members that should not be {@code NULL}.
@@ -308,17 +306,13 @@ public class XrSpatialComponentPlaneAlignmentListEXT extends Struct<XrSpatialCom
         }
 
         /** @return the value of the {@code type} field. */
-        @NativeType("XrStructureType")
-        public int type() { return XrSpatialComponentPlaneAlignmentListEXT.ntype(address()); }
+        public @NativeType("XrStructureType") int type() { return XrSpatialComponentPlaneAlignmentListEXT.ntype(address()); }
         /** @return the value of the {@code next} field. */
-        @NativeType("void *")
-        public long next() { return XrSpatialComponentPlaneAlignmentListEXT.nnext(address()); }
+        public @NativeType("void *") long next() { return XrSpatialComponentPlaneAlignmentListEXT.nnext(address()); }
         /** @return the value of the {@code planeAlignmentCount} field. */
-        @NativeType("uint32_t")
-        public int planeAlignmentCount() { return XrSpatialComponentPlaneAlignmentListEXT.nplaneAlignmentCount(address()); }
+        public @NativeType("uint32_t") int planeAlignmentCount() { return XrSpatialComponentPlaneAlignmentListEXT.nplaneAlignmentCount(address()); }
         /** @return a {@link IntBuffer} view of the data pointed to by the {@code planeAlignments} field. */
-        @NativeType("XrSpatialPlaneAlignmentEXT *")
-        public IntBuffer planeAlignments() { return XrSpatialComponentPlaneAlignmentListEXT.nplaneAlignments(address()); }
+        public @NativeType("XrSpatialPlaneAlignmentEXT *") IntBuffer planeAlignments() { return XrSpatialComponentPlaneAlignmentListEXT.nplaneAlignments(address()); }
 
         /** Sets the specified value to the {@code type} field. */
         public XrSpatialComponentPlaneAlignmentListEXT.Buffer type(@NativeType("XrStructureType") int value) { XrSpatialComponentPlaneAlignmentListEXT.ntype(address(), value); return this; }

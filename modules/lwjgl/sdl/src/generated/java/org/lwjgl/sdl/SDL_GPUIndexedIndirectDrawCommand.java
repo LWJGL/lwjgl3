@@ -13,7 +13,6 @@ import org.lwjgl.*;
 import org.lwjgl.system.*;
 
 import static org.lwjgl.system.MemoryUtil.*;
-import static org.lwjgl.system.MemoryStack.*;
 
 /**
  * <pre>{@code
@@ -42,7 +41,7 @@ public class SDL_GPUIndexedIndirectDrawCommand extends Struct<SDL_GPUIndexedIndi
         FIRST_INSTANCE;
 
     static {
-        Layout layout = __struct(
+        var layout = __struct(
             __member(4),
             __member(4),
             __member(4),
@@ -76,27 +75,23 @@ public class SDL_GPUIndexedIndirectDrawCommand extends Struct<SDL_GPUIndexedIndi
      * <p>The created instance holds a strong reference to the container object.</p>
      */
     public SDL_GPUIndexedIndirectDrawCommand(ByteBuffer container) {
-        super(memAddress(container), __checkContainer(container, SIZEOF));
+        __checkContainer(container, SIZEOF);
+        super(memAddress(container), container);
     }
 
     @Override
     public int sizeof() { return SIZEOF; }
 
     /** @return the value of the {@code num_indices} field. */
-    @NativeType("Uint32")
-    public int num_indices() { return nnum_indices(address()); }
+    public @NativeType("Uint32") int num_indices() { return nnum_indices(address()); }
     /** @return the value of the {@code num_instances} field. */
-    @NativeType("Uint32")
-    public int num_instances() { return nnum_instances(address()); }
+    public @NativeType("Uint32") int num_instances() { return nnum_instances(address()); }
     /** @return the value of the {@code first_index} field. */
-    @NativeType("Uint32")
-    public int first_index() { return nfirst_index(address()); }
+    public @NativeType("Uint32") int first_index() { return nfirst_index(address()); }
     /** @return the value of the {@code vertex_offset} field. */
-    @NativeType("Sint32")
-    public int vertex_offset() { return nvertex_offset(address()); }
+    public @NativeType("Sint32") int vertex_offset() { return nvertex_offset(address()); }
     /** @return the value of the {@code first_instance} field. */
-    @NativeType("Uint32")
-    public int first_instance() { return nfirst_instance(address()); }
+    public @NativeType("Uint32") int first_instance() { return nfirst_instance(address()); }
 
     /** Sets the specified value to the {@code num_indices} field. */
     public SDL_GPUIndexedIndirectDrawCommand num_indices(@NativeType("Uint32") int value) { nnum_indices(address(), value); return this; }
@@ -122,7 +117,6 @@ public class SDL_GPUIndexedIndirectDrawCommand extends Struct<SDL_GPUIndexedIndi
         first_index(first_index);
         vertex_offset(vertex_offset);
         first_instance(first_instance);
-
         return this;
     }
 
@@ -152,7 +146,7 @@ public class SDL_GPUIndexedIndirectDrawCommand extends Struct<SDL_GPUIndexedIndi
 
     /** Returns a new {@code SDL_GPUIndexedIndirectDrawCommand} instance allocated with {@link BufferUtils}. */
     public static SDL_GPUIndexedIndirectDrawCommand create() {
-        ByteBuffer container = BufferUtils.createByteBuffer(SIZEOF);
+        var container = BufferUtils.createByteBuffer(SIZEOF);
         return new SDL_GPUIndexedIndirectDrawCommand(memAddress(container), container);
     }
 
@@ -190,7 +184,7 @@ public class SDL_GPUIndexedIndirectDrawCommand extends Struct<SDL_GPUIndexedIndi
      * @param capacity the buffer capacity
      */
     public static SDL_GPUIndexedIndirectDrawCommand.Buffer create(int capacity) {
-        ByteBuffer container = __create(capacity, SIZEOF);
+        var container = __create(capacity, SIZEOF);
         return new Buffer(memAddress(container), container, -1, 0, capacity, capacity);
     }
 
@@ -249,15 +243,15 @@ public class SDL_GPUIndexedIndirectDrawCommand extends Struct<SDL_GPUIndexedIndi
 
     // -----------------------------------
 
-    /** Unsafe version of {@link #num_indices}. */
+    /** Unsafe version of {@link #num_indices() num_indices}. */
     public static int nnum_indices(long struct) { return memGetInt(struct + SDL_GPUIndexedIndirectDrawCommand.NUM_INDICES); }
-    /** Unsafe version of {@link #num_instances}. */
+    /** Unsafe version of {@link #num_instances() num_instances}. */
     public static int nnum_instances(long struct) { return memGetInt(struct + SDL_GPUIndexedIndirectDrawCommand.NUM_INSTANCES); }
-    /** Unsafe version of {@link #first_index}. */
+    /** Unsafe version of {@link #first_index() first_index}. */
     public static int nfirst_index(long struct) { return memGetInt(struct + SDL_GPUIndexedIndirectDrawCommand.FIRST_INDEX); }
-    /** Unsafe version of {@link #vertex_offset}. */
+    /** Unsafe version of {@link #vertex_offset() vertex_offset}. */
     public static int nvertex_offset(long struct) { return memGetInt(struct + SDL_GPUIndexedIndirectDrawCommand.VERTEX_OFFSET); }
-    /** Unsafe version of {@link #first_instance}. */
+    /** Unsafe version of {@link #first_instance() first_instance}. */
     public static int nfirst_instance(long struct) { return memGetInt(struct + SDL_GPUIndexedIndirectDrawCommand.FIRST_INSTANCE); }
 
     /** Unsafe version of {@link #num_indices(int) num_indices}. */
@@ -315,20 +309,15 @@ public class SDL_GPUIndexedIndirectDrawCommand extends Struct<SDL_GPUIndexedIndi
         }
 
         /** @return the value of the {@code num_indices} field. */
-        @NativeType("Uint32")
-        public int num_indices() { return SDL_GPUIndexedIndirectDrawCommand.nnum_indices(address()); }
+        public @NativeType("Uint32") int num_indices() { return SDL_GPUIndexedIndirectDrawCommand.nnum_indices(address()); }
         /** @return the value of the {@code num_instances} field. */
-        @NativeType("Uint32")
-        public int num_instances() { return SDL_GPUIndexedIndirectDrawCommand.nnum_instances(address()); }
+        public @NativeType("Uint32") int num_instances() { return SDL_GPUIndexedIndirectDrawCommand.nnum_instances(address()); }
         /** @return the value of the {@code first_index} field. */
-        @NativeType("Uint32")
-        public int first_index() { return SDL_GPUIndexedIndirectDrawCommand.nfirst_index(address()); }
+        public @NativeType("Uint32") int first_index() { return SDL_GPUIndexedIndirectDrawCommand.nfirst_index(address()); }
         /** @return the value of the {@code vertex_offset} field. */
-        @NativeType("Sint32")
-        public int vertex_offset() { return SDL_GPUIndexedIndirectDrawCommand.nvertex_offset(address()); }
+        public @NativeType("Sint32") int vertex_offset() { return SDL_GPUIndexedIndirectDrawCommand.nvertex_offset(address()); }
         /** @return the value of the {@code first_instance} field. */
-        @NativeType("Uint32")
-        public int first_instance() { return SDL_GPUIndexedIndirectDrawCommand.nfirst_instance(address()); }
+        public @NativeType("Uint32") int first_instance() { return SDL_GPUIndexedIndirectDrawCommand.nfirst_instance(address()); }
 
         /** Sets the specified value to the {@code num_indices} field. */
         public SDL_GPUIndexedIndirectDrawCommand.Buffer num_indices(@NativeType("Uint32") int value) { SDL_GPUIndexedIndirectDrawCommand.nnum_indices(address(), value); return this; }

@@ -35,7 +35,7 @@ public class NkBufferMarker extends Struct<NkBufferMarker> {
         OFFSET;
 
     static {
-        Layout layout = __struct(
+        var layout = __struct(
             __member(1),
             __member(POINTER_SIZE)
         );
@@ -63,18 +63,17 @@ public class NkBufferMarker extends Struct<NkBufferMarker> {
      * <p>The created instance holds a strong reference to the container object.</p>
      */
     public NkBufferMarker(ByteBuffer container) {
-        super(memAddress(container), __checkContainer(container, SIZEOF));
+        __checkContainer(container, SIZEOF);
+        super(memAddress(container), container);
     }
 
     @Override
     public int sizeof() { return SIZEOF; }
 
     /** @return the value of the {@code active} field. */
-    @NativeType("nk_bool")
-    public boolean active() { return nactive(address()); }
+    public @NativeType("nk_bool") boolean active() { return nactive(address()); }
     /** @return the value of the {@code offset} field. */
-    @NativeType("nk_size")
-    public long offset() { return noffset(address()); }
+    public @NativeType("nk_size") long offset() { return noffset(address()); }
 
     // -----------------------------------
 
@@ -105,9 +104,9 @@ public class NkBufferMarker extends Struct<NkBufferMarker> {
 
     // -----------------------------------
 
-    /** Unsafe version of {@link #active}. */
+    /** Unsafe version of {@link #active() active}. */
     public static boolean nactive(long struct) { return memGetByte(struct + NkBufferMarker.ACTIVE) != 0; }
-    /** Unsafe version of {@link #offset}. */
+    /** Unsafe version of {@link #offset() offset}. */
     public static long noffset(long struct) { return memGetAddress(struct + NkBufferMarker.OFFSET); }
 
     // -----------------------------------
@@ -154,11 +153,9 @@ public class NkBufferMarker extends Struct<NkBufferMarker> {
         }
 
         /** @return the value of the {@code active} field. */
-        @NativeType("nk_bool")
-        public boolean active() { return NkBufferMarker.nactive(address()); }
+        public @NativeType("nk_bool") boolean active() { return NkBufferMarker.nactive(address()); }
         /** @return the value of the {@code offset} field. */
-        @NativeType("nk_size")
-        public long offset() { return NkBufferMarker.noffset(address()); }
+        public @NativeType("nk_size") long offset() { return NkBufferMarker.noffset(address()); }
 
     }
 

@@ -13,7 +13,6 @@ import org.lwjgl.*;
 import org.lwjgl.system.*;
 
 import static org.lwjgl.system.MemoryUtil.*;
-import static org.lwjgl.system.MemoryStack.*;
 
 /**
  * <pre><code>
@@ -52,7 +51,7 @@ public class StdVideoAV1ColorConfig extends Struct<StdVideoAV1ColorConfig> imple
     static {
         StdVideoAV1ColorConfigFlags.createSafe(NULL);
 
-        Layout layout = __struct(
+        var layout = __struct(
             __member(StdVideoAV1ColorConfigFlags.SIZEOF, StdVideoAV1ColorConfigFlags.ALIGNOF),
             __member(1),
             __member(1),
@@ -94,7 +93,8 @@ public class StdVideoAV1ColorConfig extends Struct<StdVideoAV1ColorConfig> imple
      * <p>The created instance holds a strong reference to the container object.</p>
      */
     public StdVideoAV1ColorConfig(ByteBuffer container) {
-        super(memAddress(container), __checkContainer(container, SIZEOF));
+        __checkContainer(container, SIZEOF);
+        super(memAddress(container), container);
     }
 
     @Override
@@ -103,26 +103,19 @@ public class StdVideoAV1ColorConfig extends Struct<StdVideoAV1ColorConfig> imple
     /** @return a {@link StdVideoAV1ColorConfigFlags} view of the {@code flags} field. */
     public StdVideoAV1ColorConfigFlags flags() { return nflags(address()); }
     /** @return the value of the {@code BitDepth} field. */
-    @NativeType("uint8_t")
-    public byte BitDepth() { return nBitDepth(address()); }
+    public @NativeType("uint8_t") byte BitDepth() { return nBitDepth(address()); }
     /** @return the value of the {@code subsampling_x} field. */
-    @NativeType("uint8_t")
-    public byte subsampling_x() { return nsubsampling_x(address()); }
+    public @NativeType("uint8_t") byte subsampling_x() { return nsubsampling_x(address()); }
     /** @return the value of the {@code subsampling_y} field. */
-    @NativeType("uint8_t")
-    public byte subsampling_y() { return nsubsampling_y(address()); }
+    public @NativeType("uint8_t") byte subsampling_y() { return nsubsampling_y(address()); }
     /** @return the value of the {@code color_primaries} field. */
-    @NativeType("StdVideoAV1ColorPrimaries")
-    public int color_primaries() { return ncolor_primaries(address()); }
+    public @NativeType("StdVideoAV1ColorPrimaries") int color_primaries() { return ncolor_primaries(address()); }
     /** @return the value of the {@code transfer_characteristics} field. */
-    @NativeType("StdVideoAV1TransferCharacteristics")
-    public int transfer_characteristics() { return ntransfer_characteristics(address()); }
+    public @NativeType("StdVideoAV1TransferCharacteristics") int transfer_characteristics() { return ntransfer_characteristics(address()); }
     /** @return the value of the {@code matrix_coefficients} field. */
-    @NativeType("StdVideoAV1MatrixCoefficients")
-    public int matrix_coefficients() { return nmatrix_coefficients(address()); }
+    public @NativeType("StdVideoAV1MatrixCoefficients") int matrix_coefficients() { return nmatrix_coefficients(address()); }
     /** @return the value of the {@code chroma_sample_position} field. */
-    @NativeType("StdVideoAV1ChromaSamplePosition")
-    public int chroma_sample_position() { return nchroma_sample_position(address()); }
+    public @NativeType("StdVideoAV1ChromaSamplePosition") int chroma_sample_position() { return nchroma_sample_position(address()); }
 
     /** Copies the specified {@link StdVideoAV1ColorConfigFlags} to the {@code flags} field. */
     public StdVideoAV1ColorConfig flags(StdVideoAV1ColorConfigFlags value) { nflags(address(), value); return this; }
@@ -162,7 +155,6 @@ public class StdVideoAV1ColorConfig extends Struct<StdVideoAV1ColorConfig> imple
         transfer_characteristics(transfer_characteristics);
         matrix_coefficients(matrix_coefficients);
         chroma_sample_position(chroma_sample_position);
-
         return this;
     }
 
@@ -192,7 +184,7 @@ public class StdVideoAV1ColorConfig extends Struct<StdVideoAV1ColorConfig> imple
 
     /** Returns a new {@code StdVideoAV1ColorConfig} instance allocated with {@link BufferUtils}. */
     public static StdVideoAV1ColorConfig create() {
-        ByteBuffer container = BufferUtils.createByteBuffer(SIZEOF);
+        var container = BufferUtils.createByteBuffer(SIZEOF);
         return new StdVideoAV1ColorConfig(memAddress(container), container);
     }
 
@@ -230,7 +222,7 @@ public class StdVideoAV1ColorConfig extends Struct<StdVideoAV1ColorConfig> imple
      * @param capacity the buffer capacity
      */
     public static StdVideoAV1ColorConfig.Buffer create(int capacity) {
-        ByteBuffer container = __create(capacity, SIZEOF);
+        var container = __create(capacity, SIZEOF);
         return new Buffer(memAddress(container), container, -1, 0, capacity, capacity);
     }
 
@@ -289,22 +281,22 @@ public class StdVideoAV1ColorConfig extends Struct<StdVideoAV1ColorConfig> imple
 
     // -----------------------------------
 
-    /** Unsafe version of {@link #flags}. */
+    /** Unsafe version of {@link #flags() flags}. */
     public static StdVideoAV1ColorConfigFlags nflags(long struct) { return StdVideoAV1ColorConfigFlags.create(struct + StdVideoAV1ColorConfig.FLAGS); }
-    /** Unsafe version of {@link #BitDepth}. */
+    /** Unsafe version of {@link #BitDepth() BitDepth}. */
     public static byte nBitDepth(long struct) { return memGetByte(struct + StdVideoAV1ColorConfig.BITDEPTH); }
-    /** Unsafe version of {@link #subsampling_x}. */
+    /** Unsafe version of {@link #subsampling_x() subsampling_x}. */
     public static byte nsubsampling_x(long struct) { return memGetByte(struct + StdVideoAV1ColorConfig.SUBSAMPLING_X); }
-    /** Unsafe version of {@link #subsampling_y}. */
+    /** Unsafe version of {@link #subsampling_y() subsampling_y}. */
     public static byte nsubsampling_y(long struct) { return memGetByte(struct + StdVideoAV1ColorConfig.SUBSAMPLING_Y); }
     static byte nreserved1(long struct) { return memGetByte(struct + StdVideoAV1ColorConfig.RESERVED1); }
-    /** Unsafe version of {@link #color_primaries}. */
+    /** Unsafe version of {@link #color_primaries() color_primaries}. */
     public static int ncolor_primaries(long struct) { return memGetInt(struct + StdVideoAV1ColorConfig.COLOR_PRIMARIES); }
-    /** Unsafe version of {@link #transfer_characteristics}. */
+    /** Unsafe version of {@link #transfer_characteristics() transfer_characteristics}. */
     public static int ntransfer_characteristics(long struct) { return memGetInt(struct + StdVideoAV1ColorConfig.TRANSFER_CHARACTERISTICS); }
-    /** Unsafe version of {@link #matrix_coefficients}. */
+    /** Unsafe version of {@link #matrix_coefficients() matrix_coefficients}. */
     public static int nmatrix_coefficients(long struct) { return memGetInt(struct + StdVideoAV1ColorConfig.MATRIX_COEFFICIENTS); }
-    /** Unsafe version of {@link #chroma_sample_position}. */
+    /** Unsafe version of {@link #chroma_sample_position() chroma_sample_position}. */
     public static int nchroma_sample_position(long struct) { return memGetInt(struct + StdVideoAV1ColorConfig.CHROMA_SAMPLE_POSITION); }
 
     /** Unsafe version of {@link #flags(StdVideoAV1ColorConfigFlags) flags}. */
@@ -371,26 +363,19 @@ public class StdVideoAV1ColorConfig extends Struct<StdVideoAV1ColorConfig> imple
         /** @return a {@link StdVideoAV1ColorConfigFlags} view of the {@code flags} field. */
         public StdVideoAV1ColorConfigFlags flags() { return StdVideoAV1ColorConfig.nflags(address()); }
         /** @return the value of the {@code BitDepth} field. */
-        @NativeType("uint8_t")
-        public byte BitDepth() { return StdVideoAV1ColorConfig.nBitDepth(address()); }
+        public @NativeType("uint8_t") byte BitDepth() { return StdVideoAV1ColorConfig.nBitDepth(address()); }
         /** @return the value of the {@code subsampling_x} field. */
-        @NativeType("uint8_t")
-        public byte subsampling_x() { return StdVideoAV1ColorConfig.nsubsampling_x(address()); }
+        public @NativeType("uint8_t") byte subsampling_x() { return StdVideoAV1ColorConfig.nsubsampling_x(address()); }
         /** @return the value of the {@code subsampling_y} field. */
-        @NativeType("uint8_t")
-        public byte subsampling_y() { return StdVideoAV1ColorConfig.nsubsampling_y(address()); }
+        public @NativeType("uint8_t") byte subsampling_y() { return StdVideoAV1ColorConfig.nsubsampling_y(address()); }
         /** @return the value of the {@code color_primaries} field. */
-        @NativeType("StdVideoAV1ColorPrimaries")
-        public int color_primaries() { return StdVideoAV1ColorConfig.ncolor_primaries(address()); }
+        public @NativeType("StdVideoAV1ColorPrimaries") int color_primaries() { return StdVideoAV1ColorConfig.ncolor_primaries(address()); }
         /** @return the value of the {@code transfer_characteristics} field. */
-        @NativeType("StdVideoAV1TransferCharacteristics")
-        public int transfer_characteristics() { return StdVideoAV1ColorConfig.ntransfer_characteristics(address()); }
+        public @NativeType("StdVideoAV1TransferCharacteristics") int transfer_characteristics() { return StdVideoAV1ColorConfig.ntransfer_characteristics(address()); }
         /** @return the value of the {@code matrix_coefficients} field. */
-        @NativeType("StdVideoAV1MatrixCoefficients")
-        public int matrix_coefficients() { return StdVideoAV1ColorConfig.nmatrix_coefficients(address()); }
+        public @NativeType("StdVideoAV1MatrixCoefficients") int matrix_coefficients() { return StdVideoAV1ColorConfig.nmatrix_coefficients(address()); }
         /** @return the value of the {@code chroma_sample_position} field. */
-        @NativeType("StdVideoAV1ChromaSamplePosition")
-        public int chroma_sample_position() { return StdVideoAV1ColorConfig.nchroma_sample_position(address()); }
+        public @NativeType("StdVideoAV1ChromaSamplePosition") int chroma_sample_position() { return StdVideoAV1ColorConfig.nchroma_sample_position(address()); }
 
         /** Copies the specified {@link StdVideoAV1ColorConfigFlags} to the {@code flags} field. */
         public StdVideoAV1ColorConfig.Buffer flags(StdVideoAV1ColorConfigFlags value) { StdVideoAV1ColorConfig.nflags(address(), value); return this; }

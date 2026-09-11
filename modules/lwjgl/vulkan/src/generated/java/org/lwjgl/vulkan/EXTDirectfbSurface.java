@@ -7,15 +7,26 @@ package org.lwjgl.vulkan;
 
 import org.jspecify.annotations.*;
 
+import java.lang.foreign.*;
 import java.nio.*;
 
 import org.lwjgl.system.*;
+import org.lwjgl.system.ffm.*;
 
 import static org.lwjgl.system.Checks.*;
-import static org.lwjgl.system.JNI.*;
 import static org.lwjgl.system.MemoryUtil.*;
+import static org.lwjgl.system.ffm.FFM.*;
 
 public class EXTDirectfbSurface {
+
+    public static final Binding $ = ffmGenerate(Binding.class, VK.LIBRARY_CONFIG);
+
+    @FFMFunctionAddress
+    @FFMPrefix("vk")
+    public interface Binding {
+        int CreateDirectFBSurfaceEXT(MemorySegment __functionAddress, @FFMPointer long instance, @FFMPointer long pCreateInfo, @FFMNullable @FFMPointer long pAllocator, @FFMPointer long pSurface);
+        @FFMBooleanInt boolean GetPhysicalDeviceDirectFBPresentationSupportEXT(MemorySegment __functionAddress, @FFMPointer long physicalDevice, @FFMUnsigned int queueFamilyIndex, @FFMPointer long dfb);
+    }
 
     public static final int VK_EXT_DIRECTFB_SURFACE_SPEC_VERSION = 1;
 
@@ -31,16 +42,12 @@ public class EXTDirectfbSurface {
 
     /** {@code VkResult vkCreateDirectFBSurfaceEXT(VkInstance instance, VkDirectFBSurfaceCreateInfoEXT const * pCreateInfo, VkAllocationCallbacks const * pAllocator, VkSurfaceKHR * pSurface)} */
     public static int nvkCreateDirectFBSurfaceEXT(VkInstance instance, long pCreateInfo, long pAllocator, long pSurface) {
-        long __functionAddress = instance.getCapabilities().vkCreateDirectFBSurfaceEXT;
-        if (CHECKS) {
-            check(__functionAddress);
-        }
-        return callPPPPI(instance.address(), pCreateInfo, pAllocator, pSurface, __functionAddress);
+        var __functionAddress = instance.capabilities().vkCreateDirectFBSurfaceEXT;
+        return $.CreateDirectFBSurfaceEXT(__functionAddress, instance.address(), pCreateInfo, pAllocator, pSurface);
     }
 
     /** {@code VkResult vkCreateDirectFBSurfaceEXT(VkInstance instance, VkDirectFBSurfaceCreateInfoEXT const * pCreateInfo, VkAllocationCallbacks const * pAllocator, VkSurfaceKHR * pSurface)} */
-    @NativeType("VkResult")
-    public static int vkCreateDirectFBSurfaceEXT(VkInstance instance, @NativeType("VkDirectFBSurfaceCreateInfoEXT const *") VkDirectFBSurfaceCreateInfoEXT pCreateInfo, @NativeType("VkAllocationCallbacks const *") @Nullable VkAllocationCallbacks pAllocator, @NativeType("VkSurfaceKHR *") LongBuffer pSurface) {
+    public static @NativeType("VkResult") int vkCreateDirectFBSurfaceEXT(VkInstance instance, @NativeType("VkDirectFBSurfaceCreateInfoEXT const *") VkDirectFBSurfaceCreateInfoEXT pCreateInfo, @Nullable @NativeType("VkAllocationCallbacks const *") VkAllocationCallbacks pAllocator, @NativeType("VkSurfaceKHR *") LongBuffer pSurface) {
         if (CHECKS) {
             check(pSurface, 1);
         }
@@ -50,25 +57,9 @@ public class EXTDirectfbSurface {
     // --- [ vkGetPhysicalDeviceDirectFBPresentationSupportEXT ] ---
 
     /** {@code VkBool32 vkGetPhysicalDeviceDirectFBPresentationSupportEXT(VkPhysicalDevice physicalDevice, uint32_t queueFamilyIndex, IDirectFB * dfb)} */
-    @NativeType("VkBool32")
-    public static boolean vkGetPhysicalDeviceDirectFBPresentationSupportEXT(VkPhysicalDevice physicalDevice, @NativeType("uint32_t") int queueFamilyIndex, @NativeType("IDirectFB *") long dfb) {
-        long __functionAddress = physicalDevice.getCapabilities().vkGetPhysicalDeviceDirectFBPresentationSupportEXT;
-        if (CHECKS) {
-            check(__functionAddress);
-            check(dfb);
-        }
-        return callPPI(physicalDevice.address(), queueFamilyIndex, dfb, __functionAddress) != 0;
-    }
-
-    /** {@code VkResult vkCreateDirectFBSurfaceEXT(VkInstance instance, VkDirectFBSurfaceCreateInfoEXT const * pCreateInfo, VkAllocationCallbacks const * pAllocator, VkSurfaceKHR * pSurface)} */
-    @NativeType("VkResult")
-    public static int vkCreateDirectFBSurfaceEXT(VkInstance instance, @NativeType("VkDirectFBSurfaceCreateInfoEXT const *") VkDirectFBSurfaceCreateInfoEXT pCreateInfo, @NativeType("VkAllocationCallbacks const *") @Nullable VkAllocationCallbacks pAllocator, @NativeType("VkSurfaceKHR *") long[] pSurface) {
-        long __functionAddress = instance.getCapabilities().vkCreateDirectFBSurfaceEXT;
-        if (CHECKS) {
-            check(__functionAddress);
-            check(pSurface, 1);
-        }
-        return callPPPPI(instance.address(), pCreateInfo.address(), memAddressSafe(pAllocator), pSurface, __functionAddress);
+    public static @NativeType("VkBool32") boolean vkGetPhysicalDeviceDirectFBPresentationSupportEXT(VkPhysicalDevice physicalDevice, @NativeType("uint32_t") int queueFamilyIndex, @NativeType("IDirectFB *") long dfb) {
+        var __functionAddress = physicalDevice.capabilities().vkGetPhysicalDeviceDirectFBPresentationSupportEXT;
+        return $.GetPhysicalDeviceDirectFBPresentationSupportEXT(__functionAddress, physicalDevice.address(), queueFamilyIndex, dfb);
     }
 
 }

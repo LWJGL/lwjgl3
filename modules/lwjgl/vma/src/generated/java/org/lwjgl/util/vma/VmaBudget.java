@@ -13,7 +13,6 @@ import org.lwjgl.*;
 import org.lwjgl.system.*;
 
 import static org.lwjgl.system.MemoryUtil.*;
-import static org.lwjgl.system.MemoryStack.*;
 
 /**
  * <pre><code>
@@ -40,7 +39,7 @@ public class VmaBudget extends Struct<VmaBudget> implements NativeResource {
     static {
         VmaStatistics.createSafe(NULL);
 
-        Layout layout = __struct(
+        var layout = __struct(
             __member(VmaStatistics.SIZEOF, VmaStatistics.ALIGNOF),
             __member(8),
             __member(8)
@@ -70,7 +69,8 @@ public class VmaBudget extends Struct<VmaBudget> implements NativeResource {
      * <p>The created instance holds a strong reference to the container object.</p>
      */
     public VmaBudget(ByteBuffer container) {
-        super(memAddress(container), __checkContainer(container, SIZEOF));
+        __checkContainer(container, SIZEOF);
+        super(memAddress(container), container);
     }
 
     @Override
@@ -79,11 +79,9 @@ public class VmaBudget extends Struct<VmaBudget> implements NativeResource {
     /** @return a {@link VmaStatistics} view of the {@code statistics} field. */
     public VmaStatistics statistics() { return nstatistics(address()); }
     /** @return the value of the {@code usage} field. */
-    @NativeType("VkDeviceSize")
-    public long usage() { return nusage(address()); }
+    public @NativeType("VkDeviceSize") long usage() { return nusage(address()); }
     /** @return the value of the {@code budget} field. */
-    @NativeType("VkDeviceSize")
-    public long budget() { return nbudget(address()); }
+    public @NativeType("VkDeviceSize") long budget() { return nbudget(address()); }
 
     // -----------------------------------
 
@@ -99,7 +97,7 @@ public class VmaBudget extends Struct<VmaBudget> implements NativeResource {
 
     /** Returns a new {@code VmaBudget} instance allocated with {@link BufferUtils}. */
     public static VmaBudget create() {
-        ByteBuffer container = BufferUtils.createByteBuffer(SIZEOF);
+        var container = BufferUtils.createByteBuffer(SIZEOF);
         return new VmaBudget(memAddress(container), container);
     }
 
@@ -137,7 +135,7 @@ public class VmaBudget extends Struct<VmaBudget> implements NativeResource {
      * @param capacity the buffer capacity
      */
     public static VmaBudget.Buffer create(int capacity) {
-        ByteBuffer container = __create(capacity, SIZEOF);
+        var container = __create(capacity, SIZEOF);
         return new Buffer(memAddress(container), container, -1, 0, capacity, capacity);
     }
 
@@ -196,11 +194,11 @@ public class VmaBudget extends Struct<VmaBudget> implements NativeResource {
 
     // -----------------------------------
 
-    /** Unsafe version of {@link #statistics}. */
+    /** Unsafe version of {@link #statistics() statistics}. */
     public static VmaStatistics nstatistics(long struct) { return VmaStatistics.create(struct + VmaBudget.STATISTICS); }
-    /** Unsafe version of {@link #usage}. */
+    /** Unsafe version of {@link #usage() usage}. */
     public static long nusage(long struct) { return memGetLong(struct + VmaBudget.USAGE); }
-    /** Unsafe version of {@link #budget}. */
+    /** Unsafe version of {@link #budget() budget}. */
     public static long nbudget(long struct) { return memGetLong(struct + VmaBudget.BUDGET); }
 
     // -----------------------------------
@@ -249,11 +247,9 @@ public class VmaBudget extends Struct<VmaBudget> implements NativeResource {
         /** @return a {@link VmaStatistics} view of the {@code statistics} field. */
         public VmaStatistics statistics() { return VmaBudget.nstatistics(address()); }
         /** @return the value of the {@code usage} field. */
-        @NativeType("VkDeviceSize")
-        public long usage() { return VmaBudget.nusage(address()); }
+        public @NativeType("VkDeviceSize") long usage() { return VmaBudget.nusage(address()); }
         /** @return the value of the {@code budget} field. */
-        @NativeType("VkDeviceSize")
-        public long budget() { return VmaBudget.nbudget(address()); }
+        public @NativeType("VkDeviceSize") long budget() { return VmaBudget.nbudget(address()); }
 
     }
 

@@ -5,15 +5,26 @@
  */
 package org.lwjgl.openxr;
 
+import java.lang.foreign.*;
 import java.nio.*;
 
 import org.lwjgl.system.*;
+import org.lwjgl.system.ffm.*;
 
 import static org.lwjgl.system.Checks.*;
-import static org.lwjgl.system.JNI.*;
 import static org.lwjgl.system.MemoryUtil.*;
+import static org.lwjgl.system.ffm.FFM.*;
 
 public class FBSpatialEntityStorage {
+
+    public static final Binding $ = ffmGenerate(Binding.class, XR.LIBRARY_CONFIG);
+
+    @FFMFunctionAddress
+    @FFMPrefix("xr")
+    public interface Binding {
+        int SaveSpaceFB(MemorySegment __functionAddress, @FFMPointer long session, @FFMPointer long info, @FFMPointer long requestId);
+        int EraseSpaceFB(MemorySegment __functionAddress, @FFMPointer long session, @FFMPointer long info, @FFMPointer long requestId);
+    }
 
     public static final int XR_FB_spatial_entity_storage_SPEC_VERSION = 1;
 
@@ -24,6 +35,11 @@ public class FBSpatialEntityStorage {
         XR_TYPE_SPACE_ERASE_INFO_FB                = 1000158001,
         XR_TYPE_EVENT_DATA_SPACE_SAVE_COMPLETE_FB  = 1000158106,
         XR_TYPE_EVENT_DATA_SPACE_ERASE_COMPLETE_FB = 1000158107;
+
+    public static final int
+        XR_SPACE_STORAGE_LOCATION_INVALID_FB = 0,
+        XR_SPACE_STORAGE_LOCATION_LOCAL_FB   = 1,
+        XR_SPACE_STORAGE_LOCATION_CLOUD_FB   = 2;
 
     public static final int
         XR_SPACE_PERSISTENCE_MODE_INVALID_FB    = 0,
@@ -37,17 +53,15 @@ public class FBSpatialEntityStorage {
 
     /** {@code XrResult xrSaveSpaceFB(XrSession session, XrSpaceSaveInfoFB const * info, XrAsyncRequestIdFB * requestId)} */
     public static int nxrSaveSpaceFB(XrSession session, long info, long requestId) {
-        long __functionAddress = session.getCapabilities().xrSaveSpaceFB;
+        var __functionAddress = session.capabilities().xrSaveSpaceFB;
         if (CHECKS) {
-            check(__functionAddress);
             XrSpaceSaveInfoFB.validate(info);
         }
-        return callPPPI(session.address(), info, requestId, __functionAddress);
+        return $.SaveSpaceFB(__functionAddress, session.address(), info, requestId);
     }
 
     /** {@code XrResult xrSaveSpaceFB(XrSession session, XrSpaceSaveInfoFB const * info, XrAsyncRequestIdFB * requestId)} */
-    @NativeType("XrResult")
-    public static int xrSaveSpaceFB(XrSession session, @NativeType("XrSpaceSaveInfoFB const *") XrSpaceSaveInfoFB info, @NativeType("XrAsyncRequestIdFB *") LongBuffer requestId) {
+    public static @NativeType("XrResult") int xrSaveSpaceFB(XrSession session, @NativeType("XrSpaceSaveInfoFB const *") XrSpaceSaveInfoFB info, @NativeType("XrAsyncRequestIdFB *") LongBuffer requestId) {
         if (CHECKS) {
             check(requestId, 1);
         }
@@ -58,17 +72,15 @@ public class FBSpatialEntityStorage {
 
     /** {@code XrResult xrEraseSpaceFB(XrSession session, XrSpaceEraseInfoFB const * info, XrAsyncRequestIdFB * requestId)} */
     public static int nxrEraseSpaceFB(XrSession session, long info, long requestId) {
-        long __functionAddress = session.getCapabilities().xrEraseSpaceFB;
+        var __functionAddress = session.capabilities().xrEraseSpaceFB;
         if (CHECKS) {
-            check(__functionAddress);
             XrSpaceEraseInfoFB.validate(info);
         }
-        return callPPPI(session.address(), info, requestId, __functionAddress);
+        return $.EraseSpaceFB(__functionAddress, session.address(), info, requestId);
     }
 
     /** {@code XrResult xrEraseSpaceFB(XrSession session, XrSpaceEraseInfoFB const * info, XrAsyncRequestIdFB * requestId)} */
-    @NativeType("XrResult")
-    public static int xrEraseSpaceFB(XrSession session, @NativeType("XrSpaceEraseInfoFB const *") XrSpaceEraseInfoFB info, @NativeType("XrAsyncRequestIdFB *") LongBuffer requestId) {
+    public static @NativeType("XrResult") int xrEraseSpaceFB(XrSession session, @NativeType("XrSpaceEraseInfoFB const *") XrSpaceEraseInfoFB info, @NativeType("XrAsyncRequestIdFB *") LongBuffer requestId) {
         if (CHECKS) {
             check(requestId, 1);
         }

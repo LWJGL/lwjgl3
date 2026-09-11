@@ -13,7 +13,6 @@ import org.lwjgl.*;
 import org.lwjgl.system.*;
 
 import static org.lwjgl.system.MemoryUtil.*;
-import static org.lwjgl.system.MemoryStack.*;
 
 /**
  * <pre>{@code
@@ -40,7 +39,7 @@ public class VkTensorFormatPropertiesARM extends Struct<VkTensorFormatProperties
         LINEARTILINGTENSORFEATURES;
 
     static {
-        Layout layout = __struct(
+        var layout = __struct(
             __member(4),
             __member(POINTER_SIZE),
             __member(8),
@@ -72,24 +71,21 @@ public class VkTensorFormatPropertiesARM extends Struct<VkTensorFormatProperties
      * <p>The created instance holds a strong reference to the container object.</p>
      */
     public VkTensorFormatPropertiesARM(ByteBuffer container) {
-        super(memAddress(container), __checkContainer(container, SIZEOF));
+        __checkContainer(container, SIZEOF);
+        super(memAddress(container), container);
     }
 
     @Override
     public int sizeof() { return SIZEOF; }
 
     /** @return the value of the {@code sType} field. */
-    @NativeType("VkStructureType")
-    public int sType() { return nsType(address()); }
+    public @NativeType("VkStructureType") int sType() { return nsType(address()); }
     /** @return the value of the {@code pNext} field. */
-    @NativeType("void *")
-    public long pNext() { return npNext(address()); }
+    public @NativeType("void *") long pNext() { return npNext(address()); }
     /** @return the value of the {@code optimalTilingTensorFeatures} field. */
-    @NativeType("VkFormatFeatureFlags2")
-    public long optimalTilingTensorFeatures() { return noptimalTilingTensorFeatures(address()); }
+    public @NativeType("VkFormatFeatureFlags2") long optimalTilingTensorFeatures() { return noptimalTilingTensorFeatures(address()); }
     /** @return the value of the {@code linearTilingTensorFeatures} field. */
-    @NativeType("VkFormatFeatureFlags2")
-    public long linearTilingTensorFeatures() { return nlinearTilingTensorFeatures(address()); }
+    public @NativeType("VkFormatFeatureFlags2") long linearTilingTensorFeatures() { return nlinearTilingTensorFeatures(address()); }
 
     /** Sets the specified value to the {@code sType} field. */
     public VkTensorFormatPropertiesARM sType(@NativeType("VkStructureType") int value) { nsType(address(), value); return this; }
@@ -105,7 +101,6 @@ public class VkTensorFormatPropertiesARM extends Struct<VkTensorFormatProperties
     ) {
         sType(sType);
         pNext(pNext);
-
         return this;
     }
 
@@ -135,7 +130,7 @@ public class VkTensorFormatPropertiesARM extends Struct<VkTensorFormatProperties
 
     /** Returns a new {@code VkTensorFormatPropertiesARM} instance allocated with {@link BufferUtils}. */
     public static VkTensorFormatPropertiesARM create() {
-        ByteBuffer container = BufferUtils.createByteBuffer(SIZEOF);
+        var container = BufferUtils.createByteBuffer(SIZEOF);
         return new VkTensorFormatPropertiesARM(memAddress(container), container);
     }
 
@@ -173,7 +168,7 @@ public class VkTensorFormatPropertiesARM extends Struct<VkTensorFormatProperties
      * @param capacity the buffer capacity
      */
     public static VkTensorFormatPropertiesARM.Buffer create(int capacity) {
-        ByteBuffer container = __create(capacity, SIZEOF);
+        var container = __create(capacity, SIZEOF);
         return new Buffer(memAddress(container), container, -1, 0, capacity, capacity);
     }
 
@@ -232,13 +227,13 @@ public class VkTensorFormatPropertiesARM extends Struct<VkTensorFormatProperties
 
     // -----------------------------------
 
-    /** Unsafe version of {@link #sType}. */
+    /** Unsafe version of {@link #sType() sType}. */
     public static int nsType(long struct) { return memGetInt(struct + VkTensorFormatPropertiesARM.STYPE); }
-    /** Unsafe version of {@link #pNext}. */
+    /** Unsafe version of {@link #pNext() pNext}. */
     public static long npNext(long struct) { return memGetAddress(struct + VkTensorFormatPropertiesARM.PNEXT); }
-    /** Unsafe version of {@link #optimalTilingTensorFeatures}. */
+    /** Unsafe version of {@link #optimalTilingTensorFeatures() optimalTilingTensorFeatures}. */
     public static long noptimalTilingTensorFeatures(long struct) { return memGetLong(struct + VkTensorFormatPropertiesARM.OPTIMALTILINGTENSORFEATURES); }
-    /** Unsafe version of {@link #linearTilingTensorFeatures}. */
+    /** Unsafe version of {@link #linearTilingTensorFeatures() linearTilingTensorFeatures}. */
     public static long nlinearTilingTensorFeatures(long struct) { return memGetLong(struct + VkTensorFormatPropertiesARM.LINEARTILINGTENSORFEATURES); }
 
     /** Unsafe version of {@link #sType(int) sType}. */
@@ -290,17 +285,13 @@ public class VkTensorFormatPropertiesARM extends Struct<VkTensorFormatProperties
         }
 
         /** @return the value of the {@code sType} field. */
-        @NativeType("VkStructureType")
-        public int sType() { return VkTensorFormatPropertiesARM.nsType(address()); }
+        public @NativeType("VkStructureType") int sType() { return VkTensorFormatPropertiesARM.nsType(address()); }
         /** @return the value of the {@code pNext} field. */
-        @NativeType("void *")
-        public long pNext() { return VkTensorFormatPropertiesARM.npNext(address()); }
+        public @NativeType("void *") long pNext() { return VkTensorFormatPropertiesARM.npNext(address()); }
         /** @return the value of the {@code optimalTilingTensorFeatures} field. */
-        @NativeType("VkFormatFeatureFlags2")
-        public long optimalTilingTensorFeatures() { return VkTensorFormatPropertiesARM.noptimalTilingTensorFeatures(address()); }
+        public @NativeType("VkFormatFeatureFlags2") long optimalTilingTensorFeatures() { return VkTensorFormatPropertiesARM.noptimalTilingTensorFeatures(address()); }
         /** @return the value of the {@code linearTilingTensorFeatures} field. */
-        @NativeType("VkFormatFeatureFlags2")
-        public long linearTilingTensorFeatures() { return VkTensorFormatPropertiesARM.nlinearTilingTensorFeatures(address()); }
+        public @NativeType("VkFormatFeatureFlags2") long linearTilingTensorFeatures() { return VkTensorFormatPropertiesARM.nlinearTilingTensorFeatures(address()); }
 
         /** Sets the specified value to the {@code sType} field. */
         public VkTensorFormatPropertiesARM.Buffer sType(@NativeType("VkStructureType") int value) { VkTensorFormatPropertiesARM.nsType(address(), value); return this; }

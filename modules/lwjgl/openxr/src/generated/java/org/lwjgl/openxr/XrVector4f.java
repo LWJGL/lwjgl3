@@ -13,7 +13,6 @@ import org.lwjgl.*;
 import org.lwjgl.system.*;
 
 import static org.lwjgl.system.MemoryUtil.*;
-import static org.lwjgl.system.MemoryStack.*;
 
 /**
  * <pre>{@code
@@ -40,7 +39,7 @@ public class XrVector4f extends Struct<XrVector4f> implements NativeResource {
         W;
 
     static {
-        Layout layout = __struct(
+        var layout = __struct(
             __member(4),
             __member(4),
             __member(4),
@@ -72,7 +71,8 @@ public class XrVector4f extends Struct<XrVector4f> implements NativeResource {
      * <p>The created instance holds a strong reference to the container object.</p>
      */
     public XrVector4f(ByteBuffer container) {
-        super(memAddress(container), __checkContainer(container, SIZEOF));
+        __checkContainer(container, SIZEOF);
+        super(memAddress(container), container);
     }
 
     @Override
@@ -107,7 +107,6 @@ public class XrVector4f extends Struct<XrVector4f> implements NativeResource {
         y(y);
         z(z);
         w(w);
-
         return this;
     }
 
@@ -137,7 +136,7 @@ public class XrVector4f extends Struct<XrVector4f> implements NativeResource {
 
     /** Returns a new {@code XrVector4f} instance allocated with {@link BufferUtils}. */
     public static XrVector4f create() {
-        ByteBuffer container = BufferUtils.createByteBuffer(SIZEOF);
+        var container = BufferUtils.createByteBuffer(SIZEOF);
         return new XrVector4f(memAddress(container), container);
     }
 
@@ -175,7 +174,7 @@ public class XrVector4f extends Struct<XrVector4f> implements NativeResource {
      * @param capacity the buffer capacity
      */
     public static XrVector4f.Buffer create(int capacity) {
-        ByteBuffer container = __create(capacity, SIZEOF);
+        var container = __create(capacity, SIZEOF);
         return new Buffer(memAddress(container), container, -1, 0, capacity, capacity);
     }
 
@@ -234,13 +233,13 @@ public class XrVector4f extends Struct<XrVector4f> implements NativeResource {
 
     // -----------------------------------
 
-    /** Unsafe version of {@link #x}. */
+    /** Unsafe version of {@link #x() x}. */
     public static float nx(long struct) { return memGetFloat(struct + XrVector4f.X); }
-    /** Unsafe version of {@link #y}. */
+    /** Unsafe version of {@link #y() y}. */
     public static float ny(long struct) { return memGetFloat(struct + XrVector4f.Y); }
-    /** Unsafe version of {@link #z}. */
+    /** Unsafe version of {@link #z() z}. */
     public static float nz(long struct) { return memGetFloat(struct + XrVector4f.Z); }
-    /** Unsafe version of {@link #w}. */
+    /** Unsafe version of {@link #w() w}. */
     public static float nw(long struct) { return memGetFloat(struct + XrVector4f.W); }
 
     /** Unsafe version of {@link #x(float) x}. */

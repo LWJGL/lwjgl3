@@ -5,16 +5,17 @@
  */
 package org.lwjgl.opengl;
 
-import org.lwjgl.system.*;
-import java.util.Set;
+import java.lang.foreign.*;
+import java.util.*;
 
-import static org.lwjgl.system.APIUtil.*;
+import org.lwjgl.system.*;
+
 import static org.lwjgl.system.Checks.*;
 
 public final class WGLCapabilities {
 
     // WGL_AMD_gpu_association
-    public final long
+    public final MemorySegment
         wglGetGPUIDsAMD,
         wglGetGPUInfoAMD,
         wglGetContextGPUIDAMD,
@@ -26,27 +27,27 @@ public final class WGLCapabilities {
         wglBlitContextFramebufferAMD;
 
     // WGL_ARB_buffer_region
-    public final long
+    public final MemorySegment
         wglCreateBufferRegionARB,
         wglDeleteBufferRegionARB,
         wglSaveBufferRegionARB,
         wglRestoreBufferRegionARB;
 
     // WGL_ARB_create_context
-    public final long
+    public final MemorySegment
         wglCreateContextAttribsARB;
 
     // WGL_ARB_extensions_string
-    public final long
+    public final MemorySegment
         wglGetExtensionsStringARB;
 
     // WGL_ARB_make_current_read
-    public final long
+    public final MemorySegment
         wglMakeContextCurrentARB,
         wglGetCurrentReadDCARB;
 
     // WGL_ARB_pbuffer
-    public final long
+    public final MemorySegment
         wglCreatePbufferARB,
         wglGetPbufferDCARB,
         wglReleasePbufferDCARB,
@@ -54,36 +55,36 @@ public final class WGLCapabilities {
         wglQueryPbufferARB;
 
     // WGL_ARB_pixel_format
-    public final long
+    public final MemorySegment
         wglGetPixelFormatAttribivARB,
         wglGetPixelFormatAttribfvARB,
         wglChoosePixelFormatARB;
 
     // WGL_ARB_render_texture
-    public final long
+    public final MemorySegment
         wglBindTexImageARB,
         wglReleaseTexImageARB,
         wglSetPbufferAttribARB;
 
     // WGL_EXT_extensions_string
-    public final long
+    public final MemorySegment
         wglGetExtensionsStringEXT;
 
     // WGL_EXT_swap_control
-    public final long
+    public final MemorySegment
         wglSwapIntervalEXT,
         wglGetSwapIntervalEXT;
 
     // WGL_NV_copy_image
-    public final long
+    public final MemorySegment
         wglCopyImageSubDataNV;
 
     // WGL_NV_delay_before_swap
-    public final long
+    public final MemorySegment
         wglDelayBeforeSwapNV;
 
     // WGL_NV_DX_interop
-    public final long
+    public final MemorySegment
         wglDXSetResourceShareHandleNV,
         wglDXOpenDeviceNV,
         wglDXCloseDeviceNV,
@@ -94,7 +95,7 @@ public final class WGLCapabilities {
         wglDXUnlockObjectsNV;
 
     // WGL_NV_gpu_affinity
-    public final long
+    public final MemorySegment
         wglEnumGpusNV,
         wglEnumGpuDevicesNV,
         wglCreateAffinityDCNV,
@@ -102,7 +103,7 @@ public final class WGLCapabilities {
         wglDeleteDCNV;
 
     // WGL_NV_swap_group
-    public final long
+    public final MemorySegment
         wglJoinSwapGroupNV,
         wglBindSwapBarrierNV,
         wglQuerySwapGroupNV,
@@ -111,7 +112,7 @@ public final class WGLCapabilities {
         wglResetFrameCountNV;
 
     // WGL_NV_vertex_array_range
-    public final long
+    public final MemorySegment
         wglAllocateMemoryNV,
         wglFreeMemoryNV;
 
@@ -197,7 +198,8 @@ public final class WGLCapabilities {
     public final boolean WGL_NV_vertex_array_range;
 
     WGLCapabilities(FunctionProvider provider, Set<String> ext) {
-        long[] caps = new long[54];
+        var caps = new MemorySegment[54];
+        Arrays.fill(caps, MemorySegment.NULL);
 
         WGL_AMD_gpu_association = check_WGL_AMD_gpu_association(provider, caps, ext);
         WGL_ARB_buffer_region = check_WGL_ARB_buffer_region(provider, caps, ext);
@@ -296,20 +298,26 @@ public final class WGLCapabilities {
         wglFreeMemoryNV = caps[53];
     }
 
-    private static boolean check_WGL_AMD_gpu_association(FunctionProvider provider, long[] caps, Set<String> ext) {
+    private static boolean check_WGL_AMD_gpu_association(FunctionProvider provider, MemorySegment[] caps, Set<String> ext) {
         if (!ext.contains("WGL_AMD_gpu_association")) {
             return false;
         }
 
+        checkFunctions(provider, caps, new int[] {
+            8
+        },
+            "wglBlitContextFramebufferAMD"
+        );
+
         return checkFunctions(provider, caps, new int[] {
             0, 1, 2, 3, 4, 5, 6, 7
         },
-            "wglGetGPUIDsAMD", "wglGetGPUInfoAMD", "wglGetContextGPUIDAMD", "wglCreateAssociatedContextAMD", "wglCreateAssociatedContextAttribsAMD", 
+            "wglGetGPUIDsAMD", "wglGetGPUInfoAMD", "wglGetContextGPUIDAMD", "wglCreateAssociatedContextAMD", "wglCreateAssociatedContextAttribsAMD",
             "wglDeleteAssociatedContextAMD", "wglMakeAssociatedContextCurrentAMD", "wglGetCurrentAssociatedContextAMD"
         ) || reportMissing("WGL", "WGL_AMD_gpu_association");
     }
 
-    private static boolean check_WGL_ARB_buffer_region(FunctionProvider provider, long[] caps, Set<String> ext) {
+    private static boolean check_WGL_ARB_buffer_region(FunctionProvider provider, MemorySegment[] caps, Set<String> ext) {
         if (!ext.contains("WGL_ARB_buffer_region")) {
             return false;
         }
@@ -321,7 +329,7 @@ public final class WGLCapabilities {
         ) || reportMissing("WGL", "WGL_ARB_buffer_region");
     }
 
-    private static boolean check_WGL_ARB_create_context(FunctionProvider provider, long[] caps, Set<String> ext) {
+    private static boolean check_WGL_ARB_create_context(FunctionProvider provider, MemorySegment[] caps, Set<String> ext) {
         if (!ext.contains("WGL_ARB_create_context")) {
             return false;
         }
@@ -333,7 +341,7 @@ public final class WGLCapabilities {
         ) || reportMissing("WGL", "WGL_ARB_create_context");
     }
 
-    private static boolean check_WGL_ARB_extensions_string(FunctionProvider provider, long[] caps, Set<String> ext) {
+    private static boolean check_WGL_ARB_extensions_string(FunctionProvider provider, MemorySegment[] caps, Set<String> ext) {
         if (!ext.contains("WGL_ARB_extensions_string")) {
             return false;
         }
@@ -345,7 +353,7 @@ public final class WGLCapabilities {
         ) || reportMissing("WGL", "WGL_ARB_extensions_string");
     }
 
-    private static boolean check_WGL_ARB_make_current_read(FunctionProvider provider, long[] caps, Set<String> ext) {
+    private static boolean check_WGL_ARB_make_current_read(FunctionProvider provider, MemorySegment[] caps, Set<String> ext) {
         if (!ext.contains("WGL_ARB_make_current_read")) {
             return false;
         }
@@ -357,7 +365,7 @@ public final class WGLCapabilities {
         ) || reportMissing("WGL", "WGL_ARB_make_current_read");
     }
 
-    private static boolean check_WGL_ARB_pbuffer(FunctionProvider provider, long[] caps, Set<String> ext) {
+    private static boolean check_WGL_ARB_pbuffer(FunctionProvider provider, MemorySegment[] caps, Set<String> ext) {
         if (!ext.contains("WGL_ARB_pbuffer")) {
             return false;
         }
@@ -369,7 +377,7 @@ public final class WGLCapabilities {
         ) || reportMissing("WGL", "WGL_ARB_pbuffer");
     }
 
-    private static boolean check_WGL_ARB_pixel_format(FunctionProvider provider, long[] caps, Set<String> ext) {
+    private static boolean check_WGL_ARB_pixel_format(FunctionProvider provider, MemorySegment[] caps, Set<String> ext) {
         if (!ext.contains("WGL_ARB_pixel_format")) {
             return false;
         }
@@ -381,7 +389,7 @@ public final class WGLCapabilities {
         ) || reportMissing("WGL", "WGL_ARB_pixel_format");
     }
 
-    private static boolean check_WGL_ARB_render_texture(FunctionProvider provider, long[] caps, Set<String> ext) {
+    private static boolean check_WGL_ARB_render_texture(FunctionProvider provider, MemorySegment[] caps, Set<String> ext) {
         if (!ext.contains("WGL_ARB_render_texture")) {
             return false;
         }
@@ -393,7 +401,7 @@ public final class WGLCapabilities {
         ) || reportMissing("WGL", "WGL_ARB_render_texture");
     }
 
-    private static boolean check_WGL_EXT_extensions_string(FunctionProvider provider, long[] caps, Set<String> ext) {
+    private static boolean check_WGL_EXT_extensions_string(FunctionProvider provider, MemorySegment[] caps, Set<String> ext) {
         if (!ext.contains("WGL_EXT_extensions_string")) {
             return false;
         }
@@ -405,7 +413,7 @@ public final class WGLCapabilities {
         ) || reportMissing("WGL", "WGL_EXT_extensions_string");
     }
 
-    private static boolean check_WGL_EXT_swap_control(FunctionProvider provider, long[] caps, Set<String> ext) {
+    private static boolean check_WGL_EXT_swap_control(FunctionProvider provider, MemorySegment[] caps, Set<String> ext) {
         if (!ext.contains("WGL_EXT_swap_control")) {
             return false;
         }
@@ -417,7 +425,7 @@ public final class WGLCapabilities {
         ) || reportMissing("WGL", "WGL_EXT_swap_control");
     }
 
-    private static boolean check_WGL_NV_copy_image(FunctionProvider provider, long[] caps, Set<String> ext) {
+    private static boolean check_WGL_NV_copy_image(FunctionProvider provider, MemorySegment[] caps, Set<String> ext) {
         if (!ext.contains("WGL_NV_copy_image")) {
             return false;
         }
@@ -429,7 +437,7 @@ public final class WGLCapabilities {
         ) || reportMissing("WGL", "WGL_NV_copy_image");
     }
 
-    private static boolean check_WGL_NV_delay_before_swap(FunctionProvider provider, long[] caps, Set<String> ext) {
+    private static boolean check_WGL_NV_delay_before_swap(FunctionProvider provider, MemorySegment[] caps, Set<String> ext) {
         if (!ext.contains("WGL_NV_delay_before_swap")) {
             return false;
         }
@@ -441,7 +449,7 @@ public final class WGLCapabilities {
         ) || reportMissing("WGL", "WGL_NV_delay_before_swap");
     }
 
-    private static boolean check_WGL_NV_DX_interop(FunctionProvider provider, long[] caps, Set<String> ext) {
+    private static boolean check_WGL_NV_DX_interop(FunctionProvider provider, MemorySegment[] caps, Set<String> ext) {
         if (!ext.contains("WGL_NV_DX_interop")) {
             return false;
         }
@@ -449,12 +457,12 @@ public final class WGLCapabilities {
         return checkFunctions(provider, caps, new int[] {
             33, 34, 35, 36, 37, 38, 39, 40
         },
-            "wglDXSetResourceShareHandleNV", "wglDXOpenDeviceNV", "wglDXCloseDeviceNV", "wglDXRegisterObjectNV", "wglDXUnregisterObjectNV", 
+            "wglDXSetResourceShareHandleNV", "wglDXOpenDeviceNV", "wglDXCloseDeviceNV", "wglDXRegisterObjectNV", "wglDXUnregisterObjectNV",
             "wglDXObjectAccessNV", "wglDXLockObjectsNV", "wglDXUnlockObjectsNV"
         ) || reportMissing("WGL", "WGL_NV_DX_interop");
     }
 
-    private static boolean check_WGL_NV_gpu_affinity(FunctionProvider provider, long[] caps, Set<String> ext) {
+    private static boolean check_WGL_NV_gpu_affinity(FunctionProvider provider, MemorySegment[] caps, Set<String> ext) {
         if (!ext.contains("WGL_NV_gpu_affinity")) {
             return false;
         }
@@ -466,7 +474,7 @@ public final class WGLCapabilities {
         ) || reportMissing("WGL", "WGL_NV_gpu_affinity");
     }
 
-    private static boolean check_WGL_NV_swap_group(FunctionProvider provider, long[] caps, Set<String> ext) {
+    private static boolean check_WGL_NV_swap_group(FunctionProvider provider, MemorySegment[] caps, Set<String> ext) {
         if (!ext.contains("WGL_NV_swap_group")) {
             return false;
         }
@@ -478,7 +486,7 @@ public final class WGLCapabilities {
         ) || reportMissing("WGL", "WGL_NV_swap_group");
     }
 
-    private static boolean check_WGL_NV_vertex_array_range(FunctionProvider provider, long[] caps, Set<String> ext) {
+    private static boolean check_WGL_NV_vertex_array_range(FunctionProvider provider, MemorySegment[] caps, Set<String> ext) {
         if (!ext.contains("WGL_NV_vertex_array_range")) {
             return false;
         }

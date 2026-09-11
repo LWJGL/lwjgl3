@@ -14,7 +14,6 @@ import org.lwjgl.system.*;
 
 import static org.lwjgl.system.Checks.*;
 import static org.lwjgl.system.MemoryUtil.*;
-import static org.lwjgl.system.MemoryStack.*;
 
 /**
  * <pre>{@code
@@ -51,7 +50,7 @@ public class XrCameraImageDataRawBufferBD extends Struct<XrCameraImageDataRawBuf
         BUFFER;
 
     static {
-        Layout layout = __struct(
+        var layout = __struct(
             __member(4),
             __member(POINTER_SIZE),
             __member(4),
@@ -93,39 +92,31 @@ public class XrCameraImageDataRawBufferBD extends Struct<XrCameraImageDataRawBuf
      * <p>The created instance holds a strong reference to the container object.</p>
      */
     public XrCameraImageDataRawBufferBD(ByteBuffer container) {
-        super(memAddress(container), __checkContainer(container, SIZEOF));
+        __checkContainer(container, SIZEOF);
+        super(memAddress(container), container);
     }
 
     @Override
     public int sizeof() { return SIZEOF; }
 
     /** @return the value of the {@code type} field. */
-    @NativeType("XrStructureType")
-    public int type() { return ntype(address()); }
+    public @NativeType("XrStructureType") int type() { return ntype(address()); }
     /** @return the value of the {@code next} field. */
-    @NativeType("void *")
-    public long next() { return nnext(address()); }
+    public @NativeType("void *") long next() { return nnext(address()); }
     /** @return the value of the {@code width} field. */
-    @NativeType("uint32_t")
-    public int width() { return nwidth(address()); }
+    public @NativeType("uint32_t") int width() { return nwidth(address()); }
     /** @return the value of the {@code height} field. */
-    @NativeType("uint32_t")
-    public int height() { return nheight(address()); }
+    public @NativeType("uint32_t") int height() { return nheight(address()); }
     /** @return the value of the {@code stride} field. */
-    @NativeType("uint32_t")
-    public int stride() { return nstride(address()); }
+    public @NativeType("uint32_t") int stride() { return nstride(address()); }
     /** @return the value of the {@code bytesPerPixel} field. */
-    @NativeType("uint32_t")
-    public int bytesPerPixel() { return nbytesPerPixel(address()); }
+    public @NativeType("uint32_t") int bytesPerPixel() { return nbytesPerPixel(address()); }
     /** @return the value of the {@code pixelStride} field. */
-    @NativeType("uint32_t")
-    public int pixelStride() { return npixelStride(address()); }
+    public @NativeType("uint32_t") int pixelStride() { return npixelStride(address()); }
     /** @return the value of the {@code bufferSize} field. */
-    @NativeType("uint32_t")
-    public int bufferSize() { return nbufferSize(address()); }
+    public @NativeType("uint32_t") int bufferSize() { return nbufferSize(address()); }
     /** @return a {@link ByteBuffer} view of the data pointed to by the {@code buffer} field. */
-    @NativeType("uint8_t *")
-    public ByteBuffer buffer() { return nbuffer(address()); }
+    public @NativeType("uint8_t *") ByteBuffer buffer() { return nbuffer(address()); }
 
     /** Sets the specified value to the {@code type} field. */
     public XrCameraImageDataRawBufferBD type(@NativeType("XrStructureType") int value) { ntype(address(), value); return this; }
@@ -165,7 +156,6 @@ public class XrCameraImageDataRawBufferBD extends Struct<XrCameraImageDataRawBuf
         bytesPerPixel(bytesPerPixel);
         pixelStride(pixelStride);
         buffer(buffer);
-
         return this;
     }
 
@@ -195,7 +185,7 @@ public class XrCameraImageDataRawBufferBD extends Struct<XrCameraImageDataRawBuf
 
     /** Returns a new {@code XrCameraImageDataRawBufferBD} instance allocated with {@link BufferUtils}. */
     public static XrCameraImageDataRawBufferBD create() {
-        ByteBuffer container = BufferUtils.createByteBuffer(SIZEOF);
+        var container = BufferUtils.createByteBuffer(SIZEOF);
         return new XrCameraImageDataRawBufferBD(memAddress(container), container);
     }
 
@@ -238,7 +228,7 @@ public class XrCameraImageDataRawBufferBD extends Struct<XrCameraImageDataRawBuf
      * @param capacity the buffer capacity
      */
     public static XrCameraImageDataRawBufferBD.Buffer create(int capacity) {
-        ByteBuffer container = __create(capacity, SIZEOF);
+        var container = __create(capacity, SIZEOF);
         return new Buffer(memAddress(container), container, -1, 0, capacity, capacity);
     }
 
@@ -302,21 +292,21 @@ public class XrCameraImageDataRawBufferBD extends Struct<XrCameraImageDataRawBuf
 
     // -----------------------------------
 
-    /** Unsafe version of {@link #type}. */
+    /** Unsafe version of {@link #type() type}. */
     public static int ntype(long struct) { return memGetInt(struct + XrCameraImageDataRawBufferBD.TYPE); }
-    /** Unsafe version of {@link #next}. */
+    /** Unsafe version of {@link #next() next}. */
     public static long nnext(long struct) { return memGetAddress(struct + XrCameraImageDataRawBufferBD.NEXT); }
-    /** Unsafe version of {@link #width}. */
+    /** Unsafe version of {@link #width() width}. */
     public static int nwidth(long struct) { return memGetInt(struct + XrCameraImageDataRawBufferBD.WIDTH); }
-    /** Unsafe version of {@link #height}. */
+    /** Unsafe version of {@link #height() height}. */
     public static int nheight(long struct) { return memGetInt(struct + XrCameraImageDataRawBufferBD.HEIGHT); }
-    /** Unsafe version of {@link #stride}. */
+    /** Unsafe version of {@link #stride() stride}. */
     public static int nstride(long struct) { return memGetInt(struct + XrCameraImageDataRawBufferBD.STRIDE); }
-    /** Unsafe version of {@link #bytesPerPixel}. */
+    /** Unsafe version of {@link #bytesPerPixel() bytesPerPixel}. */
     public static int nbytesPerPixel(long struct) { return memGetInt(struct + XrCameraImageDataRawBufferBD.BYTESPERPIXEL); }
-    /** Unsafe version of {@link #pixelStride}. */
+    /** Unsafe version of {@link #pixelStride() pixelStride}. */
     public static int npixelStride(long struct) { return memGetInt(struct + XrCameraImageDataRawBufferBD.PIXELSTRIDE); }
-    /** Unsafe version of {@link #bufferSize}. */
+    /** Unsafe version of {@link #bufferSize() bufferSize}. */
     public static int nbufferSize(long struct) { return memGetInt(struct + XrCameraImageDataRawBufferBD.BUFFERSIZE); }
     /** Unsafe version of {@link #buffer() buffer}. */
     public static ByteBuffer nbuffer(long struct) { return memByteBuffer(memGetAddress(struct + XrCameraImageDataRawBufferBD.BUFFER), nbufferSize(struct)); }
@@ -338,7 +328,10 @@ public class XrCameraImageDataRawBufferBD extends Struct<XrCameraImageDataRawBuf
     /** Sets the specified value to the {@code bufferSize} field of the specified {@code struct}. */
     public static void nbufferSize(long struct, int value) { memPutInt(struct + XrCameraImageDataRawBufferBD.BUFFERSIZE, value); }
     /** Unsafe version of {@link #buffer(ByteBuffer) buffer}. */
-    public static void nbuffer(long struct, ByteBuffer value) { memPutAddress(struct + XrCameraImageDataRawBufferBD.BUFFER, memAddress(value)); nbufferSize(struct, value.remaining()); }
+    public static void nbuffer(long struct, ByteBuffer value) {
+        memPutAddress(struct + XrCameraImageDataRawBufferBD.BUFFER, memAddress(value));
+        nbufferSize(struct, value.remaining());
+    }
 
     /**
      * Validates pointer members that should not be {@code NULL}.
@@ -393,32 +386,23 @@ public class XrCameraImageDataRawBufferBD extends Struct<XrCameraImageDataRawBuf
         }
 
         /** @return the value of the {@code type} field. */
-        @NativeType("XrStructureType")
-        public int type() { return XrCameraImageDataRawBufferBD.ntype(address()); }
+        public @NativeType("XrStructureType") int type() { return XrCameraImageDataRawBufferBD.ntype(address()); }
         /** @return the value of the {@code next} field. */
-        @NativeType("void *")
-        public long next() { return XrCameraImageDataRawBufferBD.nnext(address()); }
+        public @NativeType("void *") long next() { return XrCameraImageDataRawBufferBD.nnext(address()); }
         /** @return the value of the {@code width} field. */
-        @NativeType("uint32_t")
-        public int width() { return XrCameraImageDataRawBufferBD.nwidth(address()); }
+        public @NativeType("uint32_t") int width() { return XrCameraImageDataRawBufferBD.nwidth(address()); }
         /** @return the value of the {@code height} field. */
-        @NativeType("uint32_t")
-        public int height() { return XrCameraImageDataRawBufferBD.nheight(address()); }
+        public @NativeType("uint32_t") int height() { return XrCameraImageDataRawBufferBD.nheight(address()); }
         /** @return the value of the {@code stride} field. */
-        @NativeType("uint32_t")
-        public int stride() { return XrCameraImageDataRawBufferBD.nstride(address()); }
+        public @NativeType("uint32_t") int stride() { return XrCameraImageDataRawBufferBD.nstride(address()); }
         /** @return the value of the {@code bytesPerPixel} field. */
-        @NativeType("uint32_t")
-        public int bytesPerPixel() { return XrCameraImageDataRawBufferBD.nbytesPerPixel(address()); }
+        public @NativeType("uint32_t") int bytesPerPixel() { return XrCameraImageDataRawBufferBD.nbytesPerPixel(address()); }
         /** @return the value of the {@code pixelStride} field. */
-        @NativeType("uint32_t")
-        public int pixelStride() { return XrCameraImageDataRawBufferBD.npixelStride(address()); }
+        public @NativeType("uint32_t") int pixelStride() { return XrCameraImageDataRawBufferBD.npixelStride(address()); }
         /** @return the value of the {@code bufferSize} field. */
-        @NativeType("uint32_t")
-        public int bufferSize() { return XrCameraImageDataRawBufferBD.nbufferSize(address()); }
+        public @NativeType("uint32_t") int bufferSize() { return XrCameraImageDataRawBufferBD.nbufferSize(address()); }
         /** @return a {@link ByteBuffer} view of the data pointed to by the {@code buffer} field. */
-        @NativeType("uint8_t *")
-        public ByteBuffer buffer() { return XrCameraImageDataRawBufferBD.nbuffer(address()); }
+        public @NativeType("uint8_t *") ByteBuffer buffer() { return XrCameraImageDataRawBufferBD.nbuffer(address()); }
 
         /** Sets the specified value to the {@code type} field. */
         public XrCameraImageDataRawBufferBD.Buffer type(@NativeType("XrStructureType") int value) { XrCameraImageDataRawBufferBD.ntype(address(), value); return this; }

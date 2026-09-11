@@ -13,7 +13,6 @@ import org.lwjgl.*;
 import org.lwjgl.system.*;
 
 import static org.lwjgl.system.MemoryUtil.*;
-import static org.lwjgl.system.MemoryStack.*;
 
 /**
  * <pre>{@code
@@ -42,7 +41,7 @@ public class XrSystemHandTrackingMeshPropertiesMSFT extends Struct<XrSystemHandT
         MAXHANDMESHVERTEXCOUNT;
 
     static {
-        Layout layout = __struct(
+        var layout = __struct(
             __member(4),
             __member(POINTER_SIZE),
             __member(4),
@@ -76,27 +75,23 @@ public class XrSystemHandTrackingMeshPropertiesMSFT extends Struct<XrSystemHandT
      * <p>The created instance holds a strong reference to the container object.</p>
      */
     public XrSystemHandTrackingMeshPropertiesMSFT(ByteBuffer container) {
-        super(memAddress(container), __checkContainer(container, SIZEOF));
+        __checkContainer(container, SIZEOF);
+        super(memAddress(container), container);
     }
 
     @Override
     public int sizeof() { return SIZEOF; }
 
     /** @return the value of the {@code type} field. */
-    @NativeType("XrStructureType")
-    public int type() { return ntype(address()); }
+    public @NativeType("XrStructureType") int type() { return ntype(address()); }
     /** @return the value of the {@code next} field. */
-    @NativeType("void *")
-    public long next() { return nnext(address()); }
+    public @NativeType("void *") long next() { return nnext(address()); }
     /** @return the value of the {@code supportsHandTrackingMesh} field. */
-    @NativeType("XrBool32")
-    public boolean supportsHandTrackingMesh() { return nsupportsHandTrackingMesh(address()) != 0; }
+    public @NativeType("XrBool32") boolean supportsHandTrackingMesh() { return nsupportsHandTrackingMesh(address()) != 0; }
     /** @return the value of the {@code maxHandMeshIndexCount} field. */
-    @NativeType("uint32_t")
-    public int maxHandMeshIndexCount() { return nmaxHandMeshIndexCount(address()); }
+    public @NativeType("uint32_t") int maxHandMeshIndexCount() { return nmaxHandMeshIndexCount(address()); }
     /** @return the value of the {@code maxHandMeshVertexCount} field. */
-    @NativeType("uint32_t")
-    public int maxHandMeshVertexCount() { return nmaxHandMeshVertexCount(address()); }
+    public @NativeType("uint32_t") int maxHandMeshVertexCount() { return nmaxHandMeshVertexCount(address()); }
 
     /** Sets the specified value to the {@code type} field. */
     public XrSystemHandTrackingMeshPropertiesMSFT type(@NativeType("XrStructureType") int value) { ntype(address(), value); return this; }
@@ -112,7 +107,6 @@ public class XrSystemHandTrackingMeshPropertiesMSFT extends Struct<XrSystemHandT
     ) {
         type(type);
         next(next);
-
         return this;
     }
 
@@ -142,7 +136,7 @@ public class XrSystemHandTrackingMeshPropertiesMSFT extends Struct<XrSystemHandT
 
     /** Returns a new {@code XrSystemHandTrackingMeshPropertiesMSFT} instance allocated with {@link BufferUtils}. */
     public static XrSystemHandTrackingMeshPropertiesMSFT create() {
-        ByteBuffer container = BufferUtils.createByteBuffer(SIZEOF);
+        var container = BufferUtils.createByteBuffer(SIZEOF);
         return new XrSystemHandTrackingMeshPropertiesMSFT(memAddress(container), container);
     }
 
@@ -180,7 +174,7 @@ public class XrSystemHandTrackingMeshPropertiesMSFT extends Struct<XrSystemHandT
      * @param capacity the buffer capacity
      */
     public static XrSystemHandTrackingMeshPropertiesMSFT.Buffer create(int capacity) {
-        ByteBuffer container = __create(capacity, SIZEOF);
+        var container = __create(capacity, SIZEOF);
         return new Buffer(memAddress(container), container, -1, 0, capacity, capacity);
     }
 
@@ -239,15 +233,15 @@ public class XrSystemHandTrackingMeshPropertiesMSFT extends Struct<XrSystemHandT
 
     // -----------------------------------
 
-    /** Unsafe version of {@link #type}. */
+    /** Unsafe version of {@link #type() type}. */
     public static int ntype(long struct) { return memGetInt(struct + XrSystemHandTrackingMeshPropertiesMSFT.TYPE); }
-    /** Unsafe version of {@link #next}. */
+    /** Unsafe version of {@link #next() next}. */
     public static long nnext(long struct) { return memGetAddress(struct + XrSystemHandTrackingMeshPropertiesMSFT.NEXT); }
-    /** Unsafe version of {@link #supportsHandTrackingMesh}. */
+    /** Unsafe version of {@link #supportsHandTrackingMesh() supportsHandTrackingMesh}. */
     public static int nsupportsHandTrackingMesh(long struct) { return memGetInt(struct + XrSystemHandTrackingMeshPropertiesMSFT.SUPPORTSHANDTRACKINGMESH); }
-    /** Unsafe version of {@link #maxHandMeshIndexCount}. */
+    /** Unsafe version of {@link #maxHandMeshIndexCount() maxHandMeshIndexCount}. */
     public static int nmaxHandMeshIndexCount(long struct) { return memGetInt(struct + XrSystemHandTrackingMeshPropertiesMSFT.MAXHANDMESHINDEXCOUNT); }
-    /** Unsafe version of {@link #maxHandMeshVertexCount}. */
+    /** Unsafe version of {@link #maxHandMeshVertexCount() maxHandMeshVertexCount}. */
     public static int nmaxHandMeshVertexCount(long struct) { return memGetInt(struct + XrSystemHandTrackingMeshPropertiesMSFT.MAXHANDMESHVERTEXCOUNT); }
 
     /** Unsafe version of {@link #type(int) type}. */
@@ -299,20 +293,15 @@ public class XrSystemHandTrackingMeshPropertiesMSFT extends Struct<XrSystemHandT
         }
 
         /** @return the value of the {@code type} field. */
-        @NativeType("XrStructureType")
-        public int type() { return XrSystemHandTrackingMeshPropertiesMSFT.ntype(address()); }
+        public @NativeType("XrStructureType") int type() { return XrSystemHandTrackingMeshPropertiesMSFT.ntype(address()); }
         /** @return the value of the {@code next} field. */
-        @NativeType("void *")
-        public long next() { return XrSystemHandTrackingMeshPropertiesMSFT.nnext(address()); }
+        public @NativeType("void *") long next() { return XrSystemHandTrackingMeshPropertiesMSFT.nnext(address()); }
         /** @return the value of the {@code supportsHandTrackingMesh} field. */
-        @NativeType("XrBool32")
-        public boolean supportsHandTrackingMesh() { return XrSystemHandTrackingMeshPropertiesMSFT.nsupportsHandTrackingMesh(address()) != 0; }
+        public @NativeType("XrBool32") boolean supportsHandTrackingMesh() { return XrSystemHandTrackingMeshPropertiesMSFT.nsupportsHandTrackingMesh(address()) != 0; }
         /** @return the value of the {@code maxHandMeshIndexCount} field. */
-        @NativeType("uint32_t")
-        public int maxHandMeshIndexCount() { return XrSystemHandTrackingMeshPropertiesMSFT.nmaxHandMeshIndexCount(address()); }
+        public @NativeType("uint32_t") int maxHandMeshIndexCount() { return XrSystemHandTrackingMeshPropertiesMSFT.nmaxHandMeshIndexCount(address()); }
         /** @return the value of the {@code maxHandMeshVertexCount} field. */
-        @NativeType("uint32_t")
-        public int maxHandMeshVertexCount() { return XrSystemHandTrackingMeshPropertiesMSFT.nmaxHandMeshVertexCount(address()); }
+        public @NativeType("uint32_t") int maxHandMeshVertexCount() { return XrSystemHandTrackingMeshPropertiesMSFT.nmaxHandMeshVertexCount(address()); }
 
         /** Sets the specified value to the {@code type} field. */
         public XrSystemHandTrackingMeshPropertiesMSFT.Buffer type(@NativeType("XrStructureType") int value) { XrSystemHandTrackingMeshPropertiesMSFT.ntype(address(), value); return this; }

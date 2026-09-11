@@ -13,14 +13,13 @@ import org.lwjgl.*;
 import org.lwjgl.system.*;
 
 import static org.lwjgl.system.MemoryUtil.*;
-import static org.lwjgl.system.MemoryStack.*;
 
 /**
  * <pre><code>
  * struct nk_text_edit {
  *     {@link NkClipboard struct nk_clipboard} clip;
  *     {@link NkStr struct nk_str} string;
- *     {@link NkPluginFilterI nk_plugin_filter} filter;
+ *     {@link NkPluginFilter nk_plugin_filter} filter;
  *     {@link NkVec2 struct nk_vec2} scrollbar;
  *     int cursor;
  *     int select_start;
@@ -66,11 +65,11 @@ public class NkTextEdit extends Struct<NkTextEdit> implements NativeResource {
     static {
         NkClipboard.createSafe(NULL);
         NkStr.createSafe(NULL);
-        java.util.Objects.requireNonNull(NkPluginFilterI.DESCRIPTOR);
+        java.util.Objects.requireNonNull(NkPluginFilter.$);
         NkVec2.createSafe(NULL);
         NkTextUndoState.createSafe(NULL);
 
-        Layout layout = __struct(
+        var layout = __struct(
             __member(NkClipboard.SIZEOF, NkClipboard.ALIGNOF),
             __member(NkStr.SIZEOF, NkStr.ALIGNOF),
             __member(POINTER_SIZE),
@@ -125,24 +124,21 @@ public class NkTextEdit extends Struct<NkTextEdit> implements NativeResource {
      * <p>The created instance holds a strong reference to the container object.</p>
      */
     public NkTextEdit(ByteBuffer container) {
-        super(memAddress(container), __checkContainer(container, SIZEOF));
+        __checkContainer(container, SIZEOF);
+        super(memAddress(container), container);
     }
 
     @Override
     public int sizeof() { return SIZEOF; }
 
     /** @return a {@link NkClipboard} view of the {@code clip} field. */
-    @NativeType("struct nk_clipboard")
-    public NkClipboard clip() { return nclip(address()); }
+    public @NativeType("struct nk_clipboard") NkClipboard clip() { return nclip(address()); }
     /** @return a {@link NkStr} view of the {@code string} field. */
-    @NativeType("struct nk_str")
-    public NkStr string() { return nstring(address()); }
+    public @NativeType("struct nk_str") NkStr string() { return nstring(address()); }
     /** @return the value of the {@code filter} field. */
-    @NativeType("nk_plugin_filter")
-    public @Nullable NkPluginFilter filter() { return nfilter(address()); }
+    public @Nullable @NativeType("nk_plugin_filter") NkPluginFilter filter() { return nfilter(address()); }
     /** @return a {@link NkVec2} view of the {@code scrollbar} field. */
-    @NativeType("struct nk_vec2")
-    public NkVec2 scrollbar() { return nscrollbar(address()); }
+    public @NativeType("struct nk_vec2") NkVec2 scrollbar() { return nscrollbar(address()); }
     /** @return the value of the {@code cursor} field. */
     public int cursor() { return ncursor(address()); }
     /** @return the value of the {@code select_start} field. */
@@ -150,28 +146,21 @@ public class NkTextEdit extends Struct<NkTextEdit> implements NativeResource {
     /** @return the value of the {@code select_end} field. */
     public int select_end() { return nselect_end(address()); }
     /** @return the value of the {@code mode} field. */
-    @NativeType("unsigned char")
-    public byte mode() { return nmode(address()); }
+    public @NativeType("unsigned char") byte mode() { return nmode(address()); }
     /** @return the value of the {@code cursor_at_end_of_line} field. */
-    @NativeType("bool")
-    public boolean cursor_at_end_of_line() { return ncursor_at_end_of_line(address()); }
+    public @NativeType("bool") boolean cursor_at_end_of_line() { return ncursor_at_end_of_line(address()); }
     /** @return the value of the {@code initialized} field. */
-    @NativeType("bool")
-    public boolean initialized() { return ninitialized(address()); }
+    public @NativeType("bool") boolean initialized() { return ninitialized(address()); }
     /** @return the value of the {@code has_preferred_x} field. */
-    @NativeType("bool")
-    public boolean has_preferred_x() { return nhas_preferred_x(address()); }
+    public @NativeType("bool") boolean has_preferred_x() { return nhas_preferred_x(address()); }
     /** @return the value of the {@code single_line} field. */
-    @NativeType("bool")
-    public boolean single_line() { return nsingle_line(address()); }
+    public @NativeType("bool") boolean single_line() { return nsingle_line(address()); }
     /** @return the value of the {@code active} field. */
-    @NativeType("bool")
-    public boolean active() { return nactive(address()); }
+    public @NativeType("bool") boolean active() { return nactive(address()); }
     /** @return the value of the {@code preferred_x} field. */
     public float preferred_x() { return npreferred_x(address()); }
     /** @return a {@link NkTextUndoState} view of the {@code undo} field. */
-    @NativeType("struct nk_text_undo_state")
-    public NkTextUndoState undo() { return nundo(address()); }
+    public @NativeType("struct nk_text_undo_state") NkTextUndoState undo() { return nundo(address()); }
 
     // -----------------------------------
 
@@ -187,7 +176,7 @@ public class NkTextEdit extends Struct<NkTextEdit> implements NativeResource {
 
     /** Returns a new {@code NkTextEdit} instance allocated with {@link BufferUtils}. */
     public static NkTextEdit create() {
-        ByteBuffer container = BufferUtils.createByteBuffer(SIZEOF);
+        var container = BufferUtils.createByteBuffer(SIZEOF);
         return new NkTextEdit(memAddress(container), container);
     }
 
@@ -225,7 +214,7 @@ public class NkTextEdit extends Struct<NkTextEdit> implements NativeResource {
      * @param capacity the buffer capacity
      */
     public static NkTextEdit.Buffer create(int capacity) {
-        ByteBuffer container = __create(capacity, SIZEOF);
+        var container = __create(capacity, SIZEOF);
         return new Buffer(memAddress(container), container, -1, 0, capacity, capacity);
     }
 
@@ -284,35 +273,35 @@ public class NkTextEdit extends Struct<NkTextEdit> implements NativeResource {
 
     // -----------------------------------
 
-    /** Unsafe version of {@link #clip}. */
+    /** Unsafe version of {@link #clip() clip}. */
     public static NkClipboard nclip(long struct) { return NkClipboard.create(struct + NkTextEdit.CLIP); }
-    /** Unsafe version of {@link #string}. */
+    /** Unsafe version of {@link #string() string}. */
     public static NkStr nstring(long struct) { return NkStr.create(struct + NkTextEdit.STRING); }
-    /** Unsafe version of {@link #filter}. */
+    /** Unsafe version of {@link #filter() filter}. */
     public static @Nullable NkPluginFilter nfilter(long struct) { return NkPluginFilter.createSafe(memGetAddress(struct + NkTextEdit.FILTER)); }
-    /** Unsafe version of {@link #scrollbar}. */
+    /** Unsafe version of {@link #scrollbar() scrollbar}. */
     public static NkVec2 nscrollbar(long struct) { return NkVec2.create(struct + NkTextEdit.SCROLLBAR); }
-    /** Unsafe version of {@link #cursor}. */
+    /** Unsafe version of {@link #cursor() cursor}. */
     public static int ncursor(long struct) { return memGetInt(struct + NkTextEdit.CURSOR); }
-    /** Unsafe version of {@link #select_start}. */
+    /** Unsafe version of {@link #select_start() select_start}. */
     public static int nselect_start(long struct) { return memGetInt(struct + NkTextEdit.SELECT_START); }
-    /** Unsafe version of {@link #select_end}. */
+    /** Unsafe version of {@link #select_end() select_end}. */
     public static int nselect_end(long struct) { return memGetInt(struct + NkTextEdit.SELECT_END); }
-    /** Unsafe version of {@link #mode}. */
+    /** Unsafe version of {@link #mode() mode}. */
     public static byte nmode(long struct) { return memGetByte(struct + NkTextEdit.MODE); }
-    /** Unsafe version of {@link #cursor_at_end_of_line}. */
+    /** Unsafe version of {@link #cursor_at_end_of_line() cursor_at_end_of_line}. */
     public static boolean ncursor_at_end_of_line(long struct) { return memGetByte(struct + NkTextEdit.CURSOR_AT_END_OF_LINE) != 0; }
-    /** Unsafe version of {@link #initialized}. */
+    /** Unsafe version of {@link #initialized() initialized}. */
     public static boolean ninitialized(long struct) { return memGetByte(struct + NkTextEdit.INITIALIZED) != 0; }
-    /** Unsafe version of {@link #has_preferred_x}. */
+    /** Unsafe version of {@link #has_preferred_x() has_preferred_x}. */
     public static boolean nhas_preferred_x(long struct) { return memGetByte(struct + NkTextEdit.HAS_PREFERRED_X) != 0; }
-    /** Unsafe version of {@link #single_line}. */
+    /** Unsafe version of {@link #single_line() single_line}. */
     public static boolean nsingle_line(long struct) { return memGetByte(struct + NkTextEdit.SINGLE_LINE) != 0; }
-    /** Unsafe version of {@link #active}. */
+    /** Unsafe version of {@link #active() active}. */
     public static boolean nactive(long struct) { return memGetByte(struct + NkTextEdit.ACTIVE) != 0; }
-    /** Unsafe version of {@link #preferred_x}. */
+    /** Unsafe version of {@link #preferred_x() preferred_x}. */
     public static float npreferred_x(long struct) { return memGetFloat(struct + NkTextEdit.PREFERRED_X); }
-    /** Unsafe version of {@link #undo}. */
+    /** Unsafe version of {@link #undo() undo}. */
     public static NkTextUndoState nundo(long struct) { return NkTextUndoState.create(struct + NkTextEdit.UNDO); }
 
     // -----------------------------------
@@ -359,17 +348,13 @@ public class NkTextEdit extends Struct<NkTextEdit> implements NativeResource {
         }
 
         /** @return a {@link NkClipboard} view of the {@code clip} field. */
-        @NativeType("struct nk_clipboard")
-        public NkClipboard clip() { return NkTextEdit.nclip(address()); }
+        public @NativeType("struct nk_clipboard") NkClipboard clip() { return NkTextEdit.nclip(address()); }
         /** @return a {@link NkStr} view of the {@code string} field. */
-        @NativeType("struct nk_str")
-        public NkStr string() { return NkTextEdit.nstring(address()); }
+        public @NativeType("struct nk_str") NkStr string() { return NkTextEdit.nstring(address()); }
         /** @return the value of the {@code filter} field. */
-        @NativeType("nk_plugin_filter")
-        public @Nullable NkPluginFilter filter() { return NkTextEdit.nfilter(address()); }
+        public @Nullable @NativeType("nk_plugin_filter") NkPluginFilter filter() { return NkTextEdit.nfilter(address()); }
         /** @return a {@link NkVec2} view of the {@code scrollbar} field. */
-        @NativeType("struct nk_vec2")
-        public NkVec2 scrollbar() { return NkTextEdit.nscrollbar(address()); }
+        public @NativeType("struct nk_vec2") NkVec2 scrollbar() { return NkTextEdit.nscrollbar(address()); }
         /** @return the value of the {@code cursor} field. */
         public int cursor() { return NkTextEdit.ncursor(address()); }
         /** @return the value of the {@code select_start} field. */
@@ -377,28 +362,21 @@ public class NkTextEdit extends Struct<NkTextEdit> implements NativeResource {
         /** @return the value of the {@code select_end} field. */
         public int select_end() { return NkTextEdit.nselect_end(address()); }
         /** @return the value of the {@code mode} field. */
-        @NativeType("unsigned char")
-        public byte mode() { return NkTextEdit.nmode(address()); }
+        public @NativeType("unsigned char") byte mode() { return NkTextEdit.nmode(address()); }
         /** @return the value of the {@code cursor_at_end_of_line} field. */
-        @NativeType("bool")
-        public boolean cursor_at_end_of_line() { return NkTextEdit.ncursor_at_end_of_line(address()); }
+        public @NativeType("bool") boolean cursor_at_end_of_line() { return NkTextEdit.ncursor_at_end_of_line(address()); }
         /** @return the value of the {@code initialized} field. */
-        @NativeType("bool")
-        public boolean initialized() { return NkTextEdit.ninitialized(address()); }
+        public @NativeType("bool") boolean initialized() { return NkTextEdit.ninitialized(address()); }
         /** @return the value of the {@code has_preferred_x} field. */
-        @NativeType("bool")
-        public boolean has_preferred_x() { return NkTextEdit.nhas_preferred_x(address()); }
+        public @NativeType("bool") boolean has_preferred_x() { return NkTextEdit.nhas_preferred_x(address()); }
         /** @return the value of the {@code single_line} field. */
-        @NativeType("bool")
-        public boolean single_line() { return NkTextEdit.nsingle_line(address()); }
+        public @NativeType("bool") boolean single_line() { return NkTextEdit.nsingle_line(address()); }
         /** @return the value of the {@code active} field. */
-        @NativeType("bool")
-        public boolean active() { return NkTextEdit.nactive(address()); }
+        public @NativeType("bool") boolean active() { return NkTextEdit.nactive(address()); }
         /** @return the value of the {@code preferred_x} field. */
         public float preferred_x() { return NkTextEdit.npreferred_x(address()); }
         /** @return a {@link NkTextUndoState} view of the {@code undo} field. */
-        @NativeType("struct nk_text_undo_state")
-        public NkTextUndoState undo() { return NkTextEdit.nundo(address()); }
+        public @NativeType("struct nk_text_undo_state") NkTextUndoState undo() { return NkTextEdit.nundo(address()); }
 
     }
 

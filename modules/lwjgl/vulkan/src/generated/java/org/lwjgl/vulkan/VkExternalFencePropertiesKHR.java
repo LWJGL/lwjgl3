@@ -13,7 +13,6 @@ import org.lwjgl.*;
 import org.lwjgl.system.*;
 
 import static org.lwjgl.system.MemoryUtil.*;
-import static org.lwjgl.system.MemoryStack.*;
 
 /**
  * <pre>{@code
@@ -64,7 +63,6 @@ public class VkExternalFencePropertiesKHR extends VkExternalFenceProperties {
     ) {
         sType(sType);
         pNext(pNext);
-
         return this;
     }
 
@@ -94,7 +92,7 @@ public class VkExternalFencePropertiesKHR extends VkExternalFenceProperties {
 
     /** Returns a new {@code VkExternalFencePropertiesKHR} instance allocated with {@link BufferUtils}. */
     public static VkExternalFencePropertiesKHR create() {
-        ByteBuffer container = BufferUtils.createByteBuffer(SIZEOF);
+        var container = BufferUtils.createByteBuffer(SIZEOF);
         return new VkExternalFencePropertiesKHR(memAddress(container), container);
     }
 
@@ -132,7 +130,7 @@ public class VkExternalFencePropertiesKHR extends VkExternalFenceProperties {
      * @param capacity the buffer capacity
      */
     public static VkExternalFencePropertiesKHR.Buffer create(int capacity) {
-        ByteBuffer container = __create(capacity, SIZEOF);
+        var container = __create(capacity, SIZEOF);
         return new Buffer(memAddress(container), container, -1, 0, capacity, capacity);
     }
 

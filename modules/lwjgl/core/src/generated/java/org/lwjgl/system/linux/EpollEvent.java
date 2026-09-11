@@ -13,7 +13,6 @@ import org.lwjgl.*;
 import org.lwjgl.system.*;
 
 import static org.lwjgl.system.MemoryUtil.*;
-import static org.lwjgl.system.MemoryStack.*;
 
 /**
  * <pre><code>
@@ -39,7 +38,8 @@ public class EpollEvent extends Struct<EpollEvent> implements NativeResource {
     static {
         EpollData.createSafe(NULL);
 
-        Layout layout = __struct(
+        var layout = __struct(
+            Platform.getArchitecture() == Platform.Architecture.X64 ? 1 : DEFAULT_PACK_ALIGNMENT, DEFAULT_ALIGN_AS,
             __member(4),
             __member(EpollData.SIZEOF, EpollData.ALIGNOF)
         );
@@ -67,18 +67,17 @@ public class EpollEvent extends Struct<EpollEvent> implements NativeResource {
      * <p>The created instance holds a strong reference to the container object.</p>
      */
     public EpollEvent(ByteBuffer container) {
-        super(memAddress(container), __checkContainer(container, SIZEOF));
+        __checkContainer(container, SIZEOF);
+        super(memAddress(container), container);
     }
 
     @Override
     public int sizeof() { return SIZEOF; }
 
     /** @return the value of the {@code events} field. */
-    @NativeType("uint32_t")
-    public int events() { return nevents(address()); }
+    public @NativeType("uint32_t") int events() { return nevents(address()); }
     /** @return a {@link EpollData} view of the {@code data} field. */
-    @NativeType("epoll_data_t")
-    public EpollData data() { return ndata(address()); }
+    public @NativeType("epoll_data_t") EpollData data() { return ndata(address()); }
 
     /** Sets the specified value to the {@code events} field. */
     public EpollEvent events(@NativeType("uint32_t") int value) { nevents(address(), value); return this; }
@@ -94,7 +93,6 @@ public class EpollEvent extends Struct<EpollEvent> implements NativeResource {
     ) {
         events(events);
         data(data);
-
         return this;
     }
 
@@ -124,7 +122,7 @@ public class EpollEvent extends Struct<EpollEvent> implements NativeResource {
 
     /** Returns a new {@code EpollEvent} instance allocated with {@link BufferUtils}. */
     public static EpollEvent create() {
-        ByteBuffer container = BufferUtils.createByteBuffer(SIZEOF);
+        var container = BufferUtils.createByteBuffer(SIZEOF);
         return new EpollEvent(memAddress(container), container);
     }
 
@@ -162,7 +160,7 @@ public class EpollEvent extends Struct<EpollEvent> implements NativeResource {
      * @param capacity the buffer capacity
      */
     public static EpollEvent.Buffer create(int capacity) {
-        ByteBuffer container = __create(capacity, SIZEOF);
+        var container = __create(capacity, SIZEOF);
         return new Buffer(memAddress(container), container, -1, 0, capacity, capacity);
     }
 
@@ -221,9 +219,9 @@ public class EpollEvent extends Struct<EpollEvent> implements NativeResource {
 
     // -----------------------------------
 
-    /** Unsafe version of {@link #events}. */
+    /** Unsafe version of {@link #events() events}. */
     public static int nevents(long struct) { return memGetInt(struct + EpollEvent.EVENTS); }
-    /** Unsafe version of {@link #data}. */
+    /** Unsafe version of {@link #data() data}. */
     public static EpollData ndata(long struct) { return EpollData.create(struct + EpollEvent.DATA); }
 
     /** Unsafe version of {@link #events(int) events}. */
@@ -275,11 +273,9 @@ public class EpollEvent extends Struct<EpollEvent> implements NativeResource {
         }
 
         /** @return the value of the {@code events} field. */
-        @NativeType("uint32_t")
-        public int events() { return EpollEvent.nevents(address()); }
+        public @NativeType("uint32_t") int events() { return EpollEvent.nevents(address()); }
         /** @return a {@link EpollData} view of the {@code data} field. */
-        @NativeType("epoll_data_t")
-        public EpollData data() { return EpollEvent.ndata(address()); }
+        public @NativeType("epoll_data_t") EpollData data() { return EpollEvent.ndata(address()); }
 
         /** Sets the specified value to the {@code events} field. */
         public EpollEvent.Buffer events(@NativeType("uint32_t") int value) { EpollEvent.nevents(address(), value); return this; }

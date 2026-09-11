@@ -13,7 +13,6 @@ import org.lwjgl.*;
 import org.lwjgl.system.*;
 
 import static org.lwjgl.system.MemoryUtil.*;
-import static org.lwjgl.system.MemoryStack.*;
 
 /**
  * <pre><code>
@@ -42,7 +41,7 @@ public class XrGeospatialPoseANDROID extends Struct<XrGeospatialPoseANDROID> imp
     static {
         XrQuaternionf.createSafe(NULL);
 
-        Layout layout = __struct(
+        var layout = __struct(
             __member(XrQuaternionf.SIZEOF, XrQuaternionf.ALIGNOF),
             __member(8),
             __member(8),
@@ -74,7 +73,8 @@ public class XrGeospatialPoseANDROID extends Struct<XrGeospatialPoseANDROID> imp
      * <p>The created instance holds a strong reference to the container object.</p>
      */
     public XrGeospatialPoseANDROID(ByteBuffer container) {
-        super(memAddress(container), __checkContainer(container, SIZEOF));
+        __checkContainer(container, SIZEOF);
+        super(memAddress(container), container);
     }
 
     @Override
@@ -111,7 +111,6 @@ public class XrGeospatialPoseANDROID extends Struct<XrGeospatialPoseANDROID> imp
         latitude(latitude);
         longitude(longitude);
         altitude(altitude);
-
         return this;
     }
 
@@ -141,7 +140,7 @@ public class XrGeospatialPoseANDROID extends Struct<XrGeospatialPoseANDROID> imp
 
     /** Returns a new {@code XrGeospatialPoseANDROID} instance allocated with {@link BufferUtils}. */
     public static XrGeospatialPoseANDROID create() {
-        ByteBuffer container = BufferUtils.createByteBuffer(SIZEOF);
+        var container = BufferUtils.createByteBuffer(SIZEOF);
         return new XrGeospatialPoseANDROID(memAddress(container), container);
     }
 
@@ -179,7 +178,7 @@ public class XrGeospatialPoseANDROID extends Struct<XrGeospatialPoseANDROID> imp
      * @param capacity the buffer capacity
      */
     public static XrGeospatialPoseANDROID.Buffer create(int capacity) {
-        ByteBuffer container = __create(capacity, SIZEOF);
+        var container = __create(capacity, SIZEOF);
         return new Buffer(memAddress(container), container, -1, 0, capacity, capacity);
     }
 
@@ -238,13 +237,13 @@ public class XrGeospatialPoseANDROID extends Struct<XrGeospatialPoseANDROID> imp
 
     // -----------------------------------
 
-    /** Unsafe version of {@link #eastUpSouthOrientation}. */
+    /** Unsafe version of {@link #eastUpSouthOrientation() eastUpSouthOrientation}. */
     public static XrQuaternionf neastUpSouthOrientation(long struct) { return XrQuaternionf.create(struct + XrGeospatialPoseANDROID.EASTUPSOUTHORIENTATION); }
-    /** Unsafe version of {@link #latitude}. */
+    /** Unsafe version of {@link #latitude() latitude}. */
     public static double nlatitude(long struct) { return memGetDouble(struct + XrGeospatialPoseANDROID.LATITUDE); }
-    /** Unsafe version of {@link #longitude}. */
+    /** Unsafe version of {@link #longitude() longitude}. */
     public static double nlongitude(long struct) { return memGetDouble(struct + XrGeospatialPoseANDROID.LONGITUDE); }
-    /** Unsafe version of {@link #altitude}. */
+    /** Unsafe version of {@link #altitude() altitude}. */
     public static double naltitude(long struct) { return memGetDouble(struct + XrGeospatialPoseANDROID.ALTITUDE); }
 
     /** Unsafe version of {@link #eastUpSouthOrientation(XrQuaternionf) eastUpSouthOrientation}. */

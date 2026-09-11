@@ -8,41 +8,31 @@ package org.lwjgl.stb;
 import org.jspecify.annotations.*;
 
 import org.lwjgl.system.*;
+import org.lwjgl.system.ffm.*;
 
 import static org.lwjgl.system.MemoryUtil.*;
+import static org.lwjgl.system.ffm.FFM.*;
 
 /** Callback function: {@link #invoke stbir__kernel_callback *} */
-public abstract class STBIRKernelCallback extends Callback implements STBIRKernelCallbackI {
+@FunctionalInterface
+@NativeType("stbir__kernel_callback *")
+public interface STBIRKernelCallback extends Callback {
 
-    /**
-     * Creates a {@code STBIRKernelCallback} instance from the specified function pointer.
-     *
-     * @return the new {@code STBIRKernelCallback}
-     */
-    public static STBIRKernelCallback create(long functionPointer) { return create(Callback.get(functionPointer), functionPointer); }
+    UpcallBinder<STBIRKernelCallback> $ = ffmUpcall(STBIRKernelCallback.class, STB.LazyInit.BINDER_CONFIG);
+
+    @Override
+    default UpcallBinder<STBIRKernelCallback> binder() { return $; }
+
+    /** Creates a {@code STBIRKernelCallback} instance from the specified function pointer. */
+    static STBIRKernelCallback create(long functionPointer) { return $.container(Upcalls.get(functionPointer), functionPointer); }
 
     /** Like {@link #create(long) create}, but returns {@code null} if {@code functionPointer} is {@code NULL}. */
-    public static @Nullable STBIRKernelCallback createSafe(long functionPointer) { return functionPointer == NULL ? null : create(functionPointer); }
+    static @Nullable STBIRKernelCallback createSafe(long functionPointer) { return functionPointer == NULL ? null : create(functionPointer); }
 
-    /** Creates a {@code STBIRKernelCallback} instance that delegates to the specified {@code STBIRKernelCallbackI} instance. */
-    public static STBIRKernelCallback create(STBIRKernelCallbackI instance) { return create(instance, instance.address()); }
+    /** Creates a {@code STBIRKernelCallback} instance that delegates to the specified callback. */
+    static STBIRKernelCallback create(STBIRKernelCallback instance) { return $.container(instance, instance.address()); }
 
-    private static STBIRKernelCallback create(STBIRKernelCallbackI instance, long functionPointer) {
-        return instance instanceof STBIRKernelCallback
-            ? (STBIRKernelCallback)instance
-            : new STBIRKernelCallback(functionPointer) {
-                @Override public float invoke(float x, float scale, long user_data) {
-                    return instance.invoke(x, scale, user_data);
-                }
-            };
-    }
-
-    protected STBIRKernelCallback() {
-        super(DESCRIPTOR);
-    }
-
-    STBIRKernelCallback(long functionPointer) {
-        super(functionPointer);
-    }
+    /** {@code float (* stbir__kernel_callback *) (float x, float scale, void * user_data)} */
+    float invoke(float x, float scale, @FFMPointer @NativeType("void *") long user_data);
 
 }

@@ -5,12 +5,23 @@
  */
 package org.lwjgl.vulkan;
 
-import org.lwjgl.system.*;
+import java.lang.foreign.*;
 
-import static org.lwjgl.system.Checks.*;
-import static org.lwjgl.system.JNI.*;
+import org.lwjgl.system.*;
+import org.lwjgl.system.ffm.*;
+
+import static org.lwjgl.system.ffm.FFM.*;
 
 public class KHRBindMemory2 {
+
+    public static final Binding $ = ffmGenerate(Binding.class, VK.LIBRARY_CONFIG);
+
+    @FFMFunctionAddress
+    @FFMPrefix("vk")
+    public interface Binding {
+        int BindBufferMemory2KHR(MemorySegment __functionAddress, @FFMPointer long device, @FFMUnsigned int bindInfoCount, @FFMPointer long pBindInfos);
+        int BindImageMemory2KHR(MemorySegment __functionAddress, @FFMPointer long device, @FFMUnsigned int bindInfoCount, @FFMPointer long pBindInfos);
+    }
 
     public static final int VK_KHR_BIND_MEMORY_2_SPEC_VERSION = 1;
 
@@ -30,16 +41,12 @@ public class KHRBindMemory2 {
 
     /** {@code VkResult vkBindBufferMemory2KHR(VkDevice device, uint32_t bindInfoCount, VkBindBufferMemoryInfo const * pBindInfos)} */
     public static int nvkBindBufferMemory2KHR(VkDevice device, int bindInfoCount, long pBindInfos) {
-        long __functionAddress = device.getCapabilities().vkBindBufferMemory2KHR;
-        if (CHECKS) {
-            check(__functionAddress);
-        }
-        return callPPI(device.address(), bindInfoCount, pBindInfos, __functionAddress);
+        var __functionAddress = device.capabilities().vkBindBufferMemory2KHR;
+        return $.BindBufferMemory2KHR(__functionAddress, device.address(), bindInfoCount, pBindInfos);
     }
 
     /** {@code VkResult vkBindBufferMemory2KHR(VkDevice device, uint32_t bindInfoCount, VkBindBufferMemoryInfo const * pBindInfos)} */
-    @NativeType("VkResult")
-    public static int vkBindBufferMemory2KHR(VkDevice device, @NativeType("VkBindBufferMemoryInfo const *") VkBindBufferMemoryInfo.Buffer pBindInfos) {
+    public static @NativeType("VkResult") int vkBindBufferMemory2KHR(VkDevice device, @NativeType("VkBindBufferMemoryInfo const *") VkBindBufferMemoryInfo.Buffer pBindInfos) {
         return nvkBindBufferMemory2KHR(device, pBindInfos.remaining(), pBindInfos.address());
     }
 
@@ -47,16 +54,12 @@ public class KHRBindMemory2 {
 
     /** {@code VkResult vkBindImageMemory2KHR(VkDevice device, uint32_t bindInfoCount, VkBindImageMemoryInfo const * pBindInfos)} */
     public static int nvkBindImageMemory2KHR(VkDevice device, int bindInfoCount, long pBindInfos) {
-        long __functionAddress = device.getCapabilities().vkBindImageMemory2KHR;
-        if (CHECKS) {
-            check(__functionAddress);
-        }
-        return callPPI(device.address(), bindInfoCount, pBindInfos, __functionAddress);
+        var __functionAddress = device.capabilities().vkBindImageMemory2KHR;
+        return $.BindImageMemory2KHR(__functionAddress, device.address(), bindInfoCount, pBindInfos);
     }
 
     /** {@code VkResult vkBindImageMemory2KHR(VkDevice device, uint32_t bindInfoCount, VkBindImageMemoryInfo const * pBindInfos)} */
-    @NativeType("VkResult")
-    public static int vkBindImageMemory2KHR(VkDevice device, @NativeType("VkBindImageMemoryInfo const *") VkBindImageMemoryInfo.Buffer pBindInfos) {
+    public static @NativeType("VkResult") int vkBindImageMemory2KHR(VkDevice device, @NativeType("VkBindImageMemoryInfo const *") VkBindImageMemoryInfo.Buffer pBindInfos) {
         return nvkBindImageMemory2KHR(device, pBindInfos.remaining(), pBindInfos.address());
     }
 

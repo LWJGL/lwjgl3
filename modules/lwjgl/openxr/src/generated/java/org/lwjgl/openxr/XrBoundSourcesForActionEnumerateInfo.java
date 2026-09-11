@@ -14,7 +14,6 @@ import org.lwjgl.system.*;
 
 import static org.lwjgl.system.Checks.*;
 import static org.lwjgl.system.MemoryUtil.*;
-import static org.lwjgl.system.MemoryStack.*;
 
 /**
  * <pre>{@code
@@ -39,7 +38,7 @@ public class XrBoundSourcesForActionEnumerateInfo extends Struct<XrBoundSourcesF
         ACTION;
 
     static {
-        Layout layout = __struct(
+        var layout = __struct(
             __member(4),
             __member(POINTER_SIZE),
             __member(POINTER_SIZE)
@@ -69,21 +68,19 @@ public class XrBoundSourcesForActionEnumerateInfo extends Struct<XrBoundSourcesF
      * <p>The created instance holds a strong reference to the container object.</p>
      */
     public XrBoundSourcesForActionEnumerateInfo(ByteBuffer container) {
-        super(memAddress(container), __checkContainer(container, SIZEOF));
+        __checkContainer(container, SIZEOF);
+        super(memAddress(container), container);
     }
 
     @Override
     public int sizeof() { return SIZEOF; }
 
     /** @return the value of the {@code type} field. */
-    @NativeType("XrStructureType")
-    public int type() { return ntype(address()); }
+    public @NativeType("XrStructureType") int type() { return ntype(address()); }
     /** @return the value of the {@code next} field. */
-    @NativeType("void const *")
-    public long next() { return nnext(address()); }
+    public @NativeType("void const *") long next() { return nnext(address()); }
     /** @return the value of the {@code action} field. */
-    @NativeType("XrAction")
-    public long action() { return naction(address()); }
+    public @NativeType("XrAction") long action() { return naction(address()); }
 
     /** Sets the specified value to the {@code type} field. */
     public XrBoundSourcesForActionEnumerateInfo type(@NativeType("XrStructureType") int value) { ntype(address(), value); return this; }
@@ -103,7 +100,6 @@ public class XrBoundSourcesForActionEnumerateInfo extends Struct<XrBoundSourcesF
         type(type);
         next(next);
         action(action);
-
         return this;
     }
 
@@ -133,7 +129,7 @@ public class XrBoundSourcesForActionEnumerateInfo extends Struct<XrBoundSourcesF
 
     /** Returns a new {@code XrBoundSourcesForActionEnumerateInfo} instance allocated with {@link BufferUtils}. */
     public static XrBoundSourcesForActionEnumerateInfo create() {
-        ByteBuffer container = BufferUtils.createByteBuffer(SIZEOF);
+        var container = BufferUtils.createByteBuffer(SIZEOF);
         return new XrBoundSourcesForActionEnumerateInfo(memAddress(container), container);
     }
 
@@ -171,7 +167,7 @@ public class XrBoundSourcesForActionEnumerateInfo extends Struct<XrBoundSourcesF
      * @param capacity the buffer capacity
      */
     public static XrBoundSourcesForActionEnumerateInfo.Buffer create(int capacity) {
-        ByteBuffer container = __create(capacity, SIZEOF);
+        var container = __create(capacity, SIZEOF);
         return new Buffer(memAddress(container), container, -1, 0, capacity, capacity);
     }
 
@@ -230,11 +226,11 @@ public class XrBoundSourcesForActionEnumerateInfo extends Struct<XrBoundSourcesF
 
     // -----------------------------------
 
-    /** Unsafe version of {@link #type}. */
+    /** Unsafe version of {@link #type() type}. */
     public static int ntype(long struct) { return memGetInt(struct + XrBoundSourcesForActionEnumerateInfo.TYPE); }
-    /** Unsafe version of {@link #next}. */
+    /** Unsafe version of {@link #next() next}. */
     public static long nnext(long struct) { return memGetAddress(struct + XrBoundSourcesForActionEnumerateInfo.NEXT); }
-    /** Unsafe version of {@link #action}. */
+    /** Unsafe version of {@link #action() action}. */
     public static long naction(long struct) { return memGetAddress(struct + XrBoundSourcesForActionEnumerateInfo.ACTION); }
 
     /** Unsafe version of {@link #type(int) type}. */
@@ -297,14 +293,11 @@ public class XrBoundSourcesForActionEnumerateInfo extends Struct<XrBoundSourcesF
         }
 
         /** @return the value of the {@code type} field. */
-        @NativeType("XrStructureType")
-        public int type() { return XrBoundSourcesForActionEnumerateInfo.ntype(address()); }
+        public @NativeType("XrStructureType") int type() { return XrBoundSourcesForActionEnumerateInfo.ntype(address()); }
         /** @return the value of the {@code next} field. */
-        @NativeType("void const *")
-        public long next() { return XrBoundSourcesForActionEnumerateInfo.nnext(address()); }
+        public @NativeType("void const *") long next() { return XrBoundSourcesForActionEnumerateInfo.nnext(address()); }
         /** @return the value of the {@code action} field. */
-        @NativeType("XrAction")
-        public long action() { return XrBoundSourcesForActionEnumerateInfo.naction(address()); }
+        public @NativeType("XrAction") long action() { return XrBoundSourcesForActionEnumerateInfo.naction(address()); }
 
         /** Sets the specified value to the {@code type} field. */
         public XrBoundSourcesForActionEnumerateInfo.Buffer type(@NativeType("XrStructureType") int value) { XrBoundSourcesForActionEnumerateInfo.ntype(address(), value); return this; }

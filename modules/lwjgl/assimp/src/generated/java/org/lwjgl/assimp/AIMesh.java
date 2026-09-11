@@ -12,11 +12,9 @@ import java.nio.*;
 import org.lwjgl.*;
 import org.lwjgl.system.*;
 
+import static org.lwjgl.assimp.Assimp.*;
 import static org.lwjgl.system.Checks.*;
 import static org.lwjgl.system.MemoryUtil.*;
-import static org.lwjgl.system.MemoryStack.*;
-
-import static org.lwjgl.assimp.Assimp.*;
 
 /**
  * <pre><code>
@@ -38,7 +36,7 @@ import static org.lwjgl.assimp.Assimp.*;
  *     {@link AIString struct aiString} mName;
  *     unsigned int mNumAnimMeshes;
  *     {@link AIAnimMesh struct aiAnimMesh} ** mAnimMeshes;
- *     aiMorphingMethod mMethod;
+ *     enum aiMorphingMethod mMethod;
  *     {@link AIAABB struct aiAABB} mAABB;
  *     {@link AIString struct aiString} ** mTextureCoordsNames;
  * }</code></pre>
@@ -79,7 +77,7 @@ public class AIMesh extends Struct<AIMesh> implements NativeResource {
         AIString.createSafe(NULL);
         AIAABB.createSafe(NULL);
 
-        Layout layout = __struct(
+        var layout = __struct(
             __member(4),
             __member(4),
             __member(4),
@@ -143,81 +141,59 @@ public class AIMesh extends Struct<AIMesh> implements NativeResource {
      * <p>The created instance holds a strong reference to the container object.</p>
      */
     public AIMesh(ByteBuffer container) {
-        super(memAddress(container), __checkContainer(container, SIZEOF));
+        __checkContainer(container, SIZEOF);
+        super(memAddress(container), container);
     }
 
     @Override
     public int sizeof() { return SIZEOF; }
 
     /** @return the value of the {@code mPrimitiveTypes} field. */
-    @NativeType("unsigned int")
-    public int mPrimitiveTypes() { return nmPrimitiveTypes(address()); }
+    public @NativeType("unsigned int") int mPrimitiveTypes() { return nmPrimitiveTypes(address()); }
     /** @return the value of the {@code mNumVertices} field. */
-    @NativeType("unsigned int")
-    public int mNumVertices() { return nmNumVertices(address()); }
+    public @NativeType("unsigned int") int mNumVertices() { return nmNumVertices(address()); }
     /** @return the value of the {@code mNumFaces} field. */
-    @NativeType("unsigned int")
-    public int mNumFaces() { return nmNumFaces(address()); }
+    public @NativeType("unsigned int") int mNumFaces() { return nmNumFaces(address()); }
     /** @return a {@link AIVector3D.Buffer} view of the struct array pointed to by the {@code mVertices} field. */
-    @NativeType("struct aiVector3D *")
-    public AIVector3D.Buffer mVertices() { return nmVertices(address()); }
+    public @NativeType("struct aiVector3D *") AIVector3D.Buffer mVertices() { return nmVertices(address()); }
     /** @return a {@link AIVector3D.Buffer} view of the struct array pointed to by the {@code mNormals} field. */
-    @NativeType("struct aiVector3D *")
-    public AIVector3D.@Nullable Buffer mNormals() { return nmNormals(address()); }
+    public @NativeType("struct aiVector3D *") AIVector3D.@Nullable Buffer mNormals() { return nmNormals(address()); }
     /** @return a {@link AIVector3D.Buffer} view of the struct array pointed to by the {@code mTangents} field. */
-    @NativeType("struct aiVector3D *")
-    public AIVector3D.@Nullable Buffer mTangents() { return nmTangents(address()); }
+    public @NativeType("struct aiVector3D *") AIVector3D.@Nullable Buffer mTangents() { return nmTangents(address()); }
     /** @return a {@link AIVector3D.Buffer} view of the struct array pointed to by the {@code mBitangents} field. */
-    @NativeType("struct aiVector3D *")
-    public AIVector3D.@Nullable Buffer mBitangents() { return nmBitangents(address()); }
+    public @NativeType("struct aiVector3D *") AIVector3D.@Nullable Buffer mBitangents() { return nmBitangents(address()); }
     /** @return a {@link PointerBuffer} view of the {@code mColors} field. */
-    @NativeType("struct aiColor4D *[AI_MAX_NUMBER_OF_COLOR_SETS]")
-    public PointerBuffer mColors() { return nmColors(address()); }
+    public @NativeType("struct aiColor4D *[AI_MAX_NUMBER_OF_COLOR_SETS]") PointerBuffer mColors() { return nmColors(address()); }
     /** @return a {@link AIColor4D} view of the pointer at the specified index of the {@code mColors} field. */
-    @NativeType("struct aiColor4D *")
-    public AIColor4D.@Nullable Buffer mColors(int index) { return nmColors(address(), index); }
+    public @NativeType("struct aiColor4D *") AIColor4D.@Nullable Buffer mColors(int index) { return nmColors(address(), index); }
     /** @return a {@link PointerBuffer} view of the {@code mTextureCoords} field. */
-    @NativeType("struct aiVector3D *[AI_MAX_NUMBER_OF_TEXTURECOORDS]")
-    public PointerBuffer mTextureCoords() { return nmTextureCoords(address()); }
+    public @NativeType("struct aiVector3D *[AI_MAX_NUMBER_OF_TEXTURECOORDS]") PointerBuffer mTextureCoords() { return nmTextureCoords(address()); }
     /** @return a {@link AIVector3D} view of the pointer at the specified index of the {@code mTextureCoords} field. */
-    @NativeType("struct aiVector3D *")
-    public AIVector3D.@Nullable Buffer mTextureCoords(int index) { return nmTextureCoords(address(), index); }
+    public @NativeType("struct aiVector3D *") AIVector3D.@Nullable Buffer mTextureCoords(int index) { return nmTextureCoords(address(), index); }
     /** @return a {@link IntBuffer} view of the {@code mNumUVComponents} field. */
-    @NativeType("unsigned int[AI_MAX_NUMBER_OF_TEXTURECOORDS]")
-    public IntBuffer mNumUVComponents() { return nmNumUVComponents(address()); }
+    public @NativeType("unsigned int[AI_MAX_NUMBER_OF_TEXTURECOORDS]") IntBuffer mNumUVComponents() { return nmNumUVComponents(address()); }
     /** @return the value at the specified index of the {@code mNumUVComponents} field. */
-    @NativeType("unsigned int")
-    public int mNumUVComponents(int index) { return nmNumUVComponents(address(), index); }
+    public @NativeType("unsigned int") int mNumUVComponents(int index) { return nmNumUVComponents(address(), index); }
     /** @return a {@link AIFace.Buffer} view of the struct array pointed to by the {@code mFaces} field. */
-    @NativeType("struct aiFace *")
-    public AIFace.Buffer mFaces() { return nmFaces(address()); }
+    public @NativeType("struct aiFace *") AIFace.Buffer mFaces() { return nmFaces(address()); }
     /** @return the value of the {@code mNumBones} field. */
-    @NativeType("unsigned int")
-    public int mNumBones() { return nmNumBones(address()); }
+    public @NativeType("unsigned int") int mNumBones() { return nmNumBones(address()); }
     /** @return a {@link PointerBuffer} view of the data pointed to by the {@code mBones} field. */
-    @NativeType("struct aiBone **")
-    public @Nullable PointerBuffer mBones() { return nmBones(address()); }
+    public @Nullable @NativeType("struct aiBone **") PointerBuffer mBones() { return nmBones(address()); }
     /** @return the value of the {@code mMaterialIndex} field. */
-    @NativeType("unsigned int")
-    public int mMaterialIndex() { return nmMaterialIndex(address()); }
+    public @NativeType("unsigned int") int mMaterialIndex() { return nmMaterialIndex(address()); }
     /** @return a {@link AIString} view of the {@code mName} field. */
-    @NativeType("struct aiString")
-    public AIString mName() { return nmName(address()); }
+    public @NativeType("struct aiString") AIString mName() { return nmName(address()); }
     /** @return the value of the {@code mNumAnimMeshes} field. */
-    @NativeType("unsigned int")
-    public int mNumAnimMeshes() { return nmNumAnimMeshes(address()); }
+    public @NativeType("unsigned int") int mNumAnimMeshes() { return nmNumAnimMeshes(address()); }
     /** @return a {@link PointerBuffer} view of the data pointed to by the {@code mAnimMeshes} field. */
-    @NativeType("struct aiAnimMesh **")
-    public @Nullable PointerBuffer mAnimMeshes() { return nmAnimMeshes(address()); }
+    public @Nullable @NativeType("struct aiAnimMesh **") PointerBuffer mAnimMeshes() { return nmAnimMeshes(address()); }
     /** @return the value of the {@code mMethod} field. */
-    @NativeType("aiMorphingMethod")
-    public int mMethod() { return nmMethod(address()); }
+    public @NativeType("enum aiMorphingMethod") int mMethod() { return nmMethod(address()); }
     /** @return a {@link AIAABB} view of the {@code mAABB} field. */
-    @NativeType("struct aiAABB")
-    public AIAABB mAABB() { return nmAABB(address()); }
+    public @NativeType("struct aiAABB") AIAABB mAABB() { return nmAABB(address()); }
     /** @return a {@link PointerBuffer} view of the data pointed to by the {@code mTextureCoordsNames} field. */
-    @NativeType("struct aiString **")
-    public @Nullable PointerBuffer mTextureCoordsNames() { return nmTextureCoordsNames(address()); }
+    public @Nullable @NativeType("struct aiString **") PointerBuffer mTextureCoordsNames() { return nmTextureCoordsNames(address()); }
 
     /** Sets the specified value to the {@code mPrimitiveTypes} field. */
     public AIMesh mPrimitiveTypes(@NativeType("unsigned int") int value) { nmPrimitiveTypes(address(), value); return this; }
@@ -260,7 +236,7 @@ public class AIMesh extends Struct<AIMesh> implements NativeResource {
     /** Sets the address of the specified {@link PointerBuffer} to the {@code mAnimMeshes} field. */
     public AIMesh mAnimMeshes(@Nullable @NativeType("struct aiAnimMesh **") PointerBuffer value) { nmAnimMeshes(address(), value); return this; }
     /** Sets the specified value to the {@code mMethod} field. */
-    public AIMesh mMethod(@NativeType("aiMorphingMethod") int value) { nmMethod(address(), value); return this; }
+    public AIMesh mMethod(@NativeType("enum aiMorphingMethod") int value) { nmMethod(address(), value); return this; }
     /** Copies the specified {@link AIAABB} to the {@code mAABB} field. */
     public AIMesh mAABB(@NativeType("struct aiAABB") AIAABB value) { nmAABB(address(), value); return this; }
     /** Passes the {@code mAABB} field to the specified {@link java.util.function.Consumer Consumer}. */
@@ -305,7 +281,6 @@ public class AIMesh extends Struct<AIMesh> implements NativeResource {
         mMethod(mMethod);
         mAABB(mAABB);
         mTextureCoordsNames(mTextureCoordsNames);
-
         return this;
     }
 
@@ -335,7 +310,7 @@ public class AIMesh extends Struct<AIMesh> implements NativeResource {
 
     /** Returns a new {@code AIMesh} instance allocated with {@link BufferUtils}. */
     public static AIMesh create() {
-        ByteBuffer container = BufferUtils.createByteBuffer(SIZEOF);
+        var container = BufferUtils.createByteBuffer(SIZEOF);
         return new AIMesh(memAddress(container), container);
     }
 
@@ -373,7 +348,7 @@ public class AIMesh extends Struct<AIMesh> implements NativeResource {
      * @param capacity the buffer capacity
      */
     public static AIMesh.Buffer create(int capacity) {
-        ByteBuffer container = __create(capacity, SIZEOF);
+        var container = __create(capacity, SIZEOF);
         return new Buffer(memAddress(container), container, -1, 0, capacity, capacity);
     }
 
@@ -432,55 +407,49 @@ public class AIMesh extends Struct<AIMesh> implements NativeResource {
 
     // -----------------------------------
 
-    /** Unsafe version of {@link #mPrimitiveTypes}. */
+    /** Unsafe version of {@link #mPrimitiveTypes() mPrimitiveTypes}. */
     public static int nmPrimitiveTypes(long struct) { return memGetInt(struct + AIMesh.MPRIMITIVETYPES); }
-    /** Unsafe version of {@link #mNumVertices}. */
+    /** Unsafe version of {@link #mNumVertices() mNumVertices}. */
     public static int nmNumVertices(long struct) { return memGetInt(struct + AIMesh.MNUMVERTICES); }
-    /** Unsafe version of {@link #mNumFaces}. */
+    /** Unsafe version of {@link #mNumFaces() mNumFaces}. */
     public static int nmNumFaces(long struct) { return memGetInt(struct + AIMesh.MNUMFACES); }
-    /** Unsafe version of {@link #mVertices}. */
+    /** Unsafe version of {@link #mVertices() mVertices}. */
     public static AIVector3D.Buffer nmVertices(long struct) { return AIVector3D.create(memGetAddress(struct + AIMesh.MVERTICES), nmNumVertices(struct)); }
-    /** Unsafe version of {@link #mNormals}. */
+    /** Unsafe version of {@link #mNormals() mNormals}. */
     public static AIVector3D.@Nullable Buffer nmNormals(long struct) { return AIVector3D.createSafe(memGetAddress(struct + AIMesh.MNORMALS), nmNumVertices(struct)); }
-    /** Unsafe version of {@link #mTangents}. */
+    /** Unsafe version of {@link #mTangents() mTangents}. */
     public static AIVector3D.@Nullable Buffer nmTangents(long struct) { return AIVector3D.createSafe(memGetAddress(struct + AIMesh.MTANGENTS), nmNumVertices(struct)); }
-    /** Unsafe version of {@link #mBitangents}. */
+    /** Unsafe version of {@link #mBitangents() mBitangents}. */
     public static AIVector3D.@Nullable Buffer nmBitangents(long struct) { return AIVector3D.createSafe(memGetAddress(struct + AIMesh.MBITANGENTS), nmNumVertices(struct)); }
-    /** Unsafe version of {@link #mColors}. */
+    /** Unsafe version of {@link #mColors() mColors}. */
     public static PointerBuffer nmColors(long struct) { return memPointerBuffer(struct + AIMesh.MCOLORS, AI_MAX_NUMBER_OF_COLOR_SETS); }
     /** Unsafe version of {@link #mColors(int) mColors}. */
-    public static AIColor4D.@Nullable Buffer nmColors(long struct, int index) {
-        return AIColor4D.createSafe(memGetAddress(struct + AIMesh.MCOLORS + check(index, AI_MAX_NUMBER_OF_COLOR_SETS) * POINTER_SIZE), nmNumVertices(struct));
-    }
-    /** Unsafe version of {@link #mTextureCoords}. */
+    public static AIColor4D.@Nullable Buffer nmColors(long struct, int index) { return AIColor4D.createSafe(memGetAddress(struct + AIMesh.MCOLORS + check(index, AI_MAX_NUMBER_OF_COLOR_SETS) * POINTER_SIZE), nmNumVertices(struct)); }
+    /** Unsafe version of {@link #mTextureCoords() mTextureCoords}. */
     public static PointerBuffer nmTextureCoords(long struct) { return memPointerBuffer(struct + AIMesh.MTEXTURECOORDS, AI_MAX_NUMBER_OF_TEXTURECOORDS); }
     /** Unsafe version of {@link #mTextureCoords(int) mTextureCoords}. */
-    public static AIVector3D.@Nullable Buffer nmTextureCoords(long struct, int index) {
-        return AIVector3D.createSafe(memGetAddress(struct + AIMesh.MTEXTURECOORDS + check(index, AI_MAX_NUMBER_OF_TEXTURECOORDS) * POINTER_SIZE), nmNumVertices(struct));
-    }
-    /** Unsafe version of {@link #mNumUVComponents}. */
+    public static AIVector3D.@Nullable Buffer nmTextureCoords(long struct, int index) { return AIVector3D.createSafe(memGetAddress(struct + AIMesh.MTEXTURECOORDS + check(index, AI_MAX_NUMBER_OF_TEXTURECOORDS) * POINTER_SIZE), nmNumVertices(struct)); }
+    /** Unsafe version of {@link #mNumUVComponents() mNumUVComponents}. */
     public static IntBuffer nmNumUVComponents(long struct) { return memIntBuffer(struct + AIMesh.MNUMUVCOMPONENTS, AI_MAX_NUMBER_OF_TEXTURECOORDS); }
     /** Unsafe version of {@link #mNumUVComponents(int) mNumUVComponents}. */
-    public static int nmNumUVComponents(long struct, int index) {
-        return memGetInt(struct + AIMesh.MNUMUVCOMPONENTS + check(index, AI_MAX_NUMBER_OF_TEXTURECOORDS) * 4);
-    }
-    /** Unsafe version of {@link #mFaces}. */
+    public static int nmNumUVComponents(long struct, int index) { return memGetInt(struct + AIMesh.MNUMUVCOMPONENTS + check(index, AI_MAX_NUMBER_OF_TEXTURECOORDS) * 4); }
+    /** Unsafe version of {@link #mFaces() mFaces}. */
     public static AIFace.Buffer nmFaces(long struct) { return AIFace.create(memGetAddress(struct + AIMesh.MFACES), nmNumFaces(struct)); }
-    /** Unsafe version of {@link #mNumBones}. */
+    /** Unsafe version of {@link #mNumBones() mNumBones}. */
     public static int nmNumBones(long struct) { return memGetInt(struct + AIMesh.MNUMBONES); }
     /** Unsafe version of {@link #mBones() mBones}. */
     public static @Nullable PointerBuffer nmBones(long struct) { return memPointerBufferSafe(memGetAddress(struct + AIMesh.MBONES), nmNumBones(struct)); }
-    /** Unsafe version of {@link #mMaterialIndex}. */
+    /** Unsafe version of {@link #mMaterialIndex() mMaterialIndex}. */
     public static int nmMaterialIndex(long struct) { return memGetInt(struct + AIMesh.MMATERIALINDEX); }
-    /** Unsafe version of {@link #mName}. */
+    /** Unsafe version of {@link #mName() mName}. */
     public static AIString nmName(long struct) { return AIString.create(struct + AIMesh.MNAME); }
-    /** Unsafe version of {@link #mNumAnimMeshes}. */
+    /** Unsafe version of {@link #mNumAnimMeshes() mNumAnimMeshes}. */
     public static int nmNumAnimMeshes(long struct) { return memGetInt(struct + AIMesh.MNUMANIMMESHES); }
     /** Unsafe version of {@link #mAnimMeshes() mAnimMeshes}. */
     public static @Nullable PointerBuffer nmAnimMeshes(long struct) { return memPointerBufferSafe(memGetAddress(struct + AIMesh.MANIMMESHES), nmNumAnimMeshes(struct)); }
-    /** Unsafe version of {@link #mMethod}. */
+    /** Unsafe version of {@link #mMethod() mMethod}. */
     public static int nmMethod(long struct) { return memGetInt(struct + AIMesh.MMETHOD); }
-    /** Unsafe version of {@link #mAABB}. */
+    /** Unsafe version of {@link #mAABB() mAABB}. */
     public static AIAABB nmAABB(long struct) { return AIAABB.create(struct + AIMesh.MAABB); }
     /** Unsafe version of {@link #mTextureCoordsNames() mTextureCoordsNames}. */
     public static @Nullable PointerBuffer nmTextureCoordsNames(long struct) { return memPointerBufferSafe(memGetAddress(struct + AIMesh.MTEXTURECOORDSNAMES), AI_MAX_NUMBER_OF_TEXTURECOORDS); }
@@ -501,37 +470,43 @@ public class AIMesh extends Struct<AIMesh> implements NativeResource {
     public static void nmBitangents(long struct, AIVector3D.@Nullable Buffer value) { memPutAddress(struct + AIMesh.MBITANGENTS, memAddressSafe(value)); }
     /** Unsafe version of {@link #mColors(PointerBuffer) mColors}. */
     public static void nmColors(long struct, PointerBuffer value) {
-        if (CHECKS) { checkGT(value, AI_MAX_NUMBER_OF_COLOR_SETS); }
+        if (CHECKS) {
+            checkGT(value, AI_MAX_NUMBER_OF_COLOR_SETS);
+        }
         memCopy(memAddress(value), struct + AIMesh.MCOLORS, value.remaining() * POINTER_SIZE);
     }
     /** Unsafe version of {@link #mColors(int, AIColor4D.Buffer) mColors}. */
-    public static void nmColors(long struct, int index, AIColor4D.@Nullable Buffer value) {
-        memPutAddress(struct + AIMesh.MCOLORS + check(index, AI_MAX_NUMBER_OF_COLOR_SETS) * POINTER_SIZE, memAddressSafe(value));
-    }
+    public static void nmColors(long struct, int index, AIColor4D.@Nullable Buffer value) { memPutAddress(struct + AIMesh.MCOLORS + check(index, AI_MAX_NUMBER_OF_COLOR_SETS) * POINTER_SIZE, memAddressSafe(value)); }
     /** Unsafe version of {@link #mTextureCoords(PointerBuffer) mTextureCoords}. */
     public static void nmTextureCoords(long struct, PointerBuffer value) {
-        if (CHECKS) { checkGT(value, AI_MAX_NUMBER_OF_TEXTURECOORDS); }
+        if (CHECKS) {
+            checkGT(value, AI_MAX_NUMBER_OF_TEXTURECOORDS);
+        }
         memCopy(memAddress(value), struct + AIMesh.MTEXTURECOORDS, value.remaining() * POINTER_SIZE);
     }
     /** Unsafe version of {@link #mTextureCoords(int, AIVector3D.Buffer) mTextureCoords}. */
-    public static void nmTextureCoords(long struct, int index, AIVector3D.@Nullable Buffer value) {
-        memPutAddress(struct + AIMesh.MTEXTURECOORDS + check(index, AI_MAX_NUMBER_OF_TEXTURECOORDS) * POINTER_SIZE, memAddressSafe(value));
-    }
+    public static void nmTextureCoords(long struct, int index, AIVector3D.@Nullable Buffer value) { memPutAddress(struct + AIMesh.MTEXTURECOORDS + check(index, AI_MAX_NUMBER_OF_TEXTURECOORDS) * POINTER_SIZE, memAddressSafe(value)); }
     /** Unsafe version of {@link #mNumUVComponents(IntBuffer) mNumUVComponents}. */
     public static void nmNumUVComponents(long struct, IntBuffer value) {
-        if (CHECKS) { checkGT(value, AI_MAX_NUMBER_OF_TEXTURECOORDS); }
+        if (CHECKS) {
+            checkGT(value, AI_MAX_NUMBER_OF_TEXTURECOORDS);
+        }
         memCopy(memAddress(value), struct + AIMesh.MNUMUVCOMPONENTS, value.remaining() * 4);
     }
     /** Unsafe version of {@link #mNumUVComponents(int, int) mNumUVComponents}. */
-    public static void nmNumUVComponents(long struct, int index, int value) {
-        memPutInt(struct + AIMesh.MNUMUVCOMPONENTS + check(index, AI_MAX_NUMBER_OF_TEXTURECOORDS) * 4, value);
-    }
+    public static void nmNumUVComponents(long struct, int index, int value) { memPutInt(struct + AIMesh.MNUMUVCOMPONENTS + check(index, AI_MAX_NUMBER_OF_TEXTURECOORDS) * 4, value); }
     /** Unsafe version of {@link #mFaces(AIFace.Buffer) mFaces}. */
-    public static void nmFaces(long struct, AIFace.Buffer value) { memPutAddress(struct + AIMesh.MFACES, value.address()); nmNumFaces(struct, value.remaining()); }
+    public static void nmFaces(long struct, AIFace.Buffer value) {
+        memPutAddress(struct + AIMesh.MFACES, value.address());
+        nmNumFaces(struct, value.remaining());
+    }
     /** Sets the specified value to the {@code mNumBones} field of the specified {@code struct}. */
     public static void nmNumBones(long struct, int value) { memPutInt(struct + AIMesh.MNUMBONES, value); }
     /** Unsafe version of {@link #mBones(PointerBuffer) mBones}. */
-    public static void nmBones(long struct, @Nullable PointerBuffer value) { memPutAddress(struct + AIMesh.MBONES, memAddressSafe(value)); nmNumBones(struct, value == null ? 0 : value.remaining()); }
+    public static void nmBones(long struct, @Nullable PointerBuffer value) {
+        memPutAddress(struct + AIMesh.MBONES, memAddressSafe(value));
+        nmNumBones(struct, value == null ? 0 : value.remaining());
+    }
     /** Unsafe version of {@link #mMaterialIndex(int) mMaterialIndex}. */
     public static void nmMaterialIndex(long struct, int value) { memPutInt(struct + AIMesh.MMATERIALINDEX, value); }
     /** Unsafe version of {@link #mName(AIString) mName}. */
@@ -539,7 +514,10 @@ public class AIMesh extends Struct<AIMesh> implements NativeResource {
     /** Sets the specified value to the {@code mNumAnimMeshes} field of the specified {@code struct}. */
     public static void nmNumAnimMeshes(long struct, int value) { memPutInt(struct + AIMesh.MNUMANIMMESHES, value); }
     /** Unsafe version of {@link #mAnimMeshes(PointerBuffer) mAnimMeshes}. */
-    public static void nmAnimMeshes(long struct, @Nullable PointerBuffer value) { memPutAddress(struct + AIMesh.MANIMMESHES, memAddressSafe(value)); nmNumAnimMeshes(struct, value == null ? 0 : value.remaining()); }
+    public static void nmAnimMeshes(long struct, @Nullable PointerBuffer value) {
+        memPutAddress(struct + AIMesh.MANIMMESHES, memAddressSafe(value));
+        nmNumAnimMeshes(struct, value == null ? 0 : value.remaining());
+    }
     /** Unsafe version of {@link #mMethod(int) mMethod}. */
     public static void nmMethod(long struct, int value) { memPutInt(struct + AIMesh.MMETHOD, value); }
     /** Unsafe version of {@link #mAABB(AIAABB) mAABB}. */
@@ -555,7 +533,7 @@ public class AIMesh extends Struct<AIMesh> implements NativeResource {
     public static void validate(long struct) {
         int mNumFaces = nmNumFaces(struct);
         check(memGetAddress(struct + AIMesh.MVERTICES));
-        long mFaces = memGetAddress(struct + AIMesh.MFACES);
+        var mFaces = memGetAddress(struct + AIMesh.MFACES);
         check(mFaces);
         validate(mFaces, mNumFaces, AIFace.SIZEOF, AIFace::validate);
         if (nmNumBones(struct) != 0) {
@@ -610,74 +588,51 @@ public class AIMesh extends Struct<AIMesh> implements NativeResource {
         }
 
         /** @return the value of the {@code mPrimitiveTypes} field. */
-        @NativeType("unsigned int")
-        public int mPrimitiveTypes() { return AIMesh.nmPrimitiveTypes(address()); }
+        public @NativeType("unsigned int") int mPrimitiveTypes() { return AIMesh.nmPrimitiveTypes(address()); }
         /** @return the value of the {@code mNumVertices} field. */
-        @NativeType("unsigned int")
-        public int mNumVertices() { return AIMesh.nmNumVertices(address()); }
+        public @NativeType("unsigned int") int mNumVertices() { return AIMesh.nmNumVertices(address()); }
         /** @return the value of the {@code mNumFaces} field. */
-        @NativeType("unsigned int")
-        public int mNumFaces() { return AIMesh.nmNumFaces(address()); }
+        public @NativeType("unsigned int") int mNumFaces() { return AIMesh.nmNumFaces(address()); }
         /** @return a {@link AIVector3D.Buffer} view of the struct array pointed to by the {@code mVertices} field. */
-        @NativeType("struct aiVector3D *")
-        public AIVector3D.Buffer mVertices() { return AIMesh.nmVertices(address()); }
+        public @NativeType("struct aiVector3D *") AIVector3D.Buffer mVertices() { return AIMesh.nmVertices(address()); }
         /** @return a {@link AIVector3D.Buffer} view of the struct array pointed to by the {@code mNormals} field. */
-        @NativeType("struct aiVector3D *")
-        public AIVector3D.@Nullable Buffer mNormals() { return AIMesh.nmNormals(address()); }
+        public @NativeType("struct aiVector3D *") AIVector3D.@Nullable Buffer mNormals() { return AIMesh.nmNormals(address()); }
         /** @return a {@link AIVector3D.Buffer} view of the struct array pointed to by the {@code mTangents} field. */
-        @NativeType("struct aiVector3D *")
-        public AIVector3D.@Nullable Buffer mTangents() { return AIMesh.nmTangents(address()); }
+        public @NativeType("struct aiVector3D *") AIVector3D.@Nullable Buffer mTangents() { return AIMesh.nmTangents(address()); }
         /** @return a {@link AIVector3D.Buffer} view of the struct array pointed to by the {@code mBitangents} field. */
-        @NativeType("struct aiVector3D *")
-        public AIVector3D.@Nullable Buffer mBitangents() { return AIMesh.nmBitangents(address()); }
+        public @NativeType("struct aiVector3D *") AIVector3D.@Nullable Buffer mBitangents() { return AIMesh.nmBitangents(address()); }
         /** @return a {@link PointerBuffer} view of the {@code mColors} field. */
-        @NativeType("struct aiColor4D *[AI_MAX_NUMBER_OF_COLOR_SETS]")
-        public PointerBuffer mColors() { return AIMesh.nmColors(address()); }
+        public @NativeType("struct aiColor4D *[AI_MAX_NUMBER_OF_COLOR_SETS]") PointerBuffer mColors() { return AIMesh.nmColors(address()); }
         /** @return a {@link AIColor4D} view of the pointer at the specified index of the {@code mColors} field. */
-        @NativeType("struct aiColor4D *")
-        public AIColor4D.@Nullable Buffer mColors(int index) { return AIMesh.nmColors(address(), index); }
+        public @NativeType("struct aiColor4D *") AIColor4D.@Nullable Buffer mColors(int index) { return AIMesh.nmColors(address(), index); }
         /** @return a {@link PointerBuffer} view of the {@code mTextureCoords} field. */
-        @NativeType("struct aiVector3D *[AI_MAX_NUMBER_OF_TEXTURECOORDS]")
-        public PointerBuffer mTextureCoords() { return AIMesh.nmTextureCoords(address()); }
+        public @NativeType("struct aiVector3D *[AI_MAX_NUMBER_OF_TEXTURECOORDS]") PointerBuffer mTextureCoords() { return AIMesh.nmTextureCoords(address()); }
         /** @return a {@link AIVector3D} view of the pointer at the specified index of the {@code mTextureCoords} field. */
-        @NativeType("struct aiVector3D *")
-        public AIVector3D.@Nullable Buffer mTextureCoords(int index) { return AIMesh.nmTextureCoords(address(), index); }
+        public @NativeType("struct aiVector3D *") AIVector3D.@Nullable Buffer mTextureCoords(int index) { return AIMesh.nmTextureCoords(address(), index); }
         /** @return a {@link IntBuffer} view of the {@code mNumUVComponents} field. */
-        @NativeType("unsigned int[AI_MAX_NUMBER_OF_TEXTURECOORDS]")
-        public IntBuffer mNumUVComponents() { return AIMesh.nmNumUVComponents(address()); }
+        public @NativeType("unsigned int[AI_MAX_NUMBER_OF_TEXTURECOORDS]") IntBuffer mNumUVComponents() { return AIMesh.nmNumUVComponents(address()); }
         /** @return the value at the specified index of the {@code mNumUVComponents} field. */
-        @NativeType("unsigned int")
-        public int mNumUVComponents(int index) { return AIMesh.nmNumUVComponents(address(), index); }
+        public @NativeType("unsigned int") int mNumUVComponents(int index) { return AIMesh.nmNumUVComponents(address(), index); }
         /** @return a {@link AIFace.Buffer} view of the struct array pointed to by the {@code mFaces} field. */
-        @NativeType("struct aiFace *")
-        public AIFace.Buffer mFaces() { return AIMesh.nmFaces(address()); }
+        public @NativeType("struct aiFace *") AIFace.Buffer mFaces() { return AIMesh.nmFaces(address()); }
         /** @return the value of the {@code mNumBones} field. */
-        @NativeType("unsigned int")
-        public int mNumBones() { return AIMesh.nmNumBones(address()); }
+        public @NativeType("unsigned int") int mNumBones() { return AIMesh.nmNumBones(address()); }
         /** @return a {@link PointerBuffer} view of the data pointed to by the {@code mBones} field. */
-        @NativeType("struct aiBone **")
-        public @Nullable PointerBuffer mBones() { return AIMesh.nmBones(address()); }
+        public @Nullable @NativeType("struct aiBone **") PointerBuffer mBones() { return AIMesh.nmBones(address()); }
         /** @return the value of the {@code mMaterialIndex} field. */
-        @NativeType("unsigned int")
-        public int mMaterialIndex() { return AIMesh.nmMaterialIndex(address()); }
+        public @NativeType("unsigned int") int mMaterialIndex() { return AIMesh.nmMaterialIndex(address()); }
         /** @return a {@link AIString} view of the {@code mName} field. */
-        @NativeType("struct aiString")
-        public AIString mName() { return AIMesh.nmName(address()); }
+        public @NativeType("struct aiString") AIString mName() { return AIMesh.nmName(address()); }
         /** @return the value of the {@code mNumAnimMeshes} field. */
-        @NativeType("unsigned int")
-        public int mNumAnimMeshes() { return AIMesh.nmNumAnimMeshes(address()); }
+        public @NativeType("unsigned int") int mNumAnimMeshes() { return AIMesh.nmNumAnimMeshes(address()); }
         /** @return a {@link PointerBuffer} view of the data pointed to by the {@code mAnimMeshes} field. */
-        @NativeType("struct aiAnimMesh **")
-        public @Nullable PointerBuffer mAnimMeshes() { return AIMesh.nmAnimMeshes(address()); }
+        public @Nullable @NativeType("struct aiAnimMesh **") PointerBuffer mAnimMeshes() { return AIMesh.nmAnimMeshes(address()); }
         /** @return the value of the {@code mMethod} field. */
-        @NativeType("aiMorphingMethod")
-        public int mMethod() { return AIMesh.nmMethod(address()); }
+        public @NativeType("enum aiMorphingMethod") int mMethod() { return AIMesh.nmMethod(address()); }
         /** @return a {@link AIAABB} view of the {@code mAABB} field. */
-        @NativeType("struct aiAABB")
-        public AIAABB mAABB() { return AIMesh.nmAABB(address()); }
+        public @NativeType("struct aiAABB") AIAABB mAABB() { return AIMesh.nmAABB(address()); }
         /** @return a {@link PointerBuffer} view of the data pointed to by the {@code mTextureCoordsNames} field. */
-        @NativeType("struct aiString **")
-        public @Nullable PointerBuffer mTextureCoordsNames() { return AIMesh.nmTextureCoordsNames(address()); }
+        public @Nullable @NativeType("struct aiString **") PointerBuffer mTextureCoordsNames() { return AIMesh.nmTextureCoordsNames(address()); }
 
         /** Sets the specified value to the {@code mPrimitiveTypes} field. */
         public AIMesh.Buffer mPrimitiveTypes(@NativeType("unsigned int") int value) { AIMesh.nmPrimitiveTypes(address(), value); return this; }
@@ -720,7 +675,7 @@ public class AIMesh extends Struct<AIMesh> implements NativeResource {
         /** Sets the address of the specified {@link PointerBuffer} to the {@code mAnimMeshes} field. */
         public AIMesh.Buffer mAnimMeshes(@Nullable @NativeType("struct aiAnimMesh **") PointerBuffer value) { AIMesh.nmAnimMeshes(address(), value); return this; }
         /** Sets the specified value to the {@code mMethod} field. */
-        public AIMesh.Buffer mMethod(@NativeType("aiMorphingMethod") int value) { AIMesh.nmMethod(address(), value); return this; }
+        public AIMesh.Buffer mMethod(@NativeType("enum aiMorphingMethod") int value) { AIMesh.nmMethod(address(), value); return this; }
         /** Copies the specified {@link AIAABB} to the {@code mAABB} field. */
         public AIMesh.Buffer mAABB(@NativeType("struct aiAABB") AIAABB value) { AIMesh.nmAABB(address(), value); return this; }
         /** Passes the {@code mAABB} field to the specified {@link java.util.function.Consumer Consumer}. */

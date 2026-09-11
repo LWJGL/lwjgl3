@@ -14,7 +14,6 @@ import org.lwjgl.system.*;
 
 import static org.lwjgl.system.Checks.*;
 import static org.lwjgl.system.MemoryUtil.*;
-import static org.lwjgl.system.MemoryStack.*;
 
 /**
  * <pre>{@code
@@ -162,7 +161,7 @@ public class IOURingSQE extends Struct<IOURingSQE> implements NativeResource {
         CMD;
 
     static {
-        Layout layout = __struct(
+        var layout = __struct(
             __member(1),
             __member(1),
             __member(2),
@@ -314,180 +313,125 @@ public class IOURingSQE extends Struct<IOURingSQE> implements NativeResource {
      * <p>The created instance holds a strong reference to the container object.</p>
      */
     public IOURingSQE(ByteBuffer container) {
-        super(memAddress(container), __checkContainer(container, SIZEOF));
+        __checkContainer(container, SIZEOF);
+        super(memAddress(container), container);
     }
 
     @Override
     public int sizeof() { return SIZEOF; }
 
     /** @return the value of the {@code opcode} field. */
-    @NativeType("__u8")
-    public byte opcode() { return nopcode(address()); }
+    public @NativeType("__u8") byte opcode() { return nopcode(address()); }
     /** @return the value of the {@code flags} field. */
-    @NativeType("__u8")
-    public byte flags() { return nflags(address()); }
+    public @NativeType("__u8") byte flags() { return nflags(address()); }
     /** @return the value of the {@code ioprio} field. */
-    @NativeType("__u16")
-    public short ioprio() { return nioprio(address()); }
+    public @NativeType("__u16") short ioprio() { return nioprio(address()); }
     /** @return the value of the {@code fd} field. */
-    @NativeType("__s32")
-    public int fd() { return nfd(address()); }
+    public @NativeType("__s32") int fd() { return nfd(address()); }
     /** @return the value of the {@code off} field. */
-    @NativeType("__u64")
-    public long off() { return noff(address()); }
+    public @NativeType("__u64") long off() { return noff(address()); }
     /** @return the value of the {@code addr2} field. */
-    @NativeType("__u64")
-    public long addr2() { return naddr2(address()); }
+    public @NativeType("__u64") long addr2() { return naddr2(address()); }
     /** @return the value of the {@code cmd_op} field. */
-    @NativeType("__u32")
-    public int cmd_op() { return ncmd_op(address()); }
+    public @NativeType("__u32") int cmd_op() { return ncmd_op(address()); }
     /** @return the value of the {@code __pad1} field. */
-    @NativeType("__u32")
-    public int __pad1() { return n__pad1(address()); }
+    public @NativeType("__u32") int __pad1() { return n__pad1(address()); }
     /** @return the value of the {@code addr} field. */
-    @NativeType("__u64")
-    public long addr() { return naddr(address()); }
+    public @NativeType("__u64") long addr() { return naddr(address()); }
     /** @return the value of the {@code splice_off_in} field. */
-    @NativeType("__u64")
-    public long splice_off_in() { return nsplice_off_in(address()); }
+    public @NativeType("__u64") long splice_off_in() { return nsplice_off_in(address()); }
     /** @return the value of the {@code level} field. */
-    @NativeType("__u32")
-    public int level() { return nlevel(address()); }
+    public @NativeType("__u32") int level() { return nlevel(address()); }
     /** @return the value of the {@code optname} field. */
-    @NativeType("__u32")
-    public int optname() { return noptname(address()); }
+    public @NativeType("__u32") int optname() { return noptname(address()); }
     /** @return the value of the {@code len} field. */
-    @NativeType("__u32")
-    public int len() { return nlen(address()); }
+    public @NativeType("__u32") int len() { return nlen(address()); }
     /** @return the value of the {@code rw_flags} field. */
-    @NativeType("__kernel_rwf_t")
-    public int rw_flags() { return nrw_flags(address()); }
+    public @NativeType("__kernel_rwf_t") int rw_flags() { return nrw_flags(address()); }
     /** @return the value of the {@code fsync_flags} field. */
-    @NativeType("__u32")
-    public int fsync_flags() { return nfsync_flags(address()); }
+    public @NativeType("__u32") int fsync_flags() { return nfsync_flags(address()); }
     /** @return the value of the {@code poll_events} field. */
-    @NativeType("__u16")
-    public short poll_events() { return npoll_events(address()); }
+    public @NativeType("__u16") short poll_events() { return npoll_events(address()); }
     /** @return the value of the {@code poll32_events} field. */
-    @NativeType("__u32")
-    public int poll32_events() { return npoll32_events(address()); }
+    public @NativeType("__u32") int poll32_events() { return npoll32_events(address()); }
     /** @return the value of the {@code sync_range_flags} field. */
-    @NativeType("__u32")
-    public int sync_range_flags() { return nsync_range_flags(address()); }
+    public @NativeType("__u32") int sync_range_flags() { return nsync_range_flags(address()); }
     /** @return the value of the {@code msg_flags} field. */
-    @NativeType("__u32")
-    public int msg_flags() { return nmsg_flags(address()); }
+    public @NativeType("__u32") int msg_flags() { return nmsg_flags(address()); }
     /** @return the value of the {@code timeout_flags} field. */
-    @NativeType("__u32")
-    public int timeout_flags() { return ntimeout_flags(address()); }
+    public @NativeType("__u32") int timeout_flags() { return ntimeout_flags(address()); }
     /** @return the value of the {@code accept_flags} field. */
-    @NativeType("__u32")
-    public int accept_flags() { return naccept_flags(address()); }
+    public @NativeType("__u32") int accept_flags() { return naccept_flags(address()); }
     /** @return the value of the {@code cancel_flags} field. */
-    @NativeType("__u32")
-    public int cancel_flags() { return ncancel_flags(address()); }
+    public @NativeType("__u32") int cancel_flags() { return ncancel_flags(address()); }
     /** @return the value of the {@code open_flags} field. */
-    @NativeType("__u32")
-    public int open_flags() { return nopen_flags(address()); }
+    public @NativeType("__u32") int open_flags() { return nopen_flags(address()); }
     /** @return the value of the {@code statx_flags} field. */
-    @NativeType("__u32")
-    public int statx_flags() { return nstatx_flags(address()); }
+    public @NativeType("__u32") int statx_flags() { return nstatx_flags(address()); }
     /** @return the value of the {@code fadvise_advice} field. */
-    @NativeType("__u32")
-    public int fadvise_advice() { return nfadvise_advice(address()); }
+    public @NativeType("__u32") int fadvise_advice() { return nfadvise_advice(address()); }
     /** @return the value of the {@code splice_flags} field. */
-    @NativeType("__u32")
-    public int splice_flags() { return nsplice_flags(address()); }
+    public @NativeType("__u32") int splice_flags() { return nsplice_flags(address()); }
     /** @return the value of the {@code rename_flags} field. */
-    @NativeType("__u32")
-    public int rename_flags() { return nrename_flags(address()); }
+    public @NativeType("__u32") int rename_flags() { return nrename_flags(address()); }
     /** @return the value of the {@code unlink_flags} field. */
-    @NativeType("__u32")
-    public int unlink_flags() { return nunlink_flags(address()); }
+    public @NativeType("__u32") int unlink_flags() { return nunlink_flags(address()); }
     /** @return the value of the {@code hardlink_flags} field. */
-    @NativeType("__u32")
-    public int hardlink_flags() { return nhardlink_flags(address()); }
+    public @NativeType("__u32") int hardlink_flags() { return nhardlink_flags(address()); }
     /** @return the value of the {@code xattr_flags} field. */
-    @NativeType("__u32")
-    public int xattr_flags() { return nxattr_flags(address()); }
+    public @NativeType("__u32") int xattr_flags() { return nxattr_flags(address()); }
     /** @return the value of the {@code msg_ring_flags} field. */
-    @NativeType("__u32")
-    public int msg_ring_flags() { return nmsg_ring_flags(address()); }
+    public @NativeType("__u32") int msg_ring_flags() { return nmsg_ring_flags(address()); }
     /** @return the value of the {@code uring_cmd_flags} field. */
-    @NativeType("__u32")
-    public int uring_cmd_flags() { return nuring_cmd_flags(address()); }
+    public @NativeType("__u32") int uring_cmd_flags() { return nuring_cmd_flags(address()); }
     /** @return the value of the {@code waitid_flags} field. */
-    @NativeType("__u32")
-    public int waitid_flags() { return nwaitid_flags(address()); }
+    public @NativeType("__u32") int waitid_flags() { return nwaitid_flags(address()); }
     /** @return the value of the {@code futex_flags} field. */
-    @NativeType("__u32")
-    public int futex_flags() { return nfutex_flags(address()); }
+    public @NativeType("__u32") int futex_flags() { return nfutex_flags(address()); }
     /** @return the value of the {@code install_fd_flags} field. */
-    @NativeType("__u32")
-    public int install_fd_flags() { return ninstall_fd_flags(address()); }
+    public @NativeType("__u32") int install_fd_flags() { return ninstall_fd_flags(address()); }
     /** @return the value of the {@code nop_flags} field. */
-    @NativeType("__u32")
-    public int nop_flags() { return nnop_flags(address()); }
+    public @NativeType("__u32") int nop_flags() { return nnop_flags(address()); }
     /** @return the value of the {@code pipe_flags} field. */
-    @NativeType("__u32")
-    public int pipe_flags() { return npipe_flags(address()); }
+    public @NativeType("__u32") int pipe_flags() { return npipe_flags(address()); }
     /** @return the value of the {@code user_data} field. */
-    @NativeType("__u64")
-    public long user_data() { return nuser_data(address()); }
+    public @NativeType("__u64") long user_data() { return nuser_data(address()); }
     /** @return the value of the {@code buf_index} field. */
-    @NativeType("__u16")
-    public short buf_index() { return nbuf_index(address()); }
+    public @NativeType("__u16") short buf_index() { return nbuf_index(address()); }
     /** @return the value of the {@code buf_group} field. */
-    @NativeType("__u16")
-    public short buf_group() { return nbuf_group(address()); }
+    public @NativeType("__u16") short buf_group() { return nbuf_group(address()); }
     /** @return the value of the {@code personality} field. */
-    @NativeType("__u16")
-    public short personality() { return npersonality(address()); }
+    public @NativeType("__u16") short personality() { return npersonality(address()); }
     /** @return the value of the {@code splice_fd_in} field. */
-    @NativeType("__s32")
-    public int splice_fd_in() { return nsplice_fd_in(address()); }
+    public @NativeType("__s32") int splice_fd_in() { return nsplice_fd_in(address()); }
     /** @return the value of the {@code file_index} field. */
-    @NativeType("__u32")
-    public int file_index() { return nfile_index(address()); }
+    public @NativeType("__u32") int file_index() { return nfile_index(address()); }
     /** @return the value of the {@code zcrx_ifq_idx} field. */
-    @NativeType("__u32")
-    public int zcrx_ifq_idx() { return nzcrx_ifq_idx(address()); }
+    public @NativeType("__u32") int zcrx_ifq_idx() { return nzcrx_ifq_idx(address()); }
     /** @return the value of the {@code optlen} field. */
-    @NativeType("__u32")
-    public int optlen() { return noptlen(address()); }
+    public @NativeType("__u32") int optlen() { return noptlen(address()); }
     /** @return the value of the {@code addr_len} field. */
-    @NativeType("__u16")
-    public short addr_len() { return naddr_len(address()); }
+    public @NativeType("__u16") short addr_len() { return naddr_len(address()); }
     /** @return a {@link ShortBuffer} view of the {@code __pad3} field. */
-    @NativeType("__u16[1]")
-    public ShortBuffer __pad3() { return n__pad3(address()); }
+    public @NativeType("__u16[1]") ShortBuffer __pad3() { return n__pad3(address()); }
     /** @return the value at the specified index of the {@code __pad3} field. */
-    @NativeType("__u16")
-    public short __pad3(int index) { return n__pad3(address(), index); }
+    public @NativeType("__u16") short __pad3(int index) { return n__pad3(address(), index); }
     /** @return the value of the {@code addr3} field. */
-    @NativeType("__u64")
-    public long addr3() { return naddr3(address()); }
+    public @NativeType("__u64") long addr3() { return naddr3(address()); }
     /** @return a {@link LongBuffer} view of the {@code __pad2} field. */
-    @NativeType("__u64[1]")
-    public LongBuffer __pad2() { return n__pad2(address()); }
+    public @NativeType("__u64[1]") LongBuffer __pad2() { return n__pad2(address()); }
     /** @return the value at the specified index of the {@code __pad2} field. */
-    @NativeType("__u64")
-    public long __pad2(int index) { return n__pad2(address(), index); }
+    public @NativeType("__u64") long __pad2(int index) { return n__pad2(address(), index); }
     /** @return the value of the {@code attr_ptr} field. */
-    @NativeType("__u64")
-    public long attr_ptr() { return nattr_ptr(address()); }
+    public @NativeType("__u64") long attr_ptr() { return nattr_ptr(address()); }
     /** @return the value of the {@code attr_type_mask} field. */
-    @NativeType("__u64")
-    public long attr_type_mask() { return nattr_type_mask(address()); }
+    public @NativeType("__u64") long attr_type_mask() { return nattr_type_mask(address()); }
     /** @return the value of the {@code optval} field. */
-    @NativeType("__u64")
-    public long optval() { return noptval(address()); }
+    public @NativeType("__u64") long optval() { return noptval(address()); }
     /** @return a {@link ByteBuffer} view of the {@code cmd} field. */
-    @NativeType("__u8[0]")
-    public ByteBuffer cmd() { return ncmd(address()); }
+    public @NativeType("__u8[0]") ByteBuffer cmd() { return ncmd(address()); }
     /** @return the value at the specified index of the {@code cmd} field. */
-    @NativeType("__u8")
-    public byte cmd(int index) { return ncmd(address(), index); }
+    public @NativeType("__u8") byte cmd(int index) { return ncmd(address(), index); }
 
     /** Sets the specified value to the {@code opcode} field. */
     public IOURingSQE opcode(@NativeType("__u8") byte value) { nopcode(address(), value); return this; }
@@ -628,7 +572,7 @@ public class IOURingSQE extends Struct<IOURingSQE> implements NativeResource {
 
     /** Returns a new {@code IOURingSQE} instance allocated with {@link BufferUtils}. */
     public static IOURingSQE create() {
-        ByteBuffer container = BufferUtils.createByteBuffer(SIZEOF);
+        var container = BufferUtils.createByteBuffer(SIZEOF);
         return new IOURingSQE(memAddress(container), container);
     }
 
@@ -666,7 +610,7 @@ public class IOURingSQE extends Struct<IOURingSQE> implements NativeResource {
      * @param capacity the buffer capacity
      */
     public static IOURingSQE.Buffer create(int capacity) {
-        ByteBuffer container = __create(capacity, SIZEOF);
+        var container = __create(capacity, SIZEOF);
         return new Buffer(memAddress(container), container, -1, 0, capacity, capacity);
     }
 
@@ -725,119 +669,113 @@ public class IOURingSQE extends Struct<IOURingSQE> implements NativeResource {
 
     // -----------------------------------
 
-    /** Unsafe version of {@link #opcode}. */
+    /** Unsafe version of {@link #opcode() opcode}. */
     public static byte nopcode(long struct) { return memGetByte(struct + IOURingSQE.OPCODE); }
-    /** Unsafe version of {@link #flags}. */
+    /** Unsafe version of {@link #flags() flags}. */
     public static byte nflags(long struct) { return memGetByte(struct + IOURingSQE.FLAGS); }
-    /** Unsafe version of {@link #ioprio}. */
+    /** Unsafe version of {@link #ioprio() ioprio}. */
     public static short nioprio(long struct) { return memGetShort(struct + IOURingSQE.IOPRIO); }
-    /** Unsafe version of {@link #fd}. */
+    /** Unsafe version of {@link #fd() fd}. */
     public static int nfd(long struct) { return memGetInt(struct + IOURingSQE.FD); }
-    /** Unsafe version of {@link #off}. */
+    /** Unsafe version of {@link #off() off}. */
     public static long noff(long struct) { return memGetLong(struct + IOURingSQE.OFF); }
-    /** Unsafe version of {@link #addr2}. */
+    /** Unsafe version of {@link #addr2() addr2}. */
     public static long naddr2(long struct) { return memGetLong(struct + IOURingSQE.ADDR2); }
-    /** Unsafe version of {@link #cmd_op}. */
+    /** Unsafe version of {@link #cmd_op() cmd_op}. */
     public static int ncmd_op(long struct) { return memGetInt(struct + IOURingSQE.CMD_OP); }
     static int n__pad1(long struct) { return memGetInt(struct + IOURingSQE.__PAD1); }
-    /** Unsafe version of {@link #addr}. */
+    /** Unsafe version of {@link #addr() addr}. */
     public static long naddr(long struct) { return memGetLong(struct + IOURingSQE.ADDR); }
-    /** Unsafe version of {@link #splice_off_in}. */
+    /** Unsafe version of {@link #splice_off_in() splice_off_in}. */
     public static long nsplice_off_in(long struct) { return memGetLong(struct + IOURingSQE.SPLICE_OFF_IN); }
-    /** Unsafe version of {@link #level}. */
+    /** Unsafe version of {@link #level() level}. */
     public static int nlevel(long struct) { return memGetInt(struct + IOURingSQE.LEVEL); }
-    /** Unsafe version of {@link #optname}. */
+    /** Unsafe version of {@link #optname() optname}. */
     public static int noptname(long struct) { return memGetInt(struct + IOURingSQE.OPTNAME); }
-    /** Unsafe version of {@link #len}. */
+    /** Unsafe version of {@link #len() len}. */
     public static int nlen(long struct) { return memGetInt(struct + IOURingSQE.LEN); }
-    /** Unsafe version of {@link #rw_flags}. */
+    /** Unsafe version of {@link #rw_flags() rw_flags}. */
     public static int nrw_flags(long struct) { return memGetInt(struct + IOURingSQE.RW_FLAGS); }
-    /** Unsafe version of {@link #fsync_flags}. */
+    /** Unsafe version of {@link #fsync_flags() fsync_flags}. */
     public static int nfsync_flags(long struct) { return memGetInt(struct + IOURingSQE.FSYNC_FLAGS); }
-    /** Unsafe version of {@link #poll_events}. */
+    /** Unsafe version of {@link #poll_events() poll_events}. */
     public static short npoll_events(long struct) { return memGetShort(struct + IOURingSQE.POLL_EVENTS); }
-    /** Unsafe version of {@link #poll32_events}. */
+    /** Unsafe version of {@link #poll32_events() poll32_events}. */
     public static int npoll32_events(long struct) { return memGetInt(struct + IOURingSQE.POLL32_EVENTS); }
-    /** Unsafe version of {@link #sync_range_flags}. */
+    /** Unsafe version of {@link #sync_range_flags() sync_range_flags}. */
     public static int nsync_range_flags(long struct) { return memGetInt(struct + IOURingSQE.SYNC_RANGE_FLAGS); }
-    /** Unsafe version of {@link #msg_flags}. */
+    /** Unsafe version of {@link #msg_flags() msg_flags}. */
     public static int nmsg_flags(long struct) { return memGetInt(struct + IOURingSQE.MSG_FLAGS); }
-    /** Unsafe version of {@link #timeout_flags}. */
+    /** Unsafe version of {@link #timeout_flags() timeout_flags}. */
     public static int ntimeout_flags(long struct) { return memGetInt(struct + IOURingSQE.TIMEOUT_FLAGS); }
-    /** Unsafe version of {@link #accept_flags}. */
+    /** Unsafe version of {@link #accept_flags() accept_flags}. */
     public static int naccept_flags(long struct) { return memGetInt(struct + IOURingSQE.ACCEPT_FLAGS); }
-    /** Unsafe version of {@link #cancel_flags}. */
+    /** Unsafe version of {@link #cancel_flags() cancel_flags}. */
     public static int ncancel_flags(long struct) { return memGetInt(struct + IOURingSQE.CANCEL_FLAGS); }
-    /** Unsafe version of {@link #open_flags}. */
+    /** Unsafe version of {@link #open_flags() open_flags}. */
     public static int nopen_flags(long struct) { return memGetInt(struct + IOURingSQE.OPEN_FLAGS); }
-    /** Unsafe version of {@link #statx_flags}. */
+    /** Unsafe version of {@link #statx_flags() statx_flags}. */
     public static int nstatx_flags(long struct) { return memGetInt(struct + IOURingSQE.STATX_FLAGS); }
-    /** Unsafe version of {@link #fadvise_advice}. */
+    /** Unsafe version of {@link #fadvise_advice() fadvise_advice}. */
     public static int nfadvise_advice(long struct) { return memGetInt(struct + IOURingSQE.FADVISE_ADVICE); }
-    /** Unsafe version of {@link #splice_flags}. */
+    /** Unsafe version of {@link #splice_flags() splice_flags}. */
     public static int nsplice_flags(long struct) { return memGetInt(struct + IOURingSQE.SPLICE_FLAGS); }
-    /** Unsafe version of {@link #rename_flags}. */
+    /** Unsafe version of {@link #rename_flags() rename_flags}. */
     public static int nrename_flags(long struct) { return memGetInt(struct + IOURingSQE.RENAME_FLAGS); }
-    /** Unsafe version of {@link #unlink_flags}. */
+    /** Unsafe version of {@link #unlink_flags() unlink_flags}. */
     public static int nunlink_flags(long struct) { return memGetInt(struct + IOURingSQE.UNLINK_FLAGS); }
-    /** Unsafe version of {@link #hardlink_flags}. */
+    /** Unsafe version of {@link #hardlink_flags() hardlink_flags}. */
     public static int nhardlink_flags(long struct) { return memGetInt(struct + IOURingSQE.HARDLINK_FLAGS); }
-    /** Unsafe version of {@link #xattr_flags}. */
+    /** Unsafe version of {@link #xattr_flags() xattr_flags}. */
     public static int nxattr_flags(long struct) { return memGetInt(struct + IOURingSQE.XATTR_FLAGS); }
-    /** Unsafe version of {@link #msg_ring_flags}. */
+    /** Unsafe version of {@link #msg_ring_flags() msg_ring_flags}. */
     public static int nmsg_ring_flags(long struct) { return memGetInt(struct + IOURingSQE.MSG_RING_FLAGS); }
-    /** Unsafe version of {@link #uring_cmd_flags}. */
+    /** Unsafe version of {@link #uring_cmd_flags() uring_cmd_flags}. */
     public static int nuring_cmd_flags(long struct) { return memGetInt(struct + IOURingSQE.URING_CMD_FLAGS); }
-    /** Unsafe version of {@link #waitid_flags}. */
+    /** Unsafe version of {@link #waitid_flags() waitid_flags}. */
     public static int nwaitid_flags(long struct) { return memGetInt(struct + IOURingSQE.WAITID_FLAGS); }
-    /** Unsafe version of {@link #futex_flags}. */
+    /** Unsafe version of {@link #futex_flags() futex_flags}. */
     public static int nfutex_flags(long struct) { return memGetInt(struct + IOURingSQE.FUTEX_FLAGS); }
-    /** Unsafe version of {@link #install_fd_flags}. */
+    /** Unsafe version of {@link #install_fd_flags() install_fd_flags}. */
     public static int ninstall_fd_flags(long struct) { return memGetInt(struct + IOURingSQE.INSTALL_FD_FLAGS); }
-    /** Unsafe version of {@link #nop_flags}. */
+    /** Unsafe version of {@link #nop_flags() nop_flags}. */
     public static int nnop_flags(long struct) { return memGetInt(struct + IOURingSQE.NOP_FLAGS); }
-    /** Unsafe version of {@link #pipe_flags}. */
+    /** Unsafe version of {@link #pipe_flags() pipe_flags}. */
     public static int npipe_flags(long struct) { return memGetInt(struct + IOURingSQE.PIPE_FLAGS); }
-    /** Unsafe version of {@link #user_data}. */
+    /** Unsafe version of {@link #user_data() user_data}. */
     public static long nuser_data(long struct) { return memGetLong(struct + IOURingSQE.USER_DATA); }
-    /** Unsafe version of {@link #buf_index}. */
+    /** Unsafe version of {@link #buf_index() buf_index}. */
     public static short nbuf_index(long struct) { return memGetShort(struct + IOURingSQE.BUF_INDEX); }
-    /** Unsafe version of {@link #buf_group}. */
+    /** Unsafe version of {@link #buf_group() buf_group}. */
     public static short nbuf_group(long struct) { return memGetShort(struct + IOURingSQE.BUF_GROUP); }
-    /** Unsafe version of {@link #personality}. */
+    /** Unsafe version of {@link #personality() personality}. */
     public static short npersonality(long struct) { return memGetShort(struct + IOURingSQE.PERSONALITY); }
-    /** Unsafe version of {@link #splice_fd_in}. */
+    /** Unsafe version of {@link #splice_fd_in() splice_fd_in}. */
     public static int nsplice_fd_in(long struct) { return memGetInt(struct + IOURingSQE.SPLICE_FD_IN); }
-    /** Unsafe version of {@link #file_index}. */
+    /** Unsafe version of {@link #file_index() file_index}. */
     public static int nfile_index(long struct) { return memGetInt(struct + IOURingSQE.FILE_INDEX); }
-    /** Unsafe version of {@link #zcrx_ifq_idx}. */
+    /** Unsafe version of {@link #zcrx_ifq_idx() zcrx_ifq_idx}. */
     public static int nzcrx_ifq_idx(long struct) { return memGetInt(struct + IOURingSQE.ZCRX_IFQ_IDX); }
-    /** Unsafe version of {@link #optlen}. */
+    /** Unsafe version of {@link #optlen() optlen}. */
     public static int noptlen(long struct) { return memGetInt(struct + IOURingSQE.OPTLEN); }
-    /** Unsafe version of {@link #addr_len}. */
+    /** Unsafe version of {@link #addr_len() addr_len}. */
     public static short naddr_len(long struct) { return memGetShort(struct + IOURingSQE.ADDR_LEN); }
     static ShortBuffer n__pad3(long struct) { return memShortBuffer(struct + IOURingSQE.__PAD3, 1); }
-    static short n__pad3(long struct, int index) {
-        return memGetShort(struct + IOURingSQE.__PAD3 + check(index, 1) * 2);
-    }
-    /** Unsafe version of {@link #addr3}. */
+    static short n__pad3(long struct, int index) { return memGetShort(struct + IOURingSQE.__PAD3 + check(index, 1) * 2); }
+    /** Unsafe version of {@link #addr3() addr3}. */
     public static long naddr3(long struct) { return memGetLong(struct + IOURingSQE.ADDR3); }
     static LongBuffer n__pad2(long struct) { return memLongBuffer(struct + IOURingSQE.__PAD2, 1); }
-    static long n__pad2(long struct, int index) {
-        return memGetLong(struct + IOURingSQE.__PAD2 + check(index, 1) * 8);
-    }
-    /** Unsafe version of {@link #attr_ptr}. */
+    static long n__pad2(long struct, int index) { return memGetLong(struct + IOURingSQE.__PAD2 + check(index, 1) * 8); }
+    /** Unsafe version of {@link #attr_ptr() attr_ptr}. */
     public static long nattr_ptr(long struct) { return memGetLong(struct + IOURingSQE.ATTR_PTR); }
-    /** Unsafe version of {@link #attr_type_mask}. */
+    /** Unsafe version of {@link #attr_type_mask() attr_type_mask}. */
     public static long nattr_type_mask(long struct) { return memGetLong(struct + IOURingSQE.ATTR_TYPE_MASK); }
-    /** Unsafe version of {@link #optval}. */
+    /** Unsafe version of {@link #optval() optval}. */
     public static long noptval(long struct) { return memGetLong(struct + IOURingSQE.OPTVAL); }
-    /** Unsafe version of {@link #cmd}. */
+    /** Unsafe version of {@link #cmd() cmd}. */
     public static ByteBuffer ncmd(long struct) { return memByteBuffer(struct + IOURingSQE.CMD, 0); }
     /** Unsafe version of {@link #cmd(int) cmd}. */
-    public static byte ncmd(long struct, int index) {
-        return memGetByte(struct + IOURingSQE.CMD + check(index, 0) * 1);
-    }
+    public static byte ncmd(long struct, int index) { return memGetByte(struct + IOURingSQE.CMD + check(index, 0) * 1); }
 
     /** Unsafe version of {@link #opcode(byte) opcode}. */
     public static void nopcode(long struct, byte value) { memPutByte(struct + IOURingSQE.OPCODE, value); }
@@ -931,21 +869,21 @@ public class IOURingSQE extends Struct<IOURingSQE> implements NativeResource {
     /** Unsafe version of {@link #addr_len(short) addr_len}. */
     public static void naddr_len(long struct, short value) { memPutShort(struct + IOURingSQE.ADDR_LEN, value); }
     static void n__pad3(long struct, ShortBuffer value) {
-        if (CHECKS) { checkGT(value, 1); }
+        if (CHECKS) {
+            checkGT(value, 1);
+        }
         memCopy(memAddress(value), struct + IOURingSQE.__PAD3, value.remaining() * 2);
     }
-    static void n__pad3(long struct, int index, short value) {
-        memPutShort(struct + IOURingSQE.__PAD3 + check(index, 1) * 2, value);
-    }
+    static void n__pad3(long struct, int index, short value) { memPutShort(struct + IOURingSQE.__PAD3 + check(index, 1) * 2, value); }
     /** Unsafe version of {@link #addr3(long) addr3}. */
     public static void naddr3(long struct, long value) { memPutLong(struct + IOURingSQE.ADDR3, value); }
     static void n__pad2(long struct, LongBuffer value) {
-        if (CHECKS) { checkGT(value, 1); }
+        if (CHECKS) {
+            checkGT(value, 1);
+        }
         memCopy(memAddress(value), struct + IOURingSQE.__PAD2, value.remaining() * 8);
     }
-    static void n__pad2(long struct, int index, long value) {
-        memPutLong(struct + IOURingSQE.__PAD2 + check(index, 1) * 8, value);
-    }
+    static void n__pad2(long struct, int index, long value) { memPutLong(struct + IOURingSQE.__PAD2 + check(index, 1) * 8, value); }
     /** Unsafe version of {@link #attr_ptr(long) attr_ptr}. */
     public static void nattr_ptr(long struct, long value) { memPutLong(struct + IOURingSQE.ATTR_PTR, value); }
     /** Unsafe version of {@link #attr_type_mask(long) attr_type_mask}. */
@@ -954,13 +892,13 @@ public class IOURingSQE extends Struct<IOURingSQE> implements NativeResource {
     public static void noptval(long struct, long value) { memPutLong(struct + IOURingSQE.OPTVAL, value); }
     /** Unsafe version of {@link #cmd(ByteBuffer) cmd}. */
     public static void ncmd(long struct, ByteBuffer value) {
-        if (CHECKS) { checkGT(value, 0); }
+        if (CHECKS) {
+            checkGT(value, 0);
+        }
         memCopy(memAddress(value), struct + IOURingSQE.CMD, value.remaining() * 1);
     }
     /** Unsafe version of {@link #cmd(int, byte) cmd}. */
-    public static void ncmd(long struct, int index, byte value) {
-        memPutByte(struct + IOURingSQE.CMD + check(index, 0) * 1, value);
-    }
+    public static void ncmd(long struct, int index, byte value) { memPutByte(struct + IOURingSQE.CMD + check(index, 0) * 1, value); }
 
     // -----------------------------------
 
@@ -1006,173 +944,117 @@ public class IOURingSQE extends Struct<IOURingSQE> implements NativeResource {
         }
 
         /** @return the value of the {@code opcode} field. */
-        @NativeType("__u8")
-        public byte opcode() { return IOURingSQE.nopcode(address()); }
+        public @NativeType("__u8") byte opcode() { return IOURingSQE.nopcode(address()); }
         /** @return the value of the {@code flags} field. */
-        @NativeType("__u8")
-        public byte flags() { return IOURingSQE.nflags(address()); }
+        public @NativeType("__u8") byte flags() { return IOURingSQE.nflags(address()); }
         /** @return the value of the {@code ioprio} field. */
-        @NativeType("__u16")
-        public short ioprio() { return IOURingSQE.nioprio(address()); }
+        public @NativeType("__u16") short ioprio() { return IOURingSQE.nioprio(address()); }
         /** @return the value of the {@code fd} field. */
-        @NativeType("__s32")
-        public int fd() { return IOURingSQE.nfd(address()); }
+        public @NativeType("__s32") int fd() { return IOURingSQE.nfd(address()); }
         /** @return the value of the {@code off} field. */
-        @NativeType("__u64")
-        public long off() { return IOURingSQE.noff(address()); }
+        public @NativeType("__u64") long off() { return IOURingSQE.noff(address()); }
         /** @return the value of the {@code addr2} field. */
-        @NativeType("__u64")
-        public long addr2() { return IOURingSQE.naddr2(address()); }
+        public @NativeType("__u64") long addr2() { return IOURingSQE.naddr2(address()); }
         /** @return the value of the {@code cmd_op} field. */
-        @NativeType("__u32")
-        public int cmd_op() { return IOURingSQE.ncmd_op(address()); }
+        public @NativeType("__u32") int cmd_op() { return IOURingSQE.ncmd_op(address()); }
         /** @return the value of the {@code __pad1} field. */
-        @NativeType("__u32")
-        public int __pad1() { return IOURingSQE.n__pad1(address()); }
+        public @NativeType("__u32") int __pad1() { return IOURingSQE.n__pad1(address()); }
         /** @return the value of the {@code addr} field. */
-        @NativeType("__u64")
-        public long addr() { return IOURingSQE.naddr(address()); }
+        public @NativeType("__u64") long addr() { return IOURingSQE.naddr(address()); }
         /** @return the value of the {@code splice_off_in} field. */
-        @NativeType("__u64")
-        public long splice_off_in() { return IOURingSQE.nsplice_off_in(address()); }
+        public @NativeType("__u64") long splice_off_in() { return IOURingSQE.nsplice_off_in(address()); }
         /** @return the value of the {@code level} field. */
-        @NativeType("__u32")
-        public int level() { return IOURingSQE.nlevel(address()); }
+        public @NativeType("__u32") int level() { return IOURingSQE.nlevel(address()); }
         /** @return the value of the {@code optname} field. */
-        @NativeType("__u32")
-        public int optname() { return IOURingSQE.noptname(address()); }
+        public @NativeType("__u32") int optname() { return IOURingSQE.noptname(address()); }
         /** @return the value of the {@code len} field. */
-        @NativeType("__u32")
-        public int len() { return IOURingSQE.nlen(address()); }
+        public @NativeType("__u32") int len() { return IOURingSQE.nlen(address()); }
         /** @return the value of the {@code rw_flags} field. */
-        @NativeType("__kernel_rwf_t")
-        public int rw_flags() { return IOURingSQE.nrw_flags(address()); }
+        public @NativeType("__kernel_rwf_t") int rw_flags() { return IOURingSQE.nrw_flags(address()); }
         /** @return the value of the {@code fsync_flags} field. */
-        @NativeType("__u32")
-        public int fsync_flags() { return IOURingSQE.nfsync_flags(address()); }
+        public @NativeType("__u32") int fsync_flags() { return IOURingSQE.nfsync_flags(address()); }
         /** @return the value of the {@code poll_events} field. */
-        @NativeType("__u16")
-        public short poll_events() { return IOURingSQE.npoll_events(address()); }
+        public @NativeType("__u16") short poll_events() { return IOURingSQE.npoll_events(address()); }
         /** @return the value of the {@code poll32_events} field. */
-        @NativeType("__u32")
-        public int poll32_events() { return IOURingSQE.npoll32_events(address()); }
+        public @NativeType("__u32") int poll32_events() { return IOURingSQE.npoll32_events(address()); }
         /** @return the value of the {@code sync_range_flags} field. */
-        @NativeType("__u32")
-        public int sync_range_flags() { return IOURingSQE.nsync_range_flags(address()); }
+        public @NativeType("__u32") int sync_range_flags() { return IOURingSQE.nsync_range_flags(address()); }
         /** @return the value of the {@code msg_flags} field. */
-        @NativeType("__u32")
-        public int msg_flags() { return IOURingSQE.nmsg_flags(address()); }
+        public @NativeType("__u32") int msg_flags() { return IOURingSQE.nmsg_flags(address()); }
         /** @return the value of the {@code timeout_flags} field. */
-        @NativeType("__u32")
-        public int timeout_flags() { return IOURingSQE.ntimeout_flags(address()); }
+        public @NativeType("__u32") int timeout_flags() { return IOURingSQE.ntimeout_flags(address()); }
         /** @return the value of the {@code accept_flags} field. */
-        @NativeType("__u32")
-        public int accept_flags() { return IOURingSQE.naccept_flags(address()); }
+        public @NativeType("__u32") int accept_flags() { return IOURingSQE.naccept_flags(address()); }
         /** @return the value of the {@code cancel_flags} field. */
-        @NativeType("__u32")
-        public int cancel_flags() { return IOURingSQE.ncancel_flags(address()); }
+        public @NativeType("__u32") int cancel_flags() { return IOURingSQE.ncancel_flags(address()); }
         /** @return the value of the {@code open_flags} field. */
-        @NativeType("__u32")
-        public int open_flags() { return IOURingSQE.nopen_flags(address()); }
+        public @NativeType("__u32") int open_flags() { return IOURingSQE.nopen_flags(address()); }
         /** @return the value of the {@code statx_flags} field. */
-        @NativeType("__u32")
-        public int statx_flags() { return IOURingSQE.nstatx_flags(address()); }
+        public @NativeType("__u32") int statx_flags() { return IOURingSQE.nstatx_flags(address()); }
         /** @return the value of the {@code fadvise_advice} field. */
-        @NativeType("__u32")
-        public int fadvise_advice() { return IOURingSQE.nfadvise_advice(address()); }
+        public @NativeType("__u32") int fadvise_advice() { return IOURingSQE.nfadvise_advice(address()); }
         /** @return the value of the {@code splice_flags} field. */
-        @NativeType("__u32")
-        public int splice_flags() { return IOURingSQE.nsplice_flags(address()); }
+        public @NativeType("__u32") int splice_flags() { return IOURingSQE.nsplice_flags(address()); }
         /** @return the value of the {@code rename_flags} field. */
-        @NativeType("__u32")
-        public int rename_flags() { return IOURingSQE.nrename_flags(address()); }
+        public @NativeType("__u32") int rename_flags() { return IOURingSQE.nrename_flags(address()); }
         /** @return the value of the {@code unlink_flags} field. */
-        @NativeType("__u32")
-        public int unlink_flags() { return IOURingSQE.nunlink_flags(address()); }
+        public @NativeType("__u32") int unlink_flags() { return IOURingSQE.nunlink_flags(address()); }
         /** @return the value of the {@code hardlink_flags} field. */
-        @NativeType("__u32")
-        public int hardlink_flags() { return IOURingSQE.nhardlink_flags(address()); }
+        public @NativeType("__u32") int hardlink_flags() { return IOURingSQE.nhardlink_flags(address()); }
         /** @return the value of the {@code xattr_flags} field. */
-        @NativeType("__u32")
-        public int xattr_flags() { return IOURingSQE.nxattr_flags(address()); }
+        public @NativeType("__u32") int xattr_flags() { return IOURingSQE.nxattr_flags(address()); }
         /** @return the value of the {@code msg_ring_flags} field. */
-        @NativeType("__u32")
-        public int msg_ring_flags() { return IOURingSQE.nmsg_ring_flags(address()); }
+        public @NativeType("__u32") int msg_ring_flags() { return IOURingSQE.nmsg_ring_flags(address()); }
         /** @return the value of the {@code uring_cmd_flags} field. */
-        @NativeType("__u32")
-        public int uring_cmd_flags() { return IOURingSQE.nuring_cmd_flags(address()); }
+        public @NativeType("__u32") int uring_cmd_flags() { return IOURingSQE.nuring_cmd_flags(address()); }
         /** @return the value of the {@code waitid_flags} field. */
-        @NativeType("__u32")
-        public int waitid_flags() { return IOURingSQE.nwaitid_flags(address()); }
+        public @NativeType("__u32") int waitid_flags() { return IOURingSQE.nwaitid_flags(address()); }
         /** @return the value of the {@code futex_flags} field. */
-        @NativeType("__u32")
-        public int futex_flags() { return IOURingSQE.nfutex_flags(address()); }
+        public @NativeType("__u32") int futex_flags() { return IOURingSQE.nfutex_flags(address()); }
         /** @return the value of the {@code install_fd_flags} field. */
-        @NativeType("__u32")
-        public int install_fd_flags() { return IOURingSQE.ninstall_fd_flags(address()); }
+        public @NativeType("__u32") int install_fd_flags() { return IOURingSQE.ninstall_fd_flags(address()); }
         /** @return the value of the {@code nop_flags} field. */
-        @NativeType("__u32")
-        public int nop_flags() { return IOURingSQE.nnop_flags(address()); }
+        public @NativeType("__u32") int nop_flags() { return IOURingSQE.nnop_flags(address()); }
         /** @return the value of the {@code pipe_flags} field. */
-        @NativeType("__u32")
-        public int pipe_flags() { return IOURingSQE.npipe_flags(address()); }
+        public @NativeType("__u32") int pipe_flags() { return IOURingSQE.npipe_flags(address()); }
         /** @return the value of the {@code user_data} field. */
-        @NativeType("__u64")
-        public long user_data() { return IOURingSQE.nuser_data(address()); }
+        public @NativeType("__u64") long user_data() { return IOURingSQE.nuser_data(address()); }
         /** @return the value of the {@code buf_index} field. */
-        @NativeType("__u16")
-        public short buf_index() { return IOURingSQE.nbuf_index(address()); }
+        public @NativeType("__u16") short buf_index() { return IOURingSQE.nbuf_index(address()); }
         /** @return the value of the {@code buf_group} field. */
-        @NativeType("__u16")
-        public short buf_group() { return IOURingSQE.nbuf_group(address()); }
+        public @NativeType("__u16") short buf_group() { return IOURingSQE.nbuf_group(address()); }
         /** @return the value of the {@code personality} field. */
-        @NativeType("__u16")
-        public short personality() { return IOURingSQE.npersonality(address()); }
+        public @NativeType("__u16") short personality() { return IOURingSQE.npersonality(address()); }
         /** @return the value of the {@code splice_fd_in} field. */
-        @NativeType("__s32")
-        public int splice_fd_in() { return IOURingSQE.nsplice_fd_in(address()); }
+        public @NativeType("__s32") int splice_fd_in() { return IOURingSQE.nsplice_fd_in(address()); }
         /** @return the value of the {@code file_index} field. */
-        @NativeType("__u32")
-        public int file_index() { return IOURingSQE.nfile_index(address()); }
+        public @NativeType("__u32") int file_index() { return IOURingSQE.nfile_index(address()); }
         /** @return the value of the {@code zcrx_ifq_idx} field. */
-        @NativeType("__u32")
-        public int zcrx_ifq_idx() { return IOURingSQE.nzcrx_ifq_idx(address()); }
+        public @NativeType("__u32") int zcrx_ifq_idx() { return IOURingSQE.nzcrx_ifq_idx(address()); }
         /** @return the value of the {@code optlen} field. */
-        @NativeType("__u32")
-        public int optlen() { return IOURingSQE.noptlen(address()); }
+        public @NativeType("__u32") int optlen() { return IOURingSQE.noptlen(address()); }
         /** @return the value of the {@code addr_len} field. */
-        @NativeType("__u16")
-        public short addr_len() { return IOURingSQE.naddr_len(address()); }
+        public @NativeType("__u16") short addr_len() { return IOURingSQE.naddr_len(address()); }
         /** @return a {@link ShortBuffer} view of the {@code __pad3} field. */
-        @NativeType("__u16[1]")
-        public ShortBuffer __pad3() { return IOURingSQE.n__pad3(address()); }
+        public @NativeType("__u16[1]") ShortBuffer __pad3() { return IOURingSQE.n__pad3(address()); }
         /** @return the value at the specified index of the {@code __pad3} field. */
-        @NativeType("__u16")
-        public short __pad3(int index) { return IOURingSQE.n__pad3(address(), index); }
+        public @NativeType("__u16") short __pad3(int index) { return IOURingSQE.n__pad3(address(), index); }
         /** @return the value of the {@code addr3} field. */
-        @NativeType("__u64")
-        public long addr3() { return IOURingSQE.naddr3(address()); }
+        public @NativeType("__u64") long addr3() { return IOURingSQE.naddr3(address()); }
         /** @return a {@link LongBuffer} view of the {@code __pad2} field. */
-        @NativeType("__u64[1]")
-        public LongBuffer __pad2() { return IOURingSQE.n__pad2(address()); }
+        public @NativeType("__u64[1]") LongBuffer __pad2() { return IOURingSQE.n__pad2(address()); }
         /** @return the value at the specified index of the {@code __pad2} field. */
-        @NativeType("__u64")
-        public long __pad2(int index) { return IOURingSQE.n__pad2(address(), index); }
+        public @NativeType("__u64") long __pad2(int index) { return IOURingSQE.n__pad2(address(), index); }
         /** @return the value of the {@code attr_ptr} field. */
-        @NativeType("__u64")
-        public long attr_ptr() { return IOURingSQE.nattr_ptr(address()); }
+        public @NativeType("__u64") long attr_ptr() { return IOURingSQE.nattr_ptr(address()); }
         /** @return the value of the {@code attr_type_mask} field. */
-        @NativeType("__u64")
-        public long attr_type_mask() { return IOURingSQE.nattr_type_mask(address()); }
+        public @NativeType("__u64") long attr_type_mask() { return IOURingSQE.nattr_type_mask(address()); }
         /** @return the value of the {@code optval} field. */
-        @NativeType("__u64")
-        public long optval() { return IOURingSQE.noptval(address()); }
+        public @NativeType("__u64") long optval() { return IOURingSQE.noptval(address()); }
         /** @return a {@link ByteBuffer} view of the {@code cmd} field. */
-        @NativeType("__u8[0]")
-        public ByteBuffer cmd() { return IOURingSQE.ncmd(address()); }
+        public @NativeType("__u8[0]") ByteBuffer cmd() { return IOURingSQE.ncmd(address()); }
         /** @return the value at the specified index of the {@code cmd} field. */
-        @NativeType("__u8")
-        public byte cmd(int index) { return IOURingSQE.ncmd(address(), index); }
+        public @NativeType("__u8") byte cmd(int index) { return IOURingSQE.ncmd(address(), index); }
 
         /** Sets the specified value to the {@code opcode} field. */
         public IOURingSQE.Buffer opcode(@NativeType("__u8") byte value) { IOURingSQE.nopcode(address(), value); return this; }

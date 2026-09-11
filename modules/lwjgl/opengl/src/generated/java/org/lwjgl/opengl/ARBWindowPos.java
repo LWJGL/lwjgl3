@@ -10,7 +10,6 @@ import java.nio.*;
 import org.lwjgl.system.*;
 
 import static org.lwjgl.system.Checks.*;
-import static org.lwjgl.system.JNI.*;
 import static org.lwjgl.system.MemoryUtil.*;
 
 public class ARBWindowPos {
@@ -163,86 +162,6 @@ public class ARBWindowPos {
             check(p, 3);
         }
         nglWindowPos3dvARB(memAddress(p));
-    }
-
-    /** {@code void glWindowPos2ivARB(GLint const * p)} */
-    public static void glWindowPos2ivARB(@NativeType("GLint const *") int[] p) {
-        long __functionAddress = GL.getICD().glWindowPos2ivARB;
-        if (CHECKS) {
-            check(__functionAddress);
-            check(p, 2);
-        }
-        callPV(p, __functionAddress);
-    }
-
-    /** {@code void glWindowPos2svARB(GLshort const * p)} */
-    public static void glWindowPos2svARB(@NativeType("GLshort const *") short[] p) {
-        long __functionAddress = GL.getICD().glWindowPos2svARB;
-        if (CHECKS) {
-            check(__functionAddress);
-            check(p, 2);
-        }
-        callPV(p, __functionAddress);
-    }
-
-    /** {@code void glWindowPos2fvARB(GLfloat const * p)} */
-    public static void glWindowPos2fvARB(@NativeType("GLfloat const *") float[] p) {
-        long __functionAddress = GL.getICD().glWindowPos2fvARB;
-        if (CHECKS) {
-            check(__functionAddress);
-            check(p, 2);
-        }
-        callPV(p, __functionAddress);
-    }
-
-    /** {@code void glWindowPos2dvARB(GLdouble const * p)} */
-    public static void glWindowPos2dvARB(@NativeType("GLdouble const *") double[] p) {
-        long __functionAddress = GL.getICD().glWindowPos2dvARB;
-        if (CHECKS) {
-            check(__functionAddress);
-            check(p, 2);
-        }
-        callPV(p, __functionAddress);
-    }
-
-    /** {@code void glWindowPos3ivARB(GLint const * p)} */
-    public static void glWindowPos3ivARB(@NativeType("GLint const *") int[] p) {
-        long __functionAddress = GL.getICD().glWindowPos3ivARB;
-        if (CHECKS) {
-            check(__functionAddress);
-            check(p, 3);
-        }
-        callPV(p, __functionAddress);
-    }
-
-    /** {@code void glWindowPos3svARB(GLshort const * p)} */
-    public static void glWindowPos3svARB(@NativeType("GLshort const *") short[] p) {
-        long __functionAddress = GL.getICD().glWindowPos3svARB;
-        if (CHECKS) {
-            check(__functionAddress);
-            check(p, 3);
-        }
-        callPV(p, __functionAddress);
-    }
-
-    /** {@code void glWindowPos3fvARB(GLfloat const * p)} */
-    public static void glWindowPos3fvARB(@NativeType("GLfloat const *") float[] p) {
-        long __functionAddress = GL.getICD().glWindowPos3fvARB;
-        if (CHECKS) {
-            check(__functionAddress);
-            check(p, 3);
-        }
-        callPV(p, __functionAddress);
-    }
-
-    /** {@code void glWindowPos3dvARB(GLdouble const * p)} */
-    public static void glWindowPos3dvARB(@NativeType("GLdouble const *") double[] p) {
-        long __functionAddress = GL.getICD().glWindowPos3dvARB;
-        if (CHECKS) {
-            check(__functionAddress);
-            check(p, 3);
-        }
-        callPV(p, __functionAddress);
     }
 
 }

@@ -14,7 +14,6 @@ import org.lwjgl.system.*;
 
 import static org.lwjgl.system.Checks.*;
 import static org.lwjgl.system.MemoryUtil.*;
-import static org.lwjgl.system.MemoryStack.*;
 
 /**
  * <pre><code>
@@ -41,7 +40,7 @@ public class XrSpatialAnchorsDeleteInfoML extends Struct<XrSpatialAnchorsDeleteI
         UUIDS;
 
     static {
-        Layout layout = __struct(
+        var layout = __struct(
             __member(4),
             __member(POINTER_SIZE),
             __member(4),
@@ -73,24 +72,21 @@ public class XrSpatialAnchorsDeleteInfoML extends Struct<XrSpatialAnchorsDeleteI
      * <p>The created instance holds a strong reference to the container object.</p>
      */
     public XrSpatialAnchorsDeleteInfoML(ByteBuffer container) {
-        super(memAddress(container), __checkContainer(container, SIZEOF));
+        __checkContainer(container, SIZEOF);
+        super(memAddress(container), container);
     }
 
     @Override
     public int sizeof() { return SIZEOF; }
 
     /** @return the value of the {@code type} field. */
-    @NativeType("XrStructureType")
-    public int type() { return ntype(address()); }
+    public @NativeType("XrStructureType") int type() { return ntype(address()); }
     /** @return the value of the {@code next} field. */
-    @NativeType("void const *")
-    public long next() { return nnext(address()); }
+    public @NativeType("void const *") long next() { return nnext(address()); }
     /** @return the value of the {@code uuidCount} field. */
-    @NativeType("uint32_t")
-    public int uuidCount() { return nuuidCount(address()); }
+    public @NativeType("uint32_t") int uuidCount() { return nuuidCount(address()); }
     /** @return a {@link XrUuidEXT.Buffer} view of the struct array pointed to by the {@code uuids} field. */
-    @NativeType("XrUuidEXT const *")
-    public XrUuidEXT.Buffer uuids() { return nuuids(address()); }
+    public @NativeType("XrUuidEXT const *") XrUuidEXT.Buffer uuids() { return nuuids(address()); }
 
     /** Sets the specified value to the {@code type} field. */
     public XrSpatialAnchorsDeleteInfoML type(@NativeType("XrStructureType") int value) { ntype(address(), value); return this; }
@@ -110,7 +106,6 @@ public class XrSpatialAnchorsDeleteInfoML extends Struct<XrSpatialAnchorsDeleteI
         type(type);
         next(next);
         uuids(uuids);
-
         return this;
     }
 
@@ -140,7 +135,7 @@ public class XrSpatialAnchorsDeleteInfoML extends Struct<XrSpatialAnchorsDeleteI
 
     /** Returns a new {@code XrSpatialAnchorsDeleteInfoML} instance allocated with {@link BufferUtils}. */
     public static XrSpatialAnchorsDeleteInfoML create() {
-        ByteBuffer container = BufferUtils.createByteBuffer(SIZEOF);
+        var container = BufferUtils.createByteBuffer(SIZEOF);
         return new XrSpatialAnchorsDeleteInfoML(memAddress(container), container);
     }
 
@@ -178,7 +173,7 @@ public class XrSpatialAnchorsDeleteInfoML extends Struct<XrSpatialAnchorsDeleteI
      * @param capacity the buffer capacity
      */
     public static XrSpatialAnchorsDeleteInfoML.Buffer create(int capacity) {
-        ByteBuffer container = __create(capacity, SIZEOF);
+        var container = __create(capacity, SIZEOF);
         return new Buffer(memAddress(container), container, -1, 0, capacity, capacity);
     }
 
@@ -237,13 +232,13 @@ public class XrSpatialAnchorsDeleteInfoML extends Struct<XrSpatialAnchorsDeleteI
 
     // -----------------------------------
 
-    /** Unsafe version of {@link #type}. */
+    /** Unsafe version of {@link #type() type}. */
     public static int ntype(long struct) { return memGetInt(struct + XrSpatialAnchorsDeleteInfoML.TYPE); }
-    /** Unsafe version of {@link #next}. */
+    /** Unsafe version of {@link #next() next}. */
     public static long nnext(long struct) { return memGetAddress(struct + XrSpatialAnchorsDeleteInfoML.NEXT); }
-    /** Unsafe version of {@link #uuidCount}. */
+    /** Unsafe version of {@link #uuidCount() uuidCount}. */
     public static int nuuidCount(long struct) { return memGetInt(struct + XrSpatialAnchorsDeleteInfoML.UUIDCOUNT); }
-    /** Unsafe version of {@link #uuids}. */
+    /** Unsafe version of {@link #uuids() uuids}. */
     public static XrUuidEXT.Buffer nuuids(long struct) { return XrUuidEXT.create(memGetAddress(struct + XrSpatialAnchorsDeleteInfoML.UUIDS), nuuidCount(struct)); }
 
     /** Unsafe version of {@link #type(int) type}. */
@@ -253,7 +248,10 @@ public class XrSpatialAnchorsDeleteInfoML extends Struct<XrSpatialAnchorsDeleteI
     /** Sets the specified value to the {@code uuidCount} field of the specified {@code struct}. */
     public static void nuuidCount(long struct, int value) { memPutInt(struct + XrSpatialAnchorsDeleteInfoML.UUIDCOUNT, value); }
     /** Unsafe version of {@link #uuids(XrUuidEXT.Buffer) uuids}. */
-    public static void nuuids(long struct, XrUuidEXT.Buffer value) { memPutAddress(struct + XrSpatialAnchorsDeleteInfoML.UUIDS, value.address()); nuuidCount(struct, value.remaining()); }
+    public static void nuuids(long struct, XrUuidEXT.Buffer value) {
+        memPutAddress(struct + XrSpatialAnchorsDeleteInfoML.UUIDS, value.address());
+        nuuidCount(struct, value.remaining());
+    }
 
     /**
      * Validates pointer members that should not be {@code NULL}.
@@ -308,17 +306,13 @@ public class XrSpatialAnchorsDeleteInfoML extends Struct<XrSpatialAnchorsDeleteI
         }
 
         /** @return the value of the {@code type} field. */
-        @NativeType("XrStructureType")
-        public int type() { return XrSpatialAnchorsDeleteInfoML.ntype(address()); }
+        public @NativeType("XrStructureType") int type() { return XrSpatialAnchorsDeleteInfoML.ntype(address()); }
         /** @return the value of the {@code next} field. */
-        @NativeType("void const *")
-        public long next() { return XrSpatialAnchorsDeleteInfoML.nnext(address()); }
+        public @NativeType("void const *") long next() { return XrSpatialAnchorsDeleteInfoML.nnext(address()); }
         /** @return the value of the {@code uuidCount} field. */
-        @NativeType("uint32_t")
-        public int uuidCount() { return XrSpatialAnchorsDeleteInfoML.nuuidCount(address()); }
+        public @NativeType("uint32_t") int uuidCount() { return XrSpatialAnchorsDeleteInfoML.nuuidCount(address()); }
         /** @return a {@link XrUuidEXT.Buffer} view of the struct array pointed to by the {@code uuids} field. */
-        @NativeType("XrUuidEXT const *")
-        public XrUuidEXT.Buffer uuids() { return XrSpatialAnchorsDeleteInfoML.nuuids(address()); }
+        public @NativeType("XrUuidEXT const *") XrUuidEXT.Buffer uuids() { return XrSpatialAnchorsDeleteInfoML.nuuids(address()); }
 
         /** Sets the specified value to the {@code type} field. */
         public XrSpatialAnchorsDeleteInfoML.Buffer type(@NativeType("XrStructureType") int value) { XrSpatialAnchorsDeleteInfoML.ntype(address(), value); return this; }

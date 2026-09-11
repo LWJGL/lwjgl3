@@ -9,8 +9,6 @@ import java.nio.*;
 
 import org.lwjgl.system.*;
 
-import static org.lwjgl.system.Checks.*;
-import static org.lwjgl.system.JNI.*;
 import static org.lwjgl.system.MemoryUtil.*;
 
 public class ARBMatrixPalette {
@@ -102,24 +100,6 @@ public class ARBMatrixPalette {
     /** {@code void glMatrixIndexPointerARB(GLint size, GLenum type, GLsizei stride, void const * pointer)} */
     public static void glMatrixIndexPointerARB(@NativeType("GLint") int size, @NativeType("GLsizei") int stride, @NativeType("void const *") IntBuffer pointer) {
         nglMatrixIndexPointerARB(size, GL11.GL_UNSIGNED_INT, stride, memAddress(pointer));
-    }
-
-    /** {@code void glMatrixIndexuivARB(GLint size, GLuint * indices)} */
-    public static void glMatrixIndexuivARB(@NativeType("GLuint *") int[] indices) {
-        long __functionAddress = GL.getICD().glMatrixIndexuivARB;
-        if (CHECKS) {
-            check(__functionAddress);
-        }
-        callPV(indices.length, indices, __functionAddress);
-    }
-
-    /** {@code void glMatrixIndexusvARB(GLint size, GLushort * indices)} */
-    public static void glMatrixIndexusvARB(@NativeType("GLushort *") short[] indices) {
-        long __functionAddress = GL.getICD().glMatrixIndexusvARB;
-        if (CHECKS) {
-            check(__functionAddress);
-        }
-        callPV(indices.length, indices, __functionAddress);
     }
 
 }

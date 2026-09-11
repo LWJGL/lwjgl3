@@ -14,7 +14,6 @@ import org.lwjgl.system.*;
 
 import static org.lwjgl.system.Checks.*;
 import static org.lwjgl.system.MemoryUtil.*;
-import static org.lwjgl.system.MemoryStack.*;
 
 /**
  * <pre><code>
@@ -46,7 +45,7 @@ public class IOURingProbe extends Struct<IOURingProbe> implements NativeResource
     static {
         IOURingProbeOp.createSafe(NULL);
 
-        Layout layout = __struct(
+        var layout = __struct(
             __member(1),
             __member(1),
             __member(2),
@@ -80,24 +79,21 @@ public class IOURingProbe extends Struct<IOURingProbe> implements NativeResource
      * <p>The created instance holds a strong reference to the container object.</p>
      */
     public IOURingProbe(ByteBuffer container) {
-        super(memAddress(container), __checkContainer(container, SIZEOF));
+        __checkContainer(container, SIZEOF);
+        super(memAddress(container), container);
     }
 
     @Override
     public int sizeof() { return SIZEOF; }
 
     /** @return the value of the {@code last_op} field. */
-    @NativeType("__u8")
-    public byte last_op() { return nlast_op(address()); }
+    public @NativeType("__u8") byte last_op() { return nlast_op(address()); }
     /** @return the value of the {@code ops_len} field. */
-    @NativeType("__u8")
-    public byte ops_len() { return nops_len(address()); }
+    public @NativeType("__u8") byte ops_len() { return nops_len(address()); }
     /** @return a {@link IOURingProbeOp}.Buffer view of the {@code ops} field. */
-    @NativeType("struct io_uring_probe_op[0]")
-    public IOURingProbeOp.Buffer ops() { return nops(address()); }
+    public @NativeType("struct io_uring_probe_op[0]") IOURingProbeOp.Buffer ops() { return nops(address()); }
     /** @return a {@link IOURingProbeOp} view of the struct at the specified index of the {@code ops} field. */
-    @NativeType("struct io_uring_probe_op")
-    public IOURingProbeOp ops(int index) { return nops(address(), index); }
+    public @NativeType("struct io_uring_probe_op") IOURingProbeOp ops(int index) { return nops(address(), index); }
 
     /** Sets the specified value to the {@code last_op} field. */
     public IOURingProbe last_op(@NativeType("__u8") byte value) { nlast_op(address(), value); return this; }
@@ -121,7 +117,6 @@ public class IOURingProbe extends Struct<IOURingProbe> implements NativeResource
         last_op(last_op);
         ops_len(ops_len);
         ops(ops);
-
         return this;
     }
 
@@ -151,7 +146,7 @@ public class IOURingProbe extends Struct<IOURingProbe> implements NativeResource
 
     /** Returns a new {@code IOURingProbe} instance allocated with {@link BufferUtils}. */
     public static IOURingProbe create() {
-        ByteBuffer container = BufferUtils.createByteBuffer(SIZEOF);
+        var container = BufferUtils.createByteBuffer(SIZEOF);
         return new IOURingProbe(memAddress(container), container);
     }
 
@@ -189,7 +184,7 @@ public class IOURingProbe extends Struct<IOURingProbe> implements NativeResource
      * @param capacity the buffer capacity
      */
     public static IOURingProbe.Buffer create(int capacity) {
-        ByteBuffer container = __create(capacity, SIZEOF);
+        var container = __create(capacity, SIZEOF);
         return new Buffer(memAddress(container), container, -1, 0, capacity, capacity);
     }
 
@@ -248,21 +243,17 @@ public class IOURingProbe extends Struct<IOURingProbe> implements NativeResource
 
     // -----------------------------------
 
-    /** Unsafe version of {@link #last_op}. */
+    /** Unsafe version of {@link #last_op() last_op}. */
     public static byte nlast_op(long struct) { return memGetByte(struct + IOURingProbe.LAST_OP); }
-    /** Unsafe version of {@link #ops_len}. */
+    /** Unsafe version of {@link #ops_len() ops_len}. */
     public static byte nops_len(long struct) { return memGetByte(struct + IOURingProbe.OPS_LEN); }
     static short nresv(long struct) { return memGetShort(struct + IOURingProbe.RESV); }
     static IntBuffer nresv2(long struct) { return memIntBuffer(struct + IOURingProbe.RESV2, 3); }
-    static int nresv2(long struct, int index) {
-        return memGetInt(struct + IOURingProbe.RESV2 + check(index, 3) * 4);
-    }
-    /** Unsafe version of {@link #ops}. */
+    static int nresv2(long struct, int index) { return memGetInt(struct + IOURingProbe.RESV2 + check(index, 3) * 4); }
+    /** Unsafe version of {@link #ops() ops}. */
     public static IOURingProbeOp.Buffer nops(long struct) { return IOURingProbeOp.create(struct + IOURingProbe.OPS, 0); }
     /** Unsafe version of {@link #ops(int) ops}. */
-    public static IOURingProbeOp nops(long struct, int index) {
-        return IOURingProbeOp.create(struct + IOURingProbe.OPS + check(index, 0) * IOURingProbeOp.SIZEOF);
-    }
+    public static IOURingProbeOp nops(long struct, int index) { return IOURingProbeOp.create(struct + IOURingProbe.OPS + check(index, 0) * IOURingProbeOp.SIZEOF); }
 
     /** Unsafe version of {@link #last_op(byte) last_op}. */
     public static void nlast_op(long struct, byte value) { memPutByte(struct + IOURingProbe.LAST_OP, value); }
@@ -270,21 +261,21 @@ public class IOURingProbe extends Struct<IOURingProbe> implements NativeResource
     public static void nops_len(long struct, byte value) { memPutByte(struct + IOURingProbe.OPS_LEN, value); }
     static void nresv(long struct, short value) { memPutShort(struct + IOURingProbe.RESV, value); }
     static void nresv2(long struct, IntBuffer value) {
-        if (CHECKS) { checkGT(value, 3); }
+        if (CHECKS) {
+            checkGT(value, 3);
+        }
         memCopy(memAddress(value), struct + IOURingProbe.RESV2, value.remaining() * 4);
     }
-    static void nresv2(long struct, int index, int value) {
-        memPutInt(struct + IOURingProbe.RESV2 + check(index, 3) * 4, value);
-    }
+    static void nresv2(long struct, int index, int value) { memPutInt(struct + IOURingProbe.RESV2 + check(index, 3) * 4, value); }
     /** Unsafe version of {@link #ops(IOURingProbeOp.Buffer) ops}. */
     public static void nops(long struct, IOURingProbeOp.Buffer value) {
-        if (CHECKS) { checkGT(value, 0); }
+        if (CHECKS) {
+            checkGT(value, 0);
+        }
         memCopy(value.address(), struct + IOURingProbe.OPS, value.remaining() * IOURingProbeOp.SIZEOF);
     }
     /** Unsafe version of {@link #ops(int, IOURingProbeOp) ops}. */
-    public static void nops(long struct, int index, IOURingProbeOp value) {
-        memCopy(value.address(), struct + IOURingProbe.OPS + check(index, 0) * IOURingProbeOp.SIZEOF, IOURingProbeOp.SIZEOF);
-    }
+    public static void nops(long struct, int index, IOURingProbeOp value) { memCopy(value.address(), struct + IOURingProbe.OPS + check(index, 0) * IOURingProbeOp.SIZEOF, IOURingProbeOp.SIZEOF); }
 
     // -----------------------------------
 
@@ -330,17 +321,13 @@ public class IOURingProbe extends Struct<IOURingProbe> implements NativeResource
         }
 
         /** @return the value of the {@code last_op} field. */
-        @NativeType("__u8")
-        public byte last_op() { return IOURingProbe.nlast_op(address()); }
+        public @NativeType("__u8") byte last_op() { return IOURingProbe.nlast_op(address()); }
         /** @return the value of the {@code ops_len} field. */
-        @NativeType("__u8")
-        public byte ops_len() { return IOURingProbe.nops_len(address()); }
+        public @NativeType("__u8") byte ops_len() { return IOURingProbe.nops_len(address()); }
         /** @return a {@link IOURingProbeOp}.Buffer view of the {@code ops} field. */
-        @NativeType("struct io_uring_probe_op[0]")
-        public IOURingProbeOp.Buffer ops() { return IOURingProbe.nops(address()); }
+        public @NativeType("struct io_uring_probe_op[0]") IOURingProbeOp.Buffer ops() { return IOURingProbe.nops(address()); }
         /** @return a {@link IOURingProbeOp} view of the struct at the specified index of the {@code ops} field. */
-        @NativeType("struct io_uring_probe_op")
-        public IOURingProbeOp ops(int index) { return IOURingProbe.nops(address(), index); }
+        public @NativeType("struct io_uring_probe_op") IOURingProbeOp ops(int index) { return IOURingProbe.nops(address(), index); }
 
         /** Sets the specified value to the {@code last_op} field. */
         public IOURingProbe.Buffer last_op(@NativeType("__u8") byte value) { IOURingProbe.nlast_op(address(), value); return this; }

@@ -13,7 +13,6 @@ import org.lwjgl.*;
 import org.lwjgl.system.*;
 
 import static org.lwjgl.system.MemoryUtil.*;
-import static org.lwjgl.system.MemoryStack.*;
 
 /**
  * <pre>{@code
@@ -38,7 +37,7 @@ public class VkPhysicalDevicePresentWait2FeaturesKHR extends Struct<VkPhysicalDe
         PRESENTWAIT2;
 
     static {
-        Layout layout = __struct(
+        var layout = __struct(
             __member(4),
             __member(POINTER_SIZE),
             __member(4)
@@ -68,21 +67,19 @@ public class VkPhysicalDevicePresentWait2FeaturesKHR extends Struct<VkPhysicalDe
      * <p>The created instance holds a strong reference to the container object.</p>
      */
     public VkPhysicalDevicePresentWait2FeaturesKHR(ByteBuffer container) {
-        super(memAddress(container), __checkContainer(container, SIZEOF));
+        __checkContainer(container, SIZEOF);
+        super(memAddress(container), container);
     }
 
     @Override
     public int sizeof() { return SIZEOF; }
 
     /** @return the value of the {@code sType} field. */
-    @NativeType("VkStructureType")
-    public int sType() { return nsType(address()); }
+    public @NativeType("VkStructureType") int sType() { return nsType(address()); }
     /** @return the value of the {@code pNext} field. */
-    @NativeType("void *")
-    public long pNext() { return npNext(address()); }
+    public @NativeType("void *") long pNext() { return npNext(address()); }
     /** @return the value of the {@code presentWait2} field. */
-    @NativeType("VkBool32")
-    public boolean presentWait2() { return npresentWait2(address()) != 0; }
+    public @NativeType("VkBool32") boolean presentWait2() { return npresentWait2(address()) != 0; }
 
     /** Sets the specified value to the {@code sType} field. */
     public VkPhysicalDevicePresentWait2FeaturesKHR sType(@NativeType("VkStructureType") int value) { nsType(address(), value); return this; }
@@ -102,7 +99,6 @@ public class VkPhysicalDevicePresentWait2FeaturesKHR extends Struct<VkPhysicalDe
         sType(sType);
         pNext(pNext);
         presentWait2(presentWait2);
-
         return this;
     }
 
@@ -132,7 +128,7 @@ public class VkPhysicalDevicePresentWait2FeaturesKHR extends Struct<VkPhysicalDe
 
     /** Returns a new {@code VkPhysicalDevicePresentWait2FeaturesKHR} instance allocated with {@link BufferUtils}. */
     public static VkPhysicalDevicePresentWait2FeaturesKHR create() {
-        ByteBuffer container = BufferUtils.createByteBuffer(SIZEOF);
+        var container = BufferUtils.createByteBuffer(SIZEOF);
         return new VkPhysicalDevicePresentWait2FeaturesKHR(memAddress(container), container);
     }
 
@@ -170,7 +166,7 @@ public class VkPhysicalDevicePresentWait2FeaturesKHR extends Struct<VkPhysicalDe
      * @param capacity the buffer capacity
      */
     public static VkPhysicalDevicePresentWait2FeaturesKHR.Buffer create(int capacity) {
-        ByteBuffer container = __create(capacity, SIZEOF);
+        var container = __create(capacity, SIZEOF);
         return new Buffer(memAddress(container), container, -1, 0, capacity, capacity);
     }
 
@@ -229,11 +225,11 @@ public class VkPhysicalDevicePresentWait2FeaturesKHR extends Struct<VkPhysicalDe
 
     // -----------------------------------
 
-    /** Unsafe version of {@link #sType}. */
+    /** Unsafe version of {@link #sType() sType}. */
     public static int nsType(long struct) { return memGetInt(struct + VkPhysicalDevicePresentWait2FeaturesKHR.STYPE); }
-    /** Unsafe version of {@link #pNext}. */
+    /** Unsafe version of {@link #pNext() pNext}. */
     public static long npNext(long struct) { return memGetAddress(struct + VkPhysicalDevicePresentWait2FeaturesKHR.PNEXT); }
-    /** Unsafe version of {@link #presentWait2}. */
+    /** Unsafe version of {@link #presentWait2() presentWait2}. */
     public static int npresentWait2(long struct) { return memGetInt(struct + VkPhysicalDevicePresentWait2FeaturesKHR.PRESENTWAIT2); }
 
     /** Unsafe version of {@link #sType(int) sType}. */
@@ -287,14 +283,11 @@ public class VkPhysicalDevicePresentWait2FeaturesKHR extends Struct<VkPhysicalDe
         }
 
         /** @return the value of the {@code sType} field. */
-        @NativeType("VkStructureType")
-        public int sType() { return VkPhysicalDevicePresentWait2FeaturesKHR.nsType(address()); }
+        public @NativeType("VkStructureType") int sType() { return VkPhysicalDevicePresentWait2FeaturesKHR.nsType(address()); }
         /** @return the value of the {@code pNext} field. */
-        @NativeType("void *")
-        public long pNext() { return VkPhysicalDevicePresentWait2FeaturesKHR.npNext(address()); }
+        public @NativeType("void *") long pNext() { return VkPhysicalDevicePresentWait2FeaturesKHR.npNext(address()); }
         /** @return the value of the {@code presentWait2} field. */
-        @NativeType("VkBool32")
-        public boolean presentWait2() { return VkPhysicalDevicePresentWait2FeaturesKHR.npresentWait2(address()) != 0; }
+        public @NativeType("VkBool32") boolean presentWait2() { return VkPhysicalDevicePresentWait2FeaturesKHR.npresentWait2(address()) != 0; }
 
         /** Sets the specified value to the {@code sType} field. */
         public VkPhysicalDevicePresentWait2FeaturesKHR.Buffer sType(@NativeType("VkStructureType") int value) { VkPhysicalDevicePresentWait2FeaturesKHR.nsType(address(), value); return this; }

@@ -42,7 +42,7 @@ public class FT_PaintSkew extends Struct<FT_PaintSkew> {
     static {
         FT_OpaquePaint.createSafe(NULL);
 
-        Layout layout = __struct(
+        var layout = __struct(
             __member(FT_OpaquePaint.SIZEOF, FT_OpaquePaint.ALIGNOF),
             __member(CLONG_SIZE),
             __member(CLONG_SIZE),
@@ -76,27 +76,23 @@ public class FT_PaintSkew extends Struct<FT_PaintSkew> {
      * <p>The created instance holds a strong reference to the container object.</p>
      */
     public FT_PaintSkew(ByteBuffer container) {
-        super(memAddress(container), __checkContainer(container, SIZEOF));
+        __checkContainer(container, SIZEOF);
+        super(memAddress(container), container);
     }
 
     @Override
     public int sizeof() { return SIZEOF; }
 
     /** @return a {@link FT_OpaquePaint} view of the {@code paint} field. */
-    @NativeType("FT_OpaquePaintRec")
-    public FT_OpaquePaint paint() { return npaint(address()); }
+    public @NativeType("FT_OpaquePaintRec") FT_OpaquePaint paint() { return npaint(address()); }
     /** @return the value of the {@code x_skew_angle} field. */
-    @NativeType("FT_Fixed")
-    public long x_skew_angle() { return nx_skew_angle(address()); }
+    public @NativeType("FT_Fixed") long x_skew_angle() { return nx_skew_angle(address()); }
     /** @return the value of the {@code y_skew_angle} field. */
-    @NativeType("FT_Fixed")
-    public long y_skew_angle() { return ny_skew_angle(address()); }
+    public @NativeType("FT_Fixed") long y_skew_angle() { return ny_skew_angle(address()); }
     /** @return the value of the {@code center_x} field. */
-    @NativeType("FT_Fixed")
-    public long center_x() { return ncenter_x(address()); }
+    public @NativeType("FT_Fixed") long center_x() { return ncenter_x(address()); }
     /** @return the value of the {@code center_y} field. */
-    @NativeType("FT_Fixed")
-    public long center_y() { return ncenter_y(address()); }
+    public @NativeType("FT_Fixed") long center_y() { return ncenter_y(address()); }
 
     // -----------------------------------
 
@@ -127,15 +123,15 @@ public class FT_PaintSkew extends Struct<FT_PaintSkew> {
 
     // -----------------------------------
 
-    /** Unsafe version of {@link #paint}. */
+    /** Unsafe version of {@link #paint() paint}. */
     public static FT_OpaquePaint npaint(long struct) { return FT_OpaquePaint.create(struct + FT_PaintSkew.PAINT); }
-    /** Unsafe version of {@link #x_skew_angle}. */
+    /** Unsafe version of {@link #x_skew_angle() x_skew_angle}. */
     public static long nx_skew_angle(long struct) { return memGetCLong(struct + FT_PaintSkew.X_SKEW_ANGLE); }
-    /** Unsafe version of {@link #y_skew_angle}. */
+    /** Unsafe version of {@link #y_skew_angle() y_skew_angle}. */
     public static long ny_skew_angle(long struct) { return memGetCLong(struct + FT_PaintSkew.Y_SKEW_ANGLE); }
-    /** Unsafe version of {@link #center_x}. */
+    /** Unsafe version of {@link #center_x() center_x}. */
     public static long ncenter_x(long struct) { return memGetCLong(struct + FT_PaintSkew.CENTER_X); }
-    /** Unsafe version of {@link #center_y}. */
+    /** Unsafe version of {@link #center_y() center_y}. */
     public static long ncenter_y(long struct) { return memGetCLong(struct + FT_PaintSkew.CENTER_Y); }
 
     // -----------------------------------
@@ -182,20 +178,15 @@ public class FT_PaintSkew extends Struct<FT_PaintSkew> {
         }
 
         /** @return a {@link FT_OpaquePaint} view of the {@code paint} field. */
-        @NativeType("FT_OpaquePaintRec")
-        public FT_OpaquePaint paint() { return FT_PaintSkew.npaint(address()); }
+        public @NativeType("FT_OpaquePaintRec") FT_OpaquePaint paint() { return FT_PaintSkew.npaint(address()); }
         /** @return the value of the {@code x_skew_angle} field. */
-        @NativeType("FT_Fixed")
-        public long x_skew_angle() { return FT_PaintSkew.nx_skew_angle(address()); }
+        public @NativeType("FT_Fixed") long x_skew_angle() { return FT_PaintSkew.nx_skew_angle(address()); }
         /** @return the value of the {@code y_skew_angle} field. */
-        @NativeType("FT_Fixed")
-        public long y_skew_angle() { return FT_PaintSkew.ny_skew_angle(address()); }
+        public @NativeType("FT_Fixed") long y_skew_angle() { return FT_PaintSkew.ny_skew_angle(address()); }
         /** @return the value of the {@code center_x} field. */
-        @NativeType("FT_Fixed")
-        public long center_x() { return FT_PaintSkew.ncenter_x(address()); }
+        public @NativeType("FT_Fixed") long center_x() { return FT_PaintSkew.ncenter_x(address()); }
         /** @return the value of the {@code center_y} field. */
-        @NativeType("FT_Fixed")
-        public long center_y() { return FT_PaintSkew.ncenter_y(address()); }
+        public @NativeType("FT_Fixed") long center_y() { return FT_PaintSkew.ncenter_y(address()); }
 
     }
 

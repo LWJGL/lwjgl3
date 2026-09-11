@@ -151,14 +151,8 @@ public class ARBInternalformatQuery2 {
     }
 
     /** {@code void glGetInternalformati64v(GLenum target, GLenum internalformat, GLenum pname, GLsizei bufSize, GLint64 * params)} */
-    @NativeType("void")
-    public static long glGetInternalformati64(@NativeType("GLenum") int target, @NativeType("GLenum") int internalformat, @NativeType("GLenum") int pname) {
+    public static @NativeType("void") long glGetInternalformati64(@NativeType("GLenum") int target, @NativeType("GLenum") int internalformat, @NativeType("GLenum") int pname) {
         return GL43C.glGetInternalformati64(target, internalformat, pname);
-    }
-
-    /** {@code void glGetInternalformati64v(GLenum target, GLenum internalformat, GLenum pname, GLsizei bufSize, GLint64 * params)} */
-    public static void glGetInternalformati64v(@NativeType("GLenum") int target, @NativeType("GLenum") int internalformat, @NativeType("GLenum") int pname, @NativeType("GLint64 *") long[] params) {
-        GL43C.glGetInternalformati64v(target, internalformat, pname, params);
     }
 
 }

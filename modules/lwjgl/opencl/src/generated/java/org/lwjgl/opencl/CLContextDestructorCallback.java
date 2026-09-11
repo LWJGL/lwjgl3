@@ -8,41 +8,31 @@ package org.lwjgl.opencl;
 import org.jspecify.annotations.*;
 
 import org.lwjgl.system.*;
+import org.lwjgl.system.ffm.*;
 
 import static org.lwjgl.system.MemoryUtil.*;
+import static org.lwjgl.system.ffm.FFM.*;
 
 /** Callback function: {@link #invoke (* anonymous)} */
-public abstract class CLContextDestructorCallback extends Callback implements CLContextDestructorCallbackI {
+@FunctionalInterface
+@NativeType("void (*) (cl_context, void *)")
+public interface CLContextDestructorCallback extends Callback {
 
-    /**
-     * Creates a {@code CLContextDestructorCallback} instance from the specified function pointer.
-     *
-     * @return the new {@code CLContextDestructorCallback}
-     */
-    public static CLContextDestructorCallback create(long functionPointer) { return create(Callback.get(functionPointer), functionPointer); }
+    UpcallBinder<CLContextDestructorCallback> $ = ffmUpcall(CLContextDestructorCallback.class, CL.LazyInit.BINDER_CONFIG);
+
+    @Override
+    default UpcallBinder<CLContextDestructorCallback> binder() { return $; }
+
+    /** Creates a {@code CLContextDestructorCallback} instance from the specified function pointer. */
+    static CLContextDestructorCallback create(long functionPointer) { return $.container(Upcalls.get(functionPointer), functionPointer); }
 
     /** Like {@link #create(long) create}, but returns {@code null} if {@code functionPointer} is {@code NULL}. */
-    public static @Nullable CLContextDestructorCallback createSafe(long functionPointer) { return functionPointer == NULL ? null : create(functionPointer); }
+    static @Nullable CLContextDestructorCallback createSafe(long functionPointer) { return functionPointer == NULL ? null : create(functionPointer); }
 
-    /** Creates a {@code CLContextDestructorCallback} instance that delegates to the specified {@code CLContextDestructorCallbackI} instance. */
-    public static CLContextDestructorCallback create(CLContextDestructorCallbackI instance) { return create(instance, instance.address()); }
+    /** Creates a {@code CLContextDestructorCallback} instance that delegates to the specified callback. */
+    static CLContextDestructorCallback create(CLContextDestructorCallback instance) { return $.container(instance, instance.address()); }
 
-    private static CLContextDestructorCallback create(CLContextDestructorCallbackI instance, long functionPointer) {
-        return instance instanceof CLContextDestructorCallback
-            ? (CLContextDestructorCallback)instance
-            : new CLContextDestructorCallback(functionPointer) {
-                @Override public void invoke(long context, long user_data) {
-                    instance.invoke(context, user_data);
-                }
-            };
-    }
-
-    protected CLContextDestructorCallback() {
-        super(DESCRIPTOR);
-    }
-
-    CLContextDestructorCallback(long functionPointer) {
-        super(functionPointer);
-    }
+    /** {@code void (*) (cl_context context, void * user_data)} */
+    void invoke(@FFMPointer @NativeType("cl_context") long context, @FFMPointer @NativeType("void *") long user_data);
 
 }

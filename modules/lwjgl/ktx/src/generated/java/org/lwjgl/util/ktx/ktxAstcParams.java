@@ -14,7 +14,6 @@ import org.lwjgl.system.*;
 
 import static org.lwjgl.system.Checks.*;
 import static org.lwjgl.system.MemoryUtil.*;
-import static org.lwjgl.system.MemoryStack.*;
 
 /**
  * <pre>{@code
@@ -51,7 +50,7 @@ public class ktxAstcParams extends Struct<ktxAstcParams> implements NativeResour
         INPUTSWIZZLE;
 
     static {
-        Layout layout = __struct(
+        var layout = __struct(
             __member(4),
             __member(1),
             __member(4),
@@ -93,42 +92,33 @@ public class ktxAstcParams extends Struct<ktxAstcParams> implements NativeResour
      * <p>The created instance holds a strong reference to the container object.</p>
      */
     public ktxAstcParams(ByteBuffer container) {
-        super(memAddress(container), __checkContainer(container, SIZEOF));
+        __checkContainer(container, SIZEOF);
+        super(memAddress(container), container);
     }
 
     @Override
     public int sizeof() { return SIZEOF; }
 
     /** @return the value of the {@code structSize} field. */
-    @NativeType("ktx_uint32_t")
-    public int structSize() { return nstructSize(address()); }
+    public @NativeType("ktx_uint32_t") int structSize() { return nstructSize(address()); }
     /** @return the value of the {@code verbose} field. */
-    @NativeType("ktx_bool_t")
-    public boolean verbose() { return nverbose(address()); }
+    public @NativeType("ktx_bool_t") boolean verbose() { return nverbose(address()); }
     /** @return the value of the {@code threadCount} field. */
-    @NativeType("ktx_uint32_t")
-    public int threadCount() { return nthreadCount(address()); }
+    public @NativeType("ktx_uint32_t") int threadCount() { return nthreadCount(address()); }
     /** @return the value of the {@code blockDimension} field. */
-    @NativeType("ktx_uint32_t")
-    public int blockDimension() { return nblockDimension(address()); }
+    public @NativeType("ktx_uint32_t") int blockDimension() { return nblockDimension(address()); }
     /** @return the value of the {@code mode} field. */
-    @NativeType("ktx_uint32_t")
-    public int mode() { return nmode(address()); }
+    public @NativeType("ktx_uint32_t") int mode() { return nmode(address()); }
     /** @return the value of the {@code qualityLevel} field. */
-    @NativeType("ktx_pack_astc_quality_levels")
-    public int qualityLevel() { return nqualityLevel(address()); }
+    public @NativeType("ktx_pack_astc_quality_levels") int qualityLevel() { return nqualityLevel(address()); }
     /** @return the value of the {@code normalMap} field. */
-    @NativeType("ktx_bool_t")
-    public boolean normalMap() { return nnormalMap(address()); }
+    public @NativeType("ktx_bool_t") boolean normalMap() { return nnormalMap(address()); }
     /** @return the value of the {@code perceptual} field. */
-    @NativeType("ktx_bool_t")
-    public boolean perceptual() { return nperceptual(address()); }
+    public @NativeType("ktx_bool_t") boolean perceptual() { return nperceptual(address()); }
     /** @return a {@link ByteBuffer} view of the {@code inputSwizzle} field. */
-    @NativeType("char[4]")
-    public ByteBuffer inputSwizzle() { return ninputSwizzle(address()); }
+    public @NativeType("char[4]") ByteBuffer inputSwizzle() { return ninputSwizzle(address()); }
     /** @return the value at the specified index of the {@code inputSwizzle} field. */
-    @NativeType("char")
-    public byte inputSwizzle(int index) { return ninputSwizzle(address(), index); }
+    public @NativeType("char") byte inputSwizzle(int index) { return ninputSwizzle(address(), index); }
 
     /** Sets the specified value to the {@code structSize} field. */
     public ktxAstcParams structSize(@NativeType("ktx_uint32_t") int value) { nstructSize(address(), value); return this; }
@@ -172,7 +162,6 @@ public class ktxAstcParams extends Struct<ktxAstcParams> implements NativeResour
         normalMap(normalMap);
         perceptual(perceptual);
         inputSwizzle(inputSwizzle);
-
         return this;
     }
 
@@ -202,7 +191,7 @@ public class ktxAstcParams extends Struct<ktxAstcParams> implements NativeResour
 
     /** Returns a new {@code ktxAstcParams} instance allocated with {@link BufferUtils}. */
     public static ktxAstcParams create() {
-        ByteBuffer container = BufferUtils.createByteBuffer(SIZEOF);
+        var container = BufferUtils.createByteBuffer(SIZEOF);
         return new ktxAstcParams(memAddress(container), container);
     }
 
@@ -240,7 +229,7 @@ public class ktxAstcParams extends Struct<ktxAstcParams> implements NativeResour
      * @param capacity the buffer capacity
      */
     public static ktxAstcParams.Buffer create(int capacity) {
-        ByteBuffer container = __create(capacity, SIZEOF);
+        var container = __create(capacity, SIZEOF);
         return new Buffer(memAddress(container), container, -1, 0, capacity, capacity);
     }
 
@@ -299,28 +288,26 @@ public class ktxAstcParams extends Struct<ktxAstcParams> implements NativeResour
 
     // -----------------------------------
 
-    /** Unsafe version of {@link #structSize}. */
+    /** Unsafe version of {@link #structSize() structSize}. */
     public static int nstructSize(long struct) { return memGetInt(struct + ktxAstcParams.STRUCTSIZE); }
-    /** Unsafe version of {@link #verbose}. */
+    /** Unsafe version of {@link #verbose() verbose}. */
     public static boolean nverbose(long struct) { return memGetByte(struct + ktxAstcParams.VERBOSE) != 0; }
-    /** Unsafe version of {@link #threadCount}. */
+    /** Unsafe version of {@link #threadCount() threadCount}. */
     public static int nthreadCount(long struct) { return memGetInt(struct + ktxAstcParams.THREADCOUNT); }
-    /** Unsafe version of {@link #blockDimension}. */
+    /** Unsafe version of {@link #blockDimension() blockDimension}. */
     public static int nblockDimension(long struct) { return memGetInt(struct + ktxAstcParams.BLOCKDIMENSION); }
-    /** Unsafe version of {@link #mode}. */
+    /** Unsafe version of {@link #mode() mode}. */
     public static int nmode(long struct) { return memGetInt(struct + ktxAstcParams.MODE); }
-    /** Unsafe version of {@link #qualityLevel}. */
+    /** Unsafe version of {@link #qualityLevel() qualityLevel}. */
     public static int nqualityLevel(long struct) { return memGetInt(struct + ktxAstcParams.QUALITYLEVEL); }
-    /** Unsafe version of {@link #normalMap}. */
+    /** Unsafe version of {@link #normalMap() normalMap}. */
     public static boolean nnormalMap(long struct) { return memGetByte(struct + ktxAstcParams.NORMALMAP) != 0; }
-    /** Unsafe version of {@link #perceptual}. */
+    /** Unsafe version of {@link #perceptual() perceptual}. */
     public static boolean nperceptual(long struct) { return memGetByte(struct + ktxAstcParams.PERCEPTUAL) != 0; }
-    /** Unsafe version of {@link #inputSwizzle}. */
+    /** Unsafe version of {@link #inputSwizzle() inputSwizzle}. */
     public static ByteBuffer ninputSwizzle(long struct) { return memByteBuffer(struct + ktxAstcParams.INPUTSWIZZLE, 4); }
     /** Unsafe version of {@link #inputSwizzle(int) inputSwizzle}. */
-    public static byte ninputSwizzle(long struct, int index) {
-        return memGetByte(struct + ktxAstcParams.INPUTSWIZZLE + check(index, 4) * 1);
-    }
+    public static byte ninputSwizzle(long struct, int index) { return memGetByte(struct + ktxAstcParams.INPUTSWIZZLE + check(index, 4) * 1); }
 
     /** Unsafe version of {@link #structSize(int) structSize}. */
     public static void nstructSize(long struct, int value) { memPutInt(struct + ktxAstcParams.STRUCTSIZE, value); }
@@ -340,13 +327,13 @@ public class ktxAstcParams extends Struct<ktxAstcParams> implements NativeResour
     public static void nperceptual(long struct, boolean value) { memPutByte(struct + ktxAstcParams.PERCEPTUAL, value ? (byte)1 : (byte)0); }
     /** Unsafe version of {@link #inputSwizzle(ByteBuffer) inputSwizzle}. */
     public static void ninputSwizzle(long struct, ByteBuffer value) {
-        if (CHECKS) { checkGT(value, 4); }
+        if (CHECKS) {
+            checkGT(value, 4);
+        }
         memCopy(memAddress(value), struct + ktxAstcParams.INPUTSWIZZLE, value.remaining() * 1);
     }
     /** Unsafe version of {@link #inputSwizzle(int, byte) inputSwizzle}. */
-    public static void ninputSwizzle(long struct, int index, byte value) {
-        memPutByte(struct + ktxAstcParams.INPUTSWIZZLE + check(index, 4) * 1, value);
-    }
+    public static void ninputSwizzle(long struct, int index, byte value) { memPutByte(struct + ktxAstcParams.INPUTSWIZZLE + check(index, 4) * 1, value); }
 
     // -----------------------------------
 
@@ -392,35 +379,25 @@ public class ktxAstcParams extends Struct<ktxAstcParams> implements NativeResour
         }
 
         /** @return the value of the {@code structSize} field. */
-        @NativeType("ktx_uint32_t")
-        public int structSize() { return ktxAstcParams.nstructSize(address()); }
+        public @NativeType("ktx_uint32_t") int structSize() { return ktxAstcParams.nstructSize(address()); }
         /** @return the value of the {@code verbose} field. */
-        @NativeType("ktx_bool_t")
-        public boolean verbose() { return ktxAstcParams.nverbose(address()); }
+        public @NativeType("ktx_bool_t") boolean verbose() { return ktxAstcParams.nverbose(address()); }
         /** @return the value of the {@code threadCount} field. */
-        @NativeType("ktx_uint32_t")
-        public int threadCount() { return ktxAstcParams.nthreadCount(address()); }
+        public @NativeType("ktx_uint32_t") int threadCount() { return ktxAstcParams.nthreadCount(address()); }
         /** @return the value of the {@code blockDimension} field. */
-        @NativeType("ktx_uint32_t")
-        public int blockDimension() { return ktxAstcParams.nblockDimension(address()); }
+        public @NativeType("ktx_uint32_t") int blockDimension() { return ktxAstcParams.nblockDimension(address()); }
         /** @return the value of the {@code mode} field. */
-        @NativeType("ktx_uint32_t")
-        public int mode() { return ktxAstcParams.nmode(address()); }
+        public @NativeType("ktx_uint32_t") int mode() { return ktxAstcParams.nmode(address()); }
         /** @return the value of the {@code qualityLevel} field. */
-        @NativeType("ktx_pack_astc_quality_levels")
-        public int qualityLevel() { return ktxAstcParams.nqualityLevel(address()); }
+        public @NativeType("ktx_pack_astc_quality_levels") int qualityLevel() { return ktxAstcParams.nqualityLevel(address()); }
         /** @return the value of the {@code normalMap} field. */
-        @NativeType("ktx_bool_t")
-        public boolean normalMap() { return ktxAstcParams.nnormalMap(address()); }
+        public @NativeType("ktx_bool_t") boolean normalMap() { return ktxAstcParams.nnormalMap(address()); }
         /** @return the value of the {@code perceptual} field. */
-        @NativeType("ktx_bool_t")
-        public boolean perceptual() { return ktxAstcParams.nperceptual(address()); }
+        public @NativeType("ktx_bool_t") boolean perceptual() { return ktxAstcParams.nperceptual(address()); }
         /** @return a {@link ByteBuffer} view of the {@code inputSwizzle} field. */
-        @NativeType("char[4]")
-        public ByteBuffer inputSwizzle() { return ktxAstcParams.ninputSwizzle(address()); }
+        public @NativeType("char[4]") ByteBuffer inputSwizzle() { return ktxAstcParams.ninputSwizzle(address()); }
         /** @return the value at the specified index of the {@code inputSwizzle} field. */
-        @NativeType("char")
-        public byte inputSwizzle(int index) { return ktxAstcParams.ninputSwizzle(address(), index); }
+        public @NativeType("char") byte inputSwizzle(int index) { return ktxAstcParams.ninputSwizzle(address(), index); }
 
         /** Sets the specified value to the {@code structSize} field. */
         public ktxAstcParams.Buffer structSize(@NativeType("ktx_uint32_t") int value) { ktxAstcParams.nstructSize(address(), value); return this; }

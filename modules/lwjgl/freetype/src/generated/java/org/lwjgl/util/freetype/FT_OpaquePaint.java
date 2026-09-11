@@ -11,9 +11,11 @@ import java.nio.*;
 
 import org.lwjgl.*;
 import org.lwjgl.system.*;
+import org.lwjgl.system.Struct;
+import org.lwjgl.system.ffm.*;
 
 import static org.lwjgl.system.MemoryUtil.*;
-import static org.lwjgl.system.MemoryStack.*;
+import static org.lwjgl.system.ffm.FFM.*;
 
 /**
  * <pre>{@code
@@ -37,7 +39,7 @@ public class FT_OpaquePaint extends Struct<FT_OpaquePaint> implements NativeReso
         INSERT_ROOT_TRANSFORM;
 
     static {
-        Layout layout = __struct(
+        var layout = __struct(
             __member(POINTER_SIZE),
             __member(1)
         );
@@ -48,6 +50,15 @@ public class FT_OpaquePaint extends Struct<FT_OpaquePaint> implements NativeReso
         P = layout.offsetof(0);
         INSERT_ROOT_TRANSFORM = layout.offsetof(1);
     }
+
+    /** Native layout model for by-value calls. */
+    public interface FFM {}
+
+    /** The FFM binder for this struct. */
+    public static final StructBinder<FFM> $ = ffmStruct(FFM.class, FreeType.LazyInit.BINDER_CONFIG)
+        .m("p", opaque.p())
+        .m("insert_root_transform", bool)
+        .build();
 
     protected FT_OpaquePaint(long address, @Nullable ByteBuffer container) {
         super(address, container);
@@ -65,18 +76,17 @@ public class FT_OpaquePaint extends Struct<FT_OpaquePaint> implements NativeReso
      * <p>The created instance holds a strong reference to the container object.</p>
      */
     public FT_OpaquePaint(ByteBuffer container) {
-        super(memAddress(container), __checkContainer(container, SIZEOF));
+        __checkContainer(container, SIZEOF);
+        super(memAddress(container), container);
     }
 
     @Override
     public int sizeof() { return SIZEOF; }
 
     /** @return a {@link ByteBuffer} view of the data pointed to by the {@code p} field. */
-    @NativeType("FT_Byte *")
-    public @Nullable ByteBuffer p(int capacity) { return np(address(), capacity); }
+    public @Nullable @NativeType("FT_Byte *") ByteBuffer p(int capacity) { return np(address(), capacity); }
     /** @return the value of the {@code insert_root_transform} field. */
-    @NativeType("FT_Bool")
-    public boolean insert_root_transform() { return ninsert_root_transform(address()); }
+    public @NativeType("FT_Bool") boolean insert_root_transform() { return ninsert_root_transform(address()); }
 
     // -----------------------------------
 
@@ -92,7 +102,7 @@ public class FT_OpaquePaint extends Struct<FT_OpaquePaint> implements NativeReso
 
     /** Returns a new {@code FT_OpaquePaint} instance allocated with {@link BufferUtils}. */
     public static FT_OpaquePaint create() {
-        ByteBuffer container = BufferUtils.createByteBuffer(SIZEOF);
+        var container = BufferUtils.createByteBuffer(SIZEOF);
         return new FT_OpaquePaint(memAddress(container), container);
     }
 
@@ -130,7 +140,7 @@ public class FT_OpaquePaint extends Struct<FT_OpaquePaint> implements NativeReso
      * @param capacity the buffer capacity
      */
     public static FT_OpaquePaint.Buffer create(int capacity) {
-        ByteBuffer container = __create(capacity, SIZEOF);
+        var container = __create(capacity, SIZEOF);
         return new Buffer(memAddress(container), container, -1, 0, capacity, capacity);
     }
 
@@ -191,7 +201,7 @@ public class FT_OpaquePaint extends Struct<FT_OpaquePaint> implements NativeReso
 
     /** Unsafe version of {@link #p(int) p}. */
     public static @Nullable ByteBuffer np(long struct, int capacity) { return memByteBufferSafe(memGetAddress(struct + FT_OpaquePaint.P), capacity); }
-    /** Unsafe version of {@link #insert_root_transform}. */
+    /** Unsafe version of {@link #insert_root_transform() insert_root_transform}. */
     public static boolean ninsert_root_transform(long struct) { return memGetByte(struct + FT_OpaquePaint.INSERT_ROOT_TRANSFORM) != 0; }
 
     // -----------------------------------
@@ -238,11 +248,9 @@ public class FT_OpaquePaint extends Struct<FT_OpaquePaint> implements NativeReso
         }
 
         /** @return a {@link ByteBuffer} view of the data pointed to by the {@code p} field. */
-        @NativeType("FT_Byte *")
-        public @Nullable ByteBuffer p(int capacity) { return FT_OpaquePaint.np(address(), capacity); }
+        public @Nullable @NativeType("FT_Byte *") ByteBuffer p(int capacity) { return FT_OpaquePaint.np(address(), capacity); }
         /** @return the value of the {@code insert_root_transform} field. */
-        @NativeType("FT_Bool")
-        public boolean insert_root_transform() { return FT_OpaquePaint.ninsert_root_transform(address()); }
+        public @NativeType("FT_Bool") boolean insert_root_transform() { return FT_OpaquePaint.ninsert_root_transform(address()); }
 
     }
 

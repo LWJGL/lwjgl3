@@ -14,7 +14,6 @@ import org.lwjgl.system.*;
 
 import static org.lwjgl.system.Checks.*;
 import static org.lwjgl.system.MemoryUtil.*;
-import static org.lwjgl.system.MemoryStack.*;
 
 /**
  * <pre>{@code
@@ -45,7 +44,7 @@ public class XKeymapEvent extends Struct<XKeymapEvent> implements NativeResource
         KEY_VECTOR;
 
     static {
-        Layout layout = __struct(
+        var layout = __struct(
             __member(4),
             __member(CLONG_SIZE),
             __member(4),
@@ -81,7 +80,8 @@ public class XKeymapEvent extends Struct<XKeymapEvent> implements NativeResource
      * <p>The created instance holds a strong reference to the container object.</p>
      */
     public XKeymapEvent(ByteBuffer container) {
-        super(memAddress(container), __checkContainer(container, SIZEOF));
+        __checkContainer(container, SIZEOF);
+        super(memAddress(container), container);
     }
 
     @Override
@@ -90,23 +90,17 @@ public class XKeymapEvent extends Struct<XKeymapEvent> implements NativeResource
     /** @return the value of the {@code type} field. */
     public int type() { return ntype(address()); }
     /** @return the value of the {@code serial} field. */
-    @NativeType("unsigned long")
-    public long serial() { return nserial(address()); }
+    public @NativeType("unsigned long") long serial() { return nserial(address()); }
     /** @return the value of the {@code send_event} field. */
-    @NativeType("Bool")
-    public boolean send_event() { return nsend_event(address()) != 0; }
+    public @NativeType("Bool") boolean send_event() { return nsend_event(address()) != 0; }
     /** @return the value of the {@code display} field. */
-    @NativeType("Display *")
-    public long display() { return ndisplay(address()); }
+    public @NativeType("Display *") long display() { return ndisplay(address()); }
     /** @return the value of the {@code window} field. */
-    @NativeType("Window")
-    public long window() { return nwindow(address()); }
+    public @NativeType("Window") long window() { return nwindow(address()); }
     /** @return a {@link ByteBuffer} view of the {@code key_vector} field. */
-    @NativeType("char[32]")
-    public ByteBuffer key_vector() { return nkey_vector(address()); }
+    public @NativeType("char[32]") ByteBuffer key_vector() { return nkey_vector(address()); }
     /** @return the value at the specified index of the {@code key_vector} field. */
-    @NativeType("char")
-    public byte key_vector(int index) { return nkey_vector(address(), index); }
+    public @NativeType("char") byte key_vector(int index) { return nkey_vector(address(), index); }
 
     /** Sets the specified value to the {@code type} field. */
     public XKeymapEvent type(int value) { ntype(address(), value); return this; }
@@ -138,7 +132,6 @@ public class XKeymapEvent extends Struct<XKeymapEvent> implements NativeResource
         display(display);
         window(window);
         key_vector(key_vector);
-
         return this;
     }
 
@@ -168,7 +161,7 @@ public class XKeymapEvent extends Struct<XKeymapEvent> implements NativeResource
 
     /** Returns a new {@code XKeymapEvent} instance allocated with {@link BufferUtils}. */
     public static XKeymapEvent create() {
-        ByteBuffer container = BufferUtils.createByteBuffer(SIZEOF);
+        var container = BufferUtils.createByteBuffer(SIZEOF);
         return new XKeymapEvent(memAddress(container), container);
     }
 
@@ -206,7 +199,7 @@ public class XKeymapEvent extends Struct<XKeymapEvent> implements NativeResource
      * @param capacity the buffer capacity
      */
     public static XKeymapEvent.Buffer create(int capacity) {
-        ByteBuffer container = __create(capacity, SIZEOF);
+        var container = __create(capacity, SIZEOF);
         return new Buffer(memAddress(container), container, -1, 0, capacity, capacity);
     }
 
@@ -265,22 +258,20 @@ public class XKeymapEvent extends Struct<XKeymapEvent> implements NativeResource
 
     // -----------------------------------
 
-    /** Unsafe version of {@link #type}. */
+    /** Unsafe version of {@link #type() type}. */
     public static int ntype(long struct) { return memGetInt(struct + XKeymapEvent.TYPE); }
-    /** Unsafe version of {@link #serial}. */
-    public static long nserial(long struct) { return memGetCLong(struct + XKeymapEvent.SERIAL); }
-    /** Unsafe version of {@link #send_event}. */
+    /** Unsafe version of {@link #serial() serial}. */
+    public static long nserial(long struct) { return memGetCULong(struct + XKeymapEvent.SERIAL); }
+    /** Unsafe version of {@link #send_event() send_event}. */
     public static int nsend_event(long struct) { return memGetInt(struct + XKeymapEvent.SEND_EVENT); }
-    /** Unsafe version of {@link #display}. */
+    /** Unsafe version of {@link #display() display}. */
     public static long ndisplay(long struct) { return memGetAddress(struct + XKeymapEvent.DISPLAY); }
-    /** Unsafe version of {@link #window}. */
-    public static long nwindow(long struct) { return memGetCLong(struct + XKeymapEvent.WINDOW); }
-    /** Unsafe version of {@link #key_vector}. */
+    /** Unsafe version of {@link #window() window}. */
+    public static long nwindow(long struct) { return memGetCULong(struct + XKeymapEvent.WINDOW); }
+    /** Unsafe version of {@link #key_vector() key_vector}. */
     public static ByteBuffer nkey_vector(long struct) { return memByteBuffer(struct + XKeymapEvent.KEY_VECTOR, 32); }
     /** Unsafe version of {@link #key_vector(int) key_vector}. */
-    public static byte nkey_vector(long struct, int index) {
-        return memGetByte(struct + XKeymapEvent.KEY_VECTOR + check(index, 32) * 1);
-    }
+    public static byte nkey_vector(long struct, int index) { return memGetByte(struct + XKeymapEvent.KEY_VECTOR + check(index, 32) * 1); }
 
     /** Unsafe version of {@link #type(int) type}. */
     public static void ntype(long struct, int value) { memPutInt(struct + XKeymapEvent.TYPE, value); }
@@ -294,13 +285,13 @@ public class XKeymapEvent extends Struct<XKeymapEvent> implements NativeResource
     public static void nwindow(long struct, long value) { memPutCLong(struct + XKeymapEvent.WINDOW, value); }
     /** Unsafe version of {@link #key_vector(ByteBuffer) key_vector}. */
     public static void nkey_vector(long struct, ByteBuffer value) {
-        if (CHECKS) { checkGT(value, 32); }
+        if (CHECKS) {
+            checkGT(value, 32);
+        }
         memCopy(memAddress(value), struct + XKeymapEvent.KEY_VECTOR, value.remaining() * 1);
     }
     /** Unsafe version of {@link #key_vector(int, byte) key_vector}. */
-    public static void nkey_vector(long struct, int index, byte value) {
-        memPutByte(struct + XKeymapEvent.KEY_VECTOR + check(index, 32) * 1, value);
-    }
+    public static void nkey_vector(long struct, int index, byte value) { memPutByte(struct + XKeymapEvent.KEY_VECTOR + check(index, 32) * 1, value); }
 
     /**
      * Validates pointer members that should not be {@code NULL}.
@@ -357,23 +348,17 @@ public class XKeymapEvent extends Struct<XKeymapEvent> implements NativeResource
         /** @return the value of the {@code type} field. */
         public int type() { return XKeymapEvent.ntype(address()); }
         /** @return the value of the {@code serial} field. */
-        @NativeType("unsigned long")
-        public long serial() { return XKeymapEvent.nserial(address()); }
+        public @NativeType("unsigned long") long serial() { return XKeymapEvent.nserial(address()); }
         /** @return the value of the {@code send_event} field. */
-        @NativeType("Bool")
-        public boolean send_event() { return XKeymapEvent.nsend_event(address()) != 0; }
+        public @NativeType("Bool") boolean send_event() { return XKeymapEvent.nsend_event(address()) != 0; }
         /** @return the value of the {@code display} field. */
-        @NativeType("Display *")
-        public long display() { return XKeymapEvent.ndisplay(address()); }
+        public @NativeType("Display *") long display() { return XKeymapEvent.ndisplay(address()); }
         /** @return the value of the {@code window} field. */
-        @NativeType("Window")
-        public long window() { return XKeymapEvent.nwindow(address()); }
+        public @NativeType("Window") long window() { return XKeymapEvent.nwindow(address()); }
         /** @return a {@link ByteBuffer} view of the {@code key_vector} field. */
-        @NativeType("char[32]")
-        public ByteBuffer key_vector() { return XKeymapEvent.nkey_vector(address()); }
+        public @NativeType("char[32]") ByteBuffer key_vector() { return XKeymapEvent.nkey_vector(address()); }
         /** @return the value at the specified index of the {@code key_vector} field. */
-        @NativeType("char")
-        public byte key_vector(int index) { return XKeymapEvent.nkey_vector(address(), index); }
+        public @NativeType("char") byte key_vector(int index) { return XKeymapEvent.nkey_vector(address(), index); }
 
         /** Sets the specified value to the {@code type} field. */
         public XKeymapEvent.Buffer type(int value) { XKeymapEvent.ntype(address(), value); return this; }

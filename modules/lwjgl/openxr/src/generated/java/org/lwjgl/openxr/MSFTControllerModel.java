@@ -7,15 +7,28 @@ package org.lwjgl.openxr;
 
 import org.jspecify.annotations.*;
 
+import java.lang.foreign.*;
 import java.nio.*;
 
 import org.lwjgl.system.*;
+import org.lwjgl.system.ffm.*;
 
 import static org.lwjgl.system.Checks.*;
-import static org.lwjgl.system.JNI.*;
 import static org.lwjgl.system.MemoryUtil.*;
+import static org.lwjgl.system.ffm.FFM.*;
 
 public class MSFTControllerModel {
+
+    public static final Binding $ = ffmGenerate(Binding.class, XR.LIBRARY_CONFIG);
+
+    @FFMFunctionAddress
+    @FFMPrefix("xr")
+    public interface Binding {
+        int GetControllerModelKeyMSFT(MemorySegment __functionAddress, @FFMPointer long session, long topLevelUserPath, @FFMPointer long controllerModelKeyState);
+        int LoadControllerModelMSFT(MemorySegment __functionAddress, @FFMPointer long session, long modelKey, @FFMUnsigned int bufferCapacityInput, @FFMPointer long bufferCountOutput, @FFMNullable @FFMPointer long buffer);
+        int GetControllerModelPropertiesMSFT(MemorySegment __functionAddress, @FFMPointer long session, long modelKey, @FFMPointer long properties);
+        int GetControllerModelStateMSFT(MemorySegment __functionAddress, @FFMPointer long session, long modelKey, @FFMPointer long state);
+    }
 
     public static final int XR_MSFT_controller_model_SPEC_VERSION = 2;
 
@@ -42,16 +55,12 @@ public class MSFTControllerModel {
 
     /** {@code XrResult xrGetControllerModelKeyMSFT(XrSession session, XrPath topLevelUserPath, XrControllerModelKeyStateMSFT * controllerModelKeyState)} */
     public static int nxrGetControllerModelKeyMSFT(XrSession session, long topLevelUserPath, long controllerModelKeyState) {
-        long __functionAddress = session.getCapabilities().xrGetControllerModelKeyMSFT;
-        if (CHECKS) {
-            check(__functionAddress);
-        }
-        return callPJPI(session.address(), topLevelUserPath, controllerModelKeyState, __functionAddress);
+        var __functionAddress = session.capabilities().xrGetControllerModelKeyMSFT;
+        return $.GetControllerModelKeyMSFT(__functionAddress, session.address(), topLevelUserPath, controllerModelKeyState);
     }
 
     /** {@code XrResult xrGetControllerModelKeyMSFT(XrSession session, XrPath topLevelUserPath, XrControllerModelKeyStateMSFT * controllerModelKeyState)} */
-    @NativeType("XrResult")
-    public static int xrGetControllerModelKeyMSFT(XrSession session, @NativeType("XrPath") long topLevelUserPath, @NativeType("XrControllerModelKeyStateMSFT *") XrControllerModelKeyStateMSFT controllerModelKeyState) {
+    public static @NativeType("XrResult") int xrGetControllerModelKeyMSFT(XrSession session, @NativeType("XrPath") long topLevelUserPath, @NativeType("XrControllerModelKeyStateMSFT *") XrControllerModelKeyStateMSFT controllerModelKeyState) {
         return nxrGetControllerModelKeyMSFT(session, topLevelUserPath, controllerModelKeyState.address());
     }
 
@@ -59,16 +68,12 @@ public class MSFTControllerModel {
 
     /** {@code XrResult xrLoadControllerModelMSFT(XrSession session, XrControllerModelKeyMSFT modelKey, uint32_t bufferCapacityInput, uint32_t * bufferCountOutput, uint8_t * buffer)} */
     public static int nxrLoadControllerModelMSFT(XrSession session, long modelKey, int bufferCapacityInput, long bufferCountOutput, long buffer) {
-        long __functionAddress = session.getCapabilities().xrLoadControllerModelMSFT;
-        if (CHECKS) {
-            check(__functionAddress);
-        }
-        return callPJPPI(session.address(), modelKey, bufferCapacityInput, bufferCountOutput, buffer, __functionAddress);
+        var __functionAddress = session.capabilities().xrLoadControllerModelMSFT;
+        return $.LoadControllerModelMSFT(__functionAddress, session.address(), modelKey, bufferCapacityInput, bufferCountOutput, buffer);
     }
 
     /** {@code XrResult xrLoadControllerModelMSFT(XrSession session, XrControllerModelKeyMSFT modelKey, uint32_t bufferCapacityInput, uint32_t * bufferCountOutput, uint8_t * buffer)} */
-    @NativeType("XrResult")
-    public static int xrLoadControllerModelMSFT(XrSession session, @NativeType("XrControllerModelKeyMSFT") long modelKey, @NativeType("uint32_t *") IntBuffer bufferCountOutput, @NativeType("uint8_t *") @Nullable ByteBuffer buffer) {
+    public static @NativeType("XrResult") int xrLoadControllerModelMSFT(XrSession session, @NativeType("XrControllerModelKeyMSFT") long modelKey, @NativeType("uint32_t *") IntBuffer bufferCountOutput, @Nullable @NativeType("uint8_t *") ByteBuffer buffer) {
         if (CHECKS) {
             check(bufferCountOutput, 1);
         }
@@ -79,16 +84,12 @@ public class MSFTControllerModel {
 
     /** {@code XrResult xrGetControllerModelPropertiesMSFT(XrSession session, XrControllerModelKeyMSFT modelKey, XrControllerModelPropertiesMSFT * properties)} */
     public static int nxrGetControllerModelPropertiesMSFT(XrSession session, long modelKey, long properties) {
-        long __functionAddress = session.getCapabilities().xrGetControllerModelPropertiesMSFT;
-        if (CHECKS) {
-            check(__functionAddress);
-        }
-        return callPJPI(session.address(), modelKey, properties, __functionAddress);
+        var __functionAddress = session.capabilities().xrGetControllerModelPropertiesMSFT;
+        return $.GetControllerModelPropertiesMSFT(__functionAddress, session.address(), modelKey, properties);
     }
 
     /** {@code XrResult xrGetControllerModelPropertiesMSFT(XrSession session, XrControllerModelKeyMSFT modelKey, XrControllerModelPropertiesMSFT * properties)} */
-    @NativeType("XrResult")
-    public static int xrGetControllerModelPropertiesMSFT(XrSession session, @NativeType("XrControllerModelKeyMSFT") long modelKey, @NativeType("XrControllerModelPropertiesMSFT *") XrControllerModelPropertiesMSFT properties) {
+    public static @NativeType("XrResult") int xrGetControllerModelPropertiesMSFT(XrSession session, @NativeType("XrControllerModelKeyMSFT") long modelKey, @NativeType("XrControllerModelPropertiesMSFT *") XrControllerModelPropertiesMSFT properties) {
         return nxrGetControllerModelPropertiesMSFT(session, modelKey, properties.address());
     }
 
@@ -96,16 +97,12 @@ public class MSFTControllerModel {
 
     /** {@code XrResult xrGetControllerModelStateMSFT(XrSession session, XrControllerModelKeyMSFT modelKey, XrControllerModelStateMSFT * state)} */
     public static int nxrGetControllerModelStateMSFT(XrSession session, long modelKey, long state) {
-        long __functionAddress = session.getCapabilities().xrGetControllerModelStateMSFT;
-        if (CHECKS) {
-            check(__functionAddress);
-        }
-        return callPJPI(session.address(), modelKey, state, __functionAddress);
+        var __functionAddress = session.capabilities().xrGetControllerModelStateMSFT;
+        return $.GetControllerModelStateMSFT(__functionAddress, session.address(), modelKey, state);
     }
 
     /** {@code XrResult xrGetControllerModelStateMSFT(XrSession session, XrControllerModelKeyMSFT modelKey, XrControllerModelStateMSFT * state)} */
-    @NativeType("XrResult")
-    public static int xrGetControllerModelStateMSFT(XrSession session, @NativeType("XrControllerModelKeyMSFT") long modelKey, @NativeType("XrControllerModelStateMSFT *") XrControllerModelStateMSFT state) {
+    public static @NativeType("XrResult") int xrGetControllerModelStateMSFT(XrSession session, @NativeType("XrControllerModelKeyMSFT") long modelKey, @NativeType("XrControllerModelStateMSFT *") XrControllerModelStateMSFT state) {
         return nxrGetControllerModelStateMSFT(session, modelKey, state.address());
     }
 

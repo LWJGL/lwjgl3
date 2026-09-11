@@ -14,7 +14,6 @@ import org.lwjgl.system.*;
 
 import static org.lwjgl.system.Checks.*;
 import static org.lwjgl.system.MemoryUtil.*;
-import static org.lwjgl.system.MemoryStack.*;
 
 /**
  * <pre><code>
@@ -41,7 +40,7 @@ public class XrSpatialComponentPolygon2DListEXT extends Struct<XrSpatialComponen
         POLYGONS;
 
     static {
-        Layout layout = __struct(
+        var layout = __struct(
             __member(4),
             __member(POINTER_SIZE),
             __member(4),
@@ -73,24 +72,21 @@ public class XrSpatialComponentPolygon2DListEXT extends Struct<XrSpatialComponen
      * <p>The created instance holds a strong reference to the container object.</p>
      */
     public XrSpatialComponentPolygon2DListEXT(ByteBuffer container) {
-        super(memAddress(container), __checkContainer(container, SIZEOF));
+        __checkContainer(container, SIZEOF);
+        super(memAddress(container), container);
     }
 
     @Override
     public int sizeof() { return SIZEOF; }
 
     /** @return the value of the {@code type} field. */
-    @NativeType("XrStructureType")
-    public int type() { return ntype(address()); }
+    public @NativeType("XrStructureType") int type() { return ntype(address()); }
     /** @return the value of the {@code next} field. */
-    @NativeType("void *")
-    public long next() { return nnext(address()); }
+    public @NativeType("void *") long next() { return nnext(address()); }
     /** @return the value of the {@code polygonCount} field. */
-    @NativeType("uint32_t")
-    public int polygonCount() { return npolygonCount(address()); }
+    public @NativeType("uint32_t") int polygonCount() { return npolygonCount(address()); }
     /** @return a {@link XrSpatialPolygon2DDataEXT.Buffer} view of the struct array pointed to by the {@code polygons} field. */
-    @NativeType("XrSpatialPolygon2DDataEXT *")
-    public XrSpatialPolygon2DDataEXT.Buffer polygons() { return npolygons(address()); }
+    public @NativeType("XrSpatialPolygon2DDataEXT *") XrSpatialPolygon2DDataEXT.Buffer polygons() { return npolygons(address()); }
 
     /** Sets the specified value to the {@code type} field. */
     public XrSpatialComponentPolygon2DListEXT type(@NativeType("XrStructureType") int value) { ntype(address(), value); return this; }
@@ -110,7 +106,6 @@ public class XrSpatialComponentPolygon2DListEXT extends Struct<XrSpatialComponen
         type(type);
         next(next);
         polygons(polygons);
-
         return this;
     }
 
@@ -140,7 +135,7 @@ public class XrSpatialComponentPolygon2DListEXT extends Struct<XrSpatialComponen
 
     /** Returns a new {@code XrSpatialComponentPolygon2DListEXT} instance allocated with {@link BufferUtils}. */
     public static XrSpatialComponentPolygon2DListEXT create() {
-        ByteBuffer container = BufferUtils.createByteBuffer(SIZEOF);
+        var container = BufferUtils.createByteBuffer(SIZEOF);
         return new XrSpatialComponentPolygon2DListEXT(memAddress(container), container);
     }
 
@@ -178,7 +173,7 @@ public class XrSpatialComponentPolygon2DListEXT extends Struct<XrSpatialComponen
      * @param capacity the buffer capacity
      */
     public static XrSpatialComponentPolygon2DListEXT.Buffer create(int capacity) {
-        ByteBuffer container = __create(capacity, SIZEOF);
+        var container = __create(capacity, SIZEOF);
         return new Buffer(memAddress(container), container, -1, 0, capacity, capacity);
     }
 
@@ -237,13 +232,13 @@ public class XrSpatialComponentPolygon2DListEXT extends Struct<XrSpatialComponen
 
     // -----------------------------------
 
-    /** Unsafe version of {@link #type}. */
+    /** Unsafe version of {@link #type() type}. */
     public static int ntype(long struct) { return memGetInt(struct + XrSpatialComponentPolygon2DListEXT.TYPE); }
-    /** Unsafe version of {@link #next}. */
+    /** Unsafe version of {@link #next() next}. */
     public static long nnext(long struct) { return memGetAddress(struct + XrSpatialComponentPolygon2DListEXT.NEXT); }
-    /** Unsafe version of {@link #polygonCount}. */
+    /** Unsafe version of {@link #polygonCount() polygonCount}. */
     public static int npolygonCount(long struct) { return memGetInt(struct + XrSpatialComponentPolygon2DListEXT.POLYGONCOUNT); }
-    /** Unsafe version of {@link #polygons}. */
+    /** Unsafe version of {@link #polygons() polygons}. */
     public static XrSpatialPolygon2DDataEXT.Buffer npolygons(long struct) { return XrSpatialPolygon2DDataEXT.create(memGetAddress(struct + XrSpatialComponentPolygon2DListEXT.POLYGONS), npolygonCount(struct)); }
 
     /** Unsafe version of {@link #type(int) type}. */
@@ -253,7 +248,10 @@ public class XrSpatialComponentPolygon2DListEXT extends Struct<XrSpatialComponen
     /** Sets the specified value to the {@code polygonCount} field of the specified {@code struct}. */
     public static void npolygonCount(long struct, int value) { memPutInt(struct + XrSpatialComponentPolygon2DListEXT.POLYGONCOUNT, value); }
     /** Unsafe version of {@link #polygons(XrSpatialPolygon2DDataEXT.Buffer) polygons}. */
-    public static void npolygons(long struct, XrSpatialPolygon2DDataEXT.Buffer value) { memPutAddress(struct + XrSpatialComponentPolygon2DListEXT.POLYGONS, value.address()); npolygonCount(struct, value.remaining()); }
+    public static void npolygons(long struct, XrSpatialPolygon2DDataEXT.Buffer value) {
+        memPutAddress(struct + XrSpatialComponentPolygon2DListEXT.POLYGONS, value.address());
+        npolygonCount(struct, value.remaining());
+    }
 
     /**
      * Validates pointer members that should not be {@code NULL}.
@@ -308,17 +306,13 @@ public class XrSpatialComponentPolygon2DListEXT extends Struct<XrSpatialComponen
         }
 
         /** @return the value of the {@code type} field. */
-        @NativeType("XrStructureType")
-        public int type() { return XrSpatialComponentPolygon2DListEXT.ntype(address()); }
+        public @NativeType("XrStructureType") int type() { return XrSpatialComponentPolygon2DListEXT.ntype(address()); }
         /** @return the value of the {@code next} field. */
-        @NativeType("void *")
-        public long next() { return XrSpatialComponentPolygon2DListEXT.nnext(address()); }
+        public @NativeType("void *") long next() { return XrSpatialComponentPolygon2DListEXT.nnext(address()); }
         /** @return the value of the {@code polygonCount} field. */
-        @NativeType("uint32_t")
-        public int polygonCount() { return XrSpatialComponentPolygon2DListEXT.npolygonCount(address()); }
+        public @NativeType("uint32_t") int polygonCount() { return XrSpatialComponentPolygon2DListEXT.npolygonCount(address()); }
         /** @return a {@link XrSpatialPolygon2DDataEXT.Buffer} view of the struct array pointed to by the {@code polygons} field. */
-        @NativeType("XrSpatialPolygon2DDataEXT *")
-        public XrSpatialPolygon2DDataEXT.Buffer polygons() { return XrSpatialComponentPolygon2DListEXT.npolygons(address()); }
+        public @NativeType("XrSpatialPolygon2DDataEXT *") XrSpatialPolygon2DDataEXT.Buffer polygons() { return XrSpatialComponentPolygon2DListEXT.npolygons(address()); }
 
         /** Sets the specified value to the {@code type} field. */
         public XrSpatialComponentPolygon2DListEXT.Buffer type(@NativeType("XrStructureType") int value) { XrSpatialComponentPolygon2DListEXT.ntype(address(), value); return this; }

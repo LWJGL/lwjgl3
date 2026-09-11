@@ -13,7 +13,6 @@ import org.lwjgl.*;
 import org.lwjgl.system.*;
 
 import static org.lwjgl.system.MemoryUtil.*;
-import static org.lwjgl.system.MemoryStack.*;
 
 /**
  * <pre>{@code
@@ -38,7 +37,7 @@ public class XrSystemEyeGazeInteractionPropertiesEXT extends Struct<XrSystemEyeG
         SUPPORTSEYEGAZEINTERACTION;
 
     static {
-        Layout layout = __struct(
+        var layout = __struct(
             __member(4),
             __member(POINTER_SIZE),
             __member(4)
@@ -68,21 +67,19 @@ public class XrSystemEyeGazeInteractionPropertiesEXT extends Struct<XrSystemEyeG
      * <p>The created instance holds a strong reference to the container object.</p>
      */
     public XrSystemEyeGazeInteractionPropertiesEXT(ByteBuffer container) {
-        super(memAddress(container), __checkContainer(container, SIZEOF));
+        __checkContainer(container, SIZEOF);
+        super(memAddress(container), container);
     }
 
     @Override
     public int sizeof() { return SIZEOF; }
 
     /** @return the value of the {@code type} field. */
-    @NativeType("XrStructureType")
-    public int type() { return ntype(address()); }
+    public @NativeType("XrStructureType") int type() { return ntype(address()); }
     /** @return the value of the {@code next} field. */
-    @NativeType("void *")
-    public long next() { return nnext(address()); }
+    public @NativeType("void *") long next() { return nnext(address()); }
     /** @return the value of the {@code supportsEyeGazeInteraction} field. */
-    @NativeType("XrBool32")
-    public boolean supportsEyeGazeInteraction() { return nsupportsEyeGazeInteraction(address()) != 0; }
+    public @NativeType("XrBool32") boolean supportsEyeGazeInteraction() { return nsupportsEyeGazeInteraction(address()) != 0; }
 
     /** Sets the specified value to the {@code type} field. */
     public XrSystemEyeGazeInteractionPropertiesEXT type(@NativeType("XrStructureType") int value) { ntype(address(), value); return this; }
@@ -98,7 +95,6 @@ public class XrSystemEyeGazeInteractionPropertiesEXT extends Struct<XrSystemEyeG
     ) {
         type(type);
         next(next);
-
         return this;
     }
 
@@ -128,7 +124,7 @@ public class XrSystemEyeGazeInteractionPropertiesEXT extends Struct<XrSystemEyeG
 
     /** Returns a new {@code XrSystemEyeGazeInteractionPropertiesEXT} instance allocated with {@link BufferUtils}. */
     public static XrSystemEyeGazeInteractionPropertiesEXT create() {
-        ByteBuffer container = BufferUtils.createByteBuffer(SIZEOF);
+        var container = BufferUtils.createByteBuffer(SIZEOF);
         return new XrSystemEyeGazeInteractionPropertiesEXT(memAddress(container), container);
     }
 
@@ -166,7 +162,7 @@ public class XrSystemEyeGazeInteractionPropertiesEXT extends Struct<XrSystemEyeG
      * @param capacity the buffer capacity
      */
     public static XrSystemEyeGazeInteractionPropertiesEXT.Buffer create(int capacity) {
-        ByteBuffer container = __create(capacity, SIZEOF);
+        var container = __create(capacity, SIZEOF);
         return new Buffer(memAddress(container), container, -1, 0, capacity, capacity);
     }
 
@@ -225,11 +221,11 @@ public class XrSystemEyeGazeInteractionPropertiesEXT extends Struct<XrSystemEyeG
 
     // -----------------------------------
 
-    /** Unsafe version of {@link #type}. */
+    /** Unsafe version of {@link #type() type}. */
     public static int ntype(long struct) { return memGetInt(struct + XrSystemEyeGazeInteractionPropertiesEXT.TYPE); }
-    /** Unsafe version of {@link #next}. */
+    /** Unsafe version of {@link #next() next}. */
     public static long nnext(long struct) { return memGetAddress(struct + XrSystemEyeGazeInteractionPropertiesEXT.NEXT); }
-    /** Unsafe version of {@link #supportsEyeGazeInteraction}. */
+    /** Unsafe version of {@link #supportsEyeGazeInteraction() supportsEyeGazeInteraction}. */
     public static int nsupportsEyeGazeInteraction(long struct) { return memGetInt(struct + XrSystemEyeGazeInteractionPropertiesEXT.SUPPORTSEYEGAZEINTERACTION); }
 
     /** Unsafe version of {@link #type(int) type}. */
@@ -281,14 +277,11 @@ public class XrSystemEyeGazeInteractionPropertiesEXT extends Struct<XrSystemEyeG
         }
 
         /** @return the value of the {@code type} field. */
-        @NativeType("XrStructureType")
-        public int type() { return XrSystemEyeGazeInteractionPropertiesEXT.ntype(address()); }
+        public @NativeType("XrStructureType") int type() { return XrSystemEyeGazeInteractionPropertiesEXT.ntype(address()); }
         /** @return the value of the {@code next} field. */
-        @NativeType("void *")
-        public long next() { return XrSystemEyeGazeInteractionPropertiesEXT.nnext(address()); }
+        public @NativeType("void *") long next() { return XrSystemEyeGazeInteractionPropertiesEXT.nnext(address()); }
         /** @return the value of the {@code supportsEyeGazeInteraction} field. */
-        @NativeType("XrBool32")
-        public boolean supportsEyeGazeInteraction() { return XrSystemEyeGazeInteractionPropertiesEXT.nsupportsEyeGazeInteraction(address()) != 0; }
+        public @NativeType("XrBool32") boolean supportsEyeGazeInteraction() { return XrSystemEyeGazeInteractionPropertiesEXT.nsupportsEyeGazeInteraction(address()) != 0; }
 
         /** Sets the specified value to the {@code type} field. */
         public XrSystemEyeGazeInteractionPropertiesEXT.Buffer type(@NativeType("XrStructureType") int value) { XrSystemEyeGazeInteractionPropertiesEXT.ntype(address(), value); return this; }

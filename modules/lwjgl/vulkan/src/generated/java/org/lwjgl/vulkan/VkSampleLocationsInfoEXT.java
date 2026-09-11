@@ -14,7 +14,6 @@ import org.lwjgl.system.*;
 
 import static org.lwjgl.system.Checks.*;
 import static org.lwjgl.system.MemoryUtil.*;
-import static org.lwjgl.system.MemoryStack.*;
 
 /**
  * <pre><code>
@@ -47,7 +46,7 @@ public class VkSampleLocationsInfoEXT extends Struct<VkSampleLocationsInfoEXT> i
     static {
         VkExtent2D.createSafe(NULL);
 
-        Layout layout = __struct(
+        var layout = __struct(
             __member(4),
             __member(POINTER_SIZE),
             __member(4),
@@ -83,29 +82,25 @@ public class VkSampleLocationsInfoEXT extends Struct<VkSampleLocationsInfoEXT> i
      * <p>The created instance holds a strong reference to the container object.</p>
      */
     public VkSampleLocationsInfoEXT(ByteBuffer container) {
-        super(memAddress(container), __checkContainer(container, SIZEOF));
+        __checkContainer(container, SIZEOF);
+        super(memAddress(container), container);
     }
 
     @Override
     public int sizeof() { return SIZEOF; }
 
     /** @return the value of the {@code sType} field. */
-    @NativeType("VkStructureType")
-    public int sType() { return nsType(address()); }
+    public @NativeType("VkStructureType") int sType() { return nsType(address()); }
     /** @return the value of the {@code pNext} field. */
-    @NativeType("void const *")
-    public long pNext() { return npNext(address()); }
+    public @NativeType("void const *") long pNext() { return npNext(address()); }
     /** @return the value of the {@code sampleLocationsPerPixel} field. */
-    @NativeType("VkSampleCountFlagBits")
-    public int sampleLocationsPerPixel() { return nsampleLocationsPerPixel(address()); }
+    public @NativeType("VkSampleCountFlagBits") int sampleLocationsPerPixel() { return nsampleLocationsPerPixel(address()); }
     /** @return a {@link VkExtent2D} view of the {@code sampleLocationGridSize} field. */
     public VkExtent2D sampleLocationGridSize() { return nsampleLocationGridSize(address()); }
     /** @return the value of the {@code sampleLocationsCount} field. */
-    @NativeType("uint32_t")
-    public int sampleLocationsCount() { return nsampleLocationsCount(address()); }
+    public @NativeType("uint32_t") int sampleLocationsCount() { return nsampleLocationsCount(address()); }
     /** @return a {@link VkSampleLocationEXT.Buffer} view of the struct array pointed to by the {@code pSampleLocations} field. */
-    @NativeType("VkSampleLocationEXT const *")
-    public VkSampleLocationEXT.@Nullable Buffer pSampleLocations() { return npSampleLocations(address()); }
+    public @NativeType("VkSampleLocationEXT const *") VkSampleLocationEXT.@Nullable Buffer pSampleLocations() { return npSampleLocations(address()); }
 
     /** Sets the specified value to the {@code sType} field. */
     public VkSampleLocationsInfoEXT sType(@NativeType("VkStructureType") int value) { nsType(address(), value); return this; }
@@ -135,7 +130,6 @@ public class VkSampleLocationsInfoEXT extends Struct<VkSampleLocationsInfoEXT> i
         sampleLocationsPerPixel(sampleLocationsPerPixel);
         sampleLocationGridSize(sampleLocationGridSize);
         pSampleLocations(pSampleLocations);
-
         return this;
     }
 
@@ -165,7 +159,7 @@ public class VkSampleLocationsInfoEXT extends Struct<VkSampleLocationsInfoEXT> i
 
     /** Returns a new {@code VkSampleLocationsInfoEXT} instance allocated with {@link BufferUtils}. */
     public static VkSampleLocationsInfoEXT create() {
-        ByteBuffer container = BufferUtils.createByteBuffer(SIZEOF);
+        var container = BufferUtils.createByteBuffer(SIZEOF);
         return new VkSampleLocationsInfoEXT(memAddress(container), container);
     }
 
@@ -203,7 +197,7 @@ public class VkSampleLocationsInfoEXT extends Struct<VkSampleLocationsInfoEXT> i
      * @param capacity the buffer capacity
      */
     public static VkSampleLocationsInfoEXT.Buffer create(int capacity) {
-        ByteBuffer container = __create(capacity, SIZEOF);
+        var container = __create(capacity, SIZEOF);
         return new Buffer(memAddress(container), container, -1, 0, capacity, capacity);
     }
 
@@ -262,17 +256,17 @@ public class VkSampleLocationsInfoEXT extends Struct<VkSampleLocationsInfoEXT> i
 
     // -----------------------------------
 
-    /** Unsafe version of {@link #sType}. */
+    /** Unsafe version of {@link #sType() sType}. */
     public static int nsType(long struct) { return memGetInt(struct + VkSampleLocationsInfoEXT.STYPE); }
-    /** Unsafe version of {@link #pNext}. */
+    /** Unsafe version of {@link #pNext() pNext}. */
     public static long npNext(long struct) { return memGetAddress(struct + VkSampleLocationsInfoEXT.PNEXT); }
-    /** Unsafe version of {@link #sampleLocationsPerPixel}. */
+    /** Unsafe version of {@link #sampleLocationsPerPixel() sampleLocationsPerPixel}. */
     public static int nsampleLocationsPerPixel(long struct) { return memGetInt(struct + VkSampleLocationsInfoEXT.SAMPLELOCATIONSPERPIXEL); }
-    /** Unsafe version of {@link #sampleLocationGridSize}. */
+    /** Unsafe version of {@link #sampleLocationGridSize() sampleLocationGridSize}. */
     public static VkExtent2D nsampleLocationGridSize(long struct) { return VkExtent2D.create(struct + VkSampleLocationsInfoEXT.SAMPLELOCATIONGRIDSIZE); }
-    /** Unsafe version of {@link #sampleLocationsCount}. */
+    /** Unsafe version of {@link #sampleLocationsCount() sampleLocationsCount}. */
     public static int nsampleLocationsCount(long struct) { return memGetInt(struct + VkSampleLocationsInfoEXT.SAMPLELOCATIONSCOUNT); }
-    /** Unsafe version of {@link #pSampleLocations}. */
+    /** Unsafe version of {@link #pSampleLocations() pSampleLocations}. */
     public static VkSampleLocationEXT.@Nullable Buffer npSampleLocations(long struct) { return VkSampleLocationEXT.createSafe(memGetAddress(struct + VkSampleLocationsInfoEXT.PSAMPLELOCATIONS), nsampleLocationsCount(struct)); }
 
     /** Unsafe version of {@link #sType(int) sType}. */
@@ -286,7 +280,10 @@ public class VkSampleLocationsInfoEXT extends Struct<VkSampleLocationsInfoEXT> i
     /** Sets the specified value to the {@code sampleLocationsCount} field of the specified {@code struct}. */
     public static void nsampleLocationsCount(long struct, int value) { memPutInt(struct + VkSampleLocationsInfoEXT.SAMPLELOCATIONSCOUNT, value); }
     /** Unsafe version of {@link #pSampleLocations(VkSampleLocationEXT.Buffer) pSampleLocations}. */
-    public static void npSampleLocations(long struct, VkSampleLocationEXT.@Nullable Buffer value) { memPutAddress(struct + VkSampleLocationsInfoEXT.PSAMPLELOCATIONS, memAddressSafe(value)); nsampleLocationsCount(struct, value == null ? 0 : value.remaining()); }
+    public static void npSampleLocations(long struct, VkSampleLocationEXT.@Nullable Buffer value) {
+        memPutAddress(struct + VkSampleLocationsInfoEXT.PSAMPLELOCATIONS, memAddressSafe(value));
+        nsampleLocationsCount(struct, value == null ? 0 : value.remaining());
+    }
 
     /**
      * Validates pointer members that should not be {@code NULL}.
@@ -343,22 +340,17 @@ public class VkSampleLocationsInfoEXT extends Struct<VkSampleLocationsInfoEXT> i
         }
 
         /** @return the value of the {@code sType} field. */
-        @NativeType("VkStructureType")
-        public int sType() { return VkSampleLocationsInfoEXT.nsType(address()); }
+        public @NativeType("VkStructureType") int sType() { return VkSampleLocationsInfoEXT.nsType(address()); }
         /** @return the value of the {@code pNext} field. */
-        @NativeType("void const *")
-        public long pNext() { return VkSampleLocationsInfoEXT.npNext(address()); }
+        public @NativeType("void const *") long pNext() { return VkSampleLocationsInfoEXT.npNext(address()); }
         /** @return the value of the {@code sampleLocationsPerPixel} field. */
-        @NativeType("VkSampleCountFlagBits")
-        public int sampleLocationsPerPixel() { return VkSampleLocationsInfoEXT.nsampleLocationsPerPixel(address()); }
+        public @NativeType("VkSampleCountFlagBits") int sampleLocationsPerPixel() { return VkSampleLocationsInfoEXT.nsampleLocationsPerPixel(address()); }
         /** @return a {@link VkExtent2D} view of the {@code sampleLocationGridSize} field. */
         public VkExtent2D sampleLocationGridSize() { return VkSampleLocationsInfoEXT.nsampleLocationGridSize(address()); }
         /** @return the value of the {@code sampleLocationsCount} field. */
-        @NativeType("uint32_t")
-        public int sampleLocationsCount() { return VkSampleLocationsInfoEXT.nsampleLocationsCount(address()); }
+        public @NativeType("uint32_t") int sampleLocationsCount() { return VkSampleLocationsInfoEXT.nsampleLocationsCount(address()); }
         /** @return a {@link VkSampleLocationEXT.Buffer} view of the struct array pointed to by the {@code pSampleLocations} field. */
-        @NativeType("VkSampleLocationEXT const *")
-        public VkSampleLocationEXT.@Nullable Buffer pSampleLocations() { return VkSampleLocationsInfoEXT.npSampleLocations(address()); }
+        public @NativeType("VkSampleLocationEXT const *") VkSampleLocationEXT.@Nullable Buffer pSampleLocations() { return VkSampleLocationsInfoEXT.npSampleLocations(address()); }
 
         /** Sets the specified value to the {@code sType} field. */
         public VkSampleLocationsInfoEXT.Buffer sType(@NativeType("VkStructureType") int value) { VkSampleLocationsInfoEXT.nsType(address(), value); return this; }

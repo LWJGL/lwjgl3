@@ -8,41 +8,31 @@ package org.lwjgl.bgfx;
 import org.jspecify.annotations.*;
 
 import org.lwjgl.system.*;
+import org.lwjgl.system.ffm.*;
 
 import static org.lwjgl.system.MemoryUtil.*;
+import static org.lwjgl.system.ffm.FFM.*;
 
 /** Callback function: {@link #invoke (* anonymous)} */
-public abstract class BGFXReallocCallback extends Callback implements BGFXReallocCallbackI {
+@FunctionalInterface
+@NativeType("void * (*) (bgfx_allocator_interface_t *, void *, size_t, size_t, char *, uint32_t)")
+public interface BGFXReallocCallback extends Callback {
 
-    /**
-     * Creates a {@code BGFXReallocCallback} instance from the specified function pointer.
-     *
-     * @return the new {@code BGFXReallocCallback}
-     */
-    public static BGFXReallocCallback create(long functionPointer) { return create(Callback.get(functionPointer), functionPointer); }
+    UpcallBinder<BGFXReallocCallback> $ = ffmUpcall(BGFXReallocCallback.class, BGFX.LazyInit.BINDER_CONFIG);
+
+    @Override
+    default UpcallBinder<BGFXReallocCallback> binder() { return $; }
+
+    /** Creates a {@code BGFXReallocCallback} instance from the specified function pointer. */
+    static BGFXReallocCallback create(long functionPointer) { return $.container(Upcalls.get(functionPointer), functionPointer); }
 
     /** Like {@link #create(long) create}, but returns {@code null} if {@code functionPointer} is {@code NULL}. */
-    public static @Nullable BGFXReallocCallback createSafe(long functionPointer) { return functionPointer == NULL ? null : create(functionPointer); }
+    static @Nullable BGFXReallocCallback createSafe(long functionPointer) { return functionPointer == NULL ? null : create(functionPointer); }
 
-    /** Creates a {@code BGFXReallocCallback} instance that delegates to the specified {@code BGFXReallocCallbackI} instance. */
-    public static BGFXReallocCallback create(BGFXReallocCallbackI instance) { return create(instance, instance.address()); }
+    /** Creates a {@code BGFXReallocCallback} instance that delegates to the specified callback. */
+    static BGFXReallocCallback create(BGFXReallocCallback instance) { return $.container(instance, instance.address()); }
 
-    private static BGFXReallocCallback create(BGFXReallocCallbackI instance, long functionPointer) {
-        return instance instanceof BGFXReallocCallback
-            ? (BGFXReallocCallback)instance
-            : new BGFXReallocCallback(functionPointer) {
-                @Override public long invoke(long _this, long _ptr, long _size, long _align, long _file, int _line) {
-                    return instance.invoke(_this, _ptr, _size, _align, _file, _line);
-                }
-            };
-    }
-
-    protected BGFXReallocCallback() {
-        super(DESCRIPTOR);
-    }
-
-    BGFXReallocCallback(long functionPointer) {
-        super(functionPointer);
-    }
+    /** {@code void * (*) (bgfx_allocator_interface_t * _this, void * _ptr, size_t _size, size_t _align, char * _file, uint32_t _line)} */
+    @FFMPointer @NativeType("void *") long invoke(@FFMPointer @NativeType("bgfx_allocator_interface_t *") long _this, @FFMPointer @NativeType("void *") long _ptr, @FFMPointer @NativeType("size_t") long _size, @FFMPointer @NativeType("size_t") long _align, @FFMPointer @NativeType("char *") long _file, @NativeType("uint32_t") int _line);
 
 }

@@ -13,7 +13,6 @@ import org.lwjgl.*;
 import org.lwjgl.system.*;
 
 import static org.lwjgl.system.MemoryUtil.*;
-import static org.lwjgl.system.MemoryStack.*;
 
 /**
  * <pre><code>
@@ -40,7 +39,7 @@ public class VkBuildPartitionedAccelerationStructureIndirectCommandNV extends St
     static {
         VkStridedDeviceAddressNV.createSafe(NULL);
 
-        Layout layout = __struct(
+        var layout = __struct(
             __member(4),
             __member(4),
             __member(VkStridedDeviceAddressNV.SIZEOF, VkStridedDeviceAddressNV.ALIGNOF)
@@ -70,18 +69,17 @@ public class VkBuildPartitionedAccelerationStructureIndirectCommandNV extends St
      * <p>The created instance holds a strong reference to the container object.</p>
      */
     public VkBuildPartitionedAccelerationStructureIndirectCommandNV(ByteBuffer container) {
-        super(memAddress(container), __checkContainer(container, SIZEOF));
+        __checkContainer(container, SIZEOF);
+        super(memAddress(container), container);
     }
 
     @Override
     public int sizeof() { return SIZEOF; }
 
     /** @return the value of the {@code opType} field. */
-    @NativeType("VkPartitionedAccelerationStructureOpTypeNV")
-    public int opType() { return nopType(address()); }
+    public @NativeType("VkPartitionedAccelerationStructureOpTypeNV") int opType() { return nopType(address()); }
     /** @return the value of the {@code argCount} field. */
-    @NativeType("uint32_t")
-    public int argCount() { return nargCount(address()); }
+    public @NativeType("uint32_t") int argCount() { return nargCount(address()); }
     /** @return a {@link VkStridedDeviceAddressNV} view of the {@code argData} field. */
     public VkStridedDeviceAddressNV argData() { return nargData(address()); }
 
@@ -103,7 +101,6 @@ public class VkBuildPartitionedAccelerationStructureIndirectCommandNV extends St
         opType(opType);
         argCount(argCount);
         argData(argData);
-
         return this;
     }
 
@@ -133,7 +130,7 @@ public class VkBuildPartitionedAccelerationStructureIndirectCommandNV extends St
 
     /** Returns a new {@code VkBuildPartitionedAccelerationStructureIndirectCommandNV} instance allocated with {@link BufferUtils}. */
     public static VkBuildPartitionedAccelerationStructureIndirectCommandNV create() {
-        ByteBuffer container = BufferUtils.createByteBuffer(SIZEOF);
+        var container = BufferUtils.createByteBuffer(SIZEOF);
         return new VkBuildPartitionedAccelerationStructureIndirectCommandNV(memAddress(container), container);
     }
 
@@ -171,7 +168,7 @@ public class VkBuildPartitionedAccelerationStructureIndirectCommandNV extends St
      * @param capacity the buffer capacity
      */
     public static VkBuildPartitionedAccelerationStructureIndirectCommandNV.Buffer create(int capacity) {
-        ByteBuffer container = __create(capacity, SIZEOF);
+        var container = __create(capacity, SIZEOF);
         return new Buffer(memAddress(container), container, -1, 0, capacity, capacity);
     }
 
@@ -230,11 +227,11 @@ public class VkBuildPartitionedAccelerationStructureIndirectCommandNV extends St
 
     // -----------------------------------
 
-    /** Unsafe version of {@link #opType}. */
+    /** Unsafe version of {@link #opType() opType}. */
     public static int nopType(long struct) { return memGetInt(struct + VkBuildPartitionedAccelerationStructureIndirectCommandNV.OPTYPE); }
-    /** Unsafe version of {@link #argCount}. */
+    /** Unsafe version of {@link #argCount() argCount}. */
     public static int nargCount(long struct) { return memGetInt(struct + VkBuildPartitionedAccelerationStructureIndirectCommandNV.ARGCOUNT); }
-    /** Unsafe version of {@link #argData}. */
+    /** Unsafe version of {@link #argData() argData}. */
     public static VkStridedDeviceAddressNV nargData(long struct) { return VkStridedDeviceAddressNV.create(struct + VkBuildPartitionedAccelerationStructureIndirectCommandNV.ARGDATA); }
 
     /** Unsafe version of {@link #opType(int) opType}. */
@@ -288,11 +285,9 @@ public class VkBuildPartitionedAccelerationStructureIndirectCommandNV extends St
         }
 
         /** @return the value of the {@code opType} field. */
-        @NativeType("VkPartitionedAccelerationStructureOpTypeNV")
-        public int opType() { return VkBuildPartitionedAccelerationStructureIndirectCommandNV.nopType(address()); }
+        public @NativeType("VkPartitionedAccelerationStructureOpTypeNV") int opType() { return VkBuildPartitionedAccelerationStructureIndirectCommandNV.nopType(address()); }
         /** @return the value of the {@code argCount} field. */
-        @NativeType("uint32_t")
-        public int argCount() { return VkBuildPartitionedAccelerationStructureIndirectCommandNV.nargCount(address()); }
+        public @NativeType("uint32_t") int argCount() { return VkBuildPartitionedAccelerationStructureIndirectCommandNV.nargCount(address()); }
         /** @return a {@link VkStridedDeviceAddressNV} view of the {@code argData} field. */
         public VkStridedDeviceAddressNV argData() { return VkBuildPartitionedAccelerationStructureIndirectCommandNV.nargData(address()); }
 

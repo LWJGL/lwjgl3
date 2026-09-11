@@ -14,7 +14,6 @@ import org.lwjgl.system.*;
 
 import static org.lwjgl.system.Checks.*;
 import static org.lwjgl.system.MemoryUtil.*;
-import static org.lwjgl.system.MemoryStack.*;
 
 /**
  * <pre>{@code
@@ -37,7 +36,7 @@ public class XrActiveActionSet extends Struct<XrActiveActionSet> implements Nati
         SUBACTIONPATH;
 
     static {
-        Layout layout = __struct(
+        var layout = __struct(
             __member(POINTER_SIZE),
             __member(8)
         );
@@ -65,18 +64,17 @@ public class XrActiveActionSet extends Struct<XrActiveActionSet> implements Nati
      * <p>The created instance holds a strong reference to the container object.</p>
      */
     public XrActiveActionSet(ByteBuffer container) {
-        super(memAddress(container), __checkContainer(container, SIZEOF));
+        __checkContainer(container, SIZEOF);
+        super(memAddress(container), container);
     }
 
     @Override
     public int sizeof() { return SIZEOF; }
 
     /** @return the value of the {@code actionSet} field. */
-    @NativeType("XrActionSet")
-    public long actionSet() { return nactionSet(address()); }
+    public @NativeType("XrActionSet") long actionSet() { return nactionSet(address()); }
     /** @return the value of the {@code subactionPath} field. */
-    @NativeType("XrPath")
-    public long subactionPath() { return nsubactionPath(address()); }
+    public @NativeType("XrPath") long subactionPath() { return nsubactionPath(address()); }
 
     /** Sets the specified value to the {@code actionSet} field. */
     public XrActiveActionSet actionSet(XrActionSet value) { nactionSet(address(), value); return this; }
@@ -90,7 +88,6 @@ public class XrActiveActionSet extends Struct<XrActiveActionSet> implements Nati
     ) {
         actionSet(actionSet);
         subactionPath(subactionPath);
-
         return this;
     }
 
@@ -120,7 +117,7 @@ public class XrActiveActionSet extends Struct<XrActiveActionSet> implements Nati
 
     /** Returns a new {@code XrActiveActionSet} instance allocated with {@link BufferUtils}. */
     public static XrActiveActionSet create() {
-        ByteBuffer container = BufferUtils.createByteBuffer(SIZEOF);
+        var container = BufferUtils.createByteBuffer(SIZEOF);
         return new XrActiveActionSet(memAddress(container), container);
     }
 
@@ -158,7 +155,7 @@ public class XrActiveActionSet extends Struct<XrActiveActionSet> implements Nati
      * @param capacity the buffer capacity
      */
     public static XrActiveActionSet.Buffer create(int capacity) {
-        ByteBuffer container = __create(capacity, SIZEOF);
+        var container = __create(capacity, SIZEOF);
         return new Buffer(memAddress(container), container, -1, 0, capacity, capacity);
     }
 
@@ -217,9 +214,9 @@ public class XrActiveActionSet extends Struct<XrActiveActionSet> implements Nati
 
     // -----------------------------------
 
-    /** Unsafe version of {@link #actionSet}. */
+    /** Unsafe version of {@link #actionSet() actionSet}. */
     public static long nactionSet(long struct) { return memGetAddress(struct + XrActiveActionSet.ACTIONSET); }
-    /** Unsafe version of {@link #subactionPath}. */
+    /** Unsafe version of {@link #subactionPath() subactionPath}. */
     public static long nsubactionPath(long struct) { return memGetLong(struct + XrActiveActionSet.SUBACTIONPATH); }
 
     /** Unsafe version of {@link #actionSet(XrActionSet) actionSet}. */
@@ -280,11 +277,9 @@ public class XrActiveActionSet extends Struct<XrActiveActionSet> implements Nati
         }
 
         /** @return the value of the {@code actionSet} field. */
-        @NativeType("XrActionSet")
-        public long actionSet() { return XrActiveActionSet.nactionSet(address()); }
+        public @NativeType("XrActionSet") long actionSet() { return XrActiveActionSet.nactionSet(address()); }
         /** @return the value of the {@code subactionPath} field. */
-        @NativeType("XrPath")
-        public long subactionPath() { return XrActiveActionSet.nsubactionPath(address()); }
+        public @NativeType("XrPath") long subactionPath() { return XrActiveActionSet.nsubactionPath(address()); }
 
         /** Sets the specified value to the {@code actionSet} field. */
         public XrActiveActionSet.Buffer actionSet(XrActionSet value) { XrActiveActionSet.nactionSet(address(), value); return this; }

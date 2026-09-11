@@ -14,7 +14,6 @@ import org.lwjgl.system.*;
 
 import static org.lwjgl.system.Checks.*;
 import static org.lwjgl.system.MemoryUtil.*;
-import static org.lwjgl.system.MemoryStack.*;
 
 /**
  * <pre>{@code
@@ -39,7 +38,7 @@ public class JNINativeMethod extends Struct<JNINativeMethod> implements NativeRe
         FNPTR;
 
     static {
-        Layout layout = __struct(
+        var layout = __struct(
             __member(POINTER_SIZE),
             __member(POINTER_SIZE),
             __member(POINTER_SIZE)
@@ -69,27 +68,23 @@ public class JNINativeMethod extends Struct<JNINativeMethod> implements NativeRe
      * <p>The created instance holds a strong reference to the container object.</p>
      */
     public JNINativeMethod(ByteBuffer container) {
-        super(memAddress(container), __checkContainer(container, SIZEOF));
+        __checkContainer(container, SIZEOF);
+        super(memAddress(container), container);
     }
 
     @Override
     public int sizeof() { return SIZEOF; }
 
     /** @return a {@link ByteBuffer} view of the null-terminated string pointed to by the {@code name} field. */
-    @NativeType("char *")
-    public ByteBuffer name() { return nname(address()); }
+    public @NativeType("char *") ByteBuffer name() { return nname(address()); }
     /** @return the null-terminated string pointed to by the {@code name} field. */
-    @NativeType("char *")
-    public String nameString() { return nnameString(address()); }
+    public @NativeType("char *") String nameString() { return nnameString(address()); }
     /** @return a {@link ByteBuffer} view of the null-terminated string pointed to by the {@code signature} field. */
-    @NativeType("char *")
-    public ByteBuffer signature() { return nsignature(address()); }
+    public @NativeType("char *") ByteBuffer signature() { return nsignature(address()); }
     /** @return the null-terminated string pointed to by the {@code signature} field. */
-    @NativeType("char *")
-    public String signatureString() { return nsignatureString(address()); }
+    public @NativeType("char *") String signatureString() { return nsignatureString(address()); }
     /** @return the value of the {@code fnPtr} field. */
-    @NativeType("void *")
-    public long fnPtr() { return nfnPtr(address()); }
+    public @NativeType("void *") long fnPtr() { return nfnPtr(address()); }
 
     /** Sets the address of the specified encoded string to the {@code name} field. */
     public JNINativeMethod name(@NativeType("char *") ByteBuffer value) { nname(address(), value); return this; }
@@ -107,7 +102,6 @@ public class JNINativeMethod extends Struct<JNINativeMethod> implements NativeRe
         name(name);
         signature(signature);
         fnPtr(fnPtr);
-
         return this;
     }
 
@@ -137,7 +131,7 @@ public class JNINativeMethod extends Struct<JNINativeMethod> implements NativeRe
 
     /** Returns a new {@code JNINativeMethod} instance allocated with {@link BufferUtils}. */
     public static JNINativeMethod create() {
-        ByteBuffer container = BufferUtils.createByteBuffer(SIZEOF);
+        var container = BufferUtils.createByteBuffer(SIZEOF);
         return new JNINativeMethod(memAddress(container), container);
     }
 
@@ -175,7 +169,7 @@ public class JNINativeMethod extends Struct<JNINativeMethod> implements NativeRe
      * @param capacity the buffer capacity
      */
     public static JNINativeMethod.Buffer create(int capacity) {
-        ByteBuffer container = __create(capacity, SIZEOF);
+        var container = __create(capacity, SIZEOF);
         return new Buffer(memAddress(container), container, -1, 0, capacity, capacity);
     }
 
@@ -234,25 +228,29 @@ public class JNINativeMethod extends Struct<JNINativeMethod> implements NativeRe
 
     // -----------------------------------
 
-    /** Unsafe version of {@link #name}. */
+    /** Unsafe version of {@link #name() name}. */
     public static ByteBuffer nname(long struct) { return memByteBufferNT1(memGetAddress(struct + JNINativeMethod.NAME)); }
-    /** Unsafe version of {@link #nameString}. */
+    /** Unsafe version of {@link #nameString() nameString}. */
     public static String nnameString(long struct) { return memUTF8(memGetAddress(struct + JNINativeMethod.NAME)); }
-    /** Unsafe version of {@link #signature}. */
+    /** Unsafe version of {@link #signature() signature}. */
     public static ByteBuffer nsignature(long struct) { return memByteBufferNT1(memGetAddress(struct + JNINativeMethod.SIGNATURE)); }
-    /** Unsafe version of {@link #signatureString}. */
+    /** Unsafe version of {@link #signatureString() signatureString}. */
     public static String nsignatureString(long struct) { return memUTF8(memGetAddress(struct + JNINativeMethod.SIGNATURE)); }
-    /** Unsafe version of {@link #fnPtr}. */
+    /** Unsafe version of {@link #fnPtr() fnPtr}. */
     public static long nfnPtr(long struct) { return memGetAddress(struct + JNINativeMethod.FNPTR); }
 
     /** Unsafe version of {@link #name(ByteBuffer) name}. */
     public static void nname(long struct, ByteBuffer value) {
-        if (CHECKS) { checkNT1(value); }
+        if (CHECKS) {
+            checkNT1(value);
+        }
         memPutAddress(struct + JNINativeMethod.NAME, memAddress(value));
     }
     /** Unsafe version of {@link #signature(ByteBuffer) signature}. */
     public static void nsignature(long struct, ByteBuffer value) {
-        if (CHECKS) { checkNT1(value); }
+        if (CHECKS) {
+            checkNT1(value);
+        }
         memPutAddress(struct + JNINativeMethod.SIGNATURE, memAddress(value));
     }
     /** Unsafe version of {@link #fnPtr(long) fnPtr}. */
@@ -313,20 +311,15 @@ public class JNINativeMethod extends Struct<JNINativeMethod> implements NativeRe
         }
 
         /** @return a {@link ByteBuffer} view of the null-terminated string pointed to by the {@code name} field. */
-        @NativeType("char *")
-        public ByteBuffer name() { return JNINativeMethod.nname(address()); }
+        public @NativeType("char *") ByteBuffer name() { return JNINativeMethod.nname(address()); }
         /** @return the null-terminated string pointed to by the {@code name} field. */
-        @NativeType("char *")
-        public String nameString() { return JNINativeMethod.nnameString(address()); }
+        public @NativeType("char *") String nameString() { return JNINativeMethod.nnameString(address()); }
         /** @return a {@link ByteBuffer} view of the null-terminated string pointed to by the {@code signature} field. */
-        @NativeType("char *")
-        public ByteBuffer signature() { return JNINativeMethod.nsignature(address()); }
+        public @NativeType("char *") ByteBuffer signature() { return JNINativeMethod.nsignature(address()); }
         /** @return the null-terminated string pointed to by the {@code signature} field. */
-        @NativeType("char *")
-        public String signatureString() { return JNINativeMethod.nsignatureString(address()); }
+        public @NativeType("char *") String signatureString() { return JNINativeMethod.nsignatureString(address()); }
         /** @return the value of the {@code fnPtr} field. */
-        @NativeType("void *")
-        public long fnPtr() { return JNINativeMethod.nfnPtr(address()); }
+        public @NativeType("void *") long fnPtr() { return JNINativeMethod.nfnPtr(address()); }
 
         /** Sets the address of the specified encoded string to the {@code name} field. */
         public JNINativeMethod.Buffer name(@NativeType("char *") ByteBuffer value) { JNINativeMethod.nname(address(), value); return this; }

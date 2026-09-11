@@ -13,7 +13,6 @@ import org.lwjgl.*;
 import org.lwjgl.system.*;
 
 import static org.lwjgl.system.MemoryUtil.*;
-import static org.lwjgl.system.MemoryStack.*;
 
 /**
  * <pre>{@code
@@ -40,7 +39,7 @@ public class XrScenePlaneAlignmentFilterInfoMSFT extends Struct<XrScenePlaneAlig
         ALIGNMENTS;
 
     static {
-        Layout layout = __struct(
+        var layout = __struct(
             __member(4),
             __member(POINTER_SIZE),
             __member(4),
@@ -72,24 +71,21 @@ public class XrScenePlaneAlignmentFilterInfoMSFT extends Struct<XrScenePlaneAlig
      * <p>The created instance holds a strong reference to the container object.</p>
      */
     public XrScenePlaneAlignmentFilterInfoMSFT(ByteBuffer container) {
-        super(memAddress(container), __checkContainer(container, SIZEOF));
+        __checkContainer(container, SIZEOF);
+        super(memAddress(container), container);
     }
 
     @Override
     public int sizeof() { return SIZEOF; }
 
     /** @return the value of the {@code type} field. */
-    @NativeType("XrStructureType")
-    public int type() { return ntype(address()); }
+    public @NativeType("XrStructureType") int type() { return ntype(address()); }
     /** @return the value of the {@code next} field. */
-    @NativeType("void const *")
-    public long next() { return nnext(address()); }
+    public @NativeType("void const *") long next() { return nnext(address()); }
     /** @return the value of the {@code alignmentCount} field. */
-    @NativeType("uint32_t")
-    public int alignmentCount() { return nalignmentCount(address()); }
+    public @NativeType("uint32_t") int alignmentCount() { return nalignmentCount(address()); }
     /** @return a {@link IntBuffer} view of the data pointed to by the {@code alignments} field. */
-    @NativeType("XrScenePlaneAlignmentTypeMSFT const *")
-    public @Nullable IntBuffer alignments() { return nalignments(address()); }
+    public @Nullable @NativeType("XrScenePlaneAlignmentTypeMSFT const *") IntBuffer alignments() { return nalignments(address()); }
 
     /** Sets the specified value to the {@code type} field. */
     public XrScenePlaneAlignmentFilterInfoMSFT type(@NativeType("XrStructureType") int value) { ntype(address(), value); return this; }
@@ -113,7 +109,6 @@ public class XrScenePlaneAlignmentFilterInfoMSFT extends Struct<XrScenePlaneAlig
         next(next);
         alignmentCount(alignmentCount);
         alignments(alignments);
-
         return this;
     }
 
@@ -143,7 +138,7 @@ public class XrScenePlaneAlignmentFilterInfoMSFT extends Struct<XrScenePlaneAlig
 
     /** Returns a new {@code XrScenePlaneAlignmentFilterInfoMSFT} instance allocated with {@link BufferUtils}. */
     public static XrScenePlaneAlignmentFilterInfoMSFT create() {
-        ByteBuffer container = BufferUtils.createByteBuffer(SIZEOF);
+        var container = BufferUtils.createByteBuffer(SIZEOF);
         return new XrScenePlaneAlignmentFilterInfoMSFT(memAddress(container), container);
     }
 
@@ -181,7 +176,7 @@ public class XrScenePlaneAlignmentFilterInfoMSFT extends Struct<XrScenePlaneAlig
      * @param capacity the buffer capacity
      */
     public static XrScenePlaneAlignmentFilterInfoMSFT.Buffer create(int capacity) {
-        ByteBuffer container = __create(capacity, SIZEOF);
+        var container = __create(capacity, SIZEOF);
         return new Buffer(memAddress(container), container, -1, 0, capacity, capacity);
     }
 
@@ -240,11 +235,11 @@ public class XrScenePlaneAlignmentFilterInfoMSFT extends Struct<XrScenePlaneAlig
 
     // -----------------------------------
 
-    /** Unsafe version of {@link #type}. */
+    /** Unsafe version of {@link #type() type}. */
     public static int ntype(long struct) { return memGetInt(struct + XrScenePlaneAlignmentFilterInfoMSFT.TYPE); }
-    /** Unsafe version of {@link #next}. */
+    /** Unsafe version of {@link #next() next}. */
     public static long nnext(long struct) { return memGetAddress(struct + XrScenePlaneAlignmentFilterInfoMSFT.NEXT); }
-    /** Unsafe version of {@link #alignmentCount}. */
+    /** Unsafe version of {@link #alignmentCount() alignmentCount}. */
     public static int nalignmentCount(long struct) { return memGetInt(struct + XrScenePlaneAlignmentFilterInfoMSFT.ALIGNMENTCOUNT); }
     /** Unsafe version of {@link #alignments() alignments}. */
     public static @Nullable IntBuffer nalignments(long struct) { return memIntBufferSafe(memGetAddress(struct + XrScenePlaneAlignmentFilterInfoMSFT.ALIGNMENTS), nalignmentCount(struct)); }
@@ -256,7 +251,12 @@ public class XrScenePlaneAlignmentFilterInfoMSFT extends Struct<XrScenePlaneAlig
     /** Sets the specified value to the {@code alignmentCount} field of the specified {@code struct}. */
     public static void nalignmentCount(long struct, int value) { memPutInt(struct + XrScenePlaneAlignmentFilterInfoMSFT.ALIGNMENTCOUNT, value); }
     /** Unsafe version of {@link #alignments(IntBuffer) alignments}. */
-    public static void nalignments(long struct, @Nullable IntBuffer value) { memPutAddress(struct + XrScenePlaneAlignmentFilterInfoMSFT.ALIGNMENTS, memAddressSafe(value)); if (value != null) { nalignmentCount(struct, value.remaining()); } }
+    public static void nalignments(long struct, @Nullable IntBuffer value) {
+        memPutAddress(struct + XrScenePlaneAlignmentFilterInfoMSFT.ALIGNMENTS, memAddressSafe(value));
+        if (value != null) {
+            nalignmentCount(struct, value.remaining());
+        }
+    }
 
     // -----------------------------------
 
@@ -302,17 +302,13 @@ public class XrScenePlaneAlignmentFilterInfoMSFT extends Struct<XrScenePlaneAlig
         }
 
         /** @return the value of the {@code type} field. */
-        @NativeType("XrStructureType")
-        public int type() { return XrScenePlaneAlignmentFilterInfoMSFT.ntype(address()); }
+        public @NativeType("XrStructureType") int type() { return XrScenePlaneAlignmentFilterInfoMSFT.ntype(address()); }
         /** @return the value of the {@code next} field. */
-        @NativeType("void const *")
-        public long next() { return XrScenePlaneAlignmentFilterInfoMSFT.nnext(address()); }
+        public @NativeType("void const *") long next() { return XrScenePlaneAlignmentFilterInfoMSFT.nnext(address()); }
         /** @return the value of the {@code alignmentCount} field. */
-        @NativeType("uint32_t")
-        public int alignmentCount() { return XrScenePlaneAlignmentFilterInfoMSFT.nalignmentCount(address()); }
+        public @NativeType("uint32_t") int alignmentCount() { return XrScenePlaneAlignmentFilterInfoMSFT.nalignmentCount(address()); }
         /** @return a {@link IntBuffer} view of the data pointed to by the {@code alignments} field. */
-        @NativeType("XrScenePlaneAlignmentTypeMSFT const *")
-        public @Nullable IntBuffer alignments() { return XrScenePlaneAlignmentFilterInfoMSFT.nalignments(address()); }
+        public @Nullable @NativeType("XrScenePlaneAlignmentTypeMSFT const *") IntBuffer alignments() { return XrScenePlaneAlignmentFilterInfoMSFT.nalignments(address()); }
 
         /** Sets the specified value to the {@code type} field. */
         public XrScenePlaneAlignmentFilterInfoMSFT.Buffer type(@NativeType("XrStructureType") int value) { XrScenePlaneAlignmentFilterInfoMSFT.ntype(address(), value); return this; }

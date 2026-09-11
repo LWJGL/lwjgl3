@@ -14,14 +14,13 @@ import org.lwjgl.system.*;
 
 import static org.lwjgl.system.Checks.*;
 import static org.lwjgl.system.MemoryUtil.*;
-import static org.lwjgl.system.MemoryStack.*;
 
 /**
  * <pre><code>
  * struct FT_Incremental_FuncsRec {
- *     {@link FT_Incremental_GetGlyphDataFuncI FT_Incremental_GetGlyphDataFunc} get_glyph_data;
- *     {@link FT_Incremental_FreeGlyphDataFuncI FT_Incremental_FreeGlyphDataFunc} free_glyph_data;
- *     {@link FT_Incremental_GetGlyphMetricsFuncI FT_Incremental_GetGlyphMetricsFunc} get_glyph_metrics;
+ *     {@link FT_Incremental_GetGlyphDataFunc FT_Incremental_GetGlyphDataFunc} get_glyph_data;
+ *     {@link FT_Incremental_FreeGlyphDataFunc FT_Incremental_FreeGlyphDataFunc} free_glyph_data;
+ *     {@link FT_Incremental_GetGlyphMetricsFunc FT_Incremental_GetGlyphMetricsFunc} get_glyph_metrics;
  * }</code></pre>
  */
 @NativeType("struct FT_Incremental_FuncsRec")
@@ -40,11 +39,11 @@ public class FT_Incremental_Funcs extends Struct<FT_Incremental_Funcs> implement
         GET_GLYPH_METRICS;
 
     static {
-        java.util.Objects.requireNonNull(FT_Incremental_GetGlyphDataFuncI.DESCRIPTOR);
-        java.util.Objects.requireNonNull(FT_Incremental_FreeGlyphDataFuncI.DESCRIPTOR);
-        java.util.Objects.requireNonNull(FT_Incremental_GetGlyphMetricsFuncI.DESCRIPTOR);
+        java.util.Objects.requireNonNull(FT_Incremental_GetGlyphDataFunc.$);
+        java.util.Objects.requireNonNull(FT_Incremental_FreeGlyphDataFunc.$);
+        java.util.Objects.requireNonNull(FT_Incremental_GetGlyphMetricsFunc.$);
 
-        Layout layout = __struct(
+        var layout = __struct(
             __member(POINTER_SIZE),
             __member(POINTER_SIZE),
             __member(POINTER_SIZE)
@@ -74,7 +73,8 @@ public class FT_Incremental_Funcs extends Struct<FT_Incremental_Funcs> implement
      * <p>The created instance holds a strong reference to the container object.</p>
      */
     public FT_Incremental_Funcs(ByteBuffer container) {
-        super(memAddress(container), __checkContainer(container, SIZEOF));
+        __checkContainer(container, SIZEOF);
+        super(memAddress(container), container);
     }
 
     @Override
@@ -88,22 +88,21 @@ public class FT_Incremental_Funcs extends Struct<FT_Incremental_Funcs> implement
     public @Nullable FT_Incremental_GetGlyphMetricsFunc get_glyph_metrics() { return nget_glyph_metrics(address()); }
 
     /** Sets the specified value to the {@code get_glyph_data} field. */
-    public FT_Incremental_Funcs get_glyph_data(@NativeType("FT_Incremental_GetGlyphDataFunc") FT_Incremental_GetGlyphDataFuncI value) { nget_glyph_data(address(), value); return this; }
+    public FT_Incremental_Funcs get_glyph_data(FT_Incremental_GetGlyphDataFunc value) { nget_glyph_data(address(), value); return this; }
     /** Sets the specified value to the {@code free_glyph_data} field. */
-    public FT_Incremental_Funcs free_glyph_data(@NativeType("FT_Incremental_FreeGlyphDataFunc") FT_Incremental_FreeGlyphDataFuncI value) { nfree_glyph_data(address(), value); return this; }
+    public FT_Incremental_Funcs free_glyph_data(FT_Incremental_FreeGlyphDataFunc value) { nfree_glyph_data(address(), value); return this; }
     /** Sets the specified value to the {@code get_glyph_metrics} field. */
-    public FT_Incremental_Funcs get_glyph_metrics(@Nullable @NativeType("FT_Incremental_GetGlyphMetricsFunc") FT_Incremental_GetGlyphMetricsFuncI value) { nget_glyph_metrics(address(), value); return this; }
+    public FT_Incremental_Funcs get_glyph_metrics(@Nullable FT_Incremental_GetGlyphMetricsFunc value) { nget_glyph_metrics(address(), value); return this; }
 
     /** Initializes this struct with the specified values. */
     public FT_Incremental_Funcs set(
-        FT_Incremental_GetGlyphDataFuncI get_glyph_data,
-        FT_Incremental_FreeGlyphDataFuncI free_glyph_data,
-        FT_Incremental_GetGlyphMetricsFuncI get_glyph_metrics
+        FT_Incremental_GetGlyphDataFunc get_glyph_data,
+        FT_Incremental_FreeGlyphDataFunc free_glyph_data,
+        @Nullable FT_Incremental_GetGlyphMetricsFunc get_glyph_metrics
     ) {
         get_glyph_data(get_glyph_data);
         free_glyph_data(free_glyph_data);
         get_glyph_metrics(get_glyph_metrics);
-
         return this;
     }
 
@@ -133,7 +132,7 @@ public class FT_Incremental_Funcs extends Struct<FT_Incremental_Funcs> implement
 
     /** Returns a new {@code FT_Incremental_Funcs} instance allocated with {@link BufferUtils}. */
     public static FT_Incremental_Funcs create() {
-        ByteBuffer container = BufferUtils.createByteBuffer(SIZEOF);
+        var container = BufferUtils.createByteBuffer(SIZEOF);
         return new FT_Incremental_Funcs(memAddress(container), container);
     }
 
@@ -171,7 +170,7 @@ public class FT_Incremental_Funcs extends Struct<FT_Incremental_Funcs> implement
      * @param capacity the buffer capacity
      */
     public static FT_Incremental_Funcs.Buffer create(int capacity) {
-        ByteBuffer container = __create(capacity, SIZEOF);
+        var container = __create(capacity, SIZEOF);
         return new Buffer(memAddress(container), container, -1, 0, capacity, capacity);
     }
 
@@ -230,19 +229,19 @@ public class FT_Incremental_Funcs extends Struct<FT_Incremental_Funcs> implement
 
     // -----------------------------------
 
-    /** Unsafe version of {@link #get_glyph_data}. */
+    /** Unsafe version of {@link #get_glyph_data() get_glyph_data}. */
     public static FT_Incremental_GetGlyphDataFunc nget_glyph_data(long struct) { return FT_Incremental_GetGlyphDataFunc.create(memGetAddress(struct + FT_Incremental_Funcs.GET_GLYPH_DATA)); }
-    /** Unsafe version of {@link #free_glyph_data}. */
+    /** Unsafe version of {@link #free_glyph_data() free_glyph_data}. */
     public static FT_Incremental_FreeGlyphDataFunc nfree_glyph_data(long struct) { return FT_Incremental_FreeGlyphDataFunc.create(memGetAddress(struct + FT_Incremental_Funcs.FREE_GLYPH_DATA)); }
-    /** Unsafe version of {@link #get_glyph_metrics}. */
+    /** Unsafe version of {@link #get_glyph_metrics() get_glyph_metrics}. */
     public static @Nullable FT_Incremental_GetGlyphMetricsFunc nget_glyph_metrics(long struct) { return FT_Incremental_GetGlyphMetricsFunc.createSafe(memGetAddress(struct + FT_Incremental_Funcs.GET_GLYPH_METRICS)); }
 
-    /** Unsafe version of {@link #get_glyph_data(FT_Incremental_GetGlyphDataFuncI) get_glyph_data}. */
-    public static void nget_glyph_data(long struct, FT_Incremental_GetGlyphDataFuncI value) { memPutAddress(struct + FT_Incremental_Funcs.GET_GLYPH_DATA, value.address()); }
-    /** Unsafe version of {@link #free_glyph_data(FT_Incremental_FreeGlyphDataFuncI) free_glyph_data}. */
-    public static void nfree_glyph_data(long struct, FT_Incremental_FreeGlyphDataFuncI value) { memPutAddress(struct + FT_Incremental_Funcs.FREE_GLYPH_DATA, value.address()); }
-    /** Unsafe version of {@link #get_glyph_metrics(FT_Incremental_GetGlyphMetricsFuncI) get_glyph_metrics}. */
-    public static void nget_glyph_metrics(long struct, @Nullable FT_Incremental_GetGlyphMetricsFuncI value) { memPutAddress(struct + FT_Incremental_Funcs.GET_GLYPH_METRICS, memAddressSafe(value)); }
+    /** Unsafe version of {@link #get_glyph_data(FT_Incremental_GetGlyphDataFunc) get_glyph_data}. */
+    public static void nget_glyph_data(long struct, FT_Incremental_GetGlyphDataFunc value) { memPutAddress(struct + FT_Incremental_Funcs.GET_GLYPH_DATA, value.address()); }
+    /** Unsafe version of {@link #free_glyph_data(FT_Incremental_FreeGlyphDataFunc) free_glyph_data}. */
+    public static void nfree_glyph_data(long struct, FT_Incremental_FreeGlyphDataFunc value) { memPutAddress(struct + FT_Incremental_Funcs.FREE_GLYPH_DATA, value.address()); }
+    /** Unsafe version of {@link #get_glyph_metrics(FT_Incremental_GetGlyphMetricsFunc) get_glyph_metrics}. */
+    public static void nget_glyph_metrics(long struct, @Nullable FT_Incremental_GetGlyphMetricsFunc value) { memPutAddress(struct + FT_Incremental_Funcs.GET_GLYPH_METRICS, memAddressSafe(value)); }
 
     /**
      * Validates pointer members that should not be {@code NULL}.
@@ -305,11 +304,11 @@ public class FT_Incremental_Funcs extends Struct<FT_Incremental_Funcs> implement
         public @Nullable FT_Incremental_GetGlyphMetricsFunc get_glyph_metrics() { return FT_Incremental_Funcs.nget_glyph_metrics(address()); }
 
         /** Sets the specified value to the {@code get_glyph_data} field. */
-        public FT_Incremental_Funcs.Buffer get_glyph_data(@NativeType("FT_Incremental_GetGlyphDataFunc") FT_Incremental_GetGlyphDataFuncI value) { FT_Incremental_Funcs.nget_glyph_data(address(), value); return this; }
+        public FT_Incremental_Funcs.Buffer get_glyph_data(FT_Incremental_GetGlyphDataFunc value) { FT_Incremental_Funcs.nget_glyph_data(address(), value); return this; }
         /** Sets the specified value to the {@code free_glyph_data} field. */
-        public FT_Incremental_Funcs.Buffer free_glyph_data(@NativeType("FT_Incremental_FreeGlyphDataFunc") FT_Incremental_FreeGlyphDataFuncI value) { FT_Incremental_Funcs.nfree_glyph_data(address(), value); return this; }
+        public FT_Incremental_Funcs.Buffer free_glyph_data(FT_Incremental_FreeGlyphDataFunc value) { FT_Incremental_Funcs.nfree_glyph_data(address(), value); return this; }
         /** Sets the specified value to the {@code get_glyph_metrics} field. */
-        public FT_Incremental_Funcs.Buffer get_glyph_metrics(@Nullable @NativeType("FT_Incremental_GetGlyphMetricsFunc") FT_Incremental_GetGlyphMetricsFuncI value) { FT_Incremental_Funcs.nget_glyph_metrics(address(), value); return this; }
+        public FT_Incremental_Funcs.Buffer get_glyph_metrics(@Nullable FT_Incremental_GetGlyphMetricsFunc value) { FT_Incremental_Funcs.nget_glyph_metrics(address(), value); return this; }
 
     }
 

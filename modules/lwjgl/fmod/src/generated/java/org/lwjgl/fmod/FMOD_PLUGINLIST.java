@@ -14,7 +14,6 @@ import org.lwjgl.system.*;
 
 import static org.lwjgl.system.Checks.*;
 import static org.lwjgl.system.MemoryUtil.*;
-import static org.lwjgl.system.MemoryStack.*;
 
 /**
  * <pre>{@code
@@ -37,7 +36,7 @@ public class FMOD_PLUGINLIST extends Struct<FMOD_PLUGINLIST> implements NativeRe
         DESCRIPTION;
 
     static {
-        Layout layout = __struct(
+        var layout = __struct(
             __member(4),
             __member(POINTER_SIZE)
         );
@@ -65,18 +64,17 @@ public class FMOD_PLUGINLIST extends Struct<FMOD_PLUGINLIST> implements NativeRe
      * <p>The created instance holds a strong reference to the container object.</p>
      */
     public FMOD_PLUGINLIST(ByteBuffer container) {
-        super(memAddress(container), __checkContainer(container, SIZEOF));
+        __checkContainer(container, SIZEOF);
+        super(memAddress(container), container);
     }
 
     @Override
     public int sizeof() { return SIZEOF; }
 
     /** @return the value of the {@code type} field. */
-    @NativeType("FMOD_PLUGINTYPE")
-    public int type() { return ntype(address()); }
+    public @NativeType("FMOD_PLUGINTYPE") int type() { return ntype(address()); }
     /** @return the value of the {@code description} field. */
-    @NativeType("void *")
-    public long description() { return ndescription(address()); }
+    public @NativeType("void *") long description() { return ndescription(address()); }
 
     /** Sets the specified value to the {@code type} field. */
     public FMOD_PLUGINLIST type(@NativeType("FMOD_PLUGINTYPE") int value) { ntype(address(), value); return this; }
@@ -90,7 +88,6 @@ public class FMOD_PLUGINLIST extends Struct<FMOD_PLUGINLIST> implements NativeRe
     ) {
         type(type);
         description(description);
-
         return this;
     }
 
@@ -120,7 +117,7 @@ public class FMOD_PLUGINLIST extends Struct<FMOD_PLUGINLIST> implements NativeRe
 
     /** Returns a new {@code FMOD_PLUGINLIST} instance allocated with {@link BufferUtils}. */
     public static FMOD_PLUGINLIST create() {
-        ByteBuffer container = BufferUtils.createByteBuffer(SIZEOF);
+        var container = BufferUtils.createByteBuffer(SIZEOF);
         return new FMOD_PLUGINLIST(memAddress(container), container);
     }
 
@@ -158,7 +155,7 @@ public class FMOD_PLUGINLIST extends Struct<FMOD_PLUGINLIST> implements NativeRe
      * @param capacity the buffer capacity
      */
     public static FMOD_PLUGINLIST.Buffer create(int capacity) {
-        ByteBuffer container = __create(capacity, SIZEOF);
+        var container = __create(capacity, SIZEOF);
         return new Buffer(memAddress(container), container, -1, 0, capacity, capacity);
     }
 
@@ -217,9 +214,9 @@ public class FMOD_PLUGINLIST extends Struct<FMOD_PLUGINLIST> implements NativeRe
 
     // -----------------------------------
 
-    /** Unsafe version of {@link #type}. */
+    /** Unsafe version of {@link #type() type}. */
     public static int ntype(long struct) { return memGetInt(struct + FMOD_PLUGINLIST.TYPE); }
-    /** Unsafe version of {@link #description}. */
+    /** Unsafe version of {@link #description() description}. */
     public static long ndescription(long struct) { return memGetAddress(struct + FMOD_PLUGINLIST.DESCRIPTION); }
 
     /** Unsafe version of {@link #type(int) type}. */
@@ -280,11 +277,9 @@ public class FMOD_PLUGINLIST extends Struct<FMOD_PLUGINLIST> implements NativeRe
         }
 
         /** @return the value of the {@code type} field. */
-        @NativeType("FMOD_PLUGINTYPE")
-        public int type() { return FMOD_PLUGINLIST.ntype(address()); }
+        public @NativeType("FMOD_PLUGINTYPE") int type() { return FMOD_PLUGINLIST.ntype(address()); }
         /** @return the value of the {@code description} field. */
-        @NativeType("void *")
-        public long description() { return FMOD_PLUGINLIST.ndescription(address()); }
+        public @NativeType("void *") long description() { return FMOD_PLUGINLIST.ndescription(address()); }
 
         /** Sets the specified value to the {@code type} field. */
         public FMOD_PLUGINLIST.Buffer type(@NativeType("FMOD_PLUGINTYPE") int value) { FMOD_PLUGINLIST.ntype(address(), value); return this; }

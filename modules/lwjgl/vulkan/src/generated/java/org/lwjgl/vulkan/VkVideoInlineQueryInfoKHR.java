@@ -13,7 +13,6 @@ import org.lwjgl.*;
 import org.lwjgl.system.*;
 
 import static org.lwjgl.system.MemoryUtil.*;
-import static org.lwjgl.system.MemoryStack.*;
 
 /**
  * <pre>{@code
@@ -42,7 +41,7 @@ public class VkVideoInlineQueryInfoKHR extends Struct<VkVideoInlineQueryInfoKHR>
         QUERYCOUNT;
 
     static {
-        Layout layout = __struct(
+        var layout = __struct(
             __member(4),
             __member(POINTER_SIZE),
             __member(8),
@@ -76,27 +75,23 @@ public class VkVideoInlineQueryInfoKHR extends Struct<VkVideoInlineQueryInfoKHR>
      * <p>The created instance holds a strong reference to the container object.</p>
      */
     public VkVideoInlineQueryInfoKHR(ByteBuffer container) {
-        super(memAddress(container), __checkContainer(container, SIZEOF));
+        __checkContainer(container, SIZEOF);
+        super(memAddress(container), container);
     }
 
     @Override
     public int sizeof() { return SIZEOF; }
 
     /** @return the value of the {@code sType} field. */
-    @NativeType("VkStructureType")
-    public int sType() { return nsType(address()); }
+    public @NativeType("VkStructureType") int sType() { return nsType(address()); }
     /** @return the value of the {@code pNext} field. */
-    @NativeType("void const *")
-    public long pNext() { return npNext(address()); }
+    public @NativeType("void const *") long pNext() { return npNext(address()); }
     /** @return the value of the {@code queryPool} field. */
-    @NativeType("VkQueryPool")
-    public long queryPool() { return nqueryPool(address()); }
+    public @NativeType("VkQueryPool") long queryPool() { return nqueryPool(address()); }
     /** @return the value of the {@code firstQuery} field. */
-    @NativeType("uint32_t")
-    public int firstQuery() { return nfirstQuery(address()); }
+    public @NativeType("uint32_t") int firstQuery() { return nfirstQuery(address()); }
     /** @return the value of the {@code queryCount} field. */
-    @NativeType("uint32_t")
-    public int queryCount() { return nqueryCount(address()); }
+    public @NativeType("uint32_t") int queryCount() { return nqueryCount(address()); }
 
     /** Sets the specified value to the {@code sType} field. */
     public VkVideoInlineQueryInfoKHR sType(@NativeType("VkStructureType") int value) { nsType(address(), value); return this; }
@@ -124,7 +119,6 @@ public class VkVideoInlineQueryInfoKHR extends Struct<VkVideoInlineQueryInfoKHR>
         queryPool(queryPool);
         firstQuery(firstQuery);
         queryCount(queryCount);
-
         return this;
     }
 
@@ -154,7 +148,7 @@ public class VkVideoInlineQueryInfoKHR extends Struct<VkVideoInlineQueryInfoKHR>
 
     /** Returns a new {@code VkVideoInlineQueryInfoKHR} instance allocated with {@link BufferUtils}. */
     public static VkVideoInlineQueryInfoKHR create() {
-        ByteBuffer container = BufferUtils.createByteBuffer(SIZEOF);
+        var container = BufferUtils.createByteBuffer(SIZEOF);
         return new VkVideoInlineQueryInfoKHR(memAddress(container), container);
     }
 
@@ -192,7 +186,7 @@ public class VkVideoInlineQueryInfoKHR extends Struct<VkVideoInlineQueryInfoKHR>
      * @param capacity the buffer capacity
      */
     public static VkVideoInlineQueryInfoKHR.Buffer create(int capacity) {
-        ByteBuffer container = __create(capacity, SIZEOF);
+        var container = __create(capacity, SIZEOF);
         return new Buffer(memAddress(container), container, -1, 0, capacity, capacity);
     }
 
@@ -251,15 +245,15 @@ public class VkVideoInlineQueryInfoKHR extends Struct<VkVideoInlineQueryInfoKHR>
 
     // -----------------------------------
 
-    /** Unsafe version of {@link #sType}. */
+    /** Unsafe version of {@link #sType() sType}. */
     public static int nsType(long struct) { return memGetInt(struct + VkVideoInlineQueryInfoKHR.STYPE); }
-    /** Unsafe version of {@link #pNext}. */
+    /** Unsafe version of {@link #pNext() pNext}. */
     public static long npNext(long struct) { return memGetAddress(struct + VkVideoInlineQueryInfoKHR.PNEXT); }
-    /** Unsafe version of {@link #queryPool}. */
+    /** Unsafe version of {@link #queryPool() queryPool}. */
     public static long nqueryPool(long struct) { return memGetLong(struct + VkVideoInlineQueryInfoKHR.QUERYPOOL); }
-    /** Unsafe version of {@link #firstQuery}. */
+    /** Unsafe version of {@link #firstQuery() firstQuery}. */
     public static int nfirstQuery(long struct) { return memGetInt(struct + VkVideoInlineQueryInfoKHR.FIRSTQUERY); }
-    /** Unsafe version of {@link #queryCount}. */
+    /** Unsafe version of {@link #queryCount() queryCount}. */
     public static int nqueryCount(long struct) { return memGetInt(struct + VkVideoInlineQueryInfoKHR.QUERYCOUNT); }
 
     /** Unsafe version of {@link #sType(int) sType}. */
@@ -317,20 +311,15 @@ public class VkVideoInlineQueryInfoKHR extends Struct<VkVideoInlineQueryInfoKHR>
         }
 
         /** @return the value of the {@code sType} field. */
-        @NativeType("VkStructureType")
-        public int sType() { return VkVideoInlineQueryInfoKHR.nsType(address()); }
+        public @NativeType("VkStructureType") int sType() { return VkVideoInlineQueryInfoKHR.nsType(address()); }
         /** @return the value of the {@code pNext} field. */
-        @NativeType("void const *")
-        public long pNext() { return VkVideoInlineQueryInfoKHR.npNext(address()); }
+        public @NativeType("void const *") long pNext() { return VkVideoInlineQueryInfoKHR.npNext(address()); }
         /** @return the value of the {@code queryPool} field. */
-        @NativeType("VkQueryPool")
-        public long queryPool() { return VkVideoInlineQueryInfoKHR.nqueryPool(address()); }
+        public @NativeType("VkQueryPool") long queryPool() { return VkVideoInlineQueryInfoKHR.nqueryPool(address()); }
         /** @return the value of the {@code firstQuery} field. */
-        @NativeType("uint32_t")
-        public int firstQuery() { return VkVideoInlineQueryInfoKHR.nfirstQuery(address()); }
+        public @NativeType("uint32_t") int firstQuery() { return VkVideoInlineQueryInfoKHR.nfirstQuery(address()); }
         /** @return the value of the {@code queryCount} field. */
-        @NativeType("uint32_t")
-        public int queryCount() { return VkVideoInlineQueryInfoKHR.nqueryCount(address()); }
+        public @NativeType("uint32_t") int queryCount() { return VkVideoInlineQueryInfoKHR.nqueryCount(address()); }
 
         /** Sets the specified value to the {@code sType} field. */
         public VkVideoInlineQueryInfoKHR.Buffer sType(@NativeType("VkStructureType") int value) { VkVideoInlineQueryInfoKHR.nsType(address(), value); return this; }

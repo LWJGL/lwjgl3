@@ -13,7 +13,6 @@ import org.lwjgl.*;
 import org.lwjgl.system.*;
 
 import static org.lwjgl.system.MemoryUtil.*;
-import static org.lwjgl.system.MemoryStack.*;
 
 /**
  * <pre>{@code
@@ -40,7 +39,7 @@ public class VkAccelerationStructureBuildRangeInfoKHR extends Struct<VkAccelerat
         TRANSFORMOFFSET;
 
     static {
-        Layout layout = __struct(
+        var layout = __struct(
             __member(4),
             __member(4),
             __member(4),
@@ -72,24 +71,21 @@ public class VkAccelerationStructureBuildRangeInfoKHR extends Struct<VkAccelerat
      * <p>The created instance holds a strong reference to the container object.</p>
      */
     public VkAccelerationStructureBuildRangeInfoKHR(ByteBuffer container) {
-        super(memAddress(container), __checkContainer(container, SIZEOF));
+        __checkContainer(container, SIZEOF);
+        super(memAddress(container), container);
     }
 
     @Override
     public int sizeof() { return SIZEOF; }
 
     /** @return the value of the {@code primitiveCount} field. */
-    @NativeType("uint32_t")
-    public int primitiveCount() { return nprimitiveCount(address()); }
+    public @NativeType("uint32_t") int primitiveCount() { return nprimitiveCount(address()); }
     /** @return the value of the {@code primitiveOffset} field. */
-    @NativeType("uint32_t")
-    public int primitiveOffset() { return nprimitiveOffset(address()); }
+    public @NativeType("uint32_t") int primitiveOffset() { return nprimitiveOffset(address()); }
     /** @return the value of the {@code firstVertex} field. */
-    @NativeType("uint32_t")
-    public int firstVertex() { return nfirstVertex(address()); }
+    public @NativeType("uint32_t") int firstVertex() { return nfirstVertex(address()); }
     /** @return the value of the {@code transformOffset} field. */
-    @NativeType("uint32_t")
-    public int transformOffset() { return ntransformOffset(address()); }
+    public @NativeType("uint32_t") int transformOffset() { return ntransformOffset(address()); }
 
     /** Sets the specified value to the {@code primitiveCount} field. */
     public VkAccelerationStructureBuildRangeInfoKHR primitiveCount(@NativeType("uint32_t") int value) { nprimitiveCount(address(), value); return this; }
@@ -111,7 +107,6 @@ public class VkAccelerationStructureBuildRangeInfoKHR extends Struct<VkAccelerat
         primitiveOffset(primitiveOffset);
         firstVertex(firstVertex);
         transformOffset(transformOffset);
-
         return this;
     }
 
@@ -141,7 +136,7 @@ public class VkAccelerationStructureBuildRangeInfoKHR extends Struct<VkAccelerat
 
     /** Returns a new {@code VkAccelerationStructureBuildRangeInfoKHR} instance allocated with {@link BufferUtils}. */
     public static VkAccelerationStructureBuildRangeInfoKHR create() {
-        ByteBuffer container = BufferUtils.createByteBuffer(SIZEOF);
+        var container = BufferUtils.createByteBuffer(SIZEOF);
         return new VkAccelerationStructureBuildRangeInfoKHR(memAddress(container), container);
     }
 
@@ -179,7 +174,7 @@ public class VkAccelerationStructureBuildRangeInfoKHR extends Struct<VkAccelerat
      * @param capacity the buffer capacity
      */
     public static VkAccelerationStructureBuildRangeInfoKHR.Buffer create(int capacity) {
-        ByteBuffer container = __create(capacity, SIZEOF);
+        var container = __create(capacity, SIZEOF);
         return new Buffer(memAddress(container), container, -1, 0, capacity, capacity);
     }
 
@@ -238,13 +233,13 @@ public class VkAccelerationStructureBuildRangeInfoKHR extends Struct<VkAccelerat
 
     // -----------------------------------
 
-    /** Unsafe version of {@link #primitiveCount}. */
+    /** Unsafe version of {@link #primitiveCount() primitiveCount}. */
     public static int nprimitiveCount(long struct) { return memGetInt(struct + VkAccelerationStructureBuildRangeInfoKHR.PRIMITIVECOUNT); }
-    /** Unsafe version of {@link #primitiveOffset}. */
+    /** Unsafe version of {@link #primitiveOffset() primitiveOffset}. */
     public static int nprimitiveOffset(long struct) { return memGetInt(struct + VkAccelerationStructureBuildRangeInfoKHR.PRIMITIVEOFFSET); }
-    /** Unsafe version of {@link #firstVertex}. */
+    /** Unsafe version of {@link #firstVertex() firstVertex}. */
     public static int nfirstVertex(long struct) { return memGetInt(struct + VkAccelerationStructureBuildRangeInfoKHR.FIRSTVERTEX); }
-    /** Unsafe version of {@link #transformOffset}. */
+    /** Unsafe version of {@link #transformOffset() transformOffset}. */
     public static int ntransformOffset(long struct) { return memGetInt(struct + VkAccelerationStructureBuildRangeInfoKHR.TRANSFORMOFFSET); }
 
     /** Unsafe version of {@link #primitiveCount(int) primitiveCount}. */
@@ -300,17 +295,13 @@ public class VkAccelerationStructureBuildRangeInfoKHR extends Struct<VkAccelerat
         }
 
         /** @return the value of the {@code primitiveCount} field. */
-        @NativeType("uint32_t")
-        public int primitiveCount() { return VkAccelerationStructureBuildRangeInfoKHR.nprimitiveCount(address()); }
+        public @NativeType("uint32_t") int primitiveCount() { return VkAccelerationStructureBuildRangeInfoKHR.nprimitiveCount(address()); }
         /** @return the value of the {@code primitiveOffset} field. */
-        @NativeType("uint32_t")
-        public int primitiveOffset() { return VkAccelerationStructureBuildRangeInfoKHR.nprimitiveOffset(address()); }
+        public @NativeType("uint32_t") int primitiveOffset() { return VkAccelerationStructureBuildRangeInfoKHR.nprimitiveOffset(address()); }
         /** @return the value of the {@code firstVertex} field. */
-        @NativeType("uint32_t")
-        public int firstVertex() { return VkAccelerationStructureBuildRangeInfoKHR.nfirstVertex(address()); }
+        public @NativeType("uint32_t") int firstVertex() { return VkAccelerationStructureBuildRangeInfoKHR.nfirstVertex(address()); }
         /** @return the value of the {@code transformOffset} field. */
-        @NativeType("uint32_t")
-        public int transformOffset() { return VkAccelerationStructureBuildRangeInfoKHR.ntransformOffset(address()); }
+        public @NativeType("uint32_t") int transformOffset() { return VkAccelerationStructureBuildRangeInfoKHR.ntransformOffset(address()); }
 
         /** Sets the specified value to the {@code primitiveCount} field. */
         public VkAccelerationStructureBuildRangeInfoKHR.Buffer primitiveCount(@NativeType("uint32_t") int value) { VkAccelerationStructureBuildRangeInfoKHR.nprimitiveCount(address(), value); return this; }

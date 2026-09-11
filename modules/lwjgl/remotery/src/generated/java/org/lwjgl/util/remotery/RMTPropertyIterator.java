@@ -13,7 +13,6 @@ import org.lwjgl.*;
 import org.lwjgl.system.*;
 
 import static org.lwjgl.system.MemoryUtil.*;
-import static org.lwjgl.system.MemoryStack.*;
 
 /**
  * <pre><code>
@@ -37,7 +36,7 @@ public class RMTPropertyIterator extends Struct<RMTPropertyIterator> implements 
         INITIAL;
 
     static {
-        Layout layout = __struct(
+        var layout = __struct(
             __member(POINTER_SIZE),
             __member(POINTER_SIZE)
         );
@@ -65,15 +64,15 @@ public class RMTPropertyIterator extends Struct<RMTPropertyIterator> implements 
      * <p>The created instance holds a strong reference to the container object.</p>
      */
     public RMTPropertyIterator(ByteBuffer container) {
-        super(memAddress(container), __checkContainer(container, SIZEOF));
+        __checkContainer(container, SIZEOF);
+        super(memAddress(container), container);
     }
 
     @Override
     public int sizeof() { return SIZEOF; }
 
     /** @return a {@link RMTProperty} view of the struct pointed to by the {@code property} field. */
-    @NativeType("rmtProperty *")
-    public RMTProperty property() { return nproperty(address()); }
+    public @Nullable @NativeType("rmtProperty *") RMTProperty property() { return nproperty(address()); }
 
     // -----------------------------------
 
@@ -89,7 +88,7 @@ public class RMTPropertyIterator extends Struct<RMTPropertyIterator> implements 
 
     /** Returns a new {@code RMTPropertyIterator} instance allocated with {@link BufferUtils}. */
     public static RMTPropertyIterator create() {
-        ByteBuffer container = BufferUtils.createByteBuffer(SIZEOF);
+        var container = BufferUtils.createByteBuffer(SIZEOF);
         return new RMTPropertyIterator(memAddress(container), container);
     }
 
@@ -123,8 +122,8 @@ public class RMTPropertyIterator extends Struct<RMTPropertyIterator> implements 
 
     // -----------------------------------
 
-    /** Unsafe version of {@link #property}. */
-    public static RMTProperty nproperty(long struct) { return RMTProperty.create(memGetAddress(struct + RMTPropertyIterator.PROPERTY)); }
-    static RMTProperty ninitial(long struct) { return RMTProperty.create(memGetAddress(struct + RMTPropertyIterator.INITIAL)); }
+    /** Unsafe version of {@link #property() property}. */
+    public static @Nullable RMTProperty nproperty(long struct) { return RMTProperty.createSafe(memGetAddress(struct + RMTPropertyIterator.PROPERTY)); }
+    static @Nullable RMTProperty ninitial(long struct) { return RMTProperty.createSafe(memGetAddress(struct + RMTPropertyIterator.INITIAL)); }
 
 }

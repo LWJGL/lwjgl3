@@ -5,15 +5,26 @@
  */
 package org.lwjgl.vulkan;
 
-import org.lwjgl.*;
+import java.lang.foreign.*;
 
+import org.lwjgl.*;
 import org.lwjgl.system.*;
+import org.lwjgl.system.ffm.*;
 
 import static org.lwjgl.system.Checks.*;
-import static org.lwjgl.system.JNI.*;
 import static org.lwjgl.system.MemoryUtil.*;
+import static org.lwjgl.system.ffm.FFM.*;
 
 public class KHRMapMemory2 {
+
+    public static final Binding $ = ffmGenerate(Binding.class, VK.LIBRARY_CONFIG);
+
+    @FFMFunctionAddress
+    @FFMPrefix("vk")
+    public interface Binding {
+        int MapMemory2KHR(MemorySegment __functionAddress, @FFMPointer long device, @FFMPointer long pMemoryMapInfo, @FFMPointer long ppData);
+        int UnmapMemory2KHR(MemorySegment __functionAddress, @FFMPointer long device, @FFMPointer long pMemoryUnmapInfo);
+    }
 
     public static final int VK_KHR_MAP_MEMORY_2_SPEC_VERSION = 1;
 
@@ -31,16 +42,12 @@ public class KHRMapMemory2 {
 
     /** {@code VkResult vkMapMemory2KHR(VkDevice device, VkMemoryMapInfo const * pMemoryMapInfo, void ** ppData)} */
     public static int nvkMapMemory2KHR(VkDevice device, long pMemoryMapInfo, long ppData) {
-        long __functionAddress = device.getCapabilities().vkMapMemory2KHR;
-        if (CHECKS) {
-            check(__functionAddress);
-        }
-        return callPPPI(device.address(), pMemoryMapInfo, ppData, __functionAddress);
+        var __functionAddress = device.capabilities().vkMapMemory2KHR;
+        return $.MapMemory2KHR(__functionAddress, device.address(), pMemoryMapInfo, ppData);
     }
 
     /** {@code VkResult vkMapMemory2KHR(VkDevice device, VkMemoryMapInfo const * pMemoryMapInfo, void ** ppData)} */
-    @NativeType("VkResult")
-    public static int vkMapMemory2KHR(VkDevice device, @NativeType("VkMemoryMapInfo const *") VkMemoryMapInfo pMemoryMapInfo, @NativeType("void **") PointerBuffer ppData) {
+    public static @NativeType("VkResult") int vkMapMemory2KHR(VkDevice device, @NativeType("VkMemoryMapInfo const *") VkMemoryMapInfo pMemoryMapInfo, @NativeType("void **") PointerBuffer ppData) {
         if (CHECKS) {
             check(ppData, 1);
         }
@@ -51,16 +58,12 @@ public class KHRMapMemory2 {
 
     /** {@code VkResult vkUnmapMemory2KHR(VkDevice device, VkMemoryUnmapInfo const * pMemoryUnmapInfo)} */
     public static int nvkUnmapMemory2KHR(VkDevice device, long pMemoryUnmapInfo) {
-        long __functionAddress = device.getCapabilities().vkUnmapMemory2KHR;
-        if (CHECKS) {
-            check(__functionAddress);
-        }
-        return callPPI(device.address(), pMemoryUnmapInfo, __functionAddress);
+        var __functionAddress = device.capabilities().vkUnmapMemory2KHR;
+        return $.UnmapMemory2KHR(__functionAddress, device.address(), pMemoryUnmapInfo);
     }
 
     /** {@code VkResult vkUnmapMemory2KHR(VkDevice device, VkMemoryUnmapInfo const * pMemoryUnmapInfo)} */
-    @NativeType("VkResult")
-    public static int vkUnmapMemory2KHR(VkDevice device, @NativeType("VkMemoryUnmapInfo const *") VkMemoryUnmapInfo pMemoryUnmapInfo) {
+    public static @NativeType("VkResult") int vkUnmapMemory2KHR(VkDevice device, @NativeType("VkMemoryUnmapInfo const *") VkMemoryUnmapInfo pMemoryUnmapInfo) {
         return nvkUnmapMemory2KHR(device, pMemoryUnmapInfo.address());
     }
 

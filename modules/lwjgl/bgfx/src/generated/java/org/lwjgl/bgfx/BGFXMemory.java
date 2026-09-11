@@ -14,7 +14,6 @@ import org.lwjgl.system.*;
 
 import static org.lwjgl.system.Checks.*;
 import static org.lwjgl.system.MemoryUtil.*;
-import static org.lwjgl.system.MemoryStack.*;
 
 /**
  * <pre>{@code
@@ -38,7 +37,7 @@ public class BGFXMemory extends Struct<BGFXMemory> implements NativeResource {
         SIZE;
 
     static {
-        Layout layout = __struct(
+        var layout = __struct(
             __member(POINTER_SIZE),
             __member(4)
         );
@@ -66,18 +65,17 @@ public class BGFXMemory extends Struct<BGFXMemory> implements NativeResource {
      * <p>The created instance holds a strong reference to the container object.</p>
      */
     public BGFXMemory(ByteBuffer container) {
-        super(memAddress(container), __checkContainer(container, SIZEOF));
+        __checkContainer(container, SIZEOF);
+        super(memAddress(container), container);
     }
 
     @Override
     public int sizeof() { return SIZEOF; }
 
     /** @return a {@link ByteBuffer} view of the data pointed to by the {@code data} field. */
-    @NativeType("uint8_t *")
-    public ByteBuffer data() { return ndata(address()); }
+    public @NativeType("uint8_t *") ByteBuffer data() { return ndata(address()); }
     /** @return the value of the {@code size} field. */
-    @NativeType("uint32_t")
-    public int size() { return nsize(address()); }
+    public @NativeType("uint32_t") int size() { return nsize(address()); }
 
     /** Sets the address of the specified {@link ByteBuffer} to the {@code data} field. */
     public BGFXMemory data(@NativeType("uint8_t *") ByteBuffer value) { ndata(address(), value); return this; }
@@ -108,7 +106,7 @@ public class BGFXMemory extends Struct<BGFXMemory> implements NativeResource {
 
     /** Returns a new {@code BGFXMemory} instance allocated with {@link BufferUtils}. */
     public static BGFXMemory create() {
-        ByteBuffer container = BufferUtils.createByteBuffer(SIZEOF);
+        var container = BufferUtils.createByteBuffer(SIZEOF);
         return new BGFXMemory(memAddress(container), container);
     }
 
@@ -146,7 +144,7 @@ public class BGFXMemory extends Struct<BGFXMemory> implements NativeResource {
      * @param capacity the buffer capacity
      */
     public static BGFXMemory.Buffer create(int capacity) {
-        ByteBuffer container = __create(capacity, SIZEOF);
+        var container = __create(capacity, SIZEOF);
         return new Buffer(memAddress(container), container, -1, 0, capacity, capacity);
     }
 
@@ -207,11 +205,14 @@ public class BGFXMemory extends Struct<BGFXMemory> implements NativeResource {
 
     /** Unsafe version of {@link #data() data}. */
     public static ByteBuffer ndata(long struct) { return memByteBuffer(memGetAddress(struct + BGFXMemory.DATA), nsize(struct)); }
-    /** Unsafe version of {@link #size}. */
+    /** Unsafe version of {@link #size() size}. */
     public static int nsize(long struct) { return memGetInt(struct + BGFXMemory.SIZE); }
 
     /** Unsafe version of {@link #data(ByteBuffer) data}. */
-    public static void ndata(long struct, ByteBuffer value) { memPutAddress(struct + BGFXMemory.DATA, memAddress(value)); nsize(struct, value.remaining()); }
+    public static void ndata(long struct, ByteBuffer value) {
+        memPutAddress(struct + BGFXMemory.DATA, memAddress(value));
+        nsize(struct, value.remaining());
+    }
     /** Sets the specified value to the {@code size} field of the specified {@code struct}. */
     public static void nsize(long struct, int value) { memPutInt(struct + BGFXMemory.SIZE, value); }
 
@@ -268,11 +269,9 @@ public class BGFXMemory extends Struct<BGFXMemory> implements NativeResource {
         }
 
         /** @return a {@link ByteBuffer} view of the data pointed to by the {@code data} field. */
-        @NativeType("uint8_t *")
-        public ByteBuffer data() { return BGFXMemory.ndata(address()); }
+        public @NativeType("uint8_t *") ByteBuffer data() { return BGFXMemory.ndata(address()); }
         /** @return the value of the {@code size} field. */
-        @NativeType("uint32_t")
-        public int size() { return BGFXMemory.nsize(address()); }
+        public @NativeType("uint32_t") int size() { return BGFXMemory.nsize(address()); }
 
         /** Sets the address of the specified {@link ByteBuffer} to the {@code data} field. */
         public BGFXMemory.Buffer data(@NativeType("uint8_t *") ByteBuffer value) { BGFXMemory.ndata(address(), value); return this; }

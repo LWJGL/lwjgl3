@@ -8,44 +8,33 @@ package org.lwjgl.glfw;
 import org.jspecify.annotations.*;
 
 import org.lwjgl.system.*;
-
-import static org.lwjgl.system.MemoryUtil.*;
+import org.lwjgl.system.ffm.*;
 
 import static org.lwjgl.glfw.GLFW.*;
+import static org.lwjgl.system.MemoryUtil.*;
+import static org.lwjgl.system.ffm.FFM.*;
 
 /** Callback function: {@link #invoke GLFWdropfun} */
-public abstract class GLFWDropCallback extends Callback implements GLFWDropCallbackI {
+@FunctionalInterface
+@NativeType("GLFWdropfun")
+public interface GLFWDropCallback extends Callback {
 
-    /**
-     * Creates a {@code GLFWDropCallback} instance from the specified function pointer.
-     *
-     * @return the new {@code GLFWDropCallback}
-     */
-    public static GLFWDropCallback create(long functionPointer) { return create(Callback.get(functionPointer), functionPointer); }
+    UpcallBinder<GLFWDropCallback> $ = ffmUpcall(GLFWDropCallback.class, GLFW.LazyInit.BINDER_CONFIG);
+
+    @Override
+    default UpcallBinder<GLFWDropCallback> binder() { return $; }
+
+    /** Creates a {@code GLFWDropCallback} instance from the specified function pointer. */
+    static GLFWDropCallback create(long functionPointer) { return $.container(Upcalls.get(functionPointer), functionPointer); }
 
     /** Like {@link #create(long) create}, but returns {@code null} if {@code functionPointer} is {@code NULL}. */
-    public static @Nullable GLFWDropCallback createSafe(long functionPointer) { return functionPointer == NULL ? null : create(functionPointer); }
+    static @Nullable GLFWDropCallback createSafe(long functionPointer) { return functionPointer == NULL ? null : create(functionPointer); }
 
-    /** Creates a {@code GLFWDropCallback} instance that delegates to the specified {@code GLFWDropCallbackI} instance. */
-    public static GLFWDropCallback create(GLFWDropCallbackI instance) { return create(instance, instance.address()); }
+    /** Creates a {@code GLFWDropCallback} instance that delegates to the specified callback. */
+    static GLFWDropCallback create(GLFWDropCallback instance) { return $.container(instance, instance.address()); }
 
-    private static GLFWDropCallback create(GLFWDropCallbackI instance, long functionPointer) {
-        return instance instanceof GLFWDropCallback
-            ? (GLFWDropCallback)instance
-            : new GLFWDropCallback(functionPointer) {
-                @Override public void invoke(long window, int count, long names) {
-                    instance.invoke(window, count, names);
-                }
-            };
-    }
-
-    protected GLFWDropCallback() {
-        super(DESCRIPTOR);
-    }
-
-    GLFWDropCallback(long functionPointer) {
-        super(functionPointer);
-    }
+    /** {@code void (* GLFWdropfun) (GLFWwindow * window, int count, char const ** names)} */
+    void invoke(@FFMPointer @NativeType("GLFWwindow *") long window, int count, @FFMPointer @NativeType("char const **") long names);
 
     /**
      * Decodes the specified {@link GLFWDropCallback} arguments to a String.
@@ -62,7 +51,7 @@ public abstract class GLFWDropCallback extends Callback implements GLFWDropCallb
     }
 
     /** See {@link GLFW#glfwSetDropCallback SetDropCallback}. */
-    public GLFWDropCallback set(long window) {
+    default GLFWDropCallback set(long window) {
         glfwSetDropCallback(window, this);
         return this;
     }

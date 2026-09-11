@@ -5,12 +5,22 @@
  */
 package org.lwjgl.openxr;
 
-import org.lwjgl.system.*;
+import java.lang.foreign.*;
 
-import static org.lwjgl.system.Checks.*;
-import static org.lwjgl.system.JNI.*;
+import org.lwjgl.system.*;
+import org.lwjgl.system.ffm.*;
+
+import static org.lwjgl.system.ffm.FFM.*;
 
 public class MLUserCalibration {
+
+    public static final Binding $ = ffmGenerate(Binding.class, XR.LIBRARY_CONFIG);
+
+    @FFMFunctionAddress
+    @FFMPrefix("xr")
+    public interface Binding {
+        int EnableUserCalibrationEventsML(MemorySegment __functionAddress, @FFMPointer long instance, @FFMPointer long enableInfo);
+    }
 
     public static final int XR_ML_user_calibration_SPEC_VERSION = 1;
 
@@ -41,16 +51,12 @@ public class MLUserCalibration {
 
     /** {@code XrResult xrEnableUserCalibrationEventsML(XrInstance instance, XrUserCalibrationEnableEventsInfoML const * enableInfo)} */
     public static int nxrEnableUserCalibrationEventsML(XrInstance instance, long enableInfo) {
-        long __functionAddress = instance.getCapabilities().xrEnableUserCalibrationEventsML;
-        if (CHECKS) {
-            check(__functionAddress);
-        }
-        return callPPI(instance.address(), enableInfo, __functionAddress);
+        var __functionAddress = instance.capabilities().xrEnableUserCalibrationEventsML;
+        return $.EnableUserCalibrationEventsML(__functionAddress, instance.address(), enableInfo);
     }
 
     /** {@code XrResult xrEnableUserCalibrationEventsML(XrInstance instance, XrUserCalibrationEnableEventsInfoML const * enableInfo)} */
-    @NativeType("XrResult")
-    public static int xrEnableUserCalibrationEventsML(XrInstance instance, @NativeType("XrUserCalibrationEnableEventsInfoML const *") XrUserCalibrationEnableEventsInfoML enableInfo) {
+    public static @NativeType("XrResult") int xrEnableUserCalibrationEventsML(XrInstance instance, @NativeType("XrUserCalibrationEnableEventsInfoML const *") XrUserCalibrationEnableEventsInfoML enableInfo) {
         return nxrEnableUserCalibrationEventsML(instance, enableInfo.address());
     }
 

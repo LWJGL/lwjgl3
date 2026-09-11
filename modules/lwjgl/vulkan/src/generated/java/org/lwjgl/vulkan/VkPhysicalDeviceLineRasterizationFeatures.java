@@ -13,7 +13,6 @@ import org.lwjgl.*;
 import org.lwjgl.system.*;
 
 import static org.lwjgl.system.MemoryUtil.*;
-import static org.lwjgl.system.MemoryStack.*;
 
 /**
  * <pre>{@code
@@ -48,7 +47,7 @@ public class VkPhysicalDeviceLineRasterizationFeatures extends Struct<VkPhysical
         STIPPLEDSMOOTHLINES;
 
     static {
-        Layout layout = __struct(
+        var layout = __struct(
             __member(4),
             __member(POINTER_SIZE),
             __member(4),
@@ -88,36 +87,29 @@ public class VkPhysicalDeviceLineRasterizationFeatures extends Struct<VkPhysical
      * <p>The created instance holds a strong reference to the container object.</p>
      */
     public VkPhysicalDeviceLineRasterizationFeatures(ByteBuffer container) {
-        super(memAddress(container), __checkContainer(container, SIZEOF));
+        __checkContainer(container, SIZEOF);
+        super(memAddress(container), container);
     }
 
     @Override
     public int sizeof() { return SIZEOF; }
 
     /** @return the value of the {@code sType} field. */
-    @NativeType("VkStructureType")
-    public int sType() { return nsType(address()); }
+    public @NativeType("VkStructureType") int sType() { return nsType(address()); }
     /** @return the value of the {@code pNext} field. */
-    @NativeType("void *")
-    public long pNext() { return npNext(address()); }
+    public @NativeType("void *") long pNext() { return npNext(address()); }
     /** @return the value of the {@code rectangularLines} field. */
-    @NativeType("VkBool32")
-    public boolean rectangularLines() { return nrectangularLines(address()) != 0; }
+    public @NativeType("VkBool32") boolean rectangularLines() { return nrectangularLines(address()) != 0; }
     /** @return the value of the {@code bresenhamLines} field. */
-    @NativeType("VkBool32")
-    public boolean bresenhamLines() { return nbresenhamLines(address()) != 0; }
+    public @NativeType("VkBool32") boolean bresenhamLines() { return nbresenhamLines(address()) != 0; }
     /** @return the value of the {@code smoothLines} field. */
-    @NativeType("VkBool32")
-    public boolean smoothLines() { return nsmoothLines(address()) != 0; }
+    public @NativeType("VkBool32") boolean smoothLines() { return nsmoothLines(address()) != 0; }
     /** @return the value of the {@code stippledRectangularLines} field. */
-    @NativeType("VkBool32")
-    public boolean stippledRectangularLines() { return nstippledRectangularLines(address()) != 0; }
+    public @NativeType("VkBool32") boolean stippledRectangularLines() { return nstippledRectangularLines(address()) != 0; }
     /** @return the value of the {@code stippledBresenhamLines} field. */
-    @NativeType("VkBool32")
-    public boolean stippledBresenhamLines() { return nstippledBresenhamLines(address()) != 0; }
+    public @NativeType("VkBool32") boolean stippledBresenhamLines() { return nstippledBresenhamLines(address()) != 0; }
     /** @return the value of the {@code stippledSmoothLines} field. */
-    @NativeType("VkBool32")
-    public boolean stippledSmoothLines() { return nstippledSmoothLines(address()) != 0; }
+    public @NativeType("VkBool32") boolean stippledSmoothLines() { return nstippledSmoothLines(address()) != 0; }
 
     /** Sets the specified value to the {@code sType} field. */
     public VkPhysicalDeviceLineRasterizationFeatures sType(@NativeType("VkStructureType") int value) { nsType(address(), value); return this; }
@@ -157,7 +149,6 @@ public class VkPhysicalDeviceLineRasterizationFeatures extends Struct<VkPhysical
         stippledRectangularLines(stippledRectangularLines);
         stippledBresenhamLines(stippledBresenhamLines);
         stippledSmoothLines(stippledSmoothLines);
-
         return this;
     }
 
@@ -187,7 +178,7 @@ public class VkPhysicalDeviceLineRasterizationFeatures extends Struct<VkPhysical
 
     /** Returns a new {@code VkPhysicalDeviceLineRasterizationFeatures} instance allocated with {@link BufferUtils}. */
     public static VkPhysicalDeviceLineRasterizationFeatures create() {
-        ByteBuffer container = BufferUtils.createByteBuffer(SIZEOF);
+        var container = BufferUtils.createByteBuffer(SIZEOF);
         return new VkPhysicalDeviceLineRasterizationFeatures(memAddress(container), container);
     }
 
@@ -225,7 +216,7 @@ public class VkPhysicalDeviceLineRasterizationFeatures extends Struct<VkPhysical
      * @param capacity the buffer capacity
      */
     public static VkPhysicalDeviceLineRasterizationFeatures.Buffer create(int capacity) {
-        ByteBuffer container = __create(capacity, SIZEOF);
+        var container = __create(capacity, SIZEOF);
         return new Buffer(memAddress(container), container, -1, 0, capacity, capacity);
     }
 
@@ -284,21 +275,21 @@ public class VkPhysicalDeviceLineRasterizationFeatures extends Struct<VkPhysical
 
     // -----------------------------------
 
-    /** Unsafe version of {@link #sType}. */
+    /** Unsafe version of {@link #sType() sType}. */
     public static int nsType(long struct) { return memGetInt(struct + VkPhysicalDeviceLineRasterizationFeatures.STYPE); }
-    /** Unsafe version of {@link #pNext}. */
+    /** Unsafe version of {@link #pNext() pNext}. */
     public static long npNext(long struct) { return memGetAddress(struct + VkPhysicalDeviceLineRasterizationFeatures.PNEXT); }
-    /** Unsafe version of {@link #rectangularLines}. */
+    /** Unsafe version of {@link #rectangularLines() rectangularLines}. */
     public static int nrectangularLines(long struct) { return memGetInt(struct + VkPhysicalDeviceLineRasterizationFeatures.RECTANGULARLINES); }
-    /** Unsafe version of {@link #bresenhamLines}. */
+    /** Unsafe version of {@link #bresenhamLines() bresenhamLines}. */
     public static int nbresenhamLines(long struct) { return memGetInt(struct + VkPhysicalDeviceLineRasterizationFeatures.BRESENHAMLINES); }
-    /** Unsafe version of {@link #smoothLines}. */
+    /** Unsafe version of {@link #smoothLines() smoothLines}. */
     public static int nsmoothLines(long struct) { return memGetInt(struct + VkPhysicalDeviceLineRasterizationFeatures.SMOOTHLINES); }
-    /** Unsafe version of {@link #stippledRectangularLines}. */
+    /** Unsafe version of {@link #stippledRectangularLines() stippledRectangularLines}. */
     public static int nstippledRectangularLines(long struct) { return memGetInt(struct + VkPhysicalDeviceLineRasterizationFeatures.STIPPLEDRECTANGULARLINES); }
-    /** Unsafe version of {@link #stippledBresenhamLines}. */
+    /** Unsafe version of {@link #stippledBresenhamLines() stippledBresenhamLines}. */
     public static int nstippledBresenhamLines(long struct) { return memGetInt(struct + VkPhysicalDeviceLineRasterizationFeatures.STIPPLEDBRESENHAMLINES); }
-    /** Unsafe version of {@link #stippledSmoothLines}. */
+    /** Unsafe version of {@link #stippledSmoothLines() stippledSmoothLines}. */
     public static int nstippledSmoothLines(long struct) { return memGetInt(struct + VkPhysicalDeviceLineRasterizationFeatures.STIPPLEDSMOOTHLINES); }
 
     /** Unsafe version of {@link #sType(int) sType}. */
@@ -362,29 +353,21 @@ public class VkPhysicalDeviceLineRasterizationFeatures extends Struct<VkPhysical
         }
 
         /** @return the value of the {@code sType} field. */
-        @NativeType("VkStructureType")
-        public int sType() { return VkPhysicalDeviceLineRasterizationFeatures.nsType(address()); }
+        public @NativeType("VkStructureType") int sType() { return VkPhysicalDeviceLineRasterizationFeatures.nsType(address()); }
         /** @return the value of the {@code pNext} field. */
-        @NativeType("void *")
-        public long pNext() { return VkPhysicalDeviceLineRasterizationFeatures.npNext(address()); }
+        public @NativeType("void *") long pNext() { return VkPhysicalDeviceLineRasterizationFeatures.npNext(address()); }
         /** @return the value of the {@code rectangularLines} field. */
-        @NativeType("VkBool32")
-        public boolean rectangularLines() { return VkPhysicalDeviceLineRasterizationFeatures.nrectangularLines(address()) != 0; }
+        public @NativeType("VkBool32") boolean rectangularLines() { return VkPhysicalDeviceLineRasterizationFeatures.nrectangularLines(address()) != 0; }
         /** @return the value of the {@code bresenhamLines} field. */
-        @NativeType("VkBool32")
-        public boolean bresenhamLines() { return VkPhysicalDeviceLineRasterizationFeatures.nbresenhamLines(address()) != 0; }
+        public @NativeType("VkBool32") boolean bresenhamLines() { return VkPhysicalDeviceLineRasterizationFeatures.nbresenhamLines(address()) != 0; }
         /** @return the value of the {@code smoothLines} field. */
-        @NativeType("VkBool32")
-        public boolean smoothLines() { return VkPhysicalDeviceLineRasterizationFeatures.nsmoothLines(address()) != 0; }
+        public @NativeType("VkBool32") boolean smoothLines() { return VkPhysicalDeviceLineRasterizationFeatures.nsmoothLines(address()) != 0; }
         /** @return the value of the {@code stippledRectangularLines} field. */
-        @NativeType("VkBool32")
-        public boolean stippledRectangularLines() { return VkPhysicalDeviceLineRasterizationFeatures.nstippledRectangularLines(address()) != 0; }
+        public @NativeType("VkBool32") boolean stippledRectangularLines() { return VkPhysicalDeviceLineRasterizationFeatures.nstippledRectangularLines(address()) != 0; }
         /** @return the value of the {@code stippledBresenhamLines} field. */
-        @NativeType("VkBool32")
-        public boolean stippledBresenhamLines() { return VkPhysicalDeviceLineRasterizationFeatures.nstippledBresenhamLines(address()) != 0; }
+        public @NativeType("VkBool32") boolean stippledBresenhamLines() { return VkPhysicalDeviceLineRasterizationFeatures.nstippledBresenhamLines(address()) != 0; }
         /** @return the value of the {@code stippledSmoothLines} field. */
-        @NativeType("VkBool32")
-        public boolean stippledSmoothLines() { return VkPhysicalDeviceLineRasterizationFeatures.nstippledSmoothLines(address()) != 0; }
+        public @NativeType("VkBool32") boolean stippledSmoothLines() { return VkPhysicalDeviceLineRasterizationFeatures.nstippledSmoothLines(address()) != 0; }
 
         /** Sets the specified value to the {@code sType} field. */
         public VkPhysicalDeviceLineRasterizationFeatures.Buffer sType(@NativeType("VkStructureType") int value) { VkPhysicalDeviceLineRasterizationFeatures.nsType(address(), value); return this; }

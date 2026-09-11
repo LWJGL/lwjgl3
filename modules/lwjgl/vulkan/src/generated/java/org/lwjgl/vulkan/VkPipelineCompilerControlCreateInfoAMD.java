@@ -13,7 +13,6 @@ import org.lwjgl.*;
 import org.lwjgl.system.*;
 
 import static org.lwjgl.system.MemoryUtil.*;
-import static org.lwjgl.system.MemoryStack.*;
 
 /**
  * <pre>{@code
@@ -38,7 +37,7 @@ public class VkPipelineCompilerControlCreateInfoAMD extends Struct<VkPipelineCom
         COMPILERCONTROLFLAGS;
 
     static {
-        Layout layout = __struct(
+        var layout = __struct(
             __member(4),
             __member(POINTER_SIZE),
             __member(4)
@@ -68,21 +67,19 @@ public class VkPipelineCompilerControlCreateInfoAMD extends Struct<VkPipelineCom
      * <p>The created instance holds a strong reference to the container object.</p>
      */
     public VkPipelineCompilerControlCreateInfoAMD(ByteBuffer container) {
-        super(memAddress(container), __checkContainer(container, SIZEOF));
+        __checkContainer(container, SIZEOF);
+        super(memAddress(container), container);
     }
 
     @Override
     public int sizeof() { return SIZEOF; }
 
     /** @return the value of the {@code sType} field. */
-    @NativeType("VkStructureType")
-    public int sType() { return nsType(address()); }
+    public @NativeType("VkStructureType") int sType() { return nsType(address()); }
     /** @return the value of the {@code pNext} field. */
-    @NativeType("void const *")
-    public long pNext() { return npNext(address()); }
+    public @NativeType("void const *") long pNext() { return npNext(address()); }
     /** @return the value of the {@code compilerControlFlags} field. */
-    @NativeType("VkPipelineCompilerControlFlagsAMD")
-    public int compilerControlFlags() { return ncompilerControlFlags(address()); }
+    public @NativeType("VkPipelineCompilerControlFlagsAMD") int compilerControlFlags() { return ncompilerControlFlags(address()); }
 
     /** Sets the specified value to the {@code sType} field. */
     public VkPipelineCompilerControlCreateInfoAMD sType(@NativeType("VkStructureType") int value) { nsType(address(), value); return this; }
@@ -102,7 +99,6 @@ public class VkPipelineCompilerControlCreateInfoAMD extends Struct<VkPipelineCom
         sType(sType);
         pNext(pNext);
         compilerControlFlags(compilerControlFlags);
-
         return this;
     }
 
@@ -132,7 +128,7 @@ public class VkPipelineCompilerControlCreateInfoAMD extends Struct<VkPipelineCom
 
     /** Returns a new {@code VkPipelineCompilerControlCreateInfoAMD} instance allocated with {@link BufferUtils}. */
     public static VkPipelineCompilerControlCreateInfoAMD create() {
-        ByteBuffer container = BufferUtils.createByteBuffer(SIZEOF);
+        var container = BufferUtils.createByteBuffer(SIZEOF);
         return new VkPipelineCompilerControlCreateInfoAMD(memAddress(container), container);
     }
 
@@ -170,7 +166,7 @@ public class VkPipelineCompilerControlCreateInfoAMD extends Struct<VkPipelineCom
      * @param capacity the buffer capacity
      */
     public static VkPipelineCompilerControlCreateInfoAMD.Buffer create(int capacity) {
-        ByteBuffer container = __create(capacity, SIZEOF);
+        var container = __create(capacity, SIZEOF);
         return new Buffer(memAddress(container), container, -1, 0, capacity, capacity);
     }
 
@@ -229,11 +225,11 @@ public class VkPipelineCompilerControlCreateInfoAMD extends Struct<VkPipelineCom
 
     // -----------------------------------
 
-    /** Unsafe version of {@link #sType}. */
+    /** Unsafe version of {@link #sType() sType}. */
     public static int nsType(long struct) { return memGetInt(struct + VkPipelineCompilerControlCreateInfoAMD.STYPE); }
-    /** Unsafe version of {@link #pNext}. */
+    /** Unsafe version of {@link #pNext() pNext}. */
     public static long npNext(long struct) { return memGetAddress(struct + VkPipelineCompilerControlCreateInfoAMD.PNEXT); }
-    /** Unsafe version of {@link #compilerControlFlags}. */
+    /** Unsafe version of {@link #compilerControlFlags() compilerControlFlags}. */
     public static int ncompilerControlFlags(long struct) { return memGetInt(struct + VkPipelineCompilerControlCreateInfoAMD.COMPILERCONTROLFLAGS); }
 
     /** Unsafe version of {@link #sType(int) sType}. */
@@ -287,14 +283,11 @@ public class VkPipelineCompilerControlCreateInfoAMD extends Struct<VkPipelineCom
         }
 
         /** @return the value of the {@code sType} field. */
-        @NativeType("VkStructureType")
-        public int sType() { return VkPipelineCompilerControlCreateInfoAMD.nsType(address()); }
+        public @NativeType("VkStructureType") int sType() { return VkPipelineCompilerControlCreateInfoAMD.nsType(address()); }
         /** @return the value of the {@code pNext} field. */
-        @NativeType("void const *")
-        public long pNext() { return VkPipelineCompilerControlCreateInfoAMD.npNext(address()); }
+        public @NativeType("void const *") long pNext() { return VkPipelineCompilerControlCreateInfoAMD.npNext(address()); }
         /** @return the value of the {@code compilerControlFlags} field. */
-        @NativeType("VkPipelineCompilerControlFlagsAMD")
-        public int compilerControlFlags() { return VkPipelineCompilerControlCreateInfoAMD.ncompilerControlFlags(address()); }
+        public @NativeType("VkPipelineCompilerControlFlagsAMD") int compilerControlFlags() { return VkPipelineCompilerControlCreateInfoAMD.ncompilerControlFlags(address()); }
 
         /** Sets the specified value to the {@code sType} field. */
         public VkPipelineCompilerControlCreateInfoAMD.Buffer sType(@NativeType("VkStructureType") int value) { VkPipelineCompilerControlCreateInfoAMD.nsType(address(), value); return this; }

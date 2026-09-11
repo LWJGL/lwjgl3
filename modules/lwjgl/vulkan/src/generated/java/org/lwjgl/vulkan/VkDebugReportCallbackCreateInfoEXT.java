@@ -14,7 +14,6 @@ import org.lwjgl.system.*;
 
 import static org.lwjgl.system.Checks.*;
 import static org.lwjgl.system.MemoryUtil.*;
-import static org.lwjgl.system.MemoryStack.*;
 
 /**
  * <pre><code>
@@ -22,7 +21,7 @@ import static org.lwjgl.system.MemoryStack.*;
  *     VkStructureType sType;
  *     void const * pNext;
  *     VkDebugReportFlagsEXT flags;
- *     {@link VkDebugReportCallbackEXTI PFN_vkDebugReportCallbackEXT} pfnCallback;
+ *     {@link VkDebugReportCallbackEXT PFN_vkDebugReportCallbackEXT} pfnCallback;
  *     void * pUserData;
  * }</code></pre>
  */
@@ -43,9 +42,9 @@ public class VkDebugReportCallbackCreateInfoEXT extends Struct<VkDebugReportCall
         PUSERDATA;
 
     static {
-        java.util.Objects.requireNonNull(VkDebugReportCallbackEXTI.DESCRIPTOR);
+        java.util.Objects.requireNonNull(VkDebugReportCallbackEXT.$);
 
-        Layout layout = __struct(
+        var layout = __struct(
             __member(4),
             __member(POINTER_SIZE),
             __member(4),
@@ -79,27 +78,23 @@ public class VkDebugReportCallbackCreateInfoEXT extends Struct<VkDebugReportCall
      * <p>The created instance holds a strong reference to the container object.</p>
      */
     public VkDebugReportCallbackCreateInfoEXT(ByteBuffer container) {
-        super(memAddress(container), __checkContainer(container, SIZEOF));
+        __checkContainer(container, SIZEOF);
+        super(memAddress(container), container);
     }
 
     @Override
     public int sizeof() { return SIZEOF; }
 
     /** @return the value of the {@code sType} field. */
-    @NativeType("VkStructureType")
-    public int sType() { return nsType(address()); }
+    public @NativeType("VkStructureType") int sType() { return nsType(address()); }
     /** @return the value of the {@code pNext} field. */
-    @NativeType("void const *")
-    public long pNext() { return npNext(address()); }
+    public @NativeType("void const *") long pNext() { return npNext(address()); }
     /** @return the value of the {@code flags} field. */
-    @NativeType("VkDebugReportFlagsEXT")
-    public int flags() { return nflags(address()); }
+    public @NativeType("VkDebugReportFlagsEXT") int flags() { return nflags(address()); }
     /** @return the value of the {@code pfnCallback} field. */
-    @NativeType("PFN_vkDebugReportCallbackEXT")
-    public VkDebugReportCallbackEXT pfnCallback() { return npfnCallback(address()); }
+    public @NativeType("PFN_vkDebugReportCallbackEXT") VkDebugReportCallbackEXT pfnCallback() { return npfnCallback(address()); }
     /** @return the value of the {@code pUserData} field. */
-    @NativeType("void *")
-    public long pUserData() { return npUserData(address()); }
+    public @NativeType("void *") long pUserData() { return npUserData(address()); }
 
     /** Sets the specified value to the {@code sType} field. */
     public VkDebugReportCallbackCreateInfoEXT sType(@NativeType("VkStructureType") int value) { nsType(address(), value); return this; }
@@ -110,7 +105,7 @@ public class VkDebugReportCallbackCreateInfoEXT extends Struct<VkDebugReportCall
     /** Sets the specified value to the {@code flags} field. */
     public VkDebugReportCallbackCreateInfoEXT flags(@NativeType("VkDebugReportFlagsEXT") int value) { nflags(address(), value); return this; }
     /** Sets the specified value to the {@code pfnCallback} field. */
-    public VkDebugReportCallbackCreateInfoEXT pfnCallback(@NativeType("PFN_vkDebugReportCallbackEXT") VkDebugReportCallbackEXTI value) { npfnCallback(address(), value); return this; }
+    public VkDebugReportCallbackCreateInfoEXT pfnCallback(@NativeType("PFN_vkDebugReportCallbackEXT") VkDebugReportCallbackEXT value) { npfnCallback(address(), value); return this; }
     /** Sets the specified value to the {@code pUserData} field. */
     public VkDebugReportCallbackCreateInfoEXT pUserData(@NativeType("void *") long value) { npUserData(address(), value); return this; }
 
@@ -119,7 +114,7 @@ public class VkDebugReportCallbackCreateInfoEXT extends Struct<VkDebugReportCall
         int sType,
         long pNext,
         int flags,
-        VkDebugReportCallbackEXTI pfnCallback,
+        VkDebugReportCallbackEXT pfnCallback,
         long pUserData
     ) {
         sType(sType);
@@ -127,7 +122,6 @@ public class VkDebugReportCallbackCreateInfoEXT extends Struct<VkDebugReportCall
         flags(flags);
         pfnCallback(pfnCallback);
         pUserData(pUserData);
-
         return this;
     }
 
@@ -157,7 +151,7 @@ public class VkDebugReportCallbackCreateInfoEXT extends Struct<VkDebugReportCall
 
     /** Returns a new {@code VkDebugReportCallbackCreateInfoEXT} instance allocated with {@link BufferUtils}. */
     public static VkDebugReportCallbackCreateInfoEXT create() {
-        ByteBuffer container = BufferUtils.createByteBuffer(SIZEOF);
+        var container = BufferUtils.createByteBuffer(SIZEOF);
         return new VkDebugReportCallbackCreateInfoEXT(memAddress(container), container);
     }
 
@@ -195,7 +189,7 @@ public class VkDebugReportCallbackCreateInfoEXT extends Struct<VkDebugReportCall
      * @param capacity the buffer capacity
      */
     public static VkDebugReportCallbackCreateInfoEXT.Buffer create(int capacity) {
-        ByteBuffer container = __create(capacity, SIZEOF);
+        var container = __create(capacity, SIZEOF);
         return new Buffer(memAddress(container), container, -1, 0, capacity, capacity);
     }
 
@@ -254,15 +248,15 @@ public class VkDebugReportCallbackCreateInfoEXT extends Struct<VkDebugReportCall
 
     // -----------------------------------
 
-    /** Unsafe version of {@link #sType}. */
+    /** Unsafe version of {@link #sType() sType}. */
     public static int nsType(long struct) { return memGetInt(struct + VkDebugReportCallbackCreateInfoEXT.STYPE); }
-    /** Unsafe version of {@link #pNext}. */
+    /** Unsafe version of {@link #pNext() pNext}. */
     public static long npNext(long struct) { return memGetAddress(struct + VkDebugReportCallbackCreateInfoEXT.PNEXT); }
-    /** Unsafe version of {@link #flags}. */
+    /** Unsafe version of {@link #flags() flags}. */
     public static int nflags(long struct) { return memGetInt(struct + VkDebugReportCallbackCreateInfoEXT.FLAGS); }
-    /** Unsafe version of {@link #pfnCallback}. */
+    /** Unsafe version of {@link #pfnCallback() pfnCallback}. */
     public static VkDebugReportCallbackEXT npfnCallback(long struct) { return VkDebugReportCallbackEXT.create(memGetAddress(struct + VkDebugReportCallbackCreateInfoEXT.PFNCALLBACK)); }
-    /** Unsafe version of {@link #pUserData}. */
+    /** Unsafe version of {@link #pUserData() pUserData}. */
     public static long npUserData(long struct) { return memGetAddress(struct + VkDebugReportCallbackCreateInfoEXT.PUSERDATA); }
 
     /** Unsafe version of {@link #sType(int) sType}. */
@@ -271,8 +265,8 @@ public class VkDebugReportCallbackCreateInfoEXT extends Struct<VkDebugReportCall
     public static void npNext(long struct, long value) { memPutAddress(struct + VkDebugReportCallbackCreateInfoEXT.PNEXT, value); }
     /** Unsafe version of {@link #flags(int) flags}. */
     public static void nflags(long struct, int value) { memPutInt(struct + VkDebugReportCallbackCreateInfoEXT.FLAGS, value); }
-    /** Unsafe version of {@link #pfnCallback(VkDebugReportCallbackEXTI) pfnCallback}. */
-    public static void npfnCallback(long struct, VkDebugReportCallbackEXTI value) { memPutAddress(struct + VkDebugReportCallbackCreateInfoEXT.PFNCALLBACK, value.address()); }
+    /** Unsafe version of {@link #pfnCallback(VkDebugReportCallbackEXT) pfnCallback}. */
+    public static void npfnCallback(long struct, VkDebugReportCallbackEXT value) { memPutAddress(struct + VkDebugReportCallbackCreateInfoEXT.PFNCALLBACK, value.address()); }
     /** Unsafe version of {@link #pUserData(long) pUserData}. */
     public static void npUserData(long struct, long value) { memPutAddress(struct + VkDebugReportCallbackCreateInfoEXT.PUSERDATA, value); }
 
@@ -329,20 +323,15 @@ public class VkDebugReportCallbackCreateInfoEXT extends Struct<VkDebugReportCall
         }
 
         /** @return the value of the {@code sType} field. */
-        @NativeType("VkStructureType")
-        public int sType() { return VkDebugReportCallbackCreateInfoEXT.nsType(address()); }
+        public @NativeType("VkStructureType") int sType() { return VkDebugReportCallbackCreateInfoEXT.nsType(address()); }
         /** @return the value of the {@code pNext} field. */
-        @NativeType("void const *")
-        public long pNext() { return VkDebugReportCallbackCreateInfoEXT.npNext(address()); }
+        public @NativeType("void const *") long pNext() { return VkDebugReportCallbackCreateInfoEXT.npNext(address()); }
         /** @return the value of the {@code flags} field. */
-        @NativeType("VkDebugReportFlagsEXT")
-        public int flags() { return VkDebugReportCallbackCreateInfoEXT.nflags(address()); }
+        public @NativeType("VkDebugReportFlagsEXT") int flags() { return VkDebugReportCallbackCreateInfoEXT.nflags(address()); }
         /** @return the value of the {@code pfnCallback} field. */
-        @NativeType("PFN_vkDebugReportCallbackEXT")
-        public VkDebugReportCallbackEXT pfnCallback() { return VkDebugReportCallbackCreateInfoEXT.npfnCallback(address()); }
+        public @NativeType("PFN_vkDebugReportCallbackEXT") VkDebugReportCallbackEXT pfnCallback() { return VkDebugReportCallbackCreateInfoEXT.npfnCallback(address()); }
         /** @return the value of the {@code pUserData} field. */
-        @NativeType("void *")
-        public long pUserData() { return VkDebugReportCallbackCreateInfoEXT.npUserData(address()); }
+        public @NativeType("void *") long pUserData() { return VkDebugReportCallbackCreateInfoEXT.npUserData(address()); }
 
         /** Sets the specified value to the {@code sType} field. */
         public VkDebugReportCallbackCreateInfoEXT.Buffer sType(@NativeType("VkStructureType") int value) { VkDebugReportCallbackCreateInfoEXT.nsType(address(), value); return this; }
@@ -353,7 +342,7 @@ public class VkDebugReportCallbackCreateInfoEXT extends Struct<VkDebugReportCall
         /** Sets the specified value to the {@code flags} field. */
         public VkDebugReportCallbackCreateInfoEXT.Buffer flags(@NativeType("VkDebugReportFlagsEXT") int value) { VkDebugReportCallbackCreateInfoEXT.nflags(address(), value); return this; }
         /** Sets the specified value to the {@code pfnCallback} field. */
-        public VkDebugReportCallbackCreateInfoEXT.Buffer pfnCallback(@NativeType("PFN_vkDebugReportCallbackEXT") VkDebugReportCallbackEXTI value) { VkDebugReportCallbackCreateInfoEXT.npfnCallback(address(), value); return this; }
+        public VkDebugReportCallbackCreateInfoEXT.Buffer pfnCallback(@NativeType("PFN_vkDebugReportCallbackEXT") VkDebugReportCallbackEXT value) { VkDebugReportCallbackCreateInfoEXT.npfnCallback(address(), value); return this; }
         /** Sets the specified value to the {@code pUserData} field. */
         public VkDebugReportCallbackCreateInfoEXT.Buffer pUserData(@NativeType("void *") long value) { VkDebugReportCallbackCreateInfoEXT.npUserData(address(), value); return this; }
 

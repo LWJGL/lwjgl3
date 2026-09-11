@@ -14,7 +14,6 @@ import org.lwjgl.system.*;
 
 import static org.lwjgl.system.Checks.*;
 import static org.lwjgl.system.MemoryUtil.*;
-import static org.lwjgl.system.MemoryStack.*;
 
 /**
  * <pre>{@code
@@ -39,7 +38,7 @@ public class VkClearColorValue extends Struct<VkClearColorValue> implements Nati
         UINT32;
 
     static {
-        Layout layout = __union(
+        var layout = __union(
             __array(4, 4),
             __array(4, 4),
             __array(4, 4)
@@ -69,29 +68,25 @@ public class VkClearColorValue extends Struct<VkClearColorValue> implements Nati
      * <p>The created instance holds a strong reference to the container object.</p>
      */
     public VkClearColorValue(ByteBuffer container) {
-        super(memAddress(container), __checkContainer(container, SIZEOF));
+        __checkContainer(container, SIZEOF);
+        super(memAddress(container), container);
     }
 
     @Override
     public int sizeof() { return SIZEOF; }
 
     /** @return a {@link FloatBuffer} view of the {@code float32} field. */
-    @NativeType("float[4]")
-    public FloatBuffer float32() { return nfloat32(address()); }
+    public @NativeType("float[4]") FloatBuffer float32() { return nfloat32(address()); }
     /** @return the value at the specified index of the {@code float32} field. */
     public float float32(int index) { return nfloat32(address(), index); }
     /** @return a {@link IntBuffer} view of the {@code int32} field. */
-    @NativeType("int32_t[4]")
-    public IntBuffer int32() { return nint32(address()); }
+    public @NativeType("int32_t[4]") IntBuffer int32() { return nint32(address()); }
     /** @return the value at the specified index of the {@code int32} field. */
-    @NativeType("int32_t")
-    public int int32(int index) { return nint32(address(), index); }
+    public @NativeType("int32_t") int int32(int index) { return nint32(address(), index); }
     /** @return a {@link IntBuffer} view of the {@code uint32} field. */
-    @NativeType("uint32_t[4]")
-    public IntBuffer uint32() { return nuint32(address()); }
+    public @NativeType("uint32_t[4]") IntBuffer uint32() { return nuint32(address()); }
     /** @return the value at the specified index of the {@code uint32} field. */
-    @NativeType("uint32_t")
-    public int uint32(int index) { return nuint32(address(), index); }
+    public @NativeType("uint32_t") int uint32(int index) { return nuint32(address(), index); }
 
     /** Copies the specified {@link FloatBuffer} to the {@code float32} field. */
     public VkClearColorValue float32(@NativeType("float[4]") FloatBuffer value) { nfloat32(address(), value); return this; }
@@ -132,7 +127,7 @@ public class VkClearColorValue extends Struct<VkClearColorValue> implements Nati
 
     /** Returns a new {@code VkClearColorValue} instance allocated with {@link BufferUtils}. */
     public static VkClearColorValue create() {
-        ByteBuffer container = BufferUtils.createByteBuffer(SIZEOF);
+        var container = BufferUtils.createByteBuffer(SIZEOF);
         return new VkClearColorValue(memAddress(container), container);
     }
 
@@ -170,7 +165,7 @@ public class VkClearColorValue extends Struct<VkClearColorValue> implements Nati
      * @param capacity the buffer capacity
      */
     public static VkClearColorValue.Buffer create(int capacity) {
-        ByteBuffer container = __create(capacity, SIZEOF);
+        var container = __create(capacity, SIZEOF);
         return new Buffer(memAddress(container), container, -1, 0, capacity, capacity);
     }
 
@@ -229,52 +224,46 @@ public class VkClearColorValue extends Struct<VkClearColorValue> implements Nati
 
     // -----------------------------------
 
-    /** Unsafe version of {@link #float32}. */
+    /** Unsafe version of {@link #float32() float32}. */
     public static FloatBuffer nfloat32(long struct) { return memFloatBuffer(struct + VkClearColorValue.FLOAT32, 4); }
     /** Unsafe version of {@link #float32(int) float32}. */
-    public static float nfloat32(long struct, int index) {
-        return memGetFloat(struct + VkClearColorValue.FLOAT32 + check(index, 4) * 4);
-    }
-    /** Unsafe version of {@link #int32}. */
+    public static float nfloat32(long struct, int index) { return memGetFloat(struct + VkClearColorValue.FLOAT32 + check(index, 4) * 4); }
+    /** Unsafe version of {@link #int32() int32}. */
     public static IntBuffer nint32(long struct) { return memIntBuffer(struct + VkClearColorValue.INT32, 4); }
     /** Unsafe version of {@link #int32(int) int32}. */
-    public static int nint32(long struct, int index) {
-        return memGetInt(struct + VkClearColorValue.INT32 + check(index, 4) * 4);
-    }
-    /** Unsafe version of {@link #uint32}. */
+    public static int nint32(long struct, int index) { return memGetInt(struct + VkClearColorValue.INT32 + check(index, 4) * 4); }
+    /** Unsafe version of {@link #uint32() uint32}. */
     public static IntBuffer nuint32(long struct) { return memIntBuffer(struct + VkClearColorValue.UINT32, 4); }
     /** Unsafe version of {@link #uint32(int) uint32}. */
-    public static int nuint32(long struct, int index) {
-        return memGetInt(struct + VkClearColorValue.UINT32 + check(index, 4) * 4);
-    }
+    public static int nuint32(long struct, int index) { return memGetInt(struct + VkClearColorValue.UINT32 + check(index, 4) * 4); }
 
     /** Unsafe version of {@link #float32(FloatBuffer) float32}. */
     public static void nfloat32(long struct, FloatBuffer value) {
-        if (CHECKS) { checkGT(value, 4); }
+        if (CHECKS) {
+            checkGT(value, 4);
+        }
         memCopy(memAddress(value), struct + VkClearColorValue.FLOAT32, value.remaining() * 4);
     }
     /** Unsafe version of {@link #float32(int, float) float32}. */
-    public static void nfloat32(long struct, int index, float value) {
-        memPutFloat(struct + VkClearColorValue.FLOAT32 + check(index, 4) * 4, value);
-    }
+    public static void nfloat32(long struct, int index, float value) { memPutFloat(struct + VkClearColorValue.FLOAT32 + check(index, 4) * 4, value); }
     /** Unsafe version of {@link #int32(IntBuffer) int32}. */
     public static void nint32(long struct, IntBuffer value) {
-        if (CHECKS) { checkGT(value, 4); }
+        if (CHECKS) {
+            checkGT(value, 4);
+        }
         memCopy(memAddress(value), struct + VkClearColorValue.INT32, value.remaining() * 4);
     }
     /** Unsafe version of {@link #int32(int, int) int32}. */
-    public static void nint32(long struct, int index, int value) {
-        memPutInt(struct + VkClearColorValue.INT32 + check(index, 4) * 4, value);
-    }
+    public static void nint32(long struct, int index, int value) { memPutInt(struct + VkClearColorValue.INT32 + check(index, 4) * 4, value); }
     /** Unsafe version of {@link #uint32(IntBuffer) uint32}. */
     public static void nuint32(long struct, IntBuffer value) {
-        if (CHECKS) { checkGT(value, 4); }
+        if (CHECKS) {
+            checkGT(value, 4);
+        }
         memCopy(memAddress(value), struct + VkClearColorValue.UINT32, value.remaining() * 4);
     }
     /** Unsafe version of {@link #uint32(int, int) uint32}. */
-    public static void nuint32(long struct, int index, int value) {
-        memPutInt(struct + VkClearColorValue.UINT32 + check(index, 4) * 4, value);
-    }
+    public static void nuint32(long struct, int index, int value) { memPutInt(struct + VkClearColorValue.UINT32 + check(index, 4) * 4, value); }
 
     // -----------------------------------
 
@@ -320,22 +309,17 @@ public class VkClearColorValue extends Struct<VkClearColorValue> implements Nati
         }
 
         /** @return a {@link FloatBuffer} view of the {@code float32} field. */
-        @NativeType("float[4]")
-        public FloatBuffer float32() { return VkClearColorValue.nfloat32(address()); }
+        public @NativeType("float[4]") FloatBuffer float32() { return VkClearColorValue.nfloat32(address()); }
         /** @return the value at the specified index of the {@code float32} field. */
         public float float32(int index) { return VkClearColorValue.nfloat32(address(), index); }
         /** @return a {@link IntBuffer} view of the {@code int32} field. */
-        @NativeType("int32_t[4]")
-        public IntBuffer int32() { return VkClearColorValue.nint32(address()); }
+        public @NativeType("int32_t[4]") IntBuffer int32() { return VkClearColorValue.nint32(address()); }
         /** @return the value at the specified index of the {@code int32} field. */
-        @NativeType("int32_t")
-        public int int32(int index) { return VkClearColorValue.nint32(address(), index); }
+        public @NativeType("int32_t") int int32(int index) { return VkClearColorValue.nint32(address(), index); }
         /** @return a {@link IntBuffer} view of the {@code uint32} field. */
-        @NativeType("uint32_t[4]")
-        public IntBuffer uint32() { return VkClearColorValue.nuint32(address()); }
+        public @NativeType("uint32_t[4]") IntBuffer uint32() { return VkClearColorValue.nuint32(address()); }
         /** @return the value at the specified index of the {@code uint32} field. */
-        @NativeType("uint32_t")
-        public int uint32(int index) { return VkClearColorValue.nuint32(address(), index); }
+        public @NativeType("uint32_t") int uint32(int index) { return VkClearColorValue.nuint32(address(), index); }
 
         /** Copies the specified {@link FloatBuffer} to the {@code float32} field. */
         public VkClearColorValue.Buffer float32(@NativeType("float[4]") FloatBuffer value) { VkClearColorValue.nfloat32(address(), value); return this; }

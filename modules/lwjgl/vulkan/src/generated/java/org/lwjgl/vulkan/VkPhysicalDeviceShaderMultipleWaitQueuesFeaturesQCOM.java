@@ -13,7 +13,6 @@ import org.lwjgl.*;
 import org.lwjgl.system.*;
 
 import static org.lwjgl.system.MemoryUtil.*;
-import static org.lwjgl.system.MemoryStack.*;
 
 /**
  * <pre>{@code
@@ -38,7 +37,7 @@ public class VkPhysicalDeviceShaderMultipleWaitQueuesFeaturesQCOM extends Struct
         SHADERMULTIPLEWAITQUEUES;
 
     static {
-        Layout layout = __struct(
+        var layout = __struct(
             __member(4),
             __member(POINTER_SIZE),
             __member(4)
@@ -68,21 +67,19 @@ public class VkPhysicalDeviceShaderMultipleWaitQueuesFeaturesQCOM extends Struct
      * <p>The created instance holds a strong reference to the container object.</p>
      */
     public VkPhysicalDeviceShaderMultipleWaitQueuesFeaturesQCOM(ByteBuffer container) {
-        super(memAddress(container), __checkContainer(container, SIZEOF));
+        __checkContainer(container, SIZEOF);
+        super(memAddress(container), container);
     }
 
     @Override
     public int sizeof() { return SIZEOF; }
 
     /** @return the value of the {@code sType} field. */
-    @NativeType("VkStructureType")
-    public int sType() { return nsType(address()); }
+    public @NativeType("VkStructureType") int sType() { return nsType(address()); }
     /** @return the value of the {@code pNext} field. */
-    @NativeType("void *")
-    public long pNext() { return npNext(address()); }
+    public @NativeType("void *") long pNext() { return npNext(address()); }
     /** @return the value of the {@code shaderMultipleWaitQueues} field. */
-    @NativeType("VkBool32")
-    public boolean shaderMultipleWaitQueues() { return nshaderMultipleWaitQueues(address()) != 0; }
+    public @NativeType("VkBool32") boolean shaderMultipleWaitQueues() { return nshaderMultipleWaitQueues(address()) != 0; }
 
     /** Sets the specified value to the {@code sType} field. */
     public VkPhysicalDeviceShaderMultipleWaitQueuesFeaturesQCOM sType(@NativeType("VkStructureType") int value) { nsType(address(), value); return this; }
@@ -102,7 +99,6 @@ public class VkPhysicalDeviceShaderMultipleWaitQueuesFeaturesQCOM extends Struct
         sType(sType);
         pNext(pNext);
         shaderMultipleWaitQueues(shaderMultipleWaitQueues);
-
         return this;
     }
 
@@ -132,7 +128,7 @@ public class VkPhysicalDeviceShaderMultipleWaitQueuesFeaturesQCOM extends Struct
 
     /** Returns a new {@code VkPhysicalDeviceShaderMultipleWaitQueuesFeaturesQCOM} instance allocated with {@link BufferUtils}. */
     public static VkPhysicalDeviceShaderMultipleWaitQueuesFeaturesQCOM create() {
-        ByteBuffer container = BufferUtils.createByteBuffer(SIZEOF);
+        var container = BufferUtils.createByteBuffer(SIZEOF);
         return new VkPhysicalDeviceShaderMultipleWaitQueuesFeaturesQCOM(memAddress(container), container);
     }
 
@@ -170,7 +166,7 @@ public class VkPhysicalDeviceShaderMultipleWaitQueuesFeaturesQCOM extends Struct
      * @param capacity the buffer capacity
      */
     public static VkPhysicalDeviceShaderMultipleWaitQueuesFeaturesQCOM.Buffer create(int capacity) {
-        ByteBuffer container = __create(capacity, SIZEOF);
+        var container = __create(capacity, SIZEOF);
         return new Buffer(memAddress(container), container, -1, 0, capacity, capacity);
     }
 
@@ -229,11 +225,11 @@ public class VkPhysicalDeviceShaderMultipleWaitQueuesFeaturesQCOM extends Struct
 
     // -----------------------------------
 
-    /** Unsafe version of {@link #sType}. */
+    /** Unsafe version of {@link #sType() sType}. */
     public static int nsType(long struct) { return memGetInt(struct + VkPhysicalDeviceShaderMultipleWaitQueuesFeaturesQCOM.STYPE); }
-    /** Unsafe version of {@link #pNext}. */
+    /** Unsafe version of {@link #pNext() pNext}. */
     public static long npNext(long struct) { return memGetAddress(struct + VkPhysicalDeviceShaderMultipleWaitQueuesFeaturesQCOM.PNEXT); }
-    /** Unsafe version of {@link #shaderMultipleWaitQueues}. */
+    /** Unsafe version of {@link #shaderMultipleWaitQueues() shaderMultipleWaitQueues}. */
     public static int nshaderMultipleWaitQueues(long struct) { return memGetInt(struct + VkPhysicalDeviceShaderMultipleWaitQueuesFeaturesQCOM.SHADERMULTIPLEWAITQUEUES); }
 
     /** Unsafe version of {@link #sType(int) sType}. */
@@ -287,14 +283,11 @@ public class VkPhysicalDeviceShaderMultipleWaitQueuesFeaturesQCOM extends Struct
         }
 
         /** @return the value of the {@code sType} field. */
-        @NativeType("VkStructureType")
-        public int sType() { return VkPhysicalDeviceShaderMultipleWaitQueuesFeaturesQCOM.nsType(address()); }
+        public @NativeType("VkStructureType") int sType() { return VkPhysicalDeviceShaderMultipleWaitQueuesFeaturesQCOM.nsType(address()); }
         /** @return the value of the {@code pNext} field. */
-        @NativeType("void *")
-        public long pNext() { return VkPhysicalDeviceShaderMultipleWaitQueuesFeaturesQCOM.npNext(address()); }
+        public @NativeType("void *") long pNext() { return VkPhysicalDeviceShaderMultipleWaitQueuesFeaturesQCOM.npNext(address()); }
         /** @return the value of the {@code shaderMultipleWaitQueues} field. */
-        @NativeType("VkBool32")
-        public boolean shaderMultipleWaitQueues() { return VkPhysicalDeviceShaderMultipleWaitQueuesFeaturesQCOM.nshaderMultipleWaitQueues(address()) != 0; }
+        public @NativeType("VkBool32") boolean shaderMultipleWaitQueues() { return VkPhysicalDeviceShaderMultipleWaitQueuesFeaturesQCOM.nshaderMultipleWaitQueues(address()) != 0; }
 
         /** Sets the specified value to the {@code sType} field. */
         public VkPhysicalDeviceShaderMultipleWaitQueuesFeaturesQCOM.Buffer sType(@NativeType("VkStructureType") int value) { VkPhysicalDeviceShaderMultipleWaitQueuesFeaturesQCOM.nsType(address(), value); return this; }

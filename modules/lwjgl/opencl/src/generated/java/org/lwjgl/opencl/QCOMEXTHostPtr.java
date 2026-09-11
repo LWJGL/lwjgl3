@@ -7,17 +7,26 @@ package org.lwjgl.opencl;
 
 import org.jspecify.annotations.*;
 
+import java.lang.foreign.*;
 import java.nio.*;
 
 import org.lwjgl.*;
-
 import org.lwjgl.system.*;
+import org.lwjgl.system.ffm.*;
 
 import static org.lwjgl.system.Checks.*;
-import static org.lwjgl.system.JNI.*;
 import static org.lwjgl.system.MemoryUtil.*;
+import static org.lwjgl.system.ffm.FFM.*;
 
 public class QCOMEXTHostPtr {
+
+    public static final Binding $ = ffmGenerate(Binding.class, CL.LIBRARY_CONFIG);
+
+    @FFMFunctionAddress
+    @FFMPrefix("cl")
+    public interface Binding {
+        int GetDeviceImageInfoQCOM(MemorySegment __functionAddress, @FFMPointer long device, long image_width, long image_height, @FFMPointer long image_format, @FFMUnsigned int param_name, long param_value_size, @FFMNullable @FFMPointer long param_value, @FFMNullable @FFMPointer long param_value_size_ret);
+    }
 
     public static final int
         CL_DEVICE_EXT_MEM_PADDING_IN_BYTES_QCOM = 0x40A0,
@@ -43,17 +52,12 @@ public class QCOMEXTHostPtr {
 
     /** {@code cl_int clGetDeviceImageInfoQCOM(cl_device_id device, size_t image_width, size_t image_height, cl_image_format const * image_format, cl_image_pitch_info_qcom param_name, size_t param_value_size, void * param_value, size_t * param_value_size_ret)} */
     public static int nclGetDeviceImageInfoQCOM(long device, long image_width, long image_height, long image_format, int param_name, long param_value_size, long param_value, long param_value_size_ret) {
-        long __functionAddress = CL.getICD().clGetDeviceImageInfoQCOM;
-        if (CHECKS) {
-            check(__functionAddress);
-            check(device);
-        }
-        return callPPPPPPPI(device, image_width, image_height, image_format, param_name, param_value_size, param_value, param_value_size_ret, __functionAddress);
+        var __functionAddress = CL.getICD().clGetDeviceImageInfoQCOM;
+        return $.GetDeviceImageInfoQCOM(__functionAddress, device, image_width, image_height, image_format, param_name, param_value_size, param_value, param_value_size_ret);
     }
 
     /** {@code cl_int clGetDeviceImageInfoQCOM(cl_device_id device, size_t image_width, size_t image_height, cl_image_format const * image_format, cl_image_pitch_info_qcom param_name, size_t param_value_size, void * param_value, size_t * param_value_size_ret)} */
-    @NativeType("cl_int")
-    public static int clGetDeviceImageInfoQCOM(@NativeType("cl_device_id") long device, @NativeType("size_t") long image_width, @NativeType("size_t") long image_height, @NativeType("cl_image_format const *") CLImageFormat image_format, @NativeType("cl_image_pitch_info_qcom") int param_name, @NativeType("void *") @Nullable ByteBuffer param_value, @NativeType("size_t *") @Nullable PointerBuffer param_value_size_ret) {
+    public static @NativeType("cl_int") int clGetDeviceImageInfoQCOM(@NativeType("cl_device_id") long device, @NativeType("size_t") long image_width, @NativeType("size_t") long image_height, @NativeType("cl_image_format const *") CLImageFormat image_format, @NativeType("cl_image_pitch_info_qcom") int param_name, @Nullable @NativeType("void *") ByteBuffer param_value, @Nullable @NativeType("size_t *") PointerBuffer param_value_size_ret) {
         if (CHECKS) {
             checkSafe(param_value_size_ret, 1);
         }
@@ -61,24 +65,11 @@ public class QCOMEXTHostPtr {
     }
 
     /** {@code cl_int clGetDeviceImageInfoQCOM(cl_device_id device, size_t image_width, size_t image_height, cl_image_format const * image_format, cl_image_pitch_info_qcom param_name, size_t param_value_size, void * param_value, size_t * param_value_size_ret)} */
-    @NativeType("cl_int")
-    public static int clGetDeviceImageInfoQCOM(@NativeType("cl_device_id") long device, @NativeType("size_t") long image_width, @NativeType("size_t") long image_height, @NativeType("cl_image_format const *") CLImageFormat image_format, @NativeType("cl_image_pitch_info_qcom") int param_name, @NativeType("void *") @Nullable IntBuffer param_value, @NativeType("size_t *") @Nullable PointerBuffer param_value_size_ret) {
+    public static @NativeType("cl_int") int clGetDeviceImageInfoQCOM(@NativeType("cl_device_id") long device, @NativeType("size_t") long image_width, @NativeType("size_t") long image_height, @NativeType("cl_image_format const *") CLImageFormat image_format, @NativeType("cl_image_pitch_info_qcom") int param_name, @Nullable @NativeType("void *") IntBuffer param_value, @Nullable @NativeType("size_t *") PointerBuffer param_value_size_ret) {
         if (CHECKS) {
             checkSafe(param_value_size_ret, 1);
         }
         return nclGetDeviceImageInfoQCOM(device, image_width, image_height, image_format.address(), param_name, Integer.toUnsignedLong(remainingSafe(param_value)) << 2, memAddressSafe(param_value), memAddressSafe(param_value_size_ret));
-    }
-
-    /** {@code cl_int clGetDeviceImageInfoQCOM(cl_device_id device, size_t image_width, size_t image_height, cl_image_format const * image_format, cl_image_pitch_info_qcom param_name, size_t param_value_size, void * param_value, size_t * param_value_size_ret)} */
-    @NativeType("cl_int")
-    public static int clGetDeviceImageInfoQCOM(@NativeType("cl_device_id") long device, @NativeType("size_t") long image_width, @NativeType("size_t") long image_height, @NativeType("cl_image_format const *") CLImageFormat image_format, @NativeType("cl_image_pitch_info_qcom") int param_name, @NativeType("void *") int @Nullable [] param_value, @NativeType("size_t *") @Nullable PointerBuffer param_value_size_ret) {
-        long __functionAddress = CL.getICD().clGetDeviceImageInfoQCOM;
-        if (CHECKS) {
-            check(__functionAddress);
-            check(device);
-            checkSafe(param_value_size_ret, 1);
-        }
-        return callPPPPPPPI(device, image_width, image_height, image_format.address(), param_name, Integer.toUnsignedLong(lengthSafe(param_value)) << 2, param_value, memAddressSafe(param_value_size_ret), __functionAddress);
     }
 
 }

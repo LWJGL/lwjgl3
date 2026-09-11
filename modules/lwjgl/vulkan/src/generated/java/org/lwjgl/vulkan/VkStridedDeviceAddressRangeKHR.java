@@ -13,7 +13,6 @@ import org.lwjgl.*;
 import org.lwjgl.system.*;
 
 import static org.lwjgl.system.MemoryUtil.*;
-import static org.lwjgl.system.MemoryStack.*;
 
 /**
  * <pre>{@code
@@ -38,7 +37,7 @@ public class VkStridedDeviceAddressRangeKHR extends Struct<VkStridedDeviceAddres
         STRIDE;
 
     static {
-        Layout layout = __struct(
+        var layout = __struct(
             __member(8),
             __member(8),
             __member(8)
@@ -68,21 +67,19 @@ public class VkStridedDeviceAddressRangeKHR extends Struct<VkStridedDeviceAddres
      * <p>The created instance holds a strong reference to the container object.</p>
      */
     public VkStridedDeviceAddressRangeKHR(ByteBuffer container) {
-        super(memAddress(container), __checkContainer(container, SIZEOF));
+        __checkContainer(container, SIZEOF);
+        super(memAddress(container), container);
     }
 
     @Override
     public int sizeof() { return SIZEOF; }
 
     /** @return the value of the {@code address} field. */
-    @NativeType("VkDeviceAddress")
-    public long address$() { return naddress$(address()); }
+    public @NativeType("VkDeviceAddress") long address$() { return naddress$(address()); }
     /** @return the value of the {@code size} field. */
-    @NativeType("VkDeviceSize")
-    public long size() { return nsize(address()); }
+    public @NativeType("VkDeviceSize") long size() { return nsize(address()); }
     /** @return the value of the {@code stride} field. */
-    @NativeType("VkDeviceSize")
-    public long stride() { return nstride(address()); }
+    public @NativeType("VkDeviceSize") long stride() { return nstride(address()); }
 
     /** Sets the specified value to the {@code address} field. */
     public VkStridedDeviceAddressRangeKHR address$(@NativeType("VkDeviceAddress") long value) { naddress$(address(), value); return this; }
@@ -100,7 +97,6 @@ public class VkStridedDeviceAddressRangeKHR extends Struct<VkStridedDeviceAddres
         address$(address$);
         size(size);
         stride(stride);
-
         return this;
     }
 
@@ -130,7 +126,7 @@ public class VkStridedDeviceAddressRangeKHR extends Struct<VkStridedDeviceAddres
 
     /** Returns a new {@code VkStridedDeviceAddressRangeKHR} instance allocated with {@link BufferUtils}. */
     public static VkStridedDeviceAddressRangeKHR create() {
-        ByteBuffer container = BufferUtils.createByteBuffer(SIZEOF);
+        var container = BufferUtils.createByteBuffer(SIZEOF);
         return new VkStridedDeviceAddressRangeKHR(memAddress(container), container);
     }
 
@@ -168,7 +164,7 @@ public class VkStridedDeviceAddressRangeKHR extends Struct<VkStridedDeviceAddres
      * @param capacity the buffer capacity
      */
     public static VkStridedDeviceAddressRangeKHR.Buffer create(int capacity) {
-        ByteBuffer container = __create(capacity, SIZEOF);
+        var container = __create(capacity, SIZEOF);
         return new Buffer(memAddress(container), container, -1, 0, capacity, capacity);
     }
 
@@ -227,11 +223,11 @@ public class VkStridedDeviceAddressRangeKHR extends Struct<VkStridedDeviceAddres
 
     // -----------------------------------
 
-    /** Unsafe version of {@link #address$}. */
+    /** Unsafe version of {@link #address$() address$}. */
     public static long naddress$(long struct) { return memGetLong(struct + VkStridedDeviceAddressRangeKHR.ADDRESS); }
-    /** Unsafe version of {@link #size}. */
+    /** Unsafe version of {@link #size() size}. */
     public static long nsize(long struct) { return memGetLong(struct + VkStridedDeviceAddressRangeKHR.SIZE); }
-    /** Unsafe version of {@link #stride}. */
+    /** Unsafe version of {@link #stride() stride}. */
     public static long nstride(long struct) { return memGetLong(struct + VkStridedDeviceAddressRangeKHR.STRIDE); }
 
     /** Unsafe version of {@link #address$(long) address$}. */
@@ -285,14 +281,11 @@ public class VkStridedDeviceAddressRangeKHR extends Struct<VkStridedDeviceAddres
         }
 
         /** @return the value of the {@code address} field. */
-        @NativeType("VkDeviceAddress")
-        public long address$() { return VkStridedDeviceAddressRangeKHR.naddress$(address()); }
+        public @NativeType("VkDeviceAddress") long address$() { return VkStridedDeviceAddressRangeKHR.naddress$(address()); }
         /** @return the value of the {@code size} field. */
-        @NativeType("VkDeviceSize")
-        public long size() { return VkStridedDeviceAddressRangeKHR.nsize(address()); }
+        public @NativeType("VkDeviceSize") long size() { return VkStridedDeviceAddressRangeKHR.nsize(address()); }
         /** @return the value of the {@code stride} field. */
-        @NativeType("VkDeviceSize")
-        public long stride() { return VkStridedDeviceAddressRangeKHR.nstride(address()); }
+        public @NativeType("VkDeviceSize") long stride() { return VkStridedDeviceAddressRangeKHR.nstride(address()); }
 
         /** Sets the specified value to the {@code address} field. */
         public VkStridedDeviceAddressRangeKHR.Buffer address$(@NativeType("VkDeviceAddress") long value) { VkStridedDeviceAddressRangeKHR.naddress$(address(), value); return this; }

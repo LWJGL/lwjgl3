@@ -13,7 +13,6 @@ import org.lwjgl.*;
 import org.lwjgl.system.*;
 
 import static org.lwjgl.system.MemoryUtil.*;
-import static org.lwjgl.system.MemoryStack.*;
 
 /**
  * <pre><code>
@@ -40,7 +39,7 @@ public class VkDispatchGraphCountInfoAMDX extends Struct<VkDispatchGraphCountInf
     static {
         VkDeviceOrHostAddressConstAMDX.createSafe(NULL);
 
-        Layout layout = __struct(
+        var layout = __struct(
             __member(4),
             __member(VkDeviceOrHostAddressConstAMDX.SIZEOF, VkDeviceOrHostAddressConstAMDX.ALIGNOF),
             __member(8)
@@ -70,20 +69,19 @@ public class VkDispatchGraphCountInfoAMDX extends Struct<VkDispatchGraphCountInf
      * <p>The created instance holds a strong reference to the container object.</p>
      */
     public VkDispatchGraphCountInfoAMDX(ByteBuffer container) {
-        super(memAddress(container), __checkContainer(container, SIZEOF));
+        __checkContainer(container, SIZEOF);
+        super(memAddress(container), container);
     }
 
     @Override
     public int sizeof() { return SIZEOF; }
 
     /** @return the value of the {@code count} field. */
-    @NativeType("uint32_t")
-    public int count() { return ncount(address()); }
+    public @NativeType("uint32_t") int count() { return ncount(address()); }
     /** @return a {@link VkDeviceOrHostAddressConstAMDX} view of the {@code infos} field. */
     public VkDeviceOrHostAddressConstAMDX infos() { return ninfos(address()); }
     /** @return the value of the {@code stride} field. */
-    @NativeType("uint64_t")
-    public long stride() { return nstride(address()); }
+    public @NativeType("uint64_t") long stride() { return nstride(address()); }
 
     /** Sets the specified value to the {@code count} field. */
     public VkDispatchGraphCountInfoAMDX count(@NativeType("uint32_t") int value) { ncount(address(), value); return this; }
@@ -103,7 +101,6 @@ public class VkDispatchGraphCountInfoAMDX extends Struct<VkDispatchGraphCountInf
         count(count);
         infos(infos);
         stride(stride);
-
         return this;
     }
 
@@ -133,7 +130,7 @@ public class VkDispatchGraphCountInfoAMDX extends Struct<VkDispatchGraphCountInf
 
     /** Returns a new {@code VkDispatchGraphCountInfoAMDX} instance allocated with {@link BufferUtils}. */
     public static VkDispatchGraphCountInfoAMDX create() {
-        ByteBuffer container = BufferUtils.createByteBuffer(SIZEOF);
+        var container = BufferUtils.createByteBuffer(SIZEOF);
         return new VkDispatchGraphCountInfoAMDX(memAddress(container), container);
     }
 
@@ -171,7 +168,7 @@ public class VkDispatchGraphCountInfoAMDX extends Struct<VkDispatchGraphCountInf
      * @param capacity the buffer capacity
      */
     public static VkDispatchGraphCountInfoAMDX.Buffer create(int capacity) {
-        ByteBuffer container = __create(capacity, SIZEOF);
+        var container = __create(capacity, SIZEOF);
         return new Buffer(memAddress(container), container, -1, 0, capacity, capacity);
     }
 
@@ -230,11 +227,11 @@ public class VkDispatchGraphCountInfoAMDX extends Struct<VkDispatchGraphCountInf
 
     // -----------------------------------
 
-    /** Unsafe version of {@link #count}. */
+    /** Unsafe version of {@link #count() count}. */
     public static int ncount(long struct) { return memGetInt(struct + VkDispatchGraphCountInfoAMDX.COUNT); }
-    /** Unsafe version of {@link #infos}. */
+    /** Unsafe version of {@link #infos() infos}. */
     public static VkDeviceOrHostAddressConstAMDX ninfos(long struct) { return VkDeviceOrHostAddressConstAMDX.create(struct + VkDispatchGraphCountInfoAMDX.INFOS); }
-    /** Unsafe version of {@link #stride}. */
+    /** Unsafe version of {@link #stride() stride}. */
     public static long nstride(long struct) { return memGetLong(struct + VkDispatchGraphCountInfoAMDX.STRIDE); }
 
     /** Unsafe version of {@link #count(int) count}. */
@@ -288,13 +285,11 @@ public class VkDispatchGraphCountInfoAMDX extends Struct<VkDispatchGraphCountInf
         }
 
         /** @return the value of the {@code count} field. */
-        @NativeType("uint32_t")
-        public int count() { return VkDispatchGraphCountInfoAMDX.ncount(address()); }
+        public @NativeType("uint32_t") int count() { return VkDispatchGraphCountInfoAMDX.ncount(address()); }
         /** @return a {@link VkDeviceOrHostAddressConstAMDX} view of the {@code infos} field. */
         public VkDeviceOrHostAddressConstAMDX infos() { return VkDispatchGraphCountInfoAMDX.ninfos(address()); }
         /** @return the value of the {@code stride} field. */
-        @NativeType("uint64_t")
-        public long stride() { return VkDispatchGraphCountInfoAMDX.nstride(address()); }
+        public @NativeType("uint64_t") long stride() { return VkDispatchGraphCountInfoAMDX.nstride(address()); }
 
         /** Sets the specified value to the {@code count} field. */
         public VkDispatchGraphCountInfoAMDX.Buffer count(@NativeType("uint32_t") int value) { VkDispatchGraphCountInfoAMDX.ncount(address(), value); return this; }

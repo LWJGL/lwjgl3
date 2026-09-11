@@ -13,7 +13,6 @@ import org.lwjgl.*;
 import org.lwjgl.system.*;
 
 import static org.lwjgl.system.MemoryUtil.*;
-import static org.lwjgl.system.MemoryStack.*;
 
 /**
  * <pre>{@code
@@ -37,7 +36,7 @@ public class CLNameVersion extends Struct<CLNameVersion> implements NativeResour
         NAME;
 
     static {
-        Layout layout = __struct(
+        var layout = __struct(
             __member(4),
             __array(1, 64)
         );
@@ -65,21 +64,19 @@ public class CLNameVersion extends Struct<CLNameVersion> implements NativeResour
      * <p>The created instance holds a strong reference to the container object.</p>
      */
     public CLNameVersion(ByteBuffer container) {
-        super(memAddress(container), __checkContainer(container, SIZEOF));
+        __checkContainer(container, SIZEOF);
+        super(memAddress(container), container);
     }
 
     @Override
     public int sizeof() { return SIZEOF; }
 
     /** @return the value of the {@code version} field. */
-    @NativeType("cl_version")
-    public int version() { return nversion(address()); }
+    public @NativeType("cl_version") int version() { return nversion(address()); }
     /** @return a {@link ByteBuffer} view of the {@code name} field. */
-    @NativeType("char[64]")
-    public ByteBuffer name() { return nname(address()); }
+    public @NativeType("char[64]") ByteBuffer name() { return nname(address()); }
     /** @return the null-terminated string stored in the {@code name} field. */
-    @NativeType("char[64]")
-    public String nameString() { return nnameString(address()); }
+    public @NativeType("char[64]") String nameString() { return nnameString(address()); }
 
     // -----------------------------------
 
@@ -95,7 +92,7 @@ public class CLNameVersion extends Struct<CLNameVersion> implements NativeResour
 
     /** Returns a new {@code CLNameVersion} instance allocated with {@link BufferUtils}. */
     public static CLNameVersion create() {
-        ByteBuffer container = BufferUtils.createByteBuffer(SIZEOF);
+        var container = BufferUtils.createByteBuffer(SIZEOF);
         return new CLNameVersion(memAddress(container), container);
     }
 
@@ -133,7 +130,7 @@ public class CLNameVersion extends Struct<CLNameVersion> implements NativeResour
      * @param capacity the buffer capacity
      */
     public static CLNameVersion.Buffer create(int capacity) {
-        ByteBuffer container = __create(capacity, SIZEOF);
+        var container = __create(capacity, SIZEOF);
         return new Buffer(memAddress(container), container, -1, 0, capacity, capacity);
     }
 
@@ -192,11 +189,11 @@ public class CLNameVersion extends Struct<CLNameVersion> implements NativeResour
 
     // -----------------------------------
 
-    /** Unsafe version of {@link #version}. */
+    /** Unsafe version of {@link #version() version}. */
     public static int nversion(long struct) { return memGetInt(struct + CLNameVersion.VERSION); }
-    /** Unsafe version of {@link #name}. */
+    /** Unsafe version of {@link #name() name}. */
     public static ByteBuffer nname(long struct) { return memByteBuffer(struct + CLNameVersion.NAME, 64); }
-    /** Unsafe version of {@link #nameString}. */
+    /** Unsafe version of {@link #nameString() nameString}. */
     public static String nnameString(long struct) { return memASCII(struct + CLNameVersion.NAME); }
 
     // -----------------------------------
@@ -243,14 +240,11 @@ public class CLNameVersion extends Struct<CLNameVersion> implements NativeResour
         }
 
         /** @return the value of the {@code version} field. */
-        @NativeType("cl_version")
-        public int version() { return CLNameVersion.nversion(address()); }
+        public @NativeType("cl_version") int version() { return CLNameVersion.nversion(address()); }
         /** @return a {@link ByteBuffer} view of the {@code name} field. */
-        @NativeType("char[64]")
-        public ByteBuffer name() { return CLNameVersion.nname(address()); }
+        public @NativeType("char[64]") ByteBuffer name() { return CLNameVersion.nname(address()); }
         /** @return the null-terminated string stored in the {@code name} field. */
-        @NativeType("char[64]")
-        public String nameString() { return CLNameVersion.nnameString(address()); }
+        public @NativeType("char[64]") String nameString() { return CLNameVersion.nnameString(address()); }
 
     }
 

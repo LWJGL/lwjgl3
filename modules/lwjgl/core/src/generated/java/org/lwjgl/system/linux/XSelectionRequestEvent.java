@@ -14,7 +14,6 @@ import org.lwjgl.system.*;
 
 import static org.lwjgl.system.Checks.*;
 import static org.lwjgl.system.MemoryUtil.*;
-import static org.lwjgl.system.MemoryStack.*;
 
 /**
  * <pre>{@code
@@ -53,7 +52,7 @@ public class XSelectionRequestEvent extends Struct<XSelectionRequestEvent> imple
         TIME;
 
     static {
-        Layout layout = __struct(
+        var layout = __struct(
             __member(4),
             __member(CLONG_SIZE),
             __member(4),
@@ -97,7 +96,8 @@ public class XSelectionRequestEvent extends Struct<XSelectionRequestEvent> imple
      * <p>The created instance holds a strong reference to the container object.</p>
      */
     public XSelectionRequestEvent(ByteBuffer container) {
-        super(memAddress(container), __checkContainer(container, SIZEOF));
+        __checkContainer(container, SIZEOF);
+        super(memAddress(container), container);
     }
 
     @Override
@@ -106,32 +106,23 @@ public class XSelectionRequestEvent extends Struct<XSelectionRequestEvent> imple
     /** @return the value of the {@code type} field. */
     public int type() { return ntype(address()); }
     /** @return the value of the {@code serial} field. */
-    @NativeType("unsigned long")
-    public long serial() { return nserial(address()); }
+    public @NativeType("unsigned long") long serial() { return nserial(address()); }
     /** @return the value of the {@code send_event} field. */
-    @NativeType("Bool")
-    public boolean send_event() { return nsend_event(address()) != 0; }
+    public @NativeType("Bool") boolean send_event() { return nsend_event(address()) != 0; }
     /** @return the value of the {@code display} field. */
-    @NativeType("Display *")
-    public long display() { return ndisplay(address()); }
+    public @NativeType("Display *") long display() { return ndisplay(address()); }
     /** @return the value of the {@code owner} field. */
-    @NativeType("Window")
-    public long owner() { return nowner(address()); }
+    public @NativeType("Window") long owner() { return nowner(address()); }
     /** @return the value of the {@code requestor} field. */
-    @NativeType("Window")
-    public long requestor() { return nrequestor(address()); }
+    public @NativeType("Window") long requestor() { return nrequestor(address()); }
     /** @return the value of the {@code selection} field. */
-    @NativeType("Atom")
-    public long selection() { return nselection(address()); }
+    public @NativeType("Atom") long selection() { return nselection(address()); }
     /** @return the value of the {@code target} field. */
-    @NativeType("Atom")
-    public long target() { return ntarget(address()); }
+    public @NativeType("Atom") long target() { return ntarget(address()); }
     /** @return the value of the {@code property} field. */
-    @NativeType("Atom")
-    public long property() { return nproperty(address()); }
+    public @NativeType("Atom") long property() { return nproperty(address()); }
     /** @return the value of the {@code time} field. */
-    @NativeType("Time")
-    public long time() { return ntime(address()); }
+    public @NativeType("Time") long time() { return ntime(address()); }
 
     /** Sets the specified value to the {@code type} field. */
     public XSelectionRequestEvent type(int value) { ntype(address(), value); return this; }
@@ -177,7 +168,6 @@ public class XSelectionRequestEvent extends Struct<XSelectionRequestEvent> imple
         target(target);
         property(property);
         time(time);
-
         return this;
     }
 
@@ -207,7 +197,7 @@ public class XSelectionRequestEvent extends Struct<XSelectionRequestEvent> imple
 
     /** Returns a new {@code XSelectionRequestEvent} instance allocated with {@link BufferUtils}. */
     public static XSelectionRequestEvent create() {
-        ByteBuffer container = BufferUtils.createByteBuffer(SIZEOF);
+        var container = BufferUtils.createByteBuffer(SIZEOF);
         return new XSelectionRequestEvent(memAddress(container), container);
     }
 
@@ -245,7 +235,7 @@ public class XSelectionRequestEvent extends Struct<XSelectionRequestEvent> imple
      * @param capacity the buffer capacity
      */
     public static XSelectionRequestEvent.Buffer create(int capacity) {
-        ByteBuffer container = __create(capacity, SIZEOF);
+        var container = __create(capacity, SIZEOF);
         return new Buffer(memAddress(container), container, -1, 0, capacity, capacity);
     }
 
@@ -304,26 +294,26 @@ public class XSelectionRequestEvent extends Struct<XSelectionRequestEvent> imple
 
     // -----------------------------------
 
-    /** Unsafe version of {@link #type}. */
+    /** Unsafe version of {@link #type() type}. */
     public static int ntype(long struct) { return memGetInt(struct + XSelectionRequestEvent.TYPE); }
-    /** Unsafe version of {@link #serial}. */
-    public static long nserial(long struct) { return memGetCLong(struct + XSelectionRequestEvent.SERIAL); }
-    /** Unsafe version of {@link #send_event}. */
+    /** Unsafe version of {@link #serial() serial}. */
+    public static long nserial(long struct) { return memGetCULong(struct + XSelectionRequestEvent.SERIAL); }
+    /** Unsafe version of {@link #send_event() send_event}. */
     public static int nsend_event(long struct) { return memGetInt(struct + XSelectionRequestEvent.SEND_EVENT); }
-    /** Unsafe version of {@link #display}. */
+    /** Unsafe version of {@link #display() display}. */
     public static long ndisplay(long struct) { return memGetAddress(struct + XSelectionRequestEvent.DISPLAY); }
-    /** Unsafe version of {@link #owner}. */
-    public static long nowner(long struct) { return memGetCLong(struct + XSelectionRequestEvent.OWNER); }
-    /** Unsafe version of {@link #requestor}. */
-    public static long nrequestor(long struct) { return memGetCLong(struct + XSelectionRequestEvent.REQUESTOR); }
-    /** Unsafe version of {@link #selection}. */
-    public static long nselection(long struct) { return memGetCLong(struct + XSelectionRequestEvent.SELECTION); }
-    /** Unsafe version of {@link #target}. */
-    public static long ntarget(long struct) { return memGetCLong(struct + XSelectionRequestEvent.TARGET); }
-    /** Unsafe version of {@link #property}. */
-    public static long nproperty(long struct) { return memGetCLong(struct + XSelectionRequestEvent.PROPERTY); }
-    /** Unsafe version of {@link #time}. */
-    public static long ntime(long struct) { return memGetCLong(struct + XSelectionRequestEvent.TIME); }
+    /** Unsafe version of {@link #owner() owner}. */
+    public static long nowner(long struct) { return memGetCULong(struct + XSelectionRequestEvent.OWNER); }
+    /** Unsafe version of {@link #requestor() requestor}. */
+    public static long nrequestor(long struct) { return memGetCULong(struct + XSelectionRequestEvent.REQUESTOR); }
+    /** Unsafe version of {@link #selection() selection}. */
+    public static long nselection(long struct) { return memGetCULong(struct + XSelectionRequestEvent.SELECTION); }
+    /** Unsafe version of {@link #target() target}. */
+    public static long ntarget(long struct) { return memGetCULong(struct + XSelectionRequestEvent.TARGET); }
+    /** Unsafe version of {@link #property() property}. */
+    public static long nproperty(long struct) { return memGetCULong(struct + XSelectionRequestEvent.PROPERTY); }
+    /** Unsafe version of {@link #time() time}. */
+    public static long ntime(long struct) { return memGetCULong(struct + XSelectionRequestEvent.TIME); }
 
     /** Unsafe version of {@link #type(int) type}. */
     public static void ntype(long struct, int value) { memPutInt(struct + XSelectionRequestEvent.TYPE, value); }
@@ -401,32 +391,23 @@ public class XSelectionRequestEvent extends Struct<XSelectionRequestEvent> imple
         /** @return the value of the {@code type} field. */
         public int type() { return XSelectionRequestEvent.ntype(address()); }
         /** @return the value of the {@code serial} field. */
-        @NativeType("unsigned long")
-        public long serial() { return XSelectionRequestEvent.nserial(address()); }
+        public @NativeType("unsigned long") long serial() { return XSelectionRequestEvent.nserial(address()); }
         /** @return the value of the {@code send_event} field. */
-        @NativeType("Bool")
-        public boolean send_event() { return XSelectionRequestEvent.nsend_event(address()) != 0; }
+        public @NativeType("Bool") boolean send_event() { return XSelectionRequestEvent.nsend_event(address()) != 0; }
         /** @return the value of the {@code display} field. */
-        @NativeType("Display *")
-        public long display() { return XSelectionRequestEvent.ndisplay(address()); }
+        public @NativeType("Display *") long display() { return XSelectionRequestEvent.ndisplay(address()); }
         /** @return the value of the {@code owner} field. */
-        @NativeType("Window")
-        public long owner() { return XSelectionRequestEvent.nowner(address()); }
+        public @NativeType("Window") long owner() { return XSelectionRequestEvent.nowner(address()); }
         /** @return the value of the {@code requestor} field. */
-        @NativeType("Window")
-        public long requestor() { return XSelectionRequestEvent.nrequestor(address()); }
+        public @NativeType("Window") long requestor() { return XSelectionRequestEvent.nrequestor(address()); }
         /** @return the value of the {@code selection} field. */
-        @NativeType("Atom")
-        public long selection() { return XSelectionRequestEvent.nselection(address()); }
+        public @NativeType("Atom") long selection() { return XSelectionRequestEvent.nselection(address()); }
         /** @return the value of the {@code target} field. */
-        @NativeType("Atom")
-        public long target() { return XSelectionRequestEvent.ntarget(address()); }
+        public @NativeType("Atom") long target() { return XSelectionRequestEvent.ntarget(address()); }
         /** @return the value of the {@code property} field. */
-        @NativeType("Atom")
-        public long property() { return XSelectionRequestEvent.nproperty(address()); }
+        public @NativeType("Atom") long property() { return XSelectionRequestEvent.nproperty(address()); }
         /** @return the value of the {@code time} field. */
-        @NativeType("Time")
-        public long time() { return XSelectionRequestEvent.ntime(address()); }
+        public @NativeType("Time") long time() { return XSelectionRequestEvent.ntime(address()); }
 
         /** Sets the specified value to the {@code type} field. */
         public XSelectionRequestEvent.Buffer type(int value) { XSelectionRequestEvent.ntype(address(), value); return this; }

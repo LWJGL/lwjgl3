@@ -13,7 +13,6 @@ import org.lwjgl.*;
 import org.lwjgl.system.*;
 
 import static org.lwjgl.system.MemoryUtil.*;
-import static org.lwjgl.system.MemoryStack.*;
 
 /**
  * <pre>{@code
@@ -44,7 +43,7 @@ public class VkVideoEncodeRateControlLayerInfoKHR extends Struct<VkVideoEncodeRa
         FRAMERATEDENOMINATOR;
 
     static {
-        Layout layout = __struct(
+        var layout = __struct(
             __member(4),
             __member(POINTER_SIZE),
             __member(8),
@@ -80,30 +79,25 @@ public class VkVideoEncodeRateControlLayerInfoKHR extends Struct<VkVideoEncodeRa
      * <p>The created instance holds a strong reference to the container object.</p>
      */
     public VkVideoEncodeRateControlLayerInfoKHR(ByteBuffer container) {
-        super(memAddress(container), __checkContainer(container, SIZEOF));
+        __checkContainer(container, SIZEOF);
+        super(memAddress(container), container);
     }
 
     @Override
     public int sizeof() { return SIZEOF; }
 
     /** @return the value of the {@code sType} field. */
-    @NativeType("VkStructureType")
-    public int sType() { return nsType(address()); }
+    public @NativeType("VkStructureType") int sType() { return nsType(address()); }
     /** @return the value of the {@code pNext} field. */
-    @NativeType("void const *")
-    public long pNext() { return npNext(address()); }
+    public @NativeType("void const *") long pNext() { return npNext(address()); }
     /** @return the value of the {@code averageBitrate} field. */
-    @NativeType("uint64_t")
-    public long averageBitrate() { return naverageBitrate(address()); }
+    public @NativeType("uint64_t") long averageBitrate() { return naverageBitrate(address()); }
     /** @return the value of the {@code maxBitrate} field. */
-    @NativeType("uint64_t")
-    public long maxBitrate() { return nmaxBitrate(address()); }
+    public @NativeType("uint64_t") long maxBitrate() { return nmaxBitrate(address()); }
     /** @return the value of the {@code frameRateNumerator} field. */
-    @NativeType("uint32_t")
-    public int frameRateNumerator() { return nframeRateNumerator(address()); }
+    public @NativeType("uint32_t") int frameRateNumerator() { return nframeRateNumerator(address()); }
     /** @return the value of the {@code frameRateDenominator} field. */
-    @NativeType("uint32_t")
-    public int frameRateDenominator() { return nframeRateDenominator(address()); }
+    public @NativeType("uint32_t") int frameRateDenominator() { return nframeRateDenominator(address()); }
 
     /** Sets the specified value to the {@code sType} field. */
     public VkVideoEncodeRateControlLayerInfoKHR sType(@NativeType("VkStructureType") int value) { nsType(address(), value); return this; }
@@ -141,7 +135,6 @@ public class VkVideoEncodeRateControlLayerInfoKHR extends Struct<VkVideoEncodeRa
         maxBitrate(maxBitrate);
         frameRateNumerator(frameRateNumerator);
         frameRateDenominator(frameRateDenominator);
-
         return this;
     }
 
@@ -171,7 +164,7 @@ public class VkVideoEncodeRateControlLayerInfoKHR extends Struct<VkVideoEncodeRa
 
     /** Returns a new {@code VkVideoEncodeRateControlLayerInfoKHR} instance allocated with {@link BufferUtils}. */
     public static VkVideoEncodeRateControlLayerInfoKHR create() {
-        ByteBuffer container = BufferUtils.createByteBuffer(SIZEOF);
+        var container = BufferUtils.createByteBuffer(SIZEOF);
         return new VkVideoEncodeRateControlLayerInfoKHR(memAddress(container), container);
     }
 
@@ -209,7 +202,7 @@ public class VkVideoEncodeRateControlLayerInfoKHR extends Struct<VkVideoEncodeRa
      * @param capacity the buffer capacity
      */
     public static VkVideoEncodeRateControlLayerInfoKHR.Buffer create(int capacity) {
-        ByteBuffer container = __create(capacity, SIZEOF);
+        var container = __create(capacity, SIZEOF);
         return new Buffer(memAddress(container), container, -1, 0, capacity, capacity);
     }
 
@@ -268,17 +261,17 @@ public class VkVideoEncodeRateControlLayerInfoKHR extends Struct<VkVideoEncodeRa
 
     // -----------------------------------
 
-    /** Unsafe version of {@link #sType}. */
+    /** Unsafe version of {@link #sType() sType}. */
     public static int nsType(long struct) { return memGetInt(struct + VkVideoEncodeRateControlLayerInfoKHR.STYPE); }
-    /** Unsafe version of {@link #pNext}. */
+    /** Unsafe version of {@link #pNext() pNext}. */
     public static long npNext(long struct) { return memGetAddress(struct + VkVideoEncodeRateControlLayerInfoKHR.PNEXT); }
-    /** Unsafe version of {@link #averageBitrate}. */
+    /** Unsafe version of {@link #averageBitrate() averageBitrate}. */
     public static long naverageBitrate(long struct) { return memGetLong(struct + VkVideoEncodeRateControlLayerInfoKHR.AVERAGEBITRATE); }
-    /** Unsafe version of {@link #maxBitrate}. */
+    /** Unsafe version of {@link #maxBitrate() maxBitrate}. */
     public static long nmaxBitrate(long struct) { return memGetLong(struct + VkVideoEncodeRateControlLayerInfoKHR.MAXBITRATE); }
-    /** Unsafe version of {@link #frameRateNumerator}. */
+    /** Unsafe version of {@link #frameRateNumerator() frameRateNumerator}. */
     public static int nframeRateNumerator(long struct) { return memGetInt(struct + VkVideoEncodeRateControlLayerInfoKHR.FRAMERATENUMERATOR); }
-    /** Unsafe version of {@link #frameRateDenominator}. */
+    /** Unsafe version of {@link #frameRateDenominator() frameRateDenominator}. */
     public static int nframeRateDenominator(long struct) { return memGetInt(struct + VkVideoEncodeRateControlLayerInfoKHR.FRAMERATEDENOMINATOR); }
 
     /** Unsafe version of {@link #sType(int) sType}. */
@@ -338,23 +331,17 @@ public class VkVideoEncodeRateControlLayerInfoKHR extends Struct<VkVideoEncodeRa
         }
 
         /** @return the value of the {@code sType} field. */
-        @NativeType("VkStructureType")
-        public int sType() { return VkVideoEncodeRateControlLayerInfoKHR.nsType(address()); }
+        public @NativeType("VkStructureType") int sType() { return VkVideoEncodeRateControlLayerInfoKHR.nsType(address()); }
         /** @return the value of the {@code pNext} field. */
-        @NativeType("void const *")
-        public long pNext() { return VkVideoEncodeRateControlLayerInfoKHR.npNext(address()); }
+        public @NativeType("void const *") long pNext() { return VkVideoEncodeRateControlLayerInfoKHR.npNext(address()); }
         /** @return the value of the {@code averageBitrate} field. */
-        @NativeType("uint64_t")
-        public long averageBitrate() { return VkVideoEncodeRateControlLayerInfoKHR.naverageBitrate(address()); }
+        public @NativeType("uint64_t") long averageBitrate() { return VkVideoEncodeRateControlLayerInfoKHR.naverageBitrate(address()); }
         /** @return the value of the {@code maxBitrate} field. */
-        @NativeType("uint64_t")
-        public long maxBitrate() { return VkVideoEncodeRateControlLayerInfoKHR.nmaxBitrate(address()); }
+        public @NativeType("uint64_t") long maxBitrate() { return VkVideoEncodeRateControlLayerInfoKHR.nmaxBitrate(address()); }
         /** @return the value of the {@code frameRateNumerator} field. */
-        @NativeType("uint32_t")
-        public int frameRateNumerator() { return VkVideoEncodeRateControlLayerInfoKHR.nframeRateNumerator(address()); }
+        public @NativeType("uint32_t") int frameRateNumerator() { return VkVideoEncodeRateControlLayerInfoKHR.nframeRateNumerator(address()); }
         /** @return the value of the {@code frameRateDenominator} field. */
-        @NativeType("uint32_t")
-        public int frameRateDenominator() { return VkVideoEncodeRateControlLayerInfoKHR.nframeRateDenominator(address()); }
+        public @NativeType("uint32_t") int frameRateDenominator() { return VkVideoEncodeRateControlLayerInfoKHR.nframeRateDenominator(address()); }
 
         /** Sets the specified value to the {@code sType} field. */
         public VkVideoEncodeRateControlLayerInfoKHR.Buffer sType(@NativeType("VkStructureType") int value) { VkVideoEncodeRateControlLayerInfoKHR.nsType(address(), value); return this; }

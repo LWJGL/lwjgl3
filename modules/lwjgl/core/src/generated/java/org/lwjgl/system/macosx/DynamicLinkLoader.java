@@ -7,17 +7,31 @@ package org.lwjgl.system.macosx;
 
 import org.jspecify.annotations.*;
 
+import java.lang.foreign.*;
 import java.nio.*;
 
 import org.lwjgl.system.*;
+import org.lwjgl.system.ffm.*;
 
 import static org.lwjgl.system.Checks.*;
 import static org.lwjgl.system.MemoryStack.*;
 import static org.lwjgl.system.MemoryUtil.*;
+import static org.lwjgl.system.ffm.FFM.*;
 
 public class DynamicLinkLoader {
 
-    static { Library.initialize(); }
+    private static final SymbolLookup LOOKUP = SymbolLookup.libraryLookup("/usr/lib/libSystem.B.dylib", Arena.global());
+
+    static final FFMConfig LIBRARY_CONFIG = ObjCRuntime.LazyInit.BINDER_CONFIG.withSymbolLookup(LOOKUP);
+
+    public static final Binding $ = ffmGenerate(Binding.class, LIBRARY_CONFIG);
+
+    public interface Binding {
+        @FFMPointer long dlopen(@FFMNullable @FFMPointer long path, int mode);
+        @FFMPointer long dlerror();
+        @FFMPointer long dlsym(@FFMPointer long handle, @FFMPointer long name);
+        int dlclose(@FFMPointer long handle);
+    }
 
     public static final int
         RTLD_LAZY   = 0x1,
@@ -43,25 +57,21 @@ public class DynamicLinkLoader {
     // --- [ dlopen ] ---
 
     /** {@code void * dlopen(char const * path, int mode)} */
-    public static native long ndlopen(long path, int mode);
-
-    /** {@code void * dlopen(char const * path, int mode)} */
-    @NativeType("void *")
-    public static long dlopen(@NativeType("char const *") @Nullable ByteBuffer path, int mode) {
+    public static @NativeType("void *") long dlopen(@Nullable @NativeType("char const *") ByteBuffer path, int mode) {
         if (CHECKS) {
             checkNT1Safe(path);
         }
-        return ndlopen(memAddressSafe(path), mode);
+        return $.dlopen(memAddressSafe(path), mode);
     }
 
     /** {@code void * dlopen(char const * path, int mode)} */
-    @NativeType("void *")
-    public static long dlopen(@NativeType("char const *") @Nullable CharSequence path, int mode) {
-        MemoryStack stack = stackGet(); int stackPointer = stack.getPointer();
+    public static @NativeType("void *") long dlopen(@Nullable @NativeType("char const *") CharSequence path, int mode) {
+        var stack = stackGet();
+        var stackPointer = stack.getPointer();
         try {
             stack.nUTF8Safe(path, true);
-            long pathEncoded = path == null ? NULL : stack.getPointerAddress();
-            return ndlopen(pathEncoded, mode);
+            var pathEncoded = path == null ? NULL : stack.getPointerAddress();
+            return $.dlopen(pathEncoded, mode);
         } finally {
             stack.setPointer(stackPointer);
         }
@@ -69,42 +79,30 @@ public class DynamicLinkLoader {
 
     // --- [ dlerror ] ---
 
-    /** {@code char const * dlerror(void)} */
-    public static native long ndlerror();
-
-    /** {@code char const * dlerror(void)} */
-    @NativeType("char const *")
-    public static @Nullable String dlerror() {
-        long __result = ndlerror();
+    /** {@code char * dlerror(void)} */
+    public static @Nullable @NativeType("char *") String dlerror() {
+        var __result = $.dlerror();
         return memUTF8Safe(__result);
     }
 
     // --- [ dlsym ] ---
 
     /** {@code void * dlsym(void * handle, char const * name)} */
-    public static native long ndlsym(long handle, long name);
-
-    /** {@code void * dlsym(void * handle, char const * name)} */
-    @NativeType("void *")
-    public static long dlsym(@NativeType("void *") long handle, @NativeType("char const *") ByteBuffer name) {
+    public static @NativeType("void *") long dlsym(@NativeType("void *") long handle, @NativeType("char const *") ByteBuffer name) {
         if (CHECKS) {
-            check(handle);
             checkNT1(name);
         }
-        return ndlsym(handle, memAddress(name));
+        return $.dlsym(handle, memAddress(name));
     }
 
     /** {@code void * dlsym(void * handle, char const * name)} */
-    @NativeType("void *")
-    public static long dlsym(@NativeType("void *") long handle, @NativeType("char const *") CharSequence name) {
-        if (CHECKS) {
-            check(handle);
-        }
-        MemoryStack stack = stackGet(); int stackPointer = stack.getPointer();
+    public static @NativeType("void *") long dlsym(@NativeType("void *") long handle, @NativeType("char const *") CharSequence name) {
+        var stack = stackGet();
+        var stackPointer = stack.getPointer();
         try {
             stack.nASCII(name, true);
-            long nameEncoded = stack.getPointerAddress();
-            return ndlsym(handle, nameEncoded);
+            var nameEncoded = stack.getPointerAddress();
+            return $.dlsym(handle, nameEncoded);
         } finally {
             stack.setPointer(stackPointer);
         }
@@ -113,14 +111,8 @@ public class DynamicLinkLoader {
     // --- [ dlclose ] ---
 
     /** {@code int dlclose(void * handle)} */
-    public static native int ndlclose(long handle);
-
-    /** {@code int dlclose(void * handle)} */
     public static int dlclose(@NativeType("void *") long handle) {
-        if (CHECKS) {
-            check(handle);
-        }
-        return ndlclose(handle);
+        return $.dlclose(handle);
     }
 
 }

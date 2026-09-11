@@ -14,7 +14,6 @@ import org.lwjgl.system.*;
 
 import static org.lwjgl.system.Checks.*;
 import static org.lwjgl.system.MemoryUtil.*;
-import static org.lwjgl.system.MemoryStack.*;
 
 /**
  * <pre>{@code
@@ -39,7 +38,7 @@ public class SECURITY_ATTRIBUTES extends Struct<SECURITY_ATTRIBUTES> implements 
         BINHERITHANDLE;
 
     static {
-        Layout layout = __struct(
+        var layout = __struct(
             __member(4),
             __member(POINTER_SIZE),
             __member(4)
@@ -69,21 +68,19 @@ public class SECURITY_ATTRIBUTES extends Struct<SECURITY_ATTRIBUTES> implements 
      * <p>The created instance holds a strong reference to the container object.</p>
      */
     public SECURITY_ATTRIBUTES(ByteBuffer container) {
-        super(memAddress(container), __checkContainer(container, SIZEOF));
+        __checkContainer(container, SIZEOF);
+        super(memAddress(container), container);
     }
 
     @Override
     public int sizeof() { return SIZEOF; }
 
     /** @return the value of the {@code nLength} field. */
-    @NativeType("DWORD")
-    public int nLength() { return nnLength(address()); }
+    public @NativeType("DWORD") int nLength() { return nnLength(address()); }
     /** @return the value of the {@code lpSecurityDescriptor} field. */
-    @NativeType("LPVOID")
-    public long lpSecurityDescriptor() { return nlpSecurityDescriptor(address()); }
+    public @NativeType("LPVOID") long lpSecurityDescriptor() { return nlpSecurityDescriptor(address()); }
     /** @return the value of the {@code bInheritHandle} field. */
-    @NativeType("BOOL")
-    public boolean bInheritHandle() { return nbInheritHandle(address()) != 0; }
+    public @NativeType("BOOL") boolean bInheritHandle() { return nbInheritHandle(address()) != 0; }
 
     /** Sets the specified value to the {@code nLength} field. */
     public SECURITY_ATTRIBUTES nLength(@NativeType("DWORD") int value) { nnLength(address(), value); return this; }
@@ -101,7 +98,6 @@ public class SECURITY_ATTRIBUTES extends Struct<SECURITY_ATTRIBUTES> implements 
         nLength(nLength);
         lpSecurityDescriptor(lpSecurityDescriptor);
         bInheritHandle(bInheritHandle);
-
         return this;
     }
 
@@ -131,7 +127,7 @@ public class SECURITY_ATTRIBUTES extends Struct<SECURITY_ATTRIBUTES> implements 
 
     /** Returns a new {@code SECURITY_ATTRIBUTES} instance allocated with {@link BufferUtils}. */
     public static SECURITY_ATTRIBUTES create() {
-        ByteBuffer container = BufferUtils.createByteBuffer(SIZEOF);
+        var container = BufferUtils.createByteBuffer(SIZEOF);
         return new SECURITY_ATTRIBUTES(memAddress(container), container);
     }
 
@@ -169,7 +165,7 @@ public class SECURITY_ATTRIBUTES extends Struct<SECURITY_ATTRIBUTES> implements 
      * @param capacity the buffer capacity
      */
     public static SECURITY_ATTRIBUTES.Buffer create(int capacity) {
-        ByteBuffer container = __create(capacity, SIZEOF);
+        var container = __create(capacity, SIZEOF);
         return new Buffer(memAddress(container), container, -1, 0, capacity, capacity);
     }
 
@@ -228,11 +224,11 @@ public class SECURITY_ATTRIBUTES extends Struct<SECURITY_ATTRIBUTES> implements 
 
     // -----------------------------------
 
-    /** Unsafe version of {@link #nLength}. */
+    /** Unsafe version of {@link #nLength() nLength}. */
     public static int nnLength(long struct) { return memGetInt(struct + SECURITY_ATTRIBUTES.NLENGTH); }
-    /** Unsafe version of {@link #lpSecurityDescriptor}. */
+    /** Unsafe version of {@link #lpSecurityDescriptor() lpSecurityDescriptor}. */
     public static long nlpSecurityDescriptor(long struct) { return memGetAddress(struct + SECURITY_ATTRIBUTES.LPSECURITYDESCRIPTOR); }
-    /** Unsafe version of {@link #bInheritHandle}. */
+    /** Unsafe version of {@link #bInheritHandle() bInheritHandle}. */
     public static int nbInheritHandle(long struct) { return memGetInt(struct + SECURITY_ATTRIBUTES.BINHERITHANDLE); }
 
     /** Unsafe version of {@link #nLength(int) nLength}. */
@@ -295,14 +291,11 @@ public class SECURITY_ATTRIBUTES extends Struct<SECURITY_ATTRIBUTES> implements 
         }
 
         /** @return the value of the {@code nLength} field. */
-        @NativeType("DWORD")
-        public int nLength() { return SECURITY_ATTRIBUTES.nnLength(address()); }
+        public @NativeType("DWORD") int nLength() { return SECURITY_ATTRIBUTES.nnLength(address()); }
         /** @return the value of the {@code lpSecurityDescriptor} field. */
-        @NativeType("LPVOID")
-        public long lpSecurityDescriptor() { return SECURITY_ATTRIBUTES.nlpSecurityDescriptor(address()); }
+        public @NativeType("LPVOID") long lpSecurityDescriptor() { return SECURITY_ATTRIBUTES.nlpSecurityDescriptor(address()); }
         /** @return the value of the {@code bInheritHandle} field. */
-        @NativeType("BOOL")
-        public boolean bInheritHandle() { return SECURITY_ATTRIBUTES.nbInheritHandle(address()) != 0; }
+        public @NativeType("BOOL") boolean bInheritHandle() { return SECURITY_ATTRIBUTES.nbInheritHandle(address()) != 0; }
 
         /** Sets the specified value to the {@code nLength} field. */
         public SECURITY_ATTRIBUTES.Buffer nLength(@NativeType("DWORD") int value) { SECURITY_ATTRIBUTES.nnLength(address(), value); return this; }

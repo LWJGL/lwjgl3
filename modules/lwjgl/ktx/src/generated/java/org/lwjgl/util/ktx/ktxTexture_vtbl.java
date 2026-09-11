@@ -65,7 +65,7 @@ public class ktxTexture_vtbl extends Struct<ktxTexture_vtbl> {
         WRITETOSTREAM;
 
     static {
-        Layout layout = __struct(
+        var layout = __struct(
             __member(POINTER_SIZE),
             __member(POINTER_SIZE),
             __member(POINTER_SIZE),
@@ -123,63 +123,47 @@ public class ktxTexture_vtbl extends Struct<ktxTexture_vtbl> {
      * <p>The created instance holds a strong reference to the container object.</p>
      */
     public ktxTexture_vtbl(ByteBuffer container) {
-        super(memAddress(container), __checkContainer(container, SIZEOF));
+        __checkContainer(container, SIZEOF);
+        super(memAddress(container), container);
     }
 
     @Override
     public int sizeof() { return SIZEOF; }
 
     /** @return the value of the {@code Destroy} field. */
-    @NativeType("PFNKTEXDESTROY")
-    public long Destroy() { return nDestroy(address()); }
+    public @NativeType("PFNKTEXDESTROY") long Destroy() { return nDestroy(address()); }
     /** @return the value of the {@code GetImageOffset} field. */
-    @NativeType("PFNKTEXGETIMAGEOFFSET")
-    public long GetImageOffset() { return nGetImageOffset(address()); }
+    public @NativeType("PFNKTEXGETIMAGEOFFSET") long GetImageOffset() { return nGetImageOffset(address()); }
     /** @return the value of the {@code GetDataSizeUncompressed} field. */
-    @NativeType("PFNKTEXGETDATASIZEUNCOMPRESSED")
-    public long GetDataSizeUncompressed() { return nGetDataSizeUncompressed(address()); }
+    public @NativeType("PFNKTEXGETDATASIZEUNCOMPRESSED") long GetDataSizeUncompressed() { return nGetDataSizeUncompressed(address()); }
     /** @return the value of the {@code GetImageSize} field. */
-    @NativeType("PFNKTEXGETIMAGESIZE")
-    public long GetImageSize() { return nGetImageSize(address()); }
+    public @NativeType("PFNKTEXGETIMAGESIZE") long GetImageSize() { return nGetImageSize(address()); }
     /** @return the value of the {@code GetLevelSize} field. */
-    @NativeType("PFNKTEXGETLEVELSIZE")
-    public long GetLevelSize() { return nGetLevelSize(address()); }
+    public @NativeType("PFNKTEXGETLEVELSIZE") long GetLevelSize() { return nGetLevelSize(address()); }
     /** @return the value of the {@code IterateLevels} field. */
-    @NativeType("PFNKTEXITERATELEVELS")
-    public long IterateLevels() { return nIterateLevels(address()); }
+    public @NativeType("PFNKTEXITERATELEVELS") long IterateLevels() { return nIterateLevels(address()); }
     /** @return the value of the {@code IterateLoadLevelFaces} field. */
-    @NativeType("PFNKTEXITERATELOADLEVELFACES")
-    public long IterateLoadLevelFaces() { return nIterateLoadLevelFaces(address()); }
+    public @NativeType("PFNKTEXITERATELOADLEVELFACES") long IterateLoadLevelFaces() { return nIterateLoadLevelFaces(address()); }
     /** @return the value of the {@code NeedsTranscoding} field. */
-    @NativeType("PFNKTEXNEEDSTRANSCODING")
-    public long NeedsTranscoding() { return nNeedsTranscoding(address()); }
+    public @NativeType("PFNKTEXNEEDSTRANSCODING") long NeedsTranscoding() { return nNeedsTranscoding(address()); }
     /** @return the value of the {@code IsTranscodable} field. */
-    @NativeType("PFNKTEXISTRANSCODABLE")
-    public long IsTranscodable() { return nIsTranscodable(address()); }
+    public @NativeType("PFNKTEXISTRANSCODABLE") long IsTranscodable() { return nIsTranscodable(address()); }
     /** @return the value of the {@code IsHDR} field. */
-    @NativeType("PFNKTEXISHDR")
-    public long IsHDR() { return nIsHDR(address()); }
+    public @NativeType("PFNKTEXISHDR") long IsHDR() { return nIsHDR(address()); }
     /** @return the value of the {@code LoadImageData} field. */
-    @NativeType("PFNKTEXLOADIMAGEDATA")
-    public long LoadImageData() { return nLoadImageData(address()); }
+    public @NativeType("PFNKTEXLOADIMAGEDATA") long LoadImageData() { return nLoadImageData(address()); }
     /** @return the value of the {@code SetImageFromMemory} field. */
-    @NativeType("PFNKTEXSETIMAGEFROMMEMORY")
-    public long SetImageFromMemory() { return nSetImageFromMemory(address()); }
+    public @NativeType("PFNKTEXSETIMAGEFROMMEMORY") long SetImageFromMemory() { return nSetImageFromMemory(address()); }
     /** @return the value of the {@code SetImageFromStdioStream} field. */
-    @NativeType("PFNKTEXSETIMAGEFROMSTDIOSTREAM")
-    public long SetImageFromStdioStream() { return nSetImageFromStdioStream(address()); }
+    public @NativeType("PFNKTEXSETIMAGEFROMSTDIOSTREAM") long SetImageFromStdioStream() { return nSetImageFromStdioStream(address()); }
     /** @return the value of the {@code WriteToStdioStream} field. */
-    @NativeType("PFNKTEXWRITETOSTDIOSTREAM")
-    public long WriteToStdioStream() { return nWriteToStdioStream(address()); }
+    public @NativeType("PFNKTEXWRITETOSTDIOSTREAM") long WriteToStdioStream() { return nWriteToStdioStream(address()); }
     /** @return the value of the {@code WriteToNamedFile} field. */
-    @NativeType("PFNKTEXWRITETONAMEDFILE")
-    public long WriteToNamedFile() { return nWriteToNamedFile(address()); }
+    public @NativeType("PFNKTEXWRITETONAMEDFILE") long WriteToNamedFile() { return nWriteToNamedFile(address()); }
     /** @return the value of the {@code WriteToMemory} field. */
-    @NativeType("PFNKTEXWRITETOMEMORY")
-    public long WriteToMemory() { return nWriteToMemory(address()); }
+    public @NativeType("PFNKTEXWRITETOMEMORY") long WriteToMemory() { return nWriteToMemory(address()); }
     /** @return the value of the {@code WriteToStream} field. */
-    @NativeType("PFNKTEXWRITETOSTREAM")
-    public long WriteToStream() { return nWriteToStream(address()); }
+    public @NativeType("PFNKTEXWRITETOSTREAM") long WriteToStream() { return nWriteToStream(address()); }
 
     // -----------------------------------
 
@@ -210,39 +194,39 @@ public class ktxTexture_vtbl extends Struct<ktxTexture_vtbl> {
 
     // -----------------------------------
 
-    /** Unsafe version of {@link #Destroy}. */
+    /** Unsafe version of {@link #Destroy() Destroy}. */
     public static long nDestroy(long struct) { return memGetAddress(struct + ktxTexture_vtbl.DESTROY); }
-    /** Unsafe version of {@link #GetImageOffset}. */
+    /** Unsafe version of {@link #GetImageOffset() GetImageOffset}. */
     public static long nGetImageOffset(long struct) { return memGetAddress(struct + ktxTexture_vtbl.GETIMAGEOFFSET); }
-    /** Unsafe version of {@link #GetDataSizeUncompressed}. */
+    /** Unsafe version of {@link #GetDataSizeUncompressed() GetDataSizeUncompressed}. */
     public static long nGetDataSizeUncompressed(long struct) { return memGetAddress(struct + ktxTexture_vtbl.GETDATASIZEUNCOMPRESSED); }
-    /** Unsafe version of {@link #GetImageSize}. */
+    /** Unsafe version of {@link #GetImageSize() GetImageSize}. */
     public static long nGetImageSize(long struct) { return memGetAddress(struct + ktxTexture_vtbl.GETIMAGESIZE); }
-    /** Unsafe version of {@link #GetLevelSize}. */
+    /** Unsafe version of {@link #GetLevelSize() GetLevelSize}. */
     public static long nGetLevelSize(long struct) { return memGetAddress(struct + ktxTexture_vtbl.GETLEVELSIZE); }
-    /** Unsafe version of {@link #IterateLevels}. */
+    /** Unsafe version of {@link #IterateLevels() IterateLevels}. */
     public static long nIterateLevels(long struct) { return memGetAddress(struct + ktxTexture_vtbl.ITERATELEVELS); }
-    /** Unsafe version of {@link #IterateLoadLevelFaces}. */
+    /** Unsafe version of {@link #IterateLoadLevelFaces() IterateLoadLevelFaces}. */
     public static long nIterateLoadLevelFaces(long struct) { return memGetAddress(struct + ktxTexture_vtbl.ITERATELOADLEVELFACES); }
-    /** Unsafe version of {@link #NeedsTranscoding}. */
+    /** Unsafe version of {@link #NeedsTranscoding() NeedsTranscoding}. */
     public static long nNeedsTranscoding(long struct) { return memGetAddress(struct + ktxTexture_vtbl.NEEDSTRANSCODING); }
-    /** Unsafe version of {@link #IsTranscodable}. */
+    /** Unsafe version of {@link #IsTranscodable() IsTranscodable}. */
     public static long nIsTranscodable(long struct) { return memGetAddress(struct + ktxTexture_vtbl.ISTRANSCODABLE); }
-    /** Unsafe version of {@link #IsHDR}. */
+    /** Unsafe version of {@link #IsHDR() IsHDR}. */
     public static long nIsHDR(long struct) { return memGetAddress(struct + ktxTexture_vtbl.ISHDR); }
-    /** Unsafe version of {@link #LoadImageData}. */
+    /** Unsafe version of {@link #LoadImageData() LoadImageData}. */
     public static long nLoadImageData(long struct) { return memGetAddress(struct + ktxTexture_vtbl.LOADIMAGEDATA); }
-    /** Unsafe version of {@link #SetImageFromMemory}. */
+    /** Unsafe version of {@link #SetImageFromMemory() SetImageFromMemory}. */
     public static long nSetImageFromMemory(long struct) { return memGetAddress(struct + ktxTexture_vtbl.SETIMAGEFROMMEMORY); }
-    /** Unsafe version of {@link #SetImageFromStdioStream}. */
+    /** Unsafe version of {@link #SetImageFromStdioStream() SetImageFromStdioStream}. */
     public static long nSetImageFromStdioStream(long struct) { return memGetAddress(struct + ktxTexture_vtbl.SETIMAGEFROMSTDIOSTREAM); }
-    /** Unsafe version of {@link #WriteToStdioStream}. */
+    /** Unsafe version of {@link #WriteToStdioStream() WriteToStdioStream}. */
     public static long nWriteToStdioStream(long struct) { return memGetAddress(struct + ktxTexture_vtbl.WRITETOSTDIOSTREAM); }
-    /** Unsafe version of {@link #WriteToNamedFile}. */
+    /** Unsafe version of {@link #WriteToNamedFile() WriteToNamedFile}. */
     public static long nWriteToNamedFile(long struct) { return memGetAddress(struct + ktxTexture_vtbl.WRITETONAMEDFILE); }
-    /** Unsafe version of {@link #WriteToMemory}. */
+    /** Unsafe version of {@link #WriteToMemory() WriteToMemory}. */
     public static long nWriteToMemory(long struct) { return memGetAddress(struct + ktxTexture_vtbl.WRITETOMEMORY); }
-    /** Unsafe version of {@link #WriteToStream}. */
+    /** Unsafe version of {@link #WriteToStream() WriteToStream}. */
     public static long nWriteToStream(long struct) { return memGetAddress(struct + ktxTexture_vtbl.WRITETOSTREAM); }
 
     // -----------------------------------
@@ -289,56 +273,39 @@ public class ktxTexture_vtbl extends Struct<ktxTexture_vtbl> {
         }
 
         /** @return the value of the {@code Destroy} field. */
-        @NativeType("PFNKTEXDESTROY")
-        public long Destroy() { return ktxTexture_vtbl.nDestroy(address()); }
+        public @NativeType("PFNKTEXDESTROY") long Destroy() { return ktxTexture_vtbl.nDestroy(address()); }
         /** @return the value of the {@code GetImageOffset} field. */
-        @NativeType("PFNKTEXGETIMAGEOFFSET")
-        public long GetImageOffset() { return ktxTexture_vtbl.nGetImageOffset(address()); }
+        public @NativeType("PFNKTEXGETIMAGEOFFSET") long GetImageOffset() { return ktxTexture_vtbl.nGetImageOffset(address()); }
         /** @return the value of the {@code GetDataSizeUncompressed} field. */
-        @NativeType("PFNKTEXGETDATASIZEUNCOMPRESSED")
-        public long GetDataSizeUncompressed() { return ktxTexture_vtbl.nGetDataSizeUncompressed(address()); }
+        public @NativeType("PFNKTEXGETDATASIZEUNCOMPRESSED") long GetDataSizeUncompressed() { return ktxTexture_vtbl.nGetDataSizeUncompressed(address()); }
         /** @return the value of the {@code GetImageSize} field. */
-        @NativeType("PFNKTEXGETIMAGESIZE")
-        public long GetImageSize() { return ktxTexture_vtbl.nGetImageSize(address()); }
+        public @NativeType("PFNKTEXGETIMAGESIZE") long GetImageSize() { return ktxTexture_vtbl.nGetImageSize(address()); }
         /** @return the value of the {@code GetLevelSize} field. */
-        @NativeType("PFNKTEXGETLEVELSIZE")
-        public long GetLevelSize() { return ktxTexture_vtbl.nGetLevelSize(address()); }
+        public @NativeType("PFNKTEXGETLEVELSIZE") long GetLevelSize() { return ktxTexture_vtbl.nGetLevelSize(address()); }
         /** @return the value of the {@code IterateLevels} field. */
-        @NativeType("PFNKTEXITERATELEVELS")
-        public long IterateLevels() { return ktxTexture_vtbl.nIterateLevels(address()); }
+        public @NativeType("PFNKTEXITERATELEVELS") long IterateLevels() { return ktxTexture_vtbl.nIterateLevels(address()); }
         /** @return the value of the {@code IterateLoadLevelFaces} field. */
-        @NativeType("PFNKTEXITERATELOADLEVELFACES")
-        public long IterateLoadLevelFaces() { return ktxTexture_vtbl.nIterateLoadLevelFaces(address()); }
+        public @NativeType("PFNKTEXITERATELOADLEVELFACES") long IterateLoadLevelFaces() { return ktxTexture_vtbl.nIterateLoadLevelFaces(address()); }
         /** @return the value of the {@code NeedsTranscoding} field. */
-        @NativeType("PFNKTEXNEEDSTRANSCODING")
-        public long NeedsTranscoding() { return ktxTexture_vtbl.nNeedsTranscoding(address()); }
+        public @NativeType("PFNKTEXNEEDSTRANSCODING") long NeedsTranscoding() { return ktxTexture_vtbl.nNeedsTranscoding(address()); }
         /** @return the value of the {@code IsTranscodable} field. */
-        @NativeType("PFNKTEXISTRANSCODABLE")
-        public long IsTranscodable() { return ktxTexture_vtbl.nIsTranscodable(address()); }
+        public @NativeType("PFNKTEXISTRANSCODABLE") long IsTranscodable() { return ktxTexture_vtbl.nIsTranscodable(address()); }
         /** @return the value of the {@code IsHDR} field. */
-        @NativeType("PFNKTEXISHDR")
-        public long IsHDR() { return ktxTexture_vtbl.nIsHDR(address()); }
+        public @NativeType("PFNKTEXISHDR") long IsHDR() { return ktxTexture_vtbl.nIsHDR(address()); }
         /** @return the value of the {@code LoadImageData} field. */
-        @NativeType("PFNKTEXLOADIMAGEDATA")
-        public long LoadImageData() { return ktxTexture_vtbl.nLoadImageData(address()); }
+        public @NativeType("PFNKTEXLOADIMAGEDATA") long LoadImageData() { return ktxTexture_vtbl.nLoadImageData(address()); }
         /** @return the value of the {@code SetImageFromMemory} field. */
-        @NativeType("PFNKTEXSETIMAGEFROMMEMORY")
-        public long SetImageFromMemory() { return ktxTexture_vtbl.nSetImageFromMemory(address()); }
+        public @NativeType("PFNKTEXSETIMAGEFROMMEMORY") long SetImageFromMemory() { return ktxTexture_vtbl.nSetImageFromMemory(address()); }
         /** @return the value of the {@code SetImageFromStdioStream} field. */
-        @NativeType("PFNKTEXSETIMAGEFROMSTDIOSTREAM")
-        public long SetImageFromStdioStream() { return ktxTexture_vtbl.nSetImageFromStdioStream(address()); }
+        public @NativeType("PFNKTEXSETIMAGEFROMSTDIOSTREAM") long SetImageFromStdioStream() { return ktxTexture_vtbl.nSetImageFromStdioStream(address()); }
         /** @return the value of the {@code WriteToStdioStream} field. */
-        @NativeType("PFNKTEXWRITETOSTDIOSTREAM")
-        public long WriteToStdioStream() { return ktxTexture_vtbl.nWriteToStdioStream(address()); }
+        public @NativeType("PFNKTEXWRITETOSTDIOSTREAM") long WriteToStdioStream() { return ktxTexture_vtbl.nWriteToStdioStream(address()); }
         /** @return the value of the {@code WriteToNamedFile} field. */
-        @NativeType("PFNKTEXWRITETONAMEDFILE")
-        public long WriteToNamedFile() { return ktxTexture_vtbl.nWriteToNamedFile(address()); }
+        public @NativeType("PFNKTEXWRITETONAMEDFILE") long WriteToNamedFile() { return ktxTexture_vtbl.nWriteToNamedFile(address()); }
         /** @return the value of the {@code WriteToMemory} field. */
-        @NativeType("PFNKTEXWRITETOMEMORY")
-        public long WriteToMemory() { return ktxTexture_vtbl.nWriteToMemory(address()); }
+        public @NativeType("PFNKTEXWRITETOMEMORY") long WriteToMemory() { return ktxTexture_vtbl.nWriteToMemory(address()); }
         /** @return the value of the {@code WriteToStream} field. */
-        @NativeType("PFNKTEXWRITETOSTREAM")
-        public long WriteToStream() { return ktxTexture_vtbl.nWriteToStream(address()); }
+        public @NativeType("PFNKTEXWRITETOSTREAM") long WriteToStream() { return ktxTexture_vtbl.nWriteToStream(address()); }
 
     }
 

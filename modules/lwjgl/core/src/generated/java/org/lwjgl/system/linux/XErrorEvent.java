@@ -14,7 +14,6 @@ import org.lwjgl.system.*;
 
 import static org.lwjgl.system.Checks.*;
 import static org.lwjgl.system.MemoryUtil.*;
-import static org.lwjgl.system.MemoryStack.*;
 
 /**
  * <pre>{@code
@@ -47,7 +46,7 @@ public class XErrorEvent extends Struct<XErrorEvent> implements NativeResource {
         MINOR_CODE;
 
     static {
-        Layout layout = __struct(
+        var layout = __struct(
             __member(4),
             __member(POINTER_SIZE),
             __member(CLONG_SIZE),
@@ -85,7 +84,8 @@ public class XErrorEvent extends Struct<XErrorEvent> implements NativeResource {
      * <p>The created instance holds a strong reference to the container object.</p>
      */
     public XErrorEvent(ByteBuffer container) {
-        super(memAddress(container), __checkContainer(container, SIZEOF));
+        __checkContainer(container, SIZEOF);
+        super(memAddress(container), container);
     }
 
     @Override
@@ -94,23 +94,17 @@ public class XErrorEvent extends Struct<XErrorEvent> implements NativeResource {
     /** @return the value of the {@code type} field. */
     public int type() { return ntype(address()); }
     /** @return the value of the {@code display} field. */
-    @NativeType("Display *")
-    public long display() { return ndisplay(address()); }
+    public @NativeType("Display *") long display() { return ndisplay(address()); }
     /** @return the value of the {@code resourceid} field. */
-    @NativeType("XID")
-    public long resourceid() { return nresourceid(address()); }
+    public @NativeType("XID") long resourceid() { return nresourceid(address()); }
     /** @return the value of the {@code serial} field. */
-    @NativeType("unsigned long")
-    public long serial() { return nserial(address()); }
+    public @NativeType("unsigned long") long serial() { return nserial(address()); }
     /** @return the value of the {@code error_code} field. */
-    @NativeType("unsigned char")
-    public byte error_code() { return nerror_code(address()); }
+    public @NativeType("unsigned char") byte error_code() { return nerror_code(address()); }
     /** @return the value of the {@code request_code} field. */
-    @NativeType("unsigned char")
-    public byte request_code() { return nrequest_code(address()); }
+    public @NativeType("unsigned char") byte request_code() { return nrequest_code(address()); }
     /** @return the value of the {@code minor_code} field. */
-    @NativeType("unsigned char")
-    public byte minor_code() { return nminor_code(address()); }
+    public @NativeType("unsigned char") byte minor_code() { return nminor_code(address()); }
 
     /** Sets the specified value to the {@code type} field. */
     public XErrorEvent type(int value) { ntype(address(), value); return this; }
@@ -144,7 +138,6 @@ public class XErrorEvent extends Struct<XErrorEvent> implements NativeResource {
         error_code(error_code);
         request_code(request_code);
         minor_code(minor_code);
-
         return this;
     }
 
@@ -174,7 +167,7 @@ public class XErrorEvent extends Struct<XErrorEvent> implements NativeResource {
 
     /** Returns a new {@code XErrorEvent} instance allocated with {@link BufferUtils}. */
     public static XErrorEvent create() {
-        ByteBuffer container = BufferUtils.createByteBuffer(SIZEOF);
+        var container = BufferUtils.createByteBuffer(SIZEOF);
         return new XErrorEvent(memAddress(container), container);
     }
 
@@ -212,7 +205,7 @@ public class XErrorEvent extends Struct<XErrorEvent> implements NativeResource {
      * @param capacity the buffer capacity
      */
     public static XErrorEvent.Buffer create(int capacity) {
-        ByteBuffer container = __create(capacity, SIZEOF);
+        var container = __create(capacity, SIZEOF);
         return new Buffer(memAddress(container), container, -1, 0, capacity, capacity);
     }
 
@@ -271,19 +264,19 @@ public class XErrorEvent extends Struct<XErrorEvent> implements NativeResource {
 
     // -----------------------------------
 
-    /** Unsafe version of {@link #type}. */
+    /** Unsafe version of {@link #type() type}. */
     public static int ntype(long struct) { return memGetInt(struct + XErrorEvent.TYPE); }
-    /** Unsafe version of {@link #display}. */
+    /** Unsafe version of {@link #display() display}. */
     public static long ndisplay(long struct) { return memGetAddress(struct + XErrorEvent.DISPLAY); }
-    /** Unsafe version of {@link #resourceid}. */
-    public static long nresourceid(long struct) { return memGetCLong(struct + XErrorEvent.RESOURCEID); }
-    /** Unsafe version of {@link #serial}. */
-    public static long nserial(long struct) { return memGetCLong(struct + XErrorEvent.SERIAL); }
-    /** Unsafe version of {@link #error_code}. */
+    /** Unsafe version of {@link #resourceid() resourceid}. */
+    public static long nresourceid(long struct) { return memGetCULong(struct + XErrorEvent.RESOURCEID); }
+    /** Unsafe version of {@link #serial() serial}. */
+    public static long nserial(long struct) { return memGetCULong(struct + XErrorEvent.SERIAL); }
+    /** Unsafe version of {@link #error_code() error_code}. */
     public static byte nerror_code(long struct) { return memGetByte(struct + XErrorEvent.ERROR_CODE); }
-    /** Unsafe version of {@link #request_code}. */
+    /** Unsafe version of {@link #request_code() request_code}. */
     public static byte nrequest_code(long struct) { return memGetByte(struct + XErrorEvent.REQUEST_CODE); }
-    /** Unsafe version of {@link #minor_code}. */
+    /** Unsafe version of {@link #minor_code() minor_code}. */
     public static byte nminor_code(long struct) { return memGetByte(struct + XErrorEvent.MINOR_CODE); }
 
     /** Unsafe version of {@link #type(int) type}. */
@@ -356,23 +349,17 @@ public class XErrorEvent extends Struct<XErrorEvent> implements NativeResource {
         /** @return the value of the {@code type} field. */
         public int type() { return XErrorEvent.ntype(address()); }
         /** @return the value of the {@code display} field. */
-        @NativeType("Display *")
-        public long display() { return XErrorEvent.ndisplay(address()); }
+        public @NativeType("Display *") long display() { return XErrorEvent.ndisplay(address()); }
         /** @return the value of the {@code resourceid} field. */
-        @NativeType("XID")
-        public long resourceid() { return XErrorEvent.nresourceid(address()); }
+        public @NativeType("XID") long resourceid() { return XErrorEvent.nresourceid(address()); }
         /** @return the value of the {@code serial} field. */
-        @NativeType("unsigned long")
-        public long serial() { return XErrorEvent.nserial(address()); }
+        public @NativeType("unsigned long") long serial() { return XErrorEvent.nserial(address()); }
         /** @return the value of the {@code error_code} field. */
-        @NativeType("unsigned char")
-        public byte error_code() { return XErrorEvent.nerror_code(address()); }
+        public @NativeType("unsigned char") byte error_code() { return XErrorEvent.nerror_code(address()); }
         /** @return the value of the {@code request_code} field. */
-        @NativeType("unsigned char")
-        public byte request_code() { return XErrorEvent.nrequest_code(address()); }
+        public @NativeType("unsigned char") byte request_code() { return XErrorEvent.nrequest_code(address()); }
         /** @return the value of the {@code minor_code} field. */
-        @NativeType("unsigned char")
-        public byte minor_code() { return XErrorEvent.nminor_code(address()); }
+        public @NativeType("unsigned char") byte minor_code() { return XErrorEvent.nminor_code(address()); }
 
         /** Sets the specified value to the {@code type} field. */
         public XErrorEvent.Buffer type(int value) { XErrorEvent.ntype(address(), value); return this; }

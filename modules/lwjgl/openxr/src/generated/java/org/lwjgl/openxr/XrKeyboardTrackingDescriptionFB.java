@@ -12,10 +12,8 @@ import java.nio.*;
 import org.lwjgl.*;
 import org.lwjgl.system.*;
 
-import static org.lwjgl.system.MemoryUtil.*;
-import static org.lwjgl.system.MemoryStack.*;
-
 import static org.lwjgl.openxr.FBKeyboardTracking.*;
+import static org.lwjgl.system.MemoryUtil.*;
 
 /**
  * <pre><code>
@@ -44,7 +42,7 @@ public class XrKeyboardTrackingDescriptionFB extends Struct<XrKeyboardTrackingDe
     static {
         XrVector3f.createSafe(NULL);
 
-        Layout layout = __struct(
+        var layout = __struct(
             __member(8),
             __member(XrVector3f.SIZEOF, XrVector3f.ALIGNOF),
             __member(8),
@@ -76,26 +74,23 @@ public class XrKeyboardTrackingDescriptionFB extends Struct<XrKeyboardTrackingDe
      * <p>The created instance holds a strong reference to the container object.</p>
      */
     public XrKeyboardTrackingDescriptionFB(ByteBuffer container) {
-        super(memAddress(container), __checkContainer(container, SIZEOF));
+        __checkContainer(container, SIZEOF);
+        super(memAddress(container), container);
     }
 
     @Override
     public int sizeof() { return SIZEOF; }
 
     /** @return the value of the {@code trackedKeyboardId} field. */
-    @NativeType("uint64_t")
-    public long trackedKeyboardId() { return ntrackedKeyboardId(address()); }
+    public @NativeType("uint64_t") long trackedKeyboardId() { return ntrackedKeyboardId(address()); }
     /** @return a {@link XrVector3f} view of the {@code size} field. */
     public XrVector3f size() { return nsize(address()); }
     /** @return the value of the {@code flags} field. */
-    @NativeType("XrKeyboardTrackingFlagsFB")
-    public long flags() { return nflags(address()); }
+    public @NativeType("XrKeyboardTrackingFlagsFB") long flags() { return nflags(address()); }
     /** @return a {@link ByteBuffer} view of the {@code name} field. */
-    @NativeType("char[XR_MAX_KEYBOARD_TRACKING_NAME_SIZE_FB]")
-    public ByteBuffer name() { return nname(address()); }
+    public @NativeType("char[XR_MAX_KEYBOARD_TRACKING_NAME_SIZE_FB]") ByteBuffer name() { return nname(address()); }
     /** @return the null-terminated string stored in the {@code name} field. */
-    @NativeType("char[XR_MAX_KEYBOARD_TRACKING_NAME_SIZE_FB]")
-    public String nameString() { return nnameString(address()); }
+    public @NativeType("char[XR_MAX_KEYBOARD_TRACKING_NAME_SIZE_FB]") String nameString() { return nnameString(address()); }
 
     // -----------------------------------
 
@@ -111,7 +106,7 @@ public class XrKeyboardTrackingDescriptionFB extends Struct<XrKeyboardTrackingDe
 
     /** Returns a new {@code XrKeyboardTrackingDescriptionFB} instance allocated with {@link BufferUtils}. */
     public static XrKeyboardTrackingDescriptionFB create() {
-        ByteBuffer container = BufferUtils.createByteBuffer(SIZEOF);
+        var container = BufferUtils.createByteBuffer(SIZEOF);
         return new XrKeyboardTrackingDescriptionFB(memAddress(container), container);
     }
 
@@ -149,7 +144,7 @@ public class XrKeyboardTrackingDescriptionFB extends Struct<XrKeyboardTrackingDe
      * @param capacity the buffer capacity
      */
     public static XrKeyboardTrackingDescriptionFB.Buffer create(int capacity) {
-        ByteBuffer container = __create(capacity, SIZEOF);
+        var container = __create(capacity, SIZEOF);
         return new Buffer(memAddress(container), container, -1, 0, capacity, capacity);
     }
 
@@ -208,15 +203,15 @@ public class XrKeyboardTrackingDescriptionFB extends Struct<XrKeyboardTrackingDe
 
     // -----------------------------------
 
-    /** Unsafe version of {@link #trackedKeyboardId}. */
+    /** Unsafe version of {@link #trackedKeyboardId() trackedKeyboardId}. */
     public static long ntrackedKeyboardId(long struct) { return memGetLong(struct + XrKeyboardTrackingDescriptionFB.TRACKEDKEYBOARDID); }
-    /** Unsafe version of {@link #size}. */
+    /** Unsafe version of {@link #size() size}. */
     public static XrVector3f nsize(long struct) { return XrVector3f.create(struct + XrKeyboardTrackingDescriptionFB.SIZE); }
-    /** Unsafe version of {@link #flags}. */
+    /** Unsafe version of {@link #flags() flags}. */
     public static long nflags(long struct) { return memGetLong(struct + XrKeyboardTrackingDescriptionFB.FLAGS); }
-    /** Unsafe version of {@link #name}. */
+    /** Unsafe version of {@link #name() name}. */
     public static ByteBuffer nname(long struct) { return memByteBuffer(struct + XrKeyboardTrackingDescriptionFB.NAME, XR_MAX_KEYBOARD_TRACKING_NAME_SIZE_FB); }
-    /** Unsafe version of {@link #nameString}. */
+    /** Unsafe version of {@link #nameString() nameString}. */
     public static String nnameString(long struct) { return memUTF8(struct + XrKeyboardTrackingDescriptionFB.NAME); }
 
     // -----------------------------------
@@ -263,19 +258,15 @@ public class XrKeyboardTrackingDescriptionFB extends Struct<XrKeyboardTrackingDe
         }
 
         /** @return the value of the {@code trackedKeyboardId} field. */
-        @NativeType("uint64_t")
-        public long trackedKeyboardId() { return XrKeyboardTrackingDescriptionFB.ntrackedKeyboardId(address()); }
+        public @NativeType("uint64_t") long trackedKeyboardId() { return XrKeyboardTrackingDescriptionFB.ntrackedKeyboardId(address()); }
         /** @return a {@link XrVector3f} view of the {@code size} field. */
         public XrVector3f size() { return XrKeyboardTrackingDescriptionFB.nsize(address()); }
         /** @return the value of the {@code flags} field. */
-        @NativeType("XrKeyboardTrackingFlagsFB")
-        public long flags() { return XrKeyboardTrackingDescriptionFB.nflags(address()); }
+        public @NativeType("XrKeyboardTrackingFlagsFB") long flags() { return XrKeyboardTrackingDescriptionFB.nflags(address()); }
         /** @return a {@link ByteBuffer} view of the {@code name} field. */
-        @NativeType("char[XR_MAX_KEYBOARD_TRACKING_NAME_SIZE_FB]")
-        public ByteBuffer name() { return XrKeyboardTrackingDescriptionFB.nname(address()); }
+        public @NativeType("char[XR_MAX_KEYBOARD_TRACKING_NAME_SIZE_FB]") ByteBuffer name() { return XrKeyboardTrackingDescriptionFB.nname(address()); }
         /** @return the null-terminated string stored in the {@code name} field. */
-        @NativeType("char[XR_MAX_KEYBOARD_TRACKING_NAME_SIZE_FB]")
-        public String nameString() { return XrKeyboardTrackingDescriptionFB.nnameString(address()); }
+        public @NativeType("char[XR_MAX_KEYBOARD_TRACKING_NAME_SIZE_FB]") String nameString() { return XrKeyboardTrackingDescriptionFB.nnameString(address()); }
 
     }
 

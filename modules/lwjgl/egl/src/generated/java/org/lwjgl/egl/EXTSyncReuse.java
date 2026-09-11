@@ -7,15 +7,25 @@ package org.lwjgl.egl;
 
 import org.jspecify.annotations.*;
 
-import org.lwjgl.*;
+import java.lang.foreign.*;
 
+import org.lwjgl.*;
 import org.lwjgl.system.*;
+import org.lwjgl.system.ffm.*;
 
 import static org.lwjgl.system.Checks.*;
-import static org.lwjgl.system.JNI.*;
 import static org.lwjgl.system.MemoryUtil.*;
+import static org.lwjgl.system.ffm.FFM.*;
 
 public class EXTSyncReuse {
+
+    public static final Binding $ = ffmGenerate(Binding.class, EGL.LIBRARY_CONFIG);
+
+    @FFMFunctionAddress
+    @FFMPrefix("egl")
+    public interface Binding {
+        @FFMBooleanInt boolean UnsignalSyncEXT(MemorySegment __functionAddress, @FFMPointer long dpy, @FFMPointer long sync, @FFMNullable @FFMPointer long attrib_list);
+    }
 
     protected EXTSyncReuse() {
         throw new UnsupportedOperationException();
@@ -25,18 +35,12 @@ public class EXTSyncReuse {
 
     /** {@code EGLBoolean eglUnsignalSyncEXT(EGLDisplay dpy, EGLSync sync, EGLAttrib const * attrib_list)} */
     public static int neglUnsignalSyncEXT(long dpy, long sync, long attrib_list) {
-        long __functionAddress = EGL.getCapabilities().eglUnsignalSyncEXT;
-        if (CHECKS) {
-            check(__functionAddress);
-            check(dpy);
-            check(sync);
-        }
-        return callPPPI(dpy, sync, attrib_list, __functionAddress);
+        var __functionAddress = EGL.getCapabilities().eglUnsignalSyncEXT;
+        return $.UnsignalSyncEXT(__functionAddress, dpy, sync, attrib_list) ? 1 : 0;
     }
 
     /** {@code EGLBoolean eglUnsignalSyncEXT(EGLDisplay dpy, EGLSync sync, EGLAttrib const * attrib_list)} */
-    @NativeType("EGLBoolean")
-    public static boolean eglUnsignalSyncEXT(@NativeType("EGLDisplay") long dpy, @NativeType("EGLSync") long sync, @NativeType("EGLAttrib const *") @Nullable PointerBuffer attrib_list) {
+    public static @NativeType("EGLBoolean") boolean eglUnsignalSyncEXT(@NativeType("EGLDisplay") long dpy, @NativeType("EGLSync") long sync, @Nullable @NativeType("EGLAttrib const *") PointerBuffer attrib_list) {
         if (CHECKS) {
             checkNTSafe(attrib_list, EGL10.EGL_NONE);
         }

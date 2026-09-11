@@ -13,7 +13,6 @@ import org.lwjgl.*;
 import org.lwjgl.system.*;
 
 import static org.lwjgl.system.MemoryUtil.*;
-import static org.lwjgl.system.MemoryStack.*;
 
 /**
  * <pre><code>
@@ -48,7 +47,7 @@ public class VkSurfacePresentScalingCapabilitiesKHR extends Struct<VkSurfacePres
     static {
         VkExtent2D.createSafe(NULL);
 
-        Layout layout = __struct(
+        var layout = __struct(
             __member(4),
             __member(POINTER_SIZE),
             __member(4),
@@ -86,27 +85,23 @@ public class VkSurfacePresentScalingCapabilitiesKHR extends Struct<VkSurfacePres
      * <p>The created instance holds a strong reference to the container object.</p>
      */
     public VkSurfacePresentScalingCapabilitiesKHR(ByteBuffer container) {
-        super(memAddress(container), __checkContainer(container, SIZEOF));
+        __checkContainer(container, SIZEOF);
+        super(memAddress(container), container);
     }
 
     @Override
     public int sizeof() { return SIZEOF; }
 
     /** @return the value of the {@code sType} field. */
-    @NativeType("VkStructureType")
-    public int sType() { return nsType(address()); }
+    public @NativeType("VkStructureType") int sType() { return nsType(address()); }
     /** @return the value of the {@code pNext} field. */
-    @NativeType("void *")
-    public long pNext() { return npNext(address()); }
+    public @NativeType("void *") long pNext() { return npNext(address()); }
     /** @return the value of the {@code supportedPresentScaling} field. */
-    @NativeType("VkPresentScalingFlagsKHR")
-    public int supportedPresentScaling() { return nsupportedPresentScaling(address()); }
+    public @NativeType("VkPresentScalingFlagsKHR") int supportedPresentScaling() { return nsupportedPresentScaling(address()); }
     /** @return the value of the {@code supportedPresentGravityX} field. */
-    @NativeType("VkPresentGravityFlagsKHR")
-    public int supportedPresentGravityX() { return nsupportedPresentGravityX(address()); }
+    public @NativeType("VkPresentGravityFlagsKHR") int supportedPresentGravityX() { return nsupportedPresentGravityX(address()); }
     /** @return the value of the {@code supportedPresentGravityY} field. */
-    @NativeType("VkPresentGravityFlagsKHR")
-    public int supportedPresentGravityY() { return nsupportedPresentGravityY(address()); }
+    public @NativeType("VkPresentGravityFlagsKHR") int supportedPresentGravityY() { return nsupportedPresentGravityY(address()); }
     /** @return a {@link VkExtent2D} view of the {@code minScaledImageExtent} field. */
     public VkExtent2D minScaledImageExtent() { return nminScaledImageExtent(address()); }
     /** @return a {@link VkExtent2D} view of the {@code maxScaledImageExtent} field. */
@@ -150,7 +145,6 @@ public class VkSurfacePresentScalingCapabilitiesKHR extends Struct<VkSurfacePres
         supportedPresentGravityY(supportedPresentGravityY);
         minScaledImageExtent(minScaledImageExtent);
         maxScaledImageExtent(maxScaledImageExtent);
-
         return this;
     }
 
@@ -180,7 +174,7 @@ public class VkSurfacePresentScalingCapabilitiesKHR extends Struct<VkSurfacePres
 
     /** Returns a new {@code VkSurfacePresentScalingCapabilitiesKHR} instance allocated with {@link BufferUtils}. */
     public static VkSurfacePresentScalingCapabilitiesKHR create() {
-        ByteBuffer container = BufferUtils.createByteBuffer(SIZEOF);
+        var container = BufferUtils.createByteBuffer(SIZEOF);
         return new VkSurfacePresentScalingCapabilitiesKHR(memAddress(container), container);
     }
 
@@ -218,7 +212,7 @@ public class VkSurfacePresentScalingCapabilitiesKHR extends Struct<VkSurfacePres
      * @param capacity the buffer capacity
      */
     public static VkSurfacePresentScalingCapabilitiesKHR.Buffer create(int capacity) {
-        ByteBuffer container = __create(capacity, SIZEOF);
+        var container = __create(capacity, SIZEOF);
         return new Buffer(memAddress(container), container, -1, 0, capacity, capacity);
     }
 
@@ -277,19 +271,19 @@ public class VkSurfacePresentScalingCapabilitiesKHR extends Struct<VkSurfacePres
 
     // -----------------------------------
 
-    /** Unsafe version of {@link #sType}. */
+    /** Unsafe version of {@link #sType() sType}. */
     public static int nsType(long struct) { return memGetInt(struct + VkSurfacePresentScalingCapabilitiesKHR.STYPE); }
-    /** Unsafe version of {@link #pNext}. */
+    /** Unsafe version of {@link #pNext() pNext}. */
     public static long npNext(long struct) { return memGetAddress(struct + VkSurfacePresentScalingCapabilitiesKHR.PNEXT); }
-    /** Unsafe version of {@link #supportedPresentScaling}. */
+    /** Unsafe version of {@link #supportedPresentScaling() supportedPresentScaling}. */
     public static int nsupportedPresentScaling(long struct) { return memGetInt(struct + VkSurfacePresentScalingCapabilitiesKHR.SUPPORTEDPRESENTSCALING); }
-    /** Unsafe version of {@link #supportedPresentGravityX}. */
+    /** Unsafe version of {@link #supportedPresentGravityX() supportedPresentGravityX}. */
     public static int nsupportedPresentGravityX(long struct) { return memGetInt(struct + VkSurfacePresentScalingCapabilitiesKHR.SUPPORTEDPRESENTGRAVITYX); }
-    /** Unsafe version of {@link #supportedPresentGravityY}. */
+    /** Unsafe version of {@link #supportedPresentGravityY() supportedPresentGravityY}. */
     public static int nsupportedPresentGravityY(long struct) { return memGetInt(struct + VkSurfacePresentScalingCapabilitiesKHR.SUPPORTEDPRESENTGRAVITYY); }
-    /** Unsafe version of {@link #minScaledImageExtent}. */
+    /** Unsafe version of {@link #minScaledImageExtent() minScaledImageExtent}. */
     public static VkExtent2D nminScaledImageExtent(long struct) { return VkExtent2D.create(struct + VkSurfacePresentScalingCapabilitiesKHR.MINSCALEDIMAGEEXTENT); }
-    /** Unsafe version of {@link #maxScaledImageExtent}. */
+    /** Unsafe version of {@link #maxScaledImageExtent() maxScaledImageExtent}. */
     public static VkExtent2D nmaxScaledImageExtent(long struct) { return VkExtent2D.create(struct + VkSurfacePresentScalingCapabilitiesKHR.MAXSCALEDIMAGEEXTENT); }
 
     /** Unsafe version of {@link #sType(int) sType}. */
@@ -351,20 +345,15 @@ public class VkSurfacePresentScalingCapabilitiesKHR extends Struct<VkSurfacePres
         }
 
         /** @return the value of the {@code sType} field. */
-        @NativeType("VkStructureType")
-        public int sType() { return VkSurfacePresentScalingCapabilitiesKHR.nsType(address()); }
+        public @NativeType("VkStructureType") int sType() { return VkSurfacePresentScalingCapabilitiesKHR.nsType(address()); }
         /** @return the value of the {@code pNext} field. */
-        @NativeType("void *")
-        public long pNext() { return VkSurfacePresentScalingCapabilitiesKHR.npNext(address()); }
+        public @NativeType("void *") long pNext() { return VkSurfacePresentScalingCapabilitiesKHR.npNext(address()); }
         /** @return the value of the {@code supportedPresentScaling} field. */
-        @NativeType("VkPresentScalingFlagsKHR")
-        public int supportedPresentScaling() { return VkSurfacePresentScalingCapabilitiesKHR.nsupportedPresentScaling(address()); }
+        public @NativeType("VkPresentScalingFlagsKHR") int supportedPresentScaling() { return VkSurfacePresentScalingCapabilitiesKHR.nsupportedPresentScaling(address()); }
         /** @return the value of the {@code supportedPresentGravityX} field. */
-        @NativeType("VkPresentGravityFlagsKHR")
-        public int supportedPresentGravityX() { return VkSurfacePresentScalingCapabilitiesKHR.nsupportedPresentGravityX(address()); }
+        public @NativeType("VkPresentGravityFlagsKHR") int supportedPresentGravityX() { return VkSurfacePresentScalingCapabilitiesKHR.nsupportedPresentGravityX(address()); }
         /** @return the value of the {@code supportedPresentGravityY} field. */
-        @NativeType("VkPresentGravityFlagsKHR")
-        public int supportedPresentGravityY() { return VkSurfacePresentScalingCapabilitiesKHR.nsupportedPresentGravityY(address()); }
+        public @NativeType("VkPresentGravityFlagsKHR") int supportedPresentGravityY() { return VkSurfacePresentScalingCapabilitiesKHR.nsupportedPresentGravityY(address()); }
         /** @return a {@link VkExtent2D} view of the {@code minScaledImageExtent} field. */
         public VkExtent2D minScaledImageExtent() { return VkSurfacePresentScalingCapabilitiesKHR.nminScaledImageExtent(address()); }
         /** @return a {@link VkExtent2D} view of the {@code maxScaledImageExtent} field. */

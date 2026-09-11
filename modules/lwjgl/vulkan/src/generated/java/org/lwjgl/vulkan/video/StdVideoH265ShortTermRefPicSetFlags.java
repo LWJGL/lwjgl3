@@ -13,7 +13,6 @@ import org.lwjgl.*;
 import org.lwjgl.system.*;
 
 import static org.lwjgl.system.MemoryUtil.*;
-import static org.lwjgl.system.MemoryStack.*;
 
 /**
  * <pre>{@code
@@ -35,7 +34,7 @@ public class StdVideoH265ShortTermRefPicSetFlags extends Struct<StdVideoH265Shor
         BITFIELD0;
 
     static {
-        Layout layout = __struct(
+        var layout = __struct(
             __member(4)
         );
 
@@ -61,18 +60,17 @@ public class StdVideoH265ShortTermRefPicSetFlags extends Struct<StdVideoH265Shor
      * <p>The created instance holds a strong reference to the container object.</p>
      */
     public StdVideoH265ShortTermRefPicSetFlags(ByteBuffer container) {
-        super(memAddress(container), __checkContainer(container, SIZEOF));
+        __checkContainer(container, SIZEOF);
+        super(memAddress(container), container);
     }
 
     @Override
     public int sizeof() { return SIZEOF; }
 
     /** @return the value of the {@code inter_ref_pic_set_prediction_flag} field. */
-    @NativeType("uint32_t")
-    public boolean inter_ref_pic_set_prediction_flag() { return ninter_ref_pic_set_prediction_flag(address()) != 0; }
+    public @NativeType("uint32_t") boolean inter_ref_pic_set_prediction_flag() { return ninter_ref_pic_set_prediction_flag(address()) != 0; }
     /** @return the value of the {@code delta_rps_sign} field. */
-    @NativeType("uint32_t")
-    public boolean delta_rps_sign() { return ndelta_rps_sign(address()) != 0; }
+    public @NativeType("uint32_t") boolean delta_rps_sign() { return ndelta_rps_sign(address()) != 0; }
 
     /** Sets the specified value to the {@code inter_ref_pic_set_prediction_flag} field. */
     public StdVideoH265ShortTermRefPicSetFlags inter_ref_pic_set_prediction_flag(@NativeType("uint32_t") boolean value) { ninter_ref_pic_set_prediction_flag(address(), value ? 1 : 0); return this; }
@@ -86,7 +84,6 @@ public class StdVideoH265ShortTermRefPicSetFlags extends Struct<StdVideoH265Shor
     ) {
         inter_ref_pic_set_prediction_flag(inter_ref_pic_set_prediction_flag);
         delta_rps_sign(delta_rps_sign);
-
         return this;
     }
 
@@ -116,7 +113,7 @@ public class StdVideoH265ShortTermRefPicSetFlags extends Struct<StdVideoH265Shor
 
     /** Returns a new {@code StdVideoH265ShortTermRefPicSetFlags} instance allocated with {@link BufferUtils}. */
     public static StdVideoH265ShortTermRefPicSetFlags create() {
-        ByteBuffer container = BufferUtils.createByteBuffer(SIZEOF);
+        var container = BufferUtils.createByteBuffer(SIZEOF);
         return new StdVideoH265ShortTermRefPicSetFlags(memAddress(container), container);
     }
 
@@ -154,7 +151,7 @@ public class StdVideoH265ShortTermRefPicSetFlags extends Struct<StdVideoH265Shor
      * @param capacity the buffer capacity
      */
     public static StdVideoH265ShortTermRefPicSetFlags.Buffer create(int capacity) {
-        ByteBuffer container = __create(capacity, SIZEOF);
+        var container = __create(capacity, SIZEOF);
         return new Buffer(memAddress(container), container, -1, 0, capacity, capacity);
     }
 
@@ -214,9 +211,9 @@ public class StdVideoH265ShortTermRefPicSetFlags extends Struct<StdVideoH265Shor
     // -----------------------------------
 
     static int nbitfield0(long struct) { return memGetInt(struct + StdVideoH265ShortTermRefPicSetFlags.BITFIELD0); }
-    /** Unsafe version of {@link #inter_ref_pic_set_prediction_flag}. */
+    /** Unsafe version of {@link #inter_ref_pic_set_prediction_flag() inter_ref_pic_set_prediction_flag}. */
     public static int ninter_ref_pic_set_prediction_flag(long struct) { return nbitfield0(struct) & 0x00_00_00_01; }
-    /** Unsafe version of {@link #delta_rps_sign}. */
+    /** Unsafe version of {@link #delta_rps_sign() delta_rps_sign}. */
     public static int ndelta_rps_sign(long struct) { return (nbitfield0(struct) & 0x00_00_00_02) >>> 1; }
 
     static void nbitfield0(long struct, int value) { memPutInt(struct + StdVideoH265ShortTermRefPicSetFlags.BITFIELD0, value); }
@@ -269,11 +266,9 @@ public class StdVideoH265ShortTermRefPicSetFlags extends Struct<StdVideoH265Shor
         }
 
         /** @return the value of the {@code inter_ref_pic_set_prediction_flag} field. */
-        @NativeType("uint32_t")
-        public boolean inter_ref_pic_set_prediction_flag() { return StdVideoH265ShortTermRefPicSetFlags.ninter_ref_pic_set_prediction_flag(address()) != 0; }
+        public @NativeType("uint32_t") boolean inter_ref_pic_set_prediction_flag() { return StdVideoH265ShortTermRefPicSetFlags.ninter_ref_pic_set_prediction_flag(address()) != 0; }
         /** @return the value of the {@code delta_rps_sign} field. */
-        @NativeType("uint32_t")
-        public boolean delta_rps_sign() { return StdVideoH265ShortTermRefPicSetFlags.ndelta_rps_sign(address()) != 0; }
+        public @NativeType("uint32_t") boolean delta_rps_sign() { return StdVideoH265ShortTermRefPicSetFlags.ndelta_rps_sign(address()) != 0; }
 
         /** Sets the specified value to the {@code inter_ref_pic_set_prediction_flag} field. */
         public StdVideoH265ShortTermRefPicSetFlags.Buffer inter_ref_pic_set_prediction_flag(@NativeType("uint32_t") boolean value) { StdVideoH265ShortTermRefPicSetFlags.ninter_ref_pic_set_prediction_flag(address(), value ? 1 : 0); return this; }

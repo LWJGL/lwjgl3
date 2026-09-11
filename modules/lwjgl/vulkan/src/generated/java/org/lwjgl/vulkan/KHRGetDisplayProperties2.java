@@ -7,15 +7,28 @@ package org.lwjgl.vulkan;
 
 import org.jspecify.annotations.*;
 
+import java.lang.foreign.*;
 import java.nio.*;
 
 import org.lwjgl.system.*;
+import org.lwjgl.system.ffm.*;
 
 import static org.lwjgl.system.Checks.*;
-import static org.lwjgl.system.JNI.*;
 import static org.lwjgl.system.MemoryUtil.*;
+import static org.lwjgl.system.ffm.FFM.*;
 
 public class KHRGetDisplayProperties2 {
+
+    public static final Binding $ = ffmGenerate(Binding.class, VK.LIBRARY_CONFIG);
+
+    @FFMFunctionAddress
+    @FFMPrefix("vk")
+    public interface Binding {
+        int GetPhysicalDeviceDisplayProperties2KHR(MemorySegment __functionAddress, @FFMPointer long physicalDevice, @FFMPointer long pPropertyCount, @FFMNullable @FFMPointer long pProperties);
+        int GetPhysicalDeviceDisplayPlaneProperties2KHR(MemorySegment __functionAddress, @FFMPointer long physicalDevice, @FFMPointer long pPropertyCount, @FFMNullable @FFMPointer long pProperties);
+        int GetDisplayModeProperties2KHR(MemorySegment __functionAddress, @FFMPointer long physicalDevice, long display, @FFMPointer long pPropertyCount, @FFMNullable @FFMPointer long pProperties);
+        int GetDisplayPlaneCapabilities2KHR(MemorySegment __functionAddress, @FFMPointer long physicalDevice, @FFMPointer long pDisplayPlaneInfo, @FFMPointer long pCapabilities);
+    }
 
     public static final int VK_KHR_GET_DISPLAY_PROPERTIES_2_SPEC_VERSION = 1;
 
@@ -36,16 +49,12 @@ public class KHRGetDisplayProperties2 {
 
     /** {@code VkResult vkGetPhysicalDeviceDisplayProperties2KHR(VkPhysicalDevice physicalDevice, uint32_t * pPropertyCount, VkDisplayProperties2KHR * pProperties)} */
     public static int nvkGetPhysicalDeviceDisplayProperties2KHR(VkPhysicalDevice physicalDevice, long pPropertyCount, long pProperties) {
-        long __functionAddress = physicalDevice.getCapabilities().vkGetPhysicalDeviceDisplayProperties2KHR;
-        if (CHECKS) {
-            check(__functionAddress);
-        }
-        return callPPPI(physicalDevice.address(), pPropertyCount, pProperties, __functionAddress);
+        var __functionAddress = physicalDevice.capabilities().vkGetPhysicalDeviceDisplayProperties2KHR;
+        return $.GetPhysicalDeviceDisplayProperties2KHR(__functionAddress, physicalDevice.address(), pPropertyCount, pProperties);
     }
 
     /** {@code VkResult vkGetPhysicalDeviceDisplayProperties2KHR(VkPhysicalDevice physicalDevice, uint32_t * pPropertyCount, VkDisplayProperties2KHR * pProperties)} */
-    @NativeType("VkResult")
-    public static int vkGetPhysicalDeviceDisplayProperties2KHR(VkPhysicalDevice physicalDevice, @NativeType("uint32_t *") IntBuffer pPropertyCount, @NativeType("VkDisplayProperties2KHR *") VkDisplayProperties2KHR.@Nullable Buffer pProperties) {
+    public static @NativeType("VkResult") int vkGetPhysicalDeviceDisplayProperties2KHR(VkPhysicalDevice physicalDevice, @NativeType("uint32_t *") IntBuffer pPropertyCount, @NativeType("VkDisplayProperties2KHR *") VkDisplayProperties2KHR.@Nullable Buffer pProperties) {
         if (CHECKS) {
             check(pPropertyCount, 1);
             checkSafe(pProperties, pPropertyCount.get(pPropertyCount.position()));
@@ -57,16 +66,12 @@ public class KHRGetDisplayProperties2 {
 
     /** {@code VkResult vkGetPhysicalDeviceDisplayPlaneProperties2KHR(VkPhysicalDevice physicalDevice, uint32_t * pPropertyCount, VkDisplayPlaneProperties2KHR * pProperties)} */
     public static int nvkGetPhysicalDeviceDisplayPlaneProperties2KHR(VkPhysicalDevice physicalDevice, long pPropertyCount, long pProperties) {
-        long __functionAddress = physicalDevice.getCapabilities().vkGetPhysicalDeviceDisplayPlaneProperties2KHR;
-        if (CHECKS) {
-            check(__functionAddress);
-        }
-        return callPPPI(physicalDevice.address(), pPropertyCount, pProperties, __functionAddress);
+        var __functionAddress = physicalDevice.capabilities().vkGetPhysicalDeviceDisplayPlaneProperties2KHR;
+        return $.GetPhysicalDeviceDisplayPlaneProperties2KHR(__functionAddress, physicalDevice.address(), pPropertyCount, pProperties);
     }
 
     /** {@code VkResult vkGetPhysicalDeviceDisplayPlaneProperties2KHR(VkPhysicalDevice physicalDevice, uint32_t * pPropertyCount, VkDisplayPlaneProperties2KHR * pProperties)} */
-    @NativeType("VkResult")
-    public static int vkGetPhysicalDeviceDisplayPlaneProperties2KHR(VkPhysicalDevice physicalDevice, @NativeType("uint32_t *") IntBuffer pPropertyCount, @NativeType("VkDisplayPlaneProperties2KHR *") VkDisplayPlaneProperties2KHR.@Nullable Buffer pProperties) {
+    public static @NativeType("VkResult") int vkGetPhysicalDeviceDisplayPlaneProperties2KHR(VkPhysicalDevice physicalDevice, @NativeType("uint32_t *") IntBuffer pPropertyCount, @NativeType("VkDisplayPlaneProperties2KHR *") VkDisplayPlaneProperties2KHR.@Nullable Buffer pProperties) {
         if (CHECKS) {
             check(pPropertyCount, 1);
             checkSafe(pProperties, pPropertyCount.get(pPropertyCount.position()));
@@ -78,16 +83,12 @@ public class KHRGetDisplayProperties2 {
 
     /** {@code VkResult vkGetDisplayModeProperties2KHR(VkPhysicalDevice physicalDevice, VkDisplayKHR display, uint32_t * pPropertyCount, VkDisplayModeProperties2KHR * pProperties)} */
     public static int nvkGetDisplayModeProperties2KHR(VkPhysicalDevice physicalDevice, long display, long pPropertyCount, long pProperties) {
-        long __functionAddress = physicalDevice.getCapabilities().vkGetDisplayModeProperties2KHR;
-        if (CHECKS) {
-            check(__functionAddress);
-        }
-        return callPJPPI(physicalDevice.address(), display, pPropertyCount, pProperties, __functionAddress);
+        var __functionAddress = physicalDevice.capabilities().vkGetDisplayModeProperties2KHR;
+        return $.GetDisplayModeProperties2KHR(__functionAddress, physicalDevice.address(), display, pPropertyCount, pProperties);
     }
 
     /** {@code VkResult vkGetDisplayModeProperties2KHR(VkPhysicalDevice physicalDevice, VkDisplayKHR display, uint32_t * pPropertyCount, VkDisplayModeProperties2KHR * pProperties)} */
-    @NativeType("VkResult")
-    public static int vkGetDisplayModeProperties2KHR(VkPhysicalDevice physicalDevice, @NativeType("VkDisplayKHR") long display, @NativeType("uint32_t *") IntBuffer pPropertyCount, @NativeType("VkDisplayModeProperties2KHR *") VkDisplayModeProperties2KHR.@Nullable Buffer pProperties) {
+    public static @NativeType("VkResult") int vkGetDisplayModeProperties2KHR(VkPhysicalDevice physicalDevice, @NativeType("VkDisplayKHR") long display, @NativeType("uint32_t *") IntBuffer pPropertyCount, @NativeType("VkDisplayModeProperties2KHR *") VkDisplayModeProperties2KHR.@Nullable Buffer pProperties) {
         if (CHECKS) {
             check(pPropertyCount, 1);
             checkSafe(pProperties, pPropertyCount.get(pPropertyCount.position()));
@@ -99,53 +100,13 @@ public class KHRGetDisplayProperties2 {
 
     /** {@code VkResult vkGetDisplayPlaneCapabilities2KHR(VkPhysicalDevice physicalDevice, VkDisplayPlaneInfo2KHR const * pDisplayPlaneInfo, VkDisplayPlaneCapabilities2KHR * pCapabilities)} */
     public static int nvkGetDisplayPlaneCapabilities2KHR(VkPhysicalDevice physicalDevice, long pDisplayPlaneInfo, long pCapabilities) {
-        long __functionAddress = physicalDevice.getCapabilities().vkGetDisplayPlaneCapabilities2KHR;
-        if (CHECKS) {
-            check(__functionAddress);
-        }
-        return callPPPI(physicalDevice.address(), pDisplayPlaneInfo, pCapabilities, __functionAddress);
+        var __functionAddress = physicalDevice.capabilities().vkGetDisplayPlaneCapabilities2KHR;
+        return $.GetDisplayPlaneCapabilities2KHR(__functionAddress, physicalDevice.address(), pDisplayPlaneInfo, pCapabilities);
     }
 
     /** {@code VkResult vkGetDisplayPlaneCapabilities2KHR(VkPhysicalDevice physicalDevice, VkDisplayPlaneInfo2KHR const * pDisplayPlaneInfo, VkDisplayPlaneCapabilities2KHR * pCapabilities)} */
-    @NativeType("VkResult")
-    public static int vkGetDisplayPlaneCapabilities2KHR(VkPhysicalDevice physicalDevice, @NativeType("VkDisplayPlaneInfo2KHR const *") VkDisplayPlaneInfo2KHR pDisplayPlaneInfo, @NativeType("VkDisplayPlaneCapabilities2KHR *") VkDisplayPlaneCapabilities2KHR pCapabilities) {
+    public static @NativeType("VkResult") int vkGetDisplayPlaneCapabilities2KHR(VkPhysicalDevice physicalDevice, @NativeType("VkDisplayPlaneInfo2KHR const *") VkDisplayPlaneInfo2KHR pDisplayPlaneInfo, @NativeType("VkDisplayPlaneCapabilities2KHR *") VkDisplayPlaneCapabilities2KHR pCapabilities) {
         return nvkGetDisplayPlaneCapabilities2KHR(physicalDevice, pDisplayPlaneInfo.address(), pCapabilities.address());
-    }
-
-    /** {@code VkResult vkGetPhysicalDeviceDisplayProperties2KHR(VkPhysicalDevice physicalDevice, uint32_t * pPropertyCount, VkDisplayProperties2KHR * pProperties)} */
-    @NativeType("VkResult")
-    public static int vkGetPhysicalDeviceDisplayProperties2KHR(VkPhysicalDevice physicalDevice, @NativeType("uint32_t *") int[] pPropertyCount, @NativeType("VkDisplayProperties2KHR *") VkDisplayProperties2KHR.@Nullable Buffer pProperties) {
-        long __functionAddress = physicalDevice.getCapabilities().vkGetPhysicalDeviceDisplayProperties2KHR;
-        if (CHECKS) {
-            check(__functionAddress);
-            check(pPropertyCount, 1);
-            checkSafe(pProperties, pPropertyCount[0]);
-        }
-        return callPPPI(physicalDevice.address(), pPropertyCount, memAddressSafe(pProperties), __functionAddress);
-    }
-
-    /** {@code VkResult vkGetPhysicalDeviceDisplayPlaneProperties2KHR(VkPhysicalDevice physicalDevice, uint32_t * pPropertyCount, VkDisplayPlaneProperties2KHR * pProperties)} */
-    @NativeType("VkResult")
-    public static int vkGetPhysicalDeviceDisplayPlaneProperties2KHR(VkPhysicalDevice physicalDevice, @NativeType("uint32_t *") int[] pPropertyCount, @NativeType("VkDisplayPlaneProperties2KHR *") VkDisplayPlaneProperties2KHR.@Nullable Buffer pProperties) {
-        long __functionAddress = physicalDevice.getCapabilities().vkGetPhysicalDeviceDisplayPlaneProperties2KHR;
-        if (CHECKS) {
-            check(__functionAddress);
-            check(pPropertyCount, 1);
-            checkSafe(pProperties, pPropertyCount[0]);
-        }
-        return callPPPI(physicalDevice.address(), pPropertyCount, memAddressSafe(pProperties), __functionAddress);
-    }
-
-    /** {@code VkResult vkGetDisplayModeProperties2KHR(VkPhysicalDevice physicalDevice, VkDisplayKHR display, uint32_t * pPropertyCount, VkDisplayModeProperties2KHR * pProperties)} */
-    @NativeType("VkResult")
-    public static int vkGetDisplayModeProperties2KHR(VkPhysicalDevice physicalDevice, @NativeType("VkDisplayKHR") long display, @NativeType("uint32_t *") int[] pPropertyCount, @NativeType("VkDisplayModeProperties2KHR *") VkDisplayModeProperties2KHR.@Nullable Buffer pProperties) {
-        long __functionAddress = physicalDevice.getCapabilities().vkGetDisplayModeProperties2KHR;
-        if (CHECKS) {
-            check(__functionAddress);
-            check(pPropertyCount, 1);
-            checkSafe(pProperties, pPropertyCount[0]);
-        }
-        return callPJPPI(physicalDevice.address(), display, pPropertyCount, memAddressSafe(pProperties), __functionAddress);
     }
 
 }

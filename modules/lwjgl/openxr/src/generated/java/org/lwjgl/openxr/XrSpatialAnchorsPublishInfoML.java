@@ -14,7 +14,6 @@ import org.lwjgl.system.*;
 
 import static org.lwjgl.system.Checks.*;
 import static org.lwjgl.system.MemoryUtil.*;
-import static org.lwjgl.system.MemoryStack.*;
 
 /**
  * <pre>{@code
@@ -43,7 +42,7 @@ public class XrSpatialAnchorsPublishInfoML extends Struct<XrSpatialAnchorsPublis
         EXPIRATION;
 
     static {
-        Layout layout = __struct(
+        var layout = __struct(
             __member(4),
             __member(POINTER_SIZE),
             __member(4),
@@ -77,27 +76,23 @@ public class XrSpatialAnchorsPublishInfoML extends Struct<XrSpatialAnchorsPublis
      * <p>The created instance holds a strong reference to the container object.</p>
      */
     public XrSpatialAnchorsPublishInfoML(ByteBuffer container) {
-        super(memAddress(container), __checkContainer(container, SIZEOF));
+        __checkContainer(container, SIZEOF);
+        super(memAddress(container), container);
     }
 
     @Override
     public int sizeof() { return SIZEOF; }
 
     /** @return the value of the {@code type} field. */
-    @NativeType("XrStructureType")
-    public int type() { return ntype(address()); }
+    public @NativeType("XrStructureType") int type() { return ntype(address()); }
     /** @return the value of the {@code next} field. */
-    @NativeType("void const *")
-    public long next() { return nnext(address()); }
+    public @NativeType("void const *") long next() { return nnext(address()); }
     /** @return the value of the {@code anchorCount} field. */
-    @NativeType("uint32_t")
-    public int anchorCount() { return nanchorCount(address()); }
+    public @NativeType("uint32_t") int anchorCount() { return nanchorCount(address()); }
     /** @return a {@link PointerBuffer} view of the data pointed to by the {@code anchors} field. */
-    @NativeType("XrSpace const *")
-    public PointerBuffer anchors() { return nanchors(address()); }
+    public @NativeType("XrSpace const *") PointerBuffer anchors() { return nanchors(address()); }
     /** @return the value of the {@code expiration} field. */
-    @NativeType("uint64_t")
-    public long expiration() { return nexpiration(address()); }
+    public @NativeType("uint64_t") long expiration() { return nexpiration(address()); }
 
     /** Sets the specified value to the {@code type} field. */
     public XrSpatialAnchorsPublishInfoML type(@NativeType("XrStructureType") int value) { ntype(address(), value); return this; }
@@ -121,7 +116,6 @@ public class XrSpatialAnchorsPublishInfoML extends Struct<XrSpatialAnchorsPublis
         next(next);
         anchors(anchors);
         expiration(expiration);
-
         return this;
     }
 
@@ -151,7 +145,7 @@ public class XrSpatialAnchorsPublishInfoML extends Struct<XrSpatialAnchorsPublis
 
     /** Returns a new {@code XrSpatialAnchorsPublishInfoML} instance allocated with {@link BufferUtils}. */
     public static XrSpatialAnchorsPublishInfoML create() {
-        ByteBuffer container = BufferUtils.createByteBuffer(SIZEOF);
+        var container = BufferUtils.createByteBuffer(SIZEOF);
         return new XrSpatialAnchorsPublishInfoML(memAddress(container), container);
     }
 
@@ -189,7 +183,7 @@ public class XrSpatialAnchorsPublishInfoML extends Struct<XrSpatialAnchorsPublis
      * @param capacity the buffer capacity
      */
     public static XrSpatialAnchorsPublishInfoML.Buffer create(int capacity) {
-        ByteBuffer container = __create(capacity, SIZEOF);
+        var container = __create(capacity, SIZEOF);
         return new Buffer(memAddress(container), container, -1, 0, capacity, capacity);
     }
 
@@ -248,15 +242,15 @@ public class XrSpatialAnchorsPublishInfoML extends Struct<XrSpatialAnchorsPublis
 
     // -----------------------------------
 
-    /** Unsafe version of {@link #type}. */
+    /** Unsafe version of {@link #type() type}. */
     public static int ntype(long struct) { return memGetInt(struct + XrSpatialAnchorsPublishInfoML.TYPE); }
-    /** Unsafe version of {@link #next}. */
+    /** Unsafe version of {@link #next() next}. */
     public static long nnext(long struct) { return memGetAddress(struct + XrSpatialAnchorsPublishInfoML.NEXT); }
-    /** Unsafe version of {@link #anchorCount}. */
+    /** Unsafe version of {@link #anchorCount() anchorCount}. */
     public static int nanchorCount(long struct) { return memGetInt(struct + XrSpatialAnchorsPublishInfoML.ANCHORCOUNT); }
     /** Unsafe version of {@link #anchors() anchors}. */
     public static PointerBuffer nanchors(long struct) { return memPointerBuffer(memGetAddress(struct + XrSpatialAnchorsPublishInfoML.ANCHORS), nanchorCount(struct)); }
-    /** Unsafe version of {@link #expiration}. */
+    /** Unsafe version of {@link #expiration() expiration}. */
     public static long nexpiration(long struct) { return memGetLong(struct + XrSpatialAnchorsPublishInfoML.EXPIRATION); }
 
     /** Unsafe version of {@link #type(int) type}. */
@@ -266,7 +260,10 @@ public class XrSpatialAnchorsPublishInfoML extends Struct<XrSpatialAnchorsPublis
     /** Sets the specified value to the {@code anchorCount} field of the specified {@code struct}. */
     public static void nanchorCount(long struct, int value) { memPutInt(struct + XrSpatialAnchorsPublishInfoML.ANCHORCOUNT, value); }
     /** Unsafe version of {@link #anchors(PointerBuffer) anchors}. */
-    public static void nanchors(long struct, PointerBuffer value) { memPutAddress(struct + XrSpatialAnchorsPublishInfoML.ANCHORS, memAddress(value)); nanchorCount(struct, value.remaining()); }
+    public static void nanchors(long struct, PointerBuffer value) {
+        memPutAddress(struct + XrSpatialAnchorsPublishInfoML.ANCHORS, memAddress(value));
+        nanchorCount(struct, value.remaining());
+    }
     /** Unsafe version of {@link #expiration(long) expiration}. */
     public static void nexpiration(long struct, long value) { memPutLong(struct + XrSpatialAnchorsPublishInfoML.EXPIRATION, value); }
 
@@ -323,20 +320,15 @@ public class XrSpatialAnchorsPublishInfoML extends Struct<XrSpatialAnchorsPublis
         }
 
         /** @return the value of the {@code type} field. */
-        @NativeType("XrStructureType")
-        public int type() { return XrSpatialAnchorsPublishInfoML.ntype(address()); }
+        public @NativeType("XrStructureType") int type() { return XrSpatialAnchorsPublishInfoML.ntype(address()); }
         /** @return the value of the {@code next} field. */
-        @NativeType("void const *")
-        public long next() { return XrSpatialAnchorsPublishInfoML.nnext(address()); }
+        public @NativeType("void const *") long next() { return XrSpatialAnchorsPublishInfoML.nnext(address()); }
         /** @return the value of the {@code anchorCount} field. */
-        @NativeType("uint32_t")
-        public int anchorCount() { return XrSpatialAnchorsPublishInfoML.nanchorCount(address()); }
+        public @NativeType("uint32_t") int anchorCount() { return XrSpatialAnchorsPublishInfoML.nanchorCount(address()); }
         /** @return a {@link PointerBuffer} view of the data pointed to by the {@code anchors} field. */
-        @NativeType("XrSpace const *")
-        public PointerBuffer anchors() { return XrSpatialAnchorsPublishInfoML.nanchors(address()); }
+        public @NativeType("XrSpace const *") PointerBuffer anchors() { return XrSpatialAnchorsPublishInfoML.nanchors(address()); }
         /** @return the value of the {@code expiration} field. */
-        @NativeType("uint64_t")
-        public long expiration() { return XrSpatialAnchorsPublishInfoML.nexpiration(address()); }
+        public @NativeType("uint64_t") long expiration() { return XrSpatialAnchorsPublishInfoML.nexpiration(address()); }
 
         /** Sets the specified value to the {@code type} field. */
         public XrSpatialAnchorsPublishInfoML.Buffer type(@NativeType("XrStructureType") int value) { XrSpatialAnchorsPublishInfoML.ntype(address(), value); return this; }

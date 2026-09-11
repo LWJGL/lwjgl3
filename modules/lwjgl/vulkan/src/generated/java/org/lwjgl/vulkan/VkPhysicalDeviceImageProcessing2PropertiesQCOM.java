@@ -13,7 +13,6 @@ import org.lwjgl.*;
 import org.lwjgl.system.*;
 
 import static org.lwjgl.system.MemoryUtil.*;
-import static org.lwjgl.system.MemoryStack.*;
 
 /**
  * <pre><code>
@@ -40,7 +39,7 @@ public class VkPhysicalDeviceImageProcessing2PropertiesQCOM extends Struct<VkPhy
     static {
         VkExtent2D.createSafe(NULL);
 
-        Layout layout = __struct(
+        var layout = __struct(
             __member(4),
             __member(POINTER_SIZE),
             __member(VkExtent2D.SIZEOF, VkExtent2D.ALIGNOF)
@@ -70,18 +69,17 @@ public class VkPhysicalDeviceImageProcessing2PropertiesQCOM extends Struct<VkPhy
      * <p>The created instance holds a strong reference to the container object.</p>
      */
     public VkPhysicalDeviceImageProcessing2PropertiesQCOM(ByteBuffer container) {
-        super(memAddress(container), __checkContainer(container, SIZEOF));
+        __checkContainer(container, SIZEOF);
+        super(memAddress(container), container);
     }
 
     @Override
     public int sizeof() { return SIZEOF; }
 
     /** @return the value of the {@code sType} field. */
-    @NativeType("VkStructureType")
-    public int sType() { return nsType(address()); }
+    public @NativeType("VkStructureType") int sType() { return nsType(address()); }
     /** @return the value of the {@code pNext} field. */
-    @NativeType("void *")
-    public long pNext() { return npNext(address()); }
+    public @NativeType("void *") long pNext() { return npNext(address()); }
     /** @return a {@link VkExtent2D} view of the {@code maxBlockMatchWindow} field. */
     public VkExtent2D maxBlockMatchWindow() { return nmaxBlockMatchWindow(address()); }
 
@@ -99,7 +97,6 @@ public class VkPhysicalDeviceImageProcessing2PropertiesQCOM extends Struct<VkPhy
     ) {
         sType(sType);
         pNext(pNext);
-
         return this;
     }
 
@@ -129,7 +126,7 @@ public class VkPhysicalDeviceImageProcessing2PropertiesQCOM extends Struct<VkPhy
 
     /** Returns a new {@code VkPhysicalDeviceImageProcessing2PropertiesQCOM} instance allocated with {@link BufferUtils}. */
     public static VkPhysicalDeviceImageProcessing2PropertiesQCOM create() {
-        ByteBuffer container = BufferUtils.createByteBuffer(SIZEOF);
+        var container = BufferUtils.createByteBuffer(SIZEOF);
         return new VkPhysicalDeviceImageProcessing2PropertiesQCOM(memAddress(container), container);
     }
 
@@ -167,7 +164,7 @@ public class VkPhysicalDeviceImageProcessing2PropertiesQCOM extends Struct<VkPhy
      * @param capacity the buffer capacity
      */
     public static VkPhysicalDeviceImageProcessing2PropertiesQCOM.Buffer create(int capacity) {
-        ByteBuffer container = __create(capacity, SIZEOF);
+        var container = __create(capacity, SIZEOF);
         return new Buffer(memAddress(container), container, -1, 0, capacity, capacity);
     }
 
@@ -226,11 +223,11 @@ public class VkPhysicalDeviceImageProcessing2PropertiesQCOM extends Struct<VkPhy
 
     // -----------------------------------
 
-    /** Unsafe version of {@link #sType}. */
+    /** Unsafe version of {@link #sType() sType}. */
     public static int nsType(long struct) { return memGetInt(struct + VkPhysicalDeviceImageProcessing2PropertiesQCOM.STYPE); }
-    /** Unsafe version of {@link #pNext}. */
+    /** Unsafe version of {@link #pNext() pNext}. */
     public static long npNext(long struct) { return memGetAddress(struct + VkPhysicalDeviceImageProcessing2PropertiesQCOM.PNEXT); }
-    /** Unsafe version of {@link #maxBlockMatchWindow}. */
+    /** Unsafe version of {@link #maxBlockMatchWindow() maxBlockMatchWindow}. */
     public static VkExtent2D nmaxBlockMatchWindow(long struct) { return VkExtent2D.create(struct + VkPhysicalDeviceImageProcessing2PropertiesQCOM.MAXBLOCKMATCHWINDOW); }
 
     /** Unsafe version of {@link #sType(int) sType}. */
@@ -282,11 +279,9 @@ public class VkPhysicalDeviceImageProcessing2PropertiesQCOM extends Struct<VkPhy
         }
 
         /** @return the value of the {@code sType} field. */
-        @NativeType("VkStructureType")
-        public int sType() { return VkPhysicalDeviceImageProcessing2PropertiesQCOM.nsType(address()); }
+        public @NativeType("VkStructureType") int sType() { return VkPhysicalDeviceImageProcessing2PropertiesQCOM.nsType(address()); }
         /** @return the value of the {@code pNext} field. */
-        @NativeType("void *")
-        public long pNext() { return VkPhysicalDeviceImageProcessing2PropertiesQCOM.npNext(address()); }
+        public @NativeType("void *") long pNext() { return VkPhysicalDeviceImageProcessing2PropertiesQCOM.npNext(address()); }
         /** @return a {@link VkExtent2D} view of the {@code maxBlockMatchWindow} field. */
         public VkExtent2D maxBlockMatchWindow() { return VkPhysicalDeviceImageProcessing2PropertiesQCOM.nmaxBlockMatchWindow(address()); }
 

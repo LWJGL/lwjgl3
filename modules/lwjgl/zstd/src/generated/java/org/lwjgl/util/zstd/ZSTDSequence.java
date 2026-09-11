@@ -13,7 +13,6 @@ import org.lwjgl.*;
 import org.lwjgl.system.*;
 
 import static org.lwjgl.system.MemoryUtil.*;
-import static org.lwjgl.system.MemoryStack.*;
 
 /**
  * <pre>{@code
@@ -41,7 +40,7 @@ public class ZSTDSequence extends Struct<ZSTDSequence> implements NativeResource
         REP;
 
     static {
-        Layout layout = __struct(
+        var layout = __struct(
             __member(4),
             __member(4),
             __member(4),
@@ -73,24 +72,21 @@ public class ZSTDSequence extends Struct<ZSTDSequence> implements NativeResource
      * <p>The created instance holds a strong reference to the container object.</p>
      */
     public ZSTDSequence(ByteBuffer container) {
-        super(memAddress(container), __checkContainer(container, SIZEOF));
+        __checkContainer(container, SIZEOF);
+        super(memAddress(container), container);
     }
 
     @Override
     public int sizeof() { return SIZEOF; }
 
     /** @return the value of the {@code offset} field. */
-    @NativeType("unsigned int")
-    public int offset() { return noffset(address()); }
+    public @NativeType("unsigned int") int offset() { return noffset(address()); }
     /** @return the value of the {@code litLength} field. */
-    @NativeType("unsigned int")
-    public int litLength() { return nlitLength(address()); }
+    public @NativeType("unsigned int") int litLength() { return nlitLength(address()); }
     /** @return the value of the {@code matchLength} field. */
-    @NativeType("unsigned int")
-    public int matchLength() { return nmatchLength(address()); }
+    public @NativeType("unsigned int") int matchLength() { return nmatchLength(address()); }
     /** @return the value of the {@code rep} field. */
-    @NativeType("unsigned int")
-    public int rep() { return nrep(address()); }
+    public @NativeType("unsigned int") int rep() { return nrep(address()); }
 
     // -----------------------------------
 
@@ -106,7 +102,7 @@ public class ZSTDSequence extends Struct<ZSTDSequence> implements NativeResource
 
     /** Returns a new {@code ZSTDSequence} instance allocated with {@link BufferUtils}. */
     public static ZSTDSequence create() {
-        ByteBuffer container = BufferUtils.createByteBuffer(SIZEOF);
+        var container = BufferUtils.createByteBuffer(SIZEOF);
         return new ZSTDSequence(memAddress(container), container);
     }
 
@@ -144,7 +140,7 @@ public class ZSTDSequence extends Struct<ZSTDSequence> implements NativeResource
      * @param capacity the buffer capacity
      */
     public static ZSTDSequence.Buffer create(int capacity) {
-        ByteBuffer container = __create(capacity, SIZEOF);
+        var container = __create(capacity, SIZEOF);
         return new Buffer(memAddress(container), container, -1, 0, capacity, capacity);
     }
 
@@ -203,13 +199,13 @@ public class ZSTDSequence extends Struct<ZSTDSequence> implements NativeResource
 
     // -----------------------------------
 
-    /** Unsafe version of {@link #offset}. */
+    /** Unsafe version of {@link #offset() offset}. */
     public static int noffset(long struct) { return memGetInt(struct + ZSTDSequence.OFFSET); }
-    /** Unsafe version of {@link #litLength}. */
+    /** Unsafe version of {@link #litLength() litLength}. */
     public static int nlitLength(long struct) { return memGetInt(struct + ZSTDSequence.LITLENGTH); }
-    /** Unsafe version of {@link #matchLength}. */
+    /** Unsafe version of {@link #matchLength() matchLength}. */
     public static int nmatchLength(long struct) { return memGetInt(struct + ZSTDSequence.MATCHLENGTH); }
-    /** Unsafe version of {@link #rep}. */
+    /** Unsafe version of {@link #rep() rep}. */
     public static int nrep(long struct) { return memGetInt(struct + ZSTDSequence.REP); }
 
     // -----------------------------------
@@ -256,17 +252,13 @@ public class ZSTDSequence extends Struct<ZSTDSequence> implements NativeResource
         }
 
         /** @return the value of the {@code offset} field. */
-        @NativeType("unsigned int")
-        public int offset() { return ZSTDSequence.noffset(address()); }
+        public @NativeType("unsigned int") int offset() { return ZSTDSequence.noffset(address()); }
         /** @return the value of the {@code litLength} field. */
-        @NativeType("unsigned int")
-        public int litLength() { return ZSTDSequence.nlitLength(address()); }
+        public @NativeType("unsigned int") int litLength() { return ZSTDSequence.nlitLength(address()); }
         /** @return the value of the {@code matchLength} field. */
-        @NativeType("unsigned int")
-        public int matchLength() { return ZSTDSequence.nmatchLength(address()); }
+        public @NativeType("unsigned int") int matchLength() { return ZSTDSequence.nmatchLength(address()); }
         /** @return the value of the {@code rep} field. */
-        @NativeType("unsigned int")
-        public int rep() { return ZSTDSequence.nrep(address()); }
+        public @NativeType("unsigned int") int rep() { return ZSTDSequence.nrep(address()); }
 
     }
 

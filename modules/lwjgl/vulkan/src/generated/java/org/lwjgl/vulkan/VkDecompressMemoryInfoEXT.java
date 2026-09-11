@@ -14,7 +14,6 @@ import org.lwjgl.system.*;
 
 import static org.lwjgl.system.Checks.*;
 import static org.lwjgl.system.MemoryUtil.*;
-import static org.lwjgl.system.MemoryStack.*;
 
 /**
  * <pre><code>
@@ -43,7 +42,7 @@ public class VkDecompressMemoryInfoEXT extends Struct<VkDecompressMemoryInfoEXT>
         PREGIONS;
 
     static {
-        Layout layout = __struct(
+        var layout = __struct(
             __member(4),
             __member(POINTER_SIZE),
             __member(8),
@@ -77,27 +76,23 @@ public class VkDecompressMemoryInfoEXT extends Struct<VkDecompressMemoryInfoEXT>
      * <p>The created instance holds a strong reference to the container object.</p>
      */
     public VkDecompressMemoryInfoEXT(ByteBuffer container) {
-        super(memAddress(container), __checkContainer(container, SIZEOF));
+        __checkContainer(container, SIZEOF);
+        super(memAddress(container), container);
     }
 
     @Override
     public int sizeof() { return SIZEOF; }
 
     /** @return the value of the {@code sType} field. */
-    @NativeType("VkStructureType")
-    public int sType() { return nsType(address()); }
+    public @NativeType("VkStructureType") int sType() { return nsType(address()); }
     /** @return the value of the {@code pNext} field. */
-    @NativeType("void const *")
-    public long pNext() { return npNext(address()); }
+    public @NativeType("void const *") long pNext() { return npNext(address()); }
     /** @return the value of the {@code decompressionMethod} field. */
-    @NativeType("VkMemoryDecompressionMethodFlagsEXT")
-    public long decompressionMethod() { return ndecompressionMethod(address()); }
+    public @NativeType("VkMemoryDecompressionMethodFlagsEXT") long decompressionMethod() { return ndecompressionMethod(address()); }
     /** @return the value of the {@code regionCount} field. */
-    @NativeType("uint32_t")
-    public int regionCount() { return nregionCount(address()); }
+    public @NativeType("uint32_t") int regionCount() { return nregionCount(address()); }
     /** @return a {@link VkDecompressMemoryRegionEXT.Buffer} view of the struct array pointed to by the {@code pRegions} field. */
-    @NativeType("VkDecompressMemoryRegionEXT const *")
-    public VkDecompressMemoryRegionEXT.Buffer pRegions() { return npRegions(address()); }
+    public @NativeType("VkDecompressMemoryRegionEXT const *") VkDecompressMemoryRegionEXT.Buffer pRegions() { return npRegions(address()); }
 
     /** Sets the specified value to the {@code sType} field. */
     public VkDecompressMemoryInfoEXT sType(@NativeType("VkStructureType") int value) { nsType(address(), value); return this; }
@@ -121,7 +116,6 @@ public class VkDecompressMemoryInfoEXT extends Struct<VkDecompressMemoryInfoEXT>
         pNext(pNext);
         decompressionMethod(decompressionMethod);
         pRegions(pRegions);
-
         return this;
     }
 
@@ -151,7 +145,7 @@ public class VkDecompressMemoryInfoEXT extends Struct<VkDecompressMemoryInfoEXT>
 
     /** Returns a new {@code VkDecompressMemoryInfoEXT} instance allocated with {@link BufferUtils}. */
     public static VkDecompressMemoryInfoEXT create() {
-        ByteBuffer container = BufferUtils.createByteBuffer(SIZEOF);
+        var container = BufferUtils.createByteBuffer(SIZEOF);
         return new VkDecompressMemoryInfoEXT(memAddress(container), container);
     }
 
@@ -189,7 +183,7 @@ public class VkDecompressMemoryInfoEXT extends Struct<VkDecompressMemoryInfoEXT>
      * @param capacity the buffer capacity
      */
     public static VkDecompressMemoryInfoEXT.Buffer create(int capacity) {
-        ByteBuffer container = __create(capacity, SIZEOF);
+        var container = __create(capacity, SIZEOF);
         return new Buffer(memAddress(container), container, -1, 0, capacity, capacity);
     }
 
@@ -248,15 +242,15 @@ public class VkDecompressMemoryInfoEXT extends Struct<VkDecompressMemoryInfoEXT>
 
     // -----------------------------------
 
-    /** Unsafe version of {@link #sType}. */
+    /** Unsafe version of {@link #sType() sType}. */
     public static int nsType(long struct) { return memGetInt(struct + VkDecompressMemoryInfoEXT.STYPE); }
-    /** Unsafe version of {@link #pNext}. */
+    /** Unsafe version of {@link #pNext() pNext}. */
     public static long npNext(long struct) { return memGetAddress(struct + VkDecompressMemoryInfoEXT.PNEXT); }
-    /** Unsafe version of {@link #decompressionMethod}. */
+    /** Unsafe version of {@link #decompressionMethod() decompressionMethod}. */
     public static long ndecompressionMethod(long struct) { return memGetLong(struct + VkDecompressMemoryInfoEXT.DECOMPRESSIONMETHOD); }
-    /** Unsafe version of {@link #regionCount}. */
+    /** Unsafe version of {@link #regionCount() regionCount}. */
     public static int nregionCount(long struct) { return memGetInt(struct + VkDecompressMemoryInfoEXT.REGIONCOUNT); }
-    /** Unsafe version of {@link #pRegions}. */
+    /** Unsafe version of {@link #pRegions() pRegions}. */
     public static VkDecompressMemoryRegionEXT.Buffer npRegions(long struct) { return VkDecompressMemoryRegionEXT.create(memGetAddress(struct + VkDecompressMemoryInfoEXT.PREGIONS), nregionCount(struct)); }
 
     /** Unsafe version of {@link #sType(int) sType}. */
@@ -268,7 +262,10 @@ public class VkDecompressMemoryInfoEXT extends Struct<VkDecompressMemoryInfoEXT>
     /** Sets the specified value to the {@code regionCount} field of the specified {@code struct}. */
     public static void nregionCount(long struct, int value) { memPutInt(struct + VkDecompressMemoryInfoEXT.REGIONCOUNT, value); }
     /** Unsafe version of {@link #pRegions(VkDecompressMemoryRegionEXT.Buffer) pRegions}. */
-    public static void npRegions(long struct, VkDecompressMemoryRegionEXT.Buffer value) { memPutAddress(struct + VkDecompressMemoryInfoEXT.PREGIONS, value.address()); nregionCount(struct, value.remaining()); }
+    public static void npRegions(long struct, VkDecompressMemoryRegionEXT.Buffer value) {
+        memPutAddress(struct + VkDecompressMemoryInfoEXT.PREGIONS, value.address());
+        nregionCount(struct, value.remaining());
+    }
 
     /**
      * Validates pointer members that should not be {@code NULL}.
@@ -323,20 +320,15 @@ public class VkDecompressMemoryInfoEXT extends Struct<VkDecompressMemoryInfoEXT>
         }
 
         /** @return the value of the {@code sType} field. */
-        @NativeType("VkStructureType")
-        public int sType() { return VkDecompressMemoryInfoEXT.nsType(address()); }
+        public @NativeType("VkStructureType") int sType() { return VkDecompressMemoryInfoEXT.nsType(address()); }
         /** @return the value of the {@code pNext} field. */
-        @NativeType("void const *")
-        public long pNext() { return VkDecompressMemoryInfoEXT.npNext(address()); }
+        public @NativeType("void const *") long pNext() { return VkDecompressMemoryInfoEXT.npNext(address()); }
         /** @return the value of the {@code decompressionMethod} field. */
-        @NativeType("VkMemoryDecompressionMethodFlagsEXT")
-        public long decompressionMethod() { return VkDecompressMemoryInfoEXT.ndecompressionMethod(address()); }
+        public @NativeType("VkMemoryDecompressionMethodFlagsEXT") long decompressionMethod() { return VkDecompressMemoryInfoEXT.ndecompressionMethod(address()); }
         /** @return the value of the {@code regionCount} field. */
-        @NativeType("uint32_t")
-        public int regionCount() { return VkDecompressMemoryInfoEXT.nregionCount(address()); }
+        public @NativeType("uint32_t") int regionCount() { return VkDecompressMemoryInfoEXT.nregionCount(address()); }
         /** @return a {@link VkDecompressMemoryRegionEXT.Buffer} view of the struct array pointed to by the {@code pRegions} field. */
-        @NativeType("VkDecompressMemoryRegionEXT const *")
-        public VkDecompressMemoryRegionEXT.Buffer pRegions() { return VkDecompressMemoryInfoEXT.npRegions(address()); }
+        public @NativeType("VkDecompressMemoryRegionEXT const *") VkDecompressMemoryRegionEXT.Buffer pRegions() { return VkDecompressMemoryInfoEXT.npRegions(address()); }
 
         /** Sets the specified value to the {@code sType} field. */
         public VkDecompressMemoryInfoEXT.Buffer sType(@NativeType("VkStructureType") int value) { VkDecompressMemoryInfoEXT.nsType(address(), value); return this; }

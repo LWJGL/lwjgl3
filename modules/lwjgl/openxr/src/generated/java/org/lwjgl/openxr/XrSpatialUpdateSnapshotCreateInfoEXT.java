@@ -14,7 +14,6 @@ import org.lwjgl.system.*;
 
 import static org.lwjgl.system.Checks.*;
 import static org.lwjgl.system.MemoryUtil.*;
-import static org.lwjgl.system.MemoryStack.*;
 
 /**
  * <pre>{@code
@@ -49,7 +48,7 @@ public class XrSpatialUpdateSnapshotCreateInfoEXT extends Struct<XrSpatialUpdate
         TIME;
 
     static {
-        Layout layout = __struct(
+        var layout = __struct(
             __member(4),
             __member(POINTER_SIZE),
             __member(4),
@@ -89,36 +88,29 @@ public class XrSpatialUpdateSnapshotCreateInfoEXT extends Struct<XrSpatialUpdate
      * <p>The created instance holds a strong reference to the container object.</p>
      */
     public XrSpatialUpdateSnapshotCreateInfoEXT(ByteBuffer container) {
-        super(memAddress(container), __checkContainer(container, SIZEOF));
+        __checkContainer(container, SIZEOF);
+        super(memAddress(container), container);
     }
 
     @Override
     public int sizeof() { return SIZEOF; }
 
     /** @return the value of the {@code type} field. */
-    @NativeType("XrStructureType")
-    public int type() { return ntype(address()); }
+    public @NativeType("XrStructureType") int type() { return ntype(address()); }
     /** @return the value of the {@code next} field. */
-    @NativeType("void const *")
-    public long next() { return nnext(address()); }
+    public @NativeType("void const *") long next() { return nnext(address()); }
     /** @return the value of the {@code entityCount} field. */
-    @NativeType("uint32_t")
-    public int entityCount() { return nentityCount(address()); }
+    public @NativeType("uint32_t") int entityCount() { return nentityCount(address()); }
     /** @return a {@link PointerBuffer} view of the data pointed to by the {@code entities} field. */
-    @NativeType("XrSpatialEntityEXT const *")
-    public PointerBuffer entities() { return nentities(address()); }
+    public @NativeType("XrSpatialEntityEXT const *") PointerBuffer entities() { return nentities(address()); }
     /** @return the value of the {@code componentTypeCount} field. */
-    @NativeType("uint32_t")
-    public int componentTypeCount() { return ncomponentTypeCount(address()); }
+    public @NativeType("uint32_t") int componentTypeCount() { return ncomponentTypeCount(address()); }
     /** @return a {@link IntBuffer} view of the data pointed to by the {@code componentTypes} field. */
-    @NativeType("XrSpatialComponentTypeEXT const *")
-    public @Nullable IntBuffer componentTypes() { return ncomponentTypes(address()); }
+    public @Nullable @NativeType("XrSpatialComponentTypeEXT const *") IntBuffer componentTypes() { return ncomponentTypes(address()); }
     /** @return the value of the {@code baseSpace} field. */
-    @NativeType("XrSpace")
-    public long baseSpace() { return nbaseSpace(address()); }
+    public @NativeType("XrSpace") long baseSpace() { return nbaseSpace(address()); }
     /** @return the value of the {@code time} field. */
-    @NativeType("XrTime")
-    public long time() { return ntime(address()); }
+    public @NativeType("XrTime") long time() { return ntime(address()); }
 
     /** Sets the specified value to the {@code type} field. */
     public XrSpatialUpdateSnapshotCreateInfoEXT type(@NativeType("XrStructureType") int value) { ntype(address(), value); return this; }
@@ -154,7 +146,6 @@ public class XrSpatialUpdateSnapshotCreateInfoEXT extends Struct<XrSpatialUpdate
         componentTypes(componentTypes);
         baseSpace(baseSpace);
         time(time);
-
         return this;
     }
 
@@ -184,7 +175,7 @@ public class XrSpatialUpdateSnapshotCreateInfoEXT extends Struct<XrSpatialUpdate
 
     /** Returns a new {@code XrSpatialUpdateSnapshotCreateInfoEXT} instance allocated with {@link BufferUtils}. */
     public static XrSpatialUpdateSnapshotCreateInfoEXT create() {
-        ByteBuffer container = BufferUtils.createByteBuffer(SIZEOF);
+        var container = BufferUtils.createByteBuffer(SIZEOF);
         return new XrSpatialUpdateSnapshotCreateInfoEXT(memAddress(container), container);
     }
 
@@ -222,7 +213,7 @@ public class XrSpatialUpdateSnapshotCreateInfoEXT extends Struct<XrSpatialUpdate
      * @param capacity the buffer capacity
      */
     public static XrSpatialUpdateSnapshotCreateInfoEXT.Buffer create(int capacity) {
-        ByteBuffer container = __create(capacity, SIZEOF);
+        var container = __create(capacity, SIZEOF);
         return new Buffer(memAddress(container), container, -1, 0, capacity, capacity);
     }
 
@@ -281,21 +272,21 @@ public class XrSpatialUpdateSnapshotCreateInfoEXT extends Struct<XrSpatialUpdate
 
     // -----------------------------------
 
-    /** Unsafe version of {@link #type}. */
+    /** Unsafe version of {@link #type() type}. */
     public static int ntype(long struct) { return memGetInt(struct + XrSpatialUpdateSnapshotCreateInfoEXT.TYPE); }
-    /** Unsafe version of {@link #next}. */
+    /** Unsafe version of {@link #next() next}. */
     public static long nnext(long struct) { return memGetAddress(struct + XrSpatialUpdateSnapshotCreateInfoEXT.NEXT); }
-    /** Unsafe version of {@link #entityCount}. */
+    /** Unsafe version of {@link #entityCount() entityCount}. */
     public static int nentityCount(long struct) { return memGetInt(struct + XrSpatialUpdateSnapshotCreateInfoEXT.ENTITYCOUNT); }
     /** Unsafe version of {@link #entities() entities}. */
     public static PointerBuffer nentities(long struct) { return memPointerBuffer(memGetAddress(struct + XrSpatialUpdateSnapshotCreateInfoEXT.ENTITIES), nentityCount(struct)); }
-    /** Unsafe version of {@link #componentTypeCount}. */
+    /** Unsafe version of {@link #componentTypeCount() componentTypeCount}. */
     public static int ncomponentTypeCount(long struct) { return memGetInt(struct + XrSpatialUpdateSnapshotCreateInfoEXT.COMPONENTTYPECOUNT); }
     /** Unsafe version of {@link #componentTypes() componentTypes}. */
     public static @Nullable IntBuffer ncomponentTypes(long struct) { return memIntBufferSafe(memGetAddress(struct + XrSpatialUpdateSnapshotCreateInfoEXT.COMPONENTTYPES), ncomponentTypeCount(struct)); }
-    /** Unsafe version of {@link #baseSpace}. */
+    /** Unsafe version of {@link #baseSpace() baseSpace}. */
     public static long nbaseSpace(long struct) { return memGetAddress(struct + XrSpatialUpdateSnapshotCreateInfoEXT.BASESPACE); }
-    /** Unsafe version of {@link #time}. */
+    /** Unsafe version of {@link #time() time}. */
     public static long ntime(long struct) { return memGetLong(struct + XrSpatialUpdateSnapshotCreateInfoEXT.TIME); }
 
     /** Unsafe version of {@link #type(int) type}. */
@@ -305,11 +296,19 @@ public class XrSpatialUpdateSnapshotCreateInfoEXT extends Struct<XrSpatialUpdate
     /** Sets the specified value to the {@code entityCount} field of the specified {@code struct}. */
     public static void nentityCount(long struct, int value) { memPutInt(struct + XrSpatialUpdateSnapshotCreateInfoEXT.ENTITYCOUNT, value); }
     /** Unsafe version of {@link #entities(PointerBuffer) entities}. */
-    public static void nentities(long struct, PointerBuffer value) { memPutAddress(struct + XrSpatialUpdateSnapshotCreateInfoEXT.ENTITIES, memAddress(value)); nentityCount(struct, value.remaining()); }
+    public static void nentities(long struct, PointerBuffer value) {
+        memPutAddress(struct + XrSpatialUpdateSnapshotCreateInfoEXT.ENTITIES, memAddress(value));
+        nentityCount(struct, value.remaining());
+    }
     /** Sets the specified value to the {@code componentTypeCount} field of the specified {@code struct}. */
     public static void ncomponentTypeCount(long struct, int value) { memPutInt(struct + XrSpatialUpdateSnapshotCreateInfoEXT.COMPONENTTYPECOUNT, value); }
     /** Unsafe version of {@link #componentTypes(IntBuffer) componentTypes}. */
-    public static void ncomponentTypes(long struct, @Nullable IntBuffer value) { memPutAddress(struct + XrSpatialUpdateSnapshotCreateInfoEXT.COMPONENTTYPES, memAddressSafe(value)); if (value != null) { ncomponentTypeCount(struct, value.remaining()); } }
+    public static void ncomponentTypes(long struct, @Nullable IntBuffer value) {
+        memPutAddress(struct + XrSpatialUpdateSnapshotCreateInfoEXT.COMPONENTTYPES, memAddressSafe(value));
+        if (value != null) {
+            ncomponentTypeCount(struct, value.remaining());
+        }
+    }
     /** Unsafe version of {@link #baseSpace(XrSpace) baseSpace}. */
     public static void nbaseSpace(long struct, XrSpace value) { memPutAddress(struct + XrSpatialUpdateSnapshotCreateInfoEXT.BASESPACE, value.address()); }
     /** Unsafe version of {@link #time(long) time}. */
@@ -369,29 +368,21 @@ public class XrSpatialUpdateSnapshotCreateInfoEXT extends Struct<XrSpatialUpdate
         }
 
         /** @return the value of the {@code type} field. */
-        @NativeType("XrStructureType")
-        public int type() { return XrSpatialUpdateSnapshotCreateInfoEXT.ntype(address()); }
+        public @NativeType("XrStructureType") int type() { return XrSpatialUpdateSnapshotCreateInfoEXT.ntype(address()); }
         /** @return the value of the {@code next} field. */
-        @NativeType("void const *")
-        public long next() { return XrSpatialUpdateSnapshotCreateInfoEXT.nnext(address()); }
+        public @NativeType("void const *") long next() { return XrSpatialUpdateSnapshotCreateInfoEXT.nnext(address()); }
         /** @return the value of the {@code entityCount} field. */
-        @NativeType("uint32_t")
-        public int entityCount() { return XrSpatialUpdateSnapshotCreateInfoEXT.nentityCount(address()); }
+        public @NativeType("uint32_t") int entityCount() { return XrSpatialUpdateSnapshotCreateInfoEXT.nentityCount(address()); }
         /** @return a {@link PointerBuffer} view of the data pointed to by the {@code entities} field. */
-        @NativeType("XrSpatialEntityEXT const *")
-        public PointerBuffer entities() { return XrSpatialUpdateSnapshotCreateInfoEXT.nentities(address()); }
+        public @NativeType("XrSpatialEntityEXT const *") PointerBuffer entities() { return XrSpatialUpdateSnapshotCreateInfoEXT.nentities(address()); }
         /** @return the value of the {@code componentTypeCount} field. */
-        @NativeType("uint32_t")
-        public int componentTypeCount() { return XrSpatialUpdateSnapshotCreateInfoEXT.ncomponentTypeCount(address()); }
+        public @NativeType("uint32_t") int componentTypeCount() { return XrSpatialUpdateSnapshotCreateInfoEXT.ncomponentTypeCount(address()); }
         /** @return a {@link IntBuffer} view of the data pointed to by the {@code componentTypes} field. */
-        @NativeType("XrSpatialComponentTypeEXT const *")
-        public @Nullable IntBuffer componentTypes() { return XrSpatialUpdateSnapshotCreateInfoEXT.ncomponentTypes(address()); }
+        public @Nullable @NativeType("XrSpatialComponentTypeEXT const *") IntBuffer componentTypes() { return XrSpatialUpdateSnapshotCreateInfoEXT.ncomponentTypes(address()); }
         /** @return the value of the {@code baseSpace} field. */
-        @NativeType("XrSpace")
-        public long baseSpace() { return XrSpatialUpdateSnapshotCreateInfoEXT.nbaseSpace(address()); }
+        public @NativeType("XrSpace") long baseSpace() { return XrSpatialUpdateSnapshotCreateInfoEXT.nbaseSpace(address()); }
         /** @return the value of the {@code time} field. */
-        @NativeType("XrTime")
-        public long time() { return XrSpatialUpdateSnapshotCreateInfoEXT.ntime(address()); }
+        public @NativeType("XrTime") long time() { return XrSpatialUpdateSnapshotCreateInfoEXT.ntime(address()); }
 
         /** Sets the specified value to the {@code type} field. */
         public XrSpatialUpdateSnapshotCreateInfoEXT.Buffer type(@NativeType("XrStructureType") int value) { XrSpatialUpdateSnapshotCreateInfoEXT.ntype(address(), value); return this; }

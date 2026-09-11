@@ -10,7 +10,6 @@ import java.nio.*;
 import org.lwjgl.system.*;
 
 import static org.lwjgl.system.Checks.*;
-import static org.lwjgl.system.JNI.*;
 import static org.lwjgl.system.MemoryUtil.*;
 
 public class NVShadingRateImage {
@@ -108,44 +107,6 @@ public class NVShadingRateImage {
             check(location, 3);
         }
         nglGetShadingRateSampleLocationivNV(rate, samples, index, memAddress(location));
-    }
-
-    /** {@code void glShadingRateImagePaletteNV(GLuint viewport, GLuint first, GLsizei count, GLenum const * rates)} */
-    public static void glShadingRateImagePaletteNV(@NativeType("GLuint") int viewport, @NativeType("GLuint") int first, @NativeType("GLenum const *") int[] rates) {
-        long __functionAddress = GL.getICD().glShadingRateImagePaletteNV;
-        if (CHECKS) {
-            check(__functionAddress);
-        }
-        callPV(viewport, first, rates.length, rates, __functionAddress);
-    }
-
-    /** {@code void glGetShadingRateImagePaletteNV(GLuint viewport, GLuint entry, GLenum * rate)} */
-    public static void glGetShadingRateImagePaletteNV(@NativeType("GLuint") int viewport, @NativeType("GLuint") int entry, @NativeType("GLenum *") int[] rate) {
-        long __functionAddress = GL.getICD().glGetShadingRateImagePaletteNV;
-        if (CHECKS) {
-            check(__functionAddress);
-            check(rate, 1);
-        }
-        callPV(viewport, entry, rate, __functionAddress);
-    }
-
-    /** {@code void glShadingRateSampleOrderCustomNV(GLenum rate, GLuint samples, GLint const * locations)} */
-    public static void glShadingRateSampleOrderCustomNV(@NativeType("GLenum") int rate, @NativeType("GLuint") int samples, @NativeType("GLint const *") int[] locations) {
-        long __functionAddress = GL.getICD().glShadingRateSampleOrderCustomNV;
-        if (CHECKS) {
-            check(__functionAddress);
-        }
-        callPV(rate, samples, locations, __functionAddress);
-    }
-
-    /** {@code void glGetShadingRateSampleLocationivNV(GLenum rate, GLuint samples, GLuint index, GLint * location)} */
-    public static void glGetShadingRateSampleLocationivNV(@NativeType("GLenum") int rate, @NativeType("GLuint") int samples, @NativeType("GLuint") int index, @NativeType("GLint *") int[] location) {
-        long __functionAddress = GL.getICD().glGetShadingRateSampleLocationivNV;
-        if (CHECKS) {
-            check(__functionAddress);
-            check(location, 3);
-        }
-        callPV(rate, samples, index, location, __functionAddress);
     }
 
 }

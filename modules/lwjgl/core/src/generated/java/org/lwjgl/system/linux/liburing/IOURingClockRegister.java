@@ -14,7 +14,6 @@ import org.lwjgl.system.*;
 
 import static org.lwjgl.system.Checks.*;
 import static org.lwjgl.system.MemoryUtil.*;
-import static org.lwjgl.system.MemoryStack.*;
 
 /**
  * <pre>{@code
@@ -38,7 +37,7 @@ public class IOURingClockRegister extends Struct<IOURingClockRegister> implement
         __RESV;
 
     static {
-        Layout layout = __struct(
+        var layout = __struct(
             __member(4),
             __array(4, 3)
         );
@@ -66,15 +65,15 @@ public class IOURingClockRegister extends Struct<IOURingClockRegister> implement
      * <p>The created instance holds a strong reference to the container object.</p>
      */
     public IOURingClockRegister(ByteBuffer container) {
-        super(memAddress(container), __checkContainer(container, SIZEOF));
+        __checkContainer(container, SIZEOF);
+        super(memAddress(container), container);
     }
 
     @Override
     public int sizeof() { return SIZEOF; }
 
     /** @return the value of the {@code clockid} field. */
-    @NativeType("__u32")
-    public int clockid() { return nclockid(address()); }
+    public @NativeType("__u32") int clockid() { return nclockid(address()); }
 
     /** Sets the specified value to the {@code clockid} field. */
     public IOURingClockRegister clockid(@NativeType("__u32") int value) { nclockid(address(), value); return this; }
@@ -105,7 +104,7 @@ public class IOURingClockRegister extends Struct<IOURingClockRegister> implement
 
     /** Returns a new {@code IOURingClockRegister} instance allocated with {@link BufferUtils}. */
     public static IOURingClockRegister create() {
-        ByteBuffer container = BufferUtils.createByteBuffer(SIZEOF);
+        var container = BufferUtils.createByteBuffer(SIZEOF);
         return new IOURingClockRegister(memAddress(container), container);
     }
 
@@ -143,7 +142,7 @@ public class IOURingClockRegister extends Struct<IOURingClockRegister> implement
      * @param capacity the buffer capacity
      */
     public static IOURingClockRegister.Buffer create(int capacity) {
-        ByteBuffer container = __create(capacity, SIZEOF);
+        var container = __create(capacity, SIZEOF);
         return new Buffer(memAddress(container), container, -1, 0, capacity, capacity);
     }
 
@@ -202,22 +201,20 @@ public class IOURingClockRegister extends Struct<IOURingClockRegister> implement
 
     // -----------------------------------
 
-    /** Unsafe version of {@link #clockid}. */
+    /** Unsafe version of {@link #clockid() clockid}. */
     public static int nclockid(long struct) { return memGetInt(struct + IOURingClockRegister.CLOCKID); }
     static IntBuffer n__resv(long struct) { return memIntBuffer(struct + IOURingClockRegister.__RESV, 3); }
-    static int n__resv(long struct, int index) {
-        return memGetInt(struct + IOURingClockRegister.__RESV + check(index, 3) * 4);
-    }
+    static int n__resv(long struct, int index) { return memGetInt(struct + IOURingClockRegister.__RESV + check(index, 3) * 4); }
 
     /** Unsafe version of {@link #clockid(int) clockid}. */
     public static void nclockid(long struct, int value) { memPutInt(struct + IOURingClockRegister.CLOCKID, value); }
     static void n__resv(long struct, IntBuffer value) {
-        if (CHECKS) { checkGT(value, 3); }
+        if (CHECKS) {
+            checkGT(value, 3);
+        }
         memCopy(memAddress(value), struct + IOURingClockRegister.__RESV, value.remaining() * 4);
     }
-    static void n__resv(long struct, int index, int value) {
-        memPutInt(struct + IOURingClockRegister.__RESV + check(index, 3) * 4, value);
-    }
+    static void n__resv(long struct, int index, int value) { memPutInt(struct + IOURingClockRegister.__RESV + check(index, 3) * 4, value); }
 
     // -----------------------------------
 
@@ -263,8 +260,7 @@ public class IOURingClockRegister extends Struct<IOURingClockRegister> implement
         }
 
         /** @return the value of the {@code clockid} field. */
-        @NativeType("__u32")
-        public int clockid() { return IOURingClockRegister.nclockid(address()); }
+        public @NativeType("__u32") int clockid() { return IOURingClockRegister.nclockid(address()); }
 
         /** Sets the specified value to the {@code clockid} field. */
         public IOURingClockRegister.Buffer clockid(@NativeType("__u32") int value) { IOURingClockRegister.nclockid(address(), value); return this; }

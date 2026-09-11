@@ -13,7 +13,6 @@ import org.lwjgl.*;
 import org.lwjgl.system.*;
 
 import static org.lwjgl.system.MemoryUtil.*;
-import static org.lwjgl.system.MemoryStack.*;
 
 /**
  * <pre>{@code
@@ -42,7 +41,7 @@ public class VkCommandBufferAllocateInfo extends Struct<VkCommandBufferAllocateI
         COMMANDBUFFERCOUNT;
 
     static {
-        Layout layout = __struct(
+        var layout = __struct(
             __member(4),
             __member(POINTER_SIZE),
             __member(8),
@@ -76,27 +75,23 @@ public class VkCommandBufferAllocateInfo extends Struct<VkCommandBufferAllocateI
      * <p>The created instance holds a strong reference to the container object.</p>
      */
     public VkCommandBufferAllocateInfo(ByteBuffer container) {
-        super(memAddress(container), __checkContainer(container, SIZEOF));
+        __checkContainer(container, SIZEOF);
+        super(memAddress(container), container);
     }
 
     @Override
     public int sizeof() { return SIZEOF; }
 
     /** @return the value of the {@code sType} field. */
-    @NativeType("VkStructureType")
-    public int sType() { return nsType(address()); }
+    public @NativeType("VkStructureType") int sType() { return nsType(address()); }
     /** @return the value of the {@code pNext} field. */
-    @NativeType("void const *")
-    public long pNext() { return npNext(address()); }
+    public @NativeType("void const *") long pNext() { return npNext(address()); }
     /** @return the value of the {@code commandPool} field. */
-    @NativeType("VkCommandPool")
-    public long commandPool() { return ncommandPool(address()); }
+    public @NativeType("VkCommandPool") long commandPool() { return ncommandPool(address()); }
     /** @return the value of the {@code level} field. */
-    @NativeType("VkCommandBufferLevel")
-    public int level() { return nlevel(address()); }
+    public @NativeType("VkCommandBufferLevel") int level() { return nlevel(address()); }
     /** @return the value of the {@code commandBufferCount} field. */
-    @NativeType("uint32_t")
-    public int commandBufferCount() { return ncommandBufferCount(address()); }
+    public @NativeType("uint32_t") int commandBufferCount() { return ncommandBufferCount(address()); }
 
     /** Sets the specified value to the {@code sType} field. */
     public VkCommandBufferAllocateInfo sType(@NativeType("VkStructureType") int value) { nsType(address(), value); return this; }
@@ -124,7 +119,6 @@ public class VkCommandBufferAllocateInfo extends Struct<VkCommandBufferAllocateI
         commandPool(commandPool);
         level(level);
         commandBufferCount(commandBufferCount);
-
         return this;
     }
 
@@ -154,7 +148,7 @@ public class VkCommandBufferAllocateInfo extends Struct<VkCommandBufferAllocateI
 
     /** Returns a new {@code VkCommandBufferAllocateInfo} instance allocated with {@link BufferUtils}. */
     public static VkCommandBufferAllocateInfo create() {
-        ByteBuffer container = BufferUtils.createByteBuffer(SIZEOF);
+        var container = BufferUtils.createByteBuffer(SIZEOF);
         return new VkCommandBufferAllocateInfo(memAddress(container), container);
     }
 
@@ -192,7 +186,7 @@ public class VkCommandBufferAllocateInfo extends Struct<VkCommandBufferAllocateI
      * @param capacity the buffer capacity
      */
     public static VkCommandBufferAllocateInfo.Buffer create(int capacity) {
-        ByteBuffer container = __create(capacity, SIZEOF);
+        var container = __create(capacity, SIZEOF);
         return new Buffer(memAddress(container), container, -1, 0, capacity, capacity);
     }
 
@@ -251,15 +245,15 @@ public class VkCommandBufferAllocateInfo extends Struct<VkCommandBufferAllocateI
 
     // -----------------------------------
 
-    /** Unsafe version of {@link #sType}. */
+    /** Unsafe version of {@link #sType() sType}. */
     public static int nsType(long struct) { return memGetInt(struct + VkCommandBufferAllocateInfo.STYPE); }
-    /** Unsafe version of {@link #pNext}. */
+    /** Unsafe version of {@link #pNext() pNext}. */
     public static long npNext(long struct) { return memGetAddress(struct + VkCommandBufferAllocateInfo.PNEXT); }
-    /** Unsafe version of {@link #commandPool}. */
+    /** Unsafe version of {@link #commandPool() commandPool}. */
     public static long ncommandPool(long struct) { return memGetLong(struct + VkCommandBufferAllocateInfo.COMMANDPOOL); }
-    /** Unsafe version of {@link #level}. */
+    /** Unsafe version of {@link #level() level}. */
     public static int nlevel(long struct) { return memGetInt(struct + VkCommandBufferAllocateInfo.LEVEL); }
-    /** Unsafe version of {@link #commandBufferCount}. */
+    /** Unsafe version of {@link #commandBufferCount() commandBufferCount}. */
     public static int ncommandBufferCount(long struct) { return memGetInt(struct + VkCommandBufferAllocateInfo.COMMANDBUFFERCOUNT); }
 
     /** Unsafe version of {@link #sType(int) sType}. */
@@ -317,20 +311,15 @@ public class VkCommandBufferAllocateInfo extends Struct<VkCommandBufferAllocateI
         }
 
         /** @return the value of the {@code sType} field. */
-        @NativeType("VkStructureType")
-        public int sType() { return VkCommandBufferAllocateInfo.nsType(address()); }
+        public @NativeType("VkStructureType") int sType() { return VkCommandBufferAllocateInfo.nsType(address()); }
         /** @return the value of the {@code pNext} field. */
-        @NativeType("void const *")
-        public long pNext() { return VkCommandBufferAllocateInfo.npNext(address()); }
+        public @NativeType("void const *") long pNext() { return VkCommandBufferAllocateInfo.npNext(address()); }
         /** @return the value of the {@code commandPool} field. */
-        @NativeType("VkCommandPool")
-        public long commandPool() { return VkCommandBufferAllocateInfo.ncommandPool(address()); }
+        public @NativeType("VkCommandPool") long commandPool() { return VkCommandBufferAllocateInfo.ncommandPool(address()); }
         /** @return the value of the {@code level} field. */
-        @NativeType("VkCommandBufferLevel")
-        public int level() { return VkCommandBufferAllocateInfo.nlevel(address()); }
+        public @NativeType("VkCommandBufferLevel") int level() { return VkCommandBufferAllocateInfo.nlevel(address()); }
         /** @return the value of the {@code commandBufferCount} field. */
-        @NativeType("uint32_t")
-        public int commandBufferCount() { return VkCommandBufferAllocateInfo.ncommandBufferCount(address()); }
+        public @NativeType("uint32_t") int commandBufferCount() { return VkCommandBufferAllocateInfo.ncommandBufferCount(address()); }
 
         /** Sets the specified value to the {@code sType} field. */
         public VkCommandBufferAllocateInfo.Buffer sType(@NativeType("VkStructureType") int value) { VkCommandBufferAllocateInfo.nsType(address(), value); return this; }

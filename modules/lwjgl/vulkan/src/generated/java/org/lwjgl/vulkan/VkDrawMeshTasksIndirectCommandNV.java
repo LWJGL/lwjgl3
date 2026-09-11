@@ -13,7 +13,6 @@ import org.lwjgl.*;
 import org.lwjgl.system.*;
 
 import static org.lwjgl.system.MemoryUtil.*;
-import static org.lwjgl.system.MemoryStack.*;
 
 /**
  * <pre>{@code
@@ -36,7 +35,7 @@ public class VkDrawMeshTasksIndirectCommandNV extends Struct<VkDrawMeshTasksIndi
         FIRSTTASK;
 
     static {
-        Layout layout = __struct(
+        var layout = __struct(
             __member(4),
             __member(4)
         );
@@ -64,18 +63,17 @@ public class VkDrawMeshTasksIndirectCommandNV extends Struct<VkDrawMeshTasksIndi
      * <p>The created instance holds a strong reference to the container object.</p>
      */
     public VkDrawMeshTasksIndirectCommandNV(ByteBuffer container) {
-        super(memAddress(container), __checkContainer(container, SIZEOF));
+        __checkContainer(container, SIZEOF);
+        super(memAddress(container), container);
     }
 
     @Override
     public int sizeof() { return SIZEOF; }
 
     /** @return the value of the {@code taskCount} field. */
-    @NativeType("uint32_t")
-    public int taskCount() { return ntaskCount(address()); }
+    public @NativeType("uint32_t") int taskCount() { return ntaskCount(address()); }
     /** @return the value of the {@code firstTask} field. */
-    @NativeType("uint32_t")
-    public int firstTask() { return nfirstTask(address()); }
+    public @NativeType("uint32_t") int firstTask() { return nfirstTask(address()); }
 
     /** Sets the specified value to the {@code taskCount} field. */
     public VkDrawMeshTasksIndirectCommandNV taskCount(@NativeType("uint32_t") int value) { ntaskCount(address(), value); return this; }
@@ -89,7 +87,6 @@ public class VkDrawMeshTasksIndirectCommandNV extends Struct<VkDrawMeshTasksIndi
     ) {
         taskCount(taskCount);
         firstTask(firstTask);
-
         return this;
     }
 
@@ -119,7 +116,7 @@ public class VkDrawMeshTasksIndirectCommandNV extends Struct<VkDrawMeshTasksIndi
 
     /** Returns a new {@code VkDrawMeshTasksIndirectCommandNV} instance allocated with {@link BufferUtils}. */
     public static VkDrawMeshTasksIndirectCommandNV create() {
-        ByteBuffer container = BufferUtils.createByteBuffer(SIZEOF);
+        var container = BufferUtils.createByteBuffer(SIZEOF);
         return new VkDrawMeshTasksIndirectCommandNV(memAddress(container), container);
     }
 
@@ -157,7 +154,7 @@ public class VkDrawMeshTasksIndirectCommandNV extends Struct<VkDrawMeshTasksIndi
      * @param capacity the buffer capacity
      */
     public static VkDrawMeshTasksIndirectCommandNV.Buffer create(int capacity) {
-        ByteBuffer container = __create(capacity, SIZEOF);
+        var container = __create(capacity, SIZEOF);
         return new Buffer(memAddress(container), container, -1, 0, capacity, capacity);
     }
 
@@ -216,9 +213,9 @@ public class VkDrawMeshTasksIndirectCommandNV extends Struct<VkDrawMeshTasksIndi
 
     // -----------------------------------
 
-    /** Unsafe version of {@link #taskCount}. */
+    /** Unsafe version of {@link #taskCount() taskCount}. */
     public static int ntaskCount(long struct) { return memGetInt(struct + VkDrawMeshTasksIndirectCommandNV.TASKCOUNT); }
-    /** Unsafe version of {@link #firstTask}. */
+    /** Unsafe version of {@link #firstTask() firstTask}. */
     public static int nfirstTask(long struct) { return memGetInt(struct + VkDrawMeshTasksIndirectCommandNV.FIRSTTASK); }
 
     /** Unsafe version of {@link #taskCount(int) taskCount}. */
@@ -270,11 +267,9 @@ public class VkDrawMeshTasksIndirectCommandNV extends Struct<VkDrawMeshTasksIndi
         }
 
         /** @return the value of the {@code taskCount} field. */
-        @NativeType("uint32_t")
-        public int taskCount() { return VkDrawMeshTasksIndirectCommandNV.ntaskCount(address()); }
+        public @NativeType("uint32_t") int taskCount() { return VkDrawMeshTasksIndirectCommandNV.ntaskCount(address()); }
         /** @return the value of the {@code firstTask} field. */
-        @NativeType("uint32_t")
-        public int firstTask() { return VkDrawMeshTasksIndirectCommandNV.nfirstTask(address()); }
+        public @NativeType("uint32_t") int firstTask() { return VkDrawMeshTasksIndirectCommandNV.nfirstTask(address()); }
 
         /** Sets the specified value to the {@code taskCount} field. */
         public VkDrawMeshTasksIndirectCommandNV.Buffer taskCount(@NativeType("uint32_t") int value) { VkDrawMeshTasksIndirectCommandNV.ntaskCount(address(), value); return this; }

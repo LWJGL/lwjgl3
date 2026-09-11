@@ -6,24 +6,19 @@
 package org.lwjgl.glfw;
 
 import org.lwjgl.system.*;
+import org.lwjgl.system.ffm.*;
 
-import static org.lwjgl.system.APIUtil.*;
-import static org.lwjgl.system.Checks.*;
-import static org.lwjgl.system.JNI.*;
+import static org.lwjgl.system.ffm.FFM.*;
 
 public class GLFWNativeCocoa {
 
-    /** Contains the function pointers loaded from {@code GLFW.getLibrary()}. */
-    public static final class Functions {
+    public static final Binding $ = ffmGenerate(Binding.class, GLFW.LIBRARY_CONFIG);
 
-        private Functions() {}
-
-        /** Function address. */
-        public static final long
-            GetCocoaMonitor = apiGetFunctionAddress(GLFW.getLibrary(), "glfwGetCocoaMonitor"),
-            GetCocoaWindow  = apiGetFunctionAddress(GLFW.getLibrary(), "glfwGetCocoaWindow"),
-            GetCocoaView    = apiGetFunctionAddress(GLFW.getLibrary(), "glfwGetCocoaView");
-
+    @FFMPrefix("glfw")
+    public interface Binding {
+        int GetCocoaMonitor(@FFMPointer long monitor);
+        @FFMPointer long GetCocoaWindow(@FFMPointer long window);
+        @FFMPointer long GetCocoaView(@FFMPointer long window);
     }
 
     protected GLFWNativeCocoa() {
@@ -33,37 +28,22 @@ public class GLFWNativeCocoa {
     // --- [ glfwGetCocoaMonitor ] ---
 
     /** {@code CGDirectDisplayID glfwGetCocoaMonitor(GLFWmonitor * monitor)} */
-    @NativeType("CGDirectDisplayID")
-    public static int glfwGetCocoaMonitor(@NativeType("GLFWmonitor *") long monitor) {
-        long __functionAddress = Functions.GetCocoaMonitor;
-        if (CHECKS) {
-            check(monitor);
-        }
-        return invokePI(monitor, __functionAddress);
+    public static @NativeType("CGDirectDisplayID") int glfwGetCocoaMonitor(@NativeType("GLFWmonitor *") long monitor) {
+        return $.GetCocoaMonitor(monitor);
     }
 
     // --- [ glfwGetCocoaWindow ] ---
 
     /** {@code id glfwGetCocoaWindow(GLFWwindow * window)} */
-    @NativeType("id")
-    public static long glfwGetCocoaWindow(@NativeType("GLFWwindow *") long window) {
-        long __functionAddress = Functions.GetCocoaWindow;
-        if (CHECKS) {
-            check(window);
-        }
-        return invokePP(window, __functionAddress);
+    public static @NativeType("id") long glfwGetCocoaWindow(@NativeType("GLFWwindow *") long window) {
+        return $.GetCocoaWindow(window);
     }
 
     // --- [ glfwGetCocoaView ] ---
 
     /** {@code id glfwGetCocoaView(GLFWwindow * window)} */
-    @NativeType("id")
-    public static long glfwGetCocoaView(@NativeType("GLFWwindow *") long window) {
-        long __functionAddress = Functions.GetCocoaView;
-        if (CHECKS) {
-            check(window);
-        }
-        return invokePP(window, __functionAddress);
+    public static @NativeType("id") long glfwGetCocoaView(@NativeType("GLFWwindow *") long window) {
+        return $.GetCocoaView(window);
     }
 
 }

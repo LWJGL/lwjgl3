@@ -14,7 +14,6 @@ import org.lwjgl.system.*;
 
 import static org.lwjgl.system.Checks.*;
 import static org.lwjgl.system.MemoryUtil.*;
-import static org.lwjgl.system.MemoryStack.*;
 
 /**
  * <pre><code>
@@ -42,7 +41,7 @@ public class FMOD_CODEC_STATE extends Struct<FMOD_CODEC_STATE> implements Native
         NUMSUBSOUNDS;
 
     static {
-        Layout layout = __struct(
+        var layout = __struct(
             __member(POINTER_SIZE),
             __member(POINTER_SIZE),
             __member(POINTER_SIZE),
@@ -74,21 +73,19 @@ public class FMOD_CODEC_STATE extends Struct<FMOD_CODEC_STATE> implements Native
      * <p>The created instance holds a strong reference to the container object.</p>
      */
     public FMOD_CODEC_STATE(ByteBuffer container) {
-        super(memAddress(container), __checkContainer(container, SIZEOF));
+        __checkContainer(container, SIZEOF);
+        super(memAddress(container), container);
     }
 
     @Override
     public int sizeof() { return SIZEOF; }
 
     /** @return a {@link ByteBuffer} view of the data pointed to by the {@code plugindata} field. */
-    @NativeType("void *")
-    public ByteBuffer plugindata(int capacity) { return nplugindata(address(), capacity); }
+    public @NativeType("void *") ByteBuffer plugindata(int capacity) { return nplugindata(address(), capacity); }
     /** @return a {@link FMOD_CODEC_WAVEFORMAT} view of the struct pointed to by the {@code waveformat} field. */
-    @NativeType("struct FMOD_CODEC_WAVEFORMAT *")
-    public FMOD_CODEC_WAVEFORMAT waveformat() { return nwaveformat(address()); }
+    public @NativeType("struct FMOD_CODEC_WAVEFORMAT *") FMOD_CODEC_WAVEFORMAT waveformat() { return nwaveformat(address()); }
     /** @return a {@link FMOD_CODEC_STATE_FUNCTIONS} view of the struct pointed to by the {@code functions} field. */
-    @NativeType("FMOD_CODEC_STATE_FUNCTIONS *")
-    public FMOD_CODEC_STATE_FUNCTIONS functions() { return nfunctions(address()); }
+    public @NativeType("FMOD_CODEC_STATE_FUNCTIONS *") FMOD_CODEC_STATE_FUNCTIONS functions() { return nfunctions(address()); }
     /** @return the value of the {@code numsubsounds} field. */
     public int numsubsounds() { return nnumsubsounds(address()); }
 
@@ -112,7 +109,6 @@ public class FMOD_CODEC_STATE extends Struct<FMOD_CODEC_STATE> implements Native
         waveformat(waveformat);
         functions(functions);
         numsubsounds(numsubsounds);
-
         return this;
     }
 
@@ -142,7 +138,7 @@ public class FMOD_CODEC_STATE extends Struct<FMOD_CODEC_STATE> implements Native
 
     /** Returns a new {@code FMOD_CODEC_STATE} instance allocated with {@link BufferUtils}. */
     public static FMOD_CODEC_STATE create() {
-        ByteBuffer container = BufferUtils.createByteBuffer(SIZEOF);
+        var container = BufferUtils.createByteBuffer(SIZEOF);
         return new FMOD_CODEC_STATE(memAddress(container), container);
     }
 
@@ -180,7 +176,7 @@ public class FMOD_CODEC_STATE extends Struct<FMOD_CODEC_STATE> implements Native
      * @param capacity the buffer capacity
      */
     public static FMOD_CODEC_STATE.Buffer create(int capacity) {
-        ByteBuffer container = __create(capacity, SIZEOF);
+        var container = __create(capacity, SIZEOF);
         return new Buffer(memAddress(container), container, -1, 0, capacity, capacity);
     }
 
@@ -241,11 +237,11 @@ public class FMOD_CODEC_STATE extends Struct<FMOD_CODEC_STATE> implements Native
 
     /** Unsafe version of {@link #plugindata(int) plugindata}. */
     public static ByteBuffer nplugindata(long struct, int capacity) { return memByteBuffer(memGetAddress(struct + FMOD_CODEC_STATE.PLUGINDATA), capacity); }
-    /** Unsafe version of {@link #waveformat}. */
+    /** Unsafe version of {@link #waveformat() waveformat}. */
     public static FMOD_CODEC_WAVEFORMAT nwaveformat(long struct) { return FMOD_CODEC_WAVEFORMAT.create(memGetAddress(struct + FMOD_CODEC_STATE.WAVEFORMAT)); }
-    /** Unsafe version of {@link #functions}. */
+    /** Unsafe version of {@link #functions() functions}. */
     public static FMOD_CODEC_STATE_FUNCTIONS nfunctions(long struct) { return FMOD_CODEC_STATE_FUNCTIONS.create(memGetAddress(struct + FMOD_CODEC_STATE.FUNCTIONS)); }
-    /** Unsafe version of {@link #numsubsounds}. */
+    /** Unsafe version of {@link #numsubsounds() numsubsounds}. */
     public static int nnumsubsounds(long struct) { return memGetInt(struct + FMOD_CODEC_STATE.NUMSUBSOUNDS); }
 
     /** Unsafe version of {@link #plugindata(ByteBuffer) plugindata}. */
@@ -265,7 +261,7 @@ public class FMOD_CODEC_STATE extends Struct<FMOD_CODEC_STATE> implements Native
     public static void validate(long struct) {
         check(memGetAddress(struct + FMOD_CODEC_STATE.PLUGINDATA));
         check(memGetAddress(struct + FMOD_CODEC_STATE.WAVEFORMAT));
-        long functions = memGetAddress(struct + FMOD_CODEC_STATE.FUNCTIONS);
+        var functions = memGetAddress(struct + FMOD_CODEC_STATE.FUNCTIONS);
         check(functions);
         FMOD_CODEC_STATE_FUNCTIONS.validate(functions);
     }
@@ -314,14 +310,11 @@ public class FMOD_CODEC_STATE extends Struct<FMOD_CODEC_STATE> implements Native
         }
 
         /** @return a {@link ByteBuffer} view of the data pointed to by the {@code plugindata} field. */
-        @NativeType("void *")
-        public ByteBuffer plugindata(int capacity) { return FMOD_CODEC_STATE.nplugindata(address(), capacity); }
+        public @NativeType("void *") ByteBuffer plugindata(int capacity) { return FMOD_CODEC_STATE.nplugindata(address(), capacity); }
         /** @return a {@link FMOD_CODEC_WAVEFORMAT} view of the struct pointed to by the {@code waveformat} field. */
-        @NativeType("struct FMOD_CODEC_WAVEFORMAT *")
-        public FMOD_CODEC_WAVEFORMAT waveformat() { return FMOD_CODEC_STATE.nwaveformat(address()); }
+        public @NativeType("struct FMOD_CODEC_WAVEFORMAT *") FMOD_CODEC_WAVEFORMAT waveformat() { return FMOD_CODEC_STATE.nwaveformat(address()); }
         /** @return a {@link FMOD_CODEC_STATE_FUNCTIONS} view of the struct pointed to by the {@code functions} field. */
-        @NativeType("FMOD_CODEC_STATE_FUNCTIONS *")
-        public FMOD_CODEC_STATE_FUNCTIONS functions() { return FMOD_CODEC_STATE.nfunctions(address()); }
+        public @NativeType("FMOD_CODEC_STATE_FUNCTIONS *") FMOD_CODEC_STATE_FUNCTIONS functions() { return FMOD_CODEC_STATE.nfunctions(address()); }
         /** @return the value of the {@code numsubsounds} field. */
         public int numsubsounds() { return FMOD_CODEC_STATE.nnumsubsounds(address()); }
 

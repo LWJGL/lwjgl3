@@ -5,15 +5,26 @@
  */
 package org.lwjgl.openxr;
 
+import java.lang.foreign.*;
 import java.nio.*;
 
 import org.lwjgl.system.*;
+import org.lwjgl.system.ffm.*;
 
 import static org.lwjgl.system.Checks.*;
-import static org.lwjgl.system.JNI.*;
 import static org.lwjgl.system.MemoryUtil.*;
+import static org.lwjgl.system.ffm.FFM.*;
 
 public class METASpatialEntityPersistence {
+
+    public static final Binding $ = ffmGenerate(Binding.class, XR.LIBRARY_CONFIG);
+
+    @FFMFunctionAddress
+    @FFMPrefix("xr")
+    public interface Binding {
+        int SaveSpacesMETA(MemorySegment __functionAddress, @FFMPointer long session, @FFMPointer long info, @FFMPointer long requestId);
+        int EraseSpacesMETA(MemorySegment __functionAddress, @FFMPointer long session, @FFMPointer long info, @FFMPointer long requestId);
+    }
 
     public static final int XR_META_spatial_entity_persistence_SPEC_VERSION = 1;
 
@@ -43,17 +54,15 @@ public class METASpatialEntityPersistence {
 
     /** {@code XrResult xrSaveSpacesMETA(XrSession session, XrSpacesSaveInfoMETA const * info, XrAsyncRequestIdFB * requestId)} */
     public static int nxrSaveSpacesMETA(XrSession session, long info, long requestId) {
-        long __functionAddress = session.getCapabilities().xrSaveSpacesMETA;
+        var __functionAddress = session.capabilities().xrSaveSpacesMETA;
         if (CHECKS) {
-            check(__functionAddress);
             XrSpacesSaveInfoMETA.validate(info);
         }
-        return callPPPI(session.address(), info, requestId, __functionAddress);
+        return $.SaveSpacesMETA(__functionAddress, session.address(), info, requestId);
     }
 
     /** {@code XrResult xrSaveSpacesMETA(XrSession session, XrSpacesSaveInfoMETA const * info, XrAsyncRequestIdFB * requestId)} */
-    @NativeType("XrResult")
-    public static int xrSaveSpacesMETA(XrSession session, @NativeType("XrSpacesSaveInfoMETA const *") XrSpacesSaveInfoMETA info, @NativeType("XrAsyncRequestIdFB *") LongBuffer requestId) {
+    public static @NativeType("XrResult") int xrSaveSpacesMETA(XrSession session, @NativeType("XrSpacesSaveInfoMETA const *") XrSpacesSaveInfoMETA info, @NativeType("XrAsyncRequestIdFB *") LongBuffer requestId) {
         if (CHECKS) {
             check(requestId, 1);
         }
@@ -64,16 +73,12 @@ public class METASpatialEntityPersistence {
 
     /** {@code XrResult xrEraseSpacesMETA(XrSession session, XrSpacesEraseInfoMETA const * info, XrAsyncRequestIdFB * requestId)} */
     public static int nxrEraseSpacesMETA(XrSession session, long info, long requestId) {
-        long __functionAddress = session.getCapabilities().xrEraseSpacesMETA;
-        if (CHECKS) {
-            check(__functionAddress);
-        }
-        return callPPPI(session.address(), info, requestId, __functionAddress);
+        var __functionAddress = session.capabilities().xrEraseSpacesMETA;
+        return $.EraseSpacesMETA(__functionAddress, session.address(), info, requestId);
     }
 
     /** {@code XrResult xrEraseSpacesMETA(XrSession session, XrSpacesEraseInfoMETA const * info, XrAsyncRequestIdFB * requestId)} */
-    @NativeType("XrResult")
-    public static int xrEraseSpacesMETA(XrSession session, @NativeType("XrSpacesEraseInfoMETA const *") XrSpacesEraseInfoMETA info, @NativeType("XrAsyncRequestIdFB *") LongBuffer requestId) {
+    public static @NativeType("XrResult") int xrEraseSpacesMETA(XrSession session, @NativeType("XrSpacesEraseInfoMETA const *") XrSpacesEraseInfoMETA info, @NativeType("XrAsyncRequestIdFB *") LongBuffer requestId) {
         if (CHECKS) {
             check(requestId, 1);
         }

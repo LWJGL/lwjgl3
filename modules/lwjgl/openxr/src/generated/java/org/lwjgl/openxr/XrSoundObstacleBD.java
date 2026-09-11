@@ -5,25 +5,20 @@
  */
 package org.lwjgl.openxr;
 
-/** Wraps an {@code XrSoundObstacleBD} handle. */
-public class XrSoundObstacleBD extends DispatchableHandle {
+/**
+ * Wraps an {@code XrSoundObstacleBD} handle.
+ *
+ * @param address                the native {@code XrSoundObstacleBD} handle
+ * @param spatialAudioRendererBD the {@code XrSpatialAudioRendererBD} from which {@code address} was created
+ */
+public record XrSoundObstacleBD(
+    long address,
+    XrSpatialAudioRendererBD spatialAudioRendererBD
+) implements DispatchableHandle {
 
-    private final XrSpatialAudioRendererBD spatialAudioRendererBD;
-
-    /**
-     * Creates an {@code XrSoundObstacleBD} using the specified native handle and {@code XrSpatialAudioRendererBD}.
-     *
-     * @param handle                 the native {@code XrSoundObstacleBD} handle
-     * @param spatialAudioRendererBD the {@code XrSpatialAudioRendererBD} from which {@code handle} was created
-     */
-    public XrSoundObstacleBD(long handle, XrSpatialAudioRendererBD spatialAudioRendererBD) {
-        super(handle, spatialAudioRendererBD.getCapabilities());
-        this.spatialAudioRendererBD = spatialAudioRendererBD;
-    }
-
-    /** Returns the {@code XrSpatialAudioRendererBD} from which this handle was created. */
-    public XrSpatialAudioRendererBD getSpatialAudioRendererBD() {
-        return spatialAudioRendererBD;
+    @Override
+    public XRCapabilities capabilities() {
+        return spatialAudioRendererBD.capabilities();
     }
 
 }

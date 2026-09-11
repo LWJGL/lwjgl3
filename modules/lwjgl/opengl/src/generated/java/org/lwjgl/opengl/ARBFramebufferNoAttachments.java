@@ -10,7 +10,6 @@ import java.nio.*;
 import org.lwjgl.system.*;
 
 import static org.lwjgl.system.Checks.*;
-import static org.lwjgl.system.JNI.*;
 import static org.lwjgl.system.MemoryStack.*;
 import static org.lwjgl.system.MemoryUtil.*;
 
@@ -55,8 +54,7 @@ public class ARBFramebufferNoAttachments {
     }
 
     /** {@code void glGetFramebufferParameteriv(GLenum target, GLenum pname, GLint * params)} */
-    @NativeType("void")
-    public static int glGetFramebufferParameteri(@NativeType("GLenum") int target, @NativeType("GLenum") int pname) {
+    public static @NativeType("void") int glGetFramebufferParameteri(@NativeType("GLenum") int target, @NativeType("GLenum") int pname) {
         return GL43C.glGetFramebufferParameteri(target, pname);
     }
 
@@ -79,31 +77,16 @@ public class ARBFramebufferNoAttachments {
     }
 
     /** {@code void glGetNamedFramebufferParameterivEXT(GLuint framebuffer, GLenum pname, GLint * params)} */
-    @NativeType("void")
-    public static int glGetNamedFramebufferParameteriEXT(@NativeType("GLuint") int framebuffer, @NativeType("GLenum") int pname) {
-        MemoryStack stack = stackGet(); int stackPointer = stack.getPointer();
+    public static @NativeType("void") int glGetNamedFramebufferParameteriEXT(@NativeType("GLuint") int framebuffer, @NativeType("GLenum") int pname) {
+        var stack = stackGet();
+        var stackPointer = stack.getPointer();
         try {
-            IntBuffer params = stack.callocInt(1);
+            var params = stack.callocInt(1);
             nglGetNamedFramebufferParameterivEXT(framebuffer, pname, memAddress(params));
             return params.get(0);
         } finally {
             stack.setPointer(stackPointer);
         }
-    }
-
-    /** {@code void glGetFramebufferParameteriv(GLenum target, GLenum pname, GLint * params)} */
-    public static void glGetFramebufferParameteriv(@NativeType("GLenum") int target, @NativeType("GLenum") int pname, @NativeType("GLint *") int[] params) {
-        GL43C.glGetFramebufferParameteriv(target, pname, params);
-    }
-
-    /** {@code void glGetNamedFramebufferParameterivEXT(GLuint framebuffer, GLenum pname, GLint * params)} */
-    public static void glGetNamedFramebufferParameterivEXT(@NativeType("GLuint") int framebuffer, @NativeType("GLenum") int pname, @NativeType("GLint *") int[] params) {
-        long __functionAddress = GL.getICD().glGetNamedFramebufferParameterivEXT;
-        if (CHECKS) {
-            check(__functionAddress);
-            check(params, 1);
-        }
-        callPV(framebuffer, pname, params, __functionAddress);
     }
 
 }

@@ -13,7 +13,6 @@ import org.lwjgl.*;
 import org.lwjgl.system.*;
 
 import static org.lwjgl.system.MemoryUtil.*;
-import static org.lwjgl.system.MemoryStack.*;
 
 /**
  * <pre>{@code
@@ -46,7 +45,7 @@ public class XrVirtualKeyboardTextureDataMETA extends Struct<XrVirtualKeyboardTe
         BUFFER;
 
     static {
-        Layout layout = __struct(
+        var layout = __struct(
             __member(4),
             __member(POINTER_SIZE),
             __member(4),
@@ -84,33 +83,27 @@ public class XrVirtualKeyboardTextureDataMETA extends Struct<XrVirtualKeyboardTe
      * <p>The created instance holds a strong reference to the container object.</p>
      */
     public XrVirtualKeyboardTextureDataMETA(ByteBuffer container) {
-        super(memAddress(container), __checkContainer(container, SIZEOF));
+        __checkContainer(container, SIZEOF);
+        super(memAddress(container), container);
     }
 
     @Override
     public int sizeof() { return SIZEOF; }
 
     /** @return the value of the {@code type} field. */
-    @NativeType("XrStructureType")
-    public int type() { return ntype(address()); }
+    public @NativeType("XrStructureType") int type() { return ntype(address()); }
     /** @return the value of the {@code next} field. */
-    @NativeType("void *")
-    public long next() { return nnext(address()); }
+    public @NativeType("void *") long next() { return nnext(address()); }
     /** @return the value of the {@code textureWidth} field. */
-    @NativeType("uint32_t")
-    public int textureWidth() { return ntextureWidth(address()); }
+    public @NativeType("uint32_t") int textureWidth() { return ntextureWidth(address()); }
     /** @return the value of the {@code textureHeight} field. */
-    @NativeType("uint32_t")
-    public int textureHeight() { return ntextureHeight(address()); }
+    public @NativeType("uint32_t") int textureHeight() { return ntextureHeight(address()); }
     /** @return the value of the {@code bufferCapacityInput} field. */
-    @NativeType("uint32_t")
-    public int bufferCapacityInput() { return nbufferCapacityInput(address()); }
+    public @NativeType("uint32_t") int bufferCapacityInput() { return nbufferCapacityInput(address()); }
     /** @return the value of the {@code bufferCountOutput} field. */
-    @NativeType("uint32_t")
-    public int bufferCountOutput() { return nbufferCountOutput(address()); }
+    public @NativeType("uint32_t") int bufferCountOutput() { return nbufferCountOutput(address()); }
     /** @return a {@link ByteBuffer} view of the data pointed to by the {@code buffer} field. */
-    @NativeType("uint8_t *")
-    public @Nullable ByteBuffer buffer() { return nbuffer(address()); }
+    public @Nullable @NativeType("uint8_t *") ByteBuffer buffer() { return nbuffer(address()); }
 
     /** Sets the specified value to the {@code type} field. */
     public XrVirtualKeyboardTextureDataMETA type(@NativeType("XrStructureType") int value) { ntype(address(), value); return this; }
@@ -146,7 +139,6 @@ public class XrVirtualKeyboardTextureDataMETA extends Struct<XrVirtualKeyboardTe
         bufferCapacityInput(bufferCapacityInput);
         bufferCountOutput(bufferCountOutput);
         buffer(buffer);
-
         return this;
     }
 
@@ -176,7 +168,7 @@ public class XrVirtualKeyboardTextureDataMETA extends Struct<XrVirtualKeyboardTe
 
     /** Returns a new {@code XrVirtualKeyboardTextureDataMETA} instance allocated with {@link BufferUtils}. */
     public static XrVirtualKeyboardTextureDataMETA create() {
-        ByteBuffer container = BufferUtils.createByteBuffer(SIZEOF);
+        var container = BufferUtils.createByteBuffer(SIZEOF);
         return new XrVirtualKeyboardTextureDataMETA(memAddress(container), container);
     }
 
@@ -214,7 +206,7 @@ public class XrVirtualKeyboardTextureDataMETA extends Struct<XrVirtualKeyboardTe
      * @param capacity the buffer capacity
      */
     public static XrVirtualKeyboardTextureDataMETA.Buffer create(int capacity) {
-        ByteBuffer container = __create(capacity, SIZEOF);
+        var container = __create(capacity, SIZEOF);
         return new Buffer(memAddress(container), container, -1, 0, capacity, capacity);
     }
 
@@ -273,17 +265,17 @@ public class XrVirtualKeyboardTextureDataMETA extends Struct<XrVirtualKeyboardTe
 
     // -----------------------------------
 
-    /** Unsafe version of {@link #type}. */
+    /** Unsafe version of {@link #type() type}. */
     public static int ntype(long struct) { return memGetInt(struct + XrVirtualKeyboardTextureDataMETA.TYPE); }
-    /** Unsafe version of {@link #next}. */
+    /** Unsafe version of {@link #next() next}. */
     public static long nnext(long struct) { return memGetAddress(struct + XrVirtualKeyboardTextureDataMETA.NEXT); }
-    /** Unsafe version of {@link #textureWidth}. */
+    /** Unsafe version of {@link #textureWidth() textureWidth}. */
     public static int ntextureWidth(long struct) { return memGetInt(struct + XrVirtualKeyboardTextureDataMETA.TEXTUREWIDTH); }
-    /** Unsafe version of {@link #textureHeight}. */
+    /** Unsafe version of {@link #textureHeight() textureHeight}. */
     public static int ntextureHeight(long struct) { return memGetInt(struct + XrVirtualKeyboardTextureDataMETA.TEXTUREHEIGHT); }
-    /** Unsafe version of {@link #bufferCapacityInput}. */
+    /** Unsafe version of {@link #bufferCapacityInput() bufferCapacityInput}. */
     public static int nbufferCapacityInput(long struct) { return memGetInt(struct + XrVirtualKeyboardTextureDataMETA.BUFFERCAPACITYINPUT); }
-    /** Unsafe version of {@link #bufferCountOutput}. */
+    /** Unsafe version of {@link #bufferCountOutput() bufferCountOutput}. */
     public static int nbufferCountOutput(long struct) { return memGetInt(struct + XrVirtualKeyboardTextureDataMETA.BUFFERCOUNTOUTPUT); }
     /** Unsafe version of {@link #buffer() buffer}. */
     public static @Nullable ByteBuffer nbuffer(long struct) { return memByteBufferSafe(memGetAddress(struct + XrVirtualKeyboardTextureDataMETA.BUFFER), nbufferCapacityInput(struct)); }
@@ -301,7 +293,12 @@ public class XrVirtualKeyboardTextureDataMETA extends Struct<XrVirtualKeyboardTe
     /** Unsafe version of {@link #bufferCountOutput(int) bufferCountOutput}. */
     public static void nbufferCountOutput(long struct, int value) { memPutInt(struct + XrVirtualKeyboardTextureDataMETA.BUFFERCOUNTOUTPUT, value); }
     /** Unsafe version of {@link #buffer(ByteBuffer) buffer}. */
-    public static void nbuffer(long struct, @Nullable ByteBuffer value) { memPutAddress(struct + XrVirtualKeyboardTextureDataMETA.BUFFER, memAddressSafe(value)); if (value != null) { nbufferCapacityInput(struct, value.remaining()); } }
+    public static void nbuffer(long struct, @Nullable ByteBuffer value) {
+        memPutAddress(struct + XrVirtualKeyboardTextureDataMETA.BUFFER, memAddressSafe(value));
+        if (value != null) {
+            nbufferCapacityInput(struct, value.remaining());
+        }
+    }
 
     // -----------------------------------
 
@@ -347,26 +344,19 @@ public class XrVirtualKeyboardTextureDataMETA extends Struct<XrVirtualKeyboardTe
         }
 
         /** @return the value of the {@code type} field. */
-        @NativeType("XrStructureType")
-        public int type() { return XrVirtualKeyboardTextureDataMETA.ntype(address()); }
+        public @NativeType("XrStructureType") int type() { return XrVirtualKeyboardTextureDataMETA.ntype(address()); }
         /** @return the value of the {@code next} field. */
-        @NativeType("void *")
-        public long next() { return XrVirtualKeyboardTextureDataMETA.nnext(address()); }
+        public @NativeType("void *") long next() { return XrVirtualKeyboardTextureDataMETA.nnext(address()); }
         /** @return the value of the {@code textureWidth} field. */
-        @NativeType("uint32_t")
-        public int textureWidth() { return XrVirtualKeyboardTextureDataMETA.ntextureWidth(address()); }
+        public @NativeType("uint32_t") int textureWidth() { return XrVirtualKeyboardTextureDataMETA.ntextureWidth(address()); }
         /** @return the value of the {@code textureHeight} field. */
-        @NativeType("uint32_t")
-        public int textureHeight() { return XrVirtualKeyboardTextureDataMETA.ntextureHeight(address()); }
+        public @NativeType("uint32_t") int textureHeight() { return XrVirtualKeyboardTextureDataMETA.ntextureHeight(address()); }
         /** @return the value of the {@code bufferCapacityInput} field. */
-        @NativeType("uint32_t")
-        public int bufferCapacityInput() { return XrVirtualKeyboardTextureDataMETA.nbufferCapacityInput(address()); }
+        public @NativeType("uint32_t") int bufferCapacityInput() { return XrVirtualKeyboardTextureDataMETA.nbufferCapacityInput(address()); }
         /** @return the value of the {@code bufferCountOutput} field. */
-        @NativeType("uint32_t")
-        public int bufferCountOutput() { return XrVirtualKeyboardTextureDataMETA.nbufferCountOutput(address()); }
+        public @NativeType("uint32_t") int bufferCountOutput() { return XrVirtualKeyboardTextureDataMETA.nbufferCountOutput(address()); }
         /** @return a {@link ByteBuffer} view of the data pointed to by the {@code buffer} field. */
-        @NativeType("uint8_t *")
-        public @Nullable ByteBuffer buffer() { return XrVirtualKeyboardTextureDataMETA.nbuffer(address()); }
+        public @Nullable @NativeType("uint8_t *") ByteBuffer buffer() { return XrVirtualKeyboardTextureDataMETA.nbuffer(address()); }
 
         /** Sets the specified value to the {@code type} field. */
         public XrVirtualKeyboardTextureDataMETA.Buffer type(@NativeType("XrStructureType") int value) { XrVirtualKeyboardTextureDataMETA.ntype(address(), value); return this; }

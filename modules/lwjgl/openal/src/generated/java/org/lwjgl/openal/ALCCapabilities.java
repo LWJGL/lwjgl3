@@ -5,17 +5,20 @@
  */
 package org.lwjgl.openal;
 
-import org.lwjgl.system.*;
-import java.util.Set;
-import org.lwjgl.*;
+import java.lang.foreign.*;
+import java.util.*;
 import java.util.function.IntFunction;
 
+import org.lwjgl.*;
+import org.lwjgl.system.*;
+
 import static org.lwjgl.system.Checks.*;
+import static org.lwjgl.system.MemoryUtil.*;
 
 public final class ALCCapabilities {
 
     // ALC10
-    public final long
+    public final MemorySegment
         alcOpenDevice,
         alcCloseDevice,
         alcCreateContext,
@@ -33,7 +36,7 @@ public final class ALCCapabilities {
         alcGetIntegerv;
 
     // ALC11
-    public final long
+    public final MemorySegment
         alcCaptureOpenDevice,
         alcCaptureCloseDevice,
         alcCaptureStart,
@@ -41,40 +44,40 @@ public final class ALCCapabilities {
         alcCaptureSamples;
 
     // EXT_direct_context
-    public final long
+    public final MemorySegment
         alcGetProcAddress2;
 
     // EXT_thread_local_context
-    public final long
+    public final MemorySegment
         alcSetThreadContext,
         alcGetThreadContext;
 
     // SOFT_device_clock
-    public final long
+    public final MemorySegment
         alcGetInteger64vSOFT;
 
     // SOFT_HRTF
-    public final long
+    public final MemorySegment
         alcGetStringiSOFT,
         alcResetDeviceSOFT;
 
     // SOFT_loopback
-    public final long
+    public final MemorySegment
         alcLoopbackOpenDeviceSOFT,
         alcIsRenderFormatSupportedSOFT,
         alcRenderSamplesSOFT;
 
     // SOFT_pause_device
-    public final long
+    public final MemorySegment
         alcDevicePauseSOFT,
         alcDeviceResumeSOFT;
 
     // SOFT_reopen_device
-    public final long
+    public final MemorySegment
         alcReopenDeviceSOFT;
 
     // SOFT_system_events
-    public final long
+    public final MemorySegment
         alcEventIsSupportedSOFT,
         alcEventControlSOFT,
         alcEventCallbackSOFT;
@@ -133,7 +136,7 @@ public final class ALCCapabilities {
     ALCCapabilities(FunctionProviderLocal provider, long device, Set<String> ext, IntFunction<PointerBuffer> bufferFactory) {
         this.device = device;
 
-        PointerBuffer caps = bufferFactory.apply(35);
+        var caps = bufferFactory.apply(35);
 
         OpenALC10 = check_ALC10(provider, device, caps, ext);
         OpenALC11 = check_ALC11(provider, device, caps, ext);
@@ -158,43 +161,48 @@ public final class ALCCapabilities {
         ALC_SOFT_reopen_device = check_SOFT_reopen_device(provider, device, caps, ext);
         ALC_SOFT_system_events = check_SOFT_system_events(provider, device, caps, ext);
 
-        alcOpenDevice = caps.get(0);
-        alcCloseDevice = caps.get(1);
-        alcCreateContext = caps.get(2);
-        alcMakeContextCurrent = caps.get(3);
-        alcProcessContext = caps.get(4);
-        alcSuspendContext = caps.get(5);
-        alcDestroyContext = caps.get(6);
-        alcGetCurrentContext = caps.get(7);
-        alcGetContextsDevice = caps.get(8);
-        alcIsExtensionPresent = caps.get(9);
-        alcGetProcAddress = caps.get(10);
-        alcGetEnumValue = caps.get(11);
-        alcGetError = caps.get(12);
-        alcGetString = caps.get(13);
-        alcGetIntegerv = caps.get(14);
-        alcCaptureOpenDevice = caps.get(15);
-        alcCaptureCloseDevice = caps.get(16);
-        alcCaptureStart = caps.get(17);
-        alcCaptureStop = caps.get(18);
-        alcCaptureSamples = caps.get(19);
-        alcGetProcAddress2 = caps.get(20);
-        alcSetThreadContext = caps.get(21);
-        alcGetThreadContext = caps.get(22);
-        alcGetInteger64vSOFT = caps.get(23);
-        alcGetStringiSOFT = caps.get(24);
-        alcResetDeviceSOFT = caps.get(25);
-        alcLoopbackOpenDeviceSOFT = caps.get(26);
-        alcIsRenderFormatSupportedSOFT = caps.get(27);
-        alcRenderSamplesSOFT = caps.get(28);
-        alcDevicePauseSOFT = caps.get(29);
-        alcDeviceResumeSOFT = caps.get(30);
-        alcReopenDeviceSOFT = caps.get(31);
-        alcEventIsSupportedSOFT = caps.get(32);
-        alcEventControlSOFT = caps.get(33);
-        alcEventCallbackSOFT = caps.get(34);
+        alcOpenDevice = get(caps, 0);
+        alcCloseDevice = get(caps, 1);
+        alcCreateContext = get(caps, 2);
+        alcMakeContextCurrent = get(caps, 3);
+        alcProcessContext = get(caps, 4);
+        alcSuspendContext = get(caps, 5);
+        alcDestroyContext = get(caps, 6);
+        alcGetCurrentContext = get(caps, 7);
+        alcGetContextsDevice = get(caps, 8);
+        alcIsExtensionPresent = get(caps, 9);
+        alcGetProcAddress = get(caps, 10);
+        alcGetEnumValue = get(caps, 11);
+        alcGetError = get(caps, 12);
+        alcGetString = get(caps, 13);
+        alcGetIntegerv = get(caps, 14);
+        alcCaptureOpenDevice = get(caps, 15);
+        alcCaptureCloseDevice = get(caps, 16);
+        alcCaptureStart = get(caps, 17);
+        alcCaptureStop = get(caps, 18);
+        alcCaptureSamples = get(caps, 19);
+        alcGetProcAddress2 = get(caps, 20);
+        alcSetThreadContext = get(caps, 21);
+        alcGetThreadContext = get(caps, 22);
+        alcGetInteger64vSOFT = get(caps, 23);
+        alcGetStringiSOFT = get(caps, 24);
+        alcResetDeviceSOFT = get(caps, 25);
+        alcLoopbackOpenDeviceSOFT = get(caps, 26);
+        alcIsRenderFormatSupportedSOFT = get(caps, 27);
+        alcRenderSamplesSOFT = get(caps, 28);
+        alcDevicePauseSOFT = get(caps, 29);
+        alcDeviceResumeSOFT = get(caps, 30);
+        alcReopenDeviceSOFT = get(caps, 31);
+        alcEventIsSupportedSOFT = get(caps, 32);
+        alcEventControlSOFT = get(caps, 33);
+        alcEventCallbackSOFT = get(caps, 34);
 
         addresses = ThreadLocalUtil.setupAddressBuffer(caps);
+    }
+
+    private static MemorySegment get(PointerBuffer caps, int index) {
+        var address = caps.get(index);
+        return address == NULL ? MemorySegment.NULL : MemorySegment.ofAddress(address);
     }
 
     /** Returns the buffer of OpenAL function pointers. */
@@ -210,8 +218,8 @@ public final class ALCCapabilities {
         return checkFunctions(provider, device, caps, new int[] {
             0, 1, 2, 3, 4, 5, 6, 7, 8, 9, 10, 11, 12, 13, 14
         },
-            "alcOpenDevice", "alcCloseDevice", "alcCreateContext", "alcMakeContextCurrent", "alcProcessContext", "alcSuspendContext", "alcDestroyContext", 
-            "alcGetCurrentContext", "alcGetContextsDevice", "alcIsExtensionPresent", "alcGetProcAddress", "alcGetEnumValue", "alcGetError", "alcGetString", 
+            "alcOpenDevice", "alcCloseDevice", "alcCreateContext", "alcMakeContextCurrent", "alcProcessContext", "alcSuspendContext", "alcDestroyContext",
+            "alcGetCurrentContext", "alcGetContextsDevice", "alcIsExtensionPresent", "alcGetProcAddress", "alcGetEnumValue", "alcGetError", "alcGetString",
             "alcGetIntegerv"
         ) || reportMissing("ALC", "OpenALC10");
     }

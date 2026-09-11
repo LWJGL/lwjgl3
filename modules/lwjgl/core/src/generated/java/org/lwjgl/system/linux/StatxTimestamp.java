@@ -13,7 +13,6 @@ import org.lwjgl.*;
 import org.lwjgl.system.*;
 
 import static org.lwjgl.system.MemoryUtil.*;
-import static org.lwjgl.system.MemoryStack.*;
 
 /**
  * <pre>{@code
@@ -39,7 +38,7 @@ public class StatxTimestamp extends Struct<StatxTimestamp> implements NativeReso
         __RESERVED;
 
     static {
-        Layout layout = __struct(
+        var layout = __struct(
             __member(8),
             __member(4),
             __member(4)
@@ -69,18 +68,17 @@ public class StatxTimestamp extends Struct<StatxTimestamp> implements NativeReso
      * <p>The created instance holds a strong reference to the container object.</p>
      */
     public StatxTimestamp(ByteBuffer container) {
-        super(memAddress(container), __checkContainer(container, SIZEOF));
+        __checkContainer(container, SIZEOF);
+        super(memAddress(container), container);
     }
 
     @Override
     public int sizeof() { return SIZEOF; }
 
     /** @return the value of the {@code tv_sec} field. */
-    @NativeType("__s64")
-    public long tv_sec() { return ntv_sec(address()); }
+    public @NativeType("__s64") long tv_sec() { return ntv_sec(address()); }
     /** @return the value of the {@code tv_nsec} field. */
-    @NativeType("__u32")
-    public int tv_nsec() { return ntv_nsec(address()); }
+    public @NativeType("__u32") int tv_nsec() { return ntv_nsec(address()); }
 
     /** Sets the specified value to the {@code tv_sec} field. */
     public StatxTimestamp tv_sec(@NativeType("__s64") long value) { ntv_sec(address(), value); return this; }
@@ -94,7 +92,6 @@ public class StatxTimestamp extends Struct<StatxTimestamp> implements NativeReso
     ) {
         tv_sec(tv_sec);
         tv_nsec(tv_nsec);
-
         return this;
     }
 
@@ -124,7 +121,7 @@ public class StatxTimestamp extends Struct<StatxTimestamp> implements NativeReso
 
     /** Returns a new {@code StatxTimestamp} instance allocated with {@link BufferUtils}. */
     public static StatxTimestamp create() {
-        ByteBuffer container = BufferUtils.createByteBuffer(SIZEOF);
+        var container = BufferUtils.createByteBuffer(SIZEOF);
         return new StatxTimestamp(memAddress(container), container);
     }
 
@@ -162,7 +159,7 @@ public class StatxTimestamp extends Struct<StatxTimestamp> implements NativeReso
      * @param capacity the buffer capacity
      */
     public static StatxTimestamp.Buffer create(int capacity) {
-        ByteBuffer container = __create(capacity, SIZEOF);
+        var container = __create(capacity, SIZEOF);
         return new Buffer(memAddress(container), container, -1, 0, capacity, capacity);
     }
 
@@ -221,9 +218,9 @@ public class StatxTimestamp extends Struct<StatxTimestamp> implements NativeReso
 
     // -----------------------------------
 
-    /** Unsafe version of {@link #tv_sec}. */
+    /** Unsafe version of {@link #tv_sec() tv_sec}. */
     public static long ntv_sec(long struct) { return memGetLong(struct + StatxTimestamp.TV_SEC); }
-    /** Unsafe version of {@link #tv_nsec}. */
+    /** Unsafe version of {@link #tv_nsec() tv_nsec}. */
     public static int ntv_nsec(long struct) { return memGetInt(struct + StatxTimestamp.TV_NSEC); }
     static int n__reserved(long struct) { return memGetInt(struct + StatxTimestamp.__RESERVED); }
 
@@ -277,11 +274,9 @@ public class StatxTimestamp extends Struct<StatxTimestamp> implements NativeReso
         }
 
         /** @return the value of the {@code tv_sec} field. */
-        @NativeType("__s64")
-        public long tv_sec() { return StatxTimestamp.ntv_sec(address()); }
+        public @NativeType("__s64") long tv_sec() { return StatxTimestamp.ntv_sec(address()); }
         /** @return the value of the {@code tv_nsec} field. */
-        @NativeType("__u32")
-        public int tv_nsec() { return StatxTimestamp.ntv_nsec(address()); }
+        public @NativeType("__u32") int tv_nsec() { return StatxTimestamp.ntv_nsec(address()); }
 
         /** Sets the specified value to the {@code tv_sec} field. */
         public StatxTimestamp.Buffer tv_sec(@NativeType("__s64") long value) { StatxTimestamp.ntv_sec(address(), value); return this; }

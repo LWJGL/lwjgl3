@@ -8,41 +8,31 @@ package org.lwjgl.util.spng;
 import org.jspecify.annotations.*;
 
 import org.lwjgl.system.*;
+import org.lwjgl.system.ffm.*;
 
 import static org.lwjgl.system.MemoryUtil.*;
+import static org.lwjgl.system.ffm.FFM.*;
 
 /** Callback function: {@link #invoke spng_calloc_fn} */
-public abstract class spng_calloc_fn extends Callback implements spng_calloc_fnI {
+@FunctionalInterface
+@NativeType("spng_calloc_fn")
+public interface spng_calloc_fn extends Callback {
 
-    /**
-     * Creates a {@code spng_calloc_fn} instance from the specified function pointer.
-     *
-     * @return the new {@code spng_calloc_fn}
-     */
-    public static spng_calloc_fn create(long functionPointer) { return create(Callback.get(functionPointer), functionPointer); }
+    UpcallBinder<spng_calloc_fn> $ = ffmUpcall(spng_calloc_fn.class, SPNG.LazyInit.BINDER_CONFIG);
+
+    @Override
+    default UpcallBinder<spng_calloc_fn> binder() { return $; }
+
+    /** Creates a {@code spng_calloc_fn} instance from the specified function pointer. */
+    static spng_calloc_fn create(long functionPointer) { return $.container(Upcalls.get(functionPointer), functionPointer); }
 
     /** Like {@link #create(long) create}, but returns {@code null} if {@code functionPointer} is {@code NULL}. */
-    public static @Nullable spng_calloc_fn createSafe(long functionPointer) { return functionPointer == NULL ? null : create(functionPointer); }
+    static @Nullable spng_calloc_fn createSafe(long functionPointer) { return functionPointer == NULL ? null : create(functionPointer); }
 
-    /** Creates a {@code spng_calloc_fn} instance that delegates to the specified {@code spng_calloc_fnI} instance. */
-    public static spng_calloc_fn create(spng_calloc_fnI instance) { return create(instance, instance.address()); }
+    /** Creates a {@code spng_calloc_fn} instance that delegates to the specified callback. */
+    static spng_calloc_fn create(spng_calloc_fn instance) { return $.container(instance, instance.address()); }
 
-    private static spng_calloc_fn create(spng_calloc_fnI instance, long functionPointer) {
-        return instance instanceof spng_calloc_fn
-            ? (spng_calloc_fn)instance
-            : new spng_calloc_fn(functionPointer) {
-                @Override public long invoke(long count, long size) {
-                    return instance.invoke(count, size);
-                }
-            };
-    }
-
-    protected spng_calloc_fn() {
-        super(DESCRIPTOR);
-    }
-
-    spng_calloc_fn(long functionPointer) {
-        super(functionPointer);
-    }
+    /** {@code void * (* spng_calloc_fn) (size_t count, size_t size)} */
+    @FFMPointer @NativeType("void *") long invoke(@FFMPointer @NativeType("size_t") long count, @FFMPointer @NativeType("size_t") long size);
 
 }

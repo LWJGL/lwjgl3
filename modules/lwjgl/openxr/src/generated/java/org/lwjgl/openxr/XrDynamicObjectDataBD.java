@@ -13,7 +13,6 @@ import org.lwjgl.*;
 import org.lwjgl.system.*;
 
 import static org.lwjgl.system.MemoryUtil.*;
-import static org.lwjgl.system.MemoryStack.*;
 
 /**
  * <pre>{@code
@@ -38,7 +37,7 @@ public class XrDynamicObjectDataBD extends Struct<XrDynamicObjectDataBD> impleme
         OBJECTTYPE;
 
     static {
-        Layout layout = __struct(
+        var layout = __struct(
             __member(4),
             __member(POINTER_SIZE),
             __member(4)
@@ -68,21 +67,19 @@ public class XrDynamicObjectDataBD extends Struct<XrDynamicObjectDataBD> impleme
      * <p>The created instance holds a strong reference to the container object.</p>
      */
     public XrDynamicObjectDataBD(ByteBuffer container) {
-        super(memAddress(container), __checkContainer(container, SIZEOF));
+        __checkContainer(container, SIZEOF);
+        super(memAddress(container), container);
     }
 
     @Override
     public int sizeof() { return SIZEOF; }
 
     /** @return the value of the {@code type} field. */
-    @NativeType("XrStructureType")
-    public int type() { return ntype(address()); }
+    public @NativeType("XrStructureType") int type() { return ntype(address()); }
     /** @return the value of the {@code next} field. */
-    @NativeType("void *")
-    public long next() { return nnext(address()); }
+    public @NativeType("void *") long next() { return nnext(address()); }
     /** @return the value of the {@code objectType} field. */
-    @NativeType("XrDynamicObjectTypeBD")
-    public int objectType() { return nobjectType(address()); }
+    public @NativeType("XrDynamicObjectTypeBD") int objectType() { return nobjectType(address()); }
 
     /** Sets the specified value to the {@code type} field. */
     public XrDynamicObjectDataBD type(@NativeType("XrStructureType") int value) { ntype(address(), value); return this; }
@@ -102,7 +99,6 @@ public class XrDynamicObjectDataBD extends Struct<XrDynamicObjectDataBD> impleme
         type(type);
         next(next);
         objectType(objectType);
-
         return this;
     }
 
@@ -132,7 +128,7 @@ public class XrDynamicObjectDataBD extends Struct<XrDynamicObjectDataBD> impleme
 
     /** Returns a new {@code XrDynamicObjectDataBD} instance allocated with {@link BufferUtils}. */
     public static XrDynamicObjectDataBD create() {
-        ByteBuffer container = BufferUtils.createByteBuffer(SIZEOF);
+        var container = BufferUtils.createByteBuffer(SIZEOF);
         return new XrDynamicObjectDataBD(memAddress(container), container);
     }
 
@@ -170,7 +166,7 @@ public class XrDynamicObjectDataBD extends Struct<XrDynamicObjectDataBD> impleme
      * @param capacity the buffer capacity
      */
     public static XrDynamicObjectDataBD.Buffer create(int capacity) {
-        ByteBuffer container = __create(capacity, SIZEOF);
+        var container = __create(capacity, SIZEOF);
         return new Buffer(memAddress(container), container, -1, 0, capacity, capacity);
     }
 
@@ -229,11 +225,11 @@ public class XrDynamicObjectDataBD extends Struct<XrDynamicObjectDataBD> impleme
 
     // -----------------------------------
 
-    /** Unsafe version of {@link #type}. */
+    /** Unsafe version of {@link #type() type}. */
     public static int ntype(long struct) { return memGetInt(struct + XrDynamicObjectDataBD.TYPE); }
-    /** Unsafe version of {@link #next}. */
+    /** Unsafe version of {@link #next() next}. */
     public static long nnext(long struct) { return memGetAddress(struct + XrDynamicObjectDataBD.NEXT); }
-    /** Unsafe version of {@link #objectType}. */
+    /** Unsafe version of {@link #objectType() objectType}. */
     public static int nobjectType(long struct) { return memGetInt(struct + XrDynamicObjectDataBD.OBJECTTYPE); }
 
     /** Unsafe version of {@link #type(int) type}. */
@@ -287,14 +283,11 @@ public class XrDynamicObjectDataBD extends Struct<XrDynamicObjectDataBD> impleme
         }
 
         /** @return the value of the {@code type} field. */
-        @NativeType("XrStructureType")
-        public int type() { return XrDynamicObjectDataBD.ntype(address()); }
+        public @NativeType("XrStructureType") int type() { return XrDynamicObjectDataBD.ntype(address()); }
         /** @return the value of the {@code next} field. */
-        @NativeType("void *")
-        public long next() { return XrDynamicObjectDataBD.nnext(address()); }
+        public @NativeType("void *") long next() { return XrDynamicObjectDataBD.nnext(address()); }
         /** @return the value of the {@code objectType} field. */
-        @NativeType("XrDynamicObjectTypeBD")
-        public int objectType() { return XrDynamicObjectDataBD.nobjectType(address()); }
+        public @NativeType("XrDynamicObjectTypeBD") int objectType() { return XrDynamicObjectDataBD.nobjectType(address()); }
 
         /** Sets the specified value to the {@code type} field. */
         public XrDynamicObjectDataBD.Buffer type(@NativeType("XrStructureType") int value) { XrDynamicObjectDataBD.ntype(address(), value); return this; }

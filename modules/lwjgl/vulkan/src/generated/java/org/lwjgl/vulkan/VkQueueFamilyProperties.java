@@ -13,7 +13,6 @@ import org.lwjgl.*;
 import org.lwjgl.system.*;
 
 import static org.lwjgl.system.MemoryUtil.*;
-import static org.lwjgl.system.MemoryStack.*;
 
 /**
  * <pre><code>
@@ -42,7 +41,7 @@ public class VkQueueFamilyProperties extends Struct<VkQueueFamilyProperties> imp
     static {
         VkExtent3D.createSafe(NULL);
 
-        Layout layout = __struct(
+        var layout = __struct(
             __member(4),
             __member(4),
             __member(4),
@@ -74,21 +73,19 @@ public class VkQueueFamilyProperties extends Struct<VkQueueFamilyProperties> imp
      * <p>The created instance holds a strong reference to the container object.</p>
      */
     public VkQueueFamilyProperties(ByteBuffer container) {
-        super(memAddress(container), __checkContainer(container, SIZEOF));
+        __checkContainer(container, SIZEOF);
+        super(memAddress(container), container);
     }
 
     @Override
     public int sizeof() { return SIZEOF; }
 
     /** @return the value of the {@code queueFlags} field. */
-    @NativeType("VkQueueFlags")
-    public int queueFlags() { return nqueueFlags(address()); }
+    public @NativeType("VkQueueFlags") int queueFlags() { return nqueueFlags(address()); }
     /** @return the value of the {@code queueCount} field. */
-    @NativeType("uint32_t")
-    public int queueCount() { return nqueueCount(address()); }
+    public @NativeType("uint32_t") int queueCount() { return nqueueCount(address()); }
     /** @return the value of the {@code timestampValidBits} field. */
-    @NativeType("uint32_t")
-    public int timestampValidBits() { return ntimestampValidBits(address()); }
+    public @NativeType("uint32_t") int timestampValidBits() { return ntimestampValidBits(address()); }
     /** @return a {@link VkExtent3D} view of the {@code minImageTransferGranularity} field. */
     public VkExtent3D minImageTransferGranularity() { return nminImageTransferGranularity(address()); }
 
@@ -106,7 +103,7 @@ public class VkQueueFamilyProperties extends Struct<VkQueueFamilyProperties> imp
 
     /** Returns a new {@code VkQueueFamilyProperties} instance allocated with {@link BufferUtils}. */
     public static VkQueueFamilyProperties create() {
-        ByteBuffer container = BufferUtils.createByteBuffer(SIZEOF);
+        var container = BufferUtils.createByteBuffer(SIZEOF);
         return new VkQueueFamilyProperties(memAddress(container), container);
     }
 
@@ -144,7 +141,7 @@ public class VkQueueFamilyProperties extends Struct<VkQueueFamilyProperties> imp
      * @param capacity the buffer capacity
      */
     public static VkQueueFamilyProperties.Buffer create(int capacity) {
-        ByteBuffer container = __create(capacity, SIZEOF);
+        var container = __create(capacity, SIZEOF);
         return new Buffer(memAddress(container), container, -1, 0, capacity, capacity);
     }
 
@@ -203,13 +200,13 @@ public class VkQueueFamilyProperties extends Struct<VkQueueFamilyProperties> imp
 
     // -----------------------------------
 
-    /** Unsafe version of {@link #queueFlags}. */
+    /** Unsafe version of {@link #queueFlags() queueFlags}. */
     public static int nqueueFlags(long struct) { return memGetInt(struct + VkQueueFamilyProperties.QUEUEFLAGS); }
-    /** Unsafe version of {@link #queueCount}. */
+    /** Unsafe version of {@link #queueCount() queueCount}. */
     public static int nqueueCount(long struct) { return memGetInt(struct + VkQueueFamilyProperties.QUEUECOUNT); }
-    /** Unsafe version of {@link #timestampValidBits}. */
+    /** Unsafe version of {@link #timestampValidBits() timestampValidBits}. */
     public static int ntimestampValidBits(long struct) { return memGetInt(struct + VkQueueFamilyProperties.TIMESTAMPVALIDBITS); }
-    /** Unsafe version of {@link #minImageTransferGranularity}. */
+    /** Unsafe version of {@link #minImageTransferGranularity() minImageTransferGranularity}. */
     public static VkExtent3D nminImageTransferGranularity(long struct) { return VkExtent3D.create(struct + VkQueueFamilyProperties.MINIMAGETRANSFERGRANULARITY); }
 
     // -----------------------------------
@@ -256,14 +253,11 @@ public class VkQueueFamilyProperties extends Struct<VkQueueFamilyProperties> imp
         }
 
         /** @return the value of the {@code queueFlags} field. */
-        @NativeType("VkQueueFlags")
-        public int queueFlags() { return VkQueueFamilyProperties.nqueueFlags(address()); }
+        public @NativeType("VkQueueFlags") int queueFlags() { return VkQueueFamilyProperties.nqueueFlags(address()); }
         /** @return the value of the {@code queueCount} field. */
-        @NativeType("uint32_t")
-        public int queueCount() { return VkQueueFamilyProperties.nqueueCount(address()); }
+        public @NativeType("uint32_t") int queueCount() { return VkQueueFamilyProperties.nqueueCount(address()); }
         /** @return the value of the {@code timestampValidBits} field. */
-        @NativeType("uint32_t")
-        public int timestampValidBits() { return VkQueueFamilyProperties.ntimestampValidBits(address()); }
+        public @NativeType("uint32_t") int timestampValidBits() { return VkQueueFamilyProperties.ntimestampValidBits(address()); }
         /** @return a {@link VkExtent3D} view of the {@code minImageTransferGranularity} field. */
         public VkExtent3D minImageTransferGranularity() { return VkQueueFamilyProperties.nminImageTransferGranularity(address()); }
 

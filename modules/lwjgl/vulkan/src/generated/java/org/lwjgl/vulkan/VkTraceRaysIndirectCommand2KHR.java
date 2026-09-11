@@ -13,7 +13,6 @@ import org.lwjgl.*;
 import org.lwjgl.system.*;
 
 import static org.lwjgl.system.MemoryUtil.*;
-import static org.lwjgl.system.MemoryStack.*;
 
 /**
  * <pre>{@code
@@ -60,7 +59,7 @@ public class VkTraceRaysIndirectCommand2KHR extends Struct<VkTraceRaysIndirectCo
         DEPTH;
 
     static {
-        Layout layout = __struct(
+        var layout = __struct(
             __member(8),
             __member(8),
             __member(8),
@@ -112,54 +111,41 @@ public class VkTraceRaysIndirectCommand2KHR extends Struct<VkTraceRaysIndirectCo
      * <p>The created instance holds a strong reference to the container object.</p>
      */
     public VkTraceRaysIndirectCommand2KHR(ByteBuffer container) {
-        super(memAddress(container), __checkContainer(container, SIZEOF));
+        __checkContainer(container, SIZEOF);
+        super(memAddress(container), container);
     }
 
     @Override
     public int sizeof() { return SIZEOF; }
 
     /** @return the value of the {@code raygenShaderRecordAddress} field. */
-    @NativeType("VkDeviceAddress")
-    public long raygenShaderRecordAddress() { return nraygenShaderRecordAddress(address()); }
+    public @NativeType("VkDeviceAddress") long raygenShaderRecordAddress() { return nraygenShaderRecordAddress(address()); }
     /** @return the value of the {@code raygenShaderRecordSize} field. */
-    @NativeType("VkDeviceSize")
-    public long raygenShaderRecordSize() { return nraygenShaderRecordSize(address()); }
+    public @NativeType("VkDeviceSize") long raygenShaderRecordSize() { return nraygenShaderRecordSize(address()); }
     /** @return the value of the {@code missShaderBindingTableAddress} field. */
-    @NativeType("VkDeviceAddress")
-    public long missShaderBindingTableAddress() { return nmissShaderBindingTableAddress(address()); }
+    public @NativeType("VkDeviceAddress") long missShaderBindingTableAddress() { return nmissShaderBindingTableAddress(address()); }
     /** @return the value of the {@code missShaderBindingTableSize} field. */
-    @NativeType("VkDeviceSize")
-    public long missShaderBindingTableSize() { return nmissShaderBindingTableSize(address()); }
+    public @NativeType("VkDeviceSize") long missShaderBindingTableSize() { return nmissShaderBindingTableSize(address()); }
     /** @return the value of the {@code missShaderBindingTableStride} field. */
-    @NativeType("VkDeviceSize")
-    public long missShaderBindingTableStride() { return nmissShaderBindingTableStride(address()); }
+    public @NativeType("VkDeviceSize") long missShaderBindingTableStride() { return nmissShaderBindingTableStride(address()); }
     /** @return the value of the {@code hitShaderBindingTableAddress} field. */
-    @NativeType("VkDeviceAddress")
-    public long hitShaderBindingTableAddress() { return nhitShaderBindingTableAddress(address()); }
+    public @NativeType("VkDeviceAddress") long hitShaderBindingTableAddress() { return nhitShaderBindingTableAddress(address()); }
     /** @return the value of the {@code hitShaderBindingTableSize} field. */
-    @NativeType("VkDeviceSize")
-    public long hitShaderBindingTableSize() { return nhitShaderBindingTableSize(address()); }
+    public @NativeType("VkDeviceSize") long hitShaderBindingTableSize() { return nhitShaderBindingTableSize(address()); }
     /** @return the value of the {@code hitShaderBindingTableStride} field. */
-    @NativeType("VkDeviceSize")
-    public long hitShaderBindingTableStride() { return nhitShaderBindingTableStride(address()); }
+    public @NativeType("VkDeviceSize") long hitShaderBindingTableStride() { return nhitShaderBindingTableStride(address()); }
     /** @return the value of the {@code callableShaderBindingTableAddress} field. */
-    @NativeType("VkDeviceAddress")
-    public long callableShaderBindingTableAddress() { return ncallableShaderBindingTableAddress(address()); }
+    public @NativeType("VkDeviceAddress") long callableShaderBindingTableAddress() { return ncallableShaderBindingTableAddress(address()); }
     /** @return the value of the {@code callableShaderBindingTableSize} field. */
-    @NativeType("VkDeviceSize")
-    public long callableShaderBindingTableSize() { return ncallableShaderBindingTableSize(address()); }
+    public @NativeType("VkDeviceSize") long callableShaderBindingTableSize() { return ncallableShaderBindingTableSize(address()); }
     /** @return the value of the {@code callableShaderBindingTableStride} field. */
-    @NativeType("VkDeviceSize")
-    public long callableShaderBindingTableStride() { return ncallableShaderBindingTableStride(address()); }
+    public @NativeType("VkDeviceSize") long callableShaderBindingTableStride() { return ncallableShaderBindingTableStride(address()); }
     /** @return the value of the {@code width} field. */
-    @NativeType("uint32_t")
-    public int width() { return nwidth(address()); }
+    public @NativeType("uint32_t") int width() { return nwidth(address()); }
     /** @return the value of the {@code height} field. */
-    @NativeType("uint32_t")
-    public int height() { return nheight(address()); }
+    public @NativeType("uint32_t") int height() { return nheight(address()); }
     /** @return the value of the {@code depth} field. */
-    @NativeType("uint32_t")
-    public int depth() { return ndepth(address()); }
+    public @NativeType("uint32_t") int depth() { return ndepth(address()); }
 
     /** Sets the specified value to the {@code raygenShaderRecordAddress} field. */
     public VkTraceRaysIndirectCommand2KHR raygenShaderRecordAddress(@NativeType("VkDeviceAddress") long value) { nraygenShaderRecordAddress(address(), value); return this; }
@@ -221,7 +207,6 @@ public class VkTraceRaysIndirectCommand2KHR extends Struct<VkTraceRaysIndirectCo
         width(width);
         height(height);
         depth(depth);
-
         return this;
     }
 
@@ -251,7 +236,7 @@ public class VkTraceRaysIndirectCommand2KHR extends Struct<VkTraceRaysIndirectCo
 
     /** Returns a new {@code VkTraceRaysIndirectCommand2KHR} instance allocated with {@link BufferUtils}. */
     public static VkTraceRaysIndirectCommand2KHR create() {
-        ByteBuffer container = BufferUtils.createByteBuffer(SIZEOF);
+        var container = BufferUtils.createByteBuffer(SIZEOF);
         return new VkTraceRaysIndirectCommand2KHR(memAddress(container), container);
     }
 
@@ -289,7 +274,7 @@ public class VkTraceRaysIndirectCommand2KHR extends Struct<VkTraceRaysIndirectCo
      * @param capacity the buffer capacity
      */
     public static VkTraceRaysIndirectCommand2KHR.Buffer create(int capacity) {
-        ByteBuffer container = __create(capacity, SIZEOF);
+        var container = __create(capacity, SIZEOF);
         return new Buffer(memAddress(container), container, -1, 0, capacity, capacity);
     }
 
@@ -348,33 +333,33 @@ public class VkTraceRaysIndirectCommand2KHR extends Struct<VkTraceRaysIndirectCo
 
     // -----------------------------------
 
-    /** Unsafe version of {@link #raygenShaderRecordAddress}. */
+    /** Unsafe version of {@link #raygenShaderRecordAddress() raygenShaderRecordAddress}. */
     public static long nraygenShaderRecordAddress(long struct) { return memGetLong(struct + VkTraceRaysIndirectCommand2KHR.RAYGENSHADERRECORDADDRESS); }
-    /** Unsafe version of {@link #raygenShaderRecordSize}. */
+    /** Unsafe version of {@link #raygenShaderRecordSize() raygenShaderRecordSize}. */
     public static long nraygenShaderRecordSize(long struct) { return memGetLong(struct + VkTraceRaysIndirectCommand2KHR.RAYGENSHADERRECORDSIZE); }
-    /** Unsafe version of {@link #missShaderBindingTableAddress}. */
+    /** Unsafe version of {@link #missShaderBindingTableAddress() missShaderBindingTableAddress}. */
     public static long nmissShaderBindingTableAddress(long struct) { return memGetLong(struct + VkTraceRaysIndirectCommand2KHR.MISSSHADERBINDINGTABLEADDRESS); }
-    /** Unsafe version of {@link #missShaderBindingTableSize}. */
+    /** Unsafe version of {@link #missShaderBindingTableSize() missShaderBindingTableSize}. */
     public static long nmissShaderBindingTableSize(long struct) { return memGetLong(struct + VkTraceRaysIndirectCommand2KHR.MISSSHADERBINDINGTABLESIZE); }
-    /** Unsafe version of {@link #missShaderBindingTableStride}. */
+    /** Unsafe version of {@link #missShaderBindingTableStride() missShaderBindingTableStride}. */
     public static long nmissShaderBindingTableStride(long struct) { return memGetLong(struct + VkTraceRaysIndirectCommand2KHR.MISSSHADERBINDINGTABLESTRIDE); }
-    /** Unsafe version of {@link #hitShaderBindingTableAddress}. */
+    /** Unsafe version of {@link #hitShaderBindingTableAddress() hitShaderBindingTableAddress}. */
     public static long nhitShaderBindingTableAddress(long struct) { return memGetLong(struct + VkTraceRaysIndirectCommand2KHR.HITSHADERBINDINGTABLEADDRESS); }
-    /** Unsafe version of {@link #hitShaderBindingTableSize}. */
+    /** Unsafe version of {@link #hitShaderBindingTableSize() hitShaderBindingTableSize}. */
     public static long nhitShaderBindingTableSize(long struct) { return memGetLong(struct + VkTraceRaysIndirectCommand2KHR.HITSHADERBINDINGTABLESIZE); }
-    /** Unsafe version of {@link #hitShaderBindingTableStride}. */
+    /** Unsafe version of {@link #hitShaderBindingTableStride() hitShaderBindingTableStride}. */
     public static long nhitShaderBindingTableStride(long struct) { return memGetLong(struct + VkTraceRaysIndirectCommand2KHR.HITSHADERBINDINGTABLESTRIDE); }
-    /** Unsafe version of {@link #callableShaderBindingTableAddress}. */
+    /** Unsafe version of {@link #callableShaderBindingTableAddress() callableShaderBindingTableAddress}. */
     public static long ncallableShaderBindingTableAddress(long struct) { return memGetLong(struct + VkTraceRaysIndirectCommand2KHR.CALLABLESHADERBINDINGTABLEADDRESS); }
-    /** Unsafe version of {@link #callableShaderBindingTableSize}. */
+    /** Unsafe version of {@link #callableShaderBindingTableSize() callableShaderBindingTableSize}. */
     public static long ncallableShaderBindingTableSize(long struct) { return memGetLong(struct + VkTraceRaysIndirectCommand2KHR.CALLABLESHADERBINDINGTABLESIZE); }
-    /** Unsafe version of {@link #callableShaderBindingTableStride}. */
+    /** Unsafe version of {@link #callableShaderBindingTableStride() callableShaderBindingTableStride}. */
     public static long ncallableShaderBindingTableStride(long struct) { return memGetLong(struct + VkTraceRaysIndirectCommand2KHR.CALLABLESHADERBINDINGTABLESTRIDE); }
-    /** Unsafe version of {@link #width}. */
+    /** Unsafe version of {@link #width() width}. */
     public static int nwidth(long struct) { return memGetInt(struct + VkTraceRaysIndirectCommand2KHR.WIDTH); }
-    /** Unsafe version of {@link #height}. */
+    /** Unsafe version of {@link #height() height}. */
     public static int nheight(long struct) { return memGetInt(struct + VkTraceRaysIndirectCommand2KHR.HEIGHT); }
-    /** Unsafe version of {@link #depth}. */
+    /** Unsafe version of {@link #depth() depth}. */
     public static int ndepth(long struct) { return memGetInt(struct + VkTraceRaysIndirectCommand2KHR.DEPTH); }
 
     /** Unsafe version of {@link #raygenShaderRecordAddress(long) raygenShaderRecordAddress}. */
@@ -450,47 +435,33 @@ public class VkTraceRaysIndirectCommand2KHR extends Struct<VkTraceRaysIndirectCo
         }
 
         /** @return the value of the {@code raygenShaderRecordAddress} field. */
-        @NativeType("VkDeviceAddress")
-        public long raygenShaderRecordAddress() { return VkTraceRaysIndirectCommand2KHR.nraygenShaderRecordAddress(address()); }
+        public @NativeType("VkDeviceAddress") long raygenShaderRecordAddress() { return VkTraceRaysIndirectCommand2KHR.nraygenShaderRecordAddress(address()); }
         /** @return the value of the {@code raygenShaderRecordSize} field. */
-        @NativeType("VkDeviceSize")
-        public long raygenShaderRecordSize() { return VkTraceRaysIndirectCommand2KHR.nraygenShaderRecordSize(address()); }
+        public @NativeType("VkDeviceSize") long raygenShaderRecordSize() { return VkTraceRaysIndirectCommand2KHR.nraygenShaderRecordSize(address()); }
         /** @return the value of the {@code missShaderBindingTableAddress} field. */
-        @NativeType("VkDeviceAddress")
-        public long missShaderBindingTableAddress() { return VkTraceRaysIndirectCommand2KHR.nmissShaderBindingTableAddress(address()); }
+        public @NativeType("VkDeviceAddress") long missShaderBindingTableAddress() { return VkTraceRaysIndirectCommand2KHR.nmissShaderBindingTableAddress(address()); }
         /** @return the value of the {@code missShaderBindingTableSize} field. */
-        @NativeType("VkDeviceSize")
-        public long missShaderBindingTableSize() { return VkTraceRaysIndirectCommand2KHR.nmissShaderBindingTableSize(address()); }
+        public @NativeType("VkDeviceSize") long missShaderBindingTableSize() { return VkTraceRaysIndirectCommand2KHR.nmissShaderBindingTableSize(address()); }
         /** @return the value of the {@code missShaderBindingTableStride} field. */
-        @NativeType("VkDeviceSize")
-        public long missShaderBindingTableStride() { return VkTraceRaysIndirectCommand2KHR.nmissShaderBindingTableStride(address()); }
+        public @NativeType("VkDeviceSize") long missShaderBindingTableStride() { return VkTraceRaysIndirectCommand2KHR.nmissShaderBindingTableStride(address()); }
         /** @return the value of the {@code hitShaderBindingTableAddress} field. */
-        @NativeType("VkDeviceAddress")
-        public long hitShaderBindingTableAddress() { return VkTraceRaysIndirectCommand2KHR.nhitShaderBindingTableAddress(address()); }
+        public @NativeType("VkDeviceAddress") long hitShaderBindingTableAddress() { return VkTraceRaysIndirectCommand2KHR.nhitShaderBindingTableAddress(address()); }
         /** @return the value of the {@code hitShaderBindingTableSize} field. */
-        @NativeType("VkDeviceSize")
-        public long hitShaderBindingTableSize() { return VkTraceRaysIndirectCommand2KHR.nhitShaderBindingTableSize(address()); }
+        public @NativeType("VkDeviceSize") long hitShaderBindingTableSize() { return VkTraceRaysIndirectCommand2KHR.nhitShaderBindingTableSize(address()); }
         /** @return the value of the {@code hitShaderBindingTableStride} field. */
-        @NativeType("VkDeviceSize")
-        public long hitShaderBindingTableStride() { return VkTraceRaysIndirectCommand2KHR.nhitShaderBindingTableStride(address()); }
+        public @NativeType("VkDeviceSize") long hitShaderBindingTableStride() { return VkTraceRaysIndirectCommand2KHR.nhitShaderBindingTableStride(address()); }
         /** @return the value of the {@code callableShaderBindingTableAddress} field. */
-        @NativeType("VkDeviceAddress")
-        public long callableShaderBindingTableAddress() { return VkTraceRaysIndirectCommand2KHR.ncallableShaderBindingTableAddress(address()); }
+        public @NativeType("VkDeviceAddress") long callableShaderBindingTableAddress() { return VkTraceRaysIndirectCommand2KHR.ncallableShaderBindingTableAddress(address()); }
         /** @return the value of the {@code callableShaderBindingTableSize} field. */
-        @NativeType("VkDeviceSize")
-        public long callableShaderBindingTableSize() { return VkTraceRaysIndirectCommand2KHR.ncallableShaderBindingTableSize(address()); }
+        public @NativeType("VkDeviceSize") long callableShaderBindingTableSize() { return VkTraceRaysIndirectCommand2KHR.ncallableShaderBindingTableSize(address()); }
         /** @return the value of the {@code callableShaderBindingTableStride} field. */
-        @NativeType("VkDeviceSize")
-        public long callableShaderBindingTableStride() { return VkTraceRaysIndirectCommand2KHR.ncallableShaderBindingTableStride(address()); }
+        public @NativeType("VkDeviceSize") long callableShaderBindingTableStride() { return VkTraceRaysIndirectCommand2KHR.ncallableShaderBindingTableStride(address()); }
         /** @return the value of the {@code width} field. */
-        @NativeType("uint32_t")
-        public int width() { return VkTraceRaysIndirectCommand2KHR.nwidth(address()); }
+        public @NativeType("uint32_t") int width() { return VkTraceRaysIndirectCommand2KHR.nwidth(address()); }
         /** @return the value of the {@code height} field. */
-        @NativeType("uint32_t")
-        public int height() { return VkTraceRaysIndirectCommand2KHR.nheight(address()); }
+        public @NativeType("uint32_t") int height() { return VkTraceRaysIndirectCommand2KHR.nheight(address()); }
         /** @return the value of the {@code depth} field. */
-        @NativeType("uint32_t")
-        public int depth() { return VkTraceRaysIndirectCommand2KHR.ndepth(address()); }
+        public @NativeType("uint32_t") int depth() { return VkTraceRaysIndirectCommand2KHR.ndepth(address()); }
 
         /** Sets the specified value to the {@code raygenShaderRecordAddress} field. */
         public VkTraceRaysIndirectCommand2KHR.Buffer raygenShaderRecordAddress(@NativeType("VkDeviceAddress") long value) { VkTraceRaysIndirectCommand2KHR.nraygenShaderRecordAddress(address(), value); return this; }

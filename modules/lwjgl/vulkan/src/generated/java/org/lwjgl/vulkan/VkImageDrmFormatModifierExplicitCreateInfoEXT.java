@@ -14,7 +14,6 @@ import org.lwjgl.system.*;
 
 import static org.lwjgl.system.Checks.*;
 import static org.lwjgl.system.MemoryUtil.*;
-import static org.lwjgl.system.MemoryStack.*;
 
 /**
  * <pre><code>
@@ -43,7 +42,7 @@ public class VkImageDrmFormatModifierExplicitCreateInfoEXT extends Struct<VkImag
         PPLANELAYOUTS;
 
     static {
-        Layout layout = __struct(
+        var layout = __struct(
             __member(4),
             __member(POINTER_SIZE),
             __member(8),
@@ -77,27 +76,23 @@ public class VkImageDrmFormatModifierExplicitCreateInfoEXT extends Struct<VkImag
      * <p>The created instance holds a strong reference to the container object.</p>
      */
     public VkImageDrmFormatModifierExplicitCreateInfoEXT(ByteBuffer container) {
-        super(memAddress(container), __checkContainer(container, SIZEOF));
+        __checkContainer(container, SIZEOF);
+        super(memAddress(container), container);
     }
 
     @Override
     public int sizeof() { return SIZEOF; }
 
     /** @return the value of the {@code sType} field. */
-    @NativeType("VkStructureType")
-    public int sType() { return nsType(address()); }
+    public @NativeType("VkStructureType") int sType() { return nsType(address()); }
     /** @return the value of the {@code pNext} field. */
-    @NativeType("void const *")
-    public long pNext() { return npNext(address()); }
+    public @NativeType("void const *") long pNext() { return npNext(address()); }
     /** @return the value of the {@code drmFormatModifier} field. */
-    @NativeType("uint64_t")
-    public long drmFormatModifier() { return ndrmFormatModifier(address()); }
+    public @NativeType("uint64_t") long drmFormatModifier() { return ndrmFormatModifier(address()); }
     /** @return the value of the {@code drmFormatModifierPlaneCount} field. */
-    @NativeType("uint32_t")
-    public int drmFormatModifierPlaneCount() { return ndrmFormatModifierPlaneCount(address()); }
+    public @NativeType("uint32_t") int drmFormatModifierPlaneCount() { return ndrmFormatModifierPlaneCount(address()); }
     /** @return a {@link VkSubresourceLayout.Buffer} view of the struct array pointed to by the {@code pPlaneLayouts} field. */
-    @NativeType("VkSubresourceLayout const *")
-    public VkSubresourceLayout.Buffer pPlaneLayouts() { return npPlaneLayouts(address()); }
+    public @NativeType("VkSubresourceLayout const *") VkSubresourceLayout.Buffer pPlaneLayouts() { return npPlaneLayouts(address()); }
 
     /** Sets the specified value to the {@code sType} field. */
     public VkImageDrmFormatModifierExplicitCreateInfoEXT sType(@NativeType("VkStructureType") int value) { nsType(address(), value); return this; }
@@ -121,7 +116,6 @@ public class VkImageDrmFormatModifierExplicitCreateInfoEXT extends Struct<VkImag
         pNext(pNext);
         drmFormatModifier(drmFormatModifier);
         pPlaneLayouts(pPlaneLayouts);
-
         return this;
     }
 
@@ -151,7 +145,7 @@ public class VkImageDrmFormatModifierExplicitCreateInfoEXT extends Struct<VkImag
 
     /** Returns a new {@code VkImageDrmFormatModifierExplicitCreateInfoEXT} instance allocated with {@link BufferUtils}. */
     public static VkImageDrmFormatModifierExplicitCreateInfoEXT create() {
-        ByteBuffer container = BufferUtils.createByteBuffer(SIZEOF);
+        var container = BufferUtils.createByteBuffer(SIZEOF);
         return new VkImageDrmFormatModifierExplicitCreateInfoEXT(memAddress(container), container);
     }
 
@@ -189,7 +183,7 @@ public class VkImageDrmFormatModifierExplicitCreateInfoEXT extends Struct<VkImag
      * @param capacity the buffer capacity
      */
     public static VkImageDrmFormatModifierExplicitCreateInfoEXT.Buffer create(int capacity) {
-        ByteBuffer container = __create(capacity, SIZEOF);
+        var container = __create(capacity, SIZEOF);
         return new Buffer(memAddress(container), container, -1, 0, capacity, capacity);
     }
 
@@ -248,15 +242,15 @@ public class VkImageDrmFormatModifierExplicitCreateInfoEXT extends Struct<VkImag
 
     // -----------------------------------
 
-    /** Unsafe version of {@link #sType}. */
+    /** Unsafe version of {@link #sType() sType}. */
     public static int nsType(long struct) { return memGetInt(struct + VkImageDrmFormatModifierExplicitCreateInfoEXT.STYPE); }
-    /** Unsafe version of {@link #pNext}. */
+    /** Unsafe version of {@link #pNext() pNext}. */
     public static long npNext(long struct) { return memGetAddress(struct + VkImageDrmFormatModifierExplicitCreateInfoEXT.PNEXT); }
-    /** Unsafe version of {@link #drmFormatModifier}. */
+    /** Unsafe version of {@link #drmFormatModifier() drmFormatModifier}. */
     public static long ndrmFormatModifier(long struct) { return memGetLong(struct + VkImageDrmFormatModifierExplicitCreateInfoEXT.DRMFORMATMODIFIER); }
-    /** Unsafe version of {@link #drmFormatModifierPlaneCount}. */
+    /** Unsafe version of {@link #drmFormatModifierPlaneCount() drmFormatModifierPlaneCount}. */
     public static int ndrmFormatModifierPlaneCount(long struct) { return memGetInt(struct + VkImageDrmFormatModifierExplicitCreateInfoEXT.DRMFORMATMODIFIERPLANECOUNT); }
-    /** Unsafe version of {@link #pPlaneLayouts}. */
+    /** Unsafe version of {@link #pPlaneLayouts() pPlaneLayouts}. */
     public static VkSubresourceLayout.Buffer npPlaneLayouts(long struct) { return VkSubresourceLayout.create(memGetAddress(struct + VkImageDrmFormatModifierExplicitCreateInfoEXT.PPLANELAYOUTS), ndrmFormatModifierPlaneCount(struct)); }
 
     /** Unsafe version of {@link #sType(int) sType}. */
@@ -268,7 +262,10 @@ public class VkImageDrmFormatModifierExplicitCreateInfoEXT extends Struct<VkImag
     /** Sets the specified value to the {@code drmFormatModifierPlaneCount} field of the specified {@code struct}. */
     public static void ndrmFormatModifierPlaneCount(long struct, int value) { memPutInt(struct + VkImageDrmFormatModifierExplicitCreateInfoEXT.DRMFORMATMODIFIERPLANECOUNT, value); }
     /** Unsafe version of {@link #pPlaneLayouts(VkSubresourceLayout.Buffer) pPlaneLayouts}. */
-    public static void npPlaneLayouts(long struct, VkSubresourceLayout.Buffer value) { memPutAddress(struct + VkImageDrmFormatModifierExplicitCreateInfoEXT.PPLANELAYOUTS, value.address()); ndrmFormatModifierPlaneCount(struct, value.remaining()); }
+    public static void npPlaneLayouts(long struct, VkSubresourceLayout.Buffer value) {
+        memPutAddress(struct + VkImageDrmFormatModifierExplicitCreateInfoEXT.PPLANELAYOUTS, value.address());
+        ndrmFormatModifierPlaneCount(struct, value.remaining());
+    }
 
     /**
      * Validates pointer members that should not be {@code NULL}.
@@ -323,20 +320,15 @@ public class VkImageDrmFormatModifierExplicitCreateInfoEXT extends Struct<VkImag
         }
 
         /** @return the value of the {@code sType} field. */
-        @NativeType("VkStructureType")
-        public int sType() { return VkImageDrmFormatModifierExplicitCreateInfoEXT.nsType(address()); }
+        public @NativeType("VkStructureType") int sType() { return VkImageDrmFormatModifierExplicitCreateInfoEXT.nsType(address()); }
         /** @return the value of the {@code pNext} field. */
-        @NativeType("void const *")
-        public long pNext() { return VkImageDrmFormatModifierExplicitCreateInfoEXT.npNext(address()); }
+        public @NativeType("void const *") long pNext() { return VkImageDrmFormatModifierExplicitCreateInfoEXT.npNext(address()); }
         /** @return the value of the {@code drmFormatModifier} field. */
-        @NativeType("uint64_t")
-        public long drmFormatModifier() { return VkImageDrmFormatModifierExplicitCreateInfoEXT.ndrmFormatModifier(address()); }
+        public @NativeType("uint64_t") long drmFormatModifier() { return VkImageDrmFormatModifierExplicitCreateInfoEXT.ndrmFormatModifier(address()); }
         /** @return the value of the {@code drmFormatModifierPlaneCount} field. */
-        @NativeType("uint32_t")
-        public int drmFormatModifierPlaneCount() { return VkImageDrmFormatModifierExplicitCreateInfoEXT.ndrmFormatModifierPlaneCount(address()); }
+        public @NativeType("uint32_t") int drmFormatModifierPlaneCount() { return VkImageDrmFormatModifierExplicitCreateInfoEXT.ndrmFormatModifierPlaneCount(address()); }
         /** @return a {@link VkSubresourceLayout.Buffer} view of the struct array pointed to by the {@code pPlaneLayouts} field. */
-        @NativeType("VkSubresourceLayout const *")
-        public VkSubresourceLayout.Buffer pPlaneLayouts() { return VkImageDrmFormatModifierExplicitCreateInfoEXT.npPlaneLayouts(address()); }
+        public @NativeType("VkSubresourceLayout const *") VkSubresourceLayout.Buffer pPlaneLayouts() { return VkImageDrmFormatModifierExplicitCreateInfoEXT.npPlaneLayouts(address()); }
 
         /** Sets the specified value to the {@code sType} field. */
         public VkImageDrmFormatModifierExplicitCreateInfoEXT.Buffer sType(@NativeType("VkStructureType") int value) { VkImageDrmFormatModifierExplicitCreateInfoEXT.nsType(address(), value); return this; }

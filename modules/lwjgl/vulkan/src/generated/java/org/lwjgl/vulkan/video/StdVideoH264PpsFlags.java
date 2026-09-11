@@ -13,7 +13,6 @@ import org.lwjgl.*;
 import org.lwjgl.system.*;
 
 import static org.lwjgl.system.MemoryUtil.*;
-import static org.lwjgl.system.MemoryStack.*;
 
 /**
  * <pre>{@code
@@ -41,7 +40,7 @@ public class StdVideoH264PpsFlags extends Struct<StdVideoH264PpsFlags> implement
         BITFIELD0;
 
     static {
-        Layout layout = __struct(
+        var layout = __struct(
             __member(4)
         );
 
@@ -67,36 +66,29 @@ public class StdVideoH264PpsFlags extends Struct<StdVideoH264PpsFlags> implement
      * <p>The created instance holds a strong reference to the container object.</p>
      */
     public StdVideoH264PpsFlags(ByteBuffer container) {
-        super(memAddress(container), __checkContainer(container, SIZEOF));
+        __checkContainer(container, SIZEOF);
+        super(memAddress(container), container);
     }
 
     @Override
     public int sizeof() { return SIZEOF; }
 
     /** @return the value of the {@code transform_8x8_mode_flag} field. */
-    @NativeType("uint32_t")
-    public boolean transform_8x8_mode_flag() { return ntransform_8x8_mode_flag(address()) != 0; }
+    public @NativeType("uint32_t") boolean transform_8x8_mode_flag() { return ntransform_8x8_mode_flag(address()) != 0; }
     /** @return the value of the {@code redundant_pic_cnt_present_flag} field. */
-    @NativeType("uint32_t")
-    public boolean redundant_pic_cnt_present_flag() { return nredundant_pic_cnt_present_flag(address()) != 0; }
+    public @NativeType("uint32_t") boolean redundant_pic_cnt_present_flag() { return nredundant_pic_cnt_present_flag(address()) != 0; }
     /** @return the value of the {@code constrained_intra_pred_flag} field. */
-    @NativeType("uint32_t")
-    public boolean constrained_intra_pred_flag() { return nconstrained_intra_pred_flag(address()) != 0; }
+    public @NativeType("uint32_t") boolean constrained_intra_pred_flag() { return nconstrained_intra_pred_flag(address()) != 0; }
     /** @return the value of the {@code deblocking_filter_control_present_flag} field. */
-    @NativeType("uint32_t")
-    public boolean deblocking_filter_control_present_flag() { return ndeblocking_filter_control_present_flag(address()) != 0; }
+    public @NativeType("uint32_t") boolean deblocking_filter_control_present_flag() { return ndeblocking_filter_control_present_flag(address()) != 0; }
     /** @return the value of the {@code weighted_pred_flag} field. */
-    @NativeType("uint32_t")
-    public boolean weighted_pred_flag() { return nweighted_pred_flag(address()) != 0; }
+    public @NativeType("uint32_t") boolean weighted_pred_flag() { return nweighted_pred_flag(address()) != 0; }
     /** @return the value of the {@code bottom_field_pic_order_in_frame_present_flag} field. */
-    @NativeType("uint32_t")
-    public boolean bottom_field_pic_order_in_frame_present_flag() { return nbottom_field_pic_order_in_frame_present_flag(address()) != 0; }
+    public @NativeType("uint32_t") boolean bottom_field_pic_order_in_frame_present_flag() { return nbottom_field_pic_order_in_frame_present_flag(address()) != 0; }
     /** @return the value of the {@code entropy_coding_mode_flag} field. */
-    @NativeType("uint32_t")
-    public boolean entropy_coding_mode_flag() { return nentropy_coding_mode_flag(address()) != 0; }
+    public @NativeType("uint32_t") boolean entropy_coding_mode_flag() { return nentropy_coding_mode_flag(address()) != 0; }
     /** @return the value of the {@code pic_scaling_matrix_present_flag} field. */
-    @NativeType("uint32_t")
-    public boolean pic_scaling_matrix_present_flag() { return npic_scaling_matrix_present_flag(address()) != 0; }
+    public @NativeType("uint32_t") boolean pic_scaling_matrix_present_flag() { return npic_scaling_matrix_present_flag(address()) != 0; }
 
     /** Sets the specified value to the {@code transform_8x8_mode_flag} field. */
     public StdVideoH264PpsFlags transform_8x8_mode_flag(@NativeType("uint32_t") boolean value) { ntransform_8x8_mode_flag(address(), value ? 1 : 0); return this; }
@@ -134,7 +126,6 @@ public class StdVideoH264PpsFlags extends Struct<StdVideoH264PpsFlags> implement
         bottom_field_pic_order_in_frame_present_flag(bottom_field_pic_order_in_frame_present_flag);
         entropy_coding_mode_flag(entropy_coding_mode_flag);
         pic_scaling_matrix_present_flag(pic_scaling_matrix_present_flag);
-
         return this;
     }
 
@@ -164,7 +155,7 @@ public class StdVideoH264PpsFlags extends Struct<StdVideoH264PpsFlags> implement
 
     /** Returns a new {@code StdVideoH264PpsFlags} instance allocated with {@link BufferUtils}. */
     public static StdVideoH264PpsFlags create() {
-        ByteBuffer container = BufferUtils.createByteBuffer(SIZEOF);
+        var container = BufferUtils.createByteBuffer(SIZEOF);
         return new StdVideoH264PpsFlags(memAddress(container), container);
     }
 
@@ -202,7 +193,7 @@ public class StdVideoH264PpsFlags extends Struct<StdVideoH264PpsFlags> implement
      * @param capacity the buffer capacity
      */
     public static StdVideoH264PpsFlags.Buffer create(int capacity) {
-        ByteBuffer container = __create(capacity, SIZEOF);
+        var container = __create(capacity, SIZEOF);
         return new Buffer(memAddress(container), container, -1, 0, capacity, capacity);
     }
 
@@ -262,21 +253,21 @@ public class StdVideoH264PpsFlags extends Struct<StdVideoH264PpsFlags> implement
     // -----------------------------------
 
     static int nbitfield0(long struct) { return memGetInt(struct + StdVideoH264PpsFlags.BITFIELD0); }
-    /** Unsafe version of {@link #transform_8x8_mode_flag}. */
+    /** Unsafe version of {@link #transform_8x8_mode_flag() transform_8x8_mode_flag}. */
     public static int ntransform_8x8_mode_flag(long struct) { return nbitfield0(struct) & 0x00_00_00_01; }
-    /** Unsafe version of {@link #redundant_pic_cnt_present_flag}. */
+    /** Unsafe version of {@link #redundant_pic_cnt_present_flag() redundant_pic_cnt_present_flag}. */
     public static int nredundant_pic_cnt_present_flag(long struct) { return (nbitfield0(struct) & 0x00_00_00_02) >>> 1; }
-    /** Unsafe version of {@link #constrained_intra_pred_flag}. */
+    /** Unsafe version of {@link #constrained_intra_pred_flag() constrained_intra_pred_flag}. */
     public static int nconstrained_intra_pred_flag(long struct) { return (nbitfield0(struct) & 0x00_00_00_04) >>> 2; }
-    /** Unsafe version of {@link #deblocking_filter_control_present_flag}. */
+    /** Unsafe version of {@link #deblocking_filter_control_present_flag() deblocking_filter_control_present_flag}. */
     public static int ndeblocking_filter_control_present_flag(long struct) { return (nbitfield0(struct) & 0x00_00_00_08) >>> 3; }
-    /** Unsafe version of {@link #weighted_pred_flag}. */
+    /** Unsafe version of {@link #weighted_pred_flag() weighted_pred_flag}. */
     public static int nweighted_pred_flag(long struct) { return (nbitfield0(struct) & 0x00_00_00_10) >>> 4; }
-    /** Unsafe version of {@link #bottom_field_pic_order_in_frame_present_flag}. */
+    /** Unsafe version of {@link #bottom_field_pic_order_in_frame_present_flag() bottom_field_pic_order_in_frame_present_flag}. */
     public static int nbottom_field_pic_order_in_frame_present_flag(long struct) { return (nbitfield0(struct) & 0x00_00_00_20) >>> 5; }
-    /** Unsafe version of {@link #entropy_coding_mode_flag}. */
+    /** Unsafe version of {@link #entropy_coding_mode_flag() entropy_coding_mode_flag}. */
     public static int nentropy_coding_mode_flag(long struct) { return (nbitfield0(struct) & 0x00_00_00_40) >>> 6; }
-    /** Unsafe version of {@link #pic_scaling_matrix_present_flag}. */
+    /** Unsafe version of {@link #pic_scaling_matrix_present_flag() pic_scaling_matrix_present_flag}. */
     public static int npic_scaling_matrix_present_flag(long struct) { return (nbitfield0(struct) & 0x00_00_00_80) >>> 7; }
 
     static void nbitfield0(long struct, int value) { memPutInt(struct + StdVideoH264PpsFlags.BITFIELD0, value); }
@@ -341,29 +332,21 @@ public class StdVideoH264PpsFlags extends Struct<StdVideoH264PpsFlags> implement
         }
 
         /** @return the value of the {@code transform_8x8_mode_flag} field. */
-        @NativeType("uint32_t")
-        public boolean transform_8x8_mode_flag() { return StdVideoH264PpsFlags.ntransform_8x8_mode_flag(address()) != 0; }
+        public @NativeType("uint32_t") boolean transform_8x8_mode_flag() { return StdVideoH264PpsFlags.ntransform_8x8_mode_flag(address()) != 0; }
         /** @return the value of the {@code redundant_pic_cnt_present_flag} field. */
-        @NativeType("uint32_t")
-        public boolean redundant_pic_cnt_present_flag() { return StdVideoH264PpsFlags.nredundant_pic_cnt_present_flag(address()) != 0; }
+        public @NativeType("uint32_t") boolean redundant_pic_cnt_present_flag() { return StdVideoH264PpsFlags.nredundant_pic_cnt_present_flag(address()) != 0; }
         /** @return the value of the {@code constrained_intra_pred_flag} field. */
-        @NativeType("uint32_t")
-        public boolean constrained_intra_pred_flag() { return StdVideoH264PpsFlags.nconstrained_intra_pred_flag(address()) != 0; }
+        public @NativeType("uint32_t") boolean constrained_intra_pred_flag() { return StdVideoH264PpsFlags.nconstrained_intra_pred_flag(address()) != 0; }
         /** @return the value of the {@code deblocking_filter_control_present_flag} field. */
-        @NativeType("uint32_t")
-        public boolean deblocking_filter_control_present_flag() { return StdVideoH264PpsFlags.ndeblocking_filter_control_present_flag(address()) != 0; }
+        public @NativeType("uint32_t") boolean deblocking_filter_control_present_flag() { return StdVideoH264PpsFlags.ndeblocking_filter_control_present_flag(address()) != 0; }
         /** @return the value of the {@code weighted_pred_flag} field. */
-        @NativeType("uint32_t")
-        public boolean weighted_pred_flag() { return StdVideoH264PpsFlags.nweighted_pred_flag(address()) != 0; }
+        public @NativeType("uint32_t") boolean weighted_pred_flag() { return StdVideoH264PpsFlags.nweighted_pred_flag(address()) != 0; }
         /** @return the value of the {@code bottom_field_pic_order_in_frame_present_flag} field. */
-        @NativeType("uint32_t")
-        public boolean bottom_field_pic_order_in_frame_present_flag() { return StdVideoH264PpsFlags.nbottom_field_pic_order_in_frame_present_flag(address()) != 0; }
+        public @NativeType("uint32_t") boolean bottom_field_pic_order_in_frame_present_flag() { return StdVideoH264PpsFlags.nbottom_field_pic_order_in_frame_present_flag(address()) != 0; }
         /** @return the value of the {@code entropy_coding_mode_flag} field. */
-        @NativeType("uint32_t")
-        public boolean entropy_coding_mode_flag() { return StdVideoH264PpsFlags.nentropy_coding_mode_flag(address()) != 0; }
+        public @NativeType("uint32_t") boolean entropy_coding_mode_flag() { return StdVideoH264PpsFlags.nentropy_coding_mode_flag(address()) != 0; }
         /** @return the value of the {@code pic_scaling_matrix_present_flag} field. */
-        @NativeType("uint32_t")
-        public boolean pic_scaling_matrix_present_flag() { return StdVideoH264PpsFlags.npic_scaling_matrix_present_flag(address()) != 0; }
+        public @NativeType("uint32_t") boolean pic_scaling_matrix_present_flag() { return StdVideoH264PpsFlags.npic_scaling_matrix_present_flag(address()) != 0; }
 
         /** Sets the specified value to the {@code transform_8x8_mode_flag} field. */
         public StdVideoH264PpsFlags.Buffer transform_8x8_mode_flag(@NativeType("uint32_t") boolean value) { StdVideoH264PpsFlags.ntransform_8x8_mode_flag(address(), value ? 1 : 0); return this; }

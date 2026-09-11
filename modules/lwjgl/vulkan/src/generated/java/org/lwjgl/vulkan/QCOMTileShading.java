@@ -5,12 +5,24 @@
  */
 package org.lwjgl.vulkan;
 
-import org.lwjgl.system.*;
+import java.lang.foreign.*;
 
-import static org.lwjgl.system.Checks.*;
-import static org.lwjgl.system.JNI.*;
+import org.lwjgl.system.*;
+import org.lwjgl.system.ffm.*;
+
+import static org.lwjgl.system.ffm.FFM.*;
 
 public class QCOMTileShading {
+
+    public static final Binding $ = ffmGenerate(Binding.class, VK.LIBRARY_CONFIG);
+
+    @FFMFunctionAddress
+    @FFMPrefix("vk")
+    public interface Binding {
+        void CmdDispatchTileQCOM(MemorySegment __functionAddress, @FFMPointer long commandBuffer, @FFMPointer long pDispatchTileInfo);
+        void CmdBeginPerTileExecutionQCOM(MemorySegment __functionAddress, @FFMPointer long commandBuffer, @FFMPointer long pPerTileBeginInfo);
+        void CmdEndPerTileExecutionQCOM(MemorySegment __functionAddress, @FFMPointer long commandBuffer, @FFMPointer long pPerTileEndInfo);
+    }
 
     public static final int VK_QCOM_TILE_SHADING_SPEC_VERSION = 2;
 
@@ -42,11 +54,8 @@ public class QCOMTileShading {
 
     /** {@code void vkCmdDispatchTileQCOM(VkCommandBuffer commandBuffer, VkDispatchTileInfoQCOM const * pDispatchTileInfo)} */
     public static void nvkCmdDispatchTileQCOM(VkCommandBuffer commandBuffer, long pDispatchTileInfo) {
-        long __functionAddress = commandBuffer.getCapabilities().vkCmdDispatchTileQCOM;
-        if (CHECKS) {
-            check(__functionAddress);
-        }
-        callPPV(commandBuffer.address(), pDispatchTileInfo, __functionAddress);
+        var __functionAddress = commandBuffer.capabilities().vkCmdDispatchTileQCOM;
+        $.CmdDispatchTileQCOM(__functionAddress, commandBuffer.address(), pDispatchTileInfo);
     }
 
     /** {@code void vkCmdDispatchTileQCOM(VkCommandBuffer commandBuffer, VkDispatchTileInfoQCOM const * pDispatchTileInfo)} */
@@ -58,11 +67,8 @@ public class QCOMTileShading {
 
     /** {@code void vkCmdBeginPerTileExecutionQCOM(VkCommandBuffer commandBuffer, VkPerTileBeginInfoQCOM const * pPerTileBeginInfo)} */
     public static void nvkCmdBeginPerTileExecutionQCOM(VkCommandBuffer commandBuffer, long pPerTileBeginInfo) {
-        long __functionAddress = commandBuffer.getCapabilities().vkCmdBeginPerTileExecutionQCOM;
-        if (CHECKS) {
-            check(__functionAddress);
-        }
-        callPPV(commandBuffer.address(), pPerTileBeginInfo, __functionAddress);
+        var __functionAddress = commandBuffer.capabilities().vkCmdBeginPerTileExecutionQCOM;
+        $.CmdBeginPerTileExecutionQCOM(__functionAddress, commandBuffer.address(), pPerTileBeginInfo);
     }
 
     /** {@code void vkCmdBeginPerTileExecutionQCOM(VkCommandBuffer commandBuffer, VkPerTileBeginInfoQCOM const * pPerTileBeginInfo)} */
@@ -74,11 +80,8 @@ public class QCOMTileShading {
 
     /** {@code void vkCmdEndPerTileExecutionQCOM(VkCommandBuffer commandBuffer, VkPerTileEndInfoQCOM const * pPerTileEndInfo)} */
     public static void nvkCmdEndPerTileExecutionQCOM(VkCommandBuffer commandBuffer, long pPerTileEndInfo) {
-        long __functionAddress = commandBuffer.getCapabilities().vkCmdEndPerTileExecutionQCOM;
-        if (CHECKS) {
-            check(__functionAddress);
-        }
-        callPPV(commandBuffer.address(), pPerTileEndInfo, __functionAddress);
+        var __functionAddress = commandBuffer.capabilities().vkCmdEndPerTileExecutionQCOM;
+        $.CmdEndPerTileExecutionQCOM(__functionAddress, commandBuffer.address(), pPerTileEndInfo);
     }
 
     /** {@code void vkCmdEndPerTileExecutionQCOM(VkCommandBuffer commandBuffer, VkPerTileEndInfoQCOM const * pPerTileEndInfo)} */

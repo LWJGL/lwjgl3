@@ -13,7 +13,6 @@ import org.lwjgl.*;
 import org.lwjgl.system.*;
 
 import static org.lwjgl.system.MemoryUtil.*;
-import static org.lwjgl.system.MemoryStack.*;
 
 /**
  * <pre>{@code
@@ -39,7 +38,7 @@ public class SPVPosition extends Struct<SPVPosition> implements NativeResource {
         INDEX;
 
     static {
-        Layout layout = __struct(
+        var layout = __struct(
             __member(POINTER_SIZE),
             __member(POINTER_SIZE),
             __member(POINTER_SIZE)
@@ -69,21 +68,19 @@ public class SPVPosition extends Struct<SPVPosition> implements NativeResource {
      * <p>The created instance holds a strong reference to the container object.</p>
      */
     public SPVPosition(ByteBuffer container) {
-        super(memAddress(container), __checkContainer(container, SIZEOF));
+        __checkContainer(container, SIZEOF);
+        super(memAddress(container), container);
     }
 
     @Override
     public int sizeof() { return SIZEOF; }
 
     /** @return the value of the {@code line} field. */
-    @NativeType("size_t")
-    public long line() { return nline(address()); }
+    public @NativeType("size_t") long line() { return nline(address()); }
     /** @return the value of the {@code column} field. */
-    @NativeType("size_t")
-    public long column() { return ncolumn(address()); }
+    public @NativeType("size_t") long column() { return ncolumn(address()); }
     /** @return the value of the {@code index} field. */
-    @NativeType("size_t")
-    public long index() { return nindex(address()); }
+    public @NativeType("size_t") long index() { return nindex(address()); }
 
     /** Sets the specified value to the {@code line} field. */
     public SPVPosition line(@NativeType("size_t") long value) { nline(address(), value); return this; }
@@ -101,7 +98,6 @@ public class SPVPosition extends Struct<SPVPosition> implements NativeResource {
         line(line);
         column(column);
         index(index);
-
         return this;
     }
 
@@ -131,7 +127,7 @@ public class SPVPosition extends Struct<SPVPosition> implements NativeResource {
 
     /** Returns a new {@code SPVPosition} instance allocated with {@link BufferUtils}. */
     public static SPVPosition create() {
-        ByteBuffer container = BufferUtils.createByteBuffer(SIZEOF);
+        var container = BufferUtils.createByteBuffer(SIZEOF);
         return new SPVPosition(memAddress(container), container);
     }
 
@@ -169,7 +165,7 @@ public class SPVPosition extends Struct<SPVPosition> implements NativeResource {
      * @param capacity the buffer capacity
      */
     public static SPVPosition.Buffer create(int capacity) {
-        ByteBuffer container = __create(capacity, SIZEOF);
+        var container = __create(capacity, SIZEOF);
         return new Buffer(memAddress(container), container, -1, 0, capacity, capacity);
     }
 
@@ -228,11 +224,11 @@ public class SPVPosition extends Struct<SPVPosition> implements NativeResource {
 
     // -----------------------------------
 
-    /** Unsafe version of {@link #line}. */
+    /** Unsafe version of {@link #line() line}. */
     public static long nline(long struct) { return memGetAddress(struct + SPVPosition.LINE); }
-    /** Unsafe version of {@link #column}. */
+    /** Unsafe version of {@link #column() column}. */
     public static long ncolumn(long struct) { return memGetAddress(struct + SPVPosition.COLUMN); }
-    /** Unsafe version of {@link #index}. */
+    /** Unsafe version of {@link #index() index}. */
     public static long nindex(long struct) { return memGetAddress(struct + SPVPosition.INDEX); }
 
     /** Unsafe version of {@link #line(long) line}. */
@@ -286,14 +282,11 @@ public class SPVPosition extends Struct<SPVPosition> implements NativeResource {
         }
 
         /** @return the value of the {@code line} field. */
-        @NativeType("size_t")
-        public long line() { return SPVPosition.nline(address()); }
+        public @NativeType("size_t") long line() { return SPVPosition.nline(address()); }
         /** @return the value of the {@code column} field. */
-        @NativeType("size_t")
-        public long column() { return SPVPosition.ncolumn(address()); }
+        public @NativeType("size_t") long column() { return SPVPosition.ncolumn(address()); }
         /** @return the value of the {@code index} field. */
-        @NativeType("size_t")
-        public long index() { return SPVPosition.nindex(address()); }
+        public @NativeType("size_t") long index() { return SPVPosition.nindex(address()); }
 
         /** Sets the specified value to the {@code line} field. */
         public SPVPosition.Buffer line(@NativeType("size_t") long value) { SPVPosition.nline(address(), value); return this; }

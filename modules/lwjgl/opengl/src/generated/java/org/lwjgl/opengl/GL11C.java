@@ -10,11 +10,9 @@ import org.jspecify.annotations.*;
 import java.nio.*;
 
 import org.lwjgl.*;
-
 import org.lwjgl.system.*;
 
 import static org.lwjgl.system.Checks.*;
-import static org.lwjgl.system.JNI.*;
 import static org.lwjgl.system.MemoryStack.*;
 import static org.lwjgl.system.MemoryUtil.*;
 
@@ -414,11 +412,11 @@ public class GL11C {
     }
 
     /** {@code void glGenTextures(GLsizei n, GLuint * textures)} */
-    @NativeType("void")
-    public static int glGenTextures() {
-        MemoryStack stack = stackGet(); int stackPointer = stack.getPointer();
+    public static @NativeType("void") int glGenTextures() {
+        var stack = stackGet();
+        var stackPointer = stack.getPointer();
         try {
-            IntBuffer textures = stack.callocInt(1);
+            var textures = stack.callocInt(1);
             nglGenTextures(1, memAddress(textures));
             return textures.get(0);
         } finally {
@@ -438,9 +436,10 @@ public class GL11C {
 
     /** {@code void glDeleteTextures(GLsizei n, GLuint const * textures)} */
     public static void glDeleteTextures(@NativeType("GLuint const *") int texture) {
-        MemoryStack stack = stackGet(); int stackPointer = stack.getPointer();
+        var stack = stackGet();
+        var stackPointer = stack.getPointer();
         try {
-            IntBuffer textures = stack.ints(texture);
+            var textures = stack.ints(texture);
             nglDeleteTextures(1, memAddress(textures));
         } finally {
             stack.setPointer(stackPointer);
@@ -461,11 +460,11 @@ public class GL11C {
     }
 
     /** {@code void glGetBooleanv(GLenum pname, GLboolean * params)} */
-    @NativeType("void")
-    public static boolean glGetBoolean(@NativeType("GLenum") int pname) {
-        MemoryStack stack = stackGet(); int stackPointer = stack.getPointer();
+    public static @NativeType("void") boolean glGetBoolean(@NativeType("GLenum") int pname) {
+        var stack = stackGet();
+        var stackPointer = stack.getPointer();
         try {
-            ByteBuffer params = stack.calloc(1);
+            var params = stack.calloc(1);
             nglGetBooleanv(pname, memAddress(params));
             return params.get(0) != 0;
         } finally {
@@ -487,11 +486,11 @@ public class GL11C {
     }
 
     /** {@code void glGetFloatv(GLenum pname, GLfloat * params)} */
-    @NativeType("void")
-    public static float glGetFloat(@NativeType("GLenum") int pname) {
-        MemoryStack stack = stackGet(); int stackPointer = stack.getPointer();
+    public static @NativeType("void") float glGetFloat(@NativeType("GLenum") int pname) {
+        var stack = stackGet();
+        var stackPointer = stack.getPointer();
         try {
-            FloatBuffer params = stack.callocFloat(1);
+            var params = stack.callocFloat(1);
             nglGetFloatv(pname, memAddress(params));
             return params.get(0);
         } finally {
@@ -513,11 +512,11 @@ public class GL11C {
     }
 
     /** {@code void glGetIntegerv(GLenum pname, GLint * params)} */
-    @NativeType("void")
-    public static int glGetInteger(@NativeType("GLenum") int pname) {
-        MemoryStack stack = stackGet(); int stackPointer = stack.getPointer();
+    public static @NativeType("void") int glGetInteger(@NativeType("GLenum") int pname) {
+        var stack = stackGet();
+        var stackPointer = stack.getPointer();
         try {
-            IntBuffer params = stack.callocInt(1);
+            var params = stack.callocInt(1);
             nglGetIntegerv(pname, memAddress(params));
             return params.get(0);
         } finally {
@@ -539,11 +538,11 @@ public class GL11C {
     }
 
     /** {@code void glGetDoublev(GLenum pname, GLdouble * params)} */
-    @NativeType("void")
-    public static double glGetDouble(@NativeType("GLenum") int pname) {
-        MemoryStack stack = stackGet(); int stackPointer = stack.getPointer();
+    public static @NativeType("void") double glGetDouble(@NativeType("GLenum") int pname) {
+        var stack = stackGet();
+        var stackPointer = stack.getPointer();
         try {
-            DoubleBuffer params = stack.callocDouble(1);
+            var params = stack.callocDouble(1);
             nglGetDoublev(pname, memAddress(params));
             return params.get(0);
         } finally {
@@ -554,8 +553,7 @@ public class GL11C {
     // --- [ glGetError ] ---
 
     /** {@code GLenum glGetError(void)} */
-    @NativeType("GLenum")
-    public static native int glGetError();
+    public static native @NativeType("GLenum") int glGetError();
 
     // --- [ glGetPointerv ] ---
 
@@ -571,11 +569,11 @@ public class GL11C {
     }
 
     /** {@code void glGetPointerv(GLenum pname, void ** params)} */
-    @NativeType("void")
-    public static long glGetPointer(@NativeType("GLenum") int pname) {
-        MemoryStack stack = stackGet(); int stackPointer = stack.getPointer();
+    public static @NativeType("void") long glGetPointer(@NativeType("GLenum") int pname) {
+        var stack = stackGet();
+        var stackPointer = stack.getPointer();
         try {
-            PointerBuffer params = stack.callocPointer(1);
+            var params = stack.callocPointer(1);
             nglGetPointerv(pname, memAddress(params));
             return params.get(0);
         } finally {
@@ -589,9 +587,8 @@ public class GL11C {
     public static native long nglGetString(int name);
 
     /** {@code GLubyte const * glGetString(GLenum name)} */
-    @NativeType("GLubyte const *")
-    public static @Nullable String glGetString(@NativeType("GLenum") int name) {
-        long __result = nglGetString(name);
+    public static @Nullable @NativeType("GLubyte const *") String glGetString(@NativeType("GLenum") int name) {
+        var __result = nglGetString(name);
         return memUTF8Safe(__result);
     }
 
@@ -644,11 +641,11 @@ public class GL11C {
     }
 
     /** {@code void glGetTexLevelParameteriv(GLenum target, GLint level, GLenum pname, GLint * params)} */
-    @NativeType("void")
-    public static int glGetTexLevelParameteri(@NativeType("GLenum") int target, @NativeType("GLint") int level, @NativeType("GLenum") int pname) {
-        MemoryStack stack = stackGet(); int stackPointer = stack.getPointer();
+    public static @NativeType("void") int glGetTexLevelParameteri(@NativeType("GLenum") int target, @NativeType("GLint") int level, @NativeType("GLenum") int pname) {
+        var stack = stackGet();
+        var stackPointer = stack.getPointer();
         try {
-            IntBuffer params = stack.callocInt(1);
+            var params = stack.callocInt(1);
             nglGetTexLevelParameteriv(target, level, pname, memAddress(params));
             return params.get(0);
         } finally {
@@ -670,11 +667,11 @@ public class GL11C {
     }
 
     /** {@code void glGetTexLevelParameterfv(GLenum target, GLint level, GLenum pname, GLfloat * params)} */
-    @NativeType("void")
-    public static float glGetTexLevelParameterf(@NativeType("GLenum") int target, @NativeType("GLint") int level, @NativeType("GLenum") int pname) {
-        MemoryStack stack = stackGet(); int stackPointer = stack.getPointer();
+    public static @NativeType("void") float glGetTexLevelParameterf(@NativeType("GLenum") int target, @NativeType("GLint") int level, @NativeType("GLenum") int pname) {
+        var stack = stackGet();
+        var stackPointer = stack.getPointer();
         try {
-            FloatBuffer params = stack.callocFloat(1);
+            var params = stack.callocFloat(1);
             nglGetTexLevelParameterfv(target, level, pname, memAddress(params));
             return params.get(0);
         } finally {
@@ -696,11 +693,11 @@ public class GL11C {
     }
 
     /** {@code void glGetTexParameteriv(GLenum target, GLenum pname, GLint * params)} */
-    @NativeType("void")
-    public static int glGetTexParameteri(@NativeType("GLenum") int target, @NativeType("GLenum") int pname) {
-        MemoryStack stack = stackGet(); int stackPointer = stack.getPointer();
+    public static @NativeType("void") int glGetTexParameteri(@NativeType("GLenum") int target, @NativeType("GLenum") int pname) {
+        var stack = stackGet();
+        var stackPointer = stack.getPointer();
         try {
-            IntBuffer params = stack.callocInt(1);
+            var params = stack.callocInt(1);
             nglGetTexParameteriv(target, pname, memAddress(params));
             return params.get(0);
         } finally {
@@ -722,11 +719,11 @@ public class GL11C {
     }
 
     /** {@code void glGetTexParameterfv(GLenum target, GLenum pname, GLfloat * params)} */
-    @NativeType("void")
-    public static float glGetTexParameterf(@NativeType("GLenum") int target, @NativeType("GLenum") int pname) {
-        MemoryStack stack = stackGet(); int stackPointer = stack.getPointer();
+    public static @NativeType("void") float glGetTexParameterf(@NativeType("GLenum") int target, @NativeType("GLenum") int pname) {
+        var stack = stackGet();
+        var stackPointer = stack.getPointer();
         try {
-            FloatBuffer params = stack.callocFloat(1);
+            var params = stack.callocFloat(1);
             nglGetTexParameterfv(target, pname, memAddress(params));
             return params.get(0);
         } finally {
@@ -742,14 +739,12 @@ public class GL11C {
     // --- [ glIsEnabled ] ---
 
     /** {@code GLboolean glIsEnabled(GLenum cap)} */
-    @NativeType("GLboolean")
-    public static native boolean glIsEnabled(@NativeType("GLenum") int cap);
+    public static native @NativeType("GLboolean") boolean glIsEnabled(@NativeType("GLenum") int cap);
 
     // --- [ glIsTexture ] ---
 
     /** {@code GLboolean glIsTexture(GLuint texture)} */
-    @NativeType("GLboolean")
-    public static native boolean glIsTexture(@NativeType("GLuint") int texture);
+    public static native @NativeType("GLboolean") boolean glIsTexture(@NativeType("GLuint") int texture);
 
     // --- [ glLineWidth ] ---
 
@@ -847,7 +842,7 @@ public class GL11C {
     public static native void nglTexImage1D(int target, int level, int internalformat, int width, int border, int format, int type, long pixels);
 
     /** {@code void glTexImage1D(GLenum target, GLint level, GLint internalformat, GLsizei width, GLint border, GLenum format, GLenum type, void const * pixels)} */
-    public static void glTexImage1D(@NativeType("GLenum") int target, @NativeType("GLint") int level, @NativeType("GLint") int internalformat, @NativeType("GLsizei") int width, @NativeType("GLint") int border, @NativeType("GLenum") int format, @NativeType("GLenum") int type, @NativeType("void const *") @Nullable ByteBuffer pixels) {
+    public static void glTexImage1D(@NativeType("GLenum") int target, @NativeType("GLint") int level, @NativeType("GLint") int internalformat, @NativeType("GLsizei") int width, @NativeType("GLint") int border, @NativeType("GLenum") int format, @NativeType("GLenum") int type, @Nullable @NativeType("void const *") ByteBuffer pixels) {
         nglTexImage1D(target, level, internalformat, width, border, format, type, memAddressSafe(pixels));
     }
 
@@ -857,22 +852,22 @@ public class GL11C {
     }
 
     /** {@code void glTexImage1D(GLenum target, GLint level, GLint internalformat, GLsizei width, GLint border, GLenum format, GLenum type, void const * pixels)} */
-    public static void glTexImage1D(@NativeType("GLenum") int target, @NativeType("GLint") int level, @NativeType("GLint") int internalformat, @NativeType("GLsizei") int width, @NativeType("GLint") int border, @NativeType("GLenum") int format, @NativeType("GLenum") int type, @NativeType("void const *") @Nullable ShortBuffer pixels) {
+    public static void glTexImage1D(@NativeType("GLenum") int target, @NativeType("GLint") int level, @NativeType("GLint") int internalformat, @NativeType("GLsizei") int width, @NativeType("GLint") int border, @NativeType("GLenum") int format, @NativeType("GLenum") int type, @Nullable @NativeType("void const *") ShortBuffer pixels) {
         nglTexImage1D(target, level, internalformat, width, border, format, type, memAddressSafe(pixels));
     }
 
     /** {@code void glTexImage1D(GLenum target, GLint level, GLint internalformat, GLsizei width, GLint border, GLenum format, GLenum type, void const * pixels)} */
-    public static void glTexImage1D(@NativeType("GLenum") int target, @NativeType("GLint") int level, @NativeType("GLint") int internalformat, @NativeType("GLsizei") int width, @NativeType("GLint") int border, @NativeType("GLenum") int format, @NativeType("GLenum") int type, @NativeType("void const *") @Nullable IntBuffer pixels) {
+    public static void glTexImage1D(@NativeType("GLenum") int target, @NativeType("GLint") int level, @NativeType("GLint") int internalformat, @NativeType("GLsizei") int width, @NativeType("GLint") int border, @NativeType("GLenum") int format, @NativeType("GLenum") int type, @Nullable @NativeType("void const *") IntBuffer pixels) {
         nglTexImage1D(target, level, internalformat, width, border, format, type, memAddressSafe(pixels));
     }
 
     /** {@code void glTexImage1D(GLenum target, GLint level, GLint internalformat, GLsizei width, GLint border, GLenum format, GLenum type, void const * pixels)} */
-    public static void glTexImage1D(@NativeType("GLenum") int target, @NativeType("GLint") int level, @NativeType("GLint") int internalformat, @NativeType("GLsizei") int width, @NativeType("GLint") int border, @NativeType("GLenum") int format, @NativeType("GLenum") int type, @NativeType("void const *") @Nullable FloatBuffer pixels) {
+    public static void glTexImage1D(@NativeType("GLenum") int target, @NativeType("GLint") int level, @NativeType("GLint") int internalformat, @NativeType("GLsizei") int width, @NativeType("GLint") int border, @NativeType("GLenum") int format, @NativeType("GLenum") int type, @Nullable @NativeType("void const *") FloatBuffer pixels) {
         nglTexImage1D(target, level, internalformat, width, border, format, type, memAddressSafe(pixels));
     }
 
     /** {@code void glTexImage1D(GLenum target, GLint level, GLint internalformat, GLsizei width, GLint border, GLenum format, GLenum type, void const * pixels)} */
-    public static void glTexImage1D(@NativeType("GLenum") int target, @NativeType("GLint") int level, @NativeType("GLint") int internalformat, @NativeType("GLsizei") int width, @NativeType("GLint") int border, @NativeType("GLenum") int format, @NativeType("GLenum") int type, @NativeType("void const *") @Nullable DoubleBuffer pixels) {
+    public static void glTexImage1D(@NativeType("GLenum") int target, @NativeType("GLint") int level, @NativeType("GLint") int internalformat, @NativeType("GLsizei") int width, @NativeType("GLint") int border, @NativeType("GLenum") int format, @NativeType("GLenum") int type, @Nullable @NativeType("void const *") DoubleBuffer pixels) {
         nglTexImage1D(target, level, internalformat, width, border, format, type, memAddressSafe(pixels));
     }
 
@@ -882,7 +877,7 @@ public class GL11C {
     public static native void nglTexImage2D(int target, int level, int internalformat, int width, int height, int border, int format, int type, long pixels);
 
     /** {@code void glTexImage2D(GLenum target, GLint level, GLint internalformat, GLsizei width, GLsizei height, GLint border, GLenum format, GLenum type, void const * pixels)} */
-    public static void glTexImage2D(@NativeType("GLenum") int target, @NativeType("GLint") int level, @NativeType("GLint") int internalformat, @NativeType("GLsizei") int width, @NativeType("GLsizei") int height, @NativeType("GLint") int border, @NativeType("GLenum") int format, @NativeType("GLenum") int type, @NativeType("void const *") @Nullable ByteBuffer pixels) {
+    public static void glTexImage2D(@NativeType("GLenum") int target, @NativeType("GLint") int level, @NativeType("GLint") int internalformat, @NativeType("GLsizei") int width, @NativeType("GLsizei") int height, @NativeType("GLint") int border, @NativeType("GLenum") int format, @NativeType("GLenum") int type, @Nullable @NativeType("void const *") ByteBuffer pixels) {
         nglTexImage2D(target, level, internalformat, width, height, border, format, type, memAddressSafe(pixels));
     }
 
@@ -892,22 +887,22 @@ public class GL11C {
     }
 
     /** {@code void glTexImage2D(GLenum target, GLint level, GLint internalformat, GLsizei width, GLsizei height, GLint border, GLenum format, GLenum type, void const * pixels)} */
-    public static void glTexImage2D(@NativeType("GLenum") int target, @NativeType("GLint") int level, @NativeType("GLint") int internalformat, @NativeType("GLsizei") int width, @NativeType("GLsizei") int height, @NativeType("GLint") int border, @NativeType("GLenum") int format, @NativeType("GLenum") int type, @NativeType("void const *") @Nullable ShortBuffer pixels) {
+    public static void glTexImage2D(@NativeType("GLenum") int target, @NativeType("GLint") int level, @NativeType("GLint") int internalformat, @NativeType("GLsizei") int width, @NativeType("GLsizei") int height, @NativeType("GLint") int border, @NativeType("GLenum") int format, @NativeType("GLenum") int type, @Nullable @NativeType("void const *") ShortBuffer pixels) {
         nglTexImage2D(target, level, internalformat, width, height, border, format, type, memAddressSafe(pixels));
     }
 
     /** {@code void glTexImage2D(GLenum target, GLint level, GLint internalformat, GLsizei width, GLsizei height, GLint border, GLenum format, GLenum type, void const * pixels)} */
-    public static void glTexImage2D(@NativeType("GLenum") int target, @NativeType("GLint") int level, @NativeType("GLint") int internalformat, @NativeType("GLsizei") int width, @NativeType("GLsizei") int height, @NativeType("GLint") int border, @NativeType("GLenum") int format, @NativeType("GLenum") int type, @NativeType("void const *") @Nullable IntBuffer pixels) {
+    public static void glTexImage2D(@NativeType("GLenum") int target, @NativeType("GLint") int level, @NativeType("GLint") int internalformat, @NativeType("GLsizei") int width, @NativeType("GLsizei") int height, @NativeType("GLint") int border, @NativeType("GLenum") int format, @NativeType("GLenum") int type, @Nullable @NativeType("void const *") IntBuffer pixels) {
         nglTexImage2D(target, level, internalformat, width, height, border, format, type, memAddressSafe(pixels));
     }
 
     /** {@code void glTexImage2D(GLenum target, GLint level, GLint internalformat, GLsizei width, GLsizei height, GLint border, GLenum format, GLenum type, void const * pixels)} */
-    public static void glTexImage2D(@NativeType("GLenum") int target, @NativeType("GLint") int level, @NativeType("GLint") int internalformat, @NativeType("GLsizei") int width, @NativeType("GLsizei") int height, @NativeType("GLint") int border, @NativeType("GLenum") int format, @NativeType("GLenum") int type, @NativeType("void const *") @Nullable FloatBuffer pixels) {
+    public static void glTexImage2D(@NativeType("GLenum") int target, @NativeType("GLint") int level, @NativeType("GLint") int internalformat, @NativeType("GLsizei") int width, @NativeType("GLsizei") int height, @NativeType("GLint") int border, @NativeType("GLenum") int format, @NativeType("GLenum") int type, @Nullable @NativeType("void const *") FloatBuffer pixels) {
         nglTexImage2D(target, level, internalformat, width, height, border, format, type, memAddressSafe(pixels));
     }
 
     /** {@code void glTexImage2D(GLenum target, GLint level, GLint internalformat, GLsizei width, GLsizei height, GLint border, GLenum format, GLenum type, void const * pixels)} */
-    public static void glTexImage2D(@NativeType("GLenum") int target, @NativeType("GLint") int level, @NativeType("GLint") int internalformat, @NativeType("GLsizei") int width, @NativeType("GLsizei") int height, @NativeType("GLint") int border, @NativeType("GLenum") int format, @NativeType("GLenum") int type, @NativeType("void const *") @Nullable DoubleBuffer pixels) {
+    public static void glTexImage2D(@NativeType("GLenum") int target, @NativeType("GLint") int level, @NativeType("GLint") int internalformat, @NativeType("GLsizei") int width, @NativeType("GLsizei") int height, @NativeType("GLint") int border, @NativeType("GLenum") int format, @NativeType("GLenum") int type, @Nullable @NativeType("void const *") DoubleBuffer pixels) {
         nglTexImage2D(target, level, internalformat, width, height, border, format, type, memAddressSafe(pixels));
     }
 
@@ -1041,320 +1036,5 @@ public class GL11C {
 
     /** {@code void glViewport(GLint x, GLint y, GLsizei w, GLsizei h)} */
     public static native void glViewport(@NativeType("GLint") int x, @NativeType("GLint") int y, @NativeType("GLsizei") int w, @NativeType("GLsizei") int h);
-
-    /** {@code void glGenTextures(GLsizei n, GLuint * textures)} */
-    public static void glGenTextures(@NativeType("GLuint *") int[] textures) {
-        long __functionAddress = GL.getICD().glGenTextures;
-        if (CHECKS) {
-            check(__functionAddress);
-        }
-        callPV(textures.length, textures, __functionAddress);
-    }
-
-    /** {@code void glDeleteTextures(GLsizei n, GLuint const * textures)} */
-    public static void glDeleteTextures(@NativeType("GLuint const *") int[] textures) {
-        long __functionAddress = GL.getICD().glDeleteTextures;
-        if (CHECKS) {
-            check(__functionAddress);
-        }
-        callPV(textures.length, textures, __functionAddress);
-    }
-
-    /** {@code void glGetFloatv(GLenum pname, GLfloat * params)} */
-    public static void glGetFloatv(@NativeType("GLenum") int pname, @NativeType("GLfloat *") float[] params) {
-        long __functionAddress = GL.getICD().glGetFloatv;
-        if (CHECKS) {
-            check(__functionAddress);
-            check(params, 1);
-        }
-        callPV(pname, params, __functionAddress);
-    }
-
-    /** {@code void glGetIntegerv(GLenum pname, GLint * params)} */
-    public static void glGetIntegerv(@NativeType("GLenum") int pname, @NativeType("GLint *") int[] params) {
-        long __functionAddress = GL.getICD().glGetIntegerv;
-        if (CHECKS) {
-            check(__functionAddress);
-            check(params, 1);
-        }
-        callPV(pname, params, __functionAddress);
-    }
-
-    /** {@code void glGetDoublev(GLenum pname, GLdouble * params)} */
-    public static void glGetDoublev(@NativeType("GLenum") int pname, @NativeType("GLdouble *") double[] params) {
-        long __functionAddress = GL.getICD().glGetDoublev;
-        if (CHECKS) {
-            check(__functionAddress);
-            check(params, 1);
-        }
-        callPV(pname, params, __functionAddress);
-    }
-
-    /** {@code void glGetTexImage(GLenum tex, GLint level, GLenum format, GLenum type, void * pixels)} */
-    public static void glGetTexImage(@NativeType("GLenum") int tex, @NativeType("GLint") int level, @NativeType("GLenum") int format, @NativeType("GLenum") int type, @NativeType("void *") short[] pixels) {
-        long __functionAddress = GL.getICD().glGetTexImage;
-        if (CHECKS) {
-            check(__functionAddress);
-        }
-        callPV(tex, level, format, type, pixels, __functionAddress);
-    }
-
-    /** {@code void glGetTexImage(GLenum tex, GLint level, GLenum format, GLenum type, void * pixels)} */
-    public static void glGetTexImage(@NativeType("GLenum") int tex, @NativeType("GLint") int level, @NativeType("GLenum") int format, @NativeType("GLenum") int type, @NativeType("void *") int[] pixels) {
-        long __functionAddress = GL.getICD().glGetTexImage;
-        if (CHECKS) {
-            check(__functionAddress);
-        }
-        callPV(tex, level, format, type, pixels, __functionAddress);
-    }
-
-    /** {@code void glGetTexImage(GLenum tex, GLint level, GLenum format, GLenum type, void * pixels)} */
-    public static void glGetTexImage(@NativeType("GLenum") int tex, @NativeType("GLint") int level, @NativeType("GLenum") int format, @NativeType("GLenum") int type, @NativeType("void *") float[] pixels) {
-        long __functionAddress = GL.getICD().glGetTexImage;
-        if (CHECKS) {
-            check(__functionAddress);
-        }
-        callPV(tex, level, format, type, pixels, __functionAddress);
-    }
-
-    /** {@code void glGetTexImage(GLenum tex, GLint level, GLenum format, GLenum type, void * pixels)} */
-    public static void glGetTexImage(@NativeType("GLenum") int tex, @NativeType("GLint") int level, @NativeType("GLenum") int format, @NativeType("GLenum") int type, @NativeType("void *") double[] pixels) {
-        long __functionAddress = GL.getICD().glGetTexImage;
-        if (CHECKS) {
-            check(__functionAddress);
-        }
-        callPV(tex, level, format, type, pixels, __functionAddress);
-    }
-
-    /** {@code void glGetTexLevelParameteriv(GLenum target, GLint level, GLenum pname, GLint * params)} */
-    public static void glGetTexLevelParameteriv(@NativeType("GLenum") int target, @NativeType("GLint") int level, @NativeType("GLenum") int pname, @NativeType("GLint *") int[] params) {
-        long __functionAddress = GL.getICD().glGetTexLevelParameteriv;
-        if (CHECKS) {
-            check(__functionAddress);
-            check(params, 1);
-        }
-        callPV(target, level, pname, params, __functionAddress);
-    }
-
-    /** {@code void glGetTexLevelParameterfv(GLenum target, GLint level, GLenum pname, GLfloat * params)} */
-    public static void glGetTexLevelParameterfv(@NativeType("GLenum") int target, @NativeType("GLint") int level, @NativeType("GLenum") int pname, @NativeType("GLfloat *") float[] params) {
-        long __functionAddress = GL.getICD().glGetTexLevelParameterfv;
-        if (CHECKS) {
-            check(__functionAddress);
-            check(params, 1);
-        }
-        callPV(target, level, pname, params, __functionAddress);
-    }
-
-    /** {@code void glGetTexParameteriv(GLenum target, GLenum pname, GLint * params)} */
-    public static void glGetTexParameteriv(@NativeType("GLenum") int target, @NativeType("GLenum") int pname, @NativeType("GLint *") int[] params) {
-        long __functionAddress = GL.getICD().glGetTexParameteriv;
-        if (CHECKS) {
-            check(__functionAddress);
-            check(params, 1);
-        }
-        callPV(target, pname, params, __functionAddress);
-    }
-
-    /** {@code void glGetTexParameterfv(GLenum target, GLenum pname, GLfloat * params)} */
-    public static void glGetTexParameterfv(@NativeType("GLenum") int target, @NativeType("GLenum") int pname, @NativeType("GLfloat *") float[] params) {
-        long __functionAddress = GL.getICD().glGetTexParameterfv;
-        if (CHECKS) {
-            check(__functionAddress);
-            check(params, 1);
-        }
-        callPV(target, pname, params, __functionAddress);
-    }
-
-    /** {@code void glReadPixels(GLint x, GLint y, GLsizei width, GLsizei height, GLenum format, GLenum type, void * pixels)} */
-    public static void glReadPixels(@NativeType("GLint") int x, @NativeType("GLint") int y, @NativeType("GLsizei") int width, @NativeType("GLsizei") int height, @NativeType("GLenum") int format, @NativeType("GLenum") int type, @NativeType("void *") short[] pixels) {
-        long __functionAddress = GL.getICD().glReadPixels;
-        if (CHECKS) {
-            check(__functionAddress);
-        }
-        callPV(x, y, width, height, format, type, pixels, __functionAddress);
-    }
-
-    /** {@code void glReadPixels(GLint x, GLint y, GLsizei width, GLsizei height, GLenum format, GLenum type, void * pixels)} */
-    public static void glReadPixels(@NativeType("GLint") int x, @NativeType("GLint") int y, @NativeType("GLsizei") int width, @NativeType("GLsizei") int height, @NativeType("GLenum") int format, @NativeType("GLenum") int type, @NativeType("void *") int[] pixels) {
-        long __functionAddress = GL.getICD().glReadPixels;
-        if (CHECKS) {
-            check(__functionAddress);
-        }
-        callPV(x, y, width, height, format, type, pixels, __functionAddress);
-    }
-
-    /** {@code void glReadPixels(GLint x, GLint y, GLsizei width, GLsizei height, GLenum format, GLenum type, void * pixels)} */
-    public static void glReadPixels(@NativeType("GLint") int x, @NativeType("GLint") int y, @NativeType("GLsizei") int width, @NativeType("GLsizei") int height, @NativeType("GLenum") int format, @NativeType("GLenum") int type, @NativeType("void *") float[] pixels) {
-        long __functionAddress = GL.getICD().glReadPixels;
-        if (CHECKS) {
-            check(__functionAddress);
-        }
-        callPV(x, y, width, height, format, type, pixels, __functionAddress);
-    }
-
-    /** {@code void glTexImage1D(GLenum target, GLint level, GLint internalformat, GLsizei width, GLint border, GLenum format, GLenum type, void const * pixels)} */
-    public static void glTexImage1D(@NativeType("GLenum") int target, @NativeType("GLint") int level, @NativeType("GLint") int internalformat, @NativeType("GLsizei") int width, @NativeType("GLint") int border, @NativeType("GLenum") int format, @NativeType("GLenum") int type, @NativeType("void const *") short @Nullable [] pixels) {
-        long __functionAddress = GL.getICD().glTexImage1D;
-        if (CHECKS) {
-            check(__functionAddress);
-        }
-        callPV(target, level, internalformat, width, border, format, type, pixels, __functionAddress);
-    }
-
-    /** {@code void glTexImage1D(GLenum target, GLint level, GLint internalformat, GLsizei width, GLint border, GLenum format, GLenum type, void const * pixels)} */
-    public static void glTexImage1D(@NativeType("GLenum") int target, @NativeType("GLint") int level, @NativeType("GLint") int internalformat, @NativeType("GLsizei") int width, @NativeType("GLint") int border, @NativeType("GLenum") int format, @NativeType("GLenum") int type, @NativeType("void const *") int @Nullable [] pixels) {
-        long __functionAddress = GL.getICD().glTexImage1D;
-        if (CHECKS) {
-            check(__functionAddress);
-        }
-        callPV(target, level, internalformat, width, border, format, type, pixels, __functionAddress);
-    }
-
-    /** {@code void glTexImage1D(GLenum target, GLint level, GLint internalformat, GLsizei width, GLint border, GLenum format, GLenum type, void const * pixels)} */
-    public static void glTexImage1D(@NativeType("GLenum") int target, @NativeType("GLint") int level, @NativeType("GLint") int internalformat, @NativeType("GLsizei") int width, @NativeType("GLint") int border, @NativeType("GLenum") int format, @NativeType("GLenum") int type, @NativeType("void const *") float @Nullable [] pixels) {
-        long __functionAddress = GL.getICD().glTexImage1D;
-        if (CHECKS) {
-            check(__functionAddress);
-        }
-        callPV(target, level, internalformat, width, border, format, type, pixels, __functionAddress);
-    }
-
-    /** {@code void glTexImage1D(GLenum target, GLint level, GLint internalformat, GLsizei width, GLint border, GLenum format, GLenum type, void const * pixels)} */
-    public static void glTexImage1D(@NativeType("GLenum") int target, @NativeType("GLint") int level, @NativeType("GLint") int internalformat, @NativeType("GLsizei") int width, @NativeType("GLint") int border, @NativeType("GLenum") int format, @NativeType("GLenum") int type, @NativeType("void const *") double @Nullable [] pixels) {
-        long __functionAddress = GL.getICD().glTexImage1D;
-        if (CHECKS) {
-            check(__functionAddress);
-        }
-        callPV(target, level, internalformat, width, border, format, type, pixels, __functionAddress);
-    }
-
-    /** {@code void glTexImage2D(GLenum target, GLint level, GLint internalformat, GLsizei width, GLsizei height, GLint border, GLenum format, GLenum type, void const * pixels)} */
-    public static void glTexImage2D(@NativeType("GLenum") int target, @NativeType("GLint") int level, @NativeType("GLint") int internalformat, @NativeType("GLsizei") int width, @NativeType("GLsizei") int height, @NativeType("GLint") int border, @NativeType("GLenum") int format, @NativeType("GLenum") int type, @NativeType("void const *") short @Nullable [] pixels) {
-        long __functionAddress = GL.getICD().glTexImage2D;
-        if (CHECKS) {
-            check(__functionAddress);
-        }
-        callPV(target, level, internalformat, width, height, border, format, type, pixels, __functionAddress);
-    }
-
-    /** {@code void glTexImage2D(GLenum target, GLint level, GLint internalformat, GLsizei width, GLsizei height, GLint border, GLenum format, GLenum type, void const * pixels)} */
-    public static void glTexImage2D(@NativeType("GLenum") int target, @NativeType("GLint") int level, @NativeType("GLint") int internalformat, @NativeType("GLsizei") int width, @NativeType("GLsizei") int height, @NativeType("GLint") int border, @NativeType("GLenum") int format, @NativeType("GLenum") int type, @NativeType("void const *") int @Nullable [] pixels) {
-        long __functionAddress = GL.getICD().glTexImage2D;
-        if (CHECKS) {
-            check(__functionAddress);
-        }
-        callPV(target, level, internalformat, width, height, border, format, type, pixels, __functionAddress);
-    }
-
-    /** {@code void glTexImage2D(GLenum target, GLint level, GLint internalformat, GLsizei width, GLsizei height, GLint border, GLenum format, GLenum type, void const * pixels)} */
-    public static void glTexImage2D(@NativeType("GLenum") int target, @NativeType("GLint") int level, @NativeType("GLint") int internalformat, @NativeType("GLsizei") int width, @NativeType("GLsizei") int height, @NativeType("GLint") int border, @NativeType("GLenum") int format, @NativeType("GLenum") int type, @NativeType("void const *") float @Nullable [] pixels) {
-        long __functionAddress = GL.getICD().glTexImage2D;
-        if (CHECKS) {
-            check(__functionAddress);
-        }
-        callPV(target, level, internalformat, width, height, border, format, type, pixels, __functionAddress);
-    }
-
-    /** {@code void glTexImage2D(GLenum target, GLint level, GLint internalformat, GLsizei width, GLsizei height, GLint border, GLenum format, GLenum type, void const * pixels)} */
-    public static void glTexImage2D(@NativeType("GLenum") int target, @NativeType("GLint") int level, @NativeType("GLint") int internalformat, @NativeType("GLsizei") int width, @NativeType("GLsizei") int height, @NativeType("GLint") int border, @NativeType("GLenum") int format, @NativeType("GLenum") int type, @NativeType("void const *") double @Nullable [] pixels) {
-        long __functionAddress = GL.getICD().glTexImage2D;
-        if (CHECKS) {
-            check(__functionAddress);
-        }
-        callPV(target, level, internalformat, width, height, border, format, type, pixels, __functionAddress);
-    }
-
-    /** {@code void glTexParameteriv(GLenum target, GLenum pname, GLint const * params)} */
-    public static void glTexParameteriv(@NativeType("GLenum") int target, @NativeType("GLenum") int pname, @NativeType("GLint const *") int[] params) {
-        long __functionAddress = GL.getICD().glTexParameteriv;
-        if (CHECKS) {
-            check(__functionAddress);
-            check(params, 4);
-        }
-        callPV(target, pname, params, __functionAddress);
-    }
-
-    /** {@code void glTexParameterfv(GLenum target, GLenum pname, GLfloat const * params)} */
-    public static void glTexParameterfv(@NativeType("GLenum") int target, @NativeType("GLenum") int pname, @NativeType("GLfloat const *") float[] params) {
-        long __functionAddress = GL.getICD().glTexParameterfv;
-        if (CHECKS) {
-            check(__functionAddress);
-            check(params, 4);
-        }
-        callPV(target, pname, params, __functionAddress);
-    }
-
-    /** {@code void glTexSubImage1D(GLenum target, GLint level, GLint xoffset, GLsizei width, GLenum format, GLenum type, void const * pixels)} */
-    public static void glTexSubImage1D(@NativeType("GLenum") int target, @NativeType("GLint") int level, @NativeType("GLint") int xoffset, @NativeType("GLsizei") int width, @NativeType("GLenum") int format, @NativeType("GLenum") int type, @NativeType("void const *") short[] pixels) {
-        long __functionAddress = GL.getICD().glTexSubImage1D;
-        if (CHECKS) {
-            check(__functionAddress);
-        }
-        callPV(target, level, xoffset, width, format, type, pixels, __functionAddress);
-    }
-
-    /** {@code void glTexSubImage1D(GLenum target, GLint level, GLint xoffset, GLsizei width, GLenum format, GLenum type, void const * pixels)} */
-    public static void glTexSubImage1D(@NativeType("GLenum") int target, @NativeType("GLint") int level, @NativeType("GLint") int xoffset, @NativeType("GLsizei") int width, @NativeType("GLenum") int format, @NativeType("GLenum") int type, @NativeType("void const *") int[] pixels) {
-        long __functionAddress = GL.getICD().glTexSubImage1D;
-        if (CHECKS) {
-            check(__functionAddress);
-        }
-        callPV(target, level, xoffset, width, format, type, pixels, __functionAddress);
-    }
-
-    /** {@code void glTexSubImage1D(GLenum target, GLint level, GLint xoffset, GLsizei width, GLenum format, GLenum type, void const * pixels)} */
-    public static void glTexSubImage1D(@NativeType("GLenum") int target, @NativeType("GLint") int level, @NativeType("GLint") int xoffset, @NativeType("GLsizei") int width, @NativeType("GLenum") int format, @NativeType("GLenum") int type, @NativeType("void const *") float[] pixels) {
-        long __functionAddress = GL.getICD().glTexSubImage1D;
-        if (CHECKS) {
-            check(__functionAddress);
-        }
-        callPV(target, level, xoffset, width, format, type, pixels, __functionAddress);
-    }
-
-    /** {@code void glTexSubImage1D(GLenum target, GLint level, GLint xoffset, GLsizei width, GLenum format, GLenum type, void const * pixels)} */
-    public static void glTexSubImage1D(@NativeType("GLenum") int target, @NativeType("GLint") int level, @NativeType("GLint") int xoffset, @NativeType("GLsizei") int width, @NativeType("GLenum") int format, @NativeType("GLenum") int type, @NativeType("void const *") double[] pixels) {
-        long __functionAddress = GL.getICD().glTexSubImage1D;
-        if (CHECKS) {
-            check(__functionAddress);
-        }
-        callPV(target, level, xoffset, width, format, type, pixels, __functionAddress);
-    }
-
-    /** {@code void glTexSubImage2D(GLenum target, GLint level, GLint xoffset, GLint yoffset, GLsizei width, GLsizei height, GLenum format, GLenum type, void const * pixels)} */
-    public static void glTexSubImage2D(@NativeType("GLenum") int target, @NativeType("GLint") int level, @NativeType("GLint") int xoffset, @NativeType("GLint") int yoffset, @NativeType("GLsizei") int width, @NativeType("GLsizei") int height, @NativeType("GLenum") int format, @NativeType("GLenum") int type, @NativeType("void const *") short[] pixels) {
-        long __functionAddress = GL.getICD().glTexSubImage2D;
-        if (CHECKS) {
-            check(__functionAddress);
-        }
-        callPV(target, level, xoffset, yoffset, width, height, format, type, pixels, __functionAddress);
-    }
-
-    /** {@code void glTexSubImage2D(GLenum target, GLint level, GLint xoffset, GLint yoffset, GLsizei width, GLsizei height, GLenum format, GLenum type, void const * pixels)} */
-    public static void glTexSubImage2D(@NativeType("GLenum") int target, @NativeType("GLint") int level, @NativeType("GLint") int xoffset, @NativeType("GLint") int yoffset, @NativeType("GLsizei") int width, @NativeType("GLsizei") int height, @NativeType("GLenum") int format, @NativeType("GLenum") int type, @NativeType("void const *") int[] pixels) {
-        long __functionAddress = GL.getICD().glTexSubImage2D;
-        if (CHECKS) {
-            check(__functionAddress);
-        }
-        callPV(target, level, xoffset, yoffset, width, height, format, type, pixels, __functionAddress);
-    }
-
-    /** {@code void glTexSubImage2D(GLenum target, GLint level, GLint xoffset, GLint yoffset, GLsizei width, GLsizei height, GLenum format, GLenum type, void const * pixels)} */
-    public static void glTexSubImage2D(@NativeType("GLenum") int target, @NativeType("GLint") int level, @NativeType("GLint") int xoffset, @NativeType("GLint") int yoffset, @NativeType("GLsizei") int width, @NativeType("GLsizei") int height, @NativeType("GLenum") int format, @NativeType("GLenum") int type, @NativeType("void const *") float[] pixels) {
-        long __functionAddress = GL.getICD().glTexSubImage2D;
-        if (CHECKS) {
-            check(__functionAddress);
-        }
-        callPV(target, level, xoffset, yoffset, width, height, format, type, pixels, __functionAddress);
-    }
-
-    /** {@code void glTexSubImage2D(GLenum target, GLint level, GLint xoffset, GLint yoffset, GLsizei width, GLsizei height, GLenum format, GLenum type, void const * pixels)} */
-    public static void glTexSubImage2D(@NativeType("GLenum") int target, @NativeType("GLint") int level, @NativeType("GLint") int xoffset, @NativeType("GLint") int yoffset, @NativeType("GLsizei") int width, @NativeType("GLsizei") int height, @NativeType("GLenum") int format, @NativeType("GLenum") int type, @NativeType("void const *") double[] pixels) {
-        long __functionAddress = GL.getICD().glTexSubImage2D;
-        if (CHECKS) {
-            check(__functionAddress);
-        }
-        callPV(target, level, xoffset, yoffset, width, height, format, type, pixels, __functionAddress);
-    }
 
 }

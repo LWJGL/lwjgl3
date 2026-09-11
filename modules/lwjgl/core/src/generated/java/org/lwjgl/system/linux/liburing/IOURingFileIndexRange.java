@@ -13,7 +13,6 @@ import org.lwjgl.*;
 import org.lwjgl.system.*;
 
 import static org.lwjgl.system.MemoryUtil.*;
-import static org.lwjgl.system.MemoryStack.*;
 
 /**
  * <pre>{@code
@@ -39,7 +38,7 @@ public class IOURingFileIndexRange extends Struct<IOURingFileIndexRange> impleme
         RESV;
 
     static {
-        Layout layout = __struct(
+        var layout = __struct(
             __member(4),
             __member(4),
             __member(8)
@@ -69,18 +68,17 @@ public class IOURingFileIndexRange extends Struct<IOURingFileIndexRange> impleme
      * <p>The created instance holds a strong reference to the container object.</p>
      */
     public IOURingFileIndexRange(ByteBuffer container) {
-        super(memAddress(container), __checkContainer(container, SIZEOF));
+        __checkContainer(container, SIZEOF);
+        super(memAddress(container), container);
     }
 
     @Override
     public int sizeof() { return SIZEOF; }
 
     /** @return the value of the {@code off} field. */
-    @NativeType("__u32")
-    public int off() { return noff(address()); }
+    public @NativeType("__u32") int off() { return noff(address()); }
     /** @return the value of the {@code len} field. */
-    @NativeType("__u32")
-    public int len() { return nlen(address()); }
+    public @NativeType("__u32") int len() { return nlen(address()); }
 
     /** Sets the specified value to the {@code off} field. */
     public IOURingFileIndexRange off(@NativeType("__u32") int value) { noff(address(), value); return this; }
@@ -94,7 +92,6 @@ public class IOURingFileIndexRange extends Struct<IOURingFileIndexRange> impleme
     ) {
         off(off);
         len(len);
-
         return this;
     }
 
@@ -124,7 +121,7 @@ public class IOURingFileIndexRange extends Struct<IOURingFileIndexRange> impleme
 
     /** Returns a new {@code IOURingFileIndexRange} instance allocated with {@link BufferUtils}. */
     public static IOURingFileIndexRange create() {
-        ByteBuffer container = BufferUtils.createByteBuffer(SIZEOF);
+        var container = BufferUtils.createByteBuffer(SIZEOF);
         return new IOURingFileIndexRange(memAddress(container), container);
     }
 
@@ -162,7 +159,7 @@ public class IOURingFileIndexRange extends Struct<IOURingFileIndexRange> impleme
      * @param capacity the buffer capacity
      */
     public static IOURingFileIndexRange.Buffer create(int capacity) {
-        ByteBuffer container = __create(capacity, SIZEOF);
+        var container = __create(capacity, SIZEOF);
         return new Buffer(memAddress(container), container, -1, 0, capacity, capacity);
     }
 
@@ -221,9 +218,9 @@ public class IOURingFileIndexRange extends Struct<IOURingFileIndexRange> impleme
 
     // -----------------------------------
 
-    /** Unsafe version of {@link #off}. */
+    /** Unsafe version of {@link #off() off}. */
     public static int noff(long struct) { return memGetInt(struct + IOURingFileIndexRange.OFF); }
-    /** Unsafe version of {@link #len}. */
+    /** Unsafe version of {@link #len() len}. */
     public static int nlen(long struct) { return memGetInt(struct + IOURingFileIndexRange.LEN); }
     static long nresv(long struct) { return memGetLong(struct + IOURingFileIndexRange.RESV); }
 
@@ -277,11 +274,9 @@ public class IOURingFileIndexRange extends Struct<IOURingFileIndexRange> impleme
         }
 
         /** @return the value of the {@code off} field. */
-        @NativeType("__u32")
-        public int off() { return IOURingFileIndexRange.noff(address()); }
+        public @NativeType("__u32") int off() { return IOURingFileIndexRange.noff(address()); }
         /** @return the value of the {@code len} field. */
-        @NativeType("__u32")
-        public int len() { return IOURingFileIndexRange.nlen(address()); }
+        public @NativeType("__u32") int len() { return IOURingFileIndexRange.nlen(address()); }
 
         /** Sets the specified value to the {@code off} field. */
         public IOURingFileIndexRange.Buffer off(@NativeType("__u32") int value) { IOURingFileIndexRange.noff(address(), value); return this; }

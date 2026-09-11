@@ -14,7 +14,6 @@ import org.lwjgl.system.*;
 
 import static org.lwjgl.system.Checks.*;
 import static org.lwjgl.system.MemoryUtil.*;
-import static org.lwjgl.system.MemoryStack.*;
 
 /**
  * <pre>{@code
@@ -51,7 +50,7 @@ public class OpusHead extends Struct<OpusHead> implements NativeResource {
         MAPPING;
 
     static {
-        Layout layout = __struct(
+        var layout = __struct(
             __member(4),
             __member(4),
             __member(4),
@@ -93,7 +92,8 @@ public class OpusHead extends Struct<OpusHead> implements NativeResource {
      * <p>The created instance holds a strong reference to the container object.</p>
      */
     public OpusHead(ByteBuffer container) {
-        super(memAddress(container), __checkContainer(container, SIZEOF));
+        __checkContainer(container, SIZEOF);
+        super(memAddress(container), container);
     }
 
     @Override
@@ -104,11 +104,9 @@ public class OpusHead extends Struct<OpusHead> implements NativeResource {
     /** @return the value of the {@code channel_count} field. */
     public int channel_count() { return nchannel_count(address()); }
     /** @return the value of the {@code pre_skip} field. */
-    @NativeType("unsigned int")
-    public int pre_skip() { return npre_skip(address()); }
+    public @NativeType("unsigned int") int pre_skip() { return npre_skip(address()); }
     /** @return the value of the {@code input_sample_rate} field. */
-    @NativeType("opus_uint32")
-    public int input_sample_rate() { return ninput_sample_rate(address()); }
+    public @NativeType("opus_uint32") int input_sample_rate() { return ninput_sample_rate(address()); }
     /** @return the value of the {@code output_gain} field. */
     public int output_gain() { return noutput_gain(address()); }
     /** @return the value of the {@code mapping_family} field. */
@@ -118,11 +116,9 @@ public class OpusHead extends Struct<OpusHead> implements NativeResource {
     /** @return the value of the {@code coupled_count} field. */
     public int coupled_count() { return ncoupled_count(address()); }
     /** @return a {@link ByteBuffer} view of the {@code mapping} field. */
-    @NativeType("unsigned char[255]")
-    public ByteBuffer mapping() { return nmapping(address()); }
+    public @NativeType("unsigned char[255]") ByteBuffer mapping() { return nmapping(address()); }
     /** @return the value at the specified index of the {@code mapping} field. */
-    @NativeType("unsigned char")
-    public byte mapping(int index) { return nmapping(address(), index); }
+    public @NativeType("unsigned char") byte mapping(int index) { return nmapping(address(), index); }
 
     // -----------------------------------
 
@@ -138,7 +134,7 @@ public class OpusHead extends Struct<OpusHead> implements NativeResource {
 
     /** Returns a new {@code OpusHead} instance allocated with {@link BufferUtils}. */
     public static OpusHead create() {
-        ByteBuffer container = BufferUtils.createByteBuffer(SIZEOF);
+        var container = BufferUtils.createByteBuffer(SIZEOF);
         return new OpusHead(memAddress(container), container);
     }
 
@@ -176,7 +172,7 @@ public class OpusHead extends Struct<OpusHead> implements NativeResource {
      * @param capacity the buffer capacity
      */
     public static OpusHead.Buffer create(int capacity) {
-        ByteBuffer container = __create(capacity, SIZEOF);
+        var container = __create(capacity, SIZEOF);
         return new Buffer(memAddress(container), container, -1, 0, capacity, capacity);
     }
 
@@ -235,28 +231,26 @@ public class OpusHead extends Struct<OpusHead> implements NativeResource {
 
     // -----------------------------------
 
-    /** Unsafe version of {@link #version}. */
+    /** Unsafe version of {@link #version() version}. */
     public static int nversion(long struct) { return memGetInt(struct + OpusHead.VERSION); }
-    /** Unsafe version of {@link #channel_count}. */
+    /** Unsafe version of {@link #channel_count() channel_count}. */
     public static int nchannel_count(long struct) { return memGetInt(struct + OpusHead.CHANNEL_COUNT); }
-    /** Unsafe version of {@link #pre_skip}. */
+    /** Unsafe version of {@link #pre_skip() pre_skip}. */
     public static int npre_skip(long struct) { return memGetInt(struct + OpusHead.PRE_SKIP); }
-    /** Unsafe version of {@link #input_sample_rate}. */
+    /** Unsafe version of {@link #input_sample_rate() input_sample_rate}. */
     public static int ninput_sample_rate(long struct) { return memGetInt(struct + OpusHead.INPUT_SAMPLE_RATE); }
-    /** Unsafe version of {@link #output_gain}. */
+    /** Unsafe version of {@link #output_gain() output_gain}. */
     public static int noutput_gain(long struct) { return memGetInt(struct + OpusHead.OUTPUT_GAIN); }
-    /** Unsafe version of {@link #mapping_family}. */
+    /** Unsafe version of {@link #mapping_family() mapping_family}. */
     public static int nmapping_family(long struct) { return memGetInt(struct + OpusHead.MAPPING_FAMILY); }
-    /** Unsafe version of {@link #stream_count}. */
+    /** Unsafe version of {@link #stream_count() stream_count}. */
     public static int nstream_count(long struct) { return memGetInt(struct + OpusHead.STREAM_COUNT); }
-    /** Unsafe version of {@link #coupled_count}. */
+    /** Unsafe version of {@link #coupled_count() coupled_count}. */
     public static int ncoupled_count(long struct) { return memGetInt(struct + OpusHead.COUPLED_COUNT); }
-    /** Unsafe version of {@link #mapping}. */
+    /** Unsafe version of {@link #mapping() mapping}. */
     public static ByteBuffer nmapping(long struct) { return memByteBuffer(struct + OpusHead.MAPPING, 255); }
     /** Unsafe version of {@link #mapping(int) mapping}. */
-    public static byte nmapping(long struct, int index) {
-        return memGetByte(struct + OpusHead.MAPPING + check(index, 255) * 1);
-    }
+    public static byte nmapping(long struct, int index) { return memGetByte(struct + OpusHead.MAPPING + check(index, 255) * 1); }
 
     // -----------------------------------
 
@@ -306,11 +300,9 @@ public class OpusHead extends Struct<OpusHead> implements NativeResource {
         /** @return the value of the {@code channel_count} field. */
         public int channel_count() { return OpusHead.nchannel_count(address()); }
         /** @return the value of the {@code pre_skip} field. */
-        @NativeType("unsigned int")
-        public int pre_skip() { return OpusHead.npre_skip(address()); }
+        public @NativeType("unsigned int") int pre_skip() { return OpusHead.npre_skip(address()); }
         /** @return the value of the {@code input_sample_rate} field. */
-        @NativeType("opus_uint32")
-        public int input_sample_rate() { return OpusHead.ninput_sample_rate(address()); }
+        public @NativeType("opus_uint32") int input_sample_rate() { return OpusHead.ninput_sample_rate(address()); }
         /** @return the value of the {@code output_gain} field. */
         public int output_gain() { return OpusHead.noutput_gain(address()); }
         /** @return the value of the {@code mapping_family} field. */
@@ -320,11 +312,9 @@ public class OpusHead extends Struct<OpusHead> implements NativeResource {
         /** @return the value of the {@code coupled_count} field. */
         public int coupled_count() { return OpusHead.ncoupled_count(address()); }
         /** @return a {@link ByteBuffer} view of the {@code mapping} field. */
-        @NativeType("unsigned char[255]")
-        public ByteBuffer mapping() { return OpusHead.nmapping(address()); }
+        public @NativeType("unsigned char[255]") ByteBuffer mapping() { return OpusHead.nmapping(address()); }
         /** @return the value at the specified index of the {@code mapping} field. */
-        @NativeType("unsigned char")
-        public byte mapping(int index) { return OpusHead.nmapping(address(), index); }
+        public @NativeType("unsigned char") byte mapping(int index) { return OpusHead.nmapping(address(), index); }
 
     }
 

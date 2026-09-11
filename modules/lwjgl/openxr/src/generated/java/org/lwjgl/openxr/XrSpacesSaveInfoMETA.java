@@ -14,7 +14,6 @@ import org.lwjgl.system.*;
 
 import static org.lwjgl.system.Checks.*;
 import static org.lwjgl.system.MemoryUtil.*;
-import static org.lwjgl.system.MemoryStack.*;
 
 /**
  * <pre>{@code
@@ -41,7 +40,7 @@ public class XrSpacesSaveInfoMETA extends Struct<XrSpacesSaveInfoMETA> implement
         SPACES;
 
     static {
-        Layout layout = __struct(
+        var layout = __struct(
             __member(4),
             __member(POINTER_SIZE),
             __member(4),
@@ -73,24 +72,21 @@ public class XrSpacesSaveInfoMETA extends Struct<XrSpacesSaveInfoMETA> implement
      * <p>The created instance holds a strong reference to the container object.</p>
      */
     public XrSpacesSaveInfoMETA(ByteBuffer container) {
-        super(memAddress(container), __checkContainer(container, SIZEOF));
+        __checkContainer(container, SIZEOF);
+        super(memAddress(container), container);
     }
 
     @Override
     public int sizeof() { return SIZEOF; }
 
     /** @return the value of the {@code type} field. */
-    @NativeType("XrStructureType")
-    public int type() { return ntype(address()); }
+    public @NativeType("XrStructureType") int type() { return ntype(address()); }
     /** @return the value of the {@code next} field. */
-    @NativeType("void const *")
-    public long next() { return nnext(address()); }
+    public @NativeType("void const *") long next() { return nnext(address()); }
     /** @return the value of the {@code spaceCount} field. */
-    @NativeType("uint32_t")
-    public int spaceCount() { return nspaceCount(address()); }
+    public @NativeType("uint32_t") int spaceCount() { return nspaceCount(address()); }
     /** @return a {@link PointerBuffer} view of the data pointed to by the {@code spaces} field. */
-    @NativeType("XrSpace *")
-    public PointerBuffer spaces() { return nspaces(address()); }
+    public @NativeType("XrSpace *") PointerBuffer spaces() { return nspaces(address()); }
 
     /** Sets the specified value to the {@code type} field. */
     public XrSpacesSaveInfoMETA type(@NativeType("XrStructureType") int value) { ntype(address(), value); return this; }
@@ -110,7 +106,6 @@ public class XrSpacesSaveInfoMETA extends Struct<XrSpacesSaveInfoMETA> implement
         type(type);
         next(next);
         spaces(spaces);
-
         return this;
     }
 
@@ -140,7 +135,7 @@ public class XrSpacesSaveInfoMETA extends Struct<XrSpacesSaveInfoMETA> implement
 
     /** Returns a new {@code XrSpacesSaveInfoMETA} instance allocated with {@link BufferUtils}. */
     public static XrSpacesSaveInfoMETA create() {
-        ByteBuffer container = BufferUtils.createByteBuffer(SIZEOF);
+        var container = BufferUtils.createByteBuffer(SIZEOF);
         return new XrSpacesSaveInfoMETA(memAddress(container), container);
     }
 
@@ -178,7 +173,7 @@ public class XrSpacesSaveInfoMETA extends Struct<XrSpacesSaveInfoMETA> implement
      * @param capacity the buffer capacity
      */
     public static XrSpacesSaveInfoMETA.Buffer create(int capacity) {
-        ByteBuffer container = __create(capacity, SIZEOF);
+        var container = __create(capacity, SIZEOF);
         return new Buffer(memAddress(container), container, -1, 0, capacity, capacity);
     }
 
@@ -237,11 +232,11 @@ public class XrSpacesSaveInfoMETA extends Struct<XrSpacesSaveInfoMETA> implement
 
     // -----------------------------------
 
-    /** Unsafe version of {@link #type}. */
+    /** Unsafe version of {@link #type() type}. */
     public static int ntype(long struct) { return memGetInt(struct + XrSpacesSaveInfoMETA.TYPE); }
-    /** Unsafe version of {@link #next}. */
+    /** Unsafe version of {@link #next() next}. */
     public static long nnext(long struct) { return memGetAddress(struct + XrSpacesSaveInfoMETA.NEXT); }
-    /** Unsafe version of {@link #spaceCount}. */
+    /** Unsafe version of {@link #spaceCount() spaceCount}. */
     public static int nspaceCount(long struct) { return memGetInt(struct + XrSpacesSaveInfoMETA.SPACECOUNT); }
     /** Unsafe version of {@link #spaces() spaces}. */
     public static PointerBuffer nspaces(long struct) { return memPointerBuffer(memGetAddress(struct + XrSpacesSaveInfoMETA.SPACES), nspaceCount(struct)); }
@@ -253,7 +248,10 @@ public class XrSpacesSaveInfoMETA extends Struct<XrSpacesSaveInfoMETA> implement
     /** Sets the specified value to the {@code spaceCount} field of the specified {@code struct}. */
     public static void nspaceCount(long struct, int value) { memPutInt(struct + XrSpacesSaveInfoMETA.SPACECOUNT, value); }
     /** Unsafe version of {@link #spaces(PointerBuffer) spaces}. */
-    public static void nspaces(long struct, PointerBuffer value) { memPutAddress(struct + XrSpacesSaveInfoMETA.SPACES, memAddress(value)); nspaceCount(struct, value.remaining()); }
+    public static void nspaces(long struct, PointerBuffer value) {
+        memPutAddress(struct + XrSpacesSaveInfoMETA.SPACES, memAddress(value));
+        nspaceCount(struct, value.remaining());
+    }
 
     /**
      * Validates pointer members that should not be {@code NULL}.
@@ -308,17 +306,13 @@ public class XrSpacesSaveInfoMETA extends Struct<XrSpacesSaveInfoMETA> implement
         }
 
         /** @return the value of the {@code type} field. */
-        @NativeType("XrStructureType")
-        public int type() { return XrSpacesSaveInfoMETA.ntype(address()); }
+        public @NativeType("XrStructureType") int type() { return XrSpacesSaveInfoMETA.ntype(address()); }
         /** @return the value of the {@code next} field. */
-        @NativeType("void const *")
-        public long next() { return XrSpacesSaveInfoMETA.nnext(address()); }
+        public @NativeType("void const *") long next() { return XrSpacesSaveInfoMETA.nnext(address()); }
         /** @return the value of the {@code spaceCount} field. */
-        @NativeType("uint32_t")
-        public int spaceCount() { return XrSpacesSaveInfoMETA.nspaceCount(address()); }
+        public @NativeType("uint32_t") int spaceCount() { return XrSpacesSaveInfoMETA.nspaceCount(address()); }
         /** @return a {@link PointerBuffer} view of the data pointed to by the {@code spaces} field. */
-        @NativeType("XrSpace *")
-        public PointerBuffer spaces() { return XrSpacesSaveInfoMETA.nspaces(address()); }
+        public @NativeType("XrSpace *") PointerBuffer spaces() { return XrSpacesSaveInfoMETA.nspaces(address()); }
 
         /** Sets the specified value to the {@code type} field. */
         public XrSpacesSaveInfoMETA.Buffer type(@NativeType("XrStructureType") int value) { XrSpacesSaveInfoMETA.ntype(address(), value); return this; }

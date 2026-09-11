@@ -8,41 +8,31 @@ package org.lwjgl.opencl;
 import org.jspecify.annotations.*;
 
 import org.lwjgl.system.*;
+import org.lwjgl.system.ffm.*;
 
 import static org.lwjgl.system.MemoryUtil.*;
+import static org.lwjgl.system.ffm.FFM.*;
 
 /** Callback function: {@link #invoke (* anonymous)} */
-public abstract class CLMemObjectDestructorCallback extends Callback implements CLMemObjectDestructorCallbackI {
+@FunctionalInterface
+@NativeType("void (*) (cl_mem, void *)")
+public interface CLMemObjectDestructorCallback extends Callback {
 
-    /**
-     * Creates a {@code CLMemObjectDestructorCallback} instance from the specified function pointer.
-     *
-     * @return the new {@code CLMemObjectDestructorCallback}
-     */
-    public static CLMemObjectDestructorCallback create(long functionPointer) { return create(Callback.get(functionPointer), functionPointer); }
+    UpcallBinder<CLMemObjectDestructorCallback> $ = ffmUpcall(CLMemObjectDestructorCallback.class, CL.LazyInit.BINDER_CONFIG);
+
+    @Override
+    default UpcallBinder<CLMemObjectDestructorCallback> binder() { return $; }
+
+    /** Creates a {@code CLMemObjectDestructorCallback} instance from the specified function pointer. */
+    static CLMemObjectDestructorCallback create(long functionPointer) { return $.container(Upcalls.get(functionPointer), functionPointer); }
 
     /** Like {@link #create(long) create}, but returns {@code null} if {@code functionPointer} is {@code NULL}. */
-    public static @Nullable CLMemObjectDestructorCallback createSafe(long functionPointer) { return functionPointer == NULL ? null : create(functionPointer); }
+    static @Nullable CLMemObjectDestructorCallback createSafe(long functionPointer) { return functionPointer == NULL ? null : create(functionPointer); }
 
-    /** Creates a {@code CLMemObjectDestructorCallback} instance that delegates to the specified {@code CLMemObjectDestructorCallbackI} instance. */
-    public static CLMemObjectDestructorCallback create(CLMemObjectDestructorCallbackI instance) { return create(instance, instance.address()); }
+    /** Creates a {@code CLMemObjectDestructorCallback} instance that delegates to the specified callback. */
+    static CLMemObjectDestructorCallback create(CLMemObjectDestructorCallback instance) { return $.container(instance, instance.address()); }
 
-    private static CLMemObjectDestructorCallback create(CLMemObjectDestructorCallbackI instance, long functionPointer) {
-        return instance instanceof CLMemObjectDestructorCallback
-            ? (CLMemObjectDestructorCallback)instance
-            : new CLMemObjectDestructorCallback(functionPointer) {
-                @Override public void invoke(long memobj, long user_data) {
-                    instance.invoke(memobj, user_data);
-                }
-            };
-    }
-
-    protected CLMemObjectDestructorCallback() {
-        super(DESCRIPTOR);
-    }
-
-    CLMemObjectDestructorCallback(long functionPointer) {
-        super(functionPointer);
-    }
+    /** {@code void (*) (cl_mem memobj, void * user_data)} */
+    void invoke(@FFMPointer @NativeType("cl_mem") long memobj, @FFMPointer @NativeType("void *") long user_data);
 
 }

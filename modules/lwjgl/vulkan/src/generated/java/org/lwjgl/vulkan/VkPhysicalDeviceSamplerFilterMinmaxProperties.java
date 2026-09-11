@@ -13,7 +13,6 @@ import org.lwjgl.*;
 import org.lwjgl.system.*;
 
 import static org.lwjgl.system.MemoryUtil.*;
-import static org.lwjgl.system.MemoryStack.*;
 
 /**
  * <pre>{@code
@@ -40,7 +39,7 @@ public class VkPhysicalDeviceSamplerFilterMinmaxProperties extends Struct<VkPhys
         FILTERMINMAXIMAGECOMPONENTMAPPING;
 
     static {
-        Layout layout = __struct(
+        var layout = __struct(
             __member(4),
             __member(POINTER_SIZE),
             __member(4),
@@ -72,24 +71,21 @@ public class VkPhysicalDeviceSamplerFilterMinmaxProperties extends Struct<VkPhys
      * <p>The created instance holds a strong reference to the container object.</p>
      */
     public VkPhysicalDeviceSamplerFilterMinmaxProperties(ByteBuffer container) {
-        super(memAddress(container), __checkContainer(container, SIZEOF));
+        __checkContainer(container, SIZEOF);
+        super(memAddress(container), container);
     }
 
     @Override
     public int sizeof() { return SIZEOF; }
 
     /** @return the value of the {@code sType} field. */
-    @NativeType("VkStructureType")
-    public int sType() { return nsType(address()); }
+    public @NativeType("VkStructureType") int sType() { return nsType(address()); }
     /** @return the value of the {@code pNext} field. */
-    @NativeType("void *")
-    public long pNext() { return npNext(address()); }
+    public @NativeType("void *") long pNext() { return npNext(address()); }
     /** @return the value of the {@code filterMinmaxSingleComponentFormats} field. */
-    @NativeType("VkBool32")
-    public boolean filterMinmaxSingleComponentFormats() { return nfilterMinmaxSingleComponentFormats(address()) != 0; }
+    public @NativeType("VkBool32") boolean filterMinmaxSingleComponentFormats() { return nfilterMinmaxSingleComponentFormats(address()) != 0; }
     /** @return the value of the {@code filterMinmaxImageComponentMapping} field. */
-    @NativeType("VkBool32")
-    public boolean filterMinmaxImageComponentMapping() { return nfilterMinmaxImageComponentMapping(address()) != 0; }
+    public @NativeType("VkBool32") boolean filterMinmaxImageComponentMapping() { return nfilterMinmaxImageComponentMapping(address()) != 0; }
 
     /** Sets the specified value to the {@code sType} field. */
     public VkPhysicalDeviceSamplerFilterMinmaxProperties sType(@NativeType("VkStructureType") int value) { nsType(address(), value); return this; }
@@ -105,7 +101,6 @@ public class VkPhysicalDeviceSamplerFilterMinmaxProperties extends Struct<VkPhys
     ) {
         sType(sType);
         pNext(pNext);
-
         return this;
     }
 
@@ -135,7 +130,7 @@ public class VkPhysicalDeviceSamplerFilterMinmaxProperties extends Struct<VkPhys
 
     /** Returns a new {@code VkPhysicalDeviceSamplerFilterMinmaxProperties} instance allocated with {@link BufferUtils}. */
     public static VkPhysicalDeviceSamplerFilterMinmaxProperties create() {
-        ByteBuffer container = BufferUtils.createByteBuffer(SIZEOF);
+        var container = BufferUtils.createByteBuffer(SIZEOF);
         return new VkPhysicalDeviceSamplerFilterMinmaxProperties(memAddress(container), container);
     }
 
@@ -173,7 +168,7 @@ public class VkPhysicalDeviceSamplerFilterMinmaxProperties extends Struct<VkPhys
      * @param capacity the buffer capacity
      */
     public static VkPhysicalDeviceSamplerFilterMinmaxProperties.Buffer create(int capacity) {
-        ByteBuffer container = __create(capacity, SIZEOF);
+        var container = __create(capacity, SIZEOF);
         return new Buffer(memAddress(container), container, -1, 0, capacity, capacity);
     }
 
@@ -232,13 +227,13 @@ public class VkPhysicalDeviceSamplerFilterMinmaxProperties extends Struct<VkPhys
 
     // -----------------------------------
 
-    /** Unsafe version of {@link #sType}. */
+    /** Unsafe version of {@link #sType() sType}. */
     public static int nsType(long struct) { return memGetInt(struct + VkPhysicalDeviceSamplerFilterMinmaxProperties.STYPE); }
-    /** Unsafe version of {@link #pNext}. */
+    /** Unsafe version of {@link #pNext() pNext}. */
     public static long npNext(long struct) { return memGetAddress(struct + VkPhysicalDeviceSamplerFilterMinmaxProperties.PNEXT); }
-    /** Unsafe version of {@link #filterMinmaxSingleComponentFormats}. */
+    /** Unsafe version of {@link #filterMinmaxSingleComponentFormats() filterMinmaxSingleComponentFormats}. */
     public static int nfilterMinmaxSingleComponentFormats(long struct) { return memGetInt(struct + VkPhysicalDeviceSamplerFilterMinmaxProperties.FILTERMINMAXSINGLECOMPONENTFORMATS); }
-    /** Unsafe version of {@link #filterMinmaxImageComponentMapping}. */
+    /** Unsafe version of {@link #filterMinmaxImageComponentMapping() filterMinmaxImageComponentMapping}. */
     public static int nfilterMinmaxImageComponentMapping(long struct) { return memGetInt(struct + VkPhysicalDeviceSamplerFilterMinmaxProperties.FILTERMINMAXIMAGECOMPONENTMAPPING); }
 
     /** Unsafe version of {@link #sType(int) sType}. */
@@ -290,17 +285,13 @@ public class VkPhysicalDeviceSamplerFilterMinmaxProperties extends Struct<VkPhys
         }
 
         /** @return the value of the {@code sType} field. */
-        @NativeType("VkStructureType")
-        public int sType() { return VkPhysicalDeviceSamplerFilterMinmaxProperties.nsType(address()); }
+        public @NativeType("VkStructureType") int sType() { return VkPhysicalDeviceSamplerFilterMinmaxProperties.nsType(address()); }
         /** @return the value of the {@code pNext} field. */
-        @NativeType("void *")
-        public long pNext() { return VkPhysicalDeviceSamplerFilterMinmaxProperties.npNext(address()); }
+        public @NativeType("void *") long pNext() { return VkPhysicalDeviceSamplerFilterMinmaxProperties.npNext(address()); }
         /** @return the value of the {@code filterMinmaxSingleComponentFormats} field. */
-        @NativeType("VkBool32")
-        public boolean filterMinmaxSingleComponentFormats() { return VkPhysicalDeviceSamplerFilterMinmaxProperties.nfilterMinmaxSingleComponentFormats(address()) != 0; }
+        public @NativeType("VkBool32") boolean filterMinmaxSingleComponentFormats() { return VkPhysicalDeviceSamplerFilterMinmaxProperties.nfilterMinmaxSingleComponentFormats(address()) != 0; }
         /** @return the value of the {@code filterMinmaxImageComponentMapping} field. */
-        @NativeType("VkBool32")
-        public boolean filterMinmaxImageComponentMapping() { return VkPhysicalDeviceSamplerFilterMinmaxProperties.nfilterMinmaxImageComponentMapping(address()) != 0; }
+        public @NativeType("VkBool32") boolean filterMinmaxImageComponentMapping() { return VkPhysicalDeviceSamplerFilterMinmaxProperties.nfilterMinmaxImageComponentMapping(address()) != 0; }
 
         /** Sets the specified value to the {@code sType} field. */
         public VkPhysicalDeviceSamplerFilterMinmaxProperties.Buffer sType(@NativeType("VkStructureType") int value) { VkPhysicalDeviceSamplerFilterMinmaxProperties.nsType(address(), value); return this; }

@@ -14,7 +14,6 @@ import org.lwjgl.system.*;
 
 import static org.lwjgl.system.Checks.*;
 import static org.lwjgl.system.MemoryUtil.*;
-import static org.lwjgl.system.MemoryStack.*;
 
 /**
  * <pre>{@code
@@ -36,7 +35,7 @@ public class spng_hist extends Struct<spng_hist> implements NativeResource {
         FREQUENCY;
 
     static {
-        Layout layout = __struct(
+        var layout = __struct(
             __array(2, 256)
         );
 
@@ -62,18 +61,17 @@ public class spng_hist extends Struct<spng_hist> implements NativeResource {
      * <p>The created instance holds a strong reference to the container object.</p>
      */
     public spng_hist(ByteBuffer container) {
-        super(memAddress(container), __checkContainer(container, SIZEOF));
+        __checkContainer(container, SIZEOF);
+        super(memAddress(container), container);
     }
 
     @Override
     public int sizeof() { return SIZEOF; }
 
     /** @return a {@link ShortBuffer} view of the {@code frequency} field. */
-    @NativeType("uint16_t[256]")
-    public ShortBuffer frequency() { return nfrequency(address()); }
+    public @NativeType("uint16_t[256]") ShortBuffer frequency() { return nfrequency(address()); }
     /** @return the value at the specified index of the {@code frequency} field. */
-    @NativeType("uint16_t")
-    public short frequency(int index) { return nfrequency(address(), index); }
+    public @NativeType("uint16_t") short frequency(int index) { return nfrequency(address(), index); }
 
     /** Copies the specified {@link ShortBuffer} to the {@code frequency} field. */
     public spng_hist frequency(@NativeType("uint16_t[256]") ShortBuffer value) { nfrequency(address(), value); return this; }
@@ -106,7 +104,7 @@ public class spng_hist extends Struct<spng_hist> implements NativeResource {
 
     /** Returns a new {@code spng_hist} instance allocated with {@link BufferUtils}. */
     public static spng_hist create() {
-        ByteBuffer container = BufferUtils.createByteBuffer(SIZEOF);
+        var container = BufferUtils.createByteBuffer(SIZEOF);
         return new spng_hist(memAddress(container), container);
     }
 
@@ -144,7 +142,7 @@ public class spng_hist extends Struct<spng_hist> implements NativeResource {
      * @param capacity the buffer capacity
      */
     public static spng_hist.Buffer create(int capacity) {
-        ByteBuffer container = __create(capacity, SIZEOF);
+        var container = __create(capacity, SIZEOF);
         return new Buffer(memAddress(container), container, -1, 0, capacity, capacity);
     }
 
@@ -203,22 +201,20 @@ public class spng_hist extends Struct<spng_hist> implements NativeResource {
 
     // -----------------------------------
 
-    /** Unsafe version of {@link #frequency}. */
+    /** Unsafe version of {@link #frequency() frequency}. */
     public static ShortBuffer nfrequency(long struct) { return memShortBuffer(struct + spng_hist.FREQUENCY, 256); }
     /** Unsafe version of {@link #frequency(int) frequency}. */
-    public static short nfrequency(long struct, int index) {
-        return memGetShort(struct + spng_hist.FREQUENCY + check(index, 256) * 2);
-    }
+    public static short nfrequency(long struct, int index) { return memGetShort(struct + spng_hist.FREQUENCY + check(index, 256) * 2); }
 
     /** Unsafe version of {@link #frequency(ShortBuffer) frequency}. */
     public static void nfrequency(long struct, ShortBuffer value) {
-        if (CHECKS) { checkGT(value, 256); }
+        if (CHECKS) {
+            checkGT(value, 256);
+        }
         memCopy(memAddress(value), struct + spng_hist.FREQUENCY, value.remaining() * 2);
     }
     /** Unsafe version of {@link #frequency(int, short) frequency}. */
-    public static void nfrequency(long struct, int index, short value) {
-        memPutShort(struct + spng_hist.FREQUENCY + check(index, 256) * 2, value);
-    }
+    public static void nfrequency(long struct, int index, short value) { memPutShort(struct + spng_hist.FREQUENCY + check(index, 256) * 2, value); }
 
     // -----------------------------------
 
@@ -264,11 +260,9 @@ public class spng_hist extends Struct<spng_hist> implements NativeResource {
         }
 
         /** @return a {@link ShortBuffer} view of the {@code frequency} field. */
-        @NativeType("uint16_t[256]")
-        public ShortBuffer frequency() { return spng_hist.nfrequency(address()); }
+        public @NativeType("uint16_t[256]") ShortBuffer frequency() { return spng_hist.nfrequency(address()); }
         /** @return the value at the specified index of the {@code frequency} field. */
-        @NativeType("uint16_t")
-        public short frequency(int index) { return spng_hist.nfrequency(address(), index); }
+        public @NativeType("uint16_t") short frequency(int index) { return spng_hist.nfrequency(address(), index); }
 
         /** Copies the specified {@link ShortBuffer} to the {@code frequency} field. */
         public spng_hist.Buffer frequency(@NativeType("uint16_t[256]") ShortBuffer value) { spng_hist.nfrequency(address(), value); return this; }

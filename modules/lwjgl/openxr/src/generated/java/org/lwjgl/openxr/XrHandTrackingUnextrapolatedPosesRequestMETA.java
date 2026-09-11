@@ -13,7 +13,6 @@ import org.lwjgl.*;
 import org.lwjgl.system.*;
 
 import static org.lwjgl.system.MemoryUtil.*;
-import static org.lwjgl.system.MemoryStack.*;
 
 /**
  * <pre>{@code
@@ -36,7 +35,7 @@ public class XrHandTrackingUnextrapolatedPosesRequestMETA extends Struct<XrHandT
         NEXT;
 
     static {
-        Layout layout = __struct(
+        var layout = __struct(
             __member(4),
             __member(POINTER_SIZE)
         );
@@ -64,18 +63,17 @@ public class XrHandTrackingUnextrapolatedPosesRequestMETA extends Struct<XrHandT
      * <p>The created instance holds a strong reference to the container object.</p>
      */
     public XrHandTrackingUnextrapolatedPosesRequestMETA(ByteBuffer container) {
-        super(memAddress(container), __checkContainer(container, SIZEOF));
+        __checkContainer(container, SIZEOF);
+        super(memAddress(container), container);
     }
 
     @Override
     public int sizeof() { return SIZEOF; }
 
     /** @return the value of the {@code type} field. */
-    @NativeType("XrStructureType")
-    public int type() { return ntype(address()); }
+    public @NativeType("XrStructureType") int type() { return ntype(address()); }
     /** @return the value of the {@code next} field. */
-    @NativeType("void const *")
-    public long next() { return nnext(address()); }
+    public @NativeType("void const *") long next() { return nnext(address()); }
 
     /** Sets the specified value to the {@code type} field. */
     public XrHandTrackingUnextrapolatedPosesRequestMETA type(@NativeType("XrStructureType") int value) { ntype(address(), value); return this; }
@@ -91,7 +89,6 @@ public class XrHandTrackingUnextrapolatedPosesRequestMETA extends Struct<XrHandT
     ) {
         type(type);
         next(next);
-
         return this;
     }
 
@@ -121,7 +118,7 @@ public class XrHandTrackingUnextrapolatedPosesRequestMETA extends Struct<XrHandT
 
     /** Returns a new {@code XrHandTrackingUnextrapolatedPosesRequestMETA} instance allocated with {@link BufferUtils}. */
     public static XrHandTrackingUnextrapolatedPosesRequestMETA create() {
-        ByteBuffer container = BufferUtils.createByteBuffer(SIZEOF);
+        var container = BufferUtils.createByteBuffer(SIZEOF);
         return new XrHandTrackingUnextrapolatedPosesRequestMETA(memAddress(container), container);
     }
 
@@ -159,7 +156,7 @@ public class XrHandTrackingUnextrapolatedPosesRequestMETA extends Struct<XrHandT
      * @param capacity the buffer capacity
      */
     public static XrHandTrackingUnextrapolatedPosesRequestMETA.Buffer create(int capacity) {
-        ByteBuffer container = __create(capacity, SIZEOF);
+        var container = __create(capacity, SIZEOF);
         return new Buffer(memAddress(container), container, -1, 0, capacity, capacity);
     }
 
@@ -218,9 +215,9 @@ public class XrHandTrackingUnextrapolatedPosesRequestMETA extends Struct<XrHandT
 
     // -----------------------------------
 
-    /** Unsafe version of {@link #type}. */
+    /** Unsafe version of {@link #type() type}. */
     public static int ntype(long struct) { return memGetInt(struct + XrHandTrackingUnextrapolatedPosesRequestMETA.TYPE); }
-    /** Unsafe version of {@link #next}. */
+    /** Unsafe version of {@link #next() next}. */
     public static long nnext(long struct) { return memGetAddress(struct + XrHandTrackingUnextrapolatedPosesRequestMETA.NEXT); }
 
     /** Unsafe version of {@link #type(int) type}. */
@@ -272,11 +269,9 @@ public class XrHandTrackingUnextrapolatedPosesRequestMETA extends Struct<XrHandT
         }
 
         /** @return the value of the {@code type} field. */
-        @NativeType("XrStructureType")
-        public int type() { return XrHandTrackingUnextrapolatedPosesRequestMETA.ntype(address()); }
+        public @NativeType("XrStructureType") int type() { return XrHandTrackingUnextrapolatedPosesRequestMETA.ntype(address()); }
         /** @return the value of the {@code next} field. */
-        @NativeType("void const *")
-        public long next() { return XrHandTrackingUnextrapolatedPosesRequestMETA.nnext(address()); }
+        public @NativeType("void const *") long next() { return XrHandTrackingUnextrapolatedPosesRequestMETA.nnext(address()); }
 
         /** Sets the specified value to the {@code type} field. */
         public XrHandTrackingUnextrapolatedPosesRequestMETA.Buffer type(@NativeType("XrStructureType") int value) { XrHandTrackingUnextrapolatedPosesRequestMETA.ntype(address(), value); return this; }

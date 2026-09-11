@@ -14,7 +14,6 @@ import org.lwjgl.system.*;
 
 import static org.lwjgl.system.Checks.*;
 import static org.lwjgl.system.MemoryUtil.*;
-import static org.lwjgl.system.MemoryStack.*;
 
 /**
  * <pre><code>
@@ -47,7 +46,7 @@ public class SDL_MessageBoxData extends Struct<SDL_MessageBoxData> implements Na
         COLORSCHEME;
 
     static {
-        Layout layout = __struct(
+        var layout = __struct(
             __member(4),
             __member(POINTER_SIZE),
             __member(POINTER_SIZE),
@@ -85,38 +84,31 @@ public class SDL_MessageBoxData extends Struct<SDL_MessageBoxData> implements Na
      * <p>The created instance holds a strong reference to the container object.</p>
      */
     public SDL_MessageBoxData(ByteBuffer container) {
-        super(memAddress(container), __checkContainer(container, SIZEOF));
+        __checkContainer(container, SIZEOF);
+        super(memAddress(container), container);
     }
 
     @Override
     public int sizeof() { return SIZEOF; }
 
     /** @return the value of the {@code flags} field. */
-    @NativeType("SDL_MessageBoxFlags")
-    public int flags() { return nflags(address()); }
+    public @NativeType("SDL_MessageBoxFlags") int flags() { return nflags(address()); }
     /** @return the value of the {@code window} field. */
-    @NativeType("SDL_Window *")
-    public long window() { return nwindow(address()); }
+    public @NativeType("SDL_Window *") long window() { return nwindow(address()); }
     /** @return a {@link ByteBuffer} view of the null-terminated string pointed to by the {@code title} field. */
-    @NativeType("char const *")
-    public ByteBuffer title() { return ntitle(address()); }
+    public @NativeType("char const *") ByteBuffer title() { return ntitle(address()); }
     /** @return the null-terminated string pointed to by the {@code title} field. */
-    @NativeType("char const *")
-    public String titleString() { return ntitleString(address()); }
+    public @NativeType("char const *") String titleString() { return ntitleString(address()); }
     /** @return a {@link ByteBuffer} view of the null-terminated string pointed to by the {@code message} field. */
-    @NativeType("char const *")
-    public ByteBuffer message() { return nmessage(address()); }
+    public @NativeType("char const *") ByteBuffer message() { return nmessage(address()); }
     /** @return the null-terminated string pointed to by the {@code message} field. */
-    @NativeType("char const *")
-    public String messageString() { return nmessageString(address()); }
+    public @NativeType("char const *") String messageString() { return nmessageString(address()); }
     /** @return the value of the {@code numbuttons} field. */
     public int numbuttons() { return nnumbuttons(address()); }
     /** @return a {@link SDL_MessageBoxButtonData.Buffer} view of the struct array pointed to by the {@code buttons} field. */
-    @NativeType("SDL_MessageBoxButtonData const *")
-    public SDL_MessageBoxButtonData.Buffer buttons() { return nbuttons(address()); }
+    public @NativeType("SDL_MessageBoxButtonData const *") SDL_MessageBoxButtonData.Buffer buttons() { return nbuttons(address()); }
     /** @return a {@link SDL_MessageBoxColorScheme} view of the struct pointed to by the {@code colorScheme} field. */
-    @NativeType("SDL_MessageBoxColorScheme const *")
-    public @Nullable SDL_MessageBoxColorScheme colorScheme() { return ncolorScheme(address()); }
+    public @Nullable @NativeType("SDL_MessageBoxColorScheme const *") SDL_MessageBoxColorScheme colorScheme() { return ncolorScheme(address()); }
 
     /** Sets the specified value to the {@code flags} field. */
     public SDL_MessageBoxData flags(@NativeType("SDL_MessageBoxFlags") int value) { nflags(address(), value); return this; }
@@ -146,7 +138,6 @@ public class SDL_MessageBoxData extends Struct<SDL_MessageBoxData> implements Na
         message(message);
         buttons(buttons);
         colorScheme(colorScheme);
-
         return this;
     }
 
@@ -176,7 +167,7 @@ public class SDL_MessageBoxData extends Struct<SDL_MessageBoxData> implements Na
 
     /** Returns a new {@code SDL_MessageBoxData} instance allocated with {@link BufferUtils}. */
     public static SDL_MessageBoxData create() {
-        ByteBuffer container = BufferUtils.createByteBuffer(SIZEOF);
+        var container = BufferUtils.createByteBuffer(SIZEOF);
         return new SDL_MessageBoxData(memAddress(container), container);
     }
 
@@ -214,7 +205,7 @@ public class SDL_MessageBoxData extends Struct<SDL_MessageBoxData> implements Na
      * @param capacity the buffer capacity
      */
     public static SDL_MessageBoxData.Buffer create(int capacity) {
-        ByteBuffer container = __create(capacity, SIZEOF);
+        var container = __create(capacity, SIZEOF);
         return new Buffer(memAddress(container), container, -1, 0, capacity, capacity);
     }
 
@@ -273,23 +264,23 @@ public class SDL_MessageBoxData extends Struct<SDL_MessageBoxData> implements Na
 
     // -----------------------------------
 
-    /** Unsafe version of {@link #flags}. */
+    /** Unsafe version of {@link #flags() flags}. */
     public static int nflags(long struct) { return memGetInt(struct + SDL_MessageBoxData.FLAGS); }
-    /** Unsafe version of {@link #window}. */
+    /** Unsafe version of {@link #window() window}. */
     public static long nwindow(long struct) { return memGetAddress(struct + SDL_MessageBoxData.WINDOW); }
-    /** Unsafe version of {@link #title}. */
+    /** Unsafe version of {@link #title() title}. */
     public static ByteBuffer ntitle(long struct) { return memByteBufferNT1(memGetAddress(struct + SDL_MessageBoxData.TITLE)); }
-    /** Unsafe version of {@link #titleString}. */
+    /** Unsafe version of {@link #titleString() titleString}. */
     public static String ntitleString(long struct) { return memUTF8(memGetAddress(struct + SDL_MessageBoxData.TITLE)); }
-    /** Unsafe version of {@link #message}. */
+    /** Unsafe version of {@link #message() message}. */
     public static ByteBuffer nmessage(long struct) { return memByteBufferNT1(memGetAddress(struct + SDL_MessageBoxData.MESSAGE)); }
-    /** Unsafe version of {@link #messageString}. */
+    /** Unsafe version of {@link #messageString() messageString}. */
     public static String nmessageString(long struct) { return memUTF8(memGetAddress(struct + SDL_MessageBoxData.MESSAGE)); }
-    /** Unsafe version of {@link #numbuttons}. */
+    /** Unsafe version of {@link #numbuttons() numbuttons}. */
     public static int nnumbuttons(long struct) { return memGetInt(struct + SDL_MessageBoxData.NUMBUTTONS); }
-    /** Unsafe version of {@link #buttons}. */
+    /** Unsafe version of {@link #buttons() buttons}. */
     public static SDL_MessageBoxButtonData.Buffer nbuttons(long struct) { return SDL_MessageBoxButtonData.create(memGetAddress(struct + SDL_MessageBoxData.BUTTONS), nnumbuttons(struct)); }
-    /** Unsafe version of {@link #colorScheme}. */
+    /** Unsafe version of {@link #colorScheme() colorScheme}. */
     public static @Nullable SDL_MessageBoxColorScheme ncolorScheme(long struct) { return SDL_MessageBoxColorScheme.createSafe(memGetAddress(struct + SDL_MessageBoxData.COLORSCHEME)); }
 
     /** Unsafe version of {@link #flags(int) flags}. */
@@ -298,18 +289,25 @@ public class SDL_MessageBoxData extends Struct<SDL_MessageBoxData> implements Na
     public static void nwindow(long struct, long value) { memPutAddress(struct + SDL_MessageBoxData.WINDOW, value); }
     /** Unsafe version of {@link #title(ByteBuffer) title}. */
     public static void ntitle(long struct, ByteBuffer value) {
-        if (CHECKS) { checkNT1(value); }
+        if (CHECKS) {
+            checkNT1(value);
+        }
         memPutAddress(struct + SDL_MessageBoxData.TITLE, memAddress(value));
     }
     /** Unsafe version of {@link #message(ByteBuffer) message}. */
     public static void nmessage(long struct, ByteBuffer value) {
-        if (CHECKS) { checkNT1(value); }
+        if (CHECKS) {
+            checkNT1(value);
+        }
         memPutAddress(struct + SDL_MessageBoxData.MESSAGE, memAddress(value));
     }
     /** Sets the specified value to the {@code numbuttons} field of the specified {@code struct}. */
     public static void nnumbuttons(long struct, int value) { memPutInt(struct + SDL_MessageBoxData.NUMBUTTONS, value); }
     /** Unsafe version of {@link #buttons(SDL_MessageBoxButtonData.Buffer) buttons}. */
-    public static void nbuttons(long struct, SDL_MessageBoxButtonData.Buffer value) { memPutAddress(struct + SDL_MessageBoxData.BUTTONS, value.address()); nnumbuttons(struct, value.remaining()); }
+    public static void nbuttons(long struct, SDL_MessageBoxButtonData.Buffer value) {
+        memPutAddress(struct + SDL_MessageBoxData.BUTTONS, value.address());
+        nnumbuttons(struct, value.remaining());
+    }
     /** Unsafe version of {@link #colorScheme(SDL_MessageBoxColorScheme) colorScheme}. */
     public static void ncolorScheme(long struct, @Nullable SDL_MessageBoxColorScheme value) { memPutAddress(struct + SDL_MessageBoxData.COLORSCHEME, memAddressSafe(value)); }
 
@@ -322,7 +320,7 @@ public class SDL_MessageBoxData extends Struct<SDL_MessageBoxData> implements Na
         check(memGetAddress(struct + SDL_MessageBoxData.TITLE));
         check(memGetAddress(struct + SDL_MessageBoxData.MESSAGE));
         int numbuttons = nnumbuttons(struct);
-        long buttons = memGetAddress(struct + SDL_MessageBoxData.BUTTONS);
+        var buttons = memGetAddress(struct + SDL_MessageBoxData.BUTTONS);
         check(buttons);
         validate(buttons, numbuttons, SDL_MessageBoxButtonData.SIZEOF, SDL_MessageBoxButtonData::validate);
     }
@@ -371,31 +369,23 @@ public class SDL_MessageBoxData extends Struct<SDL_MessageBoxData> implements Na
         }
 
         /** @return the value of the {@code flags} field. */
-        @NativeType("SDL_MessageBoxFlags")
-        public int flags() { return SDL_MessageBoxData.nflags(address()); }
+        public @NativeType("SDL_MessageBoxFlags") int flags() { return SDL_MessageBoxData.nflags(address()); }
         /** @return the value of the {@code window} field. */
-        @NativeType("SDL_Window *")
-        public long window() { return SDL_MessageBoxData.nwindow(address()); }
+        public @NativeType("SDL_Window *") long window() { return SDL_MessageBoxData.nwindow(address()); }
         /** @return a {@link ByteBuffer} view of the null-terminated string pointed to by the {@code title} field. */
-        @NativeType("char const *")
-        public ByteBuffer title() { return SDL_MessageBoxData.ntitle(address()); }
+        public @NativeType("char const *") ByteBuffer title() { return SDL_MessageBoxData.ntitle(address()); }
         /** @return the null-terminated string pointed to by the {@code title} field. */
-        @NativeType("char const *")
-        public String titleString() { return SDL_MessageBoxData.ntitleString(address()); }
+        public @NativeType("char const *") String titleString() { return SDL_MessageBoxData.ntitleString(address()); }
         /** @return a {@link ByteBuffer} view of the null-terminated string pointed to by the {@code message} field. */
-        @NativeType("char const *")
-        public ByteBuffer message() { return SDL_MessageBoxData.nmessage(address()); }
+        public @NativeType("char const *") ByteBuffer message() { return SDL_MessageBoxData.nmessage(address()); }
         /** @return the null-terminated string pointed to by the {@code message} field. */
-        @NativeType("char const *")
-        public String messageString() { return SDL_MessageBoxData.nmessageString(address()); }
+        public @NativeType("char const *") String messageString() { return SDL_MessageBoxData.nmessageString(address()); }
         /** @return the value of the {@code numbuttons} field. */
         public int numbuttons() { return SDL_MessageBoxData.nnumbuttons(address()); }
         /** @return a {@link SDL_MessageBoxButtonData.Buffer} view of the struct array pointed to by the {@code buttons} field. */
-        @NativeType("SDL_MessageBoxButtonData const *")
-        public SDL_MessageBoxButtonData.Buffer buttons() { return SDL_MessageBoxData.nbuttons(address()); }
+        public @NativeType("SDL_MessageBoxButtonData const *") SDL_MessageBoxButtonData.Buffer buttons() { return SDL_MessageBoxData.nbuttons(address()); }
         /** @return a {@link SDL_MessageBoxColorScheme} view of the struct pointed to by the {@code colorScheme} field. */
-        @NativeType("SDL_MessageBoxColorScheme const *")
-        public @Nullable SDL_MessageBoxColorScheme colorScheme() { return SDL_MessageBoxData.ncolorScheme(address()); }
+        public @Nullable @NativeType("SDL_MessageBoxColorScheme const *") SDL_MessageBoxColorScheme colorScheme() { return SDL_MessageBoxData.ncolorScheme(address()); }
 
         /** Sets the specified value to the {@code flags} field. */
         public SDL_MessageBoxData.Buffer flags(@NativeType("SDL_MessageBoxFlags") int value) { SDL_MessageBoxData.nflags(address(), value); return this; }

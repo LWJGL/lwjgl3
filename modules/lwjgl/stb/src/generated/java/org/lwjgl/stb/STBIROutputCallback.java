@@ -8,41 +8,31 @@ package org.lwjgl.stb;
 import org.jspecify.annotations.*;
 
 import org.lwjgl.system.*;
+import org.lwjgl.system.ffm.*;
 
 import static org.lwjgl.system.MemoryUtil.*;
+import static org.lwjgl.system.ffm.FFM.*;
 
 /** Callback function: {@link #invoke stbir_output_callback *} */
-public abstract class STBIROutputCallback extends Callback implements STBIROutputCallbackI {
+@FunctionalInterface
+@NativeType("stbir_output_callback *")
+public interface STBIROutputCallback extends Callback {
 
-    /**
-     * Creates a {@code STBIROutputCallback} instance from the specified function pointer.
-     *
-     * @return the new {@code STBIROutputCallback}
-     */
-    public static STBIROutputCallback create(long functionPointer) { return create(Callback.get(functionPointer), functionPointer); }
+    UpcallBinder<STBIROutputCallback> $ = ffmUpcall(STBIROutputCallback.class, STB.LazyInit.BINDER_CONFIG);
+
+    @Override
+    default UpcallBinder<STBIROutputCallback> binder() { return $; }
+
+    /** Creates a {@code STBIROutputCallback} instance from the specified function pointer. */
+    static STBIROutputCallback create(long functionPointer) { return $.container(Upcalls.get(functionPointer), functionPointer); }
 
     /** Like {@link #create(long) create}, but returns {@code null} if {@code functionPointer} is {@code NULL}. */
-    public static @Nullable STBIROutputCallback createSafe(long functionPointer) { return functionPointer == NULL ? null : create(functionPointer); }
+    static @Nullable STBIROutputCallback createSafe(long functionPointer) { return functionPointer == NULL ? null : create(functionPointer); }
 
-    /** Creates a {@code STBIROutputCallback} instance that delegates to the specified {@code STBIROutputCallbackI} instance. */
-    public static STBIROutputCallback create(STBIROutputCallbackI instance) { return create(instance, instance.address()); }
+    /** Creates a {@code STBIROutputCallback} instance that delegates to the specified callback. */
+    static STBIROutputCallback create(STBIROutputCallback instance) { return $.container(instance, instance.address()); }
 
-    private static STBIROutputCallback create(STBIROutputCallbackI instance, long functionPointer) {
-        return instance instanceof STBIROutputCallback
-            ? (STBIROutputCallback)instance
-            : new STBIROutputCallback(functionPointer) {
-                @Override public void invoke(long output_ptr, int num_pixels, int x, int y, long context) {
-                    instance.invoke(output_ptr, num_pixels, x, y, context);
-                }
-            };
-    }
-
-    protected STBIROutputCallback() {
-        super(DESCRIPTOR);
-    }
-
-    STBIROutputCallback(long functionPointer) {
-        super(functionPointer);
-    }
+    /** {@code void (* stbir_output_callback *) (void const * output_ptr, int num_pixels, int y, void * context)} */
+    void invoke(@FFMPointer @NativeType("void const *") long output_ptr, int num_pixels, int y, @FFMPointer @NativeType("void *") long context);
 
 }

@@ -8,41 +8,31 @@ package org.lwjgl.util.ktx;
 import org.jspecify.annotations.*;
 
 import org.lwjgl.system.*;
+import org.lwjgl.system.ffm.*;
 
 import static org.lwjgl.system.MemoryUtil.*;
+import static org.lwjgl.system.ffm.FFM.*;
 
 /** Callback function: {@link #invoke PFNKTXITERCB} */
-public abstract class PFNKTXITERCB extends Callback implements PFNKTXITERCBI {
+@FunctionalInterface
+@NativeType("PFNKTXITERCB")
+public interface PFNKTXITERCB extends Callback {
 
-    /**
-     * Creates a {@code PFNKTXITERCB} instance from the specified function pointer.
-     *
-     * @return the new {@code PFNKTXITERCB}
-     */
-    public static PFNKTXITERCB create(long functionPointer) { return create(Callback.get(functionPointer), functionPointer); }
+    UpcallBinder<PFNKTXITERCB> $ = ffmUpcall(PFNKTXITERCB.class, KTX.LazyInit.BINDER_CONFIG);
+
+    @Override
+    default UpcallBinder<PFNKTXITERCB> binder() { return $; }
+
+    /** Creates a {@code PFNKTXITERCB} instance from the specified function pointer. */
+    static PFNKTXITERCB create(long functionPointer) { return $.container(Upcalls.get(functionPointer), functionPointer); }
 
     /** Like {@link #create(long) create}, but returns {@code null} if {@code functionPointer} is {@code NULL}. */
-    public static @Nullable PFNKTXITERCB createSafe(long functionPointer) { return functionPointer == NULL ? null : create(functionPointer); }
+    static @Nullable PFNKTXITERCB createSafe(long functionPointer) { return functionPointer == NULL ? null : create(functionPointer); }
 
-    /** Creates a {@code PFNKTXITERCB} instance that delegates to the specified {@code PFNKTXITERCBI} instance. */
-    public static PFNKTXITERCB create(PFNKTXITERCBI instance) { return create(instance, instance.address()); }
+    /** Creates a {@code PFNKTXITERCB} instance that delegates to the specified callback. */
+    static PFNKTXITERCB create(PFNKTXITERCB instance) { return $.container(instance, instance.address()); }
 
-    private static PFNKTXITERCB create(PFNKTXITERCBI instance, long functionPointer) {
-        return instance instanceof PFNKTXITERCB
-            ? (PFNKTXITERCB)instance
-            : new PFNKTXITERCB(functionPointer) {
-                @Override public int invoke(int miplevel, int face, int width, int height, int depth, long faceLodSize, long pixels, long userdata) {
-                    return instance.invoke(miplevel, face, width, height, depth, faceLodSize, pixels, userdata);
-                }
-            };
-    }
-
-    protected PFNKTXITERCB() {
-        super(DESCRIPTOR);
-    }
-
-    PFNKTXITERCB(long functionPointer) {
-        super(functionPointer);
-    }
+    /** {@code KTX_error_code (* PFNKTXITERCB) (int miplevel, int face, int width, int height, int depth, ktx_uint64_t faceLodSize, void * pixels, void * userdata)} */
+    @FFMUnsigned @NativeType("KTX_error_code") int invoke(int miplevel, int face, int width, int height, int depth, @NativeType("ktx_uint64_t") long faceLodSize, @FFMPointer @NativeType("void *") long pixels, @FFMPointer @NativeType("void *") long userdata);
 
 }

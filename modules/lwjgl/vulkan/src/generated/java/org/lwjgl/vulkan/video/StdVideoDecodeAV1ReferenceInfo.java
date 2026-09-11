@@ -14,8 +14,6 @@ import org.lwjgl.system.*;
 
 import static org.lwjgl.system.Checks.*;
 import static org.lwjgl.system.MemoryUtil.*;
-import static org.lwjgl.system.MemoryStack.*;
-
 import static org.lwjgl.vulkan.video.STDVulkanVideoCodecAV1.*;
 
 /**
@@ -47,7 +45,7 @@ public class StdVideoDecodeAV1ReferenceInfo extends Struct<StdVideoDecodeAV1Refe
     static {
         StdVideoDecodeAV1ReferenceInfoFlags.createSafe(NULL);
 
-        Layout layout = __struct(
+        var layout = __struct(
             __member(StdVideoDecodeAV1ReferenceInfoFlags.SIZEOF, StdVideoDecodeAV1ReferenceInfoFlags.ALIGNOF),
             __member(1),
             __member(1),
@@ -81,7 +79,8 @@ public class StdVideoDecodeAV1ReferenceInfo extends Struct<StdVideoDecodeAV1Refe
      * <p>The created instance holds a strong reference to the container object.</p>
      */
     public StdVideoDecodeAV1ReferenceInfo(ByteBuffer container) {
-        super(memAddress(container), __checkContainer(container, SIZEOF));
+        __checkContainer(container, SIZEOF);
+        super(memAddress(container), container);
     }
 
     @Override
@@ -90,20 +89,15 @@ public class StdVideoDecodeAV1ReferenceInfo extends Struct<StdVideoDecodeAV1Refe
     /** @return a {@link StdVideoDecodeAV1ReferenceInfoFlags} view of the {@code flags} field. */
     public StdVideoDecodeAV1ReferenceInfoFlags flags() { return nflags(address()); }
     /** @return the value of the {@code frame_type} field. */
-    @NativeType("uint8_t")
-    public byte frame_type() { return nframe_type(address()); }
+    public @NativeType("uint8_t") byte frame_type() { return nframe_type(address()); }
     /** @return the value of the {@code RefFrameSignBias} field. */
-    @NativeType("uint8_t")
-    public byte RefFrameSignBias() { return nRefFrameSignBias(address()); }
+    public @NativeType("uint8_t") byte RefFrameSignBias() { return nRefFrameSignBias(address()); }
     /** @return the value of the {@code OrderHint} field. */
-    @NativeType("uint8_t")
-    public byte OrderHint() { return nOrderHint(address()); }
+    public @NativeType("uint8_t") byte OrderHint() { return nOrderHint(address()); }
     /** @return a {@link ByteBuffer} view of the {@code SavedOrderHints} field. */
-    @NativeType("uint8_t[STD_VIDEO_AV1_NUM_REF_FRAMES]")
-    public ByteBuffer SavedOrderHints() { return nSavedOrderHints(address()); }
+    public @NativeType("uint8_t[STD_VIDEO_AV1_NUM_REF_FRAMES]") ByteBuffer SavedOrderHints() { return nSavedOrderHints(address()); }
     /** @return the value at the specified index of the {@code SavedOrderHints} field. */
-    @NativeType("uint8_t")
-    public byte SavedOrderHints(int index) { return nSavedOrderHints(address(), index); }
+    public @NativeType("uint8_t") byte SavedOrderHints(int index) { return nSavedOrderHints(address(), index); }
 
     /** Copies the specified {@link StdVideoDecodeAV1ReferenceInfoFlags} to the {@code flags} field. */
     public StdVideoDecodeAV1ReferenceInfo flags(StdVideoDecodeAV1ReferenceInfoFlags value) { nflags(address(), value); return this; }
@@ -133,7 +127,6 @@ public class StdVideoDecodeAV1ReferenceInfo extends Struct<StdVideoDecodeAV1Refe
         RefFrameSignBias(RefFrameSignBias);
         OrderHint(OrderHint);
         SavedOrderHints(SavedOrderHints);
-
         return this;
     }
 
@@ -163,7 +156,7 @@ public class StdVideoDecodeAV1ReferenceInfo extends Struct<StdVideoDecodeAV1Refe
 
     /** Returns a new {@code StdVideoDecodeAV1ReferenceInfo} instance allocated with {@link BufferUtils}. */
     public static StdVideoDecodeAV1ReferenceInfo create() {
-        ByteBuffer container = BufferUtils.createByteBuffer(SIZEOF);
+        var container = BufferUtils.createByteBuffer(SIZEOF);
         return new StdVideoDecodeAV1ReferenceInfo(memAddress(container), container);
     }
 
@@ -201,7 +194,7 @@ public class StdVideoDecodeAV1ReferenceInfo extends Struct<StdVideoDecodeAV1Refe
      * @param capacity the buffer capacity
      */
     public static StdVideoDecodeAV1ReferenceInfo.Buffer create(int capacity) {
-        ByteBuffer container = __create(capacity, SIZEOF);
+        var container = __create(capacity, SIZEOF);
         return new Buffer(memAddress(container), container, -1, 0, capacity, capacity);
     }
 
@@ -260,20 +253,18 @@ public class StdVideoDecodeAV1ReferenceInfo extends Struct<StdVideoDecodeAV1Refe
 
     // -----------------------------------
 
-    /** Unsafe version of {@link #flags}. */
+    /** Unsafe version of {@link #flags() flags}. */
     public static StdVideoDecodeAV1ReferenceInfoFlags nflags(long struct) { return StdVideoDecodeAV1ReferenceInfoFlags.create(struct + StdVideoDecodeAV1ReferenceInfo.FLAGS); }
-    /** Unsafe version of {@link #frame_type}. */
+    /** Unsafe version of {@link #frame_type() frame_type}. */
     public static byte nframe_type(long struct) { return memGetByte(struct + StdVideoDecodeAV1ReferenceInfo.FRAME_TYPE); }
-    /** Unsafe version of {@link #RefFrameSignBias}. */
+    /** Unsafe version of {@link #RefFrameSignBias() RefFrameSignBias}. */
     public static byte nRefFrameSignBias(long struct) { return memGetByte(struct + StdVideoDecodeAV1ReferenceInfo.REFFRAMESIGNBIAS); }
-    /** Unsafe version of {@link #OrderHint}. */
+    /** Unsafe version of {@link #OrderHint() OrderHint}. */
     public static byte nOrderHint(long struct) { return memGetByte(struct + StdVideoDecodeAV1ReferenceInfo.ORDERHINT); }
-    /** Unsafe version of {@link #SavedOrderHints}. */
+    /** Unsafe version of {@link #SavedOrderHints() SavedOrderHints}. */
     public static ByteBuffer nSavedOrderHints(long struct) { return memByteBuffer(struct + StdVideoDecodeAV1ReferenceInfo.SAVEDORDERHINTS, STD_VIDEO_AV1_NUM_REF_FRAMES); }
     /** Unsafe version of {@link #SavedOrderHints(int) SavedOrderHints}. */
-    public static byte nSavedOrderHints(long struct, int index) {
-        return memGetByte(struct + StdVideoDecodeAV1ReferenceInfo.SAVEDORDERHINTS + check(index, STD_VIDEO_AV1_NUM_REF_FRAMES) * 1);
-    }
+    public static byte nSavedOrderHints(long struct, int index) { return memGetByte(struct + StdVideoDecodeAV1ReferenceInfo.SAVEDORDERHINTS + check(index, STD_VIDEO_AV1_NUM_REF_FRAMES) * 1); }
 
     /** Unsafe version of {@link #flags(StdVideoDecodeAV1ReferenceInfoFlags) flags}. */
     public static void nflags(long struct, StdVideoDecodeAV1ReferenceInfoFlags value) { memCopy(value.address(), struct + StdVideoDecodeAV1ReferenceInfo.FLAGS, StdVideoDecodeAV1ReferenceInfoFlags.SIZEOF); }
@@ -285,13 +276,13 @@ public class StdVideoDecodeAV1ReferenceInfo extends Struct<StdVideoDecodeAV1Refe
     public static void nOrderHint(long struct, byte value) { memPutByte(struct + StdVideoDecodeAV1ReferenceInfo.ORDERHINT, value); }
     /** Unsafe version of {@link #SavedOrderHints(ByteBuffer) SavedOrderHints}. */
     public static void nSavedOrderHints(long struct, ByteBuffer value) {
-        if (CHECKS) { checkGT(value, STD_VIDEO_AV1_NUM_REF_FRAMES); }
+        if (CHECKS) {
+            checkGT(value, STD_VIDEO_AV1_NUM_REF_FRAMES);
+        }
         memCopy(memAddress(value), struct + StdVideoDecodeAV1ReferenceInfo.SAVEDORDERHINTS, value.remaining() * 1);
     }
     /** Unsafe version of {@link #SavedOrderHints(int, byte) SavedOrderHints}. */
-    public static void nSavedOrderHints(long struct, int index, byte value) {
-        memPutByte(struct + StdVideoDecodeAV1ReferenceInfo.SAVEDORDERHINTS + check(index, STD_VIDEO_AV1_NUM_REF_FRAMES) * 1, value);
-    }
+    public static void nSavedOrderHints(long struct, int index, byte value) { memPutByte(struct + StdVideoDecodeAV1ReferenceInfo.SAVEDORDERHINTS + check(index, STD_VIDEO_AV1_NUM_REF_FRAMES) * 1, value); }
 
     // -----------------------------------
 
@@ -339,20 +330,15 @@ public class StdVideoDecodeAV1ReferenceInfo extends Struct<StdVideoDecodeAV1Refe
         /** @return a {@link StdVideoDecodeAV1ReferenceInfoFlags} view of the {@code flags} field. */
         public StdVideoDecodeAV1ReferenceInfoFlags flags() { return StdVideoDecodeAV1ReferenceInfo.nflags(address()); }
         /** @return the value of the {@code frame_type} field. */
-        @NativeType("uint8_t")
-        public byte frame_type() { return StdVideoDecodeAV1ReferenceInfo.nframe_type(address()); }
+        public @NativeType("uint8_t") byte frame_type() { return StdVideoDecodeAV1ReferenceInfo.nframe_type(address()); }
         /** @return the value of the {@code RefFrameSignBias} field. */
-        @NativeType("uint8_t")
-        public byte RefFrameSignBias() { return StdVideoDecodeAV1ReferenceInfo.nRefFrameSignBias(address()); }
+        public @NativeType("uint8_t") byte RefFrameSignBias() { return StdVideoDecodeAV1ReferenceInfo.nRefFrameSignBias(address()); }
         /** @return the value of the {@code OrderHint} field. */
-        @NativeType("uint8_t")
-        public byte OrderHint() { return StdVideoDecodeAV1ReferenceInfo.nOrderHint(address()); }
+        public @NativeType("uint8_t") byte OrderHint() { return StdVideoDecodeAV1ReferenceInfo.nOrderHint(address()); }
         /** @return a {@link ByteBuffer} view of the {@code SavedOrderHints} field. */
-        @NativeType("uint8_t[STD_VIDEO_AV1_NUM_REF_FRAMES]")
-        public ByteBuffer SavedOrderHints() { return StdVideoDecodeAV1ReferenceInfo.nSavedOrderHints(address()); }
+        public @NativeType("uint8_t[STD_VIDEO_AV1_NUM_REF_FRAMES]") ByteBuffer SavedOrderHints() { return StdVideoDecodeAV1ReferenceInfo.nSavedOrderHints(address()); }
         /** @return the value at the specified index of the {@code SavedOrderHints} field. */
-        @NativeType("uint8_t")
-        public byte SavedOrderHints(int index) { return StdVideoDecodeAV1ReferenceInfo.nSavedOrderHints(address(), index); }
+        public @NativeType("uint8_t") byte SavedOrderHints(int index) { return StdVideoDecodeAV1ReferenceInfo.nSavedOrderHints(address(), index); }
 
         /** Copies the specified {@link StdVideoDecodeAV1ReferenceInfoFlags} to the {@code flags} field. */
         public StdVideoDecodeAV1ReferenceInfo.Buffer flags(StdVideoDecodeAV1ReferenceInfoFlags value) { StdVideoDecodeAV1ReferenceInfo.nflags(address(), value); return this; }

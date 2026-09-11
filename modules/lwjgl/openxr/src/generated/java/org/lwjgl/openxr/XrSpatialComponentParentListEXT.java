@@ -14,7 +14,6 @@ import org.lwjgl.system.*;
 
 import static org.lwjgl.system.Checks.*;
 import static org.lwjgl.system.MemoryUtil.*;
-import static org.lwjgl.system.MemoryStack.*;
 
 /**
  * <pre>{@code
@@ -41,7 +40,7 @@ public class XrSpatialComponentParentListEXT extends Struct<XrSpatialComponentPa
         PARENTS;
 
     static {
-        Layout layout = __struct(
+        var layout = __struct(
             __member(4),
             __member(POINTER_SIZE),
             __member(4),
@@ -73,24 +72,21 @@ public class XrSpatialComponentParentListEXT extends Struct<XrSpatialComponentPa
      * <p>The created instance holds a strong reference to the container object.</p>
      */
     public XrSpatialComponentParentListEXT(ByteBuffer container) {
-        super(memAddress(container), __checkContainer(container, SIZEOF));
+        __checkContainer(container, SIZEOF);
+        super(memAddress(container), container);
     }
 
     @Override
     public int sizeof() { return SIZEOF; }
 
     /** @return the value of the {@code type} field. */
-    @NativeType("XrStructureType")
-    public int type() { return ntype(address()); }
+    public @NativeType("XrStructureType") int type() { return ntype(address()); }
     /** @return the value of the {@code next} field. */
-    @NativeType("void *")
-    public long next() { return nnext(address()); }
+    public @NativeType("void *") long next() { return nnext(address()); }
     /** @return the value of the {@code parentCount} field. */
-    @NativeType("uint32_t")
-    public int parentCount() { return nparentCount(address()); }
+    public @NativeType("uint32_t") int parentCount() { return nparentCount(address()); }
     /** @return a {@link LongBuffer} view of the data pointed to by the {@code parents} field. */
-    @NativeType("XrSpatialEntityIdEXT *")
-    public LongBuffer parents() { return nparents(address()); }
+    public @NativeType("XrSpatialEntityIdEXT *") LongBuffer parents() { return nparents(address()); }
 
     /** Sets the specified value to the {@code type} field. */
     public XrSpatialComponentParentListEXT type(@NativeType("XrStructureType") int value) { ntype(address(), value); return this; }
@@ -110,7 +106,6 @@ public class XrSpatialComponentParentListEXT extends Struct<XrSpatialComponentPa
         type(type);
         next(next);
         parents(parents);
-
         return this;
     }
 
@@ -140,7 +135,7 @@ public class XrSpatialComponentParentListEXT extends Struct<XrSpatialComponentPa
 
     /** Returns a new {@code XrSpatialComponentParentListEXT} instance allocated with {@link BufferUtils}. */
     public static XrSpatialComponentParentListEXT create() {
-        ByteBuffer container = BufferUtils.createByteBuffer(SIZEOF);
+        var container = BufferUtils.createByteBuffer(SIZEOF);
         return new XrSpatialComponentParentListEXT(memAddress(container), container);
     }
 
@@ -178,7 +173,7 @@ public class XrSpatialComponentParentListEXT extends Struct<XrSpatialComponentPa
      * @param capacity the buffer capacity
      */
     public static XrSpatialComponentParentListEXT.Buffer create(int capacity) {
-        ByteBuffer container = __create(capacity, SIZEOF);
+        var container = __create(capacity, SIZEOF);
         return new Buffer(memAddress(container), container, -1, 0, capacity, capacity);
     }
 
@@ -237,11 +232,11 @@ public class XrSpatialComponentParentListEXT extends Struct<XrSpatialComponentPa
 
     // -----------------------------------
 
-    /** Unsafe version of {@link #type}. */
+    /** Unsafe version of {@link #type() type}. */
     public static int ntype(long struct) { return memGetInt(struct + XrSpatialComponentParentListEXT.TYPE); }
-    /** Unsafe version of {@link #next}. */
+    /** Unsafe version of {@link #next() next}. */
     public static long nnext(long struct) { return memGetAddress(struct + XrSpatialComponentParentListEXT.NEXT); }
-    /** Unsafe version of {@link #parentCount}. */
+    /** Unsafe version of {@link #parentCount() parentCount}. */
     public static int nparentCount(long struct) { return memGetInt(struct + XrSpatialComponentParentListEXT.PARENTCOUNT); }
     /** Unsafe version of {@link #parents() parents}. */
     public static LongBuffer nparents(long struct) { return memLongBuffer(memGetAddress(struct + XrSpatialComponentParentListEXT.PARENTS), nparentCount(struct)); }
@@ -253,7 +248,10 @@ public class XrSpatialComponentParentListEXT extends Struct<XrSpatialComponentPa
     /** Sets the specified value to the {@code parentCount} field of the specified {@code struct}. */
     public static void nparentCount(long struct, int value) { memPutInt(struct + XrSpatialComponentParentListEXT.PARENTCOUNT, value); }
     /** Unsafe version of {@link #parents(LongBuffer) parents}. */
-    public static void nparents(long struct, LongBuffer value) { memPutAddress(struct + XrSpatialComponentParentListEXT.PARENTS, memAddress(value)); nparentCount(struct, value.remaining()); }
+    public static void nparents(long struct, LongBuffer value) {
+        memPutAddress(struct + XrSpatialComponentParentListEXT.PARENTS, memAddress(value));
+        nparentCount(struct, value.remaining());
+    }
 
     /**
      * Validates pointer members that should not be {@code NULL}.
@@ -308,17 +306,13 @@ public class XrSpatialComponentParentListEXT extends Struct<XrSpatialComponentPa
         }
 
         /** @return the value of the {@code type} field. */
-        @NativeType("XrStructureType")
-        public int type() { return XrSpatialComponentParentListEXT.ntype(address()); }
+        public @NativeType("XrStructureType") int type() { return XrSpatialComponentParentListEXT.ntype(address()); }
         /** @return the value of the {@code next} field. */
-        @NativeType("void *")
-        public long next() { return XrSpatialComponentParentListEXT.nnext(address()); }
+        public @NativeType("void *") long next() { return XrSpatialComponentParentListEXT.nnext(address()); }
         /** @return the value of the {@code parentCount} field. */
-        @NativeType("uint32_t")
-        public int parentCount() { return XrSpatialComponentParentListEXT.nparentCount(address()); }
+        public @NativeType("uint32_t") int parentCount() { return XrSpatialComponentParentListEXT.nparentCount(address()); }
         /** @return a {@link LongBuffer} view of the data pointed to by the {@code parents} field. */
-        @NativeType("XrSpatialEntityIdEXT *")
-        public LongBuffer parents() { return XrSpatialComponentParentListEXT.nparents(address()); }
+        public @NativeType("XrSpatialEntityIdEXT *") LongBuffer parents() { return XrSpatialComponentParentListEXT.nparents(address()); }
 
         /** Sets the specified value to the {@code type} field. */
         public XrSpatialComponentParentListEXT.Buffer type(@NativeType("XrStructureType") int value) { XrSpatialComponentParentListEXT.ntype(address(), value); return this; }

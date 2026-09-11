@@ -13,7 +13,6 @@ import org.lwjgl.*;
 import org.lwjgl.system.*;
 
 import static org.lwjgl.system.MemoryUtil.*;
-import static org.lwjgl.system.MemoryStack.*;
 
 /**
  * <pre>{@code
@@ -38,7 +37,7 @@ public class XrExtent3Df extends Struct<XrExtent3Df> implements NativeResource {
         DEPTH;
 
     static {
-        Layout layout = __struct(
+        var layout = __struct(
             __member(4),
             __member(4),
             __member(4)
@@ -68,7 +67,8 @@ public class XrExtent3Df extends Struct<XrExtent3Df> implements NativeResource {
      * <p>The created instance holds a strong reference to the container object.</p>
      */
     public XrExtent3Df(ByteBuffer container) {
-        super(memAddress(container), __checkContainer(container, SIZEOF));
+        __checkContainer(container, SIZEOF);
+        super(memAddress(container), container);
     }
 
     @Override
@@ -97,7 +97,6 @@ public class XrExtent3Df extends Struct<XrExtent3Df> implements NativeResource {
         width(width);
         height(height);
         depth(depth);
-
         return this;
     }
 
@@ -127,7 +126,7 @@ public class XrExtent3Df extends Struct<XrExtent3Df> implements NativeResource {
 
     /** Returns a new {@code XrExtent3Df} instance allocated with {@link BufferUtils}. */
     public static XrExtent3Df create() {
-        ByteBuffer container = BufferUtils.createByteBuffer(SIZEOF);
+        var container = BufferUtils.createByteBuffer(SIZEOF);
         return new XrExtent3Df(memAddress(container), container);
     }
 
@@ -165,7 +164,7 @@ public class XrExtent3Df extends Struct<XrExtent3Df> implements NativeResource {
      * @param capacity the buffer capacity
      */
     public static XrExtent3Df.Buffer create(int capacity) {
-        ByteBuffer container = __create(capacity, SIZEOF);
+        var container = __create(capacity, SIZEOF);
         return new Buffer(memAddress(container), container, -1, 0, capacity, capacity);
     }
 
@@ -224,11 +223,11 @@ public class XrExtent3Df extends Struct<XrExtent3Df> implements NativeResource {
 
     // -----------------------------------
 
-    /** Unsafe version of {@link #width}. */
+    /** Unsafe version of {@link #width() width}. */
     public static float nwidth(long struct) { return memGetFloat(struct + XrExtent3Df.WIDTH); }
-    /** Unsafe version of {@link #height}. */
+    /** Unsafe version of {@link #height() height}. */
     public static float nheight(long struct) { return memGetFloat(struct + XrExtent3Df.HEIGHT); }
-    /** Unsafe version of {@link #depth}. */
+    /** Unsafe version of {@link #depth() depth}. */
     public static float ndepth(long struct) { return memGetFloat(struct + XrExtent3Df.DEPTH); }
 
     /** Unsafe version of {@link #width(float) width}. */

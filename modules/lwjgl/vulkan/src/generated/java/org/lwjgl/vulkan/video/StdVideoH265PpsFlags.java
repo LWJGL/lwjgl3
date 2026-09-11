@@ -13,7 +13,6 @@ import org.lwjgl.*;
 import org.lwjgl.system.*;
 
 import static org.lwjgl.system.MemoryUtil.*;
-import static org.lwjgl.system.MemoryStack.*;
 
 /**
  * <pre>{@code
@@ -64,7 +63,7 @@ public class StdVideoH265PpsFlags extends Struct<StdVideoH265PpsFlags> implement
         BITFIELD0;
 
     static {
-        Layout layout = __struct(
+        var layout = __struct(
             __member(4)
         );
 
@@ -90,105 +89,75 @@ public class StdVideoH265PpsFlags extends Struct<StdVideoH265PpsFlags> implement
      * <p>The created instance holds a strong reference to the container object.</p>
      */
     public StdVideoH265PpsFlags(ByteBuffer container) {
-        super(memAddress(container), __checkContainer(container, SIZEOF));
+        __checkContainer(container, SIZEOF);
+        super(memAddress(container), container);
     }
 
     @Override
     public int sizeof() { return SIZEOF; }
 
     /** @return the value of the {@code dependent_slice_segments_enabled_flag} field. */
-    @NativeType("uint32_t")
-    public boolean dependent_slice_segments_enabled_flag() { return ndependent_slice_segments_enabled_flag(address()) != 0; }
+    public @NativeType("uint32_t") boolean dependent_slice_segments_enabled_flag() { return ndependent_slice_segments_enabled_flag(address()) != 0; }
     /** @return the value of the {@code output_flag_present_flag} field. */
-    @NativeType("uint32_t")
-    public boolean output_flag_present_flag() { return noutput_flag_present_flag(address()) != 0; }
+    public @NativeType("uint32_t") boolean output_flag_present_flag() { return noutput_flag_present_flag(address()) != 0; }
     /** @return the value of the {@code sign_data_hiding_enabled_flag} field. */
-    @NativeType("uint32_t")
-    public boolean sign_data_hiding_enabled_flag() { return nsign_data_hiding_enabled_flag(address()) != 0; }
+    public @NativeType("uint32_t") boolean sign_data_hiding_enabled_flag() { return nsign_data_hiding_enabled_flag(address()) != 0; }
     /** @return the value of the {@code cabac_init_present_flag} field. */
-    @NativeType("uint32_t")
-    public boolean cabac_init_present_flag() { return ncabac_init_present_flag(address()) != 0; }
+    public @NativeType("uint32_t") boolean cabac_init_present_flag() { return ncabac_init_present_flag(address()) != 0; }
     /** @return the value of the {@code constrained_intra_pred_flag} field. */
-    @NativeType("uint32_t")
-    public boolean constrained_intra_pred_flag() { return nconstrained_intra_pred_flag(address()) != 0; }
+    public @NativeType("uint32_t") boolean constrained_intra_pred_flag() { return nconstrained_intra_pred_flag(address()) != 0; }
     /** @return the value of the {@code transform_skip_enabled_flag} field. */
-    @NativeType("uint32_t")
-    public boolean transform_skip_enabled_flag() { return ntransform_skip_enabled_flag(address()) != 0; }
+    public @NativeType("uint32_t") boolean transform_skip_enabled_flag() { return ntransform_skip_enabled_flag(address()) != 0; }
     /** @return the value of the {@code cu_qp_delta_enabled_flag} field. */
-    @NativeType("uint32_t")
-    public boolean cu_qp_delta_enabled_flag() { return ncu_qp_delta_enabled_flag(address()) != 0; }
+    public @NativeType("uint32_t") boolean cu_qp_delta_enabled_flag() { return ncu_qp_delta_enabled_flag(address()) != 0; }
     /** @return the value of the {@code pps_slice_chroma_qp_offsets_present_flag} field. */
-    @NativeType("uint32_t")
-    public boolean pps_slice_chroma_qp_offsets_present_flag() { return npps_slice_chroma_qp_offsets_present_flag(address()) != 0; }
+    public @NativeType("uint32_t") boolean pps_slice_chroma_qp_offsets_present_flag() { return npps_slice_chroma_qp_offsets_present_flag(address()) != 0; }
     /** @return the value of the {@code weighted_pred_flag} field. */
-    @NativeType("uint32_t")
-    public boolean weighted_pred_flag() { return nweighted_pred_flag(address()) != 0; }
+    public @NativeType("uint32_t") boolean weighted_pred_flag() { return nweighted_pred_flag(address()) != 0; }
     /** @return the value of the {@code weighted_bipred_flag} field. */
-    @NativeType("uint32_t")
-    public boolean weighted_bipred_flag() { return nweighted_bipred_flag(address()) != 0; }
+    public @NativeType("uint32_t") boolean weighted_bipred_flag() { return nweighted_bipred_flag(address()) != 0; }
     /** @return the value of the {@code transquant_bypass_enabled_flag} field. */
-    @NativeType("uint32_t")
-    public boolean transquant_bypass_enabled_flag() { return ntransquant_bypass_enabled_flag(address()) != 0; }
+    public @NativeType("uint32_t") boolean transquant_bypass_enabled_flag() { return ntransquant_bypass_enabled_flag(address()) != 0; }
     /** @return the value of the {@code tiles_enabled_flag} field. */
-    @NativeType("uint32_t")
-    public boolean tiles_enabled_flag() { return ntiles_enabled_flag(address()) != 0; }
+    public @NativeType("uint32_t") boolean tiles_enabled_flag() { return ntiles_enabled_flag(address()) != 0; }
     /** @return the value of the {@code entropy_coding_sync_enabled_flag} field. */
-    @NativeType("uint32_t")
-    public boolean entropy_coding_sync_enabled_flag() { return nentropy_coding_sync_enabled_flag(address()) != 0; }
+    public @NativeType("uint32_t") boolean entropy_coding_sync_enabled_flag() { return nentropy_coding_sync_enabled_flag(address()) != 0; }
     /** @return the value of the {@code uniform_spacing_flag} field. */
-    @NativeType("uint32_t")
-    public boolean uniform_spacing_flag() { return nuniform_spacing_flag(address()) != 0; }
+    public @NativeType("uint32_t") boolean uniform_spacing_flag() { return nuniform_spacing_flag(address()) != 0; }
     /** @return the value of the {@code loop_filter_across_tiles_enabled_flag} field. */
-    @NativeType("uint32_t")
-    public boolean loop_filter_across_tiles_enabled_flag() { return nloop_filter_across_tiles_enabled_flag(address()) != 0; }
+    public @NativeType("uint32_t") boolean loop_filter_across_tiles_enabled_flag() { return nloop_filter_across_tiles_enabled_flag(address()) != 0; }
     /** @return the value of the {@code pps_loop_filter_across_slices_enabled_flag} field. */
-    @NativeType("uint32_t")
-    public boolean pps_loop_filter_across_slices_enabled_flag() { return npps_loop_filter_across_slices_enabled_flag(address()) != 0; }
+    public @NativeType("uint32_t") boolean pps_loop_filter_across_slices_enabled_flag() { return npps_loop_filter_across_slices_enabled_flag(address()) != 0; }
     /** @return the value of the {@code deblocking_filter_control_present_flag} field. */
-    @NativeType("uint32_t")
-    public boolean deblocking_filter_control_present_flag() { return ndeblocking_filter_control_present_flag(address()) != 0; }
+    public @NativeType("uint32_t") boolean deblocking_filter_control_present_flag() { return ndeblocking_filter_control_present_flag(address()) != 0; }
     /** @return the value of the {@code deblocking_filter_override_enabled_flag} field. */
-    @NativeType("uint32_t")
-    public boolean deblocking_filter_override_enabled_flag() { return ndeblocking_filter_override_enabled_flag(address()) != 0; }
+    public @NativeType("uint32_t") boolean deblocking_filter_override_enabled_flag() { return ndeblocking_filter_override_enabled_flag(address()) != 0; }
     /** @return the value of the {@code pps_deblocking_filter_disabled_flag} field. */
-    @NativeType("uint32_t")
-    public boolean pps_deblocking_filter_disabled_flag() { return npps_deblocking_filter_disabled_flag(address()) != 0; }
+    public @NativeType("uint32_t") boolean pps_deblocking_filter_disabled_flag() { return npps_deblocking_filter_disabled_flag(address()) != 0; }
     /** @return the value of the {@code pps_scaling_list_data_present_flag} field. */
-    @NativeType("uint32_t")
-    public boolean pps_scaling_list_data_present_flag() { return npps_scaling_list_data_present_flag(address()) != 0; }
+    public @NativeType("uint32_t") boolean pps_scaling_list_data_present_flag() { return npps_scaling_list_data_present_flag(address()) != 0; }
     /** @return the value of the {@code lists_modification_present_flag} field. */
-    @NativeType("uint32_t")
-    public boolean lists_modification_present_flag() { return nlists_modification_present_flag(address()) != 0; }
+    public @NativeType("uint32_t") boolean lists_modification_present_flag() { return nlists_modification_present_flag(address()) != 0; }
     /** @return the value of the {@code slice_segment_header_extension_present_flag} field. */
-    @NativeType("uint32_t")
-    public boolean slice_segment_header_extension_present_flag() { return nslice_segment_header_extension_present_flag(address()) != 0; }
+    public @NativeType("uint32_t") boolean slice_segment_header_extension_present_flag() { return nslice_segment_header_extension_present_flag(address()) != 0; }
     /** @return the value of the {@code pps_extension_present_flag} field. */
-    @NativeType("uint32_t")
-    public boolean pps_extension_present_flag() { return npps_extension_present_flag(address()) != 0; }
+    public @NativeType("uint32_t") boolean pps_extension_present_flag() { return npps_extension_present_flag(address()) != 0; }
     /** @return the value of the {@code cross_component_prediction_enabled_flag} field. */
-    @NativeType("uint32_t")
-    public boolean cross_component_prediction_enabled_flag() { return ncross_component_prediction_enabled_flag(address()) != 0; }
+    public @NativeType("uint32_t") boolean cross_component_prediction_enabled_flag() { return ncross_component_prediction_enabled_flag(address()) != 0; }
     /** @return the value of the {@code chroma_qp_offset_list_enabled_flag} field. */
-    @NativeType("uint32_t")
-    public boolean chroma_qp_offset_list_enabled_flag() { return nchroma_qp_offset_list_enabled_flag(address()) != 0; }
+    public @NativeType("uint32_t") boolean chroma_qp_offset_list_enabled_flag() { return nchroma_qp_offset_list_enabled_flag(address()) != 0; }
     /** @return the value of the {@code pps_curr_pic_ref_enabled_flag} field. */
-    @NativeType("uint32_t")
-    public boolean pps_curr_pic_ref_enabled_flag() { return npps_curr_pic_ref_enabled_flag(address()) != 0; }
+    public @NativeType("uint32_t") boolean pps_curr_pic_ref_enabled_flag() { return npps_curr_pic_ref_enabled_flag(address()) != 0; }
     /** @return the value of the {@code residual_adaptive_colour_transform_enabled_flag} field. */
-    @NativeType("uint32_t")
-    public boolean residual_adaptive_colour_transform_enabled_flag() { return nresidual_adaptive_colour_transform_enabled_flag(address()) != 0; }
+    public @NativeType("uint32_t") boolean residual_adaptive_colour_transform_enabled_flag() { return nresidual_adaptive_colour_transform_enabled_flag(address()) != 0; }
     /** @return the value of the {@code pps_slice_act_qp_offsets_present_flag} field. */
-    @NativeType("uint32_t")
-    public boolean pps_slice_act_qp_offsets_present_flag() { return npps_slice_act_qp_offsets_present_flag(address()) != 0; }
+    public @NativeType("uint32_t") boolean pps_slice_act_qp_offsets_present_flag() { return npps_slice_act_qp_offsets_present_flag(address()) != 0; }
     /** @return the value of the {@code pps_palette_predictor_initializers_present_flag} field. */
-    @NativeType("uint32_t")
-    public boolean pps_palette_predictor_initializers_present_flag() { return npps_palette_predictor_initializers_present_flag(address()) != 0; }
+    public @NativeType("uint32_t") boolean pps_palette_predictor_initializers_present_flag() { return npps_palette_predictor_initializers_present_flag(address()) != 0; }
     /** @return the value of the {@code monochrome_palette_flag} field. */
-    @NativeType("uint32_t")
-    public boolean monochrome_palette_flag() { return nmonochrome_palette_flag(address()) != 0; }
+    public @NativeType("uint32_t") boolean monochrome_palette_flag() { return nmonochrome_palette_flag(address()) != 0; }
     /** @return the value of the {@code pps_range_extension_flag} field. */
-    @NativeType("uint32_t")
-    public boolean pps_range_extension_flag() { return npps_range_extension_flag(address()) != 0; }
+    public @NativeType("uint32_t") boolean pps_range_extension_flag() { return npps_range_extension_flag(address()) != 0; }
 
     /** Sets the specified value to the {@code dependent_slice_segments_enabled_flag} field. */
     public StdVideoH265PpsFlags dependent_slice_segments_enabled_flag(@NativeType("uint32_t") boolean value) { ndependent_slice_segments_enabled_flag(address(), value ? 1 : 0); return this; }
@@ -318,7 +287,6 @@ public class StdVideoH265PpsFlags extends Struct<StdVideoH265PpsFlags> implement
         pps_palette_predictor_initializers_present_flag(pps_palette_predictor_initializers_present_flag);
         monochrome_palette_flag(monochrome_palette_flag);
         pps_range_extension_flag(pps_range_extension_flag);
-
         return this;
     }
 
@@ -348,7 +316,7 @@ public class StdVideoH265PpsFlags extends Struct<StdVideoH265PpsFlags> implement
 
     /** Returns a new {@code StdVideoH265PpsFlags} instance allocated with {@link BufferUtils}. */
     public static StdVideoH265PpsFlags create() {
-        ByteBuffer container = BufferUtils.createByteBuffer(SIZEOF);
+        var container = BufferUtils.createByteBuffer(SIZEOF);
         return new StdVideoH265PpsFlags(memAddress(container), container);
     }
 
@@ -386,7 +354,7 @@ public class StdVideoH265PpsFlags extends Struct<StdVideoH265PpsFlags> implement
      * @param capacity the buffer capacity
      */
     public static StdVideoH265PpsFlags.Buffer create(int capacity) {
-        ByteBuffer container = __create(capacity, SIZEOF);
+        var container = __create(capacity, SIZEOF);
         return new Buffer(memAddress(container), container, -1, 0, capacity, capacity);
     }
 
@@ -446,67 +414,67 @@ public class StdVideoH265PpsFlags extends Struct<StdVideoH265PpsFlags> implement
     // -----------------------------------
 
     static int nbitfield0(long struct) { return memGetInt(struct + StdVideoH265PpsFlags.BITFIELD0); }
-    /** Unsafe version of {@link #dependent_slice_segments_enabled_flag}. */
+    /** Unsafe version of {@link #dependent_slice_segments_enabled_flag() dependent_slice_segments_enabled_flag}. */
     public static int ndependent_slice_segments_enabled_flag(long struct) { return nbitfield0(struct) & 0x00_00_00_01; }
-    /** Unsafe version of {@link #output_flag_present_flag}. */
+    /** Unsafe version of {@link #output_flag_present_flag() output_flag_present_flag}. */
     public static int noutput_flag_present_flag(long struct) { return (nbitfield0(struct) & 0x00_00_00_02) >>> 1; }
-    /** Unsafe version of {@link #sign_data_hiding_enabled_flag}. */
+    /** Unsafe version of {@link #sign_data_hiding_enabled_flag() sign_data_hiding_enabled_flag}. */
     public static int nsign_data_hiding_enabled_flag(long struct) { return (nbitfield0(struct) & 0x00_00_00_04) >>> 2; }
-    /** Unsafe version of {@link #cabac_init_present_flag}. */
+    /** Unsafe version of {@link #cabac_init_present_flag() cabac_init_present_flag}. */
     public static int ncabac_init_present_flag(long struct) { return (nbitfield0(struct) & 0x00_00_00_08) >>> 3; }
-    /** Unsafe version of {@link #constrained_intra_pred_flag}. */
+    /** Unsafe version of {@link #constrained_intra_pred_flag() constrained_intra_pred_flag}. */
     public static int nconstrained_intra_pred_flag(long struct) { return (nbitfield0(struct) & 0x00_00_00_10) >>> 4; }
-    /** Unsafe version of {@link #transform_skip_enabled_flag}. */
+    /** Unsafe version of {@link #transform_skip_enabled_flag() transform_skip_enabled_flag}. */
     public static int ntransform_skip_enabled_flag(long struct) { return (nbitfield0(struct) & 0x00_00_00_20) >>> 5; }
-    /** Unsafe version of {@link #cu_qp_delta_enabled_flag}. */
+    /** Unsafe version of {@link #cu_qp_delta_enabled_flag() cu_qp_delta_enabled_flag}. */
     public static int ncu_qp_delta_enabled_flag(long struct) { return (nbitfield0(struct) & 0x00_00_00_40) >>> 6; }
-    /** Unsafe version of {@link #pps_slice_chroma_qp_offsets_present_flag}. */
+    /** Unsafe version of {@link #pps_slice_chroma_qp_offsets_present_flag() pps_slice_chroma_qp_offsets_present_flag}. */
     public static int npps_slice_chroma_qp_offsets_present_flag(long struct) { return (nbitfield0(struct) & 0x00_00_00_80) >>> 7; }
-    /** Unsafe version of {@link #weighted_pred_flag}. */
+    /** Unsafe version of {@link #weighted_pred_flag() weighted_pred_flag}. */
     public static int nweighted_pred_flag(long struct) { return (nbitfield0(struct) & 0x00_00_01_00) >>> 8; }
-    /** Unsafe version of {@link #weighted_bipred_flag}. */
+    /** Unsafe version of {@link #weighted_bipred_flag() weighted_bipred_flag}. */
     public static int nweighted_bipred_flag(long struct) { return (nbitfield0(struct) & 0x00_00_02_00) >>> 9; }
-    /** Unsafe version of {@link #transquant_bypass_enabled_flag}. */
+    /** Unsafe version of {@link #transquant_bypass_enabled_flag() transquant_bypass_enabled_flag}. */
     public static int ntransquant_bypass_enabled_flag(long struct) { return (nbitfield0(struct) & 0x00_00_04_00) >>> 10; }
-    /** Unsafe version of {@link #tiles_enabled_flag}. */
+    /** Unsafe version of {@link #tiles_enabled_flag() tiles_enabled_flag}. */
     public static int ntiles_enabled_flag(long struct) { return (nbitfield0(struct) & 0x00_00_08_00) >>> 11; }
-    /** Unsafe version of {@link #entropy_coding_sync_enabled_flag}. */
+    /** Unsafe version of {@link #entropy_coding_sync_enabled_flag() entropy_coding_sync_enabled_flag}. */
     public static int nentropy_coding_sync_enabled_flag(long struct) { return (nbitfield0(struct) & 0x00_00_10_00) >>> 12; }
-    /** Unsafe version of {@link #uniform_spacing_flag}. */
+    /** Unsafe version of {@link #uniform_spacing_flag() uniform_spacing_flag}. */
     public static int nuniform_spacing_flag(long struct) { return (nbitfield0(struct) & 0x00_00_20_00) >>> 13; }
-    /** Unsafe version of {@link #loop_filter_across_tiles_enabled_flag}. */
+    /** Unsafe version of {@link #loop_filter_across_tiles_enabled_flag() loop_filter_across_tiles_enabled_flag}. */
     public static int nloop_filter_across_tiles_enabled_flag(long struct) { return (nbitfield0(struct) & 0x00_00_40_00) >>> 14; }
-    /** Unsafe version of {@link #pps_loop_filter_across_slices_enabled_flag}. */
+    /** Unsafe version of {@link #pps_loop_filter_across_slices_enabled_flag() pps_loop_filter_across_slices_enabled_flag}. */
     public static int npps_loop_filter_across_slices_enabled_flag(long struct) { return (nbitfield0(struct) & 0x00_00_80_00) >>> 15; }
-    /** Unsafe version of {@link #deblocking_filter_control_present_flag}. */
+    /** Unsafe version of {@link #deblocking_filter_control_present_flag() deblocking_filter_control_present_flag}. */
     public static int ndeblocking_filter_control_present_flag(long struct) { return (nbitfield0(struct) & 0x00_01_00_00) >>> 16; }
-    /** Unsafe version of {@link #deblocking_filter_override_enabled_flag}. */
+    /** Unsafe version of {@link #deblocking_filter_override_enabled_flag() deblocking_filter_override_enabled_flag}. */
     public static int ndeblocking_filter_override_enabled_flag(long struct) { return (nbitfield0(struct) & 0x00_02_00_00) >>> 17; }
-    /** Unsafe version of {@link #pps_deblocking_filter_disabled_flag}. */
+    /** Unsafe version of {@link #pps_deblocking_filter_disabled_flag() pps_deblocking_filter_disabled_flag}. */
     public static int npps_deblocking_filter_disabled_flag(long struct) { return (nbitfield0(struct) & 0x00_04_00_00) >>> 18; }
-    /** Unsafe version of {@link #pps_scaling_list_data_present_flag}. */
+    /** Unsafe version of {@link #pps_scaling_list_data_present_flag() pps_scaling_list_data_present_flag}. */
     public static int npps_scaling_list_data_present_flag(long struct) { return (nbitfield0(struct) & 0x00_08_00_00) >>> 19; }
-    /** Unsafe version of {@link #lists_modification_present_flag}. */
+    /** Unsafe version of {@link #lists_modification_present_flag() lists_modification_present_flag}. */
     public static int nlists_modification_present_flag(long struct) { return (nbitfield0(struct) & 0x00_10_00_00) >>> 20; }
-    /** Unsafe version of {@link #slice_segment_header_extension_present_flag}. */
+    /** Unsafe version of {@link #slice_segment_header_extension_present_flag() slice_segment_header_extension_present_flag}. */
     public static int nslice_segment_header_extension_present_flag(long struct) { return (nbitfield0(struct) & 0x00_20_00_00) >>> 21; }
-    /** Unsafe version of {@link #pps_extension_present_flag}. */
+    /** Unsafe version of {@link #pps_extension_present_flag() pps_extension_present_flag}. */
     public static int npps_extension_present_flag(long struct) { return (nbitfield0(struct) & 0x00_40_00_00) >>> 22; }
-    /** Unsafe version of {@link #cross_component_prediction_enabled_flag}. */
+    /** Unsafe version of {@link #cross_component_prediction_enabled_flag() cross_component_prediction_enabled_flag}. */
     public static int ncross_component_prediction_enabled_flag(long struct) { return (nbitfield0(struct) & 0x00_80_00_00) >>> 23; }
-    /** Unsafe version of {@link #chroma_qp_offset_list_enabled_flag}. */
+    /** Unsafe version of {@link #chroma_qp_offset_list_enabled_flag() chroma_qp_offset_list_enabled_flag}. */
     public static int nchroma_qp_offset_list_enabled_flag(long struct) { return (nbitfield0(struct) & 0x01_00_00_00) >>> 24; }
-    /** Unsafe version of {@link #pps_curr_pic_ref_enabled_flag}. */
+    /** Unsafe version of {@link #pps_curr_pic_ref_enabled_flag() pps_curr_pic_ref_enabled_flag}. */
     public static int npps_curr_pic_ref_enabled_flag(long struct) { return (nbitfield0(struct) & 0x02_00_00_00) >>> 25; }
-    /** Unsafe version of {@link #residual_adaptive_colour_transform_enabled_flag}. */
+    /** Unsafe version of {@link #residual_adaptive_colour_transform_enabled_flag() residual_adaptive_colour_transform_enabled_flag}. */
     public static int nresidual_adaptive_colour_transform_enabled_flag(long struct) { return (nbitfield0(struct) & 0x04_00_00_00) >>> 26; }
-    /** Unsafe version of {@link #pps_slice_act_qp_offsets_present_flag}. */
+    /** Unsafe version of {@link #pps_slice_act_qp_offsets_present_flag() pps_slice_act_qp_offsets_present_flag}. */
     public static int npps_slice_act_qp_offsets_present_flag(long struct) { return (nbitfield0(struct) & 0x08_00_00_00) >>> 27; }
-    /** Unsafe version of {@link #pps_palette_predictor_initializers_present_flag}. */
+    /** Unsafe version of {@link #pps_palette_predictor_initializers_present_flag() pps_palette_predictor_initializers_present_flag}. */
     public static int npps_palette_predictor_initializers_present_flag(long struct) { return (nbitfield0(struct) & 0x10_00_00_00) >>> 28; }
-    /** Unsafe version of {@link #monochrome_palette_flag}. */
+    /** Unsafe version of {@link #monochrome_palette_flag() monochrome_palette_flag}. */
     public static int nmonochrome_palette_flag(long struct) { return (nbitfield0(struct) & 0x20_00_00_00) >>> 29; }
-    /** Unsafe version of {@link #pps_range_extension_flag}. */
+    /** Unsafe version of {@link #pps_range_extension_flag() pps_range_extension_flag}. */
     public static int npps_range_extension_flag(long struct) { return (nbitfield0(struct) & 0x40_00_00_00) >>> 30; }
 
     static void nbitfield0(long struct, int value) { memPutInt(struct + StdVideoH265PpsFlags.BITFIELD0, value); }
@@ -617,98 +585,67 @@ public class StdVideoH265PpsFlags extends Struct<StdVideoH265PpsFlags> implement
         }
 
         /** @return the value of the {@code dependent_slice_segments_enabled_flag} field. */
-        @NativeType("uint32_t")
-        public boolean dependent_slice_segments_enabled_flag() { return StdVideoH265PpsFlags.ndependent_slice_segments_enabled_flag(address()) != 0; }
+        public @NativeType("uint32_t") boolean dependent_slice_segments_enabled_flag() { return StdVideoH265PpsFlags.ndependent_slice_segments_enabled_flag(address()) != 0; }
         /** @return the value of the {@code output_flag_present_flag} field. */
-        @NativeType("uint32_t")
-        public boolean output_flag_present_flag() { return StdVideoH265PpsFlags.noutput_flag_present_flag(address()) != 0; }
+        public @NativeType("uint32_t") boolean output_flag_present_flag() { return StdVideoH265PpsFlags.noutput_flag_present_flag(address()) != 0; }
         /** @return the value of the {@code sign_data_hiding_enabled_flag} field. */
-        @NativeType("uint32_t")
-        public boolean sign_data_hiding_enabled_flag() { return StdVideoH265PpsFlags.nsign_data_hiding_enabled_flag(address()) != 0; }
+        public @NativeType("uint32_t") boolean sign_data_hiding_enabled_flag() { return StdVideoH265PpsFlags.nsign_data_hiding_enabled_flag(address()) != 0; }
         /** @return the value of the {@code cabac_init_present_flag} field. */
-        @NativeType("uint32_t")
-        public boolean cabac_init_present_flag() { return StdVideoH265PpsFlags.ncabac_init_present_flag(address()) != 0; }
+        public @NativeType("uint32_t") boolean cabac_init_present_flag() { return StdVideoH265PpsFlags.ncabac_init_present_flag(address()) != 0; }
         /** @return the value of the {@code constrained_intra_pred_flag} field. */
-        @NativeType("uint32_t")
-        public boolean constrained_intra_pred_flag() { return StdVideoH265PpsFlags.nconstrained_intra_pred_flag(address()) != 0; }
+        public @NativeType("uint32_t") boolean constrained_intra_pred_flag() { return StdVideoH265PpsFlags.nconstrained_intra_pred_flag(address()) != 0; }
         /** @return the value of the {@code transform_skip_enabled_flag} field. */
-        @NativeType("uint32_t")
-        public boolean transform_skip_enabled_flag() { return StdVideoH265PpsFlags.ntransform_skip_enabled_flag(address()) != 0; }
+        public @NativeType("uint32_t") boolean transform_skip_enabled_flag() { return StdVideoH265PpsFlags.ntransform_skip_enabled_flag(address()) != 0; }
         /** @return the value of the {@code cu_qp_delta_enabled_flag} field. */
-        @NativeType("uint32_t")
-        public boolean cu_qp_delta_enabled_flag() { return StdVideoH265PpsFlags.ncu_qp_delta_enabled_flag(address()) != 0; }
+        public @NativeType("uint32_t") boolean cu_qp_delta_enabled_flag() { return StdVideoH265PpsFlags.ncu_qp_delta_enabled_flag(address()) != 0; }
         /** @return the value of the {@code pps_slice_chroma_qp_offsets_present_flag} field. */
-        @NativeType("uint32_t")
-        public boolean pps_slice_chroma_qp_offsets_present_flag() { return StdVideoH265PpsFlags.npps_slice_chroma_qp_offsets_present_flag(address()) != 0; }
+        public @NativeType("uint32_t") boolean pps_slice_chroma_qp_offsets_present_flag() { return StdVideoH265PpsFlags.npps_slice_chroma_qp_offsets_present_flag(address()) != 0; }
         /** @return the value of the {@code weighted_pred_flag} field. */
-        @NativeType("uint32_t")
-        public boolean weighted_pred_flag() { return StdVideoH265PpsFlags.nweighted_pred_flag(address()) != 0; }
+        public @NativeType("uint32_t") boolean weighted_pred_flag() { return StdVideoH265PpsFlags.nweighted_pred_flag(address()) != 0; }
         /** @return the value of the {@code weighted_bipred_flag} field. */
-        @NativeType("uint32_t")
-        public boolean weighted_bipred_flag() { return StdVideoH265PpsFlags.nweighted_bipred_flag(address()) != 0; }
+        public @NativeType("uint32_t") boolean weighted_bipred_flag() { return StdVideoH265PpsFlags.nweighted_bipred_flag(address()) != 0; }
         /** @return the value of the {@code transquant_bypass_enabled_flag} field. */
-        @NativeType("uint32_t")
-        public boolean transquant_bypass_enabled_flag() { return StdVideoH265PpsFlags.ntransquant_bypass_enabled_flag(address()) != 0; }
+        public @NativeType("uint32_t") boolean transquant_bypass_enabled_flag() { return StdVideoH265PpsFlags.ntransquant_bypass_enabled_flag(address()) != 0; }
         /** @return the value of the {@code tiles_enabled_flag} field. */
-        @NativeType("uint32_t")
-        public boolean tiles_enabled_flag() { return StdVideoH265PpsFlags.ntiles_enabled_flag(address()) != 0; }
+        public @NativeType("uint32_t") boolean tiles_enabled_flag() { return StdVideoH265PpsFlags.ntiles_enabled_flag(address()) != 0; }
         /** @return the value of the {@code entropy_coding_sync_enabled_flag} field. */
-        @NativeType("uint32_t")
-        public boolean entropy_coding_sync_enabled_flag() { return StdVideoH265PpsFlags.nentropy_coding_sync_enabled_flag(address()) != 0; }
+        public @NativeType("uint32_t") boolean entropy_coding_sync_enabled_flag() { return StdVideoH265PpsFlags.nentropy_coding_sync_enabled_flag(address()) != 0; }
         /** @return the value of the {@code uniform_spacing_flag} field. */
-        @NativeType("uint32_t")
-        public boolean uniform_spacing_flag() { return StdVideoH265PpsFlags.nuniform_spacing_flag(address()) != 0; }
+        public @NativeType("uint32_t") boolean uniform_spacing_flag() { return StdVideoH265PpsFlags.nuniform_spacing_flag(address()) != 0; }
         /** @return the value of the {@code loop_filter_across_tiles_enabled_flag} field. */
-        @NativeType("uint32_t")
-        public boolean loop_filter_across_tiles_enabled_flag() { return StdVideoH265PpsFlags.nloop_filter_across_tiles_enabled_flag(address()) != 0; }
+        public @NativeType("uint32_t") boolean loop_filter_across_tiles_enabled_flag() { return StdVideoH265PpsFlags.nloop_filter_across_tiles_enabled_flag(address()) != 0; }
         /** @return the value of the {@code pps_loop_filter_across_slices_enabled_flag} field. */
-        @NativeType("uint32_t")
-        public boolean pps_loop_filter_across_slices_enabled_flag() { return StdVideoH265PpsFlags.npps_loop_filter_across_slices_enabled_flag(address()) != 0; }
+        public @NativeType("uint32_t") boolean pps_loop_filter_across_slices_enabled_flag() { return StdVideoH265PpsFlags.npps_loop_filter_across_slices_enabled_flag(address()) != 0; }
         /** @return the value of the {@code deblocking_filter_control_present_flag} field. */
-        @NativeType("uint32_t")
-        public boolean deblocking_filter_control_present_flag() { return StdVideoH265PpsFlags.ndeblocking_filter_control_present_flag(address()) != 0; }
+        public @NativeType("uint32_t") boolean deblocking_filter_control_present_flag() { return StdVideoH265PpsFlags.ndeblocking_filter_control_present_flag(address()) != 0; }
         /** @return the value of the {@code deblocking_filter_override_enabled_flag} field. */
-        @NativeType("uint32_t")
-        public boolean deblocking_filter_override_enabled_flag() { return StdVideoH265PpsFlags.ndeblocking_filter_override_enabled_flag(address()) != 0; }
+        public @NativeType("uint32_t") boolean deblocking_filter_override_enabled_flag() { return StdVideoH265PpsFlags.ndeblocking_filter_override_enabled_flag(address()) != 0; }
         /** @return the value of the {@code pps_deblocking_filter_disabled_flag} field. */
-        @NativeType("uint32_t")
-        public boolean pps_deblocking_filter_disabled_flag() { return StdVideoH265PpsFlags.npps_deblocking_filter_disabled_flag(address()) != 0; }
+        public @NativeType("uint32_t") boolean pps_deblocking_filter_disabled_flag() { return StdVideoH265PpsFlags.npps_deblocking_filter_disabled_flag(address()) != 0; }
         /** @return the value of the {@code pps_scaling_list_data_present_flag} field. */
-        @NativeType("uint32_t")
-        public boolean pps_scaling_list_data_present_flag() { return StdVideoH265PpsFlags.npps_scaling_list_data_present_flag(address()) != 0; }
+        public @NativeType("uint32_t") boolean pps_scaling_list_data_present_flag() { return StdVideoH265PpsFlags.npps_scaling_list_data_present_flag(address()) != 0; }
         /** @return the value of the {@code lists_modification_present_flag} field. */
-        @NativeType("uint32_t")
-        public boolean lists_modification_present_flag() { return StdVideoH265PpsFlags.nlists_modification_present_flag(address()) != 0; }
+        public @NativeType("uint32_t") boolean lists_modification_present_flag() { return StdVideoH265PpsFlags.nlists_modification_present_flag(address()) != 0; }
         /** @return the value of the {@code slice_segment_header_extension_present_flag} field. */
-        @NativeType("uint32_t")
-        public boolean slice_segment_header_extension_present_flag() { return StdVideoH265PpsFlags.nslice_segment_header_extension_present_flag(address()) != 0; }
+        public @NativeType("uint32_t") boolean slice_segment_header_extension_present_flag() { return StdVideoH265PpsFlags.nslice_segment_header_extension_present_flag(address()) != 0; }
         /** @return the value of the {@code pps_extension_present_flag} field. */
-        @NativeType("uint32_t")
-        public boolean pps_extension_present_flag() { return StdVideoH265PpsFlags.npps_extension_present_flag(address()) != 0; }
+        public @NativeType("uint32_t") boolean pps_extension_present_flag() { return StdVideoH265PpsFlags.npps_extension_present_flag(address()) != 0; }
         /** @return the value of the {@code cross_component_prediction_enabled_flag} field. */
-        @NativeType("uint32_t")
-        public boolean cross_component_prediction_enabled_flag() { return StdVideoH265PpsFlags.ncross_component_prediction_enabled_flag(address()) != 0; }
+        public @NativeType("uint32_t") boolean cross_component_prediction_enabled_flag() { return StdVideoH265PpsFlags.ncross_component_prediction_enabled_flag(address()) != 0; }
         /** @return the value of the {@code chroma_qp_offset_list_enabled_flag} field. */
-        @NativeType("uint32_t")
-        public boolean chroma_qp_offset_list_enabled_flag() { return StdVideoH265PpsFlags.nchroma_qp_offset_list_enabled_flag(address()) != 0; }
+        public @NativeType("uint32_t") boolean chroma_qp_offset_list_enabled_flag() { return StdVideoH265PpsFlags.nchroma_qp_offset_list_enabled_flag(address()) != 0; }
         /** @return the value of the {@code pps_curr_pic_ref_enabled_flag} field. */
-        @NativeType("uint32_t")
-        public boolean pps_curr_pic_ref_enabled_flag() { return StdVideoH265PpsFlags.npps_curr_pic_ref_enabled_flag(address()) != 0; }
+        public @NativeType("uint32_t") boolean pps_curr_pic_ref_enabled_flag() { return StdVideoH265PpsFlags.npps_curr_pic_ref_enabled_flag(address()) != 0; }
         /** @return the value of the {@code residual_adaptive_colour_transform_enabled_flag} field. */
-        @NativeType("uint32_t")
-        public boolean residual_adaptive_colour_transform_enabled_flag() { return StdVideoH265PpsFlags.nresidual_adaptive_colour_transform_enabled_flag(address()) != 0; }
+        public @NativeType("uint32_t") boolean residual_adaptive_colour_transform_enabled_flag() { return StdVideoH265PpsFlags.nresidual_adaptive_colour_transform_enabled_flag(address()) != 0; }
         /** @return the value of the {@code pps_slice_act_qp_offsets_present_flag} field. */
-        @NativeType("uint32_t")
-        public boolean pps_slice_act_qp_offsets_present_flag() { return StdVideoH265PpsFlags.npps_slice_act_qp_offsets_present_flag(address()) != 0; }
+        public @NativeType("uint32_t") boolean pps_slice_act_qp_offsets_present_flag() { return StdVideoH265PpsFlags.npps_slice_act_qp_offsets_present_flag(address()) != 0; }
         /** @return the value of the {@code pps_palette_predictor_initializers_present_flag} field. */
-        @NativeType("uint32_t")
-        public boolean pps_palette_predictor_initializers_present_flag() { return StdVideoH265PpsFlags.npps_palette_predictor_initializers_present_flag(address()) != 0; }
+        public @NativeType("uint32_t") boolean pps_palette_predictor_initializers_present_flag() { return StdVideoH265PpsFlags.npps_palette_predictor_initializers_present_flag(address()) != 0; }
         /** @return the value of the {@code monochrome_palette_flag} field. */
-        @NativeType("uint32_t")
-        public boolean monochrome_palette_flag() { return StdVideoH265PpsFlags.nmonochrome_palette_flag(address()) != 0; }
+        public @NativeType("uint32_t") boolean monochrome_palette_flag() { return StdVideoH265PpsFlags.nmonochrome_palette_flag(address()) != 0; }
         /** @return the value of the {@code pps_range_extension_flag} field. */
-        @NativeType("uint32_t")
-        public boolean pps_range_extension_flag() { return StdVideoH265PpsFlags.npps_range_extension_flag(address()) != 0; }
+        public @NativeType("uint32_t") boolean pps_range_extension_flag() { return StdVideoH265PpsFlags.npps_range_extension_flag(address()) != 0; }
 
         /** Sets the specified value to the {@code dependent_slice_segments_enabled_flag} field. */
         public StdVideoH265PpsFlags.Buffer dependent_slice_segments_enabled_flag(@NativeType("uint32_t") boolean value) { StdVideoH265PpsFlags.ndependent_slice_segments_enabled_flag(address(), value ? 1 : 0); return this; }

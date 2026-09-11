@@ -13,7 +13,6 @@ import org.lwjgl.*;
 import org.lwjgl.system.*;
 
 import static org.lwjgl.system.MemoryUtil.*;
-import static org.lwjgl.system.MemoryStack.*;
 
 /**
  * <pre>{@code
@@ -38,7 +37,7 @@ public class VkVideoEncodeSessionIntraRefreshCreateInfoKHR extends Struct<VkVide
         INTRAREFRESHMODE;
 
     static {
-        Layout layout = __struct(
+        var layout = __struct(
             __member(4),
             __member(POINTER_SIZE),
             __member(4)
@@ -68,21 +67,19 @@ public class VkVideoEncodeSessionIntraRefreshCreateInfoKHR extends Struct<VkVide
      * <p>The created instance holds a strong reference to the container object.</p>
      */
     public VkVideoEncodeSessionIntraRefreshCreateInfoKHR(ByteBuffer container) {
-        super(memAddress(container), __checkContainer(container, SIZEOF));
+        __checkContainer(container, SIZEOF);
+        super(memAddress(container), container);
     }
 
     @Override
     public int sizeof() { return SIZEOF; }
 
     /** @return the value of the {@code sType} field. */
-    @NativeType("VkStructureType")
-    public int sType() { return nsType(address()); }
+    public @NativeType("VkStructureType") int sType() { return nsType(address()); }
     /** @return the value of the {@code pNext} field. */
-    @NativeType("void const *")
-    public long pNext() { return npNext(address()); }
+    public @NativeType("void const *") long pNext() { return npNext(address()); }
     /** @return the value of the {@code intraRefreshMode} field. */
-    @NativeType("VkVideoEncodeIntraRefreshModeFlagBitsKHR")
-    public int intraRefreshMode() { return nintraRefreshMode(address()); }
+    public @NativeType("VkVideoEncodeIntraRefreshModeFlagBitsKHR") int intraRefreshMode() { return nintraRefreshMode(address()); }
 
     /** Sets the specified value to the {@code sType} field. */
     public VkVideoEncodeSessionIntraRefreshCreateInfoKHR sType(@NativeType("VkStructureType") int value) { nsType(address(), value); return this; }
@@ -102,7 +99,6 @@ public class VkVideoEncodeSessionIntraRefreshCreateInfoKHR extends Struct<VkVide
         sType(sType);
         pNext(pNext);
         intraRefreshMode(intraRefreshMode);
-
         return this;
     }
 
@@ -132,7 +128,7 @@ public class VkVideoEncodeSessionIntraRefreshCreateInfoKHR extends Struct<VkVide
 
     /** Returns a new {@code VkVideoEncodeSessionIntraRefreshCreateInfoKHR} instance allocated with {@link BufferUtils}. */
     public static VkVideoEncodeSessionIntraRefreshCreateInfoKHR create() {
-        ByteBuffer container = BufferUtils.createByteBuffer(SIZEOF);
+        var container = BufferUtils.createByteBuffer(SIZEOF);
         return new VkVideoEncodeSessionIntraRefreshCreateInfoKHR(memAddress(container), container);
     }
 
@@ -170,7 +166,7 @@ public class VkVideoEncodeSessionIntraRefreshCreateInfoKHR extends Struct<VkVide
      * @param capacity the buffer capacity
      */
     public static VkVideoEncodeSessionIntraRefreshCreateInfoKHR.Buffer create(int capacity) {
-        ByteBuffer container = __create(capacity, SIZEOF);
+        var container = __create(capacity, SIZEOF);
         return new Buffer(memAddress(container), container, -1, 0, capacity, capacity);
     }
 
@@ -229,11 +225,11 @@ public class VkVideoEncodeSessionIntraRefreshCreateInfoKHR extends Struct<VkVide
 
     // -----------------------------------
 
-    /** Unsafe version of {@link #sType}. */
+    /** Unsafe version of {@link #sType() sType}. */
     public static int nsType(long struct) { return memGetInt(struct + VkVideoEncodeSessionIntraRefreshCreateInfoKHR.STYPE); }
-    /** Unsafe version of {@link #pNext}. */
+    /** Unsafe version of {@link #pNext() pNext}. */
     public static long npNext(long struct) { return memGetAddress(struct + VkVideoEncodeSessionIntraRefreshCreateInfoKHR.PNEXT); }
-    /** Unsafe version of {@link #intraRefreshMode}. */
+    /** Unsafe version of {@link #intraRefreshMode() intraRefreshMode}. */
     public static int nintraRefreshMode(long struct) { return memGetInt(struct + VkVideoEncodeSessionIntraRefreshCreateInfoKHR.INTRAREFRESHMODE); }
 
     /** Unsafe version of {@link #sType(int) sType}. */
@@ -287,14 +283,11 @@ public class VkVideoEncodeSessionIntraRefreshCreateInfoKHR extends Struct<VkVide
         }
 
         /** @return the value of the {@code sType} field. */
-        @NativeType("VkStructureType")
-        public int sType() { return VkVideoEncodeSessionIntraRefreshCreateInfoKHR.nsType(address()); }
+        public @NativeType("VkStructureType") int sType() { return VkVideoEncodeSessionIntraRefreshCreateInfoKHR.nsType(address()); }
         /** @return the value of the {@code pNext} field. */
-        @NativeType("void const *")
-        public long pNext() { return VkVideoEncodeSessionIntraRefreshCreateInfoKHR.npNext(address()); }
+        public @NativeType("void const *") long pNext() { return VkVideoEncodeSessionIntraRefreshCreateInfoKHR.npNext(address()); }
         /** @return the value of the {@code intraRefreshMode} field. */
-        @NativeType("VkVideoEncodeIntraRefreshModeFlagBitsKHR")
-        public int intraRefreshMode() { return VkVideoEncodeSessionIntraRefreshCreateInfoKHR.nintraRefreshMode(address()); }
+        public @NativeType("VkVideoEncodeIntraRefreshModeFlagBitsKHR") int intraRefreshMode() { return VkVideoEncodeSessionIntraRefreshCreateInfoKHR.nintraRefreshMode(address()); }
 
         /** Sets the specified value to the {@code sType} field. */
         public VkVideoEncodeSessionIntraRefreshCreateInfoKHR.Buffer sType(@NativeType("VkStructureType") int value) { VkVideoEncodeSessionIntraRefreshCreateInfoKHR.nsType(address(), value); return this; }

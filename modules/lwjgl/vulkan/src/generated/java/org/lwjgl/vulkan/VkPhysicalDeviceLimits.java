@@ -243,7 +243,7 @@ public class VkPhysicalDeviceLimits extends Struct<VkPhysicalDeviceLimits> {
         NONCOHERENTATOMSIZE;
 
     static {
-        Layout layout = __struct(
+        var layout = __struct(
             __member(4),
             __member(4),
             __member(4),
@@ -479,317 +479,221 @@ public class VkPhysicalDeviceLimits extends Struct<VkPhysicalDeviceLimits> {
      * <p>The created instance holds a strong reference to the container object.</p>
      */
     public VkPhysicalDeviceLimits(ByteBuffer container) {
-        super(memAddress(container), __checkContainer(container, SIZEOF));
+        __checkContainer(container, SIZEOF);
+        super(memAddress(container), container);
     }
 
     @Override
     public int sizeof() { return SIZEOF; }
 
     /** @return the value of the {@code maxImageDimension1D} field. */
-    @NativeType("uint32_t")
-    public int maxImageDimension1D() { return nmaxImageDimension1D(address()); }
+    public @NativeType("uint32_t") int maxImageDimension1D() { return nmaxImageDimension1D(address()); }
     /** @return the value of the {@code maxImageDimension2D} field. */
-    @NativeType("uint32_t")
-    public int maxImageDimension2D() { return nmaxImageDimension2D(address()); }
+    public @NativeType("uint32_t") int maxImageDimension2D() { return nmaxImageDimension2D(address()); }
     /** @return the value of the {@code maxImageDimension3D} field. */
-    @NativeType("uint32_t")
-    public int maxImageDimension3D() { return nmaxImageDimension3D(address()); }
+    public @NativeType("uint32_t") int maxImageDimension3D() { return nmaxImageDimension3D(address()); }
     /** @return the value of the {@code maxImageDimensionCube} field. */
-    @NativeType("uint32_t")
-    public int maxImageDimensionCube() { return nmaxImageDimensionCube(address()); }
+    public @NativeType("uint32_t") int maxImageDimensionCube() { return nmaxImageDimensionCube(address()); }
     /** @return the value of the {@code maxImageArrayLayers} field. */
-    @NativeType("uint32_t")
-    public int maxImageArrayLayers() { return nmaxImageArrayLayers(address()); }
+    public @NativeType("uint32_t") int maxImageArrayLayers() { return nmaxImageArrayLayers(address()); }
     /** @return the value of the {@code maxTexelBufferElements} field. */
-    @NativeType("uint32_t")
-    public int maxTexelBufferElements() { return nmaxTexelBufferElements(address()); }
+    public @NativeType("uint32_t") int maxTexelBufferElements() { return nmaxTexelBufferElements(address()); }
     /** @return the value of the {@code maxUniformBufferRange} field. */
-    @NativeType("uint32_t")
-    public int maxUniformBufferRange() { return nmaxUniformBufferRange(address()); }
+    public @NativeType("uint32_t") int maxUniformBufferRange() { return nmaxUniformBufferRange(address()); }
     /** @return the value of the {@code maxStorageBufferRange} field. */
-    @NativeType("uint32_t")
-    public int maxStorageBufferRange() { return nmaxStorageBufferRange(address()); }
+    public @NativeType("uint32_t") int maxStorageBufferRange() { return nmaxStorageBufferRange(address()); }
     /** @return the value of the {@code maxPushConstantsSize} field. */
-    @NativeType("uint32_t")
-    public int maxPushConstantsSize() { return nmaxPushConstantsSize(address()); }
+    public @NativeType("uint32_t") int maxPushConstantsSize() { return nmaxPushConstantsSize(address()); }
     /** @return the value of the {@code maxMemoryAllocationCount} field. */
-    @NativeType("uint32_t")
-    public int maxMemoryAllocationCount() { return nmaxMemoryAllocationCount(address()); }
+    public @NativeType("uint32_t") int maxMemoryAllocationCount() { return nmaxMemoryAllocationCount(address()); }
     /** @return the value of the {@code maxSamplerAllocationCount} field. */
-    @NativeType("uint32_t")
-    public int maxSamplerAllocationCount() { return nmaxSamplerAllocationCount(address()); }
+    public @NativeType("uint32_t") int maxSamplerAllocationCount() { return nmaxSamplerAllocationCount(address()); }
     /** @return the value of the {@code bufferImageGranularity} field. */
-    @NativeType("VkDeviceSize")
-    public long bufferImageGranularity() { return nbufferImageGranularity(address()); }
+    public @NativeType("VkDeviceSize") long bufferImageGranularity() { return nbufferImageGranularity(address()); }
     /** @return the value of the {@code sparseAddressSpaceSize} field. */
-    @NativeType("VkDeviceSize")
-    public long sparseAddressSpaceSize() { return nsparseAddressSpaceSize(address()); }
+    public @NativeType("VkDeviceSize") long sparseAddressSpaceSize() { return nsparseAddressSpaceSize(address()); }
     /** @return the value of the {@code maxBoundDescriptorSets} field. */
-    @NativeType("uint32_t")
-    public int maxBoundDescriptorSets() { return nmaxBoundDescriptorSets(address()); }
+    public @NativeType("uint32_t") int maxBoundDescriptorSets() { return nmaxBoundDescriptorSets(address()); }
     /** @return the value of the {@code maxPerStageDescriptorSamplers} field. */
-    @NativeType("uint32_t")
-    public int maxPerStageDescriptorSamplers() { return nmaxPerStageDescriptorSamplers(address()); }
+    public @NativeType("uint32_t") int maxPerStageDescriptorSamplers() { return nmaxPerStageDescriptorSamplers(address()); }
     /** @return the value of the {@code maxPerStageDescriptorUniformBuffers} field. */
-    @NativeType("uint32_t")
-    public int maxPerStageDescriptorUniformBuffers() { return nmaxPerStageDescriptorUniformBuffers(address()); }
+    public @NativeType("uint32_t") int maxPerStageDescriptorUniformBuffers() { return nmaxPerStageDescriptorUniformBuffers(address()); }
     /** @return the value of the {@code maxPerStageDescriptorStorageBuffers} field. */
-    @NativeType("uint32_t")
-    public int maxPerStageDescriptorStorageBuffers() { return nmaxPerStageDescriptorStorageBuffers(address()); }
+    public @NativeType("uint32_t") int maxPerStageDescriptorStorageBuffers() { return nmaxPerStageDescriptorStorageBuffers(address()); }
     /** @return the value of the {@code maxPerStageDescriptorSampledImages} field. */
-    @NativeType("uint32_t")
-    public int maxPerStageDescriptorSampledImages() { return nmaxPerStageDescriptorSampledImages(address()); }
+    public @NativeType("uint32_t") int maxPerStageDescriptorSampledImages() { return nmaxPerStageDescriptorSampledImages(address()); }
     /** @return the value of the {@code maxPerStageDescriptorStorageImages} field. */
-    @NativeType("uint32_t")
-    public int maxPerStageDescriptorStorageImages() { return nmaxPerStageDescriptorStorageImages(address()); }
+    public @NativeType("uint32_t") int maxPerStageDescriptorStorageImages() { return nmaxPerStageDescriptorStorageImages(address()); }
     /** @return the value of the {@code maxPerStageDescriptorInputAttachments} field. */
-    @NativeType("uint32_t")
-    public int maxPerStageDescriptorInputAttachments() { return nmaxPerStageDescriptorInputAttachments(address()); }
+    public @NativeType("uint32_t") int maxPerStageDescriptorInputAttachments() { return nmaxPerStageDescriptorInputAttachments(address()); }
     /** @return the value of the {@code maxPerStageResources} field. */
-    @NativeType("uint32_t")
-    public int maxPerStageResources() { return nmaxPerStageResources(address()); }
+    public @NativeType("uint32_t") int maxPerStageResources() { return nmaxPerStageResources(address()); }
     /** @return the value of the {@code maxDescriptorSetSamplers} field. */
-    @NativeType("uint32_t")
-    public int maxDescriptorSetSamplers() { return nmaxDescriptorSetSamplers(address()); }
+    public @NativeType("uint32_t") int maxDescriptorSetSamplers() { return nmaxDescriptorSetSamplers(address()); }
     /** @return the value of the {@code maxDescriptorSetUniformBuffers} field. */
-    @NativeType("uint32_t")
-    public int maxDescriptorSetUniformBuffers() { return nmaxDescriptorSetUniformBuffers(address()); }
+    public @NativeType("uint32_t") int maxDescriptorSetUniformBuffers() { return nmaxDescriptorSetUniformBuffers(address()); }
     /** @return the value of the {@code maxDescriptorSetUniformBuffersDynamic} field. */
-    @NativeType("uint32_t")
-    public int maxDescriptorSetUniformBuffersDynamic() { return nmaxDescriptorSetUniformBuffersDynamic(address()); }
+    public @NativeType("uint32_t") int maxDescriptorSetUniformBuffersDynamic() { return nmaxDescriptorSetUniformBuffersDynamic(address()); }
     /** @return the value of the {@code maxDescriptorSetStorageBuffers} field. */
-    @NativeType("uint32_t")
-    public int maxDescriptorSetStorageBuffers() { return nmaxDescriptorSetStorageBuffers(address()); }
+    public @NativeType("uint32_t") int maxDescriptorSetStorageBuffers() { return nmaxDescriptorSetStorageBuffers(address()); }
     /** @return the value of the {@code maxDescriptorSetStorageBuffersDynamic} field. */
-    @NativeType("uint32_t")
-    public int maxDescriptorSetStorageBuffersDynamic() { return nmaxDescriptorSetStorageBuffersDynamic(address()); }
+    public @NativeType("uint32_t") int maxDescriptorSetStorageBuffersDynamic() { return nmaxDescriptorSetStorageBuffersDynamic(address()); }
     /** @return the value of the {@code maxDescriptorSetSampledImages} field. */
-    @NativeType("uint32_t")
-    public int maxDescriptorSetSampledImages() { return nmaxDescriptorSetSampledImages(address()); }
+    public @NativeType("uint32_t") int maxDescriptorSetSampledImages() { return nmaxDescriptorSetSampledImages(address()); }
     /** @return the value of the {@code maxDescriptorSetStorageImages} field. */
-    @NativeType("uint32_t")
-    public int maxDescriptorSetStorageImages() { return nmaxDescriptorSetStorageImages(address()); }
+    public @NativeType("uint32_t") int maxDescriptorSetStorageImages() { return nmaxDescriptorSetStorageImages(address()); }
     /** @return the value of the {@code maxDescriptorSetInputAttachments} field. */
-    @NativeType("uint32_t")
-    public int maxDescriptorSetInputAttachments() { return nmaxDescriptorSetInputAttachments(address()); }
+    public @NativeType("uint32_t") int maxDescriptorSetInputAttachments() { return nmaxDescriptorSetInputAttachments(address()); }
     /** @return the value of the {@code maxVertexInputAttributes} field. */
-    @NativeType("uint32_t")
-    public int maxVertexInputAttributes() { return nmaxVertexInputAttributes(address()); }
+    public @NativeType("uint32_t") int maxVertexInputAttributes() { return nmaxVertexInputAttributes(address()); }
     /** @return the value of the {@code maxVertexInputBindings} field. */
-    @NativeType("uint32_t")
-    public int maxVertexInputBindings() { return nmaxVertexInputBindings(address()); }
+    public @NativeType("uint32_t") int maxVertexInputBindings() { return nmaxVertexInputBindings(address()); }
     /** @return the value of the {@code maxVertexInputAttributeOffset} field. */
-    @NativeType("uint32_t")
-    public int maxVertexInputAttributeOffset() { return nmaxVertexInputAttributeOffset(address()); }
+    public @NativeType("uint32_t") int maxVertexInputAttributeOffset() { return nmaxVertexInputAttributeOffset(address()); }
     /** @return the value of the {@code maxVertexInputBindingStride} field. */
-    @NativeType("uint32_t")
-    public int maxVertexInputBindingStride() { return nmaxVertexInputBindingStride(address()); }
+    public @NativeType("uint32_t") int maxVertexInputBindingStride() { return nmaxVertexInputBindingStride(address()); }
     /** @return the value of the {@code maxVertexOutputComponents} field. */
-    @NativeType("uint32_t")
-    public int maxVertexOutputComponents() { return nmaxVertexOutputComponents(address()); }
+    public @NativeType("uint32_t") int maxVertexOutputComponents() { return nmaxVertexOutputComponents(address()); }
     /** @return the value of the {@code maxTessellationGenerationLevel} field. */
-    @NativeType("uint32_t")
-    public int maxTessellationGenerationLevel() { return nmaxTessellationGenerationLevel(address()); }
+    public @NativeType("uint32_t") int maxTessellationGenerationLevel() { return nmaxTessellationGenerationLevel(address()); }
     /** @return the value of the {@code maxTessellationPatchSize} field. */
-    @NativeType("uint32_t")
-    public int maxTessellationPatchSize() { return nmaxTessellationPatchSize(address()); }
+    public @NativeType("uint32_t") int maxTessellationPatchSize() { return nmaxTessellationPatchSize(address()); }
     /** @return the value of the {@code maxTessellationControlPerVertexInputComponents} field. */
-    @NativeType("uint32_t")
-    public int maxTessellationControlPerVertexInputComponents() { return nmaxTessellationControlPerVertexInputComponents(address()); }
+    public @NativeType("uint32_t") int maxTessellationControlPerVertexInputComponents() { return nmaxTessellationControlPerVertexInputComponents(address()); }
     /** @return the value of the {@code maxTessellationControlPerVertexOutputComponents} field. */
-    @NativeType("uint32_t")
-    public int maxTessellationControlPerVertexOutputComponents() { return nmaxTessellationControlPerVertexOutputComponents(address()); }
+    public @NativeType("uint32_t") int maxTessellationControlPerVertexOutputComponents() { return nmaxTessellationControlPerVertexOutputComponents(address()); }
     /** @return the value of the {@code maxTessellationControlPerPatchOutputComponents} field. */
-    @NativeType("uint32_t")
-    public int maxTessellationControlPerPatchOutputComponents() { return nmaxTessellationControlPerPatchOutputComponents(address()); }
+    public @NativeType("uint32_t") int maxTessellationControlPerPatchOutputComponents() { return nmaxTessellationControlPerPatchOutputComponents(address()); }
     /** @return the value of the {@code maxTessellationControlTotalOutputComponents} field. */
-    @NativeType("uint32_t")
-    public int maxTessellationControlTotalOutputComponents() { return nmaxTessellationControlTotalOutputComponents(address()); }
+    public @NativeType("uint32_t") int maxTessellationControlTotalOutputComponents() { return nmaxTessellationControlTotalOutputComponents(address()); }
     /** @return the value of the {@code maxTessellationEvaluationInputComponents} field. */
-    @NativeType("uint32_t")
-    public int maxTessellationEvaluationInputComponents() { return nmaxTessellationEvaluationInputComponents(address()); }
+    public @NativeType("uint32_t") int maxTessellationEvaluationInputComponents() { return nmaxTessellationEvaluationInputComponents(address()); }
     /** @return the value of the {@code maxTessellationEvaluationOutputComponents} field. */
-    @NativeType("uint32_t")
-    public int maxTessellationEvaluationOutputComponents() { return nmaxTessellationEvaluationOutputComponents(address()); }
+    public @NativeType("uint32_t") int maxTessellationEvaluationOutputComponents() { return nmaxTessellationEvaluationOutputComponents(address()); }
     /** @return the value of the {@code maxGeometryShaderInvocations} field. */
-    @NativeType("uint32_t")
-    public int maxGeometryShaderInvocations() { return nmaxGeometryShaderInvocations(address()); }
+    public @NativeType("uint32_t") int maxGeometryShaderInvocations() { return nmaxGeometryShaderInvocations(address()); }
     /** @return the value of the {@code maxGeometryInputComponents} field. */
-    @NativeType("uint32_t")
-    public int maxGeometryInputComponents() { return nmaxGeometryInputComponents(address()); }
+    public @NativeType("uint32_t") int maxGeometryInputComponents() { return nmaxGeometryInputComponents(address()); }
     /** @return the value of the {@code maxGeometryOutputComponents} field. */
-    @NativeType("uint32_t")
-    public int maxGeometryOutputComponents() { return nmaxGeometryOutputComponents(address()); }
+    public @NativeType("uint32_t") int maxGeometryOutputComponents() { return nmaxGeometryOutputComponents(address()); }
     /** @return the value of the {@code maxGeometryOutputVertices} field. */
-    @NativeType("uint32_t")
-    public int maxGeometryOutputVertices() { return nmaxGeometryOutputVertices(address()); }
+    public @NativeType("uint32_t") int maxGeometryOutputVertices() { return nmaxGeometryOutputVertices(address()); }
     /** @return the value of the {@code maxGeometryTotalOutputComponents} field. */
-    @NativeType("uint32_t")
-    public int maxGeometryTotalOutputComponents() { return nmaxGeometryTotalOutputComponents(address()); }
+    public @NativeType("uint32_t") int maxGeometryTotalOutputComponents() { return nmaxGeometryTotalOutputComponents(address()); }
     /** @return the value of the {@code maxFragmentInputComponents} field. */
-    @NativeType("uint32_t")
-    public int maxFragmentInputComponents() { return nmaxFragmentInputComponents(address()); }
+    public @NativeType("uint32_t") int maxFragmentInputComponents() { return nmaxFragmentInputComponents(address()); }
     /** @return the value of the {@code maxFragmentOutputAttachments} field. */
-    @NativeType("uint32_t")
-    public int maxFragmentOutputAttachments() { return nmaxFragmentOutputAttachments(address()); }
+    public @NativeType("uint32_t") int maxFragmentOutputAttachments() { return nmaxFragmentOutputAttachments(address()); }
     /** @return the value of the {@code maxFragmentDualSrcAttachments} field. */
-    @NativeType("uint32_t")
-    public int maxFragmentDualSrcAttachments() { return nmaxFragmentDualSrcAttachments(address()); }
+    public @NativeType("uint32_t") int maxFragmentDualSrcAttachments() { return nmaxFragmentDualSrcAttachments(address()); }
     /** @return the value of the {@code maxFragmentCombinedOutputResources} field. */
-    @NativeType("uint32_t")
-    public int maxFragmentCombinedOutputResources() { return nmaxFragmentCombinedOutputResources(address()); }
+    public @NativeType("uint32_t") int maxFragmentCombinedOutputResources() { return nmaxFragmentCombinedOutputResources(address()); }
     /** @return the value of the {@code maxComputeSharedMemorySize} field. */
-    @NativeType("uint32_t")
-    public int maxComputeSharedMemorySize() { return nmaxComputeSharedMemorySize(address()); }
+    public @NativeType("uint32_t") int maxComputeSharedMemorySize() { return nmaxComputeSharedMemorySize(address()); }
     /** @return a {@link IntBuffer} view of the {@code maxComputeWorkGroupCount} field. */
-    @NativeType("uint32_t[3]")
-    public IntBuffer maxComputeWorkGroupCount() { return nmaxComputeWorkGroupCount(address()); }
+    public @NativeType("uint32_t[3]") IntBuffer maxComputeWorkGroupCount() { return nmaxComputeWorkGroupCount(address()); }
     /** @return the value at the specified index of the {@code maxComputeWorkGroupCount} field. */
-    @NativeType("uint32_t")
-    public int maxComputeWorkGroupCount(int index) { return nmaxComputeWorkGroupCount(address(), index); }
+    public @NativeType("uint32_t") int maxComputeWorkGroupCount(int index) { return nmaxComputeWorkGroupCount(address(), index); }
     /** @return the value of the {@code maxComputeWorkGroupInvocations} field. */
-    @NativeType("uint32_t")
-    public int maxComputeWorkGroupInvocations() { return nmaxComputeWorkGroupInvocations(address()); }
+    public @NativeType("uint32_t") int maxComputeWorkGroupInvocations() { return nmaxComputeWorkGroupInvocations(address()); }
     /** @return a {@link IntBuffer} view of the {@code maxComputeWorkGroupSize} field. */
-    @NativeType("uint32_t[3]")
-    public IntBuffer maxComputeWorkGroupSize() { return nmaxComputeWorkGroupSize(address()); }
+    public @NativeType("uint32_t[3]") IntBuffer maxComputeWorkGroupSize() { return nmaxComputeWorkGroupSize(address()); }
     /** @return the value at the specified index of the {@code maxComputeWorkGroupSize} field. */
-    @NativeType("uint32_t")
-    public int maxComputeWorkGroupSize(int index) { return nmaxComputeWorkGroupSize(address(), index); }
+    public @NativeType("uint32_t") int maxComputeWorkGroupSize(int index) { return nmaxComputeWorkGroupSize(address(), index); }
     /** @return the value of the {@code subPixelPrecisionBits} field. */
-    @NativeType("uint32_t")
-    public int subPixelPrecisionBits() { return nsubPixelPrecisionBits(address()); }
+    public @NativeType("uint32_t") int subPixelPrecisionBits() { return nsubPixelPrecisionBits(address()); }
     /** @return the value of the {@code subTexelPrecisionBits} field. */
-    @NativeType("uint32_t")
-    public int subTexelPrecisionBits() { return nsubTexelPrecisionBits(address()); }
+    public @NativeType("uint32_t") int subTexelPrecisionBits() { return nsubTexelPrecisionBits(address()); }
     /** @return the value of the {@code mipmapPrecisionBits} field. */
-    @NativeType("uint32_t")
-    public int mipmapPrecisionBits() { return nmipmapPrecisionBits(address()); }
+    public @NativeType("uint32_t") int mipmapPrecisionBits() { return nmipmapPrecisionBits(address()); }
     /** @return the value of the {@code maxDrawIndexedIndexValue} field. */
-    @NativeType("uint32_t")
-    public int maxDrawIndexedIndexValue() { return nmaxDrawIndexedIndexValue(address()); }
+    public @NativeType("uint32_t") int maxDrawIndexedIndexValue() { return nmaxDrawIndexedIndexValue(address()); }
     /** @return the value of the {@code maxDrawIndirectCount} field. */
-    @NativeType("uint32_t")
-    public int maxDrawIndirectCount() { return nmaxDrawIndirectCount(address()); }
+    public @NativeType("uint32_t") int maxDrawIndirectCount() { return nmaxDrawIndirectCount(address()); }
     /** @return the value of the {@code maxSamplerLodBias} field. */
     public float maxSamplerLodBias() { return nmaxSamplerLodBias(address()); }
     /** @return the value of the {@code maxSamplerAnisotropy} field. */
     public float maxSamplerAnisotropy() { return nmaxSamplerAnisotropy(address()); }
     /** @return the value of the {@code maxViewports} field. */
-    @NativeType("uint32_t")
-    public int maxViewports() { return nmaxViewports(address()); }
+    public @NativeType("uint32_t") int maxViewports() { return nmaxViewports(address()); }
     /** @return a {@link IntBuffer} view of the {@code maxViewportDimensions} field. */
-    @NativeType("uint32_t[2]")
-    public IntBuffer maxViewportDimensions() { return nmaxViewportDimensions(address()); }
+    public @NativeType("uint32_t[2]") IntBuffer maxViewportDimensions() { return nmaxViewportDimensions(address()); }
     /** @return the value at the specified index of the {@code maxViewportDimensions} field. */
-    @NativeType("uint32_t")
-    public int maxViewportDimensions(int index) { return nmaxViewportDimensions(address(), index); }
+    public @NativeType("uint32_t") int maxViewportDimensions(int index) { return nmaxViewportDimensions(address(), index); }
     /** @return a {@link FloatBuffer} view of the {@code viewportBoundsRange} field. */
-    @NativeType("float[2]")
-    public FloatBuffer viewportBoundsRange() { return nviewportBoundsRange(address()); }
+    public @NativeType("float[2]") FloatBuffer viewportBoundsRange() { return nviewportBoundsRange(address()); }
     /** @return the value at the specified index of the {@code viewportBoundsRange} field. */
     public float viewportBoundsRange(int index) { return nviewportBoundsRange(address(), index); }
     /** @return the value of the {@code viewportSubPixelBits} field. */
-    @NativeType("uint32_t")
-    public int viewportSubPixelBits() { return nviewportSubPixelBits(address()); }
+    public @NativeType("uint32_t") int viewportSubPixelBits() { return nviewportSubPixelBits(address()); }
     /** @return the value of the {@code minMemoryMapAlignment} field. */
-    @NativeType("size_t")
-    public long minMemoryMapAlignment() { return nminMemoryMapAlignment(address()); }
+    public @NativeType("size_t") long minMemoryMapAlignment() { return nminMemoryMapAlignment(address()); }
     /** @return the value of the {@code minTexelBufferOffsetAlignment} field. */
-    @NativeType("VkDeviceSize")
-    public long minTexelBufferOffsetAlignment() { return nminTexelBufferOffsetAlignment(address()); }
+    public @NativeType("VkDeviceSize") long minTexelBufferOffsetAlignment() { return nminTexelBufferOffsetAlignment(address()); }
     /** @return the value of the {@code minUniformBufferOffsetAlignment} field. */
-    @NativeType("VkDeviceSize")
-    public long minUniformBufferOffsetAlignment() { return nminUniformBufferOffsetAlignment(address()); }
+    public @NativeType("VkDeviceSize") long minUniformBufferOffsetAlignment() { return nminUniformBufferOffsetAlignment(address()); }
     /** @return the value of the {@code minStorageBufferOffsetAlignment} field. */
-    @NativeType("VkDeviceSize")
-    public long minStorageBufferOffsetAlignment() { return nminStorageBufferOffsetAlignment(address()); }
+    public @NativeType("VkDeviceSize") long minStorageBufferOffsetAlignment() { return nminStorageBufferOffsetAlignment(address()); }
     /** @return the value of the {@code minTexelOffset} field. */
-    @NativeType("int32_t")
-    public int minTexelOffset() { return nminTexelOffset(address()); }
+    public @NativeType("int32_t") int minTexelOffset() { return nminTexelOffset(address()); }
     /** @return the value of the {@code maxTexelOffset} field. */
-    @NativeType("uint32_t")
-    public int maxTexelOffset() { return nmaxTexelOffset(address()); }
+    public @NativeType("uint32_t") int maxTexelOffset() { return nmaxTexelOffset(address()); }
     /** @return the value of the {@code minTexelGatherOffset} field. */
-    @NativeType("int32_t")
-    public int minTexelGatherOffset() { return nminTexelGatherOffset(address()); }
+    public @NativeType("int32_t") int minTexelGatherOffset() { return nminTexelGatherOffset(address()); }
     /** @return the value of the {@code maxTexelGatherOffset} field. */
-    @NativeType("uint32_t")
-    public int maxTexelGatherOffset() { return nmaxTexelGatherOffset(address()); }
+    public @NativeType("uint32_t") int maxTexelGatherOffset() { return nmaxTexelGatherOffset(address()); }
     /** @return the value of the {@code minInterpolationOffset} field. */
     public float minInterpolationOffset() { return nminInterpolationOffset(address()); }
     /** @return the value of the {@code maxInterpolationOffset} field. */
     public float maxInterpolationOffset() { return nmaxInterpolationOffset(address()); }
     /** @return the value of the {@code subPixelInterpolationOffsetBits} field. */
-    @NativeType("uint32_t")
-    public int subPixelInterpolationOffsetBits() { return nsubPixelInterpolationOffsetBits(address()); }
+    public @NativeType("uint32_t") int subPixelInterpolationOffsetBits() { return nsubPixelInterpolationOffsetBits(address()); }
     /** @return the value of the {@code maxFramebufferWidth} field. */
-    @NativeType("uint32_t")
-    public int maxFramebufferWidth() { return nmaxFramebufferWidth(address()); }
+    public @NativeType("uint32_t") int maxFramebufferWidth() { return nmaxFramebufferWidth(address()); }
     /** @return the value of the {@code maxFramebufferHeight} field. */
-    @NativeType("uint32_t")
-    public int maxFramebufferHeight() { return nmaxFramebufferHeight(address()); }
+    public @NativeType("uint32_t") int maxFramebufferHeight() { return nmaxFramebufferHeight(address()); }
     /** @return the value of the {@code maxFramebufferLayers} field. */
-    @NativeType("uint32_t")
-    public int maxFramebufferLayers() { return nmaxFramebufferLayers(address()); }
+    public @NativeType("uint32_t") int maxFramebufferLayers() { return nmaxFramebufferLayers(address()); }
     /** @return the value of the {@code framebufferColorSampleCounts} field. */
-    @NativeType("VkSampleCountFlags")
-    public int framebufferColorSampleCounts() { return nframebufferColorSampleCounts(address()); }
+    public @NativeType("VkSampleCountFlags") int framebufferColorSampleCounts() { return nframebufferColorSampleCounts(address()); }
     /** @return the value of the {@code framebufferDepthSampleCounts} field. */
-    @NativeType("VkSampleCountFlags")
-    public int framebufferDepthSampleCounts() { return nframebufferDepthSampleCounts(address()); }
+    public @NativeType("VkSampleCountFlags") int framebufferDepthSampleCounts() { return nframebufferDepthSampleCounts(address()); }
     /** @return the value of the {@code framebufferStencilSampleCounts} field. */
-    @NativeType("VkSampleCountFlags")
-    public int framebufferStencilSampleCounts() { return nframebufferStencilSampleCounts(address()); }
+    public @NativeType("VkSampleCountFlags") int framebufferStencilSampleCounts() { return nframebufferStencilSampleCounts(address()); }
     /** @return the value of the {@code framebufferNoAttachmentsSampleCounts} field. */
-    @NativeType("VkSampleCountFlags")
-    public int framebufferNoAttachmentsSampleCounts() { return nframebufferNoAttachmentsSampleCounts(address()); }
+    public @NativeType("VkSampleCountFlags") int framebufferNoAttachmentsSampleCounts() { return nframebufferNoAttachmentsSampleCounts(address()); }
     /** @return the value of the {@code maxColorAttachments} field. */
-    @NativeType("uint32_t")
-    public int maxColorAttachments() { return nmaxColorAttachments(address()); }
+    public @NativeType("uint32_t") int maxColorAttachments() { return nmaxColorAttachments(address()); }
     /** @return the value of the {@code sampledImageColorSampleCounts} field. */
-    @NativeType("VkSampleCountFlags")
-    public int sampledImageColorSampleCounts() { return nsampledImageColorSampleCounts(address()); }
+    public @NativeType("VkSampleCountFlags") int sampledImageColorSampleCounts() { return nsampledImageColorSampleCounts(address()); }
     /** @return the value of the {@code sampledImageIntegerSampleCounts} field. */
-    @NativeType("VkSampleCountFlags")
-    public int sampledImageIntegerSampleCounts() { return nsampledImageIntegerSampleCounts(address()); }
+    public @NativeType("VkSampleCountFlags") int sampledImageIntegerSampleCounts() { return nsampledImageIntegerSampleCounts(address()); }
     /** @return the value of the {@code sampledImageDepthSampleCounts} field. */
-    @NativeType("VkSampleCountFlags")
-    public int sampledImageDepthSampleCounts() { return nsampledImageDepthSampleCounts(address()); }
+    public @NativeType("VkSampleCountFlags") int sampledImageDepthSampleCounts() { return nsampledImageDepthSampleCounts(address()); }
     /** @return the value of the {@code sampledImageStencilSampleCounts} field. */
-    @NativeType("VkSampleCountFlags")
-    public int sampledImageStencilSampleCounts() { return nsampledImageStencilSampleCounts(address()); }
+    public @NativeType("VkSampleCountFlags") int sampledImageStencilSampleCounts() { return nsampledImageStencilSampleCounts(address()); }
     /** @return the value of the {@code storageImageSampleCounts} field. */
-    @NativeType("VkSampleCountFlags")
-    public int storageImageSampleCounts() { return nstorageImageSampleCounts(address()); }
+    public @NativeType("VkSampleCountFlags") int storageImageSampleCounts() { return nstorageImageSampleCounts(address()); }
     /** @return the value of the {@code maxSampleMaskWords} field. */
-    @NativeType("uint32_t")
-    public int maxSampleMaskWords() { return nmaxSampleMaskWords(address()); }
+    public @NativeType("uint32_t") int maxSampleMaskWords() { return nmaxSampleMaskWords(address()); }
     /** @return the value of the {@code timestampComputeAndGraphics} field. */
-    @NativeType("VkBool32")
-    public boolean timestampComputeAndGraphics() { return ntimestampComputeAndGraphics(address()) != 0; }
+    public @NativeType("VkBool32") boolean timestampComputeAndGraphics() { return ntimestampComputeAndGraphics(address()) != 0; }
     /** @return the value of the {@code timestampPeriod} field. */
     public float timestampPeriod() { return ntimestampPeriod(address()); }
     /** @return the value of the {@code maxClipDistances} field. */
-    @NativeType("uint32_t")
-    public int maxClipDistances() { return nmaxClipDistances(address()); }
+    public @NativeType("uint32_t") int maxClipDistances() { return nmaxClipDistances(address()); }
     /** @return the value of the {@code maxCullDistances} field. */
-    @NativeType("uint32_t")
-    public int maxCullDistances() { return nmaxCullDistances(address()); }
+    public @NativeType("uint32_t") int maxCullDistances() { return nmaxCullDistances(address()); }
     /** @return the value of the {@code maxCombinedClipAndCullDistances} field. */
-    @NativeType("uint32_t")
-    public int maxCombinedClipAndCullDistances() { return nmaxCombinedClipAndCullDistances(address()); }
+    public @NativeType("uint32_t") int maxCombinedClipAndCullDistances() { return nmaxCombinedClipAndCullDistances(address()); }
     /** @return the value of the {@code discreteQueuePriorities} field. */
-    @NativeType("uint32_t")
-    public int discreteQueuePriorities() { return ndiscreteQueuePriorities(address()); }
+    public @NativeType("uint32_t") int discreteQueuePriorities() { return ndiscreteQueuePriorities(address()); }
     /** @return a {@link FloatBuffer} view of the {@code pointSizeRange} field. */
-    @NativeType("float[2]")
-    public FloatBuffer pointSizeRange() { return npointSizeRange(address()); }
+    public @NativeType("float[2]") FloatBuffer pointSizeRange() { return npointSizeRange(address()); }
     /** @return the value at the specified index of the {@code pointSizeRange} field. */
     public float pointSizeRange(int index) { return npointSizeRange(address(), index); }
     /** @return a {@link FloatBuffer} view of the {@code lineWidthRange} field. */
-    @NativeType("float[2]")
-    public FloatBuffer lineWidthRange() { return nlineWidthRange(address()); }
+    public @NativeType("float[2]") FloatBuffer lineWidthRange() { return nlineWidthRange(address()); }
     /** @return the value at the specified index of the {@code lineWidthRange} field. */
     public float lineWidthRange(int index) { return nlineWidthRange(address(), index); }
     /** @return the value of the {@code pointSizeGranularity} field. */
@@ -797,20 +701,15 @@ public class VkPhysicalDeviceLimits extends Struct<VkPhysicalDeviceLimits> {
     /** @return the value of the {@code lineWidthGranularity} field. */
     public float lineWidthGranularity() { return nlineWidthGranularity(address()); }
     /** @return the value of the {@code strictLines} field. */
-    @NativeType("VkBool32")
-    public boolean strictLines() { return nstrictLines(address()) != 0; }
+    public @NativeType("VkBool32") boolean strictLines() { return nstrictLines(address()) != 0; }
     /** @return the value of the {@code standardSampleLocations} field. */
-    @NativeType("VkBool32")
-    public boolean standardSampleLocations() { return nstandardSampleLocations(address()) != 0; }
+    public @NativeType("VkBool32") boolean standardSampleLocations() { return nstandardSampleLocations(address()) != 0; }
     /** @return the value of the {@code optimalBufferCopyOffsetAlignment} field. */
-    @NativeType("VkDeviceSize")
-    public long optimalBufferCopyOffsetAlignment() { return noptimalBufferCopyOffsetAlignment(address()); }
+    public @NativeType("VkDeviceSize") long optimalBufferCopyOffsetAlignment() { return noptimalBufferCopyOffsetAlignment(address()); }
     /** @return the value of the {@code optimalBufferCopyRowPitchAlignment} field. */
-    @NativeType("VkDeviceSize")
-    public long optimalBufferCopyRowPitchAlignment() { return noptimalBufferCopyRowPitchAlignment(address()); }
+    public @NativeType("VkDeviceSize") long optimalBufferCopyRowPitchAlignment() { return noptimalBufferCopyRowPitchAlignment(address()); }
     /** @return the value of the {@code nonCoherentAtomSize} field. */
-    @NativeType("VkDeviceSize")
-    public long nonCoherentAtomSize() { return nnonCoherentAtomSize(address()); }
+    public @NativeType("VkDeviceSize") long nonCoherentAtomSize() { return nnonCoherentAtomSize(address()); }
 
     // -----------------------------------
 
@@ -841,241 +740,229 @@ public class VkPhysicalDeviceLimits extends Struct<VkPhysicalDeviceLimits> {
 
     // -----------------------------------
 
-    /** Unsafe version of {@link #maxImageDimension1D}. */
+    /** Unsafe version of {@link #maxImageDimension1D() maxImageDimension1D}. */
     public static int nmaxImageDimension1D(long struct) { return memGetInt(struct + VkPhysicalDeviceLimits.MAXIMAGEDIMENSION1D); }
-    /** Unsafe version of {@link #maxImageDimension2D}. */
+    /** Unsafe version of {@link #maxImageDimension2D() maxImageDimension2D}. */
     public static int nmaxImageDimension2D(long struct) { return memGetInt(struct + VkPhysicalDeviceLimits.MAXIMAGEDIMENSION2D); }
-    /** Unsafe version of {@link #maxImageDimension3D}. */
+    /** Unsafe version of {@link #maxImageDimension3D() maxImageDimension3D}. */
     public static int nmaxImageDimension3D(long struct) { return memGetInt(struct + VkPhysicalDeviceLimits.MAXIMAGEDIMENSION3D); }
-    /** Unsafe version of {@link #maxImageDimensionCube}. */
+    /** Unsafe version of {@link #maxImageDimensionCube() maxImageDimensionCube}. */
     public static int nmaxImageDimensionCube(long struct) { return memGetInt(struct + VkPhysicalDeviceLimits.MAXIMAGEDIMENSIONCUBE); }
-    /** Unsafe version of {@link #maxImageArrayLayers}. */
+    /** Unsafe version of {@link #maxImageArrayLayers() maxImageArrayLayers}. */
     public static int nmaxImageArrayLayers(long struct) { return memGetInt(struct + VkPhysicalDeviceLimits.MAXIMAGEARRAYLAYERS); }
-    /** Unsafe version of {@link #maxTexelBufferElements}. */
+    /** Unsafe version of {@link #maxTexelBufferElements() maxTexelBufferElements}. */
     public static int nmaxTexelBufferElements(long struct) { return memGetInt(struct + VkPhysicalDeviceLimits.MAXTEXELBUFFERELEMENTS); }
-    /** Unsafe version of {@link #maxUniformBufferRange}. */
+    /** Unsafe version of {@link #maxUniformBufferRange() maxUniformBufferRange}. */
     public static int nmaxUniformBufferRange(long struct) { return memGetInt(struct + VkPhysicalDeviceLimits.MAXUNIFORMBUFFERRANGE); }
-    /** Unsafe version of {@link #maxStorageBufferRange}. */
+    /** Unsafe version of {@link #maxStorageBufferRange() maxStorageBufferRange}. */
     public static int nmaxStorageBufferRange(long struct) { return memGetInt(struct + VkPhysicalDeviceLimits.MAXSTORAGEBUFFERRANGE); }
-    /** Unsafe version of {@link #maxPushConstantsSize}. */
+    /** Unsafe version of {@link #maxPushConstantsSize() maxPushConstantsSize}. */
     public static int nmaxPushConstantsSize(long struct) { return memGetInt(struct + VkPhysicalDeviceLimits.MAXPUSHCONSTANTSSIZE); }
-    /** Unsafe version of {@link #maxMemoryAllocationCount}. */
+    /** Unsafe version of {@link #maxMemoryAllocationCount() maxMemoryAllocationCount}. */
     public static int nmaxMemoryAllocationCount(long struct) { return memGetInt(struct + VkPhysicalDeviceLimits.MAXMEMORYALLOCATIONCOUNT); }
-    /** Unsafe version of {@link #maxSamplerAllocationCount}. */
+    /** Unsafe version of {@link #maxSamplerAllocationCount() maxSamplerAllocationCount}. */
     public static int nmaxSamplerAllocationCount(long struct) { return memGetInt(struct + VkPhysicalDeviceLimits.MAXSAMPLERALLOCATIONCOUNT); }
-    /** Unsafe version of {@link #bufferImageGranularity}. */
+    /** Unsafe version of {@link #bufferImageGranularity() bufferImageGranularity}. */
     public static long nbufferImageGranularity(long struct) { return memGetLong(struct + VkPhysicalDeviceLimits.BUFFERIMAGEGRANULARITY); }
-    /** Unsafe version of {@link #sparseAddressSpaceSize}. */
+    /** Unsafe version of {@link #sparseAddressSpaceSize() sparseAddressSpaceSize}. */
     public static long nsparseAddressSpaceSize(long struct) { return memGetLong(struct + VkPhysicalDeviceLimits.SPARSEADDRESSSPACESIZE); }
-    /** Unsafe version of {@link #maxBoundDescriptorSets}. */
+    /** Unsafe version of {@link #maxBoundDescriptorSets() maxBoundDescriptorSets}. */
     public static int nmaxBoundDescriptorSets(long struct) { return memGetInt(struct + VkPhysicalDeviceLimits.MAXBOUNDDESCRIPTORSETS); }
-    /** Unsafe version of {@link #maxPerStageDescriptorSamplers}. */
+    /** Unsafe version of {@link #maxPerStageDescriptorSamplers() maxPerStageDescriptorSamplers}. */
     public static int nmaxPerStageDescriptorSamplers(long struct) { return memGetInt(struct + VkPhysicalDeviceLimits.MAXPERSTAGEDESCRIPTORSAMPLERS); }
-    /** Unsafe version of {@link #maxPerStageDescriptorUniformBuffers}. */
+    /** Unsafe version of {@link #maxPerStageDescriptorUniformBuffers() maxPerStageDescriptorUniformBuffers}. */
     public static int nmaxPerStageDescriptorUniformBuffers(long struct) { return memGetInt(struct + VkPhysicalDeviceLimits.MAXPERSTAGEDESCRIPTORUNIFORMBUFFERS); }
-    /** Unsafe version of {@link #maxPerStageDescriptorStorageBuffers}. */
+    /** Unsafe version of {@link #maxPerStageDescriptorStorageBuffers() maxPerStageDescriptorStorageBuffers}. */
     public static int nmaxPerStageDescriptorStorageBuffers(long struct) { return memGetInt(struct + VkPhysicalDeviceLimits.MAXPERSTAGEDESCRIPTORSTORAGEBUFFERS); }
-    /** Unsafe version of {@link #maxPerStageDescriptorSampledImages}. */
+    /** Unsafe version of {@link #maxPerStageDescriptorSampledImages() maxPerStageDescriptorSampledImages}. */
     public static int nmaxPerStageDescriptorSampledImages(long struct) { return memGetInt(struct + VkPhysicalDeviceLimits.MAXPERSTAGEDESCRIPTORSAMPLEDIMAGES); }
-    /** Unsafe version of {@link #maxPerStageDescriptorStorageImages}. */
+    /** Unsafe version of {@link #maxPerStageDescriptorStorageImages() maxPerStageDescriptorStorageImages}. */
     public static int nmaxPerStageDescriptorStorageImages(long struct) { return memGetInt(struct + VkPhysicalDeviceLimits.MAXPERSTAGEDESCRIPTORSTORAGEIMAGES); }
-    /** Unsafe version of {@link #maxPerStageDescriptorInputAttachments}. */
+    /** Unsafe version of {@link #maxPerStageDescriptorInputAttachments() maxPerStageDescriptorInputAttachments}. */
     public static int nmaxPerStageDescriptorInputAttachments(long struct) { return memGetInt(struct + VkPhysicalDeviceLimits.MAXPERSTAGEDESCRIPTORINPUTATTACHMENTS); }
-    /** Unsafe version of {@link #maxPerStageResources}. */
+    /** Unsafe version of {@link #maxPerStageResources() maxPerStageResources}. */
     public static int nmaxPerStageResources(long struct) { return memGetInt(struct + VkPhysicalDeviceLimits.MAXPERSTAGERESOURCES); }
-    /** Unsafe version of {@link #maxDescriptorSetSamplers}. */
+    /** Unsafe version of {@link #maxDescriptorSetSamplers() maxDescriptorSetSamplers}. */
     public static int nmaxDescriptorSetSamplers(long struct) { return memGetInt(struct + VkPhysicalDeviceLimits.MAXDESCRIPTORSETSAMPLERS); }
-    /** Unsafe version of {@link #maxDescriptorSetUniformBuffers}. */
+    /** Unsafe version of {@link #maxDescriptorSetUniformBuffers() maxDescriptorSetUniformBuffers}. */
     public static int nmaxDescriptorSetUniformBuffers(long struct) { return memGetInt(struct + VkPhysicalDeviceLimits.MAXDESCRIPTORSETUNIFORMBUFFERS); }
-    /** Unsafe version of {@link #maxDescriptorSetUniformBuffersDynamic}. */
+    /** Unsafe version of {@link #maxDescriptorSetUniformBuffersDynamic() maxDescriptorSetUniformBuffersDynamic}. */
     public static int nmaxDescriptorSetUniformBuffersDynamic(long struct) { return memGetInt(struct + VkPhysicalDeviceLimits.MAXDESCRIPTORSETUNIFORMBUFFERSDYNAMIC); }
-    /** Unsafe version of {@link #maxDescriptorSetStorageBuffers}. */
+    /** Unsafe version of {@link #maxDescriptorSetStorageBuffers() maxDescriptorSetStorageBuffers}. */
     public static int nmaxDescriptorSetStorageBuffers(long struct) { return memGetInt(struct + VkPhysicalDeviceLimits.MAXDESCRIPTORSETSTORAGEBUFFERS); }
-    /** Unsafe version of {@link #maxDescriptorSetStorageBuffersDynamic}. */
+    /** Unsafe version of {@link #maxDescriptorSetStorageBuffersDynamic() maxDescriptorSetStorageBuffersDynamic}. */
     public static int nmaxDescriptorSetStorageBuffersDynamic(long struct) { return memGetInt(struct + VkPhysicalDeviceLimits.MAXDESCRIPTORSETSTORAGEBUFFERSDYNAMIC); }
-    /** Unsafe version of {@link #maxDescriptorSetSampledImages}. */
+    /** Unsafe version of {@link #maxDescriptorSetSampledImages() maxDescriptorSetSampledImages}. */
     public static int nmaxDescriptorSetSampledImages(long struct) { return memGetInt(struct + VkPhysicalDeviceLimits.MAXDESCRIPTORSETSAMPLEDIMAGES); }
-    /** Unsafe version of {@link #maxDescriptorSetStorageImages}. */
+    /** Unsafe version of {@link #maxDescriptorSetStorageImages() maxDescriptorSetStorageImages}. */
     public static int nmaxDescriptorSetStorageImages(long struct) { return memGetInt(struct + VkPhysicalDeviceLimits.MAXDESCRIPTORSETSTORAGEIMAGES); }
-    /** Unsafe version of {@link #maxDescriptorSetInputAttachments}. */
+    /** Unsafe version of {@link #maxDescriptorSetInputAttachments() maxDescriptorSetInputAttachments}. */
     public static int nmaxDescriptorSetInputAttachments(long struct) { return memGetInt(struct + VkPhysicalDeviceLimits.MAXDESCRIPTORSETINPUTATTACHMENTS); }
-    /** Unsafe version of {@link #maxVertexInputAttributes}. */
+    /** Unsafe version of {@link #maxVertexInputAttributes() maxVertexInputAttributes}. */
     public static int nmaxVertexInputAttributes(long struct) { return memGetInt(struct + VkPhysicalDeviceLimits.MAXVERTEXINPUTATTRIBUTES); }
-    /** Unsafe version of {@link #maxVertexInputBindings}. */
+    /** Unsafe version of {@link #maxVertexInputBindings() maxVertexInputBindings}. */
     public static int nmaxVertexInputBindings(long struct) { return memGetInt(struct + VkPhysicalDeviceLimits.MAXVERTEXINPUTBINDINGS); }
-    /** Unsafe version of {@link #maxVertexInputAttributeOffset}. */
+    /** Unsafe version of {@link #maxVertexInputAttributeOffset() maxVertexInputAttributeOffset}. */
     public static int nmaxVertexInputAttributeOffset(long struct) { return memGetInt(struct + VkPhysicalDeviceLimits.MAXVERTEXINPUTATTRIBUTEOFFSET); }
-    /** Unsafe version of {@link #maxVertexInputBindingStride}. */
+    /** Unsafe version of {@link #maxVertexInputBindingStride() maxVertexInputBindingStride}. */
     public static int nmaxVertexInputBindingStride(long struct) { return memGetInt(struct + VkPhysicalDeviceLimits.MAXVERTEXINPUTBINDINGSTRIDE); }
-    /** Unsafe version of {@link #maxVertexOutputComponents}. */
+    /** Unsafe version of {@link #maxVertexOutputComponents() maxVertexOutputComponents}. */
     public static int nmaxVertexOutputComponents(long struct) { return memGetInt(struct + VkPhysicalDeviceLimits.MAXVERTEXOUTPUTCOMPONENTS); }
-    /** Unsafe version of {@link #maxTessellationGenerationLevel}. */
+    /** Unsafe version of {@link #maxTessellationGenerationLevel() maxTessellationGenerationLevel}. */
     public static int nmaxTessellationGenerationLevel(long struct) { return memGetInt(struct + VkPhysicalDeviceLimits.MAXTESSELLATIONGENERATIONLEVEL); }
-    /** Unsafe version of {@link #maxTessellationPatchSize}. */
+    /** Unsafe version of {@link #maxTessellationPatchSize() maxTessellationPatchSize}. */
     public static int nmaxTessellationPatchSize(long struct) { return memGetInt(struct + VkPhysicalDeviceLimits.MAXTESSELLATIONPATCHSIZE); }
-    /** Unsafe version of {@link #maxTessellationControlPerVertexInputComponents}. */
+    /** Unsafe version of {@link #maxTessellationControlPerVertexInputComponents() maxTessellationControlPerVertexInputComponents}. */
     public static int nmaxTessellationControlPerVertexInputComponents(long struct) { return memGetInt(struct + VkPhysicalDeviceLimits.MAXTESSELLATIONCONTROLPERVERTEXINPUTCOMPONENTS); }
-    /** Unsafe version of {@link #maxTessellationControlPerVertexOutputComponents}. */
+    /** Unsafe version of {@link #maxTessellationControlPerVertexOutputComponents() maxTessellationControlPerVertexOutputComponents}. */
     public static int nmaxTessellationControlPerVertexOutputComponents(long struct) { return memGetInt(struct + VkPhysicalDeviceLimits.MAXTESSELLATIONCONTROLPERVERTEXOUTPUTCOMPONENTS); }
-    /** Unsafe version of {@link #maxTessellationControlPerPatchOutputComponents}. */
+    /** Unsafe version of {@link #maxTessellationControlPerPatchOutputComponents() maxTessellationControlPerPatchOutputComponents}. */
     public static int nmaxTessellationControlPerPatchOutputComponents(long struct) { return memGetInt(struct + VkPhysicalDeviceLimits.MAXTESSELLATIONCONTROLPERPATCHOUTPUTCOMPONENTS); }
-    /** Unsafe version of {@link #maxTessellationControlTotalOutputComponents}. */
+    /** Unsafe version of {@link #maxTessellationControlTotalOutputComponents() maxTessellationControlTotalOutputComponents}. */
     public static int nmaxTessellationControlTotalOutputComponents(long struct) { return memGetInt(struct + VkPhysicalDeviceLimits.MAXTESSELLATIONCONTROLTOTALOUTPUTCOMPONENTS); }
-    /** Unsafe version of {@link #maxTessellationEvaluationInputComponents}. */
+    /** Unsafe version of {@link #maxTessellationEvaluationInputComponents() maxTessellationEvaluationInputComponents}. */
     public static int nmaxTessellationEvaluationInputComponents(long struct) { return memGetInt(struct + VkPhysicalDeviceLimits.MAXTESSELLATIONEVALUATIONINPUTCOMPONENTS); }
-    /** Unsafe version of {@link #maxTessellationEvaluationOutputComponents}. */
+    /** Unsafe version of {@link #maxTessellationEvaluationOutputComponents() maxTessellationEvaluationOutputComponents}. */
     public static int nmaxTessellationEvaluationOutputComponents(long struct) { return memGetInt(struct + VkPhysicalDeviceLimits.MAXTESSELLATIONEVALUATIONOUTPUTCOMPONENTS); }
-    /** Unsafe version of {@link #maxGeometryShaderInvocations}. */
+    /** Unsafe version of {@link #maxGeometryShaderInvocations() maxGeometryShaderInvocations}. */
     public static int nmaxGeometryShaderInvocations(long struct) { return memGetInt(struct + VkPhysicalDeviceLimits.MAXGEOMETRYSHADERINVOCATIONS); }
-    /** Unsafe version of {@link #maxGeometryInputComponents}. */
+    /** Unsafe version of {@link #maxGeometryInputComponents() maxGeometryInputComponents}. */
     public static int nmaxGeometryInputComponents(long struct) { return memGetInt(struct + VkPhysicalDeviceLimits.MAXGEOMETRYINPUTCOMPONENTS); }
-    /** Unsafe version of {@link #maxGeometryOutputComponents}. */
+    /** Unsafe version of {@link #maxGeometryOutputComponents() maxGeometryOutputComponents}. */
     public static int nmaxGeometryOutputComponents(long struct) { return memGetInt(struct + VkPhysicalDeviceLimits.MAXGEOMETRYOUTPUTCOMPONENTS); }
-    /** Unsafe version of {@link #maxGeometryOutputVertices}. */
+    /** Unsafe version of {@link #maxGeometryOutputVertices() maxGeometryOutputVertices}. */
     public static int nmaxGeometryOutputVertices(long struct) { return memGetInt(struct + VkPhysicalDeviceLimits.MAXGEOMETRYOUTPUTVERTICES); }
-    /** Unsafe version of {@link #maxGeometryTotalOutputComponents}. */
+    /** Unsafe version of {@link #maxGeometryTotalOutputComponents() maxGeometryTotalOutputComponents}. */
     public static int nmaxGeometryTotalOutputComponents(long struct) { return memGetInt(struct + VkPhysicalDeviceLimits.MAXGEOMETRYTOTALOUTPUTCOMPONENTS); }
-    /** Unsafe version of {@link #maxFragmentInputComponents}. */
+    /** Unsafe version of {@link #maxFragmentInputComponents() maxFragmentInputComponents}. */
     public static int nmaxFragmentInputComponents(long struct) { return memGetInt(struct + VkPhysicalDeviceLimits.MAXFRAGMENTINPUTCOMPONENTS); }
-    /** Unsafe version of {@link #maxFragmentOutputAttachments}. */
+    /** Unsafe version of {@link #maxFragmentOutputAttachments() maxFragmentOutputAttachments}. */
     public static int nmaxFragmentOutputAttachments(long struct) { return memGetInt(struct + VkPhysicalDeviceLimits.MAXFRAGMENTOUTPUTATTACHMENTS); }
-    /** Unsafe version of {@link #maxFragmentDualSrcAttachments}. */
+    /** Unsafe version of {@link #maxFragmentDualSrcAttachments() maxFragmentDualSrcAttachments}. */
     public static int nmaxFragmentDualSrcAttachments(long struct) { return memGetInt(struct + VkPhysicalDeviceLimits.MAXFRAGMENTDUALSRCATTACHMENTS); }
-    /** Unsafe version of {@link #maxFragmentCombinedOutputResources}. */
+    /** Unsafe version of {@link #maxFragmentCombinedOutputResources() maxFragmentCombinedOutputResources}. */
     public static int nmaxFragmentCombinedOutputResources(long struct) { return memGetInt(struct + VkPhysicalDeviceLimits.MAXFRAGMENTCOMBINEDOUTPUTRESOURCES); }
-    /** Unsafe version of {@link #maxComputeSharedMemorySize}. */
+    /** Unsafe version of {@link #maxComputeSharedMemorySize() maxComputeSharedMemorySize}. */
     public static int nmaxComputeSharedMemorySize(long struct) { return memGetInt(struct + VkPhysicalDeviceLimits.MAXCOMPUTESHAREDMEMORYSIZE); }
-    /** Unsafe version of {@link #maxComputeWorkGroupCount}. */
+    /** Unsafe version of {@link #maxComputeWorkGroupCount() maxComputeWorkGroupCount}. */
     public static IntBuffer nmaxComputeWorkGroupCount(long struct) { return memIntBuffer(struct + VkPhysicalDeviceLimits.MAXCOMPUTEWORKGROUPCOUNT, 3); }
     /** Unsafe version of {@link #maxComputeWorkGroupCount(int) maxComputeWorkGroupCount}. */
-    public static int nmaxComputeWorkGroupCount(long struct, int index) {
-        return memGetInt(struct + VkPhysicalDeviceLimits.MAXCOMPUTEWORKGROUPCOUNT + check(index, 3) * 4);
-    }
-    /** Unsafe version of {@link #maxComputeWorkGroupInvocations}. */
+    public static int nmaxComputeWorkGroupCount(long struct, int index) { return memGetInt(struct + VkPhysicalDeviceLimits.MAXCOMPUTEWORKGROUPCOUNT + check(index, 3) * 4); }
+    /** Unsafe version of {@link #maxComputeWorkGroupInvocations() maxComputeWorkGroupInvocations}. */
     public static int nmaxComputeWorkGroupInvocations(long struct) { return memGetInt(struct + VkPhysicalDeviceLimits.MAXCOMPUTEWORKGROUPINVOCATIONS); }
-    /** Unsafe version of {@link #maxComputeWorkGroupSize}. */
+    /** Unsafe version of {@link #maxComputeWorkGroupSize() maxComputeWorkGroupSize}. */
     public static IntBuffer nmaxComputeWorkGroupSize(long struct) { return memIntBuffer(struct + VkPhysicalDeviceLimits.MAXCOMPUTEWORKGROUPSIZE, 3); }
     /** Unsafe version of {@link #maxComputeWorkGroupSize(int) maxComputeWorkGroupSize}. */
-    public static int nmaxComputeWorkGroupSize(long struct, int index) {
-        return memGetInt(struct + VkPhysicalDeviceLimits.MAXCOMPUTEWORKGROUPSIZE + check(index, 3) * 4);
-    }
-    /** Unsafe version of {@link #subPixelPrecisionBits}. */
+    public static int nmaxComputeWorkGroupSize(long struct, int index) { return memGetInt(struct + VkPhysicalDeviceLimits.MAXCOMPUTEWORKGROUPSIZE + check(index, 3) * 4); }
+    /** Unsafe version of {@link #subPixelPrecisionBits() subPixelPrecisionBits}. */
     public static int nsubPixelPrecisionBits(long struct) { return memGetInt(struct + VkPhysicalDeviceLimits.SUBPIXELPRECISIONBITS); }
-    /** Unsafe version of {@link #subTexelPrecisionBits}. */
+    /** Unsafe version of {@link #subTexelPrecisionBits() subTexelPrecisionBits}. */
     public static int nsubTexelPrecisionBits(long struct) { return memGetInt(struct + VkPhysicalDeviceLimits.SUBTEXELPRECISIONBITS); }
-    /** Unsafe version of {@link #mipmapPrecisionBits}. */
+    /** Unsafe version of {@link #mipmapPrecisionBits() mipmapPrecisionBits}. */
     public static int nmipmapPrecisionBits(long struct) { return memGetInt(struct + VkPhysicalDeviceLimits.MIPMAPPRECISIONBITS); }
-    /** Unsafe version of {@link #maxDrawIndexedIndexValue}. */
+    /** Unsafe version of {@link #maxDrawIndexedIndexValue() maxDrawIndexedIndexValue}. */
     public static int nmaxDrawIndexedIndexValue(long struct) { return memGetInt(struct + VkPhysicalDeviceLimits.MAXDRAWINDEXEDINDEXVALUE); }
-    /** Unsafe version of {@link #maxDrawIndirectCount}. */
+    /** Unsafe version of {@link #maxDrawIndirectCount() maxDrawIndirectCount}. */
     public static int nmaxDrawIndirectCount(long struct) { return memGetInt(struct + VkPhysicalDeviceLimits.MAXDRAWINDIRECTCOUNT); }
-    /** Unsafe version of {@link #maxSamplerLodBias}. */
+    /** Unsafe version of {@link #maxSamplerLodBias() maxSamplerLodBias}. */
     public static float nmaxSamplerLodBias(long struct) { return memGetFloat(struct + VkPhysicalDeviceLimits.MAXSAMPLERLODBIAS); }
-    /** Unsafe version of {@link #maxSamplerAnisotropy}. */
+    /** Unsafe version of {@link #maxSamplerAnisotropy() maxSamplerAnisotropy}. */
     public static float nmaxSamplerAnisotropy(long struct) { return memGetFloat(struct + VkPhysicalDeviceLimits.MAXSAMPLERANISOTROPY); }
-    /** Unsafe version of {@link #maxViewports}. */
+    /** Unsafe version of {@link #maxViewports() maxViewports}. */
     public static int nmaxViewports(long struct) { return memGetInt(struct + VkPhysicalDeviceLimits.MAXVIEWPORTS); }
-    /** Unsafe version of {@link #maxViewportDimensions}. */
+    /** Unsafe version of {@link #maxViewportDimensions() maxViewportDimensions}. */
     public static IntBuffer nmaxViewportDimensions(long struct) { return memIntBuffer(struct + VkPhysicalDeviceLimits.MAXVIEWPORTDIMENSIONS, 2); }
     /** Unsafe version of {@link #maxViewportDimensions(int) maxViewportDimensions}. */
-    public static int nmaxViewportDimensions(long struct, int index) {
-        return memGetInt(struct + VkPhysicalDeviceLimits.MAXVIEWPORTDIMENSIONS + check(index, 2) * 4);
-    }
-    /** Unsafe version of {@link #viewportBoundsRange}. */
+    public static int nmaxViewportDimensions(long struct, int index) { return memGetInt(struct + VkPhysicalDeviceLimits.MAXVIEWPORTDIMENSIONS + check(index, 2) * 4); }
+    /** Unsafe version of {@link #viewportBoundsRange() viewportBoundsRange}. */
     public static FloatBuffer nviewportBoundsRange(long struct) { return memFloatBuffer(struct + VkPhysicalDeviceLimits.VIEWPORTBOUNDSRANGE, 2); }
     /** Unsafe version of {@link #viewportBoundsRange(int) viewportBoundsRange}. */
-    public static float nviewportBoundsRange(long struct, int index) {
-        return memGetFloat(struct + VkPhysicalDeviceLimits.VIEWPORTBOUNDSRANGE + check(index, 2) * 4);
-    }
-    /** Unsafe version of {@link #viewportSubPixelBits}. */
+    public static float nviewportBoundsRange(long struct, int index) { return memGetFloat(struct + VkPhysicalDeviceLimits.VIEWPORTBOUNDSRANGE + check(index, 2) * 4); }
+    /** Unsafe version of {@link #viewportSubPixelBits() viewportSubPixelBits}. */
     public static int nviewportSubPixelBits(long struct) { return memGetInt(struct + VkPhysicalDeviceLimits.VIEWPORTSUBPIXELBITS); }
-    /** Unsafe version of {@link #minMemoryMapAlignment}. */
+    /** Unsafe version of {@link #minMemoryMapAlignment() minMemoryMapAlignment}. */
     public static long nminMemoryMapAlignment(long struct) { return memGetAddress(struct + VkPhysicalDeviceLimits.MINMEMORYMAPALIGNMENT); }
-    /** Unsafe version of {@link #minTexelBufferOffsetAlignment}. */
+    /** Unsafe version of {@link #minTexelBufferOffsetAlignment() minTexelBufferOffsetAlignment}. */
     public static long nminTexelBufferOffsetAlignment(long struct) { return memGetLong(struct + VkPhysicalDeviceLimits.MINTEXELBUFFEROFFSETALIGNMENT); }
-    /** Unsafe version of {@link #minUniformBufferOffsetAlignment}. */
+    /** Unsafe version of {@link #minUniformBufferOffsetAlignment() minUniformBufferOffsetAlignment}. */
     public static long nminUniformBufferOffsetAlignment(long struct) { return memGetLong(struct + VkPhysicalDeviceLimits.MINUNIFORMBUFFEROFFSETALIGNMENT); }
-    /** Unsafe version of {@link #minStorageBufferOffsetAlignment}. */
+    /** Unsafe version of {@link #minStorageBufferOffsetAlignment() minStorageBufferOffsetAlignment}. */
     public static long nminStorageBufferOffsetAlignment(long struct) { return memGetLong(struct + VkPhysicalDeviceLimits.MINSTORAGEBUFFEROFFSETALIGNMENT); }
-    /** Unsafe version of {@link #minTexelOffset}. */
+    /** Unsafe version of {@link #minTexelOffset() minTexelOffset}. */
     public static int nminTexelOffset(long struct) { return memGetInt(struct + VkPhysicalDeviceLimits.MINTEXELOFFSET); }
-    /** Unsafe version of {@link #maxTexelOffset}. */
+    /** Unsafe version of {@link #maxTexelOffset() maxTexelOffset}. */
     public static int nmaxTexelOffset(long struct) { return memGetInt(struct + VkPhysicalDeviceLimits.MAXTEXELOFFSET); }
-    /** Unsafe version of {@link #minTexelGatherOffset}. */
+    /** Unsafe version of {@link #minTexelGatherOffset() minTexelGatherOffset}. */
     public static int nminTexelGatherOffset(long struct) { return memGetInt(struct + VkPhysicalDeviceLimits.MINTEXELGATHEROFFSET); }
-    /** Unsafe version of {@link #maxTexelGatherOffset}. */
+    /** Unsafe version of {@link #maxTexelGatherOffset() maxTexelGatherOffset}. */
     public static int nmaxTexelGatherOffset(long struct) { return memGetInt(struct + VkPhysicalDeviceLimits.MAXTEXELGATHEROFFSET); }
-    /** Unsafe version of {@link #minInterpolationOffset}. */
+    /** Unsafe version of {@link #minInterpolationOffset() minInterpolationOffset}. */
     public static float nminInterpolationOffset(long struct) { return memGetFloat(struct + VkPhysicalDeviceLimits.MININTERPOLATIONOFFSET); }
-    /** Unsafe version of {@link #maxInterpolationOffset}. */
+    /** Unsafe version of {@link #maxInterpolationOffset() maxInterpolationOffset}. */
     public static float nmaxInterpolationOffset(long struct) { return memGetFloat(struct + VkPhysicalDeviceLimits.MAXINTERPOLATIONOFFSET); }
-    /** Unsafe version of {@link #subPixelInterpolationOffsetBits}. */
+    /** Unsafe version of {@link #subPixelInterpolationOffsetBits() subPixelInterpolationOffsetBits}. */
     public static int nsubPixelInterpolationOffsetBits(long struct) { return memGetInt(struct + VkPhysicalDeviceLimits.SUBPIXELINTERPOLATIONOFFSETBITS); }
-    /** Unsafe version of {@link #maxFramebufferWidth}. */
+    /** Unsafe version of {@link #maxFramebufferWidth() maxFramebufferWidth}. */
     public static int nmaxFramebufferWidth(long struct) { return memGetInt(struct + VkPhysicalDeviceLimits.MAXFRAMEBUFFERWIDTH); }
-    /** Unsafe version of {@link #maxFramebufferHeight}. */
+    /** Unsafe version of {@link #maxFramebufferHeight() maxFramebufferHeight}. */
     public static int nmaxFramebufferHeight(long struct) { return memGetInt(struct + VkPhysicalDeviceLimits.MAXFRAMEBUFFERHEIGHT); }
-    /** Unsafe version of {@link #maxFramebufferLayers}. */
+    /** Unsafe version of {@link #maxFramebufferLayers() maxFramebufferLayers}. */
     public static int nmaxFramebufferLayers(long struct) { return memGetInt(struct + VkPhysicalDeviceLimits.MAXFRAMEBUFFERLAYERS); }
-    /** Unsafe version of {@link #framebufferColorSampleCounts}. */
+    /** Unsafe version of {@link #framebufferColorSampleCounts() framebufferColorSampleCounts}. */
     public static int nframebufferColorSampleCounts(long struct) { return memGetInt(struct + VkPhysicalDeviceLimits.FRAMEBUFFERCOLORSAMPLECOUNTS); }
-    /** Unsafe version of {@link #framebufferDepthSampleCounts}. */
+    /** Unsafe version of {@link #framebufferDepthSampleCounts() framebufferDepthSampleCounts}. */
     public static int nframebufferDepthSampleCounts(long struct) { return memGetInt(struct + VkPhysicalDeviceLimits.FRAMEBUFFERDEPTHSAMPLECOUNTS); }
-    /** Unsafe version of {@link #framebufferStencilSampleCounts}. */
+    /** Unsafe version of {@link #framebufferStencilSampleCounts() framebufferStencilSampleCounts}. */
     public static int nframebufferStencilSampleCounts(long struct) { return memGetInt(struct + VkPhysicalDeviceLimits.FRAMEBUFFERSTENCILSAMPLECOUNTS); }
-    /** Unsafe version of {@link #framebufferNoAttachmentsSampleCounts}. */
+    /** Unsafe version of {@link #framebufferNoAttachmentsSampleCounts() framebufferNoAttachmentsSampleCounts}. */
     public static int nframebufferNoAttachmentsSampleCounts(long struct) { return memGetInt(struct + VkPhysicalDeviceLimits.FRAMEBUFFERNOATTACHMENTSSAMPLECOUNTS); }
-    /** Unsafe version of {@link #maxColorAttachments}. */
+    /** Unsafe version of {@link #maxColorAttachments() maxColorAttachments}. */
     public static int nmaxColorAttachments(long struct) { return memGetInt(struct + VkPhysicalDeviceLimits.MAXCOLORATTACHMENTS); }
-    /** Unsafe version of {@link #sampledImageColorSampleCounts}. */
+    /** Unsafe version of {@link #sampledImageColorSampleCounts() sampledImageColorSampleCounts}. */
     public static int nsampledImageColorSampleCounts(long struct) { return memGetInt(struct + VkPhysicalDeviceLimits.SAMPLEDIMAGECOLORSAMPLECOUNTS); }
-    /** Unsafe version of {@link #sampledImageIntegerSampleCounts}. */
+    /** Unsafe version of {@link #sampledImageIntegerSampleCounts() sampledImageIntegerSampleCounts}. */
     public static int nsampledImageIntegerSampleCounts(long struct) { return memGetInt(struct + VkPhysicalDeviceLimits.SAMPLEDIMAGEINTEGERSAMPLECOUNTS); }
-    /** Unsafe version of {@link #sampledImageDepthSampleCounts}. */
+    /** Unsafe version of {@link #sampledImageDepthSampleCounts() sampledImageDepthSampleCounts}. */
     public static int nsampledImageDepthSampleCounts(long struct) { return memGetInt(struct + VkPhysicalDeviceLimits.SAMPLEDIMAGEDEPTHSAMPLECOUNTS); }
-    /** Unsafe version of {@link #sampledImageStencilSampleCounts}. */
+    /** Unsafe version of {@link #sampledImageStencilSampleCounts() sampledImageStencilSampleCounts}. */
     public static int nsampledImageStencilSampleCounts(long struct) { return memGetInt(struct + VkPhysicalDeviceLimits.SAMPLEDIMAGESTENCILSAMPLECOUNTS); }
-    /** Unsafe version of {@link #storageImageSampleCounts}. */
+    /** Unsafe version of {@link #storageImageSampleCounts() storageImageSampleCounts}. */
     public static int nstorageImageSampleCounts(long struct) { return memGetInt(struct + VkPhysicalDeviceLimits.STORAGEIMAGESAMPLECOUNTS); }
-    /** Unsafe version of {@link #maxSampleMaskWords}. */
+    /** Unsafe version of {@link #maxSampleMaskWords() maxSampleMaskWords}. */
     public static int nmaxSampleMaskWords(long struct) { return memGetInt(struct + VkPhysicalDeviceLimits.MAXSAMPLEMASKWORDS); }
-    /** Unsafe version of {@link #timestampComputeAndGraphics}. */
+    /** Unsafe version of {@link #timestampComputeAndGraphics() timestampComputeAndGraphics}. */
     public static int ntimestampComputeAndGraphics(long struct) { return memGetInt(struct + VkPhysicalDeviceLimits.TIMESTAMPCOMPUTEANDGRAPHICS); }
-    /** Unsafe version of {@link #timestampPeriod}. */
+    /** Unsafe version of {@link #timestampPeriod() timestampPeriod}. */
     public static float ntimestampPeriod(long struct) { return memGetFloat(struct + VkPhysicalDeviceLimits.TIMESTAMPPERIOD); }
-    /** Unsafe version of {@link #maxClipDistances}. */
+    /** Unsafe version of {@link #maxClipDistances() maxClipDistances}. */
     public static int nmaxClipDistances(long struct) { return memGetInt(struct + VkPhysicalDeviceLimits.MAXCLIPDISTANCES); }
-    /** Unsafe version of {@link #maxCullDistances}. */
+    /** Unsafe version of {@link #maxCullDistances() maxCullDistances}. */
     public static int nmaxCullDistances(long struct) { return memGetInt(struct + VkPhysicalDeviceLimits.MAXCULLDISTANCES); }
-    /** Unsafe version of {@link #maxCombinedClipAndCullDistances}. */
+    /** Unsafe version of {@link #maxCombinedClipAndCullDistances() maxCombinedClipAndCullDistances}. */
     public static int nmaxCombinedClipAndCullDistances(long struct) { return memGetInt(struct + VkPhysicalDeviceLimits.MAXCOMBINEDCLIPANDCULLDISTANCES); }
-    /** Unsafe version of {@link #discreteQueuePriorities}. */
+    /** Unsafe version of {@link #discreteQueuePriorities() discreteQueuePriorities}. */
     public static int ndiscreteQueuePriorities(long struct) { return memGetInt(struct + VkPhysicalDeviceLimits.DISCRETEQUEUEPRIORITIES); }
-    /** Unsafe version of {@link #pointSizeRange}. */
+    /** Unsafe version of {@link #pointSizeRange() pointSizeRange}. */
     public static FloatBuffer npointSizeRange(long struct) { return memFloatBuffer(struct + VkPhysicalDeviceLimits.POINTSIZERANGE, 2); }
     /** Unsafe version of {@link #pointSizeRange(int) pointSizeRange}. */
-    public static float npointSizeRange(long struct, int index) {
-        return memGetFloat(struct + VkPhysicalDeviceLimits.POINTSIZERANGE + check(index, 2) * 4);
-    }
-    /** Unsafe version of {@link #lineWidthRange}. */
+    public static float npointSizeRange(long struct, int index) { return memGetFloat(struct + VkPhysicalDeviceLimits.POINTSIZERANGE + check(index, 2) * 4); }
+    /** Unsafe version of {@link #lineWidthRange() lineWidthRange}. */
     public static FloatBuffer nlineWidthRange(long struct) { return memFloatBuffer(struct + VkPhysicalDeviceLimits.LINEWIDTHRANGE, 2); }
     /** Unsafe version of {@link #lineWidthRange(int) lineWidthRange}. */
-    public static float nlineWidthRange(long struct, int index) {
-        return memGetFloat(struct + VkPhysicalDeviceLimits.LINEWIDTHRANGE + check(index, 2) * 4);
-    }
-    /** Unsafe version of {@link #pointSizeGranularity}. */
+    public static float nlineWidthRange(long struct, int index) { return memGetFloat(struct + VkPhysicalDeviceLimits.LINEWIDTHRANGE + check(index, 2) * 4); }
+    /** Unsafe version of {@link #pointSizeGranularity() pointSizeGranularity}. */
     public static float npointSizeGranularity(long struct) { return memGetFloat(struct + VkPhysicalDeviceLimits.POINTSIZEGRANULARITY); }
-    /** Unsafe version of {@link #lineWidthGranularity}. */
+    /** Unsafe version of {@link #lineWidthGranularity() lineWidthGranularity}. */
     public static float nlineWidthGranularity(long struct) { return memGetFloat(struct + VkPhysicalDeviceLimits.LINEWIDTHGRANULARITY); }
-    /** Unsafe version of {@link #strictLines}. */
+    /** Unsafe version of {@link #strictLines() strictLines}. */
     public static int nstrictLines(long struct) { return memGetInt(struct + VkPhysicalDeviceLimits.STRICTLINES); }
-    /** Unsafe version of {@link #standardSampleLocations}. */
+    /** Unsafe version of {@link #standardSampleLocations() standardSampleLocations}. */
     public static int nstandardSampleLocations(long struct) { return memGetInt(struct + VkPhysicalDeviceLimits.STANDARDSAMPLELOCATIONS); }
-    /** Unsafe version of {@link #optimalBufferCopyOffsetAlignment}. */
+    /** Unsafe version of {@link #optimalBufferCopyOffsetAlignment() optimalBufferCopyOffsetAlignment}. */
     public static long noptimalBufferCopyOffsetAlignment(long struct) { return memGetLong(struct + VkPhysicalDeviceLimits.OPTIMALBUFFERCOPYOFFSETALIGNMENT); }
-    /** Unsafe version of {@link #optimalBufferCopyRowPitchAlignment}. */
+    /** Unsafe version of {@link #optimalBufferCopyRowPitchAlignment() optimalBufferCopyRowPitchAlignment}. */
     public static long noptimalBufferCopyRowPitchAlignment(long struct) { return memGetLong(struct + VkPhysicalDeviceLimits.OPTIMALBUFFERCOPYROWPITCHALIGNMENT); }
-    /** Unsafe version of {@link #nonCoherentAtomSize}. */
+    /** Unsafe version of {@link #nonCoherentAtomSize() nonCoherentAtomSize}. */
     public static long nnonCoherentAtomSize(long struct) { return memGetLong(struct + VkPhysicalDeviceLimits.NONCOHERENTATOMSIZE); }
 
     // -----------------------------------
@@ -1122,310 +1009,213 @@ public class VkPhysicalDeviceLimits extends Struct<VkPhysicalDeviceLimits> {
         }
 
         /** @return the value of the {@code maxImageDimension1D} field. */
-        @NativeType("uint32_t")
-        public int maxImageDimension1D() { return VkPhysicalDeviceLimits.nmaxImageDimension1D(address()); }
+        public @NativeType("uint32_t") int maxImageDimension1D() { return VkPhysicalDeviceLimits.nmaxImageDimension1D(address()); }
         /** @return the value of the {@code maxImageDimension2D} field. */
-        @NativeType("uint32_t")
-        public int maxImageDimension2D() { return VkPhysicalDeviceLimits.nmaxImageDimension2D(address()); }
+        public @NativeType("uint32_t") int maxImageDimension2D() { return VkPhysicalDeviceLimits.nmaxImageDimension2D(address()); }
         /** @return the value of the {@code maxImageDimension3D} field. */
-        @NativeType("uint32_t")
-        public int maxImageDimension3D() { return VkPhysicalDeviceLimits.nmaxImageDimension3D(address()); }
+        public @NativeType("uint32_t") int maxImageDimension3D() { return VkPhysicalDeviceLimits.nmaxImageDimension3D(address()); }
         /** @return the value of the {@code maxImageDimensionCube} field. */
-        @NativeType("uint32_t")
-        public int maxImageDimensionCube() { return VkPhysicalDeviceLimits.nmaxImageDimensionCube(address()); }
+        public @NativeType("uint32_t") int maxImageDimensionCube() { return VkPhysicalDeviceLimits.nmaxImageDimensionCube(address()); }
         /** @return the value of the {@code maxImageArrayLayers} field. */
-        @NativeType("uint32_t")
-        public int maxImageArrayLayers() { return VkPhysicalDeviceLimits.nmaxImageArrayLayers(address()); }
+        public @NativeType("uint32_t") int maxImageArrayLayers() { return VkPhysicalDeviceLimits.nmaxImageArrayLayers(address()); }
         /** @return the value of the {@code maxTexelBufferElements} field. */
-        @NativeType("uint32_t")
-        public int maxTexelBufferElements() { return VkPhysicalDeviceLimits.nmaxTexelBufferElements(address()); }
+        public @NativeType("uint32_t") int maxTexelBufferElements() { return VkPhysicalDeviceLimits.nmaxTexelBufferElements(address()); }
         /** @return the value of the {@code maxUniformBufferRange} field. */
-        @NativeType("uint32_t")
-        public int maxUniformBufferRange() { return VkPhysicalDeviceLimits.nmaxUniformBufferRange(address()); }
+        public @NativeType("uint32_t") int maxUniformBufferRange() { return VkPhysicalDeviceLimits.nmaxUniformBufferRange(address()); }
         /** @return the value of the {@code maxStorageBufferRange} field. */
-        @NativeType("uint32_t")
-        public int maxStorageBufferRange() { return VkPhysicalDeviceLimits.nmaxStorageBufferRange(address()); }
+        public @NativeType("uint32_t") int maxStorageBufferRange() { return VkPhysicalDeviceLimits.nmaxStorageBufferRange(address()); }
         /** @return the value of the {@code maxPushConstantsSize} field. */
-        @NativeType("uint32_t")
-        public int maxPushConstantsSize() { return VkPhysicalDeviceLimits.nmaxPushConstantsSize(address()); }
+        public @NativeType("uint32_t") int maxPushConstantsSize() { return VkPhysicalDeviceLimits.nmaxPushConstantsSize(address()); }
         /** @return the value of the {@code maxMemoryAllocationCount} field. */
-        @NativeType("uint32_t")
-        public int maxMemoryAllocationCount() { return VkPhysicalDeviceLimits.nmaxMemoryAllocationCount(address()); }
+        public @NativeType("uint32_t") int maxMemoryAllocationCount() { return VkPhysicalDeviceLimits.nmaxMemoryAllocationCount(address()); }
         /** @return the value of the {@code maxSamplerAllocationCount} field. */
-        @NativeType("uint32_t")
-        public int maxSamplerAllocationCount() { return VkPhysicalDeviceLimits.nmaxSamplerAllocationCount(address()); }
+        public @NativeType("uint32_t") int maxSamplerAllocationCount() { return VkPhysicalDeviceLimits.nmaxSamplerAllocationCount(address()); }
         /** @return the value of the {@code bufferImageGranularity} field. */
-        @NativeType("VkDeviceSize")
-        public long bufferImageGranularity() { return VkPhysicalDeviceLimits.nbufferImageGranularity(address()); }
+        public @NativeType("VkDeviceSize") long bufferImageGranularity() { return VkPhysicalDeviceLimits.nbufferImageGranularity(address()); }
         /** @return the value of the {@code sparseAddressSpaceSize} field. */
-        @NativeType("VkDeviceSize")
-        public long sparseAddressSpaceSize() { return VkPhysicalDeviceLimits.nsparseAddressSpaceSize(address()); }
+        public @NativeType("VkDeviceSize") long sparseAddressSpaceSize() { return VkPhysicalDeviceLimits.nsparseAddressSpaceSize(address()); }
         /** @return the value of the {@code maxBoundDescriptorSets} field. */
-        @NativeType("uint32_t")
-        public int maxBoundDescriptorSets() { return VkPhysicalDeviceLimits.nmaxBoundDescriptorSets(address()); }
+        public @NativeType("uint32_t") int maxBoundDescriptorSets() { return VkPhysicalDeviceLimits.nmaxBoundDescriptorSets(address()); }
         /** @return the value of the {@code maxPerStageDescriptorSamplers} field. */
-        @NativeType("uint32_t")
-        public int maxPerStageDescriptorSamplers() { return VkPhysicalDeviceLimits.nmaxPerStageDescriptorSamplers(address()); }
+        public @NativeType("uint32_t") int maxPerStageDescriptorSamplers() { return VkPhysicalDeviceLimits.nmaxPerStageDescriptorSamplers(address()); }
         /** @return the value of the {@code maxPerStageDescriptorUniformBuffers} field. */
-        @NativeType("uint32_t")
-        public int maxPerStageDescriptorUniformBuffers() { return VkPhysicalDeviceLimits.nmaxPerStageDescriptorUniformBuffers(address()); }
+        public @NativeType("uint32_t") int maxPerStageDescriptorUniformBuffers() { return VkPhysicalDeviceLimits.nmaxPerStageDescriptorUniformBuffers(address()); }
         /** @return the value of the {@code maxPerStageDescriptorStorageBuffers} field. */
-        @NativeType("uint32_t")
-        public int maxPerStageDescriptorStorageBuffers() { return VkPhysicalDeviceLimits.nmaxPerStageDescriptorStorageBuffers(address()); }
+        public @NativeType("uint32_t") int maxPerStageDescriptorStorageBuffers() { return VkPhysicalDeviceLimits.nmaxPerStageDescriptorStorageBuffers(address()); }
         /** @return the value of the {@code maxPerStageDescriptorSampledImages} field. */
-        @NativeType("uint32_t")
-        public int maxPerStageDescriptorSampledImages() { return VkPhysicalDeviceLimits.nmaxPerStageDescriptorSampledImages(address()); }
+        public @NativeType("uint32_t") int maxPerStageDescriptorSampledImages() { return VkPhysicalDeviceLimits.nmaxPerStageDescriptorSampledImages(address()); }
         /** @return the value of the {@code maxPerStageDescriptorStorageImages} field. */
-        @NativeType("uint32_t")
-        public int maxPerStageDescriptorStorageImages() { return VkPhysicalDeviceLimits.nmaxPerStageDescriptorStorageImages(address()); }
+        public @NativeType("uint32_t") int maxPerStageDescriptorStorageImages() { return VkPhysicalDeviceLimits.nmaxPerStageDescriptorStorageImages(address()); }
         /** @return the value of the {@code maxPerStageDescriptorInputAttachments} field. */
-        @NativeType("uint32_t")
-        public int maxPerStageDescriptorInputAttachments() { return VkPhysicalDeviceLimits.nmaxPerStageDescriptorInputAttachments(address()); }
+        public @NativeType("uint32_t") int maxPerStageDescriptorInputAttachments() { return VkPhysicalDeviceLimits.nmaxPerStageDescriptorInputAttachments(address()); }
         /** @return the value of the {@code maxPerStageResources} field. */
-        @NativeType("uint32_t")
-        public int maxPerStageResources() { return VkPhysicalDeviceLimits.nmaxPerStageResources(address()); }
+        public @NativeType("uint32_t") int maxPerStageResources() { return VkPhysicalDeviceLimits.nmaxPerStageResources(address()); }
         /** @return the value of the {@code maxDescriptorSetSamplers} field. */
-        @NativeType("uint32_t")
-        public int maxDescriptorSetSamplers() { return VkPhysicalDeviceLimits.nmaxDescriptorSetSamplers(address()); }
+        public @NativeType("uint32_t") int maxDescriptorSetSamplers() { return VkPhysicalDeviceLimits.nmaxDescriptorSetSamplers(address()); }
         /** @return the value of the {@code maxDescriptorSetUniformBuffers} field. */
-        @NativeType("uint32_t")
-        public int maxDescriptorSetUniformBuffers() { return VkPhysicalDeviceLimits.nmaxDescriptorSetUniformBuffers(address()); }
+        public @NativeType("uint32_t") int maxDescriptorSetUniformBuffers() { return VkPhysicalDeviceLimits.nmaxDescriptorSetUniformBuffers(address()); }
         /** @return the value of the {@code maxDescriptorSetUniformBuffersDynamic} field. */
-        @NativeType("uint32_t")
-        public int maxDescriptorSetUniformBuffersDynamic() { return VkPhysicalDeviceLimits.nmaxDescriptorSetUniformBuffersDynamic(address()); }
+        public @NativeType("uint32_t") int maxDescriptorSetUniformBuffersDynamic() { return VkPhysicalDeviceLimits.nmaxDescriptorSetUniformBuffersDynamic(address()); }
         /** @return the value of the {@code maxDescriptorSetStorageBuffers} field. */
-        @NativeType("uint32_t")
-        public int maxDescriptorSetStorageBuffers() { return VkPhysicalDeviceLimits.nmaxDescriptorSetStorageBuffers(address()); }
+        public @NativeType("uint32_t") int maxDescriptorSetStorageBuffers() { return VkPhysicalDeviceLimits.nmaxDescriptorSetStorageBuffers(address()); }
         /** @return the value of the {@code maxDescriptorSetStorageBuffersDynamic} field. */
-        @NativeType("uint32_t")
-        public int maxDescriptorSetStorageBuffersDynamic() { return VkPhysicalDeviceLimits.nmaxDescriptorSetStorageBuffersDynamic(address()); }
+        public @NativeType("uint32_t") int maxDescriptorSetStorageBuffersDynamic() { return VkPhysicalDeviceLimits.nmaxDescriptorSetStorageBuffersDynamic(address()); }
         /** @return the value of the {@code maxDescriptorSetSampledImages} field. */
-        @NativeType("uint32_t")
-        public int maxDescriptorSetSampledImages() { return VkPhysicalDeviceLimits.nmaxDescriptorSetSampledImages(address()); }
+        public @NativeType("uint32_t") int maxDescriptorSetSampledImages() { return VkPhysicalDeviceLimits.nmaxDescriptorSetSampledImages(address()); }
         /** @return the value of the {@code maxDescriptorSetStorageImages} field. */
-        @NativeType("uint32_t")
-        public int maxDescriptorSetStorageImages() { return VkPhysicalDeviceLimits.nmaxDescriptorSetStorageImages(address()); }
+        public @NativeType("uint32_t") int maxDescriptorSetStorageImages() { return VkPhysicalDeviceLimits.nmaxDescriptorSetStorageImages(address()); }
         /** @return the value of the {@code maxDescriptorSetInputAttachments} field. */
-        @NativeType("uint32_t")
-        public int maxDescriptorSetInputAttachments() { return VkPhysicalDeviceLimits.nmaxDescriptorSetInputAttachments(address()); }
+        public @NativeType("uint32_t") int maxDescriptorSetInputAttachments() { return VkPhysicalDeviceLimits.nmaxDescriptorSetInputAttachments(address()); }
         /** @return the value of the {@code maxVertexInputAttributes} field. */
-        @NativeType("uint32_t")
-        public int maxVertexInputAttributes() { return VkPhysicalDeviceLimits.nmaxVertexInputAttributes(address()); }
+        public @NativeType("uint32_t") int maxVertexInputAttributes() { return VkPhysicalDeviceLimits.nmaxVertexInputAttributes(address()); }
         /** @return the value of the {@code maxVertexInputBindings} field. */
-        @NativeType("uint32_t")
-        public int maxVertexInputBindings() { return VkPhysicalDeviceLimits.nmaxVertexInputBindings(address()); }
+        public @NativeType("uint32_t") int maxVertexInputBindings() { return VkPhysicalDeviceLimits.nmaxVertexInputBindings(address()); }
         /** @return the value of the {@code maxVertexInputAttributeOffset} field. */
-        @NativeType("uint32_t")
-        public int maxVertexInputAttributeOffset() { return VkPhysicalDeviceLimits.nmaxVertexInputAttributeOffset(address()); }
+        public @NativeType("uint32_t") int maxVertexInputAttributeOffset() { return VkPhysicalDeviceLimits.nmaxVertexInputAttributeOffset(address()); }
         /** @return the value of the {@code maxVertexInputBindingStride} field. */
-        @NativeType("uint32_t")
-        public int maxVertexInputBindingStride() { return VkPhysicalDeviceLimits.nmaxVertexInputBindingStride(address()); }
+        public @NativeType("uint32_t") int maxVertexInputBindingStride() { return VkPhysicalDeviceLimits.nmaxVertexInputBindingStride(address()); }
         /** @return the value of the {@code maxVertexOutputComponents} field. */
-        @NativeType("uint32_t")
-        public int maxVertexOutputComponents() { return VkPhysicalDeviceLimits.nmaxVertexOutputComponents(address()); }
+        public @NativeType("uint32_t") int maxVertexOutputComponents() { return VkPhysicalDeviceLimits.nmaxVertexOutputComponents(address()); }
         /** @return the value of the {@code maxTessellationGenerationLevel} field. */
-        @NativeType("uint32_t")
-        public int maxTessellationGenerationLevel() { return VkPhysicalDeviceLimits.nmaxTessellationGenerationLevel(address()); }
+        public @NativeType("uint32_t") int maxTessellationGenerationLevel() { return VkPhysicalDeviceLimits.nmaxTessellationGenerationLevel(address()); }
         /** @return the value of the {@code maxTessellationPatchSize} field. */
-        @NativeType("uint32_t")
-        public int maxTessellationPatchSize() { return VkPhysicalDeviceLimits.nmaxTessellationPatchSize(address()); }
+        public @NativeType("uint32_t") int maxTessellationPatchSize() { return VkPhysicalDeviceLimits.nmaxTessellationPatchSize(address()); }
         /** @return the value of the {@code maxTessellationControlPerVertexInputComponents} field. */
-        @NativeType("uint32_t")
-        public int maxTessellationControlPerVertexInputComponents() { return VkPhysicalDeviceLimits.nmaxTessellationControlPerVertexInputComponents(address()); }
+        public @NativeType("uint32_t") int maxTessellationControlPerVertexInputComponents() { return VkPhysicalDeviceLimits.nmaxTessellationControlPerVertexInputComponents(address()); }
         /** @return the value of the {@code maxTessellationControlPerVertexOutputComponents} field. */
-        @NativeType("uint32_t")
-        public int maxTessellationControlPerVertexOutputComponents() { return VkPhysicalDeviceLimits.nmaxTessellationControlPerVertexOutputComponents(address()); }
+        public @NativeType("uint32_t") int maxTessellationControlPerVertexOutputComponents() { return VkPhysicalDeviceLimits.nmaxTessellationControlPerVertexOutputComponents(address()); }
         /** @return the value of the {@code maxTessellationControlPerPatchOutputComponents} field. */
-        @NativeType("uint32_t")
-        public int maxTessellationControlPerPatchOutputComponents() { return VkPhysicalDeviceLimits.nmaxTessellationControlPerPatchOutputComponents(address()); }
+        public @NativeType("uint32_t") int maxTessellationControlPerPatchOutputComponents() { return VkPhysicalDeviceLimits.nmaxTessellationControlPerPatchOutputComponents(address()); }
         /** @return the value of the {@code maxTessellationControlTotalOutputComponents} field. */
-        @NativeType("uint32_t")
-        public int maxTessellationControlTotalOutputComponents() { return VkPhysicalDeviceLimits.nmaxTessellationControlTotalOutputComponents(address()); }
+        public @NativeType("uint32_t") int maxTessellationControlTotalOutputComponents() { return VkPhysicalDeviceLimits.nmaxTessellationControlTotalOutputComponents(address()); }
         /** @return the value of the {@code maxTessellationEvaluationInputComponents} field. */
-        @NativeType("uint32_t")
-        public int maxTessellationEvaluationInputComponents() { return VkPhysicalDeviceLimits.nmaxTessellationEvaluationInputComponents(address()); }
+        public @NativeType("uint32_t") int maxTessellationEvaluationInputComponents() { return VkPhysicalDeviceLimits.nmaxTessellationEvaluationInputComponents(address()); }
         /** @return the value of the {@code maxTessellationEvaluationOutputComponents} field. */
-        @NativeType("uint32_t")
-        public int maxTessellationEvaluationOutputComponents() { return VkPhysicalDeviceLimits.nmaxTessellationEvaluationOutputComponents(address()); }
+        public @NativeType("uint32_t") int maxTessellationEvaluationOutputComponents() { return VkPhysicalDeviceLimits.nmaxTessellationEvaluationOutputComponents(address()); }
         /** @return the value of the {@code maxGeometryShaderInvocations} field. */
-        @NativeType("uint32_t")
-        public int maxGeometryShaderInvocations() { return VkPhysicalDeviceLimits.nmaxGeometryShaderInvocations(address()); }
+        public @NativeType("uint32_t") int maxGeometryShaderInvocations() { return VkPhysicalDeviceLimits.nmaxGeometryShaderInvocations(address()); }
         /** @return the value of the {@code maxGeometryInputComponents} field. */
-        @NativeType("uint32_t")
-        public int maxGeometryInputComponents() { return VkPhysicalDeviceLimits.nmaxGeometryInputComponents(address()); }
+        public @NativeType("uint32_t") int maxGeometryInputComponents() { return VkPhysicalDeviceLimits.nmaxGeometryInputComponents(address()); }
         /** @return the value of the {@code maxGeometryOutputComponents} field. */
-        @NativeType("uint32_t")
-        public int maxGeometryOutputComponents() { return VkPhysicalDeviceLimits.nmaxGeometryOutputComponents(address()); }
+        public @NativeType("uint32_t") int maxGeometryOutputComponents() { return VkPhysicalDeviceLimits.nmaxGeometryOutputComponents(address()); }
         /** @return the value of the {@code maxGeometryOutputVertices} field. */
-        @NativeType("uint32_t")
-        public int maxGeometryOutputVertices() { return VkPhysicalDeviceLimits.nmaxGeometryOutputVertices(address()); }
+        public @NativeType("uint32_t") int maxGeometryOutputVertices() { return VkPhysicalDeviceLimits.nmaxGeometryOutputVertices(address()); }
         /** @return the value of the {@code maxGeometryTotalOutputComponents} field. */
-        @NativeType("uint32_t")
-        public int maxGeometryTotalOutputComponents() { return VkPhysicalDeviceLimits.nmaxGeometryTotalOutputComponents(address()); }
+        public @NativeType("uint32_t") int maxGeometryTotalOutputComponents() { return VkPhysicalDeviceLimits.nmaxGeometryTotalOutputComponents(address()); }
         /** @return the value of the {@code maxFragmentInputComponents} field. */
-        @NativeType("uint32_t")
-        public int maxFragmentInputComponents() { return VkPhysicalDeviceLimits.nmaxFragmentInputComponents(address()); }
+        public @NativeType("uint32_t") int maxFragmentInputComponents() { return VkPhysicalDeviceLimits.nmaxFragmentInputComponents(address()); }
         /** @return the value of the {@code maxFragmentOutputAttachments} field. */
-        @NativeType("uint32_t")
-        public int maxFragmentOutputAttachments() { return VkPhysicalDeviceLimits.nmaxFragmentOutputAttachments(address()); }
+        public @NativeType("uint32_t") int maxFragmentOutputAttachments() { return VkPhysicalDeviceLimits.nmaxFragmentOutputAttachments(address()); }
         /** @return the value of the {@code maxFragmentDualSrcAttachments} field. */
-        @NativeType("uint32_t")
-        public int maxFragmentDualSrcAttachments() { return VkPhysicalDeviceLimits.nmaxFragmentDualSrcAttachments(address()); }
+        public @NativeType("uint32_t") int maxFragmentDualSrcAttachments() { return VkPhysicalDeviceLimits.nmaxFragmentDualSrcAttachments(address()); }
         /** @return the value of the {@code maxFragmentCombinedOutputResources} field. */
-        @NativeType("uint32_t")
-        public int maxFragmentCombinedOutputResources() { return VkPhysicalDeviceLimits.nmaxFragmentCombinedOutputResources(address()); }
+        public @NativeType("uint32_t") int maxFragmentCombinedOutputResources() { return VkPhysicalDeviceLimits.nmaxFragmentCombinedOutputResources(address()); }
         /** @return the value of the {@code maxComputeSharedMemorySize} field. */
-        @NativeType("uint32_t")
-        public int maxComputeSharedMemorySize() { return VkPhysicalDeviceLimits.nmaxComputeSharedMemorySize(address()); }
+        public @NativeType("uint32_t") int maxComputeSharedMemorySize() { return VkPhysicalDeviceLimits.nmaxComputeSharedMemorySize(address()); }
         /** @return a {@link IntBuffer} view of the {@code maxComputeWorkGroupCount} field. */
-        @NativeType("uint32_t[3]")
-        public IntBuffer maxComputeWorkGroupCount() { return VkPhysicalDeviceLimits.nmaxComputeWorkGroupCount(address()); }
+        public @NativeType("uint32_t[3]") IntBuffer maxComputeWorkGroupCount() { return VkPhysicalDeviceLimits.nmaxComputeWorkGroupCount(address()); }
         /** @return the value at the specified index of the {@code maxComputeWorkGroupCount} field. */
-        @NativeType("uint32_t")
-        public int maxComputeWorkGroupCount(int index) { return VkPhysicalDeviceLimits.nmaxComputeWorkGroupCount(address(), index); }
+        public @NativeType("uint32_t") int maxComputeWorkGroupCount(int index) { return VkPhysicalDeviceLimits.nmaxComputeWorkGroupCount(address(), index); }
         /** @return the value of the {@code maxComputeWorkGroupInvocations} field. */
-        @NativeType("uint32_t")
-        public int maxComputeWorkGroupInvocations() { return VkPhysicalDeviceLimits.nmaxComputeWorkGroupInvocations(address()); }
+        public @NativeType("uint32_t") int maxComputeWorkGroupInvocations() { return VkPhysicalDeviceLimits.nmaxComputeWorkGroupInvocations(address()); }
         /** @return a {@link IntBuffer} view of the {@code maxComputeWorkGroupSize} field. */
-        @NativeType("uint32_t[3]")
-        public IntBuffer maxComputeWorkGroupSize() { return VkPhysicalDeviceLimits.nmaxComputeWorkGroupSize(address()); }
+        public @NativeType("uint32_t[3]") IntBuffer maxComputeWorkGroupSize() { return VkPhysicalDeviceLimits.nmaxComputeWorkGroupSize(address()); }
         /** @return the value at the specified index of the {@code maxComputeWorkGroupSize} field. */
-        @NativeType("uint32_t")
-        public int maxComputeWorkGroupSize(int index) { return VkPhysicalDeviceLimits.nmaxComputeWorkGroupSize(address(), index); }
+        public @NativeType("uint32_t") int maxComputeWorkGroupSize(int index) { return VkPhysicalDeviceLimits.nmaxComputeWorkGroupSize(address(), index); }
         /** @return the value of the {@code subPixelPrecisionBits} field. */
-        @NativeType("uint32_t")
-        public int subPixelPrecisionBits() { return VkPhysicalDeviceLimits.nsubPixelPrecisionBits(address()); }
+        public @NativeType("uint32_t") int subPixelPrecisionBits() { return VkPhysicalDeviceLimits.nsubPixelPrecisionBits(address()); }
         /** @return the value of the {@code subTexelPrecisionBits} field. */
-        @NativeType("uint32_t")
-        public int subTexelPrecisionBits() { return VkPhysicalDeviceLimits.nsubTexelPrecisionBits(address()); }
+        public @NativeType("uint32_t") int subTexelPrecisionBits() { return VkPhysicalDeviceLimits.nsubTexelPrecisionBits(address()); }
         /** @return the value of the {@code mipmapPrecisionBits} field. */
-        @NativeType("uint32_t")
-        public int mipmapPrecisionBits() { return VkPhysicalDeviceLimits.nmipmapPrecisionBits(address()); }
+        public @NativeType("uint32_t") int mipmapPrecisionBits() { return VkPhysicalDeviceLimits.nmipmapPrecisionBits(address()); }
         /** @return the value of the {@code maxDrawIndexedIndexValue} field. */
-        @NativeType("uint32_t")
-        public int maxDrawIndexedIndexValue() { return VkPhysicalDeviceLimits.nmaxDrawIndexedIndexValue(address()); }
+        public @NativeType("uint32_t") int maxDrawIndexedIndexValue() { return VkPhysicalDeviceLimits.nmaxDrawIndexedIndexValue(address()); }
         /** @return the value of the {@code maxDrawIndirectCount} field. */
-        @NativeType("uint32_t")
-        public int maxDrawIndirectCount() { return VkPhysicalDeviceLimits.nmaxDrawIndirectCount(address()); }
+        public @NativeType("uint32_t") int maxDrawIndirectCount() { return VkPhysicalDeviceLimits.nmaxDrawIndirectCount(address()); }
         /** @return the value of the {@code maxSamplerLodBias} field. */
         public float maxSamplerLodBias() { return VkPhysicalDeviceLimits.nmaxSamplerLodBias(address()); }
         /** @return the value of the {@code maxSamplerAnisotropy} field. */
         public float maxSamplerAnisotropy() { return VkPhysicalDeviceLimits.nmaxSamplerAnisotropy(address()); }
         /** @return the value of the {@code maxViewports} field. */
-        @NativeType("uint32_t")
-        public int maxViewports() { return VkPhysicalDeviceLimits.nmaxViewports(address()); }
+        public @NativeType("uint32_t") int maxViewports() { return VkPhysicalDeviceLimits.nmaxViewports(address()); }
         /** @return a {@link IntBuffer} view of the {@code maxViewportDimensions} field. */
-        @NativeType("uint32_t[2]")
-        public IntBuffer maxViewportDimensions() { return VkPhysicalDeviceLimits.nmaxViewportDimensions(address()); }
+        public @NativeType("uint32_t[2]") IntBuffer maxViewportDimensions() { return VkPhysicalDeviceLimits.nmaxViewportDimensions(address()); }
         /** @return the value at the specified index of the {@code maxViewportDimensions} field. */
-        @NativeType("uint32_t")
-        public int maxViewportDimensions(int index) { return VkPhysicalDeviceLimits.nmaxViewportDimensions(address(), index); }
+        public @NativeType("uint32_t") int maxViewportDimensions(int index) { return VkPhysicalDeviceLimits.nmaxViewportDimensions(address(), index); }
         /** @return a {@link FloatBuffer} view of the {@code viewportBoundsRange} field. */
-        @NativeType("float[2]")
-        public FloatBuffer viewportBoundsRange() { return VkPhysicalDeviceLimits.nviewportBoundsRange(address()); }
+        public @NativeType("float[2]") FloatBuffer viewportBoundsRange() { return VkPhysicalDeviceLimits.nviewportBoundsRange(address()); }
         /** @return the value at the specified index of the {@code viewportBoundsRange} field. */
         public float viewportBoundsRange(int index) { return VkPhysicalDeviceLimits.nviewportBoundsRange(address(), index); }
         /** @return the value of the {@code viewportSubPixelBits} field. */
-        @NativeType("uint32_t")
-        public int viewportSubPixelBits() { return VkPhysicalDeviceLimits.nviewportSubPixelBits(address()); }
+        public @NativeType("uint32_t") int viewportSubPixelBits() { return VkPhysicalDeviceLimits.nviewportSubPixelBits(address()); }
         /** @return the value of the {@code minMemoryMapAlignment} field. */
-        @NativeType("size_t")
-        public long minMemoryMapAlignment() { return VkPhysicalDeviceLimits.nminMemoryMapAlignment(address()); }
+        public @NativeType("size_t") long minMemoryMapAlignment() { return VkPhysicalDeviceLimits.nminMemoryMapAlignment(address()); }
         /** @return the value of the {@code minTexelBufferOffsetAlignment} field. */
-        @NativeType("VkDeviceSize")
-        public long minTexelBufferOffsetAlignment() { return VkPhysicalDeviceLimits.nminTexelBufferOffsetAlignment(address()); }
+        public @NativeType("VkDeviceSize") long minTexelBufferOffsetAlignment() { return VkPhysicalDeviceLimits.nminTexelBufferOffsetAlignment(address()); }
         /** @return the value of the {@code minUniformBufferOffsetAlignment} field. */
-        @NativeType("VkDeviceSize")
-        public long minUniformBufferOffsetAlignment() { return VkPhysicalDeviceLimits.nminUniformBufferOffsetAlignment(address()); }
+        public @NativeType("VkDeviceSize") long minUniformBufferOffsetAlignment() { return VkPhysicalDeviceLimits.nminUniformBufferOffsetAlignment(address()); }
         /** @return the value of the {@code minStorageBufferOffsetAlignment} field. */
-        @NativeType("VkDeviceSize")
-        public long minStorageBufferOffsetAlignment() { return VkPhysicalDeviceLimits.nminStorageBufferOffsetAlignment(address()); }
+        public @NativeType("VkDeviceSize") long minStorageBufferOffsetAlignment() { return VkPhysicalDeviceLimits.nminStorageBufferOffsetAlignment(address()); }
         /** @return the value of the {@code minTexelOffset} field. */
-        @NativeType("int32_t")
-        public int minTexelOffset() { return VkPhysicalDeviceLimits.nminTexelOffset(address()); }
+        public @NativeType("int32_t") int minTexelOffset() { return VkPhysicalDeviceLimits.nminTexelOffset(address()); }
         /** @return the value of the {@code maxTexelOffset} field. */
-        @NativeType("uint32_t")
-        public int maxTexelOffset() { return VkPhysicalDeviceLimits.nmaxTexelOffset(address()); }
+        public @NativeType("uint32_t") int maxTexelOffset() { return VkPhysicalDeviceLimits.nmaxTexelOffset(address()); }
         /** @return the value of the {@code minTexelGatherOffset} field. */
-        @NativeType("int32_t")
-        public int minTexelGatherOffset() { return VkPhysicalDeviceLimits.nminTexelGatherOffset(address()); }
+        public @NativeType("int32_t") int minTexelGatherOffset() { return VkPhysicalDeviceLimits.nminTexelGatherOffset(address()); }
         /** @return the value of the {@code maxTexelGatherOffset} field. */
-        @NativeType("uint32_t")
-        public int maxTexelGatherOffset() { return VkPhysicalDeviceLimits.nmaxTexelGatherOffset(address()); }
+        public @NativeType("uint32_t") int maxTexelGatherOffset() { return VkPhysicalDeviceLimits.nmaxTexelGatherOffset(address()); }
         /** @return the value of the {@code minInterpolationOffset} field. */
         public float minInterpolationOffset() { return VkPhysicalDeviceLimits.nminInterpolationOffset(address()); }
         /** @return the value of the {@code maxInterpolationOffset} field. */
         public float maxInterpolationOffset() { return VkPhysicalDeviceLimits.nmaxInterpolationOffset(address()); }
         /** @return the value of the {@code subPixelInterpolationOffsetBits} field. */
-        @NativeType("uint32_t")
-        public int subPixelInterpolationOffsetBits() { return VkPhysicalDeviceLimits.nsubPixelInterpolationOffsetBits(address()); }
+        public @NativeType("uint32_t") int subPixelInterpolationOffsetBits() { return VkPhysicalDeviceLimits.nsubPixelInterpolationOffsetBits(address()); }
         /** @return the value of the {@code maxFramebufferWidth} field. */
-        @NativeType("uint32_t")
-        public int maxFramebufferWidth() { return VkPhysicalDeviceLimits.nmaxFramebufferWidth(address()); }
+        public @NativeType("uint32_t") int maxFramebufferWidth() { return VkPhysicalDeviceLimits.nmaxFramebufferWidth(address()); }
         /** @return the value of the {@code maxFramebufferHeight} field. */
-        @NativeType("uint32_t")
-        public int maxFramebufferHeight() { return VkPhysicalDeviceLimits.nmaxFramebufferHeight(address()); }
+        public @NativeType("uint32_t") int maxFramebufferHeight() { return VkPhysicalDeviceLimits.nmaxFramebufferHeight(address()); }
         /** @return the value of the {@code maxFramebufferLayers} field. */
-        @NativeType("uint32_t")
-        public int maxFramebufferLayers() { return VkPhysicalDeviceLimits.nmaxFramebufferLayers(address()); }
+        public @NativeType("uint32_t") int maxFramebufferLayers() { return VkPhysicalDeviceLimits.nmaxFramebufferLayers(address()); }
         /** @return the value of the {@code framebufferColorSampleCounts} field. */
-        @NativeType("VkSampleCountFlags")
-        public int framebufferColorSampleCounts() { return VkPhysicalDeviceLimits.nframebufferColorSampleCounts(address()); }
+        public @NativeType("VkSampleCountFlags") int framebufferColorSampleCounts() { return VkPhysicalDeviceLimits.nframebufferColorSampleCounts(address()); }
         /** @return the value of the {@code framebufferDepthSampleCounts} field. */
-        @NativeType("VkSampleCountFlags")
-        public int framebufferDepthSampleCounts() { return VkPhysicalDeviceLimits.nframebufferDepthSampleCounts(address()); }
+        public @NativeType("VkSampleCountFlags") int framebufferDepthSampleCounts() { return VkPhysicalDeviceLimits.nframebufferDepthSampleCounts(address()); }
         /** @return the value of the {@code framebufferStencilSampleCounts} field. */
-        @NativeType("VkSampleCountFlags")
-        public int framebufferStencilSampleCounts() { return VkPhysicalDeviceLimits.nframebufferStencilSampleCounts(address()); }
+        public @NativeType("VkSampleCountFlags") int framebufferStencilSampleCounts() { return VkPhysicalDeviceLimits.nframebufferStencilSampleCounts(address()); }
         /** @return the value of the {@code framebufferNoAttachmentsSampleCounts} field. */
-        @NativeType("VkSampleCountFlags")
-        public int framebufferNoAttachmentsSampleCounts() { return VkPhysicalDeviceLimits.nframebufferNoAttachmentsSampleCounts(address()); }
+        public @NativeType("VkSampleCountFlags") int framebufferNoAttachmentsSampleCounts() { return VkPhysicalDeviceLimits.nframebufferNoAttachmentsSampleCounts(address()); }
         /** @return the value of the {@code maxColorAttachments} field. */
-        @NativeType("uint32_t")
-        public int maxColorAttachments() { return VkPhysicalDeviceLimits.nmaxColorAttachments(address()); }
+        public @NativeType("uint32_t") int maxColorAttachments() { return VkPhysicalDeviceLimits.nmaxColorAttachments(address()); }
         /** @return the value of the {@code sampledImageColorSampleCounts} field. */
-        @NativeType("VkSampleCountFlags")
-        public int sampledImageColorSampleCounts() { return VkPhysicalDeviceLimits.nsampledImageColorSampleCounts(address()); }
+        public @NativeType("VkSampleCountFlags") int sampledImageColorSampleCounts() { return VkPhysicalDeviceLimits.nsampledImageColorSampleCounts(address()); }
         /** @return the value of the {@code sampledImageIntegerSampleCounts} field. */
-        @NativeType("VkSampleCountFlags")
-        public int sampledImageIntegerSampleCounts() { return VkPhysicalDeviceLimits.nsampledImageIntegerSampleCounts(address()); }
+        public @NativeType("VkSampleCountFlags") int sampledImageIntegerSampleCounts() { return VkPhysicalDeviceLimits.nsampledImageIntegerSampleCounts(address()); }
         /** @return the value of the {@code sampledImageDepthSampleCounts} field. */
-        @NativeType("VkSampleCountFlags")
-        public int sampledImageDepthSampleCounts() { return VkPhysicalDeviceLimits.nsampledImageDepthSampleCounts(address()); }
+        public @NativeType("VkSampleCountFlags") int sampledImageDepthSampleCounts() { return VkPhysicalDeviceLimits.nsampledImageDepthSampleCounts(address()); }
         /** @return the value of the {@code sampledImageStencilSampleCounts} field. */
-        @NativeType("VkSampleCountFlags")
-        public int sampledImageStencilSampleCounts() { return VkPhysicalDeviceLimits.nsampledImageStencilSampleCounts(address()); }
+        public @NativeType("VkSampleCountFlags") int sampledImageStencilSampleCounts() { return VkPhysicalDeviceLimits.nsampledImageStencilSampleCounts(address()); }
         /** @return the value of the {@code storageImageSampleCounts} field. */
-        @NativeType("VkSampleCountFlags")
-        public int storageImageSampleCounts() { return VkPhysicalDeviceLimits.nstorageImageSampleCounts(address()); }
+        public @NativeType("VkSampleCountFlags") int storageImageSampleCounts() { return VkPhysicalDeviceLimits.nstorageImageSampleCounts(address()); }
         /** @return the value of the {@code maxSampleMaskWords} field. */
-        @NativeType("uint32_t")
-        public int maxSampleMaskWords() { return VkPhysicalDeviceLimits.nmaxSampleMaskWords(address()); }
+        public @NativeType("uint32_t") int maxSampleMaskWords() { return VkPhysicalDeviceLimits.nmaxSampleMaskWords(address()); }
         /** @return the value of the {@code timestampComputeAndGraphics} field. */
-        @NativeType("VkBool32")
-        public boolean timestampComputeAndGraphics() { return VkPhysicalDeviceLimits.ntimestampComputeAndGraphics(address()) != 0; }
+        public @NativeType("VkBool32") boolean timestampComputeAndGraphics() { return VkPhysicalDeviceLimits.ntimestampComputeAndGraphics(address()) != 0; }
         /** @return the value of the {@code timestampPeriod} field. */
         public float timestampPeriod() { return VkPhysicalDeviceLimits.ntimestampPeriod(address()); }
         /** @return the value of the {@code maxClipDistances} field. */
-        @NativeType("uint32_t")
-        public int maxClipDistances() { return VkPhysicalDeviceLimits.nmaxClipDistances(address()); }
+        public @NativeType("uint32_t") int maxClipDistances() { return VkPhysicalDeviceLimits.nmaxClipDistances(address()); }
         /** @return the value of the {@code maxCullDistances} field. */
-        @NativeType("uint32_t")
-        public int maxCullDistances() { return VkPhysicalDeviceLimits.nmaxCullDistances(address()); }
+        public @NativeType("uint32_t") int maxCullDistances() { return VkPhysicalDeviceLimits.nmaxCullDistances(address()); }
         /** @return the value of the {@code maxCombinedClipAndCullDistances} field. */
-        @NativeType("uint32_t")
-        public int maxCombinedClipAndCullDistances() { return VkPhysicalDeviceLimits.nmaxCombinedClipAndCullDistances(address()); }
+        public @NativeType("uint32_t") int maxCombinedClipAndCullDistances() { return VkPhysicalDeviceLimits.nmaxCombinedClipAndCullDistances(address()); }
         /** @return the value of the {@code discreteQueuePriorities} field. */
-        @NativeType("uint32_t")
-        public int discreteQueuePriorities() { return VkPhysicalDeviceLimits.ndiscreteQueuePriorities(address()); }
+        public @NativeType("uint32_t") int discreteQueuePriorities() { return VkPhysicalDeviceLimits.ndiscreteQueuePriorities(address()); }
         /** @return a {@link FloatBuffer} view of the {@code pointSizeRange} field. */
-        @NativeType("float[2]")
-        public FloatBuffer pointSizeRange() { return VkPhysicalDeviceLimits.npointSizeRange(address()); }
+        public @NativeType("float[2]") FloatBuffer pointSizeRange() { return VkPhysicalDeviceLimits.npointSizeRange(address()); }
         /** @return the value at the specified index of the {@code pointSizeRange} field. */
         public float pointSizeRange(int index) { return VkPhysicalDeviceLimits.npointSizeRange(address(), index); }
         /** @return a {@link FloatBuffer} view of the {@code lineWidthRange} field. */
-        @NativeType("float[2]")
-        public FloatBuffer lineWidthRange() { return VkPhysicalDeviceLimits.nlineWidthRange(address()); }
+        public @NativeType("float[2]") FloatBuffer lineWidthRange() { return VkPhysicalDeviceLimits.nlineWidthRange(address()); }
         /** @return the value at the specified index of the {@code lineWidthRange} field. */
         public float lineWidthRange(int index) { return VkPhysicalDeviceLimits.nlineWidthRange(address(), index); }
         /** @return the value of the {@code pointSizeGranularity} field. */
@@ -1433,20 +1223,15 @@ public class VkPhysicalDeviceLimits extends Struct<VkPhysicalDeviceLimits> {
         /** @return the value of the {@code lineWidthGranularity} field. */
         public float lineWidthGranularity() { return VkPhysicalDeviceLimits.nlineWidthGranularity(address()); }
         /** @return the value of the {@code strictLines} field. */
-        @NativeType("VkBool32")
-        public boolean strictLines() { return VkPhysicalDeviceLimits.nstrictLines(address()) != 0; }
+        public @NativeType("VkBool32") boolean strictLines() { return VkPhysicalDeviceLimits.nstrictLines(address()) != 0; }
         /** @return the value of the {@code standardSampleLocations} field. */
-        @NativeType("VkBool32")
-        public boolean standardSampleLocations() { return VkPhysicalDeviceLimits.nstandardSampleLocations(address()) != 0; }
+        public @NativeType("VkBool32") boolean standardSampleLocations() { return VkPhysicalDeviceLimits.nstandardSampleLocations(address()) != 0; }
         /** @return the value of the {@code optimalBufferCopyOffsetAlignment} field. */
-        @NativeType("VkDeviceSize")
-        public long optimalBufferCopyOffsetAlignment() { return VkPhysicalDeviceLimits.noptimalBufferCopyOffsetAlignment(address()); }
+        public @NativeType("VkDeviceSize") long optimalBufferCopyOffsetAlignment() { return VkPhysicalDeviceLimits.noptimalBufferCopyOffsetAlignment(address()); }
         /** @return the value of the {@code optimalBufferCopyRowPitchAlignment} field. */
-        @NativeType("VkDeviceSize")
-        public long optimalBufferCopyRowPitchAlignment() { return VkPhysicalDeviceLimits.noptimalBufferCopyRowPitchAlignment(address()); }
+        public @NativeType("VkDeviceSize") long optimalBufferCopyRowPitchAlignment() { return VkPhysicalDeviceLimits.noptimalBufferCopyRowPitchAlignment(address()); }
         /** @return the value of the {@code nonCoherentAtomSize} field. */
-        @NativeType("VkDeviceSize")
-        public long nonCoherentAtomSize() { return VkPhysicalDeviceLimits.nnonCoherentAtomSize(address()); }
+        public @NativeType("VkDeviceSize") long nonCoherentAtomSize() { return VkPhysicalDeviceLimits.nnonCoherentAtomSize(address()); }
 
     }
 

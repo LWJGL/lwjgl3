@@ -13,7 +13,6 @@ import org.lwjgl.*;
 import org.lwjgl.system.*;
 
 import static org.lwjgl.system.MemoryUtil.*;
-import static org.lwjgl.system.MemoryStack.*;
 
 /**
  * <pre>{@code
@@ -64,7 +63,6 @@ public class XrExtent3DfFB extends XrExtent3Df {
         width(width);
         height(height);
         depth(depth);
-
         return this;
     }
 
@@ -94,7 +92,7 @@ public class XrExtent3DfFB extends XrExtent3Df {
 
     /** Returns a new {@code XrExtent3DfFB} instance allocated with {@link BufferUtils}. */
     public static XrExtent3DfFB create() {
-        ByteBuffer container = BufferUtils.createByteBuffer(SIZEOF);
+        var container = BufferUtils.createByteBuffer(SIZEOF);
         return new XrExtent3DfFB(memAddress(container), container);
     }
 
@@ -132,7 +130,7 @@ public class XrExtent3DfFB extends XrExtent3Df {
      * @param capacity the buffer capacity
      */
     public static XrExtent3DfFB.Buffer create(int capacity) {
-        ByteBuffer container = __create(capacity, SIZEOF);
+        var container = __create(capacity, SIZEOF);
         return new Buffer(memAddress(container), container, -1, 0, capacity, capacity);
     }
 

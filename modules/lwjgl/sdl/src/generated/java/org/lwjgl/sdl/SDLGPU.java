@@ -10,122 +10,116 @@ import org.jspecify.annotations.*;
 import java.nio.*;
 
 import org.lwjgl.*;
-
 import org.lwjgl.system.*;
-import org.lwjgl.system.libffi.*;
+import org.lwjgl.system.Struct;
+import org.lwjgl.system.ffm.*;
 
-import static org.lwjgl.system.APIUtil.*;
 import static org.lwjgl.system.Checks.*;
-import static org.lwjgl.system.JNI.*;
-import static org.lwjgl.system.libffi.LibFFI.*;
 import static org.lwjgl.system.MemoryStack.*;
 import static org.lwjgl.system.MemoryUtil.*;
+import static org.lwjgl.system.ffm.FFM.*;
 
 public class SDLGPU {
 
-    /** Contains the function pointers loaded from {@code SDL.getLibrary()}. */
-    public static final class Functions {
+    public static final Binding $ = ffmGenerate(Binding.class, SDL.LIBRARY_CONFIG);
 
-        private Functions() {}
-
-        /** Function address. */
-        public static final long
-            GPUSupportsShaderFormats              = apiGetFunctionAddress(SDL.getLibrary(), "SDL_GPUSupportsShaderFormats"),
-            GPUSupportsProperties                 = apiGetFunctionAddress(SDL.getLibrary(), "SDL_GPUSupportsProperties"),
-            CreateGPUDevice                       = apiGetFunctionAddress(SDL.getLibrary(), "SDL_CreateGPUDevice"),
-            CreateGPUDeviceWithProperties         = apiGetFunctionAddress(SDL.getLibrary(), "SDL_CreateGPUDeviceWithProperties"),
-            DestroyGPUDevice                      = apiGetFunctionAddress(SDL.getLibrary(), "SDL_DestroyGPUDevice"),
-            GetNumGPUDrivers                      = apiGetFunctionAddress(SDL.getLibrary(), "SDL_GetNumGPUDrivers"),
-            GetGPUDriver                          = apiGetFunctionAddress(SDL.getLibrary(), "SDL_GetGPUDriver"),
-            GetGPUDeviceDriver                    = apiGetFunctionAddress(SDL.getLibrary(), "SDL_GetGPUDeviceDriver"),
-            GetGPUShaderFormats                   = apiGetFunctionAddress(SDL.getLibrary(), "SDL_GetGPUShaderFormats"),
-            GetGPUDeviceProperties                = apiGetFunctionAddress(SDL.getLibrary(), "SDL_GetGPUDeviceProperties"),
-            CreateGPUComputePipeline              = apiGetFunctionAddress(SDL.getLibrary(), "SDL_CreateGPUComputePipeline"),
-            CreateGPUGraphicsPipeline             = apiGetFunctionAddress(SDL.getLibrary(), "SDL_CreateGPUGraphicsPipeline"),
-            CreateGPUSampler                      = apiGetFunctionAddress(SDL.getLibrary(), "SDL_CreateGPUSampler"),
-            CreateGPUShader                       = apiGetFunctionAddress(SDL.getLibrary(), "SDL_CreateGPUShader"),
-            CreateGPUTexture                      = apiGetFunctionAddress(SDL.getLibrary(), "SDL_CreateGPUTexture"),
-            CreateGPUBuffer                       = apiGetFunctionAddress(SDL.getLibrary(), "SDL_CreateGPUBuffer"),
-            CreateGPUTransferBuffer               = apiGetFunctionAddress(SDL.getLibrary(), "SDL_CreateGPUTransferBuffer"),
-            SetGPUBufferName                      = apiGetFunctionAddress(SDL.getLibrary(), "SDL_SetGPUBufferName"),
-            SetGPUTextureName                     = apiGetFunctionAddress(SDL.getLibrary(), "SDL_SetGPUTextureName"),
-            InsertGPUDebugLabel                   = apiGetFunctionAddress(SDL.getLibrary(), "SDL_InsertGPUDebugLabel"),
-            PushGPUDebugGroup                     = apiGetFunctionAddress(SDL.getLibrary(), "SDL_PushGPUDebugGroup"),
-            PopGPUDebugGroup                      = apiGetFunctionAddress(SDL.getLibrary(), "SDL_PopGPUDebugGroup"),
-            ReleaseGPUTexture                     = apiGetFunctionAddress(SDL.getLibrary(), "SDL_ReleaseGPUTexture"),
-            ReleaseGPUSampler                     = apiGetFunctionAddress(SDL.getLibrary(), "SDL_ReleaseGPUSampler"),
-            ReleaseGPUBuffer                      = apiGetFunctionAddress(SDL.getLibrary(), "SDL_ReleaseGPUBuffer"),
-            ReleaseGPUTransferBuffer              = apiGetFunctionAddress(SDL.getLibrary(), "SDL_ReleaseGPUTransferBuffer"),
-            ReleaseGPUComputePipeline             = apiGetFunctionAddress(SDL.getLibrary(), "SDL_ReleaseGPUComputePipeline"),
-            ReleaseGPUShader                      = apiGetFunctionAddress(SDL.getLibrary(), "SDL_ReleaseGPUShader"),
-            ReleaseGPUGraphicsPipeline            = apiGetFunctionAddress(SDL.getLibrary(), "SDL_ReleaseGPUGraphicsPipeline"),
-            AcquireGPUCommandBuffer               = apiGetFunctionAddress(SDL.getLibrary(), "SDL_AcquireGPUCommandBuffer"),
-            PushGPUVertexUniformData              = apiGetFunctionAddress(SDL.getLibrary(), "SDL_PushGPUVertexUniformData"),
-            PushGPUFragmentUniformData            = apiGetFunctionAddress(SDL.getLibrary(), "SDL_PushGPUFragmentUniformData"),
-            PushGPUComputeUniformData             = apiGetFunctionAddress(SDL.getLibrary(), "SDL_PushGPUComputeUniformData"),
-            BeginGPURenderPass                    = apiGetFunctionAddress(SDL.getLibrary(), "SDL_BeginGPURenderPass"),
-            BindGPUGraphicsPipeline               = apiGetFunctionAddress(SDL.getLibrary(), "SDL_BindGPUGraphicsPipeline"),
-            SetGPUViewport                        = apiGetFunctionAddress(SDL.getLibrary(), "SDL_SetGPUViewport"),
-            SetGPUScissor                         = apiGetFunctionAddress(SDL.getLibrary(), "SDL_SetGPUScissor"),
-            SetGPUBlendConstants                  = apiGetFunctionAddress(SDL.getLibrary(), "SDL_SetGPUBlendConstants"),
-            SetGPUStencilReference                = apiGetFunctionAddress(SDL.getLibrary(), "SDL_SetGPUStencilReference"),
-            BindGPUVertexBuffers                  = apiGetFunctionAddress(SDL.getLibrary(), "SDL_BindGPUVertexBuffers"),
-            BindGPUIndexBuffer                    = apiGetFunctionAddress(SDL.getLibrary(), "SDL_BindGPUIndexBuffer"),
-            BindGPUVertexSamplers                 = apiGetFunctionAddress(SDL.getLibrary(), "SDL_BindGPUVertexSamplers"),
-            BindGPUVertexStorageTextures          = apiGetFunctionAddress(SDL.getLibrary(), "SDL_BindGPUVertexStorageTextures"),
-            BindGPUVertexStorageBuffers           = apiGetFunctionAddress(SDL.getLibrary(), "SDL_BindGPUVertexStorageBuffers"),
-            BindGPUFragmentSamplers               = apiGetFunctionAddress(SDL.getLibrary(), "SDL_BindGPUFragmentSamplers"),
-            BindGPUFragmentStorageTextures        = apiGetFunctionAddress(SDL.getLibrary(), "SDL_BindGPUFragmentStorageTextures"),
-            BindGPUFragmentStorageBuffers         = apiGetFunctionAddress(SDL.getLibrary(), "SDL_BindGPUFragmentStorageBuffers"),
-            DrawGPUIndexedPrimitives              = apiGetFunctionAddress(SDL.getLibrary(), "SDL_DrawGPUIndexedPrimitives"),
-            DrawGPUPrimitives                     = apiGetFunctionAddress(SDL.getLibrary(), "SDL_DrawGPUPrimitives"),
-            DrawGPUPrimitivesIndirect             = apiGetFunctionAddress(SDL.getLibrary(), "SDL_DrawGPUPrimitivesIndirect"),
-            DrawGPUIndexedPrimitivesIndirect      = apiGetFunctionAddress(SDL.getLibrary(), "SDL_DrawGPUIndexedPrimitivesIndirect"),
-            EndGPURenderPass                      = apiGetFunctionAddress(SDL.getLibrary(), "SDL_EndGPURenderPass"),
-            BeginGPUComputePass                   = apiGetFunctionAddress(SDL.getLibrary(), "SDL_BeginGPUComputePass"),
-            BindGPUComputePipeline                = apiGetFunctionAddress(SDL.getLibrary(), "SDL_BindGPUComputePipeline"),
-            BindGPUComputeSamplers                = apiGetFunctionAddress(SDL.getLibrary(), "SDL_BindGPUComputeSamplers"),
-            BindGPUComputeStorageTextures         = apiGetFunctionAddress(SDL.getLibrary(), "SDL_BindGPUComputeStorageTextures"),
-            BindGPUComputeStorageBuffers          = apiGetFunctionAddress(SDL.getLibrary(), "SDL_BindGPUComputeStorageBuffers"),
-            DispatchGPUCompute                    = apiGetFunctionAddress(SDL.getLibrary(), "SDL_DispatchGPUCompute"),
-            DispatchGPUComputeIndirect            = apiGetFunctionAddress(SDL.getLibrary(), "SDL_DispatchGPUComputeIndirect"),
-            EndGPUComputePass                     = apiGetFunctionAddress(SDL.getLibrary(), "SDL_EndGPUComputePass"),
-            MapGPUTransferBuffer                  = apiGetFunctionAddress(SDL.getLibrary(), "SDL_MapGPUTransferBuffer"),
-            UnmapGPUTransferBuffer                = apiGetFunctionAddress(SDL.getLibrary(), "SDL_UnmapGPUTransferBuffer"),
-            BeginGPUCopyPass                      = apiGetFunctionAddress(SDL.getLibrary(), "SDL_BeginGPUCopyPass"),
-            UploadToGPUTexture                    = apiGetFunctionAddress(SDL.getLibrary(), "SDL_UploadToGPUTexture"),
-            UploadToGPUBuffer                     = apiGetFunctionAddress(SDL.getLibrary(), "SDL_UploadToGPUBuffer"),
-            CopyGPUTextureToTexture               = apiGetFunctionAddress(SDL.getLibrary(), "SDL_CopyGPUTextureToTexture"),
-            CopyGPUBufferToBuffer                 = apiGetFunctionAddress(SDL.getLibrary(), "SDL_CopyGPUBufferToBuffer"),
-            DownloadFromGPUTexture                = apiGetFunctionAddress(SDL.getLibrary(), "SDL_DownloadFromGPUTexture"),
-            DownloadFromGPUBuffer                 = apiGetFunctionAddress(SDL.getLibrary(), "SDL_DownloadFromGPUBuffer"),
-            EndGPUCopyPass                        = apiGetFunctionAddress(SDL.getLibrary(), "SDL_EndGPUCopyPass"),
-            GenerateMipmapsForGPUTexture          = apiGetFunctionAddress(SDL.getLibrary(), "SDL_GenerateMipmapsForGPUTexture"),
-            BlitGPUTexture                        = apiGetFunctionAddress(SDL.getLibrary(), "SDL_BlitGPUTexture"),
-            WindowSupportsGPUSwapchainComposition = apiGetFunctionAddress(SDL.getLibrary(), "SDL_WindowSupportsGPUSwapchainComposition"),
-            WindowSupportsGPUPresentMode          = apiGetFunctionAddress(SDL.getLibrary(), "SDL_WindowSupportsGPUPresentMode"),
-            ClaimWindowForGPUDevice               = apiGetFunctionAddress(SDL.getLibrary(), "SDL_ClaimWindowForGPUDevice"),
-            ReleaseWindowFromGPUDevice            = apiGetFunctionAddress(SDL.getLibrary(), "SDL_ReleaseWindowFromGPUDevice"),
-            SetGPUSwapchainParameters             = apiGetFunctionAddress(SDL.getLibrary(), "SDL_SetGPUSwapchainParameters"),
-            SetGPUAllowedFramesInFlight           = apiGetFunctionAddress(SDL.getLibrary(), "SDL_SetGPUAllowedFramesInFlight"),
-            GetGPUSwapchainTextureFormat          = apiGetFunctionAddress(SDL.getLibrary(), "SDL_GetGPUSwapchainTextureFormat"),
-            AcquireGPUSwapchainTexture            = apiGetFunctionAddress(SDL.getLibrary(), "SDL_AcquireGPUSwapchainTexture"),
-            WaitForGPUSwapchain                   = apiGetFunctionAddress(SDL.getLibrary(), "SDL_WaitForGPUSwapchain"),
-            WaitAndAcquireGPUSwapchainTexture     = apiGetFunctionAddress(SDL.getLibrary(), "SDL_WaitAndAcquireGPUSwapchainTexture"),
-            SubmitGPUCommandBuffer                = apiGetFunctionAddress(SDL.getLibrary(), "SDL_SubmitGPUCommandBuffer"),
-            SubmitGPUCommandBufferAndAcquireFence = apiGetFunctionAddress(SDL.getLibrary(), "SDL_SubmitGPUCommandBufferAndAcquireFence"),
-            CancelGPUCommandBuffer                = apiGetFunctionAddress(SDL.getLibrary(), "SDL_CancelGPUCommandBuffer"),
-            WaitForGPUIdle                        = apiGetFunctionAddress(SDL.getLibrary(), "SDL_WaitForGPUIdle"),
-            WaitForGPUFences                      = apiGetFunctionAddress(SDL.getLibrary(), "SDL_WaitForGPUFences"),
-            QueryGPUFence                         = apiGetFunctionAddress(SDL.getLibrary(), "SDL_QueryGPUFence"),
-            ReleaseGPUFence                       = apiGetFunctionAddress(SDL.getLibrary(), "SDL_ReleaseGPUFence"),
-            GPUTextureFormatTexelBlockSize        = apiGetFunctionAddress(SDL.getLibrary(), "SDL_GPUTextureFormatTexelBlockSize"),
-            GPUTextureSupportsFormat              = apiGetFunctionAddress(SDL.getLibrary(), "SDL_GPUTextureSupportsFormat"),
-            GPUTextureSupportsSampleCount         = apiGetFunctionAddress(SDL.getLibrary(), "SDL_GPUTextureSupportsSampleCount"),
-            CalculateGPUTextureFormatSize         = apiGetFunctionAddress(SDL.getLibrary(), "SDL_CalculateGPUTextureFormatSize"),
-            GetPixelFormatFromGPUTextureFormat    = apiGetFunctionAddress(SDL.getLibrary(), "SDL_GetPixelFormatFromGPUTextureFormat"),
-            GetGPUTextureFormatFromPixelFormat    = apiGetFunctionAddress(SDL.getLibrary(), "SDL_GetGPUTextureFormatFromPixelFormat");
-
+    @FFMPrefix("SDL_")
+    public interface Binding {
+        boolean GPUSupportsShaderFormats(@FFMUnsigned int format_flags, @FFMNullable @FFMPointer long name);
+        boolean GPUSupportsProperties(@FFMUnsigned int props);
+        @FFMPointer long CreateGPUDevice(@FFMUnsigned int format_flags, boolean debug_mode, @FFMNullable @FFMPointer long name);
+        @FFMPointer long CreateGPUDeviceWithProperties(@FFMUnsigned int props);
+        void DestroyGPUDevice(@FFMPointer long device);
+        int GetNumGPUDrivers();
+        @FFMPointer long GetGPUDriver(int index);
+        @FFMPointer long GetGPUDeviceDriver(@FFMPointer long device);
+        int GetGPUShaderFormats(@FFMPointer long device);
+        int GetGPUDeviceProperties(@FFMPointer long device);
+        @FFMPointer long CreateGPUComputePipeline(@FFMPointer long device, @FFMPointer long createinfo);
+        @FFMPointer long CreateGPUGraphicsPipeline(@FFMPointer long device, @FFMPointer long createinfo);
+        @FFMPointer long CreateGPUSampler(@FFMPointer long device, @FFMPointer long createinfo);
+        @FFMPointer long CreateGPUShader(@FFMPointer long device, @FFMPointer long createinfo);
+        @FFMPointer long CreateGPUTexture(@FFMPointer long device, @FFMPointer long createinfo);
+        @FFMPointer long CreateGPUBuffer(@FFMPointer long device, @FFMPointer long createinfo);
+        @FFMPointer long CreateGPUTransferBuffer(@FFMPointer long device, @FFMPointer long createinfo);
+        void SetGPUBufferName(@FFMPointer long device, @FFMPointer long buffer, @FFMPointer long text);
+        void SetGPUTextureName(@FFMPointer long device, @FFMPointer long texture, @FFMPointer long text);
+        void InsertGPUDebugLabel(@FFMPointer long command_buffer, @FFMPointer long text);
+        void PushGPUDebugGroup(@FFMPointer long command_buffer, @FFMPointer long name);
+        void PopGPUDebugGroup(@FFMPointer long command_buffer);
+        void ReleaseGPUTexture(@FFMPointer long device, @FFMPointer long texture);
+        void ReleaseGPUSampler(@FFMPointer long device, @FFMPointer long sampler);
+        void ReleaseGPUBuffer(@FFMPointer long device, @FFMPointer long buffer);
+        void ReleaseGPUTransferBuffer(@FFMPointer long device, @FFMPointer long transfer_buffer);
+        void ReleaseGPUComputePipeline(@FFMPointer long device, @FFMPointer long compute_pipeline);
+        void ReleaseGPUShader(@FFMPointer long device, @FFMPointer long shader);
+        void ReleaseGPUGraphicsPipeline(@FFMPointer long device, @FFMPointer long graphics_pipeline);
+        @FFMPointer long AcquireGPUCommandBuffer(@FFMPointer long device);
+        void PushGPUVertexUniformData(@FFMPointer long command_buffer, @FFMUnsigned int slot_index, @FFMPointer long data, @FFMUnsigned int length);
+        void PushGPUFragmentUniformData(@FFMPointer long command_buffer, @FFMUnsigned int slot_index, @FFMPointer long data, @FFMUnsigned int length);
+        void PushGPUComputeUniformData(@FFMPointer long command_buffer, @FFMUnsigned int slot_index, @FFMPointer long data, @FFMUnsigned int length);
+        @FFMPointer long BeginGPURenderPass(@FFMPointer long command_buffer, @FFMNullable @FFMPointer long color_target_infos, @FFMUnsigned int num_color_targets, @FFMNullable @FFMPointer long depth_stencil_target_info);
+        void BindGPUGraphicsPipeline(@FFMPointer long render_pass, @FFMPointer long graphics_pipeline);
+        void SetGPUViewport(@FFMPointer long render_pass, @FFMPointer long viewport);
+        void SetGPUScissor(@FFMPointer long render_pass, @FFMPointer long scissor);
+        void SetGPUBlendConstants(@FFMPointer long render_pass, @FFMByValue SDL_FColor.FFM blend_constants);
+        void SetGPUStencilReference(@FFMPointer long render_pass, @FFMUnsigned byte reference);
+        void BindGPUVertexBuffers(@FFMPointer long render_pass, @FFMUnsigned int first_slot, @FFMNullable @FFMPointer long bindings, @FFMUnsigned int num_bindings);
+        void BindGPUIndexBuffer(@FFMPointer long render_pass, @FFMPointer long binding, @FFMUnsigned int index_element_size);
+        void BindGPUVertexSamplers(@FFMPointer long render_pass, @FFMUnsigned int first_slot, @FFMNullable @FFMPointer long texture_sampler_bindings, @FFMUnsigned int num_bindings);
+        void BindGPUVertexStorageTextures(@FFMPointer long render_pass, @FFMUnsigned int first_slot, @FFMNullable @FFMPointer long storage_textures, @FFMUnsigned int num_bindings);
+        void BindGPUVertexStorageBuffers(@FFMPointer long render_pass, @FFMUnsigned int first_slot, @FFMNullable @FFMPointer long storage_buffers, @FFMUnsigned int num_bindings);
+        void BindGPUFragmentSamplers(@FFMPointer long render_pass, @FFMUnsigned int first_slot, @FFMNullable @FFMPointer long texture_sampler_bindings, @FFMUnsigned int num_bindings);
+        void BindGPUFragmentStorageTextures(@FFMPointer long render_pass, @FFMUnsigned int first_slot, @FFMNullable @FFMPointer long storage_textures, @FFMUnsigned int num_bindings);
+        void BindGPUFragmentStorageBuffers(@FFMPointer long render_pass, @FFMUnsigned int first_slot, @FFMNullable @FFMPointer long storage_buffers, @FFMUnsigned int num_bindings);
+        void DrawGPUIndexedPrimitives(@FFMPointer long render_pass, @FFMUnsigned int num_indices, @FFMUnsigned int num_instances, @FFMUnsigned int first_index, int vertex_offset, @FFMUnsigned int first_instance);
+        void DrawGPUPrimitives(@FFMPointer long render_pass, @FFMUnsigned int num_vertices, @FFMUnsigned int num_instances, @FFMUnsigned int first_vertex, @FFMUnsigned int first_instance);
+        void DrawGPUPrimitivesIndirect(@FFMPointer long render_pass, @FFMPointer long buffer, @FFMUnsigned int offset, @FFMUnsigned int draw_count);
+        void DrawGPUIndexedPrimitivesIndirect(@FFMPointer long render_pass, @FFMPointer long buffer, @FFMUnsigned int offset, @FFMUnsigned int draw_count);
+        void EndGPURenderPass(@FFMPointer long render_pass);
+        @FFMPointer long BeginGPUComputePass(@FFMPointer long command_buffer, @FFMNullable @FFMPointer long storage_texture_bindings, @FFMUnsigned int num_storage_texture_bindings, @FFMNullable @FFMPointer long storage_buffer_bindings, @FFMUnsigned int num_storage_buffer_bindings);
+        void BindGPUComputePipeline(@FFMPointer long compute_pass, @FFMPointer long compute_pipeline);
+        void BindGPUComputeSamplers(@FFMPointer long compute_pass, @FFMUnsigned int first_slot, @FFMNullable @FFMPointer long texture_sampler_bindings, @FFMUnsigned int num_bindings);
+        void BindGPUComputeStorageTextures(@FFMPointer long compute_pass, @FFMUnsigned int first_slot, @FFMNullable @FFMPointer long storage_textures, @FFMUnsigned int num_bindings);
+        void BindGPUComputeStorageBuffers(@FFMPointer long compute_pass, @FFMUnsigned int first_slot, @FFMNullable @FFMPointer long storage_buffers, @FFMUnsigned int num_bindings);
+        void DispatchGPUCompute(@FFMPointer long compute_pass, @FFMUnsigned int groupcount_x, @FFMUnsigned int groupcount_y, @FFMUnsigned int groupcount_z);
+        void DispatchGPUComputeIndirect(@FFMPointer long compute_pass, @FFMPointer long buffer, @FFMUnsigned int offset);
+        void EndGPUComputePass(@FFMPointer long compute_pass);
+        @FFMPointer long MapGPUTransferBuffer(@FFMPointer long device, @FFMPointer long transfer_buffer, boolean cycle);
+        void UnmapGPUTransferBuffer(@FFMPointer long device, @FFMPointer long transfer_buffer);
+        @FFMPointer long BeginGPUCopyPass(@FFMPointer long command_buffer);
+        void UploadToGPUTexture(@FFMPointer long copy_pass, @FFMPointer long source, @FFMPointer long destination, boolean cycle);
+        void UploadToGPUBuffer(@FFMPointer long copy_pass, @FFMPointer long source, @FFMPointer long destination, boolean cycle);
+        void CopyGPUTextureToTexture(@FFMPointer long copy_pass, @FFMPointer long source, @FFMPointer long destination, @FFMUnsigned int w, @FFMUnsigned int h, @FFMUnsigned int d, boolean cycle);
+        void CopyGPUBufferToBuffer(@FFMPointer long copy_pass, @FFMPointer long source, @FFMPointer long destination, @FFMUnsigned int size, boolean cycle);
+        void DownloadFromGPUTexture(@FFMPointer long copy_pass, @FFMPointer long source, @FFMPointer long destination);
+        void DownloadFromGPUBuffer(@FFMPointer long copy_pass, @FFMPointer long source, @FFMPointer long destination);
+        void EndGPUCopyPass(@FFMPointer long copy_pass);
+        void GenerateMipmapsForGPUTexture(@FFMPointer long command_buffer, @FFMPointer long texture);
+        void BlitGPUTexture(@FFMPointer long command_buffer, @FFMPointer long info);
+        boolean WindowSupportsGPUSwapchainComposition(@FFMPointer long device, @FFMPointer long window, @FFMUnsigned int swapchain_composition);
+        boolean WindowSupportsGPUPresentMode(@FFMPointer long device, @FFMPointer long window, @FFMUnsigned int present_mode);
+        boolean ClaimWindowForGPUDevice(@FFMPointer long device, @FFMPointer long window);
+        void ReleaseWindowFromGPUDevice(@FFMPointer long device, @FFMPointer long window);
+        boolean SetGPUSwapchainParameters(@FFMPointer long device, @FFMPointer long window, @FFMUnsigned int swapchain_composition, @FFMUnsigned int present_mode);
+        boolean SetGPUAllowedFramesInFlight(@FFMPointer long device, @FFMUnsigned int allowed_frames_in_flight);
+        int GetGPUSwapchainTextureFormat(@FFMPointer long device, @FFMPointer long window);
+        boolean AcquireGPUSwapchainTexture(@FFMPointer long command_buffer, @FFMPointer long window, @FFMPointer long swapchain_texture, @FFMNullable @FFMPointer long swapchain_texture_width, @FFMNullable @FFMPointer long swapchain_texture_height);
+        boolean WaitForGPUSwapchain(@FFMPointer long device, @FFMPointer long window);
+        boolean WaitAndAcquireGPUSwapchainTexture(@FFMPointer long command_buffer, @FFMPointer long window, @FFMPointer long swapchain_texture, @FFMNullable @FFMPointer long swapchain_texture_width, @FFMNullable @FFMPointer long swapchain_texture_height);
+        boolean SubmitGPUCommandBuffer(@FFMPointer long command_buffer);
+        @FFMPointer long SubmitGPUCommandBufferAndAcquireFence(@FFMPointer long command_buffer);
+        boolean CancelGPUCommandBuffer(@FFMPointer long command_buffer);
+        boolean WaitForGPUIdle(@FFMPointer long device);
+        boolean WaitForGPUFences(@FFMPointer long device, boolean wait_all, @FFMNullable @FFMPointer long fences, @FFMUnsigned int num_fences);
+        boolean QueryGPUFence(@FFMPointer long device, @FFMPointer long fence);
+        void ReleaseGPUFence(@FFMPointer long device, @FFMPointer long fence);
+        int GPUTextureFormatTexelBlockSize(@FFMUnsigned int format);
+        boolean GPUTextureSupportsFormat(@FFMPointer long device, @FFMUnsigned int format, @FFMUnsigned int type, @FFMUnsigned int usage);
+        boolean GPUTextureSupportsSampleCount(@FFMPointer long device, @FFMUnsigned int format, @FFMUnsigned int sample_count);
+        int CalculateGPUTextureFormatSize(@FFMUnsigned int format, @FFMUnsigned int width, @FFMUnsigned int height, @FFMUnsigned int depth_or_layer_count);
+        int GetPixelFormatFromGPUTextureFormat(@FFMUnsigned int format);
+        int GetGPUTextureFormatFromPixelFormat(@FFMUnsigned int format);
     }
 
     public static final int
@@ -491,28 +485,21 @@ public class SDLGPU {
     // --- [ SDL_GPUSupportsShaderFormats ] ---
 
     /** {@code bool SDL_GPUSupportsShaderFormats(SDL_GPUShaderFormat format_flags, char const * name)} */
-    public static boolean nSDL_GPUSupportsShaderFormats(int format_flags, long name) {
-        long __functionAddress = Functions.GPUSupportsShaderFormats;
-        return invokePZ(format_flags, name, __functionAddress);
-    }
-
-    /** {@code bool SDL_GPUSupportsShaderFormats(SDL_GPUShaderFormat format_flags, char const * name)} */
-    @NativeType("bool")
-    public static boolean SDL_GPUSupportsShaderFormats(@NativeType("SDL_GPUShaderFormat") int format_flags, @NativeType("char const *") @Nullable ByteBuffer name) {
+    public static @NativeType("bool") boolean SDL_GPUSupportsShaderFormats(@NativeType("SDL_GPUShaderFormat") int format_flags, @Nullable @NativeType("char const *") ByteBuffer name) {
         if (CHECKS) {
             checkNT1Safe(name);
         }
-        return nSDL_GPUSupportsShaderFormats(format_flags, memAddressSafe(name));
+        return $.GPUSupportsShaderFormats(format_flags, memAddressSafe(name));
     }
 
     /** {@code bool SDL_GPUSupportsShaderFormats(SDL_GPUShaderFormat format_flags, char const * name)} */
-    @NativeType("bool")
-    public static boolean SDL_GPUSupportsShaderFormats(@NativeType("SDL_GPUShaderFormat") int format_flags, @NativeType("char const *") @Nullable CharSequence name) {
-        MemoryStack stack = stackGet(); int stackPointer = stack.getPointer();
+    public static @NativeType("bool") boolean SDL_GPUSupportsShaderFormats(@NativeType("SDL_GPUShaderFormat") int format_flags, @Nullable @NativeType("char const *") CharSequence name) {
+        var stack = stackGet();
+        var stackPointer = stack.getPointer();
         try {
             stack.nUTF8Safe(name, true);
-            long nameEncoded = name == null ? NULL : stack.getPointerAddress();
-            return nSDL_GPUSupportsShaderFormats(format_flags, nameEncoded);
+            var nameEncoded = name == null ? NULL : stack.getPointerAddress();
+            return $.GPUSupportsShaderFormats(format_flags, nameEncoded);
         } finally {
             stack.setPointer(stackPointer);
         }
@@ -521,37 +508,28 @@ public class SDLGPU {
     // --- [ SDL_GPUSupportsProperties ] ---
 
     /** {@code bool SDL_GPUSupportsProperties(SDL_PropertiesID props)} */
-    @NativeType("bool")
-    public static boolean SDL_GPUSupportsProperties(@NativeType("SDL_PropertiesID") int props) {
-        long __functionAddress = Functions.GPUSupportsProperties;
-        return invokeZ(props, __functionAddress);
+    public static @NativeType("bool") boolean SDL_GPUSupportsProperties(@NativeType("SDL_PropertiesID") int props) {
+        return $.GPUSupportsProperties(props);
     }
 
     // --- [ SDL_CreateGPUDevice ] ---
 
     /** {@code SDL_GPUDevice * SDL_CreateGPUDevice(SDL_GPUShaderFormat format_flags, bool debug_mode, char const * name)} */
-    public static long nSDL_CreateGPUDevice(int format_flags, boolean debug_mode, long name) {
-        long __functionAddress = Functions.CreateGPUDevice;
-        return invokePP(format_flags, debug_mode, name, __functionAddress);
-    }
-
-    /** {@code SDL_GPUDevice * SDL_CreateGPUDevice(SDL_GPUShaderFormat format_flags, bool debug_mode, char const * name)} */
-    @NativeType("SDL_GPUDevice *")
-    public static long SDL_CreateGPUDevice(@NativeType("SDL_GPUShaderFormat") int format_flags, @NativeType("bool") boolean debug_mode, @NativeType("char const *") @Nullable ByteBuffer name) {
+    public static @NativeType("SDL_GPUDevice *") long SDL_CreateGPUDevice(@NativeType("SDL_GPUShaderFormat") int format_flags, @NativeType("bool") boolean debug_mode, @Nullable @NativeType("char const *") ByteBuffer name) {
         if (CHECKS) {
             checkNT1Safe(name);
         }
-        return nSDL_CreateGPUDevice(format_flags, debug_mode, memAddressSafe(name));
+        return $.CreateGPUDevice(format_flags, debug_mode, memAddressSafe(name));
     }
 
     /** {@code SDL_GPUDevice * SDL_CreateGPUDevice(SDL_GPUShaderFormat format_flags, bool debug_mode, char const * name)} */
-    @NativeType("SDL_GPUDevice *")
-    public static long SDL_CreateGPUDevice(@NativeType("SDL_GPUShaderFormat") int format_flags, @NativeType("bool") boolean debug_mode, @NativeType("char const *") @Nullable CharSequence name) {
-        MemoryStack stack = stackGet(); int stackPointer = stack.getPointer();
+    public static @NativeType("SDL_GPUDevice *") long SDL_CreateGPUDevice(@NativeType("SDL_GPUShaderFormat") int format_flags, @NativeType("bool") boolean debug_mode, @Nullable @NativeType("char const *") CharSequence name) {
+        var stack = stackGet();
+        var stackPointer = stack.getPointer();
         try {
             stack.nUTF8Safe(name, true);
-            long nameEncoded = name == null ? NULL : stack.getPointerAddress();
-            return nSDL_CreateGPUDevice(format_flags, debug_mode, nameEncoded);
+            var nameEncoded = name == null ? NULL : stack.getPointerAddress();
+            return $.CreateGPUDevice(format_flags, debug_mode, nameEncoded);
         } finally {
             stack.setPointer(stackPointer);
         }
@@ -560,236 +538,137 @@ public class SDLGPU {
     // --- [ SDL_CreateGPUDeviceWithProperties ] ---
 
     /** {@code SDL_GPUDevice * SDL_CreateGPUDeviceWithProperties(SDL_PropertiesID props)} */
-    @NativeType("SDL_GPUDevice *")
-    public static long SDL_CreateGPUDeviceWithProperties(@NativeType("SDL_PropertiesID") int props) {
-        long __functionAddress = Functions.CreateGPUDeviceWithProperties;
-        return invokeP(props, __functionAddress);
+    public static @NativeType("SDL_GPUDevice *") long SDL_CreateGPUDeviceWithProperties(@NativeType("SDL_PropertiesID") int props) {
+        return $.CreateGPUDeviceWithProperties(props);
     }
 
     // --- [ SDL_DestroyGPUDevice ] ---
 
     /** {@code void SDL_DestroyGPUDevice(SDL_GPUDevice * device)} */
     public static void SDL_DestroyGPUDevice(@NativeType("SDL_GPUDevice *") long device) {
-        long __functionAddress = Functions.DestroyGPUDevice;
-        if (CHECKS) {
-            check(device);
-        }
-        invokePV(device, __functionAddress);
+        $.DestroyGPUDevice(device);
     }
 
     // --- [ SDL_GetNumGPUDrivers ] ---
 
     /** {@code int SDL_GetNumGPUDrivers(void)} */
     public static int SDL_GetNumGPUDrivers() {
-        long __functionAddress = Functions.GetNumGPUDrivers;
-        return invokeI(__functionAddress);
+        return $.GetNumGPUDrivers();
     }
 
     // --- [ SDL_GetGPUDriver ] ---
 
     /** {@code char const * SDL_GetGPUDriver(int index)} */
-    public static long nSDL_GetGPUDriver(int index) {
-        long __functionAddress = Functions.GetGPUDriver;
-        return invokeP(index, __functionAddress);
-    }
-
-    /** {@code char const * SDL_GetGPUDriver(int index)} */
-    @NativeType("char const *")
-    public static @Nullable String SDL_GetGPUDriver(int index) {
-        long __result = nSDL_GetGPUDriver(index);
+    public static @Nullable @NativeType("char const *") String SDL_GetGPUDriver(int index) {
+        var __result = $.GetGPUDriver(index);
         return memUTF8Safe(__result);
     }
 
     // --- [ SDL_GetGPUDeviceDriver ] ---
 
     /** {@code char const * SDL_GetGPUDeviceDriver(SDL_GPUDevice * device)} */
-    public static long nSDL_GetGPUDeviceDriver(long device) {
-        long __functionAddress = Functions.GetGPUDeviceDriver;
-        if (CHECKS) {
-            check(device);
-        }
-        return invokePP(device, __functionAddress);
-    }
-
-    /** {@code char const * SDL_GetGPUDeviceDriver(SDL_GPUDevice * device)} */
-    @NativeType("char const *")
-    public static @Nullable String SDL_GetGPUDeviceDriver(@NativeType("SDL_GPUDevice *") long device) {
-        long __result = nSDL_GetGPUDeviceDriver(device);
+    public static @Nullable @NativeType("char const *") String SDL_GetGPUDeviceDriver(@NativeType("SDL_GPUDevice *") long device) {
+        var __result = $.GetGPUDeviceDriver(device);
         return memUTF8Safe(__result);
     }
 
     // --- [ SDL_GetGPUShaderFormats ] ---
 
     /** {@code SDL_GPUShaderFormat SDL_GetGPUShaderFormats(SDL_GPUDevice * device)} */
-    @NativeType("SDL_GPUShaderFormat")
-    public static int SDL_GetGPUShaderFormats(@NativeType("SDL_GPUDevice *") long device) {
-        long __functionAddress = Functions.GetGPUShaderFormats;
-        if (CHECKS) {
-            check(device);
-        }
-        return invokePI(device, __functionAddress);
+    public static @NativeType("SDL_GPUShaderFormat") int SDL_GetGPUShaderFormats(@NativeType("SDL_GPUDevice *") long device) {
+        return $.GetGPUShaderFormats(device);
     }
 
     // --- [ SDL_GetGPUDeviceProperties ] ---
 
     /** {@code SDL_PropertiesID SDL_GetGPUDeviceProperties(SDL_GPUDevice * device)} */
-    @NativeType("SDL_PropertiesID")
-    public static int SDL_GetGPUDeviceProperties(@NativeType("SDL_GPUDevice *") long device) {
-        long __functionAddress = Functions.GetGPUDeviceProperties;
-        if (CHECKS) {
-            check(device);
-        }
-        return invokePI(device, __functionAddress);
+    public static @NativeType("SDL_PropertiesID") int SDL_GetGPUDeviceProperties(@NativeType("SDL_GPUDevice *") long device) {
+        return $.GetGPUDeviceProperties(device);
     }
 
     // --- [ SDL_CreateGPUComputePipeline ] ---
 
     /** {@code SDL_GPUComputePipeline * SDL_CreateGPUComputePipeline(SDL_GPUDevice * device, SDL_GPUComputePipelineCreateInfo const * createinfo)} */
     public static long nSDL_CreateGPUComputePipeline(long device, long createinfo) {
-        long __functionAddress = Functions.CreateGPUComputePipeline;
         if (CHECKS) {
-            check(device);
             SDL_GPUComputePipelineCreateInfo.validate(createinfo);
         }
-        return invokePPP(device, createinfo, __functionAddress);
+        return $.CreateGPUComputePipeline(device, createinfo);
     }
 
     /** {@code SDL_GPUComputePipeline * SDL_CreateGPUComputePipeline(SDL_GPUDevice * device, SDL_GPUComputePipelineCreateInfo const * createinfo)} */
-    @NativeType("SDL_GPUComputePipeline *")
-    public static long SDL_CreateGPUComputePipeline(@NativeType("SDL_GPUDevice *") long device, @NativeType("SDL_GPUComputePipelineCreateInfo const *") SDL_GPUComputePipelineCreateInfo createinfo) {
+    public static @NativeType("SDL_GPUComputePipeline *") long SDL_CreateGPUComputePipeline(@NativeType("SDL_GPUDevice *") long device, @NativeType("SDL_GPUComputePipelineCreateInfo const *") SDL_GPUComputePipelineCreateInfo createinfo) {
         return nSDL_CreateGPUComputePipeline(device, createinfo.address());
     }
 
     // --- [ SDL_CreateGPUGraphicsPipeline ] ---
 
     /** {@code SDL_GPUGraphicsPipeline * SDL_CreateGPUGraphicsPipeline(SDL_GPUDevice * device, SDL_GPUGraphicsPipelineCreateInfo const * createinfo)} */
-    public static long nSDL_CreateGPUGraphicsPipeline(long device, long createinfo) {
-        long __functionAddress = Functions.CreateGPUGraphicsPipeline;
-        if (CHECKS) {
-            check(device);
-        }
-        return invokePPP(device, createinfo, __functionAddress);
-    }
-
-    /** {@code SDL_GPUGraphicsPipeline * SDL_CreateGPUGraphicsPipeline(SDL_GPUDevice * device, SDL_GPUGraphicsPipelineCreateInfo const * createinfo)} */
-    @NativeType("SDL_GPUGraphicsPipeline *")
-    public static long SDL_CreateGPUGraphicsPipeline(@NativeType("SDL_GPUDevice *") long device, @NativeType("SDL_GPUGraphicsPipelineCreateInfo const *") SDL_GPUGraphicsPipelineCreateInfo createinfo) {
-        return nSDL_CreateGPUGraphicsPipeline(device, createinfo.address());
+    public static @NativeType("SDL_GPUGraphicsPipeline *") long SDL_CreateGPUGraphicsPipeline(@NativeType("SDL_GPUDevice *") long device, @NativeType("SDL_GPUGraphicsPipelineCreateInfo const *") SDL_GPUGraphicsPipelineCreateInfo createinfo) {
+        return $.CreateGPUGraphicsPipeline(device, createinfo.address());
     }
 
     // --- [ SDL_CreateGPUSampler ] ---
 
     /** {@code SDL_GPUSampler * SDL_CreateGPUSampler(SDL_GPUDevice * device, SDL_GPUSamplerCreateInfo const * createinfo)} */
-    public static long nSDL_CreateGPUSampler(long device, long createinfo) {
-        long __functionAddress = Functions.CreateGPUSampler;
-        if (CHECKS) {
-            check(device);
-        }
-        return invokePPP(device, createinfo, __functionAddress);
-    }
-
-    /** {@code SDL_GPUSampler * SDL_CreateGPUSampler(SDL_GPUDevice * device, SDL_GPUSamplerCreateInfo const * createinfo)} */
-    @NativeType("SDL_GPUSampler *")
-    public static long SDL_CreateGPUSampler(@NativeType("SDL_GPUDevice *") long device, @NativeType("SDL_GPUSamplerCreateInfo const *") SDL_GPUSamplerCreateInfo createinfo) {
-        return nSDL_CreateGPUSampler(device, createinfo.address());
+    public static @NativeType("SDL_GPUSampler *") long SDL_CreateGPUSampler(@NativeType("SDL_GPUDevice *") long device, @NativeType("SDL_GPUSamplerCreateInfo const *") SDL_GPUSamplerCreateInfo createinfo) {
+        return $.CreateGPUSampler(device, createinfo.address());
     }
 
     // --- [ SDL_CreateGPUShader ] ---
 
     /** {@code SDL_GPUShader * SDL_CreateGPUShader(SDL_GPUDevice * device, SDL_GPUShaderCreateInfo const * createinfo)} */
     public static long nSDL_CreateGPUShader(long device, long createinfo) {
-        long __functionAddress = Functions.CreateGPUShader;
         if (CHECKS) {
-            check(device);
             SDL_GPUShaderCreateInfo.validate(createinfo);
         }
-        return invokePPP(device, createinfo, __functionAddress);
+        return $.CreateGPUShader(device, createinfo);
     }
 
     /** {@code SDL_GPUShader * SDL_CreateGPUShader(SDL_GPUDevice * device, SDL_GPUShaderCreateInfo const * createinfo)} */
-    @NativeType("SDL_GPUShader *")
-    public static long SDL_CreateGPUShader(@NativeType("SDL_GPUDevice *") long device, @NativeType("SDL_GPUShaderCreateInfo const *") SDL_GPUShaderCreateInfo createinfo) {
+    public static @NativeType("SDL_GPUShader *") long SDL_CreateGPUShader(@NativeType("SDL_GPUDevice *") long device, @NativeType("SDL_GPUShaderCreateInfo const *") SDL_GPUShaderCreateInfo createinfo) {
         return nSDL_CreateGPUShader(device, createinfo.address());
     }
 
     // --- [ SDL_CreateGPUTexture ] ---
 
     /** {@code SDL_GPUTexture * SDL_CreateGPUTexture(SDL_GPUDevice * device, SDL_GPUTextureCreateInfo const * createinfo)} */
-    public static long nSDL_CreateGPUTexture(long device, long createinfo) {
-        long __functionAddress = Functions.CreateGPUTexture;
-        if (CHECKS) {
-            check(device);
-        }
-        return invokePPP(device, createinfo, __functionAddress);
-    }
-
-    /** {@code SDL_GPUTexture * SDL_CreateGPUTexture(SDL_GPUDevice * device, SDL_GPUTextureCreateInfo const * createinfo)} */
-    @NativeType("SDL_GPUTexture *")
-    public static long SDL_CreateGPUTexture(@NativeType("SDL_GPUDevice *") long device, @NativeType("SDL_GPUTextureCreateInfo const *") SDL_GPUTextureCreateInfo createinfo) {
-        return nSDL_CreateGPUTexture(device, createinfo.address());
+    public static @NativeType("SDL_GPUTexture *") long SDL_CreateGPUTexture(@NativeType("SDL_GPUDevice *") long device, @NativeType("SDL_GPUTextureCreateInfo const *") SDL_GPUTextureCreateInfo createinfo) {
+        return $.CreateGPUTexture(device, createinfo.address());
     }
 
     // --- [ SDL_CreateGPUBuffer ] ---
 
     /** {@code SDL_GPUBuffer * SDL_CreateGPUBuffer(SDL_GPUDevice * device, SDL_GPUBufferCreateInfo const * createinfo)} */
-    public static long nSDL_CreateGPUBuffer(long device, long createinfo) {
-        long __functionAddress = Functions.CreateGPUBuffer;
-        if (CHECKS) {
-            check(device);
-        }
-        return invokePPP(device, createinfo, __functionAddress);
-    }
-
-    /** {@code SDL_GPUBuffer * SDL_CreateGPUBuffer(SDL_GPUDevice * device, SDL_GPUBufferCreateInfo const * createinfo)} */
-    @NativeType("SDL_GPUBuffer *")
-    public static long SDL_CreateGPUBuffer(@NativeType("SDL_GPUDevice *") long device, @NativeType("SDL_GPUBufferCreateInfo const *") SDL_GPUBufferCreateInfo createinfo) {
-        return nSDL_CreateGPUBuffer(device, createinfo.address());
+    public static @NativeType("SDL_GPUBuffer *") long SDL_CreateGPUBuffer(@NativeType("SDL_GPUDevice *") long device, @NativeType("SDL_GPUBufferCreateInfo const *") SDL_GPUBufferCreateInfo createinfo) {
+        return $.CreateGPUBuffer(device, createinfo.address());
     }
 
     // --- [ SDL_CreateGPUTransferBuffer ] ---
 
     /** {@code SDL_GPUTransferBuffer * SDL_CreateGPUTransferBuffer(SDL_GPUDevice * device, SDL_GPUTransferBufferCreateInfo const * createinfo)} */
-    public static long nSDL_CreateGPUTransferBuffer(long device, long createinfo) {
-        long __functionAddress = Functions.CreateGPUTransferBuffer;
-        if (CHECKS) {
-            check(device);
-        }
-        return invokePPP(device, createinfo, __functionAddress);
-    }
-
-    /** {@code SDL_GPUTransferBuffer * SDL_CreateGPUTransferBuffer(SDL_GPUDevice * device, SDL_GPUTransferBufferCreateInfo const * createinfo)} */
-    @NativeType("SDL_GPUTransferBuffer *")
-    public static long SDL_CreateGPUTransferBuffer(@NativeType("SDL_GPUDevice *") long device, @NativeType("SDL_GPUTransferBufferCreateInfo const *") SDL_GPUTransferBufferCreateInfo createinfo) {
-        return nSDL_CreateGPUTransferBuffer(device, createinfo.address());
+    public static @NativeType("SDL_GPUTransferBuffer *") long SDL_CreateGPUTransferBuffer(@NativeType("SDL_GPUDevice *") long device, @NativeType("SDL_GPUTransferBufferCreateInfo const *") SDL_GPUTransferBufferCreateInfo createinfo) {
+        return $.CreateGPUTransferBuffer(device, createinfo.address());
     }
 
     // --- [ SDL_SetGPUBufferName ] ---
-
-    /** {@code void SDL_SetGPUBufferName(SDL_GPUDevice * device, SDL_GPUBuffer * buffer, char const * text)} */
-    public static void nSDL_SetGPUBufferName(long device, long buffer, long text) {
-        long __functionAddress = Functions.SetGPUBufferName;
-        if (CHECKS) {
-            check(device);
-            check(buffer);
-        }
-        invokePPPV(device, buffer, text, __functionAddress);
-    }
 
     /** {@code void SDL_SetGPUBufferName(SDL_GPUDevice * device, SDL_GPUBuffer * buffer, char const * text)} */
     public static void SDL_SetGPUBufferName(@NativeType("SDL_GPUDevice *") long device, @NativeType("SDL_GPUBuffer *") long buffer, @NativeType("char const *") ByteBuffer text) {
         if (CHECKS) {
             checkNT1(text);
         }
-        nSDL_SetGPUBufferName(device, buffer, memAddress(text));
+        $.SetGPUBufferName(device, buffer, memAddress(text));
     }
 
     /** {@code void SDL_SetGPUBufferName(SDL_GPUDevice * device, SDL_GPUBuffer * buffer, char const * text)} */
     public static void SDL_SetGPUBufferName(@NativeType("SDL_GPUDevice *") long device, @NativeType("SDL_GPUBuffer *") long buffer, @NativeType("char const *") CharSequence text) {
-        MemoryStack stack = stackGet(); int stackPointer = stack.getPointer();
+        var stack = stackGet();
+        var stackPointer = stack.getPointer();
         try {
             stack.nUTF8(text, true);
-            long textEncoded = stack.getPointerAddress();
-            nSDL_SetGPUBufferName(device, buffer, textEncoded);
+            var textEncoded = stack.getPointerAddress();
+            $.SetGPUBufferName(device, buffer, textEncoded);
         } finally {
             stack.setPointer(stackPointer);
         }
@@ -798,30 +677,21 @@ public class SDLGPU {
     // --- [ SDL_SetGPUTextureName ] ---
 
     /** {@code void SDL_SetGPUTextureName(SDL_GPUDevice * device, SDL_GPUTexture * texture, char const * text)} */
-    public static void nSDL_SetGPUTextureName(long device, long texture, long text) {
-        long __functionAddress = Functions.SetGPUTextureName;
-        if (CHECKS) {
-            check(device);
-            check(texture);
-        }
-        invokePPPV(device, texture, text, __functionAddress);
-    }
-
-    /** {@code void SDL_SetGPUTextureName(SDL_GPUDevice * device, SDL_GPUTexture * texture, char const * text)} */
     public static void SDL_SetGPUTextureName(@NativeType("SDL_GPUDevice *") long device, @NativeType("SDL_GPUTexture *") long texture, @NativeType("char const *") ByteBuffer text) {
         if (CHECKS) {
             checkNT1(text);
         }
-        nSDL_SetGPUTextureName(device, texture, memAddress(text));
+        $.SetGPUTextureName(device, texture, memAddress(text));
     }
 
     /** {@code void SDL_SetGPUTextureName(SDL_GPUDevice * device, SDL_GPUTexture * texture, char const * text)} */
     public static void SDL_SetGPUTextureName(@NativeType("SDL_GPUDevice *") long device, @NativeType("SDL_GPUTexture *") long texture, @NativeType("char const *") CharSequence text) {
-        MemoryStack stack = stackGet(); int stackPointer = stack.getPointer();
+        var stack = stackGet();
+        var stackPointer = stack.getPointer();
         try {
             stack.nUTF8(text, true);
-            long textEncoded = stack.getPointerAddress();
-            nSDL_SetGPUTextureName(device, texture, textEncoded);
+            var textEncoded = stack.getPointerAddress();
+            $.SetGPUTextureName(device, texture, textEncoded);
         } finally {
             stack.setPointer(stackPointer);
         }
@@ -830,29 +700,21 @@ public class SDLGPU {
     // --- [ SDL_InsertGPUDebugLabel ] ---
 
     /** {@code void SDL_InsertGPUDebugLabel(SDL_GPUCommandBuffer * command_buffer, char const * text)} */
-    public static void nSDL_InsertGPUDebugLabel(long command_buffer, long text) {
-        long __functionAddress = Functions.InsertGPUDebugLabel;
-        if (CHECKS) {
-            check(command_buffer);
-        }
-        invokePPV(command_buffer, text, __functionAddress);
-    }
-
-    /** {@code void SDL_InsertGPUDebugLabel(SDL_GPUCommandBuffer * command_buffer, char const * text)} */
     public static void SDL_InsertGPUDebugLabel(@NativeType("SDL_GPUCommandBuffer *") long command_buffer, @NativeType("char const *") ByteBuffer text) {
         if (CHECKS) {
             checkNT1(text);
         }
-        nSDL_InsertGPUDebugLabel(command_buffer, memAddress(text));
+        $.InsertGPUDebugLabel(command_buffer, memAddress(text));
     }
 
     /** {@code void SDL_InsertGPUDebugLabel(SDL_GPUCommandBuffer * command_buffer, char const * text)} */
     public static void SDL_InsertGPUDebugLabel(@NativeType("SDL_GPUCommandBuffer *") long command_buffer, @NativeType("char const *") CharSequence text) {
-        MemoryStack stack = stackGet(); int stackPointer = stack.getPointer();
+        var stack = stackGet();
+        var stackPointer = stack.getPointer();
         try {
             stack.nUTF8(text, true);
-            long textEncoded = stack.getPointerAddress();
-            nSDL_InsertGPUDebugLabel(command_buffer, textEncoded);
+            var textEncoded = stack.getPointerAddress();
+            $.InsertGPUDebugLabel(command_buffer, textEncoded);
         } finally {
             stack.setPointer(stackPointer);
         }
@@ -861,29 +723,21 @@ public class SDLGPU {
     // --- [ SDL_PushGPUDebugGroup ] ---
 
     /** {@code void SDL_PushGPUDebugGroup(SDL_GPUCommandBuffer * command_buffer, char const * name)} */
-    public static void nSDL_PushGPUDebugGroup(long command_buffer, long name) {
-        long __functionAddress = Functions.PushGPUDebugGroup;
-        if (CHECKS) {
-            check(command_buffer);
-        }
-        invokePPV(command_buffer, name, __functionAddress);
-    }
-
-    /** {@code void SDL_PushGPUDebugGroup(SDL_GPUCommandBuffer * command_buffer, char const * name)} */
     public static void SDL_PushGPUDebugGroup(@NativeType("SDL_GPUCommandBuffer *") long command_buffer, @NativeType("char const *") ByteBuffer name) {
         if (CHECKS) {
             checkNT1(name);
         }
-        nSDL_PushGPUDebugGroup(command_buffer, memAddress(name));
+        $.PushGPUDebugGroup(command_buffer, memAddress(name));
     }
 
     /** {@code void SDL_PushGPUDebugGroup(SDL_GPUCommandBuffer * command_buffer, char const * name)} */
     public static void SDL_PushGPUDebugGroup(@NativeType("SDL_GPUCommandBuffer *") long command_buffer, @NativeType("char const *") CharSequence name) {
-        MemoryStack stack = stackGet(); int stackPointer = stack.getPointer();
+        var stack = stackGet();
+        var stackPointer = stack.getPointer();
         try {
             stack.nUTF8(name, true);
-            long nameEncoded = stack.getPointerAddress();
-            nSDL_PushGPUDebugGroup(command_buffer, nameEncoded);
+            var nameEncoded = stack.getPointerAddress();
+            $.PushGPUDebugGroup(command_buffer, nameEncoded);
         } finally {
             stack.setPointer(stackPointer);
         }
@@ -893,263 +747,193 @@ public class SDLGPU {
 
     /** {@code void SDL_PopGPUDebugGroup(SDL_GPUCommandBuffer * command_buffer)} */
     public static void SDL_PopGPUDebugGroup(@NativeType("SDL_GPUCommandBuffer *") long command_buffer) {
-        long __functionAddress = Functions.PopGPUDebugGroup;
-        if (CHECKS) {
-            check(command_buffer);
-        }
-        invokePV(command_buffer, __functionAddress);
+        $.PopGPUDebugGroup(command_buffer);
     }
 
     // --- [ SDL_ReleaseGPUTexture ] ---
 
     /** {@code void SDL_ReleaseGPUTexture(SDL_GPUDevice * device, SDL_GPUTexture * texture)} */
     public static void SDL_ReleaseGPUTexture(@NativeType("SDL_GPUDevice *") long device, @NativeType("SDL_GPUTexture *") long texture) {
-        long __functionAddress = Functions.ReleaseGPUTexture;
-        if (CHECKS) {
-            check(device);
-            check(texture);
-        }
-        invokePPV(device, texture, __functionAddress);
+        $.ReleaseGPUTexture(device, texture);
     }
 
     // --- [ SDL_ReleaseGPUSampler ] ---
 
     /** {@code void SDL_ReleaseGPUSampler(SDL_GPUDevice * device, SDL_GPUSampler * sampler)} */
     public static void SDL_ReleaseGPUSampler(@NativeType("SDL_GPUDevice *") long device, @NativeType("SDL_GPUSampler *") long sampler) {
-        long __functionAddress = Functions.ReleaseGPUSampler;
-        if (CHECKS) {
-            check(device);
-            check(sampler);
-        }
-        invokePPV(device, sampler, __functionAddress);
+        $.ReleaseGPUSampler(device, sampler);
     }
 
     // --- [ SDL_ReleaseGPUBuffer ] ---
 
     /** {@code void SDL_ReleaseGPUBuffer(SDL_GPUDevice * device, SDL_GPUBuffer * buffer)} */
     public static void SDL_ReleaseGPUBuffer(@NativeType("SDL_GPUDevice *") long device, @NativeType("SDL_GPUBuffer *") long buffer) {
-        long __functionAddress = Functions.ReleaseGPUBuffer;
-        if (CHECKS) {
-            check(device);
-            check(buffer);
-        }
-        invokePPV(device, buffer, __functionAddress);
+        $.ReleaseGPUBuffer(device, buffer);
     }
 
     // --- [ SDL_ReleaseGPUTransferBuffer ] ---
 
     /** {@code void SDL_ReleaseGPUTransferBuffer(SDL_GPUDevice * device, SDL_GPUTransferBuffer * transfer_buffer)} */
     public static void SDL_ReleaseGPUTransferBuffer(@NativeType("SDL_GPUDevice *") long device, @NativeType("SDL_GPUTransferBuffer *") long transfer_buffer) {
-        long __functionAddress = Functions.ReleaseGPUTransferBuffer;
-        if (CHECKS) {
-            check(device);
-            check(transfer_buffer);
-        }
-        invokePPV(device, transfer_buffer, __functionAddress);
+        $.ReleaseGPUTransferBuffer(device, transfer_buffer);
     }
 
     // --- [ SDL_ReleaseGPUComputePipeline ] ---
 
     /** {@code void SDL_ReleaseGPUComputePipeline(SDL_GPUDevice * device, SDL_GPUComputePipeline * compute_pipeline)} */
     public static void SDL_ReleaseGPUComputePipeline(@NativeType("SDL_GPUDevice *") long device, @NativeType("SDL_GPUComputePipeline *") long compute_pipeline) {
-        long __functionAddress = Functions.ReleaseGPUComputePipeline;
-        if (CHECKS) {
-            check(device);
-            check(compute_pipeline);
-        }
-        invokePPV(device, compute_pipeline, __functionAddress);
+        $.ReleaseGPUComputePipeline(device, compute_pipeline);
     }
 
     // --- [ SDL_ReleaseGPUShader ] ---
 
     /** {@code void SDL_ReleaseGPUShader(SDL_GPUDevice * device, SDL_GPUShader * shader)} */
     public static void SDL_ReleaseGPUShader(@NativeType("SDL_GPUDevice *") long device, @NativeType("SDL_GPUShader *") long shader) {
-        long __functionAddress = Functions.ReleaseGPUShader;
-        if (CHECKS) {
-            check(device);
-            check(shader);
-        }
-        invokePPV(device, shader, __functionAddress);
+        $.ReleaseGPUShader(device, shader);
     }
 
     // --- [ SDL_ReleaseGPUGraphicsPipeline ] ---
 
     /** {@code void SDL_ReleaseGPUGraphicsPipeline(SDL_GPUDevice * device, SDL_GPUGraphicsPipeline * graphics_pipeline)} */
     public static void SDL_ReleaseGPUGraphicsPipeline(@NativeType("SDL_GPUDevice *") long device, @NativeType("SDL_GPUGraphicsPipeline *") long graphics_pipeline) {
-        long __functionAddress = Functions.ReleaseGPUGraphicsPipeline;
-        if (CHECKS) {
-            check(device);
-            check(graphics_pipeline);
-        }
-        invokePPV(device, graphics_pipeline, __functionAddress);
+        $.ReleaseGPUGraphicsPipeline(device, graphics_pipeline);
     }
 
     // --- [ SDL_AcquireGPUCommandBuffer ] ---
 
     /** {@code SDL_GPUCommandBuffer * SDL_AcquireGPUCommandBuffer(SDL_GPUDevice * device)} */
-    @NativeType("SDL_GPUCommandBuffer *")
-    public static long SDL_AcquireGPUCommandBuffer(@NativeType("SDL_GPUDevice *") long device) {
-        long __functionAddress = Functions.AcquireGPUCommandBuffer;
-        if (CHECKS) {
-            check(device);
-        }
-        return invokePP(device, __functionAddress);
+    public static @NativeType("SDL_GPUCommandBuffer *") long SDL_AcquireGPUCommandBuffer(@NativeType("SDL_GPUDevice *") long device) {
+        return $.AcquireGPUCommandBuffer(device);
     }
 
     // --- [ SDL_PushGPUVertexUniformData ] ---
 
     /** {@code void SDL_PushGPUVertexUniformData(SDL_GPUCommandBuffer * command_buffer, Uint32 slot_index, void const * data, Uint32 length)} */
-    public static void nSDL_PushGPUVertexUniformData(long command_buffer, int slot_index, long data, int length) {
-        long __functionAddress = Functions.PushGPUVertexUniformData;
-        if (CHECKS) {
-            check(command_buffer);
-        }
-        invokePPV(command_buffer, slot_index, data, length, __functionAddress);
-    }
-
-    /** {@code void SDL_PushGPUVertexUniformData(SDL_GPUCommandBuffer * command_buffer, Uint32 slot_index, void const * data, Uint32 length)} */
     public static void SDL_PushGPUVertexUniformData(@NativeType("SDL_GPUCommandBuffer *") long command_buffer, @NativeType("Uint32") int slot_index, @NativeType("void const *") ByteBuffer data) {
-        nSDL_PushGPUVertexUniformData(command_buffer, slot_index, memAddress(data), data.remaining());
+        $.PushGPUVertexUniformData(command_buffer, slot_index, memAddress(data), data.remaining());
     }
 
     /** {@code void SDL_PushGPUVertexUniformData(SDL_GPUCommandBuffer * command_buffer, Uint32 slot_index, void const * data, Uint32 length)} */
     public static void SDL_PushGPUVertexUniformData(@NativeType("SDL_GPUCommandBuffer *") long command_buffer, @NativeType("Uint32") int slot_index, @NativeType("void const *") ShortBuffer data) {
-        nSDL_PushGPUVertexUniformData(command_buffer, slot_index, memAddress(data), data.remaining() << 1);
+        $.PushGPUVertexUniformData(command_buffer, slot_index, memAddress(data), data.remaining() << 1);
     }
 
     /** {@code void SDL_PushGPUVertexUniformData(SDL_GPUCommandBuffer * command_buffer, Uint32 slot_index, void const * data, Uint32 length)} */
     public static void SDL_PushGPUVertexUniformData(@NativeType("SDL_GPUCommandBuffer *") long command_buffer, @NativeType("Uint32") int slot_index, @NativeType("void const *") IntBuffer data) {
-        nSDL_PushGPUVertexUniformData(command_buffer, slot_index, memAddress(data), data.remaining() << 2);
+        $.PushGPUVertexUniformData(command_buffer, slot_index, memAddress(data), data.remaining() << 2);
     }
 
     /** {@code void SDL_PushGPUVertexUniformData(SDL_GPUCommandBuffer * command_buffer, Uint32 slot_index, void const * data, Uint32 length)} */
     public static void SDL_PushGPUVertexUniformData(@NativeType("SDL_GPUCommandBuffer *") long command_buffer, @NativeType("Uint32") int slot_index, @NativeType("void const *") LongBuffer data) {
-        nSDL_PushGPUVertexUniformData(command_buffer, slot_index, memAddress(data), data.remaining() << 3);
+        $.PushGPUVertexUniformData(command_buffer, slot_index, memAddress(data), data.remaining() << 3);
     }
 
     /** {@code void SDL_PushGPUVertexUniformData(SDL_GPUCommandBuffer * command_buffer, Uint32 slot_index, void const * data, Uint32 length)} */
     public static void SDL_PushGPUVertexUniformData(@NativeType("SDL_GPUCommandBuffer *") long command_buffer, @NativeType("Uint32") int slot_index, @NativeType("void const *") FloatBuffer data) {
-        nSDL_PushGPUVertexUniformData(command_buffer, slot_index, memAddress(data), data.remaining() << 2);
+        $.PushGPUVertexUniformData(command_buffer, slot_index, memAddress(data), data.remaining() << 2);
     }
 
     /** {@code void SDL_PushGPUVertexUniformData(SDL_GPUCommandBuffer * command_buffer, Uint32 slot_index, void const * data, Uint32 length)} */
     public static void SDL_PushGPUVertexUniformData(@NativeType("SDL_GPUCommandBuffer *") long command_buffer, @NativeType("Uint32") int slot_index, @NativeType("void const *") DoubleBuffer data) {
-        nSDL_PushGPUVertexUniformData(command_buffer, slot_index, memAddress(data), data.remaining() << 3);
+        $.PushGPUVertexUniformData(command_buffer, slot_index, memAddress(data), data.remaining() << 3);
     }
 
     /** {@code void SDL_PushGPUVertexUniformData(SDL_GPUCommandBuffer * command_buffer, Uint32 slot_index, void const * data, Uint32 length)} */
     public static void SDL_PushGPUVertexUniformData(@NativeType("SDL_GPUCommandBuffer *") long command_buffer, @NativeType("Uint32") int slot_index, @NativeType("void const *") PointerBuffer data) {
-        nSDL_PushGPUVertexUniformData(command_buffer, slot_index, memAddress(data), data.remaining() << POINTER_SHIFT);
+        $.PushGPUVertexUniformData(command_buffer, slot_index, memAddress(data), data.remaining() << POINTER_SHIFT);
     }
 
     // --- [ SDL_PushGPUFragmentUniformData ] ---
 
     /** {@code void SDL_PushGPUFragmentUniformData(SDL_GPUCommandBuffer * command_buffer, Uint32 slot_index, void const * data, Uint32 length)} */
-    public static void nSDL_PushGPUFragmentUniformData(long command_buffer, int slot_index, long data, int length) {
-        long __functionAddress = Functions.PushGPUFragmentUniformData;
-        if (CHECKS) {
-            check(command_buffer);
-        }
-        invokePPV(command_buffer, slot_index, data, length, __functionAddress);
-    }
-
-    /** {@code void SDL_PushGPUFragmentUniformData(SDL_GPUCommandBuffer * command_buffer, Uint32 slot_index, void const * data, Uint32 length)} */
     public static void SDL_PushGPUFragmentUniformData(@NativeType("SDL_GPUCommandBuffer *") long command_buffer, @NativeType("Uint32") int slot_index, @NativeType("void const *") ByteBuffer data) {
-        nSDL_PushGPUFragmentUniformData(command_buffer, slot_index, memAddress(data), data.remaining());
+        $.PushGPUFragmentUniformData(command_buffer, slot_index, memAddress(data), data.remaining());
     }
 
     /** {@code void SDL_PushGPUFragmentUniformData(SDL_GPUCommandBuffer * command_buffer, Uint32 slot_index, void const * data, Uint32 length)} */
     public static void SDL_PushGPUFragmentUniformData(@NativeType("SDL_GPUCommandBuffer *") long command_buffer, @NativeType("Uint32") int slot_index, @NativeType("void const *") ShortBuffer data) {
-        nSDL_PushGPUFragmentUniformData(command_buffer, slot_index, memAddress(data), data.remaining() << 1);
+        $.PushGPUFragmentUniformData(command_buffer, slot_index, memAddress(data), data.remaining() << 1);
     }
 
     /** {@code void SDL_PushGPUFragmentUniformData(SDL_GPUCommandBuffer * command_buffer, Uint32 slot_index, void const * data, Uint32 length)} */
     public static void SDL_PushGPUFragmentUniformData(@NativeType("SDL_GPUCommandBuffer *") long command_buffer, @NativeType("Uint32") int slot_index, @NativeType("void const *") IntBuffer data) {
-        nSDL_PushGPUFragmentUniformData(command_buffer, slot_index, memAddress(data), data.remaining() << 2);
+        $.PushGPUFragmentUniformData(command_buffer, slot_index, memAddress(data), data.remaining() << 2);
     }
 
     /** {@code void SDL_PushGPUFragmentUniformData(SDL_GPUCommandBuffer * command_buffer, Uint32 slot_index, void const * data, Uint32 length)} */
     public static void SDL_PushGPUFragmentUniformData(@NativeType("SDL_GPUCommandBuffer *") long command_buffer, @NativeType("Uint32") int slot_index, @NativeType("void const *") LongBuffer data) {
-        nSDL_PushGPUFragmentUniformData(command_buffer, slot_index, memAddress(data), data.remaining() << 3);
+        $.PushGPUFragmentUniformData(command_buffer, slot_index, memAddress(data), data.remaining() << 3);
     }
 
     /** {@code void SDL_PushGPUFragmentUniformData(SDL_GPUCommandBuffer * command_buffer, Uint32 slot_index, void const * data, Uint32 length)} */
     public static void SDL_PushGPUFragmentUniformData(@NativeType("SDL_GPUCommandBuffer *") long command_buffer, @NativeType("Uint32") int slot_index, @NativeType("void const *") FloatBuffer data) {
-        nSDL_PushGPUFragmentUniformData(command_buffer, slot_index, memAddress(data), data.remaining() << 2);
+        $.PushGPUFragmentUniformData(command_buffer, slot_index, memAddress(data), data.remaining() << 2);
     }
 
     /** {@code void SDL_PushGPUFragmentUniformData(SDL_GPUCommandBuffer * command_buffer, Uint32 slot_index, void const * data, Uint32 length)} */
     public static void SDL_PushGPUFragmentUniformData(@NativeType("SDL_GPUCommandBuffer *") long command_buffer, @NativeType("Uint32") int slot_index, @NativeType("void const *") DoubleBuffer data) {
-        nSDL_PushGPUFragmentUniformData(command_buffer, slot_index, memAddress(data), data.remaining() << 3);
+        $.PushGPUFragmentUniformData(command_buffer, slot_index, memAddress(data), data.remaining() << 3);
     }
 
     /** {@code void SDL_PushGPUFragmentUniformData(SDL_GPUCommandBuffer * command_buffer, Uint32 slot_index, void const * data, Uint32 length)} */
     public static void SDL_PushGPUFragmentUniformData(@NativeType("SDL_GPUCommandBuffer *") long command_buffer, @NativeType("Uint32") int slot_index, @NativeType("void const *") PointerBuffer data) {
-        nSDL_PushGPUFragmentUniformData(command_buffer, slot_index, memAddress(data), data.remaining() << POINTER_SHIFT);
+        $.PushGPUFragmentUniformData(command_buffer, slot_index, memAddress(data), data.remaining() << POINTER_SHIFT);
     }
 
     // --- [ SDL_PushGPUComputeUniformData ] ---
 
     /** {@code void SDL_PushGPUComputeUniformData(SDL_GPUCommandBuffer * command_buffer, Uint32 slot_index, void const * data, Uint32 length)} */
-    public static void nSDL_PushGPUComputeUniformData(long command_buffer, int slot_index, long data, int length) {
-        long __functionAddress = Functions.PushGPUComputeUniformData;
-        if (CHECKS) {
-            check(command_buffer);
-        }
-        invokePPV(command_buffer, slot_index, data, length, __functionAddress);
-    }
-
-    /** {@code void SDL_PushGPUComputeUniformData(SDL_GPUCommandBuffer * command_buffer, Uint32 slot_index, void const * data, Uint32 length)} */
     public static void SDL_PushGPUComputeUniformData(@NativeType("SDL_GPUCommandBuffer *") long command_buffer, @NativeType("Uint32") int slot_index, @NativeType("void const *") ByteBuffer data) {
-        nSDL_PushGPUComputeUniformData(command_buffer, slot_index, memAddress(data), data.remaining());
+        $.PushGPUComputeUniformData(command_buffer, slot_index, memAddress(data), data.remaining());
     }
 
     /** {@code void SDL_PushGPUComputeUniformData(SDL_GPUCommandBuffer * command_buffer, Uint32 slot_index, void const * data, Uint32 length)} */
     public static void SDL_PushGPUComputeUniformData(@NativeType("SDL_GPUCommandBuffer *") long command_buffer, @NativeType("Uint32") int slot_index, @NativeType("void const *") ShortBuffer data) {
-        nSDL_PushGPUComputeUniformData(command_buffer, slot_index, memAddress(data), data.remaining() << 1);
+        $.PushGPUComputeUniformData(command_buffer, slot_index, memAddress(data), data.remaining() << 1);
     }
 
     /** {@code void SDL_PushGPUComputeUniformData(SDL_GPUCommandBuffer * command_buffer, Uint32 slot_index, void const * data, Uint32 length)} */
     public static void SDL_PushGPUComputeUniformData(@NativeType("SDL_GPUCommandBuffer *") long command_buffer, @NativeType("Uint32") int slot_index, @NativeType("void const *") IntBuffer data) {
-        nSDL_PushGPUComputeUniformData(command_buffer, slot_index, memAddress(data), data.remaining() << 2);
+        $.PushGPUComputeUniformData(command_buffer, slot_index, memAddress(data), data.remaining() << 2);
     }
 
     /** {@code void SDL_PushGPUComputeUniformData(SDL_GPUCommandBuffer * command_buffer, Uint32 slot_index, void const * data, Uint32 length)} */
     public static void SDL_PushGPUComputeUniformData(@NativeType("SDL_GPUCommandBuffer *") long command_buffer, @NativeType("Uint32") int slot_index, @NativeType("void const *") LongBuffer data) {
-        nSDL_PushGPUComputeUniformData(command_buffer, slot_index, memAddress(data), data.remaining() << 3);
+        $.PushGPUComputeUniformData(command_buffer, slot_index, memAddress(data), data.remaining() << 3);
     }
 
     /** {@code void SDL_PushGPUComputeUniformData(SDL_GPUCommandBuffer * command_buffer, Uint32 slot_index, void const * data, Uint32 length)} */
     public static void SDL_PushGPUComputeUniformData(@NativeType("SDL_GPUCommandBuffer *") long command_buffer, @NativeType("Uint32") int slot_index, @NativeType("void const *") FloatBuffer data) {
-        nSDL_PushGPUComputeUniformData(command_buffer, slot_index, memAddress(data), data.remaining() << 2);
+        $.PushGPUComputeUniformData(command_buffer, slot_index, memAddress(data), data.remaining() << 2);
     }
 
     /** {@code void SDL_PushGPUComputeUniformData(SDL_GPUCommandBuffer * command_buffer, Uint32 slot_index, void const * data, Uint32 length)} */
     public static void SDL_PushGPUComputeUniformData(@NativeType("SDL_GPUCommandBuffer *") long command_buffer, @NativeType("Uint32") int slot_index, @NativeType("void const *") DoubleBuffer data) {
-        nSDL_PushGPUComputeUniformData(command_buffer, slot_index, memAddress(data), data.remaining() << 3);
+        $.PushGPUComputeUniformData(command_buffer, slot_index, memAddress(data), data.remaining() << 3);
     }
 
     /** {@code void SDL_PushGPUComputeUniformData(SDL_GPUCommandBuffer * command_buffer, Uint32 slot_index, void const * data, Uint32 length)} */
     public static void SDL_PushGPUComputeUniformData(@NativeType("SDL_GPUCommandBuffer *") long command_buffer, @NativeType("Uint32") int slot_index, @NativeType("void const *") PointerBuffer data) {
-        nSDL_PushGPUComputeUniformData(command_buffer, slot_index, memAddress(data), data.remaining() << POINTER_SHIFT);
+        $.PushGPUComputeUniformData(command_buffer, slot_index, memAddress(data), data.remaining() << POINTER_SHIFT);
     }
 
     // --- [ SDL_BeginGPURenderPass ] ---
 
     /** {@code SDL_GPURenderPass * SDL_BeginGPURenderPass(SDL_GPUCommandBuffer * command_buffer, SDL_GPUColorTargetInfo const * color_target_infos, Uint32 num_color_targets, SDL_GPUDepthStencilTargetInfo const * depth_stencil_target_info)} */
     public static long nSDL_BeginGPURenderPass(long command_buffer, long color_target_infos, int num_color_targets, long depth_stencil_target_info) {
-        long __functionAddress = Functions.BeginGPURenderPass;
         if (CHECKS) {
-            check(command_buffer);
-            if (color_target_infos != NULL) { Struct.validate(color_target_infos, num_color_targets, SDL_GPUColorTargetInfo.SIZEOF, SDL_GPUColorTargetInfo::validate); }
-            if (depth_stencil_target_info != NULL) { SDL_GPUDepthStencilTargetInfo.validate(depth_stencil_target_info); }
+            if (color_target_infos != NULL) {
+                Struct.validate(color_target_infos, num_color_targets, SDL_GPUColorTargetInfo.SIZEOF, SDL_GPUColorTargetInfo::validate);
+            }
+            if (depth_stencil_target_info != NULL) {
+                SDL_GPUDepthStencilTargetInfo.validate(depth_stencil_target_info);
+            }
         }
-        return invokePPPP(command_buffer, color_target_infos, num_color_targets, depth_stencil_target_info, __functionAddress);
+        return $.BeginGPURenderPass(command_buffer, color_target_infos, num_color_targets, depth_stencil_target_info);
     }
 
     /** {@code SDL_GPURenderPass * SDL_BeginGPURenderPass(SDL_GPUCommandBuffer * command_buffer, SDL_GPUColorTargetInfo const * color_target_infos, Uint32 num_color_targets, SDL_GPUDepthStencilTargetInfo const * depth_stencil_target_info)} */
-    @NativeType("SDL_GPURenderPass *")
-    public static long SDL_BeginGPURenderPass(@NativeType("SDL_GPUCommandBuffer *") long command_buffer, @NativeType("SDL_GPUColorTargetInfo const *") SDL_GPUColorTargetInfo.@Nullable Buffer color_target_infos, @NativeType("SDL_GPUDepthStencilTargetInfo const *") @Nullable SDL_GPUDepthStencilTargetInfo depth_stencil_target_info) {
+    public static @NativeType("SDL_GPURenderPass *") long SDL_BeginGPURenderPass(@NativeType("SDL_GPUCommandBuffer *") long command_buffer, @NativeType("SDL_GPUColorTargetInfo const *") SDL_GPUColorTargetInfo.@Nullable Buffer color_target_infos, @Nullable @NativeType("SDL_GPUDepthStencilTargetInfo const *") SDL_GPUDepthStencilTargetInfo depth_stencil_target_info) {
         return nSDL_BeginGPURenderPass(command_buffer, memAddressSafe(color_target_infos), remainingSafe(color_target_infos), memAddressSafe(depth_stencil_target_info));
     }
 
@@ -1157,71 +941,28 @@ public class SDLGPU {
 
     /** {@code void SDL_BindGPUGraphicsPipeline(SDL_GPURenderPass * render_pass, SDL_GPUGraphicsPipeline * graphics_pipeline)} */
     public static void SDL_BindGPUGraphicsPipeline(@NativeType("SDL_GPURenderPass *") long render_pass, @NativeType("SDL_GPUGraphicsPipeline *") long graphics_pipeline) {
-        long __functionAddress = Functions.BindGPUGraphicsPipeline;
-        if (CHECKS) {
-            check(render_pass);
-            check(graphics_pipeline);
-        }
-        invokePPV(render_pass, graphics_pipeline, __functionAddress);
+        $.BindGPUGraphicsPipeline(render_pass, graphics_pipeline);
     }
 
     // --- [ SDL_SetGPUViewport ] ---
 
     /** {@code void SDL_SetGPUViewport(SDL_GPURenderPass * render_pass, SDL_GPUViewport const * viewport)} */
-    public static void nSDL_SetGPUViewport(long render_pass, long viewport) {
-        long __functionAddress = Functions.SetGPUViewport;
-        if (CHECKS) {
-            check(render_pass);
-        }
-        invokePPV(render_pass, viewport, __functionAddress);
-    }
-
-    /** {@code void SDL_SetGPUViewport(SDL_GPURenderPass * render_pass, SDL_GPUViewport const * viewport)} */
     public static void SDL_SetGPUViewport(@NativeType("SDL_GPURenderPass *") long render_pass, @NativeType("SDL_GPUViewport const *") SDL_GPUViewport viewport) {
-        nSDL_SetGPUViewport(render_pass, viewport.address());
+        $.SetGPUViewport(render_pass, viewport.address());
     }
 
     // --- [ SDL_SetGPUScissor ] ---
 
     /** {@code void SDL_SetGPUScissor(SDL_GPURenderPass * render_pass, SDL_Rect const * scissor)} */
-    public static void nSDL_SetGPUScissor(long render_pass, long scissor) {
-        long __functionAddress = Functions.SetGPUScissor;
-        if (CHECKS) {
-            check(render_pass);
-        }
-        invokePPV(render_pass, scissor, __functionAddress);
-    }
-
-    /** {@code void SDL_SetGPUScissor(SDL_GPURenderPass * render_pass, SDL_Rect const * scissor)} */
     public static void SDL_SetGPUScissor(@NativeType("SDL_GPURenderPass *") long render_pass, @NativeType("SDL_Rect const *") SDL_Rect scissor) {
-        nSDL_SetGPUScissor(render_pass, scissor.address());
+        $.SetGPUScissor(render_pass, scissor.address());
     }
 
     // --- [ SDL_SetGPUBlendConstants ] ---
 
-    private static final class SDL_SetGPUBlendConstants {
-        static final FFICIF CIF = apiCreateCIF(
-            ffi_type_void,
-            ffi_type_pointer, apiCreateStruct(ffi_type_float, ffi_type_float, ffi_type_float, ffi_type_float)
-        );
-    }
-
     /** {@code void SDL_SetGPUBlendConstants(SDL_GPURenderPass * render_pass, SDL_FColor blend_constants)} */
     public static void nSDL_SetGPUBlendConstants(long render_pass, long blend_constants) {
-        long __functionAddress = Functions.SetGPUBlendConstants;
-        if (CHECKS) {
-            check(render_pass);
-        }
-        MemoryStack stack = stackGet(); int stackPointer = stack.getPointer();
-        try {
-            long arguments = stack.nmalloc(POINTER_SIZE, POINTER_SIZE * 2);
-            memPutAddress(arguments, stack.npointer(render_pass));
-            memPutAddress(arguments + POINTER_SIZE, blend_constants);
-
-            nffi_call(SDL_SetGPUBlendConstants.CIF.address(), __functionAddress, NULL, arguments);
-        } finally {
-            stack.setPointer(stackPointer);
-        }
+        $.SetGPUBlendConstants(render_pass, SDL_FColor.$.ofAddress(blend_constants));
     }
 
     /** {@code void SDL_SetGPUBlendConstants(SDL_GPURenderPass * render_pass, SDL_FColor blend_constants)} */
@@ -1233,23 +974,19 @@ public class SDLGPU {
 
     /** {@code void SDL_SetGPUStencilReference(SDL_GPURenderPass * render_pass, Uint8 reference)} */
     public static void SDL_SetGPUStencilReference(@NativeType("SDL_GPURenderPass *") long render_pass, @NativeType("Uint8") byte reference) {
-        long __functionAddress = Functions.SetGPUStencilReference;
-        if (CHECKS) {
-            check(render_pass);
-        }
-        invokePUV(render_pass, reference, __functionAddress);
+        $.SetGPUStencilReference(render_pass, reference);
     }
 
     // --- [ SDL_BindGPUVertexBuffers ] ---
 
     /** {@code void SDL_BindGPUVertexBuffers(SDL_GPURenderPass * render_pass, Uint32 first_slot, SDL_GPUBufferBinding const * bindings, Uint32 num_bindings)} */
     public static void nSDL_BindGPUVertexBuffers(long render_pass, int first_slot, long bindings, int num_bindings) {
-        long __functionAddress = Functions.BindGPUVertexBuffers;
         if (CHECKS) {
-            check(render_pass);
-            if (bindings != NULL) { Struct.validate(bindings, num_bindings, SDL_GPUBufferBinding.SIZEOF, SDL_GPUBufferBinding::validate); }
+            if (bindings != NULL) {
+                Struct.validate(bindings, num_bindings, SDL_GPUBufferBinding.SIZEOF, SDL_GPUBufferBinding::validate);
+            }
         }
-        invokePPV(render_pass, first_slot, bindings, num_bindings, __functionAddress);
+        $.BindGPUVertexBuffers(render_pass, first_slot, bindings, num_bindings);
     }
 
     /** {@code void SDL_BindGPUVertexBuffers(SDL_GPURenderPass * render_pass, Uint32 first_slot, SDL_GPUBufferBinding const * bindings, Uint32 num_bindings)} */
@@ -1261,12 +998,10 @@ public class SDLGPU {
 
     /** {@code void SDL_BindGPUIndexBuffer(SDL_GPURenderPass * render_pass, SDL_GPUBufferBinding const * binding, SDL_GPUIndexElementSize index_element_size)} */
     public static void nSDL_BindGPUIndexBuffer(long render_pass, long binding, int index_element_size) {
-        long __functionAddress = Functions.BindGPUIndexBuffer;
         if (CHECKS) {
-            check(render_pass);
             SDL_GPUBufferBinding.validate(binding);
         }
-        invokePPV(render_pass, binding, index_element_size, __functionAddress);
+        $.BindGPUIndexBuffer(render_pass, binding, index_element_size);
     }
 
     /** {@code void SDL_BindGPUIndexBuffer(SDL_GPURenderPass * render_pass, SDL_GPUBufferBinding const * binding, SDL_GPUIndexElementSize index_element_size)} */
@@ -1278,12 +1013,12 @@ public class SDLGPU {
 
     /** {@code void SDL_BindGPUVertexSamplers(SDL_GPURenderPass * render_pass, Uint32 first_slot, SDL_GPUTextureSamplerBinding const * texture_sampler_bindings, Uint32 num_bindings)} */
     public static void nSDL_BindGPUVertexSamplers(long render_pass, int first_slot, long texture_sampler_bindings, int num_bindings) {
-        long __functionAddress = Functions.BindGPUVertexSamplers;
         if (CHECKS) {
-            check(render_pass);
-            if (texture_sampler_bindings != NULL) { Struct.validate(texture_sampler_bindings, num_bindings, SDL_GPUTextureSamplerBinding.SIZEOF, SDL_GPUTextureSamplerBinding::validate); }
+            if (texture_sampler_bindings != NULL) {
+                Struct.validate(texture_sampler_bindings, num_bindings, SDL_GPUTextureSamplerBinding.SIZEOF, SDL_GPUTextureSamplerBinding::validate);
+            }
         }
-        invokePPV(render_pass, first_slot, texture_sampler_bindings, num_bindings, __functionAddress);
+        $.BindGPUVertexSamplers(render_pass, first_slot, texture_sampler_bindings, num_bindings);
     }
 
     /** {@code void SDL_BindGPUVertexSamplers(SDL_GPURenderPass * render_pass, Uint32 first_slot, SDL_GPUTextureSamplerBinding const * texture_sampler_bindings, Uint32 num_bindings)} */
@@ -1294,45 +1029,27 @@ public class SDLGPU {
     // --- [ SDL_BindGPUVertexStorageTextures ] ---
 
     /** {@code void SDL_BindGPUVertexStorageTextures(SDL_GPURenderPass * render_pass, Uint32 first_slot, SDL_GPUTexture * const * storage_textures, Uint32 num_bindings)} */
-    public static void nSDL_BindGPUVertexStorageTextures(long render_pass, int first_slot, long storage_textures, int num_bindings) {
-        long __functionAddress = Functions.BindGPUVertexStorageTextures;
-        if (CHECKS) {
-            check(render_pass);
-        }
-        invokePPV(render_pass, first_slot, storage_textures, num_bindings, __functionAddress);
-    }
-
-    /** {@code void SDL_BindGPUVertexStorageTextures(SDL_GPURenderPass * render_pass, Uint32 first_slot, SDL_GPUTexture * const * storage_textures, Uint32 num_bindings)} */
-    public static void SDL_BindGPUVertexStorageTextures(@NativeType("SDL_GPURenderPass *") long render_pass, @NativeType("Uint32") int first_slot, @NativeType("SDL_GPUTexture * const *") @Nullable PointerBuffer storage_textures) {
-        nSDL_BindGPUVertexStorageTextures(render_pass, first_slot, memAddressSafe(storage_textures), remainingSafe(storage_textures));
+    public static void SDL_BindGPUVertexStorageTextures(@NativeType("SDL_GPURenderPass *") long render_pass, @NativeType("Uint32") int first_slot, @Nullable @NativeType("SDL_GPUTexture * const *") PointerBuffer storage_textures) {
+        $.BindGPUVertexStorageTextures(render_pass, first_slot, memAddressSafe(storage_textures), remainingSafe(storage_textures));
     }
 
     // --- [ SDL_BindGPUVertexStorageBuffers ] ---
 
     /** {@code void SDL_BindGPUVertexStorageBuffers(SDL_GPURenderPass * render_pass, Uint32 first_slot, SDL_GPUBuffer * const * storage_buffers, Uint32 num_bindings)} */
-    public static void nSDL_BindGPUVertexStorageBuffers(long render_pass, int first_slot, long storage_buffers, int num_bindings) {
-        long __functionAddress = Functions.BindGPUVertexStorageBuffers;
-        if (CHECKS) {
-            check(render_pass);
-        }
-        invokePPV(render_pass, first_slot, storage_buffers, num_bindings, __functionAddress);
-    }
-
-    /** {@code void SDL_BindGPUVertexStorageBuffers(SDL_GPURenderPass * render_pass, Uint32 first_slot, SDL_GPUBuffer * const * storage_buffers, Uint32 num_bindings)} */
-    public static void SDL_BindGPUVertexStorageBuffers(@NativeType("SDL_GPURenderPass *") long render_pass, @NativeType("Uint32") int first_slot, @NativeType("SDL_GPUBuffer * const *") @Nullable PointerBuffer storage_buffers) {
-        nSDL_BindGPUVertexStorageBuffers(render_pass, first_slot, memAddressSafe(storage_buffers), remainingSafe(storage_buffers));
+    public static void SDL_BindGPUVertexStorageBuffers(@NativeType("SDL_GPURenderPass *") long render_pass, @NativeType("Uint32") int first_slot, @Nullable @NativeType("SDL_GPUBuffer * const *") PointerBuffer storage_buffers) {
+        $.BindGPUVertexStorageBuffers(render_pass, first_slot, memAddressSafe(storage_buffers), remainingSafe(storage_buffers));
     }
 
     // --- [ SDL_BindGPUFragmentSamplers ] ---
 
     /** {@code void SDL_BindGPUFragmentSamplers(SDL_GPURenderPass * render_pass, Uint32 first_slot, SDL_GPUTextureSamplerBinding const * texture_sampler_bindings, Uint32 num_bindings)} */
     public static void nSDL_BindGPUFragmentSamplers(long render_pass, int first_slot, long texture_sampler_bindings, int num_bindings) {
-        long __functionAddress = Functions.BindGPUFragmentSamplers;
         if (CHECKS) {
-            check(render_pass);
-            if (texture_sampler_bindings != NULL) { Struct.validate(texture_sampler_bindings, num_bindings, SDL_GPUTextureSamplerBinding.SIZEOF, SDL_GPUTextureSamplerBinding::validate); }
+            if (texture_sampler_bindings != NULL) {
+                Struct.validate(texture_sampler_bindings, num_bindings, SDL_GPUTextureSamplerBinding.SIZEOF, SDL_GPUTextureSamplerBinding::validate);
+            }
         }
-        invokePPV(render_pass, first_slot, texture_sampler_bindings, num_bindings, __functionAddress);
+        $.BindGPUFragmentSamplers(render_pass, first_slot, texture_sampler_bindings, num_bindings);
     }
 
     /** {@code void SDL_BindGPUFragmentSamplers(SDL_GPURenderPass * render_pass, Uint32 first_slot, SDL_GPUTextureSamplerBinding const * texture_sampler_bindings, Uint32 num_bindings)} */
@@ -1343,108 +1060,69 @@ public class SDLGPU {
     // --- [ SDL_BindGPUFragmentStorageTextures ] ---
 
     /** {@code void SDL_BindGPUFragmentStorageTextures(SDL_GPURenderPass * render_pass, Uint32 first_slot, SDL_GPUTexture * const * storage_textures, Uint32 num_bindings)} */
-    public static void nSDL_BindGPUFragmentStorageTextures(long render_pass, int first_slot, long storage_textures, int num_bindings) {
-        long __functionAddress = Functions.BindGPUFragmentStorageTextures;
-        if (CHECKS) {
-            check(render_pass);
-        }
-        invokePPV(render_pass, first_slot, storage_textures, num_bindings, __functionAddress);
-    }
-
-    /** {@code void SDL_BindGPUFragmentStorageTextures(SDL_GPURenderPass * render_pass, Uint32 first_slot, SDL_GPUTexture * const * storage_textures, Uint32 num_bindings)} */
-    public static void SDL_BindGPUFragmentStorageTextures(@NativeType("SDL_GPURenderPass *") long render_pass, @NativeType("Uint32") int first_slot, @NativeType("SDL_GPUTexture * const *") @Nullable PointerBuffer storage_textures) {
-        nSDL_BindGPUFragmentStorageTextures(render_pass, first_slot, memAddressSafe(storage_textures), remainingSafe(storage_textures));
+    public static void SDL_BindGPUFragmentStorageTextures(@NativeType("SDL_GPURenderPass *") long render_pass, @NativeType("Uint32") int first_slot, @Nullable @NativeType("SDL_GPUTexture * const *") PointerBuffer storage_textures) {
+        $.BindGPUFragmentStorageTextures(render_pass, first_slot, memAddressSafe(storage_textures), remainingSafe(storage_textures));
     }
 
     // --- [ SDL_BindGPUFragmentStorageBuffers ] ---
 
     /** {@code void SDL_BindGPUFragmentStorageBuffers(SDL_GPURenderPass * render_pass, Uint32 first_slot, SDL_GPUBuffer * const * storage_buffers, Uint32 num_bindings)} */
-    public static void nSDL_BindGPUFragmentStorageBuffers(long render_pass, int first_slot, long storage_buffers, int num_bindings) {
-        long __functionAddress = Functions.BindGPUFragmentStorageBuffers;
-        if (CHECKS) {
-            check(render_pass);
-        }
-        invokePPV(render_pass, first_slot, storage_buffers, num_bindings, __functionAddress);
-    }
-
-    /** {@code void SDL_BindGPUFragmentStorageBuffers(SDL_GPURenderPass * render_pass, Uint32 first_slot, SDL_GPUBuffer * const * storage_buffers, Uint32 num_bindings)} */
-    public static void SDL_BindGPUFragmentStorageBuffers(@NativeType("SDL_GPURenderPass *") long render_pass, @NativeType("Uint32") int first_slot, @NativeType("SDL_GPUBuffer * const *") @Nullable PointerBuffer storage_buffers) {
-        nSDL_BindGPUFragmentStorageBuffers(render_pass, first_slot, memAddressSafe(storage_buffers), remainingSafe(storage_buffers));
+    public static void SDL_BindGPUFragmentStorageBuffers(@NativeType("SDL_GPURenderPass *") long render_pass, @NativeType("Uint32") int first_slot, @Nullable @NativeType("SDL_GPUBuffer * const *") PointerBuffer storage_buffers) {
+        $.BindGPUFragmentStorageBuffers(render_pass, first_slot, memAddressSafe(storage_buffers), remainingSafe(storage_buffers));
     }
 
     // --- [ SDL_DrawGPUIndexedPrimitives ] ---
 
     /** {@code void SDL_DrawGPUIndexedPrimitives(SDL_GPURenderPass * render_pass, Uint32 num_indices, Uint32 num_instances, Uint32 first_index, Sint32 vertex_offset, Uint32 first_instance)} */
     public static void SDL_DrawGPUIndexedPrimitives(@NativeType("SDL_GPURenderPass *") long render_pass, @NativeType("Uint32") int num_indices, @NativeType("Uint32") int num_instances, @NativeType("Uint32") int first_index, @NativeType("Sint32") int vertex_offset, @NativeType("Uint32") int first_instance) {
-        long __functionAddress = Functions.DrawGPUIndexedPrimitives;
-        if (CHECKS) {
-            check(render_pass);
-        }
-        invokePV(render_pass, num_indices, num_instances, first_index, vertex_offset, first_instance, __functionAddress);
+        $.DrawGPUIndexedPrimitives(render_pass, num_indices, num_instances, first_index, vertex_offset, first_instance);
     }
 
     // --- [ SDL_DrawGPUPrimitives ] ---
 
     /** {@code void SDL_DrawGPUPrimitives(SDL_GPURenderPass * render_pass, Uint32 num_vertices, Uint32 num_instances, Uint32 first_vertex, Uint32 first_instance)} */
     public static void SDL_DrawGPUPrimitives(@NativeType("SDL_GPURenderPass *") long render_pass, @NativeType("Uint32") int num_vertices, @NativeType("Uint32") int num_instances, @NativeType("Uint32") int first_vertex, @NativeType("Uint32") int first_instance) {
-        long __functionAddress = Functions.DrawGPUPrimitives;
-        if (CHECKS) {
-            check(render_pass);
-        }
-        invokePV(render_pass, num_vertices, num_instances, first_vertex, first_instance, __functionAddress);
+        $.DrawGPUPrimitives(render_pass, num_vertices, num_instances, first_vertex, first_instance);
     }
 
     // --- [ SDL_DrawGPUPrimitivesIndirect ] ---
 
     /** {@code void SDL_DrawGPUPrimitivesIndirect(SDL_GPURenderPass * render_pass, SDL_GPUBuffer * buffer, Uint32 offset, Uint32 draw_count)} */
     public static void SDL_DrawGPUPrimitivesIndirect(@NativeType("SDL_GPURenderPass *") long render_pass, @NativeType("SDL_GPUBuffer *") long buffer, @NativeType("Uint32") int offset, @NativeType("Uint32") int draw_count) {
-        long __functionAddress = Functions.DrawGPUPrimitivesIndirect;
-        if (CHECKS) {
-            check(render_pass);
-            check(buffer);
-        }
-        invokePPV(render_pass, buffer, offset, draw_count, __functionAddress);
+        $.DrawGPUPrimitivesIndirect(render_pass, buffer, offset, draw_count);
     }
 
     // --- [ SDL_DrawGPUIndexedPrimitivesIndirect ] ---
 
     /** {@code void SDL_DrawGPUIndexedPrimitivesIndirect(SDL_GPURenderPass * render_pass, SDL_GPUBuffer * buffer, Uint32 offset, Uint32 draw_count)} */
     public static void SDL_DrawGPUIndexedPrimitivesIndirect(@NativeType("SDL_GPURenderPass *") long render_pass, @NativeType("SDL_GPUBuffer *") long buffer, @NativeType("Uint32") int offset, @NativeType("Uint32") int draw_count) {
-        long __functionAddress = Functions.DrawGPUIndexedPrimitivesIndirect;
-        if (CHECKS) {
-            check(render_pass);
-            check(buffer);
-        }
-        invokePPV(render_pass, buffer, offset, draw_count, __functionAddress);
+        $.DrawGPUIndexedPrimitivesIndirect(render_pass, buffer, offset, draw_count);
     }
 
     // --- [ SDL_EndGPURenderPass ] ---
 
     /** {@code void SDL_EndGPURenderPass(SDL_GPURenderPass * render_pass)} */
     public static void SDL_EndGPURenderPass(@NativeType("SDL_GPURenderPass *") long render_pass) {
-        long __functionAddress = Functions.EndGPURenderPass;
-        if (CHECKS) {
-            check(render_pass);
-        }
-        invokePV(render_pass, __functionAddress);
+        $.EndGPURenderPass(render_pass);
     }
 
     // --- [ SDL_BeginGPUComputePass ] ---
 
     /** {@code SDL_GPUComputePass * SDL_BeginGPUComputePass(SDL_GPUCommandBuffer * command_buffer, SDL_GPUStorageTextureReadWriteBinding const * storage_texture_bindings, Uint32 num_storage_texture_bindings, SDL_GPUStorageBufferReadWriteBinding const * storage_buffer_bindings, Uint32 num_storage_buffer_bindings)} */
     public static long nSDL_BeginGPUComputePass(long command_buffer, long storage_texture_bindings, int num_storage_texture_bindings, long storage_buffer_bindings, int num_storage_buffer_bindings) {
-        long __functionAddress = Functions.BeginGPUComputePass;
         if (CHECKS) {
-            check(command_buffer);
-            if (storage_texture_bindings != NULL) { Struct.validate(storage_texture_bindings, num_storage_texture_bindings, SDL_GPUStorageTextureReadWriteBinding.SIZEOF, SDL_GPUStorageTextureReadWriteBinding::validate); }
-            if (storage_buffer_bindings != NULL) { Struct.validate(storage_buffer_bindings, num_storage_buffer_bindings, SDL_GPUStorageBufferReadWriteBinding.SIZEOF, SDL_GPUStorageBufferReadWriteBinding::validate); }
+            if (storage_texture_bindings != NULL) {
+                Struct.validate(storage_texture_bindings, num_storage_texture_bindings, SDL_GPUStorageTextureReadWriteBinding.SIZEOF, SDL_GPUStorageTextureReadWriteBinding::validate);
+            }
+            if (storage_buffer_bindings != NULL) {
+                Struct.validate(storage_buffer_bindings, num_storage_buffer_bindings, SDL_GPUStorageBufferReadWriteBinding.SIZEOF, SDL_GPUStorageBufferReadWriteBinding::validate);
+            }
         }
-        return invokePPPP(command_buffer, storage_texture_bindings, num_storage_texture_bindings, storage_buffer_bindings, num_storage_buffer_bindings, __functionAddress);
+        return $.BeginGPUComputePass(command_buffer, storage_texture_bindings, num_storage_texture_bindings, storage_buffer_bindings, num_storage_buffer_bindings);
     }
 
     /** {@code SDL_GPUComputePass * SDL_BeginGPUComputePass(SDL_GPUCommandBuffer * command_buffer, SDL_GPUStorageTextureReadWriteBinding const * storage_texture_bindings, Uint32 num_storage_texture_bindings, SDL_GPUStorageBufferReadWriteBinding const * storage_buffer_bindings, Uint32 num_storage_buffer_bindings)} */
-    @NativeType("SDL_GPUComputePass *")
-    public static long SDL_BeginGPUComputePass(@NativeType("SDL_GPUCommandBuffer *") long command_buffer, @NativeType("SDL_GPUStorageTextureReadWriteBinding const *") SDL_GPUStorageTextureReadWriteBinding.@Nullable Buffer storage_texture_bindings, @NativeType("SDL_GPUStorageBufferReadWriteBinding const *") SDL_GPUStorageBufferReadWriteBinding.@Nullable Buffer storage_buffer_bindings) {
+    public static @NativeType("SDL_GPUComputePass *") long SDL_BeginGPUComputePass(@NativeType("SDL_GPUCommandBuffer *") long command_buffer, @NativeType("SDL_GPUStorageTextureReadWriteBinding const *") SDL_GPUStorageTextureReadWriteBinding.@Nullable Buffer storage_texture_bindings, @NativeType("SDL_GPUStorageBufferReadWriteBinding const *") SDL_GPUStorageBufferReadWriteBinding.@Nullable Buffer storage_buffer_bindings) {
         return nSDL_BeginGPUComputePass(command_buffer, memAddressSafe(storage_texture_bindings), remainingSafe(storage_texture_bindings), memAddressSafe(storage_buffer_bindings), remainingSafe(storage_buffer_bindings));
     }
 
@@ -1452,24 +1130,19 @@ public class SDLGPU {
 
     /** {@code void SDL_BindGPUComputePipeline(SDL_GPUComputePass * compute_pass, SDL_GPUComputePipeline * compute_pipeline)} */
     public static void SDL_BindGPUComputePipeline(@NativeType("SDL_GPUComputePass *") long compute_pass, @NativeType("SDL_GPUComputePipeline *") long compute_pipeline) {
-        long __functionAddress = Functions.BindGPUComputePipeline;
-        if (CHECKS) {
-            check(compute_pass);
-            check(compute_pipeline);
-        }
-        invokePPV(compute_pass, compute_pipeline, __functionAddress);
+        $.BindGPUComputePipeline(compute_pass, compute_pipeline);
     }
 
     // --- [ SDL_BindGPUComputeSamplers ] ---
 
     /** {@code void SDL_BindGPUComputeSamplers(SDL_GPUComputePass * compute_pass, Uint32 first_slot, SDL_GPUTextureSamplerBinding const * texture_sampler_bindings, Uint32 num_bindings)} */
     public static void nSDL_BindGPUComputeSamplers(long compute_pass, int first_slot, long texture_sampler_bindings, int num_bindings) {
-        long __functionAddress = Functions.BindGPUComputeSamplers;
         if (CHECKS) {
-            check(compute_pass);
-            if (texture_sampler_bindings != NULL) { Struct.validate(texture_sampler_bindings, num_bindings, SDL_GPUTextureSamplerBinding.SIZEOF, SDL_GPUTextureSamplerBinding::validate); }
+            if (texture_sampler_bindings != NULL) {
+                Struct.validate(texture_sampler_bindings, num_bindings, SDL_GPUTextureSamplerBinding.SIZEOF, SDL_GPUTextureSamplerBinding::validate);
+            }
         }
-        invokePPV(compute_pass, first_slot, texture_sampler_bindings, num_bindings, __functionAddress);
+        $.BindGPUComputeSamplers(compute_pass, first_slot, texture_sampler_bindings, num_bindings);
     }
 
     /** {@code void SDL_BindGPUComputeSamplers(SDL_GPUComputePass * compute_pass, Uint32 first_slot, SDL_GPUTextureSamplerBinding const * texture_sampler_bindings, Uint32 num_bindings)} */
@@ -1480,85 +1153,43 @@ public class SDLGPU {
     // --- [ SDL_BindGPUComputeStorageTextures ] ---
 
     /** {@code void SDL_BindGPUComputeStorageTextures(SDL_GPUComputePass * compute_pass, Uint32 first_slot, SDL_GPUTexture * const * storage_textures, Uint32 num_bindings)} */
-    public static void nSDL_BindGPUComputeStorageTextures(long compute_pass, int first_slot, long storage_textures, int num_bindings) {
-        long __functionAddress = Functions.BindGPUComputeStorageTextures;
-        if (CHECKS) {
-            check(compute_pass);
-        }
-        invokePPV(compute_pass, first_slot, storage_textures, num_bindings, __functionAddress);
-    }
-
-    /** {@code void SDL_BindGPUComputeStorageTextures(SDL_GPUComputePass * compute_pass, Uint32 first_slot, SDL_GPUTexture * const * storage_textures, Uint32 num_bindings)} */
-    public static void SDL_BindGPUComputeStorageTextures(@NativeType("SDL_GPUComputePass *") long compute_pass, @NativeType("Uint32") int first_slot, @NativeType("SDL_GPUTexture * const *") @Nullable PointerBuffer storage_textures) {
-        nSDL_BindGPUComputeStorageTextures(compute_pass, first_slot, memAddressSafe(storage_textures), remainingSafe(storage_textures));
+    public static void SDL_BindGPUComputeStorageTextures(@NativeType("SDL_GPUComputePass *") long compute_pass, @NativeType("Uint32") int first_slot, @Nullable @NativeType("SDL_GPUTexture * const *") PointerBuffer storage_textures) {
+        $.BindGPUComputeStorageTextures(compute_pass, first_slot, memAddressSafe(storage_textures), remainingSafe(storage_textures));
     }
 
     // --- [ SDL_BindGPUComputeStorageBuffers ] ---
 
     /** {@code void SDL_BindGPUComputeStorageBuffers(SDL_GPUComputePass * compute_pass, Uint32 first_slot, SDL_GPUBuffer * const * storage_buffers, Uint32 num_bindings)} */
-    public static void nSDL_BindGPUComputeStorageBuffers(long compute_pass, int first_slot, long storage_buffers, int num_bindings) {
-        long __functionAddress = Functions.BindGPUComputeStorageBuffers;
-        if (CHECKS) {
-            check(compute_pass);
-        }
-        invokePPV(compute_pass, first_slot, storage_buffers, num_bindings, __functionAddress);
-    }
-
-    /** {@code void SDL_BindGPUComputeStorageBuffers(SDL_GPUComputePass * compute_pass, Uint32 first_slot, SDL_GPUBuffer * const * storage_buffers, Uint32 num_bindings)} */
-    public static void SDL_BindGPUComputeStorageBuffers(@NativeType("SDL_GPUComputePass *") long compute_pass, @NativeType("Uint32") int first_slot, @NativeType("SDL_GPUBuffer * const *") @Nullable PointerBuffer storage_buffers) {
-        nSDL_BindGPUComputeStorageBuffers(compute_pass, first_slot, memAddressSafe(storage_buffers), remainingSafe(storage_buffers));
+    public static void SDL_BindGPUComputeStorageBuffers(@NativeType("SDL_GPUComputePass *") long compute_pass, @NativeType("Uint32") int first_slot, @Nullable @NativeType("SDL_GPUBuffer * const *") PointerBuffer storage_buffers) {
+        $.BindGPUComputeStorageBuffers(compute_pass, first_slot, memAddressSafe(storage_buffers), remainingSafe(storage_buffers));
     }
 
     // --- [ SDL_DispatchGPUCompute ] ---
 
     /** {@code void SDL_DispatchGPUCompute(SDL_GPUComputePass * compute_pass, Uint32 groupcount_x, Uint32 groupcount_y, Uint32 groupcount_z)} */
     public static void SDL_DispatchGPUCompute(@NativeType("SDL_GPUComputePass *") long compute_pass, @NativeType("Uint32") int groupcount_x, @NativeType("Uint32") int groupcount_y, @NativeType("Uint32") int groupcount_z) {
-        long __functionAddress = Functions.DispatchGPUCompute;
-        if (CHECKS) {
-            check(compute_pass);
-        }
-        invokePV(compute_pass, groupcount_x, groupcount_y, groupcount_z, __functionAddress);
+        $.DispatchGPUCompute(compute_pass, groupcount_x, groupcount_y, groupcount_z);
     }
 
     // --- [ SDL_DispatchGPUComputeIndirect ] ---
 
     /** {@code void SDL_DispatchGPUComputeIndirect(SDL_GPUComputePass * compute_pass, SDL_GPUBuffer * buffer, Uint32 offset)} */
     public static void SDL_DispatchGPUComputeIndirect(@NativeType("SDL_GPUComputePass *") long compute_pass, @NativeType("SDL_GPUBuffer *") long buffer, @NativeType("Uint32") int offset) {
-        long __functionAddress = Functions.DispatchGPUComputeIndirect;
-        if (CHECKS) {
-            check(compute_pass);
-            check(buffer);
-        }
-        invokePPV(compute_pass, buffer, offset, __functionAddress);
+        $.DispatchGPUComputeIndirect(compute_pass, buffer, offset);
     }
 
     // --- [ SDL_EndGPUComputePass ] ---
 
     /** {@code void SDL_EndGPUComputePass(SDL_GPUComputePass * compute_pass)} */
     public static void SDL_EndGPUComputePass(@NativeType("SDL_GPUComputePass *") long compute_pass) {
-        long __functionAddress = Functions.EndGPUComputePass;
-        if (CHECKS) {
-            check(compute_pass);
-        }
-        invokePV(compute_pass, __functionAddress);
+        $.EndGPUComputePass(compute_pass);
     }
 
     // --- [ SDL_MapGPUTransferBuffer ] ---
 
     /** {@code void * SDL_MapGPUTransferBuffer(SDL_GPUDevice * device, SDL_GPUTransferBuffer * transfer_buffer, bool cycle)} */
-    public static long nSDL_MapGPUTransferBuffer(long device, long transfer_buffer, boolean cycle) {
-        long __functionAddress = Functions.MapGPUTransferBuffer;
-        if (CHECKS) {
-            check(device);
-            check(transfer_buffer);
-        }
-        return invokePPP(device, transfer_buffer, cycle, __functionAddress);
-    }
-
-    /** {@code void * SDL_MapGPUTransferBuffer(SDL_GPUDevice * device, SDL_GPUTransferBuffer * transfer_buffer, bool cycle)} */
-    @NativeType("void *")
-    public static @Nullable ByteBuffer SDL_MapGPUTransferBuffer(@NativeType("SDL_GPUDevice *") long device, @NativeType("SDL_GPUTransferBuffer *") long transfer_buffer, @NativeType("bool") boolean cycle, @NativeType("size_t") long buffer_size) {
-        long __result = nSDL_MapGPUTransferBuffer(device, transfer_buffer, cycle);
+    public static @Nullable @NativeType("void *") ByteBuffer SDL_MapGPUTransferBuffer(@NativeType("SDL_GPUDevice *") long device, @NativeType("SDL_GPUTransferBuffer *") long transfer_buffer, @NativeType("bool") boolean cycle, @NativeType("size_t") long buffer_size) {
+        var __result = $.MapGPUTransferBuffer(device, transfer_buffer, cycle);
         return memByteBufferSafe(__result, (int)buffer_size);
     }
 
@@ -1566,37 +1197,25 @@ public class SDLGPU {
 
     /** {@code void SDL_UnmapGPUTransferBuffer(SDL_GPUDevice * device, SDL_GPUTransferBuffer * transfer_buffer)} */
     public static void SDL_UnmapGPUTransferBuffer(@NativeType("SDL_GPUDevice *") long device, @NativeType("SDL_GPUTransferBuffer *") long transfer_buffer) {
-        long __functionAddress = Functions.UnmapGPUTransferBuffer;
-        if (CHECKS) {
-            check(device);
-            check(transfer_buffer);
-        }
-        invokePPV(device, transfer_buffer, __functionAddress);
+        $.UnmapGPUTransferBuffer(device, transfer_buffer);
     }
 
     // --- [ SDL_BeginGPUCopyPass ] ---
 
     /** {@code SDL_GPUCopyPass * SDL_BeginGPUCopyPass(SDL_GPUCommandBuffer * command_buffer)} */
-    @NativeType("SDL_GPUCopyPass *")
-    public static long SDL_BeginGPUCopyPass(@NativeType("SDL_GPUCommandBuffer *") long command_buffer) {
-        long __functionAddress = Functions.BeginGPUCopyPass;
-        if (CHECKS) {
-            check(command_buffer);
-        }
-        return invokePP(command_buffer, __functionAddress);
+    public static @NativeType("SDL_GPUCopyPass *") long SDL_BeginGPUCopyPass(@NativeType("SDL_GPUCommandBuffer *") long command_buffer) {
+        return $.BeginGPUCopyPass(command_buffer);
     }
 
     // --- [ SDL_UploadToGPUTexture ] ---
 
     /** {@code void SDL_UploadToGPUTexture(SDL_GPUCopyPass * copy_pass, SDL_GPUTextureTransferInfo const * source, SDL_GPUTextureRegion const * destination, bool cycle)} */
     public static void nSDL_UploadToGPUTexture(long copy_pass, long source, long destination, boolean cycle) {
-        long __functionAddress = Functions.UploadToGPUTexture;
         if (CHECKS) {
-            check(copy_pass);
             SDL_GPUTextureTransferInfo.validate(source);
             SDL_GPUTextureRegion.validate(destination);
         }
-        invokePPPV(copy_pass, source, destination, cycle, __functionAddress);
+        $.UploadToGPUTexture(copy_pass, source, destination, cycle);
     }
 
     /** {@code void SDL_UploadToGPUTexture(SDL_GPUCopyPass * copy_pass, SDL_GPUTextureTransferInfo const * source, SDL_GPUTextureRegion const * destination, bool cycle)} */
@@ -1608,13 +1227,11 @@ public class SDLGPU {
 
     /** {@code void SDL_UploadToGPUBuffer(SDL_GPUCopyPass * copy_pass, SDL_GPUTransferBufferLocation const * source, SDL_GPUBufferRegion const * destination, bool cycle)} */
     public static void nSDL_UploadToGPUBuffer(long copy_pass, long source, long destination, boolean cycle) {
-        long __functionAddress = Functions.UploadToGPUBuffer;
         if (CHECKS) {
-            check(copy_pass);
             SDL_GPUTransferBufferLocation.validate(source);
             SDL_GPUBufferRegion.validate(destination);
         }
-        invokePPPV(copy_pass, source, destination, cycle, __functionAddress);
+        $.UploadToGPUBuffer(copy_pass, source, destination, cycle);
     }
 
     /** {@code void SDL_UploadToGPUBuffer(SDL_GPUCopyPass * copy_pass, SDL_GPUTransferBufferLocation const * source, SDL_GPUBufferRegion const * destination, bool cycle)} */
@@ -1626,13 +1243,11 @@ public class SDLGPU {
 
     /** {@code void SDL_CopyGPUTextureToTexture(SDL_GPUCopyPass * copy_pass, SDL_GPUTextureLocation const * source, SDL_GPUTextureLocation const * destination, Uint32 w, Uint32 h, Uint32 d, bool cycle)} */
     public static void nSDL_CopyGPUTextureToTexture(long copy_pass, long source, long destination, int w, int h, int d, boolean cycle) {
-        long __functionAddress = Functions.CopyGPUTextureToTexture;
         if (CHECKS) {
-            check(copy_pass);
             SDL_GPUTextureLocation.validate(source);
             SDL_GPUTextureLocation.validate(destination);
         }
-        invokePPPV(copy_pass, source, destination, w, h, d, cycle, __functionAddress);
+        $.CopyGPUTextureToTexture(copy_pass, source, destination, w, h, d, cycle);
     }
 
     /** {@code void SDL_CopyGPUTextureToTexture(SDL_GPUCopyPass * copy_pass, SDL_GPUTextureLocation const * source, SDL_GPUTextureLocation const * destination, Uint32 w, Uint32 h, Uint32 d, bool cycle)} */
@@ -1644,13 +1259,11 @@ public class SDLGPU {
 
     /** {@code void SDL_CopyGPUBufferToBuffer(SDL_GPUCopyPass * copy_pass, SDL_GPUBufferLocation const * source, SDL_GPUBufferLocation const * destination, Uint32 size, bool cycle)} */
     public static void nSDL_CopyGPUBufferToBuffer(long copy_pass, long source, long destination, int size, boolean cycle) {
-        long __functionAddress = Functions.CopyGPUBufferToBuffer;
         if (CHECKS) {
-            check(copy_pass);
             SDL_GPUBufferLocation.validate(source);
             SDL_GPUBufferLocation.validate(destination);
         }
-        invokePPPV(copy_pass, source, destination, size, cycle, __functionAddress);
+        $.CopyGPUBufferToBuffer(copy_pass, source, destination, size, cycle);
     }
 
     /** {@code void SDL_CopyGPUBufferToBuffer(SDL_GPUCopyPass * copy_pass, SDL_GPUBufferLocation const * source, SDL_GPUBufferLocation const * destination, Uint32 size, bool cycle)} */
@@ -1662,13 +1275,11 @@ public class SDLGPU {
 
     /** {@code void SDL_DownloadFromGPUTexture(SDL_GPUCopyPass * copy_pass, SDL_GPUTextureRegion const * source, SDL_GPUTextureTransferInfo const * destination)} */
     public static void nSDL_DownloadFromGPUTexture(long copy_pass, long source, long destination) {
-        long __functionAddress = Functions.DownloadFromGPUTexture;
         if (CHECKS) {
-            check(copy_pass);
             SDL_GPUTextureRegion.validate(source);
             SDL_GPUTextureTransferInfo.validate(destination);
         }
-        invokePPPV(copy_pass, source, destination, __functionAddress);
+        $.DownloadFromGPUTexture(copy_pass, source, destination);
     }
 
     /** {@code void SDL_DownloadFromGPUTexture(SDL_GPUCopyPass * copy_pass, SDL_GPUTextureRegion const * source, SDL_GPUTextureTransferInfo const * destination)} */
@@ -1680,13 +1291,11 @@ public class SDLGPU {
 
     /** {@code void SDL_DownloadFromGPUBuffer(SDL_GPUCopyPass * copy_pass, SDL_GPUBufferRegion const * source, SDL_GPUTransferBufferLocation const * destination)} */
     public static void nSDL_DownloadFromGPUBuffer(long copy_pass, long source, long destination) {
-        long __functionAddress = Functions.DownloadFromGPUBuffer;
         if (CHECKS) {
-            check(copy_pass);
             SDL_GPUBufferRegion.validate(source);
             SDL_GPUTransferBufferLocation.validate(destination);
         }
-        invokePPPV(copy_pass, source, destination, __functionAddress);
+        $.DownloadFromGPUBuffer(copy_pass, source, destination);
     }
 
     /** {@code void SDL_DownloadFromGPUBuffer(SDL_GPUCopyPass * copy_pass, SDL_GPUBufferRegion const * source, SDL_GPUTransferBufferLocation const * destination)} */
@@ -1698,35 +1307,24 @@ public class SDLGPU {
 
     /** {@code void SDL_EndGPUCopyPass(SDL_GPUCopyPass * copy_pass)} */
     public static void SDL_EndGPUCopyPass(@NativeType("SDL_GPUCopyPass *") long copy_pass) {
-        long __functionAddress = Functions.EndGPUCopyPass;
-        if (CHECKS) {
-            check(copy_pass);
-        }
-        invokePV(copy_pass, __functionAddress);
+        $.EndGPUCopyPass(copy_pass);
     }
 
     // --- [ SDL_GenerateMipmapsForGPUTexture ] ---
 
     /** {@code void SDL_GenerateMipmapsForGPUTexture(SDL_GPUCommandBuffer * command_buffer, SDL_GPUTexture * texture)} */
     public static void SDL_GenerateMipmapsForGPUTexture(@NativeType("SDL_GPUCommandBuffer *") long command_buffer, @NativeType("SDL_GPUTexture *") long texture) {
-        long __functionAddress = Functions.GenerateMipmapsForGPUTexture;
-        if (CHECKS) {
-            check(command_buffer);
-            check(texture);
-        }
-        invokePPV(command_buffer, texture, __functionAddress);
+        $.GenerateMipmapsForGPUTexture(command_buffer, texture);
     }
 
     // --- [ SDL_BlitGPUTexture ] ---
 
     /** {@code void SDL_BlitGPUTexture(SDL_GPUCommandBuffer * command_buffer, SDL_GPUBlitInfo const * info)} */
     public static void nSDL_BlitGPUTexture(long command_buffer, long info) {
-        long __functionAddress = Functions.BlitGPUTexture;
         if (CHECKS) {
-            check(command_buffer);
             SDL_GPUBlitInfo.validate(info);
         }
-        invokePPV(command_buffer, info, __functionAddress);
+        $.BlitGPUTexture(command_buffer, info);
     }
 
     /** {@code void SDL_BlitGPUTexture(SDL_GPUCommandBuffer * command_buffer, SDL_GPUBlitInfo const * info)} */
@@ -1737,299 +1335,172 @@ public class SDLGPU {
     // --- [ SDL_WindowSupportsGPUSwapchainComposition ] ---
 
     /** {@code bool SDL_WindowSupportsGPUSwapchainComposition(SDL_GPUDevice * device, SDL_Window * window, SDL_GPUSwapchainComposition swapchain_composition)} */
-    @NativeType("bool")
-    public static boolean SDL_WindowSupportsGPUSwapchainComposition(@NativeType("SDL_GPUDevice *") long device, @NativeType("SDL_Window *") long window, @NativeType("SDL_GPUSwapchainComposition") int swapchain_composition) {
-        long __functionAddress = Functions.WindowSupportsGPUSwapchainComposition;
-        if (CHECKS) {
-            check(device);
-            check(window);
-        }
-        return invokePPZ(device, window, swapchain_composition, __functionAddress);
+    public static @NativeType("bool") boolean SDL_WindowSupportsGPUSwapchainComposition(@NativeType("SDL_GPUDevice *") long device, @NativeType("SDL_Window *") long window, @NativeType("SDL_GPUSwapchainComposition") int swapchain_composition) {
+        return $.WindowSupportsGPUSwapchainComposition(device, window, swapchain_composition);
     }
 
     // --- [ SDL_WindowSupportsGPUPresentMode ] ---
 
     /** {@code bool SDL_WindowSupportsGPUPresentMode(SDL_GPUDevice * device, SDL_Window * window, SDL_GPUPresentMode present_mode)} */
-    @NativeType("bool")
-    public static boolean SDL_WindowSupportsGPUPresentMode(@NativeType("SDL_GPUDevice *") long device, @NativeType("SDL_Window *") long window, @NativeType("SDL_GPUPresentMode") int present_mode) {
-        long __functionAddress = Functions.WindowSupportsGPUPresentMode;
-        if (CHECKS) {
-            check(device);
-            check(window);
-        }
-        return invokePPZ(device, window, present_mode, __functionAddress);
+    public static @NativeType("bool") boolean SDL_WindowSupportsGPUPresentMode(@NativeType("SDL_GPUDevice *") long device, @NativeType("SDL_Window *") long window, @NativeType("SDL_GPUPresentMode") int present_mode) {
+        return $.WindowSupportsGPUPresentMode(device, window, present_mode);
     }
 
     // --- [ SDL_ClaimWindowForGPUDevice ] ---
 
     /** {@code bool SDL_ClaimWindowForGPUDevice(SDL_GPUDevice * device, SDL_Window * window)} */
-    @NativeType("bool")
-    public static boolean SDL_ClaimWindowForGPUDevice(@NativeType("SDL_GPUDevice *") long device, @NativeType("SDL_Window *") long window) {
-        long __functionAddress = Functions.ClaimWindowForGPUDevice;
-        if (CHECKS) {
-            check(device);
-            check(window);
-        }
-        return invokePPZ(device, window, __functionAddress);
+    public static @NativeType("bool") boolean SDL_ClaimWindowForGPUDevice(@NativeType("SDL_GPUDevice *") long device, @NativeType("SDL_Window *") long window) {
+        return $.ClaimWindowForGPUDevice(device, window);
     }
 
     // --- [ SDL_ReleaseWindowFromGPUDevice ] ---
 
     /** {@code void SDL_ReleaseWindowFromGPUDevice(SDL_GPUDevice * device, SDL_Window * window)} */
     public static void SDL_ReleaseWindowFromGPUDevice(@NativeType("SDL_GPUDevice *") long device, @NativeType("SDL_Window *") long window) {
-        long __functionAddress = Functions.ReleaseWindowFromGPUDevice;
-        if (CHECKS) {
-            check(device);
-            check(window);
-        }
-        invokePPV(device, window, __functionAddress);
+        $.ReleaseWindowFromGPUDevice(device, window);
     }
 
     // --- [ SDL_SetGPUSwapchainParameters ] ---
 
     /** {@code bool SDL_SetGPUSwapchainParameters(SDL_GPUDevice * device, SDL_Window * window, SDL_GPUSwapchainComposition swapchain_composition, SDL_GPUPresentMode present_mode)} */
-    @NativeType("bool")
-    public static boolean SDL_SetGPUSwapchainParameters(@NativeType("SDL_GPUDevice *") long device, @NativeType("SDL_Window *") long window, @NativeType("SDL_GPUSwapchainComposition") int swapchain_composition, @NativeType("SDL_GPUPresentMode") int present_mode) {
-        long __functionAddress = Functions.SetGPUSwapchainParameters;
-        if (CHECKS) {
-            check(device);
-            check(window);
-        }
-        return invokePPZ(device, window, swapchain_composition, present_mode, __functionAddress);
+    public static @NativeType("bool") boolean SDL_SetGPUSwapchainParameters(@NativeType("SDL_GPUDevice *") long device, @NativeType("SDL_Window *") long window, @NativeType("SDL_GPUSwapchainComposition") int swapchain_composition, @NativeType("SDL_GPUPresentMode") int present_mode) {
+        return $.SetGPUSwapchainParameters(device, window, swapchain_composition, present_mode);
     }
 
     // --- [ SDL_SetGPUAllowedFramesInFlight ] ---
 
     /** {@code bool SDL_SetGPUAllowedFramesInFlight(SDL_GPUDevice * device, Uint32 allowed_frames_in_flight)} */
-    @NativeType("bool")
-    public static boolean SDL_SetGPUAllowedFramesInFlight(@NativeType("SDL_GPUDevice *") long device, @NativeType("Uint32") int allowed_frames_in_flight) {
-        long __functionAddress = Functions.SetGPUAllowedFramesInFlight;
-        if (CHECKS) {
-            check(device);
-        }
-        return invokePZ(device, allowed_frames_in_flight, __functionAddress);
+    public static @NativeType("bool") boolean SDL_SetGPUAllowedFramesInFlight(@NativeType("SDL_GPUDevice *") long device, @NativeType("Uint32") int allowed_frames_in_flight) {
+        return $.SetGPUAllowedFramesInFlight(device, allowed_frames_in_flight);
     }
 
     // --- [ SDL_GetGPUSwapchainTextureFormat ] ---
 
     /** {@code SDL_GPUTextureFormat SDL_GetGPUSwapchainTextureFormat(SDL_GPUDevice * device, SDL_Window * window)} */
-    @NativeType("SDL_GPUTextureFormat")
-    public static int SDL_GetGPUSwapchainTextureFormat(@NativeType("SDL_GPUDevice *") long device, @NativeType("SDL_Window *") long window) {
-        long __functionAddress = Functions.GetGPUSwapchainTextureFormat;
-        if (CHECKS) {
-            check(device);
-            check(window);
-        }
-        return invokePPI(device, window, __functionAddress);
+    public static @NativeType("SDL_GPUTextureFormat") int SDL_GetGPUSwapchainTextureFormat(@NativeType("SDL_GPUDevice *") long device, @NativeType("SDL_Window *") long window) {
+        return $.GetGPUSwapchainTextureFormat(device, window);
     }
 
     // --- [ SDL_AcquireGPUSwapchainTexture ] ---
 
     /** {@code bool SDL_AcquireGPUSwapchainTexture(SDL_GPUCommandBuffer * command_buffer, SDL_Window * window, SDL_GPUTexture ** swapchain_texture, Uint32 * swapchain_texture_width, Uint32 * swapchain_texture_height)} */
-    public static boolean nSDL_AcquireGPUSwapchainTexture(long command_buffer, long window, long swapchain_texture, long swapchain_texture_width, long swapchain_texture_height) {
-        long __functionAddress = Functions.AcquireGPUSwapchainTexture;
-        if (CHECKS) {
-            check(command_buffer);
-            check(window);
-        }
-        return invokePPPPPZ(command_buffer, window, swapchain_texture, swapchain_texture_width, swapchain_texture_height, __functionAddress);
-    }
-
-    /** {@code bool SDL_AcquireGPUSwapchainTexture(SDL_GPUCommandBuffer * command_buffer, SDL_Window * window, SDL_GPUTexture ** swapchain_texture, Uint32 * swapchain_texture_width, Uint32 * swapchain_texture_height)} */
-    @NativeType("bool")
-    public static boolean SDL_AcquireGPUSwapchainTexture(@NativeType("SDL_GPUCommandBuffer *") long command_buffer, @NativeType("SDL_Window *") long window, @NativeType("SDL_GPUTexture **") PointerBuffer swapchain_texture, @NativeType("Uint32 *") @Nullable IntBuffer swapchain_texture_width, @NativeType("Uint32 *") @Nullable IntBuffer swapchain_texture_height) {
+    public static @NativeType("bool") boolean SDL_AcquireGPUSwapchainTexture(@NativeType("SDL_GPUCommandBuffer *") long command_buffer, @NativeType("SDL_Window *") long window, @NativeType("SDL_GPUTexture **") PointerBuffer swapchain_texture, @Nullable @NativeType("Uint32 *") IntBuffer swapchain_texture_width, @Nullable @NativeType("Uint32 *") IntBuffer swapchain_texture_height) {
         if (CHECKS) {
             check(swapchain_texture, 1);
             checkSafe(swapchain_texture_width, 1);
             checkSafe(swapchain_texture_height, 1);
         }
-        return nSDL_AcquireGPUSwapchainTexture(command_buffer, window, memAddress(swapchain_texture), memAddressSafe(swapchain_texture_width), memAddressSafe(swapchain_texture_height));
+        return $.AcquireGPUSwapchainTexture(command_buffer, window, memAddress(swapchain_texture), memAddressSafe(swapchain_texture_width), memAddressSafe(swapchain_texture_height));
     }
 
     // --- [ SDL_WaitForGPUSwapchain ] ---
 
     /** {@code bool SDL_WaitForGPUSwapchain(SDL_GPUDevice * device, SDL_Window * window)} */
-    @NativeType("bool")
-    public static boolean SDL_WaitForGPUSwapchain(@NativeType("SDL_GPUDevice *") long device, @NativeType("SDL_Window *") long window) {
-        long __functionAddress = Functions.WaitForGPUSwapchain;
-        if (CHECKS) {
-            check(device);
-            check(window);
-        }
-        return invokePPZ(device, window, __functionAddress);
+    public static @NativeType("bool") boolean SDL_WaitForGPUSwapchain(@NativeType("SDL_GPUDevice *") long device, @NativeType("SDL_Window *") long window) {
+        return $.WaitForGPUSwapchain(device, window);
     }
 
     // --- [ SDL_WaitAndAcquireGPUSwapchainTexture ] ---
 
     /** {@code bool SDL_WaitAndAcquireGPUSwapchainTexture(SDL_GPUCommandBuffer * command_buffer, SDL_Window * window, SDL_GPUTexture ** swapchain_texture, Uint32 * swapchain_texture_width, Uint32 * swapchain_texture_height)} */
-    public static boolean nSDL_WaitAndAcquireGPUSwapchainTexture(long command_buffer, long window, long swapchain_texture, long swapchain_texture_width, long swapchain_texture_height) {
-        long __functionAddress = Functions.WaitAndAcquireGPUSwapchainTexture;
-        if (CHECKS) {
-            check(command_buffer);
-            check(window);
-        }
-        return invokePPPPPZ(command_buffer, window, swapchain_texture, swapchain_texture_width, swapchain_texture_height, __functionAddress);
-    }
-
-    /** {@code bool SDL_WaitAndAcquireGPUSwapchainTexture(SDL_GPUCommandBuffer * command_buffer, SDL_Window * window, SDL_GPUTexture ** swapchain_texture, Uint32 * swapchain_texture_width, Uint32 * swapchain_texture_height)} */
-    @NativeType("bool")
-    public static boolean SDL_WaitAndAcquireGPUSwapchainTexture(@NativeType("SDL_GPUCommandBuffer *") long command_buffer, @NativeType("SDL_Window *") long window, @NativeType("SDL_GPUTexture **") PointerBuffer swapchain_texture, @NativeType("Uint32 *") @Nullable IntBuffer swapchain_texture_width, @NativeType("Uint32 *") @Nullable IntBuffer swapchain_texture_height) {
+    public static @NativeType("bool") boolean SDL_WaitAndAcquireGPUSwapchainTexture(@NativeType("SDL_GPUCommandBuffer *") long command_buffer, @NativeType("SDL_Window *") long window, @NativeType("SDL_GPUTexture **") PointerBuffer swapchain_texture, @Nullable @NativeType("Uint32 *") IntBuffer swapchain_texture_width, @Nullable @NativeType("Uint32 *") IntBuffer swapchain_texture_height) {
         if (CHECKS) {
             check(swapchain_texture, 1);
             checkSafe(swapchain_texture_width, 1);
             checkSafe(swapchain_texture_height, 1);
         }
-        return nSDL_WaitAndAcquireGPUSwapchainTexture(command_buffer, window, memAddress(swapchain_texture), memAddressSafe(swapchain_texture_width), memAddressSafe(swapchain_texture_height));
+        return $.WaitAndAcquireGPUSwapchainTexture(command_buffer, window, memAddress(swapchain_texture), memAddressSafe(swapchain_texture_width), memAddressSafe(swapchain_texture_height));
     }
 
     // --- [ SDL_SubmitGPUCommandBuffer ] ---
 
     /** {@code bool SDL_SubmitGPUCommandBuffer(SDL_GPUCommandBuffer * command_buffer)} */
-    @NativeType("bool")
-    public static boolean SDL_SubmitGPUCommandBuffer(@NativeType("SDL_GPUCommandBuffer *") long command_buffer) {
-        long __functionAddress = Functions.SubmitGPUCommandBuffer;
-        if (CHECKS) {
-            check(command_buffer);
-        }
-        return invokePZ(command_buffer, __functionAddress);
+    public static @NativeType("bool") boolean SDL_SubmitGPUCommandBuffer(@NativeType("SDL_GPUCommandBuffer *") long command_buffer) {
+        return $.SubmitGPUCommandBuffer(command_buffer);
     }
 
     // --- [ SDL_SubmitGPUCommandBufferAndAcquireFence ] ---
 
     /** {@code SDL_GPUFence * SDL_SubmitGPUCommandBufferAndAcquireFence(SDL_GPUCommandBuffer * command_buffer)} */
-    @NativeType("SDL_GPUFence *")
-    public static long SDL_SubmitGPUCommandBufferAndAcquireFence(@NativeType("SDL_GPUCommandBuffer *") long command_buffer) {
-        long __functionAddress = Functions.SubmitGPUCommandBufferAndAcquireFence;
-        if (CHECKS) {
-            check(command_buffer);
-        }
-        return invokePP(command_buffer, __functionAddress);
+    public static @NativeType("SDL_GPUFence *") long SDL_SubmitGPUCommandBufferAndAcquireFence(@NativeType("SDL_GPUCommandBuffer *") long command_buffer) {
+        return $.SubmitGPUCommandBufferAndAcquireFence(command_buffer);
     }
 
     // --- [ SDL_CancelGPUCommandBuffer ] ---
 
     /** {@code bool SDL_CancelGPUCommandBuffer(SDL_GPUCommandBuffer * command_buffer)} */
-    @NativeType("bool")
-    public static boolean SDL_CancelGPUCommandBuffer(@NativeType("SDL_GPUCommandBuffer *") long command_buffer) {
-        long __functionAddress = Functions.CancelGPUCommandBuffer;
-        if (CHECKS) {
-            check(command_buffer);
-        }
-        return invokePZ(command_buffer, __functionAddress);
+    public static @NativeType("bool") boolean SDL_CancelGPUCommandBuffer(@NativeType("SDL_GPUCommandBuffer *") long command_buffer) {
+        return $.CancelGPUCommandBuffer(command_buffer);
     }
 
     // --- [ SDL_WaitForGPUIdle ] ---
 
     /** {@code bool SDL_WaitForGPUIdle(SDL_GPUDevice * device)} */
-    @NativeType("bool")
-    public static boolean SDL_WaitForGPUIdle(@NativeType("SDL_GPUDevice *") long device) {
-        long __functionAddress = Functions.WaitForGPUIdle;
-        if (CHECKS) {
-            check(device);
-        }
-        return invokePZ(device, __functionAddress);
+    public static @NativeType("bool") boolean SDL_WaitForGPUIdle(@NativeType("SDL_GPUDevice *") long device) {
+        return $.WaitForGPUIdle(device);
     }
 
     // --- [ SDL_WaitForGPUFences ] ---
 
     /** {@code bool SDL_WaitForGPUFences(SDL_GPUDevice * device, bool wait_all, SDL_GPUFence * const * fences, Uint32 num_fences)} */
-    public static boolean nSDL_WaitForGPUFences(long device, boolean wait_all, long fences, int num_fences) {
-        long __functionAddress = Functions.WaitForGPUFences;
-        if (CHECKS) {
-            check(device);
-        }
-        return invokePPZ(device, wait_all, fences, num_fences, __functionAddress);
-    }
-
-    /** {@code bool SDL_WaitForGPUFences(SDL_GPUDevice * device, bool wait_all, SDL_GPUFence * const * fences, Uint32 num_fences)} */
-    @NativeType("bool")
-    public static boolean SDL_WaitForGPUFences(@NativeType("SDL_GPUDevice *") long device, @NativeType("bool") boolean wait_all, @NativeType("SDL_GPUFence * const *") @Nullable PointerBuffer fences) {
-        return nSDL_WaitForGPUFences(device, wait_all, memAddressSafe(fences), remainingSafe(fences));
+    public static @NativeType("bool") boolean SDL_WaitForGPUFences(@NativeType("SDL_GPUDevice *") long device, @NativeType("bool") boolean wait_all, @Nullable @NativeType("SDL_GPUFence * const *") PointerBuffer fences) {
+        return $.WaitForGPUFences(device, wait_all, memAddressSafe(fences), remainingSafe(fences));
     }
 
     // --- [ SDL_QueryGPUFence ] ---
 
     /** {@code bool SDL_QueryGPUFence(SDL_GPUDevice * device, SDL_GPUFence * fence)} */
-    @NativeType("bool")
-    public static boolean SDL_QueryGPUFence(@NativeType("SDL_GPUDevice *") long device, @NativeType("SDL_GPUFence *") long fence) {
-        long __functionAddress = Functions.QueryGPUFence;
-        if (CHECKS) {
-            check(device);
-            check(fence);
-        }
-        return invokePPZ(device, fence, __functionAddress);
+    public static @NativeType("bool") boolean SDL_QueryGPUFence(@NativeType("SDL_GPUDevice *") long device, @NativeType("SDL_GPUFence *") long fence) {
+        return $.QueryGPUFence(device, fence);
     }
 
     // --- [ SDL_ReleaseGPUFence ] ---
 
     /** {@code void SDL_ReleaseGPUFence(SDL_GPUDevice * device, SDL_GPUFence * fence)} */
     public static void SDL_ReleaseGPUFence(@NativeType("SDL_GPUDevice *") long device, @NativeType("SDL_GPUFence *") long fence) {
-        long __functionAddress = Functions.ReleaseGPUFence;
-        if (CHECKS) {
-            check(device);
-            check(fence);
-        }
-        invokePPV(device, fence, __functionAddress);
+        $.ReleaseGPUFence(device, fence);
     }
 
     // --- [ SDL_GPUTextureFormatTexelBlockSize ] ---
 
     /** {@code Uint32 SDL_GPUTextureFormatTexelBlockSize(SDL_GPUTextureFormat format)} */
-    @NativeType("Uint32")
-    public static int SDL_GPUTextureFormatTexelBlockSize(@NativeType("SDL_GPUTextureFormat") int format) {
-        long __functionAddress = Functions.GPUTextureFormatTexelBlockSize;
-        return invokeI(format, __functionAddress);
+    public static @NativeType("Uint32") int SDL_GPUTextureFormatTexelBlockSize(@NativeType("SDL_GPUTextureFormat") int format) {
+        return $.GPUTextureFormatTexelBlockSize(format);
     }
 
     // --- [ SDL_GPUTextureSupportsFormat ] ---
 
     /** {@code bool SDL_GPUTextureSupportsFormat(SDL_GPUDevice * device, SDL_GPUTextureFormat format, SDL_GPUTextureType type, SDL_GPUTextureUsageFlags usage)} */
-    @NativeType("bool")
-    public static boolean SDL_GPUTextureSupportsFormat(@NativeType("SDL_GPUDevice *") long device, @NativeType("SDL_GPUTextureFormat") int format, @NativeType("SDL_GPUTextureType") int type, @NativeType("SDL_GPUTextureUsageFlags") int usage) {
-        long __functionAddress = Functions.GPUTextureSupportsFormat;
-        if (CHECKS) {
-            check(device);
-        }
-        return invokePZ(device, format, type, usage, __functionAddress);
+    public static @NativeType("bool") boolean SDL_GPUTextureSupportsFormat(@NativeType("SDL_GPUDevice *") long device, @NativeType("SDL_GPUTextureFormat") int format, @NativeType("SDL_GPUTextureType") int type, @NativeType("SDL_GPUTextureUsageFlags") int usage) {
+        return $.GPUTextureSupportsFormat(device, format, type, usage);
     }
 
     // --- [ SDL_GPUTextureSupportsSampleCount ] ---
 
     /** {@code bool SDL_GPUTextureSupportsSampleCount(SDL_GPUDevice * device, SDL_GPUTextureFormat format, SDL_GPUSampleCount sample_count)} */
-    @NativeType("bool")
-    public static boolean SDL_GPUTextureSupportsSampleCount(@NativeType("SDL_GPUDevice *") long device, @NativeType("SDL_GPUTextureFormat") int format, @NativeType("SDL_GPUSampleCount") int sample_count) {
-        long __functionAddress = Functions.GPUTextureSupportsSampleCount;
-        if (CHECKS) {
-            check(device);
-        }
-        return invokePZ(device, format, sample_count, __functionAddress);
+    public static @NativeType("bool") boolean SDL_GPUTextureSupportsSampleCount(@NativeType("SDL_GPUDevice *") long device, @NativeType("SDL_GPUTextureFormat") int format, @NativeType("SDL_GPUSampleCount") int sample_count) {
+        return $.GPUTextureSupportsSampleCount(device, format, sample_count);
     }
 
     // --- [ SDL_CalculateGPUTextureFormatSize ] ---
 
     /** {@code Uint32 SDL_CalculateGPUTextureFormatSize(SDL_GPUTextureFormat format, Uint32 width, Uint32 height, Uint32 depth_or_layer_count)} */
-    @NativeType("Uint32")
-    public static int SDL_CalculateGPUTextureFormatSize(@NativeType("SDL_GPUTextureFormat") int format, @NativeType("Uint32") int width, @NativeType("Uint32") int height, @NativeType("Uint32") int depth_or_layer_count) {
-        long __functionAddress = Functions.CalculateGPUTextureFormatSize;
-        return invokeI(format, width, height, depth_or_layer_count, __functionAddress);
+    public static @NativeType("Uint32") int SDL_CalculateGPUTextureFormatSize(@NativeType("SDL_GPUTextureFormat") int format, @NativeType("Uint32") int width, @NativeType("Uint32") int height, @NativeType("Uint32") int depth_or_layer_count) {
+        return $.CalculateGPUTextureFormatSize(format, width, height, depth_or_layer_count);
     }
 
     // --- [ SDL_GetPixelFormatFromGPUTextureFormat ] ---
 
     /** {@code SDL_PixelFormat SDL_GetPixelFormatFromGPUTextureFormat(SDL_GPUTextureFormat format)} */
-    @NativeType("SDL_PixelFormat")
-    public static int SDL_GetPixelFormatFromGPUTextureFormat(@NativeType("SDL_GPUTextureFormat") int format) {
-        long __functionAddress = Functions.GetPixelFormatFromGPUTextureFormat;
-        return invokeI(format, __functionAddress);
+    public static @NativeType("SDL_PixelFormat") int SDL_GetPixelFormatFromGPUTextureFormat(@NativeType("SDL_GPUTextureFormat") int format) {
+        return $.GetPixelFormatFromGPUTextureFormat(format);
     }
 
     // --- [ SDL_GetGPUTextureFormatFromPixelFormat ] ---
 
     /** {@code SDL_GPUTextureFormat SDL_GetGPUTextureFormatFromPixelFormat(SDL_PixelFormat format)} */
-    @NativeType("SDL_GPUTextureFormat")
-    public static int SDL_GetGPUTextureFormatFromPixelFormat(@NativeType("SDL_PixelFormat") int format) {
-        long __functionAddress = Functions.GetGPUTextureFormatFromPixelFormat;
-        return invokeI(format, __functionAddress);
+    public static @NativeType("SDL_GPUTextureFormat") int SDL_GetGPUTextureFormatFromPixelFormat(@NativeType("SDL_PixelFormat") int format) {
+        return $.GetGPUTextureFormatFromPixelFormat(format);
     }
 
 }

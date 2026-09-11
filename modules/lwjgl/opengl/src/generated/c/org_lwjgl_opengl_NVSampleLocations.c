@@ -6,28 +6,28 @@
 #include "common_tools.h"
 #include "opengl.h"
 
-typedef void (APIENTRY *glFramebufferSampleLocationsfvNVPROC) (jint, jint, jint, uintptr_t);
-typedef void (APIENTRY *glNamedFramebufferSampleLocationsfvNVPROC) (jint, jint, jint, uintptr_t);
-typedef void (APIENTRY *glResolveDepthValuesNVPROC) (void);
+typedef void (*glFramebufferSampleLocationsfvNVPROC) (jint, jint, jint, uintptr_t);
+typedef void (*glNamedFramebufferSampleLocationsfvNVPROC) (jint, jint, jint, uintptr_t);
+typedef void (*glResolveDepthValuesNVPROC) (void);
 
 EXTERN_C_ENTER
 
-JNIEXPORT void JNICALL Java_org_lwjgl_opengl_NVSampleLocations_nglFramebufferSampleLocationsfvNV__IIIJ(JNIEnv *__env, jclass clazz, jint target, jint start, jint count, jlong vAddress) {
-    glFramebufferSampleLocationsfvNVPROC glFramebufferSampleLocationsfvNV = (glFramebufferSampleLocationsfvNVPROC)tlsGetFunction(2165);
+JNIEXPORT void JNICALL Java_org_lwjgl_opengl_NVSampleLocations_nglFramebufferSampleLocationsfvNV(JNIEnv *__env, jclass clazz, jint target, jint start, jint count, jlong vAddress) {
+    glFramebufferSampleLocationsfvNVPROC glFramebufferSampleLocationsfvNV = (glFramebufferSampleLocationsfvNVPROC)tlsGetFunction(2169);
     uintptr_t v = (uintptr_t)vAddress;
     UNUSED_PARAM(clazz)
     glFramebufferSampleLocationsfvNV(target, start, count, v);
 }
 
-JNIEXPORT void JNICALL Java_org_lwjgl_opengl_NVSampleLocations_nglNamedFramebufferSampleLocationsfvNV__IIIJ(JNIEnv *__env, jclass clazz, jint framebuffer, jint start, jint count, jlong vAddress) {
-    glNamedFramebufferSampleLocationsfvNVPROC glNamedFramebufferSampleLocationsfvNV = (glNamedFramebufferSampleLocationsfvNVPROC)tlsGetFunction(2166);
+JNIEXPORT void JNICALL Java_org_lwjgl_opengl_NVSampleLocations_nglNamedFramebufferSampleLocationsfvNV(JNIEnv *__env, jclass clazz, jint framebuffer, jint start, jint count, jlong vAddress) {
+    glNamedFramebufferSampleLocationsfvNVPROC glNamedFramebufferSampleLocationsfvNV = (glNamedFramebufferSampleLocationsfvNVPROC)tlsGetFunction(2170);
     uintptr_t v = (uintptr_t)vAddress;
     UNUSED_PARAM(clazz)
     glNamedFramebufferSampleLocationsfvNV(framebuffer, start, count, v);
 }
 
 JNIEXPORT void JNICALL Java_org_lwjgl_opengl_NVSampleLocations_glResolveDepthValuesNV(JNIEnv *__env, jclass clazz) {
-    glResolveDepthValuesNVPROC glResolveDepthValuesNV = (glResolveDepthValuesNVPROC)tlsGetFunction(2167);
+    glResolveDepthValuesNVPROC glResolveDepthValuesNV = (glResolveDepthValuesNVPROC)tlsGetFunction(2171);
     UNUSED_PARAM(clazz)
     glResolveDepthValuesNV();
 }

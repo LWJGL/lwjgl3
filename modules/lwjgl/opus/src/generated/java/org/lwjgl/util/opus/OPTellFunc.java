@@ -8,41 +8,31 @@ package org.lwjgl.util.opus;
 import org.jspecify.annotations.*;
 
 import org.lwjgl.system.*;
+import org.lwjgl.system.ffm.*;
 
 import static org.lwjgl.system.MemoryUtil.*;
+import static org.lwjgl.system.ffm.FFM.*;
 
 /** Callback function: {@link #invoke op_tell_func} */
-public abstract class OPTellFunc extends Callback implements OPTellFuncI {
+@FunctionalInterface
+@NativeType("op_tell_func")
+public interface OPTellFunc extends Callback {
 
-    /**
-     * Creates a {@code OPTellFunc} instance from the specified function pointer.
-     *
-     * @return the new {@code OPTellFunc}
-     */
-    public static OPTellFunc create(long functionPointer) { return create(Callback.get(functionPointer), functionPointer); }
+    UpcallBinder<OPTellFunc> $ = ffmUpcall(OPTellFunc.class, Opus.LazyInit.BINDER_CONFIG);
+
+    @Override
+    default UpcallBinder<OPTellFunc> binder() { return $; }
+
+    /** Creates a {@code OPTellFunc} instance from the specified function pointer. */
+    static OPTellFunc create(long functionPointer) { return $.container(Upcalls.get(functionPointer), functionPointer); }
 
     /** Like {@link #create(long) create}, but returns {@code null} if {@code functionPointer} is {@code NULL}. */
-    public static @Nullable OPTellFunc createSafe(long functionPointer) { return functionPointer == NULL ? null : create(functionPointer); }
+    static @Nullable OPTellFunc createSafe(long functionPointer) { return functionPointer == NULL ? null : create(functionPointer); }
 
-    /** Creates a {@code OPTellFunc} instance that delegates to the specified {@code OPTellFuncI} instance. */
-    public static OPTellFunc create(OPTellFuncI instance) { return create(instance, instance.address()); }
+    /** Creates a {@code OPTellFunc} instance that delegates to the specified callback. */
+    static OPTellFunc create(OPTellFunc instance) { return $.container(instance, instance.address()); }
 
-    private static OPTellFunc create(OPTellFuncI instance, long functionPointer) {
-        return instance instanceof OPTellFunc
-            ? (OPTellFunc)instance
-            : new OPTellFunc(functionPointer) {
-                @Override public long invoke(long _stream) {
-                    return instance.invoke(_stream);
-                }
-            };
-    }
-
-    protected OPTellFunc() {
-        super(DESCRIPTOR);
-    }
-
-    OPTellFunc(long functionPointer) {
-        super(functionPointer);
-    }
+    /** {@code long long (* op_tell_func) (void * _stream)} */
+    @NativeType("long long") long invoke(@FFMPointer @NativeType("void *") long _stream);
 
 }

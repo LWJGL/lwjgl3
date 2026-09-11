@@ -13,14 +13,13 @@ import org.lwjgl.*;
 import org.lwjgl.system.*;
 
 import static org.lwjgl.system.MemoryUtil.*;
-import static org.lwjgl.system.MemoryStack.*;
 
 /**
  * <pre><code>
  * struct nk_allocator {
  *     {@link NkHandle nk_handle} userdata;
- *     {@link NkPluginAllocI nk_plugin_alloc} alloc;
- *     {@link NkPluginFreeI nk_plugin_free} mfree;
+ *     {@link NkPluginAlloc nk_plugin_alloc} alloc;
+ *     {@link NkPluginFree nk_plugin_free} mfree;
  * }</code></pre>
  */
 @NativeType("struct nk_allocator")
@@ -40,10 +39,10 @@ public class NkAllocator extends Struct<NkAllocator> implements NativeResource {
 
     static {
         NkHandle.createSafe(NULL);
-        java.util.Objects.requireNonNull(NkPluginAllocI.DESCRIPTOR);
-        java.util.Objects.requireNonNull(NkPluginFreeI.DESCRIPTOR);
+        java.util.Objects.requireNonNull(NkPluginAlloc.$);
+        java.util.Objects.requireNonNull(NkPluginFree.$);
 
-        Layout layout = __struct(
+        var layout = __struct(
             __member(NkHandle.SIZEOF, NkHandle.ALIGNOF),
             __member(POINTER_SIZE),
             __member(POINTER_SIZE)
@@ -73,41 +72,38 @@ public class NkAllocator extends Struct<NkAllocator> implements NativeResource {
      * <p>The created instance holds a strong reference to the container object.</p>
      */
     public NkAllocator(ByteBuffer container) {
-        super(memAddress(container), __checkContainer(container, SIZEOF));
+        __checkContainer(container, SIZEOF);
+        super(memAddress(container), container);
     }
 
     @Override
     public int sizeof() { return SIZEOF; }
 
     /** @return a {@link NkHandle} view of the {@code userdata} field. */
-    @NativeType("nk_handle")
-    public NkHandle userdata() { return nuserdata(address()); }
+    public @NativeType("nk_handle") NkHandle userdata() { return nuserdata(address()); }
     /** @return the value of the {@code alloc} field. */
-    @NativeType("nk_plugin_alloc")
-    public @Nullable NkPluginAlloc alloc() { return nalloc(address()); }
+    public @Nullable @NativeType("nk_plugin_alloc") NkPluginAlloc alloc() { return nalloc(address()); }
     /** @return the value of the {@code mfree} field. */
-    @NativeType("nk_plugin_free")
-    public @Nullable NkPluginFree mfree() { return nmfree(address()); }
+    public @Nullable @NativeType("nk_plugin_free") NkPluginFree mfree() { return nmfree(address()); }
 
     /** Copies the specified {@link NkHandle} to the {@code userdata} field. */
     public NkAllocator userdata(@NativeType("nk_handle") NkHandle value) { nuserdata(address(), value); return this; }
     /** Passes the {@code userdata} field to the specified {@link java.util.function.Consumer Consumer}. */
     public NkAllocator userdata(java.util.function.Consumer<NkHandle> consumer) { consumer.accept(userdata()); return this; }
     /** Sets the specified value to the {@code alloc} field. */
-    public NkAllocator alloc(@Nullable @NativeType("nk_plugin_alloc") NkPluginAllocI value) { nalloc(address(), value); return this; }
+    public NkAllocator alloc(@Nullable @NativeType("nk_plugin_alloc") NkPluginAlloc value) { nalloc(address(), value); return this; }
     /** Sets the specified value to the {@code mfree} field. */
-    public NkAllocator mfree(@Nullable @NativeType("nk_plugin_free") NkPluginFreeI value) { nmfree(address(), value); return this; }
+    public NkAllocator mfree(@Nullable @NativeType("nk_plugin_free") NkPluginFree value) { nmfree(address(), value); return this; }
 
     /** Initializes this struct with the specified values. */
     public NkAllocator set(
         NkHandle userdata,
-        NkPluginAllocI alloc,
-        NkPluginFreeI mfree
+        @Nullable NkPluginAlloc alloc,
+        @Nullable NkPluginFree mfree
     ) {
         userdata(userdata);
         alloc(alloc);
         mfree(mfree);
-
         return this;
     }
 
@@ -137,7 +133,7 @@ public class NkAllocator extends Struct<NkAllocator> implements NativeResource {
 
     /** Returns a new {@code NkAllocator} instance allocated with {@link BufferUtils}. */
     public static NkAllocator create() {
-        ByteBuffer container = BufferUtils.createByteBuffer(SIZEOF);
+        var container = BufferUtils.createByteBuffer(SIZEOF);
         return new NkAllocator(memAddress(container), container);
     }
 
@@ -175,7 +171,7 @@ public class NkAllocator extends Struct<NkAllocator> implements NativeResource {
      * @param capacity the buffer capacity
      */
     public static NkAllocator.Buffer create(int capacity) {
-        ByteBuffer container = __create(capacity, SIZEOF);
+        var container = __create(capacity, SIZEOF);
         return new Buffer(memAddress(container), container, -1, 0, capacity, capacity);
     }
 
@@ -234,19 +230,19 @@ public class NkAllocator extends Struct<NkAllocator> implements NativeResource {
 
     // -----------------------------------
 
-    /** Unsafe version of {@link #userdata}. */
+    /** Unsafe version of {@link #userdata() userdata}. */
     public static NkHandle nuserdata(long struct) { return NkHandle.create(struct + NkAllocator.USERDATA); }
-    /** Unsafe version of {@link #alloc}. */
+    /** Unsafe version of {@link #alloc() alloc}. */
     public static @Nullable NkPluginAlloc nalloc(long struct) { return NkPluginAlloc.createSafe(memGetAddress(struct + NkAllocator.ALLOC)); }
-    /** Unsafe version of {@link #mfree}. */
+    /** Unsafe version of {@link #mfree() mfree}. */
     public static @Nullable NkPluginFree nmfree(long struct) { return NkPluginFree.createSafe(memGetAddress(struct + NkAllocator.MFREE)); }
 
     /** Unsafe version of {@link #userdata(NkHandle) userdata}. */
     public static void nuserdata(long struct, NkHandle value) { memCopy(value.address(), struct + NkAllocator.USERDATA, NkHandle.SIZEOF); }
-    /** Unsafe version of {@link #alloc(NkPluginAllocI) alloc}. */
-    public static void nalloc(long struct, @Nullable NkPluginAllocI value) { memPutAddress(struct + NkAllocator.ALLOC, memAddressSafe(value)); }
-    /** Unsafe version of {@link #mfree(NkPluginFreeI) mfree}. */
-    public static void nmfree(long struct, @Nullable NkPluginFreeI value) { memPutAddress(struct + NkAllocator.MFREE, memAddressSafe(value)); }
+    /** Unsafe version of {@link #alloc(NkPluginAlloc) alloc}. */
+    public static void nalloc(long struct, @Nullable NkPluginAlloc value) { memPutAddress(struct + NkAllocator.ALLOC, memAddressSafe(value)); }
+    /** Unsafe version of {@link #mfree(NkPluginFree) mfree}. */
+    public static void nmfree(long struct, @Nullable NkPluginFree value) { memPutAddress(struct + NkAllocator.MFREE, memAddressSafe(value)); }
 
     // -----------------------------------
 
@@ -292,23 +288,20 @@ public class NkAllocator extends Struct<NkAllocator> implements NativeResource {
         }
 
         /** @return a {@link NkHandle} view of the {@code userdata} field. */
-        @NativeType("nk_handle")
-        public NkHandle userdata() { return NkAllocator.nuserdata(address()); }
+        public @NativeType("nk_handle") NkHandle userdata() { return NkAllocator.nuserdata(address()); }
         /** @return the value of the {@code alloc} field. */
-        @NativeType("nk_plugin_alloc")
-        public @Nullable NkPluginAlloc alloc() { return NkAllocator.nalloc(address()); }
+        public @Nullable @NativeType("nk_plugin_alloc") NkPluginAlloc alloc() { return NkAllocator.nalloc(address()); }
         /** @return the value of the {@code mfree} field. */
-        @NativeType("nk_plugin_free")
-        public @Nullable NkPluginFree mfree() { return NkAllocator.nmfree(address()); }
+        public @Nullable @NativeType("nk_plugin_free") NkPluginFree mfree() { return NkAllocator.nmfree(address()); }
 
         /** Copies the specified {@link NkHandle} to the {@code userdata} field. */
         public NkAllocator.Buffer userdata(@NativeType("nk_handle") NkHandle value) { NkAllocator.nuserdata(address(), value); return this; }
         /** Passes the {@code userdata} field to the specified {@link java.util.function.Consumer Consumer}. */
         public NkAllocator.Buffer userdata(java.util.function.Consumer<NkHandle> consumer) { consumer.accept(userdata()); return this; }
         /** Sets the specified value to the {@code alloc} field. */
-        public NkAllocator.Buffer alloc(@Nullable @NativeType("nk_plugin_alloc") NkPluginAllocI value) { NkAllocator.nalloc(address(), value); return this; }
+        public NkAllocator.Buffer alloc(@Nullable @NativeType("nk_plugin_alloc") NkPluginAlloc value) { NkAllocator.nalloc(address(), value); return this; }
         /** Sets the specified value to the {@code mfree} field. */
-        public NkAllocator.Buffer mfree(@Nullable @NativeType("nk_plugin_free") NkPluginFreeI value) { NkAllocator.nmfree(address(), value); return this; }
+        public NkAllocator.Buffer mfree(@Nullable @NativeType("nk_plugin_free") NkPluginFree value) { NkAllocator.nmfree(address(), value); return this; }
 
     }
 

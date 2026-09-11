@@ -13,7 +13,6 @@ import org.lwjgl.*;
 import org.lwjgl.system.*;
 
 import static org.lwjgl.system.MemoryUtil.*;
-import static org.lwjgl.system.MemoryStack.*;
 
 /**
  * <pre><code>
@@ -70,7 +69,7 @@ public class VkGraphicsPipelineCreateInfo extends Struct<VkGraphicsPipelineCreat
         BASEPIPELINEINDEX;
 
     static {
-        Layout layout = __struct(
+        var layout = __struct(
             __member(4),
             __member(POINTER_SIZE),
             __member(4),
@@ -132,69 +131,51 @@ public class VkGraphicsPipelineCreateInfo extends Struct<VkGraphicsPipelineCreat
      * <p>The created instance holds a strong reference to the container object.</p>
      */
     public VkGraphicsPipelineCreateInfo(ByteBuffer container) {
-        super(memAddress(container), __checkContainer(container, SIZEOF));
+        __checkContainer(container, SIZEOF);
+        super(memAddress(container), container);
     }
 
     @Override
     public int sizeof() { return SIZEOF; }
 
     /** @return the value of the {@code sType} field. */
-    @NativeType("VkStructureType")
-    public int sType() { return nsType(address()); }
+    public @NativeType("VkStructureType") int sType() { return nsType(address()); }
     /** @return the value of the {@code pNext} field. */
-    @NativeType("void const *")
-    public long pNext() { return npNext(address()); }
+    public @NativeType("void const *") long pNext() { return npNext(address()); }
     /** @return the value of the {@code flags} field. */
-    @NativeType("VkPipelineCreateFlags")
-    public int flags() { return nflags(address()); }
+    public @NativeType("VkPipelineCreateFlags") int flags() { return nflags(address()); }
     /** @return the value of the {@code stageCount} field. */
-    @NativeType("uint32_t")
-    public int stageCount() { return nstageCount(address()); }
+    public @NativeType("uint32_t") int stageCount() { return nstageCount(address()); }
     /** @return a {@link VkPipelineShaderStageCreateInfo.Buffer} view of the struct array pointed to by the {@code pStages} field. */
-    @NativeType("VkPipelineShaderStageCreateInfo const *")
-    public VkPipelineShaderStageCreateInfo.@Nullable Buffer pStages() { return npStages(address()); }
+    public @NativeType("VkPipelineShaderStageCreateInfo const *") VkPipelineShaderStageCreateInfo.@Nullable Buffer pStages() { return npStages(address()); }
     /** @return a {@link VkPipelineVertexInputStateCreateInfo} view of the struct pointed to by the {@code pVertexInputState} field. */
-    @NativeType("VkPipelineVertexInputStateCreateInfo const *")
-    public @Nullable VkPipelineVertexInputStateCreateInfo pVertexInputState() { return npVertexInputState(address()); }
+    public @Nullable @NativeType("VkPipelineVertexInputStateCreateInfo const *") VkPipelineVertexInputStateCreateInfo pVertexInputState() { return npVertexInputState(address()); }
     /** @return a {@link VkPipelineInputAssemblyStateCreateInfo} view of the struct pointed to by the {@code pInputAssemblyState} field. */
-    @NativeType("VkPipelineInputAssemblyStateCreateInfo const *")
-    public @Nullable VkPipelineInputAssemblyStateCreateInfo pInputAssemblyState() { return npInputAssemblyState(address()); }
+    public @Nullable @NativeType("VkPipelineInputAssemblyStateCreateInfo const *") VkPipelineInputAssemblyStateCreateInfo pInputAssemblyState() { return npInputAssemblyState(address()); }
     /** @return a {@link VkPipelineTessellationStateCreateInfo} view of the struct pointed to by the {@code pTessellationState} field. */
-    @NativeType("VkPipelineTessellationStateCreateInfo const *")
-    public @Nullable VkPipelineTessellationStateCreateInfo pTessellationState() { return npTessellationState(address()); }
+    public @Nullable @NativeType("VkPipelineTessellationStateCreateInfo const *") VkPipelineTessellationStateCreateInfo pTessellationState() { return npTessellationState(address()); }
     /** @return a {@link VkPipelineViewportStateCreateInfo} view of the struct pointed to by the {@code pViewportState} field. */
-    @NativeType("VkPipelineViewportStateCreateInfo const *")
-    public @Nullable VkPipelineViewportStateCreateInfo pViewportState() { return npViewportState(address()); }
+    public @Nullable @NativeType("VkPipelineViewportStateCreateInfo const *") VkPipelineViewportStateCreateInfo pViewportState() { return npViewportState(address()); }
     /** @return a {@link VkPipelineRasterizationStateCreateInfo} view of the struct pointed to by the {@code pRasterizationState} field. */
-    @NativeType("VkPipelineRasterizationStateCreateInfo const *")
-    public @Nullable VkPipelineRasterizationStateCreateInfo pRasterizationState() { return npRasterizationState(address()); }
+    public @Nullable @NativeType("VkPipelineRasterizationStateCreateInfo const *") VkPipelineRasterizationStateCreateInfo pRasterizationState() { return npRasterizationState(address()); }
     /** @return a {@link VkPipelineMultisampleStateCreateInfo} view of the struct pointed to by the {@code pMultisampleState} field. */
-    @NativeType("VkPipelineMultisampleStateCreateInfo const *")
-    public @Nullable VkPipelineMultisampleStateCreateInfo pMultisampleState() { return npMultisampleState(address()); }
+    public @Nullable @NativeType("VkPipelineMultisampleStateCreateInfo const *") VkPipelineMultisampleStateCreateInfo pMultisampleState() { return npMultisampleState(address()); }
     /** @return a {@link VkPipelineDepthStencilStateCreateInfo} view of the struct pointed to by the {@code pDepthStencilState} field. */
-    @NativeType("VkPipelineDepthStencilStateCreateInfo const *")
-    public @Nullable VkPipelineDepthStencilStateCreateInfo pDepthStencilState() { return npDepthStencilState(address()); }
+    public @Nullable @NativeType("VkPipelineDepthStencilStateCreateInfo const *") VkPipelineDepthStencilStateCreateInfo pDepthStencilState() { return npDepthStencilState(address()); }
     /** @return a {@link VkPipelineColorBlendStateCreateInfo} view of the struct pointed to by the {@code pColorBlendState} field. */
-    @NativeType("VkPipelineColorBlendStateCreateInfo const *")
-    public @Nullable VkPipelineColorBlendStateCreateInfo pColorBlendState() { return npColorBlendState(address()); }
+    public @Nullable @NativeType("VkPipelineColorBlendStateCreateInfo const *") VkPipelineColorBlendStateCreateInfo pColorBlendState() { return npColorBlendState(address()); }
     /** @return a {@link VkPipelineDynamicStateCreateInfo} view of the struct pointed to by the {@code pDynamicState} field. */
-    @NativeType("VkPipelineDynamicStateCreateInfo const *")
-    public @Nullable VkPipelineDynamicStateCreateInfo pDynamicState() { return npDynamicState(address()); }
+    public @Nullable @NativeType("VkPipelineDynamicStateCreateInfo const *") VkPipelineDynamicStateCreateInfo pDynamicState() { return npDynamicState(address()); }
     /** @return the value of the {@code layout} field. */
-    @NativeType("VkPipelineLayout")
-    public long layout() { return nlayout(address()); }
+    public @NativeType("VkPipelineLayout") long layout() { return nlayout(address()); }
     /** @return the value of the {@code renderPass} field. */
-    @NativeType("VkRenderPass")
-    public long renderPass() { return nrenderPass(address()); }
+    public @NativeType("VkRenderPass") long renderPass() { return nrenderPass(address()); }
     /** @return the value of the {@code subpass} field. */
-    @NativeType("uint32_t")
-    public int subpass() { return nsubpass(address()); }
+    public @NativeType("uint32_t") int subpass() { return nsubpass(address()); }
     /** @return the value of the {@code basePipelineHandle} field. */
-    @NativeType("VkPipeline")
-    public long basePipelineHandle() { return nbasePipelineHandle(address()); }
+    public @NativeType("VkPipeline") long basePipelineHandle() { return nbasePipelineHandle(address()); }
     /** @return the value of the {@code basePipelineIndex} field. */
-    @NativeType("int32_t")
-    public int basePipelineIndex() { return nbasePipelineIndex(address()); }
+    public @NativeType("int32_t") int basePipelineIndex() { return nbasePipelineIndex(address()); }
 
     /** Sets the specified value to the {@code sType} field. */
     public VkGraphicsPipelineCreateInfo sType(@NativeType("VkStructureType") int value) { nsType(address(), value); return this; }
@@ -334,7 +315,6 @@ public class VkGraphicsPipelineCreateInfo extends Struct<VkGraphicsPipelineCreat
         subpass(subpass);
         basePipelineHandle(basePipelineHandle);
         basePipelineIndex(basePipelineIndex);
-
         return this;
     }
 
@@ -364,7 +344,7 @@ public class VkGraphicsPipelineCreateInfo extends Struct<VkGraphicsPipelineCreat
 
     /** Returns a new {@code VkGraphicsPipelineCreateInfo} instance allocated with {@link BufferUtils}. */
     public static VkGraphicsPipelineCreateInfo create() {
-        ByteBuffer container = BufferUtils.createByteBuffer(SIZEOF);
+        var container = BufferUtils.createByteBuffer(SIZEOF);
         return new VkGraphicsPipelineCreateInfo(memAddress(container), container);
     }
 
@@ -402,7 +382,7 @@ public class VkGraphicsPipelineCreateInfo extends Struct<VkGraphicsPipelineCreat
      * @param capacity the buffer capacity
      */
     public static VkGraphicsPipelineCreateInfo.Buffer create(int capacity) {
-        ByteBuffer container = __create(capacity, SIZEOF);
+        var container = __create(capacity, SIZEOF);
         return new Buffer(memAddress(container), container, -1, 0, capacity, capacity);
     }
 
@@ -461,43 +441,43 @@ public class VkGraphicsPipelineCreateInfo extends Struct<VkGraphicsPipelineCreat
 
     // -----------------------------------
 
-    /** Unsafe version of {@link #sType}. */
+    /** Unsafe version of {@link #sType() sType}. */
     public static int nsType(long struct) { return memGetInt(struct + VkGraphicsPipelineCreateInfo.STYPE); }
-    /** Unsafe version of {@link #pNext}. */
+    /** Unsafe version of {@link #pNext() pNext}. */
     public static long npNext(long struct) { return memGetAddress(struct + VkGraphicsPipelineCreateInfo.PNEXT); }
-    /** Unsafe version of {@link #flags}. */
+    /** Unsafe version of {@link #flags() flags}. */
     public static int nflags(long struct) { return memGetInt(struct + VkGraphicsPipelineCreateInfo.FLAGS); }
-    /** Unsafe version of {@link #stageCount}. */
+    /** Unsafe version of {@link #stageCount() stageCount}. */
     public static int nstageCount(long struct) { return memGetInt(struct + VkGraphicsPipelineCreateInfo.STAGECOUNT); }
-    /** Unsafe version of {@link #pStages}. */
+    /** Unsafe version of {@link #pStages() pStages}. */
     public static VkPipelineShaderStageCreateInfo.@Nullable Buffer npStages(long struct) { return VkPipelineShaderStageCreateInfo.createSafe(memGetAddress(struct + VkGraphicsPipelineCreateInfo.PSTAGES), nstageCount(struct)); }
-    /** Unsafe version of {@link #pVertexInputState}. */
+    /** Unsafe version of {@link #pVertexInputState() pVertexInputState}. */
     public static @Nullable VkPipelineVertexInputStateCreateInfo npVertexInputState(long struct) { return VkPipelineVertexInputStateCreateInfo.createSafe(memGetAddress(struct + VkGraphicsPipelineCreateInfo.PVERTEXINPUTSTATE)); }
-    /** Unsafe version of {@link #pInputAssemblyState}. */
+    /** Unsafe version of {@link #pInputAssemblyState() pInputAssemblyState}. */
     public static @Nullable VkPipelineInputAssemblyStateCreateInfo npInputAssemblyState(long struct) { return VkPipelineInputAssemblyStateCreateInfo.createSafe(memGetAddress(struct + VkGraphicsPipelineCreateInfo.PINPUTASSEMBLYSTATE)); }
-    /** Unsafe version of {@link #pTessellationState}. */
+    /** Unsafe version of {@link #pTessellationState() pTessellationState}. */
     public static @Nullable VkPipelineTessellationStateCreateInfo npTessellationState(long struct) { return VkPipelineTessellationStateCreateInfo.createSafe(memGetAddress(struct + VkGraphicsPipelineCreateInfo.PTESSELLATIONSTATE)); }
-    /** Unsafe version of {@link #pViewportState}. */
+    /** Unsafe version of {@link #pViewportState() pViewportState}. */
     public static @Nullable VkPipelineViewportStateCreateInfo npViewportState(long struct) { return VkPipelineViewportStateCreateInfo.createSafe(memGetAddress(struct + VkGraphicsPipelineCreateInfo.PVIEWPORTSTATE)); }
-    /** Unsafe version of {@link #pRasterizationState}. */
+    /** Unsafe version of {@link #pRasterizationState() pRasterizationState}. */
     public static @Nullable VkPipelineRasterizationStateCreateInfo npRasterizationState(long struct) { return VkPipelineRasterizationStateCreateInfo.createSafe(memGetAddress(struct + VkGraphicsPipelineCreateInfo.PRASTERIZATIONSTATE)); }
-    /** Unsafe version of {@link #pMultisampleState}. */
+    /** Unsafe version of {@link #pMultisampleState() pMultisampleState}. */
     public static @Nullable VkPipelineMultisampleStateCreateInfo npMultisampleState(long struct) { return VkPipelineMultisampleStateCreateInfo.createSafe(memGetAddress(struct + VkGraphicsPipelineCreateInfo.PMULTISAMPLESTATE)); }
-    /** Unsafe version of {@link #pDepthStencilState}. */
+    /** Unsafe version of {@link #pDepthStencilState() pDepthStencilState}. */
     public static @Nullable VkPipelineDepthStencilStateCreateInfo npDepthStencilState(long struct) { return VkPipelineDepthStencilStateCreateInfo.createSafe(memGetAddress(struct + VkGraphicsPipelineCreateInfo.PDEPTHSTENCILSTATE)); }
-    /** Unsafe version of {@link #pColorBlendState}. */
+    /** Unsafe version of {@link #pColorBlendState() pColorBlendState}. */
     public static @Nullable VkPipelineColorBlendStateCreateInfo npColorBlendState(long struct) { return VkPipelineColorBlendStateCreateInfo.createSafe(memGetAddress(struct + VkGraphicsPipelineCreateInfo.PCOLORBLENDSTATE)); }
-    /** Unsafe version of {@link #pDynamicState}. */
+    /** Unsafe version of {@link #pDynamicState() pDynamicState}. */
     public static @Nullable VkPipelineDynamicStateCreateInfo npDynamicState(long struct) { return VkPipelineDynamicStateCreateInfo.createSafe(memGetAddress(struct + VkGraphicsPipelineCreateInfo.PDYNAMICSTATE)); }
-    /** Unsafe version of {@link #layout}. */
+    /** Unsafe version of {@link #layout() layout}. */
     public static long nlayout(long struct) { return memGetLong(struct + VkGraphicsPipelineCreateInfo.LAYOUT); }
-    /** Unsafe version of {@link #renderPass}. */
+    /** Unsafe version of {@link #renderPass() renderPass}. */
     public static long nrenderPass(long struct) { return memGetLong(struct + VkGraphicsPipelineCreateInfo.RENDERPASS); }
-    /** Unsafe version of {@link #subpass}. */
+    /** Unsafe version of {@link #subpass() subpass}. */
     public static int nsubpass(long struct) { return memGetInt(struct + VkGraphicsPipelineCreateInfo.SUBPASS); }
-    /** Unsafe version of {@link #basePipelineHandle}. */
+    /** Unsafe version of {@link #basePipelineHandle() basePipelineHandle}. */
     public static long nbasePipelineHandle(long struct) { return memGetLong(struct + VkGraphicsPipelineCreateInfo.BASEPIPELINEHANDLE); }
-    /** Unsafe version of {@link #basePipelineIndex}. */
+    /** Unsafe version of {@link #basePipelineIndex() basePipelineIndex}. */
     public static int nbasePipelineIndex(long struct) { return memGetInt(struct + VkGraphicsPipelineCreateInfo.BASEPIPELINEINDEX); }
 
     /** Unsafe version of {@link #sType(int) sType}. */
@@ -509,7 +489,12 @@ public class VkGraphicsPipelineCreateInfo extends Struct<VkGraphicsPipelineCreat
     /** Sets the specified value to the {@code stageCount} field of the specified {@code struct}. */
     public static void nstageCount(long struct, int value) { memPutInt(struct + VkGraphicsPipelineCreateInfo.STAGECOUNT, value); }
     /** Unsafe version of {@link #pStages(VkPipelineShaderStageCreateInfo.Buffer) pStages}. */
-    public static void npStages(long struct, VkPipelineShaderStageCreateInfo.@Nullable Buffer value) { memPutAddress(struct + VkGraphicsPipelineCreateInfo.PSTAGES, memAddressSafe(value)); if (value != null) { nstageCount(struct, value.remaining()); } }
+    public static void npStages(long struct, VkPipelineShaderStageCreateInfo.@Nullable Buffer value) {
+        memPutAddress(struct + VkGraphicsPipelineCreateInfo.PSTAGES, memAddressSafe(value));
+        if (value != null) {
+            nstageCount(struct, value.remaining());
+        }
+    }
     /** Unsafe version of {@link #pVertexInputState(VkPipelineVertexInputStateCreateInfo) pVertexInputState}. */
     public static void npVertexInputState(long struct, @Nullable VkPipelineVertexInputStateCreateInfo value) { memPutAddress(struct + VkGraphicsPipelineCreateInfo.PVERTEXINPUTSTATE, memAddressSafe(value)); }
     /** Unsafe version of {@link #pInputAssemblyState(VkPipelineInputAssemblyStateCreateInfo) pInputAssemblyState}. */
@@ -545,11 +530,11 @@ public class VkGraphicsPipelineCreateInfo extends Struct<VkGraphicsPipelineCreat
      * @param struct the struct to validate
      */
     public static void validate(long struct) {
-        long pVertexInputState = memGetAddress(struct + VkGraphicsPipelineCreateInfo.PVERTEXINPUTSTATE);
+        var pVertexInputState = memGetAddress(struct + VkGraphicsPipelineCreateInfo.PVERTEXINPUTSTATE);
         if (pVertexInputState != NULL) {
             VkPipelineVertexInputStateCreateInfo.validate(pVertexInputState);
         }
-        long pDynamicState = memGetAddress(struct + VkGraphicsPipelineCreateInfo.PDYNAMICSTATE);
+        var pDynamicState = memGetAddress(struct + VkGraphicsPipelineCreateInfo.PDYNAMICSTATE);
         if (pDynamicState != NULL) {
             VkPipelineDynamicStateCreateInfo.validate(pDynamicState);
         }
@@ -599,62 +584,43 @@ public class VkGraphicsPipelineCreateInfo extends Struct<VkGraphicsPipelineCreat
         }
 
         /** @return the value of the {@code sType} field. */
-        @NativeType("VkStructureType")
-        public int sType() { return VkGraphicsPipelineCreateInfo.nsType(address()); }
+        public @NativeType("VkStructureType") int sType() { return VkGraphicsPipelineCreateInfo.nsType(address()); }
         /** @return the value of the {@code pNext} field. */
-        @NativeType("void const *")
-        public long pNext() { return VkGraphicsPipelineCreateInfo.npNext(address()); }
+        public @NativeType("void const *") long pNext() { return VkGraphicsPipelineCreateInfo.npNext(address()); }
         /** @return the value of the {@code flags} field. */
-        @NativeType("VkPipelineCreateFlags")
-        public int flags() { return VkGraphicsPipelineCreateInfo.nflags(address()); }
+        public @NativeType("VkPipelineCreateFlags") int flags() { return VkGraphicsPipelineCreateInfo.nflags(address()); }
         /** @return the value of the {@code stageCount} field. */
-        @NativeType("uint32_t")
-        public int stageCount() { return VkGraphicsPipelineCreateInfo.nstageCount(address()); }
+        public @NativeType("uint32_t") int stageCount() { return VkGraphicsPipelineCreateInfo.nstageCount(address()); }
         /** @return a {@link VkPipelineShaderStageCreateInfo.Buffer} view of the struct array pointed to by the {@code pStages} field. */
-        @NativeType("VkPipelineShaderStageCreateInfo const *")
-        public VkPipelineShaderStageCreateInfo.@Nullable Buffer pStages() { return VkGraphicsPipelineCreateInfo.npStages(address()); }
+        public @NativeType("VkPipelineShaderStageCreateInfo const *") VkPipelineShaderStageCreateInfo.@Nullable Buffer pStages() { return VkGraphicsPipelineCreateInfo.npStages(address()); }
         /** @return a {@link VkPipelineVertexInputStateCreateInfo} view of the struct pointed to by the {@code pVertexInputState} field. */
-        @NativeType("VkPipelineVertexInputStateCreateInfo const *")
-        public @Nullable VkPipelineVertexInputStateCreateInfo pVertexInputState() { return VkGraphicsPipelineCreateInfo.npVertexInputState(address()); }
+        public @Nullable @NativeType("VkPipelineVertexInputStateCreateInfo const *") VkPipelineVertexInputStateCreateInfo pVertexInputState() { return VkGraphicsPipelineCreateInfo.npVertexInputState(address()); }
         /** @return a {@link VkPipelineInputAssemblyStateCreateInfo} view of the struct pointed to by the {@code pInputAssemblyState} field. */
-        @NativeType("VkPipelineInputAssemblyStateCreateInfo const *")
-        public @Nullable VkPipelineInputAssemblyStateCreateInfo pInputAssemblyState() { return VkGraphicsPipelineCreateInfo.npInputAssemblyState(address()); }
+        public @Nullable @NativeType("VkPipelineInputAssemblyStateCreateInfo const *") VkPipelineInputAssemblyStateCreateInfo pInputAssemblyState() { return VkGraphicsPipelineCreateInfo.npInputAssemblyState(address()); }
         /** @return a {@link VkPipelineTessellationStateCreateInfo} view of the struct pointed to by the {@code pTessellationState} field. */
-        @NativeType("VkPipelineTessellationStateCreateInfo const *")
-        public @Nullable VkPipelineTessellationStateCreateInfo pTessellationState() { return VkGraphicsPipelineCreateInfo.npTessellationState(address()); }
+        public @Nullable @NativeType("VkPipelineTessellationStateCreateInfo const *") VkPipelineTessellationStateCreateInfo pTessellationState() { return VkGraphicsPipelineCreateInfo.npTessellationState(address()); }
         /** @return a {@link VkPipelineViewportStateCreateInfo} view of the struct pointed to by the {@code pViewportState} field. */
-        @NativeType("VkPipelineViewportStateCreateInfo const *")
-        public @Nullable VkPipelineViewportStateCreateInfo pViewportState() { return VkGraphicsPipelineCreateInfo.npViewportState(address()); }
+        public @Nullable @NativeType("VkPipelineViewportStateCreateInfo const *") VkPipelineViewportStateCreateInfo pViewportState() { return VkGraphicsPipelineCreateInfo.npViewportState(address()); }
         /** @return a {@link VkPipelineRasterizationStateCreateInfo} view of the struct pointed to by the {@code pRasterizationState} field. */
-        @NativeType("VkPipelineRasterizationStateCreateInfo const *")
-        public @Nullable VkPipelineRasterizationStateCreateInfo pRasterizationState() { return VkGraphicsPipelineCreateInfo.npRasterizationState(address()); }
+        public @Nullable @NativeType("VkPipelineRasterizationStateCreateInfo const *") VkPipelineRasterizationStateCreateInfo pRasterizationState() { return VkGraphicsPipelineCreateInfo.npRasterizationState(address()); }
         /** @return a {@link VkPipelineMultisampleStateCreateInfo} view of the struct pointed to by the {@code pMultisampleState} field. */
-        @NativeType("VkPipelineMultisampleStateCreateInfo const *")
-        public @Nullable VkPipelineMultisampleStateCreateInfo pMultisampleState() { return VkGraphicsPipelineCreateInfo.npMultisampleState(address()); }
+        public @Nullable @NativeType("VkPipelineMultisampleStateCreateInfo const *") VkPipelineMultisampleStateCreateInfo pMultisampleState() { return VkGraphicsPipelineCreateInfo.npMultisampleState(address()); }
         /** @return a {@link VkPipelineDepthStencilStateCreateInfo} view of the struct pointed to by the {@code pDepthStencilState} field. */
-        @NativeType("VkPipelineDepthStencilStateCreateInfo const *")
-        public @Nullable VkPipelineDepthStencilStateCreateInfo pDepthStencilState() { return VkGraphicsPipelineCreateInfo.npDepthStencilState(address()); }
+        public @Nullable @NativeType("VkPipelineDepthStencilStateCreateInfo const *") VkPipelineDepthStencilStateCreateInfo pDepthStencilState() { return VkGraphicsPipelineCreateInfo.npDepthStencilState(address()); }
         /** @return a {@link VkPipelineColorBlendStateCreateInfo} view of the struct pointed to by the {@code pColorBlendState} field. */
-        @NativeType("VkPipelineColorBlendStateCreateInfo const *")
-        public @Nullable VkPipelineColorBlendStateCreateInfo pColorBlendState() { return VkGraphicsPipelineCreateInfo.npColorBlendState(address()); }
+        public @Nullable @NativeType("VkPipelineColorBlendStateCreateInfo const *") VkPipelineColorBlendStateCreateInfo pColorBlendState() { return VkGraphicsPipelineCreateInfo.npColorBlendState(address()); }
         /** @return a {@link VkPipelineDynamicStateCreateInfo} view of the struct pointed to by the {@code pDynamicState} field. */
-        @NativeType("VkPipelineDynamicStateCreateInfo const *")
-        public @Nullable VkPipelineDynamicStateCreateInfo pDynamicState() { return VkGraphicsPipelineCreateInfo.npDynamicState(address()); }
+        public @Nullable @NativeType("VkPipelineDynamicStateCreateInfo const *") VkPipelineDynamicStateCreateInfo pDynamicState() { return VkGraphicsPipelineCreateInfo.npDynamicState(address()); }
         /** @return the value of the {@code layout} field. */
-        @NativeType("VkPipelineLayout")
-        public long layout() { return VkGraphicsPipelineCreateInfo.nlayout(address()); }
+        public @NativeType("VkPipelineLayout") long layout() { return VkGraphicsPipelineCreateInfo.nlayout(address()); }
         /** @return the value of the {@code renderPass} field. */
-        @NativeType("VkRenderPass")
-        public long renderPass() { return VkGraphicsPipelineCreateInfo.nrenderPass(address()); }
+        public @NativeType("VkRenderPass") long renderPass() { return VkGraphicsPipelineCreateInfo.nrenderPass(address()); }
         /** @return the value of the {@code subpass} field. */
-        @NativeType("uint32_t")
-        public int subpass() { return VkGraphicsPipelineCreateInfo.nsubpass(address()); }
+        public @NativeType("uint32_t") int subpass() { return VkGraphicsPipelineCreateInfo.nsubpass(address()); }
         /** @return the value of the {@code basePipelineHandle} field. */
-        @NativeType("VkPipeline")
-        public long basePipelineHandle() { return VkGraphicsPipelineCreateInfo.nbasePipelineHandle(address()); }
+        public @NativeType("VkPipeline") long basePipelineHandle() { return VkGraphicsPipelineCreateInfo.nbasePipelineHandle(address()); }
         /** @return the value of the {@code basePipelineIndex} field. */
-        @NativeType("int32_t")
-        public int basePipelineIndex() { return VkGraphicsPipelineCreateInfo.nbasePipelineIndex(address()); }
+        public @NativeType("int32_t") int basePipelineIndex() { return VkGraphicsPipelineCreateInfo.nbasePipelineIndex(address()); }
 
         /** Sets the specified value to the {@code sType} field. */
         public VkGraphicsPipelineCreateInfo.Buffer sType(@NativeType("VkStructureType") int value) { VkGraphicsPipelineCreateInfo.nsType(address(), value); return this; }

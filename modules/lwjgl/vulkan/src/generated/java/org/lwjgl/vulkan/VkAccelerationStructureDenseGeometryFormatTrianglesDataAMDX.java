@@ -13,7 +13,6 @@ import org.lwjgl.*;
 import org.lwjgl.system.*;
 
 import static org.lwjgl.system.MemoryUtil.*;
-import static org.lwjgl.system.MemoryStack.*;
 
 /**
  * <pre><code>
@@ -52,7 +51,7 @@ public class VkAccelerationStructureDenseGeometryFormatTrianglesDataAMDX extends
     static {
         VkDeviceOrHostAddressConstKHR.createSafe(NULL);
 
-        Layout layout = __struct(
+        var layout = __struct(
             __member(4),
             __member(POINTER_SIZE),
             __member(VkDeviceOrHostAddressConstKHR.SIZEOF, VkDeviceOrHostAddressConstKHR.ALIGNOF),
@@ -94,38 +93,31 @@ public class VkAccelerationStructureDenseGeometryFormatTrianglesDataAMDX extends
      * <p>The created instance holds a strong reference to the container object.</p>
      */
     public VkAccelerationStructureDenseGeometryFormatTrianglesDataAMDX(ByteBuffer container) {
-        super(memAddress(container), __checkContainer(container, SIZEOF));
+        __checkContainer(container, SIZEOF);
+        super(memAddress(container), container);
     }
 
     @Override
     public int sizeof() { return SIZEOF; }
 
     /** @return the value of the {@code sType} field. */
-    @NativeType("VkStructureType")
-    public int sType() { return nsType(address()); }
+    public @NativeType("VkStructureType") int sType() { return nsType(address()); }
     /** @return the value of the {@code pNext} field. */
-    @NativeType("void const *")
-    public long pNext() { return npNext(address()); }
+    public @NativeType("void const *") long pNext() { return npNext(address()); }
     /** @return a {@link VkDeviceOrHostAddressConstKHR} view of the {@code compressedData} field. */
     public VkDeviceOrHostAddressConstKHR compressedData() { return ncompressedData(address()); }
     /** @return the value of the {@code dataSize} field. */
-    @NativeType("VkDeviceSize")
-    public long dataSize() { return ndataSize(address()); }
+    public @NativeType("VkDeviceSize") long dataSize() { return ndataSize(address()); }
     /** @return the value of the {@code numTriangles} field. */
-    @NativeType("uint32_t")
-    public int numTriangles() { return nnumTriangles(address()); }
+    public @NativeType("uint32_t") int numTriangles() { return nnumTriangles(address()); }
     /** @return the value of the {@code numVertices} field. */
-    @NativeType("uint32_t")
-    public int numVertices() { return nnumVertices(address()); }
+    public @NativeType("uint32_t") int numVertices() { return nnumVertices(address()); }
     /** @return the value of the {@code maxPrimitiveIndex} field. */
-    @NativeType("uint32_t")
-    public int maxPrimitiveIndex() { return nmaxPrimitiveIndex(address()); }
+    public @NativeType("uint32_t") int maxPrimitiveIndex() { return nmaxPrimitiveIndex(address()); }
     /** @return the value of the {@code maxGeometryIndex} field. */
-    @NativeType("uint32_t")
-    public int maxGeometryIndex() { return nmaxGeometryIndex(address()); }
+    public @NativeType("uint32_t") int maxGeometryIndex() { return nmaxGeometryIndex(address()); }
     /** @return the value of the {@code format} field. */
-    @NativeType("VkCompressedTriangleFormatAMDX")
-    public int format() { return nformat(address()); }
+    public @NativeType("VkCompressedTriangleFormatAMDX") int format() { return nformat(address()); }
 
     /** Sets the specified value to the {@code sType} field. */
     public VkAccelerationStructureDenseGeometryFormatTrianglesDataAMDX sType(@NativeType("VkStructureType") int value) { nsType(address(), value); return this; }
@@ -175,7 +167,6 @@ public class VkAccelerationStructureDenseGeometryFormatTrianglesDataAMDX extends
         maxPrimitiveIndex(maxPrimitiveIndex);
         maxGeometryIndex(maxGeometryIndex);
         format(format);
-
         return this;
     }
 
@@ -205,7 +196,7 @@ public class VkAccelerationStructureDenseGeometryFormatTrianglesDataAMDX extends
 
     /** Returns a new {@code VkAccelerationStructureDenseGeometryFormatTrianglesDataAMDX} instance allocated with {@link BufferUtils}. */
     public static VkAccelerationStructureDenseGeometryFormatTrianglesDataAMDX create() {
-        ByteBuffer container = BufferUtils.createByteBuffer(SIZEOF);
+        var container = BufferUtils.createByteBuffer(SIZEOF);
         return new VkAccelerationStructureDenseGeometryFormatTrianglesDataAMDX(memAddress(container), container);
     }
 
@@ -243,7 +234,7 @@ public class VkAccelerationStructureDenseGeometryFormatTrianglesDataAMDX extends
      * @param capacity the buffer capacity
      */
     public static VkAccelerationStructureDenseGeometryFormatTrianglesDataAMDX.Buffer create(int capacity) {
-        ByteBuffer container = __create(capacity, SIZEOF);
+        var container = __create(capacity, SIZEOF);
         return new Buffer(memAddress(container), container, -1, 0, capacity, capacity);
     }
 
@@ -302,23 +293,23 @@ public class VkAccelerationStructureDenseGeometryFormatTrianglesDataAMDX extends
 
     // -----------------------------------
 
-    /** Unsafe version of {@link #sType}. */
+    /** Unsafe version of {@link #sType() sType}. */
     public static int nsType(long struct) { return memGetInt(struct + VkAccelerationStructureDenseGeometryFormatTrianglesDataAMDX.STYPE); }
-    /** Unsafe version of {@link #pNext}. */
+    /** Unsafe version of {@link #pNext() pNext}. */
     public static long npNext(long struct) { return memGetAddress(struct + VkAccelerationStructureDenseGeometryFormatTrianglesDataAMDX.PNEXT); }
-    /** Unsafe version of {@link #compressedData}. */
+    /** Unsafe version of {@link #compressedData() compressedData}. */
     public static VkDeviceOrHostAddressConstKHR ncompressedData(long struct) { return VkDeviceOrHostAddressConstKHR.create(struct + VkAccelerationStructureDenseGeometryFormatTrianglesDataAMDX.COMPRESSEDDATA); }
-    /** Unsafe version of {@link #dataSize}. */
+    /** Unsafe version of {@link #dataSize() dataSize}. */
     public static long ndataSize(long struct) { return memGetLong(struct + VkAccelerationStructureDenseGeometryFormatTrianglesDataAMDX.DATASIZE); }
-    /** Unsafe version of {@link #numTriangles}. */
+    /** Unsafe version of {@link #numTriangles() numTriangles}. */
     public static int nnumTriangles(long struct) { return memGetInt(struct + VkAccelerationStructureDenseGeometryFormatTrianglesDataAMDX.NUMTRIANGLES); }
-    /** Unsafe version of {@link #numVertices}. */
+    /** Unsafe version of {@link #numVertices() numVertices}. */
     public static int nnumVertices(long struct) { return memGetInt(struct + VkAccelerationStructureDenseGeometryFormatTrianglesDataAMDX.NUMVERTICES); }
-    /** Unsafe version of {@link #maxPrimitiveIndex}. */
+    /** Unsafe version of {@link #maxPrimitiveIndex() maxPrimitiveIndex}. */
     public static int nmaxPrimitiveIndex(long struct) { return memGetInt(struct + VkAccelerationStructureDenseGeometryFormatTrianglesDataAMDX.MAXPRIMITIVEINDEX); }
-    /** Unsafe version of {@link #maxGeometryIndex}. */
+    /** Unsafe version of {@link #maxGeometryIndex() maxGeometryIndex}. */
     public static int nmaxGeometryIndex(long struct) { return memGetInt(struct + VkAccelerationStructureDenseGeometryFormatTrianglesDataAMDX.MAXGEOMETRYINDEX); }
-    /** Unsafe version of {@link #format}. */
+    /** Unsafe version of {@link #format() format}. */
     public static int nformat(long struct) { return memGetInt(struct + VkAccelerationStructureDenseGeometryFormatTrianglesDataAMDX.FORMAT); }
 
     /** Unsafe version of {@link #sType(int) sType}. */
@@ -384,31 +375,23 @@ public class VkAccelerationStructureDenseGeometryFormatTrianglesDataAMDX extends
         }
 
         /** @return the value of the {@code sType} field. */
-        @NativeType("VkStructureType")
-        public int sType() { return VkAccelerationStructureDenseGeometryFormatTrianglesDataAMDX.nsType(address()); }
+        public @NativeType("VkStructureType") int sType() { return VkAccelerationStructureDenseGeometryFormatTrianglesDataAMDX.nsType(address()); }
         /** @return the value of the {@code pNext} field. */
-        @NativeType("void const *")
-        public long pNext() { return VkAccelerationStructureDenseGeometryFormatTrianglesDataAMDX.npNext(address()); }
+        public @NativeType("void const *") long pNext() { return VkAccelerationStructureDenseGeometryFormatTrianglesDataAMDX.npNext(address()); }
         /** @return a {@link VkDeviceOrHostAddressConstKHR} view of the {@code compressedData} field. */
         public VkDeviceOrHostAddressConstKHR compressedData() { return VkAccelerationStructureDenseGeometryFormatTrianglesDataAMDX.ncompressedData(address()); }
         /** @return the value of the {@code dataSize} field. */
-        @NativeType("VkDeviceSize")
-        public long dataSize() { return VkAccelerationStructureDenseGeometryFormatTrianglesDataAMDX.ndataSize(address()); }
+        public @NativeType("VkDeviceSize") long dataSize() { return VkAccelerationStructureDenseGeometryFormatTrianglesDataAMDX.ndataSize(address()); }
         /** @return the value of the {@code numTriangles} field. */
-        @NativeType("uint32_t")
-        public int numTriangles() { return VkAccelerationStructureDenseGeometryFormatTrianglesDataAMDX.nnumTriangles(address()); }
+        public @NativeType("uint32_t") int numTriangles() { return VkAccelerationStructureDenseGeometryFormatTrianglesDataAMDX.nnumTriangles(address()); }
         /** @return the value of the {@code numVertices} field. */
-        @NativeType("uint32_t")
-        public int numVertices() { return VkAccelerationStructureDenseGeometryFormatTrianglesDataAMDX.nnumVertices(address()); }
+        public @NativeType("uint32_t") int numVertices() { return VkAccelerationStructureDenseGeometryFormatTrianglesDataAMDX.nnumVertices(address()); }
         /** @return the value of the {@code maxPrimitiveIndex} field. */
-        @NativeType("uint32_t")
-        public int maxPrimitiveIndex() { return VkAccelerationStructureDenseGeometryFormatTrianglesDataAMDX.nmaxPrimitiveIndex(address()); }
+        public @NativeType("uint32_t") int maxPrimitiveIndex() { return VkAccelerationStructureDenseGeometryFormatTrianglesDataAMDX.nmaxPrimitiveIndex(address()); }
         /** @return the value of the {@code maxGeometryIndex} field. */
-        @NativeType("uint32_t")
-        public int maxGeometryIndex() { return VkAccelerationStructureDenseGeometryFormatTrianglesDataAMDX.nmaxGeometryIndex(address()); }
+        public @NativeType("uint32_t") int maxGeometryIndex() { return VkAccelerationStructureDenseGeometryFormatTrianglesDataAMDX.nmaxGeometryIndex(address()); }
         /** @return the value of the {@code format} field. */
-        @NativeType("VkCompressedTriangleFormatAMDX")
-        public int format() { return VkAccelerationStructureDenseGeometryFormatTrianglesDataAMDX.nformat(address()); }
+        public @NativeType("VkCompressedTriangleFormatAMDX") int format() { return VkAccelerationStructureDenseGeometryFormatTrianglesDataAMDX.nformat(address()); }
 
         /** Sets the specified value to the {@code sType} field. */
         public VkAccelerationStructureDenseGeometryFormatTrianglesDataAMDX.Buffer sType(@NativeType("VkStructureType") int value) { VkAccelerationStructureDenseGeometryFormatTrianglesDataAMDX.nsType(address(), value); return this; }

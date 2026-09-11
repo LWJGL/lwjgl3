@@ -5,17 +5,31 @@
  */
 package org.lwjgl.openxr;
 
+import java.lang.foreign.*;
 import java.nio.*;
 
 import org.lwjgl.*;
-
 import org.lwjgl.system.*;
+import org.lwjgl.system.ffm.*;
 
 import static org.lwjgl.system.Checks.*;
-import static org.lwjgl.system.JNI.*;
 import static org.lwjgl.system.MemoryUtil.*;
+import static org.lwjgl.system.ffm.FFM.*;
 
 public class ANDROIDGeospatial {
+
+    public static final Binding $ = ffmGenerate(Binding.class, XR.LIBRARY_CONFIG);
+
+    @FFMFunctionAddress
+    @FFMPrefix("xr")
+    public interface Binding {
+        int CreateGeospatialTrackerANDROID(MemorySegment __functionAddress, @FFMPointer long session, @FFMPointer long createInfo, @FFMPointer long geospatialTrackerOutput);
+        int DestroyGeospatialTrackerANDROID(MemorySegment __functionAddress, @FFMPointer long geospatialTracker);
+        int LocateGeospatialPoseFromPoseANDROID(MemorySegment __functionAddress, @FFMPointer long geospatialTracker, @FFMPointer long locateInfo, @FFMPointer long geospatialPoseResult);
+        int LocateGeospatialPoseANDROID(MemorySegment __functionAddress, @FFMPointer long geospatialTracker, @FFMPointer long locateInfo, @FFMPointer long location);
+        int CheckVpsAvailabilityAsyncANDROID(MemorySegment __functionAddress, @FFMPointer long session, double latitude, double longitude, @FFMPointer long future);
+        int CheckVpsAvailabilityCompleteANDROID(MemorySegment __functionAddress, @FFMPointer long session, long future, @FFMPointer long completion);
+    }
 
     public static final int XR_ANDROID_geospatial_SPEC_VERSION = 1;
 
@@ -42,9 +56,9 @@ public class ANDROIDGeospatial {
         XR_GEOSPATIAL_TRACKER_STATE_RUNNING_ANDROID               = 1,
         XR_GEOSPATIAL_TRACKER_STATE_INITIALIZATION_FAILED_ANDROID = 2;
 
-    public static final int
-        XR_GEOSPATIAL_POSE_ORIENTATION_VALID_BIT_ANDROID = 0x1,
-        XR_GEOSPATIAL_POSE_POSITION_VALID_BIT_ANDROID    = 0x2;
+    public static final long
+        XR_GEOSPATIAL_POSE_ORIENTATION_VALID_BIT_ANDROID = 0x1L,
+        XR_GEOSPATIAL_POSE_POSITION_VALID_BIT_ANDROID    = 0x2L;
 
     public static final int
         XR_VPS_AVAILABILITY_UNAVAILABLE_ANDROID = 1,
@@ -58,16 +72,12 @@ public class ANDROIDGeospatial {
 
     /** {@code XrResult xrCreateGeospatialTrackerANDROID(XrSession session, XrGeospatialTrackerCreateInfoANDROID const * createInfo, XrGeospatialTrackerANDROID * geospatialTrackerOutput)} */
     public static int nxrCreateGeospatialTrackerANDROID(XrSession session, long createInfo, long geospatialTrackerOutput) {
-        long __functionAddress = session.getCapabilities().xrCreateGeospatialTrackerANDROID;
-        if (CHECKS) {
-            check(__functionAddress);
-        }
-        return callPPPI(session.address(), createInfo, geospatialTrackerOutput, __functionAddress);
+        var __functionAddress = session.capabilities().xrCreateGeospatialTrackerANDROID;
+        return $.CreateGeospatialTrackerANDROID(__functionAddress, session.address(), createInfo, geospatialTrackerOutput);
     }
 
     /** {@code XrResult xrCreateGeospatialTrackerANDROID(XrSession session, XrGeospatialTrackerCreateInfoANDROID const * createInfo, XrGeospatialTrackerANDROID * geospatialTrackerOutput)} */
-    @NativeType("XrResult")
-    public static int xrCreateGeospatialTrackerANDROID(XrSession session, @NativeType("XrGeospatialTrackerCreateInfoANDROID const *") XrGeospatialTrackerCreateInfoANDROID createInfo, @NativeType("XrGeospatialTrackerANDROID *") PointerBuffer geospatialTrackerOutput) {
+    public static @NativeType("XrResult") int xrCreateGeospatialTrackerANDROID(XrSession session, @NativeType("XrGeospatialTrackerCreateInfoANDROID const *") XrGeospatialTrackerCreateInfoANDROID createInfo, @NativeType("XrGeospatialTrackerANDROID *") PointerBuffer geospatialTrackerOutput) {
         if (CHECKS) {
             check(geospatialTrackerOutput, 1);
         }
@@ -77,30 +87,24 @@ public class ANDROIDGeospatial {
     // --- [ xrDestroyGeospatialTrackerANDROID ] ---
 
     /** {@code XrResult xrDestroyGeospatialTrackerANDROID(XrGeospatialTrackerANDROID geospatialTracker)} */
-    @NativeType("XrResult")
-    public static int xrDestroyGeospatialTrackerANDROID(XrGeospatialTrackerANDROID geospatialTracker) {
-        long __functionAddress = geospatialTracker.getCapabilities().xrDestroyGeospatialTrackerANDROID;
-        if (CHECKS) {
-            check(__functionAddress);
-        }
-        return callPI(geospatialTracker.address(), __functionAddress);
+    public static @NativeType("XrResult") int xrDestroyGeospatialTrackerANDROID(XrGeospatialTrackerANDROID geospatialTracker) {
+        var __functionAddress = geospatialTracker.capabilities().xrDestroyGeospatialTrackerANDROID;
+        return $.DestroyGeospatialTrackerANDROID(__functionAddress, geospatialTracker.address());
     }
 
     // --- [ xrLocateGeospatialPoseFromPoseANDROID ] ---
 
     /** {@code XrResult xrLocateGeospatialPoseFromPoseANDROID(XrGeospatialTrackerANDROID geospatialTracker, XrGeospatialPoseFromPoseLocateInfoANDROID const * locateInfo, XrGeospatialPoseResultANDROID * geospatialPoseResult)} */
     public static int nxrLocateGeospatialPoseFromPoseANDROID(XrGeospatialTrackerANDROID geospatialTracker, long locateInfo, long geospatialPoseResult) {
-        long __functionAddress = geospatialTracker.getCapabilities().xrLocateGeospatialPoseFromPoseANDROID;
+        var __functionAddress = geospatialTracker.capabilities().xrLocateGeospatialPoseFromPoseANDROID;
         if (CHECKS) {
-            check(__functionAddress);
             XrGeospatialPoseFromPoseLocateInfoANDROID.validate(locateInfo);
         }
-        return callPPPI(geospatialTracker.address(), locateInfo, geospatialPoseResult, __functionAddress);
+        return $.LocateGeospatialPoseFromPoseANDROID(__functionAddress, geospatialTracker.address(), locateInfo, geospatialPoseResult);
     }
 
     /** {@code XrResult xrLocateGeospatialPoseFromPoseANDROID(XrGeospatialTrackerANDROID geospatialTracker, XrGeospatialPoseFromPoseLocateInfoANDROID const * locateInfo, XrGeospatialPoseResultANDROID * geospatialPoseResult)} */
-    @NativeType("XrResult")
-    public static int xrLocateGeospatialPoseFromPoseANDROID(XrGeospatialTrackerANDROID geospatialTracker, @NativeType("XrGeospatialPoseFromPoseLocateInfoANDROID const *") XrGeospatialPoseFromPoseLocateInfoANDROID locateInfo, @NativeType("XrGeospatialPoseResultANDROID *") XrGeospatialPoseResultANDROID geospatialPoseResult) {
+    public static @NativeType("XrResult") int xrLocateGeospatialPoseFromPoseANDROID(XrGeospatialTrackerANDROID geospatialTracker, @NativeType("XrGeospatialPoseFromPoseLocateInfoANDROID const *") XrGeospatialPoseFromPoseLocateInfoANDROID locateInfo, @NativeType("XrGeospatialPoseResultANDROID *") XrGeospatialPoseResultANDROID geospatialPoseResult) {
         return nxrLocateGeospatialPoseFromPoseANDROID(geospatialTracker, locateInfo.address(), geospatialPoseResult.address());
     }
 
@@ -108,17 +112,15 @@ public class ANDROIDGeospatial {
 
     /** {@code XrResult xrLocateGeospatialPoseANDROID(XrGeospatialTrackerANDROID geospatialTracker, XrGeospatialPoseLocateInfoANDROID const * locateInfo, XrSpaceLocation * location)} */
     public static int nxrLocateGeospatialPoseANDROID(XrGeospatialTrackerANDROID geospatialTracker, long locateInfo, long location) {
-        long __functionAddress = geospatialTracker.getCapabilities().xrLocateGeospatialPoseANDROID;
+        var __functionAddress = geospatialTracker.capabilities().xrLocateGeospatialPoseANDROID;
         if (CHECKS) {
-            check(__functionAddress);
             XrGeospatialPoseLocateInfoANDROID.validate(locateInfo);
         }
-        return callPPPI(geospatialTracker.address(), locateInfo, location, __functionAddress);
+        return $.LocateGeospatialPoseANDROID(__functionAddress, geospatialTracker.address(), locateInfo, location);
     }
 
     /** {@code XrResult xrLocateGeospatialPoseANDROID(XrGeospatialTrackerANDROID geospatialTracker, XrGeospatialPoseLocateInfoANDROID const * locateInfo, XrSpaceLocation * location)} */
-    @NativeType("XrResult")
-    public static int xrLocateGeospatialPoseANDROID(XrGeospatialTrackerANDROID geospatialTracker, @NativeType("XrGeospatialPoseLocateInfoANDROID const *") XrGeospatialPoseLocateInfoANDROID locateInfo, @NativeType("XrSpaceLocation *") XrSpaceLocation location) {
+    public static @NativeType("XrResult") int xrLocateGeospatialPoseANDROID(XrGeospatialTrackerANDROID geospatialTracker, @NativeType("XrGeospatialPoseLocateInfoANDROID const *") XrGeospatialPoseLocateInfoANDROID locateInfo, @NativeType("XrSpaceLocation *") XrSpaceLocation location) {
         return nxrLocateGeospatialPoseANDROID(geospatialTracker, locateInfo.address(), location.address());
     }
 
@@ -126,16 +128,12 @@ public class ANDROIDGeospatial {
 
     /** {@code XrResult xrCheckVpsAvailabilityAsyncANDROID(XrSession session, double latitude, double longitude, XrFutureEXT * future)} */
     public static int nxrCheckVpsAvailabilityAsyncANDROID(XrSession session, double latitude, double longitude, long future) {
-        long __functionAddress = session.getCapabilities().xrCheckVpsAvailabilityAsyncANDROID;
-        if (CHECKS) {
-            check(__functionAddress);
-        }
-        return callPPI(session.address(), latitude, longitude, future, __functionAddress);
+        var __functionAddress = session.capabilities().xrCheckVpsAvailabilityAsyncANDROID;
+        return $.CheckVpsAvailabilityAsyncANDROID(__functionAddress, session.address(), latitude, longitude, future);
     }
 
     /** {@code XrResult xrCheckVpsAvailabilityAsyncANDROID(XrSession session, double latitude, double longitude, XrFutureEXT * future)} */
-    @NativeType("XrResult")
-    public static int xrCheckVpsAvailabilityAsyncANDROID(XrSession session, double latitude, double longitude, @NativeType("XrFutureEXT *") LongBuffer future) {
+    public static @NativeType("XrResult") int xrCheckVpsAvailabilityAsyncANDROID(XrSession session, double latitude, double longitude, @NativeType("XrFutureEXT *") LongBuffer future) {
         if (CHECKS) {
             check(future, 1);
         }
@@ -146,16 +144,12 @@ public class ANDROIDGeospatial {
 
     /** {@code XrResult xrCheckVpsAvailabilityCompleteANDROID(XrSession session, XrFutureEXT future, XrVPSAvailabilityCheckCompletionANDROID * completion)} */
     public static int nxrCheckVpsAvailabilityCompleteANDROID(XrSession session, long future, long completion) {
-        long __functionAddress = session.getCapabilities().xrCheckVpsAvailabilityCompleteANDROID;
-        if (CHECKS) {
-            check(__functionAddress);
-        }
-        return callPJPI(session.address(), future, completion, __functionAddress);
+        var __functionAddress = session.capabilities().xrCheckVpsAvailabilityCompleteANDROID;
+        return $.CheckVpsAvailabilityCompleteANDROID(__functionAddress, session.address(), future, completion);
     }
 
     /** {@code XrResult xrCheckVpsAvailabilityCompleteANDROID(XrSession session, XrFutureEXT future, XrVPSAvailabilityCheckCompletionANDROID * completion)} */
-    @NativeType("XrResult")
-    public static int xrCheckVpsAvailabilityCompleteANDROID(XrSession session, @NativeType("XrFutureEXT") long future, @NativeType("XrVPSAvailabilityCheckCompletionANDROID *") XrVPSAvailabilityCheckCompletionANDROID completion) {
+    public static @NativeType("XrResult") int xrCheckVpsAvailabilityCompleteANDROID(XrSession session, @NativeType("XrFutureEXT") long future, @NativeType("XrVPSAvailabilityCheckCompletionANDROID *") XrVPSAvailabilityCheckCompletionANDROID completion) {
         return nxrCheckVpsAvailabilityCompleteANDROID(session, future, completion.address());
     }
 

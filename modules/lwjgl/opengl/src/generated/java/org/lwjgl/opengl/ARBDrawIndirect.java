@@ -65,14 +65,4 @@ public class ARBDrawIndirect {
         GL40C.glDrawElementsIndirect(mode, type, indirect);
     }
 
-    /** {@code void glDrawArraysIndirect(GLenum mode, void const * indirect)} */
-    public static void glDrawArraysIndirect(@NativeType("GLenum") int mode, @NativeType("void const *") int[] indirect) {
-        GL40C.glDrawArraysIndirect(mode, indirect);
-    }
-
-    /** {@code void glDrawElementsIndirect(GLenum mode, GLenum type, void const * indirect)} */
-    public static void glDrawElementsIndirect(@NativeType("GLenum") int mode, @NativeType("GLenum") int type, @NativeType("void const *") int[] indirect) {
-        GL40C.glDrawElementsIndirect(mode, type, indirect);
-    }
-
 }

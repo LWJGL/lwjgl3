@@ -14,7 +14,6 @@ import org.lwjgl.system.*;
 
 import static org.lwjgl.system.Checks.*;
 import static org.lwjgl.system.MemoryUtil.*;
-import static org.lwjgl.system.MemoryStack.*;
 
 /**
  * <pre>{@code
@@ -42,7 +41,7 @@ public class spng_unknown_chunk extends Struct<spng_unknown_chunk> implements Na
         LOCATION;
 
     static {
-        Layout layout = __struct(
+        var layout = __struct(
             __array(1, 4),
             __member(POINTER_SIZE),
             __member(POINTER_SIZE),
@@ -74,27 +73,23 @@ public class spng_unknown_chunk extends Struct<spng_unknown_chunk> implements Na
      * <p>The created instance holds a strong reference to the container object.</p>
      */
     public spng_unknown_chunk(ByteBuffer container) {
-        super(memAddress(container), __checkContainer(container, SIZEOF));
+        __checkContainer(container, SIZEOF);
+        super(memAddress(container), container);
     }
 
     @Override
     public int sizeof() { return SIZEOF; }
 
     /** @return a {@link ByteBuffer} view of the {@code type} field. */
-    @NativeType("uint8_t[4]")
-    public ByteBuffer type() { return ntype(address()); }
+    public @NativeType("uint8_t[4]") ByteBuffer type() { return ntype(address()); }
     /** @return the value at the specified index of the {@code type} field. */
-    @NativeType("uint8_t")
-    public byte type(int index) { return ntype(address(), index); }
+    public @NativeType("uint8_t") byte type(int index) { return ntype(address(), index); }
     /** @return the value of the {@code length} field. */
-    @NativeType("size_t")
-    public long length() { return nlength(address()); }
+    public @NativeType("size_t") long length() { return nlength(address()); }
     /** @return a {@link ByteBuffer} view of the data pointed to by the {@code data} field. */
-    @NativeType("void *")
-    public ByteBuffer data() { return ndata(address()); }
+    public @NativeType("void *") ByteBuffer data() { return ndata(address()); }
     /** @return the value of the {@code location} field. */
-    @NativeType("enum spng_location")
-    public int location() { return nlocation(address()); }
+    public @NativeType("enum spng_location") int location() { return nlocation(address()); }
 
     /** Copies the specified {@link ByteBuffer} to the {@code type} field. */
     public spng_unknown_chunk type(@NativeType("uint8_t[4]") ByteBuffer value) { ntype(address(), value); return this; }
@@ -114,7 +109,6 @@ public class spng_unknown_chunk extends Struct<spng_unknown_chunk> implements Na
         type(type);
         data(data);
         location(location);
-
         return this;
     }
 
@@ -144,7 +138,7 @@ public class spng_unknown_chunk extends Struct<spng_unknown_chunk> implements Na
 
     /** Returns a new {@code spng_unknown_chunk} instance allocated with {@link BufferUtils}. */
     public static spng_unknown_chunk create() {
-        ByteBuffer container = BufferUtils.createByteBuffer(SIZEOF);
+        var container = BufferUtils.createByteBuffer(SIZEOF);
         return new spng_unknown_chunk(memAddress(container), container);
     }
 
@@ -182,7 +176,7 @@ public class spng_unknown_chunk extends Struct<spng_unknown_chunk> implements Na
      * @param capacity the buffer capacity
      */
     public static spng_unknown_chunk.Buffer create(int capacity) {
-        ByteBuffer container = __create(capacity, SIZEOF);
+        var container = __create(capacity, SIZEOF);
         return new Buffer(memAddress(container), container, -1, 0, capacity, capacity);
     }
 
@@ -241,32 +235,33 @@ public class spng_unknown_chunk extends Struct<spng_unknown_chunk> implements Na
 
     // -----------------------------------
 
-    /** Unsafe version of {@link #type}. */
+    /** Unsafe version of {@link #type() type}. */
     public static ByteBuffer ntype(long struct) { return memByteBuffer(struct + spng_unknown_chunk.TYPE, 4); }
     /** Unsafe version of {@link #type(int) type}. */
-    public static byte ntype(long struct, int index) {
-        return memGetByte(struct + spng_unknown_chunk.TYPE + check(index, 4) * 1);
-    }
-    /** Unsafe version of {@link #length}. */
+    public static byte ntype(long struct, int index) { return memGetByte(struct + spng_unknown_chunk.TYPE + check(index, 4) * 1); }
+    /** Unsafe version of {@link #length() length}. */
     public static long nlength(long struct) { return memGetAddress(struct + spng_unknown_chunk.LENGTH); }
     /** Unsafe version of {@link #data() data}. */
     public static ByteBuffer ndata(long struct) { return memByteBuffer(memGetAddress(struct + spng_unknown_chunk.DATA), (int)nlength(struct)); }
-    /** Unsafe version of {@link #location}. */
+    /** Unsafe version of {@link #location() location}. */
     public static int nlocation(long struct) { return memGetInt(struct + spng_unknown_chunk.LOCATION); }
 
     /** Unsafe version of {@link #type(ByteBuffer) type}. */
     public static void ntype(long struct, ByteBuffer value) {
-        if (CHECKS) { checkGT(value, 4); }
+        if (CHECKS) {
+            checkGT(value, 4);
+        }
         memCopy(memAddress(value), struct + spng_unknown_chunk.TYPE, value.remaining() * 1);
     }
     /** Unsafe version of {@link #type(int, byte) type}. */
-    public static void ntype(long struct, int index, byte value) {
-        memPutByte(struct + spng_unknown_chunk.TYPE + check(index, 4) * 1, value);
-    }
+    public static void ntype(long struct, int index, byte value) { memPutByte(struct + spng_unknown_chunk.TYPE + check(index, 4) * 1, value); }
     /** Sets the specified value to the {@code length} field of the specified {@code struct}. */
     public static void nlength(long struct, long value) { memPutAddress(struct + spng_unknown_chunk.LENGTH, value); }
     /** Unsafe version of {@link #data(ByteBuffer) data}. */
-    public static void ndata(long struct, ByteBuffer value) { memPutAddress(struct + spng_unknown_chunk.DATA, memAddress(value)); nlength(struct, value.remaining()); }
+    public static void ndata(long struct, ByteBuffer value) {
+        memPutAddress(struct + spng_unknown_chunk.DATA, memAddress(value));
+        nlength(struct, value.remaining());
+    }
     /** Unsafe version of {@link #location(int) location}. */
     public static void nlocation(long struct, int value) { memPutInt(struct + spng_unknown_chunk.LOCATION, value); }
 
@@ -323,20 +318,15 @@ public class spng_unknown_chunk extends Struct<spng_unknown_chunk> implements Na
         }
 
         /** @return a {@link ByteBuffer} view of the {@code type} field. */
-        @NativeType("uint8_t[4]")
-        public ByteBuffer type() { return spng_unknown_chunk.ntype(address()); }
+        public @NativeType("uint8_t[4]") ByteBuffer type() { return spng_unknown_chunk.ntype(address()); }
         /** @return the value at the specified index of the {@code type} field. */
-        @NativeType("uint8_t")
-        public byte type(int index) { return spng_unknown_chunk.ntype(address(), index); }
+        public @NativeType("uint8_t") byte type(int index) { return spng_unknown_chunk.ntype(address(), index); }
         /** @return the value of the {@code length} field. */
-        @NativeType("size_t")
-        public long length() { return spng_unknown_chunk.nlength(address()); }
+        public @NativeType("size_t") long length() { return spng_unknown_chunk.nlength(address()); }
         /** @return a {@link ByteBuffer} view of the data pointed to by the {@code data} field. */
-        @NativeType("void *")
-        public ByteBuffer data() { return spng_unknown_chunk.ndata(address()); }
+        public @NativeType("void *") ByteBuffer data() { return spng_unknown_chunk.ndata(address()); }
         /** @return the value of the {@code location} field. */
-        @NativeType("enum spng_location")
-        public int location() { return spng_unknown_chunk.nlocation(address()); }
+        public @NativeType("enum spng_location") int location() { return spng_unknown_chunk.nlocation(address()); }
 
         /** Copies the specified {@link ByteBuffer} to the {@code type} field. */
         public spng_unknown_chunk.Buffer type(@NativeType("uint8_t[4]") ByteBuffer value) { spng_unknown_chunk.ntype(address(), value); return this; }

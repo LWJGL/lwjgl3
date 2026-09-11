@@ -5,15 +5,27 @@
  */
 package org.lwjgl.egl;
 
-import org.lwjgl.*;
+import java.lang.foreign.*;
 
+import org.lwjgl.*;
 import org.lwjgl.system.*;
+import org.lwjgl.system.ffm.*;
 
 import static org.lwjgl.system.Checks.*;
-import static org.lwjgl.system.JNI.*;
 import static org.lwjgl.system.MemoryUtil.*;
+import static org.lwjgl.system.ffm.FFM.*;
 
 public class NVNativeQuery {
+
+    public static final Binding $ = ffmGenerate(Binding.class, EGL.LIBRARY_CONFIG);
+
+    @FFMFunctionAddress
+    @FFMPrefix("egl")
+    public interface Binding {
+        @FFMBooleanInt boolean QueryNativeDisplayNV(MemorySegment __functionAddress, @FFMPointer long dpy, @FFMPointer long display_id);
+        @FFMBooleanInt boolean QueryNativeWindowNV(MemorySegment __functionAddress, @FFMPointer long dpy, @FFMPointer long surf, @FFMPointer long window);
+        @FFMBooleanInt boolean QueryNativePixmapNV(MemorySegment __functionAddress, @FFMPointer long dpy, @FFMPointer long surf, @FFMPointer long pixmap);
+    }
 
     protected NVNativeQuery() {
         throw new UnsupportedOperationException();
@@ -23,17 +35,12 @@ public class NVNativeQuery {
 
     /** {@code EGLBoolean eglQueryNativeDisplayNV(EGLDisplay dpy, EGLNativeDisplayType * display_id)} */
     public static int neglQueryNativeDisplayNV(long dpy, long display_id) {
-        long __functionAddress = EGL.getCapabilities().eglQueryNativeDisplayNV;
-        if (CHECKS) {
-            check(__functionAddress);
-            check(dpy);
-        }
-        return callPPI(dpy, display_id, __functionAddress);
+        var __functionAddress = EGL.getCapabilities().eglQueryNativeDisplayNV;
+        return $.QueryNativeDisplayNV(__functionAddress, dpy, display_id) ? 1 : 0;
     }
 
     /** {@code EGLBoolean eglQueryNativeDisplayNV(EGLDisplay dpy, EGLNativeDisplayType * display_id)} */
-    @NativeType("EGLBoolean")
-    public static boolean eglQueryNativeDisplayNV(@NativeType("EGLDisplay") long dpy, @NativeType("EGLNativeDisplayType *") PointerBuffer display_id) {
+    public static @NativeType("EGLBoolean") boolean eglQueryNativeDisplayNV(@NativeType("EGLDisplay") long dpy, @NativeType("EGLNativeDisplayType *") PointerBuffer display_id) {
         if (CHECKS) {
             check(display_id, 1);
         }
@@ -44,18 +51,12 @@ public class NVNativeQuery {
 
     /** {@code EGLBoolean eglQueryNativeWindowNV(EGLDisplay dpy, EGLSurface surf, EGLNativeWindowType * window)} */
     public static int neglQueryNativeWindowNV(long dpy, long surf, long window) {
-        long __functionAddress = EGL.getCapabilities().eglQueryNativeWindowNV;
-        if (CHECKS) {
-            check(__functionAddress);
-            check(dpy);
-            check(surf);
-        }
-        return callPPPI(dpy, surf, window, __functionAddress);
+        var __functionAddress = EGL.getCapabilities().eglQueryNativeWindowNV;
+        return $.QueryNativeWindowNV(__functionAddress, dpy, surf, window) ? 1 : 0;
     }
 
     /** {@code EGLBoolean eglQueryNativeWindowNV(EGLDisplay dpy, EGLSurface surf, EGLNativeWindowType * window)} */
-    @NativeType("EGLBoolean")
-    public static boolean eglQueryNativeWindowNV(@NativeType("EGLDisplay") long dpy, @NativeType("EGLSurface") long surf, @NativeType("EGLNativeWindowType *") PointerBuffer window) {
+    public static @NativeType("EGLBoolean") boolean eglQueryNativeWindowNV(@NativeType("EGLDisplay") long dpy, @NativeType("EGLSurface") long surf, @NativeType("EGLNativeWindowType *") PointerBuffer window) {
         if (CHECKS) {
             check(window, 1);
         }
@@ -66,18 +67,12 @@ public class NVNativeQuery {
 
     /** {@code EGLBoolean eglQueryNativePixmapNV(EGLDisplay dpy, EGLSurface surf, EGLNativePixmapType * pixmap)} */
     public static int neglQueryNativePixmapNV(long dpy, long surf, long pixmap) {
-        long __functionAddress = EGL.getCapabilities().eglQueryNativePixmapNV;
-        if (CHECKS) {
-            check(__functionAddress);
-            check(dpy);
-            check(surf);
-        }
-        return callPPPI(dpy, surf, pixmap, __functionAddress);
+        var __functionAddress = EGL.getCapabilities().eglQueryNativePixmapNV;
+        return $.QueryNativePixmapNV(__functionAddress, dpy, surf, pixmap) ? 1 : 0;
     }
 
     /** {@code EGLBoolean eglQueryNativePixmapNV(EGLDisplay dpy, EGLSurface surf, EGLNativePixmapType * pixmap)} */
-    @NativeType("EGLBoolean")
-    public static boolean eglQueryNativePixmapNV(@NativeType("EGLDisplay") long dpy, @NativeType("EGLSurface") long surf, @NativeType("EGLNativePixmapType *") PointerBuffer pixmap) {
+    public static @NativeType("EGLBoolean") boolean eglQueryNativePixmapNV(@NativeType("EGLDisplay") long dpy, @NativeType("EGLSurface") long surf, @NativeType("EGLNativePixmapType *") PointerBuffer pixmap) {
         if (CHECKS) {
             check(pixmap, 1);
         }

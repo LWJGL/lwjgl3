@@ -14,7 +14,6 @@ import org.lwjgl.system.*;
 
 import static org.lwjgl.system.Checks.*;
 import static org.lwjgl.system.MemoryUtil.*;
-import static org.lwjgl.system.MemoryStack.*;
 
 /**
  * <pre>{@code
@@ -43,7 +42,7 @@ public class XrPassthroughLayerCreateInfoFB extends Struct<XrPassthroughLayerCre
         PURPOSE;
 
     static {
-        Layout layout = __struct(
+        var layout = __struct(
             __member(4),
             __member(POINTER_SIZE),
             __member(POINTER_SIZE),
@@ -77,27 +76,23 @@ public class XrPassthroughLayerCreateInfoFB extends Struct<XrPassthroughLayerCre
      * <p>The created instance holds a strong reference to the container object.</p>
      */
     public XrPassthroughLayerCreateInfoFB(ByteBuffer container) {
-        super(memAddress(container), __checkContainer(container, SIZEOF));
+        __checkContainer(container, SIZEOF);
+        super(memAddress(container), container);
     }
 
     @Override
     public int sizeof() { return SIZEOF; }
 
     /** @return the value of the {@code type} field. */
-    @NativeType("XrStructureType")
-    public int type() { return ntype(address()); }
+    public @NativeType("XrStructureType") int type() { return ntype(address()); }
     /** @return the value of the {@code next} field. */
-    @NativeType("void const *")
-    public long next() { return nnext(address()); }
+    public @NativeType("void const *") long next() { return nnext(address()); }
     /** @return the value of the {@code passthrough} field. */
-    @NativeType("XrPassthroughFB")
-    public long passthrough() { return npassthrough(address()); }
+    public @NativeType("XrPassthroughFB") long passthrough() { return npassthrough(address()); }
     /** @return the value of the {@code flags} field. */
-    @NativeType("XrPassthroughFlagsFB")
-    public long flags() { return nflags(address()); }
+    public @NativeType("XrPassthroughFlagsFB") long flags() { return nflags(address()); }
     /** @return the value of the {@code purpose} field. */
-    @NativeType("XrPassthroughLayerPurposeFB")
-    public int purpose() { return npurpose(address()); }
+    public @NativeType("XrPassthroughLayerPurposeFB") int purpose() { return npurpose(address()); }
 
     /** Sets the specified value to the {@code type} field. */
     public XrPassthroughLayerCreateInfoFB type(@NativeType("XrStructureType") int value) { ntype(address(), value); return this; }
@@ -125,7 +120,6 @@ public class XrPassthroughLayerCreateInfoFB extends Struct<XrPassthroughLayerCre
         passthrough(passthrough);
         flags(flags);
         purpose(purpose);
-
         return this;
     }
 
@@ -155,7 +149,7 @@ public class XrPassthroughLayerCreateInfoFB extends Struct<XrPassthroughLayerCre
 
     /** Returns a new {@code XrPassthroughLayerCreateInfoFB} instance allocated with {@link BufferUtils}. */
     public static XrPassthroughLayerCreateInfoFB create() {
-        ByteBuffer container = BufferUtils.createByteBuffer(SIZEOF);
+        var container = BufferUtils.createByteBuffer(SIZEOF);
         return new XrPassthroughLayerCreateInfoFB(memAddress(container), container);
     }
 
@@ -193,7 +187,7 @@ public class XrPassthroughLayerCreateInfoFB extends Struct<XrPassthroughLayerCre
      * @param capacity the buffer capacity
      */
     public static XrPassthroughLayerCreateInfoFB.Buffer create(int capacity) {
-        ByteBuffer container = __create(capacity, SIZEOF);
+        var container = __create(capacity, SIZEOF);
         return new Buffer(memAddress(container), container, -1, 0, capacity, capacity);
     }
 
@@ -252,15 +246,15 @@ public class XrPassthroughLayerCreateInfoFB extends Struct<XrPassthroughLayerCre
 
     // -----------------------------------
 
-    /** Unsafe version of {@link #type}. */
+    /** Unsafe version of {@link #type() type}. */
     public static int ntype(long struct) { return memGetInt(struct + XrPassthroughLayerCreateInfoFB.TYPE); }
-    /** Unsafe version of {@link #next}. */
+    /** Unsafe version of {@link #next() next}. */
     public static long nnext(long struct) { return memGetAddress(struct + XrPassthroughLayerCreateInfoFB.NEXT); }
-    /** Unsafe version of {@link #passthrough}. */
+    /** Unsafe version of {@link #passthrough() passthrough}. */
     public static long npassthrough(long struct) { return memGetAddress(struct + XrPassthroughLayerCreateInfoFB.PASSTHROUGH); }
-    /** Unsafe version of {@link #flags}. */
+    /** Unsafe version of {@link #flags() flags}. */
     public static long nflags(long struct) { return memGetLong(struct + XrPassthroughLayerCreateInfoFB.FLAGS); }
-    /** Unsafe version of {@link #purpose}. */
+    /** Unsafe version of {@link #purpose() purpose}. */
     public static int npurpose(long struct) { return memGetInt(struct + XrPassthroughLayerCreateInfoFB.PURPOSE); }
 
     /** Unsafe version of {@link #type(int) type}. */
@@ -327,20 +321,15 @@ public class XrPassthroughLayerCreateInfoFB extends Struct<XrPassthroughLayerCre
         }
 
         /** @return the value of the {@code type} field. */
-        @NativeType("XrStructureType")
-        public int type() { return XrPassthroughLayerCreateInfoFB.ntype(address()); }
+        public @NativeType("XrStructureType") int type() { return XrPassthroughLayerCreateInfoFB.ntype(address()); }
         /** @return the value of the {@code next} field. */
-        @NativeType("void const *")
-        public long next() { return XrPassthroughLayerCreateInfoFB.nnext(address()); }
+        public @NativeType("void const *") long next() { return XrPassthroughLayerCreateInfoFB.nnext(address()); }
         /** @return the value of the {@code passthrough} field. */
-        @NativeType("XrPassthroughFB")
-        public long passthrough() { return XrPassthroughLayerCreateInfoFB.npassthrough(address()); }
+        public @NativeType("XrPassthroughFB") long passthrough() { return XrPassthroughLayerCreateInfoFB.npassthrough(address()); }
         /** @return the value of the {@code flags} field. */
-        @NativeType("XrPassthroughFlagsFB")
-        public long flags() { return XrPassthroughLayerCreateInfoFB.nflags(address()); }
+        public @NativeType("XrPassthroughFlagsFB") long flags() { return XrPassthroughLayerCreateInfoFB.nflags(address()); }
         /** @return the value of the {@code purpose} field. */
-        @NativeType("XrPassthroughLayerPurposeFB")
-        public int purpose() { return XrPassthroughLayerCreateInfoFB.npurpose(address()); }
+        public @NativeType("XrPassthroughLayerPurposeFB") int purpose() { return XrPassthroughLayerCreateInfoFB.npurpose(address()); }
 
         /** Sets the specified value to the {@code type} field. */
         public XrPassthroughLayerCreateInfoFB.Buffer type(@NativeType("XrStructureType") int value) { XrPassthroughLayerCreateInfoFB.ntype(address(), value); return this; }

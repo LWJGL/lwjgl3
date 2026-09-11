@@ -13,7 +13,6 @@ import org.lwjgl.*;
 import org.lwjgl.system.*;
 
 import static org.lwjgl.system.MemoryUtil.*;
-import static org.lwjgl.system.MemoryStack.*;
 
 /**
  * <pre><code>
@@ -46,7 +45,7 @@ public class VkMemoryMarkerInfoAMD extends Struct<VkMemoryMarkerInfoAMD> impleme
     static {
         VkDeviceAddressRangeKHR.createSafe(NULL);
 
-        Layout layout = __struct(
+        var layout = __struct(
             __member(4),
             __member(POINTER_SIZE),
             __member(8),
@@ -82,29 +81,25 @@ public class VkMemoryMarkerInfoAMD extends Struct<VkMemoryMarkerInfoAMD> impleme
      * <p>The created instance holds a strong reference to the container object.</p>
      */
     public VkMemoryMarkerInfoAMD(ByteBuffer container) {
-        super(memAddress(container), __checkContainer(container, SIZEOF));
+        __checkContainer(container, SIZEOF);
+        super(memAddress(container), container);
     }
 
     @Override
     public int sizeof() { return SIZEOF; }
 
     /** @return the value of the {@code sType} field. */
-    @NativeType("VkStructureType")
-    public int sType() { return nsType(address()); }
+    public @NativeType("VkStructureType") int sType() { return nsType(address()); }
     /** @return the value of the {@code pNext} field. */
-    @NativeType("void const *")
-    public long pNext() { return npNext(address()); }
+    public @NativeType("void const *") long pNext() { return npNext(address()); }
     /** @return the value of the {@code stage} field. */
-    @NativeType("VkPipelineStageFlags2KHR")
-    public long stage() { return nstage(address()); }
+    public @NativeType("VkPipelineStageFlags2KHR") long stage() { return nstage(address()); }
     /** @return a {@link VkDeviceAddressRangeKHR} view of the {@code dstRange} field. */
     public VkDeviceAddressRangeKHR dstRange() { return ndstRange(address()); }
     /** @return the value of the {@code dstFlags} field. */
-    @NativeType("VkAddressCommandFlagsKHR")
-    public int dstFlags() { return ndstFlags(address()); }
+    public @NativeType("VkAddressCommandFlagsKHR") int dstFlags() { return ndstFlags(address()); }
     /** @return the value of the {@code marker} field. */
-    @NativeType("uint32_t")
-    public int marker() { return nmarker(address()); }
+    public @NativeType("uint32_t") int marker() { return nmarker(address()); }
 
     /** Sets the specified value to the {@code sType} field. */
     public VkMemoryMarkerInfoAMD sType(@NativeType("VkStructureType") int value) { nsType(address(), value); return this; }
@@ -138,7 +133,6 @@ public class VkMemoryMarkerInfoAMD extends Struct<VkMemoryMarkerInfoAMD> impleme
         dstRange(dstRange);
         dstFlags(dstFlags);
         marker(marker);
-
         return this;
     }
 
@@ -168,7 +162,7 @@ public class VkMemoryMarkerInfoAMD extends Struct<VkMemoryMarkerInfoAMD> impleme
 
     /** Returns a new {@code VkMemoryMarkerInfoAMD} instance allocated with {@link BufferUtils}. */
     public static VkMemoryMarkerInfoAMD create() {
-        ByteBuffer container = BufferUtils.createByteBuffer(SIZEOF);
+        var container = BufferUtils.createByteBuffer(SIZEOF);
         return new VkMemoryMarkerInfoAMD(memAddress(container), container);
     }
 
@@ -206,7 +200,7 @@ public class VkMemoryMarkerInfoAMD extends Struct<VkMemoryMarkerInfoAMD> impleme
      * @param capacity the buffer capacity
      */
     public static VkMemoryMarkerInfoAMD.Buffer create(int capacity) {
-        ByteBuffer container = __create(capacity, SIZEOF);
+        var container = __create(capacity, SIZEOF);
         return new Buffer(memAddress(container), container, -1, 0, capacity, capacity);
     }
 
@@ -265,17 +259,17 @@ public class VkMemoryMarkerInfoAMD extends Struct<VkMemoryMarkerInfoAMD> impleme
 
     // -----------------------------------
 
-    /** Unsafe version of {@link #sType}. */
+    /** Unsafe version of {@link #sType() sType}. */
     public static int nsType(long struct) { return memGetInt(struct + VkMemoryMarkerInfoAMD.STYPE); }
-    /** Unsafe version of {@link #pNext}. */
+    /** Unsafe version of {@link #pNext() pNext}. */
     public static long npNext(long struct) { return memGetAddress(struct + VkMemoryMarkerInfoAMD.PNEXT); }
-    /** Unsafe version of {@link #stage}. */
+    /** Unsafe version of {@link #stage() stage}. */
     public static long nstage(long struct) { return memGetLong(struct + VkMemoryMarkerInfoAMD.STAGE); }
-    /** Unsafe version of {@link #dstRange}. */
+    /** Unsafe version of {@link #dstRange() dstRange}. */
     public static VkDeviceAddressRangeKHR ndstRange(long struct) { return VkDeviceAddressRangeKHR.create(struct + VkMemoryMarkerInfoAMD.DSTRANGE); }
-    /** Unsafe version of {@link #dstFlags}. */
+    /** Unsafe version of {@link #dstFlags() dstFlags}. */
     public static int ndstFlags(long struct) { return memGetInt(struct + VkMemoryMarkerInfoAMD.DSTFLAGS); }
-    /** Unsafe version of {@link #marker}. */
+    /** Unsafe version of {@link #marker() marker}. */
     public static int nmarker(long struct) { return memGetInt(struct + VkMemoryMarkerInfoAMD.MARKER); }
 
     /** Unsafe version of {@link #sType(int) sType}. */
@@ -335,22 +329,17 @@ public class VkMemoryMarkerInfoAMD extends Struct<VkMemoryMarkerInfoAMD> impleme
         }
 
         /** @return the value of the {@code sType} field. */
-        @NativeType("VkStructureType")
-        public int sType() { return VkMemoryMarkerInfoAMD.nsType(address()); }
+        public @NativeType("VkStructureType") int sType() { return VkMemoryMarkerInfoAMD.nsType(address()); }
         /** @return the value of the {@code pNext} field. */
-        @NativeType("void const *")
-        public long pNext() { return VkMemoryMarkerInfoAMD.npNext(address()); }
+        public @NativeType("void const *") long pNext() { return VkMemoryMarkerInfoAMD.npNext(address()); }
         /** @return the value of the {@code stage} field. */
-        @NativeType("VkPipelineStageFlags2KHR")
-        public long stage() { return VkMemoryMarkerInfoAMD.nstage(address()); }
+        public @NativeType("VkPipelineStageFlags2KHR") long stage() { return VkMemoryMarkerInfoAMD.nstage(address()); }
         /** @return a {@link VkDeviceAddressRangeKHR} view of the {@code dstRange} field. */
         public VkDeviceAddressRangeKHR dstRange() { return VkMemoryMarkerInfoAMD.ndstRange(address()); }
         /** @return the value of the {@code dstFlags} field. */
-        @NativeType("VkAddressCommandFlagsKHR")
-        public int dstFlags() { return VkMemoryMarkerInfoAMD.ndstFlags(address()); }
+        public @NativeType("VkAddressCommandFlagsKHR") int dstFlags() { return VkMemoryMarkerInfoAMD.ndstFlags(address()); }
         /** @return the value of the {@code marker} field. */
-        @NativeType("uint32_t")
-        public int marker() { return VkMemoryMarkerInfoAMD.nmarker(address()); }
+        public @NativeType("uint32_t") int marker() { return VkMemoryMarkerInfoAMD.nmarker(address()); }
 
         /** Sets the specified value to the {@code sType} field. */
         public VkMemoryMarkerInfoAMD.Buffer sType(@NativeType("VkStructureType") int value) { VkMemoryMarkerInfoAMD.nsType(address(), value); return this; }

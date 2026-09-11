@@ -13,7 +13,6 @@ import org.lwjgl.*;
 import org.lwjgl.system.*;
 
 import static org.lwjgl.system.MemoryUtil.*;
-import static org.lwjgl.system.MemoryStack.*;
 
 /**
  * <pre>{@code
@@ -48,7 +47,7 @@ public class SDL_JoyHatEvent extends Struct<SDL_JoyHatEvent> implements NativeRe
         PADDING2;
 
     static {
-        Layout layout = __struct(
+        var layout = __struct(
             __member(4),
             __member(4),
             __member(8),
@@ -88,27 +87,23 @@ public class SDL_JoyHatEvent extends Struct<SDL_JoyHatEvent> implements NativeRe
      * <p>The created instance holds a strong reference to the container object.</p>
      */
     public SDL_JoyHatEvent(ByteBuffer container) {
-        super(memAddress(container), __checkContainer(container, SIZEOF));
+        __checkContainer(container, SIZEOF);
+        super(memAddress(container), container);
     }
 
     @Override
     public int sizeof() { return SIZEOF; }
 
     /** @return the value of the {@code type} field. */
-    @NativeType("SDL_EventType")
-    public int type() { return ntype(address()); }
+    public @NativeType("SDL_EventType") int type() { return ntype(address()); }
     /** @return the value of the {@code timestamp} field. */
-    @NativeType("Uint64")
-    public long timestamp() { return ntimestamp(address()); }
+    public @NativeType("Uint64") long timestamp() { return ntimestamp(address()); }
     /** @return the value of the {@code which} field. */
-    @NativeType("SDL_JoystickID")
-    public int which() { return nwhich(address()); }
+    public @NativeType("SDL_JoystickID") int which() { return nwhich(address()); }
     /** @return the value of the {@code hat} field. */
-    @NativeType("Uint8")
-    public byte hat() { return nhat(address()); }
+    public @NativeType("Uint8") byte hat() { return nhat(address()); }
     /** @return the value of the {@code value} field. */
-    @NativeType("Uint8")
-    public byte value() { return nvalue(address()); }
+    public @NativeType("Uint8") byte value() { return nvalue(address()); }
 
     /** Sets the specified value to the {@code type} field. */
     public SDL_JoyHatEvent type(@NativeType("SDL_EventType") int value) { ntype(address(), value); return this; }
@@ -134,7 +129,6 @@ public class SDL_JoyHatEvent extends Struct<SDL_JoyHatEvent> implements NativeRe
         which(which);
         hat(hat);
         value(value);
-
         return this;
     }
 
@@ -164,7 +158,7 @@ public class SDL_JoyHatEvent extends Struct<SDL_JoyHatEvent> implements NativeRe
 
     /** Returns a new {@code SDL_JoyHatEvent} instance allocated with {@link BufferUtils}. */
     public static SDL_JoyHatEvent create() {
-        ByteBuffer container = BufferUtils.createByteBuffer(SIZEOF);
+        var container = BufferUtils.createByteBuffer(SIZEOF);
         return new SDL_JoyHatEvent(memAddress(container), container);
     }
 
@@ -202,7 +196,7 @@ public class SDL_JoyHatEvent extends Struct<SDL_JoyHatEvent> implements NativeRe
      * @param capacity the buffer capacity
      */
     public static SDL_JoyHatEvent.Buffer create(int capacity) {
-        ByteBuffer container = __create(capacity, SIZEOF);
+        var container = __create(capacity, SIZEOF);
         return new Buffer(memAddress(container), container, -1, 0, capacity, capacity);
     }
 
@@ -261,16 +255,16 @@ public class SDL_JoyHatEvent extends Struct<SDL_JoyHatEvent> implements NativeRe
 
     // -----------------------------------
 
-    /** Unsafe version of {@link #type}. */
+    /** Unsafe version of {@link #type() type}. */
     public static int ntype(long struct) { return memGetInt(struct + SDL_JoyHatEvent.TYPE); }
     static int nreserved(long struct) { return memGetInt(struct + SDL_JoyHatEvent.RESERVED); }
-    /** Unsafe version of {@link #timestamp}. */
+    /** Unsafe version of {@link #timestamp() timestamp}. */
     public static long ntimestamp(long struct) { return memGetLong(struct + SDL_JoyHatEvent.TIMESTAMP); }
-    /** Unsafe version of {@link #which}. */
+    /** Unsafe version of {@link #which() which}. */
     public static int nwhich(long struct) { return memGetInt(struct + SDL_JoyHatEvent.WHICH); }
-    /** Unsafe version of {@link #hat}. */
+    /** Unsafe version of {@link #hat() hat}. */
     public static byte nhat(long struct) { return memGetByte(struct + SDL_JoyHatEvent.HAT); }
-    /** Unsafe version of {@link #value}. */
+    /** Unsafe version of {@link #value() value}. */
     public static byte nvalue(long struct) { return memGetByte(struct + SDL_JoyHatEvent.VALUE); }
     static byte npadding1(long struct) { return memGetByte(struct + SDL_JoyHatEvent.PADDING1); }
     static byte npadding2(long struct) { return memGetByte(struct + SDL_JoyHatEvent.PADDING2); }
@@ -333,20 +327,15 @@ public class SDL_JoyHatEvent extends Struct<SDL_JoyHatEvent> implements NativeRe
         }
 
         /** @return the value of the {@code type} field. */
-        @NativeType("SDL_EventType")
-        public int type() { return SDL_JoyHatEvent.ntype(address()); }
+        public @NativeType("SDL_EventType") int type() { return SDL_JoyHatEvent.ntype(address()); }
         /** @return the value of the {@code timestamp} field. */
-        @NativeType("Uint64")
-        public long timestamp() { return SDL_JoyHatEvent.ntimestamp(address()); }
+        public @NativeType("Uint64") long timestamp() { return SDL_JoyHatEvent.ntimestamp(address()); }
         /** @return the value of the {@code which} field. */
-        @NativeType("SDL_JoystickID")
-        public int which() { return SDL_JoyHatEvent.nwhich(address()); }
+        public @NativeType("SDL_JoystickID") int which() { return SDL_JoyHatEvent.nwhich(address()); }
         /** @return the value of the {@code hat} field. */
-        @NativeType("Uint8")
-        public byte hat() { return SDL_JoyHatEvent.nhat(address()); }
+        public @NativeType("Uint8") byte hat() { return SDL_JoyHatEvent.nhat(address()); }
         /** @return the value of the {@code value} field. */
-        @NativeType("Uint8")
-        public byte value() { return SDL_JoyHatEvent.nvalue(address()); }
+        public @NativeType("Uint8") byte value() { return SDL_JoyHatEvent.nvalue(address()); }
 
         /** Sets the specified value to the {@code type} field. */
         public SDL_JoyHatEvent.Buffer type(@NativeType("SDL_EventType") int value) { SDL_JoyHatEvent.ntype(address(), value); return this; }

@@ -5,12 +5,24 @@
  */
 package org.lwjgl.vulkan;
 
-import org.lwjgl.system.*;
+import java.lang.foreign.*;
 
-import static org.lwjgl.system.Checks.*;
-import static org.lwjgl.system.JNI.*;
+import org.lwjgl.system.*;
+import org.lwjgl.system.ffm.*;
+
+import static org.lwjgl.system.ffm.FFM.*;
 
 public class EXTMeshShader {
+
+    public static final Binding $ = ffmGenerate(Binding.class, VK.LIBRARY_CONFIG);
+
+    @FFMFunctionAddress
+    @FFMPrefix("vk")
+    public interface Binding {
+        void CmdDrawMeshTasksEXT(MemorySegment __functionAddress, @FFMPointer long commandBuffer, @FFMUnsigned int groupCountX, @FFMUnsigned int groupCountY, @FFMUnsigned int groupCountZ);
+        void CmdDrawMeshTasksIndirectEXT(MemorySegment __functionAddress, @FFMPointer long commandBuffer, long buffer, long offset, @FFMUnsigned int drawCount, @FFMUnsigned int stride);
+        void CmdDrawMeshTasksIndirectCountEXT(MemorySegment __functionAddress, @FFMPointer long commandBuffer, long buffer, long offset, long countBuffer, long countBufferOffset, @FFMUnsigned int maxDrawCount, @FFMUnsigned int stride);
+    }
 
     public static final int VK_EXT_MESH_SHADER_SPEC_VERSION = 1;
 
@@ -48,33 +60,24 @@ public class EXTMeshShader {
 
     /** {@code void vkCmdDrawMeshTasksEXT(VkCommandBuffer commandBuffer, uint32_t groupCountX, uint32_t groupCountY, uint32_t groupCountZ)} */
     public static void vkCmdDrawMeshTasksEXT(VkCommandBuffer commandBuffer, @NativeType("uint32_t") int groupCountX, @NativeType("uint32_t") int groupCountY, @NativeType("uint32_t") int groupCountZ) {
-        long __functionAddress = commandBuffer.getCapabilities().vkCmdDrawMeshTasksEXT;
-        if (CHECKS) {
-            check(__functionAddress);
-        }
-        callPV(commandBuffer.address(), groupCountX, groupCountY, groupCountZ, __functionAddress);
+        var __functionAddress = commandBuffer.capabilities().vkCmdDrawMeshTasksEXT;
+        $.CmdDrawMeshTasksEXT(__functionAddress, commandBuffer.address(), groupCountX, groupCountY, groupCountZ);
     }
 
     // --- [ vkCmdDrawMeshTasksIndirectEXT ] ---
 
     /** {@code void vkCmdDrawMeshTasksIndirectEXT(VkCommandBuffer commandBuffer, VkBuffer buffer, VkDeviceSize offset, uint32_t drawCount, uint32_t stride)} */
     public static void vkCmdDrawMeshTasksIndirectEXT(VkCommandBuffer commandBuffer, @NativeType("VkBuffer") long buffer, @NativeType("VkDeviceSize") long offset, @NativeType("uint32_t") int drawCount, @NativeType("uint32_t") int stride) {
-        long __functionAddress = commandBuffer.getCapabilities().vkCmdDrawMeshTasksIndirectEXT;
-        if (CHECKS) {
-            check(__functionAddress);
-        }
-        callPJJV(commandBuffer.address(), buffer, offset, drawCount, stride, __functionAddress);
+        var __functionAddress = commandBuffer.capabilities().vkCmdDrawMeshTasksIndirectEXT;
+        $.CmdDrawMeshTasksIndirectEXT(__functionAddress, commandBuffer.address(), buffer, offset, drawCount, stride);
     }
 
     // --- [ vkCmdDrawMeshTasksIndirectCountEXT ] ---
 
     /** {@code void vkCmdDrawMeshTasksIndirectCountEXT(VkCommandBuffer commandBuffer, VkBuffer buffer, VkDeviceSize offset, VkBuffer countBuffer, VkDeviceSize countBufferOffset, uint32_t maxDrawCount, uint32_t stride)} */
     public static void vkCmdDrawMeshTasksIndirectCountEXT(VkCommandBuffer commandBuffer, @NativeType("VkBuffer") long buffer, @NativeType("VkDeviceSize") long offset, @NativeType("VkBuffer") long countBuffer, @NativeType("VkDeviceSize") long countBufferOffset, @NativeType("uint32_t") int maxDrawCount, @NativeType("uint32_t") int stride) {
-        long __functionAddress = commandBuffer.getCapabilities().vkCmdDrawMeshTasksIndirectCountEXT;
-        if (CHECKS) {
-            check(__functionAddress);
-        }
-        callPJJJJV(commandBuffer.address(), buffer, offset, countBuffer, countBufferOffset, maxDrawCount, stride, __functionAddress);
+        var __functionAddress = commandBuffer.capabilities().vkCmdDrawMeshTasksIndirectCountEXT;
+        $.CmdDrawMeshTasksIndirectCountEXT(__functionAddress, commandBuffer.address(), buffer, offset, countBuffer, countBufferOffset, maxDrawCount, stride);
     }
 
 }

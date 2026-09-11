@@ -13,7 +13,6 @@ import org.lwjgl.*;
 import org.lwjgl.system.*;
 
 import static org.lwjgl.system.MemoryUtil.*;
-import static org.lwjgl.system.MemoryStack.*;
 
 /**
  * <pre>{@code
@@ -40,7 +39,7 @@ public class VkMemoryDedicatedAllocateInfo extends Struct<VkMemoryDedicatedAlloc
         BUFFER;
 
     static {
-        Layout layout = __struct(
+        var layout = __struct(
             __member(4),
             __member(POINTER_SIZE),
             __member(8),
@@ -72,24 +71,21 @@ public class VkMemoryDedicatedAllocateInfo extends Struct<VkMemoryDedicatedAlloc
      * <p>The created instance holds a strong reference to the container object.</p>
      */
     public VkMemoryDedicatedAllocateInfo(ByteBuffer container) {
-        super(memAddress(container), __checkContainer(container, SIZEOF));
+        __checkContainer(container, SIZEOF);
+        super(memAddress(container), container);
     }
 
     @Override
     public int sizeof() { return SIZEOF; }
 
     /** @return the value of the {@code sType} field. */
-    @NativeType("VkStructureType")
-    public int sType() { return nsType(address()); }
+    public @NativeType("VkStructureType") int sType() { return nsType(address()); }
     /** @return the value of the {@code pNext} field. */
-    @NativeType("void const *")
-    public long pNext() { return npNext(address()); }
+    public @NativeType("void const *") long pNext() { return npNext(address()); }
     /** @return the value of the {@code image} field. */
-    @NativeType("VkImage")
-    public long image() { return nimage(address()); }
+    public @NativeType("VkImage") long image() { return nimage(address()); }
     /** @return the value of the {@code buffer} field. */
-    @NativeType("VkBuffer")
-    public long buffer() { return nbuffer(address()); }
+    public @NativeType("VkBuffer") long buffer() { return nbuffer(address()); }
 
     /** Sets the specified value to the {@code sType} field. */
     public VkMemoryDedicatedAllocateInfo sType(@NativeType("VkStructureType") int value) { nsType(address(), value); return this; }
@@ -113,7 +109,6 @@ public class VkMemoryDedicatedAllocateInfo extends Struct<VkMemoryDedicatedAlloc
         pNext(pNext);
         image(image);
         buffer(buffer);
-
         return this;
     }
 
@@ -143,7 +138,7 @@ public class VkMemoryDedicatedAllocateInfo extends Struct<VkMemoryDedicatedAlloc
 
     /** Returns a new {@code VkMemoryDedicatedAllocateInfo} instance allocated with {@link BufferUtils}. */
     public static VkMemoryDedicatedAllocateInfo create() {
-        ByteBuffer container = BufferUtils.createByteBuffer(SIZEOF);
+        var container = BufferUtils.createByteBuffer(SIZEOF);
         return new VkMemoryDedicatedAllocateInfo(memAddress(container), container);
     }
 
@@ -181,7 +176,7 @@ public class VkMemoryDedicatedAllocateInfo extends Struct<VkMemoryDedicatedAlloc
      * @param capacity the buffer capacity
      */
     public static VkMemoryDedicatedAllocateInfo.Buffer create(int capacity) {
-        ByteBuffer container = __create(capacity, SIZEOF);
+        var container = __create(capacity, SIZEOF);
         return new Buffer(memAddress(container), container, -1, 0, capacity, capacity);
     }
 
@@ -240,13 +235,13 @@ public class VkMemoryDedicatedAllocateInfo extends Struct<VkMemoryDedicatedAlloc
 
     // -----------------------------------
 
-    /** Unsafe version of {@link #sType}. */
+    /** Unsafe version of {@link #sType() sType}. */
     public static int nsType(long struct) { return memGetInt(struct + VkMemoryDedicatedAllocateInfo.STYPE); }
-    /** Unsafe version of {@link #pNext}. */
+    /** Unsafe version of {@link #pNext() pNext}. */
     public static long npNext(long struct) { return memGetAddress(struct + VkMemoryDedicatedAllocateInfo.PNEXT); }
-    /** Unsafe version of {@link #image}. */
+    /** Unsafe version of {@link #image() image}. */
     public static long nimage(long struct) { return memGetLong(struct + VkMemoryDedicatedAllocateInfo.IMAGE); }
-    /** Unsafe version of {@link #buffer}. */
+    /** Unsafe version of {@link #buffer() buffer}. */
     public static long nbuffer(long struct) { return memGetLong(struct + VkMemoryDedicatedAllocateInfo.BUFFER); }
 
     /** Unsafe version of {@link #sType(int) sType}. */
@@ -302,17 +297,13 @@ public class VkMemoryDedicatedAllocateInfo extends Struct<VkMemoryDedicatedAlloc
         }
 
         /** @return the value of the {@code sType} field. */
-        @NativeType("VkStructureType")
-        public int sType() { return VkMemoryDedicatedAllocateInfo.nsType(address()); }
+        public @NativeType("VkStructureType") int sType() { return VkMemoryDedicatedAllocateInfo.nsType(address()); }
         /** @return the value of the {@code pNext} field. */
-        @NativeType("void const *")
-        public long pNext() { return VkMemoryDedicatedAllocateInfo.npNext(address()); }
+        public @NativeType("void const *") long pNext() { return VkMemoryDedicatedAllocateInfo.npNext(address()); }
         /** @return the value of the {@code image} field. */
-        @NativeType("VkImage")
-        public long image() { return VkMemoryDedicatedAllocateInfo.nimage(address()); }
+        public @NativeType("VkImage") long image() { return VkMemoryDedicatedAllocateInfo.nimage(address()); }
         /** @return the value of the {@code buffer} field. */
-        @NativeType("VkBuffer")
-        public long buffer() { return VkMemoryDedicatedAllocateInfo.nbuffer(address()); }
+        public @NativeType("VkBuffer") long buffer() { return VkMemoryDedicatedAllocateInfo.nbuffer(address()); }
 
         /** Sets the specified value to the {@code sType} field. */
         public VkMemoryDedicatedAllocateInfo.Buffer sType(@NativeType("VkStructureType") int value) { VkMemoryDedicatedAllocateInfo.nsType(address(), value); return this; }

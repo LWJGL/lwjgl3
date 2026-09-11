@@ -14,7 +14,6 @@ import org.lwjgl.system.*;
 
 import static org.lwjgl.system.Checks.*;
 import static org.lwjgl.system.MemoryUtil.*;
-import static org.lwjgl.system.MemoryStack.*;
 
 /**
  * <pre><code>
@@ -26,8 +25,8 @@ import static org.lwjgl.system.MemoryStack.*;
  *     {@link AIQuatKey struct aiQuatKey} * mRotationKeys;
  *     unsigned int mNumScalingKeys;
  *     {@link AIVectorKey struct aiVectorKey} * mScalingKeys;
- *     aiAnimBehaviour mPreState;
- *     aiAnimBehaviour mPostState;
+ *     enum aiAnimBehaviour mPreState;
+ *     enum aiAnimBehaviour mPostState;
  * }</code></pre>
  */
 @NativeType("struct aiNodeAnim")
@@ -54,7 +53,7 @@ public class AINodeAnim extends Struct<AINodeAnim> implements NativeResource {
     static {
         AIString.createSafe(NULL);
 
-        Layout layout = __struct(
+        var layout = __struct(
             __member(AIString.SIZEOF, AIString.ALIGNOF),
             __member(4),
             __member(POINTER_SIZE),
@@ -96,39 +95,31 @@ public class AINodeAnim extends Struct<AINodeAnim> implements NativeResource {
      * <p>The created instance holds a strong reference to the container object.</p>
      */
     public AINodeAnim(ByteBuffer container) {
-        super(memAddress(container), __checkContainer(container, SIZEOF));
+        __checkContainer(container, SIZEOF);
+        super(memAddress(container), container);
     }
 
     @Override
     public int sizeof() { return SIZEOF; }
 
     /** @return a {@link AIString} view of the {@code mNodeName} field. */
-    @NativeType("struct aiString")
-    public AIString mNodeName() { return nmNodeName(address()); }
+    public @NativeType("struct aiString") AIString mNodeName() { return nmNodeName(address()); }
     /** @return the value of the {@code mNumPositionKeys} field. */
-    @NativeType("unsigned int")
-    public int mNumPositionKeys() { return nmNumPositionKeys(address()); }
+    public @NativeType("unsigned int") int mNumPositionKeys() { return nmNumPositionKeys(address()); }
     /** @return a {@link AIVectorKey.Buffer} view of the struct array pointed to by the {@code mPositionKeys} field. */
-    @NativeType("struct aiVectorKey *")
-    public AIVectorKey.@Nullable Buffer mPositionKeys() { return nmPositionKeys(address()); }
+    public @NativeType("struct aiVectorKey *") AIVectorKey.@Nullable Buffer mPositionKeys() { return nmPositionKeys(address()); }
     /** @return the value of the {@code mNumRotationKeys} field. */
-    @NativeType("unsigned int")
-    public int mNumRotationKeys() { return nmNumRotationKeys(address()); }
+    public @NativeType("unsigned int") int mNumRotationKeys() { return nmNumRotationKeys(address()); }
     /** @return a {@link AIQuatKey.Buffer} view of the struct array pointed to by the {@code mRotationKeys} field. */
-    @NativeType("struct aiQuatKey *")
-    public AIQuatKey.@Nullable Buffer mRotationKeys() { return nmRotationKeys(address()); }
+    public @NativeType("struct aiQuatKey *") AIQuatKey.@Nullable Buffer mRotationKeys() { return nmRotationKeys(address()); }
     /** @return the value of the {@code mNumScalingKeys} field. */
-    @NativeType("unsigned int")
-    public int mNumScalingKeys() { return nmNumScalingKeys(address()); }
+    public @NativeType("unsigned int") int mNumScalingKeys() { return nmNumScalingKeys(address()); }
     /** @return a {@link AIVectorKey.Buffer} view of the struct array pointed to by the {@code mScalingKeys} field. */
-    @NativeType("struct aiVectorKey *")
-    public AIVectorKey.@Nullable Buffer mScalingKeys() { return nmScalingKeys(address()); }
+    public @NativeType("struct aiVectorKey *") AIVectorKey.@Nullable Buffer mScalingKeys() { return nmScalingKeys(address()); }
     /** @return the value of the {@code mPreState} field. */
-    @NativeType("aiAnimBehaviour")
-    public int mPreState() { return nmPreState(address()); }
+    public @NativeType("enum aiAnimBehaviour") int mPreState() { return nmPreState(address()); }
     /** @return the value of the {@code mPostState} field. */
-    @NativeType("aiAnimBehaviour")
-    public int mPostState() { return nmPostState(address()); }
+    public @NativeType("enum aiAnimBehaviour") int mPostState() { return nmPostState(address()); }
 
     /** Copies the specified {@link AIString} to the {@code mNodeName} field. */
     public AINodeAnim mNodeName(@NativeType("struct aiString") AIString value) { nmNodeName(address(), value); return this; }
@@ -141,9 +132,9 @@ public class AINodeAnim extends Struct<AINodeAnim> implements NativeResource {
     /** Sets the address of the specified {@link AIVectorKey.Buffer} to the {@code mScalingKeys} field. */
     public AINodeAnim mScalingKeys(@NativeType("struct aiVectorKey *") AIVectorKey.@Nullable Buffer value) { nmScalingKeys(address(), value); return this; }
     /** Sets the specified value to the {@code mPreState} field. */
-    public AINodeAnim mPreState(@NativeType("aiAnimBehaviour") int value) { nmPreState(address(), value); return this; }
+    public AINodeAnim mPreState(@NativeType("enum aiAnimBehaviour") int value) { nmPreState(address(), value); return this; }
     /** Sets the specified value to the {@code mPostState} field. */
-    public AINodeAnim mPostState(@NativeType("aiAnimBehaviour") int value) { nmPostState(address(), value); return this; }
+    public AINodeAnim mPostState(@NativeType("enum aiAnimBehaviour") int value) { nmPostState(address(), value); return this; }
 
     /** Initializes this struct with the specified values. */
     public AINodeAnim set(
@@ -160,7 +151,6 @@ public class AINodeAnim extends Struct<AINodeAnim> implements NativeResource {
         mScalingKeys(mScalingKeys);
         mPreState(mPreState);
         mPostState(mPostState);
-
         return this;
     }
 
@@ -190,7 +180,7 @@ public class AINodeAnim extends Struct<AINodeAnim> implements NativeResource {
 
     /** Returns a new {@code AINodeAnim} instance allocated with {@link BufferUtils}. */
     public static AINodeAnim create() {
-        ByteBuffer container = BufferUtils.createByteBuffer(SIZEOF);
+        var container = BufferUtils.createByteBuffer(SIZEOF);
         return new AINodeAnim(memAddress(container), container);
     }
 
@@ -228,7 +218,7 @@ public class AINodeAnim extends Struct<AINodeAnim> implements NativeResource {
      * @param capacity the buffer capacity
      */
     public static AINodeAnim.Buffer create(int capacity) {
-        ByteBuffer container = __create(capacity, SIZEOF);
+        var container = __create(capacity, SIZEOF);
         return new Buffer(memAddress(container), container, -1, 0, capacity, capacity);
     }
 
@@ -287,23 +277,23 @@ public class AINodeAnim extends Struct<AINodeAnim> implements NativeResource {
 
     // -----------------------------------
 
-    /** Unsafe version of {@link #mNodeName}. */
+    /** Unsafe version of {@link #mNodeName() mNodeName}. */
     public static AIString nmNodeName(long struct) { return AIString.create(struct + AINodeAnim.MNODENAME); }
-    /** Unsafe version of {@link #mNumPositionKeys}. */
+    /** Unsafe version of {@link #mNumPositionKeys() mNumPositionKeys}. */
     public static int nmNumPositionKeys(long struct) { return memGetInt(struct + AINodeAnim.MNUMPOSITIONKEYS); }
-    /** Unsafe version of {@link #mPositionKeys}. */
+    /** Unsafe version of {@link #mPositionKeys() mPositionKeys}. */
     public static AIVectorKey.@Nullable Buffer nmPositionKeys(long struct) { return AIVectorKey.createSafe(memGetAddress(struct + AINodeAnim.MPOSITIONKEYS), nmNumPositionKeys(struct)); }
-    /** Unsafe version of {@link #mNumRotationKeys}. */
+    /** Unsafe version of {@link #mNumRotationKeys() mNumRotationKeys}. */
     public static int nmNumRotationKeys(long struct) { return memGetInt(struct + AINodeAnim.MNUMROTATIONKEYS); }
-    /** Unsafe version of {@link #mRotationKeys}. */
+    /** Unsafe version of {@link #mRotationKeys() mRotationKeys}. */
     public static AIQuatKey.@Nullable Buffer nmRotationKeys(long struct) { return AIQuatKey.createSafe(memGetAddress(struct + AINodeAnim.MROTATIONKEYS), nmNumRotationKeys(struct)); }
-    /** Unsafe version of {@link #mNumScalingKeys}. */
+    /** Unsafe version of {@link #mNumScalingKeys() mNumScalingKeys}. */
     public static int nmNumScalingKeys(long struct) { return memGetInt(struct + AINodeAnim.MNUMSCALINGKEYS); }
-    /** Unsafe version of {@link #mScalingKeys}. */
+    /** Unsafe version of {@link #mScalingKeys() mScalingKeys}. */
     public static AIVectorKey.@Nullable Buffer nmScalingKeys(long struct) { return AIVectorKey.createSafe(memGetAddress(struct + AINodeAnim.MSCALINGKEYS), nmNumScalingKeys(struct)); }
-    /** Unsafe version of {@link #mPreState}. */
+    /** Unsafe version of {@link #mPreState() mPreState}. */
     public static int nmPreState(long struct) { return memGetInt(struct + AINodeAnim.MPRESTATE); }
-    /** Unsafe version of {@link #mPostState}. */
+    /** Unsafe version of {@link #mPostState() mPostState}. */
     public static int nmPostState(long struct) { return memGetInt(struct + AINodeAnim.MPOSTSTATE); }
 
     /** Unsafe version of {@link #mNodeName(AIString) mNodeName}. */
@@ -311,15 +301,24 @@ public class AINodeAnim extends Struct<AINodeAnim> implements NativeResource {
     /** Sets the specified value to the {@code mNumPositionKeys} field of the specified {@code struct}. */
     public static void nmNumPositionKeys(long struct, int value) { memPutInt(struct + AINodeAnim.MNUMPOSITIONKEYS, value); }
     /** Unsafe version of {@link #mPositionKeys(AIVectorKey.Buffer) mPositionKeys}. */
-    public static void nmPositionKeys(long struct, AIVectorKey.@Nullable Buffer value) { memPutAddress(struct + AINodeAnim.MPOSITIONKEYS, memAddressSafe(value)); nmNumPositionKeys(struct, value == null ? 0 : value.remaining()); }
+    public static void nmPositionKeys(long struct, AIVectorKey.@Nullable Buffer value) {
+        memPutAddress(struct + AINodeAnim.MPOSITIONKEYS, memAddressSafe(value));
+        nmNumPositionKeys(struct, value == null ? 0 : value.remaining());
+    }
     /** Sets the specified value to the {@code mNumRotationKeys} field of the specified {@code struct}. */
     public static void nmNumRotationKeys(long struct, int value) { memPutInt(struct + AINodeAnim.MNUMROTATIONKEYS, value); }
     /** Unsafe version of {@link #mRotationKeys(AIQuatKey.Buffer) mRotationKeys}. */
-    public static void nmRotationKeys(long struct, AIQuatKey.@Nullable Buffer value) { memPutAddress(struct + AINodeAnim.MROTATIONKEYS, memAddressSafe(value)); nmNumRotationKeys(struct, value == null ? 0 : value.remaining()); }
+    public static void nmRotationKeys(long struct, AIQuatKey.@Nullable Buffer value) {
+        memPutAddress(struct + AINodeAnim.MROTATIONKEYS, memAddressSafe(value));
+        nmNumRotationKeys(struct, value == null ? 0 : value.remaining());
+    }
     /** Sets the specified value to the {@code mNumScalingKeys} field of the specified {@code struct}. */
     public static void nmNumScalingKeys(long struct, int value) { memPutInt(struct + AINodeAnim.MNUMSCALINGKEYS, value); }
     /** Unsafe version of {@link #mScalingKeys(AIVectorKey.Buffer) mScalingKeys}. */
-    public static void nmScalingKeys(long struct, AIVectorKey.@Nullable Buffer value) { memPutAddress(struct + AINodeAnim.MSCALINGKEYS, memAddressSafe(value)); nmNumScalingKeys(struct, value == null ? 0 : value.remaining()); }
+    public static void nmScalingKeys(long struct, AIVectorKey.@Nullable Buffer value) {
+        memPutAddress(struct + AINodeAnim.MSCALINGKEYS, memAddressSafe(value));
+        nmNumScalingKeys(struct, value == null ? 0 : value.remaining());
+    }
     /** Unsafe version of {@link #mPreState(int) mPreState}. */
     public static void nmPreState(long struct, int value) { memPutInt(struct + AINodeAnim.MPRESTATE, value); }
     /** Unsafe version of {@link #mPostState(int) mPostState}. */
@@ -386,32 +385,23 @@ public class AINodeAnim extends Struct<AINodeAnim> implements NativeResource {
         }
 
         /** @return a {@link AIString} view of the {@code mNodeName} field. */
-        @NativeType("struct aiString")
-        public AIString mNodeName() { return AINodeAnim.nmNodeName(address()); }
+        public @NativeType("struct aiString") AIString mNodeName() { return AINodeAnim.nmNodeName(address()); }
         /** @return the value of the {@code mNumPositionKeys} field. */
-        @NativeType("unsigned int")
-        public int mNumPositionKeys() { return AINodeAnim.nmNumPositionKeys(address()); }
+        public @NativeType("unsigned int") int mNumPositionKeys() { return AINodeAnim.nmNumPositionKeys(address()); }
         /** @return a {@link AIVectorKey.Buffer} view of the struct array pointed to by the {@code mPositionKeys} field. */
-        @NativeType("struct aiVectorKey *")
-        public AIVectorKey.@Nullable Buffer mPositionKeys() { return AINodeAnim.nmPositionKeys(address()); }
+        public @NativeType("struct aiVectorKey *") AIVectorKey.@Nullable Buffer mPositionKeys() { return AINodeAnim.nmPositionKeys(address()); }
         /** @return the value of the {@code mNumRotationKeys} field. */
-        @NativeType("unsigned int")
-        public int mNumRotationKeys() { return AINodeAnim.nmNumRotationKeys(address()); }
+        public @NativeType("unsigned int") int mNumRotationKeys() { return AINodeAnim.nmNumRotationKeys(address()); }
         /** @return a {@link AIQuatKey.Buffer} view of the struct array pointed to by the {@code mRotationKeys} field. */
-        @NativeType("struct aiQuatKey *")
-        public AIQuatKey.@Nullable Buffer mRotationKeys() { return AINodeAnim.nmRotationKeys(address()); }
+        public @NativeType("struct aiQuatKey *") AIQuatKey.@Nullable Buffer mRotationKeys() { return AINodeAnim.nmRotationKeys(address()); }
         /** @return the value of the {@code mNumScalingKeys} field. */
-        @NativeType("unsigned int")
-        public int mNumScalingKeys() { return AINodeAnim.nmNumScalingKeys(address()); }
+        public @NativeType("unsigned int") int mNumScalingKeys() { return AINodeAnim.nmNumScalingKeys(address()); }
         /** @return a {@link AIVectorKey.Buffer} view of the struct array pointed to by the {@code mScalingKeys} field. */
-        @NativeType("struct aiVectorKey *")
-        public AIVectorKey.@Nullable Buffer mScalingKeys() { return AINodeAnim.nmScalingKeys(address()); }
+        public @NativeType("struct aiVectorKey *") AIVectorKey.@Nullable Buffer mScalingKeys() { return AINodeAnim.nmScalingKeys(address()); }
         /** @return the value of the {@code mPreState} field. */
-        @NativeType("aiAnimBehaviour")
-        public int mPreState() { return AINodeAnim.nmPreState(address()); }
+        public @NativeType("enum aiAnimBehaviour") int mPreState() { return AINodeAnim.nmPreState(address()); }
         /** @return the value of the {@code mPostState} field. */
-        @NativeType("aiAnimBehaviour")
-        public int mPostState() { return AINodeAnim.nmPostState(address()); }
+        public @NativeType("enum aiAnimBehaviour") int mPostState() { return AINodeAnim.nmPostState(address()); }
 
         /** Copies the specified {@link AIString} to the {@code mNodeName} field. */
         public AINodeAnim.Buffer mNodeName(@NativeType("struct aiString") AIString value) { AINodeAnim.nmNodeName(address(), value); return this; }
@@ -424,9 +414,9 @@ public class AINodeAnim extends Struct<AINodeAnim> implements NativeResource {
         /** Sets the address of the specified {@link AIVectorKey.Buffer} to the {@code mScalingKeys} field. */
         public AINodeAnim.Buffer mScalingKeys(@NativeType("struct aiVectorKey *") AIVectorKey.@Nullable Buffer value) { AINodeAnim.nmScalingKeys(address(), value); return this; }
         /** Sets the specified value to the {@code mPreState} field. */
-        public AINodeAnim.Buffer mPreState(@NativeType("aiAnimBehaviour") int value) { AINodeAnim.nmPreState(address(), value); return this; }
+        public AINodeAnim.Buffer mPreState(@NativeType("enum aiAnimBehaviour") int value) { AINodeAnim.nmPreState(address(), value); return this; }
         /** Sets the specified value to the {@code mPostState} field. */
-        public AINodeAnim.Buffer mPostState(@NativeType("aiAnimBehaviour") int value) { AINodeAnim.nmPostState(address(), value); return this; }
+        public AINodeAnim.Buffer mPostState(@NativeType("enum aiAnimBehaviour") int value) { AINodeAnim.nmPostState(address(), value); return this; }
 
     }
 

@@ -7,13 +7,23 @@ package org.lwjgl.vulkan;
 
 import org.jspecify.annotations.*;
 
-import org.lwjgl.system.*;
+import java.lang.foreign.*;
 
-import static org.lwjgl.system.Checks.*;
-import static org.lwjgl.system.JNI.*;
+import org.lwjgl.system.*;
+import org.lwjgl.system.ffm.*;
+
 import static org.lwjgl.system.MemoryUtil.*;
+import static org.lwjgl.system.ffm.FFM.*;
 
 public class EXTPipelineProperties {
+
+    public static final Binding $ = ffmGenerate(Binding.class, VK.LIBRARY_CONFIG);
+
+    @FFMFunctionAddress
+    @FFMPrefix("vk")
+    public interface Binding {
+        int GetPipelinePropertiesEXT(MemorySegment __functionAddress, @FFMPointer long device, @FFMPointer long pPipelineInfo, @FFMNullable @FFMPointer long pPipelineProperties);
+    }
 
     public static final int VK_EXT_PIPELINE_PROPERTIES_SPEC_VERSION = 1;
 
@@ -32,16 +42,12 @@ public class EXTPipelineProperties {
 
     /** {@code VkResult vkGetPipelinePropertiesEXT(VkDevice device, VkPipelineInfoKHR const * pPipelineInfo, VkBaseOutStructure * pPipelineProperties)} */
     public static int nvkGetPipelinePropertiesEXT(VkDevice device, long pPipelineInfo, long pPipelineProperties) {
-        long __functionAddress = device.getCapabilities().vkGetPipelinePropertiesEXT;
-        if (CHECKS) {
-            check(__functionAddress);
-        }
-        return callPPPI(device.address(), pPipelineInfo, pPipelineProperties, __functionAddress);
+        var __functionAddress = device.capabilities().vkGetPipelinePropertiesEXT;
+        return $.GetPipelinePropertiesEXT(__functionAddress, device.address(), pPipelineInfo, pPipelineProperties);
     }
 
     /** {@code VkResult vkGetPipelinePropertiesEXT(VkDevice device, VkPipelineInfoKHR const * pPipelineInfo, VkBaseOutStructure * pPipelineProperties)} */
-    @NativeType("VkResult")
-    public static int vkGetPipelinePropertiesEXT(VkDevice device, @NativeType("VkPipelineInfoKHR const *") VkPipelineInfoKHR pPipelineInfo, @NativeType("VkBaseOutStructure *") @Nullable VkBaseOutStructure pPipelineProperties) {
+    public static @NativeType("VkResult") int vkGetPipelinePropertiesEXT(VkDevice device, @NativeType("VkPipelineInfoKHR const *") VkPipelineInfoKHR pPipelineInfo, @Nullable @NativeType("VkBaseOutStructure *") VkBaseOutStructure pPipelineProperties) {
         return nvkGetPipelinePropertiesEXT(device, pPipelineInfo.address(), memAddressSafe(pPipelineProperties));
     }
 

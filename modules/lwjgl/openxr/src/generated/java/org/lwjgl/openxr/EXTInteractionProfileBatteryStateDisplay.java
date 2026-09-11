@@ -13,11 +13,11 @@ public final class EXTInteractionProfileBatteryStateDisplay {
 
     public static final int XR_TYPE_BATTERY_STATE_DISPLAY_EXT = 1000836000;
 
-    public static final int
-        XR_BATTERY_STATE_DISPLAY_STATE_VALID_BIT_EXT      = 0x1,
-        XR_BATTERY_STATE_DISPLAY_STATE_CHARGING_BIT_EXT   = 0x2,
-        XR_BATTERY_STATE_DISPLAY_STATE_PLUGGED_IN_BIT_EXT = 0x4,
-        XR_BATTERY_STATE_DISPLAY_STATE_NO_BATTERY_BIT_EXT = 0x8;
+    public static final long
+        XR_BATTERY_STATE_DISPLAY_STATE_VALID_BIT_EXT      = 0x1L,
+        XR_BATTERY_STATE_DISPLAY_STATE_CHARGING_BIT_EXT   = 0x2L,
+        XR_BATTERY_STATE_DISPLAY_STATE_PLUGGED_IN_BIT_EXT = 0x4L,
+        XR_BATTERY_STATE_DISPLAY_STATE_NO_BATTERY_BIT_EXT = 0x8L;
 
     private EXTInteractionProfileBatteryStateDisplay() {}
 

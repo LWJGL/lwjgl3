@@ -14,7 +14,6 @@ import org.lwjgl.system.*;
 
 import static org.lwjgl.system.Checks.*;
 import static org.lwjgl.system.MemoryUtil.*;
-import static org.lwjgl.system.MemoryStack.*;
 
 /**
  * <pre>{@code
@@ -41,7 +40,7 @@ public class XrCreateCameraDeviceCompletionBD extends Struct<XrCreateCameraDevic
         DEVICE;
 
     static {
-        Layout layout = __struct(
+        var layout = __struct(
             __member(4),
             __member(POINTER_SIZE),
             __member(4),
@@ -73,24 +72,21 @@ public class XrCreateCameraDeviceCompletionBD extends Struct<XrCreateCameraDevic
      * <p>The created instance holds a strong reference to the container object.</p>
      */
     public XrCreateCameraDeviceCompletionBD(ByteBuffer container) {
-        super(memAddress(container), __checkContainer(container, SIZEOF));
+        __checkContainer(container, SIZEOF);
+        super(memAddress(container), container);
     }
 
     @Override
     public int sizeof() { return SIZEOF; }
 
     /** @return the value of the {@code type} field. */
-    @NativeType("XrStructureType")
-    public int type() { return ntype(address()); }
+    public @NativeType("XrStructureType") int type() { return ntype(address()); }
     /** @return the value of the {@code next} field. */
-    @NativeType("void *")
-    public long next() { return nnext(address()); }
+    public @NativeType("void *") long next() { return nnext(address()); }
     /** @return the value of the {@code futureResult} field. */
-    @NativeType("XrResult")
-    public int futureResult() { return nfutureResult(address()); }
+    public @NativeType("XrResult") int futureResult() { return nfutureResult(address()); }
     /** @return the value of the {@code device} field. */
-    @NativeType("XrCameraDeviceBD")
-    public long device() { return ndevice(address()); }
+    public @NativeType("XrCameraDeviceBD") long device() { return ndevice(address()); }
 
     /** Sets the specified value to the {@code type} field. */
     public XrCreateCameraDeviceCompletionBD type(@NativeType("XrStructureType") int value) { ntype(address(), value); return this; }
@@ -114,7 +110,6 @@ public class XrCreateCameraDeviceCompletionBD extends Struct<XrCreateCameraDevic
         next(next);
         futureResult(futureResult);
         device(device);
-
         return this;
     }
 
@@ -144,7 +139,7 @@ public class XrCreateCameraDeviceCompletionBD extends Struct<XrCreateCameraDevic
 
     /** Returns a new {@code XrCreateCameraDeviceCompletionBD} instance allocated with {@link BufferUtils}. */
     public static XrCreateCameraDeviceCompletionBD create() {
-        ByteBuffer container = BufferUtils.createByteBuffer(SIZEOF);
+        var container = BufferUtils.createByteBuffer(SIZEOF);
         return new XrCreateCameraDeviceCompletionBD(memAddress(container), container);
     }
 
@@ -187,7 +182,7 @@ public class XrCreateCameraDeviceCompletionBD extends Struct<XrCreateCameraDevic
      * @param capacity the buffer capacity
      */
     public static XrCreateCameraDeviceCompletionBD.Buffer create(int capacity) {
-        ByteBuffer container = __create(capacity, SIZEOF);
+        var container = __create(capacity, SIZEOF);
         return new Buffer(memAddress(container), container, -1, 0, capacity, capacity);
     }
 
@@ -251,13 +246,13 @@ public class XrCreateCameraDeviceCompletionBD extends Struct<XrCreateCameraDevic
 
     // -----------------------------------
 
-    /** Unsafe version of {@link #type}. */
+    /** Unsafe version of {@link #type() type}. */
     public static int ntype(long struct) { return memGetInt(struct + XrCreateCameraDeviceCompletionBD.TYPE); }
-    /** Unsafe version of {@link #next}. */
+    /** Unsafe version of {@link #next() next}. */
     public static long nnext(long struct) { return memGetAddress(struct + XrCreateCameraDeviceCompletionBD.NEXT); }
-    /** Unsafe version of {@link #futureResult}. */
+    /** Unsafe version of {@link #futureResult() futureResult}. */
     public static int nfutureResult(long struct) { return memGetInt(struct + XrCreateCameraDeviceCompletionBD.FUTURERESULT); }
-    /** Unsafe version of {@link #device}. */
+    /** Unsafe version of {@link #device() device}. */
     public static long ndevice(long struct) { return memGetAddress(struct + XrCreateCameraDeviceCompletionBD.DEVICE); }
 
     /** Unsafe version of {@link #type(int) type}. */
@@ -322,17 +317,13 @@ public class XrCreateCameraDeviceCompletionBD extends Struct<XrCreateCameraDevic
         }
 
         /** @return the value of the {@code type} field. */
-        @NativeType("XrStructureType")
-        public int type() { return XrCreateCameraDeviceCompletionBD.ntype(address()); }
+        public @NativeType("XrStructureType") int type() { return XrCreateCameraDeviceCompletionBD.ntype(address()); }
         /** @return the value of the {@code next} field. */
-        @NativeType("void *")
-        public long next() { return XrCreateCameraDeviceCompletionBD.nnext(address()); }
+        public @NativeType("void *") long next() { return XrCreateCameraDeviceCompletionBD.nnext(address()); }
         /** @return the value of the {@code futureResult} field. */
-        @NativeType("XrResult")
-        public int futureResult() { return XrCreateCameraDeviceCompletionBD.nfutureResult(address()); }
+        public @NativeType("XrResult") int futureResult() { return XrCreateCameraDeviceCompletionBD.nfutureResult(address()); }
         /** @return the value of the {@code device} field. */
-        @NativeType("XrCameraDeviceBD")
-        public long device() { return XrCreateCameraDeviceCompletionBD.ndevice(address()); }
+        public @NativeType("XrCameraDeviceBD") long device() { return XrCreateCameraDeviceCompletionBD.ndevice(address()); }
 
         /** Sets the specified value to the {@code type} field. */
         public XrCreateCameraDeviceCompletionBD.Buffer type(@NativeType("XrStructureType") int value) { XrCreateCameraDeviceCompletionBD.ntype(address(), value); return this; }

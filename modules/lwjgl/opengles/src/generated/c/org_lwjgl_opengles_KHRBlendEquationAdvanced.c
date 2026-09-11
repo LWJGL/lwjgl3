@@ -6,7 +6,7 @@
 #include "common_tools.h"
 #include "opengles.h"
 
-typedef void (APIENTRY *glBlendBarrierKHRPROC) (void);
+typedef void (*glBlendBarrierKHRPROC) (void);
 
 EXTERN_C_ENTER
 

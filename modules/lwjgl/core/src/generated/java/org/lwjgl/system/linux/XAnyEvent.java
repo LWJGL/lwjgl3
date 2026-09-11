@@ -14,7 +14,6 @@ import org.lwjgl.system.*;
 
 import static org.lwjgl.system.Checks.*;
 import static org.lwjgl.system.MemoryUtil.*;
-import static org.lwjgl.system.MemoryStack.*;
 
 /**
  * <pre>{@code
@@ -43,7 +42,7 @@ public class XAnyEvent extends Struct<XAnyEvent> implements NativeResource {
         WINDOW;
 
     static {
-        Layout layout = __struct(
+        var layout = __struct(
             __member(4),
             __member(CLONG_SIZE),
             __member(4),
@@ -77,7 +76,8 @@ public class XAnyEvent extends Struct<XAnyEvent> implements NativeResource {
      * <p>The created instance holds a strong reference to the container object.</p>
      */
     public XAnyEvent(ByteBuffer container) {
-        super(memAddress(container), __checkContainer(container, SIZEOF));
+        __checkContainer(container, SIZEOF);
+        super(memAddress(container), container);
     }
 
     @Override
@@ -86,17 +86,13 @@ public class XAnyEvent extends Struct<XAnyEvent> implements NativeResource {
     /** @return the value of the {@code type} field. */
     public int type() { return ntype(address()); }
     /** @return the value of the {@code serial} field. */
-    @NativeType("unsigned long")
-    public long serial() { return nserial(address()); }
+    public @NativeType("unsigned long") long serial() { return nserial(address()); }
     /** @return the value of the {@code send_event} field. */
-    @NativeType("Bool")
-    public boolean send_event() { return nsend_event(address()) != 0; }
+    public @NativeType("Bool") boolean send_event() { return nsend_event(address()) != 0; }
     /** @return the value of the {@code display} field. */
-    @NativeType("Display *")
-    public long display() { return ndisplay(address()); }
+    public @NativeType("Display *") long display() { return ndisplay(address()); }
     /** @return the value of the {@code window} field. */
-    @NativeType("Window")
-    public long window() { return nwindow(address()); }
+    public @NativeType("Window") long window() { return nwindow(address()); }
 
     /** Sets the specified value to the {@code type} field. */
     public XAnyEvent type(int value) { ntype(address(), value); return this; }
@@ -122,7 +118,6 @@ public class XAnyEvent extends Struct<XAnyEvent> implements NativeResource {
         send_event(send_event);
         display(display);
         window(window);
-
         return this;
     }
 
@@ -152,7 +147,7 @@ public class XAnyEvent extends Struct<XAnyEvent> implements NativeResource {
 
     /** Returns a new {@code XAnyEvent} instance allocated with {@link BufferUtils}. */
     public static XAnyEvent create() {
-        ByteBuffer container = BufferUtils.createByteBuffer(SIZEOF);
+        var container = BufferUtils.createByteBuffer(SIZEOF);
         return new XAnyEvent(memAddress(container), container);
     }
 
@@ -190,7 +185,7 @@ public class XAnyEvent extends Struct<XAnyEvent> implements NativeResource {
      * @param capacity the buffer capacity
      */
     public static XAnyEvent.Buffer create(int capacity) {
-        ByteBuffer container = __create(capacity, SIZEOF);
+        var container = __create(capacity, SIZEOF);
         return new Buffer(memAddress(container), container, -1, 0, capacity, capacity);
     }
 
@@ -249,16 +244,16 @@ public class XAnyEvent extends Struct<XAnyEvent> implements NativeResource {
 
     // -----------------------------------
 
-    /** Unsafe version of {@link #type}. */
+    /** Unsafe version of {@link #type() type}. */
     public static int ntype(long struct) { return memGetInt(struct + XAnyEvent.TYPE); }
-    /** Unsafe version of {@link #serial}. */
-    public static long nserial(long struct) { return memGetCLong(struct + XAnyEvent.SERIAL); }
-    /** Unsafe version of {@link #send_event}. */
+    /** Unsafe version of {@link #serial() serial}. */
+    public static long nserial(long struct) { return memGetCULong(struct + XAnyEvent.SERIAL); }
+    /** Unsafe version of {@link #send_event() send_event}. */
     public static int nsend_event(long struct) { return memGetInt(struct + XAnyEvent.SEND_EVENT); }
-    /** Unsafe version of {@link #display}. */
+    /** Unsafe version of {@link #display() display}. */
     public static long ndisplay(long struct) { return memGetAddress(struct + XAnyEvent.DISPLAY); }
-    /** Unsafe version of {@link #window}. */
-    public static long nwindow(long struct) { return memGetCLong(struct + XAnyEvent.WINDOW); }
+    /** Unsafe version of {@link #window() window}. */
+    public static long nwindow(long struct) { return memGetCULong(struct + XAnyEvent.WINDOW); }
 
     /** Unsafe version of {@link #type(int) type}. */
     public static void ntype(long struct, int value) { memPutInt(struct + XAnyEvent.TYPE, value); }
@@ -326,17 +321,13 @@ public class XAnyEvent extends Struct<XAnyEvent> implements NativeResource {
         /** @return the value of the {@code type} field. */
         public int type() { return XAnyEvent.ntype(address()); }
         /** @return the value of the {@code serial} field. */
-        @NativeType("unsigned long")
-        public long serial() { return XAnyEvent.nserial(address()); }
+        public @NativeType("unsigned long") long serial() { return XAnyEvent.nserial(address()); }
         /** @return the value of the {@code send_event} field. */
-        @NativeType("Bool")
-        public boolean send_event() { return XAnyEvent.nsend_event(address()) != 0; }
+        public @NativeType("Bool") boolean send_event() { return XAnyEvent.nsend_event(address()) != 0; }
         /** @return the value of the {@code display} field. */
-        @NativeType("Display *")
-        public long display() { return XAnyEvent.ndisplay(address()); }
+        public @NativeType("Display *") long display() { return XAnyEvent.ndisplay(address()); }
         /** @return the value of the {@code window} field. */
-        @NativeType("Window")
-        public long window() { return XAnyEvent.nwindow(address()); }
+        public @NativeType("Window") long window() { return XAnyEvent.nwindow(address()); }
 
         /** Sets the specified value to the {@code type} field. */
         public XAnyEvent.Buffer type(int value) { XAnyEvent.ntype(address(), value); return this; }

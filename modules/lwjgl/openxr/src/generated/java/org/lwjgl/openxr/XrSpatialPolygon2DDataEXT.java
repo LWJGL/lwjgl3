@@ -13,7 +13,6 @@ import org.lwjgl.*;
 import org.lwjgl.system.*;
 
 import static org.lwjgl.system.MemoryUtil.*;
-import static org.lwjgl.system.MemoryStack.*;
 
 /**
  * <pre><code>
@@ -39,7 +38,7 @@ public class XrSpatialPolygon2DDataEXT extends Struct<XrSpatialPolygon2DDataEXT>
         XrPosef.createSafe(NULL);
         XrSpatialBufferEXT.createSafe(NULL);
 
-        Layout layout = __struct(
+        var layout = __struct(
             __member(XrPosef.SIZEOF, XrPosef.ALIGNOF),
             __member(XrSpatialBufferEXT.SIZEOF, XrSpatialBufferEXT.ALIGNOF)
         );
@@ -67,7 +66,8 @@ public class XrSpatialPolygon2DDataEXT extends Struct<XrSpatialPolygon2DDataEXT>
      * <p>The created instance holds a strong reference to the container object.</p>
      */
     public XrSpatialPolygon2DDataEXT(ByteBuffer container) {
-        super(memAddress(container), __checkContainer(container, SIZEOF));
+        __checkContainer(container, SIZEOF);
+        super(memAddress(container), container);
     }
 
     @Override
@@ -94,7 +94,6 @@ public class XrSpatialPolygon2DDataEXT extends Struct<XrSpatialPolygon2DDataEXT>
     ) {
         origin(origin);
         vertexBuffer(vertexBuffer);
-
         return this;
     }
 
@@ -124,7 +123,7 @@ public class XrSpatialPolygon2DDataEXT extends Struct<XrSpatialPolygon2DDataEXT>
 
     /** Returns a new {@code XrSpatialPolygon2DDataEXT} instance allocated with {@link BufferUtils}. */
     public static XrSpatialPolygon2DDataEXT create() {
-        ByteBuffer container = BufferUtils.createByteBuffer(SIZEOF);
+        var container = BufferUtils.createByteBuffer(SIZEOF);
         return new XrSpatialPolygon2DDataEXT(memAddress(container), container);
     }
 
@@ -162,7 +161,7 @@ public class XrSpatialPolygon2DDataEXT extends Struct<XrSpatialPolygon2DDataEXT>
      * @param capacity the buffer capacity
      */
     public static XrSpatialPolygon2DDataEXT.Buffer create(int capacity) {
-        ByteBuffer container = __create(capacity, SIZEOF);
+        var container = __create(capacity, SIZEOF);
         return new Buffer(memAddress(container), container, -1, 0, capacity, capacity);
     }
 
@@ -221,9 +220,9 @@ public class XrSpatialPolygon2DDataEXT extends Struct<XrSpatialPolygon2DDataEXT>
 
     // -----------------------------------
 
-    /** Unsafe version of {@link #origin}. */
+    /** Unsafe version of {@link #origin() origin}. */
     public static XrPosef norigin(long struct) { return XrPosef.create(struct + XrSpatialPolygon2DDataEXT.ORIGIN); }
-    /** Unsafe version of {@link #vertexBuffer}. */
+    /** Unsafe version of {@link #vertexBuffer() vertexBuffer}. */
     public static XrSpatialBufferEXT nvertexBuffer(long struct) { return XrSpatialBufferEXT.create(struct + XrSpatialPolygon2DDataEXT.VERTEXBUFFER); }
 
     /** Unsafe version of {@link #origin(XrPosef) origin}. */

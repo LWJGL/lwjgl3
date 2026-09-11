@@ -7,18 +7,59 @@ package org.lwjgl.util.renderdoc;
 
 import org.jspecify.annotations.*;
 
+import java.lang.foreign.*;
+import java.lang.invoke.*;
 import java.nio.*;
 
 import org.lwjgl.*;
-
 import org.lwjgl.system.*;
+import org.lwjgl.system.ffm.*;
 
 import static org.lwjgl.system.Checks.*;
-import static org.lwjgl.system.JNI.*;
 import static org.lwjgl.system.MemoryStack.*;
 import static org.lwjgl.system.MemoryUtil.*;
+import static org.lwjgl.system.ffm.FFM.*;
 
 public class RenderDoc {
+
+    static final FFMConfig LIBRARY_CONFIG = ffmConfigBuilder(MethodHandles.lookup()).build();
+
+    public static final Binding $ = ffmGenerate(Binding.class, LIBRARY_CONFIG);
+
+    @FFMFunctionAddress
+    @FFMPrefix("RENDERDOC_")
+    public interface Binding {
+        @FFMBooleanInt boolean GetAPI(MemorySegment __functionAddress, @FFMUnsigned int version, @FFMPointer long outPointers);
+        @FFMBooleanInt boolean SetCaptureOptionU32(MemorySegment __functionAddress, @FFMUnsigned int option, @FFMUnsigned int value);
+        @FFMBooleanInt boolean SetCaptureOptionF32(MemorySegment __functionAddress, @FFMUnsigned int option, float value);
+        int GetCaptureOptionU32(MemorySegment __functionAddress, @FFMUnsigned int option);
+        float GetCaptureOptionF32(MemorySegment __functionAddress, @FFMUnsigned int option);
+        void SetFocusToggleKeys(MemorySegment __functionAddress, @FFMNullable @FFMPointer long keys, int num);
+        void SetCaptureKeys(MemorySegment __functionAddress, @FFMNullable @FFMPointer long keys, int num);
+        int GetOverlayBits(MemorySegment __functionAddress);
+        void MaskOverlayBits(MemorySegment __functionAddress, @FFMUnsigned int and, @FFMUnsigned int or);
+        void RemoveHooks(MemorySegment __functionAddress);
+        void UnloadCrashHandler(MemorySegment __functionAddress);
+        void SetCaptureFilePathTemplate(MemorySegment __functionAddress, @FFMPointer long filetemplate);
+        @FFMPointer long GetCaptureFilePathTemplate(MemorySegment __functionAddress);
+        int GetNumCaptures(MemorySegment __functionAddress);
+        @FFMBooleanInt boolean GetCapture(MemorySegment __functionAddress, @FFMUnsigned int index, @FFMNullable @FFMPointer long filename, @FFMNullable @FFMPointer long pathlength, @FFMNullable @FFMPointer long timestamp);
+        void SetCaptureFileComments(MemorySegment __functionAddress, @FFMNullable @FFMPointer long file, @FFMPointer long comments);
+        @FFMBooleanInt boolean IsTargetControlConnected(MemorySegment __functionAddress);
+        int LaunchReplayUI(MemorySegment __functionAddress, @FFMUnsigned int connectTargetControl, @FFMNullable @FFMPointer long cmdline);
+        void GetAPIVersion(MemorySegment __functionAddress, @FFMNullable @FFMPointer long major, @FFMNullable @FFMPointer long minor, @FFMNullable @FFMPointer long patch);
+        @FFMBooleanInt boolean ShowReplayUI(MemorySegment __functionAddress);
+        void SetActiveWindow(MemorySegment __functionAddress, @FFMPointer long device, @FFMPointer long wndHandle);
+        void TriggerCapture(MemorySegment __functionAddress);
+        void TriggerMultiFrameCapture(MemorySegment __functionAddress, @FFMUnsigned int numFrames);
+        void StartFrameCapture(MemorySegment __functionAddress, @FFMNullable @FFMPointer long device, @FFMNullable @FFMPointer long wndHandle);
+        @FFMBooleanInt boolean IsFrameCapturing(MemorySegment __functionAddress);
+        @FFMBooleanInt boolean EndFrameCapture(MemorySegment __functionAddress, @FFMNullable @FFMPointer long device, @FFMNullable @FFMPointer long wndHandle);
+        @FFMBooleanInt boolean DiscardFrameCapture(MemorySegment __functionAddress, @FFMPointer long device, @FFMPointer long wndHandle);
+        void SetCaptureTitle(MemorySegment __functionAddress, @FFMPointer long title);
+        int SetObjectAnnotation(MemorySegment __functionAddress, @FFMPointer long device, @FFMPointer long object, @FFMPointer long key, @FFMUnsigned int valueType, @FFMUnsigned int valueVectorWidth, @FFMNullable @FFMPointer long value);
+        int SetCommandAnnotation(MemorySegment __functionAddress, @FFMPointer long device, @FFMPointer long queueOrCommandBuffer, @FFMPointer long key, @FFMUnsigned int valueType, @FFMUnsigned int valueVectorWidth, @FFMNullable @FFMPointer long value);
+    }
 
     public static final int
         eRENDERDOC_API_Version_1_0_0 = 10000,
@@ -150,78 +191,56 @@ public class RenderDoc {
 
     /** {@code int RENDERDOC_GetAPI(RENDERDOC_Version version, void ** outPointers, void * __functionAddress)} */
     private static int nRENDERDOC_GetAPI(int version, long outPointers, long __functionAddress) {
-        if (CHECKS) {
-            check(__functionAddress);
-        }
-        return invokePI(version, outPointers, __functionAddress);
+        return $.GetAPI(MemorySegment.ofAddress(__functionAddress), version, outPointers) ? 1 : 0;
     }
 
     /** {@code int RENDERDOC_GetAPI(RENDERDOC_Version version, void ** outPointers, void * __functionAddress)} */
-    @NativeType("int")
-    private static boolean RENDERDOC_GetAPI(@NativeType("RENDERDOC_Version") int version, @NativeType("void **") PointerBuffer outPointers, @NativeType("void *") long __functionAddress) {
+    private static @NativeType("int") boolean RENDERDOC_GetAPI(@NativeType("RENDERDOC_Version") int version, @NativeType("void **") PointerBuffer outPointers, @NativeType("void *") long __functionAddress) {
         return nRENDERDOC_GetAPI(version, memAddress(outPointers), __functionAddress) != 0;
     }
 
     // --- [ RENDERDOC_SetCaptureOptionU32 ] ---
 
     /** {@code int RENDERDOC_SetCaptureOptionU32(RENDERDOC_CaptureOption option, uint32_t value)} */
-    @NativeType("int")
-    public static boolean RENDERDOC_SetCaptureOptionU32(@NativeType("RENDERDOC_CaptureOption") int option, @NativeType("uint32_t") int value) {
-        long __functionAddress = RENDERDOC.SetCaptureOptionU32();
-        if (CHECKS) {
-            check(__functionAddress);
-        }
-        return invokeI(option, value, __functionAddress) != 0;
+    public static @NativeType("int") boolean RENDERDOC_SetCaptureOptionU32(@NativeType("RENDERDOC_CaptureOption") int option, @NativeType("uint32_t") int value) {
+        var __functionAddress = MemorySegment.ofAddress(RENDERDOC.SetCaptureOptionU32());
+        return $.SetCaptureOptionU32(__functionAddress, option, value);
     }
 
     // --- [ RENDERDOC_SetCaptureOptionF32 ] ---
 
     /** {@code int RENDERDOC_SetCaptureOptionF32(RENDERDOC_CaptureOption option, float value)} */
-    @NativeType("int")
-    public static boolean RENDERDOC_SetCaptureOptionF32(@NativeType("RENDERDOC_CaptureOption") int option, float value) {
-        long __functionAddress = RENDERDOC.SetCaptureOptionF32();
-        if (CHECKS) {
-            check(__functionAddress);
-        }
-        return invokeI(option, value, __functionAddress) != 0;
+    public static @NativeType("int") boolean RENDERDOC_SetCaptureOptionF32(@NativeType("RENDERDOC_CaptureOption") int option, float value) {
+        var __functionAddress = MemorySegment.ofAddress(RENDERDOC.SetCaptureOptionF32());
+        return $.SetCaptureOptionF32(__functionAddress, option, value);
     }
 
     // --- [ RENDERDOC_GetCaptureOptionU32 ] ---
 
     /** {@code uint32_t RENDERDOC_GetCaptureOptionU32(RENDERDOC_CaptureOption option)} */
-    @NativeType("uint32_t")
-    public static int RENDERDOC_GetCaptureOptionU32(@NativeType("RENDERDOC_CaptureOption") int option) {
-        long __functionAddress = RENDERDOC.GetCaptureOptionU32();
-        if (CHECKS) {
-            check(__functionAddress);
-        }
-        return invokeI(option, __functionAddress);
+    public static @NativeType("uint32_t") int RENDERDOC_GetCaptureOptionU32(@NativeType("RENDERDOC_CaptureOption") int option) {
+        var __functionAddress = MemorySegment.ofAddress(RENDERDOC.GetCaptureOptionU32());
+        return $.GetCaptureOptionU32(__functionAddress, option);
     }
 
     // --- [ RENDERDOC_GetCaptureOptionF32 ] ---
 
     /** {@code float RENDERDOC_GetCaptureOptionF32(RENDERDOC_CaptureOption option)} */
     public static float RENDERDOC_GetCaptureOptionF32(@NativeType("RENDERDOC_CaptureOption") int option) {
-        long __functionAddress = RENDERDOC.GetCaptureOptionF32();
-        if (CHECKS) {
-            check(__functionAddress);
-        }
-        return invokeF(option, __functionAddress);
+        var __functionAddress = MemorySegment.ofAddress(RENDERDOC.GetCaptureOptionF32());
+        return $.GetCaptureOptionF32(__functionAddress, option);
     }
 
     // --- [ RENDERDOC_SetFocusToggleKeys ] ---
 
     /** {@code void RENDERDOC_SetFocusToggleKeys(RENDERDOC_InputButton * keys, int num)} */
     public static void nRENDERDOC_SetFocusToggleKeys(long keys, int num) {
-        long __functionAddress = RENDERDOC.SetFocusToggleKeys();
-        if (CHECKS) {
-            check(__functionAddress);
-        }
-        invokePV(keys, num, __functionAddress);
+        var __functionAddress = MemorySegment.ofAddress(RENDERDOC.SetFocusToggleKeys());
+        $.SetFocusToggleKeys(__functionAddress, keys, num);
     }
 
     /** {@code void RENDERDOC_SetFocusToggleKeys(RENDERDOC_InputButton * keys, int num)} */
-    public static void RENDERDOC_SetFocusToggleKeys(@NativeType("RENDERDOC_InputButton *") @Nullable IntBuffer keys) {
+    public static void RENDERDOC_SetFocusToggleKeys(@Nullable @NativeType("RENDERDOC_InputButton *") IntBuffer keys) {
         nRENDERDOC_SetFocusToggleKeys(memAddressSafe(keys), remainingSafe(keys));
     }
 
@@ -229,72 +248,53 @@ public class RenderDoc {
 
     /** {@code void RENDERDOC_SetCaptureKeys(RENDERDOC_InputButton * keys, int num)} */
     public static void nRENDERDOC_SetCaptureKeys(long keys, int num) {
-        long __functionAddress = RENDERDOC.SetCaptureKeys();
-        if (CHECKS) {
-            check(__functionAddress);
-        }
-        invokePV(keys, num, __functionAddress);
+        var __functionAddress = MemorySegment.ofAddress(RENDERDOC.SetCaptureKeys());
+        $.SetCaptureKeys(__functionAddress, keys, num);
     }
 
     /** {@code void RENDERDOC_SetCaptureKeys(RENDERDOC_InputButton * keys, int num)} */
-    public static void RENDERDOC_SetCaptureKeys(@NativeType("RENDERDOC_InputButton *") @Nullable IntBuffer keys) {
+    public static void RENDERDOC_SetCaptureKeys(@Nullable @NativeType("RENDERDOC_InputButton *") IntBuffer keys) {
         nRENDERDOC_SetCaptureKeys(memAddressSafe(keys), remainingSafe(keys));
     }
 
     // --- [ RENDERDOC_GetOverlayBits ] ---
 
     /** {@code uint32_t RENDERDOC_GetOverlayBits(void)} */
-    @NativeType("uint32_t")
-    public static int RENDERDOC_GetOverlayBits() {
-        long __functionAddress = RENDERDOC.GetOverlayBits();
-        if (CHECKS) {
-            check(__functionAddress);
-        }
-        return invokeI(__functionAddress);
+    public static @NativeType("uint32_t") int RENDERDOC_GetOverlayBits() {
+        var __functionAddress = MemorySegment.ofAddress(RENDERDOC.GetOverlayBits());
+        return $.GetOverlayBits(__functionAddress);
     }
 
     // --- [ RENDERDOC_MaskOverlayBits ] ---
 
     /** {@code void RENDERDOC_MaskOverlayBits(uint32_t and, uint32_t or)} */
     public static void RENDERDOC_MaskOverlayBits(@NativeType("uint32_t") int and, @NativeType("uint32_t") int or) {
-        long __functionAddress = RENDERDOC.MaskOverlayBits();
-        if (CHECKS) {
-            check(__functionAddress);
-        }
-        invokeV(and, or, __functionAddress);
+        var __functionAddress = MemorySegment.ofAddress(RENDERDOC.MaskOverlayBits());
+        $.MaskOverlayBits(__functionAddress, and, or);
     }
 
     // --- [ RENDERDOC_RemoveHooks ] ---
 
     /** {@code void RENDERDOC_RemoveHooks(void)} */
     public static void RENDERDOC_RemoveHooks() {
-        long __functionAddress = RENDERDOC.RemoveHooks();
-        if (CHECKS) {
-            check(__functionAddress);
-        }
-        invokeV(__functionAddress);
+        var __functionAddress = MemorySegment.ofAddress(RENDERDOC.RemoveHooks());
+        $.RemoveHooks(__functionAddress);
     }
 
     // --- [ RENDERDOC_UnloadCrashHandler ] ---
 
     /** {@code void RENDERDOC_UnloadCrashHandler(void)} */
     public static void RENDERDOC_UnloadCrashHandler() {
-        long __functionAddress = RENDERDOC.UnloadCrashHandler();
-        if (CHECKS) {
-            check(__functionAddress);
-        }
-        invokeV(__functionAddress);
+        var __functionAddress = MemorySegment.ofAddress(RENDERDOC.UnloadCrashHandler());
+        $.UnloadCrashHandler(__functionAddress);
     }
 
     // --- [ RENDERDOC_SetCaptureFilePathTemplate ] ---
 
     /** {@code void RENDERDOC_SetCaptureFilePathTemplate(char const * filetemplate)} */
     public static void nRENDERDOC_SetCaptureFilePathTemplate(long filetemplate) {
-        long __functionAddress = RENDERDOC.SetCaptureFilePathTemplate();
-        if (CHECKS) {
-            check(__functionAddress);
-        }
-        invokePV(filetemplate, __functionAddress);
+        var __functionAddress = MemorySegment.ofAddress(RENDERDOC.SetCaptureFilePathTemplate());
+        $.SetCaptureFilePathTemplate(__functionAddress, filetemplate);
     }
 
     /** {@code void RENDERDOC_SetCaptureFilePathTemplate(char const * filetemplate)} */
@@ -307,10 +307,11 @@ public class RenderDoc {
 
     /** {@code void RENDERDOC_SetCaptureFilePathTemplate(char const * filetemplate)} */
     public static void RENDERDOC_SetCaptureFilePathTemplate(@NativeType("char const *") CharSequence filetemplate) {
-        MemoryStack stack = stackGet(); int stackPointer = stack.getPointer();
+        var stack = stackGet();
+        var stackPointer = stack.getPointer();
         try {
             stack.nUTF8(filetemplate, true);
-            long filetemplateEncoded = stack.getPointerAddress();
+            var filetemplateEncoded = stack.getPointerAddress();
             nRENDERDOC_SetCaptureFilePathTemplate(filetemplateEncoded);
         } finally {
             stack.setPointer(stackPointer);
@@ -321,46 +322,34 @@ public class RenderDoc {
 
     /** {@code char const * RENDERDOC_GetCaptureFilePathTemplate(void)} */
     public static long nRENDERDOC_GetCaptureFilePathTemplate() {
-        long __functionAddress = RENDERDOC.GetCaptureFilePathTemplate();
-        if (CHECKS) {
-            check(__functionAddress);
-        }
-        return invokeP(__functionAddress);
+        var __functionAddress = MemorySegment.ofAddress(RENDERDOC.GetCaptureFilePathTemplate());
+        return $.GetCaptureFilePathTemplate(__functionAddress);
     }
 
     /** {@code char const * RENDERDOC_GetCaptureFilePathTemplate(void)} */
-    @NativeType("char const *")
-    public static @Nullable String RENDERDOC_GetCaptureFilePathTemplate() {
-        long __result = nRENDERDOC_GetCaptureFilePathTemplate();
+    public static @Nullable @NativeType("char const *") String RENDERDOC_GetCaptureFilePathTemplate() {
+        var __result = nRENDERDOC_GetCaptureFilePathTemplate();
         return memUTF8Safe(__result);
     }
 
     // --- [ RENDERDOC_GetNumCaptures ] ---
 
     /** {@code uint32_t RENDERDOC_GetNumCaptures(void)} */
-    @NativeType("uint32_t")
-    public static int RENDERDOC_GetNumCaptures() {
-        long __functionAddress = RENDERDOC.GetNumCaptures();
-        if (CHECKS) {
-            check(__functionAddress);
-        }
-        return invokeI(__functionAddress);
+    public static @NativeType("uint32_t") int RENDERDOC_GetNumCaptures() {
+        var __functionAddress = MemorySegment.ofAddress(RENDERDOC.GetNumCaptures());
+        return $.GetNumCaptures(__functionAddress);
     }
 
     // --- [ RENDERDOC_GetCapture ] ---
 
     /** {@code uint32_t RENDERDOC_GetCapture(uint32_t index, char * filename, uint32_t * pathlength, uint64_t * timestamp)} */
     public static int nRENDERDOC_GetCapture(int index, long filename, long pathlength, long timestamp) {
-        long __functionAddress = RENDERDOC.GetCapture();
-        if (CHECKS) {
-            check(__functionAddress);
-        }
-        return invokePPPI(index, filename, pathlength, timestamp, __functionAddress);
+        var __functionAddress = MemorySegment.ofAddress(RENDERDOC.GetCapture());
+        return $.GetCapture(__functionAddress, index, filename, pathlength, timestamp) ? 1 : 0;
     }
 
     /** {@code uint32_t RENDERDOC_GetCapture(uint32_t index, char * filename, uint32_t * pathlength, uint64_t * timestamp)} */
-    @NativeType("uint32_t")
-    public static boolean RENDERDOC_GetCapture(@NativeType("uint32_t") int index, @NativeType("char *") @Nullable ByteBuffer filename, @NativeType("uint32_t *") @Nullable IntBuffer pathlength, @NativeType("uint64_t *") @Nullable LongBuffer timestamp) {
+    public static @NativeType("uint32_t") boolean RENDERDOC_GetCapture(@NativeType("uint32_t") int index, @Nullable @NativeType("char *") ByteBuffer filename, @Nullable @NativeType("uint32_t *") IntBuffer pathlength, @Nullable @NativeType("uint64_t *") LongBuffer timestamp) {
         if (CHECKS) {
             checkSafe(pathlength, 1);
             checkSafe(timestamp, 1);
@@ -372,15 +361,12 @@ public class RenderDoc {
 
     /** {@code void RENDERDOC_SetCaptureFileComments(char const * file, char const * comments)} */
     public static void nRENDERDOC_SetCaptureFileComments(long file, long comments) {
-        long __functionAddress = RENDERDOC.SetCaptureFileComments();
-        if (CHECKS) {
-            check(__functionAddress);
-        }
-        invokePPV(file, comments, __functionAddress);
+        var __functionAddress = MemorySegment.ofAddress(RENDERDOC.SetCaptureFileComments());
+        $.SetCaptureFileComments(__functionAddress, file, comments);
     }
 
     /** {@code void RENDERDOC_SetCaptureFileComments(char const * file, char const * comments)} */
-    public static void RENDERDOC_SetCaptureFileComments(@NativeType("char const *") @Nullable ByteBuffer file, @NativeType("char const *") ByteBuffer comments) {
+    public static void RENDERDOC_SetCaptureFileComments(@Nullable @NativeType("char const *") ByteBuffer file, @NativeType("char const *") ByteBuffer comments) {
         if (CHECKS) {
             checkNT1Safe(file);
             checkNT1(comments);
@@ -389,13 +375,14 @@ public class RenderDoc {
     }
 
     /** {@code void RENDERDOC_SetCaptureFileComments(char const * file, char const * comments)} */
-    public static void RENDERDOC_SetCaptureFileComments(@NativeType("char const *") @Nullable CharSequence file, @NativeType("char const *") CharSequence comments) {
-        MemoryStack stack = stackGet(); int stackPointer = stack.getPointer();
+    public static void RENDERDOC_SetCaptureFileComments(@Nullable @NativeType("char const *") CharSequence file, @NativeType("char const *") CharSequence comments) {
+        var stack = stackGet();
+        var stackPointer = stack.getPointer();
         try {
             stack.nUTF8Safe(file, true);
-            long fileEncoded = file == null ? NULL : stack.getPointerAddress();
+            var fileEncoded = file == null ? NULL : stack.getPointerAddress();
             stack.nUTF8(comments, true);
-            long commentsEncoded = stack.getPointerAddress();
+            var commentsEncoded = stack.getPointerAddress();
             nRENDERDOC_SetCaptureFileComments(fileEncoded, commentsEncoded);
         } finally {
             stack.setPointer(stackPointer);
@@ -405,29 +392,21 @@ public class RenderDoc {
     // --- [ RENDERDOC_IsTargetControlConnected ] ---
 
     /** {@code uint32_t RENDERDOC_IsTargetControlConnected(void)} */
-    @NativeType("uint32_t")
-    public static boolean RENDERDOC_IsTargetControlConnected() {
-        long __functionAddress = RENDERDOC.IsTargetControlConnected();
-        if (CHECKS) {
-            check(__functionAddress);
-        }
-        return invokeI(__functionAddress) != 0;
+    public static @NativeType("uint32_t") boolean RENDERDOC_IsTargetControlConnected() {
+        var __functionAddress = MemorySegment.ofAddress(RENDERDOC.IsTargetControlConnected());
+        return $.IsTargetControlConnected(__functionAddress);
     }
 
     // --- [ RENDERDOC_LaunchReplayUI ] ---
 
     /** {@code uint32_t RENDERDOC_LaunchReplayUI(uint32_t connectTargetControl, char const * cmdline)} */
     public static int nRENDERDOC_LaunchReplayUI(int connectTargetControl, long cmdline) {
-        long __functionAddress = RENDERDOC.LaunchReplayUI();
-        if (CHECKS) {
-            check(__functionAddress);
-        }
-        return invokePI(connectTargetControl, cmdline, __functionAddress);
+        var __functionAddress = MemorySegment.ofAddress(RENDERDOC.LaunchReplayUI());
+        return $.LaunchReplayUI(__functionAddress, connectTargetControl, cmdline);
     }
 
     /** {@code uint32_t RENDERDOC_LaunchReplayUI(uint32_t connectTargetControl, char const * cmdline)} */
-    @NativeType("uint32_t")
-    public static int RENDERDOC_LaunchReplayUI(@NativeType("uint32_t") int connectTargetControl, @NativeType("char const *") @Nullable ByteBuffer cmdline) {
+    public static @NativeType("uint32_t") int RENDERDOC_LaunchReplayUI(@NativeType("uint32_t") int connectTargetControl, @Nullable @NativeType("char const *") ByteBuffer cmdline) {
         if (CHECKS) {
             checkNT1Safe(cmdline);
         }
@@ -435,12 +414,12 @@ public class RenderDoc {
     }
 
     /** {@code uint32_t RENDERDOC_LaunchReplayUI(uint32_t connectTargetControl, char const * cmdline)} */
-    @NativeType("uint32_t")
-    public static int RENDERDOC_LaunchReplayUI(@NativeType("uint32_t") int connectTargetControl, @NativeType("char const *") @Nullable CharSequence cmdline) {
-        MemoryStack stack = stackGet(); int stackPointer = stack.getPointer();
+    public static @NativeType("uint32_t") int RENDERDOC_LaunchReplayUI(@NativeType("uint32_t") int connectTargetControl, @Nullable @NativeType("char const *") CharSequence cmdline) {
+        var stack = stackGet();
+        var stackPointer = stack.getPointer();
         try {
             stack.nUTF8Safe(cmdline, true);
-            long cmdlineEncoded = cmdline == null ? NULL : stack.getPointerAddress();
+            var cmdlineEncoded = cmdline == null ? NULL : stack.getPointerAddress();
             return nRENDERDOC_LaunchReplayUI(connectTargetControl, cmdlineEncoded);
         } finally {
             stack.setPointer(stackPointer);
@@ -451,15 +430,12 @@ public class RenderDoc {
 
     /** {@code void RENDERDOC_GetAPIVersion(int * major, int * minor, int * patch)} */
     public static void nRENDERDOC_GetAPIVersion(long major, long minor, long patch) {
-        long __functionAddress = RENDERDOC.GetAPIVersion();
-        if (CHECKS) {
-            check(__functionAddress);
-        }
-        invokePPPV(major, minor, patch, __functionAddress);
+        var __functionAddress = MemorySegment.ofAddress(RENDERDOC.GetAPIVersion());
+        $.GetAPIVersion(__functionAddress, major, minor, patch);
     }
 
     /** {@code void RENDERDOC_GetAPIVersion(int * major, int * minor, int * patch)} */
-    public static void RENDERDOC_GetAPIVersion(@NativeType("int *") @Nullable IntBuffer major, @NativeType("int *") @Nullable IntBuffer minor, @NativeType("int *") @Nullable IntBuffer patch) {
+    public static void RENDERDOC_GetAPIVersion(@Nullable @NativeType("int *") IntBuffer major, @Nullable @NativeType("int *") IntBuffer minor, @Nullable @NativeType("int *") IntBuffer patch) {
         if (CHECKS) {
             checkSafe(major, 1);
             checkSafe(minor, 1);
@@ -471,108 +447,73 @@ public class RenderDoc {
     // --- [ RENDERDOC_ShowReplayUI ] ---
 
     /** {@code uint32_t RENDERDOC_ShowReplayUI(void)} */
-    @NativeType("uint32_t")
-    public static boolean RENDERDOC_ShowReplayUI() {
-        long __functionAddress = RENDERDOC.ShowReplayUI();
-        if (CHECKS) {
-            check(__functionAddress);
-        }
-        return invokeI(__functionAddress) != 0;
+    public static @NativeType("uint32_t") boolean RENDERDOC_ShowReplayUI() {
+        var __functionAddress = MemorySegment.ofAddress(RENDERDOC.ShowReplayUI());
+        return $.ShowReplayUI(__functionAddress);
     }
 
     // --- [ RENDERDOC_SetActiveWindow ] ---
 
     /** {@code void RENDERDOC_SetActiveWindow(RENDERDOC_DevicePointer device, RENDERDOC_WindowHandle wndHandle)} */
     public static void RENDERDOC_SetActiveWindow(@NativeType("RENDERDOC_DevicePointer") long device, @NativeType("RENDERDOC_WindowHandle") long wndHandle) {
-        long __functionAddress = RENDERDOC.SetActiveWindow();
-        if (CHECKS) {
-            check(__functionAddress);
-            check(device);
-            check(wndHandle);
-        }
-        invokePPV(device, wndHandle, __functionAddress);
+        var __functionAddress = MemorySegment.ofAddress(RENDERDOC.SetActiveWindow());
+        $.SetActiveWindow(__functionAddress, device, wndHandle);
     }
 
     // --- [ RENDERDOC_TriggerCapture ] ---
 
     /** {@code void RENDERDOC_TriggerCapture(void)} */
     public static void RENDERDOC_TriggerCapture() {
-        long __functionAddress = RENDERDOC.TriggerCapture();
-        if (CHECKS) {
-            check(__functionAddress);
-        }
-        invokeV(__functionAddress);
+        var __functionAddress = MemorySegment.ofAddress(RENDERDOC.TriggerCapture());
+        $.TriggerCapture(__functionAddress);
     }
 
     // --- [ RENDERDOC_TriggerMultiFrameCapture ] ---
 
     /** {@code void RENDERDOC_TriggerMultiFrameCapture(uint32_t numFrames)} */
     public static void RENDERDOC_TriggerMultiFrameCapture(@NativeType("uint32_t") int numFrames) {
-        long __functionAddress = RENDERDOC.TriggerMultiFrameCapture();
-        if (CHECKS) {
-            check(__functionAddress);
-        }
-        invokeV(numFrames, __functionAddress);
+        var __functionAddress = MemorySegment.ofAddress(RENDERDOC.TriggerMultiFrameCapture());
+        $.TriggerMultiFrameCapture(__functionAddress, numFrames);
     }
 
     // --- [ RENDERDOC_StartFrameCapture ] ---
 
     /** {@code void RENDERDOC_StartFrameCapture(RENDERDOC_DevicePointer device, RENDERDOC_WindowHandle wndHandle)} */
     public static void RENDERDOC_StartFrameCapture(@NativeType("RENDERDOC_DevicePointer") long device, @NativeType("RENDERDOC_WindowHandle") long wndHandle) {
-        long __functionAddress = RENDERDOC.StartFrameCapture();
-        if (CHECKS) {
-            check(__functionAddress);
-        }
-        invokePPV(device, wndHandle, __functionAddress);
+        var __functionAddress = MemorySegment.ofAddress(RENDERDOC.StartFrameCapture());
+        $.StartFrameCapture(__functionAddress, device, wndHandle);
     }
 
     // --- [ RENDERDOC_IsFrameCapturing ] ---
 
     /** {@code uint32_t RENDERDOC_IsFrameCapturing(void)} */
-    @NativeType("uint32_t")
-    public static boolean RENDERDOC_IsFrameCapturing() {
-        long __functionAddress = RENDERDOC.IsFrameCapturing();
-        if (CHECKS) {
-            check(__functionAddress);
-        }
-        return invokeI(__functionAddress) != 0;
+    public static @NativeType("uint32_t") boolean RENDERDOC_IsFrameCapturing() {
+        var __functionAddress = MemorySegment.ofAddress(RENDERDOC.IsFrameCapturing());
+        return $.IsFrameCapturing(__functionAddress);
     }
 
     // --- [ RENDERDOC_EndFrameCapture ] ---
 
     /** {@code uint32_t RENDERDOC_EndFrameCapture(RENDERDOC_DevicePointer device, RENDERDOC_WindowHandle wndHandle)} */
-    @NativeType("uint32_t")
-    public static boolean RENDERDOC_EndFrameCapture(@NativeType("RENDERDOC_DevicePointer") long device, @NativeType("RENDERDOC_WindowHandle") long wndHandle) {
-        long __functionAddress = RENDERDOC.EndFrameCapture();
-        if (CHECKS) {
-            check(__functionAddress);
-        }
-        return invokePPI(device, wndHandle, __functionAddress) != 0;
+    public static @NativeType("uint32_t") boolean RENDERDOC_EndFrameCapture(@NativeType("RENDERDOC_DevicePointer") long device, @NativeType("RENDERDOC_WindowHandle") long wndHandle) {
+        var __functionAddress = MemorySegment.ofAddress(RENDERDOC.EndFrameCapture());
+        return $.EndFrameCapture(__functionAddress, device, wndHandle);
     }
 
     // --- [ RENDERDOC_DiscardFrameCapture ] ---
 
     /** {@code uint32_t RENDERDOC_DiscardFrameCapture(RENDERDOC_DevicePointer device, RENDERDOC_WindowHandle wndHandle)} */
-    @NativeType("uint32_t")
-    public static boolean RENDERDOC_DiscardFrameCapture(@NativeType("RENDERDOC_DevicePointer") long device, @NativeType("RENDERDOC_WindowHandle") long wndHandle) {
-        long __functionAddress = RENDERDOC.DiscardFrameCapture();
-        if (CHECKS) {
-            check(__functionAddress);
-            check(device);
-            check(wndHandle);
-        }
-        return invokePPI(device, wndHandle, __functionAddress) != 0;
+    public static @NativeType("uint32_t") boolean RENDERDOC_DiscardFrameCapture(@NativeType("RENDERDOC_DevicePointer") long device, @NativeType("RENDERDOC_WindowHandle") long wndHandle) {
+        var __functionAddress = MemorySegment.ofAddress(RENDERDOC.DiscardFrameCapture());
+        return $.DiscardFrameCapture(__functionAddress, device, wndHandle);
     }
 
     // --- [ RENDERDOC_SetCaptureTitle ] ---
 
     /** {@code void RENDERDOC_SetCaptureTitle(char const * title)} */
     public static void nRENDERDOC_SetCaptureTitle(long title) {
-        long __functionAddress = RENDERDOC.SetCaptureTitle();
-        if (CHECKS) {
-            check(__functionAddress);
-        }
-        invokePV(title, __functionAddress);
+        var __functionAddress = MemorySegment.ofAddress(RENDERDOC.SetCaptureTitle());
+        $.SetCaptureTitle(__functionAddress, title);
     }
 
     /** {@code void RENDERDOC_SetCaptureTitle(char const * title)} */
@@ -585,10 +526,11 @@ public class RenderDoc {
 
     /** {@code void RENDERDOC_SetCaptureTitle(char const * title)} */
     public static void RENDERDOC_SetCaptureTitle(@NativeType("char const *") CharSequence title) {
-        MemoryStack stack = stackGet(); int stackPointer = stack.getPointer();
+        var stack = stackGet();
+        var stackPointer = stack.getPointer();
         try {
             stack.nUTF8(title, true);
-            long titleEncoded = stack.getPointerAddress();
+            var titleEncoded = stack.getPointerAddress();
             nRENDERDOC_SetCaptureTitle(titleEncoded);
         } finally {
             stack.setPointer(stackPointer);
@@ -599,32 +541,26 @@ public class RenderDoc {
 
     /** {@code uint32_t RENDERDOC_SetObjectAnnotation(RENDERDOC_DevicePointer device, void * object, char const * key, RENDERDOC_AnnotationType valueType, uint32_t valueVectorWidth, RENDERDOC_AnnotationValue const * value)} */
     public static int nRENDERDOC_SetObjectAnnotation(long device, long object, long key, int valueType, int valueVectorWidth, long value) {
-        long __functionAddress = RENDERDOC.SetObjectAnnotation();
-        if (CHECKS) {
-            check(__functionAddress);
-            check(device);
-            check(object);
-        }
-        return invokePPPPI(device, object, key, valueType, valueVectorWidth, value, __functionAddress);
+        var __functionAddress = MemorySegment.ofAddress(RENDERDOC.SetObjectAnnotation());
+        return $.SetObjectAnnotation(__functionAddress, device, object, key, valueType, valueVectorWidth, value);
     }
 
     /** {@code uint32_t RENDERDOC_SetObjectAnnotation(RENDERDOC_DevicePointer device, void * object, char const * key, RENDERDOC_AnnotationType valueType, uint32_t valueVectorWidth, RENDERDOC_AnnotationValue const * value)} */
-    @NativeType("uint32_t")
-    public static int RENDERDOC_SetObjectAnnotation(@NativeType("RENDERDOC_DevicePointer") long device, @NativeType("void *") long object, @NativeType("char const *") ByteBuffer key, @NativeType("RENDERDOC_AnnotationType") int valueType, @NativeType("RENDERDOC_AnnotationValue const *") RENDERDOC_AnnotationValue.@Nullable Buffer value) {
+    public static @NativeType("uint32_t") int RENDERDOC_SetObjectAnnotation(@NativeType("RENDERDOC_DevicePointer") long device, @NativeType("void *") long object, @NativeType("char const *") ByteBuffer key, @NativeType("RENDERDOC_AnnotationType") int valueType, @NativeType("uint32_t") int valueVectorWidth, @Nullable @NativeType("RENDERDOC_AnnotationValue const *") RENDERDOC_AnnotationValue value) {
         if (CHECKS) {
             checkNT1(key);
         }
-        return nRENDERDOC_SetObjectAnnotation(device, object, memAddress(key), valueType, remainingSafe(value), memAddressSafe(value));
+        return nRENDERDOC_SetObjectAnnotation(device, object, memAddress(key), valueType, valueVectorWidth, memAddressSafe(value));
     }
 
     /** {@code uint32_t RENDERDOC_SetObjectAnnotation(RENDERDOC_DevicePointer device, void * object, char const * key, RENDERDOC_AnnotationType valueType, uint32_t valueVectorWidth, RENDERDOC_AnnotationValue const * value)} */
-    @NativeType("uint32_t")
-    public static int RENDERDOC_SetObjectAnnotation(@NativeType("RENDERDOC_DevicePointer") long device, @NativeType("void *") long object, @NativeType("char const *") CharSequence key, @NativeType("RENDERDOC_AnnotationType") int valueType, @NativeType("RENDERDOC_AnnotationValue const *") RENDERDOC_AnnotationValue.@Nullable Buffer value) {
-        MemoryStack stack = stackGet(); int stackPointer = stack.getPointer();
+    public static @NativeType("uint32_t") int RENDERDOC_SetObjectAnnotation(@NativeType("RENDERDOC_DevicePointer") long device, @NativeType("void *") long object, @NativeType("char const *") CharSequence key, @NativeType("RENDERDOC_AnnotationType") int valueType, @NativeType("uint32_t") int valueVectorWidth, @Nullable @NativeType("RENDERDOC_AnnotationValue const *") RENDERDOC_AnnotationValue value) {
+        var stack = stackGet();
+        var stackPointer = stack.getPointer();
         try {
             stack.nUTF8(key, true);
-            long keyEncoded = stack.getPointerAddress();
-            return nRENDERDOC_SetObjectAnnotation(device, object, keyEncoded, valueType, remainingSafe(value), memAddressSafe(value));
+            var keyEncoded = stack.getPointerAddress();
+            return nRENDERDOC_SetObjectAnnotation(device, object, keyEncoded, valueType, valueVectorWidth, memAddressSafe(value));
         } finally {
             stack.setPointer(stackPointer);
         }
@@ -634,32 +570,26 @@ public class RenderDoc {
 
     /** {@code uint32_t RENDERDOC_SetCommandAnnotation(RENDERDOC_DevicePointer device, void * queueOrCommandBuffer, char const * key, RENDERDOC_AnnotationType valueType, uint32_t valueVectorWidth, RENDERDOC_AnnotationValue const * value)} */
     public static int nRENDERDOC_SetCommandAnnotation(long device, long queueOrCommandBuffer, long key, int valueType, int valueVectorWidth, long value) {
-        long __functionAddress = RENDERDOC.SetCommandAnnotation();
-        if (CHECKS) {
-            check(__functionAddress);
-            check(device);
-            check(queueOrCommandBuffer);
-        }
-        return invokePPPPI(device, queueOrCommandBuffer, key, valueType, valueVectorWidth, value, __functionAddress);
+        var __functionAddress = MemorySegment.ofAddress(RENDERDOC.SetCommandAnnotation());
+        return $.SetCommandAnnotation(__functionAddress, device, queueOrCommandBuffer, key, valueType, valueVectorWidth, value);
     }
 
     /** {@code uint32_t RENDERDOC_SetCommandAnnotation(RENDERDOC_DevicePointer device, void * queueOrCommandBuffer, char const * key, RENDERDOC_AnnotationType valueType, uint32_t valueVectorWidth, RENDERDOC_AnnotationValue const * value)} */
-    @NativeType("uint32_t")
-    public static int RENDERDOC_SetCommandAnnotation(@NativeType("RENDERDOC_DevicePointer") long device, @NativeType("void *") long queueOrCommandBuffer, @NativeType("char const *") ByteBuffer key, @NativeType("RENDERDOC_AnnotationType") int valueType, @NativeType("RENDERDOC_AnnotationValue const *") RENDERDOC_AnnotationValue.@Nullable Buffer value) {
+    public static @NativeType("uint32_t") int RENDERDOC_SetCommandAnnotation(@NativeType("RENDERDOC_DevicePointer") long device, @NativeType("void *") long queueOrCommandBuffer, @NativeType("char const *") ByteBuffer key, @NativeType("RENDERDOC_AnnotationType") int valueType, @NativeType("uint32_t") int valueVectorWidth, @Nullable @NativeType("RENDERDOC_AnnotationValue const *") RENDERDOC_AnnotationValue value) {
         if (CHECKS) {
             checkNT1(key);
         }
-        return nRENDERDOC_SetCommandAnnotation(device, queueOrCommandBuffer, memAddress(key), valueType, remainingSafe(value), memAddressSafe(value));
+        return nRENDERDOC_SetCommandAnnotation(device, queueOrCommandBuffer, memAddress(key), valueType, valueVectorWidth, memAddressSafe(value));
     }
 
     /** {@code uint32_t RENDERDOC_SetCommandAnnotation(RENDERDOC_DevicePointer device, void * queueOrCommandBuffer, char const * key, RENDERDOC_AnnotationType valueType, uint32_t valueVectorWidth, RENDERDOC_AnnotationValue const * value)} */
-    @NativeType("uint32_t")
-    public static int RENDERDOC_SetCommandAnnotation(@NativeType("RENDERDOC_DevicePointer") long device, @NativeType("void *") long queueOrCommandBuffer, @NativeType("char const *") CharSequence key, @NativeType("RENDERDOC_AnnotationType") int valueType, @NativeType("RENDERDOC_AnnotationValue const *") RENDERDOC_AnnotationValue.@Nullable Buffer value) {
-        MemoryStack stack = stackGet(); int stackPointer = stack.getPointer();
+    public static @NativeType("uint32_t") int RENDERDOC_SetCommandAnnotation(@NativeType("RENDERDOC_DevicePointer") long device, @NativeType("void *") long queueOrCommandBuffer, @NativeType("char const *") CharSequence key, @NativeType("RENDERDOC_AnnotationType") int valueType, @NativeType("uint32_t") int valueVectorWidth, @Nullable @NativeType("RENDERDOC_AnnotationValue const *") RENDERDOC_AnnotationValue value) {
+        var stack = stackGet();
+        var stackPointer = stack.getPointer();
         try {
             stack.nUTF8(key, true);
-            long keyEncoded = stack.getPointerAddress();
-            return nRENDERDOC_SetCommandAnnotation(device, queueOrCommandBuffer, keyEncoded, valueType, remainingSafe(value), memAddressSafe(value));
+            var keyEncoded = stack.getPointerAddress();
+            return nRENDERDOC_SetCommandAnnotation(device, queueOrCommandBuffer, keyEncoded, valueType, valueVectorWidth, memAddressSafe(value));
         } finally {
             stack.setPointer(stackPointer);
         }
@@ -679,62 +609,44 @@ public class RenderDoc {
      * @throws IllegalStateException if the RenderDoc debugger is not attached to the process.
      */
     public static void create() {
-        String libraryName = Configuration.RENDERDOC_LIBRARY_NAME.get(System.mapLibraryName("renderdoc"));
+        var libraryName = Configuration.RENDERDOC_LIBRARY_NAME.get(System.mapLibraryName("renderdoc"));
 
-        long module = NULL;
-        switch (Platform.get()) {
-            case FREEBSD:
-                module = org.lwjgl.system.freebsd.DynamicLinkLoader.dlopen(
-                    libraryName,
-                    org.lwjgl.system.freebsd.DynamicLinkLoader.RTLD_NOW |
-                    org.lwjgl.system.freebsd.DynamicLinkLoader.RTLD_NOLOAD
-                );
-                break;
-            case LINUX:
-                module = org.lwjgl.system.linux.DynamicLinkLoader.dlopen(
-                    libraryName,
-                    org.lwjgl.system.linux.DynamicLinkLoader.RTLD_NOW |
-                    org.lwjgl.system.linux.DynamicLinkLoader.RTLD_NOLOAD
-                );
-                break;
-            case MACOSX:
-                module = org.lwjgl.system.macosx.DynamicLinkLoader.dlopen(
-                    libraryName,
-                    org.lwjgl.system.macosx.DynamicLinkLoader.RTLD_NOW |
-                    org.lwjgl.system.macosx.DynamicLinkLoader.RTLD_NOLOAD
-                );
-                break;
-            case WINDOWS:
-                module = org.lwjgl.system.windows.WinBase.GetModuleHandle(null, libraryName);
-                break;
-        }
+        var module = switch (Platform.get()) {
+            case FREEBSD -> org.lwjgl.system.freebsd.DynamicLinkLoader.dlopen(
+                libraryName,
+                org.lwjgl.system.freebsd.DynamicLinkLoader.RTLD_NOW |
+                org.lwjgl.system.freebsd.DynamicLinkLoader.RTLD_NOLOAD
+            );
+            case LINUX -> org.lwjgl.system.linux.DynamicLinkLoader.dlopen(
+                libraryName,
+                org.lwjgl.system.linux.DynamicLinkLoader.RTLD_NOW |
+                org.lwjgl.system.linux.DynamicLinkLoader.RTLD_NOLOAD
+            );
+            case MACOSX -> org.lwjgl.system.macosx.DynamicLinkLoader.dlopen(
+                libraryName,
+                org.lwjgl.system.macosx.DynamicLinkLoader.RTLD_NOW |
+                org.lwjgl.system.macosx.DynamicLinkLoader.RTLD_NOLOAD
+            );
+            case WINDOWS -> org.lwjgl.system.windows.Kernel32.GetModuleHandle(null, libraryName);
+        };
 
         if (module == NULL) {
             throw new IllegalStateException("Failed to load " + libraryName + ". Please make sure that RenderDoc is attached to the process.");
         }
 
-        long GetAPI = NULL;
-        switch (Platform.get()) {
-            case FREEBSD:
-                GetAPI = org.lwjgl.system.freebsd.DynamicLinkLoader.dlsym(module, "RENDERDOC_GetAPI");
-                break;
-            case LINUX:
-                GetAPI = org.lwjgl.system.linux.DynamicLinkLoader.dlsym(module, "RENDERDOC_GetAPI");
-                break;
-            case MACOSX:
-                GetAPI = org.lwjgl.system.macosx.DynamicLinkLoader.dlsym(module, "RENDERDOC_GetAPI");
-                break;
-            case WINDOWS:
-                GetAPI = org.lwjgl.system.windows.WinBase.GetProcAddress(null, module, "RENDERDOC_GetAPI");
-                break;
-        }
+        var GetAPI = switch (Platform.get()) {
+            case FREEBSD -> org.lwjgl.system.freebsd.DynamicLinkLoader.dlsym(module, "RENDERDOC_GetAPI");
+            case LINUX   -> org.lwjgl.system.linux.DynamicLinkLoader.dlsym(module, "RENDERDOC_GetAPI");
+            case MACOSX  -> org.lwjgl.system.macosx.DynamicLinkLoader.dlsym(module, "RENDERDOC_GetAPI");
+            case WINDOWS -> org.lwjgl.system.windows.Kernel32.GetProcAddress(null, module, "RENDERDOC_GetAPI");
+        };
 
         if (GetAPI == NULL) {
             throw new IllegalStateException("Failed to retrieve the RENDERDOC_GetAPI function from " + libraryName + ".");
         }
 
-        try (MemoryStack stack = MemoryStack.stackPush()) {
-            PointerBuffer pp = stack.callocPointer(1);
+        try (var stack = MemoryStack.stackPush()) {
+            var pp = stack.callocPointer(1);
 
             if (!RENDERDOC_GetAPI(eRENDERDOC_API_Version_1_7_0, pp, GetAPI)) {
                 throw new IllegalStateException("The RENDERDOC_GetAPI function failed.");

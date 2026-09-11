@@ -13,7 +13,6 @@ import org.lwjgl.*;
 import org.lwjgl.system.*;
 
 import static org.lwjgl.system.MemoryUtil.*;
-import static org.lwjgl.system.MemoryStack.*;
 
 /**
  * <pre>{@code
@@ -50,7 +49,7 @@ public class VkCooperativeMatrixProperties2EXT extends Struct<VkCooperativeMatri
         RESULTTYPE;
 
     static {
-        Layout layout = __struct(
+        var layout = __struct(
             __member(4),
             __member(POINTER_SIZE),
             __member(4),
@@ -92,39 +91,31 @@ public class VkCooperativeMatrixProperties2EXT extends Struct<VkCooperativeMatri
      * <p>The created instance holds a strong reference to the container object.</p>
      */
     public VkCooperativeMatrixProperties2EXT(ByteBuffer container) {
-        super(memAddress(container), __checkContainer(container, SIZEOF));
+        __checkContainer(container, SIZEOF);
+        super(memAddress(container), container);
     }
 
     @Override
     public int sizeof() { return SIZEOF; }
 
     /** @return the value of the {@code sType} field. */
-    @NativeType("VkStructureType")
-    public int sType() { return nsType(address()); }
+    public @NativeType("VkStructureType") int sType() { return nsType(address()); }
     /** @return the value of the {@code pNext} field. */
-    @NativeType("void *")
-    public long pNext() { return npNext(address()); }
+    public @NativeType("void *") long pNext() { return npNext(address()); }
     /** @return the value of the {@code MGranularity} field. */
-    @NativeType("uint32_t")
-    public int MGranularity() { return nMGranularity(address()); }
+    public @NativeType("uint32_t") int MGranularity() { return nMGranularity(address()); }
     /** @return the value of the {@code NGranularity} field. */
-    @NativeType("uint32_t")
-    public int NGranularity() { return nNGranularity(address()); }
+    public @NativeType("uint32_t") int NGranularity() { return nNGranularity(address()); }
     /** @return the value of the {@code KGranularity} field. */
-    @NativeType("uint32_t")
-    public int KGranularity() { return nKGranularity(address()); }
+    public @NativeType("uint32_t") int KGranularity() { return nKGranularity(address()); }
     /** @return the value of the {@code AType} field. */
-    @NativeType("VkComponentTypeKHR")
-    public int AType() { return nAType(address()); }
+    public @NativeType("VkComponentTypeKHR") int AType() { return nAType(address()); }
     /** @return the value of the {@code BType} field. */
-    @NativeType("VkComponentTypeKHR")
-    public int BType() { return nBType(address()); }
+    public @NativeType("VkComponentTypeKHR") int BType() { return nBType(address()); }
     /** @return the value of the {@code CType} field. */
-    @NativeType("VkComponentTypeKHR")
-    public int CType() { return nCType(address()); }
+    public @NativeType("VkComponentTypeKHR") int CType() { return nCType(address()); }
     /** @return the value of the {@code ResultType} field. */
-    @NativeType("VkComponentTypeKHR")
-    public int ResultType() { return nResultType(address()); }
+    public @NativeType("VkComponentTypeKHR") int ResultType() { return nResultType(address()); }
 
     /** Sets the specified value to the {@code sType} field. */
     public VkCooperativeMatrixProperties2EXT sType(@NativeType("VkStructureType") int value) { nsType(address(), value); return this; }
@@ -140,7 +131,6 @@ public class VkCooperativeMatrixProperties2EXT extends Struct<VkCooperativeMatri
     ) {
         sType(sType);
         pNext(pNext);
-
         return this;
     }
 
@@ -170,7 +160,7 @@ public class VkCooperativeMatrixProperties2EXT extends Struct<VkCooperativeMatri
 
     /** Returns a new {@code VkCooperativeMatrixProperties2EXT} instance allocated with {@link BufferUtils}. */
     public static VkCooperativeMatrixProperties2EXT create() {
-        ByteBuffer container = BufferUtils.createByteBuffer(SIZEOF);
+        var container = BufferUtils.createByteBuffer(SIZEOF);
         return new VkCooperativeMatrixProperties2EXT(memAddress(container), container);
     }
 
@@ -208,7 +198,7 @@ public class VkCooperativeMatrixProperties2EXT extends Struct<VkCooperativeMatri
      * @param capacity the buffer capacity
      */
     public static VkCooperativeMatrixProperties2EXT.Buffer create(int capacity) {
-        ByteBuffer container = __create(capacity, SIZEOF);
+        var container = __create(capacity, SIZEOF);
         return new Buffer(memAddress(container), container, -1, 0, capacity, capacity);
     }
 
@@ -267,23 +257,23 @@ public class VkCooperativeMatrixProperties2EXT extends Struct<VkCooperativeMatri
 
     // -----------------------------------
 
-    /** Unsafe version of {@link #sType}. */
+    /** Unsafe version of {@link #sType() sType}. */
     public static int nsType(long struct) { return memGetInt(struct + VkCooperativeMatrixProperties2EXT.STYPE); }
-    /** Unsafe version of {@link #pNext}. */
+    /** Unsafe version of {@link #pNext() pNext}. */
     public static long npNext(long struct) { return memGetAddress(struct + VkCooperativeMatrixProperties2EXT.PNEXT); }
-    /** Unsafe version of {@link #MGranularity}. */
+    /** Unsafe version of {@link #MGranularity() MGranularity}. */
     public static int nMGranularity(long struct) { return memGetInt(struct + VkCooperativeMatrixProperties2EXT.MGRANULARITY); }
-    /** Unsafe version of {@link #NGranularity}. */
+    /** Unsafe version of {@link #NGranularity() NGranularity}. */
     public static int nNGranularity(long struct) { return memGetInt(struct + VkCooperativeMatrixProperties2EXT.NGRANULARITY); }
-    /** Unsafe version of {@link #KGranularity}. */
+    /** Unsafe version of {@link #KGranularity() KGranularity}. */
     public static int nKGranularity(long struct) { return memGetInt(struct + VkCooperativeMatrixProperties2EXT.KGRANULARITY); }
-    /** Unsafe version of {@link #AType}. */
+    /** Unsafe version of {@link #AType() AType}. */
     public static int nAType(long struct) { return memGetInt(struct + VkCooperativeMatrixProperties2EXT.ATYPE); }
-    /** Unsafe version of {@link #BType}. */
+    /** Unsafe version of {@link #BType() BType}. */
     public static int nBType(long struct) { return memGetInt(struct + VkCooperativeMatrixProperties2EXT.BTYPE); }
-    /** Unsafe version of {@link #CType}. */
+    /** Unsafe version of {@link #CType() CType}. */
     public static int nCType(long struct) { return memGetInt(struct + VkCooperativeMatrixProperties2EXT.CTYPE); }
-    /** Unsafe version of {@link #ResultType}. */
+    /** Unsafe version of {@link #ResultType() ResultType}. */
     public static int nResultType(long struct) { return memGetInt(struct + VkCooperativeMatrixProperties2EXT.RESULTTYPE); }
 
     /** Unsafe version of {@link #sType(int) sType}. */
@@ -335,32 +325,23 @@ public class VkCooperativeMatrixProperties2EXT extends Struct<VkCooperativeMatri
         }
 
         /** @return the value of the {@code sType} field. */
-        @NativeType("VkStructureType")
-        public int sType() { return VkCooperativeMatrixProperties2EXT.nsType(address()); }
+        public @NativeType("VkStructureType") int sType() { return VkCooperativeMatrixProperties2EXT.nsType(address()); }
         /** @return the value of the {@code pNext} field. */
-        @NativeType("void *")
-        public long pNext() { return VkCooperativeMatrixProperties2EXT.npNext(address()); }
+        public @NativeType("void *") long pNext() { return VkCooperativeMatrixProperties2EXT.npNext(address()); }
         /** @return the value of the {@code MGranularity} field. */
-        @NativeType("uint32_t")
-        public int MGranularity() { return VkCooperativeMatrixProperties2EXT.nMGranularity(address()); }
+        public @NativeType("uint32_t") int MGranularity() { return VkCooperativeMatrixProperties2EXT.nMGranularity(address()); }
         /** @return the value of the {@code NGranularity} field. */
-        @NativeType("uint32_t")
-        public int NGranularity() { return VkCooperativeMatrixProperties2EXT.nNGranularity(address()); }
+        public @NativeType("uint32_t") int NGranularity() { return VkCooperativeMatrixProperties2EXT.nNGranularity(address()); }
         /** @return the value of the {@code KGranularity} field. */
-        @NativeType("uint32_t")
-        public int KGranularity() { return VkCooperativeMatrixProperties2EXT.nKGranularity(address()); }
+        public @NativeType("uint32_t") int KGranularity() { return VkCooperativeMatrixProperties2EXT.nKGranularity(address()); }
         /** @return the value of the {@code AType} field. */
-        @NativeType("VkComponentTypeKHR")
-        public int AType() { return VkCooperativeMatrixProperties2EXT.nAType(address()); }
+        public @NativeType("VkComponentTypeKHR") int AType() { return VkCooperativeMatrixProperties2EXT.nAType(address()); }
         /** @return the value of the {@code BType} field. */
-        @NativeType("VkComponentTypeKHR")
-        public int BType() { return VkCooperativeMatrixProperties2EXT.nBType(address()); }
+        public @NativeType("VkComponentTypeKHR") int BType() { return VkCooperativeMatrixProperties2EXT.nBType(address()); }
         /** @return the value of the {@code CType} field. */
-        @NativeType("VkComponentTypeKHR")
-        public int CType() { return VkCooperativeMatrixProperties2EXT.nCType(address()); }
+        public @NativeType("VkComponentTypeKHR") int CType() { return VkCooperativeMatrixProperties2EXT.nCType(address()); }
         /** @return the value of the {@code ResultType} field. */
-        @NativeType("VkComponentTypeKHR")
-        public int ResultType() { return VkCooperativeMatrixProperties2EXT.nResultType(address()); }
+        public @NativeType("VkComponentTypeKHR") int ResultType() { return VkCooperativeMatrixProperties2EXT.nResultType(address()); }
 
         /** Sets the specified value to the {@code sType} field. */
         public VkCooperativeMatrixProperties2EXT.Buffer sType(@NativeType("VkStructureType") int value) { VkCooperativeMatrixProperties2EXT.nsType(address(), value); return this; }

@@ -8,41 +8,31 @@ package org.lwjgl.util.freetype;
 import org.jspecify.annotations.*;
 
 import org.lwjgl.system.*;
+import org.lwjgl.system.ffm.*;
 
 import static org.lwjgl.system.MemoryUtil.*;
+import static org.lwjgl.system.ffm.FFM.*;
 
 /** Callback function: {@link #invoke FT_SpanFunc} */
-public abstract class FT_SpanFunc extends Callback implements FT_SpanFuncI {
+@FunctionalInterface
+@NativeType("FT_SpanFunc")
+public interface FT_SpanFunc extends Callback {
 
-    /**
-     * Creates a {@code FT_SpanFunc} instance from the specified function pointer.
-     *
-     * @return the new {@code FT_SpanFunc}
-     */
-    public static FT_SpanFunc create(long functionPointer) { return create(Callback.get(functionPointer), functionPointer); }
+    UpcallBinder<FT_SpanFunc> $ = ffmUpcall(FT_SpanFunc.class, FreeType.LazyInit.BINDER_CONFIG);
+
+    @Override
+    default UpcallBinder<FT_SpanFunc> binder() { return $; }
+
+    /** Creates a {@code FT_SpanFunc} instance from the specified function pointer. */
+    static FT_SpanFunc create(long functionPointer) { return $.container(Upcalls.get(functionPointer), functionPointer); }
 
     /** Like {@link #create(long) create}, but returns {@code null} if {@code functionPointer} is {@code NULL}. */
-    public static @Nullable FT_SpanFunc createSafe(long functionPointer) { return functionPointer == NULL ? null : create(functionPointer); }
+    static @Nullable FT_SpanFunc createSafe(long functionPointer) { return functionPointer == NULL ? null : create(functionPointer); }
 
-    /** Creates a {@code FT_SpanFunc} instance that delegates to the specified {@code FT_SpanFuncI} instance. */
-    public static FT_SpanFunc create(FT_SpanFuncI instance) { return create(instance, instance.address()); }
+    /** Creates a {@code FT_SpanFunc} instance that delegates to the specified callback. */
+    static FT_SpanFunc create(FT_SpanFunc instance) { return $.container(instance, instance.address()); }
 
-    private static FT_SpanFunc create(FT_SpanFuncI instance, long functionPointer) {
-        return instance instanceof FT_SpanFunc
-            ? (FT_SpanFunc)instance
-            : new FT_SpanFunc(functionPointer) {
-                @Override public void invoke(int y, int count, long spans, long user) {
-                    instance.invoke(y, count, spans, user);
-                }
-            };
-    }
-
-    protected FT_SpanFunc() {
-        super(DESCRIPTOR);
-    }
-
-    FT_SpanFunc(long functionPointer) {
-        super(functionPointer);
-    }
+    /** {@code void (* FT_SpanFunc) (int y, int count, FT_Span const * spans, void * user)} */
+    void invoke(int y, int count, @FFMPointer @NativeType("FT_Span const *") long spans, @FFMPointer @NativeType("void *") long user);
 
 }

@@ -13,7 +13,6 @@ import org.lwjgl.*;
 import org.lwjgl.system.*;
 
 import static org.lwjgl.system.MemoryUtil.*;
-import static org.lwjgl.system.MemoryStack.*;
 
 /**
  * <pre>{@code
@@ -37,7 +36,7 @@ public class hwloc_info_s extends Struct<hwloc_info_s> implements NativeResource
         VALUE;
 
     static {
-        Layout layout = __struct(
+        var layout = __struct(
             __member(POINTER_SIZE),
             __member(POINTER_SIZE)
         );
@@ -65,24 +64,21 @@ public class hwloc_info_s extends Struct<hwloc_info_s> implements NativeResource
      * <p>The created instance holds a strong reference to the container object.</p>
      */
     public hwloc_info_s(ByteBuffer container) {
-        super(memAddress(container), __checkContainer(container, SIZEOF));
+        __checkContainer(container, SIZEOF);
+        super(memAddress(container), container);
     }
 
     @Override
     public int sizeof() { return SIZEOF; }
 
     /** @return a {@link ByteBuffer} view of the null-terminated string pointed to by the {@code name} field. */
-    @NativeType("char *")
-    public ByteBuffer name() { return nname(address()); }
+    public @NativeType("char *") ByteBuffer name() { return nname(address()); }
     /** @return the null-terminated string pointed to by the {@code name} field. */
-    @NativeType("char *")
-    public String nameString() { return nnameString(address()); }
+    public @NativeType("char *") String nameString() { return nnameString(address()); }
     /** @return a {@link ByteBuffer} view of the null-terminated string pointed to by the {@code value} field. */
-    @NativeType("char *")
-    public ByteBuffer value() { return nvalue(address()); }
+    public @NativeType("char *") ByteBuffer value() { return nvalue(address()); }
     /** @return the null-terminated string pointed to by the {@code value} field. */
-    @NativeType("char *")
-    public String valueString() { return nvalueString(address()); }
+    public @NativeType("char *") String valueString() { return nvalueString(address()); }
 
     // -----------------------------------
 
@@ -98,7 +94,7 @@ public class hwloc_info_s extends Struct<hwloc_info_s> implements NativeResource
 
     /** Returns a new {@code hwloc_info_s} instance allocated with {@link BufferUtils}. */
     public static hwloc_info_s create() {
-        ByteBuffer container = BufferUtils.createByteBuffer(SIZEOF);
+        var container = BufferUtils.createByteBuffer(SIZEOF);
         return new hwloc_info_s(memAddress(container), container);
     }
 
@@ -136,7 +132,7 @@ public class hwloc_info_s extends Struct<hwloc_info_s> implements NativeResource
      * @param capacity the buffer capacity
      */
     public static hwloc_info_s.Buffer create(int capacity) {
-        ByteBuffer container = __create(capacity, SIZEOF);
+        var container = __create(capacity, SIZEOF);
         return new Buffer(memAddress(container), container, -1, 0, capacity, capacity);
     }
 
@@ -195,13 +191,13 @@ public class hwloc_info_s extends Struct<hwloc_info_s> implements NativeResource
 
     // -----------------------------------
 
-    /** Unsafe version of {@link #name}. */
+    /** Unsafe version of {@link #name() name}. */
     public static ByteBuffer nname(long struct) { return memByteBufferNT1(memGetAddress(struct + hwloc_info_s.NAME)); }
-    /** Unsafe version of {@link #nameString}. */
+    /** Unsafe version of {@link #nameString() nameString}. */
     public static String nnameString(long struct) { return memASCII(memGetAddress(struct + hwloc_info_s.NAME)); }
-    /** Unsafe version of {@link #value}. */
+    /** Unsafe version of {@link #value() value}. */
     public static ByteBuffer nvalue(long struct) { return memByteBufferNT1(memGetAddress(struct + hwloc_info_s.VALUE)); }
-    /** Unsafe version of {@link #valueString}. */
+    /** Unsafe version of {@link #valueString() valueString}. */
     public static String nvalueString(long struct) { return memASCII(memGetAddress(struct + hwloc_info_s.VALUE)); }
 
     // -----------------------------------
@@ -248,17 +244,13 @@ public class hwloc_info_s extends Struct<hwloc_info_s> implements NativeResource
         }
 
         /** @return a {@link ByteBuffer} view of the null-terminated string pointed to by the {@code name} field. */
-        @NativeType("char *")
-        public ByteBuffer name() { return hwloc_info_s.nname(address()); }
+        public @NativeType("char *") ByteBuffer name() { return hwloc_info_s.nname(address()); }
         /** @return the null-terminated string pointed to by the {@code name} field. */
-        @NativeType("char *")
-        public String nameString() { return hwloc_info_s.nnameString(address()); }
+        public @NativeType("char *") String nameString() { return hwloc_info_s.nnameString(address()); }
         /** @return a {@link ByteBuffer} view of the null-terminated string pointed to by the {@code value} field. */
-        @NativeType("char *")
-        public ByteBuffer value() { return hwloc_info_s.nvalue(address()); }
+        public @NativeType("char *") ByteBuffer value() { return hwloc_info_s.nvalue(address()); }
         /** @return the null-terminated string pointed to by the {@code value} field. */
-        @NativeType("char *")
-        public String valueString() { return hwloc_info_s.nvalueString(address()); }
+        public @NativeType("char *") String valueString() { return hwloc_info_s.nvalueString(address()); }
 
     }
 

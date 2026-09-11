@@ -70,14 +70,8 @@ public class ARBShaderAtomicCounters {
     }
 
     /** {@code void glGetActiveAtomicCounterBufferiv(GLuint program, GLuint bufferIndex, GLenum pname, GLint * params)} */
-    @NativeType("void")
-    public static int glGetActiveAtomicCounterBufferi(@NativeType("GLuint") int program, @NativeType("GLuint") int bufferIndex, @NativeType("GLenum") int pname) {
+    public static @NativeType("void") int glGetActiveAtomicCounterBufferi(@NativeType("GLuint") int program, @NativeType("GLuint") int bufferIndex, @NativeType("GLenum") int pname) {
         return GL42C.glGetActiveAtomicCounterBufferi(program, bufferIndex, pname);
-    }
-
-    /** {@code void glGetActiveAtomicCounterBufferiv(GLuint program, GLuint bufferIndex, GLenum pname, GLint * params)} */
-    public static void glGetActiveAtomicCounterBufferiv(@NativeType("GLuint") int program, @NativeType("GLuint") int bufferIndex, @NativeType("GLenum") int pname, @NativeType("GLint *") int[] params) {
-        GL42C.glGetActiveAtomicCounterBufferiv(program, bufferIndex, pname, params);
     }
 
 }

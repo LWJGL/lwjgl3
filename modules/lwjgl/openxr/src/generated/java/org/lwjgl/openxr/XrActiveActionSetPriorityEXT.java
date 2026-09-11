@@ -14,7 +14,6 @@ import org.lwjgl.system.*;
 
 import static org.lwjgl.system.Checks.*;
 import static org.lwjgl.system.MemoryUtil.*;
-import static org.lwjgl.system.MemoryStack.*;
 
 /**
  * <pre>{@code
@@ -37,7 +36,7 @@ public class XrActiveActionSetPriorityEXT extends Struct<XrActiveActionSetPriori
         PRIORITYOVERRIDE;
 
     static {
-        Layout layout = __struct(
+        var layout = __struct(
             __member(POINTER_SIZE),
             __member(4)
         );
@@ -65,18 +64,17 @@ public class XrActiveActionSetPriorityEXT extends Struct<XrActiveActionSetPriori
      * <p>The created instance holds a strong reference to the container object.</p>
      */
     public XrActiveActionSetPriorityEXT(ByteBuffer container) {
-        super(memAddress(container), __checkContainer(container, SIZEOF));
+        __checkContainer(container, SIZEOF);
+        super(memAddress(container), container);
     }
 
     @Override
     public int sizeof() { return SIZEOF; }
 
     /** @return the value of the {@code actionSet} field. */
-    @NativeType("XrActionSet")
-    public long actionSet() { return nactionSet(address()); }
+    public @NativeType("XrActionSet") long actionSet() { return nactionSet(address()); }
     /** @return the value of the {@code priorityOverride} field. */
-    @NativeType("uint32_t")
-    public int priorityOverride() { return npriorityOverride(address()); }
+    public @NativeType("uint32_t") int priorityOverride() { return npriorityOverride(address()); }
 
     /** Sets the specified value to the {@code actionSet} field. */
     public XrActiveActionSetPriorityEXT actionSet(XrActionSet value) { nactionSet(address(), value); return this; }
@@ -90,7 +88,6 @@ public class XrActiveActionSetPriorityEXT extends Struct<XrActiveActionSetPriori
     ) {
         actionSet(actionSet);
         priorityOverride(priorityOverride);
-
         return this;
     }
 
@@ -120,7 +117,7 @@ public class XrActiveActionSetPriorityEXT extends Struct<XrActiveActionSetPriori
 
     /** Returns a new {@code XrActiveActionSetPriorityEXT} instance allocated with {@link BufferUtils}. */
     public static XrActiveActionSetPriorityEXT create() {
-        ByteBuffer container = BufferUtils.createByteBuffer(SIZEOF);
+        var container = BufferUtils.createByteBuffer(SIZEOF);
         return new XrActiveActionSetPriorityEXT(memAddress(container), container);
     }
 
@@ -158,7 +155,7 @@ public class XrActiveActionSetPriorityEXT extends Struct<XrActiveActionSetPriori
      * @param capacity the buffer capacity
      */
     public static XrActiveActionSetPriorityEXT.Buffer create(int capacity) {
-        ByteBuffer container = __create(capacity, SIZEOF);
+        var container = __create(capacity, SIZEOF);
         return new Buffer(memAddress(container), container, -1, 0, capacity, capacity);
     }
 
@@ -217,9 +214,9 @@ public class XrActiveActionSetPriorityEXT extends Struct<XrActiveActionSetPriori
 
     // -----------------------------------
 
-    /** Unsafe version of {@link #actionSet}. */
+    /** Unsafe version of {@link #actionSet() actionSet}. */
     public static long nactionSet(long struct) { return memGetAddress(struct + XrActiveActionSetPriorityEXT.ACTIONSET); }
-    /** Unsafe version of {@link #priorityOverride}. */
+    /** Unsafe version of {@link #priorityOverride() priorityOverride}. */
     public static int npriorityOverride(long struct) { return memGetInt(struct + XrActiveActionSetPriorityEXT.PRIORITYOVERRIDE); }
 
     /** Unsafe version of {@link #actionSet(XrActionSet) actionSet}. */
@@ -280,11 +277,9 @@ public class XrActiveActionSetPriorityEXT extends Struct<XrActiveActionSetPriori
         }
 
         /** @return the value of the {@code actionSet} field. */
-        @NativeType("XrActionSet")
-        public long actionSet() { return XrActiveActionSetPriorityEXT.nactionSet(address()); }
+        public @NativeType("XrActionSet") long actionSet() { return XrActiveActionSetPriorityEXT.nactionSet(address()); }
         /** @return the value of the {@code priorityOverride} field. */
-        @NativeType("uint32_t")
-        public int priorityOverride() { return XrActiveActionSetPriorityEXT.npriorityOverride(address()); }
+        public @NativeType("uint32_t") int priorityOverride() { return XrActiveActionSetPriorityEXT.npriorityOverride(address()); }
 
         /** Sets the specified value to the {@code actionSet} field. */
         public XrActiveActionSetPriorityEXT.Buffer actionSet(XrActionSet value) { XrActiveActionSetPriorityEXT.nactionSet(address(), value); return this; }

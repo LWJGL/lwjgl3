@@ -40,7 +40,7 @@ public class VkShaderResourceUsageAMD extends Struct<VkShaderResourceUsageAMD> {
         SCRATCHMEMUSAGEINBYTES;
 
     static {
-        Layout layout = __struct(
+        var layout = __struct(
             __member(4),
             __member(4),
             __member(4),
@@ -74,27 +74,23 @@ public class VkShaderResourceUsageAMD extends Struct<VkShaderResourceUsageAMD> {
      * <p>The created instance holds a strong reference to the container object.</p>
      */
     public VkShaderResourceUsageAMD(ByteBuffer container) {
-        super(memAddress(container), __checkContainer(container, SIZEOF));
+        __checkContainer(container, SIZEOF);
+        super(memAddress(container), container);
     }
 
     @Override
     public int sizeof() { return SIZEOF; }
 
     /** @return the value of the {@code numUsedVgprs} field. */
-    @NativeType("uint32_t")
-    public int numUsedVgprs() { return nnumUsedVgprs(address()); }
+    public @NativeType("uint32_t") int numUsedVgprs() { return nnumUsedVgprs(address()); }
     /** @return the value of the {@code numUsedSgprs} field. */
-    @NativeType("uint32_t")
-    public int numUsedSgprs() { return nnumUsedSgprs(address()); }
+    public @NativeType("uint32_t") int numUsedSgprs() { return nnumUsedSgprs(address()); }
     /** @return the value of the {@code ldsSizePerLocalWorkGroup} field. */
-    @NativeType("uint32_t")
-    public int ldsSizePerLocalWorkGroup() { return nldsSizePerLocalWorkGroup(address()); }
+    public @NativeType("uint32_t") int ldsSizePerLocalWorkGroup() { return nldsSizePerLocalWorkGroup(address()); }
     /** @return the value of the {@code ldsUsageSizeInBytes} field. */
-    @NativeType("size_t")
-    public long ldsUsageSizeInBytes() { return nldsUsageSizeInBytes(address()); }
+    public @NativeType("size_t") long ldsUsageSizeInBytes() { return nldsUsageSizeInBytes(address()); }
     /** @return the value of the {@code scratchMemUsageInBytes} field. */
-    @NativeType("size_t")
-    public long scratchMemUsageInBytes() { return nscratchMemUsageInBytes(address()); }
+    public @NativeType("size_t") long scratchMemUsageInBytes() { return nscratchMemUsageInBytes(address()); }
 
     // -----------------------------------
 
@@ -125,15 +121,15 @@ public class VkShaderResourceUsageAMD extends Struct<VkShaderResourceUsageAMD> {
 
     // -----------------------------------
 
-    /** Unsafe version of {@link #numUsedVgprs}. */
+    /** Unsafe version of {@link #numUsedVgprs() numUsedVgprs}. */
     public static int nnumUsedVgprs(long struct) { return memGetInt(struct + VkShaderResourceUsageAMD.NUMUSEDVGPRS); }
-    /** Unsafe version of {@link #numUsedSgprs}. */
+    /** Unsafe version of {@link #numUsedSgprs() numUsedSgprs}. */
     public static int nnumUsedSgprs(long struct) { return memGetInt(struct + VkShaderResourceUsageAMD.NUMUSEDSGPRS); }
-    /** Unsafe version of {@link #ldsSizePerLocalWorkGroup}. */
+    /** Unsafe version of {@link #ldsSizePerLocalWorkGroup() ldsSizePerLocalWorkGroup}. */
     public static int nldsSizePerLocalWorkGroup(long struct) { return memGetInt(struct + VkShaderResourceUsageAMD.LDSSIZEPERLOCALWORKGROUP); }
-    /** Unsafe version of {@link #ldsUsageSizeInBytes}. */
+    /** Unsafe version of {@link #ldsUsageSizeInBytes() ldsUsageSizeInBytes}. */
     public static long nldsUsageSizeInBytes(long struct) { return memGetAddress(struct + VkShaderResourceUsageAMD.LDSUSAGESIZEINBYTES); }
-    /** Unsafe version of {@link #scratchMemUsageInBytes}. */
+    /** Unsafe version of {@link #scratchMemUsageInBytes() scratchMemUsageInBytes}. */
     public static long nscratchMemUsageInBytes(long struct) { return memGetAddress(struct + VkShaderResourceUsageAMD.SCRATCHMEMUSAGEINBYTES); }
 
     // -----------------------------------
@@ -180,20 +176,15 @@ public class VkShaderResourceUsageAMD extends Struct<VkShaderResourceUsageAMD> {
         }
 
         /** @return the value of the {@code numUsedVgprs} field. */
-        @NativeType("uint32_t")
-        public int numUsedVgprs() { return VkShaderResourceUsageAMD.nnumUsedVgprs(address()); }
+        public @NativeType("uint32_t") int numUsedVgprs() { return VkShaderResourceUsageAMD.nnumUsedVgprs(address()); }
         /** @return the value of the {@code numUsedSgprs} field. */
-        @NativeType("uint32_t")
-        public int numUsedSgprs() { return VkShaderResourceUsageAMD.nnumUsedSgprs(address()); }
+        public @NativeType("uint32_t") int numUsedSgprs() { return VkShaderResourceUsageAMD.nnumUsedSgprs(address()); }
         /** @return the value of the {@code ldsSizePerLocalWorkGroup} field. */
-        @NativeType("uint32_t")
-        public int ldsSizePerLocalWorkGroup() { return VkShaderResourceUsageAMD.nldsSizePerLocalWorkGroup(address()); }
+        public @NativeType("uint32_t") int ldsSizePerLocalWorkGroup() { return VkShaderResourceUsageAMD.nldsSizePerLocalWorkGroup(address()); }
         /** @return the value of the {@code ldsUsageSizeInBytes} field. */
-        @NativeType("size_t")
-        public long ldsUsageSizeInBytes() { return VkShaderResourceUsageAMD.nldsUsageSizeInBytes(address()); }
+        public @NativeType("size_t") long ldsUsageSizeInBytes() { return VkShaderResourceUsageAMD.nldsUsageSizeInBytes(address()); }
         /** @return the value of the {@code scratchMemUsageInBytes} field. */
-        @NativeType("size_t")
-        public long scratchMemUsageInBytes() { return VkShaderResourceUsageAMD.nscratchMemUsageInBytes(address()); }
+        public @NativeType("size_t") long scratchMemUsageInBytes() { return VkShaderResourceUsageAMD.nscratchMemUsageInBytes(address()); }
 
     }
 

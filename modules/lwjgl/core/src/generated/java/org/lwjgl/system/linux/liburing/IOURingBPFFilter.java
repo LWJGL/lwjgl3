@@ -14,7 +14,6 @@ import org.lwjgl.system.*;
 
 import static org.lwjgl.system.Checks.*;
 import static org.lwjgl.system.MemoryUtil.*;
-import static org.lwjgl.system.MemoryStack.*;
 
 /**
  * <pre>{@code
@@ -48,7 +47,7 @@ public class IOURingBPFFilter extends Struct<IOURingBPFFilter> implements Native
         RESV2;
 
     static {
-        Layout layout = __struct(
+        var layout = __struct(
             __member(4),
             __member(4),
             __member(4),
@@ -86,27 +85,23 @@ public class IOURingBPFFilter extends Struct<IOURingBPFFilter> implements Native
      * <p>The created instance holds a strong reference to the container object.</p>
      */
     public IOURingBPFFilter(ByteBuffer container) {
-        super(memAddress(container), __checkContainer(container, SIZEOF));
+        __checkContainer(container, SIZEOF);
+        super(memAddress(container), container);
     }
 
     @Override
     public int sizeof() { return SIZEOF; }
 
     /** @return the value of the {@code opcode} field. */
-    @NativeType("__u32")
-    public int opcode() { return nopcode(address()); }
+    public @NativeType("__u32") int opcode() { return nopcode(address()); }
     /** @return the value of the {@code flags} field. */
-    @NativeType("__u32")
-    public int flags() { return nflags(address()); }
+    public @NativeType("__u32") int flags() { return nflags(address()); }
     /** @return the value of the {@code filter_len} field. */
-    @NativeType("__u32")
-    public int filter_len() { return nfilter_len(address()); }
+    public @NativeType("__u32") int filter_len() { return nfilter_len(address()); }
     /** @return the value of the {@code pdu_size} field. */
-    @NativeType("__u8")
-    public byte pdu_size() { return npdu_size(address()); }
+    public @NativeType("__u8") byte pdu_size() { return npdu_size(address()); }
     /** @return the value of the {@code filter_ptr} field. */
-    @NativeType("__u64")
-    public long filter_ptr() { return nfilter_ptr(address()); }
+    public @NativeType("__u64") long filter_ptr() { return nfilter_ptr(address()); }
 
     /** Sets the specified value to the {@code opcode} field. */
     public IOURingBPFFilter opcode(@NativeType("__u32") int value) { nopcode(address(), value); return this; }
@@ -132,7 +127,6 @@ public class IOURingBPFFilter extends Struct<IOURingBPFFilter> implements Native
         filter_len(filter_len);
         pdu_size(pdu_size);
         filter_ptr(filter_ptr);
-
         return this;
     }
 
@@ -162,7 +156,7 @@ public class IOURingBPFFilter extends Struct<IOURingBPFFilter> implements Native
 
     /** Returns a new {@code IOURingBPFFilter} instance allocated with {@link BufferUtils}. */
     public static IOURingBPFFilter create() {
-        ByteBuffer container = BufferUtils.createByteBuffer(SIZEOF);
+        var container = BufferUtils.createByteBuffer(SIZEOF);
         return new IOURingBPFFilter(memAddress(container), container);
     }
 
@@ -200,7 +194,7 @@ public class IOURingBPFFilter extends Struct<IOURingBPFFilter> implements Native
      * @param capacity the buffer capacity
      */
     public static IOURingBPFFilter.Buffer create(int capacity) {
-        ByteBuffer container = __create(capacity, SIZEOF);
+        var container = __create(capacity, SIZEOF);
         return new Buffer(memAddress(container), container, -1, 0, capacity, capacity);
     }
 
@@ -259,24 +253,20 @@ public class IOURingBPFFilter extends Struct<IOURingBPFFilter> implements Native
 
     // -----------------------------------
 
-    /** Unsafe version of {@link #opcode}. */
+    /** Unsafe version of {@link #opcode() opcode}. */
     public static int nopcode(long struct) { return memGetInt(struct + IOURingBPFFilter.OPCODE); }
-    /** Unsafe version of {@link #flags}. */
+    /** Unsafe version of {@link #flags() flags}. */
     public static int nflags(long struct) { return memGetInt(struct + IOURingBPFFilter.FLAGS); }
-    /** Unsafe version of {@link #filter_len}. */
+    /** Unsafe version of {@link #filter_len() filter_len}. */
     public static int nfilter_len(long struct) { return memGetInt(struct + IOURingBPFFilter.FILTER_LEN); }
-    /** Unsafe version of {@link #pdu_size}. */
+    /** Unsafe version of {@link #pdu_size() pdu_size}. */
     public static byte npdu_size(long struct) { return memGetByte(struct + IOURingBPFFilter.PDU_SIZE); }
     static ByteBuffer nresv(long struct) { return memByteBuffer(struct + IOURingBPFFilter.RESV, 3); }
-    static byte nresv(long struct, int index) {
-        return memGetByte(struct + IOURingBPFFilter.RESV + check(index, 3) * 1);
-    }
-    /** Unsafe version of {@link #filter_ptr}. */
+    static byte nresv(long struct, int index) { return memGetByte(struct + IOURingBPFFilter.RESV + check(index, 3) * 1); }
+    /** Unsafe version of {@link #filter_ptr() filter_ptr}. */
     public static long nfilter_ptr(long struct) { return memGetLong(struct + IOURingBPFFilter.FILTER_PTR); }
     static LongBuffer nresv2(long struct) { return memLongBuffer(struct + IOURingBPFFilter.RESV2, 5); }
-    static long nresv2(long struct, int index) {
-        return memGetLong(struct + IOURingBPFFilter.RESV2 + check(index, 5) * 8);
-    }
+    static long nresv2(long struct, int index) { return memGetLong(struct + IOURingBPFFilter.RESV2 + check(index, 5) * 8); }
 
     /** Unsafe version of {@link #opcode(int) opcode}. */
     public static void nopcode(long struct, int value) { memPutInt(struct + IOURingBPFFilter.OPCODE, value); }
@@ -287,21 +277,21 @@ public class IOURingBPFFilter extends Struct<IOURingBPFFilter> implements Native
     /** Unsafe version of {@link #pdu_size(byte) pdu_size}. */
     public static void npdu_size(long struct, byte value) { memPutByte(struct + IOURingBPFFilter.PDU_SIZE, value); }
     static void nresv(long struct, ByteBuffer value) {
-        if (CHECKS) { checkGT(value, 3); }
+        if (CHECKS) {
+            checkGT(value, 3);
+        }
         memCopy(memAddress(value), struct + IOURingBPFFilter.RESV, value.remaining() * 1);
     }
-    static void nresv(long struct, int index, byte value) {
-        memPutByte(struct + IOURingBPFFilter.RESV + check(index, 3) * 1, value);
-    }
+    static void nresv(long struct, int index, byte value) { memPutByte(struct + IOURingBPFFilter.RESV + check(index, 3) * 1, value); }
     /** Unsafe version of {@link #filter_ptr(long) filter_ptr}. */
     public static void nfilter_ptr(long struct, long value) { memPutLong(struct + IOURingBPFFilter.FILTER_PTR, value); }
     static void nresv2(long struct, LongBuffer value) {
-        if (CHECKS) { checkGT(value, 5); }
+        if (CHECKS) {
+            checkGT(value, 5);
+        }
         memCopy(memAddress(value), struct + IOURingBPFFilter.RESV2, value.remaining() * 8);
     }
-    static void nresv2(long struct, int index, long value) {
-        memPutLong(struct + IOURingBPFFilter.RESV2 + check(index, 5) * 8, value);
-    }
+    static void nresv2(long struct, int index, long value) { memPutLong(struct + IOURingBPFFilter.RESV2 + check(index, 5) * 8, value); }
 
     // -----------------------------------
 
@@ -347,20 +337,15 @@ public class IOURingBPFFilter extends Struct<IOURingBPFFilter> implements Native
         }
 
         /** @return the value of the {@code opcode} field. */
-        @NativeType("__u32")
-        public int opcode() { return IOURingBPFFilter.nopcode(address()); }
+        public @NativeType("__u32") int opcode() { return IOURingBPFFilter.nopcode(address()); }
         /** @return the value of the {@code flags} field. */
-        @NativeType("__u32")
-        public int flags() { return IOURingBPFFilter.nflags(address()); }
+        public @NativeType("__u32") int flags() { return IOURingBPFFilter.nflags(address()); }
         /** @return the value of the {@code filter_len} field. */
-        @NativeType("__u32")
-        public int filter_len() { return IOURingBPFFilter.nfilter_len(address()); }
+        public @NativeType("__u32") int filter_len() { return IOURingBPFFilter.nfilter_len(address()); }
         /** @return the value of the {@code pdu_size} field. */
-        @NativeType("__u8")
-        public byte pdu_size() { return IOURingBPFFilter.npdu_size(address()); }
+        public @NativeType("__u8") byte pdu_size() { return IOURingBPFFilter.npdu_size(address()); }
         /** @return the value of the {@code filter_ptr} field. */
-        @NativeType("__u64")
-        public long filter_ptr() { return IOURingBPFFilter.nfilter_ptr(address()); }
+        public @NativeType("__u64") long filter_ptr() { return IOURingBPFFilter.nfilter_ptr(address()); }
 
         /** Sets the specified value to the {@code opcode} field. */
         public IOURingBPFFilter.Buffer opcode(@NativeType("__u32") int value) { IOURingBPFFilter.nopcode(address(), value); return this; }

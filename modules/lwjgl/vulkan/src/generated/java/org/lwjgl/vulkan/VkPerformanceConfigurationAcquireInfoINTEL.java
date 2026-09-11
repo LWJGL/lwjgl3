@@ -13,7 +13,6 @@ import org.lwjgl.*;
 import org.lwjgl.system.*;
 
 import static org.lwjgl.system.MemoryUtil.*;
-import static org.lwjgl.system.MemoryStack.*;
 
 /**
  * <pre>{@code
@@ -38,7 +37,7 @@ public class VkPerformanceConfigurationAcquireInfoINTEL extends Struct<VkPerform
         TYPE;
 
     static {
-        Layout layout = __struct(
+        var layout = __struct(
             __member(4),
             __member(POINTER_SIZE),
             __member(4)
@@ -68,21 +67,19 @@ public class VkPerformanceConfigurationAcquireInfoINTEL extends Struct<VkPerform
      * <p>The created instance holds a strong reference to the container object.</p>
      */
     public VkPerformanceConfigurationAcquireInfoINTEL(ByteBuffer container) {
-        super(memAddress(container), __checkContainer(container, SIZEOF));
+        __checkContainer(container, SIZEOF);
+        super(memAddress(container), container);
     }
 
     @Override
     public int sizeof() { return SIZEOF; }
 
     /** @return the value of the {@code sType} field. */
-    @NativeType("VkStructureType")
-    public int sType() { return nsType(address()); }
+    public @NativeType("VkStructureType") int sType() { return nsType(address()); }
     /** @return the value of the {@code pNext} field. */
-    @NativeType("void const *")
-    public long pNext() { return npNext(address()); }
+    public @NativeType("void const *") long pNext() { return npNext(address()); }
     /** @return the value of the {@code type} field. */
-    @NativeType("VkPerformanceConfigurationTypeINTEL")
-    public int type() { return ntype(address()); }
+    public @NativeType("VkPerformanceConfigurationTypeINTEL") int type() { return ntype(address()); }
 
     /** Sets the specified value to the {@code sType} field. */
     public VkPerformanceConfigurationAcquireInfoINTEL sType(@NativeType("VkStructureType") int value) { nsType(address(), value); return this; }
@@ -102,7 +99,6 @@ public class VkPerformanceConfigurationAcquireInfoINTEL extends Struct<VkPerform
         sType(sType);
         pNext(pNext);
         type(type);
-
         return this;
     }
 
@@ -132,7 +128,7 @@ public class VkPerformanceConfigurationAcquireInfoINTEL extends Struct<VkPerform
 
     /** Returns a new {@code VkPerformanceConfigurationAcquireInfoINTEL} instance allocated with {@link BufferUtils}. */
     public static VkPerformanceConfigurationAcquireInfoINTEL create() {
-        ByteBuffer container = BufferUtils.createByteBuffer(SIZEOF);
+        var container = BufferUtils.createByteBuffer(SIZEOF);
         return new VkPerformanceConfigurationAcquireInfoINTEL(memAddress(container), container);
     }
 
@@ -170,7 +166,7 @@ public class VkPerformanceConfigurationAcquireInfoINTEL extends Struct<VkPerform
      * @param capacity the buffer capacity
      */
     public static VkPerformanceConfigurationAcquireInfoINTEL.Buffer create(int capacity) {
-        ByteBuffer container = __create(capacity, SIZEOF);
+        var container = __create(capacity, SIZEOF);
         return new Buffer(memAddress(container), container, -1, 0, capacity, capacity);
     }
 
@@ -229,11 +225,11 @@ public class VkPerformanceConfigurationAcquireInfoINTEL extends Struct<VkPerform
 
     // -----------------------------------
 
-    /** Unsafe version of {@link #sType}. */
+    /** Unsafe version of {@link #sType() sType}. */
     public static int nsType(long struct) { return memGetInt(struct + VkPerformanceConfigurationAcquireInfoINTEL.STYPE); }
-    /** Unsafe version of {@link #pNext}. */
+    /** Unsafe version of {@link #pNext() pNext}. */
     public static long npNext(long struct) { return memGetAddress(struct + VkPerformanceConfigurationAcquireInfoINTEL.PNEXT); }
-    /** Unsafe version of {@link #type}. */
+    /** Unsafe version of {@link #type() type}. */
     public static int ntype(long struct) { return memGetInt(struct + VkPerformanceConfigurationAcquireInfoINTEL.TYPE); }
 
     /** Unsafe version of {@link #sType(int) sType}. */
@@ -287,14 +283,11 @@ public class VkPerformanceConfigurationAcquireInfoINTEL extends Struct<VkPerform
         }
 
         /** @return the value of the {@code sType} field. */
-        @NativeType("VkStructureType")
-        public int sType() { return VkPerformanceConfigurationAcquireInfoINTEL.nsType(address()); }
+        public @NativeType("VkStructureType") int sType() { return VkPerformanceConfigurationAcquireInfoINTEL.nsType(address()); }
         /** @return the value of the {@code pNext} field. */
-        @NativeType("void const *")
-        public long pNext() { return VkPerformanceConfigurationAcquireInfoINTEL.npNext(address()); }
+        public @NativeType("void const *") long pNext() { return VkPerformanceConfigurationAcquireInfoINTEL.npNext(address()); }
         /** @return the value of the {@code type} field. */
-        @NativeType("VkPerformanceConfigurationTypeINTEL")
-        public int type() { return VkPerformanceConfigurationAcquireInfoINTEL.ntype(address()); }
+        public @NativeType("VkPerformanceConfigurationTypeINTEL") int type() { return VkPerformanceConfigurationAcquireInfoINTEL.ntype(address()); }
 
         /** Sets the specified value to the {@code sType} field. */
         public VkPerformanceConfigurationAcquireInfoINTEL.Buffer sType(@NativeType("VkStructureType") int value) { VkPerformanceConfigurationAcquireInfoINTEL.nsType(address(), value); return this; }

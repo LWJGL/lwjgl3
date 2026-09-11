@@ -13,7 +13,6 @@ import org.lwjgl.*;
 import org.lwjgl.system.*;
 
 import static org.lwjgl.system.MemoryUtil.*;
-import static org.lwjgl.system.MemoryStack.*;
 
 /**
  * <pre><code>
@@ -41,7 +40,7 @@ public class XrSpatialMeshDataEXT extends Struct<XrSpatialMeshDataEXT> implement
         XrPosef.createSafe(NULL);
         XrSpatialBufferEXT.createSafe(NULL);
 
-        Layout layout = __struct(
+        var layout = __struct(
             __member(XrPosef.SIZEOF, XrPosef.ALIGNOF),
             __member(XrSpatialBufferEXT.SIZEOF, XrSpatialBufferEXT.ALIGNOF),
             __member(XrSpatialBufferEXT.SIZEOF, XrSpatialBufferEXT.ALIGNOF)
@@ -71,7 +70,8 @@ public class XrSpatialMeshDataEXT extends Struct<XrSpatialMeshDataEXT> implement
      * <p>The created instance holds a strong reference to the container object.</p>
      */
     public XrSpatialMeshDataEXT(ByteBuffer container) {
-        super(memAddress(container), __checkContainer(container, SIZEOF));
+        __checkContainer(container, SIZEOF);
+        super(memAddress(container), container);
     }
 
     @Override
@@ -106,7 +106,6 @@ public class XrSpatialMeshDataEXT extends Struct<XrSpatialMeshDataEXT> implement
         origin(origin);
         vertexBuffer(vertexBuffer);
         indexBuffer(indexBuffer);
-
         return this;
     }
 
@@ -136,7 +135,7 @@ public class XrSpatialMeshDataEXT extends Struct<XrSpatialMeshDataEXT> implement
 
     /** Returns a new {@code XrSpatialMeshDataEXT} instance allocated with {@link BufferUtils}. */
     public static XrSpatialMeshDataEXT create() {
-        ByteBuffer container = BufferUtils.createByteBuffer(SIZEOF);
+        var container = BufferUtils.createByteBuffer(SIZEOF);
         return new XrSpatialMeshDataEXT(memAddress(container), container);
     }
 
@@ -174,7 +173,7 @@ public class XrSpatialMeshDataEXT extends Struct<XrSpatialMeshDataEXT> implement
      * @param capacity the buffer capacity
      */
     public static XrSpatialMeshDataEXT.Buffer create(int capacity) {
-        ByteBuffer container = __create(capacity, SIZEOF);
+        var container = __create(capacity, SIZEOF);
         return new Buffer(memAddress(container), container, -1, 0, capacity, capacity);
     }
 
@@ -233,11 +232,11 @@ public class XrSpatialMeshDataEXT extends Struct<XrSpatialMeshDataEXT> implement
 
     // -----------------------------------
 
-    /** Unsafe version of {@link #origin}. */
+    /** Unsafe version of {@link #origin() origin}. */
     public static XrPosef norigin(long struct) { return XrPosef.create(struct + XrSpatialMeshDataEXT.ORIGIN); }
-    /** Unsafe version of {@link #vertexBuffer}. */
+    /** Unsafe version of {@link #vertexBuffer() vertexBuffer}. */
     public static XrSpatialBufferEXT nvertexBuffer(long struct) { return XrSpatialBufferEXT.create(struct + XrSpatialMeshDataEXT.VERTEXBUFFER); }
-    /** Unsafe version of {@link #indexBuffer}. */
+    /** Unsafe version of {@link #indexBuffer() indexBuffer}. */
     public static XrSpatialBufferEXT nindexBuffer(long struct) { return XrSpatialBufferEXT.create(struct + XrSpatialMeshDataEXT.INDEXBUFFER); }
 
     /** Unsafe version of {@link #origin(XrPosef) origin}. */

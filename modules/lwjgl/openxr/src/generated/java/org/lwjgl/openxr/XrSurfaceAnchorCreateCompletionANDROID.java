@@ -13,7 +13,6 @@ import org.lwjgl.*;
 import org.lwjgl.system.*;
 
 import static org.lwjgl.system.MemoryUtil.*;
-import static org.lwjgl.system.MemoryStack.*;
 
 /**
  * <pre>{@code
@@ -40,7 +39,7 @@ public class XrSurfaceAnchorCreateCompletionANDROID extends Struct<XrSurfaceAnch
         ANCHORENTITYID;
 
     static {
-        Layout layout = __struct(
+        var layout = __struct(
             __member(4),
             __member(POINTER_SIZE),
             __member(4),
@@ -72,24 +71,21 @@ public class XrSurfaceAnchorCreateCompletionANDROID extends Struct<XrSurfaceAnch
      * <p>The created instance holds a strong reference to the container object.</p>
      */
     public XrSurfaceAnchorCreateCompletionANDROID(ByteBuffer container) {
-        super(memAddress(container), __checkContainer(container, SIZEOF));
+        __checkContainer(container, SIZEOF);
+        super(memAddress(container), container);
     }
 
     @Override
     public int sizeof() { return SIZEOF; }
 
     /** @return the value of the {@code type} field. */
-    @NativeType("XrStructureType")
-    public int type() { return ntype(address()); }
+    public @NativeType("XrStructureType") int type() { return ntype(address()); }
     /** @return the value of the {@code next} field. */
-    @NativeType("void *")
-    public long next() { return nnext(address()); }
+    public @NativeType("void *") long next() { return nnext(address()); }
     /** @return the value of the {@code futureResult} field. */
-    @NativeType("XrResult")
-    public int futureResult() { return nfutureResult(address()); }
+    public @NativeType("XrResult") int futureResult() { return nfutureResult(address()); }
     /** @return the value of the {@code anchorEntityId} field. */
-    @NativeType("XrSpatialEntityIdEXT")
-    public long anchorEntityId() { return nanchorEntityId(address()); }
+    public @NativeType("XrSpatialEntityIdEXT") long anchorEntityId() { return nanchorEntityId(address()); }
 
     /** Sets the specified value to the {@code type} field. */
     public XrSurfaceAnchorCreateCompletionANDROID type(@NativeType("XrStructureType") int value) { ntype(address(), value); return this; }
@@ -113,7 +109,6 @@ public class XrSurfaceAnchorCreateCompletionANDROID extends Struct<XrSurfaceAnch
         next(next);
         futureResult(futureResult);
         anchorEntityId(anchorEntityId);
-
         return this;
     }
 
@@ -143,7 +138,7 @@ public class XrSurfaceAnchorCreateCompletionANDROID extends Struct<XrSurfaceAnch
 
     /** Returns a new {@code XrSurfaceAnchorCreateCompletionANDROID} instance allocated with {@link BufferUtils}. */
     public static XrSurfaceAnchorCreateCompletionANDROID create() {
-        ByteBuffer container = BufferUtils.createByteBuffer(SIZEOF);
+        var container = BufferUtils.createByteBuffer(SIZEOF);
         return new XrSurfaceAnchorCreateCompletionANDROID(memAddress(container), container);
     }
 
@@ -186,7 +181,7 @@ public class XrSurfaceAnchorCreateCompletionANDROID extends Struct<XrSurfaceAnch
      * @param capacity the buffer capacity
      */
     public static XrSurfaceAnchorCreateCompletionANDROID.Buffer create(int capacity) {
-        ByteBuffer container = __create(capacity, SIZEOF);
+        var container = __create(capacity, SIZEOF);
         return new Buffer(memAddress(container), container, -1, 0, capacity, capacity);
     }
 
@@ -250,13 +245,13 @@ public class XrSurfaceAnchorCreateCompletionANDROID extends Struct<XrSurfaceAnch
 
     // -----------------------------------
 
-    /** Unsafe version of {@link #type}. */
+    /** Unsafe version of {@link #type() type}. */
     public static int ntype(long struct) { return memGetInt(struct + XrSurfaceAnchorCreateCompletionANDROID.TYPE); }
-    /** Unsafe version of {@link #next}. */
+    /** Unsafe version of {@link #next() next}. */
     public static long nnext(long struct) { return memGetAddress(struct + XrSurfaceAnchorCreateCompletionANDROID.NEXT); }
-    /** Unsafe version of {@link #futureResult}. */
+    /** Unsafe version of {@link #futureResult() futureResult}. */
     public static int nfutureResult(long struct) { return memGetInt(struct + XrSurfaceAnchorCreateCompletionANDROID.FUTURERESULT); }
-    /** Unsafe version of {@link #anchorEntityId}. */
+    /** Unsafe version of {@link #anchorEntityId() anchorEntityId}. */
     public static long nanchorEntityId(long struct) { return memGetLong(struct + XrSurfaceAnchorCreateCompletionANDROID.ANCHORENTITYID); }
 
     /** Unsafe version of {@link #type(int) type}. */
@@ -312,17 +307,13 @@ public class XrSurfaceAnchorCreateCompletionANDROID extends Struct<XrSurfaceAnch
         }
 
         /** @return the value of the {@code type} field. */
-        @NativeType("XrStructureType")
-        public int type() { return XrSurfaceAnchorCreateCompletionANDROID.ntype(address()); }
+        public @NativeType("XrStructureType") int type() { return XrSurfaceAnchorCreateCompletionANDROID.ntype(address()); }
         /** @return the value of the {@code next} field. */
-        @NativeType("void *")
-        public long next() { return XrSurfaceAnchorCreateCompletionANDROID.nnext(address()); }
+        public @NativeType("void *") long next() { return XrSurfaceAnchorCreateCompletionANDROID.nnext(address()); }
         /** @return the value of the {@code futureResult} field. */
-        @NativeType("XrResult")
-        public int futureResult() { return XrSurfaceAnchorCreateCompletionANDROID.nfutureResult(address()); }
+        public @NativeType("XrResult") int futureResult() { return XrSurfaceAnchorCreateCompletionANDROID.nfutureResult(address()); }
         /** @return the value of the {@code anchorEntityId} field. */
-        @NativeType("XrSpatialEntityIdEXT")
-        public long anchorEntityId() { return XrSurfaceAnchorCreateCompletionANDROID.nanchorEntityId(address()); }
+        public @NativeType("XrSpatialEntityIdEXT") long anchorEntityId() { return XrSurfaceAnchorCreateCompletionANDROID.nanchorEntityId(address()); }
 
         /** Sets the specified value to the {@code type} field. */
         public XrSurfaceAnchorCreateCompletionANDROID.Buffer type(@NativeType("XrStructureType") int value) { XrSurfaceAnchorCreateCompletionANDROID.ntype(address(), value); return this; }

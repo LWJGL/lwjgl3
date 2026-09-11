@@ -14,7 +14,6 @@ import org.lwjgl.system.*;
 
 import static org.lwjgl.system.Checks.*;
 import static org.lwjgl.system.MemoryUtil.*;
-import static org.lwjgl.system.MemoryStack.*;
 
 /**
  * <pre>{@code
@@ -41,7 +40,7 @@ public class VkPipelineShaderStageNodeCreateInfoAMDX extends Struct<VkPipelineSh
         INDEX;
 
     static {
-        Layout layout = __struct(
+        var layout = __struct(
             __member(4),
             __member(POINTER_SIZE),
             __member(POINTER_SIZE),
@@ -73,27 +72,23 @@ public class VkPipelineShaderStageNodeCreateInfoAMDX extends Struct<VkPipelineSh
      * <p>The created instance holds a strong reference to the container object.</p>
      */
     public VkPipelineShaderStageNodeCreateInfoAMDX(ByteBuffer container) {
-        super(memAddress(container), __checkContainer(container, SIZEOF));
+        __checkContainer(container, SIZEOF);
+        super(memAddress(container), container);
     }
 
     @Override
     public int sizeof() { return SIZEOF; }
 
     /** @return the value of the {@code sType} field. */
-    @NativeType("VkStructureType")
-    public int sType() { return nsType(address()); }
+    public @NativeType("VkStructureType") int sType() { return nsType(address()); }
     /** @return the value of the {@code pNext} field. */
-    @NativeType("void const *")
-    public long pNext() { return npNext(address()); }
+    public @NativeType("void const *") long pNext() { return npNext(address()); }
     /** @return a {@link ByteBuffer} view of the null-terminated string pointed to by the {@code pName} field. */
-    @NativeType("char const *")
-    public @Nullable ByteBuffer pName() { return npName(address()); }
+    public @Nullable @NativeType("char const *") ByteBuffer pName() { return npName(address()); }
     /** @return the null-terminated string pointed to by the {@code pName} field. */
-    @NativeType("char const *")
-    public @Nullable String pNameString() { return npNameString(address()); }
+    public @Nullable @NativeType("char const *") String pNameString() { return npNameString(address()); }
     /** @return the value of the {@code index} field. */
-    @NativeType("uint32_t")
-    public int index() { return nindex(address()); }
+    public @NativeType("uint32_t") int index() { return nindex(address()); }
 
     /** Sets the specified value to the {@code sType} field. */
     public VkPipelineShaderStageNodeCreateInfoAMDX sType(@NativeType("VkStructureType") int value) { nsType(address(), value); return this; }
@@ -117,7 +112,6 @@ public class VkPipelineShaderStageNodeCreateInfoAMDX extends Struct<VkPipelineSh
         pNext(pNext);
         pName(pName);
         index(index);
-
         return this;
     }
 
@@ -147,7 +141,7 @@ public class VkPipelineShaderStageNodeCreateInfoAMDX extends Struct<VkPipelineSh
 
     /** Returns a new {@code VkPipelineShaderStageNodeCreateInfoAMDX} instance allocated with {@link BufferUtils}. */
     public static VkPipelineShaderStageNodeCreateInfoAMDX create() {
-        ByteBuffer container = BufferUtils.createByteBuffer(SIZEOF);
+        var container = BufferUtils.createByteBuffer(SIZEOF);
         return new VkPipelineShaderStageNodeCreateInfoAMDX(memAddress(container), container);
     }
 
@@ -185,7 +179,7 @@ public class VkPipelineShaderStageNodeCreateInfoAMDX extends Struct<VkPipelineSh
      * @param capacity the buffer capacity
      */
     public static VkPipelineShaderStageNodeCreateInfoAMDX.Buffer create(int capacity) {
-        ByteBuffer container = __create(capacity, SIZEOF);
+        var container = __create(capacity, SIZEOF);
         return new Buffer(memAddress(container), container, -1, 0, capacity, capacity);
     }
 
@@ -244,15 +238,15 @@ public class VkPipelineShaderStageNodeCreateInfoAMDX extends Struct<VkPipelineSh
 
     // -----------------------------------
 
-    /** Unsafe version of {@link #sType}. */
+    /** Unsafe version of {@link #sType() sType}. */
     public static int nsType(long struct) { return memGetInt(struct + VkPipelineShaderStageNodeCreateInfoAMDX.STYPE); }
-    /** Unsafe version of {@link #pNext}. */
+    /** Unsafe version of {@link #pNext() pNext}. */
     public static long npNext(long struct) { return memGetAddress(struct + VkPipelineShaderStageNodeCreateInfoAMDX.PNEXT); }
-    /** Unsafe version of {@link #pName}. */
+    /** Unsafe version of {@link #pName() pName}. */
     public static @Nullable ByteBuffer npName(long struct) { return memByteBufferNT1Safe(memGetAddress(struct + VkPipelineShaderStageNodeCreateInfoAMDX.PNAME)); }
-    /** Unsafe version of {@link #pNameString}. */
+    /** Unsafe version of {@link #pNameString() pNameString}. */
     public static @Nullable String npNameString(long struct) { return memUTF8Safe(memGetAddress(struct + VkPipelineShaderStageNodeCreateInfoAMDX.PNAME)); }
-    /** Unsafe version of {@link #index}. */
+    /** Unsafe version of {@link #index() index}. */
     public static int nindex(long struct) { return memGetInt(struct + VkPipelineShaderStageNodeCreateInfoAMDX.INDEX); }
 
     /** Unsafe version of {@link #sType(int) sType}. */
@@ -261,7 +255,9 @@ public class VkPipelineShaderStageNodeCreateInfoAMDX extends Struct<VkPipelineSh
     public static void npNext(long struct, long value) { memPutAddress(struct + VkPipelineShaderStageNodeCreateInfoAMDX.PNEXT, value); }
     /** Unsafe version of {@link #pName(ByteBuffer) pName}. */
     public static void npName(long struct, @Nullable ByteBuffer value) {
-        if (CHECKS) { checkNT1Safe(value); }
+        if (CHECKS) {
+            checkNT1Safe(value);
+        }
         memPutAddress(struct + VkPipelineShaderStageNodeCreateInfoAMDX.PNAME, memAddressSafe(value));
     }
     /** Unsafe version of {@link #index(int) index}. */
@@ -311,20 +307,15 @@ public class VkPipelineShaderStageNodeCreateInfoAMDX extends Struct<VkPipelineSh
         }
 
         /** @return the value of the {@code sType} field. */
-        @NativeType("VkStructureType")
-        public int sType() { return VkPipelineShaderStageNodeCreateInfoAMDX.nsType(address()); }
+        public @NativeType("VkStructureType") int sType() { return VkPipelineShaderStageNodeCreateInfoAMDX.nsType(address()); }
         /** @return the value of the {@code pNext} field. */
-        @NativeType("void const *")
-        public long pNext() { return VkPipelineShaderStageNodeCreateInfoAMDX.npNext(address()); }
+        public @NativeType("void const *") long pNext() { return VkPipelineShaderStageNodeCreateInfoAMDX.npNext(address()); }
         /** @return a {@link ByteBuffer} view of the null-terminated string pointed to by the {@code pName} field. */
-        @NativeType("char const *")
-        public @Nullable ByteBuffer pName() { return VkPipelineShaderStageNodeCreateInfoAMDX.npName(address()); }
+        public @Nullable @NativeType("char const *") ByteBuffer pName() { return VkPipelineShaderStageNodeCreateInfoAMDX.npName(address()); }
         /** @return the null-terminated string pointed to by the {@code pName} field. */
-        @NativeType("char const *")
-        public @Nullable String pNameString() { return VkPipelineShaderStageNodeCreateInfoAMDX.npNameString(address()); }
+        public @Nullable @NativeType("char const *") String pNameString() { return VkPipelineShaderStageNodeCreateInfoAMDX.npNameString(address()); }
         /** @return the value of the {@code index} field. */
-        @NativeType("uint32_t")
-        public int index() { return VkPipelineShaderStageNodeCreateInfoAMDX.nindex(address()); }
+        public @NativeType("uint32_t") int index() { return VkPipelineShaderStageNodeCreateInfoAMDX.nindex(address()); }
 
         /** Sets the specified value to the {@code sType} field. */
         public VkPipelineShaderStageNodeCreateInfoAMDX.Buffer sType(@NativeType("VkStructureType") int value) { VkPipelineShaderStageNodeCreateInfoAMDX.nsType(address(), value); return this; }

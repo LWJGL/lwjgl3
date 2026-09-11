@@ -13,7 +13,6 @@ import org.lwjgl.*;
 import org.lwjgl.system.*;
 
 import static org.lwjgl.system.MemoryUtil.*;
-import static org.lwjgl.system.MemoryStack.*;
 
 /**
  * <pre>{@code
@@ -42,7 +41,7 @@ public class XrCameraImageBD extends Struct<XrCameraImageBD> implements NativeRe
         IMAGEID;
 
     static {
-        Layout layout = __struct(
+        var layout = __struct(
             __member(4),
             __member(POINTER_SIZE),
             __member(4),
@@ -76,27 +75,23 @@ public class XrCameraImageBD extends Struct<XrCameraImageBD> implements NativeRe
      * <p>The created instance holds a strong reference to the container object.</p>
      */
     public XrCameraImageBD(ByteBuffer container) {
-        super(memAddress(container), __checkContainer(container, SIZEOF));
+        __checkContainer(container, SIZEOF);
+        super(memAddress(container), container);
     }
 
     @Override
     public int sizeof() { return SIZEOF; }
 
     /** @return the value of the {@code type} field. */
-    @NativeType("XrStructureType")
-    public int type() { return ntype(address()); }
+    public @NativeType("XrStructureType") int type() { return ntype(address()); }
     /** @return the value of the {@code next} field. */
-    @NativeType("void const *")
-    public long next() { return nnext(address()); }
+    public @NativeType("void const *") long next() { return nnext(address()); }
     /** @return the value of the {@code available} field. */
-    @NativeType("XrBool32")
-    public boolean available() { return navailable(address()) != 0; }
+    public @NativeType("XrBool32") boolean available() { return navailable(address()) != 0; }
     /** @return the value of the {@code captureTime} field. */
-    @NativeType("XrTime")
-    public long captureTime() { return ncaptureTime(address()); }
+    public @NativeType("XrTime") long captureTime() { return ncaptureTime(address()); }
     /** @return the value of the {@code imageId} field. */
-    @NativeType("XrCameraImageIdBD")
-    public long imageId() { return nimageId(address()); }
+    public @NativeType("XrCameraImageIdBD") long imageId() { return nimageId(address()); }
 
     /** Sets the specified value to the {@code type} field. */
     public XrCameraImageBD type(@NativeType("XrStructureType") int value) { ntype(address(), value); return this; }
@@ -124,7 +119,6 @@ public class XrCameraImageBD extends Struct<XrCameraImageBD> implements NativeRe
         available(available);
         captureTime(captureTime);
         imageId(imageId);
-
         return this;
     }
 
@@ -154,7 +148,7 @@ public class XrCameraImageBD extends Struct<XrCameraImageBD> implements NativeRe
 
     /** Returns a new {@code XrCameraImageBD} instance allocated with {@link BufferUtils}. */
     public static XrCameraImageBD create() {
-        ByteBuffer container = BufferUtils.createByteBuffer(SIZEOF);
+        var container = BufferUtils.createByteBuffer(SIZEOF);
         return new XrCameraImageBD(memAddress(container), container);
     }
 
@@ -192,7 +186,7 @@ public class XrCameraImageBD extends Struct<XrCameraImageBD> implements NativeRe
      * @param capacity the buffer capacity
      */
     public static XrCameraImageBD.Buffer create(int capacity) {
-        ByteBuffer container = __create(capacity, SIZEOF);
+        var container = __create(capacity, SIZEOF);
         return new Buffer(memAddress(container), container, -1, 0, capacity, capacity);
     }
 
@@ -251,15 +245,15 @@ public class XrCameraImageBD extends Struct<XrCameraImageBD> implements NativeRe
 
     // -----------------------------------
 
-    /** Unsafe version of {@link #type}. */
+    /** Unsafe version of {@link #type() type}. */
     public static int ntype(long struct) { return memGetInt(struct + XrCameraImageBD.TYPE); }
-    /** Unsafe version of {@link #next}. */
+    /** Unsafe version of {@link #next() next}. */
     public static long nnext(long struct) { return memGetAddress(struct + XrCameraImageBD.NEXT); }
-    /** Unsafe version of {@link #available}. */
+    /** Unsafe version of {@link #available() available}. */
     public static int navailable(long struct) { return memGetInt(struct + XrCameraImageBD.AVAILABLE); }
-    /** Unsafe version of {@link #captureTime}. */
+    /** Unsafe version of {@link #captureTime() captureTime}. */
     public static long ncaptureTime(long struct) { return memGetLong(struct + XrCameraImageBD.CAPTURETIME); }
-    /** Unsafe version of {@link #imageId}. */
+    /** Unsafe version of {@link #imageId() imageId}. */
     public static long nimageId(long struct) { return memGetLong(struct + XrCameraImageBD.IMAGEID); }
 
     /** Unsafe version of {@link #type(int) type}. */
@@ -317,20 +311,15 @@ public class XrCameraImageBD extends Struct<XrCameraImageBD> implements NativeRe
         }
 
         /** @return the value of the {@code type} field. */
-        @NativeType("XrStructureType")
-        public int type() { return XrCameraImageBD.ntype(address()); }
+        public @NativeType("XrStructureType") int type() { return XrCameraImageBD.ntype(address()); }
         /** @return the value of the {@code next} field. */
-        @NativeType("void const *")
-        public long next() { return XrCameraImageBD.nnext(address()); }
+        public @NativeType("void const *") long next() { return XrCameraImageBD.nnext(address()); }
         /** @return the value of the {@code available} field. */
-        @NativeType("XrBool32")
-        public boolean available() { return XrCameraImageBD.navailable(address()) != 0; }
+        public @NativeType("XrBool32") boolean available() { return XrCameraImageBD.navailable(address()) != 0; }
         /** @return the value of the {@code captureTime} field. */
-        @NativeType("XrTime")
-        public long captureTime() { return XrCameraImageBD.ncaptureTime(address()); }
+        public @NativeType("XrTime") long captureTime() { return XrCameraImageBD.ncaptureTime(address()); }
         /** @return the value of the {@code imageId} field. */
-        @NativeType("XrCameraImageIdBD")
-        public long imageId() { return XrCameraImageBD.nimageId(address()); }
+        public @NativeType("XrCameraImageIdBD") long imageId() { return XrCameraImageBD.nimageId(address()); }
 
         /** Sets the specified value to the {@code type} field. */
         public XrCameraImageBD.Buffer type(@NativeType("XrStructureType") int value) { XrCameraImageBD.ntype(address(), value); return this; }

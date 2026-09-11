@@ -14,9 +14,6 @@ import org.lwjgl.system.*;
 
 import static org.lwjgl.system.Checks.*;
 import static org.lwjgl.system.MemoryUtil.*;
-import static org.lwjgl.system.MemoryStack.*;
-
-import static org.lwjgl.vulkan.video.STDVulkanVideoCodecVP9.*;
 
 /**
  * <pre><code>
@@ -73,7 +70,7 @@ public class StdVideoDecodeVP9PictureInfo extends Struct<StdVideoDecodeVP9Pictur
     static {
         StdVideoDecodeVP9PictureInfoFlags.createSafe(NULL);
 
-        Layout layout = __struct(
+        var layout = __struct(
             __member(StdVideoDecodeVP9PictureInfoFlags.SIZEOF, StdVideoDecodeVP9PictureInfoFlags.ALIGNOF),
             __member(4),
             __member(4),
@@ -133,7 +130,8 @@ public class StdVideoDecodeVP9PictureInfo extends Struct<StdVideoDecodeVP9Pictur
      * <p>The created instance holds a strong reference to the container object.</p>
      */
     public StdVideoDecodeVP9PictureInfo(ByteBuffer container) {
-        super(memAddress(container), __checkContainer(container, SIZEOF));
+        __checkContainer(container, SIZEOF);
+        super(memAddress(container), container);
     }
 
     @Override
@@ -142,53 +140,37 @@ public class StdVideoDecodeVP9PictureInfo extends Struct<StdVideoDecodeVP9Pictur
     /** @return a {@link StdVideoDecodeVP9PictureInfoFlags} view of the {@code flags} field. */
     public StdVideoDecodeVP9PictureInfoFlags flags() { return nflags(address()); }
     /** @return the value of the {@code profile} field. */
-    @NativeType("StdVideoVP9Profile")
-    public int profile() { return nprofile(address()); }
+    public @NativeType("StdVideoVP9Profile") int profile() { return nprofile(address()); }
     /** @return the value of the {@code frame_type} field. */
-    @NativeType("StdVideoVP9FrameType")
-    public int frame_type() { return nframe_type(address()); }
+    public @NativeType("StdVideoVP9FrameType") int frame_type() { return nframe_type(address()); }
     /** @return the value of the {@code frame_context_idx} field. */
-    @NativeType("uint8_t")
-    public byte frame_context_idx() { return nframe_context_idx(address()); }
+    public @NativeType("uint8_t") byte frame_context_idx() { return nframe_context_idx(address()); }
     /** @return the value of the {@code reset_frame_context} field. */
-    @NativeType("uint8_t")
-    public byte reset_frame_context() { return nreset_frame_context(address()); }
+    public @NativeType("uint8_t") byte reset_frame_context() { return nreset_frame_context(address()); }
     /** @return the value of the {@code refresh_frame_flags} field. */
-    @NativeType("uint8_t")
-    public byte refresh_frame_flags() { return nrefresh_frame_flags(address()); }
+    public @NativeType("uint8_t") byte refresh_frame_flags() { return nrefresh_frame_flags(address()); }
     /** @return the value of the {@code ref_frame_sign_bias_mask} field. */
-    @NativeType("uint8_t")
-    public byte ref_frame_sign_bias_mask() { return nref_frame_sign_bias_mask(address()); }
+    public @NativeType("uint8_t") byte ref_frame_sign_bias_mask() { return nref_frame_sign_bias_mask(address()); }
     /** @return the value of the {@code interpolation_filter} field. */
-    @NativeType("StdVideoVP9InterpolationFilter")
-    public int interpolation_filter() { return ninterpolation_filter(address()); }
+    public @NativeType("StdVideoVP9InterpolationFilter") int interpolation_filter() { return ninterpolation_filter(address()); }
     /** @return the value of the {@code base_q_idx} field. */
-    @NativeType("uint8_t")
-    public byte base_q_idx() { return nbase_q_idx(address()); }
+    public @NativeType("uint8_t") byte base_q_idx() { return nbase_q_idx(address()); }
     /** @return the value of the {@code delta_q_y_dc} field. */
-    @NativeType("int8_t")
-    public byte delta_q_y_dc() { return ndelta_q_y_dc(address()); }
+    public @NativeType("int8_t") byte delta_q_y_dc() { return ndelta_q_y_dc(address()); }
     /** @return the value of the {@code delta_q_uv_dc} field. */
-    @NativeType("int8_t")
-    public byte delta_q_uv_dc() { return ndelta_q_uv_dc(address()); }
+    public @NativeType("int8_t") byte delta_q_uv_dc() { return ndelta_q_uv_dc(address()); }
     /** @return the value of the {@code delta_q_uv_ac} field. */
-    @NativeType("int8_t")
-    public byte delta_q_uv_ac() { return ndelta_q_uv_ac(address()); }
+    public @NativeType("int8_t") byte delta_q_uv_ac() { return ndelta_q_uv_ac(address()); }
     /** @return the value of the {@code tile_cols_log2} field. */
-    @NativeType("uint8_t")
-    public byte tile_cols_log2() { return ntile_cols_log2(address()); }
+    public @NativeType("uint8_t") byte tile_cols_log2() { return ntile_cols_log2(address()); }
     /** @return the value of the {@code tile_rows_log2} field. */
-    @NativeType("uint8_t")
-    public byte tile_rows_log2() { return ntile_rows_log2(address()); }
+    public @NativeType("uint8_t") byte tile_rows_log2() { return ntile_rows_log2(address()); }
     /** @return a {@link StdVideoVP9ColorConfig} view of the struct pointed to by the {@code pColorConfig} field. */
-    @NativeType("StdVideoVP9ColorConfig const *")
-    public StdVideoVP9ColorConfig pColorConfig() { return npColorConfig(address()); }
+    public @NativeType("StdVideoVP9ColorConfig const *") StdVideoVP9ColorConfig pColorConfig() { return npColorConfig(address()); }
     /** @return a {@link StdVideoVP9LoopFilter} view of the struct pointed to by the {@code pLoopFilter} field. */
-    @NativeType("StdVideoVP9LoopFilter const *")
-    public StdVideoVP9LoopFilter pLoopFilter() { return npLoopFilter(address()); }
+    public @NativeType("StdVideoVP9LoopFilter const *") StdVideoVP9LoopFilter pLoopFilter() { return npLoopFilter(address()); }
     /** @return a {@link StdVideoVP9Segmentation} view of the struct pointed to by the {@code pSegmentation} field. */
-    @NativeType("StdVideoVP9Segmentation const *")
-    public StdVideoVP9Segmentation pSegmentation() { return npSegmentation(address()); }
+    public @NativeType("StdVideoVP9Segmentation const *") StdVideoVP9Segmentation pSegmentation() { return npSegmentation(address()); }
 
     /** Copies the specified {@link StdVideoDecodeVP9PictureInfoFlags} to the {@code flags} field. */
     public StdVideoDecodeVP9PictureInfo flags(StdVideoDecodeVP9PictureInfoFlags value) { nflags(address(), value); return this; }
@@ -264,7 +246,6 @@ public class StdVideoDecodeVP9PictureInfo extends Struct<StdVideoDecodeVP9Pictur
         pColorConfig(pColorConfig);
         pLoopFilter(pLoopFilter);
         pSegmentation(pSegmentation);
-
         return this;
     }
 
@@ -294,7 +275,7 @@ public class StdVideoDecodeVP9PictureInfo extends Struct<StdVideoDecodeVP9Pictur
 
     /** Returns a new {@code StdVideoDecodeVP9PictureInfo} instance allocated with {@link BufferUtils}. */
     public static StdVideoDecodeVP9PictureInfo create() {
-        ByteBuffer container = BufferUtils.createByteBuffer(SIZEOF);
+        var container = BufferUtils.createByteBuffer(SIZEOF);
         return new StdVideoDecodeVP9PictureInfo(memAddress(container), container);
     }
 
@@ -332,7 +313,7 @@ public class StdVideoDecodeVP9PictureInfo extends Struct<StdVideoDecodeVP9Pictur
      * @param capacity the buffer capacity
      */
     public static StdVideoDecodeVP9PictureInfo.Buffer create(int capacity) {
-        ByteBuffer container = __create(capacity, SIZEOF);
+        var container = __create(capacity, SIZEOF);
         return new Buffer(memAddress(container), container, -1, 0, capacity, capacity);
     }
 
@@ -391,43 +372,41 @@ public class StdVideoDecodeVP9PictureInfo extends Struct<StdVideoDecodeVP9Pictur
 
     // -----------------------------------
 
-    /** Unsafe version of {@link #flags}. */
+    /** Unsafe version of {@link #flags() flags}. */
     public static StdVideoDecodeVP9PictureInfoFlags nflags(long struct) { return StdVideoDecodeVP9PictureInfoFlags.create(struct + StdVideoDecodeVP9PictureInfo.FLAGS); }
-    /** Unsafe version of {@link #profile}. */
+    /** Unsafe version of {@link #profile() profile}. */
     public static int nprofile(long struct) { return memGetInt(struct + StdVideoDecodeVP9PictureInfo.PROFILE); }
-    /** Unsafe version of {@link #frame_type}. */
+    /** Unsafe version of {@link #frame_type() frame_type}. */
     public static int nframe_type(long struct) { return memGetInt(struct + StdVideoDecodeVP9PictureInfo.FRAME_TYPE); }
-    /** Unsafe version of {@link #frame_context_idx}. */
+    /** Unsafe version of {@link #frame_context_idx() frame_context_idx}. */
     public static byte nframe_context_idx(long struct) { return memGetByte(struct + StdVideoDecodeVP9PictureInfo.FRAME_CONTEXT_IDX); }
-    /** Unsafe version of {@link #reset_frame_context}. */
+    /** Unsafe version of {@link #reset_frame_context() reset_frame_context}. */
     public static byte nreset_frame_context(long struct) { return memGetByte(struct + StdVideoDecodeVP9PictureInfo.RESET_FRAME_CONTEXT); }
-    /** Unsafe version of {@link #refresh_frame_flags}. */
+    /** Unsafe version of {@link #refresh_frame_flags() refresh_frame_flags}. */
     public static byte nrefresh_frame_flags(long struct) { return memGetByte(struct + StdVideoDecodeVP9PictureInfo.REFRESH_FRAME_FLAGS); }
-    /** Unsafe version of {@link #ref_frame_sign_bias_mask}. */
+    /** Unsafe version of {@link #ref_frame_sign_bias_mask() ref_frame_sign_bias_mask}. */
     public static byte nref_frame_sign_bias_mask(long struct) { return memGetByte(struct + StdVideoDecodeVP9PictureInfo.REF_FRAME_SIGN_BIAS_MASK); }
-    /** Unsafe version of {@link #interpolation_filter}. */
+    /** Unsafe version of {@link #interpolation_filter() interpolation_filter}. */
     public static int ninterpolation_filter(long struct) { return memGetInt(struct + StdVideoDecodeVP9PictureInfo.INTERPOLATION_FILTER); }
-    /** Unsafe version of {@link #base_q_idx}. */
+    /** Unsafe version of {@link #base_q_idx() base_q_idx}. */
     public static byte nbase_q_idx(long struct) { return memGetByte(struct + StdVideoDecodeVP9PictureInfo.BASE_Q_IDX); }
-    /** Unsafe version of {@link #delta_q_y_dc}. */
+    /** Unsafe version of {@link #delta_q_y_dc() delta_q_y_dc}. */
     public static byte ndelta_q_y_dc(long struct) { return memGetByte(struct + StdVideoDecodeVP9PictureInfo.DELTA_Q_Y_DC); }
-    /** Unsafe version of {@link #delta_q_uv_dc}. */
+    /** Unsafe version of {@link #delta_q_uv_dc() delta_q_uv_dc}. */
     public static byte ndelta_q_uv_dc(long struct) { return memGetByte(struct + StdVideoDecodeVP9PictureInfo.DELTA_Q_UV_DC); }
-    /** Unsafe version of {@link #delta_q_uv_ac}. */
+    /** Unsafe version of {@link #delta_q_uv_ac() delta_q_uv_ac}. */
     public static byte ndelta_q_uv_ac(long struct) { return memGetByte(struct + StdVideoDecodeVP9PictureInfo.DELTA_Q_UV_AC); }
-    /** Unsafe version of {@link #tile_cols_log2}. */
+    /** Unsafe version of {@link #tile_cols_log2() tile_cols_log2}. */
     public static byte ntile_cols_log2(long struct) { return memGetByte(struct + StdVideoDecodeVP9PictureInfo.TILE_COLS_LOG2); }
-    /** Unsafe version of {@link #tile_rows_log2}. */
+    /** Unsafe version of {@link #tile_rows_log2() tile_rows_log2}. */
     public static byte ntile_rows_log2(long struct) { return memGetByte(struct + StdVideoDecodeVP9PictureInfo.TILE_ROWS_LOG2); }
     static ShortBuffer nreserved1(long struct) { return memShortBuffer(struct + StdVideoDecodeVP9PictureInfo.RESERVED1, 3); }
-    static short nreserved1(long struct, int index) {
-        return memGetShort(struct + StdVideoDecodeVP9PictureInfo.RESERVED1 + check(index, 3) * 2);
-    }
-    /** Unsafe version of {@link #pColorConfig}. */
+    static short nreserved1(long struct, int index) { return memGetShort(struct + StdVideoDecodeVP9PictureInfo.RESERVED1 + check(index, 3) * 2); }
+    /** Unsafe version of {@link #pColorConfig() pColorConfig}. */
     public static StdVideoVP9ColorConfig npColorConfig(long struct) { return StdVideoVP9ColorConfig.create(memGetAddress(struct + StdVideoDecodeVP9PictureInfo.PCOLORCONFIG)); }
-    /** Unsafe version of {@link #pLoopFilter}. */
+    /** Unsafe version of {@link #pLoopFilter() pLoopFilter}. */
     public static StdVideoVP9LoopFilter npLoopFilter(long struct) { return StdVideoVP9LoopFilter.create(memGetAddress(struct + StdVideoDecodeVP9PictureInfo.PLOOPFILTER)); }
-    /** Unsafe version of {@link #pSegmentation}. */
+    /** Unsafe version of {@link #pSegmentation() pSegmentation}. */
     public static StdVideoVP9Segmentation npSegmentation(long struct) { return StdVideoVP9Segmentation.create(memGetAddress(struct + StdVideoDecodeVP9PictureInfo.PSEGMENTATION)); }
 
     /** Unsafe version of {@link #flags(StdVideoDecodeVP9PictureInfoFlags) flags}. */
@@ -459,12 +438,12 @@ public class StdVideoDecodeVP9PictureInfo extends Struct<StdVideoDecodeVP9Pictur
     /** Unsafe version of {@link #tile_rows_log2(byte) tile_rows_log2}. */
     public static void ntile_rows_log2(long struct, byte value) { memPutByte(struct + StdVideoDecodeVP9PictureInfo.TILE_ROWS_LOG2, value); }
     static void nreserved1(long struct, ShortBuffer value) {
-        if (CHECKS) { checkGT(value, 3); }
+        if (CHECKS) {
+            checkGT(value, 3);
+        }
         memCopy(memAddress(value), struct + StdVideoDecodeVP9PictureInfo.RESERVED1, value.remaining() * 2);
     }
-    static void nreserved1(long struct, int index, short value) {
-        memPutShort(struct + StdVideoDecodeVP9PictureInfo.RESERVED1 + check(index, 3) * 2, value);
-    }
+    static void nreserved1(long struct, int index, short value) { memPutShort(struct + StdVideoDecodeVP9PictureInfo.RESERVED1 + check(index, 3) * 2, value); }
     /** Unsafe version of {@link #pColorConfig(StdVideoVP9ColorConfig) pColorConfig}. */
     public static void npColorConfig(long struct, StdVideoVP9ColorConfig value) { memPutAddress(struct + StdVideoDecodeVP9PictureInfo.PCOLORCONFIG, value.address()); }
     /** Unsafe version of {@link #pLoopFilter(StdVideoVP9LoopFilter) pLoopFilter}. */
@@ -529,53 +508,37 @@ public class StdVideoDecodeVP9PictureInfo extends Struct<StdVideoDecodeVP9Pictur
         /** @return a {@link StdVideoDecodeVP9PictureInfoFlags} view of the {@code flags} field. */
         public StdVideoDecodeVP9PictureInfoFlags flags() { return StdVideoDecodeVP9PictureInfo.nflags(address()); }
         /** @return the value of the {@code profile} field. */
-        @NativeType("StdVideoVP9Profile")
-        public int profile() { return StdVideoDecodeVP9PictureInfo.nprofile(address()); }
+        public @NativeType("StdVideoVP9Profile") int profile() { return StdVideoDecodeVP9PictureInfo.nprofile(address()); }
         /** @return the value of the {@code frame_type} field. */
-        @NativeType("StdVideoVP9FrameType")
-        public int frame_type() { return StdVideoDecodeVP9PictureInfo.nframe_type(address()); }
+        public @NativeType("StdVideoVP9FrameType") int frame_type() { return StdVideoDecodeVP9PictureInfo.nframe_type(address()); }
         /** @return the value of the {@code frame_context_idx} field. */
-        @NativeType("uint8_t")
-        public byte frame_context_idx() { return StdVideoDecodeVP9PictureInfo.nframe_context_idx(address()); }
+        public @NativeType("uint8_t") byte frame_context_idx() { return StdVideoDecodeVP9PictureInfo.nframe_context_idx(address()); }
         /** @return the value of the {@code reset_frame_context} field. */
-        @NativeType("uint8_t")
-        public byte reset_frame_context() { return StdVideoDecodeVP9PictureInfo.nreset_frame_context(address()); }
+        public @NativeType("uint8_t") byte reset_frame_context() { return StdVideoDecodeVP9PictureInfo.nreset_frame_context(address()); }
         /** @return the value of the {@code refresh_frame_flags} field. */
-        @NativeType("uint8_t")
-        public byte refresh_frame_flags() { return StdVideoDecodeVP9PictureInfo.nrefresh_frame_flags(address()); }
+        public @NativeType("uint8_t") byte refresh_frame_flags() { return StdVideoDecodeVP9PictureInfo.nrefresh_frame_flags(address()); }
         /** @return the value of the {@code ref_frame_sign_bias_mask} field. */
-        @NativeType("uint8_t")
-        public byte ref_frame_sign_bias_mask() { return StdVideoDecodeVP9PictureInfo.nref_frame_sign_bias_mask(address()); }
+        public @NativeType("uint8_t") byte ref_frame_sign_bias_mask() { return StdVideoDecodeVP9PictureInfo.nref_frame_sign_bias_mask(address()); }
         /** @return the value of the {@code interpolation_filter} field. */
-        @NativeType("StdVideoVP9InterpolationFilter")
-        public int interpolation_filter() { return StdVideoDecodeVP9PictureInfo.ninterpolation_filter(address()); }
+        public @NativeType("StdVideoVP9InterpolationFilter") int interpolation_filter() { return StdVideoDecodeVP9PictureInfo.ninterpolation_filter(address()); }
         /** @return the value of the {@code base_q_idx} field. */
-        @NativeType("uint8_t")
-        public byte base_q_idx() { return StdVideoDecodeVP9PictureInfo.nbase_q_idx(address()); }
+        public @NativeType("uint8_t") byte base_q_idx() { return StdVideoDecodeVP9PictureInfo.nbase_q_idx(address()); }
         /** @return the value of the {@code delta_q_y_dc} field. */
-        @NativeType("int8_t")
-        public byte delta_q_y_dc() { return StdVideoDecodeVP9PictureInfo.ndelta_q_y_dc(address()); }
+        public @NativeType("int8_t") byte delta_q_y_dc() { return StdVideoDecodeVP9PictureInfo.ndelta_q_y_dc(address()); }
         /** @return the value of the {@code delta_q_uv_dc} field. */
-        @NativeType("int8_t")
-        public byte delta_q_uv_dc() { return StdVideoDecodeVP9PictureInfo.ndelta_q_uv_dc(address()); }
+        public @NativeType("int8_t") byte delta_q_uv_dc() { return StdVideoDecodeVP9PictureInfo.ndelta_q_uv_dc(address()); }
         /** @return the value of the {@code delta_q_uv_ac} field. */
-        @NativeType("int8_t")
-        public byte delta_q_uv_ac() { return StdVideoDecodeVP9PictureInfo.ndelta_q_uv_ac(address()); }
+        public @NativeType("int8_t") byte delta_q_uv_ac() { return StdVideoDecodeVP9PictureInfo.ndelta_q_uv_ac(address()); }
         /** @return the value of the {@code tile_cols_log2} field. */
-        @NativeType("uint8_t")
-        public byte tile_cols_log2() { return StdVideoDecodeVP9PictureInfo.ntile_cols_log2(address()); }
+        public @NativeType("uint8_t") byte tile_cols_log2() { return StdVideoDecodeVP9PictureInfo.ntile_cols_log2(address()); }
         /** @return the value of the {@code tile_rows_log2} field. */
-        @NativeType("uint8_t")
-        public byte tile_rows_log2() { return StdVideoDecodeVP9PictureInfo.ntile_rows_log2(address()); }
+        public @NativeType("uint8_t") byte tile_rows_log2() { return StdVideoDecodeVP9PictureInfo.ntile_rows_log2(address()); }
         /** @return a {@link StdVideoVP9ColorConfig} view of the struct pointed to by the {@code pColorConfig} field. */
-        @NativeType("StdVideoVP9ColorConfig const *")
-        public StdVideoVP9ColorConfig pColorConfig() { return StdVideoDecodeVP9PictureInfo.npColorConfig(address()); }
+        public @NativeType("StdVideoVP9ColorConfig const *") StdVideoVP9ColorConfig pColorConfig() { return StdVideoDecodeVP9PictureInfo.npColorConfig(address()); }
         /** @return a {@link StdVideoVP9LoopFilter} view of the struct pointed to by the {@code pLoopFilter} field. */
-        @NativeType("StdVideoVP9LoopFilter const *")
-        public StdVideoVP9LoopFilter pLoopFilter() { return StdVideoDecodeVP9PictureInfo.npLoopFilter(address()); }
+        public @NativeType("StdVideoVP9LoopFilter const *") StdVideoVP9LoopFilter pLoopFilter() { return StdVideoDecodeVP9PictureInfo.npLoopFilter(address()); }
         /** @return a {@link StdVideoVP9Segmentation} view of the struct pointed to by the {@code pSegmentation} field. */
-        @NativeType("StdVideoVP9Segmentation const *")
-        public StdVideoVP9Segmentation pSegmentation() { return StdVideoDecodeVP9PictureInfo.npSegmentation(address()); }
+        public @NativeType("StdVideoVP9Segmentation const *") StdVideoVP9Segmentation pSegmentation() { return StdVideoDecodeVP9PictureInfo.npSegmentation(address()); }
 
         /** Copies the specified {@link StdVideoDecodeVP9PictureInfoFlags} to the {@code flags} field. */
         public StdVideoDecodeVP9PictureInfo.Buffer flags(StdVideoDecodeVP9PictureInfoFlags value) { StdVideoDecodeVP9PictureInfo.nflags(address(), value); return this; }

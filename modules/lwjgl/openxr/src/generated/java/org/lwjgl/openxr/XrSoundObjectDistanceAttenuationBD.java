@@ -13,7 +13,6 @@ import org.lwjgl.*;
 import org.lwjgl.system.*;
 
 import static org.lwjgl.system.MemoryUtil.*;
-import static org.lwjgl.system.MemoryStack.*;
 
 /**
  * <pre><code>
@@ -48,7 +47,7 @@ public class XrSoundObjectDistanceAttenuationBD extends Struct<XrSoundObjectDist
         CUSTOMDISTANCEATTENUATIONCURVE;
 
     static {
-        Layout layout = __struct(
+        var layout = __struct(
             __member(4),
             __member(POINTER_SIZE),
             __member(4),
@@ -88,21 +87,19 @@ public class XrSoundObjectDistanceAttenuationBD extends Struct<XrSoundObjectDist
      * <p>The created instance holds a strong reference to the container object.</p>
      */
     public XrSoundObjectDistanceAttenuationBD(ByteBuffer container) {
-        super(memAddress(container), __checkContainer(container, SIZEOF));
+        __checkContainer(container, SIZEOF);
+        super(memAddress(container), container);
     }
 
     @Override
     public int sizeof() { return SIZEOF; }
 
     /** @return the value of the {@code type} field. */
-    @NativeType("XrStructureType")
-    public int type() { return ntype(address()); }
+    public @NativeType("XrStructureType") int type() { return ntype(address()); }
     /** @return the value of the {@code next} field. */
-    @NativeType("void const *")
-    public long next() { return nnext(address()); }
+    public @NativeType("void const *") long next() { return nnext(address()); }
     /** @return the value of the {@code distanceAttenuationType} field. */
-    @NativeType("XrSoundObjectDistanceAttenuationTypeBD")
-    public int distanceAttenuationType() { return ndistanceAttenuationType(address()); }
+    public @NativeType("XrSoundObjectDistanceAttenuationTypeBD") int distanceAttenuationType() { return ndistanceAttenuationType(address()); }
     /** @return the value of the {@code minAttenuationRange} field. */
     public float minAttenuationRange() { return nminAttenuationRange(address()); }
     /** @return the value of the {@code maxAttenuationRange} field. */
@@ -112,8 +109,7 @@ public class XrSoundObjectDistanceAttenuationBD extends Struct<XrSoundObjectDist
     /** @return the value of the {@code rolloffFactor} field. */
     public float rolloffFactor() { return nrolloffFactor(address()); }
     /** @return a {@link XrSoundObjectDistanceAttenuationCurveBD} view of the struct pointed to by the {@code customDistanceAttenuationCurve} field. */
-    @NativeType("XrSoundObjectDistanceAttenuationCurveBD *")
-    public @Nullable XrSoundObjectDistanceAttenuationCurveBD customDistanceAttenuationCurve() { return ncustomDistanceAttenuationCurve(address()); }
+    public @Nullable @NativeType("XrSoundObjectDistanceAttenuationCurveBD *") XrSoundObjectDistanceAttenuationCurveBD customDistanceAttenuationCurve() { return ncustomDistanceAttenuationCurve(address()); }
 
     /** Sets the specified value to the {@code type} field. */
     public XrSoundObjectDistanceAttenuationBD type(@NativeType("XrStructureType") int value) { ntype(address(), value); return this; }
@@ -153,7 +149,6 @@ public class XrSoundObjectDistanceAttenuationBD extends Struct<XrSoundObjectDist
         referenceDistance(referenceDistance);
         rolloffFactor(rolloffFactor);
         customDistanceAttenuationCurve(customDistanceAttenuationCurve);
-
         return this;
     }
 
@@ -183,7 +178,7 @@ public class XrSoundObjectDistanceAttenuationBD extends Struct<XrSoundObjectDist
 
     /** Returns a new {@code XrSoundObjectDistanceAttenuationBD} instance allocated with {@link BufferUtils}. */
     public static XrSoundObjectDistanceAttenuationBD create() {
-        ByteBuffer container = BufferUtils.createByteBuffer(SIZEOF);
+        var container = BufferUtils.createByteBuffer(SIZEOF);
         return new XrSoundObjectDistanceAttenuationBD(memAddress(container), container);
     }
 
@@ -221,7 +216,7 @@ public class XrSoundObjectDistanceAttenuationBD extends Struct<XrSoundObjectDist
      * @param capacity the buffer capacity
      */
     public static XrSoundObjectDistanceAttenuationBD.Buffer create(int capacity) {
-        ByteBuffer container = __create(capacity, SIZEOF);
+        var container = __create(capacity, SIZEOF);
         return new Buffer(memAddress(container), container, -1, 0, capacity, capacity);
     }
 
@@ -280,21 +275,21 @@ public class XrSoundObjectDistanceAttenuationBD extends Struct<XrSoundObjectDist
 
     // -----------------------------------
 
-    /** Unsafe version of {@link #type}. */
+    /** Unsafe version of {@link #type() type}. */
     public static int ntype(long struct) { return memGetInt(struct + XrSoundObjectDistanceAttenuationBD.TYPE); }
-    /** Unsafe version of {@link #next}. */
+    /** Unsafe version of {@link #next() next}. */
     public static long nnext(long struct) { return memGetAddress(struct + XrSoundObjectDistanceAttenuationBD.NEXT); }
-    /** Unsafe version of {@link #distanceAttenuationType}. */
+    /** Unsafe version of {@link #distanceAttenuationType() distanceAttenuationType}. */
     public static int ndistanceAttenuationType(long struct) { return memGetInt(struct + XrSoundObjectDistanceAttenuationBD.DISTANCEATTENUATIONTYPE); }
-    /** Unsafe version of {@link #minAttenuationRange}. */
+    /** Unsafe version of {@link #minAttenuationRange() minAttenuationRange}. */
     public static float nminAttenuationRange(long struct) { return memGetFloat(struct + XrSoundObjectDistanceAttenuationBD.MINATTENUATIONRANGE); }
-    /** Unsafe version of {@link #maxAttenuationRange}. */
+    /** Unsafe version of {@link #maxAttenuationRange() maxAttenuationRange}. */
     public static float nmaxAttenuationRange(long struct) { return memGetFloat(struct + XrSoundObjectDistanceAttenuationBD.MAXATTENUATIONRANGE); }
-    /** Unsafe version of {@link #referenceDistance}. */
+    /** Unsafe version of {@link #referenceDistance() referenceDistance}. */
     public static float nreferenceDistance(long struct) { return memGetFloat(struct + XrSoundObjectDistanceAttenuationBD.REFERENCEDISTANCE); }
-    /** Unsafe version of {@link #rolloffFactor}. */
+    /** Unsafe version of {@link #rolloffFactor() rolloffFactor}. */
     public static float nrolloffFactor(long struct) { return memGetFloat(struct + XrSoundObjectDistanceAttenuationBD.ROLLOFFFACTOR); }
-    /** Unsafe version of {@link #customDistanceAttenuationCurve}. */
+    /** Unsafe version of {@link #customDistanceAttenuationCurve() customDistanceAttenuationCurve}. */
     public static @Nullable XrSoundObjectDistanceAttenuationCurveBD ncustomDistanceAttenuationCurve(long struct) { return XrSoundObjectDistanceAttenuationCurveBD.createSafe(memGetAddress(struct + XrSoundObjectDistanceAttenuationBD.CUSTOMDISTANCEATTENUATIONCURVE)); }
 
     /** Unsafe version of {@link #type(int) type}. */
@@ -320,7 +315,7 @@ public class XrSoundObjectDistanceAttenuationBD extends Struct<XrSoundObjectDist
      * @param struct the struct to validate
      */
     public static void validate(long struct) {
-        long customDistanceAttenuationCurve = memGetAddress(struct + XrSoundObjectDistanceAttenuationBD.CUSTOMDISTANCEATTENUATIONCURVE);
+        var customDistanceAttenuationCurve = memGetAddress(struct + XrSoundObjectDistanceAttenuationBD.CUSTOMDISTANCEATTENUATIONCURVE);
         if (customDistanceAttenuationCurve != NULL) {
             XrSoundObjectDistanceAttenuationCurveBD.validate(customDistanceAttenuationCurve);
         }
@@ -370,14 +365,11 @@ public class XrSoundObjectDistanceAttenuationBD extends Struct<XrSoundObjectDist
         }
 
         /** @return the value of the {@code type} field. */
-        @NativeType("XrStructureType")
-        public int type() { return XrSoundObjectDistanceAttenuationBD.ntype(address()); }
+        public @NativeType("XrStructureType") int type() { return XrSoundObjectDistanceAttenuationBD.ntype(address()); }
         /** @return the value of the {@code next} field. */
-        @NativeType("void const *")
-        public long next() { return XrSoundObjectDistanceAttenuationBD.nnext(address()); }
+        public @NativeType("void const *") long next() { return XrSoundObjectDistanceAttenuationBD.nnext(address()); }
         /** @return the value of the {@code distanceAttenuationType} field. */
-        @NativeType("XrSoundObjectDistanceAttenuationTypeBD")
-        public int distanceAttenuationType() { return XrSoundObjectDistanceAttenuationBD.ndistanceAttenuationType(address()); }
+        public @NativeType("XrSoundObjectDistanceAttenuationTypeBD") int distanceAttenuationType() { return XrSoundObjectDistanceAttenuationBD.ndistanceAttenuationType(address()); }
         /** @return the value of the {@code minAttenuationRange} field. */
         public float minAttenuationRange() { return XrSoundObjectDistanceAttenuationBD.nminAttenuationRange(address()); }
         /** @return the value of the {@code maxAttenuationRange} field. */
@@ -387,8 +379,7 @@ public class XrSoundObjectDistanceAttenuationBD extends Struct<XrSoundObjectDist
         /** @return the value of the {@code rolloffFactor} field. */
         public float rolloffFactor() { return XrSoundObjectDistanceAttenuationBD.nrolloffFactor(address()); }
         /** @return a {@link XrSoundObjectDistanceAttenuationCurveBD} view of the struct pointed to by the {@code customDistanceAttenuationCurve} field. */
-        @NativeType("XrSoundObjectDistanceAttenuationCurveBD *")
-        public @Nullable XrSoundObjectDistanceAttenuationCurveBD customDistanceAttenuationCurve() { return XrSoundObjectDistanceAttenuationBD.ncustomDistanceAttenuationCurve(address()); }
+        public @Nullable @NativeType("XrSoundObjectDistanceAttenuationCurveBD *") XrSoundObjectDistanceAttenuationCurveBD customDistanceAttenuationCurve() { return XrSoundObjectDistanceAttenuationBD.ncustomDistanceAttenuationCurve(address()); }
 
         /** Sets the specified value to the {@code type} field. */
         public XrSoundObjectDistanceAttenuationBD.Buffer type(@NativeType("XrStructureType") int value) { XrSoundObjectDistanceAttenuationBD.ntype(address(), value); return this; }

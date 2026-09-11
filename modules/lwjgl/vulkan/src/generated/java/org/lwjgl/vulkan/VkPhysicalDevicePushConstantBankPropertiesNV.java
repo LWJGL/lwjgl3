@@ -13,7 +13,6 @@ import org.lwjgl.*;
 import org.lwjgl.system.*;
 
 import static org.lwjgl.system.MemoryUtil.*;
-import static org.lwjgl.system.MemoryStack.*;
 
 /**
  * <pre>{@code
@@ -44,7 +43,7 @@ public class VkPhysicalDevicePushConstantBankPropertiesNV extends Struct<VkPhysi
         MAXCOMPUTEPUSHDATABANKS;
 
     static {
-        Layout layout = __struct(
+        var layout = __struct(
             __member(4),
             __member(POINTER_SIZE),
             __member(4),
@@ -80,30 +79,25 @@ public class VkPhysicalDevicePushConstantBankPropertiesNV extends Struct<VkPhysi
      * <p>The created instance holds a strong reference to the container object.</p>
      */
     public VkPhysicalDevicePushConstantBankPropertiesNV(ByteBuffer container) {
-        super(memAddress(container), __checkContainer(container, SIZEOF));
+        __checkContainer(container, SIZEOF);
+        super(memAddress(container), container);
     }
 
     @Override
     public int sizeof() { return SIZEOF; }
 
     /** @return the value of the {@code sType} field. */
-    @NativeType("VkStructureType")
-    public int sType() { return nsType(address()); }
+    public @NativeType("VkStructureType") int sType() { return nsType(address()); }
     /** @return the value of the {@code pNext} field. */
-    @NativeType("void *")
-    public long pNext() { return npNext(address()); }
+    public @NativeType("void *") long pNext() { return npNext(address()); }
     /** @return the value of the {@code maxGraphicsPushConstantBanks} field. */
-    @NativeType("uint32_t")
-    public int maxGraphicsPushConstantBanks() { return nmaxGraphicsPushConstantBanks(address()); }
+    public @NativeType("uint32_t") int maxGraphicsPushConstantBanks() { return nmaxGraphicsPushConstantBanks(address()); }
     /** @return the value of the {@code maxComputePushConstantBanks} field. */
-    @NativeType("uint32_t")
-    public int maxComputePushConstantBanks() { return nmaxComputePushConstantBanks(address()); }
+    public @NativeType("uint32_t") int maxComputePushConstantBanks() { return nmaxComputePushConstantBanks(address()); }
     /** @return the value of the {@code maxGraphicsPushDataBanks} field. */
-    @NativeType("uint32_t")
-    public int maxGraphicsPushDataBanks() { return nmaxGraphicsPushDataBanks(address()); }
+    public @NativeType("uint32_t") int maxGraphicsPushDataBanks() { return nmaxGraphicsPushDataBanks(address()); }
     /** @return the value of the {@code maxComputePushDataBanks} field. */
-    @NativeType("uint32_t")
-    public int maxComputePushDataBanks() { return nmaxComputePushDataBanks(address()); }
+    public @NativeType("uint32_t") int maxComputePushDataBanks() { return nmaxComputePushDataBanks(address()); }
 
     /** Sets the specified value to the {@code sType} field. */
     public VkPhysicalDevicePushConstantBankPropertiesNV sType(@NativeType("VkStructureType") int value) { nsType(address(), value); return this; }
@@ -119,7 +113,6 @@ public class VkPhysicalDevicePushConstantBankPropertiesNV extends Struct<VkPhysi
     ) {
         sType(sType);
         pNext(pNext);
-
         return this;
     }
 
@@ -149,7 +142,7 @@ public class VkPhysicalDevicePushConstantBankPropertiesNV extends Struct<VkPhysi
 
     /** Returns a new {@code VkPhysicalDevicePushConstantBankPropertiesNV} instance allocated with {@link BufferUtils}. */
     public static VkPhysicalDevicePushConstantBankPropertiesNV create() {
-        ByteBuffer container = BufferUtils.createByteBuffer(SIZEOF);
+        var container = BufferUtils.createByteBuffer(SIZEOF);
         return new VkPhysicalDevicePushConstantBankPropertiesNV(memAddress(container), container);
     }
 
@@ -187,7 +180,7 @@ public class VkPhysicalDevicePushConstantBankPropertiesNV extends Struct<VkPhysi
      * @param capacity the buffer capacity
      */
     public static VkPhysicalDevicePushConstantBankPropertiesNV.Buffer create(int capacity) {
-        ByteBuffer container = __create(capacity, SIZEOF);
+        var container = __create(capacity, SIZEOF);
         return new Buffer(memAddress(container), container, -1, 0, capacity, capacity);
     }
 
@@ -246,17 +239,17 @@ public class VkPhysicalDevicePushConstantBankPropertiesNV extends Struct<VkPhysi
 
     // -----------------------------------
 
-    /** Unsafe version of {@link #sType}. */
+    /** Unsafe version of {@link #sType() sType}. */
     public static int nsType(long struct) { return memGetInt(struct + VkPhysicalDevicePushConstantBankPropertiesNV.STYPE); }
-    /** Unsafe version of {@link #pNext}. */
+    /** Unsafe version of {@link #pNext() pNext}. */
     public static long npNext(long struct) { return memGetAddress(struct + VkPhysicalDevicePushConstantBankPropertiesNV.PNEXT); }
-    /** Unsafe version of {@link #maxGraphicsPushConstantBanks}. */
+    /** Unsafe version of {@link #maxGraphicsPushConstantBanks() maxGraphicsPushConstantBanks}. */
     public static int nmaxGraphicsPushConstantBanks(long struct) { return memGetInt(struct + VkPhysicalDevicePushConstantBankPropertiesNV.MAXGRAPHICSPUSHCONSTANTBANKS); }
-    /** Unsafe version of {@link #maxComputePushConstantBanks}. */
+    /** Unsafe version of {@link #maxComputePushConstantBanks() maxComputePushConstantBanks}. */
     public static int nmaxComputePushConstantBanks(long struct) { return memGetInt(struct + VkPhysicalDevicePushConstantBankPropertiesNV.MAXCOMPUTEPUSHCONSTANTBANKS); }
-    /** Unsafe version of {@link #maxGraphicsPushDataBanks}. */
+    /** Unsafe version of {@link #maxGraphicsPushDataBanks() maxGraphicsPushDataBanks}. */
     public static int nmaxGraphicsPushDataBanks(long struct) { return memGetInt(struct + VkPhysicalDevicePushConstantBankPropertiesNV.MAXGRAPHICSPUSHDATABANKS); }
-    /** Unsafe version of {@link #maxComputePushDataBanks}. */
+    /** Unsafe version of {@link #maxComputePushDataBanks() maxComputePushDataBanks}. */
     public static int nmaxComputePushDataBanks(long struct) { return memGetInt(struct + VkPhysicalDevicePushConstantBankPropertiesNV.MAXCOMPUTEPUSHDATABANKS); }
 
     /** Unsafe version of {@link #sType(int) sType}. */
@@ -308,23 +301,17 @@ public class VkPhysicalDevicePushConstantBankPropertiesNV extends Struct<VkPhysi
         }
 
         /** @return the value of the {@code sType} field. */
-        @NativeType("VkStructureType")
-        public int sType() { return VkPhysicalDevicePushConstantBankPropertiesNV.nsType(address()); }
+        public @NativeType("VkStructureType") int sType() { return VkPhysicalDevicePushConstantBankPropertiesNV.nsType(address()); }
         /** @return the value of the {@code pNext} field. */
-        @NativeType("void *")
-        public long pNext() { return VkPhysicalDevicePushConstantBankPropertiesNV.npNext(address()); }
+        public @NativeType("void *") long pNext() { return VkPhysicalDevicePushConstantBankPropertiesNV.npNext(address()); }
         /** @return the value of the {@code maxGraphicsPushConstantBanks} field. */
-        @NativeType("uint32_t")
-        public int maxGraphicsPushConstantBanks() { return VkPhysicalDevicePushConstantBankPropertiesNV.nmaxGraphicsPushConstantBanks(address()); }
+        public @NativeType("uint32_t") int maxGraphicsPushConstantBanks() { return VkPhysicalDevicePushConstantBankPropertiesNV.nmaxGraphicsPushConstantBanks(address()); }
         /** @return the value of the {@code maxComputePushConstantBanks} field. */
-        @NativeType("uint32_t")
-        public int maxComputePushConstantBanks() { return VkPhysicalDevicePushConstantBankPropertiesNV.nmaxComputePushConstantBanks(address()); }
+        public @NativeType("uint32_t") int maxComputePushConstantBanks() { return VkPhysicalDevicePushConstantBankPropertiesNV.nmaxComputePushConstantBanks(address()); }
         /** @return the value of the {@code maxGraphicsPushDataBanks} field. */
-        @NativeType("uint32_t")
-        public int maxGraphicsPushDataBanks() { return VkPhysicalDevicePushConstantBankPropertiesNV.nmaxGraphicsPushDataBanks(address()); }
+        public @NativeType("uint32_t") int maxGraphicsPushDataBanks() { return VkPhysicalDevicePushConstantBankPropertiesNV.nmaxGraphicsPushDataBanks(address()); }
         /** @return the value of the {@code maxComputePushDataBanks} field. */
-        @NativeType("uint32_t")
-        public int maxComputePushDataBanks() { return VkPhysicalDevicePushConstantBankPropertiesNV.nmaxComputePushDataBanks(address()); }
+        public @NativeType("uint32_t") int maxComputePushDataBanks() { return VkPhysicalDevicePushConstantBankPropertiesNV.nmaxComputePushDataBanks(address()); }
 
         /** Sets the specified value to the {@code sType} field. */
         public VkPhysicalDevicePushConstantBankPropertiesNV.Buffer sType(@NativeType("VkStructureType") int value) { VkPhysicalDevicePushConstantBankPropertiesNV.nsType(address(), value); return this; }

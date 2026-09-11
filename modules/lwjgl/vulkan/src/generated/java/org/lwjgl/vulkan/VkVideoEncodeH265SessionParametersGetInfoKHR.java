@@ -13,7 +13,6 @@ import org.lwjgl.*;
 import org.lwjgl.system.*;
 
 import static org.lwjgl.system.MemoryUtil.*;
-import static org.lwjgl.system.MemoryStack.*;
 
 /**
  * <pre>{@code
@@ -48,7 +47,7 @@ public class VkVideoEncodeH265SessionParametersGetInfoKHR extends Struct<VkVideo
         STDPPSID;
 
     static {
-        Layout layout = __struct(
+        var layout = __struct(
             __member(4),
             __member(POINTER_SIZE),
             __member(4),
@@ -88,36 +87,29 @@ public class VkVideoEncodeH265SessionParametersGetInfoKHR extends Struct<VkVideo
      * <p>The created instance holds a strong reference to the container object.</p>
      */
     public VkVideoEncodeH265SessionParametersGetInfoKHR(ByteBuffer container) {
-        super(memAddress(container), __checkContainer(container, SIZEOF));
+        __checkContainer(container, SIZEOF);
+        super(memAddress(container), container);
     }
 
     @Override
     public int sizeof() { return SIZEOF; }
 
     /** @return the value of the {@code sType} field. */
-    @NativeType("VkStructureType")
-    public int sType() { return nsType(address()); }
+    public @NativeType("VkStructureType") int sType() { return nsType(address()); }
     /** @return the value of the {@code pNext} field. */
-    @NativeType("void const *")
-    public long pNext() { return npNext(address()); }
+    public @NativeType("void const *") long pNext() { return npNext(address()); }
     /** @return the value of the {@code writeStdVPS} field. */
-    @NativeType("VkBool32")
-    public boolean writeStdVPS() { return nwriteStdVPS(address()) != 0; }
+    public @NativeType("VkBool32") boolean writeStdVPS() { return nwriteStdVPS(address()) != 0; }
     /** @return the value of the {@code writeStdSPS} field. */
-    @NativeType("VkBool32")
-    public boolean writeStdSPS() { return nwriteStdSPS(address()) != 0; }
+    public @NativeType("VkBool32") boolean writeStdSPS() { return nwriteStdSPS(address()) != 0; }
     /** @return the value of the {@code writeStdPPS} field. */
-    @NativeType("VkBool32")
-    public boolean writeStdPPS() { return nwriteStdPPS(address()) != 0; }
+    public @NativeType("VkBool32") boolean writeStdPPS() { return nwriteStdPPS(address()) != 0; }
     /** @return the value of the {@code stdVPSId} field. */
-    @NativeType("uint32_t")
-    public int stdVPSId() { return nstdVPSId(address()); }
+    public @NativeType("uint32_t") int stdVPSId() { return nstdVPSId(address()); }
     /** @return the value of the {@code stdSPSId} field. */
-    @NativeType("uint32_t")
-    public int stdSPSId() { return nstdSPSId(address()); }
+    public @NativeType("uint32_t") int stdSPSId() { return nstdSPSId(address()); }
     /** @return the value of the {@code stdPPSId} field. */
-    @NativeType("uint32_t")
-    public int stdPPSId() { return nstdPPSId(address()); }
+    public @NativeType("uint32_t") int stdPPSId() { return nstdPPSId(address()); }
 
     /** Sets the specified value to the {@code sType} field. */
     public VkVideoEncodeH265SessionParametersGetInfoKHR sType(@NativeType("VkStructureType") int value) { nsType(address(), value); return this; }
@@ -157,7 +149,6 @@ public class VkVideoEncodeH265SessionParametersGetInfoKHR extends Struct<VkVideo
         stdVPSId(stdVPSId);
         stdSPSId(stdSPSId);
         stdPPSId(stdPPSId);
-
         return this;
     }
 
@@ -187,7 +178,7 @@ public class VkVideoEncodeH265SessionParametersGetInfoKHR extends Struct<VkVideo
 
     /** Returns a new {@code VkVideoEncodeH265SessionParametersGetInfoKHR} instance allocated with {@link BufferUtils}. */
     public static VkVideoEncodeH265SessionParametersGetInfoKHR create() {
-        ByteBuffer container = BufferUtils.createByteBuffer(SIZEOF);
+        var container = BufferUtils.createByteBuffer(SIZEOF);
         return new VkVideoEncodeH265SessionParametersGetInfoKHR(memAddress(container), container);
     }
 
@@ -225,7 +216,7 @@ public class VkVideoEncodeH265SessionParametersGetInfoKHR extends Struct<VkVideo
      * @param capacity the buffer capacity
      */
     public static VkVideoEncodeH265SessionParametersGetInfoKHR.Buffer create(int capacity) {
-        ByteBuffer container = __create(capacity, SIZEOF);
+        var container = __create(capacity, SIZEOF);
         return new Buffer(memAddress(container), container, -1, 0, capacity, capacity);
     }
 
@@ -284,21 +275,21 @@ public class VkVideoEncodeH265SessionParametersGetInfoKHR extends Struct<VkVideo
 
     // -----------------------------------
 
-    /** Unsafe version of {@link #sType}. */
+    /** Unsafe version of {@link #sType() sType}. */
     public static int nsType(long struct) { return memGetInt(struct + VkVideoEncodeH265SessionParametersGetInfoKHR.STYPE); }
-    /** Unsafe version of {@link #pNext}. */
+    /** Unsafe version of {@link #pNext() pNext}. */
     public static long npNext(long struct) { return memGetAddress(struct + VkVideoEncodeH265SessionParametersGetInfoKHR.PNEXT); }
-    /** Unsafe version of {@link #writeStdVPS}. */
+    /** Unsafe version of {@link #writeStdVPS() writeStdVPS}. */
     public static int nwriteStdVPS(long struct) { return memGetInt(struct + VkVideoEncodeH265SessionParametersGetInfoKHR.WRITESTDVPS); }
-    /** Unsafe version of {@link #writeStdSPS}. */
+    /** Unsafe version of {@link #writeStdSPS() writeStdSPS}. */
     public static int nwriteStdSPS(long struct) { return memGetInt(struct + VkVideoEncodeH265SessionParametersGetInfoKHR.WRITESTDSPS); }
-    /** Unsafe version of {@link #writeStdPPS}. */
+    /** Unsafe version of {@link #writeStdPPS() writeStdPPS}. */
     public static int nwriteStdPPS(long struct) { return memGetInt(struct + VkVideoEncodeH265SessionParametersGetInfoKHR.WRITESTDPPS); }
-    /** Unsafe version of {@link #stdVPSId}. */
+    /** Unsafe version of {@link #stdVPSId() stdVPSId}. */
     public static int nstdVPSId(long struct) { return memGetInt(struct + VkVideoEncodeH265SessionParametersGetInfoKHR.STDVPSID); }
-    /** Unsafe version of {@link #stdSPSId}. */
+    /** Unsafe version of {@link #stdSPSId() stdSPSId}. */
     public static int nstdSPSId(long struct) { return memGetInt(struct + VkVideoEncodeH265SessionParametersGetInfoKHR.STDSPSID); }
-    /** Unsafe version of {@link #stdPPSId}. */
+    /** Unsafe version of {@link #stdPPSId() stdPPSId}. */
     public static int nstdPPSId(long struct) { return memGetInt(struct + VkVideoEncodeH265SessionParametersGetInfoKHR.STDPPSID); }
 
     /** Unsafe version of {@link #sType(int) sType}. */
@@ -362,29 +353,21 @@ public class VkVideoEncodeH265SessionParametersGetInfoKHR extends Struct<VkVideo
         }
 
         /** @return the value of the {@code sType} field. */
-        @NativeType("VkStructureType")
-        public int sType() { return VkVideoEncodeH265SessionParametersGetInfoKHR.nsType(address()); }
+        public @NativeType("VkStructureType") int sType() { return VkVideoEncodeH265SessionParametersGetInfoKHR.nsType(address()); }
         /** @return the value of the {@code pNext} field. */
-        @NativeType("void const *")
-        public long pNext() { return VkVideoEncodeH265SessionParametersGetInfoKHR.npNext(address()); }
+        public @NativeType("void const *") long pNext() { return VkVideoEncodeH265SessionParametersGetInfoKHR.npNext(address()); }
         /** @return the value of the {@code writeStdVPS} field. */
-        @NativeType("VkBool32")
-        public boolean writeStdVPS() { return VkVideoEncodeH265SessionParametersGetInfoKHR.nwriteStdVPS(address()) != 0; }
+        public @NativeType("VkBool32") boolean writeStdVPS() { return VkVideoEncodeH265SessionParametersGetInfoKHR.nwriteStdVPS(address()) != 0; }
         /** @return the value of the {@code writeStdSPS} field. */
-        @NativeType("VkBool32")
-        public boolean writeStdSPS() { return VkVideoEncodeH265SessionParametersGetInfoKHR.nwriteStdSPS(address()) != 0; }
+        public @NativeType("VkBool32") boolean writeStdSPS() { return VkVideoEncodeH265SessionParametersGetInfoKHR.nwriteStdSPS(address()) != 0; }
         /** @return the value of the {@code writeStdPPS} field. */
-        @NativeType("VkBool32")
-        public boolean writeStdPPS() { return VkVideoEncodeH265SessionParametersGetInfoKHR.nwriteStdPPS(address()) != 0; }
+        public @NativeType("VkBool32") boolean writeStdPPS() { return VkVideoEncodeH265SessionParametersGetInfoKHR.nwriteStdPPS(address()) != 0; }
         /** @return the value of the {@code stdVPSId} field. */
-        @NativeType("uint32_t")
-        public int stdVPSId() { return VkVideoEncodeH265SessionParametersGetInfoKHR.nstdVPSId(address()); }
+        public @NativeType("uint32_t") int stdVPSId() { return VkVideoEncodeH265SessionParametersGetInfoKHR.nstdVPSId(address()); }
         /** @return the value of the {@code stdSPSId} field. */
-        @NativeType("uint32_t")
-        public int stdSPSId() { return VkVideoEncodeH265SessionParametersGetInfoKHR.nstdSPSId(address()); }
+        public @NativeType("uint32_t") int stdSPSId() { return VkVideoEncodeH265SessionParametersGetInfoKHR.nstdSPSId(address()); }
         /** @return the value of the {@code stdPPSId} field. */
-        @NativeType("uint32_t")
-        public int stdPPSId() { return VkVideoEncodeH265SessionParametersGetInfoKHR.nstdPPSId(address()); }
+        public @NativeType("uint32_t") int stdPPSId() { return VkVideoEncodeH265SessionParametersGetInfoKHR.nstdPPSId(address()); }
 
         /** Sets the specified value to the {@code sType} field. */
         public VkVideoEncodeH265SessionParametersGetInfoKHR.Buffer sType(@NativeType("VkStructureType") int value) { VkVideoEncodeH265SessionParametersGetInfoKHR.nsType(address(), value); return this; }

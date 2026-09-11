@@ -32,7 +32,7 @@ public class FT_PaintColrGlyph extends Struct<FT_PaintColrGlyph> {
         GLYPHID;
 
     static {
-        Layout layout = __struct(
+        var layout = __struct(
             __member(4)
         );
 
@@ -58,15 +58,15 @@ public class FT_PaintColrGlyph extends Struct<FT_PaintColrGlyph> {
      * <p>The created instance holds a strong reference to the container object.</p>
      */
     public FT_PaintColrGlyph(ByteBuffer container) {
-        super(memAddress(container), __checkContainer(container, SIZEOF));
+        __checkContainer(container, SIZEOF);
+        super(memAddress(container), container);
     }
 
     @Override
     public int sizeof() { return SIZEOF; }
 
     /** @return the value of the {@code glyphID} field. */
-    @NativeType("FT_UInt")
-    public int glyphID() { return nglyphID(address()); }
+    public @NativeType("FT_UInt") int glyphID() { return nglyphID(address()); }
 
     // -----------------------------------
 
@@ -97,7 +97,7 @@ public class FT_PaintColrGlyph extends Struct<FT_PaintColrGlyph> {
 
     // -----------------------------------
 
-    /** Unsafe version of {@link #glyphID}. */
+    /** Unsafe version of {@link #glyphID() glyphID}. */
     public static int nglyphID(long struct) { return memGetInt(struct + FT_PaintColrGlyph.GLYPHID); }
 
     // -----------------------------------
@@ -144,8 +144,7 @@ public class FT_PaintColrGlyph extends Struct<FT_PaintColrGlyph> {
         }
 
         /** @return the value of the {@code glyphID} field. */
-        @NativeType("FT_UInt")
-        public int glyphID() { return FT_PaintColrGlyph.nglyphID(address()); }
+        public @NativeType("FT_UInt") int glyphID() { return FT_PaintColrGlyph.nglyphID(address()); }
 
     }
 

@@ -13,7 +13,6 @@ import org.lwjgl.*;
 import org.lwjgl.system.*;
 
 import static org.lwjgl.system.MemoryUtil.*;
-import static org.lwjgl.system.MemoryStack.*;
 
 /**
  * <pre>{@code
@@ -36,7 +35,7 @@ public class XrSpatialEntityComponentDataBaseHeaderBD extends Struct<XrSpatialEn
         NEXT;
 
     static {
-        Layout layout = __struct(
+        var layout = __struct(
             __member(4),
             __member(POINTER_SIZE)
         );
@@ -64,18 +63,17 @@ public class XrSpatialEntityComponentDataBaseHeaderBD extends Struct<XrSpatialEn
      * <p>The created instance holds a strong reference to the container object.</p>
      */
     public XrSpatialEntityComponentDataBaseHeaderBD(ByteBuffer container) {
-        super(memAddress(container), __checkContainer(container, SIZEOF));
+        __checkContainer(container, SIZEOF);
+        super(memAddress(container), container);
     }
 
     @Override
     public int sizeof() { return SIZEOF; }
 
     /** @return the value of the {@code type} field. */
-    @NativeType("XrStructureType")
-    public int type() { return ntype(address()); }
+    public @NativeType("XrStructureType") int type() { return ntype(address()); }
     /** @return the value of the {@code next} field. */
-    @NativeType("void *")
-    public long next() { return nnext(address()); }
+    public @NativeType("void *") long next() { return nnext(address()); }
 
     /** Sets the specified value to the {@code type} field. */
     public XrSpatialEntityComponentDataBaseHeaderBD type(@NativeType("XrStructureType") int value) { ntype(address(), value); return this; }
@@ -109,7 +107,6 @@ public class XrSpatialEntityComponentDataBaseHeaderBD extends Struct<XrSpatialEn
     ) {
         type(type);
         next(next);
-
         return this;
     }
 
@@ -139,7 +136,7 @@ public class XrSpatialEntityComponentDataBaseHeaderBD extends Struct<XrSpatialEn
 
     /** Returns a new {@code XrSpatialEntityComponentDataBaseHeaderBD} instance allocated with {@link BufferUtils}. */
     public static XrSpatialEntityComponentDataBaseHeaderBD create() {
-        ByteBuffer container = BufferUtils.createByteBuffer(SIZEOF);
+        var container = BufferUtils.createByteBuffer(SIZEOF);
         return new XrSpatialEntityComponentDataBaseHeaderBD(memAddress(container), container);
     }
 
@@ -177,7 +174,7 @@ public class XrSpatialEntityComponentDataBaseHeaderBD extends Struct<XrSpatialEn
      * @param capacity the buffer capacity
      */
     public static XrSpatialEntityComponentDataBaseHeaderBD.Buffer create(int capacity) {
-        ByteBuffer container = __create(capacity, SIZEOF);
+        var container = __create(capacity, SIZEOF);
         return new Buffer(memAddress(container), container, -1, 0, capacity, capacity);
     }
 
@@ -236,9 +233,9 @@ public class XrSpatialEntityComponentDataBaseHeaderBD extends Struct<XrSpatialEn
 
     // -----------------------------------
 
-    /** Unsafe version of {@link #type}. */
+    /** Unsafe version of {@link #type() type}. */
     public static int ntype(long struct) { return memGetInt(struct + XrSpatialEntityComponentDataBaseHeaderBD.TYPE); }
-    /** Unsafe version of {@link #next}. */
+    /** Unsafe version of {@link #next() next}. */
     public static long nnext(long struct) { return memGetAddress(struct + XrSpatialEntityComponentDataBaseHeaderBD.NEXT); }
 
     /** Unsafe version of {@link #type(int) type}. */
@@ -290,11 +287,9 @@ public class XrSpatialEntityComponentDataBaseHeaderBD extends Struct<XrSpatialEn
         }
 
         /** @return the value of the {@code type} field. */
-        @NativeType("XrStructureType")
-        public int type() { return XrSpatialEntityComponentDataBaseHeaderBD.ntype(address()); }
+        public @NativeType("XrStructureType") int type() { return XrSpatialEntityComponentDataBaseHeaderBD.ntype(address()); }
         /** @return the value of the {@code next} field. */
-        @NativeType("void *")
-        public long next() { return XrSpatialEntityComponentDataBaseHeaderBD.nnext(address()); }
+        public @NativeType("void *") long next() { return XrSpatialEntityComponentDataBaseHeaderBD.nnext(address()); }
 
         /** Sets the specified value to the {@code type} field. */
         public XrSpatialEntityComponentDataBaseHeaderBD.Buffer type(@NativeType("XrStructureType") int value) { XrSpatialEntityComponentDataBaseHeaderBD.ntype(address(), value); return this; }

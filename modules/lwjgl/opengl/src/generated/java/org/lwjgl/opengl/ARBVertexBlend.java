@@ -9,8 +9,6 @@ import java.nio.*;
 
 import org.lwjgl.system.*;
 
-import static org.lwjgl.system.Checks.*;
-import static org.lwjgl.system.JNI.*;
 import static org.lwjgl.system.MemoryUtil.*;
 
 public class ARBVertexBlend {
@@ -188,86 +186,5 @@ public class ARBVertexBlend {
 
     /** {@code void glVertexBlendARB(GLint count)} */
     public static native void glVertexBlendARB(@NativeType("GLint") int count);
-
-    /** {@code void glWeightfvARB(GLint size, GLfloat * weights)} */
-    public static void glWeightfvARB(@NativeType("GLfloat *") float[] weights) {
-        long __functionAddress = GL.getICD().glWeightfvARB;
-        if (CHECKS) {
-            check(__functionAddress);
-        }
-        callPV(weights.length, weights, __functionAddress);
-    }
-
-    /** {@code void glWeightsvARB(GLint size, GLshort * weights)} */
-    public static void glWeightsvARB(@NativeType("GLshort *") short[] weights) {
-        long __functionAddress = GL.getICD().glWeightsvARB;
-        if (CHECKS) {
-            check(__functionAddress);
-        }
-        callPV(weights.length, weights, __functionAddress);
-    }
-
-    /** {@code void glWeightusvARB(GLint size, GLushort * weights)} */
-    public static void glWeightusvARB(@NativeType("GLushort *") short[] weights) {
-        long __functionAddress = GL.getICD().glWeightusvARB;
-        if (CHECKS) {
-            check(__functionAddress);
-        }
-        callPV(weights.length, weights, __functionAddress);
-    }
-
-    /** {@code void glWeightivARB(GLint size, GLint * weights)} */
-    public static void glWeightivARB(@NativeType("GLint *") int[] weights) {
-        long __functionAddress = GL.getICD().glWeightivARB;
-        if (CHECKS) {
-            check(__functionAddress);
-        }
-        callPV(weights.length, weights, __functionAddress);
-    }
-
-    /** {@code void glWeightuivARB(GLint size, GLuint * weights)} */
-    public static void glWeightuivARB(@NativeType("GLuint *") int[] weights) {
-        long __functionAddress = GL.getICD().glWeightuivARB;
-        if (CHECKS) {
-            check(__functionAddress);
-        }
-        callPV(weights.length, weights, __functionAddress);
-    }
-
-    /** {@code void glWeightdvARB(GLint size, GLdouble * weights)} */
-    public static void glWeightdvARB(@NativeType("GLdouble *") double[] weights) {
-        long __functionAddress = GL.getICD().glWeightdvARB;
-        if (CHECKS) {
-            check(__functionAddress);
-        }
-        callPV(weights.length, weights, __functionAddress);
-    }
-
-    /** {@code void glWeightPointerARB(GLint size, GLenum type, GLsizei stride, void const * pointer)} */
-    public static void glWeightPointerARB(@NativeType("GLint") int size, @NativeType("GLenum") int type, @NativeType("GLsizei") int stride, @NativeType("void const *") short[] pointer) {
-        long __functionAddress = GL.getICD().glWeightPointerARB;
-        if (CHECKS) {
-            check(__functionAddress);
-        }
-        callPV(size, type, stride, pointer, __functionAddress);
-    }
-
-    /** {@code void glWeightPointerARB(GLint size, GLenum type, GLsizei stride, void const * pointer)} */
-    public static void glWeightPointerARB(@NativeType("GLint") int size, @NativeType("GLenum") int type, @NativeType("GLsizei") int stride, @NativeType("void const *") int[] pointer) {
-        long __functionAddress = GL.getICD().glWeightPointerARB;
-        if (CHECKS) {
-            check(__functionAddress);
-        }
-        callPV(size, type, stride, pointer, __functionAddress);
-    }
-
-    /** {@code void glWeightPointerARB(GLint size, GLenum type, GLsizei stride, void const * pointer)} */
-    public static void glWeightPointerARB(@NativeType("GLint") int size, @NativeType("GLenum") int type, @NativeType("GLsizei") int stride, @NativeType("void const *") float[] pointer) {
-        long __functionAddress = GL.getICD().glWeightPointerARB;
-        if (CHECKS) {
-            check(__functionAddress);
-        }
-        callPV(size, type, stride, pointer, __functionAddress);
-    }
 
 }

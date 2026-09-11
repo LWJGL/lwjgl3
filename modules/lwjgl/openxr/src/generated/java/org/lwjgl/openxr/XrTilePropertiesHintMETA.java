@@ -14,7 +14,6 @@ import org.lwjgl.system.*;
 
 import static org.lwjgl.system.Checks.*;
 import static org.lwjgl.system.MemoryUtil.*;
-import static org.lwjgl.system.MemoryStack.*;
 
 /**
  * <pre><code>
@@ -41,7 +40,7 @@ public class XrTilePropertiesHintMETA extends Struct<XrTilePropertiesHintMETA> i
         PROPERTIES;
 
     static {
-        Layout layout = __struct(
+        var layout = __struct(
             __member(4),
             __member(POINTER_SIZE),
             __member(4),
@@ -73,24 +72,21 @@ public class XrTilePropertiesHintMETA extends Struct<XrTilePropertiesHintMETA> i
      * <p>The created instance holds a strong reference to the container object.</p>
      */
     public XrTilePropertiesHintMETA(ByteBuffer container) {
-        super(memAddress(container), __checkContainer(container, SIZEOF));
+        __checkContainer(container, SIZEOF);
+        super(memAddress(container), container);
     }
 
     @Override
     public int sizeof() { return SIZEOF; }
 
     /** @return the value of the {@code type} field. */
-    @NativeType("XrStructureType")
-    public int type() { return ntype(address()); }
+    public @NativeType("XrStructureType") int type() { return ntype(address()); }
     /** @return the value of the {@code next} field. */
-    @NativeType("void *")
-    public long next() { return nnext(address()); }
+    public @NativeType("void *") long next() { return nnext(address()); }
     /** @return the value of the {@code propertiesCount} field. */
-    @NativeType("uint32_t")
-    public int propertiesCount() { return npropertiesCount(address()); }
+    public @NativeType("uint32_t") int propertiesCount() { return npropertiesCount(address()); }
     /** @return a {@link XrTilePropertiesMETA.Buffer} view of the struct array pointed to by the {@code properties} field. */
-    @NativeType("XrTilePropertiesMETA const *")
-    public XrTilePropertiesMETA.Buffer properties() { return nproperties(address()); }
+    public @NativeType("XrTilePropertiesMETA const *") XrTilePropertiesMETA.Buffer properties() { return nproperties(address()); }
 
     /** Sets the specified value to the {@code type} field. */
     public XrTilePropertiesHintMETA type(@NativeType("XrStructureType") int value) { ntype(address(), value); return this; }
@@ -110,7 +106,6 @@ public class XrTilePropertiesHintMETA extends Struct<XrTilePropertiesHintMETA> i
         type(type);
         next(next);
         properties(properties);
-
         return this;
     }
 
@@ -140,7 +135,7 @@ public class XrTilePropertiesHintMETA extends Struct<XrTilePropertiesHintMETA> i
 
     /** Returns a new {@code XrTilePropertiesHintMETA} instance allocated with {@link BufferUtils}. */
     public static XrTilePropertiesHintMETA create() {
-        ByteBuffer container = BufferUtils.createByteBuffer(SIZEOF);
+        var container = BufferUtils.createByteBuffer(SIZEOF);
         return new XrTilePropertiesHintMETA(memAddress(container), container);
     }
 
@@ -178,7 +173,7 @@ public class XrTilePropertiesHintMETA extends Struct<XrTilePropertiesHintMETA> i
      * @param capacity the buffer capacity
      */
     public static XrTilePropertiesHintMETA.Buffer create(int capacity) {
-        ByteBuffer container = __create(capacity, SIZEOF);
+        var container = __create(capacity, SIZEOF);
         return new Buffer(memAddress(container), container, -1, 0, capacity, capacity);
     }
 
@@ -237,13 +232,13 @@ public class XrTilePropertiesHintMETA extends Struct<XrTilePropertiesHintMETA> i
 
     // -----------------------------------
 
-    /** Unsafe version of {@link #type}. */
+    /** Unsafe version of {@link #type() type}. */
     public static int ntype(long struct) { return memGetInt(struct + XrTilePropertiesHintMETA.TYPE); }
-    /** Unsafe version of {@link #next}. */
+    /** Unsafe version of {@link #next() next}. */
     public static long nnext(long struct) { return memGetAddress(struct + XrTilePropertiesHintMETA.NEXT); }
-    /** Unsafe version of {@link #propertiesCount}. */
+    /** Unsafe version of {@link #propertiesCount() propertiesCount}. */
     public static int npropertiesCount(long struct) { return memGetInt(struct + XrTilePropertiesHintMETA.PROPERTIESCOUNT); }
-    /** Unsafe version of {@link #properties}. */
+    /** Unsafe version of {@link #properties() properties}. */
     public static XrTilePropertiesMETA.Buffer nproperties(long struct) { return XrTilePropertiesMETA.create(memGetAddress(struct + XrTilePropertiesHintMETA.PROPERTIES), npropertiesCount(struct)); }
 
     /** Unsafe version of {@link #type(int) type}. */
@@ -253,7 +248,10 @@ public class XrTilePropertiesHintMETA extends Struct<XrTilePropertiesHintMETA> i
     /** Sets the specified value to the {@code propertiesCount} field of the specified {@code struct}. */
     public static void npropertiesCount(long struct, int value) { memPutInt(struct + XrTilePropertiesHintMETA.PROPERTIESCOUNT, value); }
     /** Unsafe version of {@link #properties(XrTilePropertiesMETA.Buffer) properties}. */
-    public static void nproperties(long struct, XrTilePropertiesMETA.Buffer value) { memPutAddress(struct + XrTilePropertiesHintMETA.PROPERTIES, value.address()); npropertiesCount(struct, value.remaining()); }
+    public static void nproperties(long struct, XrTilePropertiesMETA.Buffer value) {
+        memPutAddress(struct + XrTilePropertiesHintMETA.PROPERTIES, value.address());
+        npropertiesCount(struct, value.remaining());
+    }
 
     /**
      * Validates pointer members that should not be {@code NULL}.
@@ -308,17 +306,13 @@ public class XrTilePropertiesHintMETA extends Struct<XrTilePropertiesHintMETA> i
         }
 
         /** @return the value of the {@code type} field. */
-        @NativeType("XrStructureType")
-        public int type() { return XrTilePropertiesHintMETA.ntype(address()); }
+        public @NativeType("XrStructureType") int type() { return XrTilePropertiesHintMETA.ntype(address()); }
         /** @return the value of the {@code next} field. */
-        @NativeType("void *")
-        public long next() { return XrTilePropertiesHintMETA.nnext(address()); }
+        public @NativeType("void *") long next() { return XrTilePropertiesHintMETA.nnext(address()); }
         /** @return the value of the {@code propertiesCount} field. */
-        @NativeType("uint32_t")
-        public int propertiesCount() { return XrTilePropertiesHintMETA.npropertiesCount(address()); }
+        public @NativeType("uint32_t") int propertiesCount() { return XrTilePropertiesHintMETA.npropertiesCount(address()); }
         /** @return a {@link XrTilePropertiesMETA.Buffer} view of the struct array pointed to by the {@code properties} field. */
-        @NativeType("XrTilePropertiesMETA const *")
-        public XrTilePropertiesMETA.Buffer properties() { return XrTilePropertiesHintMETA.nproperties(address()); }
+        public @NativeType("XrTilePropertiesMETA const *") XrTilePropertiesMETA.Buffer properties() { return XrTilePropertiesHintMETA.nproperties(address()); }
 
         /** Sets the specified value to the {@code type} field. */
         public XrTilePropertiesHintMETA.Buffer type(@NativeType("XrStructureType") int value) { XrTilePropertiesHintMETA.ntype(address(), value); return this; }

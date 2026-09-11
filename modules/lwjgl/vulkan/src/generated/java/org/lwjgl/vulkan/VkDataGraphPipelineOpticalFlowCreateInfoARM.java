@@ -13,7 +13,6 @@ import org.lwjgl.*;
 import org.lwjgl.system.*;
 
 import static org.lwjgl.system.MemoryUtil.*;
-import static org.lwjgl.system.MemoryStack.*;
 
 /**
  * <pre>{@code
@@ -54,7 +53,7 @@ public class VkDataGraphPipelineOpticalFlowCreateInfoARM extends Struct<VkDataGr
         FLAGS;
 
     static {
-        Layout layout = __struct(
+        var layout = __struct(
             __member(4),
             __member(POINTER_SIZE),
             __member(4),
@@ -100,45 +99,35 @@ public class VkDataGraphPipelineOpticalFlowCreateInfoARM extends Struct<VkDataGr
      * <p>The created instance holds a strong reference to the container object.</p>
      */
     public VkDataGraphPipelineOpticalFlowCreateInfoARM(ByteBuffer container) {
-        super(memAddress(container), __checkContainer(container, SIZEOF));
+        __checkContainer(container, SIZEOF);
+        super(memAddress(container), container);
     }
 
     @Override
     public int sizeof() { return SIZEOF; }
 
     /** @return the value of the {@code sType} field. */
-    @NativeType("VkStructureType")
-    public int sType() { return nsType(address()); }
+    public @NativeType("VkStructureType") int sType() { return nsType(address()); }
     /** @return the value of the {@code pNext} field. */
-    @NativeType("void *")
-    public long pNext() { return npNext(address()); }
+    public @NativeType("void *") long pNext() { return npNext(address()); }
     /** @return the value of the {@code width} field. */
-    @NativeType("uint32_t")
-    public int width() { return nwidth(address()); }
+    public @NativeType("uint32_t") int width() { return nwidth(address()); }
     /** @return the value of the {@code height} field. */
-    @NativeType("uint32_t")
-    public int height() { return nheight(address()); }
+    public @NativeType("uint32_t") int height() { return nheight(address()); }
     /** @return the value of the {@code imageFormat} field. */
-    @NativeType("VkFormat")
-    public int imageFormat() { return nimageFormat(address()); }
+    public @NativeType("VkFormat") int imageFormat() { return nimageFormat(address()); }
     /** @return the value of the {@code flowVectorFormat} field. */
-    @NativeType("VkFormat")
-    public int flowVectorFormat() { return nflowVectorFormat(address()); }
+    public @NativeType("VkFormat") int flowVectorFormat() { return nflowVectorFormat(address()); }
     /** @return the value of the {@code costFormat} field. */
-    @NativeType("VkFormat")
-    public int costFormat() { return ncostFormat(address()); }
+    public @NativeType("VkFormat") int costFormat() { return ncostFormat(address()); }
     /** @return the value of the {@code outputGridSize} field. */
-    @NativeType("VkDataGraphOpticalFlowGridSizeFlagsARM")
-    public int outputGridSize() { return noutputGridSize(address()); }
+    public @NativeType("VkDataGraphOpticalFlowGridSizeFlagsARM") int outputGridSize() { return noutputGridSize(address()); }
     /** @return the value of the {@code hintGridSize} field. */
-    @NativeType("VkDataGraphOpticalFlowGridSizeFlagsARM")
-    public int hintGridSize() { return nhintGridSize(address()); }
+    public @NativeType("VkDataGraphOpticalFlowGridSizeFlagsARM") int hintGridSize() { return nhintGridSize(address()); }
     /** @return the value of the {@code performanceLevel} field. */
-    @NativeType("VkDataGraphOpticalFlowPerformanceLevelARM")
-    public int performanceLevel() { return nperformanceLevel(address()); }
+    public @NativeType("VkDataGraphOpticalFlowPerformanceLevelARM") int performanceLevel() { return nperformanceLevel(address()); }
     /** @return the value of the {@code flags} field. */
-    @NativeType("VkDataGraphOpticalFlowCreateFlagsARM")
-    public int flags() { return nflags(address()); }
+    public @NativeType("VkDataGraphOpticalFlowCreateFlagsARM") int flags() { return nflags(address()); }
 
     /** Sets the specified value to the {@code sType} field. */
     public VkDataGraphPipelineOpticalFlowCreateInfoARM sType(@NativeType("VkStructureType") int value) { nsType(address(), value); return this; }
@@ -190,7 +179,6 @@ public class VkDataGraphPipelineOpticalFlowCreateInfoARM extends Struct<VkDataGr
         hintGridSize(hintGridSize);
         performanceLevel(performanceLevel);
         flags(flags);
-
         return this;
     }
 
@@ -220,7 +208,7 @@ public class VkDataGraphPipelineOpticalFlowCreateInfoARM extends Struct<VkDataGr
 
     /** Returns a new {@code VkDataGraphPipelineOpticalFlowCreateInfoARM} instance allocated with {@link BufferUtils}. */
     public static VkDataGraphPipelineOpticalFlowCreateInfoARM create() {
-        ByteBuffer container = BufferUtils.createByteBuffer(SIZEOF);
+        var container = BufferUtils.createByteBuffer(SIZEOF);
         return new VkDataGraphPipelineOpticalFlowCreateInfoARM(memAddress(container), container);
     }
 
@@ -258,7 +246,7 @@ public class VkDataGraphPipelineOpticalFlowCreateInfoARM extends Struct<VkDataGr
      * @param capacity the buffer capacity
      */
     public static VkDataGraphPipelineOpticalFlowCreateInfoARM.Buffer create(int capacity) {
-        ByteBuffer container = __create(capacity, SIZEOF);
+        var container = __create(capacity, SIZEOF);
         return new Buffer(memAddress(container), container, -1, 0, capacity, capacity);
     }
 
@@ -317,27 +305,27 @@ public class VkDataGraphPipelineOpticalFlowCreateInfoARM extends Struct<VkDataGr
 
     // -----------------------------------
 
-    /** Unsafe version of {@link #sType}. */
+    /** Unsafe version of {@link #sType() sType}. */
     public static int nsType(long struct) { return memGetInt(struct + VkDataGraphPipelineOpticalFlowCreateInfoARM.STYPE); }
-    /** Unsafe version of {@link #pNext}. */
+    /** Unsafe version of {@link #pNext() pNext}. */
     public static long npNext(long struct) { return memGetAddress(struct + VkDataGraphPipelineOpticalFlowCreateInfoARM.PNEXT); }
-    /** Unsafe version of {@link #width}. */
+    /** Unsafe version of {@link #width() width}. */
     public static int nwidth(long struct) { return memGetInt(struct + VkDataGraphPipelineOpticalFlowCreateInfoARM.WIDTH); }
-    /** Unsafe version of {@link #height}. */
+    /** Unsafe version of {@link #height() height}. */
     public static int nheight(long struct) { return memGetInt(struct + VkDataGraphPipelineOpticalFlowCreateInfoARM.HEIGHT); }
-    /** Unsafe version of {@link #imageFormat}. */
+    /** Unsafe version of {@link #imageFormat() imageFormat}. */
     public static int nimageFormat(long struct) { return memGetInt(struct + VkDataGraphPipelineOpticalFlowCreateInfoARM.IMAGEFORMAT); }
-    /** Unsafe version of {@link #flowVectorFormat}. */
+    /** Unsafe version of {@link #flowVectorFormat() flowVectorFormat}. */
     public static int nflowVectorFormat(long struct) { return memGetInt(struct + VkDataGraphPipelineOpticalFlowCreateInfoARM.FLOWVECTORFORMAT); }
-    /** Unsafe version of {@link #costFormat}. */
+    /** Unsafe version of {@link #costFormat() costFormat}. */
     public static int ncostFormat(long struct) { return memGetInt(struct + VkDataGraphPipelineOpticalFlowCreateInfoARM.COSTFORMAT); }
-    /** Unsafe version of {@link #outputGridSize}. */
+    /** Unsafe version of {@link #outputGridSize() outputGridSize}. */
     public static int noutputGridSize(long struct) { return memGetInt(struct + VkDataGraphPipelineOpticalFlowCreateInfoARM.OUTPUTGRIDSIZE); }
-    /** Unsafe version of {@link #hintGridSize}. */
+    /** Unsafe version of {@link #hintGridSize() hintGridSize}. */
     public static int nhintGridSize(long struct) { return memGetInt(struct + VkDataGraphPipelineOpticalFlowCreateInfoARM.HINTGRIDSIZE); }
-    /** Unsafe version of {@link #performanceLevel}. */
+    /** Unsafe version of {@link #performanceLevel() performanceLevel}. */
     public static int nperformanceLevel(long struct) { return memGetInt(struct + VkDataGraphPipelineOpticalFlowCreateInfoARM.PERFORMANCELEVEL); }
-    /** Unsafe version of {@link #flags}. */
+    /** Unsafe version of {@link #flags() flags}. */
     public static int nflags(long struct) { return memGetInt(struct + VkDataGraphPipelineOpticalFlowCreateInfoARM.FLAGS); }
 
     /** Unsafe version of {@link #sType(int) sType}. */
@@ -407,38 +395,27 @@ public class VkDataGraphPipelineOpticalFlowCreateInfoARM extends Struct<VkDataGr
         }
 
         /** @return the value of the {@code sType} field. */
-        @NativeType("VkStructureType")
-        public int sType() { return VkDataGraphPipelineOpticalFlowCreateInfoARM.nsType(address()); }
+        public @NativeType("VkStructureType") int sType() { return VkDataGraphPipelineOpticalFlowCreateInfoARM.nsType(address()); }
         /** @return the value of the {@code pNext} field. */
-        @NativeType("void *")
-        public long pNext() { return VkDataGraphPipelineOpticalFlowCreateInfoARM.npNext(address()); }
+        public @NativeType("void *") long pNext() { return VkDataGraphPipelineOpticalFlowCreateInfoARM.npNext(address()); }
         /** @return the value of the {@code width} field. */
-        @NativeType("uint32_t")
-        public int width() { return VkDataGraphPipelineOpticalFlowCreateInfoARM.nwidth(address()); }
+        public @NativeType("uint32_t") int width() { return VkDataGraphPipelineOpticalFlowCreateInfoARM.nwidth(address()); }
         /** @return the value of the {@code height} field. */
-        @NativeType("uint32_t")
-        public int height() { return VkDataGraphPipelineOpticalFlowCreateInfoARM.nheight(address()); }
+        public @NativeType("uint32_t") int height() { return VkDataGraphPipelineOpticalFlowCreateInfoARM.nheight(address()); }
         /** @return the value of the {@code imageFormat} field. */
-        @NativeType("VkFormat")
-        public int imageFormat() { return VkDataGraphPipelineOpticalFlowCreateInfoARM.nimageFormat(address()); }
+        public @NativeType("VkFormat") int imageFormat() { return VkDataGraphPipelineOpticalFlowCreateInfoARM.nimageFormat(address()); }
         /** @return the value of the {@code flowVectorFormat} field. */
-        @NativeType("VkFormat")
-        public int flowVectorFormat() { return VkDataGraphPipelineOpticalFlowCreateInfoARM.nflowVectorFormat(address()); }
+        public @NativeType("VkFormat") int flowVectorFormat() { return VkDataGraphPipelineOpticalFlowCreateInfoARM.nflowVectorFormat(address()); }
         /** @return the value of the {@code costFormat} field. */
-        @NativeType("VkFormat")
-        public int costFormat() { return VkDataGraphPipelineOpticalFlowCreateInfoARM.ncostFormat(address()); }
+        public @NativeType("VkFormat") int costFormat() { return VkDataGraphPipelineOpticalFlowCreateInfoARM.ncostFormat(address()); }
         /** @return the value of the {@code outputGridSize} field. */
-        @NativeType("VkDataGraphOpticalFlowGridSizeFlagsARM")
-        public int outputGridSize() { return VkDataGraphPipelineOpticalFlowCreateInfoARM.noutputGridSize(address()); }
+        public @NativeType("VkDataGraphOpticalFlowGridSizeFlagsARM") int outputGridSize() { return VkDataGraphPipelineOpticalFlowCreateInfoARM.noutputGridSize(address()); }
         /** @return the value of the {@code hintGridSize} field. */
-        @NativeType("VkDataGraphOpticalFlowGridSizeFlagsARM")
-        public int hintGridSize() { return VkDataGraphPipelineOpticalFlowCreateInfoARM.nhintGridSize(address()); }
+        public @NativeType("VkDataGraphOpticalFlowGridSizeFlagsARM") int hintGridSize() { return VkDataGraphPipelineOpticalFlowCreateInfoARM.nhintGridSize(address()); }
         /** @return the value of the {@code performanceLevel} field. */
-        @NativeType("VkDataGraphOpticalFlowPerformanceLevelARM")
-        public int performanceLevel() { return VkDataGraphPipelineOpticalFlowCreateInfoARM.nperformanceLevel(address()); }
+        public @NativeType("VkDataGraphOpticalFlowPerformanceLevelARM") int performanceLevel() { return VkDataGraphPipelineOpticalFlowCreateInfoARM.nperformanceLevel(address()); }
         /** @return the value of the {@code flags} field. */
-        @NativeType("VkDataGraphOpticalFlowCreateFlagsARM")
-        public int flags() { return VkDataGraphPipelineOpticalFlowCreateInfoARM.nflags(address()); }
+        public @NativeType("VkDataGraphOpticalFlowCreateFlagsARM") int flags() { return VkDataGraphPipelineOpticalFlowCreateInfoARM.nflags(address()); }
 
         /** Sets the specified value to the {@code sType} field. */
         public VkDataGraphPipelineOpticalFlowCreateInfoARM.Buffer sType(@NativeType("VkStructureType") int value) { VkDataGraphPipelineOpticalFlowCreateInfoARM.nsType(address(), value); return this; }

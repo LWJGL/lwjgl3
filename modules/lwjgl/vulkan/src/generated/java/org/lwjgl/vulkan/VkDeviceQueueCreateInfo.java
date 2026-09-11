@@ -14,7 +14,6 @@ import org.lwjgl.system.*;
 
 import static org.lwjgl.system.Checks.*;
 import static org.lwjgl.system.MemoryUtil.*;
-import static org.lwjgl.system.MemoryStack.*;
 
 /**
  * <pre>{@code
@@ -45,7 +44,7 @@ public class VkDeviceQueueCreateInfo extends Struct<VkDeviceQueueCreateInfo> imp
         PQUEUEPRIORITIES;
 
     static {
-        Layout layout = __struct(
+        var layout = __struct(
             __member(4),
             __member(POINTER_SIZE),
             __member(4),
@@ -81,30 +80,25 @@ public class VkDeviceQueueCreateInfo extends Struct<VkDeviceQueueCreateInfo> imp
      * <p>The created instance holds a strong reference to the container object.</p>
      */
     public VkDeviceQueueCreateInfo(ByteBuffer container) {
-        super(memAddress(container), __checkContainer(container, SIZEOF));
+        __checkContainer(container, SIZEOF);
+        super(memAddress(container), container);
     }
 
     @Override
     public int sizeof() { return SIZEOF; }
 
     /** @return the value of the {@code sType} field. */
-    @NativeType("VkStructureType")
-    public int sType() { return nsType(address()); }
+    public @NativeType("VkStructureType") int sType() { return nsType(address()); }
     /** @return the value of the {@code pNext} field. */
-    @NativeType("void const *")
-    public long pNext() { return npNext(address()); }
+    public @NativeType("void const *") long pNext() { return npNext(address()); }
     /** @return the value of the {@code flags} field. */
-    @NativeType("VkDeviceQueueCreateFlags")
-    public int flags() { return nflags(address()); }
+    public @NativeType("VkDeviceQueueCreateFlags") int flags() { return nflags(address()); }
     /** @return the value of the {@code queueFamilyIndex} field. */
-    @NativeType("uint32_t")
-    public int queueFamilyIndex() { return nqueueFamilyIndex(address()); }
+    public @NativeType("uint32_t") int queueFamilyIndex() { return nqueueFamilyIndex(address()); }
     /** @return the value of the {@code queueCount} field. */
-    @NativeType("uint32_t")
-    public int queueCount() { return nqueueCount(address()); }
+    public @NativeType("uint32_t") int queueCount() { return nqueueCount(address()); }
     /** @return a {@link FloatBuffer} view of the data pointed to by the {@code pQueuePriorities} field. */
-    @NativeType("float const *")
-    public FloatBuffer pQueuePriorities() { return npQueuePriorities(address()); }
+    public @NativeType("float const *") FloatBuffer pQueuePriorities() { return npQueuePriorities(address()); }
 
     /** Sets the specified value to the {@code sType} field. */
     public VkDeviceQueueCreateInfo sType(@NativeType("VkStructureType") int value) { nsType(address(), value); return this; }
@@ -140,7 +134,6 @@ public class VkDeviceQueueCreateInfo extends Struct<VkDeviceQueueCreateInfo> imp
         flags(flags);
         queueFamilyIndex(queueFamilyIndex);
         pQueuePriorities(pQueuePriorities);
-
         return this;
     }
 
@@ -170,7 +163,7 @@ public class VkDeviceQueueCreateInfo extends Struct<VkDeviceQueueCreateInfo> imp
 
     /** Returns a new {@code VkDeviceQueueCreateInfo} instance allocated with {@link BufferUtils}. */
     public static VkDeviceQueueCreateInfo create() {
-        ByteBuffer container = BufferUtils.createByteBuffer(SIZEOF);
+        var container = BufferUtils.createByteBuffer(SIZEOF);
         return new VkDeviceQueueCreateInfo(memAddress(container), container);
     }
 
@@ -208,7 +201,7 @@ public class VkDeviceQueueCreateInfo extends Struct<VkDeviceQueueCreateInfo> imp
      * @param capacity the buffer capacity
      */
     public static VkDeviceQueueCreateInfo.Buffer create(int capacity) {
-        ByteBuffer container = __create(capacity, SIZEOF);
+        var container = __create(capacity, SIZEOF);
         return new Buffer(memAddress(container), container, -1, 0, capacity, capacity);
     }
 
@@ -267,15 +260,15 @@ public class VkDeviceQueueCreateInfo extends Struct<VkDeviceQueueCreateInfo> imp
 
     // -----------------------------------
 
-    /** Unsafe version of {@link #sType}. */
+    /** Unsafe version of {@link #sType() sType}. */
     public static int nsType(long struct) { return memGetInt(struct + VkDeviceQueueCreateInfo.STYPE); }
-    /** Unsafe version of {@link #pNext}. */
+    /** Unsafe version of {@link #pNext() pNext}. */
     public static long npNext(long struct) { return memGetAddress(struct + VkDeviceQueueCreateInfo.PNEXT); }
-    /** Unsafe version of {@link #flags}. */
+    /** Unsafe version of {@link #flags() flags}. */
     public static int nflags(long struct) { return memGetInt(struct + VkDeviceQueueCreateInfo.FLAGS); }
-    /** Unsafe version of {@link #queueFamilyIndex}. */
+    /** Unsafe version of {@link #queueFamilyIndex() queueFamilyIndex}. */
     public static int nqueueFamilyIndex(long struct) { return memGetInt(struct + VkDeviceQueueCreateInfo.QUEUEFAMILYINDEX); }
-    /** Unsafe version of {@link #queueCount}. */
+    /** Unsafe version of {@link #queueCount() queueCount}. */
     public static int nqueueCount(long struct) { return memGetInt(struct + VkDeviceQueueCreateInfo.QUEUECOUNT); }
     /** Unsafe version of {@link #pQueuePriorities() pQueuePriorities}. */
     public static FloatBuffer npQueuePriorities(long struct) { return memFloatBuffer(memGetAddress(struct + VkDeviceQueueCreateInfo.PQUEUEPRIORITIES), nqueueCount(struct)); }
@@ -291,7 +284,10 @@ public class VkDeviceQueueCreateInfo extends Struct<VkDeviceQueueCreateInfo> imp
     /** Sets the specified value to the {@code queueCount} field of the specified {@code struct}. */
     public static void nqueueCount(long struct, int value) { memPutInt(struct + VkDeviceQueueCreateInfo.QUEUECOUNT, value); }
     /** Unsafe version of {@link #pQueuePriorities(FloatBuffer) pQueuePriorities}. */
-    public static void npQueuePriorities(long struct, FloatBuffer value) { memPutAddress(struct + VkDeviceQueueCreateInfo.PQUEUEPRIORITIES, memAddress(value)); nqueueCount(struct, value.remaining()); }
+    public static void npQueuePriorities(long struct, FloatBuffer value) {
+        memPutAddress(struct + VkDeviceQueueCreateInfo.PQUEUEPRIORITIES, memAddress(value));
+        nqueueCount(struct, value.remaining());
+    }
 
     /**
      * Validates pointer members that should not be {@code NULL}.
@@ -346,23 +342,17 @@ public class VkDeviceQueueCreateInfo extends Struct<VkDeviceQueueCreateInfo> imp
         }
 
         /** @return the value of the {@code sType} field. */
-        @NativeType("VkStructureType")
-        public int sType() { return VkDeviceQueueCreateInfo.nsType(address()); }
+        public @NativeType("VkStructureType") int sType() { return VkDeviceQueueCreateInfo.nsType(address()); }
         /** @return the value of the {@code pNext} field. */
-        @NativeType("void const *")
-        public long pNext() { return VkDeviceQueueCreateInfo.npNext(address()); }
+        public @NativeType("void const *") long pNext() { return VkDeviceQueueCreateInfo.npNext(address()); }
         /** @return the value of the {@code flags} field. */
-        @NativeType("VkDeviceQueueCreateFlags")
-        public int flags() { return VkDeviceQueueCreateInfo.nflags(address()); }
+        public @NativeType("VkDeviceQueueCreateFlags") int flags() { return VkDeviceQueueCreateInfo.nflags(address()); }
         /** @return the value of the {@code queueFamilyIndex} field. */
-        @NativeType("uint32_t")
-        public int queueFamilyIndex() { return VkDeviceQueueCreateInfo.nqueueFamilyIndex(address()); }
+        public @NativeType("uint32_t") int queueFamilyIndex() { return VkDeviceQueueCreateInfo.nqueueFamilyIndex(address()); }
         /** @return the value of the {@code queueCount} field. */
-        @NativeType("uint32_t")
-        public int queueCount() { return VkDeviceQueueCreateInfo.nqueueCount(address()); }
+        public @NativeType("uint32_t") int queueCount() { return VkDeviceQueueCreateInfo.nqueueCount(address()); }
         /** @return a {@link FloatBuffer} view of the data pointed to by the {@code pQueuePriorities} field. */
-        @NativeType("float const *")
-        public FloatBuffer pQueuePriorities() { return VkDeviceQueueCreateInfo.npQueuePriorities(address()); }
+        public @NativeType("float const *") FloatBuffer pQueuePriorities() { return VkDeviceQueueCreateInfo.npQueuePriorities(address()); }
 
         /** Sets the specified value to the {@code sType} field. */
         public VkDeviceQueueCreateInfo.Buffer sType(@NativeType("VkStructureType") int value) { VkDeviceQueueCreateInfo.nsType(address(), value); return this; }

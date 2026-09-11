@@ -13,7 +13,6 @@ import org.lwjgl.*;
 import org.lwjgl.system.*;
 
 import static org.lwjgl.system.MemoryUtil.*;
-import static org.lwjgl.system.MemoryStack.*;
 
 /**
  * <pre><code>
@@ -40,7 +39,7 @@ public class VkImageSubresource2 extends Struct<VkImageSubresource2> implements 
     static {
         VkImageSubresource.createSafe(NULL);
 
-        Layout layout = __struct(
+        var layout = __struct(
             __member(4),
             __member(POINTER_SIZE),
             __member(VkImageSubresource.SIZEOF, VkImageSubresource.ALIGNOF)
@@ -70,18 +69,17 @@ public class VkImageSubresource2 extends Struct<VkImageSubresource2> implements 
      * <p>The created instance holds a strong reference to the container object.</p>
      */
     public VkImageSubresource2(ByteBuffer container) {
-        super(memAddress(container), __checkContainer(container, SIZEOF));
+        __checkContainer(container, SIZEOF);
+        super(memAddress(container), container);
     }
 
     @Override
     public int sizeof() { return SIZEOF; }
 
     /** @return the value of the {@code sType} field. */
-    @NativeType("VkStructureType")
-    public int sType() { return nsType(address()); }
+    public @NativeType("VkStructureType") int sType() { return nsType(address()); }
     /** @return the value of the {@code pNext} field. */
-    @NativeType("void *")
-    public long pNext() { return npNext(address()); }
+    public @NativeType("void *") long pNext() { return npNext(address()); }
     /** @return a {@link VkImageSubresource} view of the {@code imageSubresource} field. */
     public VkImageSubresource imageSubresource() { return nimageSubresource(address()); }
 
@@ -105,7 +103,6 @@ public class VkImageSubresource2 extends Struct<VkImageSubresource2> implements 
         sType(sType);
         pNext(pNext);
         imageSubresource(imageSubresource);
-
         return this;
     }
 
@@ -135,7 +132,7 @@ public class VkImageSubresource2 extends Struct<VkImageSubresource2> implements 
 
     /** Returns a new {@code VkImageSubresource2} instance allocated with {@link BufferUtils}. */
     public static VkImageSubresource2 create() {
-        ByteBuffer container = BufferUtils.createByteBuffer(SIZEOF);
+        var container = BufferUtils.createByteBuffer(SIZEOF);
         return new VkImageSubresource2(memAddress(container), container);
     }
 
@@ -173,7 +170,7 @@ public class VkImageSubresource2 extends Struct<VkImageSubresource2> implements 
      * @param capacity the buffer capacity
      */
     public static VkImageSubresource2.Buffer create(int capacity) {
-        ByteBuffer container = __create(capacity, SIZEOF);
+        var container = __create(capacity, SIZEOF);
         return new Buffer(memAddress(container), container, -1, 0, capacity, capacity);
     }
 
@@ -232,11 +229,11 @@ public class VkImageSubresource2 extends Struct<VkImageSubresource2> implements 
 
     // -----------------------------------
 
-    /** Unsafe version of {@link #sType}. */
+    /** Unsafe version of {@link #sType() sType}. */
     public static int nsType(long struct) { return memGetInt(struct + VkImageSubresource2.STYPE); }
-    /** Unsafe version of {@link #pNext}. */
+    /** Unsafe version of {@link #pNext() pNext}. */
     public static long npNext(long struct) { return memGetAddress(struct + VkImageSubresource2.PNEXT); }
-    /** Unsafe version of {@link #imageSubresource}. */
+    /** Unsafe version of {@link #imageSubresource() imageSubresource}. */
     public static VkImageSubresource nimageSubresource(long struct) { return VkImageSubresource.create(struct + VkImageSubresource2.IMAGESUBRESOURCE); }
 
     /** Unsafe version of {@link #sType(int) sType}. */
@@ -290,11 +287,9 @@ public class VkImageSubresource2 extends Struct<VkImageSubresource2> implements 
         }
 
         /** @return the value of the {@code sType} field. */
-        @NativeType("VkStructureType")
-        public int sType() { return VkImageSubresource2.nsType(address()); }
+        public @NativeType("VkStructureType") int sType() { return VkImageSubresource2.nsType(address()); }
         /** @return the value of the {@code pNext} field. */
-        @NativeType("void *")
-        public long pNext() { return VkImageSubresource2.npNext(address()); }
+        public @NativeType("void *") long pNext() { return VkImageSubresource2.npNext(address()); }
         /** @return a {@link VkImageSubresource} view of the {@code imageSubresource} field. */
         public VkImageSubresource imageSubresource() { return VkImageSubresource2.nimageSubresource(address()); }
 

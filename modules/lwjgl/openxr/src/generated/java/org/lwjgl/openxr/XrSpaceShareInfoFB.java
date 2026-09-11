@@ -14,7 +14,6 @@ import org.lwjgl.system.*;
 
 import static org.lwjgl.system.Checks.*;
 import static org.lwjgl.system.MemoryUtil.*;
-import static org.lwjgl.system.MemoryStack.*;
 
 /**
  * <pre>{@code
@@ -45,7 +44,7 @@ public class XrSpaceShareInfoFB extends Struct<XrSpaceShareInfoFB> implements Na
         USERS;
 
     static {
-        Layout layout = __struct(
+        var layout = __struct(
             __member(4),
             __member(POINTER_SIZE),
             __member(4),
@@ -81,30 +80,25 @@ public class XrSpaceShareInfoFB extends Struct<XrSpaceShareInfoFB> implements Na
      * <p>The created instance holds a strong reference to the container object.</p>
      */
     public XrSpaceShareInfoFB(ByteBuffer container) {
-        super(memAddress(container), __checkContainer(container, SIZEOF));
+        __checkContainer(container, SIZEOF);
+        super(memAddress(container), container);
     }
 
     @Override
     public int sizeof() { return SIZEOF; }
 
     /** @return the value of the {@code type} field. */
-    @NativeType("XrStructureType")
-    public int type() { return ntype(address()); }
+    public @NativeType("XrStructureType") int type() { return ntype(address()); }
     /** @return the value of the {@code next} field. */
-    @NativeType("void const *")
-    public long next() { return nnext(address()); }
+    public @NativeType("void const *") long next() { return nnext(address()); }
     /** @return the value of the {@code spaceCount} field. */
-    @NativeType("uint32_t")
-    public int spaceCount() { return nspaceCount(address()); }
+    public @NativeType("uint32_t") int spaceCount() { return nspaceCount(address()); }
     /** @return a {@link PointerBuffer} view of the data pointed to by the {@code spaces} field. */
-    @NativeType("XrSpace *")
-    public PointerBuffer spaces() { return nspaces(address()); }
+    public @NativeType("XrSpace *") PointerBuffer spaces() { return nspaces(address()); }
     /** @return the value of the {@code userCount} field. */
-    @NativeType("uint32_t")
-    public int userCount() { return nuserCount(address()); }
+    public @NativeType("uint32_t") int userCount() { return nuserCount(address()); }
     /** @return a {@link PointerBuffer} view of the data pointed to by the {@code users} field. */
-    @NativeType("XrSpaceUserFB *")
-    public PointerBuffer users() { return nusers(address()); }
+    public @NativeType("XrSpaceUserFB *") PointerBuffer users() { return nusers(address()); }
 
     /** Sets the specified value to the {@code type} field. */
     public XrSpaceShareInfoFB type(@NativeType("XrStructureType") int value) { ntype(address(), value); return this; }
@@ -128,7 +122,6 @@ public class XrSpaceShareInfoFB extends Struct<XrSpaceShareInfoFB> implements Na
         next(next);
         spaces(spaces);
         users(users);
-
         return this;
     }
 
@@ -158,7 +151,7 @@ public class XrSpaceShareInfoFB extends Struct<XrSpaceShareInfoFB> implements Na
 
     /** Returns a new {@code XrSpaceShareInfoFB} instance allocated with {@link BufferUtils}. */
     public static XrSpaceShareInfoFB create() {
-        ByteBuffer container = BufferUtils.createByteBuffer(SIZEOF);
+        var container = BufferUtils.createByteBuffer(SIZEOF);
         return new XrSpaceShareInfoFB(memAddress(container), container);
     }
 
@@ -196,7 +189,7 @@ public class XrSpaceShareInfoFB extends Struct<XrSpaceShareInfoFB> implements Na
      * @param capacity the buffer capacity
      */
     public static XrSpaceShareInfoFB.Buffer create(int capacity) {
-        ByteBuffer container = __create(capacity, SIZEOF);
+        var container = __create(capacity, SIZEOF);
         return new Buffer(memAddress(container), container, -1, 0, capacity, capacity);
     }
 
@@ -255,15 +248,15 @@ public class XrSpaceShareInfoFB extends Struct<XrSpaceShareInfoFB> implements Na
 
     // -----------------------------------
 
-    /** Unsafe version of {@link #type}. */
+    /** Unsafe version of {@link #type() type}. */
     public static int ntype(long struct) { return memGetInt(struct + XrSpaceShareInfoFB.TYPE); }
-    /** Unsafe version of {@link #next}. */
+    /** Unsafe version of {@link #next() next}. */
     public static long nnext(long struct) { return memGetAddress(struct + XrSpaceShareInfoFB.NEXT); }
-    /** Unsafe version of {@link #spaceCount}. */
+    /** Unsafe version of {@link #spaceCount() spaceCount}. */
     public static int nspaceCount(long struct) { return memGetInt(struct + XrSpaceShareInfoFB.SPACECOUNT); }
     /** Unsafe version of {@link #spaces() spaces}. */
     public static PointerBuffer nspaces(long struct) { return memPointerBuffer(memGetAddress(struct + XrSpaceShareInfoFB.SPACES), nspaceCount(struct)); }
-    /** Unsafe version of {@link #userCount}. */
+    /** Unsafe version of {@link #userCount() userCount}. */
     public static int nuserCount(long struct) { return memGetInt(struct + XrSpaceShareInfoFB.USERCOUNT); }
     /** Unsafe version of {@link #users() users}. */
     public static PointerBuffer nusers(long struct) { return memPointerBuffer(memGetAddress(struct + XrSpaceShareInfoFB.USERS), nuserCount(struct)); }
@@ -275,11 +268,17 @@ public class XrSpaceShareInfoFB extends Struct<XrSpaceShareInfoFB> implements Na
     /** Sets the specified value to the {@code spaceCount} field of the specified {@code struct}. */
     public static void nspaceCount(long struct, int value) { memPutInt(struct + XrSpaceShareInfoFB.SPACECOUNT, value); }
     /** Unsafe version of {@link #spaces(PointerBuffer) spaces}. */
-    public static void nspaces(long struct, PointerBuffer value) { memPutAddress(struct + XrSpaceShareInfoFB.SPACES, memAddress(value)); nspaceCount(struct, value.remaining()); }
+    public static void nspaces(long struct, PointerBuffer value) {
+        memPutAddress(struct + XrSpaceShareInfoFB.SPACES, memAddress(value));
+        nspaceCount(struct, value.remaining());
+    }
     /** Sets the specified value to the {@code userCount} field of the specified {@code struct}. */
     public static void nuserCount(long struct, int value) { memPutInt(struct + XrSpaceShareInfoFB.USERCOUNT, value); }
     /** Unsafe version of {@link #users(PointerBuffer) users}. */
-    public static void nusers(long struct, PointerBuffer value) { memPutAddress(struct + XrSpaceShareInfoFB.USERS, memAddress(value)); nuserCount(struct, value.remaining()); }
+    public static void nusers(long struct, PointerBuffer value) {
+        memPutAddress(struct + XrSpaceShareInfoFB.USERS, memAddress(value));
+        nuserCount(struct, value.remaining());
+    }
 
     /**
      * Validates pointer members that should not be {@code NULL}.
@@ -335,23 +334,17 @@ public class XrSpaceShareInfoFB extends Struct<XrSpaceShareInfoFB> implements Na
         }
 
         /** @return the value of the {@code type} field. */
-        @NativeType("XrStructureType")
-        public int type() { return XrSpaceShareInfoFB.ntype(address()); }
+        public @NativeType("XrStructureType") int type() { return XrSpaceShareInfoFB.ntype(address()); }
         /** @return the value of the {@code next} field. */
-        @NativeType("void const *")
-        public long next() { return XrSpaceShareInfoFB.nnext(address()); }
+        public @NativeType("void const *") long next() { return XrSpaceShareInfoFB.nnext(address()); }
         /** @return the value of the {@code spaceCount} field. */
-        @NativeType("uint32_t")
-        public int spaceCount() { return XrSpaceShareInfoFB.nspaceCount(address()); }
+        public @NativeType("uint32_t") int spaceCount() { return XrSpaceShareInfoFB.nspaceCount(address()); }
         /** @return a {@link PointerBuffer} view of the data pointed to by the {@code spaces} field. */
-        @NativeType("XrSpace *")
-        public PointerBuffer spaces() { return XrSpaceShareInfoFB.nspaces(address()); }
+        public @NativeType("XrSpace *") PointerBuffer spaces() { return XrSpaceShareInfoFB.nspaces(address()); }
         /** @return the value of the {@code userCount} field. */
-        @NativeType("uint32_t")
-        public int userCount() { return XrSpaceShareInfoFB.nuserCount(address()); }
+        public @NativeType("uint32_t") int userCount() { return XrSpaceShareInfoFB.nuserCount(address()); }
         /** @return a {@link PointerBuffer} view of the data pointed to by the {@code users} field. */
-        @NativeType("XrSpaceUserFB *")
-        public PointerBuffer users() { return XrSpaceShareInfoFB.nusers(address()); }
+        public @NativeType("XrSpaceUserFB *") PointerBuffer users() { return XrSpaceShareInfoFB.nusers(address()); }
 
         /** Sets the specified value to the {@code type} field. */
         public XrSpaceShareInfoFB.Buffer type(@NativeType("XrStructureType") int value) { XrSpaceShareInfoFB.ntype(address(), value); return this; }

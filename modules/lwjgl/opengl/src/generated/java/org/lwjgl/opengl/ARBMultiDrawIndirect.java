@@ -61,14 +61,4 @@ public class ARBMultiDrawIndirect {
         GL43C.glMultiDrawElementsIndirect(mode, type, indirect, drawcount, stride);
     }
 
-    /** {@code void glMultiDrawArraysIndirect(GLenum mode, void const * indirect, GLsizei drawcount, GLsizei stride)} */
-    public static void glMultiDrawArraysIndirect(@NativeType("GLenum") int mode, @NativeType("void const *") int[] indirect, @NativeType("GLsizei") int drawcount, @NativeType("GLsizei") int stride) {
-        GL43C.glMultiDrawArraysIndirect(mode, indirect, drawcount, stride);
-    }
-
-    /** {@code void glMultiDrawElementsIndirect(GLenum mode, GLenum type, void const * indirect, GLsizei drawcount, GLsizei stride)} */
-    public static void glMultiDrawElementsIndirect(@NativeType("GLenum") int mode, @NativeType("GLenum") int type, @NativeType("void const *") int[] indirect, @NativeType("GLsizei") int drawcount, @NativeType("GLsizei") int stride) {
-        GL43C.glMultiDrawElementsIndirect(mode, type, indirect, drawcount, stride);
-    }
-
 }

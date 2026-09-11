@@ -14,7 +14,6 @@ import org.lwjgl.system.*;
 
 import static org.lwjgl.system.Checks.*;
 import static org.lwjgl.system.MemoryUtil.*;
-import static org.lwjgl.system.MemoryStack.*;
 
 /**
  * <pre>{@code
@@ -41,7 +40,7 @@ public class VkPipelineColorWriteCreateInfoEXT extends Struct<VkPipelineColorWri
         PCOLORWRITEENABLES;
 
     static {
-        Layout layout = __struct(
+        var layout = __struct(
             __member(4),
             __member(POINTER_SIZE),
             __member(4),
@@ -73,24 +72,21 @@ public class VkPipelineColorWriteCreateInfoEXT extends Struct<VkPipelineColorWri
      * <p>The created instance holds a strong reference to the container object.</p>
      */
     public VkPipelineColorWriteCreateInfoEXT(ByteBuffer container) {
-        super(memAddress(container), __checkContainer(container, SIZEOF));
+        __checkContainer(container, SIZEOF);
+        super(memAddress(container), container);
     }
 
     @Override
     public int sizeof() { return SIZEOF; }
 
     /** @return the value of the {@code sType} field. */
-    @NativeType("VkStructureType")
-    public int sType() { return nsType(address()); }
+    public @NativeType("VkStructureType") int sType() { return nsType(address()); }
     /** @return the value of the {@code pNext} field. */
-    @NativeType("void const *")
-    public long pNext() { return npNext(address()); }
+    public @NativeType("void const *") long pNext() { return npNext(address()); }
     /** @return the value of the {@code attachmentCount} field. */
-    @NativeType("uint32_t")
-    public int attachmentCount() { return nattachmentCount(address()); }
+    public @NativeType("uint32_t") int attachmentCount() { return nattachmentCount(address()); }
     /** @return a {@link IntBuffer} view of the data pointed to by the {@code pColorWriteEnables} field. */
-    @NativeType("VkBool32 const *")
-    public @Nullable IntBuffer pColorWriteEnables() { return npColorWriteEnables(address()); }
+    public @Nullable @NativeType("VkBool32 const *") IntBuffer pColorWriteEnables() { return npColorWriteEnables(address()); }
 
     /** Sets the specified value to the {@code sType} field. */
     public VkPipelineColorWriteCreateInfoEXT sType(@NativeType("VkStructureType") int value) { nsType(address(), value); return this; }
@@ -110,7 +106,6 @@ public class VkPipelineColorWriteCreateInfoEXT extends Struct<VkPipelineColorWri
         sType(sType);
         pNext(pNext);
         pColorWriteEnables(pColorWriteEnables);
-
         return this;
     }
 
@@ -140,7 +135,7 @@ public class VkPipelineColorWriteCreateInfoEXT extends Struct<VkPipelineColorWri
 
     /** Returns a new {@code VkPipelineColorWriteCreateInfoEXT} instance allocated with {@link BufferUtils}. */
     public static VkPipelineColorWriteCreateInfoEXT create() {
-        ByteBuffer container = BufferUtils.createByteBuffer(SIZEOF);
+        var container = BufferUtils.createByteBuffer(SIZEOF);
         return new VkPipelineColorWriteCreateInfoEXT(memAddress(container), container);
     }
 
@@ -178,7 +173,7 @@ public class VkPipelineColorWriteCreateInfoEXT extends Struct<VkPipelineColorWri
      * @param capacity the buffer capacity
      */
     public static VkPipelineColorWriteCreateInfoEXT.Buffer create(int capacity) {
-        ByteBuffer container = __create(capacity, SIZEOF);
+        var container = __create(capacity, SIZEOF);
         return new Buffer(memAddress(container), container, -1, 0, capacity, capacity);
     }
 
@@ -237,11 +232,11 @@ public class VkPipelineColorWriteCreateInfoEXT extends Struct<VkPipelineColorWri
 
     // -----------------------------------
 
-    /** Unsafe version of {@link #sType}. */
+    /** Unsafe version of {@link #sType() sType}. */
     public static int nsType(long struct) { return memGetInt(struct + VkPipelineColorWriteCreateInfoEXT.STYPE); }
-    /** Unsafe version of {@link #pNext}. */
+    /** Unsafe version of {@link #pNext() pNext}. */
     public static long npNext(long struct) { return memGetAddress(struct + VkPipelineColorWriteCreateInfoEXT.PNEXT); }
-    /** Unsafe version of {@link #attachmentCount}. */
+    /** Unsafe version of {@link #attachmentCount() attachmentCount}. */
     public static int nattachmentCount(long struct) { return memGetInt(struct + VkPipelineColorWriteCreateInfoEXT.ATTACHMENTCOUNT); }
     /** Unsafe version of {@link #pColorWriteEnables() pColorWriteEnables}. */
     public static @Nullable IntBuffer npColorWriteEnables(long struct) { return memIntBufferSafe(memGetAddress(struct + VkPipelineColorWriteCreateInfoEXT.PCOLORWRITEENABLES), nattachmentCount(struct)); }
@@ -253,7 +248,10 @@ public class VkPipelineColorWriteCreateInfoEXT extends Struct<VkPipelineColorWri
     /** Sets the specified value to the {@code attachmentCount} field of the specified {@code struct}. */
     public static void nattachmentCount(long struct, int value) { memPutInt(struct + VkPipelineColorWriteCreateInfoEXT.ATTACHMENTCOUNT, value); }
     /** Unsafe version of {@link #pColorWriteEnables(IntBuffer) pColorWriteEnables}. */
-    public static void npColorWriteEnables(long struct, @Nullable IntBuffer value) { memPutAddress(struct + VkPipelineColorWriteCreateInfoEXT.PCOLORWRITEENABLES, memAddressSafe(value)); nattachmentCount(struct, value == null ? 0 : value.remaining()); }
+    public static void npColorWriteEnables(long struct, @Nullable IntBuffer value) {
+        memPutAddress(struct + VkPipelineColorWriteCreateInfoEXT.PCOLORWRITEENABLES, memAddressSafe(value));
+        nattachmentCount(struct, value == null ? 0 : value.remaining());
+    }
 
     /**
      * Validates pointer members that should not be {@code NULL}.
@@ -310,17 +308,13 @@ public class VkPipelineColorWriteCreateInfoEXT extends Struct<VkPipelineColorWri
         }
 
         /** @return the value of the {@code sType} field. */
-        @NativeType("VkStructureType")
-        public int sType() { return VkPipelineColorWriteCreateInfoEXT.nsType(address()); }
+        public @NativeType("VkStructureType") int sType() { return VkPipelineColorWriteCreateInfoEXT.nsType(address()); }
         /** @return the value of the {@code pNext} field. */
-        @NativeType("void const *")
-        public long pNext() { return VkPipelineColorWriteCreateInfoEXT.npNext(address()); }
+        public @NativeType("void const *") long pNext() { return VkPipelineColorWriteCreateInfoEXT.npNext(address()); }
         /** @return the value of the {@code attachmentCount} field. */
-        @NativeType("uint32_t")
-        public int attachmentCount() { return VkPipelineColorWriteCreateInfoEXT.nattachmentCount(address()); }
+        public @NativeType("uint32_t") int attachmentCount() { return VkPipelineColorWriteCreateInfoEXT.nattachmentCount(address()); }
         /** @return a {@link IntBuffer} view of the data pointed to by the {@code pColorWriteEnables} field. */
-        @NativeType("VkBool32 const *")
-        public @Nullable IntBuffer pColorWriteEnables() { return VkPipelineColorWriteCreateInfoEXT.npColorWriteEnables(address()); }
+        public @Nullable @NativeType("VkBool32 const *") IntBuffer pColorWriteEnables() { return VkPipelineColorWriteCreateInfoEXT.npColorWriteEnables(address()); }
 
         /** Sets the specified value to the {@code sType} field. */
         public VkPipelineColorWriteCreateInfoEXT.Buffer sType(@NativeType("VkStructureType") int value) { VkPipelineColorWriteCreateInfoEXT.nsType(address(), value); return this; }

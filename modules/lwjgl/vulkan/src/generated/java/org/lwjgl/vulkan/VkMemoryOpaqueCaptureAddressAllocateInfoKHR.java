@@ -13,7 +13,6 @@ import org.lwjgl.*;
 import org.lwjgl.system.*;
 
 import static org.lwjgl.system.MemoryUtil.*;
-import static org.lwjgl.system.MemoryStack.*;
 
 /**
  * <pre>{@code
@@ -67,7 +66,6 @@ public class VkMemoryOpaqueCaptureAddressAllocateInfoKHR extends VkMemoryOpaqueC
         sType(sType);
         pNext(pNext);
         opaqueCaptureAddress(opaqueCaptureAddress);
-
         return this;
     }
 
@@ -97,7 +95,7 @@ public class VkMemoryOpaqueCaptureAddressAllocateInfoKHR extends VkMemoryOpaqueC
 
     /** Returns a new {@code VkMemoryOpaqueCaptureAddressAllocateInfoKHR} instance allocated with {@link BufferUtils}. */
     public static VkMemoryOpaqueCaptureAddressAllocateInfoKHR create() {
-        ByteBuffer container = BufferUtils.createByteBuffer(SIZEOF);
+        var container = BufferUtils.createByteBuffer(SIZEOF);
         return new VkMemoryOpaqueCaptureAddressAllocateInfoKHR(memAddress(container), container);
     }
 
@@ -135,7 +133,7 @@ public class VkMemoryOpaqueCaptureAddressAllocateInfoKHR extends VkMemoryOpaqueC
      * @param capacity the buffer capacity
      */
     public static VkMemoryOpaqueCaptureAddressAllocateInfoKHR.Buffer create(int capacity) {
-        ByteBuffer container = __create(capacity, SIZEOF);
+        var container = __create(capacity, SIZEOF);
         return new Buffer(memAddress(container), container, -1, 0, capacity, capacity);
     }
 

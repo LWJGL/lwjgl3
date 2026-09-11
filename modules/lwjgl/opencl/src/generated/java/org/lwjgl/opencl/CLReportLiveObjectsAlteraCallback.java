@@ -8,41 +8,31 @@ package org.lwjgl.opencl;
 import org.jspecify.annotations.*;
 
 import org.lwjgl.system.*;
+import org.lwjgl.system.ffm.*;
 
 import static org.lwjgl.system.MemoryUtil.*;
+import static org.lwjgl.system.ffm.FFM.*;
 
 /** Callback function: {@link #invoke (* anonymous)} */
-public abstract class CLReportLiveObjectsAlteraCallback extends Callback implements CLReportLiveObjectsAlteraCallbackI {
+@FunctionalInterface
+@NativeType("void (*) (void *, void *, char const *, cl_uint)")
+public interface CLReportLiveObjectsAlteraCallback extends Callback {
 
-    /**
-     * Creates a {@code CLReportLiveObjectsAlteraCallback} instance from the specified function pointer.
-     *
-     * @return the new {@code CLReportLiveObjectsAlteraCallback}
-     */
-    public static CLReportLiveObjectsAlteraCallback create(long functionPointer) { return create(Callback.get(functionPointer), functionPointer); }
+    UpcallBinder<CLReportLiveObjectsAlteraCallback> $ = ffmUpcall(CLReportLiveObjectsAlteraCallback.class, CL.LazyInit.BINDER_CONFIG);
+
+    @Override
+    default UpcallBinder<CLReportLiveObjectsAlteraCallback> binder() { return $; }
+
+    /** Creates a {@code CLReportLiveObjectsAlteraCallback} instance from the specified function pointer. */
+    static CLReportLiveObjectsAlteraCallback create(long functionPointer) { return $.container(Upcalls.get(functionPointer), functionPointer); }
 
     /** Like {@link #create(long) create}, but returns {@code null} if {@code functionPointer} is {@code NULL}. */
-    public static @Nullable CLReportLiveObjectsAlteraCallback createSafe(long functionPointer) { return functionPointer == NULL ? null : create(functionPointer); }
+    static @Nullable CLReportLiveObjectsAlteraCallback createSafe(long functionPointer) { return functionPointer == NULL ? null : create(functionPointer); }
 
-    /** Creates a {@code CLReportLiveObjectsAlteraCallback} instance that delegates to the specified {@code CLReportLiveObjectsAlteraCallbackI} instance. */
-    public static CLReportLiveObjectsAlteraCallback create(CLReportLiveObjectsAlteraCallbackI instance) { return create(instance, instance.address()); }
+    /** Creates a {@code CLReportLiveObjectsAlteraCallback} instance that delegates to the specified callback. */
+    static CLReportLiveObjectsAlteraCallback create(CLReportLiveObjectsAlteraCallback instance) { return $.container(instance, instance.address()); }
 
-    private static CLReportLiveObjectsAlteraCallback create(CLReportLiveObjectsAlteraCallbackI instance, long functionPointer) {
-        return instance instanceof CLReportLiveObjectsAlteraCallback
-            ? (CLReportLiveObjectsAlteraCallback)instance
-            : new CLReportLiveObjectsAlteraCallback(functionPointer) {
-                @Override public void invoke(long user_data, long obj_ptr, long type_name, int refcount) {
-                    instance.invoke(user_data, obj_ptr, type_name, refcount);
-                }
-            };
-    }
-
-    protected CLReportLiveObjectsAlteraCallback() {
-        super(DESCRIPTOR);
-    }
-
-    CLReportLiveObjectsAlteraCallback(long functionPointer) {
-        super(functionPointer);
-    }
+    /** {@code void (*) (void * user_data, void * obj_ptr, char const * type_name, cl_uint refcount)} */
+    void invoke(@FFMPointer @NativeType("void *") long user_data, @FFMPointer @NativeType("void *") long obj_ptr, @FFMPointer @NativeType("char const *") long type_name, @NativeType("cl_uint") int refcount);
 
 }

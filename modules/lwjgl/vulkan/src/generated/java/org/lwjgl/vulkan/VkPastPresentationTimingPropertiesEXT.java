@@ -13,7 +13,6 @@ import org.lwjgl.*;
 import org.lwjgl.system.*;
 
 import static org.lwjgl.system.MemoryUtil.*;
-import static org.lwjgl.system.MemoryStack.*;
 
 /**
  * <pre><code>
@@ -44,7 +43,7 @@ public class VkPastPresentationTimingPropertiesEXT extends Struct<VkPastPresenta
         PPRESENTATIONTIMINGS;
 
     static {
-        Layout layout = __struct(
+        var layout = __struct(
             __member(4),
             __member(POINTER_SIZE),
             __member(8),
@@ -80,30 +79,25 @@ public class VkPastPresentationTimingPropertiesEXT extends Struct<VkPastPresenta
      * <p>The created instance holds a strong reference to the container object.</p>
      */
     public VkPastPresentationTimingPropertiesEXT(ByteBuffer container) {
-        super(memAddress(container), __checkContainer(container, SIZEOF));
+        __checkContainer(container, SIZEOF);
+        super(memAddress(container), container);
     }
 
     @Override
     public int sizeof() { return SIZEOF; }
 
     /** @return the value of the {@code sType} field. */
-    @NativeType("VkStructureType")
-    public int sType() { return nsType(address()); }
+    public @NativeType("VkStructureType") int sType() { return nsType(address()); }
     /** @return the value of the {@code pNext} field. */
-    @NativeType("void *")
-    public long pNext() { return npNext(address()); }
+    public @NativeType("void *") long pNext() { return npNext(address()); }
     /** @return the value of the {@code timingPropertiesCounter} field. */
-    @NativeType("uint64_t")
-    public long timingPropertiesCounter() { return ntimingPropertiesCounter(address()); }
+    public @NativeType("uint64_t") long timingPropertiesCounter() { return ntimingPropertiesCounter(address()); }
     /** @return the value of the {@code timeDomainsCounter} field. */
-    @NativeType("uint64_t")
-    public long timeDomainsCounter() { return ntimeDomainsCounter(address()); }
+    public @NativeType("uint64_t") long timeDomainsCounter() { return ntimeDomainsCounter(address()); }
     /** @return the value of the {@code presentationTimingCount} field. */
-    @NativeType("uint32_t")
-    public int presentationTimingCount() { return npresentationTimingCount(address()); }
+    public @NativeType("uint32_t") int presentationTimingCount() { return npresentationTimingCount(address()); }
     /** @return a {@link VkPastPresentationTimingEXT.Buffer} view of the struct array pointed to by the {@code pPresentationTimings} field. */
-    @NativeType("VkPastPresentationTimingEXT *")
-    public VkPastPresentationTimingEXT.Buffer pPresentationTimings() { return npPresentationTimings(address()); }
+    public @NativeType("VkPastPresentationTimingEXT *") VkPastPresentationTimingEXT.Buffer pPresentationTimings() { return npPresentationTimings(address()); }
 
     /** Sets the specified value to the {@code sType} field. */
     public VkPastPresentationTimingPropertiesEXT sType(@NativeType("VkStructureType") int value) { nsType(address(), value); return this; }
@@ -119,7 +113,6 @@ public class VkPastPresentationTimingPropertiesEXT extends Struct<VkPastPresenta
     ) {
         sType(sType);
         pNext(pNext);
-
         return this;
     }
 
@@ -149,7 +142,7 @@ public class VkPastPresentationTimingPropertiesEXT extends Struct<VkPastPresenta
 
     /** Returns a new {@code VkPastPresentationTimingPropertiesEXT} instance allocated with {@link BufferUtils}. */
     public static VkPastPresentationTimingPropertiesEXT create() {
-        ByteBuffer container = BufferUtils.createByteBuffer(SIZEOF);
+        var container = BufferUtils.createByteBuffer(SIZEOF);
         return new VkPastPresentationTimingPropertiesEXT(memAddress(container), container);
     }
 
@@ -187,7 +180,7 @@ public class VkPastPresentationTimingPropertiesEXT extends Struct<VkPastPresenta
      * @param capacity the buffer capacity
      */
     public static VkPastPresentationTimingPropertiesEXT.Buffer create(int capacity) {
-        ByteBuffer container = __create(capacity, SIZEOF);
+        var container = __create(capacity, SIZEOF);
         return new Buffer(memAddress(container), container, -1, 0, capacity, capacity);
     }
 
@@ -246,17 +239,17 @@ public class VkPastPresentationTimingPropertiesEXT extends Struct<VkPastPresenta
 
     // -----------------------------------
 
-    /** Unsafe version of {@link #sType}. */
+    /** Unsafe version of {@link #sType() sType}. */
     public static int nsType(long struct) { return memGetInt(struct + VkPastPresentationTimingPropertiesEXT.STYPE); }
-    /** Unsafe version of {@link #pNext}. */
+    /** Unsafe version of {@link #pNext() pNext}. */
     public static long npNext(long struct) { return memGetAddress(struct + VkPastPresentationTimingPropertiesEXT.PNEXT); }
-    /** Unsafe version of {@link #timingPropertiesCounter}. */
+    /** Unsafe version of {@link #timingPropertiesCounter() timingPropertiesCounter}. */
     public static long ntimingPropertiesCounter(long struct) { return memGetLong(struct + VkPastPresentationTimingPropertiesEXT.TIMINGPROPERTIESCOUNTER); }
-    /** Unsafe version of {@link #timeDomainsCounter}. */
+    /** Unsafe version of {@link #timeDomainsCounter() timeDomainsCounter}. */
     public static long ntimeDomainsCounter(long struct) { return memGetLong(struct + VkPastPresentationTimingPropertiesEXT.TIMEDOMAINSCOUNTER); }
-    /** Unsafe version of {@link #presentationTimingCount}. */
+    /** Unsafe version of {@link #presentationTimingCount() presentationTimingCount}. */
     public static int npresentationTimingCount(long struct) { return memGetInt(struct + VkPastPresentationTimingPropertiesEXT.PRESENTATIONTIMINGCOUNT); }
-    /** Unsafe version of {@link #pPresentationTimings}. */
+    /** Unsafe version of {@link #pPresentationTimings() pPresentationTimings}. */
     public static VkPastPresentationTimingEXT.Buffer npPresentationTimings(long struct) { return VkPastPresentationTimingEXT.create(memGetAddress(struct + VkPastPresentationTimingPropertiesEXT.PPRESENTATIONTIMINGS), npresentationTimingCount(struct)); }
 
     /** Unsafe version of {@link #sType(int) sType}. */
@@ -308,23 +301,17 @@ public class VkPastPresentationTimingPropertiesEXT extends Struct<VkPastPresenta
         }
 
         /** @return the value of the {@code sType} field. */
-        @NativeType("VkStructureType")
-        public int sType() { return VkPastPresentationTimingPropertiesEXT.nsType(address()); }
+        public @NativeType("VkStructureType") int sType() { return VkPastPresentationTimingPropertiesEXT.nsType(address()); }
         /** @return the value of the {@code pNext} field. */
-        @NativeType("void *")
-        public long pNext() { return VkPastPresentationTimingPropertiesEXT.npNext(address()); }
+        public @NativeType("void *") long pNext() { return VkPastPresentationTimingPropertiesEXT.npNext(address()); }
         /** @return the value of the {@code timingPropertiesCounter} field. */
-        @NativeType("uint64_t")
-        public long timingPropertiesCounter() { return VkPastPresentationTimingPropertiesEXT.ntimingPropertiesCounter(address()); }
+        public @NativeType("uint64_t") long timingPropertiesCounter() { return VkPastPresentationTimingPropertiesEXT.ntimingPropertiesCounter(address()); }
         /** @return the value of the {@code timeDomainsCounter} field. */
-        @NativeType("uint64_t")
-        public long timeDomainsCounter() { return VkPastPresentationTimingPropertiesEXT.ntimeDomainsCounter(address()); }
+        public @NativeType("uint64_t") long timeDomainsCounter() { return VkPastPresentationTimingPropertiesEXT.ntimeDomainsCounter(address()); }
         /** @return the value of the {@code presentationTimingCount} field. */
-        @NativeType("uint32_t")
-        public int presentationTimingCount() { return VkPastPresentationTimingPropertiesEXT.npresentationTimingCount(address()); }
+        public @NativeType("uint32_t") int presentationTimingCount() { return VkPastPresentationTimingPropertiesEXT.npresentationTimingCount(address()); }
         /** @return a {@link VkPastPresentationTimingEXT.Buffer} view of the struct array pointed to by the {@code pPresentationTimings} field. */
-        @NativeType("VkPastPresentationTimingEXT *")
-        public VkPastPresentationTimingEXT.Buffer pPresentationTimings() { return VkPastPresentationTimingPropertiesEXT.npPresentationTimings(address()); }
+        public @NativeType("VkPastPresentationTimingEXT *") VkPastPresentationTimingEXT.Buffer pPresentationTimings() { return VkPastPresentationTimingPropertiesEXT.npPresentationTimings(address()); }
 
         /** Sets the specified value to the {@code sType} field. */
         public VkPastPresentationTimingPropertiesEXT.Buffer sType(@NativeType("VkStructureType") int value) { VkPastPresentationTimingPropertiesEXT.nsType(address(), value); return this; }

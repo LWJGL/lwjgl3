@@ -37,7 +37,7 @@ public class FT_PaintTransform extends Struct<FT_PaintTransform> {
         FT_OpaquePaint.createSafe(NULL);
         FT_Affine23.createSafe(NULL);
 
-        Layout layout = __struct(
+        var layout = __struct(
             __member(FT_OpaquePaint.SIZEOF, FT_OpaquePaint.ALIGNOF),
             __member(FT_Affine23.SIZEOF, FT_Affine23.ALIGNOF)
         );
@@ -65,15 +65,15 @@ public class FT_PaintTransform extends Struct<FT_PaintTransform> {
      * <p>The created instance holds a strong reference to the container object.</p>
      */
     public FT_PaintTransform(ByteBuffer container) {
-        super(memAddress(container), __checkContainer(container, SIZEOF));
+        __checkContainer(container, SIZEOF);
+        super(memAddress(container), container);
     }
 
     @Override
     public int sizeof() { return SIZEOF; }
 
     /** @return a {@link FT_OpaquePaint} view of the {@code paint} field. */
-    @NativeType("FT_OpaquePaintRec")
-    public FT_OpaquePaint paint() { return npaint(address()); }
+    public @NativeType("FT_OpaquePaintRec") FT_OpaquePaint paint() { return npaint(address()); }
     /** @return a {@link FT_Affine23} view of the {@code affine} field. */
     public FT_Affine23 affine() { return naffine(address()); }
 
@@ -106,9 +106,9 @@ public class FT_PaintTransform extends Struct<FT_PaintTransform> {
 
     // -----------------------------------
 
-    /** Unsafe version of {@link #paint}. */
+    /** Unsafe version of {@link #paint() paint}. */
     public static FT_OpaquePaint npaint(long struct) { return FT_OpaquePaint.create(struct + FT_PaintTransform.PAINT); }
-    /** Unsafe version of {@link #affine}. */
+    /** Unsafe version of {@link #affine() affine}. */
     public static FT_Affine23 naffine(long struct) { return FT_Affine23.create(struct + FT_PaintTransform.AFFINE); }
 
     // -----------------------------------
@@ -155,8 +155,7 @@ public class FT_PaintTransform extends Struct<FT_PaintTransform> {
         }
 
         /** @return a {@link FT_OpaquePaint} view of the {@code paint} field. */
-        @NativeType("FT_OpaquePaintRec")
-        public FT_OpaquePaint paint() { return FT_PaintTransform.npaint(address()); }
+        public @NativeType("FT_OpaquePaintRec") FT_OpaquePaint paint() { return FT_PaintTransform.npaint(address()); }
         /** @return a {@link FT_Affine23} view of the {@code affine} field. */
         public FT_Affine23 affine() { return FT_PaintTransform.naffine(address()); }
 

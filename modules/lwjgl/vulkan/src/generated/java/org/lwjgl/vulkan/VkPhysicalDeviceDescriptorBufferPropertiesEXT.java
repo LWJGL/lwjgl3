@@ -13,7 +13,6 @@ import org.lwjgl.*;
 import org.lwjgl.system.*;
 
 import static org.lwjgl.system.MemoryUtil.*;
-import static org.lwjgl.system.MemoryStack.*;
 
 /**
  * <pre>{@code
@@ -102,7 +101,7 @@ public class VkPhysicalDeviceDescriptorBufferPropertiesEXT extends Struct<VkPhys
         DESCRIPTORBUFFERADDRESSSPACESIZE;
 
     static {
-        Layout layout = __struct(
+        var layout = __struct(
             __member(4),
             __member(POINTER_SIZE),
             __member(4),
@@ -196,117 +195,83 @@ public class VkPhysicalDeviceDescriptorBufferPropertiesEXT extends Struct<VkPhys
      * <p>The created instance holds a strong reference to the container object.</p>
      */
     public VkPhysicalDeviceDescriptorBufferPropertiesEXT(ByteBuffer container) {
-        super(memAddress(container), __checkContainer(container, SIZEOF));
+        __checkContainer(container, SIZEOF);
+        super(memAddress(container), container);
     }
 
     @Override
     public int sizeof() { return SIZEOF; }
 
     /** @return the value of the {@code sType} field. */
-    @NativeType("VkStructureType")
-    public int sType() { return nsType(address()); }
+    public @NativeType("VkStructureType") int sType() { return nsType(address()); }
     /** @return the value of the {@code pNext} field. */
-    @NativeType("void *")
-    public long pNext() { return npNext(address()); }
+    public @NativeType("void *") long pNext() { return npNext(address()); }
     /** @return the value of the {@code combinedImageSamplerDescriptorSingleArray} field. */
-    @NativeType("VkBool32")
-    public boolean combinedImageSamplerDescriptorSingleArray() { return ncombinedImageSamplerDescriptorSingleArray(address()) != 0; }
+    public @NativeType("VkBool32") boolean combinedImageSamplerDescriptorSingleArray() { return ncombinedImageSamplerDescriptorSingleArray(address()) != 0; }
     /** @return the value of the {@code bufferlessPushDescriptors} field. */
-    @NativeType("VkBool32")
-    public boolean bufferlessPushDescriptors() { return nbufferlessPushDescriptors(address()) != 0; }
+    public @NativeType("VkBool32") boolean bufferlessPushDescriptors() { return nbufferlessPushDescriptors(address()) != 0; }
     /** @return the value of the {@code allowSamplerImageViewPostSubmitCreation} field. */
-    @NativeType("VkBool32")
-    public boolean allowSamplerImageViewPostSubmitCreation() { return nallowSamplerImageViewPostSubmitCreation(address()) != 0; }
+    public @NativeType("VkBool32") boolean allowSamplerImageViewPostSubmitCreation() { return nallowSamplerImageViewPostSubmitCreation(address()) != 0; }
     /** @return the value of the {@code descriptorBufferOffsetAlignment} field. */
-    @NativeType("VkDeviceSize")
-    public long descriptorBufferOffsetAlignment() { return ndescriptorBufferOffsetAlignment(address()); }
+    public @NativeType("VkDeviceSize") long descriptorBufferOffsetAlignment() { return ndescriptorBufferOffsetAlignment(address()); }
     /** @return the value of the {@code maxDescriptorBufferBindings} field. */
-    @NativeType("uint32_t")
-    public int maxDescriptorBufferBindings() { return nmaxDescriptorBufferBindings(address()); }
+    public @NativeType("uint32_t") int maxDescriptorBufferBindings() { return nmaxDescriptorBufferBindings(address()); }
     /** @return the value of the {@code maxResourceDescriptorBufferBindings} field. */
-    @NativeType("uint32_t")
-    public int maxResourceDescriptorBufferBindings() { return nmaxResourceDescriptorBufferBindings(address()); }
+    public @NativeType("uint32_t") int maxResourceDescriptorBufferBindings() { return nmaxResourceDescriptorBufferBindings(address()); }
     /** @return the value of the {@code maxSamplerDescriptorBufferBindings} field. */
-    @NativeType("uint32_t")
-    public int maxSamplerDescriptorBufferBindings() { return nmaxSamplerDescriptorBufferBindings(address()); }
+    public @NativeType("uint32_t") int maxSamplerDescriptorBufferBindings() { return nmaxSamplerDescriptorBufferBindings(address()); }
     /** @return the value of the {@code maxEmbeddedImmutableSamplerBindings} field. */
-    @NativeType("uint32_t")
-    public int maxEmbeddedImmutableSamplerBindings() { return nmaxEmbeddedImmutableSamplerBindings(address()); }
+    public @NativeType("uint32_t") int maxEmbeddedImmutableSamplerBindings() { return nmaxEmbeddedImmutableSamplerBindings(address()); }
     /** @return the value of the {@code maxEmbeddedImmutableSamplers} field. */
-    @NativeType("uint32_t")
-    public int maxEmbeddedImmutableSamplers() { return nmaxEmbeddedImmutableSamplers(address()); }
+    public @NativeType("uint32_t") int maxEmbeddedImmutableSamplers() { return nmaxEmbeddedImmutableSamplers(address()); }
     /** @return the value of the {@code bufferCaptureReplayDescriptorDataSize} field. */
-    @NativeType("size_t")
-    public long bufferCaptureReplayDescriptorDataSize() { return nbufferCaptureReplayDescriptorDataSize(address()); }
+    public @NativeType("size_t") long bufferCaptureReplayDescriptorDataSize() { return nbufferCaptureReplayDescriptorDataSize(address()); }
     /** @return the value of the {@code imageCaptureReplayDescriptorDataSize} field. */
-    @NativeType("size_t")
-    public long imageCaptureReplayDescriptorDataSize() { return nimageCaptureReplayDescriptorDataSize(address()); }
+    public @NativeType("size_t") long imageCaptureReplayDescriptorDataSize() { return nimageCaptureReplayDescriptorDataSize(address()); }
     /** @return the value of the {@code imageViewCaptureReplayDescriptorDataSize} field. */
-    @NativeType("size_t")
-    public long imageViewCaptureReplayDescriptorDataSize() { return nimageViewCaptureReplayDescriptorDataSize(address()); }
+    public @NativeType("size_t") long imageViewCaptureReplayDescriptorDataSize() { return nimageViewCaptureReplayDescriptorDataSize(address()); }
     /** @return the value of the {@code samplerCaptureReplayDescriptorDataSize} field. */
-    @NativeType("size_t")
-    public long samplerCaptureReplayDescriptorDataSize() { return nsamplerCaptureReplayDescriptorDataSize(address()); }
+    public @NativeType("size_t") long samplerCaptureReplayDescriptorDataSize() { return nsamplerCaptureReplayDescriptorDataSize(address()); }
     /** @return the value of the {@code accelerationStructureCaptureReplayDescriptorDataSize} field. */
-    @NativeType("size_t")
-    public long accelerationStructureCaptureReplayDescriptorDataSize() { return naccelerationStructureCaptureReplayDescriptorDataSize(address()); }
+    public @NativeType("size_t") long accelerationStructureCaptureReplayDescriptorDataSize() { return naccelerationStructureCaptureReplayDescriptorDataSize(address()); }
     /** @return the value of the {@code samplerDescriptorSize} field. */
-    @NativeType("size_t")
-    public long samplerDescriptorSize() { return nsamplerDescriptorSize(address()); }
+    public @NativeType("size_t") long samplerDescriptorSize() { return nsamplerDescriptorSize(address()); }
     /** @return the value of the {@code combinedImageSamplerDescriptorSize} field. */
-    @NativeType("size_t")
-    public long combinedImageSamplerDescriptorSize() { return ncombinedImageSamplerDescriptorSize(address()); }
+    public @NativeType("size_t") long combinedImageSamplerDescriptorSize() { return ncombinedImageSamplerDescriptorSize(address()); }
     /** @return the value of the {@code sampledImageDescriptorSize} field. */
-    @NativeType("size_t")
-    public long sampledImageDescriptorSize() { return nsampledImageDescriptorSize(address()); }
+    public @NativeType("size_t") long sampledImageDescriptorSize() { return nsampledImageDescriptorSize(address()); }
     /** @return the value of the {@code storageImageDescriptorSize} field. */
-    @NativeType("size_t")
-    public long storageImageDescriptorSize() { return nstorageImageDescriptorSize(address()); }
+    public @NativeType("size_t") long storageImageDescriptorSize() { return nstorageImageDescriptorSize(address()); }
     /** @return the value of the {@code uniformTexelBufferDescriptorSize} field. */
-    @NativeType("size_t")
-    public long uniformTexelBufferDescriptorSize() { return nuniformTexelBufferDescriptorSize(address()); }
+    public @NativeType("size_t") long uniformTexelBufferDescriptorSize() { return nuniformTexelBufferDescriptorSize(address()); }
     /** @return the value of the {@code robustUniformTexelBufferDescriptorSize} field. */
-    @NativeType("size_t")
-    public long robustUniformTexelBufferDescriptorSize() { return nrobustUniformTexelBufferDescriptorSize(address()); }
+    public @NativeType("size_t") long robustUniformTexelBufferDescriptorSize() { return nrobustUniformTexelBufferDescriptorSize(address()); }
     /** @return the value of the {@code storageTexelBufferDescriptorSize} field. */
-    @NativeType("size_t")
-    public long storageTexelBufferDescriptorSize() { return nstorageTexelBufferDescriptorSize(address()); }
+    public @NativeType("size_t") long storageTexelBufferDescriptorSize() { return nstorageTexelBufferDescriptorSize(address()); }
     /** @return the value of the {@code robustStorageTexelBufferDescriptorSize} field. */
-    @NativeType("size_t")
-    public long robustStorageTexelBufferDescriptorSize() { return nrobustStorageTexelBufferDescriptorSize(address()); }
+    public @NativeType("size_t") long robustStorageTexelBufferDescriptorSize() { return nrobustStorageTexelBufferDescriptorSize(address()); }
     /** @return the value of the {@code uniformBufferDescriptorSize} field. */
-    @NativeType("size_t")
-    public long uniformBufferDescriptorSize() { return nuniformBufferDescriptorSize(address()); }
+    public @NativeType("size_t") long uniformBufferDescriptorSize() { return nuniformBufferDescriptorSize(address()); }
     /** @return the value of the {@code robustUniformBufferDescriptorSize} field. */
-    @NativeType("size_t")
-    public long robustUniformBufferDescriptorSize() { return nrobustUniformBufferDescriptorSize(address()); }
+    public @NativeType("size_t") long robustUniformBufferDescriptorSize() { return nrobustUniformBufferDescriptorSize(address()); }
     /** @return the value of the {@code storageBufferDescriptorSize} field. */
-    @NativeType("size_t")
-    public long storageBufferDescriptorSize() { return nstorageBufferDescriptorSize(address()); }
+    public @NativeType("size_t") long storageBufferDescriptorSize() { return nstorageBufferDescriptorSize(address()); }
     /** @return the value of the {@code robustStorageBufferDescriptorSize} field. */
-    @NativeType("size_t")
-    public long robustStorageBufferDescriptorSize() { return nrobustStorageBufferDescriptorSize(address()); }
+    public @NativeType("size_t") long robustStorageBufferDescriptorSize() { return nrobustStorageBufferDescriptorSize(address()); }
     /** @return the value of the {@code inputAttachmentDescriptorSize} field. */
-    @NativeType("size_t")
-    public long inputAttachmentDescriptorSize() { return ninputAttachmentDescriptorSize(address()); }
+    public @NativeType("size_t") long inputAttachmentDescriptorSize() { return ninputAttachmentDescriptorSize(address()); }
     /** @return the value of the {@code accelerationStructureDescriptorSize} field. */
-    @NativeType("size_t")
-    public long accelerationStructureDescriptorSize() { return naccelerationStructureDescriptorSize(address()); }
+    public @NativeType("size_t") long accelerationStructureDescriptorSize() { return naccelerationStructureDescriptorSize(address()); }
     /** @return the value of the {@code maxSamplerDescriptorBufferRange} field. */
-    @NativeType("VkDeviceSize")
-    public long maxSamplerDescriptorBufferRange() { return nmaxSamplerDescriptorBufferRange(address()); }
+    public @NativeType("VkDeviceSize") long maxSamplerDescriptorBufferRange() { return nmaxSamplerDescriptorBufferRange(address()); }
     /** @return the value of the {@code maxResourceDescriptorBufferRange} field. */
-    @NativeType("VkDeviceSize")
-    public long maxResourceDescriptorBufferRange() { return nmaxResourceDescriptorBufferRange(address()); }
+    public @NativeType("VkDeviceSize") long maxResourceDescriptorBufferRange() { return nmaxResourceDescriptorBufferRange(address()); }
     /** @return the value of the {@code samplerDescriptorBufferAddressSpaceSize} field. */
-    @NativeType("VkDeviceSize")
-    public long samplerDescriptorBufferAddressSpaceSize() { return nsamplerDescriptorBufferAddressSpaceSize(address()); }
+    public @NativeType("VkDeviceSize") long samplerDescriptorBufferAddressSpaceSize() { return nsamplerDescriptorBufferAddressSpaceSize(address()); }
     /** @return the value of the {@code resourceDescriptorBufferAddressSpaceSize} field. */
-    @NativeType("VkDeviceSize")
-    public long resourceDescriptorBufferAddressSpaceSize() { return nresourceDescriptorBufferAddressSpaceSize(address()); }
+    public @NativeType("VkDeviceSize") long resourceDescriptorBufferAddressSpaceSize() { return nresourceDescriptorBufferAddressSpaceSize(address()); }
     /** @return the value of the {@code descriptorBufferAddressSpaceSize} field. */
-    @NativeType("VkDeviceSize")
-    public long descriptorBufferAddressSpaceSize() { return ndescriptorBufferAddressSpaceSize(address()); }
+    public @NativeType("VkDeviceSize") long descriptorBufferAddressSpaceSize() { return ndescriptorBufferAddressSpaceSize(address()); }
 
     /** Sets the specified value to the {@code sType} field. */
     public VkPhysicalDeviceDescriptorBufferPropertiesEXT sType(@NativeType("VkStructureType") int value) { nsType(address(), value); return this; }
@@ -322,7 +287,6 @@ public class VkPhysicalDeviceDescriptorBufferPropertiesEXT extends Struct<VkPhys
     ) {
         sType(sType);
         pNext(pNext);
-
         return this;
     }
 
@@ -352,7 +316,7 @@ public class VkPhysicalDeviceDescriptorBufferPropertiesEXT extends Struct<VkPhys
 
     /** Returns a new {@code VkPhysicalDeviceDescriptorBufferPropertiesEXT} instance allocated with {@link BufferUtils}. */
     public static VkPhysicalDeviceDescriptorBufferPropertiesEXT create() {
-        ByteBuffer container = BufferUtils.createByteBuffer(SIZEOF);
+        var container = BufferUtils.createByteBuffer(SIZEOF);
         return new VkPhysicalDeviceDescriptorBufferPropertiesEXT(memAddress(container), container);
     }
 
@@ -390,7 +354,7 @@ public class VkPhysicalDeviceDescriptorBufferPropertiesEXT extends Struct<VkPhys
      * @param capacity the buffer capacity
      */
     public static VkPhysicalDeviceDescriptorBufferPropertiesEXT.Buffer create(int capacity) {
-        ByteBuffer container = __create(capacity, SIZEOF);
+        var container = __create(capacity, SIZEOF);
         return new Buffer(memAddress(container), container, -1, 0, capacity, capacity);
     }
 
@@ -449,75 +413,75 @@ public class VkPhysicalDeviceDescriptorBufferPropertiesEXT extends Struct<VkPhys
 
     // -----------------------------------
 
-    /** Unsafe version of {@link #sType}. */
+    /** Unsafe version of {@link #sType() sType}. */
     public static int nsType(long struct) { return memGetInt(struct + VkPhysicalDeviceDescriptorBufferPropertiesEXT.STYPE); }
-    /** Unsafe version of {@link #pNext}. */
+    /** Unsafe version of {@link #pNext() pNext}. */
     public static long npNext(long struct) { return memGetAddress(struct + VkPhysicalDeviceDescriptorBufferPropertiesEXT.PNEXT); }
-    /** Unsafe version of {@link #combinedImageSamplerDescriptorSingleArray}. */
+    /** Unsafe version of {@link #combinedImageSamplerDescriptorSingleArray() combinedImageSamplerDescriptorSingleArray}. */
     public static int ncombinedImageSamplerDescriptorSingleArray(long struct) { return memGetInt(struct + VkPhysicalDeviceDescriptorBufferPropertiesEXT.COMBINEDIMAGESAMPLERDESCRIPTORSINGLEARRAY); }
-    /** Unsafe version of {@link #bufferlessPushDescriptors}. */
+    /** Unsafe version of {@link #bufferlessPushDescriptors() bufferlessPushDescriptors}. */
     public static int nbufferlessPushDescriptors(long struct) { return memGetInt(struct + VkPhysicalDeviceDescriptorBufferPropertiesEXT.BUFFERLESSPUSHDESCRIPTORS); }
-    /** Unsafe version of {@link #allowSamplerImageViewPostSubmitCreation}. */
+    /** Unsafe version of {@link #allowSamplerImageViewPostSubmitCreation() allowSamplerImageViewPostSubmitCreation}. */
     public static int nallowSamplerImageViewPostSubmitCreation(long struct) { return memGetInt(struct + VkPhysicalDeviceDescriptorBufferPropertiesEXT.ALLOWSAMPLERIMAGEVIEWPOSTSUBMITCREATION); }
-    /** Unsafe version of {@link #descriptorBufferOffsetAlignment}. */
+    /** Unsafe version of {@link #descriptorBufferOffsetAlignment() descriptorBufferOffsetAlignment}. */
     public static long ndescriptorBufferOffsetAlignment(long struct) { return memGetLong(struct + VkPhysicalDeviceDescriptorBufferPropertiesEXT.DESCRIPTORBUFFEROFFSETALIGNMENT); }
-    /** Unsafe version of {@link #maxDescriptorBufferBindings}. */
+    /** Unsafe version of {@link #maxDescriptorBufferBindings() maxDescriptorBufferBindings}. */
     public static int nmaxDescriptorBufferBindings(long struct) { return memGetInt(struct + VkPhysicalDeviceDescriptorBufferPropertiesEXT.MAXDESCRIPTORBUFFERBINDINGS); }
-    /** Unsafe version of {@link #maxResourceDescriptorBufferBindings}. */
+    /** Unsafe version of {@link #maxResourceDescriptorBufferBindings() maxResourceDescriptorBufferBindings}. */
     public static int nmaxResourceDescriptorBufferBindings(long struct) { return memGetInt(struct + VkPhysicalDeviceDescriptorBufferPropertiesEXT.MAXRESOURCEDESCRIPTORBUFFERBINDINGS); }
-    /** Unsafe version of {@link #maxSamplerDescriptorBufferBindings}. */
+    /** Unsafe version of {@link #maxSamplerDescriptorBufferBindings() maxSamplerDescriptorBufferBindings}. */
     public static int nmaxSamplerDescriptorBufferBindings(long struct) { return memGetInt(struct + VkPhysicalDeviceDescriptorBufferPropertiesEXT.MAXSAMPLERDESCRIPTORBUFFERBINDINGS); }
-    /** Unsafe version of {@link #maxEmbeddedImmutableSamplerBindings}. */
+    /** Unsafe version of {@link #maxEmbeddedImmutableSamplerBindings() maxEmbeddedImmutableSamplerBindings}. */
     public static int nmaxEmbeddedImmutableSamplerBindings(long struct) { return memGetInt(struct + VkPhysicalDeviceDescriptorBufferPropertiesEXT.MAXEMBEDDEDIMMUTABLESAMPLERBINDINGS); }
-    /** Unsafe version of {@link #maxEmbeddedImmutableSamplers}. */
+    /** Unsafe version of {@link #maxEmbeddedImmutableSamplers() maxEmbeddedImmutableSamplers}. */
     public static int nmaxEmbeddedImmutableSamplers(long struct) { return memGetInt(struct + VkPhysicalDeviceDescriptorBufferPropertiesEXT.MAXEMBEDDEDIMMUTABLESAMPLERS); }
-    /** Unsafe version of {@link #bufferCaptureReplayDescriptorDataSize}. */
+    /** Unsafe version of {@link #bufferCaptureReplayDescriptorDataSize() bufferCaptureReplayDescriptorDataSize}. */
     public static long nbufferCaptureReplayDescriptorDataSize(long struct) { return memGetAddress(struct + VkPhysicalDeviceDescriptorBufferPropertiesEXT.BUFFERCAPTUREREPLAYDESCRIPTORDATASIZE); }
-    /** Unsafe version of {@link #imageCaptureReplayDescriptorDataSize}. */
+    /** Unsafe version of {@link #imageCaptureReplayDescriptorDataSize() imageCaptureReplayDescriptorDataSize}. */
     public static long nimageCaptureReplayDescriptorDataSize(long struct) { return memGetAddress(struct + VkPhysicalDeviceDescriptorBufferPropertiesEXT.IMAGECAPTUREREPLAYDESCRIPTORDATASIZE); }
-    /** Unsafe version of {@link #imageViewCaptureReplayDescriptorDataSize}. */
+    /** Unsafe version of {@link #imageViewCaptureReplayDescriptorDataSize() imageViewCaptureReplayDescriptorDataSize}. */
     public static long nimageViewCaptureReplayDescriptorDataSize(long struct) { return memGetAddress(struct + VkPhysicalDeviceDescriptorBufferPropertiesEXT.IMAGEVIEWCAPTUREREPLAYDESCRIPTORDATASIZE); }
-    /** Unsafe version of {@link #samplerCaptureReplayDescriptorDataSize}. */
+    /** Unsafe version of {@link #samplerCaptureReplayDescriptorDataSize() samplerCaptureReplayDescriptorDataSize}. */
     public static long nsamplerCaptureReplayDescriptorDataSize(long struct) { return memGetAddress(struct + VkPhysicalDeviceDescriptorBufferPropertiesEXT.SAMPLERCAPTUREREPLAYDESCRIPTORDATASIZE); }
-    /** Unsafe version of {@link #accelerationStructureCaptureReplayDescriptorDataSize}. */
+    /** Unsafe version of {@link #accelerationStructureCaptureReplayDescriptorDataSize() accelerationStructureCaptureReplayDescriptorDataSize}. */
     public static long naccelerationStructureCaptureReplayDescriptorDataSize(long struct) { return memGetAddress(struct + VkPhysicalDeviceDescriptorBufferPropertiesEXT.ACCELERATIONSTRUCTURECAPTUREREPLAYDESCRIPTORDATASIZE); }
-    /** Unsafe version of {@link #samplerDescriptorSize}. */
+    /** Unsafe version of {@link #samplerDescriptorSize() samplerDescriptorSize}. */
     public static long nsamplerDescriptorSize(long struct) { return memGetAddress(struct + VkPhysicalDeviceDescriptorBufferPropertiesEXT.SAMPLERDESCRIPTORSIZE); }
-    /** Unsafe version of {@link #combinedImageSamplerDescriptorSize}. */
+    /** Unsafe version of {@link #combinedImageSamplerDescriptorSize() combinedImageSamplerDescriptorSize}. */
     public static long ncombinedImageSamplerDescriptorSize(long struct) { return memGetAddress(struct + VkPhysicalDeviceDescriptorBufferPropertiesEXT.COMBINEDIMAGESAMPLERDESCRIPTORSIZE); }
-    /** Unsafe version of {@link #sampledImageDescriptorSize}. */
+    /** Unsafe version of {@link #sampledImageDescriptorSize() sampledImageDescriptorSize}. */
     public static long nsampledImageDescriptorSize(long struct) { return memGetAddress(struct + VkPhysicalDeviceDescriptorBufferPropertiesEXT.SAMPLEDIMAGEDESCRIPTORSIZE); }
-    /** Unsafe version of {@link #storageImageDescriptorSize}. */
+    /** Unsafe version of {@link #storageImageDescriptorSize() storageImageDescriptorSize}. */
     public static long nstorageImageDescriptorSize(long struct) { return memGetAddress(struct + VkPhysicalDeviceDescriptorBufferPropertiesEXT.STORAGEIMAGEDESCRIPTORSIZE); }
-    /** Unsafe version of {@link #uniformTexelBufferDescriptorSize}. */
+    /** Unsafe version of {@link #uniformTexelBufferDescriptorSize() uniformTexelBufferDescriptorSize}. */
     public static long nuniformTexelBufferDescriptorSize(long struct) { return memGetAddress(struct + VkPhysicalDeviceDescriptorBufferPropertiesEXT.UNIFORMTEXELBUFFERDESCRIPTORSIZE); }
-    /** Unsafe version of {@link #robustUniformTexelBufferDescriptorSize}. */
+    /** Unsafe version of {@link #robustUniformTexelBufferDescriptorSize() robustUniformTexelBufferDescriptorSize}. */
     public static long nrobustUniformTexelBufferDescriptorSize(long struct) { return memGetAddress(struct + VkPhysicalDeviceDescriptorBufferPropertiesEXT.ROBUSTUNIFORMTEXELBUFFERDESCRIPTORSIZE); }
-    /** Unsafe version of {@link #storageTexelBufferDescriptorSize}. */
+    /** Unsafe version of {@link #storageTexelBufferDescriptorSize() storageTexelBufferDescriptorSize}. */
     public static long nstorageTexelBufferDescriptorSize(long struct) { return memGetAddress(struct + VkPhysicalDeviceDescriptorBufferPropertiesEXT.STORAGETEXELBUFFERDESCRIPTORSIZE); }
-    /** Unsafe version of {@link #robustStorageTexelBufferDescriptorSize}. */
+    /** Unsafe version of {@link #robustStorageTexelBufferDescriptorSize() robustStorageTexelBufferDescriptorSize}. */
     public static long nrobustStorageTexelBufferDescriptorSize(long struct) { return memGetAddress(struct + VkPhysicalDeviceDescriptorBufferPropertiesEXT.ROBUSTSTORAGETEXELBUFFERDESCRIPTORSIZE); }
-    /** Unsafe version of {@link #uniformBufferDescriptorSize}. */
+    /** Unsafe version of {@link #uniformBufferDescriptorSize() uniformBufferDescriptorSize}. */
     public static long nuniformBufferDescriptorSize(long struct) { return memGetAddress(struct + VkPhysicalDeviceDescriptorBufferPropertiesEXT.UNIFORMBUFFERDESCRIPTORSIZE); }
-    /** Unsafe version of {@link #robustUniformBufferDescriptorSize}. */
+    /** Unsafe version of {@link #robustUniformBufferDescriptorSize() robustUniformBufferDescriptorSize}. */
     public static long nrobustUniformBufferDescriptorSize(long struct) { return memGetAddress(struct + VkPhysicalDeviceDescriptorBufferPropertiesEXT.ROBUSTUNIFORMBUFFERDESCRIPTORSIZE); }
-    /** Unsafe version of {@link #storageBufferDescriptorSize}. */
+    /** Unsafe version of {@link #storageBufferDescriptorSize() storageBufferDescriptorSize}. */
     public static long nstorageBufferDescriptorSize(long struct) { return memGetAddress(struct + VkPhysicalDeviceDescriptorBufferPropertiesEXT.STORAGEBUFFERDESCRIPTORSIZE); }
-    /** Unsafe version of {@link #robustStorageBufferDescriptorSize}. */
+    /** Unsafe version of {@link #robustStorageBufferDescriptorSize() robustStorageBufferDescriptorSize}. */
     public static long nrobustStorageBufferDescriptorSize(long struct) { return memGetAddress(struct + VkPhysicalDeviceDescriptorBufferPropertiesEXT.ROBUSTSTORAGEBUFFERDESCRIPTORSIZE); }
-    /** Unsafe version of {@link #inputAttachmentDescriptorSize}. */
+    /** Unsafe version of {@link #inputAttachmentDescriptorSize() inputAttachmentDescriptorSize}. */
     public static long ninputAttachmentDescriptorSize(long struct) { return memGetAddress(struct + VkPhysicalDeviceDescriptorBufferPropertiesEXT.INPUTATTACHMENTDESCRIPTORSIZE); }
-    /** Unsafe version of {@link #accelerationStructureDescriptorSize}. */
+    /** Unsafe version of {@link #accelerationStructureDescriptorSize() accelerationStructureDescriptorSize}. */
     public static long naccelerationStructureDescriptorSize(long struct) { return memGetAddress(struct + VkPhysicalDeviceDescriptorBufferPropertiesEXT.ACCELERATIONSTRUCTUREDESCRIPTORSIZE); }
-    /** Unsafe version of {@link #maxSamplerDescriptorBufferRange}. */
+    /** Unsafe version of {@link #maxSamplerDescriptorBufferRange() maxSamplerDescriptorBufferRange}. */
     public static long nmaxSamplerDescriptorBufferRange(long struct) { return memGetLong(struct + VkPhysicalDeviceDescriptorBufferPropertiesEXT.MAXSAMPLERDESCRIPTORBUFFERRANGE); }
-    /** Unsafe version of {@link #maxResourceDescriptorBufferRange}. */
+    /** Unsafe version of {@link #maxResourceDescriptorBufferRange() maxResourceDescriptorBufferRange}. */
     public static long nmaxResourceDescriptorBufferRange(long struct) { return memGetLong(struct + VkPhysicalDeviceDescriptorBufferPropertiesEXT.MAXRESOURCEDESCRIPTORBUFFERRANGE); }
-    /** Unsafe version of {@link #samplerDescriptorBufferAddressSpaceSize}. */
+    /** Unsafe version of {@link #samplerDescriptorBufferAddressSpaceSize() samplerDescriptorBufferAddressSpaceSize}. */
     public static long nsamplerDescriptorBufferAddressSpaceSize(long struct) { return memGetLong(struct + VkPhysicalDeviceDescriptorBufferPropertiesEXT.SAMPLERDESCRIPTORBUFFERADDRESSSPACESIZE); }
-    /** Unsafe version of {@link #resourceDescriptorBufferAddressSpaceSize}. */
+    /** Unsafe version of {@link #resourceDescriptorBufferAddressSpaceSize() resourceDescriptorBufferAddressSpaceSize}. */
     public static long nresourceDescriptorBufferAddressSpaceSize(long struct) { return memGetLong(struct + VkPhysicalDeviceDescriptorBufferPropertiesEXT.RESOURCEDESCRIPTORBUFFERADDRESSSPACESIZE); }
-    /** Unsafe version of {@link #descriptorBufferAddressSpaceSize}. */
+    /** Unsafe version of {@link #descriptorBufferAddressSpaceSize() descriptorBufferAddressSpaceSize}. */
     public static long ndescriptorBufferAddressSpaceSize(long struct) { return memGetLong(struct + VkPhysicalDeviceDescriptorBufferPropertiesEXT.DESCRIPTORBUFFERADDRESSSPACESIZE); }
 
     /** Unsafe version of {@link #sType(int) sType}. */
@@ -569,110 +533,75 @@ public class VkPhysicalDeviceDescriptorBufferPropertiesEXT extends Struct<VkPhys
         }
 
         /** @return the value of the {@code sType} field. */
-        @NativeType("VkStructureType")
-        public int sType() { return VkPhysicalDeviceDescriptorBufferPropertiesEXT.nsType(address()); }
+        public @NativeType("VkStructureType") int sType() { return VkPhysicalDeviceDescriptorBufferPropertiesEXT.nsType(address()); }
         /** @return the value of the {@code pNext} field. */
-        @NativeType("void *")
-        public long pNext() { return VkPhysicalDeviceDescriptorBufferPropertiesEXT.npNext(address()); }
+        public @NativeType("void *") long pNext() { return VkPhysicalDeviceDescriptorBufferPropertiesEXT.npNext(address()); }
         /** @return the value of the {@code combinedImageSamplerDescriptorSingleArray} field. */
-        @NativeType("VkBool32")
-        public boolean combinedImageSamplerDescriptorSingleArray() { return VkPhysicalDeviceDescriptorBufferPropertiesEXT.ncombinedImageSamplerDescriptorSingleArray(address()) != 0; }
+        public @NativeType("VkBool32") boolean combinedImageSamplerDescriptorSingleArray() { return VkPhysicalDeviceDescriptorBufferPropertiesEXT.ncombinedImageSamplerDescriptorSingleArray(address()) != 0; }
         /** @return the value of the {@code bufferlessPushDescriptors} field. */
-        @NativeType("VkBool32")
-        public boolean bufferlessPushDescriptors() { return VkPhysicalDeviceDescriptorBufferPropertiesEXT.nbufferlessPushDescriptors(address()) != 0; }
+        public @NativeType("VkBool32") boolean bufferlessPushDescriptors() { return VkPhysicalDeviceDescriptorBufferPropertiesEXT.nbufferlessPushDescriptors(address()) != 0; }
         /** @return the value of the {@code allowSamplerImageViewPostSubmitCreation} field. */
-        @NativeType("VkBool32")
-        public boolean allowSamplerImageViewPostSubmitCreation() { return VkPhysicalDeviceDescriptorBufferPropertiesEXT.nallowSamplerImageViewPostSubmitCreation(address()) != 0; }
+        public @NativeType("VkBool32") boolean allowSamplerImageViewPostSubmitCreation() { return VkPhysicalDeviceDescriptorBufferPropertiesEXT.nallowSamplerImageViewPostSubmitCreation(address()) != 0; }
         /** @return the value of the {@code descriptorBufferOffsetAlignment} field. */
-        @NativeType("VkDeviceSize")
-        public long descriptorBufferOffsetAlignment() { return VkPhysicalDeviceDescriptorBufferPropertiesEXT.ndescriptorBufferOffsetAlignment(address()); }
+        public @NativeType("VkDeviceSize") long descriptorBufferOffsetAlignment() { return VkPhysicalDeviceDescriptorBufferPropertiesEXT.ndescriptorBufferOffsetAlignment(address()); }
         /** @return the value of the {@code maxDescriptorBufferBindings} field. */
-        @NativeType("uint32_t")
-        public int maxDescriptorBufferBindings() { return VkPhysicalDeviceDescriptorBufferPropertiesEXT.nmaxDescriptorBufferBindings(address()); }
+        public @NativeType("uint32_t") int maxDescriptorBufferBindings() { return VkPhysicalDeviceDescriptorBufferPropertiesEXT.nmaxDescriptorBufferBindings(address()); }
         /** @return the value of the {@code maxResourceDescriptorBufferBindings} field. */
-        @NativeType("uint32_t")
-        public int maxResourceDescriptorBufferBindings() { return VkPhysicalDeviceDescriptorBufferPropertiesEXT.nmaxResourceDescriptorBufferBindings(address()); }
+        public @NativeType("uint32_t") int maxResourceDescriptorBufferBindings() { return VkPhysicalDeviceDescriptorBufferPropertiesEXT.nmaxResourceDescriptorBufferBindings(address()); }
         /** @return the value of the {@code maxSamplerDescriptorBufferBindings} field. */
-        @NativeType("uint32_t")
-        public int maxSamplerDescriptorBufferBindings() { return VkPhysicalDeviceDescriptorBufferPropertiesEXT.nmaxSamplerDescriptorBufferBindings(address()); }
+        public @NativeType("uint32_t") int maxSamplerDescriptorBufferBindings() { return VkPhysicalDeviceDescriptorBufferPropertiesEXT.nmaxSamplerDescriptorBufferBindings(address()); }
         /** @return the value of the {@code maxEmbeddedImmutableSamplerBindings} field. */
-        @NativeType("uint32_t")
-        public int maxEmbeddedImmutableSamplerBindings() { return VkPhysicalDeviceDescriptorBufferPropertiesEXT.nmaxEmbeddedImmutableSamplerBindings(address()); }
+        public @NativeType("uint32_t") int maxEmbeddedImmutableSamplerBindings() { return VkPhysicalDeviceDescriptorBufferPropertiesEXT.nmaxEmbeddedImmutableSamplerBindings(address()); }
         /** @return the value of the {@code maxEmbeddedImmutableSamplers} field. */
-        @NativeType("uint32_t")
-        public int maxEmbeddedImmutableSamplers() { return VkPhysicalDeviceDescriptorBufferPropertiesEXT.nmaxEmbeddedImmutableSamplers(address()); }
+        public @NativeType("uint32_t") int maxEmbeddedImmutableSamplers() { return VkPhysicalDeviceDescriptorBufferPropertiesEXT.nmaxEmbeddedImmutableSamplers(address()); }
         /** @return the value of the {@code bufferCaptureReplayDescriptorDataSize} field. */
-        @NativeType("size_t")
-        public long bufferCaptureReplayDescriptorDataSize() { return VkPhysicalDeviceDescriptorBufferPropertiesEXT.nbufferCaptureReplayDescriptorDataSize(address()); }
+        public @NativeType("size_t") long bufferCaptureReplayDescriptorDataSize() { return VkPhysicalDeviceDescriptorBufferPropertiesEXT.nbufferCaptureReplayDescriptorDataSize(address()); }
         /** @return the value of the {@code imageCaptureReplayDescriptorDataSize} field. */
-        @NativeType("size_t")
-        public long imageCaptureReplayDescriptorDataSize() { return VkPhysicalDeviceDescriptorBufferPropertiesEXT.nimageCaptureReplayDescriptorDataSize(address()); }
+        public @NativeType("size_t") long imageCaptureReplayDescriptorDataSize() { return VkPhysicalDeviceDescriptorBufferPropertiesEXT.nimageCaptureReplayDescriptorDataSize(address()); }
         /** @return the value of the {@code imageViewCaptureReplayDescriptorDataSize} field. */
-        @NativeType("size_t")
-        public long imageViewCaptureReplayDescriptorDataSize() { return VkPhysicalDeviceDescriptorBufferPropertiesEXT.nimageViewCaptureReplayDescriptorDataSize(address()); }
+        public @NativeType("size_t") long imageViewCaptureReplayDescriptorDataSize() { return VkPhysicalDeviceDescriptorBufferPropertiesEXT.nimageViewCaptureReplayDescriptorDataSize(address()); }
         /** @return the value of the {@code samplerCaptureReplayDescriptorDataSize} field. */
-        @NativeType("size_t")
-        public long samplerCaptureReplayDescriptorDataSize() { return VkPhysicalDeviceDescriptorBufferPropertiesEXT.nsamplerCaptureReplayDescriptorDataSize(address()); }
+        public @NativeType("size_t") long samplerCaptureReplayDescriptorDataSize() { return VkPhysicalDeviceDescriptorBufferPropertiesEXT.nsamplerCaptureReplayDescriptorDataSize(address()); }
         /** @return the value of the {@code accelerationStructureCaptureReplayDescriptorDataSize} field. */
-        @NativeType("size_t")
-        public long accelerationStructureCaptureReplayDescriptorDataSize() { return VkPhysicalDeviceDescriptorBufferPropertiesEXT.naccelerationStructureCaptureReplayDescriptorDataSize(address()); }
+        public @NativeType("size_t") long accelerationStructureCaptureReplayDescriptorDataSize() { return VkPhysicalDeviceDescriptorBufferPropertiesEXT.naccelerationStructureCaptureReplayDescriptorDataSize(address()); }
         /** @return the value of the {@code samplerDescriptorSize} field. */
-        @NativeType("size_t")
-        public long samplerDescriptorSize() { return VkPhysicalDeviceDescriptorBufferPropertiesEXT.nsamplerDescriptorSize(address()); }
+        public @NativeType("size_t") long samplerDescriptorSize() { return VkPhysicalDeviceDescriptorBufferPropertiesEXT.nsamplerDescriptorSize(address()); }
         /** @return the value of the {@code combinedImageSamplerDescriptorSize} field. */
-        @NativeType("size_t")
-        public long combinedImageSamplerDescriptorSize() { return VkPhysicalDeviceDescriptorBufferPropertiesEXT.ncombinedImageSamplerDescriptorSize(address()); }
+        public @NativeType("size_t") long combinedImageSamplerDescriptorSize() { return VkPhysicalDeviceDescriptorBufferPropertiesEXT.ncombinedImageSamplerDescriptorSize(address()); }
         /** @return the value of the {@code sampledImageDescriptorSize} field. */
-        @NativeType("size_t")
-        public long sampledImageDescriptorSize() { return VkPhysicalDeviceDescriptorBufferPropertiesEXT.nsampledImageDescriptorSize(address()); }
+        public @NativeType("size_t") long sampledImageDescriptorSize() { return VkPhysicalDeviceDescriptorBufferPropertiesEXT.nsampledImageDescriptorSize(address()); }
         /** @return the value of the {@code storageImageDescriptorSize} field. */
-        @NativeType("size_t")
-        public long storageImageDescriptorSize() { return VkPhysicalDeviceDescriptorBufferPropertiesEXT.nstorageImageDescriptorSize(address()); }
+        public @NativeType("size_t") long storageImageDescriptorSize() { return VkPhysicalDeviceDescriptorBufferPropertiesEXT.nstorageImageDescriptorSize(address()); }
         /** @return the value of the {@code uniformTexelBufferDescriptorSize} field. */
-        @NativeType("size_t")
-        public long uniformTexelBufferDescriptorSize() { return VkPhysicalDeviceDescriptorBufferPropertiesEXT.nuniformTexelBufferDescriptorSize(address()); }
+        public @NativeType("size_t") long uniformTexelBufferDescriptorSize() { return VkPhysicalDeviceDescriptorBufferPropertiesEXT.nuniformTexelBufferDescriptorSize(address()); }
         /** @return the value of the {@code robustUniformTexelBufferDescriptorSize} field. */
-        @NativeType("size_t")
-        public long robustUniformTexelBufferDescriptorSize() { return VkPhysicalDeviceDescriptorBufferPropertiesEXT.nrobustUniformTexelBufferDescriptorSize(address()); }
+        public @NativeType("size_t") long robustUniformTexelBufferDescriptorSize() { return VkPhysicalDeviceDescriptorBufferPropertiesEXT.nrobustUniformTexelBufferDescriptorSize(address()); }
         /** @return the value of the {@code storageTexelBufferDescriptorSize} field. */
-        @NativeType("size_t")
-        public long storageTexelBufferDescriptorSize() { return VkPhysicalDeviceDescriptorBufferPropertiesEXT.nstorageTexelBufferDescriptorSize(address()); }
+        public @NativeType("size_t") long storageTexelBufferDescriptorSize() { return VkPhysicalDeviceDescriptorBufferPropertiesEXT.nstorageTexelBufferDescriptorSize(address()); }
         /** @return the value of the {@code robustStorageTexelBufferDescriptorSize} field. */
-        @NativeType("size_t")
-        public long robustStorageTexelBufferDescriptorSize() { return VkPhysicalDeviceDescriptorBufferPropertiesEXT.nrobustStorageTexelBufferDescriptorSize(address()); }
+        public @NativeType("size_t") long robustStorageTexelBufferDescriptorSize() { return VkPhysicalDeviceDescriptorBufferPropertiesEXT.nrobustStorageTexelBufferDescriptorSize(address()); }
         /** @return the value of the {@code uniformBufferDescriptorSize} field. */
-        @NativeType("size_t")
-        public long uniformBufferDescriptorSize() { return VkPhysicalDeviceDescriptorBufferPropertiesEXT.nuniformBufferDescriptorSize(address()); }
+        public @NativeType("size_t") long uniformBufferDescriptorSize() { return VkPhysicalDeviceDescriptorBufferPropertiesEXT.nuniformBufferDescriptorSize(address()); }
         /** @return the value of the {@code robustUniformBufferDescriptorSize} field. */
-        @NativeType("size_t")
-        public long robustUniformBufferDescriptorSize() { return VkPhysicalDeviceDescriptorBufferPropertiesEXT.nrobustUniformBufferDescriptorSize(address()); }
+        public @NativeType("size_t") long robustUniformBufferDescriptorSize() { return VkPhysicalDeviceDescriptorBufferPropertiesEXT.nrobustUniformBufferDescriptorSize(address()); }
         /** @return the value of the {@code storageBufferDescriptorSize} field. */
-        @NativeType("size_t")
-        public long storageBufferDescriptorSize() { return VkPhysicalDeviceDescriptorBufferPropertiesEXT.nstorageBufferDescriptorSize(address()); }
+        public @NativeType("size_t") long storageBufferDescriptorSize() { return VkPhysicalDeviceDescriptorBufferPropertiesEXT.nstorageBufferDescriptorSize(address()); }
         /** @return the value of the {@code robustStorageBufferDescriptorSize} field. */
-        @NativeType("size_t")
-        public long robustStorageBufferDescriptorSize() { return VkPhysicalDeviceDescriptorBufferPropertiesEXT.nrobustStorageBufferDescriptorSize(address()); }
+        public @NativeType("size_t") long robustStorageBufferDescriptorSize() { return VkPhysicalDeviceDescriptorBufferPropertiesEXT.nrobustStorageBufferDescriptorSize(address()); }
         /** @return the value of the {@code inputAttachmentDescriptorSize} field. */
-        @NativeType("size_t")
-        public long inputAttachmentDescriptorSize() { return VkPhysicalDeviceDescriptorBufferPropertiesEXT.ninputAttachmentDescriptorSize(address()); }
+        public @NativeType("size_t") long inputAttachmentDescriptorSize() { return VkPhysicalDeviceDescriptorBufferPropertiesEXT.ninputAttachmentDescriptorSize(address()); }
         /** @return the value of the {@code accelerationStructureDescriptorSize} field. */
-        @NativeType("size_t")
-        public long accelerationStructureDescriptorSize() { return VkPhysicalDeviceDescriptorBufferPropertiesEXT.naccelerationStructureDescriptorSize(address()); }
+        public @NativeType("size_t") long accelerationStructureDescriptorSize() { return VkPhysicalDeviceDescriptorBufferPropertiesEXT.naccelerationStructureDescriptorSize(address()); }
         /** @return the value of the {@code maxSamplerDescriptorBufferRange} field. */
-        @NativeType("VkDeviceSize")
-        public long maxSamplerDescriptorBufferRange() { return VkPhysicalDeviceDescriptorBufferPropertiesEXT.nmaxSamplerDescriptorBufferRange(address()); }
+        public @NativeType("VkDeviceSize") long maxSamplerDescriptorBufferRange() { return VkPhysicalDeviceDescriptorBufferPropertiesEXT.nmaxSamplerDescriptorBufferRange(address()); }
         /** @return the value of the {@code maxResourceDescriptorBufferRange} field. */
-        @NativeType("VkDeviceSize")
-        public long maxResourceDescriptorBufferRange() { return VkPhysicalDeviceDescriptorBufferPropertiesEXT.nmaxResourceDescriptorBufferRange(address()); }
+        public @NativeType("VkDeviceSize") long maxResourceDescriptorBufferRange() { return VkPhysicalDeviceDescriptorBufferPropertiesEXT.nmaxResourceDescriptorBufferRange(address()); }
         /** @return the value of the {@code samplerDescriptorBufferAddressSpaceSize} field. */
-        @NativeType("VkDeviceSize")
-        public long samplerDescriptorBufferAddressSpaceSize() { return VkPhysicalDeviceDescriptorBufferPropertiesEXT.nsamplerDescriptorBufferAddressSpaceSize(address()); }
+        public @NativeType("VkDeviceSize") long samplerDescriptorBufferAddressSpaceSize() { return VkPhysicalDeviceDescriptorBufferPropertiesEXT.nsamplerDescriptorBufferAddressSpaceSize(address()); }
         /** @return the value of the {@code resourceDescriptorBufferAddressSpaceSize} field. */
-        @NativeType("VkDeviceSize")
-        public long resourceDescriptorBufferAddressSpaceSize() { return VkPhysicalDeviceDescriptorBufferPropertiesEXT.nresourceDescriptorBufferAddressSpaceSize(address()); }
+        public @NativeType("VkDeviceSize") long resourceDescriptorBufferAddressSpaceSize() { return VkPhysicalDeviceDescriptorBufferPropertiesEXT.nresourceDescriptorBufferAddressSpaceSize(address()); }
         /** @return the value of the {@code descriptorBufferAddressSpaceSize} field. */
-        @NativeType("VkDeviceSize")
-        public long descriptorBufferAddressSpaceSize() { return VkPhysicalDeviceDescriptorBufferPropertiesEXT.ndescriptorBufferAddressSpaceSize(address()); }
+        public @NativeType("VkDeviceSize") long descriptorBufferAddressSpaceSize() { return VkPhysicalDeviceDescriptorBufferPropertiesEXT.ndescriptorBufferAddressSpaceSize(address()); }
 
         /** Sets the specified value to the {@code sType} field. */
         public VkPhysicalDeviceDescriptorBufferPropertiesEXT.Buffer sType(@NativeType("VkStructureType") int value) { VkPhysicalDeviceDescriptorBufferPropertiesEXT.nsType(address(), value); return this; }

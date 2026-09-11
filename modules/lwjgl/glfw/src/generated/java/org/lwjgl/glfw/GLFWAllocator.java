@@ -14,14 +14,13 @@ import org.lwjgl.system.*;
 
 import static org.lwjgl.system.Checks.*;
 import static org.lwjgl.system.MemoryUtil.*;
-import static org.lwjgl.system.MemoryStack.*;
 
 /**
  * <pre><code>
  * struct GLFWallocator {
- *     {@link GLFWAllocateCallbackI GLFWallocatefun} allocate;
- *     {@link GLFWReallocateCallbackI GLFWreallocatefun} reallocate;
- *     {@link GLFWDeallocateCallbackI GLFWdeallocatefun} deallocate;
+ *     {@link GLFWAllocateCallback GLFWallocatefun} allocate;
+ *     {@link GLFWReallocateCallback GLFWreallocatefun} reallocate;
+ *     {@link GLFWDeallocateCallback GLFWdeallocatefun} deallocate;
  *     void * user;
  * }</code></pre>
  */
@@ -42,11 +41,11 @@ public class GLFWAllocator extends Struct<GLFWAllocator> implements NativeResour
         USER;
 
     static {
-        java.util.Objects.requireNonNull(GLFWAllocateCallbackI.DESCRIPTOR);
-        java.util.Objects.requireNonNull(GLFWReallocateCallbackI.DESCRIPTOR);
-        java.util.Objects.requireNonNull(GLFWDeallocateCallbackI.DESCRIPTOR);
+        java.util.Objects.requireNonNull(GLFWAllocateCallback.$);
+        java.util.Objects.requireNonNull(GLFWReallocateCallback.$);
+        java.util.Objects.requireNonNull(GLFWDeallocateCallback.$);
 
-        Layout layout = __struct(
+        var layout = __struct(
             __member(POINTER_SIZE),
             __member(POINTER_SIZE),
             __member(POINTER_SIZE),
@@ -78,46 +77,42 @@ public class GLFWAllocator extends Struct<GLFWAllocator> implements NativeResour
      * <p>The created instance holds a strong reference to the container object.</p>
      */
     public GLFWAllocator(ByteBuffer container) {
-        super(memAddress(container), __checkContainer(container, SIZEOF));
+        __checkContainer(container, SIZEOF);
+        super(memAddress(container), container);
     }
 
     @Override
     public int sizeof() { return SIZEOF; }
 
     /** @return the value of the {@code allocate} field. */
-    @NativeType("GLFWallocatefun")
-    public GLFWAllocateCallback allocate() { return nallocate(address()); }
+    public @NativeType("GLFWallocatefun") GLFWAllocateCallback allocate() { return nallocate(address()); }
     /** @return the value of the {@code reallocate} field. */
-    @NativeType("GLFWreallocatefun")
-    public GLFWReallocateCallback reallocate() { return nreallocate(address()); }
+    public @NativeType("GLFWreallocatefun") GLFWReallocateCallback reallocate() { return nreallocate(address()); }
     /** @return the value of the {@code deallocate} field. */
-    @NativeType("GLFWdeallocatefun")
-    public GLFWDeallocateCallback deallocate() { return ndeallocate(address()); }
+    public @NativeType("GLFWdeallocatefun") GLFWDeallocateCallback deallocate() { return ndeallocate(address()); }
     /** @return the value of the {@code user} field. */
-    @NativeType("void *")
-    public long user() { return nuser(address()); }
+    public @NativeType("void *") long user() { return nuser(address()); }
 
     /** Sets the specified value to the {@code allocate} field. */
-    public GLFWAllocator allocate(@NativeType("GLFWallocatefun") GLFWAllocateCallbackI value) { nallocate(address(), value); return this; }
+    public GLFWAllocator allocate(@NativeType("GLFWallocatefun") GLFWAllocateCallback value) { nallocate(address(), value); return this; }
     /** Sets the specified value to the {@code reallocate} field. */
-    public GLFWAllocator reallocate(@NativeType("GLFWreallocatefun") GLFWReallocateCallbackI value) { nreallocate(address(), value); return this; }
+    public GLFWAllocator reallocate(@NativeType("GLFWreallocatefun") GLFWReallocateCallback value) { nreallocate(address(), value); return this; }
     /** Sets the specified value to the {@code deallocate} field. */
-    public GLFWAllocator deallocate(@NativeType("GLFWdeallocatefun") GLFWDeallocateCallbackI value) { ndeallocate(address(), value); return this; }
+    public GLFWAllocator deallocate(@NativeType("GLFWdeallocatefun") GLFWDeallocateCallback value) { ndeallocate(address(), value); return this; }
     /** Sets the specified value to the {@code user} field. */
     public GLFWAllocator user(@NativeType("void *") long value) { nuser(address(), value); return this; }
 
     /** Initializes this struct with the specified values. */
     public GLFWAllocator set(
-        GLFWAllocateCallbackI allocate,
-        GLFWReallocateCallbackI reallocate,
-        GLFWDeallocateCallbackI deallocate,
+        GLFWAllocateCallback allocate,
+        GLFWReallocateCallback reallocate,
+        GLFWDeallocateCallback deallocate,
         long user
     ) {
         allocate(allocate);
         reallocate(reallocate);
         deallocate(deallocate);
         user(user);
-
         return this;
     }
 
@@ -147,7 +142,7 @@ public class GLFWAllocator extends Struct<GLFWAllocator> implements NativeResour
 
     /** Returns a new {@code GLFWAllocator} instance allocated with {@link BufferUtils}. */
     public static GLFWAllocator create() {
-        ByteBuffer container = BufferUtils.createByteBuffer(SIZEOF);
+        var container = BufferUtils.createByteBuffer(SIZEOF);
         return new GLFWAllocator(memAddress(container), container);
     }
 
@@ -185,7 +180,7 @@ public class GLFWAllocator extends Struct<GLFWAllocator> implements NativeResour
      * @param capacity the buffer capacity
      */
     public static GLFWAllocator.Buffer create(int capacity) {
-        ByteBuffer container = __create(capacity, SIZEOF);
+        var container = __create(capacity, SIZEOF);
         return new Buffer(memAddress(container), container, -1, 0, capacity, capacity);
     }
 
@@ -244,21 +239,21 @@ public class GLFWAllocator extends Struct<GLFWAllocator> implements NativeResour
 
     // -----------------------------------
 
-    /** Unsafe version of {@link #allocate}. */
+    /** Unsafe version of {@link #allocate() allocate}. */
     public static GLFWAllocateCallback nallocate(long struct) { return GLFWAllocateCallback.create(memGetAddress(struct + GLFWAllocator.ALLOCATE)); }
-    /** Unsafe version of {@link #reallocate}. */
+    /** Unsafe version of {@link #reallocate() reallocate}. */
     public static GLFWReallocateCallback nreallocate(long struct) { return GLFWReallocateCallback.create(memGetAddress(struct + GLFWAllocator.REALLOCATE)); }
-    /** Unsafe version of {@link #deallocate}. */
+    /** Unsafe version of {@link #deallocate() deallocate}. */
     public static GLFWDeallocateCallback ndeallocate(long struct) { return GLFWDeallocateCallback.create(memGetAddress(struct + GLFWAllocator.DEALLOCATE)); }
-    /** Unsafe version of {@link #user}. */
+    /** Unsafe version of {@link #user() user}. */
     public static long nuser(long struct) { return memGetAddress(struct + GLFWAllocator.USER); }
 
-    /** Unsafe version of {@link #allocate(GLFWAllocateCallbackI) allocate}. */
-    public static void nallocate(long struct, GLFWAllocateCallbackI value) { memPutAddress(struct + GLFWAllocator.ALLOCATE, value.address()); }
-    /** Unsafe version of {@link #reallocate(GLFWReallocateCallbackI) reallocate}. */
-    public static void nreallocate(long struct, GLFWReallocateCallbackI value) { memPutAddress(struct + GLFWAllocator.REALLOCATE, value.address()); }
-    /** Unsafe version of {@link #deallocate(GLFWDeallocateCallbackI) deallocate}. */
-    public static void ndeallocate(long struct, GLFWDeallocateCallbackI value) { memPutAddress(struct + GLFWAllocator.DEALLOCATE, value.address()); }
+    /** Unsafe version of {@link #allocate(GLFWAllocateCallback) allocate}. */
+    public static void nallocate(long struct, GLFWAllocateCallback value) { memPutAddress(struct + GLFWAllocator.ALLOCATE, value.address()); }
+    /** Unsafe version of {@link #reallocate(GLFWReallocateCallback) reallocate}. */
+    public static void nreallocate(long struct, GLFWReallocateCallback value) { memPutAddress(struct + GLFWAllocator.REALLOCATE, value.address()); }
+    /** Unsafe version of {@link #deallocate(GLFWDeallocateCallback) deallocate}. */
+    public static void ndeallocate(long struct, GLFWDeallocateCallback value) { memPutAddress(struct + GLFWAllocator.DEALLOCATE, value.address()); }
     /** Unsafe version of {@link #user(long) user}. */
     public static void nuser(long struct, long value) { memPutAddress(struct + GLFWAllocator.USER, value); }
 
@@ -317,24 +312,20 @@ public class GLFWAllocator extends Struct<GLFWAllocator> implements NativeResour
         }
 
         /** @return the value of the {@code allocate} field. */
-        @NativeType("GLFWallocatefun")
-        public GLFWAllocateCallback allocate() { return GLFWAllocator.nallocate(address()); }
+        public @NativeType("GLFWallocatefun") GLFWAllocateCallback allocate() { return GLFWAllocator.nallocate(address()); }
         /** @return the value of the {@code reallocate} field. */
-        @NativeType("GLFWreallocatefun")
-        public GLFWReallocateCallback reallocate() { return GLFWAllocator.nreallocate(address()); }
+        public @NativeType("GLFWreallocatefun") GLFWReallocateCallback reallocate() { return GLFWAllocator.nreallocate(address()); }
         /** @return the value of the {@code deallocate} field. */
-        @NativeType("GLFWdeallocatefun")
-        public GLFWDeallocateCallback deallocate() { return GLFWAllocator.ndeallocate(address()); }
+        public @NativeType("GLFWdeallocatefun") GLFWDeallocateCallback deallocate() { return GLFWAllocator.ndeallocate(address()); }
         /** @return the value of the {@code user} field. */
-        @NativeType("void *")
-        public long user() { return GLFWAllocator.nuser(address()); }
+        public @NativeType("void *") long user() { return GLFWAllocator.nuser(address()); }
 
         /** Sets the specified value to the {@code allocate} field. */
-        public GLFWAllocator.Buffer allocate(@NativeType("GLFWallocatefun") GLFWAllocateCallbackI value) { GLFWAllocator.nallocate(address(), value); return this; }
+        public GLFWAllocator.Buffer allocate(@NativeType("GLFWallocatefun") GLFWAllocateCallback value) { GLFWAllocator.nallocate(address(), value); return this; }
         /** Sets the specified value to the {@code reallocate} field. */
-        public GLFWAllocator.Buffer reallocate(@NativeType("GLFWreallocatefun") GLFWReallocateCallbackI value) { GLFWAllocator.nreallocate(address(), value); return this; }
+        public GLFWAllocator.Buffer reallocate(@NativeType("GLFWreallocatefun") GLFWReallocateCallback value) { GLFWAllocator.nreallocate(address(), value); return this; }
         /** Sets the specified value to the {@code deallocate} field. */
-        public GLFWAllocator.Buffer deallocate(@NativeType("GLFWdeallocatefun") GLFWDeallocateCallbackI value) { GLFWAllocator.ndeallocate(address(), value); return this; }
+        public GLFWAllocator.Buffer deallocate(@NativeType("GLFWdeallocatefun") GLFWDeallocateCallback value) { GLFWAllocator.ndeallocate(address(), value); return this; }
         /** Sets the specified value to the {@code user} field. */
         public GLFWAllocator.Buffer user(@NativeType("void *") long value) { GLFWAllocator.nuser(address(), value); return this; }
 

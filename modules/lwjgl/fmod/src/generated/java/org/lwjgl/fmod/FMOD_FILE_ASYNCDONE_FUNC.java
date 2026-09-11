@@ -8,41 +8,31 @@ package org.lwjgl.fmod;
 import org.jspecify.annotations.*;
 
 import org.lwjgl.system.*;
+import org.lwjgl.system.ffm.*;
 
 import static org.lwjgl.system.MemoryUtil.*;
+import static org.lwjgl.system.ffm.FFM.*;
 
 /** Callback function: {@link #invoke FMOD_FILE_ASYNCDONE_FUNC} */
-public abstract class FMOD_FILE_ASYNCDONE_FUNC extends Callback implements FMOD_FILE_ASYNCDONE_FUNCI {
+@FunctionalInterface
+@NativeType("FMOD_FILE_ASYNCDONE_FUNC")
+public interface FMOD_FILE_ASYNCDONE_FUNC extends Callback {
 
-    /**
-     * Creates a {@code FMOD_FILE_ASYNCDONE_FUNC} instance from the specified function pointer.
-     *
-     * @return the new {@code FMOD_FILE_ASYNCDONE_FUNC}
-     */
-    public static FMOD_FILE_ASYNCDONE_FUNC create(long functionPointer) { return create(Callback.get(functionPointer), functionPointer); }
+    UpcallBinder<FMOD_FILE_ASYNCDONE_FUNC> $ = ffmUpcall(FMOD_FILE_ASYNCDONE_FUNC.class, FMODStudio.LazyInit.BINDER_CONFIG);
+
+    @Override
+    default UpcallBinder<FMOD_FILE_ASYNCDONE_FUNC> binder() { return $; }
+
+    /** Creates a {@code FMOD_FILE_ASYNCDONE_FUNC} instance from the specified function pointer. */
+    static FMOD_FILE_ASYNCDONE_FUNC create(long functionPointer) { return $.container(Upcalls.get(functionPointer), functionPointer); }
 
     /** Like {@link #create(long) create}, but returns {@code null} if {@code functionPointer} is {@code NULL}. */
-    public static @Nullable FMOD_FILE_ASYNCDONE_FUNC createSafe(long functionPointer) { return functionPointer == NULL ? null : create(functionPointer); }
+    static @Nullable FMOD_FILE_ASYNCDONE_FUNC createSafe(long functionPointer) { return functionPointer == NULL ? null : create(functionPointer); }
 
-    /** Creates a {@code FMOD_FILE_ASYNCDONE_FUNC} instance that delegates to the specified {@code FMOD_FILE_ASYNCDONE_FUNCI} instance. */
-    public static FMOD_FILE_ASYNCDONE_FUNC create(FMOD_FILE_ASYNCDONE_FUNCI instance) { return create(instance, instance.address()); }
+    /** Creates a {@code FMOD_FILE_ASYNCDONE_FUNC} instance that delegates to the specified callback. */
+    static FMOD_FILE_ASYNCDONE_FUNC create(FMOD_FILE_ASYNCDONE_FUNC instance) { return $.container(instance, instance.address()); }
 
-    private static FMOD_FILE_ASYNCDONE_FUNC create(FMOD_FILE_ASYNCDONE_FUNCI instance, long functionPointer) {
-        return instance instanceof FMOD_FILE_ASYNCDONE_FUNC
-            ? (FMOD_FILE_ASYNCDONE_FUNC)instance
-            : new FMOD_FILE_ASYNCDONE_FUNC(functionPointer) {
-                @Override public void invoke(long info, int result) {
-                    instance.invoke(info, result);
-                }
-            };
-    }
-
-    protected FMOD_FILE_ASYNCDONE_FUNC() {
-        super(DESCRIPTOR);
-    }
-
-    FMOD_FILE_ASYNCDONE_FUNC(long functionPointer) {
-        super(functionPointer);
-    }
+    /** {@code void (* FMOD_FILE_ASYNCDONE_FUNC) (struct FMOD_ASYNCREADINFO * info, FMOD_RESULT result)} */
+    void invoke(@FFMPointer @NativeType("struct FMOD_ASYNCREADINFO *") long info, @NativeType("FMOD_RESULT") int result);
 
 }

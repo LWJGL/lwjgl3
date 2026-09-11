@@ -13,7 +13,6 @@ import org.lwjgl.*;
 import org.lwjgl.system.*;
 
 import static org.lwjgl.system.MemoryUtil.*;
-import static org.lwjgl.system.MemoryStack.*;
 
 /**
  * <pre>{@code
@@ -37,7 +36,7 @@ public class AIMeshKey extends Struct<AIMeshKey> implements NativeResource {
         MVALUE;
 
     static {
-        Layout layout = __struct(
+        var layout = __struct(
             __member(8),
             __member(4)
         );
@@ -65,7 +64,8 @@ public class AIMeshKey extends Struct<AIMeshKey> implements NativeResource {
      * <p>The created instance holds a strong reference to the container object.</p>
      */
     public AIMeshKey(ByteBuffer container) {
-        super(memAddress(container), __checkContainer(container, SIZEOF));
+        __checkContainer(container, SIZEOF);
+        super(memAddress(container), container);
     }
 
     @Override
@@ -74,8 +74,7 @@ public class AIMeshKey extends Struct<AIMeshKey> implements NativeResource {
     /** @return the value of the {@code mTime} field. */
     public double mTime() { return nmTime(address()); }
     /** @return the value of the {@code mValue} field. */
-    @NativeType("unsigned int")
-    public int mValue() { return nmValue(address()); }
+    public @NativeType("unsigned int") int mValue() { return nmValue(address()); }
 
     /** Sets the specified value to the {@code mTime} field. */
     public AIMeshKey mTime(double value) { nmTime(address(), value); return this; }
@@ -89,7 +88,6 @@ public class AIMeshKey extends Struct<AIMeshKey> implements NativeResource {
     ) {
         mTime(mTime);
         mValue(mValue);
-
         return this;
     }
 
@@ -119,7 +117,7 @@ public class AIMeshKey extends Struct<AIMeshKey> implements NativeResource {
 
     /** Returns a new {@code AIMeshKey} instance allocated with {@link BufferUtils}. */
     public static AIMeshKey create() {
-        ByteBuffer container = BufferUtils.createByteBuffer(SIZEOF);
+        var container = BufferUtils.createByteBuffer(SIZEOF);
         return new AIMeshKey(memAddress(container), container);
     }
 
@@ -157,7 +155,7 @@ public class AIMeshKey extends Struct<AIMeshKey> implements NativeResource {
      * @param capacity the buffer capacity
      */
     public static AIMeshKey.Buffer create(int capacity) {
-        ByteBuffer container = __create(capacity, SIZEOF);
+        var container = __create(capacity, SIZEOF);
         return new Buffer(memAddress(container), container, -1, 0, capacity, capacity);
     }
 
@@ -216,9 +214,9 @@ public class AIMeshKey extends Struct<AIMeshKey> implements NativeResource {
 
     // -----------------------------------
 
-    /** Unsafe version of {@link #mTime}. */
+    /** Unsafe version of {@link #mTime() mTime}. */
     public static double nmTime(long struct) { return memGetDouble(struct + AIMeshKey.MTIME); }
-    /** Unsafe version of {@link #mValue}. */
+    /** Unsafe version of {@link #mValue() mValue}. */
     public static int nmValue(long struct) { return memGetInt(struct + AIMeshKey.MVALUE); }
 
     /** Unsafe version of {@link #mTime(double) mTime}. */
@@ -272,8 +270,7 @@ public class AIMeshKey extends Struct<AIMeshKey> implements NativeResource {
         /** @return the value of the {@code mTime} field. */
         public double mTime() { return AIMeshKey.nmTime(address()); }
         /** @return the value of the {@code mValue} field. */
-        @NativeType("unsigned int")
-        public int mValue() { return AIMeshKey.nmValue(address()); }
+        public @NativeType("unsigned int") int mValue() { return AIMeshKey.nmValue(address()); }
 
         /** Sets the specified value to the {@code mTime} field. */
         public AIMeshKey.Buffer mTime(double value) { AIMeshKey.nmTime(address(), value); return this; }

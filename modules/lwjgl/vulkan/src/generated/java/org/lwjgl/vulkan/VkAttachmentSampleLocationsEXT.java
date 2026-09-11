@@ -13,7 +13,6 @@ import org.lwjgl.*;
 import org.lwjgl.system.*;
 
 import static org.lwjgl.system.MemoryUtil.*;
-import static org.lwjgl.system.MemoryStack.*;
 
 /**
  * <pre><code>
@@ -38,7 +37,7 @@ public class VkAttachmentSampleLocationsEXT extends Struct<VkAttachmentSampleLoc
     static {
         VkSampleLocationsInfoEXT.createSafe(NULL);
 
-        Layout layout = __struct(
+        var layout = __struct(
             __member(4),
             __member(VkSampleLocationsInfoEXT.SIZEOF, VkSampleLocationsInfoEXT.ALIGNOF)
         );
@@ -66,15 +65,15 @@ public class VkAttachmentSampleLocationsEXT extends Struct<VkAttachmentSampleLoc
      * <p>The created instance holds a strong reference to the container object.</p>
      */
     public VkAttachmentSampleLocationsEXT(ByteBuffer container) {
-        super(memAddress(container), __checkContainer(container, SIZEOF));
+        __checkContainer(container, SIZEOF);
+        super(memAddress(container), container);
     }
 
     @Override
     public int sizeof() { return SIZEOF; }
 
     /** @return the value of the {@code attachmentIndex} field. */
-    @NativeType("uint32_t")
-    public int attachmentIndex() { return nattachmentIndex(address()); }
+    public @NativeType("uint32_t") int attachmentIndex() { return nattachmentIndex(address()); }
     /** @return a {@link VkSampleLocationsInfoEXT} view of the {@code sampleLocationsInfo} field. */
     public VkSampleLocationsInfoEXT sampleLocationsInfo() { return nsampleLocationsInfo(address()); }
 
@@ -92,7 +91,6 @@ public class VkAttachmentSampleLocationsEXT extends Struct<VkAttachmentSampleLoc
     ) {
         attachmentIndex(attachmentIndex);
         sampleLocationsInfo(sampleLocationsInfo);
-
         return this;
     }
 
@@ -122,7 +120,7 @@ public class VkAttachmentSampleLocationsEXT extends Struct<VkAttachmentSampleLoc
 
     /** Returns a new {@code VkAttachmentSampleLocationsEXT} instance allocated with {@link BufferUtils}. */
     public static VkAttachmentSampleLocationsEXT create() {
-        ByteBuffer container = BufferUtils.createByteBuffer(SIZEOF);
+        var container = BufferUtils.createByteBuffer(SIZEOF);
         return new VkAttachmentSampleLocationsEXT(memAddress(container), container);
     }
 
@@ -160,7 +158,7 @@ public class VkAttachmentSampleLocationsEXT extends Struct<VkAttachmentSampleLoc
      * @param capacity the buffer capacity
      */
     public static VkAttachmentSampleLocationsEXT.Buffer create(int capacity) {
-        ByteBuffer container = __create(capacity, SIZEOF);
+        var container = __create(capacity, SIZEOF);
         return new Buffer(memAddress(container), container, -1, 0, capacity, capacity);
     }
 
@@ -219,9 +217,9 @@ public class VkAttachmentSampleLocationsEXT extends Struct<VkAttachmentSampleLoc
 
     // -----------------------------------
 
-    /** Unsafe version of {@link #attachmentIndex}. */
+    /** Unsafe version of {@link #attachmentIndex() attachmentIndex}. */
     public static int nattachmentIndex(long struct) { return memGetInt(struct + VkAttachmentSampleLocationsEXT.ATTACHMENTINDEX); }
-    /** Unsafe version of {@link #sampleLocationsInfo}. */
+    /** Unsafe version of {@link #sampleLocationsInfo() sampleLocationsInfo}. */
     public static VkSampleLocationsInfoEXT nsampleLocationsInfo(long struct) { return VkSampleLocationsInfoEXT.create(struct + VkAttachmentSampleLocationsEXT.SAMPLELOCATIONSINFO); }
 
     /** Unsafe version of {@link #attachmentIndex(int) attachmentIndex}. */
@@ -282,8 +280,7 @@ public class VkAttachmentSampleLocationsEXT extends Struct<VkAttachmentSampleLoc
         }
 
         /** @return the value of the {@code attachmentIndex} field. */
-        @NativeType("uint32_t")
-        public int attachmentIndex() { return VkAttachmentSampleLocationsEXT.nattachmentIndex(address()); }
+        public @NativeType("uint32_t") int attachmentIndex() { return VkAttachmentSampleLocationsEXT.nattachmentIndex(address()); }
         /** @return a {@link VkSampleLocationsInfoEXT} view of the {@code sampleLocationsInfo} field. */
         public VkSampleLocationsInfoEXT sampleLocationsInfo() { return VkAttachmentSampleLocationsEXT.nsampleLocationsInfo(address()); }
 

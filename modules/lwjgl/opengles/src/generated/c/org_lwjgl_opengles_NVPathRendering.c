@@ -6,67 +6,67 @@
 #include "common_tools.h"
 #include "opengles.h"
 
-typedef void (APIENTRY *glPathCommandsNVPROC) (jint, jint, uintptr_t, jint, jint, uintptr_t);
-typedef void (APIENTRY *glPathCoordsNVPROC) (jint, jint, jint, uintptr_t);
-typedef void (APIENTRY *glPathSubCommandsNVPROC) (jint, jint, jint, jint, uintptr_t, jint, jint, uintptr_t);
-typedef void (APIENTRY *glPathSubCoordsNVPROC) (jint, jint, jint, jint, uintptr_t);
-typedef void (APIENTRY *glPathStringNVPROC) (jint, jint, jint, uintptr_t);
-typedef void (APIENTRY *glPathGlyphsNVPROC) (jint, jint, uintptr_t, jint, jint, jint, uintptr_t, jint, jint, jfloat);
-typedef void (APIENTRY *glPathGlyphRangeNVPROC) (jint, jint, uintptr_t, jint, jint, jint, jint, jint, jfloat);
-typedef jint (APIENTRY *glPathGlyphIndexArrayNVPROC) (jint, jint, uintptr_t, jint, jint, jint, jint, jfloat);
-typedef jint (APIENTRY *glPathMemoryGlyphIndexArrayNVPROC) (jint, jint, uintptr_t, uintptr_t, jint, jint, jint, jint, jfloat);
-typedef void (APIENTRY *glCopyPathNVPROC) (jint, jint);
-typedef void (APIENTRY *glWeightPathsNVPROC) (jint, jint, uintptr_t, uintptr_t);
-typedef void (APIENTRY *glInterpolatePathsNVPROC) (jint, jint, jint, jfloat);
-typedef void (APIENTRY *glTransformPathNVPROC) (jint, jint, jint, uintptr_t);
-typedef void (APIENTRY *glPathParameterivNVPROC) (jint, jint, uintptr_t);
-typedef void (APIENTRY *glPathParameteriNVPROC) (jint, jint, jint);
-typedef void (APIENTRY *glPathParameterfvNVPROC) (jint, jint, uintptr_t);
-typedef void (APIENTRY *glPathParameterfNVPROC) (jint, jint, jfloat);
-typedef void (APIENTRY *glPathDashArrayNVPROC) (jint, jint, uintptr_t);
-typedef jint (APIENTRY *glGenPathsNVPROC) (jint);
-typedef void (APIENTRY *glDeletePathsNVPROC) (jint, jint);
-typedef jboolean (APIENTRY *glIsPathNVPROC) (jint);
-typedef void (APIENTRY *glPathStencilFuncNVPROC) (jint, jint, jint);
-typedef void (APIENTRY *glPathStencilDepthOffsetNVPROC) (jfloat, jfloat);
-typedef void (APIENTRY *glStencilFillPathNVPROC) (jint, jint, jint);
-typedef void (APIENTRY *glStencilStrokePathNVPROC) (jint, jint, jint);
-typedef void (APIENTRY *glStencilFillPathInstancedNVPROC) (jint, jint, uintptr_t, jint, jint, jint, jint, uintptr_t);
-typedef void (APIENTRY *glStencilStrokePathInstancedNVPROC) (jint, jint, uintptr_t, jint, jint, jint, jint, uintptr_t);
-typedef void (APIENTRY *glPathCoverDepthFuncNVPROC) (jint);
-typedef void (APIENTRY *glCoverFillPathNVPROC) (jint, jint);
-typedef void (APIENTRY *glCoverStrokePathNVPROC) (jint, jint);
-typedef void (APIENTRY *glCoverFillPathInstancedNVPROC) (jint, jint, uintptr_t, jint, jint, jint, uintptr_t);
-typedef void (APIENTRY *glCoverStrokePathInstancedNVPROC) (jint, jint, uintptr_t, jint, jint, jint, uintptr_t);
-typedef void (APIENTRY *glStencilThenCoverFillPathNVPROC) (jint, jint, jint, jint);
-typedef void (APIENTRY *glStencilThenCoverStrokePathNVPROC) (jint, jint, jint, jint);
-typedef void (APIENTRY *glStencilThenCoverFillPathInstancedNVPROC) (jint, jint, uintptr_t, jint, jint, jint, jint, jint, uintptr_t);
-typedef void (APIENTRY *glStencilThenCoverStrokePathInstancedNVPROC) (jint, jint, uintptr_t, jint, jint, jint, jint, jint, uintptr_t);
-typedef jint (APIENTRY *glPathGlyphIndexRangeNVPROC) (jint, uintptr_t, jint, jint, jfloat, jint);
-typedef void (APIENTRY *glProgramPathFragmentInputGenNVPROC) (jint, jint, jint, jint, uintptr_t);
-typedef void (APIENTRY *glGetPathParameterivNVPROC) (jint, jint, uintptr_t);
-typedef void (APIENTRY *glGetPathParameterfvNVPROC) (jint, jint, uintptr_t);
-typedef void (APIENTRY *glGetPathCommandsNVPROC) (jint, uintptr_t);
-typedef void (APIENTRY *glGetPathCoordsNVPROC) (jint, uintptr_t);
-typedef void (APIENTRY *glGetPathDashArrayNVPROC) (jint, uintptr_t);
-typedef void (APIENTRY *glGetPathMetricsNVPROC) (jint, jint, jint, uintptr_t, jint, jint, uintptr_t);
-typedef void (APIENTRY *glGetPathMetricRangeNVPROC) (jint, jint, jint, jint, uintptr_t);
-typedef void (APIENTRY *glGetPathSpacingNVPROC) (jint, jint, jint, uintptr_t, jint, jfloat, jfloat, jint, uintptr_t);
-typedef jboolean (APIENTRY *glIsPointInFillPathNVPROC) (jint, jint, jfloat, jfloat);
-typedef jboolean (APIENTRY *glIsPointInStrokePathNVPROC) (jint, jfloat, jfloat);
-typedef jfloat (APIENTRY *glGetPathLengthNVPROC) (jint, jint, jint);
-typedef jboolean (APIENTRY *glPointAlongPathNVPROC) (jint, jint, jint, jfloat, uintptr_t, uintptr_t, uintptr_t, uintptr_t);
-typedef void (APIENTRY *glMatrixLoad3x2fNVPROC) (jint, uintptr_t);
-typedef void (APIENTRY *glMatrixLoad3x3fNVPROC) (jint, uintptr_t);
-typedef void (APIENTRY *glMatrixLoadTranspose3x3fNVPROC) (jint, uintptr_t);
-typedef void (APIENTRY *glMatrixMult3x2fNVPROC) (jint, uintptr_t);
-typedef void (APIENTRY *glMatrixMult3x3fNVPROC) (jint, uintptr_t);
-typedef void (APIENTRY *glMatrixMultTranspose3x3fNVPROC) (jint, uintptr_t);
-typedef void (APIENTRY *glGetProgramResourcefvNVPROC) (jint, jint, jint, jint, uintptr_t, jint, uintptr_t, uintptr_t);
+typedef void (*glPathCommandsNVPROC) (jint, jint, uintptr_t, jint, jint, uintptr_t);
+typedef void (*glPathCoordsNVPROC) (jint, jint, jint, uintptr_t);
+typedef void (*glPathSubCommandsNVPROC) (jint, jint, jint, jint, uintptr_t, jint, jint, uintptr_t);
+typedef void (*glPathSubCoordsNVPROC) (jint, jint, jint, jint, uintptr_t);
+typedef void (*glPathStringNVPROC) (jint, jint, jint, uintptr_t);
+typedef void (*glPathGlyphsNVPROC) (jint, jint, uintptr_t, jint, jint, jint, uintptr_t, jint, jint, jfloat);
+typedef void (*glPathGlyphRangeNVPROC) (jint, jint, uintptr_t, jint, jint, jint, jint, jint, jfloat);
+typedef jint (*glPathGlyphIndexArrayNVPROC) (jint, jint, uintptr_t, jint, jint, jint, jint, jfloat);
+typedef jint (*glPathMemoryGlyphIndexArrayNVPROC) (jint, jint, uintptr_t, uintptr_t, jint, jint, jint, jint, jfloat);
+typedef void (*glCopyPathNVPROC) (jint, jint);
+typedef void (*glWeightPathsNVPROC) (jint, jint, uintptr_t, uintptr_t);
+typedef void (*glInterpolatePathsNVPROC) (jint, jint, jint, jfloat);
+typedef void (*glTransformPathNVPROC) (jint, jint, jint, uintptr_t);
+typedef void (*glPathParameterivNVPROC) (jint, jint, uintptr_t);
+typedef void (*glPathParameteriNVPROC) (jint, jint, jint);
+typedef void (*glPathParameterfvNVPROC) (jint, jint, uintptr_t);
+typedef void (*glPathParameterfNVPROC) (jint, jint, jfloat);
+typedef void (*glPathDashArrayNVPROC) (jint, jint, uintptr_t);
+typedef jint (*glGenPathsNVPROC) (jint);
+typedef void (*glDeletePathsNVPROC) (jint, jint);
+typedef jboolean (*glIsPathNVPROC) (jint);
+typedef void (*glPathStencilFuncNVPROC) (jint, jint, jint);
+typedef void (*glPathStencilDepthOffsetNVPROC) (jfloat, jfloat);
+typedef void (*glStencilFillPathNVPROC) (jint, jint, jint);
+typedef void (*glStencilStrokePathNVPROC) (jint, jint, jint);
+typedef void (*glStencilFillPathInstancedNVPROC) (jint, jint, uintptr_t, jint, jint, jint, jint, uintptr_t);
+typedef void (*glStencilStrokePathInstancedNVPROC) (jint, jint, uintptr_t, jint, jint, jint, jint, uintptr_t);
+typedef void (*glPathCoverDepthFuncNVPROC) (jint);
+typedef void (*glCoverFillPathNVPROC) (jint, jint);
+typedef void (*glCoverStrokePathNVPROC) (jint, jint);
+typedef void (*glCoverFillPathInstancedNVPROC) (jint, jint, uintptr_t, jint, jint, jint, uintptr_t);
+typedef void (*glCoverStrokePathInstancedNVPROC) (jint, jint, uintptr_t, jint, jint, jint, uintptr_t);
+typedef void (*glStencilThenCoverFillPathNVPROC) (jint, jint, jint, jint);
+typedef void (*glStencilThenCoverStrokePathNVPROC) (jint, jint, jint, jint);
+typedef void (*glStencilThenCoverFillPathInstancedNVPROC) (jint, jint, uintptr_t, jint, jint, jint, jint, jint, uintptr_t);
+typedef void (*glStencilThenCoverStrokePathInstancedNVPROC) (jint, jint, uintptr_t, jint, jint, jint, jint, jint, uintptr_t);
+typedef jint (*glPathGlyphIndexRangeNVPROC) (jint, uintptr_t, jint, jint, jfloat, uintptr_t);
+typedef void (*glProgramPathFragmentInputGenNVPROC) (jint, jint, jint, jint, uintptr_t);
+typedef void (*glGetPathParameterivNVPROC) (jint, jint, uintptr_t);
+typedef void (*glGetPathParameterfvNVPROC) (jint, jint, uintptr_t);
+typedef void (*glGetPathCommandsNVPROC) (jint, uintptr_t);
+typedef void (*glGetPathCoordsNVPROC) (jint, uintptr_t);
+typedef void (*glGetPathDashArrayNVPROC) (jint, uintptr_t);
+typedef void (*glGetPathMetricsNVPROC) (jint, jint, jint, uintptr_t, jint, jint, uintptr_t);
+typedef void (*glGetPathMetricRangeNVPROC) (jint, jint, jint, jint, uintptr_t);
+typedef void (*glGetPathSpacingNVPROC) (jint, jint, jint, uintptr_t, jint, jfloat, jfloat, jint, uintptr_t);
+typedef jboolean (*glIsPointInFillPathNVPROC) (jint, jint, jfloat, jfloat);
+typedef jboolean (*glIsPointInStrokePathNVPROC) (jint, jfloat, jfloat);
+typedef jfloat (*glGetPathLengthNVPROC) (jint, jint, jint);
+typedef jboolean (*glPointAlongPathNVPROC) (jint, jint, jint, jfloat, uintptr_t, uintptr_t, uintptr_t, uintptr_t);
+typedef void (*glMatrixLoad3x2fNVPROC) (jint, uintptr_t);
+typedef void (*glMatrixLoad3x3fNVPROC) (jint, uintptr_t);
+typedef void (*glMatrixLoadTranspose3x3fNVPROC) (jint, uintptr_t);
+typedef void (*glMatrixMult3x2fNVPROC) (jint, uintptr_t);
+typedef void (*glMatrixMult3x3fNVPROC) (jint, uintptr_t);
+typedef void (*glMatrixMultTranspose3x3fNVPROC) (jint, uintptr_t);
+typedef void (*glGetProgramResourcefvNVPROC) (jint, jint, jint, jint, uintptr_t, jint, uintptr_t, uintptr_t);
 
 EXTERN_C_ENTER
 
-JNIEXPORT void JNICALL Java_org_lwjgl_opengles_NVPathRendering_nglPathCommandsNV__IIJIIJ(JNIEnv *__env, jclass clazz, jint path, jint numCommands, jlong commandsAddress, jint numCoords, jint coordType, jlong coordsAddress) {
+JNIEXPORT void JNICALL Java_org_lwjgl_opengles_NVPathRendering_nglPathCommandsNV(JNIEnv *__env, jclass clazz, jint path, jint numCommands, jlong commandsAddress, jint numCoords, jint coordType, jlong coordsAddress) {
     glPathCommandsNVPROC glPathCommandsNV = (glPathCommandsNVPROC)tlsGetFunction(706);
     uintptr_t commands = (uintptr_t)commandsAddress;
     uintptr_t coords = (uintptr_t)coordsAddress;
@@ -74,14 +74,14 @@ JNIEXPORT void JNICALL Java_org_lwjgl_opengles_NVPathRendering_nglPathCommandsNV
     glPathCommandsNV(path, numCommands, commands, numCoords, coordType, coords);
 }
 
-JNIEXPORT void JNICALL Java_org_lwjgl_opengles_NVPathRendering_nglPathCoordsNV__IIIJ(JNIEnv *__env, jclass clazz, jint path, jint numCoords, jint coordType, jlong coordsAddress) {
+JNIEXPORT void JNICALL Java_org_lwjgl_opengles_NVPathRendering_nglPathCoordsNV(JNIEnv *__env, jclass clazz, jint path, jint numCoords, jint coordType, jlong coordsAddress) {
     glPathCoordsNVPROC glPathCoordsNV = (glPathCoordsNVPROC)tlsGetFunction(707);
     uintptr_t coords = (uintptr_t)coordsAddress;
     UNUSED_PARAM(clazz)
     glPathCoordsNV(path, numCoords, coordType, coords);
 }
 
-JNIEXPORT void JNICALL Java_org_lwjgl_opengles_NVPathRendering_nglPathSubCommandsNV__IIIIJIIJ(JNIEnv *__env, jclass clazz, jint path, jint commandStart, jint commandsToDelete, jint numCommands, jlong commandsAddress, jint numCoords, jint coordType, jlong coordsAddress) {
+JNIEXPORT void JNICALL Java_org_lwjgl_opengles_NVPathRendering_nglPathSubCommandsNV(JNIEnv *__env, jclass clazz, jint path, jint commandStart, jint commandsToDelete, jint numCommands, jlong commandsAddress, jint numCoords, jint coordType, jlong coordsAddress) {
     glPathSubCommandsNVPROC glPathSubCommandsNV = (glPathSubCommandsNVPROC)tlsGetFunction(708);
     uintptr_t commands = (uintptr_t)commandsAddress;
     uintptr_t coords = (uintptr_t)coordsAddress;
@@ -89,7 +89,7 @@ JNIEXPORT void JNICALL Java_org_lwjgl_opengles_NVPathRendering_nglPathSubCommand
     glPathSubCommandsNV(path, commandStart, commandsToDelete, numCommands, commands, numCoords, coordType, coords);
 }
 
-JNIEXPORT void JNICALL Java_org_lwjgl_opengles_NVPathRendering_nglPathSubCoordsNV__IIIIJ(JNIEnv *__env, jclass clazz, jint path, jint coordStart, jint numCoords, jint coordType, jlong coordsAddress) {
+JNIEXPORT void JNICALL Java_org_lwjgl_opengles_NVPathRendering_nglPathSubCoordsNV(JNIEnv *__env, jclass clazz, jint path, jint coordStart, jint numCoords, jint coordType, jlong coordsAddress) {
     glPathSubCoordsNVPROC glPathSubCoordsNV = (glPathSubCoordsNVPROC)tlsGetFunction(709);
     uintptr_t coords = (uintptr_t)coordsAddress;
     UNUSED_PARAM(clazz)
@@ -138,7 +138,7 @@ JNIEXPORT void JNICALL Java_org_lwjgl_opengles_NVPathRendering_glCopyPathNV(JNIE
     glCopyPathNV(resultPath, srcPath);
 }
 
-JNIEXPORT void JNICALL Java_org_lwjgl_opengles_NVPathRendering_nglWeightPathsNV__IIJJ(JNIEnv *__env, jclass clazz, jint resultPath, jint numPaths, jlong pathsAddress, jlong weightsAddress) {
+JNIEXPORT void JNICALL Java_org_lwjgl_opengles_NVPathRendering_nglWeightPathsNV(JNIEnv *__env, jclass clazz, jint resultPath, jint numPaths, jlong pathsAddress, jlong weightsAddress) {
     glWeightPathsNVPROC glWeightPathsNV = (glWeightPathsNVPROC)tlsGetFunction(716);
     uintptr_t paths = (uintptr_t)pathsAddress;
     uintptr_t weights = (uintptr_t)weightsAddress;
@@ -152,14 +152,14 @@ JNIEXPORT void JNICALL Java_org_lwjgl_opengles_NVPathRendering_glInterpolatePath
     glInterpolatePathsNV(resultPath, pathA, pathB, weight);
 }
 
-JNIEXPORT void JNICALL Java_org_lwjgl_opengles_NVPathRendering_nglTransformPathNV__IIIJ(JNIEnv *__env, jclass clazz, jint resultPath, jint srcPath, jint transformType, jlong transformValuesAddress) {
+JNIEXPORT void JNICALL Java_org_lwjgl_opengles_NVPathRendering_nglTransformPathNV(JNIEnv *__env, jclass clazz, jint resultPath, jint srcPath, jint transformType, jlong transformValuesAddress) {
     glTransformPathNVPROC glTransformPathNV = (glTransformPathNVPROC)tlsGetFunction(718);
     uintptr_t transformValues = (uintptr_t)transformValuesAddress;
     UNUSED_PARAM(clazz)
     glTransformPathNV(resultPath, srcPath, transformType, transformValues);
 }
 
-JNIEXPORT void JNICALL Java_org_lwjgl_opengles_NVPathRendering_nglPathParameterivNV__IIJ(JNIEnv *__env, jclass clazz, jint path, jint pname, jlong valueAddress) {
+JNIEXPORT void JNICALL Java_org_lwjgl_opengles_NVPathRendering_nglPathParameterivNV(JNIEnv *__env, jclass clazz, jint path, jint pname, jlong valueAddress) {
     glPathParameterivNVPROC glPathParameterivNV = (glPathParameterivNVPROC)tlsGetFunction(719);
     uintptr_t value = (uintptr_t)valueAddress;
     UNUSED_PARAM(clazz)
@@ -172,7 +172,7 @@ JNIEXPORT void JNICALL Java_org_lwjgl_opengles_NVPathRendering_glPathParameteriN
     glPathParameteriNV(path, pname, value);
 }
 
-JNIEXPORT void JNICALL Java_org_lwjgl_opengles_NVPathRendering_nglPathParameterfvNV__IIJ(JNIEnv *__env, jclass clazz, jint path, jint pname, jlong valueAddress) {
+JNIEXPORT void JNICALL Java_org_lwjgl_opengles_NVPathRendering_nglPathParameterfvNV(JNIEnv *__env, jclass clazz, jint path, jint pname, jlong valueAddress) {
     glPathParameterfvNVPROC glPathParameterfvNV = (glPathParameterfvNVPROC)tlsGetFunction(721);
     uintptr_t value = (uintptr_t)valueAddress;
     UNUSED_PARAM(clazz)
@@ -185,7 +185,7 @@ JNIEXPORT void JNICALL Java_org_lwjgl_opengles_NVPathRendering_glPathParameterfN
     glPathParameterfNV(path, pname, value);
 }
 
-JNIEXPORT void JNICALL Java_org_lwjgl_opengles_NVPathRendering_nglPathDashArrayNV__IIJ(JNIEnv *__env, jclass clazz, jint path, jint dashCount, jlong dashArrayAddress) {
+JNIEXPORT void JNICALL Java_org_lwjgl_opengles_NVPathRendering_nglPathDashArrayNV(JNIEnv *__env, jclass clazz, jint path, jint dashCount, jlong dashArrayAddress) {
     glPathDashArrayNVPROC glPathDashArrayNV = (glPathDashArrayNVPROC)tlsGetFunction(723);
     uintptr_t dashArray = (uintptr_t)dashArrayAddress;
     UNUSED_PARAM(clazz)
@@ -234,7 +234,7 @@ JNIEXPORT void JNICALL Java_org_lwjgl_opengles_NVPathRendering_glStencilStrokePa
     glStencilStrokePathNV(path, reference, mask);
 }
 
-JNIEXPORT void JNICALL Java_org_lwjgl_opengles_NVPathRendering_nglStencilFillPathInstancedNV__IIJIIIIJ(JNIEnv *__env, jclass clazz, jint numPaths, jint pathNameType, jlong pathsAddress, jint pathBase, jint fillMode, jint mask, jint transformType, jlong transformValuesAddress) {
+JNIEXPORT void JNICALL Java_org_lwjgl_opengles_NVPathRendering_nglStencilFillPathInstancedNV(JNIEnv *__env, jclass clazz, jint numPaths, jint pathNameType, jlong pathsAddress, jint pathBase, jint fillMode, jint mask, jint transformType, jlong transformValuesAddress) {
     glStencilFillPathInstancedNVPROC glStencilFillPathInstancedNV = (glStencilFillPathInstancedNVPROC)tlsGetFunction(731);
     uintptr_t paths = (uintptr_t)pathsAddress;
     uintptr_t transformValues = (uintptr_t)transformValuesAddress;
@@ -242,7 +242,7 @@ JNIEXPORT void JNICALL Java_org_lwjgl_opengles_NVPathRendering_nglStencilFillPat
     glStencilFillPathInstancedNV(numPaths, pathNameType, paths, pathBase, fillMode, mask, transformType, transformValues);
 }
 
-JNIEXPORT void JNICALL Java_org_lwjgl_opengles_NVPathRendering_nglStencilStrokePathInstancedNV__IIJIIIIJ(JNIEnv *__env, jclass clazz, jint numPaths, jint pathNameType, jlong pathsAddress, jint pathBase, jint reference, jint mask, jint transformType, jlong transformValuesAddress) {
+JNIEXPORT void JNICALL Java_org_lwjgl_opengles_NVPathRendering_nglStencilStrokePathInstancedNV(JNIEnv *__env, jclass clazz, jint numPaths, jint pathNameType, jlong pathsAddress, jint pathBase, jint reference, jint mask, jint transformType, jlong transformValuesAddress) {
     glStencilStrokePathInstancedNVPROC glStencilStrokePathInstancedNV = (glStencilStrokePathInstancedNVPROC)tlsGetFunction(732);
     uintptr_t paths = (uintptr_t)pathsAddress;
     uintptr_t transformValues = (uintptr_t)transformValuesAddress;
@@ -268,7 +268,7 @@ JNIEXPORT void JNICALL Java_org_lwjgl_opengles_NVPathRendering_glCoverStrokePath
     glCoverStrokePathNV(path, coverMode);
 }
 
-JNIEXPORT void JNICALL Java_org_lwjgl_opengles_NVPathRendering_nglCoverFillPathInstancedNV__IIJIIIJ(JNIEnv *__env, jclass clazz, jint numPaths, jint pathNameType, jlong pathsAddress, jint pathBase, jint coverMode, jint transformType, jlong transformValuesAddress) {
+JNIEXPORT void JNICALL Java_org_lwjgl_opengles_NVPathRendering_nglCoverFillPathInstancedNV(JNIEnv *__env, jclass clazz, jint numPaths, jint pathNameType, jlong pathsAddress, jint pathBase, jint coverMode, jint transformType, jlong transformValuesAddress) {
     glCoverFillPathInstancedNVPROC glCoverFillPathInstancedNV = (glCoverFillPathInstancedNVPROC)tlsGetFunction(736);
     uintptr_t paths = (uintptr_t)pathsAddress;
     uintptr_t transformValues = (uintptr_t)transformValuesAddress;
@@ -276,7 +276,7 @@ JNIEXPORT void JNICALL Java_org_lwjgl_opengles_NVPathRendering_nglCoverFillPathI
     glCoverFillPathInstancedNV(numPaths, pathNameType, paths, pathBase, coverMode, transformType, transformValues);
 }
 
-JNIEXPORT void JNICALL Java_org_lwjgl_opengles_NVPathRendering_nglCoverStrokePathInstancedNV__IIJIIIJ(JNIEnv *__env, jclass clazz, jint numPaths, jint pathNameType, jlong pathsAddress, jint pathBase, jint coverMode, jint transformType, jlong transformValuesAddress) {
+JNIEXPORT void JNICALL Java_org_lwjgl_opengles_NVPathRendering_nglCoverStrokePathInstancedNV(JNIEnv *__env, jclass clazz, jint numPaths, jint pathNameType, jlong pathsAddress, jint pathBase, jint coverMode, jint transformType, jlong transformValuesAddress) {
     glCoverStrokePathInstancedNVPROC glCoverStrokePathInstancedNV = (glCoverStrokePathInstancedNVPROC)tlsGetFunction(737);
     uintptr_t paths = (uintptr_t)pathsAddress;
     uintptr_t transformValues = (uintptr_t)transformValuesAddress;
@@ -296,7 +296,7 @@ JNIEXPORT void JNICALL Java_org_lwjgl_opengles_NVPathRendering_glStencilThenCove
     glStencilThenCoverStrokePathNV(path, reference, mask, coverMode);
 }
 
-JNIEXPORT void JNICALL Java_org_lwjgl_opengles_NVPathRendering_nglStencilThenCoverFillPathInstancedNV__IIJIIIIIJ(JNIEnv *__env, jclass clazz, jint numPaths, jint pathNameType, jlong pathsAddress, jint pathBase, jint fillMode, jint mask, jint coverMode, jint transformType, jlong transformValuesAddress) {
+JNIEXPORT void JNICALL Java_org_lwjgl_opengles_NVPathRendering_nglStencilThenCoverFillPathInstancedNV(JNIEnv *__env, jclass clazz, jint numPaths, jint pathNameType, jlong pathsAddress, jint pathBase, jint fillMode, jint mask, jint coverMode, jint transformType, jlong transformValuesAddress) {
     glStencilThenCoverFillPathInstancedNVPROC glStencilThenCoverFillPathInstancedNV = (glStencilThenCoverFillPathInstancedNVPROC)tlsGetFunction(740);
     uintptr_t paths = (uintptr_t)pathsAddress;
     uintptr_t transformValues = (uintptr_t)transformValuesAddress;
@@ -304,7 +304,7 @@ JNIEXPORT void JNICALL Java_org_lwjgl_opengles_NVPathRendering_nglStencilThenCov
     glStencilThenCoverFillPathInstancedNV(numPaths, pathNameType, paths, pathBase, fillMode, mask, coverMode, transformType, transformValues);
 }
 
-JNIEXPORT void JNICALL Java_org_lwjgl_opengles_NVPathRendering_nglStencilThenCoverStrokePathInstancedNV__IIJIIIIIJ(JNIEnv *__env, jclass clazz, jint numPaths, jint pathNameType, jlong pathsAddress, jint pathBase, jint reference, jint mask, jint coverMode, jint transformType, jlong transformValuesAddress) {
+JNIEXPORT void JNICALL Java_org_lwjgl_opengles_NVPathRendering_nglStencilThenCoverStrokePathInstancedNV(JNIEnv *__env, jclass clazz, jint numPaths, jint pathNameType, jlong pathsAddress, jint pathBase, jint reference, jint mask, jint coverMode, jint transformType, jlong transformValuesAddress) {
     glStencilThenCoverStrokePathInstancedNVPROC glStencilThenCoverStrokePathInstancedNV = (glStencilThenCoverStrokePathInstancedNVPROC)tlsGetFunction(741);
     uintptr_t paths = (uintptr_t)pathsAddress;
     uintptr_t transformValues = (uintptr_t)transformValuesAddress;
@@ -312,28 +312,29 @@ JNIEXPORT void JNICALL Java_org_lwjgl_opengles_NVPathRendering_nglStencilThenCov
     glStencilThenCoverStrokePathInstancedNV(numPaths, pathNameType, paths, pathBase, reference, mask, coverMode, transformType, transformValues);
 }
 
-JNIEXPORT jint JNICALL Java_org_lwjgl_opengles_NVPathRendering_nglPathGlyphIndexRangeNV(JNIEnv *__env, jclass clazz, jint fontTarget, jlong fontNameAddress, jint fontStyle, jint pathParameterTemplate, jfloat emScale, jint baseAndCount) {
+JNIEXPORT jint JNICALL Java_org_lwjgl_opengles_NVPathRendering_nglPathGlyphIndexRangeNV(JNIEnv *__env, jclass clazz, jint fontTarget, jlong fontNameAddress, jint fontStyle, jint pathParameterTemplate, jfloat emScale, jlong baseAndCountAddress) {
     glPathGlyphIndexRangeNVPROC glPathGlyphIndexRangeNV = (glPathGlyphIndexRangeNVPROC)tlsGetFunction(742);
     uintptr_t fontName = (uintptr_t)fontNameAddress;
+    uintptr_t baseAndCount = (uintptr_t)baseAndCountAddress;
     UNUSED_PARAM(clazz)
     return glPathGlyphIndexRangeNV(fontTarget, fontName, fontStyle, pathParameterTemplate, emScale, baseAndCount);
 }
 
-JNIEXPORT void JNICALL Java_org_lwjgl_opengles_NVPathRendering_nglProgramPathFragmentInputGenNV__IIIIJ(JNIEnv *__env, jclass clazz, jint program, jint location, jint genMode, jint components, jlong coeffsAddress) {
+JNIEXPORT void JNICALL Java_org_lwjgl_opengles_NVPathRendering_nglProgramPathFragmentInputGenNV(JNIEnv *__env, jclass clazz, jint program, jint location, jint genMode, jint components, jlong coeffsAddress) {
     glProgramPathFragmentInputGenNVPROC glProgramPathFragmentInputGenNV = (glProgramPathFragmentInputGenNVPROC)tlsGetFunction(743);
     uintptr_t coeffs = (uintptr_t)coeffsAddress;
     UNUSED_PARAM(clazz)
     glProgramPathFragmentInputGenNV(program, location, genMode, components, coeffs);
 }
 
-JNIEXPORT void JNICALL Java_org_lwjgl_opengles_NVPathRendering_nglGetPathParameterivNV__IIJ(JNIEnv *__env, jclass clazz, jint path, jint pname, jlong valueAddress) {
+JNIEXPORT void JNICALL Java_org_lwjgl_opengles_NVPathRendering_nglGetPathParameterivNV(JNIEnv *__env, jclass clazz, jint path, jint pname, jlong valueAddress) {
     glGetPathParameterivNVPROC glGetPathParameterivNV = (glGetPathParameterivNVPROC)tlsGetFunction(744);
     uintptr_t value = (uintptr_t)valueAddress;
     UNUSED_PARAM(clazz)
     glGetPathParameterivNV(path, pname, value);
 }
 
-JNIEXPORT void JNICALL Java_org_lwjgl_opengles_NVPathRendering_nglGetPathParameterfvNV__IIJ(JNIEnv *__env, jclass clazz, jint path, jint pname, jlong valueAddress) {
+JNIEXPORT void JNICALL Java_org_lwjgl_opengles_NVPathRendering_nglGetPathParameterfvNV(JNIEnv *__env, jclass clazz, jint path, jint pname, jlong valueAddress) {
     glGetPathParameterfvNVPROC glGetPathParameterfvNV = (glGetPathParameterfvNVPROC)tlsGetFunction(745);
     uintptr_t value = (uintptr_t)valueAddress;
     UNUSED_PARAM(clazz)
@@ -347,21 +348,21 @@ JNIEXPORT void JNICALL Java_org_lwjgl_opengles_NVPathRendering_nglGetPathCommand
     glGetPathCommandsNV(path, commands);
 }
 
-JNIEXPORT void JNICALL Java_org_lwjgl_opengles_NVPathRendering_nglGetPathCoordsNV__IJ(JNIEnv *__env, jclass clazz, jint path, jlong coordsAddress) {
+JNIEXPORT void JNICALL Java_org_lwjgl_opengles_NVPathRendering_nglGetPathCoordsNV(JNIEnv *__env, jclass clazz, jint path, jlong coordsAddress) {
     glGetPathCoordsNVPROC glGetPathCoordsNV = (glGetPathCoordsNVPROC)tlsGetFunction(747);
     uintptr_t coords = (uintptr_t)coordsAddress;
     UNUSED_PARAM(clazz)
     glGetPathCoordsNV(path, coords);
 }
 
-JNIEXPORT void JNICALL Java_org_lwjgl_opengles_NVPathRendering_nglGetPathDashArrayNV__IJ(JNIEnv *__env, jclass clazz, jint path, jlong dashArrayAddress) {
+JNIEXPORT void JNICALL Java_org_lwjgl_opengles_NVPathRendering_nglGetPathDashArrayNV(JNIEnv *__env, jclass clazz, jint path, jlong dashArrayAddress) {
     glGetPathDashArrayNVPROC glGetPathDashArrayNV = (glGetPathDashArrayNVPROC)tlsGetFunction(748);
     uintptr_t dashArray = (uintptr_t)dashArrayAddress;
     UNUSED_PARAM(clazz)
     glGetPathDashArrayNV(path, dashArray);
 }
 
-JNIEXPORT void JNICALL Java_org_lwjgl_opengles_NVPathRendering_nglGetPathMetricsNV__IIIJIIJ(JNIEnv *__env, jclass clazz, jint metricQueryMask, jint numPaths, jint pathNameType, jlong pathsAddress, jint pathBase, jint stride, jlong metricsAddress) {
+JNIEXPORT void JNICALL Java_org_lwjgl_opengles_NVPathRendering_nglGetPathMetricsNV(JNIEnv *__env, jclass clazz, jint metricQueryMask, jint numPaths, jint pathNameType, jlong pathsAddress, jint pathBase, jint stride, jlong metricsAddress) {
     glGetPathMetricsNVPROC glGetPathMetricsNV = (glGetPathMetricsNVPROC)tlsGetFunction(749);
     uintptr_t paths = (uintptr_t)pathsAddress;
     uintptr_t metrics = (uintptr_t)metricsAddress;
@@ -369,14 +370,14 @@ JNIEXPORT void JNICALL Java_org_lwjgl_opengles_NVPathRendering_nglGetPathMetrics
     glGetPathMetricsNV(metricQueryMask, numPaths, pathNameType, paths, pathBase, stride, metrics);
 }
 
-JNIEXPORT void JNICALL Java_org_lwjgl_opengles_NVPathRendering_nglGetPathMetricRangeNV__IIIIJ(JNIEnv *__env, jclass clazz, jint metricQueryMask, jint firstPathName, jint numPaths, jint stride, jlong metricsAddress) {
+JNIEXPORT void JNICALL Java_org_lwjgl_opengles_NVPathRendering_nglGetPathMetricRangeNV(JNIEnv *__env, jclass clazz, jint metricQueryMask, jint firstPathName, jint numPaths, jint stride, jlong metricsAddress) {
     glGetPathMetricRangeNVPROC glGetPathMetricRangeNV = (glGetPathMetricRangeNVPROC)tlsGetFunction(750);
     uintptr_t metrics = (uintptr_t)metricsAddress;
     UNUSED_PARAM(clazz)
     glGetPathMetricRangeNV(metricQueryMask, firstPathName, numPaths, stride, metrics);
 }
 
-JNIEXPORT void JNICALL Java_org_lwjgl_opengles_NVPathRendering_nglGetPathSpacingNV__IIIJIFFIJ(JNIEnv *__env, jclass clazz, jint pathListMode, jint numPaths, jint pathNameType, jlong pathsAddress, jint pathBase, jfloat advanceScale, jfloat kerningScale, jint transformType, jlong returnedSpacingAddress) {
+JNIEXPORT void JNICALL Java_org_lwjgl_opengles_NVPathRendering_nglGetPathSpacingNV(JNIEnv *__env, jclass clazz, jint pathListMode, jint numPaths, jint pathNameType, jlong pathsAddress, jint pathBase, jfloat advanceScale, jfloat kerningScale, jint transformType, jlong returnedSpacingAddress) {
     glGetPathSpacingNVPROC glGetPathSpacingNV = (glGetPathSpacingNVPROC)tlsGetFunction(751);
     uintptr_t paths = (uintptr_t)pathsAddress;
     uintptr_t returnedSpacing = (uintptr_t)returnedSpacingAddress;
@@ -402,7 +403,7 @@ JNIEXPORT jfloat JNICALL Java_org_lwjgl_opengles_NVPathRendering_glGetPathLength
     return glGetPathLengthNV(path, startSegment, numSegments);
 }
 
-JNIEXPORT jboolean JNICALL Java_org_lwjgl_opengles_NVPathRendering_nglPointAlongPathNV__IIIFJJJJ(JNIEnv *__env, jclass clazz, jint path, jint startSegment, jint numSegments, jfloat distance, jlong xAddress, jlong yAddress, jlong tangentXAddress, jlong tangentYAddress) {
+JNIEXPORT jboolean JNICALL Java_org_lwjgl_opengles_NVPathRendering_nglPointAlongPathNV(JNIEnv *__env, jclass clazz, jint path, jint startSegment, jint numSegments, jfloat distance, jlong xAddress, jlong yAddress, jlong tangentXAddress, jlong tangentYAddress) {
     glPointAlongPathNVPROC glPointAlongPathNV = (glPointAlongPathNVPROC)tlsGetFunction(755);
     uintptr_t x = (uintptr_t)xAddress;
     uintptr_t y = (uintptr_t)yAddress;
@@ -412,49 +413,49 @@ JNIEXPORT jboolean JNICALL Java_org_lwjgl_opengles_NVPathRendering_nglPointAlong
     return glPointAlongPathNV(path, startSegment, numSegments, distance, x, y, tangentX, tangentY);
 }
 
-JNIEXPORT void JNICALL Java_org_lwjgl_opengles_NVPathRendering_nglMatrixLoad3x2fNV__IJ(JNIEnv *__env, jclass clazz, jint matrixMode, jlong mAddress) {
+JNIEXPORT void JNICALL Java_org_lwjgl_opengles_NVPathRendering_nglMatrixLoad3x2fNV(JNIEnv *__env, jclass clazz, jint matrixMode, jlong mAddress) {
     glMatrixLoad3x2fNVPROC glMatrixLoad3x2fNV = (glMatrixLoad3x2fNVPROC)tlsGetFunction(756);
     uintptr_t m = (uintptr_t)mAddress;
     UNUSED_PARAM(clazz)
     glMatrixLoad3x2fNV(matrixMode, m);
 }
 
-JNIEXPORT void JNICALL Java_org_lwjgl_opengles_NVPathRendering_nglMatrixLoad3x3fNV__IJ(JNIEnv *__env, jclass clazz, jint matrixMode, jlong mAddress) {
+JNIEXPORT void JNICALL Java_org_lwjgl_opengles_NVPathRendering_nglMatrixLoad3x3fNV(JNIEnv *__env, jclass clazz, jint matrixMode, jlong mAddress) {
     glMatrixLoad3x3fNVPROC glMatrixLoad3x3fNV = (glMatrixLoad3x3fNVPROC)tlsGetFunction(757);
     uintptr_t m = (uintptr_t)mAddress;
     UNUSED_PARAM(clazz)
     glMatrixLoad3x3fNV(matrixMode, m);
 }
 
-JNIEXPORT void JNICALL Java_org_lwjgl_opengles_NVPathRendering_nglMatrixLoadTranspose3x3fNV__IJ(JNIEnv *__env, jclass clazz, jint matrixMode, jlong mAddress) {
+JNIEXPORT void JNICALL Java_org_lwjgl_opengles_NVPathRendering_nglMatrixLoadTranspose3x3fNV(JNIEnv *__env, jclass clazz, jint matrixMode, jlong mAddress) {
     glMatrixLoadTranspose3x3fNVPROC glMatrixLoadTranspose3x3fNV = (glMatrixLoadTranspose3x3fNVPROC)tlsGetFunction(758);
     uintptr_t m = (uintptr_t)mAddress;
     UNUSED_PARAM(clazz)
     glMatrixLoadTranspose3x3fNV(matrixMode, m);
 }
 
-JNIEXPORT void JNICALL Java_org_lwjgl_opengles_NVPathRendering_nglMatrixMult3x2fNV__IJ(JNIEnv *__env, jclass clazz, jint matrixMode, jlong mAddress) {
+JNIEXPORT void JNICALL Java_org_lwjgl_opengles_NVPathRendering_nglMatrixMult3x2fNV(JNIEnv *__env, jclass clazz, jint matrixMode, jlong mAddress) {
     glMatrixMult3x2fNVPROC glMatrixMult3x2fNV = (glMatrixMult3x2fNVPROC)tlsGetFunction(759);
     uintptr_t m = (uintptr_t)mAddress;
     UNUSED_PARAM(clazz)
     glMatrixMult3x2fNV(matrixMode, m);
 }
 
-JNIEXPORT void JNICALL Java_org_lwjgl_opengles_NVPathRendering_nglMatrixMult3x3fNV__IJ(JNIEnv *__env, jclass clazz, jint matrixMode, jlong mAddress) {
+JNIEXPORT void JNICALL Java_org_lwjgl_opengles_NVPathRendering_nglMatrixMult3x3fNV(JNIEnv *__env, jclass clazz, jint matrixMode, jlong mAddress) {
     glMatrixMult3x3fNVPROC glMatrixMult3x3fNV = (glMatrixMult3x3fNVPROC)tlsGetFunction(760);
     uintptr_t m = (uintptr_t)mAddress;
     UNUSED_PARAM(clazz)
     glMatrixMult3x3fNV(matrixMode, m);
 }
 
-JNIEXPORT void JNICALL Java_org_lwjgl_opengles_NVPathRendering_nglMatrixMultTranspose3x3fNV__IJ(JNIEnv *__env, jclass clazz, jint matrixMode, jlong mAddress) {
+JNIEXPORT void JNICALL Java_org_lwjgl_opengles_NVPathRendering_nglMatrixMultTranspose3x3fNV(JNIEnv *__env, jclass clazz, jint matrixMode, jlong mAddress) {
     glMatrixMultTranspose3x3fNVPROC glMatrixMultTranspose3x3fNV = (glMatrixMultTranspose3x3fNVPROC)tlsGetFunction(761);
     uintptr_t m = (uintptr_t)mAddress;
     UNUSED_PARAM(clazz)
     glMatrixMultTranspose3x3fNV(matrixMode, m);
 }
 
-JNIEXPORT void JNICALL Java_org_lwjgl_opengles_NVPathRendering_nglGetProgramResourcefvNV__IIIIJIJJ(JNIEnv *__env, jclass clazz, jint program, jint programInterface, jint index, jint propCount, jlong propsAddress, jint bufSize, jlong lengthAddress, jlong paramsAddress) {
+JNIEXPORT void JNICALL Java_org_lwjgl_opengles_NVPathRendering_nglGetProgramResourcefvNV(JNIEnv *__env, jclass clazz, jint program, jint programInterface, jint index, jint propCount, jlong propsAddress, jint bufSize, jlong lengthAddress, jlong paramsAddress) {
     glGetProgramResourcefvNVPROC glGetProgramResourcefvNV = (glGetProgramResourcefvNVPROC)tlsGetFunction(762);
     uintptr_t props = (uintptr_t)propsAddress;
     uintptr_t length = (uintptr_t)lengthAddress;

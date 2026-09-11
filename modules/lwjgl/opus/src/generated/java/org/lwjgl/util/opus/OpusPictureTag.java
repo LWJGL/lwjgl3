@@ -13,7 +13,6 @@ import org.lwjgl.*;
 import org.lwjgl.system.*;
 
 import static org.lwjgl.system.MemoryUtil.*;
-import static org.lwjgl.system.MemoryStack.*;
 
 /**
  * <pre>{@code
@@ -52,7 +51,7 @@ public class OpusPictureTag extends Struct<OpusPictureTag> implements NativeReso
         FORMAT;
 
     static {
-        Layout layout = __struct(
+        var layout = __struct(
             __member(4),
             __member(POINTER_SIZE),
             __member(POINTER_SIZE),
@@ -96,42 +95,33 @@ public class OpusPictureTag extends Struct<OpusPictureTag> implements NativeReso
      * <p>The created instance holds a strong reference to the container object.</p>
      */
     public OpusPictureTag(ByteBuffer container) {
-        super(memAddress(container), __checkContainer(container, SIZEOF));
+        __checkContainer(container, SIZEOF);
+        super(memAddress(container), container);
     }
 
     @Override
     public int sizeof() { return SIZEOF; }
 
     /** @return the value of the {@code type} field. */
-    @NativeType("opus_int32")
-    public int type() { return ntype(address()); }
+    public @NativeType("opus_int32") int type() { return ntype(address()); }
     /** @return a {@link ByteBuffer} view of the data pointed to by the {@code mime_type} field. */
-    @NativeType("char *")
-    public ByteBuffer mime_type(int capacity) { return nmime_type(address(), capacity); }
+    public @NativeType("char *") ByteBuffer mime_type(int capacity) { return nmime_type(address(), capacity); }
     /** @return a {@link ByteBuffer} view of the null-terminated string pointed to by the {@code description} field. */
-    @NativeType("char *")
-    public ByteBuffer description() { return ndescription(address()); }
+    public @NativeType("char *") ByteBuffer description() { return ndescription(address()); }
     /** @return the null-terminated string pointed to by the {@code description} field. */
-    @NativeType("char *")
-    public String descriptionString() { return ndescriptionString(address()); }
+    public @NativeType("char *") String descriptionString() { return ndescriptionString(address()); }
     /** @return the value of the {@code width} field. */
-    @NativeType("opus_uint32")
-    public int width() { return nwidth(address()); }
+    public @NativeType("opus_uint32") int width() { return nwidth(address()); }
     /** @return the value of the {@code height} field. */
-    @NativeType("opus_uint32")
-    public int height() { return nheight(address()); }
+    public @NativeType("opus_uint32") int height() { return nheight(address()); }
     /** @return the value of the {@code depth} field. */
-    @NativeType("opus_uint32")
-    public int depth() { return ndepth(address()); }
+    public @NativeType("opus_uint32") int depth() { return ndepth(address()); }
     /** @return the value of the {@code colors} field. */
-    @NativeType("opus_uint32")
-    public int colors() { return ncolors(address()); }
+    public @NativeType("opus_uint32") int colors() { return ncolors(address()); }
     /** @return the value of the {@code data_length} field. */
-    @NativeType("opus_uint32")
-    public int data_length() { return ndata_length(address()); }
+    public @NativeType("opus_uint32") int data_length() { return ndata_length(address()); }
     /** @return a {@link ByteBuffer} view of the data pointed to by the {@code data} field. */
-    @NativeType("unsigned char *")
-    public ByteBuffer data() { return ndata(address()); }
+    public @NativeType("unsigned char *") ByteBuffer data() { return ndata(address()); }
     /** @return the value of the {@code format} field. */
     public int format() { return nformat(address()); }
 
@@ -149,7 +139,7 @@ public class OpusPictureTag extends Struct<OpusPictureTag> implements NativeReso
 
     /** Returns a new {@code OpusPictureTag} instance allocated with {@link BufferUtils}. */
     public static OpusPictureTag create() {
-        ByteBuffer container = BufferUtils.createByteBuffer(SIZEOF);
+        var container = BufferUtils.createByteBuffer(SIZEOF);
         return new OpusPictureTag(memAddress(container), container);
     }
 
@@ -187,7 +177,7 @@ public class OpusPictureTag extends Struct<OpusPictureTag> implements NativeReso
      * @param capacity the buffer capacity
      */
     public static OpusPictureTag.Buffer create(int capacity) {
-        ByteBuffer container = __create(capacity, SIZEOF);
+        var container = __create(capacity, SIZEOF);
         return new Buffer(memAddress(container), container, -1, 0, capacity, capacity);
     }
 
@@ -246,27 +236,27 @@ public class OpusPictureTag extends Struct<OpusPictureTag> implements NativeReso
 
     // -----------------------------------
 
-    /** Unsafe version of {@link #type}. */
+    /** Unsafe version of {@link #type() type}. */
     public static int ntype(long struct) { return memGetInt(struct + OpusPictureTag.TYPE); }
     /** Unsafe version of {@link #mime_type(int) mime_type}. */
     public static ByteBuffer nmime_type(long struct, int capacity) { return memByteBuffer(memGetAddress(struct + OpusPictureTag.MIME_TYPE), capacity); }
-    /** Unsafe version of {@link #description}. */
+    /** Unsafe version of {@link #description() description}. */
     public static ByteBuffer ndescription(long struct) { return memByteBufferNT1(memGetAddress(struct + OpusPictureTag.DESCRIPTION)); }
-    /** Unsafe version of {@link #descriptionString}. */
+    /** Unsafe version of {@link #descriptionString() descriptionString}. */
     public static String ndescriptionString(long struct) { return memUTF8(memGetAddress(struct + OpusPictureTag.DESCRIPTION)); }
-    /** Unsafe version of {@link #width}. */
+    /** Unsafe version of {@link #width() width}. */
     public static int nwidth(long struct) { return memGetInt(struct + OpusPictureTag.WIDTH); }
-    /** Unsafe version of {@link #height}. */
+    /** Unsafe version of {@link #height() height}. */
     public static int nheight(long struct) { return memGetInt(struct + OpusPictureTag.HEIGHT); }
-    /** Unsafe version of {@link #depth}. */
+    /** Unsafe version of {@link #depth() depth}. */
     public static int ndepth(long struct) { return memGetInt(struct + OpusPictureTag.DEPTH); }
-    /** Unsafe version of {@link #colors}. */
+    /** Unsafe version of {@link #colors() colors}. */
     public static int ncolors(long struct) { return memGetInt(struct + OpusPictureTag.COLORS); }
-    /** Unsafe version of {@link #data_length}. */
+    /** Unsafe version of {@link #data_length() data_length}. */
     public static int ndata_length(long struct) { return memGetInt(struct + OpusPictureTag.DATA_LENGTH); }
     /** Unsafe version of {@link #data() data}. */
     public static ByteBuffer ndata(long struct) { return memByteBuffer(memGetAddress(struct + OpusPictureTag.DATA), ndata_length(struct)); }
-    /** Unsafe version of {@link #format}. */
+    /** Unsafe version of {@link #format() format}. */
     public static int nformat(long struct) { return memGetInt(struct + OpusPictureTag.FORMAT); }
 
     // -----------------------------------
@@ -313,35 +303,25 @@ public class OpusPictureTag extends Struct<OpusPictureTag> implements NativeReso
         }
 
         /** @return the value of the {@code type} field. */
-        @NativeType("opus_int32")
-        public int type() { return OpusPictureTag.ntype(address()); }
+        public @NativeType("opus_int32") int type() { return OpusPictureTag.ntype(address()); }
         /** @return a {@link ByteBuffer} view of the data pointed to by the {@code mime_type} field. */
-        @NativeType("char *")
-        public ByteBuffer mime_type(int capacity) { return OpusPictureTag.nmime_type(address(), capacity); }
+        public @NativeType("char *") ByteBuffer mime_type(int capacity) { return OpusPictureTag.nmime_type(address(), capacity); }
         /** @return a {@link ByteBuffer} view of the null-terminated string pointed to by the {@code description} field. */
-        @NativeType("char *")
-        public ByteBuffer description() { return OpusPictureTag.ndescription(address()); }
+        public @NativeType("char *") ByteBuffer description() { return OpusPictureTag.ndescription(address()); }
         /** @return the null-terminated string pointed to by the {@code description} field. */
-        @NativeType("char *")
-        public String descriptionString() { return OpusPictureTag.ndescriptionString(address()); }
+        public @NativeType("char *") String descriptionString() { return OpusPictureTag.ndescriptionString(address()); }
         /** @return the value of the {@code width} field. */
-        @NativeType("opus_uint32")
-        public int width() { return OpusPictureTag.nwidth(address()); }
+        public @NativeType("opus_uint32") int width() { return OpusPictureTag.nwidth(address()); }
         /** @return the value of the {@code height} field. */
-        @NativeType("opus_uint32")
-        public int height() { return OpusPictureTag.nheight(address()); }
+        public @NativeType("opus_uint32") int height() { return OpusPictureTag.nheight(address()); }
         /** @return the value of the {@code depth} field. */
-        @NativeType("opus_uint32")
-        public int depth() { return OpusPictureTag.ndepth(address()); }
+        public @NativeType("opus_uint32") int depth() { return OpusPictureTag.ndepth(address()); }
         /** @return the value of the {@code colors} field. */
-        @NativeType("opus_uint32")
-        public int colors() { return OpusPictureTag.ncolors(address()); }
+        public @NativeType("opus_uint32") int colors() { return OpusPictureTag.ncolors(address()); }
         /** @return the value of the {@code data_length} field. */
-        @NativeType("opus_uint32")
-        public int data_length() { return OpusPictureTag.ndata_length(address()); }
+        public @NativeType("opus_uint32") int data_length() { return OpusPictureTag.ndata_length(address()); }
         /** @return a {@link ByteBuffer} view of the data pointed to by the {@code data} field. */
-        @NativeType("unsigned char *")
-        public ByteBuffer data() { return OpusPictureTag.ndata(address()); }
+        public @NativeType("unsigned char *") ByteBuffer data() { return OpusPictureTag.ndata(address()); }
         /** @return the value of the {@code format} field. */
         public int format() { return OpusPictureTag.nformat(address()); }
 

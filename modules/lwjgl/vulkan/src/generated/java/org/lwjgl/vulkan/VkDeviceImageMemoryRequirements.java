@@ -14,7 +14,6 @@ import org.lwjgl.system.*;
 
 import static org.lwjgl.system.Checks.*;
 import static org.lwjgl.system.MemoryUtil.*;
-import static org.lwjgl.system.MemoryStack.*;
 
 /**
  * <pre><code>
@@ -41,7 +40,7 @@ public class VkDeviceImageMemoryRequirements extends Struct<VkDeviceImageMemoryR
         PLANEASPECT;
 
     static {
-        Layout layout = __struct(
+        var layout = __struct(
             __member(4),
             __member(POINTER_SIZE),
             __member(POINTER_SIZE),
@@ -73,24 +72,21 @@ public class VkDeviceImageMemoryRequirements extends Struct<VkDeviceImageMemoryR
      * <p>The created instance holds a strong reference to the container object.</p>
      */
     public VkDeviceImageMemoryRequirements(ByteBuffer container) {
-        super(memAddress(container), __checkContainer(container, SIZEOF));
+        __checkContainer(container, SIZEOF);
+        super(memAddress(container), container);
     }
 
     @Override
     public int sizeof() { return SIZEOF; }
 
     /** @return the value of the {@code sType} field. */
-    @NativeType("VkStructureType")
-    public int sType() { return nsType(address()); }
+    public @NativeType("VkStructureType") int sType() { return nsType(address()); }
     /** @return the value of the {@code pNext} field. */
-    @NativeType("void const *")
-    public long pNext() { return npNext(address()); }
+    public @NativeType("void const *") long pNext() { return npNext(address()); }
     /** @return a {@link VkImageCreateInfo} view of the struct pointed to by the {@code pCreateInfo} field. */
-    @NativeType("VkImageCreateInfo const *")
-    public VkImageCreateInfo pCreateInfo() { return npCreateInfo(address()); }
+    public @NativeType("VkImageCreateInfo const *") VkImageCreateInfo pCreateInfo() { return npCreateInfo(address()); }
     /** @return the value of the {@code planeAspect} field. */
-    @NativeType("VkImageAspectFlagBits")
-    public int planeAspect() { return nplaneAspect(address()); }
+    public @NativeType("VkImageAspectFlagBits") int planeAspect() { return nplaneAspect(address()); }
 
     /** Sets the specified value to the {@code sType} field. */
     public VkDeviceImageMemoryRequirements sType(@NativeType("VkStructureType") int value) { nsType(address(), value); return this; }
@@ -114,7 +110,6 @@ public class VkDeviceImageMemoryRequirements extends Struct<VkDeviceImageMemoryR
         pNext(pNext);
         pCreateInfo(pCreateInfo);
         planeAspect(planeAspect);
-
         return this;
     }
 
@@ -144,7 +139,7 @@ public class VkDeviceImageMemoryRequirements extends Struct<VkDeviceImageMemoryR
 
     /** Returns a new {@code VkDeviceImageMemoryRequirements} instance allocated with {@link BufferUtils}. */
     public static VkDeviceImageMemoryRequirements create() {
-        ByteBuffer container = BufferUtils.createByteBuffer(SIZEOF);
+        var container = BufferUtils.createByteBuffer(SIZEOF);
         return new VkDeviceImageMemoryRequirements(memAddress(container), container);
     }
 
@@ -182,7 +177,7 @@ public class VkDeviceImageMemoryRequirements extends Struct<VkDeviceImageMemoryR
      * @param capacity the buffer capacity
      */
     public static VkDeviceImageMemoryRequirements.Buffer create(int capacity) {
-        ByteBuffer container = __create(capacity, SIZEOF);
+        var container = __create(capacity, SIZEOF);
         return new Buffer(memAddress(container), container, -1, 0, capacity, capacity);
     }
 
@@ -241,13 +236,13 @@ public class VkDeviceImageMemoryRequirements extends Struct<VkDeviceImageMemoryR
 
     // -----------------------------------
 
-    /** Unsafe version of {@link #sType}. */
+    /** Unsafe version of {@link #sType() sType}. */
     public static int nsType(long struct) { return memGetInt(struct + VkDeviceImageMemoryRequirements.STYPE); }
-    /** Unsafe version of {@link #pNext}. */
+    /** Unsafe version of {@link #pNext() pNext}. */
     public static long npNext(long struct) { return memGetAddress(struct + VkDeviceImageMemoryRequirements.PNEXT); }
-    /** Unsafe version of {@link #pCreateInfo}. */
+    /** Unsafe version of {@link #pCreateInfo() pCreateInfo}. */
     public static VkImageCreateInfo npCreateInfo(long struct) { return VkImageCreateInfo.create(memGetAddress(struct + VkDeviceImageMemoryRequirements.PCREATEINFO)); }
-    /** Unsafe version of {@link #planeAspect}. */
+    /** Unsafe version of {@link #planeAspect() planeAspect}. */
     public static int nplaneAspect(long struct) { return memGetInt(struct + VkDeviceImageMemoryRequirements.PLANEASPECT); }
 
     /** Unsafe version of {@link #sType(int) sType}. */
@@ -312,17 +307,13 @@ public class VkDeviceImageMemoryRequirements extends Struct<VkDeviceImageMemoryR
         }
 
         /** @return the value of the {@code sType} field. */
-        @NativeType("VkStructureType")
-        public int sType() { return VkDeviceImageMemoryRequirements.nsType(address()); }
+        public @NativeType("VkStructureType") int sType() { return VkDeviceImageMemoryRequirements.nsType(address()); }
         /** @return the value of the {@code pNext} field. */
-        @NativeType("void const *")
-        public long pNext() { return VkDeviceImageMemoryRequirements.npNext(address()); }
+        public @NativeType("void const *") long pNext() { return VkDeviceImageMemoryRequirements.npNext(address()); }
         /** @return a {@link VkImageCreateInfo} view of the struct pointed to by the {@code pCreateInfo} field. */
-        @NativeType("VkImageCreateInfo const *")
-        public VkImageCreateInfo pCreateInfo() { return VkDeviceImageMemoryRequirements.npCreateInfo(address()); }
+        public @NativeType("VkImageCreateInfo const *") VkImageCreateInfo pCreateInfo() { return VkDeviceImageMemoryRequirements.npCreateInfo(address()); }
         /** @return the value of the {@code planeAspect} field. */
-        @NativeType("VkImageAspectFlagBits")
-        public int planeAspect() { return VkDeviceImageMemoryRequirements.nplaneAspect(address()); }
+        public @NativeType("VkImageAspectFlagBits") int planeAspect() { return VkDeviceImageMemoryRequirements.nplaneAspect(address()); }
 
         /** Sets the specified value to the {@code sType} field. */
         public VkDeviceImageMemoryRequirements.Buffer sType(@NativeType("VkStructureType") int value) { VkDeviceImageMemoryRequirements.nsType(address(), value); return this; }

@@ -6,19 +6,19 @@
 #include "common_tools.h"
 #include "opengl.h"
 
-typedef void (APIENTRY *glBlendParameteriNVPROC) (jint, jint);
-typedef void (APIENTRY *glBlendBarrierNVPROC) (void);
+typedef void (*glBlendParameteriNVPROC) (jint, jint);
+typedef void (*glBlendBarrierNVPROC) (void);
 
 EXTERN_C_ENTER
 
 JNIEXPORT void JNICALL Java_org_lwjgl_opengl_NVBlendEquationAdvanced_glBlendParameteriNV(JNIEnv *__env, jclass clazz, jint pname, jint value) {
-    glBlendParameteriNVPROC glBlendParameteriNV = (glBlendParameteriNVPROC)tlsGetFunction(1968);
+    glBlendParameteriNVPROC glBlendParameteriNV = (glBlendParameteriNVPROC)tlsGetFunction(1972);
     UNUSED_PARAM(clazz)
     glBlendParameteriNV(pname, value);
 }
 
 JNIEXPORT void JNICALL Java_org_lwjgl_opengl_NVBlendEquationAdvanced_glBlendBarrierNV(JNIEnv *__env, jclass clazz) {
-    glBlendBarrierNVPROC glBlendBarrierNV = (glBlendBarrierNVPROC)tlsGetFunction(1969);
+    glBlendBarrierNVPROC glBlendBarrierNV = (glBlendBarrierNVPROC)tlsGetFunction(1973);
     UNUSED_PARAM(clazz)
     glBlendBarrierNV();
 }

@@ -10,7 +10,6 @@ import org.jspecify.annotations.*;
 import java.nio.*;
 
 import org.lwjgl.*;
-
 import org.lwjgl.system.*;
 
 public class GL20 extends GL15 {
@@ -136,8 +135,7 @@ public class GL20 extends GL15 {
     // --- [ glCreateProgram ] ---
 
     /** {@code GLuint glCreateProgram(void)} */
-    @NativeType("GLuint")
-    public static int glCreateProgram() {
+    public static @NativeType("GLuint") int glCreateProgram() {
         return GL20C.glCreateProgram();
     }
 
@@ -151,16 +149,14 @@ public class GL20 extends GL15 {
     // --- [ glIsProgram ] ---
 
     /** {@code GLboolean glIsProgram(GLuint program)} */
-    @NativeType("GLboolean")
-    public static boolean glIsProgram(@NativeType("GLuint") int program) {
+    public static @NativeType("GLboolean") boolean glIsProgram(@NativeType("GLuint") int program) {
         return GL20C.glIsProgram(program);
     }
 
     // --- [ glCreateShader ] ---
 
     /** {@code GLuint glCreateShader(GLenum type)} */
-    @NativeType("GLuint")
-    public static int glCreateShader(@NativeType("GLenum") int type) {
+    public static @NativeType("GLuint") int glCreateShader(@NativeType("GLenum") int type) {
         return GL20C.glCreateShader(type);
     }
 
@@ -174,8 +170,7 @@ public class GL20 extends GL15 {
     // --- [ glIsShader ] ---
 
     /** {@code GLboolean glIsShader(GLuint shader)} */
-    @NativeType("GLboolean")
-    public static boolean glIsShader(@NativeType("GLuint") int shader) {
+    public static @NativeType("GLboolean") boolean glIsShader(@NativeType("GLuint") int shader) {
         return GL20C.glIsShader(shader);
     }
 
@@ -201,7 +196,7 @@ public class GL20 extends GL15 {
     }
 
     /** {@code void glShaderSource(GLuint shader, GLsizei count, GLchar const * const * strings, GLint const * length)} */
-    public static void glShaderSource(@NativeType("GLuint") int shader, @NativeType("GLchar const * const *") PointerBuffer strings, @NativeType("GLint const *") @Nullable IntBuffer length) {
+    public static void glShaderSource(@NativeType("GLuint") int shader, @NativeType("GLchar const * const *") PointerBuffer strings, @Nullable @NativeType("GLint const *") IntBuffer length) {
         GL20C.glShaderSource(shader, strings, length);
     }
 
@@ -444,8 +439,7 @@ public class GL20 extends GL15 {
     }
 
     /** {@code void glGetShaderiv(GLuint shader, GLenum pname, GLint * params)} */
-    @NativeType("void")
-    public static int glGetShaderi(@NativeType("GLuint") int shader, @NativeType("GLenum") int pname) {
+    public static @NativeType("void") int glGetShaderi(@NativeType("GLuint") int shader, @NativeType("GLenum") int pname) {
         return GL20C.glGetShaderi(shader, pname);
     }
 
@@ -462,8 +456,7 @@ public class GL20 extends GL15 {
     }
 
     /** {@code void glGetProgramiv(GLuint program, GLenum pname, GLint * params)} */
-    @NativeType("void")
-    public static int glGetProgrami(@NativeType("GLuint") int program, @NativeType("GLenum") int pname) {
+    public static @NativeType("void") int glGetProgrami(@NativeType("GLuint") int program, @NativeType("GLenum") int pname) {
         return GL20C.glGetProgrami(program, pname);
     }
 
@@ -475,19 +468,17 @@ public class GL20 extends GL15 {
     }
 
     /** {@code void glGetShaderInfoLog(GLuint shader, GLsizei maxLength, GLsizei * length, GLchar * infoLog)} */
-    public static void glGetShaderInfoLog(@NativeType("GLuint") int shader, @NativeType("GLsizei *") @Nullable IntBuffer length, @NativeType("GLchar *") ByteBuffer infoLog) {
+    public static void glGetShaderInfoLog(@NativeType("GLuint") int shader, @Nullable @NativeType("GLsizei *") IntBuffer length, @NativeType("GLchar *") ByteBuffer infoLog) {
         GL20C.glGetShaderInfoLog(shader, length, infoLog);
     }
 
     /** {@code void glGetShaderInfoLog(GLuint shader, GLsizei maxLength, GLsizei * length, GLchar * infoLog)} */
-    @NativeType("void")
-    public static String glGetShaderInfoLog(@NativeType("GLuint") int shader, @NativeType("GLsizei") int maxLength) {
+    public static @NativeType("void") String glGetShaderInfoLog(@NativeType("GLuint") int shader, @NativeType("GLsizei") int maxLength) {
         return GL20C.glGetShaderInfoLog(shader, maxLength);
     }
 
     /** {@code void glGetShaderInfoLog(GLuint shader, GLsizei maxLength, GLsizei * length, GLchar * infoLog)} */
-    @NativeType("void")
-    public static String glGetShaderInfoLog(@NativeType("GLuint") int shader) {
+    public static @NativeType("void") String glGetShaderInfoLog(@NativeType("GLuint") int shader) {
         return glGetShaderInfoLog(shader, glGetShaderi(shader, GL_INFO_LOG_LENGTH));
     }
 
@@ -499,19 +490,17 @@ public class GL20 extends GL15 {
     }
 
     /** {@code void glGetProgramInfoLog(GLuint program, GLsizei maxLength, GLsizei * length, GLchar * infoLog)} */
-    public static void glGetProgramInfoLog(@NativeType("GLuint") int program, @NativeType("GLsizei *") @Nullable IntBuffer length, @NativeType("GLchar *") ByteBuffer infoLog) {
+    public static void glGetProgramInfoLog(@NativeType("GLuint") int program, @Nullable @NativeType("GLsizei *") IntBuffer length, @NativeType("GLchar *") ByteBuffer infoLog) {
         GL20C.glGetProgramInfoLog(program, length, infoLog);
     }
 
     /** {@code void glGetProgramInfoLog(GLuint program, GLsizei maxLength, GLsizei * length, GLchar * infoLog)} */
-    @NativeType("void")
-    public static String glGetProgramInfoLog(@NativeType("GLuint") int program, @NativeType("GLsizei") int maxLength) {
+    public static @NativeType("void") String glGetProgramInfoLog(@NativeType("GLuint") int program, @NativeType("GLsizei") int maxLength) {
         return GL20C.glGetProgramInfoLog(program, maxLength);
     }
 
     /** {@code void glGetProgramInfoLog(GLuint program, GLsizei maxLength, GLsizei * length, GLchar * infoLog)} */
-    @NativeType("void")
-    public static String glGetProgramInfoLog(@NativeType("GLuint") int program) {
+    public static @NativeType("void") String glGetProgramInfoLog(@NativeType("GLuint") int program) {
         return glGetProgramInfoLog(program, glGetProgrami(program, GL_INFO_LOG_LENGTH));
     }
 
@@ -523,7 +512,7 @@ public class GL20 extends GL15 {
     }
 
     /** {@code void glGetAttachedShaders(GLuint program, GLsizei maxCount, GLsizei * count, GLuint * shaders)} */
-    public static void glGetAttachedShaders(@NativeType("GLuint") int program, @NativeType("GLsizei *") @Nullable IntBuffer count, @NativeType("GLuint *") IntBuffer shaders) {
+    public static void glGetAttachedShaders(@NativeType("GLuint") int program, @Nullable @NativeType("GLsizei *") IntBuffer count, @NativeType("GLuint *") IntBuffer shaders) {
         GL20C.glGetAttachedShaders(program, count, shaders);
     }
 
@@ -535,14 +524,12 @@ public class GL20 extends GL15 {
     }
 
     /** {@code GLint glGetUniformLocation(GLuint program, GLchar const * name)} */
-    @NativeType("GLint")
-    public static int glGetUniformLocation(@NativeType("GLuint") int program, @NativeType("GLchar const *") ByteBuffer name) {
+    public static @NativeType("GLint") int glGetUniformLocation(@NativeType("GLuint") int program, @NativeType("GLchar const *") ByteBuffer name) {
         return GL20C.glGetUniformLocation(program, name);
     }
 
     /** {@code GLint glGetUniformLocation(GLuint program, GLchar const * name)} */
-    @NativeType("GLint")
-    public static int glGetUniformLocation(@NativeType("GLuint") int program, @NativeType("GLchar const *") CharSequence name) {
+    public static @NativeType("GLint") int glGetUniformLocation(@NativeType("GLuint") int program, @NativeType("GLchar const *") CharSequence name) {
         return GL20C.glGetUniformLocation(program, name);
     }
 
@@ -554,19 +541,17 @@ public class GL20 extends GL15 {
     }
 
     /** {@code void glGetActiveUniform(GLuint program, GLuint index, GLsizei maxLength, GLsizei * length, GLint * size, GLenum * type, GLchar * name)} */
-    public static void glGetActiveUniform(@NativeType("GLuint") int program, @NativeType("GLuint") int index, @NativeType("GLsizei *") @Nullable IntBuffer length, @NativeType("GLint *") IntBuffer size, @NativeType("GLenum *") IntBuffer type, @NativeType("GLchar *") ByteBuffer name) {
+    public static void glGetActiveUniform(@NativeType("GLuint") int program, @NativeType("GLuint") int index, @Nullable @NativeType("GLsizei *") IntBuffer length, @NativeType("GLint *") IntBuffer size, @NativeType("GLenum *") IntBuffer type, @NativeType("GLchar *") ByteBuffer name) {
         GL20C.glGetActiveUniform(program, index, length, size, type, name);
     }
 
     /** {@code void glGetActiveUniform(GLuint program, GLuint index, GLsizei maxLength, GLsizei * length, GLint * size, GLenum * type, GLchar * name)} */
-    @NativeType("void")
-    public static String glGetActiveUniform(@NativeType("GLuint") int program, @NativeType("GLuint") int index, @NativeType("GLsizei") int maxLength, @NativeType("GLint *") IntBuffer size, @NativeType("GLenum *") IntBuffer type) {
+    public static @NativeType("void") String glGetActiveUniform(@NativeType("GLuint") int program, @NativeType("GLuint") int index, @NativeType("GLsizei") int maxLength, @NativeType("GLint *") IntBuffer size, @NativeType("GLenum *") IntBuffer type) {
         return GL20C.glGetActiveUniform(program, index, maxLength, size, type);
     }
 
     /** {@code void glGetActiveUniform(GLuint program, GLuint index, GLsizei maxLength, GLsizei * length, GLint * size, GLenum * type, GLchar * name)} */
-    @NativeType("void")
-    public static String glGetActiveUniform(@NativeType("GLuint") int program, @NativeType("GLuint") int index, @NativeType("GLint *") IntBuffer size, @NativeType("GLenum *") IntBuffer type) {
+    public static @NativeType("void") String glGetActiveUniform(@NativeType("GLuint") int program, @NativeType("GLuint") int index, @NativeType("GLint *") IntBuffer size, @NativeType("GLenum *") IntBuffer type) {
         return glGetActiveUniform(program, index, glGetProgrami(program, GL_ACTIVE_UNIFORM_MAX_LENGTH), size, type);
     }
 
@@ -583,8 +568,7 @@ public class GL20 extends GL15 {
     }
 
     /** {@code void glGetUniformfv(GLuint program, GLint location, GLfloat * params)} */
-    @NativeType("void")
-    public static float glGetUniformf(@NativeType("GLuint") int program, @NativeType("GLint") int location) {
+    public static @NativeType("void") float glGetUniformf(@NativeType("GLuint") int program, @NativeType("GLint") int location) {
         return GL20C.glGetUniformf(program, location);
     }
 
@@ -601,8 +585,7 @@ public class GL20 extends GL15 {
     }
 
     /** {@code void glGetUniformiv(GLuint program, GLint location, GLint * params)} */
-    @NativeType("void")
-    public static int glGetUniformi(@NativeType("GLuint") int program, @NativeType("GLint") int location) {
+    public static @NativeType("void") int glGetUniformi(@NativeType("GLuint") int program, @NativeType("GLint") int location) {
         return GL20C.glGetUniformi(program, location);
     }
 
@@ -614,19 +597,17 @@ public class GL20 extends GL15 {
     }
 
     /** {@code void glGetShaderSource(GLuint shader, GLsizei maxLength, GLsizei * length, GLchar * source)} */
-    public static void glGetShaderSource(@NativeType("GLuint") int shader, @NativeType("GLsizei *") @Nullable IntBuffer length, @NativeType("GLchar *") ByteBuffer source) {
+    public static void glGetShaderSource(@NativeType("GLuint") int shader, @Nullable @NativeType("GLsizei *") IntBuffer length, @NativeType("GLchar *") ByteBuffer source) {
         GL20C.glGetShaderSource(shader, length, source);
     }
 
     /** {@code void glGetShaderSource(GLuint shader, GLsizei maxLength, GLsizei * length, GLchar * source)} */
-    @NativeType("void")
-    public static String glGetShaderSource(@NativeType("GLuint") int shader, @NativeType("GLsizei") int maxLength) {
+    public static @NativeType("void") String glGetShaderSource(@NativeType("GLuint") int shader, @NativeType("GLsizei") int maxLength) {
         return GL20C.glGetShaderSource(shader, maxLength);
     }
 
     /** {@code void glGetShaderSource(GLuint shader, GLsizei maxLength, GLsizei * length, GLchar * source)} */
-    @NativeType("void")
-    public static String glGetShaderSource(@NativeType("GLuint") int shader) {
+    public static @NativeType("void") String glGetShaderSource(@NativeType("GLuint") int shader) {
         return glGetShaderSource(shader, glGetShaderi(shader, GL_SHADER_SOURCE_LENGTH));
     }
 
@@ -1068,19 +1049,17 @@ public class GL20 extends GL15 {
     }
 
     /** {@code void glGetActiveAttrib(GLuint program, GLuint index, GLsizei maxLength, GLsizei * length, GLint * size, GLenum * type, GLchar * name)} */
-    public static void glGetActiveAttrib(@NativeType("GLuint") int program, @NativeType("GLuint") int index, @NativeType("GLsizei *") @Nullable IntBuffer length, @NativeType("GLint *") IntBuffer size, @NativeType("GLenum *") IntBuffer type, @NativeType("GLchar *") ByteBuffer name) {
+    public static void glGetActiveAttrib(@NativeType("GLuint") int program, @NativeType("GLuint") int index, @Nullable @NativeType("GLsizei *") IntBuffer length, @NativeType("GLint *") IntBuffer size, @NativeType("GLenum *") IntBuffer type, @NativeType("GLchar *") ByteBuffer name) {
         GL20C.glGetActiveAttrib(program, index, length, size, type, name);
     }
 
     /** {@code void glGetActiveAttrib(GLuint program, GLuint index, GLsizei maxLength, GLsizei * length, GLint * size, GLenum * type, GLchar * name)} */
-    @NativeType("void")
-    public static String glGetActiveAttrib(@NativeType("GLuint") int program, @NativeType("GLuint") int index, @NativeType("GLsizei") int maxLength, @NativeType("GLint *") IntBuffer size, @NativeType("GLenum *") IntBuffer type) {
+    public static @NativeType("void") String glGetActiveAttrib(@NativeType("GLuint") int program, @NativeType("GLuint") int index, @NativeType("GLsizei") int maxLength, @NativeType("GLint *") IntBuffer size, @NativeType("GLenum *") IntBuffer type) {
         return GL20C.glGetActiveAttrib(program, index, maxLength, size, type);
     }
 
     /** {@code void glGetActiveAttrib(GLuint program, GLuint index, GLsizei maxLength, GLsizei * length, GLint * size, GLenum * type, GLchar * name)} */
-    @NativeType("void")
-    public static String glGetActiveAttrib(@NativeType("GLuint") int program, @NativeType("GLuint") int index, @NativeType("GLint *") IntBuffer size, @NativeType("GLenum *") IntBuffer type) {
+    public static @NativeType("void") String glGetActiveAttrib(@NativeType("GLuint") int program, @NativeType("GLuint") int index, @NativeType("GLint *") IntBuffer size, @NativeType("GLenum *") IntBuffer type) {
         return glGetActiveAttrib(program, index, glGetProgrami(program, GL_ACTIVE_ATTRIBUTE_MAX_LENGTH), size, type);
     }
 
@@ -1092,14 +1071,12 @@ public class GL20 extends GL15 {
     }
 
     /** {@code GLint glGetAttribLocation(GLuint program, GLchar const * name)} */
-    @NativeType("GLint")
-    public static int glGetAttribLocation(@NativeType("GLuint") int program, @NativeType("GLchar const *") ByteBuffer name) {
+    public static @NativeType("GLint") int glGetAttribLocation(@NativeType("GLuint") int program, @NativeType("GLchar const *") ByteBuffer name) {
         return GL20C.glGetAttribLocation(program, name);
     }
 
     /** {@code GLint glGetAttribLocation(GLuint program, GLchar const * name)} */
-    @NativeType("GLint")
-    public static int glGetAttribLocation(@NativeType("GLuint") int program, @NativeType("GLchar const *") CharSequence name) {
+    public static @NativeType("GLint") int glGetAttribLocation(@NativeType("GLuint") int program, @NativeType("GLchar const *") CharSequence name) {
         return GL20C.glGetAttribLocation(program, name);
     }
 
@@ -1116,8 +1093,7 @@ public class GL20 extends GL15 {
     }
 
     /** {@code void glGetVertexAttribiv(GLuint index, GLenum pname, GLint * params)} */
-    @NativeType("void")
-    public static int glGetVertexAttribi(@NativeType("GLuint") int index, @NativeType("GLenum") int pname) {
+    public static @NativeType("void") int glGetVertexAttribi(@NativeType("GLuint") int index, @NativeType("GLenum") int pname) {
         return GL20C.glGetVertexAttribi(index, pname);
     }
 
@@ -1158,8 +1134,7 @@ public class GL20 extends GL15 {
     }
 
     /** {@code void glGetVertexAttribPointerv(GLuint index, GLenum pname, void ** pointer)} */
-    @NativeType("void")
-    public static long glGetVertexAttribPointer(@NativeType("GLuint") int index, @NativeType("GLenum") int pname) {
+    public static @NativeType("void") long glGetVertexAttribPointer(@NativeType("GLuint") int index, @NativeType("GLenum") int pname) {
         return GL20C.glGetVertexAttribPointer(index, pname);
     }
 
@@ -1206,231 +1181,6 @@ public class GL20 extends GL15 {
     /** {@code void glStencilMaskSeparate(GLenum face, GLuint mask)} */
     public static void glStencilMaskSeparate(@NativeType("GLenum") int face, @NativeType("GLuint") int mask) {
         GL20C.glStencilMaskSeparate(face, mask);
-    }
-
-    /** {@code void glShaderSource(GLuint shader, GLsizei count, GLchar const * const * strings, GLint const * length)} */
-    public static void glShaderSource(@NativeType("GLuint") int shader, @NativeType("GLchar const * const *") PointerBuffer strings, @NativeType("GLint const *") int @Nullable [] length) {
-        GL20C.glShaderSource(shader, strings, length);
-    }
-
-    /** {@code void glUniform1fv(GLint location, GLsizei count, GLfloat const * value)} */
-    public static void glUniform1fv(@NativeType("GLint") int location, @NativeType("GLfloat const *") float[] value) {
-        GL20C.glUniform1fv(location, value);
-    }
-
-    /** {@code void glUniform2fv(GLint location, GLsizei count, GLfloat const * value)} */
-    public static void glUniform2fv(@NativeType("GLint") int location, @NativeType("GLfloat const *") float[] value) {
-        GL20C.glUniform2fv(location, value);
-    }
-
-    /** {@code void glUniform3fv(GLint location, GLsizei count, GLfloat const * value)} */
-    public static void glUniform3fv(@NativeType("GLint") int location, @NativeType("GLfloat const *") float[] value) {
-        GL20C.glUniform3fv(location, value);
-    }
-
-    /** {@code void glUniform4fv(GLint location, GLsizei count, GLfloat const * value)} */
-    public static void glUniform4fv(@NativeType("GLint") int location, @NativeType("GLfloat const *") float[] value) {
-        GL20C.glUniform4fv(location, value);
-    }
-
-    /** {@code void glUniform1iv(GLint location, GLsizei count, GLint const * value)} */
-    public static void glUniform1iv(@NativeType("GLint") int location, @NativeType("GLint const *") int[] value) {
-        GL20C.glUniform1iv(location, value);
-    }
-
-    /** {@code void glUniform2iv(GLint location, GLsizei count, GLint const * value)} */
-    public static void glUniform2iv(@NativeType("GLint") int location, @NativeType("GLint const *") int[] value) {
-        GL20C.glUniform2iv(location, value);
-    }
-
-    /** {@code void glUniform3iv(GLint location, GLsizei count, GLint const * value)} */
-    public static void glUniform3iv(@NativeType("GLint") int location, @NativeType("GLint const *") int[] value) {
-        GL20C.glUniform3iv(location, value);
-    }
-
-    /** {@code void glUniform4iv(GLint location, GLsizei count, GLint const * value)} */
-    public static void glUniform4iv(@NativeType("GLint") int location, @NativeType("GLint const *") int[] value) {
-        GL20C.glUniform4iv(location, value);
-    }
-
-    /** {@code void glUniformMatrix2fv(GLint location, GLsizei count, GLboolean transpose, GLfloat const * value)} */
-    public static void glUniformMatrix2fv(@NativeType("GLint") int location, @NativeType("GLboolean") boolean transpose, @NativeType("GLfloat const *") float[] value) {
-        GL20C.glUniformMatrix2fv(location, transpose, value);
-    }
-
-    /** {@code void glUniformMatrix3fv(GLint location, GLsizei count, GLboolean transpose, GLfloat const * value)} */
-    public static void glUniformMatrix3fv(@NativeType("GLint") int location, @NativeType("GLboolean") boolean transpose, @NativeType("GLfloat const *") float[] value) {
-        GL20C.glUniformMatrix3fv(location, transpose, value);
-    }
-
-    /** {@code void glUniformMatrix4fv(GLint location, GLsizei count, GLboolean transpose, GLfloat const * value)} */
-    public static void glUniformMatrix4fv(@NativeType("GLint") int location, @NativeType("GLboolean") boolean transpose, @NativeType("GLfloat const *") float[] value) {
-        GL20C.glUniformMatrix4fv(location, transpose, value);
-    }
-
-    /** {@code void glGetShaderiv(GLuint shader, GLenum pname, GLint * params)} */
-    public static void glGetShaderiv(@NativeType("GLuint") int shader, @NativeType("GLenum") int pname, @NativeType("GLint *") int[] params) {
-        GL20C.glGetShaderiv(shader, pname, params);
-    }
-
-    /** {@code void glGetProgramiv(GLuint program, GLenum pname, GLint * params)} */
-    public static void glGetProgramiv(@NativeType("GLuint") int program, @NativeType("GLenum") int pname, @NativeType("GLint *") int[] params) {
-        GL20C.glGetProgramiv(program, pname, params);
-    }
-
-    /** {@code void glGetShaderInfoLog(GLuint shader, GLsizei maxLength, GLsizei * length, GLchar * infoLog)} */
-    public static void glGetShaderInfoLog(@NativeType("GLuint") int shader, @NativeType("GLsizei *") int @Nullable [] length, @NativeType("GLchar *") ByteBuffer infoLog) {
-        GL20C.glGetShaderInfoLog(shader, length, infoLog);
-    }
-
-    /** {@code void glGetProgramInfoLog(GLuint program, GLsizei maxLength, GLsizei * length, GLchar * infoLog)} */
-    public static void glGetProgramInfoLog(@NativeType("GLuint") int program, @NativeType("GLsizei *") int @Nullable [] length, @NativeType("GLchar *") ByteBuffer infoLog) {
-        GL20C.glGetProgramInfoLog(program, length, infoLog);
-    }
-
-    /** {@code void glGetAttachedShaders(GLuint program, GLsizei maxCount, GLsizei * count, GLuint * shaders)} */
-    public static void glGetAttachedShaders(@NativeType("GLuint") int program, @NativeType("GLsizei *") int @Nullable [] count, @NativeType("GLuint *") int[] shaders) {
-        GL20C.glGetAttachedShaders(program, count, shaders);
-    }
-
-    /** {@code void glGetActiveUniform(GLuint program, GLuint index, GLsizei maxLength, GLsizei * length, GLint * size, GLenum * type, GLchar * name)} */
-    public static void glGetActiveUniform(@NativeType("GLuint") int program, @NativeType("GLuint") int index, @NativeType("GLsizei *") int @Nullable [] length, @NativeType("GLint *") int[] size, @NativeType("GLenum *") int[] type, @NativeType("GLchar *") ByteBuffer name) {
-        GL20C.glGetActiveUniform(program, index, length, size, type, name);
-    }
-
-    /** {@code void glGetUniformfv(GLuint program, GLint location, GLfloat * params)} */
-    public static void glGetUniformfv(@NativeType("GLuint") int program, @NativeType("GLint") int location, @NativeType("GLfloat *") float[] params) {
-        GL20C.glGetUniformfv(program, location, params);
-    }
-
-    /** {@code void glGetUniformiv(GLuint program, GLint location, GLint * params)} */
-    public static void glGetUniformiv(@NativeType("GLuint") int program, @NativeType("GLint") int location, @NativeType("GLint *") int[] params) {
-        GL20C.glGetUniformiv(program, location, params);
-    }
-
-    /** {@code void glGetShaderSource(GLuint shader, GLsizei maxLength, GLsizei * length, GLchar * source)} */
-    public static void glGetShaderSource(@NativeType("GLuint") int shader, @NativeType("GLsizei *") int @Nullable [] length, @NativeType("GLchar *") ByteBuffer source) {
-        GL20C.glGetShaderSource(shader, length, source);
-    }
-
-    /** {@code void glVertexAttrib1fv(GLuint index, GLfloat const * v)} */
-    public static void glVertexAttrib1fv(@NativeType("GLuint") int index, @NativeType("GLfloat const *") float[] v) {
-        GL20C.glVertexAttrib1fv(index, v);
-    }
-
-    /** {@code void glVertexAttrib1sv(GLuint index, GLshort const * v)} */
-    public static void glVertexAttrib1sv(@NativeType("GLuint") int index, @NativeType("GLshort const *") short[] v) {
-        GL20C.glVertexAttrib1sv(index, v);
-    }
-
-    /** {@code void glVertexAttrib1dv(GLuint index, GLdouble const * v)} */
-    public static void glVertexAttrib1dv(@NativeType("GLuint") int index, @NativeType("GLdouble const *") double[] v) {
-        GL20C.glVertexAttrib1dv(index, v);
-    }
-
-    /** {@code void glVertexAttrib2fv(GLuint index, GLfloat const * v)} */
-    public static void glVertexAttrib2fv(@NativeType("GLuint") int index, @NativeType("GLfloat const *") float[] v) {
-        GL20C.glVertexAttrib2fv(index, v);
-    }
-
-    /** {@code void glVertexAttrib2sv(GLuint index, GLshort const * v)} */
-    public static void glVertexAttrib2sv(@NativeType("GLuint") int index, @NativeType("GLshort const *") short[] v) {
-        GL20C.glVertexAttrib2sv(index, v);
-    }
-
-    /** {@code void glVertexAttrib2dv(GLuint index, GLdouble const * v)} */
-    public static void glVertexAttrib2dv(@NativeType("GLuint") int index, @NativeType("GLdouble const *") double[] v) {
-        GL20C.glVertexAttrib2dv(index, v);
-    }
-
-    /** {@code void glVertexAttrib3fv(GLuint index, GLfloat const * v)} */
-    public static void glVertexAttrib3fv(@NativeType("GLuint") int index, @NativeType("GLfloat const *") float[] v) {
-        GL20C.glVertexAttrib3fv(index, v);
-    }
-
-    /** {@code void glVertexAttrib3sv(GLuint index, GLshort const * v)} */
-    public static void glVertexAttrib3sv(@NativeType("GLuint") int index, @NativeType("GLshort const *") short[] v) {
-        GL20C.glVertexAttrib3sv(index, v);
-    }
-
-    /** {@code void glVertexAttrib3dv(GLuint index, GLdouble const * v)} */
-    public static void glVertexAttrib3dv(@NativeType("GLuint") int index, @NativeType("GLdouble const *") double[] v) {
-        GL20C.glVertexAttrib3dv(index, v);
-    }
-
-    /** {@code void glVertexAttrib4fv(GLuint index, GLfloat const * v)} */
-    public static void glVertexAttrib4fv(@NativeType("GLuint") int index, @NativeType("GLfloat const *") float[] v) {
-        GL20C.glVertexAttrib4fv(index, v);
-    }
-
-    /** {@code void glVertexAttrib4sv(GLuint index, GLshort const * v)} */
-    public static void glVertexAttrib4sv(@NativeType("GLuint") int index, @NativeType("GLshort const *") short[] v) {
-        GL20C.glVertexAttrib4sv(index, v);
-    }
-
-    /** {@code void glVertexAttrib4dv(GLuint index, GLdouble const * v)} */
-    public static void glVertexAttrib4dv(@NativeType("GLuint") int index, @NativeType("GLdouble const *") double[] v) {
-        GL20C.glVertexAttrib4dv(index, v);
-    }
-
-    /** {@code void glVertexAttrib4iv(GLuint index, GLint const * v)} */
-    public static void glVertexAttrib4iv(@NativeType("GLuint") int index, @NativeType("GLint const *") int[] v) {
-        GL20C.glVertexAttrib4iv(index, v);
-    }
-
-    /** {@code void glVertexAttrib4usv(GLuint index, GLushort const * v)} */
-    public static void glVertexAttrib4usv(@NativeType("GLuint") int index, @NativeType("GLushort const *") short[] v) {
-        GL20C.glVertexAttrib4usv(index, v);
-    }
-
-    /** {@code void glVertexAttrib4uiv(GLuint index, GLuint const * v)} */
-    public static void glVertexAttrib4uiv(@NativeType("GLuint") int index, @NativeType("GLuint const *") int[] v) {
-        GL20C.glVertexAttrib4uiv(index, v);
-    }
-
-    /** {@code void glVertexAttrib4Nsv(GLuint index, GLshort const * v)} */
-    public static void glVertexAttrib4Nsv(@NativeType("GLuint") int index, @NativeType("GLshort const *") short[] v) {
-        GL20C.glVertexAttrib4Nsv(index, v);
-    }
-
-    /** {@code void glVertexAttrib4Niv(GLuint index, GLint const * v)} */
-    public static void glVertexAttrib4Niv(@NativeType("GLuint") int index, @NativeType("GLint const *") int[] v) {
-        GL20C.glVertexAttrib4Niv(index, v);
-    }
-
-    /** {@code void glVertexAttrib4Nusv(GLuint index, GLushort const * v)} */
-    public static void glVertexAttrib4Nusv(@NativeType("GLuint") int index, @NativeType("GLushort const *") short[] v) {
-        GL20C.glVertexAttrib4Nusv(index, v);
-    }
-
-    /** {@code void glVertexAttrib4Nuiv(GLuint index, GLuint const * v)} */
-    public static void glVertexAttrib4Nuiv(@NativeType("GLuint") int index, @NativeType("GLuint const *") int[] v) {
-        GL20C.glVertexAttrib4Nuiv(index, v);
-    }
-
-    /** {@code void glGetActiveAttrib(GLuint program, GLuint index, GLsizei maxLength, GLsizei * length, GLint * size, GLenum * type, GLchar * name)} */
-    public static void glGetActiveAttrib(@NativeType("GLuint") int program, @NativeType("GLuint") int index, @NativeType("GLsizei *") int @Nullable [] length, @NativeType("GLint *") int[] size, @NativeType("GLenum *") int[] type, @NativeType("GLchar *") ByteBuffer name) {
-        GL20C.glGetActiveAttrib(program, index, length, size, type, name);
-    }
-
-    /** {@code void glGetVertexAttribiv(GLuint index, GLenum pname, GLint * params)} */
-    public static void glGetVertexAttribiv(@NativeType("GLuint") int index, @NativeType("GLenum") int pname, @NativeType("GLint *") int[] params) {
-        GL20C.glGetVertexAttribiv(index, pname, params);
-    }
-
-    /** {@code void glGetVertexAttribfv(GLuint index, GLenum pname, GLfloat * params)} */
-    public static void glGetVertexAttribfv(@NativeType("GLuint") int index, @NativeType("GLenum") int pname, @NativeType("GLfloat *") float[] params) {
-        GL20C.glGetVertexAttribfv(index, pname, params);
-    }
-
-    /** {@code void glGetVertexAttribdv(GLuint index, GLenum pname, GLdouble * params)} */
-    public static void glGetVertexAttribdv(@NativeType("GLuint") int index, @NativeType("GLenum") int pname, @NativeType("GLdouble *") double[] params) {
-        GL20C.glGetVertexAttribdv(index, pname, params);
-    }
-
-    /** {@code void glDrawBuffers(GLsizei n, GLenum const * bufs)} */
-    public static void glDrawBuffers(@NativeType("GLenum const *") int[] bufs) {
-        GL20C.glDrawBuffers(bufs);
     }
 
 }

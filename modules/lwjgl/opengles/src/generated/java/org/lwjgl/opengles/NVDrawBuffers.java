@@ -9,8 +9,6 @@ import java.nio.*;
 
 import org.lwjgl.system.*;
 
-import static org.lwjgl.system.Checks.*;
-import static org.lwjgl.system.JNI.*;
 import static org.lwjgl.system.MemoryStack.*;
 import static org.lwjgl.system.MemoryUtil.*;
 
@@ -71,22 +69,14 @@ public class NVDrawBuffers {
 
     /** {@code void glDrawBuffersNV(GLsizei n, GLenum const * bufs)} */
     public static void glDrawBuffersNV(@NativeType("GLenum const *") int buf) {
-        MemoryStack stack = stackGet(); int stackPointer = stack.getPointer();
+        var stack = stackGet();
+        var stackPointer = stack.getPointer();
         try {
-            IntBuffer bufs = stack.ints(buf);
+            var bufs = stack.ints(buf);
             nglDrawBuffersNV(1, memAddress(bufs));
         } finally {
             stack.setPointer(stackPointer);
         }
-    }
-
-    /** {@code void glDrawBuffersNV(GLsizei n, GLenum const * bufs)} */
-    public static void glDrawBuffersNV(@NativeType("GLenum const *") int[] bufs) {
-        long __functionAddress = GLES.getICD().glDrawBuffersNV;
-        if (CHECKS) {
-            check(__functionAddress);
-        }
-        callPV(bufs.length, bufs, __functionAddress);
     }
 
 }

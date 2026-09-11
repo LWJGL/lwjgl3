@@ -13,7 +13,6 @@ import org.lwjgl.*;
 import org.lwjgl.system.*;
 
 import static org.lwjgl.system.MemoryUtil.*;
-import static org.lwjgl.system.MemoryStack.*;
 
 /**
  * <pre>{@code
@@ -40,7 +39,7 @@ public class XrSessionCreateInfoOverlayEXTX extends Struct<XrSessionCreateInfoOv
         SESSIONLAYERSPLACEMENT;
 
     static {
-        Layout layout = __struct(
+        var layout = __struct(
             __member(4),
             __member(POINTER_SIZE),
             __member(8),
@@ -72,24 +71,21 @@ public class XrSessionCreateInfoOverlayEXTX extends Struct<XrSessionCreateInfoOv
      * <p>The created instance holds a strong reference to the container object.</p>
      */
     public XrSessionCreateInfoOverlayEXTX(ByteBuffer container) {
-        super(memAddress(container), __checkContainer(container, SIZEOF));
+        __checkContainer(container, SIZEOF);
+        super(memAddress(container), container);
     }
 
     @Override
     public int sizeof() { return SIZEOF; }
 
     /** @return the value of the {@code type} field. */
-    @NativeType("XrStructureType")
-    public int type() { return ntype(address()); }
+    public @NativeType("XrStructureType") int type() { return ntype(address()); }
     /** @return the value of the {@code next} field. */
-    @NativeType("void const *")
-    public long next() { return nnext(address()); }
+    public @NativeType("void const *") long next() { return nnext(address()); }
     /** @return the value of the {@code createFlags} field. */
-    @NativeType("XrOverlaySessionCreateFlagsEXTX")
-    public long createFlags() { return ncreateFlags(address()); }
+    public @NativeType("XrOverlaySessionCreateFlagsEXTX") long createFlags() { return ncreateFlags(address()); }
     /** @return the value of the {@code sessionLayersPlacement} field. */
-    @NativeType("uint32_t")
-    public int sessionLayersPlacement() { return nsessionLayersPlacement(address()); }
+    public @NativeType("uint32_t") int sessionLayersPlacement() { return nsessionLayersPlacement(address()); }
 
     /** Sets the specified value to the {@code type} field. */
     public XrSessionCreateInfoOverlayEXTX type(@NativeType("XrStructureType") int value) { ntype(address(), value); return this; }
@@ -113,7 +109,6 @@ public class XrSessionCreateInfoOverlayEXTX extends Struct<XrSessionCreateInfoOv
         next(next);
         createFlags(createFlags);
         sessionLayersPlacement(sessionLayersPlacement);
-
         return this;
     }
 
@@ -143,7 +138,7 @@ public class XrSessionCreateInfoOverlayEXTX extends Struct<XrSessionCreateInfoOv
 
     /** Returns a new {@code XrSessionCreateInfoOverlayEXTX} instance allocated with {@link BufferUtils}. */
     public static XrSessionCreateInfoOverlayEXTX create() {
-        ByteBuffer container = BufferUtils.createByteBuffer(SIZEOF);
+        var container = BufferUtils.createByteBuffer(SIZEOF);
         return new XrSessionCreateInfoOverlayEXTX(memAddress(container), container);
     }
 
@@ -181,7 +176,7 @@ public class XrSessionCreateInfoOverlayEXTX extends Struct<XrSessionCreateInfoOv
      * @param capacity the buffer capacity
      */
     public static XrSessionCreateInfoOverlayEXTX.Buffer create(int capacity) {
-        ByteBuffer container = __create(capacity, SIZEOF);
+        var container = __create(capacity, SIZEOF);
         return new Buffer(memAddress(container), container, -1, 0, capacity, capacity);
     }
 
@@ -240,13 +235,13 @@ public class XrSessionCreateInfoOverlayEXTX extends Struct<XrSessionCreateInfoOv
 
     // -----------------------------------
 
-    /** Unsafe version of {@link #type}. */
+    /** Unsafe version of {@link #type() type}. */
     public static int ntype(long struct) { return memGetInt(struct + XrSessionCreateInfoOverlayEXTX.TYPE); }
-    /** Unsafe version of {@link #next}. */
+    /** Unsafe version of {@link #next() next}. */
     public static long nnext(long struct) { return memGetAddress(struct + XrSessionCreateInfoOverlayEXTX.NEXT); }
-    /** Unsafe version of {@link #createFlags}. */
+    /** Unsafe version of {@link #createFlags() createFlags}. */
     public static long ncreateFlags(long struct) { return memGetLong(struct + XrSessionCreateInfoOverlayEXTX.CREATEFLAGS); }
-    /** Unsafe version of {@link #sessionLayersPlacement}. */
+    /** Unsafe version of {@link #sessionLayersPlacement() sessionLayersPlacement}. */
     public static int nsessionLayersPlacement(long struct) { return memGetInt(struct + XrSessionCreateInfoOverlayEXTX.SESSIONLAYERSPLACEMENT); }
 
     /** Unsafe version of {@link #type(int) type}. */
@@ -302,17 +297,13 @@ public class XrSessionCreateInfoOverlayEXTX extends Struct<XrSessionCreateInfoOv
         }
 
         /** @return the value of the {@code type} field. */
-        @NativeType("XrStructureType")
-        public int type() { return XrSessionCreateInfoOverlayEXTX.ntype(address()); }
+        public @NativeType("XrStructureType") int type() { return XrSessionCreateInfoOverlayEXTX.ntype(address()); }
         /** @return the value of the {@code next} field. */
-        @NativeType("void const *")
-        public long next() { return XrSessionCreateInfoOverlayEXTX.nnext(address()); }
+        public @NativeType("void const *") long next() { return XrSessionCreateInfoOverlayEXTX.nnext(address()); }
         /** @return the value of the {@code createFlags} field. */
-        @NativeType("XrOverlaySessionCreateFlagsEXTX")
-        public long createFlags() { return XrSessionCreateInfoOverlayEXTX.ncreateFlags(address()); }
+        public @NativeType("XrOverlaySessionCreateFlagsEXTX") long createFlags() { return XrSessionCreateInfoOverlayEXTX.ncreateFlags(address()); }
         /** @return the value of the {@code sessionLayersPlacement} field. */
-        @NativeType("uint32_t")
-        public int sessionLayersPlacement() { return XrSessionCreateInfoOverlayEXTX.nsessionLayersPlacement(address()); }
+        public @NativeType("uint32_t") int sessionLayersPlacement() { return XrSessionCreateInfoOverlayEXTX.nsessionLayersPlacement(address()); }
 
         /** Sets the specified value to the {@code type} field. */
         public XrSessionCreateInfoOverlayEXTX.Buffer type(@NativeType("XrStructureType") int value) { XrSessionCreateInfoOverlayEXTX.ntype(address(), value); return this; }

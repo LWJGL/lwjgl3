@@ -5,15 +5,26 @@
  */
 package org.lwjgl.openxr;
 
+import java.lang.foreign.*;
 import java.nio.*;
 
 import org.lwjgl.system.*;
+import org.lwjgl.system.ffm.*;
 
 import static org.lwjgl.system.Checks.*;
-import static org.lwjgl.system.JNI.*;
 import static org.lwjgl.system.MemoryUtil.*;
+import static org.lwjgl.system.ffm.FFM.*;
 
 public class FBSpatialEntityQuery {
+
+    public static final Binding $ = ffmGenerate(Binding.class, XR.LIBRARY_CONFIG);
+
+    @FFMFunctionAddress
+    @FFMPrefix("xr")
+    public interface Binding {
+        int QuerySpacesFB(MemorySegment __functionAddress, @FFMPointer long session, @FFMPointer long info, @FFMPointer long requestId);
+        int RetrieveSpaceQueryResultsFB(MemorySegment __functionAddress, @FFMPointer long session, long requestId, @FFMPointer long results);
+    }
 
     public static final int XR_FB_spatial_entity_query_SPEC_VERSION = 1;
 
@@ -30,11 +41,6 @@ public class FBSpatialEntityQuery {
 
     public static final int XR_SPACE_QUERY_ACTION_LOAD_FB = 0;
 
-    public static final int
-        XR_SPACE_STORAGE_LOCATION_INVALID_FB = 0,
-        XR_SPACE_STORAGE_LOCATION_LOCAL_FB   = 1,
-        XR_SPACE_STORAGE_LOCATION_CLOUD_FB   = 2;
-
     protected FBSpatialEntityQuery() {
         throw new UnsupportedOperationException();
     }
@@ -43,16 +49,12 @@ public class FBSpatialEntityQuery {
 
     /** {@code XrResult xrQuerySpacesFB(XrSession session, XrSpaceQueryInfoBaseHeaderFB const * info, XrAsyncRequestIdFB * requestId)} */
     public static int nxrQuerySpacesFB(XrSession session, long info, long requestId) {
-        long __functionAddress = session.getCapabilities().xrQuerySpacesFB;
-        if (CHECKS) {
-            check(__functionAddress);
-        }
-        return callPPPI(session.address(), info, requestId, __functionAddress);
+        var __functionAddress = session.capabilities().xrQuerySpacesFB;
+        return $.QuerySpacesFB(__functionAddress, session.address(), info, requestId);
     }
 
     /** {@code XrResult xrQuerySpacesFB(XrSession session, XrSpaceQueryInfoBaseHeaderFB const * info, XrAsyncRequestIdFB * requestId)} */
-    @NativeType("XrResult")
-    public static int xrQuerySpacesFB(XrSession session, @NativeType("XrSpaceQueryInfoBaseHeaderFB const *") XrSpaceQueryInfoBaseHeaderFB info, @NativeType("XrAsyncRequestIdFB *") LongBuffer requestId) {
+    public static @NativeType("XrResult") int xrQuerySpacesFB(XrSession session, @NativeType("XrSpaceQueryInfoBaseHeaderFB const *") XrSpaceQueryInfoBaseHeaderFB info, @NativeType("XrAsyncRequestIdFB *") LongBuffer requestId) {
         if (CHECKS) {
             check(requestId, 1);
         }
@@ -63,16 +65,12 @@ public class FBSpatialEntityQuery {
 
     /** {@code XrResult xrRetrieveSpaceQueryResultsFB(XrSession session, XrAsyncRequestIdFB requestId, XrSpaceQueryResultsFB * results)} */
     public static int nxrRetrieveSpaceQueryResultsFB(XrSession session, long requestId, long results) {
-        long __functionAddress = session.getCapabilities().xrRetrieveSpaceQueryResultsFB;
-        if (CHECKS) {
-            check(__functionAddress);
-        }
-        return callPJPI(session.address(), requestId, results, __functionAddress);
+        var __functionAddress = session.capabilities().xrRetrieveSpaceQueryResultsFB;
+        return $.RetrieveSpaceQueryResultsFB(__functionAddress, session.address(), requestId, results);
     }
 
     /** {@code XrResult xrRetrieveSpaceQueryResultsFB(XrSession session, XrAsyncRequestIdFB requestId, XrSpaceQueryResultsFB * results)} */
-    @NativeType("XrResult")
-    public static int xrRetrieveSpaceQueryResultsFB(XrSession session, @NativeType("XrAsyncRequestIdFB") long requestId, @NativeType("XrSpaceQueryResultsFB *") XrSpaceQueryResultsFB results) {
+    public static @NativeType("XrResult") int xrRetrieveSpaceQueryResultsFB(XrSession session, @NativeType("XrAsyncRequestIdFB") long requestId, @NativeType("XrSpaceQueryResultsFB *") XrSpaceQueryResultsFB results) {
         return nxrRetrieveSpaceQueryResultsFB(session, requestId, results.address());
     }
 

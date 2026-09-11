@@ -13,7 +13,6 @@ import org.lwjgl.*;
 import org.lwjgl.system.*;
 
 import static org.lwjgl.system.MemoryUtil.*;
-import static org.lwjgl.system.MemoryStack.*;
 
 /**
  * <pre>{@code
@@ -38,7 +37,7 @@ public class VkPipelineRasterizationStateRasterizationOrderAMD extends Struct<Vk
         RASTERIZATIONORDER;
 
     static {
-        Layout layout = __struct(
+        var layout = __struct(
             __member(4),
             __member(POINTER_SIZE),
             __member(4)
@@ -68,21 +67,19 @@ public class VkPipelineRasterizationStateRasterizationOrderAMD extends Struct<Vk
      * <p>The created instance holds a strong reference to the container object.</p>
      */
     public VkPipelineRasterizationStateRasterizationOrderAMD(ByteBuffer container) {
-        super(memAddress(container), __checkContainer(container, SIZEOF));
+        __checkContainer(container, SIZEOF);
+        super(memAddress(container), container);
     }
 
     @Override
     public int sizeof() { return SIZEOF; }
 
     /** @return the value of the {@code sType} field. */
-    @NativeType("VkStructureType")
-    public int sType() { return nsType(address()); }
+    public @NativeType("VkStructureType") int sType() { return nsType(address()); }
     /** @return the value of the {@code pNext} field. */
-    @NativeType("void const *")
-    public long pNext() { return npNext(address()); }
+    public @NativeType("void const *") long pNext() { return npNext(address()); }
     /** @return the value of the {@code rasterizationOrder} field. */
-    @NativeType("VkRasterizationOrderAMD")
-    public int rasterizationOrder() { return nrasterizationOrder(address()); }
+    public @NativeType("VkRasterizationOrderAMD") int rasterizationOrder() { return nrasterizationOrder(address()); }
 
     /** Sets the specified value to the {@code sType} field. */
     public VkPipelineRasterizationStateRasterizationOrderAMD sType(@NativeType("VkStructureType") int value) { nsType(address(), value); return this; }
@@ -102,7 +99,6 @@ public class VkPipelineRasterizationStateRasterizationOrderAMD extends Struct<Vk
         sType(sType);
         pNext(pNext);
         rasterizationOrder(rasterizationOrder);
-
         return this;
     }
 
@@ -132,7 +128,7 @@ public class VkPipelineRasterizationStateRasterizationOrderAMD extends Struct<Vk
 
     /** Returns a new {@code VkPipelineRasterizationStateRasterizationOrderAMD} instance allocated with {@link BufferUtils}. */
     public static VkPipelineRasterizationStateRasterizationOrderAMD create() {
-        ByteBuffer container = BufferUtils.createByteBuffer(SIZEOF);
+        var container = BufferUtils.createByteBuffer(SIZEOF);
         return new VkPipelineRasterizationStateRasterizationOrderAMD(memAddress(container), container);
     }
 
@@ -170,7 +166,7 @@ public class VkPipelineRasterizationStateRasterizationOrderAMD extends Struct<Vk
      * @param capacity the buffer capacity
      */
     public static VkPipelineRasterizationStateRasterizationOrderAMD.Buffer create(int capacity) {
-        ByteBuffer container = __create(capacity, SIZEOF);
+        var container = __create(capacity, SIZEOF);
         return new Buffer(memAddress(container), container, -1, 0, capacity, capacity);
     }
 
@@ -229,11 +225,11 @@ public class VkPipelineRasterizationStateRasterizationOrderAMD extends Struct<Vk
 
     // -----------------------------------
 
-    /** Unsafe version of {@link #sType}. */
+    /** Unsafe version of {@link #sType() sType}. */
     public static int nsType(long struct) { return memGetInt(struct + VkPipelineRasterizationStateRasterizationOrderAMD.STYPE); }
-    /** Unsafe version of {@link #pNext}. */
+    /** Unsafe version of {@link #pNext() pNext}. */
     public static long npNext(long struct) { return memGetAddress(struct + VkPipelineRasterizationStateRasterizationOrderAMD.PNEXT); }
-    /** Unsafe version of {@link #rasterizationOrder}. */
+    /** Unsafe version of {@link #rasterizationOrder() rasterizationOrder}. */
     public static int nrasterizationOrder(long struct) { return memGetInt(struct + VkPipelineRasterizationStateRasterizationOrderAMD.RASTERIZATIONORDER); }
 
     /** Unsafe version of {@link #sType(int) sType}. */
@@ -287,14 +283,11 @@ public class VkPipelineRasterizationStateRasterizationOrderAMD extends Struct<Vk
         }
 
         /** @return the value of the {@code sType} field. */
-        @NativeType("VkStructureType")
-        public int sType() { return VkPipelineRasterizationStateRasterizationOrderAMD.nsType(address()); }
+        public @NativeType("VkStructureType") int sType() { return VkPipelineRasterizationStateRasterizationOrderAMD.nsType(address()); }
         /** @return the value of the {@code pNext} field. */
-        @NativeType("void const *")
-        public long pNext() { return VkPipelineRasterizationStateRasterizationOrderAMD.npNext(address()); }
+        public @NativeType("void const *") long pNext() { return VkPipelineRasterizationStateRasterizationOrderAMD.npNext(address()); }
         /** @return the value of the {@code rasterizationOrder} field. */
-        @NativeType("VkRasterizationOrderAMD")
-        public int rasterizationOrder() { return VkPipelineRasterizationStateRasterizationOrderAMD.nrasterizationOrder(address()); }
+        public @NativeType("VkRasterizationOrderAMD") int rasterizationOrder() { return VkPipelineRasterizationStateRasterizationOrderAMD.nrasterizationOrder(address()); }
 
         /** Sets the specified value to the {@code sType} field. */
         public VkPipelineRasterizationStateRasterizationOrderAMD.Buffer sType(@NativeType("VkStructureType") int value) { VkPipelineRasterizationStateRasterizationOrderAMD.nsType(address(), value); return this; }

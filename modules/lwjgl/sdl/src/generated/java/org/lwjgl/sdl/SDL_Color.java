@@ -13,7 +13,6 @@ import org.lwjgl.*;
 import org.lwjgl.system.*;
 
 import static org.lwjgl.system.MemoryUtil.*;
-import static org.lwjgl.system.MemoryStack.*;
 
 /**
  * <pre>{@code
@@ -40,7 +39,7 @@ public class SDL_Color extends Struct<SDL_Color> implements NativeResource {
         A;
 
     static {
-        Layout layout = __struct(
+        var layout = __struct(
             __member(1),
             __member(1),
             __member(1),
@@ -72,24 +71,21 @@ public class SDL_Color extends Struct<SDL_Color> implements NativeResource {
      * <p>The created instance holds a strong reference to the container object.</p>
      */
     public SDL_Color(ByteBuffer container) {
-        super(memAddress(container), __checkContainer(container, SIZEOF));
+        __checkContainer(container, SIZEOF);
+        super(memAddress(container), container);
     }
 
     @Override
     public int sizeof() { return SIZEOF; }
 
     /** @return the value of the {@code r} field. */
-    @NativeType("Uint8")
-    public byte r() { return nr(address()); }
+    public @NativeType("Uint8") byte r() { return nr(address()); }
     /** @return the value of the {@code g} field. */
-    @NativeType("Uint8")
-    public byte g() { return ng(address()); }
+    public @NativeType("Uint8") byte g() { return ng(address()); }
     /** @return the value of the {@code b} field. */
-    @NativeType("Uint8")
-    public byte b() { return nb(address()); }
+    public @NativeType("Uint8") byte b() { return nb(address()); }
     /** @return the value of the {@code a} field. */
-    @NativeType("Uint8")
-    public byte a() { return na(address()); }
+    public @NativeType("Uint8") byte a() { return na(address()); }
 
     /** Sets the specified value to the {@code r} field. */
     public SDL_Color r(@NativeType("Uint8") byte value) { nr(address(), value); return this; }
@@ -111,7 +107,6 @@ public class SDL_Color extends Struct<SDL_Color> implements NativeResource {
         g(g);
         b(b);
         a(a);
-
         return this;
     }
 
@@ -141,7 +136,7 @@ public class SDL_Color extends Struct<SDL_Color> implements NativeResource {
 
     /** Returns a new {@code SDL_Color} instance allocated with {@link BufferUtils}. */
     public static SDL_Color create() {
-        ByteBuffer container = BufferUtils.createByteBuffer(SIZEOF);
+        var container = BufferUtils.createByteBuffer(SIZEOF);
         return new SDL_Color(memAddress(container), container);
     }
 
@@ -179,7 +174,7 @@ public class SDL_Color extends Struct<SDL_Color> implements NativeResource {
      * @param capacity the buffer capacity
      */
     public static SDL_Color.Buffer create(int capacity) {
-        ByteBuffer container = __create(capacity, SIZEOF);
+        var container = __create(capacity, SIZEOF);
         return new Buffer(memAddress(container), container, -1, 0, capacity, capacity);
     }
 
@@ -238,13 +233,13 @@ public class SDL_Color extends Struct<SDL_Color> implements NativeResource {
 
     // -----------------------------------
 
-    /** Unsafe version of {@link #r}. */
+    /** Unsafe version of {@link #r() r}. */
     public static byte nr(long struct) { return memGetByte(struct + SDL_Color.R); }
-    /** Unsafe version of {@link #g}. */
+    /** Unsafe version of {@link #g() g}. */
     public static byte ng(long struct) { return memGetByte(struct + SDL_Color.G); }
-    /** Unsafe version of {@link #b}. */
+    /** Unsafe version of {@link #b() b}. */
     public static byte nb(long struct) { return memGetByte(struct + SDL_Color.B); }
-    /** Unsafe version of {@link #a}. */
+    /** Unsafe version of {@link #a() a}. */
     public static byte na(long struct) { return memGetByte(struct + SDL_Color.A); }
 
     /** Unsafe version of {@link #r(byte) r}. */
@@ -300,17 +295,13 @@ public class SDL_Color extends Struct<SDL_Color> implements NativeResource {
         }
 
         /** @return the value of the {@code r} field. */
-        @NativeType("Uint8")
-        public byte r() { return SDL_Color.nr(address()); }
+        public @NativeType("Uint8") byte r() { return SDL_Color.nr(address()); }
         /** @return the value of the {@code g} field. */
-        @NativeType("Uint8")
-        public byte g() { return SDL_Color.ng(address()); }
+        public @NativeType("Uint8") byte g() { return SDL_Color.ng(address()); }
         /** @return the value of the {@code b} field. */
-        @NativeType("Uint8")
-        public byte b() { return SDL_Color.nb(address()); }
+        public @NativeType("Uint8") byte b() { return SDL_Color.nb(address()); }
         /** @return the value of the {@code a} field. */
-        @NativeType("Uint8")
-        public byte a() { return SDL_Color.na(address()); }
+        public @NativeType("Uint8") byte a() { return SDL_Color.na(address()); }
 
         /** Sets the specified value to the {@code r} field. */
         public SDL_Color.Buffer r(@NativeType("Uint8") byte value) { SDL_Color.nr(address(), value); return this; }

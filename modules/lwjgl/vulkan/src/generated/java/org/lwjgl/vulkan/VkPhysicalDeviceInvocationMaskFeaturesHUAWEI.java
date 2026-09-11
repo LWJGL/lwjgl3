@@ -13,7 +13,6 @@ import org.lwjgl.*;
 import org.lwjgl.system.*;
 
 import static org.lwjgl.system.MemoryUtil.*;
-import static org.lwjgl.system.MemoryStack.*;
 
 /**
  * <pre>{@code
@@ -38,7 +37,7 @@ public class VkPhysicalDeviceInvocationMaskFeaturesHUAWEI extends Struct<VkPhysi
         INVOCATIONMASK;
 
     static {
-        Layout layout = __struct(
+        var layout = __struct(
             __member(4),
             __member(POINTER_SIZE),
             __member(4)
@@ -68,21 +67,19 @@ public class VkPhysicalDeviceInvocationMaskFeaturesHUAWEI extends Struct<VkPhysi
      * <p>The created instance holds a strong reference to the container object.</p>
      */
     public VkPhysicalDeviceInvocationMaskFeaturesHUAWEI(ByteBuffer container) {
-        super(memAddress(container), __checkContainer(container, SIZEOF));
+        __checkContainer(container, SIZEOF);
+        super(memAddress(container), container);
     }
 
     @Override
     public int sizeof() { return SIZEOF; }
 
     /** @return the value of the {@code sType} field. */
-    @NativeType("VkStructureType")
-    public int sType() { return nsType(address()); }
+    public @NativeType("VkStructureType") int sType() { return nsType(address()); }
     /** @return the value of the {@code pNext} field. */
-    @NativeType("void *")
-    public long pNext() { return npNext(address()); }
+    public @NativeType("void *") long pNext() { return npNext(address()); }
     /** @return the value of the {@code invocationMask} field. */
-    @NativeType("VkBool32")
-    public boolean invocationMask() { return ninvocationMask(address()) != 0; }
+    public @NativeType("VkBool32") boolean invocationMask() { return ninvocationMask(address()) != 0; }
 
     /** Sets the specified value to the {@code sType} field. */
     public VkPhysicalDeviceInvocationMaskFeaturesHUAWEI sType(@NativeType("VkStructureType") int value) { nsType(address(), value); return this; }
@@ -102,7 +99,6 @@ public class VkPhysicalDeviceInvocationMaskFeaturesHUAWEI extends Struct<VkPhysi
         sType(sType);
         pNext(pNext);
         invocationMask(invocationMask);
-
         return this;
     }
 
@@ -132,7 +128,7 @@ public class VkPhysicalDeviceInvocationMaskFeaturesHUAWEI extends Struct<VkPhysi
 
     /** Returns a new {@code VkPhysicalDeviceInvocationMaskFeaturesHUAWEI} instance allocated with {@link BufferUtils}. */
     public static VkPhysicalDeviceInvocationMaskFeaturesHUAWEI create() {
-        ByteBuffer container = BufferUtils.createByteBuffer(SIZEOF);
+        var container = BufferUtils.createByteBuffer(SIZEOF);
         return new VkPhysicalDeviceInvocationMaskFeaturesHUAWEI(memAddress(container), container);
     }
 
@@ -170,7 +166,7 @@ public class VkPhysicalDeviceInvocationMaskFeaturesHUAWEI extends Struct<VkPhysi
      * @param capacity the buffer capacity
      */
     public static VkPhysicalDeviceInvocationMaskFeaturesHUAWEI.Buffer create(int capacity) {
-        ByteBuffer container = __create(capacity, SIZEOF);
+        var container = __create(capacity, SIZEOF);
         return new Buffer(memAddress(container), container, -1, 0, capacity, capacity);
     }
 
@@ -229,11 +225,11 @@ public class VkPhysicalDeviceInvocationMaskFeaturesHUAWEI extends Struct<VkPhysi
 
     // -----------------------------------
 
-    /** Unsafe version of {@link #sType}. */
+    /** Unsafe version of {@link #sType() sType}. */
     public static int nsType(long struct) { return memGetInt(struct + VkPhysicalDeviceInvocationMaskFeaturesHUAWEI.STYPE); }
-    /** Unsafe version of {@link #pNext}. */
+    /** Unsafe version of {@link #pNext() pNext}. */
     public static long npNext(long struct) { return memGetAddress(struct + VkPhysicalDeviceInvocationMaskFeaturesHUAWEI.PNEXT); }
-    /** Unsafe version of {@link #invocationMask}. */
+    /** Unsafe version of {@link #invocationMask() invocationMask}. */
     public static int ninvocationMask(long struct) { return memGetInt(struct + VkPhysicalDeviceInvocationMaskFeaturesHUAWEI.INVOCATIONMASK); }
 
     /** Unsafe version of {@link #sType(int) sType}. */
@@ -287,14 +283,11 @@ public class VkPhysicalDeviceInvocationMaskFeaturesHUAWEI extends Struct<VkPhysi
         }
 
         /** @return the value of the {@code sType} field. */
-        @NativeType("VkStructureType")
-        public int sType() { return VkPhysicalDeviceInvocationMaskFeaturesHUAWEI.nsType(address()); }
+        public @NativeType("VkStructureType") int sType() { return VkPhysicalDeviceInvocationMaskFeaturesHUAWEI.nsType(address()); }
         /** @return the value of the {@code pNext} field. */
-        @NativeType("void *")
-        public long pNext() { return VkPhysicalDeviceInvocationMaskFeaturesHUAWEI.npNext(address()); }
+        public @NativeType("void *") long pNext() { return VkPhysicalDeviceInvocationMaskFeaturesHUAWEI.npNext(address()); }
         /** @return the value of the {@code invocationMask} field. */
-        @NativeType("VkBool32")
-        public boolean invocationMask() { return VkPhysicalDeviceInvocationMaskFeaturesHUAWEI.ninvocationMask(address()) != 0; }
+        public @NativeType("VkBool32") boolean invocationMask() { return VkPhysicalDeviceInvocationMaskFeaturesHUAWEI.ninvocationMask(address()) != 0; }
 
         /** Sets the specified value to the {@code sType} field. */
         public VkPhysicalDeviceInvocationMaskFeaturesHUAWEI.Buffer sType(@NativeType("VkStructureType") int value) { VkPhysicalDeviceInvocationMaskFeaturesHUAWEI.nsType(address(), value); return this; }

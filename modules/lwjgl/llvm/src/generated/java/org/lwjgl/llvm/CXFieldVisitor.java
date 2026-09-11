@@ -8,41 +8,31 @@ package org.lwjgl.llvm;
 import org.jspecify.annotations.*;
 
 import org.lwjgl.system.*;
+import org.lwjgl.system.ffm.*;
 
 import static org.lwjgl.system.MemoryUtil.*;
+import static org.lwjgl.system.ffm.FFM.*;
 
 /** Callback function: {@link #invoke (* anonymous)} */
-public abstract class CXFieldVisitor extends Callback implements CXFieldVisitorI {
+@FunctionalInterface
+@NativeType("enum CXVisitorResult (*) (CXCursor, CXClientData)")
+public interface CXFieldVisitor extends Callback {
 
-    /**
-     * Creates a {@code CXFieldVisitor} instance from the specified function pointer.
-     *
-     * @return the new {@code CXFieldVisitor}
-     */
-    public static CXFieldVisitor create(long functionPointer) { return create(Callback.get(functionPointer), functionPointer); }
+    UpcallBinder<CXFieldVisitor> $ = ffmUpcall(CXFieldVisitor.class, LLVMCore.LazyInit.BINDER_CONFIG);
+
+    @Override
+    default UpcallBinder<CXFieldVisitor> binder() { return $; }
+
+    /** Creates a {@code CXFieldVisitor} instance from the specified function pointer. */
+    static CXFieldVisitor create(long functionPointer) { return $.container(Upcalls.get(functionPointer), functionPointer); }
 
     /** Like {@link #create(long) create}, but returns {@code null} if {@code functionPointer} is {@code NULL}. */
-    public static @Nullable CXFieldVisitor createSafe(long functionPointer) { return functionPointer == NULL ? null : create(functionPointer); }
+    static @Nullable CXFieldVisitor createSafe(long functionPointer) { return functionPointer == NULL ? null : create(functionPointer); }
 
-    /** Creates a {@code CXFieldVisitor} instance that delegates to the specified {@code CXFieldVisitorI} instance. */
-    public static CXFieldVisitor create(CXFieldVisitorI instance) { return create(instance, instance.address()); }
+    /** Creates a {@code CXFieldVisitor} instance that delegates to the specified callback. */
+    static CXFieldVisitor create(CXFieldVisitor instance) { return $.container(instance, instance.address()); }
 
-    private static CXFieldVisitor create(CXFieldVisitorI instance, long functionPointer) {
-        return instance instanceof CXFieldVisitor
-            ? (CXFieldVisitor)instance
-            : new CXFieldVisitor(functionPointer) {
-                @Override public int invoke(CXCursor C, long client_data) {
-                    return instance.invoke(C, client_data);
-                }
-            };
-    }
-
-    protected CXFieldVisitor() {
-        super(DESCRIPTOR);
-    }
-
-    CXFieldVisitor(long functionPointer) {
-        super(functionPointer);
-    }
+    /** {@code enum CXVisitorResult (*) (CXCursor C, CXClientData client_data)} */
+    @FFMUnsigned @NativeType("enum CXVisitorResult") int invoke(@FFMByValue CXCursor C, @FFMPointer @NativeType("CXClientData") long client_data);
 
 }

@@ -14,7 +14,6 @@ import org.lwjgl.system.*;
 
 import static org.lwjgl.system.Checks.*;
 import static org.lwjgl.system.MemoryUtil.*;
-import static org.lwjgl.system.MemoryStack.*;
 
 /**
  * <pre>{@code
@@ -37,7 +36,7 @@ public class VkMutableDescriptorTypeListEXT extends Struct<VkMutableDescriptorTy
         PDESCRIPTORTYPES;
 
     static {
-        Layout layout = __struct(
+        var layout = __struct(
             __member(4),
             __member(POINTER_SIZE)
         );
@@ -65,18 +64,17 @@ public class VkMutableDescriptorTypeListEXT extends Struct<VkMutableDescriptorTy
      * <p>The created instance holds a strong reference to the container object.</p>
      */
     public VkMutableDescriptorTypeListEXT(ByteBuffer container) {
-        super(memAddress(container), __checkContainer(container, SIZEOF));
+        __checkContainer(container, SIZEOF);
+        super(memAddress(container), container);
     }
 
     @Override
     public int sizeof() { return SIZEOF; }
 
     /** @return the value of the {@code descriptorTypeCount} field. */
-    @NativeType("uint32_t")
-    public int descriptorTypeCount() { return ndescriptorTypeCount(address()); }
+    public @NativeType("uint32_t") int descriptorTypeCount() { return ndescriptorTypeCount(address()); }
     /** @return a {@link IntBuffer} view of the data pointed to by the {@code pDescriptorTypes} field. */
-    @NativeType("VkDescriptorType const *")
-    public @Nullable IntBuffer pDescriptorTypes() { return npDescriptorTypes(address()); }
+    public @Nullable @NativeType("VkDescriptorType const *") IntBuffer pDescriptorTypes() { return npDescriptorTypes(address()); }
 
     /** Sets the address of the specified {@link IntBuffer} to the {@code pDescriptorTypes} field. */
     public VkMutableDescriptorTypeListEXT pDescriptorTypes(@Nullable @NativeType("VkDescriptorType const *") IntBuffer value) { npDescriptorTypes(address(), value); return this; }
@@ -107,7 +105,7 @@ public class VkMutableDescriptorTypeListEXT extends Struct<VkMutableDescriptorTy
 
     /** Returns a new {@code VkMutableDescriptorTypeListEXT} instance allocated with {@link BufferUtils}. */
     public static VkMutableDescriptorTypeListEXT create() {
-        ByteBuffer container = BufferUtils.createByteBuffer(SIZEOF);
+        var container = BufferUtils.createByteBuffer(SIZEOF);
         return new VkMutableDescriptorTypeListEXT(memAddress(container), container);
     }
 
@@ -145,7 +143,7 @@ public class VkMutableDescriptorTypeListEXT extends Struct<VkMutableDescriptorTy
      * @param capacity the buffer capacity
      */
     public static VkMutableDescriptorTypeListEXT.Buffer create(int capacity) {
-        ByteBuffer container = __create(capacity, SIZEOF);
+        var container = __create(capacity, SIZEOF);
         return new Buffer(memAddress(container), container, -1, 0, capacity, capacity);
     }
 
@@ -204,7 +202,7 @@ public class VkMutableDescriptorTypeListEXT extends Struct<VkMutableDescriptorTy
 
     // -----------------------------------
 
-    /** Unsafe version of {@link #descriptorTypeCount}. */
+    /** Unsafe version of {@link #descriptorTypeCount() descriptorTypeCount}. */
     public static int ndescriptorTypeCount(long struct) { return memGetInt(struct + VkMutableDescriptorTypeListEXT.DESCRIPTORTYPECOUNT); }
     /** Unsafe version of {@link #pDescriptorTypes() pDescriptorTypes}. */
     public static @Nullable IntBuffer npDescriptorTypes(long struct) { return memIntBufferSafe(memGetAddress(struct + VkMutableDescriptorTypeListEXT.PDESCRIPTORTYPES), ndescriptorTypeCount(struct)); }
@@ -212,7 +210,10 @@ public class VkMutableDescriptorTypeListEXT extends Struct<VkMutableDescriptorTy
     /** Sets the specified value to the {@code descriptorTypeCount} field of the specified {@code struct}. */
     public static void ndescriptorTypeCount(long struct, int value) { memPutInt(struct + VkMutableDescriptorTypeListEXT.DESCRIPTORTYPECOUNT, value); }
     /** Unsafe version of {@link #pDescriptorTypes(IntBuffer) pDescriptorTypes}. */
-    public static void npDescriptorTypes(long struct, @Nullable IntBuffer value) { memPutAddress(struct + VkMutableDescriptorTypeListEXT.PDESCRIPTORTYPES, memAddressSafe(value)); ndescriptorTypeCount(struct, value == null ? 0 : value.remaining()); }
+    public static void npDescriptorTypes(long struct, @Nullable IntBuffer value) {
+        memPutAddress(struct + VkMutableDescriptorTypeListEXT.PDESCRIPTORTYPES, memAddressSafe(value));
+        ndescriptorTypeCount(struct, value == null ? 0 : value.remaining());
+    }
 
     /**
      * Validates pointer members that should not be {@code NULL}.
@@ -269,11 +270,9 @@ public class VkMutableDescriptorTypeListEXT extends Struct<VkMutableDescriptorTy
         }
 
         /** @return the value of the {@code descriptorTypeCount} field. */
-        @NativeType("uint32_t")
-        public int descriptorTypeCount() { return VkMutableDescriptorTypeListEXT.ndescriptorTypeCount(address()); }
+        public @NativeType("uint32_t") int descriptorTypeCount() { return VkMutableDescriptorTypeListEXT.ndescriptorTypeCount(address()); }
         /** @return a {@link IntBuffer} view of the data pointed to by the {@code pDescriptorTypes} field. */
-        @NativeType("VkDescriptorType const *")
-        public @Nullable IntBuffer pDescriptorTypes() { return VkMutableDescriptorTypeListEXT.npDescriptorTypes(address()); }
+        public @Nullable @NativeType("VkDescriptorType const *") IntBuffer pDescriptorTypes() { return VkMutableDescriptorTypeListEXT.npDescriptorTypes(address()); }
 
         /** Sets the address of the specified {@link IntBuffer} to the {@code pDescriptorTypes} field. */
         public VkMutableDescriptorTypeListEXT.Buffer pDescriptorTypes(@Nullable @NativeType("VkDescriptorType const *") IntBuffer value) { VkMutableDescriptorTypeListEXT.npDescriptorTypes(address(), value); return this; }

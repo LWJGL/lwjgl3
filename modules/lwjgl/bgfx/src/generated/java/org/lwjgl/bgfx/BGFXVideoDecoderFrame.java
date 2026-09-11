@@ -13,7 +13,6 @@ import org.lwjgl.*;
 import org.lwjgl.system.*;
 
 import static org.lwjgl.system.MemoryUtil.*;
-import static org.lwjgl.system.MemoryStack.*;
 
 /**
  * <pre><code>
@@ -45,7 +44,7 @@ public class BGFXVideoDecoderFrame extends Struct<BGFXVideoDecoderFrame> impleme
         FLAGS;
 
     static {
-        Layout layout = __struct(
+        var layout = __struct(
             __member(4),
             __member(POINTER_SIZE),
             __member(POINTER_SIZE),
@@ -81,30 +80,25 @@ public class BGFXVideoDecoderFrame extends Struct<BGFXVideoDecoderFrame> impleme
      * <p>The created instance holds a strong reference to the container object.</p>
      */
     public BGFXVideoDecoderFrame(ByteBuffer container) {
-        super(memAddress(container), __checkContainer(container, SIZEOF));
+        __checkContainer(container, SIZEOF);
+        super(memAddress(container), container);
     }
 
     @Override
     public int sizeof() { return SIZEOF; }
 
     /** @return the value of the {@code magic} field. */
-    @NativeType("uint32_t")
-    public int magic() { return nmagic(address()); }
+    public @NativeType("uint32_t") int magic() { return nmagic(address()); }
     /** @return a {@link ByteBuffer} view of the data pointed to by the {@code bitstream} field. */
-    @NativeType("uint8_t const *")
-    public @Nullable ByteBuffer bitstream(int capacity) { return nbitstream(address(), capacity); }
+    public @Nullable @NativeType("uint8_t const *") ByteBuffer bitstream(int capacity) { return nbitstream(address(), capacity); }
     /** @return a {@link BGFXVideoDecoderAU.Buffer} view of the struct array pointed to by the {@code aus} field. */
-    @NativeType("bgfx_video_decoder_au_t const *")
-    public BGFXVideoDecoderAU.@Nullable Buffer aus() { return naus(address()); }
+    public @NativeType("bgfx_video_decoder_au_t const *") BGFXVideoDecoderAU.@Nullable Buffer aus() { return naus(address()); }
     /** @return the value of the {@code numAus} field. */
-    @NativeType("uint32_t")
-    public int numAus() { return nnumAus(address()); }
+    public @NativeType("uint32_t") int numAus() { return nnumAus(address()); }
     /** @return the value of the {@code presentationTimeUs} field. */
-    @NativeType("int64_t")
-    public long presentationTimeUs() { return npresentationTimeUs(address()); }
+    public @NativeType("int64_t") long presentationTimeUs() { return npresentationTimeUs(address()); }
     /** @return the value of the {@code flags} field. */
-    @NativeType("uint8_t")
-    public byte flags() { return nflags(address()); }
+    public @NativeType("uint8_t") byte flags() { return nflags(address()); }
 
     /** Sets the specified value to the {@code magic} field. */
     public BGFXVideoDecoderFrame magic(@NativeType("uint32_t") int value) { nmagic(address(), value); return this; }
@@ -134,7 +128,6 @@ public class BGFXVideoDecoderFrame extends Struct<BGFXVideoDecoderFrame> impleme
         numAus(numAus);
         presentationTimeUs(presentationTimeUs);
         flags(flags);
-
         return this;
     }
 
@@ -164,7 +157,7 @@ public class BGFXVideoDecoderFrame extends Struct<BGFXVideoDecoderFrame> impleme
 
     /** Returns a new {@code BGFXVideoDecoderFrame} instance allocated with {@link BufferUtils}. */
     public static BGFXVideoDecoderFrame create() {
-        ByteBuffer container = BufferUtils.createByteBuffer(SIZEOF);
+        var container = BufferUtils.createByteBuffer(SIZEOF);
         return new BGFXVideoDecoderFrame(memAddress(container), container);
     }
 
@@ -202,7 +195,7 @@ public class BGFXVideoDecoderFrame extends Struct<BGFXVideoDecoderFrame> impleme
      * @param capacity the buffer capacity
      */
     public static BGFXVideoDecoderFrame.Buffer create(int capacity) {
-        ByteBuffer container = __create(capacity, SIZEOF);
+        var container = __create(capacity, SIZEOF);
         return new Buffer(memAddress(container), container, -1, 0, capacity, capacity);
     }
 
@@ -261,17 +254,17 @@ public class BGFXVideoDecoderFrame extends Struct<BGFXVideoDecoderFrame> impleme
 
     // -----------------------------------
 
-    /** Unsafe version of {@link #magic}. */
+    /** Unsafe version of {@link #magic() magic}. */
     public static int nmagic(long struct) { return memGetInt(struct + BGFXVideoDecoderFrame.MAGIC); }
     /** Unsafe version of {@link #bitstream(int) bitstream}. */
     public static @Nullable ByteBuffer nbitstream(long struct, int capacity) { return memByteBufferSafe(memGetAddress(struct + BGFXVideoDecoderFrame.BITSTREAM), capacity); }
-    /** Unsafe version of {@link #aus}. */
+    /** Unsafe version of {@link #aus() aus}. */
     public static BGFXVideoDecoderAU.@Nullable Buffer naus(long struct) { return BGFXVideoDecoderAU.createSafe(memGetAddress(struct + BGFXVideoDecoderFrame.AUS), nnumAus(struct)); }
-    /** Unsafe version of {@link #numAus}. */
+    /** Unsafe version of {@link #numAus() numAus}. */
     public static int nnumAus(long struct) { return memGetInt(struct + BGFXVideoDecoderFrame.NUMAUS); }
-    /** Unsafe version of {@link #presentationTimeUs}. */
+    /** Unsafe version of {@link #presentationTimeUs() presentationTimeUs}. */
     public static long npresentationTimeUs(long struct) { return memGetLong(struct + BGFXVideoDecoderFrame.PRESENTATIONTIMEUS); }
-    /** Unsafe version of {@link #flags}. */
+    /** Unsafe version of {@link #flags() flags}. */
     public static byte nflags(long struct) { return memGetByte(struct + BGFXVideoDecoderFrame.FLAGS); }
 
     /** Unsafe version of {@link #magic(int) magic}. */
@@ -279,7 +272,10 @@ public class BGFXVideoDecoderFrame extends Struct<BGFXVideoDecoderFrame> impleme
     /** Unsafe version of {@link #bitstream(ByteBuffer) bitstream}. */
     public static void nbitstream(long struct, @Nullable ByteBuffer value) { memPutAddress(struct + BGFXVideoDecoderFrame.BITSTREAM, memAddressSafe(value)); }
     /** Unsafe version of {@link #aus(BGFXVideoDecoderAU.Buffer) aus}. */
-    public static void naus(long struct, BGFXVideoDecoderAU.@Nullable Buffer value) { memPutAddress(struct + BGFXVideoDecoderFrame.AUS, memAddressSafe(value)); nnumAus(struct, value == null ? 0 : value.remaining()); }
+    public static void naus(long struct, BGFXVideoDecoderAU.@Nullable Buffer value) {
+        memPutAddress(struct + BGFXVideoDecoderFrame.AUS, memAddressSafe(value));
+        nnumAus(struct, value == null ? 0 : value.remaining());
+    }
     /** Sets the specified value to the {@code numAus} field of the specified {@code struct}. */
     public static void nnumAus(long struct, int value) { memPutInt(struct + BGFXVideoDecoderFrame.NUMAUS, value); }
     /** Unsafe version of {@link #presentationTimeUs(long) presentationTimeUs}. */
@@ -331,23 +327,17 @@ public class BGFXVideoDecoderFrame extends Struct<BGFXVideoDecoderFrame> impleme
         }
 
         /** @return the value of the {@code magic} field. */
-        @NativeType("uint32_t")
-        public int magic() { return BGFXVideoDecoderFrame.nmagic(address()); }
+        public @NativeType("uint32_t") int magic() { return BGFXVideoDecoderFrame.nmagic(address()); }
         /** @return a {@link ByteBuffer} view of the data pointed to by the {@code bitstream} field. */
-        @NativeType("uint8_t const *")
-        public @Nullable ByteBuffer bitstream(int capacity) { return BGFXVideoDecoderFrame.nbitstream(address(), capacity); }
+        public @Nullable @NativeType("uint8_t const *") ByteBuffer bitstream(int capacity) { return BGFXVideoDecoderFrame.nbitstream(address(), capacity); }
         /** @return a {@link BGFXVideoDecoderAU.Buffer} view of the struct array pointed to by the {@code aus} field. */
-        @NativeType("bgfx_video_decoder_au_t const *")
-        public BGFXVideoDecoderAU.@Nullable Buffer aus() { return BGFXVideoDecoderFrame.naus(address()); }
+        public @NativeType("bgfx_video_decoder_au_t const *") BGFXVideoDecoderAU.@Nullable Buffer aus() { return BGFXVideoDecoderFrame.naus(address()); }
         /** @return the value of the {@code numAus} field. */
-        @NativeType("uint32_t")
-        public int numAus() { return BGFXVideoDecoderFrame.nnumAus(address()); }
+        public @NativeType("uint32_t") int numAus() { return BGFXVideoDecoderFrame.nnumAus(address()); }
         /** @return the value of the {@code presentationTimeUs} field. */
-        @NativeType("int64_t")
-        public long presentationTimeUs() { return BGFXVideoDecoderFrame.npresentationTimeUs(address()); }
+        public @NativeType("int64_t") long presentationTimeUs() { return BGFXVideoDecoderFrame.npresentationTimeUs(address()); }
         /** @return the value of the {@code flags} field. */
-        @NativeType("uint8_t")
-        public byte flags() { return BGFXVideoDecoderFrame.nflags(address()); }
+        public @NativeType("uint8_t") byte flags() { return BGFXVideoDecoderFrame.nflags(address()); }
 
         /** Sets the specified value to the {@code magic} field. */
         public BGFXVideoDecoderFrame.Buffer magic(@NativeType("uint32_t") int value) { BGFXVideoDecoderFrame.nmagic(address(), value); return this; }

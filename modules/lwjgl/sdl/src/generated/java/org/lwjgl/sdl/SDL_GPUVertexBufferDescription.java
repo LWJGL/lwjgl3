@@ -13,7 +13,6 @@ import org.lwjgl.*;
 import org.lwjgl.system.*;
 
 import static org.lwjgl.system.MemoryUtil.*;
-import static org.lwjgl.system.MemoryStack.*;
 
 /**
  * <pre>{@code
@@ -40,7 +39,7 @@ public class SDL_GPUVertexBufferDescription extends Struct<SDL_GPUVertexBufferDe
         INSTANCE_STEP_RATE;
 
     static {
-        Layout layout = __struct(
+        var layout = __struct(
             __member(4),
             __member(4),
             __member(4),
@@ -72,24 +71,21 @@ public class SDL_GPUVertexBufferDescription extends Struct<SDL_GPUVertexBufferDe
      * <p>The created instance holds a strong reference to the container object.</p>
      */
     public SDL_GPUVertexBufferDescription(ByteBuffer container) {
-        super(memAddress(container), __checkContainer(container, SIZEOF));
+        __checkContainer(container, SIZEOF);
+        super(memAddress(container), container);
     }
 
     @Override
     public int sizeof() { return SIZEOF; }
 
     /** @return the value of the {@code slot} field. */
-    @NativeType("Uint32")
-    public int slot() { return nslot(address()); }
+    public @NativeType("Uint32") int slot() { return nslot(address()); }
     /** @return the value of the {@code pitch} field. */
-    @NativeType("Uint32")
-    public int pitch() { return npitch(address()); }
+    public @NativeType("Uint32") int pitch() { return npitch(address()); }
     /** @return the value of the {@code input_rate} field. */
-    @NativeType("SDL_GPUVertexInputRate")
-    public int input_rate() { return ninput_rate(address()); }
+    public @NativeType("SDL_GPUVertexInputRate") int input_rate() { return ninput_rate(address()); }
     /** @return the value of the {@code instance_step_rate} field. */
-    @NativeType("Uint32")
-    public int instance_step_rate() { return ninstance_step_rate(address()); }
+    public @NativeType("Uint32") int instance_step_rate() { return ninstance_step_rate(address()); }
 
     /** Sets the specified value to the {@code slot} field. */
     public SDL_GPUVertexBufferDescription slot(@NativeType("Uint32") int value) { nslot(address(), value); return this; }
@@ -111,7 +107,6 @@ public class SDL_GPUVertexBufferDescription extends Struct<SDL_GPUVertexBufferDe
         pitch(pitch);
         input_rate(input_rate);
         instance_step_rate(instance_step_rate);
-
         return this;
     }
 
@@ -141,7 +136,7 @@ public class SDL_GPUVertexBufferDescription extends Struct<SDL_GPUVertexBufferDe
 
     /** Returns a new {@code SDL_GPUVertexBufferDescription} instance allocated with {@link BufferUtils}. */
     public static SDL_GPUVertexBufferDescription create() {
-        ByteBuffer container = BufferUtils.createByteBuffer(SIZEOF);
+        var container = BufferUtils.createByteBuffer(SIZEOF);
         return new SDL_GPUVertexBufferDescription(memAddress(container), container);
     }
 
@@ -179,7 +174,7 @@ public class SDL_GPUVertexBufferDescription extends Struct<SDL_GPUVertexBufferDe
      * @param capacity the buffer capacity
      */
     public static SDL_GPUVertexBufferDescription.Buffer create(int capacity) {
-        ByteBuffer container = __create(capacity, SIZEOF);
+        var container = __create(capacity, SIZEOF);
         return new Buffer(memAddress(container), container, -1, 0, capacity, capacity);
     }
 
@@ -238,13 +233,13 @@ public class SDL_GPUVertexBufferDescription extends Struct<SDL_GPUVertexBufferDe
 
     // -----------------------------------
 
-    /** Unsafe version of {@link #slot}. */
+    /** Unsafe version of {@link #slot() slot}. */
     public static int nslot(long struct) { return memGetInt(struct + SDL_GPUVertexBufferDescription.SLOT); }
-    /** Unsafe version of {@link #pitch}. */
+    /** Unsafe version of {@link #pitch() pitch}. */
     public static int npitch(long struct) { return memGetInt(struct + SDL_GPUVertexBufferDescription.PITCH); }
-    /** Unsafe version of {@link #input_rate}. */
+    /** Unsafe version of {@link #input_rate() input_rate}. */
     public static int ninput_rate(long struct) { return memGetInt(struct + SDL_GPUVertexBufferDescription.INPUT_RATE); }
-    /** Unsafe version of {@link #instance_step_rate}. */
+    /** Unsafe version of {@link #instance_step_rate() instance_step_rate}. */
     public static int ninstance_step_rate(long struct) { return memGetInt(struct + SDL_GPUVertexBufferDescription.INSTANCE_STEP_RATE); }
 
     /** Unsafe version of {@link #slot(int) slot}. */
@@ -300,17 +295,13 @@ public class SDL_GPUVertexBufferDescription extends Struct<SDL_GPUVertexBufferDe
         }
 
         /** @return the value of the {@code slot} field. */
-        @NativeType("Uint32")
-        public int slot() { return SDL_GPUVertexBufferDescription.nslot(address()); }
+        public @NativeType("Uint32") int slot() { return SDL_GPUVertexBufferDescription.nslot(address()); }
         /** @return the value of the {@code pitch} field. */
-        @NativeType("Uint32")
-        public int pitch() { return SDL_GPUVertexBufferDescription.npitch(address()); }
+        public @NativeType("Uint32") int pitch() { return SDL_GPUVertexBufferDescription.npitch(address()); }
         /** @return the value of the {@code input_rate} field. */
-        @NativeType("SDL_GPUVertexInputRate")
-        public int input_rate() { return SDL_GPUVertexBufferDescription.ninput_rate(address()); }
+        public @NativeType("SDL_GPUVertexInputRate") int input_rate() { return SDL_GPUVertexBufferDescription.ninput_rate(address()); }
         /** @return the value of the {@code instance_step_rate} field. */
-        @NativeType("Uint32")
-        public int instance_step_rate() { return SDL_GPUVertexBufferDescription.ninstance_step_rate(address()); }
+        public @NativeType("Uint32") int instance_step_rate() { return SDL_GPUVertexBufferDescription.ninstance_step_rate(address()); }
 
         /** Sets the specified value to the {@code slot} field. */
         public SDL_GPUVertexBufferDescription.Buffer slot(@NativeType("Uint32") int value) { SDL_GPUVertexBufferDescription.nslot(address(), value); return this; }

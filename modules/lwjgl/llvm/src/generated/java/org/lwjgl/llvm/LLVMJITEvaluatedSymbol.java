@@ -13,7 +13,6 @@ import org.lwjgl.*;
 import org.lwjgl.system.*;
 
 import static org.lwjgl.system.MemoryUtil.*;
-import static org.lwjgl.system.MemoryStack.*;
 
 /**
  * <pre><code>
@@ -38,7 +37,7 @@ public class LLVMJITEvaluatedSymbol extends Struct<LLVMJITEvaluatedSymbol> imple
     static {
         LLVMJITSymbolFlags.createSafe(NULL);
 
-        Layout layout = __struct(
+        var layout = __struct(
             __member(8),
             __member(LLVMJITSymbolFlags.SIZEOF, LLVMJITSymbolFlags.ALIGNOF)
         );
@@ -66,15 +65,15 @@ public class LLVMJITEvaluatedSymbol extends Struct<LLVMJITEvaluatedSymbol> imple
      * <p>The created instance holds a strong reference to the container object.</p>
      */
     public LLVMJITEvaluatedSymbol(ByteBuffer container) {
-        super(memAddress(container), __checkContainer(container, SIZEOF));
+        __checkContainer(container, SIZEOF);
+        super(memAddress(container), container);
     }
 
     @Override
     public int sizeof() { return SIZEOF; }
 
     /** @return the value of the {@code Address} field. */
-    @NativeType("LLVMOrcExecutorAddress")
-    public long Address() { return nAddress(address()); }
+    public @NativeType("LLVMOrcExecutorAddress") long Address() { return nAddress(address()); }
     /** @return a {@link LLVMJITSymbolFlags} view of the {@code Flags} field. */
     public LLVMJITSymbolFlags Flags() { return nFlags(address()); }
 
@@ -92,7 +91,6 @@ public class LLVMJITEvaluatedSymbol extends Struct<LLVMJITEvaluatedSymbol> imple
     ) {
         Address(Address);
         Flags(Flags);
-
         return this;
     }
 
@@ -122,7 +120,7 @@ public class LLVMJITEvaluatedSymbol extends Struct<LLVMJITEvaluatedSymbol> imple
 
     /** Returns a new {@code LLVMJITEvaluatedSymbol} instance allocated with {@link BufferUtils}. */
     public static LLVMJITEvaluatedSymbol create() {
-        ByteBuffer container = BufferUtils.createByteBuffer(SIZEOF);
+        var container = BufferUtils.createByteBuffer(SIZEOF);
         return new LLVMJITEvaluatedSymbol(memAddress(container), container);
     }
 
@@ -160,7 +158,7 @@ public class LLVMJITEvaluatedSymbol extends Struct<LLVMJITEvaluatedSymbol> imple
      * @param capacity the buffer capacity
      */
     public static LLVMJITEvaluatedSymbol.Buffer create(int capacity) {
-        ByteBuffer container = __create(capacity, SIZEOF);
+        var container = __create(capacity, SIZEOF);
         return new Buffer(memAddress(container), container, -1, 0, capacity, capacity);
     }
 
@@ -219,9 +217,9 @@ public class LLVMJITEvaluatedSymbol extends Struct<LLVMJITEvaluatedSymbol> imple
 
     // -----------------------------------
 
-    /** Unsafe version of {@link #Address}. */
+    /** Unsafe version of {@link #Address() Address}. */
     public static long nAddress(long struct) { return memGetLong(struct + LLVMJITEvaluatedSymbol.ADDRESS); }
-    /** Unsafe version of {@link #Flags}. */
+    /** Unsafe version of {@link #Flags() Flags}. */
     public static LLVMJITSymbolFlags nFlags(long struct) { return LLVMJITSymbolFlags.create(struct + LLVMJITEvaluatedSymbol.FLAGS); }
 
     /** Unsafe version of {@link #Address(long) Address}. */
@@ -273,8 +271,7 @@ public class LLVMJITEvaluatedSymbol extends Struct<LLVMJITEvaluatedSymbol> imple
         }
 
         /** @return the value of the {@code Address} field. */
-        @NativeType("LLVMOrcExecutorAddress")
-        public long Address() { return LLVMJITEvaluatedSymbol.nAddress(address()); }
+        public @NativeType("LLVMOrcExecutorAddress") long Address() { return LLVMJITEvaluatedSymbol.nAddress(address()); }
         /** @return a {@link LLVMJITSymbolFlags} view of the {@code Flags} field. */
         public LLVMJITSymbolFlags Flags() { return LLVMJITEvaluatedSymbol.nFlags(address()); }
 

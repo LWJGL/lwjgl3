@@ -9,8 +9,6 @@ import java.nio.*;
 
 import org.lwjgl.system.*;
 
-import static org.lwjgl.system.Checks.*;
-import static org.lwjgl.system.JNI.*;
 import static org.lwjgl.system.MemoryUtil.*;
 
 public class NVBindlessTexture {
@@ -24,14 +22,12 @@ public class NVBindlessTexture {
     // --- [ glGetTextureHandleNV ] ---
 
     /** {@code GLuint64 glGetTextureHandleNV(GLuint texture)} */
-    @NativeType("GLuint64")
-    public static native long glGetTextureHandleNV(@NativeType("GLuint") int texture);
+    public static native @NativeType("GLuint64") long glGetTextureHandleNV(@NativeType("GLuint") int texture);
 
     // --- [ glGetTextureSamplerHandleNV ] ---
 
     /** {@code GLuint64 glGetTextureSamplerHandleNV(GLuint texture, GLuint sampler)} */
-    @NativeType("GLuint64")
-    public static native long glGetTextureSamplerHandleNV(@NativeType("GLuint") int texture, @NativeType("GLuint") int sampler);
+    public static native @NativeType("GLuint64") long glGetTextureSamplerHandleNV(@NativeType("GLuint") int texture, @NativeType("GLuint") int sampler);
 
     // --- [ glMakeTextureHandleResidentNV ] ---
 
@@ -46,8 +42,7 @@ public class NVBindlessTexture {
     // --- [ glGetImageHandleNV ] ---
 
     /** {@code GLuint64 glGetImageHandleNV(GLuint texture, GLint level, GLboolean layered, GLint layer, GLenum format)} */
-    @NativeType("GLuint64")
-    public static native long glGetImageHandleNV(@NativeType("GLuint") int texture, @NativeType("GLint") int level, @NativeType("GLboolean") boolean layered, @NativeType("GLint") int layer, @NativeType("GLenum") int format);
+    public static native @NativeType("GLuint64") long glGetImageHandleNV(@NativeType("GLuint") int texture, @NativeType("GLint") int level, @NativeType("GLboolean") boolean layered, @NativeType("GLint") int layer, @NativeType("GLenum") int format);
 
     // --- [ glMakeImageHandleResidentNV ] ---
 
@@ -92,31 +87,11 @@ public class NVBindlessTexture {
     // --- [ glIsTextureHandleResidentNV ] ---
 
     /** {@code GLboolean glIsTextureHandleResidentNV(GLuint64 handle)} */
-    @NativeType("GLboolean")
-    public static native boolean glIsTextureHandleResidentNV(@NativeType("GLuint64") long handle);
+    public static native @NativeType("GLboolean") boolean glIsTextureHandleResidentNV(@NativeType("GLuint64") long handle);
 
     // --- [ glIsImageHandleResidentNV ] ---
 
     /** {@code GLboolean glIsImageHandleResidentNV(GLuint64 handle)} */
-    @NativeType("GLboolean")
-    public static native boolean glIsImageHandleResidentNV(@NativeType("GLuint64") long handle);
-
-    /** {@code void glUniformHandleui64vNV(GLint location, GLsizei count, GLuint64 const * values)} */
-    public static void glUniformHandleui64vNV(@NativeType("GLint") int location, @NativeType("GLuint64 const *") long[] values) {
-        long __functionAddress = GL.getICD().glUniformHandleui64vNV;
-        if (CHECKS) {
-            check(__functionAddress);
-        }
-        callPV(location, values.length, values, __functionAddress);
-    }
-
-    /** {@code void glProgramUniformHandleui64vNV(GLuint program, GLint location, GLsizei count, GLuint64 const * values)} */
-    public static void glProgramUniformHandleui64vNV(@NativeType("GLuint") int program, @NativeType("GLint") int location, @NativeType("GLuint64 const *") long[] values) {
-        long __functionAddress = GL.getICD().glProgramUniformHandleui64vNV;
-        if (CHECKS) {
-            check(__functionAddress);
-        }
-        callPV(program, location, values.length, values, __functionAddress);
-    }
+    public static native @NativeType("GLboolean") boolean glIsImageHandleResidentNV(@NativeType("GLuint64") long handle);
 
 }

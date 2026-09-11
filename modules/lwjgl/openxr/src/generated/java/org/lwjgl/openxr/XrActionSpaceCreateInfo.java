@@ -14,7 +14,6 @@ import org.lwjgl.system.*;
 
 import static org.lwjgl.system.Checks.*;
 import static org.lwjgl.system.MemoryUtil.*;
-import static org.lwjgl.system.MemoryStack.*;
 
 /**
  * <pre><code>
@@ -45,7 +44,7 @@ public class XrActionSpaceCreateInfo extends Struct<XrActionSpaceCreateInfo> imp
     static {
         XrPosef.createSafe(NULL);
 
-        Layout layout = __struct(
+        var layout = __struct(
             __member(4),
             __member(POINTER_SIZE),
             __member(POINTER_SIZE),
@@ -79,24 +78,21 @@ public class XrActionSpaceCreateInfo extends Struct<XrActionSpaceCreateInfo> imp
      * <p>The created instance holds a strong reference to the container object.</p>
      */
     public XrActionSpaceCreateInfo(ByteBuffer container) {
-        super(memAddress(container), __checkContainer(container, SIZEOF));
+        __checkContainer(container, SIZEOF);
+        super(memAddress(container), container);
     }
 
     @Override
     public int sizeof() { return SIZEOF; }
 
     /** @return the value of the {@code type} field. */
-    @NativeType("XrStructureType")
-    public int type() { return ntype(address()); }
+    public @NativeType("XrStructureType") int type() { return ntype(address()); }
     /** @return the value of the {@code next} field. */
-    @NativeType("void const *")
-    public long next() { return nnext(address()); }
+    public @NativeType("void const *") long next() { return nnext(address()); }
     /** @return the value of the {@code action} field. */
-    @NativeType("XrAction")
-    public long action() { return naction(address()); }
+    public @NativeType("XrAction") long action() { return naction(address()); }
     /** @return the value of the {@code subactionPath} field. */
-    @NativeType("XrPath")
-    public long subactionPath() { return nsubactionPath(address()); }
+    public @NativeType("XrPath") long subactionPath() { return nsubactionPath(address()); }
     /** @return a {@link XrPosef} view of the {@code poseInActionSpace} field. */
     public XrPosef poseInActionSpace() { return nposeInActionSpace(address()); }
 
@@ -128,7 +124,6 @@ public class XrActionSpaceCreateInfo extends Struct<XrActionSpaceCreateInfo> imp
         action(action);
         subactionPath(subactionPath);
         poseInActionSpace(poseInActionSpace);
-
         return this;
     }
 
@@ -158,7 +153,7 @@ public class XrActionSpaceCreateInfo extends Struct<XrActionSpaceCreateInfo> imp
 
     /** Returns a new {@code XrActionSpaceCreateInfo} instance allocated with {@link BufferUtils}. */
     public static XrActionSpaceCreateInfo create() {
-        ByteBuffer container = BufferUtils.createByteBuffer(SIZEOF);
+        var container = BufferUtils.createByteBuffer(SIZEOF);
         return new XrActionSpaceCreateInfo(memAddress(container), container);
     }
 
@@ -196,7 +191,7 @@ public class XrActionSpaceCreateInfo extends Struct<XrActionSpaceCreateInfo> imp
      * @param capacity the buffer capacity
      */
     public static XrActionSpaceCreateInfo.Buffer create(int capacity) {
-        ByteBuffer container = __create(capacity, SIZEOF);
+        var container = __create(capacity, SIZEOF);
         return new Buffer(memAddress(container), container, -1, 0, capacity, capacity);
     }
 
@@ -255,15 +250,15 @@ public class XrActionSpaceCreateInfo extends Struct<XrActionSpaceCreateInfo> imp
 
     // -----------------------------------
 
-    /** Unsafe version of {@link #type}. */
+    /** Unsafe version of {@link #type() type}. */
     public static int ntype(long struct) { return memGetInt(struct + XrActionSpaceCreateInfo.TYPE); }
-    /** Unsafe version of {@link #next}. */
+    /** Unsafe version of {@link #next() next}. */
     public static long nnext(long struct) { return memGetAddress(struct + XrActionSpaceCreateInfo.NEXT); }
-    /** Unsafe version of {@link #action}. */
+    /** Unsafe version of {@link #action() action}. */
     public static long naction(long struct) { return memGetAddress(struct + XrActionSpaceCreateInfo.ACTION); }
-    /** Unsafe version of {@link #subactionPath}. */
+    /** Unsafe version of {@link #subactionPath() subactionPath}. */
     public static long nsubactionPath(long struct) { return memGetLong(struct + XrActionSpaceCreateInfo.SUBACTIONPATH); }
-    /** Unsafe version of {@link #poseInActionSpace}. */
+    /** Unsafe version of {@link #poseInActionSpace() poseInActionSpace}. */
     public static XrPosef nposeInActionSpace(long struct) { return XrPosef.create(struct + XrActionSpaceCreateInfo.POSEINACTIONSPACE); }
 
     /** Unsafe version of {@link #type(int) type}. */
@@ -330,17 +325,13 @@ public class XrActionSpaceCreateInfo extends Struct<XrActionSpaceCreateInfo> imp
         }
 
         /** @return the value of the {@code type} field. */
-        @NativeType("XrStructureType")
-        public int type() { return XrActionSpaceCreateInfo.ntype(address()); }
+        public @NativeType("XrStructureType") int type() { return XrActionSpaceCreateInfo.ntype(address()); }
         /** @return the value of the {@code next} field. */
-        @NativeType("void const *")
-        public long next() { return XrActionSpaceCreateInfo.nnext(address()); }
+        public @NativeType("void const *") long next() { return XrActionSpaceCreateInfo.nnext(address()); }
         /** @return the value of the {@code action} field. */
-        @NativeType("XrAction")
-        public long action() { return XrActionSpaceCreateInfo.naction(address()); }
+        public @NativeType("XrAction") long action() { return XrActionSpaceCreateInfo.naction(address()); }
         /** @return the value of the {@code subactionPath} field. */
-        @NativeType("XrPath")
-        public long subactionPath() { return XrActionSpaceCreateInfo.nsubactionPath(address()); }
+        public @NativeType("XrPath") long subactionPath() { return XrActionSpaceCreateInfo.nsubactionPath(address()); }
         /** @return a {@link XrPosef} view of the {@code poseInActionSpace} field. */
         public XrPosef poseInActionSpace() { return XrActionSpaceCreateInfo.nposeInActionSpace(address()); }
 

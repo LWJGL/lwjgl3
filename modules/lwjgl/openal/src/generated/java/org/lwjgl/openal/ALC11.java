@@ -7,16 +7,30 @@ package org.lwjgl.openal;
 
 import org.jspecify.annotations.*;
 
+import java.lang.foreign.*;
 import java.nio.*;
 
 import org.lwjgl.system.*;
+import org.lwjgl.system.ffm.*;
 
 import static org.lwjgl.system.Checks.*;
-import static org.lwjgl.system.JNI.*;
 import static org.lwjgl.system.MemoryStack.*;
 import static org.lwjgl.system.MemoryUtil.*;
+import static org.lwjgl.system.ffm.FFM.*;
 
 public class ALC11 extends ALC10 {
+
+    public static final Binding $ = ffmGenerate(Binding.class, ALC.LIBRARY_CONFIG);
+
+    @FFMFunctionAddress
+    @FFMPrefix("alc")
+    public interface Binding {
+        @FFMPointer long CaptureOpenDevice(MemorySegment __functionAddress, @FFMNullable @FFMPointer long deviceName, @FFMUnsigned int frequency, int format, int samples);
+        boolean CaptureCloseDevice(MemorySegment __functionAddress, @FFMPointer long device);
+        void CaptureStart(MemorySegment __functionAddress, @FFMPointer long device);
+        void CaptureStop(MemorySegment __functionAddress, @FFMPointer long device);
+        void CaptureSamples(MemorySegment __functionAddress, @FFMPointer long device, @FFMPointer long buffer, int samples);
+    }
 
     public static final int
         ALC_MONO_SOURCES   = 0x1010,
@@ -38,16 +52,12 @@ public class ALC11 extends ALC10 {
 
     /** {@code ALCdevice * alcCaptureOpenDevice(ALCchar const * deviceName, ALCuint frequency, ALCenum format, ALCsizei samples)} */
     public static long nalcCaptureOpenDevice(long deviceName, int frequency, int format, int samples) {
-		long __functionAddress = ALC.getICD().alcCaptureOpenDevice;
-        if (CHECKS) {
-            check(__functionAddress);
-        }
-        return invokePP(deviceName, frequency, format, samples, __functionAddress);
+        var __functionAddress = ALC.getICD().alcCaptureOpenDevice;
+        return $.CaptureOpenDevice(__functionAddress, deviceName, frequency, format, samples);
     }
 
     /** {@code ALCdevice * alcCaptureOpenDevice(ALCchar const * deviceName, ALCuint frequency, ALCenum format, ALCsizei samples)} */
-    @NativeType("ALCdevice *")
-    public static long alcCaptureOpenDevice(@NativeType("ALCchar const *") @Nullable ByteBuffer deviceName, @NativeType("ALCuint") int frequency, @NativeType("ALCenum") int format, @NativeType("ALCsizei") int samples) {
+    public static @NativeType("ALCdevice *") long alcCaptureOpenDevice(@Nullable @NativeType("ALCchar const *") ByteBuffer deviceName, @NativeType("ALCuint") int frequency, @NativeType("ALCenum") int format, @NativeType("ALCsizei") int samples) {
         if (CHECKS) {
             checkNT1Safe(deviceName);
         }
@@ -55,12 +65,12 @@ public class ALC11 extends ALC10 {
     }
 
     /** {@code ALCdevice * alcCaptureOpenDevice(ALCchar const * deviceName, ALCuint frequency, ALCenum format, ALCsizei samples)} */
-    @NativeType("ALCdevice *")
-    public static long alcCaptureOpenDevice(@NativeType("ALCchar const *") @Nullable CharSequence deviceName, @NativeType("ALCuint") int frequency, @NativeType("ALCenum") int format, @NativeType("ALCsizei") int samples) {
-        MemoryStack stack = stackGet(); int stackPointer = stack.getPointer();
+    public static @NativeType("ALCdevice *") long alcCaptureOpenDevice(@Nullable @NativeType("ALCchar const *") CharSequence deviceName, @NativeType("ALCuint") int frequency, @NativeType("ALCenum") int format, @NativeType("ALCsizei") int samples) {
+        var stack = stackGet();
+        var stackPointer = stack.getPointer();
         try {
             stack.nUTF8Safe(deviceName, true);
-            long deviceNameEncoded = deviceName == null ? NULL : stack.getPointerAddress();
+            var deviceNameEncoded = deviceName == null ? NULL : stack.getPointerAddress();
             return nalcCaptureOpenDevice(deviceNameEncoded, frequency, format, samples);
         } finally {
             stack.setPointer(stackPointer);
@@ -70,109 +80,53 @@ public class ALC11 extends ALC10 {
     // --- [ alcCaptureCloseDevice ] ---
 
     /** {@code ALCboolean alcCaptureCloseDevice(ALCdevice * device)} */
-    @NativeType("ALCboolean")
-    public static boolean alcCaptureCloseDevice(@NativeType("ALCdevice *") long device) {
-		long __functionAddress = ALC.getICD().alcCaptureCloseDevice;
-        if (CHECKS) {
-            check(__functionAddress);
-            check(device);
-        }
-        return invokePZ(device, __functionAddress);
+    public static @NativeType("ALCboolean") boolean alcCaptureCloseDevice(@NativeType("ALCdevice *") long device) {
+        var __functionAddress = ALC.getICD().alcCaptureCloseDevice;
+        return $.CaptureCloseDevice(__functionAddress, device);
     }
 
     // --- [ alcCaptureStart ] ---
 
     /** {@code ALCvoid alcCaptureStart(ALCdevice * device)} */
-    @NativeType("ALCvoid")
-    public static void alcCaptureStart(@NativeType("ALCdevice *") long device) {
-		long __functionAddress = ALC.getICD().alcCaptureStart;
-        if (CHECKS) {
-            check(__functionAddress);
-            check(device);
-        }
-        invokePV(device, __functionAddress);
+    public static @NativeType("ALCvoid") void alcCaptureStart(@NativeType("ALCdevice *") long device) {
+        var __functionAddress = ALC.getICD().alcCaptureStart;
+        $.CaptureStart(__functionAddress, device);
     }
 
     // --- [ alcCaptureStop ] ---
 
     /** {@code ALCvoid alcCaptureStop(ALCdevice * device)} */
-    @NativeType("ALCvoid")
-    public static void alcCaptureStop(@NativeType("ALCdevice *") long device) {
-		long __functionAddress = ALC.getICD().alcCaptureStop;
-        if (CHECKS) {
-            check(__functionAddress);
-            check(device);
-        }
-        invokePV(device, __functionAddress);
+    public static @NativeType("ALCvoid") void alcCaptureStop(@NativeType("ALCdevice *") long device) {
+        var __functionAddress = ALC.getICD().alcCaptureStop;
+        $.CaptureStop(__functionAddress, device);
     }
 
     // --- [ alcCaptureSamples ] ---
 
     /** {@code ALCvoid alcCaptureSamples(ALCdevice * device, ALCvoid * buffer, ALCsizei samples)} */
     public static void nalcCaptureSamples(long device, long buffer, int samples) {
-		long __functionAddress = ALC.getICD().alcCaptureSamples;
-        if (CHECKS) {
-            check(__functionAddress);
-            check(device);
-        }
-        invokePPV(device, buffer, samples, __functionAddress);
+        var __functionAddress = ALC.getICD().alcCaptureSamples;
+        $.CaptureSamples(__functionAddress, device, buffer, samples);
     }
 
     /** {@code ALCvoid alcCaptureSamples(ALCdevice * device, ALCvoid * buffer, ALCsizei samples)} */
-    @NativeType("ALCvoid")
-    public static void alcCaptureSamples(@NativeType("ALCdevice *") long device, @NativeType("ALCvoid *") ByteBuffer buffer, @NativeType("ALCsizei") int samples) {
+    public static @NativeType("ALCvoid") void alcCaptureSamples(@NativeType("ALCdevice *") long device, @NativeType("ALCvoid *") ByteBuffer buffer, @NativeType("ALCsizei") int samples) {
         nalcCaptureSamples(device, memAddress(buffer), samples);
     }
 
     /** {@code ALCvoid alcCaptureSamples(ALCdevice * device, ALCvoid * buffer, ALCsizei samples)} */
-    @NativeType("ALCvoid")
-    public static void alcCaptureSamples(@NativeType("ALCdevice *") long device, @NativeType("ALCvoid *") ShortBuffer buffer, @NativeType("ALCsizei") int samples) {
+    public static @NativeType("ALCvoid") void alcCaptureSamples(@NativeType("ALCdevice *") long device, @NativeType("ALCvoid *") ShortBuffer buffer, @NativeType("ALCsizei") int samples) {
         nalcCaptureSamples(device, memAddress(buffer), samples);
     }
 
     /** {@code ALCvoid alcCaptureSamples(ALCdevice * device, ALCvoid * buffer, ALCsizei samples)} */
-    @NativeType("ALCvoid")
-    public static void alcCaptureSamples(@NativeType("ALCdevice *") long device, @NativeType("ALCvoid *") IntBuffer buffer, @NativeType("ALCsizei") int samples) {
+    public static @NativeType("ALCvoid") void alcCaptureSamples(@NativeType("ALCdevice *") long device, @NativeType("ALCvoid *") IntBuffer buffer, @NativeType("ALCsizei") int samples) {
         nalcCaptureSamples(device, memAddress(buffer), samples);
     }
 
     /** {@code ALCvoid alcCaptureSamples(ALCdevice * device, ALCvoid * buffer, ALCsizei samples)} */
-    @NativeType("ALCvoid")
-    public static void alcCaptureSamples(@NativeType("ALCdevice *") long device, @NativeType("ALCvoid *") FloatBuffer buffer, @NativeType("ALCsizei") int samples) {
+    public static @NativeType("ALCvoid") void alcCaptureSamples(@NativeType("ALCdevice *") long device, @NativeType("ALCvoid *") FloatBuffer buffer, @NativeType("ALCsizei") int samples) {
         nalcCaptureSamples(device, memAddress(buffer), samples);
-    }
-
-    /** {@code ALCvoid alcCaptureSamples(ALCdevice * device, ALCvoid * buffer, ALCsizei samples)} */
-    @NativeType("ALCvoid")
-    public static void alcCaptureSamples(@NativeType("ALCdevice *") long device, @NativeType("ALCvoid *") short[] buffer, @NativeType("ALCsizei") int samples) {
-		long __functionAddress = ALC.getICD().alcCaptureSamples;
-        if (CHECKS) {
-            check(__functionAddress);
-            check(device);
-        }
-        invokePPV(device, buffer, samples, __functionAddress);
-    }
-
-    /** {@code ALCvoid alcCaptureSamples(ALCdevice * device, ALCvoid * buffer, ALCsizei samples)} */
-    @NativeType("ALCvoid")
-    public static void alcCaptureSamples(@NativeType("ALCdevice *") long device, @NativeType("ALCvoid *") int[] buffer, @NativeType("ALCsizei") int samples) {
-		long __functionAddress = ALC.getICD().alcCaptureSamples;
-        if (CHECKS) {
-            check(__functionAddress);
-            check(device);
-        }
-        invokePPV(device, buffer, samples, __functionAddress);
-    }
-
-    /** {@code ALCvoid alcCaptureSamples(ALCdevice * device, ALCvoid * buffer, ALCsizei samples)} */
-    @NativeType("ALCvoid")
-    public static void alcCaptureSamples(@NativeType("ALCdevice *") long device, @NativeType("ALCvoid *") float[] buffer, @NativeType("ALCsizei") int samples) {
-		long __functionAddress = ALC.getICD().alcCaptureSamples;
-        if (CHECKS) {
-            check(__functionAddress);
-            check(device);
-        }
-        invokePPV(device, buffer, samples, __functionAddress);
     }
 
 }

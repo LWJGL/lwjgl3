@@ -14,7 +14,6 @@ import org.lwjgl.system.*;
 
 import static org.lwjgl.system.Checks.*;
 import static org.lwjgl.system.MemoryUtil.*;
-import static org.lwjgl.system.MemoryStack.*;
 
 /**
  * <pre><code>
@@ -64,7 +63,7 @@ public class NkFontAtlas extends Struct<NkFontAtlas> implements NativeResource {
         NkRecti.createSafe(NULL);
         NkCursor.createSafe(NULL);
 
-        Layout layout = __struct(
+        var layout = __struct(
             __member(POINTER_SIZE),
             __member(4),
             __member(4),
@@ -114,48 +113,39 @@ public class NkFontAtlas extends Struct<NkFontAtlas> implements NativeResource {
      * <p>The created instance holds a strong reference to the container object.</p>
      */
     public NkFontAtlas(ByteBuffer container) {
-        super(memAddress(container), __checkContainer(container, SIZEOF));
+        __checkContainer(container, SIZEOF);
+        super(memAddress(container), container);
     }
 
     @Override
     public int sizeof() { return SIZEOF; }
 
     /** @return a {@link ByteBuffer} view of the data pointed to by the {@code pixel} field. */
-    @NativeType("void *")
-    public @Nullable ByteBuffer pixel() { return npixel(address()); }
+    public @Nullable @NativeType("void *") ByteBuffer pixel() { return npixel(address()); }
     /** @return the value of the {@code tex_width} field. */
     public int tex_width() { return ntex_width(address()); }
     /** @return the value of the {@code tex_height} field. */
     public int tex_height() { return ntex_height(address()); }
     /** @return a {@link NkAllocator} view of the {@code permanent} field. */
-    @NativeType("struct nk_allocator")
-    public NkAllocator permanent() { return npermanent(address()); }
+    public @NativeType("struct nk_allocator") NkAllocator permanent() { return npermanent(address()); }
     /** @return a {@link NkAllocator} view of the {@code temporary} field. */
-    @NativeType("struct nk_allocator")
-    public NkAllocator temporary() { return ntemporary(address()); }
+    public @NativeType("struct nk_allocator") NkAllocator temporary() { return ntemporary(address()); }
     /** @return a {@link NkRecti} view of the {@code custom} field. */
-    @NativeType("struct nk_recti")
-    public NkRecti custom() { return ncustom(address()); }
+    public @NativeType("struct nk_recti") NkRecti custom() { return ncustom(address()); }
     /** @return a {@link NkCursor}.Buffer view of the {@code cursors} field. */
-    @NativeType("struct nk_cursor[7]")
-    public NkCursor.Buffer cursors() { return ncursors(address()); }
+    public @NativeType("struct nk_cursor[7]") NkCursor.Buffer cursors() { return ncursors(address()); }
     /** @return a {@link NkCursor} view of the struct at the specified index of the {@code cursors} field. */
-    @NativeType("struct nk_cursor")
-    public NkCursor cursors(int index) { return ncursors(address(), index); }
+    public @NativeType("struct nk_cursor") NkCursor cursors(int index) { return ncursors(address(), index); }
     /** @return the value of the {@code glyph_count} field. */
     public int glyph_count() { return nglyph_count(address()); }
     /** @return a {@link NkFontGlyph.Buffer} view of the struct array pointed to by the {@code glyphs} field. */
-    @NativeType("struct nk_font_glyph *")
-    public NkFontGlyph.@Nullable Buffer glyphs() { return nglyphs(address()); }
+    public @NativeType("struct nk_font_glyph *") NkFontGlyph.@Nullable Buffer glyphs() { return nglyphs(address()); }
     /** @return a {@link NkFont} view of the struct pointed to by the {@code default_font} field. */
-    @NativeType("struct nk_font *")
-    public @Nullable NkFont default_font() { return ndefault_font(address()); }
+    public @Nullable @NativeType("struct nk_font *") NkFont default_font() { return ndefault_font(address()); }
     /** @return a {@link NkFont} view of the struct pointed to by the {@code fonts} field. */
-    @NativeType("struct nk_font *")
-    public @Nullable NkFont fonts() { return nfonts(address()); }
+    public @Nullable @NativeType("struct nk_font *") NkFont fonts() { return nfonts(address()); }
     /** @return a {@link NkFontConfig} view of the struct pointed to by the {@code config} field. */
-    @NativeType("struct nk_font_config *")
-    public @Nullable NkFontConfig config() { return nconfig(address()); }
+    public @Nullable @NativeType("struct nk_font_config *") NkFontConfig config() { return nconfig(address()); }
     /** @return the value of the {@code font_num} field. */
     public int font_num() { return nfont_num(address()); }
 
@@ -227,7 +217,6 @@ public class NkFontAtlas extends Struct<NkFontAtlas> implements NativeResource {
         fonts(fonts);
         config(config);
         font_num(font_num);
-
         return this;
     }
 
@@ -257,7 +246,7 @@ public class NkFontAtlas extends Struct<NkFontAtlas> implements NativeResource {
 
     /** Returns a new {@code NkFontAtlas} instance allocated with {@link BufferUtils}. */
     public static NkFontAtlas create() {
-        ByteBuffer container = BufferUtils.createByteBuffer(SIZEOF);
+        var container = BufferUtils.createByteBuffer(SIZEOF);
         return new NkFontAtlas(memAddress(container), container);
     }
 
@@ -295,7 +284,7 @@ public class NkFontAtlas extends Struct<NkFontAtlas> implements NativeResource {
      * @param capacity the buffer capacity
      */
     public static NkFontAtlas.Buffer create(int capacity) {
-        ByteBuffer container = __create(capacity, SIZEOF);
+        var container = __create(capacity, SIZEOF);
         return new Buffer(memAddress(container), container, -1, 0, capacity, capacity);
     }
 
@@ -356,37 +345,38 @@ public class NkFontAtlas extends Struct<NkFontAtlas> implements NativeResource {
 
     /** Unsafe version of {@link #pixel() pixel}. */
     public static @Nullable ByteBuffer npixel(long struct) { return memByteBufferSafe(memGetAddress(struct + NkFontAtlas.PIXEL), ntex_width(struct) * ntex_height(struct)); }
-    /** Unsafe version of {@link #tex_width}. */
+    /** Unsafe version of {@link #tex_width() tex_width}. */
     public static int ntex_width(long struct) { return memGetInt(struct + NkFontAtlas.TEX_WIDTH); }
-    /** Unsafe version of {@link #tex_height}. */
+    /** Unsafe version of {@link #tex_height() tex_height}. */
     public static int ntex_height(long struct) { return memGetInt(struct + NkFontAtlas.TEX_HEIGHT); }
-    /** Unsafe version of {@link #permanent}. */
+    /** Unsafe version of {@link #permanent() permanent}. */
     public static NkAllocator npermanent(long struct) { return NkAllocator.create(struct + NkFontAtlas.PERMANENT); }
-    /** Unsafe version of {@link #temporary}. */
+    /** Unsafe version of {@link #temporary() temporary}. */
     public static NkAllocator ntemporary(long struct) { return NkAllocator.create(struct + NkFontAtlas.TEMPORARY); }
-    /** Unsafe version of {@link #custom}. */
+    /** Unsafe version of {@link #custom() custom}. */
     public static NkRecti ncustom(long struct) { return NkRecti.create(struct + NkFontAtlas.CUSTOM); }
-    /** Unsafe version of {@link #cursors}. */
+    /** Unsafe version of {@link #cursors() cursors}. */
     public static NkCursor.Buffer ncursors(long struct) { return NkCursor.create(struct + NkFontAtlas.CURSORS, 7); }
     /** Unsafe version of {@link #cursors(int) cursors}. */
-    public static NkCursor ncursors(long struct, int index) {
-        return NkCursor.create(struct + NkFontAtlas.CURSORS + check(index, 7) * NkCursor.SIZEOF);
-    }
-    /** Unsafe version of {@link #glyph_count}. */
+    public static NkCursor ncursors(long struct, int index) { return NkCursor.create(struct + NkFontAtlas.CURSORS + check(index, 7) * NkCursor.SIZEOF); }
+    /** Unsafe version of {@link #glyph_count() glyph_count}. */
     public static int nglyph_count(long struct) { return memGetInt(struct + NkFontAtlas.GLYPH_COUNT); }
-    /** Unsafe version of {@link #glyphs}. */
+    /** Unsafe version of {@link #glyphs() glyphs}. */
     public static NkFontGlyph.@Nullable Buffer nglyphs(long struct) { return NkFontGlyph.createSafe(memGetAddress(struct + NkFontAtlas.GLYPHS), nglyph_count(struct)); }
-    /** Unsafe version of {@link #default_font}. */
+    /** Unsafe version of {@link #default_font() default_font}. */
     public static @Nullable NkFont ndefault_font(long struct) { return NkFont.createSafe(memGetAddress(struct + NkFontAtlas.DEFAULT_FONT)); }
-    /** Unsafe version of {@link #fonts}. */
+    /** Unsafe version of {@link #fonts() fonts}. */
     public static @Nullable NkFont nfonts(long struct) { return NkFont.createSafe(memGetAddress(struct + NkFontAtlas.FONTS)); }
-    /** Unsafe version of {@link #config}. */
+    /** Unsafe version of {@link #config() config}. */
     public static @Nullable NkFontConfig nconfig(long struct) { return NkFontConfig.createSafe(memGetAddress(struct + NkFontAtlas.CONFIG)); }
-    /** Unsafe version of {@link #font_num}. */
+    /** Unsafe version of {@link #font_num() font_num}. */
     public static int nfont_num(long struct) { return memGetInt(struct + NkFontAtlas.FONT_NUM); }
 
     /** Unsafe version of {@link #pixel(ByteBuffer) pixel}. */
-    public static void npixel(long struct, @Nullable ByteBuffer value) { memPutAddress(struct + NkFontAtlas.PIXEL, memAddressSafe(value)); ntex_width(struct, value == null ? 0 : value.remaining()); }
+    public static void npixel(long struct, @Nullable ByteBuffer value) {
+        memPutAddress(struct + NkFontAtlas.PIXEL, memAddressSafe(value));
+        ntex_width(struct, value == null ? 0 : value.remaining());
+    }
     /** Sets the specified value to the {@code tex_width} field of the specified {@code struct}. */
     public static void ntex_width(long struct, int value) { memPutInt(struct + NkFontAtlas.TEX_WIDTH, value); }
     /** Sets the specified value to the {@code tex_height} field of the specified {@code struct}. */
@@ -399,17 +389,20 @@ public class NkFontAtlas extends Struct<NkFontAtlas> implements NativeResource {
     public static void ncustom(long struct, NkRecti value) { memCopy(value.address(), struct + NkFontAtlas.CUSTOM, NkRecti.SIZEOF); }
     /** Unsafe version of {@link #cursors(NkCursor.Buffer) cursors}. */
     public static void ncursors(long struct, NkCursor.Buffer value) {
-        if (CHECKS) { checkGT(value, 7); }
+        if (CHECKS) {
+            checkGT(value, 7);
+        }
         memCopy(value.address(), struct + NkFontAtlas.CURSORS, value.remaining() * NkCursor.SIZEOF);
     }
     /** Unsafe version of {@link #cursors(int, NkCursor) cursors}. */
-    public static void ncursors(long struct, int index, NkCursor value) {
-        memCopy(value.address(), struct + NkFontAtlas.CURSORS + check(index, 7) * NkCursor.SIZEOF, NkCursor.SIZEOF);
-    }
+    public static void ncursors(long struct, int index, NkCursor value) { memCopy(value.address(), struct + NkFontAtlas.CURSORS + check(index, 7) * NkCursor.SIZEOF, NkCursor.SIZEOF); }
     /** Sets the specified value to the {@code glyph_count} field of the specified {@code struct}. */
     public static void nglyph_count(long struct, int value) { memPutInt(struct + NkFontAtlas.GLYPH_COUNT, value); }
     /** Unsafe version of {@link #glyphs(NkFontGlyph.Buffer) glyphs}. */
-    public static void nglyphs(long struct, NkFontGlyph.@Nullable Buffer value) { memPutAddress(struct + NkFontAtlas.GLYPHS, memAddressSafe(value)); nglyph_count(struct, value == null ? 0 : value.remaining()); }
+    public static void nglyphs(long struct, NkFontGlyph.@Nullable Buffer value) {
+        memPutAddress(struct + NkFontAtlas.GLYPHS, memAddressSafe(value));
+        nglyph_count(struct, value == null ? 0 : value.remaining());
+    }
     /** Unsafe version of {@link #default_font(NkFont) default_font}. */
     public static void ndefault_font(long struct, @Nullable NkFont value) { memPutAddress(struct + NkFontAtlas.DEFAULT_FONT, memAddressSafe(value)); }
     /** Unsafe version of {@link #fonts(NkFont) fonts}. */
@@ -463,41 +456,31 @@ public class NkFontAtlas extends Struct<NkFontAtlas> implements NativeResource {
         }
 
         /** @return a {@link ByteBuffer} view of the data pointed to by the {@code pixel} field. */
-        @NativeType("void *")
-        public @Nullable ByteBuffer pixel() { return NkFontAtlas.npixel(address()); }
+        public @Nullable @NativeType("void *") ByteBuffer pixel() { return NkFontAtlas.npixel(address()); }
         /** @return the value of the {@code tex_width} field. */
         public int tex_width() { return NkFontAtlas.ntex_width(address()); }
         /** @return the value of the {@code tex_height} field. */
         public int tex_height() { return NkFontAtlas.ntex_height(address()); }
         /** @return a {@link NkAllocator} view of the {@code permanent} field. */
-        @NativeType("struct nk_allocator")
-        public NkAllocator permanent() { return NkFontAtlas.npermanent(address()); }
+        public @NativeType("struct nk_allocator") NkAllocator permanent() { return NkFontAtlas.npermanent(address()); }
         /** @return a {@link NkAllocator} view of the {@code temporary} field. */
-        @NativeType("struct nk_allocator")
-        public NkAllocator temporary() { return NkFontAtlas.ntemporary(address()); }
+        public @NativeType("struct nk_allocator") NkAllocator temporary() { return NkFontAtlas.ntemporary(address()); }
         /** @return a {@link NkRecti} view of the {@code custom} field. */
-        @NativeType("struct nk_recti")
-        public NkRecti custom() { return NkFontAtlas.ncustom(address()); }
+        public @NativeType("struct nk_recti") NkRecti custom() { return NkFontAtlas.ncustom(address()); }
         /** @return a {@link NkCursor}.Buffer view of the {@code cursors} field. */
-        @NativeType("struct nk_cursor[7]")
-        public NkCursor.Buffer cursors() { return NkFontAtlas.ncursors(address()); }
+        public @NativeType("struct nk_cursor[7]") NkCursor.Buffer cursors() { return NkFontAtlas.ncursors(address()); }
         /** @return a {@link NkCursor} view of the struct at the specified index of the {@code cursors} field. */
-        @NativeType("struct nk_cursor")
-        public NkCursor cursors(int index) { return NkFontAtlas.ncursors(address(), index); }
+        public @NativeType("struct nk_cursor") NkCursor cursors(int index) { return NkFontAtlas.ncursors(address(), index); }
         /** @return the value of the {@code glyph_count} field. */
         public int glyph_count() { return NkFontAtlas.nglyph_count(address()); }
         /** @return a {@link NkFontGlyph.Buffer} view of the struct array pointed to by the {@code glyphs} field. */
-        @NativeType("struct nk_font_glyph *")
-        public NkFontGlyph.@Nullable Buffer glyphs() { return NkFontAtlas.nglyphs(address()); }
+        public @NativeType("struct nk_font_glyph *") NkFontGlyph.@Nullable Buffer glyphs() { return NkFontAtlas.nglyphs(address()); }
         /** @return a {@link NkFont} view of the struct pointed to by the {@code default_font} field. */
-        @NativeType("struct nk_font *")
-        public @Nullable NkFont default_font() { return NkFontAtlas.ndefault_font(address()); }
+        public @Nullable @NativeType("struct nk_font *") NkFont default_font() { return NkFontAtlas.ndefault_font(address()); }
         /** @return a {@link NkFont} view of the struct pointed to by the {@code fonts} field. */
-        @NativeType("struct nk_font *")
-        public @Nullable NkFont fonts() { return NkFontAtlas.nfonts(address()); }
+        public @Nullable @NativeType("struct nk_font *") NkFont fonts() { return NkFontAtlas.nfonts(address()); }
         /** @return a {@link NkFontConfig} view of the struct pointed to by the {@code config} field. */
-        @NativeType("struct nk_font_config *")
-        public @Nullable NkFontConfig config() { return NkFontAtlas.nconfig(address()); }
+        public @Nullable @NativeType("struct nk_font_config *") NkFontConfig config() { return NkFontAtlas.nconfig(address()); }
         /** @return the value of the {@code font_num} field. */
         public int font_num() { return NkFontAtlas.nfont_num(address()); }
 

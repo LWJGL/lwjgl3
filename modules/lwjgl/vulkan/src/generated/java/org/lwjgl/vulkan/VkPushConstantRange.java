@@ -13,7 +13,6 @@ import org.lwjgl.*;
 import org.lwjgl.system.*;
 
 import static org.lwjgl.system.MemoryUtil.*;
-import static org.lwjgl.system.MemoryStack.*;
 
 /**
  * <pre>{@code
@@ -38,7 +37,7 @@ public class VkPushConstantRange extends Struct<VkPushConstantRange> implements 
         SIZE;
 
     static {
-        Layout layout = __struct(
+        var layout = __struct(
             __member(4),
             __member(4),
             __member(4)
@@ -68,21 +67,19 @@ public class VkPushConstantRange extends Struct<VkPushConstantRange> implements 
      * <p>The created instance holds a strong reference to the container object.</p>
      */
     public VkPushConstantRange(ByteBuffer container) {
-        super(memAddress(container), __checkContainer(container, SIZEOF));
+        __checkContainer(container, SIZEOF);
+        super(memAddress(container), container);
     }
 
     @Override
     public int sizeof() { return SIZEOF; }
 
     /** @return the value of the {@code stageFlags} field. */
-    @NativeType("VkShaderStageFlags")
-    public int stageFlags() { return nstageFlags(address()); }
+    public @NativeType("VkShaderStageFlags") int stageFlags() { return nstageFlags(address()); }
     /** @return the value of the {@code offset} field. */
-    @NativeType("uint32_t")
-    public int offset() { return noffset(address()); }
+    public @NativeType("uint32_t") int offset() { return noffset(address()); }
     /** @return the value of the {@code size} field. */
-    @NativeType("uint32_t")
-    public int size() { return nsize(address()); }
+    public @NativeType("uint32_t") int size() { return nsize(address()); }
 
     /** Sets the specified value to the {@code stageFlags} field. */
     public VkPushConstantRange stageFlags(@NativeType("VkShaderStageFlags") int value) { nstageFlags(address(), value); return this; }
@@ -100,7 +97,6 @@ public class VkPushConstantRange extends Struct<VkPushConstantRange> implements 
         stageFlags(stageFlags);
         offset(offset);
         size(size);
-
         return this;
     }
 
@@ -130,7 +126,7 @@ public class VkPushConstantRange extends Struct<VkPushConstantRange> implements 
 
     /** Returns a new {@code VkPushConstantRange} instance allocated with {@link BufferUtils}. */
     public static VkPushConstantRange create() {
-        ByteBuffer container = BufferUtils.createByteBuffer(SIZEOF);
+        var container = BufferUtils.createByteBuffer(SIZEOF);
         return new VkPushConstantRange(memAddress(container), container);
     }
 
@@ -168,7 +164,7 @@ public class VkPushConstantRange extends Struct<VkPushConstantRange> implements 
      * @param capacity the buffer capacity
      */
     public static VkPushConstantRange.Buffer create(int capacity) {
-        ByteBuffer container = __create(capacity, SIZEOF);
+        var container = __create(capacity, SIZEOF);
         return new Buffer(memAddress(container), container, -1, 0, capacity, capacity);
     }
 
@@ -227,11 +223,11 @@ public class VkPushConstantRange extends Struct<VkPushConstantRange> implements 
 
     // -----------------------------------
 
-    /** Unsafe version of {@link #stageFlags}. */
+    /** Unsafe version of {@link #stageFlags() stageFlags}. */
     public static int nstageFlags(long struct) { return memGetInt(struct + VkPushConstantRange.STAGEFLAGS); }
-    /** Unsafe version of {@link #offset}. */
+    /** Unsafe version of {@link #offset() offset}. */
     public static int noffset(long struct) { return memGetInt(struct + VkPushConstantRange.OFFSET); }
-    /** Unsafe version of {@link #size}. */
+    /** Unsafe version of {@link #size() size}. */
     public static int nsize(long struct) { return memGetInt(struct + VkPushConstantRange.SIZE); }
 
     /** Unsafe version of {@link #stageFlags(int) stageFlags}. */
@@ -285,14 +281,11 @@ public class VkPushConstantRange extends Struct<VkPushConstantRange> implements 
         }
 
         /** @return the value of the {@code stageFlags} field. */
-        @NativeType("VkShaderStageFlags")
-        public int stageFlags() { return VkPushConstantRange.nstageFlags(address()); }
+        public @NativeType("VkShaderStageFlags") int stageFlags() { return VkPushConstantRange.nstageFlags(address()); }
         /** @return the value of the {@code offset} field. */
-        @NativeType("uint32_t")
-        public int offset() { return VkPushConstantRange.noffset(address()); }
+        public @NativeType("uint32_t") int offset() { return VkPushConstantRange.noffset(address()); }
         /** @return the value of the {@code size} field. */
-        @NativeType("uint32_t")
-        public int size() { return VkPushConstantRange.nsize(address()); }
+        public @NativeType("uint32_t") int size() { return VkPushConstantRange.nsize(address()); }
 
         /** Sets the specified value to the {@code stageFlags} field. */
         public VkPushConstantRange.Buffer stageFlags(@NativeType("VkShaderStageFlags") int value) { VkPushConstantRange.nstageFlags(address(), value); return this; }

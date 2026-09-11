@@ -5,15 +5,28 @@
  */
 package org.lwjgl.openxr;
 
-import org.lwjgl.*;
+import java.lang.foreign.*;
 
+import org.lwjgl.*;
 import org.lwjgl.system.*;
+import org.lwjgl.system.ffm.*;
 
 import static org.lwjgl.system.Checks.*;
-import static org.lwjgl.system.JNI.*;
 import static org.lwjgl.system.MemoryUtil.*;
+import static org.lwjgl.system.ffm.FFM.*;
 
 public class FBBodyTracking {
+
+    public static final Binding $ = ffmGenerate(Binding.class, XR.LIBRARY_CONFIG);
+
+    @FFMFunctionAddress
+    @FFMPrefix("xr")
+    public interface Binding {
+        int CreateBodyTrackerFB(MemorySegment __functionAddress, @FFMPointer long session, @FFMPointer long createInfo, @FFMPointer long bodyTracker);
+        int DestroyBodyTrackerFB(MemorySegment __functionAddress, @FFMPointer long bodyTracker);
+        int LocateBodyJointsFB(MemorySegment __functionAddress, @FFMPointer long bodyTracker, @FFMPointer long locateInfo, @FFMPointer long locations);
+        int GetBodySkeletonFB(MemorySegment __functionAddress, @FFMPointer long bodyTracker, @FFMPointer long skeleton);
+    }
 
     public static final int XR_FB_body_tracking_SPEC_VERSION = 1;
 
@@ -112,16 +125,12 @@ public class FBBodyTracking {
 
     /** {@code XrResult xrCreateBodyTrackerFB(XrSession session, XrBodyTrackerCreateInfoFB const * createInfo, XrBodyTrackerFB * bodyTracker)} */
     public static int nxrCreateBodyTrackerFB(XrSession session, long createInfo, long bodyTracker) {
-        long __functionAddress = session.getCapabilities().xrCreateBodyTrackerFB;
-        if (CHECKS) {
-            check(__functionAddress);
-        }
-        return callPPPI(session.address(), createInfo, bodyTracker, __functionAddress);
+        var __functionAddress = session.capabilities().xrCreateBodyTrackerFB;
+        return $.CreateBodyTrackerFB(__functionAddress, session.address(), createInfo, bodyTracker);
     }
 
     /** {@code XrResult xrCreateBodyTrackerFB(XrSession session, XrBodyTrackerCreateInfoFB const * createInfo, XrBodyTrackerFB * bodyTracker)} */
-    @NativeType("XrResult")
-    public static int xrCreateBodyTrackerFB(XrSession session, @NativeType("XrBodyTrackerCreateInfoFB const *") XrBodyTrackerCreateInfoFB createInfo, @NativeType("XrBodyTrackerFB *") PointerBuffer bodyTracker) {
+    public static @NativeType("XrResult") int xrCreateBodyTrackerFB(XrSession session, @NativeType("XrBodyTrackerCreateInfoFB const *") XrBodyTrackerCreateInfoFB createInfo, @NativeType("XrBodyTrackerFB *") PointerBuffer bodyTracker) {
         if (CHECKS) {
             check(bodyTracker, 1);
         }
@@ -131,30 +140,24 @@ public class FBBodyTracking {
     // --- [ xrDestroyBodyTrackerFB ] ---
 
     /** {@code XrResult xrDestroyBodyTrackerFB(XrBodyTrackerFB bodyTracker)} */
-    @NativeType("XrResult")
-    public static int xrDestroyBodyTrackerFB(XrBodyTrackerFB bodyTracker) {
-        long __functionAddress = bodyTracker.getCapabilities().xrDestroyBodyTrackerFB;
-        if (CHECKS) {
-            check(__functionAddress);
-        }
-        return callPI(bodyTracker.address(), __functionAddress);
+    public static @NativeType("XrResult") int xrDestroyBodyTrackerFB(XrBodyTrackerFB bodyTracker) {
+        var __functionAddress = bodyTracker.capabilities().xrDestroyBodyTrackerFB;
+        return $.DestroyBodyTrackerFB(__functionAddress, bodyTracker.address());
     }
 
     // --- [ xrLocateBodyJointsFB ] ---
 
     /** {@code XrResult xrLocateBodyJointsFB(XrBodyTrackerFB bodyTracker, XrBodyJointsLocateInfoFB const * locateInfo, XrBodyJointLocationsFB * locations)} */
     public static int nxrLocateBodyJointsFB(XrBodyTrackerFB bodyTracker, long locateInfo, long locations) {
-        long __functionAddress = bodyTracker.getCapabilities().xrLocateBodyJointsFB;
+        var __functionAddress = bodyTracker.capabilities().xrLocateBodyJointsFB;
         if (CHECKS) {
-            check(__functionAddress);
             XrBodyJointsLocateInfoFB.validate(locateInfo);
         }
-        return callPPPI(bodyTracker.address(), locateInfo, locations, __functionAddress);
+        return $.LocateBodyJointsFB(__functionAddress, bodyTracker.address(), locateInfo, locations);
     }
 
     /** {@code XrResult xrLocateBodyJointsFB(XrBodyTrackerFB bodyTracker, XrBodyJointsLocateInfoFB const * locateInfo, XrBodyJointLocationsFB * locations)} */
-    @NativeType("XrResult")
-    public static int xrLocateBodyJointsFB(XrBodyTrackerFB bodyTracker, @NativeType("XrBodyJointsLocateInfoFB const *") XrBodyJointsLocateInfoFB locateInfo, @NativeType("XrBodyJointLocationsFB *") XrBodyJointLocationsFB locations) {
+    public static @NativeType("XrResult") int xrLocateBodyJointsFB(XrBodyTrackerFB bodyTracker, @NativeType("XrBodyJointsLocateInfoFB const *") XrBodyJointsLocateInfoFB locateInfo, @NativeType("XrBodyJointLocationsFB *") XrBodyJointLocationsFB locations) {
         return nxrLocateBodyJointsFB(bodyTracker, locateInfo.address(), locations.address());
     }
 
@@ -162,16 +165,12 @@ public class FBBodyTracking {
 
     /** {@code XrResult xrGetBodySkeletonFB(XrBodyTrackerFB bodyTracker, XrBodySkeletonFB * skeleton)} */
     public static int nxrGetBodySkeletonFB(XrBodyTrackerFB bodyTracker, long skeleton) {
-        long __functionAddress = bodyTracker.getCapabilities().xrGetBodySkeletonFB;
-        if (CHECKS) {
-            check(__functionAddress);
-        }
-        return callPPI(bodyTracker.address(), skeleton, __functionAddress);
+        var __functionAddress = bodyTracker.capabilities().xrGetBodySkeletonFB;
+        return $.GetBodySkeletonFB(__functionAddress, bodyTracker.address(), skeleton);
     }
 
     /** {@code XrResult xrGetBodySkeletonFB(XrBodyTrackerFB bodyTracker, XrBodySkeletonFB * skeleton)} */
-    @NativeType("XrResult")
-    public static int xrGetBodySkeletonFB(XrBodyTrackerFB bodyTracker, @NativeType("XrBodySkeletonFB *") XrBodySkeletonFB skeleton) {
+    public static @NativeType("XrResult") int xrGetBodySkeletonFB(XrBodyTrackerFB bodyTracker, @NativeType("XrBodySkeletonFB *") XrBodySkeletonFB skeleton) {
         return nxrGetBodySkeletonFB(bodyTracker, skeleton.address());
     }
 

@@ -13,7 +13,6 @@ import org.lwjgl.*;
 import org.lwjgl.system.*;
 
 import static org.lwjgl.system.MemoryUtil.*;
-import static org.lwjgl.system.MemoryStack.*;
 
 /**
  * <pre>{@code
@@ -41,7 +40,7 @@ public class SpvcMslShaderInput extends Struct<SpvcMslShaderInput> implements Na
         VECSIZE;
 
     static {
-        Layout layout = __struct(
+        var layout = __struct(
             __member(4),
             __member(4),
             __member(4),
@@ -73,24 +72,21 @@ public class SpvcMslShaderInput extends Struct<SpvcMslShaderInput> implements Na
      * <p>The created instance holds a strong reference to the container object.</p>
      */
     public SpvcMslShaderInput(ByteBuffer container) {
-        super(memAddress(container), __checkContainer(container, SIZEOF));
+        __checkContainer(container, SIZEOF);
+        super(memAddress(container), container);
     }
 
     @Override
     public int sizeof() { return SIZEOF; }
 
     /** @return the value of the {@code location} field. */
-    @NativeType("unsigned")
-    public int location() { return nlocation(address()); }
+    public @NativeType("unsigned") int location() { return nlocation(address()); }
     /** @return the value of the {@code format} field. */
-    @NativeType("spvc_msl_vertex_format")
-    public int format() { return nformat(address()); }
+    public @NativeType("spvc_msl_vertex_format") int format() { return nformat(address()); }
     /** @return the value of the {@code builtin} field. */
-    @NativeType("SpvBuiltIn")
-    public int builtin() { return nbuiltin(address()); }
+    public @NativeType("SpvBuiltIn") int builtin() { return nbuiltin(address()); }
     /** @return the value of the {@code vecsize} field. */
-    @NativeType("unsigned")
-    public int vecsize() { return nvecsize(address()); }
+    public @NativeType("unsigned") int vecsize() { return nvecsize(address()); }
 
     /** Sets the specified value to the {@code location} field. */
     public SpvcMslShaderInput location(@NativeType("unsigned") int value) { nlocation(address(), value); return this; }
@@ -112,7 +108,6 @@ public class SpvcMslShaderInput extends Struct<SpvcMslShaderInput> implements Na
         format(format);
         builtin(builtin);
         vecsize(vecsize);
-
         return this;
     }
 
@@ -142,7 +137,7 @@ public class SpvcMslShaderInput extends Struct<SpvcMslShaderInput> implements Na
 
     /** Returns a new {@code SpvcMslShaderInput} instance allocated with {@link BufferUtils}. */
     public static SpvcMslShaderInput create() {
-        ByteBuffer container = BufferUtils.createByteBuffer(SIZEOF);
+        var container = BufferUtils.createByteBuffer(SIZEOF);
         return new SpvcMslShaderInput(memAddress(container), container);
     }
 
@@ -180,7 +175,7 @@ public class SpvcMslShaderInput extends Struct<SpvcMslShaderInput> implements Na
      * @param capacity the buffer capacity
      */
     public static SpvcMslShaderInput.Buffer create(int capacity) {
-        ByteBuffer container = __create(capacity, SIZEOF);
+        var container = __create(capacity, SIZEOF);
         return new Buffer(memAddress(container), container, -1, 0, capacity, capacity);
     }
 
@@ -239,13 +234,13 @@ public class SpvcMslShaderInput extends Struct<SpvcMslShaderInput> implements Na
 
     // -----------------------------------
 
-    /** Unsafe version of {@link #location}. */
+    /** Unsafe version of {@link #location() location}. */
     public static int nlocation(long struct) { return memGetInt(struct + SpvcMslShaderInput.LOCATION); }
-    /** Unsafe version of {@link #format}. */
+    /** Unsafe version of {@link #format() format}. */
     public static int nformat(long struct) { return memGetInt(struct + SpvcMslShaderInput.FORMAT); }
-    /** Unsafe version of {@link #builtin}. */
+    /** Unsafe version of {@link #builtin() builtin}. */
     public static int nbuiltin(long struct) { return memGetInt(struct + SpvcMslShaderInput.BUILTIN); }
-    /** Unsafe version of {@link #vecsize}. */
+    /** Unsafe version of {@link #vecsize() vecsize}. */
     public static int nvecsize(long struct) { return memGetInt(struct + SpvcMslShaderInput.VECSIZE); }
 
     /** Unsafe version of {@link #location(int) location}. */
@@ -301,17 +296,13 @@ public class SpvcMslShaderInput extends Struct<SpvcMslShaderInput> implements Na
         }
 
         /** @return the value of the {@code location} field. */
-        @NativeType("unsigned")
-        public int location() { return SpvcMslShaderInput.nlocation(address()); }
+        public @NativeType("unsigned") int location() { return SpvcMslShaderInput.nlocation(address()); }
         /** @return the value of the {@code format} field. */
-        @NativeType("spvc_msl_vertex_format")
-        public int format() { return SpvcMslShaderInput.nformat(address()); }
+        public @NativeType("spvc_msl_vertex_format") int format() { return SpvcMslShaderInput.nformat(address()); }
         /** @return the value of the {@code builtin} field. */
-        @NativeType("SpvBuiltIn")
-        public int builtin() { return SpvcMslShaderInput.nbuiltin(address()); }
+        public @NativeType("SpvBuiltIn") int builtin() { return SpvcMslShaderInput.nbuiltin(address()); }
         /** @return the value of the {@code vecsize} field. */
-        @NativeType("unsigned")
-        public int vecsize() { return SpvcMslShaderInput.nvecsize(address()); }
+        public @NativeType("unsigned") int vecsize() { return SpvcMslShaderInput.nvecsize(address()); }
 
         /** Sets the specified value to the {@code location} field. */
         public SpvcMslShaderInput.Buffer location(@NativeType("unsigned") int value) { SpvcMslShaderInput.nlocation(address(), value); return this; }

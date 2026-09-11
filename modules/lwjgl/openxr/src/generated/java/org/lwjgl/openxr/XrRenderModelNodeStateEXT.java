@@ -13,7 +13,6 @@ import org.lwjgl.*;
 import org.lwjgl.system.*;
 
 import static org.lwjgl.system.MemoryUtil.*;
-import static org.lwjgl.system.MemoryStack.*;
 
 /**
  * <pre><code>
@@ -38,7 +37,7 @@ public class XrRenderModelNodeStateEXT extends Struct<XrRenderModelNodeStateEXT>
     static {
         XrPosef.createSafe(NULL);
 
-        Layout layout = __struct(
+        var layout = __struct(
             __member(XrPosef.SIZEOF, XrPosef.ALIGNOF),
             __member(4)
         );
@@ -66,7 +65,8 @@ public class XrRenderModelNodeStateEXT extends Struct<XrRenderModelNodeStateEXT>
      * <p>The created instance holds a strong reference to the container object.</p>
      */
     public XrRenderModelNodeStateEXT(ByteBuffer container) {
-        super(memAddress(container), __checkContainer(container, SIZEOF));
+        __checkContainer(container, SIZEOF);
+        super(memAddress(container), container);
     }
 
     @Override
@@ -75,8 +75,7 @@ public class XrRenderModelNodeStateEXT extends Struct<XrRenderModelNodeStateEXT>
     /** @return a {@link XrPosef} view of the {@code nodePose} field. */
     public XrPosef nodePose() { return nnodePose(address()); }
     /** @return the value of the {@code isVisible} field. */
-    @NativeType("XrBool32")
-    public boolean isVisible() { return nisVisible(address()) != 0; }
+    public @NativeType("XrBool32") boolean isVisible() { return nisVisible(address()) != 0; }
 
     /** Copies the specified {@link XrPosef} to the {@code nodePose} field. */
     public XrRenderModelNodeStateEXT nodePose(XrPosef value) { nnodePose(address(), value); return this; }
@@ -92,7 +91,6 @@ public class XrRenderModelNodeStateEXT extends Struct<XrRenderModelNodeStateEXT>
     ) {
         nodePose(nodePose);
         isVisible(isVisible);
-
         return this;
     }
 
@@ -122,7 +120,7 @@ public class XrRenderModelNodeStateEXT extends Struct<XrRenderModelNodeStateEXT>
 
     /** Returns a new {@code XrRenderModelNodeStateEXT} instance allocated with {@link BufferUtils}. */
     public static XrRenderModelNodeStateEXT create() {
-        ByteBuffer container = BufferUtils.createByteBuffer(SIZEOF);
+        var container = BufferUtils.createByteBuffer(SIZEOF);
         return new XrRenderModelNodeStateEXT(memAddress(container), container);
     }
 
@@ -160,7 +158,7 @@ public class XrRenderModelNodeStateEXT extends Struct<XrRenderModelNodeStateEXT>
      * @param capacity the buffer capacity
      */
     public static XrRenderModelNodeStateEXT.Buffer create(int capacity) {
-        ByteBuffer container = __create(capacity, SIZEOF);
+        var container = __create(capacity, SIZEOF);
         return new Buffer(memAddress(container), container, -1, 0, capacity, capacity);
     }
 
@@ -219,9 +217,9 @@ public class XrRenderModelNodeStateEXT extends Struct<XrRenderModelNodeStateEXT>
 
     // -----------------------------------
 
-    /** Unsafe version of {@link #nodePose}. */
+    /** Unsafe version of {@link #nodePose() nodePose}. */
     public static XrPosef nnodePose(long struct) { return XrPosef.create(struct + XrRenderModelNodeStateEXT.NODEPOSE); }
-    /** Unsafe version of {@link #isVisible}. */
+    /** Unsafe version of {@link #isVisible() isVisible}. */
     public static int nisVisible(long struct) { return memGetInt(struct + XrRenderModelNodeStateEXT.ISVISIBLE); }
 
     /** Unsafe version of {@link #nodePose(XrPosef) nodePose}. */
@@ -275,8 +273,7 @@ public class XrRenderModelNodeStateEXT extends Struct<XrRenderModelNodeStateEXT>
         /** @return a {@link XrPosef} view of the {@code nodePose} field. */
         public XrPosef nodePose() { return XrRenderModelNodeStateEXT.nnodePose(address()); }
         /** @return the value of the {@code isVisible} field. */
-        @NativeType("XrBool32")
-        public boolean isVisible() { return XrRenderModelNodeStateEXT.nisVisible(address()) != 0; }
+        public @NativeType("XrBool32") boolean isVisible() { return XrRenderModelNodeStateEXT.nisVisible(address()) != 0; }
 
         /** Copies the specified {@link XrPosef} to the {@code nodePose} field. */
         public XrRenderModelNodeStateEXT.Buffer nodePose(XrPosef value) { XrRenderModelNodeStateEXT.nnodePose(address(), value); return this; }

@@ -13,7 +13,6 @@ import org.lwjgl.*;
 import org.lwjgl.system.*;
 
 import static org.lwjgl.system.MemoryUtil.*;
-import static org.lwjgl.system.MemoryStack.*;
 
 /**
  * <pre>{@code
@@ -38,7 +37,7 @@ public class XrHandGestureQCOM extends Struct<XrHandGestureQCOM> implements Nati
         FLIPRATIO;
 
     static {
-        Layout layout = __struct(
+        var layout = __struct(
             __member(4),
             __member(4),
             __member(4)
@@ -68,15 +67,15 @@ public class XrHandGestureQCOM extends Struct<XrHandGestureQCOM> implements Nati
      * <p>The created instance holds a strong reference to the container object.</p>
      */
     public XrHandGestureQCOM(ByteBuffer container) {
-        super(memAddress(container), __checkContainer(container, SIZEOF));
+        __checkContainer(container, SIZEOF);
+        super(memAddress(container), container);
     }
 
     @Override
     public int sizeof() { return SIZEOF; }
 
     /** @return the value of the {@code gesture} field. */
-    @NativeType("XrHandGestureTypeQCOM")
-    public int gesture() { return ngesture(address()); }
+    public @NativeType("XrHandGestureTypeQCOM") int gesture() { return ngesture(address()); }
     /** @return the value of the {@code gestureRatio} field. */
     public float gestureRatio() { return ngestureRatio(address()); }
     /** @return the value of the {@code flipRatio} field. */
@@ -98,7 +97,6 @@ public class XrHandGestureQCOM extends Struct<XrHandGestureQCOM> implements Nati
         gesture(gesture);
         gestureRatio(gestureRatio);
         flipRatio(flipRatio);
-
         return this;
     }
 
@@ -128,7 +126,7 @@ public class XrHandGestureQCOM extends Struct<XrHandGestureQCOM> implements Nati
 
     /** Returns a new {@code XrHandGestureQCOM} instance allocated with {@link BufferUtils}. */
     public static XrHandGestureQCOM create() {
-        ByteBuffer container = BufferUtils.createByteBuffer(SIZEOF);
+        var container = BufferUtils.createByteBuffer(SIZEOF);
         return new XrHandGestureQCOM(memAddress(container), container);
     }
 
@@ -166,7 +164,7 @@ public class XrHandGestureQCOM extends Struct<XrHandGestureQCOM> implements Nati
      * @param capacity the buffer capacity
      */
     public static XrHandGestureQCOM.Buffer create(int capacity) {
-        ByteBuffer container = __create(capacity, SIZEOF);
+        var container = __create(capacity, SIZEOF);
         return new Buffer(memAddress(container), container, -1, 0, capacity, capacity);
     }
 
@@ -225,11 +223,11 @@ public class XrHandGestureQCOM extends Struct<XrHandGestureQCOM> implements Nati
 
     // -----------------------------------
 
-    /** Unsafe version of {@link #gesture}. */
+    /** Unsafe version of {@link #gesture() gesture}. */
     public static int ngesture(long struct) { return memGetInt(struct + XrHandGestureQCOM.GESTURE); }
-    /** Unsafe version of {@link #gestureRatio}. */
+    /** Unsafe version of {@link #gestureRatio() gestureRatio}. */
     public static float ngestureRatio(long struct) { return memGetFloat(struct + XrHandGestureQCOM.GESTURERATIO); }
-    /** Unsafe version of {@link #flipRatio}. */
+    /** Unsafe version of {@link #flipRatio() flipRatio}. */
     public static float nflipRatio(long struct) { return memGetFloat(struct + XrHandGestureQCOM.FLIPRATIO); }
 
     /** Unsafe version of {@link #gesture(int) gesture}. */
@@ -283,8 +281,7 @@ public class XrHandGestureQCOM extends Struct<XrHandGestureQCOM> implements Nati
         }
 
         /** @return the value of the {@code gesture} field. */
-        @NativeType("XrHandGestureTypeQCOM")
-        public int gesture() { return XrHandGestureQCOM.ngesture(address()); }
+        public @NativeType("XrHandGestureTypeQCOM") int gesture() { return XrHandGestureQCOM.ngesture(address()); }
         /** @return the value of the {@code gestureRatio} field. */
         public float gestureRatio() { return XrHandGestureQCOM.ngestureRatio(address()); }
         /** @return the value of the {@code flipRatio} field. */

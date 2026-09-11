@@ -13,7 +13,6 @@ import org.lwjgl.*;
 import org.lwjgl.system.*;
 
 import static org.lwjgl.system.MemoryUtil.*;
-import static org.lwjgl.system.MemoryStack.*;
 
 /**
  * <pre>{@code
@@ -40,7 +39,7 @@ public class VkPhysicalDevicePerStageDescriptorSetFeaturesNV extends Struct<VkPh
         DYNAMICPIPELINELAYOUT;
 
     static {
-        Layout layout = __struct(
+        var layout = __struct(
             __member(4),
             __member(POINTER_SIZE),
             __member(4),
@@ -72,24 +71,21 @@ public class VkPhysicalDevicePerStageDescriptorSetFeaturesNV extends Struct<VkPh
      * <p>The created instance holds a strong reference to the container object.</p>
      */
     public VkPhysicalDevicePerStageDescriptorSetFeaturesNV(ByteBuffer container) {
-        super(memAddress(container), __checkContainer(container, SIZEOF));
+        __checkContainer(container, SIZEOF);
+        super(memAddress(container), container);
     }
 
     @Override
     public int sizeof() { return SIZEOF; }
 
     /** @return the value of the {@code sType} field. */
-    @NativeType("VkStructureType")
-    public int sType() { return nsType(address()); }
+    public @NativeType("VkStructureType") int sType() { return nsType(address()); }
     /** @return the value of the {@code pNext} field. */
-    @NativeType("void *")
-    public long pNext() { return npNext(address()); }
+    public @NativeType("void *") long pNext() { return npNext(address()); }
     /** @return the value of the {@code perStageDescriptorSet} field. */
-    @NativeType("VkBool32")
-    public boolean perStageDescriptorSet() { return nperStageDescriptorSet(address()) != 0; }
+    public @NativeType("VkBool32") boolean perStageDescriptorSet() { return nperStageDescriptorSet(address()) != 0; }
     /** @return the value of the {@code dynamicPipelineLayout} field. */
-    @NativeType("VkBool32")
-    public boolean dynamicPipelineLayout() { return ndynamicPipelineLayout(address()) != 0; }
+    public @NativeType("VkBool32") boolean dynamicPipelineLayout() { return ndynamicPipelineLayout(address()) != 0; }
 
     /** Sets the specified value to the {@code sType} field. */
     public VkPhysicalDevicePerStageDescriptorSetFeaturesNV sType(@NativeType("VkStructureType") int value) { nsType(address(), value); return this; }
@@ -113,7 +109,6 @@ public class VkPhysicalDevicePerStageDescriptorSetFeaturesNV extends Struct<VkPh
         pNext(pNext);
         perStageDescriptorSet(perStageDescriptorSet);
         dynamicPipelineLayout(dynamicPipelineLayout);
-
         return this;
     }
 
@@ -143,7 +138,7 @@ public class VkPhysicalDevicePerStageDescriptorSetFeaturesNV extends Struct<VkPh
 
     /** Returns a new {@code VkPhysicalDevicePerStageDescriptorSetFeaturesNV} instance allocated with {@link BufferUtils}. */
     public static VkPhysicalDevicePerStageDescriptorSetFeaturesNV create() {
-        ByteBuffer container = BufferUtils.createByteBuffer(SIZEOF);
+        var container = BufferUtils.createByteBuffer(SIZEOF);
         return new VkPhysicalDevicePerStageDescriptorSetFeaturesNV(memAddress(container), container);
     }
 
@@ -181,7 +176,7 @@ public class VkPhysicalDevicePerStageDescriptorSetFeaturesNV extends Struct<VkPh
      * @param capacity the buffer capacity
      */
     public static VkPhysicalDevicePerStageDescriptorSetFeaturesNV.Buffer create(int capacity) {
-        ByteBuffer container = __create(capacity, SIZEOF);
+        var container = __create(capacity, SIZEOF);
         return new Buffer(memAddress(container), container, -1, 0, capacity, capacity);
     }
 
@@ -240,13 +235,13 @@ public class VkPhysicalDevicePerStageDescriptorSetFeaturesNV extends Struct<VkPh
 
     // -----------------------------------
 
-    /** Unsafe version of {@link #sType}. */
+    /** Unsafe version of {@link #sType() sType}. */
     public static int nsType(long struct) { return memGetInt(struct + VkPhysicalDevicePerStageDescriptorSetFeaturesNV.STYPE); }
-    /** Unsafe version of {@link #pNext}. */
+    /** Unsafe version of {@link #pNext() pNext}. */
     public static long npNext(long struct) { return memGetAddress(struct + VkPhysicalDevicePerStageDescriptorSetFeaturesNV.PNEXT); }
-    /** Unsafe version of {@link #perStageDescriptorSet}. */
+    /** Unsafe version of {@link #perStageDescriptorSet() perStageDescriptorSet}. */
     public static int nperStageDescriptorSet(long struct) { return memGetInt(struct + VkPhysicalDevicePerStageDescriptorSetFeaturesNV.PERSTAGEDESCRIPTORSET); }
-    /** Unsafe version of {@link #dynamicPipelineLayout}. */
+    /** Unsafe version of {@link #dynamicPipelineLayout() dynamicPipelineLayout}. */
     public static int ndynamicPipelineLayout(long struct) { return memGetInt(struct + VkPhysicalDevicePerStageDescriptorSetFeaturesNV.DYNAMICPIPELINELAYOUT); }
 
     /** Unsafe version of {@link #sType(int) sType}. */
@@ -302,17 +297,13 @@ public class VkPhysicalDevicePerStageDescriptorSetFeaturesNV extends Struct<VkPh
         }
 
         /** @return the value of the {@code sType} field. */
-        @NativeType("VkStructureType")
-        public int sType() { return VkPhysicalDevicePerStageDescriptorSetFeaturesNV.nsType(address()); }
+        public @NativeType("VkStructureType") int sType() { return VkPhysicalDevicePerStageDescriptorSetFeaturesNV.nsType(address()); }
         /** @return the value of the {@code pNext} field. */
-        @NativeType("void *")
-        public long pNext() { return VkPhysicalDevicePerStageDescriptorSetFeaturesNV.npNext(address()); }
+        public @NativeType("void *") long pNext() { return VkPhysicalDevicePerStageDescriptorSetFeaturesNV.npNext(address()); }
         /** @return the value of the {@code perStageDescriptorSet} field. */
-        @NativeType("VkBool32")
-        public boolean perStageDescriptorSet() { return VkPhysicalDevicePerStageDescriptorSetFeaturesNV.nperStageDescriptorSet(address()) != 0; }
+        public @NativeType("VkBool32") boolean perStageDescriptorSet() { return VkPhysicalDevicePerStageDescriptorSetFeaturesNV.nperStageDescriptorSet(address()) != 0; }
         /** @return the value of the {@code dynamicPipelineLayout} field. */
-        @NativeType("VkBool32")
-        public boolean dynamicPipelineLayout() { return VkPhysicalDevicePerStageDescriptorSetFeaturesNV.ndynamicPipelineLayout(address()) != 0; }
+        public @NativeType("VkBool32") boolean dynamicPipelineLayout() { return VkPhysicalDevicePerStageDescriptorSetFeaturesNV.ndynamicPipelineLayout(address()) != 0; }
 
         /** Sets the specified value to the {@code sType} field. */
         public VkPhysicalDevicePerStageDescriptorSetFeaturesNV.Buffer sType(@NativeType("VkStructureType") int value) { VkPhysicalDevicePerStageDescriptorSetFeaturesNV.nsType(address(), value); return this; }

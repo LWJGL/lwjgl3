@@ -13,7 +13,6 @@ import org.lwjgl.*;
 import org.lwjgl.system.*;
 
 import static org.lwjgl.system.MemoryUtil.*;
-import static org.lwjgl.system.MemoryStack.*;
 
 /**
  * <pre>{@code
@@ -34,7 +33,7 @@ public class VkIndirectCommandsVertexBufferTokenEXT extends Struct<VkIndirectCom
         VERTEXBINDINGUNIT;
 
     static {
-        Layout layout = __struct(
+        var layout = __struct(
             __member(4)
         );
 
@@ -60,15 +59,15 @@ public class VkIndirectCommandsVertexBufferTokenEXT extends Struct<VkIndirectCom
      * <p>The created instance holds a strong reference to the container object.</p>
      */
     public VkIndirectCommandsVertexBufferTokenEXT(ByteBuffer container) {
-        super(memAddress(container), __checkContainer(container, SIZEOF));
+        __checkContainer(container, SIZEOF);
+        super(memAddress(container), container);
     }
 
     @Override
     public int sizeof() { return SIZEOF; }
 
     /** @return the value of the {@code vertexBindingUnit} field. */
-    @NativeType("uint32_t")
-    public int vertexBindingUnit() { return nvertexBindingUnit(address()); }
+    public @NativeType("uint32_t") int vertexBindingUnit() { return nvertexBindingUnit(address()); }
 
     /** Sets the specified value to the {@code vertexBindingUnit} field. */
     public VkIndirectCommandsVertexBufferTokenEXT vertexBindingUnit(@NativeType("uint32_t") int value) { nvertexBindingUnit(address(), value); return this; }
@@ -99,7 +98,7 @@ public class VkIndirectCommandsVertexBufferTokenEXT extends Struct<VkIndirectCom
 
     /** Returns a new {@code VkIndirectCommandsVertexBufferTokenEXT} instance allocated with {@link BufferUtils}. */
     public static VkIndirectCommandsVertexBufferTokenEXT create() {
-        ByteBuffer container = BufferUtils.createByteBuffer(SIZEOF);
+        var container = BufferUtils.createByteBuffer(SIZEOF);
         return new VkIndirectCommandsVertexBufferTokenEXT(memAddress(container), container);
     }
 
@@ -137,7 +136,7 @@ public class VkIndirectCommandsVertexBufferTokenEXT extends Struct<VkIndirectCom
      * @param capacity the buffer capacity
      */
     public static VkIndirectCommandsVertexBufferTokenEXT.Buffer create(int capacity) {
-        ByteBuffer container = __create(capacity, SIZEOF);
+        var container = __create(capacity, SIZEOF);
         return new Buffer(memAddress(container), container, -1, 0, capacity, capacity);
     }
 
@@ -196,7 +195,7 @@ public class VkIndirectCommandsVertexBufferTokenEXT extends Struct<VkIndirectCom
 
     // -----------------------------------
 
-    /** Unsafe version of {@link #vertexBindingUnit}. */
+    /** Unsafe version of {@link #vertexBindingUnit() vertexBindingUnit}. */
     public static int nvertexBindingUnit(long struct) { return memGetInt(struct + VkIndirectCommandsVertexBufferTokenEXT.VERTEXBINDINGUNIT); }
 
     /** Unsafe version of {@link #vertexBindingUnit(int) vertexBindingUnit}. */
@@ -246,8 +245,7 @@ public class VkIndirectCommandsVertexBufferTokenEXT extends Struct<VkIndirectCom
         }
 
         /** @return the value of the {@code vertexBindingUnit} field. */
-        @NativeType("uint32_t")
-        public int vertexBindingUnit() { return VkIndirectCommandsVertexBufferTokenEXT.nvertexBindingUnit(address()); }
+        public @NativeType("uint32_t") int vertexBindingUnit() { return VkIndirectCommandsVertexBufferTokenEXT.nvertexBindingUnit(address()); }
 
         /** Sets the specified value to the {@code vertexBindingUnit} field. */
         public VkIndirectCommandsVertexBufferTokenEXT.Buffer vertexBindingUnit(@NativeType("uint32_t") int value) { VkIndirectCommandsVertexBufferTokenEXT.nvertexBindingUnit(address(), value); return this; }

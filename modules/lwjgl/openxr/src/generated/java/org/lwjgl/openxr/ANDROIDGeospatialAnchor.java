@@ -5,15 +5,27 @@
  */
 package org.lwjgl.openxr;
 
+import java.lang.foreign.*;
 import java.nio.*;
 
 import org.lwjgl.system.*;
+import org.lwjgl.system.ffm.*;
 
 import static org.lwjgl.system.Checks.*;
-import static org.lwjgl.system.JNI.*;
 import static org.lwjgl.system.MemoryUtil.*;
+import static org.lwjgl.system.ffm.FFM.*;
 
 public class ANDROIDGeospatialAnchor {
+
+    public static final Binding $ = ffmGenerate(Binding.class, XR.LIBRARY_CONFIG);
+
+    @FFMFunctionAddress
+    @FFMPrefix("xr")
+    public interface Binding {
+        int CreateGeospatialAnchorANDROID(MemorySegment __functionAddress, @FFMPointer long spatialContext, @FFMPointer long createInfo, @FFMPointer long anchorEntityId);
+        int CreateSurfaceAnchorAsyncANDROID(MemorySegment __functionAddress, @FFMPointer long spatialContext, @FFMPointer long createInfo, @FFMPointer long future);
+        int CreateSurfaceAnchorCompleteANDROID(MemorySegment __functionAddress, @FFMPointer long spatialContext, long future, @FFMPointer long completion);
+    }
 
     public static final int XR_ANDROID_geospatial_anchor_SPEC_VERSION = 1;
 
@@ -40,17 +52,15 @@ public class ANDROIDGeospatialAnchor {
 
     /** {@code XrResult xrCreateGeospatialAnchorANDROID(XrSpatialContextEXT spatialContext, XrGeospatialAnchorCreateInfoANDROID const * createInfo, XrSpatialEntityIdEXT * anchorEntityId)} */
     public static int nxrCreateGeospatialAnchorANDROID(XrSpatialContextEXT spatialContext, long createInfo, long anchorEntityId) {
-        long __functionAddress = spatialContext.getCapabilities().xrCreateGeospatialAnchorANDROID;
+        var __functionAddress = spatialContext.capabilities().xrCreateGeospatialAnchorANDROID;
         if (CHECKS) {
-            check(__functionAddress);
             XrGeospatialAnchorCreateInfoANDROID.validate(createInfo);
         }
-        return callPPPI(spatialContext.address(), createInfo, anchorEntityId, __functionAddress);
+        return $.CreateGeospatialAnchorANDROID(__functionAddress, spatialContext.address(), createInfo, anchorEntityId);
     }
 
     /** {@code XrResult xrCreateGeospatialAnchorANDROID(XrSpatialContextEXT spatialContext, XrGeospatialAnchorCreateInfoANDROID const * createInfo, XrSpatialEntityIdEXT * anchorEntityId)} */
-    @NativeType("XrResult")
-    public static int xrCreateGeospatialAnchorANDROID(XrSpatialContextEXT spatialContext, @NativeType("XrGeospatialAnchorCreateInfoANDROID const *") XrGeospatialAnchorCreateInfoANDROID createInfo, @NativeType("XrSpatialEntityIdEXT *") LongBuffer anchorEntityId) {
+    public static @NativeType("XrResult") int xrCreateGeospatialAnchorANDROID(XrSpatialContextEXT spatialContext, @NativeType("XrGeospatialAnchorCreateInfoANDROID const *") XrGeospatialAnchorCreateInfoANDROID createInfo, @NativeType("XrSpatialEntityIdEXT *") LongBuffer anchorEntityId) {
         if (CHECKS) {
             check(anchorEntityId, 1);
         }
@@ -61,17 +71,15 @@ public class ANDROIDGeospatialAnchor {
 
     /** {@code XrResult xrCreateSurfaceAnchorAsyncANDROID(XrSpatialContextEXT spatialContext, XrSurfaceAnchorCreateInfoANDROID const * createInfo, XrFutureEXT * future)} */
     public static int nxrCreateSurfaceAnchorAsyncANDROID(XrSpatialContextEXT spatialContext, long createInfo, long future) {
-        long __functionAddress = spatialContext.getCapabilities().xrCreateSurfaceAnchorAsyncANDROID;
+        var __functionAddress = spatialContext.capabilities().xrCreateSurfaceAnchorAsyncANDROID;
         if (CHECKS) {
-            check(__functionAddress);
             XrSurfaceAnchorCreateInfoANDROID.validate(createInfo);
         }
-        return callPPPI(spatialContext.address(), createInfo, future, __functionAddress);
+        return $.CreateSurfaceAnchorAsyncANDROID(__functionAddress, spatialContext.address(), createInfo, future);
     }
 
     /** {@code XrResult xrCreateSurfaceAnchorAsyncANDROID(XrSpatialContextEXT spatialContext, XrSurfaceAnchorCreateInfoANDROID const * createInfo, XrFutureEXT * future)} */
-    @NativeType("XrResult")
-    public static int xrCreateSurfaceAnchorAsyncANDROID(XrSpatialContextEXT spatialContext, @NativeType("XrSurfaceAnchorCreateInfoANDROID const *") XrSurfaceAnchorCreateInfoANDROID createInfo, @NativeType("XrFutureEXT *") LongBuffer future) {
+    public static @NativeType("XrResult") int xrCreateSurfaceAnchorAsyncANDROID(XrSpatialContextEXT spatialContext, @NativeType("XrSurfaceAnchorCreateInfoANDROID const *") XrSurfaceAnchorCreateInfoANDROID createInfo, @NativeType("XrFutureEXT *") LongBuffer future) {
         if (CHECKS) {
             check(future, 1);
         }
@@ -82,16 +90,12 @@ public class ANDROIDGeospatialAnchor {
 
     /** {@code XrResult xrCreateSurfaceAnchorCompleteANDROID(XrSpatialContextEXT spatialContext, XrFutureEXT future, XrSurfaceAnchorCreateCompletionANDROID * completion)} */
     public static int nxrCreateSurfaceAnchorCompleteANDROID(XrSpatialContextEXT spatialContext, long future, long completion) {
-        long __functionAddress = spatialContext.getCapabilities().xrCreateSurfaceAnchorCompleteANDROID;
-        if (CHECKS) {
-            check(__functionAddress);
-        }
-        return callPJPI(spatialContext.address(), future, completion, __functionAddress);
+        var __functionAddress = spatialContext.capabilities().xrCreateSurfaceAnchorCompleteANDROID;
+        return $.CreateSurfaceAnchorCompleteANDROID(__functionAddress, spatialContext.address(), future, completion);
     }
 
     /** {@code XrResult xrCreateSurfaceAnchorCompleteANDROID(XrSpatialContextEXT spatialContext, XrFutureEXT future, XrSurfaceAnchorCreateCompletionANDROID * completion)} */
-    @NativeType("XrResult")
-    public static int xrCreateSurfaceAnchorCompleteANDROID(XrSpatialContextEXT spatialContext, @NativeType("XrFutureEXT") long future, @NativeType("XrSurfaceAnchorCreateCompletionANDROID *") XrSurfaceAnchorCreateCompletionANDROID completion) {
+    public static @NativeType("XrResult") int xrCreateSurfaceAnchorCompleteANDROID(XrSpatialContextEXT spatialContext, @NativeType("XrFutureEXT") long future, @NativeType("XrSurfaceAnchorCreateCompletionANDROID *") XrSurfaceAnchorCreateCompletionANDROID completion) {
         return nxrCreateSurfaceAnchorCompleteANDROID(spatialContext, future, completion.address());
     }
 

@@ -14,7 +14,6 @@ import org.lwjgl.system.*;
 
 import static org.lwjgl.system.Checks.*;
 import static org.lwjgl.system.MemoryUtil.*;
-import static org.lwjgl.system.MemoryStack.*;
 
 /**
  * <pre><code>
@@ -41,7 +40,7 @@ public class VkRenderPassFragmentDensityMapOffsetEndInfoEXT extends Struct<VkRen
         PFRAGMENTDENSITYOFFSETS;
 
     static {
-        Layout layout = __struct(
+        var layout = __struct(
             __member(4),
             __member(POINTER_SIZE),
             __member(4),
@@ -73,24 +72,21 @@ public class VkRenderPassFragmentDensityMapOffsetEndInfoEXT extends Struct<VkRen
      * <p>The created instance holds a strong reference to the container object.</p>
      */
     public VkRenderPassFragmentDensityMapOffsetEndInfoEXT(ByteBuffer container) {
-        super(memAddress(container), __checkContainer(container, SIZEOF));
+        __checkContainer(container, SIZEOF);
+        super(memAddress(container), container);
     }
 
     @Override
     public int sizeof() { return SIZEOF; }
 
     /** @return the value of the {@code sType} field. */
-    @NativeType("VkStructureType")
-    public int sType() { return nsType(address()); }
+    public @NativeType("VkStructureType") int sType() { return nsType(address()); }
     /** @return the value of the {@code pNext} field. */
-    @NativeType("void const *")
-    public long pNext() { return npNext(address()); }
+    public @NativeType("void const *") long pNext() { return npNext(address()); }
     /** @return the value of the {@code fragmentDensityOffsetCount} field. */
-    @NativeType("uint32_t")
-    public int fragmentDensityOffsetCount() { return nfragmentDensityOffsetCount(address()); }
+    public @NativeType("uint32_t") int fragmentDensityOffsetCount() { return nfragmentDensityOffsetCount(address()); }
     /** @return a {@link VkOffset2D.Buffer} view of the struct array pointed to by the {@code pFragmentDensityOffsets} field. */
-    @NativeType("VkOffset2D const *")
-    public VkOffset2D.@Nullable Buffer pFragmentDensityOffsets() { return npFragmentDensityOffsets(address()); }
+    public @NativeType("VkOffset2D const *") VkOffset2D.@Nullable Buffer pFragmentDensityOffsets() { return npFragmentDensityOffsets(address()); }
 
     /** Sets the specified value to the {@code sType} field. */
     public VkRenderPassFragmentDensityMapOffsetEndInfoEXT sType(@NativeType("VkStructureType") int value) { nsType(address(), value); return this; }
@@ -110,7 +106,6 @@ public class VkRenderPassFragmentDensityMapOffsetEndInfoEXT extends Struct<VkRen
         sType(sType);
         pNext(pNext);
         pFragmentDensityOffsets(pFragmentDensityOffsets);
-
         return this;
     }
 
@@ -140,7 +135,7 @@ public class VkRenderPassFragmentDensityMapOffsetEndInfoEXT extends Struct<VkRen
 
     /** Returns a new {@code VkRenderPassFragmentDensityMapOffsetEndInfoEXT} instance allocated with {@link BufferUtils}. */
     public static VkRenderPassFragmentDensityMapOffsetEndInfoEXT create() {
-        ByteBuffer container = BufferUtils.createByteBuffer(SIZEOF);
+        var container = BufferUtils.createByteBuffer(SIZEOF);
         return new VkRenderPassFragmentDensityMapOffsetEndInfoEXT(memAddress(container), container);
     }
 
@@ -178,7 +173,7 @@ public class VkRenderPassFragmentDensityMapOffsetEndInfoEXT extends Struct<VkRen
      * @param capacity the buffer capacity
      */
     public static VkRenderPassFragmentDensityMapOffsetEndInfoEXT.Buffer create(int capacity) {
-        ByteBuffer container = __create(capacity, SIZEOF);
+        var container = __create(capacity, SIZEOF);
         return new Buffer(memAddress(container), container, -1, 0, capacity, capacity);
     }
 
@@ -237,13 +232,13 @@ public class VkRenderPassFragmentDensityMapOffsetEndInfoEXT extends Struct<VkRen
 
     // -----------------------------------
 
-    /** Unsafe version of {@link #sType}. */
+    /** Unsafe version of {@link #sType() sType}. */
     public static int nsType(long struct) { return memGetInt(struct + VkRenderPassFragmentDensityMapOffsetEndInfoEXT.STYPE); }
-    /** Unsafe version of {@link #pNext}. */
+    /** Unsafe version of {@link #pNext() pNext}. */
     public static long npNext(long struct) { return memGetAddress(struct + VkRenderPassFragmentDensityMapOffsetEndInfoEXT.PNEXT); }
-    /** Unsafe version of {@link #fragmentDensityOffsetCount}. */
+    /** Unsafe version of {@link #fragmentDensityOffsetCount() fragmentDensityOffsetCount}. */
     public static int nfragmentDensityOffsetCount(long struct) { return memGetInt(struct + VkRenderPassFragmentDensityMapOffsetEndInfoEXT.FRAGMENTDENSITYOFFSETCOUNT); }
-    /** Unsafe version of {@link #pFragmentDensityOffsets}. */
+    /** Unsafe version of {@link #pFragmentDensityOffsets() pFragmentDensityOffsets}. */
     public static VkOffset2D.@Nullable Buffer npFragmentDensityOffsets(long struct) { return VkOffset2D.createSafe(memGetAddress(struct + VkRenderPassFragmentDensityMapOffsetEndInfoEXT.PFRAGMENTDENSITYOFFSETS), nfragmentDensityOffsetCount(struct)); }
 
     /** Unsafe version of {@link #sType(int) sType}. */
@@ -253,7 +248,10 @@ public class VkRenderPassFragmentDensityMapOffsetEndInfoEXT extends Struct<VkRen
     /** Sets the specified value to the {@code fragmentDensityOffsetCount} field of the specified {@code struct}. */
     public static void nfragmentDensityOffsetCount(long struct, int value) { memPutInt(struct + VkRenderPassFragmentDensityMapOffsetEndInfoEXT.FRAGMENTDENSITYOFFSETCOUNT, value); }
     /** Unsafe version of {@link #pFragmentDensityOffsets(VkOffset2D.Buffer) pFragmentDensityOffsets}. */
-    public static void npFragmentDensityOffsets(long struct, VkOffset2D.@Nullable Buffer value) { memPutAddress(struct + VkRenderPassFragmentDensityMapOffsetEndInfoEXT.PFRAGMENTDENSITYOFFSETS, memAddressSafe(value)); nfragmentDensityOffsetCount(struct, value == null ? 0 : value.remaining()); }
+    public static void npFragmentDensityOffsets(long struct, VkOffset2D.@Nullable Buffer value) {
+        memPutAddress(struct + VkRenderPassFragmentDensityMapOffsetEndInfoEXT.PFRAGMENTDENSITYOFFSETS, memAddressSafe(value));
+        nfragmentDensityOffsetCount(struct, value == null ? 0 : value.remaining());
+    }
 
     /**
      * Validates pointer members that should not be {@code NULL}.
@@ -310,17 +308,13 @@ public class VkRenderPassFragmentDensityMapOffsetEndInfoEXT extends Struct<VkRen
         }
 
         /** @return the value of the {@code sType} field. */
-        @NativeType("VkStructureType")
-        public int sType() { return VkRenderPassFragmentDensityMapOffsetEndInfoEXT.nsType(address()); }
+        public @NativeType("VkStructureType") int sType() { return VkRenderPassFragmentDensityMapOffsetEndInfoEXT.nsType(address()); }
         /** @return the value of the {@code pNext} field. */
-        @NativeType("void const *")
-        public long pNext() { return VkRenderPassFragmentDensityMapOffsetEndInfoEXT.npNext(address()); }
+        public @NativeType("void const *") long pNext() { return VkRenderPassFragmentDensityMapOffsetEndInfoEXT.npNext(address()); }
         /** @return the value of the {@code fragmentDensityOffsetCount} field. */
-        @NativeType("uint32_t")
-        public int fragmentDensityOffsetCount() { return VkRenderPassFragmentDensityMapOffsetEndInfoEXT.nfragmentDensityOffsetCount(address()); }
+        public @NativeType("uint32_t") int fragmentDensityOffsetCount() { return VkRenderPassFragmentDensityMapOffsetEndInfoEXT.nfragmentDensityOffsetCount(address()); }
         /** @return a {@link VkOffset2D.Buffer} view of the struct array pointed to by the {@code pFragmentDensityOffsets} field. */
-        @NativeType("VkOffset2D const *")
-        public VkOffset2D.@Nullable Buffer pFragmentDensityOffsets() { return VkRenderPassFragmentDensityMapOffsetEndInfoEXT.npFragmentDensityOffsets(address()); }
+        public @NativeType("VkOffset2D const *") VkOffset2D.@Nullable Buffer pFragmentDensityOffsets() { return VkRenderPassFragmentDensityMapOffsetEndInfoEXT.npFragmentDensityOffsets(address()); }
 
         /** Sets the specified value to the {@code sType} field. */
         public VkRenderPassFragmentDensityMapOffsetEndInfoEXT.Buffer sType(@NativeType("VkStructureType") int value) { VkRenderPassFragmentDensityMapOffsetEndInfoEXT.nsType(address(), value); return this; }

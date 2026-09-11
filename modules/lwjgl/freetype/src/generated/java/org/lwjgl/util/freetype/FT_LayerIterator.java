@@ -13,7 +13,6 @@ import org.lwjgl.*;
 import org.lwjgl.system.*;
 
 import static org.lwjgl.system.MemoryUtil.*;
-import static org.lwjgl.system.MemoryStack.*;
 
 /**
  * <pre>{@code
@@ -38,7 +37,7 @@ public class FT_LayerIterator extends Struct<FT_LayerIterator> implements Native
         P;
 
     static {
-        Layout layout = __struct(
+        var layout = __struct(
             __member(4),
             __member(4),
             __member(POINTER_SIZE)
@@ -68,21 +67,19 @@ public class FT_LayerIterator extends Struct<FT_LayerIterator> implements Native
      * <p>The created instance holds a strong reference to the container object.</p>
      */
     public FT_LayerIterator(ByteBuffer container) {
-        super(memAddress(container), __checkContainer(container, SIZEOF));
+        __checkContainer(container, SIZEOF);
+        super(memAddress(container), container);
     }
 
     @Override
     public int sizeof() { return SIZEOF; }
 
     /** @return the value of the {@code num_layers} field. */
-    @NativeType("FT_UInt")
-    public int num_layers() { return nnum_layers(address()); }
+    public @NativeType("FT_UInt") int num_layers() { return nnum_layers(address()); }
     /** @return the value of the {@code layer} field. */
-    @NativeType("FT_UInt")
-    public int layer() { return nlayer(address()); }
+    public @NativeType("FT_UInt") int layer() { return nlayer(address()); }
     /** @return a {@link ByteBuffer} view of the data pointed to by the {@code p} field. */
-    @NativeType("FT_Byte *")
-    public @Nullable ByteBuffer p(int capacity) { return np(address(), capacity); }
+    public @Nullable @NativeType("FT_Byte *") ByteBuffer p(int capacity) { return np(address(), capacity); }
 
     // -----------------------------------
 
@@ -98,7 +95,7 @@ public class FT_LayerIterator extends Struct<FT_LayerIterator> implements Native
 
     /** Returns a new {@code FT_LayerIterator} instance allocated with {@link BufferUtils}. */
     public static FT_LayerIterator create() {
-        ByteBuffer container = BufferUtils.createByteBuffer(SIZEOF);
+        var container = BufferUtils.createByteBuffer(SIZEOF);
         return new FT_LayerIterator(memAddress(container), container);
     }
 
@@ -136,7 +133,7 @@ public class FT_LayerIterator extends Struct<FT_LayerIterator> implements Native
      * @param capacity the buffer capacity
      */
     public static FT_LayerIterator.Buffer create(int capacity) {
-        ByteBuffer container = __create(capacity, SIZEOF);
+        var container = __create(capacity, SIZEOF);
         return new Buffer(memAddress(container), container, -1, 0, capacity, capacity);
     }
 
@@ -195,9 +192,9 @@ public class FT_LayerIterator extends Struct<FT_LayerIterator> implements Native
 
     // -----------------------------------
 
-    /** Unsafe version of {@link #num_layers}. */
+    /** Unsafe version of {@link #num_layers() num_layers}. */
     public static int nnum_layers(long struct) { return memGetInt(struct + FT_LayerIterator.NUM_LAYERS); }
-    /** Unsafe version of {@link #layer}. */
+    /** Unsafe version of {@link #layer() layer}. */
     public static int nlayer(long struct) { return memGetInt(struct + FT_LayerIterator.LAYER); }
     /** Unsafe version of {@link #p(int) p}. */
     public static @Nullable ByteBuffer np(long struct, int capacity) { return memByteBufferSafe(memGetAddress(struct + FT_LayerIterator.P), capacity); }
@@ -246,14 +243,11 @@ public class FT_LayerIterator extends Struct<FT_LayerIterator> implements Native
         }
 
         /** @return the value of the {@code num_layers} field. */
-        @NativeType("FT_UInt")
-        public int num_layers() { return FT_LayerIterator.nnum_layers(address()); }
+        public @NativeType("FT_UInt") int num_layers() { return FT_LayerIterator.nnum_layers(address()); }
         /** @return the value of the {@code layer} field. */
-        @NativeType("FT_UInt")
-        public int layer() { return FT_LayerIterator.nlayer(address()); }
+        public @NativeType("FT_UInt") int layer() { return FT_LayerIterator.nlayer(address()); }
         /** @return a {@link ByteBuffer} view of the data pointed to by the {@code p} field. */
-        @NativeType("FT_Byte *")
-        public @Nullable ByteBuffer p(int capacity) { return FT_LayerIterator.np(address(), capacity); }
+        public @Nullable @NativeType("FT_Byte *") ByteBuffer p(int capacity) { return FT_LayerIterator.np(address(), capacity); }
 
     }
 

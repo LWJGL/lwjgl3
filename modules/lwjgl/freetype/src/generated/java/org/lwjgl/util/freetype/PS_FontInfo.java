@@ -49,7 +49,7 @@ public class PS_FontInfo extends Struct<PS_FontInfo> {
         UNDERLINE_THICKNESS;
 
     static {
-        Layout layout = __struct(
+        var layout = __struct(
             __member(POINTER_SIZE),
             __member(POINTER_SIZE),
             __member(POINTER_SIZE),
@@ -91,54 +91,41 @@ public class PS_FontInfo extends Struct<PS_FontInfo> {
      * <p>The created instance holds a strong reference to the container object.</p>
      */
     public PS_FontInfo(ByteBuffer container) {
-        super(memAddress(container), __checkContainer(container, SIZEOF));
+        __checkContainer(container, SIZEOF);
+        super(memAddress(container), container);
     }
 
     @Override
     public int sizeof() { return SIZEOF; }
 
     /** @return a {@link ByteBuffer} view of the null-terminated string pointed to by the {@code version} field. */
-    @NativeType("FT_String *")
-    public ByteBuffer version() { return nversion(address()); }
+    public @NativeType("FT_String *") ByteBuffer version() { return nversion(address()); }
     /** @return the null-terminated string pointed to by the {@code version} field. */
-    @NativeType("FT_String *")
-    public String versionString() { return nversionString(address()); }
+    public @NativeType("FT_String *") String versionString() { return nversionString(address()); }
     /** @return a {@link ByteBuffer} view of the null-terminated string pointed to by the {@code notice} field. */
-    @NativeType("FT_String *")
-    public ByteBuffer notice() { return nnotice(address()); }
+    public @NativeType("FT_String *") ByteBuffer notice() { return nnotice(address()); }
     /** @return the null-terminated string pointed to by the {@code notice} field. */
-    @NativeType("FT_String *")
-    public String noticeString() { return nnoticeString(address()); }
+    public @NativeType("FT_String *") String noticeString() { return nnoticeString(address()); }
     /** @return a {@link ByteBuffer} view of the null-terminated string pointed to by the {@code full_name} field. */
-    @NativeType("FT_String *")
-    public ByteBuffer full_name() { return nfull_name(address()); }
+    public @NativeType("FT_String *") ByteBuffer full_name() { return nfull_name(address()); }
     /** @return the null-terminated string pointed to by the {@code full_name} field. */
-    @NativeType("FT_String *")
-    public String full_nameString() { return nfull_nameString(address()); }
+    public @NativeType("FT_String *") String full_nameString() { return nfull_nameString(address()); }
     /** @return a {@link ByteBuffer} view of the null-terminated string pointed to by the {@code family_name} field. */
-    @NativeType("FT_String *")
-    public ByteBuffer family_name() { return nfamily_name(address()); }
+    public @NativeType("FT_String *") ByteBuffer family_name() { return nfamily_name(address()); }
     /** @return the null-terminated string pointed to by the {@code family_name} field. */
-    @NativeType("FT_String *")
-    public String family_nameString() { return nfamily_nameString(address()); }
+    public @NativeType("FT_String *") String family_nameString() { return nfamily_nameString(address()); }
     /** @return a {@link ByteBuffer} view of the null-terminated string pointed to by the {@code weight} field. */
-    @NativeType("FT_String *")
-    public ByteBuffer weight() { return nweight(address()); }
+    public @NativeType("FT_String *") ByteBuffer weight() { return nweight(address()); }
     /** @return the null-terminated string pointed to by the {@code weight} field. */
-    @NativeType("FT_String *")
-    public String weightString() { return nweightString(address()); }
+    public @NativeType("FT_String *") String weightString() { return nweightString(address()); }
     /** @return the value of the {@code italic_angle} field. */
-    @NativeType("FT_Fixed")
-    public long italic_angle() { return nitalic_angle(address()); }
+    public @NativeType("FT_Fixed") long italic_angle() { return nitalic_angle(address()); }
     /** @return the value of the {@code is_fixed_pitch} field. */
-    @NativeType("FT_Bool")
-    public boolean is_fixed_pitch() { return nis_fixed_pitch(address()); }
+    public @NativeType("FT_Bool") boolean is_fixed_pitch() { return nis_fixed_pitch(address()); }
     /** @return the value of the {@code underline_position} field. */
-    @NativeType("FT_Short")
-    public short underline_position() { return nunderline_position(address()); }
+    public @NativeType("FT_Short") short underline_position() { return nunderline_position(address()); }
     /** @return the value of the {@code underline_thickness} field. */
-    @NativeType("FT_UShort")
-    public short underline_thickness() { return nunderline_thickness(address()); }
+    public @NativeType("FT_UShort") short underline_thickness() { return nunderline_thickness(address()); }
 
     // -----------------------------------
 
@@ -169,33 +156,33 @@ public class PS_FontInfo extends Struct<PS_FontInfo> {
 
     // -----------------------------------
 
-    /** Unsafe version of {@link #version}. */
+    /** Unsafe version of {@link #version() version}. */
     public static ByteBuffer nversion(long struct) { return memByteBufferNT1(memGetAddress(struct + PS_FontInfo.VERSION)); }
-    /** Unsafe version of {@link #versionString}. */
+    /** Unsafe version of {@link #versionString() versionString}. */
     public static String nversionString(long struct) { return memUTF8(memGetAddress(struct + PS_FontInfo.VERSION)); }
-    /** Unsafe version of {@link #notice}. */
+    /** Unsafe version of {@link #notice() notice}. */
     public static ByteBuffer nnotice(long struct) { return memByteBufferNT1(memGetAddress(struct + PS_FontInfo.NOTICE)); }
-    /** Unsafe version of {@link #noticeString}. */
+    /** Unsafe version of {@link #noticeString() noticeString}. */
     public static String nnoticeString(long struct) { return memUTF8(memGetAddress(struct + PS_FontInfo.NOTICE)); }
-    /** Unsafe version of {@link #full_name}. */
+    /** Unsafe version of {@link #full_name() full_name}. */
     public static ByteBuffer nfull_name(long struct) { return memByteBufferNT1(memGetAddress(struct + PS_FontInfo.FULL_NAME)); }
-    /** Unsafe version of {@link #full_nameString}. */
+    /** Unsafe version of {@link #full_nameString() full_nameString}. */
     public static String nfull_nameString(long struct) { return memUTF8(memGetAddress(struct + PS_FontInfo.FULL_NAME)); }
-    /** Unsafe version of {@link #family_name}. */
+    /** Unsafe version of {@link #family_name() family_name}. */
     public static ByteBuffer nfamily_name(long struct) { return memByteBufferNT1(memGetAddress(struct + PS_FontInfo.FAMILY_NAME)); }
-    /** Unsafe version of {@link #family_nameString}. */
+    /** Unsafe version of {@link #family_nameString() family_nameString}. */
     public static String nfamily_nameString(long struct) { return memUTF8(memGetAddress(struct + PS_FontInfo.FAMILY_NAME)); }
-    /** Unsafe version of {@link #weight}. */
+    /** Unsafe version of {@link #weight() weight}. */
     public static ByteBuffer nweight(long struct) { return memByteBufferNT1(memGetAddress(struct + PS_FontInfo.WEIGHT)); }
-    /** Unsafe version of {@link #weightString}. */
+    /** Unsafe version of {@link #weightString() weightString}. */
     public static String nweightString(long struct) { return memUTF8(memGetAddress(struct + PS_FontInfo.WEIGHT)); }
-    /** Unsafe version of {@link #italic_angle}. */
+    /** Unsafe version of {@link #italic_angle() italic_angle}. */
     public static long nitalic_angle(long struct) { return memGetCLong(struct + PS_FontInfo.ITALIC_ANGLE); }
-    /** Unsafe version of {@link #is_fixed_pitch}. */
+    /** Unsafe version of {@link #is_fixed_pitch() is_fixed_pitch}. */
     public static boolean nis_fixed_pitch(long struct) { return memGetByte(struct + PS_FontInfo.IS_FIXED_PITCH) != 0; }
-    /** Unsafe version of {@link #underline_position}. */
+    /** Unsafe version of {@link #underline_position() underline_position}. */
     public static short nunderline_position(long struct) { return memGetShort(struct + PS_FontInfo.UNDERLINE_POSITION); }
-    /** Unsafe version of {@link #underline_thickness}. */
+    /** Unsafe version of {@link #underline_thickness() underline_thickness}. */
     public static short nunderline_thickness(long struct) { return memGetShort(struct + PS_FontInfo.UNDERLINE_THICKNESS); }
 
     // -----------------------------------
@@ -242,47 +229,33 @@ public class PS_FontInfo extends Struct<PS_FontInfo> {
         }
 
         /** @return a {@link ByteBuffer} view of the null-terminated string pointed to by the {@code version} field. */
-        @NativeType("FT_String *")
-        public ByteBuffer version() { return PS_FontInfo.nversion(address()); }
+        public @NativeType("FT_String *") ByteBuffer version() { return PS_FontInfo.nversion(address()); }
         /** @return the null-terminated string pointed to by the {@code version} field. */
-        @NativeType("FT_String *")
-        public String versionString() { return PS_FontInfo.nversionString(address()); }
+        public @NativeType("FT_String *") String versionString() { return PS_FontInfo.nversionString(address()); }
         /** @return a {@link ByteBuffer} view of the null-terminated string pointed to by the {@code notice} field. */
-        @NativeType("FT_String *")
-        public ByteBuffer notice() { return PS_FontInfo.nnotice(address()); }
+        public @NativeType("FT_String *") ByteBuffer notice() { return PS_FontInfo.nnotice(address()); }
         /** @return the null-terminated string pointed to by the {@code notice} field. */
-        @NativeType("FT_String *")
-        public String noticeString() { return PS_FontInfo.nnoticeString(address()); }
+        public @NativeType("FT_String *") String noticeString() { return PS_FontInfo.nnoticeString(address()); }
         /** @return a {@link ByteBuffer} view of the null-terminated string pointed to by the {@code full_name} field. */
-        @NativeType("FT_String *")
-        public ByteBuffer full_name() { return PS_FontInfo.nfull_name(address()); }
+        public @NativeType("FT_String *") ByteBuffer full_name() { return PS_FontInfo.nfull_name(address()); }
         /** @return the null-terminated string pointed to by the {@code full_name} field. */
-        @NativeType("FT_String *")
-        public String full_nameString() { return PS_FontInfo.nfull_nameString(address()); }
+        public @NativeType("FT_String *") String full_nameString() { return PS_FontInfo.nfull_nameString(address()); }
         /** @return a {@link ByteBuffer} view of the null-terminated string pointed to by the {@code family_name} field. */
-        @NativeType("FT_String *")
-        public ByteBuffer family_name() { return PS_FontInfo.nfamily_name(address()); }
+        public @NativeType("FT_String *") ByteBuffer family_name() { return PS_FontInfo.nfamily_name(address()); }
         /** @return the null-terminated string pointed to by the {@code family_name} field. */
-        @NativeType("FT_String *")
-        public String family_nameString() { return PS_FontInfo.nfamily_nameString(address()); }
+        public @NativeType("FT_String *") String family_nameString() { return PS_FontInfo.nfamily_nameString(address()); }
         /** @return a {@link ByteBuffer} view of the null-terminated string pointed to by the {@code weight} field. */
-        @NativeType("FT_String *")
-        public ByteBuffer weight() { return PS_FontInfo.nweight(address()); }
+        public @NativeType("FT_String *") ByteBuffer weight() { return PS_FontInfo.nweight(address()); }
         /** @return the null-terminated string pointed to by the {@code weight} field. */
-        @NativeType("FT_String *")
-        public String weightString() { return PS_FontInfo.nweightString(address()); }
+        public @NativeType("FT_String *") String weightString() { return PS_FontInfo.nweightString(address()); }
         /** @return the value of the {@code italic_angle} field. */
-        @NativeType("FT_Fixed")
-        public long italic_angle() { return PS_FontInfo.nitalic_angle(address()); }
+        public @NativeType("FT_Fixed") long italic_angle() { return PS_FontInfo.nitalic_angle(address()); }
         /** @return the value of the {@code is_fixed_pitch} field. */
-        @NativeType("FT_Bool")
-        public boolean is_fixed_pitch() { return PS_FontInfo.nis_fixed_pitch(address()); }
+        public @NativeType("FT_Bool") boolean is_fixed_pitch() { return PS_FontInfo.nis_fixed_pitch(address()); }
         /** @return the value of the {@code underline_position} field. */
-        @NativeType("FT_Short")
-        public short underline_position() { return PS_FontInfo.nunderline_position(address()); }
+        public @NativeType("FT_Short") short underline_position() { return PS_FontInfo.nunderline_position(address()); }
         /** @return the value of the {@code underline_thickness} field. */
-        @NativeType("FT_UShort")
-        public short underline_thickness() { return PS_FontInfo.nunderline_thickness(address()); }
+        public @NativeType("FT_UShort") short underline_thickness() { return PS_FontInfo.nunderline_thickness(address()); }
 
     }
 

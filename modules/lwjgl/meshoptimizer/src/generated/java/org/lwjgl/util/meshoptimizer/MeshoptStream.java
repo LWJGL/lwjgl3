@@ -14,7 +14,6 @@ import org.lwjgl.system.*;
 
 import static org.lwjgl.system.Checks.*;
 import static org.lwjgl.system.MemoryUtil.*;
-import static org.lwjgl.system.MemoryStack.*;
 
 /**
  * <pre>{@code
@@ -40,7 +39,7 @@ public class MeshoptStream extends Struct<MeshoptStream> implements NativeResour
         STRIDE;
 
     static {
-        Layout layout = __struct(
+        var layout = __struct(
             __member(POINTER_SIZE),
             __member(POINTER_SIZE),
             __member(POINTER_SIZE)
@@ -70,21 +69,19 @@ public class MeshoptStream extends Struct<MeshoptStream> implements NativeResour
      * <p>The created instance holds a strong reference to the container object.</p>
      */
     public MeshoptStream(ByteBuffer container) {
-        super(memAddress(container), __checkContainer(container, SIZEOF));
+        __checkContainer(container, SIZEOF);
+        super(memAddress(container), container);
     }
 
     @Override
     public int sizeof() { return SIZEOF; }
 
     /** @return a {@link ByteBuffer} view of the data pointed to by the {@code data} field. */
-    @NativeType("void const *")
-    public ByteBuffer data(int capacity) { return ndata(address(), capacity); }
+    public @NativeType("void const *") ByteBuffer data(int capacity) { return ndata(address(), capacity); }
     /** @return the value of the {@code size} field. */
-    @NativeType("size_t")
-    public long size() { return nsize(address()); }
+    public @NativeType("size_t") long size() { return nsize(address()); }
     /** @return the value of the {@code stride} field. */
-    @NativeType("size_t")
-    public long stride() { return nstride(address()); }
+    public @NativeType("size_t") long stride() { return nstride(address()); }
 
     /** Sets the address of the specified {@link ByteBuffer} to the {@code data} field. */
     public MeshoptStream data(@NativeType("void const *") ByteBuffer value) { ndata(address(), value); return this; }
@@ -102,7 +99,6 @@ public class MeshoptStream extends Struct<MeshoptStream> implements NativeResour
         data(data);
         size(size);
         stride(stride);
-
         return this;
     }
 
@@ -132,7 +128,7 @@ public class MeshoptStream extends Struct<MeshoptStream> implements NativeResour
 
     /** Returns a new {@code MeshoptStream} instance allocated with {@link BufferUtils}. */
     public static MeshoptStream create() {
-        ByteBuffer container = BufferUtils.createByteBuffer(SIZEOF);
+        var container = BufferUtils.createByteBuffer(SIZEOF);
         return new MeshoptStream(memAddress(container), container);
     }
 
@@ -170,7 +166,7 @@ public class MeshoptStream extends Struct<MeshoptStream> implements NativeResour
      * @param capacity the buffer capacity
      */
     public static MeshoptStream.Buffer create(int capacity) {
-        ByteBuffer container = __create(capacity, SIZEOF);
+        var container = __create(capacity, SIZEOF);
         return new Buffer(memAddress(container), container, -1, 0, capacity, capacity);
     }
 
@@ -231,9 +227,9 @@ public class MeshoptStream extends Struct<MeshoptStream> implements NativeResour
 
     /** Unsafe version of {@link #data(int) data}. */
     public static ByteBuffer ndata(long struct, int capacity) { return memByteBuffer(memGetAddress(struct + MeshoptStream.DATA), capacity); }
-    /** Unsafe version of {@link #size}. */
+    /** Unsafe version of {@link #size() size}. */
     public static long nsize(long struct) { return memGetAddress(struct + MeshoptStream.SIZE); }
-    /** Unsafe version of {@link #stride}. */
+    /** Unsafe version of {@link #stride() stride}. */
     public static long nstride(long struct) { return memGetAddress(struct + MeshoptStream.STRIDE); }
 
     /** Unsafe version of {@link #data(ByteBuffer) data}. */
@@ -296,14 +292,11 @@ public class MeshoptStream extends Struct<MeshoptStream> implements NativeResour
         }
 
         /** @return a {@link ByteBuffer} view of the data pointed to by the {@code data} field. */
-        @NativeType("void const *")
-        public ByteBuffer data(int capacity) { return MeshoptStream.ndata(address(), capacity); }
+        public @NativeType("void const *") ByteBuffer data(int capacity) { return MeshoptStream.ndata(address(), capacity); }
         /** @return the value of the {@code size} field. */
-        @NativeType("size_t")
-        public long size() { return MeshoptStream.nsize(address()); }
+        public @NativeType("size_t") long size() { return MeshoptStream.nsize(address()); }
         /** @return the value of the {@code stride} field. */
-        @NativeType("size_t")
-        public long stride() { return MeshoptStream.nstride(address()); }
+        public @NativeType("size_t") long stride() { return MeshoptStream.nstride(address()); }
 
         /** Sets the address of the specified {@link ByteBuffer} to the {@code data} field. */
         public MeshoptStream.Buffer data(@NativeType("void const *") ByteBuffer value) { MeshoptStream.ndata(address(), value); return this; }

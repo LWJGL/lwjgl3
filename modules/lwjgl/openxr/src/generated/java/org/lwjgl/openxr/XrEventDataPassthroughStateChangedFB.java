@@ -13,7 +13,6 @@ import org.lwjgl.*;
 import org.lwjgl.system.*;
 
 import static org.lwjgl.system.MemoryUtil.*;
-import static org.lwjgl.system.MemoryStack.*;
 
 /**
  * <pre>{@code
@@ -38,7 +37,7 @@ public class XrEventDataPassthroughStateChangedFB extends Struct<XrEventDataPass
         FLAGS;
 
     static {
-        Layout layout = __struct(
+        var layout = __struct(
             __member(4),
             __member(POINTER_SIZE),
             __member(8)
@@ -68,21 +67,19 @@ public class XrEventDataPassthroughStateChangedFB extends Struct<XrEventDataPass
      * <p>The created instance holds a strong reference to the container object.</p>
      */
     public XrEventDataPassthroughStateChangedFB(ByteBuffer container) {
-        super(memAddress(container), __checkContainer(container, SIZEOF));
+        __checkContainer(container, SIZEOF);
+        super(memAddress(container), container);
     }
 
     @Override
     public int sizeof() { return SIZEOF; }
 
     /** @return the value of the {@code type} field. */
-    @NativeType("XrStructureType")
-    public int type() { return ntype(address()); }
+    public @NativeType("XrStructureType") int type() { return ntype(address()); }
     /** @return the value of the {@code next} field. */
-    @NativeType("void const *")
-    public long next() { return nnext(address()); }
+    public @NativeType("void const *") long next() { return nnext(address()); }
     /** @return the value of the {@code flags} field. */
-    @NativeType("XrPassthroughStateChangedFlagsFB")
-    public long flags() { return nflags(address()); }
+    public @NativeType("XrPassthroughStateChangedFlagsFB") long flags() { return nflags(address()); }
 
     /** Sets the specified value to the {@code type} field. */
     public XrEventDataPassthroughStateChangedFB type(@NativeType("XrStructureType") int value) { ntype(address(), value); return this; }
@@ -98,7 +95,6 @@ public class XrEventDataPassthroughStateChangedFB extends Struct<XrEventDataPass
     ) {
         type(type);
         next(next);
-
         return this;
     }
 
@@ -128,7 +124,7 @@ public class XrEventDataPassthroughStateChangedFB extends Struct<XrEventDataPass
 
     /** Returns a new {@code XrEventDataPassthroughStateChangedFB} instance allocated with {@link BufferUtils}. */
     public static XrEventDataPassthroughStateChangedFB create() {
-        ByteBuffer container = BufferUtils.createByteBuffer(SIZEOF);
+        var container = BufferUtils.createByteBuffer(SIZEOF);
         return new XrEventDataPassthroughStateChangedFB(memAddress(container), container);
     }
 
@@ -171,7 +167,7 @@ public class XrEventDataPassthroughStateChangedFB extends Struct<XrEventDataPass
      * @param capacity the buffer capacity
      */
     public static XrEventDataPassthroughStateChangedFB.Buffer create(int capacity) {
-        ByteBuffer container = __create(capacity, SIZEOF);
+        var container = __create(capacity, SIZEOF);
         return new Buffer(memAddress(container), container, -1, 0, capacity, capacity);
     }
 
@@ -235,11 +231,11 @@ public class XrEventDataPassthroughStateChangedFB extends Struct<XrEventDataPass
 
     // -----------------------------------
 
-    /** Unsafe version of {@link #type}. */
+    /** Unsafe version of {@link #type() type}. */
     public static int ntype(long struct) { return memGetInt(struct + XrEventDataPassthroughStateChangedFB.TYPE); }
-    /** Unsafe version of {@link #next}. */
+    /** Unsafe version of {@link #next() next}. */
     public static long nnext(long struct) { return memGetAddress(struct + XrEventDataPassthroughStateChangedFB.NEXT); }
-    /** Unsafe version of {@link #flags}. */
+    /** Unsafe version of {@link #flags() flags}. */
     public static long nflags(long struct) { return memGetLong(struct + XrEventDataPassthroughStateChangedFB.FLAGS); }
 
     /** Unsafe version of {@link #type(int) type}. */
@@ -291,14 +287,11 @@ public class XrEventDataPassthroughStateChangedFB extends Struct<XrEventDataPass
         }
 
         /** @return the value of the {@code type} field. */
-        @NativeType("XrStructureType")
-        public int type() { return XrEventDataPassthroughStateChangedFB.ntype(address()); }
+        public @NativeType("XrStructureType") int type() { return XrEventDataPassthroughStateChangedFB.ntype(address()); }
         /** @return the value of the {@code next} field. */
-        @NativeType("void const *")
-        public long next() { return XrEventDataPassthroughStateChangedFB.nnext(address()); }
+        public @NativeType("void const *") long next() { return XrEventDataPassthroughStateChangedFB.nnext(address()); }
         /** @return the value of the {@code flags} field. */
-        @NativeType("XrPassthroughStateChangedFlagsFB")
-        public long flags() { return XrEventDataPassthroughStateChangedFB.nflags(address()); }
+        public @NativeType("XrPassthroughStateChangedFlagsFB") long flags() { return XrEventDataPassthroughStateChangedFB.nflags(address()); }
 
         /** Sets the specified value to the {@code type} field. */
         public XrEventDataPassthroughStateChangedFB.Buffer type(@NativeType("XrStructureType") int value) { XrEventDataPassthroughStateChangedFB.ntype(address(), value); return this; }

@@ -13,7 +13,6 @@ import org.lwjgl.*;
 import org.lwjgl.system.*;
 
 import static org.lwjgl.system.MemoryUtil.*;
-import static org.lwjgl.system.MemoryStack.*;
 
 /**
  * <pre>{@code
@@ -50,7 +49,7 @@ public class VmaAllocationCreateInfo extends Struct<VmaAllocationCreateInfo> imp
         MINALIGNMENT;
 
     static {
-        Layout layout = __struct(
+        var layout = __struct(
             __member(4),
             __member(4),
             __member(4),
@@ -92,38 +91,31 @@ public class VmaAllocationCreateInfo extends Struct<VmaAllocationCreateInfo> imp
      * <p>The created instance holds a strong reference to the container object.</p>
      */
     public VmaAllocationCreateInfo(ByteBuffer container) {
-        super(memAddress(container), __checkContainer(container, SIZEOF));
+        __checkContainer(container, SIZEOF);
+        super(memAddress(container), container);
     }
 
     @Override
     public int sizeof() { return SIZEOF; }
 
     /** @return the value of the {@code flags} field. */
-    @NativeType("VmaAllocationCreateFlags")
-    public int flags() { return nflags(address()); }
+    public @NativeType("VmaAllocationCreateFlags") int flags() { return nflags(address()); }
     /** @return the value of the {@code usage} field. */
-    @NativeType("VmaMemoryUsage")
-    public int usage() { return nusage(address()); }
+    public @NativeType("VmaMemoryUsage") int usage() { return nusage(address()); }
     /** @return the value of the {@code requiredFlags} field. */
-    @NativeType("VkMemoryPropertyFlags")
-    public int requiredFlags() { return nrequiredFlags(address()); }
+    public @NativeType("VkMemoryPropertyFlags") int requiredFlags() { return nrequiredFlags(address()); }
     /** @return the value of the {@code preferredFlags} field. */
-    @NativeType("VkMemoryPropertyFlags")
-    public int preferredFlags() { return npreferredFlags(address()); }
+    public @NativeType("VkMemoryPropertyFlags") int preferredFlags() { return npreferredFlags(address()); }
     /** @return the value of the {@code memoryTypeBits} field. */
-    @NativeType("uint32_t")
-    public int memoryTypeBits() { return nmemoryTypeBits(address()); }
+    public @NativeType("uint32_t") int memoryTypeBits() { return nmemoryTypeBits(address()); }
     /** @return the value of the {@code pool} field. */
-    @NativeType("VmaPool")
-    public long pool() { return npool(address()); }
+    public @NativeType("VmaPool") long pool() { return npool(address()); }
     /** @return the value of the {@code pUserData} field. */
-    @NativeType("void *")
-    public long pUserData() { return npUserData(address()); }
+    public @NativeType("void *") long pUserData() { return npUserData(address()); }
     /** @return the value of the {@code priority} field. */
     public float priority() { return npriority(address()); }
     /** @return the value of the {@code minAlignment} field. */
-    @NativeType("VkDeviceSize")
-    public long minAlignment() { return nminAlignment(address()); }
+    public @NativeType("VkDeviceSize") long minAlignment() { return nminAlignment(address()); }
 
     /** Sets the specified value to the {@code flags} field. */
     public VmaAllocationCreateInfo flags(@NativeType("VmaAllocationCreateFlags") int value) { nflags(address(), value); return this; }
@@ -165,7 +157,6 @@ public class VmaAllocationCreateInfo extends Struct<VmaAllocationCreateInfo> imp
         pUserData(pUserData);
         priority(priority);
         minAlignment(minAlignment);
-
         return this;
     }
 
@@ -195,7 +186,7 @@ public class VmaAllocationCreateInfo extends Struct<VmaAllocationCreateInfo> imp
 
     /** Returns a new {@code VmaAllocationCreateInfo} instance allocated with {@link BufferUtils}. */
     public static VmaAllocationCreateInfo create() {
-        ByteBuffer container = BufferUtils.createByteBuffer(SIZEOF);
+        var container = BufferUtils.createByteBuffer(SIZEOF);
         return new VmaAllocationCreateInfo(memAddress(container), container);
     }
 
@@ -233,7 +224,7 @@ public class VmaAllocationCreateInfo extends Struct<VmaAllocationCreateInfo> imp
      * @param capacity the buffer capacity
      */
     public static VmaAllocationCreateInfo.Buffer create(int capacity) {
-        ByteBuffer container = __create(capacity, SIZEOF);
+        var container = __create(capacity, SIZEOF);
         return new Buffer(memAddress(container), container, -1, 0, capacity, capacity);
     }
 
@@ -292,23 +283,23 @@ public class VmaAllocationCreateInfo extends Struct<VmaAllocationCreateInfo> imp
 
     // -----------------------------------
 
-    /** Unsafe version of {@link #flags}. */
+    /** Unsafe version of {@link #flags() flags}. */
     public static int nflags(long struct) { return memGetInt(struct + VmaAllocationCreateInfo.FLAGS); }
-    /** Unsafe version of {@link #usage}. */
+    /** Unsafe version of {@link #usage() usage}. */
     public static int nusage(long struct) { return memGetInt(struct + VmaAllocationCreateInfo.USAGE); }
-    /** Unsafe version of {@link #requiredFlags}. */
+    /** Unsafe version of {@link #requiredFlags() requiredFlags}. */
     public static int nrequiredFlags(long struct) { return memGetInt(struct + VmaAllocationCreateInfo.REQUIREDFLAGS); }
-    /** Unsafe version of {@link #preferredFlags}. */
+    /** Unsafe version of {@link #preferredFlags() preferredFlags}. */
     public static int npreferredFlags(long struct) { return memGetInt(struct + VmaAllocationCreateInfo.PREFERREDFLAGS); }
-    /** Unsafe version of {@link #memoryTypeBits}. */
+    /** Unsafe version of {@link #memoryTypeBits() memoryTypeBits}. */
     public static int nmemoryTypeBits(long struct) { return memGetInt(struct + VmaAllocationCreateInfo.MEMORYTYPEBITS); }
-    /** Unsafe version of {@link #pool}. */
+    /** Unsafe version of {@link #pool() pool}. */
     public static long npool(long struct) { return memGetAddress(struct + VmaAllocationCreateInfo.POOL); }
-    /** Unsafe version of {@link #pUserData}. */
+    /** Unsafe version of {@link #pUserData() pUserData}. */
     public static long npUserData(long struct) { return memGetAddress(struct + VmaAllocationCreateInfo.PUSERDATA); }
-    /** Unsafe version of {@link #priority}. */
+    /** Unsafe version of {@link #priority() priority}. */
     public static float npriority(long struct) { return memGetFloat(struct + VmaAllocationCreateInfo.PRIORITY); }
-    /** Unsafe version of {@link #minAlignment}. */
+    /** Unsafe version of {@link #minAlignment() minAlignment}. */
     public static long nminAlignment(long struct) { return memGetLong(struct + VmaAllocationCreateInfo.MINALIGNMENT); }
 
     /** Unsafe version of {@link #flags(int) flags}. */
@@ -374,31 +365,23 @@ public class VmaAllocationCreateInfo extends Struct<VmaAllocationCreateInfo> imp
         }
 
         /** @return the value of the {@code flags} field. */
-        @NativeType("VmaAllocationCreateFlags")
-        public int flags() { return VmaAllocationCreateInfo.nflags(address()); }
+        public @NativeType("VmaAllocationCreateFlags") int flags() { return VmaAllocationCreateInfo.nflags(address()); }
         /** @return the value of the {@code usage} field. */
-        @NativeType("VmaMemoryUsage")
-        public int usage() { return VmaAllocationCreateInfo.nusage(address()); }
+        public @NativeType("VmaMemoryUsage") int usage() { return VmaAllocationCreateInfo.nusage(address()); }
         /** @return the value of the {@code requiredFlags} field. */
-        @NativeType("VkMemoryPropertyFlags")
-        public int requiredFlags() { return VmaAllocationCreateInfo.nrequiredFlags(address()); }
+        public @NativeType("VkMemoryPropertyFlags") int requiredFlags() { return VmaAllocationCreateInfo.nrequiredFlags(address()); }
         /** @return the value of the {@code preferredFlags} field. */
-        @NativeType("VkMemoryPropertyFlags")
-        public int preferredFlags() { return VmaAllocationCreateInfo.npreferredFlags(address()); }
+        public @NativeType("VkMemoryPropertyFlags") int preferredFlags() { return VmaAllocationCreateInfo.npreferredFlags(address()); }
         /** @return the value of the {@code memoryTypeBits} field. */
-        @NativeType("uint32_t")
-        public int memoryTypeBits() { return VmaAllocationCreateInfo.nmemoryTypeBits(address()); }
+        public @NativeType("uint32_t") int memoryTypeBits() { return VmaAllocationCreateInfo.nmemoryTypeBits(address()); }
         /** @return the value of the {@code pool} field. */
-        @NativeType("VmaPool")
-        public long pool() { return VmaAllocationCreateInfo.npool(address()); }
+        public @NativeType("VmaPool") long pool() { return VmaAllocationCreateInfo.npool(address()); }
         /** @return the value of the {@code pUserData} field. */
-        @NativeType("void *")
-        public long pUserData() { return VmaAllocationCreateInfo.npUserData(address()); }
+        public @NativeType("void *") long pUserData() { return VmaAllocationCreateInfo.npUserData(address()); }
         /** @return the value of the {@code priority} field. */
         public float priority() { return VmaAllocationCreateInfo.npriority(address()); }
         /** @return the value of the {@code minAlignment} field. */
-        @NativeType("VkDeviceSize")
-        public long minAlignment() { return VmaAllocationCreateInfo.nminAlignment(address()); }
+        public @NativeType("VkDeviceSize") long minAlignment() { return VmaAllocationCreateInfo.nminAlignment(address()); }
 
         /** Sets the specified value to the {@code flags} field. */
         public VmaAllocationCreateInfo.Buffer flags(@NativeType("VmaAllocationCreateFlags") int value) { VmaAllocationCreateInfo.nflags(address(), value); return this; }

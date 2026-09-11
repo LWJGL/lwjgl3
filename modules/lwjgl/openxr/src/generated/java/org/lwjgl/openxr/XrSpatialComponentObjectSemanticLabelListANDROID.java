@@ -14,7 +14,6 @@ import org.lwjgl.system.*;
 
 import static org.lwjgl.system.Checks.*;
 import static org.lwjgl.system.MemoryUtil.*;
-import static org.lwjgl.system.MemoryStack.*;
 
 /**
  * <pre>{@code
@@ -41,7 +40,7 @@ public class XrSpatialComponentObjectSemanticLabelListANDROID extends Struct<XrS
         SEMANTICLABELS;
 
     static {
-        Layout layout = __struct(
+        var layout = __struct(
             __member(4),
             __member(POINTER_SIZE),
             __member(4),
@@ -73,24 +72,21 @@ public class XrSpatialComponentObjectSemanticLabelListANDROID extends Struct<XrS
      * <p>The created instance holds a strong reference to the container object.</p>
      */
     public XrSpatialComponentObjectSemanticLabelListANDROID(ByteBuffer container) {
-        super(memAddress(container), __checkContainer(container, SIZEOF));
+        __checkContainer(container, SIZEOF);
+        super(memAddress(container), container);
     }
 
     @Override
     public int sizeof() { return SIZEOF; }
 
     /** @return the value of the {@code type} field. */
-    @NativeType("XrStructureType")
-    public int type() { return ntype(address()); }
+    public @NativeType("XrStructureType") int type() { return ntype(address()); }
     /** @return the value of the {@code next} field. */
-    @NativeType("void *")
-    public long next() { return nnext(address()); }
+    public @NativeType("void *") long next() { return nnext(address()); }
     /** @return the value of the {@code semanticLabelCount} field. */
-    @NativeType("uint32_t")
-    public int semanticLabelCount() { return nsemanticLabelCount(address()); }
+    public @NativeType("uint32_t") int semanticLabelCount() { return nsemanticLabelCount(address()); }
     /** @return a {@link IntBuffer} view of the data pointed to by the {@code semanticLabels} field. */
-    @NativeType("XrSpatialObjectSemanticLabelANDROID *")
-    public IntBuffer semanticLabels() { return nsemanticLabels(address()); }
+    public @NativeType("XrSpatialObjectSemanticLabelANDROID *") IntBuffer semanticLabels() { return nsemanticLabels(address()); }
 
     /** Sets the specified value to the {@code type} field. */
     public XrSpatialComponentObjectSemanticLabelListANDROID type(@NativeType("XrStructureType") int value) { ntype(address(), value); return this; }
@@ -110,7 +106,6 @@ public class XrSpatialComponentObjectSemanticLabelListANDROID extends Struct<XrS
         type(type);
         next(next);
         semanticLabels(semanticLabels);
-
         return this;
     }
 
@@ -140,7 +135,7 @@ public class XrSpatialComponentObjectSemanticLabelListANDROID extends Struct<XrS
 
     /** Returns a new {@code XrSpatialComponentObjectSemanticLabelListANDROID} instance allocated with {@link BufferUtils}. */
     public static XrSpatialComponentObjectSemanticLabelListANDROID create() {
-        ByteBuffer container = BufferUtils.createByteBuffer(SIZEOF);
+        var container = BufferUtils.createByteBuffer(SIZEOF);
         return new XrSpatialComponentObjectSemanticLabelListANDROID(memAddress(container), container);
     }
 
@@ -178,7 +173,7 @@ public class XrSpatialComponentObjectSemanticLabelListANDROID extends Struct<XrS
      * @param capacity the buffer capacity
      */
     public static XrSpatialComponentObjectSemanticLabelListANDROID.Buffer create(int capacity) {
-        ByteBuffer container = __create(capacity, SIZEOF);
+        var container = __create(capacity, SIZEOF);
         return new Buffer(memAddress(container), container, -1, 0, capacity, capacity);
     }
 
@@ -237,11 +232,11 @@ public class XrSpatialComponentObjectSemanticLabelListANDROID extends Struct<XrS
 
     // -----------------------------------
 
-    /** Unsafe version of {@link #type}. */
+    /** Unsafe version of {@link #type() type}. */
     public static int ntype(long struct) { return memGetInt(struct + XrSpatialComponentObjectSemanticLabelListANDROID.TYPE); }
-    /** Unsafe version of {@link #next}. */
+    /** Unsafe version of {@link #next() next}. */
     public static long nnext(long struct) { return memGetAddress(struct + XrSpatialComponentObjectSemanticLabelListANDROID.NEXT); }
-    /** Unsafe version of {@link #semanticLabelCount}. */
+    /** Unsafe version of {@link #semanticLabelCount() semanticLabelCount}. */
     public static int nsemanticLabelCount(long struct) { return memGetInt(struct + XrSpatialComponentObjectSemanticLabelListANDROID.SEMANTICLABELCOUNT); }
     /** Unsafe version of {@link #semanticLabels() semanticLabels}. */
     public static IntBuffer nsemanticLabels(long struct) { return memIntBuffer(memGetAddress(struct + XrSpatialComponentObjectSemanticLabelListANDROID.SEMANTICLABELS), nsemanticLabelCount(struct)); }
@@ -253,7 +248,10 @@ public class XrSpatialComponentObjectSemanticLabelListANDROID extends Struct<XrS
     /** Sets the specified value to the {@code semanticLabelCount} field of the specified {@code struct}. */
     public static void nsemanticLabelCount(long struct, int value) { memPutInt(struct + XrSpatialComponentObjectSemanticLabelListANDROID.SEMANTICLABELCOUNT, value); }
     /** Unsafe version of {@link #semanticLabels(IntBuffer) semanticLabels}. */
-    public static void nsemanticLabels(long struct, IntBuffer value) { memPutAddress(struct + XrSpatialComponentObjectSemanticLabelListANDROID.SEMANTICLABELS, memAddress(value)); nsemanticLabelCount(struct, value.remaining()); }
+    public static void nsemanticLabels(long struct, IntBuffer value) {
+        memPutAddress(struct + XrSpatialComponentObjectSemanticLabelListANDROID.SEMANTICLABELS, memAddress(value));
+        nsemanticLabelCount(struct, value.remaining());
+    }
 
     /**
      * Validates pointer members that should not be {@code NULL}.
@@ -308,17 +306,13 @@ public class XrSpatialComponentObjectSemanticLabelListANDROID extends Struct<XrS
         }
 
         /** @return the value of the {@code type} field. */
-        @NativeType("XrStructureType")
-        public int type() { return XrSpatialComponentObjectSemanticLabelListANDROID.ntype(address()); }
+        public @NativeType("XrStructureType") int type() { return XrSpatialComponentObjectSemanticLabelListANDROID.ntype(address()); }
         /** @return the value of the {@code next} field. */
-        @NativeType("void *")
-        public long next() { return XrSpatialComponentObjectSemanticLabelListANDROID.nnext(address()); }
+        public @NativeType("void *") long next() { return XrSpatialComponentObjectSemanticLabelListANDROID.nnext(address()); }
         /** @return the value of the {@code semanticLabelCount} field. */
-        @NativeType("uint32_t")
-        public int semanticLabelCount() { return XrSpatialComponentObjectSemanticLabelListANDROID.nsemanticLabelCount(address()); }
+        public @NativeType("uint32_t") int semanticLabelCount() { return XrSpatialComponentObjectSemanticLabelListANDROID.nsemanticLabelCount(address()); }
         /** @return a {@link IntBuffer} view of the data pointed to by the {@code semanticLabels} field. */
-        @NativeType("XrSpatialObjectSemanticLabelANDROID *")
-        public IntBuffer semanticLabels() { return XrSpatialComponentObjectSemanticLabelListANDROID.nsemanticLabels(address()); }
+        public @NativeType("XrSpatialObjectSemanticLabelANDROID *") IntBuffer semanticLabels() { return XrSpatialComponentObjectSemanticLabelListANDROID.nsemanticLabels(address()); }
 
         /** Sets the specified value to the {@code type} field. */
         public XrSpatialComponentObjectSemanticLabelListANDROID.Buffer type(@NativeType("XrStructureType") int value) { XrSpatialComponentObjectSemanticLabelListANDROID.ntype(address(), value); return this; }

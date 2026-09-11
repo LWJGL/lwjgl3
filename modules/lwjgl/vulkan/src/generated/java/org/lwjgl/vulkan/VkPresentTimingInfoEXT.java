@@ -13,7 +13,6 @@ import org.lwjgl.*;
 import org.lwjgl.system.*;
 
 import static org.lwjgl.system.MemoryUtil.*;
-import static org.lwjgl.system.MemoryStack.*;
 
 /**
  * <pre>{@code
@@ -46,7 +45,7 @@ public class VkPresentTimingInfoEXT extends Struct<VkPresentTimingInfoEXT> imple
         TARGETTIMEDOMAINPRESENTSTAGE;
 
     static {
-        Layout layout = __struct(
+        var layout = __struct(
             __member(4),
             __member(POINTER_SIZE),
             __member(4),
@@ -84,33 +83,27 @@ public class VkPresentTimingInfoEXT extends Struct<VkPresentTimingInfoEXT> imple
      * <p>The created instance holds a strong reference to the container object.</p>
      */
     public VkPresentTimingInfoEXT(ByteBuffer container) {
-        super(memAddress(container), __checkContainer(container, SIZEOF));
+        __checkContainer(container, SIZEOF);
+        super(memAddress(container), container);
     }
 
     @Override
     public int sizeof() { return SIZEOF; }
 
     /** @return the value of the {@code sType} field. */
-    @NativeType("VkStructureType")
-    public int sType() { return nsType(address()); }
+    public @NativeType("VkStructureType") int sType() { return nsType(address()); }
     /** @return the value of the {@code pNext} field. */
-    @NativeType("void const *")
-    public long pNext() { return npNext(address()); }
+    public @NativeType("void const *") long pNext() { return npNext(address()); }
     /** @return the value of the {@code flags} field. */
-    @NativeType("VkPresentTimingInfoFlagsEXT")
-    public int flags() { return nflags(address()); }
+    public @NativeType("VkPresentTimingInfoFlagsEXT") int flags() { return nflags(address()); }
     /** @return the value of the {@code targetTime} field. */
-    @NativeType("uint64_t")
-    public long targetTime() { return ntargetTime(address()); }
+    public @NativeType("uint64_t") long targetTime() { return ntargetTime(address()); }
     /** @return the value of the {@code timeDomainId} field. */
-    @NativeType("uint64_t")
-    public long timeDomainId() { return ntimeDomainId(address()); }
+    public @NativeType("uint64_t") long timeDomainId() { return ntimeDomainId(address()); }
     /** @return the value of the {@code presentStageQueries} field. */
-    @NativeType("VkPresentStageFlagsEXT")
-    public int presentStageQueries() { return npresentStageQueries(address()); }
+    public @NativeType("VkPresentStageFlagsEXT") int presentStageQueries() { return npresentStageQueries(address()); }
     /** @return the value of the {@code targetTimeDomainPresentStage} field. */
-    @NativeType("VkPresentStageFlagsEXT")
-    public int targetTimeDomainPresentStage() { return ntargetTimeDomainPresentStage(address()); }
+    public @NativeType("VkPresentStageFlagsEXT") int targetTimeDomainPresentStage() { return ntargetTimeDomainPresentStage(address()); }
 
     /** Sets the specified value to the {@code sType} field. */
     public VkPresentTimingInfoEXT sType(@NativeType("VkStructureType") int value) { nsType(address(), value); return this; }
@@ -146,7 +139,6 @@ public class VkPresentTimingInfoEXT extends Struct<VkPresentTimingInfoEXT> imple
         timeDomainId(timeDomainId);
         presentStageQueries(presentStageQueries);
         targetTimeDomainPresentStage(targetTimeDomainPresentStage);
-
         return this;
     }
 
@@ -176,7 +168,7 @@ public class VkPresentTimingInfoEXT extends Struct<VkPresentTimingInfoEXT> imple
 
     /** Returns a new {@code VkPresentTimingInfoEXT} instance allocated with {@link BufferUtils}. */
     public static VkPresentTimingInfoEXT create() {
-        ByteBuffer container = BufferUtils.createByteBuffer(SIZEOF);
+        var container = BufferUtils.createByteBuffer(SIZEOF);
         return new VkPresentTimingInfoEXT(memAddress(container), container);
     }
 
@@ -214,7 +206,7 @@ public class VkPresentTimingInfoEXT extends Struct<VkPresentTimingInfoEXT> imple
      * @param capacity the buffer capacity
      */
     public static VkPresentTimingInfoEXT.Buffer create(int capacity) {
-        ByteBuffer container = __create(capacity, SIZEOF);
+        var container = __create(capacity, SIZEOF);
         return new Buffer(memAddress(container), container, -1, 0, capacity, capacity);
     }
 
@@ -273,19 +265,19 @@ public class VkPresentTimingInfoEXT extends Struct<VkPresentTimingInfoEXT> imple
 
     // -----------------------------------
 
-    /** Unsafe version of {@link #sType}. */
+    /** Unsafe version of {@link #sType() sType}. */
     public static int nsType(long struct) { return memGetInt(struct + VkPresentTimingInfoEXT.STYPE); }
-    /** Unsafe version of {@link #pNext}. */
+    /** Unsafe version of {@link #pNext() pNext}. */
     public static long npNext(long struct) { return memGetAddress(struct + VkPresentTimingInfoEXT.PNEXT); }
-    /** Unsafe version of {@link #flags}. */
+    /** Unsafe version of {@link #flags() flags}. */
     public static int nflags(long struct) { return memGetInt(struct + VkPresentTimingInfoEXT.FLAGS); }
-    /** Unsafe version of {@link #targetTime}. */
+    /** Unsafe version of {@link #targetTime() targetTime}. */
     public static long ntargetTime(long struct) { return memGetLong(struct + VkPresentTimingInfoEXT.TARGETTIME); }
-    /** Unsafe version of {@link #timeDomainId}. */
+    /** Unsafe version of {@link #timeDomainId() timeDomainId}. */
     public static long ntimeDomainId(long struct) { return memGetLong(struct + VkPresentTimingInfoEXT.TIMEDOMAINID); }
-    /** Unsafe version of {@link #presentStageQueries}. */
+    /** Unsafe version of {@link #presentStageQueries() presentStageQueries}. */
     public static int npresentStageQueries(long struct) { return memGetInt(struct + VkPresentTimingInfoEXT.PRESENTSTAGEQUERIES); }
-    /** Unsafe version of {@link #targetTimeDomainPresentStage}. */
+    /** Unsafe version of {@link #targetTimeDomainPresentStage() targetTimeDomainPresentStage}. */
     public static int ntargetTimeDomainPresentStage(long struct) { return memGetInt(struct + VkPresentTimingInfoEXT.TARGETTIMEDOMAINPRESENTSTAGE); }
 
     /** Unsafe version of {@link #sType(int) sType}. */
@@ -347,26 +339,19 @@ public class VkPresentTimingInfoEXT extends Struct<VkPresentTimingInfoEXT> imple
         }
 
         /** @return the value of the {@code sType} field. */
-        @NativeType("VkStructureType")
-        public int sType() { return VkPresentTimingInfoEXT.nsType(address()); }
+        public @NativeType("VkStructureType") int sType() { return VkPresentTimingInfoEXT.nsType(address()); }
         /** @return the value of the {@code pNext} field. */
-        @NativeType("void const *")
-        public long pNext() { return VkPresentTimingInfoEXT.npNext(address()); }
+        public @NativeType("void const *") long pNext() { return VkPresentTimingInfoEXT.npNext(address()); }
         /** @return the value of the {@code flags} field. */
-        @NativeType("VkPresentTimingInfoFlagsEXT")
-        public int flags() { return VkPresentTimingInfoEXT.nflags(address()); }
+        public @NativeType("VkPresentTimingInfoFlagsEXT") int flags() { return VkPresentTimingInfoEXT.nflags(address()); }
         /** @return the value of the {@code targetTime} field. */
-        @NativeType("uint64_t")
-        public long targetTime() { return VkPresentTimingInfoEXT.ntargetTime(address()); }
+        public @NativeType("uint64_t") long targetTime() { return VkPresentTimingInfoEXT.ntargetTime(address()); }
         /** @return the value of the {@code timeDomainId} field. */
-        @NativeType("uint64_t")
-        public long timeDomainId() { return VkPresentTimingInfoEXT.ntimeDomainId(address()); }
+        public @NativeType("uint64_t") long timeDomainId() { return VkPresentTimingInfoEXT.ntimeDomainId(address()); }
         /** @return the value of the {@code presentStageQueries} field. */
-        @NativeType("VkPresentStageFlagsEXT")
-        public int presentStageQueries() { return VkPresentTimingInfoEXT.npresentStageQueries(address()); }
+        public @NativeType("VkPresentStageFlagsEXT") int presentStageQueries() { return VkPresentTimingInfoEXT.npresentStageQueries(address()); }
         /** @return the value of the {@code targetTimeDomainPresentStage} field. */
-        @NativeType("VkPresentStageFlagsEXT")
-        public int targetTimeDomainPresentStage() { return VkPresentTimingInfoEXT.ntargetTimeDomainPresentStage(address()); }
+        public @NativeType("VkPresentStageFlagsEXT") int targetTimeDomainPresentStage() { return VkPresentTimingInfoEXT.ntargetTimeDomainPresentStage(address()); }
 
         /** Sets the specified value to the {@code sType} field. */
         public VkPresentTimingInfoEXT.Buffer sType(@NativeType("VkStructureType") int value) { VkPresentTimingInfoEXT.nsType(address(), value); return this; }

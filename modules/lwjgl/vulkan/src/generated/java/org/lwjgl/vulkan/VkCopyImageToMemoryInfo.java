@@ -14,7 +14,6 @@ import org.lwjgl.system.*;
 
 import static org.lwjgl.system.Checks.*;
 import static org.lwjgl.system.MemoryUtil.*;
-import static org.lwjgl.system.MemoryStack.*;
 
 /**
  * <pre><code>
@@ -47,7 +46,7 @@ public class VkCopyImageToMemoryInfo extends Struct<VkCopyImageToMemoryInfo> imp
         PREGIONS;
 
     static {
-        Layout layout = __struct(
+        var layout = __struct(
             __member(4),
             __member(POINTER_SIZE),
             __member(4),
@@ -85,33 +84,27 @@ public class VkCopyImageToMemoryInfo extends Struct<VkCopyImageToMemoryInfo> imp
      * <p>The created instance holds a strong reference to the container object.</p>
      */
     public VkCopyImageToMemoryInfo(ByteBuffer container) {
-        super(memAddress(container), __checkContainer(container, SIZEOF));
+        __checkContainer(container, SIZEOF);
+        super(memAddress(container), container);
     }
 
     @Override
     public int sizeof() { return SIZEOF; }
 
     /** @return the value of the {@code sType} field. */
-    @NativeType("VkStructureType")
-    public int sType() { return nsType(address()); }
+    public @NativeType("VkStructureType") int sType() { return nsType(address()); }
     /** @return the value of the {@code pNext} field. */
-    @NativeType("void const *")
-    public long pNext() { return npNext(address()); }
+    public @NativeType("void const *") long pNext() { return npNext(address()); }
     /** @return the value of the {@code flags} field. */
-    @NativeType("VkHostImageCopyFlags")
-    public int flags() { return nflags(address()); }
+    public @NativeType("VkHostImageCopyFlags") int flags() { return nflags(address()); }
     /** @return the value of the {@code srcImage} field. */
-    @NativeType("VkImage")
-    public long srcImage() { return nsrcImage(address()); }
+    public @NativeType("VkImage") long srcImage() { return nsrcImage(address()); }
     /** @return the value of the {@code srcImageLayout} field. */
-    @NativeType("VkImageLayout")
-    public int srcImageLayout() { return nsrcImageLayout(address()); }
+    public @NativeType("VkImageLayout") int srcImageLayout() { return nsrcImageLayout(address()); }
     /** @return the value of the {@code regionCount} field. */
-    @NativeType("uint32_t")
-    public int regionCount() { return nregionCount(address()); }
+    public @NativeType("uint32_t") int regionCount() { return nregionCount(address()); }
     /** @return a {@link VkImageToMemoryCopy.Buffer} view of the struct array pointed to by the {@code pRegions} field. */
-    @NativeType("VkImageToMemoryCopy const *")
-    public VkImageToMemoryCopy.Buffer pRegions() { return npRegions(address()); }
+    public @NativeType("VkImageToMemoryCopy const *") VkImageToMemoryCopy.Buffer pRegions() { return npRegions(address()); }
 
     /** Sets the specified value to the {@code sType} field. */
     public VkCopyImageToMemoryInfo sType(@NativeType("VkStructureType") int value) { nsType(address(), value); return this; }
@@ -143,7 +136,6 @@ public class VkCopyImageToMemoryInfo extends Struct<VkCopyImageToMemoryInfo> imp
         srcImage(srcImage);
         srcImageLayout(srcImageLayout);
         pRegions(pRegions);
-
         return this;
     }
 
@@ -173,7 +165,7 @@ public class VkCopyImageToMemoryInfo extends Struct<VkCopyImageToMemoryInfo> imp
 
     /** Returns a new {@code VkCopyImageToMemoryInfo} instance allocated with {@link BufferUtils}. */
     public static VkCopyImageToMemoryInfo create() {
-        ByteBuffer container = BufferUtils.createByteBuffer(SIZEOF);
+        var container = BufferUtils.createByteBuffer(SIZEOF);
         return new VkCopyImageToMemoryInfo(memAddress(container), container);
     }
 
@@ -211,7 +203,7 @@ public class VkCopyImageToMemoryInfo extends Struct<VkCopyImageToMemoryInfo> imp
      * @param capacity the buffer capacity
      */
     public static VkCopyImageToMemoryInfo.Buffer create(int capacity) {
-        ByteBuffer container = __create(capacity, SIZEOF);
+        var container = __create(capacity, SIZEOF);
         return new Buffer(memAddress(container), container, -1, 0, capacity, capacity);
     }
 
@@ -270,19 +262,19 @@ public class VkCopyImageToMemoryInfo extends Struct<VkCopyImageToMemoryInfo> imp
 
     // -----------------------------------
 
-    /** Unsafe version of {@link #sType}. */
+    /** Unsafe version of {@link #sType() sType}. */
     public static int nsType(long struct) { return memGetInt(struct + VkCopyImageToMemoryInfo.STYPE); }
-    /** Unsafe version of {@link #pNext}. */
+    /** Unsafe version of {@link #pNext() pNext}. */
     public static long npNext(long struct) { return memGetAddress(struct + VkCopyImageToMemoryInfo.PNEXT); }
-    /** Unsafe version of {@link #flags}. */
+    /** Unsafe version of {@link #flags() flags}. */
     public static int nflags(long struct) { return memGetInt(struct + VkCopyImageToMemoryInfo.FLAGS); }
-    /** Unsafe version of {@link #srcImage}. */
+    /** Unsafe version of {@link #srcImage() srcImage}. */
     public static long nsrcImage(long struct) { return memGetLong(struct + VkCopyImageToMemoryInfo.SRCIMAGE); }
-    /** Unsafe version of {@link #srcImageLayout}. */
+    /** Unsafe version of {@link #srcImageLayout() srcImageLayout}. */
     public static int nsrcImageLayout(long struct) { return memGetInt(struct + VkCopyImageToMemoryInfo.SRCIMAGELAYOUT); }
-    /** Unsafe version of {@link #regionCount}. */
+    /** Unsafe version of {@link #regionCount() regionCount}. */
     public static int nregionCount(long struct) { return memGetInt(struct + VkCopyImageToMemoryInfo.REGIONCOUNT); }
-    /** Unsafe version of {@link #pRegions}. */
+    /** Unsafe version of {@link #pRegions() pRegions}. */
     public static VkImageToMemoryCopy.Buffer npRegions(long struct) { return VkImageToMemoryCopy.create(memGetAddress(struct + VkCopyImageToMemoryInfo.PREGIONS), nregionCount(struct)); }
 
     /** Unsafe version of {@link #sType(int) sType}. */
@@ -298,7 +290,10 @@ public class VkCopyImageToMemoryInfo extends Struct<VkCopyImageToMemoryInfo> imp
     /** Sets the specified value to the {@code regionCount} field of the specified {@code struct}. */
     public static void nregionCount(long struct, int value) { memPutInt(struct + VkCopyImageToMemoryInfo.REGIONCOUNT, value); }
     /** Unsafe version of {@link #pRegions(VkImageToMemoryCopy.Buffer) pRegions}. */
-    public static void npRegions(long struct, VkImageToMemoryCopy.Buffer value) { memPutAddress(struct + VkCopyImageToMemoryInfo.PREGIONS, value.address()); nregionCount(struct, value.remaining()); }
+    public static void npRegions(long struct, VkImageToMemoryCopy.Buffer value) {
+        memPutAddress(struct + VkCopyImageToMemoryInfo.PREGIONS, value.address());
+        nregionCount(struct, value.remaining());
+    }
 
     /**
      * Validates pointer members that should not be {@code NULL}.
@@ -307,7 +302,7 @@ public class VkCopyImageToMemoryInfo extends Struct<VkCopyImageToMemoryInfo> imp
      */
     public static void validate(long struct) {
         int regionCount = nregionCount(struct);
-        long pRegions = memGetAddress(struct + VkCopyImageToMemoryInfo.PREGIONS);
+        var pRegions = memGetAddress(struct + VkCopyImageToMemoryInfo.PREGIONS);
         check(pRegions);
         validate(pRegions, regionCount, VkImageToMemoryCopy.SIZEOF, VkImageToMemoryCopy::validate);
     }
@@ -356,26 +351,19 @@ public class VkCopyImageToMemoryInfo extends Struct<VkCopyImageToMemoryInfo> imp
         }
 
         /** @return the value of the {@code sType} field. */
-        @NativeType("VkStructureType")
-        public int sType() { return VkCopyImageToMemoryInfo.nsType(address()); }
+        public @NativeType("VkStructureType") int sType() { return VkCopyImageToMemoryInfo.nsType(address()); }
         /** @return the value of the {@code pNext} field. */
-        @NativeType("void const *")
-        public long pNext() { return VkCopyImageToMemoryInfo.npNext(address()); }
+        public @NativeType("void const *") long pNext() { return VkCopyImageToMemoryInfo.npNext(address()); }
         /** @return the value of the {@code flags} field. */
-        @NativeType("VkHostImageCopyFlags")
-        public int flags() { return VkCopyImageToMemoryInfo.nflags(address()); }
+        public @NativeType("VkHostImageCopyFlags") int flags() { return VkCopyImageToMemoryInfo.nflags(address()); }
         /** @return the value of the {@code srcImage} field. */
-        @NativeType("VkImage")
-        public long srcImage() { return VkCopyImageToMemoryInfo.nsrcImage(address()); }
+        public @NativeType("VkImage") long srcImage() { return VkCopyImageToMemoryInfo.nsrcImage(address()); }
         /** @return the value of the {@code srcImageLayout} field. */
-        @NativeType("VkImageLayout")
-        public int srcImageLayout() { return VkCopyImageToMemoryInfo.nsrcImageLayout(address()); }
+        public @NativeType("VkImageLayout") int srcImageLayout() { return VkCopyImageToMemoryInfo.nsrcImageLayout(address()); }
         /** @return the value of the {@code regionCount} field. */
-        @NativeType("uint32_t")
-        public int regionCount() { return VkCopyImageToMemoryInfo.nregionCount(address()); }
+        public @NativeType("uint32_t") int regionCount() { return VkCopyImageToMemoryInfo.nregionCount(address()); }
         /** @return a {@link VkImageToMemoryCopy.Buffer} view of the struct array pointed to by the {@code pRegions} field. */
-        @NativeType("VkImageToMemoryCopy const *")
-        public VkImageToMemoryCopy.Buffer pRegions() { return VkCopyImageToMemoryInfo.npRegions(address()); }
+        public @NativeType("VkImageToMemoryCopy const *") VkImageToMemoryCopy.Buffer pRegions() { return VkCopyImageToMemoryInfo.npRegions(address()); }
 
         /** Sets the specified value to the {@code sType} field. */
         public VkCopyImageToMemoryInfo.Buffer sType(@NativeType("VkStructureType") int value) { VkCopyImageToMemoryInfo.nsType(address(), value); return this; }

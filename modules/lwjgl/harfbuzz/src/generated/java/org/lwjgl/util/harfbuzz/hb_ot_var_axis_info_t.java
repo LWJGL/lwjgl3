@@ -13,7 +13,6 @@ import org.lwjgl.*;
 import org.lwjgl.system.*;
 
 import static org.lwjgl.system.MemoryUtil.*;
-import static org.lwjgl.system.MemoryStack.*;
 
 /**
  * <pre>{@code
@@ -48,7 +47,7 @@ public class hb_ot_var_axis_info_t extends Struct<hb_ot_var_axis_info_t> impleme
         RESERVED;
 
     static {
-        Layout layout = __struct(
+        var layout = __struct(
             __member(4),
             __member(4),
             __member(4),
@@ -88,24 +87,21 @@ public class hb_ot_var_axis_info_t extends Struct<hb_ot_var_axis_info_t> impleme
      * <p>The created instance holds a strong reference to the container object.</p>
      */
     public hb_ot_var_axis_info_t(ByteBuffer container) {
-        super(memAddress(container), __checkContainer(container, SIZEOF));
+        __checkContainer(container, SIZEOF);
+        super(memAddress(container), container);
     }
 
     @Override
     public int sizeof() { return SIZEOF; }
 
     /** @return the value of the {@code axis_index} field. */
-    @NativeType("unsigned int")
-    public int axis_index() { return naxis_index(address()); }
+    public @NativeType("unsigned int") int axis_index() { return naxis_index(address()); }
     /** @return the value of the {@code tag} field. */
-    @NativeType("hb_tag_t")
-    public int tag() { return ntag(address()); }
+    public @NativeType("hb_tag_t") int tag() { return ntag(address()); }
     /** @return the value of the {@code name_id} field. */
-    @NativeType("hb_ot_name_id_t")
-    public int name_id() { return nname_id(address()); }
+    public @NativeType("hb_ot_name_id_t") int name_id() { return nname_id(address()); }
     /** @return the value of the {@code flags} field. */
-    @NativeType("hb_ot_var_axis_flags_t")
-    public int flags() { return nflags(address()); }
+    public @NativeType("hb_ot_var_axis_flags_t") int flags() { return nflags(address()); }
     /** @return the value of the {@code min_value} field. */
     public float min_value() { return nmin_value(address()); }
     /** @return the value of the {@code default_value} field. */
@@ -145,7 +141,6 @@ public class hb_ot_var_axis_info_t extends Struct<hb_ot_var_axis_info_t> impleme
         min_value(min_value);
         default_value(default_value);
         max_value(max_value);
-
         return this;
     }
 
@@ -175,7 +170,7 @@ public class hb_ot_var_axis_info_t extends Struct<hb_ot_var_axis_info_t> impleme
 
     /** Returns a new {@code hb_ot_var_axis_info_t} instance allocated with {@link BufferUtils}. */
     public static hb_ot_var_axis_info_t create() {
-        ByteBuffer container = BufferUtils.createByteBuffer(SIZEOF);
+        var container = BufferUtils.createByteBuffer(SIZEOF);
         return new hb_ot_var_axis_info_t(memAddress(container), container);
     }
 
@@ -213,7 +208,7 @@ public class hb_ot_var_axis_info_t extends Struct<hb_ot_var_axis_info_t> impleme
      * @param capacity the buffer capacity
      */
     public static hb_ot_var_axis_info_t.Buffer create(int capacity) {
-        ByteBuffer container = __create(capacity, SIZEOF);
+        var container = __create(capacity, SIZEOF);
         return new Buffer(memAddress(container), container, -1, 0, capacity, capacity);
     }
 
@@ -272,19 +267,19 @@ public class hb_ot_var_axis_info_t extends Struct<hb_ot_var_axis_info_t> impleme
 
     // -----------------------------------
 
-    /** Unsafe version of {@link #axis_index}. */
+    /** Unsafe version of {@link #axis_index() axis_index}. */
     public static int naxis_index(long struct) { return memGetInt(struct + hb_ot_var_axis_info_t.AXIS_INDEX); }
-    /** Unsafe version of {@link #tag}. */
+    /** Unsafe version of {@link #tag() tag}. */
     public static int ntag(long struct) { return memGetInt(struct + hb_ot_var_axis_info_t.TAG); }
-    /** Unsafe version of {@link #name_id}. */
+    /** Unsafe version of {@link #name_id() name_id}. */
     public static int nname_id(long struct) { return memGetInt(struct + hb_ot_var_axis_info_t.NAME_ID); }
-    /** Unsafe version of {@link #flags}. */
+    /** Unsafe version of {@link #flags() flags}. */
     public static int nflags(long struct) { return memGetInt(struct + hb_ot_var_axis_info_t.FLAGS); }
-    /** Unsafe version of {@link #min_value}. */
+    /** Unsafe version of {@link #min_value() min_value}. */
     public static float nmin_value(long struct) { return memGetFloat(struct + hb_ot_var_axis_info_t.MIN_VALUE); }
-    /** Unsafe version of {@link #default_value}. */
+    /** Unsafe version of {@link #default_value() default_value}. */
     public static float ndefault_value(long struct) { return memGetFloat(struct + hb_ot_var_axis_info_t.DEFAULT_VALUE); }
-    /** Unsafe version of {@link #max_value}. */
+    /** Unsafe version of {@link #max_value() max_value}. */
     public static float nmax_value(long struct) { return memGetFloat(struct + hb_ot_var_axis_info_t.MAX_VALUE); }
     static int nreserved(long struct) { return memGetInt(struct + hb_ot_var_axis_info_t.RESERVED); }
 
@@ -348,17 +343,13 @@ public class hb_ot_var_axis_info_t extends Struct<hb_ot_var_axis_info_t> impleme
         }
 
         /** @return the value of the {@code axis_index} field. */
-        @NativeType("unsigned int")
-        public int axis_index() { return hb_ot_var_axis_info_t.naxis_index(address()); }
+        public @NativeType("unsigned int") int axis_index() { return hb_ot_var_axis_info_t.naxis_index(address()); }
         /** @return the value of the {@code tag} field. */
-        @NativeType("hb_tag_t")
-        public int tag() { return hb_ot_var_axis_info_t.ntag(address()); }
+        public @NativeType("hb_tag_t") int tag() { return hb_ot_var_axis_info_t.ntag(address()); }
         /** @return the value of the {@code name_id} field. */
-        @NativeType("hb_ot_name_id_t")
-        public int name_id() { return hb_ot_var_axis_info_t.nname_id(address()); }
+        public @NativeType("hb_ot_name_id_t") int name_id() { return hb_ot_var_axis_info_t.nname_id(address()); }
         /** @return the value of the {@code flags} field. */
-        @NativeType("hb_ot_var_axis_flags_t")
-        public int flags() { return hb_ot_var_axis_info_t.nflags(address()); }
+        public @NativeType("hb_ot_var_axis_flags_t") int flags() { return hb_ot_var_axis_info_t.nflags(address()); }
         /** @return the value of the {@code min_value} field. */
         public float min_value() { return hb_ot_var_axis_info_t.nmin_value(address()); }
         /** @return the value of the {@code default_value} field. */

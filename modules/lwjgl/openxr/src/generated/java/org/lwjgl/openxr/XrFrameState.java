@@ -13,7 +13,6 @@ import org.lwjgl.*;
 import org.lwjgl.system.*;
 
 import static org.lwjgl.system.MemoryUtil.*;
-import static org.lwjgl.system.MemoryStack.*;
 
 /**
  * <pre>{@code
@@ -42,7 +41,7 @@ public class XrFrameState extends Struct<XrFrameState> implements NativeResource
         SHOULDRENDER;
 
     static {
-        Layout layout = __struct(
+        var layout = __struct(
             __member(4),
             __member(POINTER_SIZE),
             __member(8),
@@ -76,27 +75,23 @@ public class XrFrameState extends Struct<XrFrameState> implements NativeResource
      * <p>The created instance holds a strong reference to the container object.</p>
      */
     public XrFrameState(ByteBuffer container) {
-        super(memAddress(container), __checkContainer(container, SIZEOF));
+        __checkContainer(container, SIZEOF);
+        super(memAddress(container), container);
     }
 
     @Override
     public int sizeof() { return SIZEOF; }
 
     /** @return the value of the {@code type} field. */
-    @NativeType("XrStructureType")
-    public int type() { return ntype(address()); }
+    public @NativeType("XrStructureType") int type() { return ntype(address()); }
     /** @return the value of the {@code next} field. */
-    @NativeType("void *")
-    public long next() { return nnext(address()); }
+    public @NativeType("void *") long next() { return nnext(address()); }
     /** @return the value of the {@code predictedDisplayTime} field. */
-    @NativeType("XrTime")
-    public long predictedDisplayTime() { return npredictedDisplayTime(address()); }
+    public @NativeType("XrTime") long predictedDisplayTime() { return npredictedDisplayTime(address()); }
     /** @return the value of the {@code predictedDisplayPeriod} field. */
-    @NativeType("XrDuration")
-    public long predictedDisplayPeriod() { return npredictedDisplayPeriod(address()); }
+    public @NativeType("XrDuration") long predictedDisplayPeriod() { return npredictedDisplayPeriod(address()); }
     /** @return the value of the {@code shouldRender} field. */
-    @NativeType("XrBool32")
-    public boolean shouldRender() { return nshouldRender(address()) != 0; }
+    public @NativeType("XrBool32") boolean shouldRender() { return nshouldRender(address()) != 0; }
 
     /** Sets the specified value to the {@code type} field. */
     public XrFrameState type(@NativeType("XrStructureType") int value) { ntype(address(), value); return this; }
@@ -126,7 +121,6 @@ public class XrFrameState extends Struct<XrFrameState> implements NativeResource
         predictedDisplayTime(predictedDisplayTime);
         predictedDisplayPeriod(predictedDisplayPeriod);
         shouldRender(shouldRender);
-
         return this;
     }
 
@@ -156,7 +150,7 @@ public class XrFrameState extends Struct<XrFrameState> implements NativeResource
 
     /** Returns a new {@code XrFrameState} instance allocated with {@link BufferUtils}. */
     public static XrFrameState create() {
-        ByteBuffer container = BufferUtils.createByteBuffer(SIZEOF);
+        var container = BufferUtils.createByteBuffer(SIZEOF);
         return new XrFrameState(memAddress(container), container);
     }
 
@@ -194,7 +188,7 @@ public class XrFrameState extends Struct<XrFrameState> implements NativeResource
      * @param capacity the buffer capacity
      */
     public static XrFrameState.Buffer create(int capacity) {
-        ByteBuffer container = __create(capacity, SIZEOF);
+        var container = __create(capacity, SIZEOF);
         return new Buffer(memAddress(container), container, -1, 0, capacity, capacity);
     }
 
@@ -253,15 +247,15 @@ public class XrFrameState extends Struct<XrFrameState> implements NativeResource
 
     // -----------------------------------
 
-    /** Unsafe version of {@link #type}. */
+    /** Unsafe version of {@link #type() type}. */
     public static int ntype(long struct) { return memGetInt(struct + XrFrameState.TYPE); }
-    /** Unsafe version of {@link #next}. */
+    /** Unsafe version of {@link #next() next}. */
     public static long nnext(long struct) { return memGetAddress(struct + XrFrameState.NEXT); }
-    /** Unsafe version of {@link #predictedDisplayTime}. */
+    /** Unsafe version of {@link #predictedDisplayTime() predictedDisplayTime}. */
     public static long npredictedDisplayTime(long struct) { return memGetLong(struct + XrFrameState.PREDICTEDDISPLAYTIME); }
-    /** Unsafe version of {@link #predictedDisplayPeriod}. */
+    /** Unsafe version of {@link #predictedDisplayPeriod() predictedDisplayPeriod}. */
     public static long npredictedDisplayPeriod(long struct) { return memGetLong(struct + XrFrameState.PREDICTEDDISPLAYPERIOD); }
-    /** Unsafe version of {@link #shouldRender}. */
+    /** Unsafe version of {@link #shouldRender() shouldRender}. */
     public static int nshouldRender(long struct) { return memGetInt(struct + XrFrameState.SHOULDRENDER); }
 
     /** Unsafe version of {@link #type(int) type}. */
@@ -319,20 +313,15 @@ public class XrFrameState extends Struct<XrFrameState> implements NativeResource
         }
 
         /** @return the value of the {@code type} field. */
-        @NativeType("XrStructureType")
-        public int type() { return XrFrameState.ntype(address()); }
+        public @NativeType("XrStructureType") int type() { return XrFrameState.ntype(address()); }
         /** @return the value of the {@code next} field. */
-        @NativeType("void *")
-        public long next() { return XrFrameState.nnext(address()); }
+        public @NativeType("void *") long next() { return XrFrameState.nnext(address()); }
         /** @return the value of the {@code predictedDisplayTime} field. */
-        @NativeType("XrTime")
-        public long predictedDisplayTime() { return XrFrameState.npredictedDisplayTime(address()); }
+        public @NativeType("XrTime") long predictedDisplayTime() { return XrFrameState.npredictedDisplayTime(address()); }
         /** @return the value of the {@code predictedDisplayPeriod} field. */
-        @NativeType("XrDuration")
-        public long predictedDisplayPeriod() { return XrFrameState.npredictedDisplayPeriod(address()); }
+        public @NativeType("XrDuration") long predictedDisplayPeriod() { return XrFrameState.npredictedDisplayPeriod(address()); }
         /** @return the value of the {@code shouldRender} field. */
-        @NativeType("XrBool32")
-        public boolean shouldRender() { return XrFrameState.nshouldRender(address()) != 0; }
+        public @NativeType("XrBool32") boolean shouldRender() { return XrFrameState.nshouldRender(address()) != 0; }
 
         /** Sets the specified value to the {@code type} field. */
         public XrFrameState.Buffer type(@NativeType("XrStructureType") int value) { XrFrameState.ntype(address(), value); return this; }

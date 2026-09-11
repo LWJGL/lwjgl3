@@ -5,12 +5,22 @@
  */
 package org.lwjgl.vulkan;
 
-import org.lwjgl.system.*;
+import java.lang.foreign.*;
 
-import static org.lwjgl.system.Checks.*;
-import static org.lwjgl.system.JNI.*;
+import org.lwjgl.system.*;
+import org.lwjgl.system.ffm.*;
+
+import static org.lwjgl.system.ffm.FFM.*;
 
 public class EXTImageCompressionControl {
+
+    public static final Binding $ = ffmGenerate(Binding.class, VK.LIBRARY_CONFIG);
+
+    @FFMFunctionAddress
+    @FFMPrefix("vk")
+    public interface Binding {
+        void GetImageSubresourceLayout2EXT(MemorySegment __functionAddress, @FFMPointer long device, long image, @FFMPointer long pSubresource, @FFMPointer long pLayout);
+    }
 
     public static final int VK_EXT_IMAGE_COMPRESSION_CONTROL_SPEC_VERSION = 1;
 
@@ -66,11 +76,8 @@ public class EXTImageCompressionControl {
 
     /** {@code void vkGetImageSubresourceLayout2EXT(VkDevice device, VkImage image, VkImageSubresource2 const * pSubresource, VkSubresourceLayout2 * pLayout)} */
     public static void nvkGetImageSubresourceLayout2EXT(VkDevice device, long image, long pSubresource, long pLayout) {
-        long __functionAddress = device.getCapabilities().vkGetImageSubresourceLayout2EXT;
-        if (CHECKS) {
-            check(__functionAddress);
-        }
-        callPJPPV(device.address(), image, pSubresource, pLayout, __functionAddress);
+        var __functionAddress = device.capabilities().vkGetImageSubresourceLayout2EXT;
+        $.GetImageSubresourceLayout2EXT(__functionAddress, device.address(), image, pSubresource, pLayout);
     }
 
     /** {@code void vkGetImageSubresourceLayout2EXT(VkDevice device, VkImage image, VkImageSubresource2 const * pSubresource, VkSubresourceLayout2 * pLayout)} */

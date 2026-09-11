@@ -14,7 +14,6 @@ import org.lwjgl.system.*;
 
 import static org.lwjgl.system.Checks.*;
 import static org.lwjgl.system.MemoryUtil.*;
-import static org.lwjgl.system.MemoryStack.*;
 
 /**
  * <pre>{@code
@@ -44,7 +43,7 @@ public class EXRChannelInfo extends Struct<EXRChannelInfo> implements NativeReso
         P_LINEAR;
 
     static {
-        Layout layout = __struct(
+        var layout = __struct(
             __array(1, 256),
             __member(4),
             __member(4),
@@ -79,18 +78,17 @@ public class EXRChannelInfo extends Struct<EXRChannelInfo> implements NativeReso
      * <p>The created instance holds a strong reference to the container object.</p>
      */
     public EXRChannelInfo(ByteBuffer container) {
-        super(memAddress(container), __checkContainer(container, SIZEOF));
+        __checkContainer(container, SIZEOF);
+        super(memAddress(container), container);
     }
 
     @Override
     public int sizeof() { return SIZEOF; }
 
     /** @return a {@link ByteBuffer} view of the {@code name} field. */
-    @NativeType("char[256]")
-    public ByteBuffer name() { return nname(address()); }
+    public @NativeType("char[256]") ByteBuffer name() { return nname(address()); }
     /** @return the null-terminated string stored in the {@code name} field. */
-    @NativeType("char[256]")
-    public String nameString() { return nnameString(address()); }
+    public @NativeType("char[256]") String nameString() { return nnameString(address()); }
     /** @return the value of the {@code pixel_type} field. */
     public int pixel_type() { return npixel_type(address()); }
     /** @return the value of the {@code x_sampling} field. */
@@ -98,8 +96,7 @@ public class EXRChannelInfo extends Struct<EXRChannelInfo> implements NativeReso
     /** @return the value of the {@code y_sampling} field. */
     public int y_sampling() { return ny_sampling(address()); }
     /** @return the value of the {@code p_linear} field. */
-    @NativeType("unsigned char")
-    public byte p_linear() { return np_linear(address()); }
+    public @NativeType("unsigned char") byte p_linear() { return np_linear(address()); }
 
     /** Copies the specified encoded string to the {@code name} field. */
     public EXRChannelInfo name(@NativeType("char[256]") ByteBuffer value) { nname(address(), value); return this; }
@@ -125,7 +122,6 @@ public class EXRChannelInfo extends Struct<EXRChannelInfo> implements NativeReso
         x_sampling(x_sampling);
         y_sampling(y_sampling);
         p_linear(p_linear);
-
         return this;
     }
 
@@ -155,7 +151,7 @@ public class EXRChannelInfo extends Struct<EXRChannelInfo> implements NativeReso
 
     /** Returns a new {@code EXRChannelInfo} instance allocated with {@link BufferUtils}. */
     public static EXRChannelInfo create() {
-        ByteBuffer container = BufferUtils.createByteBuffer(SIZEOF);
+        var container = BufferUtils.createByteBuffer(SIZEOF);
         return new EXRChannelInfo(memAddress(container), container);
     }
 
@@ -193,7 +189,7 @@ public class EXRChannelInfo extends Struct<EXRChannelInfo> implements NativeReso
      * @param capacity the buffer capacity
      */
     public static EXRChannelInfo.Buffer create(int capacity) {
-        ByteBuffer container = __create(capacity, SIZEOF);
+        var container = __create(capacity, SIZEOF);
         return new Buffer(memAddress(container), container, -1, 0, capacity, capacity);
     }
 
@@ -252,17 +248,17 @@ public class EXRChannelInfo extends Struct<EXRChannelInfo> implements NativeReso
 
     // -----------------------------------
 
-    /** Unsafe version of {@link #name}. */
+    /** Unsafe version of {@link #name() name}. */
     public static ByteBuffer nname(long struct) { return memByteBuffer(struct + EXRChannelInfo.NAME, 256); }
-    /** Unsafe version of {@link #nameString}. */
+    /** Unsafe version of {@link #nameString() nameString}. */
     public static String nnameString(long struct) { return memASCII(struct + EXRChannelInfo.NAME); }
-    /** Unsafe version of {@link #pixel_type}. */
+    /** Unsafe version of {@link #pixel_type() pixel_type}. */
     public static int npixel_type(long struct) { return memGetInt(struct + EXRChannelInfo.PIXEL_TYPE); }
-    /** Unsafe version of {@link #x_sampling}. */
+    /** Unsafe version of {@link #x_sampling() x_sampling}. */
     public static int nx_sampling(long struct) { return memGetInt(struct + EXRChannelInfo.X_SAMPLING); }
-    /** Unsafe version of {@link #y_sampling}. */
+    /** Unsafe version of {@link #y_sampling() y_sampling}. */
     public static int ny_sampling(long struct) { return memGetInt(struct + EXRChannelInfo.Y_SAMPLING); }
-    /** Unsafe version of {@link #p_linear}. */
+    /** Unsafe version of {@link #p_linear() p_linear}. */
     public static byte np_linear(long struct) { return memGetByte(struct + EXRChannelInfo.P_LINEAR); }
 
     /** Unsafe version of {@link #name(ByteBuffer) name}. */
@@ -326,11 +322,9 @@ public class EXRChannelInfo extends Struct<EXRChannelInfo> implements NativeReso
         }
 
         /** @return a {@link ByteBuffer} view of the {@code name} field. */
-        @NativeType("char[256]")
-        public ByteBuffer name() { return EXRChannelInfo.nname(address()); }
+        public @NativeType("char[256]") ByteBuffer name() { return EXRChannelInfo.nname(address()); }
         /** @return the null-terminated string stored in the {@code name} field. */
-        @NativeType("char[256]")
-        public String nameString() { return EXRChannelInfo.nnameString(address()); }
+        public @NativeType("char[256]") String nameString() { return EXRChannelInfo.nnameString(address()); }
         /** @return the value of the {@code pixel_type} field. */
         public int pixel_type() { return EXRChannelInfo.npixel_type(address()); }
         /** @return the value of the {@code x_sampling} field. */
@@ -338,8 +332,7 @@ public class EXRChannelInfo extends Struct<EXRChannelInfo> implements NativeReso
         /** @return the value of the {@code y_sampling} field. */
         public int y_sampling() { return EXRChannelInfo.ny_sampling(address()); }
         /** @return the value of the {@code p_linear} field. */
-        @NativeType("unsigned char")
-        public byte p_linear() { return EXRChannelInfo.np_linear(address()); }
+        public @NativeType("unsigned char") byte p_linear() { return EXRChannelInfo.np_linear(address()); }
 
         /** Copies the specified encoded string to the {@code name} field. */
         public EXRChannelInfo.Buffer name(@NativeType("char[256]") ByteBuffer value) { EXRChannelInfo.nname(address(), value); return this; }

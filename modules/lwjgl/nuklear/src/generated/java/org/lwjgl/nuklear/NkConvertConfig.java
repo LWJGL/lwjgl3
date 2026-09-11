@@ -14,7 +14,6 @@ import org.lwjgl.system.*;
 
 import static org.lwjgl.system.Checks.*;
 import static org.lwjgl.system.MemoryUtil.*;
-import static org.lwjgl.system.MemoryStack.*;
 
 /**
  * <pre><code>
@@ -56,7 +55,7 @@ public class NkConvertConfig extends Struct<NkConvertConfig> implements NativeRe
     static {
         NkDrawNullTexture.createSafe(NULL);
 
-        Layout layout = __struct(
+        var layout = __struct(
             __member(4),
             __member(4),
             __member(4),
@@ -100,7 +99,8 @@ public class NkConvertConfig extends Struct<NkConvertConfig> implements NativeRe
      * <p>The created instance holds a strong reference to the container object.</p>
      */
     public NkConvertConfig(ByteBuffer container) {
-        super(memAddress(container), __checkContainer(container, SIZEOF));
+        __checkContainer(container, SIZEOF);
+        super(memAddress(container), container);
     }
 
     @Override
@@ -109,32 +109,23 @@ public class NkConvertConfig extends Struct<NkConvertConfig> implements NativeRe
     /** @return the value of the {@code global_alpha} field. */
     public float global_alpha() { return nglobal_alpha(address()); }
     /** @return the value of the {@code line_AA} field. */
-    @NativeType("enum nk_anti_aliasing")
-    public int line_AA() { return nline_AA(address()); }
+    public @NativeType("enum nk_anti_aliasing") int line_AA() { return nline_AA(address()); }
     /** @return the value of the {@code shape_AA} field. */
-    @NativeType("enum nk_anti_aliasing")
-    public int shape_AA() { return nshape_AA(address()); }
+    public @NativeType("enum nk_anti_aliasing") int shape_AA() { return nshape_AA(address()); }
     /** @return the value of the {@code circle_segment_count} field. */
-    @NativeType("unsigned int")
-    public int circle_segment_count() { return ncircle_segment_count(address()); }
+    public @NativeType("unsigned int") int circle_segment_count() { return ncircle_segment_count(address()); }
     /** @return the value of the {@code arc_segment_count} field. */
-    @NativeType("unsigned int")
-    public int arc_segment_count() { return narc_segment_count(address()); }
+    public @NativeType("unsigned int") int arc_segment_count() { return narc_segment_count(address()); }
     /** @return the value of the {@code curve_segment_count} field. */
-    @NativeType("unsigned int")
-    public int curve_segment_count() { return ncurve_segment_count(address()); }
+    public @NativeType("unsigned int") int curve_segment_count() { return ncurve_segment_count(address()); }
     /** @return a {@link NkDrawNullTexture} view of the {@code tex_null} field. */
-    @NativeType("struct nk_draw_null_texture")
-    public NkDrawNullTexture tex_null() { return ntex_null(address()); }
+    public @NativeType("struct nk_draw_null_texture") NkDrawNullTexture tex_null() { return ntex_null(address()); }
     /** @return a {@link NkDrawVertexLayoutElement.Buffer} view of the struct array pointed to by the {@code vertex_layout} field. */
-    @NativeType("struct nk_draw_vertex_layout_element *")
-    public NkDrawVertexLayoutElement.Buffer vertex_layout(int capacity) { return nvertex_layout(address(), capacity); }
+    public @NativeType("struct nk_draw_vertex_layout_element *") NkDrawVertexLayoutElement.Buffer vertex_layout(int capacity) { return nvertex_layout(address(), capacity); }
     /** @return the value of the {@code vertex_size} field. */
-    @NativeType("nk_size")
-    public long vertex_size() { return nvertex_size(address()); }
+    public @NativeType("nk_size") long vertex_size() { return nvertex_size(address()); }
     /** @return the value of the {@code vertex_alignment} field. */
-    @NativeType("nk_size")
-    public long vertex_alignment() { return nvertex_alignment(address()); }
+    public @NativeType("nk_size") long vertex_alignment() { return nvertex_alignment(address()); }
 
     /** Sets the specified value to the {@code global_alpha} field. */
     public NkConvertConfig global_alpha(float value) { nglobal_alpha(address(), value); return this; }
@@ -182,7 +173,6 @@ public class NkConvertConfig extends Struct<NkConvertConfig> implements NativeRe
         vertex_layout(vertex_layout);
         vertex_size(vertex_size);
         vertex_alignment(vertex_alignment);
-
         return this;
     }
 
@@ -212,7 +202,7 @@ public class NkConvertConfig extends Struct<NkConvertConfig> implements NativeRe
 
     /** Returns a new {@code NkConvertConfig} instance allocated with {@link BufferUtils}. */
     public static NkConvertConfig create() {
-        ByteBuffer container = BufferUtils.createByteBuffer(SIZEOF);
+        var container = BufferUtils.createByteBuffer(SIZEOF);
         return new NkConvertConfig(memAddress(container), container);
     }
 
@@ -250,7 +240,7 @@ public class NkConvertConfig extends Struct<NkConvertConfig> implements NativeRe
      * @param capacity the buffer capacity
      */
     public static NkConvertConfig.Buffer create(int capacity) {
-        ByteBuffer container = __create(capacity, SIZEOF);
+        var container = __create(capacity, SIZEOF);
         return new Buffer(memAddress(container), container, -1, 0, capacity, capacity);
     }
 
@@ -309,25 +299,25 @@ public class NkConvertConfig extends Struct<NkConvertConfig> implements NativeRe
 
     // -----------------------------------
 
-    /** Unsafe version of {@link #global_alpha}. */
+    /** Unsafe version of {@link #global_alpha() global_alpha}. */
     public static float nglobal_alpha(long struct) { return memGetFloat(struct + NkConvertConfig.GLOBAL_ALPHA); }
-    /** Unsafe version of {@link #line_AA}. */
+    /** Unsafe version of {@link #line_AA() line_AA}. */
     public static int nline_AA(long struct) { return memGetInt(struct + NkConvertConfig.LINE_AA); }
-    /** Unsafe version of {@link #shape_AA}. */
+    /** Unsafe version of {@link #shape_AA() shape_AA}. */
     public static int nshape_AA(long struct) { return memGetInt(struct + NkConvertConfig.SHAPE_AA); }
-    /** Unsafe version of {@link #circle_segment_count}. */
+    /** Unsafe version of {@link #circle_segment_count() circle_segment_count}. */
     public static int ncircle_segment_count(long struct) { return memGetInt(struct + NkConvertConfig.CIRCLE_SEGMENT_COUNT); }
-    /** Unsafe version of {@link #arc_segment_count}. */
+    /** Unsafe version of {@link #arc_segment_count() arc_segment_count}. */
     public static int narc_segment_count(long struct) { return memGetInt(struct + NkConvertConfig.ARC_SEGMENT_COUNT); }
-    /** Unsafe version of {@link #curve_segment_count}. */
+    /** Unsafe version of {@link #curve_segment_count() curve_segment_count}. */
     public static int ncurve_segment_count(long struct) { return memGetInt(struct + NkConvertConfig.CURVE_SEGMENT_COUNT); }
-    /** Unsafe version of {@link #tex_null}. */
+    /** Unsafe version of {@link #tex_null() tex_null}. */
     public static NkDrawNullTexture ntex_null(long struct) { return NkDrawNullTexture.create(struct + NkConvertConfig.TEX_NULL); }
-    /** Unsafe version of {@link #vertex_layout}. */
+    /** Unsafe version of {@link #vertex_layout(int) vertex_layout}. */
     public static NkDrawVertexLayoutElement.Buffer nvertex_layout(long struct, int capacity) { return NkDrawVertexLayoutElement.create(memGetAddress(struct + NkConvertConfig.VERTEX_LAYOUT), capacity); }
-    /** Unsafe version of {@link #vertex_size}. */
+    /** Unsafe version of {@link #vertex_size() vertex_size}. */
     public static long nvertex_size(long struct) { return memGetAddress(struct + NkConvertConfig.VERTEX_SIZE); }
-    /** Unsafe version of {@link #vertex_alignment}. */
+    /** Unsafe version of {@link #vertex_alignment() vertex_alignment}. */
     public static long nvertex_alignment(long struct) { return memGetAddress(struct + NkConvertConfig.VERTEX_ALIGNMENT); }
 
     /** Unsafe version of {@link #global_alpha(float) global_alpha}. */
@@ -406,32 +396,23 @@ public class NkConvertConfig extends Struct<NkConvertConfig> implements NativeRe
         /** @return the value of the {@code global_alpha} field. */
         public float global_alpha() { return NkConvertConfig.nglobal_alpha(address()); }
         /** @return the value of the {@code line_AA} field. */
-        @NativeType("enum nk_anti_aliasing")
-        public int line_AA() { return NkConvertConfig.nline_AA(address()); }
+        public @NativeType("enum nk_anti_aliasing") int line_AA() { return NkConvertConfig.nline_AA(address()); }
         /** @return the value of the {@code shape_AA} field. */
-        @NativeType("enum nk_anti_aliasing")
-        public int shape_AA() { return NkConvertConfig.nshape_AA(address()); }
+        public @NativeType("enum nk_anti_aliasing") int shape_AA() { return NkConvertConfig.nshape_AA(address()); }
         /** @return the value of the {@code circle_segment_count} field. */
-        @NativeType("unsigned int")
-        public int circle_segment_count() { return NkConvertConfig.ncircle_segment_count(address()); }
+        public @NativeType("unsigned int") int circle_segment_count() { return NkConvertConfig.ncircle_segment_count(address()); }
         /** @return the value of the {@code arc_segment_count} field. */
-        @NativeType("unsigned int")
-        public int arc_segment_count() { return NkConvertConfig.narc_segment_count(address()); }
+        public @NativeType("unsigned int") int arc_segment_count() { return NkConvertConfig.narc_segment_count(address()); }
         /** @return the value of the {@code curve_segment_count} field. */
-        @NativeType("unsigned int")
-        public int curve_segment_count() { return NkConvertConfig.ncurve_segment_count(address()); }
+        public @NativeType("unsigned int") int curve_segment_count() { return NkConvertConfig.ncurve_segment_count(address()); }
         /** @return a {@link NkDrawNullTexture} view of the {@code tex_null} field. */
-        @NativeType("struct nk_draw_null_texture")
-        public NkDrawNullTexture tex_null() { return NkConvertConfig.ntex_null(address()); }
+        public @NativeType("struct nk_draw_null_texture") NkDrawNullTexture tex_null() { return NkConvertConfig.ntex_null(address()); }
         /** @return a {@link NkDrawVertexLayoutElement.Buffer} view of the struct array pointed to by the {@code vertex_layout} field. */
-        @NativeType("struct nk_draw_vertex_layout_element *")
-        public NkDrawVertexLayoutElement.Buffer vertex_layout(int capacity) { return NkConvertConfig.nvertex_layout(address(), capacity); }
+        public @NativeType("struct nk_draw_vertex_layout_element *") NkDrawVertexLayoutElement.Buffer vertex_layout(int capacity) { return NkConvertConfig.nvertex_layout(address(), capacity); }
         /** @return the value of the {@code vertex_size} field. */
-        @NativeType("nk_size")
-        public long vertex_size() { return NkConvertConfig.nvertex_size(address()); }
+        public @NativeType("nk_size") long vertex_size() { return NkConvertConfig.nvertex_size(address()); }
         /** @return the value of the {@code vertex_alignment} field. */
-        @NativeType("nk_size")
-        public long vertex_alignment() { return NkConvertConfig.nvertex_alignment(address()); }
+        public @NativeType("nk_size") long vertex_alignment() { return NkConvertConfig.nvertex_alignment(address()); }
 
         /** Sets the specified value to the {@code global_alpha} field. */
         public NkConvertConfig.Buffer global_alpha(float value) { NkConvertConfig.nglobal_alpha(address(), value); return this; }

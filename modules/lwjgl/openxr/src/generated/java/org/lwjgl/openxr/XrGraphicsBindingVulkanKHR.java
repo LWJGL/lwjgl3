@@ -11,12 +11,10 @@ import java.nio.*;
 
 import org.lwjgl.*;
 import org.lwjgl.system.*;
+import org.lwjgl.vulkan.*;
 
 import static org.lwjgl.system.Checks.*;
 import static org.lwjgl.system.MemoryUtil.*;
-import static org.lwjgl.system.MemoryStack.*;
-
-import org.lwjgl.vulkan.*;
 
 /**
  * <pre>{@code
@@ -49,7 +47,7 @@ public class XrGraphicsBindingVulkanKHR extends Struct<XrGraphicsBindingVulkanKH
         QUEUEINDEX;
 
     static {
-        Layout layout = __struct(
+        var layout = __struct(
             __member(4),
             __member(POINTER_SIZE),
             __member(POINTER_SIZE),
@@ -87,33 +85,27 @@ public class XrGraphicsBindingVulkanKHR extends Struct<XrGraphicsBindingVulkanKH
      * <p>The created instance holds a strong reference to the container object.</p>
      */
     public XrGraphicsBindingVulkanKHR(ByteBuffer container) {
-        super(memAddress(container), __checkContainer(container, SIZEOF));
+        __checkContainer(container, SIZEOF);
+        super(memAddress(container), container);
     }
 
     @Override
     public int sizeof() { return SIZEOF; }
 
     /** @return the value of the {@code type} field. */
-    @NativeType("XrStructureType")
-    public int type() { return ntype(address()); }
+    public @NativeType("XrStructureType") int type() { return ntype(address()); }
     /** @return the value of the {@code next} field. */
-    @NativeType("void const *")
-    public long next() { return nnext(address()); }
+    public @NativeType("void const *") long next() { return nnext(address()); }
     /** @return the value of the {@code instance} field. */
-    @NativeType("VkInstance")
-    public long instance() { return ninstance(address()); }
+    public @NativeType("VkInstance") long instance() { return ninstance(address()); }
     /** @return the value of the {@code physicalDevice} field. */
-    @NativeType("VkPhysicalDevice")
-    public long physicalDevice() { return nphysicalDevice(address()); }
+    public @NativeType("VkPhysicalDevice") long physicalDevice() { return nphysicalDevice(address()); }
     /** @return the value of the {@code device} field. */
-    @NativeType("VkDevice")
-    public long device() { return ndevice(address()); }
+    public @NativeType("VkDevice") long device() { return ndevice(address()); }
     /** @return the value of the {@code queueFamilyIndex} field. */
-    @NativeType("uint32_t")
-    public int queueFamilyIndex() { return nqueueFamilyIndex(address()); }
+    public @NativeType("uint32_t") int queueFamilyIndex() { return nqueueFamilyIndex(address()); }
     /** @return the value of the {@code queueIndex} field. */
-    @NativeType("uint32_t")
-    public int queueIndex() { return nqueueIndex(address()); }
+    public @NativeType("uint32_t") int queueIndex() { return nqueueIndex(address()); }
 
     /** Sets the specified value to the {@code type} field. */
     public XrGraphicsBindingVulkanKHR type(@NativeType("XrStructureType") int value) { ntype(address(), value); return this; }
@@ -149,7 +141,6 @@ public class XrGraphicsBindingVulkanKHR extends Struct<XrGraphicsBindingVulkanKH
         device(device);
         queueFamilyIndex(queueFamilyIndex);
         queueIndex(queueIndex);
-
         return this;
     }
 
@@ -179,7 +170,7 @@ public class XrGraphicsBindingVulkanKHR extends Struct<XrGraphicsBindingVulkanKH
 
     /** Returns a new {@code XrGraphicsBindingVulkanKHR} instance allocated with {@link BufferUtils}. */
     public static XrGraphicsBindingVulkanKHR create() {
-        ByteBuffer container = BufferUtils.createByteBuffer(SIZEOF);
+        var container = BufferUtils.createByteBuffer(SIZEOF);
         return new XrGraphicsBindingVulkanKHR(memAddress(container), container);
     }
 
@@ -217,7 +208,7 @@ public class XrGraphicsBindingVulkanKHR extends Struct<XrGraphicsBindingVulkanKH
      * @param capacity the buffer capacity
      */
     public static XrGraphicsBindingVulkanKHR.Buffer create(int capacity) {
-        ByteBuffer container = __create(capacity, SIZEOF);
+        var container = __create(capacity, SIZEOF);
         return new Buffer(memAddress(container), container, -1, 0, capacity, capacity);
     }
 
@@ -276,19 +267,19 @@ public class XrGraphicsBindingVulkanKHR extends Struct<XrGraphicsBindingVulkanKH
 
     // -----------------------------------
 
-    /** Unsafe version of {@link #type}. */
+    /** Unsafe version of {@link #type() type}. */
     public static int ntype(long struct) { return memGetInt(struct + XrGraphicsBindingVulkanKHR.TYPE); }
-    /** Unsafe version of {@link #next}. */
+    /** Unsafe version of {@link #next() next}. */
     public static long nnext(long struct) { return memGetAddress(struct + XrGraphicsBindingVulkanKHR.NEXT); }
-    /** Unsafe version of {@link #instance}. */
+    /** Unsafe version of {@link #instance() instance}. */
     public static long ninstance(long struct) { return memGetAddress(struct + XrGraphicsBindingVulkanKHR.INSTANCE); }
-    /** Unsafe version of {@link #physicalDevice}. */
+    /** Unsafe version of {@link #physicalDevice() physicalDevice}. */
     public static long nphysicalDevice(long struct) { return memGetAddress(struct + XrGraphicsBindingVulkanKHR.PHYSICALDEVICE); }
-    /** Unsafe version of {@link #device}. */
+    /** Unsafe version of {@link #device() device}. */
     public static long ndevice(long struct) { return memGetAddress(struct + XrGraphicsBindingVulkanKHR.DEVICE); }
-    /** Unsafe version of {@link #queueFamilyIndex}. */
+    /** Unsafe version of {@link #queueFamilyIndex() queueFamilyIndex}. */
     public static int nqueueFamilyIndex(long struct) { return memGetInt(struct + XrGraphicsBindingVulkanKHR.QUEUEFAMILYINDEX); }
-    /** Unsafe version of {@link #queueIndex}. */
+    /** Unsafe version of {@link #queueIndex() queueIndex}. */
     public static int nqueueIndex(long struct) { return memGetInt(struct + XrGraphicsBindingVulkanKHR.QUEUEINDEX); }
 
     /** Unsafe version of {@link #type(int) type}. */
@@ -361,26 +352,19 @@ public class XrGraphicsBindingVulkanKHR extends Struct<XrGraphicsBindingVulkanKH
         }
 
         /** @return the value of the {@code type} field. */
-        @NativeType("XrStructureType")
-        public int type() { return XrGraphicsBindingVulkanKHR.ntype(address()); }
+        public @NativeType("XrStructureType") int type() { return XrGraphicsBindingVulkanKHR.ntype(address()); }
         /** @return the value of the {@code next} field. */
-        @NativeType("void const *")
-        public long next() { return XrGraphicsBindingVulkanKHR.nnext(address()); }
+        public @NativeType("void const *") long next() { return XrGraphicsBindingVulkanKHR.nnext(address()); }
         /** @return the value of the {@code instance} field. */
-        @NativeType("VkInstance")
-        public long instance() { return XrGraphicsBindingVulkanKHR.ninstance(address()); }
+        public @NativeType("VkInstance") long instance() { return XrGraphicsBindingVulkanKHR.ninstance(address()); }
         /** @return the value of the {@code physicalDevice} field. */
-        @NativeType("VkPhysicalDevice")
-        public long physicalDevice() { return XrGraphicsBindingVulkanKHR.nphysicalDevice(address()); }
+        public @NativeType("VkPhysicalDevice") long physicalDevice() { return XrGraphicsBindingVulkanKHR.nphysicalDevice(address()); }
         /** @return the value of the {@code device} field. */
-        @NativeType("VkDevice")
-        public long device() { return XrGraphicsBindingVulkanKHR.ndevice(address()); }
+        public @NativeType("VkDevice") long device() { return XrGraphicsBindingVulkanKHR.ndevice(address()); }
         /** @return the value of the {@code queueFamilyIndex} field. */
-        @NativeType("uint32_t")
-        public int queueFamilyIndex() { return XrGraphicsBindingVulkanKHR.nqueueFamilyIndex(address()); }
+        public @NativeType("uint32_t") int queueFamilyIndex() { return XrGraphicsBindingVulkanKHR.nqueueFamilyIndex(address()); }
         /** @return the value of the {@code queueIndex} field. */
-        @NativeType("uint32_t")
-        public int queueIndex() { return XrGraphicsBindingVulkanKHR.nqueueIndex(address()); }
+        public @NativeType("uint32_t") int queueIndex() { return XrGraphicsBindingVulkanKHR.nqueueIndex(address()); }
 
         /** Sets the specified value to the {@code type} field. */
         public XrGraphicsBindingVulkanKHR.Buffer type(@NativeType("XrStructureType") int value) { XrGraphicsBindingVulkanKHR.ntype(address(), value); return this; }

@@ -13,7 +13,6 @@ import org.lwjgl.*;
 import org.lwjgl.system.*;
 
 import static org.lwjgl.system.MemoryUtil.*;
-import static org.lwjgl.system.MemoryStack.*;
 
 /**
  * <pre><code>
@@ -42,7 +41,7 @@ public class XrRaycastHitResultsANDROID extends Struct<XrRaycastHitResultsANDROI
         RESULTS;
 
     static {
-        Layout layout = __struct(
+        var layout = __struct(
             __member(4),
             __member(POINTER_SIZE),
             __member(4),
@@ -76,27 +75,23 @@ public class XrRaycastHitResultsANDROID extends Struct<XrRaycastHitResultsANDROI
      * <p>The created instance holds a strong reference to the container object.</p>
      */
     public XrRaycastHitResultsANDROID(ByteBuffer container) {
-        super(memAddress(container), __checkContainer(container, SIZEOF));
+        __checkContainer(container, SIZEOF);
+        super(memAddress(container), container);
     }
 
     @Override
     public int sizeof() { return SIZEOF; }
 
     /** @return the value of the {@code type} field. */
-    @NativeType("XrStructureType")
-    public int type() { return ntype(address()); }
+    public @NativeType("XrStructureType") int type() { return ntype(address()); }
     /** @return the value of the {@code next} field. */
-    @NativeType("void *")
-    public long next() { return nnext(address()); }
+    public @NativeType("void *") long next() { return nnext(address()); }
     /** @return the value of the {@code resultsCapacityInput} field. */
-    @NativeType("uint32_t")
-    public int resultsCapacityInput() { return nresultsCapacityInput(address()); }
+    public @NativeType("uint32_t") int resultsCapacityInput() { return nresultsCapacityInput(address()); }
     /** @return the value of the {@code resultsCountOutput} field. */
-    @NativeType("uint32_t")
-    public int resultsCountOutput() { return nresultsCountOutput(address()); }
+    public @NativeType("uint32_t") int resultsCountOutput() { return nresultsCountOutput(address()); }
     /** @return a {@link XrRaycastHitResultANDROID.Buffer} view of the struct array pointed to by the {@code results} field. */
-    @NativeType("XrRaycastHitResultANDROID *")
-    public XrRaycastHitResultANDROID.@Nullable Buffer results() { return nresults(address()); }
+    public @NativeType("XrRaycastHitResultANDROID *") XrRaycastHitResultANDROID.@Nullable Buffer results() { return nresults(address()); }
 
     /** Sets the specified value to the {@code type} field. */
     public XrRaycastHitResultsANDROID type(@NativeType("XrStructureType") int value) { ntype(address(), value); return this; }
@@ -124,7 +119,6 @@ public class XrRaycastHitResultsANDROID extends Struct<XrRaycastHitResultsANDROI
         resultsCapacityInput(resultsCapacityInput);
         resultsCountOutput(resultsCountOutput);
         results(results);
-
         return this;
     }
 
@@ -154,7 +148,7 @@ public class XrRaycastHitResultsANDROID extends Struct<XrRaycastHitResultsANDROI
 
     /** Returns a new {@code XrRaycastHitResultsANDROID} instance allocated with {@link BufferUtils}. */
     public static XrRaycastHitResultsANDROID create() {
-        ByteBuffer container = BufferUtils.createByteBuffer(SIZEOF);
+        var container = BufferUtils.createByteBuffer(SIZEOF);
         return new XrRaycastHitResultsANDROID(memAddress(container), container);
     }
 
@@ -192,7 +186,7 @@ public class XrRaycastHitResultsANDROID extends Struct<XrRaycastHitResultsANDROI
      * @param capacity the buffer capacity
      */
     public static XrRaycastHitResultsANDROID.Buffer create(int capacity) {
-        ByteBuffer container = __create(capacity, SIZEOF);
+        var container = __create(capacity, SIZEOF);
         return new Buffer(memAddress(container), container, -1, 0, capacity, capacity);
     }
 
@@ -251,15 +245,15 @@ public class XrRaycastHitResultsANDROID extends Struct<XrRaycastHitResultsANDROI
 
     // -----------------------------------
 
-    /** Unsafe version of {@link #type}. */
+    /** Unsafe version of {@link #type() type}. */
     public static int ntype(long struct) { return memGetInt(struct + XrRaycastHitResultsANDROID.TYPE); }
-    /** Unsafe version of {@link #next}. */
+    /** Unsafe version of {@link #next() next}. */
     public static long nnext(long struct) { return memGetAddress(struct + XrRaycastHitResultsANDROID.NEXT); }
-    /** Unsafe version of {@link #resultsCapacityInput}. */
+    /** Unsafe version of {@link #resultsCapacityInput() resultsCapacityInput}. */
     public static int nresultsCapacityInput(long struct) { return memGetInt(struct + XrRaycastHitResultsANDROID.RESULTSCAPACITYINPUT); }
-    /** Unsafe version of {@link #resultsCountOutput}. */
+    /** Unsafe version of {@link #resultsCountOutput() resultsCountOutput}. */
     public static int nresultsCountOutput(long struct) { return memGetInt(struct + XrRaycastHitResultsANDROID.RESULTSCOUNTOUTPUT); }
-    /** Unsafe version of {@link #results}. */
+    /** Unsafe version of {@link #results() results}. */
     public static XrRaycastHitResultANDROID.@Nullable Buffer nresults(long struct) { return XrRaycastHitResultANDROID.createSafe(memGetAddress(struct + XrRaycastHitResultsANDROID.RESULTS), nresultsCapacityInput(struct)); }
 
     /** Unsafe version of {@link #type(int) type}. */
@@ -271,7 +265,12 @@ public class XrRaycastHitResultsANDROID extends Struct<XrRaycastHitResultsANDROI
     /** Unsafe version of {@link #resultsCountOutput(int) resultsCountOutput}. */
     public static void nresultsCountOutput(long struct, int value) { memPutInt(struct + XrRaycastHitResultsANDROID.RESULTSCOUNTOUTPUT, value); }
     /** Unsafe version of {@link #results(XrRaycastHitResultANDROID.Buffer) results}. */
-    public static void nresults(long struct, XrRaycastHitResultANDROID.@Nullable Buffer value) { memPutAddress(struct + XrRaycastHitResultsANDROID.RESULTS, memAddressSafe(value)); if (value != null) { nresultsCapacityInput(struct, value.remaining()); } }
+    public static void nresults(long struct, XrRaycastHitResultANDROID.@Nullable Buffer value) {
+        memPutAddress(struct + XrRaycastHitResultsANDROID.RESULTS, memAddressSafe(value));
+        if (value != null) {
+            nresultsCapacityInput(struct, value.remaining());
+        }
+    }
 
     // -----------------------------------
 
@@ -317,20 +316,15 @@ public class XrRaycastHitResultsANDROID extends Struct<XrRaycastHitResultsANDROI
         }
 
         /** @return the value of the {@code type} field. */
-        @NativeType("XrStructureType")
-        public int type() { return XrRaycastHitResultsANDROID.ntype(address()); }
+        public @NativeType("XrStructureType") int type() { return XrRaycastHitResultsANDROID.ntype(address()); }
         /** @return the value of the {@code next} field. */
-        @NativeType("void *")
-        public long next() { return XrRaycastHitResultsANDROID.nnext(address()); }
+        public @NativeType("void *") long next() { return XrRaycastHitResultsANDROID.nnext(address()); }
         /** @return the value of the {@code resultsCapacityInput} field. */
-        @NativeType("uint32_t")
-        public int resultsCapacityInput() { return XrRaycastHitResultsANDROID.nresultsCapacityInput(address()); }
+        public @NativeType("uint32_t") int resultsCapacityInput() { return XrRaycastHitResultsANDROID.nresultsCapacityInput(address()); }
         /** @return the value of the {@code resultsCountOutput} field. */
-        @NativeType("uint32_t")
-        public int resultsCountOutput() { return XrRaycastHitResultsANDROID.nresultsCountOutput(address()); }
+        public @NativeType("uint32_t") int resultsCountOutput() { return XrRaycastHitResultsANDROID.nresultsCountOutput(address()); }
         /** @return a {@link XrRaycastHitResultANDROID.Buffer} view of the struct array pointed to by the {@code results} field. */
-        @NativeType("XrRaycastHitResultANDROID *")
-        public XrRaycastHitResultANDROID.@Nullable Buffer results() { return XrRaycastHitResultsANDROID.nresults(address()); }
+        public @NativeType("XrRaycastHitResultANDROID *") XrRaycastHitResultANDROID.@Nullable Buffer results() { return XrRaycastHitResultsANDROID.nresults(address()); }
 
         /** Sets the specified value to the {@code type} field. */
         public XrRaycastHitResultsANDROID.Buffer type(@NativeType("XrStructureType") int value) { XrRaycastHitResultsANDROID.ntype(address(), value); return this; }

@@ -14,7 +14,6 @@ import org.lwjgl.system.*;
 
 import static org.lwjgl.system.Checks.*;
 import static org.lwjgl.system.MemoryUtil.*;
-import static org.lwjgl.system.MemoryStack.*;
 
 /**
  * <pre><code>
@@ -53,7 +52,7 @@ public class AINode extends Struct<AINode> implements NativeResource {
         AIString.createSafe(NULL);
         AIMatrix4x4.createSafe(NULL);
 
-        Layout layout = __struct(
+        var layout = __struct(
             __member(AIString.SIZEOF, AIString.ALIGNOF),
             __member(AIMatrix4x4.SIZEOF, AIMatrix4x4.ALIGNOF),
             __member(POINTER_SIZE),
@@ -93,36 +92,29 @@ public class AINode extends Struct<AINode> implements NativeResource {
      * <p>The created instance holds a strong reference to the container object.</p>
      */
     public AINode(ByteBuffer container) {
-        super(memAddress(container), __checkContainer(container, SIZEOF));
+        __checkContainer(container, SIZEOF);
+        super(memAddress(container), container);
     }
 
     @Override
     public int sizeof() { return SIZEOF; }
 
     /** @return a {@link AIString} view of the {@code mName} field. */
-    @NativeType("struct aiString")
-    public AIString mName() { return nmName(address()); }
+    public @NativeType("struct aiString") AIString mName() { return nmName(address()); }
     /** @return a {@link AIMatrix4x4} view of the {@code mTransformation} field. */
-    @NativeType("struct aiMatrix4x4")
-    public AIMatrix4x4 mTransformation() { return nmTransformation(address()); }
+    public @NativeType("struct aiMatrix4x4") AIMatrix4x4 mTransformation() { return nmTransformation(address()); }
     /** @return a {@link AINode} view of the struct pointed to by the {@code mParent} field. */
-    @NativeType("struct aiNode *")
-    public @Nullable AINode mParent() { return nmParent(address()); }
+    public @Nullable @NativeType("struct aiNode *") AINode mParent() { return nmParent(address()); }
     /** @return the value of the {@code mNumChildren} field. */
-    @NativeType("unsigned int")
-    public int mNumChildren() { return nmNumChildren(address()); }
+    public @NativeType("unsigned int") int mNumChildren() { return nmNumChildren(address()); }
     /** @return a {@link PointerBuffer} view of the data pointed to by the {@code mChildren} field. */
-    @NativeType("struct aiNode **")
-    public @Nullable PointerBuffer mChildren() { return nmChildren(address()); }
+    public @Nullable @NativeType("struct aiNode **") PointerBuffer mChildren() { return nmChildren(address()); }
     /** @return the value of the {@code mNumMeshes} field. */
-    @NativeType("unsigned int")
-    public int mNumMeshes() { return nmNumMeshes(address()); }
+    public @NativeType("unsigned int") int mNumMeshes() { return nmNumMeshes(address()); }
     /** @return a {@link IntBuffer} view of the data pointed to by the {@code mMeshes} field. */
-    @NativeType("unsigned int *")
-    public @Nullable IntBuffer mMeshes() { return nmMeshes(address()); }
+    public @Nullable @NativeType("unsigned int *") IntBuffer mMeshes() { return nmMeshes(address()); }
     /** @return a {@link AIMetaData} view of the struct pointed to by the {@code mMetadata} field. */
-    @NativeType("struct aiMetadata *")
-    public @Nullable AIMetaData mMetadata() { return nmMetadata(address()); }
+    public @Nullable @NativeType("struct aiMetadata *") AIMetaData mMetadata() { return nmMetadata(address()); }
 
     /** Copies the specified {@link AIString} to the {@code mName} field. */
     public AINode mName(@NativeType("struct aiString") AIString value) { nmName(address(), value); return this; }
@@ -156,7 +148,6 @@ public class AINode extends Struct<AINode> implements NativeResource {
         mChildren(mChildren);
         mMeshes(mMeshes);
         mMetadata(mMetadata);
-
         return this;
     }
 
@@ -186,7 +177,7 @@ public class AINode extends Struct<AINode> implements NativeResource {
 
     /** Returns a new {@code AINode} instance allocated with {@link BufferUtils}. */
     public static AINode create() {
-        ByteBuffer container = BufferUtils.createByteBuffer(SIZEOF);
+        var container = BufferUtils.createByteBuffer(SIZEOF);
         return new AINode(memAddress(container), container);
     }
 
@@ -224,7 +215,7 @@ public class AINode extends Struct<AINode> implements NativeResource {
      * @param capacity the buffer capacity
      */
     public static AINode.Buffer create(int capacity) {
-        ByteBuffer container = __create(capacity, SIZEOF);
+        var container = __create(capacity, SIZEOF);
         return new Buffer(memAddress(container), container, -1, 0, capacity, capacity);
     }
 
@@ -283,21 +274,21 @@ public class AINode extends Struct<AINode> implements NativeResource {
 
     // -----------------------------------
 
-    /** Unsafe version of {@link #mName}. */
+    /** Unsafe version of {@link #mName() mName}. */
     public static AIString nmName(long struct) { return AIString.create(struct + AINode.MNAME); }
-    /** Unsafe version of {@link #mTransformation}. */
+    /** Unsafe version of {@link #mTransformation() mTransformation}. */
     public static AIMatrix4x4 nmTransformation(long struct) { return AIMatrix4x4.create(struct + AINode.MTRANSFORMATION); }
-    /** Unsafe version of {@link #mParent}. */
+    /** Unsafe version of {@link #mParent() mParent}. */
     public static @Nullable AINode nmParent(long struct) { return AINode.createSafe(memGetAddress(struct + AINode.MPARENT)); }
-    /** Unsafe version of {@link #mNumChildren}. */
+    /** Unsafe version of {@link #mNumChildren() mNumChildren}. */
     public static int nmNumChildren(long struct) { return memGetInt(struct + AINode.MNUMCHILDREN); }
     /** Unsafe version of {@link #mChildren() mChildren}. */
     public static @Nullable PointerBuffer nmChildren(long struct) { return memPointerBufferSafe(memGetAddress(struct + AINode.MCHILDREN), nmNumChildren(struct)); }
-    /** Unsafe version of {@link #mNumMeshes}. */
+    /** Unsafe version of {@link #mNumMeshes() mNumMeshes}. */
     public static int nmNumMeshes(long struct) { return memGetInt(struct + AINode.MNUMMESHES); }
     /** Unsafe version of {@link #mMeshes() mMeshes}. */
     public static @Nullable IntBuffer nmMeshes(long struct) { return memIntBufferSafe(memGetAddress(struct + AINode.MMESHES), nmNumMeshes(struct)); }
-    /** Unsafe version of {@link #mMetadata}. */
+    /** Unsafe version of {@link #mMetadata() mMetadata}. */
     public static @Nullable AIMetaData nmMetadata(long struct) { return AIMetaData.createSafe(memGetAddress(struct + AINode.MMETADATA)); }
 
     /** Unsafe version of {@link #mName(AIString) mName}. */
@@ -309,11 +300,17 @@ public class AINode extends Struct<AINode> implements NativeResource {
     /** Sets the specified value to the {@code mNumChildren} field of the specified {@code struct}. */
     public static void nmNumChildren(long struct, int value) { memPutInt(struct + AINode.MNUMCHILDREN, value); }
     /** Unsafe version of {@link #mChildren(PointerBuffer) mChildren}. */
-    public static void nmChildren(long struct, @Nullable PointerBuffer value) { memPutAddress(struct + AINode.MCHILDREN, memAddressSafe(value)); nmNumChildren(struct, value == null ? 0 : value.remaining()); }
+    public static void nmChildren(long struct, @Nullable PointerBuffer value) {
+        memPutAddress(struct + AINode.MCHILDREN, memAddressSafe(value));
+        nmNumChildren(struct, value == null ? 0 : value.remaining());
+    }
     /** Sets the specified value to the {@code mNumMeshes} field of the specified {@code struct}. */
     public static void nmNumMeshes(long struct, int value) { memPutInt(struct + AINode.MNUMMESHES, value); }
     /** Unsafe version of {@link #mMeshes(IntBuffer) mMeshes}. */
-    public static void nmMeshes(long struct, @Nullable IntBuffer value) { memPutAddress(struct + AINode.MMESHES, memAddressSafe(value)); nmNumMeshes(struct, value == null ? 0 : value.remaining()); }
+    public static void nmMeshes(long struct, @Nullable IntBuffer value) {
+        memPutAddress(struct + AINode.MMESHES, memAddressSafe(value));
+        nmNumMeshes(struct, value == null ? 0 : value.remaining());
+    }
     /** Unsafe version of {@link #mMetadata(AIMetaData) mMetadata}. */
     public static void nmMetadata(long struct, @Nullable AIMetaData value) { memPutAddress(struct + AINode.MMETADATA, memAddressSafe(value)); }
 
@@ -329,7 +326,7 @@ public class AINode extends Struct<AINode> implements NativeResource {
         if (nmNumMeshes(struct) != 0) {
             check(memGetAddress(struct + AINode.MMESHES));
         }
-        long mMetadata = memGetAddress(struct + AINode.MMETADATA);
+        var mMetadata = memGetAddress(struct + AINode.MMETADATA);
         if (mMetadata != NULL) {
             AIMetaData.validate(mMetadata);
         }
@@ -379,29 +376,21 @@ public class AINode extends Struct<AINode> implements NativeResource {
         }
 
         /** @return a {@link AIString} view of the {@code mName} field. */
-        @NativeType("struct aiString")
-        public AIString mName() { return AINode.nmName(address()); }
+        public @NativeType("struct aiString") AIString mName() { return AINode.nmName(address()); }
         /** @return a {@link AIMatrix4x4} view of the {@code mTransformation} field. */
-        @NativeType("struct aiMatrix4x4")
-        public AIMatrix4x4 mTransformation() { return AINode.nmTransformation(address()); }
+        public @NativeType("struct aiMatrix4x4") AIMatrix4x4 mTransformation() { return AINode.nmTransformation(address()); }
         /** @return a {@link AINode} view of the struct pointed to by the {@code mParent} field. */
-        @NativeType("struct aiNode *")
-        public @Nullable AINode mParent() { return AINode.nmParent(address()); }
+        public @Nullable @NativeType("struct aiNode *") AINode mParent() { return AINode.nmParent(address()); }
         /** @return the value of the {@code mNumChildren} field. */
-        @NativeType("unsigned int")
-        public int mNumChildren() { return AINode.nmNumChildren(address()); }
+        public @NativeType("unsigned int") int mNumChildren() { return AINode.nmNumChildren(address()); }
         /** @return a {@link PointerBuffer} view of the data pointed to by the {@code mChildren} field. */
-        @NativeType("struct aiNode **")
-        public @Nullable PointerBuffer mChildren() { return AINode.nmChildren(address()); }
+        public @Nullable @NativeType("struct aiNode **") PointerBuffer mChildren() { return AINode.nmChildren(address()); }
         /** @return the value of the {@code mNumMeshes} field. */
-        @NativeType("unsigned int")
-        public int mNumMeshes() { return AINode.nmNumMeshes(address()); }
+        public @NativeType("unsigned int") int mNumMeshes() { return AINode.nmNumMeshes(address()); }
         /** @return a {@link IntBuffer} view of the data pointed to by the {@code mMeshes} field. */
-        @NativeType("unsigned int *")
-        public @Nullable IntBuffer mMeshes() { return AINode.nmMeshes(address()); }
+        public @Nullable @NativeType("unsigned int *") IntBuffer mMeshes() { return AINode.nmMeshes(address()); }
         /** @return a {@link AIMetaData} view of the struct pointed to by the {@code mMetadata} field. */
-        @NativeType("struct aiMetadata *")
-        public @Nullable AIMetaData mMetadata() { return AINode.nmMetadata(address()); }
+        public @Nullable @NativeType("struct aiMetadata *") AIMetaData mMetadata() { return AINode.nmMetadata(address()); }
 
         /** Copies the specified {@link AIString} to the {@code mName} field. */
         public AINode.Buffer mName(@NativeType("struct aiString") AIString value) { AINode.nmName(address(), value); return this; }

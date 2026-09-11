@@ -14,7 +14,6 @@ import org.lwjgl.system.*;
 
 import static org.lwjgl.system.Checks.*;
 import static org.lwjgl.system.MemoryUtil.*;
-import static org.lwjgl.system.MemoryStack.*;
 
 /**
  * <pre><code>
@@ -45,7 +44,7 @@ public class VkDataGraphPipelineCreateInfoARM extends Struct<VkDataGraphPipeline
         PRESOURCEINFOS;
 
     static {
-        Layout layout = __struct(
+        var layout = __struct(
             __member(4),
             __member(POINTER_SIZE),
             __member(8),
@@ -81,30 +80,25 @@ public class VkDataGraphPipelineCreateInfoARM extends Struct<VkDataGraphPipeline
      * <p>The created instance holds a strong reference to the container object.</p>
      */
     public VkDataGraphPipelineCreateInfoARM(ByteBuffer container) {
-        super(memAddress(container), __checkContainer(container, SIZEOF));
+        __checkContainer(container, SIZEOF);
+        super(memAddress(container), container);
     }
 
     @Override
     public int sizeof() { return SIZEOF; }
 
     /** @return the value of the {@code sType} field. */
-    @NativeType("VkStructureType")
-    public int sType() { return nsType(address()); }
+    public @NativeType("VkStructureType") int sType() { return nsType(address()); }
     /** @return the value of the {@code pNext} field. */
-    @NativeType("void const *")
-    public long pNext() { return npNext(address()); }
+    public @NativeType("void const *") long pNext() { return npNext(address()); }
     /** @return the value of the {@code flags} field. */
-    @NativeType("VkPipelineCreateFlags2")
-    public long flags() { return nflags(address()); }
+    public @NativeType("VkPipelineCreateFlags2") long flags() { return nflags(address()); }
     /** @return the value of the {@code layout} field. */
-    @NativeType("VkPipelineLayout")
-    public long layout() { return nlayout(address()); }
+    public @NativeType("VkPipelineLayout") long layout() { return nlayout(address()); }
     /** @return the value of the {@code resourceInfoCount} field. */
-    @NativeType("uint32_t")
-    public int resourceInfoCount() { return nresourceInfoCount(address()); }
+    public @NativeType("uint32_t") int resourceInfoCount() { return nresourceInfoCount(address()); }
     /** @return a {@link VkDataGraphPipelineResourceInfoARM.Buffer} view of the struct array pointed to by the {@code pResourceInfos} field. */
-    @NativeType("VkDataGraphPipelineResourceInfoARM const *")
-    public VkDataGraphPipelineResourceInfoARM.@Nullable Buffer pResourceInfos() { return npResourceInfos(address()); }
+    public @NativeType("VkDataGraphPipelineResourceInfoARM const *") VkDataGraphPipelineResourceInfoARM.@Nullable Buffer pResourceInfos() { return npResourceInfos(address()); }
 
     /** Sets the specified value to the {@code sType} field. */
     public VkDataGraphPipelineCreateInfoARM sType(@NativeType("VkStructureType") int value) { nsType(address(), value); return this; }
@@ -154,7 +148,6 @@ public class VkDataGraphPipelineCreateInfoARM extends Struct<VkDataGraphPipeline
         flags(flags);
         layout(layout);
         pResourceInfos(pResourceInfos);
-
         return this;
     }
 
@@ -184,7 +177,7 @@ public class VkDataGraphPipelineCreateInfoARM extends Struct<VkDataGraphPipeline
 
     /** Returns a new {@code VkDataGraphPipelineCreateInfoARM} instance allocated with {@link BufferUtils}. */
     public static VkDataGraphPipelineCreateInfoARM create() {
-        ByteBuffer container = BufferUtils.createByteBuffer(SIZEOF);
+        var container = BufferUtils.createByteBuffer(SIZEOF);
         return new VkDataGraphPipelineCreateInfoARM(memAddress(container), container);
     }
 
@@ -222,7 +215,7 @@ public class VkDataGraphPipelineCreateInfoARM extends Struct<VkDataGraphPipeline
      * @param capacity the buffer capacity
      */
     public static VkDataGraphPipelineCreateInfoARM.Buffer create(int capacity) {
-        ByteBuffer container = __create(capacity, SIZEOF);
+        var container = __create(capacity, SIZEOF);
         return new Buffer(memAddress(container), container, -1, 0, capacity, capacity);
     }
 
@@ -281,17 +274,17 @@ public class VkDataGraphPipelineCreateInfoARM extends Struct<VkDataGraphPipeline
 
     // -----------------------------------
 
-    /** Unsafe version of {@link #sType}. */
+    /** Unsafe version of {@link #sType() sType}. */
     public static int nsType(long struct) { return memGetInt(struct + VkDataGraphPipelineCreateInfoARM.STYPE); }
-    /** Unsafe version of {@link #pNext}. */
+    /** Unsafe version of {@link #pNext() pNext}. */
     public static long npNext(long struct) { return memGetAddress(struct + VkDataGraphPipelineCreateInfoARM.PNEXT); }
-    /** Unsafe version of {@link #flags}. */
+    /** Unsafe version of {@link #flags() flags}. */
     public static long nflags(long struct) { return memGetLong(struct + VkDataGraphPipelineCreateInfoARM.FLAGS); }
-    /** Unsafe version of {@link #layout}. */
+    /** Unsafe version of {@link #layout() layout}. */
     public static long nlayout(long struct) { return memGetLong(struct + VkDataGraphPipelineCreateInfoARM.LAYOUT); }
-    /** Unsafe version of {@link #resourceInfoCount}. */
+    /** Unsafe version of {@link #resourceInfoCount() resourceInfoCount}. */
     public static int nresourceInfoCount(long struct) { return memGetInt(struct + VkDataGraphPipelineCreateInfoARM.RESOURCEINFOCOUNT); }
-    /** Unsafe version of {@link #pResourceInfos}. */
+    /** Unsafe version of {@link #pResourceInfos() pResourceInfos}. */
     public static VkDataGraphPipelineResourceInfoARM.@Nullable Buffer npResourceInfos(long struct) { return VkDataGraphPipelineResourceInfoARM.createSafe(memGetAddress(struct + VkDataGraphPipelineCreateInfoARM.PRESOURCEINFOS), nresourceInfoCount(struct)); }
 
     /** Unsafe version of {@link #sType(int) sType}. */
@@ -305,7 +298,10 @@ public class VkDataGraphPipelineCreateInfoARM extends Struct<VkDataGraphPipeline
     /** Sets the specified value to the {@code resourceInfoCount} field of the specified {@code struct}. */
     public static void nresourceInfoCount(long struct, int value) { memPutInt(struct + VkDataGraphPipelineCreateInfoARM.RESOURCEINFOCOUNT, value); }
     /** Unsafe version of {@link #pResourceInfos(VkDataGraphPipelineResourceInfoARM.Buffer) pResourceInfos}. */
-    public static void npResourceInfos(long struct, VkDataGraphPipelineResourceInfoARM.@Nullable Buffer value) { memPutAddress(struct + VkDataGraphPipelineCreateInfoARM.PRESOURCEINFOS, memAddressSafe(value)); nresourceInfoCount(struct, value == null ? 0 : value.remaining()); }
+    public static void npResourceInfos(long struct, VkDataGraphPipelineResourceInfoARM.@Nullable Buffer value) {
+        memPutAddress(struct + VkDataGraphPipelineCreateInfoARM.PRESOURCEINFOS, memAddressSafe(value));
+        nresourceInfoCount(struct, value == null ? 0 : value.remaining());
+    }
 
     /**
      * Validates pointer members that should not be {@code NULL}.
@@ -362,23 +358,17 @@ public class VkDataGraphPipelineCreateInfoARM extends Struct<VkDataGraphPipeline
         }
 
         /** @return the value of the {@code sType} field. */
-        @NativeType("VkStructureType")
-        public int sType() { return VkDataGraphPipelineCreateInfoARM.nsType(address()); }
+        public @NativeType("VkStructureType") int sType() { return VkDataGraphPipelineCreateInfoARM.nsType(address()); }
         /** @return the value of the {@code pNext} field. */
-        @NativeType("void const *")
-        public long pNext() { return VkDataGraphPipelineCreateInfoARM.npNext(address()); }
+        public @NativeType("void const *") long pNext() { return VkDataGraphPipelineCreateInfoARM.npNext(address()); }
         /** @return the value of the {@code flags} field. */
-        @NativeType("VkPipelineCreateFlags2")
-        public long flags() { return VkDataGraphPipelineCreateInfoARM.nflags(address()); }
+        public @NativeType("VkPipelineCreateFlags2") long flags() { return VkDataGraphPipelineCreateInfoARM.nflags(address()); }
         /** @return the value of the {@code layout} field. */
-        @NativeType("VkPipelineLayout")
-        public long layout() { return VkDataGraphPipelineCreateInfoARM.nlayout(address()); }
+        public @NativeType("VkPipelineLayout") long layout() { return VkDataGraphPipelineCreateInfoARM.nlayout(address()); }
         /** @return the value of the {@code resourceInfoCount} field. */
-        @NativeType("uint32_t")
-        public int resourceInfoCount() { return VkDataGraphPipelineCreateInfoARM.nresourceInfoCount(address()); }
+        public @NativeType("uint32_t") int resourceInfoCount() { return VkDataGraphPipelineCreateInfoARM.nresourceInfoCount(address()); }
         /** @return a {@link VkDataGraphPipelineResourceInfoARM.Buffer} view of the struct array pointed to by the {@code pResourceInfos} field. */
-        @NativeType("VkDataGraphPipelineResourceInfoARM const *")
-        public VkDataGraphPipelineResourceInfoARM.@Nullable Buffer pResourceInfos() { return VkDataGraphPipelineCreateInfoARM.npResourceInfos(address()); }
+        public @NativeType("VkDataGraphPipelineResourceInfoARM const *") VkDataGraphPipelineResourceInfoARM.@Nullable Buffer pResourceInfos() { return VkDataGraphPipelineCreateInfoARM.npResourceInfos(address()); }
 
         /** Sets the specified value to the {@code sType} field. */
         public VkDataGraphPipelineCreateInfoARM.Buffer sType(@NativeType("VkStructureType") int value) { VkDataGraphPipelineCreateInfoARM.nsType(address(), value); return this; }

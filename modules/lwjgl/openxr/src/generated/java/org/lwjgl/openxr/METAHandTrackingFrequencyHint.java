@@ -5,12 +5,22 @@
  */
 package org.lwjgl.openxr;
 
-import org.lwjgl.system.*;
+import java.lang.foreign.*;
 
-import static org.lwjgl.system.Checks.*;
-import static org.lwjgl.system.JNI.*;
+import org.lwjgl.system.*;
+import org.lwjgl.system.ffm.*;
+
+import static org.lwjgl.system.ffm.FFM.*;
 
 public class METAHandTrackingFrequencyHint {
+
+    public static final Binding $ = ffmGenerate(Binding.class, XR.LIBRARY_CONFIG);
+
+    @FFMFunctionAddress
+    @FFMPrefix("xr")
+    public interface Binding {
+        int SetHandTrackingFrequencyHintMETA(MemorySegment __functionAddress, @FFMPointer long session, @FFMUnsigned int frequencyHint);
+    }
 
     public static final int XR_META_hand_tracking_frequency_hint_SPEC_VERSION = 1;
 
@@ -27,13 +37,9 @@ public class METAHandTrackingFrequencyHint {
     // --- [ xrSetHandTrackingFrequencyHintMETA ] ---
 
     /** {@code XrResult xrSetHandTrackingFrequencyHintMETA(XrSession session, XrHandTrackingFrequencyHintMETA frequencyHint)} */
-    @NativeType("XrResult")
-    public static int xrSetHandTrackingFrequencyHintMETA(XrSession session, @NativeType("XrHandTrackingFrequencyHintMETA") int frequencyHint) {
-        long __functionAddress = session.getCapabilities().xrSetHandTrackingFrequencyHintMETA;
-        if (CHECKS) {
-            check(__functionAddress);
-        }
-        return callPI(session.address(), frequencyHint, __functionAddress);
+    public static @NativeType("XrResult") int xrSetHandTrackingFrequencyHintMETA(XrSession session, @NativeType("XrHandTrackingFrequencyHintMETA") int frequencyHint) {
+        var __functionAddress = session.capabilities().xrSetHandTrackingFrequencyHintMETA;
+        return $.SetHandTrackingFrequencyHintMETA(__functionAddress, session.address(), frequencyHint);
     }
 
 }

@@ -13,7 +13,6 @@ import org.lwjgl.*;
 import org.lwjgl.system.*;
 
 import static org.lwjgl.system.MemoryUtil.*;
-import static org.lwjgl.system.MemoryStack.*;
 
 /**
  * <pre>{@code
@@ -74,7 +73,7 @@ public class VkPhysicalDeviceDescriptorHeapPropertiesEXT extends Struct<VkPhysic
         PROTECTEDDESCRIPTORHEAPS;
 
     static {
-        Layout layout = __struct(
+        var layout = __struct(
             __member(4),
             __member(POINTER_SIZE),
             __member(8),
@@ -140,75 +139,55 @@ public class VkPhysicalDeviceDescriptorHeapPropertiesEXT extends Struct<VkPhysic
      * <p>The created instance holds a strong reference to the container object.</p>
      */
     public VkPhysicalDeviceDescriptorHeapPropertiesEXT(ByteBuffer container) {
-        super(memAddress(container), __checkContainer(container, SIZEOF));
+        __checkContainer(container, SIZEOF);
+        super(memAddress(container), container);
     }
 
     @Override
     public int sizeof() { return SIZEOF; }
 
     /** @return the value of the {@code sType} field. */
-    @NativeType("VkStructureType")
-    public int sType() { return nsType(address()); }
+    public @NativeType("VkStructureType") int sType() { return nsType(address()); }
     /** @return the value of the {@code pNext} field. */
-    @NativeType("void *")
-    public long pNext() { return npNext(address()); }
+    public @NativeType("void *") long pNext() { return npNext(address()); }
     /** @return the value of the {@code samplerHeapAlignment} field. */
-    @NativeType("VkDeviceSize")
-    public long samplerHeapAlignment() { return nsamplerHeapAlignment(address()); }
+    public @NativeType("VkDeviceSize") long samplerHeapAlignment() { return nsamplerHeapAlignment(address()); }
     /** @return the value of the {@code resourceHeapAlignment} field. */
-    @NativeType("VkDeviceSize")
-    public long resourceHeapAlignment() { return nresourceHeapAlignment(address()); }
+    public @NativeType("VkDeviceSize") long resourceHeapAlignment() { return nresourceHeapAlignment(address()); }
     /** @return the value of the {@code maxSamplerHeapSize} field. */
-    @NativeType("VkDeviceSize")
-    public long maxSamplerHeapSize() { return nmaxSamplerHeapSize(address()); }
+    public @NativeType("VkDeviceSize") long maxSamplerHeapSize() { return nmaxSamplerHeapSize(address()); }
     /** @return the value of the {@code maxResourceHeapSize} field. */
-    @NativeType("VkDeviceSize")
-    public long maxResourceHeapSize() { return nmaxResourceHeapSize(address()); }
+    public @NativeType("VkDeviceSize") long maxResourceHeapSize() { return nmaxResourceHeapSize(address()); }
     /** @return the value of the {@code minSamplerHeapReservedRange} field. */
-    @NativeType("VkDeviceSize")
-    public long minSamplerHeapReservedRange() { return nminSamplerHeapReservedRange(address()); }
+    public @NativeType("VkDeviceSize") long minSamplerHeapReservedRange() { return nminSamplerHeapReservedRange(address()); }
     /** @return the value of the {@code minSamplerHeapReservedRangeWithEmbedded} field. */
-    @NativeType("VkDeviceSize")
-    public long minSamplerHeapReservedRangeWithEmbedded() { return nminSamplerHeapReservedRangeWithEmbedded(address()); }
+    public @NativeType("VkDeviceSize") long minSamplerHeapReservedRangeWithEmbedded() { return nminSamplerHeapReservedRangeWithEmbedded(address()); }
     /** @return the value of the {@code minResourceHeapReservedRange} field. */
-    @NativeType("VkDeviceSize")
-    public long minResourceHeapReservedRange() { return nminResourceHeapReservedRange(address()); }
+    public @NativeType("VkDeviceSize") long minResourceHeapReservedRange() { return nminResourceHeapReservedRange(address()); }
     /** @return the value of the {@code samplerDescriptorSize} field. */
-    @NativeType("VkDeviceSize")
-    public long samplerDescriptorSize() { return nsamplerDescriptorSize(address()); }
+    public @NativeType("VkDeviceSize") long samplerDescriptorSize() { return nsamplerDescriptorSize(address()); }
     /** @return the value of the {@code imageDescriptorSize} field. */
-    @NativeType("VkDeviceSize")
-    public long imageDescriptorSize() { return nimageDescriptorSize(address()); }
+    public @NativeType("VkDeviceSize") long imageDescriptorSize() { return nimageDescriptorSize(address()); }
     /** @return the value of the {@code bufferDescriptorSize} field. */
-    @NativeType("VkDeviceSize")
-    public long bufferDescriptorSize() { return nbufferDescriptorSize(address()); }
+    public @NativeType("VkDeviceSize") long bufferDescriptorSize() { return nbufferDescriptorSize(address()); }
     /** @return the value of the {@code samplerDescriptorAlignment} field. */
-    @NativeType("VkDeviceSize")
-    public long samplerDescriptorAlignment() { return nsamplerDescriptorAlignment(address()); }
+    public @NativeType("VkDeviceSize") long samplerDescriptorAlignment() { return nsamplerDescriptorAlignment(address()); }
     /** @return the value of the {@code imageDescriptorAlignment} field. */
-    @NativeType("VkDeviceSize")
-    public long imageDescriptorAlignment() { return nimageDescriptorAlignment(address()); }
+    public @NativeType("VkDeviceSize") long imageDescriptorAlignment() { return nimageDescriptorAlignment(address()); }
     /** @return the value of the {@code bufferDescriptorAlignment} field. */
-    @NativeType("VkDeviceSize")
-    public long bufferDescriptorAlignment() { return nbufferDescriptorAlignment(address()); }
+    public @NativeType("VkDeviceSize") long bufferDescriptorAlignment() { return nbufferDescriptorAlignment(address()); }
     /** @return the value of the {@code maxPushDataSize} field. */
-    @NativeType("VkDeviceSize")
-    public long maxPushDataSize() { return nmaxPushDataSize(address()); }
+    public @NativeType("VkDeviceSize") long maxPushDataSize() { return nmaxPushDataSize(address()); }
     /** @return the value of the {@code imageCaptureReplayOpaqueDataSize} field. */
-    @NativeType("size_t")
-    public long imageCaptureReplayOpaqueDataSize() { return nimageCaptureReplayOpaqueDataSize(address()); }
+    public @NativeType("size_t") long imageCaptureReplayOpaqueDataSize() { return nimageCaptureReplayOpaqueDataSize(address()); }
     /** @return the value of the {@code maxDescriptorHeapEmbeddedSamplers} field. */
-    @NativeType("uint32_t")
-    public int maxDescriptorHeapEmbeddedSamplers() { return nmaxDescriptorHeapEmbeddedSamplers(address()); }
+    public @NativeType("uint32_t") int maxDescriptorHeapEmbeddedSamplers() { return nmaxDescriptorHeapEmbeddedSamplers(address()); }
     /** @return the value of the {@code samplerYcbcrConversionCount} field. */
-    @NativeType("uint32_t")
-    public int samplerYcbcrConversionCount() { return nsamplerYcbcrConversionCount(address()); }
+    public @NativeType("uint32_t") int samplerYcbcrConversionCount() { return nsamplerYcbcrConversionCount(address()); }
     /** @return the value of the {@code sparseDescriptorHeaps} field. */
-    @NativeType("VkBool32")
-    public boolean sparseDescriptorHeaps() { return nsparseDescriptorHeaps(address()) != 0; }
+    public @NativeType("VkBool32") boolean sparseDescriptorHeaps() { return nsparseDescriptorHeaps(address()) != 0; }
     /** @return the value of the {@code protectedDescriptorHeaps} field. */
-    @NativeType("VkBool32")
-    public boolean protectedDescriptorHeaps() { return nprotectedDescriptorHeaps(address()) != 0; }
+    public @NativeType("VkBool32") boolean protectedDescriptorHeaps() { return nprotectedDescriptorHeaps(address()) != 0; }
 
     /** Sets the specified value to the {@code sType} field. */
     public VkPhysicalDeviceDescriptorHeapPropertiesEXT sType(@NativeType("VkStructureType") int value) { nsType(address(), value); return this; }
@@ -224,7 +203,6 @@ public class VkPhysicalDeviceDescriptorHeapPropertiesEXT extends Struct<VkPhysic
     ) {
         sType(sType);
         pNext(pNext);
-
         return this;
     }
 
@@ -254,7 +232,7 @@ public class VkPhysicalDeviceDescriptorHeapPropertiesEXT extends Struct<VkPhysic
 
     /** Returns a new {@code VkPhysicalDeviceDescriptorHeapPropertiesEXT} instance allocated with {@link BufferUtils}. */
     public static VkPhysicalDeviceDescriptorHeapPropertiesEXT create() {
-        ByteBuffer container = BufferUtils.createByteBuffer(SIZEOF);
+        var container = BufferUtils.createByteBuffer(SIZEOF);
         return new VkPhysicalDeviceDescriptorHeapPropertiesEXT(memAddress(container), container);
     }
 
@@ -292,7 +270,7 @@ public class VkPhysicalDeviceDescriptorHeapPropertiesEXT extends Struct<VkPhysic
      * @param capacity the buffer capacity
      */
     public static VkPhysicalDeviceDescriptorHeapPropertiesEXT.Buffer create(int capacity) {
-        ByteBuffer container = __create(capacity, SIZEOF);
+        var container = __create(capacity, SIZEOF);
         return new Buffer(memAddress(container), container, -1, 0, capacity, capacity);
     }
 
@@ -351,47 +329,47 @@ public class VkPhysicalDeviceDescriptorHeapPropertiesEXT extends Struct<VkPhysic
 
     // -----------------------------------
 
-    /** Unsafe version of {@link #sType}. */
+    /** Unsafe version of {@link #sType() sType}. */
     public static int nsType(long struct) { return memGetInt(struct + VkPhysicalDeviceDescriptorHeapPropertiesEXT.STYPE); }
-    /** Unsafe version of {@link #pNext}. */
+    /** Unsafe version of {@link #pNext() pNext}. */
     public static long npNext(long struct) { return memGetAddress(struct + VkPhysicalDeviceDescriptorHeapPropertiesEXT.PNEXT); }
-    /** Unsafe version of {@link #samplerHeapAlignment}. */
+    /** Unsafe version of {@link #samplerHeapAlignment() samplerHeapAlignment}. */
     public static long nsamplerHeapAlignment(long struct) { return memGetLong(struct + VkPhysicalDeviceDescriptorHeapPropertiesEXT.SAMPLERHEAPALIGNMENT); }
-    /** Unsafe version of {@link #resourceHeapAlignment}. */
+    /** Unsafe version of {@link #resourceHeapAlignment() resourceHeapAlignment}. */
     public static long nresourceHeapAlignment(long struct) { return memGetLong(struct + VkPhysicalDeviceDescriptorHeapPropertiesEXT.RESOURCEHEAPALIGNMENT); }
-    /** Unsafe version of {@link #maxSamplerHeapSize}. */
+    /** Unsafe version of {@link #maxSamplerHeapSize() maxSamplerHeapSize}. */
     public static long nmaxSamplerHeapSize(long struct) { return memGetLong(struct + VkPhysicalDeviceDescriptorHeapPropertiesEXT.MAXSAMPLERHEAPSIZE); }
-    /** Unsafe version of {@link #maxResourceHeapSize}. */
+    /** Unsafe version of {@link #maxResourceHeapSize() maxResourceHeapSize}. */
     public static long nmaxResourceHeapSize(long struct) { return memGetLong(struct + VkPhysicalDeviceDescriptorHeapPropertiesEXT.MAXRESOURCEHEAPSIZE); }
-    /** Unsafe version of {@link #minSamplerHeapReservedRange}. */
+    /** Unsafe version of {@link #minSamplerHeapReservedRange() minSamplerHeapReservedRange}. */
     public static long nminSamplerHeapReservedRange(long struct) { return memGetLong(struct + VkPhysicalDeviceDescriptorHeapPropertiesEXT.MINSAMPLERHEAPRESERVEDRANGE); }
-    /** Unsafe version of {@link #minSamplerHeapReservedRangeWithEmbedded}. */
+    /** Unsafe version of {@link #minSamplerHeapReservedRangeWithEmbedded() minSamplerHeapReservedRangeWithEmbedded}. */
     public static long nminSamplerHeapReservedRangeWithEmbedded(long struct) { return memGetLong(struct + VkPhysicalDeviceDescriptorHeapPropertiesEXT.MINSAMPLERHEAPRESERVEDRANGEWITHEMBEDDED); }
-    /** Unsafe version of {@link #minResourceHeapReservedRange}. */
+    /** Unsafe version of {@link #minResourceHeapReservedRange() minResourceHeapReservedRange}. */
     public static long nminResourceHeapReservedRange(long struct) { return memGetLong(struct + VkPhysicalDeviceDescriptorHeapPropertiesEXT.MINRESOURCEHEAPRESERVEDRANGE); }
-    /** Unsafe version of {@link #samplerDescriptorSize}. */
+    /** Unsafe version of {@link #samplerDescriptorSize() samplerDescriptorSize}. */
     public static long nsamplerDescriptorSize(long struct) { return memGetLong(struct + VkPhysicalDeviceDescriptorHeapPropertiesEXT.SAMPLERDESCRIPTORSIZE); }
-    /** Unsafe version of {@link #imageDescriptorSize}. */
+    /** Unsafe version of {@link #imageDescriptorSize() imageDescriptorSize}. */
     public static long nimageDescriptorSize(long struct) { return memGetLong(struct + VkPhysicalDeviceDescriptorHeapPropertiesEXT.IMAGEDESCRIPTORSIZE); }
-    /** Unsafe version of {@link #bufferDescriptorSize}. */
+    /** Unsafe version of {@link #bufferDescriptorSize() bufferDescriptorSize}. */
     public static long nbufferDescriptorSize(long struct) { return memGetLong(struct + VkPhysicalDeviceDescriptorHeapPropertiesEXT.BUFFERDESCRIPTORSIZE); }
-    /** Unsafe version of {@link #samplerDescriptorAlignment}. */
+    /** Unsafe version of {@link #samplerDescriptorAlignment() samplerDescriptorAlignment}. */
     public static long nsamplerDescriptorAlignment(long struct) { return memGetLong(struct + VkPhysicalDeviceDescriptorHeapPropertiesEXT.SAMPLERDESCRIPTORALIGNMENT); }
-    /** Unsafe version of {@link #imageDescriptorAlignment}. */
+    /** Unsafe version of {@link #imageDescriptorAlignment() imageDescriptorAlignment}. */
     public static long nimageDescriptorAlignment(long struct) { return memGetLong(struct + VkPhysicalDeviceDescriptorHeapPropertiesEXT.IMAGEDESCRIPTORALIGNMENT); }
-    /** Unsafe version of {@link #bufferDescriptorAlignment}. */
+    /** Unsafe version of {@link #bufferDescriptorAlignment() bufferDescriptorAlignment}. */
     public static long nbufferDescriptorAlignment(long struct) { return memGetLong(struct + VkPhysicalDeviceDescriptorHeapPropertiesEXT.BUFFERDESCRIPTORALIGNMENT); }
-    /** Unsafe version of {@link #maxPushDataSize}. */
+    /** Unsafe version of {@link #maxPushDataSize() maxPushDataSize}. */
     public static long nmaxPushDataSize(long struct) { return memGetLong(struct + VkPhysicalDeviceDescriptorHeapPropertiesEXT.MAXPUSHDATASIZE); }
-    /** Unsafe version of {@link #imageCaptureReplayOpaqueDataSize}. */
+    /** Unsafe version of {@link #imageCaptureReplayOpaqueDataSize() imageCaptureReplayOpaqueDataSize}. */
     public static long nimageCaptureReplayOpaqueDataSize(long struct) { return memGetAddress(struct + VkPhysicalDeviceDescriptorHeapPropertiesEXT.IMAGECAPTUREREPLAYOPAQUEDATASIZE); }
-    /** Unsafe version of {@link #maxDescriptorHeapEmbeddedSamplers}. */
+    /** Unsafe version of {@link #maxDescriptorHeapEmbeddedSamplers() maxDescriptorHeapEmbeddedSamplers}. */
     public static int nmaxDescriptorHeapEmbeddedSamplers(long struct) { return memGetInt(struct + VkPhysicalDeviceDescriptorHeapPropertiesEXT.MAXDESCRIPTORHEAPEMBEDDEDSAMPLERS); }
-    /** Unsafe version of {@link #samplerYcbcrConversionCount}. */
+    /** Unsafe version of {@link #samplerYcbcrConversionCount() samplerYcbcrConversionCount}. */
     public static int nsamplerYcbcrConversionCount(long struct) { return memGetInt(struct + VkPhysicalDeviceDescriptorHeapPropertiesEXT.SAMPLERYCBCRCONVERSIONCOUNT); }
-    /** Unsafe version of {@link #sparseDescriptorHeaps}. */
+    /** Unsafe version of {@link #sparseDescriptorHeaps() sparseDescriptorHeaps}. */
     public static int nsparseDescriptorHeaps(long struct) { return memGetInt(struct + VkPhysicalDeviceDescriptorHeapPropertiesEXT.SPARSEDESCRIPTORHEAPS); }
-    /** Unsafe version of {@link #protectedDescriptorHeaps}. */
+    /** Unsafe version of {@link #protectedDescriptorHeaps() protectedDescriptorHeaps}. */
     public static int nprotectedDescriptorHeaps(long struct) { return memGetInt(struct + VkPhysicalDeviceDescriptorHeapPropertiesEXT.PROTECTEDDESCRIPTORHEAPS); }
 
     /** Unsafe version of {@link #sType(int) sType}. */
@@ -443,68 +421,47 @@ public class VkPhysicalDeviceDescriptorHeapPropertiesEXT extends Struct<VkPhysic
         }
 
         /** @return the value of the {@code sType} field. */
-        @NativeType("VkStructureType")
-        public int sType() { return VkPhysicalDeviceDescriptorHeapPropertiesEXT.nsType(address()); }
+        public @NativeType("VkStructureType") int sType() { return VkPhysicalDeviceDescriptorHeapPropertiesEXT.nsType(address()); }
         /** @return the value of the {@code pNext} field. */
-        @NativeType("void *")
-        public long pNext() { return VkPhysicalDeviceDescriptorHeapPropertiesEXT.npNext(address()); }
+        public @NativeType("void *") long pNext() { return VkPhysicalDeviceDescriptorHeapPropertiesEXT.npNext(address()); }
         /** @return the value of the {@code samplerHeapAlignment} field. */
-        @NativeType("VkDeviceSize")
-        public long samplerHeapAlignment() { return VkPhysicalDeviceDescriptorHeapPropertiesEXT.nsamplerHeapAlignment(address()); }
+        public @NativeType("VkDeviceSize") long samplerHeapAlignment() { return VkPhysicalDeviceDescriptorHeapPropertiesEXT.nsamplerHeapAlignment(address()); }
         /** @return the value of the {@code resourceHeapAlignment} field. */
-        @NativeType("VkDeviceSize")
-        public long resourceHeapAlignment() { return VkPhysicalDeviceDescriptorHeapPropertiesEXT.nresourceHeapAlignment(address()); }
+        public @NativeType("VkDeviceSize") long resourceHeapAlignment() { return VkPhysicalDeviceDescriptorHeapPropertiesEXT.nresourceHeapAlignment(address()); }
         /** @return the value of the {@code maxSamplerHeapSize} field. */
-        @NativeType("VkDeviceSize")
-        public long maxSamplerHeapSize() { return VkPhysicalDeviceDescriptorHeapPropertiesEXT.nmaxSamplerHeapSize(address()); }
+        public @NativeType("VkDeviceSize") long maxSamplerHeapSize() { return VkPhysicalDeviceDescriptorHeapPropertiesEXT.nmaxSamplerHeapSize(address()); }
         /** @return the value of the {@code maxResourceHeapSize} field. */
-        @NativeType("VkDeviceSize")
-        public long maxResourceHeapSize() { return VkPhysicalDeviceDescriptorHeapPropertiesEXT.nmaxResourceHeapSize(address()); }
+        public @NativeType("VkDeviceSize") long maxResourceHeapSize() { return VkPhysicalDeviceDescriptorHeapPropertiesEXT.nmaxResourceHeapSize(address()); }
         /** @return the value of the {@code minSamplerHeapReservedRange} field. */
-        @NativeType("VkDeviceSize")
-        public long minSamplerHeapReservedRange() { return VkPhysicalDeviceDescriptorHeapPropertiesEXT.nminSamplerHeapReservedRange(address()); }
+        public @NativeType("VkDeviceSize") long minSamplerHeapReservedRange() { return VkPhysicalDeviceDescriptorHeapPropertiesEXT.nminSamplerHeapReservedRange(address()); }
         /** @return the value of the {@code minSamplerHeapReservedRangeWithEmbedded} field. */
-        @NativeType("VkDeviceSize")
-        public long minSamplerHeapReservedRangeWithEmbedded() { return VkPhysicalDeviceDescriptorHeapPropertiesEXT.nminSamplerHeapReservedRangeWithEmbedded(address()); }
+        public @NativeType("VkDeviceSize") long minSamplerHeapReservedRangeWithEmbedded() { return VkPhysicalDeviceDescriptorHeapPropertiesEXT.nminSamplerHeapReservedRangeWithEmbedded(address()); }
         /** @return the value of the {@code minResourceHeapReservedRange} field. */
-        @NativeType("VkDeviceSize")
-        public long minResourceHeapReservedRange() { return VkPhysicalDeviceDescriptorHeapPropertiesEXT.nminResourceHeapReservedRange(address()); }
+        public @NativeType("VkDeviceSize") long minResourceHeapReservedRange() { return VkPhysicalDeviceDescriptorHeapPropertiesEXT.nminResourceHeapReservedRange(address()); }
         /** @return the value of the {@code samplerDescriptorSize} field. */
-        @NativeType("VkDeviceSize")
-        public long samplerDescriptorSize() { return VkPhysicalDeviceDescriptorHeapPropertiesEXT.nsamplerDescriptorSize(address()); }
+        public @NativeType("VkDeviceSize") long samplerDescriptorSize() { return VkPhysicalDeviceDescriptorHeapPropertiesEXT.nsamplerDescriptorSize(address()); }
         /** @return the value of the {@code imageDescriptorSize} field. */
-        @NativeType("VkDeviceSize")
-        public long imageDescriptorSize() { return VkPhysicalDeviceDescriptorHeapPropertiesEXT.nimageDescriptorSize(address()); }
+        public @NativeType("VkDeviceSize") long imageDescriptorSize() { return VkPhysicalDeviceDescriptorHeapPropertiesEXT.nimageDescriptorSize(address()); }
         /** @return the value of the {@code bufferDescriptorSize} field. */
-        @NativeType("VkDeviceSize")
-        public long bufferDescriptorSize() { return VkPhysicalDeviceDescriptorHeapPropertiesEXT.nbufferDescriptorSize(address()); }
+        public @NativeType("VkDeviceSize") long bufferDescriptorSize() { return VkPhysicalDeviceDescriptorHeapPropertiesEXT.nbufferDescriptorSize(address()); }
         /** @return the value of the {@code samplerDescriptorAlignment} field. */
-        @NativeType("VkDeviceSize")
-        public long samplerDescriptorAlignment() { return VkPhysicalDeviceDescriptorHeapPropertiesEXT.nsamplerDescriptorAlignment(address()); }
+        public @NativeType("VkDeviceSize") long samplerDescriptorAlignment() { return VkPhysicalDeviceDescriptorHeapPropertiesEXT.nsamplerDescriptorAlignment(address()); }
         /** @return the value of the {@code imageDescriptorAlignment} field. */
-        @NativeType("VkDeviceSize")
-        public long imageDescriptorAlignment() { return VkPhysicalDeviceDescriptorHeapPropertiesEXT.nimageDescriptorAlignment(address()); }
+        public @NativeType("VkDeviceSize") long imageDescriptorAlignment() { return VkPhysicalDeviceDescriptorHeapPropertiesEXT.nimageDescriptorAlignment(address()); }
         /** @return the value of the {@code bufferDescriptorAlignment} field. */
-        @NativeType("VkDeviceSize")
-        public long bufferDescriptorAlignment() { return VkPhysicalDeviceDescriptorHeapPropertiesEXT.nbufferDescriptorAlignment(address()); }
+        public @NativeType("VkDeviceSize") long bufferDescriptorAlignment() { return VkPhysicalDeviceDescriptorHeapPropertiesEXT.nbufferDescriptorAlignment(address()); }
         /** @return the value of the {@code maxPushDataSize} field. */
-        @NativeType("VkDeviceSize")
-        public long maxPushDataSize() { return VkPhysicalDeviceDescriptorHeapPropertiesEXT.nmaxPushDataSize(address()); }
+        public @NativeType("VkDeviceSize") long maxPushDataSize() { return VkPhysicalDeviceDescriptorHeapPropertiesEXT.nmaxPushDataSize(address()); }
         /** @return the value of the {@code imageCaptureReplayOpaqueDataSize} field. */
-        @NativeType("size_t")
-        public long imageCaptureReplayOpaqueDataSize() { return VkPhysicalDeviceDescriptorHeapPropertiesEXT.nimageCaptureReplayOpaqueDataSize(address()); }
+        public @NativeType("size_t") long imageCaptureReplayOpaqueDataSize() { return VkPhysicalDeviceDescriptorHeapPropertiesEXT.nimageCaptureReplayOpaqueDataSize(address()); }
         /** @return the value of the {@code maxDescriptorHeapEmbeddedSamplers} field. */
-        @NativeType("uint32_t")
-        public int maxDescriptorHeapEmbeddedSamplers() { return VkPhysicalDeviceDescriptorHeapPropertiesEXT.nmaxDescriptorHeapEmbeddedSamplers(address()); }
+        public @NativeType("uint32_t") int maxDescriptorHeapEmbeddedSamplers() { return VkPhysicalDeviceDescriptorHeapPropertiesEXT.nmaxDescriptorHeapEmbeddedSamplers(address()); }
         /** @return the value of the {@code samplerYcbcrConversionCount} field. */
-        @NativeType("uint32_t")
-        public int samplerYcbcrConversionCount() { return VkPhysicalDeviceDescriptorHeapPropertiesEXT.nsamplerYcbcrConversionCount(address()); }
+        public @NativeType("uint32_t") int samplerYcbcrConversionCount() { return VkPhysicalDeviceDescriptorHeapPropertiesEXT.nsamplerYcbcrConversionCount(address()); }
         /** @return the value of the {@code sparseDescriptorHeaps} field. */
-        @NativeType("VkBool32")
-        public boolean sparseDescriptorHeaps() { return VkPhysicalDeviceDescriptorHeapPropertiesEXT.nsparseDescriptorHeaps(address()) != 0; }
+        public @NativeType("VkBool32") boolean sparseDescriptorHeaps() { return VkPhysicalDeviceDescriptorHeapPropertiesEXT.nsparseDescriptorHeaps(address()) != 0; }
         /** @return the value of the {@code protectedDescriptorHeaps} field. */
-        @NativeType("VkBool32")
-        public boolean protectedDescriptorHeaps() { return VkPhysicalDeviceDescriptorHeapPropertiesEXT.nprotectedDescriptorHeaps(address()) != 0; }
+        public @NativeType("VkBool32") boolean protectedDescriptorHeaps() { return VkPhysicalDeviceDescriptorHeapPropertiesEXT.nprotectedDescriptorHeaps(address()) != 0; }
 
         /** Sets the specified value to the {@code sType} field. */
         public VkPhysicalDeviceDescriptorHeapPropertiesEXT.Buffer sType(@NativeType("VkStructureType") int value) { VkPhysicalDeviceDescriptorHeapPropertiesEXT.nsType(address(), value); return this; }

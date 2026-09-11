@@ -5,15 +5,27 @@
  */
 package org.lwjgl.openxr;
 
-import org.lwjgl.*;
+import java.lang.foreign.*;
 
+import org.lwjgl.*;
 import org.lwjgl.system.*;
+import org.lwjgl.system.ffm.*;
 
 import static org.lwjgl.system.Checks.*;
-import static org.lwjgl.system.JNI.*;
 import static org.lwjgl.system.MemoryUtil.*;
+import static org.lwjgl.system.ffm.FFM.*;
 
 public class ANDROIDCompositionLayerPassthroughMesh {
+
+    public static final Binding $ = ffmGenerate(Binding.class, XR.LIBRARY_CONFIG);
+
+    @FFMFunctionAddress
+    @FFMPrefix("xr")
+    public interface Binding {
+        int CreatePassthroughLayerANDROID(MemorySegment __functionAddress, @FFMPointer long session, @FFMPointer long createInfo, @FFMPointer long layer);
+        int DestroyPassthroughLayerANDROID(MemorySegment __functionAddress, @FFMPointer long layer);
+        int SetPassthroughLayerMeshANDROID(MemorySegment __functionAddress, @FFMPointer long layer, @FFMPointer long mesh);
+    }
 
     public static final int XR_ANDROID_composition_layer_passthrough_mesh_SPEC_VERSION = 1;
 
@@ -42,16 +54,12 @@ public class ANDROIDCompositionLayerPassthroughMesh {
 
     /** {@code XrResult xrCreatePassthroughLayerANDROID(XrSession session, XrPassthroughLayerCreateInfoANDROID const * createInfo, XrPassthroughLayerANDROID * layer)} */
     public static int nxrCreatePassthroughLayerANDROID(XrSession session, long createInfo, long layer) {
-        long __functionAddress = session.getCapabilities().xrCreatePassthroughLayerANDROID;
-        if (CHECKS) {
-            check(__functionAddress);
-        }
-        return callPPPI(session.address(), createInfo, layer, __functionAddress);
+        var __functionAddress = session.capabilities().xrCreatePassthroughLayerANDROID;
+        return $.CreatePassthroughLayerANDROID(__functionAddress, session.address(), createInfo, layer);
     }
 
     /** {@code XrResult xrCreatePassthroughLayerANDROID(XrSession session, XrPassthroughLayerCreateInfoANDROID const * createInfo, XrPassthroughLayerANDROID * layer)} */
-    @NativeType("XrResult")
-    public static int xrCreatePassthroughLayerANDROID(XrSession session, @NativeType("XrPassthroughLayerCreateInfoANDROID const *") XrPassthroughLayerCreateInfoANDROID createInfo, @NativeType("XrPassthroughLayerANDROID *") PointerBuffer layer) {
+    public static @NativeType("XrResult") int xrCreatePassthroughLayerANDROID(XrSession session, @NativeType("XrPassthroughLayerCreateInfoANDROID const *") XrPassthroughLayerCreateInfoANDROID createInfo, @NativeType("XrPassthroughLayerANDROID *") PointerBuffer layer) {
         if (CHECKS) {
             check(layer, 1);
         }
@@ -61,30 +69,24 @@ public class ANDROIDCompositionLayerPassthroughMesh {
     // --- [ xrDestroyPassthroughLayerANDROID ] ---
 
     /** {@code XrResult xrDestroyPassthroughLayerANDROID(XrPassthroughLayerANDROID layer)} */
-    @NativeType("XrResult")
-    public static int xrDestroyPassthroughLayerANDROID(XrPassthroughLayerANDROID layer) {
-        long __functionAddress = layer.getCapabilities().xrDestroyPassthroughLayerANDROID;
-        if (CHECKS) {
-            check(__functionAddress);
-        }
-        return callPI(layer.address(), __functionAddress);
+    public static @NativeType("XrResult") int xrDestroyPassthroughLayerANDROID(XrPassthroughLayerANDROID layer) {
+        var __functionAddress = layer.capabilities().xrDestroyPassthroughLayerANDROID;
+        return $.DestroyPassthroughLayerANDROID(__functionAddress, layer.address());
     }
 
     // --- [ xrSetPassthroughLayerMeshANDROID ] ---
 
     /** {@code XrResult xrSetPassthroughLayerMeshANDROID(XrPassthroughLayerANDROID layer, XrPassthroughLayerMeshANDROID const * mesh)} */
     public static int nxrSetPassthroughLayerMeshANDROID(XrPassthroughLayerANDROID layer, long mesh) {
-        long __functionAddress = layer.getCapabilities().xrSetPassthroughLayerMeshANDROID;
+        var __functionAddress = layer.capabilities().xrSetPassthroughLayerMeshANDROID;
         if (CHECKS) {
-            check(__functionAddress);
             XrPassthroughLayerMeshANDROID.validate(mesh);
         }
-        return callPPI(layer.address(), mesh, __functionAddress);
+        return $.SetPassthroughLayerMeshANDROID(__functionAddress, layer.address(), mesh);
     }
 
     /** {@code XrResult xrSetPassthroughLayerMeshANDROID(XrPassthroughLayerANDROID layer, XrPassthroughLayerMeshANDROID const * mesh)} */
-    @NativeType("XrResult")
-    public static int xrSetPassthroughLayerMeshANDROID(XrPassthroughLayerANDROID layer, @NativeType("XrPassthroughLayerMeshANDROID const *") XrPassthroughLayerMeshANDROID mesh) {
+    public static @NativeType("XrResult") int xrSetPassthroughLayerMeshANDROID(XrPassthroughLayerANDROID layer, @NativeType("XrPassthroughLayerMeshANDROID const *") XrPassthroughLayerMeshANDROID mesh) {
         return nxrSetPassthroughLayerMeshANDROID(layer, mesh.address());
     }
 

@@ -13,7 +13,6 @@ import org.lwjgl.*;
 import org.lwjgl.system.*;
 
 import static org.lwjgl.system.MemoryUtil.*;
-import static org.lwjgl.system.MemoryStack.*;
 
 /**
  * <pre>{@code
@@ -36,7 +35,7 @@ public class XrSceneMeshBuffersMSFT extends Struct<XrSceneMeshBuffersMSFT> imple
         NEXT;
 
     static {
-        Layout layout = __struct(
+        var layout = __struct(
             __member(4),
             __member(POINTER_SIZE)
         );
@@ -64,18 +63,17 @@ public class XrSceneMeshBuffersMSFT extends Struct<XrSceneMeshBuffersMSFT> imple
      * <p>The created instance holds a strong reference to the container object.</p>
      */
     public XrSceneMeshBuffersMSFT(ByteBuffer container) {
-        super(memAddress(container), __checkContainer(container, SIZEOF));
+        __checkContainer(container, SIZEOF);
+        super(memAddress(container), container);
     }
 
     @Override
     public int sizeof() { return SIZEOF; }
 
     /** @return the value of the {@code type} field. */
-    @NativeType("XrStructureType")
-    public int type() { return ntype(address()); }
+    public @NativeType("XrStructureType") int type() { return ntype(address()); }
     /** @return the value of the {@code next} field. */
-    @NativeType("void *")
-    public long next() { return nnext(address()); }
+    public @NativeType("void *") long next() { return nnext(address()); }
 
     /** Sets the specified value to the {@code type} field. */
     public XrSceneMeshBuffersMSFT type(@NativeType("XrStructureType") int value) { ntype(address(), value); return this; }
@@ -97,7 +95,6 @@ public class XrSceneMeshBuffersMSFT extends Struct<XrSceneMeshBuffersMSFT> imple
     ) {
         type(type);
         next(next);
-
         return this;
     }
 
@@ -127,7 +124,7 @@ public class XrSceneMeshBuffersMSFT extends Struct<XrSceneMeshBuffersMSFT> imple
 
     /** Returns a new {@code XrSceneMeshBuffersMSFT} instance allocated with {@link BufferUtils}. */
     public static XrSceneMeshBuffersMSFT create() {
-        ByteBuffer container = BufferUtils.createByteBuffer(SIZEOF);
+        var container = BufferUtils.createByteBuffer(SIZEOF);
         return new XrSceneMeshBuffersMSFT(memAddress(container), container);
     }
 
@@ -165,7 +162,7 @@ public class XrSceneMeshBuffersMSFT extends Struct<XrSceneMeshBuffersMSFT> imple
      * @param capacity the buffer capacity
      */
     public static XrSceneMeshBuffersMSFT.Buffer create(int capacity) {
-        ByteBuffer container = __create(capacity, SIZEOF);
+        var container = __create(capacity, SIZEOF);
         return new Buffer(memAddress(container), container, -1, 0, capacity, capacity);
     }
 
@@ -224,9 +221,9 @@ public class XrSceneMeshBuffersMSFT extends Struct<XrSceneMeshBuffersMSFT> imple
 
     // -----------------------------------
 
-    /** Unsafe version of {@link #type}. */
+    /** Unsafe version of {@link #type() type}. */
     public static int ntype(long struct) { return memGetInt(struct + XrSceneMeshBuffersMSFT.TYPE); }
-    /** Unsafe version of {@link #next}. */
+    /** Unsafe version of {@link #next() next}. */
     public static long nnext(long struct) { return memGetAddress(struct + XrSceneMeshBuffersMSFT.NEXT); }
 
     /** Unsafe version of {@link #type(int) type}. */
@@ -278,11 +275,9 @@ public class XrSceneMeshBuffersMSFT extends Struct<XrSceneMeshBuffersMSFT> imple
         }
 
         /** @return the value of the {@code type} field. */
-        @NativeType("XrStructureType")
-        public int type() { return XrSceneMeshBuffersMSFT.ntype(address()); }
+        public @NativeType("XrStructureType") int type() { return XrSceneMeshBuffersMSFT.ntype(address()); }
         /** @return the value of the {@code next} field. */
-        @NativeType("void *")
-        public long next() { return XrSceneMeshBuffersMSFT.nnext(address()); }
+        public @NativeType("void *") long next() { return XrSceneMeshBuffersMSFT.nnext(address()); }
 
         /** Sets the specified value to the {@code type} field. */
         public XrSceneMeshBuffersMSFT.Buffer type(@NativeType("XrStructureType") int value) { XrSceneMeshBuffersMSFT.ntype(address(), value); return this; }

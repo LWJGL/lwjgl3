@@ -13,7 +13,6 @@ import org.lwjgl.*;
 import org.lwjgl.system.*;
 
 import static org.lwjgl.system.MemoryUtil.*;
-import static org.lwjgl.system.MemoryStack.*;
 
 /**
  * <pre>{@code
@@ -36,7 +35,7 @@ public class VkIndirectCommandsStreamNV extends Struct<VkIndirectCommandsStreamN
         OFFSET;
 
     static {
-        Layout layout = __struct(
+        var layout = __struct(
             __member(8),
             __member(8)
         );
@@ -64,18 +63,17 @@ public class VkIndirectCommandsStreamNV extends Struct<VkIndirectCommandsStreamN
      * <p>The created instance holds a strong reference to the container object.</p>
      */
     public VkIndirectCommandsStreamNV(ByteBuffer container) {
-        super(memAddress(container), __checkContainer(container, SIZEOF));
+        __checkContainer(container, SIZEOF);
+        super(memAddress(container), container);
     }
 
     @Override
     public int sizeof() { return SIZEOF; }
 
     /** @return the value of the {@code buffer} field. */
-    @NativeType("VkBuffer")
-    public long buffer() { return nbuffer(address()); }
+    public @NativeType("VkBuffer") long buffer() { return nbuffer(address()); }
     /** @return the value of the {@code offset} field. */
-    @NativeType("VkDeviceSize")
-    public long offset() { return noffset(address()); }
+    public @NativeType("VkDeviceSize") long offset() { return noffset(address()); }
 
     /** Sets the specified value to the {@code buffer} field. */
     public VkIndirectCommandsStreamNV buffer(@NativeType("VkBuffer") long value) { nbuffer(address(), value); return this; }
@@ -89,7 +87,6 @@ public class VkIndirectCommandsStreamNV extends Struct<VkIndirectCommandsStreamN
     ) {
         buffer(buffer);
         offset(offset);
-
         return this;
     }
 
@@ -119,7 +116,7 @@ public class VkIndirectCommandsStreamNV extends Struct<VkIndirectCommandsStreamN
 
     /** Returns a new {@code VkIndirectCommandsStreamNV} instance allocated with {@link BufferUtils}. */
     public static VkIndirectCommandsStreamNV create() {
-        ByteBuffer container = BufferUtils.createByteBuffer(SIZEOF);
+        var container = BufferUtils.createByteBuffer(SIZEOF);
         return new VkIndirectCommandsStreamNV(memAddress(container), container);
     }
 
@@ -157,7 +154,7 @@ public class VkIndirectCommandsStreamNV extends Struct<VkIndirectCommandsStreamN
      * @param capacity the buffer capacity
      */
     public static VkIndirectCommandsStreamNV.Buffer create(int capacity) {
-        ByteBuffer container = __create(capacity, SIZEOF);
+        var container = __create(capacity, SIZEOF);
         return new Buffer(memAddress(container), container, -1, 0, capacity, capacity);
     }
 
@@ -216,9 +213,9 @@ public class VkIndirectCommandsStreamNV extends Struct<VkIndirectCommandsStreamN
 
     // -----------------------------------
 
-    /** Unsafe version of {@link #buffer}. */
+    /** Unsafe version of {@link #buffer() buffer}. */
     public static long nbuffer(long struct) { return memGetLong(struct + VkIndirectCommandsStreamNV.BUFFER); }
-    /** Unsafe version of {@link #offset}. */
+    /** Unsafe version of {@link #offset() offset}. */
     public static long noffset(long struct) { return memGetLong(struct + VkIndirectCommandsStreamNV.OFFSET); }
 
     /** Unsafe version of {@link #buffer(long) buffer}. */
@@ -270,11 +267,9 @@ public class VkIndirectCommandsStreamNV extends Struct<VkIndirectCommandsStreamN
         }
 
         /** @return the value of the {@code buffer} field. */
-        @NativeType("VkBuffer")
-        public long buffer() { return VkIndirectCommandsStreamNV.nbuffer(address()); }
+        public @NativeType("VkBuffer") long buffer() { return VkIndirectCommandsStreamNV.nbuffer(address()); }
         /** @return the value of the {@code offset} field. */
-        @NativeType("VkDeviceSize")
-        public long offset() { return VkIndirectCommandsStreamNV.noffset(address()); }
+        public @NativeType("VkDeviceSize") long offset() { return VkIndirectCommandsStreamNV.noffset(address()); }
 
         /** Sets the specified value to the {@code buffer} field. */
         public VkIndirectCommandsStreamNV.Buffer buffer(@NativeType("VkBuffer") long value) { VkIndirectCommandsStreamNV.nbuffer(address(), value); return this; }

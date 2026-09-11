@@ -14,7 +14,6 @@ import org.lwjgl.system.*;
 
 import static org.lwjgl.system.Checks.*;
 import static org.lwjgl.system.MemoryUtil.*;
-import static org.lwjgl.system.MemoryStack.*;
 
 /**
  * <pre>{@code
@@ -41,7 +40,7 @@ public class VkDataGraphPipelineConstantARM extends Struct<VkDataGraphPipelineCo
         PCONSTANTDATA;
 
     static {
-        Layout layout = __struct(
+        var layout = __struct(
             __member(4),
             __member(POINTER_SIZE),
             __member(4),
@@ -73,24 +72,21 @@ public class VkDataGraphPipelineConstantARM extends Struct<VkDataGraphPipelineCo
      * <p>The created instance holds a strong reference to the container object.</p>
      */
     public VkDataGraphPipelineConstantARM(ByteBuffer container) {
-        super(memAddress(container), __checkContainer(container, SIZEOF));
+        __checkContainer(container, SIZEOF);
+        super(memAddress(container), container);
     }
 
     @Override
     public int sizeof() { return SIZEOF; }
 
     /** @return the value of the {@code sType} field. */
-    @NativeType("VkStructureType")
-    public int sType() { return nsType(address()); }
+    public @NativeType("VkStructureType") int sType() { return nsType(address()); }
     /** @return the value of the {@code pNext} field. */
-    @NativeType("void const *")
-    public long pNext() { return npNext(address()); }
+    public @NativeType("void const *") long pNext() { return npNext(address()); }
     /** @return the value of the {@code id} field. */
-    @NativeType("uint32_t")
-    public int id() { return nid(address()); }
+    public @NativeType("uint32_t") int id() { return nid(address()); }
     /** @return the value of the {@code pConstantData} field. */
-    @NativeType("void const *")
-    public long pConstantData() { return npConstantData(address()); }
+    public @NativeType("void const *") long pConstantData() { return npConstantData(address()); }
 
     /** Sets the specified value to the {@code sType} field. */
     public VkDataGraphPipelineConstantARM sType(@NativeType("VkStructureType") int value) { nsType(address(), value); return this; }
@@ -118,7 +114,6 @@ public class VkDataGraphPipelineConstantARM extends Struct<VkDataGraphPipelineCo
         pNext(pNext);
         id(id);
         pConstantData(pConstantData);
-
         return this;
     }
 
@@ -148,7 +143,7 @@ public class VkDataGraphPipelineConstantARM extends Struct<VkDataGraphPipelineCo
 
     /** Returns a new {@code VkDataGraphPipelineConstantARM} instance allocated with {@link BufferUtils}. */
     public static VkDataGraphPipelineConstantARM create() {
-        ByteBuffer container = BufferUtils.createByteBuffer(SIZEOF);
+        var container = BufferUtils.createByteBuffer(SIZEOF);
         return new VkDataGraphPipelineConstantARM(memAddress(container), container);
     }
 
@@ -186,7 +181,7 @@ public class VkDataGraphPipelineConstantARM extends Struct<VkDataGraphPipelineCo
      * @param capacity the buffer capacity
      */
     public static VkDataGraphPipelineConstantARM.Buffer create(int capacity) {
-        ByteBuffer container = __create(capacity, SIZEOF);
+        var container = __create(capacity, SIZEOF);
         return new Buffer(memAddress(container), container, -1, 0, capacity, capacity);
     }
 
@@ -245,13 +240,13 @@ public class VkDataGraphPipelineConstantARM extends Struct<VkDataGraphPipelineCo
 
     // -----------------------------------
 
-    /** Unsafe version of {@link #sType}. */
+    /** Unsafe version of {@link #sType() sType}. */
     public static int nsType(long struct) { return memGetInt(struct + VkDataGraphPipelineConstantARM.STYPE); }
-    /** Unsafe version of {@link #pNext}. */
+    /** Unsafe version of {@link #pNext() pNext}. */
     public static long npNext(long struct) { return memGetAddress(struct + VkDataGraphPipelineConstantARM.PNEXT); }
-    /** Unsafe version of {@link #id}. */
+    /** Unsafe version of {@link #id() id}. */
     public static int nid(long struct) { return memGetInt(struct + VkDataGraphPipelineConstantARM.ID); }
-    /** Unsafe version of {@link #pConstantData}. */
+    /** Unsafe version of {@link #pConstantData() pConstantData}. */
     public static long npConstantData(long struct) { return memGetAddress(struct + VkDataGraphPipelineConstantARM.PCONSTANTDATA); }
 
     /** Unsafe version of {@link #sType(int) sType}. */
@@ -316,17 +311,13 @@ public class VkDataGraphPipelineConstantARM extends Struct<VkDataGraphPipelineCo
         }
 
         /** @return the value of the {@code sType} field. */
-        @NativeType("VkStructureType")
-        public int sType() { return VkDataGraphPipelineConstantARM.nsType(address()); }
+        public @NativeType("VkStructureType") int sType() { return VkDataGraphPipelineConstantARM.nsType(address()); }
         /** @return the value of the {@code pNext} field. */
-        @NativeType("void const *")
-        public long pNext() { return VkDataGraphPipelineConstantARM.npNext(address()); }
+        public @NativeType("void const *") long pNext() { return VkDataGraphPipelineConstantARM.npNext(address()); }
         /** @return the value of the {@code id} field. */
-        @NativeType("uint32_t")
-        public int id() { return VkDataGraphPipelineConstantARM.nid(address()); }
+        public @NativeType("uint32_t") int id() { return VkDataGraphPipelineConstantARM.nid(address()); }
         /** @return the value of the {@code pConstantData} field. */
-        @NativeType("void const *")
-        public long pConstantData() { return VkDataGraphPipelineConstantARM.npConstantData(address()); }
+        public @NativeType("void const *") long pConstantData() { return VkDataGraphPipelineConstantARM.npConstantData(address()); }
 
         /** Sets the specified value to the {@code sType} field. */
         public VkDataGraphPipelineConstantARM.Buffer sType(@NativeType("VkStructureType") int value) { VkDataGraphPipelineConstantARM.nsType(address(), value); return this; }

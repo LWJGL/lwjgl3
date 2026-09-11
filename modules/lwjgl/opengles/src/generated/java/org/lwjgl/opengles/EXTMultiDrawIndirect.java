@@ -10,7 +10,6 @@ import java.nio.*;
 import org.lwjgl.system.*;
 
 import static org.lwjgl.system.Checks.*;
-import static org.lwjgl.system.JNI.*;
 import static org.lwjgl.system.MemoryUtil.*;
 
 public class EXTMultiDrawIndirect {
@@ -71,26 +70,6 @@ public class EXTMultiDrawIndirect {
             check(indirect, (drawcount * (stride == 0 ? (5 * 4) : stride)) >> 2);
         }
         nglMultiDrawElementsIndirectEXT(mode, type, memAddress(indirect), drawcount, stride);
-    }
-
-    /** {@code void glMultiDrawArraysIndirectEXT(GLenum mode, void const * indirect, GLsizei drawcount, GLsizei stride)} */
-    public static void glMultiDrawArraysIndirectEXT(@NativeType("GLenum") int mode, @NativeType("void const *") int[] indirect, @NativeType("GLsizei") int drawcount, @NativeType("GLsizei") int stride) {
-        long __functionAddress = GLES.getICD().glMultiDrawArraysIndirectEXT;
-        if (CHECKS) {
-            check(__functionAddress);
-            check(indirect, (drawcount * (stride == 0 ? (4 * 4) : stride)) >> 2);
-        }
-        callPV(mode, indirect, drawcount, stride, __functionAddress);
-    }
-
-    /** {@code void glMultiDrawElementsIndirectEXT(GLenum mode, GLenum type, void const * indirect, GLsizei drawcount, GLsizei stride)} */
-    public static void glMultiDrawElementsIndirectEXT(@NativeType("GLenum") int mode, @NativeType("GLenum") int type, @NativeType("void const *") int[] indirect, @NativeType("GLsizei") int drawcount, @NativeType("GLsizei") int stride) {
-        long __functionAddress = GLES.getICD().glMultiDrawElementsIndirectEXT;
-        if (CHECKS) {
-            check(__functionAddress);
-            check(indirect, (drawcount * (stride == 0 ? (5 * 4) : stride)) >> 2);
-        }
-        callPV(mode, type, indirect, drawcount, stride, __functionAddress);
     }
 
 }

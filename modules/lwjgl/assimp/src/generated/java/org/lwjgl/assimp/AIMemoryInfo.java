@@ -13,7 +13,6 @@ import org.lwjgl.*;
 import org.lwjgl.system.*;
 
 import static org.lwjgl.system.MemoryUtil.*;
-import static org.lwjgl.system.MemoryStack.*;
 
 /**
  * <pre>{@code
@@ -49,7 +48,7 @@ public class AIMemoryInfo extends Struct<AIMemoryInfo> implements NativeResource
         TOTAL;
 
     static {
-        Layout layout = __struct(
+        var layout = __struct(
             __member(4),
             __member(4),
             __member(4),
@@ -89,36 +88,29 @@ public class AIMemoryInfo extends Struct<AIMemoryInfo> implements NativeResource
      * <p>The created instance holds a strong reference to the container object.</p>
      */
     public AIMemoryInfo(ByteBuffer container) {
-        super(memAddress(container), __checkContainer(container, SIZEOF));
+        __checkContainer(container, SIZEOF);
+        super(memAddress(container), container);
     }
 
     @Override
     public int sizeof() { return SIZEOF; }
 
     /** @return the value of the {@code textures} field. */
-    @NativeType("unsigned int")
-    public int textures() { return ntextures(address()); }
+    public @NativeType("unsigned int") int textures() { return ntextures(address()); }
     /** @return the value of the {@code materials} field. */
-    @NativeType("unsigned int")
-    public int materials() { return nmaterials(address()); }
+    public @NativeType("unsigned int") int materials() { return nmaterials(address()); }
     /** @return the value of the {@code meshes} field. */
-    @NativeType("unsigned int")
-    public int meshes() { return nmeshes(address()); }
+    public @NativeType("unsigned int") int meshes() { return nmeshes(address()); }
     /** @return the value of the {@code nodes} field. */
-    @NativeType("unsigned int")
-    public int nodes() { return nnodes(address()); }
+    public @NativeType("unsigned int") int nodes() { return nnodes(address()); }
     /** @return the value of the {@code animations} field. */
-    @NativeType("unsigned int")
-    public int animations() { return nanimations(address()); }
+    public @NativeType("unsigned int") int animations() { return nanimations(address()); }
     /** @return the value of the {@code cameras} field. */
-    @NativeType("unsigned int")
-    public int cameras() { return ncameras(address()); }
+    public @NativeType("unsigned int") int cameras() { return ncameras(address()); }
     /** @return the value of the {@code lights} field. */
-    @NativeType("unsigned int")
-    public int lights() { return nlights(address()); }
+    public @NativeType("unsigned int") int lights() { return nlights(address()); }
     /** @return the value of the {@code total} field. */
-    @NativeType("unsigned int")
-    public int total() { return ntotal(address()); }
+    public @NativeType("unsigned int") int total() { return ntotal(address()); }
 
     // -----------------------------------
 
@@ -134,7 +126,7 @@ public class AIMemoryInfo extends Struct<AIMemoryInfo> implements NativeResource
 
     /** Returns a new {@code AIMemoryInfo} instance allocated with {@link BufferUtils}. */
     public static AIMemoryInfo create() {
-        ByteBuffer container = BufferUtils.createByteBuffer(SIZEOF);
+        var container = BufferUtils.createByteBuffer(SIZEOF);
         return new AIMemoryInfo(memAddress(container), container);
     }
 
@@ -172,7 +164,7 @@ public class AIMemoryInfo extends Struct<AIMemoryInfo> implements NativeResource
      * @param capacity the buffer capacity
      */
     public static AIMemoryInfo.Buffer create(int capacity) {
-        ByteBuffer container = __create(capacity, SIZEOF);
+        var container = __create(capacity, SIZEOF);
         return new Buffer(memAddress(container), container, -1, 0, capacity, capacity);
     }
 
@@ -231,21 +223,21 @@ public class AIMemoryInfo extends Struct<AIMemoryInfo> implements NativeResource
 
     // -----------------------------------
 
-    /** Unsafe version of {@link #textures}. */
+    /** Unsafe version of {@link #textures() textures}. */
     public static int ntextures(long struct) { return memGetInt(struct + AIMemoryInfo.TEXTURES); }
-    /** Unsafe version of {@link #materials}. */
+    /** Unsafe version of {@link #materials() materials}. */
     public static int nmaterials(long struct) { return memGetInt(struct + AIMemoryInfo.MATERIALS); }
-    /** Unsafe version of {@link #meshes}. */
+    /** Unsafe version of {@link #meshes() meshes}. */
     public static int nmeshes(long struct) { return memGetInt(struct + AIMemoryInfo.MESHES); }
-    /** Unsafe version of {@link #nodes}. */
+    /** Unsafe version of {@link #nodes() nodes}. */
     public static int nnodes(long struct) { return memGetInt(struct + AIMemoryInfo.NODES); }
-    /** Unsafe version of {@link #animations}. */
+    /** Unsafe version of {@link #animations() animations}. */
     public static int nanimations(long struct) { return memGetInt(struct + AIMemoryInfo.ANIMATIONS); }
-    /** Unsafe version of {@link #cameras}. */
+    /** Unsafe version of {@link #cameras() cameras}. */
     public static int ncameras(long struct) { return memGetInt(struct + AIMemoryInfo.CAMERAS); }
-    /** Unsafe version of {@link #lights}. */
+    /** Unsafe version of {@link #lights() lights}. */
     public static int nlights(long struct) { return memGetInt(struct + AIMemoryInfo.LIGHTS); }
-    /** Unsafe version of {@link #total}. */
+    /** Unsafe version of {@link #total() total}. */
     public static int ntotal(long struct) { return memGetInt(struct + AIMemoryInfo.TOTAL); }
 
     // -----------------------------------
@@ -292,29 +284,21 @@ public class AIMemoryInfo extends Struct<AIMemoryInfo> implements NativeResource
         }
 
         /** @return the value of the {@code textures} field. */
-        @NativeType("unsigned int")
-        public int textures() { return AIMemoryInfo.ntextures(address()); }
+        public @NativeType("unsigned int") int textures() { return AIMemoryInfo.ntextures(address()); }
         /** @return the value of the {@code materials} field. */
-        @NativeType("unsigned int")
-        public int materials() { return AIMemoryInfo.nmaterials(address()); }
+        public @NativeType("unsigned int") int materials() { return AIMemoryInfo.nmaterials(address()); }
         /** @return the value of the {@code meshes} field. */
-        @NativeType("unsigned int")
-        public int meshes() { return AIMemoryInfo.nmeshes(address()); }
+        public @NativeType("unsigned int") int meshes() { return AIMemoryInfo.nmeshes(address()); }
         /** @return the value of the {@code nodes} field. */
-        @NativeType("unsigned int")
-        public int nodes() { return AIMemoryInfo.nnodes(address()); }
+        public @NativeType("unsigned int") int nodes() { return AIMemoryInfo.nnodes(address()); }
         /** @return the value of the {@code animations} field. */
-        @NativeType("unsigned int")
-        public int animations() { return AIMemoryInfo.nanimations(address()); }
+        public @NativeType("unsigned int") int animations() { return AIMemoryInfo.nanimations(address()); }
         /** @return the value of the {@code cameras} field. */
-        @NativeType("unsigned int")
-        public int cameras() { return AIMemoryInfo.ncameras(address()); }
+        public @NativeType("unsigned int") int cameras() { return AIMemoryInfo.ncameras(address()); }
         /** @return the value of the {@code lights} field. */
-        @NativeType("unsigned int")
-        public int lights() { return AIMemoryInfo.nlights(address()); }
+        public @NativeType("unsigned int") int lights() { return AIMemoryInfo.nlights(address()); }
         /** @return the value of the {@code total} field. */
-        @NativeType("unsigned int")
-        public int total() { return AIMemoryInfo.ntotal(address()); }
+        public @NativeType("unsigned int") int total() { return AIMemoryInfo.ntotal(address()); }
 
     }
 

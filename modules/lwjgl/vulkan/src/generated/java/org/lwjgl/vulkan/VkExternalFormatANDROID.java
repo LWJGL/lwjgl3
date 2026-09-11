@@ -13,7 +13,6 @@ import org.lwjgl.*;
 import org.lwjgl.system.*;
 
 import static org.lwjgl.system.MemoryUtil.*;
-import static org.lwjgl.system.MemoryStack.*;
 
 /**
  * <pre>{@code
@@ -38,7 +37,7 @@ public class VkExternalFormatANDROID extends Struct<VkExternalFormatANDROID> imp
         EXTERNALFORMAT;
 
     static {
-        Layout layout = __struct(
+        var layout = __struct(
             __member(4),
             __member(POINTER_SIZE),
             __member(8)
@@ -68,21 +67,19 @@ public class VkExternalFormatANDROID extends Struct<VkExternalFormatANDROID> imp
      * <p>The created instance holds a strong reference to the container object.</p>
      */
     public VkExternalFormatANDROID(ByteBuffer container) {
-        super(memAddress(container), __checkContainer(container, SIZEOF));
+        __checkContainer(container, SIZEOF);
+        super(memAddress(container), container);
     }
 
     @Override
     public int sizeof() { return SIZEOF; }
 
     /** @return the value of the {@code sType} field. */
-    @NativeType("VkStructureType")
-    public int sType() { return nsType(address()); }
+    public @NativeType("VkStructureType") int sType() { return nsType(address()); }
     /** @return the value of the {@code pNext} field. */
-    @NativeType("void *")
-    public long pNext() { return npNext(address()); }
+    public @NativeType("void *") long pNext() { return npNext(address()); }
     /** @return the value of the {@code externalFormat} field. */
-    @NativeType("uint64_t")
-    public long externalFormat() { return nexternalFormat(address()); }
+    public @NativeType("uint64_t") long externalFormat() { return nexternalFormat(address()); }
 
     /** Sets the specified value to the {@code sType} field. */
     public VkExternalFormatANDROID sType(@NativeType("VkStructureType") int value) { nsType(address(), value); return this; }
@@ -102,7 +99,6 @@ public class VkExternalFormatANDROID extends Struct<VkExternalFormatANDROID> imp
         sType(sType);
         pNext(pNext);
         externalFormat(externalFormat);
-
         return this;
     }
 
@@ -132,7 +128,7 @@ public class VkExternalFormatANDROID extends Struct<VkExternalFormatANDROID> imp
 
     /** Returns a new {@code VkExternalFormatANDROID} instance allocated with {@link BufferUtils}. */
     public static VkExternalFormatANDROID create() {
-        ByteBuffer container = BufferUtils.createByteBuffer(SIZEOF);
+        var container = BufferUtils.createByteBuffer(SIZEOF);
         return new VkExternalFormatANDROID(memAddress(container), container);
     }
 
@@ -170,7 +166,7 @@ public class VkExternalFormatANDROID extends Struct<VkExternalFormatANDROID> imp
      * @param capacity the buffer capacity
      */
     public static VkExternalFormatANDROID.Buffer create(int capacity) {
-        ByteBuffer container = __create(capacity, SIZEOF);
+        var container = __create(capacity, SIZEOF);
         return new Buffer(memAddress(container), container, -1, 0, capacity, capacity);
     }
 
@@ -229,11 +225,11 @@ public class VkExternalFormatANDROID extends Struct<VkExternalFormatANDROID> imp
 
     // -----------------------------------
 
-    /** Unsafe version of {@link #sType}. */
+    /** Unsafe version of {@link #sType() sType}. */
     public static int nsType(long struct) { return memGetInt(struct + VkExternalFormatANDROID.STYPE); }
-    /** Unsafe version of {@link #pNext}. */
+    /** Unsafe version of {@link #pNext() pNext}. */
     public static long npNext(long struct) { return memGetAddress(struct + VkExternalFormatANDROID.PNEXT); }
-    /** Unsafe version of {@link #externalFormat}. */
+    /** Unsafe version of {@link #externalFormat() externalFormat}. */
     public static long nexternalFormat(long struct) { return memGetLong(struct + VkExternalFormatANDROID.EXTERNALFORMAT); }
 
     /** Unsafe version of {@link #sType(int) sType}. */
@@ -287,14 +283,11 @@ public class VkExternalFormatANDROID extends Struct<VkExternalFormatANDROID> imp
         }
 
         /** @return the value of the {@code sType} field. */
-        @NativeType("VkStructureType")
-        public int sType() { return VkExternalFormatANDROID.nsType(address()); }
+        public @NativeType("VkStructureType") int sType() { return VkExternalFormatANDROID.nsType(address()); }
         /** @return the value of the {@code pNext} field. */
-        @NativeType("void *")
-        public long pNext() { return VkExternalFormatANDROID.npNext(address()); }
+        public @NativeType("void *") long pNext() { return VkExternalFormatANDROID.npNext(address()); }
         /** @return the value of the {@code externalFormat} field. */
-        @NativeType("uint64_t")
-        public long externalFormat() { return VkExternalFormatANDROID.nexternalFormat(address()); }
+        public @NativeType("uint64_t") long externalFormat() { return VkExternalFormatANDROID.nexternalFormat(address()); }
 
         /** Sets the specified value to the {@code sType} field. */
         public VkExternalFormatANDROID.Buffer sType(@NativeType("VkStructureType") int value) { VkExternalFormatANDROID.nsType(address(), value); return this; }

@@ -13,7 +13,6 @@ import org.lwjgl.*;
 import org.lwjgl.system.*;
 
 import static org.lwjgl.system.MemoryUtil.*;
-import static org.lwjgl.system.MemoryStack.*;
 
 /**
  * <pre><code>
@@ -39,7 +38,7 @@ public class NkStr extends Struct<NkStr> implements NativeResource {
     static {
         NkBuffer.createSafe(NULL);
 
-        Layout layout = __struct(
+        var layout = __struct(
             __member(NkBuffer.SIZEOF, NkBuffer.ALIGNOF),
             __member(4)
         );
@@ -67,15 +66,15 @@ public class NkStr extends Struct<NkStr> implements NativeResource {
      * <p>The created instance holds a strong reference to the container object.</p>
      */
     public NkStr(ByteBuffer container) {
-        super(memAddress(container), __checkContainer(container, SIZEOF));
+        __checkContainer(container, SIZEOF);
+        super(memAddress(container), container);
     }
 
     @Override
     public int sizeof() { return SIZEOF; }
 
     /** @return a {@link NkBuffer} view of the {@code buffer} field. */
-    @NativeType("struct nk_buffer")
-    public NkBuffer buffer() { return nbuffer(address()); }
+    public @NativeType("struct nk_buffer") NkBuffer buffer() { return nbuffer(address()); }
     /** @return the value of the {@code len} field. */
     public int len() { return nlen(address()); }
 
@@ -93,7 +92,7 @@ public class NkStr extends Struct<NkStr> implements NativeResource {
 
     /** Returns a new {@code NkStr} instance allocated with {@link BufferUtils}. */
     public static NkStr create() {
-        ByteBuffer container = BufferUtils.createByteBuffer(SIZEOF);
+        var container = BufferUtils.createByteBuffer(SIZEOF);
         return new NkStr(memAddress(container), container);
     }
 
@@ -131,7 +130,7 @@ public class NkStr extends Struct<NkStr> implements NativeResource {
      * @param capacity the buffer capacity
      */
     public static NkStr.Buffer create(int capacity) {
-        ByteBuffer container = __create(capacity, SIZEOF);
+        var container = __create(capacity, SIZEOF);
         return new Buffer(memAddress(container), container, -1, 0, capacity, capacity);
     }
 
@@ -190,9 +189,9 @@ public class NkStr extends Struct<NkStr> implements NativeResource {
 
     // -----------------------------------
 
-    /** Unsafe version of {@link #buffer}. */
+    /** Unsafe version of {@link #buffer() buffer}. */
     public static NkBuffer nbuffer(long struct) { return NkBuffer.create(struct + NkStr.BUFFER); }
-    /** Unsafe version of {@link #len}. */
+    /** Unsafe version of {@link #len() len}. */
     public static int nlen(long struct) { return memGetInt(struct + NkStr.LEN); }
 
     // -----------------------------------
@@ -239,8 +238,7 @@ public class NkStr extends Struct<NkStr> implements NativeResource {
         }
 
         /** @return a {@link NkBuffer} view of the {@code buffer} field. */
-        @NativeType("struct nk_buffer")
-        public NkBuffer buffer() { return NkStr.nbuffer(address()); }
+        public @NativeType("struct nk_buffer") NkBuffer buffer() { return NkStr.nbuffer(address()); }
         /** @return the value of the {@code len} field. */
         public int len() { return NkStr.nlen(address()); }
 

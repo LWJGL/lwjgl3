@@ -11,9 +11,11 @@ import java.nio.*;
 
 import org.lwjgl.*;
 import org.lwjgl.system.*;
+import org.lwjgl.system.Struct;
+import org.lwjgl.system.ffm.*;
 
 import static org.lwjgl.system.MemoryUtil.*;
-import static org.lwjgl.system.MemoryStack.*;
+import static org.lwjgl.system.ffm.FFM.*;
 
 /**
  * <pre>{@code
@@ -47,7 +49,7 @@ public class ZSTDCompressionParameters extends Struct<ZSTDCompressionParameters>
         STRATEGY;
 
     static {
-        Layout layout = __struct(
+        var layout = __struct(
             __member(4),
             __member(4),
             __member(4),
@@ -69,6 +71,20 @@ public class ZSTDCompressionParameters extends Struct<ZSTDCompressionParameters>
         STRATEGY = layout.offsetof(6);
     }
 
+    /** Native layout model for by-value calls. */
+    public interface FFM {}
+
+    /** The FFM binder for this struct. */
+    public static final StructBinder<FFM> $ = ffmStruct(FFM.class, Zstd.LazyInit.BINDER_CONFIG)
+        .m("windowLog", uint32_t)
+        .m("chainLog", uint32_t)
+        .m("hashLog", uint32_t)
+        .m("searchLog", uint32_t)
+        .m("minMatch", uint32_t)
+        .m("targetLength", uint32_t)
+        .m("strategy", uint32_t)
+        .build();
+
     protected ZSTDCompressionParameters(long address, @Nullable ByteBuffer container) {
         super(address, container);
     }
@@ -85,33 +101,27 @@ public class ZSTDCompressionParameters extends Struct<ZSTDCompressionParameters>
      * <p>The created instance holds a strong reference to the container object.</p>
      */
     public ZSTDCompressionParameters(ByteBuffer container) {
-        super(memAddress(container), __checkContainer(container, SIZEOF));
+        __checkContainer(container, SIZEOF);
+        super(memAddress(container), container);
     }
 
     @Override
     public int sizeof() { return SIZEOF; }
 
     /** @return the value of the {@code windowLog} field. */
-    @NativeType("unsigned int")
-    public int windowLog() { return nwindowLog(address()); }
+    public @NativeType("unsigned int") int windowLog() { return nwindowLog(address()); }
     /** @return the value of the {@code chainLog} field. */
-    @NativeType("unsigned int")
-    public int chainLog() { return nchainLog(address()); }
+    public @NativeType("unsigned int") int chainLog() { return nchainLog(address()); }
     /** @return the value of the {@code hashLog} field. */
-    @NativeType("unsigned int")
-    public int hashLog() { return nhashLog(address()); }
+    public @NativeType("unsigned int") int hashLog() { return nhashLog(address()); }
     /** @return the value of the {@code searchLog} field. */
-    @NativeType("unsigned int")
-    public int searchLog() { return nsearchLog(address()); }
+    public @NativeType("unsigned int") int searchLog() { return nsearchLog(address()); }
     /** @return the value of the {@code minMatch} field. */
-    @NativeType("unsigned int")
-    public int minMatch() { return nminMatch(address()); }
+    public @NativeType("unsigned int") int minMatch() { return nminMatch(address()); }
     /** @return the value of the {@code targetLength} field. */
-    @NativeType("unsigned int")
-    public int targetLength() { return ntargetLength(address()); }
+    public @NativeType("unsigned int") int targetLength() { return ntargetLength(address()); }
     /** @return the value of the {@code strategy} field. */
-    @NativeType("ZSTD_strategy")
-    public int strategy() { return nstrategy(address()); }
+    public @NativeType("ZSTD_strategy") int strategy() { return nstrategy(address()); }
 
     /** Sets the specified value to the {@code windowLog} field. */
     public ZSTDCompressionParameters windowLog(@NativeType("unsigned int") int value) { nwindowLog(address(), value); return this; }
@@ -145,7 +155,6 @@ public class ZSTDCompressionParameters extends Struct<ZSTDCompressionParameters>
         minMatch(minMatch);
         targetLength(targetLength);
         strategy(strategy);
-
         return this;
     }
 
@@ -175,7 +184,7 @@ public class ZSTDCompressionParameters extends Struct<ZSTDCompressionParameters>
 
     /** Returns a new {@code ZSTDCompressionParameters} instance allocated with {@link BufferUtils}. */
     public static ZSTDCompressionParameters create() {
-        ByteBuffer container = BufferUtils.createByteBuffer(SIZEOF);
+        var container = BufferUtils.createByteBuffer(SIZEOF);
         return new ZSTDCompressionParameters(memAddress(container), container);
     }
 
@@ -213,7 +222,7 @@ public class ZSTDCompressionParameters extends Struct<ZSTDCompressionParameters>
      * @param capacity the buffer capacity
      */
     public static ZSTDCompressionParameters.Buffer create(int capacity) {
-        ByteBuffer container = __create(capacity, SIZEOF);
+        var container = __create(capacity, SIZEOF);
         return new Buffer(memAddress(container), container, -1, 0, capacity, capacity);
     }
 
@@ -272,19 +281,19 @@ public class ZSTDCompressionParameters extends Struct<ZSTDCompressionParameters>
 
     // -----------------------------------
 
-    /** Unsafe version of {@link #windowLog}. */
+    /** Unsafe version of {@link #windowLog() windowLog}. */
     public static int nwindowLog(long struct) { return memGetInt(struct + ZSTDCompressionParameters.WINDOWLOG); }
-    /** Unsafe version of {@link #chainLog}. */
+    /** Unsafe version of {@link #chainLog() chainLog}. */
     public static int nchainLog(long struct) { return memGetInt(struct + ZSTDCompressionParameters.CHAINLOG); }
-    /** Unsafe version of {@link #hashLog}. */
+    /** Unsafe version of {@link #hashLog() hashLog}. */
     public static int nhashLog(long struct) { return memGetInt(struct + ZSTDCompressionParameters.HASHLOG); }
-    /** Unsafe version of {@link #searchLog}. */
+    /** Unsafe version of {@link #searchLog() searchLog}. */
     public static int nsearchLog(long struct) { return memGetInt(struct + ZSTDCompressionParameters.SEARCHLOG); }
-    /** Unsafe version of {@link #minMatch}. */
+    /** Unsafe version of {@link #minMatch() minMatch}. */
     public static int nminMatch(long struct) { return memGetInt(struct + ZSTDCompressionParameters.MINMATCH); }
-    /** Unsafe version of {@link #targetLength}. */
+    /** Unsafe version of {@link #targetLength() targetLength}. */
     public static int ntargetLength(long struct) { return memGetInt(struct + ZSTDCompressionParameters.TARGETLENGTH); }
-    /** Unsafe version of {@link #strategy}. */
+    /** Unsafe version of {@link #strategy() strategy}. */
     public static int nstrategy(long struct) { return memGetInt(struct + ZSTDCompressionParameters.STRATEGY); }
 
     /** Unsafe version of {@link #windowLog(int) windowLog}. */
@@ -346,26 +355,19 @@ public class ZSTDCompressionParameters extends Struct<ZSTDCompressionParameters>
         }
 
         /** @return the value of the {@code windowLog} field. */
-        @NativeType("unsigned int")
-        public int windowLog() { return ZSTDCompressionParameters.nwindowLog(address()); }
+        public @NativeType("unsigned int") int windowLog() { return ZSTDCompressionParameters.nwindowLog(address()); }
         /** @return the value of the {@code chainLog} field. */
-        @NativeType("unsigned int")
-        public int chainLog() { return ZSTDCompressionParameters.nchainLog(address()); }
+        public @NativeType("unsigned int") int chainLog() { return ZSTDCompressionParameters.nchainLog(address()); }
         /** @return the value of the {@code hashLog} field. */
-        @NativeType("unsigned int")
-        public int hashLog() { return ZSTDCompressionParameters.nhashLog(address()); }
+        public @NativeType("unsigned int") int hashLog() { return ZSTDCompressionParameters.nhashLog(address()); }
         /** @return the value of the {@code searchLog} field. */
-        @NativeType("unsigned int")
-        public int searchLog() { return ZSTDCompressionParameters.nsearchLog(address()); }
+        public @NativeType("unsigned int") int searchLog() { return ZSTDCompressionParameters.nsearchLog(address()); }
         /** @return the value of the {@code minMatch} field. */
-        @NativeType("unsigned int")
-        public int minMatch() { return ZSTDCompressionParameters.nminMatch(address()); }
+        public @NativeType("unsigned int") int minMatch() { return ZSTDCompressionParameters.nminMatch(address()); }
         /** @return the value of the {@code targetLength} field. */
-        @NativeType("unsigned int")
-        public int targetLength() { return ZSTDCompressionParameters.ntargetLength(address()); }
+        public @NativeType("unsigned int") int targetLength() { return ZSTDCompressionParameters.ntargetLength(address()); }
         /** @return the value of the {@code strategy} field. */
-        @NativeType("ZSTD_strategy")
-        public int strategy() { return ZSTDCompressionParameters.nstrategy(address()); }
+        public @NativeType("ZSTD_strategy") int strategy() { return ZSTDCompressionParameters.nstrategy(address()); }
 
         /** Sets the specified value to the {@code windowLog} field. */
         public ZSTDCompressionParameters.Buffer windowLog(@NativeType("unsigned int") int value) { ZSTDCompressionParameters.nwindowLog(address(), value); return this; }

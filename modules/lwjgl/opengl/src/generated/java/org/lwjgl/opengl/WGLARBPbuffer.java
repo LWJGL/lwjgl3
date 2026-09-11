@@ -7,15 +7,29 @@ package org.lwjgl.opengl;
 
 import org.jspecify.annotations.*;
 
+import java.lang.foreign.*;
 import java.nio.*;
 
 import org.lwjgl.system.*;
+import org.lwjgl.system.ffm.*;
 
 import static org.lwjgl.system.Checks.*;
-import static org.lwjgl.system.JNI.*;
 import static org.lwjgl.system.MemoryUtil.*;
+import static org.lwjgl.system.ffm.FFM.*;
 
 public class WGLARBPbuffer {
+
+    public static final Binding $ = ffmGenerate(Binding.class, GL.LIBRARY_CONFIG);
+
+    @FFMFunctionAddress
+    @FFMPrefix("wgl")
+    public interface Binding {
+        @FFMPointer long CreatePbufferARB(MemorySegment __functionAddress, @FFMPointer long hdc, int pixelFormat, int width, int height, @FFMNullable @FFMPointer long attribList);
+        @FFMPointer long GetPbufferDCARB(MemorySegment __functionAddress, @FFMPointer long pbuffer);
+        int ReleasePbufferDCARB(MemorySegment __functionAddress, @FFMPointer long pbuffer, @FFMPointer long hdc);
+        @FFMBooleanInt boolean DestroyPbufferARB(MemorySegment __functionAddress, @FFMPointer long pbuffer);
+        @FFMBooleanInt boolean QueryPbufferARB(MemorySegment __functionAddress, @FFMPointer long pbuffer, int attribute, @FFMPointer long value);
+    }
 
     public static final int WGL_DRAW_TO_PBUFFER_ARB = 0x202D;
 
@@ -39,17 +53,12 @@ public class WGLARBPbuffer {
 
     /** {@code HPBUFFERARB wglCreatePbufferARB(HDC hdc, int pixelFormat, int width, int height, int const * attribList)} */
     public static long nwglCreatePbufferARB(long hdc, int pixelFormat, int width, int height, long attribList) {
-        long __functionAddress = GL.getCapabilitiesWGL().wglCreatePbufferARB;
-        if (CHECKS) {
-            check(__functionAddress);
-            check(hdc);
-        }
-        return callPPP(hdc, pixelFormat, width, height, attribList, __functionAddress);
+        var __functionAddress = GL.getCapabilitiesWGL().wglCreatePbufferARB;
+        return $.CreatePbufferARB(__functionAddress, hdc, pixelFormat, width, height, attribList);
     }
 
     /** {@code HPBUFFERARB wglCreatePbufferARB(HDC hdc, int pixelFormat, int width, int height, int const * attribList)} */
-    @NativeType("HPBUFFERARB")
-    public static long wglCreatePbufferARB(@NativeType("HDC") long hdc, int pixelFormat, int width, int height, @NativeType("int const *") @Nullable IntBuffer attribList) {
+    public static @NativeType("HPBUFFERARB") long wglCreatePbufferARB(@NativeType("HDC") long hdc, int pixelFormat, int width, int height, @Nullable @NativeType("int const *") IntBuffer attribList) {
         if (CHECKS) {
             checkNTSafe(attribList);
         }
@@ -59,85 +68,41 @@ public class WGLARBPbuffer {
     // --- [ wglGetPbufferDCARB ] ---
 
     /** {@code HDC wglGetPbufferDCARB(HPBUFFERARB pbuffer)} */
-    @NativeType("HDC")
-    public static long wglGetPbufferDCARB(@NativeType("HPBUFFERARB") long pbuffer) {
-        long __functionAddress = GL.getCapabilitiesWGL().wglGetPbufferDCARB;
-        if (CHECKS) {
-            check(__functionAddress);
-            check(pbuffer);
-        }
-        return callPP(pbuffer, __functionAddress);
+    public static @NativeType("HDC") long wglGetPbufferDCARB(@NativeType("HPBUFFERARB") long pbuffer) {
+        var __functionAddress = GL.getCapabilitiesWGL().wglGetPbufferDCARB;
+        return $.GetPbufferDCARB(__functionAddress, pbuffer);
     }
 
     // --- [ wglReleasePbufferDCARB ] ---
 
     /** {@code int wglReleasePbufferDCARB(HPBUFFERARB pbuffer, HDC hdc)} */
     public static int wglReleasePbufferDCARB(@NativeType("HPBUFFERARB") long pbuffer, @NativeType("HDC") long hdc) {
-        long __functionAddress = GL.getCapabilitiesWGL().wglReleasePbufferDCARB;
-        if (CHECKS) {
-            check(__functionAddress);
-            check(pbuffer);
-            check(hdc);
-        }
-        return callPPI(pbuffer, hdc, __functionAddress);
+        var __functionAddress = GL.getCapabilitiesWGL().wglReleasePbufferDCARB;
+        return $.ReleasePbufferDCARB(__functionAddress, pbuffer, hdc);
     }
 
     // --- [ wglDestroyPbufferARB ] ---
 
     /** {@code BOOL wglDestroyPbufferARB(HPBUFFERARB pbuffer)} */
-    @NativeType("BOOL")
-    public static boolean wglDestroyPbufferARB(@NativeType("HPBUFFERARB") long pbuffer) {
-        long __functionAddress = GL.getCapabilitiesWGL().wglDestroyPbufferARB;
-        if (CHECKS) {
-            check(__functionAddress);
-            check(pbuffer);
-        }
-        return callPI(pbuffer, __functionAddress) != 0;
+    public static @NativeType("BOOL") boolean wglDestroyPbufferARB(@NativeType("HPBUFFERARB") long pbuffer) {
+        var __functionAddress = GL.getCapabilitiesWGL().wglDestroyPbufferARB;
+        return $.DestroyPbufferARB(__functionAddress, pbuffer);
     }
 
     // --- [ wglQueryPbufferARB ] ---
 
     /** {@code BOOL wglQueryPbufferARB(HPBUFFERARB pbuffer, int attribute, int * value)} */
     public static int nwglQueryPbufferARB(long pbuffer, int attribute, long value) {
-        long __functionAddress = GL.getCapabilitiesWGL().wglQueryPbufferARB;
-        if (CHECKS) {
-            check(__functionAddress);
-            check(pbuffer);
-        }
-        return callPPI(pbuffer, attribute, value, __functionAddress);
+        var __functionAddress = GL.getCapabilitiesWGL().wglQueryPbufferARB;
+        return $.QueryPbufferARB(__functionAddress, pbuffer, attribute, value) ? 1 : 0;
     }
 
     /** {@code BOOL wglQueryPbufferARB(HPBUFFERARB pbuffer, int attribute, int * value)} */
-    @NativeType("BOOL")
-    public static boolean wglQueryPbufferARB(@NativeType("HPBUFFERARB") long pbuffer, int attribute, @NativeType("int *") IntBuffer value) {
+    public static @NativeType("BOOL") boolean wglQueryPbufferARB(@NativeType("HPBUFFERARB") long pbuffer, int attribute, @NativeType("int *") IntBuffer value) {
         if (CHECKS) {
             check(value, 1);
         }
         return nwglQueryPbufferARB(pbuffer, attribute, memAddress(value)) != 0;
-    }
-
-    /** {@code HPBUFFERARB wglCreatePbufferARB(HDC hdc, int pixelFormat, int width, int height, int const * attribList)} */
-    @NativeType("HPBUFFERARB")
-    public static long wglCreatePbufferARB(@NativeType("HDC") long hdc, int pixelFormat, int width, int height, @NativeType("int const *") int @Nullable [] attribList) {
-        long __functionAddress = GL.getCapabilitiesWGL().wglCreatePbufferARB;
-        if (CHECKS) {
-            check(__functionAddress);
-            check(hdc);
-            checkNTSafe(attribList);
-        }
-        return callPPP(hdc, pixelFormat, width, height, attribList, __functionAddress);
-    }
-
-    /** {@code BOOL wglQueryPbufferARB(HPBUFFERARB pbuffer, int attribute, int * value)} */
-    @NativeType("BOOL")
-    public static boolean wglQueryPbufferARB(@NativeType("HPBUFFERARB") long pbuffer, int attribute, @NativeType("int *") int[] value) {
-        long __functionAddress = GL.getCapabilitiesWGL().wglQueryPbufferARB;
-        if (CHECKS) {
-            check(__functionAddress);
-            check(pbuffer);
-            check(value, 1);
-        }
-        return callPPI(pbuffer, attribute, value, __functionAddress) != 0;
     }
 
 }

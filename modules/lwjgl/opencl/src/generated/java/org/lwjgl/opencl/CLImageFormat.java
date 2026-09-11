@@ -13,7 +13,6 @@ import org.lwjgl.*;
 import org.lwjgl.system.*;
 
 import static org.lwjgl.system.MemoryUtil.*;
-import static org.lwjgl.system.MemoryStack.*;
 
 /**
  * <pre>{@code
@@ -37,7 +36,7 @@ public class CLImageFormat extends Struct<CLImageFormat> implements NativeResour
         IMAGE_CHANNEL_DATA_TYPE;
 
     static {
-        Layout layout = __struct(
+        var layout = __struct(
             __member(4),
             __member(4)
         );
@@ -65,18 +64,17 @@ public class CLImageFormat extends Struct<CLImageFormat> implements NativeResour
      * <p>The created instance holds a strong reference to the container object.</p>
      */
     public CLImageFormat(ByteBuffer container) {
-        super(memAddress(container), __checkContainer(container, SIZEOF));
+        __checkContainer(container, SIZEOF);
+        super(memAddress(container), container);
     }
 
     @Override
     public int sizeof() { return SIZEOF; }
 
     /** @return the value of the {@code image_channel_order} field. */
-    @NativeType("cl_channel_order")
-    public int image_channel_order() { return nimage_channel_order(address()); }
+    public @NativeType("cl_channel_order") int image_channel_order() { return nimage_channel_order(address()); }
     /** @return the value of the {@code image_channel_data_type} field. */
-    @NativeType("cl_channel_type")
-    public int image_channel_data_type() { return nimage_channel_data_type(address()); }
+    public @NativeType("cl_channel_type") int image_channel_data_type() { return nimage_channel_data_type(address()); }
 
     /** Sets the specified value to the {@code image_channel_order} field. */
     public CLImageFormat image_channel_order(@NativeType("cl_channel_order") int value) { nimage_channel_order(address(), value); return this; }
@@ -90,7 +88,6 @@ public class CLImageFormat extends Struct<CLImageFormat> implements NativeResour
     ) {
         image_channel_order(image_channel_order);
         image_channel_data_type(image_channel_data_type);
-
         return this;
     }
 
@@ -120,7 +117,7 @@ public class CLImageFormat extends Struct<CLImageFormat> implements NativeResour
 
     /** Returns a new {@code CLImageFormat} instance allocated with {@link BufferUtils}. */
     public static CLImageFormat create() {
-        ByteBuffer container = BufferUtils.createByteBuffer(SIZEOF);
+        var container = BufferUtils.createByteBuffer(SIZEOF);
         return new CLImageFormat(memAddress(container), container);
     }
 
@@ -158,7 +155,7 @@ public class CLImageFormat extends Struct<CLImageFormat> implements NativeResour
      * @param capacity the buffer capacity
      */
     public static CLImageFormat.Buffer create(int capacity) {
-        ByteBuffer container = __create(capacity, SIZEOF);
+        var container = __create(capacity, SIZEOF);
         return new Buffer(memAddress(container), container, -1, 0, capacity, capacity);
     }
 
@@ -217,9 +214,9 @@ public class CLImageFormat extends Struct<CLImageFormat> implements NativeResour
 
     // -----------------------------------
 
-    /** Unsafe version of {@link #image_channel_order}. */
+    /** Unsafe version of {@link #image_channel_order() image_channel_order}. */
     public static int nimage_channel_order(long struct) { return memGetInt(struct + CLImageFormat.IMAGE_CHANNEL_ORDER); }
-    /** Unsafe version of {@link #image_channel_data_type}. */
+    /** Unsafe version of {@link #image_channel_data_type() image_channel_data_type}. */
     public static int nimage_channel_data_type(long struct) { return memGetInt(struct + CLImageFormat.IMAGE_CHANNEL_DATA_TYPE); }
 
     /** Unsafe version of {@link #image_channel_order(int) image_channel_order}. */
@@ -271,11 +268,9 @@ public class CLImageFormat extends Struct<CLImageFormat> implements NativeResour
         }
 
         /** @return the value of the {@code image_channel_order} field. */
-        @NativeType("cl_channel_order")
-        public int image_channel_order() { return CLImageFormat.nimage_channel_order(address()); }
+        public @NativeType("cl_channel_order") int image_channel_order() { return CLImageFormat.nimage_channel_order(address()); }
         /** @return the value of the {@code image_channel_data_type} field. */
-        @NativeType("cl_channel_type")
-        public int image_channel_data_type() { return CLImageFormat.nimage_channel_data_type(address()); }
+        public @NativeType("cl_channel_type") int image_channel_data_type() { return CLImageFormat.nimage_channel_data_type(address()); }
 
         /** Sets the specified value to the {@code image_channel_order} field. */
         public CLImageFormat.Buffer image_channel_order(@NativeType("cl_channel_order") int value) { CLImageFormat.nimage_channel_order(address(), value); return this; }

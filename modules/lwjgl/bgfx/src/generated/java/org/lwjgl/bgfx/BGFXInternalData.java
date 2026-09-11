@@ -35,7 +35,7 @@ public class BGFXInternalData extends Struct<BGFXInternalData> {
         CONTEXT;
 
     static {
-        Layout layout = __struct(
+        var layout = __struct(
             __member(POINTER_SIZE),
             __member(POINTER_SIZE)
         );
@@ -63,18 +63,17 @@ public class BGFXInternalData extends Struct<BGFXInternalData> {
      * <p>The created instance holds a strong reference to the container object.</p>
      */
     public BGFXInternalData(ByteBuffer container) {
-        super(memAddress(container), __checkContainer(container, SIZEOF));
+        __checkContainer(container, SIZEOF);
+        super(memAddress(container), container);
     }
 
     @Override
     public int sizeof() { return SIZEOF; }
 
     /** @return a {@link BGFXCaps} view of the struct pointed to by the {@code caps} field. */
-    @NativeType("bgfx_caps_t *")
-    public BGFXCaps caps() { return ncaps(address()); }
+    public @NativeType("bgfx_caps_t *") BGFXCaps caps() { return ncaps(address()); }
     /** @return the value of the {@code context} field. */
-    @NativeType("void *")
-    public long context() { return ncontext(address()); }
+    public @NativeType("void *") long context() { return ncontext(address()); }
 
     // -----------------------------------
 
@@ -90,9 +89,9 @@ public class BGFXInternalData extends Struct<BGFXInternalData> {
 
     // -----------------------------------
 
-    /** Unsafe version of {@link #caps}. */
+    /** Unsafe version of {@link #caps() caps}. */
     public static BGFXCaps ncaps(long struct) { return BGFXCaps.create(memGetAddress(struct + BGFXInternalData.CAPS)); }
-    /** Unsafe version of {@link #context}. */
+    /** Unsafe version of {@link #context() context}. */
     public static long ncontext(long struct) { return memGetAddress(struct + BGFXInternalData.CONTEXT); }
 
 }

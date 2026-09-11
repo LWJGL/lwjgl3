@@ -13,7 +13,6 @@ import org.lwjgl.*;
 import org.lwjgl.system.*;
 
 import static org.lwjgl.system.MemoryUtil.*;
-import static org.lwjgl.system.MemoryStack.*;
 
 /**
  * <pre>{@code
@@ -38,7 +37,7 @@ public class VkPrivateDataSlotCreateInfo extends Struct<VkPrivateDataSlotCreateI
         FLAGS;
 
     static {
-        Layout layout = __struct(
+        var layout = __struct(
             __member(4),
             __member(POINTER_SIZE),
             __member(4)
@@ -68,21 +67,19 @@ public class VkPrivateDataSlotCreateInfo extends Struct<VkPrivateDataSlotCreateI
      * <p>The created instance holds a strong reference to the container object.</p>
      */
     public VkPrivateDataSlotCreateInfo(ByteBuffer container) {
-        super(memAddress(container), __checkContainer(container, SIZEOF));
+        __checkContainer(container, SIZEOF);
+        super(memAddress(container), container);
     }
 
     @Override
     public int sizeof() { return SIZEOF; }
 
     /** @return the value of the {@code sType} field. */
-    @NativeType("VkStructureType")
-    public int sType() { return nsType(address()); }
+    public @NativeType("VkStructureType") int sType() { return nsType(address()); }
     /** @return the value of the {@code pNext} field. */
-    @NativeType("void const *")
-    public long pNext() { return npNext(address()); }
+    public @NativeType("void const *") long pNext() { return npNext(address()); }
     /** @return the value of the {@code flags} field. */
-    @NativeType("VkPrivateDataSlotCreateFlags")
-    public int flags() { return nflags(address()); }
+    public @NativeType("VkPrivateDataSlotCreateFlags") int flags() { return nflags(address()); }
 
     /** Sets the specified value to the {@code sType} field. */
     public VkPrivateDataSlotCreateInfo sType(@NativeType("VkStructureType") int value) { nsType(address(), value); return this; }
@@ -102,7 +99,6 @@ public class VkPrivateDataSlotCreateInfo extends Struct<VkPrivateDataSlotCreateI
         sType(sType);
         pNext(pNext);
         flags(flags);
-
         return this;
     }
 
@@ -132,7 +128,7 @@ public class VkPrivateDataSlotCreateInfo extends Struct<VkPrivateDataSlotCreateI
 
     /** Returns a new {@code VkPrivateDataSlotCreateInfo} instance allocated with {@link BufferUtils}. */
     public static VkPrivateDataSlotCreateInfo create() {
-        ByteBuffer container = BufferUtils.createByteBuffer(SIZEOF);
+        var container = BufferUtils.createByteBuffer(SIZEOF);
         return new VkPrivateDataSlotCreateInfo(memAddress(container), container);
     }
 
@@ -170,7 +166,7 @@ public class VkPrivateDataSlotCreateInfo extends Struct<VkPrivateDataSlotCreateI
      * @param capacity the buffer capacity
      */
     public static VkPrivateDataSlotCreateInfo.Buffer create(int capacity) {
-        ByteBuffer container = __create(capacity, SIZEOF);
+        var container = __create(capacity, SIZEOF);
         return new Buffer(memAddress(container), container, -1, 0, capacity, capacity);
     }
 
@@ -229,11 +225,11 @@ public class VkPrivateDataSlotCreateInfo extends Struct<VkPrivateDataSlotCreateI
 
     // -----------------------------------
 
-    /** Unsafe version of {@link #sType}. */
+    /** Unsafe version of {@link #sType() sType}. */
     public static int nsType(long struct) { return memGetInt(struct + VkPrivateDataSlotCreateInfo.STYPE); }
-    /** Unsafe version of {@link #pNext}. */
+    /** Unsafe version of {@link #pNext() pNext}. */
     public static long npNext(long struct) { return memGetAddress(struct + VkPrivateDataSlotCreateInfo.PNEXT); }
-    /** Unsafe version of {@link #flags}. */
+    /** Unsafe version of {@link #flags() flags}. */
     public static int nflags(long struct) { return memGetInt(struct + VkPrivateDataSlotCreateInfo.FLAGS); }
 
     /** Unsafe version of {@link #sType(int) sType}. */
@@ -287,14 +283,11 @@ public class VkPrivateDataSlotCreateInfo extends Struct<VkPrivateDataSlotCreateI
         }
 
         /** @return the value of the {@code sType} field. */
-        @NativeType("VkStructureType")
-        public int sType() { return VkPrivateDataSlotCreateInfo.nsType(address()); }
+        public @NativeType("VkStructureType") int sType() { return VkPrivateDataSlotCreateInfo.nsType(address()); }
         /** @return the value of the {@code pNext} field. */
-        @NativeType("void const *")
-        public long pNext() { return VkPrivateDataSlotCreateInfo.npNext(address()); }
+        public @NativeType("void const *") long pNext() { return VkPrivateDataSlotCreateInfo.npNext(address()); }
         /** @return the value of the {@code flags} field. */
-        @NativeType("VkPrivateDataSlotCreateFlags")
-        public int flags() { return VkPrivateDataSlotCreateInfo.nflags(address()); }
+        public @NativeType("VkPrivateDataSlotCreateFlags") int flags() { return VkPrivateDataSlotCreateInfo.nflags(address()); }
 
         /** Sets the specified value to the {@code sType} field. */
         public VkPrivateDataSlotCreateInfo.Buffer sType(@NativeType("VkStructureType") int value) { VkPrivateDataSlotCreateInfo.nsType(address(), value); return this; }

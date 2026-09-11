@@ -14,7 +14,6 @@ import org.lwjgl.system.*;
 
 import static org.lwjgl.system.Checks.*;
 import static org.lwjgl.system.MemoryUtil.*;
-import static org.lwjgl.system.MemoryStack.*;
 
 /**
  * <pre><code>
@@ -49,7 +48,7 @@ public class XrSpatialRaycastInfoANDROID extends Struct<XrSpatialRaycastInfoANDR
     static {
         XrVector3f.createSafe(NULL);
 
-        Layout layout = __struct(
+        var layout = __struct(
             __member(4),
             __member(POINTER_SIZE),
             __member(POINTER_SIZE),
@@ -87,24 +86,21 @@ public class XrSpatialRaycastInfoANDROID extends Struct<XrSpatialRaycastInfoANDR
      * <p>The created instance holds a strong reference to the container object.</p>
      */
     public XrSpatialRaycastInfoANDROID(ByteBuffer container) {
-        super(memAddress(container), __checkContainer(container, SIZEOF));
+        __checkContainer(container, SIZEOF);
+        super(memAddress(container), container);
     }
 
     @Override
     public int sizeof() { return SIZEOF; }
 
     /** @return the value of the {@code type} field. */
-    @NativeType("XrStructureType")
-    public int type() { return ntype(address()); }
+    public @NativeType("XrStructureType") int type() { return ntype(address()); }
     /** @return the value of the {@code next} field. */
-    @NativeType("void const *")
-    public long next() { return nnext(address()); }
+    public @NativeType("void const *") long next() { return nnext(address()); }
     /** @return the value of the {@code space} field. */
-    @NativeType("XrSpace")
-    public long space() { return nspace(address()); }
+    public @NativeType("XrSpace") long space() { return nspace(address()); }
     /** @return the value of the {@code time} field. */
-    @NativeType("XrTime")
-    public long time() { return ntime(address()); }
+    public @NativeType("XrTime") long time() { return ntime(address()); }
     /** @return a {@link XrVector3f} view of the {@code origin} field. */
     public XrVector3f origin() { return norigin(address()); }
     /** @return a {@link XrVector3f} view of the {@code direction} field. */
@@ -150,7 +146,6 @@ public class XrSpatialRaycastInfoANDROID extends Struct<XrSpatialRaycastInfoANDR
         origin(origin);
         direction(direction);
         maxDistance(maxDistance);
-
         return this;
     }
 
@@ -180,7 +175,7 @@ public class XrSpatialRaycastInfoANDROID extends Struct<XrSpatialRaycastInfoANDR
 
     /** Returns a new {@code XrSpatialRaycastInfoANDROID} instance allocated with {@link BufferUtils}. */
     public static XrSpatialRaycastInfoANDROID create() {
-        ByteBuffer container = BufferUtils.createByteBuffer(SIZEOF);
+        var container = BufferUtils.createByteBuffer(SIZEOF);
         return new XrSpatialRaycastInfoANDROID(memAddress(container), container);
     }
 
@@ -218,7 +213,7 @@ public class XrSpatialRaycastInfoANDROID extends Struct<XrSpatialRaycastInfoANDR
      * @param capacity the buffer capacity
      */
     public static XrSpatialRaycastInfoANDROID.Buffer create(int capacity) {
-        ByteBuffer container = __create(capacity, SIZEOF);
+        var container = __create(capacity, SIZEOF);
         return new Buffer(memAddress(container), container, -1, 0, capacity, capacity);
     }
 
@@ -277,19 +272,19 @@ public class XrSpatialRaycastInfoANDROID extends Struct<XrSpatialRaycastInfoANDR
 
     // -----------------------------------
 
-    /** Unsafe version of {@link #type}. */
+    /** Unsafe version of {@link #type() type}. */
     public static int ntype(long struct) { return memGetInt(struct + XrSpatialRaycastInfoANDROID.TYPE); }
-    /** Unsafe version of {@link #next}. */
+    /** Unsafe version of {@link #next() next}. */
     public static long nnext(long struct) { return memGetAddress(struct + XrSpatialRaycastInfoANDROID.NEXT); }
-    /** Unsafe version of {@link #space}. */
+    /** Unsafe version of {@link #space() space}. */
     public static long nspace(long struct) { return memGetAddress(struct + XrSpatialRaycastInfoANDROID.SPACE); }
-    /** Unsafe version of {@link #time}. */
+    /** Unsafe version of {@link #time() time}. */
     public static long ntime(long struct) { return memGetLong(struct + XrSpatialRaycastInfoANDROID.TIME); }
-    /** Unsafe version of {@link #origin}. */
+    /** Unsafe version of {@link #origin() origin}. */
     public static XrVector3f norigin(long struct) { return XrVector3f.create(struct + XrSpatialRaycastInfoANDROID.ORIGIN); }
-    /** Unsafe version of {@link #direction}. */
+    /** Unsafe version of {@link #direction() direction}. */
     public static XrVector3f ndirection(long struct) { return XrVector3f.create(struct + XrSpatialRaycastInfoANDROID.DIRECTION); }
-    /** Unsafe version of {@link #maxDistance}. */
+    /** Unsafe version of {@link #maxDistance() maxDistance}. */
     public static float nmaxDistance(long struct) { return memGetFloat(struct + XrSpatialRaycastInfoANDROID.MAXDISTANCE); }
 
     /** Unsafe version of {@link #type(int) type}. */
@@ -360,17 +355,13 @@ public class XrSpatialRaycastInfoANDROID extends Struct<XrSpatialRaycastInfoANDR
         }
 
         /** @return the value of the {@code type} field. */
-        @NativeType("XrStructureType")
-        public int type() { return XrSpatialRaycastInfoANDROID.ntype(address()); }
+        public @NativeType("XrStructureType") int type() { return XrSpatialRaycastInfoANDROID.ntype(address()); }
         /** @return the value of the {@code next} field. */
-        @NativeType("void const *")
-        public long next() { return XrSpatialRaycastInfoANDROID.nnext(address()); }
+        public @NativeType("void const *") long next() { return XrSpatialRaycastInfoANDROID.nnext(address()); }
         /** @return the value of the {@code space} field. */
-        @NativeType("XrSpace")
-        public long space() { return XrSpatialRaycastInfoANDROID.nspace(address()); }
+        public @NativeType("XrSpace") long space() { return XrSpatialRaycastInfoANDROID.nspace(address()); }
         /** @return the value of the {@code time} field. */
-        @NativeType("XrTime")
-        public long time() { return XrSpatialRaycastInfoANDROID.ntime(address()); }
+        public @NativeType("XrTime") long time() { return XrSpatialRaycastInfoANDROID.ntime(address()); }
         /** @return a {@link XrVector3f} view of the {@code origin} field. */
         public XrVector3f origin() { return XrSpatialRaycastInfoANDROID.norigin(address()); }
         /** @return a {@link XrVector3f} view of the {@code direction} field. */

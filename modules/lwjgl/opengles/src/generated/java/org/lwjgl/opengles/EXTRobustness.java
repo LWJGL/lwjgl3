@@ -9,8 +9,6 @@ import java.nio.*;
 
 import org.lwjgl.system.*;
 
-import static org.lwjgl.system.Checks.*;
-import static org.lwjgl.system.JNI.*;
 import static org.lwjgl.system.MemoryStack.*;
 import static org.lwjgl.system.MemoryUtil.*;
 
@@ -38,8 +36,7 @@ public class EXTRobustness {
     // --- [ glGetGraphicsResetStatusEXT ] ---
 
     /** {@code GLenum glGetGraphicsResetStatusEXT(void)} */
-    @NativeType("GLenum")
-    public static native int glGetGraphicsResetStatusEXT();
+    public static native @NativeType("GLenum") int glGetGraphicsResetStatusEXT();
 
     // --- [ glReadnPixelsEXT ] ---
 
@@ -78,16 +75,16 @@ public class EXTRobustness {
 
     /** {@code void glGetnUniformfvEXT(GLuint program, GLint location, GLsizei bufSize, GLfloat * params)} */
     public static void glGetnUniformfvEXT(@NativeType("GLuint") int program, @NativeType("GLint") int location, @NativeType("GLfloat *") FloatBuffer params) {
-        nglGetnUniformfvEXT(program, location, params.remaining(), memAddress(params));
+        nglGetnUniformfvEXT(program, location, params.remaining() << 2, memAddress(params));
     }
 
     /** {@code void glGetnUniformfvEXT(GLuint program, GLint location, GLsizei bufSize, GLfloat * params)} */
-    @NativeType("void")
-    public static float glGetnUniformfEXT(@NativeType("GLuint") int program, @NativeType("GLint") int location) {
-        MemoryStack stack = stackGet(); int stackPointer = stack.getPointer();
+    public static @NativeType("void") float glGetnUniformfEXT(@NativeType("GLuint") int program, @NativeType("GLint") int location) {
+        var stack = stackGet();
+        var stackPointer = stack.getPointer();
         try {
-            FloatBuffer params = stack.callocFloat(1);
-            nglGetnUniformfvEXT(program, location, 1, memAddress(params));
+            var params = stack.callocFloat(1);
+            nglGetnUniformfvEXT(program, location, 1 << 2, memAddress(params));
             return params.get(0);
         } finally {
             stack.setPointer(stackPointer);
@@ -101,65 +98,20 @@ public class EXTRobustness {
 
     /** {@code void glGetnUniformivEXT(GLuint program, GLint location, GLsizei bufSize, GLint * params)} */
     public static void glGetnUniformivEXT(@NativeType("GLuint") int program, @NativeType("GLint") int location, @NativeType("GLint *") IntBuffer params) {
-        nglGetnUniformivEXT(program, location, params.remaining(), memAddress(params));
+        nglGetnUniformivEXT(program, location, params.remaining() << 2, memAddress(params));
     }
 
     /** {@code void glGetnUniformivEXT(GLuint program, GLint location, GLsizei bufSize, GLint * params)} */
-    @NativeType("void")
-    public static int glGetnUniformiEXT(@NativeType("GLuint") int program, @NativeType("GLint") int location) {
-        MemoryStack stack = stackGet(); int stackPointer = stack.getPointer();
+    public static @NativeType("void") int glGetnUniformiEXT(@NativeType("GLuint") int program, @NativeType("GLint") int location) {
+        var stack = stackGet();
+        var stackPointer = stack.getPointer();
         try {
-            IntBuffer params = stack.callocInt(1);
-            nglGetnUniformivEXT(program, location, 1, memAddress(params));
+            var params = stack.callocInt(1);
+            nglGetnUniformivEXT(program, location, 1 << 2, memAddress(params));
             return params.get(0);
         } finally {
             stack.setPointer(stackPointer);
         }
-    }
-
-    /** {@code void glReadnPixelsEXT(GLint x, GLint y, GLsizei width, GLsizei height, GLenum format, GLenum type, GLsizei bufSize, void * data)} */
-    public static void glReadnPixelsEXT(@NativeType("GLint") int x, @NativeType("GLint") int y, @NativeType("GLsizei") int width, @NativeType("GLsizei") int height, @NativeType("GLenum") int format, @NativeType("GLenum") int type, @NativeType("void *") short[] data) {
-        long __functionAddress = GLES.getICD().glReadnPixelsEXT;
-        if (CHECKS) {
-            check(__functionAddress);
-        }
-        callPV(x, y, width, height, format, type, data.length << 1, data, __functionAddress);
-    }
-
-    /** {@code void glReadnPixelsEXT(GLint x, GLint y, GLsizei width, GLsizei height, GLenum format, GLenum type, GLsizei bufSize, void * data)} */
-    public static void glReadnPixelsEXT(@NativeType("GLint") int x, @NativeType("GLint") int y, @NativeType("GLsizei") int width, @NativeType("GLsizei") int height, @NativeType("GLenum") int format, @NativeType("GLenum") int type, @NativeType("void *") int[] data) {
-        long __functionAddress = GLES.getICD().glReadnPixelsEXT;
-        if (CHECKS) {
-            check(__functionAddress);
-        }
-        callPV(x, y, width, height, format, type, data.length << 2, data, __functionAddress);
-    }
-
-    /** {@code void glReadnPixelsEXT(GLint x, GLint y, GLsizei width, GLsizei height, GLenum format, GLenum type, GLsizei bufSize, void * data)} */
-    public static void glReadnPixelsEXT(@NativeType("GLint") int x, @NativeType("GLint") int y, @NativeType("GLsizei") int width, @NativeType("GLsizei") int height, @NativeType("GLenum") int format, @NativeType("GLenum") int type, @NativeType("void *") float[] data) {
-        long __functionAddress = GLES.getICD().glReadnPixelsEXT;
-        if (CHECKS) {
-            check(__functionAddress);
-        }
-        callPV(x, y, width, height, format, type, data.length << 2, data, __functionAddress);
-    }
-
-    /** {@code void glGetnUniformfvEXT(GLuint program, GLint location, GLsizei bufSize, GLfloat * params)} */
-    public static void glGetnUniformfvEXT(@NativeType("GLuint") int program, @NativeType("GLint") int location, @NativeType("GLfloat *") float[] params) {
-        long __functionAddress = GLES.getICD().glGetnUniformfvEXT;
-        if (CHECKS) {
-            check(__functionAddress);
-        }
-        callPV(program, location, params.length, params, __functionAddress);
-    }
-
-    /** {@code void glGetnUniformivEXT(GLuint program, GLint location, GLsizei bufSize, GLint * params)} */
-    public static void glGetnUniformivEXT(@NativeType("GLuint") int program, @NativeType("GLint") int location, @NativeType("GLint *") int[] params) {
-        long __functionAddress = GLES.getICD().glGetnUniformivEXT;
-        if (CHECKS) {
-            check(__functionAddress);
-        }
-        callPV(program, location, params.length, params, __functionAddress);
     }
 
 }

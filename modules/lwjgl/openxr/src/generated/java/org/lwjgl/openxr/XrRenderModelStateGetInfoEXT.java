@@ -13,7 +13,6 @@ import org.lwjgl.*;
 import org.lwjgl.system.*;
 
 import static org.lwjgl.system.MemoryUtil.*;
-import static org.lwjgl.system.MemoryStack.*;
 
 /**
  * <pre>{@code
@@ -38,7 +37,7 @@ public class XrRenderModelStateGetInfoEXT extends Struct<XrRenderModelStateGetIn
         DISPLAYTIME;
 
     static {
-        Layout layout = __struct(
+        var layout = __struct(
             __member(4),
             __member(POINTER_SIZE),
             __member(8)
@@ -68,21 +67,19 @@ public class XrRenderModelStateGetInfoEXT extends Struct<XrRenderModelStateGetIn
      * <p>The created instance holds a strong reference to the container object.</p>
      */
     public XrRenderModelStateGetInfoEXT(ByteBuffer container) {
-        super(memAddress(container), __checkContainer(container, SIZEOF));
+        __checkContainer(container, SIZEOF);
+        super(memAddress(container), container);
     }
 
     @Override
     public int sizeof() { return SIZEOF; }
 
     /** @return the value of the {@code type} field. */
-    @NativeType("XrStructureType")
-    public int type() { return ntype(address()); }
+    public @NativeType("XrStructureType") int type() { return ntype(address()); }
     /** @return the value of the {@code next} field. */
-    @NativeType("void const *")
-    public long next() { return nnext(address()); }
+    public @NativeType("void const *") long next() { return nnext(address()); }
     /** @return the value of the {@code displayTime} field. */
-    @NativeType("XrTime")
-    public long displayTime() { return ndisplayTime(address()); }
+    public @NativeType("XrTime") long displayTime() { return ndisplayTime(address()); }
 
     /** Sets the specified value to the {@code type} field. */
     public XrRenderModelStateGetInfoEXT type(@NativeType("XrStructureType") int value) { ntype(address(), value); return this; }
@@ -102,7 +99,6 @@ public class XrRenderModelStateGetInfoEXT extends Struct<XrRenderModelStateGetIn
         type(type);
         next(next);
         displayTime(displayTime);
-
         return this;
     }
 
@@ -132,7 +128,7 @@ public class XrRenderModelStateGetInfoEXT extends Struct<XrRenderModelStateGetIn
 
     /** Returns a new {@code XrRenderModelStateGetInfoEXT} instance allocated with {@link BufferUtils}. */
     public static XrRenderModelStateGetInfoEXT create() {
-        ByteBuffer container = BufferUtils.createByteBuffer(SIZEOF);
+        var container = BufferUtils.createByteBuffer(SIZEOF);
         return new XrRenderModelStateGetInfoEXT(memAddress(container), container);
     }
 
@@ -170,7 +166,7 @@ public class XrRenderModelStateGetInfoEXT extends Struct<XrRenderModelStateGetIn
      * @param capacity the buffer capacity
      */
     public static XrRenderModelStateGetInfoEXT.Buffer create(int capacity) {
-        ByteBuffer container = __create(capacity, SIZEOF);
+        var container = __create(capacity, SIZEOF);
         return new Buffer(memAddress(container), container, -1, 0, capacity, capacity);
     }
 
@@ -229,11 +225,11 @@ public class XrRenderModelStateGetInfoEXT extends Struct<XrRenderModelStateGetIn
 
     // -----------------------------------
 
-    /** Unsafe version of {@link #type}. */
+    /** Unsafe version of {@link #type() type}. */
     public static int ntype(long struct) { return memGetInt(struct + XrRenderModelStateGetInfoEXT.TYPE); }
-    /** Unsafe version of {@link #next}. */
+    /** Unsafe version of {@link #next() next}. */
     public static long nnext(long struct) { return memGetAddress(struct + XrRenderModelStateGetInfoEXT.NEXT); }
-    /** Unsafe version of {@link #displayTime}. */
+    /** Unsafe version of {@link #displayTime() displayTime}. */
     public static long ndisplayTime(long struct) { return memGetLong(struct + XrRenderModelStateGetInfoEXT.DISPLAYTIME); }
 
     /** Unsafe version of {@link #type(int) type}. */
@@ -287,14 +283,11 @@ public class XrRenderModelStateGetInfoEXT extends Struct<XrRenderModelStateGetIn
         }
 
         /** @return the value of the {@code type} field. */
-        @NativeType("XrStructureType")
-        public int type() { return XrRenderModelStateGetInfoEXT.ntype(address()); }
+        public @NativeType("XrStructureType") int type() { return XrRenderModelStateGetInfoEXT.ntype(address()); }
         /** @return the value of the {@code next} field. */
-        @NativeType("void const *")
-        public long next() { return XrRenderModelStateGetInfoEXT.nnext(address()); }
+        public @NativeType("void const *") long next() { return XrRenderModelStateGetInfoEXT.nnext(address()); }
         /** @return the value of the {@code displayTime} field. */
-        @NativeType("XrTime")
-        public long displayTime() { return XrRenderModelStateGetInfoEXT.ndisplayTime(address()); }
+        public @NativeType("XrTime") long displayTime() { return XrRenderModelStateGetInfoEXT.ndisplayTime(address()); }
 
         /** Sets the specified value to the {@code type} field. */
         public XrRenderModelStateGetInfoEXT.Buffer type(@NativeType("XrStructureType") int value) { XrRenderModelStateGetInfoEXT.ntype(address(), value); return this; }

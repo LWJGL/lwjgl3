@@ -14,7 +14,6 @@ import org.lwjgl.system.*;
 
 import static org.lwjgl.system.Checks.*;
 import static org.lwjgl.system.MemoryUtil.*;
-import static org.lwjgl.system.MemoryStack.*;
 
 /**
  * <pre><code>
@@ -57,7 +56,7 @@ public class VkDebugUtilsMessengerCallbackDataEXT extends Struct<VkDebugUtilsMes
         POBJECTS;
 
     static {
-        Layout layout = __struct(
+        var layout = __struct(
             __member(4),
             __member(POINTER_SIZE),
             __member(4),
@@ -105,54 +104,41 @@ public class VkDebugUtilsMessengerCallbackDataEXT extends Struct<VkDebugUtilsMes
      * <p>The created instance holds a strong reference to the container object.</p>
      */
     public VkDebugUtilsMessengerCallbackDataEXT(ByteBuffer container) {
-        super(memAddress(container), __checkContainer(container, SIZEOF));
+        __checkContainer(container, SIZEOF);
+        super(memAddress(container), container);
     }
 
     @Override
     public int sizeof() { return SIZEOF; }
 
     /** @return the value of the {@code sType} field. */
-    @NativeType("VkStructureType")
-    public int sType() { return nsType(address()); }
+    public @NativeType("VkStructureType") int sType() { return nsType(address()); }
     /** @return the value of the {@code pNext} field. */
-    @NativeType("void const *")
-    public long pNext() { return npNext(address()); }
+    public @NativeType("void const *") long pNext() { return npNext(address()); }
     /** @return the value of the {@code flags} field. */
-    @NativeType("VkDebugUtilsMessengerCallbackDataFlagsEXT")
-    public int flags() { return nflags(address()); }
+    public @NativeType("VkDebugUtilsMessengerCallbackDataFlagsEXT") int flags() { return nflags(address()); }
     /** @return a {@link ByteBuffer} view of the null-terminated string pointed to by the {@code pMessageIdName} field. */
-    @NativeType("char const *")
-    public @Nullable ByteBuffer pMessageIdName() { return npMessageIdName(address()); }
+    public @Nullable @NativeType("char const *") ByteBuffer pMessageIdName() { return npMessageIdName(address()); }
     /** @return the null-terminated string pointed to by the {@code pMessageIdName} field. */
-    @NativeType("char const *")
-    public @Nullable String pMessageIdNameString() { return npMessageIdNameString(address()); }
+    public @Nullable @NativeType("char const *") String pMessageIdNameString() { return npMessageIdNameString(address()); }
     /** @return the value of the {@code messageIdNumber} field. */
-    @NativeType("int32_t")
-    public int messageIdNumber() { return nmessageIdNumber(address()); }
+    public @NativeType("int32_t") int messageIdNumber() { return nmessageIdNumber(address()); }
     /** @return a {@link ByteBuffer} view of the null-terminated string pointed to by the {@code pMessage} field. */
-    @NativeType("char const *")
-    public @Nullable ByteBuffer pMessage() { return npMessage(address()); }
+    public @Nullable @NativeType("char const *") ByteBuffer pMessage() { return npMessage(address()); }
     /** @return the null-terminated string pointed to by the {@code pMessage} field. */
-    @NativeType("char const *")
-    public @Nullable String pMessageString() { return npMessageString(address()); }
+    public @Nullable @NativeType("char const *") String pMessageString() { return npMessageString(address()); }
     /** @return the value of the {@code queueLabelCount} field. */
-    @NativeType("uint32_t")
-    public int queueLabelCount() { return nqueueLabelCount(address()); }
+    public @NativeType("uint32_t") int queueLabelCount() { return nqueueLabelCount(address()); }
     /** @return a {@link VkDebugUtilsLabelEXT.Buffer} view of the struct array pointed to by the {@code pQueueLabels} field. */
-    @NativeType("VkDebugUtilsLabelEXT const *")
-    public VkDebugUtilsLabelEXT.@Nullable Buffer pQueueLabels() { return npQueueLabels(address()); }
+    public @NativeType("VkDebugUtilsLabelEXT const *") VkDebugUtilsLabelEXT.@Nullable Buffer pQueueLabels() { return npQueueLabels(address()); }
     /** @return the value of the {@code cmdBufLabelCount} field. */
-    @NativeType("uint32_t")
-    public int cmdBufLabelCount() { return ncmdBufLabelCount(address()); }
+    public @NativeType("uint32_t") int cmdBufLabelCount() { return ncmdBufLabelCount(address()); }
     /** @return a {@link VkDebugUtilsLabelEXT.Buffer} view of the struct array pointed to by the {@code pCmdBufLabels} field. */
-    @NativeType("VkDebugUtilsLabelEXT const *")
-    public VkDebugUtilsLabelEXT.@Nullable Buffer pCmdBufLabels() { return npCmdBufLabels(address()); }
+    public @NativeType("VkDebugUtilsLabelEXT const *") VkDebugUtilsLabelEXT.@Nullable Buffer pCmdBufLabels() { return npCmdBufLabels(address()); }
     /** @return the value of the {@code objectCount} field. */
-    @NativeType("uint32_t")
-    public int objectCount() { return nobjectCount(address()); }
+    public @NativeType("uint32_t") int objectCount() { return nobjectCount(address()); }
     /** @return a {@link VkDebugUtilsObjectNameInfoEXT.Buffer} view of the struct array pointed to by the {@code pObjects} field. */
-    @NativeType("VkDebugUtilsObjectNameInfoEXT const *")
-    public VkDebugUtilsObjectNameInfoEXT.@Nullable Buffer pObjects() { return npObjects(address()); }
+    public @NativeType("VkDebugUtilsObjectNameInfoEXT const *") VkDebugUtilsObjectNameInfoEXT.@Nullable Buffer pObjects() { return npObjects(address()); }
 
     /** Sets the specified value to the {@code sType} field. */
     public VkDebugUtilsMessengerCallbackDataEXT sType(@NativeType("VkStructureType") int value) { nsType(address(), value); return this; }
@@ -198,7 +184,6 @@ public class VkDebugUtilsMessengerCallbackDataEXT extends Struct<VkDebugUtilsMes
         pQueueLabels(pQueueLabels);
         pCmdBufLabels(pCmdBufLabels);
         pObjects(pObjects);
-
         return this;
     }
 
@@ -228,7 +213,7 @@ public class VkDebugUtilsMessengerCallbackDataEXT extends Struct<VkDebugUtilsMes
 
     /** Returns a new {@code VkDebugUtilsMessengerCallbackDataEXT} instance allocated with {@link BufferUtils}. */
     public static VkDebugUtilsMessengerCallbackDataEXT create() {
-        ByteBuffer container = BufferUtils.createByteBuffer(SIZEOF);
+        var container = BufferUtils.createByteBuffer(SIZEOF);
         return new VkDebugUtilsMessengerCallbackDataEXT(memAddress(container), container);
     }
 
@@ -266,7 +251,7 @@ public class VkDebugUtilsMessengerCallbackDataEXT extends Struct<VkDebugUtilsMes
      * @param capacity the buffer capacity
      */
     public static VkDebugUtilsMessengerCallbackDataEXT.Buffer create(int capacity) {
-        ByteBuffer container = __create(capacity, SIZEOF);
+        var container = __create(capacity, SIZEOF);
         return new Buffer(memAddress(container), container, -1, 0, capacity, capacity);
     }
 
@@ -325,33 +310,33 @@ public class VkDebugUtilsMessengerCallbackDataEXT extends Struct<VkDebugUtilsMes
 
     // -----------------------------------
 
-    /** Unsafe version of {@link #sType}. */
+    /** Unsafe version of {@link #sType() sType}. */
     public static int nsType(long struct) { return memGetInt(struct + VkDebugUtilsMessengerCallbackDataEXT.STYPE); }
-    /** Unsafe version of {@link #pNext}. */
+    /** Unsafe version of {@link #pNext() pNext}. */
     public static long npNext(long struct) { return memGetAddress(struct + VkDebugUtilsMessengerCallbackDataEXT.PNEXT); }
-    /** Unsafe version of {@link #flags}. */
+    /** Unsafe version of {@link #flags() flags}. */
     public static int nflags(long struct) { return memGetInt(struct + VkDebugUtilsMessengerCallbackDataEXT.FLAGS); }
-    /** Unsafe version of {@link #pMessageIdName}. */
+    /** Unsafe version of {@link #pMessageIdName() pMessageIdName}. */
     public static @Nullable ByteBuffer npMessageIdName(long struct) { return memByteBufferNT1Safe(memGetAddress(struct + VkDebugUtilsMessengerCallbackDataEXT.PMESSAGEIDNAME)); }
-    /** Unsafe version of {@link #pMessageIdNameString}. */
+    /** Unsafe version of {@link #pMessageIdNameString() pMessageIdNameString}. */
     public static @Nullable String npMessageIdNameString(long struct) { return memUTF8Safe(memGetAddress(struct + VkDebugUtilsMessengerCallbackDataEXT.PMESSAGEIDNAME)); }
-    /** Unsafe version of {@link #messageIdNumber}. */
+    /** Unsafe version of {@link #messageIdNumber() messageIdNumber}. */
     public static int nmessageIdNumber(long struct) { return memGetInt(struct + VkDebugUtilsMessengerCallbackDataEXT.MESSAGEIDNUMBER); }
-    /** Unsafe version of {@link #pMessage}. */
+    /** Unsafe version of {@link #pMessage() pMessage}. */
     public static @Nullable ByteBuffer npMessage(long struct) { return memByteBufferNT1Safe(memGetAddress(struct + VkDebugUtilsMessengerCallbackDataEXT.PMESSAGE)); }
-    /** Unsafe version of {@link #pMessageString}. */
+    /** Unsafe version of {@link #pMessageString() pMessageString}. */
     public static @Nullable String npMessageString(long struct) { return memUTF8Safe(memGetAddress(struct + VkDebugUtilsMessengerCallbackDataEXT.PMESSAGE)); }
-    /** Unsafe version of {@link #queueLabelCount}. */
+    /** Unsafe version of {@link #queueLabelCount() queueLabelCount}. */
     public static int nqueueLabelCount(long struct) { return memGetInt(struct + VkDebugUtilsMessengerCallbackDataEXT.QUEUELABELCOUNT); }
-    /** Unsafe version of {@link #pQueueLabels}. */
+    /** Unsafe version of {@link #pQueueLabels() pQueueLabels}. */
     public static VkDebugUtilsLabelEXT.@Nullable Buffer npQueueLabels(long struct) { return VkDebugUtilsLabelEXT.createSafe(memGetAddress(struct + VkDebugUtilsMessengerCallbackDataEXT.PQUEUELABELS), nqueueLabelCount(struct)); }
-    /** Unsafe version of {@link #cmdBufLabelCount}. */
+    /** Unsafe version of {@link #cmdBufLabelCount() cmdBufLabelCount}. */
     public static int ncmdBufLabelCount(long struct) { return memGetInt(struct + VkDebugUtilsMessengerCallbackDataEXT.CMDBUFLABELCOUNT); }
-    /** Unsafe version of {@link #pCmdBufLabels}. */
+    /** Unsafe version of {@link #pCmdBufLabels() pCmdBufLabels}. */
     public static VkDebugUtilsLabelEXT.@Nullable Buffer npCmdBufLabels(long struct) { return VkDebugUtilsLabelEXT.createSafe(memGetAddress(struct + VkDebugUtilsMessengerCallbackDataEXT.PCMDBUFLABELS), ncmdBufLabelCount(struct)); }
-    /** Unsafe version of {@link #objectCount}. */
+    /** Unsafe version of {@link #objectCount() objectCount}. */
     public static int nobjectCount(long struct) { return memGetInt(struct + VkDebugUtilsMessengerCallbackDataEXT.OBJECTCOUNT); }
-    /** Unsafe version of {@link #pObjects}. */
+    /** Unsafe version of {@link #pObjects() pObjects}. */
     public static VkDebugUtilsObjectNameInfoEXT.@Nullable Buffer npObjects(long struct) { return VkDebugUtilsObjectNameInfoEXT.createSafe(memGetAddress(struct + VkDebugUtilsMessengerCallbackDataEXT.POBJECTS), nobjectCount(struct)); }
 
     /** Unsafe version of {@link #sType(int) sType}. */
@@ -362,28 +347,41 @@ public class VkDebugUtilsMessengerCallbackDataEXT extends Struct<VkDebugUtilsMes
     public static void nflags(long struct, int value) { memPutInt(struct + VkDebugUtilsMessengerCallbackDataEXT.FLAGS, value); }
     /** Unsafe version of {@link #pMessageIdName(ByteBuffer) pMessageIdName}. */
     public static void npMessageIdName(long struct, @Nullable ByteBuffer value) {
-        if (CHECKS) { checkNT1Safe(value); }
+        if (CHECKS) {
+            checkNT1Safe(value);
+        }
         memPutAddress(struct + VkDebugUtilsMessengerCallbackDataEXT.PMESSAGEIDNAME, memAddressSafe(value));
     }
     /** Unsafe version of {@link #messageIdNumber(int) messageIdNumber}. */
     public static void nmessageIdNumber(long struct, int value) { memPutInt(struct + VkDebugUtilsMessengerCallbackDataEXT.MESSAGEIDNUMBER, value); }
     /** Unsafe version of {@link #pMessage(ByteBuffer) pMessage}. */
     public static void npMessage(long struct, @Nullable ByteBuffer value) {
-        if (CHECKS) { checkNT1Safe(value); }
+        if (CHECKS) {
+            checkNT1Safe(value);
+        }
         memPutAddress(struct + VkDebugUtilsMessengerCallbackDataEXT.PMESSAGE, memAddressSafe(value));
     }
     /** Sets the specified value to the {@code queueLabelCount} field of the specified {@code struct}. */
     public static void nqueueLabelCount(long struct, int value) { memPutInt(struct + VkDebugUtilsMessengerCallbackDataEXT.QUEUELABELCOUNT, value); }
     /** Unsafe version of {@link #pQueueLabels(VkDebugUtilsLabelEXT.Buffer) pQueueLabels}. */
-    public static void npQueueLabels(long struct, VkDebugUtilsLabelEXT.@Nullable Buffer value) { memPutAddress(struct + VkDebugUtilsMessengerCallbackDataEXT.PQUEUELABELS, memAddressSafe(value)); nqueueLabelCount(struct, value == null ? 0 : value.remaining()); }
+    public static void npQueueLabels(long struct, VkDebugUtilsLabelEXT.@Nullable Buffer value) {
+        memPutAddress(struct + VkDebugUtilsMessengerCallbackDataEXT.PQUEUELABELS, memAddressSafe(value));
+        nqueueLabelCount(struct, value == null ? 0 : value.remaining());
+    }
     /** Sets the specified value to the {@code cmdBufLabelCount} field of the specified {@code struct}. */
     public static void ncmdBufLabelCount(long struct, int value) { memPutInt(struct + VkDebugUtilsMessengerCallbackDataEXT.CMDBUFLABELCOUNT, value); }
     /** Unsafe version of {@link #pCmdBufLabels(VkDebugUtilsLabelEXT.Buffer) pCmdBufLabels}. */
-    public static void npCmdBufLabels(long struct, VkDebugUtilsLabelEXT.@Nullable Buffer value) { memPutAddress(struct + VkDebugUtilsMessengerCallbackDataEXT.PCMDBUFLABELS, memAddressSafe(value)); ncmdBufLabelCount(struct, value == null ? 0 : value.remaining()); }
+    public static void npCmdBufLabels(long struct, VkDebugUtilsLabelEXT.@Nullable Buffer value) {
+        memPutAddress(struct + VkDebugUtilsMessengerCallbackDataEXT.PCMDBUFLABELS, memAddressSafe(value));
+        ncmdBufLabelCount(struct, value == null ? 0 : value.remaining());
+    }
     /** Sets the specified value to the {@code objectCount} field of the specified {@code struct}. */
     public static void nobjectCount(long struct, int value) { memPutInt(struct + VkDebugUtilsMessengerCallbackDataEXT.OBJECTCOUNT, value); }
     /** Unsafe version of {@link #pObjects(VkDebugUtilsObjectNameInfoEXT.Buffer) pObjects}. */
-    public static void npObjects(long struct, VkDebugUtilsObjectNameInfoEXT.@Nullable Buffer value) { memPutAddress(struct + VkDebugUtilsMessengerCallbackDataEXT.POBJECTS, memAddressSafe(value)); nobjectCount(struct, value == null ? 0 : value.remaining()); }
+    public static void npObjects(long struct, VkDebugUtilsObjectNameInfoEXT.@Nullable Buffer value) {
+        memPutAddress(struct + VkDebugUtilsMessengerCallbackDataEXT.POBJECTS, memAddressSafe(value));
+        nobjectCount(struct, value == null ? 0 : value.remaining());
+    }
 
     /**
      * Validates pointer members that should not be {@code NULL}.
@@ -393,13 +391,13 @@ public class VkDebugUtilsMessengerCallbackDataEXT extends Struct<VkDebugUtilsMes
     public static void validate(long struct) {
         int queueLabelCount = nqueueLabelCount(struct);
         if (queueLabelCount != 0) {
-            long pQueueLabels = memGetAddress(struct + VkDebugUtilsMessengerCallbackDataEXT.PQUEUELABELS);
+            var pQueueLabels = memGetAddress(struct + VkDebugUtilsMessengerCallbackDataEXT.PQUEUELABELS);
             check(pQueueLabels);
             validate(pQueueLabels, queueLabelCount, VkDebugUtilsLabelEXT.SIZEOF, VkDebugUtilsLabelEXT::validate);
         }
         int cmdBufLabelCount = ncmdBufLabelCount(struct);
         if (cmdBufLabelCount != 0) {
-            long pCmdBufLabels = memGetAddress(struct + VkDebugUtilsMessengerCallbackDataEXT.PCMDBUFLABELS);
+            var pCmdBufLabels = memGetAddress(struct + VkDebugUtilsMessengerCallbackDataEXT.PCMDBUFLABELS);
             check(pCmdBufLabels);
             validate(pCmdBufLabels, cmdBufLabelCount, VkDebugUtilsLabelEXT.SIZEOF, VkDebugUtilsLabelEXT::validate);
         }
@@ -452,47 +450,33 @@ public class VkDebugUtilsMessengerCallbackDataEXT extends Struct<VkDebugUtilsMes
         }
 
         /** @return the value of the {@code sType} field. */
-        @NativeType("VkStructureType")
-        public int sType() { return VkDebugUtilsMessengerCallbackDataEXT.nsType(address()); }
+        public @NativeType("VkStructureType") int sType() { return VkDebugUtilsMessengerCallbackDataEXT.nsType(address()); }
         /** @return the value of the {@code pNext} field. */
-        @NativeType("void const *")
-        public long pNext() { return VkDebugUtilsMessengerCallbackDataEXT.npNext(address()); }
+        public @NativeType("void const *") long pNext() { return VkDebugUtilsMessengerCallbackDataEXT.npNext(address()); }
         /** @return the value of the {@code flags} field. */
-        @NativeType("VkDebugUtilsMessengerCallbackDataFlagsEXT")
-        public int flags() { return VkDebugUtilsMessengerCallbackDataEXT.nflags(address()); }
+        public @NativeType("VkDebugUtilsMessengerCallbackDataFlagsEXT") int flags() { return VkDebugUtilsMessengerCallbackDataEXT.nflags(address()); }
         /** @return a {@link ByteBuffer} view of the null-terminated string pointed to by the {@code pMessageIdName} field. */
-        @NativeType("char const *")
-        public @Nullable ByteBuffer pMessageIdName() { return VkDebugUtilsMessengerCallbackDataEXT.npMessageIdName(address()); }
+        public @Nullable @NativeType("char const *") ByteBuffer pMessageIdName() { return VkDebugUtilsMessengerCallbackDataEXT.npMessageIdName(address()); }
         /** @return the null-terminated string pointed to by the {@code pMessageIdName} field. */
-        @NativeType("char const *")
-        public @Nullable String pMessageIdNameString() { return VkDebugUtilsMessengerCallbackDataEXT.npMessageIdNameString(address()); }
+        public @Nullable @NativeType("char const *") String pMessageIdNameString() { return VkDebugUtilsMessengerCallbackDataEXT.npMessageIdNameString(address()); }
         /** @return the value of the {@code messageIdNumber} field. */
-        @NativeType("int32_t")
-        public int messageIdNumber() { return VkDebugUtilsMessengerCallbackDataEXT.nmessageIdNumber(address()); }
+        public @NativeType("int32_t") int messageIdNumber() { return VkDebugUtilsMessengerCallbackDataEXT.nmessageIdNumber(address()); }
         /** @return a {@link ByteBuffer} view of the null-terminated string pointed to by the {@code pMessage} field. */
-        @NativeType("char const *")
-        public @Nullable ByteBuffer pMessage() { return VkDebugUtilsMessengerCallbackDataEXT.npMessage(address()); }
+        public @Nullable @NativeType("char const *") ByteBuffer pMessage() { return VkDebugUtilsMessengerCallbackDataEXT.npMessage(address()); }
         /** @return the null-terminated string pointed to by the {@code pMessage} field. */
-        @NativeType("char const *")
-        public @Nullable String pMessageString() { return VkDebugUtilsMessengerCallbackDataEXT.npMessageString(address()); }
+        public @Nullable @NativeType("char const *") String pMessageString() { return VkDebugUtilsMessengerCallbackDataEXT.npMessageString(address()); }
         /** @return the value of the {@code queueLabelCount} field. */
-        @NativeType("uint32_t")
-        public int queueLabelCount() { return VkDebugUtilsMessengerCallbackDataEXT.nqueueLabelCount(address()); }
+        public @NativeType("uint32_t") int queueLabelCount() { return VkDebugUtilsMessengerCallbackDataEXT.nqueueLabelCount(address()); }
         /** @return a {@link VkDebugUtilsLabelEXT.Buffer} view of the struct array pointed to by the {@code pQueueLabels} field. */
-        @NativeType("VkDebugUtilsLabelEXT const *")
-        public VkDebugUtilsLabelEXT.@Nullable Buffer pQueueLabels() { return VkDebugUtilsMessengerCallbackDataEXT.npQueueLabels(address()); }
+        public @NativeType("VkDebugUtilsLabelEXT const *") VkDebugUtilsLabelEXT.@Nullable Buffer pQueueLabels() { return VkDebugUtilsMessengerCallbackDataEXT.npQueueLabels(address()); }
         /** @return the value of the {@code cmdBufLabelCount} field. */
-        @NativeType("uint32_t")
-        public int cmdBufLabelCount() { return VkDebugUtilsMessengerCallbackDataEXT.ncmdBufLabelCount(address()); }
+        public @NativeType("uint32_t") int cmdBufLabelCount() { return VkDebugUtilsMessengerCallbackDataEXT.ncmdBufLabelCount(address()); }
         /** @return a {@link VkDebugUtilsLabelEXT.Buffer} view of the struct array pointed to by the {@code pCmdBufLabels} field. */
-        @NativeType("VkDebugUtilsLabelEXT const *")
-        public VkDebugUtilsLabelEXT.@Nullable Buffer pCmdBufLabels() { return VkDebugUtilsMessengerCallbackDataEXT.npCmdBufLabels(address()); }
+        public @NativeType("VkDebugUtilsLabelEXT const *") VkDebugUtilsLabelEXT.@Nullable Buffer pCmdBufLabels() { return VkDebugUtilsMessengerCallbackDataEXT.npCmdBufLabels(address()); }
         /** @return the value of the {@code objectCount} field. */
-        @NativeType("uint32_t")
-        public int objectCount() { return VkDebugUtilsMessengerCallbackDataEXT.nobjectCount(address()); }
+        public @NativeType("uint32_t") int objectCount() { return VkDebugUtilsMessengerCallbackDataEXT.nobjectCount(address()); }
         /** @return a {@link VkDebugUtilsObjectNameInfoEXT.Buffer} view of the struct array pointed to by the {@code pObjects} field. */
-        @NativeType("VkDebugUtilsObjectNameInfoEXT const *")
-        public VkDebugUtilsObjectNameInfoEXT.@Nullable Buffer pObjects() { return VkDebugUtilsMessengerCallbackDataEXT.npObjects(address()); }
+        public @NativeType("VkDebugUtilsObjectNameInfoEXT const *") VkDebugUtilsObjectNameInfoEXT.@Nullable Buffer pObjects() { return VkDebugUtilsMessengerCallbackDataEXT.npObjects(address()); }
 
         /** Sets the specified value to the {@code sType} field. */
         public VkDebugUtilsMessengerCallbackDataEXT.Buffer sType(@NativeType("VkStructureType") int value) { VkDebugUtilsMessengerCallbackDataEXT.nsType(address(), value); return this; }

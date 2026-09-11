@@ -14,7 +14,6 @@ import org.lwjgl.system.*;
 
 import static org.lwjgl.system.Checks.*;
 import static org.lwjgl.system.MemoryUtil.*;
-import static org.lwjgl.system.MemoryStack.*;
 
 /**
  * <pre>{@code
@@ -41,7 +40,7 @@ public class XrEnvironmentRaycasterCreateCompletionMETA extends Struct<XrEnviron
         ENVIRONMENTRAYCASTER;
 
     static {
-        Layout layout = __struct(
+        var layout = __struct(
             __member(4),
             __member(POINTER_SIZE),
             __member(4),
@@ -73,24 +72,21 @@ public class XrEnvironmentRaycasterCreateCompletionMETA extends Struct<XrEnviron
      * <p>The created instance holds a strong reference to the container object.</p>
      */
     public XrEnvironmentRaycasterCreateCompletionMETA(ByteBuffer container) {
-        super(memAddress(container), __checkContainer(container, SIZEOF));
+        __checkContainer(container, SIZEOF);
+        super(memAddress(container), container);
     }
 
     @Override
     public int sizeof() { return SIZEOF; }
 
     /** @return the value of the {@code type} field. */
-    @NativeType("XrStructureType")
-    public int type() { return ntype(address()); }
+    public @NativeType("XrStructureType") int type() { return ntype(address()); }
     /** @return the value of the {@code next} field. */
-    @NativeType("void *")
-    public long next() { return nnext(address()); }
+    public @NativeType("void *") long next() { return nnext(address()); }
     /** @return the value of the {@code futureResult} field. */
-    @NativeType("XrResult")
-    public int futureResult() { return nfutureResult(address()); }
+    public @NativeType("XrResult") int futureResult() { return nfutureResult(address()); }
     /** @return the value of the {@code environmentRaycaster} field. */
-    @NativeType("XrEnvironmentRaycasterMETA")
-    public long environmentRaycaster() { return nenvironmentRaycaster(address()); }
+    public @NativeType("XrEnvironmentRaycasterMETA") long environmentRaycaster() { return nenvironmentRaycaster(address()); }
 
     /** Sets the specified value to the {@code type} field. */
     public XrEnvironmentRaycasterCreateCompletionMETA type(@NativeType("XrStructureType") int value) { ntype(address(), value); return this; }
@@ -114,7 +110,6 @@ public class XrEnvironmentRaycasterCreateCompletionMETA extends Struct<XrEnviron
         next(next);
         futureResult(futureResult);
         environmentRaycaster(environmentRaycaster);
-
         return this;
     }
 
@@ -144,7 +139,7 @@ public class XrEnvironmentRaycasterCreateCompletionMETA extends Struct<XrEnviron
 
     /** Returns a new {@code XrEnvironmentRaycasterCreateCompletionMETA} instance allocated with {@link BufferUtils}. */
     public static XrEnvironmentRaycasterCreateCompletionMETA create() {
-        ByteBuffer container = BufferUtils.createByteBuffer(SIZEOF);
+        var container = BufferUtils.createByteBuffer(SIZEOF);
         return new XrEnvironmentRaycasterCreateCompletionMETA(memAddress(container), container);
     }
 
@@ -187,7 +182,7 @@ public class XrEnvironmentRaycasterCreateCompletionMETA extends Struct<XrEnviron
      * @param capacity the buffer capacity
      */
     public static XrEnvironmentRaycasterCreateCompletionMETA.Buffer create(int capacity) {
-        ByteBuffer container = __create(capacity, SIZEOF);
+        var container = __create(capacity, SIZEOF);
         return new Buffer(memAddress(container), container, -1, 0, capacity, capacity);
     }
 
@@ -251,13 +246,13 @@ public class XrEnvironmentRaycasterCreateCompletionMETA extends Struct<XrEnviron
 
     // -----------------------------------
 
-    /** Unsafe version of {@link #type}. */
+    /** Unsafe version of {@link #type() type}. */
     public static int ntype(long struct) { return memGetInt(struct + XrEnvironmentRaycasterCreateCompletionMETA.TYPE); }
-    /** Unsafe version of {@link #next}. */
+    /** Unsafe version of {@link #next() next}. */
     public static long nnext(long struct) { return memGetAddress(struct + XrEnvironmentRaycasterCreateCompletionMETA.NEXT); }
-    /** Unsafe version of {@link #futureResult}. */
+    /** Unsafe version of {@link #futureResult() futureResult}. */
     public static int nfutureResult(long struct) { return memGetInt(struct + XrEnvironmentRaycasterCreateCompletionMETA.FUTURERESULT); }
-    /** Unsafe version of {@link #environmentRaycaster}. */
+    /** Unsafe version of {@link #environmentRaycaster() environmentRaycaster}. */
     public static long nenvironmentRaycaster(long struct) { return memGetAddress(struct + XrEnvironmentRaycasterCreateCompletionMETA.ENVIRONMENTRAYCASTER); }
 
     /** Unsafe version of {@link #type(int) type}. */
@@ -322,17 +317,13 @@ public class XrEnvironmentRaycasterCreateCompletionMETA extends Struct<XrEnviron
         }
 
         /** @return the value of the {@code type} field. */
-        @NativeType("XrStructureType")
-        public int type() { return XrEnvironmentRaycasterCreateCompletionMETA.ntype(address()); }
+        public @NativeType("XrStructureType") int type() { return XrEnvironmentRaycasterCreateCompletionMETA.ntype(address()); }
         /** @return the value of the {@code next} field. */
-        @NativeType("void *")
-        public long next() { return XrEnvironmentRaycasterCreateCompletionMETA.nnext(address()); }
+        public @NativeType("void *") long next() { return XrEnvironmentRaycasterCreateCompletionMETA.nnext(address()); }
         /** @return the value of the {@code futureResult} field. */
-        @NativeType("XrResult")
-        public int futureResult() { return XrEnvironmentRaycasterCreateCompletionMETA.nfutureResult(address()); }
+        public @NativeType("XrResult") int futureResult() { return XrEnvironmentRaycasterCreateCompletionMETA.nfutureResult(address()); }
         /** @return the value of the {@code environmentRaycaster} field. */
-        @NativeType("XrEnvironmentRaycasterMETA")
-        public long environmentRaycaster() { return XrEnvironmentRaycasterCreateCompletionMETA.nenvironmentRaycaster(address()); }
+        public @NativeType("XrEnvironmentRaycasterMETA") long environmentRaycaster() { return XrEnvironmentRaycasterCreateCompletionMETA.nenvironmentRaycaster(address()); }
 
         /** Sets the specified value to the {@code type} field. */
         public XrEnvironmentRaycasterCreateCompletionMETA.Buffer type(@NativeType("XrStructureType") int value) { XrEnvironmentRaycasterCreateCompletionMETA.ntype(address(), value); return this; }

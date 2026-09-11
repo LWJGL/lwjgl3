@@ -71,8 +71,7 @@ public class ARBES2Compatibility {
     }
 
     /** {@code void glGetShaderPrecisionFormat(GLenum shadertype, GLenum precisiontype, GLint * range, GLint * precision)} */
-    @NativeType("void")
-    public static int glGetShaderPrecisionFormat(@NativeType("GLenum") int shadertype, @NativeType("GLenum") int precisiontype, @NativeType("GLint *") IntBuffer range) {
+    public static @NativeType("void") int glGetShaderPrecisionFormat(@NativeType("GLenum") int shadertype, @NativeType("GLenum") int precisiontype, @NativeType("GLint *") IntBuffer range) {
         return GL41C.glGetShaderPrecisionFormat(shadertype, precisiontype, range);
     }
 
@@ -88,16 +87,6 @@ public class ARBES2Compatibility {
     /** {@code void glClearDepthf(GLfloat depth)} */
     public static void glClearDepthf(@NativeType("GLfloat") float depth) {
         GL41C.glClearDepthf(depth);
-    }
-
-    /** {@code void glShaderBinary(GLsizei count, GLuint const * shaders, GLenum binaryformat, void const * binary, GLsizei length)} */
-    public static void glShaderBinary(@NativeType("GLuint const *") int[] shaders, @NativeType("GLenum") int binaryformat, @NativeType("void const *") ByteBuffer binary) {
-        GL41C.glShaderBinary(shaders, binaryformat, binary);
-    }
-
-    /** {@code void glGetShaderPrecisionFormat(GLenum shadertype, GLenum precisiontype, GLint * range, GLint * precision)} */
-    public static void glGetShaderPrecisionFormat(@NativeType("GLenum") int shadertype, @NativeType("GLenum") int precisiontype, @NativeType("GLint *") int[] range, @NativeType("GLint *") int[] precision) {
-        GL41C.glGetShaderPrecisionFormat(shadertype, precisiontype, range, precision);
     }
 
 }

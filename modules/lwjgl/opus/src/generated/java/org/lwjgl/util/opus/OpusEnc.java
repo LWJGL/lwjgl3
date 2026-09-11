@@ -10,51 +10,58 @@ import org.jspecify.annotations.*;
 import java.nio.*;
 
 import org.lwjgl.*;
-
 import org.lwjgl.system.*;
+import org.lwjgl.system.ffm.*;
 
-import static org.lwjgl.system.APIUtil.*;
 import static org.lwjgl.system.Checks.*;
-import static org.lwjgl.system.JNI.*;
 import static org.lwjgl.system.MemoryStack.*;
 import static org.lwjgl.system.MemoryUtil.*;
-
+import static org.lwjgl.system.ffm.FFM.*;
 import static org.lwjgl.util.opus.Opus.*;
 
 public class OpusEnc {
 
-    /** Contains the function pointers loaded from {@code Opus.getLibrary()}. */
-    public static final class Functions {
+    public static final Binding $ = ffmGenerate(Binding.class, Opus.LIBRARY_CONFIG);
 
-        private Functions() {}
+    @FFMPrefix("ope_")
+    public interface Binding {
+        @FFMPointer long comments_create();
+        @FFMPointer long comments_copy(@FFMPointer long comments);
+        void comments_destroy(@FFMPointer long comments);
+        int comments_add(@FFMPointer long comments, @FFMPointer long tag, @FFMPointer long val);
+        int comments_add_string(@FFMPointer long comments, @FFMPointer long tag_and_val);
+        int comments_add_picture(@FFMPointer long comments, @FFMPointer long filename, int picture_type, @FFMNullable @FFMPointer long description);
+        int comments_add_picture_from_memory(@FFMPointer long comments, @FFMPointer long ptr, long size, int picture_type, @FFMNullable @FFMPointer long description);
+        @FFMPointer long encoder_create_file(@FFMPointer long path, @FFMPointer long comments, int rate, int channels, int family, @FFMNullable @FFMPointer long error);
+        @FFMPointer long encoder_create_callbacks(@FFMPointer long callbacks, @FFMPointer long user_data, @FFMPointer long comments, int rate, int channels, int family, @FFMNullable @FFMPointer long error);
+        @FFMPointer long encoder_create_pull(@FFMPointer long comments, int rate, int channels, int family, @FFMNullable @FFMPointer long error);
+        int encoder_deferred_init_with_mapping(@FFMPointer long enc, int family, int streams, int coupled_streams, @FFMPointer long mapping);
+        int encoder_write_float(@FFMPointer long enc, @FFMPointer long pcm, int samples_per_channel);
+        int encoder_write(@FFMPointer long enc, @FFMPointer long pcm, int samples_per_channel);
+        @FFMBooleanInt boolean encoder_get_page(@FFMPointer long enc, @FFMPointer long page, @FFMPointer long len, @FFMBooleanInt boolean flush);
+        int encoder_drain(@FFMPointer long enc);
+        void encoder_destroy(@FFMPointer long enc);
+        int encoder_chain_current(@FFMPointer long enc, @FFMPointer long comments);
+        int encoder_continue_new_file(@FFMPointer long enc, @FFMPointer long path, @FFMPointer long comments);
+        int encoder_continue_new_callbacks(@FFMPointer long enc, @FFMPointer long user_data, @FFMPointer long comments);
+        int encoder_flush_header(@FFMPointer long enc);
+        @FFMPointer long strerror(int error);
+        @FFMPointer long get_version_string();
+        int get_abi_version();
+    }
 
-        /** Function address. */
-        public static final long
-            comments_create                    = apiGetFunctionAddress(Opus.getLibrary(), "ope_comments_create"),
-            comments_copy                      = apiGetFunctionAddress(Opus.getLibrary(), "ope_comments_copy"),
-            comments_destroy                   = apiGetFunctionAddress(Opus.getLibrary(), "ope_comments_destroy"),
-            comments_add                       = apiGetFunctionAddress(Opus.getLibrary(), "ope_comments_add"),
-            comments_add_string                = apiGetFunctionAddress(Opus.getLibrary(), "ope_comments_add_string"),
-            comments_add_picture               = apiGetFunctionAddress(Opus.getLibrary(), "ope_comments_add_picture"),
-            comments_add_picture_from_memory   = apiGetFunctionAddress(Opus.getLibrary(), "ope_comments_add_picture_from_memory"),
-            encoder_create_file                = apiGetFunctionAddress(Opus.getLibrary(), "ope_encoder_create_file"),
-            encoder_create_callbacks           = apiGetFunctionAddress(Opus.getLibrary(), "ope_encoder_create_callbacks"),
-            encoder_create_pull                = apiGetFunctionAddress(Opus.getLibrary(), "ope_encoder_create_pull"),
-            encoder_deferred_init_with_mapping = apiGetFunctionAddress(Opus.getLibrary(), "ope_encoder_deferred_init_with_mapping"),
-            encoder_write_float                = apiGetFunctionAddress(Opus.getLibrary(), "ope_encoder_write_float"),
-            encoder_write                      = apiGetFunctionAddress(Opus.getLibrary(), "ope_encoder_write"),
-            encoder_get_page                   = apiGetFunctionAddress(Opus.getLibrary(), "ope_encoder_get_page"),
-            encoder_drain                      = apiGetFunctionAddress(Opus.getLibrary(), "ope_encoder_drain"),
-            encoder_destroy                    = apiGetFunctionAddress(Opus.getLibrary(), "ope_encoder_destroy"),
-            encoder_chain_current              = apiGetFunctionAddress(Opus.getLibrary(), "ope_encoder_chain_current"),
-            encoder_continue_new_file          = apiGetFunctionAddress(Opus.getLibrary(), "ope_encoder_continue_new_file"),
-            encoder_continue_new_callbacks     = apiGetFunctionAddress(Opus.getLibrary(), "ope_encoder_continue_new_callbacks"),
-            encoder_flush_header               = apiGetFunctionAddress(Opus.getLibrary(), "ope_encoder_flush_header"),
-            encoder_ctl                        = apiGetFunctionAddress(Opus.getLibrary(), "ope_encoder_ctl"),
-            strerror                           = apiGetFunctionAddress(Opus.getLibrary(), "ope_strerror"),
-            get_version_string                 = apiGetFunctionAddress(Opus.getLibrary(), "ope_get_version_string"),
-            get_abi_version                    = apiGetFunctionAddress(Opus.getLibrary(), "ope_get_abi_version");
+    public static final EncoderCTL ENCODER_CTL = ffmGenerate(EncoderCTL.class, Opus.LIBRARY_CONFIG);
 
+    @FFMPrefix("ope_encoder_")
+    public interface EncoderCTL extends Opus.CTL {
+        @FFMFirstVariadicArg(2)
+        int ctl(@FFMPointer long enc, int request);
+        @FFMFirstVariadicArg(2)
+        int ctl(@FFMPointer long enc, int request, int value);
+        @FFMFirstVariadicArg(2)
+        int ctl(@FFMPointer long enc, int request, @FFMNullable @FFMPointer long address);
+        @FFMFirstVariadicArg(2)
+        int ctl(@FFMPointer long enc, int request, @FFMNullable @FFMPointer long address, int value);
     }
 
     public static final int OPE_API_VERSION = 0;
@@ -94,45 +101,25 @@ public class OpusEnc {
     // --- [ ope_comments_create ] ---
 
     /** {@code OggOpusComments * ope_comments_create(void)} */
-    @NativeType("OggOpusComments *")
-    public static long ope_comments_create() {
-        long __functionAddress = Functions.comments_create;
-        return invokeP(__functionAddress);
+    public static @NativeType("OggOpusComments *") long ope_comments_create() {
+        return $.comments_create();
     }
 
     // --- [ ope_comments_copy ] ---
 
     /** {@code OggOpusComments * ope_comments_copy(OggOpusComments * comments)} */
-    @NativeType("OggOpusComments *")
-    public static long ope_comments_copy(@NativeType("OggOpusComments *") long comments) {
-        long __functionAddress = Functions.comments_copy;
-        if (CHECKS) {
-            check(comments);
-        }
-        return invokePP(comments, __functionAddress);
+    public static @NativeType("OggOpusComments *") long ope_comments_copy(@NativeType("OggOpusComments *") long comments) {
+        return $.comments_copy(comments);
     }
 
     // --- [ ope_comments_destroy ] ---
 
     /** {@code void ope_comments_destroy(OggOpusComments * comments)} */
     public static void ope_comments_destroy(@NativeType("OggOpusComments *") long comments) {
-        long __functionAddress = Functions.comments_destroy;
-        if (CHECKS) {
-            check(comments);
-        }
-        invokePV(comments, __functionAddress);
+        $.comments_destroy(comments);
     }
 
     // --- [ ope_comments_add ] ---
-
-    /** {@code int ope_comments_add(OggOpusComments * comments, char const * tag, char const * val)} */
-    public static int nope_comments_add(long comments, long tag, long val) {
-        long __functionAddress = Functions.comments_add;
-        if (CHECKS) {
-            check(comments);
-        }
-        return invokePPPI(comments, tag, val, __functionAddress);
-    }
 
     /** {@code int ope_comments_add(OggOpusComments * comments, char const * tag, char const * val)} */
     public static int ope_comments_add(@NativeType("OggOpusComments *") long comments, @NativeType("char const *") ByteBuffer tag, @NativeType("char const *") ByteBuffer val) {
@@ -140,18 +127,19 @@ public class OpusEnc {
             checkNT1(tag);
             checkNT1(val);
         }
-        return nope_comments_add(comments, memAddress(tag), memAddress(val));
+        return $.comments_add(comments, memAddress(tag), memAddress(val));
     }
 
     /** {@code int ope_comments_add(OggOpusComments * comments, char const * tag, char const * val)} */
     public static int ope_comments_add(@NativeType("OggOpusComments *") long comments, @NativeType("char const *") CharSequence tag, @NativeType("char const *") CharSequence val) {
-        MemoryStack stack = stackGet(); int stackPointer = stack.getPointer();
+        var stack = stackGet();
+        var stackPointer = stack.getPointer();
         try {
             stack.nUTF8(tag, true);
-            long tagEncoded = stack.getPointerAddress();
+            var tagEncoded = stack.getPointerAddress();
             stack.nUTF8(val, true);
-            long valEncoded = stack.getPointerAddress();
-            return nope_comments_add(comments, tagEncoded, valEncoded);
+            var valEncoded = stack.getPointerAddress();
+            return $.comments_add(comments, tagEncoded, valEncoded);
         } finally {
             stack.setPointer(stackPointer);
         }
@@ -160,29 +148,21 @@ public class OpusEnc {
     // --- [ ope_comments_add_string ] ---
 
     /** {@code int ope_comments_add_string(OggOpusComments * comments, char const * tag_and_val)} */
-    public static int nope_comments_add_string(long comments, long tag_and_val) {
-        long __functionAddress = Functions.comments_add_string;
-        if (CHECKS) {
-            check(comments);
-        }
-        return invokePPI(comments, tag_and_val, __functionAddress);
-    }
-
-    /** {@code int ope_comments_add_string(OggOpusComments * comments, char const * tag_and_val)} */
     public static int ope_comments_add_string(@NativeType("OggOpusComments *") long comments, @NativeType("char const *") ByteBuffer tag_and_val) {
         if (CHECKS) {
             checkNT1(tag_and_val);
         }
-        return nope_comments_add_string(comments, memAddress(tag_and_val));
+        return $.comments_add_string(comments, memAddress(tag_and_val));
     }
 
     /** {@code int ope_comments_add_string(OggOpusComments * comments, char const * tag_and_val)} */
     public static int ope_comments_add_string(@NativeType("OggOpusComments *") long comments, @NativeType("char const *") CharSequence tag_and_val) {
-        MemoryStack stack = stackGet(); int stackPointer = stack.getPointer();
+        var stack = stackGet();
+        var stackPointer = stack.getPointer();
         try {
             stack.nUTF8(tag_and_val, true);
-            long tag_and_valEncoded = stack.getPointerAddress();
-            return nope_comments_add_string(comments, tag_and_valEncoded);
+            var tag_and_valEncoded = stack.getPointerAddress();
+            return $.comments_add_string(comments, tag_and_valEncoded);
         } finally {
             stack.setPointer(stackPointer);
         }
@@ -191,32 +171,24 @@ public class OpusEnc {
     // --- [ ope_comments_add_picture ] ---
 
     /** {@code int ope_comments_add_picture(OggOpusComments * comments, char const * filename, int picture_type, char const * description)} */
-    public static int nope_comments_add_picture(long comments, long filename, int picture_type, long description) {
-        long __functionAddress = Functions.comments_add_picture;
-        if (CHECKS) {
-            check(comments);
-        }
-        return invokePPPI(comments, filename, picture_type, description, __functionAddress);
-    }
-
-    /** {@code int ope_comments_add_picture(OggOpusComments * comments, char const * filename, int picture_type, char const * description)} */
-    public static int ope_comments_add_picture(@NativeType("OggOpusComments *") long comments, @NativeType("char const *") ByteBuffer filename, int picture_type, @NativeType("char const *") @Nullable ByteBuffer description) {
+    public static int ope_comments_add_picture(@NativeType("OggOpusComments *") long comments, @NativeType("char const *") ByteBuffer filename, int picture_type, @Nullable @NativeType("char const *") ByteBuffer description) {
         if (CHECKS) {
             checkNT1(filename);
             checkNT1Safe(description);
         }
-        return nope_comments_add_picture(comments, memAddress(filename), picture_type, memAddressSafe(description));
+        return $.comments_add_picture(comments, memAddress(filename), picture_type, memAddressSafe(description));
     }
 
     /** {@code int ope_comments_add_picture(OggOpusComments * comments, char const * filename, int picture_type, char const * description)} */
-    public static int ope_comments_add_picture(@NativeType("OggOpusComments *") long comments, @NativeType("char const *") CharSequence filename, int picture_type, @NativeType("char const *") @Nullable CharSequence description) {
-        MemoryStack stack = stackGet(); int stackPointer = stack.getPointer();
+    public static int ope_comments_add_picture(@NativeType("OggOpusComments *") long comments, @NativeType("char const *") CharSequence filename, int picture_type, @Nullable @NativeType("char const *") CharSequence description) {
+        var stack = stackGet();
+        var stackPointer = stack.getPointer();
         try {
             stack.nUTF8(filename, true);
-            long filenameEncoded = stack.getPointerAddress();
+            var filenameEncoded = stack.getPointerAddress();
             stack.nUTF8Safe(description, true);
-            long descriptionEncoded = description == null ? NULL : stack.getPointerAddress();
-            return nope_comments_add_picture(comments, filenameEncoded, picture_type, descriptionEncoded);
+            var descriptionEncoded = description == null ? NULL : stack.getPointerAddress();
+            return $.comments_add_picture(comments, filenameEncoded, picture_type, descriptionEncoded);
         } finally {
             stack.setPointer(stackPointer);
         }
@@ -225,29 +197,21 @@ public class OpusEnc {
     // --- [ ope_comments_add_picture_from_memory ] ---
 
     /** {@code int ope_comments_add_picture_from_memory(OggOpusComments * comments, char const * ptr, size_t size, int picture_type, char const * description)} */
-    public static int nope_comments_add_picture_from_memory(long comments, long ptr, long size, int picture_type, long description) {
-        long __functionAddress = Functions.comments_add_picture_from_memory;
-        if (CHECKS) {
-            check(comments);
-        }
-        return invokePPPPI(comments, ptr, size, picture_type, description, __functionAddress);
-    }
-
-    /** {@code int ope_comments_add_picture_from_memory(OggOpusComments * comments, char const * ptr, size_t size, int picture_type, char const * description)} */
-    public static int ope_comments_add_picture_from_memory(@NativeType("OggOpusComments *") long comments, @NativeType("char const *") ByteBuffer ptr, int picture_type, @NativeType("char const *") @Nullable ByteBuffer description) {
+    public static int ope_comments_add_picture_from_memory(@NativeType("OggOpusComments *") long comments, @NativeType("char const *") ByteBuffer ptr, int picture_type, @Nullable @NativeType("char const *") ByteBuffer description) {
         if (CHECKS) {
             checkNT1Safe(description);
         }
-        return nope_comments_add_picture_from_memory(comments, memAddress(ptr), ptr.remaining(), picture_type, memAddressSafe(description));
+        return $.comments_add_picture_from_memory(comments, memAddress(ptr), (long)ptr.remaining(), picture_type, memAddressSafe(description));
     }
 
     /** {@code int ope_comments_add_picture_from_memory(OggOpusComments * comments, char const * ptr, size_t size, int picture_type, char const * description)} */
-    public static int ope_comments_add_picture_from_memory(@NativeType("OggOpusComments *") long comments, @NativeType("char const *") ByteBuffer ptr, int picture_type, @NativeType("char const *") @Nullable CharSequence description) {
-        MemoryStack stack = stackGet(); int stackPointer = stack.getPointer();
+    public static int ope_comments_add_picture_from_memory(@NativeType("OggOpusComments *") long comments, @NativeType("char const *") ByteBuffer ptr, int picture_type, @Nullable @NativeType("char const *") CharSequence description) {
+        var stack = stackGet();
+        var stackPointer = stack.getPointer();
         try {
             stack.nUTF8Safe(description, true);
-            long descriptionEncoded = description == null ? NULL : stack.getPointerAddress();
-            return nope_comments_add_picture_from_memory(comments, memAddress(ptr), ptr.remaining(), picture_type, descriptionEncoded);
+            var descriptionEncoded = description == null ? NULL : stack.getPointerAddress();
+            return $.comments_add_picture_from_memory(comments, memAddress(ptr), (long)ptr.remaining(), picture_type, descriptionEncoded);
         } finally {
             stack.setPointer(stackPointer);
         }
@@ -256,35 +220,25 @@ public class OpusEnc {
     // --- [ ope_encoder_create_file ] ---
 
     /** {@code OggOpusEnc * ope_encoder_create_file(char const * path, OggOpusComments * comments, opus_int32 rate, int channels, int family, int * error)} */
-    public static long nope_encoder_create_file(long path, long comments, int rate, int channels, int family, long error) {
-        long __functionAddress = Functions.encoder_create_file;
-        if (CHECKS) {
-            check(comments);
-        }
-        return invokePPPP(path, comments, rate, channels, family, error, __functionAddress);
-    }
-
-    /** {@code OggOpusEnc * ope_encoder_create_file(char const * path, OggOpusComments * comments, opus_int32 rate, int channels, int family, int * error)} */
-    @NativeType("OggOpusEnc *")
-    public static long ope_encoder_create_file(@NativeType("char const *") ByteBuffer path, @NativeType("OggOpusComments *") long comments, @NativeType("opus_int32") int rate, int channels, int family, @NativeType("int *") @Nullable IntBuffer error) {
+    public static @NativeType("OggOpusEnc *") long ope_encoder_create_file(@NativeType("char const *") ByteBuffer path, @NativeType("OggOpusComments *") long comments, @NativeType("opus_int32") int rate, int channels, int family, @Nullable @NativeType("int *") IntBuffer error) {
         if (CHECKS) {
             checkNT1(path);
             checkSafe(error, 1);
         }
-        return nope_encoder_create_file(memAddress(path), comments, rate, channels, family, memAddressSafe(error));
+        return $.encoder_create_file(memAddress(path), comments, rate, channels, family, memAddressSafe(error));
     }
 
     /** {@code OggOpusEnc * ope_encoder_create_file(char const * path, OggOpusComments * comments, opus_int32 rate, int channels, int family, int * error)} */
-    @NativeType("OggOpusEnc *")
-    public static long ope_encoder_create_file(@NativeType("char const *") CharSequence path, @NativeType("OggOpusComments *") long comments, @NativeType("opus_int32") int rate, int channels, int family, @NativeType("int *") @Nullable IntBuffer error) {
+    public static @NativeType("OggOpusEnc *") long ope_encoder_create_file(@NativeType("char const *") CharSequence path, @NativeType("OggOpusComments *") long comments, @NativeType("opus_int32") int rate, int channels, int family, @Nullable @NativeType("int *") IntBuffer error) {
         if (CHECKS) {
             checkSafe(error, 1);
         }
-        MemoryStack stack = stackGet(); int stackPointer = stack.getPointer();
+        var stack = stackGet();
+        var stackPointer = stack.getPointer();
         try {
             stack.nUTF8(path, true);
-            long pathEncoded = stack.getPointerAddress();
-            return nope_encoder_create_file(pathEncoded, comments, rate, channels, family, memAddressSafe(error));
+            var pathEncoded = stack.getPointerAddress();
+            return $.encoder_create_file(pathEncoded, comments, rate, channels, family, memAddressSafe(error));
         } finally {
             stack.setPointer(stackPointer);
         }
@@ -294,18 +248,14 @@ public class OpusEnc {
 
     /** {@code OggOpusEnc * ope_encoder_create_callbacks(OpusEncCallbacks const * callbacks, void * user_data, OggOpusComments * comments, opus_int32 rate, int channels, int family, int * error)} */
     public static long nope_encoder_create_callbacks(long callbacks, long user_data, long comments, int rate, int channels, int family, long error) {
-        long __functionAddress = Functions.encoder_create_callbacks;
         if (CHECKS) {
             OpusEncCallbacks.validate(callbacks);
-            check(user_data);
-            check(comments);
         }
-        return invokePPPPP(callbacks, user_data, comments, rate, channels, family, error, __functionAddress);
+        return $.encoder_create_callbacks(callbacks, user_data, comments, rate, channels, family, error);
     }
 
     /** {@code OggOpusEnc * ope_encoder_create_callbacks(OpusEncCallbacks const * callbacks, void * user_data, OggOpusComments * comments, opus_int32 rate, int channels, int family, int * error)} */
-    @NativeType("OggOpusEnc *")
-    public static long ope_encoder_create_callbacks(@NativeType("OpusEncCallbacks const *") OpusEncCallbacks callbacks, @NativeType("void *") long user_data, @NativeType("OggOpusComments *") long comments, @NativeType("opus_int32") int rate, int channels, int family, @NativeType("int *") @Nullable IntBuffer error) {
+    public static @NativeType("OggOpusEnc *") long ope_encoder_create_callbacks(@NativeType("OpusEncCallbacks const *") OpusEncCallbacks callbacks, @NativeType("void *") long user_data, @NativeType("OggOpusComments *") long comments, @NativeType("opus_int32") int rate, int channels, int family, @Nullable @NativeType("int *") IntBuffer error) {
         if (CHECKS) {
             checkSafe(error, 1);
         }
@@ -315,153 +265,84 @@ public class OpusEnc {
     // --- [ ope_encoder_create_pull ] ---
 
     /** {@code OggOpusEnc * ope_encoder_create_pull(OggOpusComments * comments, opus_int32 rate, int channels, int family, int * error)} */
-    public static long nope_encoder_create_pull(long comments, int rate, int channels, int family, long error) {
-        long __functionAddress = Functions.encoder_create_pull;
-        if (CHECKS) {
-            check(comments);
-        }
-        return invokePPP(comments, rate, channels, family, error, __functionAddress);
-    }
-
-    /** {@code OggOpusEnc * ope_encoder_create_pull(OggOpusComments * comments, opus_int32 rate, int channels, int family, int * error)} */
-    @NativeType("OggOpusEnc *")
-    public static long ope_encoder_create_pull(@NativeType("OggOpusComments *") long comments, @NativeType("opus_int32") int rate, int channels, int family, @NativeType("int *") @Nullable IntBuffer error) {
+    public static @NativeType("OggOpusEnc *") long ope_encoder_create_pull(@NativeType("OggOpusComments *") long comments, @NativeType("opus_int32") int rate, int channels, int family, @Nullable @NativeType("int *") IntBuffer error) {
         if (CHECKS) {
             checkSafe(error, 1);
         }
-        return nope_encoder_create_pull(comments, rate, channels, family, memAddressSafe(error));
+        return $.encoder_create_pull(comments, rate, channels, family, memAddressSafe(error));
     }
 
     // --- [ ope_encoder_deferred_init_with_mapping ] ---
 
     /** {@code int ope_encoder_deferred_init_with_mapping(OggOpusEnc * enc, int family, int streams, int coupled_streams, unsigned char const * mapping)} */
-    public static int nope_encoder_deferred_init_with_mapping(long enc, int family, int streams, int coupled_streams, long mapping) {
-        long __functionAddress = Functions.encoder_deferred_init_with_mapping;
-        if (CHECKS) {
-            check(enc);
-        }
-        return invokePPI(enc, family, streams, coupled_streams, mapping, __functionAddress);
-    }
-
-    /** {@code int ope_encoder_deferred_init_with_mapping(OggOpusEnc * enc, int family, int streams, int coupled_streams, unsigned char const * mapping)} */
     public static int ope_encoder_deferred_init_with_mapping(@NativeType("OggOpusEnc *") long enc, int family, int streams, int coupled_streams, @NativeType("unsigned char const *") ByteBuffer mapping) {
-        return nope_encoder_deferred_init_with_mapping(enc, family, streams, coupled_streams, memAddress(mapping));
+        return $.encoder_deferred_init_with_mapping(enc, family, streams, coupled_streams, memAddress(mapping));
     }
 
     // --- [ ope_encoder_write_float ] ---
 
     /** {@code int ope_encoder_write_float(OggOpusEnc * enc, float const * pcm, int samples_per_channel)} */
-    public static int nope_encoder_write_float(long enc, long pcm, int samples_per_channel) {
-        long __functionAddress = Functions.encoder_write_float;
-        if (CHECKS) {
-            check(enc);
-        }
-        return invokePPI(enc, pcm, samples_per_channel, __functionAddress);
-    }
-
-    /** {@code int ope_encoder_write_float(OggOpusEnc * enc, float const * pcm, int samples_per_channel)} */
     public static int ope_encoder_write_float(@NativeType("OggOpusEnc *") long enc, @NativeType("float const *") FloatBuffer pcm, int samples_per_channel) {
-        return nope_encoder_write_float(enc, memAddress(pcm), samples_per_channel);
+        return $.encoder_write_float(enc, memAddress(pcm), samples_per_channel);
     }
 
     // --- [ ope_encoder_write ] ---
 
     /** {@code int ope_encoder_write(OggOpusEnc * enc, opus_int16 const * pcm, int samples_per_channel)} */
-    public static int nope_encoder_write(long enc, long pcm, int samples_per_channel) {
-        long __functionAddress = Functions.encoder_write;
-        if (CHECKS) {
-            check(enc);
-        }
-        return invokePPI(enc, pcm, samples_per_channel, __functionAddress);
-    }
-
-    /** {@code int ope_encoder_write(OggOpusEnc * enc, opus_int16 const * pcm, int samples_per_channel)} */
     public static int ope_encoder_write(@NativeType("OggOpusEnc *") long enc, @NativeType("opus_int16 const *") ShortBuffer pcm, int samples_per_channel) {
-        return nope_encoder_write(enc, memAddress(pcm), samples_per_channel);
+        return $.encoder_write(enc, memAddress(pcm), samples_per_channel);
     }
 
     // --- [ ope_encoder_get_page ] ---
 
     /** {@code int ope_encoder_get_page(OggOpusEnc * enc, unsigned char ** page, opus_int32 * len, int flush)} */
-    public static int nope_encoder_get_page(long enc, long page, long len, int flush) {
-        long __functionAddress = Functions.encoder_get_page;
-        if (CHECKS) {
-            check(enc);
-        }
-        return invokePPPI(enc, page, len, flush, __functionAddress);
-    }
-
-    /** {@code int ope_encoder_get_page(OggOpusEnc * enc, unsigned char ** page, opus_int32 * len, int flush)} */
-    @NativeType("int")
-    public static boolean ope_encoder_get_page(@NativeType("OggOpusEnc *") long enc, @NativeType("unsigned char **") PointerBuffer page, @NativeType("opus_int32 *") IntBuffer len, @NativeType("int") boolean flush) {
+    public static @NativeType("int") boolean ope_encoder_get_page(@NativeType("OggOpusEnc *") long enc, @NativeType("unsigned char **") PointerBuffer page, @NativeType("opus_int32 *") IntBuffer len, @NativeType("int") boolean flush) {
         if (CHECKS) {
             check(page, 1);
             check(len, 1);
         }
-        return nope_encoder_get_page(enc, memAddress(page), memAddress(len), flush ? 1 : 0) != 0;
+        return $.encoder_get_page(enc, memAddress(page), memAddress(len), flush);
     }
 
     // --- [ ope_encoder_drain ] ---
 
     /** {@code int ope_encoder_drain(OggOpusEnc * enc)} */
     public static int ope_encoder_drain(@NativeType("OggOpusEnc *") long enc) {
-        long __functionAddress = Functions.encoder_drain;
-        if (CHECKS) {
-            check(enc);
-        }
-        return invokePI(enc, __functionAddress);
+        return $.encoder_drain(enc);
     }
 
     // --- [ ope_encoder_destroy ] ---
 
     /** {@code void ope_encoder_destroy(OggOpusEnc * enc)} */
     public static void ope_encoder_destroy(@NativeType("OggOpusEnc *") long enc) {
-        long __functionAddress = Functions.encoder_destroy;
-        if (CHECKS) {
-            check(enc);
-        }
-        invokePV(enc, __functionAddress);
+        $.encoder_destroy(enc);
     }
 
     // --- [ ope_encoder_chain_current ] ---
 
     /** {@code int ope_encoder_chain_current(OggOpusEnc * enc, OggOpusComments * comments)} */
     public static int ope_encoder_chain_current(@NativeType("OggOpusEnc *") long enc, @NativeType("OggOpusComments *") long comments) {
-        long __functionAddress = Functions.encoder_chain_current;
-        if (CHECKS) {
-            check(enc);
-            check(comments);
-        }
-        return invokePPI(enc, comments, __functionAddress);
+        return $.encoder_chain_current(enc, comments);
     }
 
     // --- [ ope_encoder_continue_new_file ] ---
-
-    /** {@code int ope_encoder_continue_new_file(OggOpusEnc * enc, char const * path, OggOpusComments * comments)} */
-    public static int nope_encoder_continue_new_file(long enc, long path, long comments) {
-        long __functionAddress = Functions.encoder_continue_new_file;
-        if (CHECKS) {
-            check(enc);
-            check(comments);
-        }
-        return invokePPPI(enc, path, comments, __functionAddress);
-    }
 
     /** {@code int ope_encoder_continue_new_file(OggOpusEnc * enc, char const * path, OggOpusComments * comments)} */
     public static int ope_encoder_continue_new_file(@NativeType("OggOpusEnc *") long enc, @NativeType("char const *") ByteBuffer path, @NativeType("OggOpusComments *") long comments) {
         if (CHECKS) {
             checkNT1(path);
         }
-        return nope_encoder_continue_new_file(enc, memAddress(path), comments);
+        return $.encoder_continue_new_file(enc, memAddress(path), comments);
     }
 
     /** {@code int ope_encoder_continue_new_file(OggOpusEnc * enc, char const * path, OggOpusComments * comments)} */
     public static int ope_encoder_continue_new_file(@NativeType("OggOpusEnc *") long enc, @NativeType("char const *") CharSequence path, @NativeType("OggOpusComments *") long comments) {
-        MemoryStack stack = stackGet(); int stackPointer = stack.getPointer();
+        var stack = stackGet();
+        var stackPointer = stack.getPointer();
         try {
             stack.nUTF8(path, true);
-            long pathEncoded = stack.getPointerAddress();
-            return nope_encoder_continue_new_file(enc, pathEncoded, comments);
+            var pathEncoded = stack.getPointerAddress();
+            return $.encoder_continue_new_file(enc, pathEncoded, comments);
         } finally {
             stack.setPointer(stackPointer);
         }
@@ -471,64 +352,57 @@ public class OpusEnc {
 
     /** {@code int ope_encoder_continue_new_callbacks(OggOpusEnc * enc, void * user_data, OggOpusComments * comments)} */
     public static int ope_encoder_continue_new_callbacks(@NativeType("OggOpusEnc *") long enc, @NativeType("void *") long user_data, @NativeType("OggOpusComments *") long comments) {
-        long __functionAddress = Functions.encoder_continue_new_callbacks;
-        if (CHECKS) {
-            check(enc);
-            check(user_data);
-            check(comments);
-        }
-        return invokePPPI(enc, user_data, comments, __functionAddress);
+        return $.encoder_continue_new_callbacks(enc, user_data, comments);
     }
 
     // --- [ ope_encoder_flush_header ] ---
 
     /** {@code int ope_encoder_flush_header(OggOpusEnc * enc)} */
     public static int ope_encoder_flush_header(@NativeType("OggOpusEnc *") long enc) {
-        long __functionAddress = Functions.encoder_flush_header;
-        if (CHECKS) {
-            check(enc);
-        }
-        return invokePI(enc, __functionAddress);
+        return $.encoder_flush_header(enc);
     }
 
     // --- [ ope_encoder_ctl ] ---
 
-    /** {@code int ope_encoder_ctl(OggOpusEnc * enc)} */
-    private static int ope_encoder_ctl(@NativeType("OggOpusEnc *") long enc) {
-        long __functionAddress = Functions.encoder_ctl;
-        if (CHECKS) {
-            check(enc);
-        }
-        return invokePI(enc, __functionAddress);
+    /** {@code int ope_encoder_ctl(OggOpusEnc * enc, int request)} */
+    public static int ope_encoder_ctl(@NativeType("OggOpusEnc *") long enc, int request) {
+        return ENCODER_CTL.ctl(enc, request);
+    }
+
+    // --- [ ope_encoder_ctl ] ---
+
+    /** {@code int ope_encoder_ctl(OggOpusEnc * enc, int request, int value)} */
+    private static int ope_encoder_ctl(@NativeType("OggOpusEnc *") long enc, int request, int value) {
+        return ENCODER_CTL.ctl(enc, request, value);
+    }
+
+    // --- [ ope_encoder_ctl ] ---
+
+    /** {@code int ope_encoder_ctl(OggOpusEnc * enc, int request, void * address)} */
+    private static int ope_encoder_ctl(@NativeType("OggOpusEnc *") long enc, int request, @NativeType("void *") long address) {
+        return ENCODER_CTL.ctl(enc, request, address);
+    }
+
+    // --- [ ope_encoder_ctl ] ---
+
+    /** {@code int ope_encoder_ctl(OggOpusEnc * enc, int request, void * address, int value)} */
+    private static int ope_encoder_ctl(@NativeType("OggOpusEnc *") long enc, int request, @NativeType("void *") long address, int value) {
+        return ENCODER_CTL.ctl(enc, request, address, value);
     }
 
     // --- [ ope_strerror ] ---
 
     /** {@code char const * ope_strerror(int error)} */
-    public static long nope_strerror(int error) {
-        long __functionAddress = Functions.strerror;
-        return invokeP(error, __functionAddress);
-    }
-
-    /** {@code char const * ope_strerror(int error)} */
-    @NativeType("char const *")
-    public static @Nullable String ope_strerror(int error) {
-        long __result = nope_strerror(error);
+    public static @Nullable @NativeType("char const *") String ope_strerror(int error) {
+        var __result = $.strerror(error);
         return memUTF8Safe(__result);
     }
 
     // --- [ ope_get_version_string ] ---
 
     /** {@code char const * ope_get_version_string(void)} */
-    public static long nope_get_version_string() {
-        long __functionAddress = Functions.get_version_string;
-        return invokeP(__functionAddress);
-    }
-
-    /** {@code char const * ope_get_version_string(void)} */
-    @NativeType("char const *")
-    public static @Nullable String ope_get_version_string() {
-        long __result = nope_get_version_string();
+    public static @Nullable @NativeType("char const *") String ope_get_version_string() {
+        var __result = $.get_version_string();
         return memUTF8Safe(__result);
     }
 
@@ -536,16 +410,11 @@ public class OpusEnc {
 
     /** {@code int ope_get_abi_version(void)} */
     public static int ope_get_abi_version() {
-        long __functionAddress = Functions.get_abi_version;
-        return invokeI(__functionAddress);
-    }
-
-    public static int ope_encoder_ctl(@NativeType("OggOpusEnc *") long enc, int request) {
-        return new CTLRequestV(request).apply(enc, Functions.encoder_ctl);
+        return $.get_abi_version();
     }
 
     public static int ope_encoder_ctl(@NativeType("OggOpusEnc *") long enc, CTLRequest request) {
-        return request.apply(enc, Functions.encoder_ctl);
+        return request.invoke(ENCODER_CTL, enc);
     }
 
     public static CTLRequest OPE_SET_DECISION_DELAY_REQUEST(int value) { return new CTLRequestI(OPE_SET_DECISION_DELAY_REQUEST, value); }
@@ -560,7 +429,7 @@ public class OpusEnc {
     public static CTLRequest OPE_SET_SERIALNO_REQUEST(int value) { return new CTLRequestI(OPE_SET_SERIALNO_REQUEST, value); }
     public static CTLRequest OPE_GET_SERIALNO_REQUEST(IntBuffer __result) { return new CTLRequestP(OPE_GET_SERIALNO_REQUEST, memAddress(__result)); }
 
-    public static CTLRequest OPE_SET_PACKET_CALLBACK_REQUEST(OPEPacketFuncI value) { return new CTLRequestP(OPE_SET_PACKET_CALLBACK_REQUEST, value.address()); }
+    public static CTLRequest OPE_SET_PACKET_CALLBACK_REQUEST(OPEPacketFunc value) { return new CTLRequestP(OPE_SET_PACKET_CALLBACK_REQUEST, value.address()); }
 
     public static CTLRequest OPE_SET_HEADER_GAIN_REQUEST(int value) { return new CTLRequestI(OPE_SET_HEADER_GAIN_REQUEST, value); }
     public static CTLRequest OPE_GET_HEADER_GAIN_REQUEST(IntBuffer __result) { return new CTLRequestP(OPE_GET_HEADER_GAIN_REQUEST, memAddress(__result)); }

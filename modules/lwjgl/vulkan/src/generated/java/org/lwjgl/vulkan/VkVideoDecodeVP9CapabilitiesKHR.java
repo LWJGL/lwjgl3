@@ -13,9 +13,6 @@ import org.lwjgl.*;
 import org.lwjgl.system.*;
 
 import static org.lwjgl.system.MemoryUtil.*;
-import static org.lwjgl.system.MemoryStack.*;
-
-import org.lwjgl.vulkan.video.*;
 
 /**
  * <pre>{@code
@@ -40,7 +37,7 @@ public class VkVideoDecodeVP9CapabilitiesKHR extends Struct<VkVideoDecodeVP9Capa
         MAXLEVEL;
 
     static {
-        Layout layout = __struct(
+        var layout = __struct(
             __member(4),
             __member(POINTER_SIZE),
             __member(4)
@@ -70,21 +67,19 @@ public class VkVideoDecodeVP9CapabilitiesKHR extends Struct<VkVideoDecodeVP9Capa
      * <p>The created instance holds a strong reference to the container object.</p>
      */
     public VkVideoDecodeVP9CapabilitiesKHR(ByteBuffer container) {
-        super(memAddress(container), __checkContainer(container, SIZEOF));
+        __checkContainer(container, SIZEOF);
+        super(memAddress(container), container);
     }
 
     @Override
     public int sizeof() { return SIZEOF; }
 
     /** @return the value of the {@code sType} field. */
-    @NativeType("VkStructureType")
-    public int sType() { return nsType(address()); }
+    public @NativeType("VkStructureType") int sType() { return nsType(address()); }
     /** @return the value of the {@code pNext} field. */
-    @NativeType("void *")
-    public long pNext() { return npNext(address()); }
+    public @NativeType("void *") long pNext() { return npNext(address()); }
     /** @return the value of the {@code maxLevel} field. */
-    @NativeType("StdVideoVP9Level")
-    public int maxLevel() { return nmaxLevel(address()); }
+    public @NativeType("StdVideoVP9Level") int maxLevel() { return nmaxLevel(address()); }
 
     /** Sets the specified value to the {@code sType} field. */
     public VkVideoDecodeVP9CapabilitiesKHR sType(@NativeType("VkStructureType") int value) { nsType(address(), value); return this; }
@@ -100,7 +95,6 @@ public class VkVideoDecodeVP9CapabilitiesKHR extends Struct<VkVideoDecodeVP9Capa
     ) {
         sType(sType);
         pNext(pNext);
-
         return this;
     }
 
@@ -130,7 +124,7 @@ public class VkVideoDecodeVP9CapabilitiesKHR extends Struct<VkVideoDecodeVP9Capa
 
     /** Returns a new {@code VkVideoDecodeVP9CapabilitiesKHR} instance allocated with {@link BufferUtils}. */
     public static VkVideoDecodeVP9CapabilitiesKHR create() {
-        ByteBuffer container = BufferUtils.createByteBuffer(SIZEOF);
+        var container = BufferUtils.createByteBuffer(SIZEOF);
         return new VkVideoDecodeVP9CapabilitiesKHR(memAddress(container), container);
     }
 
@@ -168,7 +162,7 @@ public class VkVideoDecodeVP9CapabilitiesKHR extends Struct<VkVideoDecodeVP9Capa
      * @param capacity the buffer capacity
      */
     public static VkVideoDecodeVP9CapabilitiesKHR.Buffer create(int capacity) {
-        ByteBuffer container = __create(capacity, SIZEOF);
+        var container = __create(capacity, SIZEOF);
         return new Buffer(memAddress(container), container, -1, 0, capacity, capacity);
     }
 
@@ -227,11 +221,11 @@ public class VkVideoDecodeVP9CapabilitiesKHR extends Struct<VkVideoDecodeVP9Capa
 
     // -----------------------------------
 
-    /** Unsafe version of {@link #sType}. */
+    /** Unsafe version of {@link #sType() sType}. */
     public static int nsType(long struct) { return memGetInt(struct + VkVideoDecodeVP9CapabilitiesKHR.STYPE); }
-    /** Unsafe version of {@link #pNext}. */
+    /** Unsafe version of {@link #pNext() pNext}. */
     public static long npNext(long struct) { return memGetAddress(struct + VkVideoDecodeVP9CapabilitiesKHR.PNEXT); }
-    /** Unsafe version of {@link #maxLevel}. */
+    /** Unsafe version of {@link #maxLevel() maxLevel}. */
     public static int nmaxLevel(long struct) { return memGetInt(struct + VkVideoDecodeVP9CapabilitiesKHR.MAXLEVEL); }
 
     /** Unsafe version of {@link #sType(int) sType}. */
@@ -283,14 +277,11 @@ public class VkVideoDecodeVP9CapabilitiesKHR extends Struct<VkVideoDecodeVP9Capa
         }
 
         /** @return the value of the {@code sType} field. */
-        @NativeType("VkStructureType")
-        public int sType() { return VkVideoDecodeVP9CapabilitiesKHR.nsType(address()); }
+        public @NativeType("VkStructureType") int sType() { return VkVideoDecodeVP9CapabilitiesKHR.nsType(address()); }
         /** @return the value of the {@code pNext} field. */
-        @NativeType("void *")
-        public long pNext() { return VkVideoDecodeVP9CapabilitiesKHR.npNext(address()); }
+        public @NativeType("void *") long pNext() { return VkVideoDecodeVP9CapabilitiesKHR.npNext(address()); }
         /** @return the value of the {@code maxLevel} field. */
-        @NativeType("StdVideoVP9Level")
-        public int maxLevel() { return VkVideoDecodeVP9CapabilitiesKHR.nmaxLevel(address()); }
+        public @NativeType("StdVideoVP9Level") int maxLevel() { return VkVideoDecodeVP9CapabilitiesKHR.nmaxLevel(address()); }
 
         /** Sets the specified value to the {@code sType} field. */
         public VkVideoDecodeVP9CapabilitiesKHR.Buffer sType(@NativeType("VkStructureType") int value) { VkVideoDecodeVP9CapabilitiesKHR.nsType(address(), value); return this; }

@@ -13,8 +13,6 @@ import org.lwjgl.system.*;
 
 import static org.lwjgl.system.MemoryUtil.*;
 
-import static org.lwjgl.nuklear.Nuklear.*;
-
 /**
  * <pre><code>
  * struct nk_popup_state {
@@ -56,7 +54,7 @@ public class NkPopupState extends Struct<NkPopupState> {
         NkPopupBuffer.createSafe(NULL);
         NkRect.createSafe(NULL);
 
-        Layout layout = __struct(
+        var layout = __struct(
             __member(POINTER_SIZE),
             __member(4),
             __member(NkPopupBuffer.SIZEOF, NkPopupBuffer.ALIGNOF),
@@ -100,42 +98,33 @@ public class NkPopupState extends Struct<NkPopupState> {
      * <p>The created instance holds a strong reference to the container object.</p>
      */
     public NkPopupState(ByteBuffer container) {
-        super(memAddress(container), __checkContainer(container, SIZEOF));
+        __checkContainer(container, SIZEOF);
+        super(memAddress(container), container);
     }
 
     @Override
     public int sizeof() { return SIZEOF; }
 
     /** @return a {@link NkWindow} view of the struct pointed to by the {@code win} field. */
-    @NativeType("struct nk_window *")
-    public NkWindow win() { return nwin(address()); }
+    public @NativeType("struct nk_window *") NkWindow win() { return nwin(address()); }
     /** @return the value of the {@code type} field. */
-    @NativeType("enum nk_panel_type")
-    public int type() { return ntype(address()); }
+    public @NativeType("enum nk_panel_type") int type() { return ntype(address()); }
     /** @return a {@link NkPopupBuffer} view of the {@code buf} field. */
-    @NativeType("struct nk_popup_buffer")
-    public NkPopupBuffer buf() { return nbuf(address()); }
+    public @NativeType("struct nk_popup_buffer") NkPopupBuffer buf() { return nbuf(address()); }
     /** @return the value of the {@code name} field. */
-    @NativeType("nk_hash")
-    public int name() { return nname(address()); }
+    public @NativeType("nk_hash") int name() { return nname(address()); }
     /** @return the value of the {@code active} field. */
-    @NativeType("nk_bool")
-    public boolean active() { return nactive(address()); }
+    public @NativeType("nk_bool") boolean active() { return nactive(address()); }
     /** @return the value of the {@code combo_count} field. */
-    @NativeType("unsigned")
-    public int combo_count() { return ncombo_count(address()); }
+    public @NativeType("unsigned") int combo_count() { return ncombo_count(address()); }
     /** @return the value of the {@code con_count} field. */
-    @NativeType("unsigned")
-    public int con_count() { return ncon_count(address()); }
+    public @NativeType("unsigned") int con_count() { return ncon_count(address()); }
     /** @return the value of the {@code con_old} field. */
-    @NativeType("unsigned")
-    public int con_old() { return ncon_old(address()); }
+    public @NativeType("unsigned") int con_old() { return ncon_old(address()); }
     /** @return the value of the {@code active_con} field. */
-    @NativeType("unsigned")
-    public int active_con() { return nactive_con(address()); }
+    public @NativeType("unsigned") int active_con() { return nactive_con(address()); }
     /** @return a {@link NkRect} view of the {@code header} field. */
-    @NativeType("struct nk_rect")
-    public NkRect header() { return nheader(address()); }
+    public @NativeType("struct nk_rect") NkRect header() { return nheader(address()); }
 
     // -----------------------------------
 
@@ -166,25 +155,25 @@ public class NkPopupState extends Struct<NkPopupState> {
 
     // -----------------------------------
 
-    /** Unsafe version of {@link #win}. */
+    /** Unsafe version of {@link #win() win}. */
     public static NkWindow nwin(long struct) { return NkWindow.create(memGetAddress(struct + NkPopupState.WIN)); }
-    /** Unsafe version of {@link #type}. */
+    /** Unsafe version of {@link #type() type}. */
     public static int ntype(long struct) { return memGetInt(struct + NkPopupState.TYPE); }
-    /** Unsafe version of {@link #buf}. */
+    /** Unsafe version of {@link #buf() buf}. */
     public static NkPopupBuffer nbuf(long struct) { return NkPopupBuffer.create(struct + NkPopupState.BUF); }
-    /** Unsafe version of {@link #name}. */
+    /** Unsafe version of {@link #name() name}. */
     public static int nname(long struct) { return memGetInt(struct + NkPopupState.NAME); }
-    /** Unsafe version of {@link #active}. */
+    /** Unsafe version of {@link #active() active}. */
     public static boolean nactive(long struct) { return memGetByte(struct + NkPopupState.ACTIVE) != 0; }
-    /** Unsafe version of {@link #combo_count}. */
+    /** Unsafe version of {@link #combo_count() combo_count}. */
     public static int ncombo_count(long struct) { return memGetInt(struct + NkPopupState.COMBO_COUNT); }
-    /** Unsafe version of {@link #con_count}. */
+    /** Unsafe version of {@link #con_count() con_count}. */
     public static int ncon_count(long struct) { return memGetInt(struct + NkPopupState.CON_COUNT); }
-    /** Unsafe version of {@link #con_old}. */
+    /** Unsafe version of {@link #con_old() con_old}. */
     public static int ncon_old(long struct) { return memGetInt(struct + NkPopupState.CON_OLD); }
-    /** Unsafe version of {@link #active_con}. */
+    /** Unsafe version of {@link #active_con() active_con}. */
     public static int nactive_con(long struct) { return memGetInt(struct + NkPopupState.ACTIVE_CON); }
-    /** Unsafe version of {@link #header}. */
+    /** Unsafe version of {@link #header() header}. */
     public static NkRect nheader(long struct) { return NkRect.create(struct + NkPopupState.HEADER); }
 
     // -----------------------------------
@@ -231,35 +220,25 @@ public class NkPopupState extends Struct<NkPopupState> {
         }
 
         /** @return a {@link NkWindow} view of the struct pointed to by the {@code win} field. */
-        @NativeType("struct nk_window *")
-        public NkWindow win() { return NkPopupState.nwin(address()); }
+        public @NativeType("struct nk_window *") NkWindow win() { return NkPopupState.nwin(address()); }
         /** @return the value of the {@code type} field. */
-        @NativeType("enum nk_panel_type")
-        public int type() { return NkPopupState.ntype(address()); }
+        public @NativeType("enum nk_panel_type") int type() { return NkPopupState.ntype(address()); }
         /** @return a {@link NkPopupBuffer} view of the {@code buf} field. */
-        @NativeType("struct nk_popup_buffer")
-        public NkPopupBuffer buf() { return NkPopupState.nbuf(address()); }
+        public @NativeType("struct nk_popup_buffer") NkPopupBuffer buf() { return NkPopupState.nbuf(address()); }
         /** @return the value of the {@code name} field. */
-        @NativeType("nk_hash")
-        public int name() { return NkPopupState.nname(address()); }
+        public @NativeType("nk_hash") int name() { return NkPopupState.nname(address()); }
         /** @return the value of the {@code active} field. */
-        @NativeType("nk_bool")
-        public boolean active() { return NkPopupState.nactive(address()); }
+        public @NativeType("nk_bool") boolean active() { return NkPopupState.nactive(address()); }
         /** @return the value of the {@code combo_count} field. */
-        @NativeType("unsigned")
-        public int combo_count() { return NkPopupState.ncombo_count(address()); }
+        public @NativeType("unsigned") int combo_count() { return NkPopupState.ncombo_count(address()); }
         /** @return the value of the {@code con_count} field. */
-        @NativeType("unsigned")
-        public int con_count() { return NkPopupState.ncon_count(address()); }
+        public @NativeType("unsigned") int con_count() { return NkPopupState.ncon_count(address()); }
         /** @return the value of the {@code con_old} field. */
-        @NativeType("unsigned")
-        public int con_old() { return NkPopupState.ncon_old(address()); }
+        public @NativeType("unsigned") int con_old() { return NkPopupState.ncon_old(address()); }
         /** @return the value of the {@code active_con} field. */
-        @NativeType("unsigned")
-        public int active_con() { return NkPopupState.nactive_con(address()); }
+        public @NativeType("unsigned") int active_con() { return NkPopupState.nactive_con(address()); }
         /** @return a {@link NkRect} view of the {@code header} field. */
-        @NativeType("struct nk_rect")
-        public NkRect header() { return NkPopupState.nheader(address()); }
+        public @NativeType("struct nk_rect") NkRect header() { return NkPopupState.nheader(address()); }
 
     }
 

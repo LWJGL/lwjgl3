@@ -13,7 +13,6 @@ import org.lwjgl.*;
 import org.lwjgl.system.*;
 
 import static org.lwjgl.system.MemoryUtil.*;
-import static org.lwjgl.system.MemoryStack.*;
 
 /**
  * <pre>{@code
@@ -44,7 +43,7 @@ public class XrViewConfigurationDepthRangeEXT extends Struct<XrViewConfiguration
         MAXFARZ;
 
     static {
-        Layout layout = __struct(
+        var layout = __struct(
             __member(4),
             __member(POINTER_SIZE),
             __member(4),
@@ -80,18 +79,17 @@ public class XrViewConfigurationDepthRangeEXT extends Struct<XrViewConfiguration
      * <p>The created instance holds a strong reference to the container object.</p>
      */
     public XrViewConfigurationDepthRangeEXT(ByteBuffer container) {
-        super(memAddress(container), __checkContainer(container, SIZEOF));
+        __checkContainer(container, SIZEOF);
+        super(memAddress(container), container);
     }
 
     @Override
     public int sizeof() { return SIZEOF; }
 
     /** @return the value of the {@code type} field. */
-    @NativeType("XrStructureType")
-    public int type() { return ntype(address()); }
+    public @NativeType("XrStructureType") int type() { return ntype(address()); }
     /** @return the value of the {@code next} field. */
-    @NativeType("void *")
-    public long next() { return nnext(address()); }
+    public @NativeType("void *") long next() { return nnext(address()); }
     /** @return the value of the {@code recommendedNearZ} field. */
     public float recommendedNearZ() { return nrecommendedNearZ(address()); }
     /** @return the value of the {@code minNearZ} field. */
@@ -131,7 +129,6 @@ public class XrViewConfigurationDepthRangeEXT extends Struct<XrViewConfiguration
         minNearZ(minNearZ);
         recommendedFarZ(recommendedFarZ);
         maxFarZ(maxFarZ);
-
         return this;
     }
 
@@ -161,7 +158,7 @@ public class XrViewConfigurationDepthRangeEXT extends Struct<XrViewConfiguration
 
     /** Returns a new {@code XrViewConfigurationDepthRangeEXT} instance allocated with {@link BufferUtils}. */
     public static XrViewConfigurationDepthRangeEXT create() {
-        ByteBuffer container = BufferUtils.createByteBuffer(SIZEOF);
+        var container = BufferUtils.createByteBuffer(SIZEOF);
         return new XrViewConfigurationDepthRangeEXT(memAddress(container), container);
     }
 
@@ -199,7 +196,7 @@ public class XrViewConfigurationDepthRangeEXT extends Struct<XrViewConfiguration
      * @param capacity the buffer capacity
      */
     public static XrViewConfigurationDepthRangeEXT.Buffer create(int capacity) {
-        ByteBuffer container = __create(capacity, SIZEOF);
+        var container = __create(capacity, SIZEOF);
         return new Buffer(memAddress(container), container, -1, 0, capacity, capacity);
     }
 
@@ -258,17 +255,17 @@ public class XrViewConfigurationDepthRangeEXT extends Struct<XrViewConfiguration
 
     // -----------------------------------
 
-    /** Unsafe version of {@link #type}. */
+    /** Unsafe version of {@link #type() type}. */
     public static int ntype(long struct) { return memGetInt(struct + XrViewConfigurationDepthRangeEXT.TYPE); }
-    /** Unsafe version of {@link #next}. */
+    /** Unsafe version of {@link #next() next}. */
     public static long nnext(long struct) { return memGetAddress(struct + XrViewConfigurationDepthRangeEXT.NEXT); }
-    /** Unsafe version of {@link #recommendedNearZ}. */
+    /** Unsafe version of {@link #recommendedNearZ() recommendedNearZ}. */
     public static float nrecommendedNearZ(long struct) { return memGetFloat(struct + XrViewConfigurationDepthRangeEXT.RECOMMENDEDNEARZ); }
-    /** Unsafe version of {@link #minNearZ}. */
+    /** Unsafe version of {@link #minNearZ() minNearZ}. */
     public static float nminNearZ(long struct) { return memGetFloat(struct + XrViewConfigurationDepthRangeEXT.MINNEARZ); }
-    /** Unsafe version of {@link #recommendedFarZ}. */
+    /** Unsafe version of {@link #recommendedFarZ() recommendedFarZ}. */
     public static float nrecommendedFarZ(long struct) { return memGetFloat(struct + XrViewConfigurationDepthRangeEXT.RECOMMENDEDFARZ); }
-    /** Unsafe version of {@link #maxFarZ}. */
+    /** Unsafe version of {@link #maxFarZ() maxFarZ}. */
     public static float nmaxFarZ(long struct) { return memGetFloat(struct + XrViewConfigurationDepthRangeEXT.MAXFARZ); }
 
     /** Unsafe version of {@link #type(int) type}. */
@@ -328,11 +325,9 @@ public class XrViewConfigurationDepthRangeEXT extends Struct<XrViewConfiguration
         }
 
         /** @return the value of the {@code type} field. */
-        @NativeType("XrStructureType")
-        public int type() { return XrViewConfigurationDepthRangeEXT.ntype(address()); }
+        public @NativeType("XrStructureType") int type() { return XrViewConfigurationDepthRangeEXT.ntype(address()); }
         /** @return the value of the {@code next} field. */
-        @NativeType("void *")
-        public long next() { return XrViewConfigurationDepthRangeEXT.nnext(address()); }
+        public @NativeType("void *") long next() { return XrViewConfigurationDepthRangeEXT.nnext(address()); }
         /** @return the value of the {@code recommendedNearZ} field. */
         public float recommendedNearZ() { return XrViewConfigurationDepthRangeEXT.nrecommendedNearZ(address()); }
         /** @return the value of the {@code minNearZ} field. */

@@ -13,7 +13,6 @@ import org.lwjgl.*;
 import org.lwjgl.system.*;
 
 import static org.lwjgl.system.MemoryUtil.*;
-import static org.lwjgl.system.MemoryStack.*;
 
 /**
  * <pre>{@code
@@ -50,7 +49,7 @@ public class rpmalloc_global_statistics_t extends Struct<rpmalloc_global_statist
         HEAP_COUNT;
 
     static {
-        Layout layout = __struct(
+        var layout = __struct(
             __member(POINTER_SIZE),
             __member(POINTER_SIZE),
             __member(POINTER_SIZE),
@@ -92,39 +91,31 @@ public class rpmalloc_global_statistics_t extends Struct<rpmalloc_global_statist
      * <p>The created instance holds a strong reference to the container object.</p>
      */
     public rpmalloc_global_statistics_t(ByteBuffer container) {
-        super(memAddress(container), __checkContainer(container, SIZEOF));
+        __checkContainer(container, SIZEOF);
+        super(memAddress(container), container);
     }
 
     @Override
     public int sizeof() { return SIZEOF; }
 
     /** @return the value of the {@code mapped} field. */
-    @NativeType("size_t")
-    public long mapped() { return nmapped(address()); }
+    public @NativeType("size_t") long mapped() { return nmapped(address()); }
     /** @return the value of the {@code mapped_peak} field. */
-    @NativeType("size_t")
-    public long mapped_peak() { return nmapped_peak(address()); }
+    public @NativeType("size_t") long mapped_peak() { return nmapped_peak(address()); }
     /** @return the value of the {@code committed} field. */
-    @NativeType("size_t")
-    public long committed() { return ncommitted(address()); }
+    public @NativeType("size_t") long committed() { return ncommitted(address()); }
     /** @return the value of the {@code decommitted} field. */
-    @NativeType("size_t")
-    public long decommitted() { return ndecommitted(address()); }
+    public @NativeType("size_t") long decommitted() { return ndecommitted(address()); }
     /** @return the value of the {@code active} field. */
-    @NativeType("size_t")
-    public long active() { return nactive(address()); }
+    public @NativeType("size_t") long active() { return nactive(address()); }
     /** @return the value of the {@code active_peak} field. */
-    @NativeType("size_t")
-    public long active_peak() { return nactive_peak(address()); }
+    public @NativeType("size_t") long active_peak() { return nactive_peak(address()); }
     /** @return the value of the {@code huge_alloc} field. */
-    @NativeType("size_t")
-    public long huge_alloc() { return nhuge_alloc(address()); }
+    public @NativeType("size_t") long huge_alloc() { return nhuge_alloc(address()); }
     /** @return the value of the {@code huge_alloc_peak} field. */
-    @NativeType("size_t")
-    public long huge_alloc_peak() { return nhuge_alloc_peak(address()); }
+    public @NativeType("size_t") long huge_alloc_peak() { return nhuge_alloc_peak(address()); }
     /** @return the value of the {@code heap_count} field. */
-    @NativeType("size_t")
-    public long heap_count() { return nheap_count(address()); }
+    public @NativeType("size_t") long heap_count() { return nheap_count(address()); }
 
     // -----------------------------------
 
@@ -140,7 +131,7 @@ public class rpmalloc_global_statistics_t extends Struct<rpmalloc_global_statist
 
     /** Returns a new {@code rpmalloc_global_statistics_t} instance allocated with {@link BufferUtils}. */
     public static rpmalloc_global_statistics_t create() {
-        ByteBuffer container = BufferUtils.createByteBuffer(SIZEOF);
+        var container = BufferUtils.createByteBuffer(SIZEOF);
         return new rpmalloc_global_statistics_t(memAddress(container), container);
     }
 
@@ -178,7 +169,7 @@ public class rpmalloc_global_statistics_t extends Struct<rpmalloc_global_statist
      * @param capacity the buffer capacity
      */
     public static rpmalloc_global_statistics_t.Buffer create(int capacity) {
-        ByteBuffer container = __create(capacity, SIZEOF);
+        var container = __create(capacity, SIZEOF);
         return new Buffer(memAddress(container), container, -1, 0, capacity, capacity);
     }
 
@@ -237,23 +228,23 @@ public class rpmalloc_global_statistics_t extends Struct<rpmalloc_global_statist
 
     // -----------------------------------
 
-    /** Unsafe version of {@link #mapped}. */
+    /** Unsafe version of {@link #mapped() mapped}. */
     public static long nmapped(long struct) { return memGetAddress(struct + rpmalloc_global_statistics_t.MAPPED); }
-    /** Unsafe version of {@link #mapped_peak}. */
+    /** Unsafe version of {@link #mapped_peak() mapped_peak}. */
     public static long nmapped_peak(long struct) { return memGetAddress(struct + rpmalloc_global_statistics_t.MAPPED_PEAK); }
-    /** Unsafe version of {@link #committed}. */
+    /** Unsafe version of {@link #committed() committed}. */
     public static long ncommitted(long struct) { return memGetAddress(struct + rpmalloc_global_statistics_t.COMMITTED); }
-    /** Unsafe version of {@link #decommitted}. */
+    /** Unsafe version of {@link #decommitted() decommitted}. */
     public static long ndecommitted(long struct) { return memGetAddress(struct + rpmalloc_global_statistics_t.DECOMMITTED); }
-    /** Unsafe version of {@link #active}. */
+    /** Unsafe version of {@link #active() active}. */
     public static long nactive(long struct) { return memGetAddress(struct + rpmalloc_global_statistics_t.ACTIVE); }
-    /** Unsafe version of {@link #active_peak}. */
+    /** Unsafe version of {@link #active_peak() active_peak}. */
     public static long nactive_peak(long struct) { return memGetAddress(struct + rpmalloc_global_statistics_t.ACTIVE_PEAK); }
-    /** Unsafe version of {@link #huge_alloc}. */
+    /** Unsafe version of {@link #huge_alloc() huge_alloc}. */
     public static long nhuge_alloc(long struct) { return memGetAddress(struct + rpmalloc_global_statistics_t.HUGE_ALLOC); }
-    /** Unsafe version of {@link #huge_alloc_peak}. */
+    /** Unsafe version of {@link #huge_alloc_peak() huge_alloc_peak}. */
     public static long nhuge_alloc_peak(long struct) { return memGetAddress(struct + rpmalloc_global_statistics_t.HUGE_ALLOC_PEAK); }
-    /** Unsafe version of {@link #heap_count}. */
+    /** Unsafe version of {@link #heap_count() heap_count}. */
     public static long nheap_count(long struct) { return memGetAddress(struct + rpmalloc_global_statistics_t.HEAP_COUNT); }
 
     // -----------------------------------
@@ -300,32 +291,23 @@ public class rpmalloc_global_statistics_t extends Struct<rpmalloc_global_statist
         }
 
         /** @return the value of the {@code mapped} field. */
-        @NativeType("size_t")
-        public long mapped() { return rpmalloc_global_statistics_t.nmapped(address()); }
+        public @NativeType("size_t") long mapped() { return rpmalloc_global_statistics_t.nmapped(address()); }
         /** @return the value of the {@code mapped_peak} field. */
-        @NativeType("size_t")
-        public long mapped_peak() { return rpmalloc_global_statistics_t.nmapped_peak(address()); }
+        public @NativeType("size_t") long mapped_peak() { return rpmalloc_global_statistics_t.nmapped_peak(address()); }
         /** @return the value of the {@code committed} field. */
-        @NativeType("size_t")
-        public long committed() { return rpmalloc_global_statistics_t.ncommitted(address()); }
+        public @NativeType("size_t") long committed() { return rpmalloc_global_statistics_t.ncommitted(address()); }
         /** @return the value of the {@code decommitted} field. */
-        @NativeType("size_t")
-        public long decommitted() { return rpmalloc_global_statistics_t.ndecommitted(address()); }
+        public @NativeType("size_t") long decommitted() { return rpmalloc_global_statistics_t.ndecommitted(address()); }
         /** @return the value of the {@code active} field. */
-        @NativeType("size_t")
-        public long active() { return rpmalloc_global_statistics_t.nactive(address()); }
+        public @NativeType("size_t") long active() { return rpmalloc_global_statistics_t.nactive(address()); }
         /** @return the value of the {@code active_peak} field. */
-        @NativeType("size_t")
-        public long active_peak() { return rpmalloc_global_statistics_t.nactive_peak(address()); }
+        public @NativeType("size_t") long active_peak() { return rpmalloc_global_statistics_t.nactive_peak(address()); }
         /** @return the value of the {@code huge_alloc} field. */
-        @NativeType("size_t")
-        public long huge_alloc() { return rpmalloc_global_statistics_t.nhuge_alloc(address()); }
+        public @NativeType("size_t") long huge_alloc() { return rpmalloc_global_statistics_t.nhuge_alloc(address()); }
         /** @return the value of the {@code huge_alloc_peak} field. */
-        @NativeType("size_t")
-        public long huge_alloc_peak() { return rpmalloc_global_statistics_t.nhuge_alloc_peak(address()); }
+        public @NativeType("size_t") long huge_alloc_peak() { return rpmalloc_global_statistics_t.nhuge_alloc_peak(address()); }
         /** @return the value of the {@code heap_count} field. */
-        @NativeType("size_t")
-        public long heap_count() { return rpmalloc_global_statistics_t.nheap_count(address()); }
+        public @NativeType("size_t") long heap_count() { return rpmalloc_global_statistics_t.nheap_count(address()); }
 
     }
 

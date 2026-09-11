@@ -14,8 +14,6 @@ import org.lwjgl.system.*;
 
 import static org.lwjgl.system.Checks.*;
 import static org.lwjgl.system.MemoryUtil.*;
-import static org.lwjgl.system.MemoryStack.*;
-
 import static org.lwjgl.vulkan.video.STDVulkanVideoCodecAV1.*;
 
 /**
@@ -51,7 +49,7 @@ public class StdVideoAV1LoopFilter extends Struct<StdVideoAV1LoopFilter> impleme
     static {
         StdVideoAV1LoopFilterFlags.createSafe(NULL);
 
-        Layout layout = __struct(
+        var layout = __struct(
             __member(StdVideoAV1LoopFilterFlags.SIZEOF, StdVideoAV1LoopFilterFlags.ALIGNOF),
             __array(1, STD_VIDEO_AV1_MAX_LOOP_FILTER_STRENGTHS),
             __member(1),
@@ -89,7 +87,8 @@ public class StdVideoAV1LoopFilter extends Struct<StdVideoAV1LoopFilter> impleme
      * <p>The created instance holds a strong reference to the container object.</p>
      */
     public StdVideoAV1LoopFilter(ByteBuffer container) {
-        super(memAddress(container), __checkContainer(container, SIZEOF));
+        __checkContainer(container, SIZEOF);
+        super(memAddress(container), container);
     }
 
     @Override
@@ -98,32 +97,23 @@ public class StdVideoAV1LoopFilter extends Struct<StdVideoAV1LoopFilter> impleme
     /** @return a {@link StdVideoAV1LoopFilterFlags} view of the {@code flags} field. */
     public StdVideoAV1LoopFilterFlags flags() { return nflags(address()); }
     /** @return a {@link ByteBuffer} view of the {@code loop_filter_level} field. */
-    @NativeType("uint8_t[STD_VIDEO_AV1_MAX_LOOP_FILTER_STRENGTHS]")
-    public ByteBuffer loop_filter_level() { return nloop_filter_level(address()); }
+    public @NativeType("uint8_t[STD_VIDEO_AV1_MAX_LOOP_FILTER_STRENGTHS]") ByteBuffer loop_filter_level() { return nloop_filter_level(address()); }
     /** @return the value at the specified index of the {@code loop_filter_level} field. */
-    @NativeType("uint8_t")
-    public byte loop_filter_level(int index) { return nloop_filter_level(address(), index); }
+    public @NativeType("uint8_t") byte loop_filter_level(int index) { return nloop_filter_level(address(), index); }
     /** @return the value of the {@code loop_filter_sharpness} field. */
-    @NativeType("uint8_t")
-    public byte loop_filter_sharpness() { return nloop_filter_sharpness(address()); }
+    public @NativeType("uint8_t") byte loop_filter_sharpness() { return nloop_filter_sharpness(address()); }
     /** @return the value of the {@code update_ref_delta} field. */
-    @NativeType("uint8_t")
-    public byte update_ref_delta() { return nupdate_ref_delta(address()); }
+    public @NativeType("uint8_t") byte update_ref_delta() { return nupdate_ref_delta(address()); }
     /** @return a {@link ByteBuffer} view of the {@code loop_filter_ref_deltas} field. */
-    @NativeType("int8_t[STD_VIDEO_AV1_TOTAL_REFS_PER_FRAME]")
-    public ByteBuffer loop_filter_ref_deltas() { return nloop_filter_ref_deltas(address()); }
+    public @NativeType("int8_t[STD_VIDEO_AV1_TOTAL_REFS_PER_FRAME]") ByteBuffer loop_filter_ref_deltas() { return nloop_filter_ref_deltas(address()); }
     /** @return the value at the specified index of the {@code loop_filter_ref_deltas} field. */
-    @NativeType("int8_t")
-    public byte loop_filter_ref_deltas(int index) { return nloop_filter_ref_deltas(address(), index); }
+    public @NativeType("int8_t") byte loop_filter_ref_deltas(int index) { return nloop_filter_ref_deltas(address(), index); }
     /** @return the value of the {@code update_mode_delta} field. */
-    @NativeType("uint8_t")
-    public byte update_mode_delta() { return nupdate_mode_delta(address()); }
+    public @NativeType("uint8_t") byte update_mode_delta() { return nupdate_mode_delta(address()); }
     /** @return a {@link ByteBuffer} view of the {@code loop_filter_mode_deltas} field. */
-    @NativeType("int8_t[STD_VIDEO_AV1_LOOP_FILTER_ADJUSTMENTS]")
-    public ByteBuffer loop_filter_mode_deltas() { return nloop_filter_mode_deltas(address()); }
+    public @NativeType("int8_t[STD_VIDEO_AV1_LOOP_FILTER_ADJUSTMENTS]") ByteBuffer loop_filter_mode_deltas() { return nloop_filter_mode_deltas(address()); }
     /** @return the value at the specified index of the {@code loop_filter_mode_deltas} field. */
-    @NativeType("int8_t")
-    public byte loop_filter_mode_deltas(int index) { return nloop_filter_mode_deltas(address(), index); }
+    public @NativeType("int8_t") byte loop_filter_mode_deltas(int index) { return nloop_filter_mode_deltas(address(), index); }
 
     /** Copies the specified {@link StdVideoAV1LoopFilterFlags} to the {@code flags} field. */
     public StdVideoAV1LoopFilter flags(StdVideoAV1LoopFilterFlags value) { nflags(address(), value); return this; }
@@ -165,7 +155,6 @@ public class StdVideoAV1LoopFilter extends Struct<StdVideoAV1LoopFilter> impleme
         loop_filter_ref_deltas(loop_filter_ref_deltas);
         update_mode_delta(update_mode_delta);
         loop_filter_mode_deltas(loop_filter_mode_deltas);
-
         return this;
     }
 
@@ -195,7 +184,7 @@ public class StdVideoAV1LoopFilter extends Struct<StdVideoAV1LoopFilter> impleme
 
     /** Returns a new {@code StdVideoAV1LoopFilter} instance allocated with {@link BufferUtils}. */
     public static StdVideoAV1LoopFilter create() {
-        ByteBuffer container = BufferUtils.createByteBuffer(SIZEOF);
+        var container = BufferUtils.createByteBuffer(SIZEOF);
         return new StdVideoAV1LoopFilter(memAddress(container), container);
     }
 
@@ -233,7 +222,7 @@ public class StdVideoAV1LoopFilter extends Struct<StdVideoAV1LoopFilter> impleme
      * @param capacity the buffer capacity
      */
     public static StdVideoAV1LoopFilter.Buffer create(int capacity) {
-        ByteBuffer container = __create(capacity, SIZEOF);
+        var container = __create(capacity, SIZEOF);
         return new Buffer(memAddress(container), container, -1, 0, capacity, capacity);
     }
 
@@ -292,68 +281,62 @@ public class StdVideoAV1LoopFilter extends Struct<StdVideoAV1LoopFilter> impleme
 
     // -----------------------------------
 
-    /** Unsafe version of {@link #flags}. */
+    /** Unsafe version of {@link #flags() flags}. */
     public static StdVideoAV1LoopFilterFlags nflags(long struct) { return StdVideoAV1LoopFilterFlags.create(struct + StdVideoAV1LoopFilter.FLAGS); }
-    /** Unsafe version of {@link #loop_filter_level}. */
+    /** Unsafe version of {@link #loop_filter_level() loop_filter_level}. */
     public static ByteBuffer nloop_filter_level(long struct) { return memByteBuffer(struct + StdVideoAV1LoopFilter.LOOP_FILTER_LEVEL, STD_VIDEO_AV1_MAX_LOOP_FILTER_STRENGTHS); }
     /** Unsafe version of {@link #loop_filter_level(int) loop_filter_level}. */
-    public static byte nloop_filter_level(long struct, int index) {
-        return memGetByte(struct + StdVideoAV1LoopFilter.LOOP_FILTER_LEVEL + check(index, STD_VIDEO_AV1_MAX_LOOP_FILTER_STRENGTHS) * 1);
-    }
-    /** Unsafe version of {@link #loop_filter_sharpness}. */
+    public static byte nloop_filter_level(long struct, int index) { return memGetByte(struct + StdVideoAV1LoopFilter.LOOP_FILTER_LEVEL + check(index, STD_VIDEO_AV1_MAX_LOOP_FILTER_STRENGTHS) * 1); }
+    /** Unsafe version of {@link #loop_filter_sharpness() loop_filter_sharpness}. */
     public static byte nloop_filter_sharpness(long struct) { return memGetByte(struct + StdVideoAV1LoopFilter.LOOP_FILTER_SHARPNESS); }
-    /** Unsafe version of {@link #update_ref_delta}. */
+    /** Unsafe version of {@link #update_ref_delta() update_ref_delta}. */
     public static byte nupdate_ref_delta(long struct) { return memGetByte(struct + StdVideoAV1LoopFilter.UPDATE_REF_DELTA); }
-    /** Unsafe version of {@link #loop_filter_ref_deltas}. */
+    /** Unsafe version of {@link #loop_filter_ref_deltas() loop_filter_ref_deltas}. */
     public static ByteBuffer nloop_filter_ref_deltas(long struct) { return memByteBuffer(struct + StdVideoAV1LoopFilter.LOOP_FILTER_REF_DELTAS, STD_VIDEO_AV1_TOTAL_REFS_PER_FRAME); }
     /** Unsafe version of {@link #loop_filter_ref_deltas(int) loop_filter_ref_deltas}. */
-    public static byte nloop_filter_ref_deltas(long struct, int index) {
-        return memGetByte(struct + StdVideoAV1LoopFilter.LOOP_FILTER_REF_DELTAS + check(index, STD_VIDEO_AV1_TOTAL_REFS_PER_FRAME) * 1);
-    }
-    /** Unsafe version of {@link #update_mode_delta}. */
+    public static byte nloop_filter_ref_deltas(long struct, int index) { return memGetByte(struct + StdVideoAV1LoopFilter.LOOP_FILTER_REF_DELTAS + check(index, STD_VIDEO_AV1_TOTAL_REFS_PER_FRAME) * 1); }
+    /** Unsafe version of {@link #update_mode_delta() update_mode_delta}. */
     public static byte nupdate_mode_delta(long struct) { return memGetByte(struct + StdVideoAV1LoopFilter.UPDATE_MODE_DELTA); }
-    /** Unsafe version of {@link #loop_filter_mode_deltas}. */
+    /** Unsafe version of {@link #loop_filter_mode_deltas() loop_filter_mode_deltas}. */
     public static ByteBuffer nloop_filter_mode_deltas(long struct) { return memByteBuffer(struct + StdVideoAV1LoopFilter.LOOP_FILTER_MODE_DELTAS, STD_VIDEO_AV1_LOOP_FILTER_ADJUSTMENTS); }
     /** Unsafe version of {@link #loop_filter_mode_deltas(int) loop_filter_mode_deltas}. */
-    public static byte nloop_filter_mode_deltas(long struct, int index) {
-        return memGetByte(struct + StdVideoAV1LoopFilter.LOOP_FILTER_MODE_DELTAS + check(index, STD_VIDEO_AV1_LOOP_FILTER_ADJUSTMENTS) * 1);
-    }
+    public static byte nloop_filter_mode_deltas(long struct, int index) { return memGetByte(struct + StdVideoAV1LoopFilter.LOOP_FILTER_MODE_DELTAS + check(index, STD_VIDEO_AV1_LOOP_FILTER_ADJUSTMENTS) * 1); }
 
     /** Unsafe version of {@link #flags(StdVideoAV1LoopFilterFlags) flags}. */
     public static void nflags(long struct, StdVideoAV1LoopFilterFlags value) { memCopy(value.address(), struct + StdVideoAV1LoopFilter.FLAGS, StdVideoAV1LoopFilterFlags.SIZEOF); }
     /** Unsafe version of {@link #loop_filter_level(ByteBuffer) loop_filter_level}. */
     public static void nloop_filter_level(long struct, ByteBuffer value) {
-        if (CHECKS) { checkGT(value, STD_VIDEO_AV1_MAX_LOOP_FILTER_STRENGTHS); }
+        if (CHECKS) {
+            checkGT(value, STD_VIDEO_AV1_MAX_LOOP_FILTER_STRENGTHS);
+        }
         memCopy(memAddress(value), struct + StdVideoAV1LoopFilter.LOOP_FILTER_LEVEL, value.remaining() * 1);
     }
     /** Unsafe version of {@link #loop_filter_level(int, byte) loop_filter_level}. */
-    public static void nloop_filter_level(long struct, int index, byte value) {
-        memPutByte(struct + StdVideoAV1LoopFilter.LOOP_FILTER_LEVEL + check(index, STD_VIDEO_AV1_MAX_LOOP_FILTER_STRENGTHS) * 1, value);
-    }
+    public static void nloop_filter_level(long struct, int index, byte value) { memPutByte(struct + StdVideoAV1LoopFilter.LOOP_FILTER_LEVEL + check(index, STD_VIDEO_AV1_MAX_LOOP_FILTER_STRENGTHS) * 1, value); }
     /** Unsafe version of {@link #loop_filter_sharpness(byte) loop_filter_sharpness}. */
     public static void nloop_filter_sharpness(long struct, byte value) { memPutByte(struct + StdVideoAV1LoopFilter.LOOP_FILTER_SHARPNESS, value); }
     /** Unsafe version of {@link #update_ref_delta(byte) update_ref_delta}. */
     public static void nupdate_ref_delta(long struct, byte value) { memPutByte(struct + StdVideoAV1LoopFilter.UPDATE_REF_DELTA, value); }
     /** Unsafe version of {@link #loop_filter_ref_deltas(ByteBuffer) loop_filter_ref_deltas}. */
     public static void nloop_filter_ref_deltas(long struct, ByteBuffer value) {
-        if (CHECKS) { checkGT(value, STD_VIDEO_AV1_TOTAL_REFS_PER_FRAME); }
+        if (CHECKS) {
+            checkGT(value, STD_VIDEO_AV1_TOTAL_REFS_PER_FRAME);
+        }
         memCopy(memAddress(value), struct + StdVideoAV1LoopFilter.LOOP_FILTER_REF_DELTAS, value.remaining() * 1);
     }
     /** Unsafe version of {@link #loop_filter_ref_deltas(int, byte) loop_filter_ref_deltas}. */
-    public static void nloop_filter_ref_deltas(long struct, int index, byte value) {
-        memPutByte(struct + StdVideoAV1LoopFilter.LOOP_FILTER_REF_DELTAS + check(index, STD_VIDEO_AV1_TOTAL_REFS_PER_FRAME) * 1, value);
-    }
+    public static void nloop_filter_ref_deltas(long struct, int index, byte value) { memPutByte(struct + StdVideoAV1LoopFilter.LOOP_FILTER_REF_DELTAS + check(index, STD_VIDEO_AV1_TOTAL_REFS_PER_FRAME) * 1, value); }
     /** Unsafe version of {@link #update_mode_delta(byte) update_mode_delta}. */
     public static void nupdate_mode_delta(long struct, byte value) { memPutByte(struct + StdVideoAV1LoopFilter.UPDATE_MODE_DELTA, value); }
     /** Unsafe version of {@link #loop_filter_mode_deltas(ByteBuffer) loop_filter_mode_deltas}. */
     public static void nloop_filter_mode_deltas(long struct, ByteBuffer value) {
-        if (CHECKS) { checkGT(value, STD_VIDEO_AV1_LOOP_FILTER_ADJUSTMENTS); }
+        if (CHECKS) {
+            checkGT(value, STD_VIDEO_AV1_LOOP_FILTER_ADJUSTMENTS);
+        }
         memCopy(memAddress(value), struct + StdVideoAV1LoopFilter.LOOP_FILTER_MODE_DELTAS, value.remaining() * 1);
     }
     /** Unsafe version of {@link #loop_filter_mode_deltas(int, byte) loop_filter_mode_deltas}. */
-    public static void nloop_filter_mode_deltas(long struct, int index, byte value) {
-        memPutByte(struct + StdVideoAV1LoopFilter.LOOP_FILTER_MODE_DELTAS + check(index, STD_VIDEO_AV1_LOOP_FILTER_ADJUSTMENTS) * 1, value);
-    }
+    public static void nloop_filter_mode_deltas(long struct, int index, byte value) { memPutByte(struct + StdVideoAV1LoopFilter.LOOP_FILTER_MODE_DELTAS + check(index, STD_VIDEO_AV1_LOOP_FILTER_ADJUSTMENTS) * 1, value); }
 
     // -----------------------------------
 
@@ -401,32 +384,23 @@ public class StdVideoAV1LoopFilter extends Struct<StdVideoAV1LoopFilter> impleme
         /** @return a {@link StdVideoAV1LoopFilterFlags} view of the {@code flags} field. */
         public StdVideoAV1LoopFilterFlags flags() { return StdVideoAV1LoopFilter.nflags(address()); }
         /** @return a {@link ByteBuffer} view of the {@code loop_filter_level} field. */
-        @NativeType("uint8_t[STD_VIDEO_AV1_MAX_LOOP_FILTER_STRENGTHS]")
-        public ByteBuffer loop_filter_level() { return StdVideoAV1LoopFilter.nloop_filter_level(address()); }
+        public @NativeType("uint8_t[STD_VIDEO_AV1_MAX_LOOP_FILTER_STRENGTHS]") ByteBuffer loop_filter_level() { return StdVideoAV1LoopFilter.nloop_filter_level(address()); }
         /** @return the value at the specified index of the {@code loop_filter_level} field. */
-        @NativeType("uint8_t")
-        public byte loop_filter_level(int index) { return StdVideoAV1LoopFilter.nloop_filter_level(address(), index); }
+        public @NativeType("uint8_t") byte loop_filter_level(int index) { return StdVideoAV1LoopFilter.nloop_filter_level(address(), index); }
         /** @return the value of the {@code loop_filter_sharpness} field. */
-        @NativeType("uint8_t")
-        public byte loop_filter_sharpness() { return StdVideoAV1LoopFilter.nloop_filter_sharpness(address()); }
+        public @NativeType("uint8_t") byte loop_filter_sharpness() { return StdVideoAV1LoopFilter.nloop_filter_sharpness(address()); }
         /** @return the value of the {@code update_ref_delta} field. */
-        @NativeType("uint8_t")
-        public byte update_ref_delta() { return StdVideoAV1LoopFilter.nupdate_ref_delta(address()); }
+        public @NativeType("uint8_t") byte update_ref_delta() { return StdVideoAV1LoopFilter.nupdate_ref_delta(address()); }
         /** @return a {@link ByteBuffer} view of the {@code loop_filter_ref_deltas} field. */
-        @NativeType("int8_t[STD_VIDEO_AV1_TOTAL_REFS_PER_FRAME]")
-        public ByteBuffer loop_filter_ref_deltas() { return StdVideoAV1LoopFilter.nloop_filter_ref_deltas(address()); }
+        public @NativeType("int8_t[STD_VIDEO_AV1_TOTAL_REFS_PER_FRAME]") ByteBuffer loop_filter_ref_deltas() { return StdVideoAV1LoopFilter.nloop_filter_ref_deltas(address()); }
         /** @return the value at the specified index of the {@code loop_filter_ref_deltas} field. */
-        @NativeType("int8_t")
-        public byte loop_filter_ref_deltas(int index) { return StdVideoAV1LoopFilter.nloop_filter_ref_deltas(address(), index); }
+        public @NativeType("int8_t") byte loop_filter_ref_deltas(int index) { return StdVideoAV1LoopFilter.nloop_filter_ref_deltas(address(), index); }
         /** @return the value of the {@code update_mode_delta} field. */
-        @NativeType("uint8_t")
-        public byte update_mode_delta() { return StdVideoAV1LoopFilter.nupdate_mode_delta(address()); }
+        public @NativeType("uint8_t") byte update_mode_delta() { return StdVideoAV1LoopFilter.nupdate_mode_delta(address()); }
         /** @return a {@link ByteBuffer} view of the {@code loop_filter_mode_deltas} field. */
-        @NativeType("int8_t[STD_VIDEO_AV1_LOOP_FILTER_ADJUSTMENTS]")
-        public ByteBuffer loop_filter_mode_deltas() { return StdVideoAV1LoopFilter.nloop_filter_mode_deltas(address()); }
+        public @NativeType("int8_t[STD_VIDEO_AV1_LOOP_FILTER_ADJUSTMENTS]") ByteBuffer loop_filter_mode_deltas() { return StdVideoAV1LoopFilter.nloop_filter_mode_deltas(address()); }
         /** @return the value at the specified index of the {@code loop_filter_mode_deltas} field. */
-        @NativeType("int8_t")
-        public byte loop_filter_mode_deltas(int index) { return StdVideoAV1LoopFilter.nloop_filter_mode_deltas(address(), index); }
+        public @NativeType("int8_t") byte loop_filter_mode_deltas(int index) { return StdVideoAV1LoopFilter.nloop_filter_mode_deltas(address(), index); }
 
         /** Copies the specified {@link StdVideoAV1LoopFilterFlags} to the {@code flags} field. */
         public StdVideoAV1LoopFilter.Buffer flags(StdVideoAV1LoopFilterFlags value) { StdVideoAV1LoopFilter.nflags(address(), value); return this; }

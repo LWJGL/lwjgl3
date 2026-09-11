@@ -14,7 +14,6 @@ import org.lwjgl.system.*;
 
 import static org.lwjgl.system.Checks.*;
 import static org.lwjgl.system.MemoryUtil.*;
-import static org.lwjgl.system.MemoryStack.*;
 
 /**
  * <pre><code>
@@ -55,7 +54,7 @@ public class VkRenderingInfo extends Struct<VkRenderingInfo> implements NativeRe
     static {
         VkRect2D.createSafe(NULL);
 
-        Layout layout = __struct(
+        var layout = __struct(
             __member(4),
             __member(POINTER_SIZE),
             __member(4),
@@ -99,41 +98,33 @@ public class VkRenderingInfo extends Struct<VkRenderingInfo> implements NativeRe
      * <p>The created instance holds a strong reference to the container object.</p>
      */
     public VkRenderingInfo(ByteBuffer container) {
-        super(memAddress(container), __checkContainer(container, SIZEOF));
+        __checkContainer(container, SIZEOF);
+        super(memAddress(container), container);
     }
 
     @Override
     public int sizeof() { return SIZEOF; }
 
     /** @return the value of the {@code sType} field. */
-    @NativeType("VkStructureType")
-    public int sType() { return nsType(address()); }
+    public @NativeType("VkStructureType") int sType() { return nsType(address()); }
     /** @return the value of the {@code pNext} field. */
-    @NativeType("void const *")
-    public long pNext() { return npNext(address()); }
+    public @NativeType("void const *") long pNext() { return npNext(address()); }
     /** @return the value of the {@code flags} field. */
-    @NativeType("VkRenderingFlags")
-    public int flags() { return nflags(address()); }
+    public @NativeType("VkRenderingFlags") int flags() { return nflags(address()); }
     /** @return a {@link VkRect2D} view of the {@code renderArea} field. */
     public VkRect2D renderArea() { return nrenderArea(address()); }
     /** @return the value of the {@code layerCount} field. */
-    @NativeType("uint32_t")
-    public int layerCount() { return nlayerCount(address()); }
+    public @NativeType("uint32_t") int layerCount() { return nlayerCount(address()); }
     /** @return the value of the {@code viewMask} field. */
-    @NativeType("uint32_t")
-    public int viewMask() { return nviewMask(address()); }
+    public @NativeType("uint32_t") int viewMask() { return nviewMask(address()); }
     /** @return the value of the {@code colorAttachmentCount} field. */
-    @NativeType("uint32_t")
-    public int colorAttachmentCount() { return ncolorAttachmentCount(address()); }
+    public @NativeType("uint32_t") int colorAttachmentCount() { return ncolorAttachmentCount(address()); }
     /** @return a {@link VkRenderingAttachmentInfo.Buffer} view of the struct array pointed to by the {@code pColorAttachments} field. */
-    @NativeType("VkRenderingAttachmentInfo const *")
-    public VkRenderingAttachmentInfo.@Nullable Buffer pColorAttachments() { return npColorAttachments(address()); }
+    public @NativeType("VkRenderingAttachmentInfo const *") VkRenderingAttachmentInfo.@Nullable Buffer pColorAttachments() { return npColorAttachments(address()); }
     /** @return a {@link VkRenderingAttachmentInfo} view of the struct pointed to by the {@code pDepthAttachment} field. */
-    @NativeType("VkRenderingAttachmentInfo const *")
-    public @Nullable VkRenderingAttachmentInfo pDepthAttachment() { return npDepthAttachment(address()); }
+    public @Nullable @NativeType("VkRenderingAttachmentInfo const *") VkRenderingAttachmentInfo pDepthAttachment() { return npDepthAttachment(address()); }
     /** @return a {@link VkRenderingAttachmentInfo} view of the struct pointed to by the {@code pStencilAttachment} field. */
-    @NativeType("VkRenderingAttachmentInfo const *")
-    public @Nullable VkRenderingAttachmentInfo pStencilAttachment() { return npStencilAttachment(address()); }
+    public @Nullable @NativeType("VkRenderingAttachmentInfo const *") VkRenderingAttachmentInfo pStencilAttachment() { return npStencilAttachment(address()); }
 
     /** Sets the specified value to the {@code sType} field. */
     public VkRenderingInfo sType(@NativeType("VkStructureType") int value) { nsType(address(), value); return this; }
@@ -201,7 +192,6 @@ public class VkRenderingInfo extends Struct<VkRenderingInfo> implements NativeRe
         pColorAttachments(pColorAttachments);
         pDepthAttachment(pDepthAttachment);
         pStencilAttachment(pStencilAttachment);
-
         return this;
     }
 
@@ -231,7 +221,7 @@ public class VkRenderingInfo extends Struct<VkRenderingInfo> implements NativeRe
 
     /** Returns a new {@code VkRenderingInfo} instance allocated with {@link BufferUtils}. */
     public static VkRenderingInfo create() {
-        ByteBuffer container = BufferUtils.createByteBuffer(SIZEOF);
+        var container = BufferUtils.createByteBuffer(SIZEOF);
         return new VkRenderingInfo(memAddress(container), container);
     }
 
@@ -269,7 +259,7 @@ public class VkRenderingInfo extends Struct<VkRenderingInfo> implements NativeRe
      * @param capacity the buffer capacity
      */
     public static VkRenderingInfo.Buffer create(int capacity) {
-        ByteBuffer container = __create(capacity, SIZEOF);
+        var container = __create(capacity, SIZEOF);
         return new Buffer(memAddress(container), container, -1, 0, capacity, capacity);
     }
 
@@ -328,25 +318,25 @@ public class VkRenderingInfo extends Struct<VkRenderingInfo> implements NativeRe
 
     // -----------------------------------
 
-    /** Unsafe version of {@link #sType}. */
+    /** Unsafe version of {@link #sType() sType}. */
     public static int nsType(long struct) { return memGetInt(struct + VkRenderingInfo.STYPE); }
-    /** Unsafe version of {@link #pNext}. */
+    /** Unsafe version of {@link #pNext() pNext}. */
     public static long npNext(long struct) { return memGetAddress(struct + VkRenderingInfo.PNEXT); }
-    /** Unsafe version of {@link #flags}. */
+    /** Unsafe version of {@link #flags() flags}. */
     public static int nflags(long struct) { return memGetInt(struct + VkRenderingInfo.FLAGS); }
-    /** Unsafe version of {@link #renderArea}. */
+    /** Unsafe version of {@link #renderArea() renderArea}. */
     public static VkRect2D nrenderArea(long struct) { return VkRect2D.create(struct + VkRenderingInfo.RENDERAREA); }
-    /** Unsafe version of {@link #layerCount}. */
+    /** Unsafe version of {@link #layerCount() layerCount}. */
     public static int nlayerCount(long struct) { return memGetInt(struct + VkRenderingInfo.LAYERCOUNT); }
-    /** Unsafe version of {@link #viewMask}. */
+    /** Unsafe version of {@link #viewMask() viewMask}. */
     public static int nviewMask(long struct) { return memGetInt(struct + VkRenderingInfo.VIEWMASK); }
-    /** Unsafe version of {@link #colorAttachmentCount}. */
+    /** Unsafe version of {@link #colorAttachmentCount() colorAttachmentCount}. */
     public static int ncolorAttachmentCount(long struct) { return memGetInt(struct + VkRenderingInfo.COLORATTACHMENTCOUNT); }
-    /** Unsafe version of {@link #pColorAttachments}. */
+    /** Unsafe version of {@link #pColorAttachments() pColorAttachments}. */
     public static VkRenderingAttachmentInfo.@Nullable Buffer npColorAttachments(long struct) { return VkRenderingAttachmentInfo.createSafe(memGetAddress(struct + VkRenderingInfo.PCOLORATTACHMENTS), ncolorAttachmentCount(struct)); }
-    /** Unsafe version of {@link #pDepthAttachment}. */
+    /** Unsafe version of {@link #pDepthAttachment() pDepthAttachment}. */
     public static @Nullable VkRenderingAttachmentInfo npDepthAttachment(long struct) { return VkRenderingAttachmentInfo.createSafe(memGetAddress(struct + VkRenderingInfo.PDEPTHATTACHMENT)); }
-    /** Unsafe version of {@link #pStencilAttachment}. */
+    /** Unsafe version of {@link #pStencilAttachment() pStencilAttachment}. */
     public static @Nullable VkRenderingAttachmentInfo npStencilAttachment(long struct) { return VkRenderingAttachmentInfo.createSafe(memGetAddress(struct + VkRenderingInfo.PSTENCILATTACHMENT)); }
 
     /** Unsafe version of {@link #sType(int) sType}. */
@@ -364,7 +354,10 @@ public class VkRenderingInfo extends Struct<VkRenderingInfo> implements NativeRe
     /** Sets the specified value to the {@code colorAttachmentCount} field of the specified {@code struct}. */
     public static void ncolorAttachmentCount(long struct, int value) { memPutInt(struct + VkRenderingInfo.COLORATTACHMENTCOUNT, value); }
     /** Unsafe version of {@link #pColorAttachments(VkRenderingAttachmentInfo.Buffer) pColorAttachments}. */
-    public static void npColorAttachments(long struct, VkRenderingAttachmentInfo.@Nullable Buffer value) { memPutAddress(struct + VkRenderingInfo.PCOLORATTACHMENTS, memAddressSafe(value)); ncolorAttachmentCount(struct, value == null ? 0 : value.remaining()); }
+    public static void npColorAttachments(long struct, VkRenderingAttachmentInfo.@Nullable Buffer value) {
+        memPutAddress(struct + VkRenderingInfo.PCOLORATTACHMENTS, memAddressSafe(value));
+        ncolorAttachmentCount(struct, value == null ? 0 : value.remaining());
+    }
     /** Unsafe version of {@link #pDepthAttachment(VkRenderingAttachmentInfo) pDepthAttachment}. */
     public static void npDepthAttachment(long struct, @Nullable VkRenderingAttachmentInfo value) { memPutAddress(struct + VkRenderingInfo.PDEPTHATTACHMENT, memAddressSafe(value)); }
     /** Unsafe version of {@link #pStencilAttachment(VkRenderingAttachmentInfo) pStencilAttachment}. */
@@ -425,34 +418,25 @@ public class VkRenderingInfo extends Struct<VkRenderingInfo> implements NativeRe
         }
 
         /** @return the value of the {@code sType} field. */
-        @NativeType("VkStructureType")
-        public int sType() { return VkRenderingInfo.nsType(address()); }
+        public @NativeType("VkStructureType") int sType() { return VkRenderingInfo.nsType(address()); }
         /** @return the value of the {@code pNext} field. */
-        @NativeType("void const *")
-        public long pNext() { return VkRenderingInfo.npNext(address()); }
+        public @NativeType("void const *") long pNext() { return VkRenderingInfo.npNext(address()); }
         /** @return the value of the {@code flags} field. */
-        @NativeType("VkRenderingFlags")
-        public int flags() { return VkRenderingInfo.nflags(address()); }
+        public @NativeType("VkRenderingFlags") int flags() { return VkRenderingInfo.nflags(address()); }
         /** @return a {@link VkRect2D} view of the {@code renderArea} field. */
         public VkRect2D renderArea() { return VkRenderingInfo.nrenderArea(address()); }
         /** @return the value of the {@code layerCount} field. */
-        @NativeType("uint32_t")
-        public int layerCount() { return VkRenderingInfo.nlayerCount(address()); }
+        public @NativeType("uint32_t") int layerCount() { return VkRenderingInfo.nlayerCount(address()); }
         /** @return the value of the {@code viewMask} field. */
-        @NativeType("uint32_t")
-        public int viewMask() { return VkRenderingInfo.nviewMask(address()); }
+        public @NativeType("uint32_t") int viewMask() { return VkRenderingInfo.nviewMask(address()); }
         /** @return the value of the {@code colorAttachmentCount} field. */
-        @NativeType("uint32_t")
-        public int colorAttachmentCount() { return VkRenderingInfo.ncolorAttachmentCount(address()); }
+        public @NativeType("uint32_t") int colorAttachmentCount() { return VkRenderingInfo.ncolorAttachmentCount(address()); }
         /** @return a {@link VkRenderingAttachmentInfo.Buffer} view of the struct array pointed to by the {@code pColorAttachments} field. */
-        @NativeType("VkRenderingAttachmentInfo const *")
-        public VkRenderingAttachmentInfo.@Nullable Buffer pColorAttachments() { return VkRenderingInfo.npColorAttachments(address()); }
+        public @NativeType("VkRenderingAttachmentInfo const *") VkRenderingAttachmentInfo.@Nullable Buffer pColorAttachments() { return VkRenderingInfo.npColorAttachments(address()); }
         /** @return a {@link VkRenderingAttachmentInfo} view of the struct pointed to by the {@code pDepthAttachment} field. */
-        @NativeType("VkRenderingAttachmentInfo const *")
-        public @Nullable VkRenderingAttachmentInfo pDepthAttachment() { return VkRenderingInfo.npDepthAttachment(address()); }
+        public @Nullable @NativeType("VkRenderingAttachmentInfo const *") VkRenderingAttachmentInfo pDepthAttachment() { return VkRenderingInfo.npDepthAttachment(address()); }
         /** @return a {@link VkRenderingAttachmentInfo} view of the struct pointed to by the {@code pStencilAttachment} field. */
-        @NativeType("VkRenderingAttachmentInfo const *")
-        public @Nullable VkRenderingAttachmentInfo pStencilAttachment() { return VkRenderingInfo.npStencilAttachment(address()); }
+        public @Nullable @NativeType("VkRenderingAttachmentInfo const *") VkRenderingAttachmentInfo pStencilAttachment() { return VkRenderingInfo.npStencilAttachment(address()); }
 
         /** Sets the specified value to the {@code sType} field. */
         public VkRenderingInfo.Buffer sType(@NativeType("VkStructureType") int value) { VkRenderingInfo.nsType(address(), value); return this; }

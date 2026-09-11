@@ -14,7 +14,6 @@ import org.lwjgl.system.*;
 
 import static org.lwjgl.system.Checks.*;
 import static org.lwjgl.system.MemoryUtil.*;
-import static org.lwjgl.system.MemoryStack.*;
 
 /**
  * <pre><code>
@@ -43,7 +42,7 @@ public class VkPipelineViewportSwizzleStateCreateInfoNV extends Struct<VkPipelin
         PVIEWPORTSWIZZLES;
 
     static {
-        Layout layout = __struct(
+        var layout = __struct(
             __member(4),
             __member(POINTER_SIZE),
             __member(4),
@@ -77,27 +76,23 @@ public class VkPipelineViewportSwizzleStateCreateInfoNV extends Struct<VkPipelin
      * <p>The created instance holds a strong reference to the container object.</p>
      */
     public VkPipelineViewportSwizzleStateCreateInfoNV(ByteBuffer container) {
-        super(memAddress(container), __checkContainer(container, SIZEOF));
+        __checkContainer(container, SIZEOF);
+        super(memAddress(container), container);
     }
 
     @Override
     public int sizeof() { return SIZEOF; }
 
     /** @return the value of the {@code sType} field. */
-    @NativeType("VkStructureType")
-    public int sType() { return nsType(address()); }
+    public @NativeType("VkStructureType") int sType() { return nsType(address()); }
     /** @return the value of the {@code pNext} field. */
-    @NativeType("void const *")
-    public long pNext() { return npNext(address()); }
+    public @NativeType("void const *") long pNext() { return npNext(address()); }
     /** @return the value of the {@code flags} field. */
-    @NativeType("VkPipelineViewportSwizzleStateCreateFlagsNV")
-    public int flags() { return nflags(address()); }
+    public @NativeType("VkPipelineViewportSwizzleStateCreateFlagsNV") int flags() { return nflags(address()); }
     /** @return the value of the {@code viewportCount} field. */
-    @NativeType("uint32_t")
-    public int viewportCount() { return nviewportCount(address()); }
+    public @NativeType("uint32_t") int viewportCount() { return nviewportCount(address()); }
     /** @return a {@link VkViewportSwizzleNV.Buffer} view of the struct array pointed to by the {@code pViewportSwizzles} field. */
-    @NativeType("VkViewportSwizzleNV const *")
-    public VkViewportSwizzleNV.Buffer pViewportSwizzles() { return npViewportSwizzles(address()); }
+    public @NativeType("VkViewportSwizzleNV const *") VkViewportSwizzleNV.Buffer pViewportSwizzles() { return npViewportSwizzles(address()); }
 
     /** Sets the specified value to the {@code sType} field. */
     public VkPipelineViewportSwizzleStateCreateInfoNV sType(@NativeType("VkStructureType") int value) { nsType(address(), value); return this; }
@@ -121,7 +116,6 @@ public class VkPipelineViewportSwizzleStateCreateInfoNV extends Struct<VkPipelin
         pNext(pNext);
         flags(flags);
         pViewportSwizzles(pViewportSwizzles);
-
         return this;
     }
 
@@ -151,7 +145,7 @@ public class VkPipelineViewportSwizzleStateCreateInfoNV extends Struct<VkPipelin
 
     /** Returns a new {@code VkPipelineViewportSwizzleStateCreateInfoNV} instance allocated with {@link BufferUtils}. */
     public static VkPipelineViewportSwizzleStateCreateInfoNV create() {
-        ByteBuffer container = BufferUtils.createByteBuffer(SIZEOF);
+        var container = BufferUtils.createByteBuffer(SIZEOF);
         return new VkPipelineViewportSwizzleStateCreateInfoNV(memAddress(container), container);
     }
 
@@ -189,7 +183,7 @@ public class VkPipelineViewportSwizzleStateCreateInfoNV extends Struct<VkPipelin
      * @param capacity the buffer capacity
      */
     public static VkPipelineViewportSwizzleStateCreateInfoNV.Buffer create(int capacity) {
-        ByteBuffer container = __create(capacity, SIZEOF);
+        var container = __create(capacity, SIZEOF);
         return new Buffer(memAddress(container), container, -1, 0, capacity, capacity);
     }
 
@@ -248,15 +242,15 @@ public class VkPipelineViewportSwizzleStateCreateInfoNV extends Struct<VkPipelin
 
     // -----------------------------------
 
-    /** Unsafe version of {@link #sType}. */
+    /** Unsafe version of {@link #sType() sType}. */
     public static int nsType(long struct) { return memGetInt(struct + VkPipelineViewportSwizzleStateCreateInfoNV.STYPE); }
-    /** Unsafe version of {@link #pNext}. */
+    /** Unsafe version of {@link #pNext() pNext}. */
     public static long npNext(long struct) { return memGetAddress(struct + VkPipelineViewportSwizzleStateCreateInfoNV.PNEXT); }
-    /** Unsafe version of {@link #flags}. */
+    /** Unsafe version of {@link #flags() flags}. */
     public static int nflags(long struct) { return memGetInt(struct + VkPipelineViewportSwizzleStateCreateInfoNV.FLAGS); }
-    /** Unsafe version of {@link #viewportCount}. */
+    /** Unsafe version of {@link #viewportCount() viewportCount}. */
     public static int nviewportCount(long struct) { return memGetInt(struct + VkPipelineViewportSwizzleStateCreateInfoNV.VIEWPORTCOUNT); }
-    /** Unsafe version of {@link #pViewportSwizzles}. */
+    /** Unsafe version of {@link #pViewportSwizzles() pViewportSwizzles}. */
     public static VkViewportSwizzleNV.Buffer npViewportSwizzles(long struct) { return VkViewportSwizzleNV.create(memGetAddress(struct + VkPipelineViewportSwizzleStateCreateInfoNV.PVIEWPORTSWIZZLES), nviewportCount(struct)); }
 
     /** Unsafe version of {@link #sType(int) sType}. */
@@ -268,7 +262,10 @@ public class VkPipelineViewportSwizzleStateCreateInfoNV extends Struct<VkPipelin
     /** Sets the specified value to the {@code viewportCount} field of the specified {@code struct}. */
     public static void nviewportCount(long struct, int value) { memPutInt(struct + VkPipelineViewportSwizzleStateCreateInfoNV.VIEWPORTCOUNT, value); }
     /** Unsafe version of {@link #pViewportSwizzles(VkViewportSwizzleNV.Buffer) pViewportSwizzles}. */
-    public static void npViewportSwizzles(long struct, VkViewportSwizzleNV.Buffer value) { memPutAddress(struct + VkPipelineViewportSwizzleStateCreateInfoNV.PVIEWPORTSWIZZLES, value.address()); nviewportCount(struct, value.remaining()); }
+    public static void npViewportSwizzles(long struct, VkViewportSwizzleNV.Buffer value) {
+        memPutAddress(struct + VkPipelineViewportSwizzleStateCreateInfoNV.PVIEWPORTSWIZZLES, value.address());
+        nviewportCount(struct, value.remaining());
+    }
 
     /**
      * Validates pointer members that should not be {@code NULL}.
@@ -323,20 +320,15 @@ public class VkPipelineViewportSwizzleStateCreateInfoNV extends Struct<VkPipelin
         }
 
         /** @return the value of the {@code sType} field. */
-        @NativeType("VkStructureType")
-        public int sType() { return VkPipelineViewportSwizzleStateCreateInfoNV.nsType(address()); }
+        public @NativeType("VkStructureType") int sType() { return VkPipelineViewportSwizzleStateCreateInfoNV.nsType(address()); }
         /** @return the value of the {@code pNext} field. */
-        @NativeType("void const *")
-        public long pNext() { return VkPipelineViewportSwizzleStateCreateInfoNV.npNext(address()); }
+        public @NativeType("void const *") long pNext() { return VkPipelineViewportSwizzleStateCreateInfoNV.npNext(address()); }
         /** @return the value of the {@code flags} field. */
-        @NativeType("VkPipelineViewportSwizzleStateCreateFlagsNV")
-        public int flags() { return VkPipelineViewportSwizzleStateCreateInfoNV.nflags(address()); }
+        public @NativeType("VkPipelineViewportSwizzleStateCreateFlagsNV") int flags() { return VkPipelineViewportSwizzleStateCreateInfoNV.nflags(address()); }
         /** @return the value of the {@code viewportCount} field. */
-        @NativeType("uint32_t")
-        public int viewportCount() { return VkPipelineViewportSwizzleStateCreateInfoNV.nviewportCount(address()); }
+        public @NativeType("uint32_t") int viewportCount() { return VkPipelineViewportSwizzleStateCreateInfoNV.nviewportCount(address()); }
         /** @return a {@link VkViewportSwizzleNV.Buffer} view of the struct array pointed to by the {@code pViewportSwizzles} field. */
-        @NativeType("VkViewportSwizzleNV const *")
-        public VkViewportSwizzleNV.Buffer pViewportSwizzles() { return VkPipelineViewportSwizzleStateCreateInfoNV.npViewportSwizzles(address()); }
+        public @NativeType("VkViewportSwizzleNV const *") VkViewportSwizzleNV.Buffer pViewportSwizzles() { return VkPipelineViewportSwizzleStateCreateInfoNV.npViewportSwizzles(address()); }
 
         /** Sets the specified value to the {@code sType} field. */
         public VkPipelineViewportSwizzleStateCreateInfoNV.Buffer sType(@NativeType("VkStructureType") int value) { VkPipelineViewportSwizzleStateCreateInfoNV.nsType(address(), value); return this; }

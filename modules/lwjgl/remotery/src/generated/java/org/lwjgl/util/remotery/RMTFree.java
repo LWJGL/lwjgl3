@@ -8,41 +8,31 @@ package org.lwjgl.util.remotery;
 import org.jspecify.annotations.*;
 
 import org.lwjgl.system.*;
+import org.lwjgl.system.ffm.*;
 
 import static org.lwjgl.system.MemoryUtil.*;
+import static org.lwjgl.system.ffm.FFM.*;
 
 /** Callback function: {@link #invoke rmtFreePtr} */
-public abstract class RMTFree extends Callback implements RMTFreeI {
+@FunctionalInterface
+@NativeType("rmtFreePtr")
+public interface RMTFree extends Callback {
 
-    /**
-     * Creates a {@code RMTFree} instance from the specified function pointer.
-     *
-     * @return the new {@code RMTFree}
-     */
-    public static RMTFree create(long functionPointer) { return create(Callback.get(functionPointer), functionPointer); }
+    UpcallBinder<RMTFree> $ = ffmUpcall(RMTFree.class, Remotery.LazyInit.BINDER_CONFIG);
+
+    @Override
+    default UpcallBinder<RMTFree> binder() { return $; }
+
+    /** Creates a {@code RMTFree} instance from the specified function pointer. */
+    static RMTFree create(long functionPointer) { return $.container(Upcalls.get(functionPointer), functionPointer); }
 
     /** Like {@link #create(long) create}, but returns {@code null} if {@code functionPointer} is {@code NULL}. */
-    public static @Nullable RMTFree createSafe(long functionPointer) { return functionPointer == NULL ? null : create(functionPointer); }
+    static @Nullable RMTFree createSafe(long functionPointer) { return functionPointer == NULL ? null : create(functionPointer); }
 
-    /** Creates a {@code RMTFree} instance that delegates to the specified {@code RMTFreeI} instance. */
-    public static RMTFree create(RMTFreeI instance) { return create(instance, instance.address()); }
+    /** Creates a {@code RMTFree} instance that delegates to the specified callback. */
+    static RMTFree create(RMTFree instance) { return $.container(instance, instance.address()); }
 
-    private static RMTFree create(RMTFreeI instance, long functionPointer) {
-        return instance instanceof RMTFree
-            ? (RMTFree)instance
-            : new RMTFree(functionPointer) {
-                @Override public void invoke(long mm_context, long ptr) {
-                    instance.invoke(mm_context, ptr);
-                }
-            };
-    }
-
-    protected RMTFree() {
-        super(DESCRIPTOR);
-    }
-
-    RMTFree(long functionPointer) {
-        super(functionPointer);
-    }
+    /** {@code void (* rmtFreePtr) (void * mm_context, void * ptr)} */
+    void invoke(@FFMPointer @NativeType("void *") long mm_context, @FFMPointer @NativeType("void *") long ptr);
 
 }

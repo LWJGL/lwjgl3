@@ -35,7 +35,7 @@ public class FT_List extends Struct<FT_List> {
         TAIL;
 
     static {
-        Layout layout = __struct(
+        var layout = __struct(
             __member(POINTER_SIZE),
             __member(POINTER_SIZE)
         );
@@ -63,7 +63,8 @@ public class FT_List extends Struct<FT_List> {
      * <p>The created instance holds a strong reference to the container object.</p>
      */
     public FT_List(ByteBuffer container) {
-        super(memAddress(container), __checkContainer(container, SIZEOF));
+        __checkContainer(container, SIZEOF);
+        super(memAddress(container), container);
     }
 
     @Override
@@ -103,9 +104,9 @@ public class FT_List extends Struct<FT_List> {
 
     // -----------------------------------
 
-    /** Unsafe version of {@link #head}. */
+    /** Unsafe version of {@link #head() head}. */
     public static @Nullable FT_ListNode nhead(long struct) { return FT_ListNode.createSafe(memGetAddress(struct + FT_List.HEAD)); }
-    /** Unsafe version of {@link #tail}. */
+    /** Unsafe version of {@link #tail() tail}. */
     public static @Nullable FT_ListNode ntail(long struct) { return FT_ListNode.createSafe(memGetAddress(struct + FT_List.TAIL)); }
 
     // -----------------------------------

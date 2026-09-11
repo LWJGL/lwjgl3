@@ -114,32 +114,12 @@ public class GL46 extends GL45 {
     }
 
     /** {@code void glSpecializeShader(GLuint shader, GLchar const * pEntryPoint, GLuint numSpecializationConstants, GLuint const * pConstantIndex, GLuint const * pConstantValue)} */
-    public static void glSpecializeShader(@NativeType("GLuint") int shader, @NativeType("GLchar const *") ByteBuffer pEntryPoint, @NativeType("GLuint const *") @Nullable IntBuffer pConstantIndex, @NativeType("GLuint const *") @Nullable IntBuffer pConstantValue) {
+    public static void glSpecializeShader(@NativeType("GLuint") int shader, @NativeType("GLchar const *") ByteBuffer pEntryPoint, @Nullable @NativeType("GLuint const *") IntBuffer pConstantIndex, @Nullable @NativeType("GLuint const *") IntBuffer pConstantValue) {
         GL46C.glSpecializeShader(shader, pEntryPoint, pConstantIndex, pConstantValue);
     }
 
     /** {@code void glSpecializeShader(GLuint shader, GLchar const * pEntryPoint, GLuint numSpecializationConstants, GLuint const * pConstantIndex, GLuint const * pConstantValue)} */
-    public static void glSpecializeShader(@NativeType("GLuint") int shader, @NativeType("GLchar const *") CharSequence pEntryPoint, @NativeType("GLuint const *") @Nullable IntBuffer pConstantIndex, @NativeType("GLuint const *") @Nullable IntBuffer pConstantValue) {
-        GL46C.glSpecializeShader(shader, pEntryPoint, pConstantIndex, pConstantValue);
-    }
-
-    /** {@code void glMultiDrawArraysIndirectCount(GLenum mode, void const * indirect, GLintptr drawcount, GLsizei maxdrawcount, GLsizei stride)} */
-    public static void glMultiDrawArraysIndirectCount(@NativeType("GLenum") int mode, @NativeType("void const *") int[] indirect, @NativeType("GLintptr") long drawcount, @NativeType("GLsizei") int maxdrawcount, @NativeType("GLsizei") int stride) {
-        GL46C.glMultiDrawArraysIndirectCount(mode, indirect, drawcount, maxdrawcount, stride);
-    }
-
-    /** {@code void glMultiDrawElementsIndirectCount(GLenum mode, GLenum type, void const * indirect, GLintptr drawcount, GLsizei maxdrawcount, GLsizei stride)} */
-    public static void glMultiDrawElementsIndirectCount(@NativeType("GLenum") int mode, @NativeType("GLenum") int type, @NativeType("void const *") int[] indirect, @NativeType("GLintptr") long drawcount, @NativeType("GLsizei") int maxdrawcount, @NativeType("GLsizei") int stride) {
-        GL46C.glMultiDrawElementsIndirectCount(mode, type, indirect, drawcount, maxdrawcount, stride);
-    }
-
-    /** {@code void glSpecializeShader(GLuint shader, GLchar const * pEntryPoint, GLuint numSpecializationConstants, GLuint const * pConstantIndex, GLuint const * pConstantValue)} */
-    public static void glSpecializeShader(@NativeType("GLuint") int shader, @NativeType("GLchar const *") ByteBuffer pEntryPoint, @NativeType("GLuint const *") int @Nullable [] pConstantIndex, @NativeType("GLuint const *") int @Nullable [] pConstantValue) {
-        GL46C.glSpecializeShader(shader, pEntryPoint, pConstantIndex, pConstantValue);
-    }
-
-    /** {@code void glSpecializeShader(GLuint shader, GLchar const * pEntryPoint, GLuint numSpecializationConstants, GLuint const * pConstantIndex, GLuint const * pConstantValue)} */
-    public static void glSpecializeShader(@NativeType("GLuint") int shader, @NativeType("GLchar const *") CharSequence pEntryPoint, @NativeType("GLuint const *") int @Nullable [] pConstantIndex, @NativeType("GLuint const *") int @Nullable [] pConstantValue) {
+    public static void glSpecializeShader(@NativeType("GLuint") int shader, @NativeType("GLchar const *") CharSequence pEntryPoint, @Nullable @NativeType("GLuint const *") IntBuffer pConstantIndex, @Nullable @NativeType("GLuint const *") IntBuffer pConstantValue) {
         GL46C.glSpecializeShader(shader, pEntryPoint, pConstantIndex, pConstantValue);
     }
 

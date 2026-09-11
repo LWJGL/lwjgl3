@@ -5,15 +5,28 @@
  */
 package org.lwjgl.openxr;
 
-import org.lwjgl.*;
+import java.lang.foreign.*;
 
+import org.lwjgl.*;
 import org.lwjgl.system.*;
+import org.lwjgl.system.ffm.*;
 
 import static org.lwjgl.system.Checks.*;
-import static org.lwjgl.system.JNI.*;
 import static org.lwjgl.system.MemoryUtil.*;
+import static org.lwjgl.system.ffm.FFM.*;
 
 public class HTCBodyTracking {
+
+    public static final Binding $ = ffmGenerate(Binding.class, XR.LIBRARY_CONFIG);
+
+    @FFMFunctionAddress
+    @FFMPrefix("xr")
+    public interface Binding {
+        int CreateBodyTrackerHTC(MemorySegment __functionAddress, @FFMPointer long session, @FFMPointer long createInfo, @FFMPointer long bodyTracker);
+        int DestroyBodyTrackerHTC(MemorySegment __functionAddress, @FFMPointer long bodyTracker);
+        int LocateBodyJointsHTC(MemorySegment __functionAddress, @FFMPointer long bodyTracker, @FFMPointer long locateInfo, @FFMPointer long locations);
+        int GetBodySkeletonHTC(MemorySegment __functionAddress, @FFMPointer long bodyTracker, @FFMPointer long baseSpace, @FFMUnsigned int skeletonGenerationId, @FFMPointer long skeleton);
+    }
 
     public static final int XR_HTC_body_tracking_SPEC_VERSION = 1;
 
@@ -73,16 +86,12 @@ public class HTCBodyTracking {
 
     /** {@code XrResult xrCreateBodyTrackerHTC(XrSession session, XrBodyTrackerCreateInfoHTC const * createInfo, XrBodyTrackerHTC * bodyTracker)} */
     public static int nxrCreateBodyTrackerHTC(XrSession session, long createInfo, long bodyTracker) {
-        long __functionAddress = session.getCapabilities().xrCreateBodyTrackerHTC;
-        if (CHECKS) {
-            check(__functionAddress);
-        }
-        return callPPPI(session.address(), createInfo, bodyTracker, __functionAddress);
+        var __functionAddress = session.capabilities().xrCreateBodyTrackerHTC;
+        return $.CreateBodyTrackerHTC(__functionAddress, session.address(), createInfo, bodyTracker);
     }
 
     /** {@code XrResult xrCreateBodyTrackerHTC(XrSession session, XrBodyTrackerCreateInfoHTC const * createInfo, XrBodyTrackerHTC * bodyTracker)} */
-    @NativeType("XrResult")
-    public static int xrCreateBodyTrackerHTC(XrSession session, @NativeType("XrBodyTrackerCreateInfoHTC const *") XrBodyTrackerCreateInfoHTC createInfo, @NativeType("XrBodyTrackerHTC *") PointerBuffer bodyTracker) {
+    public static @NativeType("XrResult") int xrCreateBodyTrackerHTC(XrSession session, @NativeType("XrBodyTrackerCreateInfoHTC const *") XrBodyTrackerCreateInfoHTC createInfo, @NativeType("XrBodyTrackerHTC *") PointerBuffer bodyTracker) {
         if (CHECKS) {
             check(bodyTracker, 1);
         }
@@ -92,30 +101,24 @@ public class HTCBodyTracking {
     // --- [ xrDestroyBodyTrackerHTC ] ---
 
     /** {@code XrResult xrDestroyBodyTrackerHTC(XrBodyTrackerHTC bodyTracker)} */
-    @NativeType("XrResult")
-    public static int xrDestroyBodyTrackerHTC(XrBodyTrackerHTC bodyTracker) {
-        long __functionAddress = bodyTracker.getCapabilities().xrDestroyBodyTrackerHTC;
-        if (CHECKS) {
-            check(__functionAddress);
-        }
-        return callPI(bodyTracker.address(), __functionAddress);
+    public static @NativeType("XrResult") int xrDestroyBodyTrackerHTC(XrBodyTrackerHTC bodyTracker) {
+        var __functionAddress = bodyTracker.capabilities().xrDestroyBodyTrackerHTC;
+        return $.DestroyBodyTrackerHTC(__functionAddress, bodyTracker.address());
     }
 
     // --- [ xrLocateBodyJointsHTC ] ---
 
     /** {@code XrResult xrLocateBodyJointsHTC(XrBodyTrackerHTC bodyTracker, XrBodyJointsLocateInfoHTC const * locateInfo, XrBodyJointLocationsHTC * locations)} */
     public static int nxrLocateBodyJointsHTC(XrBodyTrackerHTC bodyTracker, long locateInfo, long locations) {
-        long __functionAddress = bodyTracker.getCapabilities().xrLocateBodyJointsHTC;
+        var __functionAddress = bodyTracker.capabilities().xrLocateBodyJointsHTC;
         if (CHECKS) {
-            check(__functionAddress);
             XrBodyJointsLocateInfoHTC.validate(locateInfo);
         }
-        return callPPPI(bodyTracker.address(), locateInfo, locations, __functionAddress);
+        return $.LocateBodyJointsHTC(__functionAddress, bodyTracker.address(), locateInfo, locations);
     }
 
     /** {@code XrResult xrLocateBodyJointsHTC(XrBodyTrackerHTC bodyTracker, XrBodyJointsLocateInfoHTC const * locateInfo, XrBodyJointLocationsHTC * locations)} */
-    @NativeType("XrResult")
-    public static int xrLocateBodyJointsHTC(XrBodyTrackerHTC bodyTracker, @NativeType("XrBodyJointsLocateInfoHTC const *") XrBodyJointsLocateInfoHTC locateInfo, @NativeType("XrBodyJointLocationsHTC *") XrBodyJointLocationsHTC locations) {
+    public static @NativeType("XrResult") int xrLocateBodyJointsHTC(XrBodyTrackerHTC bodyTracker, @NativeType("XrBodyJointsLocateInfoHTC const *") XrBodyJointsLocateInfoHTC locateInfo, @NativeType("XrBodyJointLocationsHTC *") XrBodyJointLocationsHTC locations) {
         return nxrLocateBodyJointsHTC(bodyTracker, locateInfo.address(), locations.address());
     }
 
@@ -123,16 +126,12 @@ public class HTCBodyTracking {
 
     /** {@code XrResult xrGetBodySkeletonHTC(XrBodyTrackerHTC bodyTracker, XrSpace baseSpace, uint32_t skeletonGenerationId, XrBodySkeletonHTC * skeleton)} */
     public static int nxrGetBodySkeletonHTC(XrBodyTrackerHTC bodyTracker, XrSpace baseSpace, int skeletonGenerationId, long skeleton) {
-        long __functionAddress = bodyTracker.getCapabilities().xrGetBodySkeletonHTC;
-        if (CHECKS) {
-            check(__functionAddress);
-        }
-        return callPPPI(bodyTracker.address(), baseSpace.address(), skeletonGenerationId, skeleton, __functionAddress);
+        var __functionAddress = bodyTracker.capabilities().xrGetBodySkeletonHTC;
+        return $.GetBodySkeletonHTC(__functionAddress, bodyTracker.address(), baseSpace.address(), skeletonGenerationId, skeleton);
     }
 
     /** {@code XrResult xrGetBodySkeletonHTC(XrBodyTrackerHTC bodyTracker, XrSpace baseSpace, uint32_t skeletonGenerationId, XrBodySkeletonHTC * skeleton)} */
-    @NativeType("XrResult")
-    public static int xrGetBodySkeletonHTC(XrBodyTrackerHTC bodyTracker, XrSpace baseSpace, @NativeType("uint32_t") int skeletonGenerationId, @NativeType("XrBodySkeletonHTC *") XrBodySkeletonHTC skeleton) {
+    public static @NativeType("XrResult") int xrGetBodySkeletonHTC(XrBodyTrackerHTC bodyTracker, XrSpace baseSpace, @NativeType("uint32_t") int skeletonGenerationId, @NativeType("XrBodySkeletonHTC *") XrBodySkeletonHTC skeleton) {
         return nxrGetBodySkeletonHTC(bodyTracker, baseSpace, skeletonGenerationId, skeleton.address());
     }
 

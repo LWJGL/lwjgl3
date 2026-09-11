@@ -14,15 +14,14 @@ import org.lwjgl.system.*;
 
 import static org.lwjgl.system.Checks.*;
 import static org.lwjgl.system.MemoryUtil.*;
-import static org.lwjgl.system.MemoryStack.*;
 
 /**
  * <pre><code>
  * struct OpusFileCallbacks {
- *     {@link OPReadFuncI op_read_func} read;
- *     {@link OPSeekFuncI op_seek_func} seek;
- *     {@link OPTellFuncI op_tell_func} tell;
- *     {@link OPCloseFuncI op_close_func} close;
+ *     {@link OPReadFunc op_read_func} read;
+ *     {@link OPSeekFunc op_seek_func} seek;
+ *     {@link OPTellFunc op_tell_func} tell;
+ *     {@link OPCloseFunc op_close_func} close;
  * }</code></pre>
  */
 public class OpusFileCallbacks extends Struct<OpusFileCallbacks> implements NativeResource {
@@ -41,12 +40,12 @@ public class OpusFileCallbacks extends Struct<OpusFileCallbacks> implements Nati
         CLOSE;
 
     static {
-        java.util.Objects.requireNonNull(OPReadFuncI.DESCRIPTOR);
-        java.util.Objects.requireNonNull(OPSeekFuncI.DESCRIPTOR);
-        java.util.Objects.requireNonNull(OPTellFuncI.DESCRIPTOR);
-        java.util.Objects.requireNonNull(OPCloseFuncI.DESCRIPTOR);
+        java.util.Objects.requireNonNull(OPReadFunc.$);
+        java.util.Objects.requireNonNull(OPSeekFunc.$);
+        java.util.Objects.requireNonNull(OPTellFunc.$);
+        java.util.Objects.requireNonNull(OPCloseFunc.$);
 
-        Layout layout = __struct(
+        var layout = __struct(
             __member(POINTER_SIZE),
             __member(POINTER_SIZE),
             __member(POINTER_SIZE),
@@ -78,46 +77,42 @@ public class OpusFileCallbacks extends Struct<OpusFileCallbacks> implements Nati
      * <p>The created instance holds a strong reference to the container object.</p>
      */
     public OpusFileCallbacks(ByteBuffer container) {
-        super(memAddress(container), __checkContainer(container, SIZEOF));
+        __checkContainer(container, SIZEOF);
+        super(memAddress(container), container);
     }
 
     @Override
     public int sizeof() { return SIZEOF; }
 
     /** @return the value of the {@code read} field. */
-    @NativeType("op_read_func")
-    public OPReadFunc read() { return nread(address()); }
+    public @NativeType("op_read_func") OPReadFunc read() { return nread(address()); }
     /** @return the value of the {@code seek} field. */
-    @NativeType("op_seek_func")
-    public @Nullable OPSeekFunc seek() { return nseek(address()); }
+    public @Nullable @NativeType("op_seek_func") OPSeekFunc seek() { return nseek(address()); }
     /** @return the value of the {@code tell} field. */
-    @NativeType("op_tell_func")
-    public @Nullable OPTellFunc tell() { return ntell(address()); }
+    public @Nullable @NativeType("op_tell_func") OPTellFunc tell() { return ntell(address()); }
     /** @return the value of the {@code close} field. */
-    @NativeType("op_close_func")
-    public @Nullable OPCloseFunc close$() { return nclose$(address()); }
+    public @Nullable @NativeType("op_close_func") OPCloseFunc close$() { return nclose$(address()); }
 
     /** Sets the specified value to the {@code read} field. */
-    public OpusFileCallbacks read(@NativeType("op_read_func") OPReadFuncI value) { nread(address(), value); return this; }
+    public OpusFileCallbacks read(@NativeType("op_read_func") OPReadFunc value) { nread(address(), value); return this; }
     /** Sets the specified value to the {@code seek} field. */
-    public OpusFileCallbacks seek(@Nullable @NativeType("op_seek_func") OPSeekFuncI value) { nseek(address(), value); return this; }
+    public OpusFileCallbacks seek(@Nullable @NativeType("op_seek_func") OPSeekFunc value) { nseek(address(), value); return this; }
     /** Sets the specified value to the {@code tell} field. */
-    public OpusFileCallbacks tell(@Nullable @NativeType("op_tell_func") OPTellFuncI value) { ntell(address(), value); return this; }
+    public OpusFileCallbacks tell(@Nullable @NativeType("op_tell_func") OPTellFunc value) { ntell(address(), value); return this; }
     /** Sets the specified value to the {@code close} field. */
-    public OpusFileCallbacks close$(@Nullable @NativeType("op_close_func") OPCloseFuncI value) { nclose$(address(), value); return this; }
+    public OpusFileCallbacks close$(@Nullable @NativeType("op_close_func") OPCloseFunc value) { nclose$(address(), value); return this; }
 
     /** Initializes this struct with the specified values. */
     public OpusFileCallbacks set(
-        OPReadFuncI read,
-        OPSeekFuncI seek,
-        OPTellFuncI tell,
-        OPCloseFuncI close$
+        OPReadFunc read,
+        @Nullable OPSeekFunc seek,
+        @Nullable OPTellFunc tell,
+        @Nullable OPCloseFunc close$
     ) {
         read(read);
         seek(seek);
         tell(tell);
         close$(close$);
-
         return this;
     }
 
@@ -147,7 +142,7 @@ public class OpusFileCallbacks extends Struct<OpusFileCallbacks> implements Nati
 
     /** Returns a new {@code OpusFileCallbacks} instance allocated with {@link BufferUtils}. */
     public static OpusFileCallbacks create() {
-        ByteBuffer container = BufferUtils.createByteBuffer(SIZEOF);
+        var container = BufferUtils.createByteBuffer(SIZEOF);
         return new OpusFileCallbacks(memAddress(container), container);
     }
 
@@ -185,7 +180,7 @@ public class OpusFileCallbacks extends Struct<OpusFileCallbacks> implements Nati
      * @param capacity the buffer capacity
      */
     public static OpusFileCallbacks.Buffer create(int capacity) {
-        ByteBuffer container = __create(capacity, SIZEOF);
+        var container = __create(capacity, SIZEOF);
         return new Buffer(memAddress(container), container, -1, 0, capacity, capacity);
     }
 
@@ -244,23 +239,23 @@ public class OpusFileCallbacks extends Struct<OpusFileCallbacks> implements Nati
 
     // -----------------------------------
 
-    /** Unsafe version of {@link #read}. */
+    /** Unsafe version of {@link #read() read}. */
     public static OPReadFunc nread(long struct) { return OPReadFunc.create(memGetAddress(struct + OpusFileCallbacks.READ)); }
-    /** Unsafe version of {@link #seek}. */
+    /** Unsafe version of {@link #seek() seek}. */
     public static @Nullable OPSeekFunc nseek(long struct) { return OPSeekFunc.createSafe(memGetAddress(struct + OpusFileCallbacks.SEEK)); }
-    /** Unsafe version of {@link #tell}. */
+    /** Unsafe version of {@link #tell() tell}. */
     public static @Nullable OPTellFunc ntell(long struct) { return OPTellFunc.createSafe(memGetAddress(struct + OpusFileCallbacks.TELL)); }
-    /** Unsafe version of {@link #close$}. */
+    /** Unsafe version of {@link #close$() close$}. */
     public static @Nullable OPCloseFunc nclose$(long struct) { return OPCloseFunc.createSafe(memGetAddress(struct + OpusFileCallbacks.CLOSE)); }
 
-    /** Unsafe version of {@link #read(OPReadFuncI) read}. */
-    public static void nread(long struct, OPReadFuncI value) { memPutAddress(struct + OpusFileCallbacks.READ, value.address()); }
-    /** Unsafe version of {@link #seek(OPSeekFuncI) seek}. */
-    public static void nseek(long struct, @Nullable OPSeekFuncI value) { memPutAddress(struct + OpusFileCallbacks.SEEK, memAddressSafe(value)); }
-    /** Unsafe version of {@link #tell(OPTellFuncI) tell}. */
-    public static void ntell(long struct, @Nullable OPTellFuncI value) { memPutAddress(struct + OpusFileCallbacks.TELL, memAddressSafe(value)); }
-    /** Unsafe version of {@link #close$(OPCloseFuncI) close$}. */
-    public static void nclose$(long struct, @Nullable OPCloseFuncI value) { memPutAddress(struct + OpusFileCallbacks.CLOSE, memAddressSafe(value)); }
+    /** Unsafe version of {@link #read(OPReadFunc) read}. */
+    public static void nread(long struct, OPReadFunc value) { memPutAddress(struct + OpusFileCallbacks.READ, value.address()); }
+    /** Unsafe version of {@link #seek(OPSeekFunc) seek}. */
+    public static void nseek(long struct, @Nullable OPSeekFunc value) { memPutAddress(struct + OpusFileCallbacks.SEEK, memAddressSafe(value)); }
+    /** Unsafe version of {@link #tell(OPTellFunc) tell}. */
+    public static void ntell(long struct, @Nullable OPTellFunc value) { memPutAddress(struct + OpusFileCallbacks.TELL, memAddressSafe(value)); }
+    /** Unsafe version of {@link #close$(OPCloseFunc) close$}. */
+    public static void nclose$(long struct, @Nullable OPCloseFunc value) { memPutAddress(struct + OpusFileCallbacks.CLOSE, memAddressSafe(value)); }
 
     /**
      * Validates pointer members that should not be {@code NULL}.
@@ -315,26 +310,22 @@ public class OpusFileCallbacks extends Struct<OpusFileCallbacks> implements Nati
         }
 
         /** @return the value of the {@code read} field. */
-        @NativeType("op_read_func")
-        public OPReadFunc read() { return OpusFileCallbacks.nread(address()); }
+        public @NativeType("op_read_func") OPReadFunc read() { return OpusFileCallbacks.nread(address()); }
         /** @return the value of the {@code seek} field. */
-        @NativeType("op_seek_func")
-        public @Nullable OPSeekFunc seek() { return OpusFileCallbacks.nseek(address()); }
+        public @Nullable @NativeType("op_seek_func") OPSeekFunc seek() { return OpusFileCallbacks.nseek(address()); }
         /** @return the value of the {@code tell} field. */
-        @NativeType("op_tell_func")
-        public @Nullable OPTellFunc tell() { return OpusFileCallbacks.ntell(address()); }
+        public @Nullable @NativeType("op_tell_func") OPTellFunc tell() { return OpusFileCallbacks.ntell(address()); }
         /** @return the value of the {@code close} field. */
-        @NativeType("op_close_func")
-        public @Nullable OPCloseFunc close$() { return OpusFileCallbacks.nclose$(address()); }
+        public @Nullable @NativeType("op_close_func") OPCloseFunc close$() { return OpusFileCallbacks.nclose$(address()); }
 
         /** Sets the specified value to the {@code read} field. */
-        public OpusFileCallbacks.Buffer read(@NativeType("op_read_func") OPReadFuncI value) { OpusFileCallbacks.nread(address(), value); return this; }
+        public OpusFileCallbacks.Buffer read(@NativeType("op_read_func") OPReadFunc value) { OpusFileCallbacks.nread(address(), value); return this; }
         /** Sets the specified value to the {@code seek} field. */
-        public OpusFileCallbacks.Buffer seek(@Nullable @NativeType("op_seek_func") OPSeekFuncI value) { OpusFileCallbacks.nseek(address(), value); return this; }
+        public OpusFileCallbacks.Buffer seek(@Nullable @NativeType("op_seek_func") OPSeekFunc value) { OpusFileCallbacks.nseek(address(), value); return this; }
         /** Sets the specified value to the {@code tell} field. */
-        public OpusFileCallbacks.Buffer tell(@Nullable @NativeType("op_tell_func") OPTellFuncI value) { OpusFileCallbacks.ntell(address(), value); return this; }
+        public OpusFileCallbacks.Buffer tell(@Nullable @NativeType("op_tell_func") OPTellFunc value) { OpusFileCallbacks.ntell(address(), value); return this; }
         /** Sets the specified value to the {@code close} field. */
-        public OpusFileCallbacks.Buffer close$(@Nullable @NativeType("op_close_func") OPCloseFuncI value) { OpusFileCallbacks.nclose$(address(), value); return this; }
+        public OpusFileCallbacks.Buffer close$(@Nullable @NativeType("op_close_func") OPCloseFunc value) { OpusFileCallbacks.nclose$(address(), value); return this; }
 
     }
 

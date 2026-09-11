@@ -72,7 +72,7 @@ public class NkPanel extends Struct<NkPanel> {
         NkRowLayout.createSafe(NULL);
         NkChart.createSafe(NULL);
 
-        Layout layout = __struct(
+        var layout = __struct(
             __member(4),
             __member(4),
             __member(NkRect.SIZEOF, NkRect.ALIGNOF),
@@ -132,27 +132,23 @@ public class NkPanel extends Struct<NkPanel> {
      * <p>The created instance holds a strong reference to the container object.</p>
      */
     public NkPanel(ByteBuffer container) {
-        super(memAddress(container), __checkContainer(container, SIZEOF));
+        __checkContainer(container, SIZEOF);
+        super(memAddress(container), container);
     }
 
     @Override
     public int sizeof() { return SIZEOF; }
 
     /** @return the value of the {@code type} field. */
-    @NativeType("enum nk_panel_type")
-    public int type() { return ntype(address()); }
+    public @NativeType("enum nk_panel_type") int type() { return ntype(address()); }
     /** @return the value of the {@code flags} field. */
-    @NativeType("nk_flags")
-    public int flags() { return nflags(address()); }
+    public @NativeType("nk_flags") int flags() { return nflags(address()); }
     /** @return a {@link NkRect} view of the {@code bounds} field. */
-    @NativeType("struct nk_rect")
-    public NkRect bounds() { return nbounds(address()); }
+    public @NativeType("struct nk_rect") NkRect bounds() { return nbounds(address()); }
     /** @return a {@link IntBuffer} view of the data pointed to by the {@code offset_x} field. */
-    @NativeType("nk_uint *")
-    public IntBuffer offset_x(int capacity) { return noffset_x(address(), capacity); }
+    public @NativeType("nk_uint *") IntBuffer offset_x(int capacity) { return noffset_x(address(), capacity); }
     /** @return a {@link IntBuffer} view of the data pointed to by the {@code offset_y} field. */
-    @NativeType("nk_uint *")
-    public IntBuffer offset_y(int capacity) { return noffset_y(address(), capacity); }
+    public @NativeType("nk_uint *") IntBuffer offset_y(int capacity) { return noffset_y(address(), capacity); }
     /** @return the value of the {@code at_x} field. */
     public float at_x() { return nat_x(address()); }
     /** @return the value of the {@code at_y} field. */
@@ -166,26 +162,19 @@ public class NkPanel extends Struct<NkPanel> {
     /** @return the value of the {@code border} field. */
     public float border() { return nborder(address()); }
     /** @return the value of the {@code has_scrolling} field. */
-    @NativeType("unsigned int")
-    public int has_scrolling() { return nhas_scrolling(address()); }
+    public @NativeType("unsigned int") int has_scrolling() { return nhas_scrolling(address()); }
     /** @return a {@link NkRect} view of the {@code clip} field. */
-    @NativeType("struct nk_rect")
-    public NkRect clip() { return nclip(address()); }
+    public @NativeType("struct nk_rect") NkRect clip() { return nclip(address()); }
     /** @return a {@link NkMenuState} view of the {@code menu} field. */
-    @NativeType("struct nk_menu_state")
-    public NkMenuState menu() { return nmenu(address()); }
+    public @NativeType("struct nk_menu_state") NkMenuState menu() { return nmenu(address()); }
     /** @return a {@link NkRowLayout} view of the {@code row} field. */
-    @NativeType("struct nk_row_layout")
-    public NkRowLayout row() { return nrow(address()); }
+    public @NativeType("struct nk_row_layout") NkRowLayout row() { return nrow(address()); }
     /** @return a {@link NkChart} view of the {@code chart} field. */
-    @NativeType("struct nk_chart")
-    public NkChart chart() { return nchart(address()); }
+    public @NativeType("struct nk_chart") NkChart chart() { return nchart(address()); }
     /** @return a {@link NkCommandBuffer} view of the struct pointed to by the {@code buffer} field. */
-    @NativeType("struct nk_command_buffer *")
-    public NkCommandBuffer buffer() { return nbuffer(address()); }
+    public @NativeType("struct nk_command_buffer *") NkCommandBuffer buffer() { return nbuffer(address()); }
     /** @return a {@link NkPanel} view of the struct pointed to by the {@code parent} field. */
-    @NativeType("struct nk_panel *")
-    public NkPanel parent() { return nparent(address()); }
+    public @NativeType("struct nk_panel *") NkPanel parent() { return nparent(address()); }
 
     // -----------------------------------
 
@@ -216,41 +205,41 @@ public class NkPanel extends Struct<NkPanel> {
 
     // -----------------------------------
 
-    /** Unsafe version of {@link #type}. */
+    /** Unsafe version of {@link #type() type}. */
     public static int ntype(long struct) { return memGetInt(struct + NkPanel.TYPE); }
-    /** Unsafe version of {@link #flags}. */
+    /** Unsafe version of {@link #flags() flags}. */
     public static int nflags(long struct) { return memGetInt(struct + NkPanel.FLAGS); }
-    /** Unsafe version of {@link #bounds}. */
+    /** Unsafe version of {@link #bounds() bounds}. */
     public static NkRect nbounds(long struct) { return NkRect.create(struct + NkPanel.BOUNDS); }
     /** Unsafe version of {@link #offset_x(int) offset_x}. */
     public static IntBuffer noffset_x(long struct, int capacity) { return memIntBuffer(memGetAddress(struct + NkPanel.OFFSET_X), capacity); }
     /** Unsafe version of {@link #offset_y(int) offset_y}. */
     public static IntBuffer noffset_y(long struct, int capacity) { return memIntBuffer(memGetAddress(struct + NkPanel.OFFSET_Y), capacity); }
-    /** Unsafe version of {@link #at_x}. */
+    /** Unsafe version of {@link #at_x() at_x}. */
     public static float nat_x(long struct) { return memGetFloat(struct + NkPanel.AT_X); }
-    /** Unsafe version of {@link #at_y}. */
+    /** Unsafe version of {@link #at_y() at_y}. */
     public static float nat_y(long struct) { return memGetFloat(struct + NkPanel.AT_Y); }
-    /** Unsafe version of {@link #max_x}. */
+    /** Unsafe version of {@link #max_x() max_x}. */
     public static float nmax_x(long struct) { return memGetFloat(struct + NkPanel.MAX_X); }
-    /** Unsafe version of {@link #footer_height}. */
+    /** Unsafe version of {@link #footer_height() footer_height}. */
     public static float nfooter_height(long struct) { return memGetFloat(struct + NkPanel.FOOTER_HEIGHT); }
-    /** Unsafe version of {@link #header_height}. */
+    /** Unsafe version of {@link #header_height() header_height}. */
     public static float nheader_height(long struct) { return memGetFloat(struct + NkPanel.HEADER_HEIGHT); }
-    /** Unsafe version of {@link #border}. */
+    /** Unsafe version of {@link #border() border}. */
     public static float nborder(long struct) { return memGetFloat(struct + NkPanel.BORDER); }
-    /** Unsafe version of {@link #has_scrolling}. */
+    /** Unsafe version of {@link #has_scrolling() has_scrolling}. */
     public static int nhas_scrolling(long struct) { return memGetInt(struct + NkPanel.HAS_SCROLLING); }
-    /** Unsafe version of {@link #clip}. */
+    /** Unsafe version of {@link #clip() clip}. */
     public static NkRect nclip(long struct) { return NkRect.create(struct + NkPanel.CLIP); }
-    /** Unsafe version of {@link #menu}. */
+    /** Unsafe version of {@link #menu() menu}. */
     public static NkMenuState nmenu(long struct) { return NkMenuState.create(struct + NkPanel.MENU); }
-    /** Unsafe version of {@link #row}. */
+    /** Unsafe version of {@link #row() row}. */
     public static NkRowLayout nrow(long struct) { return NkRowLayout.create(struct + NkPanel.ROW); }
-    /** Unsafe version of {@link #chart}. */
+    /** Unsafe version of {@link #chart() chart}. */
     public static NkChart nchart(long struct) { return NkChart.create(struct + NkPanel.CHART); }
-    /** Unsafe version of {@link #buffer}. */
+    /** Unsafe version of {@link #buffer() buffer}. */
     public static NkCommandBuffer nbuffer(long struct) { return NkCommandBuffer.create(memGetAddress(struct + NkPanel.BUFFER)); }
-    /** Unsafe version of {@link #parent}. */
+    /** Unsafe version of {@link #parent() parent}. */
     public static NkPanel nparent(long struct) { return NkPanel.create(memGetAddress(struct + NkPanel.PARENT)); }
 
     // -----------------------------------
@@ -297,20 +286,15 @@ public class NkPanel extends Struct<NkPanel> {
         }
 
         /** @return the value of the {@code type} field. */
-        @NativeType("enum nk_panel_type")
-        public int type() { return NkPanel.ntype(address()); }
+        public @NativeType("enum nk_panel_type") int type() { return NkPanel.ntype(address()); }
         /** @return the value of the {@code flags} field. */
-        @NativeType("nk_flags")
-        public int flags() { return NkPanel.nflags(address()); }
+        public @NativeType("nk_flags") int flags() { return NkPanel.nflags(address()); }
         /** @return a {@link NkRect} view of the {@code bounds} field. */
-        @NativeType("struct nk_rect")
-        public NkRect bounds() { return NkPanel.nbounds(address()); }
+        public @NativeType("struct nk_rect") NkRect bounds() { return NkPanel.nbounds(address()); }
         /** @return a {@link IntBuffer} view of the data pointed to by the {@code offset_x} field. */
-        @NativeType("nk_uint *")
-        public IntBuffer offset_x(int capacity) { return NkPanel.noffset_x(address(), capacity); }
+        public @NativeType("nk_uint *") IntBuffer offset_x(int capacity) { return NkPanel.noffset_x(address(), capacity); }
         /** @return a {@link IntBuffer} view of the data pointed to by the {@code offset_y} field. */
-        @NativeType("nk_uint *")
-        public IntBuffer offset_y(int capacity) { return NkPanel.noffset_y(address(), capacity); }
+        public @NativeType("nk_uint *") IntBuffer offset_y(int capacity) { return NkPanel.noffset_y(address(), capacity); }
         /** @return the value of the {@code at_x} field. */
         public float at_x() { return NkPanel.nat_x(address()); }
         /** @return the value of the {@code at_y} field. */
@@ -324,26 +308,19 @@ public class NkPanel extends Struct<NkPanel> {
         /** @return the value of the {@code border} field. */
         public float border() { return NkPanel.nborder(address()); }
         /** @return the value of the {@code has_scrolling} field. */
-        @NativeType("unsigned int")
-        public int has_scrolling() { return NkPanel.nhas_scrolling(address()); }
+        public @NativeType("unsigned int") int has_scrolling() { return NkPanel.nhas_scrolling(address()); }
         /** @return a {@link NkRect} view of the {@code clip} field. */
-        @NativeType("struct nk_rect")
-        public NkRect clip() { return NkPanel.nclip(address()); }
+        public @NativeType("struct nk_rect") NkRect clip() { return NkPanel.nclip(address()); }
         /** @return a {@link NkMenuState} view of the {@code menu} field. */
-        @NativeType("struct nk_menu_state")
-        public NkMenuState menu() { return NkPanel.nmenu(address()); }
+        public @NativeType("struct nk_menu_state") NkMenuState menu() { return NkPanel.nmenu(address()); }
         /** @return a {@link NkRowLayout} view of the {@code row} field. */
-        @NativeType("struct nk_row_layout")
-        public NkRowLayout row() { return NkPanel.nrow(address()); }
+        public @NativeType("struct nk_row_layout") NkRowLayout row() { return NkPanel.nrow(address()); }
         /** @return a {@link NkChart} view of the {@code chart} field. */
-        @NativeType("struct nk_chart")
-        public NkChart chart() { return NkPanel.nchart(address()); }
+        public @NativeType("struct nk_chart") NkChart chart() { return NkPanel.nchart(address()); }
         /** @return a {@link NkCommandBuffer} view of the struct pointed to by the {@code buffer} field. */
-        @NativeType("struct nk_command_buffer *")
-        public NkCommandBuffer buffer() { return NkPanel.nbuffer(address()); }
+        public @NativeType("struct nk_command_buffer *") NkCommandBuffer buffer() { return NkPanel.nbuffer(address()); }
         /** @return a {@link NkPanel} view of the struct pointed to by the {@code parent} field. */
-        @NativeType("struct nk_panel *")
-        public NkPanel parent() { return NkPanel.nparent(address()); }
+        public @NativeType("struct nk_panel *") NkPanel parent() { return NkPanel.nparent(address()); }
 
     }
 

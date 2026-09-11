@@ -10,7 +10,6 @@ import java.nio.*;
 import org.lwjgl.system.*;
 
 import static org.lwjgl.system.Checks.*;
-import static org.lwjgl.system.JNI.*;
 import static org.lwjgl.system.MemoryStack.*;
 import static org.lwjgl.system.MemoryUtil.*;
 
@@ -41,11 +40,11 @@ public class EXTDrawBuffers2 {
     }
 
     /** {@code void glGetBooleanIndexedvEXT(GLenum target, GLuint index, GLboolean * data)} */
-    @NativeType("void")
-    public static boolean glGetBooleanIndexedEXT(@NativeType("GLenum") int target, @NativeType("GLuint") int index) {
-        MemoryStack stack = stackGet(); int stackPointer = stack.getPointer();
+    public static @NativeType("void") boolean glGetBooleanIndexedEXT(@NativeType("GLenum") int target, @NativeType("GLuint") int index) {
+        var stack = stackGet();
+        var stackPointer = stack.getPointer();
         try {
-            ByteBuffer data = stack.calloc(1);
+            var data = stack.calloc(1);
             nglGetBooleanIndexedvEXT(target, index, memAddress(data));
             return data.get(0) != 0;
         } finally {
@@ -67,11 +66,11 @@ public class EXTDrawBuffers2 {
     }
 
     /** {@code void glGetIntegerIndexedvEXT(GLenum target, GLuint index, GLint * data)} */
-    @NativeType("void")
-    public static int glGetIntegerIndexedEXT(@NativeType("GLenum") int target, @NativeType("GLuint") int index) {
-        MemoryStack stack = stackGet(); int stackPointer = stack.getPointer();
+    public static @NativeType("void") int glGetIntegerIndexedEXT(@NativeType("GLenum") int target, @NativeType("GLuint") int index) {
+        var stack = stackGet();
+        var stackPointer = stack.getPointer();
         try {
-            IntBuffer data = stack.callocInt(1);
+            var data = stack.callocInt(1);
             nglGetIntegerIndexedvEXT(target, index, memAddress(data));
             return data.get(0);
         } finally {
@@ -92,17 +91,6 @@ public class EXTDrawBuffers2 {
     // --- [ glIsEnabledIndexedEXT ] ---
 
     /** {@code GLboolean glIsEnabledIndexedEXT(GLenum target, GLuint index)} */
-    @NativeType("GLboolean")
-    public static native boolean glIsEnabledIndexedEXT(@NativeType("GLenum") int target, @NativeType("GLuint") int index);
-
-    /** {@code void glGetIntegerIndexedvEXT(GLenum target, GLuint index, GLint * data)} */
-    public static void glGetIntegerIndexedvEXT(@NativeType("GLenum") int target, @NativeType("GLuint") int index, @NativeType("GLint *") int[] data) {
-        long __functionAddress = GL.getICD().glGetIntegerIndexedvEXT;
-        if (CHECKS) {
-            check(__functionAddress);
-            check(data, 1);
-        }
-        callPV(target, index, data, __functionAddress);
-    }
+    public static native @NativeType("GLboolean") boolean glIsEnabledIndexedEXT(@NativeType("GLenum") int target, @NativeType("GLuint") int index);
 
 }

@@ -14,7 +14,6 @@ import org.lwjgl.system.*;
 
 import static org.lwjgl.system.Checks.*;
 import static org.lwjgl.system.MemoryUtil.*;
-import static org.lwjgl.system.MemoryStack.*;
 
 /**
  * <pre><code>
@@ -41,7 +40,7 @@ public class VkRenderPassStripeBeginInfoARM extends Struct<VkRenderPassStripeBeg
         PSTRIPEINFOS;
 
     static {
-        Layout layout = __struct(
+        var layout = __struct(
             __member(4),
             __member(POINTER_SIZE),
             __member(4),
@@ -73,24 +72,21 @@ public class VkRenderPassStripeBeginInfoARM extends Struct<VkRenderPassStripeBeg
      * <p>The created instance holds a strong reference to the container object.</p>
      */
     public VkRenderPassStripeBeginInfoARM(ByteBuffer container) {
-        super(memAddress(container), __checkContainer(container, SIZEOF));
+        __checkContainer(container, SIZEOF);
+        super(memAddress(container), container);
     }
 
     @Override
     public int sizeof() { return SIZEOF; }
 
     /** @return the value of the {@code sType} field. */
-    @NativeType("VkStructureType")
-    public int sType() { return nsType(address()); }
+    public @NativeType("VkStructureType") int sType() { return nsType(address()); }
     /** @return the value of the {@code pNext} field. */
-    @NativeType("void const *")
-    public long pNext() { return npNext(address()); }
+    public @NativeType("void const *") long pNext() { return npNext(address()); }
     /** @return the value of the {@code stripeInfoCount} field. */
-    @NativeType("uint32_t")
-    public int stripeInfoCount() { return nstripeInfoCount(address()); }
+    public @NativeType("uint32_t") int stripeInfoCount() { return nstripeInfoCount(address()); }
     /** @return a {@link VkRenderPassStripeInfoARM.Buffer} view of the struct array pointed to by the {@code pStripeInfos} field. */
-    @NativeType("VkRenderPassStripeInfoARM const *")
-    public VkRenderPassStripeInfoARM.Buffer pStripeInfos() { return npStripeInfos(address()); }
+    public @NativeType("VkRenderPassStripeInfoARM const *") VkRenderPassStripeInfoARM.Buffer pStripeInfos() { return npStripeInfos(address()); }
 
     /** Sets the specified value to the {@code sType} field. */
     public VkRenderPassStripeBeginInfoARM sType(@NativeType("VkStructureType") int value) { nsType(address(), value); return this; }
@@ -110,7 +106,6 @@ public class VkRenderPassStripeBeginInfoARM extends Struct<VkRenderPassStripeBeg
         sType(sType);
         pNext(pNext);
         pStripeInfos(pStripeInfos);
-
         return this;
     }
 
@@ -140,7 +135,7 @@ public class VkRenderPassStripeBeginInfoARM extends Struct<VkRenderPassStripeBeg
 
     /** Returns a new {@code VkRenderPassStripeBeginInfoARM} instance allocated with {@link BufferUtils}. */
     public static VkRenderPassStripeBeginInfoARM create() {
-        ByteBuffer container = BufferUtils.createByteBuffer(SIZEOF);
+        var container = BufferUtils.createByteBuffer(SIZEOF);
         return new VkRenderPassStripeBeginInfoARM(memAddress(container), container);
     }
 
@@ -178,7 +173,7 @@ public class VkRenderPassStripeBeginInfoARM extends Struct<VkRenderPassStripeBeg
      * @param capacity the buffer capacity
      */
     public static VkRenderPassStripeBeginInfoARM.Buffer create(int capacity) {
-        ByteBuffer container = __create(capacity, SIZEOF);
+        var container = __create(capacity, SIZEOF);
         return new Buffer(memAddress(container), container, -1, 0, capacity, capacity);
     }
 
@@ -237,13 +232,13 @@ public class VkRenderPassStripeBeginInfoARM extends Struct<VkRenderPassStripeBeg
 
     // -----------------------------------
 
-    /** Unsafe version of {@link #sType}. */
+    /** Unsafe version of {@link #sType() sType}. */
     public static int nsType(long struct) { return memGetInt(struct + VkRenderPassStripeBeginInfoARM.STYPE); }
-    /** Unsafe version of {@link #pNext}. */
+    /** Unsafe version of {@link #pNext() pNext}. */
     public static long npNext(long struct) { return memGetAddress(struct + VkRenderPassStripeBeginInfoARM.PNEXT); }
-    /** Unsafe version of {@link #stripeInfoCount}. */
+    /** Unsafe version of {@link #stripeInfoCount() stripeInfoCount}. */
     public static int nstripeInfoCount(long struct) { return memGetInt(struct + VkRenderPassStripeBeginInfoARM.STRIPEINFOCOUNT); }
-    /** Unsafe version of {@link #pStripeInfos}. */
+    /** Unsafe version of {@link #pStripeInfos() pStripeInfos}. */
     public static VkRenderPassStripeInfoARM.Buffer npStripeInfos(long struct) { return VkRenderPassStripeInfoARM.create(memGetAddress(struct + VkRenderPassStripeBeginInfoARM.PSTRIPEINFOS), nstripeInfoCount(struct)); }
 
     /** Unsafe version of {@link #sType(int) sType}. */
@@ -253,7 +248,10 @@ public class VkRenderPassStripeBeginInfoARM extends Struct<VkRenderPassStripeBeg
     /** Sets the specified value to the {@code stripeInfoCount} field of the specified {@code struct}. */
     public static void nstripeInfoCount(long struct, int value) { memPutInt(struct + VkRenderPassStripeBeginInfoARM.STRIPEINFOCOUNT, value); }
     /** Unsafe version of {@link #pStripeInfos(VkRenderPassStripeInfoARM.Buffer) pStripeInfos}. */
-    public static void npStripeInfos(long struct, VkRenderPassStripeInfoARM.Buffer value) { memPutAddress(struct + VkRenderPassStripeBeginInfoARM.PSTRIPEINFOS, value.address()); nstripeInfoCount(struct, value.remaining()); }
+    public static void npStripeInfos(long struct, VkRenderPassStripeInfoARM.Buffer value) {
+        memPutAddress(struct + VkRenderPassStripeBeginInfoARM.PSTRIPEINFOS, value.address());
+        nstripeInfoCount(struct, value.remaining());
+    }
 
     /**
      * Validates pointer members that should not be {@code NULL}.
@@ -308,17 +306,13 @@ public class VkRenderPassStripeBeginInfoARM extends Struct<VkRenderPassStripeBeg
         }
 
         /** @return the value of the {@code sType} field. */
-        @NativeType("VkStructureType")
-        public int sType() { return VkRenderPassStripeBeginInfoARM.nsType(address()); }
+        public @NativeType("VkStructureType") int sType() { return VkRenderPassStripeBeginInfoARM.nsType(address()); }
         /** @return the value of the {@code pNext} field. */
-        @NativeType("void const *")
-        public long pNext() { return VkRenderPassStripeBeginInfoARM.npNext(address()); }
+        public @NativeType("void const *") long pNext() { return VkRenderPassStripeBeginInfoARM.npNext(address()); }
         /** @return the value of the {@code stripeInfoCount} field. */
-        @NativeType("uint32_t")
-        public int stripeInfoCount() { return VkRenderPassStripeBeginInfoARM.nstripeInfoCount(address()); }
+        public @NativeType("uint32_t") int stripeInfoCount() { return VkRenderPassStripeBeginInfoARM.nstripeInfoCount(address()); }
         /** @return a {@link VkRenderPassStripeInfoARM.Buffer} view of the struct array pointed to by the {@code pStripeInfos} field. */
-        @NativeType("VkRenderPassStripeInfoARM const *")
-        public VkRenderPassStripeInfoARM.Buffer pStripeInfos() { return VkRenderPassStripeBeginInfoARM.npStripeInfos(address()); }
+        public @NativeType("VkRenderPassStripeInfoARM const *") VkRenderPassStripeInfoARM.Buffer pStripeInfos() { return VkRenderPassStripeBeginInfoARM.npStripeInfos(address()); }
 
         /** Sets the specified value to the {@code sType} field. */
         public VkRenderPassStripeBeginInfoARM.Buffer sType(@NativeType("VkStructureType") int value) { VkRenderPassStripeBeginInfoARM.nsType(address(), value); return this; }

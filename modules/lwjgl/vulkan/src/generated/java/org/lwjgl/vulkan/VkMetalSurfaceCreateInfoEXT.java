@@ -13,7 +13,6 @@ import org.lwjgl.*;
 import org.lwjgl.system.*;
 
 import static org.lwjgl.system.MemoryUtil.*;
-import static org.lwjgl.system.MemoryStack.*;
 
 /**
  * <pre>{@code
@@ -40,7 +39,7 @@ public class VkMetalSurfaceCreateInfoEXT extends Struct<VkMetalSurfaceCreateInfo
         PLAYER;
 
     static {
-        Layout layout = __struct(
+        var layout = __struct(
             __member(4),
             __member(POINTER_SIZE),
             __member(4),
@@ -72,24 +71,21 @@ public class VkMetalSurfaceCreateInfoEXT extends Struct<VkMetalSurfaceCreateInfo
      * <p>The created instance holds a strong reference to the container object.</p>
      */
     public VkMetalSurfaceCreateInfoEXT(ByteBuffer container) {
-        super(memAddress(container), __checkContainer(container, SIZEOF));
+        __checkContainer(container, SIZEOF);
+        super(memAddress(container), container);
     }
 
     @Override
     public int sizeof() { return SIZEOF; }
 
     /** @return the value of the {@code sType} field. */
-    @NativeType("VkStructureType")
-    public int sType() { return nsType(address()); }
+    public @NativeType("VkStructureType") int sType() { return nsType(address()); }
     /** @return the value of the {@code pNext} field. */
-    @NativeType("void const *")
-    public long pNext() { return npNext(address()); }
+    public @NativeType("void const *") long pNext() { return npNext(address()); }
     /** @return the value of the {@code flags} field. */
-    @NativeType("VkMetalSurfaceCreateFlagsEXT")
-    public int flags() { return nflags(address()); }
+    public @NativeType("VkMetalSurfaceCreateFlagsEXT") int flags() { return nflags(address()); }
     /** @return a {@link PointerBuffer} view of the data pointed to by the {@code pLayer} field. */
-    @NativeType("CAMetalLayer const *")
-    public @Nullable PointerBuffer pLayer(int capacity) { return npLayer(address(), capacity); }
+    public @Nullable @NativeType("CAMetalLayer const *") PointerBuffer pLayer(int capacity) { return npLayer(address(), capacity); }
 
     /** Sets the specified value to the {@code sType} field. */
     public VkMetalSurfaceCreateInfoEXT sType(@NativeType("VkStructureType") int value) { nsType(address(), value); return this; }
@@ -113,7 +109,6 @@ public class VkMetalSurfaceCreateInfoEXT extends Struct<VkMetalSurfaceCreateInfo
         pNext(pNext);
         flags(flags);
         pLayer(pLayer);
-
         return this;
     }
 
@@ -143,7 +138,7 @@ public class VkMetalSurfaceCreateInfoEXT extends Struct<VkMetalSurfaceCreateInfo
 
     /** Returns a new {@code VkMetalSurfaceCreateInfoEXT} instance allocated with {@link BufferUtils}. */
     public static VkMetalSurfaceCreateInfoEXT create() {
-        ByteBuffer container = BufferUtils.createByteBuffer(SIZEOF);
+        var container = BufferUtils.createByteBuffer(SIZEOF);
         return new VkMetalSurfaceCreateInfoEXT(memAddress(container), container);
     }
 
@@ -181,7 +176,7 @@ public class VkMetalSurfaceCreateInfoEXT extends Struct<VkMetalSurfaceCreateInfo
      * @param capacity the buffer capacity
      */
     public static VkMetalSurfaceCreateInfoEXT.Buffer create(int capacity) {
-        ByteBuffer container = __create(capacity, SIZEOF);
+        var container = __create(capacity, SIZEOF);
         return new Buffer(memAddress(container), container, -1, 0, capacity, capacity);
     }
 
@@ -240,11 +235,11 @@ public class VkMetalSurfaceCreateInfoEXT extends Struct<VkMetalSurfaceCreateInfo
 
     // -----------------------------------
 
-    /** Unsafe version of {@link #sType}. */
+    /** Unsafe version of {@link #sType() sType}. */
     public static int nsType(long struct) { return memGetInt(struct + VkMetalSurfaceCreateInfoEXT.STYPE); }
-    /** Unsafe version of {@link #pNext}. */
+    /** Unsafe version of {@link #pNext() pNext}. */
     public static long npNext(long struct) { return memGetAddress(struct + VkMetalSurfaceCreateInfoEXT.PNEXT); }
-    /** Unsafe version of {@link #flags}. */
+    /** Unsafe version of {@link #flags() flags}. */
     public static int nflags(long struct) { return memGetInt(struct + VkMetalSurfaceCreateInfoEXT.FLAGS); }
     /** Unsafe version of {@link #pLayer(int) pLayer}. */
     public static @Nullable PointerBuffer npLayer(long struct, int capacity) { return memPointerBufferSafe(memGetAddress(struct + VkMetalSurfaceCreateInfoEXT.PLAYER), capacity); }
@@ -302,17 +297,13 @@ public class VkMetalSurfaceCreateInfoEXT extends Struct<VkMetalSurfaceCreateInfo
         }
 
         /** @return the value of the {@code sType} field. */
-        @NativeType("VkStructureType")
-        public int sType() { return VkMetalSurfaceCreateInfoEXT.nsType(address()); }
+        public @NativeType("VkStructureType") int sType() { return VkMetalSurfaceCreateInfoEXT.nsType(address()); }
         /** @return the value of the {@code pNext} field. */
-        @NativeType("void const *")
-        public long pNext() { return VkMetalSurfaceCreateInfoEXT.npNext(address()); }
+        public @NativeType("void const *") long pNext() { return VkMetalSurfaceCreateInfoEXT.npNext(address()); }
         /** @return the value of the {@code flags} field. */
-        @NativeType("VkMetalSurfaceCreateFlagsEXT")
-        public int flags() { return VkMetalSurfaceCreateInfoEXT.nflags(address()); }
+        public @NativeType("VkMetalSurfaceCreateFlagsEXT") int flags() { return VkMetalSurfaceCreateInfoEXT.nflags(address()); }
         /** @return a {@link PointerBuffer} view of the data pointed to by the {@code pLayer} field. */
-        @NativeType("CAMetalLayer const *")
-        public @Nullable PointerBuffer pLayer(int capacity) { return VkMetalSurfaceCreateInfoEXT.npLayer(address(), capacity); }
+        public @Nullable @NativeType("CAMetalLayer const *") PointerBuffer pLayer(int capacity) { return VkMetalSurfaceCreateInfoEXT.npLayer(address(), capacity); }
 
         /** Sets the specified value to the {@code sType} field. */
         public VkMetalSurfaceCreateInfoEXT.Buffer sType(@NativeType("VkStructureType") int value) { VkMetalSurfaceCreateInfoEXT.nsType(address(), value); return this; }

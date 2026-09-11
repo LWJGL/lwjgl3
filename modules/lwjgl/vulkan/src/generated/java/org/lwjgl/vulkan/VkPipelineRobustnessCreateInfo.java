@@ -13,7 +13,6 @@ import org.lwjgl.*;
 import org.lwjgl.system.*;
 
 import static org.lwjgl.system.MemoryUtil.*;
-import static org.lwjgl.system.MemoryStack.*;
 
 /**
  * <pre>{@code
@@ -44,7 +43,7 @@ public class VkPipelineRobustnessCreateInfo extends Struct<VkPipelineRobustnessC
         IMAGES;
 
     static {
-        Layout layout = __struct(
+        var layout = __struct(
             __member(4),
             __member(POINTER_SIZE),
             __member(4),
@@ -80,30 +79,25 @@ public class VkPipelineRobustnessCreateInfo extends Struct<VkPipelineRobustnessC
      * <p>The created instance holds a strong reference to the container object.</p>
      */
     public VkPipelineRobustnessCreateInfo(ByteBuffer container) {
-        super(memAddress(container), __checkContainer(container, SIZEOF));
+        __checkContainer(container, SIZEOF);
+        super(memAddress(container), container);
     }
 
     @Override
     public int sizeof() { return SIZEOF; }
 
     /** @return the value of the {@code sType} field. */
-    @NativeType("VkStructureType")
-    public int sType() { return nsType(address()); }
+    public @NativeType("VkStructureType") int sType() { return nsType(address()); }
     /** @return the value of the {@code pNext} field. */
-    @NativeType("void const *")
-    public long pNext() { return npNext(address()); }
+    public @NativeType("void const *") long pNext() { return npNext(address()); }
     /** @return the value of the {@code storageBuffers} field. */
-    @NativeType("VkPipelineRobustnessBufferBehavior")
-    public int storageBuffers() { return nstorageBuffers(address()); }
+    public @NativeType("VkPipelineRobustnessBufferBehavior") int storageBuffers() { return nstorageBuffers(address()); }
     /** @return the value of the {@code uniformBuffers} field. */
-    @NativeType("VkPipelineRobustnessBufferBehavior")
-    public int uniformBuffers() { return nuniformBuffers(address()); }
+    public @NativeType("VkPipelineRobustnessBufferBehavior") int uniformBuffers() { return nuniformBuffers(address()); }
     /** @return the value of the {@code vertexInputs} field. */
-    @NativeType("VkPipelineRobustnessBufferBehavior")
-    public int vertexInputs() { return nvertexInputs(address()); }
+    public @NativeType("VkPipelineRobustnessBufferBehavior") int vertexInputs() { return nvertexInputs(address()); }
     /** @return the value of the {@code images} field. */
-    @NativeType("VkPipelineRobustnessImageBehavior")
-    public int images() { return nimages(address()); }
+    public @NativeType("VkPipelineRobustnessImageBehavior") int images() { return nimages(address()); }
 
     /** Sets the specified value to the {@code sType} field. */
     public VkPipelineRobustnessCreateInfo sType(@NativeType("VkStructureType") int value) { nsType(address(), value); return this; }
@@ -135,7 +129,6 @@ public class VkPipelineRobustnessCreateInfo extends Struct<VkPipelineRobustnessC
         uniformBuffers(uniformBuffers);
         vertexInputs(vertexInputs);
         images(images);
-
         return this;
     }
 
@@ -165,7 +158,7 @@ public class VkPipelineRobustnessCreateInfo extends Struct<VkPipelineRobustnessC
 
     /** Returns a new {@code VkPipelineRobustnessCreateInfo} instance allocated with {@link BufferUtils}. */
     public static VkPipelineRobustnessCreateInfo create() {
-        ByteBuffer container = BufferUtils.createByteBuffer(SIZEOF);
+        var container = BufferUtils.createByteBuffer(SIZEOF);
         return new VkPipelineRobustnessCreateInfo(memAddress(container), container);
     }
 
@@ -203,7 +196,7 @@ public class VkPipelineRobustnessCreateInfo extends Struct<VkPipelineRobustnessC
      * @param capacity the buffer capacity
      */
     public static VkPipelineRobustnessCreateInfo.Buffer create(int capacity) {
-        ByteBuffer container = __create(capacity, SIZEOF);
+        var container = __create(capacity, SIZEOF);
         return new Buffer(memAddress(container), container, -1, 0, capacity, capacity);
     }
 
@@ -262,17 +255,17 @@ public class VkPipelineRobustnessCreateInfo extends Struct<VkPipelineRobustnessC
 
     // -----------------------------------
 
-    /** Unsafe version of {@link #sType}. */
+    /** Unsafe version of {@link #sType() sType}. */
     public static int nsType(long struct) { return memGetInt(struct + VkPipelineRobustnessCreateInfo.STYPE); }
-    /** Unsafe version of {@link #pNext}. */
+    /** Unsafe version of {@link #pNext() pNext}. */
     public static long npNext(long struct) { return memGetAddress(struct + VkPipelineRobustnessCreateInfo.PNEXT); }
-    /** Unsafe version of {@link #storageBuffers}. */
+    /** Unsafe version of {@link #storageBuffers() storageBuffers}. */
     public static int nstorageBuffers(long struct) { return memGetInt(struct + VkPipelineRobustnessCreateInfo.STORAGEBUFFERS); }
-    /** Unsafe version of {@link #uniformBuffers}. */
+    /** Unsafe version of {@link #uniformBuffers() uniformBuffers}. */
     public static int nuniformBuffers(long struct) { return memGetInt(struct + VkPipelineRobustnessCreateInfo.UNIFORMBUFFERS); }
-    /** Unsafe version of {@link #vertexInputs}. */
+    /** Unsafe version of {@link #vertexInputs() vertexInputs}. */
     public static int nvertexInputs(long struct) { return memGetInt(struct + VkPipelineRobustnessCreateInfo.VERTEXINPUTS); }
-    /** Unsafe version of {@link #images}. */
+    /** Unsafe version of {@link #images() images}. */
     public static int nimages(long struct) { return memGetInt(struct + VkPipelineRobustnessCreateInfo.IMAGES); }
 
     /** Unsafe version of {@link #sType(int) sType}. */
@@ -332,23 +325,17 @@ public class VkPipelineRobustnessCreateInfo extends Struct<VkPipelineRobustnessC
         }
 
         /** @return the value of the {@code sType} field. */
-        @NativeType("VkStructureType")
-        public int sType() { return VkPipelineRobustnessCreateInfo.nsType(address()); }
+        public @NativeType("VkStructureType") int sType() { return VkPipelineRobustnessCreateInfo.nsType(address()); }
         /** @return the value of the {@code pNext} field. */
-        @NativeType("void const *")
-        public long pNext() { return VkPipelineRobustnessCreateInfo.npNext(address()); }
+        public @NativeType("void const *") long pNext() { return VkPipelineRobustnessCreateInfo.npNext(address()); }
         /** @return the value of the {@code storageBuffers} field. */
-        @NativeType("VkPipelineRobustnessBufferBehavior")
-        public int storageBuffers() { return VkPipelineRobustnessCreateInfo.nstorageBuffers(address()); }
+        public @NativeType("VkPipelineRobustnessBufferBehavior") int storageBuffers() { return VkPipelineRobustnessCreateInfo.nstorageBuffers(address()); }
         /** @return the value of the {@code uniformBuffers} field. */
-        @NativeType("VkPipelineRobustnessBufferBehavior")
-        public int uniformBuffers() { return VkPipelineRobustnessCreateInfo.nuniformBuffers(address()); }
+        public @NativeType("VkPipelineRobustnessBufferBehavior") int uniformBuffers() { return VkPipelineRobustnessCreateInfo.nuniformBuffers(address()); }
         /** @return the value of the {@code vertexInputs} field. */
-        @NativeType("VkPipelineRobustnessBufferBehavior")
-        public int vertexInputs() { return VkPipelineRobustnessCreateInfo.nvertexInputs(address()); }
+        public @NativeType("VkPipelineRobustnessBufferBehavior") int vertexInputs() { return VkPipelineRobustnessCreateInfo.nvertexInputs(address()); }
         /** @return the value of the {@code images} field. */
-        @NativeType("VkPipelineRobustnessImageBehavior")
-        public int images() { return VkPipelineRobustnessCreateInfo.nimages(address()); }
+        public @NativeType("VkPipelineRobustnessImageBehavior") int images() { return VkPipelineRobustnessCreateInfo.nimages(address()); }
 
         /** Sets the specified value to the {@code sType} field. */
         public VkPipelineRobustnessCreateInfo.Buffer sType(@NativeType("VkStructureType") int value) { VkPipelineRobustnessCreateInfo.nsType(address(), value); return this; }

@@ -13,7 +13,6 @@ import org.lwjgl.*;
 import org.lwjgl.system.*;
 
 import static org.lwjgl.system.MemoryUtil.*;
-import static org.lwjgl.system.MemoryStack.*;
 
 /**
  * <pre><code>
@@ -50,7 +49,7 @@ public class VkExecutionGraphPipelineCreateInfoAMDX extends Struct<VkExecutionGr
         BASEPIPELINEINDEX;
 
     static {
-        Layout layout = __struct(
+        var layout = __struct(
             __member(4),
             __member(POINTER_SIZE),
             __member(4),
@@ -92,39 +91,31 @@ public class VkExecutionGraphPipelineCreateInfoAMDX extends Struct<VkExecutionGr
      * <p>The created instance holds a strong reference to the container object.</p>
      */
     public VkExecutionGraphPipelineCreateInfoAMDX(ByteBuffer container) {
-        super(memAddress(container), __checkContainer(container, SIZEOF));
+        __checkContainer(container, SIZEOF);
+        super(memAddress(container), container);
     }
 
     @Override
     public int sizeof() { return SIZEOF; }
 
     /** @return the value of the {@code sType} field. */
-    @NativeType("VkStructureType")
-    public int sType() { return nsType(address()); }
+    public @NativeType("VkStructureType") int sType() { return nsType(address()); }
     /** @return the value of the {@code pNext} field. */
-    @NativeType("void const *")
-    public long pNext() { return npNext(address()); }
+    public @NativeType("void const *") long pNext() { return npNext(address()); }
     /** @return the value of the {@code flags} field. */
-    @NativeType("VkPipelineCreateFlags")
-    public int flags() { return nflags(address()); }
+    public @NativeType("VkPipelineCreateFlags") int flags() { return nflags(address()); }
     /** @return the value of the {@code stageCount} field. */
-    @NativeType("uint32_t")
-    public int stageCount() { return nstageCount(address()); }
+    public @NativeType("uint32_t") int stageCount() { return nstageCount(address()); }
     /** @return a {@link VkPipelineShaderStageCreateInfo.Buffer} view of the struct array pointed to by the {@code pStages} field. */
-    @NativeType("VkPipelineShaderStageCreateInfo const *")
-    public VkPipelineShaderStageCreateInfo.@Nullable Buffer pStages() { return npStages(address()); }
+    public @NativeType("VkPipelineShaderStageCreateInfo const *") VkPipelineShaderStageCreateInfo.@Nullable Buffer pStages() { return npStages(address()); }
     /** @return a {@link VkPipelineLibraryCreateInfoKHR} view of the struct pointed to by the {@code pLibraryInfo} field. */
-    @NativeType("VkPipelineLibraryCreateInfoKHR const *")
-    public @Nullable VkPipelineLibraryCreateInfoKHR pLibraryInfo() { return npLibraryInfo(address()); }
+    public @Nullable @NativeType("VkPipelineLibraryCreateInfoKHR const *") VkPipelineLibraryCreateInfoKHR pLibraryInfo() { return npLibraryInfo(address()); }
     /** @return the value of the {@code layout} field. */
-    @NativeType("VkPipelineLayout")
-    public long layout() { return nlayout(address()); }
+    public @NativeType("VkPipelineLayout") long layout() { return nlayout(address()); }
     /** @return the value of the {@code basePipelineHandle} field. */
-    @NativeType("VkPipeline")
-    public long basePipelineHandle() { return nbasePipelineHandle(address()); }
+    public @NativeType("VkPipeline") long basePipelineHandle() { return nbasePipelineHandle(address()); }
     /** @return the value of the {@code basePipelineIndex} field. */
-    @NativeType("int32_t")
-    public int basePipelineIndex() { return nbasePipelineIndex(address()); }
+    public @NativeType("int32_t") int basePipelineIndex() { return nbasePipelineIndex(address()); }
 
     /** Sets the specified value to the {@code sType} field. */
     public VkExecutionGraphPipelineCreateInfoAMDX sType(@NativeType("VkStructureType") int value) { nsType(address(), value); return this; }
@@ -174,7 +165,6 @@ public class VkExecutionGraphPipelineCreateInfoAMDX extends Struct<VkExecutionGr
         layout(layout);
         basePipelineHandle(basePipelineHandle);
         basePipelineIndex(basePipelineIndex);
-
         return this;
     }
 
@@ -204,7 +194,7 @@ public class VkExecutionGraphPipelineCreateInfoAMDX extends Struct<VkExecutionGr
 
     /** Returns a new {@code VkExecutionGraphPipelineCreateInfoAMDX} instance allocated with {@link BufferUtils}. */
     public static VkExecutionGraphPipelineCreateInfoAMDX create() {
-        ByteBuffer container = BufferUtils.createByteBuffer(SIZEOF);
+        var container = BufferUtils.createByteBuffer(SIZEOF);
         return new VkExecutionGraphPipelineCreateInfoAMDX(memAddress(container), container);
     }
 
@@ -242,7 +232,7 @@ public class VkExecutionGraphPipelineCreateInfoAMDX extends Struct<VkExecutionGr
      * @param capacity the buffer capacity
      */
     public static VkExecutionGraphPipelineCreateInfoAMDX.Buffer create(int capacity) {
-        ByteBuffer container = __create(capacity, SIZEOF);
+        var container = __create(capacity, SIZEOF);
         return new Buffer(memAddress(container), container, -1, 0, capacity, capacity);
     }
 
@@ -301,23 +291,23 @@ public class VkExecutionGraphPipelineCreateInfoAMDX extends Struct<VkExecutionGr
 
     // -----------------------------------
 
-    /** Unsafe version of {@link #sType}. */
+    /** Unsafe version of {@link #sType() sType}. */
     public static int nsType(long struct) { return memGetInt(struct + VkExecutionGraphPipelineCreateInfoAMDX.STYPE); }
-    /** Unsafe version of {@link #pNext}. */
+    /** Unsafe version of {@link #pNext() pNext}. */
     public static long npNext(long struct) { return memGetAddress(struct + VkExecutionGraphPipelineCreateInfoAMDX.PNEXT); }
-    /** Unsafe version of {@link #flags}. */
+    /** Unsafe version of {@link #flags() flags}. */
     public static int nflags(long struct) { return memGetInt(struct + VkExecutionGraphPipelineCreateInfoAMDX.FLAGS); }
-    /** Unsafe version of {@link #stageCount}. */
+    /** Unsafe version of {@link #stageCount() stageCount}. */
     public static int nstageCount(long struct) { return memGetInt(struct + VkExecutionGraphPipelineCreateInfoAMDX.STAGECOUNT); }
-    /** Unsafe version of {@link #pStages}. */
+    /** Unsafe version of {@link #pStages() pStages}. */
     public static VkPipelineShaderStageCreateInfo.@Nullable Buffer npStages(long struct) { return VkPipelineShaderStageCreateInfo.createSafe(memGetAddress(struct + VkExecutionGraphPipelineCreateInfoAMDX.PSTAGES), nstageCount(struct)); }
-    /** Unsafe version of {@link #pLibraryInfo}. */
+    /** Unsafe version of {@link #pLibraryInfo() pLibraryInfo}. */
     public static @Nullable VkPipelineLibraryCreateInfoKHR npLibraryInfo(long struct) { return VkPipelineLibraryCreateInfoKHR.createSafe(memGetAddress(struct + VkExecutionGraphPipelineCreateInfoAMDX.PLIBRARYINFO)); }
-    /** Unsafe version of {@link #layout}. */
+    /** Unsafe version of {@link #layout() layout}. */
     public static long nlayout(long struct) { return memGetLong(struct + VkExecutionGraphPipelineCreateInfoAMDX.LAYOUT); }
-    /** Unsafe version of {@link #basePipelineHandle}. */
+    /** Unsafe version of {@link #basePipelineHandle() basePipelineHandle}. */
     public static long nbasePipelineHandle(long struct) { return memGetLong(struct + VkExecutionGraphPipelineCreateInfoAMDX.BASEPIPELINEHANDLE); }
-    /** Unsafe version of {@link #basePipelineIndex}. */
+    /** Unsafe version of {@link #basePipelineIndex() basePipelineIndex}. */
     public static int nbasePipelineIndex(long struct) { return memGetInt(struct + VkExecutionGraphPipelineCreateInfoAMDX.BASEPIPELINEINDEX); }
 
     /** Unsafe version of {@link #sType(int) sType}. */
@@ -329,7 +319,12 @@ public class VkExecutionGraphPipelineCreateInfoAMDX extends Struct<VkExecutionGr
     /** Sets the specified value to the {@code stageCount} field of the specified {@code struct}. */
     public static void nstageCount(long struct, int value) { memPutInt(struct + VkExecutionGraphPipelineCreateInfoAMDX.STAGECOUNT, value); }
     /** Unsafe version of {@link #pStages(VkPipelineShaderStageCreateInfo.Buffer) pStages}. */
-    public static void npStages(long struct, VkPipelineShaderStageCreateInfo.@Nullable Buffer value) { memPutAddress(struct + VkExecutionGraphPipelineCreateInfoAMDX.PSTAGES, memAddressSafe(value)); if (value != null) { nstageCount(struct, value.remaining()); } }
+    public static void npStages(long struct, VkPipelineShaderStageCreateInfo.@Nullable Buffer value) {
+        memPutAddress(struct + VkExecutionGraphPipelineCreateInfoAMDX.PSTAGES, memAddressSafe(value));
+        if (value != null) {
+            nstageCount(struct, value.remaining());
+        }
+    }
     /** Unsafe version of {@link #pLibraryInfo(VkPipelineLibraryCreateInfoKHR) pLibraryInfo}. */
     public static void npLibraryInfo(long struct, @Nullable VkPipelineLibraryCreateInfoKHR value) { memPutAddress(struct + VkExecutionGraphPipelineCreateInfoAMDX.PLIBRARYINFO, memAddressSafe(value)); }
     /** Unsafe version of {@link #layout(long) layout}. */
@@ -345,7 +340,7 @@ public class VkExecutionGraphPipelineCreateInfoAMDX extends Struct<VkExecutionGr
      * @param struct the struct to validate
      */
     public static void validate(long struct) {
-        long pLibraryInfo = memGetAddress(struct + VkExecutionGraphPipelineCreateInfoAMDX.PLIBRARYINFO);
+        var pLibraryInfo = memGetAddress(struct + VkExecutionGraphPipelineCreateInfoAMDX.PLIBRARYINFO);
         if (pLibraryInfo != NULL) {
             VkPipelineLibraryCreateInfoKHR.validate(pLibraryInfo);
         }
@@ -395,32 +390,23 @@ public class VkExecutionGraphPipelineCreateInfoAMDX extends Struct<VkExecutionGr
         }
 
         /** @return the value of the {@code sType} field. */
-        @NativeType("VkStructureType")
-        public int sType() { return VkExecutionGraphPipelineCreateInfoAMDX.nsType(address()); }
+        public @NativeType("VkStructureType") int sType() { return VkExecutionGraphPipelineCreateInfoAMDX.nsType(address()); }
         /** @return the value of the {@code pNext} field. */
-        @NativeType("void const *")
-        public long pNext() { return VkExecutionGraphPipelineCreateInfoAMDX.npNext(address()); }
+        public @NativeType("void const *") long pNext() { return VkExecutionGraphPipelineCreateInfoAMDX.npNext(address()); }
         /** @return the value of the {@code flags} field. */
-        @NativeType("VkPipelineCreateFlags")
-        public int flags() { return VkExecutionGraphPipelineCreateInfoAMDX.nflags(address()); }
+        public @NativeType("VkPipelineCreateFlags") int flags() { return VkExecutionGraphPipelineCreateInfoAMDX.nflags(address()); }
         /** @return the value of the {@code stageCount} field. */
-        @NativeType("uint32_t")
-        public int stageCount() { return VkExecutionGraphPipelineCreateInfoAMDX.nstageCount(address()); }
+        public @NativeType("uint32_t") int stageCount() { return VkExecutionGraphPipelineCreateInfoAMDX.nstageCount(address()); }
         /** @return a {@link VkPipelineShaderStageCreateInfo.Buffer} view of the struct array pointed to by the {@code pStages} field. */
-        @NativeType("VkPipelineShaderStageCreateInfo const *")
-        public VkPipelineShaderStageCreateInfo.@Nullable Buffer pStages() { return VkExecutionGraphPipelineCreateInfoAMDX.npStages(address()); }
+        public @NativeType("VkPipelineShaderStageCreateInfo const *") VkPipelineShaderStageCreateInfo.@Nullable Buffer pStages() { return VkExecutionGraphPipelineCreateInfoAMDX.npStages(address()); }
         /** @return a {@link VkPipelineLibraryCreateInfoKHR} view of the struct pointed to by the {@code pLibraryInfo} field. */
-        @NativeType("VkPipelineLibraryCreateInfoKHR const *")
-        public @Nullable VkPipelineLibraryCreateInfoKHR pLibraryInfo() { return VkExecutionGraphPipelineCreateInfoAMDX.npLibraryInfo(address()); }
+        public @Nullable @NativeType("VkPipelineLibraryCreateInfoKHR const *") VkPipelineLibraryCreateInfoKHR pLibraryInfo() { return VkExecutionGraphPipelineCreateInfoAMDX.npLibraryInfo(address()); }
         /** @return the value of the {@code layout} field. */
-        @NativeType("VkPipelineLayout")
-        public long layout() { return VkExecutionGraphPipelineCreateInfoAMDX.nlayout(address()); }
+        public @NativeType("VkPipelineLayout") long layout() { return VkExecutionGraphPipelineCreateInfoAMDX.nlayout(address()); }
         /** @return the value of the {@code basePipelineHandle} field. */
-        @NativeType("VkPipeline")
-        public long basePipelineHandle() { return VkExecutionGraphPipelineCreateInfoAMDX.nbasePipelineHandle(address()); }
+        public @NativeType("VkPipeline") long basePipelineHandle() { return VkExecutionGraphPipelineCreateInfoAMDX.nbasePipelineHandle(address()); }
         /** @return the value of the {@code basePipelineIndex} field. */
-        @NativeType("int32_t")
-        public int basePipelineIndex() { return VkExecutionGraphPipelineCreateInfoAMDX.nbasePipelineIndex(address()); }
+        public @NativeType("int32_t") int basePipelineIndex() { return VkExecutionGraphPipelineCreateInfoAMDX.nbasePipelineIndex(address()); }
 
         /** Sets the specified value to the {@code sType} field. */
         public VkExecutionGraphPipelineCreateInfoAMDX.Buffer sType(@NativeType("VkStructureType") int value) { VkExecutionGraphPipelineCreateInfoAMDX.nsType(address(), value); return this; }

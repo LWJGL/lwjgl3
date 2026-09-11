@@ -13,7 +13,6 @@ import org.lwjgl.*;
 import org.lwjgl.system.*;
 
 import static org.lwjgl.system.MemoryUtil.*;
-import static org.lwjgl.system.MemoryStack.*;
 
 /**
  * <pre>{@code
@@ -40,7 +39,7 @@ public class SDL_HapticLeftRight extends Struct<SDL_HapticLeftRight> implements 
         SMALL_MAGNITUDE;
 
     static {
-        Layout layout = __struct(
+        var layout = __struct(
             __member(2),
             __member(4),
             __member(2),
@@ -72,24 +71,21 @@ public class SDL_HapticLeftRight extends Struct<SDL_HapticLeftRight> implements 
      * <p>The created instance holds a strong reference to the container object.</p>
      */
     public SDL_HapticLeftRight(ByteBuffer container) {
-        super(memAddress(container), __checkContainer(container, SIZEOF));
+        __checkContainer(container, SIZEOF);
+        super(memAddress(container), container);
     }
 
     @Override
     public int sizeof() { return SIZEOF; }
 
     /** @return the value of the {@code type} field. */
-    @NativeType("SDL_HapticEffectType")
-    public short type() { return ntype(address()); }
+    public @NativeType("SDL_HapticEffectType") short type() { return ntype(address()); }
     /** @return the value of the {@code length} field. */
-    @NativeType("Uint32")
-    public int length() { return nlength(address()); }
+    public @NativeType("Uint32") int length() { return nlength(address()); }
     /** @return the value of the {@code large_magnitude} field. */
-    @NativeType("Uint16")
-    public short large_magnitude() { return nlarge_magnitude(address()); }
+    public @NativeType("Uint16") short large_magnitude() { return nlarge_magnitude(address()); }
     /** @return the value of the {@code small_magnitude} field. */
-    @NativeType("Uint16")
-    public short small_magnitude() { return nsmall_magnitude(address()); }
+    public @NativeType("Uint16") short small_magnitude() { return nsmall_magnitude(address()); }
 
     /** Sets the specified value to the {@code type} field. */
     public SDL_HapticLeftRight type(@NativeType("SDL_HapticEffectType") short value) { ntype(address(), value); return this; }
@@ -111,7 +107,6 @@ public class SDL_HapticLeftRight extends Struct<SDL_HapticLeftRight> implements 
         length(length);
         large_magnitude(large_magnitude);
         small_magnitude(small_magnitude);
-
         return this;
     }
 
@@ -141,7 +136,7 @@ public class SDL_HapticLeftRight extends Struct<SDL_HapticLeftRight> implements 
 
     /** Returns a new {@code SDL_HapticLeftRight} instance allocated with {@link BufferUtils}. */
     public static SDL_HapticLeftRight create() {
-        ByteBuffer container = BufferUtils.createByteBuffer(SIZEOF);
+        var container = BufferUtils.createByteBuffer(SIZEOF);
         return new SDL_HapticLeftRight(memAddress(container), container);
     }
 
@@ -179,7 +174,7 @@ public class SDL_HapticLeftRight extends Struct<SDL_HapticLeftRight> implements 
      * @param capacity the buffer capacity
      */
     public static SDL_HapticLeftRight.Buffer create(int capacity) {
-        ByteBuffer container = __create(capacity, SIZEOF);
+        var container = __create(capacity, SIZEOF);
         return new Buffer(memAddress(container), container, -1, 0, capacity, capacity);
     }
 
@@ -238,13 +233,13 @@ public class SDL_HapticLeftRight extends Struct<SDL_HapticLeftRight> implements 
 
     // -----------------------------------
 
-    /** Unsafe version of {@link #type}. */
+    /** Unsafe version of {@link #type() type}. */
     public static short ntype(long struct) { return memGetShort(struct + SDL_HapticLeftRight.TYPE); }
-    /** Unsafe version of {@link #length}. */
+    /** Unsafe version of {@link #length() length}. */
     public static int nlength(long struct) { return memGetInt(struct + SDL_HapticLeftRight.LENGTH); }
-    /** Unsafe version of {@link #large_magnitude}. */
+    /** Unsafe version of {@link #large_magnitude() large_magnitude}. */
     public static short nlarge_magnitude(long struct) { return memGetShort(struct + SDL_HapticLeftRight.LARGE_MAGNITUDE); }
-    /** Unsafe version of {@link #small_magnitude}. */
+    /** Unsafe version of {@link #small_magnitude() small_magnitude}. */
     public static short nsmall_magnitude(long struct) { return memGetShort(struct + SDL_HapticLeftRight.SMALL_MAGNITUDE); }
 
     /** Unsafe version of {@link #type(short) type}. */
@@ -300,17 +295,13 @@ public class SDL_HapticLeftRight extends Struct<SDL_HapticLeftRight> implements 
         }
 
         /** @return the value of the {@code type} field. */
-        @NativeType("SDL_HapticEffectType")
-        public short type() { return SDL_HapticLeftRight.ntype(address()); }
+        public @NativeType("SDL_HapticEffectType") short type() { return SDL_HapticLeftRight.ntype(address()); }
         /** @return the value of the {@code length} field. */
-        @NativeType("Uint32")
-        public int length() { return SDL_HapticLeftRight.nlength(address()); }
+        public @NativeType("Uint32") int length() { return SDL_HapticLeftRight.nlength(address()); }
         /** @return the value of the {@code large_magnitude} field. */
-        @NativeType("Uint16")
-        public short large_magnitude() { return SDL_HapticLeftRight.nlarge_magnitude(address()); }
+        public @NativeType("Uint16") short large_magnitude() { return SDL_HapticLeftRight.nlarge_magnitude(address()); }
         /** @return the value of the {@code small_magnitude} field. */
-        @NativeType("Uint16")
-        public short small_magnitude() { return SDL_HapticLeftRight.nsmall_magnitude(address()); }
+        public @NativeType("Uint16") short small_magnitude() { return SDL_HapticLeftRight.nsmall_magnitude(address()); }
 
         /** Sets the specified value to the {@code type} field. */
         public SDL_HapticLeftRight.Buffer type(@NativeType("SDL_HapticEffectType") short value) { SDL_HapticLeftRight.ntype(address(), value); return this; }

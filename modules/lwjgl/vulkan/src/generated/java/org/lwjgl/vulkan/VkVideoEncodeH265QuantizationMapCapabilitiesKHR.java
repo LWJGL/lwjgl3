@@ -13,7 +13,6 @@ import org.lwjgl.*;
 import org.lwjgl.system.*;
 
 import static org.lwjgl.system.MemoryUtil.*;
-import static org.lwjgl.system.MemoryStack.*;
 
 /**
  * <pre>{@code
@@ -40,7 +39,7 @@ public class VkVideoEncodeH265QuantizationMapCapabilitiesKHR extends Struct<VkVi
         MAXQPDELTA;
 
     static {
-        Layout layout = __struct(
+        var layout = __struct(
             __member(4),
             __member(POINTER_SIZE),
             __member(4),
@@ -72,24 +71,21 @@ public class VkVideoEncodeH265QuantizationMapCapabilitiesKHR extends Struct<VkVi
      * <p>The created instance holds a strong reference to the container object.</p>
      */
     public VkVideoEncodeH265QuantizationMapCapabilitiesKHR(ByteBuffer container) {
-        super(memAddress(container), __checkContainer(container, SIZEOF));
+        __checkContainer(container, SIZEOF);
+        super(memAddress(container), container);
     }
 
     @Override
     public int sizeof() { return SIZEOF; }
 
     /** @return the value of the {@code sType} field. */
-    @NativeType("VkStructureType")
-    public int sType() { return nsType(address()); }
+    public @NativeType("VkStructureType") int sType() { return nsType(address()); }
     /** @return the value of the {@code pNext} field. */
-    @NativeType("void *")
-    public long pNext() { return npNext(address()); }
+    public @NativeType("void *") long pNext() { return npNext(address()); }
     /** @return the value of the {@code minQpDelta} field. */
-    @NativeType("int32_t")
-    public int minQpDelta() { return nminQpDelta(address()); }
+    public @NativeType("int32_t") int minQpDelta() { return nminQpDelta(address()); }
     /** @return the value of the {@code maxQpDelta} field. */
-    @NativeType("int32_t")
-    public int maxQpDelta() { return nmaxQpDelta(address()); }
+    public @NativeType("int32_t") int maxQpDelta() { return nmaxQpDelta(address()); }
 
     /** Sets the specified value to the {@code sType} field. */
     public VkVideoEncodeH265QuantizationMapCapabilitiesKHR sType(@NativeType("VkStructureType") int value) { nsType(address(), value); return this; }
@@ -105,7 +101,6 @@ public class VkVideoEncodeH265QuantizationMapCapabilitiesKHR extends Struct<VkVi
     ) {
         sType(sType);
         pNext(pNext);
-
         return this;
     }
 
@@ -135,7 +130,7 @@ public class VkVideoEncodeH265QuantizationMapCapabilitiesKHR extends Struct<VkVi
 
     /** Returns a new {@code VkVideoEncodeH265QuantizationMapCapabilitiesKHR} instance allocated with {@link BufferUtils}. */
     public static VkVideoEncodeH265QuantizationMapCapabilitiesKHR create() {
-        ByteBuffer container = BufferUtils.createByteBuffer(SIZEOF);
+        var container = BufferUtils.createByteBuffer(SIZEOF);
         return new VkVideoEncodeH265QuantizationMapCapabilitiesKHR(memAddress(container), container);
     }
 
@@ -173,7 +168,7 @@ public class VkVideoEncodeH265QuantizationMapCapabilitiesKHR extends Struct<VkVi
      * @param capacity the buffer capacity
      */
     public static VkVideoEncodeH265QuantizationMapCapabilitiesKHR.Buffer create(int capacity) {
-        ByteBuffer container = __create(capacity, SIZEOF);
+        var container = __create(capacity, SIZEOF);
         return new Buffer(memAddress(container), container, -1, 0, capacity, capacity);
     }
 
@@ -232,13 +227,13 @@ public class VkVideoEncodeH265QuantizationMapCapabilitiesKHR extends Struct<VkVi
 
     // -----------------------------------
 
-    /** Unsafe version of {@link #sType}. */
+    /** Unsafe version of {@link #sType() sType}. */
     public static int nsType(long struct) { return memGetInt(struct + VkVideoEncodeH265QuantizationMapCapabilitiesKHR.STYPE); }
-    /** Unsafe version of {@link #pNext}. */
+    /** Unsafe version of {@link #pNext() pNext}. */
     public static long npNext(long struct) { return memGetAddress(struct + VkVideoEncodeH265QuantizationMapCapabilitiesKHR.PNEXT); }
-    /** Unsafe version of {@link #minQpDelta}. */
+    /** Unsafe version of {@link #minQpDelta() minQpDelta}. */
     public static int nminQpDelta(long struct) { return memGetInt(struct + VkVideoEncodeH265QuantizationMapCapabilitiesKHR.MINQPDELTA); }
-    /** Unsafe version of {@link #maxQpDelta}. */
+    /** Unsafe version of {@link #maxQpDelta() maxQpDelta}. */
     public static int nmaxQpDelta(long struct) { return memGetInt(struct + VkVideoEncodeH265QuantizationMapCapabilitiesKHR.MAXQPDELTA); }
 
     /** Unsafe version of {@link #sType(int) sType}. */
@@ -290,17 +285,13 @@ public class VkVideoEncodeH265QuantizationMapCapabilitiesKHR extends Struct<VkVi
         }
 
         /** @return the value of the {@code sType} field. */
-        @NativeType("VkStructureType")
-        public int sType() { return VkVideoEncodeH265QuantizationMapCapabilitiesKHR.nsType(address()); }
+        public @NativeType("VkStructureType") int sType() { return VkVideoEncodeH265QuantizationMapCapabilitiesKHR.nsType(address()); }
         /** @return the value of the {@code pNext} field. */
-        @NativeType("void *")
-        public long pNext() { return VkVideoEncodeH265QuantizationMapCapabilitiesKHR.npNext(address()); }
+        public @NativeType("void *") long pNext() { return VkVideoEncodeH265QuantizationMapCapabilitiesKHR.npNext(address()); }
         /** @return the value of the {@code minQpDelta} field. */
-        @NativeType("int32_t")
-        public int minQpDelta() { return VkVideoEncodeH265QuantizationMapCapabilitiesKHR.nminQpDelta(address()); }
+        public @NativeType("int32_t") int minQpDelta() { return VkVideoEncodeH265QuantizationMapCapabilitiesKHR.nminQpDelta(address()); }
         /** @return the value of the {@code maxQpDelta} field. */
-        @NativeType("int32_t")
-        public int maxQpDelta() { return VkVideoEncodeH265QuantizationMapCapabilitiesKHR.nmaxQpDelta(address()); }
+        public @NativeType("int32_t") int maxQpDelta() { return VkVideoEncodeH265QuantizationMapCapabilitiesKHR.nmaxQpDelta(address()); }
 
         /** Sets the specified value to the {@code sType} field. */
         public VkVideoEncodeH265QuantizationMapCapabilitiesKHR.Buffer sType(@NativeType("VkStructureType") int value) { VkVideoEncodeH265QuantizationMapCapabilitiesKHR.nsType(address(), value); return this; }

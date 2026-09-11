@@ -5,29 +5,23 @@
  */
 package org.lwjgl.llvm;
 
-import org.lwjgl.system.*;
+import org.lwjgl.system.ffm.*;
 
-import static org.lwjgl.system.APIUtil.*;
-import static org.lwjgl.system.Checks.*;
-import static org.lwjgl.system.JNI.*;
+import static org.lwjgl.system.ffm.FFM.*;
 
 public class LLVMTargetX86 {
 
-    /** Contains the function pointers loaded from {@code LLVMCore.getLibrary()}. */
-    public static final class Functions {
+    public static final Binding $ = ffmGenerate(Binding.class, LLVMCore.LIBRARY_CONFIG);
 
-        private Functions() {}
-
-        /** Function address. */
-        public static final long
-            InitializeX86TargetInfo   = apiGetFunctionAddress(LLVMCore.getLibrary(), "LLVMInitializeX86TargetInfo"),
-            InitializeX86Target       = apiGetFunctionAddress(LLVMCore.getLibrary(), "LLVMInitializeX86Target"),
-            InitializeX86TargetMC     = apiGetFunctionAddress(LLVMCore.getLibrary(), "LLVMInitializeX86TargetMC"),
-            InitializeX86TargetMCA    = apiGetFunctionAddressOptional(LLVMCore.getLibrary(), "LLVMInitializeX86TargetMCA"),
-            InitializeX86AsmPrinter   = apiGetFunctionAddress(LLVMCore.getLibrary(), "LLVMInitializeX86AsmPrinter"),
-            InitializeX86AsmParser    = apiGetFunctionAddress(LLVMCore.getLibrary(), "LLVMInitializeX86AsmParser"),
-            InitializeX86Disassembler = apiGetFunctionAddress(LLVMCore.getLibrary(), "LLVMInitializeX86Disassembler");
-
+    @FFMPrefix("LLVM")
+    public interface Binding {
+        void InitializeX86TargetInfo();
+        void InitializeX86Target();
+        void InitializeX86TargetMC();
+        void InitializeX86TargetMCA();
+        void InitializeX86AsmPrinter();
+        void InitializeX86AsmParser();
+        void InitializeX86Disassembler();
     }
 
     protected LLVMTargetX86() {
@@ -38,59 +32,49 @@ public class LLVMTargetX86 {
 
     /** {@code void LLVMInitializeX86TargetInfo(void)} */
     public static void LLVMInitializeX86TargetInfo() {
-        long __functionAddress = Functions.InitializeX86TargetInfo;
-        invokeV(__functionAddress);
+        $.InitializeX86TargetInfo();
     }
 
     // --- [ LLVMInitializeX86Target ] ---
 
     /** {@code void LLVMInitializeX86Target(void)} */
     public static void LLVMInitializeX86Target() {
-        long __functionAddress = Functions.InitializeX86Target;
-        invokeV(__functionAddress);
+        $.InitializeX86Target();
     }
 
     // --- [ LLVMInitializeX86TargetMC ] ---
 
     /** {@code void LLVMInitializeX86TargetMC(void)} */
     public static void LLVMInitializeX86TargetMC() {
-        long __functionAddress = Functions.InitializeX86TargetMC;
-        invokeV(__functionAddress);
+        $.InitializeX86TargetMC();
     }
 
     // --- [ LLVMInitializeX86TargetMCA ] ---
 
     /** {@code void LLVMInitializeX86TargetMCA(void)} */
     public static void LLVMInitializeX86TargetMCA() {
-        long __functionAddress = Functions.InitializeX86TargetMCA;
-        if (CHECKS) {
-            check(__functionAddress);
-        }
-        invokeV(__functionAddress);
+        $.InitializeX86TargetMCA();
     }
 
     // --- [ LLVMInitializeX86AsmPrinter ] ---
 
     /** {@code void LLVMInitializeX86AsmPrinter(void)} */
     public static void LLVMInitializeX86AsmPrinter() {
-        long __functionAddress = Functions.InitializeX86AsmPrinter;
-        invokeV(__functionAddress);
+        $.InitializeX86AsmPrinter();
     }
 
     // --- [ LLVMInitializeX86AsmParser ] ---
 
     /** {@code void LLVMInitializeX86AsmParser(void)} */
     public static void LLVMInitializeX86AsmParser() {
-        long __functionAddress = Functions.InitializeX86AsmParser;
-        invokeV(__functionAddress);
+        $.InitializeX86AsmParser();
     }
 
     // --- [ LLVMInitializeX86Disassembler ] ---
 
     /** {@code void LLVMInitializeX86Disassembler(void)} */
     public static void LLVMInitializeX86Disassembler() {
-        long __functionAddress = Functions.InitializeX86Disassembler;
-        invokeV(__functionAddress);
+        $.InitializeX86Disassembler();
     }
 
 }

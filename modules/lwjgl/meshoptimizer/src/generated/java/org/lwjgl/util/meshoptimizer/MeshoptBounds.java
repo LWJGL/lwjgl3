@@ -11,10 +11,12 @@ import java.nio.*;
 
 import org.lwjgl.*;
 import org.lwjgl.system.*;
+import org.lwjgl.system.Struct;
+import org.lwjgl.system.ffm.*;
 
 import static org.lwjgl.system.Checks.*;
 import static org.lwjgl.system.MemoryUtil.*;
-import static org.lwjgl.system.MemoryStack.*;
+import static org.lwjgl.system.ffm.FFM.*;
 
 /**
  * <pre>{@code
@@ -48,7 +50,7 @@ public class MeshoptBounds extends Struct<MeshoptBounds> implements NativeResour
         CONE_CUTOFF_S8;
 
     static {
-        Layout layout = __struct(
+        var layout = __struct(
             __array(4, 3),
             __member(4),
             __array(4, 3),
@@ -70,6 +72,20 @@ public class MeshoptBounds extends Struct<MeshoptBounds> implements NativeResour
         CONE_CUTOFF_S8 = layout.offsetof(6);
     }
 
+    /** Native layout model for by-value calls. */
+    public interface FFM {}
+
+    /** The FFM binder for this struct. */
+    public static final StructBinder<FFM> $ = ffmStruct(FFM.class, MeshOptimizer.LazyInit.BINDER_CONFIG)
+        .m("center", float32.array(3))
+        .m("radius", float32)
+        .m("cone_apex", float32.array(3))
+        .m("cone_axis", float32.array(3))
+        .m("cone_cutoff", float32)
+        .m("cone_axis_s8", cchar.array(3))
+        .m("cone_cutoff_s8", cchar)
+        .build();
+
     protected MeshoptBounds(long address, @Nullable ByteBuffer container) {
         super(address, container);
     }
@@ -86,40 +102,35 @@ public class MeshoptBounds extends Struct<MeshoptBounds> implements NativeResour
      * <p>The created instance holds a strong reference to the container object.</p>
      */
     public MeshoptBounds(ByteBuffer container) {
-        super(memAddress(container), __checkContainer(container, SIZEOF));
+        __checkContainer(container, SIZEOF);
+        super(memAddress(container), container);
     }
 
     @Override
     public int sizeof() { return SIZEOF; }
 
     /** @return a {@link FloatBuffer} view of the {@code center} field. */
-    @NativeType("float[3]")
-    public FloatBuffer center() { return ncenter(address()); }
+    public @NativeType("float[3]") FloatBuffer center() { return ncenter(address()); }
     /** @return the value at the specified index of the {@code center} field. */
     public float center(int index) { return ncenter(address(), index); }
     /** @return the value of the {@code radius} field. */
     public float radius() { return nradius(address()); }
     /** @return a {@link FloatBuffer} view of the {@code cone_apex} field. */
-    @NativeType("float[3]")
-    public FloatBuffer cone_apex() { return ncone_apex(address()); }
+    public @NativeType("float[3]") FloatBuffer cone_apex() { return ncone_apex(address()); }
     /** @return the value at the specified index of the {@code cone_apex} field. */
     public float cone_apex(int index) { return ncone_apex(address(), index); }
     /** @return a {@link FloatBuffer} view of the {@code cone_axis} field. */
-    @NativeType("float[3]")
-    public FloatBuffer cone_axis() { return ncone_axis(address()); }
+    public @NativeType("float[3]") FloatBuffer cone_axis() { return ncone_axis(address()); }
     /** @return the value at the specified index of the {@code cone_axis} field. */
     public float cone_axis(int index) { return ncone_axis(address(), index); }
     /** @return the value of the {@code cone_cutoff} field. */
     public float cone_cutoff() { return ncone_cutoff(address()); }
     /** @return a {@link ByteBuffer} view of the {@code cone_axis_s8} field. */
-    @NativeType("char[3]")
-    public ByteBuffer cone_axis_s8() { return ncone_axis_s8(address()); }
+    public @NativeType("char[3]") ByteBuffer cone_axis_s8() { return ncone_axis_s8(address()); }
     /** @return the value at the specified index of the {@code cone_axis_s8} field. */
-    @NativeType("char")
-    public byte cone_axis_s8(int index) { return ncone_axis_s8(address(), index); }
+    public @NativeType("char") byte cone_axis_s8(int index) { return ncone_axis_s8(address(), index); }
     /** @return the value of the {@code cone_cutoff_s8} field. */
-    @NativeType("char")
-    public byte cone_cutoff_s8() { return ncone_cutoff_s8(address()); }
+    public @NativeType("char") byte cone_cutoff_s8() { return ncone_cutoff_s8(address()); }
 
     // -----------------------------------
 
@@ -135,7 +146,7 @@ public class MeshoptBounds extends Struct<MeshoptBounds> implements NativeResour
 
     /** Returns a new {@code MeshoptBounds} instance allocated with {@link BufferUtils}. */
     public static MeshoptBounds create() {
-        ByteBuffer container = BufferUtils.createByteBuffer(SIZEOF);
+        var container = BufferUtils.createByteBuffer(SIZEOF);
         return new MeshoptBounds(memAddress(container), container);
     }
 
@@ -173,7 +184,7 @@ public class MeshoptBounds extends Struct<MeshoptBounds> implements NativeResour
      * @param capacity the buffer capacity
      */
     public static MeshoptBounds.Buffer create(int capacity) {
-        ByteBuffer container = __create(capacity, SIZEOF);
+        var container = __create(capacity, SIZEOF);
         return new Buffer(memAddress(container), container, -1, 0, capacity, capacity);
     }
 
@@ -232,35 +243,27 @@ public class MeshoptBounds extends Struct<MeshoptBounds> implements NativeResour
 
     // -----------------------------------
 
-    /** Unsafe version of {@link #center}. */
+    /** Unsafe version of {@link #center() center}. */
     public static FloatBuffer ncenter(long struct) { return memFloatBuffer(struct + MeshoptBounds.CENTER, 3); }
     /** Unsafe version of {@link #center(int) center}. */
-    public static float ncenter(long struct, int index) {
-        return memGetFloat(struct + MeshoptBounds.CENTER + check(index, 3) * 4);
-    }
-    /** Unsafe version of {@link #radius}. */
+    public static float ncenter(long struct, int index) { return memGetFloat(struct + MeshoptBounds.CENTER + check(index, 3) * 4); }
+    /** Unsafe version of {@link #radius() radius}. */
     public static float nradius(long struct) { return memGetFloat(struct + MeshoptBounds.RADIUS); }
-    /** Unsafe version of {@link #cone_apex}. */
+    /** Unsafe version of {@link #cone_apex() cone_apex}. */
     public static FloatBuffer ncone_apex(long struct) { return memFloatBuffer(struct + MeshoptBounds.CONE_APEX, 3); }
     /** Unsafe version of {@link #cone_apex(int) cone_apex}. */
-    public static float ncone_apex(long struct, int index) {
-        return memGetFloat(struct + MeshoptBounds.CONE_APEX + check(index, 3) * 4);
-    }
-    /** Unsafe version of {@link #cone_axis}. */
+    public static float ncone_apex(long struct, int index) { return memGetFloat(struct + MeshoptBounds.CONE_APEX + check(index, 3) * 4); }
+    /** Unsafe version of {@link #cone_axis() cone_axis}. */
     public static FloatBuffer ncone_axis(long struct) { return memFloatBuffer(struct + MeshoptBounds.CONE_AXIS, 3); }
     /** Unsafe version of {@link #cone_axis(int) cone_axis}. */
-    public static float ncone_axis(long struct, int index) {
-        return memGetFloat(struct + MeshoptBounds.CONE_AXIS + check(index, 3) * 4);
-    }
-    /** Unsafe version of {@link #cone_cutoff}. */
+    public static float ncone_axis(long struct, int index) { return memGetFloat(struct + MeshoptBounds.CONE_AXIS + check(index, 3) * 4); }
+    /** Unsafe version of {@link #cone_cutoff() cone_cutoff}. */
     public static float ncone_cutoff(long struct) { return memGetFloat(struct + MeshoptBounds.CONE_CUTOFF); }
-    /** Unsafe version of {@link #cone_axis_s8}. */
+    /** Unsafe version of {@link #cone_axis_s8() cone_axis_s8}. */
     public static ByteBuffer ncone_axis_s8(long struct) { return memByteBuffer(struct + MeshoptBounds.CONE_AXIS_S8, 3); }
     /** Unsafe version of {@link #cone_axis_s8(int) cone_axis_s8}. */
-    public static byte ncone_axis_s8(long struct, int index) {
-        return memGetByte(struct + MeshoptBounds.CONE_AXIS_S8 + check(index, 3) * 1);
-    }
-    /** Unsafe version of {@link #cone_cutoff_s8}. */
+    public static byte ncone_axis_s8(long struct, int index) { return memGetByte(struct + MeshoptBounds.CONE_AXIS_S8 + check(index, 3) * 1); }
+    /** Unsafe version of {@link #cone_cutoff_s8() cone_cutoff_s8}. */
     public static byte ncone_cutoff_s8(long struct) { return memGetByte(struct + MeshoptBounds.CONE_CUTOFF_S8); }
 
     // -----------------------------------
@@ -307,33 +310,27 @@ public class MeshoptBounds extends Struct<MeshoptBounds> implements NativeResour
         }
 
         /** @return a {@link FloatBuffer} view of the {@code center} field. */
-        @NativeType("float[3]")
-        public FloatBuffer center() { return MeshoptBounds.ncenter(address()); }
+        public @NativeType("float[3]") FloatBuffer center() { return MeshoptBounds.ncenter(address()); }
         /** @return the value at the specified index of the {@code center} field. */
         public float center(int index) { return MeshoptBounds.ncenter(address(), index); }
         /** @return the value of the {@code radius} field. */
         public float radius() { return MeshoptBounds.nradius(address()); }
         /** @return a {@link FloatBuffer} view of the {@code cone_apex} field. */
-        @NativeType("float[3]")
-        public FloatBuffer cone_apex() { return MeshoptBounds.ncone_apex(address()); }
+        public @NativeType("float[3]") FloatBuffer cone_apex() { return MeshoptBounds.ncone_apex(address()); }
         /** @return the value at the specified index of the {@code cone_apex} field. */
         public float cone_apex(int index) { return MeshoptBounds.ncone_apex(address(), index); }
         /** @return a {@link FloatBuffer} view of the {@code cone_axis} field. */
-        @NativeType("float[3]")
-        public FloatBuffer cone_axis() { return MeshoptBounds.ncone_axis(address()); }
+        public @NativeType("float[3]") FloatBuffer cone_axis() { return MeshoptBounds.ncone_axis(address()); }
         /** @return the value at the specified index of the {@code cone_axis} field. */
         public float cone_axis(int index) { return MeshoptBounds.ncone_axis(address(), index); }
         /** @return the value of the {@code cone_cutoff} field. */
         public float cone_cutoff() { return MeshoptBounds.ncone_cutoff(address()); }
         /** @return a {@link ByteBuffer} view of the {@code cone_axis_s8} field. */
-        @NativeType("char[3]")
-        public ByteBuffer cone_axis_s8() { return MeshoptBounds.ncone_axis_s8(address()); }
+        public @NativeType("char[3]") ByteBuffer cone_axis_s8() { return MeshoptBounds.ncone_axis_s8(address()); }
         /** @return the value at the specified index of the {@code cone_axis_s8} field. */
-        @NativeType("char")
-        public byte cone_axis_s8(int index) { return MeshoptBounds.ncone_axis_s8(address(), index); }
+        public @NativeType("char") byte cone_axis_s8(int index) { return MeshoptBounds.ncone_axis_s8(address(), index); }
         /** @return the value of the {@code cone_cutoff_s8} field. */
-        @NativeType("char")
-        public byte cone_cutoff_s8() { return MeshoptBounds.ncone_cutoff_s8(address()); }
+        public @NativeType("char") byte cone_cutoff_s8() { return MeshoptBounds.ncone_cutoff_s8(address()); }
 
     }
 

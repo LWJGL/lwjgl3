@@ -13,7 +13,6 @@ import org.lwjgl.*;
 import org.lwjgl.system.*;
 
 import static org.lwjgl.system.MemoryUtil.*;
-import static org.lwjgl.system.MemoryStack.*;
 
 /**
  * <pre>{@code
@@ -38,7 +37,7 @@ public class VkEventCreateInfo extends Struct<VkEventCreateInfo> implements Nati
         FLAGS;
 
     static {
-        Layout layout = __struct(
+        var layout = __struct(
             __member(4),
             __member(POINTER_SIZE),
             __member(4)
@@ -68,21 +67,19 @@ public class VkEventCreateInfo extends Struct<VkEventCreateInfo> implements Nati
      * <p>The created instance holds a strong reference to the container object.</p>
      */
     public VkEventCreateInfo(ByteBuffer container) {
-        super(memAddress(container), __checkContainer(container, SIZEOF));
+        __checkContainer(container, SIZEOF);
+        super(memAddress(container), container);
     }
 
     @Override
     public int sizeof() { return SIZEOF; }
 
     /** @return the value of the {@code sType} field. */
-    @NativeType("VkStructureType")
-    public int sType() { return nsType(address()); }
+    public @NativeType("VkStructureType") int sType() { return nsType(address()); }
     /** @return the value of the {@code pNext} field. */
-    @NativeType("void const *")
-    public long pNext() { return npNext(address()); }
+    public @NativeType("void const *") long pNext() { return npNext(address()); }
     /** @return the value of the {@code flags} field. */
-    @NativeType("VkEventCreateFlags")
-    public int flags() { return nflags(address()); }
+    public @NativeType("VkEventCreateFlags") int flags() { return nflags(address()); }
 
     /** Sets the specified value to the {@code sType} field. */
     public VkEventCreateInfo sType(@NativeType("VkStructureType") int value) { nsType(address(), value); return this; }
@@ -106,7 +103,6 @@ public class VkEventCreateInfo extends Struct<VkEventCreateInfo> implements Nati
         sType(sType);
         pNext(pNext);
         flags(flags);
-
         return this;
     }
 
@@ -136,7 +132,7 @@ public class VkEventCreateInfo extends Struct<VkEventCreateInfo> implements Nati
 
     /** Returns a new {@code VkEventCreateInfo} instance allocated with {@link BufferUtils}. */
     public static VkEventCreateInfo create() {
-        ByteBuffer container = BufferUtils.createByteBuffer(SIZEOF);
+        var container = BufferUtils.createByteBuffer(SIZEOF);
         return new VkEventCreateInfo(memAddress(container), container);
     }
 
@@ -174,7 +170,7 @@ public class VkEventCreateInfo extends Struct<VkEventCreateInfo> implements Nati
      * @param capacity the buffer capacity
      */
     public static VkEventCreateInfo.Buffer create(int capacity) {
-        ByteBuffer container = __create(capacity, SIZEOF);
+        var container = __create(capacity, SIZEOF);
         return new Buffer(memAddress(container), container, -1, 0, capacity, capacity);
     }
 
@@ -233,11 +229,11 @@ public class VkEventCreateInfo extends Struct<VkEventCreateInfo> implements Nati
 
     // -----------------------------------
 
-    /** Unsafe version of {@link #sType}. */
+    /** Unsafe version of {@link #sType() sType}. */
     public static int nsType(long struct) { return memGetInt(struct + VkEventCreateInfo.STYPE); }
-    /** Unsafe version of {@link #pNext}. */
+    /** Unsafe version of {@link #pNext() pNext}. */
     public static long npNext(long struct) { return memGetAddress(struct + VkEventCreateInfo.PNEXT); }
-    /** Unsafe version of {@link #flags}. */
+    /** Unsafe version of {@link #flags() flags}. */
     public static int nflags(long struct) { return memGetInt(struct + VkEventCreateInfo.FLAGS); }
 
     /** Unsafe version of {@link #sType(int) sType}. */
@@ -291,14 +287,11 @@ public class VkEventCreateInfo extends Struct<VkEventCreateInfo> implements Nati
         }
 
         /** @return the value of the {@code sType} field. */
-        @NativeType("VkStructureType")
-        public int sType() { return VkEventCreateInfo.nsType(address()); }
+        public @NativeType("VkStructureType") int sType() { return VkEventCreateInfo.nsType(address()); }
         /** @return the value of the {@code pNext} field. */
-        @NativeType("void const *")
-        public long pNext() { return VkEventCreateInfo.npNext(address()); }
+        public @NativeType("void const *") long pNext() { return VkEventCreateInfo.npNext(address()); }
         /** @return the value of the {@code flags} field. */
-        @NativeType("VkEventCreateFlags")
-        public int flags() { return VkEventCreateInfo.nflags(address()); }
+        public @NativeType("VkEventCreateFlags") int flags() { return VkEventCreateInfo.nflags(address()); }
 
         /** Sets the specified value to the {@code sType} field. */
         public VkEventCreateInfo.Buffer sType(@NativeType("VkStructureType") int value) { VkEventCreateInfo.nsType(address(), value); return this; }

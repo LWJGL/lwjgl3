@@ -13,7 +13,6 @@ import org.lwjgl.*;
 import org.lwjgl.system.*;
 
 import static org.lwjgl.system.MemoryUtil.*;
-import static org.lwjgl.system.MemoryStack.*;
 
 /**
  * <pre>{@code
@@ -44,7 +43,7 @@ public class XrHandTrackingScaleFB extends Struct<XrHandTrackingScaleFB> impleme
         OVERRIDEVALUEINPUT;
 
     static {
-        Layout layout = __struct(
+        var layout = __struct(
             __member(4),
             __member(POINTER_SIZE),
             __member(4),
@@ -80,25 +79,23 @@ public class XrHandTrackingScaleFB extends Struct<XrHandTrackingScaleFB> impleme
      * <p>The created instance holds a strong reference to the container object.</p>
      */
     public XrHandTrackingScaleFB(ByteBuffer container) {
-        super(memAddress(container), __checkContainer(container, SIZEOF));
+        __checkContainer(container, SIZEOF);
+        super(memAddress(container), container);
     }
 
     @Override
     public int sizeof() { return SIZEOF; }
 
     /** @return the value of the {@code type} field. */
-    @NativeType("XrStructureType")
-    public int type() { return ntype(address()); }
+    public @NativeType("XrStructureType") int type() { return ntype(address()); }
     /** @return the value of the {@code next} field. */
-    @NativeType("void *")
-    public long next() { return nnext(address()); }
+    public @NativeType("void *") long next() { return nnext(address()); }
     /** @return the value of the {@code sensorOutput} field. */
     public float sensorOutput() { return nsensorOutput(address()); }
     /** @return the value of the {@code currentOutput} field. */
     public float currentOutput() { return ncurrentOutput(address()); }
     /** @return the value of the {@code overrideHandScale} field. */
-    @NativeType("XrBool32")
-    public boolean overrideHandScale() { return noverrideHandScale(address()) != 0; }
+    public @NativeType("XrBool32") boolean overrideHandScale() { return noverrideHandScale(address()) != 0; }
     /** @return the value of the {@code overrideValueInput} field. */
     public float overrideValueInput() { return noverrideValueInput(address()); }
 
@@ -116,7 +113,6 @@ public class XrHandTrackingScaleFB extends Struct<XrHandTrackingScaleFB> impleme
     ) {
         type(type);
         next(next);
-
         return this;
     }
 
@@ -146,7 +142,7 @@ public class XrHandTrackingScaleFB extends Struct<XrHandTrackingScaleFB> impleme
 
     /** Returns a new {@code XrHandTrackingScaleFB} instance allocated with {@link BufferUtils}. */
     public static XrHandTrackingScaleFB create() {
-        ByteBuffer container = BufferUtils.createByteBuffer(SIZEOF);
+        var container = BufferUtils.createByteBuffer(SIZEOF);
         return new XrHandTrackingScaleFB(memAddress(container), container);
     }
 
@@ -184,7 +180,7 @@ public class XrHandTrackingScaleFB extends Struct<XrHandTrackingScaleFB> impleme
      * @param capacity the buffer capacity
      */
     public static XrHandTrackingScaleFB.Buffer create(int capacity) {
-        ByteBuffer container = __create(capacity, SIZEOF);
+        var container = __create(capacity, SIZEOF);
         return new Buffer(memAddress(container), container, -1, 0, capacity, capacity);
     }
 
@@ -243,17 +239,17 @@ public class XrHandTrackingScaleFB extends Struct<XrHandTrackingScaleFB> impleme
 
     // -----------------------------------
 
-    /** Unsafe version of {@link #type}. */
+    /** Unsafe version of {@link #type() type}. */
     public static int ntype(long struct) { return memGetInt(struct + XrHandTrackingScaleFB.TYPE); }
-    /** Unsafe version of {@link #next}. */
+    /** Unsafe version of {@link #next() next}. */
     public static long nnext(long struct) { return memGetAddress(struct + XrHandTrackingScaleFB.NEXT); }
-    /** Unsafe version of {@link #sensorOutput}. */
+    /** Unsafe version of {@link #sensorOutput() sensorOutput}. */
     public static float nsensorOutput(long struct) { return memGetFloat(struct + XrHandTrackingScaleFB.SENSOROUTPUT); }
-    /** Unsafe version of {@link #currentOutput}. */
+    /** Unsafe version of {@link #currentOutput() currentOutput}. */
     public static float ncurrentOutput(long struct) { return memGetFloat(struct + XrHandTrackingScaleFB.CURRENTOUTPUT); }
-    /** Unsafe version of {@link #overrideHandScale}. */
+    /** Unsafe version of {@link #overrideHandScale() overrideHandScale}. */
     public static int noverrideHandScale(long struct) { return memGetInt(struct + XrHandTrackingScaleFB.OVERRIDEHANDSCALE); }
-    /** Unsafe version of {@link #overrideValueInput}. */
+    /** Unsafe version of {@link #overrideValueInput() overrideValueInput}. */
     public static float noverrideValueInput(long struct) { return memGetFloat(struct + XrHandTrackingScaleFB.OVERRIDEVALUEINPUT); }
 
     /** Unsafe version of {@link #type(int) type}. */
@@ -305,18 +301,15 @@ public class XrHandTrackingScaleFB extends Struct<XrHandTrackingScaleFB> impleme
         }
 
         /** @return the value of the {@code type} field. */
-        @NativeType("XrStructureType")
-        public int type() { return XrHandTrackingScaleFB.ntype(address()); }
+        public @NativeType("XrStructureType") int type() { return XrHandTrackingScaleFB.ntype(address()); }
         /** @return the value of the {@code next} field. */
-        @NativeType("void *")
-        public long next() { return XrHandTrackingScaleFB.nnext(address()); }
+        public @NativeType("void *") long next() { return XrHandTrackingScaleFB.nnext(address()); }
         /** @return the value of the {@code sensorOutput} field. */
         public float sensorOutput() { return XrHandTrackingScaleFB.nsensorOutput(address()); }
         /** @return the value of the {@code currentOutput} field. */
         public float currentOutput() { return XrHandTrackingScaleFB.ncurrentOutput(address()); }
         /** @return the value of the {@code overrideHandScale} field. */
-        @NativeType("XrBool32")
-        public boolean overrideHandScale() { return XrHandTrackingScaleFB.noverrideHandScale(address()) != 0; }
+        public @NativeType("XrBool32") boolean overrideHandScale() { return XrHandTrackingScaleFB.noverrideHandScale(address()) != 0; }
         /** @return the value of the {@code overrideValueInput} field. */
         public float overrideValueInput() { return XrHandTrackingScaleFB.noverrideValueInput(address()); }
 

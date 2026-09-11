@@ -13,7 +13,6 @@ import org.lwjgl.*;
 import org.lwjgl.system.*;
 
 import static org.lwjgl.system.MemoryUtil.*;
-import static org.lwjgl.system.MemoryStack.*;
 
 /**
  * <pre><code>
@@ -60,7 +59,7 @@ public class VkAccelerationStructureGeometryLinearSweptSpheresDataNV extends Str
     static {
         VkDeviceOrHostAddressConstKHR.createSafe(NULL);
 
-        Layout layout = __struct(
+        var layout = __struct(
             __member(4),
             __member(POINTER_SIZE),
             __member(4),
@@ -110,48 +109,39 @@ public class VkAccelerationStructureGeometryLinearSweptSpheresDataNV extends Str
      * <p>The created instance holds a strong reference to the container object.</p>
      */
     public VkAccelerationStructureGeometryLinearSweptSpheresDataNV(ByteBuffer container) {
-        super(memAddress(container), __checkContainer(container, SIZEOF));
+        __checkContainer(container, SIZEOF);
+        super(memAddress(container), container);
     }
 
     @Override
     public int sizeof() { return SIZEOF; }
 
     /** @return the value of the {@code sType} field. */
-    @NativeType("VkStructureType")
-    public int sType() { return nsType(address()); }
+    public @NativeType("VkStructureType") int sType() { return nsType(address()); }
     /** @return the value of the {@code pNext} field. */
-    @NativeType("void const *")
-    public long pNext() { return npNext(address()); }
+    public @NativeType("void const *") long pNext() { return npNext(address()); }
     /** @return the value of the {@code vertexFormat} field. */
-    @NativeType("VkFormat")
-    public int vertexFormat() { return nvertexFormat(address()); }
+    public @NativeType("VkFormat") int vertexFormat() { return nvertexFormat(address()); }
     /** @return a {@link VkDeviceOrHostAddressConstKHR} view of the {@code vertexData} field. */
     public VkDeviceOrHostAddressConstKHR vertexData() { return nvertexData(address()); }
     /** @return the value of the {@code vertexStride} field. */
-    @NativeType("VkDeviceSize")
-    public long vertexStride() { return nvertexStride(address()); }
+    public @NativeType("VkDeviceSize") long vertexStride() { return nvertexStride(address()); }
     /** @return the value of the {@code radiusFormat} field. */
-    @NativeType("VkFormat")
-    public int radiusFormat() { return nradiusFormat(address()); }
+    public @NativeType("VkFormat") int radiusFormat() { return nradiusFormat(address()); }
     /** @return a {@link VkDeviceOrHostAddressConstKHR} view of the {@code radiusData} field. */
     public VkDeviceOrHostAddressConstKHR radiusData() { return nradiusData(address()); }
     /** @return the value of the {@code radiusStride} field. */
-    @NativeType("VkDeviceSize")
-    public long radiusStride() { return nradiusStride(address()); }
+    public @NativeType("VkDeviceSize") long radiusStride() { return nradiusStride(address()); }
     /** @return the value of the {@code indexType} field. */
-    @NativeType("VkIndexType")
-    public int indexType() { return nindexType(address()); }
+    public @NativeType("VkIndexType") int indexType() { return nindexType(address()); }
     /** @return a {@link VkDeviceOrHostAddressConstKHR} view of the {@code indexData} field. */
     public VkDeviceOrHostAddressConstKHR indexData() { return nindexData(address()); }
     /** @return the value of the {@code indexStride} field. */
-    @NativeType("VkDeviceSize")
-    public long indexStride() { return nindexStride(address()); }
+    public @NativeType("VkDeviceSize") long indexStride() { return nindexStride(address()); }
     /** @return the value of the {@code indexingMode} field. */
-    @NativeType("VkRayTracingLssIndexingModeNV")
-    public int indexingMode() { return nindexingMode(address()); }
+    public @NativeType("VkRayTracingLssIndexingModeNV") int indexingMode() { return nindexingMode(address()); }
     /** @return the value of the {@code endCapsMode} field. */
-    @NativeType("VkRayTracingLssPrimitiveEndCapsModeNV")
-    public int endCapsMode() { return nendCapsMode(address()); }
+    public @NativeType("VkRayTracingLssPrimitiveEndCapsModeNV") int endCapsMode() { return nendCapsMode(address()); }
 
     /** Sets the specified value to the {@code sType} field. */
     public VkAccelerationStructureGeometryLinearSweptSpheresDataNV sType(@NativeType("VkStructureType") int value) { nsType(address(), value); return this; }
@@ -217,7 +207,6 @@ public class VkAccelerationStructureGeometryLinearSweptSpheresDataNV extends Str
         indexStride(indexStride);
         indexingMode(indexingMode);
         endCapsMode(endCapsMode);
-
         return this;
     }
 
@@ -247,7 +236,7 @@ public class VkAccelerationStructureGeometryLinearSweptSpheresDataNV extends Str
 
     /** Returns a new {@code VkAccelerationStructureGeometryLinearSweptSpheresDataNV} instance allocated with {@link BufferUtils}. */
     public static VkAccelerationStructureGeometryLinearSweptSpheresDataNV create() {
-        ByteBuffer container = BufferUtils.createByteBuffer(SIZEOF);
+        var container = BufferUtils.createByteBuffer(SIZEOF);
         return new VkAccelerationStructureGeometryLinearSweptSpheresDataNV(memAddress(container), container);
     }
 
@@ -285,7 +274,7 @@ public class VkAccelerationStructureGeometryLinearSweptSpheresDataNV extends Str
      * @param capacity the buffer capacity
      */
     public static VkAccelerationStructureGeometryLinearSweptSpheresDataNV.Buffer create(int capacity) {
-        ByteBuffer container = __create(capacity, SIZEOF);
+        var container = __create(capacity, SIZEOF);
         return new Buffer(memAddress(container), container, -1, 0, capacity, capacity);
     }
 
@@ -344,31 +333,31 @@ public class VkAccelerationStructureGeometryLinearSweptSpheresDataNV extends Str
 
     // -----------------------------------
 
-    /** Unsafe version of {@link #sType}. */
+    /** Unsafe version of {@link #sType() sType}. */
     public static int nsType(long struct) { return memGetInt(struct + VkAccelerationStructureGeometryLinearSweptSpheresDataNV.STYPE); }
-    /** Unsafe version of {@link #pNext}. */
+    /** Unsafe version of {@link #pNext() pNext}. */
     public static long npNext(long struct) { return memGetAddress(struct + VkAccelerationStructureGeometryLinearSweptSpheresDataNV.PNEXT); }
-    /** Unsafe version of {@link #vertexFormat}. */
+    /** Unsafe version of {@link #vertexFormat() vertexFormat}. */
     public static int nvertexFormat(long struct) { return memGetInt(struct + VkAccelerationStructureGeometryLinearSweptSpheresDataNV.VERTEXFORMAT); }
-    /** Unsafe version of {@link #vertexData}. */
+    /** Unsafe version of {@link #vertexData() vertexData}. */
     public static VkDeviceOrHostAddressConstKHR nvertexData(long struct) { return VkDeviceOrHostAddressConstKHR.create(struct + VkAccelerationStructureGeometryLinearSweptSpheresDataNV.VERTEXDATA); }
-    /** Unsafe version of {@link #vertexStride}. */
+    /** Unsafe version of {@link #vertexStride() vertexStride}. */
     public static long nvertexStride(long struct) { return memGetLong(struct + VkAccelerationStructureGeometryLinearSweptSpheresDataNV.VERTEXSTRIDE); }
-    /** Unsafe version of {@link #radiusFormat}. */
+    /** Unsafe version of {@link #radiusFormat() radiusFormat}. */
     public static int nradiusFormat(long struct) { return memGetInt(struct + VkAccelerationStructureGeometryLinearSweptSpheresDataNV.RADIUSFORMAT); }
-    /** Unsafe version of {@link #radiusData}. */
+    /** Unsafe version of {@link #radiusData() radiusData}. */
     public static VkDeviceOrHostAddressConstKHR nradiusData(long struct) { return VkDeviceOrHostAddressConstKHR.create(struct + VkAccelerationStructureGeometryLinearSweptSpheresDataNV.RADIUSDATA); }
-    /** Unsafe version of {@link #radiusStride}. */
+    /** Unsafe version of {@link #radiusStride() radiusStride}. */
     public static long nradiusStride(long struct) { return memGetLong(struct + VkAccelerationStructureGeometryLinearSweptSpheresDataNV.RADIUSSTRIDE); }
-    /** Unsafe version of {@link #indexType}. */
+    /** Unsafe version of {@link #indexType() indexType}. */
     public static int nindexType(long struct) { return memGetInt(struct + VkAccelerationStructureGeometryLinearSweptSpheresDataNV.INDEXTYPE); }
-    /** Unsafe version of {@link #indexData}. */
+    /** Unsafe version of {@link #indexData() indexData}. */
     public static VkDeviceOrHostAddressConstKHR nindexData(long struct) { return VkDeviceOrHostAddressConstKHR.create(struct + VkAccelerationStructureGeometryLinearSweptSpheresDataNV.INDEXDATA); }
-    /** Unsafe version of {@link #indexStride}. */
+    /** Unsafe version of {@link #indexStride() indexStride}. */
     public static long nindexStride(long struct) { return memGetLong(struct + VkAccelerationStructureGeometryLinearSweptSpheresDataNV.INDEXSTRIDE); }
-    /** Unsafe version of {@link #indexingMode}. */
+    /** Unsafe version of {@link #indexingMode() indexingMode}. */
     public static int nindexingMode(long struct) { return memGetInt(struct + VkAccelerationStructureGeometryLinearSweptSpheresDataNV.INDEXINGMODE); }
-    /** Unsafe version of {@link #endCapsMode}. */
+    /** Unsafe version of {@link #endCapsMode() endCapsMode}. */
     public static int nendCapsMode(long struct) { return memGetInt(struct + VkAccelerationStructureGeometryLinearSweptSpheresDataNV.ENDCAPSMODE); }
 
     /** Unsafe version of {@link #sType(int) sType}. */
@@ -442,41 +431,31 @@ public class VkAccelerationStructureGeometryLinearSweptSpheresDataNV extends Str
         }
 
         /** @return the value of the {@code sType} field. */
-        @NativeType("VkStructureType")
-        public int sType() { return VkAccelerationStructureGeometryLinearSweptSpheresDataNV.nsType(address()); }
+        public @NativeType("VkStructureType") int sType() { return VkAccelerationStructureGeometryLinearSweptSpheresDataNV.nsType(address()); }
         /** @return the value of the {@code pNext} field. */
-        @NativeType("void const *")
-        public long pNext() { return VkAccelerationStructureGeometryLinearSweptSpheresDataNV.npNext(address()); }
+        public @NativeType("void const *") long pNext() { return VkAccelerationStructureGeometryLinearSweptSpheresDataNV.npNext(address()); }
         /** @return the value of the {@code vertexFormat} field. */
-        @NativeType("VkFormat")
-        public int vertexFormat() { return VkAccelerationStructureGeometryLinearSweptSpheresDataNV.nvertexFormat(address()); }
+        public @NativeType("VkFormat") int vertexFormat() { return VkAccelerationStructureGeometryLinearSweptSpheresDataNV.nvertexFormat(address()); }
         /** @return a {@link VkDeviceOrHostAddressConstKHR} view of the {@code vertexData} field. */
         public VkDeviceOrHostAddressConstKHR vertexData() { return VkAccelerationStructureGeometryLinearSweptSpheresDataNV.nvertexData(address()); }
         /** @return the value of the {@code vertexStride} field. */
-        @NativeType("VkDeviceSize")
-        public long vertexStride() { return VkAccelerationStructureGeometryLinearSweptSpheresDataNV.nvertexStride(address()); }
+        public @NativeType("VkDeviceSize") long vertexStride() { return VkAccelerationStructureGeometryLinearSweptSpheresDataNV.nvertexStride(address()); }
         /** @return the value of the {@code radiusFormat} field. */
-        @NativeType("VkFormat")
-        public int radiusFormat() { return VkAccelerationStructureGeometryLinearSweptSpheresDataNV.nradiusFormat(address()); }
+        public @NativeType("VkFormat") int radiusFormat() { return VkAccelerationStructureGeometryLinearSweptSpheresDataNV.nradiusFormat(address()); }
         /** @return a {@link VkDeviceOrHostAddressConstKHR} view of the {@code radiusData} field. */
         public VkDeviceOrHostAddressConstKHR radiusData() { return VkAccelerationStructureGeometryLinearSweptSpheresDataNV.nradiusData(address()); }
         /** @return the value of the {@code radiusStride} field. */
-        @NativeType("VkDeviceSize")
-        public long radiusStride() { return VkAccelerationStructureGeometryLinearSweptSpheresDataNV.nradiusStride(address()); }
+        public @NativeType("VkDeviceSize") long radiusStride() { return VkAccelerationStructureGeometryLinearSweptSpheresDataNV.nradiusStride(address()); }
         /** @return the value of the {@code indexType} field. */
-        @NativeType("VkIndexType")
-        public int indexType() { return VkAccelerationStructureGeometryLinearSweptSpheresDataNV.nindexType(address()); }
+        public @NativeType("VkIndexType") int indexType() { return VkAccelerationStructureGeometryLinearSweptSpheresDataNV.nindexType(address()); }
         /** @return a {@link VkDeviceOrHostAddressConstKHR} view of the {@code indexData} field. */
         public VkDeviceOrHostAddressConstKHR indexData() { return VkAccelerationStructureGeometryLinearSweptSpheresDataNV.nindexData(address()); }
         /** @return the value of the {@code indexStride} field. */
-        @NativeType("VkDeviceSize")
-        public long indexStride() { return VkAccelerationStructureGeometryLinearSweptSpheresDataNV.nindexStride(address()); }
+        public @NativeType("VkDeviceSize") long indexStride() { return VkAccelerationStructureGeometryLinearSweptSpheresDataNV.nindexStride(address()); }
         /** @return the value of the {@code indexingMode} field. */
-        @NativeType("VkRayTracingLssIndexingModeNV")
-        public int indexingMode() { return VkAccelerationStructureGeometryLinearSweptSpheresDataNV.nindexingMode(address()); }
+        public @NativeType("VkRayTracingLssIndexingModeNV") int indexingMode() { return VkAccelerationStructureGeometryLinearSweptSpheresDataNV.nindexingMode(address()); }
         /** @return the value of the {@code endCapsMode} field. */
-        @NativeType("VkRayTracingLssPrimitiveEndCapsModeNV")
-        public int endCapsMode() { return VkAccelerationStructureGeometryLinearSweptSpheresDataNV.nendCapsMode(address()); }
+        public @NativeType("VkRayTracingLssPrimitiveEndCapsModeNV") int endCapsMode() { return VkAccelerationStructureGeometryLinearSweptSpheresDataNV.nendCapsMode(address()); }
 
         /** Sets the specified value to the {@code sType} field. */
         public VkAccelerationStructureGeometryLinearSweptSpheresDataNV.Buffer sType(@NativeType("VkStructureType") int value) { VkAccelerationStructureGeometryLinearSweptSpheresDataNV.nsType(address(), value); return this; }

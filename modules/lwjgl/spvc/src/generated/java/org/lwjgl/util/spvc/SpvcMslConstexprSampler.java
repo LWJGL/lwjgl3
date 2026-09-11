@@ -13,7 +13,6 @@ import org.lwjgl.*;
 import org.lwjgl.system.*;
 
 import static org.lwjgl.system.MemoryUtil.*;
-import static org.lwjgl.system.MemoryStack.*;
 
 /**
  * <pre>{@code
@@ -63,7 +62,7 @@ public class SpvcMslConstexprSampler extends Struct<SpvcMslConstexprSampler> imp
         ANISOTROPY_ENABLE;
 
     static {
-        Layout layout = __struct(
+        var layout = __struct(
             __member(4),
             __member(4),
             __member(4),
@@ -117,39 +116,31 @@ public class SpvcMslConstexprSampler extends Struct<SpvcMslConstexprSampler> imp
      * <p>The created instance holds a strong reference to the container object.</p>
      */
     public SpvcMslConstexprSampler(ByteBuffer container) {
-        super(memAddress(container), __checkContainer(container, SIZEOF));
+        __checkContainer(container, SIZEOF);
+        super(memAddress(container), container);
     }
 
     @Override
     public int sizeof() { return SIZEOF; }
 
     /** @return the value of the {@code coord} field. */
-    @NativeType("spvc_msl_sampler_coord")
-    public int coord() { return ncoord(address()); }
+    public @NativeType("spvc_msl_sampler_coord") int coord() { return ncoord(address()); }
     /** @return the value of the {@code min_filter} field. */
-    @NativeType("spvc_msl_sampler_filter")
-    public int min_filter() { return nmin_filter(address()); }
+    public @NativeType("spvc_msl_sampler_filter") int min_filter() { return nmin_filter(address()); }
     /** @return the value of the {@code mag_filter} field. */
-    @NativeType("spvc_msl_sampler_filter")
-    public int mag_filter() { return nmag_filter(address()); }
+    public @NativeType("spvc_msl_sampler_filter") int mag_filter() { return nmag_filter(address()); }
     /** @return the value of the {@code mip_filter} field. */
-    @NativeType("spvc_msl_sampler_mip_filter")
-    public int mip_filter() { return nmip_filter(address()); }
+    public @NativeType("spvc_msl_sampler_mip_filter") int mip_filter() { return nmip_filter(address()); }
     /** @return the value of the {@code s_address} field. */
-    @NativeType("spvc_msl_sampler_address")
-    public int s_address() { return ns_address(address()); }
+    public @NativeType("spvc_msl_sampler_address") int s_address() { return ns_address(address()); }
     /** @return the value of the {@code t_address} field. */
-    @NativeType("spvc_msl_sampler_address")
-    public int t_address() { return nt_address(address()); }
+    public @NativeType("spvc_msl_sampler_address") int t_address() { return nt_address(address()); }
     /** @return the value of the {@code r_address} field. */
-    @NativeType("spvc_msl_sampler_address")
-    public int r_address() { return nr_address(address()); }
+    public @NativeType("spvc_msl_sampler_address") int r_address() { return nr_address(address()); }
     /** @return the value of the {@code compare_func} field. */
-    @NativeType("spvc_msl_sampler_compare_func")
-    public int compare_func() { return ncompare_func(address()); }
+    public @NativeType("spvc_msl_sampler_compare_func") int compare_func() { return ncompare_func(address()); }
     /** @return the value of the {@code border_color} field. */
-    @NativeType("spvc_msl_sampler_border_color")
-    public int border_color() { return nborder_color(address()); }
+    public @NativeType("spvc_msl_sampler_border_color") int border_color() { return nborder_color(address()); }
     /** @return the value of the {@code lod_clamp_min} field. */
     public float lod_clamp_min() { return nlod_clamp_min(address()); }
     /** @return the value of the {@code lod_clamp_max} field. */
@@ -157,14 +148,11 @@ public class SpvcMslConstexprSampler extends Struct<SpvcMslConstexprSampler> imp
     /** @return the value of the {@code max_anisotropy} field. */
     public int max_anisotropy() { return nmax_anisotropy(address()); }
     /** @return the value of the {@code compare_enable} field. */
-    @NativeType("spvc_bool")
-    public boolean compare_enable() { return ncompare_enable(address()); }
+    public @NativeType("spvc_bool") boolean compare_enable() { return ncompare_enable(address()); }
     /** @return the value of the {@code lod_clamp_enable} field. */
-    @NativeType("spvc_bool")
-    public boolean lod_clamp_enable() { return nlod_clamp_enable(address()); }
+    public @NativeType("spvc_bool") boolean lod_clamp_enable() { return nlod_clamp_enable(address()); }
     /** @return the value of the {@code anisotropy_enable} field. */
-    @NativeType("spvc_bool")
-    public boolean anisotropy_enable() { return nanisotropy_enable(address()); }
+    public @NativeType("spvc_bool") boolean anisotropy_enable() { return nanisotropy_enable(address()); }
 
     /** Sets the specified value to the {@code coord} field. */
     public SpvcMslConstexprSampler coord(@NativeType("spvc_msl_sampler_coord") int value) { ncoord(address(), value); return this; }
@@ -230,7 +218,6 @@ public class SpvcMslConstexprSampler extends Struct<SpvcMslConstexprSampler> imp
         compare_enable(compare_enable);
         lod_clamp_enable(lod_clamp_enable);
         anisotropy_enable(anisotropy_enable);
-
         return this;
     }
 
@@ -260,7 +247,7 @@ public class SpvcMslConstexprSampler extends Struct<SpvcMslConstexprSampler> imp
 
     /** Returns a new {@code SpvcMslConstexprSampler} instance allocated with {@link BufferUtils}. */
     public static SpvcMslConstexprSampler create() {
-        ByteBuffer container = BufferUtils.createByteBuffer(SIZEOF);
+        var container = BufferUtils.createByteBuffer(SIZEOF);
         return new SpvcMslConstexprSampler(memAddress(container), container);
     }
 
@@ -298,7 +285,7 @@ public class SpvcMslConstexprSampler extends Struct<SpvcMslConstexprSampler> imp
      * @param capacity the buffer capacity
      */
     public static SpvcMslConstexprSampler.Buffer create(int capacity) {
-        ByteBuffer container = __create(capacity, SIZEOF);
+        var container = __create(capacity, SIZEOF);
         return new Buffer(memAddress(container), container, -1, 0, capacity, capacity);
     }
 
@@ -357,35 +344,35 @@ public class SpvcMslConstexprSampler extends Struct<SpvcMslConstexprSampler> imp
 
     // -----------------------------------
 
-    /** Unsafe version of {@link #coord}. */
+    /** Unsafe version of {@link #coord() coord}. */
     public static int ncoord(long struct) { return memGetInt(struct + SpvcMslConstexprSampler.COORD); }
-    /** Unsafe version of {@link #min_filter}. */
+    /** Unsafe version of {@link #min_filter() min_filter}. */
     public static int nmin_filter(long struct) { return memGetInt(struct + SpvcMslConstexprSampler.MIN_FILTER); }
-    /** Unsafe version of {@link #mag_filter}. */
+    /** Unsafe version of {@link #mag_filter() mag_filter}. */
     public static int nmag_filter(long struct) { return memGetInt(struct + SpvcMslConstexprSampler.MAG_FILTER); }
-    /** Unsafe version of {@link #mip_filter}. */
+    /** Unsafe version of {@link #mip_filter() mip_filter}. */
     public static int nmip_filter(long struct) { return memGetInt(struct + SpvcMslConstexprSampler.MIP_FILTER); }
-    /** Unsafe version of {@link #s_address}. */
+    /** Unsafe version of {@link #s_address() s_address}. */
     public static int ns_address(long struct) { return memGetInt(struct + SpvcMslConstexprSampler.S_ADDRESS); }
-    /** Unsafe version of {@link #t_address}. */
+    /** Unsafe version of {@link #t_address() t_address}. */
     public static int nt_address(long struct) { return memGetInt(struct + SpvcMslConstexprSampler.T_ADDRESS); }
-    /** Unsafe version of {@link #r_address}. */
+    /** Unsafe version of {@link #r_address() r_address}. */
     public static int nr_address(long struct) { return memGetInt(struct + SpvcMslConstexprSampler.R_ADDRESS); }
-    /** Unsafe version of {@link #compare_func}. */
+    /** Unsafe version of {@link #compare_func() compare_func}. */
     public static int ncompare_func(long struct) { return memGetInt(struct + SpvcMslConstexprSampler.COMPARE_FUNC); }
-    /** Unsafe version of {@link #border_color}. */
+    /** Unsafe version of {@link #border_color() border_color}. */
     public static int nborder_color(long struct) { return memGetInt(struct + SpvcMslConstexprSampler.BORDER_COLOR); }
-    /** Unsafe version of {@link #lod_clamp_min}. */
+    /** Unsafe version of {@link #lod_clamp_min() lod_clamp_min}. */
     public static float nlod_clamp_min(long struct) { return memGetFloat(struct + SpvcMslConstexprSampler.LOD_CLAMP_MIN); }
-    /** Unsafe version of {@link #lod_clamp_max}. */
+    /** Unsafe version of {@link #lod_clamp_max() lod_clamp_max}. */
     public static float nlod_clamp_max(long struct) { return memGetFloat(struct + SpvcMslConstexprSampler.LOD_CLAMP_MAX); }
-    /** Unsafe version of {@link #max_anisotropy}. */
+    /** Unsafe version of {@link #max_anisotropy() max_anisotropy}. */
     public static int nmax_anisotropy(long struct) { return memGetInt(struct + SpvcMslConstexprSampler.MAX_ANISOTROPY); }
-    /** Unsafe version of {@link #compare_enable}. */
+    /** Unsafe version of {@link #compare_enable() compare_enable}. */
     public static boolean ncompare_enable(long struct) { return memGetByte(struct + SpvcMslConstexprSampler.COMPARE_ENABLE) != 0; }
-    /** Unsafe version of {@link #lod_clamp_enable}. */
+    /** Unsafe version of {@link #lod_clamp_enable() lod_clamp_enable}. */
     public static boolean nlod_clamp_enable(long struct) { return memGetByte(struct + SpvcMslConstexprSampler.LOD_CLAMP_ENABLE) != 0; }
-    /** Unsafe version of {@link #anisotropy_enable}. */
+    /** Unsafe version of {@link #anisotropy_enable() anisotropy_enable}. */
     public static boolean nanisotropy_enable(long struct) { return memGetByte(struct + SpvcMslConstexprSampler.ANISOTROPY_ENABLE) != 0; }
 
     /** Unsafe version of {@link #coord(int) coord}. */
@@ -463,32 +450,23 @@ public class SpvcMslConstexprSampler extends Struct<SpvcMslConstexprSampler> imp
         }
 
         /** @return the value of the {@code coord} field. */
-        @NativeType("spvc_msl_sampler_coord")
-        public int coord() { return SpvcMslConstexprSampler.ncoord(address()); }
+        public @NativeType("spvc_msl_sampler_coord") int coord() { return SpvcMslConstexprSampler.ncoord(address()); }
         /** @return the value of the {@code min_filter} field. */
-        @NativeType("spvc_msl_sampler_filter")
-        public int min_filter() { return SpvcMslConstexprSampler.nmin_filter(address()); }
+        public @NativeType("spvc_msl_sampler_filter") int min_filter() { return SpvcMslConstexprSampler.nmin_filter(address()); }
         /** @return the value of the {@code mag_filter} field. */
-        @NativeType("spvc_msl_sampler_filter")
-        public int mag_filter() { return SpvcMslConstexprSampler.nmag_filter(address()); }
+        public @NativeType("spvc_msl_sampler_filter") int mag_filter() { return SpvcMslConstexprSampler.nmag_filter(address()); }
         /** @return the value of the {@code mip_filter} field. */
-        @NativeType("spvc_msl_sampler_mip_filter")
-        public int mip_filter() { return SpvcMslConstexprSampler.nmip_filter(address()); }
+        public @NativeType("spvc_msl_sampler_mip_filter") int mip_filter() { return SpvcMslConstexprSampler.nmip_filter(address()); }
         /** @return the value of the {@code s_address} field. */
-        @NativeType("spvc_msl_sampler_address")
-        public int s_address() { return SpvcMslConstexprSampler.ns_address(address()); }
+        public @NativeType("spvc_msl_sampler_address") int s_address() { return SpvcMslConstexprSampler.ns_address(address()); }
         /** @return the value of the {@code t_address} field. */
-        @NativeType("spvc_msl_sampler_address")
-        public int t_address() { return SpvcMslConstexprSampler.nt_address(address()); }
+        public @NativeType("spvc_msl_sampler_address") int t_address() { return SpvcMslConstexprSampler.nt_address(address()); }
         /** @return the value of the {@code r_address} field. */
-        @NativeType("spvc_msl_sampler_address")
-        public int r_address() { return SpvcMslConstexprSampler.nr_address(address()); }
+        public @NativeType("spvc_msl_sampler_address") int r_address() { return SpvcMslConstexprSampler.nr_address(address()); }
         /** @return the value of the {@code compare_func} field. */
-        @NativeType("spvc_msl_sampler_compare_func")
-        public int compare_func() { return SpvcMslConstexprSampler.ncompare_func(address()); }
+        public @NativeType("spvc_msl_sampler_compare_func") int compare_func() { return SpvcMslConstexprSampler.ncompare_func(address()); }
         /** @return the value of the {@code border_color} field. */
-        @NativeType("spvc_msl_sampler_border_color")
-        public int border_color() { return SpvcMslConstexprSampler.nborder_color(address()); }
+        public @NativeType("spvc_msl_sampler_border_color") int border_color() { return SpvcMslConstexprSampler.nborder_color(address()); }
         /** @return the value of the {@code lod_clamp_min} field. */
         public float lod_clamp_min() { return SpvcMslConstexprSampler.nlod_clamp_min(address()); }
         /** @return the value of the {@code lod_clamp_max} field. */
@@ -496,14 +474,11 @@ public class SpvcMslConstexprSampler extends Struct<SpvcMslConstexprSampler> imp
         /** @return the value of the {@code max_anisotropy} field. */
         public int max_anisotropy() { return SpvcMslConstexprSampler.nmax_anisotropy(address()); }
         /** @return the value of the {@code compare_enable} field. */
-        @NativeType("spvc_bool")
-        public boolean compare_enable() { return SpvcMslConstexprSampler.ncompare_enable(address()); }
+        public @NativeType("spvc_bool") boolean compare_enable() { return SpvcMslConstexprSampler.ncompare_enable(address()); }
         /** @return the value of the {@code lod_clamp_enable} field. */
-        @NativeType("spvc_bool")
-        public boolean lod_clamp_enable() { return SpvcMslConstexprSampler.nlod_clamp_enable(address()); }
+        public @NativeType("spvc_bool") boolean lod_clamp_enable() { return SpvcMslConstexprSampler.nlod_clamp_enable(address()); }
         /** @return the value of the {@code anisotropy_enable} field. */
-        @NativeType("spvc_bool")
-        public boolean anisotropy_enable() { return SpvcMslConstexprSampler.nanisotropy_enable(address()); }
+        public @NativeType("spvc_bool") boolean anisotropy_enable() { return SpvcMslConstexprSampler.nanisotropy_enable(address()); }
 
         /** Sets the specified value to the {@code coord} field. */
         public SpvcMslConstexprSampler.Buffer coord(@NativeType("spvc_msl_sampler_coord") int value) { SpvcMslConstexprSampler.ncoord(address(), value); return this; }

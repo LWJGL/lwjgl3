@@ -10,9 +10,12 @@ import org.jspecify.annotations.*;
 import java.nio.*;
 
 import org.lwjgl.system.*;
+import org.lwjgl.system.Struct;
+import org.lwjgl.system.ffm.*;
 
 import static org.lwjgl.system.Checks.*;
 import static org.lwjgl.system.MemoryUtil.*;
+import static org.lwjgl.system.ffm.FFM.*;
 
 /**
  * <pre>{@code
@@ -35,7 +38,7 @@ public class CXToken extends Struct<CXToken> {
         PTR_DATA;
 
     static {
-        Layout layout = __struct(
+        var layout = __struct(
             __array(4, 4),
             __member(POINTER_SIZE)
         );
@@ -46,6 +49,15 @@ public class CXToken extends Struct<CXToken> {
         INT_DATA = layout.offsetof(0);
         PTR_DATA = layout.offsetof(1);
     }
+
+    /** Native layout model for by-value calls. */
+    public interface FFM {}
+
+    /** The FFM binder for this struct. */
+    public static final StructBinder<FFM> $ = ffmStruct(FFM.class, LLVMCore.LazyInit.BINDER_CONFIG)
+        .m("int_data", uint32_t.array(4))
+        .m("ptr_data", opaque.p())
+        .build();
 
     protected CXToken(long address, @Nullable ByteBuffer container) {
         super(address, container);
@@ -63,21 +75,19 @@ public class CXToken extends Struct<CXToken> {
      * <p>The created instance holds a strong reference to the container object.</p>
      */
     public CXToken(ByteBuffer container) {
-        super(memAddress(container), __checkContainer(container, SIZEOF));
+        __checkContainer(container, SIZEOF);
+        super(memAddress(container), container);
     }
 
     @Override
     public int sizeof() { return SIZEOF; }
 
     /** @return a {@link IntBuffer} view of the {@code int_data} field. */
-    @NativeType("unsigned[4]")
-    public IntBuffer int_data() { return nint_data(address()); }
+    public @NativeType("unsigned[4]") IntBuffer int_data() { return nint_data(address()); }
     /** @return the value at the specified index of the {@code int_data} field. */
-    @NativeType("unsigned")
-    public int int_data(int index) { return nint_data(address(), index); }
+    public @NativeType("unsigned") int int_data(int index) { return nint_data(address(), index); }
     /** @return the value of the {@code ptr_data} field. */
-    @NativeType("void *")
-    public long ptr_data() { return nptr_data(address()); }
+    public @NativeType("void *") long ptr_data() { return nptr_data(address()); }
 
     // -----------------------------------
 
@@ -108,13 +118,11 @@ public class CXToken extends Struct<CXToken> {
 
     // -----------------------------------
 
-    /** Unsafe version of {@link #int_data}. */
+    /** Unsafe version of {@link #int_data() int_data}. */
     public static IntBuffer nint_data(long struct) { return memIntBuffer(struct + CXToken.INT_DATA, 4); }
     /** Unsafe version of {@link #int_data(int) int_data}. */
-    public static int nint_data(long struct, int index) {
-        return memGetInt(struct + CXToken.INT_DATA + check(index, 4) * 4);
-    }
-    /** Unsafe version of {@link #ptr_data}. */
+    public static int nint_data(long struct, int index) { return memGetInt(struct + CXToken.INT_DATA + check(index, 4) * 4); }
+    /** Unsafe version of {@link #ptr_data() ptr_data}. */
     public static long nptr_data(long struct) { return memGetAddress(struct + CXToken.PTR_DATA); }
 
     // -----------------------------------
@@ -161,14 +169,11 @@ public class CXToken extends Struct<CXToken> {
         }
 
         /** @return a {@link IntBuffer} view of the {@code int_data} field. */
-        @NativeType("unsigned[4]")
-        public IntBuffer int_data() { return CXToken.nint_data(address()); }
+        public @NativeType("unsigned[4]") IntBuffer int_data() { return CXToken.nint_data(address()); }
         /** @return the value at the specified index of the {@code int_data} field. */
-        @NativeType("unsigned")
-        public int int_data(int index) { return CXToken.nint_data(address(), index); }
+        public @NativeType("unsigned") int int_data(int index) { return CXToken.nint_data(address(), index); }
         /** @return the value of the {@code ptr_data} field. */
-        @NativeType("void *")
-        public long ptr_data() { return CXToken.nptr_data(address()); }
+        public @NativeType("void *") long ptr_data() { return CXToken.nptr_data(address()); }
 
     }
 

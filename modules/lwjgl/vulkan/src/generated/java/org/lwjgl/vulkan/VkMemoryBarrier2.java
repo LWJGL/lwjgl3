@@ -13,7 +13,6 @@ import org.lwjgl.*;
 import org.lwjgl.system.*;
 
 import static org.lwjgl.system.MemoryUtil.*;
-import static org.lwjgl.system.MemoryStack.*;
 
 /**
  * <pre>{@code
@@ -44,7 +43,7 @@ public class VkMemoryBarrier2 extends Struct<VkMemoryBarrier2> implements Native
         DSTACCESSMASK;
 
     static {
-        Layout layout = __struct(
+        var layout = __struct(
             __member(4),
             __member(POINTER_SIZE),
             __member(8),
@@ -80,30 +79,25 @@ public class VkMemoryBarrier2 extends Struct<VkMemoryBarrier2> implements Native
      * <p>The created instance holds a strong reference to the container object.</p>
      */
     public VkMemoryBarrier2(ByteBuffer container) {
-        super(memAddress(container), __checkContainer(container, SIZEOF));
+        __checkContainer(container, SIZEOF);
+        super(memAddress(container), container);
     }
 
     @Override
     public int sizeof() { return SIZEOF; }
 
     /** @return the value of the {@code sType} field. */
-    @NativeType("VkStructureType")
-    public int sType() { return nsType(address()); }
+    public @NativeType("VkStructureType") int sType() { return nsType(address()); }
     /** @return the value of the {@code pNext} field. */
-    @NativeType("void const *")
-    public long pNext() { return npNext(address()); }
+    public @NativeType("void const *") long pNext() { return npNext(address()); }
     /** @return the value of the {@code srcStageMask} field. */
-    @NativeType("VkPipelineStageFlags2")
-    public long srcStageMask() { return nsrcStageMask(address()); }
+    public @NativeType("VkPipelineStageFlags2") long srcStageMask() { return nsrcStageMask(address()); }
     /** @return the value of the {@code srcAccessMask} field. */
-    @NativeType("VkAccessFlags2")
-    public long srcAccessMask() { return nsrcAccessMask(address()); }
+    public @NativeType("VkAccessFlags2") long srcAccessMask() { return nsrcAccessMask(address()); }
     /** @return the value of the {@code dstStageMask} field. */
-    @NativeType("VkPipelineStageFlags2")
-    public long dstStageMask() { return ndstStageMask(address()); }
+    public @NativeType("VkPipelineStageFlags2") long dstStageMask() { return ndstStageMask(address()); }
     /** @return the value of the {@code dstAccessMask} field. */
-    @NativeType("VkAccessFlags2")
-    public long dstAccessMask() { return ndstAccessMask(address()); }
+    public @NativeType("VkAccessFlags2") long dstAccessMask() { return ndstAccessMask(address()); }
 
     /** Sets the specified value to the {@code sType} field. */
     public VkMemoryBarrier2 sType(@NativeType("VkStructureType") int value) { nsType(address(), value); return this; }
@@ -135,7 +129,6 @@ public class VkMemoryBarrier2 extends Struct<VkMemoryBarrier2> implements Native
         srcAccessMask(srcAccessMask);
         dstStageMask(dstStageMask);
         dstAccessMask(dstAccessMask);
-
         return this;
     }
 
@@ -165,7 +158,7 @@ public class VkMemoryBarrier2 extends Struct<VkMemoryBarrier2> implements Native
 
     /** Returns a new {@code VkMemoryBarrier2} instance allocated with {@link BufferUtils}. */
     public static VkMemoryBarrier2 create() {
-        ByteBuffer container = BufferUtils.createByteBuffer(SIZEOF);
+        var container = BufferUtils.createByteBuffer(SIZEOF);
         return new VkMemoryBarrier2(memAddress(container), container);
     }
 
@@ -203,7 +196,7 @@ public class VkMemoryBarrier2 extends Struct<VkMemoryBarrier2> implements Native
      * @param capacity the buffer capacity
      */
     public static VkMemoryBarrier2.Buffer create(int capacity) {
-        ByteBuffer container = __create(capacity, SIZEOF);
+        var container = __create(capacity, SIZEOF);
         return new Buffer(memAddress(container), container, -1, 0, capacity, capacity);
     }
 
@@ -262,17 +255,17 @@ public class VkMemoryBarrier2 extends Struct<VkMemoryBarrier2> implements Native
 
     // -----------------------------------
 
-    /** Unsafe version of {@link #sType}. */
+    /** Unsafe version of {@link #sType() sType}. */
     public static int nsType(long struct) { return memGetInt(struct + VkMemoryBarrier2.STYPE); }
-    /** Unsafe version of {@link #pNext}. */
+    /** Unsafe version of {@link #pNext() pNext}. */
     public static long npNext(long struct) { return memGetAddress(struct + VkMemoryBarrier2.PNEXT); }
-    /** Unsafe version of {@link #srcStageMask}. */
+    /** Unsafe version of {@link #srcStageMask() srcStageMask}. */
     public static long nsrcStageMask(long struct) { return memGetLong(struct + VkMemoryBarrier2.SRCSTAGEMASK); }
-    /** Unsafe version of {@link #srcAccessMask}. */
+    /** Unsafe version of {@link #srcAccessMask() srcAccessMask}. */
     public static long nsrcAccessMask(long struct) { return memGetLong(struct + VkMemoryBarrier2.SRCACCESSMASK); }
-    /** Unsafe version of {@link #dstStageMask}. */
+    /** Unsafe version of {@link #dstStageMask() dstStageMask}. */
     public static long ndstStageMask(long struct) { return memGetLong(struct + VkMemoryBarrier2.DSTSTAGEMASK); }
-    /** Unsafe version of {@link #dstAccessMask}. */
+    /** Unsafe version of {@link #dstAccessMask() dstAccessMask}. */
     public static long ndstAccessMask(long struct) { return memGetLong(struct + VkMemoryBarrier2.DSTACCESSMASK); }
 
     /** Unsafe version of {@link #sType(int) sType}. */
@@ -332,23 +325,17 @@ public class VkMemoryBarrier2 extends Struct<VkMemoryBarrier2> implements Native
         }
 
         /** @return the value of the {@code sType} field. */
-        @NativeType("VkStructureType")
-        public int sType() { return VkMemoryBarrier2.nsType(address()); }
+        public @NativeType("VkStructureType") int sType() { return VkMemoryBarrier2.nsType(address()); }
         /** @return the value of the {@code pNext} field. */
-        @NativeType("void const *")
-        public long pNext() { return VkMemoryBarrier2.npNext(address()); }
+        public @NativeType("void const *") long pNext() { return VkMemoryBarrier2.npNext(address()); }
         /** @return the value of the {@code srcStageMask} field. */
-        @NativeType("VkPipelineStageFlags2")
-        public long srcStageMask() { return VkMemoryBarrier2.nsrcStageMask(address()); }
+        public @NativeType("VkPipelineStageFlags2") long srcStageMask() { return VkMemoryBarrier2.nsrcStageMask(address()); }
         /** @return the value of the {@code srcAccessMask} field. */
-        @NativeType("VkAccessFlags2")
-        public long srcAccessMask() { return VkMemoryBarrier2.nsrcAccessMask(address()); }
+        public @NativeType("VkAccessFlags2") long srcAccessMask() { return VkMemoryBarrier2.nsrcAccessMask(address()); }
         /** @return the value of the {@code dstStageMask} field. */
-        @NativeType("VkPipelineStageFlags2")
-        public long dstStageMask() { return VkMemoryBarrier2.ndstStageMask(address()); }
+        public @NativeType("VkPipelineStageFlags2") long dstStageMask() { return VkMemoryBarrier2.ndstStageMask(address()); }
         /** @return the value of the {@code dstAccessMask} field. */
-        @NativeType("VkAccessFlags2")
-        public long dstAccessMask() { return VkMemoryBarrier2.ndstAccessMask(address()); }
+        public @NativeType("VkAccessFlags2") long dstAccessMask() { return VkMemoryBarrier2.ndstAccessMask(address()); }
 
         /** Sets the specified value to the {@code sType} field. */
         public VkMemoryBarrier2.Buffer sType(@NativeType("VkStructureType") int value) { VkMemoryBarrier2.nsType(address(), value); return this; }

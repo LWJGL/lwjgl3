@@ -12,11 +12,9 @@ import java.nio.*;
 import org.lwjgl.*;
 import org.lwjgl.system.*;
 
+import static org.lwjgl.bgfx.BGFX.BGFX_ATTRIB_COUNT;
 import static org.lwjgl.system.Checks.*;
 import static org.lwjgl.system.MemoryUtil.*;
-import static org.lwjgl.system.MemoryStack.*;
-
-import static org.lwjgl.bgfx.BGFX.BGFX_ATTRIB_COUNT;
 
 /**
  * <pre>{@code
@@ -44,7 +42,7 @@ public class BGFXVertexLayout extends Struct<BGFXVertexLayout> implements Native
         ATTRIBUTES;
 
     static {
-        Layout layout = __struct(
+        var layout = __struct(
             __member(4),
             __member(2),
             __array(2, BGFX_ATTRIB_COUNT),
@@ -76,30 +74,25 @@ public class BGFXVertexLayout extends Struct<BGFXVertexLayout> implements Native
      * <p>The created instance holds a strong reference to the container object.</p>
      */
     public BGFXVertexLayout(ByteBuffer container) {
-        super(memAddress(container), __checkContainer(container, SIZEOF));
+        __checkContainer(container, SIZEOF);
+        super(memAddress(container), container);
     }
 
     @Override
     public int sizeof() { return SIZEOF; }
 
     /** @return the value of the {@code hash} field. */
-    @NativeType("uint32_t")
-    public int hash() { return nhash(address()); }
+    public @NativeType("uint32_t") int hash() { return nhash(address()); }
     /** @return the value of the {@code stride} field. */
-    @NativeType("uint16_t")
-    public short stride() { return nstride(address()); }
+    public @NativeType("uint16_t") short stride() { return nstride(address()); }
     /** @return a {@link ShortBuffer} view of the {@code offset} field. */
-    @NativeType("uint16_t[BGFX_ATTRIB_COUNT]")
-    public ShortBuffer offset() { return noffset(address()); }
+    public @NativeType("uint16_t[BGFX_ATTRIB_COUNT]") ShortBuffer offset() { return noffset(address()); }
     /** @return the value at the specified index of the {@code offset} field. */
-    @NativeType("uint16_t")
-    public short offset(int index) { return noffset(address(), index); }
+    public @NativeType("uint16_t") short offset(int index) { return noffset(address(), index); }
     /** @return a {@link ShortBuffer} view of the {@code attributes} field. */
-    @NativeType("uint16_t[BGFX_ATTRIB_COUNT]")
-    public ShortBuffer attributes() { return nattributes(address()); }
+    public @NativeType("uint16_t[BGFX_ATTRIB_COUNT]") ShortBuffer attributes() { return nattributes(address()); }
     /** @return the value at the specified index of the {@code attributes} field. */
-    @NativeType("uint16_t")
-    public short attributes(int index) { return nattributes(address(), index); }
+    public @NativeType("uint16_t") short attributes(int index) { return nattributes(address(), index); }
 
     /** Sets the specified value to the {@code hash} field. */
     public BGFXVertexLayout hash(@NativeType("uint32_t") int value) { nhash(address(), value); return this; }
@@ -125,7 +118,6 @@ public class BGFXVertexLayout extends Struct<BGFXVertexLayout> implements Native
         stride(stride);
         offset(offset);
         attributes(attributes);
-
         return this;
     }
 
@@ -155,7 +147,7 @@ public class BGFXVertexLayout extends Struct<BGFXVertexLayout> implements Native
 
     /** Returns a new {@code BGFXVertexLayout} instance allocated with {@link BufferUtils}. */
     public static BGFXVertexLayout create() {
-        ByteBuffer container = BufferUtils.createByteBuffer(SIZEOF);
+        var container = BufferUtils.createByteBuffer(SIZEOF);
         return new BGFXVertexLayout(memAddress(container), container);
     }
 
@@ -193,7 +185,7 @@ public class BGFXVertexLayout extends Struct<BGFXVertexLayout> implements Native
      * @param capacity the buffer capacity
      */
     public static BGFXVertexLayout.Buffer create(int capacity) {
-        ByteBuffer container = __create(capacity, SIZEOF);
+        var container = __create(capacity, SIZEOF);
         return new Buffer(memAddress(container), container, -1, 0, capacity, capacity);
     }
 
@@ -252,22 +244,18 @@ public class BGFXVertexLayout extends Struct<BGFXVertexLayout> implements Native
 
     // -----------------------------------
 
-    /** Unsafe version of {@link #hash}. */
+    /** Unsafe version of {@link #hash() hash}. */
     public static int nhash(long struct) { return memGetInt(struct + BGFXVertexLayout.HASH); }
-    /** Unsafe version of {@link #stride}. */
+    /** Unsafe version of {@link #stride() stride}. */
     public static short nstride(long struct) { return memGetShort(struct + BGFXVertexLayout.STRIDE); }
-    /** Unsafe version of {@link #offset}. */
+    /** Unsafe version of {@link #offset() offset}. */
     public static ShortBuffer noffset(long struct) { return memShortBuffer(struct + BGFXVertexLayout.OFFSET, BGFX_ATTRIB_COUNT); }
     /** Unsafe version of {@link #offset(int) offset}. */
-    public static short noffset(long struct, int index) {
-        return memGetShort(struct + BGFXVertexLayout.OFFSET + check(index, BGFX_ATTRIB_COUNT) * 2);
-    }
-    /** Unsafe version of {@link #attributes}. */
+    public static short noffset(long struct, int index) { return memGetShort(struct + BGFXVertexLayout.OFFSET + check(index, BGFX_ATTRIB_COUNT) * 2); }
+    /** Unsafe version of {@link #attributes() attributes}. */
     public static ShortBuffer nattributes(long struct) { return memShortBuffer(struct + BGFXVertexLayout.ATTRIBUTES, BGFX_ATTRIB_COUNT); }
     /** Unsafe version of {@link #attributes(int) attributes}. */
-    public static short nattributes(long struct, int index) {
-        return memGetShort(struct + BGFXVertexLayout.ATTRIBUTES + check(index, BGFX_ATTRIB_COUNT) * 2);
-    }
+    public static short nattributes(long struct, int index) { return memGetShort(struct + BGFXVertexLayout.ATTRIBUTES + check(index, BGFX_ATTRIB_COUNT) * 2); }
 
     /** Unsafe version of {@link #hash(int) hash}. */
     public static void nhash(long struct, int value) { memPutInt(struct + BGFXVertexLayout.HASH, value); }
@@ -275,22 +263,22 @@ public class BGFXVertexLayout extends Struct<BGFXVertexLayout> implements Native
     public static void nstride(long struct, short value) { memPutShort(struct + BGFXVertexLayout.STRIDE, value); }
     /** Unsafe version of {@link #offset(ShortBuffer) offset}. */
     public static void noffset(long struct, ShortBuffer value) {
-        if (CHECKS) { checkGT(value, BGFX_ATTRIB_COUNT); }
+        if (CHECKS) {
+            checkGT(value, BGFX_ATTRIB_COUNT);
+        }
         memCopy(memAddress(value), struct + BGFXVertexLayout.OFFSET, value.remaining() * 2);
     }
     /** Unsafe version of {@link #offset(int, short) offset}. */
-    public static void noffset(long struct, int index, short value) {
-        memPutShort(struct + BGFXVertexLayout.OFFSET + check(index, BGFX_ATTRIB_COUNT) * 2, value);
-    }
+    public static void noffset(long struct, int index, short value) { memPutShort(struct + BGFXVertexLayout.OFFSET + check(index, BGFX_ATTRIB_COUNT) * 2, value); }
     /** Unsafe version of {@link #attributes(ShortBuffer) attributes}. */
     public static void nattributes(long struct, ShortBuffer value) {
-        if (CHECKS) { checkGT(value, BGFX_ATTRIB_COUNT); }
+        if (CHECKS) {
+            checkGT(value, BGFX_ATTRIB_COUNT);
+        }
         memCopy(memAddress(value), struct + BGFXVertexLayout.ATTRIBUTES, value.remaining() * 2);
     }
     /** Unsafe version of {@link #attributes(int, short) attributes}. */
-    public static void nattributes(long struct, int index, short value) {
-        memPutShort(struct + BGFXVertexLayout.ATTRIBUTES + check(index, BGFX_ATTRIB_COUNT) * 2, value);
-    }
+    public static void nattributes(long struct, int index, short value) { memPutShort(struct + BGFXVertexLayout.ATTRIBUTES + check(index, BGFX_ATTRIB_COUNT) * 2, value); }
 
     // -----------------------------------
 
@@ -336,23 +324,17 @@ public class BGFXVertexLayout extends Struct<BGFXVertexLayout> implements Native
         }
 
         /** @return the value of the {@code hash} field. */
-        @NativeType("uint32_t")
-        public int hash() { return BGFXVertexLayout.nhash(address()); }
+        public @NativeType("uint32_t") int hash() { return BGFXVertexLayout.nhash(address()); }
         /** @return the value of the {@code stride} field. */
-        @NativeType("uint16_t")
-        public short stride() { return BGFXVertexLayout.nstride(address()); }
+        public @NativeType("uint16_t") short stride() { return BGFXVertexLayout.nstride(address()); }
         /** @return a {@link ShortBuffer} view of the {@code offset} field. */
-        @NativeType("uint16_t[BGFX_ATTRIB_COUNT]")
-        public ShortBuffer offset() { return BGFXVertexLayout.noffset(address()); }
+        public @NativeType("uint16_t[BGFX_ATTRIB_COUNT]") ShortBuffer offset() { return BGFXVertexLayout.noffset(address()); }
         /** @return the value at the specified index of the {@code offset} field. */
-        @NativeType("uint16_t")
-        public short offset(int index) { return BGFXVertexLayout.noffset(address(), index); }
+        public @NativeType("uint16_t") short offset(int index) { return BGFXVertexLayout.noffset(address(), index); }
         /** @return a {@link ShortBuffer} view of the {@code attributes} field. */
-        @NativeType("uint16_t[BGFX_ATTRIB_COUNT]")
-        public ShortBuffer attributes() { return BGFXVertexLayout.nattributes(address()); }
+        public @NativeType("uint16_t[BGFX_ATTRIB_COUNT]") ShortBuffer attributes() { return BGFXVertexLayout.nattributes(address()); }
         /** @return the value at the specified index of the {@code attributes} field. */
-        @NativeType("uint16_t")
-        public short attributes(int index) { return BGFXVertexLayout.nattributes(address(), index); }
+        public @NativeType("uint16_t") short attributes(int index) { return BGFXVertexLayout.nattributes(address(), index); }
 
         /** Sets the specified value to the {@code hash} field. */
         public BGFXVertexLayout.Buffer hash(@NativeType("uint32_t") int value) { BGFXVertexLayout.nhash(address(), value); return this; }

@@ -13,7 +13,6 @@ import org.lwjgl.*;
 import org.lwjgl.system.*;
 
 import static org.lwjgl.system.MemoryUtil.*;
-import static org.lwjgl.system.MemoryStack.*;
 
 /**
  * <pre>{@code
@@ -40,7 +39,7 @@ public class SDL_GPUStencilOpState extends Struct<SDL_GPUStencilOpState> impleme
         COMPARE_OP;
 
     static {
-        Layout layout = __struct(
+        var layout = __struct(
             __member(4),
             __member(4),
             __member(4),
@@ -72,24 +71,21 @@ public class SDL_GPUStencilOpState extends Struct<SDL_GPUStencilOpState> impleme
      * <p>The created instance holds a strong reference to the container object.</p>
      */
     public SDL_GPUStencilOpState(ByteBuffer container) {
-        super(memAddress(container), __checkContainer(container, SIZEOF));
+        __checkContainer(container, SIZEOF);
+        super(memAddress(container), container);
     }
 
     @Override
     public int sizeof() { return SIZEOF; }
 
     /** @return the value of the {@code fail_op} field. */
-    @NativeType("SDL_GPUStencilOp")
-    public int fail_op() { return nfail_op(address()); }
+    public @NativeType("SDL_GPUStencilOp") int fail_op() { return nfail_op(address()); }
     /** @return the value of the {@code pass_op} field. */
-    @NativeType("SDL_GPUStencilOp")
-    public int pass_op() { return npass_op(address()); }
+    public @NativeType("SDL_GPUStencilOp") int pass_op() { return npass_op(address()); }
     /** @return the value of the {@code depth_fail_op} field. */
-    @NativeType("SDL_GPUStencilOp")
-    public int depth_fail_op() { return ndepth_fail_op(address()); }
+    public @NativeType("SDL_GPUStencilOp") int depth_fail_op() { return ndepth_fail_op(address()); }
     /** @return the value of the {@code compare_op} field. */
-    @NativeType("SDL_GPUCompareOp")
-    public int compare_op() { return ncompare_op(address()); }
+    public @NativeType("SDL_GPUCompareOp") int compare_op() { return ncompare_op(address()); }
 
     /** Sets the specified value to the {@code fail_op} field. */
     public SDL_GPUStencilOpState fail_op(@NativeType("SDL_GPUStencilOp") int value) { nfail_op(address(), value); return this; }
@@ -111,7 +107,6 @@ public class SDL_GPUStencilOpState extends Struct<SDL_GPUStencilOpState> impleme
         pass_op(pass_op);
         depth_fail_op(depth_fail_op);
         compare_op(compare_op);
-
         return this;
     }
 
@@ -141,7 +136,7 @@ public class SDL_GPUStencilOpState extends Struct<SDL_GPUStencilOpState> impleme
 
     /** Returns a new {@code SDL_GPUStencilOpState} instance allocated with {@link BufferUtils}. */
     public static SDL_GPUStencilOpState create() {
-        ByteBuffer container = BufferUtils.createByteBuffer(SIZEOF);
+        var container = BufferUtils.createByteBuffer(SIZEOF);
         return new SDL_GPUStencilOpState(memAddress(container), container);
     }
 
@@ -179,7 +174,7 @@ public class SDL_GPUStencilOpState extends Struct<SDL_GPUStencilOpState> impleme
      * @param capacity the buffer capacity
      */
     public static SDL_GPUStencilOpState.Buffer create(int capacity) {
-        ByteBuffer container = __create(capacity, SIZEOF);
+        var container = __create(capacity, SIZEOF);
         return new Buffer(memAddress(container), container, -1, 0, capacity, capacity);
     }
 
@@ -238,13 +233,13 @@ public class SDL_GPUStencilOpState extends Struct<SDL_GPUStencilOpState> impleme
 
     // -----------------------------------
 
-    /** Unsafe version of {@link #fail_op}. */
+    /** Unsafe version of {@link #fail_op() fail_op}. */
     public static int nfail_op(long struct) { return memGetInt(struct + SDL_GPUStencilOpState.FAIL_OP); }
-    /** Unsafe version of {@link #pass_op}. */
+    /** Unsafe version of {@link #pass_op() pass_op}. */
     public static int npass_op(long struct) { return memGetInt(struct + SDL_GPUStencilOpState.PASS_OP); }
-    /** Unsafe version of {@link #depth_fail_op}. */
+    /** Unsafe version of {@link #depth_fail_op() depth_fail_op}. */
     public static int ndepth_fail_op(long struct) { return memGetInt(struct + SDL_GPUStencilOpState.DEPTH_FAIL_OP); }
-    /** Unsafe version of {@link #compare_op}. */
+    /** Unsafe version of {@link #compare_op() compare_op}. */
     public static int ncompare_op(long struct) { return memGetInt(struct + SDL_GPUStencilOpState.COMPARE_OP); }
 
     /** Unsafe version of {@link #fail_op(int) fail_op}. */
@@ -300,17 +295,13 @@ public class SDL_GPUStencilOpState extends Struct<SDL_GPUStencilOpState> impleme
         }
 
         /** @return the value of the {@code fail_op} field. */
-        @NativeType("SDL_GPUStencilOp")
-        public int fail_op() { return SDL_GPUStencilOpState.nfail_op(address()); }
+        public @NativeType("SDL_GPUStencilOp") int fail_op() { return SDL_GPUStencilOpState.nfail_op(address()); }
         /** @return the value of the {@code pass_op} field. */
-        @NativeType("SDL_GPUStencilOp")
-        public int pass_op() { return SDL_GPUStencilOpState.npass_op(address()); }
+        public @NativeType("SDL_GPUStencilOp") int pass_op() { return SDL_GPUStencilOpState.npass_op(address()); }
         /** @return the value of the {@code depth_fail_op} field. */
-        @NativeType("SDL_GPUStencilOp")
-        public int depth_fail_op() { return SDL_GPUStencilOpState.ndepth_fail_op(address()); }
+        public @NativeType("SDL_GPUStencilOp") int depth_fail_op() { return SDL_GPUStencilOpState.ndepth_fail_op(address()); }
         /** @return the value of the {@code compare_op} field. */
-        @NativeType("SDL_GPUCompareOp")
-        public int compare_op() { return SDL_GPUStencilOpState.ncompare_op(address()); }
+        public @NativeType("SDL_GPUCompareOp") int compare_op() { return SDL_GPUStencilOpState.ncompare_op(address()); }
 
         /** Sets the specified value to the {@code fail_op} field. */
         public SDL_GPUStencilOpState.Buffer fail_op(@NativeType("SDL_GPUStencilOp") int value) { SDL_GPUStencilOpState.nfail_op(address(), value); return this; }

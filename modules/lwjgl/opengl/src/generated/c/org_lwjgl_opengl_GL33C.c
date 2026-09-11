@@ -6,34 +6,34 @@
 #include "common_tools.h"
 #include "opengl.h"
 
-typedef void (APIENTRY *glBindFragDataLocationIndexedPROC) (jint, jint, jint, uintptr_t);
-typedef jint (APIENTRY *glGetFragDataIndexPROC) (jint, uintptr_t);
-typedef void (APIENTRY *glGenSamplersPROC) (jint, uintptr_t);
-typedef void (APIENTRY *glDeleteSamplersPROC) (jint, uintptr_t);
-typedef jboolean (APIENTRY *glIsSamplerPROC) (jint);
-typedef void (APIENTRY *glBindSamplerPROC) (jint, jint);
-typedef void (APIENTRY *glSamplerParameteriPROC) (jint, jint, jint);
-typedef void (APIENTRY *glSamplerParameterfPROC) (jint, jint, jfloat);
-typedef void (APIENTRY *glSamplerParameterivPROC) (jint, jint, uintptr_t);
-typedef void (APIENTRY *glSamplerParameterfvPROC) (jint, jint, uintptr_t);
-typedef void (APIENTRY *glSamplerParameterIivPROC) (jint, jint, uintptr_t);
-typedef void (APIENTRY *glSamplerParameterIuivPROC) (jint, jint, uintptr_t);
-typedef void (APIENTRY *glGetSamplerParameterivPROC) (jint, jint, uintptr_t);
-typedef void (APIENTRY *glGetSamplerParameterfvPROC) (jint, jint, uintptr_t);
-typedef void (APIENTRY *glGetSamplerParameterIivPROC) (jint, jint, uintptr_t);
-typedef void (APIENTRY *glGetSamplerParameterIuivPROC) (jint, jint, uintptr_t);
-typedef void (APIENTRY *glQueryCounterPROC) (jint, jint);
-typedef void (APIENTRY *glGetQueryObjecti64vPROC) (jint, jint, uintptr_t);
-typedef void (APIENTRY *glGetQueryObjectui64vPROC) (jint, jint, uintptr_t);
-typedef void (APIENTRY *glVertexAttribDivisorPROC) (jint, jint);
-typedef void (APIENTRY *glVertexAttribP1uiPROC) (jint, jint, jboolean, jint);
-typedef void (APIENTRY *glVertexAttribP2uiPROC) (jint, jint, jboolean, jint);
-typedef void (APIENTRY *glVertexAttribP3uiPROC) (jint, jint, jboolean, jint);
-typedef void (APIENTRY *glVertexAttribP4uiPROC) (jint, jint, jboolean, jint);
-typedef void (APIENTRY *glVertexAttribP1uivPROC) (jint, jint, jboolean, uintptr_t);
-typedef void (APIENTRY *glVertexAttribP2uivPROC) (jint, jint, jboolean, uintptr_t);
-typedef void (APIENTRY *glVertexAttribP3uivPROC) (jint, jint, jboolean, uintptr_t);
-typedef void (APIENTRY *glVertexAttribP4uivPROC) (jint, jint, jboolean, uintptr_t);
+typedef void (*glBindFragDataLocationIndexedPROC) (jint, jint, jint, uintptr_t);
+typedef jint (*glGetFragDataIndexPROC) (jint, uintptr_t);
+typedef void (*glGenSamplersPROC) (jint, uintptr_t);
+typedef void (*glDeleteSamplersPROC) (jint, uintptr_t);
+typedef jboolean (*glIsSamplerPROC) (jint);
+typedef void (*glBindSamplerPROC) (jint, jint);
+typedef void (*glSamplerParameteriPROC) (jint, jint, jint);
+typedef void (*glSamplerParameterfPROC) (jint, jint, jfloat);
+typedef void (*glSamplerParameterivPROC) (jint, jint, uintptr_t);
+typedef void (*glSamplerParameterfvPROC) (jint, jint, uintptr_t);
+typedef void (*glSamplerParameterIivPROC) (jint, jint, uintptr_t);
+typedef void (*glSamplerParameterIuivPROC) (jint, jint, uintptr_t);
+typedef void (*glGetSamplerParameterivPROC) (jint, jint, uintptr_t);
+typedef void (*glGetSamplerParameterfvPROC) (jint, jint, uintptr_t);
+typedef void (*glGetSamplerParameterIivPROC) (jint, jint, uintptr_t);
+typedef void (*glGetSamplerParameterIuivPROC) (jint, jint, uintptr_t);
+typedef void (*glQueryCounterPROC) (jint, jint);
+typedef void (*glGetQueryObjecti64vPROC) (jint, jint, uintptr_t);
+typedef void (*glGetQueryObjectui64vPROC) (jint, jint, uintptr_t);
+typedef void (*glVertexAttribDivisorPROC) (jint, jint);
+typedef void (*glVertexAttribP1uiPROC) (jint, jint, jboolean, jint);
+typedef void (*glVertexAttribP2uiPROC) (jint, jint, jboolean, jint);
+typedef void (*glVertexAttribP3uiPROC) (jint, jint, jboolean, jint);
+typedef void (*glVertexAttribP4uiPROC) (jint, jint, jboolean, jint);
+typedef void (*glVertexAttribP1uivPROC) (jint, jint, jboolean, uintptr_t);
+typedef void (*glVertexAttribP2uivPROC) (jint, jint, jboolean, uintptr_t);
+typedef void (*glVertexAttribP3uivPROC) (jint, jint, jboolean, uintptr_t);
+typedef void (*glVertexAttribP4uivPROC) (jint, jint, jboolean, uintptr_t);
 
 EXTERN_C_ENTER
 
@@ -51,14 +51,14 @@ JNIEXPORT jint JNICALL Java_org_lwjgl_opengl_GL33C_nglGetFragDataIndex(JNIEnv *_
     return glGetFragDataIndex(program, name);
 }
 
-JNIEXPORT void JNICALL Java_org_lwjgl_opengl_GL33C_nglGenSamplers__IJ(JNIEnv *__env, jclass clazz, jint count, jlong samplersAddress) {
+JNIEXPORT void JNICALL Java_org_lwjgl_opengl_GL33C_nglGenSamplers(JNIEnv *__env, jclass clazz, jint count, jlong samplersAddress) {
     glGenSamplersPROC glGenSamplers = (glGenSamplersPROC)tlsGetFunction(668);
     uintptr_t samplers = (uintptr_t)samplersAddress;
     UNUSED_PARAM(clazz)
     glGenSamplers(count, samplers);
 }
 
-JNIEXPORT void JNICALL Java_org_lwjgl_opengl_GL33C_nglDeleteSamplers__IJ(JNIEnv *__env, jclass clazz, jint count, jlong samplersAddress) {
+JNIEXPORT void JNICALL Java_org_lwjgl_opengl_GL33C_nglDeleteSamplers(JNIEnv *__env, jclass clazz, jint count, jlong samplersAddress) {
     glDeleteSamplersPROC glDeleteSamplers = (glDeleteSamplersPROC)tlsGetFunction(669);
     uintptr_t samplers = (uintptr_t)samplersAddress;
     UNUSED_PARAM(clazz)
@@ -89,56 +89,56 @@ JNIEXPORT void JNICALL Java_org_lwjgl_opengl_GL33C_glSamplerParameterf(JNIEnv *_
     glSamplerParameterf(sampler, pname, param);
 }
 
-JNIEXPORT void JNICALL Java_org_lwjgl_opengl_GL33C_nglSamplerParameteriv__IIJ(JNIEnv *__env, jclass clazz, jint sampler, jint pname, jlong paramsAddress) {
+JNIEXPORT void JNICALL Java_org_lwjgl_opengl_GL33C_nglSamplerParameteriv(JNIEnv *__env, jclass clazz, jint sampler, jint pname, jlong paramsAddress) {
     glSamplerParameterivPROC glSamplerParameteriv = (glSamplerParameterivPROC)tlsGetFunction(674);
     uintptr_t params = (uintptr_t)paramsAddress;
     UNUSED_PARAM(clazz)
     glSamplerParameteriv(sampler, pname, params);
 }
 
-JNIEXPORT void JNICALL Java_org_lwjgl_opengl_GL33C_nglSamplerParameterfv__IIJ(JNIEnv *__env, jclass clazz, jint sampler, jint pname, jlong paramsAddress) {
+JNIEXPORT void JNICALL Java_org_lwjgl_opengl_GL33C_nglSamplerParameterfv(JNIEnv *__env, jclass clazz, jint sampler, jint pname, jlong paramsAddress) {
     glSamplerParameterfvPROC glSamplerParameterfv = (glSamplerParameterfvPROC)tlsGetFunction(675);
     uintptr_t params = (uintptr_t)paramsAddress;
     UNUSED_PARAM(clazz)
     glSamplerParameterfv(sampler, pname, params);
 }
 
-JNIEXPORT void JNICALL Java_org_lwjgl_opengl_GL33C_nglSamplerParameterIiv__IIJ(JNIEnv *__env, jclass clazz, jint sampler, jint pname, jlong paramsAddress) {
+JNIEXPORT void JNICALL Java_org_lwjgl_opengl_GL33C_nglSamplerParameterIiv(JNIEnv *__env, jclass clazz, jint sampler, jint pname, jlong paramsAddress) {
     glSamplerParameterIivPROC glSamplerParameterIiv = (glSamplerParameterIivPROC)tlsGetFunction(676);
     uintptr_t params = (uintptr_t)paramsAddress;
     UNUSED_PARAM(clazz)
     glSamplerParameterIiv(sampler, pname, params);
 }
 
-JNIEXPORT void JNICALL Java_org_lwjgl_opengl_GL33C_nglSamplerParameterIuiv__IIJ(JNIEnv *__env, jclass clazz, jint sampler, jint pname, jlong paramsAddress) {
+JNIEXPORT void JNICALL Java_org_lwjgl_opengl_GL33C_nglSamplerParameterIuiv(JNIEnv *__env, jclass clazz, jint sampler, jint pname, jlong paramsAddress) {
     glSamplerParameterIuivPROC glSamplerParameterIuiv = (glSamplerParameterIuivPROC)tlsGetFunction(677);
     uintptr_t params = (uintptr_t)paramsAddress;
     UNUSED_PARAM(clazz)
     glSamplerParameterIuiv(sampler, pname, params);
 }
 
-JNIEXPORT void JNICALL Java_org_lwjgl_opengl_GL33C_nglGetSamplerParameteriv__IIJ(JNIEnv *__env, jclass clazz, jint sampler, jint pname, jlong paramsAddress) {
+JNIEXPORT void JNICALL Java_org_lwjgl_opengl_GL33C_nglGetSamplerParameteriv(JNIEnv *__env, jclass clazz, jint sampler, jint pname, jlong paramsAddress) {
     glGetSamplerParameterivPROC glGetSamplerParameteriv = (glGetSamplerParameterivPROC)tlsGetFunction(678);
     uintptr_t params = (uintptr_t)paramsAddress;
     UNUSED_PARAM(clazz)
     glGetSamplerParameteriv(sampler, pname, params);
 }
 
-JNIEXPORT void JNICALL Java_org_lwjgl_opengl_GL33C_nglGetSamplerParameterfv__IIJ(JNIEnv *__env, jclass clazz, jint sampler, jint pname, jlong paramsAddress) {
+JNIEXPORT void JNICALL Java_org_lwjgl_opengl_GL33C_nglGetSamplerParameterfv(JNIEnv *__env, jclass clazz, jint sampler, jint pname, jlong paramsAddress) {
     glGetSamplerParameterfvPROC glGetSamplerParameterfv = (glGetSamplerParameterfvPROC)tlsGetFunction(679);
     uintptr_t params = (uintptr_t)paramsAddress;
     UNUSED_PARAM(clazz)
     glGetSamplerParameterfv(sampler, pname, params);
 }
 
-JNIEXPORT void JNICALL Java_org_lwjgl_opengl_GL33C_nglGetSamplerParameterIiv__IIJ(JNIEnv *__env, jclass clazz, jint sampler, jint pname, jlong paramsAddress) {
+JNIEXPORT void JNICALL Java_org_lwjgl_opengl_GL33C_nglGetSamplerParameterIiv(JNIEnv *__env, jclass clazz, jint sampler, jint pname, jlong paramsAddress) {
     glGetSamplerParameterIivPROC glGetSamplerParameterIiv = (glGetSamplerParameterIivPROC)tlsGetFunction(680);
     uintptr_t params = (uintptr_t)paramsAddress;
     UNUSED_PARAM(clazz)
     glGetSamplerParameterIiv(sampler, pname, params);
 }
 
-JNIEXPORT void JNICALL Java_org_lwjgl_opengl_GL33C_nglGetSamplerParameterIuiv__IIJ(JNIEnv *__env, jclass clazz, jint sampler, jint pname, jlong paramsAddress) {
+JNIEXPORT void JNICALL Java_org_lwjgl_opengl_GL33C_nglGetSamplerParameterIuiv(JNIEnv *__env, jclass clazz, jint sampler, jint pname, jlong paramsAddress) {
     glGetSamplerParameterIuivPROC glGetSamplerParameterIuiv = (glGetSamplerParameterIuivPROC)tlsGetFunction(681);
     uintptr_t params = (uintptr_t)paramsAddress;
     UNUSED_PARAM(clazz)
@@ -151,14 +151,14 @@ JNIEXPORT void JNICALL Java_org_lwjgl_opengl_GL33C_glQueryCounter(JNIEnv *__env,
     glQueryCounter(id, target);
 }
 
-JNIEXPORT void JNICALL Java_org_lwjgl_opengl_GL33C_nglGetQueryObjecti64v__IIJ(JNIEnv *__env, jclass clazz, jint id, jint pname, jlong paramsAddress) {
+JNIEXPORT void JNICALL Java_org_lwjgl_opengl_GL33C_nglGetQueryObjecti64v(JNIEnv *__env, jclass clazz, jint id, jint pname, jlong paramsAddress) {
     glGetQueryObjecti64vPROC glGetQueryObjecti64v = (glGetQueryObjecti64vPROC)tlsGetFunction(683);
     uintptr_t params = (uintptr_t)paramsAddress;
     UNUSED_PARAM(clazz)
     glGetQueryObjecti64v(id, pname, params);
 }
 
-JNIEXPORT void JNICALL Java_org_lwjgl_opengl_GL33C_nglGetQueryObjectui64v__IIJ(JNIEnv *__env, jclass clazz, jint id, jint pname, jlong paramsAddress) {
+JNIEXPORT void JNICALL Java_org_lwjgl_opengl_GL33C_nglGetQueryObjectui64v(JNIEnv *__env, jclass clazz, jint id, jint pname, jlong paramsAddress) {
     glGetQueryObjectui64vPROC glGetQueryObjectui64v = (glGetQueryObjectui64vPROC)tlsGetFunction(684);
     uintptr_t params = (uintptr_t)paramsAddress;
     UNUSED_PARAM(clazz)
@@ -195,28 +195,28 @@ JNIEXPORT void JNICALL Java_org_lwjgl_opengl_GL33C_glVertexAttribP4ui(JNIEnv *__
     glVertexAttribP4ui(index, type, normalized, value);
 }
 
-JNIEXPORT void JNICALL Java_org_lwjgl_opengl_GL33C_nglVertexAttribP1uiv__IIZJ(JNIEnv *__env, jclass clazz, jint index, jint type, jboolean normalized, jlong valueAddress) {
+JNIEXPORT void JNICALL Java_org_lwjgl_opengl_GL33C_nglVertexAttribP1uiv(JNIEnv *__env, jclass clazz, jint index, jint type, jboolean normalized, jlong valueAddress) {
     glVertexAttribP1uivPROC glVertexAttribP1uiv = (glVertexAttribP1uivPROC)tlsGetFunction(720);
     uintptr_t value = (uintptr_t)valueAddress;
     UNUSED_PARAM(clazz)
     glVertexAttribP1uiv(index, type, normalized, value);
 }
 
-JNIEXPORT void JNICALL Java_org_lwjgl_opengl_GL33C_nglVertexAttribP2uiv__IIZJ(JNIEnv *__env, jclass clazz, jint index, jint type, jboolean normalized, jlong valueAddress) {
+JNIEXPORT void JNICALL Java_org_lwjgl_opengl_GL33C_nglVertexAttribP2uiv(JNIEnv *__env, jclass clazz, jint index, jint type, jboolean normalized, jlong valueAddress) {
     glVertexAttribP2uivPROC glVertexAttribP2uiv = (glVertexAttribP2uivPROC)tlsGetFunction(721);
     uintptr_t value = (uintptr_t)valueAddress;
     UNUSED_PARAM(clazz)
     glVertexAttribP2uiv(index, type, normalized, value);
 }
 
-JNIEXPORT void JNICALL Java_org_lwjgl_opengl_GL33C_nglVertexAttribP3uiv__IIZJ(JNIEnv *__env, jclass clazz, jint index, jint type, jboolean normalized, jlong valueAddress) {
+JNIEXPORT void JNICALL Java_org_lwjgl_opengl_GL33C_nglVertexAttribP3uiv(JNIEnv *__env, jclass clazz, jint index, jint type, jboolean normalized, jlong valueAddress) {
     glVertexAttribP3uivPROC glVertexAttribP3uiv = (glVertexAttribP3uivPROC)tlsGetFunction(722);
     uintptr_t value = (uintptr_t)valueAddress;
     UNUSED_PARAM(clazz)
     glVertexAttribP3uiv(index, type, normalized, value);
 }
 
-JNIEXPORT void JNICALL Java_org_lwjgl_opengl_GL33C_nglVertexAttribP4uiv__IIZJ(JNIEnv *__env, jclass clazz, jint index, jint type, jboolean normalized, jlong valueAddress) {
+JNIEXPORT void JNICALL Java_org_lwjgl_opengl_GL33C_nglVertexAttribP4uiv(JNIEnv *__env, jclass clazz, jint index, jint type, jboolean normalized, jlong valueAddress) {
     glVertexAttribP4uivPROC glVertexAttribP4uiv = (glVertexAttribP4uivPROC)tlsGetFunction(723);
     uintptr_t value = (uintptr_t)valueAddress;
     UNUSED_PARAM(clazz)

@@ -13,7 +13,6 @@ import org.lwjgl.*;
 import org.lwjgl.system.*;
 
 import static org.lwjgl.system.MemoryUtil.*;
-import static org.lwjgl.system.MemoryStack.*;
 
 /**
  * <pre>{@code
@@ -38,7 +37,7 @@ public class XrTrackableTrackerCreateInfoANDROID extends Struct<XrTrackableTrack
         TRACKABLETYPE;
 
     static {
-        Layout layout = __struct(
+        var layout = __struct(
             __member(4),
             __member(POINTER_SIZE),
             __member(4)
@@ -68,21 +67,19 @@ public class XrTrackableTrackerCreateInfoANDROID extends Struct<XrTrackableTrack
      * <p>The created instance holds a strong reference to the container object.</p>
      */
     public XrTrackableTrackerCreateInfoANDROID(ByteBuffer container) {
-        super(memAddress(container), __checkContainer(container, SIZEOF));
+        __checkContainer(container, SIZEOF);
+        super(memAddress(container), container);
     }
 
     @Override
     public int sizeof() { return SIZEOF; }
 
     /** @return the value of the {@code type} field. */
-    @NativeType("XrStructureType")
-    public int type() { return ntype(address()); }
+    public @NativeType("XrStructureType") int type() { return ntype(address()); }
     /** @return the value of the {@code next} field. */
-    @NativeType("void const *")
-    public long next() { return nnext(address()); }
+    public @NativeType("void const *") long next() { return nnext(address()); }
     /** @return the value of the {@code trackableType} field. */
-    @NativeType("XrTrackableTypeANDROID")
-    public int trackableType() { return ntrackableType(address()); }
+    public @NativeType("XrTrackableTypeANDROID") int trackableType() { return ntrackableType(address()); }
 
     /** Sets the specified value to the {@code type} field. */
     public XrTrackableTrackerCreateInfoANDROID type(@NativeType("XrStructureType") int value) { ntype(address(), value); return this; }
@@ -108,7 +105,6 @@ public class XrTrackableTrackerCreateInfoANDROID extends Struct<XrTrackableTrack
         type(type);
         next(next);
         trackableType(trackableType);
-
         return this;
     }
 
@@ -138,7 +134,7 @@ public class XrTrackableTrackerCreateInfoANDROID extends Struct<XrTrackableTrack
 
     /** Returns a new {@code XrTrackableTrackerCreateInfoANDROID} instance allocated with {@link BufferUtils}. */
     public static XrTrackableTrackerCreateInfoANDROID create() {
-        ByteBuffer container = BufferUtils.createByteBuffer(SIZEOF);
+        var container = BufferUtils.createByteBuffer(SIZEOF);
         return new XrTrackableTrackerCreateInfoANDROID(memAddress(container), container);
     }
 
@@ -176,7 +172,7 @@ public class XrTrackableTrackerCreateInfoANDROID extends Struct<XrTrackableTrack
      * @param capacity the buffer capacity
      */
     public static XrTrackableTrackerCreateInfoANDROID.Buffer create(int capacity) {
-        ByteBuffer container = __create(capacity, SIZEOF);
+        var container = __create(capacity, SIZEOF);
         return new Buffer(memAddress(container), container, -1, 0, capacity, capacity);
     }
 
@@ -235,11 +231,11 @@ public class XrTrackableTrackerCreateInfoANDROID extends Struct<XrTrackableTrack
 
     // -----------------------------------
 
-    /** Unsafe version of {@link #type}. */
+    /** Unsafe version of {@link #type() type}. */
     public static int ntype(long struct) { return memGetInt(struct + XrTrackableTrackerCreateInfoANDROID.TYPE); }
-    /** Unsafe version of {@link #next}. */
+    /** Unsafe version of {@link #next() next}. */
     public static long nnext(long struct) { return memGetAddress(struct + XrTrackableTrackerCreateInfoANDROID.NEXT); }
-    /** Unsafe version of {@link #trackableType}. */
+    /** Unsafe version of {@link #trackableType() trackableType}. */
     public static int ntrackableType(long struct) { return memGetInt(struct + XrTrackableTrackerCreateInfoANDROID.TRACKABLETYPE); }
 
     /** Unsafe version of {@link #type(int) type}. */
@@ -293,14 +289,11 @@ public class XrTrackableTrackerCreateInfoANDROID extends Struct<XrTrackableTrack
         }
 
         /** @return the value of the {@code type} field. */
-        @NativeType("XrStructureType")
-        public int type() { return XrTrackableTrackerCreateInfoANDROID.ntype(address()); }
+        public @NativeType("XrStructureType") int type() { return XrTrackableTrackerCreateInfoANDROID.ntype(address()); }
         /** @return the value of the {@code next} field. */
-        @NativeType("void const *")
-        public long next() { return XrTrackableTrackerCreateInfoANDROID.nnext(address()); }
+        public @NativeType("void const *") long next() { return XrTrackableTrackerCreateInfoANDROID.nnext(address()); }
         /** @return the value of the {@code trackableType} field. */
-        @NativeType("XrTrackableTypeANDROID")
-        public int trackableType() { return XrTrackableTrackerCreateInfoANDROID.ntrackableType(address()); }
+        public @NativeType("XrTrackableTypeANDROID") int trackableType() { return XrTrackableTrackerCreateInfoANDROID.ntrackableType(address()); }
 
         /** Sets the specified value to the {@code type} field. */
         public XrTrackableTrackerCreateInfoANDROID.Buffer type(@NativeType("XrStructureType") int value) { XrTrackableTrackerCreateInfoANDROID.ntype(address(), value); return this; }

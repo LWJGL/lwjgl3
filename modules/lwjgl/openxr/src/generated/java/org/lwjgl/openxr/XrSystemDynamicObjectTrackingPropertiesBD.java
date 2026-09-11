@@ -13,7 +13,6 @@ import org.lwjgl.*;
 import org.lwjgl.system.*;
 
 import static org.lwjgl.system.MemoryUtil.*;
-import static org.lwjgl.system.MemoryStack.*;
 
 /**
  * <pre>{@code
@@ -38,7 +37,7 @@ public class XrSystemDynamicObjectTrackingPropertiesBD extends Struct<XrSystemDy
         SUPPORTSDYNAMICOBJECTTRACKING;
 
     static {
-        Layout layout = __struct(
+        var layout = __struct(
             __member(4),
             __member(POINTER_SIZE),
             __member(4)
@@ -68,21 +67,19 @@ public class XrSystemDynamicObjectTrackingPropertiesBD extends Struct<XrSystemDy
      * <p>The created instance holds a strong reference to the container object.</p>
      */
     public XrSystemDynamicObjectTrackingPropertiesBD(ByteBuffer container) {
-        super(memAddress(container), __checkContainer(container, SIZEOF));
+        __checkContainer(container, SIZEOF);
+        super(memAddress(container), container);
     }
 
     @Override
     public int sizeof() { return SIZEOF; }
 
     /** @return the value of the {@code type} field. */
-    @NativeType("XrStructureType")
-    public int type() { return ntype(address()); }
+    public @NativeType("XrStructureType") int type() { return ntype(address()); }
     /** @return the value of the {@code next} field. */
-    @NativeType("void *")
-    public long next() { return nnext(address()); }
+    public @NativeType("void *") long next() { return nnext(address()); }
     /** @return the value of the {@code supportsDynamicObjectTracking} field. */
-    @NativeType("XrBool32")
-    public boolean supportsDynamicObjectTracking() { return nsupportsDynamicObjectTracking(address()) != 0; }
+    public @NativeType("XrBool32") boolean supportsDynamicObjectTracking() { return nsupportsDynamicObjectTracking(address()) != 0; }
 
     /** Sets the specified value to the {@code type} field. */
     public XrSystemDynamicObjectTrackingPropertiesBD type(@NativeType("XrStructureType") int value) { ntype(address(), value); return this; }
@@ -98,7 +95,6 @@ public class XrSystemDynamicObjectTrackingPropertiesBD extends Struct<XrSystemDy
     ) {
         type(type);
         next(next);
-
         return this;
     }
 
@@ -128,7 +124,7 @@ public class XrSystemDynamicObjectTrackingPropertiesBD extends Struct<XrSystemDy
 
     /** Returns a new {@code XrSystemDynamicObjectTrackingPropertiesBD} instance allocated with {@link BufferUtils}. */
     public static XrSystemDynamicObjectTrackingPropertiesBD create() {
-        ByteBuffer container = BufferUtils.createByteBuffer(SIZEOF);
+        var container = BufferUtils.createByteBuffer(SIZEOF);
         return new XrSystemDynamicObjectTrackingPropertiesBD(memAddress(container), container);
     }
 
@@ -166,7 +162,7 @@ public class XrSystemDynamicObjectTrackingPropertiesBD extends Struct<XrSystemDy
      * @param capacity the buffer capacity
      */
     public static XrSystemDynamicObjectTrackingPropertiesBD.Buffer create(int capacity) {
-        ByteBuffer container = __create(capacity, SIZEOF);
+        var container = __create(capacity, SIZEOF);
         return new Buffer(memAddress(container), container, -1, 0, capacity, capacity);
     }
 
@@ -225,11 +221,11 @@ public class XrSystemDynamicObjectTrackingPropertiesBD extends Struct<XrSystemDy
 
     // -----------------------------------
 
-    /** Unsafe version of {@link #type}. */
+    /** Unsafe version of {@link #type() type}. */
     public static int ntype(long struct) { return memGetInt(struct + XrSystemDynamicObjectTrackingPropertiesBD.TYPE); }
-    /** Unsafe version of {@link #next}. */
+    /** Unsafe version of {@link #next() next}. */
     public static long nnext(long struct) { return memGetAddress(struct + XrSystemDynamicObjectTrackingPropertiesBD.NEXT); }
-    /** Unsafe version of {@link #supportsDynamicObjectTracking}. */
+    /** Unsafe version of {@link #supportsDynamicObjectTracking() supportsDynamicObjectTracking}. */
     public static int nsupportsDynamicObjectTracking(long struct) { return memGetInt(struct + XrSystemDynamicObjectTrackingPropertiesBD.SUPPORTSDYNAMICOBJECTTRACKING); }
 
     /** Unsafe version of {@link #type(int) type}. */
@@ -281,14 +277,11 @@ public class XrSystemDynamicObjectTrackingPropertiesBD extends Struct<XrSystemDy
         }
 
         /** @return the value of the {@code type} field. */
-        @NativeType("XrStructureType")
-        public int type() { return XrSystemDynamicObjectTrackingPropertiesBD.ntype(address()); }
+        public @NativeType("XrStructureType") int type() { return XrSystemDynamicObjectTrackingPropertiesBD.ntype(address()); }
         /** @return the value of the {@code next} field. */
-        @NativeType("void *")
-        public long next() { return XrSystemDynamicObjectTrackingPropertiesBD.nnext(address()); }
+        public @NativeType("void *") long next() { return XrSystemDynamicObjectTrackingPropertiesBD.nnext(address()); }
         /** @return the value of the {@code supportsDynamicObjectTracking} field. */
-        @NativeType("XrBool32")
-        public boolean supportsDynamicObjectTracking() { return XrSystemDynamicObjectTrackingPropertiesBD.nsupportsDynamicObjectTracking(address()) != 0; }
+        public @NativeType("XrBool32") boolean supportsDynamicObjectTracking() { return XrSystemDynamicObjectTrackingPropertiesBD.nsupportsDynamicObjectTracking(address()) != 0; }
 
         /** Sets the specified value to the {@code type} field. */
         public XrSystemDynamicObjectTrackingPropertiesBD.Buffer type(@NativeType("XrStructureType") int value) { XrSystemDynamicObjectTrackingPropertiesBD.ntype(address(), value); return this; }

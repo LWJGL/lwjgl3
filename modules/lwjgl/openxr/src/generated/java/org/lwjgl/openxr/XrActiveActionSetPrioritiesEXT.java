@@ -14,7 +14,6 @@ import org.lwjgl.system.*;
 
 import static org.lwjgl.system.Checks.*;
 import static org.lwjgl.system.MemoryUtil.*;
-import static org.lwjgl.system.MemoryStack.*;
 
 /**
  * <pre><code>
@@ -41,7 +40,7 @@ public class XrActiveActionSetPrioritiesEXT extends Struct<XrActiveActionSetPrio
         ACTIONSETPRIORITIES;
 
     static {
-        Layout layout = __struct(
+        var layout = __struct(
             __member(4),
             __member(POINTER_SIZE),
             __member(4),
@@ -73,24 +72,21 @@ public class XrActiveActionSetPrioritiesEXT extends Struct<XrActiveActionSetPrio
      * <p>The created instance holds a strong reference to the container object.</p>
      */
     public XrActiveActionSetPrioritiesEXT(ByteBuffer container) {
-        super(memAddress(container), __checkContainer(container, SIZEOF));
+        __checkContainer(container, SIZEOF);
+        super(memAddress(container), container);
     }
 
     @Override
     public int sizeof() { return SIZEOF; }
 
     /** @return the value of the {@code type} field. */
-    @NativeType("XrStructureType")
-    public int type() { return ntype(address()); }
+    public @NativeType("XrStructureType") int type() { return ntype(address()); }
     /** @return the value of the {@code next} field. */
-    @NativeType("void const *")
-    public long next() { return nnext(address()); }
+    public @NativeType("void const *") long next() { return nnext(address()); }
     /** @return the value of the {@code actionSetPriorityCount} field. */
-    @NativeType("uint32_t")
-    public int actionSetPriorityCount() { return nactionSetPriorityCount(address()); }
+    public @NativeType("uint32_t") int actionSetPriorityCount() { return nactionSetPriorityCount(address()); }
     /** @return a {@link XrActiveActionSetPriorityEXT.Buffer} view of the struct array pointed to by the {@code actionSetPriorities} field. */
-    @NativeType("XrActiveActionSetPriorityEXT const *")
-    public XrActiveActionSetPriorityEXT.Buffer actionSetPriorities() { return nactionSetPriorities(address()); }
+    public @NativeType("XrActiveActionSetPriorityEXT const *") XrActiveActionSetPriorityEXT.Buffer actionSetPriorities() { return nactionSetPriorities(address()); }
 
     /** Sets the specified value to the {@code type} field. */
     public XrActiveActionSetPrioritiesEXT type(@NativeType("XrStructureType") int value) { ntype(address(), value); return this; }
@@ -110,7 +106,6 @@ public class XrActiveActionSetPrioritiesEXT extends Struct<XrActiveActionSetPrio
         type(type);
         next(next);
         actionSetPriorities(actionSetPriorities);
-
         return this;
     }
 
@@ -140,7 +135,7 @@ public class XrActiveActionSetPrioritiesEXT extends Struct<XrActiveActionSetPrio
 
     /** Returns a new {@code XrActiveActionSetPrioritiesEXT} instance allocated with {@link BufferUtils}. */
     public static XrActiveActionSetPrioritiesEXT create() {
-        ByteBuffer container = BufferUtils.createByteBuffer(SIZEOF);
+        var container = BufferUtils.createByteBuffer(SIZEOF);
         return new XrActiveActionSetPrioritiesEXT(memAddress(container), container);
     }
 
@@ -178,7 +173,7 @@ public class XrActiveActionSetPrioritiesEXT extends Struct<XrActiveActionSetPrio
      * @param capacity the buffer capacity
      */
     public static XrActiveActionSetPrioritiesEXT.Buffer create(int capacity) {
-        ByteBuffer container = __create(capacity, SIZEOF);
+        var container = __create(capacity, SIZEOF);
         return new Buffer(memAddress(container), container, -1, 0, capacity, capacity);
     }
 
@@ -237,13 +232,13 @@ public class XrActiveActionSetPrioritiesEXT extends Struct<XrActiveActionSetPrio
 
     // -----------------------------------
 
-    /** Unsafe version of {@link #type}. */
+    /** Unsafe version of {@link #type() type}. */
     public static int ntype(long struct) { return memGetInt(struct + XrActiveActionSetPrioritiesEXT.TYPE); }
-    /** Unsafe version of {@link #next}. */
+    /** Unsafe version of {@link #next() next}. */
     public static long nnext(long struct) { return memGetAddress(struct + XrActiveActionSetPrioritiesEXT.NEXT); }
-    /** Unsafe version of {@link #actionSetPriorityCount}. */
+    /** Unsafe version of {@link #actionSetPriorityCount() actionSetPriorityCount}. */
     public static int nactionSetPriorityCount(long struct) { return memGetInt(struct + XrActiveActionSetPrioritiesEXT.ACTIONSETPRIORITYCOUNT); }
-    /** Unsafe version of {@link #actionSetPriorities}. */
+    /** Unsafe version of {@link #actionSetPriorities() actionSetPriorities}. */
     public static XrActiveActionSetPriorityEXT.Buffer nactionSetPriorities(long struct) { return XrActiveActionSetPriorityEXT.create(memGetAddress(struct + XrActiveActionSetPrioritiesEXT.ACTIONSETPRIORITIES), nactionSetPriorityCount(struct)); }
 
     /** Unsafe version of {@link #type(int) type}. */
@@ -253,7 +248,10 @@ public class XrActiveActionSetPrioritiesEXT extends Struct<XrActiveActionSetPrio
     /** Sets the specified value to the {@code actionSetPriorityCount} field of the specified {@code struct}. */
     public static void nactionSetPriorityCount(long struct, int value) { memPutInt(struct + XrActiveActionSetPrioritiesEXT.ACTIONSETPRIORITYCOUNT, value); }
     /** Unsafe version of {@link #actionSetPriorities(XrActiveActionSetPriorityEXT.Buffer) actionSetPriorities}. */
-    public static void nactionSetPriorities(long struct, XrActiveActionSetPriorityEXT.Buffer value) { memPutAddress(struct + XrActiveActionSetPrioritiesEXT.ACTIONSETPRIORITIES, value.address()); nactionSetPriorityCount(struct, value.remaining()); }
+    public static void nactionSetPriorities(long struct, XrActiveActionSetPriorityEXT.Buffer value) {
+        memPutAddress(struct + XrActiveActionSetPrioritiesEXT.ACTIONSETPRIORITIES, value.address());
+        nactionSetPriorityCount(struct, value.remaining());
+    }
 
     /**
      * Validates pointer members that should not be {@code NULL}.
@@ -262,7 +260,7 @@ public class XrActiveActionSetPrioritiesEXT extends Struct<XrActiveActionSetPrio
      */
     public static void validate(long struct) {
         int actionSetPriorityCount = nactionSetPriorityCount(struct);
-        long actionSetPriorities = memGetAddress(struct + XrActiveActionSetPrioritiesEXT.ACTIONSETPRIORITIES);
+        var actionSetPriorities = memGetAddress(struct + XrActiveActionSetPrioritiesEXT.ACTIONSETPRIORITIES);
         check(actionSetPriorities);
         validate(actionSetPriorities, actionSetPriorityCount, XrActiveActionSetPriorityEXT.SIZEOF, XrActiveActionSetPriorityEXT::validate);
     }
@@ -311,17 +309,13 @@ public class XrActiveActionSetPrioritiesEXT extends Struct<XrActiveActionSetPrio
         }
 
         /** @return the value of the {@code type} field. */
-        @NativeType("XrStructureType")
-        public int type() { return XrActiveActionSetPrioritiesEXT.ntype(address()); }
+        public @NativeType("XrStructureType") int type() { return XrActiveActionSetPrioritiesEXT.ntype(address()); }
         /** @return the value of the {@code next} field. */
-        @NativeType("void const *")
-        public long next() { return XrActiveActionSetPrioritiesEXT.nnext(address()); }
+        public @NativeType("void const *") long next() { return XrActiveActionSetPrioritiesEXT.nnext(address()); }
         /** @return the value of the {@code actionSetPriorityCount} field. */
-        @NativeType("uint32_t")
-        public int actionSetPriorityCount() { return XrActiveActionSetPrioritiesEXT.nactionSetPriorityCount(address()); }
+        public @NativeType("uint32_t") int actionSetPriorityCount() { return XrActiveActionSetPrioritiesEXT.nactionSetPriorityCount(address()); }
         /** @return a {@link XrActiveActionSetPriorityEXT.Buffer} view of the struct array pointed to by the {@code actionSetPriorities} field. */
-        @NativeType("XrActiveActionSetPriorityEXT const *")
-        public XrActiveActionSetPriorityEXT.Buffer actionSetPriorities() { return XrActiveActionSetPrioritiesEXT.nactionSetPriorities(address()); }
+        public @NativeType("XrActiveActionSetPriorityEXT const *") XrActiveActionSetPriorityEXT.Buffer actionSetPriorities() { return XrActiveActionSetPrioritiesEXT.nactionSetPriorities(address()); }
 
         /** Sets the specified value to the {@code type} field. */
         public XrActiveActionSetPrioritiesEXT.Buffer type(@NativeType("XrStructureType") int value) { XrActiveActionSetPrioritiesEXT.ntype(address(), value); return this; }

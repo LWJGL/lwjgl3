@@ -13,7 +13,6 @@ import org.lwjgl.*;
 import org.lwjgl.system.*;
 
 import static org.lwjgl.system.MemoryUtil.*;
-import static org.lwjgl.system.MemoryStack.*;
 
 /**
  * <pre>{@code
@@ -39,7 +38,7 @@ public class StdVideoDecodeH264PictureInfoFlags extends Struct<StdVideoDecodeH26
         BITFIELD0;
 
     static {
-        Layout layout = __struct(
+        var layout = __struct(
             __member(4)
         );
 
@@ -65,30 +64,25 @@ public class StdVideoDecodeH264PictureInfoFlags extends Struct<StdVideoDecodeH26
      * <p>The created instance holds a strong reference to the container object.</p>
      */
     public StdVideoDecodeH264PictureInfoFlags(ByteBuffer container) {
-        super(memAddress(container), __checkContainer(container, SIZEOF));
+        __checkContainer(container, SIZEOF);
+        super(memAddress(container), container);
     }
 
     @Override
     public int sizeof() { return SIZEOF; }
 
     /** @return the value of the {@code field_pic_flag} field. */
-    @NativeType("uint32_t")
-    public boolean field_pic_flag() { return nfield_pic_flag(address()) != 0; }
+    public @NativeType("uint32_t") boolean field_pic_flag() { return nfield_pic_flag(address()) != 0; }
     /** @return the value of the {@code is_intra} field. */
-    @NativeType("uint32_t")
-    public boolean is_intra() { return nis_intra(address()) != 0; }
+    public @NativeType("uint32_t") boolean is_intra() { return nis_intra(address()) != 0; }
     /** @return the value of the {@code IdrPicFlag} field. */
-    @NativeType("uint32_t")
-    public boolean IdrPicFlag() { return nIdrPicFlag(address()) != 0; }
+    public @NativeType("uint32_t") boolean IdrPicFlag() { return nIdrPicFlag(address()) != 0; }
     /** @return the value of the {@code bottom_field_flag} field. */
-    @NativeType("uint32_t")
-    public boolean bottom_field_flag() { return nbottom_field_flag(address()) != 0; }
+    public @NativeType("uint32_t") boolean bottom_field_flag() { return nbottom_field_flag(address()) != 0; }
     /** @return the value of the {@code is_reference} field. */
-    @NativeType("uint32_t")
-    public boolean is_reference() { return nis_reference(address()) != 0; }
+    public @NativeType("uint32_t") boolean is_reference() { return nis_reference(address()) != 0; }
     /** @return the value of the {@code complementary_field_pair} field. */
-    @NativeType("uint32_t")
-    public boolean complementary_field_pair() { return ncomplementary_field_pair(address()) != 0; }
+    public @NativeType("uint32_t") boolean complementary_field_pair() { return ncomplementary_field_pair(address()) != 0; }
 
     /** Sets the specified value to the {@code field_pic_flag} field. */
     public StdVideoDecodeH264PictureInfoFlags field_pic_flag(@NativeType("uint32_t") boolean value) { nfield_pic_flag(address(), value ? 1 : 0); return this; }
@@ -118,7 +112,6 @@ public class StdVideoDecodeH264PictureInfoFlags extends Struct<StdVideoDecodeH26
         bottom_field_flag(bottom_field_flag);
         is_reference(is_reference);
         complementary_field_pair(complementary_field_pair);
-
         return this;
     }
 
@@ -148,7 +141,7 @@ public class StdVideoDecodeH264PictureInfoFlags extends Struct<StdVideoDecodeH26
 
     /** Returns a new {@code StdVideoDecodeH264PictureInfoFlags} instance allocated with {@link BufferUtils}. */
     public static StdVideoDecodeH264PictureInfoFlags create() {
-        ByteBuffer container = BufferUtils.createByteBuffer(SIZEOF);
+        var container = BufferUtils.createByteBuffer(SIZEOF);
         return new StdVideoDecodeH264PictureInfoFlags(memAddress(container), container);
     }
 
@@ -186,7 +179,7 @@ public class StdVideoDecodeH264PictureInfoFlags extends Struct<StdVideoDecodeH26
      * @param capacity the buffer capacity
      */
     public static StdVideoDecodeH264PictureInfoFlags.Buffer create(int capacity) {
-        ByteBuffer container = __create(capacity, SIZEOF);
+        var container = __create(capacity, SIZEOF);
         return new Buffer(memAddress(container), container, -1, 0, capacity, capacity);
     }
 
@@ -246,17 +239,17 @@ public class StdVideoDecodeH264PictureInfoFlags extends Struct<StdVideoDecodeH26
     // -----------------------------------
 
     static int nbitfield0(long struct) { return memGetInt(struct + StdVideoDecodeH264PictureInfoFlags.BITFIELD0); }
-    /** Unsafe version of {@link #field_pic_flag}. */
+    /** Unsafe version of {@link #field_pic_flag() field_pic_flag}. */
     public static int nfield_pic_flag(long struct) { return nbitfield0(struct) & 0x00_00_00_01; }
-    /** Unsafe version of {@link #is_intra}. */
+    /** Unsafe version of {@link #is_intra() is_intra}. */
     public static int nis_intra(long struct) { return (nbitfield0(struct) & 0x00_00_00_02) >>> 1; }
-    /** Unsafe version of {@link #IdrPicFlag}. */
+    /** Unsafe version of {@link #IdrPicFlag() IdrPicFlag}. */
     public static int nIdrPicFlag(long struct) { return (nbitfield0(struct) & 0x00_00_00_04) >>> 2; }
-    /** Unsafe version of {@link #bottom_field_flag}. */
+    /** Unsafe version of {@link #bottom_field_flag() bottom_field_flag}. */
     public static int nbottom_field_flag(long struct) { return (nbitfield0(struct) & 0x00_00_00_08) >>> 3; }
-    /** Unsafe version of {@link #is_reference}. */
+    /** Unsafe version of {@link #is_reference() is_reference}. */
     public static int nis_reference(long struct) { return (nbitfield0(struct) & 0x00_00_00_10) >>> 4; }
-    /** Unsafe version of {@link #complementary_field_pair}. */
+    /** Unsafe version of {@link #complementary_field_pair() complementary_field_pair}. */
     public static int ncomplementary_field_pair(long struct) { return (nbitfield0(struct) & 0x00_00_00_20) >>> 5; }
 
     static void nbitfield0(long struct, int value) { memPutInt(struct + StdVideoDecodeH264PictureInfoFlags.BITFIELD0, value); }
@@ -317,23 +310,17 @@ public class StdVideoDecodeH264PictureInfoFlags extends Struct<StdVideoDecodeH26
         }
 
         /** @return the value of the {@code field_pic_flag} field. */
-        @NativeType("uint32_t")
-        public boolean field_pic_flag() { return StdVideoDecodeH264PictureInfoFlags.nfield_pic_flag(address()) != 0; }
+        public @NativeType("uint32_t") boolean field_pic_flag() { return StdVideoDecodeH264PictureInfoFlags.nfield_pic_flag(address()) != 0; }
         /** @return the value of the {@code is_intra} field. */
-        @NativeType("uint32_t")
-        public boolean is_intra() { return StdVideoDecodeH264PictureInfoFlags.nis_intra(address()) != 0; }
+        public @NativeType("uint32_t") boolean is_intra() { return StdVideoDecodeH264PictureInfoFlags.nis_intra(address()) != 0; }
         /** @return the value of the {@code IdrPicFlag} field. */
-        @NativeType("uint32_t")
-        public boolean IdrPicFlag() { return StdVideoDecodeH264PictureInfoFlags.nIdrPicFlag(address()) != 0; }
+        public @NativeType("uint32_t") boolean IdrPicFlag() { return StdVideoDecodeH264PictureInfoFlags.nIdrPicFlag(address()) != 0; }
         /** @return the value of the {@code bottom_field_flag} field. */
-        @NativeType("uint32_t")
-        public boolean bottom_field_flag() { return StdVideoDecodeH264PictureInfoFlags.nbottom_field_flag(address()) != 0; }
+        public @NativeType("uint32_t") boolean bottom_field_flag() { return StdVideoDecodeH264PictureInfoFlags.nbottom_field_flag(address()) != 0; }
         /** @return the value of the {@code is_reference} field. */
-        @NativeType("uint32_t")
-        public boolean is_reference() { return StdVideoDecodeH264PictureInfoFlags.nis_reference(address()) != 0; }
+        public @NativeType("uint32_t") boolean is_reference() { return StdVideoDecodeH264PictureInfoFlags.nis_reference(address()) != 0; }
         /** @return the value of the {@code complementary_field_pair} field. */
-        @NativeType("uint32_t")
-        public boolean complementary_field_pair() { return StdVideoDecodeH264PictureInfoFlags.ncomplementary_field_pair(address()) != 0; }
+        public @NativeType("uint32_t") boolean complementary_field_pair() { return StdVideoDecodeH264PictureInfoFlags.ncomplementary_field_pair(address()) != 0; }
 
         /** Sets the specified value to the {@code field_pic_flag} field. */
         public StdVideoDecodeH264PictureInfoFlags.Buffer field_pic_flag(@NativeType("uint32_t") boolean value) { StdVideoDecodeH264PictureInfoFlags.nfield_pic_flag(address(), value ? 1 : 0); return this; }

@@ -14,7 +14,6 @@ import org.lwjgl.system.*;
 
 import static org.lwjgl.system.Checks.*;
 import static org.lwjgl.system.MemoryUtil.*;
-import static org.lwjgl.system.MemoryStack.*;
 
 /**
  * <pre>{@code
@@ -37,7 +36,7 @@ public class VkPipelineBinaryDataKHR extends Struct<VkPipelineBinaryDataKHR> imp
         PDATA;
 
     static {
-        Layout layout = __struct(
+        var layout = __struct(
             __member(POINTER_SIZE),
             __member(POINTER_SIZE)
         );
@@ -65,18 +64,17 @@ public class VkPipelineBinaryDataKHR extends Struct<VkPipelineBinaryDataKHR> imp
      * <p>The created instance holds a strong reference to the container object.</p>
      */
     public VkPipelineBinaryDataKHR(ByteBuffer container) {
-        super(memAddress(container), __checkContainer(container, SIZEOF));
+        __checkContainer(container, SIZEOF);
+        super(memAddress(container), container);
     }
 
     @Override
     public int sizeof() { return SIZEOF; }
 
     /** @return the value of the {@code dataSize} field. */
-    @NativeType("size_t")
-    public long dataSize() { return ndataSize(address()); }
+    public @NativeType("size_t") long dataSize() { return ndataSize(address()); }
     /** @return a {@link ByteBuffer} view of the data pointed to by the {@code pData} field. */
-    @NativeType("void *")
-    public ByteBuffer pData() { return npData(address()); }
+    public @NativeType("void *") ByteBuffer pData() { return npData(address()); }
 
     /** Sets the address of the specified {@link ByteBuffer} to the {@code pData} field. */
     public VkPipelineBinaryDataKHR pData(@NativeType("void *") ByteBuffer value) { npData(address(), value); return this; }
@@ -107,7 +105,7 @@ public class VkPipelineBinaryDataKHR extends Struct<VkPipelineBinaryDataKHR> imp
 
     /** Returns a new {@code VkPipelineBinaryDataKHR} instance allocated with {@link BufferUtils}. */
     public static VkPipelineBinaryDataKHR create() {
-        ByteBuffer container = BufferUtils.createByteBuffer(SIZEOF);
+        var container = BufferUtils.createByteBuffer(SIZEOF);
         return new VkPipelineBinaryDataKHR(memAddress(container), container);
     }
 
@@ -145,7 +143,7 @@ public class VkPipelineBinaryDataKHR extends Struct<VkPipelineBinaryDataKHR> imp
      * @param capacity the buffer capacity
      */
     public static VkPipelineBinaryDataKHR.Buffer create(int capacity) {
-        ByteBuffer container = __create(capacity, SIZEOF);
+        var container = __create(capacity, SIZEOF);
         return new Buffer(memAddress(container), container, -1, 0, capacity, capacity);
     }
 
@@ -204,7 +202,7 @@ public class VkPipelineBinaryDataKHR extends Struct<VkPipelineBinaryDataKHR> imp
 
     // -----------------------------------
 
-    /** Unsafe version of {@link #dataSize}. */
+    /** Unsafe version of {@link #dataSize() dataSize}. */
     public static long ndataSize(long struct) { return memGetAddress(struct + VkPipelineBinaryDataKHR.DATASIZE); }
     /** Unsafe version of {@link #pData() pData}. */
     public static ByteBuffer npData(long struct) { return memByteBuffer(memGetAddress(struct + VkPipelineBinaryDataKHR.PDATA), (int)ndataSize(struct)); }
@@ -212,7 +210,10 @@ public class VkPipelineBinaryDataKHR extends Struct<VkPipelineBinaryDataKHR> imp
     /** Sets the specified value to the {@code dataSize} field of the specified {@code struct}. */
     public static void ndataSize(long struct, long value) { memPutAddress(struct + VkPipelineBinaryDataKHR.DATASIZE, value); }
     /** Unsafe version of {@link #pData(ByteBuffer) pData}. */
-    public static void npData(long struct, ByteBuffer value) { memPutAddress(struct + VkPipelineBinaryDataKHR.PDATA, memAddress(value)); ndataSize(struct, value.remaining()); }
+    public static void npData(long struct, ByteBuffer value) {
+        memPutAddress(struct + VkPipelineBinaryDataKHR.PDATA, memAddress(value));
+        ndataSize(struct, value.remaining());
+    }
 
     /**
      * Validates pointer members that should not be {@code NULL}.
@@ -267,11 +268,9 @@ public class VkPipelineBinaryDataKHR extends Struct<VkPipelineBinaryDataKHR> imp
         }
 
         /** @return the value of the {@code dataSize} field. */
-        @NativeType("size_t")
-        public long dataSize() { return VkPipelineBinaryDataKHR.ndataSize(address()); }
+        public @NativeType("size_t") long dataSize() { return VkPipelineBinaryDataKHR.ndataSize(address()); }
         /** @return a {@link ByteBuffer} view of the data pointed to by the {@code pData} field. */
-        @NativeType("void *")
-        public ByteBuffer pData() { return VkPipelineBinaryDataKHR.npData(address()); }
+        public @NativeType("void *") ByteBuffer pData() { return VkPipelineBinaryDataKHR.npData(address()); }
 
         /** Sets the address of the specified {@link ByteBuffer} to the {@code pData} field. */
         public VkPipelineBinaryDataKHR.Buffer pData(@NativeType("void *") ByteBuffer value) { VkPipelineBinaryDataKHR.npData(address(), value); return this; }

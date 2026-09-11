@@ -13,7 +13,6 @@ import org.lwjgl.*;
 import org.lwjgl.system.*;
 
 import static org.lwjgl.system.MemoryUtil.*;
-import static org.lwjgl.system.MemoryStack.*;
 
 /**
  * <pre>{@code
@@ -38,7 +37,7 @@ public class VkDeviceQueueGlobalPriorityCreateInfo extends Struct<VkDeviceQueueG
         GLOBALPRIORITY;
 
     static {
-        Layout layout = __struct(
+        var layout = __struct(
             __member(4),
             __member(POINTER_SIZE),
             __member(4)
@@ -68,21 +67,19 @@ public class VkDeviceQueueGlobalPriorityCreateInfo extends Struct<VkDeviceQueueG
      * <p>The created instance holds a strong reference to the container object.</p>
      */
     public VkDeviceQueueGlobalPriorityCreateInfo(ByteBuffer container) {
-        super(memAddress(container), __checkContainer(container, SIZEOF));
+        __checkContainer(container, SIZEOF);
+        super(memAddress(container), container);
     }
 
     @Override
     public int sizeof() { return SIZEOF; }
 
     /** @return the value of the {@code sType} field. */
-    @NativeType("VkStructureType")
-    public int sType() { return nsType(address()); }
+    public @NativeType("VkStructureType") int sType() { return nsType(address()); }
     /** @return the value of the {@code pNext} field. */
-    @NativeType("void const *")
-    public long pNext() { return npNext(address()); }
+    public @NativeType("void const *") long pNext() { return npNext(address()); }
     /** @return the value of the {@code globalPriority} field. */
-    @NativeType("VkQueueGlobalPriority")
-    public int globalPriority() { return nglobalPriority(address()); }
+    public @NativeType("VkQueueGlobalPriority") int globalPriority() { return nglobalPriority(address()); }
 
     /** Sets the specified value to the {@code sType} field. */
     public VkDeviceQueueGlobalPriorityCreateInfo sType(@NativeType("VkStructureType") int value) { nsType(address(), value); return this; }
@@ -102,7 +99,6 @@ public class VkDeviceQueueGlobalPriorityCreateInfo extends Struct<VkDeviceQueueG
         sType(sType);
         pNext(pNext);
         globalPriority(globalPriority);
-
         return this;
     }
 
@@ -132,7 +128,7 @@ public class VkDeviceQueueGlobalPriorityCreateInfo extends Struct<VkDeviceQueueG
 
     /** Returns a new {@code VkDeviceQueueGlobalPriorityCreateInfo} instance allocated with {@link BufferUtils}. */
     public static VkDeviceQueueGlobalPriorityCreateInfo create() {
-        ByteBuffer container = BufferUtils.createByteBuffer(SIZEOF);
+        var container = BufferUtils.createByteBuffer(SIZEOF);
         return new VkDeviceQueueGlobalPriorityCreateInfo(memAddress(container), container);
     }
 
@@ -170,7 +166,7 @@ public class VkDeviceQueueGlobalPriorityCreateInfo extends Struct<VkDeviceQueueG
      * @param capacity the buffer capacity
      */
     public static VkDeviceQueueGlobalPriorityCreateInfo.Buffer create(int capacity) {
-        ByteBuffer container = __create(capacity, SIZEOF);
+        var container = __create(capacity, SIZEOF);
         return new Buffer(memAddress(container), container, -1, 0, capacity, capacity);
     }
 
@@ -229,11 +225,11 @@ public class VkDeviceQueueGlobalPriorityCreateInfo extends Struct<VkDeviceQueueG
 
     // -----------------------------------
 
-    /** Unsafe version of {@link #sType}. */
+    /** Unsafe version of {@link #sType() sType}. */
     public static int nsType(long struct) { return memGetInt(struct + VkDeviceQueueGlobalPriorityCreateInfo.STYPE); }
-    /** Unsafe version of {@link #pNext}. */
+    /** Unsafe version of {@link #pNext() pNext}. */
     public static long npNext(long struct) { return memGetAddress(struct + VkDeviceQueueGlobalPriorityCreateInfo.PNEXT); }
-    /** Unsafe version of {@link #globalPriority}. */
+    /** Unsafe version of {@link #globalPriority() globalPriority}. */
     public static int nglobalPriority(long struct) { return memGetInt(struct + VkDeviceQueueGlobalPriorityCreateInfo.GLOBALPRIORITY); }
 
     /** Unsafe version of {@link #sType(int) sType}. */
@@ -287,14 +283,11 @@ public class VkDeviceQueueGlobalPriorityCreateInfo extends Struct<VkDeviceQueueG
         }
 
         /** @return the value of the {@code sType} field. */
-        @NativeType("VkStructureType")
-        public int sType() { return VkDeviceQueueGlobalPriorityCreateInfo.nsType(address()); }
+        public @NativeType("VkStructureType") int sType() { return VkDeviceQueueGlobalPriorityCreateInfo.nsType(address()); }
         /** @return the value of the {@code pNext} field. */
-        @NativeType("void const *")
-        public long pNext() { return VkDeviceQueueGlobalPriorityCreateInfo.npNext(address()); }
+        public @NativeType("void const *") long pNext() { return VkDeviceQueueGlobalPriorityCreateInfo.npNext(address()); }
         /** @return the value of the {@code globalPriority} field. */
-        @NativeType("VkQueueGlobalPriority")
-        public int globalPriority() { return VkDeviceQueueGlobalPriorityCreateInfo.nglobalPriority(address()); }
+        public @NativeType("VkQueueGlobalPriority") int globalPriority() { return VkDeviceQueueGlobalPriorityCreateInfo.nglobalPriority(address()); }
 
         /** Sets the specified value to the {@code sType} field. */
         public VkDeviceQueueGlobalPriorityCreateInfo.Buffer sType(@NativeType("VkStructureType") int value) { VkDeviceQueueGlobalPriorityCreateInfo.nsType(address(), value); return this; }

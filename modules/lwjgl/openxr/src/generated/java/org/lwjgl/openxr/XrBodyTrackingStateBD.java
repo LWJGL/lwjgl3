@@ -13,7 +13,6 @@ import org.lwjgl.*;
 import org.lwjgl.system.*;
 
 import static org.lwjgl.system.MemoryUtil.*;
-import static org.lwjgl.system.MemoryStack.*;
 
 /**
  * <pre>{@code
@@ -40,7 +39,7 @@ public class XrBodyTrackingStateBD extends Struct<XrBodyTrackingStateBD> impleme
         MESSAGE;
 
     static {
-        Layout layout = __struct(
+        var layout = __struct(
             __member(4),
             __member(POINTER_SIZE),
             __member(4),
@@ -72,24 +71,21 @@ public class XrBodyTrackingStateBD extends Struct<XrBodyTrackingStateBD> impleme
      * <p>The created instance holds a strong reference to the container object.</p>
      */
     public XrBodyTrackingStateBD(ByteBuffer container) {
-        super(memAddress(container), __checkContainer(container, SIZEOF));
+        __checkContainer(container, SIZEOF);
+        super(memAddress(container), container);
     }
 
     @Override
     public int sizeof() { return SIZEOF; }
 
     /** @return the value of the {@code type} field. */
-    @NativeType("XrStructureType")
-    public int type() { return ntype(address()); }
+    public @NativeType("XrStructureType") int type() { return ntype(address()); }
     /** @return the value of the {@code next} field. */
-    @NativeType("void *")
-    public long next() { return nnext(address()); }
+    public @NativeType("void *") long next() { return nnext(address()); }
     /** @return the value of the {@code status} field. */
-    @NativeType("XrBodyTrackingStatusBD")
-    public int status() { return nstatus(address()); }
+    public @NativeType("XrBodyTrackingStatusBD") int status() { return nstatus(address()); }
     /** @return the value of the {@code message} field. */
-    @NativeType("XrBodyTrackingMessageBD")
-    public int message() { return nmessage(address()); }
+    public @NativeType("XrBodyTrackingMessageBD") int message() { return nmessage(address()); }
 
     /** Sets the specified value to the {@code type} field. */
     public XrBodyTrackingStateBD type(@NativeType("XrStructureType") int value) { ntype(address(), value); return this; }
@@ -113,7 +109,6 @@ public class XrBodyTrackingStateBD extends Struct<XrBodyTrackingStateBD> impleme
         next(next);
         status(status);
         message(message);
-
         return this;
     }
 
@@ -143,7 +138,7 @@ public class XrBodyTrackingStateBD extends Struct<XrBodyTrackingStateBD> impleme
 
     /** Returns a new {@code XrBodyTrackingStateBD} instance allocated with {@link BufferUtils}. */
     public static XrBodyTrackingStateBD create() {
-        ByteBuffer container = BufferUtils.createByteBuffer(SIZEOF);
+        var container = BufferUtils.createByteBuffer(SIZEOF);
         return new XrBodyTrackingStateBD(memAddress(container), container);
     }
 
@@ -181,7 +176,7 @@ public class XrBodyTrackingStateBD extends Struct<XrBodyTrackingStateBD> impleme
      * @param capacity the buffer capacity
      */
     public static XrBodyTrackingStateBD.Buffer create(int capacity) {
-        ByteBuffer container = __create(capacity, SIZEOF);
+        var container = __create(capacity, SIZEOF);
         return new Buffer(memAddress(container), container, -1, 0, capacity, capacity);
     }
 
@@ -240,13 +235,13 @@ public class XrBodyTrackingStateBD extends Struct<XrBodyTrackingStateBD> impleme
 
     // -----------------------------------
 
-    /** Unsafe version of {@link #type}. */
+    /** Unsafe version of {@link #type() type}. */
     public static int ntype(long struct) { return memGetInt(struct + XrBodyTrackingStateBD.TYPE); }
-    /** Unsafe version of {@link #next}. */
+    /** Unsafe version of {@link #next() next}. */
     public static long nnext(long struct) { return memGetAddress(struct + XrBodyTrackingStateBD.NEXT); }
-    /** Unsafe version of {@link #status}. */
+    /** Unsafe version of {@link #status() status}. */
     public static int nstatus(long struct) { return memGetInt(struct + XrBodyTrackingStateBD.STATUS); }
-    /** Unsafe version of {@link #message}. */
+    /** Unsafe version of {@link #message() message}. */
     public static int nmessage(long struct) { return memGetInt(struct + XrBodyTrackingStateBD.MESSAGE); }
 
     /** Unsafe version of {@link #type(int) type}. */
@@ -302,17 +297,13 @@ public class XrBodyTrackingStateBD extends Struct<XrBodyTrackingStateBD> impleme
         }
 
         /** @return the value of the {@code type} field. */
-        @NativeType("XrStructureType")
-        public int type() { return XrBodyTrackingStateBD.ntype(address()); }
+        public @NativeType("XrStructureType") int type() { return XrBodyTrackingStateBD.ntype(address()); }
         /** @return the value of the {@code next} field. */
-        @NativeType("void *")
-        public long next() { return XrBodyTrackingStateBD.nnext(address()); }
+        public @NativeType("void *") long next() { return XrBodyTrackingStateBD.nnext(address()); }
         /** @return the value of the {@code status} field. */
-        @NativeType("XrBodyTrackingStatusBD")
-        public int status() { return XrBodyTrackingStateBD.nstatus(address()); }
+        public @NativeType("XrBodyTrackingStatusBD") int status() { return XrBodyTrackingStateBD.nstatus(address()); }
         /** @return the value of the {@code message} field. */
-        @NativeType("XrBodyTrackingMessageBD")
-        public int message() { return XrBodyTrackingStateBD.nmessage(address()); }
+        public @NativeType("XrBodyTrackingMessageBD") int message() { return XrBodyTrackingStateBD.nmessage(address()); }
 
         /** Sets the specified value to the {@code type} field. */
         public XrBodyTrackingStateBD.Buffer type(@NativeType("XrStructureType") int value) { XrBodyTrackingStateBD.ntype(address(), value); return this; }

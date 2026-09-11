@@ -13,7 +13,6 @@ import org.lwjgl.*;
 import org.lwjgl.system.*;
 
 import static org.lwjgl.system.MemoryUtil.*;
-import static org.lwjgl.system.MemoryStack.*;
 
 /**
  * <pre>{@code
@@ -39,7 +38,7 @@ public class StdVideoEncodeH264PictureInfoFlags extends Struct<StdVideoEncodeH26
         BITFIELD0;
 
     static {
-        Layout layout = __struct(
+        var layout = __struct(
             __member(4)
         );
 
@@ -65,27 +64,23 @@ public class StdVideoEncodeH264PictureInfoFlags extends Struct<StdVideoEncodeH26
      * <p>The created instance holds a strong reference to the container object.</p>
      */
     public StdVideoEncodeH264PictureInfoFlags(ByteBuffer container) {
-        super(memAddress(container), __checkContainer(container, SIZEOF));
+        __checkContainer(container, SIZEOF);
+        super(memAddress(container), container);
     }
 
     @Override
     public int sizeof() { return SIZEOF; }
 
     /** @return the value of the {@code IdrPicFlag} field. */
-    @NativeType("uint32_t")
-    public boolean IdrPicFlag() { return nIdrPicFlag(address()) != 0; }
+    public @NativeType("uint32_t") boolean IdrPicFlag() { return nIdrPicFlag(address()) != 0; }
     /** @return the value of the {@code is_reference} field. */
-    @NativeType("uint32_t")
-    public boolean is_reference() { return nis_reference(address()) != 0; }
+    public @NativeType("uint32_t") boolean is_reference() { return nis_reference(address()) != 0; }
     /** @return the value of the {@code no_output_of_prior_pics_flag} field. */
-    @NativeType("uint32_t")
-    public boolean no_output_of_prior_pics_flag() { return nno_output_of_prior_pics_flag(address()) != 0; }
+    public @NativeType("uint32_t") boolean no_output_of_prior_pics_flag() { return nno_output_of_prior_pics_flag(address()) != 0; }
     /** @return the value of the {@code long_term_reference_flag} field. */
-    @NativeType("uint32_t")
-    public boolean long_term_reference_flag() { return nlong_term_reference_flag(address()) != 0; }
+    public @NativeType("uint32_t") boolean long_term_reference_flag() { return nlong_term_reference_flag(address()) != 0; }
     /** @return the value of the {@code adaptive_ref_pic_marking_mode_flag} field. */
-    @NativeType("uint32_t")
-    public boolean adaptive_ref_pic_marking_mode_flag() { return nadaptive_ref_pic_marking_mode_flag(address()) != 0; }
+    public @NativeType("uint32_t") boolean adaptive_ref_pic_marking_mode_flag() { return nadaptive_ref_pic_marking_mode_flag(address()) != 0; }
 
     /** Sets the specified value to the {@code IdrPicFlag} field. */
     public StdVideoEncodeH264PictureInfoFlags IdrPicFlag(@NativeType("uint32_t") boolean value) { nIdrPicFlag(address(), value ? 1 : 0); return this; }
@@ -111,7 +106,6 @@ public class StdVideoEncodeH264PictureInfoFlags extends Struct<StdVideoEncodeH26
         no_output_of_prior_pics_flag(no_output_of_prior_pics_flag);
         long_term_reference_flag(long_term_reference_flag);
         adaptive_ref_pic_marking_mode_flag(adaptive_ref_pic_marking_mode_flag);
-
         return this;
     }
 
@@ -141,7 +135,7 @@ public class StdVideoEncodeH264PictureInfoFlags extends Struct<StdVideoEncodeH26
 
     /** Returns a new {@code StdVideoEncodeH264PictureInfoFlags} instance allocated with {@link BufferUtils}. */
     public static StdVideoEncodeH264PictureInfoFlags create() {
-        ByteBuffer container = BufferUtils.createByteBuffer(SIZEOF);
+        var container = BufferUtils.createByteBuffer(SIZEOF);
         return new StdVideoEncodeH264PictureInfoFlags(memAddress(container), container);
     }
 
@@ -179,7 +173,7 @@ public class StdVideoEncodeH264PictureInfoFlags extends Struct<StdVideoEncodeH26
      * @param capacity the buffer capacity
      */
     public static StdVideoEncodeH264PictureInfoFlags.Buffer create(int capacity) {
-        ByteBuffer container = __create(capacity, SIZEOF);
+        var container = __create(capacity, SIZEOF);
         return new Buffer(memAddress(container), container, -1, 0, capacity, capacity);
     }
 
@@ -239,15 +233,15 @@ public class StdVideoEncodeH264PictureInfoFlags extends Struct<StdVideoEncodeH26
     // -----------------------------------
 
     static int nbitfield0(long struct) { return memGetInt(struct + StdVideoEncodeH264PictureInfoFlags.BITFIELD0); }
-    /** Unsafe version of {@link #IdrPicFlag}. */
+    /** Unsafe version of {@link #IdrPicFlag() IdrPicFlag}. */
     public static int nIdrPicFlag(long struct) { return nbitfield0(struct) & 0x00_00_00_01; }
-    /** Unsafe version of {@link #is_reference}. */
+    /** Unsafe version of {@link #is_reference() is_reference}. */
     public static int nis_reference(long struct) { return (nbitfield0(struct) & 0x00_00_00_02) >>> 1; }
-    /** Unsafe version of {@link #no_output_of_prior_pics_flag}. */
+    /** Unsafe version of {@link #no_output_of_prior_pics_flag() no_output_of_prior_pics_flag}. */
     public static int nno_output_of_prior_pics_flag(long struct) { return (nbitfield0(struct) & 0x00_00_00_04) >>> 2; }
-    /** Unsafe version of {@link #long_term_reference_flag}. */
+    /** Unsafe version of {@link #long_term_reference_flag() long_term_reference_flag}. */
     public static int nlong_term_reference_flag(long struct) { return (nbitfield0(struct) & 0x00_00_00_08) >>> 3; }
-    /** Unsafe version of {@link #adaptive_ref_pic_marking_mode_flag}. */
+    /** Unsafe version of {@link #adaptive_ref_pic_marking_mode_flag() adaptive_ref_pic_marking_mode_flag}. */
     public static int nadaptive_ref_pic_marking_mode_flag(long struct) { return (nbitfield0(struct) & 0x00_00_00_10) >>> 4; }
     static int nreserved(long struct) { return nbitfield0(struct) >>> 5; }
 
@@ -308,20 +302,15 @@ public class StdVideoEncodeH264PictureInfoFlags extends Struct<StdVideoEncodeH26
         }
 
         /** @return the value of the {@code IdrPicFlag} field. */
-        @NativeType("uint32_t")
-        public boolean IdrPicFlag() { return StdVideoEncodeH264PictureInfoFlags.nIdrPicFlag(address()) != 0; }
+        public @NativeType("uint32_t") boolean IdrPicFlag() { return StdVideoEncodeH264PictureInfoFlags.nIdrPicFlag(address()) != 0; }
         /** @return the value of the {@code is_reference} field. */
-        @NativeType("uint32_t")
-        public boolean is_reference() { return StdVideoEncodeH264PictureInfoFlags.nis_reference(address()) != 0; }
+        public @NativeType("uint32_t") boolean is_reference() { return StdVideoEncodeH264PictureInfoFlags.nis_reference(address()) != 0; }
         /** @return the value of the {@code no_output_of_prior_pics_flag} field. */
-        @NativeType("uint32_t")
-        public boolean no_output_of_prior_pics_flag() { return StdVideoEncodeH264PictureInfoFlags.nno_output_of_prior_pics_flag(address()) != 0; }
+        public @NativeType("uint32_t") boolean no_output_of_prior_pics_flag() { return StdVideoEncodeH264PictureInfoFlags.nno_output_of_prior_pics_flag(address()) != 0; }
         /** @return the value of the {@code long_term_reference_flag} field. */
-        @NativeType("uint32_t")
-        public boolean long_term_reference_flag() { return StdVideoEncodeH264PictureInfoFlags.nlong_term_reference_flag(address()) != 0; }
+        public @NativeType("uint32_t") boolean long_term_reference_flag() { return StdVideoEncodeH264PictureInfoFlags.nlong_term_reference_flag(address()) != 0; }
         /** @return the value of the {@code adaptive_ref_pic_marking_mode_flag} field. */
-        @NativeType("uint32_t")
-        public boolean adaptive_ref_pic_marking_mode_flag() { return StdVideoEncodeH264PictureInfoFlags.nadaptive_ref_pic_marking_mode_flag(address()) != 0; }
+        public @NativeType("uint32_t") boolean adaptive_ref_pic_marking_mode_flag() { return StdVideoEncodeH264PictureInfoFlags.nadaptive_ref_pic_marking_mode_flag(address()) != 0; }
 
         /** Sets the specified value to the {@code IdrPicFlag} field. */
         public StdVideoEncodeH264PictureInfoFlags.Buffer IdrPicFlag(@NativeType("uint32_t") boolean value) { StdVideoEncodeH264PictureInfoFlags.nIdrPicFlag(address(), value ? 1 : 0); return this; }

@@ -34,7 +34,7 @@ public class CXSourceRangeList extends Struct<CXSourceRangeList> {
         RANGES;
 
     static {
-        Layout layout = __struct(
+        var layout = __struct(
             __member(4),
             __member(POINTER_SIZE)
         );
@@ -62,18 +62,17 @@ public class CXSourceRangeList extends Struct<CXSourceRangeList> {
      * <p>The created instance holds a strong reference to the container object.</p>
      */
     public CXSourceRangeList(ByteBuffer container) {
-        super(memAddress(container), __checkContainer(container, SIZEOF));
+        __checkContainer(container, SIZEOF);
+        super(memAddress(container), container);
     }
 
     @Override
     public int sizeof() { return SIZEOF; }
 
     /** @return the value of the {@code count} field. */
-    @NativeType("unsigned")
-    public int count() { return ncount(address()); }
+    public @NativeType("unsigned") int count() { return ncount(address()); }
     /** @return a {@link CXSourceRange.Buffer} view of the struct array pointed to by the {@code ranges} field. */
-    @NativeType("CXSourceRange *")
-    public CXSourceRange.Buffer ranges() { return nranges(address()); }
+    public @NativeType("CXSourceRange *") CXSourceRange.Buffer ranges() { return nranges(address()); }
 
     // -----------------------------------
 
@@ -104,9 +103,9 @@ public class CXSourceRangeList extends Struct<CXSourceRangeList> {
 
     // -----------------------------------
 
-    /** Unsafe version of {@link #count}. */
+    /** Unsafe version of {@link #count() count}. */
     public static int ncount(long struct) { return memGetInt(struct + CXSourceRangeList.COUNT); }
-    /** Unsafe version of {@link #ranges}. */
+    /** Unsafe version of {@link #ranges() ranges}. */
     public static CXSourceRange.Buffer nranges(long struct) { return CXSourceRange.create(memGetAddress(struct + CXSourceRangeList.RANGES), ncount(struct)); }
 
     // -----------------------------------
@@ -153,11 +152,9 @@ public class CXSourceRangeList extends Struct<CXSourceRangeList> {
         }
 
         /** @return the value of the {@code count} field. */
-        @NativeType("unsigned")
-        public int count() { return CXSourceRangeList.ncount(address()); }
+        public @NativeType("unsigned") int count() { return CXSourceRangeList.ncount(address()); }
         /** @return a {@link CXSourceRange.Buffer} view of the struct array pointed to by the {@code ranges} field. */
-        @NativeType("CXSourceRange *")
-        public CXSourceRange.Buffer ranges() { return CXSourceRangeList.nranges(address()); }
+        public @NativeType("CXSourceRange *") CXSourceRange.Buffer ranges() { return CXSourceRangeList.nranges(address()); }
 
     }
 

@@ -21,7 +21,7 @@ import static org.lwjgl.system.MemoryUtil.*;
  * }</code></pre>
  */
 @NativeType("struct nk_config_stack_vec2_element")
-class NkConfigStackVec2Element extends Struct<NkConfigStackVec2Element> {
+public class NkConfigStackVec2Element extends Struct<NkConfigStackVec2Element> {
 
     /** The struct size in bytes. */
     public static final int SIZEOF;
@@ -37,7 +37,7 @@ class NkConfigStackVec2Element extends Struct<NkConfigStackVec2Element> {
     static {
         NkVec2.createSafe(NULL);
 
-        Layout layout = __struct(
+        var layout = __struct(
             __member(POINTER_SIZE),
             __member(NkVec2.SIZEOF, NkVec2.ALIGNOF)
         );
@@ -64,19 +64,18 @@ class NkConfigStackVec2Element extends Struct<NkConfigStackVec2Element> {
      *
      * <p>The created instance holds a strong reference to the container object.</p>
      */
-    NkConfigStackVec2Element(ByteBuffer container) {
-        super(memAddress(container), __checkContainer(container, SIZEOF));
+    public NkConfigStackVec2Element(ByteBuffer container) {
+        __checkContainer(container, SIZEOF);
+        super(memAddress(container), container);
     }
 
     @Override
     public int sizeof() { return SIZEOF; }
 
     /** @return a {@link NkVec2} view of the struct pointed to by the {@code pValues} field. */
-    @NativeType("struct nk_vec2 *")
-    public NkVec2 pValues() { return npValues(address()); }
+    public @NativeType("struct nk_vec2 *") NkVec2 pValues() { return npValues(address()); }
     /** @return a {@link NkVec2} view of the {@code old_value} field. */
-    @NativeType("struct nk_vec2")
-    public NkVec2 old_value() { return nold_value(address()); }
+    public @NativeType("struct nk_vec2") NkVec2 old_value() { return nold_value(address()); }
 
     // -----------------------------------
 
@@ -107,9 +106,9 @@ class NkConfigStackVec2Element extends Struct<NkConfigStackVec2Element> {
 
     // -----------------------------------
 
-    /** Unsafe version of {@link #pValues}. */
+    /** Unsafe version of {@link #pValues() pValues}. */
     public static NkVec2 npValues(long struct) { return NkVec2.create(memGetAddress(struct + NkConfigStackVec2Element.PVALUES)); }
-    /** Unsafe version of {@link #old_value}. */
+    /** Unsafe version of {@link #old_value() old_value}. */
     public static NkVec2 nold_value(long struct) { return NkVec2.create(struct + NkConfigStackVec2Element.OLD_VALUE); }
 
     // -----------------------------------
@@ -156,11 +155,9 @@ class NkConfigStackVec2Element extends Struct<NkConfigStackVec2Element> {
         }
 
         /** @return a {@link NkVec2} view of the struct pointed to by the {@code pValues} field. */
-        @NativeType("struct nk_vec2 *")
-        public NkVec2 pValues() { return NkConfigStackVec2Element.npValues(address()); }
+        public @NativeType("struct nk_vec2 *") NkVec2 pValues() { return NkConfigStackVec2Element.npValues(address()); }
         /** @return a {@link NkVec2} view of the {@code old_value} field. */
-        @NativeType("struct nk_vec2")
-        public NkVec2 old_value() { return NkConfigStackVec2Element.nold_value(address()); }
+        public @NativeType("struct nk_vec2") NkVec2 old_value() { return NkConfigStackVec2Element.nold_value(address()); }
 
     }
 

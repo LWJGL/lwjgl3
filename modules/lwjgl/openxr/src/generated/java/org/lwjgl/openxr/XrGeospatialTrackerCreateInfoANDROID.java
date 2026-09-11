@@ -13,7 +13,6 @@ import org.lwjgl.*;
 import org.lwjgl.system.*;
 
 import static org.lwjgl.system.MemoryUtil.*;
-import static org.lwjgl.system.MemoryStack.*;
 
 /**
  * <pre>{@code
@@ -36,7 +35,7 @@ public class XrGeospatialTrackerCreateInfoANDROID extends Struct<XrGeospatialTra
         NEXT;
 
     static {
-        Layout layout = __struct(
+        var layout = __struct(
             __member(4),
             __member(POINTER_SIZE)
         );
@@ -64,18 +63,17 @@ public class XrGeospatialTrackerCreateInfoANDROID extends Struct<XrGeospatialTra
      * <p>The created instance holds a strong reference to the container object.</p>
      */
     public XrGeospatialTrackerCreateInfoANDROID(ByteBuffer container) {
-        super(memAddress(container), __checkContainer(container, SIZEOF));
+        __checkContainer(container, SIZEOF);
+        super(memAddress(container), container);
     }
 
     @Override
     public int sizeof() { return SIZEOF; }
 
     /** @return the value of the {@code type} field. */
-    @NativeType("XrStructureType")
-    public int type() { return ntype(address()); }
+    public @NativeType("XrStructureType") int type() { return ntype(address()); }
     /** @return the value of the {@code next} field. */
-    @NativeType("void const *")
-    public long next() { return nnext(address()); }
+    public @NativeType("void const *") long next() { return nnext(address()); }
 
     /** Sets the specified value to the {@code type} field. */
     public XrGeospatialTrackerCreateInfoANDROID type(@NativeType("XrStructureType") int value) { ntype(address(), value); return this; }
@@ -93,7 +91,6 @@ public class XrGeospatialTrackerCreateInfoANDROID extends Struct<XrGeospatialTra
     ) {
         type(type);
         next(next);
-
         return this;
     }
 
@@ -123,7 +120,7 @@ public class XrGeospatialTrackerCreateInfoANDROID extends Struct<XrGeospatialTra
 
     /** Returns a new {@code XrGeospatialTrackerCreateInfoANDROID} instance allocated with {@link BufferUtils}. */
     public static XrGeospatialTrackerCreateInfoANDROID create() {
-        ByteBuffer container = BufferUtils.createByteBuffer(SIZEOF);
+        var container = BufferUtils.createByteBuffer(SIZEOF);
         return new XrGeospatialTrackerCreateInfoANDROID(memAddress(container), container);
     }
 
@@ -161,7 +158,7 @@ public class XrGeospatialTrackerCreateInfoANDROID extends Struct<XrGeospatialTra
      * @param capacity the buffer capacity
      */
     public static XrGeospatialTrackerCreateInfoANDROID.Buffer create(int capacity) {
-        ByteBuffer container = __create(capacity, SIZEOF);
+        var container = __create(capacity, SIZEOF);
         return new Buffer(memAddress(container), container, -1, 0, capacity, capacity);
     }
 
@@ -220,9 +217,9 @@ public class XrGeospatialTrackerCreateInfoANDROID extends Struct<XrGeospatialTra
 
     // -----------------------------------
 
-    /** Unsafe version of {@link #type}. */
+    /** Unsafe version of {@link #type() type}. */
     public static int ntype(long struct) { return memGetInt(struct + XrGeospatialTrackerCreateInfoANDROID.TYPE); }
-    /** Unsafe version of {@link #next}. */
+    /** Unsafe version of {@link #next() next}. */
     public static long nnext(long struct) { return memGetAddress(struct + XrGeospatialTrackerCreateInfoANDROID.NEXT); }
 
     /** Unsafe version of {@link #type(int) type}. */
@@ -274,11 +271,9 @@ public class XrGeospatialTrackerCreateInfoANDROID extends Struct<XrGeospatialTra
         }
 
         /** @return the value of the {@code type} field. */
-        @NativeType("XrStructureType")
-        public int type() { return XrGeospatialTrackerCreateInfoANDROID.ntype(address()); }
+        public @NativeType("XrStructureType") int type() { return XrGeospatialTrackerCreateInfoANDROID.ntype(address()); }
         /** @return the value of the {@code next} field. */
-        @NativeType("void const *")
-        public long next() { return XrGeospatialTrackerCreateInfoANDROID.nnext(address()); }
+        public @NativeType("void const *") long next() { return XrGeospatialTrackerCreateInfoANDROID.nnext(address()); }
 
         /** Sets the specified value to the {@code type} field. */
         public XrGeospatialTrackerCreateInfoANDROID.Buffer type(@NativeType("XrStructureType") int value) { XrGeospatialTrackerCreateInfoANDROID.ntype(address(), value); return this; }

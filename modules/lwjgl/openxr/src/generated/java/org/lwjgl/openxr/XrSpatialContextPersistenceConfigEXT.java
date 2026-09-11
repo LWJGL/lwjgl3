@@ -14,7 +14,6 @@ import org.lwjgl.system.*;
 
 import static org.lwjgl.system.Checks.*;
 import static org.lwjgl.system.MemoryUtil.*;
-import static org.lwjgl.system.MemoryStack.*;
 
 /**
  * <pre>{@code
@@ -41,7 +40,7 @@ public class XrSpatialContextPersistenceConfigEXT extends Struct<XrSpatialContex
         PERSISTENCECONTEXTS;
 
     static {
-        Layout layout = __struct(
+        var layout = __struct(
             __member(4),
             __member(POINTER_SIZE),
             __member(4),
@@ -73,24 +72,21 @@ public class XrSpatialContextPersistenceConfigEXT extends Struct<XrSpatialContex
      * <p>The created instance holds a strong reference to the container object.</p>
      */
     public XrSpatialContextPersistenceConfigEXT(ByteBuffer container) {
-        super(memAddress(container), __checkContainer(container, SIZEOF));
+        __checkContainer(container, SIZEOF);
+        super(memAddress(container), container);
     }
 
     @Override
     public int sizeof() { return SIZEOF; }
 
     /** @return the value of the {@code type} field. */
-    @NativeType("XrStructureType")
-    public int type() { return ntype(address()); }
+    public @NativeType("XrStructureType") int type() { return ntype(address()); }
     /** @return the value of the {@code next} field. */
-    @NativeType("void const *")
-    public long next() { return nnext(address()); }
+    public @NativeType("void const *") long next() { return nnext(address()); }
     /** @return the value of the {@code persistenceContextCount} field. */
-    @NativeType("uint32_t")
-    public int persistenceContextCount() { return npersistenceContextCount(address()); }
+    public @NativeType("uint32_t") int persistenceContextCount() { return npersistenceContextCount(address()); }
     /** @return a {@link PointerBuffer} view of the data pointed to by the {@code persistenceContexts} field. */
-    @NativeType("XrSpatialPersistenceContextEXT const *")
-    public PointerBuffer persistenceContexts() { return npersistenceContexts(address()); }
+    public @NativeType("XrSpatialPersistenceContextEXT const *") PointerBuffer persistenceContexts() { return npersistenceContexts(address()); }
 
     /** Sets the specified value to the {@code type} field. */
     public XrSpatialContextPersistenceConfigEXT type(@NativeType("XrStructureType") int value) { ntype(address(), value); return this; }
@@ -110,7 +106,6 @@ public class XrSpatialContextPersistenceConfigEXT extends Struct<XrSpatialContex
         type(type);
         next(next);
         persistenceContexts(persistenceContexts);
-
         return this;
     }
 
@@ -140,7 +135,7 @@ public class XrSpatialContextPersistenceConfigEXT extends Struct<XrSpatialContex
 
     /** Returns a new {@code XrSpatialContextPersistenceConfigEXT} instance allocated with {@link BufferUtils}. */
     public static XrSpatialContextPersistenceConfigEXT create() {
-        ByteBuffer container = BufferUtils.createByteBuffer(SIZEOF);
+        var container = BufferUtils.createByteBuffer(SIZEOF);
         return new XrSpatialContextPersistenceConfigEXT(memAddress(container), container);
     }
 
@@ -178,7 +173,7 @@ public class XrSpatialContextPersistenceConfigEXT extends Struct<XrSpatialContex
      * @param capacity the buffer capacity
      */
     public static XrSpatialContextPersistenceConfigEXT.Buffer create(int capacity) {
-        ByteBuffer container = __create(capacity, SIZEOF);
+        var container = __create(capacity, SIZEOF);
         return new Buffer(memAddress(container), container, -1, 0, capacity, capacity);
     }
 
@@ -237,11 +232,11 @@ public class XrSpatialContextPersistenceConfigEXT extends Struct<XrSpatialContex
 
     // -----------------------------------
 
-    /** Unsafe version of {@link #type}. */
+    /** Unsafe version of {@link #type() type}. */
     public static int ntype(long struct) { return memGetInt(struct + XrSpatialContextPersistenceConfigEXT.TYPE); }
-    /** Unsafe version of {@link #next}. */
+    /** Unsafe version of {@link #next() next}. */
     public static long nnext(long struct) { return memGetAddress(struct + XrSpatialContextPersistenceConfigEXT.NEXT); }
-    /** Unsafe version of {@link #persistenceContextCount}. */
+    /** Unsafe version of {@link #persistenceContextCount() persistenceContextCount}. */
     public static int npersistenceContextCount(long struct) { return memGetInt(struct + XrSpatialContextPersistenceConfigEXT.PERSISTENCECONTEXTCOUNT); }
     /** Unsafe version of {@link #persistenceContexts() persistenceContexts}. */
     public static PointerBuffer npersistenceContexts(long struct) { return memPointerBuffer(memGetAddress(struct + XrSpatialContextPersistenceConfigEXT.PERSISTENCECONTEXTS), npersistenceContextCount(struct)); }
@@ -253,7 +248,10 @@ public class XrSpatialContextPersistenceConfigEXT extends Struct<XrSpatialContex
     /** Sets the specified value to the {@code persistenceContextCount} field of the specified {@code struct}. */
     public static void npersistenceContextCount(long struct, int value) { memPutInt(struct + XrSpatialContextPersistenceConfigEXT.PERSISTENCECONTEXTCOUNT, value); }
     /** Unsafe version of {@link #persistenceContexts(PointerBuffer) persistenceContexts}. */
-    public static void npersistenceContexts(long struct, PointerBuffer value) { memPutAddress(struct + XrSpatialContextPersistenceConfigEXT.PERSISTENCECONTEXTS, memAddress(value)); npersistenceContextCount(struct, value.remaining()); }
+    public static void npersistenceContexts(long struct, PointerBuffer value) {
+        memPutAddress(struct + XrSpatialContextPersistenceConfigEXT.PERSISTENCECONTEXTS, memAddress(value));
+        npersistenceContextCount(struct, value.remaining());
+    }
 
     /**
      * Validates pointer members that should not be {@code NULL}.
@@ -308,17 +306,13 @@ public class XrSpatialContextPersistenceConfigEXT extends Struct<XrSpatialContex
         }
 
         /** @return the value of the {@code type} field. */
-        @NativeType("XrStructureType")
-        public int type() { return XrSpatialContextPersistenceConfigEXT.ntype(address()); }
+        public @NativeType("XrStructureType") int type() { return XrSpatialContextPersistenceConfigEXT.ntype(address()); }
         /** @return the value of the {@code next} field. */
-        @NativeType("void const *")
-        public long next() { return XrSpatialContextPersistenceConfigEXT.nnext(address()); }
+        public @NativeType("void const *") long next() { return XrSpatialContextPersistenceConfigEXT.nnext(address()); }
         /** @return the value of the {@code persistenceContextCount} field. */
-        @NativeType("uint32_t")
-        public int persistenceContextCount() { return XrSpatialContextPersistenceConfigEXT.npersistenceContextCount(address()); }
+        public @NativeType("uint32_t") int persistenceContextCount() { return XrSpatialContextPersistenceConfigEXT.npersistenceContextCount(address()); }
         /** @return a {@link PointerBuffer} view of the data pointed to by the {@code persistenceContexts} field. */
-        @NativeType("XrSpatialPersistenceContextEXT const *")
-        public PointerBuffer persistenceContexts() { return XrSpatialContextPersistenceConfigEXT.npersistenceContexts(address()); }
+        public @NativeType("XrSpatialPersistenceContextEXT const *") PointerBuffer persistenceContexts() { return XrSpatialContextPersistenceConfigEXT.npersistenceContexts(address()); }
 
         /** Sets the specified value to the {@code type} field. */
         public XrSpatialContextPersistenceConfigEXT.Buffer type(@NativeType("XrStructureType") int value) { XrSpatialContextPersistenceConfigEXT.ntype(address(), value); return this; }

@@ -13,7 +13,6 @@ import org.lwjgl.*;
 import org.lwjgl.system.*;
 
 import static org.lwjgl.system.MemoryUtil.*;
-import static org.lwjgl.system.MemoryStack.*;
 
 /**
  * <pre>{@code
@@ -42,7 +41,7 @@ public class VkPipelineColorBlendAdvancedStateCreateInfoEXT extends Struct<VkPip
         BLENDOVERLAP;
 
     static {
-        Layout layout = __struct(
+        var layout = __struct(
             __member(4),
             __member(POINTER_SIZE),
             __member(4),
@@ -76,27 +75,23 @@ public class VkPipelineColorBlendAdvancedStateCreateInfoEXT extends Struct<VkPip
      * <p>The created instance holds a strong reference to the container object.</p>
      */
     public VkPipelineColorBlendAdvancedStateCreateInfoEXT(ByteBuffer container) {
-        super(memAddress(container), __checkContainer(container, SIZEOF));
+        __checkContainer(container, SIZEOF);
+        super(memAddress(container), container);
     }
 
     @Override
     public int sizeof() { return SIZEOF; }
 
     /** @return the value of the {@code sType} field. */
-    @NativeType("VkStructureType")
-    public int sType() { return nsType(address()); }
+    public @NativeType("VkStructureType") int sType() { return nsType(address()); }
     /** @return the value of the {@code pNext} field. */
-    @NativeType("void const *")
-    public long pNext() { return npNext(address()); }
+    public @NativeType("void const *") long pNext() { return npNext(address()); }
     /** @return the value of the {@code srcPremultiplied} field. */
-    @NativeType("VkBool32")
-    public boolean srcPremultiplied() { return nsrcPremultiplied(address()) != 0; }
+    public @NativeType("VkBool32") boolean srcPremultiplied() { return nsrcPremultiplied(address()) != 0; }
     /** @return the value of the {@code dstPremultiplied} field. */
-    @NativeType("VkBool32")
-    public boolean dstPremultiplied() { return ndstPremultiplied(address()) != 0; }
+    public @NativeType("VkBool32") boolean dstPremultiplied() { return ndstPremultiplied(address()) != 0; }
     /** @return the value of the {@code blendOverlap} field. */
-    @NativeType("VkBlendOverlapEXT")
-    public int blendOverlap() { return nblendOverlap(address()); }
+    public @NativeType("VkBlendOverlapEXT") int blendOverlap() { return nblendOverlap(address()); }
 
     /** Sets the specified value to the {@code sType} field. */
     public VkPipelineColorBlendAdvancedStateCreateInfoEXT sType(@NativeType("VkStructureType") int value) { nsType(address(), value); return this; }
@@ -124,7 +119,6 @@ public class VkPipelineColorBlendAdvancedStateCreateInfoEXT extends Struct<VkPip
         srcPremultiplied(srcPremultiplied);
         dstPremultiplied(dstPremultiplied);
         blendOverlap(blendOverlap);
-
         return this;
     }
 
@@ -154,7 +148,7 @@ public class VkPipelineColorBlendAdvancedStateCreateInfoEXT extends Struct<VkPip
 
     /** Returns a new {@code VkPipelineColorBlendAdvancedStateCreateInfoEXT} instance allocated with {@link BufferUtils}. */
     public static VkPipelineColorBlendAdvancedStateCreateInfoEXT create() {
-        ByteBuffer container = BufferUtils.createByteBuffer(SIZEOF);
+        var container = BufferUtils.createByteBuffer(SIZEOF);
         return new VkPipelineColorBlendAdvancedStateCreateInfoEXT(memAddress(container), container);
     }
 
@@ -192,7 +186,7 @@ public class VkPipelineColorBlendAdvancedStateCreateInfoEXT extends Struct<VkPip
      * @param capacity the buffer capacity
      */
     public static VkPipelineColorBlendAdvancedStateCreateInfoEXT.Buffer create(int capacity) {
-        ByteBuffer container = __create(capacity, SIZEOF);
+        var container = __create(capacity, SIZEOF);
         return new Buffer(memAddress(container), container, -1, 0, capacity, capacity);
     }
 
@@ -251,15 +245,15 @@ public class VkPipelineColorBlendAdvancedStateCreateInfoEXT extends Struct<VkPip
 
     // -----------------------------------
 
-    /** Unsafe version of {@link #sType}. */
+    /** Unsafe version of {@link #sType() sType}. */
     public static int nsType(long struct) { return memGetInt(struct + VkPipelineColorBlendAdvancedStateCreateInfoEXT.STYPE); }
-    /** Unsafe version of {@link #pNext}. */
+    /** Unsafe version of {@link #pNext() pNext}. */
     public static long npNext(long struct) { return memGetAddress(struct + VkPipelineColorBlendAdvancedStateCreateInfoEXT.PNEXT); }
-    /** Unsafe version of {@link #srcPremultiplied}. */
+    /** Unsafe version of {@link #srcPremultiplied() srcPremultiplied}. */
     public static int nsrcPremultiplied(long struct) { return memGetInt(struct + VkPipelineColorBlendAdvancedStateCreateInfoEXT.SRCPREMULTIPLIED); }
-    /** Unsafe version of {@link #dstPremultiplied}. */
+    /** Unsafe version of {@link #dstPremultiplied() dstPremultiplied}. */
     public static int ndstPremultiplied(long struct) { return memGetInt(struct + VkPipelineColorBlendAdvancedStateCreateInfoEXT.DSTPREMULTIPLIED); }
-    /** Unsafe version of {@link #blendOverlap}. */
+    /** Unsafe version of {@link #blendOverlap() blendOverlap}. */
     public static int nblendOverlap(long struct) { return memGetInt(struct + VkPipelineColorBlendAdvancedStateCreateInfoEXT.BLENDOVERLAP); }
 
     /** Unsafe version of {@link #sType(int) sType}. */
@@ -317,20 +311,15 @@ public class VkPipelineColorBlendAdvancedStateCreateInfoEXT extends Struct<VkPip
         }
 
         /** @return the value of the {@code sType} field. */
-        @NativeType("VkStructureType")
-        public int sType() { return VkPipelineColorBlendAdvancedStateCreateInfoEXT.nsType(address()); }
+        public @NativeType("VkStructureType") int sType() { return VkPipelineColorBlendAdvancedStateCreateInfoEXT.nsType(address()); }
         /** @return the value of the {@code pNext} field. */
-        @NativeType("void const *")
-        public long pNext() { return VkPipelineColorBlendAdvancedStateCreateInfoEXT.npNext(address()); }
+        public @NativeType("void const *") long pNext() { return VkPipelineColorBlendAdvancedStateCreateInfoEXT.npNext(address()); }
         /** @return the value of the {@code srcPremultiplied} field. */
-        @NativeType("VkBool32")
-        public boolean srcPremultiplied() { return VkPipelineColorBlendAdvancedStateCreateInfoEXT.nsrcPremultiplied(address()) != 0; }
+        public @NativeType("VkBool32") boolean srcPremultiplied() { return VkPipelineColorBlendAdvancedStateCreateInfoEXT.nsrcPremultiplied(address()) != 0; }
         /** @return the value of the {@code dstPremultiplied} field. */
-        @NativeType("VkBool32")
-        public boolean dstPremultiplied() { return VkPipelineColorBlendAdvancedStateCreateInfoEXT.ndstPremultiplied(address()) != 0; }
+        public @NativeType("VkBool32") boolean dstPremultiplied() { return VkPipelineColorBlendAdvancedStateCreateInfoEXT.ndstPremultiplied(address()) != 0; }
         /** @return the value of the {@code blendOverlap} field. */
-        @NativeType("VkBlendOverlapEXT")
-        public int blendOverlap() { return VkPipelineColorBlendAdvancedStateCreateInfoEXT.nblendOverlap(address()); }
+        public @NativeType("VkBlendOverlapEXT") int blendOverlap() { return VkPipelineColorBlendAdvancedStateCreateInfoEXT.nblendOverlap(address()); }
 
         /** Sets the specified value to the {@code sType} field. */
         public VkPipelineColorBlendAdvancedStateCreateInfoEXT.Buffer sType(@NativeType("VkStructureType") int value) { VkPipelineColorBlendAdvancedStateCreateInfoEXT.nsType(address(), value); return this; }

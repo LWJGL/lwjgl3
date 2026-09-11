@@ -5,15 +5,27 @@
  */
 package org.lwjgl.openxr;
 
-import org.lwjgl.*;
+import java.lang.foreign.*;
 
+import org.lwjgl.*;
 import org.lwjgl.system.*;
+import org.lwjgl.system.ffm.*;
 
 import static org.lwjgl.system.Checks.*;
-import static org.lwjgl.system.JNI.*;
 import static org.lwjgl.system.MemoryUtil.*;
+import static org.lwjgl.system.ffm.FFM.*;
 
 public class MLFacialExpression {
+
+    public static final Binding $ = ffmGenerate(Binding.class, XR.LIBRARY_CONFIG);
+
+    @FFMFunctionAddress
+    @FFMPrefix("xr")
+    public interface Binding {
+        int CreateFacialExpressionClientML(MemorySegment __functionAddress, @FFMPointer long session, @FFMPointer long createInfo, @FFMPointer long facialExpressionClient);
+        int DestroyFacialExpressionClientML(MemorySegment __functionAddress, @FFMPointer long facialExpressionClient);
+        int GetFacialExpressionBlendShapePropertiesML(MemorySegment __functionAddress, @FFMPointer long facialExpressionClient, @FFMPointer long blendShapeGetInfo, @FFMUnsigned int blendShapeCount, @FFMPointer long blendShapes);
+    }
 
     public static final int XR_ML_facial_expression_SPEC_VERSION = 1;
 
@@ -77,9 +89,9 @@ public class MLFacialExpression {
         XR_FACIAL_BLEND_SHAPE_UPPER_LIP_RAISER_R_ML     = 44,
         XR_FACIAL_BLEND_SHAPE_TONGUE_OUT_ML             = 45;
 
-    public static final int
-        XR_FACIAL_EXPRESSION_BLEND_SHAPE_PROPERTIES_VALID_BIT_ML   = 0x1,
-        XR_FACIAL_EXPRESSION_BLEND_SHAPE_PROPERTIES_TRACKED_BIT_ML = 0x2;
+    public static final long
+        XR_FACIAL_EXPRESSION_BLEND_SHAPE_PROPERTIES_VALID_BIT_ML   = 0x1L,
+        XR_FACIAL_EXPRESSION_BLEND_SHAPE_PROPERTIES_TRACKED_BIT_ML = 0x2L;
 
     protected MLFacialExpression() {
         throw new UnsupportedOperationException();
@@ -89,16 +101,12 @@ public class MLFacialExpression {
 
     /** {@code XrResult xrCreateFacialExpressionClientML(XrSession session, XrFacialExpressionClientCreateInfoML const * createInfo, XrFacialExpressionClientML * facialExpressionClient)} */
     public static int nxrCreateFacialExpressionClientML(XrSession session, long createInfo, long facialExpressionClient) {
-        long __functionAddress = session.getCapabilities().xrCreateFacialExpressionClientML;
-        if (CHECKS) {
-            check(__functionAddress);
-        }
-        return callPPPI(session.address(), createInfo, facialExpressionClient, __functionAddress);
+        var __functionAddress = session.capabilities().xrCreateFacialExpressionClientML;
+        return $.CreateFacialExpressionClientML(__functionAddress, session.address(), createInfo, facialExpressionClient);
     }
 
     /** {@code XrResult xrCreateFacialExpressionClientML(XrSession session, XrFacialExpressionClientCreateInfoML const * createInfo, XrFacialExpressionClientML * facialExpressionClient)} */
-    @NativeType("XrResult")
-    public static int xrCreateFacialExpressionClientML(XrSession session, @NativeType("XrFacialExpressionClientCreateInfoML const *") XrFacialExpressionClientCreateInfoML createInfo, @NativeType("XrFacialExpressionClientML *") PointerBuffer facialExpressionClient) {
+    public static @NativeType("XrResult") int xrCreateFacialExpressionClientML(XrSession session, @NativeType("XrFacialExpressionClientCreateInfoML const *") XrFacialExpressionClientCreateInfoML createInfo, @NativeType("XrFacialExpressionClientML *") PointerBuffer facialExpressionClient) {
         if (CHECKS) {
             check(facialExpressionClient, 1);
         }
@@ -108,29 +116,21 @@ public class MLFacialExpression {
     // --- [ xrDestroyFacialExpressionClientML ] ---
 
     /** {@code XrResult xrDestroyFacialExpressionClientML(XrFacialExpressionClientML facialExpressionClient)} */
-    @NativeType("XrResult")
-    public static int xrDestroyFacialExpressionClientML(XrFacialExpressionClientML facialExpressionClient) {
-        long __functionAddress = facialExpressionClient.getCapabilities().xrDestroyFacialExpressionClientML;
-        if (CHECKS) {
-            check(__functionAddress);
-        }
-        return callPI(facialExpressionClient.address(), __functionAddress);
+    public static @NativeType("XrResult") int xrDestroyFacialExpressionClientML(XrFacialExpressionClientML facialExpressionClient) {
+        var __functionAddress = facialExpressionClient.capabilities().xrDestroyFacialExpressionClientML;
+        return $.DestroyFacialExpressionClientML(__functionAddress, facialExpressionClient.address());
     }
 
     // --- [ xrGetFacialExpressionBlendShapePropertiesML ] ---
 
     /** {@code XrResult xrGetFacialExpressionBlendShapePropertiesML(XrFacialExpressionClientML facialExpressionClient, XrFacialExpressionBlendShapeGetInfoML const * blendShapeGetInfo, uint32_t blendShapeCount, XrFacialExpressionBlendShapePropertiesML * blendShapes)} */
     public static int nxrGetFacialExpressionBlendShapePropertiesML(XrFacialExpressionClientML facialExpressionClient, long blendShapeGetInfo, int blendShapeCount, long blendShapes) {
-        long __functionAddress = facialExpressionClient.getCapabilities().xrGetFacialExpressionBlendShapePropertiesML;
-        if (CHECKS) {
-            check(__functionAddress);
-        }
-        return callPPPI(facialExpressionClient.address(), blendShapeGetInfo, blendShapeCount, blendShapes, __functionAddress);
+        var __functionAddress = facialExpressionClient.capabilities().xrGetFacialExpressionBlendShapePropertiesML;
+        return $.GetFacialExpressionBlendShapePropertiesML(__functionAddress, facialExpressionClient.address(), blendShapeGetInfo, blendShapeCount, blendShapes);
     }
 
     /** {@code XrResult xrGetFacialExpressionBlendShapePropertiesML(XrFacialExpressionClientML facialExpressionClient, XrFacialExpressionBlendShapeGetInfoML const * blendShapeGetInfo, uint32_t blendShapeCount, XrFacialExpressionBlendShapePropertiesML * blendShapes)} */
-    @NativeType("XrResult")
-    public static int xrGetFacialExpressionBlendShapePropertiesML(XrFacialExpressionClientML facialExpressionClient, @NativeType("XrFacialExpressionBlendShapeGetInfoML const *") XrFacialExpressionBlendShapeGetInfoML blendShapeGetInfo, @NativeType("XrFacialExpressionBlendShapePropertiesML *") XrFacialExpressionBlendShapePropertiesML.Buffer blendShapes) {
+    public static @NativeType("XrResult") int xrGetFacialExpressionBlendShapePropertiesML(XrFacialExpressionClientML facialExpressionClient, @NativeType("XrFacialExpressionBlendShapeGetInfoML const *") XrFacialExpressionBlendShapeGetInfoML blendShapeGetInfo, @NativeType("XrFacialExpressionBlendShapePropertiesML *") XrFacialExpressionBlendShapePropertiesML.Buffer blendShapes) {
         return nxrGetFacialExpressionBlendShapePropertiesML(facialExpressionClient, blendShapeGetInfo.address(), blendShapes.remaining(), blendShapes.address());
     }
 

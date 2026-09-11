@@ -13,7 +13,6 @@ import org.lwjgl.*;
 import org.lwjgl.system.*;
 
 import static org.lwjgl.system.MemoryUtil.*;
-import static org.lwjgl.system.MemoryStack.*;
 
 /**
  * <pre><code>
@@ -41,7 +40,7 @@ public class SDL_Vertex extends Struct<SDL_Vertex> implements NativeResource {
         SDL_FPoint.createSafe(NULL);
         SDL_FColor.createSafe(NULL);
 
-        Layout layout = __struct(
+        var layout = __struct(
             __member(SDL_FPoint.SIZEOF, SDL_FPoint.ALIGNOF),
             __member(SDL_FColor.SIZEOF, SDL_FColor.ALIGNOF),
             __member(SDL_FPoint.SIZEOF, SDL_FPoint.ALIGNOF)
@@ -71,7 +70,8 @@ public class SDL_Vertex extends Struct<SDL_Vertex> implements NativeResource {
      * <p>The created instance holds a strong reference to the container object.</p>
      */
     public SDL_Vertex(ByteBuffer container) {
-        super(memAddress(container), __checkContainer(container, SIZEOF));
+        __checkContainer(container, SIZEOF);
+        super(memAddress(container), container);
     }
 
     @Override
@@ -106,7 +106,6 @@ public class SDL_Vertex extends Struct<SDL_Vertex> implements NativeResource {
         position$(position$);
         color(color);
         tex_coord(tex_coord);
-
         return this;
     }
 
@@ -136,7 +135,7 @@ public class SDL_Vertex extends Struct<SDL_Vertex> implements NativeResource {
 
     /** Returns a new {@code SDL_Vertex} instance allocated with {@link BufferUtils}. */
     public static SDL_Vertex create() {
-        ByteBuffer container = BufferUtils.createByteBuffer(SIZEOF);
+        var container = BufferUtils.createByteBuffer(SIZEOF);
         return new SDL_Vertex(memAddress(container), container);
     }
 
@@ -174,7 +173,7 @@ public class SDL_Vertex extends Struct<SDL_Vertex> implements NativeResource {
      * @param capacity the buffer capacity
      */
     public static SDL_Vertex.Buffer create(int capacity) {
-        ByteBuffer container = __create(capacity, SIZEOF);
+        var container = __create(capacity, SIZEOF);
         return new Buffer(memAddress(container), container, -1, 0, capacity, capacity);
     }
 
@@ -233,11 +232,11 @@ public class SDL_Vertex extends Struct<SDL_Vertex> implements NativeResource {
 
     // -----------------------------------
 
-    /** Unsafe version of {@link #position$}. */
+    /** Unsafe version of {@link #position$() position$}. */
     public static SDL_FPoint nposition$(long struct) { return SDL_FPoint.create(struct + SDL_Vertex.POSITION); }
-    /** Unsafe version of {@link #color}. */
+    /** Unsafe version of {@link #color() color}. */
     public static SDL_FColor ncolor(long struct) { return SDL_FColor.create(struct + SDL_Vertex.COLOR); }
-    /** Unsafe version of {@link #tex_coord}. */
+    /** Unsafe version of {@link #tex_coord() tex_coord}. */
     public static SDL_FPoint ntex_coord(long struct) { return SDL_FPoint.create(struct + SDL_Vertex.TEX_COORD); }
 
     /** Unsafe version of {@link #position$(SDL_FPoint) position$}. */

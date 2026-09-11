@@ -14,7 +14,6 @@ import org.lwjgl.system.*;
 
 import static org.lwjgl.system.Checks.*;
 import static org.lwjgl.system.MemoryUtil.*;
-import static org.lwjgl.system.MemoryStack.*;
 
 /**
  * <pre><code>
@@ -43,7 +42,7 @@ public class XrSpatialAnchorsUpdateExpirationInfoML extends Struct<XrSpatialAnch
         EXPIRATION;
 
     static {
-        Layout layout = __struct(
+        var layout = __struct(
             __member(4),
             __member(POINTER_SIZE),
             __member(4),
@@ -77,27 +76,23 @@ public class XrSpatialAnchorsUpdateExpirationInfoML extends Struct<XrSpatialAnch
      * <p>The created instance holds a strong reference to the container object.</p>
      */
     public XrSpatialAnchorsUpdateExpirationInfoML(ByteBuffer container) {
-        super(memAddress(container), __checkContainer(container, SIZEOF));
+        __checkContainer(container, SIZEOF);
+        super(memAddress(container), container);
     }
 
     @Override
     public int sizeof() { return SIZEOF; }
 
     /** @return the value of the {@code type} field. */
-    @NativeType("XrStructureType")
-    public int type() { return ntype(address()); }
+    public @NativeType("XrStructureType") int type() { return ntype(address()); }
     /** @return the value of the {@code next} field. */
-    @NativeType("void const *")
-    public long next() { return nnext(address()); }
+    public @NativeType("void const *") long next() { return nnext(address()); }
     /** @return the value of the {@code uuidCount} field. */
-    @NativeType("uint32_t")
-    public int uuidCount() { return nuuidCount(address()); }
+    public @NativeType("uint32_t") int uuidCount() { return nuuidCount(address()); }
     /** @return a {@link XrUuidEXT.Buffer} view of the struct array pointed to by the {@code uuids} field. */
-    @NativeType("XrUuidEXT const *")
-    public XrUuidEXT.Buffer uuids() { return nuuids(address()); }
+    public @NativeType("XrUuidEXT const *") XrUuidEXT.Buffer uuids() { return nuuids(address()); }
     /** @return the value of the {@code expiration} field. */
-    @NativeType("uint64_t")
-    public long expiration() { return nexpiration(address()); }
+    public @NativeType("uint64_t") long expiration() { return nexpiration(address()); }
 
     /** Sets the specified value to the {@code type} field. */
     public XrSpatialAnchorsUpdateExpirationInfoML type(@NativeType("XrStructureType") int value) { ntype(address(), value); return this; }
@@ -121,7 +116,6 @@ public class XrSpatialAnchorsUpdateExpirationInfoML extends Struct<XrSpatialAnch
         next(next);
         uuids(uuids);
         expiration(expiration);
-
         return this;
     }
 
@@ -151,7 +145,7 @@ public class XrSpatialAnchorsUpdateExpirationInfoML extends Struct<XrSpatialAnch
 
     /** Returns a new {@code XrSpatialAnchorsUpdateExpirationInfoML} instance allocated with {@link BufferUtils}. */
     public static XrSpatialAnchorsUpdateExpirationInfoML create() {
-        ByteBuffer container = BufferUtils.createByteBuffer(SIZEOF);
+        var container = BufferUtils.createByteBuffer(SIZEOF);
         return new XrSpatialAnchorsUpdateExpirationInfoML(memAddress(container), container);
     }
 
@@ -189,7 +183,7 @@ public class XrSpatialAnchorsUpdateExpirationInfoML extends Struct<XrSpatialAnch
      * @param capacity the buffer capacity
      */
     public static XrSpatialAnchorsUpdateExpirationInfoML.Buffer create(int capacity) {
-        ByteBuffer container = __create(capacity, SIZEOF);
+        var container = __create(capacity, SIZEOF);
         return new Buffer(memAddress(container), container, -1, 0, capacity, capacity);
     }
 
@@ -248,15 +242,15 @@ public class XrSpatialAnchorsUpdateExpirationInfoML extends Struct<XrSpatialAnch
 
     // -----------------------------------
 
-    /** Unsafe version of {@link #type}. */
+    /** Unsafe version of {@link #type() type}. */
     public static int ntype(long struct) { return memGetInt(struct + XrSpatialAnchorsUpdateExpirationInfoML.TYPE); }
-    /** Unsafe version of {@link #next}. */
+    /** Unsafe version of {@link #next() next}. */
     public static long nnext(long struct) { return memGetAddress(struct + XrSpatialAnchorsUpdateExpirationInfoML.NEXT); }
-    /** Unsafe version of {@link #uuidCount}. */
+    /** Unsafe version of {@link #uuidCount() uuidCount}. */
     public static int nuuidCount(long struct) { return memGetInt(struct + XrSpatialAnchorsUpdateExpirationInfoML.UUIDCOUNT); }
-    /** Unsafe version of {@link #uuids}. */
+    /** Unsafe version of {@link #uuids() uuids}. */
     public static XrUuidEXT.Buffer nuuids(long struct) { return XrUuidEXT.create(memGetAddress(struct + XrSpatialAnchorsUpdateExpirationInfoML.UUIDS), nuuidCount(struct)); }
-    /** Unsafe version of {@link #expiration}. */
+    /** Unsafe version of {@link #expiration() expiration}. */
     public static long nexpiration(long struct) { return memGetLong(struct + XrSpatialAnchorsUpdateExpirationInfoML.EXPIRATION); }
 
     /** Unsafe version of {@link #type(int) type}. */
@@ -266,7 +260,10 @@ public class XrSpatialAnchorsUpdateExpirationInfoML extends Struct<XrSpatialAnch
     /** Sets the specified value to the {@code uuidCount} field of the specified {@code struct}. */
     public static void nuuidCount(long struct, int value) { memPutInt(struct + XrSpatialAnchorsUpdateExpirationInfoML.UUIDCOUNT, value); }
     /** Unsafe version of {@link #uuids(XrUuidEXT.Buffer) uuids}. */
-    public static void nuuids(long struct, XrUuidEXT.Buffer value) { memPutAddress(struct + XrSpatialAnchorsUpdateExpirationInfoML.UUIDS, value.address()); nuuidCount(struct, value.remaining()); }
+    public static void nuuids(long struct, XrUuidEXT.Buffer value) {
+        memPutAddress(struct + XrSpatialAnchorsUpdateExpirationInfoML.UUIDS, value.address());
+        nuuidCount(struct, value.remaining());
+    }
     /** Unsafe version of {@link #expiration(long) expiration}. */
     public static void nexpiration(long struct, long value) { memPutLong(struct + XrSpatialAnchorsUpdateExpirationInfoML.EXPIRATION, value); }
 
@@ -323,20 +320,15 @@ public class XrSpatialAnchorsUpdateExpirationInfoML extends Struct<XrSpatialAnch
         }
 
         /** @return the value of the {@code type} field. */
-        @NativeType("XrStructureType")
-        public int type() { return XrSpatialAnchorsUpdateExpirationInfoML.ntype(address()); }
+        public @NativeType("XrStructureType") int type() { return XrSpatialAnchorsUpdateExpirationInfoML.ntype(address()); }
         /** @return the value of the {@code next} field. */
-        @NativeType("void const *")
-        public long next() { return XrSpatialAnchorsUpdateExpirationInfoML.nnext(address()); }
+        public @NativeType("void const *") long next() { return XrSpatialAnchorsUpdateExpirationInfoML.nnext(address()); }
         /** @return the value of the {@code uuidCount} field. */
-        @NativeType("uint32_t")
-        public int uuidCount() { return XrSpatialAnchorsUpdateExpirationInfoML.nuuidCount(address()); }
+        public @NativeType("uint32_t") int uuidCount() { return XrSpatialAnchorsUpdateExpirationInfoML.nuuidCount(address()); }
         /** @return a {@link XrUuidEXT.Buffer} view of the struct array pointed to by the {@code uuids} field. */
-        @NativeType("XrUuidEXT const *")
-        public XrUuidEXT.Buffer uuids() { return XrSpatialAnchorsUpdateExpirationInfoML.nuuids(address()); }
+        public @NativeType("XrUuidEXT const *") XrUuidEXT.Buffer uuids() { return XrSpatialAnchorsUpdateExpirationInfoML.nuuids(address()); }
         /** @return the value of the {@code expiration} field. */
-        @NativeType("uint64_t")
-        public long expiration() { return XrSpatialAnchorsUpdateExpirationInfoML.nexpiration(address()); }
+        public @NativeType("uint64_t") long expiration() { return XrSpatialAnchorsUpdateExpirationInfoML.nexpiration(address()); }
 
         /** Sets the specified value to the {@code type} field. */
         public XrSpatialAnchorsUpdateExpirationInfoML.Buffer type(@NativeType("XrStructureType") int value) { XrSpatialAnchorsUpdateExpirationInfoML.ntype(address(), value); return this; }

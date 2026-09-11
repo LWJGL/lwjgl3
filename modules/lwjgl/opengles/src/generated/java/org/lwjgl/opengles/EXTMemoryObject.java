@@ -10,7 +10,6 @@ import java.nio.*;
 import org.lwjgl.system.*;
 
 import static org.lwjgl.system.Checks.*;
-import static org.lwjgl.system.JNI.*;
 import static org.lwjgl.system.MemoryStack.*;
 import static org.lwjgl.system.MemoryUtil.*;
 
@@ -75,9 +74,10 @@ public class EXTMemoryObject {
 
     /** {@code void glDeleteMemoryObjectsEXT(GLsizei n, GLuint const * memoryObjects)} */
     public static void glDeleteMemoryObjectsEXT(@NativeType("GLuint const *") int memoryObject) {
-        MemoryStack stack = stackGet(); int stackPointer = stack.getPointer();
+        var stack = stackGet();
+        var stackPointer = stack.getPointer();
         try {
-            IntBuffer memoryObjects = stack.ints(memoryObject);
+            var memoryObjects = stack.ints(memoryObject);
             nglDeleteMemoryObjectsEXT(1, memAddress(memoryObjects));
         } finally {
             stack.setPointer(stackPointer);
@@ -87,8 +87,7 @@ public class EXTMemoryObject {
     // --- [ glIsMemoryObjectEXT ] ---
 
     /** {@code GLboolean glIsMemoryObjectEXT(GLuint memoryObject)} */
-    @NativeType("GLboolean")
-    public static native boolean glIsMemoryObjectEXT(@NativeType("GLuint") int memoryObject);
+    public static native @NativeType("GLboolean") boolean glIsMemoryObjectEXT(@NativeType("GLuint") int memoryObject);
 
     // --- [ glCreateMemoryObjectsEXT ] ---
 
@@ -101,11 +100,11 @@ public class EXTMemoryObject {
     }
 
     /** {@code void glCreateMemoryObjectsEXT(GLsizei n, GLuint * memoryObjects)} */
-    @NativeType("void")
-    public static int glCreateMemoryObjectsEXT() {
-        MemoryStack stack = stackGet(); int stackPointer = stack.getPointer();
+    public static @NativeType("void") int glCreateMemoryObjectsEXT() {
+        var stack = stackGet();
+        var stackPointer = stack.getPointer();
         try {
-            IntBuffer memoryObjects = stack.callocInt(1);
+            var memoryObjects = stack.callocInt(1);
             nglCreateMemoryObjectsEXT(1, memAddress(memoryObjects));
             return memoryObjects.get(0);
         } finally {
@@ -128,9 +127,10 @@ public class EXTMemoryObject {
 
     /** {@code void glMemoryObjectParameterivEXT(GLuint memoryObject, GLenum pname, GLint const * params)} */
     public static void glMemoryObjectParameteriEXT(@NativeType("GLuint") int memoryObject, @NativeType("GLenum") int pname, @NativeType("GLint const *") int param) {
-        MemoryStack stack = stackGet(); int stackPointer = stack.getPointer();
+        var stack = stackGet();
+        var stackPointer = stack.getPointer();
         try {
-            IntBuffer params = stack.ints(param);
+            var params = stack.ints(param);
             nglMemoryObjectParameterivEXT(memoryObject, pname, memAddress(params));
         } finally {
             stack.setPointer(stackPointer);
@@ -151,11 +151,11 @@ public class EXTMemoryObject {
     }
 
     /** {@code void glGetMemoryObjectParameterivEXT(GLuint memoryObject, GLenum pname, GLint * params)} */
-    @NativeType("void")
-    public static int glGetMemoryObjectParameteriEXT(@NativeType("GLuint") int memoryObject, @NativeType("GLenum") int pname) {
-        MemoryStack stack = stackGet(); int stackPointer = stack.getPointer();
+    public static @NativeType("void") int glGetMemoryObjectParameteriEXT(@NativeType("GLuint") int memoryObject, @NativeType("GLenum") int pname) {
+        var stack = stackGet();
+        var stackPointer = stack.getPointer();
         try {
-            IntBuffer params = stack.callocInt(1);
+            var params = stack.callocInt(1);
             nglGetMemoryObjectParameterivEXT(memoryObject, pname, memAddress(params));
             return params.get(0);
         } finally {
@@ -212,43 +212,5 @@ public class EXTMemoryObject {
 
     /** {@code void glNamedBufferStorageMemEXT(GLuint buffer, GLsizeiptr size, GLuint memory, GLuint64 offset)} */
     public static native void glNamedBufferStorageMemEXT(@NativeType("GLuint") int buffer, @NativeType("GLsizeiptr") long size, @NativeType("GLuint") int memory, @NativeType("GLuint64") long offset);
-
-    /** {@code void glDeleteMemoryObjectsEXT(GLsizei n, GLuint const * memoryObjects)} */
-    public static void glDeleteMemoryObjectsEXT(@NativeType("GLuint const *") int[] memoryObjects) {
-        long __functionAddress = GLES.getICD().glDeleteMemoryObjectsEXT;
-        if (CHECKS) {
-            check(__functionAddress);
-        }
-        callPV(memoryObjects.length, memoryObjects, __functionAddress);
-    }
-
-    /** {@code void glCreateMemoryObjectsEXT(GLsizei n, GLuint * memoryObjects)} */
-    public static void glCreateMemoryObjectsEXT(@NativeType("GLuint *") int[] memoryObjects) {
-        long __functionAddress = GLES.getICD().glCreateMemoryObjectsEXT;
-        if (CHECKS) {
-            check(__functionAddress);
-        }
-        callPV(memoryObjects.length, memoryObjects, __functionAddress);
-    }
-
-    /** {@code void glMemoryObjectParameterivEXT(GLuint memoryObject, GLenum pname, GLint const * params)} */
-    public static void glMemoryObjectParameterivEXT(@NativeType("GLuint") int memoryObject, @NativeType("GLenum") int pname, @NativeType("GLint const *") int[] params) {
-        long __functionAddress = GLES.getICD().glMemoryObjectParameterivEXT;
-        if (CHECKS) {
-            check(__functionAddress);
-            check(params, 1);
-        }
-        callPV(memoryObject, pname, params, __functionAddress);
-    }
-
-    /** {@code void glGetMemoryObjectParameterivEXT(GLuint memoryObject, GLenum pname, GLint * params)} */
-    public static void glGetMemoryObjectParameterivEXT(@NativeType("GLuint") int memoryObject, @NativeType("GLenum") int pname, @NativeType("GLint *") int[] params) {
-        long __functionAddress = GLES.getICD().glGetMemoryObjectParameterivEXT;
-        if (CHECKS) {
-            check(__functionAddress);
-            check(params, 1);
-        }
-        callPV(memoryObject, pname, params, __functionAddress);
-    }
 
 }

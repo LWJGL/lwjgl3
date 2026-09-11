@@ -10,7 +10,6 @@ import java.nio.*;
 import org.lwjgl.system.*;
 
 import static org.lwjgl.system.Checks.*;
-import static org.lwjgl.system.JNI.*;
 import static org.lwjgl.system.MemoryStack.*;
 import static org.lwjgl.system.MemoryUtil.*;
 
@@ -43,11 +42,11 @@ public class NVTimelineSemaphore {
     }
 
     /** {@code void glCreateSemaphoresNV(GLsizei n, GLuint * semaphores)} */
-    @NativeType("void")
-    public static int glCreateSemaphoresNV() {
-        MemoryStack stack = stackGet(); int stackPointer = stack.getPointer();
+    public static @NativeType("void") int glCreateSemaphoresNV() {
+        var stack = stackGet();
+        var stackPointer = stack.getPointer();
         try {
-            IntBuffer semaphores = stack.callocInt(1);
+            var semaphores = stack.callocInt(1);
             nglCreateSemaphoresNV(1, memAddress(semaphores));
             return semaphores.get(0);
         } finally {
@@ -79,35 +78,6 @@ public class NVTimelineSemaphore {
             check(params, 1);
         }
         nglGetSemaphoreParameterivNV(semaphore, pname, memAddress(params));
-    }
-
-    /** {@code void glCreateSemaphoresNV(GLsizei n, GLuint * semaphores)} */
-    public static void glCreateSemaphoresNV(@NativeType("GLuint *") int[] semaphores) {
-        long __functionAddress = GL.getICD().glCreateSemaphoresNV;
-        if (CHECKS) {
-            check(__functionAddress);
-        }
-        callPV(semaphores.length, semaphores, __functionAddress);
-    }
-
-    /** {@code void glSemaphoreParameterivNV(GLuint semaphore, GLenum pname, GLint const * params)} */
-    public static void glSemaphoreParameterivNV(@NativeType("GLuint") int semaphore, @NativeType("GLenum") int pname, @NativeType("GLint const *") int[] params) {
-        long __functionAddress = GL.getICD().glSemaphoreParameterivNV;
-        if (CHECKS) {
-            check(__functionAddress);
-            check(params, 1);
-        }
-        callPV(semaphore, pname, params, __functionAddress);
-    }
-
-    /** {@code void glGetSemaphoreParameterivNV(GLuint semaphore, GLenum pname, GLint * params)} */
-    public static void glGetSemaphoreParameterivNV(@NativeType("GLuint") int semaphore, @NativeType("GLenum") int pname, @NativeType("GLint *") int[] params) {
-        long __functionAddress = GL.getICD().glGetSemaphoreParameterivNV;
-        if (CHECKS) {
-            check(__functionAddress);
-            check(params, 1);
-        }
-        callPV(semaphore, pname, params, __functionAddress);
     }
 
 }

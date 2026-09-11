@@ -13,7 +13,6 @@ import org.lwjgl.*;
 import org.lwjgl.system.*;
 
 import static org.lwjgl.system.MemoryUtil.*;
-import static org.lwjgl.system.MemoryStack.*;
 
 /**
  * <pre>{@code
@@ -42,7 +41,7 @@ public class VkBindTensorMemoryInfoARM extends Struct<VkBindTensorMemoryInfoARM>
         MEMORYOFFSET;
 
     static {
-        Layout layout = __struct(
+        var layout = __struct(
             __member(4),
             __member(POINTER_SIZE),
             __member(8),
@@ -76,27 +75,23 @@ public class VkBindTensorMemoryInfoARM extends Struct<VkBindTensorMemoryInfoARM>
      * <p>The created instance holds a strong reference to the container object.</p>
      */
     public VkBindTensorMemoryInfoARM(ByteBuffer container) {
-        super(memAddress(container), __checkContainer(container, SIZEOF));
+        __checkContainer(container, SIZEOF);
+        super(memAddress(container), container);
     }
 
     @Override
     public int sizeof() { return SIZEOF; }
 
     /** @return the value of the {@code sType} field. */
-    @NativeType("VkStructureType")
-    public int sType() { return nsType(address()); }
+    public @NativeType("VkStructureType") int sType() { return nsType(address()); }
     /** @return the value of the {@code pNext} field. */
-    @NativeType("void const *")
-    public long pNext() { return npNext(address()); }
+    public @NativeType("void const *") long pNext() { return npNext(address()); }
     /** @return the value of the {@code tensor} field. */
-    @NativeType("VkTensorARM")
-    public long tensor() { return ntensor(address()); }
+    public @NativeType("VkTensorARM") long tensor() { return ntensor(address()); }
     /** @return the value of the {@code memory} field. */
-    @NativeType("VkDeviceMemory")
-    public long memory() { return nmemory(address()); }
+    public @NativeType("VkDeviceMemory") long memory() { return nmemory(address()); }
     /** @return the value of the {@code memoryOffset} field. */
-    @NativeType("VkDeviceSize")
-    public long memoryOffset() { return nmemoryOffset(address()); }
+    public @NativeType("VkDeviceSize") long memoryOffset() { return nmemoryOffset(address()); }
 
     /** Sets the specified value to the {@code sType} field. */
     public VkBindTensorMemoryInfoARM sType(@NativeType("VkStructureType") int value) { nsType(address(), value); return this; }
@@ -124,7 +119,6 @@ public class VkBindTensorMemoryInfoARM extends Struct<VkBindTensorMemoryInfoARM>
         tensor(tensor);
         memory(memory);
         memoryOffset(memoryOffset);
-
         return this;
     }
 
@@ -154,7 +148,7 @@ public class VkBindTensorMemoryInfoARM extends Struct<VkBindTensorMemoryInfoARM>
 
     /** Returns a new {@code VkBindTensorMemoryInfoARM} instance allocated with {@link BufferUtils}. */
     public static VkBindTensorMemoryInfoARM create() {
-        ByteBuffer container = BufferUtils.createByteBuffer(SIZEOF);
+        var container = BufferUtils.createByteBuffer(SIZEOF);
         return new VkBindTensorMemoryInfoARM(memAddress(container), container);
     }
 
@@ -192,7 +186,7 @@ public class VkBindTensorMemoryInfoARM extends Struct<VkBindTensorMemoryInfoARM>
      * @param capacity the buffer capacity
      */
     public static VkBindTensorMemoryInfoARM.Buffer create(int capacity) {
-        ByteBuffer container = __create(capacity, SIZEOF);
+        var container = __create(capacity, SIZEOF);
         return new Buffer(memAddress(container), container, -1, 0, capacity, capacity);
     }
 
@@ -251,15 +245,15 @@ public class VkBindTensorMemoryInfoARM extends Struct<VkBindTensorMemoryInfoARM>
 
     // -----------------------------------
 
-    /** Unsafe version of {@link #sType}. */
+    /** Unsafe version of {@link #sType() sType}. */
     public static int nsType(long struct) { return memGetInt(struct + VkBindTensorMemoryInfoARM.STYPE); }
-    /** Unsafe version of {@link #pNext}. */
+    /** Unsafe version of {@link #pNext() pNext}. */
     public static long npNext(long struct) { return memGetAddress(struct + VkBindTensorMemoryInfoARM.PNEXT); }
-    /** Unsafe version of {@link #tensor}. */
+    /** Unsafe version of {@link #tensor() tensor}. */
     public static long ntensor(long struct) { return memGetLong(struct + VkBindTensorMemoryInfoARM.TENSOR); }
-    /** Unsafe version of {@link #memory}. */
+    /** Unsafe version of {@link #memory() memory}. */
     public static long nmemory(long struct) { return memGetLong(struct + VkBindTensorMemoryInfoARM.MEMORY); }
-    /** Unsafe version of {@link #memoryOffset}. */
+    /** Unsafe version of {@link #memoryOffset() memoryOffset}. */
     public static long nmemoryOffset(long struct) { return memGetLong(struct + VkBindTensorMemoryInfoARM.MEMORYOFFSET); }
 
     /** Unsafe version of {@link #sType(int) sType}. */
@@ -317,20 +311,15 @@ public class VkBindTensorMemoryInfoARM extends Struct<VkBindTensorMemoryInfoARM>
         }
 
         /** @return the value of the {@code sType} field. */
-        @NativeType("VkStructureType")
-        public int sType() { return VkBindTensorMemoryInfoARM.nsType(address()); }
+        public @NativeType("VkStructureType") int sType() { return VkBindTensorMemoryInfoARM.nsType(address()); }
         /** @return the value of the {@code pNext} field. */
-        @NativeType("void const *")
-        public long pNext() { return VkBindTensorMemoryInfoARM.npNext(address()); }
+        public @NativeType("void const *") long pNext() { return VkBindTensorMemoryInfoARM.npNext(address()); }
         /** @return the value of the {@code tensor} field. */
-        @NativeType("VkTensorARM")
-        public long tensor() { return VkBindTensorMemoryInfoARM.ntensor(address()); }
+        public @NativeType("VkTensorARM") long tensor() { return VkBindTensorMemoryInfoARM.ntensor(address()); }
         /** @return the value of the {@code memory} field. */
-        @NativeType("VkDeviceMemory")
-        public long memory() { return VkBindTensorMemoryInfoARM.nmemory(address()); }
+        public @NativeType("VkDeviceMemory") long memory() { return VkBindTensorMemoryInfoARM.nmemory(address()); }
         /** @return the value of the {@code memoryOffset} field. */
-        @NativeType("VkDeviceSize")
-        public long memoryOffset() { return VkBindTensorMemoryInfoARM.nmemoryOffset(address()); }
+        public @NativeType("VkDeviceSize") long memoryOffset() { return VkBindTensorMemoryInfoARM.nmemoryOffset(address()); }
 
         /** Sets the specified value to the {@code sType} field. */
         public VkBindTensorMemoryInfoARM.Buffer sType(@NativeType("VkStructureType") int value) { VkBindTensorMemoryInfoARM.nsType(address(), value); return this; }

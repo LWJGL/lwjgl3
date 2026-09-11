@@ -13,7 +13,6 @@ import org.lwjgl.*;
 import org.lwjgl.system.*;
 
 import static org.lwjgl.system.MemoryUtil.*;
-import static org.lwjgl.system.MemoryStack.*;
 
 /**
  * <pre><code>
@@ -55,7 +54,7 @@ public class SDL_GPUBlitInfo extends Struct<SDL_GPUBlitInfo> implements NativeRe
         SDL_GPUBlitRegion.createSafe(NULL);
         SDL_FColor.createSafe(NULL);
 
-        Layout layout = __struct(
+        var layout = __struct(
             __member(SDL_GPUBlitRegion.SIZEOF, SDL_GPUBlitRegion.ALIGNOF),
             __member(SDL_GPUBlitRegion.SIZEOF, SDL_GPUBlitRegion.ALIGNOF),
             __member(4),
@@ -99,7 +98,8 @@ public class SDL_GPUBlitInfo extends Struct<SDL_GPUBlitInfo> implements NativeRe
      * <p>The created instance holds a strong reference to the container object.</p>
      */
     public SDL_GPUBlitInfo(ByteBuffer container) {
-        super(memAddress(container), __checkContainer(container, SIZEOF));
+        __checkContainer(container, SIZEOF);
+        super(memAddress(container), container);
     }
 
     @Override
@@ -110,19 +110,15 @@ public class SDL_GPUBlitInfo extends Struct<SDL_GPUBlitInfo> implements NativeRe
     /** @return a {@link SDL_GPUBlitRegion} view of the {@code destination} field. */
     public SDL_GPUBlitRegion destination() { return ndestination(address()); }
     /** @return the value of the {@code load_op} field. */
-    @NativeType("SDL_GPULoadOp")
-    public int load_op() { return nload_op(address()); }
+    public @NativeType("SDL_GPULoadOp") int load_op() { return nload_op(address()); }
     /** @return a {@link SDL_FColor} view of the {@code clear_color} field. */
     public SDL_FColor clear_color() { return nclear_color(address()); }
     /** @return the value of the {@code flip_mode} field. */
-    @NativeType("SDL_FlipMode")
-    public int flip_mode() { return nflip_mode(address()); }
+    public @NativeType("SDL_FlipMode") int flip_mode() { return nflip_mode(address()); }
     /** @return the value of the {@code filter} field. */
-    @NativeType("SDL_GPUFilter")
-    public int filter() { return nfilter(address()); }
+    public @NativeType("SDL_GPUFilter") int filter() { return nfilter(address()); }
     /** @return the value of the {@code cycle} field. */
-    @NativeType("bool")
-    public boolean cycle() { return ncycle(address()); }
+    public @NativeType("bool") boolean cycle() { return ncycle(address()); }
 
     /** Copies the specified {@link SDL_GPUBlitRegion} to the {@code source} field. */
     public SDL_GPUBlitInfo source(SDL_GPUBlitRegion value) { nsource(address(), value); return this; }
@@ -162,7 +158,6 @@ public class SDL_GPUBlitInfo extends Struct<SDL_GPUBlitInfo> implements NativeRe
         flip_mode(flip_mode);
         filter(filter);
         cycle(cycle);
-
         return this;
     }
 
@@ -192,7 +187,7 @@ public class SDL_GPUBlitInfo extends Struct<SDL_GPUBlitInfo> implements NativeRe
 
     /** Returns a new {@code SDL_GPUBlitInfo} instance allocated with {@link BufferUtils}. */
     public static SDL_GPUBlitInfo create() {
-        ByteBuffer container = BufferUtils.createByteBuffer(SIZEOF);
+        var container = BufferUtils.createByteBuffer(SIZEOF);
         return new SDL_GPUBlitInfo(memAddress(container), container);
     }
 
@@ -230,7 +225,7 @@ public class SDL_GPUBlitInfo extends Struct<SDL_GPUBlitInfo> implements NativeRe
      * @param capacity the buffer capacity
      */
     public static SDL_GPUBlitInfo.Buffer create(int capacity) {
-        ByteBuffer container = __create(capacity, SIZEOF);
+        var container = __create(capacity, SIZEOF);
         return new Buffer(memAddress(container), container, -1, 0, capacity, capacity);
     }
 
@@ -289,19 +284,19 @@ public class SDL_GPUBlitInfo extends Struct<SDL_GPUBlitInfo> implements NativeRe
 
     // -----------------------------------
 
-    /** Unsafe version of {@link #source}. */
+    /** Unsafe version of {@link #source() source}. */
     public static SDL_GPUBlitRegion nsource(long struct) { return SDL_GPUBlitRegion.create(struct + SDL_GPUBlitInfo.SOURCE); }
-    /** Unsafe version of {@link #destination}. */
+    /** Unsafe version of {@link #destination() destination}. */
     public static SDL_GPUBlitRegion ndestination(long struct) { return SDL_GPUBlitRegion.create(struct + SDL_GPUBlitInfo.DESTINATION); }
-    /** Unsafe version of {@link #load_op}. */
+    /** Unsafe version of {@link #load_op() load_op}. */
     public static int nload_op(long struct) { return memGetInt(struct + SDL_GPUBlitInfo.LOAD_OP); }
-    /** Unsafe version of {@link #clear_color}. */
+    /** Unsafe version of {@link #clear_color() clear_color}. */
     public static SDL_FColor nclear_color(long struct) { return SDL_FColor.create(struct + SDL_GPUBlitInfo.CLEAR_COLOR); }
-    /** Unsafe version of {@link #flip_mode}. */
+    /** Unsafe version of {@link #flip_mode() flip_mode}. */
     public static int nflip_mode(long struct) { return memGetInt(struct + SDL_GPUBlitInfo.FLIP_MODE); }
-    /** Unsafe version of {@link #filter}. */
+    /** Unsafe version of {@link #filter() filter}. */
     public static int nfilter(long struct) { return memGetInt(struct + SDL_GPUBlitInfo.FILTER); }
-    /** Unsafe version of {@link #cycle}. */
+    /** Unsafe version of {@link #cycle() cycle}. */
     public static boolean ncycle(long struct) { return memGetByte(struct + SDL_GPUBlitInfo.CYCLE) != 0; }
     static byte npadding1(long struct) { return memGetByte(struct + SDL_GPUBlitInfo.PADDING1); }
     static byte npadding2(long struct) { return memGetByte(struct + SDL_GPUBlitInfo.PADDING2); }
@@ -383,19 +378,15 @@ public class SDL_GPUBlitInfo extends Struct<SDL_GPUBlitInfo> implements NativeRe
         /** @return a {@link SDL_GPUBlitRegion} view of the {@code destination} field. */
         public SDL_GPUBlitRegion destination() { return SDL_GPUBlitInfo.ndestination(address()); }
         /** @return the value of the {@code load_op} field. */
-        @NativeType("SDL_GPULoadOp")
-        public int load_op() { return SDL_GPUBlitInfo.nload_op(address()); }
+        public @NativeType("SDL_GPULoadOp") int load_op() { return SDL_GPUBlitInfo.nload_op(address()); }
         /** @return a {@link SDL_FColor} view of the {@code clear_color} field. */
         public SDL_FColor clear_color() { return SDL_GPUBlitInfo.nclear_color(address()); }
         /** @return the value of the {@code flip_mode} field. */
-        @NativeType("SDL_FlipMode")
-        public int flip_mode() { return SDL_GPUBlitInfo.nflip_mode(address()); }
+        public @NativeType("SDL_FlipMode") int flip_mode() { return SDL_GPUBlitInfo.nflip_mode(address()); }
         /** @return the value of the {@code filter} field. */
-        @NativeType("SDL_GPUFilter")
-        public int filter() { return SDL_GPUBlitInfo.nfilter(address()); }
+        public @NativeType("SDL_GPUFilter") int filter() { return SDL_GPUBlitInfo.nfilter(address()); }
         /** @return the value of the {@code cycle} field. */
-        @NativeType("bool")
-        public boolean cycle() { return SDL_GPUBlitInfo.ncycle(address()); }
+        public @NativeType("bool") boolean cycle() { return SDL_GPUBlitInfo.ncycle(address()); }
 
         /** Copies the specified {@link SDL_GPUBlitRegion} to the {@code source} field. */
         public SDL_GPUBlitInfo.Buffer source(SDL_GPUBlitRegion value) { SDL_GPUBlitInfo.nsource(address(), value); return this; }

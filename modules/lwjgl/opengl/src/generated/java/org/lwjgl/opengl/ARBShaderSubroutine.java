@@ -42,14 +42,12 @@ public class ARBShaderSubroutine {
     }
 
     /** {@code GLint glGetSubroutineUniformLocation(GLuint program, GLenum shadertype, GLchar const * name)} */
-    @NativeType("GLint")
-    public static int glGetSubroutineUniformLocation(@NativeType("GLuint") int program, @NativeType("GLenum") int shadertype, @NativeType("GLchar const *") ByteBuffer name) {
+    public static @NativeType("GLint") int glGetSubroutineUniformLocation(@NativeType("GLuint") int program, @NativeType("GLenum") int shadertype, @NativeType("GLchar const *") ByteBuffer name) {
         return GL40C.glGetSubroutineUniformLocation(program, shadertype, name);
     }
 
     /** {@code GLint glGetSubroutineUniformLocation(GLuint program, GLenum shadertype, GLchar const * name)} */
-    @NativeType("GLint")
-    public static int glGetSubroutineUniformLocation(@NativeType("GLuint") int program, @NativeType("GLenum") int shadertype, @NativeType("GLchar const *") CharSequence name) {
+    public static @NativeType("GLint") int glGetSubroutineUniformLocation(@NativeType("GLuint") int program, @NativeType("GLenum") int shadertype, @NativeType("GLchar const *") CharSequence name) {
         return GL40C.glGetSubroutineUniformLocation(program, shadertype, name);
     }
 
@@ -61,14 +59,12 @@ public class ARBShaderSubroutine {
     }
 
     /** {@code GLuint glGetSubroutineIndex(GLuint program, GLenum shadertype, GLchar const * name)} */
-    @NativeType("GLuint")
-    public static int glGetSubroutineIndex(@NativeType("GLuint") int program, @NativeType("GLenum") int shadertype, @NativeType("GLchar const *") ByteBuffer name) {
+    public static @NativeType("GLuint") int glGetSubroutineIndex(@NativeType("GLuint") int program, @NativeType("GLenum") int shadertype, @NativeType("GLchar const *") ByteBuffer name) {
         return GL40C.glGetSubroutineIndex(program, shadertype, name);
     }
 
     /** {@code GLuint glGetSubroutineIndex(GLuint program, GLenum shadertype, GLchar const * name)} */
-    @NativeType("GLuint")
-    public static int glGetSubroutineIndex(@NativeType("GLuint") int program, @NativeType("GLenum") int shadertype, @NativeType("GLchar const *") CharSequence name) {
+    public static @NativeType("GLuint") int glGetSubroutineIndex(@NativeType("GLuint") int program, @NativeType("GLenum") int shadertype, @NativeType("GLchar const *") CharSequence name) {
         return GL40C.glGetSubroutineIndex(program, shadertype, name);
     }
 
@@ -85,8 +81,7 @@ public class ARBShaderSubroutine {
     }
 
     /** {@code void glGetActiveSubroutineUniformiv(GLuint program, GLenum shadertype, GLuint index, GLenum pname, GLint * values)} */
-    @NativeType("void")
-    public static int glGetActiveSubroutineUniformi(@NativeType("GLuint") int program, @NativeType("GLenum") int shadertype, @NativeType("GLuint") int index, @NativeType("GLenum") int pname) {
+    public static @NativeType("void") int glGetActiveSubroutineUniformi(@NativeType("GLuint") int program, @NativeType("GLenum") int shadertype, @NativeType("GLuint") int index, @NativeType("GLenum") int pname) {
         return GL40C.glGetActiveSubroutineUniformi(program, shadertype, index, pname);
     }
 
@@ -98,19 +93,17 @@ public class ARBShaderSubroutine {
     }
 
     /** {@code void glGetActiveSubroutineUniformName(GLuint program, GLenum shadertype, GLuint index, GLsizei bufsize, GLsizei * length, GLchar * name)} */
-    public static void glGetActiveSubroutineUniformName(@NativeType("GLuint") int program, @NativeType("GLenum") int shadertype, @NativeType("GLuint") int index, @NativeType("GLsizei *") @Nullable IntBuffer length, @NativeType("GLchar *") ByteBuffer name) {
+    public static void glGetActiveSubroutineUniformName(@NativeType("GLuint") int program, @NativeType("GLenum") int shadertype, @NativeType("GLuint") int index, @Nullable @NativeType("GLsizei *") IntBuffer length, @NativeType("GLchar *") ByteBuffer name) {
         GL40C.glGetActiveSubroutineUniformName(program, shadertype, index, length, name);
     }
 
     /** {@code void glGetActiveSubroutineUniformName(GLuint program, GLenum shadertype, GLuint index, GLsizei bufsize, GLsizei * length, GLchar * name)} */
-    @NativeType("void")
-    public static String glGetActiveSubroutineUniformName(@NativeType("GLuint") int program, @NativeType("GLenum") int shadertype, @NativeType("GLuint") int index, @NativeType("GLsizei") int bufsize) {
+    public static @NativeType("void") String glGetActiveSubroutineUniformName(@NativeType("GLuint") int program, @NativeType("GLenum") int shadertype, @NativeType("GLuint") int index, @NativeType("GLsizei") int bufsize) {
         return GL40C.glGetActiveSubroutineUniformName(program, shadertype, index, bufsize);
     }
 
     /** {@code void glGetActiveSubroutineUniformName(GLuint program, GLenum shadertype, GLuint index, GLsizei bufsize, GLsizei * length, GLchar * name)} */
-    @NativeType("void")
-    public static String glGetActiveSubroutineUniformName(@NativeType("GLuint") int program, @NativeType("GLenum") int shadertype, @NativeType("GLuint") int index) {
+    public static @NativeType("void") String glGetActiveSubroutineUniformName(@NativeType("GLuint") int program, @NativeType("GLenum") int shadertype, @NativeType("GLuint") int index) {
         return glGetActiveSubroutineUniformName(program, shadertype, index, glGetActiveSubroutineUniformi(program, shadertype, index, GL31.GL_UNIFORM_NAME_LENGTH));
     }
 
@@ -122,19 +115,17 @@ public class ARBShaderSubroutine {
     }
 
     /** {@code void glGetActiveSubroutineName(GLuint program, GLenum shadertype, GLuint index, GLsizei bufsize, GLsizei * length, GLchar * name)} */
-    public static void glGetActiveSubroutineName(@NativeType("GLuint") int program, @NativeType("GLenum") int shadertype, @NativeType("GLuint") int index, @NativeType("GLsizei *") @Nullable IntBuffer length, @NativeType("GLchar *") ByteBuffer name) {
+    public static void glGetActiveSubroutineName(@NativeType("GLuint") int program, @NativeType("GLenum") int shadertype, @NativeType("GLuint") int index, @Nullable @NativeType("GLsizei *") IntBuffer length, @NativeType("GLchar *") ByteBuffer name) {
         GL40C.glGetActiveSubroutineName(program, shadertype, index, length, name);
     }
 
     /** {@code void glGetActiveSubroutineName(GLuint program, GLenum shadertype, GLuint index, GLsizei bufsize, GLsizei * length, GLchar * name)} */
-    @NativeType("void")
-    public static String glGetActiveSubroutineName(@NativeType("GLuint") int program, @NativeType("GLenum") int shadertype, @NativeType("GLuint") int index, @NativeType("GLsizei") int bufsize) {
+    public static @NativeType("void") String glGetActiveSubroutineName(@NativeType("GLuint") int program, @NativeType("GLenum") int shadertype, @NativeType("GLuint") int index, @NativeType("GLsizei") int bufsize) {
         return GL40C.glGetActiveSubroutineName(program, shadertype, index, bufsize);
     }
 
     /** {@code void glGetActiveSubroutineName(GLuint program, GLenum shadertype, GLuint index, GLsizei bufsize, GLsizei * length, GLchar * name)} */
-    @NativeType("void")
-    public static String glGetActiveSubroutineName(@NativeType("GLuint") int program, @NativeType("GLenum") int shadertype, @NativeType("GLuint") int index) {
+    public static @NativeType("void") String glGetActiveSubroutineName(@NativeType("GLuint") int program, @NativeType("GLenum") int shadertype, @NativeType("GLuint") int index) {
         return glGetActiveSubroutineName(program, shadertype, index, glGetProgramStagei(program, shadertype, GL_ACTIVE_SUBROUTINE_MAX_LENGTH));
     }
 
@@ -168,8 +159,7 @@ public class ARBShaderSubroutine {
     }
 
     /** {@code void glGetUniformSubroutineuiv(GLenum shadertype, GLint location, GLuint * params)} */
-    @NativeType("void")
-    public static int glGetUniformSubroutineui(@NativeType("GLenum") int shadertype, @NativeType("GLint") int location) {
+    public static @NativeType("void") int glGetUniformSubroutineui(@NativeType("GLenum") int shadertype, @NativeType("GLint") int location) {
         return GL40C.glGetUniformSubroutineui(shadertype, location);
     }
 
@@ -186,39 +176,8 @@ public class ARBShaderSubroutine {
     }
 
     /** {@code void glGetProgramStageiv(GLuint program, GLenum shadertype, GLenum pname, GLint * values)} */
-    @NativeType("void")
-    public static int glGetProgramStagei(@NativeType("GLuint") int program, @NativeType("GLenum") int shadertype, @NativeType("GLenum") int pname) {
+    public static @NativeType("void") int glGetProgramStagei(@NativeType("GLuint") int program, @NativeType("GLenum") int shadertype, @NativeType("GLenum") int pname) {
         return GL40C.glGetProgramStagei(program, shadertype, pname);
-    }
-
-    /** {@code void glGetActiveSubroutineUniformiv(GLuint program, GLenum shadertype, GLuint index, GLenum pname, GLint * values)} */
-    public static void glGetActiveSubroutineUniformiv(@NativeType("GLuint") int program, @NativeType("GLenum") int shadertype, @NativeType("GLuint") int index, @NativeType("GLenum") int pname, @NativeType("GLint *") int[] values) {
-        GL40C.glGetActiveSubroutineUniformiv(program, shadertype, index, pname, values);
-    }
-
-    /** {@code void glGetActiveSubroutineUniformName(GLuint program, GLenum shadertype, GLuint index, GLsizei bufsize, GLsizei * length, GLchar * name)} */
-    public static void glGetActiveSubroutineUniformName(@NativeType("GLuint") int program, @NativeType("GLenum") int shadertype, @NativeType("GLuint") int index, @NativeType("GLsizei *") int @Nullable [] length, @NativeType("GLchar *") ByteBuffer name) {
-        GL40C.glGetActiveSubroutineUniformName(program, shadertype, index, length, name);
-    }
-
-    /** {@code void glGetActiveSubroutineName(GLuint program, GLenum shadertype, GLuint index, GLsizei bufsize, GLsizei * length, GLchar * name)} */
-    public static void glGetActiveSubroutineName(@NativeType("GLuint") int program, @NativeType("GLenum") int shadertype, @NativeType("GLuint") int index, @NativeType("GLsizei *") int @Nullable [] length, @NativeType("GLchar *") ByteBuffer name) {
-        GL40C.glGetActiveSubroutineName(program, shadertype, index, length, name);
-    }
-
-    /** {@code void glUniformSubroutinesuiv(GLenum shadertype, GLsizei count, GLuint const * indices)} */
-    public static void glUniformSubroutinesuiv(@NativeType("GLenum") int shadertype, @NativeType("GLuint const *") int[] indices) {
-        GL40C.glUniformSubroutinesuiv(shadertype, indices);
-    }
-
-    /** {@code void glGetUniformSubroutineuiv(GLenum shadertype, GLint location, GLuint * params)} */
-    public static void glGetUniformSubroutineuiv(@NativeType("GLenum") int shadertype, @NativeType("GLint") int location, @NativeType("GLuint *") int[] params) {
-        GL40C.glGetUniformSubroutineuiv(shadertype, location, params);
-    }
-
-    /** {@code void glGetProgramStageiv(GLuint program, GLenum shadertype, GLenum pname, GLint * values)} */
-    public static void glGetProgramStageiv(@NativeType("GLuint") int program, @NativeType("GLenum") int shadertype, @NativeType("GLenum") int pname, @NativeType("GLint *") int[] values) {
-        GL40C.glGetProgramStageiv(program, shadertype, pname, values);
     }
 
 }

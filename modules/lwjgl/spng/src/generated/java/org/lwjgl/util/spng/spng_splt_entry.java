@@ -13,7 +13,6 @@ import org.lwjgl.*;
 import org.lwjgl.system.*;
 
 import static org.lwjgl.system.MemoryUtil.*;
-import static org.lwjgl.system.MemoryStack.*;
 
 /**
  * <pre>{@code
@@ -43,7 +42,7 @@ public class spng_splt_entry extends Struct<spng_splt_entry> implements NativeRe
         FREQUENCY;
 
     static {
-        Layout layout = __struct(
+        var layout = __struct(
             __member(2),
             __member(2),
             __member(2),
@@ -77,27 +76,23 @@ public class spng_splt_entry extends Struct<spng_splt_entry> implements NativeRe
      * <p>The created instance holds a strong reference to the container object.</p>
      */
     public spng_splt_entry(ByteBuffer container) {
-        super(memAddress(container), __checkContainer(container, SIZEOF));
+        __checkContainer(container, SIZEOF);
+        super(memAddress(container), container);
     }
 
     @Override
     public int sizeof() { return SIZEOF; }
 
     /** @return the value of the {@code red} field. */
-    @NativeType("uint16_t")
-    public short red() { return nred(address()); }
+    public @NativeType("uint16_t") short red() { return nred(address()); }
     /** @return the value of the {@code green} field. */
-    @NativeType("uint16_t")
-    public short green() { return ngreen(address()); }
+    public @NativeType("uint16_t") short green() { return ngreen(address()); }
     /** @return the value of the {@code blue} field. */
-    @NativeType("uint16_t")
-    public short blue() { return nblue(address()); }
+    public @NativeType("uint16_t") short blue() { return nblue(address()); }
     /** @return the value of the {@code alpha} field. */
-    @NativeType("uint16_t")
-    public short alpha() { return nalpha(address()); }
+    public @NativeType("uint16_t") short alpha() { return nalpha(address()); }
     /** @return the value of the {@code frequency} field. */
-    @NativeType("uint16_t")
-    public short frequency() { return nfrequency(address()); }
+    public @NativeType("uint16_t") short frequency() { return nfrequency(address()); }
 
     /** Sets the specified value to the {@code red} field. */
     public spng_splt_entry red(@NativeType("uint16_t") short value) { nred(address(), value); return this; }
@@ -123,7 +118,6 @@ public class spng_splt_entry extends Struct<spng_splt_entry> implements NativeRe
         blue(blue);
         alpha(alpha);
         frequency(frequency);
-
         return this;
     }
 
@@ -153,7 +147,7 @@ public class spng_splt_entry extends Struct<spng_splt_entry> implements NativeRe
 
     /** Returns a new {@code spng_splt_entry} instance allocated with {@link BufferUtils}. */
     public static spng_splt_entry create() {
-        ByteBuffer container = BufferUtils.createByteBuffer(SIZEOF);
+        var container = BufferUtils.createByteBuffer(SIZEOF);
         return new spng_splt_entry(memAddress(container), container);
     }
 
@@ -191,7 +185,7 @@ public class spng_splt_entry extends Struct<spng_splt_entry> implements NativeRe
      * @param capacity the buffer capacity
      */
     public static spng_splt_entry.Buffer create(int capacity) {
-        ByteBuffer container = __create(capacity, SIZEOF);
+        var container = __create(capacity, SIZEOF);
         return new Buffer(memAddress(container), container, -1, 0, capacity, capacity);
     }
 
@@ -250,15 +244,15 @@ public class spng_splt_entry extends Struct<spng_splt_entry> implements NativeRe
 
     // -----------------------------------
 
-    /** Unsafe version of {@link #red}. */
+    /** Unsafe version of {@link #red() red}. */
     public static short nred(long struct) { return memGetShort(struct + spng_splt_entry.RED); }
-    /** Unsafe version of {@link #green}. */
+    /** Unsafe version of {@link #green() green}. */
     public static short ngreen(long struct) { return memGetShort(struct + spng_splt_entry.GREEN); }
-    /** Unsafe version of {@link #blue}. */
+    /** Unsafe version of {@link #blue() blue}. */
     public static short nblue(long struct) { return memGetShort(struct + spng_splt_entry.BLUE); }
-    /** Unsafe version of {@link #alpha}. */
+    /** Unsafe version of {@link #alpha() alpha}. */
     public static short nalpha(long struct) { return memGetShort(struct + spng_splt_entry.ALPHA); }
-    /** Unsafe version of {@link #frequency}. */
+    /** Unsafe version of {@link #frequency() frequency}. */
     public static short nfrequency(long struct) { return memGetShort(struct + spng_splt_entry.FREQUENCY); }
 
     /** Unsafe version of {@link #red(short) red}. */
@@ -316,20 +310,15 @@ public class spng_splt_entry extends Struct<spng_splt_entry> implements NativeRe
         }
 
         /** @return the value of the {@code red} field. */
-        @NativeType("uint16_t")
-        public short red() { return spng_splt_entry.nred(address()); }
+        public @NativeType("uint16_t") short red() { return spng_splt_entry.nred(address()); }
         /** @return the value of the {@code green} field. */
-        @NativeType("uint16_t")
-        public short green() { return spng_splt_entry.ngreen(address()); }
+        public @NativeType("uint16_t") short green() { return spng_splt_entry.ngreen(address()); }
         /** @return the value of the {@code blue} field. */
-        @NativeType("uint16_t")
-        public short blue() { return spng_splt_entry.nblue(address()); }
+        public @NativeType("uint16_t") short blue() { return spng_splt_entry.nblue(address()); }
         /** @return the value of the {@code alpha} field. */
-        @NativeType("uint16_t")
-        public short alpha() { return spng_splt_entry.nalpha(address()); }
+        public @NativeType("uint16_t") short alpha() { return spng_splt_entry.nalpha(address()); }
         /** @return the value of the {@code frequency} field. */
-        @NativeType("uint16_t")
-        public short frequency() { return spng_splt_entry.nfrequency(address()); }
+        public @NativeType("uint16_t") short frequency() { return spng_splt_entry.nfrequency(address()); }
 
         /** Sets the specified value to the {@code red} field. */
         public spng_splt_entry.Buffer red(@NativeType("uint16_t") short value) { spng_splt_entry.nred(address(), value); return this; }

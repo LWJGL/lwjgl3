@@ -13,7 +13,6 @@ import org.lwjgl.*;
 import org.lwjgl.system.*;
 
 import static org.lwjgl.system.MemoryUtil.*;
-import static org.lwjgl.system.MemoryStack.*;
 
 /**
  * <pre>{@code
@@ -42,7 +41,7 @@ public class VkExternalSemaphoreProperties extends Struct<VkExternalSemaphorePro
         EXTERNALSEMAPHOREFEATURES;
 
     static {
-        Layout layout = __struct(
+        var layout = __struct(
             __member(4),
             __member(POINTER_SIZE),
             __member(4),
@@ -76,27 +75,23 @@ public class VkExternalSemaphoreProperties extends Struct<VkExternalSemaphorePro
      * <p>The created instance holds a strong reference to the container object.</p>
      */
     public VkExternalSemaphoreProperties(ByteBuffer container) {
-        super(memAddress(container), __checkContainer(container, SIZEOF));
+        __checkContainer(container, SIZEOF);
+        super(memAddress(container), container);
     }
 
     @Override
     public int sizeof() { return SIZEOF; }
 
     /** @return the value of the {@code sType} field. */
-    @NativeType("VkStructureType")
-    public int sType() { return nsType(address()); }
+    public @NativeType("VkStructureType") int sType() { return nsType(address()); }
     /** @return the value of the {@code pNext} field. */
-    @NativeType("void *")
-    public long pNext() { return npNext(address()); }
+    public @NativeType("void *") long pNext() { return npNext(address()); }
     /** @return the value of the {@code exportFromImportedHandleTypes} field. */
-    @NativeType("VkExternalSemaphoreHandleTypeFlags")
-    public int exportFromImportedHandleTypes() { return nexportFromImportedHandleTypes(address()); }
+    public @NativeType("VkExternalSemaphoreHandleTypeFlags") int exportFromImportedHandleTypes() { return nexportFromImportedHandleTypes(address()); }
     /** @return the value of the {@code compatibleHandleTypes} field. */
-    @NativeType("VkExternalSemaphoreHandleTypeFlags")
-    public int compatibleHandleTypes() { return ncompatibleHandleTypes(address()); }
+    public @NativeType("VkExternalSemaphoreHandleTypeFlags") int compatibleHandleTypes() { return ncompatibleHandleTypes(address()); }
     /** @return the value of the {@code externalSemaphoreFeatures} field. */
-    @NativeType("VkExternalSemaphoreFeatureFlags")
-    public int externalSemaphoreFeatures() { return nexternalSemaphoreFeatures(address()); }
+    public @NativeType("VkExternalSemaphoreFeatureFlags") int externalSemaphoreFeatures() { return nexternalSemaphoreFeatures(address()); }
 
     /** Sets the specified value to the {@code sType} field. */
     public VkExternalSemaphoreProperties sType(@NativeType("VkStructureType") int value) { nsType(address(), value); return this; }
@@ -112,7 +107,6 @@ public class VkExternalSemaphoreProperties extends Struct<VkExternalSemaphorePro
     ) {
         sType(sType);
         pNext(pNext);
-
         return this;
     }
 
@@ -142,7 +136,7 @@ public class VkExternalSemaphoreProperties extends Struct<VkExternalSemaphorePro
 
     /** Returns a new {@code VkExternalSemaphoreProperties} instance allocated with {@link BufferUtils}. */
     public static VkExternalSemaphoreProperties create() {
-        ByteBuffer container = BufferUtils.createByteBuffer(SIZEOF);
+        var container = BufferUtils.createByteBuffer(SIZEOF);
         return new VkExternalSemaphoreProperties(memAddress(container), container);
     }
 
@@ -180,7 +174,7 @@ public class VkExternalSemaphoreProperties extends Struct<VkExternalSemaphorePro
      * @param capacity the buffer capacity
      */
     public static VkExternalSemaphoreProperties.Buffer create(int capacity) {
-        ByteBuffer container = __create(capacity, SIZEOF);
+        var container = __create(capacity, SIZEOF);
         return new Buffer(memAddress(container), container, -1, 0, capacity, capacity);
     }
 
@@ -239,15 +233,15 @@ public class VkExternalSemaphoreProperties extends Struct<VkExternalSemaphorePro
 
     // -----------------------------------
 
-    /** Unsafe version of {@link #sType}. */
+    /** Unsafe version of {@link #sType() sType}. */
     public static int nsType(long struct) { return memGetInt(struct + VkExternalSemaphoreProperties.STYPE); }
-    /** Unsafe version of {@link #pNext}. */
+    /** Unsafe version of {@link #pNext() pNext}. */
     public static long npNext(long struct) { return memGetAddress(struct + VkExternalSemaphoreProperties.PNEXT); }
-    /** Unsafe version of {@link #exportFromImportedHandleTypes}. */
+    /** Unsafe version of {@link #exportFromImportedHandleTypes() exportFromImportedHandleTypes}. */
     public static int nexportFromImportedHandleTypes(long struct) { return memGetInt(struct + VkExternalSemaphoreProperties.EXPORTFROMIMPORTEDHANDLETYPES); }
-    /** Unsafe version of {@link #compatibleHandleTypes}. */
+    /** Unsafe version of {@link #compatibleHandleTypes() compatibleHandleTypes}. */
     public static int ncompatibleHandleTypes(long struct) { return memGetInt(struct + VkExternalSemaphoreProperties.COMPATIBLEHANDLETYPES); }
-    /** Unsafe version of {@link #externalSemaphoreFeatures}. */
+    /** Unsafe version of {@link #externalSemaphoreFeatures() externalSemaphoreFeatures}. */
     public static int nexternalSemaphoreFeatures(long struct) { return memGetInt(struct + VkExternalSemaphoreProperties.EXTERNALSEMAPHOREFEATURES); }
 
     /** Unsafe version of {@link #sType(int) sType}. */
@@ -299,20 +293,15 @@ public class VkExternalSemaphoreProperties extends Struct<VkExternalSemaphorePro
         }
 
         /** @return the value of the {@code sType} field. */
-        @NativeType("VkStructureType")
-        public int sType() { return VkExternalSemaphoreProperties.nsType(address()); }
+        public @NativeType("VkStructureType") int sType() { return VkExternalSemaphoreProperties.nsType(address()); }
         /** @return the value of the {@code pNext} field. */
-        @NativeType("void *")
-        public long pNext() { return VkExternalSemaphoreProperties.npNext(address()); }
+        public @NativeType("void *") long pNext() { return VkExternalSemaphoreProperties.npNext(address()); }
         /** @return the value of the {@code exportFromImportedHandleTypes} field. */
-        @NativeType("VkExternalSemaphoreHandleTypeFlags")
-        public int exportFromImportedHandleTypes() { return VkExternalSemaphoreProperties.nexportFromImportedHandleTypes(address()); }
+        public @NativeType("VkExternalSemaphoreHandleTypeFlags") int exportFromImportedHandleTypes() { return VkExternalSemaphoreProperties.nexportFromImportedHandleTypes(address()); }
         /** @return the value of the {@code compatibleHandleTypes} field. */
-        @NativeType("VkExternalSemaphoreHandleTypeFlags")
-        public int compatibleHandleTypes() { return VkExternalSemaphoreProperties.ncompatibleHandleTypes(address()); }
+        public @NativeType("VkExternalSemaphoreHandleTypeFlags") int compatibleHandleTypes() { return VkExternalSemaphoreProperties.ncompatibleHandleTypes(address()); }
         /** @return the value of the {@code externalSemaphoreFeatures} field. */
-        @NativeType("VkExternalSemaphoreFeatureFlags")
-        public int externalSemaphoreFeatures() { return VkExternalSemaphoreProperties.nexternalSemaphoreFeatures(address()); }
+        public @NativeType("VkExternalSemaphoreFeatureFlags") int externalSemaphoreFeatures() { return VkExternalSemaphoreProperties.nexternalSemaphoreFeatures(address()); }
 
         /** Sets the specified value to the {@code sType} field. */
         public VkExternalSemaphoreProperties.Buffer sType(@NativeType("VkStructureType") int value) { VkExternalSemaphoreProperties.nsType(address(), value); return this; }

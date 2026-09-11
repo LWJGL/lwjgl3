@@ -14,7 +14,6 @@ import org.lwjgl.system.*;
 
 import static org.lwjgl.system.Checks.*;
 import static org.lwjgl.system.MemoryUtil.*;
-import static org.lwjgl.system.MemoryStack.*;
 
 /**
  * <pre><code>
@@ -59,7 +58,7 @@ public class StdVideoH265VideoParameterSet extends Struct<StdVideoH265VideoParam
     static {
         StdVideoH265VpsFlags.createSafe(NULL);
 
-        Layout layout = __struct(
+        var layout = __struct(
             __member(StdVideoH265VpsFlags.SIZEOF, StdVideoH265VpsFlags.ALIGNOF),
             __member(1),
             __member(1),
@@ -107,7 +106,8 @@ public class StdVideoH265VideoParameterSet extends Struct<StdVideoH265VideoParam
      * <p>The created instance holds a strong reference to the container object.</p>
      */
     public StdVideoH265VideoParameterSet(ByteBuffer container) {
-        super(memAddress(container), __checkContainer(container, SIZEOF));
+        __checkContainer(container, SIZEOF);
+        super(memAddress(container), container);
     }
 
     @Override
@@ -116,29 +116,21 @@ public class StdVideoH265VideoParameterSet extends Struct<StdVideoH265VideoParam
     /** @return a {@link StdVideoH265VpsFlags} view of the {@code flags} field. */
     public StdVideoH265VpsFlags flags() { return nflags(address()); }
     /** @return the value of the {@code vps_video_parameter_set_id} field. */
-    @NativeType("uint8_t")
-    public byte vps_video_parameter_set_id() { return nvps_video_parameter_set_id(address()); }
+    public @NativeType("uint8_t") byte vps_video_parameter_set_id() { return nvps_video_parameter_set_id(address()); }
     /** @return the value of the {@code vps_max_sub_layers_minus1} field. */
-    @NativeType("uint8_t")
-    public byte vps_max_sub_layers_minus1() { return nvps_max_sub_layers_minus1(address()); }
+    public @NativeType("uint8_t") byte vps_max_sub_layers_minus1() { return nvps_max_sub_layers_minus1(address()); }
     /** @return the value of the {@code vps_num_units_in_tick} field. */
-    @NativeType("uint32_t")
-    public int vps_num_units_in_tick() { return nvps_num_units_in_tick(address()); }
+    public @NativeType("uint32_t") int vps_num_units_in_tick() { return nvps_num_units_in_tick(address()); }
     /** @return the value of the {@code vps_time_scale} field. */
-    @NativeType("uint32_t")
-    public int vps_time_scale() { return nvps_time_scale(address()); }
+    public @NativeType("uint32_t") int vps_time_scale() { return nvps_time_scale(address()); }
     /** @return the value of the {@code vps_num_ticks_poc_diff_one_minus1} field. */
-    @NativeType("uint32_t")
-    public int vps_num_ticks_poc_diff_one_minus1() { return nvps_num_ticks_poc_diff_one_minus1(address()); }
+    public @NativeType("uint32_t") int vps_num_ticks_poc_diff_one_minus1() { return nvps_num_ticks_poc_diff_one_minus1(address()); }
     /** @return a {@link StdVideoH265DecPicBufMgr} view of the struct pointed to by the {@code pDecPicBufMgr} field. */
-    @NativeType("StdVideoH265DecPicBufMgr const *")
-    public StdVideoH265DecPicBufMgr pDecPicBufMgr() { return npDecPicBufMgr(address()); }
+    public @NativeType("StdVideoH265DecPicBufMgr const *") StdVideoH265DecPicBufMgr pDecPicBufMgr() { return npDecPicBufMgr(address()); }
     /** @return a {@link StdVideoH265HrdParameters} view of the struct pointed to by the {@code pHrdParameters} field. */
-    @NativeType("StdVideoH265HrdParameters const *")
-    public StdVideoH265HrdParameters pHrdParameters() { return npHrdParameters(address()); }
+    public @NativeType("StdVideoH265HrdParameters const *") StdVideoH265HrdParameters pHrdParameters() { return npHrdParameters(address()); }
     /** @return a {@link StdVideoH265ProfileTierLevel} view of the struct pointed to by the {@code pProfileTierLevel} field. */
-    @NativeType("StdVideoH265ProfileTierLevel const *")
-    public StdVideoH265ProfileTierLevel pProfileTierLevel() { return npProfileTierLevel(address()); }
+    public @NativeType("StdVideoH265ProfileTierLevel const *") StdVideoH265ProfileTierLevel pProfileTierLevel() { return npProfileTierLevel(address()); }
 
     /** Copies the specified {@link StdVideoH265VpsFlags} to the {@code flags} field. */
     public StdVideoH265VideoParameterSet flags(StdVideoH265VpsFlags value) { nflags(address(), value); return this; }
@@ -182,7 +174,6 @@ public class StdVideoH265VideoParameterSet extends Struct<StdVideoH265VideoParam
         pDecPicBufMgr(pDecPicBufMgr);
         pHrdParameters(pHrdParameters);
         pProfileTierLevel(pProfileTierLevel);
-
         return this;
     }
 
@@ -212,7 +203,7 @@ public class StdVideoH265VideoParameterSet extends Struct<StdVideoH265VideoParam
 
     /** Returns a new {@code StdVideoH265VideoParameterSet} instance allocated with {@link BufferUtils}. */
     public static StdVideoH265VideoParameterSet create() {
-        ByteBuffer container = BufferUtils.createByteBuffer(SIZEOF);
+        var container = BufferUtils.createByteBuffer(SIZEOF);
         return new StdVideoH265VideoParameterSet(memAddress(container), container);
     }
 
@@ -250,7 +241,7 @@ public class StdVideoH265VideoParameterSet extends Struct<StdVideoH265VideoParam
      * @param capacity the buffer capacity
      */
     public static StdVideoH265VideoParameterSet.Buffer create(int capacity) {
-        ByteBuffer container = __create(capacity, SIZEOF);
+        var container = __create(capacity, SIZEOF);
         return new Buffer(memAddress(container), container, -1, 0, capacity, capacity);
     }
 
@@ -309,26 +300,26 @@ public class StdVideoH265VideoParameterSet extends Struct<StdVideoH265VideoParam
 
     // -----------------------------------
 
-    /** Unsafe version of {@link #flags}. */
+    /** Unsafe version of {@link #flags() flags}. */
     public static StdVideoH265VpsFlags nflags(long struct) { return StdVideoH265VpsFlags.create(struct + StdVideoH265VideoParameterSet.FLAGS); }
-    /** Unsafe version of {@link #vps_video_parameter_set_id}. */
+    /** Unsafe version of {@link #vps_video_parameter_set_id() vps_video_parameter_set_id}. */
     public static byte nvps_video_parameter_set_id(long struct) { return memGetByte(struct + StdVideoH265VideoParameterSet.VPS_VIDEO_PARAMETER_SET_ID); }
-    /** Unsafe version of {@link #vps_max_sub_layers_minus1}. */
+    /** Unsafe version of {@link #vps_max_sub_layers_minus1() vps_max_sub_layers_minus1}. */
     public static byte nvps_max_sub_layers_minus1(long struct) { return memGetByte(struct + StdVideoH265VideoParameterSet.VPS_MAX_SUB_LAYERS_MINUS1); }
     static byte nreserved1(long struct) { return memGetByte(struct + StdVideoH265VideoParameterSet.RESERVED1); }
     static byte nreserved2(long struct) { return memGetByte(struct + StdVideoH265VideoParameterSet.RESERVED2); }
-    /** Unsafe version of {@link #vps_num_units_in_tick}. */
+    /** Unsafe version of {@link #vps_num_units_in_tick() vps_num_units_in_tick}. */
     public static int nvps_num_units_in_tick(long struct) { return memGetInt(struct + StdVideoH265VideoParameterSet.VPS_NUM_UNITS_IN_TICK); }
-    /** Unsafe version of {@link #vps_time_scale}. */
+    /** Unsafe version of {@link #vps_time_scale() vps_time_scale}. */
     public static int nvps_time_scale(long struct) { return memGetInt(struct + StdVideoH265VideoParameterSet.VPS_TIME_SCALE); }
-    /** Unsafe version of {@link #vps_num_ticks_poc_diff_one_minus1}. */
+    /** Unsafe version of {@link #vps_num_ticks_poc_diff_one_minus1() vps_num_ticks_poc_diff_one_minus1}. */
     public static int nvps_num_ticks_poc_diff_one_minus1(long struct) { return memGetInt(struct + StdVideoH265VideoParameterSet.VPS_NUM_TICKS_POC_DIFF_ONE_MINUS1); }
     static int nreserved3(long struct) { return memGetInt(struct + StdVideoH265VideoParameterSet.RESERVED3); }
-    /** Unsafe version of {@link #pDecPicBufMgr}. */
+    /** Unsafe version of {@link #pDecPicBufMgr() pDecPicBufMgr}. */
     public static StdVideoH265DecPicBufMgr npDecPicBufMgr(long struct) { return StdVideoH265DecPicBufMgr.create(memGetAddress(struct + StdVideoH265VideoParameterSet.PDECPICBUFMGR)); }
-    /** Unsafe version of {@link #pHrdParameters}. */
+    /** Unsafe version of {@link #pHrdParameters() pHrdParameters}. */
     public static StdVideoH265HrdParameters npHrdParameters(long struct) { return StdVideoH265HrdParameters.create(memGetAddress(struct + StdVideoH265VideoParameterSet.PHRDPARAMETERS)); }
-    /** Unsafe version of {@link #pProfileTierLevel}. */
+    /** Unsafe version of {@link #pProfileTierLevel() pProfileTierLevel}. */
     public static StdVideoH265ProfileTierLevel npProfileTierLevel(long struct) { return StdVideoH265ProfileTierLevel.create(memGetAddress(struct + StdVideoH265VideoParameterSet.PPROFILETIERLEVEL)); }
 
     /** Unsafe version of {@link #flags(StdVideoH265VpsFlags) flags}. */
@@ -360,7 +351,7 @@ public class StdVideoH265VideoParameterSet extends Struct<StdVideoH265VideoParam
      */
     public static void validate(long struct) {
         check(memGetAddress(struct + StdVideoH265VideoParameterSet.PDECPICBUFMGR));
-        long pHrdParameters = memGetAddress(struct + StdVideoH265VideoParameterSet.PHRDPARAMETERS);
+        var pHrdParameters = memGetAddress(struct + StdVideoH265VideoParameterSet.PHRDPARAMETERS);
         check(pHrdParameters);
         StdVideoH265HrdParameters.validate(pHrdParameters);
         check(memGetAddress(struct + StdVideoH265VideoParameterSet.PPROFILETIERLEVEL));
@@ -412,29 +403,21 @@ public class StdVideoH265VideoParameterSet extends Struct<StdVideoH265VideoParam
         /** @return a {@link StdVideoH265VpsFlags} view of the {@code flags} field. */
         public StdVideoH265VpsFlags flags() { return StdVideoH265VideoParameterSet.nflags(address()); }
         /** @return the value of the {@code vps_video_parameter_set_id} field. */
-        @NativeType("uint8_t")
-        public byte vps_video_parameter_set_id() { return StdVideoH265VideoParameterSet.nvps_video_parameter_set_id(address()); }
+        public @NativeType("uint8_t") byte vps_video_parameter_set_id() { return StdVideoH265VideoParameterSet.nvps_video_parameter_set_id(address()); }
         /** @return the value of the {@code vps_max_sub_layers_minus1} field. */
-        @NativeType("uint8_t")
-        public byte vps_max_sub_layers_minus1() { return StdVideoH265VideoParameterSet.nvps_max_sub_layers_minus1(address()); }
+        public @NativeType("uint8_t") byte vps_max_sub_layers_minus1() { return StdVideoH265VideoParameterSet.nvps_max_sub_layers_minus1(address()); }
         /** @return the value of the {@code vps_num_units_in_tick} field. */
-        @NativeType("uint32_t")
-        public int vps_num_units_in_tick() { return StdVideoH265VideoParameterSet.nvps_num_units_in_tick(address()); }
+        public @NativeType("uint32_t") int vps_num_units_in_tick() { return StdVideoH265VideoParameterSet.nvps_num_units_in_tick(address()); }
         /** @return the value of the {@code vps_time_scale} field. */
-        @NativeType("uint32_t")
-        public int vps_time_scale() { return StdVideoH265VideoParameterSet.nvps_time_scale(address()); }
+        public @NativeType("uint32_t") int vps_time_scale() { return StdVideoH265VideoParameterSet.nvps_time_scale(address()); }
         /** @return the value of the {@code vps_num_ticks_poc_diff_one_minus1} field. */
-        @NativeType("uint32_t")
-        public int vps_num_ticks_poc_diff_one_minus1() { return StdVideoH265VideoParameterSet.nvps_num_ticks_poc_diff_one_minus1(address()); }
+        public @NativeType("uint32_t") int vps_num_ticks_poc_diff_one_minus1() { return StdVideoH265VideoParameterSet.nvps_num_ticks_poc_diff_one_minus1(address()); }
         /** @return a {@link StdVideoH265DecPicBufMgr} view of the struct pointed to by the {@code pDecPicBufMgr} field. */
-        @NativeType("StdVideoH265DecPicBufMgr const *")
-        public StdVideoH265DecPicBufMgr pDecPicBufMgr() { return StdVideoH265VideoParameterSet.npDecPicBufMgr(address()); }
+        public @NativeType("StdVideoH265DecPicBufMgr const *") StdVideoH265DecPicBufMgr pDecPicBufMgr() { return StdVideoH265VideoParameterSet.npDecPicBufMgr(address()); }
         /** @return a {@link StdVideoH265HrdParameters} view of the struct pointed to by the {@code pHrdParameters} field. */
-        @NativeType("StdVideoH265HrdParameters const *")
-        public StdVideoH265HrdParameters pHrdParameters() { return StdVideoH265VideoParameterSet.npHrdParameters(address()); }
+        public @NativeType("StdVideoH265HrdParameters const *") StdVideoH265HrdParameters pHrdParameters() { return StdVideoH265VideoParameterSet.npHrdParameters(address()); }
         /** @return a {@link StdVideoH265ProfileTierLevel} view of the struct pointed to by the {@code pProfileTierLevel} field. */
-        @NativeType("StdVideoH265ProfileTierLevel const *")
-        public StdVideoH265ProfileTierLevel pProfileTierLevel() { return StdVideoH265VideoParameterSet.npProfileTierLevel(address()); }
+        public @NativeType("StdVideoH265ProfileTierLevel const *") StdVideoH265ProfileTierLevel pProfileTierLevel() { return StdVideoH265VideoParameterSet.npProfileTierLevel(address()); }
 
         /** Copies the specified {@link StdVideoH265VpsFlags} to the {@code flags} field. */
         public StdVideoH265VideoParameterSet.Buffer flags(StdVideoH265VpsFlags value) { StdVideoH265VideoParameterSet.nflags(address(), value); return this; }

@@ -13,7 +13,6 @@ import org.lwjgl.*;
 import org.lwjgl.system.*;
 
 import static org.lwjgl.system.MemoryUtil.*;
-import static org.lwjgl.system.MemoryStack.*;
 
 /**
  * <pre>{@code
@@ -38,7 +37,7 @@ public class VkDrawMeshTasksIndirectCommandEXT extends Struct<VkDrawMeshTasksInd
         GROUPCOUNTZ;
 
     static {
-        Layout layout = __struct(
+        var layout = __struct(
             __member(4),
             __member(4),
             __member(4)
@@ -68,21 +67,19 @@ public class VkDrawMeshTasksIndirectCommandEXT extends Struct<VkDrawMeshTasksInd
      * <p>The created instance holds a strong reference to the container object.</p>
      */
     public VkDrawMeshTasksIndirectCommandEXT(ByteBuffer container) {
-        super(memAddress(container), __checkContainer(container, SIZEOF));
+        __checkContainer(container, SIZEOF);
+        super(memAddress(container), container);
     }
 
     @Override
     public int sizeof() { return SIZEOF; }
 
     /** @return the value of the {@code groupCountX} field. */
-    @NativeType("uint32_t")
-    public int groupCountX() { return ngroupCountX(address()); }
+    public @NativeType("uint32_t") int groupCountX() { return ngroupCountX(address()); }
     /** @return the value of the {@code groupCountY} field. */
-    @NativeType("uint32_t")
-    public int groupCountY() { return ngroupCountY(address()); }
+    public @NativeType("uint32_t") int groupCountY() { return ngroupCountY(address()); }
     /** @return the value of the {@code groupCountZ} field. */
-    @NativeType("uint32_t")
-    public int groupCountZ() { return ngroupCountZ(address()); }
+    public @NativeType("uint32_t") int groupCountZ() { return ngroupCountZ(address()); }
 
     /** Sets the specified value to the {@code groupCountX} field. */
     public VkDrawMeshTasksIndirectCommandEXT groupCountX(@NativeType("uint32_t") int value) { ngroupCountX(address(), value); return this; }
@@ -100,7 +97,6 @@ public class VkDrawMeshTasksIndirectCommandEXT extends Struct<VkDrawMeshTasksInd
         groupCountX(groupCountX);
         groupCountY(groupCountY);
         groupCountZ(groupCountZ);
-
         return this;
     }
 
@@ -130,7 +126,7 @@ public class VkDrawMeshTasksIndirectCommandEXT extends Struct<VkDrawMeshTasksInd
 
     /** Returns a new {@code VkDrawMeshTasksIndirectCommandEXT} instance allocated with {@link BufferUtils}. */
     public static VkDrawMeshTasksIndirectCommandEXT create() {
-        ByteBuffer container = BufferUtils.createByteBuffer(SIZEOF);
+        var container = BufferUtils.createByteBuffer(SIZEOF);
         return new VkDrawMeshTasksIndirectCommandEXT(memAddress(container), container);
     }
 
@@ -168,7 +164,7 @@ public class VkDrawMeshTasksIndirectCommandEXT extends Struct<VkDrawMeshTasksInd
      * @param capacity the buffer capacity
      */
     public static VkDrawMeshTasksIndirectCommandEXT.Buffer create(int capacity) {
-        ByteBuffer container = __create(capacity, SIZEOF);
+        var container = __create(capacity, SIZEOF);
         return new Buffer(memAddress(container), container, -1, 0, capacity, capacity);
     }
 
@@ -227,11 +223,11 @@ public class VkDrawMeshTasksIndirectCommandEXT extends Struct<VkDrawMeshTasksInd
 
     // -----------------------------------
 
-    /** Unsafe version of {@link #groupCountX}. */
+    /** Unsafe version of {@link #groupCountX() groupCountX}. */
     public static int ngroupCountX(long struct) { return memGetInt(struct + VkDrawMeshTasksIndirectCommandEXT.GROUPCOUNTX); }
-    /** Unsafe version of {@link #groupCountY}. */
+    /** Unsafe version of {@link #groupCountY() groupCountY}. */
     public static int ngroupCountY(long struct) { return memGetInt(struct + VkDrawMeshTasksIndirectCommandEXT.GROUPCOUNTY); }
-    /** Unsafe version of {@link #groupCountZ}. */
+    /** Unsafe version of {@link #groupCountZ() groupCountZ}. */
     public static int ngroupCountZ(long struct) { return memGetInt(struct + VkDrawMeshTasksIndirectCommandEXT.GROUPCOUNTZ); }
 
     /** Unsafe version of {@link #groupCountX(int) groupCountX}. */
@@ -285,14 +281,11 @@ public class VkDrawMeshTasksIndirectCommandEXT extends Struct<VkDrawMeshTasksInd
         }
 
         /** @return the value of the {@code groupCountX} field. */
-        @NativeType("uint32_t")
-        public int groupCountX() { return VkDrawMeshTasksIndirectCommandEXT.ngroupCountX(address()); }
+        public @NativeType("uint32_t") int groupCountX() { return VkDrawMeshTasksIndirectCommandEXT.ngroupCountX(address()); }
         /** @return the value of the {@code groupCountY} field. */
-        @NativeType("uint32_t")
-        public int groupCountY() { return VkDrawMeshTasksIndirectCommandEXT.ngroupCountY(address()); }
+        public @NativeType("uint32_t") int groupCountY() { return VkDrawMeshTasksIndirectCommandEXT.ngroupCountY(address()); }
         /** @return the value of the {@code groupCountZ} field. */
-        @NativeType("uint32_t")
-        public int groupCountZ() { return VkDrawMeshTasksIndirectCommandEXT.ngroupCountZ(address()); }
+        public @NativeType("uint32_t") int groupCountZ() { return VkDrawMeshTasksIndirectCommandEXT.ngroupCountZ(address()); }
 
         /** Sets the specified value to the {@code groupCountX} field. */
         public VkDrawMeshTasksIndirectCommandEXT.Buffer groupCountX(@NativeType("uint32_t") int value) { VkDrawMeshTasksIndirectCommandEXT.ngroupCountX(address(), value); return this; }

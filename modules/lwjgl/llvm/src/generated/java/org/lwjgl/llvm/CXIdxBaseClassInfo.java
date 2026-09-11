@@ -39,7 +39,7 @@ public class CXIdxBaseClassInfo extends Struct<CXIdxBaseClassInfo> {
         CXCursor.createSafe(NULL);
         CXIdxLoc.createSafe(NULL);
 
-        Layout layout = __struct(
+        var layout = __struct(
             __member(POINTER_SIZE),
             __member(CXCursor.SIZEOF, CXCursor.ALIGNOF),
             __member(CXIdxLoc.SIZEOF, CXIdxLoc.ALIGNOF)
@@ -69,15 +69,15 @@ public class CXIdxBaseClassInfo extends Struct<CXIdxBaseClassInfo> {
      * <p>The created instance holds a strong reference to the container object.</p>
      */
     public CXIdxBaseClassInfo(ByteBuffer container) {
-        super(memAddress(container), __checkContainer(container, SIZEOF));
+        __checkContainer(container, SIZEOF);
+        super(memAddress(container), container);
     }
 
     @Override
     public int sizeof() { return SIZEOF; }
 
     /** @return a {@link CXIdxEntityInfo} view of the struct pointed to by the {@code base} field. */
-    @NativeType("CXIdxEntityInfo const *")
-    public CXIdxEntityInfo base() { return nbase(address()); }
+    public @NativeType("CXIdxEntityInfo const *") CXIdxEntityInfo base() { return nbase(address()); }
     /** @return a {@link CXCursor} view of the {@code cursor} field. */
     public CXCursor cursor() { return ncursor(address()); }
     /** @return a {@link CXIdxLoc} view of the {@code loc} field. */
@@ -112,11 +112,11 @@ public class CXIdxBaseClassInfo extends Struct<CXIdxBaseClassInfo> {
 
     // -----------------------------------
 
-    /** Unsafe version of {@link #base}. */
+    /** Unsafe version of {@link #base() base}. */
     public static CXIdxEntityInfo nbase(long struct) { return CXIdxEntityInfo.create(memGetAddress(struct + CXIdxBaseClassInfo.BASE)); }
-    /** Unsafe version of {@link #cursor}. */
+    /** Unsafe version of {@link #cursor() cursor}. */
     public static CXCursor ncursor(long struct) { return CXCursor.create(struct + CXIdxBaseClassInfo.CURSOR); }
-    /** Unsafe version of {@link #loc}. */
+    /** Unsafe version of {@link #loc() loc}. */
     public static CXIdxLoc nloc(long struct) { return CXIdxLoc.create(struct + CXIdxBaseClassInfo.LOC); }
 
     // -----------------------------------
@@ -163,8 +163,7 @@ public class CXIdxBaseClassInfo extends Struct<CXIdxBaseClassInfo> {
         }
 
         /** @return a {@link CXIdxEntityInfo} view of the struct pointed to by the {@code base} field. */
-        @NativeType("CXIdxEntityInfo const *")
-        public CXIdxEntityInfo base() { return CXIdxBaseClassInfo.nbase(address()); }
+        public @NativeType("CXIdxEntityInfo const *") CXIdxEntityInfo base() { return CXIdxBaseClassInfo.nbase(address()); }
         /** @return a {@link CXCursor} view of the {@code cursor} field. */
         public CXCursor cursor() { return CXIdxBaseClassInfo.ncursor(address()); }
         /** @return a {@link CXIdxLoc} view of the {@code loc} field. */

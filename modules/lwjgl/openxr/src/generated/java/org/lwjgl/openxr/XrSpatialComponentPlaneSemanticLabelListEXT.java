@@ -14,7 +14,6 @@ import org.lwjgl.system.*;
 
 import static org.lwjgl.system.Checks.*;
 import static org.lwjgl.system.MemoryUtil.*;
-import static org.lwjgl.system.MemoryStack.*;
 
 /**
  * <pre>{@code
@@ -41,7 +40,7 @@ public class XrSpatialComponentPlaneSemanticLabelListEXT extends Struct<XrSpatia
         SEMANTICLABELS;
 
     static {
-        Layout layout = __struct(
+        var layout = __struct(
             __member(4),
             __member(POINTER_SIZE),
             __member(4),
@@ -73,24 +72,21 @@ public class XrSpatialComponentPlaneSemanticLabelListEXT extends Struct<XrSpatia
      * <p>The created instance holds a strong reference to the container object.</p>
      */
     public XrSpatialComponentPlaneSemanticLabelListEXT(ByteBuffer container) {
-        super(memAddress(container), __checkContainer(container, SIZEOF));
+        __checkContainer(container, SIZEOF);
+        super(memAddress(container), container);
     }
 
     @Override
     public int sizeof() { return SIZEOF; }
 
     /** @return the value of the {@code type} field. */
-    @NativeType("XrStructureType")
-    public int type() { return ntype(address()); }
+    public @NativeType("XrStructureType") int type() { return ntype(address()); }
     /** @return the value of the {@code next} field. */
-    @NativeType("void *")
-    public long next() { return nnext(address()); }
+    public @NativeType("void *") long next() { return nnext(address()); }
     /** @return the value of the {@code semanticLabelCount} field. */
-    @NativeType("uint32_t")
-    public int semanticLabelCount() { return nsemanticLabelCount(address()); }
+    public @NativeType("uint32_t") int semanticLabelCount() { return nsemanticLabelCount(address()); }
     /** @return a {@link IntBuffer} view of the data pointed to by the {@code semanticLabels} field. */
-    @NativeType("XrSpatialPlaneSemanticLabelEXT *")
-    public IntBuffer semanticLabels() { return nsemanticLabels(address()); }
+    public @NativeType("XrSpatialPlaneSemanticLabelEXT *") IntBuffer semanticLabels() { return nsemanticLabels(address()); }
 
     /** Sets the specified value to the {@code type} field. */
     public XrSpatialComponentPlaneSemanticLabelListEXT type(@NativeType("XrStructureType") int value) { ntype(address(), value); return this; }
@@ -110,7 +106,6 @@ public class XrSpatialComponentPlaneSemanticLabelListEXT extends Struct<XrSpatia
         type(type);
         next(next);
         semanticLabels(semanticLabels);
-
         return this;
     }
 
@@ -140,7 +135,7 @@ public class XrSpatialComponentPlaneSemanticLabelListEXT extends Struct<XrSpatia
 
     /** Returns a new {@code XrSpatialComponentPlaneSemanticLabelListEXT} instance allocated with {@link BufferUtils}. */
     public static XrSpatialComponentPlaneSemanticLabelListEXT create() {
-        ByteBuffer container = BufferUtils.createByteBuffer(SIZEOF);
+        var container = BufferUtils.createByteBuffer(SIZEOF);
         return new XrSpatialComponentPlaneSemanticLabelListEXT(memAddress(container), container);
     }
 
@@ -178,7 +173,7 @@ public class XrSpatialComponentPlaneSemanticLabelListEXT extends Struct<XrSpatia
      * @param capacity the buffer capacity
      */
     public static XrSpatialComponentPlaneSemanticLabelListEXT.Buffer create(int capacity) {
-        ByteBuffer container = __create(capacity, SIZEOF);
+        var container = __create(capacity, SIZEOF);
         return new Buffer(memAddress(container), container, -1, 0, capacity, capacity);
     }
 
@@ -237,11 +232,11 @@ public class XrSpatialComponentPlaneSemanticLabelListEXT extends Struct<XrSpatia
 
     // -----------------------------------
 
-    /** Unsafe version of {@link #type}. */
+    /** Unsafe version of {@link #type() type}. */
     public static int ntype(long struct) { return memGetInt(struct + XrSpatialComponentPlaneSemanticLabelListEXT.TYPE); }
-    /** Unsafe version of {@link #next}. */
+    /** Unsafe version of {@link #next() next}. */
     public static long nnext(long struct) { return memGetAddress(struct + XrSpatialComponentPlaneSemanticLabelListEXT.NEXT); }
-    /** Unsafe version of {@link #semanticLabelCount}. */
+    /** Unsafe version of {@link #semanticLabelCount() semanticLabelCount}. */
     public static int nsemanticLabelCount(long struct) { return memGetInt(struct + XrSpatialComponentPlaneSemanticLabelListEXT.SEMANTICLABELCOUNT); }
     /** Unsafe version of {@link #semanticLabels() semanticLabels}. */
     public static IntBuffer nsemanticLabels(long struct) { return memIntBuffer(memGetAddress(struct + XrSpatialComponentPlaneSemanticLabelListEXT.SEMANTICLABELS), nsemanticLabelCount(struct)); }
@@ -253,7 +248,10 @@ public class XrSpatialComponentPlaneSemanticLabelListEXT extends Struct<XrSpatia
     /** Sets the specified value to the {@code semanticLabelCount} field of the specified {@code struct}. */
     public static void nsemanticLabelCount(long struct, int value) { memPutInt(struct + XrSpatialComponentPlaneSemanticLabelListEXT.SEMANTICLABELCOUNT, value); }
     /** Unsafe version of {@link #semanticLabels(IntBuffer) semanticLabels}. */
-    public static void nsemanticLabels(long struct, IntBuffer value) { memPutAddress(struct + XrSpatialComponentPlaneSemanticLabelListEXT.SEMANTICLABELS, memAddress(value)); nsemanticLabelCount(struct, value.remaining()); }
+    public static void nsemanticLabels(long struct, IntBuffer value) {
+        memPutAddress(struct + XrSpatialComponentPlaneSemanticLabelListEXT.SEMANTICLABELS, memAddress(value));
+        nsemanticLabelCount(struct, value.remaining());
+    }
 
     /**
      * Validates pointer members that should not be {@code NULL}.
@@ -308,17 +306,13 @@ public class XrSpatialComponentPlaneSemanticLabelListEXT extends Struct<XrSpatia
         }
 
         /** @return the value of the {@code type} field. */
-        @NativeType("XrStructureType")
-        public int type() { return XrSpatialComponentPlaneSemanticLabelListEXT.ntype(address()); }
+        public @NativeType("XrStructureType") int type() { return XrSpatialComponentPlaneSemanticLabelListEXT.ntype(address()); }
         /** @return the value of the {@code next} field. */
-        @NativeType("void *")
-        public long next() { return XrSpatialComponentPlaneSemanticLabelListEXT.nnext(address()); }
+        public @NativeType("void *") long next() { return XrSpatialComponentPlaneSemanticLabelListEXT.nnext(address()); }
         /** @return the value of the {@code semanticLabelCount} field. */
-        @NativeType("uint32_t")
-        public int semanticLabelCount() { return XrSpatialComponentPlaneSemanticLabelListEXT.nsemanticLabelCount(address()); }
+        public @NativeType("uint32_t") int semanticLabelCount() { return XrSpatialComponentPlaneSemanticLabelListEXT.nsemanticLabelCount(address()); }
         /** @return a {@link IntBuffer} view of the data pointed to by the {@code semanticLabels} field. */
-        @NativeType("XrSpatialPlaneSemanticLabelEXT *")
-        public IntBuffer semanticLabels() { return XrSpatialComponentPlaneSemanticLabelListEXT.nsemanticLabels(address()); }
+        public @NativeType("XrSpatialPlaneSemanticLabelEXT *") IntBuffer semanticLabels() { return XrSpatialComponentPlaneSemanticLabelListEXT.nsemanticLabels(address()); }
 
         /** Sets the specified value to the {@code type} field. */
         public XrSpatialComponentPlaneSemanticLabelListEXT.Buffer type(@NativeType("XrStructureType") int value) { XrSpatialComponentPlaneSemanticLabelListEXT.ntype(address(), value); return this; }

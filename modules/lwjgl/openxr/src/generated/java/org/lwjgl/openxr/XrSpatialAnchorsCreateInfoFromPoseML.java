@@ -14,7 +14,6 @@ import org.lwjgl.system.*;
 
 import static org.lwjgl.system.Checks.*;
 import static org.lwjgl.system.MemoryUtil.*;
-import static org.lwjgl.system.MemoryStack.*;
 
 /**
  * <pre><code>
@@ -45,7 +44,7 @@ public class XrSpatialAnchorsCreateInfoFromPoseML extends Struct<XrSpatialAnchor
     static {
         XrPosef.createSafe(NULL);
 
-        Layout layout = __struct(
+        var layout = __struct(
             __member(4),
             __member(POINTER_SIZE),
             __member(POINTER_SIZE),
@@ -79,26 +78,23 @@ public class XrSpatialAnchorsCreateInfoFromPoseML extends Struct<XrSpatialAnchor
      * <p>The created instance holds a strong reference to the container object.</p>
      */
     public XrSpatialAnchorsCreateInfoFromPoseML(ByteBuffer container) {
-        super(memAddress(container), __checkContainer(container, SIZEOF));
+        __checkContainer(container, SIZEOF);
+        super(memAddress(container), container);
     }
 
     @Override
     public int sizeof() { return SIZEOF; }
 
     /** @return the value of the {@code type} field. */
-    @NativeType("XrStructureType")
-    public int type() { return ntype(address()); }
+    public @NativeType("XrStructureType") int type() { return ntype(address()); }
     /** @return the value of the {@code next} field. */
-    @NativeType("void const *")
-    public long next() { return nnext(address()); }
+    public @NativeType("void const *") long next() { return nnext(address()); }
     /** @return the value of the {@code baseSpace} field. */
-    @NativeType("XrSpace")
-    public long baseSpace() { return nbaseSpace(address()); }
+    public @NativeType("XrSpace") long baseSpace() { return nbaseSpace(address()); }
     /** @return a {@link XrPosef} view of the {@code poseInBaseSpace} field. */
     public XrPosef poseInBaseSpace() { return nposeInBaseSpace(address()); }
     /** @return the value of the {@code time} field. */
-    @NativeType("XrTime")
-    public long time() { return ntime(address()); }
+    public @NativeType("XrTime") long time() { return ntime(address()); }
 
     /** Sets the specified value to the {@code type} field. */
     public XrSpatialAnchorsCreateInfoFromPoseML type(@NativeType("XrStructureType") int value) { ntype(address(), value); return this; }
@@ -128,7 +124,6 @@ public class XrSpatialAnchorsCreateInfoFromPoseML extends Struct<XrSpatialAnchor
         baseSpace(baseSpace);
         poseInBaseSpace(poseInBaseSpace);
         time(time);
-
         return this;
     }
 
@@ -158,7 +153,7 @@ public class XrSpatialAnchorsCreateInfoFromPoseML extends Struct<XrSpatialAnchor
 
     /** Returns a new {@code XrSpatialAnchorsCreateInfoFromPoseML} instance allocated with {@link BufferUtils}. */
     public static XrSpatialAnchorsCreateInfoFromPoseML create() {
-        ByteBuffer container = BufferUtils.createByteBuffer(SIZEOF);
+        var container = BufferUtils.createByteBuffer(SIZEOF);
         return new XrSpatialAnchorsCreateInfoFromPoseML(memAddress(container), container);
     }
 
@@ -201,7 +196,7 @@ public class XrSpatialAnchorsCreateInfoFromPoseML extends Struct<XrSpatialAnchor
      * @param capacity the buffer capacity
      */
     public static XrSpatialAnchorsCreateInfoFromPoseML.Buffer create(int capacity) {
-        ByteBuffer container = __create(capacity, SIZEOF);
+        var container = __create(capacity, SIZEOF);
         return new Buffer(memAddress(container), container, -1, 0, capacity, capacity);
     }
 
@@ -265,15 +260,15 @@ public class XrSpatialAnchorsCreateInfoFromPoseML extends Struct<XrSpatialAnchor
 
     // -----------------------------------
 
-    /** Unsafe version of {@link #type}. */
+    /** Unsafe version of {@link #type() type}. */
     public static int ntype(long struct) { return memGetInt(struct + XrSpatialAnchorsCreateInfoFromPoseML.TYPE); }
-    /** Unsafe version of {@link #next}. */
+    /** Unsafe version of {@link #next() next}. */
     public static long nnext(long struct) { return memGetAddress(struct + XrSpatialAnchorsCreateInfoFromPoseML.NEXT); }
-    /** Unsafe version of {@link #baseSpace}. */
+    /** Unsafe version of {@link #baseSpace() baseSpace}. */
     public static long nbaseSpace(long struct) { return memGetAddress(struct + XrSpatialAnchorsCreateInfoFromPoseML.BASESPACE); }
-    /** Unsafe version of {@link #poseInBaseSpace}. */
+    /** Unsafe version of {@link #poseInBaseSpace() poseInBaseSpace}. */
     public static XrPosef nposeInBaseSpace(long struct) { return XrPosef.create(struct + XrSpatialAnchorsCreateInfoFromPoseML.POSEINBASESPACE); }
-    /** Unsafe version of {@link #time}. */
+    /** Unsafe version of {@link #time() time}. */
     public static long ntime(long struct) { return memGetLong(struct + XrSpatialAnchorsCreateInfoFromPoseML.TIME); }
 
     /** Unsafe version of {@link #type(int) type}. */
@@ -340,19 +335,15 @@ public class XrSpatialAnchorsCreateInfoFromPoseML extends Struct<XrSpatialAnchor
         }
 
         /** @return the value of the {@code type} field. */
-        @NativeType("XrStructureType")
-        public int type() { return XrSpatialAnchorsCreateInfoFromPoseML.ntype(address()); }
+        public @NativeType("XrStructureType") int type() { return XrSpatialAnchorsCreateInfoFromPoseML.ntype(address()); }
         /** @return the value of the {@code next} field. */
-        @NativeType("void const *")
-        public long next() { return XrSpatialAnchorsCreateInfoFromPoseML.nnext(address()); }
+        public @NativeType("void const *") long next() { return XrSpatialAnchorsCreateInfoFromPoseML.nnext(address()); }
         /** @return the value of the {@code baseSpace} field. */
-        @NativeType("XrSpace")
-        public long baseSpace() { return XrSpatialAnchorsCreateInfoFromPoseML.nbaseSpace(address()); }
+        public @NativeType("XrSpace") long baseSpace() { return XrSpatialAnchorsCreateInfoFromPoseML.nbaseSpace(address()); }
         /** @return a {@link XrPosef} view of the {@code poseInBaseSpace} field. */
         public XrPosef poseInBaseSpace() { return XrSpatialAnchorsCreateInfoFromPoseML.nposeInBaseSpace(address()); }
         /** @return the value of the {@code time} field. */
-        @NativeType("XrTime")
-        public long time() { return XrSpatialAnchorsCreateInfoFromPoseML.ntime(address()); }
+        public @NativeType("XrTime") long time() { return XrSpatialAnchorsCreateInfoFromPoseML.ntime(address()); }
 
         /** Sets the specified value to the {@code type} field. */
         public XrSpatialAnchorsCreateInfoFromPoseML.Buffer type(@NativeType("XrStructureType") int value) { XrSpatialAnchorsCreateInfoFromPoseML.ntype(address(), value); return this; }

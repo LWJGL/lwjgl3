@@ -13,7 +13,6 @@ import org.lwjgl.*;
 import org.lwjgl.system.*;
 
 import static org.lwjgl.system.MemoryUtil.*;
-import static org.lwjgl.system.MemoryStack.*;
 
 /**
  * <pre>{@code
@@ -50,7 +49,7 @@ public class SDL_DisplayMode extends Struct<SDL_DisplayMode> implements NativeRe
         INTERNAL;
 
     static {
-        Layout layout = __struct(
+        var layout = __struct(
             __member(4),
             __member(4),
             __member(4),
@@ -92,18 +91,17 @@ public class SDL_DisplayMode extends Struct<SDL_DisplayMode> implements NativeRe
      * <p>The created instance holds a strong reference to the container object.</p>
      */
     public SDL_DisplayMode(ByteBuffer container) {
-        super(memAddress(container), __checkContainer(container, SIZEOF));
+        __checkContainer(container, SIZEOF);
+        super(memAddress(container), container);
     }
 
     @Override
     public int sizeof() { return SIZEOF; }
 
     /** @return the value of the {@code displayID} field. */
-    @NativeType("SDL_DisplayID")
-    public int displayID() { return ndisplayID(address()); }
+    public @NativeType("SDL_DisplayID") int displayID() { return ndisplayID(address()); }
     /** @return the value of the {@code format} field. */
-    @NativeType("SDL_PixelFormat")
-    public int format() { return nformat(address()); }
+    public @NativeType("SDL_PixelFormat") int format() { return nformat(address()); }
     /** @return the value of the {@code w} field. */
     public int w() { return nw(address()); }
     /** @return the value of the {@code h} field. */
@@ -153,7 +151,6 @@ public class SDL_DisplayMode extends Struct<SDL_DisplayMode> implements NativeRe
         refresh_rate(refresh_rate);
         refresh_rate_numerator(refresh_rate_numerator);
         refresh_rate_denominator(refresh_rate_denominator);
-
         return this;
     }
 
@@ -183,7 +180,7 @@ public class SDL_DisplayMode extends Struct<SDL_DisplayMode> implements NativeRe
 
     /** Returns a new {@code SDL_DisplayMode} instance allocated with {@link BufferUtils}. */
     public static SDL_DisplayMode create() {
-        ByteBuffer container = BufferUtils.createByteBuffer(SIZEOF);
+        var container = BufferUtils.createByteBuffer(SIZEOF);
         return new SDL_DisplayMode(memAddress(container), container);
     }
 
@@ -221,7 +218,7 @@ public class SDL_DisplayMode extends Struct<SDL_DisplayMode> implements NativeRe
      * @param capacity the buffer capacity
      */
     public static SDL_DisplayMode.Buffer create(int capacity) {
-        ByteBuffer container = __create(capacity, SIZEOF);
+        var container = __create(capacity, SIZEOF);
         return new Buffer(memAddress(container), container, -1, 0, capacity, capacity);
     }
 
@@ -280,21 +277,21 @@ public class SDL_DisplayMode extends Struct<SDL_DisplayMode> implements NativeRe
 
     // -----------------------------------
 
-    /** Unsafe version of {@link #displayID}. */
+    /** Unsafe version of {@link #displayID() displayID}. */
     public static int ndisplayID(long struct) { return memGetInt(struct + SDL_DisplayMode.DISPLAYID); }
-    /** Unsafe version of {@link #format}. */
+    /** Unsafe version of {@link #format() format}. */
     public static int nformat(long struct) { return memGetInt(struct + SDL_DisplayMode.FORMAT); }
-    /** Unsafe version of {@link #w}. */
+    /** Unsafe version of {@link #w() w}. */
     public static int nw(long struct) { return memGetInt(struct + SDL_DisplayMode.W); }
-    /** Unsafe version of {@link #h}. */
+    /** Unsafe version of {@link #h() h}. */
     public static int nh(long struct) { return memGetInt(struct + SDL_DisplayMode.H); }
-    /** Unsafe version of {@link #pixel_density}. */
+    /** Unsafe version of {@link #pixel_density() pixel_density}. */
     public static float npixel_density(long struct) { return memGetFloat(struct + SDL_DisplayMode.PIXEL_DENSITY); }
-    /** Unsafe version of {@link #refresh_rate}. */
+    /** Unsafe version of {@link #refresh_rate() refresh_rate}. */
     public static float nrefresh_rate(long struct) { return memGetFloat(struct + SDL_DisplayMode.REFRESH_RATE); }
-    /** Unsafe version of {@link #refresh_rate_numerator}. */
+    /** Unsafe version of {@link #refresh_rate_numerator() refresh_rate_numerator}. */
     public static int nrefresh_rate_numerator(long struct) { return memGetInt(struct + SDL_DisplayMode.REFRESH_RATE_NUMERATOR); }
-    /** Unsafe version of {@link #refresh_rate_denominator}. */
+    /** Unsafe version of {@link #refresh_rate_denominator() refresh_rate_denominator}. */
     public static int nrefresh_rate_denominator(long struct) { return memGetInt(struct + SDL_DisplayMode.REFRESH_RATE_DENOMINATOR); }
     static long ninternal(long struct) { return memGetAddress(struct + SDL_DisplayMode.INTERNAL); }
 
@@ -360,11 +357,9 @@ public class SDL_DisplayMode extends Struct<SDL_DisplayMode> implements NativeRe
         }
 
         /** @return the value of the {@code displayID} field. */
-        @NativeType("SDL_DisplayID")
-        public int displayID() { return SDL_DisplayMode.ndisplayID(address()); }
+        public @NativeType("SDL_DisplayID") int displayID() { return SDL_DisplayMode.ndisplayID(address()); }
         /** @return the value of the {@code format} field. */
-        @NativeType("SDL_PixelFormat")
-        public int format() { return SDL_DisplayMode.nformat(address()); }
+        public @NativeType("SDL_PixelFormat") int format() { return SDL_DisplayMode.nformat(address()); }
         /** @return the value of the {@code w} field. */
         public int w() { return SDL_DisplayMode.nw(address()); }
         /** @return the value of the {@code h} field. */

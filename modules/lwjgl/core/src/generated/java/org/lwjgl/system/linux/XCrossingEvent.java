@@ -14,7 +14,6 @@ import org.lwjgl.system.*;
 
 import static org.lwjgl.system.Checks.*;
 import static org.lwjgl.system.MemoryUtil.*;
-import static org.lwjgl.system.MemoryStack.*;
 
 /**
  * <pre>{@code
@@ -67,7 +66,7 @@ public class XCrossingEvent extends Struct<XCrossingEvent> implements NativeReso
         STATE;
 
     static {
-        Layout layout = __struct(
+        var layout = __struct(
             __member(4),
             __member(CLONG_SIZE),
             __member(4),
@@ -125,7 +124,8 @@ public class XCrossingEvent extends Struct<XCrossingEvent> implements NativeReso
      * <p>The created instance holds a strong reference to the container object.</p>
      */
     public XCrossingEvent(ByteBuffer container) {
-        super(memAddress(container), __checkContainer(container, SIZEOF));
+        __checkContainer(container, SIZEOF);
+        super(memAddress(container), container);
     }
 
     @Override
@@ -134,26 +134,19 @@ public class XCrossingEvent extends Struct<XCrossingEvent> implements NativeReso
     /** @return the value of the {@code type} field. */
     public int type() { return ntype(address()); }
     /** @return the value of the {@code serial} field. */
-    @NativeType("unsigned long")
-    public long serial() { return nserial(address()); }
+    public @NativeType("unsigned long") long serial() { return nserial(address()); }
     /** @return the value of the {@code send_event} field. */
-    @NativeType("Bool")
-    public boolean send_event() { return nsend_event(address()) != 0; }
+    public @NativeType("Bool") boolean send_event() { return nsend_event(address()) != 0; }
     /** @return the value of the {@code display} field. */
-    @NativeType("Display *")
-    public long display() { return ndisplay(address()); }
+    public @NativeType("Display *") long display() { return ndisplay(address()); }
     /** @return the value of the {@code window} field. */
-    @NativeType("Window")
-    public long window() { return nwindow(address()); }
+    public @NativeType("Window") long window() { return nwindow(address()); }
     /** @return the value of the {@code root} field. */
-    @NativeType("Window")
-    public long root() { return nroot(address()); }
+    public @NativeType("Window") long root() { return nroot(address()); }
     /** @return the value of the {@code subwindow} field. */
-    @NativeType("Window")
-    public long subwindow() { return nsubwindow(address()); }
+    public @NativeType("Window") long subwindow() { return nsubwindow(address()); }
     /** @return the value of the {@code time} field. */
-    @NativeType("Time")
-    public long time() { return ntime(address()); }
+    public @NativeType("Time") long time() { return ntime(address()); }
     /** @return the value of the {@code x} field. */
     public int x() { return nx(address()); }
     /** @return the value of the {@code y} field. */
@@ -171,8 +164,7 @@ public class XCrossingEvent extends Struct<XCrossingEvent> implements NativeReso
     /** @return the value of the {@code focus} field. */
     public int focus() { return nfocus(address()); }
     /** @return the value of the {@code state} field. */
-    @NativeType("unsigned int")
-    public int state() { return nstate(address()); }
+    public @NativeType("unsigned int") int state() { return nstate(address()); }
 
     /** Sets the specified value to the {@code type} field. */
     public XCrossingEvent type(int value) { ntype(address(), value); return this; }
@@ -246,7 +238,6 @@ public class XCrossingEvent extends Struct<XCrossingEvent> implements NativeReso
         same_screen(same_screen);
         focus(focus);
         state(state);
-
         return this;
     }
 
@@ -276,7 +267,7 @@ public class XCrossingEvent extends Struct<XCrossingEvent> implements NativeReso
 
     /** Returns a new {@code XCrossingEvent} instance allocated with {@link BufferUtils}. */
     public static XCrossingEvent create() {
-        ByteBuffer container = BufferUtils.createByteBuffer(SIZEOF);
+        var container = BufferUtils.createByteBuffer(SIZEOF);
         return new XCrossingEvent(memAddress(container), container);
     }
 
@@ -314,7 +305,7 @@ public class XCrossingEvent extends Struct<XCrossingEvent> implements NativeReso
      * @param capacity the buffer capacity
      */
     public static XCrossingEvent.Buffer create(int capacity) {
-        ByteBuffer container = __create(capacity, SIZEOF);
+        var container = __create(capacity, SIZEOF);
         return new Buffer(memAddress(container), container, -1, 0, capacity, capacity);
     }
 
@@ -373,39 +364,39 @@ public class XCrossingEvent extends Struct<XCrossingEvent> implements NativeReso
 
     // -----------------------------------
 
-    /** Unsafe version of {@link #type}. */
+    /** Unsafe version of {@link #type() type}. */
     public static int ntype(long struct) { return memGetInt(struct + XCrossingEvent.TYPE); }
-    /** Unsafe version of {@link #serial}. */
-    public static long nserial(long struct) { return memGetCLong(struct + XCrossingEvent.SERIAL); }
-    /** Unsafe version of {@link #send_event}. */
+    /** Unsafe version of {@link #serial() serial}. */
+    public static long nserial(long struct) { return memGetCULong(struct + XCrossingEvent.SERIAL); }
+    /** Unsafe version of {@link #send_event() send_event}. */
     public static int nsend_event(long struct) { return memGetInt(struct + XCrossingEvent.SEND_EVENT); }
-    /** Unsafe version of {@link #display}. */
+    /** Unsafe version of {@link #display() display}. */
     public static long ndisplay(long struct) { return memGetAddress(struct + XCrossingEvent.DISPLAY); }
-    /** Unsafe version of {@link #window}. */
-    public static long nwindow(long struct) { return memGetCLong(struct + XCrossingEvent.WINDOW); }
-    /** Unsafe version of {@link #root}. */
-    public static long nroot(long struct) { return memGetCLong(struct + XCrossingEvent.ROOT); }
-    /** Unsafe version of {@link #subwindow}. */
-    public static long nsubwindow(long struct) { return memGetCLong(struct + XCrossingEvent.SUBWINDOW); }
-    /** Unsafe version of {@link #time}. */
-    public static long ntime(long struct) { return memGetCLong(struct + XCrossingEvent.TIME); }
-    /** Unsafe version of {@link #x}. */
+    /** Unsafe version of {@link #window() window}. */
+    public static long nwindow(long struct) { return memGetCULong(struct + XCrossingEvent.WINDOW); }
+    /** Unsafe version of {@link #root() root}. */
+    public static long nroot(long struct) { return memGetCULong(struct + XCrossingEvent.ROOT); }
+    /** Unsafe version of {@link #subwindow() subwindow}. */
+    public static long nsubwindow(long struct) { return memGetCULong(struct + XCrossingEvent.SUBWINDOW); }
+    /** Unsafe version of {@link #time() time}. */
+    public static long ntime(long struct) { return memGetCULong(struct + XCrossingEvent.TIME); }
+    /** Unsafe version of {@link #x() x}. */
     public static int nx(long struct) { return memGetInt(struct + XCrossingEvent.X); }
-    /** Unsafe version of {@link #y}. */
+    /** Unsafe version of {@link #y() y}. */
     public static int ny(long struct) { return memGetInt(struct + XCrossingEvent.Y); }
-    /** Unsafe version of {@link #x_root}. */
+    /** Unsafe version of {@link #x_root() x_root}. */
     public static int nx_root(long struct) { return memGetInt(struct + XCrossingEvent.X_ROOT); }
-    /** Unsafe version of {@link #y_root}. */
+    /** Unsafe version of {@link #y_root() y_root}. */
     public static int ny_root(long struct) { return memGetInt(struct + XCrossingEvent.Y_ROOT); }
-    /** Unsafe version of {@link #mode}. */
+    /** Unsafe version of {@link #mode() mode}. */
     public static int nmode(long struct) { return memGetInt(struct + XCrossingEvent.MODE); }
-    /** Unsafe version of {@link #detail}. */
+    /** Unsafe version of {@link #detail() detail}. */
     public static int ndetail(long struct) { return memGetInt(struct + XCrossingEvent.DETAIL); }
-    /** Unsafe version of {@link #same_screen}. */
+    /** Unsafe version of {@link #same_screen() same_screen}. */
     public static int nsame_screen(long struct) { return memGetInt(struct + XCrossingEvent.SAME_SCREEN); }
-    /** Unsafe version of {@link #focus}. */
+    /** Unsafe version of {@link #focus() focus}. */
     public static int nfocus(long struct) { return memGetInt(struct + XCrossingEvent.FOCUS); }
-    /** Unsafe version of {@link #state}. */
+    /** Unsafe version of {@link #state() state}. */
     public static int nstate(long struct) { return memGetInt(struct + XCrossingEvent.STATE); }
 
     /** Unsafe version of {@link #type(int) type}. */
@@ -498,26 +489,19 @@ public class XCrossingEvent extends Struct<XCrossingEvent> implements NativeReso
         /** @return the value of the {@code type} field. */
         public int type() { return XCrossingEvent.ntype(address()); }
         /** @return the value of the {@code serial} field. */
-        @NativeType("unsigned long")
-        public long serial() { return XCrossingEvent.nserial(address()); }
+        public @NativeType("unsigned long") long serial() { return XCrossingEvent.nserial(address()); }
         /** @return the value of the {@code send_event} field. */
-        @NativeType("Bool")
-        public boolean send_event() { return XCrossingEvent.nsend_event(address()) != 0; }
+        public @NativeType("Bool") boolean send_event() { return XCrossingEvent.nsend_event(address()) != 0; }
         /** @return the value of the {@code display} field. */
-        @NativeType("Display *")
-        public long display() { return XCrossingEvent.ndisplay(address()); }
+        public @NativeType("Display *") long display() { return XCrossingEvent.ndisplay(address()); }
         /** @return the value of the {@code window} field. */
-        @NativeType("Window")
-        public long window() { return XCrossingEvent.nwindow(address()); }
+        public @NativeType("Window") long window() { return XCrossingEvent.nwindow(address()); }
         /** @return the value of the {@code root} field. */
-        @NativeType("Window")
-        public long root() { return XCrossingEvent.nroot(address()); }
+        public @NativeType("Window") long root() { return XCrossingEvent.nroot(address()); }
         /** @return the value of the {@code subwindow} field. */
-        @NativeType("Window")
-        public long subwindow() { return XCrossingEvent.nsubwindow(address()); }
+        public @NativeType("Window") long subwindow() { return XCrossingEvent.nsubwindow(address()); }
         /** @return the value of the {@code time} field. */
-        @NativeType("Time")
-        public long time() { return XCrossingEvent.ntime(address()); }
+        public @NativeType("Time") long time() { return XCrossingEvent.ntime(address()); }
         /** @return the value of the {@code x} field. */
         public int x() { return XCrossingEvent.nx(address()); }
         /** @return the value of the {@code y} field. */
@@ -535,8 +519,7 @@ public class XCrossingEvent extends Struct<XCrossingEvent> implements NativeReso
         /** @return the value of the {@code focus} field. */
         public int focus() { return XCrossingEvent.nfocus(address()); }
         /** @return the value of the {@code state} field. */
-        @NativeType("unsigned int")
-        public int state() { return XCrossingEvent.nstate(address()); }
+        public @NativeType("unsigned int") int state() { return XCrossingEvent.nstate(address()); }
 
         /** Sets the specified value to the {@code type} field. */
         public XCrossingEvent.Buffer type(int value) { XCrossingEvent.ntype(address(), value); return this; }

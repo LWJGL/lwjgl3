@@ -13,7 +13,6 @@ import org.lwjgl.*;
 import org.lwjgl.system.*;
 
 import static org.lwjgl.system.MemoryUtil.*;
-import static org.lwjgl.system.MemoryStack.*;
 
 /**
  * <pre>{@code
@@ -40,7 +39,7 @@ public class FSBANK_PROGRESSITEM extends Struct<FSBANK_PROGRESSITEM> implements 
         STATEDATA;
 
     static {
-        Layout layout = __struct(
+        var layout = __struct(
             __member(4),
             __member(4),
             __member(4),
@@ -72,7 +71,8 @@ public class FSBANK_PROGRESSITEM extends Struct<FSBANK_PROGRESSITEM> implements 
      * <p>The created instance holds a strong reference to the container object.</p>
      */
     public FSBANK_PROGRESSITEM(ByteBuffer container) {
-        super(memAddress(container), __checkContainer(container, SIZEOF));
+        __checkContainer(container, SIZEOF);
+        super(memAddress(container), container);
     }
 
     @Override
@@ -83,11 +83,9 @@ public class FSBANK_PROGRESSITEM extends Struct<FSBANK_PROGRESSITEM> implements 
     /** @return the value of the {@code threadIndex} field. */
     public int threadIndex() { return nthreadIndex(address()); }
     /** @return the value of the {@code state} field. */
-    @NativeType("FSBANK_STATE")
-    public int state() { return nstate(address()); }
+    public @NativeType("FSBANK_STATE") int state() { return nstate(address()); }
     /** @return the value of the {@code stateData} field. */
-    @NativeType("void const *")
-    public long stateData() { return nstateData(address()); }
+    public @NativeType("void const *") long stateData() { return nstateData(address()); }
 
     /** Sets the specified value to the {@code subSoundIndex} field. */
     public FSBANK_PROGRESSITEM subSoundIndex(int value) { nsubSoundIndex(address(), value); return this; }
@@ -109,7 +107,6 @@ public class FSBANK_PROGRESSITEM extends Struct<FSBANK_PROGRESSITEM> implements 
         threadIndex(threadIndex);
         state(state);
         stateData(stateData);
-
         return this;
     }
 
@@ -139,7 +136,7 @@ public class FSBANK_PROGRESSITEM extends Struct<FSBANK_PROGRESSITEM> implements 
 
     /** Returns a new {@code FSBANK_PROGRESSITEM} instance allocated with {@link BufferUtils}. */
     public static FSBANK_PROGRESSITEM create() {
-        ByteBuffer container = BufferUtils.createByteBuffer(SIZEOF);
+        var container = BufferUtils.createByteBuffer(SIZEOF);
         return new FSBANK_PROGRESSITEM(memAddress(container), container);
     }
 
@@ -177,7 +174,7 @@ public class FSBANK_PROGRESSITEM extends Struct<FSBANK_PROGRESSITEM> implements 
      * @param capacity the buffer capacity
      */
     public static FSBANK_PROGRESSITEM.Buffer create(int capacity) {
-        ByteBuffer container = __create(capacity, SIZEOF);
+        var container = __create(capacity, SIZEOF);
         return new Buffer(memAddress(container), container, -1, 0, capacity, capacity);
     }
 
@@ -236,13 +233,13 @@ public class FSBANK_PROGRESSITEM extends Struct<FSBANK_PROGRESSITEM> implements 
 
     // -----------------------------------
 
-    /** Unsafe version of {@link #subSoundIndex}. */
+    /** Unsafe version of {@link #subSoundIndex() subSoundIndex}. */
     public static int nsubSoundIndex(long struct) { return memGetInt(struct + FSBANK_PROGRESSITEM.SUBSOUNDINDEX); }
-    /** Unsafe version of {@link #threadIndex}. */
+    /** Unsafe version of {@link #threadIndex() threadIndex}. */
     public static int nthreadIndex(long struct) { return memGetInt(struct + FSBANK_PROGRESSITEM.THREADINDEX); }
-    /** Unsafe version of {@link #state}. */
+    /** Unsafe version of {@link #state() state}. */
     public static int nstate(long struct) { return memGetInt(struct + FSBANK_PROGRESSITEM.STATE); }
-    /** Unsafe version of {@link #stateData}. */
+    /** Unsafe version of {@link #stateData() stateData}. */
     public static long nstateData(long struct) { return memGetAddress(struct + FSBANK_PROGRESSITEM.STATEDATA); }
 
     /** Unsafe version of {@link #subSoundIndex(int) subSoundIndex}. */
@@ -302,11 +299,9 @@ public class FSBANK_PROGRESSITEM extends Struct<FSBANK_PROGRESSITEM> implements 
         /** @return the value of the {@code threadIndex} field. */
         public int threadIndex() { return FSBANK_PROGRESSITEM.nthreadIndex(address()); }
         /** @return the value of the {@code state} field. */
-        @NativeType("FSBANK_STATE")
-        public int state() { return FSBANK_PROGRESSITEM.nstate(address()); }
+        public @NativeType("FSBANK_STATE") int state() { return FSBANK_PROGRESSITEM.nstate(address()); }
         /** @return the value of the {@code stateData} field. */
-        @NativeType("void const *")
-        public long stateData() { return FSBANK_PROGRESSITEM.nstateData(address()); }
+        public @NativeType("void const *") long stateData() { return FSBANK_PROGRESSITEM.nstateData(address()); }
 
         /** Sets the specified value to the {@code subSoundIndex} field. */
         public FSBANK_PROGRESSITEM.Buffer subSoundIndex(int value) { FSBANK_PROGRESSITEM.nsubSoundIndex(address(), value); return this; }

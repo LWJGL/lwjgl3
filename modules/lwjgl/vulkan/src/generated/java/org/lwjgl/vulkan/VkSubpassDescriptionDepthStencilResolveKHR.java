@@ -13,7 +13,6 @@ import org.lwjgl.*;
 import org.lwjgl.system.*;
 
 import static org.lwjgl.system.MemoryUtil.*;
-import static org.lwjgl.system.MemoryStack.*;
 
 /**
  * <pre><code>
@@ -79,7 +78,6 @@ public class VkSubpassDescriptionDepthStencilResolveKHR extends VkSubpassDescrip
         depthResolveMode(depthResolveMode);
         stencilResolveMode(stencilResolveMode);
         pDepthStencilResolveAttachment(pDepthStencilResolveAttachment);
-
         return this;
     }
 
@@ -109,7 +107,7 @@ public class VkSubpassDescriptionDepthStencilResolveKHR extends VkSubpassDescrip
 
     /** Returns a new {@code VkSubpassDescriptionDepthStencilResolveKHR} instance allocated with {@link BufferUtils}. */
     public static VkSubpassDescriptionDepthStencilResolveKHR create() {
-        ByteBuffer container = BufferUtils.createByteBuffer(SIZEOF);
+        var container = BufferUtils.createByteBuffer(SIZEOF);
         return new VkSubpassDescriptionDepthStencilResolveKHR(memAddress(container), container);
     }
 
@@ -147,7 +145,7 @@ public class VkSubpassDescriptionDepthStencilResolveKHR extends VkSubpassDescrip
      * @param capacity the buffer capacity
      */
     public static VkSubpassDescriptionDepthStencilResolveKHR.Buffer create(int capacity) {
-        ByteBuffer container = __create(capacity, SIZEOF);
+        var container = __create(capacity, SIZEOF);
         return new Buffer(memAddress(container), container, -1, 0, capacity, capacity);
     }
 

@@ -6,12 +6,12 @@
 #include "common_tools.h"
 #include "opengl.h"
 
-typedef void (APIENTRY *glStringMarkerGREMEDYPROC) (jint, uintptr_t);
+typedef void (*glStringMarkerGREMEDYPROC) (jint, uintptr_t);
 
 EXTERN_C_ENTER
 
 JNIEXPORT void JNICALL Java_org_lwjgl_opengl_GREMEDYStringMarker_nglStringMarkerGREMEDY(JNIEnv *__env, jclass clazz, jint len, jlong stringAddress) {
-    glStringMarkerGREMEDYPROC glStringMarkerGREMEDY = (glStringMarkerGREMEDYPROC)tlsGetFunction(1931);
+    glStringMarkerGREMEDYPROC glStringMarkerGREMEDY = (glStringMarkerGREMEDYPROC)tlsGetFunction(1935);
     uintptr_t string = (uintptr_t)stringAddress;
     UNUSED_PARAM(clazz)
     glStringMarkerGREMEDY(len, string);

@@ -14,7 +14,6 @@ import org.lwjgl.system.*;
 
 import static org.lwjgl.system.Checks.*;
 import static org.lwjgl.system.MemoryUtil.*;
-import static org.lwjgl.system.MemoryStack.*;
 
 /**
  * <pre>{@code
@@ -47,7 +46,7 @@ public class XResizeRequestEvent extends Struct<XResizeRequestEvent> implements 
         HEIGHT;
 
     static {
-        Layout layout = __struct(
+        var layout = __struct(
             __member(4),
             __member(CLONG_SIZE),
             __member(4),
@@ -85,7 +84,8 @@ public class XResizeRequestEvent extends Struct<XResizeRequestEvent> implements 
      * <p>The created instance holds a strong reference to the container object.</p>
      */
     public XResizeRequestEvent(ByteBuffer container) {
-        super(memAddress(container), __checkContainer(container, SIZEOF));
+        __checkContainer(container, SIZEOF);
+        super(memAddress(container), container);
     }
 
     @Override
@@ -94,17 +94,13 @@ public class XResizeRequestEvent extends Struct<XResizeRequestEvent> implements 
     /** @return the value of the {@code type} field. */
     public int type() { return ntype(address()); }
     /** @return the value of the {@code serial} field. */
-    @NativeType("unsigned long")
-    public long serial() { return nserial(address()); }
+    public @NativeType("unsigned long") long serial() { return nserial(address()); }
     /** @return the value of the {@code send_event} field. */
-    @NativeType("Bool")
-    public boolean send_event() { return nsend_event(address()) != 0; }
+    public @NativeType("Bool") boolean send_event() { return nsend_event(address()) != 0; }
     /** @return the value of the {@code display} field. */
-    @NativeType("Display *")
-    public long display() { return ndisplay(address()); }
+    public @NativeType("Display *") long display() { return ndisplay(address()); }
     /** @return the value of the {@code window} field. */
-    @NativeType("Window")
-    public long window() { return nwindow(address()); }
+    public @NativeType("Window") long window() { return nwindow(address()); }
     /** @return the value of the {@code width} field. */
     public int width() { return nwidth(address()); }
     /** @return the value of the {@code height} field. */
@@ -142,7 +138,6 @@ public class XResizeRequestEvent extends Struct<XResizeRequestEvent> implements 
         window(window);
         width(width);
         height(height);
-
         return this;
     }
 
@@ -172,7 +167,7 @@ public class XResizeRequestEvent extends Struct<XResizeRequestEvent> implements 
 
     /** Returns a new {@code XResizeRequestEvent} instance allocated with {@link BufferUtils}. */
     public static XResizeRequestEvent create() {
-        ByteBuffer container = BufferUtils.createByteBuffer(SIZEOF);
+        var container = BufferUtils.createByteBuffer(SIZEOF);
         return new XResizeRequestEvent(memAddress(container), container);
     }
 
@@ -210,7 +205,7 @@ public class XResizeRequestEvent extends Struct<XResizeRequestEvent> implements 
      * @param capacity the buffer capacity
      */
     public static XResizeRequestEvent.Buffer create(int capacity) {
-        ByteBuffer container = __create(capacity, SIZEOF);
+        var container = __create(capacity, SIZEOF);
         return new Buffer(memAddress(container), container, -1, 0, capacity, capacity);
     }
 
@@ -269,19 +264,19 @@ public class XResizeRequestEvent extends Struct<XResizeRequestEvent> implements 
 
     // -----------------------------------
 
-    /** Unsafe version of {@link #type}. */
+    /** Unsafe version of {@link #type() type}. */
     public static int ntype(long struct) { return memGetInt(struct + XResizeRequestEvent.TYPE); }
-    /** Unsafe version of {@link #serial}. */
-    public static long nserial(long struct) { return memGetCLong(struct + XResizeRequestEvent.SERIAL); }
-    /** Unsafe version of {@link #send_event}. */
+    /** Unsafe version of {@link #serial() serial}. */
+    public static long nserial(long struct) { return memGetCULong(struct + XResizeRequestEvent.SERIAL); }
+    /** Unsafe version of {@link #send_event() send_event}. */
     public static int nsend_event(long struct) { return memGetInt(struct + XResizeRequestEvent.SEND_EVENT); }
-    /** Unsafe version of {@link #display}. */
+    /** Unsafe version of {@link #display() display}. */
     public static long ndisplay(long struct) { return memGetAddress(struct + XResizeRequestEvent.DISPLAY); }
-    /** Unsafe version of {@link #window}. */
-    public static long nwindow(long struct) { return memGetCLong(struct + XResizeRequestEvent.WINDOW); }
-    /** Unsafe version of {@link #width}. */
+    /** Unsafe version of {@link #window() window}. */
+    public static long nwindow(long struct) { return memGetCULong(struct + XResizeRequestEvent.WINDOW); }
+    /** Unsafe version of {@link #width() width}. */
     public static int nwidth(long struct) { return memGetInt(struct + XResizeRequestEvent.WIDTH); }
-    /** Unsafe version of {@link #height}. */
+    /** Unsafe version of {@link #height() height}. */
     public static int nheight(long struct) { return memGetInt(struct + XResizeRequestEvent.HEIGHT); }
 
     /** Unsafe version of {@link #type(int) type}. */
@@ -354,17 +349,13 @@ public class XResizeRequestEvent extends Struct<XResizeRequestEvent> implements 
         /** @return the value of the {@code type} field. */
         public int type() { return XResizeRequestEvent.ntype(address()); }
         /** @return the value of the {@code serial} field. */
-        @NativeType("unsigned long")
-        public long serial() { return XResizeRequestEvent.nserial(address()); }
+        public @NativeType("unsigned long") long serial() { return XResizeRequestEvent.nserial(address()); }
         /** @return the value of the {@code send_event} field. */
-        @NativeType("Bool")
-        public boolean send_event() { return XResizeRequestEvent.nsend_event(address()) != 0; }
+        public @NativeType("Bool") boolean send_event() { return XResizeRequestEvent.nsend_event(address()) != 0; }
         /** @return the value of the {@code display} field. */
-        @NativeType("Display *")
-        public long display() { return XResizeRequestEvent.ndisplay(address()); }
+        public @NativeType("Display *") long display() { return XResizeRequestEvent.ndisplay(address()); }
         /** @return the value of the {@code window} field. */
-        @NativeType("Window")
-        public long window() { return XResizeRequestEvent.nwindow(address()); }
+        public @NativeType("Window") long window() { return XResizeRequestEvent.nwindow(address()); }
         /** @return the value of the {@code width} field. */
         public int width() { return XResizeRequestEvent.nwidth(address()); }
         /** @return the value of the {@code height} field. */

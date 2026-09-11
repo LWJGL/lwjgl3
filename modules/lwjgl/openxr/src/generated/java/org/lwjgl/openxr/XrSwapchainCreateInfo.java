@@ -13,7 +13,6 @@ import org.lwjgl.*;
 import org.lwjgl.system.*;
 
 import static org.lwjgl.system.MemoryUtil.*;
-import static org.lwjgl.system.MemoryStack.*;
 
 /**
  * <pre>{@code
@@ -54,7 +53,7 @@ public class XrSwapchainCreateInfo extends Struct<XrSwapchainCreateInfo> impleme
         MIPCOUNT;
 
     static {
-        Layout layout = __struct(
+        var layout = __struct(
             __member(4),
             __member(POINTER_SIZE),
             __member(8),
@@ -100,45 +99,35 @@ public class XrSwapchainCreateInfo extends Struct<XrSwapchainCreateInfo> impleme
      * <p>The created instance holds a strong reference to the container object.</p>
      */
     public XrSwapchainCreateInfo(ByteBuffer container) {
-        super(memAddress(container), __checkContainer(container, SIZEOF));
+        __checkContainer(container, SIZEOF);
+        super(memAddress(container), container);
     }
 
     @Override
     public int sizeof() { return SIZEOF; }
 
     /** @return the value of the {@code type} field. */
-    @NativeType("XrStructureType")
-    public int type() { return ntype(address()); }
+    public @NativeType("XrStructureType") int type() { return ntype(address()); }
     /** @return the value of the {@code next} field. */
-    @NativeType("void const *")
-    public long next() { return nnext(address()); }
+    public @NativeType("void const *") long next() { return nnext(address()); }
     /** @return the value of the {@code createFlags} field. */
-    @NativeType("XrSwapchainCreateFlags")
-    public long createFlags() { return ncreateFlags(address()); }
+    public @NativeType("XrSwapchainCreateFlags") long createFlags() { return ncreateFlags(address()); }
     /** @return the value of the {@code usageFlags} field. */
-    @NativeType("XrSwapchainUsageFlags")
-    public long usageFlags() { return nusageFlags(address()); }
+    public @NativeType("XrSwapchainUsageFlags") long usageFlags() { return nusageFlags(address()); }
     /** @return the value of the {@code format} field. */
-    @NativeType("int64_t")
-    public long format() { return nformat(address()); }
+    public @NativeType("int64_t") long format() { return nformat(address()); }
     /** @return the value of the {@code sampleCount} field. */
-    @NativeType("uint32_t")
-    public int sampleCount() { return nsampleCount(address()); }
+    public @NativeType("uint32_t") int sampleCount() { return nsampleCount(address()); }
     /** @return the value of the {@code width} field. */
-    @NativeType("uint32_t")
-    public int width() { return nwidth(address()); }
+    public @NativeType("uint32_t") int width() { return nwidth(address()); }
     /** @return the value of the {@code height} field. */
-    @NativeType("uint32_t")
-    public int height() { return nheight(address()); }
+    public @NativeType("uint32_t") int height() { return nheight(address()); }
     /** @return the value of the {@code faceCount} field. */
-    @NativeType("uint32_t")
-    public int faceCount() { return nfaceCount(address()); }
+    public @NativeType("uint32_t") int faceCount() { return nfaceCount(address()); }
     /** @return the value of the {@code arraySize} field. */
-    @NativeType("uint32_t")
-    public int arraySize() { return narraySize(address()); }
+    public @NativeType("uint32_t") int arraySize() { return narraySize(address()); }
     /** @return the value of the {@code mipCount} field. */
-    @NativeType("uint32_t")
-    public int mipCount() { return nmipCount(address()); }
+    public @NativeType("uint32_t") int mipCount() { return nmipCount(address()); }
 
     /** Sets the specified value to the {@code type} field. */
     public XrSwapchainCreateInfo type(@NativeType("XrStructureType") int value) { ntype(address(), value); return this; }
@@ -200,7 +189,6 @@ public class XrSwapchainCreateInfo extends Struct<XrSwapchainCreateInfo> impleme
         faceCount(faceCount);
         arraySize(arraySize);
         mipCount(mipCount);
-
         return this;
     }
 
@@ -230,7 +218,7 @@ public class XrSwapchainCreateInfo extends Struct<XrSwapchainCreateInfo> impleme
 
     /** Returns a new {@code XrSwapchainCreateInfo} instance allocated with {@link BufferUtils}. */
     public static XrSwapchainCreateInfo create() {
-        ByteBuffer container = BufferUtils.createByteBuffer(SIZEOF);
+        var container = BufferUtils.createByteBuffer(SIZEOF);
         return new XrSwapchainCreateInfo(memAddress(container), container);
     }
 
@@ -268,7 +256,7 @@ public class XrSwapchainCreateInfo extends Struct<XrSwapchainCreateInfo> impleme
      * @param capacity the buffer capacity
      */
     public static XrSwapchainCreateInfo.Buffer create(int capacity) {
-        ByteBuffer container = __create(capacity, SIZEOF);
+        var container = __create(capacity, SIZEOF);
         return new Buffer(memAddress(container), container, -1, 0, capacity, capacity);
     }
 
@@ -327,27 +315,27 @@ public class XrSwapchainCreateInfo extends Struct<XrSwapchainCreateInfo> impleme
 
     // -----------------------------------
 
-    /** Unsafe version of {@link #type}. */
+    /** Unsafe version of {@link #type() type}. */
     public static int ntype(long struct) { return memGetInt(struct + XrSwapchainCreateInfo.TYPE); }
-    /** Unsafe version of {@link #next}. */
+    /** Unsafe version of {@link #next() next}. */
     public static long nnext(long struct) { return memGetAddress(struct + XrSwapchainCreateInfo.NEXT); }
-    /** Unsafe version of {@link #createFlags}. */
+    /** Unsafe version of {@link #createFlags() createFlags}. */
     public static long ncreateFlags(long struct) { return memGetLong(struct + XrSwapchainCreateInfo.CREATEFLAGS); }
-    /** Unsafe version of {@link #usageFlags}. */
+    /** Unsafe version of {@link #usageFlags() usageFlags}. */
     public static long nusageFlags(long struct) { return memGetLong(struct + XrSwapchainCreateInfo.USAGEFLAGS); }
-    /** Unsafe version of {@link #format}. */
+    /** Unsafe version of {@link #format() format}. */
     public static long nformat(long struct) { return memGetLong(struct + XrSwapchainCreateInfo.FORMAT); }
-    /** Unsafe version of {@link #sampleCount}. */
+    /** Unsafe version of {@link #sampleCount() sampleCount}. */
     public static int nsampleCount(long struct) { return memGetInt(struct + XrSwapchainCreateInfo.SAMPLECOUNT); }
-    /** Unsafe version of {@link #width}. */
+    /** Unsafe version of {@link #width() width}. */
     public static int nwidth(long struct) { return memGetInt(struct + XrSwapchainCreateInfo.WIDTH); }
-    /** Unsafe version of {@link #height}. */
+    /** Unsafe version of {@link #height() height}. */
     public static int nheight(long struct) { return memGetInt(struct + XrSwapchainCreateInfo.HEIGHT); }
-    /** Unsafe version of {@link #faceCount}. */
+    /** Unsafe version of {@link #faceCount() faceCount}. */
     public static int nfaceCount(long struct) { return memGetInt(struct + XrSwapchainCreateInfo.FACECOUNT); }
-    /** Unsafe version of {@link #arraySize}. */
+    /** Unsafe version of {@link #arraySize() arraySize}. */
     public static int narraySize(long struct) { return memGetInt(struct + XrSwapchainCreateInfo.ARRAYSIZE); }
-    /** Unsafe version of {@link #mipCount}. */
+    /** Unsafe version of {@link #mipCount() mipCount}. */
     public static int nmipCount(long struct) { return memGetInt(struct + XrSwapchainCreateInfo.MIPCOUNT); }
 
     /** Unsafe version of {@link #type(int) type}. */
@@ -417,38 +405,27 @@ public class XrSwapchainCreateInfo extends Struct<XrSwapchainCreateInfo> impleme
         }
 
         /** @return the value of the {@code type} field. */
-        @NativeType("XrStructureType")
-        public int type() { return XrSwapchainCreateInfo.ntype(address()); }
+        public @NativeType("XrStructureType") int type() { return XrSwapchainCreateInfo.ntype(address()); }
         /** @return the value of the {@code next} field. */
-        @NativeType("void const *")
-        public long next() { return XrSwapchainCreateInfo.nnext(address()); }
+        public @NativeType("void const *") long next() { return XrSwapchainCreateInfo.nnext(address()); }
         /** @return the value of the {@code createFlags} field. */
-        @NativeType("XrSwapchainCreateFlags")
-        public long createFlags() { return XrSwapchainCreateInfo.ncreateFlags(address()); }
+        public @NativeType("XrSwapchainCreateFlags") long createFlags() { return XrSwapchainCreateInfo.ncreateFlags(address()); }
         /** @return the value of the {@code usageFlags} field. */
-        @NativeType("XrSwapchainUsageFlags")
-        public long usageFlags() { return XrSwapchainCreateInfo.nusageFlags(address()); }
+        public @NativeType("XrSwapchainUsageFlags") long usageFlags() { return XrSwapchainCreateInfo.nusageFlags(address()); }
         /** @return the value of the {@code format} field. */
-        @NativeType("int64_t")
-        public long format() { return XrSwapchainCreateInfo.nformat(address()); }
+        public @NativeType("int64_t") long format() { return XrSwapchainCreateInfo.nformat(address()); }
         /** @return the value of the {@code sampleCount} field. */
-        @NativeType("uint32_t")
-        public int sampleCount() { return XrSwapchainCreateInfo.nsampleCount(address()); }
+        public @NativeType("uint32_t") int sampleCount() { return XrSwapchainCreateInfo.nsampleCount(address()); }
         /** @return the value of the {@code width} field. */
-        @NativeType("uint32_t")
-        public int width() { return XrSwapchainCreateInfo.nwidth(address()); }
+        public @NativeType("uint32_t") int width() { return XrSwapchainCreateInfo.nwidth(address()); }
         /** @return the value of the {@code height} field. */
-        @NativeType("uint32_t")
-        public int height() { return XrSwapchainCreateInfo.nheight(address()); }
+        public @NativeType("uint32_t") int height() { return XrSwapchainCreateInfo.nheight(address()); }
         /** @return the value of the {@code faceCount} field. */
-        @NativeType("uint32_t")
-        public int faceCount() { return XrSwapchainCreateInfo.nfaceCount(address()); }
+        public @NativeType("uint32_t") int faceCount() { return XrSwapchainCreateInfo.nfaceCount(address()); }
         /** @return the value of the {@code arraySize} field. */
-        @NativeType("uint32_t")
-        public int arraySize() { return XrSwapchainCreateInfo.narraySize(address()); }
+        public @NativeType("uint32_t") int arraySize() { return XrSwapchainCreateInfo.narraySize(address()); }
         /** @return the value of the {@code mipCount} field. */
-        @NativeType("uint32_t")
-        public int mipCount() { return XrSwapchainCreateInfo.nmipCount(address()); }
+        public @NativeType("uint32_t") int mipCount() { return XrSwapchainCreateInfo.nmipCount(address()); }
 
         /** Sets the specified value to the {@code type} field. */
         public XrSwapchainCreateInfo.Buffer type(@NativeType("XrStructureType") int value) { XrSwapchainCreateInfo.ntype(address(), value); return this; }

@@ -14,7 +14,6 @@ import org.lwjgl.system.*;
 
 import static org.lwjgl.system.Checks.*;
 import static org.lwjgl.system.MemoryUtil.*;
-import static org.lwjgl.system.MemoryStack.*;
 
 /**
  * <pre><code>
@@ -43,7 +42,7 @@ public class XrCameraCaptureSessionCreateInfoBD extends Struct<XrCameraCaptureSe
         CONFIGS;
 
     static {
-        Layout layout = __struct(
+        var layout = __struct(
             __member(4),
             __member(POINTER_SIZE),
             __member(POINTER_SIZE),
@@ -77,27 +76,23 @@ public class XrCameraCaptureSessionCreateInfoBD extends Struct<XrCameraCaptureSe
      * <p>The created instance holds a strong reference to the container object.</p>
      */
     public XrCameraCaptureSessionCreateInfoBD(ByteBuffer container) {
-        super(memAddress(container), __checkContainer(container, SIZEOF));
+        __checkContainer(container, SIZEOF);
+        super(memAddress(container), container);
     }
 
     @Override
     public int sizeof() { return SIZEOF; }
 
     /** @return the value of the {@code type} field. */
-    @NativeType("XrStructureType")
-    public int type() { return ntype(address()); }
+    public @NativeType("XrStructureType") int type() { return ntype(address()); }
     /** @return the value of the {@code next} field. */
-    @NativeType("void const *")
-    public long next() { return nnext(address()); }
+    public @NativeType("void const *") long next() { return nnext(address()); }
     /** @return the value of the {@code camera} field. */
-    @NativeType("XrCameraDeviceBD")
-    public long camera() { return ncamera(address()); }
+    public @NativeType("XrCameraDeviceBD") long camera() { return ncamera(address()); }
     /** @return the value of the {@code configCount} field. */
-    @NativeType("uint32_t")
-    public int configCount() { return nconfigCount(address()); }
+    public @NativeType("uint32_t") int configCount() { return nconfigCount(address()); }
     /** @return a {@link PointerBuffer} view of the data pointed to by the {@code configs} field. */
-    @NativeType("XrCameraCapabilityBaseHeaderBD const * const *")
-    public PointerBuffer configs() { return nconfigs(address()); }
+    public @NativeType("XrCameraCapabilityBaseHeaderBD const * const *") PointerBuffer configs() { return nconfigs(address()); }
 
     /** Sets the specified value to the {@code type} field. */
     public XrCameraCaptureSessionCreateInfoBD type(@NativeType("XrStructureType") int value) { ntype(address(), value); return this; }
@@ -121,7 +116,6 @@ public class XrCameraCaptureSessionCreateInfoBD extends Struct<XrCameraCaptureSe
         next(next);
         camera(camera);
         configs(configs);
-
         return this;
     }
 
@@ -151,7 +145,7 @@ public class XrCameraCaptureSessionCreateInfoBD extends Struct<XrCameraCaptureSe
 
     /** Returns a new {@code XrCameraCaptureSessionCreateInfoBD} instance allocated with {@link BufferUtils}. */
     public static XrCameraCaptureSessionCreateInfoBD create() {
-        ByteBuffer container = BufferUtils.createByteBuffer(SIZEOF);
+        var container = BufferUtils.createByteBuffer(SIZEOF);
         return new XrCameraCaptureSessionCreateInfoBD(memAddress(container), container);
     }
 
@@ -189,7 +183,7 @@ public class XrCameraCaptureSessionCreateInfoBD extends Struct<XrCameraCaptureSe
      * @param capacity the buffer capacity
      */
     public static XrCameraCaptureSessionCreateInfoBD.Buffer create(int capacity) {
-        ByteBuffer container = __create(capacity, SIZEOF);
+        var container = __create(capacity, SIZEOF);
         return new Buffer(memAddress(container), container, -1, 0, capacity, capacity);
     }
 
@@ -248,13 +242,13 @@ public class XrCameraCaptureSessionCreateInfoBD extends Struct<XrCameraCaptureSe
 
     // -----------------------------------
 
-    /** Unsafe version of {@link #type}. */
+    /** Unsafe version of {@link #type() type}. */
     public static int ntype(long struct) { return memGetInt(struct + XrCameraCaptureSessionCreateInfoBD.TYPE); }
-    /** Unsafe version of {@link #next}. */
+    /** Unsafe version of {@link #next() next}. */
     public static long nnext(long struct) { return memGetAddress(struct + XrCameraCaptureSessionCreateInfoBD.NEXT); }
-    /** Unsafe version of {@link #camera}. */
+    /** Unsafe version of {@link #camera() camera}. */
     public static long ncamera(long struct) { return memGetAddress(struct + XrCameraCaptureSessionCreateInfoBD.CAMERA); }
-    /** Unsafe version of {@link #configCount}. */
+    /** Unsafe version of {@link #configCount() configCount}. */
     public static int nconfigCount(long struct) { return memGetInt(struct + XrCameraCaptureSessionCreateInfoBD.CONFIGCOUNT); }
     /** Unsafe version of {@link #configs() configs}. */
     public static PointerBuffer nconfigs(long struct) { return memPointerBuffer(memGetAddress(struct + XrCameraCaptureSessionCreateInfoBD.CONFIGS), nconfigCount(struct)); }
@@ -268,7 +262,10 @@ public class XrCameraCaptureSessionCreateInfoBD extends Struct<XrCameraCaptureSe
     /** Sets the specified value to the {@code configCount} field of the specified {@code struct}. */
     public static void nconfigCount(long struct, int value) { memPutInt(struct + XrCameraCaptureSessionCreateInfoBD.CONFIGCOUNT, value); }
     /** Unsafe version of {@link #configs(PointerBuffer) configs}. */
-    public static void nconfigs(long struct, PointerBuffer value) { memPutAddress(struct + XrCameraCaptureSessionCreateInfoBD.CONFIGS, memAddress(value)); nconfigCount(struct, value.remaining()); }
+    public static void nconfigs(long struct, PointerBuffer value) {
+        memPutAddress(struct + XrCameraCaptureSessionCreateInfoBD.CONFIGS, memAddress(value));
+        nconfigCount(struct, value.remaining());
+    }
 
     /**
      * Validates pointer members that should not be {@code NULL}.
@@ -324,20 +321,15 @@ public class XrCameraCaptureSessionCreateInfoBD extends Struct<XrCameraCaptureSe
         }
 
         /** @return the value of the {@code type} field. */
-        @NativeType("XrStructureType")
-        public int type() { return XrCameraCaptureSessionCreateInfoBD.ntype(address()); }
+        public @NativeType("XrStructureType") int type() { return XrCameraCaptureSessionCreateInfoBD.ntype(address()); }
         /** @return the value of the {@code next} field. */
-        @NativeType("void const *")
-        public long next() { return XrCameraCaptureSessionCreateInfoBD.nnext(address()); }
+        public @NativeType("void const *") long next() { return XrCameraCaptureSessionCreateInfoBD.nnext(address()); }
         /** @return the value of the {@code camera} field. */
-        @NativeType("XrCameraDeviceBD")
-        public long camera() { return XrCameraCaptureSessionCreateInfoBD.ncamera(address()); }
+        public @NativeType("XrCameraDeviceBD") long camera() { return XrCameraCaptureSessionCreateInfoBD.ncamera(address()); }
         /** @return the value of the {@code configCount} field. */
-        @NativeType("uint32_t")
-        public int configCount() { return XrCameraCaptureSessionCreateInfoBD.nconfigCount(address()); }
+        public @NativeType("uint32_t") int configCount() { return XrCameraCaptureSessionCreateInfoBD.nconfigCount(address()); }
         /** @return a {@link PointerBuffer} view of the data pointed to by the {@code configs} field. */
-        @NativeType("XrCameraCapabilityBaseHeaderBD const * const *")
-        public PointerBuffer configs() { return XrCameraCaptureSessionCreateInfoBD.nconfigs(address()); }
+        public @NativeType("XrCameraCapabilityBaseHeaderBD const * const *") PointerBuffer configs() { return XrCameraCaptureSessionCreateInfoBD.nconfigs(address()); }
 
         /** Sets the specified value to the {@code type} field. */
         public XrCameraCaptureSessionCreateInfoBD.Buffer type(@NativeType("XrStructureType") int value) { XrCameraCaptureSessionCreateInfoBD.ntype(address(), value); return this; }

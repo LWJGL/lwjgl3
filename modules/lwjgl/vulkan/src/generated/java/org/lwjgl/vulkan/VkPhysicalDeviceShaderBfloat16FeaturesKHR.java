@@ -13,7 +13,6 @@ import org.lwjgl.*;
 import org.lwjgl.system.*;
 
 import static org.lwjgl.system.MemoryUtil.*;
-import static org.lwjgl.system.MemoryStack.*;
 
 /**
  * <pre>{@code
@@ -42,7 +41,7 @@ public class VkPhysicalDeviceShaderBfloat16FeaturesKHR extends Struct<VkPhysical
         SHADERBFLOAT16COOPERATIVEMATRIX;
 
     static {
-        Layout layout = __struct(
+        var layout = __struct(
             __member(4),
             __member(POINTER_SIZE),
             __member(4),
@@ -76,27 +75,23 @@ public class VkPhysicalDeviceShaderBfloat16FeaturesKHR extends Struct<VkPhysical
      * <p>The created instance holds a strong reference to the container object.</p>
      */
     public VkPhysicalDeviceShaderBfloat16FeaturesKHR(ByteBuffer container) {
-        super(memAddress(container), __checkContainer(container, SIZEOF));
+        __checkContainer(container, SIZEOF);
+        super(memAddress(container), container);
     }
 
     @Override
     public int sizeof() { return SIZEOF; }
 
     /** @return the value of the {@code sType} field. */
-    @NativeType("VkStructureType")
-    public int sType() { return nsType(address()); }
+    public @NativeType("VkStructureType") int sType() { return nsType(address()); }
     /** @return the value of the {@code pNext} field. */
-    @NativeType("void *")
-    public long pNext() { return npNext(address()); }
+    public @NativeType("void *") long pNext() { return npNext(address()); }
     /** @return the value of the {@code shaderBFloat16Type} field. */
-    @NativeType("VkBool32")
-    public boolean shaderBFloat16Type() { return nshaderBFloat16Type(address()) != 0; }
+    public @NativeType("VkBool32") boolean shaderBFloat16Type() { return nshaderBFloat16Type(address()) != 0; }
     /** @return the value of the {@code shaderBFloat16DotProduct} field. */
-    @NativeType("VkBool32")
-    public boolean shaderBFloat16DotProduct() { return nshaderBFloat16DotProduct(address()) != 0; }
+    public @NativeType("VkBool32") boolean shaderBFloat16DotProduct() { return nshaderBFloat16DotProduct(address()) != 0; }
     /** @return the value of the {@code shaderBFloat16CooperativeMatrix} field. */
-    @NativeType("VkBool32")
-    public boolean shaderBFloat16CooperativeMatrix() { return nshaderBFloat16CooperativeMatrix(address()) != 0; }
+    public @NativeType("VkBool32") boolean shaderBFloat16CooperativeMatrix() { return nshaderBFloat16CooperativeMatrix(address()) != 0; }
 
     /** Sets the specified value to the {@code sType} field. */
     public VkPhysicalDeviceShaderBfloat16FeaturesKHR sType(@NativeType("VkStructureType") int value) { nsType(address(), value); return this; }
@@ -124,7 +119,6 @@ public class VkPhysicalDeviceShaderBfloat16FeaturesKHR extends Struct<VkPhysical
         shaderBFloat16Type(shaderBFloat16Type);
         shaderBFloat16DotProduct(shaderBFloat16DotProduct);
         shaderBFloat16CooperativeMatrix(shaderBFloat16CooperativeMatrix);
-
         return this;
     }
 
@@ -154,7 +148,7 @@ public class VkPhysicalDeviceShaderBfloat16FeaturesKHR extends Struct<VkPhysical
 
     /** Returns a new {@code VkPhysicalDeviceShaderBfloat16FeaturesKHR} instance allocated with {@link BufferUtils}. */
     public static VkPhysicalDeviceShaderBfloat16FeaturesKHR create() {
-        ByteBuffer container = BufferUtils.createByteBuffer(SIZEOF);
+        var container = BufferUtils.createByteBuffer(SIZEOF);
         return new VkPhysicalDeviceShaderBfloat16FeaturesKHR(memAddress(container), container);
     }
 
@@ -192,7 +186,7 @@ public class VkPhysicalDeviceShaderBfloat16FeaturesKHR extends Struct<VkPhysical
      * @param capacity the buffer capacity
      */
     public static VkPhysicalDeviceShaderBfloat16FeaturesKHR.Buffer create(int capacity) {
-        ByteBuffer container = __create(capacity, SIZEOF);
+        var container = __create(capacity, SIZEOF);
         return new Buffer(memAddress(container), container, -1, 0, capacity, capacity);
     }
 
@@ -251,15 +245,15 @@ public class VkPhysicalDeviceShaderBfloat16FeaturesKHR extends Struct<VkPhysical
 
     // -----------------------------------
 
-    /** Unsafe version of {@link #sType}. */
+    /** Unsafe version of {@link #sType() sType}. */
     public static int nsType(long struct) { return memGetInt(struct + VkPhysicalDeviceShaderBfloat16FeaturesKHR.STYPE); }
-    /** Unsafe version of {@link #pNext}. */
+    /** Unsafe version of {@link #pNext() pNext}. */
     public static long npNext(long struct) { return memGetAddress(struct + VkPhysicalDeviceShaderBfloat16FeaturesKHR.PNEXT); }
-    /** Unsafe version of {@link #shaderBFloat16Type}. */
+    /** Unsafe version of {@link #shaderBFloat16Type() shaderBFloat16Type}. */
     public static int nshaderBFloat16Type(long struct) { return memGetInt(struct + VkPhysicalDeviceShaderBfloat16FeaturesKHR.SHADERBFLOAT16TYPE); }
-    /** Unsafe version of {@link #shaderBFloat16DotProduct}. */
+    /** Unsafe version of {@link #shaderBFloat16DotProduct() shaderBFloat16DotProduct}. */
     public static int nshaderBFloat16DotProduct(long struct) { return memGetInt(struct + VkPhysicalDeviceShaderBfloat16FeaturesKHR.SHADERBFLOAT16DOTPRODUCT); }
-    /** Unsafe version of {@link #shaderBFloat16CooperativeMatrix}. */
+    /** Unsafe version of {@link #shaderBFloat16CooperativeMatrix() shaderBFloat16CooperativeMatrix}. */
     public static int nshaderBFloat16CooperativeMatrix(long struct) { return memGetInt(struct + VkPhysicalDeviceShaderBfloat16FeaturesKHR.SHADERBFLOAT16COOPERATIVEMATRIX); }
 
     /** Unsafe version of {@link #sType(int) sType}. */
@@ -317,20 +311,15 @@ public class VkPhysicalDeviceShaderBfloat16FeaturesKHR extends Struct<VkPhysical
         }
 
         /** @return the value of the {@code sType} field. */
-        @NativeType("VkStructureType")
-        public int sType() { return VkPhysicalDeviceShaderBfloat16FeaturesKHR.nsType(address()); }
+        public @NativeType("VkStructureType") int sType() { return VkPhysicalDeviceShaderBfloat16FeaturesKHR.nsType(address()); }
         /** @return the value of the {@code pNext} field. */
-        @NativeType("void *")
-        public long pNext() { return VkPhysicalDeviceShaderBfloat16FeaturesKHR.npNext(address()); }
+        public @NativeType("void *") long pNext() { return VkPhysicalDeviceShaderBfloat16FeaturesKHR.npNext(address()); }
         /** @return the value of the {@code shaderBFloat16Type} field. */
-        @NativeType("VkBool32")
-        public boolean shaderBFloat16Type() { return VkPhysicalDeviceShaderBfloat16FeaturesKHR.nshaderBFloat16Type(address()) != 0; }
+        public @NativeType("VkBool32") boolean shaderBFloat16Type() { return VkPhysicalDeviceShaderBfloat16FeaturesKHR.nshaderBFloat16Type(address()) != 0; }
         /** @return the value of the {@code shaderBFloat16DotProduct} field. */
-        @NativeType("VkBool32")
-        public boolean shaderBFloat16DotProduct() { return VkPhysicalDeviceShaderBfloat16FeaturesKHR.nshaderBFloat16DotProduct(address()) != 0; }
+        public @NativeType("VkBool32") boolean shaderBFloat16DotProduct() { return VkPhysicalDeviceShaderBfloat16FeaturesKHR.nshaderBFloat16DotProduct(address()) != 0; }
         /** @return the value of the {@code shaderBFloat16CooperativeMatrix} field. */
-        @NativeType("VkBool32")
-        public boolean shaderBFloat16CooperativeMatrix() { return VkPhysicalDeviceShaderBfloat16FeaturesKHR.nshaderBFloat16CooperativeMatrix(address()) != 0; }
+        public @NativeType("VkBool32") boolean shaderBFloat16CooperativeMatrix() { return VkPhysicalDeviceShaderBfloat16FeaturesKHR.nshaderBFloat16CooperativeMatrix(address()) != 0; }
 
         /** Sets the specified value to the {@code sType} field. */
         public VkPhysicalDeviceShaderBfloat16FeaturesKHR.Buffer sType(@NativeType("VkStructureType") int value) { VkPhysicalDeviceShaderBfloat16FeaturesKHR.nsType(address(), value); return this; }

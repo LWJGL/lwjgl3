@@ -10,29 +10,24 @@ import org.jspecify.annotations.*;
 import java.nio.*;
 
 import org.lwjgl.*;
-
 import org.lwjgl.system.*;
+import org.lwjgl.system.ffm.*;
 
-import static org.lwjgl.system.APIUtil.*;
 import static org.lwjgl.system.Checks.*;
-import static org.lwjgl.system.JNI.*;
 import static org.lwjgl.system.MemoryUtil.*;
+import static org.lwjgl.system.ffm.FFM.*;
 
 public class SDLMain {
 
-    /** Contains the function pointers loaded from {@code SDL.getLibrary()}. */
-    public static final class Functions {
+    public static final Binding $ = ffmGenerate(Binding.class, SDL.LIBRARY_CONFIG);
 
-        private Functions() {}
-
-        /** Function address. */
-        public static final long
-            SetMainReady          = apiGetFunctionAddress(SDL.getLibrary(), "SDL_SetMainReady"),
-            RunApp                = apiGetFunctionAddress(SDL.getLibrary(), "SDL_RunApp"),
-            EnterAppMainCallbacks = apiGetFunctionAddress(SDL.getLibrary(), "SDL_EnterAppMainCallbacks"),
-            RegisterApp           = apiGetFunctionAddressOptional(SDL.getLibrary(), "SDL_RegisterApp"),
-            UnregisterApp         = apiGetFunctionAddressOptional(SDL.getLibrary(), "SDL_UnregisterApp");
-
+    @FFMPrefix("SDL_")
+    public interface Binding {
+        void SetMainReady();
+        int RunApp(int argc, @FFMNullable @FFMPointer long argv, @FFMPointer long mainFunction, @FFMNullable @FFMPointer long reserved);
+        int EnterAppMainCallbacks(int argc, @FFMNullable @FFMPointer long argv, @FFMPointer long appinit, @FFMPointer long appiter, @FFMPointer long appevent, @FFMPointer long appquit);
+        boolean RegisterApp(@FFMNullable @FFMPointer long name, @FFMUnsigned int style, @FFMNullable @FFMPointer long hInst);
+        void UnregisterApp();
     }
 
     protected SDLMain() {
@@ -43,65 +38,38 @@ public class SDLMain {
 
     /** {@code void SDL_SetMainReady(void)} */
     public static void SDL_SetMainReady() {
-        long __functionAddress = Functions.SetMainReady;
-        invokeV(__functionAddress);
+        $.SetMainReady();
     }
 
     // --- [ SDL_RunApp ] ---
 
     /** {@code int SDL_RunApp(int argc, char ** argv, SDL_main_func mainFunction, void * reserved)} */
-    public static int nSDL_RunApp(int argc, long argv, long mainFunction, long reserved) {
-        long __functionAddress = Functions.RunApp;
-        return invokePPPI(argc, argv, mainFunction, reserved, __functionAddress);
-    }
-
-    /** {@code int SDL_RunApp(int argc, char ** argv, SDL_main_func mainFunction, void * reserved)} */
-    public static int SDL_RunApp(@NativeType("char **") @Nullable PointerBuffer argv, @NativeType("SDL_main_func") SDL_main_funcI mainFunction, @NativeType("void *") long reserved) {
-        return nSDL_RunApp(remainingSafe(argv), memAddressSafe(argv), mainFunction.address(), reserved);
+    public static int SDL_RunApp(@Nullable @NativeType("char **") PointerBuffer argv, SDL_main_func mainFunction, @NativeType("void *") long reserved) {
+        return $.RunApp(remainingSafe(argv), memAddressSafe(argv), mainFunction.address(), reserved);
     }
 
     // --- [ SDL_EnterAppMainCallbacks ] ---
 
     /** {@code int SDL_EnterAppMainCallbacks(int argc, char ** argv, SDL_AppInit_func appinit, SDL_AppIterate_func appiter, SDL_AppEvent_func appevent, SDL_AppQuit_func appquit)} */
-    public static int nSDL_EnterAppMainCallbacks(int argc, long argv, long appinit, long appiter, long appevent, long appquit) {
-        long __functionAddress = Functions.EnterAppMainCallbacks;
-        return invokePPPPPI(argc, argv, appinit, appiter, appevent, appquit, __functionAddress);
-    }
-
-    /** {@code int SDL_EnterAppMainCallbacks(int argc, char ** argv, SDL_AppInit_func appinit, SDL_AppIterate_func appiter, SDL_AppEvent_func appevent, SDL_AppQuit_func appquit)} */
-    public static int SDL_EnterAppMainCallbacks(@NativeType("char **") @Nullable PointerBuffer argv, @NativeType("SDL_AppInit_func") SDL_AppInit_funcI appinit, @NativeType("SDL_AppIterate_func") SDL_AppIterate_funcI appiter, @NativeType("SDL_AppEvent_func") SDL_AppEvent_funcI appevent, @NativeType("SDL_AppQuit_func") SDL_AppQuit_funcI appquit) {
-        return nSDL_EnterAppMainCallbacks(remainingSafe(argv), memAddressSafe(argv), appinit.address(), appiter.address(), appevent.address(), appquit.address());
+    public static int SDL_EnterAppMainCallbacks(@Nullable @NativeType("char **") PointerBuffer argv, SDL_AppInit_func appinit, SDL_AppIterate_func appiter, SDL_AppEvent_func appevent, SDL_AppQuit_func appquit) {
+        return $.EnterAppMainCallbacks(remainingSafe(argv), memAddressSafe(argv), appinit.address(), appiter.address(), appevent.address(), appquit.address());
     }
 
     // --- [ SDL_RegisterApp ] ---
 
     /** {@code bool SDL_RegisterApp(char * name, Uint32 style, HINSTANCE hInst)} */
-    public static boolean nSDL_RegisterApp(long name, int style, long hInst) {
-        long __functionAddress = Functions.RegisterApp;
-        if (CHECKS) {
-            check(__functionAddress);
-        }
-        return invokePPZ(name, style, hInst, __functionAddress);
-    }
-
-    /** {@code bool SDL_RegisterApp(char * name, Uint32 style, HINSTANCE hInst)} */
-    @NativeType("bool")
-    public static boolean SDL_RegisterApp(@NativeType("char *") @Nullable ByteBuffer name, @NativeType("Uint32") int style, @NativeType("HINSTANCE") long hInst) {
+    public static @NativeType("bool") boolean SDL_RegisterApp(@Nullable @NativeType("char *") ByteBuffer name, @NativeType("Uint32") int style, @NativeType("HINSTANCE") long hInst) {
         if (CHECKS) {
             checkNT1Safe(name);
         }
-        return nSDL_RegisterApp(memAddressSafe(name), style, hInst);
+        return $.RegisterApp(memAddressSafe(name), style, hInst);
     }
 
     // --- [ SDL_UnregisterApp ] ---
 
     /** {@code void SDL_UnregisterApp(void)} */
     public static void SDL_UnregisterApp() {
-        long __functionAddress = Functions.UnregisterApp;
-        if (CHECKS) {
-            check(__functionAddress);
-        }
-        invokeV(__functionAddress);
+        $.UnregisterApp();
     }
 
 }

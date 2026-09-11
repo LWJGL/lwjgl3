@@ -13,7 +13,6 @@ import org.lwjgl.*;
 import org.lwjgl.system.*;
 
 import static org.lwjgl.system.MemoryUtil.*;
-import static org.lwjgl.system.MemoryStack.*;
 
 /**
  * <pre>{@code
@@ -40,7 +39,7 @@ public class VmaDefragmentationStats extends Struct<VmaDefragmentationStats> imp
         DEVICEMEMORYBLOCKSFREED;
 
     static {
-        Layout layout = __struct(
+        var layout = __struct(
             __member(8),
             __member(8),
             __member(4),
@@ -72,24 +71,21 @@ public class VmaDefragmentationStats extends Struct<VmaDefragmentationStats> imp
      * <p>The created instance holds a strong reference to the container object.</p>
      */
     public VmaDefragmentationStats(ByteBuffer container) {
-        super(memAddress(container), __checkContainer(container, SIZEOF));
+        __checkContainer(container, SIZEOF);
+        super(memAddress(container), container);
     }
 
     @Override
     public int sizeof() { return SIZEOF; }
 
     /** @return the value of the {@code bytesMoved} field. */
-    @NativeType("VkDeviceSize")
-    public long bytesMoved() { return nbytesMoved(address()); }
+    public @NativeType("VkDeviceSize") long bytesMoved() { return nbytesMoved(address()); }
     /** @return the value of the {@code bytesFreed} field. */
-    @NativeType("VkDeviceSize")
-    public long bytesFreed() { return nbytesFreed(address()); }
+    public @NativeType("VkDeviceSize") long bytesFreed() { return nbytesFreed(address()); }
     /** @return the value of the {@code allocationsMoved} field. */
-    @NativeType("uint32_t")
-    public int allocationsMoved() { return nallocationsMoved(address()); }
+    public @NativeType("uint32_t") int allocationsMoved() { return nallocationsMoved(address()); }
     /** @return the value of the {@code deviceMemoryBlocksFreed} field. */
-    @NativeType("uint32_t")
-    public int deviceMemoryBlocksFreed() { return ndeviceMemoryBlocksFreed(address()); }
+    public @NativeType("uint32_t") int deviceMemoryBlocksFreed() { return ndeviceMemoryBlocksFreed(address()); }
 
     // -----------------------------------
 
@@ -105,7 +101,7 @@ public class VmaDefragmentationStats extends Struct<VmaDefragmentationStats> imp
 
     /** Returns a new {@code VmaDefragmentationStats} instance allocated with {@link BufferUtils}. */
     public static VmaDefragmentationStats create() {
-        ByteBuffer container = BufferUtils.createByteBuffer(SIZEOF);
+        var container = BufferUtils.createByteBuffer(SIZEOF);
         return new VmaDefragmentationStats(memAddress(container), container);
     }
 
@@ -143,7 +139,7 @@ public class VmaDefragmentationStats extends Struct<VmaDefragmentationStats> imp
      * @param capacity the buffer capacity
      */
     public static VmaDefragmentationStats.Buffer create(int capacity) {
-        ByteBuffer container = __create(capacity, SIZEOF);
+        var container = __create(capacity, SIZEOF);
         return new Buffer(memAddress(container), container, -1, 0, capacity, capacity);
     }
 
@@ -202,13 +198,13 @@ public class VmaDefragmentationStats extends Struct<VmaDefragmentationStats> imp
 
     // -----------------------------------
 
-    /** Unsafe version of {@link #bytesMoved}. */
+    /** Unsafe version of {@link #bytesMoved() bytesMoved}. */
     public static long nbytesMoved(long struct) { return memGetLong(struct + VmaDefragmentationStats.BYTESMOVED); }
-    /** Unsafe version of {@link #bytesFreed}. */
+    /** Unsafe version of {@link #bytesFreed() bytesFreed}. */
     public static long nbytesFreed(long struct) { return memGetLong(struct + VmaDefragmentationStats.BYTESFREED); }
-    /** Unsafe version of {@link #allocationsMoved}. */
+    /** Unsafe version of {@link #allocationsMoved() allocationsMoved}. */
     public static int nallocationsMoved(long struct) { return memGetInt(struct + VmaDefragmentationStats.ALLOCATIONSMOVED); }
-    /** Unsafe version of {@link #deviceMemoryBlocksFreed}. */
+    /** Unsafe version of {@link #deviceMemoryBlocksFreed() deviceMemoryBlocksFreed}. */
     public static int ndeviceMemoryBlocksFreed(long struct) { return memGetInt(struct + VmaDefragmentationStats.DEVICEMEMORYBLOCKSFREED); }
 
     // -----------------------------------
@@ -255,17 +251,13 @@ public class VmaDefragmentationStats extends Struct<VmaDefragmentationStats> imp
         }
 
         /** @return the value of the {@code bytesMoved} field. */
-        @NativeType("VkDeviceSize")
-        public long bytesMoved() { return VmaDefragmentationStats.nbytesMoved(address()); }
+        public @NativeType("VkDeviceSize") long bytesMoved() { return VmaDefragmentationStats.nbytesMoved(address()); }
         /** @return the value of the {@code bytesFreed} field. */
-        @NativeType("VkDeviceSize")
-        public long bytesFreed() { return VmaDefragmentationStats.nbytesFreed(address()); }
+        public @NativeType("VkDeviceSize") long bytesFreed() { return VmaDefragmentationStats.nbytesFreed(address()); }
         /** @return the value of the {@code allocationsMoved} field. */
-        @NativeType("uint32_t")
-        public int allocationsMoved() { return VmaDefragmentationStats.nallocationsMoved(address()); }
+        public @NativeType("uint32_t") int allocationsMoved() { return VmaDefragmentationStats.nallocationsMoved(address()); }
         /** @return the value of the {@code deviceMemoryBlocksFreed} field. */
-        @NativeType("uint32_t")
-        public int deviceMemoryBlocksFreed() { return VmaDefragmentationStats.ndeviceMemoryBlocksFreed(address()); }
+        public @NativeType("uint32_t") int deviceMemoryBlocksFreed() { return VmaDefragmentationStats.ndeviceMemoryBlocksFreed(address()); }
 
     }
 

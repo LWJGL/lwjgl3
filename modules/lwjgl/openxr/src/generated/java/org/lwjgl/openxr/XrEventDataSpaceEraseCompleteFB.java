@@ -13,7 +13,6 @@ import org.lwjgl.*;
 import org.lwjgl.system.*;
 
 import static org.lwjgl.system.MemoryUtil.*;
-import static org.lwjgl.system.MemoryStack.*;
 
 /**
  * <pre><code>
@@ -48,7 +47,7 @@ public class XrEventDataSpaceEraseCompleteFB extends Struct<XrEventDataSpaceEras
     static {
         XrUuidEXT.createSafe(NULL);
 
-        Layout layout = __struct(
+        var layout = __struct(
             __member(4),
             __member(POINTER_SIZE),
             __member(8),
@@ -86,32 +85,27 @@ public class XrEventDataSpaceEraseCompleteFB extends Struct<XrEventDataSpaceEras
      * <p>The created instance holds a strong reference to the container object.</p>
      */
     public XrEventDataSpaceEraseCompleteFB(ByteBuffer container) {
-        super(memAddress(container), __checkContainer(container, SIZEOF));
+        __checkContainer(container, SIZEOF);
+        super(memAddress(container), container);
     }
 
     @Override
     public int sizeof() { return SIZEOF; }
 
     /** @return the value of the {@code type} field. */
-    @NativeType("XrStructureType")
-    public int type() { return ntype(address()); }
+    public @NativeType("XrStructureType") int type() { return ntype(address()); }
     /** @return the value of the {@code next} field. */
-    @NativeType("void const *")
-    public long next() { return nnext(address()); }
+    public @NativeType("void const *") long next() { return nnext(address()); }
     /** @return the value of the {@code requestId} field. */
-    @NativeType("XrAsyncRequestIdFB")
-    public long requestId() { return nrequestId(address()); }
+    public @NativeType("XrAsyncRequestIdFB") long requestId() { return nrequestId(address()); }
     /** @return the value of the {@code result} field. */
-    @NativeType("XrResult")
-    public int result() { return nresult(address()); }
+    public @NativeType("XrResult") int result() { return nresult(address()); }
     /** @return the value of the {@code space} field. */
-    @NativeType("XrSpace")
-    public long space() { return nspace(address()); }
+    public @NativeType("XrSpace") long space() { return nspace(address()); }
     /** @return a {@link XrUuidEXT} view of the {@code uuid} field. */
     public XrUuidEXT uuid() { return nuuid(address()); }
     /** @return the value of the {@code location} field. */
-    @NativeType("XrSpaceStorageLocationFB")
-    public int location() { return nlocation(address()); }
+    public @NativeType("XrSpaceStorageLocationFB") int location() { return nlocation(address()); }
 
     /** Sets the specified value to the {@code type} field. */
     public XrEventDataSpaceEraseCompleteFB type(@NativeType("XrStructureType") int value) { ntype(address(), value); return this; }
@@ -127,7 +121,6 @@ public class XrEventDataSpaceEraseCompleteFB extends Struct<XrEventDataSpaceEras
     ) {
         type(type);
         next(next);
-
         return this;
     }
 
@@ -157,7 +150,7 @@ public class XrEventDataSpaceEraseCompleteFB extends Struct<XrEventDataSpaceEras
 
     /** Returns a new {@code XrEventDataSpaceEraseCompleteFB} instance allocated with {@link BufferUtils}. */
     public static XrEventDataSpaceEraseCompleteFB create() {
-        ByteBuffer container = BufferUtils.createByteBuffer(SIZEOF);
+        var container = BufferUtils.createByteBuffer(SIZEOF);
         return new XrEventDataSpaceEraseCompleteFB(memAddress(container), container);
     }
 
@@ -200,7 +193,7 @@ public class XrEventDataSpaceEraseCompleteFB extends Struct<XrEventDataSpaceEras
      * @param capacity the buffer capacity
      */
     public static XrEventDataSpaceEraseCompleteFB.Buffer create(int capacity) {
-        ByteBuffer container = __create(capacity, SIZEOF);
+        var container = __create(capacity, SIZEOF);
         return new Buffer(memAddress(container), container, -1, 0, capacity, capacity);
     }
 
@@ -264,19 +257,19 @@ public class XrEventDataSpaceEraseCompleteFB extends Struct<XrEventDataSpaceEras
 
     // -----------------------------------
 
-    /** Unsafe version of {@link #type}. */
+    /** Unsafe version of {@link #type() type}. */
     public static int ntype(long struct) { return memGetInt(struct + XrEventDataSpaceEraseCompleteFB.TYPE); }
-    /** Unsafe version of {@link #next}. */
+    /** Unsafe version of {@link #next() next}. */
     public static long nnext(long struct) { return memGetAddress(struct + XrEventDataSpaceEraseCompleteFB.NEXT); }
-    /** Unsafe version of {@link #requestId}. */
+    /** Unsafe version of {@link #requestId() requestId}. */
     public static long nrequestId(long struct) { return memGetLong(struct + XrEventDataSpaceEraseCompleteFB.REQUESTID); }
-    /** Unsafe version of {@link #result}. */
+    /** Unsafe version of {@link #result() result}. */
     public static int nresult(long struct) { return memGetInt(struct + XrEventDataSpaceEraseCompleteFB.RESULT); }
-    /** Unsafe version of {@link #space}. */
+    /** Unsafe version of {@link #space() space}. */
     public static long nspace(long struct) { return memGetAddress(struct + XrEventDataSpaceEraseCompleteFB.SPACE); }
-    /** Unsafe version of {@link #uuid}. */
+    /** Unsafe version of {@link #uuid() uuid}. */
     public static XrUuidEXT nuuid(long struct) { return XrUuidEXT.create(struct + XrEventDataSpaceEraseCompleteFB.UUID); }
-    /** Unsafe version of {@link #location}. */
+    /** Unsafe version of {@link #location() location}. */
     public static int nlocation(long struct) { return memGetInt(struct + XrEventDataSpaceEraseCompleteFB.LOCATION); }
 
     /** Unsafe version of {@link #type(int) type}. */
@@ -328,25 +321,19 @@ public class XrEventDataSpaceEraseCompleteFB extends Struct<XrEventDataSpaceEras
         }
 
         /** @return the value of the {@code type} field. */
-        @NativeType("XrStructureType")
-        public int type() { return XrEventDataSpaceEraseCompleteFB.ntype(address()); }
+        public @NativeType("XrStructureType") int type() { return XrEventDataSpaceEraseCompleteFB.ntype(address()); }
         /** @return the value of the {@code next} field. */
-        @NativeType("void const *")
-        public long next() { return XrEventDataSpaceEraseCompleteFB.nnext(address()); }
+        public @NativeType("void const *") long next() { return XrEventDataSpaceEraseCompleteFB.nnext(address()); }
         /** @return the value of the {@code requestId} field. */
-        @NativeType("XrAsyncRequestIdFB")
-        public long requestId() { return XrEventDataSpaceEraseCompleteFB.nrequestId(address()); }
+        public @NativeType("XrAsyncRequestIdFB") long requestId() { return XrEventDataSpaceEraseCompleteFB.nrequestId(address()); }
         /** @return the value of the {@code result} field. */
-        @NativeType("XrResult")
-        public int result() { return XrEventDataSpaceEraseCompleteFB.nresult(address()); }
+        public @NativeType("XrResult") int result() { return XrEventDataSpaceEraseCompleteFB.nresult(address()); }
         /** @return the value of the {@code space} field. */
-        @NativeType("XrSpace")
-        public long space() { return XrEventDataSpaceEraseCompleteFB.nspace(address()); }
+        public @NativeType("XrSpace") long space() { return XrEventDataSpaceEraseCompleteFB.nspace(address()); }
         /** @return a {@link XrUuidEXT} view of the {@code uuid} field. */
         public XrUuidEXT uuid() { return XrEventDataSpaceEraseCompleteFB.nuuid(address()); }
         /** @return the value of the {@code location} field. */
-        @NativeType("XrSpaceStorageLocationFB")
-        public int location() { return XrEventDataSpaceEraseCompleteFB.nlocation(address()); }
+        public @NativeType("XrSpaceStorageLocationFB") int location() { return XrEventDataSpaceEraseCompleteFB.nlocation(address()); }
 
         /** Sets the specified value to the {@code type} field. */
         public XrEventDataSpaceEraseCompleteFB.Buffer type(@NativeType("XrStructureType") int value) { XrEventDataSpaceEraseCompleteFB.ntype(address(), value); return this; }

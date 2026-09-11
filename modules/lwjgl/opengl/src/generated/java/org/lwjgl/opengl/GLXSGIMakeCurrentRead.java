@@ -5,12 +5,23 @@
  */
 package org.lwjgl.opengl;
 
-import org.lwjgl.system.*;
+import java.lang.foreign.*;
 
-import static org.lwjgl.system.Checks.*;
-import static org.lwjgl.system.JNI.*;
+import org.lwjgl.system.*;
+import org.lwjgl.system.ffm.*;
+
+import static org.lwjgl.system.ffm.FFM.*;
 
 public class GLXSGIMakeCurrentRead {
+
+    public static final Binding $ = ffmGenerate(Binding.class, GL.LIBRARY_CONFIG);
+
+    @FFMFunctionAddress
+    @FFMPrefix("glX")
+    public interface Binding {
+        @FFMBooleanInt boolean MakeCurrentReadSGI(MemorySegment __functionAddress, @FFMPointer long display, @FFMNullable @FFMPointer long draw, @FFMNullable @FFMPointer long read, @FFMNullable @FFMPointer long ctx);
+        @FFMPointer long GetCurrentReadDrawableSGI(MemorySegment __functionAddress);
+    }
 
     protected GLXSGIMakeCurrentRead() {
         throw new UnsupportedOperationException();
@@ -19,26 +30,17 @@ public class GLXSGIMakeCurrentRead {
     // --- [ glXMakeCurrentReadSGI ] ---
 
     /** {@code Bool glXMakeCurrentReadSGI(Display * display, GLXDrawable draw, GLXDrawable read, GLXContext ctx)} */
-    @NativeType("Bool")
-    public static boolean glXMakeCurrentReadSGI(@NativeType("Display *") long display, @NativeType("GLXDrawable") long draw, @NativeType("GLXDrawable") long read, @NativeType("GLXContext") long ctx) {
-        long __functionAddress = GL.getCapabilitiesGLXClient().glXMakeCurrentReadSGI;
-        if (CHECKS) {
-            check(__functionAddress);
-            check(display);
-        }
-        return callPPPPI(display, draw, read, ctx, __functionAddress) != 0;
+    public static @NativeType("Bool") boolean glXMakeCurrentReadSGI(@NativeType("Display *") long display, @NativeType("GLXDrawable") long draw, @NativeType("GLXDrawable") long read, @NativeType("GLXContext") long ctx) {
+        var __functionAddress = GL.getCapabilitiesGLXClient().glXMakeCurrentReadSGI;
+        return $.MakeCurrentReadSGI(__functionAddress, display, draw, read, ctx);
     }
 
     // --- [ glXGetCurrentReadDrawableSGI ] ---
 
     /** {@code GLXDrawable glXGetCurrentReadDrawableSGI(void)} */
-    @NativeType("GLXDrawable")
-    public static long glXGetCurrentReadDrawableSGI() {
-        long __functionAddress = GL.getCapabilitiesGLXClient().glXGetCurrentReadDrawableSGI;
-        if (CHECKS) {
-            check(__functionAddress);
-        }
-        return callP(__functionAddress);
+    public static @NativeType("GLXDrawable") long glXGetCurrentReadDrawableSGI() {
+        var __functionAddress = GL.getCapabilitiesGLXClient().glXGetCurrentReadDrawableSGI;
+        return $.GetCurrentReadDrawableSGI(__functionAddress);
     }
 
 }

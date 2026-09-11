@@ -5,12 +5,22 @@
  */
 package org.lwjgl.openxr;
 
-import org.lwjgl.system.*;
+import java.lang.foreign.*;
 
-import static org.lwjgl.system.Checks.*;
-import static org.lwjgl.system.JNI.*;
+import org.lwjgl.system.*;
+import org.lwjgl.system.ffm.*;
+
+import static org.lwjgl.system.ffm.FFM.*;
 
 public class KHROpenGLEnable {
+
+    public static final Binding $ = ffmGenerate(Binding.class, XR.LIBRARY_CONFIG);
+
+    @FFMFunctionAddress
+    @FFMPrefix("xr")
+    public interface Binding {
+        int GetOpenGLGraphicsRequirementsKHR(MemorySegment __functionAddress, @FFMPointer long instance, long systemId, @FFMPointer long graphicsRequirements);
+    }
 
     public static final int XR_KHR_opengl_enable_SPEC_VERSION = 12;
 
@@ -32,16 +42,12 @@ public class KHROpenGLEnable {
 
     /** {@code XrResult xrGetOpenGLGraphicsRequirementsKHR(XrInstance instance, XrSystemId systemId, XrGraphicsRequirementsOpenGLKHR * graphicsRequirements)} */
     public static int nxrGetOpenGLGraphicsRequirementsKHR(XrInstance instance, long systemId, long graphicsRequirements) {
-        long __functionAddress = instance.getCapabilities().xrGetOpenGLGraphicsRequirementsKHR;
-        if (CHECKS) {
-            check(__functionAddress);
-        }
-        return callPJPI(instance.address(), systemId, graphicsRequirements, __functionAddress);
+        var __functionAddress = instance.capabilities().xrGetOpenGLGraphicsRequirementsKHR;
+        return $.GetOpenGLGraphicsRequirementsKHR(__functionAddress, instance.address(), systemId, graphicsRequirements);
     }
 
     /** {@code XrResult xrGetOpenGLGraphicsRequirementsKHR(XrInstance instance, XrSystemId systemId, XrGraphicsRequirementsOpenGLKHR * graphicsRequirements)} */
-    @NativeType("XrResult")
-    public static int xrGetOpenGLGraphicsRequirementsKHR(XrInstance instance, @NativeType("XrSystemId") long systemId, @NativeType("XrGraphicsRequirementsOpenGLKHR *") XrGraphicsRequirementsOpenGLKHR graphicsRequirements) {
+    public static @NativeType("XrResult") int xrGetOpenGLGraphicsRequirementsKHR(XrInstance instance, @NativeType("XrSystemId") long systemId, @NativeType("XrGraphicsRequirementsOpenGLKHR *") XrGraphicsRequirementsOpenGLKHR graphicsRequirements) {
         return nxrGetOpenGLGraphicsRequirementsKHR(instance, systemId, graphicsRequirements.address());
     }
 

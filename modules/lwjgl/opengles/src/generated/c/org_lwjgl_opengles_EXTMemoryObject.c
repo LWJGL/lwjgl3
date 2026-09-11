@@ -6,23 +6,23 @@
 #include "common_tools.h"
 #include "opengles.h"
 
-typedef void (APIENTRY *glGetUnsignedBytevEXTPROC) (jint, uintptr_t);
-typedef void (APIENTRY *glGetUnsignedBytei_vEXTPROC) (jint, jint, uintptr_t);
-typedef void (APIENTRY *glDeleteMemoryObjectsEXTPROC) (jint, uintptr_t);
-typedef jboolean (APIENTRY *glIsMemoryObjectEXTPROC) (jint);
-typedef void (APIENTRY *glCreateMemoryObjectsEXTPROC) (jint, uintptr_t);
-typedef void (APIENTRY *glMemoryObjectParameterivEXTPROC) (jint, jint, uintptr_t);
-typedef void (APIENTRY *glGetMemoryObjectParameterivEXTPROC) (jint, jint, uintptr_t);
-typedef void (APIENTRY *glTexStorageMem2DEXTPROC) (jint, jint, jint, jint, jint, jint, jlong);
-typedef void (APIENTRY *glTexStorageMem2DMultisampleEXTPROC) (jint, jint, jint, jint, jint, jboolean, jint, jlong);
-typedef void (APIENTRY *glTexStorageMem3DEXTPROC) (jint, jint, jint, jint, jint, jint, jint, jlong);
-typedef void (APIENTRY *glTexStorageMem3DMultisampleEXTPROC) (jint, jint, jint, jint, jint, jint, jboolean, jint, jlong);
-typedef void (APIENTRY *glBufferStorageMemEXTPROC) (jint, uintptr_t, jint, jlong);
-typedef void (APIENTRY *glTextureStorageMem2DEXTPROC) (jint, jint, jint, jint, jint, jint, jlong);
-typedef void (APIENTRY *glTextureStorageMem2DMultisampleEXTPROC) (jint, jint, jint, jint, jint, jboolean, jint, jlong);
-typedef void (APIENTRY *glTextureStorageMem3DEXTPROC) (jint, jint, jint, jint, jint, jint, jint, jlong);
-typedef void (APIENTRY *glTextureStorageMem3DMultisampleEXTPROC) (jint, jint, jint, jint, jint, jint, jboolean, jint, jlong);
-typedef void (APIENTRY *glNamedBufferStorageMemEXTPROC) (jint, uintptr_t, jint, jlong);
+typedef void (*glGetUnsignedBytevEXTPROC) (jint, uintptr_t);
+typedef void (*glGetUnsignedBytei_vEXTPROC) (jint, jint, uintptr_t);
+typedef void (*glDeleteMemoryObjectsEXTPROC) (jint, uintptr_t);
+typedef jboolean (*glIsMemoryObjectEXTPROC) (jint);
+typedef void (*glCreateMemoryObjectsEXTPROC) (jint, uintptr_t);
+typedef void (*glMemoryObjectParameterivEXTPROC) (jint, jint, uintptr_t);
+typedef void (*glGetMemoryObjectParameterivEXTPROC) (jint, jint, uintptr_t);
+typedef void (*glTexStorageMem2DEXTPROC) (jint, jint, jint, jint, jint, jint, jlong);
+typedef void (*glTexStorageMem2DMultisampleEXTPROC) (jint, jint, jint, jint, jint, jboolean, jint, jlong);
+typedef void (*glTexStorageMem3DEXTPROC) (jint, jint, jint, jint, jint, jint, jint, jlong);
+typedef void (*glTexStorageMem3DMultisampleEXTPROC) (jint, jint, jint, jint, jint, jint, jboolean, jint, jlong);
+typedef void (*glBufferStorageMemEXTPROC) (jint, uintptr_t, jint, jlong);
+typedef void (*glTextureStorageMem2DEXTPROC) (jint, jint, jint, jint, jint, jint, jlong);
+typedef void (*glTextureStorageMem2DMultisampleEXTPROC) (jint, jint, jint, jint, jint, jboolean, jint, jlong);
+typedef void (*glTextureStorageMem3DEXTPROC) (jint, jint, jint, jint, jint, jint, jint, jlong);
+typedef void (*glTextureStorageMem3DMultisampleEXTPROC) (jint, jint, jint, jint, jint, jint, jboolean, jint, jlong);
+typedef void (*glNamedBufferStorageMemEXTPROC) (jint, uintptr_t, jint, jlong);
 
 EXTERN_C_ENTER
 
@@ -40,7 +40,7 @@ JNIEXPORT void JNICALL Java_org_lwjgl_opengles_EXTMemoryObject_nglGetUnsignedByt
     glGetUnsignedBytei_vEXT(target, index, data);
 }
 
-JNIEXPORT void JNICALL Java_org_lwjgl_opengles_EXTMemoryObject_nglDeleteMemoryObjectsEXT__IJ(JNIEnv *__env, jclass clazz, jint n, jlong memoryObjectsAddress) {
+JNIEXPORT void JNICALL Java_org_lwjgl_opengles_EXTMemoryObject_nglDeleteMemoryObjectsEXT(JNIEnv *__env, jclass clazz, jint n, jlong memoryObjectsAddress) {
     glDeleteMemoryObjectsEXTPROC glDeleteMemoryObjectsEXT = (glDeleteMemoryObjectsEXTPROC)tlsGetFunction(451);
     uintptr_t memoryObjects = (uintptr_t)memoryObjectsAddress;
     UNUSED_PARAM(clazz)
@@ -53,21 +53,21 @@ JNIEXPORT jboolean JNICALL Java_org_lwjgl_opengles_EXTMemoryObject_glIsMemoryObj
     return glIsMemoryObjectEXT(memoryObject);
 }
 
-JNIEXPORT void JNICALL Java_org_lwjgl_opengles_EXTMemoryObject_nglCreateMemoryObjectsEXT__IJ(JNIEnv *__env, jclass clazz, jint n, jlong memoryObjectsAddress) {
+JNIEXPORT void JNICALL Java_org_lwjgl_opengles_EXTMemoryObject_nglCreateMemoryObjectsEXT(JNIEnv *__env, jclass clazz, jint n, jlong memoryObjectsAddress) {
     glCreateMemoryObjectsEXTPROC glCreateMemoryObjectsEXT = (glCreateMemoryObjectsEXTPROC)tlsGetFunction(453);
     uintptr_t memoryObjects = (uintptr_t)memoryObjectsAddress;
     UNUSED_PARAM(clazz)
     glCreateMemoryObjectsEXT(n, memoryObjects);
 }
 
-JNIEXPORT void JNICALL Java_org_lwjgl_opengles_EXTMemoryObject_nglMemoryObjectParameterivEXT__IIJ(JNIEnv *__env, jclass clazz, jint memoryObject, jint pname, jlong paramsAddress) {
+JNIEXPORT void JNICALL Java_org_lwjgl_opengles_EXTMemoryObject_nglMemoryObjectParameterivEXT(JNIEnv *__env, jclass clazz, jint memoryObject, jint pname, jlong paramsAddress) {
     glMemoryObjectParameterivEXTPROC glMemoryObjectParameterivEXT = (glMemoryObjectParameterivEXTPROC)tlsGetFunction(454);
     uintptr_t params = (uintptr_t)paramsAddress;
     UNUSED_PARAM(clazz)
     glMemoryObjectParameterivEXT(memoryObject, pname, params);
 }
 
-JNIEXPORT void JNICALL Java_org_lwjgl_opengles_EXTMemoryObject_nglGetMemoryObjectParameterivEXT__IIJ(JNIEnv *__env, jclass clazz, jint memoryObject, jint pname, jlong paramsAddress) {
+JNIEXPORT void JNICALL Java_org_lwjgl_opengles_EXTMemoryObject_nglGetMemoryObjectParameterivEXT(JNIEnv *__env, jclass clazz, jint memoryObject, jint pname, jlong paramsAddress) {
     glGetMemoryObjectParameterivEXTPROC glGetMemoryObjectParameterivEXT = (glGetMemoryObjectParameterivEXTPROC)tlsGetFunction(455);
     uintptr_t params = (uintptr_t)paramsAddress;
     UNUSED_PARAM(clazz)

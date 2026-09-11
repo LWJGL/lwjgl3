@@ -5,15 +5,26 @@
  */
 package org.lwjgl.openxr;
 
+import java.lang.foreign.*;
 import java.nio.*;
 
 import org.lwjgl.system.*;
+import org.lwjgl.system.ffm.*;
 
 import static org.lwjgl.system.Checks.*;
-import static org.lwjgl.system.JNI.*;
 import static org.lwjgl.system.MemoryUtil.*;
+import static org.lwjgl.system.ffm.FFM.*;
 
 public class BDSpatialScene {
+
+    public static final Binding $ = ffmGenerate(Binding.class, XR.LIBRARY_CONFIG);
+
+    @FFMFunctionAddress
+    @FFMPrefix("xr")
+    public interface Binding {
+        int CaptureSceneAsyncBD(MemorySegment __functionAddress, @FFMPointer long provider, @FFMPointer long info, @FFMPointer long future);
+        int CaptureSceneCompleteBD(MemorySegment __functionAddress, @FFMPointer long provider, long future, @FFMPointer long completion);
+    }
 
     public static final int XR_BD_spatial_scene_SPEC_VERSION = 1;
 
@@ -35,16 +46,12 @@ public class BDSpatialScene {
 
     /** {@code XrResult xrCaptureSceneAsyncBD(XrSenseDataProviderBD provider, XrSceneCaptureInfoBD const * info, XrFutureEXT * future)} */
     public static int nxrCaptureSceneAsyncBD(XrSenseDataProviderBD provider, long info, long future) {
-        long __functionAddress = provider.getCapabilities().xrCaptureSceneAsyncBD;
-        if (CHECKS) {
-            check(__functionAddress);
-        }
-        return callPPPI(provider.address(), info, future, __functionAddress);
+        var __functionAddress = provider.capabilities().xrCaptureSceneAsyncBD;
+        return $.CaptureSceneAsyncBD(__functionAddress, provider.address(), info, future);
     }
 
     /** {@code XrResult xrCaptureSceneAsyncBD(XrSenseDataProviderBD provider, XrSceneCaptureInfoBD const * info, XrFutureEXT * future)} */
-    @NativeType("XrResult")
-    public static int xrCaptureSceneAsyncBD(XrSenseDataProviderBD provider, @NativeType("XrSceneCaptureInfoBD const *") XrSceneCaptureInfoBD info, @NativeType("XrFutureEXT *") LongBuffer future) {
+    public static @NativeType("XrResult") int xrCaptureSceneAsyncBD(XrSenseDataProviderBD provider, @NativeType("XrSceneCaptureInfoBD const *") XrSceneCaptureInfoBD info, @NativeType("XrFutureEXT *") LongBuffer future) {
         if (CHECKS) {
             check(future, 1);
         }
@@ -55,16 +62,12 @@ public class BDSpatialScene {
 
     /** {@code XrResult xrCaptureSceneCompleteBD(XrSenseDataProviderBD provider, XrFutureEXT future, XrFutureCompletionEXT * completion)} */
     public static int nxrCaptureSceneCompleteBD(XrSenseDataProviderBD provider, long future, long completion) {
-        long __functionAddress = provider.getCapabilities().xrCaptureSceneCompleteBD;
-        if (CHECKS) {
-            check(__functionAddress);
-        }
-        return callPJPI(provider.address(), future, completion, __functionAddress);
+        var __functionAddress = provider.capabilities().xrCaptureSceneCompleteBD;
+        return $.CaptureSceneCompleteBD(__functionAddress, provider.address(), future, completion);
     }
 
     /** {@code XrResult xrCaptureSceneCompleteBD(XrSenseDataProviderBD provider, XrFutureEXT future, XrFutureCompletionEXT * completion)} */
-    @NativeType("XrResult")
-    public static int xrCaptureSceneCompleteBD(XrSenseDataProviderBD provider, @NativeType("XrFutureEXT") long future, @NativeType("XrFutureCompletionEXT *") XrFutureCompletionEXT completion) {
+    public static @NativeType("XrResult") int xrCaptureSceneCompleteBD(XrSenseDataProviderBD provider, @NativeType("XrFutureEXT") long future, @NativeType("XrFutureCompletionEXT *") XrFutureCompletionEXT completion) {
         return nxrCaptureSceneCompleteBD(provider, future, completion.address());
     }
 

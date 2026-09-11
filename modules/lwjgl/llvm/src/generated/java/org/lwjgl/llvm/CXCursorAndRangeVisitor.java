@@ -11,10 +11,12 @@ import java.nio.*;
 
 import org.lwjgl.*;
 import org.lwjgl.system.*;
+import org.lwjgl.system.Struct;
+import org.lwjgl.system.ffm.*;
 
 import static org.lwjgl.system.Checks.*;
 import static org.lwjgl.system.MemoryUtil.*;
-import static org.lwjgl.system.MemoryStack.*;
+import static org.lwjgl.system.ffm.FFM.*;
 
 /**
  * <pre>{@code
@@ -37,9 +39,9 @@ public class CXCursorAndRangeVisitor extends Struct<CXCursorAndRangeVisitor> imp
         VISIT;
 
     static {
-        java.util.Objects.requireNonNull(CXCursorAndRangeVisitI.DESCRIPTOR);
+        java.util.Objects.requireNonNull(CXCursorAndRangeVisit.$);
 
-        Layout layout = __struct(
+        var layout = __struct(
             __member(POINTER_SIZE),
             __member(POINTER_SIZE)
         );
@@ -50,6 +52,15 @@ public class CXCursorAndRangeVisitor extends Struct<CXCursorAndRangeVisitor> imp
         CONTEXT = layout.offsetof(0);
         VISIT = layout.offsetof(1);
     }
+
+    /** Native layout model for by-value calls. */
+    public interface FFM {}
+
+    /** The FFM binder for this struct. */
+    public static final StructBinder<FFM> $ = ffmStruct(FFM.class, LLVMCore.LazyInit.BINDER_CONFIG)
+        .m("context", opaque.p())
+        .m("visit", opaque.p())
+        .build();
 
     protected CXCursorAndRangeVisitor(long address, @Nullable ByteBuffer container) {
         super(address, container);
@@ -67,32 +78,30 @@ public class CXCursorAndRangeVisitor extends Struct<CXCursorAndRangeVisitor> imp
      * <p>The created instance holds a strong reference to the container object.</p>
      */
     public CXCursorAndRangeVisitor(ByteBuffer container) {
-        super(memAddress(container), __checkContainer(container, SIZEOF));
+        __checkContainer(container, SIZEOF);
+        super(memAddress(container), container);
     }
 
     @Override
     public int sizeof() { return SIZEOF; }
 
     /** @return the value of the {@code context} field. */
-    @NativeType("void *")
-    public long context() { return ncontext(address()); }
+    public @NativeType("void *") long context() { return ncontext(address()); }
     /** @return the value of the {@code visit} field. */
-    @NativeType("enum CXVisitorResult (*) (void *, CXCursor, CXSourceRange)")
-    public CXCursorAndRangeVisit visit() { return nvisit(address()); }
+    public @NativeType("enum CXVisitorResult (*) (void *, CXCursor, CXSourceRange)") CXCursorAndRangeVisit visit() { return nvisit(address()); }
 
     /** Sets the specified value to the {@code context} field. */
     public CXCursorAndRangeVisitor context(@NativeType("void *") long value) { ncontext(address(), value); return this; }
     /** Sets the specified value to the {@code visit} field. */
-    public CXCursorAndRangeVisitor visit(@NativeType("enum CXVisitorResult (*) (void *, CXCursor, CXSourceRange)") CXCursorAndRangeVisitI value) { nvisit(address(), value); return this; }
+    public CXCursorAndRangeVisitor visit(@NativeType("enum CXVisitorResult (*) (void *, CXCursor, CXSourceRange)") CXCursorAndRangeVisit value) { nvisit(address(), value); return this; }
 
     /** Initializes this struct with the specified values. */
     public CXCursorAndRangeVisitor set(
         long context,
-        CXCursorAndRangeVisitI visit
+        CXCursorAndRangeVisit visit
     ) {
         context(context);
         visit(visit);
-
         return this;
     }
 
@@ -122,7 +131,7 @@ public class CXCursorAndRangeVisitor extends Struct<CXCursorAndRangeVisitor> imp
 
     /** Returns a new {@code CXCursorAndRangeVisitor} instance allocated with {@link BufferUtils}. */
     public static CXCursorAndRangeVisitor create() {
-        ByteBuffer container = BufferUtils.createByteBuffer(SIZEOF);
+        var container = BufferUtils.createByteBuffer(SIZEOF);
         return new CXCursorAndRangeVisitor(memAddress(container), container);
     }
 
@@ -160,7 +169,7 @@ public class CXCursorAndRangeVisitor extends Struct<CXCursorAndRangeVisitor> imp
      * @param capacity the buffer capacity
      */
     public static CXCursorAndRangeVisitor.Buffer create(int capacity) {
-        ByteBuffer container = __create(capacity, SIZEOF);
+        var container = __create(capacity, SIZEOF);
         return new Buffer(memAddress(container), container, -1, 0, capacity, capacity);
     }
 
@@ -219,15 +228,15 @@ public class CXCursorAndRangeVisitor extends Struct<CXCursorAndRangeVisitor> imp
 
     // -----------------------------------
 
-    /** Unsafe version of {@link #context}. */
+    /** Unsafe version of {@link #context() context}. */
     public static long ncontext(long struct) { return memGetAddress(struct + CXCursorAndRangeVisitor.CONTEXT); }
-    /** Unsafe version of {@link #visit}. */
+    /** Unsafe version of {@link #visit() visit}. */
     public static CXCursorAndRangeVisit nvisit(long struct) { return CXCursorAndRangeVisit.create(memGetAddress(struct + CXCursorAndRangeVisitor.VISIT)); }
 
     /** Unsafe version of {@link #context(long) context}. */
     public static void ncontext(long struct, long value) { memPutAddress(struct + CXCursorAndRangeVisitor.CONTEXT, check(value)); }
-    /** Unsafe version of {@link #visit(CXCursorAndRangeVisitI) visit}. */
-    public static void nvisit(long struct, CXCursorAndRangeVisitI value) { memPutAddress(struct + CXCursorAndRangeVisitor.VISIT, value.address()); }
+    /** Unsafe version of {@link #visit(CXCursorAndRangeVisit) visit}. */
+    public static void nvisit(long struct, CXCursorAndRangeVisit value) { memPutAddress(struct + CXCursorAndRangeVisitor.VISIT, value.address()); }
 
     /**
      * Validates pointer members that should not be {@code NULL}.
@@ -283,16 +292,14 @@ public class CXCursorAndRangeVisitor extends Struct<CXCursorAndRangeVisitor> imp
         }
 
         /** @return the value of the {@code context} field. */
-        @NativeType("void *")
-        public long context() { return CXCursorAndRangeVisitor.ncontext(address()); }
+        public @NativeType("void *") long context() { return CXCursorAndRangeVisitor.ncontext(address()); }
         /** @return the value of the {@code visit} field. */
-        @NativeType("enum CXVisitorResult (*) (void *, CXCursor, CXSourceRange)")
-        public CXCursorAndRangeVisit visit() { return CXCursorAndRangeVisitor.nvisit(address()); }
+        public @NativeType("enum CXVisitorResult (*) (void *, CXCursor, CXSourceRange)") CXCursorAndRangeVisit visit() { return CXCursorAndRangeVisitor.nvisit(address()); }
 
         /** Sets the specified value to the {@code context} field. */
         public CXCursorAndRangeVisitor.Buffer context(@NativeType("void *") long value) { CXCursorAndRangeVisitor.ncontext(address(), value); return this; }
         /** Sets the specified value to the {@code visit} field. */
-        public CXCursorAndRangeVisitor.Buffer visit(@NativeType("enum CXVisitorResult (*) (void *, CXCursor, CXSourceRange)") CXCursorAndRangeVisitI value) { CXCursorAndRangeVisitor.nvisit(address(), value); return this; }
+        public CXCursorAndRangeVisitor.Buffer visit(@NativeType("enum CXVisitorResult (*) (void *, CXCursor, CXSourceRange)") CXCursorAndRangeVisit value) { CXCursorAndRangeVisitor.nvisit(address(), value); return this; }
 
     }
 

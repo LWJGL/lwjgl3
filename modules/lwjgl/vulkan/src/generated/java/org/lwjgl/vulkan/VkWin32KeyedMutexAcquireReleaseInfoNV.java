@@ -14,7 +14,6 @@ import org.lwjgl.system.*;
 
 import static org.lwjgl.system.Checks.*;
 import static org.lwjgl.system.MemoryUtil.*;
-import static org.lwjgl.system.MemoryStack.*;
 
 /**
  * <pre>{@code
@@ -51,7 +50,7 @@ public class VkWin32KeyedMutexAcquireReleaseInfoNV extends Struct<VkWin32KeyedMu
         PRELEASEKEYS;
 
     static {
-        Layout layout = __struct(
+        var layout = __struct(
             __member(4),
             __member(POINTER_SIZE),
             __member(4),
@@ -93,39 +92,31 @@ public class VkWin32KeyedMutexAcquireReleaseInfoNV extends Struct<VkWin32KeyedMu
      * <p>The created instance holds a strong reference to the container object.</p>
      */
     public VkWin32KeyedMutexAcquireReleaseInfoNV(ByteBuffer container) {
-        super(memAddress(container), __checkContainer(container, SIZEOF));
+        __checkContainer(container, SIZEOF);
+        super(memAddress(container), container);
     }
 
     @Override
     public int sizeof() { return SIZEOF; }
 
     /** @return the value of the {@code sType} field. */
-    @NativeType("VkStructureType")
-    public int sType() { return nsType(address()); }
+    public @NativeType("VkStructureType") int sType() { return nsType(address()); }
     /** @return the value of the {@code pNext} field. */
-    @NativeType("void const *")
-    public long pNext() { return npNext(address()); }
+    public @NativeType("void const *") long pNext() { return npNext(address()); }
     /** @return the value of the {@code acquireCount} field. */
-    @NativeType("uint32_t")
-    public int acquireCount() { return nacquireCount(address()); }
+    public @NativeType("uint32_t") int acquireCount() { return nacquireCount(address()); }
     /** @return a {@link LongBuffer} view of the data pointed to by the {@code pAcquireSyncs} field. */
-    @NativeType("VkDeviceMemory const *")
-    public @Nullable LongBuffer pAcquireSyncs() { return npAcquireSyncs(address()); }
+    public @Nullable @NativeType("VkDeviceMemory const *") LongBuffer pAcquireSyncs() { return npAcquireSyncs(address()); }
     /** @return a {@link LongBuffer} view of the data pointed to by the {@code pAcquireKeys} field. */
-    @NativeType("uint64_t const *")
-    public @Nullable LongBuffer pAcquireKeys() { return npAcquireKeys(address()); }
+    public @Nullable @NativeType("uint64_t const *") LongBuffer pAcquireKeys() { return npAcquireKeys(address()); }
     /** @return a {@link IntBuffer} view of the data pointed to by the {@code pAcquireTimeoutMilliseconds} field. */
-    @NativeType("uint32_t const *")
-    public @Nullable IntBuffer pAcquireTimeoutMilliseconds() { return npAcquireTimeoutMilliseconds(address()); }
+    public @Nullable @NativeType("uint32_t const *") IntBuffer pAcquireTimeoutMilliseconds() { return npAcquireTimeoutMilliseconds(address()); }
     /** @return the value of the {@code releaseCount} field. */
-    @NativeType("uint32_t")
-    public int releaseCount() { return nreleaseCount(address()); }
+    public @NativeType("uint32_t") int releaseCount() { return nreleaseCount(address()); }
     /** @return a {@link LongBuffer} view of the data pointed to by the {@code pReleaseSyncs} field. */
-    @NativeType("VkDeviceMemory const *")
-    public @Nullable LongBuffer pReleaseSyncs() { return npReleaseSyncs(address()); }
+    public @Nullable @NativeType("VkDeviceMemory const *") LongBuffer pReleaseSyncs() { return npReleaseSyncs(address()); }
     /** @return a {@link LongBuffer} view of the data pointed to by the {@code pReleaseKeys} field. */
-    @NativeType("uint64_t const *")
-    public @Nullable LongBuffer pReleaseKeys() { return npReleaseKeys(address()); }
+    public @Nullable @NativeType("uint64_t const *") LongBuffer pReleaseKeys() { return npReleaseKeys(address()); }
 
     /** Sets the specified value to the {@code sType} field. */
     public VkWin32KeyedMutexAcquireReleaseInfoNV sType(@NativeType("VkStructureType") int value) { nsType(address(), value); return this; }
@@ -169,7 +160,6 @@ public class VkWin32KeyedMutexAcquireReleaseInfoNV extends Struct<VkWin32KeyedMu
         releaseCount(releaseCount);
         pReleaseSyncs(pReleaseSyncs);
         pReleaseKeys(pReleaseKeys);
-
         return this;
     }
 
@@ -199,7 +189,7 @@ public class VkWin32KeyedMutexAcquireReleaseInfoNV extends Struct<VkWin32KeyedMu
 
     /** Returns a new {@code VkWin32KeyedMutexAcquireReleaseInfoNV} instance allocated with {@link BufferUtils}. */
     public static VkWin32KeyedMutexAcquireReleaseInfoNV create() {
-        ByteBuffer container = BufferUtils.createByteBuffer(SIZEOF);
+        var container = BufferUtils.createByteBuffer(SIZEOF);
         return new VkWin32KeyedMutexAcquireReleaseInfoNV(memAddress(container), container);
     }
 
@@ -237,7 +227,7 @@ public class VkWin32KeyedMutexAcquireReleaseInfoNV extends Struct<VkWin32KeyedMu
      * @param capacity the buffer capacity
      */
     public static VkWin32KeyedMutexAcquireReleaseInfoNV.Buffer create(int capacity) {
-        ByteBuffer container = __create(capacity, SIZEOF);
+        var container = __create(capacity, SIZEOF);
         return new Buffer(memAddress(container), container, -1, 0, capacity, capacity);
     }
 
@@ -296,11 +286,11 @@ public class VkWin32KeyedMutexAcquireReleaseInfoNV extends Struct<VkWin32KeyedMu
 
     // -----------------------------------
 
-    /** Unsafe version of {@link #sType}. */
+    /** Unsafe version of {@link #sType() sType}. */
     public static int nsType(long struct) { return memGetInt(struct + VkWin32KeyedMutexAcquireReleaseInfoNV.STYPE); }
-    /** Unsafe version of {@link #pNext}. */
+    /** Unsafe version of {@link #pNext() pNext}. */
     public static long npNext(long struct) { return memGetAddress(struct + VkWin32KeyedMutexAcquireReleaseInfoNV.PNEXT); }
-    /** Unsafe version of {@link #acquireCount}. */
+    /** Unsafe version of {@link #acquireCount() acquireCount}. */
     public static int nacquireCount(long struct) { return memGetInt(struct + VkWin32KeyedMutexAcquireReleaseInfoNV.ACQUIRECOUNT); }
     /** Unsafe version of {@link #pAcquireSyncs() pAcquireSyncs}. */
     public static @Nullable LongBuffer npAcquireSyncs(long struct) { return memLongBufferSafe(memGetAddress(struct + VkWin32KeyedMutexAcquireReleaseInfoNV.PACQUIRESYNCS), nacquireCount(struct)); }
@@ -308,7 +298,7 @@ public class VkWin32KeyedMutexAcquireReleaseInfoNV extends Struct<VkWin32KeyedMu
     public static @Nullable LongBuffer npAcquireKeys(long struct) { return memLongBufferSafe(memGetAddress(struct + VkWin32KeyedMutexAcquireReleaseInfoNV.PACQUIREKEYS), nacquireCount(struct)); }
     /** Unsafe version of {@link #pAcquireTimeoutMilliseconds() pAcquireTimeoutMilliseconds}. */
     public static @Nullable IntBuffer npAcquireTimeoutMilliseconds(long struct) { return memIntBufferSafe(memGetAddress(struct + VkWin32KeyedMutexAcquireReleaseInfoNV.PACQUIRETIMEOUTMILLISECONDS), nacquireCount(struct)); }
-    /** Unsafe version of {@link #releaseCount}. */
+    /** Unsafe version of {@link #releaseCount() releaseCount}. */
     public static int nreleaseCount(long struct) { return memGetInt(struct + VkWin32KeyedMutexAcquireReleaseInfoNV.RELEASECOUNT); }
     /** Unsafe version of {@link #pReleaseSyncs() pReleaseSyncs}. */
     public static @Nullable LongBuffer npReleaseSyncs(long struct) { return memLongBufferSafe(memGetAddress(struct + VkWin32KeyedMutexAcquireReleaseInfoNV.PRELEASESYNCS), nreleaseCount(struct)); }
@@ -395,32 +385,23 @@ public class VkWin32KeyedMutexAcquireReleaseInfoNV extends Struct<VkWin32KeyedMu
         }
 
         /** @return the value of the {@code sType} field. */
-        @NativeType("VkStructureType")
-        public int sType() { return VkWin32KeyedMutexAcquireReleaseInfoNV.nsType(address()); }
+        public @NativeType("VkStructureType") int sType() { return VkWin32KeyedMutexAcquireReleaseInfoNV.nsType(address()); }
         /** @return the value of the {@code pNext} field. */
-        @NativeType("void const *")
-        public long pNext() { return VkWin32KeyedMutexAcquireReleaseInfoNV.npNext(address()); }
+        public @NativeType("void const *") long pNext() { return VkWin32KeyedMutexAcquireReleaseInfoNV.npNext(address()); }
         /** @return the value of the {@code acquireCount} field. */
-        @NativeType("uint32_t")
-        public int acquireCount() { return VkWin32KeyedMutexAcquireReleaseInfoNV.nacquireCount(address()); }
+        public @NativeType("uint32_t") int acquireCount() { return VkWin32KeyedMutexAcquireReleaseInfoNV.nacquireCount(address()); }
         /** @return a {@link LongBuffer} view of the data pointed to by the {@code pAcquireSyncs} field. */
-        @NativeType("VkDeviceMemory const *")
-        public @Nullable LongBuffer pAcquireSyncs() { return VkWin32KeyedMutexAcquireReleaseInfoNV.npAcquireSyncs(address()); }
+        public @Nullable @NativeType("VkDeviceMemory const *") LongBuffer pAcquireSyncs() { return VkWin32KeyedMutexAcquireReleaseInfoNV.npAcquireSyncs(address()); }
         /** @return a {@link LongBuffer} view of the data pointed to by the {@code pAcquireKeys} field. */
-        @NativeType("uint64_t const *")
-        public @Nullable LongBuffer pAcquireKeys() { return VkWin32KeyedMutexAcquireReleaseInfoNV.npAcquireKeys(address()); }
+        public @Nullable @NativeType("uint64_t const *") LongBuffer pAcquireKeys() { return VkWin32KeyedMutexAcquireReleaseInfoNV.npAcquireKeys(address()); }
         /** @return a {@link IntBuffer} view of the data pointed to by the {@code pAcquireTimeoutMilliseconds} field. */
-        @NativeType("uint32_t const *")
-        public @Nullable IntBuffer pAcquireTimeoutMilliseconds() { return VkWin32KeyedMutexAcquireReleaseInfoNV.npAcquireTimeoutMilliseconds(address()); }
+        public @Nullable @NativeType("uint32_t const *") IntBuffer pAcquireTimeoutMilliseconds() { return VkWin32KeyedMutexAcquireReleaseInfoNV.npAcquireTimeoutMilliseconds(address()); }
         /** @return the value of the {@code releaseCount} field. */
-        @NativeType("uint32_t")
-        public int releaseCount() { return VkWin32KeyedMutexAcquireReleaseInfoNV.nreleaseCount(address()); }
+        public @NativeType("uint32_t") int releaseCount() { return VkWin32KeyedMutexAcquireReleaseInfoNV.nreleaseCount(address()); }
         /** @return a {@link LongBuffer} view of the data pointed to by the {@code pReleaseSyncs} field. */
-        @NativeType("VkDeviceMemory const *")
-        public @Nullable LongBuffer pReleaseSyncs() { return VkWin32KeyedMutexAcquireReleaseInfoNV.npReleaseSyncs(address()); }
+        public @Nullable @NativeType("VkDeviceMemory const *") LongBuffer pReleaseSyncs() { return VkWin32KeyedMutexAcquireReleaseInfoNV.npReleaseSyncs(address()); }
         /** @return a {@link LongBuffer} view of the data pointed to by the {@code pReleaseKeys} field. */
-        @NativeType("uint64_t const *")
-        public @Nullable LongBuffer pReleaseKeys() { return VkWin32KeyedMutexAcquireReleaseInfoNV.npReleaseKeys(address()); }
+        public @Nullable @NativeType("uint64_t const *") LongBuffer pReleaseKeys() { return VkWin32KeyedMutexAcquireReleaseInfoNV.npReleaseKeys(address()); }
 
         /** Sets the specified value to the {@code sType} field. */
         public VkWin32KeyedMutexAcquireReleaseInfoNV.Buffer sType(@NativeType("VkStructureType") int value) { VkWin32KeyedMutexAcquireReleaseInfoNV.nsType(address(), value); return this; }

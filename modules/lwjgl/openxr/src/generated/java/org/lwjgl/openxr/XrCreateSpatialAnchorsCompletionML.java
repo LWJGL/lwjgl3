@@ -13,7 +13,6 @@ import org.lwjgl.*;
 import org.lwjgl.system.*;
 
 import static org.lwjgl.system.MemoryUtil.*;
-import static org.lwjgl.system.MemoryStack.*;
 
 /**
  * <pre>{@code
@@ -42,7 +41,7 @@ public class XrCreateSpatialAnchorsCompletionML extends Struct<XrCreateSpatialAn
         SPACES;
 
     static {
-        Layout layout = __struct(
+        var layout = __struct(
             __member(4),
             __member(POINTER_SIZE),
             __member(4),
@@ -76,27 +75,23 @@ public class XrCreateSpatialAnchorsCompletionML extends Struct<XrCreateSpatialAn
      * <p>The created instance holds a strong reference to the container object.</p>
      */
     public XrCreateSpatialAnchorsCompletionML(ByteBuffer container) {
-        super(memAddress(container), __checkContainer(container, SIZEOF));
+        __checkContainer(container, SIZEOF);
+        super(memAddress(container), container);
     }
 
     @Override
     public int sizeof() { return SIZEOF; }
 
     /** @return the value of the {@code type} field. */
-    @NativeType("XrStructureType")
-    public int type() { return ntype(address()); }
+    public @NativeType("XrStructureType") int type() { return ntype(address()); }
     /** @return the value of the {@code next} field. */
-    @NativeType("void *")
-    public long next() { return nnext(address()); }
+    public @NativeType("void *") long next() { return nnext(address()); }
     /** @return the value of the {@code futureResult} field. */
-    @NativeType("XrResult")
-    public int futureResult() { return nfutureResult(address()); }
+    public @NativeType("XrResult") int futureResult() { return nfutureResult(address()); }
     /** @return the value of the {@code spaceCount} field. */
-    @NativeType("uint32_t")
-    public int spaceCount() { return nspaceCount(address()); }
+    public @NativeType("uint32_t") int spaceCount() { return nspaceCount(address()); }
     /** @return a {@link PointerBuffer} view of the data pointed to by the {@code spaces} field. */
-    @NativeType("XrSpace *")
-    public @Nullable PointerBuffer spaces() { return nspaces(address()); }
+    public @Nullable @NativeType("XrSpace *") PointerBuffer spaces() { return nspaces(address()); }
 
     /** Sets the specified value to the {@code type} field. */
     public XrCreateSpatialAnchorsCompletionML type(@NativeType("XrStructureType") int value) { ntype(address(), value); return this; }
@@ -124,7 +119,6 @@ public class XrCreateSpatialAnchorsCompletionML extends Struct<XrCreateSpatialAn
         futureResult(futureResult);
         spaceCount(spaceCount);
         spaces(spaces);
-
         return this;
     }
 
@@ -154,7 +148,7 @@ public class XrCreateSpatialAnchorsCompletionML extends Struct<XrCreateSpatialAn
 
     /** Returns a new {@code XrCreateSpatialAnchorsCompletionML} instance allocated with {@link BufferUtils}. */
     public static XrCreateSpatialAnchorsCompletionML create() {
-        ByteBuffer container = BufferUtils.createByteBuffer(SIZEOF);
+        var container = BufferUtils.createByteBuffer(SIZEOF);
         return new XrCreateSpatialAnchorsCompletionML(memAddress(container), container);
     }
 
@@ -197,7 +191,7 @@ public class XrCreateSpatialAnchorsCompletionML extends Struct<XrCreateSpatialAn
      * @param capacity the buffer capacity
      */
     public static XrCreateSpatialAnchorsCompletionML.Buffer create(int capacity) {
-        ByteBuffer container = __create(capacity, SIZEOF);
+        var container = __create(capacity, SIZEOF);
         return new Buffer(memAddress(container), container, -1, 0, capacity, capacity);
     }
 
@@ -261,13 +255,13 @@ public class XrCreateSpatialAnchorsCompletionML extends Struct<XrCreateSpatialAn
 
     // -----------------------------------
 
-    /** Unsafe version of {@link #type}. */
+    /** Unsafe version of {@link #type() type}. */
     public static int ntype(long struct) { return memGetInt(struct + XrCreateSpatialAnchorsCompletionML.TYPE); }
-    /** Unsafe version of {@link #next}. */
+    /** Unsafe version of {@link #next() next}. */
     public static long nnext(long struct) { return memGetAddress(struct + XrCreateSpatialAnchorsCompletionML.NEXT); }
-    /** Unsafe version of {@link #futureResult}. */
+    /** Unsafe version of {@link #futureResult() futureResult}. */
     public static int nfutureResult(long struct) { return memGetInt(struct + XrCreateSpatialAnchorsCompletionML.FUTURERESULT); }
-    /** Unsafe version of {@link #spaceCount}. */
+    /** Unsafe version of {@link #spaceCount() spaceCount}. */
     public static int nspaceCount(long struct) { return memGetInt(struct + XrCreateSpatialAnchorsCompletionML.SPACECOUNT); }
     /** Unsafe version of {@link #spaces() spaces}. */
     public static @Nullable PointerBuffer nspaces(long struct) { return memPointerBufferSafe(memGetAddress(struct + XrCreateSpatialAnchorsCompletionML.SPACES), nspaceCount(struct)); }
@@ -281,7 +275,12 @@ public class XrCreateSpatialAnchorsCompletionML extends Struct<XrCreateSpatialAn
     /** Sets the specified value to the {@code spaceCount} field of the specified {@code struct}. */
     public static void nspaceCount(long struct, int value) { memPutInt(struct + XrCreateSpatialAnchorsCompletionML.SPACECOUNT, value); }
     /** Unsafe version of {@link #spaces(PointerBuffer) spaces}. */
-    public static void nspaces(long struct, @Nullable PointerBuffer value) { memPutAddress(struct + XrCreateSpatialAnchorsCompletionML.SPACES, memAddressSafe(value)); if (value != null) { nspaceCount(struct, value.remaining()); } }
+    public static void nspaces(long struct, @Nullable PointerBuffer value) {
+        memPutAddress(struct + XrCreateSpatialAnchorsCompletionML.SPACES, memAddressSafe(value));
+        if (value != null) {
+            nspaceCount(struct, value.remaining());
+        }
+    }
 
     // -----------------------------------
 
@@ -327,20 +326,15 @@ public class XrCreateSpatialAnchorsCompletionML extends Struct<XrCreateSpatialAn
         }
 
         /** @return the value of the {@code type} field. */
-        @NativeType("XrStructureType")
-        public int type() { return XrCreateSpatialAnchorsCompletionML.ntype(address()); }
+        public @NativeType("XrStructureType") int type() { return XrCreateSpatialAnchorsCompletionML.ntype(address()); }
         /** @return the value of the {@code next} field. */
-        @NativeType("void *")
-        public long next() { return XrCreateSpatialAnchorsCompletionML.nnext(address()); }
+        public @NativeType("void *") long next() { return XrCreateSpatialAnchorsCompletionML.nnext(address()); }
         /** @return the value of the {@code futureResult} field. */
-        @NativeType("XrResult")
-        public int futureResult() { return XrCreateSpatialAnchorsCompletionML.nfutureResult(address()); }
+        public @NativeType("XrResult") int futureResult() { return XrCreateSpatialAnchorsCompletionML.nfutureResult(address()); }
         /** @return the value of the {@code spaceCount} field. */
-        @NativeType("uint32_t")
-        public int spaceCount() { return XrCreateSpatialAnchorsCompletionML.nspaceCount(address()); }
+        public @NativeType("uint32_t") int spaceCount() { return XrCreateSpatialAnchorsCompletionML.nspaceCount(address()); }
         /** @return a {@link PointerBuffer} view of the data pointed to by the {@code spaces} field. */
-        @NativeType("XrSpace *")
-        public @Nullable PointerBuffer spaces() { return XrCreateSpatialAnchorsCompletionML.nspaces(address()); }
+        public @Nullable @NativeType("XrSpace *") PointerBuffer spaces() { return XrCreateSpatialAnchorsCompletionML.nspaces(address()); }
 
         /** Sets the specified value to the {@code type} field. */
         public XrCreateSpatialAnchorsCompletionML.Buffer type(@NativeType("XrStructureType") int value) { XrCreateSpatialAnchorsCompletionML.ntype(address(), value); return this; }

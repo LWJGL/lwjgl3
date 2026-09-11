@@ -13,7 +13,6 @@ import org.lwjgl.*;
 import org.lwjgl.system.*;
 
 import static org.lwjgl.system.MemoryUtil.*;
-import static org.lwjgl.system.MemoryStack.*;
 
 /**
  * <pre>{@code
@@ -58,7 +57,7 @@ public class VkGeometryTrianglesNV extends Struct<VkGeometryTrianglesNV> impleme
         TRANSFORMOFFSET;
 
     static {
-        Layout layout = __struct(
+        var layout = __struct(
             __member(4),
             __member(POINTER_SIZE),
             __member(8),
@@ -108,51 +107,39 @@ public class VkGeometryTrianglesNV extends Struct<VkGeometryTrianglesNV> impleme
      * <p>The created instance holds a strong reference to the container object.</p>
      */
     public VkGeometryTrianglesNV(ByteBuffer container) {
-        super(memAddress(container), __checkContainer(container, SIZEOF));
+        __checkContainer(container, SIZEOF);
+        super(memAddress(container), container);
     }
 
     @Override
     public int sizeof() { return SIZEOF; }
 
     /** @return the value of the {@code sType} field. */
-    @NativeType("VkStructureType")
-    public int sType() { return nsType(address()); }
+    public @NativeType("VkStructureType") int sType() { return nsType(address()); }
     /** @return the value of the {@code pNext} field. */
-    @NativeType("void const *")
-    public long pNext() { return npNext(address()); }
+    public @NativeType("void const *") long pNext() { return npNext(address()); }
     /** @return the value of the {@code vertexData} field. */
-    @NativeType("VkBuffer")
-    public long vertexData() { return nvertexData(address()); }
+    public @NativeType("VkBuffer") long vertexData() { return nvertexData(address()); }
     /** @return the value of the {@code vertexOffset} field. */
-    @NativeType("VkDeviceSize")
-    public long vertexOffset() { return nvertexOffset(address()); }
+    public @NativeType("VkDeviceSize") long vertexOffset() { return nvertexOffset(address()); }
     /** @return the value of the {@code vertexCount} field. */
-    @NativeType("uint32_t")
-    public int vertexCount() { return nvertexCount(address()); }
+    public @NativeType("uint32_t") int vertexCount() { return nvertexCount(address()); }
     /** @return the value of the {@code vertexStride} field. */
-    @NativeType("VkDeviceSize")
-    public long vertexStride() { return nvertexStride(address()); }
+    public @NativeType("VkDeviceSize") long vertexStride() { return nvertexStride(address()); }
     /** @return the value of the {@code vertexFormat} field. */
-    @NativeType("VkFormat")
-    public int vertexFormat() { return nvertexFormat(address()); }
+    public @NativeType("VkFormat") int vertexFormat() { return nvertexFormat(address()); }
     /** @return the value of the {@code indexData} field. */
-    @NativeType("VkBuffer")
-    public long indexData() { return nindexData(address()); }
+    public @NativeType("VkBuffer") long indexData() { return nindexData(address()); }
     /** @return the value of the {@code indexOffset} field. */
-    @NativeType("VkDeviceSize")
-    public long indexOffset() { return nindexOffset(address()); }
+    public @NativeType("VkDeviceSize") long indexOffset() { return nindexOffset(address()); }
     /** @return the value of the {@code indexCount} field. */
-    @NativeType("uint32_t")
-    public int indexCount() { return nindexCount(address()); }
+    public @NativeType("uint32_t") int indexCount() { return nindexCount(address()); }
     /** @return the value of the {@code indexType} field. */
-    @NativeType("VkIndexType")
-    public int indexType() { return nindexType(address()); }
+    public @NativeType("VkIndexType") int indexType() { return nindexType(address()); }
     /** @return the value of the {@code transformData} field. */
-    @NativeType("VkBuffer")
-    public long transformData() { return ntransformData(address()); }
+    public @NativeType("VkBuffer") long transformData() { return ntransformData(address()); }
     /** @return the value of the {@code transformOffset} field. */
-    @NativeType("VkDeviceSize")
-    public long transformOffset() { return ntransformOffset(address()); }
+    public @NativeType("VkDeviceSize") long transformOffset() { return ntransformOffset(address()); }
 
     /** Sets the specified value to the {@code sType} field. */
     public VkGeometryTrianglesNV sType(@NativeType("VkStructureType") int value) { nsType(address(), value); return this; }
@@ -212,7 +199,6 @@ public class VkGeometryTrianglesNV extends Struct<VkGeometryTrianglesNV> impleme
         indexType(indexType);
         transformData(transformData);
         transformOffset(transformOffset);
-
         return this;
     }
 
@@ -242,7 +228,7 @@ public class VkGeometryTrianglesNV extends Struct<VkGeometryTrianglesNV> impleme
 
     /** Returns a new {@code VkGeometryTrianglesNV} instance allocated with {@link BufferUtils}. */
     public static VkGeometryTrianglesNV create() {
-        ByteBuffer container = BufferUtils.createByteBuffer(SIZEOF);
+        var container = BufferUtils.createByteBuffer(SIZEOF);
         return new VkGeometryTrianglesNV(memAddress(container), container);
     }
 
@@ -280,7 +266,7 @@ public class VkGeometryTrianglesNV extends Struct<VkGeometryTrianglesNV> impleme
      * @param capacity the buffer capacity
      */
     public static VkGeometryTrianglesNV.Buffer create(int capacity) {
-        ByteBuffer container = __create(capacity, SIZEOF);
+        var container = __create(capacity, SIZEOF);
         return new Buffer(memAddress(container), container, -1, 0, capacity, capacity);
     }
 
@@ -339,31 +325,31 @@ public class VkGeometryTrianglesNV extends Struct<VkGeometryTrianglesNV> impleme
 
     // -----------------------------------
 
-    /** Unsafe version of {@link #sType}. */
+    /** Unsafe version of {@link #sType() sType}. */
     public static int nsType(long struct) { return memGetInt(struct + VkGeometryTrianglesNV.STYPE); }
-    /** Unsafe version of {@link #pNext}. */
+    /** Unsafe version of {@link #pNext() pNext}. */
     public static long npNext(long struct) { return memGetAddress(struct + VkGeometryTrianglesNV.PNEXT); }
-    /** Unsafe version of {@link #vertexData}. */
+    /** Unsafe version of {@link #vertexData() vertexData}. */
     public static long nvertexData(long struct) { return memGetLong(struct + VkGeometryTrianglesNV.VERTEXDATA); }
-    /** Unsafe version of {@link #vertexOffset}. */
+    /** Unsafe version of {@link #vertexOffset() vertexOffset}. */
     public static long nvertexOffset(long struct) { return memGetLong(struct + VkGeometryTrianglesNV.VERTEXOFFSET); }
-    /** Unsafe version of {@link #vertexCount}. */
+    /** Unsafe version of {@link #vertexCount() vertexCount}. */
     public static int nvertexCount(long struct) { return memGetInt(struct + VkGeometryTrianglesNV.VERTEXCOUNT); }
-    /** Unsafe version of {@link #vertexStride}. */
+    /** Unsafe version of {@link #vertexStride() vertexStride}. */
     public static long nvertexStride(long struct) { return memGetLong(struct + VkGeometryTrianglesNV.VERTEXSTRIDE); }
-    /** Unsafe version of {@link #vertexFormat}. */
+    /** Unsafe version of {@link #vertexFormat() vertexFormat}. */
     public static int nvertexFormat(long struct) { return memGetInt(struct + VkGeometryTrianglesNV.VERTEXFORMAT); }
-    /** Unsafe version of {@link #indexData}. */
+    /** Unsafe version of {@link #indexData() indexData}. */
     public static long nindexData(long struct) { return memGetLong(struct + VkGeometryTrianglesNV.INDEXDATA); }
-    /** Unsafe version of {@link #indexOffset}. */
+    /** Unsafe version of {@link #indexOffset() indexOffset}. */
     public static long nindexOffset(long struct) { return memGetLong(struct + VkGeometryTrianglesNV.INDEXOFFSET); }
-    /** Unsafe version of {@link #indexCount}. */
+    /** Unsafe version of {@link #indexCount() indexCount}. */
     public static int nindexCount(long struct) { return memGetInt(struct + VkGeometryTrianglesNV.INDEXCOUNT); }
-    /** Unsafe version of {@link #indexType}. */
+    /** Unsafe version of {@link #indexType() indexType}. */
     public static int nindexType(long struct) { return memGetInt(struct + VkGeometryTrianglesNV.INDEXTYPE); }
-    /** Unsafe version of {@link #transformData}. */
+    /** Unsafe version of {@link #transformData() transformData}. */
     public static long ntransformData(long struct) { return memGetLong(struct + VkGeometryTrianglesNV.TRANSFORMDATA); }
-    /** Unsafe version of {@link #transformOffset}. */
+    /** Unsafe version of {@link #transformOffset() transformOffset}. */
     public static long ntransformOffset(long struct) { return memGetLong(struct + VkGeometryTrianglesNV.TRANSFORMOFFSET); }
 
     /** Unsafe version of {@link #sType(int) sType}. */
@@ -437,44 +423,31 @@ public class VkGeometryTrianglesNV extends Struct<VkGeometryTrianglesNV> impleme
         }
 
         /** @return the value of the {@code sType} field. */
-        @NativeType("VkStructureType")
-        public int sType() { return VkGeometryTrianglesNV.nsType(address()); }
+        public @NativeType("VkStructureType") int sType() { return VkGeometryTrianglesNV.nsType(address()); }
         /** @return the value of the {@code pNext} field. */
-        @NativeType("void const *")
-        public long pNext() { return VkGeometryTrianglesNV.npNext(address()); }
+        public @NativeType("void const *") long pNext() { return VkGeometryTrianglesNV.npNext(address()); }
         /** @return the value of the {@code vertexData} field. */
-        @NativeType("VkBuffer")
-        public long vertexData() { return VkGeometryTrianglesNV.nvertexData(address()); }
+        public @NativeType("VkBuffer") long vertexData() { return VkGeometryTrianglesNV.nvertexData(address()); }
         /** @return the value of the {@code vertexOffset} field. */
-        @NativeType("VkDeviceSize")
-        public long vertexOffset() { return VkGeometryTrianglesNV.nvertexOffset(address()); }
+        public @NativeType("VkDeviceSize") long vertexOffset() { return VkGeometryTrianglesNV.nvertexOffset(address()); }
         /** @return the value of the {@code vertexCount} field. */
-        @NativeType("uint32_t")
-        public int vertexCount() { return VkGeometryTrianglesNV.nvertexCount(address()); }
+        public @NativeType("uint32_t") int vertexCount() { return VkGeometryTrianglesNV.nvertexCount(address()); }
         /** @return the value of the {@code vertexStride} field. */
-        @NativeType("VkDeviceSize")
-        public long vertexStride() { return VkGeometryTrianglesNV.nvertexStride(address()); }
+        public @NativeType("VkDeviceSize") long vertexStride() { return VkGeometryTrianglesNV.nvertexStride(address()); }
         /** @return the value of the {@code vertexFormat} field. */
-        @NativeType("VkFormat")
-        public int vertexFormat() { return VkGeometryTrianglesNV.nvertexFormat(address()); }
+        public @NativeType("VkFormat") int vertexFormat() { return VkGeometryTrianglesNV.nvertexFormat(address()); }
         /** @return the value of the {@code indexData} field. */
-        @NativeType("VkBuffer")
-        public long indexData() { return VkGeometryTrianglesNV.nindexData(address()); }
+        public @NativeType("VkBuffer") long indexData() { return VkGeometryTrianglesNV.nindexData(address()); }
         /** @return the value of the {@code indexOffset} field. */
-        @NativeType("VkDeviceSize")
-        public long indexOffset() { return VkGeometryTrianglesNV.nindexOffset(address()); }
+        public @NativeType("VkDeviceSize") long indexOffset() { return VkGeometryTrianglesNV.nindexOffset(address()); }
         /** @return the value of the {@code indexCount} field. */
-        @NativeType("uint32_t")
-        public int indexCount() { return VkGeometryTrianglesNV.nindexCount(address()); }
+        public @NativeType("uint32_t") int indexCount() { return VkGeometryTrianglesNV.nindexCount(address()); }
         /** @return the value of the {@code indexType} field. */
-        @NativeType("VkIndexType")
-        public int indexType() { return VkGeometryTrianglesNV.nindexType(address()); }
+        public @NativeType("VkIndexType") int indexType() { return VkGeometryTrianglesNV.nindexType(address()); }
         /** @return the value of the {@code transformData} field. */
-        @NativeType("VkBuffer")
-        public long transformData() { return VkGeometryTrianglesNV.ntransformData(address()); }
+        public @NativeType("VkBuffer") long transformData() { return VkGeometryTrianglesNV.ntransformData(address()); }
         /** @return the value of the {@code transformOffset} field. */
-        @NativeType("VkDeviceSize")
-        public long transformOffset() { return VkGeometryTrianglesNV.ntransformOffset(address()); }
+        public @NativeType("VkDeviceSize") long transformOffset() { return VkGeometryTrianglesNV.ntransformOffset(address()); }
 
         /** Sets the specified value to the {@code sType} field. */
         public VkGeometryTrianglesNV.Buffer sType(@NativeType("VkStructureType") int value) { VkGeometryTrianglesNV.nsType(address(), value); return this; }

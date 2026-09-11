@@ -8,41 +8,31 @@ package org.lwjgl.util.lz4;
 import org.jspecify.annotations.*;
 
 import org.lwjgl.system.*;
+import org.lwjgl.system.ffm.*;
 
 import static org.lwjgl.system.MemoryUtil.*;
+import static org.lwjgl.system.ffm.FFM.*;
 
 /** Callback function: {@link #invoke LZ4F_AllocFunction} */
-public abstract class LZ4FAllocFunction extends Callback implements LZ4FAllocFunctionI {
+@FunctionalInterface
+@NativeType("LZ4F_AllocFunction")
+public interface LZ4FAllocFunction extends Callback {
 
-    /**
-     * Creates a {@code LZ4FAllocFunction} instance from the specified function pointer.
-     *
-     * @return the new {@code LZ4FAllocFunction}
-     */
-    public static LZ4FAllocFunction create(long functionPointer) { return create(Callback.get(functionPointer), functionPointer); }
+    UpcallBinder<LZ4FAllocFunction> $ = ffmUpcall(LZ4FAllocFunction.class, LZ4.LazyInit.BINDER_CONFIG);
+
+    @Override
+    default UpcallBinder<LZ4FAllocFunction> binder() { return $; }
+
+    /** Creates a {@code LZ4FAllocFunction} instance from the specified function pointer. */
+    static LZ4FAllocFunction create(long functionPointer) { return $.container(Upcalls.get(functionPointer), functionPointer); }
 
     /** Like {@link #create(long) create}, but returns {@code null} if {@code functionPointer} is {@code NULL}. */
-    public static @Nullable LZ4FAllocFunction createSafe(long functionPointer) { return functionPointer == NULL ? null : create(functionPointer); }
+    static @Nullable LZ4FAllocFunction createSafe(long functionPointer) { return functionPointer == NULL ? null : create(functionPointer); }
 
-    /** Creates a {@code LZ4FAllocFunction} instance that delegates to the specified {@code LZ4FAllocFunctionI} instance. */
-    public static LZ4FAllocFunction create(LZ4FAllocFunctionI instance) { return create(instance, instance.address()); }
+    /** Creates a {@code LZ4FAllocFunction} instance that delegates to the specified callback. */
+    static LZ4FAllocFunction create(LZ4FAllocFunction instance) { return $.container(instance, instance.address()); }
 
-    private static LZ4FAllocFunction create(LZ4FAllocFunctionI instance, long functionPointer) {
-        return instance instanceof LZ4FAllocFunction
-            ? (LZ4FAllocFunction)instance
-            : new LZ4FAllocFunction(functionPointer) {
-                @Override public long invoke(long opaqueState, long size) {
-                    return instance.invoke(opaqueState, size);
-                }
-            };
-    }
-
-    protected LZ4FAllocFunction() {
-        super(DESCRIPTOR);
-    }
-
-    LZ4FAllocFunction(long functionPointer) {
-        super(functionPointer);
-    }
+    /** {@code void * (* LZ4F_AllocFunction) (void * opaqueState, size_t size)} */
+    @FFMPointer @NativeType("void *") long invoke(@FFMPointer @NativeType("void *") long opaqueState, @FFMPointer @NativeType("size_t") long size);
 
 }

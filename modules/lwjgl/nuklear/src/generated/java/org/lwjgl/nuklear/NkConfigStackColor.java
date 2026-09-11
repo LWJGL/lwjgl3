@@ -22,7 +22,7 @@ import static org.lwjgl.system.MemoryUtil.*;
  * }</code></pre>
  */
 @NativeType("struct nk_config_stack_color")
-class NkConfigStackColor extends Struct<NkConfigStackColor> {
+public class NkConfigStackColor extends Struct<NkConfigStackColor> {
 
     /** The struct size in bytes. */
     public static final int SIZEOF;
@@ -38,7 +38,7 @@ class NkConfigStackColor extends Struct<NkConfigStackColor> {
     static {
         NkConfigStackColorElement.createSafe(NULL);
 
-        Layout layout = __struct(
+        var layout = __struct(
             __member(4),
             __array(NkConfigStackColorElement.SIZEOF, NkConfigStackColorElement.ALIGNOF, 32)
         );
@@ -65,8 +65,9 @@ class NkConfigStackColor extends Struct<NkConfigStackColor> {
      *
      * <p>The created instance holds a strong reference to the container object.</p>
      */
-    NkConfigStackColor(ByteBuffer container) {
-        super(memAddress(container), __checkContainer(container, SIZEOF));
+    public NkConfigStackColor(ByteBuffer container) {
+        __checkContainer(container, SIZEOF);
+        super(memAddress(container), container);
     }
 
     @Override
@@ -75,11 +76,9 @@ class NkConfigStackColor extends Struct<NkConfigStackColor> {
     /** @return the value of the {@code head} field. */
     public int head() { return nhead(address()); }
     /** @return a {@link NkConfigStackColorElement}.Buffer view of the {@code elements} field. */
-    @NativeType("struct nk_config_stack_color_element[32]")
-    public NkConfigStackColorElement.Buffer elements() { return nelements(address()); }
+    public @NativeType("struct nk_config_stack_color_element[32]") NkConfigStackColorElement.Buffer elements() { return nelements(address()); }
     /** @return a {@link NkConfigStackColorElement} view of the struct at the specified index of the {@code elements} field. */
-    @NativeType("struct nk_config_stack_color_element")
-    public NkConfigStackColorElement elements(int index) { return nelements(address(), index); }
+    public @NativeType("struct nk_config_stack_color_element") NkConfigStackColorElement elements(int index) { return nelements(address(), index); }
 
     // -----------------------------------
 
@@ -110,14 +109,12 @@ class NkConfigStackColor extends Struct<NkConfigStackColor> {
 
     // -----------------------------------
 
-    /** Unsafe version of {@link #head}. */
+    /** Unsafe version of {@link #head() head}. */
     public static int nhead(long struct) { return memGetInt(struct + NkConfigStackColor.HEAD); }
-    /** Unsafe version of {@link #elements}. */
+    /** Unsafe version of {@link #elements() elements}. */
     public static NkConfigStackColorElement.Buffer nelements(long struct) { return NkConfigStackColorElement.create(struct + NkConfigStackColor.ELEMENTS, 32); }
     /** Unsafe version of {@link #elements(int) elements}. */
-    public static NkConfigStackColorElement nelements(long struct, int index) {
-        return NkConfigStackColorElement.create(struct + NkConfigStackColor.ELEMENTS + check(index, 32) * NkConfigStackColorElement.SIZEOF);
-    }
+    public static NkConfigStackColorElement nelements(long struct, int index) { return NkConfigStackColorElement.create(struct + NkConfigStackColor.ELEMENTS + check(index, 32) * NkConfigStackColorElement.SIZEOF); }
 
     // -----------------------------------
 
@@ -165,11 +162,9 @@ class NkConfigStackColor extends Struct<NkConfigStackColor> {
         /** @return the value of the {@code head} field. */
         public int head() { return NkConfigStackColor.nhead(address()); }
         /** @return a {@link NkConfigStackColorElement}.Buffer view of the {@code elements} field. */
-        @NativeType("struct nk_config_stack_color_element[32]")
-        public NkConfigStackColorElement.Buffer elements() { return NkConfigStackColor.nelements(address()); }
+        public @NativeType("struct nk_config_stack_color_element[32]") NkConfigStackColorElement.Buffer elements() { return NkConfigStackColor.nelements(address()); }
         /** @return a {@link NkConfigStackColorElement} view of the struct at the specified index of the {@code elements} field. */
-        @NativeType("struct nk_config_stack_color_element")
-        public NkConfigStackColorElement elements(int index) { return NkConfigStackColor.nelements(address(), index); }
+        public @NativeType("struct nk_config_stack_color_element") NkConfigStackColorElement elements(int index) { return NkConfigStackColor.nelements(address(), index); }
 
     }
 

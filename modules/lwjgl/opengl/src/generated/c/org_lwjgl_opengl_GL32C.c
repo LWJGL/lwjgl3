@@ -6,29 +6,29 @@
 #include "common_tools.h"
 #include "opengl.h"
 
-typedef void (APIENTRY *glGetBufferParameteri64vPROC) (jint, jint, uintptr_t);
-typedef void (APIENTRY *glDrawElementsBaseVertexPROC) (jint, jint, jint, uintptr_t, jint);
-typedef void (APIENTRY *glDrawRangeElementsBaseVertexPROC) (jint, jint, jint, jint, jint, uintptr_t, jint);
-typedef void (APIENTRY *glDrawElementsInstancedBaseVertexPROC) (jint, jint, jint, uintptr_t, jint, jint);
-typedef void (APIENTRY *glMultiDrawElementsBaseVertexPROC) (jint, uintptr_t, jint, uintptr_t, jint, uintptr_t);
-typedef void (APIENTRY *glProvokingVertexPROC) (jint);
-typedef void (APIENTRY *glTexImage2DMultisamplePROC) (jint, jint, jint, jint, jint, jboolean);
-typedef void (APIENTRY *glTexImage3DMultisamplePROC) (jint, jint, jint, jint, jint, jint, jboolean);
-typedef void (APIENTRY *glGetMultisamplefvPROC) (jint, jint, uintptr_t);
-typedef void (APIENTRY *glSampleMaskiPROC) (jint, jint);
-typedef void (APIENTRY *glFramebufferTexturePROC) (jint, jint, jint, jint);
-typedef uintptr_t (APIENTRY *glFenceSyncPROC) (jint, jint);
-typedef jboolean (APIENTRY *glIsSyncPROC) (uintptr_t);
-typedef void (APIENTRY *glDeleteSyncPROC) (uintptr_t);
-typedef jint (APIENTRY *glClientWaitSyncPROC) (uintptr_t, jint, jlong);
-typedef void (APIENTRY *glWaitSyncPROC) (uintptr_t, jint, jlong);
-typedef void (APIENTRY *glGetInteger64vPROC) (jint, uintptr_t);
-typedef void (APIENTRY *glGetInteger64i_vPROC) (jint, jint, uintptr_t);
-typedef void (APIENTRY *glGetSyncivPROC) (uintptr_t, jint, jint, uintptr_t, uintptr_t);
+typedef void (*glGetBufferParameteri64vPROC) (jint, jint, uintptr_t);
+typedef void (*glDrawElementsBaseVertexPROC) (jint, jint, jint, uintptr_t, jint);
+typedef void (*glDrawRangeElementsBaseVertexPROC) (jint, jint, jint, jint, jint, uintptr_t, jint);
+typedef void (*glDrawElementsInstancedBaseVertexPROC) (jint, jint, jint, uintptr_t, jint, jint);
+typedef void (*glMultiDrawElementsBaseVertexPROC) (jint, uintptr_t, jint, uintptr_t, jint, uintptr_t);
+typedef void (*glProvokingVertexPROC) (jint);
+typedef void (*glTexImage2DMultisamplePROC) (jint, jint, jint, jint, jint, jboolean);
+typedef void (*glTexImage3DMultisamplePROC) (jint, jint, jint, jint, jint, jint, jboolean);
+typedef void (*glGetMultisamplefvPROC) (jint, jint, uintptr_t);
+typedef void (*glSampleMaskiPROC) (jint, jint);
+typedef void (*glFramebufferTexturePROC) (jint, jint, jint, jint);
+typedef uintptr_t (*glFenceSyncPROC) (jint, jint);
+typedef jboolean (*glIsSyncPROC) (uintptr_t);
+typedef void (*glDeleteSyncPROC) (uintptr_t);
+typedef jint (*glClientWaitSyncPROC) (uintptr_t, jint, jlong);
+typedef void (*glWaitSyncPROC) (uintptr_t, jint, jlong);
+typedef void (*glGetInteger64vPROC) (jint, uintptr_t);
+typedef void (*glGetInteger64i_vPROC) (jint, jint, uintptr_t);
+typedef void (*glGetSyncivPROC) (uintptr_t, jint, jint, uintptr_t, uintptr_t);
 
 EXTERN_C_ENTER
 
-JNIEXPORT void JNICALL Java_org_lwjgl_opengl_GL32C_nglGetBufferParameteri64v__IIJ(JNIEnv *__env, jclass clazz, jint target, jint pname, jlong paramsAddress) {
+JNIEXPORT void JNICALL Java_org_lwjgl_opengl_GL32C_nglGetBufferParameteri64v(JNIEnv *__env, jclass clazz, jint target, jint pname, jlong paramsAddress) {
     glGetBufferParameteri64vPROC glGetBufferParameteri64v = (glGetBufferParameteri64vPROC)tlsGetFunction(647);
     uintptr_t params = (uintptr_t)paramsAddress;
     UNUSED_PARAM(clazz)
@@ -56,7 +56,7 @@ JNIEXPORT void JNICALL Java_org_lwjgl_opengl_GL32C_nglDrawElementsInstancedBaseV
     glDrawElementsInstancedBaseVertex(mode, count, type, indices, primcount, basevertex);
 }
 
-JNIEXPORT void JNICALL Java_org_lwjgl_opengl_GL32C_nglMultiDrawElementsBaseVertex__IJIJIJ(JNIEnv *__env, jclass clazz, jint mode, jlong countAddress, jint type, jlong indicesAddress, jint drawcount, jlong basevertexAddress) {
+JNIEXPORT void JNICALL Java_org_lwjgl_opengl_GL32C_nglMultiDrawElementsBaseVertex(JNIEnv *__env, jclass clazz, jint mode, jlong countAddress, jint type, jlong indicesAddress, jint drawcount, jlong basevertexAddress) {
     glMultiDrawElementsBaseVertexPROC glMultiDrawElementsBaseVertex = (glMultiDrawElementsBaseVertexPROC)tlsGetFunction(651);
     uintptr_t count = (uintptr_t)countAddress;
     uintptr_t indices = (uintptr_t)indicesAddress;
@@ -83,7 +83,7 @@ JNIEXPORT void JNICALL Java_org_lwjgl_opengl_GL32C_glTexImage3DMultisample(JNIEn
     glTexImage3DMultisample(target, samples, internalformat, width, height, depth, fixedsamplelocations);
 }
 
-JNIEXPORT void JNICALL Java_org_lwjgl_opengl_GL32C_nglGetMultisamplefv__IIJ(JNIEnv *__env, jclass clazz, jint pname, jint index, jlong valAddress) {
+JNIEXPORT void JNICALL Java_org_lwjgl_opengl_GL32C_nglGetMultisamplefv(JNIEnv *__env, jclass clazz, jint pname, jint index, jlong valAddress) {
     glGetMultisamplefvPROC glGetMultisamplefv = (glGetMultisamplefvPROC)tlsGetFunction(655);
     uintptr_t val = (uintptr_t)valAddress;
     UNUSED_PARAM(clazz)
@@ -136,21 +136,21 @@ JNIEXPORT void JNICALL Java_org_lwjgl_opengl_GL32C_nglWaitSync(JNIEnv *__env, jc
     glWaitSync(sync, flags, timeout);
 }
 
-JNIEXPORT void JNICALL Java_org_lwjgl_opengl_GL32C_nglGetInteger64v__IJ(JNIEnv *__env, jclass clazz, jint pname, jlong paramsAddress) {
+JNIEXPORT void JNICALL Java_org_lwjgl_opengl_GL32C_nglGetInteger64v(JNIEnv *__env, jclass clazz, jint pname, jlong paramsAddress) {
     glGetInteger64vPROC glGetInteger64v = (glGetInteger64vPROC)tlsGetFunction(663);
     uintptr_t params = (uintptr_t)paramsAddress;
     UNUSED_PARAM(clazz)
     glGetInteger64v(pname, params);
 }
 
-JNIEXPORT void JNICALL Java_org_lwjgl_opengl_GL32C_nglGetInteger64i_1v__IIJ(JNIEnv *__env, jclass clazz, jint pname, jint index, jlong paramsAddress) {
+JNIEXPORT void JNICALL Java_org_lwjgl_opengl_GL32C_nglGetInteger64i_1v(JNIEnv *__env, jclass clazz, jint pname, jint index, jlong paramsAddress) {
     glGetInteger64i_vPROC glGetInteger64i_v = (glGetInteger64i_vPROC)tlsGetFunction(664);
     uintptr_t params = (uintptr_t)paramsAddress;
     UNUSED_PARAM(clazz)
     glGetInteger64i_v(pname, index, params);
 }
 
-JNIEXPORT void JNICALL Java_org_lwjgl_opengl_GL32C_nglGetSynciv__JIIJJ(JNIEnv *__env, jclass clazz, jlong syncAddress, jint pname, jint bufSize, jlong lengthAddress, jlong valuesAddress) {
+JNIEXPORT void JNICALL Java_org_lwjgl_opengl_GL32C_nglGetSynciv(JNIEnv *__env, jclass clazz, jlong syncAddress, jint pname, jint bufSize, jlong lengthAddress, jlong valuesAddress) {
     glGetSyncivPROC glGetSynciv = (glGetSyncivPROC)tlsGetFunction(665);
     uintptr_t sync = (uintptr_t)syncAddress;
     uintptr_t length = (uintptr_t)lengthAddress;

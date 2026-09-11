@@ -13,7 +13,6 @@ import org.lwjgl.*;
 import org.lwjgl.system.*;
 
 import static org.lwjgl.system.MemoryUtil.*;
-import static org.lwjgl.system.MemoryStack.*;
 
 /**
  * <pre>{@code
@@ -42,7 +41,7 @@ public class VkPhysicalDeviceRobustness2FeaturesKHR extends Struct<VkPhysicalDev
         NULLDESCRIPTOR;
 
     static {
-        Layout layout = __struct(
+        var layout = __struct(
             __member(4),
             __member(POINTER_SIZE),
             __member(4),
@@ -76,27 +75,23 @@ public class VkPhysicalDeviceRobustness2FeaturesKHR extends Struct<VkPhysicalDev
      * <p>The created instance holds a strong reference to the container object.</p>
      */
     public VkPhysicalDeviceRobustness2FeaturesKHR(ByteBuffer container) {
-        super(memAddress(container), __checkContainer(container, SIZEOF));
+        __checkContainer(container, SIZEOF);
+        super(memAddress(container), container);
     }
 
     @Override
     public int sizeof() { return SIZEOF; }
 
     /** @return the value of the {@code sType} field. */
-    @NativeType("VkStructureType")
-    public int sType() { return nsType(address()); }
+    public @NativeType("VkStructureType") int sType() { return nsType(address()); }
     /** @return the value of the {@code pNext} field. */
-    @NativeType("void *")
-    public long pNext() { return npNext(address()); }
+    public @NativeType("void *") long pNext() { return npNext(address()); }
     /** @return the value of the {@code robustBufferAccess2} field. */
-    @NativeType("VkBool32")
-    public boolean robustBufferAccess2() { return nrobustBufferAccess2(address()) != 0; }
+    public @NativeType("VkBool32") boolean robustBufferAccess2() { return nrobustBufferAccess2(address()) != 0; }
     /** @return the value of the {@code robustImageAccess2} field. */
-    @NativeType("VkBool32")
-    public boolean robustImageAccess2() { return nrobustImageAccess2(address()) != 0; }
+    public @NativeType("VkBool32") boolean robustImageAccess2() { return nrobustImageAccess2(address()) != 0; }
     /** @return the value of the {@code nullDescriptor} field. */
-    @NativeType("VkBool32")
-    public boolean nullDescriptor() { return nnullDescriptor(address()) != 0; }
+    public @NativeType("VkBool32") boolean nullDescriptor() { return nnullDescriptor(address()) != 0; }
 
     /** Sets the specified value to the {@code sType} field. */
     public VkPhysicalDeviceRobustness2FeaturesKHR sType(@NativeType("VkStructureType") int value) { nsType(address(), value); return this; }
@@ -124,7 +119,6 @@ public class VkPhysicalDeviceRobustness2FeaturesKHR extends Struct<VkPhysicalDev
         robustBufferAccess2(robustBufferAccess2);
         robustImageAccess2(robustImageAccess2);
         nullDescriptor(nullDescriptor);
-
         return this;
     }
 
@@ -154,7 +148,7 @@ public class VkPhysicalDeviceRobustness2FeaturesKHR extends Struct<VkPhysicalDev
 
     /** Returns a new {@code VkPhysicalDeviceRobustness2FeaturesKHR} instance allocated with {@link BufferUtils}. */
     public static VkPhysicalDeviceRobustness2FeaturesKHR create() {
-        ByteBuffer container = BufferUtils.createByteBuffer(SIZEOF);
+        var container = BufferUtils.createByteBuffer(SIZEOF);
         return new VkPhysicalDeviceRobustness2FeaturesKHR(memAddress(container), container);
     }
 
@@ -192,7 +186,7 @@ public class VkPhysicalDeviceRobustness2FeaturesKHR extends Struct<VkPhysicalDev
      * @param capacity the buffer capacity
      */
     public static VkPhysicalDeviceRobustness2FeaturesKHR.Buffer create(int capacity) {
-        ByteBuffer container = __create(capacity, SIZEOF);
+        var container = __create(capacity, SIZEOF);
         return new Buffer(memAddress(container), container, -1, 0, capacity, capacity);
     }
 
@@ -251,15 +245,15 @@ public class VkPhysicalDeviceRobustness2FeaturesKHR extends Struct<VkPhysicalDev
 
     // -----------------------------------
 
-    /** Unsafe version of {@link #sType}. */
+    /** Unsafe version of {@link #sType() sType}. */
     public static int nsType(long struct) { return memGetInt(struct + VkPhysicalDeviceRobustness2FeaturesKHR.STYPE); }
-    /** Unsafe version of {@link #pNext}. */
+    /** Unsafe version of {@link #pNext() pNext}. */
     public static long npNext(long struct) { return memGetAddress(struct + VkPhysicalDeviceRobustness2FeaturesKHR.PNEXT); }
-    /** Unsafe version of {@link #robustBufferAccess2}. */
+    /** Unsafe version of {@link #robustBufferAccess2() robustBufferAccess2}. */
     public static int nrobustBufferAccess2(long struct) { return memGetInt(struct + VkPhysicalDeviceRobustness2FeaturesKHR.ROBUSTBUFFERACCESS2); }
-    /** Unsafe version of {@link #robustImageAccess2}. */
+    /** Unsafe version of {@link #robustImageAccess2() robustImageAccess2}. */
     public static int nrobustImageAccess2(long struct) { return memGetInt(struct + VkPhysicalDeviceRobustness2FeaturesKHR.ROBUSTIMAGEACCESS2); }
-    /** Unsafe version of {@link #nullDescriptor}. */
+    /** Unsafe version of {@link #nullDescriptor() nullDescriptor}. */
     public static int nnullDescriptor(long struct) { return memGetInt(struct + VkPhysicalDeviceRobustness2FeaturesKHR.NULLDESCRIPTOR); }
 
     /** Unsafe version of {@link #sType(int) sType}. */
@@ -317,20 +311,15 @@ public class VkPhysicalDeviceRobustness2FeaturesKHR extends Struct<VkPhysicalDev
         }
 
         /** @return the value of the {@code sType} field. */
-        @NativeType("VkStructureType")
-        public int sType() { return VkPhysicalDeviceRobustness2FeaturesKHR.nsType(address()); }
+        public @NativeType("VkStructureType") int sType() { return VkPhysicalDeviceRobustness2FeaturesKHR.nsType(address()); }
         /** @return the value of the {@code pNext} field. */
-        @NativeType("void *")
-        public long pNext() { return VkPhysicalDeviceRobustness2FeaturesKHR.npNext(address()); }
+        public @NativeType("void *") long pNext() { return VkPhysicalDeviceRobustness2FeaturesKHR.npNext(address()); }
         /** @return the value of the {@code robustBufferAccess2} field. */
-        @NativeType("VkBool32")
-        public boolean robustBufferAccess2() { return VkPhysicalDeviceRobustness2FeaturesKHR.nrobustBufferAccess2(address()) != 0; }
+        public @NativeType("VkBool32") boolean robustBufferAccess2() { return VkPhysicalDeviceRobustness2FeaturesKHR.nrobustBufferAccess2(address()) != 0; }
         /** @return the value of the {@code robustImageAccess2} field. */
-        @NativeType("VkBool32")
-        public boolean robustImageAccess2() { return VkPhysicalDeviceRobustness2FeaturesKHR.nrobustImageAccess2(address()) != 0; }
+        public @NativeType("VkBool32") boolean robustImageAccess2() { return VkPhysicalDeviceRobustness2FeaturesKHR.nrobustImageAccess2(address()) != 0; }
         /** @return the value of the {@code nullDescriptor} field. */
-        @NativeType("VkBool32")
-        public boolean nullDescriptor() { return VkPhysicalDeviceRobustness2FeaturesKHR.nnullDescriptor(address()) != 0; }
+        public @NativeType("VkBool32") boolean nullDescriptor() { return VkPhysicalDeviceRobustness2FeaturesKHR.nnullDescriptor(address()) != 0; }
 
         /** Sets the specified value to the {@code sType} field. */
         public VkPhysicalDeviceRobustness2FeaturesKHR.Buffer sType(@NativeType("VkStructureType") int value) { VkPhysicalDeviceRobustness2FeaturesKHR.nsType(address(), value); return this; }

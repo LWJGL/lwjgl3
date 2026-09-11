@@ -14,7 +14,6 @@ import org.lwjgl.system.*;
 
 import static org.lwjgl.system.Checks.*;
 import static org.lwjgl.system.MemoryUtil.*;
-import static org.lwjgl.system.MemoryStack.*;
 
 /**
  * <pre>{@code
@@ -35,7 +34,7 @@ public class XrUuidMSFT extends Struct<XrUuidMSFT> implements NativeResource {
         BYTES;
 
     static {
-        Layout layout = __struct(
+        var layout = __struct(
             __array(1, 16)
         );
 
@@ -61,18 +60,17 @@ public class XrUuidMSFT extends Struct<XrUuidMSFT> implements NativeResource {
      * <p>The created instance holds a strong reference to the container object.</p>
      */
     public XrUuidMSFT(ByteBuffer container) {
-        super(memAddress(container), __checkContainer(container, SIZEOF));
+        __checkContainer(container, SIZEOF);
+        super(memAddress(container), container);
     }
 
     @Override
     public int sizeof() { return SIZEOF; }
 
     /** @return a {@link ByteBuffer} view of the {@code bytes} field. */
-    @NativeType("uint8_t[16]")
-    public ByteBuffer bytes() { return nbytes(address()); }
+    public @NativeType("uint8_t[16]") ByteBuffer bytes() { return nbytes(address()); }
     /** @return the value at the specified index of the {@code bytes} field. */
-    @NativeType("uint8_t")
-    public byte bytes(int index) { return nbytes(address(), index); }
+    public @NativeType("uint8_t") byte bytes(int index) { return nbytes(address(), index); }
 
     /** Copies the specified {@link ByteBuffer} to the {@code bytes} field. */
     public XrUuidMSFT bytes(@NativeType("uint8_t[16]") ByteBuffer value) { nbytes(address(), value); return this; }
@@ -105,7 +103,7 @@ public class XrUuidMSFT extends Struct<XrUuidMSFT> implements NativeResource {
 
     /** Returns a new {@code XrUuidMSFT} instance allocated with {@link BufferUtils}. */
     public static XrUuidMSFT create() {
-        ByteBuffer container = BufferUtils.createByteBuffer(SIZEOF);
+        var container = BufferUtils.createByteBuffer(SIZEOF);
         return new XrUuidMSFT(memAddress(container), container);
     }
 
@@ -143,7 +141,7 @@ public class XrUuidMSFT extends Struct<XrUuidMSFT> implements NativeResource {
      * @param capacity the buffer capacity
      */
     public static XrUuidMSFT.Buffer create(int capacity) {
-        ByteBuffer container = __create(capacity, SIZEOF);
+        var container = __create(capacity, SIZEOF);
         return new Buffer(memAddress(container), container, -1, 0, capacity, capacity);
     }
 
@@ -202,22 +200,20 @@ public class XrUuidMSFT extends Struct<XrUuidMSFT> implements NativeResource {
 
     // -----------------------------------
 
-    /** Unsafe version of {@link #bytes}. */
+    /** Unsafe version of {@link #bytes() bytes}. */
     public static ByteBuffer nbytes(long struct) { return memByteBuffer(struct + XrUuidMSFT.BYTES, 16); }
     /** Unsafe version of {@link #bytes(int) bytes}. */
-    public static byte nbytes(long struct, int index) {
-        return memGetByte(struct + XrUuidMSFT.BYTES + check(index, 16) * 1);
-    }
+    public static byte nbytes(long struct, int index) { return memGetByte(struct + XrUuidMSFT.BYTES + check(index, 16) * 1); }
 
     /** Unsafe version of {@link #bytes(ByteBuffer) bytes}. */
     public static void nbytes(long struct, ByteBuffer value) {
-        if (CHECKS) { checkGT(value, 16); }
+        if (CHECKS) {
+            checkGT(value, 16);
+        }
         memCopy(memAddress(value), struct + XrUuidMSFT.BYTES, value.remaining() * 1);
     }
     /** Unsafe version of {@link #bytes(int, byte) bytes}. */
-    public static void nbytes(long struct, int index, byte value) {
-        memPutByte(struct + XrUuidMSFT.BYTES + check(index, 16) * 1, value);
-    }
+    public static void nbytes(long struct, int index, byte value) { memPutByte(struct + XrUuidMSFT.BYTES + check(index, 16) * 1, value); }
 
     // -----------------------------------
 
@@ -263,11 +259,9 @@ public class XrUuidMSFT extends Struct<XrUuidMSFT> implements NativeResource {
         }
 
         /** @return a {@link ByteBuffer} view of the {@code bytes} field. */
-        @NativeType("uint8_t[16]")
-        public ByteBuffer bytes() { return XrUuidMSFT.nbytes(address()); }
+        public @NativeType("uint8_t[16]") ByteBuffer bytes() { return XrUuidMSFT.nbytes(address()); }
         /** @return the value at the specified index of the {@code bytes} field. */
-        @NativeType("uint8_t")
-        public byte bytes(int index) { return XrUuidMSFT.nbytes(address(), index); }
+        public @NativeType("uint8_t") byte bytes(int index) { return XrUuidMSFT.nbytes(address(), index); }
 
         /** Copies the specified {@link ByteBuffer} to the {@code bytes} field. */
         public XrUuidMSFT.Buffer bytes(@NativeType("uint8_t[16]") ByteBuffer value) { XrUuidMSFT.nbytes(address(), value); return this; }

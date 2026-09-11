@@ -14,7 +14,6 @@ import org.lwjgl.system.*;
 
 import static org.lwjgl.system.Checks.*;
 import static org.lwjgl.system.MemoryUtil.*;
-import static org.lwjgl.system.MemoryStack.*;
 
 /**
  * <pre>{@code
@@ -45,7 +44,7 @@ public class XrSpatialCapabilityConfigurationArucoMarkerEXT extends Struct<XrSpa
         ARUCODICT;
 
     static {
-        Layout layout = __struct(
+        var layout = __struct(
             __member(4),
             __member(POINTER_SIZE),
             __member(4),
@@ -81,30 +80,25 @@ public class XrSpatialCapabilityConfigurationArucoMarkerEXT extends Struct<XrSpa
      * <p>The created instance holds a strong reference to the container object.</p>
      */
     public XrSpatialCapabilityConfigurationArucoMarkerEXT(ByteBuffer container) {
-        super(memAddress(container), __checkContainer(container, SIZEOF));
+        __checkContainer(container, SIZEOF);
+        super(memAddress(container), container);
     }
 
     @Override
     public int sizeof() { return SIZEOF; }
 
     /** @return the value of the {@code type} field. */
-    @NativeType("XrStructureType")
-    public int type() { return ntype(address()); }
+    public @NativeType("XrStructureType") int type() { return ntype(address()); }
     /** @return the value of the {@code next} field. */
-    @NativeType("void const *")
-    public long next() { return nnext(address()); }
+    public @NativeType("void const *") long next() { return nnext(address()); }
     /** @return the value of the {@code capability} field. */
-    @NativeType("XrSpatialCapabilityEXT")
-    public int capability() { return ncapability(address()); }
+    public @NativeType("XrSpatialCapabilityEXT") int capability() { return ncapability(address()); }
     /** @return the value of the {@code enabledComponentCount} field. */
-    @NativeType("uint32_t")
-    public int enabledComponentCount() { return nenabledComponentCount(address()); }
+    public @NativeType("uint32_t") int enabledComponentCount() { return nenabledComponentCount(address()); }
     /** @return a {@link IntBuffer} view of the data pointed to by the {@code enabledComponents} field. */
-    @NativeType("XrSpatialComponentTypeEXT const *")
-    public IntBuffer enabledComponents() { return nenabledComponents(address()); }
+    public @NativeType("XrSpatialComponentTypeEXT const *") IntBuffer enabledComponents() { return nenabledComponents(address()); }
     /** @return the value of the {@code arUcoDict} field. */
-    @NativeType("XrSpatialMarkerArucoDictEXT")
-    public int arUcoDict() { return narUcoDict(address()); }
+    public @NativeType("XrSpatialMarkerArucoDictEXT") int arUcoDict() { return narUcoDict(address()); }
 
     /** Sets the specified value to the {@code type} field. */
     public XrSpatialCapabilityConfigurationArucoMarkerEXT type(@NativeType("XrStructureType") int value) { ntype(address(), value); return this; }
@@ -136,7 +130,6 @@ public class XrSpatialCapabilityConfigurationArucoMarkerEXT extends Struct<XrSpa
         capability(capability);
         enabledComponents(enabledComponents);
         arUcoDict(arUcoDict);
-
         return this;
     }
 
@@ -166,7 +159,7 @@ public class XrSpatialCapabilityConfigurationArucoMarkerEXT extends Struct<XrSpa
 
     /** Returns a new {@code XrSpatialCapabilityConfigurationArucoMarkerEXT} instance allocated with {@link BufferUtils}. */
     public static XrSpatialCapabilityConfigurationArucoMarkerEXT create() {
-        ByteBuffer container = BufferUtils.createByteBuffer(SIZEOF);
+        var container = BufferUtils.createByteBuffer(SIZEOF);
         return new XrSpatialCapabilityConfigurationArucoMarkerEXT(memAddress(container), container);
     }
 
@@ -209,7 +202,7 @@ public class XrSpatialCapabilityConfigurationArucoMarkerEXT extends Struct<XrSpa
      * @param capacity the buffer capacity
      */
     public static XrSpatialCapabilityConfigurationArucoMarkerEXT.Buffer create(int capacity) {
-        ByteBuffer container = __create(capacity, SIZEOF);
+        var container = __create(capacity, SIZEOF);
         return new Buffer(memAddress(container), container, -1, 0, capacity, capacity);
     }
 
@@ -273,17 +266,17 @@ public class XrSpatialCapabilityConfigurationArucoMarkerEXT extends Struct<XrSpa
 
     // -----------------------------------
 
-    /** Unsafe version of {@link #type}. */
+    /** Unsafe version of {@link #type() type}. */
     public static int ntype(long struct) { return memGetInt(struct + XrSpatialCapabilityConfigurationArucoMarkerEXT.TYPE); }
-    /** Unsafe version of {@link #next}. */
+    /** Unsafe version of {@link #next() next}. */
     public static long nnext(long struct) { return memGetAddress(struct + XrSpatialCapabilityConfigurationArucoMarkerEXT.NEXT); }
-    /** Unsafe version of {@link #capability}. */
+    /** Unsafe version of {@link #capability() capability}. */
     public static int ncapability(long struct) { return memGetInt(struct + XrSpatialCapabilityConfigurationArucoMarkerEXT.CAPABILITY); }
-    /** Unsafe version of {@link #enabledComponentCount}. */
+    /** Unsafe version of {@link #enabledComponentCount() enabledComponentCount}. */
     public static int nenabledComponentCount(long struct) { return memGetInt(struct + XrSpatialCapabilityConfigurationArucoMarkerEXT.ENABLEDCOMPONENTCOUNT); }
     /** Unsafe version of {@link #enabledComponents() enabledComponents}. */
     public static IntBuffer nenabledComponents(long struct) { return memIntBuffer(memGetAddress(struct + XrSpatialCapabilityConfigurationArucoMarkerEXT.ENABLEDCOMPONENTS), nenabledComponentCount(struct)); }
-    /** Unsafe version of {@link #arUcoDict}. */
+    /** Unsafe version of {@link #arUcoDict() arUcoDict}. */
     public static int narUcoDict(long struct) { return memGetInt(struct + XrSpatialCapabilityConfigurationArucoMarkerEXT.ARUCODICT); }
 
     /** Unsafe version of {@link #type(int) type}. */
@@ -295,7 +288,10 @@ public class XrSpatialCapabilityConfigurationArucoMarkerEXT extends Struct<XrSpa
     /** Sets the specified value to the {@code enabledComponentCount} field of the specified {@code struct}. */
     public static void nenabledComponentCount(long struct, int value) { memPutInt(struct + XrSpatialCapabilityConfigurationArucoMarkerEXT.ENABLEDCOMPONENTCOUNT, value); }
     /** Unsafe version of {@link #enabledComponents(IntBuffer) enabledComponents}. */
-    public static void nenabledComponents(long struct, IntBuffer value) { memPutAddress(struct + XrSpatialCapabilityConfigurationArucoMarkerEXT.ENABLEDCOMPONENTS, memAddress(value)); nenabledComponentCount(struct, value.remaining()); }
+    public static void nenabledComponents(long struct, IntBuffer value) {
+        memPutAddress(struct + XrSpatialCapabilityConfigurationArucoMarkerEXT.ENABLEDCOMPONENTS, memAddress(value));
+        nenabledComponentCount(struct, value.remaining());
+    }
     /** Unsafe version of {@link #arUcoDict(int) arUcoDict}. */
     public static void narUcoDict(long struct, int value) { memPutInt(struct + XrSpatialCapabilityConfigurationArucoMarkerEXT.ARUCODICT, value); }
 
@@ -352,23 +348,17 @@ public class XrSpatialCapabilityConfigurationArucoMarkerEXT extends Struct<XrSpa
         }
 
         /** @return the value of the {@code type} field. */
-        @NativeType("XrStructureType")
-        public int type() { return XrSpatialCapabilityConfigurationArucoMarkerEXT.ntype(address()); }
+        public @NativeType("XrStructureType") int type() { return XrSpatialCapabilityConfigurationArucoMarkerEXT.ntype(address()); }
         /** @return the value of the {@code next} field. */
-        @NativeType("void const *")
-        public long next() { return XrSpatialCapabilityConfigurationArucoMarkerEXT.nnext(address()); }
+        public @NativeType("void const *") long next() { return XrSpatialCapabilityConfigurationArucoMarkerEXT.nnext(address()); }
         /** @return the value of the {@code capability} field. */
-        @NativeType("XrSpatialCapabilityEXT")
-        public int capability() { return XrSpatialCapabilityConfigurationArucoMarkerEXT.ncapability(address()); }
+        public @NativeType("XrSpatialCapabilityEXT") int capability() { return XrSpatialCapabilityConfigurationArucoMarkerEXT.ncapability(address()); }
         /** @return the value of the {@code enabledComponentCount} field. */
-        @NativeType("uint32_t")
-        public int enabledComponentCount() { return XrSpatialCapabilityConfigurationArucoMarkerEXT.nenabledComponentCount(address()); }
+        public @NativeType("uint32_t") int enabledComponentCount() { return XrSpatialCapabilityConfigurationArucoMarkerEXT.nenabledComponentCount(address()); }
         /** @return a {@link IntBuffer} view of the data pointed to by the {@code enabledComponents} field. */
-        @NativeType("XrSpatialComponentTypeEXT const *")
-        public IntBuffer enabledComponents() { return XrSpatialCapabilityConfigurationArucoMarkerEXT.nenabledComponents(address()); }
+        public @NativeType("XrSpatialComponentTypeEXT const *") IntBuffer enabledComponents() { return XrSpatialCapabilityConfigurationArucoMarkerEXT.nenabledComponents(address()); }
         /** @return the value of the {@code arUcoDict} field. */
-        @NativeType("XrSpatialMarkerArucoDictEXT")
-        public int arUcoDict() { return XrSpatialCapabilityConfigurationArucoMarkerEXT.narUcoDict(address()); }
+        public @NativeType("XrSpatialMarkerArucoDictEXT") int arUcoDict() { return XrSpatialCapabilityConfigurationArucoMarkerEXT.narUcoDict(address()); }
 
         /** Sets the specified value to the {@code type} field. */
         public XrSpatialCapabilityConfigurationArucoMarkerEXT.Buffer type(@NativeType("XrStructureType") int value) { XrSpatialCapabilityConfigurationArucoMarkerEXT.ntype(address(), value); return this; }

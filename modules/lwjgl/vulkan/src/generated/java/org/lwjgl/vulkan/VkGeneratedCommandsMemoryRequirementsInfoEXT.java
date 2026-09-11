@@ -13,7 +13,6 @@ import org.lwjgl.*;
 import org.lwjgl.system.*;
 
 import static org.lwjgl.system.MemoryUtil.*;
-import static org.lwjgl.system.MemoryStack.*;
 
 /**
  * <pre>{@code
@@ -44,7 +43,7 @@ public class VkGeneratedCommandsMemoryRequirementsInfoEXT extends Struct<VkGener
         MAXDRAWCOUNT;
 
     static {
-        Layout layout = __struct(
+        var layout = __struct(
             __member(4),
             __member(POINTER_SIZE),
             __member(8),
@@ -80,30 +79,25 @@ public class VkGeneratedCommandsMemoryRequirementsInfoEXT extends Struct<VkGener
      * <p>The created instance holds a strong reference to the container object.</p>
      */
     public VkGeneratedCommandsMemoryRequirementsInfoEXT(ByteBuffer container) {
-        super(memAddress(container), __checkContainer(container, SIZEOF));
+        __checkContainer(container, SIZEOF);
+        super(memAddress(container), container);
     }
 
     @Override
     public int sizeof() { return SIZEOF; }
 
     /** @return the value of the {@code sType} field. */
-    @NativeType("VkStructureType")
-    public int sType() { return nsType(address()); }
+    public @NativeType("VkStructureType") int sType() { return nsType(address()); }
     /** @return the value of the {@code pNext} field. */
-    @NativeType("void const *")
-    public long pNext() { return npNext(address()); }
+    public @NativeType("void const *") long pNext() { return npNext(address()); }
     /** @return the value of the {@code indirectExecutionSet} field. */
-    @NativeType("VkIndirectExecutionSetEXT")
-    public long indirectExecutionSet() { return nindirectExecutionSet(address()); }
+    public @NativeType("VkIndirectExecutionSetEXT") long indirectExecutionSet() { return nindirectExecutionSet(address()); }
     /** @return the value of the {@code indirectCommandsLayout} field. */
-    @NativeType("VkIndirectCommandsLayoutEXT")
-    public long indirectCommandsLayout() { return nindirectCommandsLayout(address()); }
+    public @NativeType("VkIndirectCommandsLayoutEXT") long indirectCommandsLayout() { return nindirectCommandsLayout(address()); }
     /** @return the value of the {@code maxSequenceCount} field. */
-    @NativeType("uint32_t")
-    public int maxSequenceCount() { return nmaxSequenceCount(address()); }
+    public @NativeType("uint32_t") int maxSequenceCount() { return nmaxSequenceCount(address()); }
     /** @return the value of the {@code maxDrawCount} field. */
-    @NativeType("uint32_t")
-    public int maxDrawCount() { return nmaxDrawCount(address()); }
+    public @NativeType("uint32_t") int maxDrawCount() { return nmaxDrawCount(address()); }
 
     /** Sets the specified value to the {@code sType} field. */
     public VkGeneratedCommandsMemoryRequirementsInfoEXT sType(@NativeType("VkStructureType") int value) { nsType(address(), value); return this; }
@@ -139,7 +133,6 @@ public class VkGeneratedCommandsMemoryRequirementsInfoEXT extends Struct<VkGener
         indirectCommandsLayout(indirectCommandsLayout);
         maxSequenceCount(maxSequenceCount);
         maxDrawCount(maxDrawCount);
-
         return this;
     }
 
@@ -169,7 +162,7 @@ public class VkGeneratedCommandsMemoryRequirementsInfoEXT extends Struct<VkGener
 
     /** Returns a new {@code VkGeneratedCommandsMemoryRequirementsInfoEXT} instance allocated with {@link BufferUtils}. */
     public static VkGeneratedCommandsMemoryRequirementsInfoEXT create() {
-        ByteBuffer container = BufferUtils.createByteBuffer(SIZEOF);
+        var container = BufferUtils.createByteBuffer(SIZEOF);
         return new VkGeneratedCommandsMemoryRequirementsInfoEXT(memAddress(container), container);
     }
 
@@ -207,7 +200,7 @@ public class VkGeneratedCommandsMemoryRequirementsInfoEXT extends Struct<VkGener
      * @param capacity the buffer capacity
      */
     public static VkGeneratedCommandsMemoryRequirementsInfoEXT.Buffer create(int capacity) {
-        ByteBuffer container = __create(capacity, SIZEOF);
+        var container = __create(capacity, SIZEOF);
         return new Buffer(memAddress(container), container, -1, 0, capacity, capacity);
     }
 
@@ -266,17 +259,17 @@ public class VkGeneratedCommandsMemoryRequirementsInfoEXT extends Struct<VkGener
 
     // -----------------------------------
 
-    /** Unsafe version of {@link #sType}. */
+    /** Unsafe version of {@link #sType() sType}. */
     public static int nsType(long struct) { return memGetInt(struct + VkGeneratedCommandsMemoryRequirementsInfoEXT.STYPE); }
-    /** Unsafe version of {@link #pNext}. */
+    /** Unsafe version of {@link #pNext() pNext}. */
     public static long npNext(long struct) { return memGetAddress(struct + VkGeneratedCommandsMemoryRequirementsInfoEXT.PNEXT); }
-    /** Unsafe version of {@link #indirectExecutionSet}. */
+    /** Unsafe version of {@link #indirectExecutionSet() indirectExecutionSet}. */
     public static long nindirectExecutionSet(long struct) { return memGetLong(struct + VkGeneratedCommandsMemoryRequirementsInfoEXT.INDIRECTEXECUTIONSET); }
-    /** Unsafe version of {@link #indirectCommandsLayout}. */
+    /** Unsafe version of {@link #indirectCommandsLayout() indirectCommandsLayout}. */
     public static long nindirectCommandsLayout(long struct) { return memGetLong(struct + VkGeneratedCommandsMemoryRequirementsInfoEXT.INDIRECTCOMMANDSLAYOUT); }
-    /** Unsafe version of {@link #maxSequenceCount}. */
+    /** Unsafe version of {@link #maxSequenceCount() maxSequenceCount}. */
     public static int nmaxSequenceCount(long struct) { return memGetInt(struct + VkGeneratedCommandsMemoryRequirementsInfoEXT.MAXSEQUENCECOUNT); }
-    /** Unsafe version of {@link #maxDrawCount}. */
+    /** Unsafe version of {@link #maxDrawCount() maxDrawCount}. */
     public static int nmaxDrawCount(long struct) { return memGetInt(struct + VkGeneratedCommandsMemoryRequirementsInfoEXT.MAXDRAWCOUNT); }
 
     /** Unsafe version of {@link #sType(int) sType}. */
@@ -336,23 +329,17 @@ public class VkGeneratedCommandsMemoryRequirementsInfoEXT extends Struct<VkGener
         }
 
         /** @return the value of the {@code sType} field. */
-        @NativeType("VkStructureType")
-        public int sType() { return VkGeneratedCommandsMemoryRequirementsInfoEXT.nsType(address()); }
+        public @NativeType("VkStructureType") int sType() { return VkGeneratedCommandsMemoryRequirementsInfoEXT.nsType(address()); }
         /** @return the value of the {@code pNext} field. */
-        @NativeType("void const *")
-        public long pNext() { return VkGeneratedCommandsMemoryRequirementsInfoEXT.npNext(address()); }
+        public @NativeType("void const *") long pNext() { return VkGeneratedCommandsMemoryRequirementsInfoEXT.npNext(address()); }
         /** @return the value of the {@code indirectExecutionSet} field. */
-        @NativeType("VkIndirectExecutionSetEXT")
-        public long indirectExecutionSet() { return VkGeneratedCommandsMemoryRequirementsInfoEXT.nindirectExecutionSet(address()); }
+        public @NativeType("VkIndirectExecutionSetEXT") long indirectExecutionSet() { return VkGeneratedCommandsMemoryRequirementsInfoEXT.nindirectExecutionSet(address()); }
         /** @return the value of the {@code indirectCommandsLayout} field. */
-        @NativeType("VkIndirectCommandsLayoutEXT")
-        public long indirectCommandsLayout() { return VkGeneratedCommandsMemoryRequirementsInfoEXT.nindirectCommandsLayout(address()); }
+        public @NativeType("VkIndirectCommandsLayoutEXT") long indirectCommandsLayout() { return VkGeneratedCommandsMemoryRequirementsInfoEXT.nindirectCommandsLayout(address()); }
         /** @return the value of the {@code maxSequenceCount} field. */
-        @NativeType("uint32_t")
-        public int maxSequenceCount() { return VkGeneratedCommandsMemoryRequirementsInfoEXT.nmaxSequenceCount(address()); }
+        public @NativeType("uint32_t") int maxSequenceCount() { return VkGeneratedCommandsMemoryRequirementsInfoEXT.nmaxSequenceCount(address()); }
         /** @return the value of the {@code maxDrawCount} field. */
-        @NativeType("uint32_t")
-        public int maxDrawCount() { return VkGeneratedCommandsMemoryRequirementsInfoEXT.nmaxDrawCount(address()); }
+        public @NativeType("uint32_t") int maxDrawCount() { return VkGeneratedCommandsMemoryRequirementsInfoEXT.nmaxDrawCount(address()); }
 
         /** Sets the specified value to the {@code sType} field. */
         public VkGeneratedCommandsMemoryRequirementsInfoEXT.Buffer sType(@NativeType("VkStructureType") int value) { VkGeneratedCommandsMemoryRequirementsInfoEXT.nsType(address(), value); return this; }

@@ -5,12 +5,22 @@
  */
 package org.lwjgl.vulkan;
 
-import org.lwjgl.system.*;
+import java.lang.foreign.*;
 
-import static org.lwjgl.system.Checks.*;
-import static org.lwjgl.system.JNI.*;
+import org.lwjgl.system.*;
+import org.lwjgl.system.ffm.*;
+
+import static org.lwjgl.system.ffm.FFM.*;
 
 public class EXTPrimitiveRestartIndex {
+
+    public static final Binding $ = ffmGenerate(Binding.class, VK.LIBRARY_CONFIG);
+
+    @FFMFunctionAddress
+    @FFMPrefix("vk")
+    public interface Binding {
+        void CmdSetPrimitiveRestartIndexEXT(MemorySegment __functionAddress, @FFMPointer long commandBuffer, @FFMUnsigned int primitiveRestartIndex);
+    }
 
     public static final int VK_EXT_PRIMITIVE_RESTART_INDEX_SPEC_VERSION = 1;
 
@@ -26,11 +36,8 @@ public class EXTPrimitiveRestartIndex {
 
     /** {@code void vkCmdSetPrimitiveRestartIndexEXT(VkCommandBuffer commandBuffer, uint32_t primitiveRestartIndex)} */
     public static void vkCmdSetPrimitiveRestartIndexEXT(VkCommandBuffer commandBuffer, @NativeType("uint32_t") int primitiveRestartIndex) {
-        long __functionAddress = commandBuffer.getCapabilities().vkCmdSetPrimitiveRestartIndexEXT;
-        if (CHECKS) {
-            check(__functionAddress);
-        }
-        callPV(commandBuffer.address(), primitiveRestartIndex, __functionAddress);
+        var __functionAddress = commandBuffer.capabilities().vkCmdSetPrimitiveRestartIndexEXT;
+        $.CmdSetPrimitiveRestartIndexEXT(__functionAddress, commandBuffer.address(), primitiveRestartIndex);
     }
 
 }

@@ -13,7 +13,6 @@ import org.lwjgl.*;
 import org.lwjgl.system.*;
 
 import static org.lwjgl.system.MemoryUtil.*;
-import static org.lwjgl.system.MemoryStack.*;
 
 /**
  * <pre>{@code
@@ -44,7 +43,7 @@ public class FMOD_CPU_USAGE extends Struct<FMOD_CPU_USAGE> implements NativeReso
         CONVOLUTION2;
 
     static {
-        Layout layout = __struct(
+        var layout = __struct(
             __member(4),
             __member(4),
             __member(4),
@@ -80,7 +79,8 @@ public class FMOD_CPU_USAGE extends Struct<FMOD_CPU_USAGE> implements NativeReso
      * <p>The created instance holds a strong reference to the container object.</p>
      */
     public FMOD_CPU_USAGE(ByteBuffer container) {
-        super(memAddress(container), __checkContainer(container, SIZEOF));
+        __checkContainer(container, SIZEOF);
+        super(memAddress(container), container);
     }
 
     @Override
@@ -127,7 +127,6 @@ public class FMOD_CPU_USAGE extends Struct<FMOD_CPU_USAGE> implements NativeReso
         update(update);
         convolution1(convolution1);
         convolution2(convolution2);
-
         return this;
     }
 
@@ -157,7 +156,7 @@ public class FMOD_CPU_USAGE extends Struct<FMOD_CPU_USAGE> implements NativeReso
 
     /** Returns a new {@code FMOD_CPU_USAGE} instance allocated with {@link BufferUtils}. */
     public static FMOD_CPU_USAGE create() {
-        ByteBuffer container = BufferUtils.createByteBuffer(SIZEOF);
+        var container = BufferUtils.createByteBuffer(SIZEOF);
         return new FMOD_CPU_USAGE(memAddress(container), container);
     }
 
@@ -195,7 +194,7 @@ public class FMOD_CPU_USAGE extends Struct<FMOD_CPU_USAGE> implements NativeReso
      * @param capacity the buffer capacity
      */
     public static FMOD_CPU_USAGE.Buffer create(int capacity) {
-        ByteBuffer container = __create(capacity, SIZEOF);
+        var container = __create(capacity, SIZEOF);
         return new Buffer(memAddress(container), container, -1, 0, capacity, capacity);
     }
 
@@ -254,17 +253,17 @@ public class FMOD_CPU_USAGE extends Struct<FMOD_CPU_USAGE> implements NativeReso
 
     // -----------------------------------
 
-    /** Unsafe version of {@link #dsp}. */
+    /** Unsafe version of {@link #dsp() dsp}. */
     public static float ndsp(long struct) { return memGetFloat(struct + FMOD_CPU_USAGE.DSP); }
-    /** Unsafe version of {@link #stream$}. */
+    /** Unsafe version of {@link #stream$() stream$}. */
     public static float nstream$(long struct) { return memGetFloat(struct + FMOD_CPU_USAGE.STREAM); }
-    /** Unsafe version of {@link #geometry}. */
+    /** Unsafe version of {@link #geometry() geometry}. */
     public static float ngeometry(long struct) { return memGetFloat(struct + FMOD_CPU_USAGE.GEOMETRY); }
-    /** Unsafe version of {@link #update}. */
+    /** Unsafe version of {@link #update() update}. */
     public static float nupdate(long struct) { return memGetFloat(struct + FMOD_CPU_USAGE.UPDATE); }
-    /** Unsafe version of {@link #convolution1}. */
+    /** Unsafe version of {@link #convolution1() convolution1}. */
     public static float nconvolution1(long struct) { return memGetFloat(struct + FMOD_CPU_USAGE.CONVOLUTION1); }
-    /** Unsafe version of {@link #convolution2}. */
+    /** Unsafe version of {@link #convolution2() convolution2}. */
     public static float nconvolution2(long struct) { return memGetFloat(struct + FMOD_CPU_USAGE.CONVOLUTION2); }
 
     /** Unsafe version of {@link #dsp(float) dsp}. */

@@ -13,7 +13,6 @@ import org.lwjgl.*;
 import org.lwjgl.system.*;
 
 import static org.lwjgl.system.MemoryUtil.*;
-import static org.lwjgl.system.MemoryStack.*;
 
 /**
  * <pre>{@code
@@ -51,7 +50,7 @@ public class STBTTPackedchar extends Struct<STBTTPackedchar> implements NativeRe
         YOFF2;
 
     static {
-        Layout layout = __struct(
+        var layout = __struct(
             __member(2),
             __member(2),
             __member(2),
@@ -93,24 +92,21 @@ public class STBTTPackedchar extends Struct<STBTTPackedchar> implements NativeRe
      * <p>The created instance holds a strong reference to the container object.</p>
      */
     public STBTTPackedchar(ByteBuffer container) {
-        super(memAddress(container), __checkContainer(container, SIZEOF));
+        __checkContainer(container, SIZEOF);
+        super(memAddress(container), container);
     }
 
     @Override
     public int sizeof() { return SIZEOF; }
 
     /** @return the value of the {@code x0} field. */
-    @NativeType("unsigned short")
-    public short x0() { return nx0(address()); }
+    public @NativeType("unsigned short") short x0() { return nx0(address()); }
     /** @return the value of the {@code y0} field. */
-    @NativeType("unsigned short")
-    public short y0() { return ny0(address()); }
+    public @NativeType("unsigned short") short y0() { return ny0(address()); }
     /** @return the value of the {@code x1} field. */
-    @NativeType("unsigned short")
-    public short x1() { return nx1(address()); }
+    public @NativeType("unsigned short") short x1() { return nx1(address()); }
     /** @return the value of the {@code y1} field. */
-    @NativeType("unsigned short")
-    public short y1() { return ny1(address()); }
+    public @NativeType("unsigned short") short y1() { return ny1(address()); }
     /** @return the value of the {@code xoff} field. */
     public float xoff() { return nxoff(address()); }
     /** @return the value of the {@code yoff} field. */
@@ -162,7 +158,6 @@ public class STBTTPackedchar extends Struct<STBTTPackedchar> implements NativeRe
         xadvance(xadvance);
         xoff2(xoff2);
         yoff2(yoff2);
-
         return this;
     }
 
@@ -192,7 +187,7 @@ public class STBTTPackedchar extends Struct<STBTTPackedchar> implements NativeRe
 
     /** Returns a new {@code STBTTPackedchar} instance allocated with {@link BufferUtils}. */
     public static STBTTPackedchar create() {
-        ByteBuffer container = BufferUtils.createByteBuffer(SIZEOF);
+        var container = BufferUtils.createByteBuffer(SIZEOF);
         return new STBTTPackedchar(memAddress(container), container);
     }
 
@@ -230,7 +225,7 @@ public class STBTTPackedchar extends Struct<STBTTPackedchar> implements NativeRe
      * @param capacity the buffer capacity
      */
     public static STBTTPackedchar.Buffer create(int capacity) {
-        ByteBuffer container = __create(capacity, SIZEOF);
+        var container = __create(capacity, SIZEOF);
         return new Buffer(memAddress(container), container, -1, 0, capacity, capacity);
     }
 
@@ -289,23 +284,23 @@ public class STBTTPackedchar extends Struct<STBTTPackedchar> implements NativeRe
 
     // -----------------------------------
 
-    /** Unsafe version of {@link #x0}. */
+    /** Unsafe version of {@link #x0() x0}. */
     public static short nx0(long struct) { return memGetShort(struct + STBTTPackedchar.X0); }
-    /** Unsafe version of {@link #y0}. */
+    /** Unsafe version of {@link #y0() y0}. */
     public static short ny0(long struct) { return memGetShort(struct + STBTTPackedchar.Y0); }
-    /** Unsafe version of {@link #x1}. */
+    /** Unsafe version of {@link #x1() x1}. */
     public static short nx1(long struct) { return memGetShort(struct + STBTTPackedchar.X1); }
-    /** Unsafe version of {@link #y1}. */
+    /** Unsafe version of {@link #y1() y1}. */
     public static short ny1(long struct) { return memGetShort(struct + STBTTPackedchar.Y1); }
-    /** Unsafe version of {@link #xoff}. */
+    /** Unsafe version of {@link #xoff() xoff}. */
     public static float nxoff(long struct) { return memGetFloat(struct + STBTTPackedchar.XOFF); }
-    /** Unsafe version of {@link #yoff}. */
+    /** Unsafe version of {@link #yoff() yoff}. */
     public static float nyoff(long struct) { return memGetFloat(struct + STBTTPackedchar.YOFF); }
-    /** Unsafe version of {@link #xadvance}. */
+    /** Unsafe version of {@link #xadvance() xadvance}. */
     public static float nxadvance(long struct) { return memGetFloat(struct + STBTTPackedchar.XADVANCE); }
-    /** Unsafe version of {@link #xoff2}. */
+    /** Unsafe version of {@link #xoff2() xoff2}. */
     public static float nxoff2(long struct) { return memGetFloat(struct + STBTTPackedchar.XOFF2); }
-    /** Unsafe version of {@link #yoff2}. */
+    /** Unsafe version of {@link #yoff2() yoff2}. */
     public static float nyoff2(long struct) { return memGetFloat(struct + STBTTPackedchar.YOFF2); }
 
     /** Unsafe version of {@link #x0(short) x0}. */
@@ -371,17 +366,13 @@ public class STBTTPackedchar extends Struct<STBTTPackedchar> implements NativeRe
         }
 
         /** @return the value of the {@code x0} field. */
-        @NativeType("unsigned short")
-        public short x0() { return STBTTPackedchar.nx0(address()); }
+        public @NativeType("unsigned short") short x0() { return STBTTPackedchar.nx0(address()); }
         /** @return the value of the {@code y0} field. */
-        @NativeType("unsigned short")
-        public short y0() { return STBTTPackedchar.ny0(address()); }
+        public @NativeType("unsigned short") short y0() { return STBTTPackedchar.ny0(address()); }
         /** @return the value of the {@code x1} field. */
-        @NativeType("unsigned short")
-        public short x1() { return STBTTPackedchar.nx1(address()); }
+        public @NativeType("unsigned short") short x1() { return STBTTPackedchar.nx1(address()); }
         /** @return the value of the {@code y1} field. */
-        @NativeType("unsigned short")
-        public short y1() { return STBTTPackedchar.ny1(address()); }
+        public @NativeType("unsigned short") short y1() { return STBTTPackedchar.ny1(address()); }
         /** @return the value of the {@code xoff} field. */
         public float xoff() { return STBTTPackedchar.nxoff(address()); }
         /** @return the value of the {@code yoff} field. */

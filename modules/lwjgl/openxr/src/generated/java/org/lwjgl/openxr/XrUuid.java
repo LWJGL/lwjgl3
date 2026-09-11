@@ -12,11 +12,9 @@ import java.nio.*;
 import org.lwjgl.*;
 import org.lwjgl.system.*;
 
+import static org.lwjgl.openxr.XR11.*;
 import static org.lwjgl.system.Checks.*;
 import static org.lwjgl.system.MemoryUtil.*;
-import static org.lwjgl.system.MemoryStack.*;
-
-import static org.lwjgl.openxr.XR11.*;
 
 /**
  * <pre>{@code
@@ -37,7 +35,7 @@ public class XrUuid extends Struct<XrUuid> implements NativeResource {
         DATA;
 
     static {
-        Layout layout = __struct(
+        var layout = __struct(
             __array(1, XR_UUID_SIZE)
         );
 
@@ -63,18 +61,17 @@ public class XrUuid extends Struct<XrUuid> implements NativeResource {
      * <p>The created instance holds a strong reference to the container object.</p>
      */
     public XrUuid(ByteBuffer container) {
-        super(memAddress(container), __checkContainer(container, SIZEOF));
+        __checkContainer(container, SIZEOF);
+        super(memAddress(container), container);
     }
 
     @Override
     public int sizeof() { return SIZEOF; }
 
     /** @return a {@link ByteBuffer} view of the {@code data} field. */
-    @NativeType("uint8_t[XR_UUID_SIZE]")
-    public ByteBuffer data() { return ndata(address()); }
+    public @NativeType("uint8_t[XR_UUID_SIZE]") ByteBuffer data() { return ndata(address()); }
     /** @return the value at the specified index of the {@code data} field. */
-    @NativeType("uint8_t")
-    public byte data(int index) { return ndata(address(), index); }
+    public @NativeType("uint8_t") byte data(int index) { return ndata(address(), index); }
 
     /** Copies the specified {@link ByteBuffer} to the {@code data} field. */
     public XrUuid data(@NativeType("uint8_t[XR_UUID_SIZE]") ByteBuffer value) { ndata(address(), value); return this; }
@@ -107,7 +104,7 @@ public class XrUuid extends Struct<XrUuid> implements NativeResource {
 
     /** Returns a new {@code XrUuid} instance allocated with {@link BufferUtils}. */
     public static XrUuid create() {
-        ByteBuffer container = BufferUtils.createByteBuffer(SIZEOF);
+        var container = BufferUtils.createByteBuffer(SIZEOF);
         return new XrUuid(memAddress(container), container);
     }
 
@@ -145,7 +142,7 @@ public class XrUuid extends Struct<XrUuid> implements NativeResource {
      * @param capacity the buffer capacity
      */
     public static XrUuid.Buffer create(int capacity) {
-        ByteBuffer container = __create(capacity, SIZEOF);
+        var container = __create(capacity, SIZEOF);
         return new Buffer(memAddress(container), container, -1, 0, capacity, capacity);
     }
 
@@ -204,22 +201,20 @@ public class XrUuid extends Struct<XrUuid> implements NativeResource {
 
     // -----------------------------------
 
-    /** Unsafe version of {@link #data}. */
+    /** Unsafe version of {@link #data() data}. */
     public static ByteBuffer ndata(long struct) { return memByteBuffer(struct + XrUuid.DATA, XR_UUID_SIZE); }
     /** Unsafe version of {@link #data(int) data}. */
-    public static byte ndata(long struct, int index) {
-        return memGetByte(struct + XrUuid.DATA + check(index, XR_UUID_SIZE) * 1);
-    }
+    public static byte ndata(long struct, int index) { return memGetByte(struct + XrUuid.DATA + check(index, XR_UUID_SIZE) * 1); }
 
     /** Unsafe version of {@link #data(ByteBuffer) data}. */
     public static void ndata(long struct, ByteBuffer value) {
-        if (CHECKS) { checkGT(value, XR_UUID_SIZE); }
+        if (CHECKS) {
+            checkGT(value, XR_UUID_SIZE);
+        }
         memCopy(memAddress(value), struct + XrUuid.DATA, value.remaining() * 1);
     }
     /** Unsafe version of {@link #data(int, byte) data}. */
-    public static void ndata(long struct, int index, byte value) {
-        memPutByte(struct + XrUuid.DATA + check(index, XR_UUID_SIZE) * 1, value);
-    }
+    public static void ndata(long struct, int index, byte value) { memPutByte(struct + XrUuid.DATA + check(index, XR_UUID_SIZE) * 1, value); }
 
     // -----------------------------------
 
@@ -265,11 +260,9 @@ public class XrUuid extends Struct<XrUuid> implements NativeResource {
         }
 
         /** @return a {@link ByteBuffer} view of the {@code data} field. */
-        @NativeType("uint8_t[XR_UUID_SIZE]")
-        public ByteBuffer data() { return XrUuid.ndata(address()); }
+        public @NativeType("uint8_t[XR_UUID_SIZE]") ByteBuffer data() { return XrUuid.ndata(address()); }
         /** @return the value at the specified index of the {@code data} field. */
-        @NativeType("uint8_t")
-        public byte data(int index) { return XrUuid.ndata(address(), index); }
+        public @NativeType("uint8_t") byte data(int index) { return XrUuid.ndata(address(), index); }
 
         /** Copies the specified {@link ByteBuffer} to the {@code data} field. */
         public XrUuid.Buffer data(@NativeType("uint8_t[XR_UUID_SIZE]") ByteBuffer value) { XrUuid.ndata(address(), value); return this; }

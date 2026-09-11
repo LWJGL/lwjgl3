@@ -10,7 +10,6 @@ import java.nio.*;
 import org.lwjgl.system.*;
 
 import static org.lwjgl.system.Checks.*;
-import static org.lwjgl.system.JNI.*;
 import static org.lwjgl.system.MemoryStack.*;
 import static org.lwjgl.system.MemoryUtil.*;
 
@@ -113,11 +112,11 @@ public class OESViewportArray {
     }
 
     /** {@code void glGetFloati_vOES(GLenum target, GLuint index, GLfloat * data)} */
-    @NativeType("void")
-    public static float glGetFloatiOES(@NativeType("GLenum") int target, @NativeType("GLuint") int index) {
-        MemoryStack stack = stackGet(); int stackPointer = stack.getPointer();
+    public static @NativeType("void") float glGetFloatiOES(@NativeType("GLenum") int target, @NativeType("GLuint") int index) {
+        var stack = stackGet();
+        var stackPointer = stack.getPointer();
         try {
-            FloatBuffer data = stack.callocFloat(1);
+            var data = stack.callocFloat(1);
             nglGetFloati_vOES(target, index, memAddress(data));
             return data.get(0);
         } finally {
@@ -142,66 +141,8 @@ public class OESViewportArray {
     // --- [ glIsEnablediOES ] ---
 
     /** {@code GLboolean glIsEnablediOES(GLenum target, GLuint index)} */
-    @NativeType("GLboolean")
-    public static boolean glIsEnablediOES(@NativeType("GLenum") int target, @NativeType("GLuint") int index) {
+    public static @NativeType("GLboolean") boolean glIsEnablediOES(@NativeType("GLenum") int target, @NativeType("GLuint") int index) {
         return OESDrawBuffersIndexed.glIsEnablediOES(target, index);
-    }
-
-    /** {@code void glViewportArrayvOES(GLuint first, GLsizei count, GLfloat const * v)} */
-    public static void glViewportArrayvOES(@NativeType("GLuint") int first, @NativeType("GLfloat const *") float[] v) {
-        long __functionAddress = GLES.getICD().glViewportArrayvOES;
-        if (CHECKS) {
-            check(__functionAddress);
-        }
-        callPV(first, v.length >> 2, v, __functionAddress);
-    }
-
-    /** {@code void glViewportIndexedfvOES(GLuint index, GLfloat const * v)} */
-    public static void glViewportIndexedfvOES(@NativeType("GLuint") int index, @NativeType("GLfloat const *") float[] v) {
-        long __functionAddress = GLES.getICD().glViewportIndexedfvOES;
-        if (CHECKS) {
-            check(__functionAddress);
-            check(v, 4);
-        }
-        callPV(index, v, __functionAddress);
-    }
-
-    /** {@code void glScissorArrayvOES(GLuint first, GLsizei count, GLint const * v)} */
-    public static void glScissorArrayvOES(@NativeType("GLuint") int first, @NativeType("GLint const *") int[] v) {
-        long __functionAddress = GLES.getICD().glScissorArrayvOES;
-        if (CHECKS) {
-            check(__functionAddress);
-        }
-        callPV(first, v.length >> 2, v, __functionAddress);
-    }
-
-    /** {@code void glScissorIndexedvOES(GLuint index, GLint const * v)} */
-    public static void glScissorIndexedvOES(@NativeType("GLuint") int index, @NativeType("GLint const *") int[] v) {
-        long __functionAddress = GLES.getICD().glScissorIndexedvOES;
-        if (CHECKS) {
-            check(__functionAddress);
-            check(v, 4);
-        }
-        callPV(index, v, __functionAddress);
-    }
-
-    /** {@code void glDepthRangeArrayfvOES(GLuint first, GLsizei count, GLfloat const * v)} */
-    public static void glDepthRangeArrayfvOES(@NativeType("GLuint") int first, @NativeType("GLfloat const *") float[] v) {
-        long __functionAddress = GLES.getICD().glDepthRangeArrayfvOES;
-        if (CHECKS) {
-            check(__functionAddress);
-        }
-        callPV(first, v.length >> 1, v, __functionAddress);
-    }
-
-    /** {@code void glGetFloati_vOES(GLenum target, GLuint index, GLfloat * data)} */
-    public static void glGetFloati_vOES(@NativeType("GLenum") int target, @NativeType("GLuint") int index, @NativeType("GLfloat *") float[] data) {
-        long __functionAddress = GLES.getICD().glGetFloati_vOES;
-        if (CHECKS) {
-            check(__functionAddress);
-            check(data, 1);
-        }
-        callPV(target, index, data, __functionAddress);
     }
 
 }

@@ -5,17 +5,27 @@
  */
 package org.lwjgl.openxr;
 
+import java.lang.foreign.*;
 import java.nio.*;
 
 import org.lwjgl.system.*;
-
-import static org.lwjgl.system.Checks.*;
-import static org.lwjgl.system.JNI.*;
-import static org.lwjgl.system.MemoryUtil.*;
-
+import org.lwjgl.system.ffm.*;
 import org.lwjgl.system.windows.*;
 
+import static org.lwjgl.system.Checks.*;
+import static org.lwjgl.system.MemoryUtil.*;
+import static org.lwjgl.system.ffm.FFM.*;
+
 public class KHRWin32ConvertPerformanceCounterTime {
+
+    public static final Binding $ = ffmGenerate(Binding.class, XR.LIBRARY_CONFIG);
+
+    @FFMFunctionAddress
+    @FFMPrefix("xr")
+    public interface Binding {
+        int ConvertWin32PerformanceCounterToTimeKHR(MemorySegment __functionAddress, @FFMPointer long instance, @FFMPointer long performanceCounter, @FFMPointer long time);
+        int ConvertTimeToWin32PerformanceCounterKHR(MemorySegment __functionAddress, @FFMPointer long instance, long time, @FFMPointer long performanceCounter);
+    }
 
     public static final int XR_KHR_win32_convert_performance_counter_time_SPEC_VERSION = 1;
 
@@ -29,16 +39,12 @@ public class KHRWin32ConvertPerformanceCounterTime {
 
     /** {@code XrResult xrConvertWin32PerformanceCounterToTimeKHR(XrInstance instance, LARGE_INTEGER const * performanceCounter, XrTime * time)} */
     public static int nxrConvertWin32PerformanceCounterToTimeKHR(XrInstance instance, long performanceCounter, long time) {
-        long __functionAddress = instance.getCapabilities().xrConvertWin32PerformanceCounterToTimeKHR;
-        if (CHECKS) {
-            check(__functionAddress);
-        }
-        return callPPPI(instance.address(), performanceCounter, time, __functionAddress);
+        var __functionAddress = instance.capabilities().xrConvertWin32PerformanceCounterToTimeKHR;
+        return $.ConvertWin32PerformanceCounterToTimeKHR(__functionAddress, instance.address(), performanceCounter, time);
     }
 
     /** {@code XrResult xrConvertWin32PerformanceCounterToTimeKHR(XrInstance instance, LARGE_INTEGER const * performanceCounter, XrTime * time)} */
-    @NativeType("XrResult")
-    public static int xrConvertWin32PerformanceCounterToTimeKHR(XrInstance instance, @NativeType("LARGE_INTEGER const *") LARGE_INTEGER performanceCounter, @NativeType("XrTime *") LongBuffer time) {
+    public static @NativeType("XrResult") int xrConvertWin32PerformanceCounterToTimeKHR(XrInstance instance, @NativeType("LARGE_INTEGER const *") LARGE_INTEGER performanceCounter, @NativeType("XrTime *") LongBuffer time) {
         if (CHECKS) {
             check(time, 1);
         }
@@ -49,16 +55,12 @@ public class KHRWin32ConvertPerformanceCounterTime {
 
     /** {@code XrResult xrConvertTimeToWin32PerformanceCounterKHR(XrInstance instance, XrTime time, LARGE_INTEGER * performanceCounter)} */
     public static int nxrConvertTimeToWin32PerformanceCounterKHR(XrInstance instance, long time, long performanceCounter) {
-        long __functionAddress = instance.getCapabilities().xrConvertTimeToWin32PerformanceCounterKHR;
-        if (CHECKS) {
-            check(__functionAddress);
-        }
-        return callPJPI(instance.address(), time, performanceCounter, __functionAddress);
+        var __functionAddress = instance.capabilities().xrConvertTimeToWin32PerformanceCounterKHR;
+        return $.ConvertTimeToWin32PerformanceCounterKHR(__functionAddress, instance.address(), time, performanceCounter);
     }
 
     /** {@code XrResult xrConvertTimeToWin32PerformanceCounterKHR(XrInstance instance, XrTime time, LARGE_INTEGER * performanceCounter)} */
-    @NativeType("XrResult")
-    public static int xrConvertTimeToWin32PerformanceCounterKHR(XrInstance instance, @NativeType("XrTime") long time, @NativeType("LARGE_INTEGER *") LARGE_INTEGER performanceCounter) {
+    public static @NativeType("XrResult") int xrConvertTimeToWin32PerformanceCounterKHR(XrInstance instance, @NativeType("XrTime") long time, @NativeType("LARGE_INTEGER *") LARGE_INTEGER performanceCounter) {
         return nxrConvertTimeToWin32PerformanceCounterKHR(instance, time, performanceCounter.address());
     }
 

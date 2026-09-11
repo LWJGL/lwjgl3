@@ -8,123 +8,119 @@ package org.lwjgl.llvm;
 import java.nio.*;
 
 import org.lwjgl.system.*;
+import org.lwjgl.system.ffm.*;
 
-import static org.lwjgl.system.APIUtil.*;
 import static org.lwjgl.system.Checks.*;
-import static org.lwjgl.system.JNI.*;
 import static org.lwjgl.system.MemoryStack.*;
 import static org.lwjgl.system.MemoryUtil.*;
+import static org.lwjgl.system.ffm.FFM.*;
 
 public class LLVMTransforms {
 
-    /** Contains the function pointers loaded from {@code LLVMCore.getLibrary()}. */
-    public static final class Functions {
+    public static final Binding $ = ffmGenerate(Binding.class, LLVMCore.LIBRARY_CONFIG);
 
-        private Functions() {}
-
-        /** Function address. */
-        public static final long
-            AddAggressiveInstCombinerPass                         = apiGetFunctionAddressOptional(LLVMCore.getLibrary(), "LLVMAddAggressiveInstCombinerPass"),
-            AddCoroEarlyPass                                      = apiGetFunctionAddressOptional(LLVMCore.getLibrary(), "LLVMAddCoroEarlyPass"),
-            AddCoroSplitPass                                      = apiGetFunctionAddressOptional(LLVMCore.getLibrary(), "LLVMAddCoroSplitPass"),
-            AddCoroElidePass                                      = apiGetFunctionAddressOptional(LLVMCore.getLibrary(), "LLVMAddCoroElidePass"),
-            AddCoroCleanupPass                                    = apiGetFunctionAddressOptional(LLVMCore.getLibrary(), "LLVMAddCoroCleanupPass"),
-            PassManagerBuilderAddCoroutinePassesToExtensionPoints = apiGetFunctionAddressOptional(LLVMCore.getLibrary(), "LLVMPassManagerBuilderAddCoroutinePassesToExtensionPoints"),
-            AddInstructionCombiningPass                           = apiGetFunctionAddressOptional(LLVMCore.getLibrary(), "LLVMAddInstructionCombiningPass"),
-            AddInstructionSimplifyPass                            = apiGetFunctionAddressOptional(LLVMCore.getLibrary(), "LLVMAddInstructionSimplifyPass"),
-            AddArgumentPromotionPass                              = apiGetFunctionAddressOptional(LLVMCore.getLibrary(), "LLVMAddArgumentPromotionPass"),
-            AddConstantMergePass                                  = apiGetFunctionAddressOptional(LLVMCore.getLibrary(), "LLVMAddConstantMergePass"),
-            AddMergeFunctionsPass                                 = apiGetFunctionAddressOptional(LLVMCore.getLibrary(), "LLVMAddMergeFunctionsPass"),
-            AddCalledValuePropagationPass                         = apiGetFunctionAddressOptional(LLVMCore.getLibrary(), "LLVMAddCalledValuePropagationPass"),
-            AddDeadArgEliminationPass                             = apiGetFunctionAddressOptional(LLVMCore.getLibrary(), "LLVMAddDeadArgEliminationPass"),
-            AddFunctionAttrsPass                                  = apiGetFunctionAddressOptional(LLVMCore.getLibrary(), "LLVMAddFunctionAttrsPass"),
-            AddFunctionInliningPass                               = apiGetFunctionAddressOptional(LLVMCore.getLibrary(), "LLVMAddFunctionInliningPass"),
-            AddAlwaysInlinerPass                                  = apiGetFunctionAddressOptional(LLVMCore.getLibrary(), "LLVMAddAlwaysInlinerPass"),
-            AddGlobalDCEPass                                      = apiGetFunctionAddressOptional(LLVMCore.getLibrary(), "LLVMAddGlobalDCEPass"),
-            AddGlobalOptimizerPass                                = apiGetFunctionAddressOptional(LLVMCore.getLibrary(), "LLVMAddGlobalOptimizerPass"),
-            AddIPConstantPropagationPass                          = apiGetFunctionAddressOptional(LLVMCore.getLibrary(), "LLVMAddIPConstantPropagationPass"),
-            AddPruneEHPass                                        = apiGetFunctionAddressOptional(LLVMCore.getLibrary(), "LLVMAddPruneEHPass"),
-            AddIPSCCPPass                                         = apiGetFunctionAddressOptional(LLVMCore.getLibrary(), "LLVMAddIPSCCPPass"),
-            AddInternalizePass                                    = apiGetFunctionAddressOptional(LLVMCore.getLibrary(), "LLVMAddInternalizePass"),
-            AddInternalizePassWithMustPreservePredicate           = apiGetFunctionAddressOptional(LLVMCore.getLibrary(), "LLVMAddInternalizePassWithMustPreservePredicate"),
-            AddStripDeadPrototypesPass                            = apiGetFunctionAddressOptional(LLVMCore.getLibrary(), "LLVMAddStripDeadPrototypesPass"),
-            AddStripSymbolsPass                                   = apiGetFunctionAddressOptional(LLVMCore.getLibrary(), "LLVMAddStripSymbolsPass"),
-            RunPasses                                             = apiGetFunctionAddressOptional(LLVMCore.getLibrary(), "LLVMRunPasses"),
-            RunPassesOnFunction                                   = apiGetFunctionAddressOptional(LLVMCore.getLibrary(), "LLVMRunPassesOnFunction"),
-            CreatePassBuilderOptions                              = apiGetFunctionAddressOptional(LLVMCore.getLibrary(), "LLVMCreatePassBuilderOptions"),
-            PassBuilderOptionsSetVerifyEach                       = apiGetFunctionAddressOptional(LLVMCore.getLibrary(), "LLVMPassBuilderOptionsSetVerifyEach"),
-            PassBuilderOptionsSetDebugLogging                     = apiGetFunctionAddressOptional(LLVMCore.getLibrary(), "LLVMPassBuilderOptionsSetDebugLogging"),
-            PassBuilderOptionsSetAAPipeline                       = apiGetFunctionAddressOptional(LLVMCore.getLibrary(), "LLVMPassBuilderOptionsSetAAPipeline"),
-            PassBuilderOptionsSetLoopInterleaving                 = apiGetFunctionAddressOptional(LLVMCore.getLibrary(), "LLVMPassBuilderOptionsSetLoopInterleaving"),
-            PassBuilderOptionsSetLoopVectorization                = apiGetFunctionAddressOptional(LLVMCore.getLibrary(), "LLVMPassBuilderOptionsSetLoopVectorization"),
-            PassBuilderOptionsSetSLPVectorization                 = apiGetFunctionAddressOptional(LLVMCore.getLibrary(), "LLVMPassBuilderOptionsSetSLPVectorization"),
-            PassBuilderOptionsSetLoopUnrolling                    = apiGetFunctionAddressOptional(LLVMCore.getLibrary(), "LLVMPassBuilderOptionsSetLoopUnrolling"),
-            PassBuilderOptionsSetForgetAllSCEVInLoopUnroll        = apiGetFunctionAddressOptional(LLVMCore.getLibrary(), "LLVMPassBuilderOptionsSetForgetAllSCEVInLoopUnroll"),
-            PassBuilderOptionsSetLicmMssaOptCap                   = apiGetFunctionAddressOptional(LLVMCore.getLibrary(), "LLVMPassBuilderOptionsSetLicmMssaOptCap"),
-            PassBuilderOptionsSetLicmMssaNoAccForPromotionCap     = apiGetFunctionAddressOptional(LLVMCore.getLibrary(), "LLVMPassBuilderOptionsSetLicmMssaNoAccForPromotionCap"),
-            PassBuilderOptionsSetCallGraphProfile                 = apiGetFunctionAddressOptional(LLVMCore.getLibrary(), "LLVMPassBuilderOptionsSetCallGraphProfile"),
-            PassBuilderOptionsSetMergeFunctions                   = apiGetFunctionAddressOptional(LLVMCore.getLibrary(), "LLVMPassBuilderOptionsSetMergeFunctions"),
-            PassBuilderOptionsSetInlinerThreshold                 = apiGetFunctionAddressOptional(LLVMCore.getLibrary(), "LLVMPassBuilderOptionsSetInlinerThreshold"),
-            DisposePassBuilderOptions                             = apiGetFunctionAddressOptional(LLVMCore.getLibrary(), "LLVMDisposePassBuilderOptions"),
-            PassManagerBuilderCreate                              = apiGetFunctionAddressOptional(LLVMCore.getLibrary(), "LLVMPassManagerBuilderCreate"),
-            PassManagerBuilderDispose                             = apiGetFunctionAddressOptional(LLVMCore.getLibrary(), "LLVMPassManagerBuilderDispose"),
-            PassManagerBuilderSetOptLevel                         = apiGetFunctionAddressOptional(LLVMCore.getLibrary(), "LLVMPassManagerBuilderSetOptLevel"),
-            PassManagerBuilderSetSizeLevel                        = apiGetFunctionAddressOptional(LLVMCore.getLibrary(), "LLVMPassManagerBuilderSetSizeLevel"),
-            PassManagerBuilderSetDisableUnitAtATime               = apiGetFunctionAddressOptional(LLVMCore.getLibrary(), "LLVMPassManagerBuilderSetDisableUnitAtATime"),
-            PassManagerBuilderSetDisableUnrollLoops               = apiGetFunctionAddressOptional(LLVMCore.getLibrary(), "LLVMPassManagerBuilderSetDisableUnrollLoops"),
-            PassManagerBuilderSetDisableSimplifyLibCalls          = apiGetFunctionAddressOptional(LLVMCore.getLibrary(), "LLVMPassManagerBuilderSetDisableSimplifyLibCalls"),
-            PassManagerBuilderUseInlinerWithThreshold             = apiGetFunctionAddressOptional(LLVMCore.getLibrary(), "LLVMPassManagerBuilderUseInlinerWithThreshold"),
-            PassManagerBuilderPopulateFunctionPassManager         = apiGetFunctionAddressOptional(LLVMCore.getLibrary(), "LLVMPassManagerBuilderPopulateFunctionPassManager"),
-            PassManagerBuilderPopulateModulePassManager           = apiGetFunctionAddressOptional(LLVMCore.getLibrary(), "LLVMPassManagerBuilderPopulateModulePassManager"),
-            PassManagerBuilderPopulateLTOPassManager              = apiGetFunctionAddressOptional(LLVMCore.getLibrary(), "LLVMPassManagerBuilderPopulateLTOPassManager"),
-            AddAggressiveDCEPass                                  = apiGetFunctionAddressOptional(LLVMCore.getLibrary(), "LLVMAddAggressiveDCEPass"),
-            AddDCEPass                                            = apiGetFunctionAddressOptional(LLVMCore.getLibrary(), "LLVMAddDCEPass"),
-            AddBitTrackingDCEPass                                 = apiGetFunctionAddressOptional(LLVMCore.getLibrary(), "LLVMAddBitTrackingDCEPass"),
-            AddAlignmentFromAssumptionsPass                       = apiGetFunctionAddressOptional(LLVMCore.getLibrary(), "LLVMAddAlignmentFromAssumptionsPass"),
-            AddCFGSimplificationPass                              = apiGetFunctionAddressOptional(LLVMCore.getLibrary(), "LLVMAddCFGSimplificationPass"),
-            AddDeadStoreEliminationPass                           = apiGetFunctionAddressOptional(LLVMCore.getLibrary(), "LLVMAddDeadStoreEliminationPass"),
-            AddScalarizerPass                                     = apiGetFunctionAddressOptional(LLVMCore.getLibrary(), "LLVMAddScalarizerPass"),
-            AddMergedLoadStoreMotionPass                          = apiGetFunctionAddressOptional(LLVMCore.getLibrary(), "LLVMAddMergedLoadStoreMotionPass"),
-            AddGVNPass                                            = apiGetFunctionAddressOptional(LLVMCore.getLibrary(), "LLVMAddGVNPass"),
-            AddNewGVNPass                                         = apiGetFunctionAddressOptional(LLVMCore.getLibrary(), "LLVMAddNewGVNPass"),
-            AddIndVarSimplifyPass                                 = apiGetFunctionAddressOptional(LLVMCore.getLibrary(), "LLVMAddIndVarSimplifyPass"),
-            AddJumpThreadingPass                                  = apiGetFunctionAddressOptional(LLVMCore.getLibrary(), "LLVMAddJumpThreadingPass"),
-            AddLICMPass                                           = apiGetFunctionAddressOptional(LLVMCore.getLibrary(), "LLVMAddLICMPass"),
-            AddLoopDeletionPass                                   = apiGetFunctionAddressOptional(LLVMCore.getLibrary(), "LLVMAddLoopDeletionPass"),
-            AddLoopIdiomPass                                      = apiGetFunctionAddressOptional(LLVMCore.getLibrary(), "LLVMAddLoopIdiomPass"),
-            AddLoopRotatePass                                     = apiGetFunctionAddressOptional(LLVMCore.getLibrary(), "LLVMAddLoopRotatePass"),
-            AddLoopRerollPass                                     = apiGetFunctionAddressOptional(LLVMCore.getLibrary(), "LLVMAddLoopRerollPass"),
-            AddLoopUnrollPass                                     = apiGetFunctionAddressOptional(LLVMCore.getLibrary(), "LLVMAddLoopUnrollPass"),
-            AddLoopUnrollAndJamPass                               = apiGetFunctionAddressOptional(LLVMCore.getLibrary(), "LLVMAddLoopUnrollAndJamPass"),
-            AddLoopUnswitchPass                                   = apiGetFunctionAddressOptional(LLVMCore.getLibrary(), "LLVMAddLoopUnswitchPass"),
-            AddLowerAtomicPass                                    = apiGetFunctionAddressOptional(LLVMCore.getLibrary(), "LLVMAddLowerAtomicPass"),
-            AddMemCpyOptPass                                      = apiGetFunctionAddressOptional(LLVMCore.getLibrary(), "LLVMAddMemCpyOptPass"),
-            AddPartiallyInlineLibCallsPass                        = apiGetFunctionAddressOptional(LLVMCore.getLibrary(), "LLVMAddPartiallyInlineLibCallsPass"),
-            AddReassociatePass                                    = apiGetFunctionAddressOptional(LLVMCore.getLibrary(), "LLVMAddReassociatePass"),
-            AddSCCPPass                                           = apiGetFunctionAddressOptional(LLVMCore.getLibrary(), "LLVMAddSCCPPass"),
-            AddScalarReplAggregatesPass                           = apiGetFunctionAddressOptional(LLVMCore.getLibrary(), "LLVMAddScalarReplAggregatesPass"),
-            AddScalarReplAggregatesPassSSA                        = apiGetFunctionAddressOptional(LLVMCore.getLibrary(), "LLVMAddScalarReplAggregatesPassSSA"),
-            AddScalarReplAggregatesPassWithThreshold              = apiGetFunctionAddressOptional(LLVMCore.getLibrary(), "LLVMAddScalarReplAggregatesPassWithThreshold"),
-            AddSimplifyLibCallsPass                               = apiGetFunctionAddressOptional(LLVMCore.getLibrary(), "LLVMAddSimplifyLibCallsPass"),
-            AddTailCallEliminationPass                            = apiGetFunctionAddressOptional(LLVMCore.getLibrary(), "LLVMAddTailCallEliminationPass"),
-            AddConstantPropagationPass                            = apiGetFunctionAddressOptional(LLVMCore.getLibrary(), "LLVMAddConstantPropagationPass"),
-            AddDemoteMemoryToRegisterPass                         = apiGetFunctionAddressOptional(LLVMCore.getLibrary(), "LLVMAddDemoteMemoryToRegisterPass"),
-            AddVerifierPass                                       = apiGetFunctionAddressOptional(LLVMCore.getLibrary(), "LLVMAddVerifierPass"),
-            AddCorrelatedValuePropagationPass                     = apiGetFunctionAddressOptional(LLVMCore.getLibrary(), "LLVMAddCorrelatedValuePropagationPass"),
-            AddEarlyCSEPass                                       = apiGetFunctionAddressOptional(LLVMCore.getLibrary(), "LLVMAddEarlyCSEPass"),
-            AddEarlyCSEMemSSAPass                                 = apiGetFunctionAddressOptional(LLVMCore.getLibrary(), "LLVMAddEarlyCSEMemSSAPass"),
-            AddLowerExpectIntrinsicPass                           = apiGetFunctionAddressOptional(LLVMCore.getLibrary(), "LLVMAddLowerExpectIntrinsicPass"),
-            AddLowerConstantIntrinsicsPass                        = apiGetFunctionAddressOptional(LLVMCore.getLibrary(), "LLVMAddLowerConstantIntrinsicsPass"),
-            AddTypeBasedAliasAnalysisPass                         = apiGetFunctionAddressOptional(LLVMCore.getLibrary(), "LLVMAddTypeBasedAliasAnalysisPass"),
-            AddScopedNoAliasAAPass                                = apiGetFunctionAddressOptional(LLVMCore.getLibrary(), "LLVMAddScopedNoAliasAAPass"),
-            AddBasicAliasAnalysisPass                             = apiGetFunctionAddressOptional(LLVMCore.getLibrary(), "LLVMAddBasicAliasAnalysisPass"),
-            AddUnifyFunctionExitNodesPass                         = apiGetFunctionAddressOptional(LLVMCore.getLibrary(), "LLVMAddUnifyFunctionExitNodesPass"),
-            AddLowerSwitchPass                                    = apiGetFunctionAddressOptional(LLVMCore.getLibrary(), "LLVMAddLowerSwitchPass"),
-            AddPromoteMemoryToRegisterPass                        = apiGetFunctionAddressOptional(LLVMCore.getLibrary(), "LLVMAddPromoteMemoryToRegisterPass"),
-            AddAddDiscriminatorsPass                              = apiGetFunctionAddressOptional(LLVMCore.getLibrary(), "LLVMAddAddDiscriminatorsPass"),
-            AddLoopVectorizePass                                  = apiGetFunctionAddressOptional(LLVMCore.getLibrary(), "LLVMAddLoopVectorizePass"),
-            AddSLPVectorizePass                                   = apiGetFunctionAddressOptional(LLVMCore.getLibrary(), "LLVMAddSLPVectorizePass");
-
+    @FFMPrefix("LLVM")
+    public interface Binding {
+        void AddAggressiveInstCombinerPass(@FFMPointer long PM);
+        void AddCoroEarlyPass(@FFMPointer long PM);
+        void AddCoroSplitPass(@FFMPointer long PM);
+        void AddCoroElidePass(@FFMPointer long PM);
+        void AddCoroCleanupPass(@FFMPointer long PM);
+        void PassManagerBuilderAddCoroutinePassesToExtensionPoints(@FFMPointer long PMB);
+        void AddInstructionCombiningPass(@FFMPointer long PM);
+        void AddInstructionSimplifyPass(@FFMPointer long PM);
+        void AddArgumentPromotionPass(@FFMPointer long PM);
+        void AddConstantMergePass(@FFMPointer long PM);
+        void AddMergeFunctionsPass(@FFMPointer long PM);
+        void AddCalledValuePropagationPass(@FFMPointer long PM);
+        void AddDeadArgEliminationPass(@FFMPointer long PM);
+        void AddFunctionAttrsPass(@FFMPointer long PM);
+        void AddFunctionInliningPass(@FFMPointer long PM);
+        void AddAlwaysInlinerPass(@FFMPointer long PM);
+        void AddGlobalDCEPass(@FFMPointer long PM);
+        void AddGlobalOptimizerPass(@FFMPointer long PM);
+        void AddIPConstantPropagationPass(@FFMPointer long PM);
+        void AddPruneEHPass(@FFMPointer long PM);
+        void AddIPSCCPPass(@FFMPointer long PM);
+        void AddInternalizePass(@FFMPointer long PM, @FFMUnsigned int AllButMain);
+        void AddInternalizePassWithMustPreservePredicate(@FFMPointer long PM, @FFMPointer long Context, @FFMPointer long MustPreserve);
+        void AddStripDeadPrototypesPass(@FFMPointer long PM);
+        void AddStripSymbolsPass(@FFMPointer long PM);
+        @FFMPointer long RunPasses(@FFMPointer long M, @FFMPointer long Passes, @FFMPointer long TM, @FFMPointer long Options);
+        @FFMPointer long RunPassesOnFunction(@FFMPointer long F, @FFMPointer long Passes, @FFMPointer long TM, @FFMPointer long Options);
+        @FFMPointer long CreatePassBuilderOptions();
+        void PassBuilderOptionsSetVerifyEach(@FFMPointer long Options, @FFMBooleanInt boolean VerifyEach);
+        void PassBuilderOptionsSetDebugLogging(@FFMPointer long Options, @FFMBooleanInt boolean DebugLogging);
+        void PassBuilderOptionsSetAAPipeline(@FFMPointer long Options, @FFMPointer long AAPipeline);
+        void PassBuilderOptionsSetLoopInterleaving(@FFMPointer long Options, @FFMBooleanInt boolean LoopInterleaving);
+        void PassBuilderOptionsSetLoopVectorization(@FFMPointer long Options, @FFMBooleanInt boolean LoopVectorization);
+        void PassBuilderOptionsSetSLPVectorization(@FFMPointer long Options, @FFMBooleanInt boolean SLPVectorization);
+        void PassBuilderOptionsSetLoopUnrolling(@FFMPointer long Options, @FFMBooleanInt boolean LoopUnrolling);
+        void PassBuilderOptionsSetForgetAllSCEVInLoopUnroll(@FFMPointer long Options, @FFMBooleanInt boolean ForgetAllSCEVInLoopUnroll);
+        void PassBuilderOptionsSetLicmMssaOptCap(@FFMPointer long Options, @FFMUnsigned int LicmMssaOptCap);
+        void PassBuilderOptionsSetLicmMssaNoAccForPromotionCap(@FFMPointer long Options, @FFMUnsigned int LicmMssaNoAccForPromotionCap);
+        void PassBuilderOptionsSetCallGraphProfile(@FFMPointer long Options, @FFMBooleanInt boolean CallGraphProfile);
+        void PassBuilderOptionsSetMergeFunctions(@FFMPointer long Options, @FFMBooleanInt boolean MergeFunctions);
+        void PassBuilderOptionsSetInlinerThreshold(@FFMPointer long Options, int Threshold);
+        void DisposePassBuilderOptions(@FFMPointer long Options);
+        @FFMPointer long PassManagerBuilderCreate();
+        void PassManagerBuilderDispose(@FFMPointer long PMB);
+        void PassManagerBuilderSetOptLevel(@FFMPointer long PMB, @FFMUnsigned int OptLevel);
+        void PassManagerBuilderSetSizeLevel(@FFMPointer long PMB, @FFMUnsigned int SizeLevel);
+        void PassManagerBuilderSetDisableUnitAtATime(@FFMPointer long PMB, @FFMBooleanInt boolean Value);
+        void PassManagerBuilderSetDisableUnrollLoops(@FFMPointer long PMB, @FFMBooleanInt boolean Value);
+        void PassManagerBuilderSetDisableSimplifyLibCalls(@FFMPointer long PMB, @FFMBooleanInt boolean Value);
+        void PassManagerBuilderUseInlinerWithThreshold(@FFMPointer long PMB, @FFMUnsigned int Threshold);
+        void PassManagerBuilderPopulateFunctionPassManager(@FFMPointer long PMB, @FFMPointer long PM);
+        void PassManagerBuilderPopulateModulePassManager(@FFMPointer long PMB, @FFMPointer long PM);
+        void PassManagerBuilderPopulateLTOPassManager(@FFMPointer long PMB, @FFMPointer long PM, @FFMBooleanInt boolean Internalize, @FFMBooleanInt boolean RunInliner);
+        void AddAggressiveDCEPass(@FFMPointer long PM);
+        void AddDCEPass(@FFMPointer long PM);
+        void AddBitTrackingDCEPass(@FFMPointer long PM);
+        void AddAlignmentFromAssumptionsPass(@FFMPointer long PM);
+        void AddCFGSimplificationPass(@FFMPointer long PM);
+        void AddDeadStoreEliminationPass(@FFMPointer long PM);
+        void AddScalarizerPass(@FFMPointer long PM);
+        void AddMergedLoadStoreMotionPass(@FFMPointer long PM);
+        void AddGVNPass(@FFMPointer long PM);
+        void AddNewGVNPass(@FFMPointer long PM);
+        void AddIndVarSimplifyPass(@FFMPointer long PM);
+        void AddJumpThreadingPass(@FFMPointer long PM);
+        void AddLICMPass(@FFMPointer long PM);
+        void AddLoopDeletionPass(@FFMPointer long PM);
+        void AddLoopIdiomPass(@FFMPointer long PM);
+        void AddLoopRotatePass(@FFMPointer long PM);
+        void AddLoopRerollPass(@FFMPointer long PM);
+        void AddLoopUnrollPass(@FFMPointer long PM);
+        void AddLoopUnrollAndJamPass(@FFMPointer long PM);
+        void AddLoopUnswitchPass(@FFMPointer long PM);
+        void AddLowerAtomicPass(@FFMPointer long PM);
+        void AddMemCpyOptPass(@FFMPointer long PM);
+        void AddPartiallyInlineLibCallsPass(@FFMPointer long PM);
+        void AddReassociatePass(@FFMPointer long PM);
+        void AddSCCPPass(@FFMPointer long PM);
+        void AddScalarReplAggregatesPass(@FFMPointer long PM);
+        void AddScalarReplAggregatesPassSSA(@FFMPointer long PM);
+        void AddScalarReplAggregatesPassWithThreshold(@FFMPointer long PM, int Threshold);
+        void AddSimplifyLibCallsPass(@FFMPointer long PM);
+        void AddTailCallEliminationPass(@FFMPointer long PM);
+        void AddConstantPropagationPass(@FFMPointer long PM);
+        void AddDemoteMemoryToRegisterPass(@FFMPointer long PM);
+        void AddVerifierPass(@FFMPointer long PM);
+        void AddCorrelatedValuePropagationPass(@FFMPointer long PM);
+        void AddEarlyCSEPass(@FFMPointer long PM);
+        void AddEarlyCSEMemSSAPass(@FFMPointer long PM);
+        void AddLowerExpectIntrinsicPass(@FFMPointer long PM);
+        void AddLowerConstantIntrinsicsPass(@FFMPointer long PM);
+        void AddTypeBasedAliasAnalysisPass(@FFMPointer long PM);
+        void AddScopedNoAliasAAPass(@FFMPointer long PM);
+        void AddBasicAliasAnalysisPass(@FFMPointer long PM);
+        void AddUnifyFunctionExitNodesPass(@FFMPointer long PM);
+        void AddLowerSwitchPass(@FFMPointer long PM);
+        void AddPromoteMemoryToRegisterPass(@FFMPointer long PM);
+        void AddAddDiscriminatorsPass(@FFMPointer long PM);
+        void AddLoopVectorizePass(@FFMPointer long PM);
+        void AddSLPVectorizePass(@FFMPointer long PM);
     }
 
     protected LLVMTransforms() {
@@ -134,340 +130,221 @@ public class LLVMTransforms {
     // --- [ LLVMAddAggressiveInstCombinerPass ] ---
 
     /** {@code void LLVMAddAggressiveInstCombinerPass(LLVMPassManagerRef PM)} */
+    @Deprecated
     public static void LLVMAddAggressiveInstCombinerPass(@NativeType("LLVMPassManagerRef") long PM) {
-        long __functionAddress = Functions.AddAggressiveInstCombinerPass;
-        if (CHECKS) {
-            check(__functionAddress);
-            check(PM);
-        }
-        invokePV(PM, __functionAddress);
+        $.AddAggressiveInstCombinerPass(PM);
     }
 
     // --- [ LLVMAddCoroEarlyPass ] ---
 
     /** {@code void LLVMAddCoroEarlyPass(LLVMPassManagerRef PM)} */
+    @Deprecated
     public static void LLVMAddCoroEarlyPass(@NativeType("LLVMPassManagerRef") long PM) {
-        long __functionAddress = Functions.AddCoroEarlyPass;
-        if (CHECKS) {
-            check(__functionAddress);
-            check(PM);
-        }
-        invokePV(PM, __functionAddress);
+        $.AddCoroEarlyPass(PM);
     }
 
     // --- [ LLVMAddCoroSplitPass ] ---
 
     /** {@code void LLVMAddCoroSplitPass(LLVMPassManagerRef PM)} */
+    @Deprecated
     public static void LLVMAddCoroSplitPass(@NativeType("LLVMPassManagerRef") long PM) {
-        long __functionAddress = Functions.AddCoroSplitPass;
-        if (CHECKS) {
-            check(__functionAddress);
-            check(PM);
-        }
-        invokePV(PM, __functionAddress);
+        $.AddCoroSplitPass(PM);
     }
 
     // --- [ LLVMAddCoroElidePass ] ---
 
     /** {@code void LLVMAddCoroElidePass(LLVMPassManagerRef PM)} */
+    @Deprecated
     public static void LLVMAddCoroElidePass(@NativeType("LLVMPassManagerRef") long PM) {
-        long __functionAddress = Functions.AddCoroElidePass;
-        if (CHECKS) {
-            check(__functionAddress);
-            check(PM);
-        }
-        invokePV(PM, __functionAddress);
+        $.AddCoroElidePass(PM);
     }
 
     // --- [ LLVMAddCoroCleanupPass ] ---
 
     /** {@code void LLVMAddCoroCleanupPass(LLVMPassManagerRef PM)} */
+    @Deprecated
     public static void LLVMAddCoroCleanupPass(@NativeType("LLVMPassManagerRef") long PM) {
-        long __functionAddress = Functions.AddCoroCleanupPass;
-        if (CHECKS) {
-            check(__functionAddress);
-            check(PM);
-        }
-        invokePV(PM, __functionAddress);
+        $.AddCoroCleanupPass(PM);
     }
 
     // --- [ LLVMPassManagerBuilderAddCoroutinePassesToExtensionPoints ] ---
 
     /** {@code void LLVMPassManagerBuilderAddCoroutinePassesToExtensionPoints(LLVMPassManagerBuilderRef PMB)} */
+    @Deprecated
     public static void LLVMPassManagerBuilderAddCoroutinePassesToExtensionPoints(@NativeType("LLVMPassManagerBuilderRef") long PMB) {
-        long __functionAddress = Functions.PassManagerBuilderAddCoroutinePassesToExtensionPoints;
-        if (CHECKS) {
-            check(__functionAddress);
-            check(PMB);
-        }
-        invokePV(PMB, __functionAddress);
+        $.PassManagerBuilderAddCoroutinePassesToExtensionPoints(PMB);
     }
 
     // --- [ LLVMAddInstructionCombiningPass ] ---
 
     /** {@code void LLVMAddInstructionCombiningPass(LLVMPassManagerRef PM)} */
+    @Deprecated
     public static void LLVMAddInstructionCombiningPass(@NativeType("LLVMPassManagerRef") long PM) {
-        long __functionAddress = Functions.AddInstructionCombiningPass;
-        if (CHECKS) {
-            check(__functionAddress);
-            check(PM);
-        }
-        invokePV(PM, __functionAddress);
+        $.AddInstructionCombiningPass(PM);
     }
 
     // --- [ LLVMAddInstructionSimplifyPass ] ---
 
     /** {@code void LLVMAddInstructionSimplifyPass(LLVMPassManagerRef PM)} */
+    @Deprecated
     public static void LLVMAddInstructionSimplifyPass(@NativeType("LLVMPassManagerRef") long PM) {
-        long __functionAddress = Functions.AddInstructionSimplifyPass;
-        if (CHECKS) {
-            check(__functionAddress);
-            check(PM);
-        }
-        invokePV(PM, __functionAddress);
+        $.AddInstructionSimplifyPass(PM);
     }
 
     // --- [ LLVMAddArgumentPromotionPass ] ---
 
     /** {@code void LLVMAddArgumentPromotionPass(LLVMPassManagerRef PM)} */
+    @Deprecated
     public static void LLVMAddArgumentPromotionPass(@NativeType("LLVMPassManagerRef") long PM) {
-        long __functionAddress = Functions.AddArgumentPromotionPass;
-        if (CHECKS) {
-            check(__functionAddress);
-            check(PM);
-        }
-        invokePV(PM, __functionAddress);
+        $.AddArgumentPromotionPass(PM);
     }
 
     // --- [ LLVMAddConstantMergePass ] ---
 
     /** {@code void LLVMAddConstantMergePass(LLVMPassManagerRef PM)} */
+    @Deprecated
     public static void LLVMAddConstantMergePass(@NativeType("LLVMPassManagerRef") long PM) {
-        long __functionAddress = Functions.AddConstantMergePass;
-        if (CHECKS) {
-            check(__functionAddress);
-            check(PM);
-        }
-        invokePV(PM, __functionAddress);
+        $.AddConstantMergePass(PM);
     }
 
     // --- [ LLVMAddMergeFunctionsPass ] ---
 
     /** {@code void LLVMAddMergeFunctionsPass(LLVMPassManagerRef PM)} */
+    @Deprecated
     public static void LLVMAddMergeFunctionsPass(@NativeType("LLVMPassManagerRef") long PM) {
-        long __functionAddress = Functions.AddMergeFunctionsPass;
-        if (CHECKS) {
-            check(__functionAddress);
-            check(PM);
-        }
-        invokePV(PM, __functionAddress);
+        $.AddMergeFunctionsPass(PM);
     }
 
     // --- [ LLVMAddCalledValuePropagationPass ] ---
 
     /** {@code void LLVMAddCalledValuePropagationPass(LLVMPassManagerRef PM)} */
+    @Deprecated
     public static void LLVMAddCalledValuePropagationPass(@NativeType("LLVMPassManagerRef") long PM) {
-        long __functionAddress = Functions.AddCalledValuePropagationPass;
-        if (CHECKS) {
-            check(__functionAddress);
-            check(PM);
-        }
-        invokePV(PM, __functionAddress);
+        $.AddCalledValuePropagationPass(PM);
     }
 
     // --- [ LLVMAddDeadArgEliminationPass ] ---
 
     /** {@code void LLVMAddDeadArgEliminationPass(LLVMPassManagerRef PM)} */
+    @Deprecated
     public static void LLVMAddDeadArgEliminationPass(@NativeType("LLVMPassManagerRef") long PM) {
-        long __functionAddress = Functions.AddDeadArgEliminationPass;
-        if (CHECKS) {
-            check(__functionAddress);
-            check(PM);
-        }
-        invokePV(PM, __functionAddress);
+        $.AddDeadArgEliminationPass(PM);
     }
 
     // --- [ LLVMAddFunctionAttrsPass ] ---
 
     /** {@code void LLVMAddFunctionAttrsPass(LLVMPassManagerRef PM)} */
+    @Deprecated
     public static void LLVMAddFunctionAttrsPass(@NativeType("LLVMPassManagerRef") long PM) {
-        long __functionAddress = Functions.AddFunctionAttrsPass;
-        if (CHECKS) {
-            check(__functionAddress);
-            check(PM);
-        }
-        invokePV(PM, __functionAddress);
+        $.AddFunctionAttrsPass(PM);
     }
 
     // --- [ LLVMAddFunctionInliningPass ] ---
 
     /** {@code void LLVMAddFunctionInliningPass(LLVMPassManagerRef PM)} */
+    @Deprecated
     public static void LLVMAddFunctionInliningPass(@NativeType("LLVMPassManagerRef") long PM) {
-        long __functionAddress = Functions.AddFunctionInliningPass;
-        if (CHECKS) {
-            check(__functionAddress);
-            check(PM);
-        }
-        invokePV(PM, __functionAddress);
+        $.AddFunctionInliningPass(PM);
     }
 
     // --- [ LLVMAddAlwaysInlinerPass ] ---
 
     /** {@code void LLVMAddAlwaysInlinerPass(LLVMPassManagerRef PM)} */
+    @Deprecated
     public static void LLVMAddAlwaysInlinerPass(@NativeType("LLVMPassManagerRef") long PM) {
-        long __functionAddress = Functions.AddAlwaysInlinerPass;
-        if (CHECKS) {
-            check(__functionAddress);
-            check(PM);
-        }
-        invokePV(PM, __functionAddress);
+        $.AddAlwaysInlinerPass(PM);
     }
 
     // --- [ LLVMAddGlobalDCEPass ] ---
 
     /** {@code void LLVMAddGlobalDCEPass(LLVMPassManagerRef PM)} */
+    @Deprecated
     public static void LLVMAddGlobalDCEPass(@NativeType("LLVMPassManagerRef") long PM) {
-        long __functionAddress = Functions.AddGlobalDCEPass;
-        if (CHECKS) {
-            check(__functionAddress);
-            check(PM);
-        }
-        invokePV(PM, __functionAddress);
+        $.AddGlobalDCEPass(PM);
     }
 
     // --- [ LLVMAddGlobalOptimizerPass ] ---
 
     /** {@code void LLVMAddGlobalOptimizerPass(LLVMPassManagerRef PM)} */
+    @Deprecated
     public static void LLVMAddGlobalOptimizerPass(@NativeType("LLVMPassManagerRef") long PM) {
-        long __functionAddress = Functions.AddGlobalOptimizerPass;
-        if (CHECKS) {
-            check(__functionAddress);
-            check(PM);
-        }
-        invokePV(PM, __functionAddress);
+        $.AddGlobalOptimizerPass(PM);
     }
 
     // --- [ LLVMAddIPConstantPropagationPass ] ---
 
     /** {@code void LLVMAddIPConstantPropagationPass(LLVMPassManagerRef PM)} */
+    @Deprecated
     public static void LLVMAddIPConstantPropagationPass(@NativeType("LLVMPassManagerRef") long PM) {
-        long __functionAddress = Functions.AddIPConstantPropagationPass;
-        if (CHECKS) {
-            check(__functionAddress);
-            check(PM);
-        }
-        invokePV(PM, __functionAddress);
+        $.AddIPConstantPropagationPass(PM);
     }
 
     // --- [ LLVMAddPruneEHPass ] ---
 
     /** {@code void LLVMAddPruneEHPass(LLVMPassManagerRef PM)} */
+    @Deprecated
     public static void LLVMAddPruneEHPass(@NativeType("LLVMPassManagerRef") long PM) {
-        long __functionAddress = Functions.AddPruneEHPass;
-        if (CHECKS) {
-            check(__functionAddress);
-            check(PM);
-        }
-        invokePV(PM, __functionAddress);
+        $.AddPruneEHPass(PM);
     }
 
     // --- [ LLVMAddIPSCCPPass ] ---
 
     /** {@code void LLVMAddIPSCCPPass(LLVMPassManagerRef PM)} */
+    @Deprecated
     public static void LLVMAddIPSCCPPass(@NativeType("LLVMPassManagerRef") long PM) {
-        long __functionAddress = Functions.AddIPSCCPPass;
-        if (CHECKS) {
-            check(__functionAddress);
-            check(PM);
-        }
-        invokePV(PM, __functionAddress);
+        $.AddIPSCCPPass(PM);
     }
 
     // --- [ LLVMAddInternalizePass ] ---
 
     /** {@code void LLVMAddInternalizePass(LLVMPassManagerRef PM, unsigned int AllButMain)} */
+    @Deprecated
     public static void LLVMAddInternalizePass(@NativeType("LLVMPassManagerRef") long PM, @NativeType("unsigned int") int AllButMain) {
-        long __functionAddress = Functions.AddInternalizePass;
-        if (CHECKS) {
-            check(__functionAddress);
-            check(PM);
-        }
-        invokePV(PM, AllButMain, __functionAddress);
+        $.AddInternalizePass(PM, AllButMain);
     }
 
     // --- [ LLVMAddInternalizePassWithMustPreservePredicate ] ---
 
     /** {@code void LLVMAddInternalizePassWithMustPreservePredicate(LLVMPassManagerRef PM, void * Context, LLVMBool (*) (LLVMValueRef, void *) MustPreserve)} */
-    public static void nLLVMAddInternalizePassWithMustPreservePredicate(long PM, long Context, long MustPreserve) {
-        long __functionAddress = Functions.AddInternalizePassWithMustPreservePredicate;
-        if (CHECKS) {
-            check(__functionAddress);
-            check(PM);
-            check(Context);
-        }
-        invokePPPV(PM, Context, MustPreserve, __functionAddress);
-    }
-
-    /** {@code void LLVMAddInternalizePassWithMustPreservePredicate(LLVMPassManagerRef PM, void * Context, LLVMBool (*) (LLVMValueRef, void *) MustPreserve)} */
-    public static void LLVMAddInternalizePassWithMustPreservePredicate(@NativeType("LLVMPassManagerRef") long PM, @NativeType("void *") long Context, @NativeType("LLVMBool (*) (LLVMValueRef, void *)") LLVMMustPreserveI MustPreserve) {
-        nLLVMAddInternalizePassWithMustPreservePredicate(PM, Context, MustPreserve.address());
+    @Deprecated
+    public static void LLVMAddInternalizePassWithMustPreservePredicate(@NativeType("LLVMPassManagerRef") long PM, @NativeType("void *") long Context, @NativeType("LLVMBool (*) (LLVMValueRef, void *)") LLVMMustPreserve MustPreserve) {
+        $.AddInternalizePassWithMustPreservePredicate(PM, Context, MustPreserve.address());
     }
 
     // --- [ LLVMAddStripDeadPrototypesPass ] ---
 
     /** {@code void LLVMAddStripDeadPrototypesPass(LLVMPassManagerRef PM)} */
+    @Deprecated
     public static void LLVMAddStripDeadPrototypesPass(@NativeType("LLVMPassManagerRef") long PM) {
-        long __functionAddress = Functions.AddStripDeadPrototypesPass;
-        if (CHECKS) {
-            check(__functionAddress);
-            check(PM);
-        }
-        invokePV(PM, __functionAddress);
+        $.AddStripDeadPrototypesPass(PM);
     }
 
     // --- [ LLVMAddStripSymbolsPass ] ---
 
     /** {@code void LLVMAddStripSymbolsPass(LLVMPassManagerRef PM)} */
+    @Deprecated
     public static void LLVMAddStripSymbolsPass(@NativeType("LLVMPassManagerRef") long PM) {
-        long __functionAddress = Functions.AddStripSymbolsPass;
-        if (CHECKS) {
-            check(__functionAddress);
-            check(PM);
-        }
-        invokePV(PM, __functionAddress);
+        $.AddStripSymbolsPass(PM);
     }
 
     // --- [ LLVMRunPasses ] ---
 
     /** {@code LLVMErrorRef LLVMRunPasses(LLVMModuleRef M, char const * Passes, LLVMTargetMachineRef TM, LLVMPassBuilderOptionsRef Options)} */
-    public static long nLLVMRunPasses(long M, long Passes, long TM, long Options) {
-        long __functionAddress = Functions.RunPasses;
-        if (CHECKS) {
-            check(__functionAddress);
-            check(M);
-            check(TM);
-            check(Options);
-        }
-        return invokePPPPP(M, Passes, TM, Options, __functionAddress);
-    }
-
-    /** {@code LLVMErrorRef LLVMRunPasses(LLVMModuleRef M, char const * Passes, LLVMTargetMachineRef TM, LLVMPassBuilderOptionsRef Options)} */
-    @NativeType("LLVMErrorRef")
-    public static long LLVMRunPasses(@NativeType("LLVMModuleRef") long M, @NativeType("char const *") ByteBuffer Passes, @NativeType("LLVMTargetMachineRef") long TM, @NativeType("LLVMPassBuilderOptionsRef") long Options) {
+    public static @NativeType("LLVMErrorRef") long LLVMRunPasses(@NativeType("LLVMModuleRef") long M, @NativeType("char const *") ByteBuffer Passes, @NativeType("LLVMTargetMachineRef") long TM, @NativeType("LLVMPassBuilderOptionsRef") long Options) {
         if (CHECKS) {
             checkNT1(Passes);
         }
-        return nLLVMRunPasses(M, memAddress(Passes), TM, Options);
+        return $.RunPasses(M, memAddress(Passes), TM, Options);
     }
 
     /** {@code LLVMErrorRef LLVMRunPasses(LLVMModuleRef M, char const * Passes, LLVMTargetMachineRef TM, LLVMPassBuilderOptionsRef Options)} */
-    @NativeType("LLVMErrorRef")
-    public static long LLVMRunPasses(@NativeType("LLVMModuleRef") long M, @NativeType("char const *") CharSequence Passes, @NativeType("LLVMTargetMachineRef") long TM, @NativeType("LLVMPassBuilderOptionsRef") long Options) {
-        MemoryStack stack = stackGet(); int stackPointer = stack.getPointer();
+    public static @NativeType("LLVMErrorRef") long LLVMRunPasses(@NativeType("LLVMModuleRef") long M, @NativeType("char const *") CharSequence Passes, @NativeType("LLVMTargetMachineRef") long TM, @NativeType("LLVMPassBuilderOptionsRef") long Options) {
+        var stack = stackGet();
+        var stackPointer = stack.getPointer();
         try {
             stack.nUTF8(Passes, true);
-            long PassesEncoded = stack.getPointerAddress();
-            return nLLVMRunPasses(M, PassesEncoded, TM, Options);
+            var PassesEncoded = stack.getPointerAddress();
+            return $.RunPasses(M, PassesEncoded, TM, Options);
         } finally {
             stack.setPointer(stackPointer);
         }
@@ -476,34 +353,21 @@ public class LLVMTransforms {
     // --- [ LLVMRunPassesOnFunction ] ---
 
     /** {@code LLVMErrorRef LLVMRunPassesOnFunction(LLVMValueRef F, char const * Passes, LLVMTargetMachineRef TM, LLVMPassBuilderOptionsRef Options)} */
-    public static long nLLVMRunPassesOnFunction(long F, long Passes, long TM, long Options) {
-        long __functionAddress = Functions.RunPassesOnFunction;
-        if (CHECKS) {
-            check(__functionAddress);
-            check(F);
-            check(TM);
-            check(Options);
-        }
-        return invokePPPPP(F, Passes, TM, Options, __functionAddress);
-    }
-
-    /** {@code LLVMErrorRef LLVMRunPassesOnFunction(LLVMValueRef F, char const * Passes, LLVMTargetMachineRef TM, LLVMPassBuilderOptionsRef Options)} */
-    @NativeType("LLVMErrorRef")
-    public static long LLVMRunPassesOnFunction(@NativeType("LLVMValueRef") long F, @NativeType("char const *") ByteBuffer Passes, @NativeType("LLVMTargetMachineRef") long TM, @NativeType("LLVMPassBuilderOptionsRef") long Options) {
+    public static @NativeType("LLVMErrorRef") long LLVMRunPassesOnFunction(@NativeType("LLVMValueRef") long F, @NativeType("char const *") ByteBuffer Passes, @NativeType("LLVMTargetMachineRef") long TM, @NativeType("LLVMPassBuilderOptionsRef") long Options) {
         if (CHECKS) {
             checkNT1(Passes);
         }
-        return nLLVMRunPassesOnFunction(F, memAddress(Passes), TM, Options);
+        return $.RunPassesOnFunction(F, memAddress(Passes), TM, Options);
     }
 
     /** {@code LLVMErrorRef LLVMRunPassesOnFunction(LLVMValueRef F, char const * Passes, LLVMTargetMachineRef TM, LLVMPassBuilderOptionsRef Options)} */
-    @NativeType("LLVMErrorRef")
-    public static long LLVMRunPassesOnFunction(@NativeType("LLVMValueRef") long F, @NativeType("char const *") CharSequence Passes, @NativeType("LLVMTargetMachineRef") long TM, @NativeType("LLVMPassBuilderOptionsRef") long Options) {
-        MemoryStack stack = stackGet(); int stackPointer = stack.getPointer();
+    public static @NativeType("LLVMErrorRef") long LLVMRunPassesOnFunction(@NativeType("LLVMValueRef") long F, @NativeType("char const *") CharSequence Passes, @NativeType("LLVMTargetMachineRef") long TM, @NativeType("LLVMPassBuilderOptionsRef") long Options) {
+        var stack = stackGet();
+        var stackPointer = stack.getPointer();
         try {
             stack.nUTF8(Passes, true);
-            long PassesEncoded = stack.getPointerAddress();
-            return nLLVMRunPassesOnFunction(F, PassesEncoded, TM, Options);
+            var PassesEncoded = stack.getPointerAddress();
+            return $.RunPassesOnFunction(F, PassesEncoded, TM, Options);
         } finally {
             stack.setPointer(stackPointer);
         }
@@ -512,66 +376,42 @@ public class LLVMTransforms {
     // --- [ LLVMCreatePassBuilderOptions ] ---
 
     /** {@code LLVMPassBuilderOptionsRef LLVMCreatePassBuilderOptions(void)} */
-    @NativeType("LLVMPassBuilderOptionsRef")
-    public static long LLVMCreatePassBuilderOptions() {
-        long __functionAddress = Functions.CreatePassBuilderOptions;
-        if (CHECKS) {
-            check(__functionAddress);
-        }
-        return invokeP(__functionAddress);
+    public static @NativeType("LLVMPassBuilderOptionsRef") long LLVMCreatePassBuilderOptions() {
+        return $.CreatePassBuilderOptions();
     }
 
     // --- [ LLVMPassBuilderOptionsSetVerifyEach ] ---
 
     /** {@code void LLVMPassBuilderOptionsSetVerifyEach(LLVMPassBuilderOptionsRef Options, LLVMBool VerifyEach)} */
     public static void LLVMPassBuilderOptionsSetVerifyEach(@NativeType("LLVMPassBuilderOptionsRef") long Options, @NativeType("LLVMBool") boolean VerifyEach) {
-        long __functionAddress = Functions.PassBuilderOptionsSetVerifyEach;
-        if (CHECKS) {
-            check(__functionAddress);
-            check(Options);
-        }
-        invokePV(Options, VerifyEach ? 1 : 0, __functionAddress);
+        $.PassBuilderOptionsSetVerifyEach(Options, VerifyEach);
     }
 
     // --- [ LLVMPassBuilderOptionsSetDebugLogging ] ---
 
     /** {@code void LLVMPassBuilderOptionsSetDebugLogging(LLVMPassBuilderOptionsRef Options, LLVMBool DebugLogging)} */
     public static void LLVMPassBuilderOptionsSetDebugLogging(@NativeType("LLVMPassBuilderOptionsRef") long Options, @NativeType("LLVMBool") boolean DebugLogging) {
-        long __functionAddress = Functions.PassBuilderOptionsSetDebugLogging;
-        if (CHECKS) {
-            check(__functionAddress);
-            check(Options);
-        }
-        invokePV(Options, DebugLogging ? 1 : 0, __functionAddress);
+        $.PassBuilderOptionsSetDebugLogging(Options, DebugLogging);
     }
 
     // --- [ LLVMPassBuilderOptionsSetAAPipeline ] ---
-
-    /** {@code void LLVMPassBuilderOptionsSetAAPipeline(LLVMPassBuilderOptionsRef Options, char const * AAPipeline)} */
-    public static void nLLVMPassBuilderOptionsSetAAPipeline(long Options, long AAPipeline) {
-        long __functionAddress = Functions.PassBuilderOptionsSetAAPipeline;
-        if (CHECKS) {
-            check(__functionAddress);
-            check(Options);
-        }
-        invokePPV(Options, AAPipeline, __functionAddress);
-    }
 
     /** {@code void LLVMPassBuilderOptionsSetAAPipeline(LLVMPassBuilderOptionsRef Options, char const * AAPipeline)} */
     public static void LLVMPassBuilderOptionsSetAAPipeline(@NativeType("LLVMPassBuilderOptionsRef") long Options, @NativeType("char const *") ByteBuffer AAPipeline) {
         if (CHECKS) {
             checkNT1(AAPipeline);
         }
-        nLLVMPassBuilderOptionsSetAAPipeline(Options, memAddress(AAPipeline));
+        $.PassBuilderOptionsSetAAPipeline(Options, memAddress(AAPipeline));
     }
 
     /** {@code void LLVMPassBuilderOptionsSetAAPipeline(LLVMPassBuilderOptionsRef Options, char const * AAPipeline)} */
     public static void LLVMPassBuilderOptionsSetAAPipeline(@NativeType("LLVMPassBuilderOptionsRef") long Options, @NativeType("char const *") CharSequence AAPipeline) {
-        MemoryStack stack = stackGet(); int stackPointer = stack.getPointer();
+        var stack = stackGet();
+        var stackPointer = stack.getPointer();
         try {
             stack.nUTF8(AAPipeline, true);
-            long AAPipelineEncoded = stack.getPointerAddress();
-            nLLVMPassBuilderOptionsSetAAPipeline(Options, AAPipelineEncoded);
+            var AAPipelineEncoded = stack.getPointerAddress();
+            $.PassBuilderOptionsSetAAPipeline(Options, AAPipelineEncoded);
         } finally {
             stack.setPointer(stackPointer);
         }
@@ -581,831 +421,541 @@ public class LLVMTransforms {
 
     /** {@code void LLVMPassBuilderOptionsSetLoopInterleaving(LLVMPassBuilderOptionsRef Options, LLVMBool LoopInterleaving)} */
     public static void LLVMPassBuilderOptionsSetLoopInterleaving(@NativeType("LLVMPassBuilderOptionsRef") long Options, @NativeType("LLVMBool") boolean LoopInterleaving) {
-        long __functionAddress = Functions.PassBuilderOptionsSetLoopInterleaving;
-        if (CHECKS) {
-            check(__functionAddress);
-            check(Options);
-        }
-        invokePV(Options, LoopInterleaving ? 1 : 0, __functionAddress);
+        $.PassBuilderOptionsSetLoopInterleaving(Options, LoopInterleaving);
     }
 
     // --- [ LLVMPassBuilderOptionsSetLoopVectorization ] ---
 
     /** {@code void LLVMPassBuilderOptionsSetLoopVectorization(LLVMPassBuilderOptionsRef Options, LLVMBool LoopVectorization)} */
     public static void LLVMPassBuilderOptionsSetLoopVectorization(@NativeType("LLVMPassBuilderOptionsRef") long Options, @NativeType("LLVMBool") boolean LoopVectorization) {
-        long __functionAddress = Functions.PassBuilderOptionsSetLoopVectorization;
-        if (CHECKS) {
-            check(__functionAddress);
-            check(Options);
-        }
-        invokePV(Options, LoopVectorization ? 1 : 0, __functionAddress);
+        $.PassBuilderOptionsSetLoopVectorization(Options, LoopVectorization);
     }
 
     // --- [ LLVMPassBuilderOptionsSetSLPVectorization ] ---
 
     /** {@code void LLVMPassBuilderOptionsSetSLPVectorization(LLVMPassBuilderOptionsRef Options, LLVMBool SLPVectorization)} */
     public static void LLVMPassBuilderOptionsSetSLPVectorization(@NativeType("LLVMPassBuilderOptionsRef") long Options, @NativeType("LLVMBool") boolean SLPVectorization) {
-        long __functionAddress = Functions.PassBuilderOptionsSetSLPVectorization;
-        if (CHECKS) {
-            check(__functionAddress);
-            check(Options);
-        }
-        invokePV(Options, SLPVectorization ? 1 : 0, __functionAddress);
+        $.PassBuilderOptionsSetSLPVectorization(Options, SLPVectorization);
     }
 
     // --- [ LLVMPassBuilderOptionsSetLoopUnrolling ] ---
 
     /** {@code void LLVMPassBuilderOptionsSetLoopUnrolling(LLVMPassBuilderOptionsRef Options, LLVMBool LoopUnrolling)} */
     public static void LLVMPassBuilderOptionsSetLoopUnrolling(@NativeType("LLVMPassBuilderOptionsRef") long Options, @NativeType("LLVMBool") boolean LoopUnrolling) {
-        long __functionAddress = Functions.PassBuilderOptionsSetLoopUnrolling;
-        if (CHECKS) {
-            check(__functionAddress);
-            check(Options);
-        }
-        invokePV(Options, LoopUnrolling ? 1 : 0, __functionAddress);
+        $.PassBuilderOptionsSetLoopUnrolling(Options, LoopUnrolling);
     }
 
     // --- [ LLVMPassBuilderOptionsSetForgetAllSCEVInLoopUnroll ] ---
 
     /** {@code void LLVMPassBuilderOptionsSetForgetAllSCEVInLoopUnroll(LLVMPassBuilderOptionsRef Options, LLVMBool ForgetAllSCEVInLoopUnroll)} */
     public static void LLVMPassBuilderOptionsSetForgetAllSCEVInLoopUnroll(@NativeType("LLVMPassBuilderOptionsRef") long Options, @NativeType("LLVMBool") boolean ForgetAllSCEVInLoopUnroll) {
-        long __functionAddress = Functions.PassBuilderOptionsSetForgetAllSCEVInLoopUnroll;
-        if (CHECKS) {
-            check(__functionAddress);
-            check(Options);
-        }
-        invokePV(Options, ForgetAllSCEVInLoopUnroll ? 1 : 0, __functionAddress);
+        $.PassBuilderOptionsSetForgetAllSCEVInLoopUnroll(Options, ForgetAllSCEVInLoopUnroll);
     }
 
     // --- [ LLVMPassBuilderOptionsSetLicmMssaOptCap ] ---
 
     /** {@code void LLVMPassBuilderOptionsSetLicmMssaOptCap(LLVMPassBuilderOptionsRef Options, unsigned LicmMssaOptCap)} */
     public static void LLVMPassBuilderOptionsSetLicmMssaOptCap(@NativeType("LLVMPassBuilderOptionsRef") long Options, @NativeType("unsigned") int LicmMssaOptCap) {
-        long __functionAddress = Functions.PassBuilderOptionsSetLicmMssaOptCap;
-        if (CHECKS) {
-            check(__functionAddress);
-            check(Options);
-        }
-        invokePV(Options, LicmMssaOptCap, __functionAddress);
+        $.PassBuilderOptionsSetLicmMssaOptCap(Options, LicmMssaOptCap);
     }
 
     // --- [ LLVMPassBuilderOptionsSetLicmMssaNoAccForPromotionCap ] ---
 
     /** {@code void LLVMPassBuilderOptionsSetLicmMssaNoAccForPromotionCap(LLVMPassBuilderOptionsRef Options, unsigned LicmMssaNoAccForPromotionCap)} */
     public static void LLVMPassBuilderOptionsSetLicmMssaNoAccForPromotionCap(@NativeType("LLVMPassBuilderOptionsRef") long Options, @NativeType("unsigned") int LicmMssaNoAccForPromotionCap) {
-        long __functionAddress = Functions.PassBuilderOptionsSetLicmMssaNoAccForPromotionCap;
-        if (CHECKS) {
-            check(__functionAddress);
-            check(Options);
-        }
-        invokePV(Options, LicmMssaNoAccForPromotionCap, __functionAddress);
+        $.PassBuilderOptionsSetLicmMssaNoAccForPromotionCap(Options, LicmMssaNoAccForPromotionCap);
     }
 
     // --- [ LLVMPassBuilderOptionsSetCallGraphProfile ] ---
 
     /** {@code void LLVMPassBuilderOptionsSetCallGraphProfile(LLVMPassBuilderOptionsRef Options, LLVMBool CallGraphProfile)} */
     public static void LLVMPassBuilderOptionsSetCallGraphProfile(@NativeType("LLVMPassBuilderOptionsRef") long Options, @NativeType("LLVMBool") boolean CallGraphProfile) {
-        long __functionAddress = Functions.PassBuilderOptionsSetCallGraphProfile;
-        if (CHECKS) {
-            check(__functionAddress);
-            check(Options);
-        }
-        invokePV(Options, CallGraphProfile ? 1 : 0, __functionAddress);
+        $.PassBuilderOptionsSetCallGraphProfile(Options, CallGraphProfile);
     }
 
     // --- [ LLVMPassBuilderOptionsSetMergeFunctions ] ---
 
     /** {@code void LLVMPassBuilderOptionsSetMergeFunctions(LLVMPassBuilderOptionsRef Options, LLVMBool MergeFunctions)} */
     public static void LLVMPassBuilderOptionsSetMergeFunctions(@NativeType("LLVMPassBuilderOptionsRef") long Options, @NativeType("LLVMBool") boolean MergeFunctions) {
-        long __functionAddress = Functions.PassBuilderOptionsSetMergeFunctions;
-        if (CHECKS) {
-            check(__functionAddress);
-            check(Options);
-        }
-        invokePV(Options, MergeFunctions ? 1 : 0, __functionAddress);
+        $.PassBuilderOptionsSetMergeFunctions(Options, MergeFunctions);
     }
 
     // --- [ LLVMPassBuilderOptionsSetInlinerThreshold ] ---
 
     /** {@code void LLVMPassBuilderOptionsSetInlinerThreshold(LLVMPassBuilderOptionsRef Options, int Threshold)} */
     public static void LLVMPassBuilderOptionsSetInlinerThreshold(@NativeType("LLVMPassBuilderOptionsRef") long Options, int Threshold) {
-        long __functionAddress = Functions.PassBuilderOptionsSetInlinerThreshold;
-        if (CHECKS) {
-            check(__functionAddress);
-            check(Options);
-        }
-        invokePV(Options, Threshold, __functionAddress);
+        $.PassBuilderOptionsSetInlinerThreshold(Options, Threshold);
     }
 
     // --- [ LLVMDisposePassBuilderOptions ] ---
 
     /** {@code void LLVMDisposePassBuilderOptions(LLVMPassBuilderOptionsRef Options)} */
     public static void LLVMDisposePassBuilderOptions(@NativeType("LLVMPassBuilderOptionsRef") long Options) {
-        long __functionAddress = Functions.DisposePassBuilderOptions;
-        if (CHECKS) {
-            check(__functionAddress);
-            check(Options);
-        }
-        invokePV(Options, __functionAddress);
+        $.DisposePassBuilderOptions(Options);
     }
 
     // --- [ LLVMPassManagerBuilderCreate ] ---
 
     /** {@code LLVMPassManagerBuilderRef LLVMPassManagerBuilderCreate(void)} */
-    @NativeType("LLVMPassManagerBuilderRef")
-    public static long LLVMPassManagerBuilderCreate() {
-        long __functionAddress = Functions.PassManagerBuilderCreate;
-        if (CHECKS) {
-            check(__functionAddress);
-        }
-        return invokeP(__functionAddress);
+    @Deprecated
+    public static @NativeType("LLVMPassManagerBuilderRef") long LLVMPassManagerBuilderCreate() {
+        return $.PassManagerBuilderCreate();
     }
 
     // --- [ LLVMPassManagerBuilderDispose ] ---
 
     /** {@code void LLVMPassManagerBuilderDispose(LLVMPassManagerBuilderRef PMB)} */
+    @Deprecated
     public static void LLVMPassManagerBuilderDispose(@NativeType("LLVMPassManagerBuilderRef") long PMB) {
-        long __functionAddress = Functions.PassManagerBuilderDispose;
-        if (CHECKS) {
-            check(__functionAddress);
-            check(PMB);
-        }
-        invokePV(PMB, __functionAddress);
+        $.PassManagerBuilderDispose(PMB);
     }
 
     // --- [ LLVMPassManagerBuilderSetOptLevel ] ---
 
     /** {@code void LLVMPassManagerBuilderSetOptLevel(LLVMPassManagerBuilderRef PMB, unsigned int OptLevel)} */
+    @Deprecated
     public static void LLVMPassManagerBuilderSetOptLevel(@NativeType("LLVMPassManagerBuilderRef") long PMB, @NativeType("unsigned int") int OptLevel) {
-        long __functionAddress = Functions.PassManagerBuilderSetOptLevel;
-        if (CHECKS) {
-            check(__functionAddress);
-            check(PMB);
-        }
-        invokePV(PMB, OptLevel, __functionAddress);
+        $.PassManagerBuilderSetOptLevel(PMB, OptLevel);
     }
 
     // --- [ LLVMPassManagerBuilderSetSizeLevel ] ---
 
     /** {@code void LLVMPassManagerBuilderSetSizeLevel(LLVMPassManagerBuilderRef PMB, unsigned int SizeLevel)} */
+    @Deprecated
     public static void LLVMPassManagerBuilderSetSizeLevel(@NativeType("LLVMPassManagerBuilderRef") long PMB, @NativeType("unsigned int") int SizeLevel) {
-        long __functionAddress = Functions.PassManagerBuilderSetSizeLevel;
-        if (CHECKS) {
-            check(__functionAddress);
-            check(PMB);
-        }
-        invokePV(PMB, SizeLevel, __functionAddress);
+        $.PassManagerBuilderSetSizeLevel(PMB, SizeLevel);
     }
 
     // --- [ LLVMPassManagerBuilderSetDisableUnitAtATime ] ---
 
     /** {@code void LLVMPassManagerBuilderSetDisableUnitAtATime(LLVMPassManagerBuilderRef PMB, LLVMBool Value)} */
+    @Deprecated
     public static void LLVMPassManagerBuilderSetDisableUnitAtATime(@NativeType("LLVMPassManagerBuilderRef") long PMB, @NativeType("LLVMBool") boolean Value) {
-        long __functionAddress = Functions.PassManagerBuilderSetDisableUnitAtATime;
-        if (CHECKS) {
-            check(__functionAddress);
-            check(PMB);
-        }
-        invokePV(PMB, Value ? 1 : 0, __functionAddress);
+        $.PassManagerBuilderSetDisableUnitAtATime(PMB, Value);
     }
 
     // --- [ LLVMPassManagerBuilderSetDisableUnrollLoops ] ---
 
     /** {@code void LLVMPassManagerBuilderSetDisableUnrollLoops(LLVMPassManagerBuilderRef PMB, LLVMBool Value)} */
+    @Deprecated
     public static void LLVMPassManagerBuilderSetDisableUnrollLoops(@NativeType("LLVMPassManagerBuilderRef") long PMB, @NativeType("LLVMBool") boolean Value) {
-        long __functionAddress = Functions.PassManagerBuilderSetDisableUnrollLoops;
-        if (CHECKS) {
-            check(__functionAddress);
-            check(PMB);
-        }
-        invokePV(PMB, Value ? 1 : 0, __functionAddress);
+        $.PassManagerBuilderSetDisableUnrollLoops(PMB, Value);
     }
 
     // --- [ LLVMPassManagerBuilderSetDisableSimplifyLibCalls ] ---
 
     /** {@code void LLVMPassManagerBuilderSetDisableSimplifyLibCalls(LLVMPassManagerBuilderRef PMB, LLVMBool Value)} */
+    @Deprecated
     public static void LLVMPassManagerBuilderSetDisableSimplifyLibCalls(@NativeType("LLVMPassManagerBuilderRef") long PMB, @NativeType("LLVMBool") boolean Value) {
-        long __functionAddress = Functions.PassManagerBuilderSetDisableSimplifyLibCalls;
-        if (CHECKS) {
-            check(__functionAddress);
-            check(PMB);
-        }
-        invokePV(PMB, Value ? 1 : 0, __functionAddress);
+        $.PassManagerBuilderSetDisableSimplifyLibCalls(PMB, Value);
     }
 
     // --- [ LLVMPassManagerBuilderUseInlinerWithThreshold ] ---
 
     /** {@code void LLVMPassManagerBuilderUseInlinerWithThreshold(LLVMPassManagerBuilderRef PMB, unsigned int Threshold)} */
+    @Deprecated
     public static void LLVMPassManagerBuilderUseInlinerWithThreshold(@NativeType("LLVMPassManagerBuilderRef") long PMB, @NativeType("unsigned int") int Threshold) {
-        long __functionAddress = Functions.PassManagerBuilderUseInlinerWithThreshold;
-        if (CHECKS) {
-            check(__functionAddress);
-            check(PMB);
-        }
-        invokePV(PMB, Threshold, __functionAddress);
+        $.PassManagerBuilderUseInlinerWithThreshold(PMB, Threshold);
     }
 
     // --- [ LLVMPassManagerBuilderPopulateFunctionPassManager ] ---
 
     /** {@code void LLVMPassManagerBuilderPopulateFunctionPassManager(LLVMPassManagerBuilderRef PMB, LLVMPassManagerRef PM)} */
+    @Deprecated
     public static void LLVMPassManagerBuilderPopulateFunctionPassManager(@NativeType("LLVMPassManagerBuilderRef") long PMB, @NativeType("LLVMPassManagerRef") long PM) {
-        long __functionAddress = Functions.PassManagerBuilderPopulateFunctionPassManager;
-        if (CHECKS) {
-            check(__functionAddress);
-            check(PMB);
-            check(PM);
-        }
-        invokePPV(PMB, PM, __functionAddress);
+        $.PassManagerBuilderPopulateFunctionPassManager(PMB, PM);
     }
 
     // --- [ LLVMPassManagerBuilderPopulateModulePassManager ] ---
 
     /** {@code void LLVMPassManagerBuilderPopulateModulePassManager(LLVMPassManagerBuilderRef PMB, LLVMPassManagerRef PM)} */
+    @Deprecated
     public static void LLVMPassManagerBuilderPopulateModulePassManager(@NativeType("LLVMPassManagerBuilderRef") long PMB, @NativeType("LLVMPassManagerRef") long PM) {
-        long __functionAddress = Functions.PassManagerBuilderPopulateModulePassManager;
-        if (CHECKS) {
-            check(__functionAddress);
-            check(PMB);
-            check(PM);
-        }
-        invokePPV(PMB, PM, __functionAddress);
+        $.PassManagerBuilderPopulateModulePassManager(PMB, PM);
     }
 
     // --- [ LLVMPassManagerBuilderPopulateLTOPassManager ] ---
 
     /** {@code void LLVMPassManagerBuilderPopulateLTOPassManager(LLVMPassManagerBuilderRef PMB, LLVMPassManagerRef PM, LLVMBool Internalize, LLVMBool RunInliner)} */
+    @Deprecated
     public static void LLVMPassManagerBuilderPopulateLTOPassManager(@NativeType("LLVMPassManagerBuilderRef") long PMB, @NativeType("LLVMPassManagerRef") long PM, @NativeType("LLVMBool") boolean Internalize, @NativeType("LLVMBool") boolean RunInliner) {
-        long __functionAddress = Functions.PassManagerBuilderPopulateLTOPassManager;
-        if (CHECKS) {
-            check(__functionAddress);
-            check(PMB);
-            check(PM);
-        }
-        invokePPV(PMB, PM, Internalize ? 1 : 0, RunInliner ? 1 : 0, __functionAddress);
+        $.PassManagerBuilderPopulateLTOPassManager(PMB, PM, Internalize, RunInliner);
     }
 
     // --- [ LLVMAddAggressiveDCEPass ] ---
 
     /** {@code void LLVMAddAggressiveDCEPass(LLVMPassManagerRef PM)} */
+    @Deprecated
     public static void LLVMAddAggressiveDCEPass(@NativeType("LLVMPassManagerRef") long PM) {
-        long __functionAddress = Functions.AddAggressiveDCEPass;
-        if (CHECKS) {
-            check(__functionAddress);
-            check(PM);
-        }
-        invokePV(PM, __functionAddress);
+        $.AddAggressiveDCEPass(PM);
     }
 
     // --- [ LLVMAddDCEPass ] ---
 
     /** {@code void LLVMAddDCEPass(LLVMPassManagerRef PM)} */
+    @Deprecated
     public static void LLVMAddDCEPass(@NativeType("LLVMPassManagerRef") long PM) {
-        long __functionAddress = Functions.AddDCEPass;
-        if (CHECKS) {
-            check(__functionAddress);
-            check(PM);
-        }
-        invokePV(PM, __functionAddress);
+        $.AddDCEPass(PM);
     }
 
     // --- [ LLVMAddBitTrackingDCEPass ] ---
 
     /** {@code void LLVMAddBitTrackingDCEPass(LLVMPassManagerRef PM)} */
+    @Deprecated
     public static void LLVMAddBitTrackingDCEPass(@NativeType("LLVMPassManagerRef") long PM) {
-        long __functionAddress = Functions.AddBitTrackingDCEPass;
-        if (CHECKS) {
-            check(__functionAddress);
-            check(PM);
-        }
-        invokePV(PM, __functionAddress);
+        $.AddBitTrackingDCEPass(PM);
     }
 
     // --- [ LLVMAddAlignmentFromAssumptionsPass ] ---
 
     /** {@code void LLVMAddAlignmentFromAssumptionsPass(LLVMPassManagerRef PM)} */
+    @Deprecated
     public static void LLVMAddAlignmentFromAssumptionsPass(@NativeType("LLVMPassManagerRef") long PM) {
-        long __functionAddress = Functions.AddAlignmentFromAssumptionsPass;
-        if (CHECKS) {
-            check(__functionAddress);
-            check(PM);
-        }
-        invokePV(PM, __functionAddress);
+        $.AddAlignmentFromAssumptionsPass(PM);
     }
 
     // --- [ LLVMAddCFGSimplificationPass ] ---
 
     /** {@code void LLVMAddCFGSimplificationPass(LLVMPassManagerRef PM)} */
+    @Deprecated
     public static void LLVMAddCFGSimplificationPass(@NativeType("LLVMPassManagerRef") long PM) {
-        long __functionAddress = Functions.AddCFGSimplificationPass;
-        if (CHECKS) {
-            check(__functionAddress);
-            check(PM);
-        }
-        invokePV(PM, __functionAddress);
+        $.AddCFGSimplificationPass(PM);
     }
 
     // --- [ LLVMAddDeadStoreEliminationPass ] ---
 
     /** {@code void LLVMAddDeadStoreEliminationPass(LLVMPassManagerRef PM)} */
+    @Deprecated
     public static void LLVMAddDeadStoreEliminationPass(@NativeType("LLVMPassManagerRef") long PM) {
-        long __functionAddress = Functions.AddDeadStoreEliminationPass;
-        if (CHECKS) {
-            check(__functionAddress);
-            check(PM);
-        }
-        invokePV(PM, __functionAddress);
+        $.AddDeadStoreEliminationPass(PM);
     }
 
     // --- [ LLVMAddScalarizerPass ] ---
 
     /** {@code void LLVMAddScalarizerPass(LLVMPassManagerRef PM)} */
+    @Deprecated
     public static void LLVMAddScalarizerPass(@NativeType("LLVMPassManagerRef") long PM) {
-        long __functionAddress = Functions.AddScalarizerPass;
-        if (CHECKS) {
-            check(__functionAddress);
-            check(PM);
-        }
-        invokePV(PM, __functionAddress);
+        $.AddScalarizerPass(PM);
     }
 
     // --- [ LLVMAddMergedLoadStoreMotionPass ] ---
 
     /** {@code void LLVMAddMergedLoadStoreMotionPass(LLVMPassManagerRef PM)} */
+    @Deprecated
     public static void LLVMAddMergedLoadStoreMotionPass(@NativeType("LLVMPassManagerRef") long PM) {
-        long __functionAddress = Functions.AddMergedLoadStoreMotionPass;
-        if (CHECKS) {
-            check(__functionAddress);
-            check(PM);
-        }
-        invokePV(PM, __functionAddress);
+        $.AddMergedLoadStoreMotionPass(PM);
     }
 
     // --- [ LLVMAddGVNPass ] ---
 
     /** {@code void LLVMAddGVNPass(LLVMPassManagerRef PM)} */
+    @Deprecated
     public static void LLVMAddGVNPass(@NativeType("LLVMPassManagerRef") long PM) {
-        long __functionAddress = Functions.AddGVNPass;
-        if (CHECKS) {
-            check(__functionAddress);
-            check(PM);
-        }
-        invokePV(PM, __functionAddress);
+        $.AddGVNPass(PM);
     }
 
     // --- [ LLVMAddNewGVNPass ] ---
 
     /** {@code void LLVMAddNewGVNPass(LLVMPassManagerRef PM)} */
+    @Deprecated
     public static void LLVMAddNewGVNPass(@NativeType("LLVMPassManagerRef") long PM) {
-        long __functionAddress = Functions.AddNewGVNPass;
-        if (CHECKS) {
-            check(__functionAddress);
-            check(PM);
-        }
-        invokePV(PM, __functionAddress);
+        $.AddNewGVNPass(PM);
     }
 
     // --- [ LLVMAddIndVarSimplifyPass ] ---
 
     /** {@code void LLVMAddIndVarSimplifyPass(LLVMPassManagerRef PM)} */
+    @Deprecated
     public static void LLVMAddIndVarSimplifyPass(@NativeType("LLVMPassManagerRef") long PM) {
-        long __functionAddress = Functions.AddIndVarSimplifyPass;
-        if (CHECKS) {
-            check(__functionAddress);
-            check(PM);
-        }
-        invokePV(PM, __functionAddress);
+        $.AddIndVarSimplifyPass(PM);
     }
 
     // --- [ LLVMAddJumpThreadingPass ] ---
 
     /** {@code void LLVMAddJumpThreadingPass(LLVMPassManagerRef PM)} */
+    @Deprecated
     public static void LLVMAddJumpThreadingPass(@NativeType("LLVMPassManagerRef") long PM) {
-        long __functionAddress = Functions.AddJumpThreadingPass;
-        if (CHECKS) {
-            check(__functionAddress);
-            check(PM);
-        }
-        invokePV(PM, __functionAddress);
+        $.AddJumpThreadingPass(PM);
     }
 
     // --- [ LLVMAddLICMPass ] ---
 
     /** {@code void LLVMAddLICMPass(LLVMPassManagerRef PM)} */
+    @Deprecated
     public static void LLVMAddLICMPass(@NativeType("LLVMPassManagerRef") long PM) {
-        long __functionAddress = Functions.AddLICMPass;
-        if (CHECKS) {
-            check(__functionAddress);
-            check(PM);
-        }
-        invokePV(PM, __functionAddress);
+        $.AddLICMPass(PM);
     }
 
     // --- [ LLVMAddLoopDeletionPass ] ---
 
     /** {@code void LLVMAddLoopDeletionPass(LLVMPassManagerRef PM)} */
+    @Deprecated
     public static void LLVMAddLoopDeletionPass(@NativeType("LLVMPassManagerRef") long PM) {
-        long __functionAddress = Functions.AddLoopDeletionPass;
-        if (CHECKS) {
-            check(__functionAddress);
-            check(PM);
-        }
-        invokePV(PM, __functionAddress);
+        $.AddLoopDeletionPass(PM);
     }
 
     // --- [ LLVMAddLoopIdiomPass ] ---
 
     /** {@code void LLVMAddLoopIdiomPass(LLVMPassManagerRef PM)} */
+    @Deprecated
     public static void LLVMAddLoopIdiomPass(@NativeType("LLVMPassManagerRef") long PM) {
-        long __functionAddress = Functions.AddLoopIdiomPass;
-        if (CHECKS) {
-            check(__functionAddress);
-            check(PM);
-        }
-        invokePV(PM, __functionAddress);
+        $.AddLoopIdiomPass(PM);
     }
 
     // --- [ LLVMAddLoopRotatePass ] ---
 
     /** {@code void LLVMAddLoopRotatePass(LLVMPassManagerRef PM)} */
+    @Deprecated
     public static void LLVMAddLoopRotatePass(@NativeType("LLVMPassManagerRef") long PM) {
-        long __functionAddress = Functions.AddLoopRotatePass;
-        if (CHECKS) {
-            check(__functionAddress);
-            check(PM);
-        }
-        invokePV(PM, __functionAddress);
+        $.AddLoopRotatePass(PM);
     }
 
     // --- [ LLVMAddLoopRerollPass ] ---
 
     /** {@code void LLVMAddLoopRerollPass(LLVMPassManagerRef PM)} */
+    @Deprecated
     public static void LLVMAddLoopRerollPass(@NativeType("LLVMPassManagerRef") long PM) {
-        long __functionAddress = Functions.AddLoopRerollPass;
-        if (CHECKS) {
-            check(__functionAddress);
-            check(PM);
-        }
-        invokePV(PM, __functionAddress);
+        $.AddLoopRerollPass(PM);
     }
 
     // --- [ LLVMAddLoopUnrollPass ] ---
 
     /** {@code void LLVMAddLoopUnrollPass(LLVMPassManagerRef PM)} */
+    @Deprecated
     public static void LLVMAddLoopUnrollPass(@NativeType("LLVMPassManagerRef") long PM) {
-        long __functionAddress = Functions.AddLoopUnrollPass;
-        if (CHECKS) {
-            check(__functionAddress);
-            check(PM);
-        }
-        invokePV(PM, __functionAddress);
+        $.AddLoopUnrollPass(PM);
     }
 
     // --- [ LLVMAddLoopUnrollAndJamPass ] ---
 
     /** {@code void LLVMAddLoopUnrollAndJamPass(LLVMPassManagerRef PM)} */
+    @Deprecated
     public static void LLVMAddLoopUnrollAndJamPass(@NativeType("LLVMPassManagerRef") long PM) {
-        long __functionAddress = Functions.AddLoopUnrollAndJamPass;
-        if (CHECKS) {
-            check(__functionAddress);
-            check(PM);
-        }
-        invokePV(PM, __functionAddress);
+        $.AddLoopUnrollAndJamPass(PM);
     }
 
     // --- [ LLVMAddLoopUnswitchPass ] ---
 
     /** {@code void LLVMAddLoopUnswitchPass(LLVMPassManagerRef PM)} */
+    @Deprecated
     public static void LLVMAddLoopUnswitchPass(@NativeType("LLVMPassManagerRef") long PM) {
-        long __functionAddress = Functions.AddLoopUnswitchPass;
-        if (CHECKS) {
-            check(__functionAddress);
-            check(PM);
-        }
-        invokePV(PM, __functionAddress);
+        $.AddLoopUnswitchPass(PM);
     }
 
     // --- [ LLVMAddLowerAtomicPass ] ---
 
     /** {@code void LLVMAddLowerAtomicPass(LLVMPassManagerRef PM)} */
+    @Deprecated
     public static void LLVMAddLowerAtomicPass(@NativeType("LLVMPassManagerRef") long PM) {
-        long __functionAddress = Functions.AddLowerAtomicPass;
-        if (CHECKS) {
-            check(__functionAddress);
-            check(PM);
-        }
-        invokePV(PM, __functionAddress);
+        $.AddLowerAtomicPass(PM);
     }
 
     // --- [ LLVMAddMemCpyOptPass ] ---
 
     /** {@code void LLVMAddMemCpyOptPass(LLVMPassManagerRef PM)} */
+    @Deprecated
     public static void LLVMAddMemCpyOptPass(@NativeType("LLVMPassManagerRef") long PM) {
-        long __functionAddress = Functions.AddMemCpyOptPass;
-        if (CHECKS) {
-            check(__functionAddress);
-            check(PM);
-        }
-        invokePV(PM, __functionAddress);
+        $.AddMemCpyOptPass(PM);
     }
 
     // --- [ LLVMAddPartiallyInlineLibCallsPass ] ---
 
     /** {@code void LLVMAddPartiallyInlineLibCallsPass(LLVMPassManagerRef PM)} */
+    @Deprecated
     public static void LLVMAddPartiallyInlineLibCallsPass(@NativeType("LLVMPassManagerRef") long PM) {
-        long __functionAddress = Functions.AddPartiallyInlineLibCallsPass;
-        if (CHECKS) {
-            check(__functionAddress);
-            check(PM);
-        }
-        invokePV(PM, __functionAddress);
+        $.AddPartiallyInlineLibCallsPass(PM);
     }
 
     // --- [ LLVMAddReassociatePass ] ---
 
     /** {@code void LLVMAddReassociatePass(LLVMPassManagerRef PM)} */
+    @Deprecated
     public static void LLVMAddReassociatePass(@NativeType("LLVMPassManagerRef") long PM) {
-        long __functionAddress = Functions.AddReassociatePass;
-        if (CHECKS) {
-            check(__functionAddress);
-            check(PM);
-        }
-        invokePV(PM, __functionAddress);
+        $.AddReassociatePass(PM);
     }
 
     // --- [ LLVMAddSCCPPass ] ---
 
     /** {@code void LLVMAddSCCPPass(LLVMPassManagerRef PM)} */
+    @Deprecated
     public static void LLVMAddSCCPPass(@NativeType("LLVMPassManagerRef") long PM) {
-        long __functionAddress = Functions.AddSCCPPass;
-        if (CHECKS) {
-            check(__functionAddress);
-            check(PM);
-        }
-        invokePV(PM, __functionAddress);
+        $.AddSCCPPass(PM);
     }
 
     // --- [ LLVMAddScalarReplAggregatesPass ] ---
 
     /** {@code void LLVMAddScalarReplAggregatesPass(LLVMPassManagerRef PM)} */
+    @Deprecated
     public static void LLVMAddScalarReplAggregatesPass(@NativeType("LLVMPassManagerRef") long PM) {
-        long __functionAddress = Functions.AddScalarReplAggregatesPass;
-        if (CHECKS) {
-            check(__functionAddress);
-            check(PM);
-        }
-        invokePV(PM, __functionAddress);
+        $.AddScalarReplAggregatesPass(PM);
     }
 
     // --- [ LLVMAddScalarReplAggregatesPassSSA ] ---
 
     /** {@code void LLVMAddScalarReplAggregatesPassSSA(LLVMPassManagerRef PM)} */
+    @Deprecated
     public static void LLVMAddScalarReplAggregatesPassSSA(@NativeType("LLVMPassManagerRef") long PM) {
-        long __functionAddress = Functions.AddScalarReplAggregatesPassSSA;
-        if (CHECKS) {
-            check(__functionAddress);
-            check(PM);
-        }
-        invokePV(PM, __functionAddress);
+        $.AddScalarReplAggregatesPassSSA(PM);
     }
 
     // --- [ LLVMAddScalarReplAggregatesPassWithThreshold ] ---
 
     /** {@code void LLVMAddScalarReplAggregatesPassWithThreshold(LLVMPassManagerRef PM, int Threshold)} */
+    @Deprecated
     public static void LLVMAddScalarReplAggregatesPassWithThreshold(@NativeType("LLVMPassManagerRef") long PM, int Threshold) {
-        long __functionAddress = Functions.AddScalarReplAggregatesPassWithThreshold;
-        if (CHECKS) {
-            check(__functionAddress);
-            check(PM);
-        }
-        invokePV(PM, Threshold, __functionAddress);
+        $.AddScalarReplAggregatesPassWithThreshold(PM, Threshold);
     }
 
     // --- [ LLVMAddSimplifyLibCallsPass ] ---
 
     /** {@code void LLVMAddSimplifyLibCallsPass(LLVMPassManagerRef PM)} */
+    @Deprecated
     public static void LLVMAddSimplifyLibCallsPass(@NativeType("LLVMPassManagerRef") long PM) {
-        long __functionAddress = Functions.AddSimplifyLibCallsPass;
-        if (CHECKS) {
-            check(__functionAddress);
-            check(PM);
-        }
-        invokePV(PM, __functionAddress);
+        $.AddSimplifyLibCallsPass(PM);
     }
 
     // --- [ LLVMAddTailCallEliminationPass ] ---
 
     /** {@code void LLVMAddTailCallEliminationPass(LLVMPassManagerRef PM)} */
+    @Deprecated
     public static void LLVMAddTailCallEliminationPass(@NativeType("LLVMPassManagerRef") long PM) {
-        long __functionAddress = Functions.AddTailCallEliminationPass;
-        if (CHECKS) {
-            check(__functionAddress);
-            check(PM);
-        }
-        invokePV(PM, __functionAddress);
+        $.AddTailCallEliminationPass(PM);
     }
 
     // --- [ LLVMAddConstantPropagationPass ] ---
 
     /** {@code void LLVMAddConstantPropagationPass(LLVMPassManagerRef PM)} */
+    @Deprecated
     public static void LLVMAddConstantPropagationPass(@NativeType("LLVMPassManagerRef") long PM) {
-        long __functionAddress = Functions.AddConstantPropagationPass;
-        if (CHECKS) {
-            check(__functionAddress);
-            check(PM);
-        }
-        invokePV(PM, __functionAddress);
+        $.AddConstantPropagationPass(PM);
     }
 
     // --- [ LLVMAddDemoteMemoryToRegisterPass ] ---
 
     /** {@code void LLVMAddDemoteMemoryToRegisterPass(LLVMPassManagerRef PM)} */
+    @Deprecated
     public static void LLVMAddDemoteMemoryToRegisterPass(@NativeType("LLVMPassManagerRef") long PM) {
-        long __functionAddress = Functions.AddDemoteMemoryToRegisterPass;
-        if (CHECKS) {
-            check(__functionAddress);
-            check(PM);
-        }
-        invokePV(PM, __functionAddress);
+        $.AddDemoteMemoryToRegisterPass(PM);
     }
 
     // --- [ LLVMAddVerifierPass ] ---
 
     /** {@code void LLVMAddVerifierPass(LLVMPassManagerRef PM)} */
+    @Deprecated
     public static void LLVMAddVerifierPass(@NativeType("LLVMPassManagerRef") long PM) {
-        long __functionAddress = Functions.AddVerifierPass;
-        if (CHECKS) {
-            check(__functionAddress);
-            check(PM);
-        }
-        invokePV(PM, __functionAddress);
+        $.AddVerifierPass(PM);
     }
 
     // --- [ LLVMAddCorrelatedValuePropagationPass ] ---
 
     /** {@code void LLVMAddCorrelatedValuePropagationPass(LLVMPassManagerRef PM)} */
+    @Deprecated
     public static void LLVMAddCorrelatedValuePropagationPass(@NativeType("LLVMPassManagerRef") long PM) {
-        long __functionAddress = Functions.AddCorrelatedValuePropagationPass;
-        if (CHECKS) {
-            check(__functionAddress);
-            check(PM);
-        }
-        invokePV(PM, __functionAddress);
+        $.AddCorrelatedValuePropagationPass(PM);
     }
 
     // --- [ LLVMAddEarlyCSEPass ] ---
 
     /** {@code void LLVMAddEarlyCSEPass(LLVMPassManagerRef PM)} */
+    @Deprecated
     public static void LLVMAddEarlyCSEPass(@NativeType("LLVMPassManagerRef") long PM) {
-        long __functionAddress = Functions.AddEarlyCSEPass;
-        if (CHECKS) {
-            check(__functionAddress);
-            check(PM);
-        }
-        invokePV(PM, __functionAddress);
+        $.AddEarlyCSEPass(PM);
     }
 
     // --- [ LLVMAddEarlyCSEMemSSAPass ] ---
 
     /** {@code void LLVMAddEarlyCSEMemSSAPass(LLVMPassManagerRef PM)} */
+    @Deprecated
     public static void LLVMAddEarlyCSEMemSSAPass(@NativeType("LLVMPassManagerRef") long PM) {
-        long __functionAddress = Functions.AddEarlyCSEMemSSAPass;
-        if (CHECKS) {
-            check(__functionAddress);
-            check(PM);
-        }
-        invokePV(PM, __functionAddress);
+        $.AddEarlyCSEMemSSAPass(PM);
     }
 
     // --- [ LLVMAddLowerExpectIntrinsicPass ] ---
 
     /** {@code void LLVMAddLowerExpectIntrinsicPass(LLVMPassManagerRef PM)} */
+    @Deprecated
     public static void LLVMAddLowerExpectIntrinsicPass(@NativeType("LLVMPassManagerRef") long PM) {
-        long __functionAddress = Functions.AddLowerExpectIntrinsicPass;
-        if (CHECKS) {
-            check(__functionAddress);
-            check(PM);
-        }
-        invokePV(PM, __functionAddress);
+        $.AddLowerExpectIntrinsicPass(PM);
     }
 
     // --- [ LLVMAddLowerConstantIntrinsicsPass ] ---
 
     /** {@code void LLVMAddLowerConstantIntrinsicsPass(LLVMPassManagerRef PM)} */
+    @Deprecated
     public static void LLVMAddLowerConstantIntrinsicsPass(@NativeType("LLVMPassManagerRef") long PM) {
-        long __functionAddress = Functions.AddLowerConstantIntrinsicsPass;
-        if (CHECKS) {
-            check(__functionAddress);
-            check(PM);
-        }
-        invokePV(PM, __functionAddress);
+        $.AddLowerConstantIntrinsicsPass(PM);
     }
 
     // --- [ LLVMAddTypeBasedAliasAnalysisPass ] ---
 
     /** {@code void LLVMAddTypeBasedAliasAnalysisPass(LLVMPassManagerRef PM)} */
+    @Deprecated
     public static void LLVMAddTypeBasedAliasAnalysisPass(@NativeType("LLVMPassManagerRef") long PM) {
-        long __functionAddress = Functions.AddTypeBasedAliasAnalysisPass;
-        if (CHECKS) {
-            check(__functionAddress);
-            check(PM);
-        }
-        invokePV(PM, __functionAddress);
+        $.AddTypeBasedAliasAnalysisPass(PM);
     }
 
     // --- [ LLVMAddScopedNoAliasAAPass ] ---
 
     /** {@code void LLVMAddScopedNoAliasAAPass(LLVMPassManagerRef PM)} */
+    @Deprecated
     public static void LLVMAddScopedNoAliasAAPass(@NativeType("LLVMPassManagerRef") long PM) {
-        long __functionAddress = Functions.AddScopedNoAliasAAPass;
-        if (CHECKS) {
-            check(__functionAddress);
-            check(PM);
-        }
-        invokePV(PM, __functionAddress);
+        $.AddScopedNoAliasAAPass(PM);
     }
 
     // --- [ LLVMAddBasicAliasAnalysisPass ] ---
 
     /** {@code void LLVMAddBasicAliasAnalysisPass(LLVMPassManagerRef PM)} */
+    @Deprecated
     public static void LLVMAddBasicAliasAnalysisPass(@NativeType("LLVMPassManagerRef") long PM) {
-        long __functionAddress = Functions.AddBasicAliasAnalysisPass;
-        if (CHECKS) {
-            check(__functionAddress);
-            check(PM);
-        }
-        invokePV(PM, __functionAddress);
+        $.AddBasicAliasAnalysisPass(PM);
     }
 
     // --- [ LLVMAddUnifyFunctionExitNodesPass ] ---
 
     /** {@code void LLVMAddUnifyFunctionExitNodesPass(LLVMPassManagerRef PM)} */
+    @Deprecated
     public static void LLVMAddUnifyFunctionExitNodesPass(@NativeType("LLVMPassManagerRef") long PM) {
-        long __functionAddress = Functions.AddUnifyFunctionExitNodesPass;
-        if (CHECKS) {
-            check(__functionAddress);
-            check(PM);
-        }
-        invokePV(PM, __functionAddress);
+        $.AddUnifyFunctionExitNodesPass(PM);
     }
 
     // --- [ LLVMAddLowerSwitchPass ] ---
 
     /** {@code void LLVMAddLowerSwitchPass(LLVMPassManagerRef PM)} */
+    @Deprecated
     public static void LLVMAddLowerSwitchPass(@NativeType("LLVMPassManagerRef") long PM) {
-        long __functionAddress = Functions.AddLowerSwitchPass;
-        if (CHECKS) {
-            check(__functionAddress);
-            check(PM);
-        }
-        invokePV(PM, __functionAddress);
+        $.AddLowerSwitchPass(PM);
     }
 
     // --- [ LLVMAddPromoteMemoryToRegisterPass ] ---
 
     /** {@code void LLVMAddPromoteMemoryToRegisterPass(LLVMPassManagerRef PM)} */
+    @Deprecated
     public static void LLVMAddPromoteMemoryToRegisterPass(@NativeType("LLVMPassManagerRef") long PM) {
-        long __functionAddress = Functions.AddPromoteMemoryToRegisterPass;
-        if (CHECKS) {
-            check(__functionAddress);
-            check(PM);
-        }
-        invokePV(PM, __functionAddress);
+        $.AddPromoteMemoryToRegisterPass(PM);
     }
 
     // --- [ LLVMAddAddDiscriminatorsPass ] ---
 
     /** {@code void LLVMAddAddDiscriminatorsPass(LLVMPassManagerRef PM)} */
+    @Deprecated
     public static void LLVMAddAddDiscriminatorsPass(@NativeType("LLVMPassManagerRef") long PM) {
-        long __functionAddress = Functions.AddAddDiscriminatorsPass;
-        if (CHECKS) {
-            check(__functionAddress);
-            check(PM);
-        }
-        invokePV(PM, __functionAddress);
+        $.AddAddDiscriminatorsPass(PM);
     }
 
     // --- [ LLVMAddLoopVectorizePass ] ---
 
     /** {@code void LLVMAddLoopVectorizePass(LLVMPassManagerRef PM)} */
+    @Deprecated
     public static void LLVMAddLoopVectorizePass(@NativeType("LLVMPassManagerRef") long PM) {
-        long __functionAddress = Functions.AddLoopVectorizePass;
-        if (CHECKS) {
-            check(__functionAddress);
-            check(PM);
-        }
-        invokePV(PM, __functionAddress);
+        $.AddLoopVectorizePass(PM);
     }
 
     // --- [ LLVMAddSLPVectorizePass ] ---
 
     /** {@code void LLVMAddSLPVectorizePass(LLVMPassManagerRef PM)} */
+    @Deprecated
     public static void LLVMAddSLPVectorizePass(@NativeType("LLVMPassManagerRef") long PM) {
-        long __functionAddress = Functions.AddSLPVectorizePass;
-        if (CHECKS) {
-            check(__functionAddress);
-            check(PM);
-        }
-        invokePV(PM, __functionAddress);
+        $.AddSLPVectorizePass(PM);
     }
 
 }

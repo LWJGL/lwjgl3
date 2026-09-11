@@ -13,7 +13,6 @@ import org.lwjgl.*;
 import org.lwjgl.system.*;
 
 import static org.lwjgl.system.MemoryUtil.*;
-import static org.lwjgl.system.MemoryStack.*;
 
 /**
  * <pre>{@code
@@ -46,7 +45,7 @@ public class VkPhysicalDeviceImageFormatInfo2 extends Struct<VkPhysicalDeviceIma
         FLAGS;
 
     static {
-        Layout layout = __struct(
+        var layout = __struct(
             __member(4),
             __member(POINTER_SIZE),
             __member(4),
@@ -84,33 +83,27 @@ public class VkPhysicalDeviceImageFormatInfo2 extends Struct<VkPhysicalDeviceIma
      * <p>The created instance holds a strong reference to the container object.</p>
      */
     public VkPhysicalDeviceImageFormatInfo2(ByteBuffer container) {
-        super(memAddress(container), __checkContainer(container, SIZEOF));
+        __checkContainer(container, SIZEOF);
+        super(memAddress(container), container);
     }
 
     @Override
     public int sizeof() { return SIZEOF; }
 
     /** @return the value of the {@code sType} field. */
-    @NativeType("VkStructureType")
-    public int sType() { return nsType(address()); }
+    public @NativeType("VkStructureType") int sType() { return nsType(address()); }
     /** @return the value of the {@code pNext} field. */
-    @NativeType("void const *")
-    public long pNext() { return npNext(address()); }
+    public @NativeType("void const *") long pNext() { return npNext(address()); }
     /** @return the value of the {@code format} field. */
-    @NativeType("VkFormat")
-    public int format() { return nformat(address()); }
+    public @NativeType("VkFormat") int format() { return nformat(address()); }
     /** @return the value of the {@code type} field. */
-    @NativeType("VkImageType")
-    public int type() { return ntype(address()); }
+    public @NativeType("VkImageType") int type() { return ntype(address()); }
     /** @return the value of the {@code tiling} field. */
-    @NativeType("VkImageTiling")
-    public int tiling() { return ntiling(address()); }
+    public @NativeType("VkImageTiling") int tiling() { return ntiling(address()); }
     /** @return the value of the {@code usage} field. */
-    @NativeType("VkImageUsageFlags")
-    public int usage() { return nusage(address()); }
+    public @NativeType("VkImageUsageFlags") int usage() { return nusage(address()); }
     /** @return the value of the {@code flags} field. */
-    @NativeType("VkImageCreateFlags")
-    public int flags() { return nflags(address()); }
+    public @NativeType("VkImageCreateFlags") int flags() { return nflags(address()); }
 
     /** Sets the specified value to the {@code sType} field. */
     public VkPhysicalDeviceImageFormatInfo2 sType(@NativeType("VkStructureType") int value) { nsType(address(), value); return this; }
@@ -176,7 +169,6 @@ public class VkPhysicalDeviceImageFormatInfo2 extends Struct<VkPhysicalDeviceIma
         tiling(tiling);
         usage(usage);
         flags(flags);
-
         return this;
     }
 
@@ -206,7 +198,7 @@ public class VkPhysicalDeviceImageFormatInfo2 extends Struct<VkPhysicalDeviceIma
 
     /** Returns a new {@code VkPhysicalDeviceImageFormatInfo2} instance allocated with {@link BufferUtils}. */
     public static VkPhysicalDeviceImageFormatInfo2 create() {
-        ByteBuffer container = BufferUtils.createByteBuffer(SIZEOF);
+        var container = BufferUtils.createByteBuffer(SIZEOF);
         return new VkPhysicalDeviceImageFormatInfo2(memAddress(container), container);
     }
 
@@ -244,7 +236,7 @@ public class VkPhysicalDeviceImageFormatInfo2 extends Struct<VkPhysicalDeviceIma
      * @param capacity the buffer capacity
      */
     public static VkPhysicalDeviceImageFormatInfo2.Buffer create(int capacity) {
-        ByteBuffer container = __create(capacity, SIZEOF);
+        var container = __create(capacity, SIZEOF);
         return new Buffer(memAddress(container), container, -1, 0, capacity, capacity);
     }
 
@@ -303,19 +295,19 @@ public class VkPhysicalDeviceImageFormatInfo2 extends Struct<VkPhysicalDeviceIma
 
     // -----------------------------------
 
-    /** Unsafe version of {@link #sType}. */
+    /** Unsafe version of {@link #sType() sType}. */
     public static int nsType(long struct) { return memGetInt(struct + VkPhysicalDeviceImageFormatInfo2.STYPE); }
-    /** Unsafe version of {@link #pNext}. */
+    /** Unsafe version of {@link #pNext() pNext}. */
     public static long npNext(long struct) { return memGetAddress(struct + VkPhysicalDeviceImageFormatInfo2.PNEXT); }
-    /** Unsafe version of {@link #format}. */
+    /** Unsafe version of {@link #format() format}. */
     public static int nformat(long struct) { return memGetInt(struct + VkPhysicalDeviceImageFormatInfo2.FORMAT); }
-    /** Unsafe version of {@link #type}. */
+    /** Unsafe version of {@link #type() type}. */
     public static int ntype(long struct) { return memGetInt(struct + VkPhysicalDeviceImageFormatInfo2.TYPE); }
-    /** Unsafe version of {@link #tiling}. */
+    /** Unsafe version of {@link #tiling() tiling}. */
     public static int ntiling(long struct) { return memGetInt(struct + VkPhysicalDeviceImageFormatInfo2.TILING); }
-    /** Unsafe version of {@link #usage}. */
+    /** Unsafe version of {@link #usage() usage}. */
     public static int nusage(long struct) { return memGetInt(struct + VkPhysicalDeviceImageFormatInfo2.USAGE); }
-    /** Unsafe version of {@link #flags}. */
+    /** Unsafe version of {@link #flags() flags}. */
     public static int nflags(long struct) { return memGetInt(struct + VkPhysicalDeviceImageFormatInfo2.FLAGS); }
 
     /** Unsafe version of {@link #sType(int) sType}. */
@@ -377,26 +369,19 @@ public class VkPhysicalDeviceImageFormatInfo2 extends Struct<VkPhysicalDeviceIma
         }
 
         /** @return the value of the {@code sType} field. */
-        @NativeType("VkStructureType")
-        public int sType() { return VkPhysicalDeviceImageFormatInfo2.nsType(address()); }
+        public @NativeType("VkStructureType") int sType() { return VkPhysicalDeviceImageFormatInfo2.nsType(address()); }
         /** @return the value of the {@code pNext} field. */
-        @NativeType("void const *")
-        public long pNext() { return VkPhysicalDeviceImageFormatInfo2.npNext(address()); }
+        public @NativeType("void const *") long pNext() { return VkPhysicalDeviceImageFormatInfo2.npNext(address()); }
         /** @return the value of the {@code format} field. */
-        @NativeType("VkFormat")
-        public int format() { return VkPhysicalDeviceImageFormatInfo2.nformat(address()); }
+        public @NativeType("VkFormat") int format() { return VkPhysicalDeviceImageFormatInfo2.nformat(address()); }
         /** @return the value of the {@code type} field. */
-        @NativeType("VkImageType")
-        public int type() { return VkPhysicalDeviceImageFormatInfo2.ntype(address()); }
+        public @NativeType("VkImageType") int type() { return VkPhysicalDeviceImageFormatInfo2.ntype(address()); }
         /** @return the value of the {@code tiling} field. */
-        @NativeType("VkImageTiling")
-        public int tiling() { return VkPhysicalDeviceImageFormatInfo2.ntiling(address()); }
+        public @NativeType("VkImageTiling") int tiling() { return VkPhysicalDeviceImageFormatInfo2.ntiling(address()); }
         /** @return the value of the {@code usage} field. */
-        @NativeType("VkImageUsageFlags")
-        public int usage() { return VkPhysicalDeviceImageFormatInfo2.nusage(address()); }
+        public @NativeType("VkImageUsageFlags") int usage() { return VkPhysicalDeviceImageFormatInfo2.nusage(address()); }
         /** @return the value of the {@code flags} field. */
-        @NativeType("VkImageCreateFlags")
-        public int flags() { return VkPhysicalDeviceImageFormatInfo2.nflags(address()); }
+        public @NativeType("VkImageCreateFlags") int flags() { return VkPhysicalDeviceImageFormatInfo2.nflags(address()); }
 
         /** Sets the specified value to the {@code sType} field. */
         public VkPhysicalDeviceImageFormatInfo2.Buffer sType(@NativeType("VkStructureType") int value) { VkPhysicalDeviceImageFormatInfo2.nsType(address(), value); return this; }

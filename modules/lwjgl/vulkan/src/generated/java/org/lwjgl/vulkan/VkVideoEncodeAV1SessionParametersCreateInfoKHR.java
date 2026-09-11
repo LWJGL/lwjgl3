@@ -11,12 +11,10 @@ import java.nio.*;
 
 import org.lwjgl.*;
 import org.lwjgl.system.*;
+import org.lwjgl.vulkan.video.*;
 
 import static org.lwjgl.system.Checks.*;
 import static org.lwjgl.system.MemoryUtil.*;
-import static org.lwjgl.system.MemoryStack.*;
-
-import org.lwjgl.vulkan.video.*;
 
 /**
  * <pre><code>
@@ -47,7 +45,7 @@ public class VkVideoEncodeAV1SessionParametersCreateInfoKHR extends Struct<VkVid
         PSTDOPERATINGPOINTS;
 
     static {
-        Layout layout = __struct(
+        var layout = __struct(
             __member(4),
             __member(POINTER_SIZE),
             __member(POINTER_SIZE),
@@ -83,30 +81,25 @@ public class VkVideoEncodeAV1SessionParametersCreateInfoKHR extends Struct<VkVid
      * <p>The created instance holds a strong reference to the container object.</p>
      */
     public VkVideoEncodeAV1SessionParametersCreateInfoKHR(ByteBuffer container) {
-        super(memAddress(container), __checkContainer(container, SIZEOF));
+        __checkContainer(container, SIZEOF);
+        super(memAddress(container), container);
     }
 
     @Override
     public int sizeof() { return SIZEOF; }
 
     /** @return the value of the {@code sType} field. */
-    @NativeType("VkStructureType")
-    public int sType() { return nsType(address()); }
+    public @NativeType("VkStructureType") int sType() { return nsType(address()); }
     /** @return the value of the {@code pNext} field. */
-    @NativeType("void const *")
-    public long pNext() { return npNext(address()); }
+    public @NativeType("void const *") long pNext() { return npNext(address()); }
     /** @return a {@link StdVideoAV1SequenceHeader} view of the struct pointed to by the {@code pStdSequenceHeader} field. */
-    @NativeType("StdVideoAV1SequenceHeader const *")
-    public StdVideoAV1SequenceHeader pStdSequenceHeader() { return npStdSequenceHeader(address()); }
+    public @NativeType("StdVideoAV1SequenceHeader const *") StdVideoAV1SequenceHeader pStdSequenceHeader() { return npStdSequenceHeader(address()); }
     /** @return a {@link StdVideoEncodeAV1DecoderModelInfo} view of the struct pointed to by the {@code pStdDecoderModelInfo} field. */
-    @NativeType("StdVideoEncodeAV1DecoderModelInfo const *")
-    public @Nullable StdVideoEncodeAV1DecoderModelInfo pStdDecoderModelInfo() { return npStdDecoderModelInfo(address()); }
+    public @Nullable @NativeType("StdVideoEncodeAV1DecoderModelInfo const *") StdVideoEncodeAV1DecoderModelInfo pStdDecoderModelInfo() { return npStdDecoderModelInfo(address()); }
     /** @return the value of the {@code stdOperatingPointCount} field. */
-    @NativeType("uint32_t")
-    public int stdOperatingPointCount() { return nstdOperatingPointCount(address()); }
+    public @NativeType("uint32_t") int stdOperatingPointCount() { return nstdOperatingPointCount(address()); }
     /** @return a {@link StdVideoEncodeAV1OperatingPointInfo.Buffer} view of the struct array pointed to by the {@code pStdOperatingPoints} field. */
-    @NativeType("StdVideoEncodeAV1OperatingPointInfo const *")
-    public StdVideoEncodeAV1OperatingPointInfo.@Nullable Buffer pStdOperatingPoints() { return npStdOperatingPoints(address()); }
+    public @NativeType("StdVideoEncodeAV1OperatingPointInfo const *") StdVideoEncodeAV1OperatingPointInfo.@Nullable Buffer pStdOperatingPoints() { return npStdOperatingPoints(address()); }
 
     /** Sets the specified value to the {@code sType} field. */
     public VkVideoEncodeAV1SessionParametersCreateInfoKHR sType(@NativeType("VkStructureType") int value) { nsType(address(), value); return this; }
@@ -138,7 +131,6 @@ public class VkVideoEncodeAV1SessionParametersCreateInfoKHR extends Struct<VkVid
         pStdDecoderModelInfo(pStdDecoderModelInfo);
         stdOperatingPointCount(stdOperatingPointCount);
         pStdOperatingPoints(pStdOperatingPoints);
-
         return this;
     }
 
@@ -168,7 +160,7 @@ public class VkVideoEncodeAV1SessionParametersCreateInfoKHR extends Struct<VkVid
 
     /** Returns a new {@code VkVideoEncodeAV1SessionParametersCreateInfoKHR} instance allocated with {@link BufferUtils}. */
     public static VkVideoEncodeAV1SessionParametersCreateInfoKHR create() {
-        ByteBuffer container = BufferUtils.createByteBuffer(SIZEOF);
+        var container = BufferUtils.createByteBuffer(SIZEOF);
         return new VkVideoEncodeAV1SessionParametersCreateInfoKHR(memAddress(container), container);
     }
 
@@ -206,7 +198,7 @@ public class VkVideoEncodeAV1SessionParametersCreateInfoKHR extends Struct<VkVid
      * @param capacity the buffer capacity
      */
     public static VkVideoEncodeAV1SessionParametersCreateInfoKHR.Buffer create(int capacity) {
-        ByteBuffer container = __create(capacity, SIZEOF);
+        var container = __create(capacity, SIZEOF);
         return new Buffer(memAddress(container), container, -1, 0, capacity, capacity);
     }
 
@@ -265,17 +257,17 @@ public class VkVideoEncodeAV1SessionParametersCreateInfoKHR extends Struct<VkVid
 
     // -----------------------------------
 
-    /** Unsafe version of {@link #sType}. */
+    /** Unsafe version of {@link #sType() sType}. */
     public static int nsType(long struct) { return memGetInt(struct + VkVideoEncodeAV1SessionParametersCreateInfoKHR.STYPE); }
-    /** Unsafe version of {@link #pNext}. */
+    /** Unsafe version of {@link #pNext() pNext}. */
     public static long npNext(long struct) { return memGetAddress(struct + VkVideoEncodeAV1SessionParametersCreateInfoKHR.PNEXT); }
-    /** Unsafe version of {@link #pStdSequenceHeader}. */
+    /** Unsafe version of {@link #pStdSequenceHeader() pStdSequenceHeader}. */
     public static StdVideoAV1SequenceHeader npStdSequenceHeader(long struct) { return StdVideoAV1SequenceHeader.create(memGetAddress(struct + VkVideoEncodeAV1SessionParametersCreateInfoKHR.PSTDSEQUENCEHEADER)); }
-    /** Unsafe version of {@link #pStdDecoderModelInfo}. */
+    /** Unsafe version of {@link #pStdDecoderModelInfo() pStdDecoderModelInfo}. */
     public static @Nullable StdVideoEncodeAV1DecoderModelInfo npStdDecoderModelInfo(long struct) { return StdVideoEncodeAV1DecoderModelInfo.createSafe(memGetAddress(struct + VkVideoEncodeAV1SessionParametersCreateInfoKHR.PSTDDECODERMODELINFO)); }
-    /** Unsafe version of {@link #stdOperatingPointCount}. */
+    /** Unsafe version of {@link #stdOperatingPointCount() stdOperatingPointCount}. */
     public static int nstdOperatingPointCount(long struct) { return memGetInt(struct + VkVideoEncodeAV1SessionParametersCreateInfoKHR.STDOPERATINGPOINTCOUNT); }
-    /** Unsafe version of {@link #pStdOperatingPoints}. */
+    /** Unsafe version of {@link #pStdOperatingPoints() pStdOperatingPoints}. */
     public static StdVideoEncodeAV1OperatingPointInfo.@Nullable Buffer npStdOperatingPoints(long struct) { return StdVideoEncodeAV1OperatingPointInfo.createSafe(memGetAddress(struct + VkVideoEncodeAV1SessionParametersCreateInfoKHR.PSTDOPERATINGPOINTS), nstdOperatingPointCount(struct)); }
 
     /** Unsafe version of {@link #sType(int) sType}. */
@@ -289,7 +281,12 @@ public class VkVideoEncodeAV1SessionParametersCreateInfoKHR extends Struct<VkVid
     /** Sets the specified value to the {@code stdOperatingPointCount} field of the specified {@code struct}. */
     public static void nstdOperatingPointCount(long struct, int value) { memPutInt(struct + VkVideoEncodeAV1SessionParametersCreateInfoKHR.STDOPERATINGPOINTCOUNT, value); }
     /** Unsafe version of {@link #pStdOperatingPoints(StdVideoEncodeAV1OperatingPointInfo.Buffer) pStdOperatingPoints}. */
-    public static void npStdOperatingPoints(long struct, StdVideoEncodeAV1OperatingPointInfo.@Nullable Buffer value) { memPutAddress(struct + VkVideoEncodeAV1SessionParametersCreateInfoKHR.PSTDOPERATINGPOINTS, memAddressSafe(value)); if (value != null) { nstdOperatingPointCount(struct, value.remaining()); } }
+    public static void npStdOperatingPoints(long struct, StdVideoEncodeAV1OperatingPointInfo.@Nullable Buffer value) {
+        memPutAddress(struct + VkVideoEncodeAV1SessionParametersCreateInfoKHR.PSTDOPERATINGPOINTS, memAddressSafe(value));
+        if (value != null) {
+            nstdOperatingPointCount(struct, value.remaining());
+        }
+    }
 
     /**
      * Validates pointer members that should not be {@code NULL}.
@@ -297,7 +294,7 @@ public class VkVideoEncodeAV1SessionParametersCreateInfoKHR extends Struct<VkVid
      * @param struct the struct to validate
      */
     public static void validate(long struct) {
-        long pStdSequenceHeader = memGetAddress(struct + VkVideoEncodeAV1SessionParametersCreateInfoKHR.PSTDSEQUENCEHEADER);
+        var pStdSequenceHeader = memGetAddress(struct + VkVideoEncodeAV1SessionParametersCreateInfoKHR.PSTDSEQUENCEHEADER);
         check(pStdSequenceHeader);
         StdVideoAV1SequenceHeader.validate(pStdSequenceHeader);
     }
@@ -346,23 +343,17 @@ public class VkVideoEncodeAV1SessionParametersCreateInfoKHR extends Struct<VkVid
         }
 
         /** @return the value of the {@code sType} field. */
-        @NativeType("VkStructureType")
-        public int sType() { return VkVideoEncodeAV1SessionParametersCreateInfoKHR.nsType(address()); }
+        public @NativeType("VkStructureType") int sType() { return VkVideoEncodeAV1SessionParametersCreateInfoKHR.nsType(address()); }
         /** @return the value of the {@code pNext} field. */
-        @NativeType("void const *")
-        public long pNext() { return VkVideoEncodeAV1SessionParametersCreateInfoKHR.npNext(address()); }
+        public @NativeType("void const *") long pNext() { return VkVideoEncodeAV1SessionParametersCreateInfoKHR.npNext(address()); }
         /** @return a {@link StdVideoAV1SequenceHeader} view of the struct pointed to by the {@code pStdSequenceHeader} field. */
-        @NativeType("StdVideoAV1SequenceHeader const *")
-        public StdVideoAV1SequenceHeader pStdSequenceHeader() { return VkVideoEncodeAV1SessionParametersCreateInfoKHR.npStdSequenceHeader(address()); }
+        public @NativeType("StdVideoAV1SequenceHeader const *") StdVideoAV1SequenceHeader pStdSequenceHeader() { return VkVideoEncodeAV1SessionParametersCreateInfoKHR.npStdSequenceHeader(address()); }
         /** @return a {@link StdVideoEncodeAV1DecoderModelInfo} view of the struct pointed to by the {@code pStdDecoderModelInfo} field. */
-        @NativeType("StdVideoEncodeAV1DecoderModelInfo const *")
-        public @Nullable StdVideoEncodeAV1DecoderModelInfo pStdDecoderModelInfo() { return VkVideoEncodeAV1SessionParametersCreateInfoKHR.npStdDecoderModelInfo(address()); }
+        public @Nullable @NativeType("StdVideoEncodeAV1DecoderModelInfo const *") StdVideoEncodeAV1DecoderModelInfo pStdDecoderModelInfo() { return VkVideoEncodeAV1SessionParametersCreateInfoKHR.npStdDecoderModelInfo(address()); }
         /** @return the value of the {@code stdOperatingPointCount} field. */
-        @NativeType("uint32_t")
-        public int stdOperatingPointCount() { return VkVideoEncodeAV1SessionParametersCreateInfoKHR.nstdOperatingPointCount(address()); }
+        public @NativeType("uint32_t") int stdOperatingPointCount() { return VkVideoEncodeAV1SessionParametersCreateInfoKHR.nstdOperatingPointCount(address()); }
         /** @return a {@link StdVideoEncodeAV1OperatingPointInfo.Buffer} view of the struct array pointed to by the {@code pStdOperatingPoints} field. */
-        @NativeType("StdVideoEncodeAV1OperatingPointInfo const *")
-        public StdVideoEncodeAV1OperatingPointInfo.@Nullable Buffer pStdOperatingPoints() { return VkVideoEncodeAV1SessionParametersCreateInfoKHR.npStdOperatingPoints(address()); }
+        public @NativeType("StdVideoEncodeAV1OperatingPointInfo const *") StdVideoEncodeAV1OperatingPointInfo.@Nullable Buffer pStdOperatingPoints() { return VkVideoEncodeAV1SessionParametersCreateInfoKHR.npStdOperatingPoints(address()); }
 
         /** Sets the specified value to the {@code sType} field. */
         public VkVideoEncodeAV1SessionParametersCreateInfoKHR.Buffer sType(@NativeType("VkStructureType") int value) { VkVideoEncodeAV1SessionParametersCreateInfoKHR.nsType(address(), value); return this; }

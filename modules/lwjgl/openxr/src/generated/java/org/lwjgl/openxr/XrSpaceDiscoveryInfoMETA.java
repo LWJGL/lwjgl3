@@ -13,7 +13,6 @@ import org.lwjgl.*;
 import org.lwjgl.system.*;
 
 import static org.lwjgl.system.MemoryUtil.*;
-import static org.lwjgl.system.MemoryStack.*;
 
 /**
  * <pre><code>
@@ -40,7 +39,7 @@ public class XrSpaceDiscoveryInfoMETA extends Struct<XrSpaceDiscoveryInfoMETA> i
         FILTERS;
 
     static {
-        Layout layout = __struct(
+        var layout = __struct(
             __member(4),
             __member(POINTER_SIZE),
             __member(4),
@@ -72,24 +71,21 @@ public class XrSpaceDiscoveryInfoMETA extends Struct<XrSpaceDiscoveryInfoMETA> i
      * <p>The created instance holds a strong reference to the container object.</p>
      */
     public XrSpaceDiscoveryInfoMETA(ByteBuffer container) {
-        super(memAddress(container), __checkContainer(container, SIZEOF));
+        __checkContainer(container, SIZEOF);
+        super(memAddress(container), container);
     }
 
     @Override
     public int sizeof() { return SIZEOF; }
 
     /** @return the value of the {@code type} field. */
-    @NativeType("XrStructureType")
-    public int type() { return ntype(address()); }
+    public @NativeType("XrStructureType") int type() { return ntype(address()); }
     /** @return the value of the {@code next} field. */
-    @NativeType("void const *")
-    public long next() { return nnext(address()); }
+    public @NativeType("void const *") long next() { return nnext(address()); }
     /** @return the value of the {@code filterCount} field. */
-    @NativeType("uint32_t")
-    public int filterCount() { return nfilterCount(address()); }
+    public @NativeType("uint32_t") int filterCount() { return nfilterCount(address()); }
     /** @return a {@link PointerBuffer} view of the data pointed to by the {@code filters} field. */
-    @NativeType("XrSpaceFilterBaseHeaderMETA const * const *")
-    public @Nullable PointerBuffer filters() { return nfilters(address()); }
+    public @Nullable @NativeType("XrSpaceFilterBaseHeaderMETA const * const *") PointerBuffer filters() { return nfilters(address()); }
 
     /** Sets the specified value to the {@code type} field. */
     public XrSpaceDiscoveryInfoMETA type(@NativeType("XrStructureType") int value) { ntype(address(), value); return this; }
@@ -113,7 +109,6 @@ public class XrSpaceDiscoveryInfoMETA extends Struct<XrSpaceDiscoveryInfoMETA> i
         next(next);
         filterCount(filterCount);
         filters(filters);
-
         return this;
     }
 
@@ -143,7 +138,7 @@ public class XrSpaceDiscoveryInfoMETA extends Struct<XrSpaceDiscoveryInfoMETA> i
 
     /** Returns a new {@code XrSpaceDiscoveryInfoMETA} instance allocated with {@link BufferUtils}. */
     public static XrSpaceDiscoveryInfoMETA create() {
-        ByteBuffer container = BufferUtils.createByteBuffer(SIZEOF);
+        var container = BufferUtils.createByteBuffer(SIZEOF);
         return new XrSpaceDiscoveryInfoMETA(memAddress(container), container);
     }
 
@@ -181,7 +176,7 @@ public class XrSpaceDiscoveryInfoMETA extends Struct<XrSpaceDiscoveryInfoMETA> i
      * @param capacity the buffer capacity
      */
     public static XrSpaceDiscoveryInfoMETA.Buffer create(int capacity) {
-        ByteBuffer container = __create(capacity, SIZEOF);
+        var container = __create(capacity, SIZEOF);
         return new Buffer(memAddress(container), container, -1, 0, capacity, capacity);
     }
 
@@ -240,11 +235,11 @@ public class XrSpaceDiscoveryInfoMETA extends Struct<XrSpaceDiscoveryInfoMETA> i
 
     // -----------------------------------
 
-    /** Unsafe version of {@link #type}. */
+    /** Unsafe version of {@link #type() type}. */
     public static int ntype(long struct) { return memGetInt(struct + XrSpaceDiscoveryInfoMETA.TYPE); }
-    /** Unsafe version of {@link #next}. */
+    /** Unsafe version of {@link #next() next}. */
     public static long nnext(long struct) { return memGetAddress(struct + XrSpaceDiscoveryInfoMETA.NEXT); }
-    /** Unsafe version of {@link #filterCount}. */
+    /** Unsafe version of {@link #filterCount() filterCount}. */
     public static int nfilterCount(long struct) { return memGetInt(struct + XrSpaceDiscoveryInfoMETA.FILTERCOUNT); }
     /** Unsafe version of {@link #filters() filters}. */
     public static @Nullable PointerBuffer nfilters(long struct) { return memPointerBufferSafe(memGetAddress(struct + XrSpaceDiscoveryInfoMETA.FILTERS), nfilterCount(struct)); }
@@ -256,7 +251,12 @@ public class XrSpaceDiscoveryInfoMETA extends Struct<XrSpaceDiscoveryInfoMETA> i
     /** Sets the specified value to the {@code filterCount} field of the specified {@code struct}. */
     public static void nfilterCount(long struct, int value) { memPutInt(struct + XrSpaceDiscoveryInfoMETA.FILTERCOUNT, value); }
     /** Unsafe version of {@link #filters(PointerBuffer) filters}. */
-    public static void nfilters(long struct, @Nullable PointerBuffer value) { memPutAddress(struct + XrSpaceDiscoveryInfoMETA.FILTERS, memAddressSafe(value)); if (value != null) { nfilterCount(struct, value.remaining()); } }
+    public static void nfilters(long struct, @Nullable PointerBuffer value) {
+        memPutAddress(struct + XrSpaceDiscoveryInfoMETA.FILTERS, memAddressSafe(value));
+        if (value != null) {
+            nfilterCount(struct, value.remaining());
+        }
+    }
 
     // -----------------------------------
 
@@ -302,17 +302,13 @@ public class XrSpaceDiscoveryInfoMETA extends Struct<XrSpaceDiscoveryInfoMETA> i
         }
 
         /** @return the value of the {@code type} field. */
-        @NativeType("XrStructureType")
-        public int type() { return XrSpaceDiscoveryInfoMETA.ntype(address()); }
+        public @NativeType("XrStructureType") int type() { return XrSpaceDiscoveryInfoMETA.ntype(address()); }
         /** @return the value of the {@code next} field. */
-        @NativeType("void const *")
-        public long next() { return XrSpaceDiscoveryInfoMETA.nnext(address()); }
+        public @NativeType("void const *") long next() { return XrSpaceDiscoveryInfoMETA.nnext(address()); }
         /** @return the value of the {@code filterCount} field. */
-        @NativeType("uint32_t")
-        public int filterCount() { return XrSpaceDiscoveryInfoMETA.nfilterCount(address()); }
+        public @NativeType("uint32_t") int filterCount() { return XrSpaceDiscoveryInfoMETA.nfilterCount(address()); }
         /** @return a {@link PointerBuffer} view of the data pointed to by the {@code filters} field. */
-        @NativeType("XrSpaceFilterBaseHeaderMETA const * const *")
-        public @Nullable PointerBuffer filters() { return XrSpaceDiscoveryInfoMETA.nfilters(address()); }
+        public @Nullable @NativeType("XrSpaceFilterBaseHeaderMETA const * const *") PointerBuffer filters() { return XrSpaceDiscoveryInfoMETA.nfilters(address()); }
 
         /** Sets the specified value to the {@code type} field. */
         public XrSpaceDiscoveryInfoMETA.Buffer type(@NativeType("XrStructureType") int value) { XrSpaceDiscoveryInfoMETA.ntype(address(), value); return this; }

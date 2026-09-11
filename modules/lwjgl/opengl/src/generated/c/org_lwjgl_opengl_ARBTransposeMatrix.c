@@ -6,36 +6,36 @@
 #include "common_tools.h"
 #include "opengl.h"
 
-typedef void (APIENTRY *glLoadTransposeMatrixfARBPROC) (uintptr_t);
-typedef void (APIENTRY *glLoadTransposeMatrixdARBPROC) (uintptr_t);
-typedef void (APIENTRY *glMultTransposeMatrixfARBPROC) (uintptr_t);
-typedef void (APIENTRY *glMultTransposeMatrixdARBPROC) (uintptr_t);
+typedef void (*glLoadTransposeMatrixfARBPROC) (uintptr_t);
+typedef void (*glLoadTransposeMatrixdARBPROC) (uintptr_t);
+typedef void (*glMultTransposeMatrixfARBPROC) (uintptr_t);
+typedef void (*glMultTransposeMatrixdARBPROC) (uintptr_t);
 
 EXTERN_C_ENTER
 
-JNIEXPORT void JNICALL Java_org_lwjgl_opengl_ARBTransposeMatrix_nglLoadTransposeMatrixfARB__J(JNIEnv *__env, jclass clazz, jlong mAddress) {
-    glLoadTransposeMatrixfARBPROC glLoadTransposeMatrixfARB = (glLoadTransposeMatrixfARBPROC)tlsGetFunction(1414);
+JNIEXPORT void JNICALL Java_org_lwjgl_opengl_ARBTransposeMatrix_nglLoadTransposeMatrixfARB(JNIEnv *__env, jclass clazz, jlong mAddress) {
+    glLoadTransposeMatrixfARBPROC glLoadTransposeMatrixfARB = (glLoadTransposeMatrixfARBPROC)tlsGetFunction(1418);
     uintptr_t m = (uintptr_t)mAddress;
     UNUSED_PARAM(clazz)
     glLoadTransposeMatrixfARB(m);
 }
 
-JNIEXPORT void JNICALL Java_org_lwjgl_opengl_ARBTransposeMatrix_nglLoadTransposeMatrixdARB__J(JNIEnv *__env, jclass clazz, jlong mAddress) {
-    glLoadTransposeMatrixdARBPROC glLoadTransposeMatrixdARB = (glLoadTransposeMatrixdARBPROC)tlsGetFunction(1415);
+JNIEXPORT void JNICALL Java_org_lwjgl_opengl_ARBTransposeMatrix_nglLoadTransposeMatrixdARB(JNIEnv *__env, jclass clazz, jlong mAddress) {
+    glLoadTransposeMatrixdARBPROC glLoadTransposeMatrixdARB = (glLoadTransposeMatrixdARBPROC)tlsGetFunction(1419);
     uintptr_t m = (uintptr_t)mAddress;
     UNUSED_PARAM(clazz)
     glLoadTransposeMatrixdARB(m);
 }
 
-JNIEXPORT void JNICALL Java_org_lwjgl_opengl_ARBTransposeMatrix_nglMultTransposeMatrixfARB__J(JNIEnv *__env, jclass clazz, jlong mAddress) {
-    glMultTransposeMatrixfARBPROC glMultTransposeMatrixfARB = (glMultTransposeMatrixfARBPROC)tlsGetFunction(1416);
+JNIEXPORT void JNICALL Java_org_lwjgl_opengl_ARBTransposeMatrix_nglMultTransposeMatrixfARB(JNIEnv *__env, jclass clazz, jlong mAddress) {
+    glMultTransposeMatrixfARBPROC glMultTransposeMatrixfARB = (glMultTransposeMatrixfARBPROC)tlsGetFunction(1420);
     uintptr_t m = (uintptr_t)mAddress;
     UNUSED_PARAM(clazz)
     glMultTransposeMatrixfARB(m);
 }
 
-JNIEXPORT void JNICALL Java_org_lwjgl_opengl_ARBTransposeMatrix_nglMultTransposeMatrixdARB__J(JNIEnv *__env, jclass clazz, jlong mAddress) {
-    glMultTransposeMatrixdARBPROC glMultTransposeMatrixdARB = (glMultTransposeMatrixdARBPROC)tlsGetFunction(1417);
+JNIEXPORT void JNICALL Java_org_lwjgl_opengl_ARBTransposeMatrix_nglMultTransposeMatrixdARB(JNIEnv *__env, jclass clazz, jlong mAddress) {
+    glMultTransposeMatrixdARBPROC glMultTransposeMatrixdARB = (glMultTransposeMatrixdARBPROC)tlsGetFunction(1421);
     uintptr_t m = (uintptr_t)mAddress;
     UNUSED_PARAM(clazz)
     glMultTransposeMatrixdARB(m);

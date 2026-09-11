@@ -14,8 +14,6 @@ import org.lwjgl.system.*;
 
 import static org.lwjgl.system.Checks.*;
 import static org.lwjgl.system.MemoryUtil.*;
-import static org.lwjgl.system.MemoryStack.*;
-
 import static org.lwjgl.vulkan.VK10.*;
 
 /**
@@ -51,7 +49,7 @@ public class VkPhysicalDeviceHostImageCopyProperties extends Struct<VkPhysicalDe
         IDENTICALMEMORYTYPEREQUIREMENTS;
 
     static {
-        Layout layout = __struct(
+        var layout = __struct(
             __member(4),
             __member(POINTER_SIZE),
             __member(4),
@@ -91,39 +89,31 @@ public class VkPhysicalDeviceHostImageCopyProperties extends Struct<VkPhysicalDe
      * <p>The created instance holds a strong reference to the container object.</p>
      */
     public VkPhysicalDeviceHostImageCopyProperties(ByteBuffer container) {
-        super(memAddress(container), __checkContainer(container, SIZEOF));
+        __checkContainer(container, SIZEOF);
+        super(memAddress(container), container);
     }
 
     @Override
     public int sizeof() { return SIZEOF; }
 
     /** @return the value of the {@code sType} field. */
-    @NativeType("VkStructureType")
-    public int sType() { return nsType(address()); }
+    public @NativeType("VkStructureType") int sType() { return nsType(address()); }
     /** @return the value of the {@code pNext} field. */
-    @NativeType("void *")
-    public long pNext() { return npNext(address()); }
+    public @NativeType("void *") long pNext() { return npNext(address()); }
     /** @return the value of the {@code copySrcLayoutCount} field. */
-    @NativeType("uint32_t")
-    public int copySrcLayoutCount() { return ncopySrcLayoutCount(address()); }
+    public @NativeType("uint32_t") int copySrcLayoutCount() { return ncopySrcLayoutCount(address()); }
     /** @return a {@link IntBuffer} view of the data pointed to by the {@code pCopySrcLayouts} field. */
-    @NativeType("VkImageLayout *")
-    public @Nullable IntBuffer pCopySrcLayouts() { return npCopySrcLayouts(address()); }
+    public @Nullable @NativeType("VkImageLayout *") IntBuffer pCopySrcLayouts() { return npCopySrcLayouts(address()); }
     /** @return the value of the {@code copyDstLayoutCount} field. */
-    @NativeType("uint32_t")
-    public int copyDstLayoutCount() { return ncopyDstLayoutCount(address()); }
+    public @NativeType("uint32_t") int copyDstLayoutCount() { return ncopyDstLayoutCount(address()); }
     /** @return a {@link IntBuffer} view of the data pointed to by the {@code pCopyDstLayouts} field. */
-    @NativeType("VkImageLayout *")
-    public @Nullable IntBuffer pCopyDstLayouts() { return npCopyDstLayouts(address()); }
+    public @Nullable @NativeType("VkImageLayout *") IntBuffer pCopyDstLayouts() { return npCopyDstLayouts(address()); }
     /** @return a {@link ByteBuffer} view of the {@code optimalTilingLayoutUUID} field. */
-    @NativeType("uint8_t[VK_UUID_SIZE]")
-    public ByteBuffer optimalTilingLayoutUUID() { return noptimalTilingLayoutUUID(address()); }
+    public @NativeType("uint8_t[VK_UUID_SIZE]") ByteBuffer optimalTilingLayoutUUID() { return noptimalTilingLayoutUUID(address()); }
     /** @return the value at the specified index of the {@code optimalTilingLayoutUUID} field. */
-    @NativeType("uint8_t")
-    public byte optimalTilingLayoutUUID(int index) { return noptimalTilingLayoutUUID(address(), index); }
+    public @NativeType("uint8_t") byte optimalTilingLayoutUUID(int index) { return noptimalTilingLayoutUUID(address(), index); }
     /** @return the value of the {@code identicalMemoryTypeRequirements} field. */
-    @NativeType("VkBool32")
-    public boolean identicalMemoryTypeRequirements() { return nidenticalMemoryTypeRequirements(address()) != 0; }
+    public @NativeType("VkBool32") boolean identicalMemoryTypeRequirements() { return nidenticalMemoryTypeRequirements(address()) != 0; }
 
     /** Sets the specified value to the {@code sType} field. */
     public VkPhysicalDeviceHostImageCopyProperties sType(@NativeType("VkStructureType") int value) { nsType(address(), value); return this; }
@@ -165,7 +155,6 @@ public class VkPhysicalDeviceHostImageCopyProperties extends Struct<VkPhysicalDe
         pCopyDstLayouts(pCopyDstLayouts);
         optimalTilingLayoutUUID(optimalTilingLayoutUUID);
         identicalMemoryTypeRequirements(identicalMemoryTypeRequirements);
-
         return this;
     }
 
@@ -195,7 +184,7 @@ public class VkPhysicalDeviceHostImageCopyProperties extends Struct<VkPhysicalDe
 
     /** Returns a new {@code VkPhysicalDeviceHostImageCopyProperties} instance allocated with {@link BufferUtils}. */
     public static VkPhysicalDeviceHostImageCopyProperties create() {
-        ByteBuffer container = BufferUtils.createByteBuffer(SIZEOF);
+        var container = BufferUtils.createByteBuffer(SIZEOF);
         return new VkPhysicalDeviceHostImageCopyProperties(memAddress(container), container);
     }
 
@@ -233,7 +222,7 @@ public class VkPhysicalDeviceHostImageCopyProperties extends Struct<VkPhysicalDe
      * @param capacity the buffer capacity
      */
     public static VkPhysicalDeviceHostImageCopyProperties.Buffer create(int capacity) {
-        ByteBuffer container = __create(capacity, SIZEOF);
+        var container = __create(capacity, SIZEOF);
         return new Buffer(memAddress(container), container, -1, 0, capacity, capacity);
     }
 
@@ -292,25 +281,23 @@ public class VkPhysicalDeviceHostImageCopyProperties extends Struct<VkPhysicalDe
 
     // -----------------------------------
 
-    /** Unsafe version of {@link #sType}. */
+    /** Unsafe version of {@link #sType() sType}. */
     public static int nsType(long struct) { return memGetInt(struct + VkPhysicalDeviceHostImageCopyProperties.STYPE); }
-    /** Unsafe version of {@link #pNext}. */
+    /** Unsafe version of {@link #pNext() pNext}. */
     public static long npNext(long struct) { return memGetAddress(struct + VkPhysicalDeviceHostImageCopyProperties.PNEXT); }
-    /** Unsafe version of {@link #copySrcLayoutCount}. */
+    /** Unsafe version of {@link #copySrcLayoutCount() copySrcLayoutCount}. */
     public static int ncopySrcLayoutCount(long struct) { return memGetInt(struct + VkPhysicalDeviceHostImageCopyProperties.COPYSRCLAYOUTCOUNT); }
     /** Unsafe version of {@link #pCopySrcLayouts() pCopySrcLayouts}. */
     public static @Nullable IntBuffer npCopySrcLayouts(long struct) { return memIntBufferSafe(memGetAddress(struct + VkPhysicalDeviceHostImageCopyProperties.PCOPYSRCLAYOUTS), ncopySrcLayoutCount(struct)); }
-    /** Unsafe version of {@link #copyDstLayoutCount}. */
+    /** Unsafe version of {@link #copyDstLayoutCount() copyDstLayoutCount}. */
     public static int ncopyDstLayoutCount(long struct) { return memGetInt(struct + VkPhysicalDeviceHostImageCopyProperties.COPYDSTLAYOUTCOUNT); }
     /** Unsafe version of {@link #pCopyDstLayouts() pCopyDstLayouts}. */
     public static @Nullable IntBuffer npCopyDstLayouts(long struct) { return memIntBufferSafe(memGetAddress(struct + VkPhysicalDeviceHostImageCopyProperties.PCOPYDSTLAYOUTS), ncopyDstLayoutCount(struct)); }
-    /** Unsafe version of {@link #optimalTilingLayoutUUID}. */
+    /** Unsafe version of {@link #optimalTilingLayoutUUID() optimalTilingLayoutUUID}. */
     public static ByteBuffer noptimalTilingLayoutUUID(long struct) { return memByteBuffer(struct + VkPhysicalDeviceHostImageCopyProperties.OPTIMALTILINGLAYOUTUUID, VK_UUID_SIZE); }
     /** Unsafe version of {@link #optimalTilingLayoutUUID(int) optimalTilingLayoutUUID}. */
-    public static byte noptimalTilingLayoutUUID(long struct, int index) {
-        return memGetByte(struct + VkPhysicalDeviceHostImageCopyProperties.OPTIMALTILINGLAYOUTUUID + check(index, VK_UUID_SIZE) * 1);
-    }
-    /** Unsafe version of {@link #identicalMemoryTypeRequirements}. */
+    public static byte noptimalTilingLayoutUUID(long struct, int index) { return memGetByte(struct + VkPhysicalDeviceHostImageCopyProperties.OPTIMALTILINGLAYOUTUUID + check(index, VK_UUID_SIZE) * 1); }
+    /** Unsafe version of {@link #identicalMemoryTypeRequirements() identicalMemoryTypeRequirements}. */
     public static int nidenticalMemoryTypeRequirements(long struct) { return memGetInt(struct + VkPhysicalDeviceHostImageCopyProperties.IDENTICALMEMORYTYPEREQUIREMENTS); }
 
     /** Unsafe version of {@link #sType(int) sType}. */
@@ -320,20 +307,30 @@ public class VkPhysicalDeviceHostImageCopyProperties extends Struct<VkPhysicalDe
     /** Sets the specified value to the {@code copySrcLayoutCount} field of the specified {@code struct}. */
     public static void ncopySrcLayoutCount(long struct, int value) { memPutInt(struct + VkPhysicalDeviceHostImageCopyProperties.COPYSRCLAYOUTCOUNT, value); }
     /** Unsafe version of {@link #pCopySrcLayouts(IntBuffer) pCopySrcLayouts}. */
-    public static void npCopySrcLayouts(long struct, @Nullable IntBuffer value) { memPutAddress(struct + VkPhysicalDeviceHostImageCopyProperties.PCOPYSRCLAYOUTS, memAddressSafe(value)); if (value != null) { ncopySrcLayoutCount(struct, value.remaining()); } }
+    public static void npCopySrcLayouts(long struct, @Nullable IntBuffer value) {
+        memPutAddress(struct + VkPhysicalDeviceHostImageCopyProperties.PCOPYSRCLAYOUTS, memAddressSafe(value));
+        if (value != null) {
+            ncopySrcLayoutCount(struct, value.remaining());
+        }
+    }
     /** Sets the specified value to the {@code copyDstLayoutCount} field of the specified {@code struct}. */
     public static void ncopyDstLayoutCount(long struct, int value) { memPutInt(struct + VkPhysicalDeviceHostImageCopyProperties.COPYDSTLAYOUTCOUNT, value); }
     /** Unsafe version of {@link #pCopyDstLayouts(IntBuffer) pCopyDstLayouts}. */
-    public static void npCopyDstLayouts(long struct, @Nullable IntBuffer value) { memPutAddress(struct + VkPhysicalDeviceHostImageCopyProperties.PCOPYDSTLAYOUTS, memAddressSafe(value)); if (value != null) { ncopyDstLayoutCount(struct, value.remaining()); } }
+    public static void npCopyDstLayouts(long struct, @Nullable IntBuffer value) {
+        memPutAddress(struct + VkPhysicalDeviceHostImageCopyProperties.PCOPYDSTLAYOUTS, memAddressSafe(value));
+        if (value != null) {
+            ncopyDstLayoutCount(struct, value.remaining());
+        }
+    }
     /** Unsafe version of {@link #optimalTilingLayoutUUID(ByteBuffer) optimalTilingLayoutUUID}. */
     public static void noptimalTilingLayoutUUID(long struct, ByteBuffer value) {
-        if (CHECKS) { checkGT(value, VK_UUID_SIZE); }
+        if (CHECKS) {
+            checkGT(value, VK_UUID_SIZE);
+        }
         memCopy(memAddress(value), struct + VkPhysicalDeviceHostImageCopyProperties.OPTIMALTILINGLAYOUTUUID, value.remaining() * 1);
     }
     /** Unsafe version of {@link #optimalTilingLayoutUUID(int, byte) optimalTilingLayoutUUID}. */
-    public static void noptimalTilingLayoutUUID(long struct, int index, byte value) {
-        memPutByte(struct + VkPhysicalDeviceHostImageCopyProperties.OPTIMALTILINGLAYOUTUUID + check(index, VK_UUID_SIZE) * 1, value);
-    }
+    public static void noptimalTilingLayoutUUID(long struct, int index, byte value) { memPutByte(struct + VkPhysicalDeviceHostImageCopyProperties.OPTIMALTILINGLAYOUTUUID + check(index, VK_UUID_SIZE) * 1, value); }
     /** Unsafe version of {@link #identicalMemoryTypeRequirements(boolean) identicalMemoryTypeRequirements}. */
     public static void nidenticalMemoryTypeRequirements(long struct, int value) { memPutInt(struct + VkPhysicalDeviceHostImageCopyProperties.IDENTICALMEMORYTYPEREQUIREMENTS, value); }
 
@@ -381,32 +378,23 @@ public class VkPhysicalDeviceHostImageCopyProperties extends Struct<VkPhysicalDe
         }
 
         /** @return the value of the {@code sType} field. */
-        @NativeType("VkStructureType")
-        public int sType() { return VkPhysicalDeviceHostImageCopyProperties.nsType(address()); }
+        public @NativeType("VkStructureType") int sType() { return VkPhysicalDeviceHostImageCopyProperties.nsType(address()); }
         /** @return the value of the {@code pNext} field. */
-        @NativeType("void *")
-        public long pNext() { return VkPhysicalDeviceHostImageCopyProperties.npNext(address()); }
+        public @NativeType("void *") long pNext() { return VkPhysicalDeviceHostImageCopyProperties.npNext(address()); }
         /** @return the value of the {@code copySrcLayoutCount} field. */
-        @NativeType("uint32_t")
-        public int copySrcLayoutCount() { return VkPhysicalDeviceHostImageCopyProperties.ncopySrcLayoutCount(address()); }
+        public @NativeType("uint32_t") int copySrcLayoutCount() { return VkPhysicalDeviceHostImageCopyProperties.ncopySrcLayoutCount(address()); }
         /** @return a {@link IntBuffer} view of the data pointed to by the {@code pCopySrcLayouts} field. */
-        @NativeType("VkImageLayout *")
-        public @Nullable IntBuffer pCopySrcLayouts() { return VkPhysicalDeviceHostImageCopyProperties.npCopySrcLayouts(address()); }
+        public @Nullable @NativeType("VkImageLayout *") IntBuffer pCopySrcLayouts() { return VkPhysicalDeviceHostImageCopyProperties.npCopySrcLayouts(address()); }
         /** @return the value of the {@code copyDstLayoutCount} field. */
-        @NativeType("uint32_t")
-        public int copyDstLayoutCount() { return VkPhysicalDeviceHostImageCopyProperties.ncopyDstLayoutCount(address()); }
+        public @NativeType("uint32_t") int copyDstLayoutCount() { return VkPhysicalDeviceHostImageCopyProperties.ncopyDstLayoutCount(address()); }
         /** @return a {@link IntBuffer} view of the data pointed to by the {@code pCopyDstLayouts} field. */
-        @NativeType("VkImageLayout *")
-        public @Nullable IntBuffer pCopyDstLayouts() { return VkPhysicalDeviceHostImageCopyProperties.npCopyDstLayouts(address()); }
+        public @Nullable @NativeType("VkImageLayout *") IntBuffer pCopyDstLayouts() { return VkPhysicalDeviceHostImageCopyProperties.npCopyDstLayouts(address()); }
         /** @return a {@link ByteBuffer} view of the {@code optimalTilingLayoutUUID} field. */
-        @NativeType("uint8_t[VK_UUID_SIZE]")
-        public ByteBuffer optimalTilingLayoutUUID() { return VkPhysicalDeviceHostImageCopyProperties.noptimalTilingLayoutUUID(address()); }
+        public @NativeType("uint8_t[VK_UUID_SIZE]") ByteBuffer optimalTilingLayoutUUID() { return VkPhysicalDeviceHostImageCopyProperties.noptimalTilingLayoutUUID(address()); }
         /** @return the value at the specified index of the {@code optimalTilingLayoutUUID} field. */
-        @NativeType("uint8_t")
-        public byte optimalTilingLayoutUUID(int index) { return VkPhysicalDeviceHostImageCopyProperties.noptimalTilingLayoutUUID(address(), index); }
+        public @NativeType("uint8_t") byte optimalTilingLayoutUUID(int index) { return VkPhysicalDeviceHostImageCopyProperties.noptimalTilingLayoutUUID(address(), index); }
         /** @return the value of the {@code identicalMemoryTypeRequirements} field. */
-        @NativeType("VkBool32")
-        public boolean identicalMemoryTypeRequirements() { return VkPhysicalDeviceHostImageCopyProperties.nidenticalMemoryTypeRequirements(address()) != 0; }
+        public @NativeType("VkBool32") boolean identicalMemoryTypeRequirements() { return VkPhysicalDeviceHostImageCopyProperties.nidenticalMemoryTypeRequirements(address()) != 0; }
 
         /** Sets the specified value to the {@code sType} field. */
         public VkPhysicalDeviceHostImageCopyProperties.Buffer sType(@NativeType("VkStructureType") int value) { VkPhysicalDeviceHostImageCopyProperties.nsType(address(), value); return this; }

@@ -13,7 +13,6 @@ import org.lwjgl.*;
 import org.lwjgl.system.*;
 
 import static org.lwjgl.system.MemoryUtil.*;
-import static org.lwjgl.system.MemoryStack.*;
 
 /**
  * <pre>{@code
@@ -40,7 +39,7 @@ public class hb_vector_extents_t extends Struct<hb_vector_extents_t> implements 
         HEIGHT;
 
     static {
-        Layout layout = __struct(
+        var layout = __struct(
             __member(4),
             __member(4),
             __member(4),
@@ -72,7 +71,8 @@ public class hb_vector_extents_t extends Struct<hb_vector_extents_t> implements 
      * <p>The created instance holds a strong reference to the container object.</p>
      */
     public hb_vector_extents_t(ByteBuffer container) {
-        super(memAddress(container), __checkContainer(container, SIZEOF));
+        __checkContainer(container, SIZEOF);
+        super(memAddress(container), container);
     }
 
     @Override
@@ -107,7 +107,6 @@ public class hb_vector_extents_t extends Struct<hb_vector_extents_t> implements 
         y(y);
         width(width);
         height(height);
-
         return this;
     }
 
@@ -137,7 +136,7 @@ public class hb_vector_extents_t extends Struct<hb_vector_extents_t> implements 
 
     /** Returns a new {@code hb_vector_extents_t} instance allocated with {@link BufferUtils}. */
     public static hb_vector_extents_t create() {
-        ByteBuffer container = BufferUtils.createByteBuffer(SIZEOF);
+        var container = BufferUtils.createByteBuffer(SIZEOF);
         return new hb_vector_extents_t(memAddress(container), container);
     }
 
@@ -175,7 +174,7 @@ public class hb_vector_extents_t extends Struct<hb_vector_extents_t> implements 
      * @param capacity the buffer capacity
      */
     public static hb_vector_extents_t.Buffer create(int capacity) {
-        ByteBuffer container = __create(capacity, SIZEOF);
+        var container = __create(capacity, SIZEOF);
         return new Buffer(memAddress(container), container, -1, 0, capacity, capacity);
     }
 
@@ -234,13 +233,13 @@ public class hb_vector_extents_t extends Struct<hb_vector_extents_t> implements 
 
     // -----------------------------------
 
-    /** Unsafe version of {@link #x}. */
+    /** Unsafe version of {@link #x() x}. */
     public static float nx(long struct) { return memGetFloat(struct + hb_vector_extents_t.X); }
-    /** Unsafe version of {@link #y}. */
+    /** Unsafe version of {@link #y() y}. */
     public static float ny(long struct) { return memGetFloat(struct + hb_vector_extents_t.Y); }
-    /** Unsafe version of {@link #width}. */
+    /** Unsafe version of {@link #width() width}. */
     public static float nwidth(long struct) { return memGetFloat(struct + hb_vector_extents_t.WIDTH); }
-    /** Unsafe version of {@link #height}. */
+    /** Unsafe version of {@link #height() height}. */
     public static float nheight(long struct) { return memGetFloat(struct + hb_vector_extents_t.HEIGHT); }
 
     /** Unsafe version of {@link #x(float) x}. */

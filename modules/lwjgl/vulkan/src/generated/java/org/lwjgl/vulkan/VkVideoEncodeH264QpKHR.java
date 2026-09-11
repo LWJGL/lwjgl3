@@ -13,7 +13,6 @@ import org.lwjgl.*;
 import org.lwjgl.system.*;
 
 import static org.lwjgl.system.MemoryUtil.*;
-import static org.lwjgl.system.MemoryStack.*;
 
 /**
  * <pre>{@code
@@ -38,7 +37,7 @@ public class VkVideoEncodeH264QpKHR extends Struct<VkVideoEncodeH264QpKHR> imple
         QPB;
 
     static {
-        Layout layout = __struct(
+        var layout = __struct(
             __member(4),
             __member(4),
             __member(4)
@@ -68,21 +67,19 @@ public class VkVideoEncodeH264QpKHR extends Struct<VkVideoEncodeH264QpKHR> imple
      * <p>The created instance holds a strong reference to the container object.</p>
      */
     public VkVideoEncodeH264QpKHR(ByteBuffer container) {
-        super(memAddress(container), __checkContainer(container, SIZEOF));
+        __checkContainer(container, SIZEOF);
+        super(memAddress(container), container);
     }
 
     @Override
     public int sizeof() { return SIZEOF; }
 
     /** @return the value of the {@code qpI} field. */
-    @NativeType("int32_t")
-    public int qpI() { return nqpI(address()); }
+    public @NativeType("int32_t") int qpI() { return nqpI(address()); }
     /** @return the value of the {@code qpP} field. */
-    @NativeType("int32_t")
-    public int qpP() { return nqpP(address()); }
+    public @NativeType("int32_t") int qpP() { return nqpP(address()); }
     /** @return the value of the {@code qpB} field. */
-    @NativeType("int32_t")
-    public int qpB() { return nqpB(address()); }
+    public @NativeType("int32_t") int qpB() { return nqpB(address()); }
 
     /** Sets the specified value to the {@code qpI} field. */
     public VkVideoEncodeH264QpKHR qpI(@NativeType("int32_t") int value) { nqpI(address(), value); return this; }
@@ -100,7 +97,6 @@ public class VkVideoEncodeH264QpKHR extends Struct<VkVideoEncodeH264QpKHR> imple
         qpI(qpI);
         qpP(qpP);
         qpB(qpB);
-
         return this;
     }
 
@@ -130,7 +126,7 @@ public class VkVideoEncodeH264QpKHR extends Struct<VkVideoEncodeH264QpKHR> imple
 
     /** Returns a new {@code VkVideoEncodeH264QpKHR} instance allocated with {@link BufferUtils}. */
     public static VkVideoEncodeH264QpKHR create() {
-        ByteBuffer container = BufferUtils.createByteBuffer(SIZEOF);
+        var container = BufferUtils.createByteBuffer(SIZEOF);
         return new VkVideoEncodeH264QpKHR(memAddress(container), container);
     }
 
@@ -168,7 +164,7 @@ public class VkVideoEncodeH264QpKHR extends Struct<VkVideoEncodeH264QpKHR> imple
      * @param capacity the buffer capacity
      */
     public static VkVideoEncodeH264QpKHR.Buffer create(int capacity) {
-        ByteBuffer container = __create(capacity, SIZEOF);
+        var container = __create(capacity, SIZEOF);
         return new Buffer(memAddress(container), container, -1, 0, capacity, capacity);
     }
 
@@ -227,11 +223,11 @@ public class VkVideoEncodeH264QpKHR extends Struct<VkVideoEncodeH264QpKHR> imple
 
     // -----------------------------------
 
-    /** Unsafe version of {@link #qpI}. */
+    /** Unsafe version of {@link #qpI() qpI}. */
     public static int nqpI(long struct) { return memGetInt(struct + VkVideoEncodeH264QpKHR.QPI); }
-    /** Unsafe version of {@link #qpP}. */
+    /** Unsafe version of {@link #qpP() qpP}. */
     public static int nqpP(long struct) { return memGetInt(struct + VkVideoEncodeH264QpKHR.QPP); }
-    /** Unsafe version of {@link #qpB}. */
+    /** Unsafe version of {@link #qpB() qpB}. */
     public static int nqpB(long struct) { return memGetInt(struct + VkVideoEncodeH264QpKHR.QPB); }
 
     /** Unsafe version of {@link #qpI(int) qpI}. */
@@ -285,14 +281,11 @@ public class VkVideoEncodeH264QpKHR extends Struct<VkVideoEncodeH264QpKHR> imple
         }
 
         /** @return the value of the {@code qpI} field. */
-        @NativeType("int32_t")
-        public int qpI() { return VkVideoEncodeH264QpKHR.nqpI(address()); }
+        public @NativeType("int32_t") int qpI() { return VkVideoEncodeH264QpKHR.nqpI(address()); }
         /** @return the value of the {@code qpP} field. */
-        @NativeType("int32_t")
-        public int qpP() { return VkVideoEncodeH264QpKHR.nqpP(address()); }
+        public @NativeType("int32_t") int qpP() { return VkVideoEncodeH264QpKHR.nqpP(address()); }
         /** @return the value of the {@code qpB} field. */
-        @NativeType("int32_t")
-        public int qpB() { return VkVideoEncodeH264QpKHR.nqpB(address()); }
+        public @NativeType("int32_t") int qpB() { return VkVideoEncodeH264QpKHR.nqpB(address()); }
 
         /** Sets the specified value to the {@code qpI} field. */
         public VkVideoEncodeH264QpKHR.Buffer qpI(@NativeType("int32_t") int value) { VkVideoEncodeH264QpKHR.nqpI(address(), value); return this; }

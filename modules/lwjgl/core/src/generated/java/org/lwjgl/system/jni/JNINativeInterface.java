@@ -7,16 +7,14 @@ package org.lwjgl.system.jni;
 
 import org.jspecify.annotations.*;
 
+import java.lang.reflect.*;
 import java.nio.*;
 
 import org.lwjgl.*;
-
 import org.lwjgl.system.*;
 
 import static org.lwjgl.system.Checks.*;
 import static org.lwjgl.system.MemoryUtil.*;
-
-import java.lang.reflect.*;
 
 public class JNINativeInterface {
 
@@ -65,20 +63,17 @@ public class JNINativeInterface {
     // --- [ GetVersion ] ---
 
     /** {@code jint GetVersion(void)} */
-    @NativeType("jint")
-    public static native int GetVersion();
+    public static native @NativeType("jint") int GetVersion();
 
     // --- [ FromReflectedMethod ] ---
 
     /** {@code jmethodID FromReflectedMethod(jobject method)} */
-    @NativeType("jmethodID")
-    public static native long FromReflectedMethod(@NativeType("jobject") Method method);
+    public static native @NativeType("jmethodID") long FromReflectedMethod(@NativeType("jobject") Method method);
 
     // --- [ FromReflectedField ] ---
 
     /** {@code jfieldID FromReflectedField(jobject field)} */
-    @NativeType("jfieldID")
-    public static native long FromReflectedField(@NativeType("jobject") Field field);
+    public static native @NativeType("jfieldID") long FromReflectedField(@NativeType("jobject") Field field);
 
     // --- [ ToReflectedMethod ] ---
 
@@ -86,8 +81,7 @@ public class JNINativeInterface {
     public static native @Nullable Method nToReflectedMethod(Class<?> cls, long methodID, boolean isStatic);
 
     /** {@code jobject ToReflectedMethod(jclass cls, jmethodID methodID, jboolean isStatic)} */
-    @NativeType("jobject")
-    public static @Nullable Method ToReflectedMethod(@NativeType("jclass") Class<?> cls, @NativeType("jmethodID") long methodID, @NativeType("jboolean") boolean isStatic) {
+    public static @Nullable @NativeType("jobject") Method ToReflectedMethod(@NativeType("jclass") Class<?> cls, @NativeType("jmethodID") long methodID, @NativeType("jboolean") boolean isStatic) {
         if (CHECKS) {
             check(methodID);
         }
@@ -100,8 +94,7 @@ public class JNINativeInterface {
     public static native @Nullable Field nToReflectedField(Class<?> cls, long fieldID, boolean isStatic);
 
     /** {@code jobject ToReflectedField(jclass cls, jfieldID fieldID, jboolean isStatic)} */
-    @NativeType("jobject")
-    public static @Nullable Field ToReflectedField(@NativeType("jclass") Class<?> cls, @NativeType("jfieldID") long fieldID, @NativeType("jboolean") boolean isStatic) {
+    public static @Nullable @NativeType("jobject") Field ToReflectedField(@NativeType("jclass") Class<?> cls, @NativeType("jfieldID") long fieldID, @NativeType("jboolean") boolean isStatic) {
         if (CHECKS) {
             check(fieldID);
         }
@@ -111,8 +104,7 @@ public class JNINativeInterface {
     // --- [ NewGlobalRef ] ---
 
     /** {@code void * NewGlobalRef(jobject obj)} */
-    @NativeType("void *")
-    public static native long NewGlobalRef(@NativeType("jobject") Object obj);
+    public static native @NativeType("void *") long NewGlobalRef(@NativeType("jobject") Object obj);
 
     // --- [ DeleteGlobalRef ] ---
 
@@ -133,12 +125,11 @@ public class JNINativeInterface {
     public static native long nGetBooleanArrayElements(byte[] array, long isCopy);
 
     /** {@code jboolean * GetBooleanArrayElements(jbooleanArray array, jboolean * isCopy)} */
-    @NativeType("jboolean *")
-    public static @Nullable ByteBuffer GetBooleanArrayElements(@NativeType("jbooleanArray") byte[] array, @NativeType("jboolean *") @Nullable ByteBuffer isCopy) {
+    public static @Nullable @NativeType("jboolean *") ByteBuffer GetBooleanArrayElements(@NativeType("jbooleanArray") byte[] array, @Nullable @NativeType("jboolean *") ByteBuffer isCopy) {
         if (CHECKS) {
             checkSafe(isCopy, 1);
         }
-        long __result = nGetBooleanArrayElements(array, memAddressSafe(isCopy));
+        var __result = nGetBooleanArrayElements(array, memAddressSafe(isCopy));
         return memByteBufferSafe(__result, array.length);
     }
 
@@ -158,12 +149,11 @@ public class JNINativeInterface {
     public static native long nGetByteArrayElements(byte[] array, long isCopy);
 
     /** {@code jbyte * GetByteArrayElements(jbyteArray array, jboolean * isCopy)} */
-    @NativeType("jbyte *")
-    public static @Nullable ByteBuffer GetByteArrayElements(@NativeType("jbyteArray") byte[] array, @NativeType("jboolean *") @Nullable ByteBuffer isCopy) {
+    public static @Nullable @NativeType("jbyte *") ByteBuffer GetByteArrayElements(@NativeType("jbyteArray") byte[] array, @Nullable @NativeType("jboolean *") ByteBuffer isCopy) {
         if (CHECKS) {
             checkSafe(isCopy, 1);
         }
-        long __result = nGetByteArrayElements(array, memAddressSafe(isCopy));
+        var __result = nGetByteArrayElements(array, memAddressSafe(isCopy));
         return memByteBufferSafe(__result, array.length);
     }
 
@@ -183,12 +173,11 @@ public class JNINativeInterface {
     public static native long nGetCharArrayElements(char[] array, long isCopy);
 
     /** {@code jchar * GetCharArrayElements(jcharArray array, jboolean * isCopy)} */
-    @NativeType("jchar *")
-    public static @Nullable ShortBuffer GetCharArrayElements(@NativeType("jcharArray") char[] array, @NativeType("jboolean *") @Nullable ByteBuffer isCopy) {
+    public static @Nullable @NativeType("jchar *") ShortBuffer GetCharArrayElements(@NativeType("jcharArray") char[] array, @Nullable @NativeType("jboolean *") ByteBuffer isCopy) {
         if (CHECKS) {
             checkSafe(isCopy, 1);
         }
-        long __result = nGetCharArrayElements(array, memAddressSafe(isCopy));
+        var __result = nGetCharArrayElements(array, memAddressSafe(isCopy));
         return memShortBufferSafe(__result, array.length);
     }
 
@@ -208,12 +197,11 @@ public class JNINativeInterface {
     public static native long nGetShortArrayElements(short[] array, long isCopy);
 
     /** {@code jshort * GetShortArrayElements(jshortArray array, jboolean * isCopy)} */
-    @NativeType("jshort *")
-    public static @Nullable ShortBuffer GetShortArrayElements(@NativeType("jshortArray") short[] array, @NativeType("jboolean *") @Nullable ByteBuffer isCopy) {
+    public static @Nullable @NativeType("jshort *") ShortBuffer GetShortArrayElements(@NativeType("jshortArray") short[] array, @Nullable @NativeType("jboolean *") ByteBuffer isCopy) {
         if (CHECKS) {
             checkSafe(isCopy, 1);
         }
-        long __result = nGetShortArrayElements(array, memAddressSafe(isCopy));
+        var __result = nGetShortArrayElements(array, memAddressSafe(isCopy));
         return memShortBufferSafe(__result, array.length);
     }
 
@@ -233,12 +221,11 @@ public class JNINativeInterface {
     public static native long nGetIntArrayElements(int[] array, long isCopy);
 
     /** {@code jint * GetIntArrayElements(jintArray array, jboolean * isCopy)} */
-    @NativeType("jint *")
-    public static @Nullable IntBuffer GetIntArrayElements(@NativeType("jintArray") int[] array, @NativeType("jboolean *") @Nullable ByteBuffer isCopy) {
+    public static @Nullable @NativeType("jint *") IntBuffer GetIntArrayElements(@NativeType("jintArray") int[] array, @Nullable @NativeType("jboolean *") ByteBuffer isCopy) {
         if (CHECKS) {
             checkSafe(isCopy, 1);
         }
-        long __result = nGetIntArrayElements(array, memAddressSafe(isCopy));
+        var __result = nGetIntArrayElements(array, memAddressSafe(isCopy));
         return memIntBufferSafe(__result, array.length);
     }
 
@@ -258,12 +245,11 @@ public class JNINativeInterface {
     public static native long nGetLongArrayElements(long[] array, long isCopy);
 
     /** {@code jlong * GetLongArrayElements(jlongArray array, jboolean * isCopy)} */
-    @NativeType("jlong *")
-    public static @Nullable LongBuffer GetLongArrayElements(@NativeType("jlongArray") long[] array, @NativeType("jboolean *") @Nullable ByteBuffer isCopy) {
+    public static @Nullable @NativeType("jlong *") LongBuffer GetLongArrayElements(@NativeType("jlongArray") long[] array, @Nullable @NativeType("jboolean *") ByteBuffer isCopy) {
         if (CHECKS) {
             checkSafe(isCopy, 1);
         }
-        long __result = nGetLongArrayElements(array, memAddressSafe(isCopy));
+        var __result = nGetLongArrayElements(array, memAddressSafe(isCopy));
         return memLongBufferSafe(__result, array.length);
     }
 
@@ -283,12 +269,11 @@ public class JNINativeInterface {
     public static native long nGetFloatArrayElements(float[] array, long isCopy);
 
     /** {@code jfloat * GetFloatArrayElements(jfloatArray array, jboolean * isCopy)} */
-    @NativeType("jfloat *")
-    public static @Nullable FloatBuffer GetFloatArrayElements(@NativeType("jfloatArray") float[] array, @NativeType("jboolean *") @Nullable ByteBuffer isCopy) {
+    public static @Nullable @NativeType("jfloat *") FloatBuffer GetFloatArrayElements(@NativeType("jfloatArray") float[] array, @Nullable @NativeType("jboolean *") ByteBuffer isCopy) {
         if (CHECKS) {
             checkSafe(isCopy, 1);
         }
-        long __result = nGetFloatArrayElements(array, memAddressSafe(isCopy));
+        var __result = nGetFloatArrayElements(array, memAddressSafe(isCopy));
         return memFloatBufferSafe(__result, array.length);
     }
 
@@ -308,12 +293,11 @@ public class JNINativeInterface {
     public static native long nGetDoubleArrayElements(double[] array, long isCopy);
 
     /** {@code jdouble * GetDoubleArrayElements(jdoubleArray array, jboolean * isCopy)} */
-    @NativeType("jdouble *")
-    public static @Nullable DoubleBuffer GetDoubleArrayElements(@NativeType("jdoubleArray") double[] array, @NativeType("jboolean *") @Nullable ByteBuffer isCopy) {
+    public static @Nullable @NativeType("jdouble *") DoubleBuffer GetDoubleArrayElements(@NativeType("jdoubleArray") double[] array, @Nullable @NativeType("jboolean *") ByteBuffer isCopy) {
         if (CHECKS) {
             checkSafe(isCopy, 1);
         }
-        long __result = nGetDoubleArrayElements(array, memAddressSafe(isCopy));
+        var __result = nGetDoubleArrayElements(array, memAddressSafe(isCopy));
         return memDoubleBufferSafe(__result, array.length);
     }
 
@@ -493,8 +477,7 @@ public class JNINativeInterface {
     public static native int nRegisterNatives(Class<?> targetClass, long methods, int nMethods);
 
     /** {@code jint RegisterNatives(jclass targetClass, JNINativeMethod const * methods, jint nMethods)} */
-    @NativeType("jint")
-    public static int RegisterNatives(@NativeType("jclass") Class<?> targetClass, @NativeType("JNINativeMethod const *") JNINativeMethod.Buffer methods) {
+    public static @NativeType("jint") int RegisterNatives(@NativeType("jclass") Class<?> targetClass, @NativeType("JNINativeMethod const *") JNINativeMethod.Buffer methods) {
         if (CHECKS) {
             Struct.validate(methods.address(), methods.remaining(), JNINativeMethod.SIZEOF, JNINativeMethod::validate);
         }
@@ -504,8 +487,7 @@ public class JNINativeInterface {
     // --- [ UnregisterNatives ] ---
 
     /** {@code jint UnregisterNatives(jclass targetClass)} */
-    @NativeType("jint")
-    public static native int UnregisterNatives(@NativeType("jclass") Class<?> targetClass);
+    public static native @NativeType("jint") int UnregisterNatives(@NativeType("jclass") Class<?> targetClass);
 
     // --- [ GetJavaVM ] ---
 
@@ -513,8 +495,7 @@ public class JNINativeInterface {
     public static native int nGetJavaVM(long vm);
 
     /** {@code jint GetJavaVM(JavaVM ** vm)} */
-    @NativeType("jint")
-    public static int GetJavaVM(@NativeType("JavaVM **") PointerBuffer vm) {
+    public static @NativeType("jint") int GetJavaVM(@NativeType("JavaVM **") PointerBuffer vm) {
         if (CHECKS) {
             check(vm, 1);
         }
@@ -547,8 +528,7 @@ public class JNINativeInterface {
     // --- [ NewWeakGlobalRef ] ---
 
     /** {@code void * NewWeakGlobalRef(jobject obj)} */
-    @NativeType("void *")
-    public static native long NewWeakGlobalRef(@NativeType("jobject") Object obj);
+    public static native @NativeType("void *") long NewWeakGlobalRef(@NativeType("jobject") Object obj);
 
     // --- [ DeleteWeakGlobalRef ] ---
 
@@ -569,8 +549,7 @@ public class JNINativeInterface {
     public static native @Nullable ByteBuffer nNewDirectByteBuffer(long address, long capacity);
 
     /** {@code jobject NewDirectByteBuffer(void * address, jlong capacity)} */
-    @NativeType("jobject")
-    public static @Nullable ByteBuffer NewDirectByteBuffer(@NativeType("void *") long address, @NativeType("jlong") long capacity) {
+    public static @Nullable @NativeType("jobject") ByteBuffer NewDirectByteBuffer(@NativeType("void *") long address, @NativeType("jlong") long capacity) {
         if (CHECKS) {
             check(address);
         }
@@ -580,14 +559,12 @@ public class JNINativeInterface {
     // --- [ GetDirectBufferAddress ] ---
 
     /** {@code void * GetDirectBufferAddress(jobject buf)} */
-    @NativeType("void *")
-    public static native long GetDirectBufferAddress(@NativeType("jobject") Buffer buf);
+    public static native @NativeType("void *") long GetDirectBufferAddress(@NativeType("jobject") Buffer buf);
 
     // --- [ GetObjectRefType ] ---
 
     /** {@code jobjectRefType GetObjectRefType(jobject obj)} */
-    @NativeType("jobjectRefType")
-    public static native int GetObjectRefType(@NativeType("jobject") Object obj);
+    public static native @NativeType("jobjectRefType") int GetObjectRefType(@NativeType("jobject") Object obj);
 
     // --- [ noop ] ---
 

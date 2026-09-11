@@ -11,9 +11,11 @@ import java.nio.*;
 
 import org.lwjgl.*;
 import org.lwjgl.system.*;
+import org.lwjgl.system.Struct;
+import org.lwjgl.system.ffm.*;
 
 import static org.lwjgl.system.MemoryUtil.*;
-import static org.lwjgl.system.MemoryStack.*;
+import static org.lwjgl.system.ffm.FFM.*;
 
 /**
  * <pre>{@code
@@ -41,7 +43,7 @@ public class NkColor extends Struct<NkColor> implements NativeResource {
         A;
 
     static {
-        Layout layout = __struct(
+        var layout = __struct(
             __member(1),
             __member(1),
             __member(1),
@@ -56,6 +58,17 @@ public class NkColor extends Struct<NkColor> implements NativeResource {
         B = layout.offsetof(2);
         A = layout.offsetof(3);
     }
+
+    /** Native layout model for by-value calls. */
+    public interface FFM {}
+
+    /** The FFM binder for this struct. */
+    public static final StructBinder<FFM> $ = ffmStruct(FFM.class, Nuklear.LazyInit.BINDER_CONFIG)
+        .m("r", uint8_t)
+        .m("g", uint8_t)
+        .m("b", uint8_t)
+        .m("a", uint8_t)
+        .build();
 
     protected NkColor(long address, @Nullable ByteBuffer container) {
         super(address, container);
@@ -73,24 +86,21 @@ public class NkColor extends Struct<NkColor> implements NativeResource {
      * <p>The created instance holds a strong reference to the container object.</p>
      */
     public NkColor(ByteBuffer container) {
-        super(memAddress(container), __checkContainer(container, SIZEOF));
+        __checkContainer(container, SIZEOF);
+        super(memAddress(container), container);
     }
 
     @Override
     public int sizeof() { return SIZEOF; }
 
     /** @return the value of the {@code r} field. */
-    @NativeType("nk_byte")
-    public byte r() { return nr(address()); }
+    public @NativeType("nk_byte") byte r() { return nr(address()); }
     /** @return the value of the {@code g} field. */
-    @NativeType("nk_byte")
-    public byte g() { return ng(address()); }
+    public @NativeType("nk_byte") byte g() { return ng(address()); }
     /** @return the value of the {@code b} field. */
-    @NativeType("nk_byte")
-    public byte b() { return nb(address()); }
+    public @NativeType("nk_byte") byte b() { return nb(address()); }
     /** @return the value of the {@code a} field. */
-    @NativeType("nk_byte")
-    public byte a() { return na(address()); }
+    public @NativeType("nk_byte") byte a() { return na(address()); }
 
     /** Sets the specified value to the {@code r} field. */
     public NkColor r(@NativeType("nk_byte") byte value) { nr(address(), value); return this; }
@@ -112,7 +122,6 @@ public class NkColor extends Struct<NkColor> implements NativeResource {
         g(g);
         b(b);
         a(a);
-
         return this;
     }
 
@@ -142,7 +151,7 @@ public class NkColor extends Struct<NkColor> implements NativeResource {
 
     /** Returns a new {@code NkColor} instance allocated with {@link BufferUtils}. */
     public static NkColor create() {
-        ByteBuffer container = BufferUtils.createByteBuffer(SIZEOF);
+        var container = BufferUtils.createByteBuffer(SIZEOF);
         return new NkColor(memAddress(container), container);
     }
 
@@ -180,7 +189,7 @@ public class NkColor extends Struct<NkColor> implements NativeResource {
      * @param capacity the buffer capacity
      */
     public static NkColor.Buffer create(int capacity) {
-        ByteBuffer container = __create(capacity, SIZEOF);
+        var container = __create(capacity, SIZEOF);
         return new Buffer(memAddress(container), container, -1, 0, capacity, capacity);
     }
 
@@ -239,13 +248,13 @@ public class NkColor extends Struct<NkColor> implements NativeResource {
 
     // -----------------------------------
 
-    /** Unsafe version of {@link #r}. */
+    /** Unsafe version of {@link #r() r}. */
     public static byte nr(long struct) { return memGetByte(struct + NkColor.R); }
-    /** Unsafe version of {@link #g}. */
+    /** Unsafe version of {@link #g() g}. */
     public static byte ng(long struct) { return memGetByte(struct + NkColor.G); }
-    /** Unsafe version of {@link #b}. */
+    /** Unsafe version of {@link #b() b}. */
     public static byte nb(long struct) { return memGetByte(struct + NkColor.B); }
-    /** Unsafe version of {@link #a}. */
+    /** Unsafe version of {@link #a() a}. */
     public static byte na(long struct) { return memGetByte(struct + NkColor.A); }
 
     /** Unsafe version of {@link #r(byte) r}. */
@@ -301,17 +310,13 @@ public class NkColor extends Struct<NkColor> implements NativeResource {
         }
 
         /** @return the value of the {@code r} field. */
-        @NativeType("nk_byte")
-        public byte r() { return NkColor.nr(address()); }
+        public @NativeType("nk_byte") byte r() { return NkColor.nr(address()); }
         /** @return the value of the {@code g} field. */
-        @NativeType("nk_byte")
-        public byte g() { return NkColor.ng(address()); }
+        public @NativeType("nk_byte") byte g() { return NkColor.ng(address()); }
         /** @return the value of the {@code b} field. */
-        @NativeType("nk_byte")
-        public byte b() { return NkColor.nb(address()); }
+        public @NativeType("nk_byte") byte b() { return NkColor.nb(address()); }
         /** @return the value of the {@code a} field. */
-        @NativeType("nk_byte")
-        public byte a() { return NkColor.na(address()); }
+        public @NativeType("nk_byte") byte a() { return NkColor.na(address()); }
 
         /** Sets the specified value to the {@code r} field. */
         public NkColor.Buffer r(@NativeType("nk_byte") byte value) { NkColor.nr(address(), value); return this; }

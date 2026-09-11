@@ -7,17 +7,28 @@ package org.lwjgl.vulkan;
 
 import org.jspecify.annotations.*;
 
+import java.lang.foreign.*;
 import java.nio.*;
 
 import org.lwjgl.*;
-
 import org.lwjgl.system.*;
+import org.lwjgl.system.ffm.*;
 
 import static org.lwjgl.system.Checks.*;
-import static org.lwjgl.system.JNI.*;
 import static org.lwjgl.system.MemoryUtil.*;
+import static org.lwjgl.system.ffm.FFM.*;
 
 public class KHRVideoEncodeQueue {
+
+    public static final Binding $ = ffmGenerate(Binding.class, VK.LIBRARY_CONFIG);
+
+    @FFMFunctionAddress
+    @FFMPrefix("vk")
+    public interface Binding {
+        int GetPhysicalDeviceVideoEncodeQualityLevelPropertiesKHR(MemorySegment __functionAddress, @FFMPointer long physicalDevice, @FFMPointer long pQualityLevelInfo, @FFMPointer long pQualityLevelProperties);
+        int GetEncodedVideoSessionParametersKHR(MemorySegment __functionAddress, @FFMPointer long device, @FFMPointer long pVideoSessionParametersInfo, @FFMNullable @FFMPointer long pFeedbackInfo, @FFMPointer long pDataSize, @FFMNullable @FFMPointer long pData);
+        void CmdEncodeVideoKHR(MemorySegment __functionAddress, @FFMPointer long commandBuffer, @FFMPointer long pEncodeInfo);
+    }
 
     public static final int VK_KHR_VIDEO_ENCODE_QUEUE_SPEC_VERSION = 12;
 
@@ -121,17 +132,15 @@ public class KHRVideoEncodeQueue {
 
     /** {@code VkResult vkGetPhysicalDeviceVideoEncodeQualityLevelPropertiesKHR(VkPhysicalDevice physicalDevice, VkPhysicalDeviceVideoEncodeQualityLevelInfoKHR const * pQualityLevelInfo, VkVideoEncodeQualityLevelPropertiesKHR * pQualityLevelProperties)} */
     public static int nvkGetPhysicalDeviceVideoEncodeQualityLevelPropertiesKHR(VkPhysicalDevice physicalDevice, long pQualityLevelInfo, long pQualityLevelProperties) {
-        long __functionAddress = physicalDevice.getCapabilities().vkGetPhysicalDeviceVideoEncodeQualityLevelPropertiesKHR;
+        var __functionAddress = physicalDevice.capabilities().vkGetPhysicalDeviceVideoEncodeQualityLevelPropertiesKHR;
         if (CHECKS) {
-            check(__functionAddress);
             VkPhysicalDeviceVideoEncodeQualityLevelInfoKHR.validate(pQualityLevelInfo);
         }
-        return callPPPI(physicalDevice.address(), pQualityLevelInfo, pQualityLevelProperties, __functionAddress);
+        return $.GetPhysicalDeviceVideoEncodeQualityLevelPropertiesKHR(__functionAddress, physicalDevice.address(), pQualityLevelInfo, pQualityLevelProperties);
     }
 
     /** {@code VkResult vkGetPhysicalDeviceVideoEncodeQualityLevelPropertiesKHR(VkPhysicalDevice physicalDevice, VkPhysicalDeviceVideoEncodeQualityLevelInfoKHR const * pQualityLevelInfo, VkVideoEncodeQualityLevelPropertiesKHR * pQualityLevelProperties)} */
-    @NativeType("VkResult")
-    public static int vkGetPhysicalDeviceVideoEncodeQualityLevelPropertiesKHR(VkPhysicalDevice physicalDevice, @NativeType("VkPhysicalDeviceVideoEncodeQualityLevelInfoKHR const *") VkPhysicalDeviceVideoEncodeQualityLevelInfoKHR pQualityLevelInfo, @NativeType("VkVideoEncodeQualityLevelPropertiesKHR *") VkVideoEncodeQualityLevelPropertiesKHR pQualityLevelProperties) {
+    public static @NativeType("VkResult") int vkGetPhysicalDeviceVideoEncodeQualityLevelPropertiesKHR(VkPhysicalDevice physicalDevice, @NativeType("VkPhysicalDeviceVideoEncodeQualityLevelInfoKHR const *") VkPhysicalDeviceVideoEncodeQualityLevelInfoKHR pQualityLevelInfo, @NativeType("VkVideoEncodeQualityLevelPropertiesKHR *") VkVideoEncodeQualityLevelPropertiesKHR pQualityLevelProperties) {
         return nvkGetPhysicalDeviceVideoEncodeQualityLevelPropertiesKHR(physicalDevice, pQualityLevelInfo.address(), pQualityLevelProperties.address());
     }
 
@@ -139,16 +148,12 @@ public class KHRVideoEncodeQueue {
 
     /** {@code VkResult vkGetEncodedVideoSessionParametersKHR(VkDevice device, VkVideoEncodeSessionParametersGetInfoKHR const * pVideoSessionParametersInfo, VkVideoEncodeSessionParametersFeedbackInfoKHR * pFeedbackInfo, size_t * pDataSize, void * pData)} */
     public static int nvkGetEncodedVideoSessionParametersKHR(VkDevice device, long pVideoSessionParametersInfo, long pFeedbackInfo, long pDataSize, long pData) {
-        long __functionAddress = device.getCapabilities().vkGetEncodedVideoSessionParametersKHR;
-        if (CHECKS) {
-            check(__functionAddress);
-        }
-        return callPPPPPI(device.address(), pVideoSessionParametersInfo, pFeedbackInfo, pDataSize, pData, __functionAddress);
+        var __functionAddress = device.capabilities().vkGetEncodedVideoSessionParametersKHR;
+        return $.GetEncodedVideoSessionParametersKHR(__functionAddress, device.address(), pVideoSessionParametersInfo, pFeedbackInfo, pDataSize, pData);
     }
 
     /** {@code VkResult vkGetEncodedVideoSessionParametersKHR(VkDevice device, VkVideoEncodeSessionParametersGetInfoKHR const * pVideoSessionParametersInfo, VkVideoEncodeSessionParametersFeedbackInfoKHR * pFeedbackInfo, size_t * pDataSize, void * pData)} */
-    @NativeType("VkResult")
-    public static int vkGetEncodedVideoSessionParametersKHR(VkDevice device, @NativeType("VkVideoEncodeSessionParametersGetInfoKHR const *") VkVideoEncodeSessionParametersGetInfoKHR pVideoSessionParametersInfo, @NativeType("VkVideoEncodeSessionParametersFeedbackInfoKHR *") @Nullable VkVideoEncodeSessionParametersFeedbackInfoKHR pFeedbackInfo, @NativeType("size_t *") PointerBuffer pDataSize, @NativeType("void *") @Nullable ByteBuffer pData) {
+    public static @NativeType("VkResult") int vkGetEncodedVideoSessionParametersKHR(VkDevice device, @NativeType("VkVideoEncodeSessionParametersGetInfoKHR const *") VkVideoEncodeSessionParametersGetInfoKHR pVideoSessionParametersInfo, @Nullable @NativeType("VkVideoEncodeSessionParametersFeedbackInfoKHR *") VkVideoEncodeSessionParametersFeedbackInfoKHR pFeedbackInfo, @NativeType("size_t *") PointerBuffer pDataSize, @Nullable @NativeType("void *") ByteBuffer pData) {
         if (CHECKS) {
             check(pDataSize, 1);
             checkSafe(pData, pDataSize.get(pDataSize.position()));
@@ -160,12 +165,11 @@ public class KHRVideoEncodeQueue {
 
     /** {@code void vkCmdEncodeVideoKHR(VkCommandBuffer commandBuffer, VkVideoEncodeInfoKHR const * pEncodeInfo)} */
     public static void nvkCmdEncodeVideoKHR(VkCommandBuffer commandBuffer, long pEncodeInfo) {
-        long __functionAddress = commandBuffer.getCapabilities().vkCmdEncodeVideoKHR;
+        var __functionAddress = commandBuffer.capabilities().vkCmdEncodeVideoKHR;
         if (CHECKS) {
-            check(__functionAddress);
             VkVideoEncodeInfoKHR.validate(pEncodeInfo);
         }
-        callPPV(commandBuffer.address(), pEncodeInfo, __functionAddress);
+        $.CmdEncodeVideoKHR(__functionAddress, commandBuffer.address(), pEncodeInfo);
     }
 
     /** {@code void vkCmdEncodeVideoKHR(VkCommandBuffer commandBuffer, VkVideoEncodeInfoKHR const * pEncodeInfo)} */

@@ -13,7 +13,6 @@ import org.lwjgl.*;
 import org.lwjgl.system.*;
 
 import static org.lwjgl.system.MemoryUtil.*;
-import static org.lwjgl.system.MemoryStack.*;
 
 /**
  * <pre>{@code
@@ -42,7 +41,7 @@ public class VkSwapchainCalibratedTimestampInfoEXT extends Struct<VkSwapchainCal
         TIMEDOMAINID;
 
     static {
-        Layout layout = __struct(
+        var layout = __struct(
             __member(4),
             __member(POINTER_SIZE),
             __member(8),
@@ -76,27 +75,23 @@ public class VkSwapchainCalibratedTimestampInfoEXT extends Struct<VkSwapchainCal
      * <p>The created instance holds a strong reference to the container object.</p>
      */
     public VkSwapchainCalibratedTimestampInfoEXT(ByteBuffer container) {
-        super(memAddress(container), __checkContainer(container, SIZEOF));
+        __checkContainer(container, SIZEOF);
+        super(memAddress(container), container);
     }
 
     @Override
     public int sizeof() { return SIZEOF; }
 
     /** @return the value of the {@code sType} field. */
-    @NativeType("VkStructureType")
-    public int sType() { return nsType(address()); }
+    public @NativeType("VkStructureType") int sType() { return nsType(address()); }
     /** @return the value of the {@code pNext} field. */
-    @NativeType("void const *")
-    public long pNext() { return npNext(address()); }
+    public @NativeType("void const *") long pNext() { return npNext(address()); }
     /** @return the value of the {@code swapchain} field. */
-    @NativeType("VkSwapchainKHR")
-    public long swapchain() { return nswapchain(address()); }
+    public @NativeType("VkSwapchainKHR") long swapchain() { return nswapchain(address()); }
     /** @return the value of the {@code presentStage} field. */
-    @NativeType("VkPresentStageFlagsEXT")
-    public int presentStage() { return npresentStage(address()); }
+    public @NativeType("VkPresentStageFlagsEXT") int presentStage() { return npresentStage(address()); }
     /** @return the value of the {@code timeDomainId} field. */
-    @NativeType("uint64_t")
-    public long timeDomainId() { return ntimeDomainId(address()); }
+    public @NativeType("uint64_t") long timeDomainId() { return ntimeDomainId(address()); }
 
     /** Sets the specified value to the {@code sType} field. */
     public VkSwapchainCalibratedTimestampInfoEXT sType(@NativeType("VkStructureType") int value) { nsType(address(), value); return this; }
@@ -124,7 +119,6 @@ public class VkSwapchainCalibratedTimestampInfoEXT extends Struct<VkSwapchainCal
         swapchain(swapchain);
         presentStage(presentStage);
         timeDomainId(timeDomainId);
-
         return this;
     }
 
@@ -154,7 +148,7 @@ public class VkSwapchainCalibratedTimestampInfoEXT extends Struct<VkSwapchainCal
 
     /** Returns a new {@code VkSwapchainCalibratedTimestampInfoEXT} instance allocated with {@link BufferUtils}. */
     public static VkSwapchainCalibratedTimestampInfoEXT create() {
-        ByteBuffer container = BufferUtils.createByteBuffer(SIZEOF);
+        var container = BufferUtils.createByteBuffer(SIZEOF);
         return new VkSwapchainCalibratedTimestampInfoEXT(memAddress(container), container);
     }
 
@@ -192,7 +186,7 @@ public class VkSwapchainCalibratedTimestampInfoEXT extends Struct<VkSwapchainCal
      * @param capacity the buffer capacity
      */
     public static VkSwapchainCalibratedTimestampInfoEXT.Buffer create(int capacity) {
-        ByteBuffer container = __create(capacity, SIZEOF);
+        var container = __create(capacity, SIZEOF);
         return new Buffer(memAddress(container), container, -1, 0, capacity, capacity);
     }
 
@@ -251,15 +245,15 @@ public class VkSwapchainCalibratedTimestampInfoEXT extends Struct<VkSwapchainCal
 
     // -----------------------------------
 
-    /** Unsafe version of {@link #sType}. */
+    /** Unsafe version of {@link #sType() sType}. */
     public static int nsType(long struct) { return memGetInt(struct + VkSwapchainCalibratedTimestampInfoEXT.STYPE); }
-    /** Unsafe version of {@link #pNext}. */
+    /** Unsafe version of {@link #pNext() pNext}. */
     public static long npNext(long struct) { return memGetAddress(struct + VkSwapchainCalibratedTimestampInfoEXT.PNEXT); }
-    /** Unsafe version of {@link #swapchain}. */
+    /** Unsafe version of {@link #swapchain() swapchain}. */
     public static long nswapchain(long struct) { return memGetLong(struct + VkSwapchainCalibratedTimestampInfoEXT.SWAPCHAIN); }
-    /** Unsafe version of {@link #presentStage}. */
+    /** Unsafe version of {@link #presentStage() presentStage}. */
     public static int npresentStage(long struct) { return memGetInt(struct + VkSwapchainCalibratedTimestampInfoEXT.PRESENTSTAGE); }
-    /** Unsafe version of {@link #timeDomainId}. */
+    /** Unsafe version of {@link #timeDomainId() timeDomainId}. */
     public static long ntimeDomainId(long struct) { return memGetLong(struct + VkSwapchainCalibratedTimestampInfoEXT.TIMEDOMAINID); }
 
     /** Unsafe version of {@link #sType(int) sType}. */
@@ -317,20 +311,15 @@ public class VkSwapchainCalibratedTimestampInfoEXT extends Struct<VkSwapchainCal
         }
 
         /** @return the value of the {@code sType} field. */
-        @NativeType("VkStructureType")
-        public int sType() { return VkSwapchainCalibratedTimestampInfoEXT.nsType(address()); }
+        public @NativeType("VkStructureType") int sType() { return VkSwapchainCalibratedTimestampInfoEXT.nsType(address()); }
         /** @return the value of the {@code pNext} field. */
-        @NativeType("void const *")
-        public long pNext() { return VkSwapchainCalibratedTimestampInfoEXT.npNext(address()); }
+        public @NativeType("void const *") long pNext() { return VkSwapchainCalibratedTimestampInfoEXT.npNext(address()); }
         /** @return the value of the {@code swapchain} field. */
-        @NativeType("VkSwapchainKHR")
-        public long swapchain() { return VkSwapchainCalibratedTimestampInfoEXT.nswapchain(address()); }
+        public @NativeType("VkSwapchainKHR") long swapchain() { return VkSwapchainCalibratedTimestampInfoEXT.nswapchain(address()); }
         /** @return the value of the {@code presentStage} field. */
-        @NativeType("VkPresentStageFlagsEXT")
-        public int presentStage() { return VkSwapchainCalibratedTimestampInfoEXT.npresentStage(address()); }
+        public @NativeType("VkPresentStageFlagsEXT") int presentStage() { return VkSwapchainCalibratedTimestampInfoEXT.npresentStage(address()); }
         /** @return the value of the {@code timeDomainId} field. */
-        @NativeType("uint64_t")
-        public long timeDomainId() { return VkSwapchainCalibratedTimestampInfoEXT.ntimeDomainId(address()); }
+        public @NativeType("uint64_t") long timeDomainId() { return VkSwapchainCalibratedTimestampInfoEXT.ntimeDomainId(address()); }
 
         /** Sets the specified value to the {@code sType} field. */
         public VkSwapchainCalibratedTimestampInfoEXT.Buffer sType(@NativeType("VkStructureType") int value) { VkSwapchainCalibratedTimestampInfoEXT.nsType(address(), value); return this; }

@@ -14,8 +14,6 @@ import org.lwjgl.system.*;
 
 import static org.lwjgl.system.Checks.*;
 import static org.lwjgl.system.MemoryUtil.*;
-import static org.lwjgl.system.MemoryStack.*;
-
 import static org.lwjgl.vulkan.video.STDVulkanVideoCodecAV1.*;
 
 /**
@@ -91,7 +89,7 @@ public class StdVideoEncodeAV1PictureInfo extends Struct<StdVideoEncodeAV1Pictur
     static {
         StdVideoEncodeAV1PictureInfoFlags.createSafe(NULL);
 
-        Layout layout = __struct(
+        var layout = __struct(
             __member(StdVideoEncodeAV1PictureInfoFlags.SIZEOF, StdVideoEncodeAV1PictureInfoFlags.ALIGNOF),
             __member(4),
             __member(4),
@@ -169,7 +167,8 @@ public class StdVideoEncodeAV1PictureInfo extends Struct<StdVideoEncodeAV1Pictur
      * <p>The created instance holds a strong reference to the container object.</p>
      */
     public StdVideoEncodeAV1PictureInfo(ByteBuffer container) {
-        super(memAddress(container), __checkContainer(container, SIZEOF));
+        __checkContainer(container, SIZEOF);
+        super(memAddress(container), container);
     }
 
     @Override
@@ -178,89 +177,61 @@ public class StdVideoEncodeAV1PictureInfo extends Struct<StdVideoEncodeAV1Pictur
     /** @return a {@link StdVideoEncodeAV1PictureInfoFlags} view of the {@code flags} field. */
     public StdVideoEncodeAV1PictureInfoFlags flags() { return nflags(address()); }
     /** @return the value of the {@code frame_type} field. */
-    @NativeType("StdVideoAV1FrameType")
-    public int frame_type() { return nframe_type(address()); }
+    public @NativeType("StdVideoAV1FrameType") int frame_type() { return nframe_type(address()); }
     /** @return the value of the {@code frame_presentation_time} field. */
-    @NativeType("uint32_t")
-    public int frame_presentation_time() { return nframe_presentation_time(address()); }
+    public @NativeType("uint32_t") int frame_presentation_time() { return nframe_presentation_time(address()); }
     /** @return the value of the {@code current_frame_id} field. */
-    @NativeType("uint32_t")
-    public int current_frame_id() { return ncurrent_frame_id(address()); }
+    public @NativeType("uint32_t") int current_frame_id() { return ncurrent_frame_id(address()); }
     /** @return the value of the {@code order_hint} field. */
-    @NativeType("uint8_t")
-    public byte order_hint() { return norder_hint(address()); }
+    public @NativeType("uint8_t") byte order_hint() { return norder_hint(address()); }
     /** @return the value of the {@code primary_ref_frame} field. */
-    @NativeType("uint8_t")
-    public byte primary_ref_frame() { return nprimary_ref_frame(address()); }
+    public @NativeType("uint8_t") byte primary_ref_frame() { return nprimary_ref_frame(address()); }
     /** @return the value of the {@code refresh_frame_flags} field. */
-    @NativeType("uint8_t")
-    public byte refresh_frame_flags() { return nrefresh_frame_flags(address()); }
+    public @NativeType("uint8_t") byte refresh_frame_flags() { return nrefresh_frame_flags(address()); }
     /** @return the value of the {@code coded_denom} field. */
-    @NativeType("uint8_t")
-    public byte coded_denom() { return ncoded_denom(address()); }
+    public @NativeType("uint8_t") byte coded_denom() { return ncoded_denom(address()); }
     /** @return the value of the {@code render_width_minus_1} field. */
-    @NativeType("uint16_t")
-    public short render_width_minus_1() { return nrender_width_minus_1(address()); }
+    public @NativeType("uint16_t") short render_width_minus_1() { return nrender_width_minus_1(address()); }
     /** @return the value of the {@code render_height_minus_1} field. */
-    @NativeType("uint16_t")
-    public short render_height_minus_1() { return nrender_height_minus_1(address()); }
+    public @NativeType("uint16_t") short render_height_minus_1() { return nrender_height_minus_1(address()); }
     /** @return the value of the {@code interpolation_filter} field. */
-    @NativeType("StdVideoAV1InterpolationFilter")
-    public int interpolation_filter() { return ninterpolation_filter(address()); }
+    public @NativeType("StdVideoAV1InterpolationFilter") int interpolation_filter() { return ninterpolation_filter(address()); }
     /** @return the value of the {@code TxMode} field. */
-    @NativeType("StdVideoAV1TxMode")
-    public int TxMode() { return nTxMode(address()); }
+    public @NativeType("StdVideoAV1TxMode") int TxMode() { return nTxMode(address()); }
     /** @return the value of the {@code delta_q_res} field. */
-    @NativeType("uint8_t")
-    public byte delta_q_res() { return ndelta_q_res(address()); }
+    public @NativeType("uint8_t") byte delta_q_res() { return ndelta_q_res(address()); }
     /** @return the value of the {@code delta_lf_res} field. */
-    @NativeType("uint8_t")
-    public byte delta_lf_res() { return ndelta_lf_res(address()); }
+    public @NativeType("uint8_t") byte delta_lf_res() { return ndelta_lf_res(address()); }
     /** @return a {@link ByteBuffer} view of the {@code ref_order_hint} field. */
-    @NativeType("uint8_t[STD_VIDEO_AV1_NUM_REF_FRAMES]")
-    public ByteBuffer ref_order_hint() { return nref_order_hint(address()); }
+    public @NativeType("uint8_t[STD_VIDEO_AV1_NUM_REF_FRAMES]") ByteBuffer ref_order_hint() { return nref_order_hint(address()); }
     /** @return the value at the specified index of the {@code ref_order_hint} field. */
-    @NativeType("uint8_t")
-    public byte ref_order_hint(int index) { return nref_order_hint(address(), index); }
+    public @NativeType("uint8_t") byte ref_order_hint(int index) { return nref_order_hint(address(), index); }
     /** @return a {@link ByteBuffer} view of the {@code ref_frame_idx} field. */
-    @NativeType("int8_t[STD_VIDEO_AV1_REFS_PER_FRAME]")
-    public ByteBuffer ref_frame_idx() { return nref_frame_idx(address()); }
+    public @NativeType("int8_t[STD_VIDEO_AV1_REFS_PER_FRAME]") ByteBuffer ref_frame_idx() { return nref_frame_idx(address()); }
     /** @return the value at the specified index of the {@code ref_frame_idx} field. */
-    @NativeType("int8_t")
-    public byte ref_frame_idx(int index) { return nref_frame_idx(address(), index); }
+    public @NativeType("int8_t") byte ref_frame_idx(int index) { return nref_frame_idx(address(), index); }
     /** @return a {@link IntBuffer} view of the {@code delta_frame_id_minus_1} field. */
-    @NativeType("uint32_t[STD_VIDEO_AV1_REFS_PER_FRAME]")
-    public IntBuffer delta_frame_id_minus_1() { return ndelta_frame_id_minus_1(address()); }
+    public @NativeType("uint32_t[STD_VIDEO_AV1_REFS_PER_FRAME]") IntBuffer delta_frame_id_minus_1() { return ndelta_frame_id_minus_1(address()); }
     /** @return the value at the specified index of the {@code delta_frame_id_minus_1} field. */
-    @NativeType("uint32_t")
-    public int delta_frame_id_minus_1(int index) { return ndelta_frame_id_minus_1(address(), index); }
+    public @NativeType("uint32_t") int delta_frame_id_minus_1(int index) { return ndelta_frame_id_minus_1(address(), index); }
     /** @return a {@link StdVideoAV1TileInfo} view of the struct pointed to by the {@code pTileInfo} field. */
-    @NativeType("StdVideoAV1TileInfo const *")
-    public StdVideoAV1TileInfo pTileInfo() { return npTileInfo(address()); }
+    public @NativeType("StdVideoAV1TileInfo const *") StdVideoAV1TileInfo pTileInfo() { return npTileInfo(address()); }
     /** @return a {@link StdVideoAV1Quantization} view of the struct pointed to by the {@code pQuantization} field. */
-    @NativeType("StdVideoAV1Quantization const *")
-    public StdVideoAV1Quantization pQuantization() { return npQuantization(address()); }
+    public @NativeType("StdVideoAV1Quantization const *") StdVideoAV1Quantization pQuantization() { return npQuantization(address()); }
     /** @return a {@link StdVideoAV1Segmentation} view of the struct pointed to by the {@code pSegmentation} field. */
-    @NativeType("StdVideoAV1Segmentation const *")
-    public StdVideoAV1Segmentation pSegmentation() { return npSegmentation(address()); }
+    public @NativeType("StdVideoAV1Segmentation const *") StdVideoAV1Segmentation pSegmentation() { return npSegmentation(address()); }
     /** @return a {@link StdVideoAV1LoopFilter} view of the struct pointed to by the {@code pLoopFilter} field. */
-    @NativeType("StdVideoAV1LoopFilter const *")
-    public StdVideoAV1LoopFilter pLoopFilter() { return npLoopFilter(address()); }
+    public @NativeType("StdVideoAV1LoopFilter const *") StdVideoAV1LoopFilter pLoopFilter() { return npLoopFilter(address()); }
     /** @return a {@link StdVideoAV1CDEF} view of the struct pointed to by the {@code pCDEF} field. */
-    @NativeType("StdVideoAV1CDEF const *")
-    public StdVideoAV1CDEF pCDEF() { return npCDEF(address()); }
+    public @NativeType("StdVideoAV1CDEF const *") StdVideoAV1CDEF pCDEF() { return npCDEF(address()); }
     /** @return a {@link StdVideoAV1LoopRestoration} view of the struct pointed to by the {@code pLoopRestoration} field. */
-    @NativeType("StdVideoAV1LoopRestoration const *")
-    public StdVideoAV1LoopRestoration pLoopRestoration() { return npLoopRestoration(address()); }
+    public @NativeType("StdVideoAV1LoopRestoration const *") StdVideoAV1LoopRestoration pLoopRestoration() { return npLoopRestoration(address()); }
     /** @return a {@link StdVideoAV1GlobalMotion} view of the struct pointed to by the {@code pGlobalMotion} field. */
-    @NativeType("StdVideoAV1GlobalMotion const *")
-    public StdVideoAV1GlobalMotion pGlobalMotion() { return npGlobalMotion(address()); }
+    public @NativeType("StdVideoAV1GlobalMotion const *") StdVideoAV1GlobalMotion pGlobalMotion() { return npGlobalMotion(address()); }
     /** @return a {@link StdVideoEncodeAV1ExtensionHeader} view of the struct pointed to by the {@code pExtensionHeader} field. */
-    @NativeType("StdVideoEncodeAV1ExtensionHeader const *")
-    public StdVideoEncodeAV1ExtensionHeader pExtensionHeader() { return npExtensionHeader(address()); }
+    public @NativeType("StdVideoEncodeAV1ExtensionHeader const *") StdVideoEncodeAV1ExtensionHeader pExtensionHeader() { return npExtensionHeader(address()); }
     /** @return a {@link IntBuffer} view of the data pointed to by the {@code pBufferRemovalTimes} field. */
-    @NativeType("uint32_t const *")
-    public IntBuffer pBufferRemovalTimes(int capacity) { return npBufferRemovalTimes(address(), capacity); }
+    public @NativeType("uint32_t const *") IntBuffer pBufferRemovalTimes(int capacity) { return npBufferRemovalTimes(address(), capacity); }
 
     /** Copies the specified {@link StdVideoEncodeAV1PictureInfoFlags} to the {@code flags} field. */
     public StdVideoEncodeAV1PictureInfo flags(StdVideoEncodeAV1PictureInfoFlags value) { nflags(address(), value); return this; }
@@ -378,7 +349,6 @@ public class StdVideoEncodeAV1PictureInfo extends Struct<StdVideoEncodeAV1Pictur
         pGlobalMotion(pGlobalMotion);
         pExtensionHeader(pExtensionHeader);
         pBufferRemovalTimes(pBufferRemovalTimes);
-
         return this;
     }
 
@@ -408,7 +378,7 @@ public class StdVideoEncodeAV1PictureInfo extends Struct<StdVideoEncodeAV1Pictur
 
     /** Returns a new {@code StdVideoEncodeAV1PictureInfo} instance allocated with {@link BufferUtils}. */
     public static StdVideoEncodeAV1PictureInfo create() {
-        ByteBuffer container = BufferUtils.createByteBuffer(SIZEOF);
+        var container = BufferUtils.createByteBuffer(SIZEOF);
         return new StdVideoEncodeAV1PictureInfo(memAddress(container), container);
     }
 
@@ -446,7 +416,7 @@ public class StdVideoEncodeAV1PictureInfo extends Struct<StdVideoEncodeAV1Pictur
      * @param capacity the buffer capacity
      */
     public static StdVideoEncodeAV1PictureInfo.Buffer create(int capacity) {
-        ByteBuffer container = __create(capacity, SIZEOF);
+        var container = __create(capacity, SIZEOF);
         return new Buffer(memAddress(container), container, -1, 0, capacity, capacity);
     }
 
@@ -505,71 +475,63 @@ public class StdVideoEncodeAV1PictureInfo extends Struct<StdVideoEncodeAV1Pictur
 
     // -----------------------------------
 
-    /** Unsafe version of {@link #flags}. */
+    /** Unsafe version of {@link #flags() flags}. */
     public static StdVideoEncodeAV1PictureInfoFlags nflags(long struct) { return StdVideoEncodeAV1PictureInfoFlags.create(struct + StdVideoEncodeAV1PictureInfo.FLAGS); }
-    /** Unsafe version of {@link #frame_type}. */
+    /** Unsafe version of {@link #frame_type() frame_type}. */
     public static int nframe_type(long struct) { return memGetInt(struct + StdVideoEncodeAV1PictureInfo.FRAME_TYPE); }
-    /** Unsafe version of {@link #frame_presentation_time}. */
+    /** Unsafe version of {@link #frame_presentation_time() frame_presentation_time}. */
     public static int nframe_presentation_time(long struct) { return memGetInt(struct + StdVideoEncodeAV1PictureInfo.FRAME_PRESENTATION_TIME); }
-    /** Unsafe version of {@link #current_frame_id}. */
+    /** Unsafe version of {@link #current_frame_id() current_frame_id}. */
     public static int ncurrent_frame_id(long struct) { return memGetInt(struct + StdVideoEncodeAV1PictureInfo.CURRENT_FRAME_ID); }
-    /** Unsafe version of {@link #order_hint}. */
+    /** Unsafe version of {@link #order_hint() order_hint}. */
     public static byte norder_hint(long struct) { return memGetByte(struct + StdVideoEncodeAV1PictureInfo.ORDER_HINT); }
-    /** Unsafe version of {@link #primary_ref_frame}. */
+    /** Unsafe version of {@link #primary_ref_frame() primary_ref_frame}. */
     public static byte nprimary_ref_frame(long struct) { return memGetByte(struct + StdVideoEncodeAV1PictureInfo.PRIMARY_REF_FRAME); }
-    /** Unsafe version of {@link #refresh_frame_flags}. */
+    /** Unsafe version of {@link #refresh_frame_flags() refresh_frame_flags}. */
     public static byte nrefresh_frame_flags(long struct) { return memGetByte(struct + StdVideoEncodeAV1PictureInfo.REFRESH_FRAME_FLAGS); }
-    /** Unsafe version of {@link #coded_denom}. */
+    /** Unsafe version of {@link #coded_denom() coded_denom}. */
     public static byte ncoded_denom(long struct) { return memGetByte(struct + StdVideoEncodeAV1PictureInfo.CODED_DENOM); }
-    /** Unsafe version of {@link #render_width_minus_1}. */
+    /** Unsafe version of {@link #render_width_minus_1() render_width_minus_1}. */
     public static short nrender_width_minus_1(long struct) { return memGetShort(struct + StdVideoEncodeAV1PictureInfo.RENDER_WIDTH_MINUS_1); }
-    /** Unsafe version of {@link #render_height_minus_1}. */
+    /** Unsafe version of {@link #render_height_minus_1() render_height_minus_1}. */
     public static short nrender_height_minus_1(long struct) { return memGetShort(struct + StdVideoEncodeAV1PictureInfo.RENDER_HEIGHT_MINUS_1); }
-    /** Unsafe version of {@link #interpolation_filter}. */
+    /** Unsafe version of {@link #interpolation_filter() interpolation_filter}. */
     public static int ninterpolation_filter(long struct) { return memGetInt(struct + StdVideoEncodeAV1PictureInfo.INTERPOLATION_FILTER); }
-    /** Unsafe version of {@link #TxMode}. */
+    /** Unsafe version of {@link #TxMode() TxMode}. */
     public static int nTxMode(long struct) { return memGetInt(struct + StdVideoEncodeAV1PictureInfo.TXMODE); }
-    /** Unsafe version of {@link #delta_q_res}. */
+    /** Unsafe version of {@link #delta_q_res() delta_q_res}. */
     public static byte ndelta_q_res(long struct) { return memGetByte(struct + StdVideoEncodeAV1PictureInfo.DELTA_Q_RES); }
-    /** Unsafe version of {@link #delta_lf_res}. */
+    /** Unsafe version of {@link #delta_lf_res() delta_lf_res}. */
     public static byte ndelta_lf_res(long struct) { return memGetByte(struct + StdVideoEncodeAV1PictureInfo.DELTA_LF_RES); }
-    /** Unsafe version of {@link #ref_order_hint}. */
+    /** Unsafe version of {@link #ref_order_hint() ref_order_hint}. */
     public static ByteBuffer nref_order_hint(long struct) { return memByteBuffer(struct + StdVideoEncodeAV1PictureInfo.REF_ORDER_HINT, STD_VIDEO_AV1_NUM_REF_FRAMES); }
     /** Unsafe version of {@link #ref_order_hint(int) ref_order_hint}. */
-    public static byte nref_order_hint(long struct, int index) {
-        return memGetByte(struct + StdVideoEncodeAV1PictureInfo.REF_ORDER_HINT + check(index, STD_VIDEO_AV1_NUM_REF_FRAMES) * 1);
-    }
-    /** Unsafe version of {@link #ref_frame_idx}. */
+    public static byte nref_order_hint(long struct, int index) { return memGetByte(struct + StdVideoEncodeAV1PictureInfo.REF_ORDER_HINT + check(index, STD_VIDEO_AV1_NUM_REF_FRAMES) * 1); }
+    /** Unsafe version of {@link #ref_frame_idx() ref_frame_idx}. */
     public static ByteBuffer nref_frame_idx(long struct) { return memByteBuffer(struct + StdVideoEncodeAV1PictureInfo.REF_FRAME_IDX, STD_VIDEO_AV1_REFS_PER_FRAME); }
     /** Unsafe version of {@link #ref_frame_idx(int) ref_frame_idx}. */
-    public static byte nref_frame_idx(long struct, int index) {
-        return memGetByte(struct + StdVideoEncodeAV1PictureInfo.REF_FRAME_IDX + check(index, STD_VIDEO_AV1_REFS_PER_FRAME) * 1);
-    }
+    public static byte nref_frame_idx(long struct, int index) { return memGetByte(struct + StdVideoEncodeAV1PictureInfo.REF_FRAME_IDX + check(index, STD_VIDEO_AV1_REFS_PER_FRAME) * 1); }
     static ByteBuffer nreserved1(long struct) { return memByteBuffer(struct + StdVideoEncodeAV1PictureInfo.RESERVED1, 3); }
-    static byte nreserved1(long struct, int index) {
-        return memGetByte(struct + StdVideoEncodeAV1PictureInfo.RESERVED1 + check(index, 3) * 1);
-    }
-    /** Unsafe version of {@link #delta_frame_id_minus_1}. */
+    static byte nreserved1(long struct, int index) { return memGetByte(struct + StdVideoEncodeAV1PictureInfo.RESERVED1 + check(index, 3) * 1); }
+    /** Unsafe version of {@link #delta_frame_id_minus_1() delta_frame_id_minus_1}. */
     public static IntBuffer ndelta_frame_id_minus_1(long struct) { return memIntBuffer(struct + StdVideoEncodeAV1PictureInfo.DELTA_FRAME_ID_MINUS_1, STD_VIDEO_AV1_REFS_PER_FRAME); }
     /** Unsafe version of {@link #delta_frame_id_minus_1(int) delta_frame_id_minus_1}. */
-    public static int ndelta_frame_id_minus_1(long struct, int index) {
-        return memGetInt(struct + StdVideoEncodeAV1PictureInfo.DELTA_FRAME_ID_MINUS_1 + check(index, STD_VIDEO_AV1_REFS_PER_FRAME) * 4);
-    }
-    /** Unsafe version of {@link #pTileInfo}. */
+    public static int ndelta_frame_id_minus_1(long struct, int index) { return memGetInt(struct + StdVideoEncodeAV1PictureInfo.DELTA_FRAME_ID_MINUS_1 + check(index, STD_VIDEO_AV1_REFS_PER_FRAME) * 4); }
+    /** Unsafe version of {@link #pTileInfo() pTileInfo}. */
     public static StdVideoAV1TileInfo npTileInfo(long struct) { return StdVideoAV1TileInfo.create(memGetAddress(struct + StdVideoEncodeAV1PictureInfo.PTILEINFO)); }
-    /** Unsafe version of {@link #pQuantization}. */
+    /** Unsafe version of {@link #pQuantization() pQuantization}. */
     public static StdVideoAV1Quantization npQuantization(long struct) { return StdVideoAV1Quantization.create(memGetAddress(struct + StdVideoEncodeAV1PictureInfo.PQUANTIZATION)); }
-    /** Unsafe version of {@link #pSegmentation}. */
+    /** Unsafe version of {@link #pSegmentation() pSegmentation}. */
     public static StdVideoAV1Segmentation npSegmentation(long struct) { return StdVideoAV1Segmentation.create(memGetAddress(struct + StdVideoEncodeAV1PictureInfo.PSEGMENTATION)); }
-    /** Unsafe version of {@link #pLoopFilter}. */
+    /** Unsafe version of {@link #pLoopFilter() pLoopFilter}. */
     public static StdVideoAV1LoopFilter npLoopFilter(long struct) { return StdVideoAV1LoopFilter.create(memGetAddress(struct + StdVideoEncodeAV1PictureInfo.PLOOPFILTER)); }
-    /** Unsafe version of {@link #pCDEF}. */
+    /** Unsafe version of {@link #pCDEF() pCDEF}. */
     public static StdVideoAV1CDEF npCDEF(long struct) { return StdVideoAV1CDEF.create(memGetAddress(struct + StdVideoEncodeAV1PictureInfo.PCDEF)); }
-    /** Unsafe version of {@link #pLoopRestoration}. */
+    /** Unsafe version of {@link #pLoopRestoration() pLoopRestoration}. */
     public static StdVideoAV1LoopRestoration npLoopRestoration(long struct) { return StdVideoAV1LoopRestoration.create(memGetAddress(struct + StdVideoEncodeAV1PictureInfo.PLOOPRESTORATION)); }
-    /** Unsafe version of {@link #pGlobalMotion}. */
+    /** Unsafe version of {@link #pGlobalMotion() pGlobalMotion}. */
     public static StdVideoAV1GlobalMotion npGlobalMotion(long struct) { return StdVideoAV1GlobalMotion.create(memGetAddress(struct + StdVideoEncodeAV1PictureInfo.PGLOBALMOTION)); }
-    /** Unsafe version of {@link #pExtensionHeader}. */
+    /** Unsafe version of {@link #pExtensionHeader() pExtensionHeader}. */
     public static StdVideoEncodeAV1ExtensionHeader npExtensionHeader(long struct) { return StdVideoEncodeAV1ExtensionHeader.create(memGetAddress(struct + StdVideoEncodeAV1PictureInfo.PEXTENSIONHEADER)); }
     /** Unsafe version of {@link #pBufferRemovalTimes(int) pBufferRemovalTimes}. */
     public static IntBuffer npBufferRemovalTimes(long struct, int capacity) { return memIntBuffer(memGetAddress(struct + StdVideoEncodeAV1PictureInfo.PBUFFERREMOVALTIMES), capacity); }
@@ -604,38 +566,38 @@ public class StdVideoEncodeAV1PictureInfo extends Struct<StdVideoEncodeAV1Pictur
     public static void ndelta_lf_res(long struct, byte value) { memPutByte(struct + StdVideoEncodeAV1PictureInfo.DELTA_LF_RES, value); }
     /** Unsafe version of {@link #ref_order_hint(ByteBuffer) ref_order_hint}. */
     public static void nref_order_hint(long struct, ByteBuffer value) {
-        if (CHECKS) { checkGT(value, STD_VIDEO_AV1_NUM_REF_FRAMES); }
+        if (CHECKS) {
+            checkGT(value, STD_VIDEO_AV1_NUM_REF_FRAMES);
+        }
         memCopy(memAddress(value), struct + StdVideoEncodeAV1PictureInfo.REF_ORDER_HINT, value.remaining() * 1);
     }
     /** Unsafe version of {@link #ref_order_hint(int, byte) ref_order_hint}. */
-    public static void nref_order_hint(long struct, int index, byte value) {
-        memPutByte(struct + StdVideoEncodeAV1PictureInfo.REF_ORDER_HINT + check(index, STD_VIDEO_AV1_NUM_REF_FRAMES) * 1, value);
-    }
+    public static void nref_order_hint(long struct, int index, byte value) { memPutByte(struct + StdVideoEncodeAV1PictureInfo.REF_ORDER_HINT + check(index, STD_VIDEO_AV1_NUM_REF_FRAMES) * 1, value); }
     /** Unsafe version of {@link #ref_frame_idx(ByteBuffer) ref_frame_idx}. */
     public static void nref_frame_idx(long struct, ByteBuffer value) {
-        if (CHECKS) { checkGT(value, STD_VIDEO_AV1_REFS_PER_FRAME); }
+        if (CHECKS) {
+            checkGT(value, STD_VIDEO_AV1_REFS_PER_FRAME);
+        }
         memCopy(memAddress(value), struct + StdVideoEncodeAV1PictureInfo.REF_FRAME_IDX, value.remaining() * 1);
     }
     /** Unsafe version of {@link #ref_frame_idx(int, byte) ref_frame_idx}. */
-    public static void nref_frame_idx(long struct, int index, byte value) {
-        memPutByte(struct + StdVideoEncodeAV1PictureInfo.REF_FRAME_IDX + check(index, STD_VIDEO_AV1_REFS_PER_FRAME) * 1, value);
-    }
+    public static void nref_frame_idx(long struct, int index, byte value) { memPutByte(struct + StdVideoEncodeAV1PictureInfo.REF_FRAME_IDX + check(index, STD_VIDEO_AV1_REFS_PER_FRAME) * 1, value); }
     static void nreserved1(long struct, ByteBuffer value) {
-        if (CHECKS) { checkGT(value, 3); }
+        if (CHECKS) {
+            checkGT(value, 3);
+        }
         memCopy(memAddress(value), struct + StdVideoEncodeAV1PictureInfo.RESERVED1, value.remaining() * 1);
     }
-    static void nreserved1(long struct, int index, byte value) {
-        memPutByte(struct + StdVideoEncodeAV1PictureInfo.RESERVED1 + check(index, 3) * 1, value);
-    }
+    static void nreserved1(long struct, int index, byte value) { memPutByte(struct + StdVideoEncodeAV1PictureInfo.RESERVED1 + check(index, 3) * 1, value); }
     /** Unsafe version of {@link #delta_frame_id_minus_1(IntBuffer) delta_frame_id_minus_1}. */
     public static void ndelta_frame_id_minus_1(long struct, IntBuffer value) {
-        if (CHECKS) { checkGT(value, STD_VIDEO_AV1_REFS_PER_FRAME); }
+        if (CHECKS) {
+            checkGT(value, STD_VIDEO_AV1_REFS_PER_FRAME);
+        }
         memCopy(memAddress(value), struct + StdVideoEncodeAV1PictureInfo.DELTA_FRAME_ID_MINUS_1, value.remaining() * 4);
     }
     /** Unsafe version of {@link #delta_frame_id_minus_1(int, int) delta_frame_id_minus_1}. */
-    public static void ndelta_frame_id_minus_1(long struct, int index, int value) {
-        memPutInt(struct + StdVideoEncodeAV1PictureInfo.DELTA_FRAME_ID_MINUS_1 + check(index, STD_VIDEO_AV1_REFS_PER_FRAME) * 4, value);
-    }
+    public static void ndelta_frame_id_minus_1(long struct, int index, int value) { memPutInt(struct + StdVideoEncodeAV1PictureInfo.DELTA_FRAME_ID_MINUS_1 + check(index, STD_VIDEO_AV1_REFS_PER_FRAME) * 4, value); }
     /** Unsafe version of {@link #pTileInfo(StdVideoAV1TileInfo) pTileInfo}. */
     public static void npTileInfo(long struct, StdVideoAV1TileInfo value) { memPutAddress(struct + StdVideoEncodeAV1PictureInfo.PTILEINFO, value.address()); }
     /** Unsafe version of {@link #pQuantization(StdVideoAV1Quantization) pQuantization}. */
@@ -661,7 +623,7 @@ public class StdVideoEncodeAV1PictureInfo extends Struct<StdVideoEncodeAV1Pictur
      * @param struct the struct to validate
      */
     public static void validate(long struct) {
-        long pTileInfo = memGetAddress(struct + StdVideoEncodeAV1PictureInfo.PTILEINFO);
+        var pTileInfo = memGetAddress(struct + StdVideoEncodeAV1PictureInfo.PTILEINFO);
         check(pTileInfo);
         StdVideoAV1TileInfo.validate(pTileInfo);
         check(memGetAddress(struct + StdVideoEncodeAV1PictureInfo.PQUANTIZATION));
@@ -720,89 +682,61 @@ public class StdVideoEncodeAV1PictureInfo extends Struct<StdVideoEncodeAV1Pictur
         /** @return a {@link StdVideoEncodeAV1PictureInfoFlags} view of the {@code flags} field. */
         public StdVideoEncodeAV1PictureInfoFlags flags() { return StdVideoEncodeAV1PictureInfo.nflags(address()); }
         /** @return the value of the {@code frame_type} field. */
-        @NativeType("StdVideoAV1FrameType")
-        public int frame_type() { return StdVideoEncodeAV1PictureInfo.nframe_type(address()); }
+        public @NativeType("StdVideoAV1FrameType") int frame_type() { return StdVideoEncodeAV1PictureInfo.nframe_type(address()); }
         /** @return the value of the {@code frame_presentation_time} field. */
-        @NativeType("uint32_t")
-        public int frame_presentation_time() { return StdVideoEncodeAV1PictureInfo.nframe_presentation_time(address()); }
+        public @NativeType("uint32_t") int frame_presentation_time() { return StdVideoEncodeAV1PictureInfo.nframe_presentation_time(address()); }
         /** @return the value of the {@code current_frame_id} field. */
-        @NativeType("uint32_t")
-        public int current_frame_id() { return StdVideoEncodeAV1PictureInfo.ncurrent_frame_id(address()); }
+        public @NativeType("uint32_t") int current_frame_id() { return StdVideoEncodeAV1PictureInfo.ncurrent_frame_id(address()); }
         /** @return the value of the {@code order_hint} field. */
-        @NativeType("uint8_t")
-        public byte order_hint() { return StdVideoEncodeAV1PictureInfo.norder_hint(address()); }
+        public @NativeType("uint8_t") byte order_hint() { return StdVideoEncodeAV1PictureInfo.norder_hint(address()); }
         /** @return the value of the {@code primary_ref_frame} field. */
-        @NativeType("uint8_t")
-        public byte primary_ref_frame() { return StdVideoEncodeAV1PictureInfo.nprimary_ref_frame(address()); }
+        public @NativeType("uint8_t") byte primary_ref_frame() { return StdVideoEncodeAV1PictureInfo.nprimary_ref_frame(address()); }
         /** @return the value of the {@code refresh_frame_flags} field. */
-        @NativeType("uint8_t")
-        public byte refresh_frame_flags() { return StdVideoEncodeAV1PictureInfo.nrefresh_frame_flags(address()); }
+        public @NativeType("uint8_t") byte refresh_frame_flags() { return StdVideoEncodeAV1PictureInfo.nrefresh_frame_flags(address()); }
         /** @return the value of the {@code coded_denom} field. */
-        @NativeType("uint8_t")
-        public byte coded_denom() { return StdVideoEncodeAV1PictureInfo.ncoded_denom(address()); }
+        public @NativeType("uint8_t") byte coded_denom() { return StdVideoEncodeAV1PictureInfo.ncoded_denom(address()); }
         /** @return the value of the {@code render_width_minus_1} field. */
-        @NativeType("uint16_t")
-        public short render_width_minus_1() { return StdVideoEncodeAV1PictureInfo.nrender_width_minus_1(address()); }
+        public @NativeType("uint16_t") short render_width_minus_1() { return StdVideoEncodeAV1PictureInfo.nrender_width_minus_1(address()); }
         /** @return the value of the {@code render_height_minus_1} field. */
-        @NativeType("uint16_t")
-        public short render_height_minus_1() { return StdVideoEncodeAV1PictureInfo.nrender_height_minus_1(address()); }
+        public @NativeType("uint16_t") short render_height_minus_1() { return StdVideoEncodeAV1PictureInfo.nrender_height_minus_1(address()); }
         /** @return the value of the {@code interpolation_filter} field. */
-        @NativeType("StdVideoAV1InterpolationFilter")
-        public int interpolation_filter() { return StdVideoEncodeAV1PictureInfo.ninterpolation_filter(address()); }
+        public @NativeType("StdVideoAV1InterpolationFilter") int interpolation_filter() { return StdVideoEncodeAV1PictureInfo.ninterpolation_filter(address()); }
         /** @return the value of the {@code TxMode} field. */
-        @NativeType("StdVideoAV1TxMode")
-        public int TxMode() { return StdVideoEncodeAV1PictureInfo.nTxMode(address()); }
+        public @NativeType("StdVideoAV1TxMode") int TxMode() { return StdVideoEncodeAV1PictureInfo.nTxMode(address()); }
         /** @return the value of the {@code delta_q_res} field. */
-        @NativeType("uint8_t")
-        public byte delta_q_res() { return StdVideoEncodeAV1PictureInfo.ndelta_q_res(address()); }
+        public @NativeType("uint8_t") byte delta_q_res() { return StdVideoEncodeAV1PictureInfo.ndelta_q_res(address()); }
         /** @return the value of the {@code delta_lf_res} field. */
-        @NativeType("uint8_t")
-        public byte delta_lf_res() { return StdVideoEncodeAV1PictureInfo.ndelta_lf_res(address()); }
+        public @NativeType("uint8_t") byte delta_lf_res() { return StdVideoEncodeAV1PictureInfo.ndelta_lf_res(address()); }
         /** @return a {@link ByteBuffer} view of the {@code ref_order_hint} field. */
-        @NativeType("uint8_t[STD_VIDEO_AV1_NUM_REF_FRAMES]")
-        public ByteBuffer ref_order_hint() { return StdVideoEncodeAV1PictureInfo.nref_order_hint(address()); }
+        public @NativeType("uint8_t[STD_VIDEO_AV1_NUM_REF_FRAMES]") ByteBuffer ref_order_hint() { return StdVideoEncodeAV1PictureInfo.nref_order_hint(address()); }
         /** @return the value at the specified index of the {@code ref_order_hint} field. */
-        @NativeType("uint8_t")
-        public byte ref_order_hint(int index) { return StdVideoEncodeAV1PictureInfo.nref_order_hint(address(), index); }
+        public @NativeType("uint8_t") byte ref_order_hint(int index) { return StdVideoEncodeAV1PictureInfo.nref_order_hint(address(), index); }
         /** @return a {@link ByteBuffer} view of the {@code ref_frame_idx} field. */
-        @NativeType("int8_t[STD_VIDEO_AV1_REFS_PER_FRAME]")
-        public ByteBuffer ref_frame_idx() { return StdVideoEncodeAV1PictureInfo.nref_frame_idx(address()); }
+        public @NativeType("int8_t[STD_VIDEO_AV1_REFS_PER_FRAME]") ByteBuffer ref_frame_idx() { return StdVideoEncodeAV1PictureInfo.nref_frame_idx(address()); }
         /** @return the value at the specified index of the {@code ref_frame_idx} field. */
-        @NativeType("int8_t")
-        public byte ref_frame_idx(int index) { return StdVideoEncodeAV1PictureInfo.nref_frame_idx(address(), index); }
+        public @NativeType("int8_t") byte ref_frame_idx(int index) { return StdVideoEncodeAV1PictureInfo.nref_frame_idx(address(), index); }
         /** @return a {@link IntBuffer} view of the {@code delta_frame_id_minus_1} field. */
-        @NativeType("uint32_t[STD_VIDEO_AV1_REFS_PER_FRAME]")
-        public IntBuffer delta_frame_id_minus_1() { return StdVideoEncodeAV1PictureInfo.ndelta_frame_id_minus_1(address()); }
+        public @NativeType("uint32_t[STD_VIDEO_AV1_REFS_PER_FRAME]") IntBuffer delta_frame_id_minus_1() { return StdVideoEncodeAV1PictureInfo.ndelta_frame_id_minus_1(address()); }
         /** @return the value at the specified index of the {@code delta_frame_id_minus_1} field. */
-        @NativeType("uint32_t")
-        public int delta_frame_id_minus_1(int index) { return StdVideoEncodeAV1PictureInfo.ndelta_frame_id_minus_1(address(), index); }
+        public @NativeType("uint32_t") int delta_frame_id_minus_1(int index) { return StdVideoEncodeAV1PictureInfo.ndelta_frame_id_minus_1(address(), index); }
         /** @return a {@link StdVideoAV1TileInfo} view of the struct pointed to by the {@code pTileInfo} field. */
-        @NativeType("StdVideoAV1TileInfo const *")
-        public StdVideoAV1TileInfo pTileInfo() { return StdVideoEncodeAV1PictureInfo.npTileInfo(address()); }
+        public @NativeType("StdVideoAV1TileInfo const *") StdVideoAV1TileInfo pTileInfo() { return StdVideoEncodeAV1PictureInfo.npTileInfo(address()); }
         /** @return a {@link StdVideoAV1Quantization} view of the struct pointed to by the {@code pQuantization} field. */
-        @NativeType("StdVideoAV1Quantization const *")
-        public StdVideoAV1Quantization pQuantization() { return StdVideoEncodeAV1PictureInfo.npQuantization(address()); }
+        public @NativeType("StdVideoAV1Quantization const *") StdVideoAV1Quantization pQuantization() { return StdVideoEncodeAV1PictureInfo.npQuantization(address()); }
         /** @return a {@link StdVideoAV1Segmentation} view of the struct pointed to by the {@code pSegmentation} field. */
-        @NativeType("StdVideoAV1Segmentation const *")
-        public StdVideoAV1Segmentation pSegmentation() { return StdVideoEncodeAV1PictureInfo.npSegmentation(address()); }
+        public @NativeType("StdVideoAV1Segmentation const *") StdVideoAV1Segmentation pSegmentation() { return StdVideoEncodeAV1PictureInfo.npSegmentation(address()); }
         /** @return a {@link StdVideoAV1LoopFilter} view of the struct pointed to by the {@code pLoopFilter} field. */
-        @NativeType("StdVideoAV1LoopFilter const *")
-        public StdVideoAV1LoopFilter pLoopFilter() { return StdVideoEncodeAV1PictureInfo.npLoopFilter(address()); }
+        public @NativeType("StdVideoAV1LoopFilter const *") StdVideoAV1LoopFilter pLoopFilter() { return StdVideoEncodeAV1PictureInfo.npLoopFilter(address()); }
         /** @return a {@link StdVideoAV1CDEF} view of the struct pointed to by the {@code pCDEF} field. */
-        @NativeType("StdVideoAV1CDEF const *")
-        public StdVideoAV1CDEF pCDEF() { return StdVideoEncodeAV1PictureInfo.npCDEF(address()); }
+        public @NativeType("StdVideoAV1CDEF const *") StdVideoAV1CDEF pCDEF() { return StdVideoEncodeAV1PictureInfo.npCDEF(address()); }
         /** @return a {@link StdVideoAV1LoopRestoration} view of the struct pointed to by the {@code pLoopRestoration} field. */
-        @NativeType("StdVideoAV1LoopRestoration const *")
-        public StdVideoAV1LoopRestoration pLoopRestoration() { return StdVideoEncodeAV1PictureInfo.npLoopRestoration(address()); }
+        public @NativeType("StdVideoAV1LoopRestoration const *") StdVideoAV1LoopRestoration pLoopRestoration() { return StdVideoEncodeAV1PictureInfo.npLoopRestoration(address()); }
         /** @return a {@link StdVideoAV1GlobalMotion} view of the struct pointed to by the {@code pGlobalMotion} field. */
-        @NativeType("StdVideoAV1GlobalMotion const *")
-        public StdVideoAV1GlobalMotion pGlobalMotion() { return StdVideoEncodeAV1PictureInfo.npGlobalMotion(address()); }
+        public @NativeType("StdVideoAV1GlobalMotion const *") StdVideoAV1GlobalMotion pGlobalMotion() { return StdVideoEncodeAV1PictureInfo.npGlobalMotion(address()); }
         /** @return a {@link StdVideoEncodeAV1ExtensionHeader} view of the struct pointed to by the {@code pExtensionHeader} field. */
-        @NativeType("StdVideoEncodeAV1ExtensionHeader const *")
-        public StdVideoEncodeAV1ExtensionHeader pExtensionHeader() { return StdVideoEncodeAV1PictureInfo.npExtensionHeader(address()); }
+        public @NativeType("StdVideoEncodeAV1ExtensionHeader const *") StdVideoEncodeAV1ExtensionHeader pExtensionHeader() { return StdVideoEncodeAV1PictureInfo.npExtensionHeader(address()); }
         /** @return a {@link IntBuffer} view of the data pointed to by the {@code pBufferRemovalTimes} field. */
-        @NativeType("uint32_t const *")
-        public IntBuffer pBufferRemovalTimes(int capacity) { return StdVideoEncodeAV1PictureInfo.npBufferRemovalTimes(address(), capacity); }
+        public @NativeType("uint32_t const *") IntBuffer pBufferRemovalTimes(int capacity) { return StdVideoEncodeAV1PictureInfo.npBufferRemovalTimes(address(), capacity); }
 
         /** Copies the specified {@link StdVideoEncodeAV1PictureInfoFlags} to the {@code flags} field. */
         public StdVideoEncodeAV1PictureInfo.Buffer flags(StdVideoEncodeAV1PictureInfoFlags value) { StdVideoEncodeAV1PictureInfo.nflags(address(), value); return this; }

@@ -5,12 +5,24 @@
  */
 package org.lwjgl.vulkan;
 
+import java.lang.foreign.*;
+
 import org.lwjgl.system.*;
+import org.lwjgl.system.ffm.*;
 
 import static org.lwjgl.system.Checks.*;
-import static org.lwjgl.system.JNI.*;
+import static org.lwjgl.system.ffm.FFM.*;
 
 public class KHRCopyMemoryIndirect {
+
+    public static final Binding $ = ffmGenerate(Binding.class, VK.LIBRARY_CONFIG);
+
+    @FFMFunctionAddress
+    @FFMPrefix("vk")
+    public interface Binding {
+        void CmdCopyMemoryIndirectKHR(MemorySegment __functionAddress, @FFMPointer long commandBuffer, @FFMPointer long pCopyMemoryIndirectInfo);
+        void CmdCopyMemoryToImageIndirectKHR(MemorySegment __functionAddress, @FFMPointer long commandBuffer, @FFMPointer long pCopyMemoryToImageIndirectInfo);
+    }
 
     public static final int VK_KHR_COPY_MEMORY_INDIRECT_SPEC_VERSION = 1;
 
@@ -39,11 +51,8 @@ public class KHRCopyMemoryIndirect {
 
     /** {@code void vkCmdCopyMemoryIndirectKHR(VkCommandBuffer commandBuffer, VkCopyMemoryIndirectInfoKHR const * pCopyMemoryIndirectInfo)} */
     public static void nvkCmdCopyMemoryIndirectKHR(VkCommandBuffer commandBuffer, long pCopyMemoryIndirectInfo) {
-        long __functionAddress = commandBuffer.getCapabilities().vkCmdCopyMemoryIndirectKHR;
-        if (CHECKS) {
-            check(__functionAddress);
-        }
-        callPPV(commandBuffer.address(), pCopyMemoryIndirectInfo, __functionAddress);
+        var __functionAddress = commandBuffer.capabilities().vkCmdCopyMemoryIndirectKHR;
+        $.CmdCopyMemoryIndirectKHR(__functionAddress, commandBuffer.address(), pCopyMemoryIndirectInfo);
     }
 
     /** {@code void vkCmdCopyMemoryIndirectKHR(VkCommandBuffer commandBuffer, VkCopyMemoryIndirectInfoKHR const * pCopyMemoryIndirectInfo)} */
@@ -55,12 +64,11 @@ public class KHRCopyMemoryIndirect {
 
     /** {@code void vkCmdCopyMemoryToImageIndirectKHR(VkCommandBuffer commandBuffer, VkCopyMemoryToImageIndirectInfoKHR const * pCopyMemoryToImageIndirectInfo)} */
     public static void nvkCmdCopyMemoryToImageIndirectKHR(VkCommandBuffer commandBuffer, long pCopyMemoryToImageIndirectInfo) {
-        long __functionAddress = commandBuffer.getCapabilities().vkCmdCopyMemoryToImageIndirectKHR;
+        var __functionAddress = commandBuffer.capabilities().vkCmdCopyMemoryToImageIndirectKHR;
         if (CHECKS) {
-            check(__functionAddress);
             VkCopyMemoryToImageIndirectInfoKHR.validate(pCopyMemoryToImageIndirectInfo);
         }
-        callPPV(commandBuffer.address(), pCopyMemoryToImageIndirectInfo, __functionAddress);
+        $.CmdCopyMemoryToImageIndirectKHR(__functionAddress, commandBuffer.address(), pCopyMemoryToImageIndirectInfo);
     }
 
     /** {@code void vkCmdCopyMemoryToImageIndirectKHR(VkCommandBuffer commandBuffer, VkCopyMemoryToImageIndirectInfoKHR const * pCopyMemoryToImageIndirectInfo)} */

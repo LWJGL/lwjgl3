@@ -13,7 +13,6 @@ import org.lwjgl.*;
 import org.lwjgl.system.*;
 
 import static org.lwjgl.system.MemoryUtil.*;
-import static org.lwjgl.system.MemoryStack.*;
 
 /**
  * <pre>{@code
@@ -44,7 +43,7 @@ public class VkVideoEncodeH264GopRemainingFrameInfoKHR extends Struct<VkVideoEnc
         GOPREMAININGB;
 
     static {
-        Layout layout = __struct(
+        var layout = __struct(
             __member(4),
             __member(POINTER_SIZE),
             __member(4),
@@ -80,30 +79,25 @@ public class VkVideoEncodeH264GopRemainingFrameInfoKHR extends Struct<VkVideoEnc
      * <p>The created instance holds a strong reference to the container object.</p>
      */
     public VkVideoEncodeH264GopRemainingFrameInfoKHR(ByteBuffer container) {
-        super(memAddress(container), __checkContainer(container, SIZEOF));
+        __checkContainer(container, SIZEOF);
+        super(memAddress(container), container);
     }
 
     @Override
     public int sizeof() { return SIZEOF; }
 
     /** @return the value of the {@code sType} field. */
-    @NativeType("VkStructureType")
-    public int sType() { return nsType(address()); }
+    public @NativeType("VkStructureType") int sType() { return nsType(address()); }
     /** @return the value of the {@code pNext} field. */
-    @NativeType("void const *")
-    public long pNext() { return npNext(address()); }
+    public @NativeType("void const *") long pNext() { return npNext(address()); }
     /** @return the value of the {@code useGopRemainingFrames} field. */
-    @NativeType("VkBool32")
-    public boolean useGopRemainingFrames() { return nuseGopRemainingFrames(address()) != 0; }
+    public @NativeType("VkBool32") boolean useGopRemainingFrames() { return nuseGopRemainingFrames(address()) != 0; }
     /** @return the value of the {@code gopRemainingI} field. */
-    @NativeType("uint32_t")
-    public int gopRemainingI() { return ngopRemainingI(address()); }
+    public @NativeType("uint32_t") int gopRemainingI() { return ngopRemainingI(address()); }
     /** @return the value of the {@code gopRemainingP} field. */
-    @NativeType("uint32_t")
-    public int gopRemainingP() { return ngopRemainingP(address()); }
+    public @NativeType("uint32_t") int gopRemainingP() { return ngopRemainingP(address()); }
     /** @return the value of the {@code gopRemainingB} field. */
-    @NativeType("uint32_t")
-    public int gopRemainingB() { return ngopRemainingB(address()); }
+    public @NativeType("uint32_t") int gopRemainingB() { return ngopRemainingB(address()); }
 
     /** Sets the specified value to the {@code sType} field. */
     public VkVideoEncodeH264GopRemainingFrameInfoKHR sType(@NativeType("VkStructureType") int value) { nsType(address(), value); return this; }
@@ -135,7 +129,6 @@ public class VkVideoEncodeH264GopRemainingFrameInfoKHR extends Struct<VkVideoEnc
         gopRemainingI(gopRemainingI);
         gopRemainingP(gopRemainingP);
         gopRemainingB(gopRemainingB);
-
         return this;
     }
 
@@ -165,7 +158,7 @@ public class VkVideoEncodeH264GopRemainingFrameInfoKHR extends Struct<VkVideoEnc
 
     /** Returns a new {@code VkVideoEncodeH264GopRemainingFrameInfoKHR} instance allocated with {@link BufferUtils}. */
     public static VkVideoEncodeH264GopRemainingFrameInfoKHR create() {
-        ByteBuffer container = BufferUtils.createByteBuffer(SIZEOF);
+        var container = BufferUtils.createByteBuffer(SIZEOF);
         return new VkVideoEncodeH264GopRemainingFrameInfoKHR(memAddress(container), container);
     }
 
@@ -203,7 +196,7 @@ public class VkVideoEncodeH264GopRemainingFrameInfoKHR extends Struct<VkVideoEnc
      * @param capacity the buffer capacity
      */
     public static VkVideoEncodeH264GopRemainingFrameInfoKHR.Buffer create(int capacity) {
-        ByteBuffer container = __create(capacity, SIZEOF);
+        var container = __create(capacity, SIZEOF);
         return new Buffer(memAddress(container), container, -1, 0, capacity, capacity);
     }
 
@@ -262,17 +255,17 @@ public class VkVideoEncodeH264GopRemainingFrameInfoKHR extends Struct<VkVideoEnc
 
     // -----------------------------------
 
-    /** Unsafe version of {@link #sType}. */
+    /** Unsafe version of {@link #sType() sType}. */
     public static int nsType(long struct) { return memGetInt(struct + VkVideoEncodeH264GopRemainingFrameInfoKHR.STYPE); }
-    /** Unsafe version of {@link #pNext}. */
+    /** Unsafe version of {@link #pNext() pNext}. */
     public static long npNext(long struct) { return memGetAddress(struct + VkVideoEncodeH264GopRemainingFrameInfoKHR.PNEXT); }
-    /** Unsafe version of {@link #useGopRemainingFrames}. */
+    /** Unsafe version of {@link #useGopRemainingFrames() useGopRemainingFrames}. */
     public static int nuseGopRemainingFrames(long struct) { return memGetInt(struct + VkVideoEncodeH264GopRemainingFrameInfoKHR.USEGOPREMAININGFRAMES); }
-    /** Unsafe version of {@link #gopRemainingI}. */
+    /** Unsafe version of {@link #gopRemainingI() gopRemainingI}. */
     public static int ngopRemainingI(long struct) { return memGetInt(struct + VkVideoEncodeH264GopRemainingFrameInfoKHR.GOPREMAININGI); }
-    /** Unsafe version of {@link #gopRemainingP}. */
+    /** Unsafe version of {@link #gopRemainingP() gopRemainingP}. */
     public static int ngopRemainingP(long struct) { return memGetInt(struct + VkVideoEncodeH264GopRemainingFrameInfoKHR.GOPREMAININGP); }
-    /** Unsafe version of {@link #gopRemainingB}. */
+    /** Unsafe version of {@link #gopRemainingB() gopRemainingB}. */
     public static int ngopRemainingB(long struct) { return memGetInt(struct + VkVideoEncodeH264GopRemainingFrameInfoKHR.GOPREMAININGB); }
 
     /** Unsafe version of {@link #sType(int) sType}. */
@@ -332,23 +325,17 @@ public class VkVideoEncodeH264GopRemainingFrameInfoKHR extends Struct<VkVideoEnc
         }
 
         /** @return the value of the {@code sType} field. */
-        @NativeType("VkStructureType")
-        public int sType() { return VkVideoEncodeH264GopRemainingFrameInfoKHR.nsType(address()); }
+        public @NativeType("VkStructureType") int sType() { return VkVideoEncodeH264GopRemainingFrameInfoKHR.nsType(address()); }
         /** @return the value of the {@code pNext} field. */
-        @NativeType("void const *")
-        public long pNext() { return VkVideoEncodeH264GopRemainingFrameInfoKHR.npNext(address()); }
+        public @NativeType("void const *") long pNext() { return VkVideoEncodeH264GopRemainingFrameInfoKHR.npNext(address()); }
         /** @return the value of the {@code useGopRemainingFrames} field. */
-        @NativeType("VkBool32")
-        public boolean useGopRemainingFrames() { return VkVideoEncodeH264GopRemainingFrameInfoKHR.nuseGopRemainingFrames(address()) != 0; }
+        public @NativeType("VkBool32") boolean useGopRemainingFrames() { return VkVideoEncodeH264GopRemainingFrameInfoKHR.nuseGopRemainingFrames(address()) != 0; }
         /** @return the value of the {@code gopRemainingI} field. */
-        @NativeType("uint32_t")
-        public int gopRemainingI() { return VkVideoEncodeH264GopRemainingFrameInfoKHR.ngopRemainingI(address()); }
+        public @NativeType("uint32_t") int gopRemainingI() { return VkVideoEncodeH264GopRemainingFrameInfoKHR.ngopRemainingI(address()); }
         /** @return the value of the {@code gopRemainingP} field. */
-        @NativeType("uint32_t")
-        public int gopRemainingP() { return VkVideoEncodeH264GopRemainingFrameInfoKHR.ngopRemainingP(address()); }
+        public @NativeType("uint32_t") int gopRemainingP() { return VkVideoEncodeH264GopRemainingFrameInfoKHR.ngopRemainingP(address()); }
         /** @return the value of the {@code gopRemainingB} field. */
-        @NativeType("uint32_t")
-        public int gopRemainingB() { return VkVideoEncodeH264GopRemainingFrameInfoKHR.ngopRemainingB(address()); }
+        public @NativeType("uint32_t") int gopRemainingB() { return VkVideoEncodeH264GopRemainingFrameInfoKHR.ngopRemainingB(address()); }
 
         /** Sets the specified value to the {@code sType} field. */
         public VkVideoEncodeH264GopRemainingFrameInfoKHR.Buffer sType(@NativeType("VkStructureType") int value) { VkVideoEncodeH264GopRemainingFrameInfoKHR.nsType(address(), value); return this; }

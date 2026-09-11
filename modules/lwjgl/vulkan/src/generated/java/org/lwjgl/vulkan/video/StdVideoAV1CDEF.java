@@ -14,8 +14,6 @@ import org.lwjgl.system.*;
 
 import static org.lwjgl.system.Checks.*;
 import static org.lwjgl.system.MemoryUtil.*;
-import static org.lwjgl.system.MemoryStack.*;
-
 import static org.lwjgl.vulkan.video.STDVulkanVideoCodecAV1.*;
 
 /**
@@ -47,7 +45,7 @@ public class StdVideoAV1CDEF extends Struct<StdVideoAV1CDEF> implements NativeRe
         CDEF_UV_SEC_STRENGTH;
 
     static {
-        Layout layout = __struct(
+        var layout = __struct(
             __member(1),
             __member(1),
             __array(1, STD_VIDEO_AV1_MAX_CDEF_FILTER_STRENGTHS),
@@ -83,42 +81,33 @@ public class StdVideoAV1CDEF extends Struct<StdVideoAV1CDEF> implements NativeRe
      * <p>The created instance holds a strong reference to the container object.</p>
      */
     public StdVideoAV1CDEF(ByteBuffer container) {
-        super(memAddress(container), __checkContainer(container, SIZEOF));
+        __checkContainer(container, SIZEOF);
+        super(memAddress(container), container);
     }
 
     @Override
     public int sizeof() { return SIZEOF; }
 
     /** @return the value of the {@code cdef_damping_minus_3} field. */
-    @NativeType("uint8_t")
-    public byte cdef_damping_minus_3() { return ncdef_damping_minus_3(address()); }
+    public @NativeType("uint8_t") byte cdef_damping_minus_3() { return ncdef_damping_minus_3(address()); }
     /** @return the value of the {@code cdef_bits} field. */
-    @NativeType("uint8_t")
-    public byte cdef_bits() { return ncdef_bits(address()); }
+    public @NativeType("uint8_t") byte cdef_bits() { return ncdef_bits(address()); }
     /** @return a {@link ByteBuffer} view of the {@code cdef_y_pri_strength} field. */
-    @NativeType("uint8_t[STD_VIDEO_AV1_MAX_CDEF_FILTER_STRENGTHS]")
-    public ByteBuffer cdef_y_pri_strength() { return ncdef_y_pri_strength(address()); }
+    public @NativeType("uint8_t[STD_VIDEO_AV1_MAX_CDEF_FILTER_STRENGTHS]") ByteBuffer cdef_y_pri_strength() { return ncdef_y_pri_strength(address()); }
     /** @return the value at the specified index of the {@code cdef_y_pri_strength} field. */
-    @NativeType("uint8_t")
-    public byte cdef_y_pri_strength(int index) { return ncdef_y_pri_strength(address(), index); }
+    public @NativeType("uint8_t") byte cdef_y_pri_strength(int index) { return ncdef_y_pri_strength(address(), index); }
     /** @return a {@link ByteBuffer} view of the {@code cdef_y_sec_strength} field. */
-    @NativeType("uint8_t[STD_VIDEO_AV1_MAX_CDEF_FILTER_STRENGTHS]")
-    public ByteBuffer cdef_y_sec_strength() { return ncdef_y_sec_strength(address()); }
+    public @NativeType("uint8_t[STD_VIDEO_AV1_MAX_CDEF_FILTER_STRENGTHS]") ByteBuffer cdef_y_sec_strength() { return ncdef_y_sec_strength(address()); }
     /** @return the value at the specified index of the {@code cdef_y_sec_strength} field. */
-    @NativeType("uint8_t")
-    public byte cdef_y_sec_strength(int index) { return ncdef_y_sec_strength(address(), index); }
+    public @NativeType("uint8_t") byte cdef_y_sec_strength(int index) { return ncdef_y_sec_strength(address(), index); }
     /** @return a {@link ByteBuffer} view of the {@code cdef_uv_pri_strength} field. */
-    @NativeType("uint8_t[STD_VIDEO_AV1_MAX_CDEF_FILTER_STRENGTHS]")
-    public ByteBuffer cdef_uv_pri_strength() { return ncdef_uv_pri_strength(address()); }
+    public @NativeType("uint8_t[STD_VIDEO_AV1_MAX_CDEF_FILTER_STRENGTHS]") ByteBuffer cdef_uv_pri_strength() { return ncdef_uv_pri_strength(address()); }
     /** @return the value at the specified index of the {@code cdef_uv_pri_strength} field. */
-    @NativeType("uint8_t")
-    public byte cdef_uv_pri_strength(int index) { return ncdef_uv_pri_strength(address(), index); }
+    public @NativeType("uint8_t") byte cdef_uv_pri_strength(int index) { return ncdef_uv_pri_strength(address(), index); }
     /** @return a {@link ByteBuffer} view of the {@code cdef_uv_sec_strength} field. */
-    @NativeType("uint8_t[STD_VIDEO_AV1_MAX_CDEF_FILTER_STRENGTHS]")
-    public ByteBuffer cdef_uv_sec_strength() { return ncdef_uv_sec_strength(address()); }
+    public @NativeType("uint8_t[STD_VIDEO_AV1_MAX_CDEF_FILTER_STRENGTHS]") ByteBuffer cdef_uv_sec_strength() { return ncdef_uv_sec_strength(address()); }
     /** @return the value at the specified index of the {@code cdef_uv_sec_strength} field. */
-    @NativeType("uint8_t")
-    public byte cdef_uv_sec_strength(int index) { return ncdef_uv_sec_strength(address(), index); }
+    public @NativeType("uint8_t") byte cdef_uv_sec_strength(int index) { return ncdef_uv_sec_strength(address(), index); }
 
     /** Sets the specified value to the {@code cdef_damping_minus_3} field. */
     public StdVideoAV1CDEF cdef_damping_minus_3(@NativeType("uint8_t") byte value) { ncdef_damping_minus_3(address(), value); return this; }
@@ -156,7 +145,6 @@ public class StdVideoAV1CDEF extends Struct<StdVideoAV1CDEF> implements NativeRe
         cdef_y_sec_strength(cdef_y_sec_strength);
         cdef_uv_pri_strength(cdef_uv_pri_strength);
         cdef_uv_sec_strength(cdef_uv_sec_strength);
-
         return this;
     }
 
@@ -186,7 +174,7 @@ public class StdVideoAV1CDEF extends Struct<StdVideoAV1CDEF> implements NativeRe
 
     /** Returns a new {@code StdVideoAV1CDEF} instance allocated with {@link BufferUtils}. */
     public static StdVideoAV1CDEF create() {
-        ByteBuffer container = BufferUtils.createByteBuffer(SIZEOF);
+        var container = BufferUtils.createByteBuffer(SIZEOF);
         return new StdVideoAV1CDEF(memAddress(container), container);
     }
 
@@ -224,7 +212,7 @@ public class StdVideoAV1CDEF extends Struct<StdVideoAV1CDEF> implements NativeRe
      * @param capacity the buffer capacity
      */
     public static StdVideoAV1CDEF.Buffer create(int capacity) {
-        ByteBuffer container = __create(capacity, SIZEOF);
+        var container = __create(capacity, SIZEOF);
         return new Buffer(memAddress(container), container, -1, 0, capacity, capacity);
     }
 
@@ -283,34 +271,26 @@ public class StdVideoAV1CDEF extends Struct<StdVideoAV1CDEF> implements NativeRe
 
     // -----------------------------------
 
-    /** Unsafe version of {@link #cdef_damping_minus_3}. */
+    /** Unsafe version of {@link #cdef_damping_minus_3() cdef_damping_minus_3}. */
     public static byte ncdef_damping_minus_3(long struct) { return memGetByte(struct + StdVideoAV1CDEF.CDEF_DAMPING_MINUS_3); }
-    /** Unsafe version of {@link #cdef_bits}. */
+    /** Unsafe version of {@link #cdef_bits() cdef_bits}. */
     public static byte ncdef_bits(long struct) { return memGetByte(struct + StdVideoAV1CDEF.CDEF_BITS); }
-    /** Unsafe version of {@link #cdef_y_pri_strength}. */
+    /** Unsafe version of {@link #cdef_y_pri_strength() cdef_y_pri_strength}. */
     public static ByteBuffer ncdef_y_pri_strength(long struct) { return memByteBuffer(struct + StdVideoAV1CDEF.CDEF_Y_PRI_STRENGTH, STD_VIDEO_AV1_MAX_CDEF_FILTER_STRENGTHS); }
     /** Unsafe version of {@link #cdef_y_pri_strength(int) cdef_y_pri_strength}. */
-    public static byte ncdef_y_pri_strength(long struct, int index) {
-        return memGetByte(struct + StdVideoAV1CDEF.CDEF_Y_PRI_STRENGTH + check(index, STD_VIDEO_AV1_MAX_CDEF_FILTER_STRENGTHS) * 1);
-    }
-    /** Unsafe version of {@link #cdef_y_sec_strength}. */
+    public static byte ncdef_y_pri_strength(long struct, int index) { return memGetByte(struct + StdVideoAV1CDEF.CDEF_Y_PRI_STRENGTH + check(index, STD_VIDEO_AV1_MAX_CDEF_FILTER_STRENGTHS) * 1); }
+    /** Unsafe version of {@link #cdef_y_sec_strength() cdef_y_sec_strength}. */
     public static ByteBuffer ncdef_y_sec_strength(long struct) { return memByteBuffer(struct + StdVideoAV1CDEF.CDEF_Y_SEC_STRENGTH, STD_VIDEO_AV1_MAX_CDEF_FILTER_STRENGTHS); }
     /** Unsafe version of {@link #cdef_y_sec_strength(int) cdef_y_sec_strength}. */
-    public static byte ncdef_y_sec_strength(long struct, int index) {
-        return memGetByte(struct + StdVideoAV1CDEF.CDEF_Y_SEC_STRENGTH + check(index, STD_VIDEO_AV1_MAX_CDEF_FILTER_STRENGTHS) * 1);
-    }
-    /** Unsafe version of {@link #cdef_uv_pri_strength}. */
+    public static byte ncdef_y_sec_strength(long struct, int index) { return memGetByte(struct + StdVideoAV1CDEF.CDEF_Y_SEC_STRENGTH + check(index, STD_VIDEO_AV1_MAX_CDEF_FILTER_STRENGTHS) * 1); }
+    /** Unsafe version of {@link #cdef_uv_pri_strength() cdef_uv_pri_strength}. */
     public static ByteBuffer ncdef_uv_pri_strength(long struct) { return memByteBuffer(struct + StdVideoAV1CDEF.CDEF_UV_PRI_STRENGTH, STD_VIDEO_AV1_MAX_CDEF_FILTER_STRENGTHS); }
     /** Unsafe version of {@link #cdef_uv_pri_strength(int) cdef_uv_pri_strength}. */
-    public static byte ncdef_uv_pri_strength(long struct, int index) {
-        return memGetByte(struct + StdVideoAV1CDEF.CDEF_UV_PRI_STRENGTH + check(index, STD_VIDEO_AV1_MAX_CDEF_FILTER_STRENGTHS) * 1);
-    }
-    /** Unsafe version of {@link #cdef_uv_sec_strength}. */
+    public static byte ncdef_uv_pri_strength(long struct, int index) { return memGetByte(struct + StdVideoAV1CDEF.CDEF_UV_PRI_STRENGTH + check(index, STD_VIDEO_AV1_MAX_CDEF_FILTER_STRENGTHS) * 1); }
+    /** Unsafe version of {@link #cdef_uv_sec_strength() cdef_uv_sec_strength}. */
     public static ByteBuffer ncdef_uv_sec_strength(long struct) { return memByteBuffer(struct + StdVideoAV1CDEF.CDEF_UV_SEC_STRENGTH, STD_VIDEO_AV1_MAX_CDEF_FILTER_STRENGTHS); }
     /** Unsafe version of {@link #cdef_uv_sec_strength(int) cdef_uv_sec_strength}. */
-    public static byte ncdef_uv_sec_strength(long struct, int index) {
-        return memGetByte(struct + StdVideoAV1CDEF.CDEF_UV_SEC_STRENGTH + check(index, STD_VIDEO_AV1_MAX_CDEF_FILTER_STRENGTHS) * 1);
-    }
+    public static byte ncdef_uv_sec_strength(long struct, int index) { return memGetByte(struct + StdVideoAV1CDEF.CDEF_UV_SEC_STRENGTH + check(index, STD_VIDEO_AV1_MAX_CDEF_FILTER_STRENGTHS) * 1); }
 
     /** Unsafe version of {@link #cdef_damping_minus_3(byte) cdef_damping_minus_3}. */
     public static void ncdef_damping_minus_3(long struct, byte value) { memPutByte(struct + StdVideoAV1CDEF.CDEF_DAMPING_MINUS_3, value); }
@@ -318,40 +298,40 @@ public class StdVideoAV1CDEF extends Struct<StdVideoAV1CDEF> implements NativeRe
     public static void ncdef_bits(long struct, byte value) { memPutByte(struct + StdVideoAV1CDEF.CDEF_BITS, value); }
     /** Unsafe version of {@link #cdef_y_pri_strength(ByteBuffer) cdef_y_pri_strength}. */
     public static void ncdef_y_pri_strength(long struct, ByteBuffer value) {
-        if (CHECKS) { checkGT(value, STD_VIDEO_AV1_MAX_CDEF_FILTER_STRENGTHS); }
+        if (CHECKS) {
+            checkGT(value, STD_VIDEO_AV1_MAX_CDEF_FILTER_STRENGTHS);
+        }
         memCopy(memAddress(value), struct + StdVideoAV1CDEF.CDEF_Y_PRI_STRENGTH, value.remaining() * 1);
     }
     /** Unsafe version of {@link #cdef_y_pri_strength(int, byte) cdef_y_pri_strength}. */
-    public static void ncdef_y_pri_strength(long struct, int index, byte value) {
-        memPutByte(struct + StdVideoAV1CDEF.CDEF_Y_PRI_STRENGTH + check(index, STD_VIDEO_AV1_MAX_CDEF_FILTER_STRENGTHS) * 1, value);
-    }
+    public static void ncdef_y_pri_strength(long struct, int index, byte value) { memPutByte(struct + StdVideoAV1CDEF.CDEF_Y_PRI_STRENGTH + check(index, STD_VIDEO_AV1_MAX_CDEF_FILTER_STRENGTHS) * 1, value); }
     /** Unsafe version of {@link #cdef_y_sec_strength(ByteBuffer) cdef_y_sec_strength}. */
     public static void ncdef_y_sec_strength(long struct, ByteBuffer value) {
-        if (CHECKS) { checkGT(value, STD_VIDEO_AV1_MAX_CDEF_FILTER_STRENGTHS); }
+        if (CHECKS) {
+            checkGT(value, STD_VIDEO_AV1_MAX_CDEF_FILTER_STRENGTHS);
+        }
         memCopy(memAddress(value), struct + StdVideoAV1CDEF.CDEF_Y_SEC_STRENGTH, value.remaining() * 1);
     }
     /** Unsafe version of {@link #cdef_y_sec_strength(int, byte) cdef_y_sec_strength}. */
-    public static void ncdef_y_sec_strength(long struct, int index, byte value) {
-        memPutByte(struct + StdVideoAV1CDEF.CDEF_Y_SEC_STRENGTH + check(index, STD_VIDEO_AV1_MAX_CDEF_FILTER_STRENGTHS) * 1, value);
-    }
+    public static void ncdef_y_sec_strength(long struct, int index, byte value) { memPutByte(struct + StdVideoAV1CDEF.CDEF_Y_SEC_STRENGTH + check(index, STD_VIDEO_AV1_MAX_CDEF_FILTER_STRENGTHS) * 1, value); }
     /** Unsafe version of {@link #cdef_uv_pri_strength(ByteBuffer) cdef_uv_pri_strength}. */
     public static void ncdef_uv_pri_strength(long struct, ByteBuffer value) {
-        if (CHECKS) { checkGT(value, STD_VIDEO_AV1_MAX_CDEF_FILTER_STRENGTHS); }
+        if (CHECKS) {
+            checkGT(value, STD_VIDEO_AV1_MAX_CDEF_FILTER_STRENGTHS);
+        }
         memCopy(memAddress(value), struct + StdVideoAV1CDEF.CDEF_UV_PRI_STRENGTH, value.remaining() * 1);
     }
     /** Unsafe version of {@link #cdef_uv_pri_strength(int, byte) cdef_uv_pri_strength}. */
-    public static void ncdef_uv_pri_strength(long struct, int index, byte value) {
-        memPutByte(struct + StdVideoAV1CDEF.CDEF_UV_PRI_STRENGTH + check(index, STD_VIDEO_AV1_MAX_CDEF_FILTER_STRENGTHS) * 1, value);
-    }
+    public static void ncdef_uv_pri_strength(long struct, int index, byte value) { memPutByte(struct + StdVideoAV1CDEF.CDEF_UV_PRI_STRENGTH + check(index, STD_VIDEO_AV1_MAX_CDEF_FILTER_STRENGTHS) * 1, value); }
     /** Unsafe version of {@link #cdef_uv_sec_strength(ByteBuffer) cdef_uv_sec_strength}. */
     public static void ncdef_uv_sec_strength(long struct, ByteBuffer value) {
-        if (CHECKS) { checkGT(value, STD_VIDEO_AV1_MAX_CDEF_FILTER_STRENGTHS); }
+        if (CHECKS) {
+            checkGT(value, STD_VIDEO_AV1_MAX_CDEF_FILTER_STRENGTHS);
+        }
         memCopy(memAddress(value), struct + StdVideoAV1CDEF.CDEF_UV_SEC_STRENGTH, value.remaining() * 1);
     }
     /** Unsafe version of {@link #cdef_uv_sec_strength(int, byte) cdef_uv_sec_strength}. */
-    public static void ncdef_uv_sec_strength(long struct, int index, byte value) {
-        memPutByte(struct + StdVideoAV1CDEF.CDEF_UV_SEC_STRENGTH + check(index, STD_VIDEO_AV1_MAX_CDEF_FILTER_STRENGTHS) * 1, value);
-    }
+    public static void ncdef_uv_sec_strength(long struct, int index, byte value) { memPutByte(struct + StdVideoAV1CDEF.CDEF_UV_SEC_STRENGTH + check(index, STD_VIDEO_AV1_MAX_CDEF_FILTER_STRENGTHS) * 1, value); }
 
     // -----------------------------------
 
@@ -397,35 +377,25 @@ public class StdVideoAV1CDEF extends Struct<StdVideoAV1CDEF> implements NativeRe
         }
 
         /** @return the value of the {@code cdef_damping_minus_3} field. */
-        @NativeType("uint8_t")
-        public byte cdef_damping_minus_3() { return StdVideoAV1CDEF.ncdef_damping_minus_3(address()); }
+        public @NativeType("uint8_t") byte cdef_damping_minus_3() { return StdVideoAV1CDEF.ncdef_damping_minus_3(address()); }
         /** @return the value of the {@code cdef_bits} field. */
-        @NativeType("uint8_t")
-        public byte cdef_bits() { return StdVideoAV1CDEF.ncdef_bits(address()); }
+        public @NativeType("uint8_t") byte cdef_bits() { return StdVideoAV1CDEF.ncdef_bits(address()); }
         /** @return a {@link ByteBuffer} view of the {@code cdef_y_pri_strength} field. */
-        @NativeType("uint8_t[STD_VIDEO_AV1_MAX_CDEF_FILTER_STRENGTHS]")
-        public ByteBuffer cdef_y_pri_strength() { return StdVideoAV1CDEF.ncdef_y_pri_strength(address()); }
+        public @NativeType("uint8_t[STD_VIDEO_AV1_MAX_CDEF_FILTER_STRENGTHS]") ByteBuffer cdef_y_pri_strength() { return StdVideoAV1CDEF.ncdef_y_pri_strength(address()); }
         /** @return the value at the specified index of the {@code cdef_y_pri_strength} field. */
-        @NativeType("uint8_t")
-        public byte cdef_y_pri_strength(int index) { return StdVideoAV1CDEF.ncdef_y_pri_strength(address(), index); }
+        public @NativeType("uint8_t") byte cdef_y_pri_strength(int index) { return StdVideoAV1CDEF.ncdef_y_pri_strength(address(), index); }
         /** @return a {@link ByteBuffer} view of the {@code cdef_y_sec_strength} field. */
-        @NativeType("uint8_t[STD_VIDEO_AV1_MAX_CDEF_FILTER_STRENGTHS]")
-        public ByteBuffer cdef_y_sec_strength() { return StdVideoAV1CDEF.ncdef_y_sec_strength(address()); }
+        public @NativeType("uint8_t[STD_VIDEO_AV1_MAX_CDEF_FILTER_STRENGTHS]") ByteBuffer cdef_y_sec_strength() { return StdVideoAV1CDEF.ncdef_y_sec_strength(address()); }
         /** @return the value at the specified index of the {@code cdef_y_sec_strength} field. */
-        @NativeType("uint8_t")
-        public byte cdef_y_sec_strength(int index) { return StdVideoAV1CDEF.ncdef_y_sec_strength(address(), index); }
+        public @NativeType("uint8_t") byte cdef_y_sec_strength(int index) { return StdVideoAV1CDEF.ncdef_y_sec_strength(address(), index); }
         /** @return a {@link ByteBuffer} view of the {@code cdef_uv_pri_strength} field. */
-        @NativeType("uint8_t[STD_VIDEO_AV1_MAX_CDEF_FILTER_STRENGTHS]")
-        public ByteBuffer cdef_uv_pri_strength() { return StdVideoAV1CDEF.ncdef_uv_pri_strength(address()); }
+        public @NativeType("uint8_t[STD_VIDEO_AV1_MAX_CDEF_FILTER_STRENGTHS]") ByteBuffer cdef_uv_pri_strength() { return StdVideoAV1CDEF.ncdef_uv_pri_strength(address()); }
         /** @return the value at the specified index of the {@code cdef_uv_pri_strength} field. */
-        @NativeType("uint8_t")
-        public byte cdef_uv_pri_strength(int index) { return StdVideoAV1CDEF.ncdef_uv_pri_strength(address(), index); }
+        public @NativeType("uint8_t") byte cdef_uv_pri_strength(int index) { return StdVideoAV1CDEF.ncdef_uv_pri_strength(address(), index); }
         /** @return a {@link ByteBuffer} view of the {@code cdef_uv_sec_strength} field. */
-        @NativeType("uint8_t[STD_VIDEO_AV1_MAX_CDEF_FILTER_STRENGTHS]")
-        public ByteBuffer cdef_uv_sec_strength() { return StdVideoAV1CDEF.ncdef_uv_sec_strength(address()); }
+        public @NativeType("uint8_t[STD_VIDEO_AV1_MAX_CDEF_FILTER_STRENGTHS]") ByteBuffer cdef_uv_sec_strength() { return StdVideoAV1CDEF.ncdef_uv_sec_strength(address()); }
         /** @return the value at the specified index of the {@code cdef_uv_sec_strength} field. */
-        @NativeType("uint8_t")
-        public byte cdef_uv_sec_strength(int index) { return StdVideoAV1CDEF.ncdef_uv_sec_strength(address(), index); }
+        public @NativeType("uint8_t") byte cdef_uv_sec_strength(int index) { return StdVideoAV1CDEF.ncdef_uv_sec_strength(address(), index); }
 
         /** Sets the specified value to the {@code cdef_damping_minus_3} field. */
         public StdVideoAV1CDEF.Buffer cdef_damping_minus_3(@NativeType("uint8_t") byte value) { StdVideoAV1CDEF.ncdef_damping_minus_3(address(), value); return this; }

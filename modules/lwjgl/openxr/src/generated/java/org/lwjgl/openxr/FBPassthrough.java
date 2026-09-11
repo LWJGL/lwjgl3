@@ -5,15 +5,36 @@
  */
 package org.lwjgl.openxr;
 
-import org.lwjgl.*;
+import java.lang.foreign.*;
 
+import org.lwjgl.*;
 import org.lwjgl.system.*;
+import org.lwjgl.system.ffm.*;
 
 import static org.lwjgl.system.Checks.*;
-import static org.lwjgl.system.JNI.*;
 import static org.lwjgl.system.MemoryUtil.*;
+import static org.lwjgl.system.ffm.FFM.*;
 
 public class FBPassthrough {
+
+    public static final Binding $ = ffmGenerate(Binding.class, XR.LIBRARY_CONFIG);
+
+    @FFMFunctionAddress
+    @FFMPrefix("xr")
+    public interface Binding {
+        int CreatePassthroughFB(MemorySegment __functionAddress, @FFMPointer long session, @FFMPointer long createInfo, @FFMPointer long outPassthrough);
+        int DestroyPassthroughFB(MemorySegment __functionAddress, @FFMPointer long passthrough);
+        int PassthroughStartFB(MemorySegment __functionAddress, @FFMPointer long passthrough);
+        int PassthroughPauseFB(MemorySegment __functionAddress, @FFMPointer long passthrough);
+        int CreatePassthroughLayerFB(MemorySegment __functionAddress, @FFMPointer long session, @FFMPointer long createInfo, @FFMPointer long outLayer);
+        int DestroyPassthroughLayerFB(MemorySegment __functionAddress, @FFMPointer long layer);
+        int PassthroughLayerPauseFB(MemorySegment __functionAddress, @FFMPointer long layer);
+        int PassthroughLayerResumeFB(MemorySegment __functionAddress, @FFMPointer long layer);
+        int PassthroughLayerSetStyleFB(MemorySegment __functionAddress, @FFMPointer long layer, @FFMPointer long style);
+        int CreateGeometryInstanceFB(MemorySegment __functionAddress, @FFMPointer long session, @FFMPointer long createInfo, @FFMPointer long outGeometryInstance);
+        int DestroyGeometryInstanceFB(MemorySegment __functionAddress, @FFMPointer long instance);
+        int GeometryInstanceSetTransformFB(MemorySegment __functionAddress, @FFMPointer long instance, @FFMPointer long transformation);
+    }
 
     public static final int XR_FB_passthrough_SPEC_VERSION = 5;
 
@@ -48,24 +69,24 @@ public class FBPassthrough {
         XR_OBJECT_TYPE_PASSTHROUGH_LAYER_FB = 1000118002,
         XR_OBJECT_TYPE_GEOMETRY_INSTANCE_FB = 1000118004;
 
-    public static final int
-        XR_PASSTHROUGH_CAPABILITY_BIT_FB             = 0x1,
-        XR_PASSTHROUGH_CAPABILITY_COLOR_BIT_FB       = 0x2,
-        XR_PASSTHROUGH_CAPABILITY_LAYER_DEPTH_BIT_FB = 0x4;
+    public static final long
+        XR_PASSTHROUGH_CAPABILITY_BIT_FB             = 0x1L,
+        XR_PASSTHROUGH_CAPABILITY_COLOR_BIT_FB       = 0x2L,
+        XR_PASSTHROUGH_CAPABILITY_LAYER_DEPTH_BIT_FB = 0x4L;
 
-    public static final int
-        XR_PASSTHROUGH_IS_RUNNING_AT_CREATION_BIT_FB = 0x1,
-        XR_PASSTHROUGH_LAYER_DEPTH_BIT_FB            = 0x2;
+    public static final long
+        XR_PASSTHROUGH_IS_RUNNING_AT_CREATION_BIT_FB = 0x1L,
+        XR_PASSTHROUGH_LAYER_DEPTH_BIT_FB            = 0x2L;
 
     public static final int
         XR_PASSTHROUGH_LAYER_PURPOSE_RECONSTRUCTION_FB = 0,
         XR_PASSTHROUGH_LAYER_PURPOSE_PROJECTED_FB      = 1;
 
-    public static final int
-        XR_PASSTHROUGH_STATE_CHANGED_REINIT_REQUIRED_BIT_FB       = 0x1,
-        XR_PASSTHROUGH_STATE_CHANGED_NON_RECOVERABLE_ERROR_BIT_FB = 0x2,
-        XR_PASSTHROUGH_STATE_CHANGED_RECOVERABLE_ERROR_BIT_FB     = 0x4,
-        XR_PASSTHROUGH_STATE_CHANGED_RESTORED_ERROR_BIT_FB        = 0x8;
+    public static final long
+        XR_PASSTHROUGH_STATE_CHANGED_REINIT_REQUIRED_BIT_FB       = 0x1L,
+        XR_PASSTHROUGH_STATE_CHANGED_NON_RECOVERABLE_ERROR_BIT_FB = 0x2L,
+        XR_PASSTHROUGH_STATE_CHANGED_RECOVERABLE_ERROR_BIT_FB     = 0x4L,
+        XR_PASSTHROUGH_STATE_CHANGED_RESTORED_ERROR_BIT_FB        = 0x8L;
 
     protected FBPassthrough() {
         throw new UnsupportedOperationException();
@@ -75,16 +96,12 @@ public class FBPassthrough {
 
     /** {@code XrResult xrCreatePassthroughFB(XrSession session, XrPassthroughCreateInfoFB const * createInfo, XrPassthroughFB * outPassthrough)} */
     public static int nxrCreatePassthroughFB(XrSession session, long createInfo, long outPassthrough) {
-        long __functionAddress = session.getCapabilities().xrCreatePassthroughFB;
-        if (CHECKS) {
-            check(__functionAddress);
-        }
-        return callPPPI(session.address(), createInfo, outPassthrough, __functionAddress);
+        var __functionAddress = session.capabilities().xrCreatePassthroughFB;
+        return $.CreatePassthroughFB(__functionAddress, session.address(), createInfo, outPassthrough);
     }
 
     /** {@code XrResult xrCreatePassthroughFB(XrSession session, XrPassthroughCreateInfoFB const * createInfo, XrPassthroughFB * outPassthrough)} */
-    @NativeType("XrResult")
-    public static int xrCreatePassthroughFB(XrSession session, @NativeType("XrPassthroughCreateInfoFB const *") XrPassthroughCreateInfoFB createInfo, @NativeType("XrPassthroughFB *") PointerBuffer outPassthrough) {
+    public static @NativeType("XrResult") int xrCreatePassthroughFB(XrSession session, @NativeType("XrPassthroughCreateInfoFB const *") XrPassthroughCreateInfoFB createInfo, @NativeType("XrPassthroughFB *") PointerBuffer outPassthrough) {
         if (CHECKS) {
             check(outPassthrough, 1);
         }
@@ -94,54 +111,40 @@ public class FBPassthrough {
     // --- [ xrDestroyPassthroughFB ] ---
 
     /** {@code XrResult xrDestroyPassthroughFB(XrPassthroughFB passthrough)} */
-    @NativeType("XrResult")
-    public static int xrDestroyPassthroughFB(XrPassthroughFB passthrough) {
-        long __functionAddress = passthrough.getCapabilities().xrDestroyPassthroughFB;
-        if (CHECKS) {
-            check(__functionAddress);
-        }
-        return callPI(passthrough.address(), __functionAddress);
+    public static @NativeType("XrResult") int xrDestroyPassthroughFB(XrPassthroughFB passthrough) {
+        var __functionAddress = passthrough.capabilities().xrDestroyPassthroughFB;
+        return $.DestroyPassthroughFB(__functionAddress, passthrough.address());
     }
 
     // --- [ xrPassthroughStartFB ] ---
 
     /** {@code XrResult xrPassthroughStartFB(XrPassthroughFB passthrough)} */
-    @NativeType("XrResult")
-    public static int xrPassthroughStartFB(XrPassthroughFB passthrough) {
-        long __functionAddress = passthrough.getCapabilities().xrPassthroughStartFB;
-        if (CHECKS) {
-            check(__functionAddress);
-        }
-        return callPI(passthrough.address(), __functionAddress);
+    public static @NativeType("XrResult") int xrPassthroughStartFB(XrPassthroughFB passthrough) {
+        var __functionAddress = passthrough.capabilities().xrPassthroughStartFB;
+        return $.PassthroughStartFB(__functionAddress, passthrough.address());
     }
 
     // --- [ xrPassthroughPauseFB ] ---
 
     /** {@code XrResult xrPassthroughPauseFB(XrPassthroughFB passthrough)} */
-    @NativeType("XrResult")
-    public static int xrPassthroughPauseFB(XrPassthroughFB passthrough) {
-        long __functionAddress = passthrough.getCapabilities().xrPassthroughPauseFB;
-        if (CHECKS) {
-            check(__functionAddress);
-        }
-        return callPI(passthrough.address(), __functionAddress);
+    public static @NativeType("XrResult") int xrPassthroughPauseFB(XrPassthroughFB passthrough) {
+        var __functionAddress = passthrough.capabilities().xrPassthroughPauseFB;
+        return $.PassthroughPauseFB(__functionAddress, passthrough.address());
     }
 
     // --- [ xrCreatePassthroughLayerFB ] ---
 
     /** {@code XrResult xrCreatePassthroughLayerFB(XrSession session, XrPassthroughLayerCreateInfoFB const * createInfo, XrPassthroughLayerFB * outLayer)} */
     public static int nxrCreatePassthroughLayerFB(XrSession session, long createInfo, long outLayer) {
-        long __functionAddress = session.getCapabilities().xrCreatePassthroughLayerFB;
+        var __functionAddress = session.capabilities().xrCreatePassthroughLayerFB;
         if (CHECKS) {
-            check(__functionAddress);
             XrPassthroughLayerCreateInfoFB.validate(createInfo);
         }
-        return callPPPI(session.address(), createInfo, outLayer, __functionAddress);
+        return $.CreatePassthroughLayerFB(__functionAddress, session.address(), createInfo, outLayer);
     }
 
     /** {@code XrResult xrCreatePassthroughLayerFB(XrSession session, XrPassthroughLayerCreateInfoFB const * createInfo, XrPassthroughLayerFB * outLayer)} */
-    @NativeType("XrResult")
-    public static int xrCreatePassthroughLayerFB(XrSession session, @NativeType("XrPassthroughLayerCreateInfoFB const *") XrPassthroughLayerCreateInfoFB createInfo, @NativeType("XrPassthroughLayerFB *") PointerBuffer outLayer) {
+    public static @NativeType("XrResult") int xrCreatePassthroughLayerFB(XrSession session, @NativeType("XrPassthroughLayerCreateInfoFB const *") XrPassthroughLayerCreateInfoFB createInfo, @NativeType("XrPassthroughLayerFB *") PointerBuffer outLayer) {
         if (CHECKS) {
             check(outLayer, 1);
         }
@@ -151,53 +154,37 @@ public class FBPassthrough {
     // --- [ xrDestroyPassthroughLayerFB ] ---
 
     /** {@code XrResult xrDestroyPassthroughLayerFB(XrPassthroughLayerFB layer)} */
-    @NativeType("XrResult")
-    public static int xrDestroyPassthroughLayerFB(XrPassthroughLayerFB layer) {
-        long __functionAddress = layer.getCapabilities().xrDestroyPassthroughLayerFB;
-        if (CHECKS) {
-            check(__functionAddress);
-        }
-        return callPI(layer.address(), __functionAddress);
+    public static @NativeType("XrResult") int xrDestroyPassthroughLayerFB(XrPassthroughLayerFB layer) {
+        var __functionAddress = layer.capabilities().xrDestroyPassthroughLayerFB;
+        return $.DestroyPassthroughLayerFB(__functionAddress, layer.address());
     }
 
     // --- [ xrPassthroughLayerPauseFB ] ---
 
     /** {@code XrResult xrPassthroughLayerPauseFB(XrPassthroughLayerFB layer)} */
-    @NativeType("XrResult")
-    public static int xrPassthroughLayerPauseFB(XrPassthroughLayerFB layer) {
-        long __functionAddress = layer.getCapabilities().xrPassthroughLayerPauseFB;
-        if (CHECKS) {
-            check(__functionAddress);
-        }
-        return callPI(layer.address(), __functionAddress);
+    public static @NativeType("XrResult") int xrPassthroughLayerPauseFB(XrPassthroughLayerFB layer) {
+        var __functionAddress = layer.capabilities().xrPassthroughLayerPauseFB;
+        return $.PassthroughLayerPauseFB(__functionAddress, layer.address());
     }
 
     // --- [ xrPassthroughLayerResumeFB ] ---
 
     /** {@code XrResult xrPassthroughLayerResumeFB(XrPassthroughLayerFB layer)} */
-    @NativeType("XrResult")
-    public static int xrPassthroughLayerResumeFB(XrPassthroughLayerFB layer) {
-        long __functionAddress = layer.getCapabilities().xrPassthroughLayerResumeFB;
-        if (CHECKS) {
-            check(__functionAddress);
-        }
-        return callPI(layer.address(), __functionAddress);
+    public static @NativeType("XrResult") int xrPassthroughLayerResumeFB(XrPassthroughLayerFB layer) {
+        var __functionAddress = layer.capabilities().xrPassthroughLayerResumeFB;
+        return $.PassthroughLayerResumeFB(__functionAddress, layer.address());
     }
 
     // --- [ xrPassthroughLayerSetStyleFB ] ---
 
     /** {@code XrResult xrPassthroughLayerSetStyleFB(XrPassthroughLayerFB layer, XrPassthroughStyleFB const * style)} */
     public static int nxrPassthroughLayerSetStyleFB(XrPassthroughLayerFB layer, long style) {
-        long __functionAddress = layer.getCapabilities().xrPassthroughLayerSetStyleFB;
-        if (CHECKS) {
-            check(__functionAddress);
-        }
-        return callPPI(layer.address(), style, __functionAddress);
+        var __functionAddress = layer.capabilities().xrPassthroughLayerSetStyleFB;
+        return $.PassthroughLayerSetStyleFB(__functionAddress, layer.address(), style);
     }
 
     /** {@code XrResult xrPassthroughLayerSetStyleFB(XrPassthroughLayerFB layer, XrPassthroughStyleFB const * style)} */
-    @NativeType("XrResult")
-    public static int xrPassthroughLayerSetStyleFB(XrPassthroughLayerFB layer, @NativeType("XrPassthroughStyleFB const *") XrPassthroughStyleFB style) {
+    public static @NativeType("XrResult") int xrPassthroughLayerSetStyleFB(XrPassthroughLayerFB layer, @NativeType("XrPassthroughStyleFB const *") XrPassthroughStyleFB style) {
         return nxrPassthroughLayerSetStyleFB(layer, style.address());
     }
 
@@ -205,17 +192,15 @@ public class FBPassthrough {
 
     /** {@code XrResult xrCreateGeometryInstanceFB(XrSession session, XrGeometryInstanceCreateInfoFB const * createInfo, XrGeometryInstanceFB * outGeometryInstance)} */
     public static int nxrCreateGeometryInstanceFB(XrSession session, long createInfo, long outGeometryInstance) {
-        long __functionAddress = session.getCapabilities().xrCreateGeometryInstanceFB;
+        var __functionAddress = session.capabilities().xrCreateGeometryInstanceFB;
         if (CHECKS) {
-            check(__functionAddress);
             XrGeometryInstanceCreateInfoFB.validate(createInfo);
         }
-        return callPPPI(session.address(), createInfo, outGeometryInstance, __functionAddress);
+        return $.CreateGeometryInstanceFB(__functionAddress, session.address(), createInfo, outGeometryInstance);
     }
 
     /** {@code XrResult xrCreateGeometryInstanceFB(XrSession session, XrGeometryInstanceCreateInfoFB const * createInfo, XrGeometryInstanceFB * outGeometryInstance)} */
-    @NativeType("XrResult")
-    public static int xrCreateGeometryInstanceFB(XrSession session, @NativeType("XrGeometryInstanceCreateInfoFB const *") XrGeometryInstanceCreateInfoFB createInfo, @NativeType("XrGeometryInstanceFB *") PointerBuffer outGeometryInstance) {
+    public static @NativeType("XrResult") int xrCreateGeometryInstanceFB(XrSession session, @NativeType("XrGeometryInstanceCreateInfoFB const *") XrGeometryInstanceCreateInfoFB createInfo, @NativeType("XrGeometryInstanceFB *") PointerBuffer outGeometryInstance) {
         if (CHECKS) {
             check(outGeometryInstance, 1);
         }
@@ -225,30 +210,24 @@ public class FBPassthrough {
     // --- [ xrDestroyGeometryInstanceFB ] ---
 
     /** {@code XrResult xrDestroyGeometryInstanceFB(XrGeometryInstanceFB instance)} */
-    @NativeType("XrResult")
-    public static int xrDestroyGeometryInstanceFB(XrGeometryInstanceFB instance) {
-        long __functionAddress = instance.getCapabilities().xrDestroyGeometryInstanceFB;
-        if (CHECKS) {
-            check(__functionAddress);
-        }
-        return callPI(instance.address(), __functionAddress);
+    public static @NativeType("XrResult") int xrDestroyGeometryInstanceFB(XrGeometryInstanceFB instance) {
+        var __functionAddress = instance.capabilities().xrDestroyGeometryInstanceFB;
+        return $.DestroyGeometryInstanceFB(__functionAddress, instance.address());
     }
 
     // --- [ xrGeometryInstanceSetTransformFB ] ---
 
     /** {@code XrResult xrGeometryInstanceSetTransformFB(XrGeometryInstanceFB instance, XrGeometryInstanceTransformFB const * transformation)} */
     public static int nxrGeometryInstanceSetTransformFB(XrGeometryInstanceFB instance, long transformation) {
-        long __functionAddress = instance.getCapabilities().xrGeometryInstanceSetTransformFB;
+        var __functionAddress = instance.capabilities().xrGeometryInstanceSetTransformFB;
         if (CHECKS) {
-            check(__functionAddress);
             XrGeometryInstanceTransformFB.validate(transformation);
         }
-        return callPPI(instance.address(), transformation, __functionAddress);
+        return $.GeometryInstanceSetTransformFB(__functionAddress, instance.address(), transformation);
     }
 
     /** {@code XrResult xrGeometryInstanceSetTransformFB(XrGeometryInstanceFB instance, XrGeometryInstanceTransformFB const * transformation)} */
-    @NativeType("XrResult")
-    public static int xrGeometryInstanceSetTransformFB(XrGeometryInstanceFB instance, @NativeType("XrGeometryInstanceTransformFB const *") XrGeometryInstanceTransformFB transformation) {
+    public static @NativeType("XrResult") int xrGeometryInstanceSetTransformFB(XrGeometryInstanceFB instance, @NativeType("XrGeometryInstanceTransformFB const *") XrGeometryInstanceTransformFB transformation) {
         return nxrGeometryInstanceSetTransformFB(instance, transformation.address());
     }
 

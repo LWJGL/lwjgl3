@@ -14,8 +14,6 @@ import org.lwjgl.system.*;
 
 import static org.lwjgl.system.Checks.*;
 import static org.lwjgl.system.MemoryUtil.*;
-import static org.lwjgl.system.MemoryStack.*;
-
 import static org.lwjgl.vulkan.video.STDVulkanVideoCodecH265.*;
 
 /**
@@ -65,7 +63,7 @@ public class StdVideoH265ShortTermRefPicSet extends Struct<StdVideoH265ShortTerm
     static {
         StdVideoH265ShortTermRefPicSetFlags.createSafe(NULL);
 
-        Layout layout = __struct(
+        var layout = __struct(
             __member(StdVideoH265ShortTermRefPicSetFlags.SIZEOF, StdVideoH265ShortTermRefPicSetFlags.ALIGNOF),
             __member(4),
             __member(2),
@@ -117,7 +115,8 @@ public class StdVideoH265ShortTermRefPicSet extends Struct<StdVideoH265ShortTerm
      * <p>The created instance holds a strong reference to the container object.</p>
      */
     public StdVideoH265ShortTermRefPicSet(ByteBuffer container) {
-        super(memAddress(container), __checkContainer(container, SIZEOF));
+        __checkContainer(container, SIZEOF);
+        super(memAddress(container), container);
     }
 
     @Override
@@ -126,41 +125,29 @@ public class StdVideoH265ShortTermRefPicSet extends Struct<StdVideoH265ShortTerm
     /** @return a {@link StdVideoH265ShortTermRefPicSetFlags} view of the {@code flags} field. */
     public StdVideoH265ShortTermRefPicSetFlags flags() { return nflags(address()); }
     /** @return the value of the {@code delta_idx_minus1} field. */
-    @NativeType("uint32_t")
-    public int delta_idx_minus1() { return ndelta_idx_minus1(address()); }
+    public @NativeType("uint32_t") int delta_idx_minus1() { return ndelta_idx_minus1(address()); }
     /** @return the value of the {@code use_delta_flag} field. */
-    @NativeType("uint16_t")
-    public short use_delta_flag() { return nuse_delta_flag(address()); }
+    public @NativeType("uint16_t") short use_delta_flag() { return nuse_delta_flag(address()); }
     /** @return the value of the {@code abs_delta_rps_minus1} field. */
-    @NativeType("uint16_t")
-    public short abs_delta_rps_minus1() { return nabs_delta_rps_minus1(address()); }
+    public @NativeType("uint16_t") short abs_delta_rps_minus1() { return nabs_delta_rps_minus1(address()); }
     /** @return the value of the {@code used_by_curr_pic_flag} field. */
-    @NativeType("uint16_t")
-    public short used_by_curr_pic_flag() { return nused_by_curr_pic_flag(address()); }
+    public @NativeType("uint16_t") short used_by_curr_pic_flag() { return nused_by_curr_pic_flag(address()); }
     /** @return the value of the {@code used_by_curr_pic_s0_flag} field. */
-    @NativeType("uint16_t")
-    public short used_by_curr_pic_s0_flag() { return nused_by_curr_pic_s0_flag(address()); }
+    public @NativeType("uint16_t") short used_by_curr_pic_s0_flag() { return nused_by_curr_pic_s0_flag(address()); }
     /** @return the value of the {@code used_by_curr_pic_s1_flag} field. */
-    @NativeType("uint16_t")
-    public short used_by_curr_pic_s1_flag() { return nused_by_curr_pic_s1_flag(address()); }
+    public @NativeType("uint16_t") short used_by_curr_pic_s1_flag() { return nused_by_curr_pic_s1_flag(address()); }
     /** @return the value of the {@code num_negative_pics} field. */
-    @NativeType("uint8_t")
-    public byte num_negative_pics() { return nnum_negative_pics(address()); }
+    public @NativeType("uint8_t") byte num_negative_pics() { return nnum_negative_pics(address()); }
     /** @return the value of the {@code num_positive_pics} field. */
-    @NativeType("uint8_t")
-    public byte num_positive_pics() { return nnum_positive_pics(address()); }
+    public @NativeType("uint8_t") byte num_positive_pics() { return nnum_positive_pics(address()); }
     /** @return a {@link ShortBuffer} view of the {@code delta_poc_s0_minus1} field. */
-    @NativeType("uint16_t[STD_VIDEO_H265_MAX_DPB_SIZE]")
-    public ShortBuffer delta_poc_s0_minus1() { return ndelta_poc_s0_minus1(address()); }
+    public @NativeType("uint16_t[STD_VIDEO_H265_MAX_DPB_SIZE]") ShortBuffer delta_poc_s0_minus1() { return ndelta_poc_s0_minus1(address()); }
     /** @return the value at the specified index of the {@code delta_poc_s0_minus1} field. */
-    @NativeType("uint16_t")
-    public short delta_poc_s0_minus1(int index) { return ndelta_poc_s0_minus1(address(), index); }
+    public @NativeType("uint16_t") short delta_poc_s0_minus1(int index) { return ndelta_poc_s0_minus1(address(), index); }
     /** @return a {@link ShortBuffer} view of the {@code delta_poc_s1_minus1} field. */
-    @NativeType("uint16_t[STD_VIDEO_H265_MAX_DPB_SIZE]")
-    public ShortBuffer delta_poc_s1_minus1() { return ndelta_poc_s1_minus1(address()); }
+    public @NativeType("uint16_t[STD_VIDEO_H265_MAX_DPB_SIZE]") ShortBuffer delta_poc_s1_minus1() { return ndelta_poc_s1_minus1(address()); }
     /** @return the value at the specified index of the {@code delta_poc_s1_minus1} field. */
-    @NativeType("uint16_t")
-    public short delta_poc_s1_minus1(int index) { return ndelta_poc_s1_minus1(address(), index); }
+    public @NativeType("uint16_t") short delta_poc_s1_minus1(int index) { return ndelta_poc_s1_minus1(address(), index); }
 
     /** Copies the specified {@link StdVideoH265ShortTermRefPicSetFlags} to the {@code flags} field. */
     public StdVideoH265ShortTermRefPicSet flags(StdVideoH265ShortTermRefPicSetFlags value) { nflags(address(), value); return this; }
@@ -216,7 +203,6 @@ public class StdVideoH265ShortTermRefPicSet extends Struct<StdVideoH265ShortTerm
         num_positive_pics(num_positive_pics);
         delta_poc_s0_minus1(delta_poc_s0_minus1);
         delta_poc_s1_minus1(delta_poc_s1_minus1);
-
         return this;
     }
 
@@ -246,7 +232,7 @@ public class StdVideoH265ShortTermRefPicSet extends Struct<StdVideoH265ShortTerm
 
     /** Returns a new {@code StdVideoH265ShortTermRefPicSet} instance allocated with {@link BufferUtils}. */
     public static StdVideoH265ShortTermRefPicSet create() {
-        ByteBuffer container = BufferUtils.createByteBuffer(SIZEOF);
+        var container = BufferUtils.createByteBuffer(SIZEOF);
         return new StdVideoH265ShortTermRefPicSet(memAddress(container), container);
     }
 
@@ -284,7 +270,7 @@ public class StdVideoH265ShortTermRefPicSet extends Struct<StdVideoH265ShortTerm
      * @param capacity the buffer capacity
      */
     public static StdVideoH265ShortTermRefPicSet.Buffer create(int capacity) {
-        ByteBuffer container = __create(capacity, SIZEOF);
+        var container = __create(capacity, SIZEOF);
         return new Buffer(memAddress(container), container, -1, 0, capacity, capacity);
     }
 
@@ -343,39 +329,35 @@ public class StdVideoH265ShortTermRefPicSet extends Struct<StdVideoH265ShortTerm
 
     // -----------------------------------
 
-    /** Unsafe version of {@link #flags}. */
+    /** Unsafe version of {@link #flags() flags}. */
     public static StdVideoH265ShortTermRefPicSetFlags nflags(long struct) { return StdVideoH265ShortTermRefPicSetFlags.create(struct + StdVideoH265ShortTermRefPicSet.FLAGS); }
-    /** Unsafe version of {@link #delta_idx_minus1}. */
+    /** Unsafe version of {@link #delta_idx_minus1() delta_idx_minus1}. */
     public static int ndelta_idx_minus1(long struct) { return memGetInt(struct + StdVideoH265ShortTermRefPicSet.DELTA_IDX_MINUS1); }
-    /** Unsafe version of {@link #use_delta_flag}. */
+    /** Unsafe version of {@link #use_delta_flag() use_delta_flag}. */
     public static short nuse_delta_flag(long struct) { return memGetShort(struct + StdVideoH265ShortTermRefPicSet.USE_DELTA_FLAG); }
-    /** Unsafe version of {@link #abs_delta_rps_minus1}. */
+    /** Unsafe version of {@link #abs_delta_rps_minus1() abs_delta_rps_minus1}. */
     public static short nabs_delta_rps_minus1(long struct) { return memGetShort(struct + StdVideoH265ShortTermRefPicSet.ABS_DELTA_RPS_MINUS1); }
-    /** Unsafe version of {@link #used_by_curr_pic_flag}. */
+    /** Unsafe version of {@link #used_by_curr_pic_flag() used_by_curr_pic_flag}. */
     public static short nused_by_curr_pic_flag(long struct) { return memGetShort(struct + StdVideoH265ShortTermRefPicSet.USED_BY_CURR_PIC_FLAG); }
-    /** Unsafe version of {@link #used_by_curr_pic_s0_flag}. */
+    /** Unsafe version of {@link #used_by_curr_pic_s0_flag() used_by_curr_pic_s0_flag}. */
     public static short nused_by_curr_pic_s0_flag(long struct) { return memGetShort(struct + StdVideoH265ShortTermRefPicSet.USED_BY_CURR_PIC_S0_FLAG); }
-    /** Unsafe version of {@link #used_by_curr_pic_s1_flag}. */
+    /** Unsafe version of {@link #used_by_curr_pic_s1_flag() used_by_curr_pic_s1_flag}. */
     public static short nused_by_curr_pic_s1_flag(long struct) { return memGetShort(struct + StdVideoH265ShortTermRefPicSet.USED_BY_CURR_PIC_S1_FLAG); }
     static short nreserved1(long struct) { return memGetShort(struct + StdVideoH265ShortTermRefPicSet.RESERVED1); }
     static byte nreserved2(long struct) { return memGetByte(struct + StdVideoH265ShortTermRefPicSet.RESERVED2); }
     static byte nreserved3(long struct) { return memGetByte(struct + StdVideoH265ShortTermRefPicSet.RESERVED3); }
-    /** Unsafe version of {@link #num_negative_pics}. */
+    /** Unsafe version of {@link #num_negative_pics() num_negative_pics}. */
     public static byte nnum_negative_pics(long struct) { return memGetByte(struct + StdVideoH265ShortTermRefPicSet.NUM_NEGATIVE_PICS); }
-    /** Unsafe version of {@link #num_positive_pics}. */
+    /** Unsafe version of {@link #num_positive_pics() num_positive_pics}. */
     public static byte nnum_positive_pics(long struct) { return memGetByte(struct + StdVideoH265ShortTermRefPicSet.NUM_POSITIVE_PICS); }
-    /** Unsafe version of {@link #delta_poc_s0_minus1}. */
+    /** Unsafe version of {@link #delta_poc_s0_minus1() delta_poc_s0_minus1}. */
     public static ShortBuffer ndelta_poc_s0_minus1(long struct) { return memShortBuffer(struct + StdVideoH265ShortTermRefPicSet.DELTA_POC_S0_MINUS1, STD_VIDEO_H265_MAX_DPB_SIZE); }
     /** Unsafe version of {@link #delta_poc_s0_minus1(int) delta_poc_s0_minus1}. */
-    public static short ndelta_poc_s0_minus1(long struct, int index) {
-        return memGetShort(struct + StdVideoH265ShortTermRefPicSet.DELTA_POC_S0_MINUS1 + check(index, STD_VIDEO_H265_MAX_DPB_SIZE) * 2);
-    }
-    /** Unsafe version of {@link #delta_poc_s1_minus1}. */
+    public static short ndelta_poc_s0_minus1(long struct, int index) { return memGetShort(struct + StdVideoH265ShortTermRefPicSet.DELTA_POC_S0_MINUS1 + check(index, STD_VIDEO_H265_MAX_DPB_SIZE) * 2); }
+    /** Unsafe version of {@link #delta_poc_s1_minus1() delta_poc_s1_minus1}. */
     public static ShortBuffer ndelta_poc_s1_minus1(long struct) { return memShortBuffer(struct + StdVideoH265ShortTermRefPicSet.DELTA_POC_S1_MINUS1, STD_VIDEO_H265_MAX_DPB_SIZE); }
     /** Unsafe version of {@link #delta_poc_s1_minus1(int) delta_poc_s1_minus1}. */
-    public static short ndelta_poc_s1_minus1(long struct, int index) {
-        return memGetShort(struct + StdVideoH265ShortTermRefPicSet.DELTA_POC_S1_MINUS1 + check(index, STD_VIDEO_H265_MAX_DPB_SIZE) * 2);
-    }
+    public static short ndelta_poc_s1_minus1(long struct, int index) { return memGetShort(struct + StdVideoH265ShortTermRefPicSet.DELTA_POC_S1_MINUS1 + check(index, STD_VIDEO_H265_MAX_DPB_SIZE) * 2); }
 
     /** Unsafe version of {@link #flags(StdVideoH265ShortTermRefPicSetFlags) flags}. */
     public static void nflags(long struct, StdVideoH265ShortTermRefPicSetFlags value) { memCopy(value.address(), struct + StdVideoH265ShortTermRefPicSet.FLAGS, StdVideoH265ShortTermRefPicSetFlags.SIZEOF); }
@@ -400,22 +382,22 @@ public class StdVideoH265ShortTermRefPicSet extends Struct<StdVideoH265ShortTerm
     public static void nnum_positive_pics(long struct, byte value) { memPutByte(struct + StdVideoH265ShortTermRefPicSet.NUM_POSITIVE_PICS, value); }
     /** Unsafe version of {@link #delta_poc_s0_minus1(ShortBuffer) delta_poc_s0_minus1}. */
     public static void ndelta_poc_s0_minus1(long struct, ShortBuffer value) {
-        if (CHECKS) { checkGT(value, STD_VIDEO_H265_MAX_DPB_SIZE); }
+        if (CHECKS) {
+            checkGT(value, STD_VIDEO_H265_MAX_DPB_SIZE);
+        }
         memCopy(memAddress(value), struct + StdVideoH265ShortTermRefPicSet.DELTA_POC_S0_MINUS1, value.remaining() * 2);
     }
     /** Unsafe version of {@link #delta_poc_s0_minus1(int, short) delta_poc_s0_minus1}. */
-    public static void ndelta_poc_s0_minus1(long struct, int index, short value) {
-        memPutShort(struct + StdVideoH265ShortTermRefPicSet.DELTA_POC_S0_MINUS1 + check(index, STD_VIDEO_H265_MAX_DPB_SIZE) * 2, value);
-    }
+    public static void ndelta_poc_s0_minus1(long struct, int index, short value) { memPutShort(struct + StdVideoH265ShortTermRefPicSet.DELTA_POC_S0_MINUS1 + check(index, STD_VIDEO_H265_MAX_DPB_SIZE) * 2, value); }
     /** Unsafe version of {@link #delta_poc_s1_minus1(ShortBuffer) delta_poc_s1_minus1}. */
     public static void ndelta_poc_s1_minus1(long struct, ShortBuffer value) {
-        if (CHECKS) { checkGT(value, STD_VIDEO_H265_MAX_DPB_SIZE); }
+        if (CHECKS) {
+            checkGT(value, STD_VIDEO_H265_MAX_DPB_SIZE);
+        }
         memCopy(memAddress(value), struct + StdVideoH265ShortTermRefPicSet.DELTA_POC_S1_MINUS1, value.remaining() * 2);
     }
     /** Unsafe version of {@link #delta_poc_s1_minus1(int, short) delta_poc_s1_minus1}. */
-    public static void ndelta_poc_s1_minus1(long struct, int index, short value) {
-        memPutShort(struct + StdVideoH265ShortTermRefPicSet.DELTA_POC_S1_MINUS1 + check(index, STD_VIDEO_H265_MAX_DPB_SIZE) * 2, value);
-    }
+    public static void ndelta_poc_s1_minus1(long struct, int index, short value) { memPutShort(struct + StdVideoH265ShortTermRefPicSet.DELTA_POC_S1_MINUS1 + check(index, STD_VIDEO_H265_MAX_DPB_SIZE) * 2, value); }
 
     // -----------------------------------
 
@@ -463,41 +445,29 @@ public class StdVideoH265ShortTermRefPicSet extends Struct<StdVideoH265ShortTerm
         /** @return a {@link StdVideoH265ShortTermRefPicSetFlags} view of the {@code flags} field. */
         public StdVideoH265ShortTermRefPicSetFlags flags() { return StdVideoH265ShortTermRefPicSet.nflags(address()); }
         /** @return the value of the {@code delta_idx_minus1} field. */
-        @NativeType("uint32_t")
-        public int delta_idx_minus1() { return StdVideoH265ShortTermRefPicSet.ndelta_idx_minus1(address()); }
+        public @NativeType("uint32_t") int delta_idx_minus1() { return StdVideoH265ShortTermRefPicSet.ndelta_idx_minus1(address()); }
         /** @return the value of the {@code use_delta_flag} field. */
-        @NativeType("uint16_t")
-        public short use_delta_flag() { return StdVideoH265ShortTermRefPicSet.nuse_delta_flag(address()); }
+        public @NativeType("uint16_t") short use_delta_flag() { return StdVideoH265ShortTermRefPicSet.nuse_delta_flag(address()); }
         /** @return the value of the {@code abs_delta_rps_minus1} field. */
-        @NativeType("uint16_t")
-        public short abs_delta_rps_minus1() { return StdVideoH265ShortTermRefPicSet.nabs_delta_rps_minus1(address()); }
+        public @NativeType("uint16_t") short abs_delta_rps_minus1() { return StdVideoH265ShortTermRefPicSet.nabs_delta_rps_minus1(address()); }
         /** @return the value of the {@code used_by_curr_pic_flag} field. */
-        @NativeType("uint16_t")
-        public short used_by_curr_pic_flag() { return StdVideoH265ShortTermRefPicSet.nused_by_curr_pic_flag(address()); }
+        public @NativeType("uint16_t") short used_by_curr_pic_flag() { return StdVideoH265ShortTermRefPicSet.nused_by_curr_pic_flag(address()); }
         /** @return the value of the {@code used_by_curr_pic_s0_flag} field. */
-        @NativeType("uint16_t")
-        public short used_by_curr_pic_s0_flag() { return StdVideoH265ShortTermRefPicSet.nused_by_curr_pic_s0_flag(address()); }
+        public @NativeType("uint16_t") short used_by_curr_pic_s0_flag() { return StdVideoH265ShortTermRefPicSet.nused_by_curr_pic_s0_flag(address()); }
         /** @return the value of the {@code used_by_curr_pic_s1_flag} field. */
-        @NativeType("uint16_t")
-        public short used_by_curr_pic_s1_flag() { return StdVideoH265ShortTermRefPicSet.nused_by_curr_pic_s1_flag(address()); }
+        public @NativeType("uint16_t") short used_by_curr_pic_s1_flag() { return StdVideoH265ShortTermRefPicSet.nused_by_curr_pic_s1_flag(address()); }
         /** @return the value of the {@code num_negative_pics} field. */
-        @NativeType("uint8_t")
-        public byte num_negative_pics() { return StdVideoH265ShortTermRefPicSet.nnum_negative_pics(address()); }
+        public @NativeType("uint8_t") byte num_negative_pics() { return StdVideoH265ShortTermRefPicSet.nnum_negative_pics(address()); }
         /** @return the value of the {@code num_positive_pics} field. */
-        @NativeType("uint8_t")
-        public byte num_positive_pics() { return StdVideoH265ShortTermRefPicSet.nnum_positive_pics(address()); }
+        public @NativeType("uint8_t") byte num_positive_pics() { return StdVideoH265ShortTermRefPicSet.nnum_positive_pics(address()); }
         /** @return a {@link ShortBuffer} view of the {@code delta_poc_s0_minus1} field. */
-        @NativeType("uint16_t[STD_VIDEO_H265_MAX_DPB_SIZE]")
-        public ShortBuffer delta_poc_s0_minus1() { return StdVideoH265ShortTermRefPicSet.ndelta_poc_s0_minus1(address()); }
+        public @NativeType("uint16_t[STD_VIDEO_H265_MAX_DPB_SIZE]") ShortBuffer delta_poc_s0_minus1() { return StdVideoH265ShortTermRefPicSet.ndelta_poc_s0_minus1(address()); }
         /** @return the value at the specified index of the {@code delta_poc_s0_minus1} field. */
-        @NativeType("uint16_t")
-        public short delta_poc_s0_minus1(int index) { return StdVideoH265ShortTermRefPicSet.ndelta_poc_s0_minus1(address(), index); }
+        public @NativeType("uint16_t") short delta_poc_s0_minus1(int index) { return StdVideoH265ShortTermRefPicSet.ndelta_poc_s0_minus1(address(), index); }
         /** @return a {@link ShortBuffer} view of the {@code delta_poc_s1_minus1} field. */
-        @NativeType("uint16_t[STD_VIDEO_H265_MAX_DPB_SIZE]")
-        public ShortBuffer delta_poc_s1_minus1() { return StdVideoH265ShortTermRefPicSet.ndelta_poc_s1_minus1(address()); }
+        public @NativeType("uint16_t[STD_VIDEO_H265_MAX_DPB_SIZE]") ShortBuffer delta_poc_s1_minus1() { return StdVideoH265ShortTermRefPicSet.ndelta_poc_s1_minus1(address()); }
         /** @return the value at the specified index of the {@code delta_poc_s1_minus1} field. */
-        @NativeType("uint16_t")
-        public short delta_poc_s1_minus1(int index) { return StdVideoH265ShortTermRefPicSet.ndelta_poc_s1_minus1(address(), index); }
+        public @NativeType("uint16_t") short delta_poc_s1_minus1(int index) { return StdVideoH265ShortTermRefPicSet.ndelta_poc_s1_minus1(address(), index); }
 
         /** Copies the specified {@link StdVideoH265ShortTermRefPicSetFlags} to the {@code flags} field. */
         public StdVideoH265ShortTermRefPicSet.Buffer flags(StdVideoH265ShortTermRefPicSetFlags value) { StdVideoH265ShortTermRefPicSet.nflags(address(), value); return this; }

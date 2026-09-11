@@ -13,7 +13,6 @@ import org.lwjgl.*;
 import org.lwjgl.system.*;
 
 import static org.lwjgl.system.MemoryUtil.*;
-import static org.lwjgl.system.MemoryStack.*;
 
 /**
  * <pre>{@code
@@ -40,7 +39,7 @@ public class VkPipelineRasterizationDepthClipStateCreateInfoEXT extends Struct<V
         DEPTHCLIPENABLE;
 
     static {
-        Layout layout = __struct(
+        var layout = __struct(
             __member(4),
             __member(POINTER_SIZE),
             __member(4),
@@ -72,24 +71,21 @@ public class VkPipelineRasterizationDepthClipStateCreateInfoEXT extends Struct<V
      * <p>The created instance holds a strong reference to the container object.</p>
      */
     public VkPipelineRasterizationDepthClipStateCreateInfoEXT(ByteBuffer container) {
-        super(memAddress(container), __checkContainer(container, SIZEOF));
+        __checkContainer(container, SIZEOF);
+        super(memAddress(container), container);
     }
 
     @Override
     public int sizeof() { return SIZEOF; }
 
     /** @return the value of the {@code sType} field. */
-    @NativeType("VkStructureType")
-    public int sType() { return nsType(address()); }
+    public @NativeType("VkStructureType") int sType() { return nsType(address()); }
     /** @return the value of the {@code pNext} field. */
-    @NativeType("void const *")
-    public long pNext() { return npNext(address()); }
+    public @NativeType("void const *") long pNext() { return npNext(address()); }
     /** @return the value of the {@code flags} field. */
-    @NativeType("VkPipelineRasterizationDepthClipStateCreateFlagsEXT")
-    public int flags() { return nflags(address()); }
+    public @NativeType("VkPipelineRasterizationDepthClipStateCreateFlagsEXT") int flags() { return nflags(address()); }
     /** @return the value of the {@code depthClipEnable} field. */
-    @NativeType("VkBool32")
-    public boolean depthClipEnable() { return ndepthClipEnable(address()) != 0; }
+    public @NativeType("VkBool32") boolean depthClipEnable() { return ndepthClipEnable(address()) != 0; }
 
     /** Sets the specified value to the {@code sType} field. */
     public VkPipelineRasterizationDepthClipStateCreateInfoEXT sType(@NativeType("VkStructureType") int value) { nsType(address(), value); return this; }
@@ -113,7 +109,6 @@ public class VkPipelineRasterizationDepthClipStateCreateInfoEXT extends Struct<V
         pNext(pNext);
         flags(flags);
         depthClipEnable(depthClipEnable);
-
         return this;
     }
 
@@ -143,7 +138,7 @@ public class VkPipelineRasterizationDepthClipStateCreateInfoEXT extends Struct<V
 
     /** Returns a new {@code VkPipelineRasterizationDepthClipStateCreateInfoEXT} instance allocated with {@link BufferUtils}. */
     public static VkPipelineRasterizationDepthClipStateCreateInfoEXT create() {
-        ByteBuffer container = BufferUtils.createByteBuffer(SIZEOF);
+        var container = BufferUtils.createByteBuffer(SIZEOF);
         return new VkPipelineRasterizationDepthClipStateCreateInfoEXT(memAddress(container), container);
     }
 
@@ -181,7 +176,7 @@ public class VkPipelineRasterizationDepthClipStateCreateInfoEXT extends Struct<V
      * @param capacity the buffer capacity
      */
     public static VkPipelineRasterizationDepthClipStateCreateInfoEXT.Buffer create(int capacity) {
-        ByteBuffer container = __create(capacity, SIZEOF);
+        var container = __create(capacity, SIZEOF);
         return new Buffer(memAddress(container), container, -1, 0, capacity, capacity);
     }
 
@@ -240,13 +235,13 @@ public class VkPipelineRasterizationDepthClipStateCreateInfoEXT extends Struct<V
 
     // -----------------------------------
 
-    /** Unsafe version of {@link #sType}. */
+    /** Unsafe version of {@link #sType() sType}. */
     public static int nsType(long struct) { return memGetInt(struct + VkPipelineRasterizationDepthClipStateCreateInfoEXT.STYPE); }
-    /** Unsafe version of {@link #pNext}. */
+    /** Unsafe version of {@link #pNext() pNext}. */
     public static long npNext(long struct) { return memGetAddress(struct + VkPipelineRasterizationDepthClipStateCreateInfoEXT.PNEXT); }
-    /** Unsafe version of {@link #flags}. */
+    /** Unsafe version of {@link #flags() flags}. */
     public static int nflags(long struct) { return memGetInt(struct + VkPipelineRasterizationDepthClipStateCreateInfoEXT.FLAGS); }
-    /** Unsafe version of {@link #depthClipEnable}. */
+    /** Unsafe version of {@link #depthClipEnable() depthClipEnable}. */
     public static int ndepthClipEnable(long struct) { return memGetInt(struct + VkPipelineRasterizationDepthClipStateCreateInfoEXT.DEPTHCLIPENABLE); }
 
     /** Unsafe version of {@link #sType(int) sType}. */
@@ -302,17 +297,13 @@ public class VkPipelineRasterizationDepthClipStateCreateInfoEXT extends Struct<V
         }
 
         /** @return the value of the {@code sType} field. */
-        @NativeType("VkStructureType")
-        public int sType() { return VkPipelineRasterizationDepthClipStateCreateInfoEXT.nsType(address()); }
+        public @NativeType("VkStructureType") int sType() { return VkPipelineRasterizationDepthClipStateCreateInfoEXT.nsType(address()); }
         /** @return the value of the {@code pNext} field. */
-        @NativeType("void const *")
-        public long pNext() { return VkPipelineRasterizationDepthClipStateCreateInfoEXT.npNext(address()); }
+        public @NativeType("void const *") long pNext() { return VkPipelineRasterizationDepthClipStateCreateInfoEXT.npNext(address()); }
         /** @return the value of the {@code flags} field. */
-        @NativeType("VkPipelineRasterizationDepthClipStateCreateFlagsEXT")
-        public int flags() { return VkPipelineRasterizationDepthClipStateCreateInfoEXT.nflags(address()); }
+        public @NativeType("VkPipelineRasterizationDepthClipStateCreateFlagsEXT") int flags() { return VkPipelineRasterizationDepthClipStateCreateInfoEXT.nflags(address()); }
         /** @return the value of the {@code depthClipEnable} field. */
-        @NativeType("VkBool32")
-        public boolean depthClipEnable() { return VkPipelineRasterizationDepthClipStateCreateInfoEXT.ndepthClipEnable(address()) != 0; }
+        public @NativeType("VkBool32") boolean depthClipEnable() { return VkPipelineRasterizationDepthClipStateCreateInfoEXT.ndepthClipEnable(address()) != 0; }
 
         /** Sets the specified value to the {@code sType} field. */
         public VkPipelineRasterizationDepthClipStateCreateInfoEXT.Buffer sType(@NativeType("VkStructureType") int value) { VkPipelineRasterizationDepthClipStateCreateInfoEXT.nsType(address(), value); return this; }

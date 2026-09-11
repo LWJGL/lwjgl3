@@ -5,12 +5,22 @@
  */
 package org.lwjgl.openxr;
 
-import org.lwjgl.system.*;
+import java.lang.foreign.*;
 
-import static org.lwjgl.system.Checks.*;
-import static org.lwjgl.system.JNI.*;
+import org.lwjgl.system.*;
+import org.lwjgl.system.ffm.*;
+
+import static org.lwjgl.system.ffm.FFM.*;
 
 public class METAFoveationEyeTracked {
+
+    public static final Binding $ = ffmGenerate(Binding.class, XR.LIBRARY_CONFIG);
+
+    @FFMFunctionAddress
+    @FFMPrefix("xr")
+    public interface Binding {
+        int GetFoveationEyeTrackedStateMETA(MemorySegment __functionAddress, @FFMPointer long session, @FFMPointer long foveationState);
+    }
 
     public static final int XR_META_foveation_eye_tracked_SPEC_VERSION = 1;
 
@@ -23,7 +33,7 @@ public class METAFoveationEyeTracked {
         XR_TYPE_FOVEATION_EYE_TRACKED_STATE_META               = 1000200001,
         XR_TYPE_SYSTEM_FOVEATION_EYE_TRACKED_PROPERTIES_META   = 1000200002;
 
-    public static final int XR_FOVEATION_EYE_TRACKED_STATE_VALID_BIT_META = 0x1;
+    public static final long XR_FOVEATION_EYE_TRACKED_STATE_VALID_BIT_META = 0x1L;
 
     protected METAFoveationEyeTracked() {
         throw new UnsupportedOperationException();
@@ -33,16 +43,12 @@ public class METAFoveationEyeTracked {
 
     /** {@code XrResult xrGetFoveationEyeTrackedStateMETA(XrSession session, XrFoveationEyeTrackedStateMETA * foveationState)} */
     public static int nxrGetFoveationEyeTrackedStateMETA(XrSession session, long foveationState) {
-        long __functionAddress = session.getCapabilities().xrGetFoveationEyeTrackedStateMETA;
-        if (CHECKS) {
-            check(__functionAddress);
-        }
-        return callPPI(session.address(), foveationState, __functionAddress);
+        var __functionAddress = session.capabilities().xrGetFoveationEyeTrackedStateMETA;
+        return $.GetFoveationEyeTrackedStateMETA(__functionAddress, session.address(), foveationState);
     }
 
     /** {@code XrResult xrGetFoveationEyeTrackedStateMETA(XrSession session, XrFoveationEyeTrackedStateMETA * foveationState)} */
-    @NativeType("XrResult")
-    public static int xrGetFoveationEyeTrackedStateMETA(XrSession session, @NativeType("XrFoveationEyeTrackedStateMETA *") XrFoveationEyeTrackedStateMETA foveationState) {
+    public static @NativeType("XrResult") int xrGetFoveationEyeTrackedStateMETA(XrSession session, @NativeType("XrFoveationEyeTrackedStateMETA *") XrFoveationEyeTrackedStateMETA foveationState) {
         return nxrGetFoveationEyeTrackedStateMETA(session, foveationState.address());
     }
 

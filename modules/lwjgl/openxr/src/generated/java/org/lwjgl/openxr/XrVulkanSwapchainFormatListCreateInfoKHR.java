@@ -14,9 +14,6 @@ import org.lwjgl.system.*;
 
 import static org.lwjgl.system.Checks.*;
 import static org.lwjgl.system.MemoryUtil.*;
-import static org.lwjgl.system.MemoryStack.*;
-
-import org.lwjgl.vulkan.*;
 
 /**
  * <pre>{@code
@@ -43,7 +40,7 @@ public class XrVulkanSwapchainFormatListCreateInfoKHR extends Struct<XrVulkanSwa
         VIEWFORMATS;
 
     static {
-        Layout layout = __struct(
+        var layout = __struct(
             __member(4),
             __member(POINTER_SIZE),
             __member(4),
@@ -75,24 +72,21 @@ public class XrVulkanSwapchainFormatListCreateInfoKHR extends Struct<XrVulkanSwa
      * <p>The created instance holds a strong reference to the container object.</p>
      */
     public XrVulkanSwapchainFormatListCreateInfoKHR(ByteBuffer container) {
-        super(memAddress(container), __checkContainer(container, SIZEOF));
+        __checkContainer(container, SIZEOF);
+        super(memAddress(container), container);
     }
 
     @Override
     public int sizeof() { return SIZEOF; }
 
     /** @return the value of the {@code type} field. */
-    @NativeType("XrStructureType")
-    public int type() { return ntype(address()); }
+    public @NativeType("XrStructureType") int type() { return ntype(address()); }
     /** @return the value of the {@code next} field. */
-    @NativeType("void const *")
-    public long next() { return nnext(address()); }
+    public @NativeType("void const *") long next() { return nnext(address()); }
     /** @return the value of the {@code viewFormatCount} field. */
-    @NativeType("uint32_t")
-    public int viewFormatCount() { return nviewFormatCount(address()); }
+    public @NativeType("uint32_t") int viewFormatCount() { return nviewFormatCount(address()); }
     /** @return a {@link IntBuffer} view of the data pointed to by the {@code viewFormats} field. */
-    @NativeType("VkFormat const *")
-    public @Nullable IntBuffer viewFormats() { return nviewFormats(address()); }
+    public @Nullable @NativeType("VkFormat const *") IntBuffer viewFormats() { return nviewFormats(address()); }
 
     /** Sets the specified value to the {@code type} field. */
     public XrVulkanSwapchainFormatListCreateInfoKHR type(@NativeType("XrStructureType") int value) { ntype(address(), value); return this; }
@@ -112,7 +106,6 @@ public class XrVulkanSwapchainFormatListCreateInfoKHR extends Struct<XrVulkanSwa
         type(type);
         next(next);
         viewFormats(viewFormats);
-
         return this;
     }
 
@@ -142,7 +135,7 @@ public class XrVulkanSwapchainFormatListCreateInfoKHR extends Struct<XrVulkanSwa
 
     /** Returns a new {@code XrVulkanSwapchainFormatListCreateInfoKHR} instance allocated with {@link BufferUtils}. */
     public static XrVulkanSwapchainFormatListCreateInfoKHR create() {
-        ByteBuffer container = BufferUtils.createByteBuffer(SIZEOF);
+        var container = BufferUtils.createByteBuffer(SIZEOF);
         return new XrVulkanSwapchainFormatListCreateInfoKHR(memAddress(container), container);
     }
 
@@ -180,7 +173,7 @@ public class XrVulkanSwapchainFormatListCreateInfoKHR extends Struct<XrVulkanSwa
      * @param capacity the buffer capacity
      */
     public static XrVulkanSwapchainFormatListCreateInfoKHR.Buffer create(int capacity) {
-        ByteBuffer container = __create(capacity, SIZEOF);
+        var container = __create(capacity, SIZEOF);
         return new Buffer(memAddress(container), container, -1, 0, capacity, capacity);
     }
 
@@ -239,11 +232,11 @@ public class XrVulkanSwapchainFormatListCreateInfoKHR extends Struct<XrVulkanSwa
 
     // -----------------------------------
 
-    /** Unsafe version of {@link #type}. */
+    /** Unsafe version of {@link #type() type}. */
     public static int ntype(long struct) { return memGetInt(struct + XrVulkanSwapchainFormatListCreateInfoKHR.TYPE); }
-    /** Unsafe version of {@link #next}. */
+    /** Unsafe version of {@link #next() next}. */
     public static long nnext(long struct) { return memGetAddress(struct + XrVulkanSwapchainFormatListCreateInfoKHR.NEXT); }
-    /** Unsafe version of {@link #viewFormatCount}. */
+    /** Unsafe version of {@link #viewFormatCount() viewFormatCount}. */
     public static int nviewFormatCount(long struct) { return memGetInt(struct + XrVulkanSwapchainFormatListCreateInfoKHR.VIEWFORMATCOUNT); }
     /** Unsafe version of {@link #viewFormats() viewFormats}. */
     public static @Nullable IntBuffer nviewFormats(long struct) { return memIntBufferSafe(memGetAddress(struct + XrVulkanSwapchainFormatListCreateInfoKHR.VIEWFORMATS), nviewFormatCount(struct)); }
@@ -255,7 +248,10 @@ public class XrVulkanSwapchainFormatListCreateInfoKHR extends Struct<XrVulkanSwa
     /** Sets the specified value to the {@code viewFormatCount} field of the specified {@code struct}. */
     public static void nviewFormatCount(long struct, int value) { memPutInt(struct + XrVulkanSwapchainFormatListCreateInfoKHR.VIEWFORMATCOUNT, value); }
     /** Unsafe version of {@link #viewFormats(IntBuffer) viewFormats}. */
-    public static void nviewFormats(long struct, @Nullable IntBuffer value) { memPutAddress(struct + XrVulkanSwapchainFormatListCreateInfoKHR.VIEWFORMATS, memAddressSafe(value)); nviewFormatCount(struct, value == null ? 0 : value.remaining()); }
+    public static void nviewFormats(long struct, @Nullable IntBuffer value) {
+        memPutAddress(struct + XrVulkanSwapchainFormatListCreateInfoKHR.VIEWFORMATS, memAddressSafe(value));
+        nviewFormatCount(struct, value == null ? 0 : value.remaining());
+    }
 
     /**
      * Validates pointer members that should not be {@code NULL}.
@@ -312,17 +308,13 @@ public class XrVulkanSwapchainFormatListCreateInfoKHR extends Struct<XrVulkanSwa
         }
 
         /** @return the value of the {@code type} field. */
-        @NativeType("XrStructureType")
-        public int type() { return XrVulkanSwapchainFormatListCreateInfoKHR.ntype(address()); }
+        public @NativeType("XrStructureType") int type() { return XrVulkanSwapchainFormatListCreateInfoKHR.ntype(address()); }
         /** @return the value of the {@code next} field. */
-        @NativeType("void const *")
-        public long next() { return XrVulkanSwapchainFormatListCreateInfoKHR.nnext(address()); }
+        public @NativeType("void const *") long next() { return XrVulkanSwapchainFormatListCreateInfoKHR.nnext(address()); }
         /** @return the value of the {@code viewFormatCount} field. */
-        @NativeType("uint32_t")
-        public int viewFormatCount() { return XrVulkanSwapchainFormatListCreateInfoKHR.nviewFormatCount(address()); }
+        public @NativeType("uint32_t") int viewFormatCount() { return XrVulkanSwapchainFormatListCreateInfoKHR.nviewFormatCount(address()); }
         /** @return a {@link IntBuffer} view of the data pointed to by the {@code viewFormats} field. */
-        @NativeType("VkFormat const *")
-        public @Nullable IntBuffer viewFormats() { return XrVulkanSwapchainFormatListCreateInfoKHR.nviewFormats(address()); }
+        public @Nullable @NativeType("VkFormat const *") IntBuffer viewFormats() { return XrVulkanSwapchainFormatListCreateInfoKHR.nviewFormats(address()); }
 
         /** Sets the specified value to the {@code type} field. */
         public XrVulkanSwapchainFormatListCreateInfoKHR.Buffer type(@NativeType("XrStructureType") int value) { XrVulkanSwapchainFormatListCreateInfoKHR.ntype(address(), value); return this; }

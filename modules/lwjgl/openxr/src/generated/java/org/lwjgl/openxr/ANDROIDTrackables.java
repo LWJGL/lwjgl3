@@ -7,17 +7,32 @@ package org.lwjgl.openxr;
 
 import org.jspecify.annotations.*;
 
+import java.lang.foreign.*;
 import java.nio.*;
 
 import org.lwjgl.*;
-
 import org.lwjgl.system.*;
+import org.lwjgl.system.ffm.*;
 
 import static org.lwjgl.system.Checks.*;
-import static org.lwjgl.system.JNI.*;
 import static org.lwjgl.system.MemoryUtil.*;
+import static org.lwjgl.system.ffm.FFM.*;
 
 public class ANDROIDTrackables {
+
+    public static final Binding $ = ffmGenerate(Binding.class, XR.LIBRARY_CONFIG);
+
+    @FFMFunctionAddress
+    @FFMPrefix("xr")
+    public interface Binding {
+        int EnumerateSupportedTrackableTypesANDROID(MemorySegment __functionAddress, @FFMPointer long instance, long systemId, @FFMUnsigned int trackableTypeCapacityInput, @FFMPointer long trackableTypeCountOutput, @FFMNullable @FFMPointer long trackableTypes);
+        int EnumerateSupportedAnchorTrackableTypesANDROID(MemorySegment __functionAddress, @FFMPointer long instance, long systemId, @FFMUnsigned int trackableTypeCapacityInput, @FFMPointer long trackableTypeCountOutput, @FFMNullable @FFMPointer long trackableTypes);
+        int CreateTrackableTrackerANDROID(MemorySegment __functionAddress, @FFMPointer long session, @FFMPointer long createInfo, @FFMPointer long trackableTracker);
+        int DestroyTrackableTrackerANDROID(MemorySegment __functionAddress, @FFMPointer long trackableTracker);
+        int GetAllTrackablesANDROID(MemorySegment __functionAddress, @FFMPointer long trackableTracker, @FFMUnsigned int trackableCapacityInput, @FFMPointer long trackableCountOutput, @FFMNullable @FFMPointer long trackables);
+        int GetTrackablePlaneANDROID(MemorySegment __functionAddress, @FFMPointer long trackableTracker, @FFMPointer long getInfo, @FFMPointer long planeOutput);
+        int CreateAnchorSpaceANDROID(MemorySegment __functionAddress, @FFMPointer long session, @FFMPointer long createInfo, @FFMPointer long anchorOutput);
+    }
 
     public static final int XR_ANDROID_trackables_SPEC_VERSION = 2;
 
@@ -66,16 +81,12 @@ public class ANDROIDTrackables {
 
     /** {@code XrResult xrEnumerateSupportedTrackableTypesANDROID(XrInstance instance, XrSystemId systemId, uint32_t trackableTypeCapacityInput, uint32_t * trackableTypeCountOutput, XrTrackableTypeANDROID * trackableTypes)} */
     public static int nxrEnumerateSupportedTrackableTypesANDROID(XrInstance instance, long systemId, int trackableTypeCapacityInput, long trackableTypeCountOutput, long trackableTypes) {
-        long __functionAddress = instance.getCapabilities().xrEnumerateSupportedTrackableTypesANDROID;
-        if (CHECKS) {
-            check(__functionAddress);
-        }
-        return callPJPPI(instance.address(), systemId, trackableTypeCapacityInput, trackableTypeCountOutput, trackableTypes, __functionAddress);
+        var __functionAddress = instance.capabilities().xrEnumerateSupportedTrackableTypesANDROID;
+        return $.EnumerateSupportedTrackableTypesANDROID(__functionAddress, instance.address(), systemId, trackableTypeCapacityInput, trackableTypeCountOutput, trackableTypes);
     }
 
     /** {@code XrResult xrEnumerateSupportedTrackableTypesANDROID(XrInstance instance, XrSystemId systemId, uint32_t trackableTypeCapacityInput, uint32_t * trackableTypeCountOutput, XrTrackableTypeANDROID * trackableTypes)} */
-    @NativeType("XrResult")
-    public static int xrEnumerateSupportedTrackableTypesANDROID(XrInstance instance, @NativeType("XrSystemId") long systemId, @NativeType("uint32_t *") IntBuffer trackableTypeCountOutput, @NativeType("XrTrackableTypeANDROID *") @Nullable IntBuffer trackableTypes) {
+    public static @NativeType("XrResult") int xrEnumerateSupportedTrackableTypesANDROID(XrInstance instance, @NativeType("XrSystemId") long systemId, @NativeType("uint32_t *") IntBuffer trackableTypeCountOutput, @Nullable @NativeType("XrTrackableTypeANDROID *") IntBuffer trackableTypes) {
         if (CHECKS) {
             check(trackableTypeCountOutput, 1);
         }
@@ -86,16 +97,12 @@ public class ANDROIDTrackables {
 
     /** {@code XrResult xrEnumerateSupportedAnchorTrackableTypesANDROID(XrInstance instance, XrSystemId systemId, uint32_t trackableTypeCapacityInput, uint32_t * trackableTypeCountOutput, XrTrackableTypeANDROID * trackableTypes)} */
     public static int nxrEnumerateSupportedAnchorTrackableTypesANDROID(XrInstance instance, long systemId, int trackableTypeCapacityInput, long trackableTypeCountOutput, long trackableTypes) {
-        long __functionAddress = instance.getCapabilities().xrEnumerateSupportedAnchorTrackableTypesANDROID;
-        if (CHECKS) {
-            check(__functionAddress);
-        }
-        return callPJPPI(instance.address(), systemId, trackableTypeCapacityInput, trackableTypeCountOutput, trackableTypes, __functionAddress);
+        var __functionAddress = instance.capabilities().xrEnumerateSupportedAnchorTrackableTypesANDROID;
+        return $.EnumerateSupportedAnchorTrackableTypesANDROID(__functionAddress, instance.address(), systemId, trackableTypeCapacityInput, trackableTypeCountOutput, trackableTypes);
     }
 
     /** {@code XrResult xrEnumerateSupportedAnchorTrackableTypesANDROID(XrInstance instance, XrSystemId systemId, uint32_t trackableTypeCapacityInput, uint32_t * trackableTypeCountOutput, XrTrackableTypeANDROID * trackableTypes)} */
-    @NativeType("XrResult")
-    public static int xrEnumerateSupportedAnchorTrackableTypesANDROID(XrInstance instance, @NativeType("XrSystemId") long systemId, @NativeType("uint32_t *") IntBuffer trackableTypeCountOutput, @NativeType("XrTrackableTypeANDROID *") @Nullable IntBuffer trackableTypes) {
+    public static @NativeType("XrResult") int xrEnumerateSupportedAnchorTrackableTypesANDROID(XrInstance instance, @NativeType("XrSystemId") long systemId, @NativeType("uint32_t *") IntBuffer trackableTypeCountOutput, @Nullable @NativeType("XrTrackableTypeANDROID *") IntBuffer trackableTypes) {
         if (CHECKS) {
             check(trackableTypeCountOutput, 1);
         }
@@ -106,16 +113,12 @@ public class ANDROIDTrackables {
 
     /** {@code XrResult xrCreateTrackableTrackerANDROID(XrSession session, XrTrackableTrackerCreateInfoANDROID const * createInfo, XrTrackableTrackerANDROID * trackableTracker)} */
     public static int nxrCreateTrackableTrackerANDROID(XrSession session, long createInfo, long trackableTracker) {
-        long __functionAddress = session.getCapabilities().xrCreateTrackableTrackerANDROID;
-        if (CHECKS) {
-            check(__functionAddress);
-        }
-        return callPPPI(session.address(), createInfo, trackableTracker, __functionAddress);
+        var __functionAddress = session.capabilities().xrCreateTrackableTrackerANDROID;
+        return $.CreateTrackableTrackerANDROID(__functionAddress, session.address(), createInfo, trackableTracker);
     }
 
     /** {@code XrResult xrCreateTrackableTrackerANDROID(XrSession session, XrTrackableTrackerCreateInfoANDROID const * createInfo, XrTrackableTrackerANDROID * trackableTracker)} */
-    @NativeType("XrResult")
-    public static int xrCreateTrackableTrackerANDROID(XrSession session, @NativeType("XrTrackableTrackerCreateInfoANDROID const *") XrTrackableTrackerCreateInfoANDROID createInfo, @NativeType("XrTrackableTrackerANDROID *") PointerBuffer trackableTracker) {
+    public static @NativeType("XrResult") int xrCreateTrackableTrackerANDROID(XrSession session, @NativeType("XrTrackableTrackerCreateInfoANDROID const *") XrTrackableTrackerCreateInfoANDROID createInfo, @NativeType("XrTrackableTrackerANDROID *") PointerBuffer trackableTracker) {
         if (CHECKS) {
             check(trackableTracker, 1);
         }
@@ -125,29 +128,21 @@ public class ANDROIDTrackables {
     // --- [ xrDestroyTrackableTrackerANDROID ] ---
 
     /** {@code XrResult xrDestroyTrackableTrackerANDROID(XrTrackableTrackerANDROID trackableTracker)} */
-    @NativeType("XrResult")
-    public static int xrDestroyTrackableTrackerANDROID(XrTrackableTrackerANDROID trackableTracker) {
-        long __functionAddress = trackableTracker.getCapabilities().xrDestroyTrackableTrackerANDROID;
-        if (CHECKS) {
-            check(__functionAddress);
-        }
-        return callPI(trackableTracker.address(), __functionAddress);
+    public static @NativeType("XrResult") int xrDestroyTrackableTrackerANDROID(XrTrackableTrackerANDROID trackableTracker) {
+        var __functionAddress = trackableTracker.capabilities().xrDestroyTrackableTrackerANDROID;
+        return $.DestroyTrackableTrackerANDROID(__functionAddress, trackableTracker.address());
     }
 
     // --- [ xrGetAllTrackablesANDROID ] ---
 
     /** {@code XrResult xrGetAllTrackablesANDROID(XrTrackableTrackerANDROID trackableTracker, uint32_t trackableCapacityInput, uint32_t * trackableCountOutput, XrTrackableANDROID * trackables)} */
     public static int nxrGetAllTrackablesANDROID(XrTrackableTrackerANDROID trackableTracker, int trackableCapacityInput, long trackableCountOutput, long trackables) {
-        long __functionAddress = trackableTracker.getCapabilities().xrGetAllTrackablesANDROID;
-        if (CHECKS) {
-            check(__functionAddress);
-        }
-        return callPPPI(trackableTracker.address(), trackableCapacityInput, trackableCountOutput, trackables, __functionAddress);
+        var __functionAddress = trackableTracker.capabilities().xrGetAllTrackablesANDROID;
+        return $.GetAllTrackablesANDROID(__functionAddress, trackableTracker.address(), trackableCapacityInput, trackableCountOutput, trackables);
     }
 
     /** {@code XrResult xrGetAllTrackablesANDROID(XrTrackableTrackerANDROID trackableTracker, uint32_t trackableCapacityInput, uint32_t * trackableCountOutput, XrTrackableANDROID * trackables)} */
-    @NativeType("XrResult")
-    public static int xrGetAllTrackablesANDROID(XrTrackableTrackerANDROID trackableTracker, @NativeType("uint32_t *") IntBuffer trackableCountOutput, @NativeType("XrTrackableANDROID *") @Nullable LongBuffer trackables) {
+    public static @NativeType("XrResult") int xrGetAllTrackablesANDROID(XrTrackableTrackerANDROID trackableTracker, @NativeType("uint32_t *") IntBuffer trackableCountOutput, @Nullable @NativeType("XrTrackableANDROID *") LongBuffer trackables) {
         if (CHECKS) {
             check(trackableCountOutput, 1);
         }
@@ -158,17 +153,15 @@ public class ANDROIDTrackables {
 
     /** {@code XrResult xrGetTrackablePlaneANDROID(XrTrackableTrackerANDROID trackableTracker, XrTrackableGetInfoANDROID const * getInfo, XrTrackablePlaneANDROID * planeOutput)} */
     public static int nxrGetTrackablePlaneANDROID(XrTrackableTrackerANDROID trackableTracker, long getInfo, long planeOutput) {
-        long __functionAddress = trackableTracker.getCapabilities().xrGetTrackablePlaneANDROID;
+        var __functionAddress = trackableTracker.capabilities().xrGetTrackablePlaneANDROID;
         if (CHECKS) {
-            check(__functionAddress);
             XrTrackableGetInfoANDROID.validate(getInfo);
         }
-        return callPPPI(trackableTracker.address(), getInfo, planeOutput, __functionAddress);
+        return $.GetTrackablePlaneANDROID(__functionAddress, trackableTracker.address(), getInfo, planeOutput);
     }
 
     /** {@code XrResult xrGetTrackablePlaneANDROID(XrTrackableTrackerANDROID trackableTracker, XrTrackableGetInfoANDROID const * getInfo, XrTrackablePlaneANDROID * planeOutput)} */
-    @NativeType("XrResult")
-    public static int xrGetTrackablePlaneANDROID(XrTrackableTrackerANDROID trackableTracker, @NativeType("XrTrackableGetInfoANDROID const *") XrTrackableGetInfoANDROID getInfo, @NativeType("XrTrackablePlaneANDROID *") XrTrackablePlaneANDROID planeOutput) {
+    public static @NativeType("XrResult") int xrGetTrackablePlaneANDROID(XrTrackableTrackerANDROID trackableTracker, @NativeType("XrTrackableGetInfoANDROID const *") XrTrackableGetInfoANDROID getInfo, @NativeType("XrTrackablePlaneANDROID *") XrTrackablePlaneANDROID planeOutput) {
         return nxrGetTrackablePlaneANDROID(trackableTracker, getInfo.address(), planeOutput.address());
     }
 
@@ -176,17 +169,15 @@ public class ANDROIDTrackables {
 
     /** {@code XrResult xrCreateAnchorSpaceANDROID(XrSession session, XrAnchorSpaceCreateInfoANDROID const * createInfo, XrSpace * anchorOutput)} */
     public static int nxrCreateAnchorSpaceANDROID(XrSession session, long createInfo, long anchorOutput) {
-        long __functionAddress = session.getCapabilities().xrCreateAnchorSpaceANDROID;
+        var __functionAddress = session.capabilities().xrCreateAnchorSpaceANDROID;
         if (CHECKS) {
-            check(__functionAddress);
             XrAnchorSpaceCreateInfoANDROID.validate(createInfo);
         }
-        return callPPPI(session.address(), createInfo, anchorOutput, __functionAddress);
+        return $.CreateAnchorSpaceANDROID(__functionAddress, session.address(), createInfo, anchorOutput);
     }
 
     /** {@code XrResult xrCreateAnchorSpaceANDROID(XrSession session, XrAnchorSpaceCreateInfoANDROID const * createInfo, XrSpace * anchorOutput)} */
-    @NativeType("XrResult")
-    public static int xrCreateAnchorSpaceANDROID(XrSession session, @NativeType("XrAnchorSpaceCreateInfoANDROID const *") XrAnchorSpaceCreateInfoANDROID createInfo, @NativeType("XrSpace *") PointerBuffer anchorOutput) {
+    public static @NativeType("XrResult") int xrCreateAnchorSpaceANDROID(XrSession session, @NativeType("XrAnchorSpaceCreateInfoANDROID const *") XrAnchorSpaceCreateInfoANDROID createInfo, @NativeType("XrSpace *") PointerBuffer anchorOutput) {
         if (CHECKS) {
             check(anchorOutput, 1);
         }

@@ -13,7 +13,6 @@ import org.lwjgl.*;
 import org.lwjgl.system.*;
 
 import static org.lwjgl.system.MemoryUtil.*;
-import static org.lwjgl.system.MemoryStack.*;
 
 /**
  * <pre>{@code
@@ -48,16 +47,16 @@ public class IndexerCallbacks extends Struct<IndexerCallbacks> implements Native
         INDEXENTITYREFERENCE;
 
     static {
-        java.util.Objects.requireNonNull(IndexerAbortQueryI.DESCRIPTOR);
-        java.util.Objects.requireNonNull(IndexerDiagnosticI.DESCRIPTOR);
-        java.util.Objects.requireNonNull(IndexerEnteredMainFileI.DESCRIPTOR);
-        java.util.Objects.requireNonNull(IndexerIncludedFileI.DESCRIPTOR);
-        java.util.Objects.requireNonNull(IndexerImportedASTFileI.DESCRIPTOR);
-        java.util.Objects.requireNonNull(IndexerStartedTranslationUnitI.DESCRIPTOR);
-        java.util.Objects.requireNonNull(IndexerIndexDeclarationI.DESCRIPTOR);
-        java.util.Objects.requireNonNull(IndexerIndexEntityReferenceI.DESCRIPTOR);
+        java.util.Objects.requireNonNull(IndexerAbortQuery.$);
+        java.util.Objects.requireNonNull(IndexerDiagnostic.$);
+        java.util.Objects.requireNonNull(IndexerEnteredMainFile.$);
+        java.util.Objects.requireNonNull(IndexerIncludedFile.$);
+        java.util.Objects.requireNonNull(IndexerImportedASTFile.$);
+        java.util.Objects.requireNonNull(IndexerStartedTranslationUnit.$);
+        java.util.Objects.requireNonNull(IndexerIndexDeclaration.$);
+        java.util.Objects.requireNonNull(IndexerIndexEntityReference.$);
 
-        Layout layout = __struct(
+        var layout = __struct(
             __member(POINTER_SIZE),
             __member(POINTER_SIZE),
             __member(POINTER_SIZE),
@@ -97,36 +96,29 @@ public class IndexerCallbacks extends Struct<IndexerCallbacks> implements Native
      * <p>The created instance holds a strong reference to the container object.</p>
      */
     public IndexerCallbacks(ByteBuffer container) {
-        super(memAddress(container), __checkContainer(container, SIZEOF));
+        __checkContainer(container, SIZEOF);
+        super(memAddress(container), container);
     }
 
     @Override
     public int sizeof() { return SIZEOF; }
 
     /** @return the value of the {@code abortQuery} field. */
-    @NativeType("int (*) (CXClientData, void *)")
-    public IndexerAbortQuery abortQuery() { return nabortQuery(address()); }
+    public @NativeType("int (*) (CXClientData, void *)") IndexerAbortQuery abortQuery() { return nabortQuery(address()); }
     /** @return the value of the {@code diagnostic} field. */
-    @NativeType("void (*) (CXClientData, CXDiagnosticSet, void *)")
-    public IndexerDiagnostic diagnostic() { return ndiagnostic(address()); }
+    public @NativeType("void (*) (CXClientData, CXDiagnosticSet, void *)") IndexerDiagnostic diagnostic() { return ndiagnostic(address()); }
     /** @return the value of the {@code enteredMainFile} field. */
-    @NativeType("CXIdxClientFile (*) (CXClientData, CXFile, void *)")
-    public IndexerEnteredMainFile enteredMainFile() { return nenteredMainFile(address()); }
+    public @NativeType("CXIdxClientFile (*) (CXClientData, CXFile, void *)") IndexerEnteredMainFile enteredMainFile() { return nenteredMainFile(address()); }
     /** @return the value of the {@code ppIncludedFile} field. */
-    @NativeType("CXIdxClientFile (*) (CXClientData, CXIdxIncludedFileInfo const *)")
-    public IndexerIncludedFile ppIncludedFile() { return nppIncludedFile(address()); }
+    public @NativeType("CXIdxClientFile (*) (CXClientData, CXIdxIncludedFileInfo const *)") IndexerIncludedFile ppIncludedFile() { return nppIncludedFile(address()); }
     /** @return the value of the {@code importedASTFile} field. */
-    @NativeType("CXIdxClientASTFile (*) (CXClientData, CXIdxImportedASTFileInfo const *)")
-    public IndexerImportedASTFile importedASTFile() { return nimportedASTFile(address()); }
+    public @NativeType("CXIdxClientASTFile (*) (CXClientData, CXIdxImportedASTFileInfo const *)") IndexerImportedASTFile importedASTFile() { return nimportedASTFile(address()); }
     /** @return the value of the {@code startedTranslationUnit} field. */
-    @NativeType("CXIdxClientContainer (*) (CXClientData, void *)")
-    public IndexerStartedTranslationUnit startedTranslationUnit() { return nstartedTranslationUnit(address()); }
+    public @NativeType("CXIdxClientContainer (*) (CXClientData, void *)") IndexerStartedTranslationUnit startedTranslationUnit() { return nstartedTranslationUnit(address()); }
     /** @return the value of the {@code indexDeclaration} field. */
-    @NativeType("void (*) (CXClientData, CXIdxDeclInfo const *)")
-    public IndexerIndexDeclaration indexDeclaration() { return nindexDeclaration(address()); }
+    public @NativeType("void (*) (CXClientData, CXIdxDeclInfo const *)") IndexerIndexDeclaration indexDeclaration() { return nindexDeclaration(address()); }
     /** @return the value of the {@code indexEntityReference} field. */
-    @NativeType("void (*) (CXClientData, CXIdxEntityRefInfo const *)")
-    public IndexerIndexEntityReference indexEntityReference() { return nindexEntityReference(address()); }
+    public @NativeType("void (*) (CXClientData, CXIdxEntityRefInfo const *)") IndexerIndexEntityReference indexEntityReference() { return nindexEntityReference(address()); }
 
     // -----------------------------------
 
@@ -142,7 +134,7 @@ public class IndexerCallbacks extends Struct<IndexerCallbacks> implements Native
 
     /** Returns a new {@code IndexerCallbacks} instance allocated with {@link BufferUtils}. */
     public static IndexerCallbacks create() {
-        ByteBuffer container = BufferUtils.createByteBuffer(SIZEOF);
+        var container = BufferUtils.createByteBuffer(SIZEOF);
         return new IndexerCallbacks(memAddress(container), container);
     }
 
@@ -180,7 +172,7 @@ public class IndexerCallbacks extends Struct<IndexerCallbacks> implements Native
      * @param capacity the buffer capacity
      */
     public static IndexerCallbacks.Buffer create(int capacity) {
-        ByteBuffer container = __create(capacity, SIZEOF);
+        var container = __create(capacity, SIZEOF);
         return new Buffer(memAddress(container), container, -1, 0, capacity, capacity);
     }
 
@@ -239,21 +231,21 @@ public class IndexerCallbacks extends Struct<IndexerCallbacks> implements Native
 
     // -----------------------------------
 
-    /** Unsafe version of {@link #abortQuery}. */
+    /** Unsafe version of {@link #abortQuery() abortQuery}. */
     public static IndexerAbortQuery nabortQuery(long struct) { return IndexerAbortQuery.create(memGetAddress(struct + IndexerCallbacks.ABORTQUERY)); }
-    /** Unsafe version of {@link #diagnostic}. */
+    /** Unsafe version of {@link #diagnostic() diagnostic}. */
     public static IndexerDiagnostic ndiagnostic(long struct) { return IndexerDiagnostic.create(memGetAddress(struct + IndexerCallbacks.DIAGNOSTIC)); }
-    /** Unsafe version of {@link #enteredMainFile}. */
+    /** Unsafe version of {@link #enteredMainFile() enteredMainFile}. */
     public static IndexerEnteredMainFile nenteredMainFile(long struct) { return IndexerEnteredMainFile.create(memGetAddress(struct + IndexerCallbacks.ENTEREDMAINFILE)); }
-    /** Unsafe version of {@link #ppIncludedFile}. */
+    /** Unsafe version of {@link #ppIncludedFile() ppIncludedFile}. */
     public static IndexerIncludedFile nppIncludedFile(long struct) { return IndexerIncludedFile.create(memGetAddress(struct + IndexerCallbacks.PPINCLUDEDFILE)); }
-    /** Unsafe version of {@link #importedASTFile}. */
+    /** Unsafe version of {@link #importedASTFile() importedASTFile}. */
     public static IndexerImportedASTFile nimportedASTFile(long struct) { return IndexerImportedASTFile.create(memGetAddress(struct + IndexerCallbacks.IMPORTEDASTFILE)); }
-    /** Unsafe version of {@link #startedTranslationUnit}. */
+    /** Unsafe version of {@link #startedTranslationUnit() startedTranslationUnit}. */
     public static IndexerStartedTranslationUnit nstartedTranslationUnit(long struct) { return IndexerStartedTranslationUnit.create(memGetAddress(struct + IndexerCallbacks.STARTEDTRANSLATIONUNIT)); }
-    /** Unsafe version of {@link #indexDeclaration}. */
+    /** Unsafe version of {@link #indexDeclaration() indexDeclaration}. */
     public static IndexerIndexDeclaration nindexDeclaration(long struct) { return IndexerIndexDeclaration.create(memGetAddress(struct + IndexerCallbacks.INDEXDECLARATION)); }
-    /** Unsafe version of {@link #indexEntityReference}. */
+    /** Unsafe version of {@link #indexEntityReference() indexEntityReference}. */
     public static IndexerIndexEntityReference nindexEntityReference(long struct) { return IndexerIndexEntityReference.create(memGetAddress(struct + IndexerCallbacks.INDEXENTITYREFERENCE)); }
 
     // -----------------------------------
@@ -300,29 +292,21 @@ public class IndexerCallbacks extends Struct<IndexerCallbacks> implements Native
         }
 
         /** @return the value of the {@code abortQuery} field. */
-        @NativeType("int (*) (CXClientData, void *)")
-        public IndexerAbortQuery abortQuery() { return IndexerCallbacks.nabortQuery(address()); }
+        public @NativeType("int (*) (CXClientData, void *)") IndexerAbortQuery abortQuery() { return IndexerCallbacks.nabortQuery(address()); }
         /** @return the value of the {@code diagnostic} field. */
-        @NativeType("void (*) (CXClientData, CXDiagnosticSet, void *)")
-        public IndexerDiagnostic diagnostic() { return IndexerCallbacks.ndiagnostic(address()); }
+        public @NativeType("void (*) (CXClientData, CXDiagnosticSet, void *)") IndexerDiagnostic diagnostic() { return IndexerCallbacks.ndiagnostic(address()); }
         /** @return the value of the {@code enteredMainFile} field. */
-        @NativeType("CXIdxClientFile (*) (CXClientData, CXFile, void *)")
-        public IndexerEnteredMainFile enteredMainFile() { return IndexerCallbacks.nenteredMainFile(address()); }
+        public @NativeType("CXIdxClientFile (*) (CXClientData, CXFile, void *)") IndexerEnteredMainFile enteredMainFile() { return IndexerCallbacks.nenteredMainFile(address()); }
         /** @return the value of the {@code ppIncludedFile} field. */
-        @NativeType("CXIdxClientFile (*) (CXClientData, CXIdxIncludedFileInfo const *)")
-        public IndexerIncludedFile ppIncludedFile() { return IndexerCallbacks.nppIncludedFile(address()); }
+        public @NativeType("CXIdxClientFile (*) (CXClientData, CXIdxIncludedFileInfo const *)") IndexerIncludedFile ppIncludedFile() { return IndexerCallbacks.nppIncludedFile(address()); }
         /** @return the value of the {@code importedASTFile} field. */
-        @NativeType("CXIdxClientASTFile (*) (CXClientData, CXIdxImportedASTFileInfo const *)")
-        public IndexerImportedASTFile importedASTFile() { return IndexerCallbacks.nimportedASTFile(address()); }
+        public @NativeType("CXIdxClientASTFile (*) (CXClientData, CXIdxImportedASTFileInfo const *)") IndexerImportedASTFile importedASTFile() { return IndexerCallbacks.nimportedASTFile(address()); }
         /** @return the value of the {@code startedTranslationUnit} field. */
-        @NativeType("CXIdxClientContainer (*) (CXClientData, void *)")
-        public IndexerStartedTranslationUnit startedTranslationUnit() { return IndexerCallbacks.nstartedTranslationUnit(address()); }
+        public @NativeType("CXIdxClientContainer (*) (CXClientData, void *)") IndexerStartedTranslationUnit startedTranslationUnit() { return IndexerCallbacks.nstartedTranslationUnit(address()); }
         /** @return the value of the {@code indexDeclaration} field. */
-        @NativeType("void (*) (CXClientData, CXIdxDeclInfo const *)")
-        public IndexerIndexDeclaration indexDeclaration() { return IndexerCallbacks.nindexDeclaration(address()); }
+        public @NativeType("void (*) (CXClientData, CXIdxDeclInfo const *)") IndexerIndexDeclaration indexDeclaration() { return IndexerCallbacks.nindexDeclaration(address()); }
         /** @return the value of the {@code indexEntityReference} field. */
-        @NativeType("void (*) (CXClientData, CXIdxEntityRefInfo const *)")
-        public IndexerIndexEntityReference indexEntityReference() { return IndexerCallbacks.nindexEntityReference(address()); }
+        public @NativeType("void (*) (CXClientData, CXIdxEntityRefInfo const *)") IndexerIndexEntityReference indexEntityReference() { return IndexerCallbacks.nindexEntityReference(address()); }
 
     }
 

@@ -14,7 +14,6 @@ import org.lwjgl.system.*;
 
 import static org.lwjgl.system.Checks.*;
 import static org.lwjgl.system.MemoryUtil.*;
-import static org.lwjgl.system.MemoryStack.*;
 
 /**
  * <pre>{@code
@@ -51,7 +50,7 @@ public class XrTrackableImageDatabaseEntryANDROID extends Struct<XrTrackableImag
         BUFFER;
 
     static {
-        Layout layout = __struct(
+        var layout = __struct(
             __member(4),
             __member(POINTER_SIZE),
             __member(4),
@@ -93,38 +92,31 @@ public class XrTrackableImageDatabaseEntryANDROID extends Struct<XrTrackableImag
      * <p>The created instance holds a strong reference to the container object.</p>
      */
     public XrTrackableImageDatabaseEntryANDROID(ByteBuffer container) {
-        super(memAddress(container), __checkContainer(container, SIZEOF));
+        __checkContainer(container, SIZEOF);
+        super(memAddress(container), container);
     }
 
     @Override
     public int sizeof() { return SIZEOF; }
 
     /** @return the value of the {@code type} field. */
-    @NativeType("XrStructureType")
-    public int type() { return ntype(address()); }
+    public @NativeType("XrStructureType") int type() { return ntype(address()); }
     /** @return the value of the {@code next} field. */
-    @NativeType("void const *")
-    public long next() { return nnext(address()); }
+    public @NativeType("void const *") long next() { return nnext(address()); }
     /** @return the value of the {@code trackingMode} field. */
-    @NativeType("XrTrackableImageTrackingModeANDROID")
-    public int trackingMode() { return ntrackingMode(address()); }
+    public @NativeType("XrTrackableImageTrackingModeANDROID") int trackingMode() { return ntrackingMode(address()); }
     /** @return the value of the {@code physicalWidth} field. */
     public float physicalWidth() { return nphysicalWidth(address()); }
     /** @return the value of the {@code imageWidth} field. */
-    @NativeType("uint32_t")
-    public int imageWidth() { return nimageWidth(address()); }
+    public @NativeType("uint32_t") int imageWidth() { return nimageWidth(address()); }
     /** @return the value of the {@code imageHeight} field. */
-    @NativeType("uint32_t")
-    public int imageHeight() { return nimageHeight(address()); }
+    public @NativeType("uint32_t") int imageHeight() { return nimageHeight(address()); }
     /** @return the value of the {@code format} field. */
-    @NativeType("XrTrackableImageFormatANDROID")
-    public int format() { return nformat(address()); }
+    public @NativeType("XrTrackableImageFormatANDROID") int format() { return nformat(address()); }
     /** @return the value of the {@code bufferSize} field. */
-    @NativeType("uint32_t")
-    public int bufferSize() { return nbufferSize(address()); }
+    public @NativeType("uint32_t") int bufferSize() { return nbufferSize(address()); }
     /** @return a {@link ByteBuffer} view of the data pointed to by the {@code buffer} field. */
-    @NativeType("uint8_t const *")
-    public ByteBuffer buffer() { return nbuffer(address()); }
+    public @NativeType("uint8_t const *") ByteBuffer buffer() { return nbuffer(address()); }
 
     /** Sets the specified value to the {@code type} field. */
     public XrTrackableImageDatabaseEntryANDROID type(@NativeType("XrStructureType") int value) { ntype(address(), value); return this; }
@@ -164,7 +156,6 @@ public class XrTrackableImageDatabaseEntryANDROID extends Struct<XrTrackableImag
         imageHeight(imageHeight);
         format(format);
         buffer(buffer);
-
         return this;
     }
 
@@ -194,7 +185,7 @@ public class XrTrackableImageDatabaseEntryANDROID extends Struct<XrTrackableImag
 
     /** Returns a new {@code XrTrackableImageDatabaseEntryANDROID} instance allocated with {@link BufferUtils}. */
     public static XrTrackableImageDatabaseEntryANDROID create() {
-        ByteBuffer container = BufferUtils.createByteBuffer(SIZEOF);
+        var container = BufferUtils.createByteBuffer(SIZEOF);
         return new XrTrackableImageDatabaseEntryANDROID(memAddress(container), container);
     }
 
@@ -232,7 +223,7 @@ public class XrTrackableImageDatabaseEntryANDROID extends Struct<XrTrackableImag
      * @param capacity the buffer capacity
      */
     public static XrTrackableImageDatabaseEntryANDROID.Buffer create(int capacity) {
-        ByteBuffer container = __create(capacity, SIZEOF);
+        var container = __create(capacity, SIZEOF);
         return new Buffer(memAddress(container), container, -1, 0, capacity, capacity);
     }
 
@@ -291,21 +282,21 @@ public class XrTrackableImageDatabaseEntryANDROID extends Struct<XrTrackableImag
 
     // -----------------------------------
 
-    /** Unsafe version of {@link #type}. */
+    /** Unsafe version of {@link #type() type}. */
     public static int ntype(long struct) { return memGetInt(struct + XrTrackableImageDatabaseEntryANDROID.TYPE); }
-    /** Unsafe version of {@link #next}. */
+    /** Unsafe version of {@link #next() next}. */
     public static long nnext(long struct) { return memGetAddress(struct + XrTrackableImageDatabaseEntryANDROID.NEXT); }
-    /** Unsafe version of {@link #trackingMode}. */
+    /** Unsafe version of {@link #trackingMode() trackingMode}. */
     public static int ntrackingMode(long struct) { return memGetInt(struct + XrTrackableImageDatabaseEntryANDROID.TRACKINGMODE); }
-    /** Unsafe version of {@link #physicalWidth}. */
+    /** Unsafe version of {@link #physicalWidth() physicalWidth}. */
     public static float nphysicalWidth(long struct) { return memGetFloat(struct + XrTrackableImageDatabaseEntryANDROID.PHYSICALWIDTH); }
-    /** Unsafe version of {@link #imageWidth}. */
+    /** Unsafe version of {@link #imageWidth() imageWidth}. */
     public static int nimageWidth(long struct) { return memGetInt(struct + XrTrackableImageDatabaseEntryANDROID.IMAGEWIDTH); }
-    /** Unsafe version of {@link #imageHeight}. */
+    /** Unsafe version of {@link #imageHeight() imageHeight}. */
     public static int nimageHeight(long struct) { return memGetInt(struct + XrTrackableImageDatabaseEntryANDROID.IMAGEHEIGHT); }
-    /** Unsafe version of {@link #format}. */
+    /** Unsafe version of {@link #format() format}. */
     public static int nformat(long struct) { return memGetInt(struct + XrTrackableImageDatabaseEntryANDROID.FORMAT); }
-    /** Unsafe version of {@link #bufferSize}. */
+    /** Unsafe version of {@link #bufferSize() bufferSize}. */
     public static int nbufferSize(long struct) { return memGetInt(struct + XrTrackableImageDatabaseEntryANDROID.BUFFERSIZE); }
     /** Unsafe version of {@link #buffer() buffer}. */
     public static ByteBuffer nbuffer(long struct) { return memByteBuffer(memGetAddress(struct + XrTrackableImageDatabaseEntryANDROID.BUFFER), nbufferSize(struct)); }
@@ -327,7 +318,10 @@ public class XrTrackableImageDatabaseEntryANDROID extends Struct<XrTrackableImag
     /** Sets the specified value to the {@code bufferSize} field of the specified {@code struct}. */
     public static void nbufferSize(long struct, int value) { memPutInt(struct + XrTrackableImageDatabaseEntryANDROID.BUFFERSIZE, value); }
     /** Unsafe version of {@link #buffer(ByteBuffer) buffer}. */
-    public static void nbuffer(long struct, ByteBuffer value) { memPutAddress(struct + XrTrackableImageDatabaseEntryANDROID.BUFFER, memAddress(value)); nbufferSize(struct, value.remaining()); }
+    public static void nbuffer(long struct, ByteBuffer value) {
+        memPutAddress(struct + XrTrackableImageDatabaseEntryANDROID.BUFFER, memAddress(value));
+        nbufferSize(struct, value.remaining());
+    }
 
     /**
      * Validates pointer members that should not be {@code NULL}.
@@ -382,31 +376,23 @@ public class XrTrackableImageDatabaseEntryANDROID extends Struct<XrTrackableImag
         }
 
         /** @return the value of the {@code type} field. */
-        @NativeType("XrStructureType")
-        public int type() { return XrTrackableImageDatabaseEntryANDROID.ntype(address()); }
+        public @NativeType("XrStructureType") int type() { return XrTrackableImageDatabaseEntryANDROID.ntype(address()); }
         /** @return the value of the {@code next} field. */
-        @NativeType("void const *")
-        public long next() { return XrTrackableImageDatabaseEntryANDROID.nnext(address()); }
+        public @NativeType("void const *") long next() { return XrTrackableImageDatabaseEntryANDROID.nnext(address()); }
         /** @return the value of the {@code trackingMode} field. */
-        @NativeType("XrTrackableImageTrackingModeANDROID")
-        public int trackingMode() { return XrTrackableImageDatabaseEntryANDROID.ntrackingMode(address()); }
+        public @NativeType("XrTrackableImageTrackingModeANDROID") int trackingMode() { return XrTrackableImageDatabaseEntryANDROID.ntrackingMode(address()); }
         /** @return the value of the {@code physicalWidth} field. */
         public float physicalWidth() { return XrTrackableImageDatabaseEntryANDROID.nphysicalWidth(address()); }
         /** @return the value of the {@code imageWidth} field. */
-        @NativeType("uint32_t")
-        public int imageWidth() { return XrTrackableImageDatabaseEntryANDROID.nimageWidth(address()); }
+        public @NativeType("uint32_t") int imageWidth() { return XrTrackableImageDatabaseEntryANDROID.nimageWidth(address()); }
         /** @return the value of the {@code imageHeight} field. */
-        @NativeType("uint32_t")
-        public int imageHeight() { return XrTrackableImageDatabaseEntryANDROID.nimageHeight(address()); }
+        public @NativeType("uint32_t") int imageHeight() { return XrTrackableImageDatabaseEntryANDROID.nimageHeight(address()); }
         /** @return the value of the {@code format} field. */
-        @NativeType("XrTrackableImageFormatANDROID")
-        public int format() { return XrTrackableImageDatabaseEntryANDROID.nformat(address()); }
+        public @NativeType("XrTrackableImageFormatANDROID") int format() { return XrTrackableImageDatabaseEntryANDROID.nformat(address()); }
         /** @return the value of the {@code bufferSize} field. */
-        @NativeType("uint32_t")
-        public int bufferSize() { return XrTrackableImageDatabaseEntryANDROID.nbufferSize(address()); }
+        public @NativeType("uint32_t") int bufferSize() { return XrTrackableImageDatabaseEntryANDROID.nbufferSize(address()); }
         /** @return a {@link ByteBuffer} view of the data pointed to by the {@code buffer} field. */
-        @NativeType("uint8_t const *")
-        public ByteBuffer buffer() { return XrTrackableImageDatabaseEntryANDROID.nbuffer(address()); }
+        public @NativeType("uint8_t const *") ByteBuffer buffer() { return XrTrackableImageDatabaseEntryANDROID.nbuffer(address()); }
 
         /** Sets the specified value to the {@code type} field. */
         public XrTrackableImageDatabaseEntryANDROID.Buffer type(@NativeType("XrStructureType") int value) { XrTrackableImageDatabaseEntryANDROID.ntype(address(), value); return this; }

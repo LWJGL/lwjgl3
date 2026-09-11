@@ -13,7 +13,6 @@ import org.lwjgl.*;
 import org.lwjgl.system.*;
 
 import static org.lwjgl.system.MemoryUtil.*;
-import static org.lwjgl.system.MemoryStack.*;
 
 /**
  * <pre>{@code
@@ -38,7 +37,7 @@ public class VkMicromapUsageKHR extends Struct<VkMicromapUsageKHR> implements Na
         FORMAT;
 
     static {
-        Layout layout = __struct(
+        var layout = __struct(
             __member(4),
             __member(4),
             __member(4)
@@ -68,21 +67,19 @@ public class VkMicromapUsageKHR extends Struct<VkMicromapUsageKHR> implements Na
      * <p>The created instance holds a strong reference to the container object.</p>
      */
     public VkMicromapUsageKHR(ByteBuffer container) {
-        super(memAddress(container), __checkContainer(container, SIZEOF));
+        __checkContainer(container, SIZEOF);
+        super(memAddress(container), container);
     }
 
     @Override
     public int sizeof() { return SIZEOF; }
 
     /** @return the value of the {@code count} field. */
-    @NativeType("uint32_t")
-    public int count() { return ncount(address()); }
+    public @NativeType("uint32_t") int count() { return ncount(address()); }
     /** @return the value of the {@code subdivisionLevel} field. */
-    @NativeType("uint32_t")
-    public int subdivisionLevel() { return nsubdivisionLevel(address()); }
+    public @NativeType("uint32_t") int subdivisionLevel() { return nsubdivisionLevel(address()); }
     /** @return the value of the {@code format} field. */
-    @NativeType("VkOpacityMicromapFormatKHR")
-    public int format() { return nformat(address()); }
+    public @NativeType("VkOpacityMicromapFormatKHR") int format() { return nformat(address()); }
 
     /** Sets the specified value to the {@code count} field. */
     public VkMicromapUsageKHR count(@NativeType("uint32_t") int value) { ncount(address(), value); return this; }
@@ -100,7 +97,6 @@ public class VkMicromapUsageKHR extends Struct<VkMicromapUsageKHR> implements Na
         count(count);
         subdivisionLevel(subdivisionLevel);
         format(format);
-
         return this;
     }
 
@@ -130,7 +126,7 @@ public class VkMicromapUsageKHR extends Struct<VkMicromapUsageKHR> implements Na
 
     /** Returns a new {@code VkMicromapUsageKHR} instance allocated with {@link BufferUtils}. */
     public static VkMicromapUsageKHR create() {
-        ByteBuffer container = BufferUtils.createByteBuffer(SIZEOF);
+        var container = BufferUtils.createByteBuffer(SIZEOF);
         return new VkMicromapUsageKHR(memAddress(container), container);
     }
 
@@ -168,7 +164,7 @@ public class VkMicromapUsageKHR extends Struct<VkMicromapUsageKHR> implements Na
      * @param capacity the buffer capacity
      */
     public static VkMicromapUsageKHR.Buffer create(int capacity) {
-        ByteBuffer container = __create(capacity, SIZEOF);
+        var container = __create(capacity, SIZEOF);
         return new Buffer(memAddress(container), container, -1, 0, capacity, capacity);
     }
 
@@ -227,11 +223,11 @@ public class VkMicromapUsageKHR extends Struct<VkMicromapUsageKHR> implements Na
 
     // -----------------------------------
 
-    /** Unsafe version of {@link #count}. */
+    /** Unsafe version of {@link #count() count}. */
     public static int ncount(long struct) { return memGetInt(struct + VkMicromapUsageKHR.COUNT); }
-    /** Unsafe version of {@link #subdivisionLevel}. */
+    /** Unsafe version of {@link #subdivisionLevel() subdivisionLevel}. */
     public static int nsubdivisionLevel(long struct) { return memGetInt(struct + VkMicromapUsageKHR.SUBDIVISIONLEVEL); }
-    /** Unsafe version of {@link #format}. */
+    /** Unsafe version of {@link #format() format}. */
     public static int nformat(long struct) { return memGetInt(struct + VkMicromapUsageKHR.FORMAT); }
 
     /** Unsafe version of {@link #count(int) count}. */
@@ -285,14 +281,11 @@ public class VkMicromapUsageKHR extends Struct<VkMicromapUsageKHR> implements Na
         }
 
         /** @return the value of the {@code count} field. */
-        @NativeType("uint32_t")
-        public int count() { return VkMicromapUsageKHR.ncount(address()); }
+        public @NativeType("uint32_t") int count() { return VkMicromapUsageKHR.ncount(address()); }
         /** @return the value of the {@code subdivisionLevel} field. */
-        @NativeType("uint32_t")
-        public int subdivisionLevel() { return VkMicromapUsageKHR.nsubdivisionLevel(address()); }
+        public @NativeType("uint32_t") int subdivisionLevel() { return VkMicromapUsageKHR.nsubdivisionLevel(address()); }
         /** @return the value of the {@code format} field. */
-        @NativeType("VkOpacityMicromapFormatKHR")
-        public int format() { return VkMicromapUsageKHR.nformat(address()); }
+        public @NativeType("VkOpacityMicromapFormatKHR") int format() { return VkMicromapUsageKHR.nformat(address()); }
 
         /** Sets the specified value to the {@code count} field. */
         public VkMicromapUsageKHR.Buffer count(@NativeType("uint32_t") int value) { VkMicromapUsageKHR.ncount(address(), value); return this; }

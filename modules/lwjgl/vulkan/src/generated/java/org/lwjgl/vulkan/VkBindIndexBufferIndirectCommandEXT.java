@@ -13,7 +13,6 @@ import org.lwjgl.*;
 import org.lwjgl.system.*;
 
 import static org.lwjgl.system.MemoryUtil.*;
-import static org.lwjgl.system.MemoryStack.*;
 
 /**
  * <pre>{@code
@@ -38,7 +37,7 @@ public class VkBindIndexBufferIndirectCommandEXT extends Struct<VkBindIndexBuffe
         INDEXTYPE;
 
     static {
-        Layout layout = __struct(
+        var layout = __struct(
             __member(8),
             __member(4),
             __member(4)
@@ -68,21 +67,19 @@ public class VkBindIndexBufferIndirectCommandEXT extends Struct<VkBindIndexBuffe
      * <p>The created instance holds a strong reference to the container object.</p>
      */
     public VkBindIndexBufferIndirectCommandEXT(ByteBuffer container) {
-        super(memAddress(container), __checkContainer(container, SIZEOF));
+        __checkContainer(container, SIZEOF);
+        super(memAddress(container), container);
     }
 
     @Override
     public int sizeof() { return SIZEOF; }
 
     /** @return the value of the {@code bufferAddress} field. */
-    @NativeType("VkDeviceAddress")
-    public long bufferAddress() { return nbufferAddress(address()); }
+    public @NativeType("VkDeviceAddress") long bufferAddress() { return nbufferAddress(address()); }
     /** @return the value of the {@code size} field. */
-    @NativeType("uint32_t")
-    public int size() { return nsize(address()); }
+    public @NativeType("uint32_t") int size() { return nsize(address()); }
     /** @return the value of the {@code indexType} field. */
-    @NativeType("VkIndexType")
-    public int indexType() { return nindexType(address()); }
+    public @NativeType("VkIndexType") int indexType() { return nindexType(address()); }
 
     /** Sets the specified value to the {@code bufferAddress} field. */
     public VkBindIndexBufferIndirectCommandEXT bufferAddress(@NativeType("VkDeviceAddress") long value) { nbufferAddress(address(), value); return this; }
@@ -100,7 +97,6 @@ public class VkBindIndexBufferIndirectCommandEXT extends Struct<VkBindIndexBuffe
         bufferAddress(bufferAddress);
         size(size);
         indexType(indexType);
-
         return this;
     }
 
@@ -130,7 +126,7 @@ public class VkBindIndexBufferIndirectCommandEXT extends Struct<VkBindIndexBuffe
 
     /** Returns a new {@code VkBindIndexBufferIndirectCommandEXT} instance allocated with {@link BufferUtils}. */
     public static VkBindIndexBufferIndirectCommandEXT create() {
-        ByteBuffer container = BufferUtils.createByteBuffer(SIZEOF);
+        var container = BufferUtils.createByteBuffer(SIZEOF);
         return new VkBindIndexBufferIndirectCommandEXT(memAddress(container), container);
     }
 
@@ -168,7 +164,7 @@ public class VkBindIndexBufferIndirectCommandEXT extends Struct<VkBindIndexBuffe
      * @param capacity the buffer capacity
      */
     public static VkBindIndexBufferIndirectCommandEXT.Buffer create(int capacity) {
-        ByteBuffer container = __create(capacity, SIZEOF);
+        var container = __create(capacity, SIZEOF);
         return new Buffer(memAddress(container), container, -1, 0, capacity, capacity);
     }
 
@@ -227,11 +223,11 @@ public class VkBindIndexBufferIndirectCommandEXT extends Struct<VkBindIndexBuffe
 
     // -----------------------------------
 
-    /** Unsafe version of {@link #bufferAddress}. */
+    /** Unsafe version of {@link #bufferAddress() bufferAddress}. */
     public static long nbufferAddress(long struct) { return memGetLong(struct + VkBindIndexBufferIndirectCommandEXT.BUFFERADDRESS); }
-    /** Unsafe version of {@link #size}. */
+    /** Unsafe version of {@link #size() size}. */
     public static int nsize(long struct) { return memGetInt(struct + VkBindIndexBufferIndirectCommandEXT.SIZE); }
-    /** Unsafe version of {@link #indexType}. */
+    /** Unsafe version of {@link #indexType() indexType}. */
     public static int nindexType(long struct) { return memGetInt(struct + VkBindIndexBufferIndirectCommandEXT.INDEXTYPE); }
 
     /** Unsafe version of {@link #bufferAddress(long) bufferAddress}. */
@@ -285,14 +281,11 @@ public class VkBindIndexBufferIndirectCommandEXT extends Struct<VkBindIndexBuffe
         }
 
         /** @return the value of the {@code bufferAddress} field. */
-        @NativeType("VkDeviceAddress")
-        public long bufferAddress() { return VkBindIndexBufferIndirectCommandEXT.nbufferAddress(address()); }
+        public @NativeType("VkDeviceAddress") long bufferAddress() { return VkBindIndexBufferIndirectCommandEXT.nbufferAddress(address()); }
         /** @return the value of the {@code size} field. */
-        @NativeType("uint32_t")
-        public int size() { return VkBindIndexBufferIndirectCommandEXT.nsize(address()); }
+        public @NativeType("uint32_t") int size() { return VkBindIndexBufferIndirectCommandEXT.nsize(address()); }
         /** @return the value of the {@code indexType} field. */
-        @NativeType("VkIndexType")
-        public int indexType() { return VkBindIndexBufferIndirectCommandEXT.nindexType(address()); }
+        public @NativeType("VkIndexType") int indexType() { return VkBindIndexBufferIndirectCommandEXT.nindexType(address()); }
 
         /** Sets the specified value to the {@code bufferAddress} field. */
         public VkBindIndexBufferIndirectCommandEXT.Buffer bufferAddress(@NativeType("VkDeviceAddress") long value) { VkBindIndexBufferIndirectCommandEXT.nbufferAddress(address(), value); return this; }

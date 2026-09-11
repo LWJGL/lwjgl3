@@ -7,17 +7,141 @@ package org.lwjgl.nanovg;
 
 import org.jspecify.annotations.*;
 
+import java.lang.foreign.*;
+import java.lang.invoke.*;
 import java.nio.*;
 
 import org.lwjgl.system.*;
+import org.lwjgl.system.ffm.*;
 
+import static org.lwjgl.system.APIUtil.*;
 import static org.lwjgl.system.Checks.*;
 import static org.lwjgl.system.MemoryStack.*;
 import static org.lwjgl.system.MemoryUtil.*;
+import static org.lwjgl.system.ffm.FFM.*;
 
 public class NanoVG {
 
-    static { LibNanoVG.initialize(); }
+    static final class LazyInit {
+        static final FFMConfig BINDER_CONFIG = ffmConfigBuilder(MethodHandles.lookup()).build();
+    }
+
+    private static final SharedLibrary NANOVG = Library.loadNative(NanoVG.class, "org.lwjgl.nanovg", Configuration.NANOVG_LIBRARY_NAME.get(Platform.mapLibraryNameBundled("lwjgl_nanovg")), true);
+
+    static { apiSetupAllocator(NANOVG); }
+
+    static final FFMConfig LIBRARY_CONFIG = apiGetFFMConfig(NANOVG, LazyInit.BINDER_CONFIG);
+
+    public static final Binding $ = ffmGenerate(Binding.class, LIBRARY_CONFIG);
+
+    @FFMPrefix("nvg")
+    public interface Binding {
+        void BeginFrame(@FFMPointer long ctx, float windowWidth, float windowHeight, float devicePixelRatio);
+        void CancelFrame(@FFMPointer long ctx);
+        void EndFrame(@FFMPointer long ctx);
+        void GlobalCompositeOperation(@FFMPointer long ctx, int op);
+        void GlobalCompositeBlendFunc(@FFMPointer long ctx, int sfactor, int dfactor);
+        void GlobalCompositeBlendFuncSeparate(@FFMPointer long ctx, int srcRGB, int dstRGB, int srcAlpha, int dstAlpha);
+        @FFMByValue NVGColor.FFM RGB(SegmentAllocator __allocator, @FFMUnsigned byte r, @FFMUnsigned byte g, @FFMUnsigned byte b);
+        @FFMByValue NVGColor.FFM RGBf(SegmentAllocator __allocator, float r, float g, float b);
+        @FFMByValue NVGColor.FFM RGBA(SegmentAllocator __allocator, @FFMUnsigned byte r, @FFMUnsigned byte g, @FFMUnsigned byte b, @FFMUnsigned byte a);
+        @FFMByValue NVGColor.FFM RGBAf(SegmentAllocator __allocator, float r, float g, float b, float a);
+        @FFMByValue NVGColor.FFM LerpRGBA(SegmentAllocator __allocator, @FFMByValue NVGColor.FFM c0, @FFMByValue NVGColor.FFM c1, float u);
+        @FFMByValue NVGColor.FFM TransRGBA(SegmentAllocator __allocator, @FFMByValue NVGColor.FFM c0, @FFMUnsigned byte a);
+        @FFMByValue NVGColor.FFM TransRGBAf(SegmentAllocator __allocator, @FFMByValue NVGColor.FFM c0, float a);
+        @FFMByValue NVGColor.FFM HSL(SegmentAllocator __allocator, float h, float s, float l);
+        @FFMByValue NVGColor.FFM HSLA(SegmentAllocator __allocator, float h, float s, float l, @FFMUnsigned byte a);
+        void Save(@FFMPointer long ctx);
+        void Restore(@FFMPointer long ctx);
+        void Reset(@FFMPointer long ctx);
+        void ShapeAntiAlias(@FFMPointer long ctx, @FFMBooleanInt boolean enabled);
+        void StrokeColor(@FFMPointer long ctx, @FFMByValue NVGColor.FFM color);
+        void StrokePaint(@FFMPointer long ctx, @FFMByValue NVGPaint.FFM paint);
+        void FillColor(@FFMPointer long ctx, @FFMByValue NVGColor.FFM color);
+        void FillPaint(@FFMPointer long ctx, @FFMByValue NVGPaint.FFM paint);
+        void MiterLimit(@FFMPointer long ctx, float limit);
+        void StrokeWidth(@FFMPointer long ctx, float size);
+        void LineCap(@FFMPointer long ctx, int cap);
+        void LineJoin(@FFMPointer long ctx, int join);
+        void GlobalAlpha(@FFMPointer long ctx, float alpha);
+        void ResetTransform(@FFMPointer long ctx);
+        void Transform(@FFMPointer long ctx, float a, float b, float c, float d, float e, float f);
+        void Translate(@FFMPointer long ctx, float x, float y);
+        void Rotate(@FFMPointer long ctx, float angle);
+        void SkewX(@FFMPointer long ctx, float angle);
+        void SkewY(@FFMPointer long ctx, float angle);
+        void Scale(@FFMPointer long ctx, float x, float y);
+        void CurrentTransform(@FFMPointer long ctx, @FFMPointer long xform);
+        void TransformIdentity(@FFMPointer long dst);
+        void TransformTranslate(@FFMPointer long dst, float tx, float ty);
+        void TransformScale(@FFMPointer long dst, float sx, float sy);
+        void TransformRotate(@FFMPointer long dst, float a);
+        void TransformSkewX(@FFMPointer long dst, float a);
+        void TransformSkewY(@FFMPointer long dst, float a);
+        void TransformMultiply(@FFMPointer long dst, @FFMPointer long src);
+        void TransformPremultiply(@FFMPointer long dst, @FFMPointer long src);
+        @FFMBooleanInt boolean TransformInverse(@FFMPointer long dst, @FFMPointer long src);
+        void TransformPoint(@FFMPointer long dstx, @FFMPointer long dsty, @FFMPointer long xform, float srcx, float srcy);
+        float DegToRad(float deg);
+        float RadToDeg(float rad);
+        int CreateImage(@FFMPointer long ctx, @FFMPointer long filename, int imageFlags);
+        int CreateImageMem(@FFMPointer long ctx, int imageFlags, @FFMPointer long data, int ndata);
+        int CreateImageRGBA(@FFMPointer long ctx, int w, int h, int imageFlags, @FFMPointer long data);
+        void UpdateImage(@FFMPointer long ctx, int image, @FFMPointer long data);
+        void ImageSize(@FFMPointer long ctx, int image, @FFMPointer long w, @FFMPointer long h);
+        void DeleteImage(@FFMPointer long ctx, int image);
+        @FFMByValue NVGPaint.FFM LinearGradient(SegmentAllocator __allocator, @FFMPointer long ctx, float sx, float sy, float ex, float ey, @FFMByValue NVGColor.FFM icol, @FFMByValue NVGColor.FFM ocol);
+        @FFMByValue NVGPaint.FFM BoxGradient(SegmentAllocator __allocator, @FFMPointer long ctx, float x, float y, float w, float h, float r, float f, @FFMByValue NVGColor.FFM icol, @FFMByValue NVGColor.FFM ocol);
+        @FFMByValue NVGPaint.FFM RadialGradient(SegmentAllocator __allocator, @FFMPointer long ctx, float cx, float cy, float inr, float outr, @FFMByValue NVGColor.FFM icol, @FFMByValue NVGColor.FFM ocol);
+        @FFMByValue NVGPaint.FFM ImagePattern(SegmentAllocator __allocator, @FFMPointer long ctx, float ox, float oy, float ex, float ey, float angle, int image, float alpha);
+        void Scissor(@FFMPointer long ctx, float x, float y, float w, float h);
+        void IntersectScissor(@FFMPointer long ctx, float x, float y, float w, float h);
+        void ResetScissor(@FFMPointer long ctx);
+        void BeginPath(@FFMPointer long ctx);
+        void MoveTo(@FFMPointer long ctx, float x, float y);
+        void LineTo(@FFMPointer long ctx, float x, float y);
+        void BezierTo(@FFMPointer long ctx, float c1x, float c1y, float c2x, float c2y, float x, float y);
+        void QuadTo(@FFMPointer long ctx, float cx, float cy, float x, float y);
+        void ArcTo(@FFMPointer long ctx, float x1, float y1, float x2, float y2, float radius);
+        void ClosePath(@FFMPointer long ctx);
+        void PathWinding(@FFMPointer long ctx, int dir);
+        void Arc(@FFMPointer long ctx, float cx, float cy, float r, float a0, float a1, int dir);
+        void Rect(@FFMPointer long ctx, float x, float y, float w, float h);
+        void RoundedRect(@FFMPointer long ctx, float x, float y, float w, float h, float r);
+        void RoundedRectVarying(@FFMPointer long ctx, float x, float y, float w, float h, float radTopLeft, float radTopRight, float radBottomRight, float radBottomLeft);
+        void Ellipse(@FFMPointer long ctx, float cx, float cy, float rx, float ry);
+        void Circle(@FFMPointer long ctx, float cx, float cy, float r);
+        void Fill(@FFMPointer long ctx);
+        void Stroke(@FFMPointer long ctx);
+        int CreateFont(@FFMPointer long ctx, @FFMPointer long name, @FFMPointer long filename);
+        int CreateFontAtIndex(@FFMPointer long ctx, @FFMPointer long name, @FFMPointer long filename, int fontIndex);
+        int CreateFontMem(@FFMPointer long ctx, @FFMPointer long name, @FFMPointer long data, int ndata, @FFMBooleanInt boolean freeData);
+        int CreateFontMemAtIndex(@FFMPointer long ctx, @FFMPointer long name, @FFMPointer long data, int ndata, @FFMBooleanInt boolean freeData, int fontIndex);
+        int FindFont(@FFMPointer long ctx, @FFMPointer long name);
+        int AddFallbackFontId(@FFMPointer long ctx, int baseFont, int fallbackFont);
+        int AddFallbackFont(@FFMPointer long ctx, @FFMPointer long baseFont, @FFMPointer long fallbackFont);
+        void ResetFallbackFontsId(@FFMPointer long ctx, int baseFont);
+        void ResetFallbackFonts(@FFMPointer long ctx, @FFMPointer long baseFont);
+        void FontSize(@FFMPointer long ctx, float size);
+        void FontBlur(@FFMPointer long ctx, float blur);
+        void TextLetterSpacing(@FFMPointer long ctx, float spacing);
+        void TextLineHeight(@FFMPointer long ctx, float lineHeight);
+        void TextAlign(@FFMPointer long ctx, int align);
+        void FontFaceId(@FFMPointer long ctx, int font);
+        void FontFace(@FFMPointer long ctx, @FFMPointer long font);
+        float Text(@FFMPointer long ctx, float x, float y, @FFMPointer long string, @FFMNullable @FFMPointer long end);
+        void TextBox(@FFMPointer long ctx, float x, float y, float breakRowWidth, @FFMPointer long string, @FFMNullable @FFMPointer long end);
+        float TextBounds(@FFMPointer long ctx, float x, float y, @FFMPointer long string, @FFMNullable @FFMPointer long end, @FFMNullable @FFMPointer long bounds);
+        void TextBoxBounds(@FFMPointer long ctx, float x, float y, float breakRowWidth, @FFMPointer long string, @FFMNullable @FFMPointer long end, @FFMNullable @FFMPointer long bounds);
+        int TextGlyphPositions(@FFMPointer long ctx, float x, float y, @FFMPointer long string, @FFMNullable @FFMPointer long end, @FFMPointer long positions, int maxPositions);
+        void TextMetrics(@FFMPointer long ctx, @FFMNullable @FFMPointer long ascender, @FFMNullable @FFMPointer long descender, @FFMNullable @FFMPointer long lineh);
+        int TextBreakLines(@FFMPointer long ctx, @FFMPointer long string, @FFMNullable @FFMPointer long end, float breakRowWidth, @FFMPointer long rows, int maxRows);
+    }
+
+    /** Returns the nanovg {@link SharedLibrary}. */
+    public static SharedLibrary getLibrary() {
+        return NANOVG;
+    }
 
     public static final float NVG_PI = 3.1415927f;
 
@@ -86,89 +210,54 @@ public class NanoVG {
     // --- [ nvgBeginFrame ] ---
 
     /** {@code void nvgBeginFrame(NVGcontext * ctx, float windowWidth, float windowHeight, float devicePixelRatio)} */
-    public static native void nnvgBeginFrame(long ctx, float windowWidth, float windowHeight, float devicePixelRatio);
-
-    /** {@code void nvgBeginFrame(NVGcontext * ctx, float windowWidth, float windowHeight, float devicePixelRatio)} */
     public static void nvgBeginFrame(@NativeType("NVGcontext *") long ctx, float windowWidth, float windowHeight, float devicePixelRatio) {
-        if (CHECKS) {
-            check(ctx);
-        }
-        nnvgBeginFrame(ctx, windowWidth, windowHeight, devicePixelRatio);
+        $.BeginFrame(ctx, windowWidth, windowHeight, devicePixelRatio);
     }
 
     // --- [ nvgCancelFrame ] ---
 
     /** {@code void nvgCancelFrame(NVGcontext * ctx)} */
-    public static native void nnvgCancelFrame(long ctx);
-
-    /** {@code void nvgCancelFrame(NVGcontext * ctx)} */
     public static void nvgCancelFrame(@NativeType("NVGcontext *") long ctx) {
-        if (CHECKS) {
-            check(ctx);
-        }
-        nnvgCancelFrame(ctx);
+        $.CancelFrame(ctx);
     }
 
     // --- [ nvgEndFrame ] ---
 
     /** {@code void nvgEndFrame(NVGcontext * ctx)} */
-    public static native void nnvgEndFrame(long ctx);
-
-    /** {@code void nvgEndFrame(NVGcontext * ctx)} */
     public static void nvgEndFrame(@NativeType("NVGcontext *") long ctx) {
-        if (CHECKS) {
-            check(ctx);
-        }
-        nnvgEndFrame(ctx);
+        $.EndFrame(ctx);
     }
 
     // --- [ nvgGlobalCompositeOperation ] ---
 
     /** {@code void nvgGlobalCompositeOperation(NVGcontext * ctx, int op)} */
-    public static native void nnvgGlobalCompositeOperation(long ctx, int op);
-
-    /** {@code void nvgGlobalCompositeOperation(NVGcontext * ctx, int op)} */
     public static void nvgGlobalCompositeOperation(@NativeType("NVGcontext *") long ctx, int op) {
-        if (CHECKS) {
-            check(ctx);
-        }
-        nnvgGlobalCompositeOperation(ctx, op);
+        $.GlobalCompositeOperation(ctx, op);
     }
 
     // --- [ nvgGlobalCompositeBlendFunc ] ---
 
     /** {@code void nvgGlobalCompositeBlendFunc(NVGcontext * ctx, int sfactor, int dfactor)} */
-    public static native void nnvgGlobalCompositeBlendFunc(long ctx, int sfactor, int dfactor);
-
-    /** {@code void nvgGlobalCompositeBlendFunc(NVGcontext * ctx, int sfactor, int dfactor)} */
     public static void nvgGlobalCompositeBlendFunc(@NativeType("NVGcontext *") long ctx, int sfactor, int dfactor) {
-        if (CHECKS) {
-            check(ctx);
-        }
-        nnvgGlobalCompositeBlendFunc(ctx, sfactor, dfactor);
+        $.GlobalCompositeBlendFunc(ctx, sfactor, dfactor);
     }
 
     // --- [ nvgGlobalCompositeBlendFuncSeparate ] ---
 
     /** {@code void nvgGlobalCompositeBlendFuncSeparate(NVGcontext * ctx, int srcRGB, int dstRGB, int srcAlpha, int dstAlpha)} */
-    public static native void nnvgGlobalCompositeBlendFuncSeparate(long ctx, int srcRGB, int dstRGB, int srcAlpha, int dstAlpha);
-
-    /** {@code void nvgGlobalCompositeBlendFuncSeparate(NVGcontext * ctx, int srcRGB, int dstRGB, int srcAlpha, int dstAlpha)} */
     public static void nvgGlobalCompositeBlendFuncSeparate(@NativeType("NVGcontext *") long ctx, int srcRGB, int dstRGB, int srcAlpha, int dstAlpha) {
-        if (CHECKS) {
-            check(ctx);
-        }
-        nnvgGlobalCompositeBlendFuncSeparate(ctx, srcRGB, dstRGB, srcAlpha, dstAlpha);
+        $.GlobalCompositeBlendFuncSeparate(ctx, srcRGB, dstRGB, srcAlpha, dstAlpha);
     }
 
     // --- [ nvgRGB ] ---
 
     /** {@code NVGcolor nvgRGB(unsigned char r, unsigned char g, unsigned char b)} */
-    public static native void nnvgRGB(byte r, byte g, byte b, long __result);
+    public static void nnvgRGB(byte r, byte g, byte b, long __result) {
+        $.RGB((__size, _) -> MemorySegment.ofAddress(__result).reinterpret(__size), r, g, b);
+    }
 
     /** {@code NVGcolor nvgRGB(unsigned char r, unsigned char g, unsigned char b)} */
-    @NativeType("NVGcolor")
-    public static NVGColor nvgRGB(@NativeType("unsigned char") byte r, @NativeType("unsigned char") byte g, @NativeType("unsigned char") byte b, @NativeType("NVGcolor") NVGColor __result) {
+    public static @NativeType("NVGcolor") NVGColor nvgRGB(@NativeType("unsigned char") byte r, @NativeType("unsigned char") byte g, @NativeType("unsigned char") byte b, @NativeType("NVGcolor") NVGColor __result) {
         nnvgRGB(r, g, b, __result.address());
         return __result;
     }
@@ -176,11 +265,12 @@ public class NanoVG {
     // --- [ nvgRGBf ] ---
 
     /** {@code NVGcolor nvgRGBf(float r, float g, float b)} */
-    public static native void nnvgRGBf(float r, float g, float b, long __result);
+    public static void nnvgRGBf(float r, float g, float b, long __result) {
+        $.RGBf((__size, _) -> MemorySegment.ofAddress(__result).reinterpret(__size), r, g, b);
+    }
 
     /** {@code NVGcolor nvgRGBf(float r, float g, float b)} */
-    @NativeType("NVGcolor")
-    public static NVGColor nvgRGBf(float r, float g, float b, @NativeType("NVGcolor") NVGColor __result) {
+    public static @NativeType("NVGcolor") NVGColor nvgRGBf(float r, float g, float b, @NativeType("NVGcolor") NVGColor __result) {
         nnvgRGBf(r, g, b, __result.address());
         return __result;
     }
@@ -188,11 +278,12 @@ public class NanoVG {
     // --- [ nvgRGBA ] ---
 
     /** {@code NVGcolor nvgRGBA(unsigned char r, unsigned char g, unsigned char b, unsigned char a)} */
-    public static native void nnvgRGBA(byte r, byte g, byte b, byte a, long __result);
+    public static void nnvgRGBA(byte r, byte g, byte b, byte a, long __result) {
+        $.RGBA((__size, _) -> MemorySegment.ofAddress(__result).reinterpret(__size), r, g, b, a);
+    }
 
     /** {@code NVGcolor nvgRGBA(unsigned char r, unsigned char g, unsigned char b, unsigned char a)} */
-    @NativeType("NVGcolor")
-    public static NVGColor nvgRGBA(@NativeType("unsigned char") byte r, @NativeType("unsigned char") byte g, @NativeType("unsigned char") byte b, @NativeType("unsigned char") byte a, @NativeType("NVGcolor") NVGColor __result) {
+    public static @NativeType("NVGcolor") NVGColor nvgRGBA(@NativeType("unsigned char") byte r, @NativeType("unsigned char") byte g, @NativeType("unsigned char") byte b, @NativeType("unsigned char") byte a, @NativeType("NVGcolor") NVGColor __result) {
         nnvgRGBA(r, g, b, a, __result.address());
         return __result;
     }
@@ -200,11 +291,12 @@ public class NanoVG {
     // --- [ nvgRGBAf ] ---
 
     /** {@code NVGcolor nvgRGBAf(float r, float g, float b, float a)} */
-    public static native void nnvgRGBAf(float r, float g, float b, float a, long __result);
+    public static void nnvgRGBAf(float r, float g, float b, float a, long __result) {
+        $.RGBAf((__size, _) -> MemorySegment.ofAddress(__result).reinterpret(__size), r, g, b, a);
+    }
 
     /** {@code NVGcolor nvgRGBAf(float r, float g, float b, float a)} */
-    @NativeType("NVGcolor")
-    public static NVGColor nvgRGBAf(float r, float g, float b, float a, @NativeType("NVGcolor") NVGColor __result) {
+    public static @NativeType("NVGcolor") NVGColor nvgRGBAf(float r, float g, float b, float a, @NativeType("NVGcolor") NVGColor __result) {
         nnvgRGBAf(r, g, b, a, __result.address());
         return __result;
     }
@@ -212,11 +304,12 @@ public class NanoVG {
     // --- [ nvgLerpRGBA ] ---
 
     /** {@code NVGcolor nvgLerpRGBA(NVGcolor c0, NVGcolor c1, float u)} */
-    public static native void nnvgLerpRGBA(long c0, long c1, float u, long __result);
+    public static void nnvgLerpRGBA(long c0, long c1, float u, long __result) {
+        $.LerpRGBA((__size, _) -> MemorySegment.ofAddress(__result).reinterpret(__size), NVGColor.$.ofAddress(c0), NVGColor.$.ofAddress(c1), u);
+    }
 
     /** {@code NVGcolor nvgLerpRGBA(NVGcolor c0, NVGcolor c1, float u)} */
-    @NativeType("NVGcolor")
-    public static NVGColor nvgLerpRGBA(@NativeType("NVGcolor") NVGColor c0, @NativeType("NVGcolor") NVGColor c1, float u, @NativeType("NVGcolor") NVGColor __result) {
+    public static @NativeType("NVGcolor") NVGColor nvgLerpRGBA(@NativeType("NVGcolor") NVGColor c0, @NativeType("NVGcolor") NVGColor c1, float u, @NativeType("NVGcolor") NVGColor __result) {
         nnvgLerpRGBA(c0.address(), c1.address(), u, __result.address());
         return __result;
     }
@@ -224,11 +317,12 @@ public class NanoVG {
     // --- [ nvgTransRGBA ] ---
 
     /** {@code NVGcolor nvgTransRGBA(NVGcolor c0, unsigned char a)} */
-    public static native void nnvgTransRGBA(long c0, byte a, long __result);
+    public static void nnvgTransRGBA(long c0, byte a, long __result) {
+        $.TransRGBA((__size, _) -> MemorySegment.ofAddress(__result).reinterpret(__size), NVGColor.$.ofAddress(c0), a);
+    }
 
     /** {@code NVGcolor nvgTransRGBA(NVGcolor c0, unsigned char a)} */
-    @NativeType("NVGcolor")
-    public static NVGColor nvgTransRGBA(@NativeType("NVGcolor") NVGColor c0, @NativeType("unsigned char") byte a, @NativeType("NVGcolor") NVGColor __result) {
+    public static @NativeType("NVGcolor") NVGColor nvgTransRGBA(@NativeType("NVGcolor") NVGColor c0, @NativeType("unsigned char") byte a, @NativeType("NVGcolor") NVGColor __result) {
         nnvgTransRGBA(c0.address(), a, __result.address());
         return __result;
     }
@@ -236,11 +330,12 @@ public class NanoVG {
     // --- [ nvgTransRGBAf ] ---
 
     /** {@code NVGcolor nvgTransRGBAf(NVGcolor c0, float a)} */
-    public static native void nnvgTransRGBAf(long c0, float a, long __result);
+    public static void nnvgTransRGBAf(long c0, float a, long __result) {
+        $.TransRGBAf((__size, _) -> MemorySegment.ofAddress(__result).reinterpret(__size), NVGColor.$.ofAddress(c0), a);
+    }
 
     /** {@code NVGcolor nvgTransRGBAf(NVGcolor c0, float a)} */
-    @NativeType("NVGcolor")
-    public static NVGColor nvgTransRGBAf(@NativeType("NVGcolor") NVGColor c0, float a, @NativeType("NVGcolor") NVGColor __result) {
+    public static @NativeType("NVGcolor") NVGColor nvgTransRGBAf(@NativeType("NVGcolor") NVGColor c0, float a, @NativeType("NVGcolor") NVGColor __result) {
         nnvgTransRGBAf(c0.address(), a, __result.address());
         return __result;
     }
@@ -248,11 +343,12 @@ public class NanoVG {
     // --- [ nvgHSL ] ---
 
     /** {@code NVGcolor nvgHSL(float h, float s, float l)} */
-    public static native void nnvgHSL(float h, float s, float l, long __result);
+    public static void nnvgHSL(float h, float s, float l, long __result) {
+        $.HSL((__size, _) -> MemorySegment.ofAddress(__result).reinterpret(__size), h, s, l);
+    }
 
     /** {@code NVGcolor nvgHSL(float h, float s, float l)} */
-    @NativeType("NVGcolor")
-    public static NVGColor nvgHSL(float h, float s, float l, @NativeType("NVGcolor") NVGColor __result) {
+    public static @NativeType("NVGcolor") NVGColor nvgHSL(float h, float s, float l, @NativeType("NVGcolor") NVGColor __result) {
         nnvgHSL(h, s, l, __result.address());
         return __result;
     }
@@ -260,11 +356,12 @@ public class NanoVG {
     // --- [ nvgHSLA ] ---
 
     /** {@code NVGcolor nvgHSLA(float h, float s, float l, unsigned char a)} */
-    public static native void nnvgHSLA(float h, float s, float l, byte a, long __result);
+    public static void nnvgHSLA(float h, float s, float l, byte a, long __result) {
+        $.HSLA((__size, _) -> MemorySegment.ofAddress(__result).reinterpret(__size), h, s, l, a);
+    }
 
     /** {@code NVGcolor nvgHSLA(float h, float s, float l, unsigned char a)} */
-    @NativeType("NVGcolor")
-    public static NVGColor nvgHSLA(float h, float s, float l, @NativeType("unsigned char") byte a, @NativeType("NVGcolor") NVGColor __result) {
+    public static @NativeType("NVGcolor") NVGColor nvgHSLA(float h, float s, float l, @NativeType("unsigned char") byte a, @NativeType("NVGcolor") NVGColor __result) {
         nnvgHSLA(h, s, l, a, __result.address());
         return __result;
     }
@@ -272,359 +369,234 @@ public class NanoVG {
     // --- [ nvgSave ] ---
 
     /** {@code void nvgSave(NVGcontext * ctx)} */
-    public static native void nnvgSave(long ctx);
-
-    /** {@code void nvgSave(NVGcontext * ctx)} */
     public static void nvgSave(@NativeType("NVGcontext *") long ctx) {
-        if (CHECKS) {
-            check(ctx);
-        }
-        nnvgSave(ctx);
+        $.Save(ctx);
     }
 
     // --- [ nvgRestore ] ---
 
     /** {@code void nvgRestore(NVGcontext * ctx)} */
-    public static native void nnvgRestore(long ctx);
-
-    /** {@code void nvgRestore(NVGcontext * ctx)} */
     public static void nvgRestore(@NativeType("NVGcontext *") long ctx) {
-        if (CHECKS) {
-            check(ctx);
-        }
-        nnvgRestore(ctx);
+        $.Restore(ctx);
     }
 
     // --- [ nvgReset ] ---
 
     /** {@code void nvgReset(NVGcontext * ctx)} */
-    public static native void nnvgReset(long ctx);
-
-    /** {@code void nvgReset(NVGcontext * ctx)} */
     public static void nvgReset(@NativeType("NVGcontext *") long ctx) {
-        if (CHECKS) {
-            check(ctx);
-        }
-        nnvgReset(ctx);
+        $.Reset(ctx);
     }
 
     // --- [ nvgShapeAntiAlias ] ---
 
     /** {@code void nvgShapeAntiAlias(NVGcontext * ctx, int enabled)} */
-    public static native void nnvgShapeAntiAlias(long ctx, int enabled);
-
-    /** {@code void nvgShapeAntiAlias(NVGcontext * ctx, int enabled)} */
     public static void nvgShapeAntiAlias(@NativeType("NVGcontext *") long ctx, @NativeType("int") boolean enabled) {
-        if (CHECKS) {
-            check(ctx);
-        }
-        nnvgShapeAntiAlias(ctx, enabled ? 1 : 0);
+        $.ShapeAntiAlias(ctx, enabled);
     }
 
     // --- [ nvgStrokeColor ] ---
 
     /** {@code void nvgStrokeColor(NVGcontext * ctx, NVGcolor color)} */
-    public static native void nnvgStrokeColor(long ctx, long color);
+    public static void nnvgStrokeColor(long ctx, long color) {
+        $.StrokeColor(ctx, NVGColor.$.ofAddress(color));
+    }
 
     /** {@code void nvgStrokeColor(NVGcontext * ctx, NVGcolor color)} */
     public static void nvgStrokeColor(@NativeType("NVGcontext *") long ctx, @NativeType("NVGcolor") NVGColor color) {
-        if (CHECKS) {
-            check(ctx);
-        }
         nnvgStrokeColor(ctx, color.address());
     }
 
     // --- [ nvgStrokePaint ] ---
 
     /** {@code void nvgStrokePaint(NVGcontext * ctx, NVGpaint paint)} */
-    public static native void nnvgStrokePaint(long ctx, long paint);
+    public static void nnvgStrokePaint(long ctx, long paint) {
+        $.StrokePaint(ctx, NVGPaint.$.ofAddress(paint));
+    }
 
     /** {@code void nvgStrokePaint(NVGcontext * ctx, NVGpaint paint)} */
     public static void nvgStrokePaint(@NativeType("NVGcontext *") long ctx, @NativeType("NVGpaint") NVGPaint paint) {
-        if (CHECKS) {
-            check(ctx);
-        }
         nnvgStrokePaint(ctx, paint.address());
     }
 
     // --- [ nvgFillColor ] ---
 
     /** {@code void nvgFillColor(NVGcontext * ctx, NVGcolor color)} */
-    public static native void nnvgFillColor(long ctx, long color);
+    public static void nnvgFillColor(long ctx, long color) {
+        $.FillColor(ctx, NVGColor.$.ofAddress(color));
+    }
 
     /** {@code void nvgFillColor(NVGcontext * ctx, NVGcolor color)} */
     public static void nvgFillColor(@NativeType("NVGcontext *") long ctx, @NativeType("NVGcolor") NVGColor color) {
-        if (CHECKS) {
-            check(ctx);
-        }
         nnvgFillColor(ctx, color.address());
     }
 
     // --- [ nvgFillPaint ] ---
 
     /** {@code void nvgFillPaint(NVGcontext * ctx, NVGpaint paint)} */
-    public static native void nnvgFillPaint(long ctx, long paint);
+    public static void nnvgFillPaint(long ctx, long paint) {
+        $.FillPaint(ctx, NVGPaint.$.ofAddress(paint));
+    }
 
     /** {@code void nvgFillPaint(NVGcontext * ctx, NVGpaint paint)} */
     public static void nvgFillPaint(@NativeType("NVGcontext *") long ctx, @NativeType("NVGpaint") NVGPaint paint) {
-        if (CHECKS) {
-            check(ctx);
-        }
         nnvgFillPaint(ctx, paint.address());
     }
 
     // --- [ nvgMiterLimit ] ---
 
     /** {@code void nvgMiterLimit(NVGcontext * ctx, float limit)} */
-    public static native void nnvgMiterLimit(long ctx, float limit);
-
-    /** {@code void nvgMiterLimit(NVGcontext * ctx, float limit)} */
     public static void nvgMiterLimit(@NativeType("NVGcontext *") long ctx, float limit) {
-        if (CHECKS) {
-            check(ctx);
-        }
-        nnvgMiterLimit(ctx, limit);
+        $.MiterLimit(ctx, limit);
     }
 
     // --- [ nvgStrokeWidth ] ---
 
     /** {@code void nvgStrokeWidth(NVGcontext * ctx, float size)} */
-    public static native void nnvgStrokeWidth(long ctx, float size);
-
-    /** {@code void nvgStrokeWidth(NVGcontext * ctx, float size)} */
     public static void nvgStrokeWidth(@NativeType("NVGcontext *") long ctx, float size) {
-        if (CHECKS) {
-            check(ctx);
-        }
-        nnvgStrokeWidth(ctx, size);
+        $.StrokeWidth(ctx, size);
     }
 
     // --- [ nvgLineCap ] ---
 
     /** {@code void nvgLineCap(NVGcontext * ctx, int cap)} */
-    public static native void nnvgLineCap(long ctx, int cap);
-
-    /** {@code void nvgLineCap(NVGcontext * ctx, int cap)} */
     public static void nvgLineCap(@NativeType("NVGcontext *") long ctx, int cap) {
-        if (CHECKS) {
-            check(ctx);
-        }
-        nnvgLineCap(ctx, cap);
+        $.LineCap(ctx, cap);
     }
 
     // --- [ nvgLineJoin ] ---
 
     /** {@code void nvgLineJoin(NVGcontext * ctx, int join)} */
-    public static native void nnvgLineJoin(long ctx, int join);
-
-    /** {@code void nvgLineJoin(NVGcontext * ctx, int join)} */
     public static void nvgLineJoin(@NativeType("NVGcontext *") long ctx, int join) {
-        if (CHECKS) {
-            check(ctx);
-        }
-        nnvgLineJoin(ctx, join);
+        $.LineJoin(ctx, join);
     }
 
     // --- [ nvgGlobalAlpha ] ---
 
     /** {@code void nvgGlobalAlpha(NVGcontext * ctx, float alpha)} */
-    public static native void nnvgGlobalAlpha(long ctx, float alpha);
-
-    /** {@code void nvgGlobalAlpha(NVGcontext * ctx, float alpha)} */
     public static void nvgGlobalAlpha(@NativeType("NVGcontext *") long ctx, float alpha) {
-        if (CHECKS) {
-            check(ctx);
-        }
-        nnvgGlobalAlpha(ctx, alpha);
+        $.GlobalAlpha(ctx, alpha);
     }
 
     // --- [ nvgResetTransform ] ---
 
     /** {@code void nvgResetTransform(NVGcontext * ctx)} */
-    public static native void nnvgResetTransform(long ctx);
-
-    /** {@code void nvgResetTransform(NVGcontext * ctx)} */
     public static void nvgResetTransform(@NativeType("NVGcontext *") long ctx) {
-        if (CHECKS) {
-            check(ctx);
-        }
-        nnvgResetTransform(ctx);
+        $.ResetTransform(ctx);
     }
 
     // --- [ nvgTransform ] ---
 
     /** {@code void nvgTransform(NVGcontext * ctx, float a, float b, float c, float d, float e, float f)} */
-    public static native void nnvgTransform(long ctx, float a, float b, float c, float d, float e, float f);
-
-    /** {@code void nvgTransform(NVGcontext * ctx, float a, float b, float c, float d, float e, float f)} */
     public static void nvgTransform(@NativeType("NVGcontext *") long ctx, float a, float b, float c, float d, float e, float f) {
-        if (CHECKS) {
-            check(ctx);
-        }
-        nnvgTransform(ctx, a, b, c, d, e, f);
+        $.Transform(ctx, a, b, c, d, e, f);
     }
 
     // --- [ nvgTranslate ] ---
 
     /** {@code void nvgTranslate(NVGcontext * ctx, float x, float y)} */
-    public static native void nnvgTranslate(long ctx, float x, float y);
-
-    /** {@code void nvgTranslate(NVGcontext * ctx, float x, float y)} */
     public static void nvgTranslate(@NativeType("NVGcontext *") long ctx, float x, float y) {
-        if (CHECKS) {
-            check(ctx);
-        }
-        nnvgTranslate(ctx, x, y);
+        $.Translate(ctx, x, y);
     }
 
     // --- [ nvgRotate ] ---
 
     /** {@code void nvgRotate(NVGcontext * ctx, float angle)} */
-    public static native void nnvgRotate(long ctx, float angle);
-
-    /** {@code void nvgRotate(NVGcontext * ctx, float angle)} */
     public static void nvgRotate(@NativeType("NVGcontext *") long ctx, float angle) {
-        if (CHECKS) {
-            check(ctx);
-        }
-        nnvgRotate(ctx, angle);
+        $.Rotate(ctx, angle);
     }
 
     // --- [ nvgSkewX ] ---
 
     /** {@code void nvgSkewX(NVGcontext * ctx, float angle)} */
-    public static native void nnvgSkewX(long ctx, float angle);
-
-    /** {@code void nvgSkewX(NVGcontext * ctx, float angle)} */
     public static void nvgSkewX(@NativeType("NVGcontext *") long ctx, float angle) {
-        if (CHECKS) {
-            check(ctx);
-        }
-        nnvgSkewX(ctx, angle);
+        $.SkewX(ctx, angle);
     }
 
     // --- [ nvgSkewY ] ---
 
     /** {@code void nvgSkewY(NVGcontext * ctx, float angle)} */
-    public static native void nnvgSkewY(long ctx, float angle);
-
-    /** {@code void nvgSkewY(NVGcontext * ctx, float angle)} */
     public static void nvgSkewY(@NativeType("NVGcontext *") long ctx, float angle) {
-        if (CHECKS) {
-            check(ctx);
-        }
-        nnvgSkewY(ctx, angle);
+        $.SkewY(ctx, angle);
     }
 
     // --- [ nvgScale ] ---
 
     /** {@code void nvgScale(NVGcontext * ctx, float x, float y)} */
-    public static native void nnvgScale(long ctx, float x, float y);
-
-    /** {@code void nvgScale(NVGcontext * ctx, float x, float y)} */
     public static void nvgScale(@NativeType("NVGcontext *") long ctx, float x, float y) {
-        if (CHECKS) {
-            check(ctx);
-        }
-        nnvgScale(ctx, x, y);
+        $.Scale(ctx, x, y);
     }
 
     // --- [ nvgCurrentTransform ] ---
 
     /** {@code void nvgCurrentTransform(NVGcontext * ctx, float * xform)} */
-    public static native void nnvgCurrentTransform(long ctx, long xform);
-
-    /** {@code void nvgCurrentTransform(NVGcontext * ctx, float * xform)} */
     public static void nvgCurrentTransform(@NativeType("NVGcontext *") long ctx, @NativeType("float *") FloatBuffer xform) {
         if (CHECKS) {
-            check(ctx);
             check(xform, 6);
         }
-        nnvgCurrentTransform(ctx, memAddress(xform));
+        $.CurrentTransform(ctx, memAddress(xform));
     }
 
     // --- [ nvgTransformIdentity ] ---
-
-    /** {@code void nvgTransformIdentity(float * dst)} */
-    public static native void nnvgTransformIdentity(long dst);
 
     /** {@code void nvgTransformIdentity(float * dst)} */
     public static void nvgTransformIdentity(@NativeType("float *") FloatBuffer dst) {
         if (CHECKS) {
             check(dst, 6);
         }
-        nnvgTransformIdentity(memAddress(dst));
+        $.TransformIdentity(memAddress(dst));
     }
 
     // --- [ nvgTransformTranslate ] ---
-
-    /** {@code void nvgTransformTranslate(float * dst, float tx, float ty)} */
-    public static native void nnvgTransformTranslate(long dst, float tx, float ty);
 
     /** {@code void nvgTransformTranslate(float * dst, float tx, float ty)} */
     public static void nvgTransformTranslate(@NativeType("float *") FloatBuffer dst, float tx, float ty) {
         if (CHECKS) {
             check(dst, 6);
         }
-        nnvgTransformTranslate(memAddress(dst), tx, ty);
+        $.TransformTranslate(memAddress(dst), tx, ty);
     }
 
     // --- [ nvgTransformScale ] ---
-
-    /** {@code void nvgTransformScale(float * dst, float sx, float sy)} */
-    public static native void nnvgTransformScale(long dst, float sx, float sy);
 
     /** {@code void nvgTransformScale(float * dst, float sx, float sy)} */
     public static void nvgTransformScale(@NativeType("float *") FloatBuffer dst, float sx, float sy) {
         if (CHECKS) {
             check(dst, 6);
         }
-        nnvgTransformScale(memAddress(dst), sx, sy);
+        $.TransformScale(memAddress(dst), sx, sy);
     }
 
     // --- [ nvgTransformRotate ] ---
-
-    /** {@code void nvgTransformRotate(float * dst, float a)} */
-    public static native void nnvgTransformRotate(long dst, float a);
 
     /** {@code void nvgTransformRotate(float * dst, float a)} */
     public static void nvgTransformRotate(@NativeType("float *") FloatBuffer dst, float a) {
         if (CHECKS) {
             check(dst, 6);
         }
-        nnvgTransformRotate(memAddress(dst), a);
+        $.TransformRotate(memAddress(dst), a);
     }
 
     // --- [ nvgTransformSkewX ] ---
-
-    /** {@code void nvgTransformSkewX(float * dst, float a)} */
-    public static native void nnvgTransformSkewX(long dst, float a);
 
     /** {@code void nvgTransformSkewX(float * dst, float a)} */
     public static void nvgTransformSkewX(@NativeType("float *") FloatBuffer dst, float a) {
         if (CHECKS) {
             check(dst, 6);
         }
-        nnvgTransformSkewX(memAddress(dst), a);
+        $.TransformSkewX(memAddress(dst), a);
     }
 
     // --- [ nvgTransformSkewY ] ---
-
-    /** {@code void nvgTransformSkewY(float * dst, float a)} */
-    public static native void nnvgTransformSkewY(long dst, float a);
 
     /** {@code void nvgTransformSkewY(float * dst, float a)} */
     public static void nvgTransformSkewY(@NativeType("float *") FloatBuffer dst, float a) {
         if (CHECKS) {
             check(dst, 6);
         }
-        nnvgTransformSkewY(memAddress(dst), a);
+        $.TransformSkewY(memAddress(dst), a);
     }
 
     // --- [ nvgTransformMultiply ] ---
-
-    /** {@code void nvgTransformMultiply(float * dst, float const * src)} */
-    public static native void nnvgTransformMultiply(long dst, long src);
 
     /** {@code void nvgTransformMultiply(float * dst, float const * src)} */
     public static void nvgTransformMultiply(@NativeType("float *") FloatBuffer dst, @NativeType("float const *") FloatBuffer src) {
@@ -632,13 +604,10 @@ public class NanoVG {
             check(dst, 6);
             check(src, 6);
         }
-        nnvgTransformMultiply(memAddress(dst), memAddress(src));
+        $.TransformMultiply(memAddress(dst), memAddress(src));
     }
 
     // --- [ nvgTransformPremultiply ] ---
-
-    /** {@code void nvgTransformPremultiply(float * dst, float const * src)} */
-    public static native void nnvgTransformPremultiply(long dst, long src);
 
     /** {@code void nvgTransformPremultiply(float * dst, float const * src)} */
     public static void nvgTransformPremultiply(@NativeType("float *") FloatBuffer dst, @NativeType("float const *") FloatBuffer src) {
@@ -646,28 +615,21 @@ public class NanoVG {
             check(dst, 6);
             check(src, 6);
         }
-        nnvgTransformPremultiply(memAddress(dst), memAddress(src));
+        $.TransformPremultiply(memAddress(dst), memAddress(src));
     }
 
     // --- [ nvgTransformInverse ] ---
 
     /** {@code int nvgTransformInverse(float * dst, float const * src)} */
-    public static native int nnvgTransformInverse(long dst, long src);
-
-    /** {@code int nvgTransformInverse(float * dst, float const * src)} */
-    @NativeType("int")
-    public static boolean nvgTransformInverse(@NativeType("float *") FloatBuffer dst, @NativeType("float const *") FloatBuffer src) {
+    public static @NativeType("int") boolean nvgTransformInverse(@NativeType("float *") FloatBuffer dst, @NativeType("float const *") FloatBuffer src) {
         if (CHECKS) {
             check(dst, 6);
             check(src, 6);
         }
-        return nnvgTransformInverse(memAddress(dst), memAddress(src)) != 0;
+        return $.TransformInverse(memAddress(dst), memAddress(src));
     }
 
     // --- [ nvgTransformPoint ] ---
-
-    /** {@code void nvgTransformPoint(float * dstx, float * dsty, float const * xform, float srcx, float srcy)} */
-    public static native void nnvgTransformPoint(long dstx, long dsty, long xform, float srcx, float srcy);
 
     /** {@code void nvgTransformPoint(float * dstx, float * dsty, float const * xform, float srcx, float srcy)} */
     public static void nvgTransformPoint(@NativeType("float *") FloatBuffer dstx, @NativeType("float *") FloatBuffer dsty, @NativeType("float const *") FloatBuffer xform, float srcx, float srcy) {
@@ -676,43 +638,41 @@ public class NanoVG {
             check(dsty, 1);
             check(xform, 6);
         }
-        nnvgTransformPoint(memAddress(dstx), memAddress(dsty), memAddress(xform), srcx, srcy);
+        $.TransformPoint(memAddress(dstx), memAddress(dsty), memAddress(xform), srcx, srcy);
     }
 
     // --- [ nvgDegToRad ] ---
 
     /** {@code float nvgDegToRad(float deg)} */
-    public static native float nvgDegToRad(float deg);
+    public static float nvgDegToRad(float deg) {
+        return $.DegToRad(deg);
+    }
 
     // --- [ nvgRadToDeg ] ---
 
     /** {@code float nvgRadToDeg(float rad)} */
-    public static native float nvgRadToDeg(float rad);
+    public static float nvgRadToDeg(float rad) {
+        return $.RadToDeg(rad);
+    }
 
     // --- [ nvgCreateImage ] ---
 
     /** {@code int nvgCreateImage(NVGcontext * ctx, char const * filename, int imageFlags)} */
-    public static native int nnvgCreateImage(long ctx, long filename, int imageFlags);
-
-    /** {@code int nvgCreateImage(NVGcontext * ctx, char const * filename, int imageFlags)} */
     public static int nvgCreateImage(@NativeType("NVGcontext *") long ctx, @NativeType("char const *") ByteBuffer filename, int imageFlags) {
         if (CHECKS) {
-            check(ctx);
             checkNT1(filename);
         }
-        return nnvgCreateImage(ctx, memAddress(filename), imageFlags);
+        return $.CreateImage(ctx, memAddress(filename), imageFlags);
     }
 
     /** {@code int nvgCreateImage(NVGcontext * ctx, char const * filename, int imageFlags)} */
     public static int nvgCreateImage(@NativeType("NVGcontext *") long ctx, @NativeType("char const *") CharSequence filename, int imageFlags) {
-        if (CHECKS) {
-            check(ctx);
-        }
-        MemoryStack stack = stackGet(); int stackPointer = stack.getPointer();
+        var stack = stackGet();
+        var stackPointer = stack.getPointer();
         try {
             stack.nASCII(filename, true);
-            long filenameEncoded = stack.getPointerAddress();
-            return nnvgCreateImage(ctx, filenameEncoded, imageFlags);
+            var filenameEncoded = stack.getPointerAddress();
+            return $.CreateImage(ctx, filenameEncoded, imageFlags);
         } finally {
             stack.setPointer(stackPointer);
         }
@@ -721,82 +681,54 @@ public class NanoVG {
     // --- [ nvgCreateImageMem ] ---
 
     /** {@code int nvgCreateImageMem(NVGcontext * ctx, int imageFlags, unsigned char * data, int ndata)} */
-    public static native int nnvgCreateImageMem(long ctx, int imageFlags, long data, int ndata);
-
-    /** {@code int nvgCreateImageMem(NVGcontext * ctx, int imageFlags, unsigned char * data, int ndata)} */
     public static int nvgCreateImageMem(@NativeType("NVGcontext *") long ctx, int imageFlags, @NativeType("unsigned char *") ByteBuffer data) {
-        if (CHECKS) {
-            check(ctx);
-        }
-        return nnvgCreateImageMem(ctx, imageFlags, memAddress(data), data.remaining());
+        return $.CreateImageMem(ctx, imageFlags, memAddress(data), data.remaining());
     }
 
     // --- [ nvgCreateImageRGBA ] ---
 
     /** {@code int nvgCreateImageRGBA(NVGcontext * ctx, int w, int h, int imageFlags, unsigned char const * data)} */
-    public static native int nnvgCreateImageRGBA(long ctx, int w, int h, int imageFlags, long data);
-
-    /** {@code int nvgCreateImageRGBA(NVGcontext * ctx, int w, int h, int imageFlags, unsigned char const * data)} */
     public static int nvgCreateImageRGBA(@NativeType("NVGcontext *") long ctx, int w, int h, int imageFlags, @NativeType("unsigned char const *") ByteBuffer data) {
         if (CHECKS) {
-            check(ctx);
             check(data, w * h * 4);
         }
-        return nnvgCreateImageRGBA(ctx, w, h, imageFlags, memAddress(data));
+        return $.CreateImageRGBA(ctx, w, h, imageFlags, memAddress(data));
     }
 
     // --- [ nvgUpdateImage ] ---
 
     /** {@code void nvgUpdateImage(NVGcontext * ctx, int image, unsigned char const * data)} */
-    public static native void nnvgUpdateImage(long ctx, int image, long data);
-
-    /** {@code void nvgUpdateImage(NVGcontext * ctx, int image, unsigned char const * data)} */
     public static void nvgUpdateImage(@NativeType("NVGcontext *") long ctx, int image, @NativeType("unsigned char const *") ByteBuffer data) {
-        if (CHECKS) {
-            check(ctx);
-        }
-        nnvgUpdateImage(ctx, image, memAddress(data));
+        $.UpdateImage(ctx, image, memAddress(data));
     }
 
     // --- [ nvgImageSize ] ---
 
     /** {@code void nvgImageSize(NVGcontext * ctx, int image, int * w, int * h)} */
-    public static native void nnvgImageSize(long ctx, int image, long w, long h);
-
-    /** {@code void nvgImageSize(NVGcontext * ctx, int image, int * w, int * h)} */
     public static void nvgImageSize(@NativeType("NVGcontext *") long ctx, int image, @NativeType("int *") IntBuffer w, @NativeType("int *") IntBuffer h) {
         if (CHECKS) {
-            check(ctx);
             check(w, 1);
             check(h, 1);
         }
-        nnvgImageSize(ctx, image, memAddress(w), memAddress(h));
+        $.ImageSize(ctx, image, memAddress(w), memAddress(h));
     }
 
     // --- [ nvgDeleteImage ] ---
 
     /** {@code void nvgDeleteImage(NVGcontext * ctx, int image)} */
-    public static native void nnvgDeleteImage(long ctx, int image);
-
-    /** {@code void nvgDeleteImage(NVGcontext * ctx, int image)} */
     public static void nvgDeleteImage(@NativeType("NVGcontext *") long ctx, int image) {
-        if (CHECKS) {
-            check(ctx);
-        }
-        nnvgDeleteImage(ctx, image);
+        $.DeleteImage(ctx, image);
     }
 
     // --- [ nvgLinearGradient ] ---
 
     /** {@code NVGpaint nvgLinearGradient(NVGcontext * ctx, float sx, float sy, float ex, float ey, NVGcolor icol, NVGcolor ocol)} */
-    public static native void nnvgLinearGradient(long ctx, float sx, float sy, float ex, float ey, long icol, long ocol, long __result);
+    public static void nnvgLinearGradient(long ctx, float sx, float sy, float ex, float ey, long icol, long ocol, long __result) {
+        $.LinearGradient((__size, _) -> MemorySegment.ofAddress(__result).reinterpret(__size), ctx, sx, sy, ex, ey, NVGColor.$.ofAddress(icol), NVGColor.$.ofAddress(ocol));
+    }
 
     /** {@code NVGpaint nvgLinearGradient(NVGcontext * ctx, float sx, float sy, float ex, float ey, NVGcolor icol, NVGcolor ocol)} */
-    @NativeType("NVGpaint")
-    public static NVGPaint nvgLinearGradient(@NativeType("NVGcontext *") long ctx, float sx, float sy, float ex, float ey, @NativeType("NVGcolor") NVGColor icol, @NativeType("NVGcolor") NVGColor ocol, @NativeType("NVGpaint") NVGPaint __result) {
-        if (CHECKS) {
-            check(ctx);
-        }
+    public static @NativeType("NVGpaint") NVGPaint nvgLinearGradient(@NativeType("NVGcontext *") long ctx, float sx, float sy, float ex, float ey, @NativeType("NVGcolor") NVGColor icol, @NativeType("NVGcolor") NVGColor ocol, @NativeType("NVGpaint") NVGPaint __result) {
         nnvgLinearGradient(ctx, sx, sy, ex, ey, icol.address(), ocol.address(), __result.address());
         return __result;
     }
@@ -804,14 +736,12 @@ public class NanoVG {
     // --- [ nvgBoxGradient ] ---
 
     /** {@code NVGpaint nvgBoxGradient(NVGcontext * ctx, float x, float y, float w, float h, float r, float f, NVGcolor icol, NVGcolor ocol)} */
-    public static native void nnvgBoxGradient(long ctx, float x, float y, float w, float h, float r, float f, long icol, long ocol, long __result);
+    public static void nnvgBoxGradient(long ctx, float x, float y, float w, float h, float r, float f, long icol, long ocol, long __result) {
+        $.BoxGradient((__size, _) -> MemorySegment.ofAddress(__result).reinterpret(__size), ctx, x, y, w, h, r, f, NVGColor.$.ofAddress(icol), NVGColor.$.ofAddress(ocol));
+    }
 
     /** {@code NVGpaint nvgBoxGradient(NVGcontext * ctx, float x, float y, float w, float h, float r, float f, NVGcolor icol, NVGcolor ocol)} */
-    @NativeType("NVGpaint")
-    public static NVGPaint nvgBoxGradient(@NativeType("NVGcontext *") long ctx, float x, float y, float w, float h, float r, float f, @NativeType("NVGcolor") NVGColor icol, @NativeType("NVGcolor") NVGColor ocol, @NativeType("NVGpaint") NVGPaint __result) {
-        if (CHECKS) {
-            check(ctx);
-        }
+    public static @NativeType("NVGpaint") NVGPaint nvgBoxGradient(@NativeType("NVGcontext *") long ctx, float x, float y, float w, float h, float r, float f, @NativeType("NVGcolor") NVGColor icol, @NativeType("NVGcolor") NVGColor ocol, @NativeType("NVGpaint") NVGPaint __result) {
         nnvgBoxGradient(ctx, x, y, w, h, r, f, icol.address(), ocol.address(), __result.address());
         return __result;
     }
@@ -819,14 +749,12 @@ public class NanoVG {
     // --- [ nvgRadialGradient ] ---
 
     /** {@code NVGpaint nvgRadialGradient(NVGcontext * ctx, float cx, float cy, float inr, float outr, NVGcolor icol, NVGcolor ocol)} */
-    public static native void nnvgRadialGradient(long ctx, float cx, float cy, float inr, float outr, long icol, long ocol, long __result);
+    public static void nnvgRadialGradient(long ctx, float cx, float cy, float inr, float outr, long icol, long ocol, long __result) {
+        $.RadialGradient((__size, _) -> MemorySegment.ofAddress(__result).reinterpret(__size), ctx, cx, cy, inr, outr, NVGColor.$.ofAddress(icol), NVGColor.$.ofAddress(ocol));
+    }
 
     /** {@code NVGpaint nvgRadialGradient(NVGcontext * ctx, float cx, float cy, float inr, float outr, NVGcolor icol, NVGcolor ocol)} */
-    @NativeType("NVGpaint")
-    public static NVGPaint nvgRadialGradient(@NativeType("NVGcontext *") long ctx, float cx, float cy, float inr, float outr, @NativeType("NVGcolor") NVGColor icol, @NativeType("NVGcolor") NVGColor ocol, @NativeType("NVGpaint") NVGPaint __result) {
-        if (CHECKS) {
-            check(ctx);
-        }
+    public static @NativeType("NVGpaint") NVGPaint nvgRadialGradient(@NativeType("NVGcontext *") long ctx, float cx, float cy, float inr, float outr, @NativeType("NVGcolor") NVGColor icol, @NativeType("NVGcolor") NVGColor ocol, @NativeType("NVGpaint") NVGPaint __result) {
         nnvgRadialGradient(ctx, cx, cy, inr, outr, icol.address(), ocol.address(), __result.address());
         return __result;
     }
@@ -834,14 +762,12 @@ public class NanoVG {
     // --- [ nvgImagePattern ] ---
 
     /** {@code NVGpaint nvgImagePattern(NVGcontext * ctx, float ox, float oy, float ex, float ey, float angle, int image, float alpha)} */
-    public static native void nnvgImagePattern(long ctx, float ox, float oy, float ex, float ey, float angle, int image, float alpha, long __result);
+    public static void nnvgImagePattern(long ctx, float ox, float oy, float ex, float ey, float angle, int image, float alpha, long __result) {
+        $.ImagePattern((__size, _) -> MemorySegment.ofAddress(__result).reinterpret(__size), ctx, ox, oy, ex, ey, angle, image, alpha);
+    }
 
     /** {@code NVGpaint nvgImagePattern(NVGcontext * ctx, float ox, float oy, float ex, float ey, float angle, int image, float alpha)} */
-    @NativeType("NVGpaint")
-    public static NVGPaint nvgImagePattern(@NativeType("NVGcontext *") long ctx, float ox, float oy, float ex, float ey, float angle, int image, float alpha, @NativeType("NVGpaint") NVGPaint __result) {
-        if (CHECKS) {
-            check(ctx);
-        }
+    public static @NativeType("NVGpaint") NVGPaint nvgImagePattern(@NativeType("NVGcontext *") long ctx, float ox, float oy, float ex, float ey, float angle, int image, float alpha, @NativeType("NVGpaint") NVGPaint __result) {
         nnvgImagePattern(ctx, ox, oy, ex, ey, angle, image, alpha, __result.address());
         return __result;
     }
@@ -849,277 +775,157 @@ public class NanoVG {
     // --- [ nvgScissor ] ---
 
     /** {@code void nvgScissor(NVGcontext * ctx, float x, float y, float w, float h)} */
-    public static native void nnvgScissor(long ctx, float x, float y, float w, float h);
-
-    /** {@code void nvgScissor(NVGcontext * ctx, float x, float y, float w, float h)} */
     public static void nvgScissor(@NativeType("NVGcontext *") long ctx, float x, float y, float w, float h) {
-        if (CHECKS) {
-            check(ctx);
-        }
-        nnvgScissor(ctx, x, y, w, h);
+        $.Scissor(ctx, x, y, w, h);
     }
 
     // --- [ nvgIntersectScissor ] ---
 
     /** {@code void nvgIntersectScissor(NVGcontext * ctx, float x, float y, float w, float h)} */
-    public static native void nnvgIntersectScissor(long ctx, float x, float y, float w, float h);
-
-    /** {@code void nvgIntersectScissor(NVGcontext * ctx, float x, float y, float w, float h)} */
     public static void nvgIntersectScissor(@NativeType("NVGcontext *") long ctx, float x, float y, float w, float h) {
-        if (CHECKS) {
-            check(ctx);
-        }
-        nnvgIntersectScissor(ctx, x, y, w, h);
+        $.IntersectScissor(ctx, x, y, w, h);
     }
 
     // --- [ nvgResetScissor ] ---
 
     /** {@code void nvgResetScissor(NVGcontext * ctx)} */
-    public static native void nnvgResetScissor(long ctx);
-
-    /** {@code void nvgResetScissor(NVGcontext * ctx)} */
     public static void nvgResetScissor(@NativeType("NVGcontext *") long ctx) {
-        if (CHECKS) {
-            check(ctx);
-        }
-        nnvgResetScissor(ctx);
+        $.ResetScissor(ctx);
     }
 
     // --- [ nvgBeginPath ] ---
 
     /** {@code void nvgBeginPath(NVGcontext * ctx)} */
-    public static native void nnvgBeginPath(long ctx);
-
-    /** {@code void nvgBeginPath(NVGcontext * ctx)} */
     public static void nvgBeginPath(@NativeType("NVGcontext *") long ctx) {
-        if (CHECKS) {
-            check(ctx);
-        }
-        nnvgBeginPath(ctx);
+        $.BeginPath(ctx);
     }
 
     // --- [ nvgMoveTo ] ---
 
     /** {@code void nvgMoveTo(NVGcontext * ctx, float x, float y)} */
-    public static native void nnvgMoveTo(long ctx, float x, float y);
-
-    /** {@code void nvgMoveTo(NVGcontext * ctx, float x, float y)} */
     public static void nvgMoveTo(@NativeType("NVGcontext *") long ctx, float x, float y) {
-        if (CHECKS) {
-            check(ctx);
-        }
-        nnvgMoveTo(ctx, x, y);
+        $.MoveTo(ctx, x, y);
     }
 
     // --- [ nvgLineTo ] ---
 
     /** {@code void nvgLineTo(NVGcontext * ctx, float x, float y)} */
-    public static native void nnvgLineTo(long ctx, float x, float y);
-
-    /** {@code void nvgLineTo(NVGcontext * ctx, float x, float y)} */
     public static void nvgLineTo(@NativeType("NVGcontext *") long ctx, float x, float y) {
-        if (CHECKS) {
-            check(ctx);
-        }
-        nnvgLineTo(ctx, x, y);
+        $.LineTo(ctx, x, y);
     }
 
     // --- [ nvgBezierTo ] ---
 
     /** {@code void nvgBezierTo(NVGcontext * ctx, float c1x, float c1y, float c2x, float c2y, float x, float y)} */
-    public static native void nnvgBezierTo(long ctx, float c1x, float c1y, float c2x, float c2y, float x, float y);
-
-    /** {@code void nvgBezierTo(NVGcontext * ctx, float c1x, float c1y, float c2x, float c2y, float x, float y)} */
     public static void nvgBezierTo(@NativeType("NVGcontext *") long ctx, float c1x, float c1y, float c2x, float c2y, float x, float y) {
-        if (CHECKS) {
-            check(ctx);
-        }
-        nnvgBezierTo(ctx, c1x, c1y, c2x, c2y, x, y);
+        $.BezierTo(ctx, c1x, c1y, c2x, c2y, x, y);
     }
 
     // --- [ nvgQuadTo ] ---
 
     /** {@code void nvgQuadTo(NVGcontext * ctx, float cx, float cy, float x, float y)} */
-    public static native void nnvgQuadTo(long ctx, float cx, float cy, float x, float y);
-
-    /** {@code void nvgQuadTo(NVGcontext * ctx, float cx, float cy, float x, float y)} */
     public static void nvgQuadTo(@NativeType("NVGcontext *") long ctx, float cx, float cy, float x, float y) {
-        if (CHECKS) {
-            check(ctx);
-        }
-        nnvgQuadTo(ctx, cx, cy, x, y);
+        $.QuadTo(ctx, cx, cy, x, y);
     }
 
     // --- [ nvgArcTo ] ---
 
     /** {@code void nvgArcTo(NVGcontext * ctx, float x1, float y1, float x2, float y2, float radius)} */
-    public static native void nnvgArcTo(long ctx, float x1, float y1, float x2, float y2, float radius);
-
-    /** {@code void nvgArcTo(NVGcontext * ctx, float x1, float y1, float x2, float y2, float radius)} */
     public static void nvgArcTo(@NativeType("NVGcontext *") long ctx, float x1, float y1, float x2, float y2, float radius) {
-        if (CHECKS) {
-            check(ctx);
-        }
-        nnvgArcTo(ctx, x1, y1, x2, y2, radius);
+        $.ArcTo(ctx, x1, y1, x2, y2, radius);
     }
 
     // --- [ nvgClosePath ] ---
 
     /** {@code void nvgClosePath(NVGcontext * ctx)} */
-    public static native void nnvgClosePath(long ctx);
-
-    /** {@code void nvgClosePath(NVGcontext * ctx)} */
     public static void nvgClosePath(@NativeType("NVGcontext *") long ctx) {
-        if (CHECKS) {
-            check(ctx);
-        }
-        nnvgClosePath(ctx);
+        $.ClosePath(ctx);
     }
 
     // --- [ nvgPathWinding ] ---
 
     /** {@code void nvgPathWinding(NVGcontext * ctx, int dir)} */
-    public static native void nnvgPathWinding(long ctx, int dir);
-
-    /** {@code void nvgPathWinding(NVGcontext * ctx, int dir)} */
     public static void nvgPathWinding(@NativeType("NVGcontext *") long ctx, int dir) {
-        if (CHECKS) {
-            check(ctx);
-        }
-        nnvgPathWinding(ctx, dir);
+        $.PathWinding(ctx, dir);
     }
 
     // --- [ nvgArc ] ---
 
     /** {@code void nvgArc(NVGcontext * ctx, float cx, float cy, float r, float a0, float a1, int dir)} */
-    public static native void nnvgArc(long ctx, float cx, float cy, float r, float a0, float a1, int dir);
-
-    /** {@code void nvgArc(NVGcontext * ctx, float cx, float cy, float r, float a0, float a1, int dir)} */
     public static void nvgArc(@NativeType("NVGcontext *") long ctx, float cx, float cy, float r, float a0, float a1, int dir) {
-        if (CHECKS) {
-            check(ctx);
-        }
-        nnvgArc(ctx, cx, cy, r, a0, a1, dir);
+        $.Arc(ctx, cx, cy, r, a0, a1, dir);
     }
 
     // --- [ nvgRect ] ---
 
     /** {@code void nvgRect(NVGcontext * ctx, float x, float y, float w, float h)} */
-    public static native void nnvgRect(long ctx, float x, float y, float w, float h);
-
-    /** {@code void nvgRect(NVGcontext * ctx, float x, float y, float w, float h)} */
     public static void nvgRect(@NativeType("NVGcontext *") long ctx, float x, float y, float w, float h) {
-        if (CHECKS) {
-            check(ctx);
-        }
-        nnvgRect(ctx, x, y, w, h);
+        $.Rect(ctx, x, y, w, h);
     }
 
     // --- [ nvgRoundedRect ] ---
 
     /** {@code void nvgRoundedRect(NVGcontext * ctx, float x, float y, float w, float h, float r)} */
-    public static native void nnvgRoundedRect(long ctx, float x, float y, float w, float h, float r);
-
-    /** {@code void nvgRoundedRect(NVGcontext * ctx, float x, float y, float w, float h, float r)} */
     public static void nvgRoundedRect(@NativeType("NVGcontext *") long ctx, float x, float y, float w, float h, float r) {
-        if (CHECKS) {
-            check(ctx);
-        }
-        nnvgRoundedRect(ctx, x, y, w, h, r);
+        $.RoundedRect(ctx, x, y, w, h, r);
     }
 
     // --- [ nvgRoundedRectVarying ] ---
 
     /** {@code void nvgRoundedRectVarying(NVGcontext * ctx, float x, float y, float w, float h, float radTopLeft, float radTopRight, float radBottomRight, float radBottomLeft)} */
-    public static native void nnvgRoundedRectVarying(long ctx, float x, float y, float w, float h, float radTopLeft, float radTopRight, float radBottomRight, float radBottomLeft);
-
-    /** {@code void nvgRoundedRectVarying(NVGcontext * ctx, float x, float y, float w, float h, float radTopLeft, float radTopRight, float radBottomRight, float radBottomLeft)} */
     public static void nvgRoundedRectVarying(@NativeType("NVGcontext *") long ctx, float x, float y, float w, float h, float radTopLeft, float radTopRight, float radBottomRight, float radBottomLeft) {
-        if (CHECKS) {
-            check(ctx);
-        }
-        nnvgRoundedRectVarying(ctx, x, y, w, h, radTopLeft, radTopRight, radBottomRight, radBottomLeft);
+        $.RoundedRectVarying(ctx, x, y, w, h, radTopLeft, radTopRight, radBottomRight, radBottomLeft);
     }
 
     // --- [ nvgEllipse ] ---
 
     /** {@code void nvgEllipse(NVGcontext * ctx, float cx, float cy, float rx, float ry)} */
-    public static native void nnvgEllipse(long ctx, float cx, float cy, float rx, float ry);
-
-    /** {@code void nvgEllipse(NVGcontext * ctx, float cx, float cy, float rx, float ry)} */
     public static void nvgEllipse(@NativeType("NVGcontext *") long ctx, float cx, float cy, float rx, float ry) {
-        if (CHECKS) {
-            check(ctx);
-        }
-        nnvgEllipse(ctx, cx, cy, rx, ry);
+        $.Ellipse(ctx, cx, cy, rx, ry);
     }
 
     // --- [ nvgCircle ] ---
 
     /** {@code void nvgCircle(NVGcontext * ctx, float cx, float cy, float r)} */
-    public static native void nnvgCircle(long ctx, float cx, float cy, float r);
-
-    /** {@code void nvgCircle(NVGcontext * ctx, float cx, float cy, float r)} */
     public static void nvgCircle(@NativeType("NVGcontext *") long ctx, float cx, float cy, float r) {
-        if (CHECKS) {
-            check(ctx);
-        }
-        nnvgCircle(ctx, cx, cy, r);
+        $.Circle(ctx, cx, cy, r);
     }
 
     // --- [ nvgFill ] ---
 
     /** {@code void nvgFill(NVGcontext * ctx)} */
-    public static native void nnvgFill(long ctx);
-
-    /** {@code void nvgFill(NVGcontext * ctx)} */
     public static void nvgFill(@NativeType("NVGcontext *") long ctx) {
-        if (CHECKS) {
-            check(ctx);
-        }
-        nnvgFill(ctx);
+        $.Fill(ctx);
     }
 
     // --- [ nvgStroke ] ---
 
     /** {@code void nvgStroke(NVGcontext * ctx)} */
-    public static native void nnvgStroke(long ctx);
-
-    /** {@code void nvgStroke(NVGcontext * ctx)} */
     public static void nvgStroke(@NativeType("NVGcontext *") long ctx) {
-        if (CHECKS) {
-            check(ctx);
-        }
-        nnvgStroke(ctx);
+        $.Stroke(ctx);
     }
 
     // --- [ nvgCreateFont ] ---
 
     /** {@code int nvgCreateFont(NVGcontext * ctx, char const * name, char const * filename)} */
-    public static native int nnvgCreateFont(long ctx, long name, long filename);
-
-    /** {@code int nvgCreateFont(NVGcontext * ctx, char const * name, char const * filename)} */
     public static int nvgCreateFont(@NativeType("NVGcontext *") long ctx, @NativeType("char const *") ByteBuffer name, @NativeType("char const *") ByteBuffer filename) {
         if (CHECKS) {
-            check(ctx);
             checkNT1(name);
             checkNT1(filename);
         }
-        return nnvgCreateFont(ctx, memAddress(name), memAddress(filename));
+        return $.CreateFont(ctx, memAddress(name), memAddress(filename));
     }
 
     /** {@code int nvgCreateFont(NVGcontext * ctx, char const * name, char const * filename)} */
     public static int nvgCreateFont(@NativeType("NVGcontext *") long ctx, @NativeType("char const *") CharSequence name, @NativeType("char const *") CharSequence filename) {
-        if (CHECKS) {
-            check(ctx);
-        }
-        MemoryStack stack = stackGet(); int stackPointer = stack.getPointer();
+        var stack = stackGet();
+        var stackPointer = stack.getPointer();
         try {
             stack.nASCII(name, true);
-            long nameEncoded = stack.getPointerAddress();
+            var nameEncoded = stack.getPointerAddress();
             stack.nASCII(filename, true);
-            long filenameEncoded = stack.getPointerAddress();
-            return nnvgCreateFont(ctx, nameEncoded, filenameEncoded);
+            var filenameEncoded = stack.getPointerAddress();
+            return $.CreateFont(ctx, nameEncoded, filenameEncoded);
         } finally {
             stack.setPointer(stackPointer);
         }
@@ -1128,30 +934,24 @@ public class NanoVG {
     // --- [ nvgCreateFontAtIndex ] ---
 
     /** {@code int nvgCreateFontAtIndex(NVGcontext * ctx, char const * name, char const * filename, int fontIndex)} */
-    public static native int nnvgCreateFontAtIndex(long ctx, long name, long filename, int fontIndex);
-
-    /** {@code int nvgCreateFontAtIndex(NVGcontext * ctx, char const * name, char const * filename, int fontIndex)} */
     public static int nvgCreateFontAtIndex(@NativeType("NVGcontext *") long ctx, @NativeType("char const *") ByteBuffer name, @NativeType("char const *") ByteBuffer filename, int fontIndex) {
         if (CHECKS) {
-            check(ctx);
             checkNT1(name);
             checkNT1(filename);
         }
-        return nnvgCreateFontAtIndex(ctx, memAddress(name), memAddress(filename), fontIndex);
+        return $.CreateFontAtIndex(ctx, memAddress(name), memAddress(filename), fontIndex);
     }
 
     /** {@code int nvgCreateFontAtIndex(NVGcontext * ctx, char const * name, char const * filename, int fontIndex)} */
     public static int nvgCreateFontAtIndex(@NativeType("NVGcontext *") long ctx, @NativeType("char const *") CharSequence name, @NativeType("char const *") CharSequence filename, int fontIndex) {
-        if (CHECKS) {
-            check(ctx);
-        }
-        MemoryStack stack = stackGet(); int stackPointer = stack.getPointer();
+        var stack = stackGet();
+        var stackPointer = stack.getPointer();
         try {
             stack.nASCII(name, true);
-            long nameEncoded = stack.getPointerAddress();
+            var nameEncoded = stack.getPointerAddress();
             stack.nASCII(filename, true);
-            long filenameEncoded = stack.getPointerAddress();
-            return nnvgCreateFontAtIndex(ctx, nameEncoded, filenameEncoded, fontIndex);
+            var filenameEncoded = stack.getPointerAddress();
+            return $.CreateFontAtIndex(ctx, nameEncoded, filenameEncoded, fontIndex);
         } finally {
             stack.setPointer(stackPointer);
         }
@@ -1160,27 +960,21 @@ public class NanoVG {
     // --- [ nvgCreateFontMem ] ---
 
     /** {@code int nvgCreateFontMem(NVGcontext * ctx, char const * name, unsigned char * data, int ndata, int freeData)} */
-    public static native int nnvgCreateFontMem(long ctx, long name, long data, int ndata, int freeData);
-
-    /** {@code int nvgCreateFontMem(NVGcontext * ctx, char const * name, unsigned char * data, int ndata, int freeData)} */
     public static int nvgCreateFontMem(@NativeType("NVGcontext *") long ctx, @NativeType("char const *") ByteBuffer name, @NativeType("unsigned char *") ByteBuffer data, @NativeType("int") boolean freeData) {
         if (CHECKS) {
-            check(ctx);
             checkNT1(name);
         }
-        return nnvgCreateFontMem(ctx, memAddress(name), memAddress(data), data.remaining(), freeData ? 1 : 0);
+        return $.CreateFontMem(ctx, memAddress(name), memAddress(data), data.remaining(), freeData);
     }
 
     /** {@code int nvgCreateFontMem(NVGcontext * ctx, char const * name, unsigned char * data, int ndata, int freeData)} */
     public static int nvgCreateFontMem(@NativeType("NVGcontext *") long ctx, @NativeType("char const *") CharSequence name, @NativeType("unsigned char *") ByteBuffer data, @NativeType("int") boolean freeData) {
-        if (CHECKS) {
-            check(ctx);
-        }
-        MemoryStack stack = stackGet(); int stackPointer = stack.getPointer();
+        var stack = stackGet();
+        var stackPointer = stack.getPointer();
         try {
             stack.nASCII(name, true);
-            long nameEncoded = stack.getPointerAddress();
-            return nnvgCreateFontMem(ctx, nameEncoded, memAddress(data), data.remaining(), freeData ? 1 : 0);
+            var nameEncoded = stack.getPointerAddress();
+            return $.CreateFontMem(ctx, nameEncoded, memAddress(data), data.remaining(), freeData);
         } finally {
             stack.setPointer(stackPointer);
         }
@@ -1189,27 +983,21 @@ public class NanoVG {
     // --- [ nvgCreateFontMemAtIndex ] ---
 
     /** {@code int nvgCreateFontMemAtIndex(NVGcontext * ctx, char const * name, unsigned char * data, int ndata, int freeData, int fontIndex)} */
-    public static native int nnvgCreateFontMemAtIndex(long ctx, long name, long data, int ndata, int freeData, int fontIndex);
-
-    /** {@code int nvgCreateFontMemAtIndex(NVGcontext * ctx, char const * name, unsigned char * data, int ndata, int freeData, int fontIndex)} */
     public static int nvgCreateFontMemAtIndex(@NativeType("NVGcontext *") long ctx, @NativeType("char const *") ByteBuffer name, @NativeType("unsigned char *") ByteBuffer data, @NativeType("int") boolean freeData, int fontIndex) {
         if (CHECKS) {
-            check(ctx);
             checkNT1(name);
         }
-        return nnvgCreateFontMemAtIndex(ctx, memAddress(name), memAddress(data), data.remaining(), freeData ? 1 : 0, fontIndex);
+        return $.CreateFontMemAtIndex(ctx, memAddress(name), memAddress(data), data.remaining(), freeData, fontIndex);
     }
 
     /** {@code int nvgCreateFontMemAtIndex(NVGcontext * ctx, char const * name, unsigned char * data, int ndata, int freeData, int fontIndex)} */
     public static int nvgCreateFontMemAtIndex(@NativeType("NVGcontext *") long ctx, @NativeType("char const *") CharSequence name, @NativeType("unsigned char *") ByteBuffer data, @NativeType("int") boolean freeData, int fontIndex) {
-        if (CHECKS) {
-            check(ctx);
-        }
-        MemoryStack stack = stackGet(); int stackPointer = stack.getPointer();
+        var stack = stackGet();
+        var stackPointer = stack.getPointer();
         try {
             stack.nASCII(name, true);
-            long nameEncoded = stack.getPointerAddress();
-            return nnvgCreateFontMemAtIndex(ctx, nameEncoded, memAddress(data), data.remaining(), freeData ? 1 : 0, fontIndex);
+            var nameEncoded = stack.getPointerAddress();
+            return $.CreateFontMemAtIndex(ctx, nameEncoded, memAddress(data), data.remaining(), freeData, fontIndex);
         } finally {
             stack.setPointer(stackPointer);
         }
@@ -1218,27 +1006,21 @@ public class NanoVG {
     // --- [ nvgFindFont ] ---
 
     /** {@code int nvgFindFont(NVGcontext * ctx, char const * name)} */
-    public static native int nnvgFindFont(long ctx, long name);
-
-    /** {@code int nvgFindFont(NVGcontext * ctx, char const * name)} */
     public static int nvgFindFont(@NativeType("NVGcontext *") long ctx, @NativeType("char const *") ByteBuffer name) {
         if (CHECKS) {
-            check(ctx);
             checkNT1(name);
         }
-        return nnvgFindFont(ctx, memAddress(name));
+        return $.FindFont(ctx, memAddress(name));
     }
 
     /** {@code int nvgFindFont(NVGcontext * ctx, char const * name)} */
     public static int nvgFindFont(@NativeType("NVGcontext *") long ctx, @NativeType("char const *") CharSequence name) {
-        if (CHECKS) {
-            check(ctx);
-        }
-        MemoryStack stack = stackGet(); int stackPointer = stack.getPointer();
+        var stack = stackGet();
+        var stackPointer = stack.getPointer();
         try {
             stack.nASCII(name, true);
-            long nameEncoded = stack.getPointerAddress();
-            return nnvgFindFont(ctx, nameEncoded);
+            var nameEncoded = stack.getPointerAddress();
+            return $.FindFont(ctx, nameEncoded);
         } finally {
             stack.setPointer(stackPointer);
         }
@@ -1247,43 +1029,31 @@ public class NanoVG {
     // --- [ nvgAddFallbackFontId ] ---
 
     /** {@code int nvgAddFallbackFontId(NVGcontext * ctx, int baseFont, int fallbackFont)} */
-    public static native int nnvgAddFallbackFontId(long ctx, int baseFont, int fallbackFont);
-
-    /** {@code int nvgAddFallbackFontId(NVGcontext * ctx, int baseFont, int fallbackFont)} */
     public static int nvgAddFallbackFontId(@NativeType("NVGcontext *") long ctx, int baseFont, int fallbackFont) {
-        if (CHECKS) {
-            check(ctx);
-        }
-        return nnvgAddFallbackFontId(ctx, baseFont, fallbackFont);
+        return $.AddFallbackFontId(ctx, baseFont, fallbackFont);
     }
 
     // --- [ nvgAddFallbackFont ] ---
 
     /** {@code int nvgAddFallbackFont(NVGcontext * ctx, char const * baseFont, char const * fallbackFont)} */
-    public static native int nnvgAddFallbackFont(long ctx, long baseFont, long fallbackFont);
-
-    /** {@code int nvgAddFallbackFont(NVGcontext * ctx, char const * baseFont, char const * fallbackFont)} */
     public static int nvgAddFallbackFont(@NativeType("NVGcontext *") long ctx, @NativeType("char const *") ByteBuffer baseFont, @NativeType("char const *") ByteBuffer fallbackFont) {
         if (CHECKS) {
-            check(ctx);
             checkNT1(baseFont);
             checkNT1(fallbackFont);
         }
-        return nnvgAddFallbackFont(ctx, memAddress(baseFont), memAddress(fallbackFont));
+        return $.AddFallbackFont(ctx, memAddress(baseFont), memAddress(fallbackFont));
     }
 
     /** {@code int nvgAddFallbackFont(NVGcontext * ctx, char const * baseFont, char const * fallbackFont)} */
     public static int nvgAddFallbackFont(@NativeType("NVGcontext *") long ctx, @NativeType("char const *") CharSequence baseFont, @NativeType("char const *") CharSequence fallbackFont) {
-        if (CHECKS) {
-            check(ctx);
-        }
-        MemoryStack stack = stackGet(); int stackPointer = stack.getPointer();
+        var stack = stackGet();
+        var stackPointer = stack.getPointer();
         try {
             stack.nASCII(baseFont, true);
-            long baseFontEncoded = stack.getPointerAddress();
+            var baseFontEncoded = stack.getPointerAddress();
             stack.nASCII(fallbackFont, true);
-            long fallbackFontEncoded = stack.getPointerAddress();
-            return nnvgAddFallbackFont(ctx, baseFontEncoded, fallbackFontEncoded);
+            var fallbackFontEncoded = stack.getPointerAddress();
+            return $.AddFallbackFont(ctx, baseFontEncoded, fallbackFontEncoded);
         } finally {
             stack.setPointer(stackPointer);
         }
@@ -1292,40 +1062,28 @@ public class NanoVG {
     // --- [ nvgResetFallbackFontsId ] ---
 
     /** {@code void nvgResetFallbackFontsId(NVGcontext * ctx, int baseFont)} */
-    public static native void nnvgResetFallbackFontsId(long ctx, int baseFont);
-
-    /** {@code void nvgResetFallbackFontsId(NVGcontext * ctx, int baseFont)} */
     public static void nvgResetFallbackFontsId(@NativeType("NVGcontext *") long ctx, int baseFont) {
-        if (CHECKS) {
-            check(ctx);
-        }
-        nnvgResetFallbackFontsId(ctx, baseFont);
+        $.ResetFallbackFontsId(ctx, baseFont);
     }
 
     // --- [ nvgResetFallbackFonts ] ---
 
     /** {@code void nvgResetFallbackFonts(NVGcontext * ctx, char const * baseFont)} */
-    public static native void nnvgResetFallbackFonts(long ctx, long baseFont);
-
-    /** {@code void nvgResetFallbackFonts(NVGcontext * ctx, char const * baseFont)} */
     public static void nvgResetFallbackFonts(@NativeType("NVGcontext *") long ctx, @NativeType("char const *") ByteBuffer baseFont) {
         if (CHECKS) {
-            check(ctx);
             checkNT1(baseFont);
         }
-        nnvgResetFallbackFonts(ctx, memAddress(baseFont));
+        $.ResetFallbackFonts(ctx, memAddress(baseFont));
     }
 
     /** {@code void nvgResetFallbackFonts(NVGcontext * ctx, char const * baseFont)} */
     public static void nvgResetFallbackFonts(@NativeType("NVGcontext *") long ctx, @NativeType("char const *") CharSequence baseFont) {
-        if (CHECKS) {
-            check(ctx);
-        }
-        MemoryStack stack = stackGet(); int stackPointer = stack.getPointer();
+        var stack = stackGet();
+        var stackPointer = stack.getPointer();
         try {
             stack.nASCII(baseFont, true);
-            long baseFontEncoded = stack.getPointerAddress();
-            nnvgResetFallbackFonts(ctx, baseFontEncoded);
+            var baseFontEncoded = stack.getPointerAddress();
+            $.ResetFallbackFonts(ctx, baseFontEncoded);
         } finally {
             stack.setPointer(stackPointer);
         }
@@ -1334,105 +1092,63 @@ public class NanoVG {
     // --- [ nvgFontSize ] ---
 
     /** {@code void nvgFontSize(NVGcontext * ctx, float size)} */
-    public static native void nnvgFontSize(long ctx, float size);
-
-    /** {@code void nvgFontSize(NVGcontext * ctx, float size)} */
     public static void nvgFontSize(@NativeType("NVGcontext *") long ctx, float size) {
-        if (CHECKS) {
-            check(ctx);
-        }
-        nnvgFontSize(ctx, size);
+        $.FontSize(ctx, size);
     }
 
     // --- [ nvgFontBlur ] ---
 
     /** {@code void nvgFontBlur(NVGcontext * ctx, float blur)} */
-    public static native void nnvgFontBlur(long ctx, float blur);
-
-    /** {@code void nvgFontBlur(NVGcontext * ctx, float blur)} */
     public static void nvgFontBlur(@NativeType("NVGcontext *") long ctx, float blur) {
-        if (CHECKS) {
-            check(ctx);
-        }
-        nnvgFontBlur(ctx, blur);
+        $.FontBlur(ctx, blur);
     }
 
     // --- [ nvgTextLetterSpacing ] ---
 
     /** {@code void nvgTextLetterSpacing(NVGcontext * ctx, float spacing)} */
-    public static native void nnvgTextLetterSpacing(long ctx, float spacing);
-
-    /** {@code void nvgTextLetterSpacing(NVGcontext * ctx, float spacing)} */
     public static void nvgTextLetterSpacing(@NativeType("NVGcontext *") long ctx, float spacing) {
-        if (CHECKS) {
-            check(ctx);
-        }
-        nnvgTextLetterSpacing(ctx, spacing);
+        $.TextLetterSpacing(ctx, spacing);
     }
 
     // --- [ nvgTextLineHeight ] ---
 
     /** {@code void nvgTextLineHeight(NVGcontext * ctx, float lineHeight)} */
-    public static native void nnvgTextLineHeight(long ctx, float lineHeight);
-
-    /** {@code void nvgTextLineHeight(NVGcontext * ctx, float lineHeight)} */
     public static void nvgTextLineHeight(@NativeType("NVGcontext *") long ctx, float lineHeight) {
-        if (CHECKS) {
-            check(ctx);
-        }
-        nnvgTextLineHeight(ctx, lineHeight);
+        $.TextLineHeight(ctx, lineHeight);
     }
 
     // --- [ nvgTextAlign ] ---
 
     /** {@code void nvgTextAlign(NVGcontext * ctx, int align)} */
-    public static native void nnvgTextAlign(long ctx, int align);
-
-    /** {@code void nvgTextAlign(NVGcontext * ctx, int align)} */
     public static void nvgTextAlign(@NativeType("NVGcontext *") long ctx, int align) {
-        if (CHECKS) {
-            check(ctx);
-        }
-        nnvgTextAlign(ctx, align);
+        $.TextAlign(ctx, align);
     }
 
     // --- [ nvgFontFaceId ] ---
 
     /** {@code void nvgFontFaceId(NVGcontext * ctx, int font)} */
-    public static native void nnvgFontFaceId(long ctx, int font);
-
-    /** {@code void nvgFontFaceId(NVGcontext * ctx, int font)} */
     public static void nvgFontFaceId(@NativeType("NVGcontext *") long ctx, int font) {
-        if (CHECKS) {
-            check(ctx);
-        }
-        nnvgFontFaceId(ctx, font);
+        $.FontFaceId(ctx, font);
     }
 
     // --- [ nvgFontFace ] ---
 
     /** {@code void nvgFontFace(NVGcontext * ctx, char const * font)} */
-    public static native void nnvgFontFace(long ctx, long font);
-
-    /** {@code void nvgFontFace(NVGcontext * ctx, char const * font)} */
     public static void nvgFontFace(@NativeType("NVGcontext *") long ctx, @NativeType("char const *") ByteBuffer font) {
         if (CHECKS) {
-            check(ctx);
             checkNT1(font);
         }
-        nnvgFontFace(ctx, memAddress(font));
+        $.FontFace(ctx, memAddress(font));
     }
 
     /** {@code void nvgFontFace(NVGcontext * ctx, char const * font)} */
     public static void nvgFontFace(@NativeType("NVGcontext *") long ctx, @NativeType("char const *") CharSequence font) {
-        if (CHECKS) {
-            check(ctx);
-        }
-        MemoryStack stack = stackGet(); int stackPointer = stack.getPointer();
+        var stack = stackGet();
+        var stackPointer = stack.getPointer();
         try {
             stack.nASCII(font, true);
-            long fontEncoded = stack.getPointerAddress();
-            nnvgFontFace(ctx, fontEncoded);
+            var fontEncoded = stack.getPointerAddress();
+            $.FontFace(ctx, fontEncoded);
         } finally {
             stack.setPointer(stackPointer);
         }
@@ -1441,26 +1157,18 @@ public class NanoVG {
     // --- [ nvgText ] ---
 
     /** {@code float nvgText(NVGcontext * ctx, float x, float y, char const * string, char const * end)} */
-    public static native float nnvgText(long ctx, float x, float y, long string, long end);
-
-    /** {@code float nvgText(NVGcontext * ctx, float x, float y, char const * string, char const * end)} */
     public static float nvgText(@NativeType("NVGcontext *") long ctx, float x, float y, @NativeType("char const *") ByteBuffer string) {
-        if (CHECKS) {
-            check(ctx);
-        }
-        return nnvgText(ctx, x, y, memAddress(string), memAddress(string) + string.remaining());
+        return $.Text(ctx, x, y, memAddress(string), memAddress(string) + string.remaining());
     }
 
     /** {@code float nvgText(NVGcontext * ctx, float x, float y, char const * string, char const * end)} */
     public static float nvgText(@NativeType("NVGcontext *") long ctx, float x, float y, @NativeType("char const *") CharSequence string) {
-        if (CHECKS) {
-            check(ctx);
-        }
-        MemoryStack stack = stackGet(); int stackPointer = stack.getPointer();
+        var stack = stackGet();
+        var stackPointer = stack.getPointer();
         try {
-            int stringEncodedLength = stack.nUTF8(string, false);
-            long stringEncoded = stack.getPointerAddress();
-            return nnvgText(ctx, x, y, stringEncoded, stringEncoded + stringEncodedLength);
+            var stringEncodedLength = stack.nUTF8(string, false);
+            var stringEncoded = stack.getPointerAddress();
+            return $.Text(ctx, x, y, stringEncoded, stringEncoded + stringEncodedLength);
         } finally {
             stack.setPointer(stackPointer);
         }
@@ -1469,26 +1177,18 @@ public class NanoVG {
     // --- [ nvgTextBox ] ---
 
     /** {@code void nvgTextBox(NVGcontext * ctx, float x, float y, float breakRowWidth, char const * string, char const * end)} */
-    public static native void nnvgTextBox(long ctx, float x, float y, float breakRowWidth, long string, long end);
-
-    /** {@code void nvgTextBox(NVGcontext * ctx, float x, float y, float breakRowWidth, char const * string, char const * end)} */
     public static void nvgTextBox(@NativeType("NVGcontext *") long ctx, float x, float y, float breakRowWidth, @NativeType("char const *") ByteBuffer string) {
-        if (CHECKS) {
-            check(ctx);
-        }
-        nnvgTextBox(ctx, x, y, breakRowWidth, memAddress(string), memAddress(string) + string.remaining());
+        $.TextBox(ctx, x, y, breakRowWidth, memAddress(string), memAddress(string) + string.remaining());
     }
 
     /** {@code void nvgTextBox(NVGcontext * ctx, float x, float y, float breakRowWidth, char const * string, char const * end)} */
     public static void nvgTextBox(@NativeType("NVGcontext *") long ctx, float x, float y, float breakRowWidth, @NativeType("char const *") CharSequence string) {
-        if (CHECKS) {
-            check(ctx);
-        }
-        MemoryStack stack = stackGet(); int stackPointer = stack.getPointer();
+        var stack = stackGet();
+        var stackPointer = stack.getPointer();
         try {
-            int stringEncodedLength = stack.nUTF8(string, false);
-            long stringEncoded = stack.getPointerAddress();
-            nnvgTextBox(ctx, x, y, breakRowWidth, stringEncoded, stringEncoded + stringEncodedLength);
+            var stringEncodedLength = stack.nUTF8(string, false);
+            var stringEncoded = stack.getPointerAddress();
+            $.TextBox(ctx, x, y, breakRowWidth, stringEncoded, stringEncoded + stringEncodedLength);
         } finally {
             stack.setPointer(stackPointer);
         }
@@ -1497,28 +1197,24 @@ public class NanoVG {
     // --- [ nvgTextBounds ] ---
 
     /** {@code float nvgTextBounds(NVGcontext * ctx, float x, float y, char const * string, char const * end, float * bounds)} */
-    public static native float nnvgTextBounds(long ctx, float x, float y, long string, long end, long bounds);
-
-    /** {@code float nvgTextBounds(NVGcontext * ctx, float x, float y, char const * string, char const * end, float * bounds)} */
-    public static float nvgTextBounds(@NativeType("NVGcontext *") long ctx, float x, float y, @NativeType("char const *") ByteBuffer string, @NativeType("float *") @Nullable FloatBuffer bounds) {
+    public static float nvgTextBounds(@NativeType("NVGcontext *") long ctx, float x, float y, @NativeType("char const *") ByteBuffer string, @Nullable @NativeType("float *") FloatBuffer bounds) {
         if (CHECKS) {
-            check(ctx);
             checkSafe(bounds, 4);
         }
-        return nnvgTextBounds(ctx, x, y, memAddress(string), memAddress(string) + string.remaining(), memAddressSafe(bounds));
+        return $.TextBounds(ctx, x, y, memAddress(string), memAddress(string) + string.remaining(), memAddressSafe(bounds));
     }
 
     /** {@code float nvgTextBounds(NVGcontext * ctx, float x, float y, char const * string, char const * end, float * bounds)} */
-    public static float nvgTextBounds(@NativeType("NVGcontext *") long ctx, float x, float y, @NativeType("char const *") CharSequence string, @NativeType("float *") @Nullable FloatBuffer bounds) {
+    public static float nvgTextBounds(@NativeType("NVGcontext *") long ctx, float x, float y, @NativeType("char const *") CharSequence string, @Nullable @NativeType("float *") FloatBuffer bounds) {
         if (CHECKS) {
-            check(ctx);
             checkSafe(bounds, 4);
         }
-        MemoryStack stack = stackGet(); int stackPointer = stack.getPointer();
+        var stack = stackGet();
+        var stackPointer = stack.getPointer();
         try {
-            int stringEncodedLength = stack.nUTF8(string, false);
-            long stringEncoded = stack.getPointerAddress();
-            return nnvgTextBounds(ctx, x, y, stringEncoded, stringEncoded + stringEncodedLength, memAddressSafe(bounds));
+            var stringEncodedLength = stack.nUTF8(string, false);
+            var stringEncoded = stack.getPointerAddress();
+            return $.TextBounds(ctx, x, y, stringEncoded, stringEncoded + stringEncodedLength, memAddressSafe(bounds));
         } finally {
             stack.setPointer(stackPointer);
         }
@@ -1527,28 +1223,24 @@ public class NanoVG {
     // --- [ nvgTextBoxBounds ] ---
 
     /** {@code void nvgTextBoxBounds(NVGcontext * ctx, float x, float y, float breakRowWidth, char const * string, char const * end, float * bounds)} */
-    public static native void nnvgTextBoxBounds(long ctx, float x, float y, float breakRowWidth, long string, long end, long bounds);
-
-    /** {@code void nvgTextBoxBounds(NVGcontext * ctx, float x, float y, float breakRowWidth, char const * string, char const * end, float * bounds)} */
-    public static void nvgTextBoxBounds(@NativeType("NVGcontext *") long ctx, float x, float y, float breakRowWidth, @NativeType("char const *") ByteBuffer string, @NativeType("float *") @Nullable FloatBuffer bounds) {
+    public static void nvgTextBoxBounds(@NativeType("NVGcontext *") long ctx, float x, float y, float breakRowWidth, @NativeType("char const *") ByteBuffer string, @Nullable @NativeType("float *") FloatBuffer bounds) {
         if (CHECKS) {
-            check(ctx);
             checkSafe(bounds, 4);
         }
-        nnvgTextBoxBounds(ctx, x, y, breakRowWidth, memAddress(string), memAddress(string) + string.remaining(), memAddressSafe(bounds));
+        $.TextBoxBounds(ctx, x, y, breakRowWidth, memAddress(string), memAddress(string) + string.remaining(), memAddressSafe(bounds));
     }
 
     /** {@code void nvgTextBoxBounds(NVGcontext * ctx, float x, float y, float breakRowWidth, char const * string, char const * end, float * bounds)} */
-    public static void nvgTextBoxBounds(@NativeType("NVGcontext *") long ctx, float x, float y, float breakRowWidth, @NativeType("char const *") CharSequence string, @NativeType("float *") @Nullable FloatBuffer bounds) {
+    public static void nvgTextBoxBounds(@NativeType("NVGcontext *") long ctx, float x, float y, float breakRowWidth, @NativeType("char const *") CharSequence string, @Nullable @NativeType("float *") FloatBuffer bounds) {
         if (CHECKS) {
-            check(ctx);
             checkSafe(bounds, 4);
         }
-        MemoryStack stack = stackGet(); int stackPointer = stack.getPointer();
+        var stack = stackGet();
+        var stackPointer = stack.getPointer();
         try {
-            int stringEncodedLength = stack.nUTF8(string, false);
-            long stringEncoded = stack.getPointerAddress();
-            nnvgTextBoxBounds(ctx, x, y, breakRowWidth, stringEncoded, stringEncoded + stringEncodedLength, memAddressSafe(bounds));
+            var stringEncodedLength = stack.nUTF8(string, false);
+            var stringEncoded = stack.getPointerAddress();
+            $.TextBoxBounds(ctx, x, y, breakRowWidth, stringEncoded, stringEncoded + stringEncodedLength, memAddressSafe(bounds));
         } finally {
             stack.setPointer(stackPointer);
         }
@@ -1557,26 +1249,18 @@ public class NanoVG {
     // --- [ nvgTextGlyphPositions ] ---
 
     /** {@code int nvgTextGlyphPositions(NVGcontext * ctx, float x, float y, char const * string, char const * end, NVGglyphPosition * positions, int maxPositions)} */
-    public static native int nnvgTextGlyphPositions(long ctx, float x, float y, long string, long end, long positions, int maxPositions);
-
-    /** {@code int nvgTextGlyphPositions(NVGcontext * ctx, float x, float y, char const * string, char const * end, NVGglyphPosition * positions, int maxPositions)} */
     public static int nvgTextGlyphPositions(@NativeType("NVGcontext *") long ctx, float x, float y, @NativeType("char const *") ByteBuffer string, @NativeType("NVGglyphPosition *") NVGGlyphPosition.Buffer positions) {
-        if (CHECKS) {
-            check(ctx);
-        }
-        return nnvgTextGlyphPositions(ctx, x, y, memAddress(string), memAddress(string) + string.remaining(), positions.address(), positions.remaining());
+        return $.TextGlyphPositions(ctx, x, y, memAddress(string), memAddress(string) + string.remaining(), positions.address(), positions.remaining());
     }
 
     /** {@code int nvgTextGlyphPositions(NVGcontext * ctx, float x, float y, char const * string, char const * end, NVGglyphPosition * positions, int maxPositions)} */
     public static int nvgTextGlyphPositions(@NativeType("NVGcontext *") long ctx, float x, float y, @NativeType("char const *") CharSequence string, @NativeType("NVGglyphPosition *") NVGGlyphPosition.Buffer positions) {
-        if (CHECKS) {
-            check(ctx);
-        }
-        MemoryStack stack = stackGet(); int stackPointer = stack.getPointer();
+        var stack = stackGet();
+        var stackPointer = stack.getPointer();
         try {
-            int stringEncodedLength = stack.nUTF8(string, false);
-            long stringEncoded = stack.getPointerAddress();
-            return nnvgTextGlyphPositions(ctx, x, y, stringEncoded, stringEncoded + stringEncodedLength, positions.address(), positions.remaining());
+            var stringEncodedLength = stack.nUTF8(string, false);
+            var stringEncoded = stack.getPointerAddress();
+            return $.TextGlyphPositions(ctx, x, y, stringEncoded, stringEncoded + stringEncodedLength, positions.address(), positions.remaining());
         } finally {
             stack.setPointer(stackPointer);
         }
@@ -1585,42 +1269,30 @@ public class NanoVG {
     // --- [ nvgTextMetrics ] ---
 
     /** {@code void nvgTextMetrics(NVGcontext * ctx, float * ascender, float * descender, float * lineh)} */
-    public static native void nnvgTextMetrics(long ctx, long ascender, long descender, long lineh);
-
-    /** {@code void nvgTextMetrics(NVGcontext * ctx, float * ascender, float * descender, float * lineh)} */
-    public static void nvgTextMetrics(@NativeType("NVGcontext *") long ctx, @NativeType("float *") @Nullable FloatBuffer ascender, @NativeType("float *") @Nullable FloatBuffer descender, @NativeType("float *") @Nullable FloatBuffer lineh) {
+    public static void nvgTextMetrics(@NativeType("NVGcontext *") long ctx, @Nullable @NativeType("float *") FloatBuffer ascender, @Nullable @NativeType("float *") FloatBuffer descender, @Nullable @NativeType("float *") FloatBuffer lineh) {
         if (CHECKS) {
-            check(ctx);
             checkSafe(ascender, 1);
             checkSafe(descender, 1);
             checkSafe(lineh, 1);
         }
-        nnvgTextMetrics(ctx, memAddressSafe(ascender), memAddressSafe(descender), memAddressSafe(lineh));
+        $.TextMetrics(ctx, memAddressSafe(ascender), memAddressSafe(descender), memAddressSafe(lineh));
     }
 
     // --- [ nvgTextBreakLines ] ---
 
     /** {@code int nvgTextBreakLines(NVGcontext * ctx, char const * string, char const * end, float breakRowWidth, NVGtextRow * rows, int maxRows)} */
-    public static native int nnvgTextBreakLines(long ctx, long string, long end, float breakRowWidth, long rows, int maxRows);
-
-    /** {@code int nvgTextBreakLines(NVGcontext * ctx, char const * string, char const * end, float breakRowWidth, NVGtextRow * rows, int maxRows)} */
     public static int nvgTextBreakLines(@NativeType("NVGcontext *") long ctx, @NativeType("char const *") ByteBuffer string, float breakRowWidth, @NativeType("NVGtextRow *") NVGTextRow.Buffer rows) {
-        if (CHECKS) {
-            check(ctx);
-        }
-        return nnvgTextBreakLines(ctx, memAddress(string), memAddress(string) + string.remaining(), breakRowWidth, rows.address(), rows.remaining());
+        return $.TextBreakLines(ctx, memAddress(string), memAddress(string) + string.remaining(), breakRowWidth, rows.address(), rows.remaining());
     }
 
     /** {@code int nvgTextBreakLines(NVGcontext * ctx, char const * string, char const * end, float breakRowWidth, NVGtextRow * rows, int maxRows)} */
     public static int nvgTextBreakLines(@NativeType("NVGcontext *") long ctx, @NativeType("char const *") CharSequence string, float breakRowWidth, @NativeType("NVGtextRow *") NVGTextRow.Buffer rows) {
-        if (CHECKS) {
-            check(ctx);
-        }
-        MemoryStack stack = stackGet(); int stackPointer = stack.getPointer();
+        var stack = stackGet();
+        var stackPointer = stack.getPointer();
         try {
-            int stringEncodedLength = stack.nUTF8(string, false);
-            long stringEncoded = stack.getPointerAddress();
-            return nnvgTextBreakLines(ctx, stringEncoded, stringEncoded + stringEncodedLength, breakRowWidth, rows.address(), rows.remaining());
+            var stringEncodedLength = stack.nUTF8(string, false);
+            var stringEncoded = stack.getPointerAddress();
+            return $.TextBreakLines(ctx, stringEncoded, stringEncoded + stringEncodedLength, breakRowWidth, rows.address(), rows.remaining());
         } finally {
             stack.setPointer(stackPointer);
         }
@@ -1628,237 +1300,29 @@ public class NanoVG {
 
     // --- [ nvgCreateInternal ] ---
 
-    @NativeType("void *")
-    private static native long nvgCreateInternal();
+    private static @NativeType("void *") long nvgCreateInternal() {
+        return NANOVG.getFunctionAddress("nvgCreateInternal");
+    }
 
     /** {@code void * nvgCreateInternal(void)} */
     static final long nvgCreateInternal = nvgCreateInternal();
 
     // --- [ nvgInternalParams ] ---
 
-    @NativeType("void *")
-    private static native long nvgInternalParams();
+    private static @NativeType("void *") long nvgInternalParams() {
+        return NANOVG.getFunctionAddress("nvgInternalParams");
+    }
 
     /** {@code void * nvgInternalParams(void)} */
     static final long nvgInternalParams = nvgInternalParams();
 
     // --- [ nvgDeleteInternal ] ---
 
-    @NativeType("void *")
-    private static native long nvgDeleteInternal();
+    private static @NativeType("void *") long nvgDeleteInternal() {
+        return NANOVG.getFunctionAddress("nvgDeleteInternal");
+    }
 
     /** {@code void * nvgDeleteInternal(void)} */
     static final long nvgDeleteInternal = nvgDeleteInternal();
-
-    /** {@code void nvgCurrentTransform(NVGcontext * ctx, float * xform)} */
-    public static native void nnvgCurrentTransform(long ctx, float[] xform);
-
-    /** {@code void nvgCurrentTransform(NVGcontext * ctx, float * xform)} */
-    public static void nvgCurrentTransform(@NativeType("NVGcontext *") long ctx, @NativeType("float *") float[] xform) {
-        if (CHECKS) {
-            check(ctx);
-            check(xform, 6);
-        }
-        nnvgCurrentTransform(ctx, xform);
-    }
-
-    /** {@code void nvgTransformIdentity(float * dst)} */
-    public static native void nnvgTransformIdentity(float[] dst);
-
-    /** {@code void nvgTransformIdentity(float * dst)} */
-    public static void nvgTransformIdentity(@NativeType("float *") float[] dst) {
-        if (CHECKS) {
-            check(dst, 6);
-        }
-        nnvgTransformIdentity(dst);
-    }
-
-    /** {@code void nvgTransformTranslate(float * dst, float tx, float ty)} */
-    public static native void nnvgTransformTranslate(float[] dst, float tx, float ty);
-
-    /** {@code void nvgTransformTranslate(float * dst, float tx, float ty)} */
-    public static void nvgTransformTranslate(@NativeType("float *") float[] dst, float tx, float ty) {
-        if (CHECKS) {
-            check(dst, 6);
-        }
-        nnvgTransformTranslate(dst, tx, ty);
-    }
-
-    /** {@code void nvgTransformScale(float * dst, float sx, float sy)} */
-    public static native void nnvgTransformScale(float[] dst, float sx, float sy);
-
-    /** {@code void nvgTransformScale(float * dst, float sx, float sy)} */
-    public static void nvgTransformScale(@NativeType("float *") float[] dst, float sx, float sy) {
-        if (CHECKS) {
-            check(dst, 6);
-        }
-        nnvgTransformScale(dst, sx, sy);
-    }
-
-    /** {@code void nvgTransformRotate(float * dst, float a)} */
-    public static native void nnvgTransformRotate(float[] dst, float a);
-
-    /** {@code void nvgTransformRotate(float * dst, float a)} */
-    public static void nvgTransformRotate(@NativeType("float *") float[] dst, float a) {
-        if (CHECKS) {
-            check(dst, 6);
-        }
-        nnvgTransformRotate(dst, a);
-    }
-
-    /** {@code void nvgTransformSkewX(float * dst, float a)} */
-    public static native void nnvgTransformSkewX(float[] dst, float a);
-
-    /** {@code void nvgTransformSkewX(float * dst, float a)} */
-    public static void nvgTransformSkewX(@NativeType("float *") float[] dst, float a) {
-        if (CHECKS) {
-            check(dst, 6);
-        }
-        nnvgTransformSkewX(dst, a);
-    }
-
-    /** {@code void nvgTransformSkewY(float * dst, float a)} */
-    public static native void nnvgTransformSkewY(float[] dst, float a);
-
-    /** {@code void nvgTransformSkewY(float * dst, float a)} */
-    public static void nvgTransformSkewY(@NativeType("float *") float[] dst, float a) {
-        if (CHECKS) {
-            check(dst, 6);
-        }
-        nnvgTransformSkewY(dst, a);
-    }
-
-    /** {@code void nvgTransformMultiply(float * dst, float const * src)} */
-    public static native void nnvgTransformMultiply(float[] dst, float[] src);
-
-    /** {@code void nvgTransformMultiply(float * dst, float const * src)} */
-    public static void nvgTransformMultiply(@NativeType("float *") float[] dst, @NativeType("float const *") float[] src) {
-        if (CHECKS) {
-            check(dst, 6);
-            check(src, 6);
-        }
-        nnvgTransformMultiply(dst, src);
-    }
-
-    /** {@code void nvgTransformPremultiply(float * dst, float const * src)} */
-    public static native void nnvgTransformPremultiply(float[] dst, float[] src);
-
-    /** {@code void nvgTransformPremultiply(float * dst, float const * src)} */
-    public static void nvgTransformPremultiply(@NativeType("float *") float[] dst, @NativeType("float const *") float[] src) {
-        if (CHECKS) {
-            check(dst, 6);
-            check(src, 6);
-        }
-        nnvgTransformPremultiply(dst, src);
-    }
-
-    /** {@code int nvgTransformInverse(float * dst, float const * src)} */
-    public static native int nnvgTransformInverse(float[] dst, float[] src);
-
-    /** {@code int nvgTransformInverse(float * dst, float const * src)} */
-    @NativeType("int")
-    public static boolean nvgTransformInverse(@NativeType("float *") float[] dst, @NativeType("float const *") float[] src) {
-        if (CHECKS) {
-            check(dst, 6);
-            check(src, 6);
-        }
-        return nnvgTransformInverse(dst, src) != 0;
-    }
-
-    /** {@code void nvgTransformPoint(float * dstx, float * dsty, float const * xform, float srcx, float srcy)} */
-    public static native void nnvgTransformPoint(float[] dstx, float[] dsty, float[] xform, float srcx, float srcy);
-
-    /** {@code void nvgTransformPoint(float * dstx, float * dsty, float const * xform, float srcx, float srcy)} */
-    public static void nvgTransformPoint(@NativeType("float *") float[] dstx, @NativeType("float *") float[] dsty, @NativeType("float const *") float[] xform, float srcx, float srcy) {
-        if (CHECKS) {
-            check(dstx, 1);
-            check(dsty, 1);
-            check(xform, 6);
-        }
-        nnvgTransformPoint(dstx, dsty, xform, srcx, srcy);
-    }
-
-    /** {@code void nvgImageSize(NVGcontext * ctx, int image, int * w, int * h)} */
-    public static native void nnvgImageSize(long ctx, int image, int[] w, int[] h);
-
-    /** {@code void nvgImageSize(NVGcontext * ctx, int image, int * w, int * h)} */
-    public static void nvgImageSize(@NativeType("NVGcontext *") long ctx, int image, @NativeType("int *") int[] w, @NativeType("int *") int[] h) {
-        if (CHECKS) {
-            check(ctx);
-            check(w, 1);
-            check(h, 1);
-        }
-        nnvgImageSize(ctx, image, w, h);
-    }
-
-    /** {@code float nvgTextBounds(NVGcontext * ctx, float x, float y, char const * string, char const * end, float * bounds)} */
-    public static native float nnvgTextBounds(long ctx, float x, float y, long string, long end, float[] bounds);
-
-    /** {@code float nvgTextBounds(NVGcontext * ctx, float x, float y, char const * string, char const * end, float * bounds)} */
-    public static float nvgTextBounds(@NativeType("NVGcontext *") long ctx, float x, float y, @NativeType("char const *") ByteBuffer string, @NativeType("float *") float @Nullable [] bounds) {
-        if (CHECKS) {
-            check(ctx);
-            checkSafe(bounds, 4);
-        }
-        return nnvgTextBounds(ctx, x, y, memAddress(string), memAddress(string) + string.remaining(), bounds);
-    }
-
-    /** {@code float nvgTextBounds(NVGcontext * ctx, float x, float y, char const * string, char const * end, float * bounds)} */
-    public static float nvgTextBounds(@NativeType("NVGcontext *") long ctx, float x, float y, @NativeType("char const *") CharSequence string, @NativeType("float *") float @Nullable [] bounds) {
-        if (CHECKS) {
-            check(ctx);
-            checkSafe(bounds, 4);
-        }
-        MemoryStack stack = stackGet(); int stackPointer = stack.getPointer();
-        try {
-            int stringEncodedLength = stack.nUTF8(string, false);
-            long stringEncoded = stack.getPointerAddress();
-            return nnvgTextBounds(ctx, x, y, stringEncoded, stringEncoded + stringEncodedLength, bounds);
-        } finally {
-            stack.setPointer(stackPointer);
-        }
-    }
-
-    /** {@code void nvgTextBoxBounds(NVGcontext * ctx, float x, float y, float breakRowWidth, char const * string, char const * end, float * bounds)} */
-    public static native void nnvgTextBoxBounds(long ctx, float x, float y, float breakRowWidth, long string, long end, float[] bounds);
-
-    /** {@code void nvgTextBoxBounds(NVGcontext * ctx, float x, float y, float breakRowWidth, char const * string, char const * end, float * bounds)} */
-    public static void nvgTextBoxBounds(@NativeType("NVGcontext *") long ctx, float x, float y, float breakRowWidth, @NativeType("char const *") ByteBuffer string, @NativeType("float *") float @Nullable [] bounds) {
-        if (CHECKS) {
-            check(ctx);
-            checkSafe(bounds, 4);
-        }
-        nnvgTextBoxBounds(ctx, x, y, breakRowWidth, memAddress(string), memAddress(string) + string.remaining(), bounds);
-    }
-
-    /** {@code void nvgTextBoxBounds(NVGcontext * ctx, float x, float y, float breakRowWidth, char const * string, char const * end, float * bounds)} */
-    public static void nvgTextBoxBounds(@NativeType("NVGcontext *") long ctx, float x, float y, float breakRowWidth, @NativeType("char const *") CharSequence string, @NativeType("float *") float @Nullable [] bounds) {
-        if (CHECKS) {
-            check(ctx);
-            checkSafe(bounds, 4);
-        }
-        MemoryStack stack = stackGet(); int stackPointer = stack.getPointer();
-        try {
-            int stringEncodedLength = stack.nUTF8(string, false);
-            long stringEncoded = stack.getPointerAddress();
-            nnvgTextBoxBounds(ctx, x, y, breakRowWidth, stringEncoded, stringEncoded + stringEncodedLength, bounds);
-        } finally {
-            stack.setPointer(stackPointer);
-        }
-    }
-
-    /** {@code void nvgTextMetrics(NVGcontext * ctx, float * ascender, float * descender, float * lineh)} */
-    public static native void nnvgTextMetrics(long ctx, float[] ascender, float[] descender, float[] lineh);
-
-    /** {@code void nvgTextMetrics(NVGcontext * ctx, float * ascender, float * descender, float * lineh)} */
-    public static void nvgTextMetrics(@NativeType("NVGcontext *") long ctx, @NativeType("float *") float @Nullable [] ascender, @NativeType("float *") float @Nullable [] descender, @NativeType("float *") float @Nullable [] lineh) {
-        if (CHECKS) {
-            check(ctx);
-            checkSafe(ascender, 1);
-            checkSafe(descender, 1);
-            checkSafe(lineh, 1);
-        }
-        nnvgTextMetrics(ctx, ascender, descender, lineh);
-    }
 
 }

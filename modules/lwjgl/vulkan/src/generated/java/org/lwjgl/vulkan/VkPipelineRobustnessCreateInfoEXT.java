@@ -13,7 +13,6 @@ import org.lwjgl.*;
 import org.lwjgl.system.*;
 
 import static org.lwjgl.system.MemoryUtil.*;
-import static org.lwjgl.system.MemoryStack.*;
 
 /**
  * <pre>{@code
@@ -85,7 +84,6 @@ public class VkPipelineRobustnessCreateInfoEXT extends VkPipelineRobustnessCreat
         uniformBuffers(uniformBuffers);
         vertexInputs(vertexInputs);
         images(images);
-
         return this;
     }
 
@@ -115,7 +113,7 @@ public class VkPipelineRobustnessCreateInfoEXT extends VkPipelineRobustnessCreat
 
     /** Returns a new {@code VkPipelineRobustnessCreateInfoEXT} instance allocated with {@link BufferUtils}. */
     public static VkPipelineRobustnessCreateInfoEXT create() {
-        ByteBuffer container = BufferUtils.createByteBuffer(SIZEOF);
+        var container = BufferUtils.createByteBuffer(SIZEOF);
         return new VkPipelineRobustnessCreateInfoEXT(memAddress(container), container);
     }
 
@@ -153,7 +151,7 @@ public class VkPipelineRobustnessCreateInfoEXT extends VkPipelineRobustnessCreat
      * @param capacity the buffer capacity
      */
     public static VkPipelineRobustnessCreateInfoEXT.Buffer create(int capacity) {
-        ByteBuffer container = __create(capacity, SIZEOF);
+        var container = __create(capacity, SIZEOF);
         return new Buffer(memAddress(container), container, -1, 0, capacity, capacity);
     }
 

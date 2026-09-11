@@ -13,7 +13,6 @@ import org.lwjgl.*;
 import org.lwjgl.system.*;
 
 import static org.lwjgl.system.MemoryUtil.*;
-import static org.lwjgl.system.MemoryStack.*;
 
 /**
  * <pre><code>
@@ -52,7 +51,7 @@ public class VkBufferImageCopy2 extends Struct<VkBufferImageCopy2> implements Na
         VkOffset3D.createSafe(NULL);
         VkExtent3D.createSafe(NULL);
 
-        Layout layout = __struct(
+        var layout = __struct(
             __member(4),
             __member(POINTER_SIZE),
             __member(8),
@@ -92,27 +91,23 @@ public class VkBufferImageCopy2 extends Struct<VkBufferImageCopy2> implements Na
      * <p>The created instance holds a strong reference to the container object.</p>
      */
     public VkBufferImageCopy2(ByteBuffer container) {
-        super(memAddress(container), __checkContainer(container, SIZEOF));
+        __checkContainer(container, SIZEOF);
+        super(memAddress(container), container);
     }
 
     @Override
     public int sizeof() { return SIZEOF; }
 
     /** @return the value of the {@code sType} field. */
-    @NativeType("VkStructureType")
-    public int sType() { return nsType(address()); }
+    public @NativeType("VkStructureType") int sType() { return nsType(address()); }
     /** @return the value of the {@code pNext} field. */
-    @NativeType("void const *")
-    public long pNext() { return npNext(address()); }
+    public @NativeType("void const *") long pNext() { return npNext(address()); }
     /** @return the value of the {@code bufferOffset} field. */
-    @NativeType("VkDeviceSize")
-    public long bufferOffset() { return nbufferOffset(address()); }
+    public @NativeType("VkDeviceSize") long bufferOffset() { return nbufferOffset(address()); }
     /** @return the value of the {@code bufferRowLength} field. */
-    @NativeType("uint32_t")
-    public int bufferRowLength() { return nbufferRowLength(address()); }
+    public @NativeType("uint32_t") int bufferRowLength() { return nbufferRowLength(address()); }
     /** @return the value of the {@code bufferImageHeight} field. */
-    @NativeType("uint32_t")
-    public int bufferImageHeight() { return nbufferImageHeight(address()); }
+    public @NativeType("uint32_t") int bufferImageHeight() { return nbufferImageHeight(address()); }
     /** @return a {@link VkImageSubresourceLayers} view of the {@code imageSubresource} field. */
     public VkImageSubresourceLayers imageSubresource() { return nimageSubresource(address()); }
     /** @return a {@link VkOffset3D} view of the {@code imageOffset} field. */
@@ -166,7 +161,6 @@ public class VkBufferImageCopy2 extends Struct<VkBufferImageCopy2> implements Na
         imageSubresource(imageSubresource);
         imageOffset(imageOffset);
         imageExtent(imageExtent);
-
         return this;
     }
 
@@ -196,7 +190,7 @@ public class VkBufferImageCopy2 extends Struct<VkBufferImageCopy2> implements Na
 
     /** Returns a new {@code VkBufferImageCopy2} instance allocated with {@link BufferUtils}. */
     public static VkBufferImageCopy2 create() {
-        ByteBuffer container = BufferUtils.createByteBuffer(SIZEOF);
+        var container = BufferUtils.createByteBuffer(SIZEOF);
         return new VkBufferImageCopy2(memAddress(container), container);
     }
 
@@ -234,7 +228,7 @@ public class VkBufferImageCopy2 extends Struct<VkBufferImageCopy2> implements Na
      * @param capacity the buffer capacity
      */
     public static VkBufferImageCopy2.Buffer create(int capacity) {
-        ByteBuffer container = __create(capacity, SIZEOF);
+        var container = __create(capacity, SIZEOF);
         return new Buffer(memAddress(container), container, -1, 0, capacity, capacity);
     }
 
@@ -293,21 +287,21 @@ public class VkBufferImageCopy2 extends Struct<VkBufferImageCopy2> implements Na
 
     // -----------------------------------
 
-    /** Unsafe version of {@link #sType}. */
+    /** Unsafe version of {@link #sType() sType}. */
     public static int nsType(long struct) { return memGetInt(struct + VkBufferImageCopy2.STYPE); }
-    /** Unsafe version of {@link #pNext}. */
+    /** Unsafe version of {@link #pNext() pNext}. */
     public static long npNext(long struct) { return memGetAddress(struct + VkBufferImageCopy2.PNEXT); }
-    /** Unsafe version of {@link #bufferOffset}. */
+    /** Unsafe version of {@link #bufferOffset() bufferOffset}. */
     public static long nbufferOffset(long struct) { return memGetLong(struct + VkBufferImageCopy2.BUFFEROFFSET); }
-    /** Unsafe version of {@link #bufferRowLength}. */
+    /** Unsafe version of {@link #bufferRowLength() bufferRowLength}. */
     public static int nbufferRowLength(long struct) { return memGetInt(struct + VkBufferImageCopy2.BUFFERROWLENGTH); }
-    /** Unsafe version of {@link #bufferImageHeight}. */
+    /** Unsafe version of {@link #bufferImageHeight() bufferImageHeight}. */
     public static int nbufferImageHeight(long struct) { return memGetInt(struct + VkBufferImageCopy2.BUFFERIMAGEHEIGHT); }
-    /** Unsafe version of {@link #imageSubresource}. */
+    /** Unsafe version of {@link #imageSubresource() imageSubresource}. */
     public static VkImageSubresourceLayers nimageSubresource(long struct) { return VkImageSubresourceLayers.create(struct + VkBufferImageCopy2.IMAGESUBRESOURCE); }
-    /** Unsafe version of {@link #imageOffset}. */
+    /** Unsafe version of {@link #imageOffset() imageOffset}. */
     public static VkOffset3D nimageOffset(long struct) { return VkOffset3D.create(struct + VkBufferImageCopy2.IMAGEOFFSET); }
-    /** Unsafe version of {@link #imageExtent}. */
+    /** Unsafe version of {@link #imageExtent() imageExtent}. */
     public static VkExtent3D nimageExtent(long struct) { return VkExtent3D.create(struct + VkBufferImageCopy2.IMAGEEXTENT); }
 
     /** Unsafe version of {@link #sType(int) sType}. */
@@ -371,20 +365,15 @@ public class VkBufferImageCopy2 extends Struct<VkBufferImageCopy2> implements Na
         }
 
         /** @return the value of the {@code sType} field. */
-        @NativeType("VkStructureType")
-        public int sType() { return VkBufferImageCopy2.nsType(address()); }
+        public @NativeType("VkStructureType") int sType() { return VkBufferImageCopy2.nsType(address()); }
         /** @return the value of the {@code pNext} field. */
-        @NativeType("void const *")
-        public long pNext() { return VkBufferImageCopy2.npNext(address()); }
+        public @NativeType("void const *") long pNext() { return VkBufferImageCopy2.npNext(address()); }
         /** @return the value of the {@code bufferOffset} field. */
-        @NativeType("VkDeviceSize")
-        public long bufferOffset() { return VkBufferImageCopy2.nbufferOffset(address()); }
+        public @NativeType("VkDeviceSize") long bufferOffset() { return VkBufferImageCopy2.nbufferOffset(address()); }
         /** @return the value of the {@code bufferRowLength} field. */
-        @NativeType("uint32_t")
-        public int bufferRowLength() { return VkBufferImageCopy2.nbufferRowLength(address()); }
+        public @NativeType("uint32_t") int bufferRowLength() { return VkBufferImageCopy2.nbufferRowLength(address()); }
         /** @return the value of the {@code bufferImageHeight} field. */
-        @NativeType("uint32_t")
-        public int bufferImageHeight() { return VkBufferImageCopy2.nbufferImageHeight(address()); }
+        public @NativeType("uint32_t") int bufferImageHeight() { return VkBufferImageCopy2.nbufferImageHeight(address()); }
         /** @return a {@link VkImageSubresourceLayers} view of the {@code imageSubresource} field. */
         public VkImageSubresourceLayers imageSubresource() { return VkBufferImageCopy2.nimageSubresource(address()); }
         /** @return a {@link VkOffset3D} view of the {@code imageOffset} field. */

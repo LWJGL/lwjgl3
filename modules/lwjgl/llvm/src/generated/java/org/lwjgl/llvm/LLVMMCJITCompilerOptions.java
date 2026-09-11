@@ -14,7 +14,6 @@ import org.lwjgl.system.*;
 
 import static org.lwjgl.system.Checks.*;
 import static org.lwjgl.system.MemoryUtil.*;
-import static org.lwjgl.system.MemoryStack.*;
 
 /**
  * <pre>{@code
@@ -44,7 +43,7 @@ public class LLVMMCJITCompilerOptions extends Struct<LLVMMCJITCompilerOptions> i
         MCJMM;
 
     static {
-        Layout layout = __struct(
+        var layout = __struct(
             __member(4),
             __member(4),
             __member(4),
@@ -78,27 +77,23 @@ public class LLVMMCJITCompilerOptions extends Struct<LLVMMCJITCompilerOptions> i
      * <p>The created instance holds a strong reference to the container object.</p>
      */
     public LLVMMCJITCompilerOptions(ByteBuffer container) {
-        super(memAddress(container), __checkContainer(container, SIZEOF));
+        __checkContainer(container, SIZEOF);
+        super(memAddress(container), container);
     }
 
     @Override
     public int sizeof() { return SIZEOF; }
 
     /** @return the value of the {@code OptLevel} field. */
-    @NativeType("unsigned int")
-    public int OptLevel() { return nOptLevel(address()); }
+    public @NativeType("unsigned int") int OptLevel() { return nOptLevel(address()); }
     /** @return the value of the {@code CodeModel} field. */
-    @NativeType("LLVMCodeModel")
-    public int CodeModel() { return nCodeModel(address()); }
+    public @NativeType("LLVMCodeModel") int CodeModel() { return nCodeModel(address()); }
     /** @return the value of the {@code NoFramePointerElim} field. */
-    @NativeType("LLVMBool")
-    public boolean NoFramePointerElim() { return nNoFramePointerElim(address()) != 0; }
+    public @NativeType("LLVMBool") boolean NoFramePointerElim() { return nNoFramePointerElim(address()) != 0; }
     /** @return the value of the {@code EnableFastISel} field. */
-    @NativeType("LLVMBool")
-    public boolean EnableFastISel() { return nEnableFastISel(address()) != 0; }
+    public @NativeType("LLVMBool") boolean EnableFastISel() { return nEnableFastISel(address()) != 0; }
     /** @return the value of the {@code MCJMM} field. */
-    @NativeType("LLVMMCJITMemoryManagerRef")
-    public long MCJMM() { return nMCJMM(address()); }
+    public @NativeType("LLVMMCJITMemoryManagerRef") long MCJMM() { return nMCJMM(address()); }
 
     /** Sets the specified value to the {@code OptLevel} field. */
     public LLVMMCJITCompilerOptions OptLevel(@NativeType("unsigned int") int value) { nOptLevel(address(), value); return this; }
@@ -124,7 +119,6 @@ public class LLVMMCJITCompilerOptions extends Struct<LLVMMCJITCompilerOptions> i
         NoFramePointerElim(NoFramePointerElim);
         EnableFastISel(EnableFastISel);
         MCJMM(MCJMM);
-
         return this;
     }
 
@@ -154,7 +148,7 @@ public class LLVMMCJITCompilerOptions extends Struct<LLVMMCJITCompilerOptions> i
 
     /** Returns a new {@code LLVMMCJITCompilerOptions} instance allocated with {@link BufferUtils}. */
     public static LLVMMCJITCompilerOptions create() {
-        ByteBuffer container = BufferUtils.createByteBuffer(SIZEOF);
+        var container = BufferUtils.createByteBuffer(SIZEOF);
         return new LLVMMCJITCompilerOptions(memAddress(container), container);
     }
 
@@ -192,7 +186,7 @@ public class LLVMMCJITCompilerOptions extends Struct<LLVMMCJITCompilerOptions> i
      * @param capacity the buffer capacity
      */
     public static LLVMMCJITCompilerOptions.Buffer create(int capacity) {
-        ByteBuffer container = __create(capacity, SIZEOF);
+        var container = __create(capacity, SIZEOF);
         return new Buffer(memAddress(container), container, -1, 0, capacity, capacity);
     }
 
@@ -251,15 +245,15 @@ public class LLVMMCJITCompilerOptions extends Struct<LLVMMCJITCompilerOptions> i
 
     // -----------------------------------
 
-    /** Unsafe version of {@link #OptLevel}. */
+    /** Unsafe version of {@link #OptLevel() OptLevel}. */
     public static int nOptLevel(long struct) { return memGetInt(struct + LLVMMCJITCompilerOptions.OPTLEVEL); }
-    /** Unsafe version of {@link #CodeModel}. */
+    /** Unsafe version of {@link #CodeModel() CodeModel}. */
     public static int nCodeModel(long struct) { return memGetInt(struct + LLVMMCJITCompilerOptions.CODEMODEL); }
-    /** Unsafe version of {@link #NoFramePointerElim}. */
+    /** Unsafe version of {@link #NoFramePointerElim() NoFramePointerElim}. */
     public static int nNoFramePointerElim(long struct) { return memGetInt(struct + LLVMMCJITCompilerOptions.NOFRAMEPOINTERELIM); }
-    /** Unsafe version of {@link #EnableFastISel}. */
+    /** Unsafe version of {@link #EnableFastISel() EnableFastISel}. */
     public static int nEnableFastISel(long struct) { return memGetInt(struct + LLVMMCJITCompilerOptions.ENABLEFASTISEL); }
-    /** Unsafe version of {@link #MCJMM}. */
+    /** Unsafe version of {@link #MCJMM() MCJMM}. */
     public static long nMCJMM(long struct) { return memGetAddress(struct + LLVMMCJITCompilerOptions.MCJMM); }
 
     /** Unsafe version of {@link #OptLevel(int) OptLevel}. */
@@ -326,20 +320,15 @@ public class LLVMMCJITCompilerOptions extends Struct<LLVMMCJITCompilerOptions> i
         }
 
         /** @return the value of the {@code OptLevel} field. */
-        @NativeType("unsigned int")
-        public int OptLevel() { return LLVMMCJITCompilerOptions.nOptLevel(address()); }
+        public @NativeType("unsigned int") int OptLevel() { return LLVMMCJITCompilerOptions.nOptLevel(address()); }
         /** @return the value of the {@code CodeModel} field. */
-        @NativeType("LLVMCodeModel")
-        public int CodeModel() { return LLVMMCJITCompilerOptions.nCodeModel(address()); }
+        public @NativeType("LLVMCodeModel") int CodeModel() { return LLVMMCJITCompilerOptions.nCodeModel(address()); }
         /** @return the value of the {@code NoFramePointerElim} field. */
-        @NativeType("LLVMBool")
-        public boolean NoFramePointerElim() { return LLVMMCJITCompilerOptions.nNoFramePointerElim(address()) != 0; }
+        public @NativeType("LLVMBool") boolean NoFramePointerElim() { return LLVMMCJITCompilerOptions.nNoFramePointerElim(address()) != 0; }
         /** @return the value of the {@code EnableFastISel} field. */
-        @NativeType("LLVMBool")
-        public boolean EnableFastISel() { return LLVMMCJITCompilerOptions.nEnableFastISel(address()) != 0; }
+        public @NativeType("LLVMBool") boolean EnableFastISel() { return LLVMMCJITCompilerOptions.nEnableFastISel(address()) != 0; }
         /** @return the value of the {@code MCJMM} field. */
-        @NativeType("LLVMMCJITMemoryManagerRef")
-        public long MCJMM() { return LLVMMCJITCompilerOptions.nMCJMM(address()); }
+        public @NativeType("LLVMMCJITMemoryManagerRef") long MCJMM() { return LLVMMCJITCompilerOptions.nMCJMM(address()); }
 
         /** Sets the specified value to the {@code OptLevel} field. */
         public LLVMMCJITCompilerOptions.Buffer OptLevel(@NativeType("unsigned int") int value) { LLVMMCJITCompilerOptions.nOptLevel(address(), value); return this; }

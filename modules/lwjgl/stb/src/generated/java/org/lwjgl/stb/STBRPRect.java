@@ -13,7 +13,6 @@ import org.lwjgl.*;
 import org.lwjgl.system.*;
 
 import static org.lwjgl.system.MemoryUtil.*;
-import static org.lwjgl.system.MemoryStack.*;
 
 /**
  * <pre>{@code
@@ -45,7 +44,7 @@ public class STBRPRect extends Struct<STBRPRect> implements NativeResource {
         WAS_PACKED;
 
     static {
-        Layout layout = __struct(
+        var layout = __struct(
             __member(4),
             __member(4),
             __member(4),
@@ -81,7 +80,8 @@ public class STBRPRect extends Struct<STBRPRect> implements NativeResource {
      * <p>The created instance holds a strong reference to the container object.</p>
      */
     public STBRPRect(ByteBuffer container) {
-        super(memAddress(container), __checkContainer(container, SIZEOF));
+        __checkContainer(container, SIZEOF);
+        super(memAddress(container), container);
     }
 
     @Override
@@ -90,20 +90,15 @@ public class STBRPRect extends Struct<STBRPRect> implements NativeResource {
     /** @return the value of the {@code id} field. */
     public int id() { return nid(address()); }
     /** @return the value of the {@code w} field. */
-    @NativeType("stbrp_coord")
-    public int w() { return nw(address()); }
+    public @NativeType("stbrp_coord") int w() { return nw(address()); }
     /** @return the value of the {@code h} field. */
-    @NativeType("stbrp_coord")
-    public int h() { return nh(address()); }
+    public @NativeType("stbrp_coord") int h() { return nh(address()); }
     /** @return the value of the {@code x} field. */
-    @NativeType("stbrp_coord")
-    public int x() { return nx(address()); }
+    public @NativeType("stbrp_coord") int x() { return nx(address()); }
     /** @return the value of the {@code y} field. */
-    @NativeType("stbrp_coord")
-    public int y() { return ny(address()); }
+    public @NativeType("stbrp_coord") int y() { return ny(address()); }
     /** @return the value of the {@code was_packed} field. */
-    @NativeType("int")
-    public boolean was_packed() { return nwas_packed(address()) != 0; }
+    public @NativeType("int") boolean was_packed() { return nwas_packed(address()) != 0; }
 
     /** Sets the specified value to the {@code id} field. */
     public STBRPRect id(int value) { nid(address(), value); return this; }
@@ -133,7 +128,6 @@ public class STBRPRect extends Struct<STBRPRect> implements NativeResource {
         x(x);
         y(y);
         was_packed(was_packed);
-
         return this;
     }
 
@@ -163,7 +157,7 @@ public class STBRPRect extends Struct<STBRPRect> implements NativeResource {
 
     /** Returns a new {@code STBRPRect} instance allocated with {@link BufferUtils}. */
     public static STBRPRect create() {
-        ByteBuffer container = BufferUtils.createByteBuffer(SIZEOF);
+        var container = BufferUtils.createByteBuffer(SIZEOF);
         return new STBRPRect(memAddress(container), container);
     }
 
@@ -201,7 +195,7 @@ public class STBRPRect extends Struct<STBRPRect> implements NativeResource {
      * @param capacity the buffer capacity
      */
     public static STBRPRect.Buffer create(int capacity) {
-        ByteBuffer container = __create(capacity, SIZEOF);
+        var container = __create(capacity, SIZEOF);
         return new Buffer(memAddress(container), container, -1, 0, capacity, capacity);
     }
 
@@ -260,17 +254,17 @@ public class STBRPRect extends Struct<STBRPRect> implements NativeResource {
 
     // -----------------------------------
 
-    /** Unsafe version of {@link #id}. */
+    /** Unsafe version of {@link #id() id}. */
     public static int nid(long struct) { return memGetInt(struct + STBRPRect.ID); }
-    /** Unsafe version of {@link #w}. */
+    /** Unsafe version of {@link #w() w}. */
     public static int nw(long struct) { return memGetInt(struct + STBRPRect.W); }
-    /** Unsafe version of {@link #h}. */
+    /** Unsafe version of {@link #h() h}. */
     public static int nh(long struct) { return memGetInt(struct + STBRPRect.H); }
-    /** Unsafe version of {@link #x}. */
+    /** Unsafe version of {@link #x() x}. */
     public static int nx(long struct) { return memGetInt(struct + STBRPRect.X); }
-    /** Unsafe version of {@link #y}. */
+    /** Unsafe version of {@link #y() y}. */
     public static int ny(long struct) { return memGetInt(struct + STBRPRect.Y); }
-    /** Unsafe version of {@link #was_packed}. */
+    /** Unsafe version of {@link #was_packed() was_packed}. */
     public static int nwas_packed(long struct) { return memGetInt(struct + STBRPRect.WAS_PACKED); }
 
     /** Unsafe version of {@link #id(int) id}. */
@@ -332,20 +326,15 @@ public class STBRPRect extends Struct<STBRPRect> implements NativeResource {
         /** @return the value of the {@code id} field. */
         public int id() { return STBRPRect.nid(address()); }
         /** @return the value of the {@code w} field. */
-        @NativeType("stbrp_coord")
-        public int w() { return STBRPRect.nw(address()); }
+        public @NativeType("stbrp_coord") int w() { return STBRPRect.nw(address()); }
         /** @return the value of the {@code h} field. */
-        @NativeType("stbrp_coord")
-        public int h() { return STBRPRect.nh(address()); }
+        public @NativeType("stbrp_coord") int h() { return STBRPRect.nh(address()); }
         /** @return the value of the {@code x} field. */
-        @NativeType("stbrp_coord")
-        public int x() { return STBRPRect.nx(address()); }
+        public @NativeType("stbrp_coord") int x() { return STBRPRect.nx(address()); }
         /** @return the value of the {@code y} field. */
-        @NativeType("stbrp_coord")
-        public int y() { return STBRPRect.ny(address()); }
+        public @NativeType("stbrp_coord") int y() { return STBRPRect.ny(address()); }
         /** @return the value of the {@code was_packed} field. */
-        @NativeType("int")
-        public boolean was_packed() { return STBRPRect.nwas_packed(address()) != 0; }
+        public @NativeType("int") boolean was_packed() { return STBRPRect.nwas_packed(address()) != 0; }
 
         /** Sets the specified value to the {@code id} field. */
         public STBRPRect.Buffer id(int value) { STBRPRect.nid(address(), value); return this; }

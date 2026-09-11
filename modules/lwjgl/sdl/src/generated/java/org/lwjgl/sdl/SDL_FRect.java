@@ -13,7 +13,6 @@ import org.lwjgl.*;
 import org.lwjgl.system.*;
 
 import static org.lwjgl.system.MemoryUtil.*;
-import static org.lwjgl.system.MemoryStack.*;
 
 /**
  * <pre>{@code
@@ -40,7 +39,7 @@ public class SDL_FRect extends Struct<SDL_FRect> implements NativeResource {
         H;
 
     static {
-        Layout layout = __struct(
+        var layout = __struct(
             __member(4),
             __member(4),
             __member(4),
@@ -72,7 +71,8 @@ public class SDL_FRect extends Struct<SDL_FRect> implements NativeResource {
      * <p>The created instance holds a strong reference to the container object.</p>
      */
     public SDL_FRect(ByteBuffer container) {
-        super(memAddress(container), __checkContainer(container, SIZEOF));
+        __checkContainer(container, SIZEOF);
+        super(memAddress(container), container);
     }
 
     @Override
@@ -107,7 +107,6 @@ public class SDL_FRect extends Struct<SDL_FRect> implements NativeResource {
         y(y);
         w(w);
         h(h);
-
         return this;
     }
 
@@ -137,7 +136,7 @@ public class SDL_FRect extends Struct<SDL_FRect> implements NativeResource {
 
     /** Returns a new {@code SDL_FRect} instance allocated with {@link BufferUtils}. */
     public static SDL_FRect create() {
-        ByteBuffer container = BufferUtils.createByteBuffer(SIZEOF);
+        var container = BufferUtils.createByteBuffer(SIZEOF);
         return new SDL_FRect(memAddress(container), container);
     }
 
@@ -175,7 +174,7 @@ public class SDL_FRect extends Struct<SDL_FRect> implements NativeResource {
      * @param capacity the buffer capacity
      */
     public static SDL_FRect.Buffer create(int capacity) {
-        ByteBuffer container = __create(capacity, SIZEOF);
+        var container = __create(capacity, SIZEOF);
         return new Buffer(memAddress(container), container, -1, 0, capacity, capacity);
     }
 
@@ -234,13 +233,13 @@ public class SDL_FRect extends Struct<SDL_FRect> implements NativeResource {
 
     // -----------------------------------
 
-    /** Unsafe version of {@link #x}. */
+    /** Unsafe version of {@link #x() x}. */
     public static float nx(long struct) { return memGetFloat(struct + SDL_FRect.X); }
-    /** Unsafe version of {@link #y}. */
+    /** Unsafe version of {@link #y() y}. */
     public static float ny(long struct) { return memGetFloat(struct + SDL_FRect.Y); }
-    /** Unsafe version of {@link #w}. */
+    /** Unsafe version of {@link #w() w}. */
     public static float nw(long struct) { return memGetFloat(struct + SDL_FRect.W); }
-    /** Unsafe version of {@link #h}. */
+    /** Unsafe version of {@link #h() h}. */
     public static float nh(long struct) { return memGetFloat(struct + SDL_FRect.H); }
 
     /** Unsafe version of {@link #x(float) x}. */

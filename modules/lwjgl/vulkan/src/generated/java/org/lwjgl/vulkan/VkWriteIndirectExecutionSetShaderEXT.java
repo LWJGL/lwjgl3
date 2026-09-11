@@ -13,7 +13,6 @@ import org.lwjgl.*;
 import org.lwjgl.system.*;
 
 import static org.lwjgl.system.MemoryUtil.*;
-import static org.lwjgl.system.MemoryStack.*;
 
 /**
  * <pre>{@code
@@ -40,7 +39,7 @@ public class VkWriteIndirectExecutionSetShaderEXT extends Struct<VkWriteIndirect
         SHADER;
 
     static {
-        Layout layout = __struct(
+        var layout = __struct(
             __member(4),
             __member(POINTER_SIZE),
             __member(4),
@@ -72,24 +71,21 @@ public class VkWriteIndirectExecutionSetShaderEXT extends Struct<VkWriteIndirect
      * <p>The created instance holds a strong reference to the container object.</p>
      */
     public VkWriteIndirectExecutionSetShaderEXT(ByteBuffer container) {
-        super(memAddress(container), __checkContainer(container, SIZEOF));
+        __checkContainer(container, SIZEOF);
+        super(memAddress(container), container);
     }
 
     @Override
     public int sizeof() { return SIZEOF; }
 
     /** @return the value of the {@code sType} field. */
-    @NativeType("VkStructureType")
-    public int sType() { return nsType(address()); }
+    public @NativeType("VkStructureType") int sType() { return nsType(address()); }
     /** @return the value of the {@code pNext} field. */
-    @NativeType("void const *")
-    public long pNext() { return npNext(address()); }
+    public @NativeType("void const *") long pNext() { return npNext(address()); }
     /** @return the value of the {@code index} field. */
-    @NativeType("uint32_t")
-    public int index() { return nindex(address()); }
+    public @NativeType("uint32_t") int index() { return nindex(address()); }
     /** @return the value of the {@code shader} field. */
-    @NativeType("VkShaderEXT")
-    public long shader() { return nshader(address()); }
+    public @NativeType("VkShaderEXT") long shader() { return nshader(address()); }
 
     /** Sets the specified value to the {@code sType} field. */
     public VkWriteIndirectExecutionSetShaderEXT sType(@NativeType("VkStructureType") int value) { nsType(address(), value); return this; }
@@ -113,7 +109,6 @@ public class VkWriteIndirectExecutionSetShaderEXT extends Struct<VkWriteIndirect
         pNext(pNext);
         index(index);
         shader(shader);
-
         return this;
     }
 
@@ -143,7 +138,7 @@ public class VkWriteIndirectExecutionSetShaderEXT extends Struct<VkWriteIndirect
 
     /** Returns a new {@code VkWriteIndirectExecutionSetShaderEXT} instance allocated with {@link BufferUtils}. */
     public static VkWriteIndirectExecutionSetShaderEXT create() {
-        ByteBuffer container = BufferUtils.createByteBuffer(SIZEOF);
+        var container = BufferUtils.createByteBuffer(SIZEOF);
         return new VkWriteIndirectExecutionSetShaderEXT(memAddress(container), container);
     }
 
@@ -181,7 +176,7 @@ public class VkWriteIndirectExecutionSetShaderEXT extends Struct<VkWriteIndirect
      * @param capacity the buffer capacity
      */
     public static VkWriteIndirectExecutionSetShaderEXT.Buffer create(int capacity) {
-        ByteBuffer container = __create(capacity, SIZEOF);
+        var container = __create(capacity, SIZEOF);
         return new Buffer(memAddress(container), container, -1, 0, capacity, capacity);
     }
 
@@ -240,13 +235,13 @@ public class VkWriteIndirectExecutionSetShaderEXT extends Struct<VkWriteIndirect
 
     // -----------------------------------
 
-    /** Unsafe version of {@link #sType}. */
+    /** Unsafe version of {@link #sType() sType}. */
     public static int nsType(long struct) { return memGetInt(struct + VkWriteIndirectExecutionSetShaderEXT.STYPE); }
-    /** Unsafe version of {@link #pNext}. */
+    /** Unsafe version of {@link #pNext() pNext}. */
     public static long npNext(long struct) { return memGetAddress(struct + VkWriteIndirectExecutionSetShaderEXT.PNEXT); }
-    /** Unsafe version of {@link #index}. */
+    /** Unsafe version of {@link #index() index}. */
     public static int nindex(long struct) { return memGetInt(struct + VkWriteIndirectExecutionSetShaderEXT.INDEX); }
-    /** Unsafe version of {@link #shader}. */
+    /** Unsafe version of {@link #shader() shader}. */
     public static long nshader(long struct) { return memGetLong(struct + VkWriteIndirectExecutionSetShaderEXT.SHADER); }
 
     /** Unsafe version of {@link #sType(int) sType}. */
@@ -302,17 +297,13 @@ public class VkWriteIndirectExecutionSetShaderEXT extends Struct<VkWriteIndirect
         }
 
         /** @return the value of the {@code sType} field. */
-        @NativeType("VkStructureType")
-        public int sType() { return VkWriteIndirectExecutionSetShaderEXT.nsType(address()); }
+        public @NativeType("VkStructureType") int sType() { return VkWriteIndirectExecutionSetShaderEXT.nsType(address()); }
         /** @return the value of the {@code pNext} field. */
-        @NativeType("void const *")
-        public long pNext() { return VkWriteIndirectExecutionSetShaderEXT.npNext(address()); }
+        public @NativeType("void const *") long pNext() { return VkWriteIndirectExecutionSetShaderEXT.npNext(address()); }
         /** @return the value of the {@code index} field. */
-        @NativeType("uint32_t")
-        public int index() { return VkWriteIndirectExecutionSetShaderEXT.nindex(address()); }
+        public @NativeType("uint32_t") int index() { return VkWriteIndirectExecutionSetShaderEXT.nindex(address()); }
         /** @return the value of the {@code shader} field. */
-        @NativeType("VkShaderEXT")
-        public long shader() { return VkWriteIndirectExecutionSetShaderEXT.nshader(address()); }
+        public @NativeType("VkShaderEXT") long shader() { return VkWriteIndirectExecutionSetShaderEXT.nshader(address()); }
 
         /** Sets the specified value to the {@code sType} field. */
         public VkWriteIndirectExecutionSetShaderEXT.Buffer sType(@NativeType("VkStructureType") int value) { VkWriteIndirectExecutionSetShaderEXT.nsType(address(), value); return this; }

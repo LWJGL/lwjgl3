@@ -5,12 +5,25 @@
  */
 package org.lwjgl.openal;
 
-import org.lwjgl.system.*;
+import java.lang.foreign.*;
 
-import static org.lwjgl.system.Checks.*;
-import static org.lwjgl.system.JNI.*;
+import org.lwjgl.system.*;
+import org.lwjgl.system.ffm.*;
+
+import static org.lwjgl.system.ffm.FFM.*;
 
 public class SOFTDeferredUpdates {
+
+    public static final Binding $ = ffmGenerate(Binding.class, ALC.LIBRARY_CONFIG);
+
+    @FFMFunctionAddress
+    @FFMPrefix("al")
+    public interface Binding {
+        void DeferUpdatesSOFT(MemorySegment __functionAddress);
+        void DeferUpdatesDirectSOFT(MemorySegment __functionAddress, @FFMPointer long context);
+        void ProcessUpdatesSOFT(MemorySegment __functionAddress);
+        void ProcessUpdatesDirectSOFT(MemorySegment __functionAddress, @FFMPointer long context);
+    }
 
     public static final int AL_DEFERRED_UPDATES_SOFT = 0xC002;
 
@@ -21,51 +34,33 @@ public class SOFTDeferredUpdates {
     // --- [ alDeferUpdatesSOFT ] ---
 
     /** {@code ALvoid alDeferUpdatesSOFT(void)} */
-    @NativeType("ALvoid")
-    public static void alDeferUpdatesSOFT() {
-        long __functionAddress = AL.getICD().alDeferUpdatesSOFT;
-        if (CHECKS) {
-            check(__functionAddress);
-        }
-        invokeV(__functionAddress);
+    public static @NativeType("ALvoid") void alDeferUpdatesSOFT() {
+        var __functionAddress = AL.getICD().alDeferUpdatesSOFT;
+        $.DeferUpdatesSOFT(__functionAddress);
     }
 
     // --- [ alDeferUpdatesDirectSOFT ] ---
 
     /** {@code ALvoid alDeferUpdatesDirectSOFT(ALCcontext * context)} */
-    @NativeType("ALvoid")
-    public static void alDeferUpdatesDirectSOFT(@NativeType("ALCcontext *") long context) {
-        long __functionAddress = AL.getICD().alDeferUpdatesDirectSOFT;
-        if (CHECKS) {
-            check(__functionAddress);
-            check(context);
-        }
-        invokePV(context, __functionAddress);
+    public static @NativeType("ALvoid") void alDeferUpdatesDirectSOFT(@NativeType("ALCcontext *") long context) {
+        var __functionAddress = AL.getICD().alDeferUpdatesDirectSOFT;
+        $.DeferUpdatesDirectSOFT(__functionAddress, context);
     }
 
     // --- [ alProcessUpdatesSOFT ] ---
 
     /** {@code ALvoid alProcessUpdatesSOFT(void)} */
-    @NativeType("ALvoid")
-    public static void alProcessUpdatesSOFT() {
-        long __functionAddress = AL.getICD().alProcessUpdatesSOFT;
-        if (CHECKS) {
-            check(__functionAddress);
-        }
-        invokeV(__functionAddress);
+    public static @NativeType("ALvoid") void alProcessUpdatesSOFT() {
+        var __functionAddress = AL.getICD().alProcessUpdatesSOFT;
+        $.ProcessUpdatesSOFT(__functionAddress);
     }
 
     // --- [ alProcessUpdatesDirectSOFT ] ---
 
     /** {@code ALvoid alProcessUpdatesDirectSOFT(ALCcontext * context)} */
-    @NativeType("ALvoid")
-    public static void alProcessUpdatesDirectSOFT(@NativeType("ALCcontext *") long context) {
-        long __functionAddress = AL.getICD().alProcessUpdatesDirectSOFT;
-        if (CHECKS) {
-            check(__functionAddress);
-            check(context);
-        }
-        invokePV(context, __functionAddress);
+    public static @NativeType("ALvoid") void alProcessUpdatesDirectSOFT(@NativeType("ALCcontext *") long context) {
+        var __functionAddress = AL.getICD().alProcessUpdatesDirectSOFT;
+        $.ProcessUpdatesDirectSOFT(__functionAddress, context);
     }
 
 }

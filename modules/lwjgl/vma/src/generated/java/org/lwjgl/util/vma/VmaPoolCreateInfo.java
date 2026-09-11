@@ -11,11 +11,9 @@ import java.nio.*;
 
 import org.lwjgl.*;
 import org.lwjgl.system.*;
+import org.lwjgl.vulkan.*;
 
 import static org.lwjgl.system.MemoryUtil.*;
-import static org.lwjgl.system.MemoryStack.*;
-
-import org.lwjgl.vulkan.*;
 
 /**
  * <pre>{@code
@@ -50,7 +48,7 @@ public class VmaPoolCreateInfo extends Struct<VmaPoolCreateInfo> implements Nati
         PMEMORYALLOCATENEXT;
 
     static {
-        Layout layout = __struct(
+        var layout = __struct(
             __member(4),
             __member(4),
             __member(8),
@@ -90,35 +88,29 @@ public class VmaPoolCreateInfo extends Struct<VmaPoolCreateInfo> implements Nati
      * <p>The created instance holds a strong reference to the container object.</p>
      */
     public VmaPoolCreateInfo(ByteBuffer container) {
-        super(memAddress(container), __checkContainer(container, SIZEOF));
+        __checkContainer(container, SIZEOF);
+        super(memAddress(container), container);
     }
 
     @Override
     public int sizeof() { return SIZEOF; }
 
     /** @return the value of the {@code memoryTypeIndex} field. */
-    @NativeType("uint32_t")
-    public int memoryTypeIndex() { return nmemoryTypeIndex(address()); }
+    public @NativeType("uint32_t") int memoryTypeIndex() { return nmemoryTypeIndex(address()); }
     /** @return the value of the {@code flags} field. */
-    @NativeType("VmaPoolCreateFlags")
-    public int flags() { return nflags(address()); }
+    public @NativeType("VmaPoolCreateFlags") int flags() { return nflags(address()); }
     /** @return the value of the {@code blockSize} field. */
-    @NativeType("VkDeviceSize")
-    public long blockSize() { return nblockSize(address()); }
+    public @NativeType("VkDeviceSize") long blockSize() { return nblockSize(address()); }
     /** @return the value of the {@code minBlockCount} field. */
-    @NativeType("size_t")
-    public long minBlockCount() { return nminBlockCount(address()); }
+    public @NativeType("size_t") long minBlockCount() { return nminBlockCount(address()); }
     /** @return the value of the {@code maxBlockCount} field. */
-    @NativeType("size_t")
-    public long maxBlockCount() { return nmaxBlockCount(address()); }
+    public @NativeType("size_t") long maxBlockCount() { return nmaxBlockCount(address()); }
     /** @return the value of the {@code priority} field. */
     public float priority() { return npriority(address()); }
     /** @return the value of the {@code minAllocationAlignment} field. */
-    @NativeType("VkDeviceSize")
-    public long minAllocationAlignment() { return nminAllocationAlignment(address()); }
+    public @NativeType("VkDeviceSize") long minAllocationAlignment() { return nminAllocationAlignment(address()); }
     /** @return the value of the {@code pMemoryAllocateNext} field. */
-    @NativeType("void *")
-    public long pMemoryAllocateNext() { return npMemoryAllocateNext(address()); }
+    public @NativeType("void *") long pMemoryAllocateNext() { return npMemoryAllocateNext(address()); }
 
     /** Sets the specified value to the {@code memoryTypeIndex} field. */
     public VmaPoolCreateInfo memoryTypeIndex(@NativeType("uint32_t") int value) { nmemoryTypeIndex(address(), value); return this; }
@@ -200,7 +192,6 @@ public class VmaPoolCreateInfo extends Struct<VmaPoolCreateInfo> implements Nati
         priority(priority);
         minAllocationAlignment(minAllocationAlignment);
         pMemoryAllocateNext(pMemoryAllocateNext);
-
         return this;
     }
 
@@ -230,7 +221,7 @@ public class VmaPoolCreateInfo extends Struct<VmaPoolCreateInfo> implements Nati
 
     /** Returns a new {@code VmaPoolCreateInfo} instance allocated with {@link BufferUtils}. */
     public static VmaPoolCreateInfo create() {
-        ByteBuffer container = BufferUtils.createByteBuffer(SIZEOF);
+        var container = BufferUtils.createByteBuffer(SIZEOF);
         return new VmaPoolCreateInfo(memAddress(container), container);
     }
 
@@ -268,7 +259,7 @@ public class VmaPoolCreateInfo extends Struct<VmaPoolCreateInfo> implements Nati
      * @param capacity the buffer capacity
      */
     public static VmaPoolCreateInfo.Buffer create(int capacity) {
-        ByteBuffer container = __create(capacity, SIZEOF);
+        var container = __create(capacity, SIZEOF);
         return new Buffer(memAddress(container), container, -1, 0, capacity, capacity);
     }
 
@@ -327,21 +318,21 @@ public class VmaPoolCreateInfo extends Struct<VmaPoolCreateInfo> implements Nati
 
     // -----------------------------------
 
-    /** Unsafe version of {@link #memoryTypeIndex}. */
+    /** Unsafe version of {@link #memoryTypeIndex() memoryTypeIndex}. */
     public static int nmemoryTypeIndex(long struct) { return memGetInt(struct + VmaPoolCreateInfo.MEMORYTYPEINDEX); }
-    /** Unsafe version of {@link #flags}. */
+    /** Unsafe version of {@link #flags() flags}. */
     public static int nflags(long struct) { return memGetInt(struct + VmaPoolCreateInfo.FLAGS); }
-    /** Unsafe version of {@link #blockSize}. */
+    /** Unsafe version of {@link #blockSize() blockSize}. */
     public static long nblockSize(long struct) { return memGetLong(struct + VmaPoolCreateInfo.BLOCKSIZE); }
-    /** Unsafe version of {@link #minBlockCount}. */
+    /** Unsafe version of {@link #minBlockCount() minBlockCount}. */
     public static long nminBlockCount(long struct) { return memGetAddress(struct + VmaPoolCreateInfo.MINBLOCKCOUNT); }
-    /** Unsafe version of {@link #maxBlockCount}. */
+    /** Unsafe version of {@link #maxBlockCount() maxBlockCount}. */
     public static long nmaxBlockCount(long struct) { return memGetAddress(struct + VmaPoolCreateInfo.MAXBLOCKCOUNT); }
-    /** Unsafe version of {@link #priority}. */
+    /** Unsafe version of {@link #priority() priority}. */
     public static float npriority(long struct) { return memGetFloat(struct + VmaPoolCreateInfo.PRIORITY); }
-    /** Unsafe version of {@link #minAllocationAlignment}. */
+    /** Unsafe version of {@link #minAllocationAlignment() minAllocationAlignment}. */
     public static long nminAllocationAlignment(long struct) { return memGetLong(struct + VmaPoolCreateInfo.MINALLOCATIONALIGNMENT); }
-    /** Unsafe version of {@link #pMemoryAllocateNext}. */
+    /** Unsafe version of {@link #pMemoryAllocateNext() pMemoryAllocateNext}. */
     public static long npMemoryAllocateNext(long struct) { return memGetAddress(struct + VmaPoolCreateInfo.PMEMORYALLOCATENEXT); }
 
     /** Unsafe version of {@link #memoryTypeIndex(int) memoryTypeIndex}. */
@@ -405,28 +396,21 @@ public class VmaPoolCreateInfo extends Struct<VmaPoolCreateInfo> implements Nati
         }
 
         /** @return the value of the {@code memoryTypeIndex} field. */
-        @NativeType("uint32_t")
-        public int memoryTypeIndex() { return VmaPoolCreateInfo.nmemoryTypeIndex(address()); }
+        public @NativeType("uint32_t") int memoryTypeIndex() { return VmaPoolCreateInfo.nmemoryTypeIndex(address()); }
         /** @return the value of the {@code flags} field. */
-        @NativeType("VmaPoolCreateFlags")
-        public int flags() { return VmaPoolCreateInfo.nflags(address()); }
+        public @NativeType("VmaPoolCreateFlags") int flags() { return VmaPoolCreateInfo.nflags(address()); }
         /** @return the value of the {@code blockSize} field. */
-        @NativeType("VkDeviceSize")
-        public long blockSize() { return VmaPoolCreateInfo.nblockSize(address()); }
+        public @NativeType("VkDeviceSize") long blockSize() { return VmaPoolCreateInfo.nblockSize(address()); }
         /** @return the value of the {@code minBlockCount} field. */
-        @NativeType("size_t")
-        public long minBlockCount() { return VmaPoolCreateInfo.nminBlockCount(address()); }
+        public @NativeType("size_t") long minBlockCount() { return VmaPoolCreateInfo.nminBlockCount(address()); }
         /** @return the value of the {@code maxBlockCount} field. */
-        @NativeType("size_t")
-        public long maxBlockCount() { return VmaPoolCreateInfo.nmaxBlockCount(address()); }
+        public @NativeType("size_t") long maxBlockCount() { return VmaPoolCreateInfo.nmaxBlockCount(address()); }
         /** @return the value of the {@code priority} field. */
         public float priority() { return VmaPoolCreateInfo.npriority(address()); }
         /** @return the value of the {@code minAllocationAlignment} field. */
-        @NativeType("VkDeviceSize")
-        public long minAllocationAlignment() { return VmaPoolCreateInfo.nminAllocationAlignment(address()); }
+        public @NativeType("VkDeviceSize") long minAllocationAlignment() { return VmaPoolCreateInfo.nminAllocationAlignment(address()); }
         /** @return the value of the {@code pMemoryAllocateNext} field. */
-        @NativeType("void *")
-        public long pMemoryAllocateNext() { return VmaPoolCreateInfo.npMemoryAllocateNext(address()); }
+        public @NativeType("void *") long pMemoryAllocateNext() { return VmaPoolCreateInfo.npMemoryAllocateNext(address()); }
 
         /** Sets the specified value to the {@code memoryTypeIndex} field. */
         public VmaPoolCreateInfo.Buffer memoryTypeIndex(@NativeType("uint32_t") int value) { VmaPoolCreateInfo.nmemoryTypeIndex(address(), value); return this; }

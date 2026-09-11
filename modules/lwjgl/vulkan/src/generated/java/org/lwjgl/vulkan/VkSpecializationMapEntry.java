@@ -13,7 +13,6 @@ import org.lwjgl.*;
 import org.lwjgl.system.*;
 
 import static org.lwjgl.system.MemoryUtil.*;
-import static org.lwjgl.system.MemoryStack.*;
 
 /**
  * <pre>{@code
@@ -38,7 +37,7 @@ public class VkSpecializationMapEntry extends Struct<VkSpecializationMapEntry> i
         SIZE;
 
     static {
-        Layout layout = __struct(
+        var layout = __struct(
             __member(4),
             __member(4),
             __member(POINTER_SIZE)
@@ -68,21 +67,19 @@ public class VkSpecializationMapEntry extends Struct<VkSpecializationMapEntry> i
      * <p>The created instance holds a strong reference to the container object.</p>
      */
     public VkSpecializationMapEntry(ByteBuffer container) {
-        super(memAddress(container), __checkContainer(container, SIZEOF));
+        __checkContainer(container, SIZEOF);
+        super(memAddress(container), container);
     }
 
     @Override
     public int sizeof() { return SIZEOF; }
 
     /** @return the value of the {@code constantID} field. */
-    @NativeType("uint32_t")
-    public int constantID() { return nconstantID(address()); }
+    public @NativeType("uint32_t") int constantID() { return nconstantID(address()); }
     /** @return the value of the {@code offset} field. */
-    @NativeType("uint32_t")
-    public int offset() { return noffset(address()); }
+    public @NativeType("uint32_t") int offset() { return noffset(address()); }
     /** @return the value of the {@code size} field. */
-    @NativeType("size_t")
-    public long size() { return nsize(address()); }
+    public @NativeType("size_t") long size() { return nsize(address()); }
 
     /** Sets the specified value to the {@code constantID} field. */
     public VkSpecializationMapEntry constantID(@NativeType("uint32_t") int value) { nconstantID(address(), value); return this; }
@@ -100,7 +97,6 @@ public class VkSpecializationMapEntry extends Struct<VkSpecializationMapEntry> i
         constantID(constantID);
         offset(offset);
         size(size);
-
         return this;
     }
 
@@ -130,7 +126,7 @@ public class VkSpecializationMapEntry extends Struct<VkSpecializationMapEntry> i
 
     /** Returns a new {@code VkSpecializationMapEntry} instance allocated with {@link BufferUtils}. */
     public static VkSpecializationMapEntry create() {
-        ByteBuffer container = BufferUtils.createByteBuffer(SIZEOF);
+        var container = BufferUtils.createByteBuffer(SIZEOF);
         return new VkSpecializationMapEntry(memAddress(container), container);
     }
 
@@ -168,7 +164,7 @@ public class VkSpecializationMapEntry extends Struct<VkSpecializationMapEntry> i
      * @param capacity the buffer capacity
      */
     public static VkSpecializationMapEntry.Buffer create(int capacity) {
-        ByteBuffer container = __create(capacity, SIZEOF);
+        var container = __create(capacity, SIZEOF);
         return new Buffer(memAddress(container), container, -1, 0, capacity, capacity);
     }
 
@@ -227,11 +223,11 @@ public class VkSpecializationMapEntry extends Struct<VkSpecializationMapEntry> i
 
     // -----------------------------------
 
-    /** Unsafe version of {@link #constantID}. */
+    /** Unsafe version of {@link #constantID() constantID}. */
     public static int nconstantID(long struct) { return memGetInt(struct + VkSpecializationMapEntry.CONSTANTID); }
-    /** Unsafe version of {@link #offset}. */
+    /** Unsafe version of {@link #offset() offset}. */
     public static int noffset(long struct) { return memGetInt(struct + VkSpecializationMapEntry.OFFSET); }
-    /** Unsafe version of {@link #size}. */
+    /** Unsafe version of {@link #size() size}. */
     public static long nsize(long struct) { return memGetAddress(struct + VkSpecializationMapEntry.SIZE); }
 
     /** Unsafe version of {@link #constantID(int) constantID}. */
@@ -285,14 +281,11 @@ public class VkSpecializationMapEntry extends Struct<VkSpecializationMapEntry> i
         }
 
         /** @return the value of the {@code constantID} field. */
-        @NativeType("uint32_t")
-        public int constantID() { return VkSpecializationMapEntry.nconstantID(address()); }
+        public @NativeType("uint32_t") int constantID() { return VkSpecializationMapEntry.nconstantID(address()); }
         /** @return the value of the {@code offset} field. */
-        @NativeType("uint32_t")
-        public int offset() { return VkSpecializationMapEntry.noffset(address()); }
+        public @NativeType("uint32_t") int offset() { return VkSpecializationMapEntry.noffset(address()); }
         /** @return the value of the {@code size} field. */
-        @NativeType("size_t")
-        public long size() { return VkSpecializationMapEntry.nsize(address()); }
+        public @NativeType("size_t") long size() { return VkSpecializationMapEntry.nsize(address()); }
 
         /** Sets the specified value to the {@code constantID} field. */
         public VkSpecializationMapEntry.Buffer constantID(@NativeType("uint32_t") int value) { VkSpecializationMapEntry.nconstantID(address(), value); return this; }

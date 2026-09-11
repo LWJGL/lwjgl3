@@ -13,7 +13,6 @@ import org.lwjgl.*;
 import org.lwjgl.system.*;
 
 import static org.lwjgl.system.MemoryUtil.*;
-import static org.lwjgl.system.MemoryStack.*;
 
 /**
  * <pre>{@code
@@ -38,7 +37,7 @@ public class XrEventDataSenseDataUpdatedBD extends Struct<XrEventDataSenseDataUp
         PROVIDER;
 
     static {
-        Layout layout = __struct(
+        var layout = __struct(
             __member(4),
             __member(POINTER_SIZE),
             __member(POINTER_SIZE)
@@ -68,21 +67,19 @@ public class XrEventDataSenseDataUpdatedBD extends Struct<XrEventDataSenseDataUp
      * <p>The created instance holds a strong reference to the container object.</p>
      */
     public XrEventDataSenseDataUpdatedBD(ByteBuffer container) {
-        super(memAddress(container), __checkContainer(container, SIZEOF));
+        __checkContainer(container, SIZEOF);
+        super(memAddress(container), container);
     }
 
     @Override
     public int sizeof() { return SIZEOF; }
 
     /** @return the value of the {@code type} field. */
-    @NativeType("XrStructureType")
-    public int type() { return ntype(address()); }
+    public @NativeType("XrStructureType") int type() { return ntype(address()); }
     /** @return the value of the {@code next} field. */
-    @NativeType("void const *")
-    public long next() { return nnext(address()); }
+    public @NativeType("void const *") long next() { return nnext(address()); }
     /** @return the value of the {@code provider} field. */
-    @NativeType("XrSenseDataProviderBD")
-    public long provider() { return nprovider(address()); }
+    public @NativeType("XrSenseDataProviderBD") long provider() { return nprovider(address()); }
 
     /** Sets the specified value to the {@code type} field. */
     public XrEventDataSenseDataUpdatedBD type(@NativeType("XrStructureType") int value) { ntype(address(), value); return this; }
@@ -98,7 +95,6 @@ public class XrEventDataSenseDataUpdatedBD extends Struct<XrEventDataSenseDataUp
     ) {
         type(type);
         next(next);
-
         return this;
     }
 
@@ -128,7 +124,7 @@ public class XrEventDataSenseDataUpdatedBD extends Struct<XrEventDataSenseDataUp
 
     /** Returns a new {@code XrEventDataSenseDataUpdatedBD} instance allocated with {@link BufferUtils}. */
     public static XrEventDataSenseDataUpdatedBD create() {
-        ByteBuffer container = BufferUtils.createByteBuffer(SIZEOF);
+        var container = BufferUtils.createByteBuffer(SIZEOF);
         return new XrEventDataSenseDataUpdatedBD(memAddress(container), container);
     }
 
@@ -171,7 +167,7 @@ public class XrEventDataSenseDataUpdatedBD extends Struct<XrEventDataSenseDataUp
      * @param capacity the buffer capacity
      */
     public static XrEventDataSenseDataUpdatedBD.Buffer create(int capacity) {
-        ByteBuffer container = __create(capacity, SIZEOF);
+        var container = __create(capacity, SIZEOF);
         return new Buffer(memAddress(container), container, -1, 0, capacity, capacity);
     }
 
@@ -235,11 +231,11 @@ public class XrEventDataSenseDataUpdatedBD extends Struct<XrEventDataSenseDataUp
 
     // -----------------------------------
 
-    /** Unsafe version of {@link #type}. */
+    /** Unsafe version of {@link #type() type}. */
     public static int ntype(long struct) { return memGetInt(struct + XrEventDataSenseDataUpdatedBD.TYPE); }
-    /** Unsafe version of {@link #next}. */
+    /** Unsafe version of {@link #next() next}. */
     public static long nnext(long struct) { return memGetAddress(struct + XrEventDataSenseDataUpdatedBD.NEXT); }
-    /** Unsafe version of {@link #provider}. */
+    /** Unsafe version of {@link #provider() provider}. */
     public static long nprovider(long struct) { return memGetAddress(struct + XrEventDataSenseDataUpdatedBD.PROVIDER); }
 
     /** Unsafe version of {@link #type(int) type}. */
@@ -291,14 +287,11 @@ public class XrEventDataSenseDataUpdatedBD extends Struct<XrEventDataSenseDataUp
         }
 
         /** @return the value of the {@code type} field. */
-        @NativeType("XrStructureType")
-        public int type() { return XrEventDataSenseDataUpdatedBD.ntype(address()); }
+        public @NativeType("XrStructureType") int type() { return XrEventDataSenseDataUpdatedBD.ntype(address()); }
         /** @return the value of the {@code next} field. */
-        @NativeType("void const *")
-        public long next() { return XrEventDataSenseDataUpdatedBD.nnext(address()); }
+        public @NativeType("void const *") long next() { return XrEventDataSenseDataUpdatedBD.nnext(address()); }
         /** @return the value of the {@code provider} field. */
-        @NativeType("XrSenseDataProviderBD")
-        public long provider() { return XrEventDataSenseDataUpdatedBD.nprovider(address()); }
+        public @NativeType("XrSenseDataProviderBD") long provider() { return XrEventDataSenseDataUpdatedBD.nprovider(address()); }
 
         /** Sets the specified value to the {@code type} field. */
         public XrEventDataSenseDataUpdatedBD.Buffer type(@NativeType("XrStructureType") int value) { XrEventDataSenseDataUpdatedBD.ntype(address(), value); return this; }

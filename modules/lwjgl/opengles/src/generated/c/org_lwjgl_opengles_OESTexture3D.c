@@ -6,23 +6,23 @@
 #include "common_tools.h"
 #include "opengles.h"
 
-typedef void (APIENTRY *glTexImage3DOESPROC) (jint, jint, jint, jint, jint, jint, jint, jint, jint, uintptr_t);
-typedef void (APIENTRY *glTexSubImage3DOESPROC) (jint, jint, jint, jint, jint, jint, jint, jint, jint, jint, uintptr_t);
-typedef void (APIENTRY *glCopyTexSubImage3DOESPROC) (jint, jint, jint, jint, jint, jint, jint, jint, jint);
-typedef void (APIENTRY *glCompressedTexImage3DOESPROC) (jint, jint, jint, jint, jint, jint, jint, jint, uintptr_t);
-typedef void (APIENTRY *glCompressedTexSubImage3DOESPROC) (jint, jint, jint, jint, jint, jint, jint, jint, jint, jint, uintptr_t);
-typedef void (APIENTRY *glFramebufferTexture3DOESPROC) (jint, jint, jint, jint, jint, jint);
+typedef void (*glTexImage3DOESPROC) (jint, jint, jint, jint, jint, jint, jint, jint, jint, uintptr_t);
+typedef void (*glTexSubImage3DOESPROC) (jint, jint, jint, jint, jint, jint, jint, jint, jint, jint, uintptr_t);
+typedef void (*glCopyTexSubImage3DOESPROC) (jint, jint, jint, jint, jint, jint, jint, jint, jint);
+typedef void (*glCompressedTexImage3DOESPROC) (jint, jint, jint, jint, jint, jint, jint, jint, uintptr_t);
+typedef void (*glCompressedTexSubImage3DOESPROC) (jint, jint, jint, jint, jint, jint, jint, jint, jint, jint, uintptr_t);
+typedef void (*glFramebufferTexture3DOESPROC) (jint, jint, jint, jint, jint, jint);
 
 EXTERN_C_ENTER
 
-JNIEXPORT void JNICALL Java_org_lwjgl_opengles_OESTexture3D_nglTexImage3DOES__IIIIIIIIIJ(JNIEnv *__env, jclass clazz, jint target, jint level, jint internalformat, jint width, jint height, jint depth, jint border, jint format, jint type, jlong pixelsAddress) {
+JNIEXPORT void JNICALL Java_org_lwjgl_opengles_OESTexture3D_nglTexImage3DOES(JNIEnv *__env, jclass clazz, jint target, jint level, jint internalformat, jint width, jint height, jint depth, jint border, jint format, jint type, jlong pixelsAddress) {
     glTexImage3DOESPROC glTexImage3DOES = (glTexImage3DOESPROC)tlsGetFunction(817);
     uintptr_t pixels = (uintptr_t)pixelsAddress;
     UNUSED_PARAM(clazz)
     glTexImage3DOES(target, level, internalformat, width, height, depth, border, format, type, pixels);
 }
 
-JNIEXPORT void JNICALL Java_org_lwjgl_opengles_OESTexture3D_nglTexSubImage3DOES__IIIIIIIIIIJ(JNIEnv *__env, jclass clazz, jint target, jint level, jint xoffset, jint yoffset, jint zoffset, jint width, jint height, jint depth, jint format, jint type, jlong pixelsAddress) {
+JNIEXPORT void JNICALL Java_org_lwjgl_opengles_OESTexture3D_nglTexSubImage3DOES(JNIEnv *__env, jclass clazz, jint target, jint level, jint xoffset, jint yoffset, jint zoffset, jint width, jint height, jint depth, jint format, jint type, jlong pixelsAddress) {
     glTexSubImage3DOESPROC glTexSubImage3DOES = (glTexSubImage3DOESPROC)tlsGetFunction(818);
     uintptr_t pixels = (uintptr_t)pixelsAddress;
     UNUSED_PARAM(clazz)

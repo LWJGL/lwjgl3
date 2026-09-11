@@ -14,7 +14,6 @@ import org.lwjgl.system.*;
 
 import static org.lwjgl.system.Checks.*;
 import static org.lwjgl.system.MemoryUtil.*;
-import static org.lwjgl.system.MemoryStack.*;
 
 /**
  * <pre>{@code
@@ -37,7 +36,7 @@ public class FMOD_STUDIO_TIMELINE_MARKER_PROPERTIES extends Struct<FMOD_STUDIO_T
         POSITION;
 
     static {
-        Layout layout = __struct(
+        var layout = __struct(
             __member(POINTER_SIZE),
             __member(4)
         );
@@ -65,18 +64,17 @@ public class FMOD_STUDIO_TIMELINE_MARKER_PROPERTIES extends Struct<FMOD_STUDIO_T
      * <p>The created instance holds a strong reference to the container object.</p>
      */
     public FMOD_STUDIO_TIMELINE_MARKER_PROPERTIES(ByteBuffer container) {
-        super(memAddress(container), __checkContainer(container, SIZEOF));
+        __checkContainer(container, SIZEOF);
+        super(memAddress(container), container);
     }
 
     @Override
     public int sizeof() { return SIZEOF; }
 
     /** @return a {@link ByteBuffer} view of the null-terminated string pointed to by the {@code name} field. */
-    @NativeType("char const *")
-    public ByteBuffer name() { return nname(address()); }
+    public @NativeType("char const *") ByteBuffer name() { return nname(address()); }
     /** @return the null-terminated string pointed to by the {@code name} field. */
-    @NativeType("char const *")
-    public String nameString() { return nnameString(address()); }
+    public @NativeType("char const *") String nameString() { return nnameString(address()); }
     /** @return the value of the {@code position} field. */
     public int position$() { return nposition$(address()); }
 
@@ -92,7 +90,6 @@ public class FMOD_STUDIO_TIMELINE_MARKER_PROPERTIES extends Struct<FMOD_STUDIO_T
     ) {
         name(name);
         position$(position$);
-
         return this;
     }
 
@@ -122,7 +119,7 @@ public class FMOD_STUDIO_TIMELINE_MARKER_PROPERTIES extends Struct<FMOD_STUDIO_T
 
     /** Returns a new {@code FMOD_STUDIO_TIMELINE_MARKER_PROPERTIES} instance allocated with {@link BufferUtils}. */
     public static FMOD_STUDIO_TIMELINE_MARKER_PROPERTIES create() {
-        ByteBuffer container = BufferUtils.createByteBuffer(SIZEOF);
+        var container = BufferUtils.createByteBuffer(SIZEOF);
         return new FMOD_STUDIO_TIMELINE_MARKER_PROPERTIES(memAddress(container), container);
     }
 
@@ -160,7 +157,7 @@ public class FMOD_STUDIO_TIMELINE_MARKER_PROPERTIES extends Struct<FMOD_STUDIO_T
      * @param capacity the buffer capacity
      */
     public static FMOD_STUDIO_TIMELINE_MARKER_PROPERTIES.Buffer create(int capacity) {
-        ByteBuffer container = __create(capacity, SIZEOF);
+        var container = __create(capacity, SIZEOF);
         return new Buffer(memAddress(container), container, -1, 0, capacity, capacity);
     }
 
@@ -219,16 +216,18 @@ public class FMOD_STUDIO_TIMELINE_MARKER_PROPERTIES extends Struct<FMOD_STUDIO_T
 
     // -----------------------------------
 
-    /** Unsafe version of {@link #name}. */
+    /** Unsafe version of {@link #name() name}. */
     public static ByteBuffer nname(long struct) { return memByteBufferNT1(memGetAddress(struct + FMOD_STUDIO_TIMELINE_MARKER_PROPERTIES.NAME)); }
-    /** Unsafe version of {@link #nameString}. */
+    /** Unsafe version of {@link #nameString() nameString}. */
     public static String nnameString(long struct) { return memUTF8(memGetAddress(struct + FMOD_STUDIO_TIMELINE_MARKER_PROPERTIES.NAME)); }
-    /** Unsafe version of {@link #position$}. */
+    /** Unsafe version of {@link #position$() position$}. */
     public static int nposition$(long struct) { return memGetInt(struct + FMOD_STUDIO_TIMELINE_MARKER_PROPERTIES.POSITION); }
 
     /** Unsafe version of {@link #name(ByteBuffer) name}. */
     public static void nname(long struct, ByteBuffer value) {
-        if (CHECKS) { checkNT1(value); }
+        if (CHECKS) {
+            checkNT1(value);
+        }
         memPutAddress(struct + FMOD_STUDIO_TIMELINE_MARKER_PROPERTIES.NAME, memAddress(value));
     }
     /** Unsafe version of {@link #position$(int) position$}. */
@@ -287,11 +286,9 @@ public class FMOD_STUDIO_TIMELINE_MARKER_PROPERTIES extends Struct<FMOD_STUDIO_T
         }
 
         /** @return a {@link ByteBuffer} view of the null-terminated string pointed to by the {@code name} field. */
-        @NativeType("char const *")
-        public ByteBuffer name() { return FMOD_STUDIO_TIMELINE_MARKER_PROPERTIES.nname(address()); }
+        public @NativeType("char const *") ByteBuffer name() { return FMOD_STUDIO_TIMELINE_MARKER_PROPERTIES.nname(address()); }
         /** @return the null-terminated string pointed to by the {@code name} field. */
-        @NativeType("char const *")
-        public String nameString() { return FMOD_STUDIO_TIMELINE_MARKER_PROPERTIES.nnameString(address()); }
+        public @NativeType("char const *") String nameString() { return FMOD_STUDIO_TIMELINE_MARKER_PROPERTIES.nnameString(address()); }
         /** @return the value of the {@code position} field. */
         public int position$() { return FMOD_STUDIO_TIMELINE_MARKER_PROPERTIES.nposition$(address()); }
 

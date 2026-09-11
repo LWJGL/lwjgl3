@@ -13,7 +13,6 @@ import org.lwjgl.*;
 import org.lwjgl.system.*;
 
 import static org.lwjgl.system.MemoryUtil.*;
-import static org.lwjgl.system.MemoryStack.*;
 
 /**
  * <pre><code>
@@ -55,7 +54,7 @@ public class STBTTPackContext extends Struct<STBTTPackContext> implements Native
         NODES;
 
     static {
-        Layout layout = __struct(
+        var layout = __struct(
             __member(POINTER_SIZE),
             __member(POINTER_SIZE),
             __member(4),
@@ -101,18 +100,17 @@ public class STBTTPackContext extends Struct<STBTTPackContext> implements Native
      * <p>The created instance holds a strong reference to the container object.</p>
      */
     public STBTTPackContext(ByteBuffer container) {
-        super(memAddress(container), __checkContainer(container, SIZEOF));
+        __checkContainer(container, SIZEOF);
+        super(memAddress(container), container);
     }
 
     @Override
     public int sizeof() { return SIZEOF; }
 
     /** @return the value of the {@code user_allocator_context} field. */
-    @NativeType("void *")
-    public long user_allocator_context() { return nuser_allocator_context(address()); }
+    public @NativeType("void *") long user_allocator_context() { return nuser_allocator_context(address()); }
     /** @return a {@link STBRPContext} view of the struct pointed to by the {@code pack_info} field. */
-    @NativeType("stbrp_context *")
-    public STBRPContext pack_info() { return npack_info(address()); }
+    public @NativeType("stbrp_context *") STBRPContext pack_info() { return npack_info(address()); }
     /** @return the value of the {@code width} field. */
     public int width() { return nwidth(address()); }
     /** @return the value of the {@code height} field. */
@@ -122,20 +120,15 @@ public class STBTTPackContext extends Struct<STBTTPackContext> implements Native
     /** @return the value of the {@code padding} field. */
     public int padding() { return npadding(address()); }
     /** @return the value of the {@code skip_missing} field. */
-    @NativeType("int")
-    public boolean skip_missing() { return nskip_missing(address()) != 0; }
+    public @NativeType("int") boolean skip_missing() { return nskip_missing(address()) != 0; }
     /** @return the value of the {@code h_oversample} field. */
-    @NativeType("unsigned int")
-    public int h_oversample() { return nh_oversample(address()); }
+    public @NativeType("unsigned int") int h_oversample() { return nh_oversample(address()); }
     /** @return the value of the {@code v_oversample} field. */
-    @NativeType("unsigned int")
-    public int v_oversample() { return nv_oversample(address()); }
+    public @NativeType("unsigned int") int v_oversample() { return nv_oversample(address()); }
     /** @return a {@link ByteBuffer} view of the data pointed to by the {@code pixels} field. */
-    @NativeType("unsigned char *")
-    public ByteBuffer pixels(int capacity) { return npixels(address(), capacity); }
+    public @NativeType("unsigned char *") ByteBuffer pixels(int capacity) { return npixels(address(), capacity); }
     /** @return a {@link STBRPNode.Buffer} view of the struct array pointed to by the {@code nodes} field. */
-    @NativeType("stbrp_node *")
-    public STBRPNode.Buffer nodes(int capacity) { return nnodes(address(), capacity); }
+    public @NativeType("stbrp_node *") STBRPNode.Buffer nodes(int capacity) { return nnodes(address(), capacity); }
 
     // -----------------------------------
 
@@ -151,7 +144,7 @@ public class STBTTPackContext extends Struct<STBTTPackContext> implements Native
 
     /** Returns a new {@code STBTTPackContext} instance allocated with {@link BufferUtils}. */
     public static STBTTPackContext create() {
-        ByteBuffer container = BufferUtils.createByteBuffer(SIZEOF);
+        var container = BufferUtils.createByteBuffer(SIZEOF);
         return new STBTTPackContext(memAddress(container), container);
     }
 
@@ -189,7 +182,7 @@ public class STBTTPackContext extends Struct<STBTTPackContext> implements Native
      * @param capacity the buffer capacity
      */
     public static STBTTPackContext.Buffer create(int capacity) {
-        ByteBuffer container = __create(capacity, SIZEOF);
+        var container = __create(capacity, SIZEOF);
         return new Buffer(memAddress(container), container, -1, 0, capacity, capacity);
     }
 
@@ -248,27 +241,27 @@ public class STBTTPackContext extends Struct<STBTTPackContext> implements Native
 
     // -----------------------------------
 
-    /** Unsafe version of {@link #user_allocator_context}. */
+    /** Unsafe version of {@link #user_allocator_context() user_allocator_context}. */
     public static long nuser_allocator_context(long struct) { return memGetAddress(struct + STBTTPackContext.USER_ALLOCATOR_CONTEXT); }
-    /** Unsafe version of {@link #pack_info}. */
+    /** Unsafe version of {@link #pack_info() pack_info}. */
     public static STBRPContext npack_info(long struct) { return STBRPContext.create(memGetAddress(struct + STBTTPackContext.PACK_INFO)); }
-    /** Unsafe version of {@link #width}. */
+    /** Unsafe version of {@link #width() width}. */
     public static int nwidth(long struct) { return memGetInt(struct + STBTTPackContext.WIDTH); }
-    /** Unsafe version of {@link #height}. */
+    /** Unsafe version of {@link #height() height}. */
     public static int nheight(long struct) { return memGetInt(struct + STBTTPackContext.HEIGHT); }
-    /** Unsafe version of {@link #stride_in_bytes}. */
+    /** Unsafe version of {@link #stride_in_bytes() stride_in_bytes}. */
     public static int nstride_in_bytes(long struct) { return memGetInt(struct + STBTTPackContext.STRIDE_IN_BYTES); }
-    /** Unsafe version of {@link #padding}. */
+    /** Unsafe version of {@link #padding() padding}. */
     public static int npadding(long struct) { return memGetInt(struct + STBTTPackContext.PADDING); }
-    /** Unsafe version of {@link #skip_missing}. */
+    /** Unsafe version of {@link #skip_missing() skip_missing}. */
     public static int nskip_missing(long struct) { return memGetInt(struct + STBTTPackContext.SKIP_MISSING); }
-    /** Unsafe version of {@link #h_oversample}. */
+    /** Unsafe version of {@link #h_oversample() h_oversample}. */
     public static int nh_oversample(long struct) { return memGetInt(struct + STBTTPackContext.H_OVERSAMPLE); }
-    /** Unsafe version of {@link #v_oversample}. */
+    /** Unsafe version of {@link #v_oversample() v_oversample}. */
     public static int nv_oversample(long struct) { return memGetInt(struct + STBTTPackContext.V_OVERSAMPLE); }
     /** Unsafe version of {@link #pixels(int) pixels}. */
     public static ByteBuffer npixels(long struct, int capacity) { return memByteBuffer(memGetAddress(struct + STBTTPackContext.PIXELS), capacity); }
-    /** Unsafe version of {@link #nodes}. */
+    /** Unsafe version of {@link #nodes(int) nodes}. */
     public static STBRPNode.Buffer nnodes(long struct, int capacity) { return STBRPNode.create(memGetAddress(struct + STBTTPackContext.NODES), capacity); }
 
     // -----------------------------------
@@ -315,11 +308,9 @@ public class STBTTPackContext extends Struct<STBTTPackContext> implements Native
         }
 
         /** @return the value of the {@code user_allocator_context} field. */
-        @NativeType("void *")
-        public long user_allocator_context() { return STBTTPackContext.nuser_allocator_context(address()); }
+        public @NativeType("void *") long user_allocator_context() { return STBTTPackContext.nuser_allocator_context(address()); }
         /** @return a {@link STBRPContext} view of the struct pointed to by the {@code pack_info} field. */
-        @NativeType("stbrp_context *")
-        public STBRPContext pack_info() { return STBTTPackContext.npack_info(address()); }
+        public @NativeType("stbrp_context *") STBRPContext pack_info() { return STBTTPackContext.npack_info(address()); }
         /** @return the value of the {@code width} field. */
         public int width() { return STBTTPackContext.nwidth(address()); }
         /** @return the value of the {@code height} field. */
@@ -329,20 +320,15 @@ public class STBTTPackContext extends Struct<STBTTPackContext> implements Native
         /** @return the value of the {@code padding} field. */
         public int padding() { return STBTTPackContext.npadding(address()); }
         /** @return the value of the {@code skip_missing} field. */
-        @NativeType("int")
-        public boolean skip_missing() { return STBTTPackContext.nskip_missing(address()) != 0; }
+        public @NativeType("int") boolean skip_missing() { return STBTTPackContext.nskip_missing(address()) != 0; }
         /** @return the value of the {@code h_oversample} field. */
-        @NativeType("unsigned int")
-        public int h_oversample() { return STBTTPackContext.nh_oversample(address()); }
+        public @NativeType("unsigned int") int h_oversample() { return STBTTPackContext.nh_oversample(address()); }
         /** @return the value of the {@code v_oversample} field. */
-        @NativeType("unsigned int")
-        public int v_oversample() { return STBTTPackContext.nv_oversample(address()); }
+        public @NativeType("unsigned int") int v_oversample() { return STBTTPackContext.nv_oversample(address()); }
         /** @return a {@link ByteBuffer} view of the data pointed to by the {@code pixels} field. */
-        @NativeType("unsigned char *")
-        public ByteBuffer pixels(int capacity) { return STBTTPackContext.npixels(address(), capacity); }
+        public @NativeType("unsigned char *") ByteBuffer pixels(int capacity) { return STBTTPackContext.npixels(address(), capacity); }
         /** @return a {@link STBRPNode.Buffer} view of the struct array pointed to by the {@code nodes} field. */
-        @NativeType("stbrp_node *")
-        public STBRPNode.Buffer nodes(int capacity) { return STBTTPackContext.nnodes(address(), capacity); }
+        public @NativeType("stbrp_node *") STBRPNode.Buffer nodes(int capacity) { return STBTTPackContext.nnodes(address(), capacity); }
 
     }
 

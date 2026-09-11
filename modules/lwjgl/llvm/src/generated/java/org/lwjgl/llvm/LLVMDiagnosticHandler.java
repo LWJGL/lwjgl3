@@ -8,41 +8,31 @@ package org.lwjgl.llvm;
 import org.jspecify.annotations.*;
 
 import org.lwjgl.system.*;
+import org.lwjgl.system.ffm.*;
 
 import static org.lwjgl.system.MemoryUtil.*;
+import static org.lwjgl.system.ffm.FFM.*;
 
 /** Callback function: {@link #invoke (* anonymous)} */
-public abstract class LLVMDiagnosticHandler extends Callback implements LLVMDiagnosticHandlerI {
+@FunctionalInterface
+@NativeType("void (*) (LLVMDiagnosticInfoRef, void *)")
+public interface LLVMDiagnosticHandler extends Callback {
 
-    /**
-     * Creates a {@code LLVMDiagnosticHandler} instance from the specified function pointer.
-     *
-     * @return the new {@code LLVMDiagnosticHandler}
-     */
-    public static LLVMDiagnosticHandler create(long functionPointer) { return create(Callback.get(functionPointer), functionPointer); }
+    UpcallBinder<LLVMDiagnosticHandler> $ = ffmUpcall(LLVMDiagnosticHandler.class, LLVMCore.LazyInit.BINDER_CONFIG);
+
+    @Override
+    default UpcallBinder<LLVMDiagnosticHandler> binder() { return $; }
+
+    /** Creates a {@code LLVMDiagnosticHandler} instance from the specified function pointer. */
+    static LLVMDiagnosticHandler create(long functionPointer) { return $.container(Upcalls.get(functionPointer), functionPointer); }
 
     /** Like {@link #create(long) create}, but returns {@code null} if {@code functionPointer} is {@code NULL}. */
-    public static @Nullable LLVMDiagnosticHandler createSafe(long functionPointer) { return functionPointer == NULL ? null : create(functionPointer); }
+    static @Nullable LLVMDiagnosticHandler createSafe(long functionPointer) { return functionPointer == NULL ? null : create(functionPointer); }
 
-    /** Creates a {@code LLVMDiagnosticHandler} instance that delegates to the specified {@code LLVMDiagnosticHandlerI} instance. */
-    public static LLVMDiagnosticHandler create(LLVMDiagnosticHandlerI instance) { return create(instance, instance.address()); }
+    /** Creates a {@code LLVMDiagnosticHandler} instance that delegates to the specified callback. */
+    static LLVMDiagnosticHandler create(LLVMDiagnosticHandler instance) { return $.container(instance, instance.address()); }
 
-    private static LLVMDiagnosticHandler create(LLVMDiagnosticHandlerI instance, long functionPointer) {
-        return instance instanceof LLVMDiagnosticHandler
-            ? (LLVMDiagnosticHandler)instance
-            : new LLVMDiagnosticHandler(functionPointer) {
-                @Override public void invoke(long DiagnosticInfo, long DiagnosticContext) {
-                    instance.invoke(DiagnosticInfo, DiagnosticContext);
-                }
-            };
-    }
-
-    protected LLVMDiagnosticHandler() {
-        super(DESCRIPTOR);
-    }
-
-    LLVMDiagnosticHandler(long functionPointer) {
-        super(functionPointer);
-    }
+    /** {@code void (*) (LLVMDiagnosticInfoRef DiagnosticInfo, void * DiagnosticContext)} */
+    void invoke(@FFMPointer @NativeType("LLVMDiagnosticInfoRef") long DiagnosticInfo, @FFMPointer @NativeType("void *") long DiagnosticContext);
 
 }

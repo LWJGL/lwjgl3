@@ -7,18 +7,32 @@ package org.lwjgl.opencl;
 
 import org.jspecify.annotations.*;
 
+import java.lang.foreign.*;
 import java.nio.*;
 
 import org.lwjgl.*;
-
 import org.lwjgl.system.*;
+import org.lwjgl.system.ffm.*;
 
 import static org.lwjgl.system.Checks.*;
-import static org.lwjgl.system.JNI.*;
 import static org.lwjgl.system.MemoryUtil.*;
 import static org.lwjgl.system.Pointer.*;
+import static org.lwjgl.system.ffm.FFM.*;
 
 public class KHRSemaphore {
+
+    public static final Binding $ = ffmGenerate(Binding.class, CL.LIBRARY_CONFIG);
+
+    @FFMFunctionAddress
+    @FFMPrefix("cl")
+    public interface Binding {
+        @FFMPointer long CreateSemaphoreWithPropertiesKHR(MemorySegment __functionAddress, @FFMPointer long context, @FFMPointer long sema_props, @FFMNullable @FFMPointer long errcode_ret);
+        int EnqueueWaitSemaphoresKHR(MemorySegment __functionAddress, @FFMPointer long command_queue, @FFMUnsigned int num_sema_objects, @FFMPointer long sema_objects, @FFMNullable @FFMPointer long sema_payload_list, @FFMUnsigned int num_events_in_wait_list, @FFMNullable @FFMPointer long event_wait_list, @FFMNullable @FFMPointer long event);
+        int EnqueueSignalSemaphoresKHR(MemorySegment __functionAddress, @FFMPointer long command_queue, @FFMUnsigned int num_sema_objects, @FFMPointer long sema_objects, @FFMNullable @FFMPointer long sema_payload_list, @FFMUnsigned int num_events_in_wait_list, @FFMNullable @FFMPointer long event_wait_list, @FFMNullable @FFMPointer long event);
+        int GetSemaphoreInfoKHR(MemorySegment __functionAddress, @FFMPointer long sema_object, @FFMUnsigned int param_name, long param_value_size, @FFMNullable @FFMPointer long param_value, @FFMNullable @FFMPointer long param_value_size_ret);
+        int ReleaseSemaphoreKHR(MemorySegment __functionAddress, @FFMPointer long sema_object);
+        int RetainSemaphoreKHR(MemorySegment __functionAddress, @FFMPointer long sema_object);
+    }
 
     public static final int CL_PLATFORM_SEMAPHORE_TYPES_KHR = 0x2036;
 
@@ -52,17 +66,12 @@ public class KHRSemaphore {
 
     /** {@code cl_semaphore_khr clCreateSemaphoreWithPropertiesKHR(cl_context context, cl_semaphore_properties_khr const * sema_props, cl_int * errcode_ret)} */
     public static long nclCreateSemaphoreWithPropertiesKHR(long context, long sema_props, long errcode_ret) {
-        long __functionAddress = CL.getICD().clCreateSemaphoreWithPropertiesKHR;
-        if (CHECKS) {
-            check(__functionAddress);
-            check(context);
-        }
-        return callPPPP(context, sema_props, errcode_ret, __functionAddress);
+        var __functionAddress = CL.getICD().clCreateSemaphoreWithPropertiesKHR;
+        return $.CreateSemaphoreWithPropertiesKHR(__functionAddress, context, sema_props, errcode_ret);
     }
 
     /** {@code cl_semaphore_khr clCreateSemaphoreWithPropertiesKHR(cl_context context, cl_semaphore_properties_khr const * sema_props, cl_int * errcode_ret)} */
-    @NativeType("cl_semaphore_khr")
-    public static long clCreateSemaphoreWithPropertiesKHR(@NativeType("cl_context") long context, @NativeType("cl_semaphore_properties_khr const *") LongBuffer sema_props, @NativeType("cl_int *") @Nullable IntBuffer errcode_ret) {
+    public static @NativeType("cl_semaphore_khr") long clCreateSemaphoreWithPropertiesKHR(@NativeType("cl_context") long context, @NativeType("cl_semaphore_properties_khr const *") LongBuffer sema_props, @Nullable @NativeType("cl_int *") IntBuffer errcode_ret) {
         if (CHECKS) {
             checkNT(sema_props);
             checkSafe(errcode_ret, 1);
@@ -74,17 +83,12 @@ public class KHRSemaphore {
 
     /** {@code cl_int clEnqueueWaitSemaphoresKHR(cl_command_queue command_queue, cl_uint num_sema_objects, cl_semaphore_khr const * sema_objects, cl_semaphore_payload_khr const * sema_payload_list, cl_uint num_events_in_wait_list, cl_event const * event_wait_list, cl_event * event)} */
     public static int nclEnqueueWaitSemaphoresKHR(long command_queue, int num_sema_objects, long sema_objects, long sema_payload_list, int num_events_in_wait_list, long event_wait_list, long event) {
-        long __functionAddress = CL.getICD().clEnqueueWaitSemaphoresKHR;
-        if (CHECKS) {
-            check(__functionAddress);
-            check(command_queue);
-        }
-        return callPPPPPI(command_queue, num_sema_objects, sema_objects, sema_payload_list, num_events_in_wait_list, event_wait_list, event, __functionAddress);
+        var __functionAddress = CL.getICD().clEnqueueWaitSemaphoresKHR;
+        return $.EnqueueWaitSemaphoresKHR(__functionAddress, command_queue, num_sema_objects, sema_objects, sema_payload_list, num_events_in_wait_list, event_wait_list, event);
     }
 
     /** {@code cl_int clEnqueueWaitSemaphoresKHR(cl_command_queue command_queue, cl_uint num_sema_objects, cl_semaphore_khr const * sema_objects, cl_semaphore_payload_khr const * sema_payload_list, cl_uint num_events_in_wait_list, cl_event const * event_wait_list, cl_event * event)} */
-    @NativeType("cl_int")
-    public static int clEnqueueWaitSemaphoresKHR(@NativeType("cl_command_queue") long command_queue, @NativeType("cl_semaphore_khr const *") PointerBuffer sema_objects, @NativeType("cl_semaphore_payload_khr const *") @Nullable LongBuffer sema_payload_list, @NativeType("cl_event const *") @Nullable PointerBuffer event_wait_list, @NativeType("cl_event *") @Nullable PointerBuffer event) {
+    public static @NativeType("cl_int") int clEnqueueWaitSemaphoresKHR(@NativeType("cl_command_queue") long command_queue, @NativeType("cl_semaphore_khr const *") PointerBuffer sema_objects, @Nullable @NativeType("cl_semaphore_payload_khr const *") LongBuffer sema_payload_list, @Nullable @NativeType("cl_event const *") PointerBuffer event_wait_list, @Nullable @NativeType("cl_event *") PointerBuffer event) {
         if (CHECKS) {
             checkSafe(sema_payload_list, sema_objects.remaining());
             checkSafe(event, 1);
@@ -96,17 +100,12 @@ public class KHRSemaphore {
 
     /** {@code cl_int clEnqueueSignalSemaphoresKHR(cl_command_queue command_queue, cl_uint num_sema_objects, cl_semaphore_khr const * sema_objects, cl_semaphore_payload_khr const * sema_payload_list, cl_uint num_events_in_wait_list, cl_event const * event_wait_list, cl_event * event)} */
     public static int nclEnqueueSignalSemaphoresKHR(long command_queue, int num_sema_objects, long sema_objects, long sema_payload_list, int num_events_in_wait_list, long event_wait_list, long event) {
-        long __functionAddress = CL.getICD().clEnqueueSignalSemaphoresKHR;
-        if (CHECKS) {
-            check(__functionAddress);
-            check(command_queue);
-        }
-        return callPPPPPI(command_queue, num_sema_objects, sema_objects, sema_payload_list, num_events_in_wait_list, event_wait_list, event, __functionAddress);
+        var __functionAddress = CL.getICD().clEnqueueSignalSemaphoresKHR;
+        return $.EnqueueSignalSemaphoresKHR(__functionAddress, command_queue, num_sema_objects, sema_objects, sema_payload_list, num_events_in_wait_list, event_wait_list, event);
     }
 
     /** {@code cl_int clEnqueueSignalSemaphoresKHR(cl_command_queue command_queue, cl_uint num_sema_objects, cl_semaphore_khr const * sema_objects, cl_semaphore_payload_khr const * sema_payload_list, cl_uint num_events_in_wait_list, cl_event const * event_wait_list, cl_event * event)} */
-    @NativeType("cl_int")
-    public static int clEnqueueSignalSemaphoresKHR(@NativeType("cl_command_queue") long command_queue, @NativeType("cl_semaphore_khr const *") PointerBuffer sema_objects, @NativeType("cl_semaphore_payload_khr const *") @Nullable LongBuffer sema_payload_list, @NativeType("cl_event const *") @Nullable PointerBuffer event_wait_list, @NativeType("cl_event *") @Nullable PointerBuffer event) {
+    public static @NativeType("cl_int") int clEnqueueSignalSemaphoresKHR(@NativeType("cl_command_queue") long command_queue, @NativeType("cl_semaphore_khr const *") PointerBuffer sema_objects, @Nullable @NativeType("cl_semaphore_payload_khr const *") LongBuffer sema_payload_list, @Nullable @NativeType("cl_event const *") PointerBuffer event_wait_list, @Nullable @NativeType("cl_event *") PointerBuffer event) {
         if (CHECKS) {
             checkSafe(sema_payload_list, sema_objects.remaining());
             checkSafe(event, 1);
@@ -118,17 +117,12 @@ public class KHRSemaphore {
 
     /** {@code cl_int clGetSemaphoreInfoKHR(cl_semaphore_khr sema_object, cl_semaphore_info_khr param_name, size_t param_value_size, void * param_value, size_t * param_value_size_ret)} */
     public static int nclGetSemaphoreInfoKHR(long sema_object, int param_name, long param_value_size, long param_value, long param_value_size_ret) {
-        long __functionAddress = CL.getICD().clGetSemaphoreInfoKHR;
-        if (CHECKS) {
-            check(__functionAddress);
-            check(sema_object);
-        }
-        return callPPPPI(sema_object, param_name, param_value_size, param_value, param_value_size_ret, __functionAddress);
+        var __functionAddress = CL.getICD().clGetSemaphoreInfoKHR;
+        return $.GetSemaphoreInfoKHR(__functionAddress, sema_object, param_name, param_value_size, param_value, param_value_size_ret);
     }
 
     /** {@code cl_int clGetSemaphoreInfoKHR(cl_semaphore_khr sema_object, cl_semaphore_info_khr param_name, size_t param_value_size, void * param_value, size_t * param_value_size_ret)} */
-    @NativeType("cl_int")
-    public static int clGetSemaphoreInfoKHR(@NativeType("cl_semaphore_khr") long sema_object, @NativeType("cl_semaphore_info_khr") int param_name, @NativeType("void *") @Nullable ByteBuffer param_value, @NativeType("size_t *") @Nullable PointerBuffer param_value_size_ret) {
+    public static @NativeType("cl_int") int clGetSemaphoreInfoKHR(@NativeType("cl_semaphore_khr") long sema_object, @NativeType("cl_semaphore_info_khr") int param_name, @Nullable @NativeType("void *") ByteBuffer param_value, @Nullable @NativeType("size_t *") PointerBuffer param_value_size_ret) {
         if (CHECKS) {
             checkSafe(param_value_size_ret, 1);
         }
@@ -136,8 +130,7 @@ public class KHRSemaphore {
     }
 
     /** {@code cl_int clGetSemaphoreInfoKHR(cl_semaphore_khr sema_object, cl_semaphore_info_khr param_name, size_t param_value_size, void * param_value, size_t * param_value_size_ret)} */
-    @NativeType("cl_int")
-    public static int clGetSemaphoreInfoKHR(@NativeType("cl_semaphore_khr") long sema_object, @NativeType("cl_semaphore_info_khr") int param_name, @NativeType("void *") @Nullable IntBuffer param_value, @NativeType("size_t *") @Nullable PointerBuffer param_value_size_ret) {
+    public static @NativeType("cl_int") int clGetSemaphoreInfoKHR(@NativeType("cl_semaphore_khr") long sema_object, @NativeType("cl_semaphore_info_khr") int param_name, @Nullable @NativeType("void *") IntBuffer param_value, @Nullable @NativeType("size_t *") PointerBuffer param_value_size_ret) {
         if (CHECKS) {
             checkSafe(param_value_size_ret, 1);
         }
@@ -145,8 +138,7 @@ public class KHRSemaphore {
     }
 
     /** {@code cl_int clGetSemaphoreInfoKHR(cl_semaphore_khr sema_object, cl_semaphore_info_khr param_name, size_t param_value_size, void * param_value, size_t * param_value_size_ret)} */
-    @NativeType("cl_int")
-    public static int clGetSemaphoreInfoKHR(@NativeType("cl_semaphore_khr") long sema_object, @NativeType("cl_semaphore_info_khr") int param_name, @NativeType("void *") @Nullable PointerBuffer param_value, @NativeType("size_t *") @Nullable PointerBuffer param_value_size_ret) {
+    public static @NativeType("cl_int") int clGetSemaphoreInfoKHR(@NativeType("cl_semaphore_khr") long sema_object, @NativeType("cl_semaphore_info_khr") int param_name, @Nullable @NativeType("void *") PointerBuffer param_value, @Nullable @NativeType("size_t *") PointerBuffer param_value_size_ret) {
         if (CHECKS) {
             checkSafe(param_value_size_ret, 1);
         }
@@ -156,78 +148,17 @@ public class KHRSemaphore {
     // --- [ clReleaseSemaphoreKHR ] ---
 
     /** {@code cl_int clReleaseSemaphoreKHR(cl_semaphore_khr sema_object)} */
-    @NativeType("cl_int")
-    public static int clReleaseSemaphoreKHR(@NativeType("cl_semaphore_khr") long sema_object) {
-        long __functionAddress = CL.getICD().clReleaseSemaphoreKHR;
-        if (CHECKS) {
-            check(__functionAddress);
-            check(sema_object);
-        }
-        return callPI(sema_object, __functionAddress);
+    public static @NativeType("cl_int") int clReleaseSemaphoreKHR(@NativeType("cl_semaphore_khr") long sema_object) {
+        var __functionAddress = CL.getICD().clReleaseSemaphoreKHR;
+        return $.ReleaseSemaphoreKHR(__functionAddress, sema_object);
     }
 
     // --- [ clRetainSemaphoreKHR ] ---
 
     /** {@code cl_int clRetainSemaphoreKHR(cl_semaphore_khr sema_object)} */
-    @NativeType("cl_int")
-    public static int clRetainSemaphoreKHR(@NativeType("cl_semaphore_khr") long sema_object) {
-        long __functionAddress = CL.getICD().clRetainSemaphoreKHR;
-        if (CHECKS) {
-            check(__functionAddress);
-            check(sema_object);
-        }
-        return callPI(sema_object, __functionAddress);
-    }
-
-    /** {@code cl_semaphore_khr clCreateSemaphoreWithPropertiesKHR(cl_context context, cl_semaphore_properties_khr const * sema_props, cl_int * errcode_ret)} */
-    @NativeType("cl_semaphore_khr")
-    public static long clCreateSemaphoreWithPropertiesKHR(@NativeType("cl_context") long context, @NativeType("cl_semaphore_properties_khr const *") long[] sema_props, @NativeType("cl_int *") int @Nullable [] errcode_ret) {
-        long __functionAddress = CL.getICD().clCreateSemaphoreWithPropertiesKHR;
-        if (CHECKS) {
-            check(__functionAddress);
-            check(context);
-            checkNT(sema_props);
-            checkSafe(errcode_ret, 1);
-        }
-        return callPPPP(context, sema_props, errcode_ret, __functionAddress);
-    }
-
-    /** {@code cl_int clEnqueueWaitSemaphoresKHR(cl_command_queue command_queue, cl_uint num_sema_objects, cl_semaphore_khr const * sema_objects, cl_semaphore_payload_khr const * sema_payload_list, cl_uint num_events_in_wait_list, cl_event const * event_wait_list, cl_event * event)} */
-    @NativeType("cl_int")
-    public static int clEnqueueWaitSemaphoresKHR(@NativeType("cl_command_queue") long command_queue, @NativeType("cl_semaphore_khr const *") PointerBuffer sema_objects, @NativeType("cl_semaphore_payload_khr const *") long @Nullable [] sema_payload_list, @NativeType("cl_event const *") @Nullable PointerBuffer event_wait_list, @NativeType("cl_event *") @Nullable PointerBuffer event) {
-        long __functionAddress = CL.getICD().clEnqueueWaitSemaphoresKHR;
-        if (CHECKS) {
-            check(__functionAddress);
-            check(command_queue);
-            checkSafe(sema_payload_list, sema_objects.remaining());
-            checkSafe(event, 1);
-        }
-        return callPPPPPI(command_queue, sema_objects.remaining(), memAddress(sema_objects), sema_payload_list, remainingSafe(event_wait_list), memAddressSafe(event_wait_list), memAddressSafe(event), __functionAddress);
-    }
-
-    /** {@code cl_int clEnqueueSignalSemaphoresKHR(cl_command_queue command_queue, cl_uint num_sema_objects, cl_semaphore_khr const * sema_objects, cl_semaphore_payload_khr const * sema_payload_list, cl_uint num_events_in_wait_list, cl_event const * event_wait_list, cl_event * event)} */
-    @NativeType("cl_int")
-    public static int clEnqueueSignalSemaphoresKHR(@NativeType("cl_command_queue") long command_queue, @NativeType("cl_semaphore_khr const *") PointerBuffer sema_objects, @NativeType("cl_semaphore_payload_khr const *") long @Nullable [] sema_payload_list, @NativeType("cl_event const *") @Nullable PointerBuffer event_wait_list, @NativeType("cl_event *") @Nullable PointerBuffer event) {
-        long __functionAddress = CL.getICD().clEnqueueSignalSemaphoresKHR;
-        if (CHECKS) {
-            check(__functionAddress);
-            check(command_queue);
-            checkSafe(sema_payload_list, sema_objects.remaining());
-            checkSafe(event, 1);
-        }
-        return callPPPPPI(command_queue, sema_objects.remaining(), memAddress(sema_objects), sema_payload_list, remainingSafe(event_wait_list), memAddressSafe(event_wait_list), memAddressSafe(event), __functionAddress);
-    }
-
-    /** {@code cl_int clGetSemaphoreInfoKHR(cl_semaphore_khr sema_object, cl_semaphore_info_khr param_name, size_t param_value_size, void * param_value, size_t * param_value_size_ret)} */
-    @NativeType("cl_int")
-    public static int clGetSemaphoreInfoKHR(@NativeType("cl_semaphore_khr") long sema_object, @NativeType("cl_semaphore_info_khr") int param_name, @NativeType("void *") int @Nullable [] param_value, @NativeType("size_t *") @Nullable PointerBuffer param_value_size_ret) {
-        long __functionAddress = CL.getICD().clGetSemaphoreInfoKHR;
-        if (CHECKS) {
-            check(__functionAddress);
-            check(sema_object);
-            checkSafe(param_value_size_ret, 1);
-        }
-        return callPPPPI(sema_object, param_name, Integer.toUnsignedLong(lengthSafe(param_value)) << 2, param_value, memAddressSafe(param_value_size_ret), __functionAddress);
+    public static @NativeType("cl_int") int clRetainSemaphoreKHR(@NativeType("cl_semaphore_khr") long sema_object) {
+        var __functionAddress = CL.getICD().clRetainSemaphoreKHR;
+        return $.RetainSemaphoreKHR(__functionAddress, sema_object);
     }
 
 }

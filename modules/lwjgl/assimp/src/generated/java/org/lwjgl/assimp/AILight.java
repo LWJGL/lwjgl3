@@ -17,7 +17,7 @@ import static org.lwjgl.system.MemoryUtil.*;
  * <pre><code>
  * struct aiLight {
  *     {@link AIString struct aiString} mName;
- *     aiLightSourceType mType;
+ *     enum aiLightSourceType mType;
  *     {@link AIVector3D struct aiVector3D} mPosition;
  *     {@link AIVector3D struct aiVector3D} mDirection;
  *     {@link AIVector3D struct aiVector3D} mUp;
@@ -64,7 +64,7 @@ public class AILight extends Struct<AILight> {
         AIColor3D.createSafe(NULL);
         AIVector2D.createSafe(NULL);
 
-        Layout layout = __struct(
+        var layout = __struct(
             __member(AIString.SIZEOF, AIString.ALIGNOF),
             __member(4),
             __member(AIVector3D.SIZEOF, AIVector3D.ALIGNOF),
@@ -116,27 +116,23 @@ public class AILight extends Struct<AILight> {
      * <p>The created instance holds a strong reference to the container object.</p>
      */
     public AILight(ByteBuffer container) {
-        super(memAddress(container), __checkContainer(container, SIZEOF));
+        __checkContainer(container, SIZEOF);
+        super(memAddress(container), container);
     }
 
     @Override
     public int sizeof() { return SIZEOF; }
 
     /** @return a {@link AIString} view of the {@code mName} field. */
-    @NativeType("struct aiString")
-    public AIString mName() { return nmName(address()); }
+    public @NativeType("struct aiString") AIString mName() { return nmName(address()); }
     /** @return the value of the {@code mType} field. */
-    @NativeType("aiLightSourceType")
-    public int mType() { return nmType(address()); }
+    public @NativeType("enum aiLightSourceType") int mType() { return nmType(address()); }
     /** @return a {@link AIVector3D} view of the {@code mPosition} field. */
-    @NativeType("struct aiVector3D")
-    public AIVector3D mPosition() { return nmPosition(address()); }
+    public @NativeType("struct aiVector3D") AIVector3D mPosition() { return nmPosition(address()); }
     /** @return a {@link AIVector3D} view of the {@code mDirection} field. */
-    @NativeType("struct aiVector3D")
-    public AIVector3D mDirection() { return nmDirection(address()); }
+    public @NativeType("struct aiVector3D") AIVector3D mDirection() { return nmDirection(address()); }
     /** @return a {@link AIVector3D} view of the {@code mUp} field. */
-    @NativeType("struct aiVector3D")
-    public AIVector3D mUp() { return nmUp(address()); }
+    public @NativeType("struct aiVector3D") AIVector3D mUp() { return nmUp(address()); }
     /** @return the value of the {@code mAttenuationConstant} field. */
     public float mAttenuationConstant() { return nmAttenuationConstant(address()); }
     /** @return the value of the {@code mAttenuationLinear} field. */
@@ -144,21 +140,17 @@ public class AILight extends Struct<AILight> {
     /** @return the value of the {@code mAttenuationQuadratic} field. */
     public float mAttenuationQuadratic() { return nmAttenuationQuadratic(address()); }
     /** @return a {@link AIColor3D} view of the {@code mColorDiffuse} field. */
-    @NativeType("struct aiColor3D")
-    public AIColor3D mColorDiffuse() { return nmColorDiffuse(address()); }
+    public @NativeType("struct aiColor3D") AIColor3D mColorDiffuse() { return nmColorDiffuse(address()); }
     /** @return a {@link AIColor3D} view of the {@code mColorSpecular} field. */
-    @NativeType("struct aiColor3D")
-    public AIColor3D mColorSpecular() { return nmColorSpecular(address()); }
+    public @NativeType("struct aiColor3D") AIColor3D mColorSpecular() { return nmColorSpecular(address()); }
     /** @return a {@link AIColor3D} view of the {@code mColorAmbient} field. */
-    @NativeType("struct aiColor3D")
-    public AIColor3D mColorAmbient() { return nmColorAmbient(address()); }
+    public @NativeType("struct aiColor3D") AIColor3D mColorAmbient() { return nmColorAmbient(address()); }
     /** @return the value of the {@code mAngleInnerCone} field. */
     public float mAngleInnerCone() { return nmAngleInnerCone(address()); }
     /** @return the value of the {@code mAngleOuterCone} field. */
     public float mAngleOuterCone() { return nmAngleOuterCone(address()); }
     /** @return a {@link AIVector2D} view of the {@code mSize} field. */
-    @NativeType("struct aiVector2D")
-    public AIVector2D mSize() { return nmSize(address()); }
+    public @NativeType("struct aiVector2D") AIVector2D mSize() { return nmSize(address()); }
 
     // -----------------------------------
 
@@ -189,33 +181,33 @@ public class AILight extends Struct<AILight> {
 
     // -----------------------------------
 
-    /** Unsafe version of {@link #mName}. */
+    /** Unsafe version of {@link #mName() mName}. */
     public static AIString nmName(long struct) { return AIString.create(struct + AILight.MNAME); }
-    /** Unsafe version of {@link #mType}. */
+    /** Unsafe version of {@link #mType() mType}. */
     public static int nmType(long struct) { return memGetInt(struct + AILight.MTYPE); }
-    /** Unsafe version of {@link #mPosition}. */
+    /** Unsafe version of {@link #mPosition() mPosition}. */
     public static AIVector3D nmPosition(long struct) { return AIVector3D.create(struct + AILight.MPOSITION); }
-    /** Unsafe version of {@link #mDirection}. */
+    /** Unsafe version of {@link #mDirection() mDirection}. */
     public static AIVector3D nmDirection(long struct) { return AIVector3D.create(struct + AILight.MDIRECTION); }
-    /** Unsafe version of {@link #mUp}. */
+    /** Unsafe version of {@link #mUp() mUp}. */
     public static AIVector3D nmUp(long struct) { return AIVector3D.create(struct + AILight.MUP); }
-    /** Unsafe version of {@link #mAttenuationConstant}. */
+    /** Unsafe version of {@link #mAttenuationConstant() mAttenuationConstant}. */
     public static float nmAttenuationConstant(long struct) { return memGetFloat(struct + AILight.MATTENUATIONCONSTANT); }
-    /** Unsafe version of {@link #mAttenuationLinear}. */
+    /** Unsafe version of {@link #mAttenuationLinear() mAttenuationLinear}. */
     public static float nmAttenuationLinear(long struct) { return memGetFloat(struct + AILight.MATTENUATIONLINEAR); }
-    /** Unsafe version of {@link #mAttenuationQuadratic}. */
+    /** Unsafe version of {@link #mAttenuationQuadratic() mAttenuationQuadratic}. */
     public static float nmAttenuationQuadratic(long struct) { return memGetFloat(struct + AILight.MATTENUATIONQUADRATIC); }
-    /** Unsafe version of {@link #mColorDiffuse}. */
+    /** Unsafe version of {@link #mColorDiffuse() mColorDiffuse}. */
     public static AIColor3D nmColorDiffuse(long struct) { return AIColor3D.create(struct + AILight.MCOLORDIFFUSE); }
-    /** Unsafe version of {@link #mColorSpecular}. */
+    /** Unsafe version of {@link #mColorSpecular() mColorSpecular}. */
     public static AIColor3D nmColorSpecular(long struct) { return AIColor3D.create(struct + AILight.MCOLORSPECULAR); }
-    /** Unsafe version of {@link #mColorAmbient}. */
+    /** Unsafe version of {@link #mColorAmbient() mColorAmbient}. */
     public static AIColor3D nmColorAmbient(long struct) { return AIColor3D.create(struct + AILight.MCOLORAMBIENT); }
-    /** Unsafe version of {@link #mAngleInnerCone}. */
+    /** Unsafe version of {@link #mAngleInnerCone() mAngleInnerCone}. */
     public static float nmAngleInnerCone(long struct) { return memGetFloat(struct + AILight.MANGLEINNERCONE); }
-    /** Unsafe version of {@link #mAngleOuterCone}. */
+    /** Unsafe version of {@link #mAngleOuterCone() mAngleOuterCone}. */
     public static float nmAngleOuterCone(long struct) { return memGetFloat(struct + AILight.MANGLEOUTERCONE); }
-    /** Unsafe version of {@link #mSize}. */
+    /** Unsafe version of {@link #mSize() mSize}. */
     public static AIVector2D nmSize(long struct) { return AIVector2D.create(struct + AILight.MSIZE); }
 
     // -----------------------------------
@@ -262,20 +254,15 @@ public class AILight extends Struct<AILight> {
         }
 
         /** @return a {@link AIString} view of the {@code mName} field. */
-        @NativeType("struct aiString")
-        public AIString mName() { return AILight.nmName(address()); }
+        public @NativeType("struct aiString") AIString mName() { return AILight.nmName(address()); }
         /** @return the value of the {@code mType} field. */
-        @NativeType("aiLightSourceType")
-        public int mType() { return AILight.nmType(address()); }
+        public @NativeType("enum aiLightSourceType") int mType() { return AILight.nmType(address()); }
         /** @return a {@link AIVector3D} view of the {@code mPosition} field. */
-        @NativeType("struct aiVector3D")
-        public AIVector3D mPosition() { return AILight.nmPosition(address()); }
+        public @NativeType("struct aiVector3D") AIVector3D mPosition() { return AILight.nmPosition(address()); }
         /** @return a {@link AIVector3D} view of the {@code mDirection} field. */
-        @NativeType("struct aiVector3D")
-        public AIVector3D mDirection() { return AILight.nmDirection(address()); }
+        public @NativeType("struct aiVector3D") AIVector3D mDirection() { return AILight.nmDirection(address()); }
         /** @return a {@link AIVector3D} view of the {@code mUp} field. */
-        @NativeType("struct aiVector3D")
-        public AIVector3D mUp() { return AILight.nmUp(address()); }
+        public @NativeType("struct aiVector3D") AIVector3D mUp() { return AILight.nmUp(address()); }
         /** @return the value of the {@code mAttenuationConstant} field. */
         public float mAttenuationConstant() { return AILight.nmAttenuationConstant(address()); }
         /** @return the value of the {@code mAttenuationLinear} field. */
@@ -283,21 +270,17 @@ public class AILight extends Struct<AILight> {
         /** @return the value of the {@code mAttenuationQuadratic} field. */
         public float mAttenuationQuadratic() { return AILight.nmAttenuationQuadratic(address()); }
         /** @return a {@link AIColor3D} view of the {@code mColorDiffuse} field. */
-        @NativeType("struct aiColor3D")
-        public AIColor3D mColorDiffuse() { return AILight.nmColorDiffuse(address()); }
+        public @NativeType("struct aiColor3D") AIColor3D mColorDiffuse() { return AILight.nmColorDiffuse(address()); }
         /** @return a {@link AIColor3D} view of the {@code mColorSpecular} field. */
-        @NativeType("struct aiColor3D")
-        public AIColor3D mColorSpecular() { return AILight.nmColorSpecular(address()); }
+        public @NativeType("struct aiColor3D") AIColor3D mColorSpecular() { return AILight.nmColorSpecular(address()); }
         /** @return a {@link AIColor3D} view of the {@code mColorAmbient} field. */
-        @NativeType("struct aiColor3D")
-        public AIColor3D mColorAmbient() { return AILight.nmColorAmbient(address()); }
+        public @NativeType("struct aiColor3D") AIColor3D mColorAmbient() { return AILight.nmColorAmbient(address()); }
         /** @return the value of the {@code mAngleInnerCone} field. */
         public float mAngleInnerCone() { return AILight.nmAngleInnerCone(address()); }
         /** @return the value of the {@code mAngleOuterCone} field. */
         public float mAngleOuterCone() { return AILight.nmAngleOuterCone(address()); }
         /** @return a {@link AIVector2D} view of the {@code mSize} field. */
-        @NativeType("struct aiVector2D")
-        public AIVector2D mSize() { return AILight.nmSize(address()); }
+        public @NativeType("struct aiVector2D") AIVector2D mSize() { return AILight.nmSize(address()); }
 
     }
 

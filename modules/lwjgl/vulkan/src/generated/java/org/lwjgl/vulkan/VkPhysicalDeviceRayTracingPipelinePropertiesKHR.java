@@ -13,7 +13,6 @@ import org.lwjgl.*;
 import org.lwjgl.system.*;
 
 import static org.lwjgl.system.MemoryUtil.*;
-import static org.lwjgl.system.MemoryStack.*;
 
 /**
  * <pre>{@code
@@ -52,7 +51,7 @@ public class VkPhysicalDeviceRayTracingPipelinePropertiesKHR extends Struct<VkPh
         MAXRAYHITATTRIBUTESIZE;
 
     static {
-        Layout layout = __struct(
+        var layout = __struct(
             __member(4),
             __member(POINTER_SIZE),
             __member(4),
@@ -96,42 +95,33 @@ public class VkPhysicalDeviceRayTracingPipelinePropertiesKHR extends Struct<VkPh
      * <p>The created instance holds a strong reference to the container object.</p>
      */
     public VkPhysicalDeviceRayTracingPipelinePropertiesKHR(ByteBuffer container) {
-        super(memAddress(container), __checkContainer(container, SIZEOF));
+        __checkContainer(container, SIZEOF);
+        super(memAddress(container), container);
     }
 
     @Override
     public int sizeof() { return SIZEOF; }
 
     /** @return the value of the {@code sType} field. */
-    @NativeType("VkStructureType")
-    public int sType() { return nsType(address()); }
+    public @NativeType("VkStructureType") int sType() { return nsType(address()); }
     /** @return the value of the {@code pNext} field. */
-    @NativeType("void *")
-    public long pNext() { return npNext(address()); }
+    public @NativeType("void *") long pNext() { return npNext(address()); }
     /** @return the value of the {@code shaderGroupHandleSize} field. */
-    @NativeType("uint32_t")
-    public int shaderGroupHandleSize() { return nshaderGroupHandleSize(address()); }
+    public @NativeType("uint32_t") int shaderGroupHandleSize() { return nshaderGroupHandleSize(address()); }
     /** @return the value of the {@code maxRayRecursionDepth} field. */
-    @NativeType("uint32_t")
-    public int maxRayRecursionDepth() { return nmaxRayRecursionDepth(address()); }
+    public @NativeType("uint32_t") int maxRayRecursionDepth() { return nmaxRayRecursionDepth(address()); }
     /** @return the value of the {@code maxShaderGroupStride} field. */
-    @NativeType("uint32_t")
-    public int maxShaderGroupStride() { return nmaxShaderGroupStride(address()); }
+    public @NativeType("uint32_t") int maxShaderGroupStride() { return nmaxShaderGroupStride(address()); }
     /** @return the value of the {@code shaderGroupBaseAlignment} field. */
-    @NativeType("uint32_t")
-    public int shaderGroupBaseAlignment() { return nshaderGroupBaseAlignment(address()); }
+    public @NativeType("uint32_t") int shaderGroupBaseAlignment() { return nshaderGroupBaseAlignment(address()); }
     /** @return the value of the {@code shaderGroupHandleCaptureReplaySize} field. */
-    @NativeType("uint32_t")
-    public int shaderGroupHandleCaptureReplaySize() { return nshaderGroupHandleCaptureReplaySize(address()); }
+    public @NativeType("uint32_t") int shaderGroupHandleCaptureReplaySize() { return nshaderGroupHandleCaptureReplaySize(address()); }
     /** @return the value of the {@code maxRayDispatchInvocationCount} field. */
-    @NativeType("uint32_t")
-    public int maxRayDispatchInvocationCount() { return nmaxRayDispatchInvocationCount(address()); }
+    public @NativeType("uint32_t") int maxRayDispatchInvocationCount() { return nmaxRayDispatchInvocationCount(address()); }
     /** @return the value of the {@code shaderGroupHandleAlignment} field. */
-    @NativeType("uint32_t")
-    public int shaderGroupHandleAlignment() { return nshaderGroupHandleAlignment(address()); }
+    public @NativeType("uint32_t") int shaderGroupHandleAlignment() { return nshaderGroupHandleAlignment(address()); }
     /** @return the value of the {@code maxRayHitAttributeSize} field. */
-    @NativeType("uint32_t")
-    public int maxRayHitAttributeSize() { return nmaxRayHitAttributeSize(address()); }
+    public @NativeType("uint32_t") int maxRayHitAttributeSize() { return nmaxRayHitAttributeSize(address()); }
 
     /** Sets the specified value to the {@code sType} field. */
     public VkPhysicalDeviceRayTracingPipelinePropertiesKHR sType(@NativeType("VkStructureType") int value) { nsType(address(), value); return this; }
@@ -147,7 +137,6 @@ public class VkPhysicalDeviceRayTracingPipelinePropertiesKHR extends Struct<VkPh
     ) {
         sType(sType);
         pNext(pNext);
-
         return this;
     }
 
@@ -177,7 +166,7 @@ public class VkPhysicalDeviceRayTracingPipelinePropertiesKHR extends Struct<VkPh
 
     /** Returns a new {@code VkPhysicalDeviceRayTracingPipelinePropertiesKHR} instance allocated with {@link BufferUtils}. */
     public static VkPhysicalDeviceRayTracingPipelinePropertiesKHR create() {
-        ByteBuffer container = BufferUtils.createByteBuffer(SIZEOF);
+        var container = BufferUtils.createByteBuffer(SIZEOF);
         return new VkPhysicalDeviceRayTracingPipelinePropertiesKHR(memAddress(container), container);
     }
 
@@ -215,7 +204,7 @@ public class VkPhysicalDeviceRayTracingPipelinePropertiesKHR extends Struct<VkPh
      * @param capacity the buffer capacity
      */
     public static VkPhysicalDeviceRayTracingPipelinePropertiesKHR.Buffer create(int capacity) {
-        ByteBuffer container = __create(capacity, SIZEOF);
+        var container = __create(capacity, SIZEOF);
         return new Buffer(memAddress(container), container, -1, 0, capacity, capacity);
     }
 
@@ -274,25 +263,25 @@ public class VkPhysicalDeviceRayTracingPipelinePropertiesKHR extends Struct<VkPh
 
     // -----------------------------------
 
-    /** Unsafe version of {@link #sType}. */
+    /** Unsafe version of {@link #sType() sType}. */
     public static int nsType(long struct) { return memGetInt(struct + VkPhysicalDeviceRayTracingPipelinePropertiesKHR.STYPE); }
-    /** Unsafe version of {@link #pNext}. */
+    /** Unsafe version of {@link #pNext() pNext}. */
     public static long npNext(long struct) { return memGetAddress(struct + VkPhysicalDeviceRayTracingPipelinePropertiesKHR.PNEXT); }
-    /** Unsafe version of {@link #shaderGroupHandleSize}. */
+    /** Unsafe version of {@link #shaderGroupHandleSize() shaderGroupHandleSize}. */
     public static int nshaderGroupHandleSize(long struct) { return memGetInt(struct + VkPhysicalDeviceRayTracingPipelinePropertiesKHR.SHADERGROUPHANDLESIZE); }
-    /** Unsafe version of {@link #maxRayRecursionDepth}. */
+    /** Unsafe version of {@link #maxRayRecursionDepth() maxRayRecursionDepth}. */
     public static int nmaxRayRecursionDepth(long struct) { return memGetInt(struct + VkPhysicalDeviceRayTracingPipelinePropertiesKHR.MAXRAYRECURSIONDEPTH); }
-    /** Unsafe version of {@link #maxShaderGroupStride}. */
+    /** Unsafe version of {@link #maxShaderGroupStride() maxShaderGroupStride}. */
     public static int nmaxShaderGroupStride(long struct) { return memGetInt(struct + VkPhysicalDeviceRayTracingPipelinePropertiesKHR.MAXSHADERGROUPSTRIDE); }
-    /** Unsafe version of {@link #shaderGroupBaseAlignment}. */
+    /** Unsafe version of {@link #shaderGroupBaseAlignment() shaderGroupBaseAlignment}. */
     public static int nshaderGroupBaseAlignment(long struct) { return memGetInt(struct + VkPhysicalDeviceRayTracingPipelinePropertiesKHR.SHADERGROUPBASEALIGNMENT); }
-    /** Unsafe version of {@link #shaderGroupHandleCaptureReplaySize}. */
+    /** Unsafe version of {@link #shaderGroupHandleCaptureReplaySize() shaderGroupHandleCaptureReplaySize}. */
     public static int nshaderGroupHandleCaptureReplaySize(long struct) { return memGetInt(struct + VkPhysicalDeviceRayTracingPipelinePropertiesKHR.SHADERGROUPHANDLECAPTUREREPLAYSIZE); }
-    /** Unsafe version of {@link #maxRayDispatchInvocationCount}. */
+    /** Unsafe version of {@link #maxRayDispatchInvocationCount() maxRayDispatchInvocationCount}. */
     public static int nmaxRayDispatchInvocationCount(long struct) { return memGetInt(struct + VkPhysicalDeviceRayTracingPipelinePropertiesKHR.MAXRAYDISPATCHINVOCATIONCOUNT); }
-    /** Unsafe version of {@link #shaderGroupHandleAlignment}. */
+    /** Unsafe version of {@link #shaderGroupHandleAlignment() shaderGroupHandleAlignment}. */
     public static int nshaderGroupHandleAlignment(long struct) { return memGetInt(struct + VkPhysicalDeviceRayTracingPipelinePropertiesKHR.SHADERGROUPHANDLEALIGNMENT); }
-    /** Unsafe version of {@link #maxRayHitAttributeSize}. */
+    /** Unsafe version of {@link #maxRayHitAttributeSize() maxRayHitAttributeSize}. */
     public static int nmaxRayHitAttributeSize(long struct) { return memGetInt(struct + VkPhysicalDeviceRayTracingPipelinePropertiesKHR.MAXRAYHITATTRIBUTESIZE); }
 
     /** Unsafe version of {@link #sType(int) sType}. */
@@ -344,35 +333,25 @@ public class VkPhysicalDeviceRayTracingPipelinePropertiesKHR extends Struct<VkPh
         }
 
         /** @return the value of the {@code sType} field. */
-        @NativeType("VkStructureType")
-        public int sType() { return VkPhysicalDeviceRayTracingPipelinePropertiesKHR.nsType(address()); }
+        public @NativeType("VkStructureType") int sType() { return VkPhysicalDeviceRayTracingPipelinePropertiesKHR.nsType(address()); }
         /** @return the value of the {@code pNext} field. */
-        @NativeType("void *")
-        public long pNext() { return VkPhysicalDeviceRayTracingPipelinePropertiesKHR.npNext(address()); }
+        public @NativeType("void *") long pNext() { return VkPhysicalDeviceRayTracingPipelinePropertiesKHR.npNext(address()); }
         /** @return the value of the {@code shaderGroupHandleSize} field. */
-        @NativeType("uint32_t")
-        public int shaderGroupHandleSize() { return VkPhysicalDeviceRayTracingPipelinePropertiesKHR.nshaderGroupHandleSize(address()); }
+        public @NativeType("uint32_t") int shaderGroupHandleSize() { return VkPhysicalDeviceRayTracingPipelinePropertiesKHR.nshaderGroupHandleSize(address()); }
         /** @return the value of the {@code maxRayRecursionDepth} field. */
-        @NativeType("uint32_t")
-        public int maxRayRecursionDepth() { return VkPhysicalDeviceRayTracingPipelinePropertiesKHR.nmaxRayRecursionDepth(address()); }
+        public @NativeType("uint32_t") int maxRayRecursionDepth() { return VkPhysicalDeviceRayTracingPipelinePropertiesKHR.nmaxRayRecursionDepth(address()); }
         /** @return the value of the {@code maxShaderGroupStride} field. */
-        @NativeType("uint32_t")
-        public int maxShaderGroupStride() { return VkPhysicalDeviceRayTracingPipelinePropertiesKHR.nmaxShaderGroupStride(address()); }
+        public @NativeType("uint32_t") int maxShaderGroupStride() { return VkPhysicalDeviceRayTracingPipelinePropertiesKHR.nmaxShaderGroupStride(address()); }
         /** @return the value of the {@code shaderGroupBaseAlignment} field. */
-        @NativeType("uint32_t")
-        public int shaderGroupBaseAlignment() { return VkPhysicalDeviceRayTracingPipelinePropertiesKHR.nshaderGroupBaseAlignment(address()); }
+        public @NativeType("uint32_t") int shaderGroupBaseAlignment() { return VkPhysicalDeviceRayTracingPipelinePropertiesKHR.nshaderGroupBaseAlignment(address()); }
         /** @return the value of the {@code shaderGroupHandleCaptureReplaySize} field. */
-        @NativeType("uint32_t")
-        public int shaderGroupHandleCaptureReplaySize() { return VkPhysicalDeviceRayTracingPipelinePropertiesKHR.nshaderGroupHandleCaptureReplaySize(address()); }
+        public @NativeType("uint32_t") int shaderGroupHandleCaptureReplaySize() { return VkPhysicalDeviceRayTracingPipelinePropertiesKHR.nshaderGroupHandleCaptureReplaySize(address()); }
         /** @return the value of the {@code maxRayDispatchInvocationCount} field. */
-        @NativeType("uint32_t")
-        public int maxRayDispatchInvocationCount() { return VkPhysicalDeviceRayTracingPipelinePropertiesKHR.nmaxRayDispatchInvocationCount(address()); }
+        public @NativeType("uint32_t") int maxRayDispatchInvocationCount() { return VkPhysicalDeviceRayTracingPipelinePropertiesKHR.nmaxRayDispatchInvocationCount(address()); }
         /** @return the value of the {@code shaderGroupHandleAlignment} field. */
-        @NativeType("uint32_t")
-        public int shaderGroupHandleAlignment() { return VkPhysicalDeviceRayTracingPipelinePropertiesKHR.nshaderGroupHandleAlignment(address()); }
+        public @NativeType("uint32_t") int shaderGroupHandleAlignment() { return VkPhysicalDeviceRayTracingPipelinePropertiesKHR.nshaderGroupHandleAlignment(address()); }
         /** @return the value of the {@code maxRayHitAttributeSize} field. */
-        @NativeType("uint32_t")
-        public int maxRayHitAttributeSize() { return VkPhysicalDeviceRayTracingPipelinePropertiesKHR.nmaxRayHitAttributeSize(address()); }
+        public @NativeType("uint32_t") int maxRayHitAttributeSize() { return VkPhysicalDeviceRayTracingPipelinePropertiesKHR.nmaxRayHitAttributeSize(address()); }
 
         /** Sets the specified value to the {@code sType} field. */
         public VkPhysicalDeviceRayTracingPipelinePropertiesKHR.Buffer sType(@NativeType("VkStructureType") int value) { VkPhysicalDeviceRayTracingPipelinePropertiesKHR.nsType(address(), value); return this; }

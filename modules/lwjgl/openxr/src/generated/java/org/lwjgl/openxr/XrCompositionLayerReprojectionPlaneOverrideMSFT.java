@@ -13,7 +13,6 @@ import org.lwjgl.*;
 import org.lwjgl.system.*;
 
 import static org.lwjgl.system.MemoryUtil.*;
-import static org.lwjgl.system.MemoryStack.*;
 
 /**
  * <pre><code>
@@ -44,7 +43,7 @@ public class XrCompositionLayerReprojectionPlaneOverrideMSFT extends Struct<XrCo
     static {
         XrVector3f.createSafe(NULL);
 
-        Layout layout = __struct(
+        var layout = __struct(
             __member(4),
             __member(POINTER_SIZE),
             __member(XrVector3f.SIZEOF, XrVector3f.ALIGNOF),
@@ -78,18 +77,17 @@ public class XrCompositionLayerReprojectionPlaneOverrideMSFT extends Struct<XrCo
      * <p>The created instance holds a strong reference to the container object.</p>
      */
     public XrCompositionLayerReprojectionPlaneOverrideMSFT(ByteBuffer container) {
-        super(memAddress(container), __checkContainer(container, SIZEOF));
+        __checkContainer(container, SIZEOF);
+        super(memAddress(container), container);
     }
 
     @Override
     public int sizeof() { return SIZEOF; }
 
     /** @return the value of the {@code type} field. */
-    @NativeType("XrStructureType")
-    public int type() { return ntype(address()); }
+    public @NativeType("XrStructureType") int type() { return ntype(address()); }
     /** @return the value of the {@code next} field. */
-    @NativeType("void const *")
-    public long next() { return nnext(address()); }
+    public @NativeType("void const *") long next() { return nnext(address()); }
     /** @return a {@link XrVector3f} view of the {@code position} field. */
     public XrVector3f position$() { return nposition$(address()); }
     /** @return a {@link XrVector3f} view of the {@code normal} field. */
@@ -129,7 +127,6 @@ public class XrCompositionLayerReprojectionPlaneOverrideMSFT extends Struct<XrCo
         position$(position$);
         normal(normal);
         velocity(velocity);
-
         return this;
     }
 
@@ -159,7 +156,7 @@ public class XrCompositionLayerReprojectionPlaneOverrideMSFT extends Struct<XrCo
 
     /** Returns a new {@code XrCompositionLayerReprojectionPlaneOverrideMSFT} instance allocated with {@link BufferUtils}. */
     public static XrCompositionLayerReprojectionPlaneOverrideMSFT create() {
-        ByteBuffer container = BufferUtils.createByteBuffer(SIZEOF);
+        var container = BufferUtils.createByteBuffer(SIZEOF);
         return new XrCompositionLayerReprojectionPlaneOverrideMSFT(memAddress(container), container);
     }
 
@@ -197,7 +194,7 @@ public class XrCompositionLayerReprojectionPlaneOverrideMSFT extends Struct<XrCo
      * @param capacity the buffer capacity
      */
     public static XrCompositionLayerReprojectionPlaneOverrideMSFT.Buffer create(int capacity) {
-        ByteBuffer container = __create(capacity, SIZEOF);
+        var container = __create(capacity, SIZEOF);
         return new Buffer(memAddress(container), container, -1, 0, capacity, capacity);
     }
 
@@ -256,15 +253,15 @@ public class XrCompositionLayerReprojectionPlaneOverrideMSFT extends Struct<XrCo
 
     // -----------------------------------
 
-    /** Unsafe version of {@link #type}. */
+    /** Unsafe version of {@link #type() type}. */
     public static int ntype(long struct) { return memGetInt(struct + XrCompositionLayerReprojectionPlaneOverrideMSFT.TYPE); }
-    /** Unsafe version of {@link #next}. */
+    /** Unsafe version of {@link #next() next}. */
     public static long nnext(long struct) { return memGetAddress(struct + XrCompositionLayerReprojectionPlaneOverrideMSFT.NEXT); }
-    /** Unsafe version of {@link #position$}. */
+    /** Unsafe version of {@link #position$() position$}. */
     public static XrVector3f nposition$(long struct) { return XrVector3f.create(struct + XrCompositionLayerReprojectionPlaneOverrideMSFT.POSITION); }
-    /** Unsafe version of {@link #normal}. */
+    /** Unsafe version of {@link #normal() normal}. */
     public static XrVector3f nnormal(long struct) { return XrVector3f.create(struct + XrCompositionLayerReprojectionPlaneOverrideMSFT.NORMAL); }
-    /** Unsafe version of {@link #velocity}. */
+    /** Unsafe version of {@link #velocity() velocity}. */
     public static XrVector3f nvelocity(long struct) { return XrVector3f.create(struct + XrCompositionLayerReprojectionPlaneOverrideMSFT.VELOCITY); }
 
     /** Unsafe version of {@link #type(int) type}. */
@@ -322,11 +319,9 @@ public class XrCompositionLayerReprojectionPlaneOverrideMSFT extends Struct<XrCo
         }
 
         /** @return the value of the {@code type} field. */
-        @NativeType("XrStructureType")
-        public int type() { return XrCompositionLayerReprojectionPlaneOverrideMSFT.ntype(address()); }
+        public @NativeType("XrStructureType") int type() { return XrCompositionLayerReprojectionPlaneOverrideMSFT.ntype(address()); }
         /** @return the value of the {@code next} field. */
-        @NativeType("void const *")
-        public long next() { return XrCompositionLayerReprojectionPlaneOverrideMSFT.nnext(address()); }
+        public @NativeType("void const *") long next() { return XrCompositionLayerReprojectionPlaneOverrideMSFT.nnext(address()); }
         /** @return a {@link XrVector3f} view of the {@code position} field. */
         public XrVector3f position$() { return XrCompositionLayerReprojectionPlaneOverrideMSFT.nposition$(address()); }
         /** @return a {@link XrVector3f} view of the {@code normal} field. */

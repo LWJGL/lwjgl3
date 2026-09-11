@@ -12,11 +12,9 @@ import java.nio.*;
 import org.lwjgl.*;
 import org.lwjgl.system.*;
 
+import static org.lwjgl.openxr.MSFTSpatialAnchorPersistence.*;
 import static org.lwjgl.system.Checks.*;
 import static org.lwjgl.system.MemoryUtil.*;
-import static org.lwjgl.system.MemoryStack.*;
-
-import static org.lwjgl.openxr.MSFTSpatialAnchorPersistence.*;
 
 /**
  * <pre>{@code
@@ -37,7 +35,7 @@ public class XrSpatialAnchorPersistenceNameMSFT extends Struct<XrSpatialAnchorPe
         NAME;
 
     static {
-        Layout layout = __struct(
+        var layout = __struct(
             __array(1, XR_MAX_SPATIAL_ANCHOR_NAME_SIZE_MSFT)
         );
 
@@ -63,18 +61,17 @@ public class XrSpatialAnchorPersistenceNameMSFT extends Struct<XrSpatialAnchorPe
      * <p>The created instance holds a strong reference to the container object.</p>
      */
     public XrSpatialAnchorPersistenceNameMSFT(ByteBuffer container) {
-        super(memAddress(container), __checkContainer(container, SIZEOF));
+        __checkContainer(container, SIZEOF);
+        super(memAddress(container), container);
     }
 
     @Override
     public int sizeof() { return SIZEOF; }
 
     /** @return a {@link ByteBuffer} view of the {@code name} field. */
-    @NativeType("char[XR_MAX_SPATIAL_ANCHOR_NAME_SIZE_MSFT]")
-    public ByteBuffer name() { return nname(address()); }
+    public @NativeType("char[XR_MAX_SPATIAL_ANCHOR_NAME_SIZE_MSFT]") ByteBuffer name() { return nname(address()); }
     /** @return the null-terminated string stored in the {@code name} field. */
-    @NativeType("char[XR_MAX_SPATIAL_ANCHOR_NAME_SIZE_MSFT]")
-    public String nameString() { return nnameString(address()); }
+    public @NativeType("char[XR_MAX_SPATIAL_ANCHOR_NAME_SIZE_MSFT]") String nameString() { return nnameString(address()); }
 
     /** Copies the specified encoded string to the {@code name} field. */
     public XrSpatialAnchorPersistenceNameMSFT name(@NativeType("char[XR_MAX_SPATIAL_ANCHOR_NAME_SIZE_MSFT]") ByteBuffer value) { nname(address(), value); return this; }
@@ -105,7 +102,7 @@ public class XrSpatialAnchorPersistenceNameMSFT extends Struct<XrSpatialAnchorPe
 
     /** Returns a new {@code XrSpatialAnchorPersistenceNameMSFT} instance allocated with {@link BufferUtils}. */
     public static XrSpatialAnchorPersistenceNameMSFT create() {
-        ByteBuffer container = BufferUtils.createByteBuffer(SIZEOF);
+        var container = BufferUtils.createByteBuffer(SIZEOF);
         return new XrSpatialAnchorPersistenceNameMSFT(memAddress(container), container);
     }
 
@@ -143,7 +140,7 @@ public class XrSpatialAnchorPersistenceNameMSFT extends Struct<XrSpatialAnchorPe
      * @param capacity the buffer capacity
      */
     public static XrSpatialAnchorPersistenceNameMSFT.Buffer create(int capacity) {
-        ByteBuffer container = __create(capacity, SIZEOF);
+        var container = __create(capacity, SIZEOF);
         return new Buffer(memAddress(container), container, -1, 0, capacity, capacity);
     }
 
@@ -202,9 +199,9 @@ public class XrSpatialAnchorPersistenceNameMSFT extends Struct<XrSpatialAnchorPe
 
     // -----------------------------------
 
-    /** Unsafe version of {@link #name}. */
+    /** Unsafe version of {@link #name() name}. */
     public static ByteBuffer nname(long struct) { return memByteBuffer(struct + XrSpatialAnchorPersistenceNameMSFT.NAME, XR_MAX_SPATIAL_ANCHOR_NAME_SIZE_MSFT); }
-    /** Unsafe version of {@link #nameString}. */
+    /** Unsafe version of {@link #nameString() nameString}. */
     public static String nnameString(long struct) { return memUTF8(struct + XrSpatialAnchorPersistenceNameMSFT.NAME); }
 
     /** Unsafe version of {@link #name(ByteBuffer) name}. */
@@ -260,11 +257,9 @@ public class XrSpatialAnchorPersistenceNameMSFT extends Struct<XrSpatialAnchorPe
         }
 
         /** @return a {@link ByteBuffer} view of the {@code name} field. */
-        @NativeType("char[XR_MAX_SPATIAL_ANCHOR_NAME_SIZE_MSFT]")
-        public ByteBuffer name() { return XrSpatialAnchorPersistenceNameMSFT.nname(address()); }
+        public @NativeType("char[XR_MAX_SPATIAL_ANCHOR_NAME_SIZE_MSFT]") ByteBuffer name() { return XrSpatialAnchorPersistenceNameMSFT.nname(address()); }
         /** @return the null-terminated string stored in the {@code name} field. */
-        @NativeType("char[XR_MAX_SPATIAL_ANCHOR_NAME_SIZE_MSFT]")
-        public String nameString() { return XrSpatialAnchorPersistenceNameMSFT.nnameString(address()); }
+        public @NativeType("char[XR_MAX_SPATIAL_ANCHOR_NAME_SIZE_MSFT]") String nameString() { return XrSpatialAnchorPersistenceNameMSFT.nnameString(address()); }
 
         /** Copies the specified encoded string to the {@code name} field. */
         public XrSpatialAnchorPersistenceNameMSFT.Buffer name(@NativeType("char[XR_MAX_SPATIAL_ANCHOR_NAME_SIZE_MSFT]") ByteBuffer value) { XrSpatialAnchorPersistenceNameMSFT.nname(address(), value); return this; }

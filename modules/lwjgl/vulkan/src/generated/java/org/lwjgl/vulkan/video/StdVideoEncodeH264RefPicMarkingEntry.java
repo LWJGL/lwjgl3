@@ -13,7 +13,6 @@ import org.lwjgl.*;
 import org.lwjgl.system.*;
 
 import static org.lwjgl.system.MemoryUtil.*;
-import static org.lwjgl.system.MemoryStack.*;
 
 /**
  * <pre>{@code
@@ -42,7 +41,7 @@ public class StdVideoEncodeH264RefPicMarkingEntry extends Struct<StdVideoEncodeH
         MAX_LONG_TERM_FRAME_IDX_PLUS1;
 
     static {
-        Layout layout = __struct(
+        var layout = __struct(
             __member(4),
             __member(2),
             __member(2),
@@ -76,27 +75,23 @@ public class StdVideoEncodeH264RefPicMarkingEntry extends Struct<StdVideoEncodeH
      * <p>The created instance holds a strong reference to the container object.</p>
      */
     public StdVideoEncodeH264RefPicMarkingEntry(ByteBuffer container) {
-        super(memAddress(container), __checkContainer(container, SIZEOF));
+        __checkContainer(container, SIZEOF);
+        super(memAddress(container), container);
     }
 
     @Override
     public int sizeof() { return SIZEOF; }
 
     /** @return the value of the {@code memory_management_control_operation} field. */
-    @NativeType("StdVideoH264MemMgmtControlOp")
-    public int memory_management_control_operation() { return nmemory_management_control_operation(address()); }
+    public @NativeType("StdVideoH264MemMgmtControlOp") int memory_management_control_operation() { return nmemory_management_control_operation(address()); }
     /** @return the value of the {@code difference_of_pic_nums_minus1} field. */
-    @NativeType("uint16_t")
-    public short difference_of_pic_nums_minus1() { return ndifference_of_pic_nums_minus1(address()); }
+    public @NativeType("uint16_t") short difference_of_pic_nums_minus1() { return ndifference_of_pic_nums_minus1(address()); }
     /** @return the value of the {@code long_term_pic_num} field. */
-    @NativeType("uint16_t")
-    public short long_term_pic_num() { return nlong_term_pic_num(address()); }
+    public @NativeType("uint16_t") short long_term_pic_num() { return nlong_term_pic_num(address()); }
     /** @return the value of the {@code long_term_frame_idx} field. */
-    @NativeType("uint16_t")
-    public short long_term_frame_idx() { return nlong_term_frame_idx(address()); }
+    public @NativeType("uint16_t") short long_term_frame_idx() { return nlong_term_frame_idx(address()); }
     /** @return the value of the {@code max_long_term_frame_idx_plus1} field. */
-    @NativeType("uint16_t")
-    public short max_long_term_frame_idx_plus1() { return nmax_long_term_frame_idx_plus1(address()); }
+    public @NativeType("uint16_t") short max_long_term_frame_idx_plus1() { return nmax_long_term_frame_idx_plus1(address()); }
 
     /** Sets the specified value to the {@code memory_management_control_operation} field. */
     public StdVideoEncodeH264RefPicMarkingEntry memory_management_control_operation(@NativeType("StdVideoH264MemMgmtControlOp") int value) { nmemory_management_control_operation(address(), value); return this; }
@@ -122,7 +117,6 @@ public class StdVideoEncodeH264RefPicMarkingEntry extends Struct<StdVideoEncodeH
         long_term_pic_num(long_term_pic_num);
         long_term_frame_idx(long_term_frame_idx);
         max_long_term_frame_idx_plus1(max_long_term_frame_idx_plus1);
-
         return this;
     }
 
@@ -152,7 +146,7 @@ public class StdVideoEncodeH264RefPicMarkingEntry extends Struct<StdVideoEncodeH
 
     /** Returns a new {@code StdVideoEncodeH264RefPicMarkingEntry} instance allocated with {@link BufferUtils}. */
     public static StdVideoEncodeH264RefPicMarkingEntry create() {
-        ByteBuffer container = BufferUtils.createByteBuffer(SIZEOF);
+        var container = BufferUtils.createByteBuffer(SIZEOF);
         return new StdVideoEncodeH264RefPicMarkingEntry(memAddress(container), container);
     }
 
@@ -190,7 +184,7 @@ public class StdVideoEncodeH264RefPicMarkingEntry extends Struct<StdVideoEncodeH
      * @param capacity the buffer capacity
      */
     public static StdVideoEncodeH264RefPicMarkingEntry.Buffer create(int capacity) {
-        ByteBuffer container = __create(capacity, SIZEOF);
+        var container = __create(capacity, SIZEOF);
         return new Buffer(memAddress(container), container, -1, 0, capacity, capacity);
     }
 
@@ -249,15 +243,15 @@ public class StdVideoEncodeH264RefPicMarkingEntry extends Struct<StdVideoEncodeH
 
     // -----------------------------------
 
-    /** Unsafe version of {@link #memory_management_control_operation}. */
+    /** Unsafe version of {@link #memory_management_control_operation() memory_management_control_operation}. */
     public static int nmemory_management_control_operation(long struct) { return memGetInt(struct + StdVideoEncodeH264RefPicMarkingEntry.MEMORY_MANAGEMENT_CONTROL_OPERATION); }
-    /** Unsafe version of {@link #difference_of_pic_nums_minus1}. */
+    /** Unsafe version of {@link #difference_of_pic_nums_minus1() difference_of_pic_nums_minus1}. */
     public static short ndifference_of_pic_nums_minus1(long struct) { return memGetShort(struct + StdVideoEncodeH264RefPicMarkingEntry.DIFFERENCE_OF_PIC_NUMS_MINUS1); }
-    /** Unsafe version of {@link #long_term_pic_num}. */
+    /** Unsafe version of {@link #long_term_pic_num() long_term_pic_num}. */
     public static short nlong_term_pic_num(long struct) { return memGetShort(struct + StdVideoEncodeH264RefPicMarkingEntry.LONG_TERM_PIC_NUM); }
-    /** Unsafe version of {@link #long_term_frame_idx}. */
+    /** Unsafe version of {@link #long_term_frame_idx() long_term_frame_idx}. */
     public static short nlong_term_frame_idx(long struct) { return memGetShort(struct + StdVideoEncodeH264RefPicMarkingEntry.LONG_TERM_FRAME_IDX); }
-    /** Unsafe version of {@link #max_long_term_frame_idx_plus1}. */
+    /** Unsafe version of {@link #max_long_term_frame_idx_plus1() max_long_term_frame_idx_plus1}. */
     public static short nmax_long_term_frame_idx_plus1(long struct) { return memGetShort(struct + StdVideoEncodeH264RefPicMarkingEntry.MAX_LONG_TERM_FRAME_IDX_PLUS1); }
 
     /** Unsafe version of {@link #memory_management_control_operation(int) memory_management_control_operation}. */
@@ -315,20 +309,15 @@ public class StdVideoEncodeH264RefPicMarkingEntry extends Struct<StdVideoEncodeH
         }
 
         /** @return the value of the {@code memory_management_control_operation} field. */
-        @NativeType("StdVideoH264MemMgmtControlOp")
-        public int memory_management_control_operation() { return StdVideoEncodeH264RefPicMarkingEntry.nmemory_management_control_operation(address()); }
+        public @NativeType("StdVideoH264MemMgmtControlOp") int memory_management_control_operation() { return StdVideoEncodeH264RefPicMarkingEntry.nmemory_management_control_operation(address()); }
         /** @return the value of the {@code difference_of_pic_nums_minus1} field. */
-        @NativeType("uint16_t")
-        public short difference_of_pic_nums_minus1() { return StdVideoEncodeH264RefPicMarkingEntry.ndifference_of_pic_nums_minus1(address()); }
+        public @NativeType("uint16_t") short difference_of_pic_nums_minus1() { return StdVideoEncodeH264RefPicMarkingEntry.ndifference_of_pic_nums_minus1(address()); }
         /** @return the value of the {@code long_term_pic_num} field. */
-        @NativeType("uint16_t")
-        public short long_term_pic_num() { return StdVideoEncodeH264RefPicMarkingEntry.nlong_term_pic_num(address()); }
+        public @NativeType("uint16_t") short long_term_pic_num() { return StdVideoEncodeH264RefPicMarkingEntry.nlong_term_pic_num(address()); }
         /** @return the value of the {@code long_term_frame_idx} field. */
-        @NativeType("uint16_t")
-        public short long_term_frame_idx() { return StdVideoEncodeH264RefPicMarkingEntry.nlong_term_frame_idx(address()); }
+        public @NativeType("uint16_t") short long_term_frame_idx() { return StdVideoEncodeH264RefPicMarkingEntry.nlong_term_frame_idx(address()); }
         /** @return the value of the {@code max_long_term_frame_idx_plus1} field. */
-        @NativeType("uint16_t")
-        public short max_long_term_frame_idx_plus1() { return StdVideoEncodeH264RefPicMarkingEntry.nmax_long_term_frame_idx_plus1(address()); }
+        public @NativeType("uint16_t") short max_long_term_frame_idx_plus1() { return StdVideoEncodeH264RefPicMarkingEntry.nmax_long_term_frame_idx_plus1(address()); }
 
         /** Sets the specified value to the {@code memory_management_control_operation} field. */
         public StdVideoEncodeH264RefPicMarkingEntry.Buffer memory_management_control_operation(@NativeType("StdVideoH264MemMgmtControlOp") int value) { StdVideoEncodeH264RefPicMarkingEntry.nmemory_management_control_operation(address(), value); return this; }

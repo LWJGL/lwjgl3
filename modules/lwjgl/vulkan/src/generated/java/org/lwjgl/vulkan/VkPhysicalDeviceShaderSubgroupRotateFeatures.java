@@ -13,7 +13,6 @@ import org.lwjgl.*;
 import org.lwjgl.system.*;
 
 import static org.lwjgl.system.MemoryUtil.*;
-import static org.lwjgl.system.MemoryStack.*;
 
 /**
  * <pre>{@code
@@ -40,7 +39,7 @@ public class VkPhysicalDeviceShaderSubgroupRotateFeatures extends Struct<VkPhysi
         SHADERSUBGROUPROTATECLUSTERED;
 
     static {
-        Layout layout = __struct(
+        var layout = __struct(
             __member(4),
             __member(POINTER_SIZE),
             __member(4),
@@ -72,24 +71,21 @@ public class VkPhysicalDeviceShaderSubgroupRotateFeatures extends Struct<VkPhysi
      * <p>The created instance holds a strong reference to the container object.</p>
      */
     public VkPhysicalDeviceShaderSubgroupRotateFeatures(ByteBuffer container) {
-        super(memAddress(container), __checkContainer(container, SIZEOF));
+        __checkContainer(container, SIZEOF);
+        super(memAddress(container), container);
     }
 
     @Override
     public int sizeof() { return SIZEOF; }
 
     /** @return the value of the {@code sType} field. */
-    @NativeType("VkStructureType")
-    public int sType() { return nsType(address()); }
+    public @NativeType("VkStructureType") int sType() { return nsType(address()); }
     /** @return the value of the {@code pNext} field. */
-    @NativeType("void *")
-    public long pNext() { return npNext(address()); }
+    public @NativeType("void *") long pNext() { return npNext(address()); }
     /** @return the value of the {@code shaderSubgroupRotate} field. */
-    @NativeType("VkBool32")
-    public boolean shaderSubgroupRotate() { return nshaderSubgroupRotate(address()) != 0; }
+    public @NativeType("VkBool32") boolean shaderSubgroupRotate() { return nshaderSubgroupRotate(address()) != 0; }
     /** @return the value of the {@code shaderSubgroupRotateClustered} field. */
-    @NativeType("VkBool32")
-    public boolean shaderSubgroupRotateClustered() { return nshaderSubgroupRotateClustered(address()) != 0; }
+    public @NativeType("VkBool32") boolean shaderSubgroupRotateClustered() { return nshaderSubgroupRotateClustered(address()) != 0; }
 
     /** Sets the specified value to the {@code sType} field. */
     public VkPhysicalDeviceShaderSubgroupRotateFeatures sType(@NativeType("VkStructureType") int value) { nsType(address(), value); return this; }
@@ -113,7 +109,6 @@ public class VkPhysicalDeviceShaderSubgroupRotateFeatures extends Struct<VkPhysi
         pNext(pNext);
         shaderSubgroupRotate(shaderSubgroupRotate);
         shaderSubgroupRotateClustered(shaderSubgroupRotateClustered);
-
         return this;
     }
 
@@ -143,7 +138,7 @@ public class VkPhysicalDeviceShaderSubgroupRotateFeatures extends Struct<VkPhysi
 
     /** Returns a new {@code VkPhysicalDeviceShaderSubgroupRotateFeatures} instance allocated with {@link BufferUtils}. */
     public static VkPhysicalDeviceShaderSubgroupRotateFeatures create() {
-        ByteBuffer container = BufferUtils.createByteBuffer(SIZEOF);
+        var container = BufferUtils.createByteBuffer(SIZEOF);
         return new VkPhysicalDeviceShaderSubgroupRotateFeatures(memAddress(container), container);
     }
 
@@ -181,7 +176,7 @@ public class VkPhysicalDeviceShaderSubgroupRotateFeatures extends Struct<VkPhysi
      * @param capacity the buffer capacity
      */
     public static VkPhysicalDeviceShaderSubgroupRotateFeatures.Buffer create(int capacity) {
-        ByteBuffer container = __create(capacity, SIZEOF);
+        var container = __create(capacity, SIZEOF);
         return new Buffer(memAddress(container), container, -1, 0, capacity, capacity);
     }
 
@@ -240,13 +235,13 @@ public class VkPhysicalDeviceShaderSubgroupRotateFeatures extends Struct<VkPhysi
 
     // -----------------------------------
 
-    /** Unsafe version of {@link #sType}. */
+    /** Unsafe version of {@link #sType() sType}. */
     public static int nsType(long struct) { return memGetInt(struct + VkPhysicalDeviceShaderSubgroupRotateFeatures.STYPE); }
-    /** Unsafe version of {@link #pNext}. */
+    /** Unsafe version of {@link #pNext() pNext}. */
     public static long npNext(long struct) { return memGetAddress(struct + VkPhysicalDeviceShaderSubgroupRotateFeatures.PNEXT); }
-    /** Unsafe version of {@link #shaderSubgroupRotate}. */
+    /** Unsafe version of {@link #shaderSubgroupRotate() shaderSubgroupRotate}. */
     public static int nshaderSubgroupRotate(long struct) { return memGetInt(struct + VkPhysicalDeviceShaderSubgroupRotateFeatures.SHADERSUBGROUPROTATE); }
-    /** Unsafe version of {@link #shaderSubgroupRotateClustered}. */
+    /** Unsafe version of {@link #shaderSubgroupRotateClustered() shaderSubgroupRotateClustered}. */
     public static int nshaderSubgroupRotateClustered(long struct) { return memGetInt(struct + VkPhysicalDeviceShaderSubgroupRotateFeatures.SHADERSUBGROUPROTATECLUSTERED); }
 
     /** Unsafe version of {@link #sType(int) sType}. */
@@ -302,17 +297,13 @@ public class VkPhysicalDeviceShaderSubgroupRotateFeatures extends Struct<VkPhysi
         }
 
         /** @return the value of the {@code sType} field. */
-        @NativeType("VkStructureType")
-        public int sType() { return VkPhysicalDeviceShaderSubgroupRotateFeatures.nsType(address()); }
+        public @NativeType("VkStructureType") int sType() { return VkPhysicalDeviceShaderSubgroupRotateFeatures.nsType(address()); }
         /** @return the value of the {@code pNext} field. */
-        @NativeType("void *")
-        public long pNext() { return VkPhysicalDeviceShaderSubgroupRotateFeatures.npNext(address()); }
+        public @NativeType("void *") long pNext() { return VkPhysicalDeviceShaderSubgroupRotateFeatures.npNext(address()); }
         /** @return the value of the {@code shaderSubgroupRotate} field. */
-        @NativeType("VkBool32")
-        public boolean shaderSubgroupRotate() { return VkPhysicalDeviceShaderSubgroupRotateFeatures.nshaderSubgroupRotate(address()) != 0; }
+        public @NativeType("VkBool32") boolean shaderSubgroupRotate() { return VkPhysicalDeviceShaderSubgroupRotateFeatures.nshaderSubgroupRotate(address()) != 0; }
         /** @return the value of the {@code shaderSubgroupRotateClustered} field. */
-        @NativeType("VkBool32")
-        public boolean shaderSubgroupRotateClustered() { return VkPhysicalDeviceShaderSubgroupRotateFeatures.nshaderSubgroupRotateClustered(address()) != 0; }
+        public @NativeType("VkBool32") boolean shaderSubgroupRotateClustered() { return VkPhysicalDeviceShaderSubgroupRotateFeatures.nshaderSubgroupRotateClustered(address()) != 0; }
 
         /** Sets the specified value to the {@code sType} field. */
         public VkPhysicalDeviceShaderSubgroupRotateFeatures.Buffer sType(@NativeType("VkStructureType") int value) { VkPhysicalDeviceShaderSubgroupRotateFeatures.nsType(address(), value); return this; }

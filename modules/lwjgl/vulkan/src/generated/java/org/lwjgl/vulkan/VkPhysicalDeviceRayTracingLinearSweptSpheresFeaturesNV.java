@@ -13,7 +13,6 @@ import org.lwjgl.*;
 import org.lwjgl.system.*;
 
 import static org.lwjgl.system.MemoryUtil.*;
-import static org.lwjgl.system.MemoryStack.*;
 
 /**
  * <pre>{@code
@@ -40,7 +39,7 @@ public class VkPhysicalDeviceRayTracingLinearSweptSpheresFeaturesNV extends Stru
         LINEARSWEPTSPHERES;
 
     static {
-        Layout layout = __struct(
+        var layout = __struct(
             __member(4),
             __member(POINTER_SIZE),
             __member(4),
@@ -72,24 +71,21 @@ public class VkPhysicalDeviceRayTracingLinearSweptSpheresFeaturesNV extends Stru
      * <p>The created instance holds a strong reference to the container object.</p>
      */
     public VkPhysicalDeviceRayTracingLinearSweptSpheresFeaturesNV(ByteBuffer container) {
-        super(memAddress(container), __checkContainer(container, SIZEOF));
+        __checkContainer(container, SIZEOF);
+        super(memAddress(container), container);
     }
 
     @Override
     public int sizeof() { return SIZEOF; }
 
     /** @return the value of the {@code sType} field. */
-    @NativeType("VkStructureType")
-    public int sType() { return nsType(address()); }
+    public @NativeType("VkStructureType") int sType() { return nsType(address()); }
     /** @return the value of the {@code pNext} field. */
-    @NativeType("void *")
-    public long pNext() { return npNext(address()); }
+    public @NativeType("void *") long pNext() { return npNext(address()); }
     /** @return the value of the {@code spheres} field. */
-    @NativeType("VkBool32")
-    public boolean spheres() { return nspheres(address()) != 0; }
+    public @NativeType("VkBool32") boolean spheres() { return nspheres(address()) != 0; }
     /** @return the value of the {@code linearSweptSpheres} field. */
-    @NativeType("VkBool32")
-    public boolean linearSweptSpheres() { return nlinearSweptSpheres(address()) != 0; }
+    public @NativeType("VkBool32") boolean linearSweptSpheres() { return nlinearSweptSpheres(address()) != 0; }
 
     /** Sets the specified value to the {@code sType} field. */
     public VkPhysicalDeviceRayTracingLinearSweptSpheresFeaturesNV sType(@NativeType("VkStructureType") int value) { nsType(address(), value); return this; }
@@ -113,7 +109,6 @@ public class VkPhysicalDeviceRayTracingLinearSweptSpheresFeaturesNV extends Stru
         pNext(pNext);
         spheres(spheres);
         linearSweptSpheres(linearSweptSpheres);
-
         return this;
     }
 
@@ -143,7 +138,7 @@ public class VkPhysicalDeviceRayTracingLinearSweptSpheresFeaturesNV extends Stru
 
     /** Returns a new {@code VkPhysicalDeviceRayTracingLinearSweptSpheresFeaturesNV} instance allocated with {@link BufferUtils}. */
     public static VkPhysicalDeviceRayTracingLinearSweptSpheresFeaturesNV create() {
-        ByteBuffer container = BufferUtils.createByteBuffer(SIZEOF);
+        var container = BufferUtils.createByteBuffer(SIZEOF);
         return new VkPhysicalDeviceRayTracingLinearSweptSpheresFeaturesNV(memAddress(container), container);
     }
 
@@ -181,7 +176,7 @@ public class VkPhysicalDeviceRayTracingLinearSweptSpheresFeaturesNV extends Stru
      * @param capacity the buffer capacity
      */
     public static VkPhysicalDeviceRayTracingLinearSweptSpheresFeaturesNV.Buffer create(int capacity) {
-        ByteBuffer container = __create(capacity, SIZEOF);
+        var container = __create(capacity, SIZEOF);
         return new Buffer(memAddress(container), container, -1, 0, capacity, capacity);
     }
 
@@ -240,13 +235,13 @@ public class VkPhysicalDeviceRayTracingLinearSweptSpheresFeaturesNV extends Stru
 
     // -----------------------------------
 
-    /** Unsafe version of {@link #sType}. */
+    /** Unsafe version of {@link #sType() sType}. */
     public static int nsType(long struct) { return memGetInt(struct + VkPhysicalDeviceRayTracingLinearSweptSpheresFeaturesNV.STYPE); }
-    /** Unsafe version of {@link #pNext}. */
+    /** Unsafe version of {@link #pNext() pNext}. */
     public static long npNext(long struct) { return memGetAddress(struct + VkPhysicalDeviceRayTracingLinearSweptSpheresFeaturesNV.PNEXT); }
-    /** Unsafe version of {@link #spheres}. */
+    /** Unsafe version of {@link #spheres() spheres}. */
     public static int nspheres(long struct) { return memGetInt(struct + VkPhysicalDeviceRayTracingLinearSweptSpheresFeaturesNV.SPHERES); }
-    /** Unsafe version of {@link #linearSweptSpheres}. */
+    /** Unsafe version of {@link #linearSweptSpheres() linearSweptSpheres}. */
     public static int nlinearSweptSpheres(long struct) { return memGetInt(struct + VkPhysicalDeviceRayTracingLinearSweptSpheresFeaturesNV.LINEARSWEPTSPHERES); }
 
     /** Unsafe version of {@link #sType(int) sType}. */
@@ -302,17 +297,13 @@ public class VkPhysicalDeviceRayTracingLinearSweptSpheresFeaturesNV extends Stru
         }
 
         /** @return the value of the {@code sType} field. */
-        @NativeType("VkStructureType")
-        public int sType() { return VkPhysicalDeviceRayTracingLinearSweptSpheresFeaturesNV.nsType(address()); }
+        public @NativeType("VkStructureType") int sType() { return VkPhysicalDeviceRayTracingLinearSweptSpheresFeaturesNV.nsType(address()); }
         /** @return the value of the {@code pNext} field. */
-        @NativeType("void *")
-        public long pNext() { return VkPhysicalDeviceRayTracingLinearSweptSpheresFeaturesNV.npNext(address()); }
+        public @NativeType("void *") long pNext() { return VkPhysicalDeviceRayTracingLinearSweptSpheresFeaturesNV.npNext(address()); }
         /** @return the value of the {@code spheres} field. */
-        @NativeType("VkBool32")
-        public boolean spheres() { return VkPhysicalDeviceRayTracingLinearSweptSpheresFeaturesNV.nspheres(address()) != 0; }
+        public @NativeType("VkBool32") boolean spheres() { return VkPhysicalDeviceRayTracingLinearSweptSpheresFeaturesNV.nspheres(address()) != 0; }
         /** @return the value of the {@code linearSweptSpheres} field. */
-        @NativeType("VkBool32")
-        public boolean linearSweptSpheres() { return VkPhysicalDeviceRayTracingLinearSweptSpheresFeaturesNV.nlinearSweptSpheres(address()) != 0; }
+        public @NativeType("VkBool32") boolean linearSweptSpheres() { return VkPhysicalDeviceRayTracingLinearSweptSpheresFeaturesNV.nlinearSweptSpheres(address()) != 0; }
 
         /** Sets the specified value to the {@code sType} field. */
         public VkPhysicalDeviceRayTracingLinearSweptSpheresFeaturesNV.Buffer sType(@NativeType("VkStructureType") int value) { VkPhysicalDeviceRayTracingLinearSweptSpheresFeaturesNV.nsType(address(), value); return this; }

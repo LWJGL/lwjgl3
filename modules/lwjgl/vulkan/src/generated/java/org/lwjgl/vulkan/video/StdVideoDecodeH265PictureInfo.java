@@ -14,8 +14,6 @@ import org.lwjgl.system.*;
 
 import static org.lwjgl.system.Checks.*;
 import static org.lwjgl.system.MemoryUtil.*;
-import static org.lwjgl.system.MemoryStack.*;
-
 import static org.lwjgl.vulkan.video.STDVulkanVideoCodecH265.*;
 
 /**
@@ -57,7 +55,7 @@ public class StdVideoDecodeH265PictureInfo extends Struct<StdVideoDecodeH265Pict
     static {
         StdVideoDecodeH265PictureInfoFlags.createSafe(NULL);
 
-        Layout layout = __struct(
+        var layout = __struct(
             __member(StdVideoDecodeH265PictureInfoFlags.SIZEOF, StdVideoDecodeH265PictureInfoFlags.ALIGNOF),
             __member(1),
             __member(1),
@@ -101,7 +99,8 @@ public class StdVideoDecodeH265PictureInfo extends Struct<StdVideoDecodeH265Pict
      * <p>The created instance holds a strong reference to the container object.</p>
      */
     public StdVideoDecodeH265PictureInfo(ByteBuffer container) {
-        super(memAddress(container), __checkContainer(container, SIZEOF));
+        __checkContainer(container, SIZEOF);
+        super(memAddress(container), container);
     }
 
     @Override
@@ -110,38 +109,27 @@ public class StdVideoDecodeH265PictureInfo extends Struct<StdVideoDecodeH265Pict
     /** @return a {@link StdVideoDecodeH265PictureInfoFlags} view of the {@code flags} field. */
     public StdVideoDecodeH265PictureInfoFlags flags() { return nflags(address()); }
     /** @return the value of the {@code sps_seq_parameter_set_id} field. */
-    @NativeType("uint8_t")
-    public byte sps_seq_parameter_set_id() { return nsps_seq_parameter_set_id(address()); }
+    public @NativeType("uint8_t") byte sps_seq_parameter_set_id() { return nsps_seq_parameter_set_id(address()); }
     /** @return the value of the {@code pps_pic_parameter_set_id} field. */
-    @NativeType("uint8_t")
-    public byte pps_pic_parameter_set_id() { return npps_pic_parameter_set_id(address()); }
+    public @NativeType("uint8_t") byte pps_pic_parameter_set_id() { return npps_pic_parameter_set_id(address()); }
     /** @return the value of the {@code NumDeltaPocsOfRefRpsIdx} field. */
-    @NativeType("uint8_t")
-    public byte NumDeltaPocsOfRefRpsIdx() { return nNumDeltaPocsOfRefRpsIdx(address()); }
+    public @NativeType("uint8_t") byte NumDeltaPocsOfRefRpsIdx() { return nNumDeltaPocsOfRefRpsIdx(address()); }
     /** @return the value of the {@code PicOrderCntVal} field. */
-    @NativeType("int32_t")
-    public int PicOrderCntVal() { return nPicOrderCntVal(address()); }
+    public @NativeType("int32_t") int PicOrderCntVal() { return nPicOrderCntVal(address()); }
     /** @return the value of the {@code NumBitsForSTRefPicSetInSlice} field. */
-    @NativeType("uint16_t")
-    public short NumBitsForSTRefPicSetInSlice() { return nNumBitsForSTRefPicSetInSlice(address()); }
+    public @NativeType("uint16_t") short NumBitsForSTRefPicSetInSlice() { return nNumBitsForSTRefPicSetInSlice(address()); }
     /** @return a {@link ByteBuffer} view of the {@code RefPicSetStCurrBefore} field. */
-    @NativeType("uint8_t[STD_VIDEO_DECODE_H265_REF_PIC_SET_LIST_SIZE]")
-    public ByteBuffer RefPicSetStCurrBefore() { return nRefPicSetStCurrBefore(address()); }
+    public @NativeType("uint8_t[STD_VIDEO_DECODE_H265_REF_PIC_SET_LIST_SIZE]") ByteBuffer RefPicSetStCurrBefore() { return nRefPicSetStCurrBefore(address()); }
     /** @return the value at the specified index of the {@code RefPicSetStCurrBefore} field. */
-    @NativeType("uint8_t")
-    public byte RefPicSetStCurrBefore(int index) { return nRefPicSetStCurrBefore(address(), index); }
+    public @NativeType("uint8_t") byte RefPicSetStCurrBefore(int index) { return nRefPicSetStCurrBefore(address(), index); }
     /** @return a {@link ByteBuffer} view of the {@code RefPicSetStCurrAfter} field. */
-    @NativeType("uint8_t[STD_VIDEO_DECODE_H265_REF_PIC_SET_LIST_SIZE]")
-    public ByteBuffer RefPicSetStCurrAfter() { return nRefPicSetStCurrAfter(address()); }
+    public @NativeType("uint8_t[STD_VIDEO_DECODE_H265_REF_PIC_SET_LIST_SIZE]") ByteBuffer RefPicSetStCurrAfter() { return nRefPicSetStCurrAfter(address()); }
     /** @return the value at the specified index of the {@code RefPicSetStCurrAfter} field. */
-    @NativeType("uint8_t")
-    public byte RefPicSetStCurrAfter(int index) { return nRefPicSetStCurrAfter(address(), index); }
+    public @NativeType("uint8_t") byte RefPicSetStCurrAfter(int index) { return nRefPicSetStCurrAfter(address(), index); }
     /** @return a {@link ByteBuffer} view of the {@code RefPicSetLtCurr} field. */
-    @NativeType("uint8_t[STD_VIDEO_DECODE_H265_REF_PIC_SET_LIST_SIZE]")
-    public ByteBuffer RefPicSetLtCurr() { return nRefPicSetLtCurr(address()); }
+    public @NativeType("uint8_t[STD_VIDEO_DECODE_H265_REF_PIC_SET_LIST_SIZE]") ByteBuffer RefPicSetLtCurr() { return nRefPicSetLtCurr(address()); }
     /** @return the value at the specified index of the {@code RefPicSetLtCurr} field. */
-    @NativeType("uint8_t")
-    public byte RefPicSetLtCurr(int index) { return nRefPicSetLtCurr(address(), index); }
+    public @NativeType("uint8_t") byte RefPicSetLtCurr(int index) { return nRefPicSetLtCurr(address(), index); }
 
     /** Copies the specified {@link StdVideoDecodeH265PictureInfoFlags} to the {@code flags} field. */
     public StdVideoDecodeH265PictureInfo flags(StdVideoDecodeH265PictureInfoFlags value) { nflags(address(), value); return this; }
@@ -191,7 +179,6 @@ public class StdVideoDecodeH265PictureInfo extends Struct<StdVideoDecodeH265Pict
         RefPicSetStCurrBefore(RefPicSetStCurrBefore);
         RefPicSetStCurrAfter(RefPicSetStCurrAfter);
         RefPicSetLtCurr(RefPicSetLtCurr);
-
         return this;
     }
 
@@ -221,7 +208,7 @@ public class StdVideoDecodeH265PictureInfo extends Struct<StdVideoDecodeH265Pict
 
     /** Returns a new {@code StdVideoDecodeH265PictureInfo} instance allocated with {@link BufferUtils}. */
     public static StdVideoDecodeH265PictureInfo create() {
-        ByteBuffer container = BufferUtils.createByteBuffer(SIZEOF);
+        var container = BufferUtils.createByteBuffer(SIZEOF);
         return new StdVideoDecodeH265PictureInfo(memAddress(container), container);
     }
 
@@ -259,7 +246,7 @@ public class StdVideoDecodeH265PictureInfo extends Struct<StdVideoDecodeH265Pict
      * @param capacity the buffer capacity
      */
     public static StdVideoDecodeH265PictureInfo.Buffer create(int capacity) {
-        ByteBuffer container = __create(capacity, SIZEOF);
+        var container = __create(capacity, SIZEOF);
         return new Buffer(memAddress(container), container, -1, 0, capacity, capacity);
     }
 
@@ -318,37 +305,31 @@ public class StdVideoDecodeH265PictureInfo extends Struct<StdVideoDecodeH265Pict
 
     // -----------------------------------
 
-    /** Unsafe version of {@link #flags}. */
+    /** Unsafe version of {@link #flags() flags}. */
     public static StdVideoDecodeH265PictureInfoFlags nflags(long struct) { return StdVideoDecodeH265PictureInfoFlags.create(struct + StdVideoDecodeH265PictureInfo.FLAGS); }
-    /** Unsafe version of {@link #sps_seq_parameter_set_id}. */
+    /** Unsafe version of {@link #sps_seq_parameter_set_id() sps_seq_parameter_set_id}. */
     public static byte nsps_seq_parameter_set_id(long struct) { return memGetByte(struct + StdVideoDecodeH265PictureInfo.SPS_SEQ_PARAMETER_SET_ID); }
-    /** Unsafe version of {@link #pps_pic_parameter_set_id}. */
+    /** Unsafe version of {@link #pps_pic_parameter_set_id() pps_pic_parameter_set_id}. */
     public static byte npps_pic_parameter_set_id(long struct) { return memGetByte(struct + StdVideoDecodeH265PictureInfo.PPS_PIC_PARAMETER_SET_ID); }
-    /** Unsafe version of {@link #NumDeltaPocsOfRefRpsIdx}. */
+    /** Unsafe version of {@link #NumDeltaPocsOfRefRpsIdx() NumDeltaPocsOfRefRpsIdx}. */
     public static byte nNumDeltaPocsOfRefRpsIdx(long struct) { return memGetByte(struct + StdVideoDecodeH265PictureInfo.NUMDELTAPOCSOFREFRPSIDX); }
-    /** Unsafe version of {@link #PicOrderCntVal}. */
+    /** Unsafe version of {@link #PicOrderCntVal() PicOrderCntVal}. */
     public static int nPicOrderCntVal(long struct) { return memGetInt(struct + StdVideoDecodeH265PictureInfo.PICORDERCNTVAL); }
-    /** Unsafe version of {@link #NumBitsForSTRefPicSetInSlice}. */
+    /** Unsafe version of {@link #NumBitsForSTRefPicSetInSlice() NumBitsForSTRefPicSetInSlice}. */
     public static short nNumBitsForSTRefPicSetInSlice(long struct) { return memGetShort(struct + StdVideoDecodeH265PictureInfo.NUMBITSFORSTREFPICSETINSLICE); }
     static short nreserved(long struct) { return memGetShort(struct + StdVideoDecodeH265PictureInfo.RESERVED); }
-    /** Unsafe version of {@link #RefPicSetStCurrBefore}. */
+    /** Unsafe version of {@link #RefPicSetStCurrBefore() RefPicSetStCurrBefore}. */
     public static ByteBuffer nRefPicSetStCurrBefore(long struct) { return memByteBuffer(struct + StdVideoDecodeH265PictureInfo.REFPICSETSTCURRBEFORE, STD_VIDEO_DECODE_H265_REF_PIC_SET_LIST_SIZE); }
     /** Unsafe version of {@link #RefPicSetStCurrBefore(int) RefPicSetStCurrBefore}. */
-    public static byte nRefPicSetStCurrBefore(long struct, int index) {
-        return memGetByte(struct + StdVideoDecodeH265PictureInfo.REFPICSETSTCURRBEFORE + check(index, STD_VIDEO_DECODE_H265_REF_PIC_SET_LIST_SIZE) * 1);
-    }
-    /** Unsafe version of {@link #RefPicSetStCurrAfter}. */
+    public static byte nRefPicSetStCurrBefore(long struct, int index) { return memGetByte(struct + StdVideoDecodeH265PictureInfo.REFPICSETSTCURRBEFORE + check(index, STD_VIDEO_DECODE_H265_REF_PIC_SET_LIST_SIZE) * 1); }
+    /** Unsafe version of {@link #RefPicSetStCurrAfter() RefPicSetStCurrAfter}. */
     public static ByteBuffer nRefPicSetStCurrAfter(long struct) { return memByteBuffer(struct + StdVideoDecodeH265PictureInfo.REFPICSETSTCURRAFTER, STD_VIDEO_DECODE_H265_REF_PIC_SET_LIST_SIZE); }
     /** Unsafe version of {@link #RefPicSetStCurrAfter(int) RefPicSetStCurrAfter}. */
-    public static byte nRefPicSetStCurrAfter(long struct, int index) {
-        return memGetByte(struct + StdVideoDecodeH265PictureInfo.REFPICSETSTCURRAFTER + check(index, STD_VIDEO_DECODE_H265_REF_PIC_SET_LIST_SIZE) * 1);
-    }
-    /** Unsafe version of {@link #RefPicSetLtCurr}. */
+    public static byte nRefPicSetStCurrAfter(long struct, int index) { return memGetByte(struct + StdVideoDecodeH265PictureInfo.REFPICSETSTCURRAFTER + check(index, STD_VIDEO_DECODE_H265_REF_PIC_SET_LIST_SIZE) * 1); }
+    /** Unsafe version of {@link #RefPicSetLtCurr() RefPicSetLtCurr}. */
     public static ByteBuffer nRefPicSetLtCurr(long struct) { return memByteBuffer(struct + StdVideoDecodeH265PictureInfo.REFPICSETLTCURR, STD_VIDEO_DECODE_H265_REF_PIC_SET_LIST_SIZE); }
     /** Unsafe version of {@link #RefPicSetLtCurr(int) RefPicSetLtCurr}. */
-    public static byte nRefPicSetLtCurr(long struct, int index) {
-        return memGetByte(struct + StdVideoDecodeH265PictureInfo.REFPICSETLTCURR + check(index, STD_VIDEO_DECODE_H265_REF_PIC_SET_LIST_SIZE) * 1);
-    }
+    public static byte nRefPicSetLtCurr(long struct, int index) { return memGetByte(struct + StdVideoDecodeH265PictureInfo.REFPICSETLTCURR + check(index, STD_VIDEO_DECODE_H265_REF_PIC_SET_LIST_SIZE) * 1); }
 
     /** Unsafe version of {@link #flags(StdVideoDecodeH265PictureInfoFlags) flags}. */
     public static void nflags(long struct, StdVideoDecodeH265PictureInfoFlags value) { memCopy(value.address(), struct + StdVideoDecodeH265PictureInfo.FLAGS, StdVideoDecodeH265PictureInfoFlags.SIZEOF); }
@@ -365,31 +346,31 @@ public class StdVideoDecodeH265PictureInfo extends Struct<StdVideoDecodeH265Pict
     static void nreserved(long struct, short value) { memPutShort(struct + StdVideoDecodeH265PictureInfo.RESERVED, value); }
     /** Unsafe version of {@link #RefPicSetStCurrBefore(ByteBuffer) RefPicSetStCurrBefore}. */
     public static void nRefPicSetStCurrBefore(long struct, ByteBuffer value) {
-        if (CHECKS) { checkGT(value, STD_VIDEO_DECODE_H265_REF_PIC_SET_LIST_SIZE); }
+        if (CHECKS) {
+            checkGT(value, STD_VIDEO_DECODE_H265_REF_PIC_SET_LIST_SIZE);
+        }
         memCopy(memAddress(value), struct + StdVideoDecodeH265PictureInfo.REFPICSETSTCURRBEFORE, value.remaining() * 1);
     }
     /** Unsafe version of {@link #RefPicSetStCurrBefore(int, byte) RefPicSetStCurrBefore}. */
-    public static void nRefPicSetStCurrBefore(long struct, int index, byte value) {
-        memPutByte(struct + StdVideoDecodeH265PictureInfo.REFPICSETSTCURRBEFORE + check(index, STD_VIDEO_DECODE_H265_REF_PIC_SET_LIST_SIZE) * 1, value);
-    }
+    public static void nRefPicSetStCurrBefore(long struct, int index, byte value) { memPutByte(struct + StdVideoDecodeH265PictureInfo.REFPICSETSTCURRBEFORE + check(index, STD_VIDEO_DECODE_H265_REF_PIC_SET_LIST_SIZE) * 1, value); }
     /** Unsafe version of {@link #RefPicSetStCurrAfter(ByteBuffer) RefPicSetStCurrAfter}. */
     public static void nRefPicSetStCurrAfter(long struct, ByteBuffer value) {
-        if (CHECKS) { checkGT(value, STD_VIDEO_DECODE_H265_REF_PIC_SET_LIST_SIZE); }
+        if (CHECKS) {
+            checkGT(value, STD_VIDEO_DECODE_H265_REF_PIC_SET_LIST_SIZE);
+        }
         memCopy(memAddress(value), struct + StdVideoDecodeH265PictureInfo.REFPICSETSTCURRAFTER, value.remaining() * 1);
     }
     /** Unsafe version of {@link #RefPicSetStCurrAfter(int, byte) RefPicSetStCurrAfter}. */
-    public static void nRefPicSetStCurrAfter(long struct, int index, byte value) {
-        memPutByte(struct + StdVideoDecodeH265PictureInfo.REFPICSETSTCURRAFTER + check(index, STD_VIDEO_DECODE_H265_REF_PIC_SET_LIST_SIZE) * 1, value);
-    }
+    public static void nRefPicSetStCurrAfter(long struct, int index, byte value) { memPutByte(struct + StdVideoDecodeH265PictureInfo.REFPICSETSTCURRAFTER + check(index, STD_VIDEO_DECODE_H265_REF_PIC_SET_LIST_SIZE) * 1, value); }
     /** Unsafe version of {@link #RefPicSetLtCurr(ByteBuffer) RefPicSetLtCurr}. */
     public static void nRefPicSetLtCurr(long struct, ByteBuffer value) {
-        if (CHECKS) { checkGT(value, STD_VIDEO_DECODE_H265_REF_PIC_SET_LIST_SIZE); }
+        if (CHECKS) {
+            checkGT(value, STD_VIDEO_DECODE_H265_REF_PIC_SET_LIST_SIZE);
+        }
         memCopy(memAddress(value), struct + StdVideoDecodeH265PictureInfo.REFPICSETLTCURR, value.remaining() * 1);
     }
     /** Unsafe version of {@link #RefPicSetLtCurr(int, byte) RefPicSetLtCurr}. */
-    public static void nRefPicSetLtCurr(long struct, int index, byte value) {
-        memPutByte(struct + StdVideoDecodeH265PictureInfo.REFPICSETLTCURR + check(index, STD_VIDEO_DECODE_H265_REF_PIC_SET_LIST_SIZE) * 1, value);
-    }
+    public static void nRefPicSetLtCurr(long struct, int index, byte value) { memPutByte(struct + StdVideoDecodeH265PictureInfo.REFPICSETLTCURR + check(index, STD_VIDEO_DECODE_H265_REF_PIC_SET_LIST_SIZE) * 1, value); }
 
     // -----------------------------------
 
@@ -437,38 +418,27 @@ public class StdVideoDecodeH265PictureInfo extends Struct<StdVideoDecodeH265Pict
         /** @return a {@link StdVideoDecodeH265PictureInfoFlags} view of the {@code flags} field. */
         public StdVideoDecodeH265PictureInfoFlags flags() { return StdVideoDecodeH265PictureInfo.nflags(address()); }
         /** @return the value of the {@code sps_seq_parameter_set_id} field. */
-        @NativeType("uint8_t")
-        public byte sps_seq_parameter_set_id() { return StdVideoDecodeH265PictureInfo.nsps_seq_parameter_set_id(address()); }
+        public @NativeType("uint8_t") byte sps_seq_parameter_set_id() { return StdVideoDecodeH265PictureInfo.nsps_seq_parameter_set_id(address()); }
         /** @return the value of the {@code pps_pic_parameter_set_id} field. */
-        @NativeType("uint8_t")
-        public byte pps_pic_parameter_set_id() { return StdVideoDecodeH265PictureInfo.npps_pic_parameter_set_id(address()); }
+        public @NativeType("uint8_t") byte pps_pic_parameter_set_id() { return StdVideoDecodeH265PictureInfo.npps_pic_parameter_set_id(address()); }
         /** @return the value of the {@code NumDeltaPocsOfRefRpsIdx} field. */
-        @NativeType("uint8_t")
-        public byte NumDeltaPocsOfRefRpsIdx() { return StdVideoDecodeH265PictureInfo.nNumDeltaPocsOfRefRpsIdx(address()); }
+        public @NativeType("uint8_t") byte NumDeltaPocsOfRefRpsIdx() { return StdVideoDecodeH265PictureInfo.nNumDeltaPocsOfRefRpsIdx(address()); }
         /** @return the value of the {@code PicOrderCntVal} field. */
-        @NativeType("int32_t")
-        public int PicOrderCntVal() { return StdVideoDecodeH265PictureInfo.nPicOrderCntVal(address()); }
+        public @NativeType("int32_t") int PicOrderCntVal() { return StdVideoDecodeH265PictureInfo.nPicOrderCntVal(address()); }
         /** @return the value of the {@code NumBitsForSTRefPicSetInSlice} field. */
-        @NativeType("uint16_t")
-        public short NumBitsForSTRefPicSetInSlice() { return StdVideoDecodeH265PictureInfo.nNumBitsForSTRefPicSetInSlice(address()); }
+        public @NativeType("uint16_t") short NumBitsForSTRefPicSetInSlice() { return StdVideoDecodeH265PictureInfo.nNumBitsForSTRefPicSetInSlice(address()); }
         /** @return a {@link ByteBuffer} view of the {@code RefPicSetStCurrBefore} field. */
-        @NativeType("uint8_t[STD_VIDEO_DECODE_H265_REF_PIC_SET_LIST_SIZE]")
-        public ByteBuffer RefPicSetStCurrBefore() { return StdVideoDecodeH265PictureInfo.nRefPicSetStCurrBefore(address()); }
+        public @NativeType("uint8_t[STD_VIDEO_DECODE_H265_REF_PIC_SET_LIST_SIZE]") ByteBuffer RefPicSetStCurrBefore() { return StdVideoDecodeH265PictureInfo.nRefPicSetStCurrBefore(address()); }
         /** @return the value at the specified index of the {@code RefPicSetStCurrBefore} field. */
-        @NativeType("uint8_t")
-        public byte RefPicSetStCurrBefore(int index) { return StdVideoDecodeH265PictureInfo.nRefPicSetStCurrBefore(address(), index); }
+        public @NativeType("uint8_t") byte RefPicSetStCurrBefore(int index) { return StdVideoDecodeH265PictureInfo.nRefPicSetStCurrBefore(address(), index); }
         /** @return a {@link ByteBuffer} view of the {@code RefPicSetStCurrAfter} field. */
-        @NativeType("uint8_t[STD_VIDEO_DECODE_H265_REF_PIC_SET_LIST_SIZE]")
-        public ByteBuffer RefPicSetStCurrAfter() { return StdVideoDecodeH265PictureInfo.nRefPicSetStCurrAfter(address()); }
+        public @NativeType("uint8_t[STD_VIDEO_DECODE_H265_REF_PIC_SET_LIST_SIZE]") ByteBuffer RefPicSetStCurrAfter() { return StdVideoDecodeH265PictureInfo.nRefPicSetStCurrAfter(address()); }
         /** @return the value at the specified index of the {@code RefPicSetStCurrAfter} field. */
-        @NativeType("uint8_t")
-        public byte RefPicSetStCurrAfter(int index) { return StdVideoDecodeH265PictureInfo.nRefPicSetStCurrAfter(address(), index); }
+        public @NativeType("uint8_t") byte RefPicSetStCurrAfter(int index) { return StdVideoDecodeH265PictureInfo.nRefPicSetStCurrAfter(address(), index); }
         /** @return a {@link ByteBuffer} view of the {@code RefPicSetLtCurr} field. */
-        @NativeType("uint8_t[STD_VIDEO_DECODE_H265_REF_PIC_SET_LIST_SIZE]")
-        public ByteBuffer RefPicSetLtCurr() { return StdVideoDecodeH265PictureInfo.nRefPicSetLtCurr(address()); }
+        public @NativeType("uint8_t[STD_VIDEO_DECODE_H265_REF_PIC_SET_LIST_SIZE]") ByteBuffer RefPicSetLtCurr() { return StdVideoDecodeH265PictureInfo.nRefPicSetLtCurr(address()); }
         /** @return the value at the specified index of the {@code RefPicSetLtCurr} field. */
-        @NativeType("uint8_t")
-        public byte RefPicSetLtCurr(int index) { return StdVideoDecodeH265PictureInfo.nRefPicSetLtCurr(address(), index); }
+        public @NativeType("uint8_t") byte RefPicSetLtCurr(int index) { return StdVideoDecodeH265PictureInfo.nRefPicSetLtCurr(address(), index); }
 
         /** Copies the specified {@link StdVideoDecodeH265PictureInfoFlags} to the {@code flags} field. */
         public StdVideoDecodeH265PictureInfo.Buffer flags(StdVideoDecodeH265PictureInfoFlags value) { StdVideoDecodeH265PictureInfo.nflags(address(), value); return this; }

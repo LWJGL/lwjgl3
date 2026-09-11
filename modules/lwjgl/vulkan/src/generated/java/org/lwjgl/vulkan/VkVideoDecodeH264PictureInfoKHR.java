@@ -11,12 +11,10 @@ import java.nio.*;
 
 import org.lwjgl.*;
 import org.lwjgl.system.*;
+import org.lwjgl.vulkan.video.*;
 
 import static org.lwjgl.system.Checks.*;
 import static org.lwjgl.system.MemoryUtil.*;
-import static org.lwjgl.system.MemoryStack.*;
-
-import org.lwjgl.vulkan.video.*;
 
 /**
  * <pre><code>
@@ -45,7 +43,7 @@ public class VkVideoDecodeH264PictureInfoKHR extends Struct<VkVideoDecodeH264Pic
         PSLICEOFFSETS;
 
     static {
-        Layout layout = __struct(
+        var layout = __struct(
             __member(4),
             __member(POINTER_SIZE),
             __member(POINTER_SIZE),
@@ -79,27 +77,23 @@ public class VkVideoDecodeH264PictureInfoKHR extends Struct<VkVideoDecodeH264Pic
      * <p>The created instance holds a strong reference to the container object.</p>
      */
     public VkVideoDecodeH264PictureInfoKHR(ByteBuffer container) {
-        super(memAddress(container), __checkContainer(container, SIZEOF));
+        __checkContainer(container, SIZEOF);
+        super(memAddress(container), container);
     }
 
     @Override
     public int sizeof() { return SIZEOF; }
 
     /** @return the value of the {@code sType} field. */
-    @NativeType("VkStructureType")
-    public int sType() { return nsType(address()); }
+    public @NativeType("VkStructureType") int sType() { return nsType(address()); }
     /** @return the value of the {@code pNext} field. */
-    @NativeType("void const *")
-    public long pNext() { return npNext(address()); }
+    public @NativeType("void const *") long pNext() { return npNext(address()); }
     /** @return a {@link StdVideoDecodeH264PictureInfo} view of the struct pointed to by the {@code pStdPictureInfo} field. */
-    @NativeType("StdVideoDecodeH264PictureInfo const *")
-    public StdVideoDecodeH264PictureInfo pStdPictureInfo() { return npStdPictureInfo(address()); }
+    public @NativeType("StdVideoDecodeH264PictureInfo const *") StdVideoDecodeH264PictureInfo pStdPictureInfo() { return npStdPictureInfo(address()); }
     /** @return the value of the {@code sliceCount} field. */
-    @NativeType("uint32_t")
-    public int sliceCount() { return nsliceCount(address()); }
+    public @NativeType("uint32_t") int sliceCount() { return nsliceCount(address()); }
     /** @return a {@link IntBuffer} view of the data pointed to by the {@code pSliceOffsets} field. */
-    @NativeType("uint32_t const *")
-    public IntBuffer pSliceOffsets() { return npSliceOffsets(address()); }
+    public @NativeType("uint32_t const *") IntBuffer pSliceOffsets() { return npSliceOffsets(address()); }
 
     /** Sets the specified value to the {@code sType} field. */
     public VkVideoDecodeH264PictureInfoKHR sType(@NativeType("VkStructureType") int value) { nsType(address(), value); return this; }
@@ -123,7 +117,6 @@ public class VkVideoDecodeH264PictureInfoKHR extends Struct<VkVideoDecodeH264Pic
         pNext(pNext);
         pStdPictureInfo(pStdPictureInfo);
         pSliceOffsets(pSliceOffsets);
-
         return this;
     }
 
@@ -153,7 +146,7 @@ public class VkVideoDecodeH264PictureInfoKHR extends Struct<VkVideoDecodeH264Pic
 
     /** Returns a new {@code VkVideoDecodeH264PictureInfoKHR} instance allocated with {@link BufferUtils}. */
     public static VkVideoDecodeH264PictureInfoKHR create() {
-        ByteBuffer container = BufferUtils.createByteBuffer(SIZEOF);
+        var container = BufferUtils.createByteBuffer(SIZEOF);
         return new VkVideoDecodeH264PictureInfoKHR(memAddress(container), container);
     }
 
@@ -191,7 +184,7 @@ public class VkVideoDecodeH264PictureInfoKHR extends Struct<VkVideoDecodeH264Pic
      * @param capacity the buffer capacity
      */
     public static VkVideoDecodeH264PictureInfoKHR.Buffer create(int capacity) {
-        ByteBuffer container = __create(capacity, SIZEOF);
+        var container = __create(capacity, SIZEOF);
         return new Buffer(memAddress(container), container, -1, 0, capacity, capacity);
     }
 
@@ -250,13 +243,13 @@ public class VkVideoDecodeH264PictureInfoKHR extends Struct<VkVideoDecodeH264Pic
 
     // -----------------------------------
 
-    /** Unsafe version of {@link #sType}. */
+    /** Unsafe version of {@link #sType() sType}. */
     public static int nsType(long struct) { return memGetInt(struct + VkVideoDecodeH264PictureInfoKHR.STYPE); }
-    /** Unsafe version of {@link #pNext}. */
+    /** Unsafe version of {@link #pNext() pNext}. */
     public static long npNext(long struct) { return memGetAddress(struct + VkVideoDecodeH264PictureInfoKHR.PNEXT); }
-    /** Unsafe version of {@link #pStdPictureInfo}. */
+    /** Unsafe version of {@link #pStdPictureInfo() pStdPictureInfo}. */
     public static StdVideoDecodeH264PictureInfo npStdPictureInfo(long struct) { return StdVideoDecodeH264PictureInfo.create(memGetAddress(struct + VkVideoDecodeH264PictureInfoKHR.PSTDPICTUREINFO)); }
-    /** Unsafe version of {@link #sliceCount}. */
+    /** Unsafe version of {@link #sliceCount() sliceCount}. */
     public static int nsliceCount(long struct) { return memGetInt(struct + VkVideoDecodeH264PictureInfoKHR.SLICECOUNT); }
     /** Unsafe version of {@link #pSliceOffsets() pSliceOffsets}. */
     public static IntBuffer npSliceOffsets(long struct) { return memIntBuffer(memGetAddress(struct + VkVideoDecodeH264PictureInfoKHR.PSLICEOFFSETS), nsliceCount(struct)); }
@@ -270,7 +263,10 @@ public class VkVideoDecodeH264PictureInfoKHR extends Struct<VkVideoDecodeH264Pic
     /** Sets the specified value to the {@code sliceCount} field of the specified {@code struct}. */
     public static void nsliceCount(long struct, int value) { memPutInt(struct + VkVideoDecodeH264PictureInfoKHR.SLICECOUNT, value); }
     /** Unsafe version of {@link #pSliceOffsets(IntBuffer) pSliceOffsets}. */
-    public static void npSliceOffsets(long struct, IntBuffer value) { memPutAddress(struct + VkVideoDecodeH264PictureInfoKHR.PSLICEOFFSETS, memAddress(value)); nsliceCount(struct, value.remaining()); }
+    public static void npSliceOffsets(long struct, IntBuffer value) {
+        memPutAddress(struct + VkVideoDecodeH264PictureInfoKHR.PSLICEOFFSETS, memAddress(value));
+        nsliceCount(struct, value.remaining());
+    }
 
     /**
      * Validates pointer members that should not be {@code NULL}.
@@ -326,20 +322,15 @@ public class VkVideoDecodeH264PictureInfoKHR extends Struct<VkVideoDecodeH264Pic
         }
 
         /** @return the value of the {@code sType} field. */
-        @NativeType("VkStructureType")
-        public int sType() { return VkVideoDecodeH264PictureInfoKHR.nsType(address()); }
+        public @NativeType("VkStructureType") int sType() { return VkVideoDecodeH264PictureInfoKHR.nsType(address()); }
         /** @return the value of the {@code pNext} field. */
-        @NativeType("void const *")
-        public long pNext() { return VkVideoDecodeH264PictureInfoKHR.npNext(address()); }
+        public @NativeType("void const *") long pNext() { return VkVideoDecodeH264PictureInfoKHR.npNext(address()); }
         /** @return a {@link StdVideoDecodeH264PictureInfo} view of the struct pointed to by the {@code pStdPictureInfo} field. */
-        @NativeType("StdVideoDecodeH264PictureInfo const *")
-        public StdVideoDecodeH264PictureInfo pStdPictureInfo() { return VkVideoDecodeH264PictureInfoKHR.npStdPictureInfo(address()); }
+        public @NativeType("StdVideoDecodeH264PictureInfo const *") StdVideoDecodeH264PictureInfo pStdPictureInfo() { return VkVideoDecodeH264PictureInfoKHR.npStdPictureInfo(address()); }
         /** @return the value of the {@code sliceCount} field. */
-        @NativeType("uint32_t")
-        public int sliceCount() { return VkVideoDecodeH264PictureInfoKHR.nsliceCount(address()); }
+        public @NativeType("uint32_t") int sliceCount() { return VkVideoDecodeH264PictureInfoKHR.nsliceCount(address()); }
         /** @return a {@link IntBuffer} view of the data pointed to by the {@code pSliceOffsets} field. */
-        @NativeType("uint32_t const *")
-        public IntBuffer pSliceOffsets() { return VkVideoDecodeH264PictureInfoKHR.npSliceOffsets(address()); }
+        public @NativeType("uint32_t const *") IntBuffer pSliceOffsets() { return VkVideoDecodeH264PictureInfoKHR.npSliceOffsets(address()); }
 
         /** Sets the specified value to the {@code sType} field. */
         public VkVideoDecodeH264PictureInfoKHR.Buffer sType(@NativeType("VkStructureType") int value) { VkVideoDecodeH264PictureInfoKHR.nsType(address(), value); return this; }

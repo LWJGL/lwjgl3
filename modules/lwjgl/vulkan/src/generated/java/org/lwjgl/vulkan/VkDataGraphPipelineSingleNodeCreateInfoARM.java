@@ -14,7 +14,6 @@ import org.lwjgl.system.*;
 
 import static org.lwjgl.system.Checks.*;
 import static org.lwjgl.system.MemoryUtil.*;
-import static org.lwjgl.system.MemoryStack.*;
 
 /**
  * <pre><code>
@@ -43,7 +42,7 @@ public class VkDataGraphPipelineSingleNodeCreateInfoARM extends Struct<VkDataGra
         PCONNECTIONS;
 
     static {
-        Layout layout = __struct(
+        var layout = __struct(
             __member(4),
             __member(POINTER_SIZE),
             __member(4),
@@ -77,27 +76,23 @@ public class VkDataGraphPipelineSingleNodeCreateInfoARM extends Struct<VkDataGra
      * <p>The created instance holds a strong reference to the container object.</p>
      */
     public VkDataGraphPipelineSingleNodeCreateInfoARM(ByteBuffer container) {
-        super(memAddress(container), __checkContainer(container, SIZEOF));
+        __checkContainer(container, SIZEOF);
+        super(memAddress(container), container);
     }
 
     @Override
     public int sizeof() { return SIZEOF; }
 
     /** @return the value of the {@code sType} field. */
-    @NativeType("VkStructureType")
-    public int sType() { return nsType(address()); }
+    public @NativeType("VkStructureType") int sType() { return nsType(address()); }
     /** @return the value of the {@code pNext} field. */
-    @NativeType("void *")
-    public long pNext() { return npNext(address()); }
+    public @NativeType("void *") long pNext() { return npNext(address()); }
     /** @return the value of the {@code nodeType} field. */
-    @NativeType("VkDataGraphPipelineNodeTypeARM")
-    public int nodeType() { return nnodeType(address()); }
+    public @NativeType("VkDataGraphPipelineNodeTypeARM") int nodeType() { return nnodeType(address()); }
     /** @return the value of the {@code connectionCount} field. */
-    @NativeType("uint32_t")
-    public int connectionCount() { return nconnectionCount(address()); }
+    public @NativeType("uint32_t") int connectionCount() { return nconnectionCount(address()); }
     /** @return a {@link VkDataGraphPipelineSingleNodeConnectionARM.Buffer} view of the struct array pointed to by the {@code pConnections} field. */
-    @NativeType("VkDataGraphPipelineSingleNodeConnectionARM const *")
-    public VkDataGraphPipelineSingleNodeConnectionARM.Buffer pConnections() { return npConnections(address()); }
+    public @NativeType("VkDataGraphPipelineSingleNodeConnectionARM const *") VkDataGraphPipelineSingleNodeConnectionARM.Buffer pConnections() { return npConnections(address()); }
 
     /** Sets the specified value to the {@code sType} field. */
     public VkDataGraphPipelineSingleNodeCreateInfoARM sType(@NativeType("VkStructureType") int value) { nsType(address(), value); return this; }
@@ -121,7 +116,6 @@ public class VkDataGraphPipelineSingleNodeCreateInfoARM extends Struct<VkDataGra
         pNext(pNext);
         nodeType(nodeType);
         pConnections(pConnections);
-
         return this;
     }
 
@@ -151,7 +145,7 @@ public class VkDataGraphPipelineSingleNodeCreateInfoARM extends Struct<VkDataGra
 
     /** Returns a new {@code VkDataGraphPipelineSingleNodeCreateInfoARM} instance allocated with {@link BufferUtils}. */
     public static VkDataGraphPipelineSingleNodeCreateInfoARM create() {
-        ByteBuffer container = BufferUtils.createByteBuffer(SIZEOF);
+        var container = BufferUtils.createByteBuffer(SIZEOF);
         return new VkDataGraphPipelineSingleNodeCreateInfoARM(memAddress(container), container);
     }
 
@@ -189,7 +183,7 @@ public class VkDataGraphPipelineSingleNodeCreateInfoARM extends Struct<VkDataGra
      * @param capacity the buffer capacity
      */
     public static VkDataGraphPipelineSingleNodeCreateInfoARM.Buffer create(int capacity) {
-        ByteBuffer container = __create(capacity, SIZEOF);
+        var container = __create(capacity, SIZEOF);
         return new Buffer(memAddress(container), container, -1, 0, capacity, capacity);
     }
 
@@ -248,15 +242,15 @@ public class VkDataGraphPipelineSingleNodeCreateInfoARM extends Struct<VkDataGra
 
     // -----------------------------------
 
-    /** Unsafe version of {@link #sType}. */
+    /** Unsafe version of {@link #sType() sType}. */
     public static int nsType(long struct) { return memGetInt(struct + VkDataGraphPipelineSingleNodeCreateInfoARM.STYPE); }
-    /** Unsafe version of {@link #pNext}. */
+    /** Unsafe version of {@link #pNext() pNext}. */
     public static long npNext(long struct) { return memGetAddress(struct + VkDataGraphPipelineSingleNodeCreateInfoARM.PNEXT); }
-    /** Unsafe version of {@link #nodeType}. */
+    /** Unsafe version of {@link #nodeType() nodeType}. */
     public static int nnodeType(long struct) { return memGetInt(struct + VkDataGraphPipelineSingleNodeCreateInfoARM.NODETYPE); }
-    /** Unsafe version of {@link #connectionCount}. */
+    /** Unsafe version of {@link #connectionCount() connectionCount}. */
     public static int nconnectionCount(long struct) { return memGetInt(struct + VkDataGraphPipelineSingleNodeCreateInfoARM.CONNECTIONCOUNT); }
-    /** Unsafe version of {@link #pConnections}. */
+    /** Unsafe version of {@link #pConnections() pConnections}. */
     public static VkDataGraphPipelineSingleNodeConnectionARM.Buffer npConnections(long struct) { return VkDataGraphPipelineSingleNodeConnectionARM.create(memGetAddress(struct + VkDataGraphPipelineSingleNodeCreateInfoARM.PCONNECTIONS), nconnectionCount(struct)); }
 
     /** Unsafe version of {@link #sType(int) sType}. */
@@ -268,7 +262,10 @@ public class VkDataGraphPipelineSingleNodeCreateInfoARM extends Struct<VkDataGra
     /** Sets the specified value to the {@code connectionCount} field of the specified {@code struct}. */
     public static void nconnectionCount(long struct, int value) { memPutInt(struct + VkDataGraphPipelineSingleNodeCreateInfoARM.CONNECTIONCOUNT, value); }
     /** Unsafe version of {@link #pConnections(VkDataGraphPipelineSingleNodeConnectionARM.Buffer) pConnections}. */
-    public static void npConnections(long struct, VkDataGraphPipelineSingleNodeConnectionARM.Buffer value) { memPutAddress(struct + VkDataGraphPipelineSingleNodeCreateInfoARM.PCONNECTIONS, value.address()); nconnectionCount(struct, value.remaining()); }
+    public static void npConnections(long struct, VkDataGraphPipelineSingleNodeConnectionARM.Buffer value) {
+        memPutAddress(struct + VkDataGraphPipelineSingleNodeCreateInfoARM.PCONNECTIONS, value.address());
+        nconnectionCount(struct, value.remaining());
+    }
 
     /**
      * Validates pointer members that should not be {@code NULL}.
@@ -323,20 +320,15 @@ public class VkDataGraphPipelineSingleNodeCreateInfoARM extends Struct<VkDataGra
         }
 
         /** @return the value of the {@code sType} field. */
-        @NativeType("VkStructureType")
-        public int sType() { return VkDataGraphPipelineSingleNodeCreateInfoARM.nsType(address()); }
+        public @NativeType("VkStructureType") int sType() { return VkDataGraphPipelineSingleNodeCreateInfoARM.nsType(address()); }
         /** @return the value of the {@code pNext} field. */
-        @NativeType("void *")
-        public long pNext() { return VkDataGraphPipelineSingleNodeCreateInfoARM.npNext(address()); }
+        public @NativeType("void *") long pNext() { return VkDataGraphPipelineSingleNodeCreateInfoARM.npNext(address()); }
         /** @return the value of the {@code nodeType} field. */
-        @NativeType("VkDataGraphPipelineNodeTypeARM")
-        public int nodeType() { return VkDataGraphPipelineSingleNodeCreateInfoARM.nnodeType(address()); }
+        public @NativeType("VkDataGraphPipelineNodeTypeARM") int nodeType() { return VkDataGraphPipelineSingleNodeCreateInfoARM.nnodeType(address()); }
         /** @return the value of the {@code connectionCount} field. */
-        @NativeType("uint32_t")
-        public int connectionCount() { return VkDataGraphPipelineSingleNodeCreateInfoARM.nconnectionCount(address()); }
+        public @NativeType("uint32_t") int connectionCount() { return VkDataGraphPipelineSingleNodeCreateInfoARM.nconnectionCount(address()); }
         /** @return a {@link VkDataGraphPipelineSingleNodeConnectionARM.Buffer} view of the struct array pointed to by the {@code pConnections} field. */
-        @NativeType("VkDataGraphPipelineSingleNodeConnectionARM const *")
-        public VkDataGraphPipelineSingleNodeConnectionARM.Buffer pConnections() { return VkDataGraphPipelineSingleNodeCreateInfoARM.npConnections(address()); }
+        public @NativeType("VkDataGraphPipelineSingleNodeConnectionARM const *") VkDataGraphPipelineSingleNodeConnectionARM.Buffer pConnections() { return VkDataGraphPipelineSingleNodeCreateInfoARM.npConnections(address()); }
 
         /** Sets the specified value to the {@code sType} field. */
         public VkDataGraphPipelineSingleNodeCreateInfoARM.Buffer sType(@NativeType("VkStructureType") int value) { VkDataGraphPipelineSingleNodeCreateInfoARM.nsType(address(), value); return this; }

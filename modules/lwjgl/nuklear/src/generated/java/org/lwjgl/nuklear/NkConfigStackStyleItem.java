@@ -22,7 +22,7 @@ import static org.lwjgl.system.MemoryUtil.*;
  * }</code></pre>
  */
 @NativeType("struct nk_config_stack_style_item")
-class NkConfigStackStyleItem extends Struct<NkConfigStackStyleItem> {
+public class NkConfigStackStyleItem extends Struct<NkConfigStackStyleItem> {
 
     /** The struct size in bytes. */
     public static final int SIZEOF;
@@ -38,7 +38,7 @@ class NkConfigStackStyleItem extends Struct<NkConfigStackStyleItem> {
     static {
         NkConfigStackStyleItemElement.createSafe(NULL);
 
-        Layout layout = __struct(
+        var layout = __struct(
             __member(4),
             __array(NkConfigStackStyleItemElement.SIZEOF, NkConfigStackStyleItemElement.ALIGNOF, 16)
         );
@@ -65,8 +65,9 @@ class NkConfigStackStyleItem extends Struct<NkConfigStackStyleItem> {
      *
      * <p>The created instance holds a strong reference to the container object.</p>
      */
-    NkConfigStackStyleItem(ByteBuffer container) {
-        super(memAddress(container), __checkContainer(container, SIZEOF));
+    public NkConfigStackStyleItem(ByteBuffer container) {
+        __checkContainer(container, SIZEOF);
+        super(memAddress(container), container);
     }
 
     @Override
@@ -75,11 +76,9 @@ class NkConfigStackStyleItem extends Struct<NkConfigStackStyleItem> {
     /** @return the value of the {@code head} field. */
     public int head() { return nhead(address()); }
     /** @return a {@link NkConfigStackStyleItemElement}.Buffer view of the {@code elements} field. */
-    @NativeType("struct nk_config_stack_style_item_element[16]")
-    public NkConfigStackStyleItemElement.Buffer elements() { return nelements(address()); }
+    public @NativeType("struct nk_config_stack_style_item_element[16]") NkConfigStackStyleItemElement.Buffer elements() { return nelements(address()); }
     /** @return a {@link NkConfigStackStyleItemElement} view of the struct at the specified index of the {@code elements} field. */
-    @NativeType("struct nk_config_stack_style_item_element")
-    public NkConfigStackStyleItemElement elements(int index) { return nelements(address(), index); }
+    public @NativeType("struct nk_config_stack_style_item_element") NkConfigStackStyleItemElement elements(int index) { return nelements(address(), index); }
 
     // -----------------------------------
 
@@ -110,14 +109,12 @@ class NkConfigStackStyleItem extends Struct<NkConfigStackStyleItem> {
 
     // -----------------------------------
 
-    /** Unsafe version of {@link #head}. */
+    /** Unsafe version of {@link #head() head}. */
     public static int nhead(long struct) { return memGetInt(struct + NkConfigStackStyleItem.HEAD); }
-    /** Unsafe version of {@link #elements}. */
+    /** Unsafe version of {@link #elements() elements}. */
     public static NkConfigStackStyleItemElement.Buffer nelements(long struct) { return NkConfigStackStyleItemElement.create(struct + NkConfigStackStyleItem.ELEMENTS, 16); }
     /** Unsafe version of {@link #elements(int) elements}. */
-    public static NkConfigStackStyleItemElement nelements(long struct, int index) {
-        return NkConfigStackStyleItemElement.create(struct + NkConfigStackStyleItem.ELEMENTS + check(index, 16) * NkConfigStackStyleItemElement.SIZEOF);
-    }
+    public static NkConfigStackStyleItemElement nelements(long struct, int index) { return NkConfigStackStyleItemElement.create(struct + NkConfigStackStyleItem.ELEMENTS + check(index, 16) * NkConfigStackStyleItemElement.SIZEOF); }
 
     // -----------------------------------
 
@@ -165,11 +162,9 @@ class NkConfigStackStyleItem extends Struct<NkConfigStackStyleItem> {
         /** @return the value of the {@code head} field. */
         public int head() { return NkConfigStackStyleItem.nhead(address()); }
         /** @return a {@link NkConfigStackStyleItemElement}.Buffer view of the {@code elements} field. */
-        @NativeType("struct nk_config_stack_style_item_element[16]")
-        public NkConfigStackStyleItemElement.Buffer elements() { return NkConfigStackStyleItem.nelements(address()); }
+        public @NativeType("struct nk_config_stack_style_item_element[16]") NkConfigStackStyleItemElement.Buffer elements() { return NkConfigStackStyleItem.nelements(address()); }
         /** @return a {@link NkConfigStackStyleItemElement} view of the struct at the specified index of the {@code elements} field. */
-        @NativeType("struct nk_config_stack_style_item_element")
-        public NkConfigStackStyleItemElement elements(int index) { return NkConfigStackStyleItem.nelements(address(), index); }
+        public @NativeType("struct nk_config_stack_style_item_element") NkConfigStackStyleItemElement elements(int index) { return NkConfigStackStyleItem.nelements(address(), index); }
 
     }
 

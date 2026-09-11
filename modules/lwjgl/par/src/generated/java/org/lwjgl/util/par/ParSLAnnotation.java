@@ -39,7 +39,7 @@ public class ParSLAnnotation extends Struct<ParSLAnnotation> {
         SPINE_TO_EDGE_Y;
 
     static {
-        Layout layout = __struct(
+        var layout = __struct(
             __member(4),
             __member(4),
             __member(4),
@@ -71,7 +71,8 @@ public class ParSLAnnotation extends Struct<ParSLAnnotation> {
      * <p>The created instance holds a strong reference to the container object.</p>
      */
     public ParSLAnnotation(ByteBuffer container) {
-        super(memAddress(container), __checkContainer(container, SIZEOF));
+        __checkContainer(container, SIZEOF);
+        super(memAddress(container), container);
     }
 
     @Override
@@ -115,13 +116,13 @@ public class ParSLAnnotation extends Struct<ParSLAnnotation> {
 
     // -----------------------------------
 
-    /** Unsafe version of {@link #u_along_curve}. */
+    /** Unsafe version of {@link #u_along_curve() u_along_curve}. */
     public static float nu_along_curve(long struct) { return memGetFloat(struct + ParSLAnnotation.U_ALONG_CURVE); }
-    /** Unsafe version of {@link #v_across_curve}. */
+    /** Unsafe version of {@link #v_across_curve() v_across_curve}. */
     public static float nv_across_curve(long struct) { return memGetFloat(struct + ParSLAnnotation.V_ACROSS_CURVE); }
-    /** Unsafe version of {@link #spine_to_edge_x}. */
+    /** Unsafe version of {@link #spine_to_edge_x() spine_to_edge_x}. */
     public static float nspine_to_edge_x(long struct) { return memGetFloat(struct + ParSLAnnotation.SPINE_TO_EDGE_X); }
-    /** Unsafe version of {@link #spine_to_edge_y}. */
+    /** Unsafe version of {@link #spine_to_edge_y() spine_to_edge_y}. */
     public static float nspine_to_edge_y(long struct) { return memGetFloat(struct + ParSLAnnotation.SPINE_TO_EDGE_Y); }
 
     // -----------------------------------

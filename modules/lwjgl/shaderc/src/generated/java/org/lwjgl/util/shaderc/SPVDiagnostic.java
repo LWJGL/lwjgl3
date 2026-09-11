@@ -13,7 +13,6 @@ import org.lwjgl.*;
 import org.lwjgl.system.*;
 
 import static org.lwjgl.system.MemoryUtil.*;
-import static org.lwjgl.system.MemoryStack.*;
 
 /**
  * <pre><code>
@@ -41,7 +40,7 @@ public class SPVDiagnostic extends Struct<SPVDiagnostic> implements NativeResour
     static {
         SPVPosition.createSafe(NULL);
 
-        Layout layout = __struct(
+        var layout = __struct(
             __member(SPVPosition.SIZEOF, SPVPosition.ALIGNOF),
             __member(POINTER_SIZE),
             __member(1)
@@ -71,24 +70,21 @@ public class SPVDiagnostic extends Struct<SPVDiagnostic> implements NativeResour
      * <p>The created instance holds a strong reference to the container object.</p>
      */
     public SPVDiagnostic(ByteBuffer container) {
-        super(memAddress(container), __checkContainer(container, SIZEOF));
+        __checkContainer(container, SIZEOF);
+        super(memAddress(container), container);
     }
 
     @Override
     public int sizeof() { return SIZEOF; }
 
     /** @return a {@link SPVPosition} view of the {@code position} field. */
-    @NativeType("spv_position_t")
-    public SPVPosition position$() { return nposition$(address()); }
+    public @NativeType("spv_position_t") SPVPosition position$() { return nposition$(address()); }
     /** @return a {@link ByteBuffer} view of the null-terminated string pointed to by the {@code error} field. */
-    @NativeType("char *")
-    public ByteBuffer error() { return nerror(address()); }
+    public @NativeType("char *") ByteBuffer error() { return nerror(address()); }
     /** @return the null-terminated string pointed to by the {@code error} field. */
-    @NativeType("char *")
-    public String errorString() { return nerrorString(address()); }
+    public @NativeType("char *") String errorString() { return nerrorString(address()); }
     /** @return the value of the {@code isTextSource} field. */
-    @NativeType("bool")
-    public boolean isTextSource() { return nisTextSource(address()); }
+    public @NativeType("bool") boolean isTextSource() { return nisTextSource(address()); }
 
     // -----------------------------------
 
@@ -104,7 +100,7 @@ public class SPVDiagnostic extends Struct<SPVDiagnostic> implements NativeResour
 
     /** Returns a new {@code SPVDiagnostic} instance allocated with {@link BufferUtils}. */
     public static SPVDiagnostic create() {
-        ByteBuffer container = BufferUtils.createByteBuffer(SIZEOF);
+        var container = BufferUtils.createByteBuffer(SIZEOF);
         return new SPVDiagnostic(memAddress(container), container);
     }
 
@@ -142,7 +138,7 @@ public class SPVDiagnostic extends Struct<SPVDiagnostic> implements NativeResour
      * @param capacity the buffer capacity
      */
     public static SPVDiagnostic.Buffer create(int capacity) {
-        ByteBuffer container = __create(capacity, SIZEOF);
+        var container = __create(capacity, SIZEOF);
         return new Buffer(memAddress(container), container, -1, 0, capacity, capacity);
     }
 
@@ -201,13 +197,13 @@ public class SPVDiagnostic extends Struct<SPVDiagnostic> implements NativeResour
 
     // -----------------------------------
 
-    /** Unsafe version of {@link #position$}. */
+    /** Unsafe version of {@link #position$() position$}. */
     public static SPVPosition nposition$(long struct) { return SPVPosition.create(struct + SPVDiagnostic.POSITION); }
-    /** Unsafe version of {@link #error}. */
+    /** Unsafe version of {@link #error() error}. */
     public static ByteBuffer nerror(long struct) { return memByteBufferNT1(memGetAddress(struct + SPVDiagnostic.ERROR)); }
-    /** Unsafe version of {@link #errorString}. */
+    /** Unsafe version of {@link #errorString() errorString}. */
     public static String nerrorString(long struct) { return memUTF8(memGetAddress(struct + SPVDiagnostic.ERROR)); }
-    /** Unsafe version of {@link #isTextSource}. */
+    /** Unsafe version of {@link #isTextSource() isTextSource}. */
     public static boolean nisTextSource(long struct) { return memGetByte(struct + SPVDiagnostic.ISTEXTSOURCE) != 0; }
 
     // -----------------------------------
@@ -254,17 +250,13 @@ public class SPVDiagnostic extends Struct<SPVDiagnostic> implements NativeResour
         }
 
         /** @return a {@link SPVPosition} view of the {@code position} field. */
-        @NativeType("spv_position_t")
-        public SPVPosition position$() { return SPVDiagnostic.nposition$(address()); }
+        public @NativeType("spv_position_t") SPVPosition position$() { return SPVDiagnostic.nposition$(address()); }
         /** @return a {@link ByteBuffer} view of the null-terminated string pointed to by the {@code error} field. */
-        @NativeType("char *")
-        public ByteBuffer error() { return SPVDiagnostic.nerror(address()); }
+        public @NativeType("char *") ByteBuffer error() { return SPVDiagnostic.nerror(address()); }
         /** @return the null-terminated string pointed to by the {@code error} field. */
-        @NativeType("char *")
-        public String errorString() { return SPVDiagnostic.nerrorString(address()); }
+        public @NativeType("char *") String errorString() { return SPVDiagnostic.nerrorString(address()); }
         /** @return the value of the {@code isTextSource} field. */
-        @NativeType("bool")
-        public boolean isTextSource() { return SPVDiagnostic.nisTextSource(address()); }
+        public @NativeType("bool") boolean isTextSource() { return SPVDiagnostic.nisTextSource(address()); }
 
     }
 

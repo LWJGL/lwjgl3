@@ -6,19 +6,19 @@
 #include "common_tools.h"
 #include "opengl.h"
 
-typedef void (APIENTRY *glPointParameteriNVPROC) (jint, jint);
-typedef void (APIENTRY *glPointParameterivNVPROC) (jint, uintptr_t);
+typedef void (*glPointParameteriNVPROC) (jint, jint);
+typedef void (*glPointParameterivNVPROC) (jint, uintptr_t);
 
 EXTERN_C_ENTER
 
 JNIEXPORT void JNICALL Java_org_lwjgl_opengl_NVPointSprite_glPointParameteriNV(JNIEnv *__env, jclass clazz, jint pname, jint param) {
-    glPointParameteriNVPROC glPointParameteriNV = (glPointParameteriNVPROC)tlsGetFunction(2157);
+    glPointParameteriNVPROC glPointParameteriNV = (glPointParameteriNVPROC)tlsGetFunction(2161);
     UNUSED_PARAM(clazz)
     glPointParameteriNV(pname, param);
 }
 
-JNIEXPORT void JNICALL Java_org_lwjgl_opengl_NVPointSprite_nglPointParameterivNV__IJ(JNIEnv *__env, jclass clazz, jint pname, jlong paramsAddress) {
-    glPointParameterivNVPROC glPointParameterivNV = (glPointParameterivNVPROC)tlsGetFunction(2158);
+JNIEXPORT void JNICALL Java_org_lwjgl_opengl_NVPointSprite_nglPointParameterivNV(JNIEnv *__env, jclass clazz, jint pname, jlong paramsAddress) {
+    glPointParameterivNVPROC glPointParameterivNV = (glPointParameterivNVPROC)tlsGetFunction(2162);
     uintptr_t params = (uintptr_t)paramsAddress;
     UNUSED_PARAM(clazz)
     glPointParameterivNV(pname, params);

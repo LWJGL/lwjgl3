@@ -13,7 +13,6 @@ import org.lwjgl.*;
 import org.lwjgl.system.*;
 
 import static org.lwjgl.system.MemoryUtil.*;
-import static org.lwjgl.system.MemoryStack.*;
 
 /**
  * <pre>{@code
@@ -76,7 +75,7 @@ public class VkPhysicalDeviceDescriptorIndexingFeatures extends Struct<VkPhysica
         RUNTIMEDESCRIPTORARRAY;
 
     static {
-        Layout layout = __struct(
+        var layout = __struct(
             __member(4),
             __member(POINTER_SIZE),
             __member(4),
@@ -144,78 +143,57 @@ public class VkPhysicalDeviceDescriptorIndexingFeatures extends Struct<VkPhysica
      * <p>The created instance holds a strong reference to the container object.</p>
      */
     public VkPhysicalDeviceDescriptorIndexingFeatures(ByteBuffer container) {
-        super(memAddress(container), __checkContainer(container, SIZEOF));
+        __checkContainer(container, SIZEOF);
+        super(memAddress(container), container);
     }
 
     @Override
     public int sizeof() { return SIZEOF; }
 
     /** @return the value of the {@code sType} field. */
-    @NativeType("VkStructureType")
-    public int sType() { return nsType(address()); }
+    public @NativeType("VkStructureType") int sType() { return nsType(address()); }
     /** @return the value of the {@code pNext} field. */
-    @NativeType("void *")
-    public long pNext() { return npNext(address()); }
+    public @NativeType("void *") long pNext() { return npNext(address()); }
     /** @return the value of the {@code shaderInputAttachmentArrayDynamicIndexing} field. */
-    @NativeType("VkBool32")
-    public boolean shaderInputAttachmentArrayDynamicIndexing() { return nshaderInputAttachmentArrayDynamicIndexing(address()) != 0; }
+    public @NativeType("VkBool32") boolean shaderInputAttachmentArrayDynamicIndexing() { return nshaderInputAttachmentArrayDynamicIndexing(address()) != 0; }
     /** @return the value of the {@code shaderUniformTexelBufferArrayDynamicIndexing} field. */
-    @NativeType("VkBool32")
-    public boolean shaderUniformTexelBufferArrayDynamicIndexing() { return nshaderUniformTexelBufferArrayDynamicIndexing(address()) != 0; }
+    public @NativeType("VkBool32") boolean shaderUniformTexelBufferArrayDynamicIndexing() { return nshaderUniformTexelBufferArrayDynamicIndexing(address()) != 0; }
     /** @return the value of the {@code shaderStorageTexelBufferArrayDynamicIndexing} field. */
-    @NativeType("VkBool32")
-    public boolean shaderStorageTexelBufferArrayDynamicIndexing() { return nshaderStorageTexelBufferArrayDynamicIndexing(address()) != 0; }
+    public @NativeType("VkBool32") boolean shaderStorageTexelBufferArrayDynamicIndexing() { return nshaderStorageTexelBufferArrayDynamicIndexing(address()) != 0; }
     /** @return the value of the {@code shaderUniformBufferArrayNonUniformIndexing} field. */
-    @NativeType("VkBool32")
-    public boolean shaderUniformBufferArrayNonUniformIndexing() { return nshaderUniformBufferArrayNonUniformIndexing(address()) != 0; }
+    public @NativeType("VkBool32") boolean shaderUniformBufferArrayNonUniformIndexing() { return nshaderUniformBufferArrayNonUniformIndexing(address()) != 0; }
     /** @return the value of the {@code shaderSampledImageArrayNonUniformIndexing} field. */
-    @NativeType("VkBool32")
-    public boolean shaderSampledImageArrayNonUniformIndexing() { return nshaderSampledImageArrayNonUniformIndexing(address()) != 0; }
+    public @NativeType("VkBool32") boolean shaderSampledImageArrayNonUniformIndexing() { return nshaderSampledImageArrayNonUniformIndexing(address()) != 0; }
     /** @return the value of the {@code shaderStorageBufferArrayNonUniformIndexing} field. */
-    @NativeType("VkBool32")
-    public boolean shaderStorageBufferArrayNonUniformIndexing() { return nshaderStorageBufferArrayNonUniformIndexing(address()) != 0; }
+    public @NativeType("VkBool32") boolean shaderStorageBufferArrayNonUniformIndexing() { return nshaderStorageBufferArrayNonUniformIndexing(address()) != 0; }
     /** @return the value of the {@code shaderStorageImageArrayNonUniformIndexing} field. */
-    @NativeType("VkBool32")
-    public boolean shaderStorageImageArrayNonUniformIndexing() { return nshaderStorageImageArrayNonUniformIndexing(address()) != 0; }
+    public @NativeType("VkBool32") boolean shaderStorageImageArrayNonUniformIndexing() { return nshaderStorageImageArrayNonUniformIndexing(address()) != 0; }
     /** @return the value of the {@code shaderInputAttachmentArrayNonUniformIndexing} field. */
-    @NativeType("VkBool32")
-    public boolean shaderInputAttachmentArrayNonUniformIndexing() { return nshaderInputAttachmentArrayNonUniformIndexing(address()) != 0; }
+    public @NativeType("VkBool32") boolean shaderInputAttachmentArrayNonUniformIndexing() { return nshaderInputAttachmentArrayNonUniformIndexing(address()) != 0; }
     /** @return the value of the {@code shaderUniformTexelBufferArrayNonUniformIndexing} field. */
-    @NativeType("VkBool32")
-    public boolean shaderUniformTexelBufferArrayNonUniformIndexing() { return nshaderUniformTexelBufferArrayNonUniformIndexing(address()) != 0; }
+    public @NativeType("VkBool32") boolean shaderUniformTexelBufferArrayNonUniformIndexing() { return nshaderUniformTexelBufferArrayNonUniformIndexing(address()) != 0; }
     /** @return the value of the {@code shaderStorageTexelBufferArrayNonUniformIndexing} field. */
-    @NativeType("VkBool32")
-    public boolean shaderStorageTexelBufferArrayNonUniformIndexing() { return nshaderStorageTexelBufferArrayNonUniformIndexing(address()) != 0; }
+    public @NativeType("VkBool32") boolean shaderStorageTexelBufferArrayNonUniformIndexing() { return nshaderStorageTexelBufferArrayNonUniformIndexing(address()) != 0; }
     /** @return the value of the {@code descriptorBindingUniformBufferUpdateAfterBind} field. */
-    @NativeType("VkBool32")
-    public boolean descriptorBindingUniformBufferUpdateAfterBind() { return ndescriptorBindingUniformBufferUpdateAfterBind(address()) != 0; }
+    public @NativeType("VkBool32") boolean descriptorBindingUniformBufferUpdateAfterBind() { return ndescriptorBindingUniformBufferUpdateAfterBind(address()) != 0; }
     /** @return the value of the {@code descriptorBindingSampledImageUpdateAfterBind} field. */
-    @NativeType("VkBool32")
-    public boolean descriptorBindingSampledImageUpdateAfterBind() { return ndescriptorBindingSampledImageUpdateAfterBind(address()) != 0; }
+    public @NativeType("VkBool32") boolean descriptorBindingSampledImageUpdateAfterBind() { return ndescriptorBindingSampledImageUpdateAfterBind(address()) != 0; }
     /** @return the value of the {@code descriptorBindingStorageImageUpdateAfterBind} field. */
-    @NativeType("VkBool32")
-    public boolean descriptorBindingStorageImageUpdateAfterBind() { return ndescriptorBindingStorageImageUpdateAfterBind(address()) != 0; }
+    public @NativeType("VkBool32") boolean descriptorBindingStorageImageUpdateAfterBind() { return ndescriptorBindingStorageImageUpdateAfterBind(address()) != 0; }
     /** @return the value of the {@code descriptorBindingStorageBufferUpdateAfterBind} field. */
-    @NativeType("VkBool32")
-    public boolean descriptorBindingStorageBufferUpdateAfterBind() { return ndescriptorBindingStorageBufferUpdateAfterBind(address()) != 0; }
+    public @NativeType("VkBool32") boolean descriptorBindingStorageBufferUpdateAfterBind() { return ndescriptorBindingStorageBufferUpdateAfterBind(address()) != 0; }
     /** @return the value of the {@code descriptorBindingUniformTexelBufferUpdateAfterBind} field. */
-    @NativeType("VkBool32")
-    public boolean descriptorBindingUniformTexelBufferUpdateAfterBind() { return ndescriptorBindingUniformTexelBufferUpdateAfterBind(address()) != 0; }
+    public @NativeType("VkBool32") boolean descriptorBindingUniformTexelBufferUpdateAfterBind() { return ndescriptorBindingUniformTexelBufferUpdateAfterBind(address()) != 0; }
     /** @return the value of the {@code descriptorBindingStorageTexelBufferUpdateAfterBind} field. */
-    @NativeType("VkBool32")
-    public boolean descriptorBindingStorageTexelBufferUpdateAfterBind() { return ndescriptorBindingStorageTexelBufferUpdateAfterBind(address()) != 0; }
+    public @NativeType("VkBool32") boolean descriptorBindingStorageTexelBufferUpdateAfterBind() { return ndescriptorBindingStorageTexelBufferUpdateAfterBind(address()) != 0; }
     /** @return the value of the {@code descriptorBindingUpdateUnusedWhilePending} field. */
-    @NativeType("VkBool32")
-    public boolean descriptorBindingUpdateUnusedWhilePending() { return ndescriptorBindingUpdateUnusedWhilePending(address()) != 0; }
+    public @NativeType("VkBool32") boolean descriptorBindingUpdateUnusedWhilePending() { return ndescriptorBindingUpdateUnusedWhilePending(address()) != 0; }
     /** @return the value of the {@code descriptorBindingPartiallyBound} field. */
-    @NativeType("VkBool32")
-    public boolean descriptorBindingPartiallyBound() { return ndescriptorBindingPartiallyBound(address()) != 0; }
+    public @NativeType("VkBool32") boolean descriptorBindingPartiallyBound() { return ndescriptorBindingPartiallyBound(address()) != 0; }
     /** @return the value of the {@code descriptorBindingVariableDescriptorCount} field. */
-    @NativeType("VkBool32")
-    public boolean descriptorBindingVariableDescriptorCount() { return ndescriptorBindingVariableDescriptorCount(address()) != 0; }
+    public @NativeType("VkBool32") boolean descriptorBindingVariableDescriptorCount() { return ndescriptorBindingVariableDescriptorCount(address()) != 0; }
     /** @return the value of the {@code runtimeDescriptorArray} field. */
-    @NativeType("VkBool32")
-    public boolean runtimeDescriptorArray() { return nruntimeDescriptorArray(address()) != 0; }
+    public @NativeType("VkBool32") boolean runtimeDescriptorArray() { return nruntimeDescriptorArray(address()) != 0; }
 
     /** Sets the specified value to the {@code sType} field. */
     public VkPhysicalDeviceDescriptorIndexingFeatures sType(@NativeType("VkStructureType") int value) { nsType(address(), value); return this; }
@@ -311,7 +289,6 @@ public class VkPhysicalDeviceDescriptorIndexingFeatures extends Struct<VkPhysica
         descriptorBindingPartiallyBound(descriptorBindingPartiallyBound);
         descriptorBindingVariableDescriptorCount(descriptorBindingVariableDescriptorCount);
         runtimeDescriptorArray(runtimeDescriptorArray);
-
         return this;
     }
 
@@ -341,7 +318,7 @@ public class VkPhysicalDeviceDescriptorIndexingFeatures extends Struct<VkPhysica
 
     /** Returns a new {@code VkPhysicalDeviceDescriptorIndexingFeatures} instance allocated with {@link BufferUtils}. */
     public static VkPhysicalDeviceDescriptorIndexingFeatures create() {
-        ByteBuffer container = BufferUtils.createByteBuffer(SIZEOF);
+        var container = BufferUtils.createByteBuffer(SIZEOF);
         return new VkPhysicalDeviceDescriptorIndexingFeatures(memAddress(container), container);
     }
 
@@ -379,7 +356,7 @@ public class VkPhysicalDeviceDescriptorIndexingFeatures extends Struct<VkPhysica
      * @param capacity the buffer capacity
      */
     public static VkPhysicalDeviceDescriptorIndexingFeatures.Buffer create(int capacity) {
-        ByteBuffer container = __create(capacity, SIZEOF);
+        var container = __create(capacity, SIZEOF);
         return new Buffer(memAddress(container), container, -1, 0, capacity, capacity);
     }
 
@@ -438,49 +415,49 @@ public class VkPhysicalDeviceDescriptorIndexingFeatures extends Struct<VkPhysica
 
     // -----------------------------------
 
-    /** Unsafe version of {@link #sType}. */
+    /** Unsafe version of {@link #sType() sType}. */
     public static int nsType(long struct) { return memGetInt(struct + VkPhysicalDeviceDescriptorIndexingFeatures.STYPE); }
-    /** Unsafe version of {@link #pNext}. */
+    /** Unsafe version of {@link #pNext() pNext}. */
     public static long npNext(long struct) { return memGetAddress(struct + VkPhysicalDeviceDescriptorIndexingFeatures.PNEXT); }
-    /** Unsafe version of {@link #shaderInputAttachmentArrayDynamicIndexing}. */
+    /** Unsafe version of {@link #shaderInputAttachmentArrayDynamicIndexing() shaderInputAttachmentArrayDynamicIndexing}. */
     public static int nshaderInputAttachmentArrayDynamicIndexing(long struct) { return memGetInt(struct + VkPhysicalDeviceDescriptorIndexingFeatures.SHADERINPUTATTACHMENTARRAYDYNAMICINDEXING); }
-    /** Unsafe version of {@link #shaderUniformTexelBufferArrayDynamicIndexing}. */
+    /** Unsafe version of {@link #shaderUniformTexelBufferArrayDynamicIndexing() shaderUniformTexelBufferArrayDynamicIndexing}. */
     public static int nshaderUniformTexelBufferArrayDynamicIndexing(long struct) { return memGetInt(struct + VkPhysicalDeviceDescriptorIndexingFeatures.SHADERUNIFORMTEXELBUFFERARRAYDYNAMICINDEXING); }
-    /** Unsafe version of {@link #shaderStorageTexelBufferArrayDynamicIndexing}. */
+    /** Unsafe version of {@link #shaderStorageTexelBufferArrayDynamicIndexing() shaderStorageTexelBufferArrayDynamicIndexing}. */
     public static int nshaderStorageTexelBufferArrayDynamicIndexing(long struct) { return memGetInt(struct + VkPhysicalDeviceDescriptorIndexingFeatures.SHADERSTORAGETEXELBUFFERARRAYDYNAMICINDEXING); }
-    /** Unsafe version of {@link #shaderUniformBufferArrayNonUniformIndexing}. */
+    /** Unsafe version of {@link #shaderUniformBufferArrayNonUniformIndexing() shaderUniformBufferArrayNonUniformIndexing}. */
     public static int nshaderUniformBufferArrayNonUniformIndexing(long struct) { return memGetInt(struct + VkPhysicalDeviceDescriptorIndexingFeatures.SHADERUNIFORMBUFFERARRAYNONUNIFORMINDEXING); }
-    /** Unsafe version of {@link #shaderSampledImageArrayNonUniformIndexing}. */
+    /** Unsafe version of {@link #shaderSampledImageArrayNonUniformIndexing() shaderSampledImageArrayNonUniformIndexing}. */
     public static int nshaderSampledImageArrayNonUniformIndexing(long struct) { return memGetInt(struct + VkPhysicalDeviceDescriptorIndexingFeatures.SHADERSAMPLEDIMAGEARRAYNONUNIFORMINDEXING); }
-    /** Unsafe version of {@link #shaderStorageBufferArrayNonUniformIndexing}. */
+    /** Unsafe version of {@link #shaderStorageBufferArrayNonUniformIndexing() shaderStorageBufferArrayNonUniformIndexing}. */
     public static int nshaderStorageBufferArrayNonUniformIndexing(long struct) { return memGetInt(struct + VkPhysicalDeviceDescriptorIndexingFeatures.SHADERSTORAGEBUFFERARRAYNONUNIFORMINDEXING); }
-    /** Unsafe version of {@link #shaderStorageImageArrayNonUniformIndexing}. */
+    /** Unsafe version of {@link #shaderStorageImageArrayNonUniformIndexing() shaderStorageImageArrayNonUniformIndexing}. */
     public static int nshaderStorageImageArrayNonUniformIndexing(long struct) { return memGetInt(struct + VkPhysicalDeviceDescriptorIndexingFeatures.SHADERSTORAGEIMAGEARRAYNONUNIFORMINDEXING); }
-    /** Unsafe version of {@link #shaderInputAttachmentArrayNonUniformIndexing}. */
+    /** Unsafe version of {@link #shaderInputAttachmentArrayNonUniformIndexing() shaderInputAttachmentArrayNonUniformIndexing}. */
     public static int nshaderInputAttachmentArrayNonUniformIndexing(long struct) { return memGetInt(struct + VkPhysicalDeviceDescriptorIndexingFeatures.SHADERINPUTATTACHMENTARRAYNONUNIFORMINDEXING); }
-    /** Unsafe version of {@link #shaderUniformTexelBufferArrayNonUniformIndexing}. */
+    /** Unsafe version of {@link #shaderUniformTexelBufferArrayNonUniformIndexing() shaderUniformTexelBufferArrayNonUniformIndexing}. */
     public static int nshaderUniformTexelBufferArrayNonUniformIndexing(long struct) { return memGetInt(struct + VkPhysicalDeviceDescriptorIndexingFeatures.SHADERUNIFORMTEXELBUFFERARRAYNONUNIFORMINDEXING); }
-    /** Unsafe version of {@link #shaderStorageTexelBufferArrayNonUniformIndexing}. */
+    /** Unsafe version of {@link #shaderStorageTexelBufferArrayNonUniformIndexing() shaderStorageTexelBufferArrayNonUniformIndexing}. */
     public static int nshaderStorageTexelBufferArrayNonUniformIndexing(long struct) { return memGetInt(struct + VkPhysicalDeviceDescriptorIndexingFeatures.SHADERSTORAGETEXELBUFFERARRAYNONUNIFORMINDEXING); }
-    /** Unsafe version of {@link #descriptorBindingUniformBufferUpdateAfterBind}. */
+    /** Unsafe version of {@link #descriptorBindingUniformBufferUpdateAfterBind() descriptorBindingUniformBufferUpdateAfterBind}. */
     public static int ndescriptorBindingUniformBufferUpdateAfterBind(long struct) { return memGetInt(struct + VkPhysicalDeviceDescriptorIndexingFeatures.DESCRIPTORBINDINGUNIFORMBUFFERUPDATEAFTERBIND); }
-    /** Unsafe version of {@link #descriptorBindingSampledImageUpdateAfterBind}. */
+    /** Unsafe version of {@link #descriptorBindingSampledImageUpdateAfterBind() descriptorBindingSampledImageUpdateAfterBind}. */
     public static int ndescriptorBindingSampledImageUpdateAfterBind(long struct) { return memGetInt(struct + VkPhysicalDeviceDescriptorIndexingFeatures.DESCRIPTORBINDINGSAMPLEDIMAGEUPDATEAFTERBIND); }
-    /** Unsafe version of {@link #descriptorBindingStorageImageUpdateAfterBind}. */
+    /** Unsafe version of {@link #descriptorBindingStorageImageUpdateAfterBind() descriptorBindingStorageImageUpdateAfterBind}. */
     public static int ndescriptorBindingStorageImageUpdateAfterBind(long struct) { return memGetInt(struct + VkPhysicalDeviceDescriptorIndexingFeatures.DESCRIPTORBINDINGSTORAGEIMAGEUPDATEAFTERBIND); }
-    /** Unsafe version of {@link #descriptorBindingStorageBufferUpdateAfterBind}. */
+    /** Unsafe version of {@link #descriptorBindingStorageBufferUpdateAfterBind() descriptorBindingStorageBufferUpdateAfterBind}. */
     public static int ndescriptorBindingStorageBufferUpdateAfterBind(long struct) { return memGetInt(struct + VkPhysicalDeviceDescriptorIndexingFeatures.DESCRIPTORBINDINGSTORAGEBUFFERUPDATEAFTERBIND); }
-    /** Unsafe version of {@link #descriptorBindingUniformTexelBufferUpdateAfterBind}. */
+    /** Unsafe version of {@link #descriptorBindingUniformTexelBufferUpdateAfterBind() descriptorBindingUniformTexelBufferUpdateAfterBind}. */
     public static int ndescriptorBindingUniformTexelBufferUpdateAfterBind(long struct) { return memGetInt(struct + VkPhysicalDeviceDescriptorIndexingFeatures.DESCRIPTORBINDINGUNIFORMTEXELBUFFERUPDATEAFTERBIND); }
-    /** Unsafe version of {@link #descriptorBindingStorageTexelBufferUpdateAfterBind}. */
+    /** Unsafe version of {@link #descriptorBindingStorageTexelBufferUpdateAfterBind() descriptorBindingStorageTexelBufferUpdateAfterBind}. */
     public static int ndescriptorBindingStorageTexelBufferUpdateAfterBind(long struct) { return memGetInt(struct + VkPhysicalDeviceDescriptorIndexingFeatures.DESCRIPTORBINDINGSTORAGETEXELBUFFERUPDATEAFTERBIND); }
-    /** Unsafe version of {@link #descriptorBindingUpdateUnusedWhilePending}. */
+    /** Unsafe version of {@link #descriptorBindingUpdateUnusedWhilePending() descriptorBindingUpdateUnusedWhilePending}. */
     public static int ndescriptorBindingUpdateUnusedWhilePending(long struct) { return memGetInt(struct + VkPhysicalDeviceDescriptorIndexingFeatures.DESCRIPTORBINDINGUPDATEUNUSEDWHILEPENDING); }
-    /** Unsafe version of {@link #descriptorBindingPartiallyBound}. */
+    /** Unsafe version of {@link #descriptorBindingPartiallyBound() descriptorBindingPartiallyBound}. */
     public static int ndescriptorBindingPartiallyBound(long struct) { return memGetInt(struct + VkPhysicalDeviceDescriptorIndexingFeatures.DESCRIPTORBINDINGPARTIALLYBOUND); }
-    /** Unsafe version of {@link #descriptorBindingVariableDescriptorCount}. */
+    /** Unsafe version of {@link #descriptorBindingVariableDescriptorCount() descriptorBindingVariableDescriptorCount}. */
     public static int ndescriptorBindingVariableDescriptorCount(long struct) { return memGetInt(struct + VkPhysicalDeviceDescriptorIndexingFeatures.DESCRIPTORBINDINGVARIABLEDESCRIPTORCOUNT); }
-    /** Unsafe version of {@link #runtimeDescriptorArray}. */
+    /** Unsafe version of {@link #runtimeDescriptorArray() runtimeDescriptorArray}. */
     public static int nruntimeDescriptorArray(long struct) { return memGetInt(struct + VkPhysicalDeviceDescriptorIndexingFeatures.RUNTIMEDESCRIPTORARRAY); }
 
     /** Unsafe version of {@link #sType(int) sType}. */
@@ -572,71 +549,49 @@ public class VkPhysicalDeviceDescriptorIndexingFeatures extends Struct<VkPhysica
         }
 
         /** @return the value of the {@code sType} field. */
-        @NativeType("VkStructureType")
-        public int sType() { return VkPhysicalDeviceDescriptorIndexingFeatures.nsType(address()); }
+        public @NativeType("VkStructureType") int sType() { return VkPhysicalDeviceDescriptorIndexingFeatures.nsType(address()); }
         /** @return the value of the {@code pNext} field. */
-        @NativeType("void *")
-        public long pNext() { return VkPhysicalDeviceDescriptorIndexingFeatures.npNext(address()); }
+        public @NativeType("void *") long pNext() { return VkPhysicalDeviceDescriptorIndexingFeatures.npNext(address()); }
         /** @return the value of the {@code shaderInputAttachmentArrayDynamicIndexing} field. */
-        @NativeType("VkBool32")
-        public boolean shaderInputAttachmentArrayDynamicIndexing() { return VkPhysicalDeviceDescriptorIndexingFeatures.nshaderInputAttachmentArrayDynamicIndexing(address()) != 0; }
+        public @NativeType("VkBool32") boolean shaderInputAttachmentArrayDynamicIndexing() { return VkPhysicalDeviceDescriptorIndexingFeatures.nshaderInputAttachmentArrayDynamicIndexing(address()) != 0; }
         /** @return the value of the {@code shaderUniformTexelBufferArrayDynamicIndexing} field. */
-        @NativeType("VkBool32")
-        public boolean shaderUniformTexelBufferArrayDynamicIndexing() { return VkPhysicalDeviceDescriptorIndexingFeatures.nshaderUniformTexelBufferArrayDynamicIndexing(address()) != 0; }
+        public @NativeType("VkBool32") boolean shaderUniformTexelBufferArrayDynamicIndexing() { return VkPhysicalDeviceDescriptorIndexingFeatures.nshaderUniformTexelBufferArrayDynamicIndexing(address()) != 0; }
         /** @return the value of the {@code shaderStorageTexelBufferArrayDynamicIndexing} field. */
-        @NativeType("VkBool32")
-        public boolean shaderStorageTexelBufferArrayDynamicIndexing() { return VkPhysicalDeviceDescriptorIndexingFeatures.nshaderStorageTexelBufferArrayDynamicIndexing(address()) != 0; }
+        public @NativeType("VkBool32") boolean shaderStorageTexelBufferArrayDynamicIndexing() { return VkPhysicalDeviceDescriptorIndexingFeatures.nshaderStorageTexelBufferArrayDynamicIndexing(address()) != 0; }
         /** @return the value of the {@code shaderUniformBufferArrayNonUniformIndexing} field. */
-        @NativeType("VkBool32")
-        public boolean shaderUniformBufferArrayNonUniformIndexing() { return VkPhysicalDeviceDescriptorIndexingFeatures.nshaderUniformBufferArrayNonUniformIndexing(address()) != 0; }
+        public @NativeType("VkBool32") boolean shaderUniformBufferArrayNonUniformIndexing() { return VkPhysicalDeviceDescriptorIndexingFeatures.nshaderUniformBufferArrayNonUniformIndexing(address()) != 0; }
         /** @return the value of the {@code shaderSampledImageArrayNonUniformIndexing} field. */
-        @NativeType("VkBool32")
-        public boolean shaderSampledImageArrayNonUniformIndexing() { return VkPhysicalDeviceDescriptorIndexingFeatures.nshaderSampledImageArrayNonUniformIndexing(address()) != 0; }
+        public @NativeType("VkBool32") boolean shaderSampledImageArrayNonUniformIndexing() { return VkPhysicalDeviceDescriptorIndexingFeatures.nshaderSampledImageArrayNonUniformIndexing(address()) != 0; }
         /** @return the value of the {@code shaderStorageBufferArrayNonUniformIndexing} field. */
-        @NativeType("VkBool32")
-        public boolean shaderStorageBufferArrayNonUniformIndexing() { return VkPhysicalDeviceDescriptorIndexingFeatures.nshaderStorageBufferArrayNonUniformIndexing(address()) != 0; }
+        public @NativeType("VkBool32") boolean shaderStorageBufferArrayNonUniformIndexing() { return VkPhysicalDeviceDescriptorIndexingFeatures.nshaderStorageBufferArrayNonUniformIndexing(address()) != 0; }
         /** @return the value of the {@code shaderStorageImageArrayNonUniformIndexing} field. */
-        @NativeType("VkBool32")
-        public boolean shaderStorageImageArrayNonUniformIndexing() { return VkPhysicalDeviceDescriptorIndexingFeatures.nshaderStorageImageArrayNonUniformIndexing(address()) != 0; }
+        public @NativeType("VkBool32") boolean shaderStorageImageArrayNonUniformIndexing() { return VkPhysicalDeviceDescriptorIndexingFeatures.nshaderStorageImageArrayNonUniformIndexing(address()) != 0; }
         /** @return the value of the {@code shaderInputAttachmentArrayNonUniformIndexing} field. */
-        @NativeType("VkBool32")
-        public boolean shaderInputAttachmentArrayNonUniformIndexing() { return VkPhysicalDeviceDescriptorIndexingFeatures.nshaderInputAttachmentArrayNonUniformIndexing(address()) != 0; }
+        public @NativeType("VkBool32") boolean shaderInputAttachmentArrayNonUniformIndexing() { return VkPhysicalDeviceDescriptorIndexingFeatures.nshaderInputAttachmentArrayNonUniformIndexing(address()) != 0; }
         /** @return the value of the {@code shaderUniformTexelBufferArrayNonUniformIndexing} field. */
-        @NativeType("VkBool32")
-        public boolean shaderUniformTexelBufferArrayNonUniformIndexing() { return VkPhysicalDeviceDescriptorIndexingFeatures.nshaderUniformTexelBufferArrayNonUniformIndexing(address()) != 0; }
+        public @NativeType("VkBool32") boolean shaderUniformTexelBufferArrayNonUniformIndexing() { return VkPhysicalDeviceDescriptorIndexingFeatures.nshaderUniformTexelBufferArrayNonUniformIndexing(address()) != 0; }
         /** @return the value of the {@code shaderStorageTexelBufferArrayNonUniformIndexing} field. */
-        @NativeType("VkBool32")
-        public boolean shaderStorageTexelBufferArrayNonUniformIndexing() { return VkPhysicalDeviceDescriptorIndexingFeatures.nshaderStorageTexelBufferArrayNonUniformIndexing(address()) != 0; }
+        public @NativeType("VkBool32") boolean shaderStorageTexelBufferArrayNonUniformIndexing() { return VkPhysicalDeviceDescriptorIndexingFeatures.nshaderStorageTexelBufferArrayNonUniformIndexing(address()) != 0; }
         /** @return the value of the {@code descriptorBindingUniformBufferUpdateAfterBind} field. */
-        @NativeType("VkBool32")
-        public boolean descriptorBindingUniformBufferUpdateAfterBind() { return VkPhysicalDeviceDescriptorIndexingFeatures.ndescriptorBindingUniformBufferUpdateAfterBind(address()) != 0; }
+        public @NativeType("VkBool32") boolean descriptorBindingUniformBufferUpdateAfterBind() { return VkPhysicalDeviceDescriptorIndexingFeatures.ndescriptorBindingUniformBufferUpdateAfterBind(address()) != 0; }
         /** @return the value of the {@code descriptorBindingSampledImageUpdateAfterBind} field. */
-        @NativeType("VkBool32")
-        public boolean descriptorBindingSampledImageUpdateAfterBind() { return VkPhysicalDeviceDescriptorIndexingFeatures.ndescriptorBindingSampledImageUpdateAfterBind(address()) != 0; }
+        public @NativeType("VkBool32") boolean descriptorBindingSampledImageUpdateAfterBind() { return VkPhysicalDeviceDescriptorIndexingFeatures.ndescriptorBindingSampledImageUpdateAfterBind(address()) != 0; }
         /** @return the value of the {@code descriptorBindingStorageImageUpdateAfterBind} field. */
-        @NativeType("VkBool32")
-        public boolean descriptorBindingStorageImageUpdateAfterBind() { return VkPhysicalDeviceDescriptorIndexingFeatures.ndescriptorBindingStorageImageUpdateAfterBind(address()) != 0; }
+        public @NativeType("VkBool32") boolean descriptorBindingStorageImageUpdateAfterBind() { return VkPhysicalDeviceDescriptorIndexingFeatures.ndescriptorBindingStorageImageUpdateAfterBind(address()) != 0; }
         /** @return the value of the {@code descriptorBindingStorageBufferUpdateAfterBind} field. */
-        @NativeType("VkBool32")
-        public boolean descriptorBindingStorageBufferUpdateAfterBind() { return VkPhysicalDeviceDescriptorIndexingFeatures.ndescriptorBindingStorageBufferUpdateAfterBind(address()) != 0; }
+        public @NativeType("VkBool32") boolean descriptorBindingStorageBufferUpdateAfterBind() { return VkPhysicalDeviceDescriptorIndexingFeatures.ndescriptorBindingStorageBufferUpdateAfterBind(address()) != 0; }
         /** @return the value of the {@code descriptorBindingUniformTexelBufferUpdateAfterBind} field. */
-        @NativeType("VkBool32")
-        public boolean descriptorBindingUniformTexelBufferUpdateAfterBind() { return VkPhysicalDeviceDescriptorIndexingFeatures.ndescriptorBindingUniformTexelBufferUpdateAfterBind(address()) != 0; }
+        public @NativeType("VkBool32") boolean descriptorBindingUniformTexelBufferUpdateAfterBind() { return VkPhysicalDeviceDescriptorIndexingFeatures.ndescriptorBindingUniformTexelBufferUpdateAfterBind(address()) != 0; }
         /** @return the value of the {@code descriptorBindingStorageTexelBufferUpdateAfterBind} field. */
-        @NativeType("VkBool32")
-        public boolean descriptorBindingStorageTexelBufferUpdateAfterBind() { return VkPhysicalDeviceDescriptorIndexingFeatures.ndescriptorBindingStorageTexelBufferUpdateAfterBind(address()) != 0; }
+        public @NativeType("VkBool32") boolean descriptorBindingStorageTexelBufferUpdateAfterBind() { return VkPhysicalDeviceDescriptorIndexingFeatures.ndescriptorBindingStorageTexelBufferUpdateAfterBind(address()) != 0; }
         /** @return the value of the {@code descriptorBindingUpdateUnusedWhilePending} field. */
-        @NativeType("VkBool32")
-        public boolean descriptorBindingUpdateUnusedWhilePending() { return VkPhysicalDeviceDescriptorIndexingFeatures.ndescriptorBindingUpdateUnusedWhilePending(address()) != 0; }
+        public @NativeType("VkBool32") boolean descriptorBindingUpdateUnusedWhilePending() { return VkPhysicalDeviceDescriptorIndexingFeatures.ndescriptorBindingUpdateUnusedWhilePending(address()) != 0; }
         /** @return the value of the {@code descriptorBindingPartiallyBound} field. */
-        @NativeType("VkBool32")
-        public boolean descriptorBindingPartiallyBound() { return VkPhysicalDeviceDescriptorIndexingFeatures.ndescriptorBindingPartiallyBound(address()) != 0; }
+        public @NativeType("VkBool32") boolean descriptorBindingPartiallyBound() { return VkPhysicalDeviceDescriptorIndexingFeatures.ndescriptorBindingPartiallyBound(address()) != 0; }
         /** @return the value of the {@code descriptorBindingVariableDescriptorCount} field. */
-        @NativeType("VkBool32")
-        public boolean descriptorBindingVariableDescriptorCount() { return VkPhysicalDeviceDescriptorIndexingFeatures.ndescriptorBindingVariableDescriptorCount(address()) != 0; }
+        public @NativeType("VkBool32") boolean descriptorBindingVariableDescriptorCount() { return VkPhysicalDeviceDescriptorIndexingFeatures.ndescriptorBindingVariableDescriptorCount(address()) != 0; }
         /** @return the value of the {@code runtimeDescriptorArray} field. */
-        @NativeType("VkBool32")
-        public boolean runtimeDescriptorArray() { return VkPhysicalDeviceDescriptorIndexingFeatures.nruntimeDescriptorArray(address()) != 0; }
+        public @NativeType("VkBool32") boolean runtimeDescriptorArray() { return VkPhysicalDeviceDescriptorIndexingFeatures.nruntimeDescriptorArray(address()) != 0; }
 
         /** Sets the specified value to the {@code sType} field. */
         public VkPhysicalDeviceDescriptorIndexingFeatures.Buffer sType(@NativeType("VkStructureType") int value) { VkPhysicalDeviceDescriptorIndexingFeatures.nsType(address(), value); return this; }

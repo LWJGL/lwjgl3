@@ -13,7 +13,6 @@ import org.lwjgl.*;
 import org.lwjgl.system.*;
 
 import static org.lwjgl.system.MemoryUtil.*;
-import static org.lwjgl.system.MemoryStack.*;
 
 /**
  * <pre>{@code
@@ -38,7 +37,7 @@ public class VkVideoEncodeAV1QIndexKHR extends Struct<VkVideoEncodeAV1QIndexKHR>
         BIPREDICTIVEQINDEX;
 
     static {
-        Layout layout = __struct(
+        var layout = __struct(
             __member(4),
             __member(4),
             __member(4)
@@ -68,21 +67,19 @@ public class VkVideoEncodeAV1QIndexKHR extends Struct<VkVideoEncodeAV1QIndexKHR>
      * <p>The created instance holds a strong reference to the container object.</p>
      */
     public VkVideoEncodeAV1QIndexKHR(ByteBuffer container) {
-        super(memAddress(container), __checkContainer(container, SIZEOF));
+        __checkContainer(container, SIZEOF);
+        super(memAddress(container), container);
     }
 
     @Override
     public int sizeof() { return SIZEOF; }
 
     /** @return the value of the {@code intraQIndex} field. */
-    @NativeType("uint32_t")
-    public int intraQIndex() { return nintraQIndex(address()); }
+    public @NativeType("uint32_t") int intraQIndex() { return nintraQIndex(address()); }
     /** @return the value of the {@code predictiveQIndex} field. */
-    @NativeType("uint32_t")
-    public int predictiveQIndex() { return npredictiveQIndex(address()); }
+    public @NativeType("uint32_t") int predictiveQIndex() { return npredictiveQIndex(address()); }
     /** @return the value of the {@code bipredictiveQIndex} field. */
-    @NativeType("uint32_t")
-    public int bipredictiveQIndex() { return nbipredictiveQIndex(address()); }
+    public @NativeType("uint32_t") int bipredictiveQIndex() { return nbipredictiveQIndex(address()); }
 
     /** Sets the specified value to the {@code intraQIndex} field. */
     public VkVideoEncodeAV1QIndexKHR intraQIndex(@NativeType("uint32_t") int value) { nintraQIndex(address(), value); return this; }
@@ -100,7 +97,6 @@ public class VkVideoEncodeAV1QIndexKHR extends Struct<VkVideoEncodeAV1QIndexKHR>
         intraQIndex(intraQIndex);
         predictiveQIndex(predictiveQIndex);
         bipredictiveQIndex(bipredictiveQIndex);
-
         return this;
     }
 
@@ -130,7 +126,7 @@ public class VkVideoEncodeAV1QIndexKHR extends Struct<VkVideoEncodeAV1QIndexKHR>
 
     /** Returns a new {@code VkVideoEncodeAV1QIndexKHR} instance allocated with {@link BufferUtils}. */
     public static VkVideoEncodeAV1QIndexKHR create() {
-        ByteBuffer container = BufferUtils.createByteBuffer(SIZEOF);
+        var container = BufferUtils.createByteBuffer(SIZEOF);
         return new VkVideoEncodeAV1QIndexKHR(memAddress(container), container);
     }
 
@@ -168,7 +164,7 @@ public class VkVideoEncodeAV1QIndexKHR extends Struct<VkVideoEncodeAV1QIndexKHR>
      * @param capacity the buffer capacity
      */
     public static VkVideoEncodeAV1QIndexKHR.Buffer create(int capacity) {
-        ByteBuffer container = __create(capacity, SIZEOF);
+        var container = __create(capacity, SIZEOF);
         return new Buffer(memAddress(container), container, -1, 0, capacity, capacity);
     }
 
@@ -227,11 +223,11 @@ public class VkVideoEncodeAV1QIndexKHR extends Struct<VkVideoEncodeAV1QIndexKHR>
 
     // -----------------------------------
 
-    /** Unsafe version of {@link #intraQIndex}. */
+    /** Unsafe version of {@link #intraQIndex() intraQIndex}. */
     public static int nintraQIndex(long struct) { return memGetInt(struct + VkVideoEncodeAV1QIndexKHR.INTRAQINDEX); }
-    /** Unsafe version of {@link #predictiveQIndex}. */
+    /** Unsafe version of {@link #predictiveQIndex() predictiveQIndex}. */
     public static int npredictiveQIndex(long struct) { return memGetInt(struct + VkVideoEncodeAV1QIndexKHR.PREDICTIVEQINDEX); }
-    /** Unsafe version of {@link #bipredictiveQIndex}. */
+    /** Unsafe version of {@link #bipredictiveQIndex() bipredictiveQIndex}. */
     public static int nbipredictiveQIndex(long struct) { return memGetInt(struct + VkVideoEncodeAV1QIndexKHR.BIPREDICTIVEQINDEX); }
 
     /** Unsafe version of {@link #intraQIndex(int) intraQIndex}. */
@@ -285,14 +281,11 @@ public class VkVideoEncodeAV1QIndexKHR extends Struct<VkVideoEncodeAV1QIndexKHR>
         }
 
         /** @return the value of the {@code intraQIndex} field. */
-        @NativeType("uint32_t")
-        public int intraQIndex() { return VkVideoEncodeAV1QIndexKHR.nintraQIndex(address()); }
+        public @NativeType("uint32_t") int intraQIndex() { return VkVideoEncodeAV1QIndexKHR.nintraQIndex(address()); }
         /** @return the value of the {@code predictiveQIndex} field. */
-        @NativeType("uint32_t")
-        public int predictiveQIndex() { return VkVideoEncodeAV1QIndexKHR.npredictiveQIndex(address()); }
+        public @NativeType("uint32_t") int predictiveQIndex() { return VkVideoEncodeAV1QIndexKHR.npredictiveQIndex(address()); }
         /** @return the value of the {@code bipredictiveQIndex} field. */
-        @NativeType("uint32_t")
-        public int bipredictiveQIndex() { return VkVideoEncodeAV1QIndexKHR.nbipredictiveQIndex(address()); }
+        public @NativeType("uint32_t") int bipredictiveQIndex() { return VkVideoEncodeAV1QIndexKHR.nbipredictiveQIndex(address()); }
 
         /** Sets the specified value to the {@code intraQIndex} field. */
         public VkVideoEncodeAV1QIndexKHR.Buffer intraQIndex(@NativeType("uint32_t") int value) { VkVideoEncodeAV1QIndexKHR.nintraQIndex(address(), value); return this; }

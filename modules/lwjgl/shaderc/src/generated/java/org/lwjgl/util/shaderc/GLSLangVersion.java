@@ -13,7 +13,6 @@ import org.lwjgl.*;
 import org.lwjgl.system.*;
 
 import static org.lwjgl.system.MemoryUtil.*;
-import static org.lwjgl.system.MemoryStack.*;
 
 /**
  * <pre>{@code
@@ -41,7 +40,7 @@ public class GLSLangVersion extends Struct<GLSLangVersion> implements NativeReso
         FLAVOR;
 
     static {
-        Layout layout = __struct(
+        var layout = __struct(
             __member(4),
             __member(4),
             __member(4),
@@ -73,7 +72,8 @@ public class GLSLangVersion extends Struct<GLSLangVersion> implements NativeReso
      * <p>The created instance holds a strong reference to the container object.</p>
      */
     public GLSLangVersion(ByteBuffer container) {
-        super(memAddress(container), __checkContainer(container, SIZEOF));
+        __checkContainer(container, SIZEOF);
+        super(memAddress(container), container);
     }
 
     @Override
@@ -86,11 +86,9 @@ public class GLSLangVersion extends Struct<GLSLangVersion> implements NativeReso
     /** @return the value of the {@code patch} field. */
     public int patch() { return npatch(address()); }
     /** @return a {@link ByteBuffer} view of the null-terminated string pointed to by the {@code flavor} field. */
-    @NativeType("char const *")
-    public ByteBuffer flavor() { return nflavor(address()); }
+    public @NativeType("char const *") ByteBuffer flavor() { return nflavor(address()); }
     /** @return the null-terminated string pointed to by the {@code flavor} field. */
-    @NativeType("char const *")
-    public String flavorString() { return nflavorString(address()); }
+    public @NativeType("char const *") String flavorString() { return nflavorString(address()); }
 
     // -----------------------------------
 
@@ -106,7 +104,7 @@ public class GLSLangVersion extends Struct<GLSLangVersion> implements NativeReso
 
     /** Returns a new {@code GLSLangVersion} instance allocated with {@link BufferUtils}. */
     public static GLSLangVersion create() {
-        ByteBuffer container = BufferUtils.createByteBuffer(SIZEOF);
+        var container = BufferUtils.createByteBuffer(SIZEOF);
         return new GLSLangVersion(memAddress(container), container);
     }
 
@@ -144,7 +142,7 @@ public class GLSLangVersion extends Struct<GLSLangVersion> implements NativeReso
      * @param capacity the buffer capacity
      */
     public static GLSLangVersion.Buffer create(int capacity) {
-        ByteBuffer container = __create(capacity, SIZEOF);
+        var container = __create(capacity, SIZEOF);
         return new Buffer(memAddress(container), container, -1, 0, capacity, capacity);
     }
 
@@ -203,15 +201,15 @@ public class GLSLangVersion extends Struct<GLSLangVersion> implements NativeReso
 
     // -----------------------------------
 
-    /** Unsafe version of {@link #major}. */
+    /** Unsafe version of {@link #major() major}. */
     public static int nmajor(long struct) { return memGetInt(struct + GLSLangVersion.MAJOR); }
-    /** Unsafe version of {@link #minor}. */
+    /** Unsafe version of {@link #minor() minor}. */
     public static int nminor(long struct) { return memGetInt(struct + GLSLangVersion.MINOR); }
-    /** Unsafe version of {@link #patch}. */
+    /** Unsafe version of {@link #patch() patch}. */
     public static int npatch(long struct) { return memGetInt(struct + GLSLangVersion.PATCH); }
-    /** Unsafe version of {@link #flavor}. */
+    /** Unsafe version of {@link #flavor() flavor}. */
     public static ByteBuffer nflavor(long struct) { return memByteBufferNT1(memGetAddress(struct + GLSLangVersion.FLAVOR)); }
-    /** Unsafe version of {@link #flavorString}. */
+    /** Unsafe version of {@link #flavorString() flavorString}. */
     public static String nflavorString(long struct) { return memASCII(memGetAddress(struct + GLSLangVersion.FLAVOR)); }
 
     // -----------------------------------
@@ -264,11 +262,9 @@ public class GLSLangVersion extends Struct<GLSLangVersion> implements NativeReso
         /** @return the value of the {@code patch} field. */
         public int patch() { return GLSLangVersion.npatch(address()); }
         /** @return a {@link ByteBuffer} view of the null-terminated string pointed to by the {@code flavor} field. */
-        @NativeType("char const *")
-        public ByteBuffer flavor() { return GLSLangVersion.nflavor(address()); }
+        public @NativeType("char const *") ByteBuffer flavor() { return GLSLangVersion.nflavor(address()); }
         /** @return the null-terminated string pointed to by the {@code flavor} field. */
-        @NativeType("char const *")
-        public String flavorString() { return GLSLangVersion.nflavorString(address()); }
+        public @NativeType("char const *") String flavorString() { return GLSLangVersion.nflavorString(address()); }
 
     }
 

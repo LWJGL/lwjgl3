@@ -13,7 +13,6 @@ import org.lwjgl.*;
 import org.lwjgl.system.*;
 
 import static org.lwjgl.system.MemoryUtil.*;
-import static org.lwjgl.system.MemoryStack.*;
 
 /**
  * <pre><code>
@@ -53,7 +52,7 @@ public class SDL_HapticEffect extends Struct<SDL_HapticEffect> implements Native
         SDL_HapticLeftRight.createSafe(NULL);
         SDL_HapticCustom.createSafe(NULL);
 
-        Layout layout = __union(
+        var layout = __union(
             __member(2),
             __member(SDL_HapticConstant.SIZEOF, SDL_HapticConstant.ALIGNOF),
             __member(SDL_HapticPeriodic.SIZEOF, SDL_HapticPeriodic.ALIGNOF),
@@ -91,15 +90,15 @@ public class SDL_HapticEffect extends Struct<SDL_HapticEffect> implements Native
      * <p>The created instance holds a strong reference to the container object.</p>
      */
     public SDL_HapticEffect(ByteBuffer container) {
-        super(memAddress(container), __checkContainer(container, SIZEOF));
+        __checkContainer(container, SIZEOF);
+        super(memAddress(container), container);
     }
 
     @Override
     public int sizeof() { return SIZEOF; }
 
     /** @return the value of the {@code type} field. */
-    @NativeType("SDL_HapticEffectType")
-    public short type() { return ntype(address()); }
+    public @NativeType("SDL_HapticEffectType") short type() { return ntype(address()); }
     /** @return a {@link SDL_HapticConstant} view of the {@code constant} field. */
     public SDL_HapticConstant constant() { return nconstant(address()); }
     /** @return a {@link SDL_HapticPeriodic} view of the {@code periodic} field. */
@@ -166,7 +165,7 @@ public class SDL_HapticEffect extends Struct<SDL_HapticEffect> implements Native
 
     /** Returns a new {@code SDL_HapticEffect} instance allocated with {@link BufferUtils}. */
     public static SDL_HapticEffect create() {
-        ByteBuffer container = BufferUtils.createByteBuffer(SIZEOF);
+        var container = BufferUtils.createByteBuffer(SIZEOF);
         return new SDL_HapticEffect(memAddress(container), container);
     }
 
@@ -204,7 +203,7 @@ public class SDL_HapticEffect extends Struct<SDL_HapticEffect> implements Native
      * @param capacity the buffer capacity
      */
     public static SDL_HapticEffect.Buffer create(int capacity) {
-        ByteBuffer container = __create(capacity, SIZEOF);
+        var container = __create(capacity, SIZEOF);
         return new Buffer(memAddress(container), container, -1, 0, capacity, capacity);
     }
 
@@ -263,19 +262,19 @@ public class SDL_HapticEffect extends Struct<SDL_HapticEffect> implements Native
 
     // -----------------------------------
 
-    /** Unsafe version of {@link #type}. */
+    /** Unsafe version of {@link #type() type}. */
     public static short ntype(long struct) { return memGetShort(struct + SDL_HapticEffect.TYPE); }
-    /** Unsafe version of {@link #constant}. */
+    /** Unsafe version of {@link #constant() constant}. */
     public static SDL_HapticConstant nconstant(long struct) { return SDL_HapticConstant.create(struct + SDL_HapticEffect.CONSTANT); }
-    /** Unsafe version of {@link #periodic}. */
+    /** Unsafe version of {@link #periodic() periodic}. */
     public static SDL_HapticPeriodic nperiodic(long struct) { return SDL_HapticPeriodic.create(struct + SDL_HapticEffect.PERIODIC); }
-    /** Unsafe version of {@link #condition}. */
+    /** Unsafe version of {@link #condition() condition}. */
     public static SDL_HapticCondition ncondition(long struct) { return SDL_HapticCondition.create(struct + SDL_HapticEffect.CONDITION); }
-    /** Unsafe version of {@link #ramp}. */
+    /** Unsafe version of {@link #ramp() ramp}. */
     public static SDL_HapticRamp nramp(long struct) { return SDL_HapticRamp.create(struct + SDL_HapticEffect.RAMP); }
-    /** Unsafe version of {@link #leftright}. */
+    /** Unsafe version of {@link #leftright() leftright}. */
     public static SDL_HapticLeftRight nleftright(long struct) { return SDL_HapticLeftRight.create(struct + SDL_HapticEffect.LEFTRIGHT); }
-    /** Unsafe version of {@link #custom}. */
+    /** Unsafe version of {@link #custom() custom}. */
     public static SDL_HapticCustom ncustom(long struct) { return SDL_HapticCustom.create(struct + SDL_HapticEffect.CUSTOM); }
 
     /** Unsafe version of {@link #type(short) type}. */
@@ -337,8 +336,7 @@ public class SDL_HapticEffect extends Struct<SDL_HapticEffect> implements Native
         }
 
         /** @return the value of the {@code type} field. */
-        @NativeType("SDL_HapticEffectType")
-        public short type() { return SDL_HapticEffect.ntype(address()); }
+        public @NativeType("SDL_HapticEffectType") short type() { return SDL_HapticEffect.ntype(address()); }
         /** @return a {@link SDL_HapticConstant} view of the {@code constant} field. */
         public SDL_HapticConstant constant() { return SDL_HapticEffect.nconstant(address()); }
         /** @return a {@link SDL_HapticPeriodic} view of the {@code periodic} field. */

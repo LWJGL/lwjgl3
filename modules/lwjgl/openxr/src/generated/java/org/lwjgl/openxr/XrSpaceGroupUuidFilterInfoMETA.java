@@ -13,7 +13,6 @@ import org.lwjgl.*;
 import org.lwjgl.system.*;
 
 import static org.lwjgl.system.MemoryUtil.*;
-import static org.lwjgl.system.MemoryStack.*;
 
 /**
  * <pre><code>
@@ -40,7 +39,7 @@ public class XrSpaceGroupUuidFilterInfoMETA extends Struct<XrSpaceGroupUuidFilte
     static {
         XrUuid.createSafe(NULL);
 
-        Layout layout = __struct(
+        var layout = __struct(
             __member(4),
             __member(POINTER_SIZE),
             __member(XrUuid.SIZEOF, XrUuid.ALIGNOF)
@@ -70,18 +69,17 @@ public class XrSpaceGroupUuidFilterInfoMETA extends Struct<XrSpaceGroupUuidFilte
      * <p>The created instance holds a strong reference to the container object.</p>
      */
     public XrSpaceGroupUuidFilterInfoMETA(ByteBuffer container) {
-        super(memAddress(container), __checkContainer(container, SIZEOF));
+        __checkContainer(container, SIZEOF);
+        super(memAddress(container), container);
     }
 
     @Override
     public int sizeof() { return SIZEOF; }
 
     /** @return the value of the {@code type} field. */
-    @NativeType("XrStructureType")
-    public int type() { return ntype(address()); }
+    public @NativeType("XrStructureType") int type() { return ntype(address()); }
     /** @return the value of the {@code next} field. */
-    @NativeType("void const *")
-    public long next() { return nnext(address()); }
+    public @NativeType("void const *") long next() { return nnext(address()); }
     /** @return a {@link XrUuid} view of the {@code groupUuid} field. */
     public XrUuid groupUuid() { return ngroupUuid(address()); }
 
@@ -105,7 +103,6 @@ public class XrSpaceGroupUuidFilterInfoMETA extends Struct<XrSpaceGroupUuidFilte
         type(type);
         next(next);
         groupUuid(groupUuid);
-
         return this;
     }
 
@@ -135,7 +132,7 @@ public class XrSpaceGroupUuidFilterInfoMETA extends Struct<XrSpaceGroupUuidFilte
 
     /** Returns a new {@code XrSpaceGroupUuidFilterInfoMETA} instance allocated with {@link BufferUtils}. */
     public static XrSpaceGroupUuidFilterInfoMETA create() {
-        ByteBuffer container = BufferUtils.createByteBuffer(SIZEOF);
+        var container = BufferUtils.createByteBuffer(SIZEOF);
         return new XrSpaceGroupUuidFilterInfoMETA(memAddress(container), container);
     }
 
@@ -173,7 +170,7 @@ public class XrSpaceGroupUuidFilterInfoMETA extends Struct<XrSpaceGroupUuidFilte
      * @param capacity the buffer capacity
      */
     public static XrSpaceGroupUuidFilterInfoMETA.Buffer create(int capacity) {
-        ByteBuffer container = __create(capacity, SIZEOF);
+        var container = __create(capacity, SIZEOF);
         return new Buffer(memAddress(container), container, -1, 0, capacity, capacity);
     }
 
@@ -232,11 +229,11 @@ public class XrSpaceGroupUuidFilterInfoMETA extends Struct<XrSpaceGroupUuidFilte
 
     // -----------------------------------
 
-    /** Unsafe version of {@link #type}. */
+    /** Unsafe version of {@link #type() type}. */
     public static int ntype(long struct) { return memGetInt(struct + XrSpaceGroupUuidFilterInfoMETA.TYPE); }
-    /** Unsafe version of {@link #next}. */
+    /** Unsafe version of {@link #next() next}. */
     public static long nnext(long struct) { return memGetAddress(struct + XrSpaceGroupUuidFilterInfoMETA.NEXT); }
-    /** Unsafe version of {@link #groupUuid}. */
+    /** Unsafe version of {@link #groupUuid() groupUuid}. */
     public static XrUuid ngroupUuid(long struct) { return XrUuid.create(struct + XrSpaceGroupUuidFilterInfoMETA.GROUPUUID); }
 
     /** Unsafe version of {@link #type(int) type}. */
@@ -290,11 +287,9 @@ public class XrSpaceGroupUuidFilterInfoMETA extends Struct<XrSpaceGroupUuidFilte
         }
 
         /** @return the value of the {@code type} field. */
-        @NativeType("XrStructureType")
-        public int type() { return XrSpaceGroupUuidFilterInfoMETA.ntype(address()); }
+        public @NativeType("XrStructureType") int type() { return XrSpaceGroupUuidFilterInfoMETA.ntype(address()); }
         /** @return the value of the {@code next} field. */
-        @NativeType("void const *")
-        public long next() { return XrSpaceGroupUuidFilterInfoMETA.nnext(address()); }
+        public @NativeType("void const *") long next() { return XrSpaceGroupUuidFilterInfoMETA.nnext(address()); }
         /** @return a {@link XrUuid} view of the {@code groupUuid} field. */
         public XrUuid groupUuid() { return XrSpaceGroupUuidFilterInfoMETA.ngroupUuid(address()); }
 

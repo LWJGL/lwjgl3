@@ -5,15 +5,25 @@
  */
 package org.lwjgl.vulkan;
 
+import java.lang.foreign.*;
 import java.nio.*;
 
 import org.lwjgl.system.*;
+import org.lwjgl.system.ffm.*;
 
 import static org.lwjgl.system.Checks.*;
-import static org.lwjgl.system.JNI.*;
 import static org.lwjgl.system.MemoryUtil.*;
+import static org.lwjgl.system.ffm.FFM.*;
 
 public class EXTHdrMetadata {
+
+    public static final Binding $ = ffmGenerate(Binding.class, VK.LIBRARY_CONFIG);
+
+    @FFMFunctionAddress
+    @FFMPrefix("vk")
+    public interface Binding {
+        void SetHdrMetadataEXT(MemorySegment __functionAddress, @FFMPointer long device, @FFMUnsigned int swapchainCount, @FFMPointer long pSwapchains, @FFMPointer long pMetadata);
+    }
 
     public static final int VK_EXT_HDR_METADATA_SPEC_VERSION = 3;
 
@@ -29,11 +39,8 @@ public class EXTHdrMetadata {
 
     /** {@code void vkSetHdrMetadataEXT(VkDevice device, uint32_t swapchainCount, VkSwapchainKHR const * pSwapchains, VkHdrMetadataEXT const * pMetadata)} */
     public static void nvkSetHdrMetadataEXT(VkDevice device, int swapchainCount, long pSwapchains, long pMetadata) {
-        long __functionAddress = device.getCapabilities().vkSetHdrMetadataEXT;
-        if (CHECKS) {
-            check(__functionAddress);
-        }
-        callPPPV(device.address(), swapchainCount, pSwapchains, pMetadata, __functionAddress);
+        var __functionAddress = device.capabilities().vkSetHdrMetadataEXT;
+        $.SetHdrMetadataEXT(__functionAddress, device.address(), swapchainCount, pSwapchains, pMetadata);
     }
 
     /** {@code void vkSetHdrMetadataEXT(VkDevice device, uint32_t swapchainCount, VkSwapchainKHR const * pSwapchains, VkHdrMetadataEXT const * pMetadata)} */
@@ -42,16 +49,6 @@ public class EXTHdrMetadata {
             check(pMetadata, pSwapchains.remaining());
         }
         nvkSetHdrMetadataEXT(device, pSwapchains.remaining(), memAddress(pSwapchains), pMetadata.address());
-    }
-
-    /** {@code void vkSetHdrMetadataEXT(VkDevice device, uint32_t swapchainCount, VkSwapchainKHR const * pSwapchains, VkHdrMetadataEXT const * pMetadata)} */
-    public static void vkSetHdrMetadataEXT(VkDevice device, @NativeType("VkSwapchainKHR const *") long[] pSwapchains, @NativeType("VkHdrMetadataEXT const *") VkHdrMetadataEXT.Buffer pMetadata) {
-        long __functionAddress = device.getCapabilities().vkSetHdrMetadataEXT;
-        if (CHECKS) {
-            check(__functionAddress);
-            check(pMetadata, pSwapchains.length);
-        }
-        callPPPV(device.address(), pSwapchains.length, pSwapchains, pMetadata.address(), __functionAddress);
     }
 
 }

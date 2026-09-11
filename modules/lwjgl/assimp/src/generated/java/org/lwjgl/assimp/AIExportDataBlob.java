@@ -14,7 +14,6 @@ import org.lwjgl.system.*;
 
 import static org.lwjgl.system.Checks.*;
 import static org.lwjgl.system.MemoryUtil.*;
-import static org.lwjgl.system.MemoryStack.*;
 
 /**
  * <pre><code>
@@ -44,7 +43,7 @@ public class AIExportDataBlob extends Struct<AIExportDataBlob> implements Native
     static {
         AIString.createSafe(NULL);
 
-        Layout layout = __struct(
+        var layout = __struct(
             __member(POINTER_SIZE),
             __member(POINTER_SIZE),
             __member(AIString.SIZEOF, AIString.ALIGNOF),
@@ -76,24 +75,21 @@ public class AIExportDataBlob extends Struct<AIExportDataBlob> implements Native
      * <p>The created instance holds a strong reference to the container object.</p>
      */
     public AIExportDataBlob(ByteBuffer container) {
-        super(memAddress(container), __checkContainer(container, SIZEOF));
+        __checkContainer(container, SIZEOF);
+        super(memAddress(container), container);
     }
 
     @Override
     public int sizeof() { return SIZEOF; }
 
     /** @return the value of the {@code size} field. */
-    @NativeType("size_t")
-    public long size() { return nsize(address()); }
+    public @NativeType("size_t") long size() { return nsize(address()); }
     /** @return a {@link ByteBuffer} view of the data pointed to by the {@code data} field. */
-    @NativeType("void *")
-    public ByteBuffer data() { return ndata(address()); }
+    public @NativeType("void *") ByteBuffer data() { return ndata(address()); }
     /** @return a {@link AIString} view of the {@code name} field. */
-    @NativeType("struct aiString")
-    public AIString name() { return nname(address()); }
+    public @NativeType("struct aiString") AIString name() { return nname(address()); }
     /** @return a {@link AIExportDataBlob} view of the struct pointed to by the {@code next} field. */
-    @NativeType("struct aiExportDataBlob *")
-    public @Nullable AIExportDataBlob next() { return nnext(address()); }
+    public @Nullable @NativeType("struct aiExportDataBlob *") AIExportDataBlob next() { return nnext(address()); }
 
     /** Sets the address of the specified {@link ByteBuffer} to the {@code data} field. */
     public AIExportDataBlob data(@NativeType("void *") ByteBuffer value) { ndata(address(), value); return this; }
@@ -113,7 +109,6 @@ public class AIExportDataBlob extends Struct<AIExportDataBlob> implements Native
         data(data);
         name(name);
         next(next);
-
         return this;
     }
 
@@ -143,7 +138,7 @@ public class AIExportDataBlob extends Struct<AIExportDataBlob> implements Native
 
     /** Returns a new {@code AIExportDataBlob} instance allocated with {@link BufferUtils}. */
     public static AIExportDataBlob create() {
-        ByteBuffer container = BufferUtils.createByteBuffer(SIZEOF);
+        var container = BufferUtils.createByteBuffer(SIZEOF);
         return new AIExportDataBlob(memAddress(container), container);
     }
 
@@ -181,7 +176,7 @@ public class AIExportDataBlob extends Struct<AIExportDataBlob> implements Native
      * @param capacity the buffer capacity
      */
     public static AIExportDataBlob.Buffer create(int capacity) {
-        ByteBuffer container = __create(capacity, SIZEOF);
+        var container = __create(capacity, SIZEOF);
         return new Buffer(memAddress(container), container, -1, 0, capacity, capacity);
     }
 
@@ -240,19 +235,22 @@ public class AIExportDataBlob extends Struct<AIExportDataBlob> implements Native
 
     // -----------------------------------
 
-    /** Unsafe version of {@link #size}. */
+    /** Unsafe version of {@link #size() size}. */
     public static long nsize(long struct) { return memGetAddress(struct + AIExportDataBlob.SIZE); }
     /** Unsafe version of {@link #data() data}. */
     public static ByteBuffer ndata(long struct) { return memByteBuffer(memGetAddress(struct + AIExportDataBlob.DATA), (int)nsize(struct)); }
-    /** Unsafe version of {@link #name}. */
+    /** Unsafe version of {@link #name() name}. */
     public static AIString nname(long struct) { return AIString.create(struct + AIExportDataBlob.NAME); }
-    /** Unsafe version of {@link #next}. */
+    /** Unsafe version of {@link #next() next}. */
     public static @Nullable AIExportDataBlob nnext(long struct) { return AIExportDataBlob.createSafe(memGetAddress(struct + AIExportDataBlob.NEXT)); }
 
     /** Sets the specified value to the {@code size} field of the specified {@code struct}. */
     public static void nsize(long struct, long value) { memPutAddress(struct + AIExportDataBlob.SIZE, value); }
     /** Unsafe version of {@link #data(ByteBuffer) data}. */
-    public static void ndata(long struct, ByteBuffer value) { memPutAddress(struct + AIExportDataBlob.DATA, memAddress(value)); nsize(struct, value.remaining()); }
+    public static void ndata(long struct, ByteBuffer value) {
+        memPutAddress(struct + AIExportDataBlob.DATA, memAddress(value));
+        nsize(struct, value.remaining());
+    }
     /** Unsafe version of {@link #name(AIString) name}. */
     public static void nname(long struct, AIString value) { memCopy(value.address(), struct + AIExportDataBlob.NAME, AIString.SIZEOF); }
     /** Unsafe version of {@link #next(AIExportDataBlob) next}. */
@@ -311,17 +309,13 @@ public class AIExportDataBlob extends Struct<AIExportDataBlob> implements Native
         }
 
         /** @return the value of the {@code size} field. */
-        @NativeType("size_t")
-        public long size() { return AIExportDataBlob.nsize(address()); }
+        public @NativeType("size_t") long size() { return AIExportDataBlob.nsize(address()); }
         /** @return a {@link ByteBuffer} view of the data pointed to by the {@code data} field. */
-        @NativeType("void *")
-        public ByteBuffer data() { return AIExportDataBlob.ndata(address()); }
+        public @NativeType("void *") ByteBuffer data() { return AIExportDataBlob.ndata(address()); }
         /** @return a {@link AIString} view of the {@code name} field. */
-        @NativeType("struct aiString")
-        public AIString name() { return AIExportDataBlob.nname(address()); }
+        public @NativeType("struct aiString") AIString name() { return AIExportDataBlob.nname(address()); }
         /** @return a {@link AIExportDataBlob} view of the struct pointed to by the {@code next} field. */
-        @NativeType("struct aiExportDataBlob *")
-        public @Nullable AIExportDataBlob next() { return AIExportDataBlob.nnext(address()); }
+        public @Nullable @NativeType("struct aiExportDataBlob *") AIExportDataBlob next() { return AIExportDataBlob.nnext(address()); }
 
         /** Sets the address of the specified {@link ByteBuffer} to the {@code data} field. */
         public AIExportDataBlob.Buffer data(@NativeType("void *") ByteBuffer value) { AIExportDataBlob.ndata(address(), value); return this; }

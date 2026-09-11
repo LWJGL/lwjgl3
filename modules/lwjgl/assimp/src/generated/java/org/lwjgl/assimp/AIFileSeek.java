@@ -8,41 +8,31 @@ package org.lwjgl.assimp;
 import org.jspecify.annotations.*;
 
 import org.lwjgl.system.*;
+import org.lwjgl.system.ffm.*;
 
 import static org.lwjgl.system.MemoryUtil.*;
+import static org.lwjgl.system.ffm.FFM.*;
 
 /** Callback function: {@link #invoke aiFileSeek} */
-public abstract class AIFileSeek extends Callback implements AIFileSeekI {
+@FunctionalInterface
+@NativeType("aiFileSeek")
+public interface AIFileSeek extends Callback {
 
-    /**
-     * Creates a {@code AIFileSeek} instance from the specified function pointer.
-     *
-     * @return the new {@code AIFileSeek}
-     */
-    public static AIFileSeek create(long functionPointer) { return create(Callback.get(functionPointer), functionPointer); }
+    UpcallBinder<AIFileSeek> $ = ffmUpcall(AIFileSeek.class, Assimp.LazyInit.BINDER_CONFIG);
+
+    @Override
+    default UpcallBinder<AIFileSeek> binder() { return $; }
+
+    /** Creates a {@code AIFileSeek} instance from the specified function pointer. */
+    static AIFileSeek create(long functionPointer) { return $.container(Upcalls.get(functionPointer), functionPointer); }
 
     /** Like {@link #create(long) create}, but returns {@code null} if {@code functionPointer} is {@code NULL}. */
-    public static @Nullable AIFileSeek createSafe(long functionPointer) { return functionPointer == NULL ? null : create(functionPointer); }
+    static @Nullable AIFileSeek createSafe(long functionPointer) { return functionPointer == NULL ? null : create(functionPointer); }
 
-    /** Creates a {@code AIFileSeek} instance that delegates to the specified {@code AIFileSeekI} instance. */
-    public static AIFileSeek create(AIFileSeekI instance) { return create(instance, instance.address()); }
+    /** Creates a {@code AIFileSeek} instance that delegates to the specified callback. */
+    static AIFileSeek create(AIFileSeek instance) { return $.container(instance, instance.address()); }
 
-    private static AIFileSeek create(AIFileSeekI instance, long functionPointer) {
-        return instance instanceof AIFileSeek
-            ? (AIFileSeek)instance
-            : new AIFileSeek(functionPointer) {
-                @Override public int invoke(long pFile, long offset, int origin) {
-                    return instance.invoke(pFile, offset, origin);
-                }
-            };
-    }
-
-    protected AIFileSeek() {
-        super(DESCRIPTOR);
-    }
-
-    AIFileSeek(long functionPointer) {
-        super(functionPointer);
-    }
+    /** {@code aiReturn (* aiFileSeek) (struct aiFile * pFile, size_t offset, enum aiOrigin origin)} */
+    @NativeType("aiReturn") int invoke(@FFMPointer @NativeType("struct aiFile *") long pFile, @FFMPointer @NativeType("size_t") long offset, @NativeType("enum aiOrigin") int origin);
 
 }

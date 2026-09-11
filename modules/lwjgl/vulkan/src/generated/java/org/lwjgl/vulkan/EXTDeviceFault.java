@@ -7,13 +7,23 @@ package org.lwjgl.vulkan;
 
 import org.jspecify.annotations.*;
 
-import org.lwjgl.system.*;
+import java.lang.foreign.*;
 
-import static org.lwjgl.system.Checks.*;
-import static org.lwjgl.system.JNI.*;
+import org.lwjgl.system.*;
+import org.lwjgl.system.ffm.*;
+
 import static org.lwjgl.system.MemoryUtil.*;
+import static org.lwjgl.system.ffm.FFM.*;
 
 public class EXTDeviceFault {
+
+    public static final Binding $ = ffmGenerate(Binding.class, VK.LIBRARY_CONFIG);
+
+    @FFMFunctionAddress
+    @FFMPrefix("vk")
+    public interface Binding {
+        int GetDeviceFaultInfoEXT(MemorySegment __functionAddress, @FFMPointer long device, @FFMPointer long pFaultCounts, @FFMNullable @FFMPointer long pFaultInfo);
+    }
 
     public static final int VK_EXT_DEVICE_FAULT_SPEC_VERSION = 2;
 
@@ -43,16 +53,12 @@ public class EXTDeviceFault {
 
     /** {@code VkResult vkGetDeviceFaultInfoEXT(VkDevice device, VkDeviceFaultCountsEXT * pFaultCounts, VkDeviceFaultInfoEXT * pFaultInfo)} */
     public static int nvkGetDeviceFaultInfoEXT(VkDevice device, long pFaultCounts, long pFaultInfo) {
-        long __functionAddress = device.getCapabilities().vkGetDeviceFaultInfoEXT;
-        if (CHECKS) {
-            check(__functionAddress);
-        }
-        return callPPPI(device.address(), pFaultCounts, pFaultInfo, __functionAddress);
+        var __functionAddress = device.capabilities().vkGetDeviceFaultInfoEXT;
+        return $.GetDeviceFaultInfoEXT(__functionAddress, device.address(), pFaultCounts, pFaultInfo);
     }
 
     /** {@code VkResult vkGetDeviceFaultInfoEXT(VkDevice device, VkDeviceFaultCountsEXT * pFaultCounts, VkDeviceFaultInfoEXT * pFaultInfo)} */
-    @NativeType("VkResult")
-    public static int vkGetDeviceFaultInfoEXT(VkDevice device, @NativeType("VkDeviceFaultCountsEXT *") VkDeviceFaultCountsEXT pFaultCounts, @NativeType("VkDeviceFaultInfoEXT *") @Nullable VkDeviceFaultInfoEXT pFaultInfo) {
+    public static @NativeType("VkResult") int vkGetDeviceFaultInfoEXT(VkDevice device, @NativeType("VkDeviceFaultCountsEXT *") VkDeviceFaultCountsEXT pFaultCounts, @Nullable @NativeType("VkDeviceFaultInfoEXT *") VkDeviceFaultInfoEXT pFaultInfo) {
         return nvkGetDeviceFaultInfoEXT(device, pFaultCounts.address(), memAddressSafe(pFaultInfo));
     }
 

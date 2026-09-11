@@ -13,7 +13,6 @@ import org.lwjgl.*;
 import org.lwjgl.system.*;
 
 import static org.lwjgl.system.MemoryUtil.*;
-import static org.lwjgl.system.MemoryStack.*;
 
 /**
  * <pre><code>
@@ -44,7 +43,7 @@ public class VkPhysicalDeviceShadingRateImagePropertiesNV extends Struct<VkPhysi
     static {
         VkExtent2D.createSafe(NULL);
 
-        Layout layout = __struct(
+        var layout = __struct(
             __member(4),
             __member(POINTER_SIZE),
             __member(VkExtent2D.SIZEOF, VkExtent2D.ALIGNOF),
@@ -78,26 +77,23 @@ public class VkPhysicalDeviceShadingRateImagePropertiesNV extends Struct<VkPhysi
      * <p>The created instance holds a strong reference to the container object.</p>
      */
     public VkPhysicalDeviceShadingRateImagePropertiesNV(ByteBuffer container) {
-        super(memAddress(container), __checkContainer(container, SIZEOF));
+        __checkContainer(container, SIZEOF);
+        super(memAddress(container), container);
     }
 
     @Override
     public int sizeof() { return SIZEOF; }
 
     /** @return the value of the {@code sType} field. */
-    @NativeType("VkStructureType")
-    public int sType() { return nsType(address()); }
+    public @NativeType("VkStructureType") int sType() { return nsType(address()); }
     /** @return the value of the {@code pNext} field. */
-    @NativeType("void *")
-    public long pNext() { return npNext(address()); }
+    public @NativeType("void *") long pNext() { return npNext(address()); }
     /** @return a {@link VkExtent2D} view of the {@code shadingRateTexelSize} field. */
     public VkExtent2D shadingRateTexelSize() { return nshadingRateTexelSize(address()); }
     /** @return the value of the {@code shadingRatePaletteSize} field. */
-    @NativeType("uint32_t")
-    public int shadingRatePaletteSize() { return nshadingRatePaletteSize(address()); }
+    public @NativeType("uint32_t") int shadingRatePaletteSize() { return nshadingRatePaletteSize(address()); }
     /** @return the value of the {@code shadingRateMaxCoarseSamples} field. */
-    @NativeType("uint32_t")
-    public int shadingRateMaxCoarseSamples() { return nshadingRateMaxCoarseSamples(address()); }
+    public @NativeType("uint32_t") int shadingRateMaxCoarseSamples() { return nshadingRateMaxCoarseSamples(address()); }
 
     /** Sets the specified value to the {@code sType} field. */
     public VkPhysicalDeviceShadingRateImagePropertiesNV sType(@NativeType("VkStructureType") int value) { nsType(address(), value); return this; }
@@ -113,7 +109,6 @@ public class VkPhysicalDeviceShadingRateImagePropertiesNV extends Struct<VkPhysi
     ) {
         sType(sType);
         pNext(pNext);
-
         return this;
     }
 
@@ -143,7 +138,7 @@ public class VkPhysicalDeviceShadingRateImagePropertiesNV extends Struct<VkPhysi
 
     /** Returns a new {@code VkPhysicalDeviceShadingRateImagePropertiesNV} instance allocated with {@link BufferUtils}. */
     public static VkPhysicalDeviceShadingRateImagePropertiesNV create() {
-        ByteBuffer container = BufferUtils.createByteBuffer(SIZEOF);
+        var container = BufferUtils.createByteBuffer(SIZEOF);
         return new VkPhysicalDeviceShadingRateImagePropertiesNV(memAddress(container), container);
     }
 
@@ -181,7 +176,7 @@ public class VkPhysicalDeviceShadingRateImagePropertiesNV extends Struct<VkPhysi
      * @param capacity the buffer capacity
      */
     public static VkPhysicalDeviceShadingRateImagePropertiesNV.Buffer create(int capacity) {
-        ByteBuffer container = __create(capacity, SIZEOF);
+        var container = __create(capacity, SIZEOF);
         return new Buffer(memAddress(container), container, -1, 0, capacity, capacity);
     }
 
@@ -240,15 +235,15 @@ public class VkPhysicalDeviceShadingRateImagePropertiesNV extends Struct<VkPhysi
 
     // -----------------------------------
 
-    /** Unsafe version of {@link #sType}. */
+    /** Unsafe version of {@link #sType() sType}. */
     public static int nsType(long struct) { return memGetInt(struct + VkPhysicalDeviceShadingRateImagePropertiesNV.STYPE); }
-    /** Unsafe version of {@link #pNext}. */
+    /** Unsafe version of {@link #pNext() pNext}. */
     public static long npNext(long struct) { return memGetAddress(struct + VkPhysicalDeviceShadingRateImagePropertiesNV.PNEXT); }
-    /** Unsafe version of {@link #shadingRateTexelSize}. */
+    /** Unsafe version of {@link #shadingRateTexelSize() shadingRateTexelSize}. */
     public static VkExtent2D nshadingRateTexelSize(long struct) { return VkExtent2D.create(struct + VkPhysicalDeviceShadingRateImagePropertiesNV.SHADINGRATETEXELSIZE); }
-    /** Unsafe version of {@link #shadingRatePaletteSize}. */
+    /** Unsafe version of {@link #shadingRatePaletteSize() shadingRatePaletteSize}. */
     public static int nshadingRatePaletteSize(long struct) { return memGetInt(struct + VkPhysicalDeviceShadingRateImagePropertiesNV.SHADINGRATEPALETTESIZE); }
-    /** Unsafe version of {@link #shadingRateMaxCoarseSamples}. */
+    /** Unsafe version of {@link #shadingRateMaxCoarseSamples() shadingRateMaxCoarseSamples}. */
     public static int nshadingRateMaxCoarseSamples(long struct) { return memGetInt(struct + VkPhysicalDeviceShadingRateImagePropertiesNV.SHADINGRATEMAXCOARSESAMPLES); }
 
     /** Unsafe version of {@link #sType(int) sType}. */
@@ -300,19 +295,15 @@ public class VkPhysicalDeviceShadingRateImagePropertiesNV extends Struct<VkPhysi
         }
 
         /** @return the value of the {@code sType} field. */
-        @NativeType("VkStructureType")
-        public int sType() { return VkPhysicalDeviceShadingRateImagePropertiesNV.nsType(address()); }
+        public @NativeType("VkStructureType") int sType() { return VkPhysicalDeviceShadingRateImagePropertiesNV.nsType(address()); }
         /** @return the value of the {@code pNext} field. */
-        @NativeType("void *")
-        public long pNext() { return VkPhysicalDeviceShadingRateImagePropertiesNV.npNext(address()); }
+        public @NativeType("void *") long pNext() { return VkPhysicalDeviceShadingRateImagePropertiesNV.npNext(address()); }
         /** @return a {@link VkExtent2D} view of the {@code shadingRateTexelSize} field. */
         public VkExtent2D shadingRateTexelSize() { return VkPhysicalDeviceShadingRateImagePropertiesNV.nshadingRateTexelSize(address()); }
         /** @return the value of the {@code shadingRatePaletteSize} field. */
-        @NativeType("uint32_t")
-        public int shadingRatePaletteSize() { return VkPhysicalDeviceShadingRateImagePropertiesNV.nshadingRatePaletteSize(address()); }
+        public @NativeType("uint32_t") int shadingRatePaletteSize() { return VkPhysicalDeviceShadingRateImagePropertiesNV.nshadingRatePaletteSize(address()); }
         /** @return the value of the {@code shadingRateMaxCoarseSamples} field. */
-        @NativeType("uint32_t")
-        public int shadingRateMaxCoarseSamples() { return VkPhysicalDeviceShadingRateImagePropertiesNV.nshadingRateMaxCoarseSamples(address()); }
+        public @NativeType("uint32_t") int shadingRateMaxCoarseSamples() { return VkPhysicalDeviceShadingRateImagePropertiesNV.nshadingRateMaxCoarseSamples(address()); }
 
         /** Sets the specified value to the {@code sType} field. */
         public VkPhysicalDeviceShadingRateImagePropertiesNV.Buffer sType(@NativeType("VkStructureType") int value) { VkPhysicalDeviceShadingRateImagePropertiesNV.nsType(address(), value); return this; }

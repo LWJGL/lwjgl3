@@ -5,12 +5,22 @@
  */
 package org.lwjgl.vulkan;
 
-import org.lwjgl.system.*;
+import java.lang.foreign.*;
 
-import static org.lwjgl.system.Checks.*;
-import static org.lwjgl.system.JNI.*;
+import org.lwjgl.system.*;
+import org.lwjgl.system.ffm.*;
+
+import static org.lwjgl.system.ffm.FFM.*;
 
 public class EXTImageDrmFormatModifier {
+
+    public static final Binding $ = ffmGenerate(Binding.class, VK.LIBRARY_CONFIG);
+
+    @FFMFunctionAddress
+    @FFMPrefix("vk")
+    public interface Binding {
+        int GetImageDrmFormatModifierPropertiesEXT(MemorySegment __functionAddress, @FFMPointer long device, long image, @FFMPointer long pProperties);
+    }
 
     public static final int VK_EXT_IMAGE_DRM_FORMAT_MODIFIER_SPEC_VERSION = 2;
 
@@ -42,16 +52,12 @@ public class EXTImageDrmFormatModifier {
 
     /** {@code VkResult vkGetImageDrmFormatModifierPropertiesEXT(VkDevice device, VkImage image, VkImageDrmFormatModifierPropertiesEXT * pProperties)} */
     public static int nvkGetImageDrmFormatModifierPropertiesEXT(VkDevice device, long image, long pProperties) {
-        long __functionAddress = device.getCapabilities().vkGetImageDrmFormatModifierPropertiesEXT;
-        if (CHECKS) {
-            check(__functionAddress);
-        }
-        return callPJPI(device.address(), image, pProperties, __functionAddress);
+        var __functionAddress = device.capabilities().vkGetImageDrmFormatModifierPropertiesEXT;
+        return $.GetImageDrmFormatModifierPropertiesEXT(__functionAddress, device.address(), image, pProperties);
     }
 
     /** {@code VkResult vkGetImageDrmFormatModifierPropertiesEXT(VkDevice device, VkImage image, VkImageDrmFormatModifierPropertiesEXT * pProperties)} */
-    @NativeType("VkResult")
-    public static int vkGetImageDrmFormatModifierPropertiesEXT(VkDevice device, @NativeType("VkImage") long image, @NativeType("VkImageDrmFormatModifierPropertiesEXT *") VkImageDrmFormatModifierPropertiesEXT pProperties) {
+    public static @NativeType("VkResult") int vkGetImageDrmFormatModifierPropertiesEXT(VkDevice device, @NativeType("VkImage") long image, @NativeType("VkImageDrmFormatModifierPropertiesEXT *") VkImageDrmFormatModifierPropertiesEXT pProperties) {
         return nvkGetImageDrmFormatModifierPropertiesEXT(device, image, pProperties.address());
     }
 

@@ -7,17 +7,33 @@ package org.lwjgl.system.linux;
 
 import org.jspecify.annotations.*;
 
+import java.lang.foreign.*;
+import java.lang.invoke.*;
 import java.nio.*;
 
 import org.lwjgl.system.*;
+import org.lwjgl.system.ffm.*;
 
 import static org.lwjgl.system.Checks.*;
 import static org.lwjgl.system.MemoryStack.*;
 import static org.lwjgl.system.MemoryUtil.*;
+import static org.lwjgl.system.ffm.FFM.*;
 
 public class DynamicLinkLoader {
 
-    static { Library.initialize(); }
+    private static final SymbolLookup LOOKUP = dlfcn();
+
+    static final FFMConfig LIBRARY_CONFIG = ffmConfigBuilder(MethodHandles.lookup()).withSymbolLookup(LOOKUP).build();
+
+    public static final Binding $ = ffmGenerate(Binding.class, LIBRARY_CONFIG);
+
+    public interface Binding {
+        @FFMPointer long dlopen(@FFMNullable @FFMPointer long filename, int mode);
+        @FFMPointer long dlerror();
+        @FFMPointer long dlsym(@FFMNullable @FFMPointer long handle, @FFMPointer long name);
+        int dlclose(@FFMPointer long handle);
+        int dlinfo(@FFMPointer long handle, int request, @FFMPointer long info);
+    }
 
     public static final int
         RTLD_LAZY         = 0x1,
@@ -31,6 +47,8 @@ public class DynamicLinkLoader {
         RTLD_LOCAL    = 0,
         RTLD_NODELETE = 0x1000;
 
+    public static final int RTLD_DI_LINKMAP = 2;
+
     protected DynamicLinkLoader() {
         throw new UnsupportedOperationException();
     }
@@ -38,25 +56,21 @@ public class DynamicLinkLoader {
     // --- [ dlopen ] ---
 
     /** {@code void * dlopen(char const * filename, int mode)} */
-    public static native long ndlopen(long filename, int mode);
-
-    /** {@code void * dlopen(char const * filename, int mode)} */
-    @NativeType("void *")
-    public static long dlopen(@NativeType("char const *") @Nullable ByteBuffer filename, int mode) {
+    public static @NativeType("void *") long dlopen(@Nullable @NativeType("char const *") ByteBuffer filename, int mode) {
         if (CHECKS) {
             checkNT1Safe(filename);
         }
-        return ndlopen(memAddressSafe(filename), mode);
+        return $.dlopen(memAddressSafe(filename), mode);
     }
 
     /** {@code void * dlopen(char const * filename, int mode)} */
-    @NativeType("void *")
-    public static long dlopen(@NativeType("char const *") @Nullable CharSequence filename, int mode) {
-        MemoryStack stack = stackGet(); int stackPointer = stack.getPointer();
+    public static @NativeType("void *") long dlopen(@Nullable @NativeType("char const *") CharSequence filename, int mode) {
+        var stack = stackGet();
+        var stackPointer = stack.getPointer();
         try {
             stack.nUTF8Safe(filename, true);
-            long filenameEncoded = filename == null ? NULL : stack.getPointerAddress();
-            return ndlopen(filenameEncoded, mode);
+            var filenameEncoded = filename == null ? NULL : stack.getPointerAddress();
+            return $.dlopen(filenameEncoded, mode);
         } finally {
             stack.setPointer(stackPointer);
         }
@@ -65,41 +79,29 @@ public class DynamicLinkLoader {
     // --- [ dlerror ] ---
 
     /** {@code char * dlerror(void)} */
-    public static native long ndlerror();
-
-    /** {@code char * dlerror(void)} */
-    @NativeType("char *")
-    public static @Nullable String dlerror() {
-        long __result = ndlerror();
+    public static @Nullable @NativeType("char *") String dlerror() {
+        var __result = $.dlerror();
         return memUTF8Safe(__result);
     }
 
     // --- [ dlsym ] ---
 
     /** {@code void * dlsym(void * handle, char const * name)} */
-    public static native long ndlsym(long handle, long name);
-
-    /** {@code void * dlsym(void * handle, char const * name)} */
-    @NativeType("void *")
-    public static long dlsym(@NativeType("void *") long handle, @NativeType("char const *") ByteBuffer name) {
+    public static @NativeType("void *") long dlsym(@NativeType("void *") long handle, @NativeType("char const *") ByteBuffer name) {
         if (CHECKS) {
-            check(handle);
             checkNT1(name);
         }
-        return ndlsym(handle, memAddress(name));
+        return $.dlsym(handle, memAddress(name));
     }
 
     /** {@code void * dlsym(void * handle, char const * name)} */
-    @NativeType("void *")
-    public static long dlsym(@NativeType("void *") long handle, @NativeType("char const *") CharSequence name) {
-        if (CHECKS) {
-            check(handle);
-        }
-        MemoryStack stack = stackGet(); int stackPointer = stack.getPointer();
+    public static @NativeType("void *") long dlsym(@NativeType("void *") long handle, @NativeType("char const *") CharSequence name) {
+        var stack = stackGet();
+        var stackPointer = stack.getPointer();
         try {
             stack.nASCII(name, true);
-            long nameEncoded = stack.getPointerAddress();
-            return ndlsym(handle, nameEncoded);
+            var nameEncoded = stack.getPointerAddress();
+            return $.dlsym(handle, nameEncoded);
         } finally {
             stack.setPointer(stackPointer);
         }
@@ -108,14 +110,23 @@ public class DynamicLinkLoader {
     // --- [ dlclose ] ---
 
     /** {@code int dlclose(void * handle)} */
-    public static native int ndlclose(long handle);
-
-    /** {@code int dlclose(void * handle)} */
     public static int dlclose(@NativeType("void *") long handle) {
-        if (CHECKS) {
-            check(handle);
-        }
-        return ndlclose(handle);
+        return $.dlclose(handle);
+    }
+
+    // --- [ dlinfo ] ---
+
+    /** {@code int dlinfo(void * handle, int request, void * info)} */
+    public static int dlinfo(@NativeType("void *") long handle, int request, @NativeType("void *") long info) {
+        return $.dlinfo(handle, request, info);
+    }
+
+    /** glibc defines these functions in libc since 2.34, and in libdl.so.2 before that. */
+    private static SymbolLookup dlfcn() {
+        var libc = SymbolLookup.libraryLookup("libc.so.6", Arena.global());
+        return libc.find("dlopen").isPresent()
+            ? libc
+            : SymbolLookup.libraryLookup("libdl.so.2", Arena.global());
     }
 
 }

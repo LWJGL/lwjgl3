@@ -36,7 +36,7 @@ public class CXIdxObjCInterfaceDeclInfo extends Struct<CXIdxObjCInterfaceDeclInf
         PROTOCOLS;
 
     static {
-        Layout layout = __struct(
+        var layout = __struct(
             __member(POINTER_SIZE),
             __member(POINTER_SIZE),
             __member(POINTER_SIZE)
@@ -66,21 +66,19 @@ public class CXIdxObjCInterfaceDeclInfo extends Struct<CXIdxObjCInterfaceDeclInf
      * <p>The created instance holds a strong reference to the container object.</p>
      */
     public CXIdxObjCInterfaceDeclInfo(ByteBuffer container) {
-        super(memAddress(container), __checkContainer(container, SIZEOF));
+        __checkContainer(container, SIZEOF);
+        super(memAddress(container), container);
     }
 
     @Override
     public int sizeof() { return SIZEOF; }
 
     /** @return a {@link CXIdxObjCContainerDeclInfo} view of the struct pointed to by the {@code containerInfo} field. */
-    @NativeType("CXIdxObjCContainerDeclInfo const *")
-    public CXIdxObjCContainerDeclInfo containerInfo() { return ncontainerInfo(address()); }
+    public @NativeType("CXIdxObjCContainerDeclInfo const *") CXIdxObjCContainerDeclInfo containerInfo() { return ncontainerInfo(address()); }
     /** @return a {@link CXIdxBaseClassInfo} view of the struct pointed to by the {@code superInfo} field. */
-    @NativeType("CXIdxBaseClassInfo const *")
-    public CXIdxBaseClassInfo superInfo() { return nsuperInfo(address()); }
+    public @NativeType("CXIdxBaseClassInfo const *") CXIdxBaseClassInfo superInfo() { return nsuperInfo(address()); }
     /** @return a {@link CXIdxObjCProtocolRefListInfo} view of the struct pointed to by the {@code protocols} field. */
-    @NativeType("CXIdxObjCProtocolRefListInfo const *")
-    public CXIdxObjCProtocolRefListInfo protocols() { return nprotocols(address()); }
+    public @NativeType("CXIdxObjCProtocolRefListInfo const *") CXIdxObjCProtocolRefListInfo protocols() { return nprotocols(address()); }
 
     // -----------------------------------
 
@@ -111,11 +109,11 @@ public class CXIdxObjCInterfaceDeclInfo extends Struct<CXIdxObjCInterfaceDeclInf
 
     // -----------------------------------
 
-    /** Unsafe version of {@link #containerInfo}. */
+    /** Unsafe version of {@link #containerInfo() containerInfo}. */
     public static CXIdxObjCContainerDeclInfo ncontainerInfo(long struct) { return CXIdxObjCContainerDeclInfo.create(memGetAddress(struct + CXIdxObjCInterfaceDeclInfo.CONTAINERINFO)); }
-    /** Unsafe version of {@link #superInfo}. */
+    /** Unsafe version of {@link #superInfo() superInfo}. */
     public static CXIdxBaseClassInfo nsuperInfo(long struct) { return CXIdxBaseClassInfo.create(memGetAddress(struct + CXIdxObjCInterfaceDeclInfo.SUPERINFO)); }
-    /** Unsafe version of {@link #protocols}. */
+    /** Unsafe version of {@link #protocols() protocols}. */
     public static CXIdxObjCProtocolRefListInfo nprotocols(long struct) { return CXIdxObjCProtocolRefListInfo.create(memGetAddress(struct + CXIdxObjCInterfaceDeclInfo.PROTOCOLS)); }
 
     // -----------------------------------
@@ -162,14 +160,11 @@ public class CXIdxObjCInterfaceDeclInfo extends Struct<CXIdxObjCInterfaceDeclInf
         }
 
         /** @return a {@link CXIdxObjCContainerDeclInfo} view of the struct pointed to by the {@code containerInfo} field. */
-        @NativeType("CXIdxObjCContainerDeclInfo const *")
-        public CXIdxObjCContainerDeclInfo containerInfo() { return CXIdxObjCInterfaceDeclInfo.ncontainerInfo(address()); }
+        public @NativeType("CXIdxObjCContainerDeclInfo const *") CXIdxObjCContainerDeclInfo containerInfo() { return CXIdxObjCInterfaceDeclInfo.ncontainerInfo(address()); }
         /** @return a {@link CXIdxBaseClassInfo} view of the struct pointed to by the {@code superInfo} field. */
-        @NativeType("CXIdxBaseClassInfo const *")
-        public CXIdxBaseClassInfo superInfo() { return CXIdxObjCInterfaceDeclInfo.nsuperInfo(address()); }
+        public @NativeType("CXIdxBaseClassInfo const *") CXIdxBaseClassInfo superInfo() { return CXIdxObjCInterfaceDeclInfo.nsuperInfo(address()); }
         /** @return a {@link CXIdxObjCProtocolRefListInfo} view of the struct pointed to by the {@code protocols} field. */
-        @NativeType("CXIdxObjCProtocolRefListInfo const *")
-        public CXIdxObjCProtocolRefListInfo protocols() { return CXIdxObjCInterfaceDeclInfo.nprotocols(address()); }
+        public @NativeType("CXIdxObjCProtocolRefListInfo const *") CXIdxObjCProtocolRefListInfo protocols() { return CXIdxObjCInterfaceDeclInfo.nprotocols(address()); }
 
     }
 

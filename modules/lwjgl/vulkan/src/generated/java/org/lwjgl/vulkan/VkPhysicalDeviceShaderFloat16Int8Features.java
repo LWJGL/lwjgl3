@@ -13,7 +13,6 @@ import org.lwjgl.*;
 import org.lwjgl.system.*;
 
 import static org.lwjgl.system.MemoryUtil.*;
-import static org.lwjgl.system.MemoryStack.*;
 
 /**
  * <pre>{@code
@@ -40,7 +39,7 @@ public class VkPhysicalDeviceShaderFloat16Int8Features extends Struct<VkPhysical
         SHADERINT8;
 
     static {
-        Layout layout = __struct(
+        var layout = __struct(
             __member(4),
             __member(POINTER_SIZE),
             __member(4),
@@ -72,24 +71,21 @@ public class VkPhysicalDeviceShaderFloat16Int8Features extends Struct<VkPhysical
      * <p>The created instance holds a strong reference to the container object.</p>
      */
     public VkPhysicalDeviceShaderFloat16Int8Features(ByteBuffer container) {
-        super(memAddress(container), __checkContainer(container, SIZEOF));
+        __checkContainer(container, SIZEOF);
+        super(memAddress(container), container);
     }
 
     @Override
     public int sizeof() { return SIZEOF; }
 
     /** @return the value of the {@code sType} field. */
-    @NativeType("VkStructureType")
-    public int sType() { return nsType(address()); }
+    public @NativeType("VkStructureType") int sType() { return nsType(address()); }
     /** @return the value of the {@code pNext} field. */
-    @NativeType("void *")
-    public long pNext() { return npNext(address()); }
+    public @NativeType("void *") long pNext() { return npNext(address()); }
     /** @return the value of the {@code shaderFloat16} field. */
-    @NativeType("VkBool32")
-    public boolean shaderFloat16() { return nshaderFloat16(address()) != 0; }
+    public @NativeType("VkBool32") boolean shaderFloat16() { return nshaderFloat16(address()) != 0; }
     /** @return the value of the {@code shaderInt8} field. */
-    @NativeType("VkBool32")
-    public boolean shaderInt8() { return nshaderInt8(address()) != 0; }
+    public @NativeType("VkBool32") boolean shaderInt8() { return nshaderInt8(address()) != 0; }
 
     /** Sets the specified value to the {@code sType} field. */
     public VkPhysicalDeviceShaderFloat16Int8Features sType(@NativeType("VkStructureType") int value) { nsType(address(), value); return this; }
@@ -113,7 +109,6 @@ public class VkPhysicalDeviceShaderFloat16Int8Features extends Struct<VkPhysical
         pNext(pNext);
         shaderFloat16(shaderFloat16);
         shaderInt8(shaderInt8);
-
         return this;
     }
 
@@ -143,7 +138,7 @@ public class VkPhysicalDeviceShaderFloat16Int8Features extends Struct<VkPhysical
 
     /** Returns a new {@code VkPhysicalDeviceShaderFloat16Int8Features} instance allocated with {@link BufferUtils}. */
     public static VkPhysicalDeviceShaderFloat16Int8Features create() {
-        ByteBuffer container = BufferUtils.createByteBuffer(SIZEOF);
+        var container = BufferUtils.createByteBuffer(SIZEOF);
         return new VkPhysicalDeviceShaderFloat16Int8Features(memAddress(container), container);
     }
 
@@ -181,7 +176,7 @@ public class VkPhysicalDeviceShaderFloat16Int8Features extends Struct<VkPhysical
      * @param capacity the buffer capacity
      */
     public static VkPhysicalDeviceShaderFloat16Int8Features.Buffer create(int capacity) {
-        ByteBuffer container = __create(capacity, SIZEOF);
+        var container = __create(capacity, SIZEOF);
         return new Buffer(memAddress(container), container, -1, 0, capacity, capacity);
     }
 
@@ -240,13 +235,13 @@ public class VkPhysicalDeviceShaderFloat16Int8Features extends Struct<VkPhysical
 
     // -----------------------------------
 
-    /** Unsafe version of {@link #sType}. */
+    /** Unsafe version of {@link #sType() sType}. */
     public static int nsType(long struct) { return memGetInt(struct + VkPhysicalDeviceShaderFloat16Int8Features.STYPE); }
-    /** Unsafe version of {@link #pNext}. */
+    /** Unsafe version of {@link #pNext() pNext}. */
     public static long npNext(long struct) { return memGetAddress(struct + VkPhysicalDeviceShaderFloat16Int8Features.PNEXT); }
-    /** Unsafe version of {@link #shaderFloat16}. */
+    /** Unsafe version of {@link #shaderFloat16() shaderFloat16}. */
     public static int nshaderFloat16(long struct) { return memGetInt(struct + VkPhysicalDeviceShaderFloat16Int8Features.SHADERFLOAT16); }
-    /** Unsafe version of {@link #shaderInt8}. */
+    /** Unsafe version of {@link #shaderInt8() shaderInt8}. */
     public static int nshaderInt8(long struct) { return memGetInt(struct + VkPhysicalDeviceShaderFloat16Int8Features.SHADERINT8); }
 
     /** Unsafe version of {@link #sType(int) sType}. */
@@ -302,17 +297,13 @@ public class VkPhysicalDeviceShaderFloat16Int8Features extends Struct<VkPhysical
         }
 
         /** @return the value of the {@code sType} field. */
-        @NativeType("VkStructureType")
-        public int sType() { return VkPhysicalDeviceShaderFloat16Int8Features.nsType(address()); }
+        public @NativeType("VkStructureType") int sType() { return VkPhysicalDeviceShaderFloat16Int8Features.nsType(address()); }
         /** @return the value of the {@code pNext} field. */
-        @NativeType("void *")
-        public long pNext() { return VkPhysicalDeviceShaderFloat16Int8Features.npNext(address()); }
+        public @NativeType("void *") long pNext() { return VkPhysicalDeviceShaderFloat16Int8Features.npNext(address()); }
         /** @return the value of the {@code shaderFloat16} field. */
-        @NativeType("VkBool32")
-        public boolean shaderFloat16() { return VkPhysicalDeviceShaderFloat16Int8Features.nshaderFloat16(address()) != 0; }
+        public @NativeType("VkBool32") boolean shaderFloat16() { return VkPhysicalDeviceShaderFloat16Int8Features.nshaderFloat16(address()) != 0; }
         /** @return the value of the {@code shaderInt8} field. */
-        @NativeType("VkBool32")
-        public boolean shaderInt8() { return VkPhysicalDeviceShaderFloat16Int8Features.nshaderInt8(address()) != 0; }
+        public @NativeType("VkBool32") boolean shaderInt8() { return VkPhysicalDeviceShaderFloat16Int8Features.nshaderInt8(address()) != 0; }
 
         /** Sets the specified value to the {@code sType} field. */
         public VkPhysicalDeviceShaderFloat16Int8Features.Buffer sType(@NativeType("VkStructureType") int value) { VkPhysicalDeviceShaderFloat16Int8Features.nsType(address(), value); return this; }

@@ -8,41 +8,31 @@ package org.lwjgl.llvm;
 import org.jspecify.annotations.*;
 
 import org.lwjgl.system.*;
+import org.lwjgl.system.ffm.*;
 
 import static org.lwjgl.system.MemoryUtil.*;
+import static org.lwjgl.system.ffm.FFM.*;
 
 /** Callback function: {@link #invoke (* anonymous)} */
-public abstract class LLVMMemoryManagerAllocateDataSectionCallback extends Callback implements LLVMMemoryManagerAllocateDataSectionCallbackI {
+@FunctionalInterface
+@NativeType("uint8_t * (*) (void *, uintptr_t, unsigned int, unsigned int, char const *, LLVMBool)")
+public interface LLVMMemoryManagerAllocateDataSectionCallback extends Callback {
 
-    /**
-     * Creates a {@code LLVMMemoryManagerAllocateDataSectionCallback} instance from the specified function pointer.
-     *
-     * @return the new {@code LLVMMemoryManagerAllocateDataSectionCallback}
-     */
-    public static LLVMMemoryManagerAllocateDataSectionCallback create(long functionPointer) { return create(Callback.get(functionPointer), functionPointer); }
+    UpcallBinder<LLVMMemoryManagerAllocateDataSectionCallback> $ = ffmUpcall(LLVMMemoryManagerAllocateDataSectionCallback.class, LLVMCore.LazyInit.BINDER_CONFIG);
+
+    @Override
+    default UpcallBinder<LLVMMemoryManagerAllocateDataSectionCallback> binder() { return $; }
+
+    /** Creates a {@code LLVMMemoryManagerAllocateDataSectionCallback} instance from the specified function pointer. */
+    static LLVMMemoryManagerAllocateDataSectionCallback create(long functionPointer) { return $.container(Upcalls.get(functionPointer), functionPointer); }
 
     /** Like {@link #create(long) create}, but returns {@code null} if {@code functionPointer} is {@code NULL}. */
-    public static @Nullable LLVMMemoryManagerAllocateDataSectionCallback createSafe(long functionPointer) { return functionPointer == NULL ? null : create(functionPointer); }
+    static @Nullable LLVMMemoryManagerAllocateDataSectionCallback createSafe(long functionPointer) { return functionPointer == NULL ? null : create(functionPointer); }
 
-    /** Creates a {@code LLVMMemoryManagerAllocateDataSectionCallback} instance that delegates to the specified {@code LLVMMemoryManagerAllocateDataSectionCallbackI} instance. */
-    public static LLVMMemoryManagerAllocateDataSectionCallback create(LLVMMemoryManagerAllocateDataSectionCallbackI instance) { return create(instance, instance.address()); }
+    /** Creates a {@code LLVMMemoryManagerAllocateDataSectionCallback} instance that delegates to the specified callback. */
+    static LLVMMemoryManagerAllocateDataSectionCallback create(LLVMMemoryManagerAllocateDataSectionCallback instance) { return $.container(instance, instance.address()); }
 
-    private static LLVMMemoryManagerAllocateDataSectionCallback create(LLVMMemoryManagerAllocateDataSectionCallbackI instance, long functionPointer) {
-        return instance instanceof LLVMMemoryManagerAllocateDataSectionCallback
-            ? (LLVMMemoryManagerAllocateDataSectionCallback)instance
-            : new LLVMMemoryManagerAllocateDataSectionCallback(functionPointer) {
-                @Override public long invoke(long Opaque, long Size, int Alignment, int SectionID, long SectionName, boolean IsReadOnly) {
-                    return instance.invoke(Opaque, Size, Alignment, SectionID, SectionName, IsReadOnly);
-                }
-            };
-    }
-
-    protected LLVMMemoryManagerAllocateDataSectionCallback() {
-        super(DESCRIPTOR);
-    }
-
-    LLVMMemoryManagerAllocateDataSectionCallback(long functionPointer) {
-        super(functionPointer);
-    }
+    /** {@code uint8_t * (*) (void * Opaque, uintptr_t Size, unsigned int Alignment, unsigned int SectionID, char const * SectionName, LLVMBool IsReadOnly)} */
+    @FFMPointer @NativeType("uint8_t *") long invoke(@FFMPointer @NativeType("void *") long Opaque, @FFMPointer @NativeType("uintptr_t") long Size, @NativeType("unsigned int") int Alignment, @NativeType("unsigned int") int SectionID, @FFMPointer @NativeType("char const *") long SectionName, @FFMBooleanInt @NativeType("LLVMBool") boolean IsReadOnly);
 
 }

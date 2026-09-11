@@ -14,7 +14,6 @@ import org.lwjgl.system.*;
 
 import static org.lwjgl.system.Checks.*;
 import static org.lwjgl.system.MemoryUtil.*;
-import static org.lwjgl.system.MemoryStack.*;
 
 /**
  * <pre><code>
@@ -41,7 +40,7 @@ public class XrSpatialComponentImage2DListEXT extends Struct<XrSpatialComponentI
         IMAGES;
 
     static {
-        Layout layout = __struct(
+        var layout = __struct(
             __member(4),
             __member(POINTER_SIZE),
             __member(4),
@@ -73,24 +72,21 @@ public class XrSpatialComponentImage2DListEXT extends Struct<XrSpatialComponentI
      * <p>The created instance holds a strong reference to the container object.</p>
      */
     public XrSpatialComponentImage2DListEXT(ByteBuffer container) {
-        super(memAddress(container), __checkContainer(container, SIZEOF));
+        __checkContainer(container, SIZEOF);
+        super(memAddress(container), container);
     }
 
     @Override
     public int sizeof() { return SIZEOF; }
 
     /** @return the value of the {@code type} field. */
-    @NativeType("XrStructureType")
-    public int type() { return ntype(address()); }
+    public @NativeType("XrStructureType") int type() { return ntype(address()); }
     /** @return the value of the {@code next} field. */
-    @NativeType("void const *")
-    public long next() { return nnext(address()); }
+    public @NativeType("void const *") long next() { return nnext(address()); }
     /** @return the value of the {@code imageCount} field. */
-    @NativeType("uint32_t")
-    public int imageCount() { return nimageCount(address()); }
+    public @NativeType("uint32_t") int imageCount() { return nimageCount(address()); }
     /** @return a {@link XrSpatialImage2DDataEXT.Buffer} view of the struct array pointed to by the {@code images} field. */
-    @NativeType("XrSpatialImage2DDataEXT *")
-    public XrSpatialImage2DDataEXT.Buffer images() { return nimages(address()); }
+    public @NativeType("XrSpatialImage2DDataEXT *") XrSpatialImage2DDataEXT.Buffer images() { return nimages(address()); }
 
     /** Sets the specified value to the {@code type} field. */
     public XrSpatialComponentImage2DListEXT type(@NativeType("XrStructureType") int value) { ntype(address(), value); return this; }
@@ -110,7 +106,6 @@ public class XrSpatialComponentImage2DListEXT extends Struct<XrSpatialComponentI
         type(type);
         next(next);
         images(images);
-
         return this;
     }
 
@@ -140,7 +135,7 @@ public class XrSpatialComponentImage2DListEXT extends Struct<XrSpatialComponentI
 
     /** Returns a new {@code XrSpatialComponentImage2DListEXT} instance allocated with {@link BufferUtils}. */
     public static XrSpatialComponentImage2DListEXT create() {
-        ByteBuffer container = BufferUtils.createByteBuffer(SIZEOF);
+        var container = BufferUtils.createByteBuffer(SIZEOF);
         return new XrSpatialComponentImage2DListEXT(memAddress(container), container);
     }
 
@@ -178,7 +173,7 @@ public class XrSpatialComponentImage2DListEXT extends Struct<XrSpatialComponentI
      * @param capacity the buffer capacity
      */
     public static XrSpatialComponentImage2DListEXT.Buffer create(int capacity) {
-        ByteBuffer container = __create(capacity, SIZEOF);
+        var container = __create(capacity, SIZEOF);
         return new Buffer(memAddress(container), container, -1, 0, capacity, capacity);
     }
 
@@ -237,13 +232,13 @@ public class XrSpatialComponentImage2DListEXT extends Struct<XrSpatialComponentI
 
     // -----------------------------------
 
-    /** Unsafe version of {@link #type}. */
+    /** Unsafe version of {@link #type() type}. */
     public static int ntype(long struct) { return memGetInt(struct + XrSpatialComponentImage2DListEXT.TYPE); }
-    /** Unsafe version of {@link #next}. */
+    /** Unsafe version of {@link #next() next}. */
     public static long nnext(long struct) { return memGetAddress(struct + XrSpatialComponentImage2DListEXT.NEXT); }
-    /** Unsafe version of {@link #imageCount}. */
+    /** Unsafe version of {@link #imageCount() imageCount}. */
     public static int nimageCount(long struct) { return memGetInt(struct + XrSpatialComponentImage2DListEXT.IMAGECOUNT); }
-    /** Unsafe version of {@link #images}. */
+    /** Unsafe version of {@link #images() images}. */
     public static XrSpatialImage2DDataEXT.Buffer nimages(long struct) { return XrSpatialImage2DDataEXT.create(memGetAddress(struct + XrSpatialComponentImage2DListEXT.IMAGES), nimageCount(struct)); }
 
     /** Unsafe version of {@link #type(int) type}. */
@@ -253,7 +248,10 @@ public class XrSpatialComponentImage2DListEXT extends Struct<XrSpatialComponentI
     /** Sets the specified value to the {@code imageCount} field of the specified {@code struct}. */
     public static void nimageCount(long struct, int value) { memPutInt(struct + XrSpatialComponentImage2DListEXT.IMAGECOUNT, value); }
     /** Unsafe version of {@link #images(XrSpatialImage2DDataEXT.Buffer) images}. */
-    public static void nimages(long struct, XrSpatialImage2DDataEXT.Buffer value) { memPutAddress(struct + XrSpatialComponentImage2DListEXT.IMAGES, value.address()); nimageCount(struct, value.remaining()); }
+    public static void nimages(long struct, XrSpatialImage2DDataEXT.Buffer value) {
+        memPutAddress(struct + XrSpatialComponentImage2DListEXT.IMAGES, value.address());
+        nimageCount(struct, value.remaining());
+    }
 
     /**
      * Validates pointer members that should not be {@code NULL}.
@@ -262,7 +260,7 @@ public class XrSpatialComponentImage2DListEXT extends Struct<XrSpatialComponentI
      */
     public static void validate(long struct) {
         int imageCount = nimageCount(struct);
-        long images = memGetAddress(struct + XrSpatialComponentImage2DListEXT.IMAGES);
+        var images = memGetAddress(struct + XrSpatialComponentImage2DListEXT.IMAGES);
         check(images);
         validate(images, imageCount, XrSpatialImage2DDataEXT.SIZEOF, XrSpatialImage2DDataEXT::validate);
     }
@@ -311,17 +309,13 @@ public class XrSpatialComponentImage2DListEXT extends Struct<XrSpatialComponentI
         }
 
         /** @return the value of the {@code type} field. */
-        @NativeType("XrStructureType")
-        public int type() { return XrSpatialComponentImage2DListEXT.ntype(address()); }
+        public @NativeType("XrStructureType") int type() { return XrSpatialComponentImage2DListEXT.ntype(address()); }
         /** @return the value of the {@code next} field. */
-        @NativeType("void const *")
-        public long next() { return XrSpatialComponentImage2DListEXT.nnext(address()); }
+        public @NativeType("void const *") long next() { return XrSpatialComponentImage2DListEXT.nnext(address()); }
         /** @return the value of the {@code imageCount} field. */
-        @NativeType("uint32_t")
-        public int imageCount() { return XrSpatialComponentImage2DListEXT.nimageCount(address()); }
+        public @NativeType("uint32_t") int imageCount() { return XrSpatialComponentImage2DListEXT.nimageCount(address()); }
         /** @return a {@link XrSpatialImage2DDataEXT.Buffer} view of the struct array pointed to by the {@code images} field. */
-        @NativeType("XrSpatialImage2DDataEXT *")
-        public XrSpatialImage2DDataEXT.Buffer images() { return XrSpatialComponentImage2DListEXT.nimages(address()); }
+        public @NativeType("XrSpatialImage2DDataEXT *") XrSpatialImage2DDataEXT.Buffer images() { return XrSpatialComponentImage2DListEXT.nimages(address()); }
 
         /** Sets the specified value to the {@code type} field. */
         public XrSpatialComponentImage2DListEXT.Buffer type(@NativeType("XrStructureType") int value) { XrSpatialComponentImage2DListEXT.ntype(address(), value); return this; }

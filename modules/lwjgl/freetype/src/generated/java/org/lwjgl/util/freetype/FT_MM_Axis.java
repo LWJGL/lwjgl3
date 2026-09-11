@@ -36,7 +36,7 @@ public class FT_MM_Axis extends Struct<FT_MM_Axis> {
         MAXIMUM;
 
     static {
-        Layout layout = __struct(
+        var layout = __struct(
             __member(POINTER_SIZE),
             __member(CLONG_SIZE),
             __member(CLONG_SIZE)
@@ -66,24 +66,21 @@ public class FT_MM_Axis extends Struct<FT_MM_Axis> {
      * <p>The created instance holds a strong reference to the container object.</p>
      */
     public FT_MM_Axis(ByteBuffer container) {
-        super(memAddress(container), __checkContainer(container, SIZEOF));
+        __checkContainer(container, SIZEOF);
+        super(memAddress(container), container);
     }
 
     @Override
     public int sizeof() { return SIZEOF; }
 
     /** @return a {@link ByteBuffer} view of the null-terminated string pointed to by the {@code name} field. */
-    @NativeType("FT_String *")
-    public ByteBuffer name() { return nname(address()); }
+    public @NativeType("FT_String *") ByteBuffer name() { return nname(address()); }
     /** @return the null-terminated string pointed to by the {@code name} field. */
-    @NativeType("FT_String *")
-    public String nameString() { return nnameString(address()); }
+    public @NativeType("FT_String *") String nameString() { return nnameString(address()); }
     /** @return the value of the {@code minimum} field. */
-    @NativeType("FT_Long")
-    public long minimum() { return nminimum(address()); }
+    public @NativeType("FT_Long") long minimum() { return nminimum(address()); }
     /** @return the value of the {@code maximum} field. */
-    @NativeType("FT_Long")
-    public long maximum() { return nmaximum(address()); }
+    public @NativeType("FT_Long") long maximum() { return nmaximum(address()); }
 
     // -----------------------------------
 
@@ -114,13 +111,13 @@ public class FT_MM_Axis extends Struct<FT_MM_Axis> {
 
     // -----------------------------------
 
-    /** Unsafe version of {@link #name}. */
+    /** Unsafe version of {@link #name() name}. */
     public static ByteBuffer nname(long struct) { return memByteBufferNT1(memGetAddress(struct + FT_MM_Axis.NAME)); }
-    /** Unsafe version of {@link #nameString}. */
+    /** Unsafe version of {@link #nameString() nameString}. */
     public static String nnameString(long struct) { return memUTF8(memGetAddress(struct + FT_MM_Axis.NAME)); }
-    /** Unsafe version of {@link #minimum}. */
+    /** Unsafe version of {@link #minimum() minimum}. */
     public static long nminimum(long struct) { return memGetCLong(struct + FT_MM_Axis.MINIMUM); }
-    /** Unsafe version of {@link #maximum}. */
+    /** Unsafe version of {@link #maximum() maximum}. */
     public static long nmaximum(long struct) { return memGetCLong(struct + FT_MM_Axis.MAXIMUM); }
 
     // -----------------------------------
@@ -167,17 +164,13 @@ public class FT_MM_Axis extends Struct<FT_MM_Axis> {
         }
 
         /** @return a {@link ByteBuffer} view of the null-terminated string pointed to by the {@code name} field. */
-        @NativeType("FT_String *")
-        public ByteBuffer name() { return FT_MM_Axis.nname(address()); }
+        public @NativeType("FT_String *") ByteBuffer name() { return FT_MM_Axis.nname(address()); }
         /** @return the null-terminated string pointed to by the {@code name} field. */
-        @NativeType("FT_String *")
-        public String nameString() { return FT_MM_Axis.nnameString(address()); }
+        public @NativeType("FT_String *") String nameString() { return FT_MM_Axis.nnameString(address()); }
         /** @return the value of the {@code minimum} field. */
-        @NativeType("FT_Long")
-        public long minimum() { return FT_MM_Axis.nminimum(address()); }
+        public @NativeType("FT_Long") long minimum() { return FT_MM_Axis.nminimum(address()); }
         /** @return the value of the {@code maximum} field. */
-        @NativeType("FT_Long")
-        public long maximum() { return FT_MM_Axis.nmaximum(address()); }
+        public @NativeType("FT_Long") long maximum() { return FT_MM_Axis.nmaximum(address()); }
 
     }
 

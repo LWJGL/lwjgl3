@@ -13,7 +13,6 @@ import org.lwjgl.*;
 import org.lwjgl.system.*;
 
 import static org.lwjgl.system.MemoryUtil.*;
-import static org.lwjgl.system.MemoryStack.*;
 
 /**
  * <pre>{@code
@@ -50,7 +49,7 @@ public class SQL_SS_TIMESTAMPOFFSET_STRUCT extends Struct<SQL_SS_TIMESTAMPOFFSET
         TIMEZONE_MINUTE;
 
     static {
-        Layout layout = __struct(
+        var layout = __struct(
             __member(2),
             __member(2),
             __member(2),
@@ -92,39 +91,31 @@ public class SQL_SS_TIMESTAMPOFFSET_STRUCT extends Struct<SQL_SS_TIMESTAMPOFFSET
      * <p>The created instance holds a strong reference to the container object.</p>
      */
     public SQL_SS_TIMESTAMPOFFSET_STRUCT(ByteBuffer container) {
-        super(memAddress(container), __checkContainer(container, SIZEOF));
+        __checkContainer(container, SIZEOF);
+        super(memAddress(container), container);
     }
 
     @Override
     public int sizeof() { return SIZEOF; }
 
     /** @return the value of the {@code year} field. */
-    @NativeType("SQLSMALLINT")
-    public short year() { return nyear(address()); }
+    public @NativeType("SQLSMALLINT") short year() { return nyear(address()); }
     /** @return the value of the {@code month} field. */
-    @NativeType("SQLUSMALLINT")
-    public short month() { return nmonth(address()); }
+    public @NativeType("SQLUSMALLINT") short month() { return nmonth(address()); }
     /** @return the value of the {@code day} field. */
-    @NativeType("SQLUSMALLINT")
-    public short day() { return nday(address()); }
+    public @NativeType("SQLUSMALLINT") short day() { return nday(address()); }
     /** @return the value of the {@code hour} field. */
-    @NativeType("SQLUSMALLINT")
-    public short hour() { return nhour(address()); }
+    public @NativeType("SQLUSMALLINT") short hour() { return nhour(address()); }
     /** @return the value of the {@code minute} field. */
-    @NativeType("SQLUSMALLINT")
-    public short minute() { return nminute(address()); }
+    public @NativeType("SQLUSMALLINT") short minute() { return nminute(address()); }
     /** @return the value of the {@code second} field. */
-    @NativeType("SQLUSMALLINT")
-    public short second() { return nsecond(address()); }
+    public @NativeType("SQLUSMALLINT") short second() { return nsecond(address()); }
     /** @return the value of the {@code fraction} field. */
-    @NativeType("SQLUINTEGER")
-    public int fraction() { return nfraction(address()); }
+    public @NativeType("SQLUINTEGER") int fraction() { return nfraction(address()); }
     /** @return the value of the {@code timezone_hour} field. */
-    @NativeType("SQLSMALLINT")
-    public short timezone_hour() { return ntimezone_hour(address()); }
+    public @NativeType("SQLSMALLINT") short timezone_hour() { return ntimezone_hour(address()); }
     /** @return the value of the {@code timezone_minute} field. */
-    @NativeType("SQLSMALLINT")
-    public short timezone_minute() { return ntimezone_minute(address()); }
+    public @NativeType("SQLSMALLINT") short timezone_minute() { return ntimezone_minute(address()); }
 
     /** Sets the specified value to the {@code year} field. */
     public SQL_SS_TIMESTAMPOFFSET_STRUCT year(@NativeType("SQLSMALLINT") short value) { nyear(address(), value); return this; }
@@ -166,7 +157,6 @@ public class SQL_SS_TIMESTAMPOFFSET_STRUCT extends Struct<SQL_SS_TIMESTAMPOFFSET
         fraction(fraction);
         timezone_hour(timezone_hour);
         timezone_minute(timezone_minute);
-
         return this;
     }
 
@@ -196,7 +186,7 @@ public class SQL_SS_TIMESTAMPOFFSET_STRUCT extends Struct<SQL_SS_TIMESTAMPOFFSET
 
     /** Returns a new {@code SQL_SS_TIMESTAMPOFFSET_STRUCT} instance allocated with {@link BufferUtils}. */
     public static SQL_SS_TIMESTAMPOFFSET_STRUCT create() {
-        ByteBuffer container = BufferUtils.createByteBuffer(SIZEOF);
+        var container = BufferUtils.createByteBuffer(SIZEOF);
         return new SQL_SS_TIMESTAMPOFFSET_STRUCT(memAddress(container), container);
     }
 
@@ -234,7 +224,7 @@ public class SQL_SS_TIMESTAMPOFFSET_STRUCT extends Struct<SQL_SS_TIMESTAMPOFFSET
      * @param capacity the buffer capacity
      */
     public static SQL_SS_TIMESTAMPOFFSET_STRUCT.Buffer create(int capacity) {
-        ByteBuffer container = __create(capacity, SIZEOF);
+        var container = __create(capacity, SIZEOF);
         return new Buffer(memAddress(container), container, -1, 0, capacity, capacity);
     }
 
@@ -293,23 +283,23 @@ public class SQL_SS_TIMESTAMPOFFSET_STRUCT extends Struct<SQL_SS_TIMESTAMPOFFSET
 
     // -----------------------------------
 
-    /** Unsafe version of {@link #year}. */
+    /** Unsafe version of {@link #year() year}. */
     public static short nyear(long struct) { return memGetShort(struct + SQL_SS_TIMESTAMPOFFSET_STRUCT.YEAR); }
-    /** Unsafe version of {@link #month}. */
+    /** Unsafe version of {@link #month() month}. */
     public static short nmonth(long struct) { return memGetShort(struct + SQL_SS_TIMESTAMPOFFSET_STRUCT.MONTH); }
-    /** Unsafe version of {@link #day}. */
+    /** Unsafe version of {@link #day() day}. */
     public static short nday(long struct) { return memGetShort(struct + SQL_SS_TIMESTAMPOFFSET_STRUCT.DAY); }
-    /** Unsafe version of {@link #hour}. */
+    /** Unsafe version of {@link #hour() hour}. */
     public static short nhour(long struct) { return memGetShort(struct + SQL_SS_TIMESTAMPOFFSET_STRUCT.HOUR); }
-    /** Unsafe version of {@link #minute}. */
+    /** Unsafe version of {@link #minute() minute}. */
     public static short nminute(long struct) { return memGetShort(struct + SQL_SS_TIMESTAMPOFFSET_STRUCT.MINUTE); }
-    /** Unsafe version of {@link #second}. */
+    /** Unsafe version of {@link #second() second}. */
     public static short nsecond(long struct) { return memGetShort(struct + SQL_SS_TIMESTAMPOFFSET_STRUCT.SECOND); }
-    /** Unsafe version of {@link #fraction}. */
+    /** Unsafe version of {@link #fraction() fraction}. */
     public static int nfraction(long struct) { return memGetInt(struct + SQL_SS_TIMESTAMPOFFSET_STRUCT.FRACTION); }
-    /** Unsafe version of {@link #timezone_hour}. */
+    /** Unsafe version of {@link #timezone_hour() timezone_hour}. */
     public static short ntimezone_hour(long struct) { return memGetShort(struct + SQL_SS_TIMESTAMPOFFSET_STRUCT.TIMEZONE_HOUR); }
-    /** Unsafe version of {@link #timezone_minute}. */
+    /** Unsafe version of {@link #timezone_minute() timezone_minute}. */
     public static short ntimezone_minute(long struct) { return memGetShort(struct + SQL_SS_TIMESTAMPOFFSET_STRUCT.TIMEZONE_MINUTE); }
 
     /** Unsafe version of {@link #year(short) year}. */
@@ -375,32 +365,23 @@ public class SQL_SS_TIMESTAMPOFFSET_STRUCT extends Struct<SQL_SS_TIMESTAMPOFFSET
         }
 
         /** @return the value of the {@code year} field. */
-        @NativeType("SQLSMALLINT")
-        public short year() { return SQL_SS_TIMESTAMPOFFSET_STRUCT.nyear(address()); }
+        public @NativeType("SQLSMALLINT") short year() { return SQL_SS_TIMESTAMPOFFSET_STRUCT.nyear(address()); }
         /** @return the value of the {@code month} field. */
-        @NativeType("SQLUSMALLINT")
-        public short month() { return SQL_SS_TIMESTAMPOFFSET_STRUCT.nmonth(address()); }
+        public @NativeType("SQLUSMALLINT") short month() { return SQL_SS_TIMESTAMPOFFSET_STRUCT.nmonth(address()); }
         /** @return the value of the {@code day} field. */
-        @NativeType("SQLUSMALLINT")
-        public short day() { return SQL_SS_TIMESTAMPOFFSET_STRUCT.nday(address()); }
+        public @NativeType("SQLUSMALLINT") short day() { return SQL_SS_TIMESTAMPOFFSET_STRUCT.nday(address()); }
         /** @return the value of the {@code hour} field. */
-        @NativeType("SQLUSMALLINT")
-        public short hour() { return SQL_SS_TIMESTAMPOFFSET_STRUCT.nhour(address()); }
+        public @NativeType("SQLUSMALLINT") short hour() { return SQL_SS_TIMESTAMPOFFSET_STRUCT.nhour(address()); }
         /** @return the value of the {@code minute} field. */
-        @NativeType("SQLUSMALLINT")
-        public short minute() { return SQL_SS_TIMESTAMPOFFSET_STRUCT.nminute(address()); }
+        public @NativeType("SQLUSMALLINT") short minute() { return SQL_SS_TIMESTAMPOFFSET_STRUCT.nminute(address()); }
         /** @return the value of the {@code second} field. */
-        @NativeType("SQLUSMALLINT")
-        public short second() { return SQL_SS_TIMESTAMPOFFSET_STRUCT.nsecond(address()); }
+        public @NativeType("SQLUSMALLINT") short second() { return SQL_SS_TIMESTAMPOFFSET_STRUCT.nsecond(address()); }
         /** @return the value of the {@code fraction} field. */
-        @NativeType("SQLUINTEGER")
-        public int fraction() { return SQL_SS_TIMESTAMPOFFSET_STRUCT.nfraction(address()); }
+        public @NativeType("SQLUINTEGER") int fraction() { return SQL_SS_TIMESTAMPOFFSET_STRUCT.nfraction(address()); }
         /** @return the value of the {@code timezone_hour} field. */
-        @NativeType("SQLSMALLINT")
-        public short timezone_hour() { return SQL_SS_TIMESTAMPOFFSET_STRUCT.ntimezone_hour(address()); }
+        public @NativeType("SQLSMALLINT") short timezone_hour() { return SQL_SS_TIMESTAMPOFFSET_STRUCT.ntimezone_hour(address()); }
         /** @return the value of the {@code timezone_minute} field. */
-        @NativeType("SQLSMALLINT")
-        public short timezone_minute() { return SQL_SS_TIMESTAMPOFFSET_STRUCT.ntimezone_minute(address()); }
+        public @NativeType("SQLSMALLINT") short timezone_minute() { return SQL_SS_TIMESTAMPOFFSET_STRUCT.ntimezone_minute(address()); }
 
         /** Sets the specified value to the {@code year} field. */
         public SQL_SS_TIMESTAMPOFFSET_STRUCT.Buffer year(@NativeType("SQLSMALLINT") short value) { SQL_SS_TIMESTAMPOFFSET_STRUCT.nyear(address(), value); return this; }

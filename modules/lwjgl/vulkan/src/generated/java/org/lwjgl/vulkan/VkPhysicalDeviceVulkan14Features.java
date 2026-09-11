@@ -13,7 +13,6 @@ import org.lwjgl.*;
 import org.lwjgl.system.*;
 
 import static org.lwjgl.system.MemoryUtil.*;
-import static org.lwjgl.system.MemoryStack.*;
 
 /**
  * <pre>{@code
@@ -78,7 +77,7 @@ public class VkPhysicalDeviceVulkan14Features extends Struct<VkPhysicalDeviceVul
         PUSHDESCRIPTOR;
 
     static {
-        Layout layout = __struct(
+        var layout = __struct(
             __member(4),
             __member(POINTER_SIZE),
             __member(4),
@@ -148,81 +147,59 @@ public class VkPhysicalDeviceVulkan14Features extends Struct<VkPhysicalDeviceVul
      * <p>The created instance holds a strong reference to the container object.</p>
      */
     public VkPhysicalDeviceVulkan14Features(ByteBuffer container) {
-        super(memAddress(container), __checkContainer(container, SIZEOF));
+        __checkContainer(container, SIZEOF);
+        super(memAddress(container), container);
     }
 
     @Override
     public int sizeof() { return SIZEOF; }
 
     /** @return the value of the {@code sType} field. */
-    @NativeType("VkStructureType")
-    public int sType() { return nsType(address()); }
+    public @NativeType("VkStructureType") int sType() { return nsType(address()); }
     /** @return the value of the {@code pNext} field. */
-    @NativeType("void *")
-    public long pNext() { return npNext(address()); }
+    public @NativeType("void *") long pNext() { return npNext(address()); }
     /** @return the value of the {@code globalPriorityQuery} field. */
-    @NativeType("VkBool32")
-    public boolean globalPriorityQuery() { return nglobalPriorityQuery(address()) != 0; }
+    public @NativeType("VkBool32") boolean globalPriorityQuery() { return nglobalPriorityQuery(address()) != 0; }
     /** @return the value of the {@code shaderSubgroupRotate} field. */
-    @NativeType("VkBool32")
-    public boolean shaderSubgroupRotate() { return nshaderSubgroupRotate(address()) != 0; }
+    public @NativeType("VkBool32") boolean shaderSubgroupRotate() { return nshaderSubgroupRotate(address()) != 0; }
     /** @return the value of the {@code shaderSubgroupRotateClustered} field. */
-    @NativeType("VkBool32")
-    public boolean shaderSubgroupRotateClustered() { return nshaderSubgroupRotateClustered(address()) != 0; }
+    public @NativeType("VkBool32") boolean shaderSubgroupRotateClustered() { return nshaderSubgroupRotateClustered(address()) != 0; }
     /** @return the value of the {@code shaderFloatControls2} field. */
-    @NativeType("VkBool32")
-    public boolean shaderFloatControls2() { return nshaderFloatControls2(address()) != 0; }
+    public @NativeType("VkBool32") boolean shaderFloatControls2() { return nshaderFloatControls2(address()) != 0; }
     /** @return the value of the {@code shaderExpectAssume} field. */
-    @NativeType("VkBool32")
-    public boolean shaderExpectAssume() { return nshaderExpectAssume(address()) != 0; }
+    public @NativeType("VkBool32") boolean shaderExpectAssume() { return nshaderExpectAssume(address()) != 0; }
     /** @return the value of the {@code rectangularLines} field. */
-    @NativeType("VkBool32")
-    public boolean rectangularLines() { return nrectangularLines(address()) != 0; }
+    public @NativeType("VkBool32") boolean rectangularLines() { return nrectangularLines(address()) != 0; }
     /** @return the value of the {@code bresenhamLines} field. */
-    @NativeType("VkBool32")
-    public boolean bresenhamLines() { return nbresenhamLines(address()) != 0; }
+    public @NativeType("VkBool32") boolean bresenhamLines() { return nbresenhamLines(address()) != 0; }
     /** @return the value of the {@code smoothLines} field. */
-    @NativeType("VkBool32")
-    public boolean smoothLines() { return nsmoothLines(address()) != 0; }
+    public @NativeType("VkBool32") boolean smoothLines() { return nsmoothLines(address()) != 0; }
     /** @return the value of the {@code stippledRectangularLines} field. */
-    @NativeType("VkBool32")
-    public boolean stippledRectangularLines() { return nstippledRectangularLines(address()) != 0; }
+    public @NativeType("VkBool32") boolean stippledRectangularLines() { return nstippledRectangularLines(address()) != 0; }
     /** @return the value of the {@code stippledBresenhamLines} field. */
-    @NativeType("VkBool32")
-    public boolean stippledBresenhamLines() { return nstippledBresenhamLines(address()) != 0; }
+    public @NativeType("VkBool32") boolean stippledBresenhamLines() { return nstippledBresenhamLines(address()) != 0; }
     /** @return the value of the {@code stippledSmoothLines} field. */
-    @NativeType("VkBool32")
-    public boolean stippledSmoothLines() { return nstippledSmoothLines(address()) != 0; }
+    public @NativeType("VkBool32") boolean stippledSmoothLines() { return nstippledSmoothLines(address()) != 0; }
     /** @return the value of the {@code vertexAttributeInstanceRateDivisor} field. */
-    @NativeType("VkBool32")
-    public boolean vertexAttributeInstanceRateDivisor() { return nvertexAttributeInstanceRateDivisor(address()) != 0; }
+    public @NativeType("VkBool32") boolean vertexAttributeInstanceRateDivisor() { return nvertexAttributeInstanceRateDivisor(address()) != 0; }
     /** @return the value of the {@code vertexAttributeInstanceRateZeroDivisor} field. */
-    @NativeType("VkBool32")
-    public boolean vertexAttributeInstanceRateZeroDivisor() { return nvertexAttributeInstanceRateZeroDivisor(address()) != 0; }
+    public @NativeType("VkBool32") boolean vertexAttributeInstanceRateZeroDivisor() { return nvertexAttributeInstanceRateZeroDivisor(address()) != 0; }
     /** @return the value of the {@code indexTypeUint8} field. */
-    @NativeType("VkBool32")
-    public boolean indexTypeUint8() { return nindexTypeUint8(address()) != 0; }
+    public @NativeType("VkBool32") boolean indexTypeUint8() { return nindexTypeUint8(address()) != 0; }
     /** @return the value of the {@code dynamicRenderingLocalRead} field. */
-    @NativeType("VkBool32")
-    public boolean dynamicRenderingLocalRead() { return ndynamicRenderingLocalRead(address()) != 0; }
+    public @NativeType("VkBool32") boolean dynamicRenderingLocalRead() { return ndynamicRenderingLocalRead(address()) != 0; }
     /** @return the value of the {@code maintenance5} field. */
-    @NativeType("VkBool32")
-    public boolean maintenance5() { return nmaintenance5(address()) != 0; }
+    public @NativeType("VkBool32") boolean maintenance5() { return nmaintenance5(address()) != 0; }
     /** @return the value of the {@code maintenance6} field. */
-    @NativeType("VkBool32")
-    public boolean maintenance6() { return nmaintenance6(address()) != 0; }
+    public @NativeType("VkBool32") boolean maintenance6() { return nmaintenance6(address()) != 0; }
     /** @return the value of the {@code pipelineProtectedAccess} field. */
-    @NativeType("VkBool32")
-    public boolean pipelineProtectedAccess() { return npipelineProtectedAccess(address()) != 0; }
+    public @NativeType("VkBool32") boolean pipelineProtectedAccess() { return npipelineProtectedAccess(address()) != 0; }
     /** @return the value of the {@code pipelineRobustness} field. */
-    @NativeType("VkBool32")
-    public boolean pipelineRobustness() { return npipelineRobustness(address()) != 0; }
+    public @NativeType("VkBool32") boolean pipelineRobustness() { return npipelineRobustness(address()) != 0; }
     /** @return the value of the {@code hostImageCopy} field. */
-    @NativeType("VkBool32")
-    public boolean hostImageCopy() { return nhostImageCopy(address()) != 0; }
+    public @NativeType("VkBool32") boolean hostImageCopy() { return nhostImageCopy(address()) != 0; }
     /** @return the value of the {@code pushDescriptor} field. */
-    @NativeType("VkBool32")
-    public boolean pushDescriptor() { return npushDescriptor(address()) != 0; }
+    public @NativeType("VkBool32") boolean pushDescriptor() { return npushDescriptor(address()) != 0; }
 
     /** Sets the specified value to the {@code sType} field. */
     public VkPhysicalDeviceVulkan14Features sType(@NativeType("VkStructureType") int value) { nsType(address(), value); return this; }
@@ -322,7 +299,6 @@ public class VkPhysicalDeviceVulkan14Features extends Struct<VkPhysicalDeviceVul
         pipelineRobustness(pipelineRobustness);
         hostImageCopy(hostImageCopy);
         pushDescriptor(pushDescriptor);
-
         return this;
     }
 
@@ -352,7 +328,7 @@ public class VkPhysicalDeviceVulkan14Features extends Struct<VkPhysicalDeviceVul
 
     /** Returns a new {@code VkPhysicalDeviceVulkan14Features} instance allocated with {@link BufferUtils}. */
     public static VkPhysicalDeviceVulkan14Features create() {
-        ByteBuffer container = BufferUtils.createByteBuffer(SIZEOF);
+        var container = BufferUtils.createByteBuffer(SIZEOF);
         return new VkPhysicalDeviceVulkan14Features(memAddress(container), container);
     }
 
@@ -390,7 +366,7 @@ public class VkPhysicalDeviceVulkan14Features extends Struct<VkPhysicalDeviceVul
      * @param capacity the buffer capacity
      */
     public static VkPhysicalDeviceVulkan14Features.Buffer create(int capacity) {
-        ByteBuffer container = __create(capacity, SIZEOF);
+        var container = __create(capacity, SIZEOF);
         return new Buffer(memAddress(container), container, -1, 0, capacity, capacity);
     }
 
@@ -449,51 +425,51 @@ public class VkPhysicalDeviceVulkan14Features extends Struct<VkPhysicalDeviceVul
 
     // -----------------------------------
 
-    /** Unsafe version of {@link #sType}. */
+    /** Unsafe version of {@link #sType() sType}. */
     public static int nsType(long struct) { return memGetInt(struct + VkPhysicalDeviceVulkan14Features.STYPE); }
-    /** Unsafe version of {@link #pNext}. */
+    /** Unsafe version of {@link #pNext() pNext}. */
     public static long npNext(long struct) { return memGetAddress(struct + VkPhysicalDeviceVulkan14Features.PNEXT); }
-    /** Unsafe version of {@link #globalPriorityQuery}. */
+    /** Unsafe version of {@link #globalPriorityQuery() globalPriorityQuery}. */
     public static int nglobalPriorityQuery(long struct) { return memGetInt(struct + VkPhysicalDeviceVulkan14Features.GLOBALPRIORITYQUERY); }
-    /** Unsafe version of {@link #shaderSubgroupRotate}. */
+    /** Unsafe version of {@link #shaderSubgroupRotate() shaderSubgroupRotate}. */
     public static int nshaderSubgroupRotate(long struct) { return memGetInt(struct + VkPhysicalDeviceVulkan14Features.SHADERSUBGROUPROTATE); }
-    /** Unsafe version of {@link #shaderSubgroupRotateClustered}. */
+    /** Unsafe version of {@link #shaderSubgroupRotateClustered() shaderSubgroupRotateClustered}. */
     public static int nshaderSubgroupRotateClustered(long struct) { return memGetInt(struct + VkPhysicalDeviceVulkan14Features.SHADERSUBGROUPROTATECLUSTERED); }
-    /** Unsafe version of {@link #shaderFloatControls2}. */
+    /** Unsafe version of {@link #shaderFloatControls2() shaderFloatControls2}. */
     public static int nshaderFloatControls2(long struct) { return memGetInt(struct + VkPhysicalDeviceVulkan14Features.SHADERFLOATCONTROLS2); }
-    /** Unsafe version of {@link #shaderExpectAssume}. */
+    /** Unsafe version of {@link #shaderExpectAssume() shaderExpectAssume}. */
     public static int nshaderExpectAssume(long struct) { return memGetInt(struct + VkPhysicalDeviceVulkan14Features.SHADEREXPECTASSUME); }
-    /** Unsafe version of {@link #rectangularLines}. */
+    /** Unsafe version of {@link #rectangularLines() rectangularLines}. */
     public static int nrectangularLines(long struct) { return memGetInt(struct + VkPhysicalDeviceVulkan14Features.RECTANGULARLINES); }
-    /** Unsafe version of {@link #bresenhamLines}. */
+    /** Unsafe version of {@link #bresenhamLines() bresenhamLines}. */
     public static int nbresenhamLines(long struct) { return memGetInt(struct + VkPhysicalDeviceVulkan14Features.BRESENHAMLINES); }
-    /** Unsafe version of {@link #smoothLines}. */
+    /** Unsafe version of {@link #smoothLines() smoothLines}. */
     public static int nsmoothLines(long struct) { return memGetInt(struct + VkPhysicalDeviceVulkan14Features.SMOOTHLINES); }
-    /** Unsafe version of {@link #stippledRectangularLines}. */
+    /** Unsafe version of {@link #stippledRectangularLines() stippledRectangularLines}. */
     public static int nstippledRectangularLines(long struct) { return memGetInt(struct + VkPhysicalDeviceVulkan14Features.STIPPLEDRECTANGULARLINES); }
-    /** Unsafe version of {@link #stippledBresenhamLines}. */
+    /** Unsafe version of {@link #stippledBresenhamLines() stippledBresenhamLines}. */
     public static int nstippledBresenhamLines(long struct) { return memGetInt(struct + VkPhysicalDeviceVulkan14Features.STIPPLEDBRESENHAMLINES); }
-    /** Unsafe version of {@link #stippledSmoothLines}. */
+    /** Unsafe version of {@link #stippledSmoothLines() stippledSmoothLines}. */
     public static int nstippledSmoothLines(long struct) { return memGetInt(struct + VkPhysicalDeviceVulkan14Features.STIPPLEDSMOOTHLINES); }
-    /** Unsafe version of {@link #vertexAttributeInstanceRateDivisor}. */
+    /** Unsafe version of {@link #vertexAttributeInstanceRateDivisor() vertexAttributeInstanceRateDivisor}. */
     public static int nvertexAttributeInstanceRateDivisor(long struct) { return memGetInt(struct + VkPhysicalDeviceVulkan14Features.VERTEXATTRIBUTEINSTANCERATEDIVISOR); }
-    /** Unsafe version of {@link #vertexAttributeInstanceRateZeroDivisor}. */
+    /** Unsafe version of {@link #vertexAttributeInstanceRateZeroDivisor() vertexAttributeInstanceRateZeroDivisor}. */
     public static int nvertexAttributeInstanceRateZeroDivisor(long struct) { return memGetInt(struct + VkPhysicalDeviceVulkan14Features.VERTEXATTRIBUTEINSTANCERATEZERODIVISOR); }
-    /** Unsafe version of {@link #indexTypeUint8}. */
+    /** Unsafe version of {@link #indexTypeUint8() indexTypeUint8}. */
     public static int nindexTypeUint8(long struct) { return memGetInt(struct + VkPhysicalDeviceVulkan14Features.INDEXTYPEUINT8); }
-    /** Unsafe version of {@link #dynamicRenderingLocalRead}. */
+    /** Unsafe version of {@link #dynamicRenderingLocalRead() dynamicRenderingLocalRead}. */
     public static int ndynamicRenderingLocalRead(long struct) { return memGetInt(struct + VkPhysicalDeviceVulkan14Features.DYNAMICRENDERINGLOCALREAD); }
-    /** Unsafe version of {@link #maintenance5}. */
+    /** Unsafe version of {@link #maintenance5() maintenance5}. */
     public static int nmaintenance5(long struct) { return memGetInt(struct + VkPhysicalDeviceVulkan14Features.MAINTENANCE5); }
-    /** Unsafe version of {@link #maintenance6}. */
+    /** Unsafe version of {@link #maintenance6() maintenance6}. */
     public static int nmaintenance6(long struct) { return memGetInt(struct + VkPhysicalDeviceVulkan14Features.MAINTENANCE6); }
-    /** Unsafe version of {@link #pipelineProtectedAccess}. */
+    /** Unsafe version of {@link #pipelineProtectedAccess() pipelineProtectedAccess}. */
     public static int npipelineProtectedAccess(long struct) { return memGetInt(struct + VkPhysicalDeviceVulkan14Features.PIPELINEPROTECTEDACCESS); }
-    /** Unsafe version of {@link #pipelineRobustness}. */
+    /** Unsafe version of {@link #pipelineRobustness() pipelineRobustness}. */
     public static int npipelineRobustness(long struct) { return memGetInt(struct + VkPhysicalDeviceVulkan14Features.PIPELINEROBUSTNESS); }
-    /** Unsafe version of {@link #hostImageCopy}. */
+    /** Unsafe version of {@link #hostImageCopy() hostImageCopy}. */
     public static int nhostImageCopy(long struct) { return memGetInt(struct + VkPhysicalDeviceVulkan14Features.HOSTIMAGECOPY); }
-    /** Unsafe version of {@link #pushDescriptor}. */
+    /** Unsafe version of {@link #pushDescriptor() pushDescriptor}. */
     public static int npushDescriptor(long struct) { return memGetInt(struct + VkPhysicalDeviceVulkan14Features.PUSHDESCRIPTOR); }
 
     /** Unsafe version of {@link #sType(int) sType}. */
@@ -587,74 +563,51 @@ public class VkPhysicalDeviceVulkan14Features extends Struct<VkPhysicalDeviceVul
         }
 
         /** @return the value of the {@code sType} field. */
-        @NativeType("VkStructureType")
-        public int sType() { return VkPhysicalDeviceVulkan14Features.nsType(address()); }
+        public @NativeType("VkStructureType") int sType() { return VkPhysicalDeviceVulkan14Features.nsType(address()); }
         /** @return the value of the {@code pNext} field. */
-        @NativeType("void *")
-        public long pNext() { return VkPhysicalDeviceVulkan14Features.npNext(address()); }
+        public @NativeType("void *") long pNext() { return VkPhysicalDeviceVulkan14Features.npNext(address()); }
         /** @return the value of the {@code globalPriorityQuery} field. */
-        @NativeType("VkBool32")
-        public boolean globalPriorityQuery() { return VkPhysicalDeviceVulkan14Features.nglobalPriorityQuery(address()) != 0; }
+        public @NativeType("VkBool32") boolean globalPriorityQuery() { return VkPhysicalDeviceVulkan14Features.nglobalPriorityQuery(address()) != 0; }
         /** @return the value of the {@code shaderSubgroupRotate} field. */
-        @NativeType("VkBool32")
-        public boolean shaderSubgroupRotate() { return VkPhysicalDeviceVulkan14Features.nshaderSubgroupRotate(address()) != 0; }
+        public @NativeType("VkBool32") boolean shaderSubgroupRotate() { return VkPhysicalDeviceVulkan14Features.nshaderSubgroupRotate(address()) != 0; }
         /** @return the value of the {@code shaderSubgroupRotateClustered} field. */
-        @NativeType("VkBool32")
-        public boolean shaderSubgroupRotateClustered() { return VkPhysicalDeviceVulkan14Features.nshaderSubgroupRotateClustered(address()) != 0; }
+        public @NativeType("VkBool32") boolean shaderSubgroupRotateClustered() { return VkPhysicalDeviceVulkan14Features.nshaderSubgroupRotateClustered(address()) != 0; }
         /** @return the value of the {@code shaderFloatControls2} field. */
-        @NativeType("VkBool32")
-        public boolean shaderFloatControls2() { return VkPhysicalDeviceVulkan14Features.nshaderFloatControls2(address()) != 0; }
+        public @NativeType("VkBool32") boolean shaderFloatControls2() { return VkPhysicalDeviceVulkan14Features.nshaderFloatControls2(address()) != 0; }
         /** @return the value of the {@code shaderExpectAssume} field. */
-        @NativeType("VkBool32")
-        public boolean shaderExpectAssume() { return VkPhysicalDeviceVulkan14Features.nshaderExpectAssume(address()) != 0; }
+        public @NativeType("VkBool32") boolean shaderExpectAssume() { return VkPhysicalDeviceVulkan14Features.nshaderExpectAssume(address()) != 0; }
         /** @return the value of the {@code rectangularLines} field. */
-        @NativeType("VkBool32")
-        public boolean rectangularLines() { return VkPhysicalDeviceVulkan14Features.nrectangularLines(address()) != 0; }
+        public @NativeType("VkBool32") boolean rectangularLines() { return VkPhysicalDeviceVulkan14Features.nrectangularLines(address()) != 0; }
         /** @return the value of the {@code bresenhamLines} field. */
-        @NativeType("VkBool32")
-        public boolean bresenhamLines() { return VkPhysicalDeviceVulkan14Features.nbresenhamLines(address()) != 0; }
+        public @NativeType("VkBool32") boolean bresenhamLines() { return VkPhysicalDeviceVulkan14Features.nbresenhamLines(address()) != 0; }
         /** @return the value of the {@code smoothLines} field. */
-        @NativeType("VkBool32")
-        public boolean smoothLines() { return VkPhysicalDeviceVulkan14Features.nsmoothLines(address()) != 0; }
+        public @NativeType("VkBool32") boolean smoothLines() { return VkPhysicalDeviceVulkan14Features.nsmoothLines(address()) != 0; }
         /** @return the value of the {@code stippledRectangularLines} field. */
-        @NativeType("VkBool32")
-        public boolean stippledRectangularLines() { return VkPhysicalDeviceVulkan14Features.nstippledRectangularLines(address()) != 0; }
+        public @NativeType("VkBool32") boolean stippledRectangularLines() { return VkPhysicalDeviceVulkan14Features.nstippledRectangularLines(address()) != 0; }
         /** @return the value of the {@code stippledBresenhamLines} field. */
-        @NativeType("VkBool32")
-        public boolean stippledBresenhamLines() { return VkPhysicalDeviceVulkan14Features.nstippledBresenhamLines(address()) != 0; }
+        public @NativeType("VkBool32") boolean stippledBresenhamLines() { return VkPhysicalDeviceVulkan14Features.nstippledBresenhamLines(address()) != 0; }
         /** @return the value of the {@code stippledSmoothLines} field. */
-        @NativeType("VkBool32")
-        public boolean stippledSmoothLines() { return VkPhysicalDeviceVulkan14Features.nstippledSmoothLines(address()) != 0; }
+        public @NativeType("VkBool32") boolean stippledSmoothLines() { return VkPhysicalDeviceVulkan14Features.nstippledSmoothLines(address()) != 0; }
         /** @return the value of the {@code vertexAttributeInstanceRateDivisor} field. */
-        @NativeType("VkBool32")
-        public boolean vertexAttributeInstanceRateDivisor() { return VkPhysicalDeviceVulkan14Features.nvertexAttributeInstanceRateDivisor(address()) != 0; }
+        public @NativeType("VkBool32") boolean vertexAttributeInstanceRateDivisor() { return VkPhysicalDeviceVulkan14Features.nvertexAttributeInstanceRateDivisor(address()) != 0; }
         /** @return the value of the {@code vertexAttributeInstanceRateZeroDivisor} field. */
-        @NativeType("VkBool32")
-        public boolean vertexAttributeInstanceRateZeroDivisor() { return VkPhysicalDeviceVulkan14Features.nvertexAttributeInstanceRateZeroDivisor(address()) != 0; }
+        public @NativeType("VkBool32") boolean vertexAttributeInstanceRateZeroDivisor() { return VkPhysicalDeviceVulkan14Features.nvertexAttributeInstanceRateZeroDivisor(address()) != 0; }
         /** @return the value of the {@code indexTypeUint8} field. */
-        @NativeType("VkBool32")
-        public boolean indexTypeUint8() { return VkPhysicalDeviceVulkan14Features.nindexTypeUint8(address()) != 0; }
+        public @NativeType("VkBool32") boolean indexTypeUint8() { return VkPhysicalDeviceVulkan14Features.nindexTypeUint8(address()) != 0; }
         /** @return the value of the {@code dynamicRenderingLocalRead} field. */
-        @NativeType("VkBool32")
-        public boolean dynamicRenderingLocalRead() { return VkPhysicalDeviceVulkan14Features.ndynamicRenderingLocalRead(address()) != 0; }
+        public @NativeType("VkBool32") boolean dynamicRenderingLocalRead() { return VkPhysicalDeviceVulkan14Features.ndynamicRenderingLocalRead(address()) != 0; }
         /** @return the value of the {@code maintenance5} field. */
-        @NativeType("VkBool32")
-        public boolean maintenance5() { return VkPhysicalDeviceVulkan14Features.nmaintenance5(address()) != 0; }
+        public @NativeType("VkBool32") boolean maintenance5() { return VkPhysicalDeviceVulkan14Features.nmaintenance5(address()) != 0; }
         /** @return the value of the {@code maintenance6} field. */
-        @NativeType("VkBool32")
-        public boolean maintenance6() { return VkPhysicalDeviceVulkan14Features.nmaintenance6(address()) != 0; }
+        public @NativeType("VkBool32") boolean maintenance6() { return VkPhysicalDeviceVulkan14Features.nmaintenance6(address()) != 0; }
         /** @return the value of the {@code pipelineProtectedAccess} field. */
-        @NativeType("VkBool32")
-        public boolean pipelineProtectedAccess() { return VkPhysicalDeviceVulkan14Features.npipelineProtectedAccess(address()) != 0; }
+        public @NativeType("VkBool32") boolean pipelineProtectedAccess() { return VkPhysicalDeviceVulkan14Features.npipelineProtectedAccess(address()) != 0; }
         /** @return the value of the {@code pipelineRobustness} field. */
-        @NativeType("VkBool32")
-        public boolean pipelineRobustness() { return VkPhysicalDeviceVulkan14Features.npipelineRobustness(address()) != 0; }
+        public @NativeType("VkBool32") boolean pipelineRobustness() { return VkPhysicalDeviceVulkan14Features.npipelineRobustness(address()) != 0; }
         /** @return the value of the {@code hostImageCopy} field. */
-        @NativeType("VkBool32")
-        public boolean hostImageCopy() { return VkPhysicalDeviceVulkan14Features.nhostImageCopy(address()) != 0; }
+        public @NativeType("VkBool32") boolean hostImageCopy() { return VkPhysicalDeviceVulkan14Features.nhostImageCopy(address()) != 0; }
         /** @return the value of the {@code pushDescriptor} field. */
-        @NativeType("VkBool32")
-        public boolean pushDescriptor() { return VkPhysicalDeviceVulkan14Features.npushDescriptor(address()) != 0; }
+        public @NativeType("VkBool32") boolean pushDescriptor() { return VkPhysicalDeviceVulkan14Features.npushDescriptor(address()) != 0; }
 
         /** Sets the specified value to the {@code sType} field. */
         public VkPhysicalDeviceVulkan14Features.Buffer sType(@NativeType("VkStructureType") int value) { VkPhysicalDeviceVulkan14Features.nsType(address(), value); return this; }

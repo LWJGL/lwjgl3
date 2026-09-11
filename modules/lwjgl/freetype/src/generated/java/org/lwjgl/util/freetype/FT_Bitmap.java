@@ -13,7 +13,6 @@ import org.lwjgl.*;
 import org.lwjgl.system.*;
 
 import static org.lwjgl.system.MemoryUtil.*;
-import static org.lwjgl.system.MemoryStack.*;
 
 /**
  * <pre>{@code
@@ -48,7 +47,7 @@ public class FT_Bitmap extends Struct<FT_Bitmap> implements NativeResource {
         PALETTE;
 
     static {
-        Layout layout = __struct(
+        var layout = __struct(
             __member(4),
             __member(4),
             __member(4),
@@ -88,35 +87,29 @@ public class FT_Bitmap extends Struct<FT_Bitmap> implements NativeResource {
      * <p>The created instance holds a strong reference to the container object.</p>
      */
     public FT_Bitmap(ByteBuffer container) {
-        super(memAddress(container), __checkContainer(container, SIZEOF));
+        __checkContainer(container, SIZEOF);
+        super(memAddress(container), container);
     }
 
     @Override
     public int sizeof() { return SIZEOF; }
 
     /** @return the value of the {@code rows} field. */
-    @NativeType("unsigned int")
-    public int rows() { return nrows(address()); }
+    public @NativeType("unsigned int") int rows() { return nrows(address()); }
     /** @return the value of the {@code width} field. */
-    @NativeType("unsigned int")
-    public int width() { return nwidth(address()); }
+    public @NativeType("unsigned int") int width() { return nwidth(address()); }
     /** @return the value of the {@code pitch} field. */
     public int pitch() { return npitch(address()); }
     /** @return a {@link ByteBuffer} view of the data pointed to by the {@code buffer} field. */
-    @NativeType("unsigned char *")
-    public @Nullable ByteBuffer buffer(int capacity) { return nbuffer(address(), capacity); }
+    public @Nullable @NativeType("unsigned char *") ByteBuffer buffer(int capacity) { return nbuffer(address(), capacity); }
     /** @return the value of the {@code num_grays} field. */
-    @NativeType("unsigned short")
-    public short num_grays() { return nnum_grays(address()); }
+    public @NativeType("unsigned short") short num_grays() { return nnum_grays(address()); }
     /** @return the value of the {@code pixel_mode} field. */
-    @NativeType("unsigned char")
-    public byte pixel_mode() { return npixel_mode(address()); }
+    public @NativeType("unsigned char") byte pixel_mode() { return npixel_mode(address()); }
     /** @return the value of the {@code palette_mode} field. */
-    @NativeType("unsigned char")
-    public byte palette_mode() { return npalette_mode(address()); }
+    public @NativeType("unsigned char") byte palette_mode() { return npalette_mode(address()); }
     /** @return the value of the {@code palette} field. */
-    @NativeType("void *")
-    public long palette() { return npalette(address()); }
+    public @NativeType("void *") long palette() { return npalette(address()); }
 
     // -----------------------------------
 
@@ -132,7 +125,7 @@ public class FT_Bitmap extends Struct<FT_Bitmap> implements NativeResource {
 
     /** Returns a new {@code FT_Bitmap} instance allocated with {@link BufferUtils}. */
     public static FT_Bitmap create() {
-        ByteBuffer container = BufferUtils.createByteBuffer(SIZEOF);
+        var container = BufferUtils.createByteBuffer(SIZEOF);
         return new FT_Bitmap(memAddress(container), container);
     }
 
@@ -170,7 +163,7 @@ public class FT_Bitmap extends Struct<FT_Bitmap> implements NativeResource {
      * @param capacity the buffer capacity
      */
     public static FT_Bitmap.Buffer create(int capacity) {
-        ByteBuffer container = __create(capacity, SIZEOF);
+        var container = __create(capacity, SIZEOF);
         return new Buffer(memAddress(container), container, -1, 0, capacity, capacity);
     }
 
@@ -229,21 +222,21 @@ public class FT_Bitmap extends Struct<FT_Bitmap> implements NativeResource {
 
     // -----------------------------------
 
-    /** Unsafe version of {@link #rows}. */
+    /** Unsafe version of {@link #rows() rows}. */
     public static int nrows(long struct) { return memGetInt(struct + FT_Bitmap.ROWS); }
-    /** Unsafe version of {@link #width}. */
+    /** Unsafe version of {@link #width() width}. */
     public static int nwidth(long struct) { return memGetInt(struct + FT_Bitmap.WIDTH); }
-    /** Unsafe version of {@link #pitch}. */
+    /** Unsafe version of {@link #pitch() pitch}. */
     public static int npitch(long struct) { return memGetInt(struct + FT_Bitmap.PITCH); }
     /** Unsafe version of {@link #buffer(int) buffer}. */
     public static @Nullable ByteBuffer nbuffer(long struct, int capacity) { return memByteBufferSafe(memGetAddress(struct + FT_Bitmap.BUFFER), capacity); }
-    /** Unsafe version of {@link #num_grays}. */
+    /** Unsafe version of {@link #num_grays() num_grays}. */
     public static short nnum_grays(long struct) { return memGetShort(struct + FT_Bitmap.NUM_GRAYS); }
-    /** Unsafe version of {@link #pixel_mode}. */
+    /** Unsafe version of {@link #pixel_mode() pixel_mode}. */
     public static byte npixel_mode(long struct) { return memGetByte(struct + FT_Bitmap.PIXEL_MODE); }
-    /** Unsafe version of {@link #palette_mode}. */
+    /** Unsafe version of {@link #palette_mode() palette_mode}. */
     public static byte npalette_mode(long struct) { return memGetByte(struct + FT_Bitmap.PALETTE_MODE); }
-    /** Unsafe version of {@link #palette}. */
+    /** Unsafe version of {@link #palette() palette}. */
     public static long npalette(long struct) { return memGetAddress(struct + FT_Bitmap.PALETTE); }
 
     // -----------------------------------
@@ -290,28 +283,21 @@ public class FT_Bitmap extends Struct<FT_Bitmap> implements NativeResource {
         }
 
         /** @return the value of the {@code rows} field. */
-        @NativeType("unsigned int")
-        public int rows() { return FT_Bitmap.nrows(address()); }
+        public @NativeType("unsigned int") int rows() { return FT_Bitmap.nrows(address()); }
         /** @return the value of the {@code width} field. */
-        @NativeType("unsigned int")
-        public int width() { return FT_Bitmap.nwidth(address()); }
+        public @NativeType("unsigned int") int width() { return FT_Bitmap.nwidth(address()); }
         /** @return the value of the {@code pitch} field. */
         public int pitch() { return FT_Bitmap.npitch(address()); }
         /** @return a {@link ByteBuffer} view of the data pointed to by the {@code buffer} field. */
-        @NativeType("unsigned char *")
-        public @Nullable ByteBuffer buffer(int capacity) { return FT_Bitmap.nbuffer(address(), capacity); }
+        public @Nullable @NativeType("unsigned char *") ByteBuffer buffer(int capacity) { return FT_Bitmap.nbuffer(address(), capacity); }
         /** @return the value of the {@code num_grays} field. */
-        @NativeType("unsigned short")
-        public short num_grays() { return FT_Bitmap.nnum_grays(address()); }
+        public @NativeType("unsigned short") short num_grays() { return FT_Bitmap.nnum_grays(address()); }
         /** @return the value of the {@code pixel_mode} field. */
-        @NativeType("unsigned char")
-        public byte pixel_mode() { return FT_Bitmap.npixel_mode(address()); }
+        public @NativeType("unsigned char") byte pixel_mode() { return FT_Bitmap.npixel_mode(address()); }
         /** @return the value of the {@code palette_mode} field. */
-        @NativeType("unsigned char")
-        public byte palette_mode() { return FT_Bitmap.npalette_mode(address()); }
+        public @NativeType("unsigned char") byte palette_mode() { return FT_Bitmap.npalette_mode(address()); }
         /** @return the value of the {@code palette} field. */
-        @NativeType("void *")
-        public long palette() { return FT_Bitmap.npalette(address()); }
+        public @NativeType("void *") long palette() { return FT_Bitmap.npalette(address()); }
 
     }
 

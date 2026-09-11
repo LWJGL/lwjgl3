@@ -41,7 +41,7 @@ public class hwloc_topology_diff_u extends Struct<hwloc_topology_diff_u> {
         hwloc_topology_diff_obj_attr_s.createSafe(NULL);
         hwloc_topology_diff_too_complex_s.createSafe(NULL);
 
-        Layout layout = __union(
+        var layout = __union(
             __member(hwloc_topology_diff_generic_s.SIZEOF, hwloc_topology_diff_generic_s.ALIGNOF),
             __member(hwloc_topology_diff_obj_attr_s.SIZEOF, hwloc_topology_diff_obj_attr_s.ALIGNOF),
             __member(hwloc_topology_diff_too_complex_s.SIZEOF, hwloc_topology_diff_too_complex_s.ALIGNOF)
@@ -71,7 +71,8 @@ public class hwloc_topology_diff_u extends Struct<hwloc_topology_diff_u> {
      * <p>The created instance holds a strong reference to the container object.</p>
      */
     public hwloc_topology_diff_u(ByteBuffer container) {
-        super(memAddress(container), __checkContainer(container, SIZEOF));
+        __checkContainer(container, SIZEOF);
+        super(memAddress(container), container);
     }
 
     @Override
@@ -113,11 +114,11 @@ public class hwloc_topology_diff_u extends Struct<hwloc_topology_diff_u> {
 
     // -----------------------------------
 
-    /** Unsafe version of {@link #generic}. */
+    /** Unsafe version of {@link #generic() generic}. */
     public static hwloc_topology_diff_generic_s ngeneric(long struct) { return hwloc_topology_diff_generic_s.create(struct + hwloc_topology_diff_u.GENERIC); }
-    /** Unsafe version of {@link #obj_attr}. */
+    /** Unsafe version of {@link #obj_attr() obj_attr}. */
     public static hwloc_topology_diff_obj_attr_s nobj_attr(long struct) { return hwloc_topology_diff_obj_attr_s.create(struct + hwloc_topology_diff_u.OBJ_ATTR); }
-    /** Unsafe version of {@link #too_complex}. */
+    /** Unsafe version of {@link #too_complex() too_complex}. */
     public static hwloc_topology_diff_too_complex_s ntoo_complex(long struct) { return hwloc_topology_diff_too_complex_s.create(struct + hwloc_topology_diff_u.TOO_COMPLEX); }
 
     // -----------------------------------

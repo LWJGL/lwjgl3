@@ -13,7 +13,6 @@ import org.lwjgl.*;
 import org.lwjgl.system.*;
 
 import static org.lwjgl.system.MemoryUtil.*;
-import static org.lwjgl.system.MemoryStack.*;
 
 /**
  * <pre>{@code
@@ -38,7 +37,7 @@ public class XrSpatialContainerCompositionLayerViewConfigurationEXT extends Stru
         VIEWCONFIGURATIONTYPE;
 
     static {
-        Layout layout = __struct(
+        var layout = __struct(
             __member(4),
             __member(POINTER_SIZE),
             __member(4)
@@ -68,21 +67,19 @@ public class XrSpatialContainerCompositionLayerViewConfigurationEXT extends Stru
      * <p>The created instance holds a strong reference to the container object.</p>
      */
     public XrSpatialContainerCompositionLayerViewConfigurationEXT(ByteBuffer container) {
-        super(memAddress(container), __checkContainer(container, SIZEOF));
+        __checkContainer(container, SIZEOF);
+        super(memAddress(container), container);
     }
 
     @Override
     public int sizeof() { return SIZEOF; }
 
     /** @return the value of the {@code type} field. */
-    @NativeType("XrStructureType")
-    public int type() { return ntype(address()); }
+    public @NativeType("XrStructureType") int type() { return ntype(address()); }
     /** @return the value of the {@code next} field. */
-    @NativeType("void const *")
-    public long next() { return nnext(address()); }
+    public @NativeType("void const *") long next() { return nnext(address()); }
     /** @return the value of the {@code viewConfigurationType} field. */
-    @NativeType("XrViewConfigurationType")
-    public int viewConfigurationType() { return nviewConfigurationType(address()); }
+    public @NativeType("XrViewConfigurationType") int viewConfigurationType() { return nviewConfigurationType(address()); }
 
     /** Sets the specified value to the {@code type} field. */
     public XrSpatialContainerCompositionLayerViewConfigurationEXT type(@NativeType("XrStructureType") int value) { ntype(address(), value); return this; }
@@ -102,7 +99,6 @@ public class XrSpatialContainerCompositionLayerViewConfigurationEXT extends Stru
         type(type);
         next(next);
         viewConfigurationType(viewConfigurationType);
-
         return this;
     }
 
@@ -132,7 +128,7 @@ public class XrSpatialContainerCompositionLayerViewConfigurationEXT extends Stru
 
     /** Returns a new {@code XrSpatialContainerCompositionLayerViewConfigurationEXT} instance allocated with {@link BufferUtils}. */
     public static XrSpatialContainerCompositionLayerViewConfigurationEXT create() {
-        ByteBuffer container = BufferUtils.createByteBuffer(SIZEOF);
+        var container = BufferUtils.createByteBuffer(SIZEOF);
         return new XrSpatialContainerCompositionLayerViewConfigurationEXT(memAddress(container), container);
     }
 
@@ -170,7 +166,7 @@ public class XrSpatialContainerCompositionLayerViewConfigurationEXT extends Stru
      * @param capacity the buffer capacity
      */
     public static XrSpatialContainerCompositionLayerViewConfigurationEXT.Buffer create(int capacity) {
-        ByteBuffer container = __create(capacity, SIZEOF);
+        var container = __create(capacity, SIZEOF);
         return new Buffer(memAddress(container), container, -1, 0, capacity, capacity);
     }
 
@@ -229,11 +225,11 @@ public class XrSpatialContainerCompositionLayerViewConfigurationEXT extends Stru
 
     // -----------------------------------
 
-    /** Unsafe version of {@link #type}. */
+    /** Unsafe version of {@link #type() type}. */
     public static int ntype(long struct) { return memGetInt(struct + XrSpatialContainerCompositionLayerViewConfigurationEXT.TYPE); }
-    /** Unsafe version of {@link #next}. */
+    /** Unsafe version of {@link #next() next}. */
     public static long nnext(long struct) { return memGetAddress(struct + XrSpatialContainerCompositionLayerViewConfigurationEXT.NEXT); }
-    /** Unsafe version of {@link #viewConfigurationType}. */
+    /** Unsafe version of {@link #viewConfigurationType() viewConfigurationType}. */
     public static int nviewConfigurationType(long struct) { return memGetInt(struct + XrSpatialContainerCompositionLayerViewConfigurationEXT.VIEWCONFIGURATIONTYPE); }
 
     /** Unsafe version of {@link #type(int) type}. */
@@ -287,14 +283,11 @@ public class XrSpatialContainerCompositionLayerViewConfigurationEXT extends Stru
         }
 
         /** @return the value of the {@code type} field. */
-        @NativeType("XrStructureType")
-        public int type() { return XrSpatialContainerCompositionLayerViewConfigurationEXT.ntype(address()); }
+        public @NativeType("XrStructureType") int type() { return XrSpatialContainerCompositionLayerViewConfigurationEXT.ntype(address()); }
         /** @return the value of the {@code next} field. */
-        @NativeType("void const *")
-        public long next() { return XrSpatialContainerCompositionLayerViewConfigurationEXT.nnext(address()); }
+        public @NativeType("void const *") long next() { return XrSpatialContainerCompositionLayerViewConfigurationEXT.nnext(address()); }
         /** @return the value of the {@code viewConfigurationType} field. */
-        @NativeType("XrViewConfigurationType")
-        public int viewConfigurationType() { return XrSpatialContainerCompositionLayerViewConfigurationEXT.nviewConfigurationType(address()); }
+        public @NativeType("XrViewConfigurationType") int viewConfigurationType() { return XrSpatialContainerCompositionLayerViewConfigurationEXT.nviewConfigurationType(address()); }
 
         /** Sets the specified value to the {@code type} field. */
         public XrSpatialContainerCompositionLayerViewConfigurationEXT.Buffer type(@NativeType("XrStructureType") int value) { XrSpatialContainerCompositionLayerViewConfigurationEXT.ntype(address(), value); return this; }

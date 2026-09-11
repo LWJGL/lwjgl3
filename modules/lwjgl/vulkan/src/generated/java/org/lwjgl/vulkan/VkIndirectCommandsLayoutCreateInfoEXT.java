@@ -14,7 +14,6 @@ import org.lwjgl.system.*;
 
 import static org.lwjgl.system.Checks.*;
 import static org.lwjgl.system.MemoryUtil.*;
-import static org.lwjgl.system.MemoryStack.*;
 
 /**
  * <pre><code>
@@ -49,7 +48,7 @@ public class VkIndirectCommandsLayoutCreateInfoEXT extends Struct<VkIndirectComm
         PTOKENS;
 
     static {
-        Layout layout = __struct(
+        var layout = __struct(
             __member(4),
             __member(POINTER_SIZE),
             __member(4),
@@ -89,36 +88,29 @@ public class VkIndirectCommandsLayoutCreateInfoEXT extends Struct<VkIndirectComm
      * <p>The created instance holds a strong reference to the container object.</p>
      */
     public VkIndirectCommandsLayoutCreateInfoEXT(ByteBuffer container) {
-        super(memAddress(container), __checkContainer(container, SIZEOF));
+        __checkContainer(container, SIZEOF);
+        super(memAddress(container), container);
     }
 
     @Override
     public int sizeof() { return SIZEOF; }
 
     /** @return the value of the {@code sType} field. */
-    @NativeType("VkStructureType")
-    public int sType() { return nsType(address()); }
+    public @NativeType("VkStructureType") int sType() { return nsType(address()); }
     /** @return the value of the {@code pNext} field. */
-    @NativeType("void const *")
-    public long pNext() { return npNext(address()); }
+    public @NativeType("void const *") long pNext() { return npNext(address()); }
     /** @return the value of the {@code flags} field. */
-    @NativeType("VkIndirectCommandsLayoutUsageFlagsEXT")
-    public int flags() { return nflags(address()); }
+    public @NativeType("VkIndirectCommandsLayoutUsageFlagsEXT") int flags() { return nflags(address()); }
     /** @return the value of the {@code shaderStages} field. */
-    @NativeType("VkShaderStageFlags")
-    public int shaderStages() { return nshaderStages(address()); }
+    public @NativeType("VkShaderStageFlags") int shaderStages() { return nshaderStages(address()); }
     /** @return the value of the {@code indirectStride} field. */
-    @NativeType("uint32_t")
-    public int indirectStride() { return nindirectStride(address()); }
+    public @NativeType("uint32_t") int indirectStride() { return nindirectStride(address()); }
     /** @return the value of the {@code pipelineLayout} field. */
-    @NativeType("VkPipelineLayout")
-    public long pipelineLayout() { return npipelineLayout(address()); }
+    public @NativeType("VkPipelineLayout") long pipelineLayout() { return npipelineLayout(address()); }
     /** @return the value of the {@code tokenCount} field. */
-    @NativeType("uint32_t")
-    public int tokenCount() { return ntokenCount(address()); }
+    public @NativeType("uint32_t") int tokenCount() { return ntokenCount(address()); }
     /** @return a {@link VkIndirectCommandsLayoutTokenEXT.Buffer} view of the struct array pointed to by the {@code pTokens} field. */
-    @NativeType("VkIndirectCommandsLayoutTokenEXT const *")
-    public VkIndirectCommandsLayoutTokenEXT.Buffer pTokens() { return npTokens(address()); }
+    public @NativeType("VkIndirectCommandsLayoutTokenEXT const *") VkIndirectCommandsLayoutTokenEXT.Buffer pTokens() { return npTokens(address()); }
 
     /** Sets the specified value to the {@code sType} field. */
     public VkIndirectCommandsLayoutCreateInfoEXT sType(@NativeType("VkStructureType") int value) { nsType(address(), value); return this; }
@@ -156,7 +148,6 @@ public class VkIndirectCommandsLayoutCreateInfoEXT extends Struct<VkIndirectComm
         indirectStride(indirectStride);
         pipelineLayout(pipelineLayout);
         pTokens(pTokens);
-
         return this;
     }
 
@@ -186,7 +177,7 @@ public class VkIndirectCommandsLayoutCreateInfoEXT extends Struct<VkIndirectComm
 
     /** Returns a new {@code VkIndirectCommandsLayoutCreateInfoEXT} instance allocated with {@link BufferUtils}. */
     public static VkIndirectCommandsLayoutCreateInfoEXT create() {
-        ByteBuffer container = BufferUtils.createByteBuffer(SIZEOF);
+        var container = BufferUtils.createByteBuffer(SIZEOF);
         return new VkIndirectCommandsLayoutCreateInfoEXT(memAddress(container), container);
     }
 
@@ -224,7 +215,7 @@ public class VkIndirectCommandsLayoutCreateInfoEXT extends Struct<VkIndirectComm
      * @param capacity the buffer capacity
      */
     public static VkIndirectCommandsLayoutCreateInfoEXT.Buffer create(int capacity) {
-        ByteBuffer container = __create(capacity, SIZEOF);
+        var container = __create(capacity, SIZEOF);
         return new Buffer(memAddress(container), container, -1, 0, capacity, capacity);
     }
 
@@ -283,21 +274,21 @@ public class VkIndirectCommandsLayoutCreateInfoEXT extends Struct<VkIndirectComm
 
     // -----------------------------------
 
-    /** Unsafe version of {@link #sType}. */
+    /** Unsafe version of {@link #sType() sType}. */
     public static int nsType(long struct) { return memGetInt(struct + VkIndirectCommandsLayoutCreateInfoEXT.STYPE); }
-    /** Unsafe version of {@link #pNext}. */
+    /** Unsafe version of {@link #pNext() pNext}. */
     public static long npNext(long struct) { return memGetAddress(struct + VkIndirectCommandsLayoutCreateInfoEXT.PNEXT); }
-    /** Unsafe version of {@link #flags}. */
+    /** Unsafe version of {@link #flags() flags}. */
     public static int nflags(long struct) { return memGetInt(struct + VkIndirectCommandsLayoutCreateInfoEXT.FLAGS); }
-    /** Unsafe version of {@link #shaderStages}. */
+    /** Unsafe version of {@link #shaderStages() shaderStages}. */
     public static int nshaderStages(long struct) { return memGetInt(struct + VkIndirectCommandsLayoutCreateInfoEXT.SHADERSTAGES); }
-    /** Unsafe version of {@link #indirectStride}. */
+    /** Unsafe version of {@link #indirectStride() indirectStride}. */
     public static int nindirectStride(long struct) { return memGetInt(struct + VkIndirectCommandsLayoutCreateInfoEXT.INDIRECTSTRIDE); }
-    /** Unsafe version of {@link #pipelineLayout}. */
+    /** Unsafe version of {@link #pipelineLayout() pipelineLayout}. */
     public static long npipelineLayout(long struct) { return memGetLong(struct + VkIndirectCommandsLayoutCreateInfoEXT.PIPELINELAYOUT); }
-    /** Unsafe version of {@link #tokenCount}. */
+    /** Unsafe version of {@link #tokenCount() tokenCount}. */
     public static int ntokenCount(long struct) { return memGetInt(struct + VkIndirectCommandsLayoutCreateInfoEXT.TOKENCOUNT); }
-    /** Unsafe version of {@link #pTokens}. */
+    /** Unsafe version of {@link #pTokens() pTokens}. */
     public static VkIndirectCommandsLayoutTokenEXT.Buffer npTokens(long struct) { return VkIndirectCommandsLayoutTokenEXT.create(memGetAddress(struct + VkIndirectCommandsLayoutCreateInfoEXT.PTOKENS), ntokenCount(struct)); }
 
     /** Unsafe version of {@link #sType(int) sType}. */
@@ -315,7 +306,10 @@ public class VkIndirectCommandsLayoutCreateInfoEXT extends Struct<VkIndirectComm
     /** Sets the specified value to the {@code tokenCount} field of the specified {@code struct}. */
     public static void ntokenCount(long struct, int value) { memPutInt(struct + VkIndirectCommandsLayoutCreateInfoEXT.TOKENCOUNT, value); }
     /** Unsafe version of {@link #pTokens(VkIndirectCommandsLayoutTokenEXT.Buffer) pTokens}. */
-    public static void npTokens(long struct, VkIndirectCommandsLayoutTokenEXT.Buffer value) { memPutAddress(struct + VkIndirectCommandsLayoutCreateInfoEXT.PTOKENS, value.address()); ntokenCount(struct, value.remaining()); }
+    public static void npTokens(long struct, VkIndirectCommandsLayoutTokenEXT.Buffer value) {
+        memPutAddress(struct + VkIndirectCommandsLayoutCreateInfoEXT.PTOKENS, value.address());
+        ntokenCount(struct, value.remaining());
+    }
 
     /**
      * Validates pointer members that should not be {@code NULL}.
@@ -370,29 +364,21 @@ public class VkIndirectCommandsLayoutCreateInfoEXT extends Struct<VkIndirectComm
         }
 
         /** @return the value of the {@code sType} field. */
-        @NativeType("VkStructureType")
-        public int sType() { return VkIndirectCommandsLayoutCreateInfoEXT.nsType(address()); }
+        public @NativeType("VkStructureType") int sType() { return VkIndirectCommandsLayoutCreateInfoEXT.nsType(address()); }
         /** @return the value of the {@code pNext} field. */
-        @NativeType("void const *")
-        public long pNext() { return VkIndirectCommandsLayoutCreateInfoEXT.npNext(address()); }
+        public @NativeType("void const *") long pNext() { return VkIndirectCommandsLayoutCreateInfoEXT.npNext(address()); }
         /** @return the value of the {@code flags} field. */
-        @NativeType("VkIndirectCommandsLayoutUsageFlagsEXT")
-        public int flags() { return VkIndirectCommandsLayoutCreateInfoEXT.nflags(address()); }
+        public @NativeType("VkIndirectCommandsLayoutUsageFlagsEXT") int flags() { return VkIndirectCommandsLayoutCreateInfoEXT.nflags(address()); }
         /** @return the value of the {@code shaderStages} field. */
-        @NativeType("VkShaderStageFlags")
-        public int shaderStages() { return VkIndirectCommandsLayoutCreateInfoEXT.nshaderStages(address()); }
+        public @NativeType("VkShaderStageFlags") int shaderStages() { return VkIndirectCommandsLayoutCreateInfoEXT.nshaderStages(address()); }
         /** @return the value of the {@code indirectStride} field. */
-        @NativeType("uint32_t")
-        public int indirectStride() { return VkIndirectCommandsLayoutCreateInfoEXT.nindirectStride(address()); }
+        public @NativeType("uint32_t") int indirectStride() { return VkIndirectCommandsLayoutCreateInfoEXT.nindirectStride(address()); }
         /** @return the value of the {@code pipelineLayout} field. */
-        @NativeType("VkPipelineLayout")
-        public long pipelineLayout() { return VkIndirectCommandsLayoutCreateInfoEXT.npipelineLayout(address()); }
+        public @NativeType("VkPipelineLayout") long pipelineLayout() { return VkIndirectCommandsLayoutCreateInfoEXT.npipelineLayout(address()); }
         /** @return the value of the {@code tokenCount} field. */
-        @NativeType("uint32_t")
-        public int tokenCount() { return VkIndirectCommandsLayoutCreateInfoEXT.ntokenCount(address()); }
+        public @NativeType("uint32_t") int tokenCount() { return VkIndirectCommandsLayoutCreateInfoEXT.ntokenCount(address()); }
         /** @return a {@link VkIndirectCommandsLayoutTokenEXT.Buffer} view of the struct array pointed to by the {@code pTokens} field. */
-        @NativeType("VkIndirectCommandsLayoutTokenEXT const *")
-        public VkIndirectCommandsLayoutTokenEXT.Buffer pTokens() { return VkIndirectCommandsLayoutCreateInfoEXT.npTokens(address()); }
+        public @NativeType("VkIndirectCommandsLayoutTokenEXT const *") VkIndirectCommandsLayoutTokenEXT.Buffer pTokens() { return VkIndirectCommandsLayoutCreateInfoEXT.npTokens(address()); }
 
         /** Sets the specified value to the {@code sType} field. */
         public VkIndirectCommandsLayoutCreateInfoEXT.Buffer sType(@NativeType("VkStructureType") int value) { VkIndirectCommandsLayoutCreateInfoEXT.nsType(address(), value); return this; }

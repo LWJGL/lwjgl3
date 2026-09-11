@@ -14,7 +14,6 @@ import org.lwjgl.system.*;
 
 import static org.lwjgl.system.Checks.*;
 import static org.lwjgl.system.MemoryUtil.*;
-import static org.lwjgl.system.MemoryStack.*;
 
 /**
  * <pre>{@code
@@ -54,7 +53,7 @@ public class AIImporterDesc extends Struct<AIImporterDesc> implements NativeReso
         MFILEEXTENSIONS;
 
     static {
-        Layout layout = __struct(
+        var layout = __struct(
             __member(POINTER_SIZE),
             __member(POINTER_SIZE),
             __member(POINTER_SIZE),
@@ -98,57 +97,43 @@ public class AIImporterDesc extends Struct<AIImporterDesc> implements NativeReso
      * <p>The created instance holds a strong reference to the container object.</p>
      */
     public AIImporterDesc(ByteBuffer container) {
-        super(memAddress(container), __checkContainer(container, SIZEOF));
+        __checkContainer(container, SIZEOF);
+        super(memAddress(container), container);
     }
 
     @Override
     public int sizeof() { return SIZEOF; }
 
     /** @return a {@link ByteBuffer} view of the null-terminated string pointed to by the {@code mName} field. */
-    @NativeType("char const *")
-    public ByteBuffer mName() { return nmName(address()); }
+    public @NativeType("char const *") ByteBuffer mName() { return nmName(address()); }
     /** @return the null-terminated string pointed to by the {@code mName} field. */
-    @NativeType("char const *")
-    public String mNameString() { return nmNameString(address()); }
+    public @NativeType("char const *") String mNameString() { return nmNameString(address()); }
     /** @return a {@link ByteBuffer} view of the null-terminated string pointed to by the {@code mAuthor} field. */
-    @NativeType("char const *")
-    public ByteBuffer mAuthor() { return nmAuthor(address()); }
+    public @NativeType("char const *") ByteBuffer mAuthor() { return nmAuthor(address()); }
     /** @return the null-terminated string pointed to by the {@code mAuthor} field. */
-    @NativeType("char const *")
-    public String mAuthorString() { return nmAuthorString(address()); }
+    public @NativeType("char const *") String mAuthorString() { return nmAuthorString(address()); }
     /** @return a {@link ByteBuffer} view of the null-terminated string pointed to by the {@code mMaintainer} field. */
-    @NativeType("char const *")
-    public ByteBuffer mMaintainer() { return nmMaintainer(address()); }
+    public @NativeType("char const *") ByteBuffer mMaintainer() { return nmMaintainer(address()); }
     /** @return the null-terminated string pointed to by the {@code mMaintainer} field. */
-    @NativeType("char const *")
-    public String mMaintainerString() { return nmMaintainerString(address()); }
+    public @NativeType("char const *") String mMaintainerString() { return nmMaintainerString(address()); }
     /** @return a {@link ByteBuffer} view of the null-terminated string pointed to by the {@code mComments} field. */
-    @NativeType("char const *")
-    public ByteBuffer mComments() { return nmComments(address()); }
+    public @NativeType("char const *") ByteBuffer mComments() { return nmComments(address()); }
     /** @return the null-terminated string pointed to by the {@code mComments} field. */
-    @NativeType("char const *")
-    public String mCommentsString() { return nmCommentsString(address()); }
+    public @NativeType("char const *") String mCommentsString() { return nmCommentsString(address()); }
     /** @return the value of the {@code mFlags} field. */
-    @NativeType("unsigned int")
-    public int mFlags() { return nmFlags(address()); }
+    public @NativeType("unsigned int") int mFlags() { return nmFlags(address()); }
     /** @return the value of the {@code mMinMajor} field. */
-    @NativeType("unsigned int")
-    public int mMinMajor() { return nmMinMajor(address()); }
+    public @NativeType("unsigned int") int mMinMajor() { return nmMinMajor(address()); }
     /** @return the value of the {@code mMinMinor} field. */
-    @NativeType("unsigned int")
-    public int mMinMinor() { return nmMinMinor(address()); }
+    public @NativeType("unsigned int") int mMinMinor() { return nmMinMinor(address()); }
     /** @return the value of the {@code mMaxMajor} field. */
-    @NativeType("unsigned int")
-    public int mMaxMajor() { return nmMaxMajor(address()); }
+    public @NativeType("unsigned int") int mMaxMajor() { return nmMaxMajor(address()); }
     /** @return the value of the {@code mMaxMinor} field. */
-    @NativeType("unsigned int")
-    public int mMaxMinor() { return nmMaxMinor(address()); }
+    public @NativeType("unsigned int") int mMaxMinor() { return nmMaxMinor(address()); }
     /** @return a {@link ByteBuffer} view of the null-terminated string pointed to by the {@code mFileExtensions} field. */
-    @NativeType("char const *")
-    public ByteBuffer mFileExtensions() { return nmFileExtensions(address()); }
+    public @NativeType("char const *") ByteBuffer mFileExtensions() { return nmFileExtensions(address()); }
     /** @return the null-terminated string pointed to by the {@code mFileExtensions} field. */
-    @NativeType("char const *")
-    public String mFileExtensionsString() { return nmFileExtensionsString(address()); }
+    public @NativeType("char const *") String mFileExtensionsString() { return nmFileExtensionsString(address()); }
 
     /** Sets the address of the specified encoded string to the {@code mName} field. */
     public AIImporterDesc mName(@NativeType("char const *") ByteBuffer value) { nmName(address(), value); return this; }
@@ -194,7 +179,6 @@ public class AIImporterDesc extends Struct<AIImporterDesc> implements NativeReso
         mMaxMajor(mMaxMajor);
         mMaxMinor(mMaxMinor);
         mFileExtensions(mFileExtensions);
-
         return this;
     }
 
@@ -224,7 +208,7 @@ public class AIImporterDesc extends Struct<AIImporterDesc> implements NativeReso
 
     /** Returns a new {@code AIImporterDesc} instance allocated with {@link BufferUtils}. */
     public static AIImporterDesc create() {
-        ByteBuffer container = BufferUtils.createByteBuffer(SIZEOF);
+        var container = BufferUtils.createByteBuffer(SIZEOF);
         return new AIImporterDesc(memAddress(container), container);
     }
 
@@ -262,7 +246,7 @@ public class AIImporterDesc extends Struct<AIImporterDesc> implements NativeReso
      * @param capacity the buffer capacity
      */
     public static AIImporterDesc.Buffer create(int capacity) {
-        ByteBuffer container = __create(capacity, SIZEOF);
+        var container = __create(capacity, SIZEOF);
         return new Buffer(memAddress(container), container, -1, 0, capacity, capacity);
     }
 
@@ -321,55 +305,63 @@ public class AIImporterDesc extends Struct<AIImporterDesc> implements NativeReso
 
     // -----------------------------------
 
-    /** Unsafe version of {@link #mName}. */
+    /** Unsafe version of {@link #mName() mName}. */
     public static ByteBuffer nmName(long struct) { return memByteBufferNT1(memGetAddress(struct + AIImporterDesc.MNAME)); }
-    /** Unsafe version of {@link #mNameString}. */
+    /** Unsafe version of {@link #mNameString() mNameString}. */
     public static String nmNameString(long struct) { return memASCII(memGetAddress(struct + AIImporterDesc.MNAME)); }
-    /** Unsafe version of {@link #mAuthor}. */
+    /** Unsafe version of {@link #mAuthor() mAuthor}. */
     public static ByteBuffer nmAuthor(long struct) { return memByteBufferNT1(memGetAddress(struct + AIImporterDesc.MAUTHOR)); }
-    /** Unsafe version of {@link #mAuthorString}. */
+    /** Unsafe version of {@link #mAuthorString() mAuthorString}. */
     public static String nmAuthorString(long struct) { return memUTF8(memGetAddress(struct + AIImporterDesc.MAUTHOR)); }
-    /** Unsafe version of {@link #mMaintainer}. */
+    /** Unsafe version of {@link #mMaintainer() mMaintainer}. */
     public static ByteBuffer nmMaintainer(long struct) { return memByteBufferNT1(memGetAddress(struct + AIImporterDesc.MMAINTAINER)); }
-    /** Unsafe version of {@link #mMaintainerString}. */
+    /** Unsafe version of {@link #mMaintainerString() mMaintainerString}. */
     public static String nmMaintainerString(long struct) { return memUTF8(memGetAddress(struct + AIImporterDesc.MMAINTAINER)); }
-    /** Unsafe version of {@link #mComments}. */
+    /** Unsafe version of {@link #mComments() mComments}. */
     public static ByteBuffer nmComments(long struct) { return memByteBufferNT1(memGetAddress(struct + AIImporterDesc.MCOMMENTS)); }
-    /** Unsafe version of {@link #mCommentsString}. */
+    /** Unsafe version of {@link #mCommentsString() mCommentsString}. */
     public static String nmCommentsString(long struct) { return memUTF8(memGetAddress(struct + AIImporterDesc.MCOMMENTS)); }
-    /** Unsafe version of {@link #mFlags}. */
+    /** Unsafe version of {@link #mFlags() mFlags}. */
     public static int nmFlags(long struct) { return memGetInt(struct + AIImporterDesc.MFLAGS); }
-    /** Unsafe version of {@link #mMinMajor}. */
+    /** Unsafe version of {@link #mMinMajor() mMinMajor}. */
     public static int nmMinMajor(long struct) { return memGetInt(struct + AIImporterDesc.MMINMAJOR); }
-    /** Unsafe version of {@link #mMinMinor}. */
+    /** Unsafe version of {@link #mMinMinor() mMinMinor}. */
     public static int nmMinMinor(long struct) { return memGetInt(struct + AIImporterDesc.MMINMINOR); }
-    /** Unsafe version of {@link #mMaxMajor}. */
+    /** Unsafe version of {@link #mMaxMajor() mMaxMajor}. */
     public static int nmMaxMajor(long struct) { return memGetInt(struct + AIImporterDesc.MMAXMAJOR); }
-    /** Unsafe version of {@link #mMaxMinor}. */
+    /** Unsafe version of {@link #mMaxMinor() mMaxMinor}. */
     public static int nmMaxMinor(long struct) { return memGetInt(struct + AIImporterDesc.MMAXMINOR); }
-    /** Unsafe version of {@link #mFileExtensions}. */
+    /** Unsafe version of {@link #mFileExtensions() mFileExtensions}. */
     public static ByteBuffer nmFileExtensions(long struct) { return memByteBufferNT1(memGetAddress(struct + AIImporterDesc.MFILEEXTENSIONS)); }
-    /** Unsafe version of {@link #mFileExtensionsString}. */
+    /** Unsafe version of {@link #mFileExtensionsString() mFileExtensionsString}. */
     public static String nmFileExtensionsString(long struct) { return memASCII(memGetAddress(struct + AIImporterDesc.MFILEEXTENSIONS)); }
 
     /** Unsafe version of {@link #mName(ByteBuffer) mName}. */
     public static void nmName(long struct, ByteBuffer value) {
-        if (CHECKS) { checkNT1(value); }
+        if (CHECKS) {
+            checkNT1(value);
+        }
         memPutAddress(struct + AIImporterDesc.MNAME, memAddress(value));
     }
     /** Unsafe version of {@link #mAuthor(ByteBuffer) mAuthor}. */
     public static void nmAuthor(long struct, ByteBuffer value) {
-        if (CHECKS) { checkNT1(value); }
+        if (CHECKS) {
+            checkNT1(value);
+        }
         memPutAddress(struct + AIImporterDesc.MAUTHOR, memAddress(value));
     }
     /** Unsafe version of {@link #mMaintainer(ByteBuffer) mMaintainer}. */
     public static void nmMaintainer(long struct, ByteBuffer value) {
-        if (CHECKS) { checkNT1(value); }
+        if (CHECKS) {
+            checkNT1(value);
+        }
         memPutAddress(struct + AIImporterDesc.MMAINTAINER, memAddress(value));
     }
     /** Unsafe version of {@link #mComments(ByteBuffer) mComments}. */
     public static void nmComments(long struct, ByteBuffer value) {
-        if (CHECKS) { checkNT1(value); }
+        if (CHECKS) {
+            checkNT1(value);
+        }
         memPutAddress(struct + AIImporterDesc.MCOMMENTS, memAddress(value));
     }
     /** Unsafe version of {@link #mFlags(int) mFlags}. */
@@ -384,7 +376,9 @@ public class AIImporterDesc extends Struct<AIImporterDesc> implements NativeReso
     public static void nmMaxMinor(long struct, int value) { memPutInt(struct + AIImporterDesc.MMAXMINOR, value); }
     /** Unsafe version of {@link #mFileExtensions(ByteBuffer) mFileExtensions}. */
     public static void nmFileExtensions(long struct, ByteBuffer value) {
-        if (CHECKS) { checkNT1(value); }
+        if (CHECKS) {
+            checkNT1(value);
+        }
         memPutAddress(struct + AIImporterDesc.MFILEEXTENSIONS, memAddress(value));
     }
 
@@ -445,50 +439,35 @@ public class AIImporterDesc extends Struct<AIImporterDesc> implements NativeReso
         }
 
         /** @return a {@link ByteBuffer} view of the null-terminated string pointed to by the {@code mName} field. */
-        @NativeType("char const *")
-        public ByteBuffer mName() { return AIImporterDesc.nmName(address()); }
+        public @NativeType("char const *") ByteBuffer mName() { return AIImporterDesc.nmName(address()); }
         /** @return the null-terminated string pointed to by the {@code mName} field. */
-        @NativeType("char const *")
-        public String mNameString() { return AIImporterDesc.nmNameString(address()); }
+        public @NativeType("char const *") String mNameString() { return AIImporterDesc.nmNameString(address()); }
         /** @return a {@link ByteBuffer} view of the null-terminated string pointed to by the {@code mAuthor} field. */
-        @NativeType("char const *")
-        public ByteBuffer mAuthor() { return AIImporterDesc.nmAuthor(address()); }
+        public @NativeType("char const *") ByteBuffer mAuthor() { return AIImporterDesc.nmAuthor(address()); }
         /** @return the null-terminated string pointed to by the {@code mAuthor} field. */
-        @NativeType("char const *")
-        public String mAuthorString() { return AIImporterDesc.nmAuthorString(address()); }
+        public @NativeType("char const *") String mAuthorString() { return AIImporterDesc.nmAuthorString(address()); }
         /** @return a {@link ByteBuffer} view of the null-terminated string pointed to by the {@code mMaintainer} field. */
-        @NativeType("char const *")
-        public ByteBuffer mMaintainer() { return AIImporterDesc.nmMaintainer(address()); }
+        public @NativeType("char const *") ByteBuffer mMaintainer() { return AIImporterDesc.nmMaintainer(address()); }
         /** @return the null-terminated string pointed to by the {@code mMaintainer} field. */
-        @NativeType("char const *")
-        public String mMaintainerString() { return AIImporterDesc.nmMaintainerString(address()); }
+        public @NativeType("char const *") String mMaintainerString() { return AIImporterDesc.nmMaintainerString(address()); }
         /** @return a {@link ByteBuffer} view of the null-terminated string pointed to by the {@code mComments} field. */
-        @NativeType("char const *")
-        public ByteBuffer mComments() { return AIImporterDesc.nmComments(address()); }
+        public @NativeType("char const *") ByteBuffer mComments() { return AIImporterDesc.nmComments(address()); }
         /** @return the null-terminated string pointed to by the {@code mComments} field. */
-        @NativeType("char const *")
-        public String mCommentsString() { return AIImporterDesc.nmCommentsString(address()); }
+        public @NativeType("char const *") String mCommentsString() { return AIImporterDesc.nmCommentsString(address()); }
         /** @return the value of the {@code mFlags} field. */
-        @NativeType("unsigned int")
-        public int mFlags() { return AIImporterDesc.nmFlags(address()); }
+        public @NativeType("unsigned int") int mFlags() { return AIImporterDesc.nmFlags(address()); }
         /** @return the value of the {@code mMinMajor} field. */
-        @NativeType("unsigned int")
-        public int mMinMajor() { return AIImporterDesc.nmMinMajor(address()); }
+        public @NativeType("unsigned int") int mMinMajor() { return AIImporterDesc.nmMinMajor(address()); }
         /** @return the value of the {@code mMinMinor} field. */
-        @NativeType("unsigned int")
-        public int mMinMinor() { return AIImporterDesc.nmMinMinor(address()); }
+        public @NativeType("unsigned int") int mMinMinor() { return AIImporterDesc.nmMinMinor(address()); }
         /** @return the value of the {@code mMaxMajor} field. */
-        @NativeType("unsigned int")
-        public int mMaxMajor() { return AIImporterDesc.nmMaxMajor(address()); }
+        public @NativeType("unsigned int") int mMaxMajor() { return AIImporterDesc.nmMaxMajor(address()); }
         /** @return the value of the {@code mMaxMinor} field. */
-        @NativeType("unsigned int")
-        public int mMaxMinor() { return AIImporterDesc.nmMaxMinor(address()); }
+        public @NativeType("unsigned int") int mMaxMinor() { return AIImporterDesc.nmMaxMinor(address()); }
         /** @return a {@link ByteBuffer} view of the null-terminated string pointed to by the {@code mFileExtensions} field. */
-        @NativeType("char const *")
-        public ByteBuffer mFileExtensions() { return AIImporterDesc.nmFileExtensions(address()); }
+        public @NativeType("char const *") ByteBuffer mFileExtensions() { return AIImporterDesc.nmFileExtensions(address()); }
         /** @return the null-terminated string pointed to by the {@code mFileExtensions} field. */
-        @NativeType("char const *")
-        public String mFileExtensionsString() { return AIImporterDesc.nmFileExtensionsString(address()); }
+        public @NativeType("char const *") String mFileExtensionsString() { return AIImporterDesc.nmFileExtensionsString(address()); }
 
         /** Sets the address of the specified encoded string to the {@code mName} field. */
         public AIImporterDesc.Buffer mName(@NativeType("char const *") ByteBuffer value) { AIImporterDesc.nmName(address(), value); return this; }

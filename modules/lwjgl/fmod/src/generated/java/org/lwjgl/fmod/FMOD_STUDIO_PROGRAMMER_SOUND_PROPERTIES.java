@@ -14,7 +14,6 @@ import org.lwjgl.system.*;
 
 import static org.lwjgl.system.Checks.*;
 import static org.lwjgl.system.MemoryUtil.*;
-import static org.lwjgl.system.MemoryStack.*;
 
 /**
  * <pre>{@code
@@ -39,7 +38,7 @@ public class FMOD_STUDIO_PROGRAMMER_SOUND_PROPERTIES extends Struct<FMOD_STUDIO_
         SUBSOUNDINDEX;
 
     static {
-        Layout layout = __struct(
+        var layout = __struct(
             __member(POINTER_SIZE),
             __member(POINTER_SIZE),
             __member(4)
@@ -69,21 +68,19 @@ public class FMOD_STUDIO_PROGRAMMER_SOUND_PROPERTIES extends Struct<FMOD_STUDIO_
      * <p>The created instance holds a strong reference to the container object.</p>
      */
     public FMOD_STUDIO_PROGRAMMER_SOUND_PROPERTIES(ByteBuffer container) {
-        super(memAddress(container), __checkContainer(container, SIZEOF));
+        __checkContainer(container, SIZEOF);
+        super(memAddress(container), container);
     }
 
     @Override
     public int sizeof() { return SIZEOF; }
 
     /** @return a {@link ByteBuffer} view of the null-terminated string pointed to by the {@code name} field. */
-    @NativeType("char const *")
-    public ByteBuffer name() { return nname(address()); }
+    public @NativeType("char const *") ByteBuffer name() { return nname(address()); }
     /** @return the null-terminated string pointed to by the {@code name} field. */
-    @NativeType("char const *")
-    public String nameString() { return nnameString(address()); }
+    public @NativeType("char const *") String nameString() { return nnameString(address()); }
     /** @return the value of the {@code sound} field. */
-    @NativeType("FMOD_SOUND *")
-    public long sound() { return nsound(address()); }
+    public @NativeType("FMOD_SOUND *") long sound() { return nsound(address()); }
     /** @return the value of the {@code subsoundIndex} field. */
     public int subsoundIndex() { return nsubsoundIndex(address()); }
 
@@ -103,7 +100,6 @@ public class FMOD_STUDIO_PROGRAMMER_SOUND_PROPERTIES extends Struct<FMOD_STUDIO_
         name(name);
         sound(sound);
         subsoundIndex(subsoundIndex);
-
         return this;
     }
 
@@ -133,7 +129,7 @@ public class FMOD_STUDIO_PROGRAMMER_SOUND_PROPERTIES extends Struct<FMOD_STUDIO_
 
     /** Returns a new {@code FMOD_STUDIO_PROGRAMMER_SOUND_PROPERTIES} instance allocated with {@link BufferUtils}. */
     public static FMOD_STUDIO_PROGRAMMER_SOUND_PROPERTIES create() {
-        ByteBuffer container = BufferUtils.createByteBuffer(SIZEOF);
+        var container = BufferUtils.createByteBuffer(SIZEOF);
         return new FMOD_STUDIO_PROGRAMMER_SOUND_PROPERTIES(memAddress(container), container);
     }
 
@@ -171,7 +167,7 @@ public class FMOD_STUDIO_PROGRAMMER_SOUND_PROPERTIES extends Struct<FMOD_STUDIO_
      * @param capacity the buffer capacity
      */
     public static FMOD_STUDIO_PROGRAMMER_SOUND_PROPERTIES.Buffer create(int capacity) {
-        ByteBuffer container = __create(capacity, SIZEOF);
+        var container = __create(capacity, SIZEOF);
         return new Buffer(memAddress(container), container, -1, 0, capacity, capacity);
     }
 
@@ -230,18 +226,20 @@ public class FMOD_STUDIO_PROGRAMMER_SOUND_PROPERTIES extends Struct<FMOD_STUDIO_
 
     // -----------------------------------
 
-    /** Unsafe version of {@link #name}. */
+    /** Unsafe version of {@link #name() name}. */
     public static ByteBuffer nname(long struct) { return memByteBufferNT1(memGetAddress(struct + FMOD_STUDIO_PROGRAMMER_SOUND_PROPERTIES.NAME)); }
-    /** Unsafe version of {@link #nameString}. */
+    /** Unsafe version of {@link #nameString() nameString}. */
     public static String nnameString(long struct) { return memUTF8(memGetAddress(struct + FMOD_STUDIO_PROGRAMMER_SOUND_PROPERTIES.NAME)); }
-    /** Unsafe version of {@link #sound}. */
+    /** Unsafe version of {@link #sound() sound}. */
     public static long nsound(long struct) { return memGetAddress(struct + FMOD_STUDIO_PROGRAMMER_SOUND_PROPERTIES.SOUND); }
-    /** Unsafe version of {@link #subsoundIndex}. */
+    /** Unsafe version of {@link #subsoundIndex() subsoundIndex}. */
     public static int nsubsoundIndex(long struct) { return memGetInt(struct + FMOD_STUDIO_PROGRAMMER_SOUND_PROPERTIES.SUBSOUNDINDEX); }
 
     /** Unsafe version of {@link #name(ByteBuffer) name}. */
     public static void nname(long struct, ByteBuffer value) {
-        if (CHECKS) { checkNT1(value); }
+        if (CHECKS) {
+            checkNT1(value);
+        }
         memPutAddress(struct + FMOD_STUDIO_PROGRAMMER_SOUND_PROPERTIES.NAME, memAddress(value));
     }
     /** Unsafe version of {@link #sound(long) sound}. */
@@ -303,14 +301,11 @@ public class FMOD_STUDIO_PROGRAMMER_SOUND_PROPERTIES extends Struct<FMOD_STUDIO_
         }
 
         /** @return a {@link ByteBuffer} view of the null-terminated string pointed to by the {@code name} field. */
-        @NativeType("char const *")
-        public ByteBuffer name() { return FMOD_STUDIO_PROGRAMMER_SOUND_PROPERTIES.nname(address()); }
+        public @NativeType("char const *") ByteBuffer name() { return FMOD_STUDIO_PROGRAMMER_SOUND_PROPERTIES.nname(address()); }
         /** @return the null-terminated string pointed to by the {@code name} field. */
-        @NativeType("char const *")
-        public String nameString() { return FMOD_STUDIO_PROGRAMMER_SOUND_PROPERTIES.nnameString(address()); }
+        public @NativeType("char const *") String nameString() { return FMOD_STUDIO_PROGRAMMER_SOUND_PROPERTIES.nnameString(address()); }
         /** @return the value of the {@code sound} field. */
-        @NativeType("FMOD_SOUND *")
-        public long sound() { return FMOD_STUDIO_PROGRAMMER_SOUND_PROPERTIES.nsound(address()); }
+        public @NativeType("FMOD_SOUND *") long sound() { return FMOD_STUDIO_PROGRAMMER_SOUND_PROPERTIES.nsound(address()); }
         /** @return the value of the {@code subsoundIndex} field. */
         public int subsoundIndex() { return FMOD_STUDIO_PROGRAMMER_SOUND_PROPERTIES.nsubsoundIndex(address()); }
 

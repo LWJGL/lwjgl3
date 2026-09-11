@@ -9,8 +9,6 @@ import java.nio.*;
 
 import org.lwjgl.system.*;
 
-import static org.lwjgl.system.Checks.*;
-import static org.lwjgl.system.JNI.*;
 import static org.lwjgl.system.MemoryStack.*;
 import static org.lwjgl.system.MemoryUtil.*;
 
@@ -41,9 +39,10 @@ public class APPLEVertexArrayObject {
 
     /** {@code void glDeleteVertexArraysAPPLE(GLsizei n, GLuint const * arrays)} */
     public static void glDeleteVertexArraysAPPLE(@NativeType("GLuint const *") int array) {
-        MemoryStack stack = stackGet(); int stackPointer = stack.getPointer();
+        var stack = stackGet();
+        var stackPointer = stack.getPointer();
         try {
-            IntBuffer arrays = stack.ints(array);
+            var arrays = stack.ints(array);
             nglDeleteVertexArraysAPPLE(1, memAddress(arrays));
         } finally {
             stack.setPointer(stackPointer);
@@ -61,11 +60,11 @@ public class APPLEVertexArrayObject {
     }
 
     /** {@code void glGenVertexArraysAPPLE(GLsizei n, GLuint * arrays)} */
-    @NativeType("void")
-    public static int glGenVertexArraysAPPLE() {
-        MemoryStack stack = stackGet(); int stackPointer = stack.getPointer();
+    public static @NativeType("void") int glGenVertexArraysAPPLE() {
+        var stack = stackGet();
+        var stackPointer = stack.getPointer();
         try {
-            IntBuffer arrays = stack.callocInt(1);
+            var arrays = stack.callocInt(1);
             nglGenVertexArraysAPPLE(1, memAddress(arrays));
             return arrays.get(0);
         } finally {
@@ -76,25 +75,6 @@ public class APPLEVertexArrayObject {
     // --- [ glIsVertexArrayAPPLE ] ---
 
     /** {@code GLboolean glIsVertexArrayAPPLE(GLuint array)} */
-    @NativeType("GLboolean")
-    public static native boolean glIsVertexArrayAPPLE(@NativeType("GLuint") int array);
-
-    /** {@code void glDeleteVertexArraysAPPLE(GLsizei n, GLuint const * arrays)} */
-    public static void glDeleteVertexArraysAPPLE(@NativeType("GLuint const *") int[] arrays) {
-        long __functionAddress = GL.getICD().glDeleteVertexArraysAPPLE;
-        if (CHECKS) {
-            check(__functionAddress);
-        }
-        callPV(arrays.length, arrays, __functionAddress);
-    }
-
-    /** {@code void glGenVertexArraysAPPLE(GLsizei n, GLuint * arrays)} */
-    public static void glGenVertexArraysAPPLE(@NativeType("GLuint *") int[] arrays) {
-        long __functionAddress = GL.getICD().glGenVertexArraysAPPLE;
-        if (CHECKS) {
-            check(__functionAddress);
-        }
-        callPV(arrays.length, arrays, __functionAddress);
-    }
+    public static native @NativeType("GLboolean") boolean glIsVertexArrayAPPLE(@NativeType("GLuint") int array);
 
 }

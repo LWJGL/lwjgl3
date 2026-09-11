@@ -7,17 +7,30 @@ package org.lwjgl.opengl;
 
 import org.jspecify.annotations.*;
 
+import java.lang.foreign.*;
 import java.nio.*;
 
 import org.lwjgl.*;
-
 import org.lwjgl.system.*;
+import org.lwjgl.system.ffm.*;
 
 import static org.lwjgl.system.Checks.*;
-import static org.lwjgl.system.JNI.*;
 import static org.lwjgl.system.MemoryUtil.*;
+import static org.lwjgl.system.ffm.FFM.*;
 
 public class GLXSGIXPbuffer {
+
+    public static final Binding $ = ffmGenerate(Binding.class, GL.LIBRARY_CONFIG);
+
+    @FFMFunctionAddress
+    @FFMPrefix("glX")
+    public interface Binding {
+        @FFMPointer long CreateGLXPbufferSGIX(MemorySegment __functionAddress, @FFMPointer long display, @FFMPointer long config, @FFMUnsigned int width, @FFMUnsigned int height, @FFMNullable @FFMPointer long attrib_list);
+        void DestroyGLXPbufferSGIX(MemorySegment __functionAddress, @FFMPointer long display, @FFMPointer long pbuf);
+        void QueryGLXPbufferSGIX(MemorySegment __functionAddress, @FFMPointer long display, @FFMPointer long pbuf, int attribute, @FFMPointer long value);
+        void SelectEventSGIX(MemorySegment __functionAddress, @FFMPointer long display, @FFMPointer long drawable, @FFMCLong @FFMUnsigned long mask);
+        void GetSelectedEventSGIX(MemorySegment __functionAddress, @FFMPointer long display, @FFMPointer long drawable, @FFMPointer long mask);
+    }
 
     public static final int
         GLX_MAX_PBUFFER_WIDTH_SGIX      = 0x8016,
@@ -66,18 +79,12 @@ public class GLXSGIXPbuffer {
 
     /** {@code GLXPbuffer glXCreateGLXPbufferSGIX(Display * display, GLXFBConfig config, unsigned int width, unsigned int height, int * attrib_list)} */
     public static long nglXCreateGLXPbufferSGIX(long display, long config, int width, int height, long attrib_list) {
-        long __functionAddress = GL.getCapabilitiesGLXClient().glXCreateGLXPbufferSGIX;
-        if (CHECKS) {
-            check(__functionAddress);
-            check(display);
-            check(config);
-        }
-        return callPPPP(display, config, width, height, attrib_list, __functionAddress);
+        var __functionAddress = GL.getCapabilitiesGLXClient().glXCreateGLXPbufferSGIX;
+        return $.CreateGLXPbufferSGIX(__functionAddress, display, config, width, height, attrib_list);
     }
 
     /** {@code GLXPbuffer glXCreateGLXPbufferSGIX(Display * display, GLXFBConfig config, unsigned int width, unsigned int height, int * attrib_list)} */
-    @NativeType("GLXPbuffer")
-    public static long glXCreateGLXPbufferSGIX(@NativeType("Display *") long display, @NativeType("GLXFBConfig") long config, @NativeType("unsigned int") int width, @NativeType("unsigned int") int height, @NativeType("int *") @Nullable IntBuffer attrib_list) {
+    public static @NativeType("GLXPbuffer") long glXCreateGLXPbufferSGIX(@NativeType("Display *") long display, @NativeType("GLXFBConfig") long config, @NativeType("unsigned int") int width, @NativeType("unsigned int") int height, @Nullable @NativeType("int *") IntBuffer attrib_list) {
         if (CHECKS) {
             checkNTSafe(attrib_list);
         }
@@ -88,26 +95,16 @@ public class GLXSGIXPbuffer {
 
     /** {@code void glXDestroyGLXPbufferSGIX(Display * display, GLXPbuffer pbuf)} */
     public static void glXDestroyGLXPbufferSGIX(@NativeType("Display *") long display, @NativeType("GLXPbuffer") long pbuf) {
-        long __functionAddress = GL.getCapabilitiesGLXClient().glXDestroyGLXPbufferSGIX;
-        if (CHECKS) {
-            check(__functionAddress);
-            check(display);
-            check(pbuf);
-        }
-        callPPV(display, pbuf, __functionAddress);
+        var __functionAddress = GL.getCapabilitiesGLXClient().glXDestroyGLXPbufferSGIX;
+        $.DestroyGLXPbufferSGIX(__functionAddress, display, pbuf);
     }
 
     // --- [ glXQueryGLXPbufferSGIX ] ---
 
     /** {@code void glXQueryGLXPbufferSGIX(Display * display, GLXPbuffer pbuf, int attribute, unsigned int * value)} */
     public static void nglXQueryGLXPbufferSGIX(long display, long pbuf, int attribute, long value) {
-        long __functionAddress = GL.getCapabilitiesGLXClient().glXQueryGLXPbufferSGIX;
-        if (CHECKS) {
-            check(__functionAddress);
-            check(display);
-            check(pbuf);
-        }
-        callPPPV(display, pbuf, attribute, value, __functionAddress);
+        var __functionAddress = GL.getCapabilitiesGLXClient().glXQueryGLXPbufferSGIX;
+        $.QueryGLXPbufferSGIX(__functionAddress, display, pbuf, attribute, value);
     }
 
     /** {@code void glXQueryGLXPbufferSGIX(Display * display, GLXPbuffer pbuf, int attribute, unsigned int * value)} */
@@ -122,26 +119,16 @@ public class GLXSGIXPbuffer {
 
     /** {@code void glXSelectEventSGIX(Display * display, GLXDrawable drawable, unsigned long mask)} */
     public static void glXSelectEventSGIX(@NativeType("Display *") long display, @NativeType("GLXDrawable") long drawable, @NativeType("unsigned long") long mask) {
-        long __functionAddress = GL.getCapabilitiesGLXClient().glXSelectEventSGIX;
-        if (CHECKS) {
-            check(__functionAddress);
-            check(display);
-            check(drawable);
-        }
-        callPPNV(display, drawable, mask, __functionAddress);
+        var __functionAddress = GL.getCapabilitiesGLXClient().glXSelectEventSGIX;
+        $.SelectEventSGIX(__functionAddress, display, drawable, mask);
     }
 
     // --- [ glXGetSelectedEventSGIX ] ---
 
     /** {@code void glXGetSelectedEventSGIX(Display * display, GLXDrawable drawable, unsigned long * mask)} */
     public static void nglXGetSelectedEventSGIX(long display, long drawable, long mask) {
-        long __functionAddress = GL.getCapabilitiesGLXClient().glXGetSelectedEventSGIX;
-        if (CHECKS) {
-            check(__functionAddress);
-            check(display);
-            check(drawable);
-        }
-        callPPPV(display, drawable, mask, __functionAddress);
+        var __functionAddress = GL.getCapabilitiesGLXClient().glXGetSelectedEventSGIX;
+        $.GetSelectedEventSGIX(__functionAddress, display, drawable, mask);
     }
 
     /** {@code void glXGetSelectedEventSGIX(Display * display, GLXDrawable drawable, unsigned long * mask)} */
@@ -150,31 +137,6 @@ public class GLXSGIXPbuffer {
             check(mask, 1);
         }
         nglXGetSelectedEventSGIX(display, drawable, memAddress(mask));
-    }
-
-    /** {@code GLXPbuffer glXCreateGLXPbufferSGIX(Display * display, GLXFBConfig config, unsigned int width, unsigned int height, int * attrib_list)} */
-    @NativeType("GLXPbuffer")
-    public static long glXCreateGLXPbufferSGIX(@NativeType("Display *") long display, @NativeType("GLXFBConfig") long config, @NativeType("unsigned int") int width, @NativeType("unsigned int") int height, @NativeType("int *") int @Nullable [] attrib_list) {
-        long __functionAddress = GL.getCapabilitiesGLXClient().glXCreateGLXPbufferSGIX;
-        if (CHECKS) {
-            check(__functionAddress);
-            check(display);
-            check(config);
-            checkNTSafe(attrib_list);
-        }
-        return callPPPP(display, config, width, height, attrib_list, __functionAddress);
-    }
-
-    /** {@code void glXQueryGLXPbufferSGIX(Display * display, GLXPbuffer pbuf, int attribute, unsigned int * value)} */
-    public static void glXQueryGLXPbufferSGIX(@NativeType("Display *") long display, @NativeType("GLXPbuffer") long pbuf, int attribute, @NativeType("unsigned int *") int[] value) {
-        long __functionAddress = GL.getCapabilitiesGLXClient().glXQueryGLXPbufferSGIX;
-        if (CHECKS) {
-            check(__functionAddress);
-            check(display);
-            check(pbuf);
-            check(value, 1);
-        }
-        callPPPV(display, pbuf, attribute, value, __functionAddress);
     }
 
 }

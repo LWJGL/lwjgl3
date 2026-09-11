@@ -36,7 +36,7 @@ public class VkExternalMemoryProperties extends Struct<VkExternalMemoryPropertie
         COMPATIBLEHANDLETYPES;
 
     static {
-        Layout layout = __struct(
+        var layout = __struct(
             __member(4),
             __member(4),
             __member(4)
@@ -66,21 +66,19 @@ public class VkExternalMemoryProperties extends Struct<VkExternalMemoryPropertie
      * <p>The created instance holds a strong reference to the container object.</p>
      */
     public VkExternalMemoryProperties(ByteBuffer container) {
-        super(memAddress(container), __checkContainer(container, SIZEOF));
+        __checkContainer(container, SIZEOF);
+        super(memAddress(container), container);
     }
 
     @Override
     public int sizeof() { return SIZEOF; }
 
     /** @return the value of the {@code externalMemoryFeatures} field. */
-    @NativeType("VkExternalMemoryFeatureFlags")
-    public int externalMemoryFeatures() { return nexternalMemoryFeatures(address()); }
+    public @NativeType("VkExternalMemoryFeatureFlags") int externalMemoryFeatures() { return nexternalMemoryFeatures(address()); }
     /** @return the value of the {@code exportFromImportedHandleTypes} field. */
-    @NativeType("VkExternalMemoryHandleTypeFlags")
-    public int exportFromImportedHandleTypes() { return nexportFromImportedHandleTypes(address()); }
+    public @NativeType("VkExternalMemoryHandleTypeFlags") int exportFromImportedHandleTypes() { return nexportFromImportedHandleTypes(address()); }
     /** @return the value of the {@code compatibleHandleTypes} field. */
-    @NativeType("VkExternalMemoryHandleTypeFlags")
-    public int compatibleHandleTypes() { return ncompatibleHandleTypes(address()); }
+    public @NativeType("VkExternalMemoryHandleTypeFlags") int compatibleHandleTypes() { return ncompatibleHandleTypes(address()); }
 
     // -----------------------------------
 
@@ -111,11 +109,11 @@ public class VkExternalMemoryProperties extends Struct<VkExternalMemoryPropertie
 
     // -----------------------------------
 
-    /** Unsafe version of {@link #externalMemoryFeatures}. */
+    /** Unsafe version of {@link #externalMemoryFeatures() externalMemoryFeatures}. */
     public static int nexternalMemoryFeatures(long struct) { return memGetInt(struct + VkExternalMemoryProperties.EXTERNALMEMORYFEATURES); }
-    /** Unsafe version of {@link #exportFromImportedHandleTypes}. */
+    /** Unsafe version of {@link #exportFromImportedHandleTypes() exportFromImportedHandleTypes}. */
     public static int nexportFromImportedHandleTypes(long struct) { return memGetInt(struct + VkExternalMemoryProperties.EXPORTFROMIMPORTEDHANDLETYPES); }
-    /** Unsafe version of {@link #compatibleHandleTypes}. */
+    /** Unsafe version of {@link #compatibleHandleTypes() compatibleHandleTypes}. */
     public static int ncompatibleHandleTypes(long struct) { return memGetInt(struct + VkExternalMemoryProperties.COMPATIBLEHANDLETYPES); }
 
     // -----------------------------------
@@ -162,14 +160,11 @@ public class VkExternalMemoryProperties extends Struct<VkExternalMemoryPropertie
         }
 
         /** @return the value of the {@code externalMemoryFeatures} field. */
-        @NativeType("VkExternalMemoryFeatureFlags")
-        public int externalMemoryFeatures() { return VkExternalMemoryProperties.nexternalMemoryFeatures(address()); }
+        public @NativeType("VkExternalMemoryFeatureFlags") int externalMemoryFeatures() { return VkExternalMemoryProperties.nexternalMemoryFeatures(address()); }
         /** @return the value of the {@code exportFromImportedHandleTypes} field. */
-        @NativeType("VkExternalMemoryHandleTypeFlags")
-        public int exportFromImportedHandleTypes() { return VkExternalMemoryProperties.nexportFromImportedHandleTypes(address()); }
+        public @NativeType("VkExternalMemoryHandleTypeFlags") int exportFromImportedHandleTypes() { return VkExternalMemoryProperties.nexportFromImportedHandleTypes(address()); }
         /** @return the value of the {@code compatibleHandleTypes} field. */
-        @NativeType("VkExternalMemoryHandleTypeFlags")
-        public int compatibleHandleTypes() { return VkExternalMemoryProperties.ncompatibleHandleTypes(address()); }
+        public @NativeType("VkExternalMemoryHandleTypeFlags") int compatibleHandleTypes() { return VkExternalMemoryProperties.ncompatibleHandleTypes(address()); }
 
     }
 

@@ -13,7 +13,6 @@ import org.lwjgl.*;
 import org.lwjgl.system.*;
 
 import static org.lwjgl.system.MemoryUtil.*;
-import static org.lwjgl.system.MemoryStack.*;
 
 /**
  * <pre>{@code
@@ -54,7 +53,7 @@ public class SDL_KeyboardEvent extends Struct<SDL_KeyboardEvent> implements Nati
         REPEAT;
 
     static {
-        Layout layout = __struct(
+        var layout = __struct(
             __member(4),
             __member(4),
             __member(8),
@@ -100,42 +99,33 @@ public class SDL_KeyboardEvent extends Struct<SDL_KeyboardEvent> implements Nati
      * <p>The created instance holds a strong reference to the container object.</p>
      */
     public SDL_KeyboardEvent(ByteBuffer container) {
-        super(memAddress(container), __checkContainer(container, SIZEOF));
+        __checkContainer(container, SIZEOF);
+        super(memAddress(container), container);
     }
 
     @Override
     public int sizeof() { return SIZEOF; }
 
     /** @return the value of the {@code type} field. */
-    @NativeType("SDL_EventType")
-    public int type() { return ntype(address()); }
+    public @NativeType("SDL_EventType") int type() { return ntype(address()); }
     /** @return the value of the {@code timestamp} field. */
-    @NativeType("Uint64")
-    public long timestamp() { return ntimestamp(address()); }
+    public @NativeType("Uint64") long timestamp() { return ntimestamp(address()); }
     /** @return the value of the {@code windowID} field. */
-    @NativeType("SDL_WindowID")
-    public int windowID() { return nwindowID(address()); }
+    public @NativeType("SDL_WindowID") int windowID() { return nwindowID(address()); }
     /** @return the value of the {@code which} field. */
-    @NativeType("SDL_KeyboardID")
-    public int which() { return nwhich(address()); }
+    public @NativeType("SDL_KeyboardID") int which() { return nwhich(address()); }
     /** @return the value of the {@code scancode} field. */
-    @NativeType("SDL_Scancode")
-    public int scancode() { return nscancode(address()); }
+    public @NativeType("SDL_Scancode") int scancode() { return nscancode(address()); }
     /** @return the value of the {@code key} field. */
-    @NativeType("SDL_Keycode")
-    public int key() { return nkey(address()); }
+    public @NativeType("SDL_Keycode") int key() { return nkey(address()); }
     /** @return the value of the {@code mod} field. */
-    @NativeType("SDL_Keymod")
-    public short mod() { return nmod(address()); }
+    public @NativeType("SDL_Keymod") short mod() { return nmod(address()); }
     /** @return the value of the {@code raw} field. */
-    @NativeType("Uint16")
-    public short raw() { return nraw(address()); }
+    public @NativeType("Uint16") short raw() { return nraw(address()); }
     /** @return the value of the {@code down} field. */
-    @NativeType("bool")
-    public boolean down() { return ndown(address()); }
+    public @NativeType("bool") boolean down() { return ndown(address()); }
     /** @return the value of the {@code repeat} field. */
-    @NativeType("bool")
-    public boolean repeat() { return nrepeat(address()); }
+    public @NativeType("bool") boolean repeat() { return nrepeat(address()); }
 
     /** Sets the specified value to the {@code type} field. */
     public SDL_KeyboardEvent type(@NativeType("SDL_EventType") int value) { ntype(address(), value); return this; }
@@ -181,7 +171,6 @@ public class SDL_KeyboardEvent extends Struct<SDL_KeyboardEvent> implements Nati
         raw(raw);
         down(down);
         repeat(repeat);
-
         return this;
     }
 
@@ -211,7 +200,7 @@ public class SDL_KeyboardEvent extends Struct<SDL_KeyboardEvent> implements Nati
 
     /** Returns a new {@code SDL_KeyboardEvent} instance allocated with {@link BufferUtils}. */
     public static SDL_KeyboardEvent create() {
-        ByteBuffer container = BufferUtils.createByteBuffer(SIZEOF);
+        var container = BufferUtils.createByteBuffer(SIZEOF);
         return new SDL_KeyboardEvent(memAddress(container), container);
     }
 
@@ -249,7 +238,7 @@ public class SDL_KeyboardEvent extends Struct<SDL_KeyboardEvent> implements Nati
      * @param capacity the buffer capacity
      */
     public static SDL_KeyboardEvent.Buffer create(int capacity) {
-        ByteBuffer container = __create(capacity, SIZEOF);
+        var container = __create(capacity, SIZEOF);
         return new Buffer(memAddress(container), container, -1, 0, capacity, capacity);
     }
 
@@ -308,26 +297,26 @@ public class SDL_KeyboardEvent extends Struct<SDL_KeyboardEvent> implements Nati
 
     // -----------------------------------
 
-    /** Unsafe version of {@link #type}. */
+    /** Unsafe version of {@link #type() type}. */
     public static int ntype(long struct) { return memGetInt(struct + SDL_KeyboardEvent.TYPE); }
     static int nreserved(long struct) { return memGetInt(struct + SDL_KeyboardEvent.RESERVED); }
-    /** Unsafe version of {@link #timestamp}. */
+    /** Unsafe version of {@link #timestamp() timestamp}. */
     public static long ntimestamp(long struct) { return memGetLong(struct + SDL_KeyboardEvent.TIMESTAMP); }
-    /** Unsafe version of {@link #windowID}. */
+    /** Unsafe version of {@link #windowID() windowID}. */
     public static int nwindowID(long struct) { return memGetInt(struct + SDL_KeyboardEvent.WINDOWID); }
-    /** Unsafe version of {@link #which}. */
+    /** Unsafe version of {@link #which() which}. */
     public static int nwhich(long struct) { return memGetInt(struct + SDL_KeyboardEvent.WHICH); }
-    /** Unsafe version of {@link #scancode}. */
+    /** Unsafe version of {@link #scancode() scancode}. */
     public static int nscancode(long struct) { return memGetInt(struct + SDL_KeyboardEvent.SCANCODE); }
-    /** Unsafe version of {@link #key}. */
+    /** Unsafe version of {@link #key() key}. */
     public static int nkey(long struct) { return memGetInt(struct + SDL_KeyboardEvent.KEY); }
-    /** Unsafe version of {@link #mod}. */
+    /** Unsafe version of {@link #mod() mod}. */
     public static short nmod(long struct) { return memGetShort(struct + SDL_KeyboardEvent.MOD); }
-    /** Unsafe version of {@link #raw}. */
+    /** Unsafe version of {@link #raw() raw}. */
     public static short nraw(long struct) { return memGetShort(struct + SDL_KeyboardEvent.RAW); }
-    /** Unsafe version of {@link #down}. */
+    /** Unsafe version of {@link #down() down}. */
     public static boolean ndown(long struct) { return memGetByte(struct + SDL_KeyboardEvent.DOWN) != 0; }
-    /** Unsafe version of {@link #repeat}. */
+    /** Unsafe version of {@link #repeat() repeat}. */
     public static boolean nrepeat(long struct) { return memGetByte(struct + SDL_KeyboardEvent.REPEAT) != 0; }
 
     /** Unsafe version of {@link #type(int) type}. */
@@ -396,35 +385,25 @@ public class SDL_KeyboardEvent extends Struct<SDL_KeyboardEvent> implements Nati
         }
 
         /** @return the value of the {@code type} field. */
-        @NativeType("SDL_EventType")
-        public int type() { return SDL_KeyboardEvent.ntype(address()); }
+        public @NativeType("SDL_EventType") int type() { return SDL_KeyboardEvent.ntype(address()); }
         /** @return the value of the {@code timestamp} field. */
-        @NativeType("Uint64")
-        public long timestamp() { return SDL_KeyboardEvent.ntimestamp(address()); }
+        public @NativeType("Uint64") long timestamp() { return SDL_KeyboardEvent.ntimestamp(address()); }
         /** @return the value of the {@code windowID} field. */
-        @NativeType("SDL_WindowID")
-        public int windowID() { return SDL_KeyboardEvent.nwindowID(address()); }
+        public @NativeType("SDL_WindowID") int windowID() { return SDL_KeyboardEvent.nwindowID(address()); }
         /** @return the value of the {@code which} field. */
-        @NativeType("SDL_KeyboardID")
-        public int which() { return SDL_KeyboardEvent.nwhich(address()); }
+        public @NativeType("SDL_KeyboardID") int which() { return SDL_KeyboardEvent.nwhich(address()); }
         /** @return the value of the {@code scancode} field. */
-        @NativeType("SDL_Scancode")
-        public int scancode() { return SDL_KeyboardEvent.nscancode(address()); }
+        public @NativeType("SDL_Scancode") int scancode() { return SDL_KeyboardEvent.nscancode(address()); }
         /** @return the value of the {@code key} field. */
-        @NativeType("SDL_Keycode")
-        public int key() { return SDL_KeyboardEvent.nkey(address()); }
+        public @NativeType("SDL_Keycode") int key() { return SDL_KeyboardEvent.nkey(address()); }
         /** @return the value of the {@code mod} field. */
-        @NativeType("SDL_Keymod")
-        public short mod() { return SDL_KeyboardEvent.nmod(address()); }
+        public @NativeType("SDL_Keymod") short mod() { return SDL_KeyboardEvent.nmod(address()); }
         /** @return the value of the {@code raw} field. */
-        @NativeType("Uint16")
-        public short raw() { return SDL_KeyboardEvent.nraw(address()); }
+        public @NativeType("Uint16") short raw() { return SDL_KeyboardEvent.nraw(address()); }
         /** @return the value of the {@code down} field. */
-        @NativeType("bool")
-        public boolean down() { return SDL_KeyboardEvent.ndown(address()); }
+        public @NativeType("bool") boolean down() { return SDL_KeyboardEvent.ndown(address()); }
         /** @return the value of the {@code repeat} field. */
-        @NativeType("bool")
-        public boolean repeat() { return SDL_KeyboardEvent.nrepeat(address()); }
+        public @NativeType("bool") boolean repeat() { return SDL_KeyboardEvent.nrepeat(address()); }
 
         /** Sets the specified value to the {@code type} field. */
         public SDL_KeyboardEvent.Buffer type(@NativeType("SDL_EventType") int value) { SDL_KeyboardEvent.ntype(address(), value); return this; }

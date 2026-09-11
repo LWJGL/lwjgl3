@@ -14,7 +14,6 @@ import org.lwjgl.system.*;
 
 import static org.lwjgl.system.Checks.*;
 import static org.lwjgl.system.MemoryUtil.*;
-import static org.lwjgl.system.MemoryStack.*;
 
 /**
  * <pre>{@code
@@ -53,7 +52,7 @@ public class SDL_GPUDepthStencilTargetInfo extends Struct<SDL_GPUDepthStencilTar
         LAYER;
 
     static {
-        Layout layout = __struct(
+        var layout = __struct(
             __member(POINTER_SIZE),
             __member(4),
             __member(4),
@@ -97,41 +96,33 @@ public class SDL_GPUDepthStencilTargetInfo extends Struct<SDL_GPUDepthStencilTar
      * <p>The created instance holds a strong reference to the container object.</p>
      */
     public SDL_GPUDepthStencilTargetInfo(ByteBuffer container) {
-        super(memAddress(container), __checkContainer(container, SIZEOF));
+        __checkContainer(container, SIZEOF);
+        super(memAddress(container), container);
     }
 
     @Override
     public int sizeof() { return SIZEOF; }
 
     /** @return the value of the {@code texture} field. */
-    @NativeType("SDL_GPUTexture *")
-    public long texture() { return ntexture(address()); }
+    public @NativeType("SDL_GPUTexture *") long texture() { return ntexture(address()); }
     /** @return the value of the {@code clear_depth} field. */
     public float clear_depth() { return nclear_depth(address()); }
     /** @return the value of the {@code load_op} field. */
-    @NativeType("SDL_GPULoadOp")
-    public int load_op() { return nload_op(address()); }
+    public @NativeType("SDL_GPULoadOp") int load_op() { return nload_op(address()); }
     /** @return the value of the {@code store_op} field. */
-    @NativeType("SDL_GPUStoreOp")
-    public int store_op() { return nstore_op(address()); }
+    public @NativeType("SDL_GPUStoreOp") int store_op() { return nstore_op(address()); }
     /** @return the value of the {@code stencil_load_op} field. */
-    @NativeType("SDL_GPULoadOp")
-    public int stencil_load_op() { return nstencil_load_op(address()); }
+    public @NativeType("SDL_GPULoadOp") int stencil_load_op() { return nstencil_load_op(address()); }
     /** @return the value of the {@code stencil_store_op} field. */
-    @NativeType("SDL_GPUStoreOp")
-    public int stencil_store_op() { return nstencil_store_op(address()); }
+    public @NativeType("SDL_GPUStoreOp") int stencil_store_op() { return nstencil_store_op(address()); }
     /** @return the value of the {@code cycle} field. */
-    @NativeType("bool")
-    public boolean cycle() { return ncycle(address()); }
+    public @NativeType("bool") boolean cycle() { return ncycle(address()); }
     /** @return the value of the {@code clear_stencil} field. */
-    @NativeType("Uint8")
-    public byte clear_stencil() { return nclear_stencil(address()); }
+    public @NativeType("Uint8") byte clear_stencil() { return nclear_stencil(address()); }
     /** @return the value of the {@code mip_level} field. */
-    @NativeType("Uint8")
-    public byte mip_level() { return nmip_level(address()); }
+    public @NativeType("Uint8") byte mip_level() { return nmip_level(address()); }
     /** @return the value of the {@code layer} field. */
-    @NativeType("Uint8")
-    public byte layer() { return nlayer(address()); }
+    public @NativeType("Uint8") byte layer() { return nlayer(address()); }
 
     /** Sets the specified value to the {@code texture} field. */
     public SDL_GPUDepthStencilTargetInfo texture(@NativeType("SDL_GPUTexture *") long value) { ntexture(address(), value); return this; }
@@ -177,7 +168,6 @@ public class SDL_GPUDepthStencilTargetInfo extends Struct<SDL_GPUDepthStencilTar
         clear_stencil(clear_stencil);
         mip_level(mip_level);
         layer(layer);
-
         return this;
     }
 
@@ -207,7 +197,7 @@ public class SDL_GPUDepthStencilTargetInfo extends Struct<SDL_GPUDepthStencilTar
 
     /** Returns a new {@code SDL_GPUDepthStencilTargetInfo} instance allocated with {@link BufferUtils}. */
     public static SDL_GPUDepthStencilTargetInfo create() {
-        ByteBuffer container = BufferUtils.createByteBuffer(SIZEOF);
+        var container = BufferUtils.createByteBuffer(SIZEOF);
         return new SDL_GPUDepthStencilTargetInfo(memAddress(container), container);
     }
 
@@ -245,7 +235,7 @@ public class SDL_GPUDepthStencilTargetInfo extends Struct<SDL_GPUDepthStencilTar
      * @param capacity the buffer capacity
      */
     public static SDL_GPUDepthStencilTargetInfo.Buffer create(int capacity) {
-        ByteBuffer container = __create(capacity, SIZEOF);
+        var container = __create(capacity, SIZEOF);
         return new Buffer(memAddress(container), container, -1, 0, capacity, capacity);
     }
 
@@ -304,25 +294,25 @@ public class SDL_GPUDepthStencilTargetInfo extends Struct<SDL_GPUDepthStencilTar
 
     // -----------------------------------
 
-    /** Unsafe version of {@link #texture}. */
+    /** Unsafe version of {@link #texture() texture}. */
     public static long ntexture(long struct) { return memGetAddress(struct + SDL_GPUDepthStencilTargetInfo.TEXTURE); }
-    /** Unsafe version of {@link #clear_depth}. */
+    /** Unsafe version of {@link #clear_depth() clear_depth}. */
     public static float nclear_depth(long struct) { return memGetFloat(struct + SDL_GPUDepthStencilTargetInfo.CLEAR_DEPTH); }
-    /** Unsafe version of {@link #load_op}. */
+    /** Unsafe version of {@link #load_op() load_op}. */
     public static int nload_op(long struct) { return memGetInt(struct + SDL_GPUDepthStencilTargetInfo.LOAD_OP); }
-    /** Unsafe version of {@link #store_op}. */
+    /** Unsafe version of {@link #store_op() store_op}. */
     public static int nstore_op(long struct) { return memGetInt(struct + SDL_GPUDepthStencilTargetInfo.STORE_OP); }
-    /** Unsafe version of {@link #stencil_load_op}. */
+    /** Unsafe version of {@link #stencil_load_op() stencil_load_op}. */
     public static int nstencil_load_op(long struct) { return memGetInt(struct + SDL_GPUDepthStencilTargetInfo.STENCIL_LOAD_OP); }
-    /** Unsafe version of {@link #stencil_store_op}. */
+    /** Unsafe version of {@link #stencil_store_op() stencil_store_op}. */
     public static int nstencil_store_op(long struct) { return memGetInt(struct + SDL_GPUDepthStencilTargetInfo.STENCIL_STORE_OP); }
-    /** Unsafe version of {@link #cycle}. */
+    /** Unsafe version of {@link #cycle() cycle}. */
     public static boolean ncycle(long struct) { return memGetByte(struct + SDL_GPUDepthStencilTargetInfo.CYCLE) != 0; }
-    /** Unsafe version of {@link #clear_stencil}. */
+    /** Unsafe version of {@link #clear_stencil() clear_stencil}. */
     public static byte nclear_stencil(long struct) { return memGetByte(struct + SDL_GPUDepthStencilTargetInfo.CLEAR_STENCIL); }
-    /** Unsafe version of {@link #mip_level}. */
+    /** Unsafe version of {@link #mip_level() mip_level}. */
     public static byte nmip_level(long struct) { return memGetByte(struct + SDL_GPUDepthStencilTargetInfo.MIP_LEVEL); }
-    /** Unsafe version of {@link #layer}. */
+    /** Unsafe version of {@link #layer() layer}. */
     public static byte nlayer(long struct) { return memGetByte(struct + SDL_GPUDepthStencilTargetInfo.LAYER); }
 
     /** Unsafe version of {@link #texture(long) texture}. */
@@ -399,34 +389,25 @@ public class SDL_GPUDepthStencilTargetInfo extends Struct<SDL_GPUDepthStencilTar
         }
 
         /** @return the value of the {@code texture} field. */
-        @NativeType("SDL_GPUTexture *")
-        public long texture() { return SDL_GPUDepthStencilTargetInfo.ntexture(address()); }
+        public @NativeType("SDL_GPUTexture *") long texture() { return SDL_GPUDepthStencilTargetInfo.ntexture(address()); }
         /** @return the value of the {@code clear_depth} field. */
         public float clear_depth() { return SDL_GPUDepthStencilTargetInfo.nclear_depth(address()); }
         /** @return the value of the {@code load_op} field. */
-        @NativeType("SDL_GPULoadOp")
-        public int load_op() { return SDL_GPUDepthStencilTargetInfo.nload_op(address()); }
+        public @NativeType("SDL_GPULoadOp") int load_op() { return SDL_GPUDepthStencilTargetInfo.nload_op(address()); }
         /** @return the value of the {@code store_op} field. */
-        @NativeType("SDL_GPUStoreOp")
-        public int store_op() { return SDL_GPUDepthStencilTargetInfo.nstore_op(address()); }
+        public @NativeType("SDL_GPUStoreOp") int store_op() { return SDL_GPUDepthStencilTargetInfo.nstore_op(address()); }
         /** @return the value of the {@code stencil_load_op} field. */
-        @NativeType("SDL_GPULoadOp")
-        public int stencil_load_op() { return SDL_GPUDepthStencilTargetInfo.nstencil_load_op(address()); }
+        public @NativeType("SDL_GPULoadOp") int stencil_load_op() { return SDL_GPUDepthStencilTargetInfo.nstencil_load_op(address()); }
         /** @return the value of the {@code stencil_store_op} field. */
-        @NativeType("SDL_GPUStoreOp")
-        public int stencil_store_op() { return SDL_GPUDepthStencilTargetInfo.nstencil_store_op(address()); }
+        public @NativeType("SDL_GPUStoreOp") int stencil_store_op() { return SDL_GPUDepthStencilTargetInfo.nstencil_store_op(address()); }
         /** @return the value of the {@code cycle} field. */
-        @NativeType("bool")
-        public boolean cycle() { return SDL_GPUDepthStencilTargetInfo.ncycle(address()); }
+        public @NativeType("bool") boolean cycle() { return SDL_GPUDepthStencilTargetInfo.ncycle(address()); }
         /** @return the value of the {@code clear_stencil} field. */
-        @NativeType("Uint8")
-        public byte clear_stencil() { return SDL_GPUDepthStencilTargetInfo.nclear_stencil(address()); }
+        public @NativeType("Uint8") byte clear_stencil() { return SDL_GPUDepthStencilTargetInfo.nclear_stencil(address()); }
         /** @return the value of the {@code mip_level} field. */
-        @NativeType("Uint8")
-        public byte mip_level() { return SDL_GPUDepthStencilTargetInfo.nmip_level(address()); }
+        public @NativeType("Uint8") byte mip_level() { return SDL_GPUDepthStencilTargetInfo.nmip_level(address()); }
         /** @return the value of the {@code layer} field. */
-        @NativeType("Uint8")
-        public byte layer() { return SDL_GPUDepthStencilTargetInfo.nlayer(address()); }
+        public @NativeType("Uint8") byte layer() { return SDL_GPUDepthStencilTargetInfo.nlayer(address()); }
 
         /** Sets the specified value to the {@code texture} field. */
         public SDL_GPUDepthStencilTargetInfo.Buffer texture(@NativeType("SDL_GPUTexture *") long value) { SDL_GPUDepthStencilTargetInfo.ntexture(address(), value); return this; }

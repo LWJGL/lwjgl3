@@ -14,7 +14,6 @@ import org.lwjgl.system.*;
 
 import static org.lwjgl.system.Checks.*;
 import static org.lwjgl.system.MemoryUtil.*;
-import static org.lwjgl.system.MemoryStack.*;
 
 /**
  * <pre>{@code
@@ -38,7 +37,7 @@ public class AIString extends Struct<AIString> implements NativeResource {
         DATA;
 
     static {
-        Layout layout = __struct(
+        var layout = __struct(
             __member(4),
             __array(1, Assimp.MAXLEN)
         );
@@ -66,21 +65,19 @@ public class AIString extends Struct<AIString> implements NativeResource {
      * <p>The created instance holds a strong reference to the container object.</p>
      */
     public AIString(ByteBuffer container) {
-        super(memAddress(container), __checkContainer(container, SIZEOF));
+        __checkContainer(container, SIZEOF);
+        super(memAddress(container), container);
     }
 
     @Override
     public int sizeof() { return SIZEOF; }
 
     /** @return the value of the {@code length} field. */
-    @NativeType("ai_uint32")
-    public int length() { return nlength(address()); }
+    public @NativeType("ai_uint32") int length() { return nlength(address()); }
     /** @return a {@link ByteBuffer} view of the {@code data} field. */
-    @NativeType("char[Assimp.MAXLEN]")
-    public ByteBuffer data() { return ndata(address()); }
+    public @NativeType("char[Assimp.MAXLEN]") ByteBuffer data() { return ndata(address()); }
     /** @return the null-terminated string stored in the {@code data} field. */
-    @NativeType("char[Assimp.MAXLEN]")
-    public String dataString() { return ndataString(address()); }
+    public @NativeType("char[Assimp.MAXLEN]") String dataString() { return ndataString(address()); }
 
     /** Copies the specified encoded string to the {@code data} field. */
     public AIString data(@NativeType("char[Assimp.MAXLEN]") ByteBuffer value) { ndata(address(), value); return this; }
@@ -111,7 +108,7 @@ public class AIString extends Struct<AIString> implements NativeResource {
 
     /** Returns a new {@code AIString} instance allocated with {@link BufferUtils}. */
     public static AIString create() {
-        ByteBuffer container = BufferUtils.createByteBuffer(SIZEOF);
+        var container = BufferUtils.createByteBuffer(SIZEOF);
         return new AIString(memAddress(container), container);
     }
 
@@ -149,7 +146,7 @@ public class AIString extends Struct<AIString> implements NativeResource {
      * @param capacity the buffer capacity
      */
     public static AIString.Buffer create(int capacity) {
-        ByteBuffer container = __create(capacity, SIZEOF);
+        var container = __create(capacity, SIZEOF);
         return new Buffer(memAddress(container), container, -1, 0, capacity, capacity);
     }
 
@@ -208,11 +205,11 @@ public class AIString extends Struct<AIString> implements NativeResource {
 
     // -----------------------------------
 
-    /** Unsafe version of {@link #length}. */
+    /** Unsafe version of {@link #length() length}. */
     public static int nlength(long struct) { return memGetInt(struct + AIString.LENGTH); }
-    /** Unsafe version of {@link #data}. */
+    /** Unsafe version of {@link #data() data}. */
     public static ByteBuffer ndata(long struct) { return memByteBuffer(struct + AIString.DATA, nlength(struct)); }
-    /** Unsafe version of {@link #dataString}. */
+    /** Unsafe version of {@link #dataString() dataString}. */
     public static String ndataString(long struct) { return memUTF8(ndata(struct)); }
 
     /** Sets the specified value to the {@code length} field of the specified {@code struct}. */
@@ -271,14 +268,11 @@ public class AIString extends Struct<AIString> implements NativeResource {
         }
 
         /** @return the value of the {@code length} field. */
-        @NativeType("ai_uint32")
-        public int length() { return AIString.nlength(address()); }
+        public @NativeType("ai_uint32") int length() { return AIString.nlength(address()); }
         /** @return a {@link ByteBuffer} view of the {@code data} field. */
-        @NativeType("char[Assimp.MAXLEN]")
-        public ByteBuffer data() { return AIString.ndata(address()); }
+        public @NativeType("char[Assimp.MAXLEN]") ByteBuffer data() { return AIString.ndata(address()); }
         /** @return the null-terminated string stored in the {@code data} field. */
-        @NativeType("char[Assimp.MAXLEN]")
-        public String dataString() { return AIString.ndataString(address()); }
+        public @NativeType("char[Assimp.MAXLEN]") String dataString() { return AIString.ndataString(address()); }
 
         /** Copies the specified encoded string to the {@code data} field. */
         public AIString.Buffer data(@NativeType("char[Assimp.MAXLEN]") ByteBuffer value) { AIString.ndata(address(), value); return this; }

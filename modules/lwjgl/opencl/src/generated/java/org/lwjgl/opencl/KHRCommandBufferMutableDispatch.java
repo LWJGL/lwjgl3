@@ -7,18 +7,28 @@ package org.lwjgl.opencl;
 
 import org.jspecify.annotations.*;
 
+import java.lang.foreign.*;
 import java.nio.*;
 
 import org.lwjgl.*;
-
 import org.lwjgl.system.*;
+import org.lwjgl.system.ffm.*;
 
 import static org.lwjgl.system.Checks.*;
-import static org.lwjgl.system.JNI.*;
 import static org.lwjgl.system.MemoryUtil.*;
 import static org.lwjgl.system.Pointer.*;
+import static org.lwjgl.system.ffm.FFM.*;
 
 public class KHRCommandBufferMutableDispatch {
+
+    public static final Binding $ = ffmGenerate(Binding.class, CL.LIBRARY_CONFIG);
+
+    @FFMFunctionAddress
+    @FFMPrefix("cl")
+    public interface Binding {
+        int UpdateMutableCommandsKHR(MemorySegment __functionAddress, @FFMPointer long command_buffer, @FFMUnsigned int num_configs, @FFMNullable @FFMPointer long config_types, @FFMNullable @FFMPointer long configs);
+        int GetMutableCommandInfoKHR(MemorySegment __functionAddress, @FFMPointer long command, @FFMUnsigned int param_name, long param_value_size, @FFMNullable @FFMPointer long param_value, @FFMNullable @FFMPointer long param_value_size_ret);
+    }
 
     public static final long
         CL_COMMAND_BUFFER_SIMULTANEOUS_USE_KHR = 1L << 0,
@@ -68,17 +78,12 @@ public class KHRCommandBufferMutableDispatch {
 
     /** {@code cl_int clUpdateMutableCommandsKHR(cl_command_buffer_khr command_buffer, cl_uint num_configs, cl_command_buffer_update_type_khr const * config_types, void const ** configs)} */
     public static int nclUpdateMutableCommandsKHR(long command_buffer, int num_configs, long config_types, long configs) {
-        long __functionAddress = CL.getICD().clUpdateMutableCommandsKHR;
-        if (CHECKS) {
-            check(__functionAddress);
-            check(command_buffer);
-        }
-        return callPPPI(command_buffer, num_configs, config_types, configs, __functionAddress);
+        var __functionAddress = CL.getICD().clUpdateMutableCommandsKHR;
+        return $.UpdateMutableCommandsKHR(__functionAddress, command_buffer, num_configs, config_types, configs);
     }
 
     /** {@code cl_int clUpdateMutableCommandsKHR(cl_command_buffer_khr command_buffer, cl_uint num_configs, cl_command_buffer_update_type_khr const * config_types, void const ** configs)} */
-    @NativeType("cl_int")
-    public static int clUpdateMutableCommandsKHR(@NativeType("cl_command_buffer_khr") long command_buffer, @NativeType("cl_command_buffer_update_type_khr const *") @Nullable IntBuffer config_types, @NativeType("void const **") @Nullable PointerBuffer configs) {
+    public static @NativeType("cl_int") int clUpdateMutableCommandsKHR(@NativeType("cl_command_buffer_khr") long command_buffer, @Nullable @NativeType("cl_command_buffer_update_type_khr const *") IntBuffer config_types, @Nullable @NativeType("void const **") PointerBuffer configs) {
         if (CHECKS) {
             checkSafe(configs, remainingSafe(config_types));
         }
@@ -89,17 +94,12 @@ public class KHRCommandBufferMutableDispatch {
 
     /** {@code cl_int clGetMutableCommandInfoKHR(cl_mutable_command_khr command, cl_mutable_command_info_khr param_name, size_t param_value_size, void * param_value, size_t * param_value_size_ret)} */
     public static int nclGetMutableCommandInfoKHR(long command, int param_name, long param_value_size, long param_value, long param_value_size_ret) {
-        long __functionAddress = CL.getICD().clGetMutableCommandInfoKHR;
-        if (CHECKS) {
-            check(__functionAddress);
-            check(command);
-        }
-        return callPPPPI(command, param_name, param_value_size, param_value, param_value_size_ret, __functionAddress);
+        var __functionAddress = CL.getICD().clGetMutableCommandInfoKHR;
+        return $.GetMutableCommandInfoKHR(__functionAddress, command, param_name, param_value_size, param_value, param_value_size_ret);
     }
 
     /** {@code cl_int clGetMutableCommandInfoKHR(cl_mutable_command_khr command, cl_mutable_command_info_khr param_name, size_t param_value_size, void * param_value, size_t * param_value_size_ret)} */
-    @NativeType("cl_int")
-    public static int clGetMutableCommandInfoKHR(@NativeType("cl_mutable_command_khr") long command, @NativeType("cl_mutable_command_info_khr") int param_name, @NativeType("void *") @Nullable ByteBuffer param_value, @NativeType("size_t *") @Nullable PointerBuffer param_value_size_ret) {
+    public static @NativeType("cl_int") int clGetMutableCommandInfoKHR(@NativeType("cl_mutable_command_khr") long command, @NativeType("cl_mutable_command_info_khr") int param_name, @Nullable @NativeType("void *") ByteBuffer param_value, @Nullable @NativeType("size_t *") PointerBuffer param_value_size_ret) {
         if (CHECKS) {
             checkSafe(param_value_size_ret, 1);
         }
@@ -107,8 +107,7 @@ public class KHRCommandBufferMutableDispatch {
     }
 
     /** {@code cl_int clGetMutableCommandInfoKHR(cl_mutable_command_khr command, cl_mutable_command_info_khr param_name, size_t param_value_size, void * param_value, size_t * param_value_size_ret)} */
-    @NativeType("cl_int")
-    public static int clGetMutableCommandInfoKHR(@NativeType("cl_mutable_command_khr") long command, @NativeType("cl_mutable_command_info_khr") int param_name, @NativeType("void *") @Nullable IntBuffer param_value, @NativeType("size_t *") @Nullable PointerBuffer param_value_size_ret) {
+    public static @NativeType("cl_int") int clGetMutableCommandInfoKHR(@NativeType("cl_mutable_command_khr") long command, @NativeType("cl_mutable_command_info_khr") int param_name, @Nullable @NativeType("void *") IntBuffer param_value, @Nullable @NativeType("size_t *") PointerBuffer param_value_size_ret) {
         if (CHECKS) {
             checkSafe(param_value_size_ret, 1);
         }
@@ -116,36 +115,11 @@ public class KHRCommandBufferMutableDispatch {
     }
 
     /** {@code cl_int clGetMutableCommandInfoKHR(cl_mutable_command_khr command, cl_mutable_command_info_khr param_name, size_t param_value_size, void * param_value, size_t * param_value_size_ret)} */
-    @NativeType("cl_int")
-    public static int clGetMutableCommandInfoKHR(@NativeType("cl_mutable_command_khr") long command, @NativeType("cl_mutable_command_info_khr") int param_name, @NativeType("void *") @Nullable PointerBuffer param_value, @NativeType("size_t *") @Nullable PointerBuffer param_value_size_ret) {
+    public static @NativeType("cl_int") int clGetMutableCommandInfoKHR(@NativeType("cl_mutable_command_khr") long command, @NativeType("cl_mutable_command_info_khr") int param_name, @Nullable @NativeType("void *") PointerBuffer param_value, @Nullable @NativeType("size_t *") PointerBuffer param_value_size_ret) {
         if (CHECKS) {
             checkSafe(param_value_size_ret, 1);
         }
         return nclGetMutableCommandInfoKHR(command, param_name, Integer.toUnsignedLong(remainingSafe(param_value)) << POINTER_SHIFT, memAddressSafe(param_value), memAddressSafe(param_value_size_ret));
-    }
-
-    /** {@code cl_int clUpdateMutableCommandsKHR(cl_command_buffer_khr command_buffer, cl_uint num_configs, cl_command_buffer_update_type_khr const * config_types, void const ** configs)} */
-    @NativeType("cl_int")
-    public static int clUpdateMutableCommandsKHR(@NativeType("cl_command_buffer_khr") long command_buffer, @NativeType("cl_command_buffer_update_type_khr const *") int @Nullable [] config_types, @NativeType("void const **") @Nullable PointerBuffer configs) {
-        long __functionAddress = CL.getICD().clUpdateMutableCommandsKHR;
-        if (CHECKS) {
-            check(__functionAddress);
-            check(command_buffer);
-            checkSafe(configs, lengthSafe(config_types));
-        }
-        return callPPPI(command_buffer, lengthSafe(config_types), config_types, memAddressSafe(configs), __functionAddress);
-    }
-
-    /** {@code cl_int clGetMutableCommandInfoKHR(cl_mutable_command_khr command, cl_mutable_command_info_khr param_name, size_t param_value_size, void * param_value, size_t * param_value_size_ret)} */
-    @NativeType("cl_int")
-    public static int clGetMutableCommandInfoKHR(@NativeType("cl_mutable_command_khr") long command, @NativeType("cl_mutable_command_info_khr") int param_name, @NativeType("void *") int @Nullable [] param_value, @NativeType("size_t *") @Nullable PointerBuffer param_value_size_ret) {
-        long __functionAddress = CL.getICD().clGetMutableCommandInfoKHR;
-        if (CHECKS) {
-            check(__functionAddress);
-            check(command);
-            checkSafe(param_value_size_ret, 1);
-        }
-        return callPPPPI(command, param_name, Integer.toUnsignedLong(lengthSafe(param_value)) << 2, param_value, memAddressSafe(param_value_size_ret), __functionAddress);
     }
 
 }

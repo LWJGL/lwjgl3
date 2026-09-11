@@ -13,7 +13,6 @@ import org.lwjgl.*;
 import org.lwjgl.system.*;
 
 import static org.lwjgl.system.MemoryUtil.*;
-import static org.lwjgl.system.MemoryStack.*;
 
 /**
  * <pre>{@code
@@ -42,7 +41,7 @@ public class VkExecutionGraphPipelineScratchSizeAMDX extends Struct<VkExecutionG
         SIZEGRANULARITY;
 
     static {
-        Layout layout = __struct(
+        var layout = __struct(
             __member(4),
             __member(POINTER_SIZE),
             __member(8),
@@ -76,27 +75,23 @@ public class VkExecutionGraphPipelineScratchSizeAMDX extends Struct<VkExecutionG
      * <p>The created instance holds a strong reference to the container object.</p>
      */
     public VkExecutionGraphPipelineScratchSizeAMDX(ByteBuffer container) {
-        super(memAddress(container), __checkContainer(container, SIZEOF));
+        __checkContainer(container, SIZEOF);
+        super(memAddress(container), container);
     }
 
     @Override
     public int sizeof() { return SIZEOF; }
 
     /** @return the value of the {@code sType} field. */
-    @NativeType("VkStructureType")
-    public int sType() { return nsType(address()); }
+    public @NativeType("VkStructureType") int sType() { return nsType(address()); }
     /** @return the value of the {@code pNext} field. */
-    @NativeType("void *")
-    public long pNext() { return npNext(address()); }
+    public @NativeType("void *") long pNext() { return npNext(address()); }
     /** @return the value of the {@code minSize} field. */
-    @NativeType("VkDeviceSize")
-    public long minSize() { return nminSize(address()); }
+    public @NativeType("VkDeviceSize") long minSize() { return nminSize(address()); }
     /** @return the value of the {@code maxSize} field. */
-    @NativeType("VkDeviceSize")
-    public long maxSize() { return nmaxSize(address()); }
+    public @NativeType("VkDeviceSize") long maxSize() { return nmaxSize(address()); }
     /** @return the value of the {@code sizeGranularity} field. */
-    @NativeType("VkDeviceSize")
-    public long sizeGranularity() { return nsizeGranularity(address()); }
+    public @NativeType("VkDeviceSize") long sizeGranularity() { return nsizeGranularity(address()); }
 
     /** Sets the specified value to the {@code sType} field. */
     public VkExecutionGraphPipelineScratchSizeAMDX sType(@NativeType("VkStructureType") int value) { nsType(address(), value); return this; }
@@ -124,7 +119,6 @@ public class VkExecutionGraphPipelineScratchSizeAMDX extends Struct<VkExecutionG
         minSize(minSize);
         maxSize(maxSize);
         sizeGranularity(sizeGranularity);
-
         return this;
     }
 
@@ -154,7 +148,7 @@ public class VkExecutionGraphPipelineScratchSizeAMDX extends Struct<VkExecutionG
 
     /** Returns a new {@code VkExecutionGraphPipelineScratchSizeAMDX} instance allocated with {@link BufferUtils}. */
     public static VkExecutionGraphPipelineScratchSizeAMDX create() {
-        ByteBuffer container = BufferUtils.createByteBuffer(SIZEOF);
+        var container = BufferUtils.createByteBuffer(SIZEOF);
         return new VkExecutionGraphPipelineScratchSizeAMDX(memAddress(container), container);
     }
 
@@ -192,7 +186,7 @@ public class VkExecutionGraphPipelineScratchSizeAMDX extends Struct<VkExecutionG
      * @param capacity the buffer capacity
      */
     public static VkExecutionGraphPipelineScratchSizeAMDX.Buffer create(int capacity) {
-        ByteBuffer container = __create(capacity, SIZEOF);
+        var container = __create(capacity, SIZEOF);
         return new Buffer(memAddress(container), container, -1, 0, capacity, capacity);
     }
 
@@ -251,15 +245,15 @@ public class VkExecutionGraphPipelineScratchSizeAMDX extends Struct<VkExecutionG
 
     // -----------------------------------
 
-    /** Unsafe version of {@link #sType}. */
+    /** Unsafe version of {@link #sType() sType}. */
     public static int nsType(long struct) { return memGetInt(struct + VkExecutionGraphPipelineScratchSizeAMDX.STYPE); }
-    /** Unsafe version of {@link #pNext}. */
+    /** Unsafe version of {@link #pNext() pNext}. */
     public static long npNext(long struct) { return memGetAddress(struct + VkExecutionGraphPipelineScratchSizeAMDX.PNEXT); }
-    /** Unsafe version of {@link #minSize}. */
+    /** Unsafe version of {@link #minSize() minSize}. */
     public static long nminSize(long struct) { return memGetLong(struct + VkExecutionGraphPipelineScratchSizeAMDX.MINSIZE); }
-    /** Unsafe version of {@link #maxSize}. */
+    /** Unsafe version of {@link #maxSize() maxSize}. */
     public static long nmaxSize(long struct) { return memGetLong(struct + VkExecutionGraphPipelineScratchSizeAMDX.MAXSIZE); }
-    /** Unsafe version of {@link #sizeGranularity}. */
+    /** Unsafe version of {@link #sizeGranularity() sizeGranularity}. */
     public static long nsizeGranularity(long struct) { return memGetLong(struct + VkExecutionGraphPipelineScratchSizeAMDX.SIZEGRANULARITY); }
 
     /** Unsafe version of {@link #sType(int) sType}. */
@@ -317,20 +311,15 @@ public class VkExecutionGraphPipelineScratchSizeAMDX extends Struct<VkExecutionG
         }
 
         /** @return the value of the {@code sType} field. */
-        @NativeType("VkStructureType")
-        public int sType() { return VkExecutionGraphPipelineScratchSizeAMDX.nsType(address()); }
+        public @NativeType("VkStructureType") int sType() { return VkExecutionGraphPipelineScratchSizeAMDX.nsType(address()); }
         /** @return the value of the {@code pNext} field. */
-        @NativeType("void *")
-        public long pNext() { return VkExecutionGraphPipelineScratchSizeAMDX.npNext(address()); }
+        public @NativeType("void *") long pNext() { return VkExecutionGraphPipelineScratchSizeAMDX.npNext(address()); }
         /** @return the value of the {@code minSize} field. */
-        @NativeType("VkDeviceSize")
-        public long minSize() { return VkExecutionGraphPipelineScratchSizeAMDX.nminSize(address()); }
+        public @NativeType("VkDeviceSize") long minSize() { return VkExecutionGraphPipelineScratchSizeAMDX.nminSize(address()); }
         /** @return the value of the {@code maxSize} field. */
-        @NativeType("VkDeviceSize")
-        public long maxSize() { return VkExecutionGraphPipelineScratchSizeAMDX.nmaxSize(address()); }
+        public @NativeType("VkDeviceSize") long maxSize() { return VkExecutionGraphPipelineScratchSizeAMDX.nmaxSize(address()); }
         /** @return the value of the {@code sizeGranularity} field. */
-        @NativeType("VkDeviceSize")
-        public long sizeGranularity() { return VkExecutionGraphPipelineScratchSizeAMDX.nsizeGranularity(address()); }
+        public @NativeType("VkDeviceSize") long sizeGranularity() { return VkExecutionGraphPipelineScratchSizeAMDX.nsizeGranularity(address()); }
 
         /** Sets the specified value to the {@code sType} field. */
         public VkExecutionGraphPipelineScratchSizeAMDX.Buffer sType(@NativeType("VkStructureType") int value) { VkExecutionGraphPipelineScratchSizeAMDX.nsType(address(), value); return this; }

@@ -14,7 +14,6 @@ import org.lwjgl.system.*;
 
 import static org.lwjgl.system.Checks.*;
 import static org.lwjgl.system.MemoryUtil.*;
-import static org.lwjgl.system.MemoryStack.*;
 
 /**
  * <pre><code>
@@ -43,7 +42,7 @@ public class XrTrackableMarkerConfigurationANDROID extends Struct<XrTrackableMar
         DATABASES;
 
     static {
-        Layout layout = __struct(
+        var layout = __struct(
             __member(4),
             __member(POINTER_SIZE),
             __member(4),
@@ -77,27 +76,23 @@ public class XrTrackableMarkerConfigurationANDROID extends Struct<XrTrackableMar
      * <p>The created instance holds a strong reference to the container object.</p>
      */
     public XrTrackableMarkerConfigurationANDROID(ByteBuffer container) {
-        super(memAddress(container), __checkContainer(container, SIZEOF));
+        __checkContainer(container, SIZEOF);
+        super(memAddress(container), container);
     }
 
     @Override
     public int sizeof() { return SIZEOF; }
 
     /** @return the value of the {@code type} field. */
-    @NativeType("XrStructureType")
-    public int type() { return ntype(address()); }
+    public @NativeType("XrStructureType") int type() { return ntype(address()); }
     /** @return the value of the {@code next} field. */
-    @NativeType("void *")
-    public long next() { return nnext(address()); }
+    public @NativeType("void *") long next() { return nnext(address()); }
     /** @return the value of the {@code trackingMode} field. */
-    @NativeType("XrTrackableMarkerTrackingModeANDROID")
-    public int trackingMode() { return ntrackingMode(address()); }
+    public @NativeType("XrTrackableMarkerTrackingModeANDROID") int trackingMode() { return ntrackingMode(address()); }
     /** @return the value of the {@code databaseCount} field. */
-    @NativeType("uint32_t")
-    public int databaseCount() { return ndatabaseCount(address()); }
+    public @NativeType("uint32_t") int databaseCount() { return ndatabaseCount(address()); }
     /** @return a {@link XrTrackableMarkerDatabaseANDROID.Buffer} view of the struct array pointed to by the {@code databases} field. */
-    @NativeType("XrTrackableMarkerDatabaseANDROID const *")
-    public XrTrackableMarkerDatabaseANDROID.Buffer databases() { return ndatabases(address()); }
+    public @NativeType("XrTrackableMarkerDatabaseANDROID const *") XrTrackableMarkerDatabaseANDROID.Buffer databases() { return ndatabases(address()); }
 
     /** Sets the specified value to the {@code type} field. */
     public XrTrackableMarkerConfigurationANDROID type(@NativeType("XrStructureType") int value) { ntype(address(), value); return this; }
@@ -121,7 +116,6 @@ public class XrTrackableMarkerConfigurationANDROID extends Struct<XrTrackableMar
         next(next);
         trackingMode(trackingMode);
         databases(databases);
-
         return this;
     }
 
@@ -151,7 +145,7 @@ public class XrTrackableMarkerConfigurationANDROID extends Struct<XrTrackableMar
 
     /** Returns a new {@code XrTrackableMarkerConfigurationANDROID} instance allocated with {@link BufferUtils}. */
     public static XrTrackableMarkerConfigurationANDROID create() {
-        ByteBuffer container = BufferUtils.createByteBuffer(SIZEOF);
+        var container = BufferUtils.createByteBuffer(SIZEOF);
         return new XrTrackableMarkerConfigurationANDROID(memAddress(container), container);
     }
 
@@ -189,7 +183,7 @@ public class XrTrackableMarkerConfigurationANDROID extends Struct<XrTrackableMar
      * @param capacity the buffer capacity
      */
     public static XrTrackableMarkerConfigurationANDROID.Buffer create(int capacity) {
-        ByteBuffer container = __create(capacity, SIZEOF);
+        var container = __create(capacity, SIZEOF);
         return new Buffer(memAddress(container), container, -1, 0, capacity, capacity);
     }
 
@@ -248,15 +242,15 @@ public class XrTrackableMarkerConfigurationANDROID extends Struct<XrTrackableMar
 
     // -----------------------------------
 
-    /** Unsafe version of {@link #type}. */
+    /** Unsafe version of {@link #type() type}. */
     public static int ntype(long struct) { return memGetInt(struct + XrTrackableMarkerConfigurationANDROID.TYPE); }
-    /** Unsafe version of {@link #next}. */
+    /** Unsafe version of {@link #next() next}. */
     public static long nnext(long struct) { return memGetAddress(struct + XrTrackableMarkerConfigurationANDROID.NEXT); }
-    /** Unsafe version of {@link #trackingMode}. */
+    /** Unsafe version of {@link #trackingMode() trackingMode}. */
     public static int ntrackingMode(long struct) { return memGetInt(struct + XrTrackableMarkerConfigurationANDROID.TRACKINGMODE); }
-    /** Unsafe version of {@link #databaseCount}. */
+    /** Unsafe version of {@link #databaseCount() databaseCount}. */
     public static int ndatabaseCount(long struct) { return memGetInt(struct + XrTrackableMarkerConfigurationANDROID.DATABASECOUNT); }
-    /** Unsafe version of {@link #databases}. */
+    /** Unsafe version of {@link #databases() databases}. */
     public static XrTrackableMarkerDatabaseANDROID.Buffer ndatabases(long struct) { return XrTrackableMarkerDatabaseANDROID.create(memGetAddress(struct + XrTrackableMarkerConfigurationANDROID.DATABASES), ndatabaseCount(struct)); }
 
     /** Unsafe version of {@link #type(int) type}. */
@@ -268,7 +262,10 @@ public class XrTrackableMarkerConfigurationANDROID extends Struct<XrTrackableMar
     /** Sets the specified value to the {@code databaseCount} field of the specified {@code struct}. */
     public static void ndatabaseCount(long struct, int value) { memPutInt(struct + XrTrackableMarkerConfigurationANDROID.DATABASECOUNT, value); }
     /** Unsafe version of {@link #databases(XrTrackableMarkerDatabaseANDROID.Buffer) databases}. */
-    public static void ndatabases(long struct, XrTrackableMarkerDatabaseANDROID.Buffer value) { memPutAddress(struct + XrTrackableMarkerConfigurationANDROID.DATABASES, value.address()); ndatabaseCount(struct, value.remaining()); }
+    public static void ndatabases(long struct, XrTrackableMarkerDatabaseANDROID.Buffer value) {
+        memPutAddress(struct + XrTrackableMarkerConfigurationANDROID.DATABASES, value.address());
+        ndatabaseCount(struct, value.remaining());
+    }
 
     /**
      * Validates pointer members that should not be {@code NULL}.
@@ -277,7 +274,7 @@ public class XrTrackableMarkerConfigurationANDROID extends Struct<XrTrackableMar
      */
     public static void validate(long struct) {
         int databaseCount = ndatabaseCount(struct);
-        long databases = memGetAddress(struct + XrTrackableMarkerConfigurationANDROID.DATABASES);
+        var databases = memGetAddress(struct + XrTrackableMarkerConfigurationANDROID.DATABASES);
         check(databases);
         validate(databases, databaseCount, XrTrackableMarkerDatabaseANDROID.SIZEOF, XrTrackableMarkerDatabaseANDROID::validate);
     }
@@ -326,20 +323,15 @@ public class XrTrackableMarkerConfigurationANDROID extends Struct<XrTrackableMar
         }
 
         /** @return the value of the {@code type} field. */
-        @NativeType("XrStructureType")
-        public int type() { return XrTrackableMarkerConfigurationANDROID.ntype(address()); }
+        public @NativeType("XrStructureType") int type() { return XrTrackableMarkerConfigurationANDROID.ntype(address()); }
         /** @return the value of the {@code next} field. */
-        @NativeType("void *")
-        public long next() { return XrTrackableMarkerConfigurationANDROID.nnext(address()); }
+        public @NativeType("void *") long next() { return XrTrackableMarkerConfigurationANDROID.nnext(address()); }
         /** @return the value of the {@code trackingMode} field. */
-        @NativeType("XrTrackableMarkerTrackingModeANDROID")
-        public int trackingMode() { return XrTrackableMarkerConfigurationANDROID.ntrackingMode(address()); }
+        public @NativeType("XrTrackableMarkerTrackingModeANDROID") int trackingMode() { return XrTrackableMarkerConfigurationANDROID.ntrackingMode(address()); }
         /** @return the value of the {@code databaseCount} field. */
-        @NativeType("uint32_t")
-        public int databaseCount() { return XrTrackableMarkerConfigurationANDROID.ndatabaseCount(address()); }
+        public @NativeType("uint32_t") int databaseCount() { return XrTrackableMarkerConfigurationANDROID.ndatabaseCount(address()); }
         /** @return a {@link XrTrackableMarkerDatabaseANDROID.Buffer} view of the struct array pointed to by the {@code databases} field. */
-        @NativeType("XrTrackableMarkerDatabaseANDROID const *")
-        public XrTrackableMarkerDatabaseANDROID.Buffer databases() { return XrTrackableMarkerConfigurationANDROID.ndatabases(address()); }
+        public @NativeType("XrTrackableMarkerDatabaseANDROID const *") XrTrackableMarkerDatabaseANDROID.Buffer databases() { return XrTrackableMarkerConfigurationANDROID.ndatabases(address()); }
 
         /** Sets the specified value to the {@code type} field. */
         public XrTrackableMarkerConfigurationANDROID.Buffer type(@NativeType("XrStructureType") int value) { XrTrackableMarkerConfigurationANDROID.ntype(address(), value); return this; }

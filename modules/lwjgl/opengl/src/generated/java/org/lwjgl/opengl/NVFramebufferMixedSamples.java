@@ -9,8 +9,6 @@ import java.nio.*;
 
 import org.lwjgl.system.*;
 
-import static org.lwjgl.system.Checks.*;
-import static org.lwjgl.system.JNI.*;
 import static org.lwjgl.system.MemoryUtil.*;
 
 public class NVFramebufferMixedSamples {
@@ -70,23 +68,5 @@ public class NVFramebufferMixedSamples {
 
     /** {@code void glCoverageModulationNV(GLenum components)} */
     public static native void glCoverageModulationNV(@NativeType("GLenum") int components);
-
-    /** {@code void glCoverageModulationTableNV(GLsizei n, GLfloat const * v)} */
-    public static void glCoverageModulationTableNV(@NativeType("GLfloat const *") float[] v) {
-        long __functionAddress = GL.getICD().glCoverageModulationTableNV;
-        if (CHECKS) {
-            check(__functionAddress);
-        }
-        callPV(v.length, v, __functionAddress);
-    }
-
-    /** {@code void glGetCoverageModulationTableNV(GLsizei bufsize, GLfloat * v)} */
-    public static void glGetCoverageModulationTableNV(@NativeType("GLfloat *") float[] v) {
-        long __functionAddress = GL.getICD().glGetCoverageModulationTableNV;
-        if (CHECKS) {
-            check(__functionAddress);
-        }
-        callPV(v.length, v, __functionAddress);
-    }
 
 }

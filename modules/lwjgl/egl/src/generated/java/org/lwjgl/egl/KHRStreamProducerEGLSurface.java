@@ -7,15 +7,25 @@ package org.lwjgl.egl;
 
 import org.jspecify.annotations.*;
 
+import java.lang.foreign.*;
 import java.nio.*;
 
 import org.lwjgl.system.*;
+import org.lwjgl.system.ffm.*;
 
 import static org.lwjgl.system.Checks.*;
-import static org.lwjgl.system.JNI.*;
 import static org.lwjgl.system.MemoryUtil.*;
+import static org.lwjgl.system.ffm.FFM.*;
 
 public class KHRStreamProducerEGLSurface {
+
+    public static final Binding $ = ffmGenerate(Binding.class, EGL.LIBRARY_CONFIG);
+
+    @FFMFunctionAddress
+    @FFMPrefix("egl")
+    public interface Binding {
+        @FFMPointer long CreateStreamProducerSurfaceKHR(MemorySegment __functionAddress, @FFMPointer long dpy, @FFMPointer long config, @FFMPointer long stream, @FFMNullable @FFMPointer long attrib_list);
+    }
 
     public static final int EGL_STREAM_BIT_KHR = 0x800;
 
@@ -27,37 +37,16 @@ public class KHRStreamProducerEGLSurface {
 
     /** {@code EGLSurface eglCreateStreamProducerSurfaceKHR(EGLDisplay dpy, EGLConfig config, EGLStreamKHR stream, EGLint const * attrib_list)} */
     public static long neglCreateStreamProducerSurfaceKHR(long dpy, long config, long stream, long attrib_list) {
-        long __functionAddress = EGL.getCapabilities().eglCreateStreamProducerSurfaceKHR;
-        if (CHECKS) {
-            check(__functionAddress);
-            check(dpy);
-            check(config);
-            check(stream);
-        }
-        return callPPPPP(dpy, config, stream, attrib_list, __functionAddress);
+        var __functionAddress = EGL.getCapabilities().eglCreateStreamProducerSurfaceKHR;
+        return $.CreateStreamProducerSurfaceKHR(__functionAddress, dpy, config, stream, attrib_list);
     }
 
     /** {@code EGLSurface eglCreateStreamProducerSurfaceKHR(EGLDisplay dpy, EGLConfig config, EGLStreamKHR stream, EGLint const * attrib_list)} */
-    @NativeType("EGLSurface")
-    public static long eglCreateStreamProducerSurfaceKHR(@NativeType("EGLDisplay") long dpy, @NativeType("EGLConfig") long config, @NativeType("EGLStreamKHR") long stream, @NativeType("EGLint const *") @Nullable IntBuffer attrib_list) {
+    public static @NativeType("EGLSurface") long eglCreateStreamProducerSurfaceKHR(@NativeType("EGLDisplay") long dpy, @NativeType("EGLConfig") long config, @NativeType("EGLStreamKHR") long stream, @Nullable @NativeType("EGLint const *") IntBuffer attrib_list) {
         if (CHECKS) {
             checkNTSafe(attrib_list, EGL10.EGL_NONE);
         }
         return neglCreateStreamProducerSurfaceKHR(dpy, config, stream, memAddressSafe(attrib_list));
-    }
-
-    /** {@code EGLSurface eglCreateStreamProducerSurfaceKHR(EGLDisplay dpy, EGLConfig config, EGLStreamKHR stream, EGLint const * attrib_list)} */
-    @NativeType("EGLSurface")
-    public static long eglCreateStreamProducerSurfaceKHR(@NativeType("EGLDisplay") long dpy, @NativeType("EGLConfig") long config, @NativeType("EGLStreamKHR") long stream, @NativeType("EGLint const *") int @Nullable [] attrib_list) {
-        long __functionAddress = EGL.getCapabilities().eglCreateStreamProducerSurfaceKHR;
-        if (CHECKS) {
-            check(__functionAddress);
-            check(dpy);
-            check(config);
-            check(stream);
-            checkNTSafe(attrib_list, EGL10.EGL_NONE);
-        }
-        return callPPPPP(dpy, config, stream, attrib_list, __functionAddress);
     }
 
 }

@@ -13,7 +13,6 @@ import org.lwjgl.*;
 import org.lwjgl.system.*;
 
 import static org.lwjgl.system.MemoryUtil.*;
-import static org.lwjgl.system.MemoryStack.*;
 
 /**
  * <pre>{@code
@@ -42,7 +41,7 @@ public class VkBindImageMemoryInfo extends Struct<VkBindImageMemoryInfo> impleme
         MEMORYOFFSET;
 
     static {
-        Layout layout = __struct(
+        var layout = __struct(
             __member(4),
             __member(POINTER_SIZE),
             __member(8),
@@ -76,27 +75,23 @@ public class VkBindImageMemoryInfo extends Struct<VkBindImageMemoryInfo> impleme
      * <p>The created instance holds a strong reference to the container object.</p>
      */
     public VkBindImageMemoryInfo(ByteBuffer container) {
-        super(memAddress(container), __checkContainer(container, SIZEOF));
+        __checkContainer(container, SIZEOF);
+        super(memAddress(container), container);
     }
 
     @Override
     public int sizeof() { return SIZEOF; }
 
     /** @return the value of the {@code sType} field. */
-    @NativeType("VkStructureType")
-    public int sType() { return nsType(address()); }
+    public @NativeType("VkStructureType") int sType() { return nsType(address()); }
     /** @return the value of the {@code pNext} field. */
-    @NativeType("void const *")
-    public long pNext() { return npNext(address()); }
+    public @NativeType("void const *") long pNext() { return npNext(address()); }
     /** @return the value of the {@code image} field. */
-    @NativeType("VkImage")
-    public long image() { return nimage(address()); }
+    public @NativeType("VkImage") long image() { return nimage(address()); }
     /** @return the value of the {@code memory} field. */
-    @NativeType("VkDeviceMemory")
-    public long memory() { return nmemory(address()); }
+    public @NativeType("VkDeviceMemory") long memory() { return nmemory(address()); }
     /** @return the value of the {@code memoryOffset} field. */
-    @NativeType("VkDeviceSize")
-    public long memoryOffset() { return nmemoryOffset(address()); }
+    public @NativeType("VkDeviceSize") long memoryOffset() { return nmemoryOffset(address()); }
 
     /** Sets the specified value to the {@code sType} field. */
     public VkBindImageMemoryInfo sType(@NativeType("VkStructureType") int value) { nsType(address(), value); return this; }
@@ -138,7 +133,6 @@ public class VkBindImageMemoryInfo extends Struct<VkBindImageMemoryInfo> impleme
         image(image);
         memory(memory);
         memoryOffset(memoryOffset);
-
         return this;
     }
 
@@ -168,7 +162,7 @@ public class VkBindImageMemoryInfo extends Struct<VkBindImageMemoryInfo> impleme
 
     /** Returns a new {@code VkBindImageMemoryInfo} instance allocated with {@link BufferUtils}. */
     public static VkBindImageMemoryInfo create() {
-        ByteBuffer container = BufferUtils.createByteBuffer(SIZEOF);
+        var container = BufferUtils.createByteBuffer(SIZEOF);
         return new VkBindImageMemoryInfo(memAddress(container), container);
     }
 
@@ -206,7 +200,7 @@ public class VkBindImageMemoryInfo extends Struct<VkBindImageMemoryInfo> impleme
      * @param capacity the buffer capacity
      */
     public static VkBindImageMemoryInfo.Buffer create(int capacity) {
-        ByteBuffer container = __create(capacity, SIZEOF);
+        var container = __create(capacity, SIZEOF);
         return new Buffer(memAddress(container), container, -1, 0, capacity, capacity);
     }
 
@@ -265,15 +259,15 @@ public class VkBindImageMemoryInfo extends Struct<VkBindImageMemoryInfo> impleme
 
     // -----------------------------------
 
-    /** Unsafe version of {@link #sType}. */
+    /** Unsafe version of {@link #sType() sType}. */
     public static int nsType(long struct) { return memGetInt(struct + VkBindImageMemoryInfo.STYPE); }
-    /** Unsafe version of {@link #pNext}. */
+    /** Unsafe version of {@link #pNext() pNext}. */
     public static long npNext(long struct) { return memGetAddress(struct + VkBindImageMemoryInfo.PNEXT); }
-    /** Unsafe version of {@link #image}. */
+    /** Unsafe version of {@link #image() image}. */
     public static long nimage(long struct) { return memGetLong(struct + VkBindImageMemoryInfo.IMAGE); }
-    /** Unsafe version of {@link #memory}. */
+    /** Unsafe version of {@link #memory() memory}. */
     public static long nmemory(long struct) { return memGetLong(struct + VkBindImageMemoryInfo.MEMORY); }
-    /** Unsafe version of {@link #memoryOffset}. */
+    /** Unsafe version of {@link #memoryOffset() memoryOffset}. */
     public static long nmemoryOffset(long struct) { return memGetLong(struct + VkBindImageMemoryInfo.MEMORYOFFSET); }
 
     /** Unsafe version of {@link #sType(int) sType}. */
@@ -331,20 +325,15 @@ public class VkBindImageMemoryInfo extends Struct<VkBindImageMemoryInfo> impleme
         }
 
         /** @return the value of the {@code sType} field. */
-        @NativeType("VkStructureType")
-        public int sType() { return VkBindImageMemoryInfo.nsType(address()); }
+        public @NativeType("VkStructureType") int sType() { return VkBindImageMemoryInfo.nsType(address()); }
         /** @return the value of the {@code pNext} field. */
-        @NativeType("void const *")
-        public long pNext() { return VkBindImageMemoryInfo.npNext(address()); }
+        public @NativeType("void const *") long pNext() { return VkBindImageMemoryInfo.npNext(address()); }
         /** @return the value of the {@code image} field. */
-        @NativeType("VkImage")
-        public long image() { return VkBindImageMemoryInfo.nimage(address()); }
+        public @NativeType("VkImage") long image() { return VkBindImageMemoryInfo.nimage(address()); }
         /** @return the value of the {@code memory} field. */
-        @NativeType("VkDeviceMemory")
-        public long memory() { return VkBindImageMemoryInfo.nmemory(address()); }
+        public @NativeType("VkDeviceMemory") long memory() { return VkBindImageMemoryInfo.nmemory(address()); }
         /** @return the value of the {@code memoryOffset} field. */
-        @NativeType("VkDeviceSize")
-        public long memoryOffset() { return VkBindImageMemoryInfo.nmemoryOffset(address()); }
+        public @NativeType("VkDeviceSize") long memoryOffset() { return VkBindImageMemoryInfo.nmemoryOffset(address()); }
 
         /** Sets the specified value to the {@code sType} field. */
         public VkBindImageMemoryInfo.Buffer sType(@NativeType("VkStructureType") int value) { VkBindImageMemoryInfo.nsType(address(), value); return this; }

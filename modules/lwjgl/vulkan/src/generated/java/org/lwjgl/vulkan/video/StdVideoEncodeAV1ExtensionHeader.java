@@ -13,7 +13,6 @@ import org.lwjgl.*;
 import org.lwjgl.system.*;
 
 import static org.lwjgl.system.MemoryUtil.*;
-import static org.lwjgl.system.MemoryStack.*;
 
 /**
  * <pre>{@code
@@ -36,7 +35,7 @@ public class StdVideoEncodeAV1ExtensionHeader extends Struct<StdVideoEncodeAV1Ex
         SPATIAL_ID;
 
     static {
-        Layout layout = __struct(
+        var layout = __struct(
             __member(1),
             __member(1)
         );
@@ -64,18 +63,17 @@ public class StdVideoEncodeAV1ExtensionHeader extends Struct<StdVideoEncodeAV1Ex
      * <p>The created instance holds a strong reference to the container object.</p>
      */
     public StdVideoEncodeAV1ExtensionHeader(ByteBuffer container) {
-        super(memAddress(container), __checkContainer(container, SIZEOF));
+        __checkContainer(container, SIZEOF);
+        super(memAddress(container), container);
     }
 
     @Override
     public int sizeof() { return SIZEOF; }
 
     /** @return the value of the {@code temporal_id} field. */
-    @NativeType("uint8_t")
-    public byte temporal_id() { return ntemporal_id(address()); }
+    public @NativeType("uint8_t") byte temporal_id() { return ntemporal_id(address()); }
     /** @return the value of the {@code spatial_id} field. */
-    @NativeType("uint8_t")
-    public byte spatial_id() { return nspatial_id(address()); }
+    public @NativeType("uint8_t") byte spatial_id() { return nspatial_id(address()); }
 
     /** Sets the specified value to the {@code temporal_id} field. */
     public StdVideoEncodeAV1ExtensionHeader temporal_id(@NativeType("uint8_t") byte value) { ntemporal_id(address(), value); return this; }
@@ -89,7 +87,6 @@ public class StdVideoEncodeAV1ExtensionHeader extends Struct<StdVideoEncodeAV1Ex
     ) {
         temporal_id(temporal_id);
         spatial_id(spatial_id);
-
         return this;
     }
 
@@ -119,7 +116,7 @@ public class StdVideoEncodeAV1ExtensionHeader extends Struct<StdVideoEncodeAV1Ex
 
     /** Returns a new {@code StdVideoEncodeAV1ExtensionHeader} instance allocated with {@link BufferUtils}. */
     public static StdVideoEncodeAV1ExtensionHeader create() {
-        ByteBuffer container = BufferUtils.createByteBuffer(SIZEOF);
+        var container = BufferUtils.createByteBuffer(SIZEOF);
         return new StdVideoEncodeAV1ExtensionHeader(memAddress(container), container);
     }
 
@@ -157,7 +154,7 @@ public class StdVideoEncodeAV1ExtensionHeader extends Struct<StdVideoEncodeAV1Ex
      * @param capacity the buffer capacity
      */
     public static StdVideoEncodeAV1ExtensionHeader.Buffer create(int capacity) {
-        ByteBuffer container = __create(capacity, SIZEOF);
+        var container = __create(capacity, SIZEOF);
         return new Buffer(memAddress(container), container, -1, 0, capacity, capacity);
     }
 
@@ -216,9 +213,9 @@ public class StdVideoEncodeAV1ExtensionHeader extends Struct<StdVideoEncodeAV1Ex
 
     // -----------------------------------
 
-    /** Unsafe version of {@link #temporal_id}. */
+    /** Unsafe version of {@link #temporal_id() temporal_id}. */
     public static byte ntemporal_id(long struct) { return memGetByte(struct + StdVideoEncodeAV1ExtensionHeader.TEMPORAL_ID); }
-    /** Unsafe version of {@link #spatial_id}. */
+    /** Unsafe version of {@link #spatial_id() spatial_id}. */
     public static byte nspatial_id(long struct) { return memGetByte(struct + StdVideoEncodeAV1ExtensionHeader.SPATIAL_ID); }
 
     /** Unsafe version of {@link #temporal_id(byte) temporal_id}. */
@@ -270,11 +267,9 @@ public class StdVideoEncodeAV1ExtensionHeader extends Struct<StdVideoEncodeAV1Ex
         }
 
         /** @return the value of the {@code temporal_id} field. */
-        @NativeType("uint8_t")
-        public byte temporal_id() { return StdVideoEncodeAV1ExtensionHeader.ntemporal_id(address()); }
+        public @NativeType("uint8_t") byte temporal_id() { return StdVideoEncodeAV1ExtensionHeader.ntemporal_id(address()); }
         /** @return the value of the {@code spatial_id} field. */
-        @NativeType("uint8_t")
-        public byte spatial_id() { return StdVideoEncodeAV1ExtensionHeader.nspatial_id(address()); }
+        public @NativeType("uint8_t") byte spatial_id() { return StdVideoEncodeAV1ExtensionHeader.nspatial_id(address()); }
 
         /** Sets the specified value to the {@code temporal_id} field. */
         public StdVideoEncodeAV1ExtensionHeader.Buffer temporal_id(@NativeType("uint8_t") byte value) { StdVideoEncodeAV1ExtensionHeader.ntemporal_id(address(), value); return this; }

@@ -13,7 +13,6 @@ import org.lwjgl.*;
 import org.lwjgl.system.*;
 
 import static org.lwjgl.system.MemoryUtil.*;
-import static org.lwjgl.system.MemoryStack.*;
 
 /**
  * <pre>{@code
@@ -36,7 +35,7 @@ public class XrSceneMeshMSFT extends Struct<XrSceneMeshMSFT> implements NativeRe
         SUPPORTSINDICESUINT16;
 
     static {
-        Layout layout = __struct(
+        var layout = __struct(
             __member(8),
             __member(4)
         );
@@ -64,18 +63,17 @@ public class XrSceneMeshMSFT extends Struct<XrSceneMeshMSFT> implements NativeRe
      * <p>The created instance holds a strong reference to the container object.</p>
      */
     public XrSceneMeshMSFT(ByteBuffer container) {
-        super(memAddress(container), __checkContainer(container, SIZEOF));
+        __checkContainer(container, SIZEOF);
+        super(memAddress(container), container);
     }
 
     @Override
     public int sizeof() { return SIZEOF; }
 
     /** @return the value of the {@code meshBufferId} field. */
-    @NativeType("uint64_t")
-    public long meshBufferId() { return nmeshBufferId(address()); }
+    public @NativeType("uint64_t") long meshBufferId() { return nmeshBufferId(address()); }
     /** @return the value of the {@code supportsIndicesUint16} field. */
-    @NativeType("XrBool32")
-    public boolean supportsIndicesUint16() { return nsupportsIndicesUint16(address()) != 0; }
+    public @NativeType("XrBool32") boolean supportsIndicesUint16() { return nsupportsIndicesUint16(address()) != 0; }
 
     /** Sets the specified value to the {@code meshBufferId} field. */
     public XrSceneMeshMSFT meshBufferId(@NativeType("uint64_t") long value) { nmeshBufferId(address(), value); return this; }
@@ -89,7 +87,6 @@ public class XrSceneMeshMSFT extends Struct<XrSceneMeshMSFT> implements NativeRe
     ) {
         meshBufferId(meshBufferId);
         supportsIndicesUint16(supportsIndicesUint16);
-
         return this;
     }
 
@@ -119,7 +116,7 @@ public class XrSceneMeshMSFT extends Struct<XrSceneMeshMSFT> implements NativeRe
 
     /** Returns a new {@code XrSceneMeshMSFT} instance allocated with {@link BufferUtils}. */
     public static XrSceneMeshMSFT create() {
-        ByteBuffer container = BufferUtils.createByteBuffer(SIZEOF);
+        var container = BufferUtils.createByteBuffer(SIZEOF);
         return new XrSceneMeshMSFT(memAddress(container), container);
     }
 
@@ -157,7 +154,7 @@ public class XrSceneMeshMSFT extends Struct<XrSceneMeshMSFT> implements NativeRe
      * @param capacity the buffer capacity
      */
     public static XrSceneMeshMSFT.Buffer create(int capacity) {
-        ByteBuffer container = __create(capacity, SIZEOF);
+        var container = __create(capacity, SIZEOF);
         return new Buffer(memAddress(container), container, -1, 0, capacity, capacity);
     }
 
@@ -216,9 +213,9 @@ public class XrSceneMeshMSFT extends Struct<XrSceneMeshMSFT> implements NativeRe
 
     // -----------------------------------
 
-    /** Unsafe version of {@link #meshBufferId}. */
+    /** Unsafe version of {@link #meshBufferId() meshBufferId}. */
     public static long nmeshBufferId(long struct) { return memGetLong(struct + XrSceneMeshMSFT.MESHBUFFERID); }
-    /** Unsafe version of {@link #supportsIndicesUint16}. */
+    /** Unsafe version of {@link #supportsIndicesUint16() supportsIndicesUint16}. */
     public static int nsupportsIndicesUint16(long struct) { return memGetInt(struct + XrSceneMeshMSFT.SUPPORTSINDICESUINT16); }
 
     /** Unsafe version of {@link #meshBufferId(long) meshBufferId}. */
@@ -270,11 +267,9 @@ public class XrSceneMeshMSFT extends Struct<XrSceneMeshMSFT> implements NativeRe
         }
 
         /** @return the value of the {@code meshBufferId} field. */
-        @NativeType("uint64_t")
-        public long meshBufferId() { return XrSceneMeshMSFT.nmeshBufferId(address()); }
+        public @NativeType("uint64_t") long meshBufferId() { return XrSceneMeshMSFT.nmeshBufferId(address()); }
         /** @return the value of the {@code supportsIndicesUint16} field. */
-        @NativeType("XrBool32")
-        public boolean supportsIndicesUint16() { return XrSceneMeshMSFT.nsupportsIndicesUint16(address()) != 0; }
+        public @NativeType("XrBool32") boolean supportsIndicesUint16() { return XrSceneMeshMSFT.nsupportsIndicesUint16(address()) != 0; }
 
         /** Sets the specified value to the {@code meshBufferId} field. */
         public XrSceneMeshMSFT.Buffer meshBufferId(@NativeType("uint64_t") long value) { XrSceneMeshMSFT.nmeshBufferId(address(), value); return this; }

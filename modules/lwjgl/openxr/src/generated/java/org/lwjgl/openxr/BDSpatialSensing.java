@@ -7,17 +7,42 @@ package org.lwjgl.openxr;
 
 import org.jspecify.annotations.*;
 
+import java.lang.foreign.*;
 import java.nio.*;
 
 import org.lwjgl.*;
-
 import org.lwjgl.system.*;
+import org.lwjgl.system.ffm.*;
 
 import static org.lwjgl.system.Checks.*;
-import static org.lwjgl.system.JNI.*;
 import static org.lwjgl.system.MemoryUtil.*;
+import static org.lwjgl.system.ffm.FFM.*;
 
 public class BDSpatialSensing {
+
+    public static final Binding $ = ffmGenerate(Binding.class, XR.LIBRARY_CONFIG);
+
+    @FFMFunctionAddress
+    @FFMPrefix("xr")
+    public interface Binding {
+        int EnumerateSpatialEntityComponentTypesBD(MemorySegment __functionAddress, @FFMPointer long snapshot, long entityId, @FFMUnsigned int componentTypeCapacityInput, @FFMPointer long componentTypeCountOutput, @FFMNullable @FFMPointer long componentTypes);
+        int GetSpatialEntityUuidBD(MemorySegment __functionAddress, @FFMPointer long snapshot, long entityId, @FFMPointer long uuid);
+        int GetSpatialEntityComponentDataBD(MemorySegment __functionAddress, @FFMPointer long snapshot, @FFMPointer long getInfo, @FFMPointer long componentData);
+        int CreateSenseDataProviderBD(MemorySegment __functionAddress, @FFMPointer long session, @FFMPointer long createInfo, @FFMPointer long provider);
+        int StartSenseDataProviderAsyncBD(MemorySegment __functionAddress, @FFMPointer long provider, @FFMPointer long startInfo, @FFMPointer long future);
+        int StartSenseDataProviderCompleteBD(MemorySegment __functionAddress, @FFMPointer long session, long future, @FFMPointer long completion);
+        int GetSenseDataProviderStateBD(MemorySegment __functionAddress, @FFMPointer long provider, @FFMPointer long state);
+        int QuerySenseDataAsyncBD(MemorySegment __functionAddress, @FFMPointer long provider, @FFMPointer long queryInfo, @FFMPointer long future);
+        int QuerySenseDataCompleteBD(MemorySegment __functionAddress, @FFMPointer long provider, long future, @FFMPointer long completion);
+        int DestroySenseDataSnapshotBD(MemorySegment __functionAddress, @FFMPointer long snapshot);
+        int GetQueriedSenseDataBD(MemorySegment __functionAddress, @FFMPointer long snapshot, @FFMPointer long getInfo, @FFMPointer long queriedSenseData);
+        int StopSenseDataProviderBD(MemorySegment __functionAddress, @FFMPointer long provider);
+        int DestroySenseDataProviderBD(MemorySegment __functionAddress, @FFMPointer long provider);
+        int CreateSpatialEntityAnchorBD(MemorySegment __functionAddress, @FFMPointer long provider, @FFMPointer long createInfo, @FFMPointer long anchor);
+        int DestroyAnchorBD(MemorySegment __functionAddress, @FFMPointer long anchor);
+        int GetAnchorUuidBD(MemorySegment __functionAddress, @FFMPointer long anchor, @FFMPointer long uuid);
+        int CreateAnchorSpaceBD(MemorySegment __functionAddress, @FFMPointer long session, @FFMPointer long createInfo, @FFMPointer long space);
+    }
 
     public static final int XR_BD_spatial_sensing_SPEC_VERSION = 3;
 
@@ -110,16 +135,12 @@ public class BDSpatialSensing {
 
     /** {@code XrResult xrEnumerateSpatialEntityComponentTypesBD(XrSenseDataSnapshotBD snapshot, XrSpatialEntityIdBD entityId, uint32_t componentTypeCapacityInput, uint32_t * componentTypeCountOutput, XrSpatialEntityComponentTypeBD * componentTypes)} */
     public static int nxrEnumerateSpatialEntityComponentTypesBD(XrSenseDataSnapshotBD snapshot, long entityId, int componentTypeCapacityInput, long componentTypeCountOutput, long componentTypes) {
-        long __functionAddress = snapshot.getCapabilities().xrEnumerateSpatialEntityComponentTypesBD;
-        if (CHECKS) {
-            check(__functionAddress);
-        }
-        return callPJPPI(snapshot.address(), entityId, componentTypeCapacityInput, componentTypeCountOutput, componentTypes, __functionAddress);
+        var __functionAddress = snapshot.capabilities().xrEnumerateSpatialEntityComponentTypesBD;
+        return $.EnumerateSpatialEntityComponentTypesBD(__functionAddress, snapshot.address(), entityId, componentTypeCapacityInput, componentTypeCountOutput, componentTypes);
     }
 
     /** {@code XrResult xrEnumerateSpatialEntityComponentTypesBD(XrSenseDataSnapshotBD snapshot, XrSpatialEntityIdBD entityId, uint32_t componentTypeCapacityInput, uint32_t * componentTypeCountOutput, XrSpatialEntityComponentTypeBD * componentTypes)} */
-    @NativeType("XrResult")
-    public static int xrEnumerateSpatialEntityComponentTypesBD(XrSenseDataSnapshotBD snapshot, @NativeType("XrSpatialEntityIdBD") long entityId, @NativeType("uint32_t *") IntBuffer componentTypeCountOutput, @NativeType("XrSpatialEntityComponentTypeBD *") @Nullable IntBuffer componentTypes) {
+    public static @NativeType("XrResult") int xrEnumerateSpatialEntityComponentTypesBD(XrSenseDataSnapshotBD snapshot, @NativeType("XrSpatialEntityIdBD") long entityId, @NativeType("uint32_t *") IntBuffer componentTypeCountOutput, @Nullable @NativeType("XrSpatialEntityComponentTypeBD *") IntBuffer componentTypes) {
         if (CHECKS) {
             check(componentTypeCountOutput, 1);
         }
@@ -130,16 +151,12 @@ public class BDSpatialSensing {
 
     /** {@code XrResult xrGetSpatialEntityUuidBD(XrSenseDataSnapshotBD snapshot, XrSpatialEntityIdBD entityId, XrUuidEXT * uuid)} */
     public static int nxrGetSpatialEntityUuidBD(XrSenseDataSnapshotBD snapshot, long entityId, long uuid) {
-        long __functionAddress = snapshot.getCapabilities().xrGetSpatialEntityUuidBD;
-        if (CHECKS) {
-            check(__functionAddress);
-        }
-        return callPJPI(snapshot.address(), entityId, uuid, __functionAddress);
+        var __functionAddress = snapshot.capabilities().xrGetSpatialEntityUuidBD;
+        return $.GetSpatialEntityUuidBD(__functionAddress, snapshot.address(), entityId, uuid);
     }
 
     /** {@code XrResult xrGetSpatialEntityUuidBD(XrSenseDataSnapshotBD snapshot, XrSpatialEntityIdBD entityId, XrUuidEXT * uuid)} */
-    @NativeType("XrResult")
-    public static int xrGetSpatialEntityUuidBD(XrSenseDataSnapshotBD snapshot, @NativeType("XrSpatialEntityIdBD") long entityId, @NativeType("XrUuidEXT *") XrUuidEXT uuid) {
+    public static @NativeType("XrResult") int xrGetSpatialEntityUuidBD(XrSenseDataSnapshotBD snapshot, @NativeType("XrSpatialEntityIdBD") long entityId, @NativeType("XrUuidEXT *") XrUuidEXT uuid) {
         return nxrGetSpatialEntityUuidBD(snapshot, entityId, uuid.address());
     }
 
@@ -147,16 +164,12 @@ public class BDSpatialSensing {
 
     /** {@code XrResult xrGetSpatialEntityComponentDataBD(XrSenseDataSnapshotBD snapshot, XrSpatialEntityComponentGetInfoBD const * getInfo, XrSpatialEntityComponentDataBaseHeaderBD * componentData)} */
     public static int nxrGetSpatialEntityComponentDataBD(XrSenseDataSnapshotBD snapshot, long getInfo, long componentData) {
-        long __functionAddress = snapshot.getCapabilities().xrGetSpatialEntityComponentDataBD;
-        if (CHECKS) {
-            check(__functionAddress);
-        }
-        return callPPPI(snapshot.address(), getInfo, componentData, __functionAddress);
+        var __functionAddress = snapshot.capabilities().xrGetSpatialEntityComponentDataBD;
+        return $.GetSpatialEntityComponentDataBD(__functionAddress, snapshot.address(), getInfo, componentData);
     }
 
     /** {@code XrResult xrGetSpatialEntityComponentDataBD(XrSenseDataSnapshotBD snapshot, XrSpatialEntityComponentGetInfoBD const * getInfo, XrSpatialEntityComponentDataBaseHeaderBD * componentData)} */
-    @NativeType("XrResult")
-    public static int xrGetSpatialEntityComponentDataBD(XrSenseDataSnapshotBD snapshot, @NativeType("XrSpatialEntityComponentGetInfoBD const *") XrSpatialEntityComponentGetInfoBD getInfo, @NativeType("XrSpatialEntityComponentDataBaseHeaderBD *") XrSpatialEntityComponentDataBaseHeaderBD componentData) {
+    public static @NativeType("XrResult") int xrGetSpatialEntityComponentDataBD(XrSenseDataSnapshotBD snapshot, @NativeType("XrSpatialEntityComponentGetInfoBD const *") XrSpatialEntityComponentGetInfoBD getInfo, @NativeType("XrSpatialEntityComponentDataBaseHeaderBD *") XrSpatialEntityComponentDataBaseHeaderBD componentData) {
         return nxrGetSpatialEntityComponentDataBD(snapshot, getInfo.address(), componentData.address());
     }
 
@@ -164,16 +177,12 @@ public class BDSpatialSensing {
 
     /** {@code XrResult xrCreateSenseDataProviderBD(XrSession session, XrSenseDataProviderCreateInfoBD const * createInfo, XrSenseDataProviderBD * provider)} */
     public static int nxrCreateSenseDataProviderBD(XrSession session, long createInfo, long provider) {
-        long __functionAddress = session.getCapabilities().xrCreateSenseDataProviderBD;
-        if (CHECKS) {
-            check(__functionAddress);
-        }
-        return callPPPI(session.address(), createInfo, provider, __functionAddress);
+        var __functionAddress = session.capabilities().xrCreateSenseDataProviderBD;
+        return $.CreateSenseDataProviderBD(__functionAddress, session.address(), createInfo, provider);
     }
 
     /** {@code XrResult xrCreateSenseDataProviderBD(XrSession session, XrSenseDataProviderCreateInfoBD const * createInfo, XrSenseDataProviderBD * provider)} */
-    @NativeType("XrResult")
-    public static int xrCreateSenseDataProviderBD(XrSession session, @NativeType("XrSenseDataProviderCreateInfoBD const *") XrSenseDataProviderCreateInfoBD createInfo, @NativeType("XrSenseDataProviderBD *") PointerBuffer provider) {
+    public static @NativeType("XrResult") int xrCreateSenseDataProviderBD(XrSession session, @NativeType("XrSenseDataProviderCreateInfoBD const *") XrSenseDataProviderCreateInfoBD createInfo, @NativeType("XrSenseDataProviderBD *") PointerBuffer provider) {
         if (CHECKS) {
             check(provider, 1);
         }
@@ -184,16 +193,12 @@ public class BDSpatialSensing {
 
     /** {@code XrResult xrStartSenseDataProviderAsyncBD(XrSenseDataProviderBD provider, XrSenseDataProviderStartInfoBD const * startInfo, XrFutureEXT * future)} */
     public static int nxrStartSenseDataProviderAsyncBD(XrSenseDataProviderBD provider, long startInfo, long future) {
-        long __functionAddress = provider.getCapabilities().xrStartSenseDataProviderAsyncBD;
-        if (CHECKS) {
-            check(__functionAddress);
-        }
-        return callPPPI(provider.address(), startInfo, future, __functionAddress);
+        var __functionAddress = provider.capabilities().xrStartSenseDataProviderAsyncBD;
+        return $.StartSenseDataProviderAsyncBD(__functionAddress, provider.address(), startInfo, future);
     }
 
     /** {@code XrResult xrStartSenseDataProviderAsyncBD(XrSenseDataProviderBD provider, XrSenseDataProviderStartInfoBD const * startInfo, XrFutureEXT * future)} */
-    @NativeType("XrResult")
-    public static int xrStartSenseDataProviderAsyncBD(XrSenseDataProviderBD provider, @NativeType("XrSenseDataProviderStartInfoBD const *") XrSenseDataProviderStartInfoBD startInfo, @NativeType("XrFutureEXT *") LongBuffer future) {
+    public static @NativeType("XrResult") int xrStartSenseDataProviderAsyncBD(XrSenseDataProviderBD provider, @NativeType("XrSenseDataProviderStartInfoBD const *") XrSenseDataProviderStartInfoBD startInfo, @NativeType("XrFutureEXT *") LongBuffer future) {
         if (CHECKS) {
             check(future, 1);
         }
@@ -204,16 +209,12 @@ public class BDSpatialSensing {
 
     /** {@code XrResult xrStartSenseDataProviderCompleteBD(XrSession session, XrFutureEXT future, XrFutureCompletionEXT * completion)} */
     public static int nxrStartSenseDataProviderCompleteBD(XrSession session, long future, long completion) {
-        long __functionAddress = session.getCapabilities().xrStartSenseDataProviderCompleteBD;
-        if (CHECKS) {
-            check(__functionAddress);
-        }
-        return callPJPI(session.address(), future, completion, __functionAddress);
+        var __functionAddress = session.capabilities().xrStartSenseDataProviderCompleteBD;
+        return $.StartSenseDataProviderCompleteBD(__functionAddress, session.address(), future, completion);
     }
 
     /** {@code XrResult xrStartSenseDataProviderCompleteBD(XrSession session, XrFutureEXT future, XrFutureCompletionEXT * completion)} */
-    @NativeType("XrResult")
-    public static int xrStartSenseDataProviderCompleteBD(XrSession session, @NativeType("XrFutureEXT") long future, @NativeType("XrFutureCompletionEXT *") XrFutureCompletionEXT completion) {
+    public static @NativeType("XrResult") int xrStartSenseDataProviderCompleteBD(XrSession session, @NativeType("XrFutureEXT") long future, @NativeType("XrFutureCompletionEXT *") XrFutureCompletionEXT completion) {
         return nxrStartSenseDataProviderCompleteBD(session, future, completion.address());
     }
 
@@ -221,16 +222,12 @@ public class BDSpatialSensing {
 
     /** {@code XrResult xrGetSenseDataProviderStateBD(XrSenseDataProviderBD provider, XrSenseDataProviderStateBD * state)} */
     public static int nxrGetSenseDataProviderStateBD(XrSenseDataProviderBD provider, long state) {
-        long __functionAddress = provider.getCapabilities().xrGetSenseDataProviderStateBD;
-        if (CHECKS) {
-            check(__functionAddress);
-        }
-        return callPPI(provider.address(), state, __functionAddress);
+        var __functionAddress = provider.capabilities().xrGetSenseDataProviderStateBD;
+        return $.GetSenseDataProviderStateBD(__functionAddress, provider.address(), state);
     }
 
     /** {@code XrResult xrGetSenseDataProviderStateBD(XrSenseDataProviderBD provider, XrSenseDataProviderStateBD * state)} */
-    @NativeType("XrResult")
-    public static int xrGetSenseDataProviderStateBD(XrSenseDataProviderBD provider, @NativeType("XrSenseDataProviderStateBD *") IntBuffer state) {
+    public static @NativeType("XrResult") int xrGetSenseDataProviderStateBD(XrSenseDataProviderBD provider, @NativeType("XrSenseDataProviderStateBD *") IntBuffer state) {
         if (CHECKS) {
             check(state, 1);
         }
@@ -241,16 +238,12 @@ public class BDSpatialSensing {
 
     /** {@code XrResult xrQuerySenseDataAsyncBD(XrSenseDataProviderBD provider, XrSenseDataQueryInfoBD const * queryInfo, XrFutureEXT * future)} */
     public static int nxrQuerySenseDataAsyncBD(XrSenseDataProviderBD provider, long queryInfo, long future) {
-        long __functionAddress = provider.getCapabilities().xrQuerySenseDataAsyncBD;
-        if (CHECKS) {
-            check(__functionAddress);
-        }
-        return callPPPI(provider.address(), queryInfo, future, __functionAddress);
+        var __functionAddress = provider.capabilities().xrQuerySenseDataAsyncBD;
+        return $.QuerySenseDataAsyncBD(__functionAddress, provider.address(), queryInfo, future);
     }
 
     /** {@code XrResult xrQuerySenseDataAsyncBD(XrSenseDataProviderBD provider, XrSenseDataQueryInfoBD const * queryInfo, XrFutureEXT * future)} */
-    @NativeType("XrResult")
-    public static int xrQuerySenseDataAsyncBD(XrSenseDataProviderBD provider, @NativeType("XrSenseDataQueryInfoBD const *") XrSenseDataQueryInfoBD queryInfo, @NativeType("XrFutureEXT *") LongBuffer future) {
+    public static @NativeType("XrResult") int xrQuerySenseDataAsyncBD(XrSenseDataProviderBD provider, @NativeType("XrSenseDataQueryInfoBD const *") XrSenseDataQueryInfoBD queryInfo, @NativeType("XrFutureEXT *") LongBuffer future) {
         if (CHECKS) {
             check(future, 1);
         }
@@ -261,87 +254,65 @@ public class BDSpatialSensing {
 
     /** {@code XrResult xrQuerySenseDataCompleteBD(XrSenseDataProviderBD provider, XrFutureEXT future, XrSenseDataQueryCompletionBD * completion)} */
     public static int nxrQuerySenseDataCompleteBD(XrSenseDataProviderBD provider, long future, long completion) {
-        long __functionAddress = provider.getCapabilities().xrQuerySenseDataCompleteBD;
-        if (CHECKS) {
-            check(__functionAddress);
-        }
-        return callPJPI(provider.address(), future, completion, __functionAddress);
+        var __functionAddress = provider.capabilities().xrQuerySenseDataCompleteBD;
+        return $.QuerySenseDataCompleteBD(__functionAddress, provider.address(), future, completion);
     }
 
     /** {@code XrResult xrQuerySenseDataCompleteBD(XrSenseDataProviderBD provider, XrFutureEXT future, XrSenseDataQueryCompletionBD * completion)} */
-    @NativeType("XrResult")
-    public static int xrQuerySenseDataCompleteBD(XrSenseDataProviderBD provider, @NativeType("XrFutureEXT") long future, @NativeType("XrSenseDataQueryCompletionBD *") XrSenseDataQueryCompletionBD completion) {
+    public static @NativeType("XrResult") int xrQuerySenseDataCompleteBD(XrSenseDataProviderBD provider, @NativeType("XrFutureEXT") long future, @NativeType("XrSenseDataQueryCompletionBD *") XrSenseDataQueryCompletionBD completion) {
         return nxrQuerySenseDataCompleteBD(provider, future, completion.address());
     }
 
     // --- [ xrDestroySenseDataSnapshotBD ] ---
 
     /** {@code XrResult xrDestroySenseDataSnapshotBD(XrSenseDataSnapshotBD snapshot)} */
-    @NativeType("XrResult")
-    public static int xrDestroySenseDataSnapshotBD(XrSenseDataSnapshotBD snapshot) {
-        long __functionAddress = snapshot.getCapabilities().xrDestroySenseDataSnapshotBD;
-        if (CHECKS) {
-            check(__functionAddress);
-        }
-        return callPI(snapshot.address(), __functionAddress);
+    public static @NativeType("XrResult") int xrDestroySenseDataSnapshotBD(XrSenseDataSnapshotBD snapshot) {
+        var __functionAddress = snapshot.capabilities().xrDestroySenseDataSnapshotBD;
+        return $.DestroySenseDataSnapshotBD(__functionAddress, snapshot.address());
     }
 
     // --- [ xrGetQueriedSenseDataBD ] ---
 
     /** {@code XrResult xrGetQueriedSenseDataBD(XrSenseDataSnapshotBD snapshot, XrQueriedSenseDataGetInfoBD * getInfo, XrQueriedSenseDataBD * queriedSenseData)} */
     public static int nxrGetQueriedSenseDataBD(XrSenseDataSnapshotBD snapshot, long getInfo, long queriedSenseData) {
-        long __functionAddress = snapshot.getCapabilities().xrGetQueriedSenseDataBD;
-        if (CHECKS) {
-            check(__functionAddress);
-        }
-        return callPPPI(snapshot.address(), getInfo, queriedSenseData, __functionAddress);
+        var __functionAddress = snapshot.capabilities().xrGetQueriedSenseDataBD;
+        return $.GetQueriedSenseDataBD(__functionAddress, snapshot.address(), getInfo, queriedSenseData);
     }
 
     /** {@code XrResult xrGetQueriedSenseDataBD(XrSenseDataSnapshotBD snapshot, XrQueriedSenseDataGetInfoBD * getInfo, XrQueriedSenseDataBD * queriedSenseData)} */
-    @NativeType("XrResult")
-    public static int xrGetQueriedSenseDataBD(XrSenseDataSnapshotBD snapshot, @NativeType("XrQueriedSenseDataGetInfoBD *") XrQueriedSenseDataGetInfoBD getInfo, @NativeType("XrQueriedSenseDataBD *") XrQueriedSenseDataBD queriedSenseData) {
+    public static @NativeType("XrResult") int xrGetQueriedSenseDataBD(XrSenseDataSnapshotBD snapshot, @NativeType("XrQueriedSenseDataGetInfoBD *") XrQueriedSenseDataGetInfoBD getInfo, @NativeType("XrQueriedSenseDataBD *") XrQueriedSenseDataBD queriedSenseData) {
         return nxrGetQueriedSenseDataBD(snapshot, getInfo.address(), queriedSenseData.address());
     }
 
     // --- [ xrStopSenseDataProviderBD ] ---
 
     /** {@code XrResult xrStopSenseDataProviderBD(XrSenseDataProviderBD provider)} */
-    @NativeType("XrResult")
-    public static int xrStopSenseDataProviderBD(XrSenseDataProviderBD provider) {
-        long __functionAddress = provider.getCapabilities().xrStopSenseDataProviderBD;
-        if (CHECKS) {
-            check(__functionAddress);
-        }
-        return callPI(provider.address(), __functionAddress);
+    public static @NativeType("XrResult") int xrStopSenseDataProviderBD(XrSenseDataProviderBD provider) {
+        var __functionAddress = provider.capabilities().xrStopSenseDataProviderBD;
+        return $.StopSenseDataProviderBD(__functionAddress, provider.address());
     }
 
     // --- [ xrDestroySenseDataProviderBD ] ---
 
     /** {@code XrResult xrDestroySenseDataProviderBD(XrSenseDataProviderBD provider)} */
-    @NativeType("XrResult")
-    public static int xrDestroySenseDataProviderBD(XrSenseDataProviderBD provider) {
-        long __functionAddress = provider.getCapabilities().xrDestroySenseDataProviderBD;
-        if (CHECKS) {
-            check(__functionAddress);
-        }
-        return callPI(provider.address(), __functionAddress);
+    public static @NativeType("XrResult") int xrDestroySenseDataProviderBD(XrSenseDataProviderBD provider) {
+        var __functionAddress = provider.capabilities().xrDestroySenseDataProviderBD;
+        return $.DestroySenseDataProviderBD(__functionAddress, provider.address());
     }
 
     // --- [ xrCreateSpatialEntityAnchorBD ] ---
 
     /** {@code XrResult xrCreateSpatialEntityAnchorBD(XrSenseDataProviderBD provider, XrSpatialEntityAnchorCreateInfoBD const * createInfo, XrAnchorBD * anchor)} */
     public static int nxrCreateSpatialEntityAnchorBD(XrSenseDataProviderBD provider, long createInfo, long anchor) {
-        long __functionAddress = provider.getCapabilities().xrCreateSpatialEntityAnchorBD;
+        var __functionAddress = provider.capabilities().xrCreateSpatialEntityAnchorBD;
         if (CHECKS) {
-            check(__functionAddress);
             XrSpatialEntityAnchorCreateInfoBD.validate(createInfo);
         }
-        return callPPPI(provider.address(), createInfo, anchor, __functionAddress);
+        return $.CreateSpatialEntityAnchorBD(__functionAddress, provider.address(), createInfo, anchor);
     }
 
     /** {@code XrResult xrCreateSpatialEntityAnchorBD(XrSenseDataProviderBD provider, XrSpatialEntityAnchorCreateInfoBD const * createInfo, XrAnchorBD * anchor)} */
-    @NativeType("XrResult")
-    public static int xrCreateSpatialEntityAnchorBD(XrSenseDataProviderBD provider, @NativeType("XrSpatialEntityAnchorCreateInfoBD const *") XrSpatialEntityAnchorCreateInfoBD createInfo, @NativeType("XrAnchorBD *") PointerBuffer anchor) {
+    public static @NativeType("XrResult") int xrCreateSpatialEntityAnchorBD(XrSenseDataProviderBD provider, @NativeType("XrSpatialEntityAnchorCreateInfoBD const *") XrSpatialEntityAnchorCreateInfoBD createInfo, @NativeType("XrAnchorBD *") PointerBuffer anchor) {
         if (CHECKS) {
             check(anchor, 1);
         }
@@ -351,29 +322,21 @@ public class BDSpatialSensing {
     // --- [ xrDestroyAnchorBD ] ---
 
     /** {@code XrResult xrDestroyAnchorBD(XrAnchorBD anchor)} */
-    @NativeType("XrResult")
-    public static int xrDestroyAnchorBD(XrAnchorBD anchor) {
-        long __functionAddress = anchor.getCapabilities().xrDestroyAnchorBD;
-        if (CHECKS) {
-            check(__functionAddress);
-        }
-        return callPI(anchor.address(), __functionAddress);
+    public static @NativeType("XrResult") int xrDestroyAnchorBD(XrAnchorBD anchor) {
+        var __functionAddress = anchor.capabilities().xrDestroyAnchorBD;
+        return $.DestroyAnchorBD(__functionAddress, anchor.address());
     }
 
     // --- [ xrGetAnchorUuidBD ] ---
 
     /** {@code XrResult xrGetAnchorUuidBD(XrAnchorBD anchor, XrUuidEXT * uuid)} */
     public static int nxrGetAnchorUuidBD(XrAnchorBD anchor, long uuid) {
-        long __functionAddress = anchor.getCapabilities().xrGetAnchorUuidBD;
-        if (CHECKS) {
-            check(__functionAddress);
-        }
-        return callPPI(anchor.address(), uuid, __functionAddress);
+        var __functionAddress = anchor.capabilities().xrGetAnchorUuidBD;
+        return $.GetAnchorUuidBD(__functionAddress, anchor.address(), uuid);
     }
 
     /** {@code XrResult xrGetAnchorUuidBD(XrAnchorBD anchor, XrUuidEXT * uuid)} */
-    @NativeType("XrResult")
-    public static int xrGetAnchorUuidBD(XrAnchorBD anchor, @NativeType("XrUuidEXT *") XrUuidEXT uuid) {
+    public static @NativeType("XrResult") int xrGetAnchorUuidBD(XrAnchorBD anchor, @NativeType("XrUuidEXT *") XrUuidEXT uuid) {
         return nxrGetAnchorUuidBD(anchor, uuid.address());
     }
 
@@ -381,17 +344,15 @@ public class BDSpatialSensing {
 
     /** {@code XrResult xrCreateAnchorSpaceBD(XrSession session, XrAnchorSpaceCreateInfoBD const * createInfo, XrSpace * space)} */
     public static int nxrCreateAnchorSpaceBD(XrSession session, long createInfo, long space) {
-        long __functionAddress = session.getCapabilities().xrCreateAnchorSpaceBD;
+        var __functionAddress = session.capabilities().xrCreateAnchorSpaceBD;
         if (CHECKS) {
-            check(__functionAddress);
             XrAnchorSpaceCreateInfoBD.validate(createInfo);
         }
-        return callPPPI(session.address(), createInfo, space, __functionAddress);
+        return $.CreateAnchorSpaceBD(__functionAddress, session.address(), createInfo, space);
     }
 
     /** {@code XrResult xrCreateAnchorSpaceBD(XrSession session, XrAnchorSpaceCreateInfoBD const * createInfo, XrSpace * space)} */
-    @NativeType("XrResult")
-    public static int xrCreateAnchorSpaceBD(XrSession session, @NativeType("XrAnchorSpaceCreateInfoBD const *") XrAnchorSpaceCreateInfoBD createInfo, @NativeType("XrSpace *") PointerBuffer space) {
+    public static @NativeType("XrResult") int xrCreateAnchorSpaceBD(XrSession session, @NativeType("XrAnchorSpaceCreateInfoBD const *") XrAnchorSpaceCreateInfoBD createInfo, @NativeType("XrSpace *") PointerBuffer space) {
         if (CHECKS) {
             check(space, 1);
         }

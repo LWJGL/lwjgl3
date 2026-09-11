@@ -7,45 +7,35 @@ package org.lwjgl.stb;
 
 import org.jspecify.annotations.*;
 
-import org.lwjgl.system.*;
-
-import static org.lwjgl.system.MemoryUtil.*;
-
 import java.nio.*;
 
-/** Callback function: {@link #invoke stbi_write_func *} */
-public abstract class STBIWriteCallback extends Callback implements STBIWriteCallbackI {
+import org.lwjgl.system.*;
+import org.lwjgl.system.ffm.*;
 
-    /**
-     * Creates a {@code STBIWriteCallback} instance from the specified function pointer.
-     *
-     * @return the new {@code STBIWriteCallback}
-     */
-    public static STBIWriteCallback create(long functionPointer) { return create(Callback.get(functionPointer), functionPointer); }
+import static org.lwjgl.system.MemoryUtil.*;
+import static org.lwjgl.system.ffm.FFM.*;
+
+/** Callback function: {@link #invoke stbi_write_func *} */
+@FunctionalInterface
+@NativeType("stbi_write_func *")
+public interface STBIWriteCallback extends Callback {
+
+    UpcallBinder<STBIWriteCallback> $ = ffmUpcall(STBIWriteCallback.class, STB.LazyInit.BINDER_CONFIG);
+
+    @Override
+    default UpcallBinder<STBIWriteCallback> binder() { return $; }
+
+    /** Creates a {@code STBIWriteCallback} instance from the specified function pointer. */
+    static STBIWriteCallback create(long functionPointer) { return $.container(Upcalls.get(functionPointer), functionPointer); }
 
     /** Like {@link #create(long) create}, but returns {@code null} if {@code functionPointer} is {@code NULL}. */
-    public static @Nullable STBIWriteCallback createSafe(long functionPointer) { return functionPointer == NULL ? null : create(functionPointer); }
+    static @Nullable STBIWriteCallback createSafe(long functionPointer) { return functionPointer == NULL ? null : create(functionPointer); }
 
-    /** Creates a {@code STBIWriteCallback} instance that delegates to the specified {@code STBIWriteCallbackI} instance. */
-    public static STBIWriteCallback create(STBIWriteCallbackI instance) { return create(instance, instance.address()); }
+    /** Creates a {@code STBIWriteCallback} instance that delegates to the specified callback. */
+    static STBIWriteCallback create(STBIWriteCallback instance) { return $.container(instance, instance.address()); }
 
-    private static STBIWriteCallback create(STBIWriteCallbackI instance, long functionPointer) {
-        return instance instanceof STBIWriteCallback
-            ? (STBIWriteCallback)instance
-            : new STBIWriteCallback(functionPointer) {
-                @Override public void invoke(long context, long data, int size) {
-                    instance.invoke(context, data, size);
-                }
-            };
-    }
-
-    protected STBIWriteCallback() {
-        super(DESCRIPTOR);
-    }
-
-    STBIWriteCallback(long functionPointer) {
-        super(functionPointer);
-    }
+    /** {@code void (* stbi_write_func *) (void * context, void * data, int size)} */
+    void invoke(@FFMPointer @NativeType("void *") long context, @FFMPointer @NativeType("void *") long data, int size);
 
     /**
      * Converts the specified {@link STBIWriteCallback} arguments to a ByteBuffer.

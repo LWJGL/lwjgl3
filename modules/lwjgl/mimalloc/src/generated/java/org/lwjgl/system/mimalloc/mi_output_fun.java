@@ -8,41 +8,31 @@ package org.lwjgl.system.mimalloc;
 import org.jspecify.annotations.*;
 
 import org.lwjgl.system.*;
+import org.lwjgl.system.ffm.*;
 
 import static org.lwjgl.system.MemoryUtil.*;
+import static org.lwjgl.system.ffm.FFM.*;
 
 /** Callback function: {@link #invoke mi_output_fun} */
-public abstract class mi_output_fun extends Callback implements mi_output_funI {
+@FunctionalInterface
+@NativeType("mi_output_fun")
+public interface mi_output_fun extends Callback {
 
-    /**
-     * Creates a {@code mi_output_fun} instance from the specified function pointer.
-     *
-     * @return the new {@code mi_output_fun}
-     */
-    public static mi_output_fun create(long functionPointer) { return create(Callback.get(functionPointer), functionPointer); }
+    UpcallBinder<mi_output_fun> $ = ffmUpcall(mi_output_fun.class, mimalloc.LazyInit.BINDER_CONFIG);
+
+    @Override
+    default UpcallBinder<mi_output_fun> binder() { return $; }
+
+    /** Creates a {@code mi_output_fun} instance from the specified function pointer. */
+    static mi_output_fun create(long functionPointer) { return $.container(Upcalls.get(functionPointer), functionPointer); }
 
     /** Like {@link #create(long) create}, but returns {@code null} if {@code functionPointer} is {@code NULL}. */
-    public static @Nullable mi_output_fun createSafe(long functionPointer) { return functionPointer == NULL ? null : create(functionPointer); }
+    static @Nullable mi_output_fun createSafe(long functionPointer) { return functionPointer == NULL ? null : create(functionPointer); }
 
-    /** Creates a {@code mi_output_fun} instance that delegates to the specified {@code mi_output_funI} instance. */
-    public static mi_output_fun create(mi_output_funI instance) { return create(instance, instance.address()); }
+    /** Creates a {@code mi_output_fun} instance that delegates to the specified callback. */
+    static mi_output_fun create(mi_output_fun instance) { return $.container(instance, instance.address()); }
 
-    private static mi_output_fun create(mi_output_funI instance, long functionPointer) {
-        return instance instanceof mi_output_fun
-            ? (mi_output_fun)instance
-            : new mi_output_fun(functionPointer) {
-                @Override public void invoke(long msg, long arg) {
-                    instance.invoke(msg, arg);
-                }
-            };
-    }
-
-    protected mi_output_fun() {
-        super(DESCRIPTOR);
-    }
-
-    mi_output_fun(long functionPointer) {
-        super(functionPointer);
-    }
+    /** {@code void (* mi_output_fun) (char const * msg, void * arg)} */
+    void invoke(@FFMPointer @NativeType("char const *") long msg, @FFMPointer @NativeType("void *") long arg);
 
 }

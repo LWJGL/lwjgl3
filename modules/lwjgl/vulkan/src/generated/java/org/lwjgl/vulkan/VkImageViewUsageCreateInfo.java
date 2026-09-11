@@ -13,7 +13,6 @@ import org.lwjgl.*;
 import org.lwjgl.system.*;
 
 import static org.lwjgl.system.MemoryUtil.*;
-import static org.lwjgl.system.MemoryStack.*;
 
 /**
  * <pre>{@code
@@ -38,7 +37,7 @@ public class VkImageViewUsageCreateInfo extends Struct<VkImageViewUsageCreateInf
         USAGE;
 
     static {
-        Layout layout = __struct(
+        var layout = __struct(
             __member(4),
             __member(POINTER_SIZE),
             __member(4)
@@ -68,21 +67,19 @@ public class VkImageViewUsageCreateInfo extends Struct<VkImageViewUsageCreateInf
      * <p>The created instance holds a strong reference to the container object.</p>
      */
     public VkImageViewUsageCreateInfo(ByteBuffer container) {
-        super(memAddress(container), __checkContainer(container, SIZEOF));
+        __checkContainer(container, SIZEOF);
+        super(memAddress(container), container);
     }
 
     @Override
     public int sizeof() { return SIZEOF; }
 
     /** @return the value of the {@code sType} field. */
-    @NativeType("VkStructureType")
-    public int sType() { return nsType(address()); }
+    public @NativeType("VkStructureType") int sType() { return nsType(address()); }
     /** @return the value of the {@code pNext} field. */
-    @NativeType("void const *")
-    public long pNext() { return npNext(address()); }
+    public @NativeType("void const *") long pNext() { return npNext(address()); }
     /** @return the value of the {@code usage} field. */
-    @NativeType("VkImageUsageFlags")
-    public int usage() { return nusage(address()); }
+    public @NativeType("VkImageUsageFlags") int usage() { return nusage(address()); }
 
     /** Sets the specified value to the {@code sType} field. */
     public VkImageViewUsageCreateInfo sType(@NativeType("VkStructureType") int value) { nsType(address(), value); return this; }
@@ -102,7 +99,6 @@ public class VkImageViewUsageCreateInfo extends Struct<VkImageViewUsageCreateInf
         sType(sType);
         pNext(pNext);
         usage(usage);
-
         return this;
     }
 
@@ -132,7 +128,7 @@ public class VkImageViewUsageCreateInfo extends Struct<VkImageViewUsageCreateInf
 
     /** Returns a new {@code VkImageViewUsageCreateInfo} instance allocated with {@link BufferUtils}. */
     public static VkImageViewUsageCreateInfo create() {
-        ByteBuffer container = BufferUtils.createByteBuffer(SIZEOF);
+        var container = BufferUtils.createByteBuffer(SIZEOF);
         return new VkImageViewUsageCreateInfo(memAddress(container), container);
     }
 
@@ -170,7 +166,7 @@ public class VkImageViewUsageCreateInfo extends Struct<VkImageViewUsageCreateInf
      * @param capacity the buffer capacity
      */
     public static VkImageViewUsageCreateInfo.Buffer create(int capacity) {
-        ByteBuffer container = __create(capacity, SIZEOF);
+        var container = __create(capacity, SIZEOF);
         return new Buffer(memAddress(container), container, -1, 0, capacity, capacity);
     }
 
@@ -229,11 +225,11 @@ public class VkImageViewUsageCreateInfo extends Struct<VkImageViewUsageCreateInf
 
     // -----------------------------------
 
-    /** Unsafe version of {@link #sType}. */
+    /** Unsafe version of {@link #sType() sType}. */
     public static int nsType(long struct) { return memGetInt(struct + VkImageViewUsageCreateInfo.STYPE); }
-    /** Unsafe version of {@link #pNext}. */
+    /** Unsafe version of {@link #pNext() pNext}. */
     public static long npNext(long struct) { return memGetAddress(struct + VkImageViewUsageCreateInfo.PNEXT); }
-    /** Unsafe version of {@link #usage}. */
+    /** Unsafe version of {@link #usage() usage}. */
     public static int nusage(long struct) { return memGetInt(struct + VkImageViewUsageCreateInfo.USAGE); }
 
     /** Unsafe version of {@link #sType(int) sType}. */
@@ -287,14 +283,11 @@ public class VkImageViewUsageCreateInfo extends Struct<VkImageViewUsageCreateInf
         }
 
         /** @return the value of the {@code sType} field. */
-        @NativeType("VkStructureType")
-        public int sType() { return VkImageViewUsageCreateInfo.nsType(address()); }
+        public @NativeType("VkStructureType") int sType() { return VkImageViewUsageCreateInfo.nsType(address()); }
         /** @return the value of the {@code pNext} field. */
-        @NativeType("void const *")
-        public long pNext() { return VkImageViewUsageCreateInfo.npNext(address()); }
+        public @NativeType("void const *") long pNext() { return VkImageViewUsageCreateInfo.npNext(address()); }
         /** @return the value of the {@code usage} field. */
-        @NativeType("VkImageUsageFlags")
-        public int usage() { return VkImageViewUsageCreateInfo.nusage(address()); }
+        public @NativeType("VkImageUsageFlags") int usage() { return VkImageViewUsageCreateInfo.nusage(address()); }
 
         /** Sets the specified value to the {@code sType} field. */
         public VkImageViewUsageCreateInfo.Buffer sType(@NativeType("VkStructureType") int value) { VkImageViewUsageCreateInfo.nsType(address(), value); return this; }

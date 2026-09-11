@@ -10,28 +10,27 @@ import org.jspecify.annotations.*;
 import java.nio.*;
 
 import org.lwjgl.system.*;
+import org.lwjgl.system.ffm.*;
 
 import static org.lwjgl.system.APIUtil.*;
 import static org.lwjgl.system.Checks.*;
-import static org.lwjgl.system.JNI.*;
 import static org.lwjgl.system.MemoryUtil.*;
+import static org.lwjgl.system.ffm.FFM.*;
 
 public class GLSLangResourceLimits {
 
     private static final SharedLibrary SHADERC = Library.loadNative(GLSLangResourceLimits.class, "org.lwjgl.shaderc", Configuration.GLSLANG_RESOURCE_LIBRARY_NAME, Shaderc::getLibrary);
 
-    /** Contains the function pointers loaded from the shaderc {@link SharedLibrary}. */
-    public static final class Functions {
+    static final FFMConfig LIBRARY_CONFIG = apiGetFFMConfig(SHADERC, Shaderc.LazyInit.BINDER_CONFIG);
 
-        private Functions() {}
+    public static final Binding $ = ffmGenerate(Binding.class, LIBRARY_CONFIG);
 
-        /** Function address. */
-        public static final long
-            resource                = apiGetFunctionAddress(SHADERC, "glslang_resource"),
-            default_resource        = apiGetFunctionAddress(SHADERC, "glslang_default_resource"),
-            default_resource_string = apiGetFunctionAddress(SHADERC, "glslang_default_resource_string"),
-            decode_resource_limits  = apiGetFunctionAddress(SHADERC, "glslang_decode_resource_limits");
-
+    @FFMPrefix("glslang_")
+    public interface Binding {
+        @FFMPointer long resource();
+        @FFMPointer long default_resource();
+        @FFMPointer long default_resource_string();
+        void decode_resource_limits(@FFMPointer long resources, @FFMPointer long config);
     }
 
     /** Returns the shaderc {@link SharedLibrary}. */
@@ -46,56 +45,34 @@ public class GLSLangResourceLimits {
     // --- [ glslang_resource ] ---
 
     /** {@code glslang_resource_t * glslang_resource(void)} */
-    public static long nglslang_resource() {
-        long __functionAddress = Functions.resource;
-        return invokeP(__functionAddress);
-    }
-
-    /** {@code glslang_resource_t * glslang_resource(void)} */
-    @NativeType("glslang_resource_t *")
-    public static @Nullable GLSLangResource glslang_resource() {
-        long __result = nglslang_resource();
+    public static @Nullable @NativeType("glslang_resource_t *") GLSLangResource glslang_resource() {
+        var __result = $.resource();
         return GLSLangResource.createSafe(__result);
     }
 
     // --- [ glslang_default_resource ] ---
 
     /** {@code glslang_resource_t const * glslang_default_resource(void)} */
-    public static long nglslang_default_resource() {
-        long __functionAddress = Functions.default_resource;
-        return invokeP(__functionAddress);
-    }
-
-    /** {@code glslang_resource_t const * glslang_default_resource(void)} */
-    @NativeType("glslang_resource_t const *")
-    public static @Nullable GLSLangResource glslang_default_resource() {
-        long __result = nglslang_default_resource();
+    public static @Nullable @NativeType("glslang_resource_t const *") GLSLangResource glslang_default_resource() {
+        var __result = $.default_resource();
         return GLSLangResource.createSafe(__result);
     }
 
     // --- [ glslang_default_resource_string ] ---
 
     /** {@code const char * glslang_default_resource_string(void)} */
-    @NativeType("const char *")
-    public static long glslang_default_resource_string() {
-        long __functionAddress = Functions.default_resource_string;
-        return invokeP(__functionAddress);
+    public static @NativeType("const char *") long glslang_default_resource_string() {
+        return $.default_resource_string();
     }
 
     // --- [ glslang_decode_resource_limits ] ---
-
-    /** {@code void glslang_decode_resource_limits(glslang_resource_t * resources, char * config)} */
-    public static void nglslang_decode_resource_limits(long resources, long config) {
-        long __functionAddress = Functions.decode_resource_limits;
-        invokePPV(resources, config, __functionAddress);
-    }
 
     /** {@code void glslang_decode_resource_limits(glslang_resource_t * resources, char * config)} */
     public static void glslang_decode_resource_limits(@NativeType("glslang_resource_t *") GLSLangResource resources, @NativeType("char *") ByteBuffer config) {
         if (CHECKS) {
             checkNT1(config);
         }
-        nglslang_decode_resource_limits(resources.address(), memAddress(config));
+        $.decode_resource_limits(resources.address(), memAddress(config));
     }
 
 }

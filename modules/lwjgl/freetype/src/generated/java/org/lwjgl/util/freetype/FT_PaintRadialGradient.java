@@ -43,7 +43,7 @@ public class FT_PaintRadialGradient extends Struct<FT_PaintRadialGradient> {
         FT_ColorLine.createSafe(NULL);
         FT_Vector.createSafe(NULL);
 
-        Layout layout = __struct(
+        var layout = __struct(
             __member(FT_ColorLine.SIZEOF, FT_ColorLine.ALIGNOF),
             __member(FT_Vector.SIZEOF, FT_Vector.ALIGNOF),
             __member(CLONG_SIZE),
@@ -77,7 +77,8 @@ public class FT_PaintRadialGradient extends Struct<FT_PaintRadialGradient> {
      * <p>The created instance holds a strong reference to the container object.</p>
      */
     public FT_PaintRadialGradient(ByteBuffer container) {
-        super(memAddress(container), __checkContainer(container, SIZEOF));
+        __checkContainer(container, SIZEOF);
+        super(memAddress(container), container);
     }
 
     @Override
@@ -88,13 +89,11 @@ public class FT_PaintRadialGradient extends Struct<FT_PaintRadialGradient> {
     /** @return a {@link FT_Vector} view of the {@code c0} field. */
     public FT_Vector c0() { return nc0(address()); }
     /** @return the value of the {@code r0} field. */
-    @NativeType("FT_Pos")
-    public long r0() { return nr0(address()); }
+    public @NativeType("FT_Pos") long r0() { return nr0(address()); }
     /** @return a {@link FT_Vector} view of the {@code c1} field. */
     public FT_Vector c1() { return nc1(address()); }
     /** @return the value of the {@code r1} field. */
-    @NativeType("FT_Pos")
-    public long r1() { return nr1(address()); }
+    public @NativeType("FT_Pos") long r1() { return nr1(address()); }
 
     // -----------------------------------
 
@@ -125,15 +124,15 @@ public class FT_PaintRadialGradient extends Struct<FT_PaintRadialGradient> {
 
     // -----------------------------------
 
-    /** Unsafe version of {@link #colorline}. */
+    /** Unsafe version of {@link #colorline() colorline}. */
     public static FT_ColorLine ncolorline(long struct) { return FT_ColorLine.create(struct + FT_PaintRadialGradient.COLORLINE); }
-    /** Unsafe version of {@link #c0}. */
+    /** Unsafe version of {@link #c0() c0}. */
     public static FT_Vector nc0(long struct) { return FT_Vector.create(struct + FT_PaintRadialGradient.C0); }
-    /** Unsafe version of {@link #r0}. */
+    /** Unsafe version of {@link #r0() r0}. */
     public static long nr0(long struct) { return memGetCLong(struct + FT_PaintRadialGradient.R0); }
-    /** Unsafe version of {@link #c1}. */
+    /** Unsafe version of {@link #c1() c1}. */
     public static FT_Vector nc1(long struct) { return FT_Vector.create(struct + FT_PaintRadialGradient.C1); }
-    /** Unsafe version of {@link #r1}. */
+    /** Unsafe version of {@link #r1() r1}. */
     public static long nr1(long struct) { return memGetCLong(struct + FT_PaintRadialGradient.R1); }
 
     // -----------------------------------
@@ -184,13 +183,11 @@ public class FT_PaintRadialGradient extends Struct<FT_PaintRadialGradient> {
         /** @return a {@link FT_Vector} view of the {@code c0} field. */
         public FT_Vector c0() { return FT_PaintRadialGradient.nc0(address()); }
         /** @return the value of the {@code r0} field. */
-        @NativeType("FT_Pos")
-        public long r0() { return FT_PaintRadialGradient.nr0(address()); }
+        public @NativeType("FT_Pos") long r0() { return FT_PaintRadialGradient.nr0(address()); }
         /** @return a {@link FT_Vector} view of the {@code c1} field. */
         public FT_Vector c1() { return FT_PaintRadialGradient.nc1(address()); }
         /** @return the value of the {@code r1} field. */
-        @NativeType("FT_Pos")
-        public long r1() { return FT_PaintRadialGradient.nr1(address()); }
+        public @NativeType("FT_Pos") long r1() { return FT_PaintRadialGradient.nr1(address()); }
 
     }
 

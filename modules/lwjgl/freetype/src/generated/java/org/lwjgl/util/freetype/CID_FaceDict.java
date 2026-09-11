@@ -59,7 +59,7 @@ public class CID_FaceDict extends Struct<CID_FaceDict> {
         FT_Matrix.createSafe(NULL);
         FT_Vector.createSafe(NULL);
 
-        Layout layout = __struct(
+        var layout = __struct(
             __member(PS_Private.SIZEOF, PS_Private.ALIGNOF),
             __member(4),
             __member(CLONG_SIZE),
@@ -107,46 +107,37 @@ public class CID_FaceDict extends Struct<CID_FaceDict> {
      * <p>The created instance holds a strong reference to the container object.</p>
      */
     public CID_FaceDict(ByteBuffer container) {
-        super(memAddress(container), __checkContainer(container, SIZEOF));
+        __checkContainer(container, SIZEOF);
+        super(memAddress(container), container);
     }
 
     @Override
     public int sizeof() { return SIZEOF; }
 
     /** @return a {@link PS_Private} view of the {@code private_dict} field. */
-    @NativeType("PS_PrivateRec")
-    public PS_Private private_dict() { return nprivate_dict(address()); }
+    public @NativeType("PS_PrivateRec") PS_Private private_dict() { return nprivate_dict(address()); }
     /** @return the value of the {@code len_buildchar} field. */
-    @NativeType("FT_UInt")
-    public int len_buildchar() { return nlen_buildchar(address()); }
+    public @NativeType("FT_UInt") int len_buildchar() { return nlen_buildchar(address()); }
     /** @return the value of the {@code forcebold_threshold} field. */
-    @NativeType("FT_Fixed")
-    public long forcebold_threshold() { return nforcebold_threshold(address()); }
+    public @NativeType("FT_Fixed") long forcebold_threshold() { return nforcebold_threshold(address()); }
     /** @return the value of the {@code stroke_width} field. */
-    @NativeType("FT_Pos")
-    public long stroke_width() { return nstroke_width(address()); }
+    public @NativeType("FT_Pos") long stroke_width() { return nstroke_width(address()); }
     /** @return the value of the {@code expansion_factor} field. */
-    @NativeType("FT_Fixed")
-    public long expansion_factor() { return nexpansion_factor(address()); }
+    public @NativeType("FT_Fixed") long expansion_factor() { return nexpansion_factor(address()); }
     /** @return the value of the {@code paint_type} field. */
-    @NativeType("FT_Byte")
-    public byte paint_type() { return npaint_type(address()); }
+    public @NativeType("FT_Byte") byte paint_type() { return npaint_type(address()); }
     /** @return the value of the {@code font_type} field. */
-    @NativeType("FT_Byte")
-    public byte font_type() { return nfont_type(address()); }
+    public @NativeType("FT_Byte") byte font_type() { return nfont_type(address()); }
     /** @return a {@link FT_Matrix} view of the {@code font_matrix} field. */
     public FT_Matrix font_matrix() { return nfont_matrix(address()); }
     /** @return a {@link FT_Vector} view of the {@code font_offset} field. */
     public FT_Vector font_offset() { return nfont_offset(address()); }
     /** @return the value of the {@code num_subrs} field. */
-    @NativeType("FT_UInt")
-    public int num_subrs() { return nnum_subrs(address()); }
+    public @NativeType("FT_UInt") int num_subrs() { return nnum_subrs(address()); }
     /** @return the value of the {@code subrmap_offset} field. */
-    @NativeType("FT_ULong")
-    public long subrmap_offset() { return nsubrmap_offset(address()); }
+    public @NativeType("FT_ULong") long subrmap_offset() { return nsubrmap_offset(address()); }
     /** @return the value of the {@code sd_bytes} field. */
-    @NativeType("FT_UInt")
-    public int sd_bytes() { return nsd_bytes(address()); }
+    public @NativeType("FT_UInt") int sd_bytes() { return nsd_bytes(address()); }
 
     // -----------------------------------
 
@@ -177,29 +168,29 @@ public class CID_FaceDict extends Struct<CID_FaceDict> {
 
     // -----------------------------------
 
-    /** Unsafe version of {@link #private_dict}. */
+    /** Unsafe version of {@link #private_dict() private_dict}. */
     public static PS_Private nprivate_dict(long struct) { return PS_Private.create(struct + CID_FaceDict.PRIVATE_DICT); }
-    /** Unsafe version of {@link #len_buildchar}. */
+    /** Unsafe version of {@link #len_buildchar() len_buildchar}. */
     public static int nlen_buildchar(long struct) { return memGetInt(struct + CID_FaceDict.LEN_BUILDCHAR); }
-    /** Unsafe version of {@link #forcebold_threshold}. */
+    /** Unsafe version of {@link #forcebold_threshold() forcebold_threshold}. */
     public static long nforcebold_threshold(long struct) { return memGetCLong(struct + CID_FaceDict.FORCEBOLD_THRESHOLD); }
-    /** Unsafe version of {@link #stroke_width}. */
+    /** Unsafe version of {@link #stroke_width() stroke_width}. */
     public static long nstroke_width(long struct) { return memGetCLong(struct + CID_FaceDict.STROKE_WIDTH); }
-    /** Unsafe version of {@link #expansion_factor}. */
+    /** Unsafe version of {@link #expansion_factor() expansion_factor}. */
     public static long nexpansion_factor(long struct) { return memGetCLong(struct + CID_FaceDict.EXPANSION_FACTOR); }
-    /** Unsafe version of {@link #paint_type}. */
+    /** Unsafe version of {@link #paint_type() paint_type}. */
     public static byte npaint_type(long struct) { return memGetByte(struct + CID_FaceDict.PAINT_TYPE); }
-    /** Unsafe version of {@link #font_type}. */
+    /** Unsafe version of {@link #font_type() font_type}. */
     public static byte nfont_type(long struct) { return memGetByte(struct + CID_FaceDict.FONT_TYPE); }
-    /** Unsafe version of {@link #font_matrix}. */
+    /** Unsafe version of {@link #font_matrix() font_matrix}. */
     public static FT_Matrix nfont_matrix(long struct) { return FT_Matrix.create(struct + CID_FaceDict.FONT_MATRIX); }
-    /** Unsafe version of {@link #font_offset}. */
+    /** Unsafe version of {@link #font_offset() font_offset}. */
     public static FT_Vector nfont_offset(long struct) { return FT_Vector.create(struct + CID_FaceDict.FONT_OFFSET); }
-    /** Unsafe version of {@link #num_subrs}. */
+    /** Unsafe version of {@link #num_subrs() num_subrs}. */
     public static int nnum_subrs(long struct) { return memGetInt(struct + CID_FaceDict.NUM_SUBRS); }
-    /** Unsafe version of {@link #subrmap_offset}. */
-    public static long nsubrmap_offset(long struct) { return memGetCLong(struct + CID_FaceDict.SUBRMAP_OFFSET); }
-    /** Unsafe version of {@link #sd_bytes}. */
+    /** Unsafe version of {@link #subrmap_offset() subrmap_offset}. */
+    public static long nsubrmap_offset(long struct) { return memGetCULong(struct + CID_FaceDict.SUBRMAP_OFFSET); }
+    /** Unsafe version of {@link #sd_bytes() sd_bytes}. */
     public static int nsd_bytes(long struct) { return memGetInt(struct + CID_FaceDict.SD_BYTES); }
 
     // -----------------------------------
@@ -246,39 +237,29 @@ public class CID_FaceDict extends Struct<CID_FaceDict> {
         }
 
         /** @return a {@link PS_Private} view of the {@code private_dict} field. */
-        @NativeType("PS_PrivateRec")
-        public PS_Private private_dict() { return CID_FaceDict.nprivate_dict(address()); }
+        public @NativeType("PS_PrivateRec") PS_Private private_dict() { return CID_FaceDict.nprivate_dict(address()); }
         /** @return the value of the {@code len_buildchar} field. */
-        @NativeType("FT_UInt")
-        public int len_buildchar() { return CID_FaceDict.nlen_buildchar(address()); }
+        public @NativeType("FT_UInt") int len_buildchar() { return CID_FaceDict.nlen_buildchar(address()); }
         /** @return the value of the {@code forcebold_threshold} field. */
-        @NativeType("FT_Fixed")
-        public long forcebold_threshold() { return CID_FaceDict.nforcebold_threshold(address()); }
+        public @NativeType("FT_Fixed") long forcebold_threshold() { return CID_FaceDict.nforcebold_threshold(address()); }
         /** @return the value of the {@code stroke_width} field. */
-        @NativeType("FT_Pos")
-        public long stroke_width() { return CID_FaceDict.nstroke_width(address()); }
+        public @NativeType("FT_Pos") long stroke_width() { return CID_FaceDict.nstroke_width(address()); }
         /** @return the value of the {@code expansion_factor} field. */
-        @NativeType("FT_Fixed")
-        public long expansion_factor() { return CID_FaceDict.nexpansion_factor(address()); }
+        public @NativeType("FT_Fixed") long expansion_factor() { return CID_FaceDict.nexpansion_factor(address()); }
         /** @return the value of the {@code paint_type} field. */
-        @NativeType("FT_Byte")
-        public byte paint_type() { return CID_FaceDict.npaint_type(address()); }
+        public @NativeType("FT_Byte") byte paint_type() { return CID_FaceDict.npaint_type(address()); }
         /** @return the value of the {@code font_type} field. */
-        @NativeType("FT_Byte")
-        public byte font_type() { return CID_FaceDict.nfont_type(address()); }
+        public @NativeType("FT_Byte") byte font_type() { return CID_FaceDict.nfont_type(address()); }
         /** @return a {@link FT_Matrix} view of the {@code font_matrix} field. */
         public FT_Matrix font_matrix() { return CID_FaceDict.nfont_matrix(address()); }
         /** @return a {@link FT_Vector} view of the {@code font_offset} field. */
         public FT_Vector font_offset() { return CID_FaceDict.nfont_offset(address()); }
         /** @return the value of the {@code num_subrs} field. */
-        @NativeType("FT_UInt")
-        public int num_subrs() { return CID_FaceDict.nnum_subrs(address()); }
+        public @NativeType("FT_UInt") int num_subrs() { return CID_FaceDict.nnum_subrs(address()); }
         /** @return the value of the {@code subrmap_offset} field. */
-        @NativeType("FT_ULong")
-        public long subrmap_offset() { return CID_FaceDict.nsubrmap_offset(address()); }
+        public @NativeType("FT_ULong") long subrmap_offset() { return CID_FaceDict.nsubrmap_offset(address()); }
         /** @return the value of the {@code sd_bytes} field. */
-        @NativeType("FT_UInt")
-        public int sd_bytes() { return CID_FaceDict.nsd_bytes(address()); }
+        public @NativeType("FT_UInt") int sd_bytes() { return CID_FaceDict.nsd_bytes(address()); }
 
     }
 

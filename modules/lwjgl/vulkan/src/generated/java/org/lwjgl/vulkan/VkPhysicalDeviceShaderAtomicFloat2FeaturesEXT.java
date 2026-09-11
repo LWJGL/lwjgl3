@@ -13,7 +13,6 @@ import org.lwjgl.*;
 import org.lwjgl.system.*;
 
 import static org.lwjgl.system.MemoryUtil.*;
-import static org.lwjgl.system.MemoryStack.*;
 
 /**
  * <pre>{@code
@@ -60,7 +59,7 @@ public class VkPhysicalDeviceShaderAtomicFloat2FeaturesEXT extends Struct<VkPhys
         SPARSEIMAGEFLOAT32ATOMICMINMAX;
 
     static {
-        Layout layout = __struct(
+        var layout = __struct(
             __member(4),
             __member(POINTER_SIZE),
             __member(4),
@@ -112,54 +111,41 @@ public class VkPhysicalDeviceShaderAtomicFloat2FeaturesEXT extends Struct<VkPhys
      * <p>The created instance holds a strong reference to the container object.</p>
      */
     public VkPhysicalDeviceShaderAtomicFloat2FeaturesEXT(ByteBuffer container) {
-        super(memAddress(container), __checkContainer(container, SIZEOF));
+        __checkContainer(container, SIZEOF);
+        super(memAddress(container), container);
     }
 
     @Override
     public int sizeof() { return SIZEOF; }
 
     /** @return the value of the {@code sType} field. */
-    @NativeType("VkStructureType")
-    public int sType() { return nsType(address()); }
+    public @NativeType("VkStructureType") int sType() { return nsType(address()); }
     /** @return the value of the {@code pNext} field. */
-    @NativeType("void *")
-    public long pNext() { return npNext(address()); }
+    public @NativeType("void *") long pNext() { return npNext(address()); }
     /** @return the value of the {@code shaderBufferFloat16Atomics} field. */
-    @NativeType("VkBool32")
-    public boolean shaderBufferFloat16Atomics() { return nshaderBufferFloat16Atomics(address()) != 0; }
+    public @NativeType("VkBool32") boolean shaderBufferFloat16Atomics() { return nshaderBufferFloat16Atomics(address()) != 0; }
     /** @return the value of the {@code shaderBufferFloat16AtomicAdd} field. */
-    @NativeType("VkBool32")
-    public boolean shaderBufferFloat16AtomicAdd() { return nshaderBufferFloat16AtomicAdd(address()) != 0; }
+    public @NativeType("VkBool32") boolean shaderBufferFloat16AtomicAdd() { return nshaderBufferFloat16AtomicAdd(address()) != 0; }
     /** @return the value of the {@code shaderBufferFloat16AtomicMinMax} field. */
-    @NativeType("VkBool32")
-    public boolean shaderBufferFloat16AtomicMinMax() { return nshaderBufferFloat16AtomicMinMax(address()) != 0; }
+    public @NativeType("VkBool32") boolean shaderBufferFloat16AtomicMinMax() { return nshaderBufferFloat16AtomicMinMax(address()) != 0; }
     /** @return the value of the {@code shaderBufferFloat32AtomicMinMax} field. */
-    @NativeType("VkBool32")
-    public boolean shaderBufferFloat32AtomicMinMax() { return nshaderBufferFloat32AtomicMinMax(address()) != 0; }
+    public @NativeType("VkBool32") boolean shaderBufferFloat32AtomicMinMax() { return nshaderBufferFloat32AtomicMinMax(address()) != 0; }
     /** @return the value of the {@code shaderBufferFloat64AtomicMinMax} field. */
-    @NativeType("VkBool32")
-    public boolean shaderBufferFloat64AtomicMinMax() { return nshaderBufferFloat64AtomicMinMax(address()) != 0; }
+    public @NativeType("VkBool32") boolean shaderBufferFloat64AtomicMinMax() { return nshaderBufferFloat64AtomicMinMax(address()) != 0; }
     /** @return the value of the {@code shaderSharedFloat16Atomics} field. */
-    @NativeType("VkBool32")
-    public boolean shaderSharedFloat16Atomics() { return nshaderSharedFloat16Atomics(address()) != 0; }
+    public @NativeType("VkBool32") boolean shaderSharedFloat16Atomics() { return nshaderSharedFloat16Atomics(address()) != 0; }
     /** @return the value of the {@code shaderSharedFloat16AtomicAdd} field. */
-    @NativeType("VkBool32")
-    public boolean shaderSharedFloat16AtomicAdd() { return nshaderSharedFloat16AtomicAdd(address()) != 0; }
+    public @NativeType("VkBool32") boolean shaderSharedFloat16AtomicAdd() { return nshaderSharedFloat16AtomicAdd(address()) != 0; }
     /** @return the value of the {@code shaderSharedFloat16AtomicMinMax} field. */
-    @NativeType("VkBool32")
-    public boolean shaderSharedFloat16AtomicMinMax() { return nshaderSharedFloat16AtomicMinMax(address()) != 0; }
+    public @NativeType("VkBool32") boolean shaderSharedFloat16AtomicMinMax() { return nshaderSharedFloat16AtomicMinMax(address()) != 0; }
     /** @return the value of the {@code shaderSharedFloat32AtomicMinMax} field. */
-    @NativeType("VkBool32")
-    public boolean shaderSharedFloat32AtomicMinMax() { return nshaderSharedFloat32AtomicMinMax(address()) != 0; }
+    public @NativeType("VkBool32") boolean shaderSharedFloat32AtomicMinMax() { return nshaderSharedFloat32AtomicMinMax(address()) != 0; }
     /** @return the value of the {@code shaderSharedFloat64AtomicMinMax} field. */
-    @NativeType("VkBool32")
-    public boolean shaderSharedFloat64AtomicMinMax() { return nshaderSharedFloat64AtomicMinMax(address()) != 0; }
+    public @NativeType("VkBool32") boolean shaderSharedFloat64AtomicMinMax() { return nshaderSharedFloat64AtomicMinMax(address()) != 0; }
     /** @return the value of the {@code shaderImageFloat32AtomicMinMax} field. */
-    @NativeType("VkBool32")
-    public boolean shaderImageFloat32AtomicMinMax() { return nshaderImageFloat32AtomicMinMax(address()) != 0; }
+    public @NativeType("VkBool32") boolean shaderImageFloat32AtomicMinMax() { return nshaderImageFloat32AtomicMinMax(address()) != 0; }
     /** @return the value of the {@code sparseImageFloat32AtomicMinMax} field. */
-    @NativeType("VkBool32")
-    public boolean sparseImageFloat32AtomicMinMax() { return nsparseImageFloat32AtomicMinMax(address()) != 0; }
+    public @NativeType("VkBool32") boolean sparseImageFloat32AtomicMinMax() { return nsparseImageFloat32AtomicMinMax(address()) != 0; }
 
     /** Sets the specified value to the {@code sType} field. */
     public VkPhysicalDeviceShaderAtomicFloat2FeaturesEXT sType(@NativeType("VkStructureType") int value) { nsType(address(), value); return this; }
@@ -223,7 +209,6 @@ public class VkPhysicalDeviceShaderAtomicFloat2FeaturesEXT extends Struct<VkPhys
         shaderSharedFloat64AtomicMinMax(shaderSharedFloat64AtomicMinMax);
         shaderImageFloat32AtomicMinMax(shaderImageFloat32AtomicMinMax);
         sparseImageFloat32AtomicMinMax(sparseImageFloat32AtomicMinMax);
-
         return this;
     }
 
@@ -253,7 +238,7 @@ public class VkPhysicalDeviceShaderAtomicFloat2FeaturesEXT extends Struct<VkPhys
 
     /** Returns a new {@code VkPhysicalDeviceShaderAtomicFloat2FeaturesEXT} instance allocated with {@link BufferUtils}. */
     public static VkPhysicalDeviceShaderAtomicFloat2FeaturesEXT create() {
-        ByteBuffer container = BufferUtils.createByteBuffer(SIZEOF);
+        var container = BufferUtils.createByteBuffer(SIZEOF);
         return new VkPhysicalDeviceShaderAtomicFloat2FeaturesEXT(memAddress(container), container);
     }
 
@@ -291,7 +276,7 @@ public class VkPhysicalDeviceShaderAtomicFloat2FeaturesEXT extends Struct<VkPhys
      * @param capacity the buffer capacity
      */
     public static VkPhysicalDeviceShaderAtomicFloat2FeaturesEXT.Buffer create(int capacity) {
-        ByteBuffer container = __create(capacity, SIZEOF);
+        var container = __create(capacity, SIZEOF);
         return new Buffer(memAddress(container), container, -1, 0, capacity, capacity);
     }
 
@@ -350,33 +335,33 @@ public class VkPhysicalDeviceShaderAtomicFloat2FeaturesEXT extends Struct<VkPhys
 
     // -----------------------------------
 
-    /** Unsafe version of {@link #sType}. */
+    /** Unsafe version of {@link #sType() sType}. */
     public static int nsType(long struct) { return memGetInt(struct + VkPhysicalDeviceShaderAtomicFloat2FeaturesEXT.STYPE); }
-    /** Unsafe version of {@link #pNext}. */
+    /** Unsafe version of {@link #pNext() pNext}. */
     public static long npNext(long struct) { return memGetAddress(struct + VkPhysicalDeviceShaderAtomicFloat2FeaturesEXT.PNEXT); }
-    /** Unsafe version of {@link #shaderBufferFloat16Atomics}. */
+    /** Unsafe version of {@link #shaderBufferFloat16Atomics() shaderBufferFloat16Atomics}. */
     public static int nshaderBufferFloat16Atomics(long struct) { return memGetInt(struct + VkPhysicalDeviceShaderAtomicFloat2FeaturesEXT.SHADERBUFFERFLOAT16ATOMICS); }
-    /** Unsafe version of {@link #shaderBufferFloat16AtomicAdd}. */
+    /** Unsafe version of {@link #shaderBufferFloat16AtomicAdd() shaderBufferFloat16AtomicAdd}. */
     public static int nshaderBufferFloat16AtomicAdd(long struct) { return memGetInt(struct + VkPhysicalDeviceShaderAtomicFloat2FeaturesEXT.SHADERBUFFERFLOAT16ATOMICADD); }
-    /** Unsafe version of {@link #shaderBufferFloat16AtomicMinMax}. */
+    /** Unsafe version of {@link #shaderBufferFloat16AtomicMinMax() shaderBufferFloat16AtomicMinMax}. */
     public static int nshaderBufferFloat16AtomicMinMax(long struct) { return memGetInt(struct + VkPhysicalDeviceShaderAtomicFloat2FeaturesEXT.SHADERBUFFERFLOAT16ATOMICMINMAX); }
-    /** Unsafe version of {@link #shaderBufferFloat32AtomicMinMax}. */
+    /** Unsafe version of {@link #shaderBufferFloat32AtomicMinMax() shaderBufferFloat32AtomicMinMax}. */
     public static int nshaderBufferFloat32AtomicMinMax(long struct) { return memGetInt(struct + VkPhysicalDeviceShaderAtomicFloat2FeaturesEXT.SHADERBUFFERFLOAT32ATOMICMINMAX); }
-    /** Unsafe version of {@link #shaderBufferFloat64AtomicMinMax}. */
+    /** Unsafe version of {@link #shaderBufferFloat64AtomicMinMax() shaderBufferFloat64AtomicMinMax}. */
     public static int nshaderBufferFloat64AtomicMinMax(long struct) { return memGetInt(struct + VkPhysicalDeviceShaderAtomicFloat2FeaturesEXT.SHADERBUFFERFLOAT64ATOMICMINMAX); }
-    /** Unsafe version of {@link #shaderSharedFloat16Atomics}. */
+    /** Unsafe version of {@link #shaderSharedFloat16Atomics() shaderSharedFloat16Atomics}. */
     public static int nshaderSharedFloat16Atomics(long struct) { return memGetInt(struct + VkPhysicalDeviceShaderAtomicFloat2FeaturesEXT.SHADERSHAREDFLOAT16ATOMICS); }
-    /** Unsafe version of {@link #shaderSharedFloat16AtomicAdd}. */
+    /** Unsafe version of {@link #shaderSharedFloat16AtomicAdd() shaderSharedFloat16AtomicAdd}. */
     public static int nshaderSharedFloat16AtomicAdd(long struct) { return memGetInt(struct + VkPhysicalDeviceShaderAtomicFloat2FeaturesEXT.SHADERSHAREDFLOAT16ATOMICADD); }
-    /** Unsafe version of {@link #shaderSharedFloat16AtomicMinMax}. */
+    /** Unsafe version of {@link #shaderSharedFloat16AtomicMinMax() shaderSharedFloat16AtomicMinMax}. */
     public static int nshaderSharedFloat16AtomicMinMax(long struct) { return memGetInt(struct + VkPhysicalDeviceShaderAtomicFloat2FeaturesEXT.SHADERSHAREDFLOAT16ATOMICMINMAX); }
-    /** Unsafe version of {@link #shaderSharedFloat32AtomicMinMax}. */
+    /** Unsafe version of {@link #shaderSharedFloat32AtomicMinMax() shaderSharedFloat32AtomicMinMax}. */
     public static int nshaderSharedFloat32AtomicMinMax(long struct) { return memGetInt(struct + VkPhysicalDeviceShaderAtomicFloat2FeaturesEXT.SHADERSHAREDFLOAT32ATOMICMINMAX); }
-    /** Unsafe version of {@link #shaderSharedFloat64AtomicMinMax}. */
+    /** Unsafe version of {@link #shaderSharedFloat64AtomicMinMax() shaderSharedFloat64AtomicMinMax}. */
     public static int nshaderSharedFloat64AtomicMinMax(long struct) { return memGetInt(struct + VkPhysicalDeviceShaderAtomicFloat2FeaturesEXT.SHADERSHAREDFLOAT64ATOMICMINMAX); }
-    /** Unsafe version of {@link #shaderImageFloat32AtomicMinMax}. */
+    /** Unsafe version of {@link #shaderImageFloat32AtomicMinMax() shaderImageFloat32AtomicMinMax}. */
     public static int nshaderImageFloat32AtomicMinMax(long struct) { return memGetInt(struct + VkPhysicalDeviceShaderAtomicFloat2FeaturesEXT.SHADERIMAGEFLOAT32ATOMICMINMAX); }
-    /** Unsafe version of {@link #sparseImageFloat32AtomicMinMax}. */
+    /** Unsafe version of {@link #sparseImageFloat32AtomicMinMax() sparseImageFloat32AtomicMinMax}. */
     public static int nsparseImageFloat32AtomicMinMax(long struct) { return memGetInt(struct + VkPhysicalDeviceShaderAtomicFloat2FeaturesEXT.SPARSEIMAGEFLOAT32ATOMICMINMAX); }
 
     /** Unsafe version of {@link #sType(int) sType}. */
@@ -452,47 +437,33 @@ public class VkPhysicalDeviceShaderAtomicFloat2FeaturesEXT extends Struct<VkPhys
         }
 
         /** @return the value of the {@code sType} field. */
-        @NativeType("VkStructureType")
-        public int sType() { return VkPhysicalDeviceShaderAtomicFloat2FeaturesEXT.nsType(address()); }
+        public @NativeType("VkStructureType") int sType() { return VkPhysicalDeviceShaderAtomicFloat2FeaturesEXT.nsType(address()); }
         /** @return the value of the {@code pNext} field. */
-        @NativeType("void *")
-        public long pNext() { return VkPhysicalDeviceShaderAtomicFloat2FeaturesEXT.npNext(address()); }
+        public @NativeType("void *") long pNext() { return VkPhysicalDeviceShaderAtomicFloat2FeaturesEXT.npNext(address()); }
         /** @return the value of the {@code shaderBufferFloat16Atomics} field. */
-        @NativeType("VkBool32")
-        public boolean shaderBufferFloat16Atomics() { return VkPhysicalDeviceShaderAtomicFloat2FeaturesEXT.nshaderBufferFloat16Atomics(address()) != 0; }
+        public @NativeType("VkBool32") boolean shaderBufferFloat16Atomics() { return VkPhysicalDeviceShaderAtomicFloat2FeaturesEXT.nshaderBufferFloat16Atomics(address()) != 0; }
         /** @return the value of the {@code shaderBufferFloat16AtomicAdd} field. */
-        @NativeType("VkBool32")
-        public boolean shaderBufferFloat16AtomicAdd() { return VkPhysicalDeviceShaderAtomicFloat2FeaturesEXT.nshaderBufferFloat16AtomicAdd(address()) != 0; }
+        public @NativeType("VkBool32") boolean shaderBufferFloat16AtomicAdd() { return VkPhysicalDeviceShaderAtomicFloat2FeaturesEXT.nshaderBufferFloat16AtomicAdd(address()) != 0; }
         /** @return the value of the {@code shaderBufferFloat16AtomicMinMax} field. */
-        @NativeType("VkBool32")
-        public boolean shaderBufferFloat16AtomicMinMax() { return VkPhysicalDeviceShaderAtomicFloat2FeaturesEXT.nshaderBufferFloat16AtomicMinMax(address()) != 0; }
+        public @NativeType("VkBool32") boolean shaderBufferFloat16AtomicMinMax() { return VkPhysicalDeviceShaderAtomicFloat2FeaturesEXT.nshaderBufferFloat16AtomicMinMax(address()) != 0; }
         /** @return the value of the {@code shaderBufferFloat32AtomicMinMax} field. */
-        @NativeType("VkBool32")
-        public boolean shaderBufferFloat32AtomicMinMax() { return VkPhysicalDeviceShaderAtomicFloat2FeaturesEXT.nshaderBufferFloat32AtomicMinMax(address()) != 0; }
+        public @NativeType("VkBool32") boolean shaderBufferFloat32AtomicMinMax() { return VkPhysicalDeviceShaderAtomicFloat2FeaturesEXT.nshaderBufferFloat32AtomicMinMax(address()) != 0; }
         /** @return the value of the {@code shaderBufferFloat64AtomicMinMax} field. */
-        @NativeType("VkBool32")
-        public boolean shaderBufferFloat64AtomicMinMax() { return VkPhysicalDeviceShaderAtomicFloat2FeaturesEXT.nshaderBufferFloat64AtomicMinMax(address()) != 0; }
+        public @NativeType("VkBool32") boolean shaderBufferFloat64AtomicMinMax() { return VkPhysicalDeviceShaderAtomicFloat2FeaturesEXT.nshaderBufferFloat64AtomicMinMax(address()) != 0; }
         /** @return the value of the {@code shaderSharedFloat16Atomics} field. */
-        @NativeType("VkBool32")
-        public boolean shaderSharedFloat16Atomics() { return VkPhysicalDeviceShaderAtomicFloat2FeaturesEXT.nshaderSharedFloat16Atomics(address()) != 0; }
+        public @NativeType("VkBool32") boolean shaderSharedFloat16Atomics() { return VkPhysicalDeviceShaderAtomicFloat2FeaturesEXT.nshaderSharedFloat16Atomics(address()) != 0; }
         /** @return the value of the {@code shaderSharedFloat16AtomicAdd} field. */
-        @NativeType("VkBool32")
-        public boolean shaderSharedFloat16AtomicAdd() { return VkPhysicalDeviceShaderAtomicFloat2FeaturesEXT.nshaderSharedFloat16AtomicAdd(address()) != 0; }
+        public @NativeType("VkBool32") boolean shaderSharedFloat16AtomicAdd() { return VkPhysicalDeviceShaderAtomicFloat2FeaturesEXT.nshaderSharedFloat16AtomicAdd(address()) != 0; }
         /** @return the value of the {@code shaderSharedFloat16AtomicMinMax} field. */
-        @NativeType("VkBool32")
-        public boolean shaderSharedFloat16AtomicMinMax() { return VkPhysicalDeviceShaderAtomicFloat2FeaturesEXT.nshaderSharedFloat16AtomicMinMax(address()) != 0; }
+        public @NativeType("VkBool32") boolean shaderSharedFloat16AtomicMinMax() { return VkPhysicalDeviceShaderAtomicFloat2FeaturesEXT.nshaderSharedFloat16AtomicMinMax(address()) != 0; }
         /** @return the value of the {@code shaderSharedFloat32AtomicMinMax} field. */
-        @NativeType("VkBool32")
-        public boolean shaderSharedFloat32AtomicMinMax() { return VkPhysicalDeviceShaderAtomicFloat2FeaturesEXT.nshaderSharedFloat32AtomicMinMax(address()) != 0; }
+        public @NativeType("VkBool32") boolean shaderSharedFloat32AtomicMinMax() { return VkPhysicalDeviceShaderAtomicFloat2FeaturesEXT.nshaderSharedFloat32AtomicMinMax(address()) != 0; }
         /** @return the value of the {@code shaderSharedFloat64AtomicMinMax} field. */
-        @NativeType("VkBool32")
-        public boolean shaderSharedFloat64AtomicMinMax() { return VkPhysicalDeviceShaderAtomicFloat2FeaturesEXT.nshaderSharedFloat64AtomicMinMax(address()) != 0; }
+        public @NativeType("VkBool32") boolean shaderSharedFloat64AtomicMinMax() { return VkPhysicalDeviceShaderAtomicFloat2FeaturesEXT.nshaderSharedFloat64AtomicMinMax(address()) != 0; }
         /** @return the value of the {@code shaderImageFloat32AtomicMinMax} field. */
-        @NativeType("VkBool32")
-        public boolean shaderImageFloat32AtomicMinMax() { return VkPhysicalDeviceShaderAtomicFloat2FeaturesEXT.nshaderImageFloat32AtomicMinMax(address()) != 0; }
+        public @NativeType("VkBool32") boolean shaderImageFloat32AtomicMinMax() { return VkPhysicalDeviceShaderAtomicFloat2FeaturesEXT.nshaderImageFloat32AtomicMinMax(address()) != 0; }
         /** @return the value of the {@code sparseImageFloat32AtomicMinMax} field. */
-        @NativeType("VkBool32")
-        public boolean sparseImageFloat32AtomicMinMax() { return VkPhysicalDeviceShaderAtomicFloat2FeaturesEXT.nsparseImageFloat32AtomicMinMax(address()) != 0; }
+        public @NativeType("VkBool32") boolean sparseImageFloat32AtomicMinMax() { return VkPhysicalDeviceShaderAtomicFloat2FeaturesEXT.nsparseImageFloat32AtomicMinMax(address()) != 0; }
 
         /** Sets the specified value to the {@code sType} field. */
         public VkPhysicalDeviceShaderAtomicFloat2FeaturesEXT.Buffer sType(@NativeType("VkStructureType") int value) { VkPhysicalDeviceShaderAtomicFloat2FeaturesEXT.nsType(address(), value); return this; }

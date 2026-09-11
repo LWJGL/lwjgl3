@@ -14,7 +14,6 @@ import org.lwjgl.system.*;
 
 import static org.lwjgl.system.Checks.*;
 import static org.lwjgl.system.MemoryUtil.*;
-import static org.lwjgl.system.MemoryStack.*;
 
 /**
  * <pre><code>
@@ -43,7 +42,7 @@ public class FMOD_STUDIO_SOUND_INFO extends Struct<FMOD_STUDIO_SOUND_INFO> imple
     static {
         FMOD_CREATESOUNDEXINFO.createSafe(NULL);
 
-        Layout layout = __struct(
+        var layout = __struct(
             __member(POINTER_SIZE),
             __member(4),
             __member(FMOD_CREATESOUNDEXINFO.SIZEOF, FMOD_CREATESOUNDEXINFO.ALIGNOF),
@@ -75,18 +74,17 @@ public class FMOD_STUDIO_SOUND_INFO extends Struct<FMOD_STUDIO_SOUND_INFO> imple
      * <p>The created instance holds a strong reference to the container object.</p>
      */
     public FMOD_STUDIO_SOUND_INFO(ByteBuffer container) {
-        super(memAddress(container), __checkContainer(container, SIZEOF));
+        __checkContainer(container, SIZEOF);
+        super(memAddress(container), container);
     }
 
     @Override
     public int sizeof() { return SIZEOF; }
 
     /** @return a {@link ByteBuffer} view of the data pointed to by the {@code name_or_data} field. */
-    @NativeType("char const *")
-    public ByteBuffer name_or_data(int capacity) { return nname_or_data(address(), capacity); }
+    public @NativeType("char const *") ByteBuffer name_or_data(int capacity) { return nname_or_data(address(), capacity); }
     /** @return the value of the {@code mode} field. */
-    @NativeType("FMOD_MODE")
-    public int mode() { return nmode(address()); }
+    public @NativeType("FMOD_MODE") int mode() { return nmode(address()); }
     /** @return a {@link FMOD_CREATESOUNDEXINFO} view of the {@code exinfo} field. */
     public FMOD_CREATESOUNDEXINFO exinfo() { return nexinfo(address()); }
     /** @return the value of the {@code subsoundindex} field. */
@@ -114,7 +112,6 @@ public class FMOD_STUDIO_SOUND_INFO extends Struct<FMOD_STUDIO_SOUND_INFO> imple
         mode(mode);
         exinfo(exinfo);
         subsoundindex(subsoundindex);
-
         return this;
     }
 
@@ -144,7 +141,7 @@ public class FMOD_STUDIO_SOUND_INFO extends Struct<FMOD_STUDIO_SOUND_INFO> imple
 
     /** Returns a new {@code FMOD_STUDIO_SOUND_INFO} instance allocated with {@link BufferUtils}. */
     public static FMOD_STUDIO_SOUND_INFO create() {
-        ByteBuffer container = BufferUtils.createByteBuffer(SIZEOF);
+        var container = BufferUtils.createByteBuffer(SIZEOF);
         return new FMOD_STUDIO_SOUND_INFO(memAddress(container), container);
     }
 
@@ -182,7 +179,7 @@ public class FMOD_STUDIO_SOUND_INFO extends Struct<FMOD_STUDIO_SOUND_INFO> imple
      * @param capacity the buffer capacity
      */
     public static FMOD_STUDIO_SOUND_INFO.Buffer create(int capacity) {
-        ByteBuffer container = __create(capacity, SIZEOF);
+        var container = __create(capacity, SIZEOF);
         return new Buffer(memAddress(container), container, -1, 0, capacity, capacity);
     }
 
@@ -243,11 +240,11 @@ public class FMOD_STUDIO_SOUND_INFO extends Struct<FMOD_STUDIO_SOUND_INFO> imple
 
     /** Unsafe version of {@link #name_or_data(int) name_or_data}. */
     public static ByteBuffer nname_or_data(long struct, int capacity) { return memByteBuffer(memGetAddress(struct + FMOD_STUDIO_SOUND_INFO.NAME_OR_DATA), capacity); }
-    /** Unsafe version of {@link #mode}. */
+    /** Unsafe version of {@link #mode() mode}. */
     public static int nmode(long struct) { return memGetInt(struct + FMOD_STUDIO_SOUND_INFO.MODE); }
-    /** Unsafe version of {@link #exinfo}. */
+    /** Unsafe version of {@link #exinfo() exinfo}. */
     public static FMOD_CREATESOUNDEXINFO nexinfo(long struct) { return FMOD_CREATESOUNDEXINFO.create(struct + FMOD_STUDIO_SOUND_INFO.EXINFO); }
-    /** Unsafe version of {@link #subsoundindex}. */
+    /** Unsafe version of {@link #subsoundindex() subsoundindex}. */
     public static int nsubsoundindex(long struct) { return memGetInt(struct + FMOD_STUDIO_SOUND_INFO.SUBSOUNDINDEX); }
 
     /** Unsafe version of {@link #name_or_data(ByteBuffer) name_or_data}. */
@@ -313,11 +310,9 @@ public class FMOD_STUDIO_SOUND_INFO extends Struct<FMOD_STUDIO_SOUND_INFO> imple
         }
 
         /** @return a {@link ByteBuffer} view of the data pointed to by the {@code name_or_data} field. */
-        @NativeType("char const *")
-        public ByteBuffer name_or_data(int capacity) { return FMOD_STUDIO_SOUND_INFO.nname_or_data(address(), capacity); }
+        public @NativeType("char const *") ByteBuffer name_or_data(int capacity) { return FMOD_STUDIO_SOUND_INFO.nname_or_data(address(), capacity); }
         /** @return the value of the {@code mode} field. */
-        @NativeType("FMOD_MODE")
-        public int mode() { return FMOD_STUDIO_SOUND_INFO.nmode(address()); }
+        public @NativeType("FMOD_MODE") int mode() { return FMOD_STUDIO_SOUND_INFO.nmode(address()); }
         /** @return a {@link FMOD_CREATESOUNDEXINFO} view of the {@code exinfo} field. */
         public FMOD_CREATESOUNDEXINFO exinfo() { return FMOD_STUDIO_SOUND_INFO.nexinfo(address()); }
         /** @return the value of the {@code subsoundindex} field. */

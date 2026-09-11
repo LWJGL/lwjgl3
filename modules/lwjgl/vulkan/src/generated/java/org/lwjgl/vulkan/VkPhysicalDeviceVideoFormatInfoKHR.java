@@ -13,7 +13,6 @@ import org.lwjgl.*;
 import org.lwjgl.system.*;
 
 import static org.lwjgl.system.MemoryUtil.*;
-import static org.lwjgl.system.MemoryStack.*;
 
 /**
  * <pre>{@code
@@ -38,7 +37,7 @@ public class VkPhysicalDeviceVideoFormatInfoKHR extends Struct<VkPhysicalDeviceV
         IMAGEUSAGE;
 
     static {
-        Layout layout = __struct(
+        var layout = __struct(
             __member(4),
             __member(POINTER_SIZE),
             __member(4)
@@ -68,21 +67,19 @@ public class VkPhysicalDeviceVideoFormatInfoKHR extends Struct<VkPhysicalDeviceV
      * <p>The created instance holds a strong reference to the container object.</p>
      */
     public VkPhysicalDeviceVideoFormatInfoKHR(ByteBuffer container) {
-        super(memAddress(container), __checkContainer(container, SIZEOF));
+        __checkContainer(container, SIZEOF);
+        super(memAddress(container), container);
     }
 
     @Override
     public int sizeof() { return SIZEOF; }
 
     /** @return the value of the {@code sType} field. */
-    @NativeType("VkStructureType")
-    public int sType() { return nsType(address()); }
+    public @NativeType("VkStructureType") int sType() { return nsType(address()); }
     /** @return the value of the {@code pNext} field. */
-    @NativeType("void const *")
-    public long pNext() { return npNext(address()); }
+    public @NativeType("void const *") long pNext() { return npNext(address()); }
     /** @return the value of the {@code imageUsage} field. */
-    @NativeType("VkImageUsageFlags")
-    public int imageUsage() { return nimageUsage(address()); }
+    public @NativeType("VkImageUsageFlags") int imageUsage() { return nimageUsage(address()); }
 
     /** Sets the specified value to the {@code sType} field. */
     public VkPhysicalDeviceVideoFormatInfoKHR sType(@NativeType("VkStructureType") int value) { nsType(address(), value); return this; }
@@ -106,7 +103,6 @@ public class VkPhysicalDeviceVideoFormatInfoKHR extends Struct<VkPhysicalDeviceV
         sType(sType);
         pNext(pNext);
         imageUsage(imageUsage);
-
         return this;
     }
 
@@ -136,7 +132,7 @@ public class VkPhysicalDeviceVideoFormatInfoKHR extends Struct<VkPhysicalDeviceV
 
     /** Returns a new {@code VkPhysicalDeviceVideoFormatInfoKHR} instance allocated with {@link BufferUtils}. */
     public static VkPhysicalDeviceVideoFormatInfoKHR create() {
-        ByteBuffer container = BufferUtils.createByteBuffer(SIZEOF);
+        var container = BufferUtils.createByteBuffer(SIZEOF);
         return new VkPhysicalDeviceVideoFormatInfoKHR(memAddress(container), container);
     }
 
@@ -174,7 +170,7 @@ public class VkPhysicalDeviceVideoFormatInfoKHR extends Struct<VkPhysicalDeviceV
      * @param capacity the buffer capacity
      */
     public static VkPhysicalDeviceVideoFormatInfoKHR.Buffer create(int capacity) {
-        ByteBuffer container = __create(capacity, SIZEOF);
+        var container = __create(capacity, SIZEOF);
         return new Buffer(memAddress(container), container, -1, 0, capacity, capacity);
     }
 
@@ -233,11 +229,11 @@ public class VkPhysicalDeviceVideoFormatInfoKHR extends Struct<VkPhysicalDeviceV
 
     // -----------------------------------
 
-    /** Unsafe version of {@link #sType}. */
+    /** Unsafe version of {@link #sType() sType}. */
     public static int nsType(long struct) { return memGetInt(struct + VkPhysicalDeviceVideoFormatInfoKHR.STYPE); }
-    /** Unsafe version of {@link #pNext}. */
+    /** Unsafe version of {@link #pNext() pNext}. */
     public static long npNext(long struct) { return memGetAddress(struct + VkPhysicalDeviceVideoFormatInfoKHR.PNEXT); }
-    /** Unsafe version of {@link #imageUsage}. */
+    /** Unsafe version of {@link #imageUsage() imageUsage}. */
     public static int nimageUsage(long struct) { return memGetInt(struct + VkPhysicalDeviceVideoFormatInfoKHR.IMAGEUSAGE); }
 
     /** Unsafe version of {@link #sType(int) sType}. */
@@ -291,14 +287,11 @@ public class VkPhysicalDeviceVideoFormatInfoKHR extends Struct<VkPhysicalDeviceV
         }
 
         /** @return the value of the {@code sType} field. */
-        @NativeType("VkStructureType")
-        public int sType() { return VkPhysicalDeviceVideoFormatInfoKHR.nsType(address()); }
+        public @NativeType("VkStructureType") int sType() { return VkPhysicalDeviceVideoFormatInfoKHR.nsType(address()); }
         /** @return the value of the {@code pNext} field. */
-        @NativeType("void const *")
-        public long pNext() { return VkPhysicalDeviceVideoFormatInfoKHR.npNext(address()); }
+        public @NativeType("void const *") long pNext() { return VkPhysicalDeviceVideoFormatInfoKHR.npNext(address()); }
         /** @return the value of the {@code imageUsage} field. */
-        @NativeType("VkImageUsageFlags")
-        public int imageUsage() { return VkPhysicalDeviceVideoFormatInfoKHR.nimageUsage(address()); }
+        public @NativeType("VkImageUsageFlags") int imageUsage() { return VkPhysicalDeviceVideoFormatInfoKHR.nimageUsage(address()); }
 
         /** Sets the specified value to the {@code sType} field. */
         public VkPhysicalDeviceVideoFormatInfoKHR.Buffer sType(@NativeType("VkStructureType") int value) { VkPhysicalDeviceVideoFormatInfoKHR.nsType(address(), value); return this; }

@@ -14,7 +14,6 @@ import org.lwjgl.system.*;
 
 import static org.lwjgl.system.Checks.*;
 import static org.lwjgl.system.MemoryUtil.*;
-import static org.lwjgl.system.MemoryStack.*;
 
 /**
  * <pre><code>
@@ -26,7 +25,7 @@ import static org.lwjgl.system.MemoryStack.*;
  *     void * userdata;
  *     void * buffer;
  *     unsigned int bytesread;
- *     {@link FMOD_FILE_ASYNCDONE_FUNCI FMOD_FILE_ASYNCDONE_FUNC} done;
+ *     {@link FMOD_FILE_ASYNCDONE_FUNC FMOD_FILE_ASYNCDONE_FUNC} done;
  * }</code></pre>
  */
 @NativeType("struct FMOD_ASYNCREADINFO")
@@ -50,9 +49,9 @@ public class FMOD_ASYNCREADINFO extends Struct<FMOD_ASYNCREADINFO> implements Na
         DONE;
 
     static {
-        java.util.Objects.requireNonNull(FMOD_FILE_ASYNCDONE_FUNCI.DESCRIPTOR);
+        java.util.Objects.requireNonNull(FMOD_FILE_ASYNCDONE_FUNC.$);
 
-        Layout layout = __struct(
+        var layout = __struct(
             __member(POINTER_SIZE),
             __member(4),
             __member(4),
@@ -92,32 +91,27 @@ public class FMOD_ASYNCREADINFO extends Struct<FMOD_ASYNCREADINFO> implements Na
      * <p>The created instance holds a strong reference to the container object.</p>
      */
     public FMOD_ASYNCREADINFO(ByteBuffer container) {
-        super(memAddress(container), __checkContainer(container, SIZEOF));
+        __checkContainer(container, SIZEOF);
+        super(memAddress(container), container);
     }
 
     @Override
     public int sizeof() { return SIZEOF; }
 
     /** @return the value of the {@code handle} field. */
-    @NativeType("void *")
-    public long handle() { return nhandle(address()); }
+    public @NativeType("void *") long handle() { return nhandle(address()); }
     /** @return the value of the {@code offset} field. */
-    @NativeType("unsigned int")
-    public int offset() { return noffset(address()); }
+    public @NativeType("unsigned int") int offset() { return noffset(address()); }
     /** @return the value of the {@code sizebytes} field. */
-    @NativeType("unsigned int")
-    public int sizebytes() { return nsizebytes(address()); }
+    public @NativeType("unsigned int") int sizebytes() { return nsizebytes(address()); }
     /** @return the value of the {@code priority} field. */
     public int priority() { return npriority(address()); }
     /** @return the value of the {@code userdata} field. */
-    @NativeType("void *")
-    public long userdata() { return nuserdata(address()); }
+    public @NativeType("void *") long userdata() { return nuserdata(address()); }
     /** @return a {@link ByteBuffer} view of the data pointed to by the {@code buffer} field. */
-    @NativeType("void *")
-    public ByteBuffer buffer() { return nbuffer(address()); }
+    public @NativeType("void *") ByteBuffer buffer() { return nbuffer(address()); }
     /** @return the value of the {@code bytesread} field. */
-    @NativeType("unsigned int")
-    public int bytesread() { return nbytesread(address()); }
+    public @NativeType("unsigned int") int bytesread() { return nbytesread(address()); }
     /** @return the value of the {@code done} field. */
     public FMOD_FILE_ASYNCDONE_FUNC done() { return ndone(address()); }
 
@@ -134,7 +128,7 @@ public class FMOD_ASYNCREADINFO extends Struct<FMOD_ASYNCREADINFO> implements Na
     /** Sets the address of the specified {@link ByteBuffer} to the {@code buffer} field. */
     public FMOD_ASYNCREADINFO buffer(@NativeType("void *") ByteBuffer value) { nbuffer(address(), value); return this; }
     /** Sets the specified value to the {@code done} field. */
-    public FMOD_ASYNCREADINFO done(@NativeType("FMOD_FILE_ASYNCDONE_FUNC") FMOD_FILE_ASYNCDONE_FUNCI value) { ndone(address(), value); return this; }
+    public FMOD_ASYNCREADINFO done(FMOD_FILE_ASYNCDONE_FUNC value) { ndone(address(), value); return this; }
 
     /** Initializes this struct with the specified values. */
     public FMOD_ASYNCREADINFO set(
@@ -144,7 +138,7 @@ public class FMOD_ASYNCREADINFO extends Struct<FMOD_ASYNCREADINFO> implements Na
         int priority,
         long userdata,
         ByteBuffer buffer,
-        FMOD_FILE_ASYNCDONE_FUNCI done
+        FMOD_FILE_ASYNCDONE_FUNC done
     ) {
         handle(handle);
         offset(offset);
@@ -153,7 +147,6 @@ public class FMOD_ASYNCREADINFO extends Struct<FMOD_ASYNCREADINFO> implements Na
         userdata(userdata);
         buffer(buffer);
         done(done);
-
         return this;
     }
 
@@ -183,7 +176,7 @@ public class FMOD_ASYNCREADINFO extends Struct<FMOD_ASYNCREADINFO> implements Na
 
     /** Returns a new {@code FMOD_ASYNCREADINFO} instance allocated with {@link BufferUtils}. */
     public static FMOD_ASYNCREADINFO create() {
-        ByteBuffer container = BufferUtils.createByteBuffer(SIZEOF);
+        var container = BufferUtils.createByteBuffer(SIZEOF);
         return new FMOD_ASYNCREADINFO(memAddress(container), container);
     }
 
@@ -221,7 +214,7 @@ public class FMOD_ASYNCREADINFO extends Struct<FMOD_ASYNCREADINFO> implements Na
      * @param capacity the buffer capacity
      */
     public static FMOD_ASYNCREADINFO.Buffer create(int capacity) {
-        ByteBuffer container = __create(capacity, SIZEOF);
+        var container = __create(capacity, SIZEOF);
         return new Buffer(memAddress(container), container, -1, 0, capacity, capacity);
     }
 
@@ -280,21 +273,21 @@ public class FMOD_ASYNCREADINFO extends Struct<FMOD_ASYNCREADINFO> implements Na
 
     // -----------------------------------
 
-    /** Unsafe version of {@link #handle}. */
+    /** Unsafe version of {@link #handle() handle}. */
     public static long nhandle(long struct) { return memGetAddress(struct + FMOD_ASYNCREADINFO.HANDLE); }
-    /** Unsafe version of {@link #offset}. */
+    /** Unsafe version of {@link #offset() offset}. */
     public static int noffset(long struct) { return memGetInt(struct + FMOD_ASYNCREADINFO.OFFSET); }
-    /** Unsafe version of {@link #sizebytes}. */
+    /** Unsafe version of {@link #sizebytes() sizebytes}. */
     public static int nsizebytes(long struct) { return memGetInt(struct + FMOD_ASYNCREADINFO.SIZEBYTES); }
-    /** Unsafe version of {@link #priority}. */
+    /** Unsafe version of {@link #priority() priority}. */
     public static int npriority(long struct) { return memGetInt(struct + FMOD_ASYNCREADINFO.PRIORITY); }
-    /** Unsafe version of {@link #userdata}. */
+    /** Unsafe version of {@link #userdata() userdata}. */
     public static long nuserdata(long struct) { return memGetAddress(struct + FMOD_ASYNCREADINFO.USERDATA); }
     /** Unsafe version of {@link #buffer() buffer}. */
     public static ByteBuffer nbuffer(long struct) { return memByteBuffer(memGetAddress(struct + FMOD_ASYNCREADINFO.BUFFER), nbytesread(struct)); }
-    /** Unsafe version of {@link #bytesread}. */
+    /** Unsafe version of {@link #bytesread() bytesread}. */
     public static int nbytesread(long struct) { return memGetInt(struct + FMOD_ASYNCREADINFO.BYTESREAD); }
-    /** Unsafe version of {@link #done}. */
+    /** Unsafe version of {@link #done() done}. */
     public static FMOD_FILE_ASYNCDONE_FUNC ndone(long struct) { return FMOD_FILE_ASYNCDONE_FUNC.create(memGetAddress(struct + FMOD_ASYNCREADINFO.DONE)); }
 
     /** Unsafe version of {@link #handle(long) handle}. */
@@ -308,11 +301,14 @@ public class FMOD_ASYNCREADINFO extends Struct<FMOD_ASYNCREADINFO> implements Na
     /** Unsafe version of {@link #userdata(long) userdata}. */
     public static void nuserdata(long struct, long value) { memPutAddress(struct + FMOD_ASYNCREADINFO.USERDATA, value); }
     /** Unsafe version of {@link #buffer(ByteBuffer) buffer}. */
-    public static void nbuffer(long struct, ByteBuffer value) { memPutAddress(struct + FMOD_ASYNCREADINFO.BUFFER, memAddress(value)); nbytesread(struct, value.remaining()); }
+    public static void nbuffer(long struct, ByteBuffer value) {
+        memPutAddress(struct + FMOD_ASYNCREADINFO.BUFFER, memAddress(value));
+        nbytesread(struct, value.remaining());
+    }
     /** Sets the specified value to the {@code bytesread} field of the specified {@code struct}. */
     public static void nbytesread(long struct, int value) { memPutInt(struct + FMOD_ASYNCREADINFO.BYTESREAD, value); }
-    /** Unsafe version of {@link #done(FMOD_FILE_ASYNCDONE_FUNCI) done}. */
-    public static void ndone(long struct, FMOD_FILE_ASYNCDONE_FUNCI value) { memPutAddress(struct + FMOD_ASYNCREADINFO.DONE, value.address()); }
+    /** Unsafe version of {@link #done(FMOD_FILE_ASYNCDONE_FUNC) done}. */
+    public static void ndone(long struct, FMOD_FILE_ASYNCDONE_FUNC value) { memPutAddress(struct + FMOD_ASYNCREADINFO.DONE, value.address()); }
 
     /**
      * Validates pointer members that should not be {@code NULL}.
@@ -369,25 +365,19 @@ public class FMOD_ASYNCREADINFO extends Struct<FMOD_ASYNCREADINFO> implements Na
         }
 
         /** @return the value of the {@code handle} field. */
-        @NativeType("void *")
-        public long handle() { return FMOD_ASYNCREADINFO.nhandle(address()); }
+        public @NativeType("void *") long handle() { return FMOD_ASYNCREADINFO.nhandle(address()); }
         /** @return the value of the {@code offset} field. */
-        @NativeType("unsigned int")
-        public int offset() { return FMOD_ASYNCREADINFO.noffset(address()); }
+        public @NativeType("unsigned int") int offset() { return FMOD_ASYNCREADINFO.noffset(address()); }
         /** @return the value of the {@code sizebytes} field. */
-        @NativeType("unsigned int")
-        public int sizebytes() { return FMOD_ASYNCREADINFO.nsizebytes(address()); }
+        public @NativeType("unsigned int") int sizebytes() { return FMOD_ASYNCREADINFO.nsizebytes(address()); }
         /** @return the value of the {@code priority} field. */
         public int priority() { return FMOD_ASYNCREADINFO.npriority(address()); }
         /** @return the value of the {@code userdata} field. */
-        @NativeType("void *")
-        public long userdata() { return FMOD_ASYNCREADINFO.nuserdata(address()); }
+        public @NativeType("void *") long userdata() { return FMOD_ASYNCREADINFO.nuserdata(address()); }
         /** @return a {@link ByteBuffer} view of the data pointed to by the {@code buffer} field. */
-        @NativeType("void *")
-        public ByteBuffer buffer() { return FMOD_ASYNCREADINFO.nbuffer(address()); }
+        public @NativeType("void *") ByteBuffer buffer() { return FMOD_ASYNCREADINFO.nbuffer(address()); }
         /** @return the value of the {@code bytesread} field. */
-        @NativeType("unsigned int")
-        public int bytesread() { return FMOD_ASYNCREADINFO.nbytesread(address()); }
+        public @NativeType("unsigned int") int bytesread() { return FMOD_ASYNCREADINFO.nbytesread(address()); }
         /** @return the value of the {@code done} field. */
         public FMOD_FILE_ASYNCDONE_FUNC done() { return FMOD_ASYNCREADINFO.ndone(address()); }
 
@@ -404,7 +394,7 @@ public class FMOD_ASYNCREADINFO extends Struct<FMOD_ASYNCREADINFO> implements Na
         /** Sets the address of the specified {@link ByteBuffer} to the {@code buffer} field. */
         public FMOD_ASYNCREADINFO.Buffer buffer(@NativeType("void *") ByteBuffer value) { FMOD_ASYNCREADINFO.nbuffer(address(), value); return this; }
         /** Sets the specified value to the {@code done} field. */
-        public FMOD_ASYNCREADINFO.Buffer done(@NativeType("FMOD_FILE_ASYNCDONE_FUNC") FMOD_FILE_ASYNCDONE_FUNCI value) { FMOD_ASYNCREADINFO.ndone(address(), value); return this; }
+        public FMOD_ASYNCREADINFO.Buffer done(FMOD_FILE_ASYNCDONE_FUNC value) { FMOD_ASYNCREADINFO.ndone(address(), value); return this; }
 
     }
 

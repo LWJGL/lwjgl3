@@ -13,7 +13,6 @@ import org.lwjgl.*;
 import org.lwjgl.system.*;
 
 import static org.lwjgl.system.MemoryUtil.*;
-import static org.lwjgl.system.MemoryStack.*;
 
 /**
  * <pre><code>
@@ -61,7 +60,6 @@ public class XrSpherefKHR extends XrSpheref {
     ) {
         center(center);
         radius(radius);
-
         return this;
     }
 
@@ -91,7 +89,7 @@ public class XrSpherefKHR extends XrSpheref {
 
     /** Returns a new {@code XrSpherefKHR} instance allocated with {@link BufferUtils}. */
     public static XrSpherefKHR create() {
-        ByteBuffer container = BufferUtils.createByteBuffer(SIZEOF);
+        var container = BufferUtils.createByteBuffer(SIZEOF);
         return new XrSpherefKHR(memAddress(container), container);
     }
 
@@ -129,7 +127,7 @@ public class XrSpherefKHR extends XrSpheref {
      * @param capacity the buffer capacity
      */
     public static XrSpherefKHR.Buffer create(int capacity) {
-        ByteBuffer container = __create(capacity, SIZEOF);
+        var container = __create(capacity, SIZEOF);
         return new Buffer(memAddress(container), container, -1, 0, capacity, capacity);
     }
 

@@ -8,41 +8,31 @@ package org.lwjgl.util.ktx;
 import org.jspecify.annotations.*;
 
 import org.lwjgl.system.*;
+import org.lwjgl.system.ffm.*;
 
 import static org.lwjgl.system.MemoryUtil.*;
+import static org.lwjgl.system.ffm.FFM.*;
 
 /** Callback function: {@link #invoke ktxStream_write} */
-public abstract class ktxStream_write extends Callback implements ktxStream_writeI {
+@FunctionalInterface
+@NativeType("ktxStream_write")
+public interface ktxStream_write extends Callback {
 
-    /**
-     * Creates a {@code ktxStream_write} instance from the specified function pointer.
-     *
-     * @return the new {@code ktxStream_write}
-     */
-    public static ktxStream_write create(long functionPointer) { return create(Callback.get(functionPointer), functionPointer); }
+    UpcallBinder<ktxStream_write> $ = ffmUpcall(ktxStream_write.class, KTX.LazyInit.BINDER_CONFIG);
+
+    @Override
+    default UpcallBinder<ktxStream_write> binder() { return $; }
+
+    /** Creates a {@code ktxStream_write} instance from the specified function pointer. */
+    static ktxStream_write create(long functionPointer) { return $.container(Upcalls.get(functionPointer), functionPointer); }
 
     /** Like {@link #create(long) create}, but returns {@code null} if {@code functionPointer} is {@code NULL}. */
-    public static @Nullable ktxStream_write createSafe(long functionPointer) { return functionPointer == NULL ? null : create(functionPointer); }
+    static @Nullable ktxStream_write createSafe(long functionPointer) { return functionPointer == NULL ? null : create(functionPointer); }
 
-    /** Creates a {@code ktxStream_write} instance that delegates to the specified {@code ktxStream_writeI} instance. */
-    public static ktxStream_write create(ktxStream_writeI instance) { return create(instance, instance.address()); }
+    /** Creates a {@code ktxStream_write} instance that delegates to the specified callback. */
+    static ktxStream_write create(ktxStream_write instance) { return $.container(instance, instance.address()); }
 
-    private static ktxStream_write create(ktxStream_writeI instance, long functionPointer) {
-        return instance instanceof ktxStream_write
-            ? (ktxStream_write)instance
-            : new ktxStream_write(functionPointer) {
-                @Override public int invoke(long str, long src, long size, long count) {
-                    return instance.invoke(str, src, size, count);
-                }
-            };
-    }
-
-    protected ktxStream_write() {
-        super(DESCRIPTOR);
-    }
-
-    ktxStream_write(long functionPointer) {
-        super(functionPointer);
-    }
+    /** {@code KTX_error_code (* ktxStream_write) (ktxStream * str, void const * src, ktx_size_t const size, ktx_size_t const count)} */
+    @FFMUnsigned @NativeType("KTX_error_code") int invoke(@FFMPointer @NativeType("ktxStream *") long str, @FFMPointer @NativeType("void const *") long src, @FFMPointer @NativeType("ktx_size_t const") long size, @FFMPointer @NativeType("ktx_size_t const") long count);
 
 }

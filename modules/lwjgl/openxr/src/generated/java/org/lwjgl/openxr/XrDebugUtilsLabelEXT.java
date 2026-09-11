@@ -14,7 +14,6 @@ import org.lwjgl.system.*;
 
 import static org.lwjgl.system.Checks.*;
 import static org.lwjgl.system.MemoryUtil.*;
-import static org.lwjgl.system.MemoryStack.*;
 
 /**
  * <pre>{@code
@@ -39,7 +38,7 @@ public class XrDebugUtilsLabelEXT extends Struct<XrDebugUtilsLabelEXT> implement
         LABELNAME;
 
     static {
-        Layout layout = __struct(
+        var layout = __struct(
             __member(4),
             __member(POINTER_SIZE),
             __member(POINTER_SIZE)
@@ -69,24 +68,21 @@ public class XrDebugUtilsLabelEXT extends Struct<XrDebugUtilsLabelEXT> implement
      * <p>The created instance holds a strong reference to the container object.</p>
      */
     public XrDebugUtilsLabelEXT(ByteBuffer container) {
-        super(memAddress(container), __checkContainer(container, SIZEOF));
+        __checkContainer(container, SIZEOF);
+        super(memAddress(container), container);
     }
 
     @Override
     public int sizeof() { return SIZEOF; }
 
     /** @return the value of the {@code type} field. */
-    @NativeType("XrStructureType")
-    public int type() { return ntype(address()); }
+    public @NativeType("XrStructureType") int type() { return ntype(address()); }
     /** @return the value of the {@code next} field. */
-    @NativeType("void const *")
-    public long next() { return nnext(address()); }
+    public @NativeType("void const *") long next() { return nnext(address()); }
     /** @return a {@link ByteBuffer} view of the null-terminated string pointed to by the {@code labelName} field. */
-    @NativeType("char const *")
-    public ByteBuffer labelName() { return nlabelName(address()); }
+    public @NativeType("char const *") ByteBuffer labelName() { return nlabelName(address()); }
     /** @return the null-terminated string pointed to by the {@code labelName} field. */
-    @NativeType("char const *")
-    public String labelNameString() { return nlabelNameString(address()); }
+    public @NativeType("char const *") String labelNameString() { return nlabelNameString(address()); }
 
     /** Sets the specified value to the {@code type} field. */
     public XrDebugUtilsLabelEXT type(@NativeType("XrStructureType") int value) { ntype(address(), value); return this; }
@@ -106,7 +102,6 @@ public class XrDebugUtilsLabelEXT extends Struct<XrDebugUtilsLabelEXT> implement
         type(type);
         next(next);
         labelName(labelName);
-
         return this;
     }
 
@@ -136,7 +131,7 @@ public class XrDebugUtilsLabelEXT extends Struct<XrDebugUtilsLabelEXT> implement
 
     /** Returns a new {@code XrDebugUtilsLabelEXT} instance allocated with {@link BufferUtils}. */
     public static XrDebugUtilsLabelEXT create() {
-        ByteBuffer container = BufferUtils.createByteBuffer(SIZEOF);
+        var container = BufferUtils.createByteBuffer(SIZEOF);
         return new XrDebugUtilsLabelEXT(memAddress(container), container);
     }
 
@@ -174,7 +169,7 @@ public class XrDebugUtilsLabelEXT extends Struct<XrDebugUtilsLabelEXT> implement
      * @param capacity the buffer capacity
      */
     public static XrDebugUtilsLabelEXT.Buffer create(int capacity) {
-        ByteBuffer container = __create(capacity, SIZEOF);
+        var container = __create(capacity, SIZEOF);
         return new Buffer(memAddress(container), container, -1, 0, capacity, capacity);
     }
 
@@ -233,13 +228,13 @@ public class XrDebugUtilsLabelEXT extends Struct<XrDebugUtilsLabelEXT> implement
 
     // -----------------------------------
 
-    /** Unsafe version of {@link #type}. */
+    /** Unsafe version of {@link #type() type}. */
     public static int ntype(long struct) { return memGetInt(struct + XrDebugUtilsLabelEXT.TYPE); }
-    /** Unsafe version of {@link #next}. */
+    /** Unsafe version of {@link #next() next}. */
     public static long nnext(long struct) { return memGetAddress(struct + XrDebugUtilsLabelEXT.NEXT); }
-    /** Unsafe version of {@link #labelName}. */
+    /** Unsafe version of {@link #labelName() labelName}. */
     public static ByteBuffer nlabelName(long struct) { return memByteBufferNT1(memGetAddress(struct + XrDebugUtilsLabelEXT.LABELNAME)); }
-    /** Unsafe version of {@link #labelNameString}. */
+    /** Unsafe version of {@link #labelNameString() labelNameString}. */
     public static String nlabelNameString(long struct) { return memUTF8(memGetAddress(struct + XrDebugUtilsLabelEXT.LABELNAME)); }
 
     /** Unsafe version of {@link #type(int) type}. */
@@ -248,7 +243,9 @@ public class XrDebugUtilsLabelEXT extends Struct<XrDebugUtilsLabelEXT> implement
     public static void nnext(long struct, long value) { memPutAddress(struct + XrDebugUtilsLabelEXT.NEXT, value); }
     /** Unsafe version of {@link #labelName(ByteBuffer) labelName}. */
     public static void nlabelName(long struct, ByteBuffer value) {
-        if (CHECKS) { checkNT1(value); }
+        if (CHECKS) {
+            checkNT1(value);
+        }
         memPutAddress(struct + XrDebugUtilsLabelEXT.LABELNAME, memAddress(value));
     }
 
@@ -305,17 +302,13 @@ public class XrDebugUtilsLabelEXT extends Struct<XrDebugUtilsLabelEXT> implement
         }
 
         /** @return the value of the {@code type} field. */
-        @NativeType("XrStructureType")
-        public int type() { return XrDebugUtilsLabelEXT.ntype(address()); }
+        public @NativeType("XrStructureType") int type() { return XrDebugUtilsLabelEXT.ntype(address()); }
         /** @return the value of the {@code next} field. */
-        @NativeType("void const *")
-        public long next() { return XrDebugUtilsLabelEXT.nnext(address()); }
+        public @NativeType("void const *") long next() { return XrDebugUtilsLabelEXT.nnext(address()); }
         /** @return a {@link ByteBuffer} view of the null-terminated string pointed to by the {@code labelName} field. */
-        @NativeType("char const *")
-        public ByteBuffer labelName() { return XrDebugUtilsLabelEXT.nlabelName(address()); }
+        public @NativeType("char const *") ByteBuffer labelName() { return XrDebugUtilsLabelEXT.nlabelName(address()); }
         /** @return the null-terminated string pointed to by the {@code labelName} field. */
-        @NativeType("char const *")
-        public String labelNameString() { return XrDebugUtilsLabelEXT.nlabelNameString(address()); }
+        public @NativeType("char const *") String labelNameString() { return XrDebugUtilsLabelEXT.nlabelNameString(address()); }
 
         /** Sets the specified value to the {@code type} field. */
         public XrDebugUtilsLabelEXT.Buffer type(@NativeType("XrStructureType") int value) { XrDebugUtilsLabelEXT.ntype(address(), value); return this; }

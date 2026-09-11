@@ -13,7 +13,6 @@ import org.lwjgl.*;
 import org.lwjgl.system.*;
 
 import static org.lwjgl.system.MemoryUtil.*;
-import static org.lwjgl.system.MemoryStack.*;
 
 /**
  * <pre>{@code
@@ -38,7 +37,7 @@ public class VkDescriptorImageInfo extends Struct<VkDescriptorImageInfo> impleme
         IMAGELAYOUT;
 
     static {
-        Layout layout = __struct(
+        var layout = __struct(
             __member(8),
             __member(8),
             __member(4)
@@ -68,21 +67,19 @@ public class VkDescriptorImageInfo extends Struct<VkDescriptorImageInfo> impleme
      * <p>The created instance holds a strong reference to the container object.</p>
      */
     public VkDescriptorImageInfo(ByteBuffer container) {
-        super(memAddress(container), __checkContainer(container, SIZEOF));
+        __checkContainer(container, SIZEOF);
+        super(memAddress(container), container);
     }
 
     @Override
     public int sizeof() { return SIZEOF; }
 
     /** @return the value of the {@code sampler} field. */
-    @NativeType("VkSampler")
-    public long sampler() { return nsampler(address()); }
+    public @NativeType("VkSampler") long sampler() { return nsampler(address()); }
     /** @return the value of the {@code imageView} field. */
-    @NativeType("VkImageView")
-    public long imageView() { return nimageView(address()); }
+    public @NativeType("VkImageView") long imageView() { return nimageView(address()); }
     /** @return the value of the {@code imageLayout} field. */
-    @NativeType("VkImageLayout")
-    public int imageLayout() { return nimageLayout(address()); }
+    public @NativeType("VkImageLayout") int imageLayout() { return nimageLayout(address()); }
 
     /** Sets the specified value to the {@code sampler} field. */
     public VkDescriptorImageInfo sampler(@NativeType("VkSampler") long value) { nsampler(address(), value); return this; }
@@ -100,7 +97,6 @@ public class VkDescriptorImageInfo extends Struct<VkDescriptorImageInfo> impleme
         sampler(sampler);
         imageView(imageView);
         imageLayout(imageLayout);
-
         return this;
     }
 
@@ -130,7 +126,7 @@ public class VkDescriptorImageInfo extends Struct<VkDescriptorImageInfo> impleme
 
     /** Returns a new {@code VkDescriptorImageInfo} instance allocated with {@link BufferUtils}. */
     public static VkDescriptorImageInfo create() {
-        ByteBuffer container = BufferUtils.createByteBuffer(SIZEOF);
+        var container = BufferUtils.createByteBuffer(SIZEOF);
         return new VkDescriptorImageInfo(memAddress(container), container);
     }
 
@@ -168,7 +164,7 @@ public class VkDescriptorImageInfo extends Struct<VkDescriptorImageInfo> impleme
      * @param capacity the buffer capacity
      */
     public static VkDescriptorImageInfo.Buffer create(int capacity) {
-        ByteBuffer container = __create(capacity, SIZEOF);
+        var container = __create(capacity, SIZEOF);
         return new Buffer(memAddress(container), container, -1, 0, capacity, capacity);
     }
 
@@ -227,11 +223,11 @@ public class VkDescriptorImageInfo extends Struct<VkDescriptorImageInfo> impleme
 
     // -----------------------------------
 
-    /** Unsafe version of {@link #sampler}. */
+    /** Unsafe version of {@link #sampler() sampler}. */
     public static long nsampler(long struct) { return memGetLong(struct + VkDescriptorImageInfo.SAMPLER); }
-    /** Unsafe version of {@link #imageView}. */
+    /** Unsafe version of {@link #imageView() imageView}. */
     public static long nimageView(long struct) { return memGetLong(struct + VkDescriptorImageInfo.IMAGEVIEW); }
-    /** Unsafe version of {@link #imageLayout}. */
+    /** Unsafe version of {@link #imageLayout() imageLayout}. */
     public static int nimageLayout(long struct) { return memGetInt(struct + VkDescriptorImageInfo.IMAGELAYOUT); }
 
     /** Unsafe version of {@link #sampler(long) sampler}. */
@@ -285,14 +281,11 @@ public class VkDescriptorImageInfo extends Struct<VkDescriptorImageInfo> impleme
         }
 
         /** @return the value of the {@code sampler} field. */
-        @NativeType("VkSampler")
-        public long sampler() { return VkDescriptorImageInfo.nsampler(address()); }
+        public @NativeType("VkSampler") long sampler() { return VkDescriptorImageInfo.nsampler(address()); }
         /** @return the value of the {@code imageView} field. */
-        @NativeType("VkImageView")
-        public long imageView() { return VkDescriptorImageInfo.nimageView(address()); }
+        public @NativeType("VkImageView") long imageView() { return VkDescriptorImageInfo.nimageView(address()); }
         /** @return the value of the {@code imageLayout} field. */
-        @NativeType("VkImageLayout")
-        public int imageLayout() { return VkDescriptorImageInfo.nimageLayout(address()); }
+        public @NativeType("VkImageLayout") int imageLayout() { return VkDescriptorImageInfo.nimageLayout(address()); }
 
         /** Sets the specified value to the {@code sampler} field. */
         public VkDescriptorImageInfo.Buffer sampler(@NativeType("VkSampler") long value) { VkDescriptorImageInfo.nsampler(address(), value); return this; }

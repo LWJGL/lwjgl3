@@ -13,7 +13,6 @@ import org.lwjgl.*;
 import org.lwjgl.system.*;
 
 import static org.lwjgl.system.MemoryUtil.*;
-import static org.lwjgl.system.MemoryStack.*;
 
 /**
  * <pre><code>
@@ -38,7 +37,7 @@ public class XrSpatialAnchorCompletionResultML extends Struct<XrSpatialAnchorCom
     static {
         XrUuidEXT.createSafe(NULL);
 
-        Layout layout = __struct(
+        var layout = __struct(
             __member(XrUuidEXT.SIZEOF, XrUuidEXT.ALIGNOF),
             __member(4)
         );
@@ -66,7 +65,8 @@ public class XrSpatialAnchorCompletionResultML extends Struct<XrSpatialAnchorCom
      * <p>The created instance holds a strong reference to the container object.</p>
      */
     public XrSpatialAnchorCompletionResultML(ByteBuffer container) {
-        super(memAddress(container), __checkContainer(container, SIZEOF));
+        __checkContainer(container, SIZEOF);
+        super(memAddress(container), container);
     }
 
     @Override
@@ -75,8 +75,7 @@ public class XrSpatialAnchorCompletionResultML extends Struct<XrSpatialAnchorCom
     /** @return a {@link XrUuidEXT} view of the {@code uuid} field. */
     public XrUuidEXT uuid() { return nuuid(address()); }
     /** @return the value of the {@code result} field. */
-    @NativeType("XrResult")
-    public int result() { return nresult(address()); }
+    public @NativeType("XrResult") int result() { return nresult(address()); }
 
     /** Copies the specified {@link XrUuidEXT} to the {@code uuid} field. */
     public XrSpatialAnchorCompletionResultML uuid(XrUuidEXT value) { nuuid(address(), value); return this; }
@@ -92,7 +91,6 @@ public class XrSpatialAnchorCompletionResultML extends Struct<XrSpatialAnchorCom
     ) {
         uuid(uuid);
         result(result);
-
         return this;
     }
 
@@ -122,7 +120,7 @@ public class XrSpatialAnchorCompletionResultML extends Struct<XrSpatialAnchorCom
 
     /** Returns a new {@code XrSpatialAnchorCompletionResultML} instance allocated with {@link BufferUtils}. */
     public static XrSpatialAnchorCompletionResultML create() {
-        ByteBuffer container = BufferUtils.createByteBuffer(SIZEOF);
+        var container = BufferUtils.createByteBuffer(SIZEOF);
         return new XrSpatialAnchorCompletionResultML(memAddress(container), container);
     }
 
@@ -160,7 +158,7 @@ public class XrSpatialAnchorCompletionResultML extends Struct<XrSpatialAnchorCom
      * @param capacity the buffer capacity
      */
     public static XrSpatialAnchorCompletionResultML.Buffer create(int capacity) {
-        ByteBuffer container = __create(capacity, SIZEOF);
+        var container = __create(capacity, SIZEOF);
         return new Buffer(memAddress(container), container, -1, 0, capacity, capacity);
     }
 
@@ -219,9 +217,9 @@ public class XrSpatialAnchorCompletionResultML extends Struct<XrSpatialAnchorCom
 
     // -----------------------------------
 
-    /** Unsafe version of {@link #uuid}. */
+    /** Unsafe version of {@link #uuid() uuid}. */
     public static XrUuidEXT nuuid(long struct) { return XrUuidEXT.create(struct + XrSpatialAnchorCompletionResultML.UUID); }
-    /** Unsafe version of {@link #result}. */
+    /** Unsafe version of {@link #result() result}. */
     public static int nresult(long struct) { return memGetInt(struct + XrSpatialAnchorCompletionResultML.RESULT); }
 
     /** Unsafe version of {@link #uuid(XrUuidEXT) uuid}. */
@@ -275,8 +273,7 @@ public class XrSpatialAnchorCompletionResultML extends Struct<XrSpatialAnchorCom
         /** @return a {@link XrUuidEXT} view of the {@code uuid} field. */
         public XrUuidEXT uuid() { return XrSpatialAnchorCompletionResultML.nuuid(address()); }
         /** @return the value of the {@code result} field. */
-        @NativeType("XrResult")
-        public int result() { return XrSpatialAnchorCompletionResultML.nresult(address()); }
+        public @NativeType("XrResult") int result() { return XrSpatialAnchorCompletionResultML.nresult(address()); }
 
         /** Copies the specified {@link XrUuidEXT} to the {@code uuid} field. */
         public XrSpatialAnchorCompletionResultML.Buffer uuid(XrUuidEXT value) { XrSpatialAnchorCompletionResultML.nuuid(address(), value); return this; }

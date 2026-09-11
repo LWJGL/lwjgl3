@@ -41,7 +41,7 @@ public class FT_Glyph extends Struct<FT_Glyph> {
     static {
         FT_Vector.createSafe(NULL);
 
-        Layout layout = __struct(
+        var layout = __struct(
             __member(POINTER_SIZE),
             __member(POINTER_SIZE),
             __member(4),
@@ -73,18 +73,17 @@ public class FT_Glyph extends Struct<FT_Glyph> {
      * <p>The created instance holds a strong reference to the container object.</p>
      */
     public FT_Glyph(ByteBuffer container) {
-        super(memAddress(container), __checkContainer(container, SIZEOF));
+        __checkContainer(container, SIZEOF);
+        super(memAddress(container), container);
     }
 
     @Override
     public int sizeof() { return SIZEOF; }
 
     /** @return the value of the {@code library} field. */
-    @NativeType("FT_Library")
-    public long library() { return nlibrary(address()); }
+    public @NativeType("FT_Library") long library() { return nlibrary(address()); }
     /** @return the value of the {@code format} field. */
-    @NativeType("FT_Glyph_Format")
-    public int format() { return nformat(address()); }
+    public @NativeType("FT_Glyph_Format") int format() { return nformat(address()); }
     /** @return a {@link FT_Vector} view of the {@code advance} field. */
     public FT_Vector advance() { return nadvance(address()); }
 
@@ -117,12 +116,12 @@ public class FT_Glyph extends Struct<FT_Glyph> {
 
     // -----------------------------------
 
-    /** Unsafe version of {@link #library}. */
+    /** Unsafe version of {@link #library() library}. */
     public static long nlibrary(long struct) { return memGetAddress(struct + FT_Glyph.LIBRARY); }
     static long nclazz(long struct) { return memGetAddress(struct + FT_Glyph.CLAZZ); }
-    /** Unsafe version of {@link #format}. */
+    /** Unsafe version of {@link #format() format}. */
     public static int nformat(long struct) { return memGetInt(struct + FT_Glyph.FORMAT); }
-    /** Unsafe version of {@link #advance}. */
+    /** Unsafe version of {@link #advance() advance}. */
     public static FT_Vector nadvance(long struct) { return FT_Vector.create(struct + FT_Glyph.ADVANCE); }
 
     // -----------------------------------
@@ -169,11 +168,9 @@ public class FT_Glyph extends Struct<FT_Glyph> {
         }
 
         /** @return the value of the {@code library} field. */
-        @NativeType("FT_Library")
-        public long library() { return FT_Glyph.nlibrary(address()); }
+        public @NativeType("FT_Library") long library() { return FT_Glyph.nlibrary(address()); }
         /** @return the value of the {@code format} field. */
-        @NativeType("FT_Glyph_Format")
-        public int format() { return FT_Glyph.nformat(address()); }
+        public @NativeType("FT_Glyph_Format") int format() { return FT_Glyph.nformat(address()); }
         /** @return a {@link FT_Vector} view of the {@code advance} field. */
         public FT_Vector advance() { return FT_Glyph.nadvance(address()); }
 

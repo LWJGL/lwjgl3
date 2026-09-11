@@ -14,7 +14,6 @@ import org.lwjgl.system.*;
 
 import static org.lwjgl.system.Checks.*;
 import static org.lwjgl.system.MemoryUtil.*;
-import static org.lwjgl.system.MemoryStack.*;
 
 /**
  * <pre>{@code
@@ -41,7 +40,7 @@ public class XrCompositionLayerBaseHeader extends Struct<XrCompositionLayerBaseH
         SPACE;
 
     static {
-        Layout layout = __struct(
+        var layout = __struct(
             __member(4),
             __member(POINTER_SIZE),
             __member(8),
@@ -73,24 +72,21 @@ public class XrCompositionLayerBaseHeader extends Struct<XrCompositionLayerBaseH
      * <p>The created instance holds a strong reference to the container object.</p>
      */
     public XrCompositionLayerBaseHeader(ByteBuffer container) {
-        super(memAddress(container), __checkContainer(container, SIZEOF));
+        __checkContainer(container, SIZEOF);
+        super(memAddress(container), container);
     }
 
     @Override
     public int sizeof() { return SIZEOF; }
 
     /** @return the value of the {@code type} field. */
-    @NativeType("XrStructureType")
-    public int type() { return ntype(address()); }
+    public @NativeType("XrStructureType") int type() { return ntype(address()); }
     /** @return the value of the {@code next} field. */
-    @NativeType("void const *")
-    public long next() { return nnext(address()); }
+    public @NativeType("void const *") long next() { return nnext(address()); }
     /** @return the value of the {@code layerFlags} field. */
-    @NativeType("XrCompositionLayerFlags")
-    public long layerFlags() { return nlayerFlags(address()); }
+    public @NativeType("XrCompositionLayerFlags") long layerFlags() { return nlayerFlags(address()); }
     /** @return the value of the {@code space} field. */
-    @NativeType("XrSpace")
-    public long space() { return nspace(address()); }
+    public @NativeType("XrSpace") long space() { return nspace(address()); }
 
     /** Sets the specified value to the {@code type} field. */
     public XrCompositionLayerBaseHeader type(@NativeType("XrStructureType") int value) { ntype(address(), value); return this; }
@@ -124,7 +120,6 @@ public class XrCompositionLayerBaseHeader extends Struct<XrCompositionLayerBaseH
         next(next);
         layerFlags(layerFlags);
         space(space);
-
         return this;
     }
 
@@ -154,7 +149,7 @@ public class XrCompositionLayerBaseHeader extends Struct<XrCompositionLayerBaseH
 
     /** Returns a new {@code XrCompositionLayerBaseHeader} instance allocated with {@link BufferUtils}. */
     public static XrCompositionLayerBaseHeader create() {
-        ByteBuffer container = BufferUtils.createByteBuffer(SIZEOF);
+        var container = BufferUtils.createByteBuffer(SIZEOF);
         return new XrCompositionLayerBaseHeader(memAddress(container), container);
     }
 
@@ -237,7 +232,7 @@ public class XrCompositionLayerBaseHeader extends Struct<XrCompositionLayerBaseH
      * @param capacity the buffer capacity
      */
     public static XrCompositionLayerBaseHeader.Buffer create(int capacity) {
-        ByteBuffer container = __create(capacity, SIZEOF);
+        var container = __create(capacity, SIZEOF);
         return new Buffer(memAddress(container), container, -1, 0, capacity, capacity);
     }
 
@@ -341,13 +336,13 @@ public class XrCompositionLayerBaseHeader extends Struct<XrCompositionLayerBaseH
 
     // -----------------------------------
 
-    /** Unsafe version of {@link #type}. */
+    /** Unsafe version of {@link #type() type}. */
     public static int ntype(long struct) { return memGetInt(struct + XrCompositionLayerBaseHeader.TYPE); }
-    /** Unsafe version of {@link #next}. */
+    /** Unsafe version of {@link #next() next}. */
     public static long nnext(long struct) { return memGetAddress(struct + XrCompositionLayerBaseHeader.NEXT); }
-    /** Unsafe version of {@link #layerFlags}. */
+    /** Unsafe version of {@link #layerFlags() layerFlags}. */
     public static long nlayerFlags(long struct) { return memGetLong(struct + XrCompositionLayerBaseHeader.LAYERFLAGS); }
-    /** Unsafe version of {@link #space}. */
+    /** Unsafe version of {@link #space() space}. */
     public static long nspace(long struct) { return memGetAddress(struct + XrCompositionLayerBaseHeader.SPACE); }
 
     /** Unsafe version of {@link #type(int) type}. */
@@ -412,17 +407,13 @@ public class XrCompositionLayerBaseHeader extends Struct<XrCompositionLayerBaseH
         }
 
         /** @return the value of the {@code type} field. */
-        @NativeType("XrStructureType")
-        public int type() { return XrCompositionLayerBaseHeader.ntype(address()); }
+        public @NativeType("XrStructureType") int type() { return XrCompositionLayerBaseHeader.ntype(address()); }
         /** @return the value of the {@code next} field. */
-        @NativeType("void const *")
-        public long next() { return XrCompositionLayerBaseHeader.nnext(address()); }
+        public @NativeType("void const *") long next() { return XrCompositionLayerBaseHeader.nnext(address()); }
         /** @return the value of the {@code layerFlags} field. */
-        @NativeType("XrCompositionLayerFlags")
-        public long layerFlags() { return XrCompositionLayerBaseHeader.nlayerFlags(address()); }
+        public @NativeType("XrCompositionLayerFlags") long layerFlags() { return XrCompositionLayerBaseHeader.nlayerFlags(address()); }
         /** @return the value of the {@code space} field. */
-        @NativeType("XrSpace")
-        public long space() { return XrCompositionLayerBaseHeader.nspace(address()); }
+        public @NativeType("XrSpace") long space() { return XrCompositionLayerBaseHeader.nspace(address()); }
 
         /** Sets the specified value to the {@code type} field. */
         public XrCompositionLayerBaseHeader.Buffer type(@NativeType("XrStructureType") int value) { XrCompositionLayerBaseHeader.ntype(address(), value); return this; }

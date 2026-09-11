@@ -7,15 +7,25 @@ package org.lwjgl.vulkan;
 
 import org.jspecify.annotations.*;
 
+import java.lang.foreign.*;
 import java.nio.*;
 
 import org.lwjgl.system.*;
+import org.lwjgl.system.ffm.*;
 
 import static org.lwjgl.system.Checks.*;
-import static org.lwjgl.system.JNI.*;
 import static org.lwjgl.system.MemoryUtil.*;
+import static org.lwjgl.system.ffm.FFM.*;
 
 public class ARMPerformanceCountersByRegion {
+
+    public static final Binding $ = ffmGenerate(Binding.class, VK.LIBRARY_CONFIG);
+
+    @FFMFunctionAddress
+    @FFMPrefix("vk")
+    public interface Binding {
+        int EnumeratePhysicalDeviceQueueFamilyPerformanceCountersByRegionARM(MemorySegment __functionAddress, @FFMPointer long physicalDevice, @FFMUnsigned int queueFamilyIndex, @FFMPointer long pCounterCount, @FFMNullable @FFMPointer long pCounters, @FFMNullable @FFMPointer long pCounterDescriptions);
+    }
 
     public static final int VK_ARM_PERFORMANCE_COUNTERS_BY_REGION_SPEC_VERSION = 1;
 
@@ -36,35 +46,18 @@ public class ARMPerformanceCountersByRegion {
 
     /** {@code VkResult vkEnumeratePhysicalDeviceQueueFamilyPerformanceCountersByRegionARM(VkPhysicalDevice physicalDevice, uint32_t queueFamilyIndex, uint32_t * pCounterCount, VkPerformanceCounterARM * pCounters, VkPerformanceCounterDescriptionARM * pCounterDescriptions)} */
     public static int nvkEnumeratePhysicalDeviceQueueFamilyPerformanceCountersByRegionARM(VkPhysicalDevice physicalDevice, int queueFamilyIndex, long pCounterCount, long pCounters, long pCounterDescriptions) {
-        long __functionAddress = physicalDevice.getCapabilities().vkEnumeratePhysicalDeviceQueueFamilyPerformanceCountersByRegionARM;
-        if (CHECKS) {
-            check(__functionAddress);
-        }
-        return callPPPPI(physicalDevice.address(), queueFamilyIndex, pCounterCount, pCounters, pCounterDescriptions, __functionAddress);
+        var __functionAddress = physicalDevice.capabilities().vkEnumeratePhysicalDeviceQueueFamilyPerformanceCountersByRegionARM;
+        return $.EnumeratePhysicalDeviceQueueFamilyPerformanceCountersByRegionARM(__functionAddress, physicalDevice.address(), queueFamilyIndex, pCounterCount, pCounters, pCounterDescriptions);
     }
 
     /** {@code VkResult vkEnumeratePhysicalDeviceQueueFamilyPerformanceCountersByRegionARM(VkPhysicalDevice physicalDevice, uint32_t queueFamilyIndex, uint32_t * pCounterCount, VkPerformanceCounterARM * pCounters, VkPerformanceCounterDescriptionARM * pCounterDescriptions)} */
-    @NativeType("VkResult")
-    public static int vkEnumeratePhysicalDeviceQueueFamilyPerformanceCountersByRegionARM(VkPhysicalDevice physicalDevice, @NativeType("uint32_t") int queueFamilyIndex, @NativeType("uint32_t *") IntBuffer pCounterCount, @NativeType("VkPerformanceCounterARM *") VkPerformanceCounterARM.@Nullable Buffer pCounters, @NativeType("VkPerformanceCounterDescriptionARM *") VkPerformanceCounterDescriptionARM.@Nullable Buffer pCounterDescriptions) {
+    public static @NativeType("VkResult") int vkEnumeratePhysicalDeviceQueueFamilyPerformanceCountersByRegionARM(VkPhysicalDevice physicalDevice, @NativeType("uint32_t") int queueFamilyIndex, @NativeType("uint32_t *") IntBuffer pCounterCount, @NativeType("VkPerformanceCounterARM *") VkPerformanceCounterARM.@Nullable Buffer pCounters, @NativeType("VkPerformanceCounterDescriptionARM *") VkPerformanceCounterDescriptionARM.@Nullable Buffer pCounterDescriptions) {
         if (CHECKS) {
             check(pCounterCount, 1);
             checkSafe(pCounters, pCounterCount.get(pCounterCount.position()));
             checkSafe(pCounterDescriptions, pCounterCount.get(pCounterCount.position()));
         }
         return nvkEnumeratePhysicalDeviceQueueFamilyPerformanceCountersByRegionARM(physicalDevice, queueFamilyIndex, memAddress(pCounterCount), memAddressSafe(pCounters), memAddressSafe(pCounterDescriptions));
-    }
-
-    /** {@code VkResult vkEnumeratePhysicalDeviceQueueFamilyPerformanceCountersByRegionARM(VkPhysicalDevice physicalDevice, uint32_t queueFamilyIndex, uint32_t * pCounterCount, VkPerformanceCounterARM * pCounters, VkPerformanceCounterDescriptionARM * pCounterDescriptions)} */
-    @NativeType("VkResult")
-    public static int vkEnumeratePhysicalDeviceQueueFamilyPerformanceCountersByRegionARM(VkPhysicalDevice physicalDevice, @NativeType("uint32_t") int queueFamilyIndex, @NativeType("uint32_t *") int[] pCounterCount, @NativeType("VkPerformanceCounterARM *") VkPerformanceCounterARM.@Nullable Buffer pCounters, @NativeType("VkPerformanceCounterDescriptionARM *") VkPerformanceCounterDescriptionARM.@Nullable Buffer pCounterDescriptions) {
-        long __functionAddress = physicalDevice.getCapabilities().vkEnumeratePhysicalDeviceQueueFamilyPerformanceCountersByRegionARM;
-        if (CHECKS) {
-            check(__functionAddress);
-            check(pCounterCount, 1);
-            checkSafe(pCounters, pCounterCount[0]);
-            checkSafe(pCounterDescriptions, pCounterCount[0]);
-        }
-        return callPPPPI(physicalDevice.address(), queueFamilyIndex, pCounterCount, memAddressSafe(pCounters), memAddressSafe(pCounterDescriptions), __functionAddress);
     }
 
 }

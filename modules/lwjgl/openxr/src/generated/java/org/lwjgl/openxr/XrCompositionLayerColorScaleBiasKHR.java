@@ -13,7 +13,6 @@ import org.lwjgl.*;
 import org.lwjgl.system.*;
 
 import static org.lwjgl.system.MemoryUtil.*;
-import static org.lwjgl.system.MemoryStack.*;
 
 /**
  * <pre><code>
@@ -42,7 +41,7 @@ public class XrCompositionLayerColorScaleBiasKHR extends Struct<XrCompositionLay
     static {
         XrColor4f.createSafe(NULL);
 
-        Layout layout = __struct(
+        var layout = __struct(
             __member(4),
             __member(POINTER_SIZE),
             __member(XrColor4f.SIZEOF, XrColor4f.ALIGNOF),
@@ -74,18 +73,17 @@ public class XrCompositionLayerColorScaleBiasKHR extends Struct<XrCompositionLay
      * <p>The created instance holds a strong reference to the container object.</p>
      */
     public XrCompositionLayerColorScaleBiasKHR(ByteBuffer container) {
-        super(memAddress(container), __checkContainer(container, SIZEOF));
+        __checkContainer(container, SIZEOF);
+        super(memAddress(container), container);
     }
 
     @Override
     public int sizeof() { return SIZEOF; }
 
     /** @return the value of the {@code type} field. */
-    @NativeType("XrStructureType")
-    public int type() { return ntype(address()); }
+    public @NativeType("XrStructureType") int type() { return ntype(address()); }
     /** @return the value of the {@code next} field. */
-    @NativeType("void const *")
-    public long next() { return nnext(address()); }
+    public @NativeType("void const *") long next() { return nnext(address()); }
     /** @return a {@link XrColor4f} view of the {@code colorScale} field. */
     public XrColor4f colorScale() { return ncolorScale(address()); }
     /** @return a {@link XrColor4f} view of the {@code colorBias} field. */
@@ -117,7 +115,6 @@ public class XrCompositionLayerColorScaleBiasKHR extends Struct<XrCompositionLay
         next(next);
         colorScale(colorScale);
         colorBias(colorBias);
-
         return this;
     }
 
@@ -147,7 +144,7 @@ public class XrCompositionLayerColorScaleBiasKHR extends Struct<XrCompositionLay
 
     /** Returns a new {@code XrCompositionLayerColorScaleBiasKHR} instance allocated with {@link BufferUtils}. */
     public static XrCompositionLayerColorScaleBiasKHR create() {
-        ByteBuffer container = BufferUtils.createByteBuffer(SIZEOF);
+        var container = BufferUtils.createByteBuffer(SIZEOF);
         return new XrCompositionLayerColorScaleBiasKHR(memAddress(container), container);
     }
 
@@ -185,7 +182,7 @@ public class XrCompositionLayerColorScaleBiasKHR extends Struct<XrCompositionLay
      * @param capacity the buffer capacity
      */
     public static XrCompositionLayerColorScaleBiasKHR.Buffer create(int capacity) {
-        ByteBuffer container = __create(capacity, SIZEOF);
+        var container = __create(capacity, SIZEOF);
         return new Buffer(memAddress(container), container, -1, 0, capacity, capacity);
     }
 
@@ -244,13 +241,13 @@ public class XrCompositionLayerColorScaleBiasKHR extends Struct<XrCompositionLay
 
     // -----------------------------------
 
-    /** Unsafe version of {@link #type}. */
+    /** Unsafe version of {@link #type() type}. */
     public static int ntype(long struct) { return memGetInt(struct + XrCompositionLayerColorScaleBiasKHR.TYPE); }
-    /** Unsafe version of {@link #next}. */
+    /** Unsafe version of {@link #next() next}. */
     public static long nnext(long struct) { return memGetAddress(struct + XrCompositionLayerColorScaleBiasKHR.NEXT); }
-    /** Unsafe version of {@link #colorScale}. */
+    /** Unsafe version of {@link #colorScale() colorScale}. */
     public static XrColor4f ncolorScale(long struct) { return XrColor4f.create(struct + XrCompositionLayerColorScaleBiasKHR.COLORSCALE); }
-    /** Unsafe version of {@link #colorBias}. */
+    /** Unsafe version of {@link #colorBias() colorBias}. */
     public static XrColor4f ncolorBias(long struct) { return XrColor4f.create(struct + XrCompositionLayerColorScaleBiasKHR.COLORBIAS); }
 
     /** Unsafe version of {@link #type(int) type}. */
@@ -306,11 +303,9 @@ public class XrCompositionLayerColorScaleBiasKHR extends Struct<XrCompositionLay
         }
 
         /** @return the value of the {@code type} field. */
-        @NativeType("XrStructureType")
-        public int type() { return XrCompositionLayerColorScaleBiasKHR.ntype(address()); }
+        public @NativeType("XrStructureType") int type() { return XrCompositionLayerColorScaleBiasKHR.ntype(address()); }
         /** @return the value of the {@code next} field. */
-        @NativeType("void const *")
-        public long next() { return XrCompositionLayerColorScaleBiasKHR.nnext(address()); }
+        public @NativeType("void const *") long next() { return XrCompositionLayerColorScaleBiasKHR.nnext(address()); }
         /** @return a {@link XrColor4f} view of the {@code colorScale} field. */
         public XrColor4f colorScale() { return XrCompositionLayerColorScaleBiasKHR.ncolorScale(address()); }
         /** @return a {@link XrColor4f} view of the {@code colorBias} field. */

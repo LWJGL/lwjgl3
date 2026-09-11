@@ -14,7 +14,6 @@ import org.lwjgl.system.*;
 
 import static org.lwjgl.system.Checks.*;
 import static org.lwjgl.system.MemoryUtil.*;
-import static org.lwjgl.system.MemoryStack.*;
 
 /**
  * <pre>{@code
@@ -43,7 +42,7 @@ public class XrPassthroughColorMapInterpolatedLutMETA extends Struct<XrPassthrou
         WEIGHT;
 
     static {
-        Layout layout = __struct(
+        var layout = __struct(
             __member(4),
             __member(POINTER_SIZE),
             __member(POINTER_SIZE),
@@ -77,24 +76,21 @@ public class XrPassthroughColorMapInterpolatedLutMETA extends Struct<XrPassthrou
      * <p>The created instance holds a strong reference to the container object.</p>
      */
     public XrPassthroughColorMapInterpolatedLutMETA(ByteBuffer container) {
-        super(memAddress(container), __checkContainer(container, SIZEOF));
+        __checkContainer(container, SIZEOF);
+        super(memAddress(container), container);
     }
 
     @Override
     public int sizeof() { return SIZEOF; }
 
     /** @return the value of the {@code type} field. */
-    @NativeType("XrStructureType")
-    public int type() { return ntype(address()); }
+    public @NativeType("XrStructureType") int type() { return ntype(address()); }
     /** @return the value of the {@code next} field. */
-    @NativeType("void const *")
-    public long next() { return nnext(address()); }
+    public @NativeType("void const *") long next() { return nnext(address()); }
     /** @return the value of the {@code sourceColorLut} field. */
-    @NativeType("XrPassthroughColorLutMETA")
-    public long sourceColorLut() { return nsourceColorLut(address()); }
+    public @NativeType("XrPassthroughColorLutMETA") long sourceColorLut() { return nsourceColorLut(address()); }
     /** @return the value of the {@code targetColorLut} field. */
-    @NativeType("XrPassthroughColorLutMETA")
-    public long targetColorLut() { return ntargetColorLut(address()); }
+    public @NativeType("XrPassthroughColorLutMETA") long targetColorLut() { return ntargetColorLut(address()); }
     /** @return the value of the {@code weight} field. */
     public float weight() { return nweight(address()); }
 
@@ -124,7 +120,6 @@ public class XrPassthroughColorMapInterpolatedLutMETA extends Struct<XrPassthrou
         sourceColorLut(sourceColorLut);
         targetColorLut(targetColorLut);
         weight(weight);
-
         return this;
     }
 
@@ -154,7 +149,7 @@ public class XrPassthroughColorMapInterpolatedLutMETA extends Struct<XrPassthrou
 
     /** Returns a new {@code XrPassthroughColorMapInterpolatedLutMETA} instance allocated with {@link BufferUtils}. */
     public static XrPassthroughColorMapInterpolatedLutMETA create() {
-        ByteBuffer container = BufferUtils.createByteBuffer(SIZEOF);
+        var container = BufferUtils.createByteBuffer(SIZEOF);
         return new XrPassthroughColorMapInterpolatedLutMETA(memAddress(container), container);
     }
 
@@ -192,7 +187,7 @@ public class XrPassthroughColorMapInterpolatedLutMETA extends Struct<XrPassthrou
      * @param capacity the buffer capacity
      */
     public static XrPassthroughColorMapInterpolatedLutMETA.Buffer create(int capacity) {
-        ByteBuffer container = __create(capacity, SIZEOF);
+        var container = __create(capacity, SIZEOF);
         return new Buffer(memAddress(container), container, -1, 0, capacity, capacity);
     }
 
@@ -251,15 +246,15 @@ public class XrPassthroughColorMapInterpolatedLutMETA extends Struct<XrPassthrou
 
     // -----------------------------------
 
-    /** Unsafe version of {@link #type}. */
+    /** Unsafe version of {@link #type() type}. */
     public static int ntype(long struct) { return memGetInt(struct + XrPassthroughColorMapInterpolatedLutMETA.TYPE); }
-    /** Unsafe version of {@link #next}. */
+    /** Unsafe version of {@link #next() next}. */
     public static long nnext(long struct) { return memGetAddress(struct + XrPassthroughColorMapInterpolatedLutMETA.NEXT); }
-    /** Unsafe version of {@link #sourceColorLut}. */
+    /** Unsafe version of {@link #sourceColorLut() sourceColorLut}. */
     public static long nsourceColorLut(long struct) { return memGetAddress(struct + XrPassthroughColorMapInterpolatedLutMETA.SOURCECOLORLUT); }
-    /** Unsafe version of {@link #targetColorLut}. */
+    /** Unsafe version of {@link #targetColorLut() targetColorLut}. */
     public static long ntargetColorLut(long struct) { return memGetAddress(struct + XrPassthroughColorMapInterpolatedLutMETA.TARGETCOLORLUT); }
-    /** Unsafe version of {@link #weight}. */
+    /** Unsafe version of {@link #weight() weight}. */
     public static float nweight(long struct) { return memGetFloat(struct + XrPassthroughColorMapInterpolatedLutMETA.WEIGHT); }
 
     /** Unsafe version of {@link #type(int) type}. */
@@ -327,17 +322,13 @@ public class XrPassthroughColorMapInterpolatedLutMETA extends Struct<XrPassthrou
         }
 
         /** @return the value of the {@code type} field. */
-        @NativeType("XrStructureType")
-        public int type() { return XrPassthroughColorMapInterpolatedLutMETA.ntype(address()); }
+        public @NativeType("XrStructureType") int type() { return XrPassthroughColorMapInterpolatedLutMETA.ntype(address()); }
         /** @return the value of the {@code next} field. */
-        @NativeType("void const *")
-        public long next() { return XrPassthroughColorMapInterpolatedLutMETA.nnext(address()); }
+        public @NativeType("void const *") long next() { return XrPassthroughColorMapInterpolatedLutMETA.nnext(address()); }
         /** @return the value of the {@code sourceColorLut} field. */
-        @NativeType("XrPassthroughColorLutMETA")
-        public long sourceColorLut() { return XrPassthroughColorMapInterpolatedLutMETA.nsourceColorLut(address()); }
+        public @NativeType("XrPassthroughColorLutMETA") long sourceColorLut() { return XrPassthroughColorMapInterpolatedLutMETA.nsourceColorLut(address()); }
         /** @return the value of the {@code targetColorLut} field. */
-        @NativeType("XrPassthroughColorLutMETA")
-        public long targetColorLut() { return XrPassthroughColorMapInterpolatedLutMETA.ntargetColorLut(address()); }
+        public @NativeType("XrPassthroughColorLutMETA") long targetColorLut() { return XrPassthroughColorMapInterpolatedLutMETA.ntargetColorLut(address()); }
         /** @return the value of the {@code weight} field. */
         public float weight() { return XrPassthroughColorMapInterpolatedLutMETA.nweight(address()); }
 

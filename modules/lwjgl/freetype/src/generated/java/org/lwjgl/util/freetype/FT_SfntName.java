@@ -13,7 +13,6 @@ import org.lwjgl.*;
 import org.lwjgl.system.*;
 
 import static org.lwjgl.system.MemoryUtil.*;
-import static org.lwjgl.system.MemoryStack.*;
 
 /**
  * <pre>{@code
@@ -44,7 +43,7 @@ public class FT_SfntName extends Struct<FT_SfntName> implements NativeResource {
         STRING_LEN;
 
     static {
-        Layout layout = __struct(
+        var layout = __struct(
             __member(2),
             __member(2),
             __member(2),
@@ -80,30 +79,25 @@ public class FT_SfntName extends Struct<FT_SfntName> implements NativeResource {
      * <p>The created instance holds a strong reference to the container object.</p>
      */
     public FT_SfntName(ByteBuffer container) {
-        super(memAddress(container), __checkContainer(container, SIZEOF));
+        __checkContainer(container, SIZEOF);
+        super(memAddress(container), container);
     }
 
     @Override
     public int sizeof() { return SIZEOF; }
 
     /** @return the value of the {@code platform_id} field. */
-    @NativeType("FT_UShort")
-    public short platform_id() { return nplatform_id(address()); }
+    public @NativeType("FT_UShort") short platform_id() { return nplatform_id(address()); }
     /** @return the value of the {@code encoding_id} field. */
-    @NativeType("FT_UShort")
-    public short encoding_id() { return nencoding_id(address()); }
+    public @NativeType("FT_UShort") short encoding_id() { return nencoding_id(address()); }
     /** @return the value of the {@code language_id} field. */
-    @NativeType("FT_UShort")
-    public short language_id() { return nlanguage_id(address()); }
+    public @NativeType("FT_UShort") short language_id() { return nlanguage_id(address()); }
     /** @return the value of the {@code name_id} field. */
-    @NativeType("FT_UShort")
-    public short name_id() { return nname_id(address()); }
+    public @NativeType("FT_UShort") short name_id() { return nname_id(address()); }
     /** @return a {@link ByteBuffer} view of the data pointed to by the {@code string} field. */
-    @NativeType("FT_Byte *")
-    public ByteBuffer string() { return nstring(address()); }
+    public @NativeType("FT_Byte *") ByteBuffer string() { return nstring(address()); }
     /** @return the value of the {@code string_len} field. */
-    @NativeType("FT_UInt")
-    public int string_len() { return nstring_len(address()); }
+    public @NativeType("FT_UInt") int string_len() { return nstring_len(address()); }
 
     // -----------------------------------
 
@@ -119,7 +113,7 @@ public class FT_SfntName extends Struct<FT_SfntName> implements NativeResource {
 
     /** Returns a new {@code FT_SfntName} instance allocated with {@link BufferUtils}. */
     public static FT_SfntName create() {
-        ByteBuffer container = BufferUtils.createByteBuffer(SIZEOF);
+        var container = BufferUtils.createByteBuffer(SIZEOF);
         return new FT_SfntName(memAddress(container), container);
     }
 
@@ -157,7 +151,7 @@ public class FT_SfntName extends Struct<FT_SfntName> implements NativeResource {
      * @param capacity the buffer capacity
      */
     public static FT_SfntName.Buffer create(int capacity) {
-        ByteBuffer container = __create(capacity, SIZEOF);
+        var container = __create(capacity, SIZEOF);
         return new Buffer(memAddress(container), container, -1, 0, capacity, capacity);
     }
 
@@ -216,17 +210,17 @@ public class FT_SfntName extends Struct<FT_SfntName> implements NativeResource {
 
     // -----------------------------------
 
-    /** Unsafe version of {@link #platform_id}. */
+    /** Unsafe version of {@link #platform_id() platform_id}. */
     public static short nplatform_id(long struct) { return memGetShort(struct + FT_SfntName.PLATFORM_ID); }
-    /** Unsafe version of {@link #encoding_id}. */
+    /** Unsafe version of {@link #encoding_id() encoding_id}. */
     public static short nencoding_id(long struct) { return memGetShort(struct + FT_SfntName.ENCODING_ID); }
-    /** Unsafe version of {@link #language_id}. */
+    /** Unsafe version of {@link #language_id() language_id}. */
     public static short nlanguage_id(long struct) { return memGetShort(struct + FT_SfntName.LANGUAGE_ID); }
-    /** Unsafe version of {@link #name_id}. */
+    /** Unsafe version of {@link #name_id() name_id}. */
     public static short nname_id(long struct) { return memGetShort(struct + FT_SfntName.NAME_ID); }
     /** Unsafe version of {@link #string() string}. */
     public static ByteBuffer nstring(long struct) { return memByteBuffer(memGetAddress(struct + FT_SfntName.STRING), nstring_len(struct)); }
-    /** Unsafe version of {@link #string_len}. */
+    /** Unsafe version of {@link #string_len() string_len}. */
     public static int nstring_len(long struct) { return memGetInt(struct + FT_SfntName.STRING_LEN); }
 
     // -----------------------------------
@@ -273,23 +267,17 @@ public class FT_SfntName extends Struct<FT_SfntName> implements NativeResource {
         }
 
         /** @return the value of the {@code platform_id} field. */
-        @NativeType("FT_UShort")
-        public short platform_id() { return FT_SfntName.nplatform_id(address()); }
+        public @NativeType("FT_UShort") short platform_id() { return FT_SfntName.nplatform_id(address()); }
         /** @return the value of the {@code encoding_id} field. */
-        @NativeType("FT_UShort")
-        public short encoding_id() { return FT_SfntName.nencoding_id(address()); }
+        public @NativeType("FT_UShort") short encoding_id() { return FT_SfntName.nencoding_id(address()); }
         /** @return the value of the {@code language_id} field. */
-        @NativeType("FT_UShort")
-        public short language_id() { return FT_SfntName.nlanguage_id(address()); }
+        public @NativeType("FT_UShort") short language_id() { return FT_SfntName.nlanguage_id(address()); }
         /** @return the value of the {@code name_id} field. */
-        @NativeType("FT_UShort")
-        public short name_id() { return FT_SfntName.nname_id(address()); }
+        public @NativeType("FT_UShort") short name_id() { return FT_SfntName.nname_id(address()); }
         /** @return a {@link ByteBuffer} view of the data pointed to by the {@code string} field. */
-        @NativeType("FT_Byte *")
-        public ByteBuffer string() { return FT_SfntName.nstring(address()); }
+        public @NativeType("FT_Byte *") ByteBuffer string() { return FT_SfntName.nstring(address()); }
         /** @return the value of the {@code string_len} field. */
-        @NativeType("FT_UInt")
-        public int string_len() { return FT_SfntName.nstring_len(address()); }
+        public @NativeType("FT_UInt") int string_len() { return FT_SfntName.nstring_len(address()); }
 
     }
 

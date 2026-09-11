@@ -13,7 +13,6 @@ import org.lwjgl.*;
 import org.lwjgl.system.*;
 
 import static org.lwjgl.system.MemoryUtil.*;
-import static org.lwjgl.system.MemoryStack.*;
 
 /**
  * <pre>{@code
@@ -42,7 +41,7 @@ public class XrSpatialContainerStateEXT extends Struct<XrSpatialContainerStateEX
         BOUNDSMODE;
 
     static {
-        Layout layout = __struct(
+        var layout = __struct(
             __member(4),
             __member(POINTER_SIZE),
             __member(4),
@@ -76,27 +75,23 @@ public class XrSpatialContainerStateEXT extends Struct<XrSpatialContainerStateEX
      * <p>The created instance holds a strong reference to the container object.</p>
      */
     public XrSpatialContainerStateEXT(ByteBuffer container) {
-        super(memAddress(container), __checkContainer(container, SIZEOF));
+        __checkContainer(container, SIZEOF);
+        super(memAddress(container), container);
     }
 
     @Override
     public int sizeof() { return SIZEOF; }
 
     /** @return the value of the {@code type} field. */
-    @NativeType("XrStructureType")
-    public int type() { return ntype(address()); }
+    public @NativeType("XrStructureType") int type() { return ntype(address()); }
     /** @return the value of the {@code next} field. */
-    @NativeType("void *")
-    public long next() { return nnext(address()); }
+    public @NativeType("void *") long next() { return nnext(address()); }
     /** @return the value of the {@code visible} field. */
-    @NativeType("XrBool32")
-    public boolean visible() { return nvisible(address()) != 0; }
+    public @NativeType("XrBool32") boolean visible() { return nvisible(address()) != 0; }
     /** @return the value of the {@code interactable} field. */
-    @NativeType("XrBool32")
-    public boolean interactable() { return ninteractable(address()) != 0; }
+    public @NativeType("XrBool32") boolean interactable() { return ninteractable(address()) != 0; }
     /** @return the value of the {@code boundsMode} field. */
-    @NativeType("XrSpatialContainerBoundsModeEXT")
-    public int boundsMode() { return nboundsMode(address()); }
+    public @NativeType("XrSpatialContainerBoundsModeEXT") int boundsMode() { return nboundsMode(address()); }
 
     /** Sets the specified value to the {@code type} field. */
     public XrSpatialContainerStateEXT type(@NativeType("XrStructureType") int value) { ntype(address(), value); return this; }
@@ -112,7 +107,6 @@ public class XrSpatialContainerStateEXT extends Struct<XrSpatialContainerStateEX
     ) {
         type(type);
         next(next);
-
         return this;
     }
 
@@ -142,7 +136,7 @@ public class XrSpatialContainerStateEXT extends Struct<XrSpatialContainerStateEX
 
     /** Returns a new {@code XrSpatialContainerStateEXT} instance allocated with {@link BufferUtils}. */
     public static XrSpatialContainerStateEXT create() {
-        ByteBuffer container = BufferUtils.createByteBuffer(SIZEOF);
+        var container = BufferUtils.createByteBuffer(SIZEOF);
         return new XrSpatialContainerStateEXT(memAddress(container), container);
     }
 
@@ -180,7 +174,7 @@ public class XrSpatialContainerStateEXT extends Struct<XrSpatialContainerStateEX
      * @param capacity the buffer capacity
      */
     public static XrSpatialContainerStateEXT.Buffer create(int capacity) {
-        ByteBuffer container = __create(capacity, SIZEOF);
+        var container = __create(capacity, SIZEOF);
         return new Buffer(memAddress(container), container, -1, 0, capacity, capacity);
     }
 
@@ -239,15 +233,15 @@ public class XrSpatialContainerStateEXT extends Struct<XrSpatialContainerStateEX
 
     // -----------------------------------
 
-    /** Unsafe version of {@link #type}. */
+    /** Unsafe version of {@link #type() type}. */
     public static int ntype(long struct) { return memGetInt(struct + XrSpatialContainerStateEXT.TYPE); }
-    /** Unsafe version of {@link #next}. */
+    /** Unsafe version of {@link #next() next}. */
     public static long nnext(long struct) { return memGetAddress(struct + XrSpatialContainerStateEXT.NEXT); }
-    /** Unsafe version of {@link #visible}. */
+    /** Unsafe version of {@link #visible() visible}. */
     public static int nvisible(long struct) { return memGetInt(struct + XrSpatialContainerStateEXT.VISIBLE); }
-    /** Unsafe version of {@link #interactable}. */
+    /** Unsafe version of {@link #interactable() interactable}. */
     public static int ninteractable(long struct) { return memGetInt(struct + XrSpatialContainerStateEXT.INTERACTABLE); }
-    /** Unsafe version of {@link #boundsMode}. */
+    /** Unsafe version of {@link #boundsMode() boundsMode}. */
     public static int nboundsMode(long struct) { return memGetInt(struct + XrSpatialContainerStateEXT.BOUNDSMODE); }
 
     /** Unsafe version of {@link #type(int) type}. */
@@ -299,20 +293,15 @@ public class XrSpatialContainerStateEXT extends Struct<XrSpatialContainerStateEX
         }
 
         /** @return the value of the {@code type} field. */
-        @NativeType("XrStructureType")
-        public int type() { return XrSpatialContainerStateEXT.ntype(address()); }
+        public @NativeType("XrStructureType") int type() { return XrSpatialContainerStateEXT.ntype(address()); }
         /** @return the value of the {@code next} field. */
-        @NativeType("void *")
-        public long next() { return XrSpatialContainerStateEXT.nnext(address()); }
+        public @NativeType("void *") long next() { return XrSpatialContainerStateEXT.nnext(address()); }
         /** @return the value of the {@code visible} field. */
-        @NativeType("XrBool32")
-        public boolean visible() { return XrSpatialContainerStateEXT.nvisible(address()) != 0; }
+        public @NativeType("XrBool32") boolean visible() { return XrSpatialContainerStateEXT.nvisible(address()) != 0; }
         /** @return the value of the {@code interactable} field. */
-        @NativeType("XrBool32")
-        public boolean interactable() { return XrSpatialContainerStateEXT.ninteractable(address()) != 0; }
+        public @NativeType("XrBool32") boolean interactable() { return XrSpatialContainerStateEXT.ninteractable(address()) != 0; }
         /** @return the value of the {@code boundsMode} field. */
-        @NativeType("XrSpatialContainerBoundsModeEXT")
-        public int boundsMode() { return XrSpatialContainerStateEXT.nboundsMode(address()); }
+        public @NativeType("XrSpatialContainerBoundsModeEXT") int boundsMode() { return XrSpatialContainerStateEXT.nboundsMode(address()); }
 
         /** Sets the specified value to the {@code type} field. */
         public XrSpatialContainerStateEXT.Buffer type(@NativeType("XrStructureType") int value) { XrSpatialContainerStateEXT.ntype(address(), value); return this; }

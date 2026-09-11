@@ -5,12 +5,22 @@
  */
 package org.lwjgl.openxr;
 
-import org.lwjgl.system.*;
+import java.lang.foreign.*;
 
-import static org.lwjgl.system.Checks.*;
-import static org.lwjgl.system.JNI.*;
+import org.lwjgl.system.*;
+import org.lwjgl.system.ffm.*;
+
+import static org.lwjgl.system.ffm.FFM.*;
 
 public class MLSystemNotifications {
+
+    public static final Binding $ = ffmGenerate(Binding.class, XR.LIBRARY_CONFIG);
+
+    @FFMFunctionAddress
+    @FFMPrefix("xr")
+    public interface Binding {
+        int SetSystemNotificationsML(MemorySegment __functionAddress, @FFMPointer long instance, @FFMPointer long info);
+    }
 
     public static final int XR_ML_system_notifications_SPEC_VERSION = 1;
 
@@ -30,16 +40,12 @@ public class MLSystemNotifications {
 
     /** {@code XrResult xrSetSystemNotificationsML(XrInstance instance, XrSystemNotificationsSetInfoML const * info)} */
     public static int nxrSetSystemNotificationsML(XrInstance instance, long info) {
-        long __functionAddress = instance.getCapabilities().xrSetSystemNotificationsML;
-        if (CHECKS) {
-            check(__functionAddress);
-        }
-        return callPPI(instance.address(), info, __functionAddress);
+        var __functionAddress = instance.capabilities().xrSetSystemNotificationsML;
+        return $.SetSystemNotificationsML(__functionAddress, instance.address(), info);
     }
 
     /** {@code XrResult xrSetSystemNotificationsML(XrInstance instance, XrSystemNotificationsSetInfoML const * info)} */
-    @NativeType("XrResult")
-    public static int xrSetSystemNotificationsML(XrInstance instance, @NativeType("XrSystemNotificationsSetInfoML const *") XrSystemNotificationsSetInfoML info) {
+    public static @NativeType("XrResult") int xrSetSystemNotificationsML(XrInstance instance, @NativeType("XrSystemNotificationsSetInfoML const *") XrSystemNotificationsSetInfoML info) {
         return nxrSetSystemNotificationsML(instance, info.address());
     }
 

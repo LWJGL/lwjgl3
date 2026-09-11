@@ -7,15 +7,37 @@ package org.lwjgl.vulkan;
 
 import org.jspecify.annotations.*;
 
+import java.lang.foreign.*;
 import java.nio.*;
 
 import org.lwjgl.system.*;
+import org.lwjgl.system.Struct;
+import org.lwjgl.system.ffm.*;
 
 import static org.lwjgl.system.Checks.*;
-import static org.lwjgl.system.JNI.*;
 import static org.lwjgl.system.MemoryUtil.*;
+import static org.lwjgl.system.ffm.FFM.*;
 
 public class NVRayTracing {
+
+    public static final Binding $ = ffmGenerate(Binding.class, VK.LIBRARY_CONFIG);
+
+    @FFMFunctionAddress
+    @FFMPrefix("vk")
+    public interface Binding {
+        int CreateAccelerationStructureNV(MemorySegment __functionAddress, @FFMPointer long device, @FFMPointer long pCreateInfo, @FFMNullable @FFMPointer long pAllocator, @FFMPointer long pAccelerationStructure);
+        void DestroyAccelerationStructureNV(MemorySegment __functionAddress, @FFMPointer long device, long accelerationStructure, @FFMNullable @FFMPointer long pAllocator);
+        void GetAccelerationStructureMemoryRequirementsNV(MemorySegment __functionAddress, @FFMPointer long device, @FFMPointer long pInfo, @FFMPointer long pMemoryRequirements);
+        int BindAccelerationStructureMemoryNV(MemorySegment __functionAddress, @FFMPointer long device, @FFMUnsigned int bindInfoCount, @FFMPointer long pBindInfos);
+        void CmdBuildAccelerationStructureNV(MemorySegment __functionAddress, @FFMPointer long commandBuffer, @FFMPointer long pInfo, long instanceData, long instanceOffset, @FFMBooleanInt boolean update, long dst, long src, long scratch, long scratchOffset);
+        void CmdCopyAccelerationStructureNV(MemorySegment __functionAddress, @FFMPointer long commandBuffer, long dst, long src, @FFMUnsigned int mode);
+        void CmdTraceRaysNV(MemorySegment __functionAddress, @FFMPointer long commandBuffer, long raygenShaderBindingTableBuffer, long raygenShaderBindingOffset, long missShaderBindingTableBuffer, long missShaderBindingOffset, long missShaderBindingStride, long hitShaderBindingTableBuffer, long hitShaderBindingOffset, long hitShaderBindingStride, long callableShaderBindingTableBuffer, long callableShaderBindingOffset, long callableShaderBindingStride, @FFMUnsigned int width, @FFMUnsigned int height, @FFMUnsigned int depth);
+        int CreateRayTracingPipelinesNV(MemorySegment __functionAddress, @FFMPointer long device, long pipelineCache, @FFMUnsigned int createInfoCount, @FFMPointer long pCreateInfos, @FFMNullable @FFMPointer long pAllocator, @FFMPointer long pPipelines);
+        int GetRayTracingShaderGroupHandlesNV(MemorySegment __functionAddress, @FFMPointer long device, long pipeline, @FFMUnsigned int firstGroup, @FFMUnsigned int groupCount, long dataSize, @FFMPointer long pData);
+        int GetAccelerationStructureHandleNV(MemorySegment __functionAddress, @FFMPointer long device, long accelerationStructure, long dataSize, @FFMPointer long pData);
+        void CmdWriteAccelerationStructuresPropertiesNV(MemorySegment __functionAddress, @FFMPointer long commandBuffer, @FFMUnsigned int accelerationStructureCount, @FFMPointer long pAccelerationStructures, @FFMUnsigned int queryType, long queryPool, @FFMUnsigned int firstQuery);
+        int CompileDeferredNV(MemorySegment __functionAddress, @FFMPointer long device, long pipeline, @FFMUnsigned int shader);
+    }
 
     public static final int VK_NV_RAY_TRACING_SPEC_VERSION = 3;
 
@@ -115,17 +137,15 @@ public class NVRayTracing {
 
     /** {@code VkResult vkCreateAccelerationStructureNV(VkDevice device, VkAccelerationStructureCreateInfoNV const * pCreateInfo, VkAllocationCallbacks const * pAllocator, VkAccelerationStructureNV * pAccelerationStructure)} */
     public static int nvkCreateAccelerationStructureNV(VkDevice device, long pCreateInfo, long pAllocator, long pAccelerationStructure) {
-        long __functionAddress = device.getCapabilities().vkCreateAccelerationStructureNV;
+        var __functionAddress = device.capabilities().vkCreateAccelerationStructureNV;
         if (CHECKS) {
-            check(__functionAddress);
             VkAccelerationStructureCreateInfoNV.validate(pCreateInfo);
         }
-        return callPPPPI(device.address(), pCreateInfo, pAllocator, pAccelerationStructure, __functionAddress);
+        return $.CreateAccelerationStructureNV(__functionAddress, device.address(), pCreateInfo, pAllocator, pAccelerationStructure);
     }
 
     /** {@code VkResult vkCreateAccelerationStructureNV(VkDevice device, VkAccelerationStructureCreateInfoNV const * pCreateInfo, VkAllocationCallbacks const * pAllocator, VkAccelerationStructureNV * pAccelerationStructure)} */
-    @NativeType("VkResult")
-    public static int vkCreateAccelerationStructureNV(VkDevice device, @NativeType("VkAccelerationStructureCreateInfoNV const *") VkAccelerationStructureCreateInfoNV pCreateInfo, @NativeType("VkAllocationCallbacks const *") @Nullable VkAllocationCallbacks pAllocator, @NativeType("VkAccelerationStructureNV *") LongBuffer pAccelerationStructure) {
+    public static @NativeType("VkResult") int vkCreateAccelerationStructureNV(VkDevice device, @NativeType("VkAccelerationStructureCreateInfoNV const *") VkAccelerationStructureCreateInfoNV pCreateInfo, @Nullable @NativeType("VkAllocationCallbacks const *") VkAllocationCallbacks pAllocator, @NativeType("VkAccelerationStructureNV *") LongBuffer pAccelerationStructure) {
         if (CHECKS) {
             check(pAccelerationStructure, 1);
         }
@@ -136,15 +156,12 @@ public class NVRayTracing {
 
     /** {@code void vkDestroyAccelerationStructureNV(VkDevice device, VkAccelerationStructureNV accelerationStructure, VkAllocationCallbacks const * pAllocator)} */
     public static void nvkDestroyAccelerationStructureNV(VkDevice device, long accelerationStructure, long pAllocator) {
-        long __functionAddress = device.getCapabilities().vkDestroyAccelerationStructureNV;
-        if (CHECKS) {
-            check(__functionAddress);
-        }
-        callPJPV(device.address(), accelerationStructure, pAllocator, __functionAddress);
+        var __functionAddress = device.capabilities().vkDestroyAccelerationStructureNV;
+        $.DestroyAccelerationStructureNV(__functionAddress, device.address(), accelerationStructure, pAllocator);
     }
 
     /** {@code void vkDestroyAccelerationStructureNV(VkDevice device, VkAccelerationStructureNV accelerationStructure, VkAllocationCallbacks const * pAllocator)} */
-    public static void vkDestroyAccelerationStructureNV(VkDevice device, @NativeType("VkAccelerationStructureNV") long accelerationStructure, @NativeType("VkAllocationCallbacks const *") @Nullable VkAllocationCallbacks pAllocator) {
+    public static void vkDestroyAccelerationStructureNV(VkDevice device, @NativeType("VkAccelerationStructureNV") long accelerationStructure, @Nullable @NativeType("VkAllocationCallbacks const *") VkAllocationCallbacks pAllocator) {
         nvkDestroyAccelerationStructureNV(device, accelerationStructure, memAddressSafe(pAllocator));
     }
 
@@ -152,11 +169,8 @@ public class NVRayTracing {
 
     /** {@code void vkGetAccelerationStructureMemoryRequirementsNV(VkDevice device, VkAccelerationStructureMemoryRequirementsInfoNV const * pInfo, VkMemoryRequirements2 * pMemoryRequirements)} */
     public static void nvkGetAccelerationStructureMemoryRequirementsNV(VkDevice device, long pInfo, long pMemoryRequirements) {
-        long __functionAddress = device.getCapabilities().vkGetAccelerationStructureMemoryRequirementsNV;
-        if (CHECKS) {
-            check(__functionAddress);
-        }
-        callPPPV(device.address(), pInfo, pMemoryRequirements, __functionAddress);
+        var __functionAddress = device.capabilities().vkGetAccelerationStructureMemoryRequirementsNV;
+        $.GetAccelerationStructureMemoryRequirementsNV(__functionAddress, device.address(), pInfo, pMemoryRequirements);
     }
 
     /** {@code void vkGetAccelerationStructureMemoryRequirementsNV(VkDevice device, VkAccelerationStructureMemoryRequirementsInfoNV const * pInfo, VkMemoryRequirements2 * pMemoryRequirements)} */
@@ -168,17 +182,15 @@ public class NVRayTracing {
 
     /** {@code VkResult vkBindAccelerationStructureMemoryNV(VkDevice device, uint32_t bindInfoCount, VkBindAccelerationStructureMemoryInfoNV const * pBindInfos)} */
     public static int nvkBindAccelerationStructureMemoryNV(VkDevice device, int bindInfoCount, long pBindInfos) {
-        long __functionAddress = device.getCapabilities().vkBindAccelerationStructureMemoryNV;
+        var __functionAddress = device.capabilities().vkBindAccelerationStructureMemoryNV;
         if (CHECKS) {
-            check(__functionAddress);
             Struct.validate(pBindInfos, bindInfoCount, VkBindAccelerationStructureMemoryInfoNV.SIZEOF, VkBindAccelerationStructureMemoryInfoNV::validate);
         }
-        return callPPI(device.address(), bindInfoCount, pBindInfos, __functionAddress);
+        return $.BindAccelerationStructureMemoryNV(__functionAddress, device.address(), bindInfoCount, pBindInfos);
     }
 
     /** {@code VkResult vkBindAccelerationStructureMemoryNV(VkDevice device, uint32_t bindInfoCount, VkBindAccelerationStructureMemoryInfoNV const * pBindInfos)} */
-    @NativeType("VkResult")
-    public static int vkBindAccelerationStructureMemoryNV(VkDevice device, @NativeType("VkBindAccelerationStructureMemoryInfoNV const *") VkBindAccelerationStructureMemoryInfoNV.Buffer pBindInfos) {
+    public static @NativeType("VkResult") int vkBindAccelerationStructureMemoryNV(VkDevice device, @NativeType("VkBindAccelerationStructureMemoryInfoNV const *") VkBindAccelerationStructureMemoryInfoNV.Buffer pBindInfos) {
         return nvkBindAccelerationStructureMemoryNV(device, pBindInfos.remaining(), pBindInfos.address());
     }
 
@@ -186,12 +198,11 @@ public class NVRayTracing {
 
     /** {@code void vkCmdBuildAccelerationStructureNV(VkCommandBuffer commandBuffer, VkAccelerationStructureInfoNV const * pInfo, VkBuffer instanceData, VkDeviceSize instanceOffset, VkBool32 update, VkAccelerationStructureNV dst, VkAccelerationStructureNV src, VkBuffer scratch, VkDeviceSize scratchOffset)} */
     public static void nvkCmdBuildAccelerationStructureNV(VkCommandBuffer commandBuffer, long pInfo, long instanceData, long instanceOffset, int update, long dst, long src, long scratch, long scratchOffset) {
-        long __functionAddress = commandBuffer.getCapabilities().vkCmdBuildAccelerationStructureNV;
+        var __functionAddress = commandBuffer.capabilities().vkCmdBuildAccelerationStructureNV;
         if (CHECKS) {
-            check(__functionAddress);
             VkAccelerationStructureInfoNV.validate(pInfo);
         }
-        callPPJJJJJJV(commandBuffer.address(), pInfo, instanceData, instanceOffset, update, dst, src, scratch, scratchOffset, __functionAddress);
+        $.CmdBuildAccelerationStructureNV(__functionAddress, commandBuffer.address(), pInfo, instanceData, instanceOffset, update != 0, dst, src, scratch, scratchOffset);
     }
 
     /** {@code void vkCmdBuildAccelerationStructureNV(VkCommandBuffer commandBuffer, VkAccelerationStructureInfoNV const * pInfo, VkBuffer instanceData, VkDeviceSize instanceOffset, VkBool32 update, VkAccelerationStructureNV dst, VkAccelerationStructureNV src, VkBuffer scratch, VkDeviceSize scratchOffset)} */
@@ -203,39 +214,31 @@ public class NVRayTracing {
 
     /** {@code void vkCmdCopyAccelerationStructureNV(VkCommandBuffer commandBuffer, VkAccelerationStructureNV dst, VkAccelerationStructureNV src, VkCopyAccelerationStructureModeKHR mode)} */
     public static void vkCmdCopyAccelerationStructureNV(VkCommandBuffer commandBuffer, @NativeType("VkAccelerationStructureNV") long dst, @NativeType("VkAccelerationStructureNV") long src, @NativeType("VkCopyAccelerationStructureModeKHR") int mode) {
-        long __functionAddress = commandBuffer.getCapabilities().vkCmdCopyAccelerationStructureNV;
-        if (CHECKS) {
-            check(__functionAddress);
-        }
-        callPJJV(commandBuffer.address(), dst, src, mode, __functionAddress);
+        var __functionAddress = commandBuffer.capabilities().vkCmdCopyAccelerationStructureNV;
+        $.CmdCopyAccelerationStructureNV(__functionAddress, commandBuffer.address(), dst, src, mode);
     }
 
     // --- [ vkCmdTraceRaysNV ] ---
 
     /** {@code void vkCmdTraceRaysNV(VkCommandBuffer commandBuffer, VkBuffer raygenShaderBindingTableBuffer, VkDeviceSize raygenShaderBindingOffset, VkBuffer missShaderBindingTableBuffer, VkDeviceSize missShaderBindingOffset, VkDeviceSize missShaderBindingStride, VkBuffer hitShaderBindingTableBuffer, VkDeviceSize hitShaderBindingOffset, VkDeviceSize hitShaderBindingStride, VkBuffer callableShaderBindingTableBuffer, VkDeviceSize callableShaderBindingOffset, VkDeviceSize callableShaderBindingStride, uint32_t width, uint32_t height, uint32_t depth)} */
     public static void vkCmdTraceRaysNV(VkCommandBuffer commandBuffer, @NativeType("VkBuffer") long raygenShaderBindingTableBuffer, @NativeType("VkDeviceSize") long raygenShaderBindingOffset, @NativeType("VkBuffer") long missShaderBindingTableBuffer, @NativeType("VkDeviceSize") long missShaderBindingOffset, @NativeType("VkDeviceSize") long missShaderBindingStride, @NativeType("VkBuffer") long hitShaderBindingTableBuffer, @NativeType("VkDeviceSize") long hitShaderBindingOffset, @NativeType("VkDeviceSize") long hitShaderBindingStride, @NativeType("VkBuffer") long callableShaderBindingTableBuffer, @NativeType("VkDeviceSize") long callableShaderBindingOffset, @NativeType("VkDeviceSize") long callableShaderBindingStride, @NativeType("uint32_t") int width, @NativeType("uint32_t") int height, @NativeType("uint32_t") int depth) {
-        long __functionAddress = commandBuffer.getCapabilities().vkCmdTraceRaysNV;
-        if (CHECKS) {
-            check(__functionAddress);
-        }
-        callPJJJJJJJJJJJV(commandBuffer.address(), raygenShaderBindingTableBuffer, raygenShaderBindingOffset, missShaderBindingTableBuffer, missShaderBindingOffset, missShaderBindingStride, hitShaderBindingTableBuffer, hitShaderBindingOffset, hitShaderBindingStride, callableShaderBindingTableBuffer, callableShaderBindingOffset, callableShaderBindingStride, width, height, depth, __functionAddress);
+        var __functionAddress = commandBuffer.capabilities().vkCmdTraceRaysNV;
+        $.CmdTraceRaysNV(__functionAddress, commandBuffer.address(), raygenShaderBindingTableBuffer, raygenShaderBindingOffset, missShaderBindingTableBuffer, missShaderBindingOffset, missShaderBindingStride, hitShaderBindingTableBuffer, hitShaderBindingOffset, hitShaderBindingStride, callableShaderBindingTableBuffer, callableShaderBindingOffset, callableShaderBindingStride, width, height, depth);
     }
 
     // --- [ vkCreateRayTracingPipelinesNV ] ---
 
     /** {@code VkResult vkCreateRayTracingPipelinesNV(VkDevice device, VkPipelineCache pipelineCache, uint32_t createInfoCount, VkRayTracingPipelineCreateInfoNV const * pCreateInfos, VkAllocationCallbacks const * pAllocator, VkPipeline * pPipelines)} */
     public static int nvkCreateRayTracingPipelinesNV(VkDevice device, long pipelineCache, int createInfoCount, long pCreateInfos, long pAllocator, long pPipelines) {
-        long __functionAddress = device.getCapabilities().vkCreateRayTracingPipelinesNV;
+        var __functionAddress = device.capabilities().vkCreateRayTracingPipelinesNV;
         if (CHECKS) {
-            check(__functionAddress);
             Struct.validate(pCreateInfos, createInfoCount, VkRayTracingPipelineCreateInfoNV.SIZEOF, VkRayTracingPipelineCreateInfoNV::validate);
         }
-        return callPJPPPI(device.address(), pipelineCache, createInfoCount, pCreateInfos, pAllocator, pPipelines, __functionAddress);
+        return $.CreateRayTracingPipelinesNV(__functionAddress, device.address(), pipelineCache, createInfoCount, pCreateInfos, pAllocator, pPipelines);
     }
 
     /** {@code VkResult vkCreateRayTracingPipelinesNV(VkDevice device, VkPipelineCache pipelineCache, uint32_t createInfoCount, VkRayTracingPipelineCreateInfoNV const * pCreateInfos, VkAllocationCallbacks const * pAllocator, VkPipeline * pPipelines)} */
-    @NativeType("VkResult")
-    public static int vkCreateRayTracingPipelinesNV(VkDevice device, @NativeType("VkPipelineCache") long pipelineCache, @NativeType("VkRayTracingPipelineCreateInfoNV const *") VkRayTracingPipelineCreateInfoNV.Buffer pCreateInfos, @NativeType("VkAllocationCallbacks const *") @Nullable VkAllocationCallbacks pAllocator, @NativeType("VkPipeline *") LongBuffer pPipelines) {
+    public static @NativeType("VkResult") int vkCreateRayTracingPipelinesNV(VkDevice device, @NativeType("VkPipelineCache") long pipelineCache, @NativeType("VkRayTracingPipelineCreateInfoNV const *") VkRayTracingPipelineCreateInfoNV.Buffer pCreateInfos, @Nullable @NativeType("VkAllocationCallbacks const *") VkAllocationCallbacks pAllocator, @NativeType("VkPipeline *") LongBuffer pPipelines) {
         if (CHECKS) {
             check(pPipelines, pCreateInfos.remaining());
         }
@@ -246,16 +249,12 @@ public class NVRayTracing {
 
     /** {@code VkResult vkGetRayTracingShaderGroupHandlesNV(VkDevice device, VkPipeline pipeline, uint32_t firstGroup, uint32_t groupCount, size_t dataSize, void * pData)} */
     public static int nvkGetRayTracingShaderGroupHandlesNV(VkDevice device, long pipeline, int firstGroup, int groupCount, long dataSize, long pData) {
-        long __functionAddress = device.getCapabilities().vkGetRayTracingShaderGroupHandlesNV;
-        if (CHECKS) {
-            check(__functionAddress);
-        }
-        return callPJPPI(device.address(), pipeline, firstGroup, groupCount, dataSize, pData, __functionAddress);
+        var __functionAddress = device.capabilities().vkGetRayTracingShaderGroupHandlesNV;
+        return $.GetRayTracingShaderGroupHandlesNV(__functionAddress, device.address(), pipeline, firstGroup, groupCount, dataSize, pData);
     }
 
     /** {@code VkResult vkGetRayTracingShaderGroupHandlesNV(VkDevice device, VkPipeline pipeline, uint32_t firstGroup, uint32_t groupCount, size_t dataSize, void * pData)} */
-    @NativeType("VkResult")
-    public static int vkGetRayTracingShaderGroupHandlesNV(VkDevice device, @NativeType("VkPipeline") long pipeline, @NativeType("uint32_t") int firstGroup, @NativeType("uint32_t") int groupCount, @NativeType("void *") ByteBuffer pData) {
+    public static @NativeType("VkResult") int vkGetRayTracingShaderGroupHandlesNV(VkDevice device, @NativeType("VkPipeline") long pipeline, @NativeType("uint32_t") int firstGroup, @NativeType("uint32_t") int groupCount, @NativeType("void *") ByteBuffer pData) {
         return nvkGetRayTracingShaderGroupHandlesNV(device, pipeline, firstGroup, groupCount, pData.remaining(), memAddress(pData));
     }
 
@@ -263,22 +262,17 @@ public class NVRayTracing {
 
     /** {@code VkResult vkGetAccelerationStructureHandleNV(VkDevice device, VkAccelerationStructureNV accelerationStructure, size_t dataSize, void * pData)} */
     public static int nvkGetAccelerationStructureHandleNV(VkDevice device, long accelerationStructure, long dataSize, long pData) {
-        long __functionAddress = device.getCapabilities().vkGetAccelerationStructureHandleNV;
-        if (CHECKS) {
-            check(__functionAddress);
-        }
-        return callPJPPI(device.address(), accelerationStructure, dataSize, pData, __functionAddress);
+        var __functionAddress = device.capabilities().vkGetAccelerationStructureHandleNV;
+        return $.GetAccelerationStructureHandleNV(__functionAddress, device.address(), accelerationStructure, dataSize, pData);
     }
 
     /** {@code VkResult vkGetAccelerationStructureHandleNV(VkDevice device, VkAccelerationStructureNV accelerationStructure, size_t dataSize, void * pData)} */
-    @NativeType("VkResult")
-    public static int vkGetAccelerationStructureHandleNV(VkDevice device, @NativeType("VkAccelerationStructureNV") long accelerationStructure, @NativeType("void *") ByteBuffer pData) {
+    public static @NativeType("VkResult") int vkGetAccelerationStructureHandleNV(VkDevice device, @NativeType("VkAccelerationStructureNV") long accelerationStructure, @NativeType("void *") ByteBuffer pData) {
         return nvkGetAccelerationStructureHandleNV(device, accelerationStructure, pData.remaining(), memAddress(pData));
     }
 
     /** {@code VkResult vkGetAccelerationStructureHandleNV(VkDevice device, VkAccelerationStructureNV accelerationStructure, size_t dataSize, void * pData)} */
-    @NativeType("VkResult")
-    public static int vkGetAccelerationStructureHandleNV(VkDevice device, @NativeType("VkAccelerationStructureNV") long accelerationStructure, @NativeType("void *") LongBuffer pData) {
+    public static @NativeType("VkResult") int vkGetAccelerationStructureHandleNV(VkDevice device, @NativeType("VkAccelerationStructureNV") long accelerationStructure, @NativeType("void *") LongBuffer pData) {
         return nvkGetAccelerationStructureHandleNV(device, accelerationStructure, Integer.toUnsignedLong(pData.remaining()) << 3, memAddress(pData));
     }
 
@@ -286,11 +280,8 @@ public class NVRayTracing {
 
     /** {@code void vkCmdWriteAccelerationStructuresPropertiesNV(VkCommandBuffer commandBuffer, uint32_t accelerationStructureCount, VkAccelerationStructureNV const * pAccelerationStructures, VkQueryType queryType, VkQueryPool queryPool, uint32_t firstQuery)} */
     public static void nvkCmdWriteAccelerationStructuresPropertiesNV(VkCommandBuffer commandBuffer, int accelerationStructureCount, long pAccelerationStructures, int queryType, long queryPool, int firstQuery) {
-        long __functionAddress = commandBuffer.getCapabilities().vkCmdWriteAccelerationStructuresPropertiesNV;
-        if (CHECKS) {
-            check(__functionAddress);
-        }
-        callPPJV(commandBuffer.address(), accelerationStructureCount, pAccelerationStructures, queryType, queryPool, firstQuery, __functionAddress);
+        var __functionAddress = commandBuffer.capabilities().vkCmdWriteAccelerationStructuresPropertiesNV;
+        $.CmdWriteAccelerationStructuresPropertiesNV(__functionAddress, commandBuffer.address(), accelerationStructureCount, pAccelerationStructures, queryType, queryPool, firstQuery);
     }
 
     /** {@code void vkCmdWriteAccelerationStructuresPropertiesNV(VkCommandBuffer commandBuffer, uint32_t accelerationStructureCount, VkAccelerationStructureNV const * pAccelerationStructures, VkQueryType queryType, VkQueryPool queryPool, uint32_t firstQuery)} */
@@ -301,56 +292,9 @@ public class NVRayTracing {
     // --- [ vkCompileDeferredNV ] ---
 
     /** {@code VkResult vkCompileDeferredNV(VkDevice device, VkPipeline pipeline, uint32_t shader)} */
-    @NativeType("VkResult")
-    public static int vkCompileDeferredNV(VkDevice device, @NativeType("VkPipeline") long pipeline, @NativeType("uint32_t") int shader) {
-        long __functionAddress = device.getCapabilities().vkCompileDeferredNV;
-        if (CHECKS) {
-            check(__functionAddress);
-        }
-        return callPJI(device.address(), pipeline, shader, __functionAddress);
-    }
-
-    /** {@code VkResult vkCreateAccelerationStructureNV(VkDevice device, VkAccelerationStructureCreateInfoNV const * pCreateInfo, VkAllocationCallbacks const * pAllocator, VkAccelerationStructureNV * pAccelerationStructure)} */
-    @NativeType("VkResult")
-    public static int vkCreateAccelerationStructureNV(VkDevice device, @NativeType("VkAccelerationStructureCreateInfoNV const *") VkAccelerationStructureCreateInfoNV pCreateInfo, @NativeType("VkAllocationCallbacks const *") @Nullable VkAllocationCallbacks pAllocator, @NativeType("VkAccelerationStructureNV *") long[] pAccelerationStructure) {
-        long __functionAddress = device.getCapabilities().vkCreateAccelerationStructureNV;
-        if (CHECKS) {
-            check(__functionAddress);
-            check(pAccelerationStructure, 1);
-            VkAccelerationStructureCreateInfoNV.validate(pCreateInfo.address());
-        }
-        return callPPPPI(device.address(), pCreateInfo.address(), memAddressSafe(pAllocator), pAccelerationStructure, __functionAddress);
-    }
-
-    /** {@code VkResult vkCreateRayTracingPipelinesNV(VkDevice device, VkPipelineCache pipelineCache, uint32_t createInfoCount, VkRayTracingPipelineCreateInfoNV const * pCreateInfos, VkAllocationCallbacks const * pAllocator, VkPipeline * pPipelines)} */
-    @NativeType("VkResult")
-    public static int vkCreateRayTracingPipelinesNV(VkDevice device, @NativeType("VkPipelineCache") long pipelineCache, @NativeType("VkRayTracingPipelineCreateInfoNV const *") VkRayTracingPipelineCreateInfoNV.Buffer pCreateInfos, @NativeType("VkAllocationCallbacks const *") @Nullable VkAllocationCallbacks pAllocator, @NativeType("VkPipeline *") long[] pPipelines) {
-        long __functionAddress = device.getCapabilities().vkCreateRayTracingPipelinesNV;
-        if (CHECKS) {
-            check(__functionAddress);
-            check(pPipelines, pCreateInfos.remaining());
-            Struct.validate(pCreateInfos.address(), pCreateInfos.remaining(), VkRayTracingPipelineCreateInfoNV.SIZEOF, VkRayTracingPipelineCreateInfoNV::validate);
-        }
-        return callPJPPPI(device.address(), pipelineCache, pCreateInfos.remaining(), pCreateInfos.address(), memAddressSafe(pAllocator), pPipelines, __functionAddress);
-    }
-
-    /** {@code VkResult vkGetAccelerationStructureHandleNV(VkDevice device, VkAccelerationStructureNV accelerationStructure, size_t dataSize, void * pData)} */
-    @NativeType("VkResult")
-    public static int vkGetAccelerationStructureHandleNV(VkDevice device, @NativeType("VkAccelerationStructureNV") long accelerationStructure, @NativeType("void *") long[] pData) {
-        long __functionAddress = device.getCapabilities().vkGetAccelerationStructureHandleNV;
-        if (CHECKS) {
-            check(__functionAddress);
-        }
-        return callPJPPI(device.address(), accelerationStructure, Integer.toUnsignedLong(pData.length) << 3, pData, __functionAddress);
-    }
-
-    /** {@code void vkCmdWriteAccelerationStructuresPropertiesNV(VkCommandBuffer commandBuffer, uint32_t accelerationStructureCount, VkAccelerationStructureNV const * pAccelerationStructures, VkQueryType queryType, VkQueryPool queryPool, uint32_t firstQuery)} */
-    public static void vkCmdWriteAccelerationStructuresPropertiesNV(VkCommandBuffer commandBuffer, @NativeType("VkAccelerationStructureNV const *") long[] pAccelerationStructures, @NativeType("VkQueryType") int queryType, @NativeType("VkQueryPool") long queryPool, @NativeType("uint32_t") int firstQuery) {
-        long __functionAddress = commandBuffer.getCapabilities().vkCmdWriteAccelerationStructuresPropertiesNV;
-        if (CHECKS) {
-            check(__functionAddress);
-        }
-        callPPJV(commandBuffer.address(), pAccelerationStructures.length, pAccelerationStructures, queryType, queryPool, firstQuery, __functionAddress);
+    public static @NativeType("VkResult") int vkCompileDeferredNV(VkDevice device, @NativeType("VkPipeline") long pipeline, @NativeType("uint32_t") int shader) {
+        var __functionAddress = device.capabilities().vkCompileDeferredNV;
+        return $.CompileDeferredNV(__functionAddress, device.address(), pipeline, shader);
     }
 
 }

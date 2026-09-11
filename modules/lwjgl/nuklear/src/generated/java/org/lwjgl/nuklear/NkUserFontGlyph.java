@@ -14,7 +14,6 @@ import org.lwjgl.system.*;
 
 import static org.lwjgl.system.Checks.*;
 import static org.lwjgl.system.MemoryUtil.*;
-import static org.lwjgl.system.MemoryStack.*;
 
 /**
  * <pre><code>
@@ -46,7 +45,7 @@ public class NkUserFontGlyph extends Struct<NkUserFontGlyph> implements NativeRe
     static {
         NkVec2.createSafe(NULL);
 
-        Layout layout = __struct(
+        var layout = __struct(
             __array(NkVec2.SIZEOF, NkVec2.ALIGNOF, 2),
             __member(NkVec2.SIZEOF, NkVec2.ALIGNOF),
             __member(4),
@@ -80,21 +79,19 @@ public class NkUserFontGlyph extends Struct<NkUserFontGlyph> implements NativeRe
      * <p>The created instance holds a strong reference to the container object.</p>
      */
     public NkUserFontGlyph(ByteBuffer container) {
-        super(memAddress(container), __checkContainer(container, SIZEOF));
+        __checkContainer(container, SIZEOF);
+        super(memAddress(container), container);
     }
 
     @Override
     public int sizeof() { return SIZEOF; }
 
     /** @return a {@link NkVec2}.Buffer view of the {@code uv} field. */
-    @NativeType("struct nk_vec2[2]")
-    public NkVec2.Buffer uv() { return nuv(address()); }
+    public @NativeType("struct nk_vec2[2]") NkVec2.Buffer uv() { return nuv(address()); }
     /** @return a {@link NkVec2} view of the struct at the specified index of the {@code uv} field. */
-    @NativeType("struct nk_vec2")
-    public NkVec2 uv(int index) { return nuv(address(), index); }
+    public @NativeType("struct nk_vec2") NkVec2 uv(int index) { return nuv(address(), index); }
     /** @return a {@link NkVec2} view of the {@code offset} field. */
-    @NativeType("struct nk_vec2")
-    public NkVec2 offset() { return noffset(address()); }
+    public @NativeType("struct nk_vec2") NkVec2 offset() { return noffset(address()); }
     /** @return the value of the {@code width} field. */
     public float width() { return nwidth(address()); }
     /** @return the value of the {@code height} field. */
@@ -134,7 +131,6 @@ public class NkUserFontGlyph extends Struct<NkUserFontGlyph> implements NativeRe
         width(width);
         height(height);
         xadvance(xadvance);
-
         return this;
     }
 
@@ -164,7 +160,7 @@ public class NkUserFontGlyph extends Struct<NkUserFontGlyph> implements NativeRe
 
     /** Returns a new {@code NkUserFontGlyph} instance allocated with {@link BufferUtils}. */
     public static NkUserFontGlyph create() {
-        ByteBuffer container = BufferUtils.createByteBuffer(SIZEOF);
+        var container = BufferUtils.createByteBuffer(SIZEOF);
         return new NkUserFontGlyph(memAddress(container), container);
     }
 
@@ -202,7 +198,7 @@ public class NkUserFontGlyph extends Struct<NkUserFontGlyph> implements NativeRe
      * @param capacity the buffer capacity
      */
     public static NkUserFontGlyph.Buffer create(int capacity) {
-        ByteBuffer container = __create(capacity, SIZEOF);
+        var container = __create(capacity, SIZEOF);
         return new Buffer(memAddress(container), container, -1, 0, capacity, capacity);
     }
 
@@ -261,30 +257,28 @@ public class NkUserFontGlyph extends Struct<NkUserFontGlyph> implements NativeRe
 
     // -----------------------------------
 
-    /** Unsafe version of {@link #uv}. */
+    /** Unsafe version of {@link #uv() uv}. */
     public static NkVec2.Buffer nuv(long struct) { return NkVec2.create(struct + NkUserFontGlyph.UV, 2); }
     /** Unsafe version of {@link #uv(int) uv}. */
-    public static NkVec2 nuv(long struct, int index) {
-        return NkVec2.create(struct + NkUserFontGlyph.UV + check(index, 2) * NkVec2.SIZEOF);
-    }
-    /** Unsafe version of {@link #offset}. */
+    public static NkVec2 nuv(long struct, int index) { return NkVec2.create(struct + NkUserFontGlyph.UV + check(index, 2) * NkVec2.SIZEOF); }
+    /** Unsafe version of {@link #offset() offset}. */
     public static NkVec2 noffset(long struct) { return NkVec2.create(struct + NkUserFontGlyph.OFFSET); }
-    /** Unsafe version of {@link #width}. */
+    /** Unsafe version of {@link #width() width}. */
     public static float nwidth(long struct) { return memGetFloat(struct + NkUserFontGlyph.WIDTH); }
-    /** Unsafe version of {@link #height}. */
+    /** Unsafe version of {@link #height() height}. */
     public static float nheight(long struct) { return memGetFloat(struct + NkUserFontGlyph.HEIGHT); }
-    /** Unsafe version of {@link #xadvance}. */
+    /** Unsafe version of {@link #xadvance() xadvance}. */
     public static float nxadvance(long struct) { return memGetFloat(struct + NkUserFontGlyph.XADVANCE); }
 
     /** Unsafe version of {@link #uv(NkVec2.Buffer) uv}. */
     public static void nuv(long struct, NkVec2.Buffer value) {
-        if (CHECKS) { checkGT(value, 2); }
+        if (CHECKS) {
+            checkGT(value, 2);
+        }
         memCopy(value.address(), struct + NkUserFontGlyph.UV, value.remaining() * NkVec2.SIZEOF);
     }
     /** Unsafe version of {@link #uv(int, NkVec2) uv}. */
-    public static void nuv(long struct, int index, NkVec2 value) {
-        memCopy(value.address(), struct + NkUserFontGlyph.UV + check(index, 2) * NkVec2.SIZEOF, NkVec2.SIZEOF);
-    }
+    public static void nuv(long struct, int index, NkVec2 value) { memCopy(value.address(), struct + NkUserFontGlyph.UV + check(index, 2) * NkVec2.SIZEOF, NkVec2.SIZEOF); }
     /** Unsafe version of {@link #offset(NkVec2) offset}. */
     public static void noffset(long struct, NkVec2 value) { memCopy(value.address(), struct + NkUserFontGlyph.OFFSET, NkVec2.SIZEOF); }
     /** Unsafe version of {@link #width(float) width}. */
@@ -338,14 +332,11 @@ public class NkUserFontGlyph extends Struct<NkUserFontGlyph> implements NativeRe
         }
 
         /** @return a {@link NkVec2}.Buffer view of the {@code uv} field. */
-        @NativeType("struct nk_vec2[2]")
-        public NkVec2.Buffer uv() { return NkUserFontGlyph.nuv(address()); }
+        public @NativeType("struct nk_vec2[2]") NkVec2.Buffer uv() { return NkUserFontGlyph.nuv(address()); }
         /** @return a {@link NkVec2} view of the struct at the specified index of the {@code uv} field. */
-        @NativeType("struct nk_vec2")
-        public NkVec2 uv(int index) { return NkUserFontGlyph.nuv(address(), index); }
+        public @NativeType("struct nk_vec2") NkVec2 uv(int index) { return NkUserFontGlyph.nuv(address(), index); }
         /** @return a {@link NkVec2} view of the {@code offset} field. */
-        @NativeType("struct nk_vec2")
-        public NkVec2 offset() { return NkUserFontGlyph.noffset(address()); }
+        public @NativeType("struct nk_vec2") NkVec2 offset() { return NkUserFontGlyph.noffset(address()); }
         /** @return the value of the {@code width} field. */
         public float width() { return NkUserFontGlyph.nwidth(address()); }
         /** @return the value of the {@code height} field. */

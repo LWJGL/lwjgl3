@@ -5,17 +5,26 @@
  */
 package org.lwjgl.vulkan;
 
-import org.lwjgl.*;
+import java.lang.foreign.*;
 
+import org.lwjgl.*;
 import org.lwjgl.system.*;
+import org.lwjgl.system.ffm.*;
 
 import static org.lwjgl.system.Checks.*;
-import static org.lwjgl.system.JNI.*;
 import static org.lwjgl.system.MemoryUtil.*;
-
-import org.lwjgl.system.windows.*;
+import static org.lwjgl.system.ffm.FFM.*;
 
 public class KHRExternalFenceWin32 {
+
+    public static final Binding $ = ffmGenerate(Binding.class, VK.LIBRARY_CONFIG);
+
+    @FFMFunctionAddress
+    @FFMPrefix("vk")
+    public interface Binding {
+        int ImportFenceWin32HandleKHR(MemorySegment __functionAddress, @FFMPointer long device, @FFMPointer long pImportFenceWin32HandleInfo);
+        int GetFenceWin32HandleKHR(MemorySegment __functionAddress, @FFMPointer long device, @FFMPointer long pGetWin32HandleInfo, @FFMPointer long pHandle);
+    }
 
     public static final int VK_KHR_EXTERNAL_FENCE_WIN32_SPEC_VERSION = 1;
 
@@ -34,17 +43,12 @@ public class KHRExternalFenceWin32 {
 
     /** {@code VkResult vkImportFenceWin32HandleKHR(VkDevice device, VkImportFenceWin32HandleInfoKHR const * pImportFenceWin32HandleInfo)} */
     public static int nvkImportFenceWin32HandleKHR(VkDevice device, long pImportFenceWin32HandleInfo) {
-        long __functionAddress = device.getCapabilities().vkImportFenceWin32HandleKHR;
-        if (CHECKS) {
-            check(__functionAddress);
-            VkImportFenceWin32HandleInfoKHR.validate(pImportFenceWin32HandleInfo);
-        }
-        return callPPI(device.address(), pImportFenceWin32HandleInfo, __functionAddress);
+        var __functionAddress = device.capabilities().vkImportFenceWin32HandleKHR;
+        return $.ImportFenceWin32HandleKHR(__functionAddress, device.address(), pImportFenceWin32HandleInfo);
     }
 
     /** {@code VkResult vkImportFenceWin32HandleKHR(VkDevice device, VkImportFenceWin32HandleInfoKHR const * pImportFenceWin32HandleInfo)} */
-    @NativeType("VkResult")
-    public static int vkImportFenceWin32HandleKHR(VkDevice device, @NativeType("VkImportFenceWin32HandleInfoKHR const *") VkImportFenceWin32HandleInfoKHR pImportFenceWin32HandleInfo) {
+    public static @NativeType("VkResult") int vkImportFenceWin32HandleKHR(VkDevice device, @NativeType("VkImportFenceWin32HandleInfoKHR const *") VkImportFenceWin32HandleInfoKHR pImportFenceWin32HandleInfo) {
         return nvkImportFenceWin32HandleKHR(device, pImportFenceWin32HandleInfo.address());
     }
 
@@ -52,16 +56,12 @@ public class KHRExternalFenceWin32 {
 
     /** {@code VkResult vkGetFenceWin32HandleKHR(VkDevice device, VkFenceGetWin32HandleInfoKHR const * pGetWin32HandleInfo, HANDLE * pHandle)} */
     public static int nvkGetFenceWin32HandleKHR(VkDevice device, long pGetWin32HandleInfo, long pHandle) {
-        long __functionAddress = device.getCapabilities().vkGetFenceWin32HandleKHR;
-        if (CHECKS) {
-            check(__functionAddress);
-        }
-        return callPPPI(device.address(), pGetWin32HandleInfo, pHandle, __functionAddress);
+        var __functionAddress = device.capabilities().vkGetFenceWin32HandleKHR;
+        return $.GetFenceWin32HandleKHR(__functionAddress, device.address(), pGetWin32HandleInfo, pHandle);
     }
 
     /** {@code VkResult vkGetFenceWin32HandleKHR(VkDevice device, VkFenceGetWin32HandleInfoKHR const * pGetWin32HandleInfo, HANDLE * pHandle)} */
-    @NativeType("VkResult")
-    public static int vkGetFenceWin32HandleKHR(VkDevice device, @NativeType("VkFenceGetWin32HandleInfoKHR const *") VkFenceGetWin32HandleInfoKHR pGetWin32HandleInfo, @NativeType("HANDLE *") PointerBuffer pHandle) {
+    public static @NativeType("VkResult") int vkGetFenceWin32HandleKHR(VkDevice device, @NativeType("VkFenceGetWin32HandleInfoKHR const *") VkFenceGetWin32HandleInfoKHR pGetWin32HandleInfo, @NativeType("HANDLE *") PointerBuffer pHandle) {
         if (CHECKS) {
             check(pHandle, 1);
         }

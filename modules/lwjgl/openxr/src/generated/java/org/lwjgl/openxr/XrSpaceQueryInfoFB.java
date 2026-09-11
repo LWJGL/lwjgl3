@@ -13,7 +13,6 @@ import org.lwjgl.*;
 import org.lwjgl.system.*;
 
 import static org.lwjgl.system.MemoryUtil.*;
-import static org.lwjgl.system.MemoryStack.*;
 
 /**
  * <pre><code>
@@ -46,7 +45,7 @@ public class XrSpaceQueryInfoFB extends Struct<XrSpaceQueryInfoFB> implements Na
         EXCLUDEFILTER;
 
     static {
-        Layout layout = __struct(
+        var layout = __struct(
             __member(4),
             __member(POINTER_SIZE),
             __member(4),
@@ -84,33 +83,27 @@ public class XrSpaceQueryInfoFB extends Struct<XrSpaceQueryInfoFB> implements Na
      * <p>The created instance holds a strong reference to the container object.</p>
      */
     public XrSpaceQueryInfoFB(ByteBuffer container) {
-        super(memAddress(container), __checkContainer(container, SIZEOF));
+        __checkContainer(container, SIZEOF);
+        super(memAddress(container), container);
     }
 
     @Override
     public int sizeof() { return SIZEOF; }
 
     /** @return the value of the {@code type} field. */
-    @NativeType("XrStructureType")
-    public int type() { return ntype(address()); }
+    public @NativeType("XrStructureType") int type() { return ntype(address()); }
     /** @return the value of the {@code next} field. */
-    @NativeType("void const *")
-    public long next() { return nnext(address()); }
+    public @NativeType("void const *") long next() { return nnext(address()); }
     /** @return the value of the {@code queryAction} field. */
-    @NativeType("XrSpaceQueryActionFB")
-    public int queryAction() { return nqueryAction(address()); }
+    public @NativeType("XrSpaceQueryActionFB") int queryAction() { return nqueryAction(address()); }
     /** @return the value of the {@code maxResultCount} field. */
-    @NativeType("uint32_t")
-    public int maxResultCount() { return nmaxResultCount(address()); }
+    public @NativeType("uint32_t") int maxResultCount() { return nmaxResultCount(address()); }
     /** @return the value of the {@code timeout} field. */
-    @NativeType("XrDuration")
-    public long timeout() { return ntimeout(address()); }
+    public @NativeType("XrDuration") long timeout() { return ntimeout(address()); }
     /** @return a {@link XrSpaceFilterInfoBaseHeaderFB} view of the struct pointed to by the {@code filter} field. */
-    @NativeType("XrSpaceFilterInfoBaseHeaderFB const *")
-    public @Nullable XrSpaceFilterInfoBaseHeaderFB filter() { return nfilter(address()); }
+    public @Nullable @NativeType("XrSpaceFilterInfoBaseHeaderFB const *") XrSpaceFilterInfoBaseHeaderFB filter() { return nfilter(address()); }
     /** @return a {@link XrSpaceFilterInfoBaseHeaderFB} view of the struct pointed to by the {@code excludeFilter} field. */
-    @NativeType("XrSpaceFilterInfoBaseHeaderFB const *")
-    public @Nullable XrSpaceFilterInfoBaseHeaderFB excludeFilter() { return nexcludeFilter(address()); }
+    public @Nullable @NativeType("XrSpaceFilterInfoBaseHeaderFB const *") XrSpaceFilterInfoBaseHeaderFB excludeFilter() { return nexcludeFilter(address()); }
 
     /** Sets the specified value to the {@code type} field. */
     public XrSpaceQueryInfoFB type(@NativeType("XrStructureType") int value) { ntype(address(), value); return this; }
@@ -146,7 +139,6 @@ public class XrSpaceQueryInfoFB extends Struct<XrSpaceQueryInfoFB> implements Na
         timeout(timeout);
         filter(filter);
         excludeFilter(excludeFilter);
-
         return this;
     }
 
@@ -176,7 +168,7 @@ public class XrSpaceQueryInfoFB extends Struct<XrSpaceQueryInfoFB> implements Na
 
     /** Returns a new {@code XrSpaceQueryInfoFB} instance allocated with {@link BufferUtils}. */
     public static XrSpaceQueryInfoFB create() {
-        ByteBuffer container = BufferUtils.createByteBuffer(SIZEOF);
+        var container = BufferUtils.createByteBuffer(SIZEOF);
         return new XrSpaceQueryInfoFB(memAddress(container), container);
     }
 
@@ -219,7 +211,7 @@ public class XrSpaceQueryInfoFB extends Struct<XrSpaceQueryInfoFB> implements Na
      * @param capacity the buffer capacity
      */
     public static XrSpaceQueryInfoFB.Buffer create(int capacity) {
-        ByteBuffer container = __create(capacity, SIZEOF);
+        var container = __create(capacity, SIZEOF);
         return new Buffer(memAddress(container), container, -1, 0, capacity, capacity);
     }
 
@@ -283,19 +275,19 @@ public class XrSpaceQueryInfoFB extends Struct<XrSpaceQueryInfoFB> implements Na
 
     // -----------------------------------
 
-    /** Unsafe version of {@link #type}. */
+    /** Unsafe version of {@link #type() type}. */
     public static int ntype(long struct) { return memGetInt(struct + XrSpaceQueryInfoFB.TYPE); }
-    /** Unsafe version of {@link #next}. */
+    /** Unsafe version of {@link #next() next}. */
     public static long nnext(long struct) { return memGetAddress(struct + XrSpaceQueryInfoFB.NEXT); }
-    /** Unsafe version of {@link #queryAction}. */
+    /** Unsafe version of {@link #queryAction() queryAction}. */
     public static int nqueryAction(long struct) { return memGetInt(struct + XrSpaceQueryInfoFB.QUERYACTION); }
-    /** Unsafe version of {@link #maxResultCount}. */
+    /** Unsafe version of {@link #maxResultCount() maxResultCount}. */
     public static int nmaxResultCount(long struct) { return memGetInt(struct + XrSpaceQueryInfoFB.MAXRESULTCOUNT); }
-    /** Unsafe version of {@link #timeout}. */
+    /** Unsafe version of {@link #timeout() timeout}. */
     public static long ntimeout(long struct) { return memGetLong(struct + XrSpaceQueryInfoFB.TIMEOUT); }
-    /** Unsafe version of {@link #filter}. */
+    /** Unsafe version of {@link #filter() filter}. */
     public static @Nullable XrSpaceFilterInfoBaseHeaderFB nfilter(long struct) { return XrSpaceFilterInfoBaseHeaderFB.createSafe(memGetAddress(struct + XrSpaceQueryInfoFB.FILTER)); }
-    /** Unsafe version of {@link #excludeFilter}. */
+    /** Unsafe version of {@link #excludeFilter() excludeFilter}. */
     public static @Nullable XrSpaceFilterInfoBaseHeaderFB nexcludeFilter(long struct) { return XrSpaceFilterInfoBaseHeaderFB.createSafe(memGetAddress(struct + XrSpaceQueryInfoFB.EXCLUDEFILTER)); }
 
     /** Unsafe version of {@link #type(int) type}. */
@@ -357,26 +349,19 @@ public class XrSpaceQueryInfoFB extends Struct<XrSpaceQueryInfoFB> implements Na
         }
 
         /** @return the value of the {@code type} field. */
-        @NativeType("XrStructureType")
-        public int type() { return XrSpaceQueryInfoFB.ntype(address()); }
+        public @NativeType("XrStructureType") int type() { return XrSpaceQueryInfoFB.ntype(address()); }
         /** @return the value of the {@code next} field. */
-        @NativeType("void const *")
-        public long next() { return XrSpaceQueryInfoFB.nnext(address()); }
+        public @NativeType("void const *") long next() { return XrSpaceQueryInfoFB.nnext(address()); }
         /** @return the value of the {@code queryAction} field. */
-        @NativeType("XrSpaceQueryActionFB")
-        public int queryAction() { return XrSpaceQueryInfoFB.nqueryAction(address()); }
+        public @NativeType("XrSpaceQueryActionFB") int queryAction() { return XrSpaceQueryInfoFB.nqueryAction(address()); }
         /** @return the value of the {@code maxResultCount} field. */
-        @NativeType("uint32_t")
-        public int maxResultCount() { return XrSpaceQueryInfoFB.nmaxResultCount(address()); }
+        public @NativeType("uint32_t") int maxResultCount() { return XrSpaceQueryInfoFB.nmaxResultCount(address()); }
         /** @return the value of the {@code timeout} field. */
-        @NativeType("XrDuration")
-        public long timeout() { return XrSpaceQueryInfoFB.ntimeout(address()); }
+        public @NativeType("XrDuration") long timeout() { return XrSpaceQueryInfoFB.ntimeout(address()); }
         /** @return a {@link XrSpaceFilterInfoBaseHeaderFB} view of the struct pointed to by the {@code filter} field. */
-        @NativeType("XrSpaceFilterInfoBaseHeaderFB const *")
-        public @Nullable XrSpaceFilterInfoBaseHeaderFB filter() { return XrSpaceQueryInfoFB.nfilter(address()); }
+        public @Nullable @NativeType("XrSpaceFilterInfoBaseHeaderFB const *") XrSpaceFilterInfoBaseHeaderFB filter() { return XrSpaceQueryInfoFB.nfilter(address()); }
         /** @return a {@link XrSpaceFilterInfoBaseHeaderFB} view of the struct pointed to by the {@code excludeFilter} field. */
-        @NativeType("XrSpaceFilterInfoBaseHeaderFB const *")
-        public @Nullable XrSpaceFilterInfoBaseHeaderFB excludeFilter() { return XrSpaceQueryInfoFB.nexcludeFilter(address()); }
+        public @Nullable @NativeType("XrSpaceFilterInfoBaseHeaderFB const *") XrSpaceFilterInfoBaseHeaderFB excludeFilter() { return XrSpaceQueryInfoFB.nexcludeFilter(address()); }
 
         /** Sets the specified value to the {@code type} field. */
         public XrSpaceQueryInfoFB.Buffer type(@NativeType("XrStructureType") int value) { XrSpaceQueryInfoFB.ntype(address(), value); return this; }

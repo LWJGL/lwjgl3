@@ -5,8 +5,10 @@
  */
 package org.lwjgl.openxr;
 
+import java.lang.foreign.*;
+import java.util.*;
+
 import org.lwjgl.system.*;
-import java.util.Set;
 
 import static org.lwjgl.system.Checks.*;
 
@@ -14,7 +16,7 @@ import static org.lwjgl.system.Checks.*;
 public class XRCapabilities {
 
     // XR10
-    public final long
+    public final MemorySegment
         xrDestroyInstance,
         xrGetInstanceProperties,
         xrPollEvent,
@@ -68,26 +70,26 @@ public class XRCapabilities {
         xrStopHapticFeedback;
 
     // XR11
-    public final long
+    public final MemorySegment
         xrLocateSpaces;
 
     // ALMALENCE_digital_lens_control
-    public final long
+    public final MemorySegment
         xrSetDigitalLensControlALMALENCE;
 
     // ANDROID_anchor_sharing_export
-    public final long
+    public final MemorySegment
         xrShareAnchorANDROID,
         xrUnshareAnchorANDROID;
 
     // ANDROID_composition_layer_passthrough_mesh
-    public final long
+    public final MemorySegment
         xrCreatePassthroughLayerANDROID,
         xrDestroyPassthroughLayerANDROID,
         xrSetPassthroughLayerMeshANDROID;
 
     // ANDROID_device_anchor_persistence
-    public final long
+    public final MemorySegment
         xrEnumerateSupportedPersistenceAnchorTypesANDROID,
         xrCreateDeviceAnchorPersistenceANDROID,
         xrDestroyDeviceAnchorPersistenceANDROID,
@@ -98,21 +100,21 @@ public class XRCapabilities {
         xrUnpersistAnchorANDROID;
 
     // ANDROID_eye_tracking
-    public final long
+    public final MemorySegment
         xrCreateEyeTrackerANDROID,
         xrDestroyEyeTrackerANDROID,
         xrGetFineTrackingEyesInfoANDROID,
         xrGetCoarseTrackingEyesInfoANDROID;
 
     // ANDROID_face_tracking
-    public final long
+    public final MemorySegment
         xrCreateFaceTrackerANDROID,
         xrDestroyFaceTrackerANDROID,
         xrGetFaceStateANDROID,
         xrGetFaceCalibrationStateANDROID;
 
     // ANDROID_geospatial
-    public final long
+    public final MemorySegment
         xrCreateGeospatialTrackerANDROID,
         xrDestroyGeospatialTrackerANDROID,
         xrLocateGeospatialPoseFromPoseANDROID,
@@ -121,40 +123,40 @@ public class XRCapabilities {
         xrCheckVpsAvailabilityCompleteANDROID;
 
     // ANDROID_geospatial_anchor
-    public final long
+    public final MemorySegment
         xrCreateGeospatialAnchorANDROID,
         xrCreateSurfaceAnchorAsyncANDROID,
         xrCreateSurfaceAnchorCompleteANDROID;
 
     // ANDROID_google_cloud_auth
-    public final long
+    public final MemorySegment
         xrSetGoogleCloudAuthAsyncANDROID,
         xrSetGoogleCloudAuthCompleteANDROID;
 
     // ANDROID_light_estimation
-    public final long
+    public final MemorySegment
         xrCreateLightEstimatorANDROID,
         xrDestroyLightEstimatorANDROID,
         xrGetLightEstimateANDROID;
 
     // ANDROID_passthrough_camera_state
-    public final long
+    public final MemorySegment
         xrGetPassthroughCameraStateANDROID;
 
     // ANDROID_performance_metrics
-    public final long
+    public final MemorySegment
         xrEnumeratePerformanceMetricsCounterPathsANDROID,
         xrSetPerformanceMetricsStateANDROID,
         xrGetPerformanceMetricsStateANDROID,
         xrQueryPerformanceMetricsCounterANDROID;
 
     // ANDROID_raycast
-    public final long
+    public final MemorySegment
         xrEnumerateRaycastSupportedTrackableTypesANDROID,
         xrRaycastANDROID;
 
     // ANDROID_scene_meshing
-    public final long
+    public final MemorySegment
         xrEnumerateSupportedSemanticLabelSetsANDROID,
         xrCreateSceneMeshingTrackerANDROID,
         xrDestroySceneMeshingTrackerANDROID,
@@ -164,20 +166,20 @@ public class XRCapabilities {
         xrGetSubmeshDataANDROID;
 
     // ANDROID_spatial_anchor_space
-    public final long
+    public final MemorySegment
         xrCreateSpatialAnchorSpaceANDROID,
         xrCreateSpatialAnchorSpaceFromIdANDROID;
 
     // ANDROID_spatial_discovery_raycast
-    public final long
+    public final MemorySegment
         xrCreateSpatialRaycastSnapshotANDROID;
 
     // ANDROID_spatial_entity_bound_anchor
-    public final long
+    public final MemorySegment
         xrEnumerateSpatialAnchorAttachableComponentsANDROID;
 
     // ANDROID_trackables
-    public final long
+    public final MemorySegment
         xrEnumerateSupportedTrackableTypesANDROID,
         xrEnumerateSupportedAnchorTrackableTypesANDROID,
         xrCreateTrackableTrackerANDROID,
@@ -187,7 +189,7 @@ public class XRCapabilities {
         xrCreateAnchorSpaceANDROID;
 
     // ANDROID_trackables_image
-    public final long
+    public final MemorySegment
         xrCreateTrackableImageDatabaseAsyncANDROID,
         xrCreateTrackableImageDatabaseCompleteANDROID,
         xrDestroyTrackableImageDatabaseANDROID,
@@ -196,30 +198,30 @@ public class XRCapabilities {
         xrGetTrackableImageANDROID;
 
     // ANDROID_trackables_marker
-    public final long
+    public final MemorySegment
         xrGetTrackableMarkerANDROID;
 
     // ANDROID_trackables_object
-    public final long
+    public final MemorySegment
         xrGetTrackableObjectANDROID;
 
     // ANDROID_trackables_qr_code
-    public final long
+    public final MemorySegment
         xrGetTrackableQrCodeANDROID;
 
     // BD_body_tracking
-    public final long
+    public final MemorySegment
         xrCreateBodyTrackerBD,
         xrDestroyBodyTrackerBD,
         xrLocateBodyJointsBD;
 
     // BD_body_tracking_auxiliary_metrics
-    public final long
+    public final MemorySegment
         xrStartBodyTrackingCalibrationAppBD,
         xrGetBodyTrackingStateBD;
 
     // BD_camera_image
-    public final long
+    public final MemorySegment
         xrEnumerateAvailableCamerasBD,
         xrEnumerateCameraPropertyTypesBD,
         xrGetCameraPropertiesBD,
@@ -238,7 +240,7 @@ public class XRCapabilities {
         xrReleaseCameraImageBD;
 
     // BD_facial_simulation
-    public final long
+    public final MemorySegment
         xrEnumerateFacialSimulationModesBD,
         xrCreateFaceTrackerBD,
         xrDestroyFaceTrackerBD,
@@ -247,7 +249,7 @@ public class XRCapabilities {
         xrGetFacialSimulationModeBD;
 
     // BD_spatial_anchor
-    public final long
+    public final MemorySegment
         xrCreateSpatialAnchorAsyncBD,
         xrCreateSpatialAnchorCompleteBD,
         xrPersistSpatialAnchorAsyncBD,
@@ -256,14 +258,14 @@ public class XRCapabilities {
         xrUnpersistSpatialAnchorCompleteBD;
 
     // BD_spatial_anchor_sharing
-    public final long
+    public final MemorySegment
         xrShareSpatialAnchorAsyncBD,
         xrShareSpatialAnchorCompleteBD,
         xrDownloadSharedSpatialAnchorAsyncBD,
         xrDownloadSharedSpatialAnchorCompleteBD;
 
     // BD_spatial_audio_rendering
-    public final long
+    public final MemorySegment
         xrEnumerateSupportedAudioSampleRateBD,
         xrQueryFramesPerBufferRangeBD,
         xrCreateSpatialAudioRendererBD,
@@ -286,18 +288,18 @@ public class XRCapabilities {
         xrEndAudioPeriodBD;
 
     // BD_spatial_light_estimation
-    public final long
+    public final MemorySegment
         xrEnumerateEnvironmentTextureResolutionsBD,
         xrEnumerateEnvironmentTexturePixelFormatsBD,
         xrEnumerateEnvironmentTextureTransferTypesBD;
 
     // BD_spatial_scene
-    public final long
+    public final MemorySegment
         xrCaptureSceneAsyncBD,
         xrCaptureSceneCompleteBD;
 
     // BD_spatial_sensing
-    public final long
+    public final MemorySegment
         xrEnumerateSpatialEntityComponentTypesBD,
         xrGetSpatialEntityUuidBD,
         xrGetSpatialEntityComponentDataBD,
@@ -317,7 +319,7 @@ public class XRCapabilities {
         xrCreateAnchorSpaceBD;
 
     // EXT_conformance_automation
-    public final long
+    public final MemorySegment
         xrSetInputDeviceActiveEXT,
         xrSetInputDeviceStateBoolEXT,
         xrSetInputDeviceStateFloatEXT,
@@ -325,7 +327,7 @@ public class XRCapabilities {
         xrSetInputDeviceLocationEXT;
 
     // EXT_debug_utils
-    public final long
+    public final MemorySegment
         xrSetDebugUtilsObjectNameEXT,
         xrCreateDebugUtilsMessengerEXT,
         xrDestroyDebugUtilsMessengerEXT,
@@ -335,32 +337,32 @@ public class XRCapabilities {
         xrSessionInsertDebugUtilsLabelEXT;
 
     // EXT_future
-    public final long
+    public final MemorySegment
         xrPollFutureEXT,
         xrCancelFutureEXT;
 
     // EXT_hand_tracking
-    public final long
+    public final MemorySegment
         xrCreateHandTrackerEXT,
         xrDestroyHandTrackerEXT,
         xrLocateHandJointsEXT;
 
     // EXT_haptic_parametric
-    public final long
+    public final MemorySegment
         xrHapticParametricGetPropertiesEXT;
 
     // EXT_interaction_render_model
-    public final long
+    public final MemorySegment
         xrEnumerateInteractionRenderModelIdsEXT,
         xrEnumerateRenderModelSubactionPathsEXT,
         xrGetRenderModelPoseTopLevelUserPathEXT;
 
     // EXT_performance_settings
-    public final long
+    public final MemorySegment
         xrPerfSettingsSetPerformanceLevelEXT;
 
     // EXT_plane_detection
-    public final long
+    public final MemorySegment
         xrCreatePlaneDetectorEXT,
         xrDestroyPlaneDetectorEXT,
         xrBeginPlaneDetectionEXT,
@@ -369,7 +371,7 @@ public class XRCapabilities {
         xrGetPlanePolygonBufferEXT;
 
     // EXT_render_model
-    public final long
+    public final MemorySegment
         xrCreateRenderModelEXT,
         xrDestroyRenderModelEXT,
         xrGetRenderModelPropertiesEXT,
@@ -381,11 +383,11 @@ public class XRCapabilities {
         xrGetRenderModelStateEXT;
 
     // EXT_spatial_anchor
-    public final long
+    public final MemorySegment
         xrCreateSpatialAnchorEXT;
 
     // EXT_spatial_container
-    public final long
+    public final MemorySegment
         xrCreateSpatialContainerEXT,
         xrDestroySpatialContainerEXT,
         xrCreateSpatialContainerSpaceEXT,
@@ -396,13 +398,13 @@ public class XRCapabilities {
         xrEnumerateSupportedSpatialContainerGraphicsPresentationsEXT;
 
     // EXT_spatial_container_self_rendering
-    public final long
+    public final MemorySegment
         xrBeginSpatialContainerRenderingEXT,
         xrEndSpatialContainerRenderingEXT,
         xrLocateSpatialContainerViewsEXT;
 
     // EXT_spatial_entity
-    public final long
+    public final MemorySegment
         xrEnumerateSpatialCapabilitiesEXT,
         xrEnumerateSpatialCapabilityComponentTypesEXT,
         xrEnumerateSpatialCapabilityFeaturesEXT,
@@ -425,90 +427,90 @@ public class XRCapabilities {
         xrGetSpatialBufferVector3fEXT;
 
     // EXT_spatial_image_tracking
-    public final long
+    public final MemorySegment
         xrEnumerateSpatialReferenceImageFormatsEXT,
         xrCreateSpatialImageTrackingDatabaseAsyncEXT,
         xrCreateSpatialImageTrackingDatabaseCompleteEXT,
         xrDestroySpatialImageTrackingDatabaseEXT;
 
     // EXT_spatial_persistence
-    public final long
+    public final MemorySegment
         xrEnumerateSpatialPersistenceScopesEXT,
         xrCreateSpatialPersistenceContextAsyncEXT,
         xrCreateSpatialPersistenceContextCompleteEXT,
         xrDestroySpatialPersistenceContextEXT;
 
     // EXT_spatial_persistence_operations
-    public final long
+    public final MemorySegment
         xrPersistSpatialEntityAsyncEXT,
         xrPersistSpatialEntityCompleteEXT,
         xrUnpersistSpatialEntityAsyncEXT,
         xrUnpersistSpatialEntityCompleteEXT;
 
     // EXT_stationary_reference_space
-    public final long
+    public final MemorySegment
         xrGetStationaryReferenceSpaceGenerationIdEXT;
 
     // EXT_thermal_query
-    public final long
+    public final MemorySegment
         xrThermalGetTemperatureTrendEXT;
 
     // FB_body_tracking
-    public final long
+    public final MemorySegment
         xrCreateBodyTrackerFB,
         xrDestroyBodyTrackerFB,
         xrLocateBodyJointsFB,
         xrGetBodySkeletonFB;
 
     // FB_color_space
-    public final long
+    public final MemorySegment
         xrEnumerateColorSpacesFB,
         xrSetColorSpaceFB;
 
     // FB_display_refresh_rate
-    public final long
+    public final MemorySegment
         xrEnumerateDisplayRefreshRatesFB,
         xrGetDisplayRefreshRateFB,
         xrRequestDisplayRefreshRateFB;
 
     // FB_eye_tracking_social
-    public final long
+    public final MemorySegment
         xrCreateEyeTrackerFB,
         xrDestroyEyeTrackerFB,
         xrGetEyeGazesFB;
 
     // FB_face_tracking
-    public final long
+    public final MemorySegment
         xrCreateFaceTrackerFB,
         xrDestroyFaceTrackerFB,
         xrGetFaceExpressionWeightsFB;
 
     // FB_face_tracking2
-    public final long
+    public final MemorySegment
         xrCreateFaceTracker2FB,
         xrDestroyFaceTracker2FB,
         xrGetFaceExpressionWeights2FB;
 
     // FB_foveation
-    public final long
+    public final MemorySegment
         xrCreateFoveationProfileFB,
         xrDestroyFoveationProfileFB;
 
     // FB_hand_tracking_mesh
-    public final long
+    public final MemorySegment
         xrGetHandMeshFB;
 
     // FB_haptic_pcm
-    public final long
+    public final MemorySegment
         xrGetDeviceSampleRateFB;
 
     // FB_keyboard_tracking
-    public final long
+    public final MemorySegment
         xrQuerySystemTrackedKeyboardFB,
         xrCreateKeyboardSpaceFB;
 
     // FB_passthrough
-    public final long
+    public final MemorySegment
         xrCreatePassthroughFB,
         xrDestroyPassthroughFB,
         xrPassthroughStartFB,
@@ -523,17 +525,17 @@ public class XRCapabilities {
         xrGeometryInstanceSetTransformFB;
 
     // FB_passthrough_keyboard_hands
-    public final long
+    public final MemorySegment
         xrPassthroughLayerSetKeyboardHandsIntensityFB;
 
     // FB_render_model
-    public final long
+    public final MemorySegment
         xrEnumerateRenderModelPathsFB,
         xrGetRenderModelPropertiesFB,
         xrLoadRenderModelFB;
 
     // FB_scene
-    public final long
+    public final MemorySegment
         xrGetSpaceBoundingBox2DFB,
         xrGetSpaceBoundingBox3DFB,
         xrGetSpaceSemanticLabelsFB,
@@ -541,11 +543,11 @@ public class XRCapabilities {
         xrGetSpaceRoomLayoutFB;
 
     // FB_scene_capture
-    public final long
+    public final MemorySegment
         xrRequestSceneCaptureFB;
 
     // FB_spatial_entity
-    public final long
+    public final MemorySegment
         xrCreateSpatialAnchorFB,
         xrGetSpaceUuidFB,
         xrEnumerateSpaceSupportedComponentsFB,
@@ -553,40 +555,40 @@ public class XRCapabilities {
         xrGetSpaceComponentStatusFB;
 
     // FB_spatial_entity_container
-    public final long
+    public final MemorySegment
         xrGetSpaceContainerFB;
 
     // FB_spatial_entity_query
-    public final long
+    public final MemorySegment
         xrQuerySpacesFB,
         xrRetrieveSpaceQueryResultsFB;
 
     // FB_spatial_entity_sharing
-    public final long
+    public final MemorySegment
         xrShareSpacesFB;
 
     // FB_spatial_entity_storage
-    public final long
+    public final MemorySegment
         xrSaveSpaceFB,
         xrEraseSpaceFB;
 
     // FB_spatial_entity_storage_batch
-    public final long
+    public final MemorySegment
         xrSaveSpaceListFB;
 
     // FB_spatial_entity_user
-    public final long
+    public final MemorySegment
         xrCreateSpaceUserFB,
         xrGetSpaceUserIdFB,
         xrDestroySpaceUserFB;
 
     // FB_swapchain_update_state
-    public final long
+    public final MemorySegment
         xrUpdateSwapchainFB,
         xrGetSwapchainStateFB;
 
     // FB_triangle_mesh
-    public final long
+    public final MemorySegment
         xrCreateTriangleMeshFB,
         xrDestroyTriangleMeshFB,
         xrTriangleMeshGetVertexBufferFB,
@@ -597,102 +599,102 @@ public class XRCapabilities {
         xrTriangleMeshEndVertexBufferUpdateFB;
 
     // HTC_anchor
-    public final long
+    public final MemorySegment
         xrCreateSpatialAnchorHTC,
         xrGetSpatialAnchorNameHTC;
 
     // HTC_body_tracking
-    public final long
+    public final MemorySegment
         xrCreateBodyTrackerHTC,
         xrDestroyBodyTrackerHTC,
         xrLocateBodyJointsHTC,
         xrGetBodySkeletonHTC;
 
     // HTC_facial_tracking
-    public final long
+    public final MemorySegment
         xrCreateFacialTrackerHTC,
         xrDestroyFacialTrackerHTC,
         xrGetFacialExpressionsHTC;
 
     // HTC_foveation
-    public final long
+    public final MemorySegment
         xrApplyFoveationHTC;
 
     // HTC_passthrough
-    public final long
+    public final MemorySegment
         xrCreatePassthroughHTC,
         xrDestroyPassthroughHTC;
 
     // HTCX_vive_tracker_interaction
-    public final long
+    public final MemorySegment
         xrEnumerateViveTrackerPathsHTCX;
 
     // KHR_convert_timespec_time
-    public final long
+    public final MemorySegment
         xrConvertTimespecTimeToTimeKHR,
         xrConvertTimeToTimespecTimeKHR;
 
     // KHR_extended_result_name_lengths
-    public final long
+    public final MemorySegment
         xrResultToString2KHR;
 
     // KHR_extended_struct_name_lengths
-    public final long
+    public final MemorySegment
         xrStructureTypeToString2KHR;
 
     // KHR_locate_spaces
-    public final long
+    public final MemorySegment
         xrLocateSpacesKHR;
 
     // KHR_opengl_enable
-    public final long
+    public final MemorySegment
         xrGetOpenGLGraphicsRequirementsKHR;
 
     // KHR_visibility_mask
-    public final long
+    public final MemorySegment
         xrGetVisibilityMaskKHR;
 
     // KHR_vulkan_enable
-    public final long
+    public final MemorySegment
         xrGetVulkanInstanceExtensionsKHR,
         xrGetVulkanDeviceExtensionsKHR,
         xrGetVulkanGraphicsDeviceKHR,
         xrGetVulkanGraphicsRequirementsKHR;
 
     // KHR_vulkan_enable2
-    public final long
+    public final MemorySegment
         xrCreateVulkanInstanceKHR,
         xrCreateVulkanDeviceKHR,
         xrGetVulkanGraphicsDevice2KHR,
         xrGetVulkanGraphicsRequirements2KHR;
 
     // KHR_win32_convert_performance_counter_time
-    public final long
+    public final MemorySegment
         xrConvertWin32PerformanceCounterToTimeKHR,
         xrConvertTimeToWin32PerformanceCounterKHR;
 
     // META_body_tracking_calibration
-    public final long
+    public final MemorySegment
         xrSuggestBodyTrackingCalibrationOverrideMETA,
         xrResetBodyTrackingCalibrationMETA;
 
     // META_body_tracking_fidelity
-    public final long
+    public final MemorySegment
         xrRequestBodyTrackingFidelityMETA;
 
     // META_boundary_visibility
-    public final long
+    public final MemorySegment
         xrRequestBoundaryVisibilityMETA;
 
     // META_colocation_discovery
-    public final long
+    public final MemorySegment
         xrStartColocationDiscoveryMETA,
         xrStopColocationDiscoveryMETA,
         xrStartColocationAdvertisementMETA,
         xrStopColocationAdvertisementMETA;
 
     // META_environment_depth
-    public final long
+    public final MemorySegment
         xrCreateEnvironmentDepthProviderMETA,
         xrDestroyEnvironmentDepthProviderMETA,
         xrStartEnvironmentDepthProviderMETA,
@@ -705,75 +707,75 @@ public class XRCapabilities {
         xrSetEnvironmentDepthHandRemovalMETA;
 
     // META_environment_raycast
-    public final long
+    public final MemorySegment
         xrCreateEnvironmentRaycasterAsyncMETA,
         xrCreateEnvironmentRaycasterCompleteMETA,
         xrDestroyEnvironmentRaycasterMETA,
         xrPerformEnvironmentRaycastMETA;
 
     // META_foveation_eye_tracked
-    public final long
+    public final MemorySegment
         xrGetFoveationEyeTrackedStateMETA;
 
     // META_hand_tracking_frequency_hint
-    public final long
+    public final MemorySegment
         xrSetHandTrackingFrequencyHintMETA;
 
     // META_passthrough_color_lut
-    public final long
+    public final MemorySegment
         xrCreatePassthroughColorLutMETA,
         xrDestroyPassthroughColorLutMETA,
         xrUpdatePassthroughColorLutMETA;
 
     // META_passthrough_preferences
-    public final long
+    public final MemorySegment
         xrGetPassthroughPreferencesMETA;
 
     // META_performance_metrics
-    public final long
+    public final MemorySegment
         xrEnumeratePerformanceMetricsCounterPathsMETA,
         xrSetPerformanceMetricsStateMETA,
         xrGetPerformanceMetricsStateMETA,
         xrQueryPerformanceMetricsCounterMETA;
 
     // META_recommended_layer_resolution
-    public final long
+    public final MemorySegment
         xrGetRecommendedLayerResolutionMETA;
 
     // META_simultaneous_hands_and_controllers
-    public final long
+    public final MemorySegment
         xrResumeSimultaneousHandsAndControllersTrackingMETA,
         xrPauseSimultaneousHandsAndControllersTrackingMETA;
 
     // META_spatial_entity_discovery
-    public final long
+    public final MemorySegment
         xrDiscoverSpacesMETA,
         xrRetrieveSpaceDiscoveryResultsMETA;
 
     // META_spatial_entity_mesh
-    public final long
+    public final MemorySegment
         xrGetSpaceTriangleMeshMETA;
 
     // META_spatial_entity_persistence
-    public final long
+    public final MemorySegment
         xrSaveSpacesMETA,
         xrEraseSpacesMETA;
 
     // META_spatial_entity_room_mesh
-    public final long
+    public final MemorySegment
         xrGetSpaceRoomMeshMETA,
         xrGetSpaceRoomMeshFaceIndicesMETA;
 
     // META_spatial_entity_sharing
-    public final long
+    public final MemorySegment
         xrShareSpacesMETA;
 
     // META_tile_properties_hint
-    public final long
+    public final MemorySegment
         xrSetTilePropertiesHintMETA;
 
     // META_virtual_keyboard
-    public final long
+    public final MemorySegment
         xrCreateVirtualKeyboardMETA,
         xrDestroyVirtualKeyboardMETA,
         xrCreateVirtualKeyboardSpaceMETA,
@@ -787,17 +789,17 @@ public class XRCapabilities {
         xrChangeVirtualKeyboardTextContextMETA;
 
     // ML_compat
-    public final long
+    public final MemorySegment
         xrCreateSpaceFromCoordinateFrameUIDML;
 
     // ML_facial_expression
-    public final long
+    public final MemorySegment
         xrCreateFacialExpressionClientML,
         xrDestroyFacialExpressionClientML,
         xrGetFacialExpressionBlendShapePropertiesML;
 
     // ML_localization_map
-    public final long
+    public final MemorySegment
         xrEnableLocalizationEventsML,
         xrQueryLocalizationMapsML,
         xrRequestMapLocalizationML,
@@ -807,7 +809,7 @@ public class XRCapabilities {
         xrGetExportedLocalizationMapDataML;
 
     // ML_marker_understanding
-    public final long
+    public final MemorySegment
         xrCreateMarkerDetectorML,
         xrDestroyMarkerDetectorML,
         xrSnapshotMarkerDetectorML,
@@ -820,13 +822,13 @@ public class XRCapabilities {
         xrCreateMarkerSpaceML;
 
     // ML_spatial_anchors
-    public final long
+    public final MemorySegment
         xrCreateSpatialAnchorsAsyncML,
         xrCreateSpatialAnchorsCompleteML,
         xrGetSpatialAnchorStateML;
 
     // ML_spatial_anchors_storage
-    public final long
+    public final MemorySegment
         xrCreateSpatialAnchorsStorageML,
         xrDestroySpatialAnchorsStorageML,
         xrQuerySpatialAnchorsAsyncML,
@@ -839,15 +841,15 @@ public class XRCapabilities {
         xrUpdateSpatialAnchorsExpirationCompleteML;
 
     // ML_system_notifications
-    public final long
+    public final MemorySegment
         xrSetSystemNotificationsML;
 
     // ML_user_calibration
-    public final long
+    public final MemorySegment
         xrEnableUserCalibrationEventsML;
 
     // ML_world_mesh_detection
-    public final long
+    public final MemorySegment
         xrCreateWorldMeshDetectorML,
         xrDestroyWorldMeshDetectorML,
         xrRequestWorldMeshStateAsyncML,
@@ -859,37 +861,37 @@ public class XRCapabilities {
         xrRequestWorldMeshCompleteML;
 
     // MNDX_force_feedback_curl
-    public final long
+    public final MemorySegment
         xrApplyForceFeedbackCurlMNDX;
 
     // MSFT_composition_layer_reprojection
-    public final long
+    public final MemorySegment
         xrEnumerateReprojectionModesMSFT;
 
     // MSFT_controller_model
-    public final long
+    public final MemorySegment
         xrGetControllerModelKeyMSFT,
         xrLoadControllerModelMSFT,
         xrGetControllerModelPropertiesMSFT,
         xrGetControllerModelStateMSFT;
 
     // MSFT_hand_tracking_mesh
-    public final long
+    public final MemorySegment
         xrCreateHandMeshSpaceMSFT,
         xrUpdateHandMeshMSFT;
 
     // MSFT_perception_anchor_interop
-    public final long
+    public final MemorySegment
         xrCreateSpatialAnchorFromPerceptionAnchorMSFT,
         xrTryGetPerceptionAnchorFromSpatialAnchorMSFT;
 
     // MSFT_scene_marker
-    public final long
+    public final MemorySegment
         xrGetSceneMarkerRawDataMSFT,
         xrGetSceneMarkerDecodedStringMSFT;
 
     // MSFT_scene_understanding
-    public final long
+    public final MemorySegment
         xrEnumerateSceneComputeFeaturesMSFT,
         xrCreateSceneObserverMSFT,
         xrDestroySceneObserverMSFT,
@@ -902,18 +904,18 @@ public class XRCapabilities {
         xrGetSceneMeshBuffersMSFT;
 
     // MSFT_scene_understanding_serialization
-    public final long
+    public final MemorySegment
         xrDeserializeSceneMSFT,
         xrGetSerializedSceneFragmentDataMSFT;
 
     // MSFT_spatial_anchor
-    public final long
+    public final MemorySegment
         xrCreateSpatialAnchorMSFT,
         xrCreateSpatialAnchorSpaceMSFT,
         xrDestroySpatialAnchorMSFT;
 
     // MSFT_spatial_anchor_persistence
-    public final long
+    public final MemorySegment
         xrCreateSpatialAnchorStoreConnectionMSFT,
         xrDestroySpatialAnchorStoreConnectionMSFT,
         xrPersistSpatialAnchorMSFT,
@@ -923,43 +925,43 @@ public class XRCapabilities {
         xrClearSpatialAnchorStoreMSFT;
 
     // MSFT_spatial_graph_bridge
-    public final long
+    public final MemorySegment
         xrCreateSpatialGraphNodeSpaceMSFT,
         xrTryCreateSpatialGraphStaticNodeBindingMSFT,
         xrDestroySpatialGraphNodeBindingMSFT,
         xrGetSpatialGraphNodeBindingPropertiesMSFT;
 
     // OCULUS_audio_device_guid
-    public final long
+    public final MemorySegment
         xrGetAudioOutputDeviceGuidOculus,
         xrGetAudioInputDeviceGuidOculus;
 
     // OCULUS_external_camera
-    public final long
+    public final MemorySegment
         xrEnumerateExternalCamerasOCULUS;
 
     // QCOM_hand_tracking_gesture
-    public final long
+    public final MemorySegment
         xrGetHandGestureQCOM;
 
     // QCOM_tracking_optimization_settings
-    public final long
+    public final MemorySegment
         xrSetTrackingOptimizationSettingsHintQCOM;
 
     // SONY_hdr_metadata
-    public final long
+    public final MemorySegment
         xrSetHdrMetadataSONY;
 
     // SONY_swapchain_color_space
-    public final long
+    public final MemorySegment
         xrEnumerateColorSpacesSONY;
 
     // VARJO_environment_depth_estimation
-    public final long
+    public final MemorySegment
         xrSetEnvironmentDepthEstimationVARJO;
 
     // VARJO_marker_tracking
-    public final long
+    public final MemorySegment
         xrSetMarkerTrackingVARJO,
         xrSetMarkerTrackingTimeoutVARJO,
         xrSetMarkerTrackingPredictionVARJO,
@@ -967,7 +969,7 @@ public class XRCapabilities {
         xrCreateMarkerSpaceVARJO;
 
     // VARJO_view_offset
-    public final long
+    public final MemorySegment
         xrSetViewOffsetVARJO;
 
     /** The OpenXR API version number. */
@@ -1465,7 +1467,8 @@ public class XRCapabilities {
     XRCapabilities(FunctionProvider provider, long apiVersion, Set<String> ext) {
         this.apiVersion = apiVersion;
 
-        long[] caps = new long[537];
+        var caps = new MemorySegment[537];
+        Arrays.fill(caps, MemorySegment.NULL);
 
         OpenXR10 = check_XR10(provider, caps, ext);
         OpenXR11 = check_XR11(provider, caps, ext);
@@ -2251,29 +2254,29 @@ public class XRCapabilities {
         xrSetViewOffsetVARJO = caps[536];
     }
 
-    private static boolean check_XR10(FunctionProvider provider, long[] caps, java.util.Set<String> ext) {
+    private static boolean check_XR10(FunctionProvider provider, MemorySegment[] caps, java.util.Set<String> ext) {
         if (!ext.contains("OpenXR10")) {
             return false;
         }
 
         return checkFunctions(provider, caps, new int[] {
-            0, 1, 2, 3, 4, 5, 6, 7, 8, 9, 10, 11, 12, 13, 14, 15, 16, 17, 18, 19, 20, 21, 22, 23, 24, 25, 26, 27, 28, 29, 30, 31, 32, 33, 34, 35, 36, 37, 38, 
+            0, 1, 2, 3, 4, 5, 6, 7, 8, 9, 10, 11, 12, 13, 14, 15, 16, 17, 18, 19, 20, 21, 22, 23, 24, 25, 26, 27, 28, 29, 30, 31, 32, 33, 34, 35, 36, 37, 38,
             39, 40, 41, 42, 43, 44, 45, 46, 47, 48, 49, 50
         },
-            "xrDestroyInstance", "xrGetInstanceProperties", "xrPollEvent", "xrResultToString", "xrStructureTypeToString", "xrGetSystem", 
-            "xrGetSystemProperties", "xrEnumerateEnvironmentBlendModes", "xrCreateSession", "xrDestroySession", "xrEnumerateReferenceSpaces", 
-            "xrCreateReferenceSpace", "xrGetReferenceSpaceBoundsRect", "xrCreateActionSpace", "xrLocateSpace", "xrDestroySpace", 
-            "xrEnumerateViewConfigurations", "xrGetViewConfigurationProperties", "xrEnumerateViewConfigurationViews", "xrEnumerateSwapchainFormats", 
-            "xrCreateSwapchain", "xrDestroySwapchain", "xrEnumerateSwapchainImages", "xrAcquireSwapchainImage", "xrWaitSwapchainImage", 
-            "xrReleaseSwapchainImage", "xrBeginSession", "xrEndSession", "xrRequestExitSession", "xrWaitFrame", "xrBeginFrame", "xrEndFrame", "xrLocateViews", 
-            "xrStringToPath", "xrPathToString", "xrCreateActionSet", "xrDestroyActionSet", "xrCreateAction", "xrDestroyAction", 
-            "xrSuggestInteractionProfileBindings", "xrAttachSessionActionSets", "xrGetCurrentInteractionProfile", "xrGetActionStateBoolean", 
-            "xrGetActionStateFloat", "xrGetActionStateVector2f", "xrGetActionStatePose", "xrSyncActions", "xrEnumerateBoundSourcesForAction", 
+            "xrDestroyInstance", "xrGetInstanceProperties", "xrPollEvent", "xrResultToString", "xrStructureTypeToString", "xrGetSystem",
+            "xrGetSystemProperties", "xrEnumerateEnvironmentBlendModes", "xrCreateSession", "xrDestroySession", "xrEnumerateReferenceSpaces",
+            "xrCreateReferenceSpace", "xrGetReferenceSpaceBoundsRect", "xrCreateActionSpace", "xrLocateSpace", "xrDestroySpace",
+            "xrEnumerateViewConfigurations", "xrGetViewConfigurationProperties", "xrEnumerateViewConfigurationViews", "xrEnumerateSwapchainFormats",
+            "xrCreateSwapchain", "xrDestroySwapchain", "xrEnumerateSwapchainImages", "xrAcquireSwapchainImage", "xrWaitSwapchainImage",
+            "xrReleaseSwapchainImage", "xrBeginSession", "xrEndSession", "xrRequestExitSession", "xrWaitFrame", "xrBeginFrame", "xrEndFrame", "xrLocateViews",
+            "xrStringToPath", "xrPathToString", "xrCreateActionSet", "xrDestroyActionSet", "xrCreateAction", "xrDestroyAction",
+            "xrSuggestInteractionProfileBindings", "xrAttachSessionActionSets", "xrGetCurrentInteractionProfile", "xrGetActionStateBoolean",
+            "xrGetActionStateFloat", "xrGetActionStateVector2f", "xrGetActionStatePose", "xrSyncActions", "xrEnumerateBoundSourcesForAction",
             "xrGetInputSourceLocalizedName", "xrApplyHapticFeedback", "xrStopHapticFeedback"
         ) || reportMissing("XR", "OpenXR10");
     }
 
-    private static boolean check_XR11(FunctionProvider provider, long[] caps, java.util.Set<String> ext) {
+    private static boolean check_XR11(FunctionProvider provider, MemorySegment[] caps, java.util.Set<String> ext) {
         if (!ext.contains("OpenXR11")) {
             return false;
         }
@@ -2285,7 +2288,7 @@ public class XRCapabilities {
         ) || reportMissing("XR", "OpenXR11");
     }
 
-    private static boolean check_ALMALENCE_digital_lens_control(FunctionProvider provider, long[] caps, java.util.Set<String> ext) {
+    private static boolean check_ALMALENCE_digital_lens_control(FunctionProvider provider, MemorySegment[] caps, java.util.Set<String> ext) {
         if (!ext.contains("XR_ALMALENCE_digital_lens_control")) {
             return false;
         }
@@ -2297,7 +2300,7 @@ public class XRCapabilities {
         ) || reportMissing("XR", "XR_ALMALENCE_digital_lens_control");
     }
 
-    private static boolean check_ANDROID_anchor_sharing_export(FunctionProvider provider, long[] caps, java.util.Set<String> ext) {
+    private static boolean check_ANDROID_anchor_sharing_export(FunctionProvider provider, MemorySegment[] caps, java.util.Set<String> ext) {
         if (!ext.contains("XR_ANDROID_anchor_sharing_export")) {
             return false;
         }
@@ -2309,7 +2312,7 @@ public class XRCapabilities {
         ) || reportMissing("XR", "XR_ANDROID_anchor_sharing_export");
     }
 
-    private static boolean check_ANDROID_composition_layer_passthrough_mesh(FunctionProvider provider, long[] caps, java.util.Set<String> ext) {
+    private static boolean check_ANDROID_composition_layer_passthrough_mesh(FunctionProvider provider, MemorySegment[] caps, java.util.Set<String> ext) {
         if (!ext.contains("XR_ANDROID_composition_layer_passthrough_mesh")) {
             return false;
         }
@@ -2321,7 +2324,7 @@ public class XRCapabilities {
         ) || reportMissing("XR", "XR_ANDROID_composition_layer_passthrough_mesh");
     }
 
-    private static boolean check_ANDROID_device_anchor_persistence(FunctionProvider provider, long[] caps, java.util.Set<String> ext) {
+    private static boolean check_ANDROID_device_anchor_persistence(FunctionProvider provider, MemorySegment[] caps, java.util.Set<String> ext) {
         if (!ext.contains("XR_ANDROID_device_anchor_persistence")) {
             return false;
         }
@@ -2329,13 +2332,13 @@ public class XRCapabilities {
         return checkFunctions(provider, caps, new int[] {
             58, 59, 60, 61, 62, 63, 64, 65
         },
-            "xrEnumerateSupportedPersistenceAnchorTypesANDROID", "xrCreateDeviceAnchorPersistenceANDROID", "xrDestroyDeviceAnchorPersistenceANDROID", 
-            "xrPersistAnchorANDROID", "xrGetAnchorPersistStateANDROID", "xrCreatePersistedAnchorSpaceANDROID", "xrEnumeratePersistedAnchorsANDROID", 
+            "xrEnumerateSupportedPersistenceAnchorTypesANDROID", "xrCreateDeviceAnchorPersistenceANDROID", "xrDestroyDeviceAnchorPersistenceANDROID",
+            "xrPersistAnchorANDROID", "xrGetAnchorPersistStateANDROID", "xrCreatePersistedAnchorSpaceANDROID", "xrEnumeratePersistedAnchorsANDROID",
             "xrUnpersistAnchorANDROID"
         ) || reportMissing("XR", "XR_ANDROID_device_anchor_persistence");
     }
 
-    private static boolean check_ANDROID_eye_tracking(FunctionProvider provider, long[] caps, java.util.Set<String> ext) {
+    private static boolean check_ANDROID_eye_tracking(FunctionProvider provider, MemorySegment[] caps, java.util.Set<String> ext) {
         if (!ext.contains("XR_ANDROID_eye_tracking")) {
             return false;
         }
@@ -2347,7 +2350,7 @@ public class XRCapabilities {
         ) || reportMissing("XR", "XR_ANDROID_eye_tracking");
     }
 
-    private static boolean check_ANDROID_face_tracking(FunctionProvider provider, long[] caps, java.util.Set<String> ext) {
+    private static boolean check_ANDROID_face_tracking(FunctionProvider provider, MemorySegment[] caps, java.util.Set<String> ext) {
         if (!ext.contains("XR_ANDROID_face_tracking")) {
             return false;
         }
@@ -2359,7 +2362,7 @@ public class XRCapabilities {
         ) || reportMissing("XR", "XR_ANDROID_face_tracking");
     }
 
-    private static boolean check_ANDROID_geospatial(FunctionProvider provider, long[] caps, java.util.Set<String> ext) {
+    private static boolean check_ANDROID_geospatial(FunctionProvider provider, MemorySegment[] caps, java.util.Set<String> ext) {
         if (!ext.contains("XR_ANDROID_geospatial")) {
             return false;
         }
@@ -2367,12 +2370,12 @@ public class XRCapabilities {
         return checkFunctions(provider, caps, new int[] {
             74, 75, 76, 77, 78, 79
         },
-            "xrCreateGeospatialTrackerANDROID", "xrDestroyGeospatialTrackerANDROID", "xrLocateGeospatialPoseFromPoseANDROID", "xrLocateGeospatialPoseANDROID", 
+            "xrCreateGeospatialTrackerANDROID", "xrDestroyGeospatialTrackerANDROID", "xrLocateGeospatialPoseFromPoseANDROID", "xrLocateGeospatialPoseANDROID",
             "xrCheckVpsAvailabilityAsyncANDROID", "xrCheckVpsAvailabilityCompleteANDROID"
         ) || reportMissing("XR", "XR_ANDROID_geospatial");
     }
 
-    private static boolean check_ANDROID_geospatial_anchor(FunctionProvider provider, long[] caps, java.util.Set<String> ext) {
+    private static boolean check_ANDROID_geospatial_anchor(FunctionProvider provider, MemorySegment[] caps, java.util.Set<String> ext) {
         if (!ext.contains("XR_ANDROID_geospatial_anchor")) {
             return false;
         }
@@ -2384,7 +2387,7 @@ public class XRCapabilities {
         ) || reportMissing("XR", "XR_ANDROID_geospatial_anchor");
     }
 
-    private static boolean check_ANDROID_google_cloud_auth(FunctionProvider provider, long[] caps, java.util.Set<String> ext) {
+    private static boolean check_ANDROID_google_cloud_auth(FunctionProvider provider, MemorySegment[] caps, java.util.Set<String> ext) {
         if (!ext.contains("XR_ANDROID_google_cloud_auth")) {
             return false;
         }
@@ -2396,7 +2399,7 @@ public class XRCapabilities {
         ) || reportMissing("XR", "XR_ANDROID_google_cloud_auth");
     }
 
-    private static boolean check_ANDROID_light_estimation(FunctionProvider provider, long[] caps, java.util.Set<String> ext) {
+    private static boolean check_ANDROID_light_estimation(FunctionProvider provider, MemorySegment[] caps, java.util.Set<String> ext) {
         if (!ext.contains("XR_ANDROID_light_estimation")) {
             return false;
         }
@@ -2408,7 +2411,7 @@ public class XRCapabilities {
         ) || reportMissing("XR", "XR_ANDROID_light_estimation");
     }
 
-    private static boolean check_ANDROID_passthrough_camera_state(FunctionProvider provider, long[] caps, java.util.Set<String> ext) {
+    private static boolean check_ANDROID_passthrough_camera_state(FunctionProvider provider, MemorySegment[] caps, java.util.Set<String> ext) {
         if (!ext.contains("XR_ANDROID_passthrough_camera_state")) {
             return false;
         }
@@ -2420,7 +2423,7 @@ public class XRCapabilities {
         ) || reportMissing("XR", "XR_ANDROID_passthrough_camera_state");
     }
 
-    private static boolean check_ANDROID_performance_metrics(FunctionProvider provider, long[] caps, java.util.Set<String> ext) {
+    private static boolean check_ANDROID_performance_metrics(FunctionProvider provider, MemorySegment[] caps, java.util.Set<String> ext) {
         if (!ext.contains("XR_ANDROID_performance_metrics")) {
             return false;
         }
@@ -2428,12 +2431,12 @@ public class XRCapabilities {
         return checkFunctions(provider, caps, new int[] {
             89, 90, 91, 92
         },
-            "xrEnumeratePerformanceMetricsCounterPathsANDROID", "xrSetPerformanceMetricsStateANDROID", "xrGetPerformanceMetricsStateANDROID", 
+            "xrEnumeratePerformanceMetricsCounterPathsANDROID", "xrSetPerformanceMetricsStateANDROID", "xrGetPerformanceMetricsStateANDROID",
             "xrQueryPerformanceMetricsCounterANDROID"
         ) || reportMissing("XR", "XR_ANDROID_performance_metrics");
     }
 
-    private static boolean check_ANDROID_raycast(FunctionProvider provider, long[] caps, java.util.Set<String> ext) {
+    private static boolean check_ANDROID_raycast(FunctionProvider provider, MemorySegment[] caps, java.util.Set<String> ext) {
         if (!ext.contains("XR_ANDROID_raycast")) {
             return false;
         }
@@ -2445,7 +2448,7 @@ public class XRCapabilities {
         ) || reportMissing("XR", "XR_ANDROID_raycast");
     }
 
-    private static boolean check_ANDROID_scene_meshing(FunctionProvider provider, long[] caps, java.util.Set<String> ext) {
+    private static boolean check_ANDROID_scene_meshing(FunctionProvider provider, MemorySegment[] caps, java.util.Set<String> ext) {
         if (!ext.contains("XR_ANDROID_scene_meshing")) {
             return false;
         }
@@ -2453,12 +2456,12 @@ public class XRCapabilities {
         return checkFunctions(provider, caps, new int[] {
             95, 96, 97, 98, 99, 100, 101
         },
-            "xrEnumerateSupportedSemanticLabelSetsANDROID", "xrCreateSceneMeshingTrackerANDROID", "xrDestroySceneMeshingTrackerANDROID", 
+            "xrEnumerateSupportedSemanticLabelSetsANDROID", "xrCreateSceneMeshingTrackerANDROID", "xrDestroySceneMeshingTrackerANDROID",
             "xrCreateSceneMeshSnapshotANDROID", "xrDestroySceneMeshSnapshotANDROID", "xrGetAllSubmeshStatesANDROID", "xrGetSubmeshDataANDROID"
         ) || reportMissing("XR", "XR_ANDROID_scene_meshing");
     }
 
-    private static boolean check_ANDROID_spatial_anchor_space(FunctionProvider provider, long[] caps, java.util.Set<String> ext) {
+    private static boolean check_ANDROID_spatial_anchor_space(FunctionProvider provider, MemorySegment[] caps, java.util.Set<String> ext) {
         if (!ext.contains("XR_ANDROID_spatial_anchor_space")) {
             return false;
         }
@@ -2470,7 +2473,7 @@ public class XRCapabilities {
         ) || reportMissing("XR", "XR_ANDROID_spatial_anchor_space");
     }
 
-    private static boolean check_ANDROID_spatial_discovery_raycast(FunctionProvider provider, long[] caps, java.util.Set<String> ext) {
+    private static boolean check_ANDROID_spatial_discovery_raycast(FunctionProvider provider, MemorySegment[] caps, java.util.Set<String> ext) {
         if (!ext.contains("XR_ANDROID_spatial_discovery_raycast")) {
             return false;
         }
@@ -2482,7 +2485,7 @@ public class XRCapabilities {
         ) || reportMissing("XR", "XR_ANDROID_spatial_discovery_raycast");
     }
 
-    private static boolean check_ANDROID_spatial_entity_bound_anchor(FunctionProvider provider, long[] caps, java.util.Set<String> ext) {
+    private static boolean check_ANDROID_spatial_entity_bound_anchor(FunctionProvider provider, MemorySegment[] caps, java.util.Set<String> ext) {
         if (!ext.contains("XR_ANDROID_spatial_entity_bound_anchor")) {
             return false;
         }
@@ -2494,7 +2497,7 @@ public class XRCapabilities {
         ) || reportMissing("XR", "XR_ANDROID_spatial_entity_bound_anchor");
     }
 
-    private static boolean check_ANDROID_trackables(FunctionProvider provider, long[] caps, java.util.Set<String> ext) {
+    private static boolean check_ANDROID_trackables(FunctionProvider provider, MemorySegment[] caps, java.util.Set<String> ext) {
         if (!ext.contains("XR_ANDROID_trackables")) {
             return false;
         }
@@ -2502,12 +2505,12 @@ public class XRCapabilities {
         return checkFunctions(provider, caps, new int[] {
             106, 107, 108, 109, 110, 111, 112
         },
-            "xrEnumerateSupportedTrackableTypesANDROID", "xrEnumerateSupportedAnchorTrackableTypesANDROID", "xrCreateTrackableTrackerANDROID", 
+            "xrEnumerateSupportedTrackableTypesANDROID", "xrEnumerateSupportedAnchorTrackableTypesANDROID", "xrCreateTrackableTrackerANDROID",
             "xrDestroyTrackableTrackerANDROID", "xrGetAllTrackablesANDROID", "xrGetTrackablePlaneANDROID", "xrCreateAnchorSpaceANDROID"
         ) || reportMissing("XR", "XR_ANDROID_trackables");
     }
 
-    private static boolean check_ANDROID_trackables_image(FunctionProvider provider, long[] caps, java.util.Set<String> ext) {
+    private static boolean check_ANDROID_trackables_image(FunctionProvider provider, MemorySegment[] caps, java.util.Set<String> ext) {
         if (!ext.contains("XR_ANDROID_trackables_image")) {
             return false;
         }
@@ -2515,12 +2518,12 @@ public class XRCapabilities {
         return checkFunctions(provider, caps, new int[] {
             113, 114, 115, 116, 117, 118
         },
-            "xrCreateTrackableImageDatabaseAsyncANDROID", "xrCreateTrackableImageDatabaseCompleteANDROID", "xrDestroyTrackableImageDatabaseANDROID", 
+            "xrCreateTrackableImageDatabaseAsyncANDROID", "xrCreateTrackableImageDatabaseCompleteANDROID", "xrDestroyTrackableImageDatabaseANDROID",
             "xrAddTrackableImageDatabaseANDROID", "xrRemoveTrackableImageDatabaseANDROID", "xrGetTrackableImageANDROID"
         ) || reportMissing("XR", "XR_ANDROID_trackables_image");
     }
 
-    private static boolean check_ANDROID_trackables_marker(FunctionProvider provider, long[] caps, java.util.Set<String> ext) {
+    private static boolean check_ANDROID_trackables_marker(FunctionProvider provider, MemorySegment[] caps, java.util.Set<String> ext) {
         if (!ext.contains("XR_ANDROID_trackables_marker")) {
             return false;
         }
@@ -2532,7 +2535,7 @@ public class XRCapabilities {
         ) || reportMissing("XR", "XR_ANDROID_trackables_marker");
     }
 
-    private static boolean check_ANDROID_trackables_object(FunctionProvider provider, long[] caps, java.util.Set<String> ext) {
+    private static boolean check_ANDROID_trackables_object(FunctionProvider provider, MemorySegment[] caps, java.util.Set<String> ext) {
         if (!ext.contains("XR_ANDROID_trackables_object")) {
             return false;
         }
@@ -2544,7 +2547,7 @@ public class XRCapabilities {
         ) || reportMissing("XR", "XR_ANDROID_trackables_object");
     }
 
-    private static boolean check_ANDROID_trackables_qr_code(FunctionProvider provider, long[] caps, java.util.Set<String> ext) {
+    private static boolean check_ANDROID_trackables_qr_code(FunctionProvider provider, MemorySegment[] caps, java.util.Set<String> ext) {
         if (!ext.contains("XR_ANDROID_trackables_qr_code")) {
             return false;
         }
@@ -2556,7 +2559,7 @@ public class XRCapabilities {
         ) || reportMissing("XR", "XR_ANDROID_trackables_qr_code");
     }
 
-    private static boolean check_BD_body_tracking(FunctionProvider provider, long[] caps, java.util.Set<String> ext) {
+    private static boolean check_BD_body_tracking(FunctionProvider provider, MemorySegment[] caps, java.util.Set<String> ext) {
         if (!ext.contains("XR_BD_body_tracking")) {
             return false;
         }
@@ -2568,7 +2571,7 @@ public class XRCapabilities {
         ) || reportMissing("XR", "XR_BD_body_tracking");
     }
 
-    private static boolean check_BD_body_tracking_auxiliary_metrics(FunctionProvider provider, long[] caps, java.util.Set<String> ext) {
+    private static boolean check_BD_body_tracking_auxiliary_metrics(FunctionProvider provider, MemorySegment[] caps, java.util.Set<String> ext) {
         if (!ext.contains("XR_BD_body_tracking_auxiliary_metrics")) {
             return false;
         }
@@ -2580,7 +2583,7 @@ public class XRCapabilities {
         ) || reportMissing("XR", "XR_BD_body_tracking_auxiliary_metrics");
     }
 
-    private static boolean check_BD_camera_image(FunctionProvider provider, long[] caps, java.util.Set<String> ext) {
+    private static boolean check_BD_camera_image(FunctionProvider provider, MemorySegment[] caps, java.util.Set<String> ext) {
         if (!ext.contains("XR_BD_camera_image")) {
             return false;
         }
@@ -2588,14 +2591,14 @@ public class XRCapabilities {
         return checkFunctions(provider, caps, new int[] {
             127, 128, 129, 130, 131, 132, 133, 134, 135, 136, 137, 138, 139, 140, 141, 142
         },
-            "xrEnumerateAvailableCamerasBD", "xrEnumerateCameraPropertyTypesBD", "xrGetCameraPropertiesBD", "xrEnumerateCameraCapabilityTypesBD", 
-            "xrGetCameraSupportedCapabilitiesBD", "xrCreateCameraDeviceAsyncBD", "xrCreateCameraDeviceCompleteBD", "xrDestroyCameraDeviceBD", 
-            "xrCreateCameraCaptureSessionAsyncBD", "xrCreateCameraCaptureSessionCompleteBD", "xrDestroyCameraCaptureSessionBD", "xrBeginCameraCaptureBD", 
+            "xrEnumerateAvailableCamerasBD", "xrEnumerateCameraPropertyTypesBD", "xrGetCameraPropertiesBD", "xrEnumerateCameraCapabilityTypesBD",
+            "xrGetCameraSupportedCapabilitiesBD", "xrCreateCameraDeviceAsyncBD", "xrCreateCameraDeviceCompleteBD", "xrDestroyCameraDeviceBD",
+            "xrCreateCameraCaptureSessionAsyncBD", "xrCreateCameraCaptureSessionCompleteBD", "xrDestroyCameraCaptureSessionBD", "xrBeginCameraCaptureBD",
             "xrEndCameraCaptureBD", "xrAcquireCameraImageBD", "xrGetCameraImageDataBD", "xrReleaseCameraImageBD"
         ) || reportMissing("XR", "XR_BD_camera_image");
     }
 
-    private static boolean check_BD_facial_simulation(FunctionProvider provider, long[] caps, java.util.Set<String> ext) {
+    private static boolean check_BD_facial_simulation(FunctionProvider provider, MemorySegment[] caps, java.util.Set<String> ext) {
         if (!ext.contains("XR_BD_facial_simulation")) {
             return false;
         }
@@ -2603,12 +2606,12 @@ public class XRCapabilities {
         return checkFunctions(provider, caps, new int[] {
             143, 144, 145, 146, 147, 148
         },
-            "xrEnumerateFacialSimulationModesBD", "xrCreateFaceTrackerBD", "xrDestroyFaceTrackerBD", "xrGetFacialSimulationDataBD", 
+            "xrEnumerateFacialSimulationModesBD", "xrCreateFaceTrackerBD", "xrDestroyFaceTrackerBD", "xrGetFacialSimulationDataBD",
             "xrSetFacialSimulationModeBD", "xrGetFacialSimulationModeBD"
         ) || reportMissing("XR", "XR_BD_facial_simulation");
     }
 
-    private static boolean check_BD_spatial_anchor(FunctionProvider provider, long[] caps, java.util.Set<String> ext) {
+    private static boolean check_BD_spatial_anchor(FunctionProvider provider, MemorySegment[] caps, java.util.Set<String> ext) {
         if (!ext.contains("XR_BD_spatial_anchor")) {
             return false;
         }
@@ -2616,12 +2619,12 @@ public class XRCapabilities {
         return checkFunctions(provider, caps, new int[] {
             149, 150, 151, 152, 153, 154
         },
-            "xrCreateSpatialAnchorAsyncBD", "xrCreateSpatialAnchorCompleteBD", "xrPersistSpatialAnchorAsyncBD", "xrPersistSpatialAnchorCompleteBD", 
+            "xrCreateSpatialAnchorAsyncBD", "xrCreateSpatialAnchorCompleteBD", "xrPersistSpatialAnchorAsyncBD", "xrPersistSpatialAnchorCompleteBD",
             "xrUnpersistSpatialAnchorAsyncBD", "xrUnpersistSpatialAnchorCompleteBD"
         ) || reportMissing("XR", "XR_BD_spatial_anchor");
     }
 
-    private static boolean check_BD_spatial_anchor_sharing(FunctionProvider provider, long[] caps, java.util.Set<String> ext) {
+    private static boolean check_BD_spatial_anchor_sharing(FunctionProvider provider, MemorySegment[] caps, java.util.Set<String> ext) {
         if (!ext.contains("XR_BD_spatial_anchor_sharing")) {
             return false;
         }
@@ -2633,7 +2636,7 @@ public class XRCapabilities {
         ) || reportMissing("XR", "XR_BD_spatial_anchor_sharing");
     }
 
-    private static boolean check_BD_spatial_audio_rendering(FunctionProvider provider, long[] caps, java.util.Set<String> ext) {
+    private static boolean check_BD_spatial_audio_rendering(FunctionProvider provider, MemorySegment[] caps, java.util.Set<String> ext) {
         if (!ext.contains("XR_BD_spatial_audio_rendering")) {
             return false;
         }
@@ -2641,15 +2644,15 @@ public class XRCapabilities {
         return checkFunctions(provider, caps, new int[] {
             159, 160, 161, 162, 163, 164, 165, 166, 167, 168, 169, 170, 171, 172, 173, 174, 175, 176, 177, 178
         },
-            "xrEnumerateSupportedAudioSampleRateBD", "xrQueryFramesPerBufferRangeBD", "xrCreateSpatialAudioRendererBD", "xrDestroySpatialAudioRendererBD", 
-            "xrCreateSoundObstacleMaterialBD", "xrUpdateSoundObstacleMaterialConfigBD", "xrDestroySoundObstacleMaterialBD", "xrCreateSoundObstacleBD", 
-            "xrUpdateSoundObstacleConfigBD", "xrDestroySoundObstacleBD", "xrCreateSoundObjectBD", "xrUpdateSoundObjectConfigBD", "xrSubmitSoundObjectBufferBD", 
-            "xrDestroySoundObjectBD", "xrCreateSoundFieldBD", "xrUpdateSoundFieldConfigBD", "xrSubmitSoundFieldBufferBD", "xrDestroySoundFieldBD", 
+            "xrEnumerateSupportedAudioSampleRateBD", "xrQueryFramesPerBufferRangeBD", "xrCreateSpatialAudioRendererBD", "xrDestroySpatialAudioRendererBD",
+            "xrCreateSoundObstacleMaterialBD", "xrUpdateSoundObstacleMaterialConfigBD", "xrDestroySoundObstacleMaterialBD", "xrCreateSoundObstacleBD",
+            "xrUpdateSoundObstacleConfigBD", "xrDestroySoundObstacleBD", "xrCreateSoundObjectBD", "xrUpdateSoundObjectConfigBD", "xrSubmitSoundObjectBufferBD",
+            "xrDestroySoundObjectBD", "xrCreateSoundFieldBD", "xrUpdateSoundFieldConfigBD", "xrSubmitSoundFieldBufferBD", "xrDestroySoundFieldBD",
             "xrWaitAudioPeriodBD", "xrEndAudioPeriodBD"
         ) || reportMissing("XR", "XR_BD_spatial_audio_rendering");
     }
 
-    private static boolean check_BD_spatial_light_estimation(FunctionProvider provider, long[] caps, java.util.Set<String> ext) {
+    private static boolean check_BD_spatial_light_estimation(FunctionProvider provider, MemorySegment[] caps, java.util.Set<String> ext) {
         if (!ext.contains("XR_BD_spatial_light_estimation")) {
             return false;
         }
@@ -2661,7 +2664,7 @@ public class XRCapabilities {
         ) || reportMissing("XR", "XR_BD_spatial_light_estimation");
     }
 
-    private static boolean check_BD_spatial_scene(FunctionProvider provider, long[] caps, java.util.Set<String> ext) {
+    private static boolean check_BD_spatial_scene(FunctionProvider provider, MemorySegment[] caps, java.util.Set<String> ext) {
         if (!ext.contains("XR_BD_spatial_scene")) {
             return false;
         }
@@ -2673,7 +2676,7 @@ public class XRCapabilities {
         ) || reportMissing("XR", "XR_BD_spatial_scene");
     }
 
-    private static boolean check_BD_spatial_sensing(FunctionProvider provider, long[] caps, java.util.Set<String> ext) {
+    private static boolean check_BD_spatial_sensing(FunctionProvider provider, MemorySegment[] caps, java.util.Set<String> ext) {
         if (!ext.contains("XR_BD_spatial_sensing")) {
             return false;
         }
@@ -2681,14 +2684,14 @@ public class XRCapabilities {
         return checkFunctions(provider, caps, new int[] {
             184, 185, 186, 187, 188, 189, 190, 191, 192, 193, 194, 195, 196, 197, 198, 199, 200
         },
-            "xrEnumerateSpatialEntityComponentTypesBD", "xrGetSpatialEntityUuidBD", "xrGetSpatialEntityComponentDataBD", "xrCreateSenseDataProviderBD", 
-            "xrStartSenseDataProviderAsyncBD", "xrStartSenseDataProviderCompleteBD", "xrGetSenseDataProviderStateBD", "xrQuerySenseDataAsyncBD", 
-            "xrQuerySenseDataCompleteBD", "xrDestroySenseDataSnapshotBD", "xrGetQueriedSenseDataBD", "xrStopSenseDataProviderBD", 
+            "xrEnumerateSpatialEntityComponentTypesBD", "xrGetSpatialEntityUuidBD", "xrGetSpatialEntityComponentDataBD", "xrCreateSenseDataProviderBD",
+            "xrStartSenseDataProviderAsyncBD", "xrStartSenseDataProviderCompleteBD", "xrGetSenseDataProviderStateBD", "xrQuerySenseDataAsyncBD",
+            "xrQuerySenseDataCompleteBD", "xrDestroySenseDataSnapshotBD", "xrGetQueriedSenseDataBD", "xrStopSenseDataProviderBD",
             "xrDestroySenseDataProviderBD", "xrCreateSpatialEntityAnchorBD", "xrDestroyAnchorBD", "xrGetAnchorUuidBD", "xrCreateAnchorSpaceBD"
         ) || reportMissing("XR", "XR_BD_spatial_sensing");
     }
 
-    private static boolean check_EXT_conformance_automation(FunctionProvider provider, long[] caps, java.util.Set<String> ext) {
+    private static boolean check_EXT_conformance_automation(FunctionProvider provider, MemorySegment[] caps, java.util.Set<String> ext) {
         if (!ext.contains("XR_EXT_conformance_automation")) {
             return false;
         }
@@ -2696,12 +2699,12 @@ public class XRCapabilities {
         return checkFunctions(provider, caps, new int[] {
             201, 202, 203, 204, 205
         },
-            "xrSetInputDeviceActiveEXT", "xrSetInputDeviceStateBoolEXT", "xrSetInputDeviceStateFloatEXT", "xrSetInputDeviceStateVector2fEXT", 
+            "xrSetInputDeviceActiveEXT", "xrSetInputDeviceStateBoolEXT", "xrSetInputDeviceStateFloatEXT", "xrSetInputDeviceStateVector2fEXT",
             "xrSetInputDeviceLocationEXT"
         ) || reportMissing("XR", "XR_EXT_conformance_automation");
     }
 
-    private static boolean check_EXT_debug_utils(FunctionProvider provider, long[] caps, java.util.Set<String> ext) {
+    private static boolean check_EXT_debug_utils(FunctionProvider provider, MemorySegment[] caps, java.util.Set<String> ext) {
         if (!ext.contains("XR_EXT_debug_utils")) {
             return false;
         }
@@ -2709,12 +2712,12 @@ public class XRCapabilities {
         return checkFunctions(provider, caps, new int[] {
             206, 207, 208, 209, 210, 211, 212
         },
-            "xrSetDebugUtilsObjectNameEXT", "xrCreateDebugUtilsMessengerEXT", "xrDestroyDebugUtilsMessengerEXT", "xrSubmitDebugUtilsMessageEXT", 
+            "xrSetDebugUtilsObjectNameEXT", "xrCreateDebugUtilsMessengerEXT", "xrDestroyDebugUtilsMessengerEXT", "xrSubmitDebugUtilsMessageEXT",
             "xrSessionBeginDebugUtilsLabelRegionEXT", "xrSessionEndDebugUtilsLabelRegionEXT", "xrSessionInsertDebugUtilsLabelEXT"
         ) || reportMissing("XR", "XR_EXT_debug_utils");
     }
 
-    private static boolean check_EXT_future(FunctionProvider provider, long[] caps, java.util.Set<String> ext) {
+    private static boolean check_EXT_future(FunctionProvider provider, MemorySegment[] caps, java.util.Set<String> ext) {
         if (!ext.contains("XR_EXT_future")) {
             return false;
         }
@@ -2726,7 +2729,7 @@ public class XRCapabilities {
         ) || reportMissing("XR", "XR_EXT_future");
     }
 
-    private static boolean check_EXT_hand_tracking(FunctionProvider provider, long[] caps, java.util.Set<String> ext) {
+    private static boolean check_EXT_hand_tracking(FunctionProvider provider, MemorySegment[] caps, java.util.Set<String> ext) {
         if (!ext.contains("XR_EXT_hand_tracking")) {
             return false;
         }
@@ -2738,7 +2741,7 @@ public class XRCapabilities {
         ) || reportMissing("XR", "XR_EXT_hand_tracking");
     }
 
-    private static boolean check_EXT_haptic_parametric(FunctionProvider provider, long[] caps, java.util.Set<String> ext) {
+    private static boolean check_EXT_haptic_parametric(FunctionProvider provider, MemorySegment[] caps, java.util.Set<String> ext) {
         if (!ext.contains("XR_EXT_haptic_parametric")) {
             return false;
         }
@@ -2750,7 +2753,7 @@ public class XRCapabilities {
         ) || reportMissing("XR", "XR_EXT_haptic_parametric");
     }
 
-    private static boolean check_EXT_interaction_render_model(FunctionProvider provider, long[] caps, java.util.Set<String> ext) {
+    private static boolean check_EXT_interaction_render_model(FunctionProvider provider, MemorySegment[] caps, java.util.Set<String> ext) {
         if (!ext.contains("XR_EXT_interaction_render_model")) {
             return false;
         }
@@ -2762,7 +2765,7 @@ public class XRCapabilities {
         ) || reportMissing("XR", "XR_EXT_interaction_render_model");
     }
 
-    private static boolean check_EXT_performance_settings(FunctionProvider provider, long[] caps, java.util.Set<String> ext) {
+    private static boolean check_EXT_performance_settings(FunctionProvider provider, MemorySegment[] caps, java.util.Set<String> ext) {
         if (!ext.contains("XR_EXT_performance_settings")) {
             return false;
         }
@@ -2774,7 +2777,7 @@ public class XRCapabilities {
         ) || reportMissing("XR", "XR_EXT_performance_settings");
     }
 
-    private static boolean check_EXT_plane_detection(FunctionProvider provider, long[] caps, java.util.Set<String> ext) {
+    private static boolean check_EXT_plane_detection(FunctionProvider provider, MemorySegment[] caps, java.util.Set<String> ext) {
         if (!ext.contains("XR_EXT_plane_detection")) {
             return false;
         }
@@ -2782,12 +2785,12 @@ public class XRCapabilities {
         return checkFunctions(provider, caps, new int[] {
             223, 224, 225, 226, 227, 228
         },
-            "xrCreatePlaneDetectorEXT", "xrDestroyPlaneDetectorEXT", "xrBeginPlaneDetectionEXT", "xrGetPlaneDetectionStateEXT", "xrGetPlaneDetectionsEXT", 
+            "xrCreatePlaneDetectorEXT", "xrDestroyPlaneDetectorEXT", "xrBeginPlaneDetectionEXT", "xrGetPlaneDetectionStateEXT", "xrGetPlaneDetectionsEXT",
             "xrGetPlanePolygonBufferEXT"
         ) || reportMissing("XR", "XR_EXT_plane_detection");
     }
 
-    private static boolean check_EXT_render_model(FunctionProvider provider, long[] caps, java.util.Set<String> ext) {
+    private static boolean check_EXT_render_model(FunctionProvider provider, MemorySegment[] caps, java.util.Set<String> ext) {
         if (!ext.contains("XR_EXT_render_model")) {
             return false;
         }
@@ -2795,12 +2798,12 @@ public class XRCapabilities {
         return checkFunctions(provider, caps, new int[] {
             229, 230, 231, 232, 233, 234, 235, 236, 237
         },
-            "xrCreateRenderModelEXT", "xrDestroyRenderModelEXT", "xrGetRenderModelPropertiesEXT", "xrCreateRenderModelSpaceEXT", "xrCreateRenderModelAssetEXT", 
+            "xrCreateRenderModelEXT", "xrDestroyRenderModelEXT", "xrGetRenderModelPropertiesEXT", "xrCreateRenderModelSpaceEXT", "xrCreateRenderModelAssetEXT",
             "xrDestroyRenderModelAssetEXT", "xrGetRenderModelAssetDataEXT", "xrGetRenderModelAssetPropertiesEXT", "xrGetRenderModelStateEXT"
         ) || reportMissing("XR", "XR_EXT_render_model");
     }
 
-    private static boolean check_EXT_spatial_anchor(FunctionProvider provider, long[] caps, java.util.Set<String> ext) {
+    private static boolean check_EXT_spatial_anchor(FunctionProvider provider, MemorySegment[] caps, java.util.Set<String> ext) {
         if (!ext.contains("XR_EXT_spatial_anchor")) {
             return false;
         }
@@ -2812,7 +2815,7 @@ public class XRCapabilities {
         ) || reportMissing("XR", "XR_EXT_spatial_anchor");
     }
 
-    private static boolean check_EXT_spatial_container(FunctionProvider provider, long[] caps, java.util.Set<String> ext) {
+    private static boolean check_EXT_spatial_container(FunctionProvider provider, MemorySegment[] caps, java.util.Set<String> ext) {
         if (!ext.contains("XR_EXT_spatial_container")) {
             return false;
         }
@@ -2820,13 +2823,13 @@ public class XRCapabilities {
         return checkFunctions(provider, caps, new int[] {
             239, 240, 241, 242, 243, 244, 245, 246
         },
-            "xrCreateSpatialContainerEXT", "xrDestroySpatialContainerEXT", "xrCreateSpatialContainerSpaceEXT", "xrRequestSpatialContainerVisibleEXT", 
-            "xrRequestSpatialContainerBoundsModeEXT", "xrGetSpatialContainerBoundsEXT", "xrGetSpatialContainerStateEXT", 
+            "xrCreateSpatialContainerEXT", "xrDestroySpatialContainerEXT", "xrCreateSpatialContainerSpaceEXT", "xrRequestSpatialContainerVisibleEXT",
+            "xrRequestSpatialContainerBoundsModeEXT", "xrGetSpatialContainerBoundsEXT", "xrGetSpatialContainerStateEXT",
             "xrEnumerateSupportedSpatialContainerGraphicsPresentationsEXT"
         ) || reportMissing("XR", "XR_EXT_spatial_container");
     }
 
-    private static boolean check_EXT_spatial_container_self_rendering(FunctionProvider provider, long[] caps, java.util.Set<String> ext) {
+    private static boolean check_EXT_spatial_container_self_rendering(FunctionProvider provider, MemorySegment[] caps, java.util.Set<String> ext) {
         if (!ext.contains("XR_EXT_spatial_container_self_rendering")) {
             return false;
         }
@@ -2838,7 +2841,7 @@ public class XRCapabilities {
         ) || reportMissing("XR", "XR_EXT_spatial_container_self_rendering");
     }
 
-    private static boolean check_EXT_spatial_entity(FunctionProvider provider, long[] caps, java.util.Set<String> ext) {
+    private static boolean check_EXT_spatial_entity(FunctionProvider provider, MemorySegment[] caps, java.util.Set<String> ext) {
         if (!ext.contains("XR_EXT_spatial_entity")) {
             return false;
         }
@@ -2846,16 +2849,16 @@ public class XRCapabilities {
         return checkFunctions(provider, caps, new int[] {
             250, 251, 252, 253, 254, 255, 256, 257, 258, 259, 260, 261, 262, 263, 264, 265, 266, 267, 268, 269
         },
-            "xrEnumerateSpatialCapabilitiesEXT", "xrEnumerateSpatialCapabilityComponentTypesEXT", "xrEnumerateSpatialCapabilityFeaturesEXT", 
-            "xrCreateSpatialContextAsyncEXT", "xrCreateSpatialContextCompleteEXT", "xrDestroySpatialContextEXT", "xrCreateSpatialDiscoverySnapshotAsyncEXT", 
-            "xrCreateSpatialDiscoverySnapshotCompleteEXT", "xrQuerySpatialComponentDataEXT", "xrDestroySpatialSnapshotEXT", "xrCreateSpatialEntityFromIdEXT", 
-            "xrDestroySpatialEntityEXT", "xrCreateSpatialUpdateSnapshotEXT", "xrGetSpatialBufferStringEXT", "xrGetSpatialBufferUint8EXT", 
-            "xrGetSpatialBufferUint16EXT", "xrGetSpatialBufferUint32EXT", "xrGetSpatialBufferFloatEXT", "xrGetSpatialBufferVector2fEXT", 
+            "xrEnumerateSpatialCapabilitiesEXT", "xrEnumerateSpatialCapabilityComponentTypesEXT", "xrEnumerateSpatialCapabilityFeaturesEXT",
+            "xrCreateSpatialContextAsyncEXT", "xrCreateSpatialContextCompleteEXT", "xrDestroySpatialContextEXT", "xrCreateSpatialDiscoverySnapshotAsyncEXT",
+            "xrCreateSpatialDiscoverySnapshotCompleteEXT", "xrQuerySpatialComponentDataEXT", "xrDestroySpatialSnapshotEXT", "xrCreateSpatialEntityFromIdEXT",
+            "xrDestroySpatialEntityEXT", "xrCreateSpatialUpdateSnapshotEXT", "xrGetSpatialBufferStringEXT", "xrGetSpatialBufferUint8EXT",
+            "xrGetSpatialBufferUint16EXT", "xrGetSpatialBufferUint32EXT", "xrGetSpatialBufferFloatEXT", "xrGetSpatialBufferVector2fEXT",
             "xrGetSpatialBufferVector3fEXT"
         ) || reportMissing("XR", "XR_EXT_spatial_entity");
     }
 
-    private static boolean check_EXT_spatial_image_tracking(FunctionProvider provider, long[] caps, java.util.Set<String> ext) {
+    private static boolean check_EXT_spatial_image_tracking(FunctionProvider provider, MemorySegment[] caps, java.util.Set<String> ext) {
         if (!ext.contains("XR_EXT_spatial_image_tracking")) {
             return false;
         }
@@ -2863,12 +2866,12 @@ public class XRCapabilities {
         return checkFunctions(provider, caps, new int[] {
             270, 271, 272, 273
         },
-            "xrEnumerateSpatialReferenceImageFormatsEXT", "xrCreateSpatialImageTrackingDatabaseAsyncEXT", "xrCreateSpatialImageTrackingDatabaseCompleteEXT", 
+            "xrEnumerateSpatialReferenceImageFormatsEXT", "xrCreateSpatialImageTrackingDatabaseAsyncEXT", "xrCreateSpatialImageTrackingDatabaseCompleteEXT",
             "xrDestroySpatialImageTrackingDatabaseEXT"
         ) || reportMissing("XR", "XR_EXT_spatial_image_tracking");
     }
 
-    private static boolean check_EXT_spatial_persistence(FunctionProvider provider, long[] caps, java.util.Set<String> ext) {
+    private static boolean check_EXT_spatial_persistence(FunctionProvider provider, MemorySegment[] caps, java.util.Set<String> ext) {
         if (!ext.contains("XR_EXT_spatial_persistence")) {
             return false;
         }
@@ -2876,12 +2879,12 @@ public class XRCapabilities {
         return checkFunctions(provider, caps, new int[] {
             274, 275, 276, 277
         },
-            "xrEnumerateSpatialPersistenceScopesEXT", "xrCreateSpatialPersistenceContextAsyncEXT", "xrCreateSpatialPersistenceContextCompleteEXT", 
+            "xrEnumerateSpatialPersistenceScopesEXT", "xrCreateSpatialPersistenceContextAsyncEXT", "xrCreateSpatialPersistenceContextCompleteEXT",
             "xrDestroySpatialPersistenceContextEXT"
         ) || reportMissing("XR", "XR_EXT_spatial_persistence");
     }
 
-    private static boolean check_EXT_spatial_persistence_operations(FunctionProvider provider, long[] caps, java.util.Set<String> ext) {
+    private static boolean check_EXT_spatial_persistence_operations(FunctionProvider provider, MemorySegment[] caps, java.util.Set<String> ext) {
         if (!ext.contains("XR_EXT_spatial_persistence_operations")) {
             return false;
         }
@@ -2893,7 +2896,7 @@ public class XRCapabilities {
         ) || reportMissing("XR", "XR_EXT_spatial_persistence_operations");
     }
 
-    private static boolean check_EXT_stationary_reference_space(FunctionProvider provider, long[] caps, java.util.Set<String> ext) {
+    private static boolean check_EXT_stationary_reference_space(FunctionProvider provider, MemorySegment[] caps, java.util.Set<String> ext) {
         if (!ext.contains("XR_EXT_stationary_reference_space")) {
             return false;
         }
@@ -2905,7 +2908,7 @@ public class XRCapabilities {
         ) || reportMissing("XR", "XR_EXT_stationary_reference_space");
     }
 
-    private static boolean check_EXT_thermal_query(FunctionProvider provider, long[] caps, java.util.Set<String> ext) {
+    private static boolean check_EXT_thermal_query(FunctionProvider provider, MemorySegment[] caps, java.util.Set<String> ext) {
         if (!ext.contains("XR_EXT_thermal_query")) {
             return false;
         }
@@ -2917,7 +2920,7 @@ public class XRCapabilities {
         ) || reportMissing("XR", "XR_EXT_thermal_query");
     }
 
-    private static boolean check_FB_body_tracking(FunctionProvider provider, long[] caps, java.util.Set<String> ext) {
+    private static boolean check_FB_body_tracking(FunctionProvider provider, MemorySegment[] caps, java.util.Set<String> ext) {
         if (!ext.contains("XR_FB_body_tracking")) {
             return false;
         }
@@ -2929,7 +2932,7 @@ public class XRCapabilities {
         ) || reportMissing("XR", "XR_FB_body_tracking");
     }
 
-    private static boolean check_FB_color_space(FunctionProvider provider, long[] caps, java.util.Set<String> ext) {
+    private static boolean check_FB_color_space(FunctionProvider provider, MemorySegment[] caps, java.util.Set<String> ext) {
         if (!ext.contains("XR_FB_color_space")) {
             return false;
         }
@@ -2941,7 +2944,7 @@ public class XRCapabilities {
         ) || reportMissing("XR", "XR_FB_color_space");
     }
 
-    private static boolean check_FB_display_refresh_rate(FunctionProvider provider, long[] caps, java.util.Set<String> ext) {
+    private static boolean check_FB_display_refresh_rate(FunctionProvider provider, MemorySegment[] caps, java.util.Set<String> ext) {
         if (!ext.contains("XR_FB_display_refresh_rate")) {
             return false;
         }
@@ -2953,7 +2956,7 @@ public class XRCapabilities {
         ) || reportMissing("XR", "XR_FB_display_refresh_rate");
     }
 
-    private static boolean check_FB_eye_tracking_social(FunctionProvider provider, long[] caps, java.util.Set<String> ext) {
+    private static boolean check_FB_eye_tracking_social(FunctionProvider provider, MemorySegment[] caps, java.util.Set<String> ext) {
         if (!ext.contains("XR_FB_eye_tracking_social")) {
             return false;
         }
@@ -2965,7 +2968,7 @@ public class XRCapabilities {
         ) || reportMissing("XR", "XR_FB_eye_tracking_social");
     }
 
-    private static boolean check_FB_face_tracking(FunctionProvider provider, long[] caps, java.util.Set<String> ext) {
+    private static boolean check_FB_face_tracking(FunctionProvider provider, MemorySegment[] caps, java.util.Set<String> ext) {
         if (!ext.contains("XR_FB_face_tracking")) {
             return false;
         }
@@ -2977,7 +2980,7 @@ public class XRCapabilities {
         ) || reportMissing("XR", "XR_FB_face_tracking");
     }
 
-    private static boolean check_FB_face_tracking2(FunctionProvider provider, long[] caps, java.util.Set<String> ext) {
+    private static boolean check_FB_face_tracking2(FunctionProvider provider, MemorySegment[] caps, java.util.Set<String> ext) {
         if (!ext.contains("XR_FB_face_tracking2")) {
             return false;
         }
@@ -2989,7 +2992,7 @@ public class XRCapabilities {
         ) || reportMissing("XR", "XR_FB_face_tracking2");
     }
 
-    private static boolean check_FB_foveation(FunctionProvider provider, long[] caps, java.util.Set<String> ext) {
+    private static boolean check_FB_foveation(FunctionProvider provider, MemorySegment[] caps, java.util.Set<String> ext) {
         if (!ext.contains("XR_FB_foveation")) {
             return false;
         }
@@ -3001,7 +3004,7 @@ public class XRCapabilities {
         ) || reportMissing("XR", "XR_FB_foveation");
     }
 
-    private static boolean check_FB_hand_tracking_mesh(FunctionProvider provider, long[] caps, java.util.Set<String> ext) {
+    private static boolean check_FB_hand_tracking_mesh(FunctionProvider provider, MemorySegment[] caps, java.util.Set<String> ext) {
         if (!ext.contains("XR_FB_hand_tracking_mesh")) {
             return false;
         }
@@ -3013,7 +3016,7 @@ public class XRCapabilities {
         ) || reportMissing("XR", "XR_FB_hand_tracking_mesh");
     }
 
-    private static boolean check_FB_haptic_pcm(FunctionProvider provider, long[] caps, java.util.Set<String> ext) {
+    private static boolean check_FB_haptic_pcm(FunctionProvider provider, MemorySegment[] caps, java.util.Set<String> ext) {
         if (!ext.contains("XR_FB_haptic_pcm")) {
             return false;
         }
@@ -3025,7 +3028,7 @@ public class XRCapabilities {
         ) || reportMissing("XR", "XR_FB_haptic_pcm");
     }
 
-    private static boolean check_FB_keyboard_tracking(FunctionProvider provider, long[] caps, java.util.Set<String> ext) {
+    private static boolean check_FB_keyboard_tracking(FunctionProvider provider, MemorySegment[] caps, java.util.Set<String> ext) {
         if (!ext.contains("XR_FB_keyboard_tracking")) {
             return false;
         }
@@ -3037,7 +3040,7 @@ public class XRCapabilities {
         ) || reportMissing("XR", "XR_FB_keyboard_tracking");
     }
 
-    private static boolean check_FB_passthrough(FunctionProvider provider, long[] caps, java.util.Set<String> ext) {
+    private static boolean check_FB_passthrough(FunctionProvider provider, MemorySegment[] caps, java.util.Set<String> ext) {
         if (!ext.contains("XR_FB_passthrough")) {
             return false;
         }
@@ -3045,13 +3048,13 @@ public class XRCapabilities {
         return checkFunctions(provider, caps, new int[] {
             308, 309, 310, 311, 312, 313, 314, 315, 316, 317, 318, 319
         },
-            "xrCreatePassthroughFB", "xrDestroyPassthroughFB", "xrPassthroughStartFB", "xrPassthroughPauseFB", "xrCreatePassthroughLayerFB", 
-            "xrDestroyPassthroughLayerFB", "xrPassthroughLayerPauseFB", "xrPassthroughLayerResumeFB", "xrPassthroughLayerSetStyleFB", 
+            "xrCreatePassthroughFB", "xrDestroyPassthroughFB", "xrPassthroughStartFB", "xrPassthroughPauseFB", "xrCreatePassthroughLayerFB",
+            "xrDestroyPassthroughLayerFB", "xrPassthroughLayerPauseFB", "xrPassthroughLayerResumeFB", "xrPassthroughLayerSetStyleFB",
             "xrCreateGeometryInstanceFB", "xrDestroyGeometryInstanceFB", "xrGeometryInstanceSetTransformFB"
         ) || reportMissing("XR", "XR_FB_passthrough");
     }
 
-    private static boolean check_FB_passthrough_keyboard_hands(FunctionProvider provider, long[] caps, java.util.Set<String> ext) {
+    private static boolean check_FB_passthrough_keyboard_hands(FunctionProvider provider, MemorySegment[] caps, java.util.Set<String> ext) {
         if (!ext.contains("XR_FB_passthrough_keyboard_hands")) {
             return false;
         }
@@ -3063,7 +3066,7 @@ public class XRCapabilities {
         ) || reportMissing("XR", "XR_FB_passthrough_keyboard_hands");
     }
 
-    private static boolean check_FB_render_model(FunctionProvider provider, long[] caps, java.util.Set<String> ext) {
+    private static boolean check_FB_render_model(FunctionProvider provider, MemorySegment[] caps, java.util.Set<String> ext) {
         if (!ext.contains("XR_FB_render_model")) {
             return false;
         }
@@ -3075,7 +3078,7 @@ public class XRCapabilities {
         ) || reportMissing("XR", "XR_FB_render_model");
     }
 
-    private static boolean check_FB_scene(FunctionProvider provider, long[] caps, java.util.Set<String> ext) {
+    private static boolean check_FB_scene(FunctionProvider provider, MemorySegment[] caps, java.util.Set<String> ext) {
         if (!ext.contains("XR_FB_scene")) {
             return false;
         }
@@ -3087,7 +3090,7 @@ public class XRCapabilities {
         ) || reportMissing("XR", "XR_FB_scene");
     }
 
-    private static boolean check_FB_scene_capture(FunctionProvider provider, long[] caps, java.util.Set<String> ext) {
+    private static boolean check_FB_scene_capture(FunctionProvider provider, MemorySegment[] caps, java.util.Set<String> ext) {
         if (!ext.contains("XR_FB_scene_capture")) {
             return false;
         }
@@ -3099,7 +3102,7 @@ public class XRCapabilities {
         ) || reportMissing("XR", "XR_FB_scene_capture");
     }
 
-    private static boolean check_FB_spatial_entity(FunctionProvider provider, long[] caps, java.util.Set<String> ext) {
+    private static boolean check_FB_spatial_entity(FunctionProvider provider, MemorySegment[] caps, java.util.Set<String> ext) {
         if (!ext.contains("XR_FB_spatial_entity")) {
             return false;
         }
@@ -3107,12 +3110,12 @@ public class XRCapabilities {
         return checkFunctions(provider, caps, new int[] {
             330, 331, 332, 333, 334
         },
-            "xrCreateSpatialAnchorFB", "xrGetSpaceUuidFB", "xrEnumerateSpaceSupportedComponentsFB", "xrSetSpaceComponentStatusFB", 
+            "xrCreateSpatialAnchorFB", "xrGetSpaceUuidFB", "xrEnumerateSpaceSupportedComponentsFB", "xrSetSpaceComponentStatusFB",
             "xrGetSpaceComponentStatusFB"
         ) || reportMissing("XR", "XR_FB_spatial_entity");
     }
 
-    private static boolean check_FB_spatial_entity_container(FunctionProvider provider, long[] caps, java.util.Set<String> ext) {
+    private static boolean check_FB_spatial_entity_container(FunctionProvider provider, MemorySegment[] caps, java.util.Set<String> ext) {
         if (!ext.contains("XR_FB_spatial_entity_container")) {
             return false;
         }
@@ -3124,7 +3127,7 @@ public class XRCapabilities {
         ) || reportMissing("XR", "XR_FB_spatial_entity_container");
     }
 
-    private static boolean check_FB_spatial_entity_query(FunctionProvider provider, long[] caps, java.util.Set<String> ext) {
+    private static boolean check_FB_spatial_entity_query(FunctionProvider provider, MemorySegment[] caps, java.util.Set<String> ext) {
         if (!ext.contains("XR_FB_spatial_entity_query")) {
             return false;
         }
@@ -3136,7 +3139,7 @@ public class XRCapabilities {
         ) || reportMissing("XR", "XR_FB_spatial_entity_query");
     }
 
-    private static boolean check_FB_spatial_entity_sharing(FunctionProvider provider, long[] caps, java.util.Set<String> ext) {
+    private static boolean check_FB_spatial_entity_sharing(FunctionProvider provider, MemorySegment[] caps, java.util.Set<String> ext) {
         if (!ext.contains("XR_FB_spatial_entity_sharing")) {
             return false;
         }
@@ -3148,7 +3151,7 @@ public class XRCapabilities {
         ) || reportMissing("XR", "XR_FB_spatial_entity_sharing");
     }
 
-    private static boolean check_FB_spatial_entity_storage(FunctionProvider provider, long[] caps, java.util.Set<String> ext) {
+    private static boolean check_FB_spatial_entity_storage(FunctionProvider provider, MemorySegment[] caps, java.util.Set<String> ext) {
         if (!ext.contains("XR_FB_spatial_entity_storage")) {
             return false;
         }
@@ -3160,7 +3163,7 @@ public class XRCapabilities {
         ) || reportMissing("XR", "XR_FB_spatial_entity_storage");
     }
 
-    private static boolean check_FB_spatial_entity_storage_batch(FunctionProvider provider, long[] caps, java.util.Set<String> ext) {
+    private static boolean check_FB_spatial_entity_storage_batch(FunctionProvider provider, MemorySegment[] caps, java.util.Set<String> ext) {
         if (!ext.contains("XR_FB_spatial_entity_storage_batch")) {
             return false;
         }
@@ -3172,7 +3175,7 @@ public class XRCapabilities {
         ) || reportMissing("XR", "XR_FB_spatial_entity_storage_batch");
     }
 
-    private static boolean check_FB_spatial_entity_user(FunctionProvider provider, long[] caps, java.util.Set<String> ext) {
+    private static boolean check_FB_spatial_entity_user(FunctionProvider provider, MemorySegment[] caps, java.util.Set<String> ext) {
         if (!ext.contains("XR_FB_spatial_entity_user")) {
             return false;
         }
@@ -3184,7 +3187,7 @@ public class XRCapabilities {
         ) || reportMissing("XR", "XR_FB_spatial_entity_user");
     }
 
-    private static boolean check_FB_swapchain_update_state(FunctionProvider provider, long[] caps, java.util.Set<String> ext) {
+    private static boolean check_FB_swapchain_update_state(FunctionProvider provider, MemorySegment[] caps, java.util.Set<String> ext) {
         if (!ext.contains("XR_FB_swapchain_update_state")) {
             return false;
         }
@@ -3196,7 +3199,7 @@ public class XRCapabilities {
         ) || reportMissing("XR", "XR_FB_swapchain_update_state");
     }
 
-    private static boolean check_FB_triangle_mesh(FunctionProvider provider, long[] caps, java.util.Set<String> ext) {
+    private static boolean check_FB_triangle_mesh(FunctionProvider provider, MemorySegment[] caps, java.util.Set<String> ext) {
         if (!ext.contains("XR_FB_triangle_mesh")) {
             return false;
         }
@@ -3204,12 +3207,12 @@ public class XRCapabilities {
         return checkFunctions(provider, caps, new int[] {
             347, 348, 349, 350, 351, 352, 353, 354
         },
-            "xrCreateTriangleMeshFB", "xrDestroyTriangleMeshFB", "xrTriangleMeshGetVertexBufferFB", "xrTriangleMeshGetIndexBufferFB", 
+            "xrCreateTriangleMeshFB", "xrDestroyTriangleMeshFB", "xrTriangleMeshGetVertexBufferFB", "xrTriangleMeshGetIndexBufferFB",
             "xrTriangleMeshBeginUpdateFB", "xrTriangleMeshEndUpdateFB", "xrTriangleMeshBeginVertexBufferUpdateFB", "xrTriangleMeshEndVertexBufferUpdateFB"
         ) || reportMissing("XR", "XR_FB_triangle_mesh");
     }
 
-    private static boolean check_HTC_anchor(FunctionProvider provider, long[] caps, java.util.Set<String> ext) {
+    private static boolean check_HTC_anchor(FunctionProvider provider, MemorySegment[] caps, java.util.Set<String> ext) {
         if (!ext.contains("XR_HTC_anchor")) {
             return false;
         }
@@ -3221,7 +3224,7 @@ public class XRCapabilities {
         ) || reportMissing("XR", "XR_HTC_anchor");
     }
 
-    private static boolean check_HTC_body_tracking(FunctionProvider provider, long[] caps, java.util.Set<String> ext) {
+    private static boolean check_HTC_body_tracking(FunctionProvider provider, MemorySegment[] caps, java.util.Set<String> ext) {
         if (!ext.contains("XR_HTC_body_tracking")) {
             return false;
         }
@@ -3233,7 +3236,7 @@ public class XRCapabilities {
         ) || reportMissing("XR", "XR_HTC_body_tracking");
     }
 
-    private static boolean check_HTC_facial_tracking(FunctionProvider provider, long[] caps, java.util.Set<String> ext) {
+    private static boolean check_HTC_facial_tracking(FunctionProvider provider, MemorySegment[] caps, java.util.Set<String> ext) {
         if (!ext.contains("XR_HTC_facial_tracking")) {
             return false;
         }
@@ -3245,7 +3248,7 @@ public class XRCapabilities {
         ) || reportMissing("XR", "XR_HTC_facial_tracking");
     }
 
-    private static boolean check_HTC_foveation(FunctionProvider provider, long[] caps, java.util.Set<String> ext) {
+    private static boolean check_HTC_foveation(FunctionProvider provider, MemorySegment[] caps, java.util.Set<String> ext) {
         if (!ext.contains("XR_HTC_foveation")) {
             return false;
         }
@@ -3257,7 +3260,7 @@ public class XRCapabilities {
         ) || reportMissing("XR", "XR_HTC_foveation");
     }
 
-    private static boolean check_HTC_passthrough(FunctionProvider provider, long[] caps, java.util.Set<String> ext) {
+    private static boolean check_HTC_passthrough(FunctionProvider provider, MemorySegment[] caps, java.util.Set<String> ext) {
         if (!ext.contains("XR_HTC_passthrough")) {
             return false;
         }
@@ -3269,7 +3272,7 @@ public class XRCapabilities {
         ) || reportMissing("XR", "XR_HTC_passthrough");
     }
 
-    private static boolean check_HTCX_vive_tracker_interaction(FunctionProvider provider, long[] caps, java.util.Set<String> ext) {
+    private static boolean check_HTCX_vive_tracker_interaction(FunctionProvider provider, MemorySegment[] caps, java.util.Set<String> ext) {
         if (!ext.contains("XR_HTCX_vive_tracker_interaction")) {
             return false;
         }
@@ -3281,7 +3284,7 @@ public class XRCapabilities {
         ) || reportMissing("XR", "XR_HTCX_vive_tracker_interaction");
     }
 
-    private static boolean check_KHR_convert_timespec_time(FunctionProvider provider, long[] caps, java.util.Set<String> ext) {
+    private static boolean check_KHR_convert_timespec_time(FunctionProvider provider, MemorySegment[] caps, java.util.Set<String> ext) {
         if (!ext.contains("XR_KHR_convert_timespec_time")) {
             return false;
         }
@@ -3293,7 +3296,7 @@ public class XRCapabilities {
         ) || reportMissing("XR", "XR_KHR_convert_timespec_time");
     }
 
-    private static boolean check_KHR_extended_result_name_lengths(FunctionProvider provider, long[] caps, java.util.Set<String> ext) {
+    private static boolean check_KHR_extended_result_name_lengths(FunctionProvider provider, MemorySegment[] caps, java.util.Set<String> ext) {
         if (!ext.contains("XR_KHR_extended_result_name_lengths")) {
             return false;
         }
@@ -3305,7 +3308,7 @@ public class XRCapabilities {
         ) || reportMissing("XR", "XR_KHR_extended_result_name_lengths");
     }
 
-    private static boolean check_KHR_extended_struct_name_lengths(FunctionProvider provider, long[] caps, java.util.Set<String> ext) {
+    private static boolean check_KHR_extended_struct_name_lengths(FunctionProvider provider, MemorySegment[] caps, java.util.Set<String> ext) {
         if (!ext.contains("XR_KHR_extended_struct_name_lengths")) {
             return false;
         }
@@ -3317,7 +3320,7 @@ public class XRCapabilities {
         ) || reportMissing("XR", "XR_KHR_extended_struct_name_lengths");
     }
 
-    private static boolean check_KHR_locate_spaces(FunctionProvider provider, long[] caps, java.util.Set<String> ext) {
+    private static boolean check_KHR_locate_spaces(FunctionProvider provider, MemorySegment[] caps, java.util.Set<String> ext) {
         if (!ext.contains("XR_KHR_locate_spaces")) {
             return false;
         }
@@ -3329,7 +3332,7 @@ public class XRCapabilities {
         ) || reportMissing("XR", "XR_KHR_locate_spaces");
     }
 
-    private static boolean check_KHR_opengl_enable(FunctionProvider provider, long[] caps, java.util.Set<String> ext) {
+    private static boolean check_KHR_opengl_enable(FunctionProvider provider, MemorySegment[] caps, java.util.Set<String> ext) {
         if (!ext.contains("XR_KHR_opengl_enable")) {
             return false;
         }
@@ -3341,7 +3344,7 @@ public class XRCapabilities {
         ) || reportMissing("XR", "XR_KHR_opengl_enable");
     }
 
-    private static boolean check_KHR_visibility_mask(FunctionProvider provider, long[] caps, java.util.Set<String> ext) {
+    private static boolean check_KHR_visibility_mask(FunctionProvider provider, MemorySegment[] caps, java.util.Set<String> ext) {
         if (!ext.contains("XR_KHR_visibility_mask")) {
             return false;
         }
@@ -3353,7 +3356,7 @@ public class XRCapabilities {
         ) || reportMissing("XR", "XR_KHR_visibility_mask");
     }
 
-    private static boolean check_KHR_vulkan_enable(FunctionProvider provider, long[] caps, java.util.Set<String> ext) {
+    private static boolean check_KHR_vulkan_enable(FunctionProvider provider, MemorySegment[] caps, java.util.Set<String> ext) {
         if (!ext.contains("XR_KHR_vulkan_enable")) {
             return false;
         }
@@ -3365,7 +3368,7 @@ public class XRCapabilities {
         ) || reportMissing("XR", "XR_KHR_vulkan_enable");
     }
 
-    private static boolean check_KHR_vulkan_enable2(FunctionProvider provider, long[] caps, java.util.Set<String> ext) {
+    private static boolean check_KHR_vulkan_enable2(FunctionProvider provider, MemorySegment[] caps, java.util.Set<String> ext) {
         if (!ext.contains("XR_KHR_vulkan_enable2")) {
             return false;
         }
@@ -3377,7 +3380,7 @@ public class XRCapabilities {
         ) || reportMissing("XR", "XR_KHR_vulkan_enable2");
     }
 
-    private static boolean check_KHR_win32_convert_performance_counter_time(FunctionProvider provider, long[] caps, java.util.Set<String> ext) {
+    private static boolean check_KHR_win32_convert_performance_counter_time(FunctionProvider provider, MemorySegment[] caps, java.util.Set<String> ext) {
         if (!ext.contains("XR_KHR_win32_convert_performance_counter_time")) {
             return false;
         }
@@ -3389,7 +3392,7 @@ public class XRCapabilities {
         ) || reportMissing("XR", "XR_KHR_win32_convert_performance_counter_time");
     }
 
-    private static boolean check_META_body_tracking_calibration(FunctionProvider provider, long[] caps, java.util.Set<String> ext) {
+    private static boolean check_META_body_tracking_calibration(FunctionProvider provider, MemorySegment[] caps, java.util.Set<String> ext) {
         if (!ext.contains("XR_META_body_tracking_calibration")) {
             return false;
         }
@@ -3401,7 +3404,7 @@ public class XRCapabilities {
         ) || reportMissing("XR", "XR_META_body_tracking_calibration");
     }
 
-    private static boolean check_META_body_tracking_fidelity(FunctionProvider provider, long[] caps, java.util.Set<String> ext) {
+    private static boolean check_META_body_tracking_fidelity(FunctionProvider provider, MemorySegment[] caps, java.util.Set<String> ext) {
         if (!ext.contains("XR_META_body_tracking_fidelity")) {
             return false;
         }
@@ -3413,7 +3416,7 @@ public class XRCapabilities {
         ) || reportMissing("XR", "XR_META_body_tracking_fidelity");
     }
 
-    private static boolean check_META_boundary_visibility(FunctionProvider provider, long[] caps, java.util.Set<String> ext) {
+    private static boolean check_META_boundary_visibility(FunctionProvider provider, MemorySegment[] caps, java.util.Set<String> ext) {
         if (!ext.contains("XR_META_boundary_visibility")) {
             return false;
         }
@@ -3425,7 +3428,7 @@ public class XRCapabilities {
         ) || reportMissing("XR", "XR_META_boundary_visibility");
     }
 
-    private static boolean check_META_colocation_discovery(FunctionProvider provider, long[] caps, java.util.Set<String> ext) {
+    private static boolean check_META_colocation_discovery(FunctionProvider provider, MemorySegment[] caps, java.util.Set<String> ext) {
         if (!ext.contains("XR_META_colocation_discovery")) {
             return false;
         }
@@ -3437,7 +3440,7 @@ public class XRCapabilities {
         ) || reportMissing("XR", "XR_META_colocation_discovery");
     }
 
-    private static boolean check_META_environment_depth(FunctionProvider provider, long[] caps, java.util.Set<String> ext) {
+    private static boolean check_META_environment_depth(FunctionProvider provider, MemorySegment[] caps, java.util.Set<String> ext) {
         if (!ext.contains("XR_META_environment_depth")) {
             return false;
         }
@@ -3445,14 +3448,14 @@ public class XRCapabilities {
         return checkFunctions(provider, caps, new int[] {
             393, 394, 395, 396, 397, 398, 399, 400, 401, 402
         },
-            "xrCreateEnvironmentDepthProviderMETA", "xrDestroyEnvironmentDepthProviderMETA", "xrStartEnvironmentDepthProviderMETA", 
-            "xrStopEnvironmentDepthProviderMETA", "xrCreateEnvironmentDepthSwapchainMETA", "xrDestroyEnvironmentDepthSwapchainMETA", 
-            "xrEnumerateEnvironmentDepthSwapchainImagesMETA", "xrGetEnvironmentDepthSwapchainStateMETA", "xrAcquireEnvironmentDepthImageMETA", 
+            "xrCreateEnvironmentDepthProviderMETA", "xrDestroyEnvironmentDepthProviderMETA", "xrStartEnvironmentDepthProviderMETA",
+            "xrStopEnvironmentDepthProviderMETA", "xrCreateEnvironmentDepthSwapchainMETA", "xrDestroyEnvironmentDepthSwapchainMETA",
+            "xrEnumerateEnvironmentDepthSwapchainImagesMETA", "xrGetEnvironmentDepthSwapchainStateMETA", "xrAcquireEnvironmentDepthImageMETA",
             "xrSetEnvironmentDepthHandRemovalMETA"
         ) || reportMissing("XR", "XR_META_environment_depth");
     }
 
-    private static boolean check_META_environment_raycast(FunctionProvider provider, long[] caps, java.util.Set<String> ext) {
+    private static boolean check_META_environment_raycast(FunctionProvider provider, MemorySegment[] caps, java.util.Set<String> ext) {
         if (!ext.contains("XR_META_environment_raycast")) {
             return false;
         }
@@ -3460,12 +3463,12 @@ public class XRCapabilities {
         return checkFunctions(provider, caps, new int[] {
             403, 404, 405, 406
         },
-            "xrCreateEnvironmentRaycasterAsyncMETA", "xrCreateEnvironmentRaycasterCompleteMETA", "xrDestroyEnvironmentRaycasterMETA", 
+            "xrCreateEnvironmentRaycasterAsyncMETA", "xrCreateEnvironmentRaycasterCompleteMETA", "xrDestroyEnvironmentRaycasterMETA",
             "xrPerformEnvironmentRaycastMETA"
         ) || reportMissing("XR", "XR_META_environment_raycast");
     }
 
-    private static boolean check_META_foveation_eye_tracked(FunctionProvider provider, long[] caps, java.util.Set<String> ext) {
+    private static boolean check_META_foveation_eye_tracked(FunctionProvider provider, MemorySegment[] caps, java.util.Set<String> ext) {
         if (!ext.contains("XR_META_foveation_eye_tracked")) {
             return false;
         }
@@ -3477,7 +3480,7 @@ public class XRCapabilities {
         ) || reportMissing("XR", "XR_META_foveation_eye_tracked");
     }
 
-    private static boolean check_META_hand_tracking_frequency_hint(FunctionProvider provider, long[] caps, java.util.Set<String> ext) {
+    private static boolean check_META_hand_tracking_frequency_hint(FunctionProvider provider, MemorySegment[] caps, java.util.Set<String> ext) {
         if (!ext.contains("XR_META_hand_tracking_frequency_hint")) {
             return false;
         }
@@ -3489,7 +3492,7 @@ public class XRCapabilities {
         ) || reportMissing("XR", "XR_META_hand_tracking_frequency_hint");
     }
 
-    private static boolean check_META_passthrough_color_lut(FunctionProvider provider, long[] caps, java.util.Set<String> ext) {
+    private static boolean check_META_passthrough_color_lut(FunctionProvider provider, MemorySegment[] caps, java.util.Set<String> ext) {
         if (!ext.contains("XR_META_passthrough_color_lut")) {
             return false;
         }
@@ -3501,7 +3504,7 @@ public class XRCapabilities {
         ) || reportMissing("XR", "XR_META_passthrough_color_lut");
     }
 
-    private static boolean check_META_passthrough_preferences(FunctionProvider provider, long[] caps, java.util.Set<String> ext) {
+    private static boolean check_META_passthrough_preferences(FunctionProvider provider, MemorySegment[] caps, java.util.Set<String> ext) {
         if (!ext.contains("XR_META_passthrough_preferences")) {
             return false;
         }
@@ -3513,7 +3516,7 @@ public class XRCapabilities {
         ) || reportMissing("XR", "XR_META_passthrough_preferences");
     }
 
-    private static boolean check_META_performance_metrics(FunctionProvider provider, long[] caps, java.util.Set<String> ext) {
+    private static boolean check_META_performance_metrics(FunctionProvider provider, MemorySegment[] caps, java.util.Set<String> ext) {
         if (!ext.contains("XR_META_performance_metrics")) {
             return false;
         }
@@ -3521,12 +3524,12 @@ public class XRCapabilities {
         return checkFunctions(provider, caps, new int[] {
             413, 414, 415, 416
         },
-            "xrEnumeratePerformanceMetricsCounterPathsMETA", "xrSetPerformanceMetricsStateMETA", "xrGetPerformanceMetricsStateMETA", 
+            "xrEnumeratePerformanceMetricsCounterPathsMETA", "xrSetPerformanceMetricsStateMETA", "xrGetPerformanceMetricsStateMETA",
             "xrQueryPerformanceMetricsCounterMETA"
         ) || reportMissing("XR", "XR_META_performance_metrics");
     }
 
-    private static boolean check_META_recommended_layer_resolution(FunctionProvider provider, long[] caps, java.util.Set<String> ext) {
+    private static boolean check_META_recommended_layer_resolution(FunctionProvider provider, MemorySegment[] caps, java.util.Set<String> ext) {
         if (!ext.contains("XR_META_recommended_layer_resolution")) {
             return false;
         }
@@ -3538,7 +3541,7 @@ public class XRCapabilities {
         ) || reportMissing("XR", "XR_META_recommended_layer_resolution");
     }
 
-    private static boolean check_META_simultaneous_hands_and_controllers(FunctionProvider provider, long[] caps, java.util.Set<String> ext) {
+    private static boolean check_META_simultaneous_hands_and_controllers(FunctionProvider provider, MemorySegment[] caps, java.util.Set<String> ext) {
         if (!ext.contains("XR_META_simultaneous_hands_and_controllers")) {
             return false;
         }
@@ -3550,7 +3553,7 @@ public class XRCapabilities {
         ) || reportMissing("XR", "XR_META_simultaneous_hands_and_controllers");
     }
 
-    private static boolean check_META_spatial_entity_discovery(FunctionProvider provider, long[] caps, java.util.Set<String> ext) {
+    private static boolean check_META_spatial_entity_discovery(FunctionProvider provider, MemorySegment[] caps, java.util.Set<String> ext) {
         if (!ext.contains("XR_META_spatial_entity_discovery")) {
             return false;
         }
@@ -3562,7 +3565,7 @@ public class XRCapabilities {
         ) || reportMissing("XR", "XR_META_spatial_entity_discovery");
     }
 
-    private static boolean check_META_spatial_entity_mesh(FunctionProvider provider, long[] caps, java.util.Set<String> ext) {
+    private static boolean check_META_spatial_entity_mesh(FunctionProvider provider, MemorySegment[] caps, java.util.Set<String> ext) {
         if (!ext.contains("XR_META_spatial_entity_mesh")) {
             return false;
         }
@@ -3574,7 +3577,7 @@ public class XRCapabilities {
         ) || reportMissing("XR", "XR_META_spatial_entity_mesh");
     }
 
-    private static boolean check_META_spatial_entity_persistence(FunctionProvider provider, long[] caps, java.util.Set<String> ext) {
+    private static boolean check_META_spatial_entity_persistence(FunctionProvider provider, MemorySegment[] caps, java.util.Set<String> ext) {
         if (!ext.contains("XR_META_spatial_entity_persistence")) {
             return false;
         }
@@ -3586,7 +3589,7 @@ public class XRCapabilities {
         ) || reportMissing("XR", "XR_META_spatial_entity_persistence");
     }
 
-    private static boolean check_META_spatial_entity_room_mesh(FunctionProvider provider, long[] caps, java.util.Set<String> ext) {
+    private static boolean check_META_spatial_entity_room_mesh(FunctionProvider provider, MemorySegment[] caps, java.util.Set<String> ext) {
         if (!ext.contains("XR_META_spatial_entity_room_mesh")) {
             return false;
         }
@@ -3598,7 +3601,7 @@ public class XRCapabilities {
         ) || reportMissing("XR", "XR_META_spatial_entity_room_mesh");
     }
 
-    private static boolean check_META_spatial_entity_sharing(FunctionProvider provider, long[] caps, java.util.Set<String> ext) {
+    private static boolean check_META_spatial_entity_sharing(FunctionProvider provider, MemorySegment[] caps, java.util.Set<String> ext) {
         if (!ext.contains("XR_META_spatial_entity_sharing")) {
             return false;
         }
@@ -3610,7 +3613,7 @@ public class XRCapabilities {
         ) || reportMissing("XR", "XR_META_spatial_entity_sharing");
     }
 
-    private static boolean check_META_tile_properties_hint(FunctionProvider provider, long[] caps, java.util.Set<String> ext) {
+    private static boolean check_META_tile_properties_hint(FunctionProvider provider, MemorySegment[] caps, java.util.Set<String> ext) {
         if (!ext.contains("XR_META_tile_properties_hint")) {
             return false;
         }
@@ -3622,7 +3625,7 @@ public class XRCapabilities {
         ) || reportMissing("XR", "XR_META_tile_properties_hint");
     }
 
-    private static boolean check_META_virtual_keyboard(FunctionProvider provider, long[] caps, java.util.Set<String> ext) {
+    private static boolean check_META_virtual_keyboard(FunctionProvider provider, MemorySegment[] caps, java.util.Set<String> ext) {
         if (!ext.contains("XR_META_virtual_keyboard")) {
             return false;
         }
@@ -3630,14 +3633,14 @@ public class XRCapabilities {
         return checkFunctions(provider, caps, new int[] {
             429, 430, 431, 432, 433, 434, 435, 436, 437, 438, 439
         },
-            "xrCreateVirtualKeyboardMETA", "xrDestroyVirtualKeyboardMETA", "xrCreateVirtualKeyboardSpaceMETA", "xrSuggestVirtualKeyboardLocationMETA", 
-            "xrGetVirtualKeyboardScaleMETA", "xrSetVirtualKeyboardModelVisibilityMETA", "xrGetVirtualKeyboardModelAnimationStatesMETA", 
-            "xrGetVirtualKeyboardDirtyTexturesMETA", "xrGetVirtualKeyboardTextureDataMETA", "xrSendVirtualKeyboardInputMETA", 
+            "xrCreateVirtualKeyboardMETA", "xrDestroyVirtualKeyboardMETA", "xrCreateVirtualKeyboardSpaceMETA", "xrSuggestVirtualKeyboardLocationMETA",
+            "xrGetVirtualKeyboardScaleMETA", "xrSetVirtualKeyboardModelVisibilityMETA", "xrGetVirtualKeyboardModelAnimationStatesMETA",
+            "xrGetVirtualKeyboardDirtyTexturesMETA", "xrGetVirtualKeyboardTextureDataMETA", "xrSendVirtualKeyboardInputMETA",
             "xrChangeVirtualKeyboardTextContextMETA"
         ) || reportMissing("XR", "XR_META_virtual_keyboard");
     }
 
-    private static boolean check_ML_compat(FunctionProvider provider, long[] caps, java.util.Set<String> ext) {
+    private static boolean check_ML_compat(FunctionProvider provider, MemorySegment[] caps, java.util.Set<String> ext) {
         if (!ext.contains("XR_ML_compat")) {
             return false;
         }
@@ -3649,7 +3652,7 @@ public class XRCapabilities {
         ) || reportMissing("XR", "XR_ML_compat");
     }
 
-    private static boolean check_ML_facial_expression(FunctionProvider provider, long[] caps, java.util.Set<String> ext) {
+    private static boolean check_ML_facial_expression(FunctionProvider provider, MemorySegment[] caps, java.util.Set<String> ext) {
         if (!ext.contains("XR_ML_facial_expression")) {
             return false;
         }
@@ -3661,7 +3664,7 @@ public class XRCapabilities {
         ) || reportMissing("XR", "XR_ML_facial_expression");
     }
 
-    private static boolean check_ML_localization_map(FunctionProvider provider, long[] caps, java.util.Set<String> ext) {
+    private static boolean check_ML_localization_map(FunctionProvider provider, MemorySegment[] caps, java.util.Set<String> ext) {
         if (!ext.contains("XR_ML_localization_map")) {
             return false;
         }
@@ -3669,12 +3672,12 @@ public class XRCapabilities {
         return checkFunctions(provider, caps, new int[] {
             444, 445, 446, 447, 448, 449, 450
         },
-            "xrEnableLocalizationEventsML", "xrQueryLocalizationMapsML", "xrRequestMapLocalizationML", "xrImportLocalizationMapML", 
+            "xrEnableLocalizationEventsML", "xrQueryLocalizationMapsML", "xrRequestMapLocalizationML", "xrImportLocalizationMapML",
             "xrCreateExportedLocalizationMapML", "xrDestroyExportedLocalizationMapML", "xrGetExportedLocalizationMapDataML"
         ) || reportMissing("XR", "XR_ML_localization_map");
     }
 
-    private static boolean check_ML_marker_understanding(FunctionProvider provider, long[] caps, java.util.Set<String> ext) {
+    private static boolean check_ML_marker_understanding(FunctionProvider provider, MemorySegment[] caps, java.util.Set<String> ext) {
         if (!ext.contains("XR_ML_marker_understanding")) {
             return false;
         }
@@ -3682,12 +3685,12 @@ public class XRCapabilities {
         return checkFunctions(provider, caps, new int[] {
             451, 452, 453, 454, 455, 456, 457, 458, 459, 460
         },
-            "xrCreateMarkerDetectorML", "xrDestroyMarkerDetectorML", "xrSnapshotMarkerDetectorML", "xrGetMarkerDetectorStateML", "xrGetMarkersML", 
+            "xrCreateMarkerDetectorML", "xrDestroyMarkerDetectorML", "xrSnapshotMarkerDetectorML", "xrGetMarkerDetectorStateML", "xrGetMarkersML",
             "xrGetMarkerReprojectionErrorML", "xrGetMarkerLengthML", "xrGetMarkerNumberML", "xrGetMarkerStringML", "xrCreateMarkerSpaceML"
         ) || reportMissing("XR", "XR_ML_marker_understanding");
     }
 
-    private static boolean check_ML_spatial_anchors(FunctionProvider provider, long[] caps, java.util.Set<String> ext) {
+    private static boolean check_ML_spatial_anchors(FunctionProvider provider, MemorySegment[] caps, java.util.Set<String> ext) {
         if (!ext.contains("XR_ML_spatial_anchors")) {
             return false;
         }
@@ -3699,7 +3702,7 @@ public class XRCapabilities {
         ) || reportMissing("XR", "XR_ML_spatial_anchors");
     }
 
-    private static boolean check_ML_spatial_anchors_storage(FunctionProvider provider, long[] caps, java.util.Set<String> ext) {
+    private static boolean check_ML_spatial_anchors_storage(FunctionProvider provider, MemorySegment[] caps, java.util.Set<String> ext) {
         if (!ext.contains("XR_ML_spatial_anchors_storage")) {
             return false;
         }
@@ -3707,13 +3710,13 @@ public class XRCapabilities {
         return checkFunctions(provider, caps, new int[] {
             464, 465, 466, 467, 468, 469, 470, 471, 472, 473
         },
-            "xrCreateSpatialAnchorsStorageML", "xrDestroySpatialAnchorsStorageML", "xrQuerySpatialAnchorsAsyncML", "xrQuerySpatialAnchorsCompleteML", 
-            "xrPublishSpatialAnchorsAsyncML", "xrPublishSpatialAnchorsCompleteML", "xrDeleteSpatialAnchorsAsyncML", "xrDeleteSpatialAnchorsCompleteML", 
+            "xrCreateSpatialAnchorsStorageML", "xrDestroySpatialAnchorsStorageML", "xrQuerySpatialAnchorsAsyncML", "xrQuerySpatialAnchorsCompleteML",
+            "xrPublishSpatialAnchorsAsyncML", "xrPublishSpatialAnchorsCompleteML", "xrDeleteSpatialAnchorsAsyncML", "xrDeleteSpatialAnchorsCompleteML",
             "xrUpdateSpatialAnchorsExpirationAsyncML", "xrUpdateSpatialAnchorsExpirationCompleteML"
         ) || reportMissing("XR", "XR_ML_spatial_anchors_storage");
     }
 
-    private static boolean check_ML_system_notifications(FunctionProvider provider, long[] caps, java.util.Set<String> ext) {
+    private static boolean check_ML_system_notifications(FunctionProvider provider, MemorySegment[] caps, java.util.Set<String> ext) {
         if (!ext.contains("XR_ML_system_notifications")) {
             return false;
         }
@@ -3725,7 +3728,7 @@ public class XRCapabilities {
         ) || reportMissing("XR", "XR_ML_system_notifications");
     }
 
-    private static boolean check_ML_user_calibration(FunctionProvider provider, long[] caps, java.util.Set<String> ext) {
+    private static boolean check_ML_user_calibration(FunctionProvider provider, MemorySegment[] caps, java.util.Set<String> ext) {
         if (!ext.contains("XR_ML_user_calibration")) {
             return false;
         }
@@ -3737,7 +3740,7 @@ public class XRCapabilities {
         ) || reportMissing("XR", "XR_ML_user_calibration");
     }
 
-    private static boolean check_ML_world_mesh_detection(FunctionProvider provider, long[] caps, java.util.Set<String> ext) {
+    private static boolean check_ML_world_mesh_detection(FunctionProvider provider, MemorySegment[] caps, java.util.Set<String> ext) {
         if (!ext.contains("XR_ML_world_mesh_detection")) {
             return false;
         }
@@ -3745,13 +3748,13 @@ public class XRCapabilities {
         return checkFunctions(provider, caps, new int[] {
             476, 477, 478, 479, 480, 481, 482, 483, 484
         },
-            "xrCreateWorldMeshDetectorML", "xrDestroyWorldMeshDetectorML", "xrRequestWorldMeshStateAsyncML", "xrRequestWorldMeshStateCompleteML", 
-            "xrGetWorldMeshBufferRecommendSizeML", "xrAllocateWorldMeshBufferML", "xrFreeWorldMeshBufferML", "xrRequestWorldMeshAsyncML", 
+            "xrCreateWorldMeshDetectorML", "xrDestroyWorldMeshDetectorML", "xrRequestWorldMeshStateAsyncML", "xrRequestWorldMeshStateCompleteML",
+            "xrGetWorldMeshBufferRecommendSizeML", "xrAllocateWorldMeshBufferML", "xrFreeWorldMeshBufferML", "xrRequestWorldMeshAsyncML",
             "xrRequestWorldMeshCompleteML"
         ) || reportMissing("XR", "XR_ML_world_mesh_detection");
     }
 
-    private static boolean check_MNDX_force_feedback_curl(FunctionProvider provider, long[] caps, java.util.Set<String> ext) {
+    private static boolean check_MNDX_force_feedback_curl(FunctionProvider provider, MemorySegment[] caps, java.util.Set<String> ext) {
         if (!ext.contains("XR_MNDX_force_feedback_curl")) {
             return false;
         }
@@ -3763,7 +3766,7 @@ public class XRCapabilities {
         ) || reportMissing("XR", "XR_MNDX_force_feedback_curl");
     }
 
-    private static boolean check_MSFT_composition_layer_reprojection(FunctionProvider provider, long[] caps, java.util.Set<String> ext) {
+    private static boolean check_MSFT_composition_layer_reprojection(FunctionProvider provider, MemorySegment[] caps, java.util.Set<String> ext) {
         if (!ext.contains("XR_MSFT_composition_layer_reprojection")) {
             return false;
         }
@@ -3775,7 +3778,7 @@ public class XRCapabilities {
         ) || reportMissing("XR", "XR_MSFT_composition_layer_reprojection");
     }
 
-    private static boolean check_MSFT_controller_model(FunctionProvider provider, long[] caps, java.util.Set<String> ext) {
+    private static boolean check_MSFT_controller_model(FunctionProvider provider, MemorySegment[] caps, java.util.Set<String> ext) {
         if (!ext.contains("XR_MSFT_controller_model")) {
             return false;
         }
@@ -3787,7 +3790,7 @@ public class XRCapabilities {
         ) || reportMissing("XR", "XR_MSFT_controller_model");
     }
 
-    private static boolean check_MSFT_hand_tracking_mesh(FunctionProvider provider, long[] caps, java.util.Set<String> ext) {
+    private static boolean check_MSFT_hand_tracking_mesh(FunctionProvider provider, MemorySegment[] caps, java.util.Set<String> ext) {
         if (!ext.contains("XR_MSFT_hand_tracking_mesh")) {
             return false;
         }
@@ -3799,7 +3802,7 @@ public class XRCapabilities {
         ) || reportMissing("XR", "XR_MSFT_hand_tracking_mesh");
     }
 
-    private static boolean check_MSFT_perception_anchor_interop(FunctionProvider provider, long[] caps, java.util.Set<String> ext) {
+    private static boolean check_MSFT_perception_anchor_interop(FunctionProvider provider, MemorySegment[] caps, java.util.Set<String> ext) {
         if (!ext.contains("XR_MSFT_perception_anchor_interop")) {
             return false;
         }
@@ -3811,7 +3814,7 @@ public class XRCapabilities {
         ) || reportMissing("XR", "XR_MSFT_perception_anchor_interop");
     }
 
-    private static boolean check_MSFT_scene_marker(FunctionProvider provider, long[] caps, java.util.Set<String> ext) {
+    private static boolean check_MSFT_scene_marker(FunctionProvider provider, MemorySegment[] caps, java.util.Set<String> ext) {
         if (!ext.contains("XR_MSFT_scene_marker")) {
             return false;
         }
@@ -3823,7 +3826,7 @@ public class XRCapabilities {
         ) || reportMissing("XR", "XR_MSFT_scene_marker");
     }
 
-    private static boolean check_MSFT_scene_understanding(FunctionProvider provider, long[] caps, java.util.Set<String> ext) {
+    private static boolean check_MSFT_scene_understanding(FunctionProvider provider, MemorySegment[] caps, java.util.Set<String> ext) {
         if (!ext.contains("XR_MSFT_scene_understanding")) {
             return false;
         }
@@ -3831,12 +3834,12 @@ public class XRCapabilities {
         return checkFunctions(provider, caps, new int[] {
             497, 498, 499, 500, 501, 502, 503, 504, 505, 506
         },
-            "xrEnumerateSceneComputeFeaturesMSFT", "xrCreateSceneObserverMSFT", "xrDestroySceneObserverMSFT", "xrCreateSceneMSFT", "xrDestroySceneMSFT", 
+            "xrEnumerateSceneComputeFeaturesMSFT", "xrCreateSceneObserverMSFT", "xrDestroySceneObserverMSFT", "xrCreateSceneMSFT", "xrDestroySceneMSFT",
             "xrComputeNewSceneMSFT", "xrGetSceneComputeStateMSFT", "xrGetSceneComponentsMSFT", "xrLocateSceneComponentsMSFT", "xrGetSceneMeshBuffersMSFT"
         ) || reportMissing("XR", "XR_MSFT_scene_understanding");
     }
 
-    private static boolean check_MSFT_scene_understanding_serialization(FunctionProvider provider, long[] caps, java.util.Set<String> ext) {
+    private static boolean check_MSFT_scene_understanding_serialization(FunctionProvider provider, MemorySegment[] caps, java.util.Set<String> ext) {
         if (!ext.contains("XR_MSFT_scene_understanding_serialization")) {
             return false;
         }
@@ -3848,7 +3851,7 @@ public class XRCapabilities {
         ) || reportMissing("XR", "XR_MSFT_scene_understanding_serialization");
     }
 
-    private static boolean check_MSFT_spatial_anchor(FunctionProvider provider, long[] caps, java.util.Set<String> ext) {
+    private static boolean check_MSFT_spatial_anchor(FunctionProvider provider, MemorySegment[] caps, java.util.Set<String> ext) {
         if (!ext.contains("XR_MSFT_spatial_anchor")) {
             return false;
         }
@@ -3860,7 +3863,7 @@ public class XRCapabilities {
         ) || reportMissing("XR", "XR_MSFT_spatial_anchor");
     }
 
-    private static boolean check_MSFT_spatial_anchor_persistence(FunctionProvider provider, long[] caps, java.util.Set<String> ext) {
+    private static boolean check_MSFT_spatial_anchor_persistence(FunctionProvider provider, MemorySegment[] caps, java.util.Set<String> ext) {
         if (!ext.contains("XR_MSFT_spatial_anchor_persistence")) {
             return false;
         }
@@ -3868,13 +3871,13 @@ public class XRCapabilities {
         return checkFunctions(provider, caps, new int[] {
             512, 513, 514, 515, 516, 517, 518
         },
-            "xrCreateSpatialAnchorStoreConnectionMSFT", "xrDestroySpatialAnchorStoreConnectionMSFT", "xrPersistSpatialAnchorMSFT", 
-            "xrEnumeratePersistedSpatialAnchorNamesMSFT", "xrCreateSpatialAnchorFromPersistedNameMSFT", "xrUnpersistSpatialAnchorMSFT", 
+            "xrCreateSpatialAnchorStoreConnectionMSFT", "xrDestroySpatialAnchorStoreConnectionMSFT", "xrPersistSpatialAnchorMSFT",
+            "xrEnumeratePersistedSpatialAnchorNamesMSFT", "xrCreateSpatialAnchorFromPersistedNameMSFT", "xrUnpersistSpatialAnchorMSFT",
             "xrClearSpatialAnchorStoreMSFT"
         ) || reportMissing("XR", "XR_MSFT_spatial_anchor_persistence");
     }
 
-    private static boolean check_MSFT_spatial_graph_bridge(FunctionProvider provider, long[] caps, java.util.Set<String> ext) {
+    private static boolean check_MSFT_spatial_graph_bridge(FunctionProvider provider, MemorySegment[] caps, java.util.Set<String> ext) {
         if (!ext.contains("XR_MSFT_spatial_graph_bridge")) {
             return false;
         }
@@ -3882,12 +3885,12 @@ public class XRCapabilities {
         return checkFunctions(provider, caps, new int[] {
             519, 520, 521, 522
         },
-            "xrCreateSpatialGraphNodeSpaceMSFT", "xrTryCreateSpatialGraphStaticNodeBindingMSFT", "xrDestroySpatialGraphNodeBindingMSFT", 
+            "xrCreateSpatialGraphNodeSpaceMSFT", "xrTryCreateSpatialGraphStaticNodeBindingMSFT", "xrDestroySpatialGraphNodeBindingMSFT",
             "xrGetSpatialGraphNodeBindingPropertiesMSFT"
         ) || reportMissing("XR", "XR_MSFT_spatial_graph_bridge");
     }
 
-    private static boolean check_OCULUS_audio_device_guid(FunctionProvider provider, long[] caps, java.util.Set<String> ext) {
+    private static boolean check_OCULUS_audio_device_guid(FunctionProvider provider, MemorySegment[] caps, java.util.Set<String> ext) {
         if (!ext.contains("XR_OCULUS_audio_device_guid")) {
             return false;
         }
@@ -3899,7 +3902,7 @@ public class XRCapabilities {
         ) || reportMissing("XR", "XR_OCULUS_audio_device_guid");
     }
 
-    private static boolean check_OCULUS_external_camera(FunctionProvider provider, long[] caps, java.util.Set<String> ext) {
+    private static boolean check_OCULUS_external_camera(FunctionProvider provider, MemorySegment[] caps, java.util.Set<String> ext) {
         if (!ext.contains("XR_OCULUS_external_camera")) {
             return false;
         }
@@ -3911,7 +3914,7 @@ public class XRCapabilities {
         ) || reportMissing("XR", "XR_OCULUS_external_camera");
     }
 
-    private static boolean check_QCOM_hand_tracking_gesture(FunctionProvider provider, long[] caps, java.util.Set<String> ext) {
+    private static boolean check_QCOM_hand_tracking_gesture(FunctionProvider provider, MemorySegment[] caps, java.util.Set<String> ext) {
         if (!ext.contains("XR_QCOM_hand_tracking_gesture")) {
             return false;
         }
@@ -3923,7 +3926,7 @@ public class XRCapabilities {
         ) || reportMissing("XR", "XR_QCOM_hand_tracking_gesture");
     }
 
-    private static boolean check_QCOM_tracking_optimization_settings(FunctionProvider provider, long[] caps, java.util.Set<String> ext) {
+    private static boolean check_QCOM_tracking_optimization_settings(FunctionProvider provider, MemorySegment[] caps, java.util.Set<String> ext) {
         if (!ext.contains("XR_QCOM_tracking_optimization_settings")) {
             return false;
         }
@@ -3935,7 +3938,7 @@ public class XRCapabilities {
         ) || reportMissing("XR", "XR_QCOM_tracking_optimization_settings");
     }
 
-    private static boolean check_SONY_hdr_metadata(FunctionProvider provider, long[] caps, java.util.Set<String> ext) {
+    private static boolean check_SONY_hdr_metadata(FunctionProvider provider, MemorySegment[] caps, java.util.Set<String> ext) {
         if (!ext.contains("XR_SONY_hdr_metadata")) {
             return false;
         }
@@ -3947,7 +3950,7 @@ public class XRCapabilities {
         ) || reportMissing("XR", "XR_SONY_hdr_metadata");
     }
 
-    private static boolean check_SONY_swapchain_color_space(FunctionProvider provider, long[] caps, java.util.Set<String> ext) {
+    private static boolean check_SONY_swapchain_color_space(FunctionProvider provider, MemorySegment[] caps, java.util.Set<String> ext) {
         if (!ext.contains("XR_SONY_swapchain_color_space")) {
             return false;
         }
@@ -3959,7 +3962,7 @@ public class XRCapabilities {
         ) || reportMissing("XR", "XR_SONY_swapchain_color_space");
     }
 
-    private static boolean check_VARJO_environment_depth_estimation(FunctionProvider provider, long[] caps, java.util.Set<String> ext) {
+    private static boolean check_VARJO_environment_depth_estimation(FunctionProvider provider, MemorySegment[] caps, java.util.Set<String> ext) {
         if (!ext.contains("XR_VARJO_environment_depth_estimation")) {
             return false;
         }
@@ -3971,7 +3974,7 @@ public class XRCapabilities {
         ) || reportMissing("XR", "XR_VARJO_environment_depth_estimation");
     }
 
-    private static boolean check_VARJO_marker_tracking(FunctionProvider provider, long[] caps, java.util.Set<String> ext) {
+    private static boolean check_VARJO_marker_tracking(FunctionProvider provider, MemorySegment[] caps, java.util.Set<String> ext) {
         if (!ext.contains("XR_VARJO_marker_tracking")) {
             return false;
         }
@@ -3979,12 +3982,12 @@ public class XRCapabilities {
         return checkFunctions(provider, caps, new int[] {
             531, 532, 533, 534, 535
         },
-            "xrSetMarkerTrackingVARJO", "xrSetMarkerTrackingTimeoutVARJO", "xrSetMarkerTrackingPredictionVARJO", "xrGetMarkerSizeVARJO", 
+            "xrSetMarkerTrackingVARJO", "xrSetMarkerTrackingTimeoutVARJO", "xrSetMarkerTrackingPredictionVARJO", "xrGetMarkerSizeVARJO",
             "xrCreateMarkerSpaceVARJO"
         ) || reportMissing("XR", "XR_VARJO_marker_tracking");
     }
 
-    private static boolean check_VARJO_view_offset(FunctionProvider provider, long[] caps, java.util.Set<String> ext) {
+    private static boolean check_VARJO_view_offset(FunctionProvider provider, MemorySegment[] caps, java.util.Set<String> ext) {
         if (!ext.contains("XR_VARJO_view_offset")) {
             return false;
         }

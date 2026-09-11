@@ -13,8 +13,6 @@ import org.lwjgl.*;
 import org.lwjgl.system.*;
 
 import static org.lwjgl.system.MemoryUtil.*;
-import static org.lwjgl.system.MemoryStack.*;
-
 import static org.lwjgl.vulkan.VK10.*;
 
 /**
@@ -42,7 +40,7 @@ public class VkPerformanceCounterDescriptionARM extends Struct<VkPerformanceCoun
         NAME;
 
     static {
-        Layout layout = __struct(
+        var layout = __struct(
             __member(4),
             __member(POINTER_SIZE),
             __member(4),
@@ -74,27 +72,23 @@ public class VkPerformanceCounterDescriptionARM extends Struct<VkPerformanceCoun
      * <p>The created instance holds a strong reference to the container object.</p>
      */
     public VkPerformanceCounterDescriptionARM(ByteBuffer container) {
-        super(memAddress(container), __checkContainer(container, SIZEOF));
+        __checkContainer(container, SIZEOF);
+        super(memAddress(container), container);
     }
 
     @Override
     public int sizeof() { return SIZEOF; }
 
     /** @return the value of the {@code sType} field. */
-    @NativeType("VkStructureType")
-    public int sType() { return nsType(address()); }
+    public @NativeType("VkStructureType") int sType() { return nsType(address()); }
     /** @return the value of the {@code pNext} field. */
-    @NativeType("void *")
-    public long pNext() { return npNext(address()); }
+    public @NativeType("void *") long pNext() { return npNext(address()); }
     /** @return the value of the {@code flags} field. */
-    @NativeType("VkPerformanceCounterDescriptionFlagsARM")
-    public int flags() { return nflags(address()); }
+    public @NativeType("VkPerformanceCounterDescriptionFlagsARM") int flags() { return nflags(address()); }
     /** @return a {@link ByteBuffer} view of the {@code name} field. */
-    @NativeType("char[VK_MAX_DESCRIPTION_SIZE]")
-    public ByteBuffer name() { return nname(address()); }
+    public @NativeType("char[VK_MAX_DESCRIPTION_SIZE]") ByteBuffer name() { return nname(address()); }
     /** @return the null-terminated string stored in the {@code name} field. */
-    @NativeType("char[VK_MAX_DESCRIPTION_SIZE]")
-    public String nameString() { return nnameString(address()); }
+    public @NativeType("char[VK_MAX_DESCRIPTION_SIZE]") String nameString() { return nnameString(address()); }
 
     /** Sets the specified value to the {@code sType} field. */
     public VkPerformanceCounterDescriptionARM sType(@NativeType("VkStructureType") int value) { nsType(address(), value); return this; }
@@ -110,7 +104,6 @@ public class VkPerformanceCounterDescriptionARM extends Struct<VkPerformanceCoun
     ) {
         sType(sType);
         pNext(pNext);
-
         return this;
     }
 
@@ -140,7 +133,7 @@ public class VkPerformanceCounterDescriptionARM extends Struct<VkPerformanceCoun
 
     /** Returns a new {@code VkPerformanceCounterDescriptionARM} instance allocated with {@link BufferUtils}. */
     public static VkPerformanceCounterDescriptionARM create() {
-        ByteBuffer container = BufferUtils.createByteBuffer(SIZEOF);
+        var container = BufferUtils.createByteBuffer(SIZEOF);
         return new VkPerformanceCounterDescriptionARM(memAddress(container), container);
     }
 
@@ -178,7 +171,7 @@ public class VkPerformanceCounterDescriptionARM extends Struct<VkPerformanceCoun
      * @param capacity the buffer capacity
      */
     public static VkPerformanceCounterDescriptionARM.Buffer create(int capacity) {
-        ByteBuffer container = __create(capacity, SIZEOF);
+        var container = __create(capacity, SIZEOF);
         return new Buffer(memAddress(container), container, -1, 0, capacity, capacity);
     }
 
@@ -237,15 +230,15 @@ public class VkPerformanceCounterDescriptionARM extends Struct<VkPerformanceCoun
 
     // -----------------------------------
 
-    /** Unsafe version of {@link #sType}. */
+    /** Unsafe version of {@link #sType() sType}. */
     public static int nsType(long struct) { return memGetInt(struct + VkPerformanceCounterDescriptionARM.STYPE); }
-    /** Unsafe version of {@link #pNext}. */
+    /** Unsafe version of {@link #pNext() pNext}. */
     public static long npNext(long struct) { return memGetAddress(struct + VkPerformanceCounterDescriptionARM.PNEXT); }
-    /** Unsafe version of {@link #flags}. */
+    /** Unsafe version of {@link #flags() flags}. */
     public static int nflags(long struct) { return memGetInt(struct + VkPerformanceCounterDescriptionARM.FLAGS); }
-    /** Unsafe version of {@link #name}. */
+    /** Unsafe version of {@link #name() name}. */
     public static ByteBuffer nname(long struct) { return memByteBuffer(struct + VkPerformanceCounterDescriptionARM.NAME, VK_MAX_DESCRIPTION_SIZE); }
-    /** Unsafe version of {@link #nameString}. */
+    /** Unsafe version of {@link #nameString() nameString}. */
     public static String nnameString(long struct) { return memUTF8(struct + VkPerformanceCounterDescriptionARM.NAME); }
 
     /** Unsafe version of {@link #sType(int) sType}. */
@@ -297,20 +290,15 @@ public class VkPerformanceCounterDescriptionARM extends Struct<VkPerformanceCoun
         }
 
         /** @return the value of the {@code sType} field. */
-        @NativeType("VkStructureType")
-        public int sType() { return VkPerformanceCounterDescriptionARM.nsType(address()); }
+        public @NativeType("VkStructureType") int sType() { return VkPerformanceCounterDescriptionARM.nsType(address()); }
         /** @return the value of the {@code pNext} field. */
-        @NativeType("void *")
-        public long pNext() { return VkPerformanceCounterDescriptionARM.npNext(address()); }
+        public @NativeType("void *") long pNext() { return VkPerformanceCounterDescriptionARM.npNext(address()); }
         /** @return the value of the {@code flags} field. */
-        @NativeType("VkPerformanceCounterDescriptionFlagsARM")
-        public int flags() { return VkPerformanceCounterDescriptionARM.nflags(address()); }
+        public @NativeType("VkPerformanceCounterDescriptionFlagsARM") int flags() { return VkPerformanceCounterDescriptionARM.nflags(address()); }
         /** @return a {@link ByteBuffer} view of the {@code name} field. */
-        @NativeType("char[VK_MAX_DESCRIPTION_SIZE]")
-        public ByteBuffer name() { return VkPerformanceCounterDescriptionARM.nname(address()); }
+        public @NativeType("char[VK_MAX_DESCRIPTION_SIZE]") ByteBuffer name() { return VkPerformanceCounterDescriptionARM.nname(address()); }
         /** @return the null-terminated string stored in the {@code name} field. */
-        @NativeType("char[VK_MAX_DESCRIPTION_SIZE]")
-        public String nameString() { return VkPerformanceCounterDescriptionARM.nnameString(address()); }
+        public @NativeType("char[VK_MAX_DESCRIPTION_SIZE]") String nameString() { return VkPerformanceCounterDescriptionARM.nnameString(address()); }
 
         /** Sets the specified value to the {@code sType} field. */
         public VkPerformanceCounterDescriptionARM.Buffer sType(@NativeType("VkStructureType") int value) { VkPerformanceCounterDescriptionARM.nsType(address(), value); return this; }

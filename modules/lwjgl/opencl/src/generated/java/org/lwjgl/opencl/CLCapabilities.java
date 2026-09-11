@@ -5,15 +5,18 @@
  */
 package org.lwjgl.opencl;
 
+import java.lang.foreign.*;
+import java.util.*;
+
 import org.lwjgl.system.*;
-import java.util.Set;
 
 import static org.lwjgl.system.APIUtil.*;
 import static org.lwjgl.system.Checks.*;
+import static org.lwjgl.system.MemoryUtil.*;
 
 public class CLCapabilities {
 
-    public final long
+    public final MemorySegment
         clGetPlatformIDs,
         clGetPlatformInfo,
         clGetDeviceIDs,
@@ -209,6 +212,7 @@ public class CLCapabilities {
         clEnqueueReleaseEGLObjectsKHR,
         clEnqueueAcquireExternalMemObjectsKHR,
         clEnqueueReleaseExternalMemObjectsKHR,
+        clGetSemaphoreHandleForTypeKHR,
         clReImportSemaphoreSyncFdKHR,
         clCreateEventFromGLsyncKHR,
         clGetGLContextInfoKHR,
@@ -635,223 +639,224 @@ public class CLCapabilities {
 
     CLCapabilities(FunctionProvider provider, Set<String> ext) {
         this(ext,
-            provider.getFunctionAddress("clGetPlatformIDs"),
-            provider.getFunctionAddress("clGetPlatformInfo"),
-            provider.getFunctionAddress("clGetDeviceIDs"),
-            provider.getFunctionAddress("clGetDeviceInfo"),
-            provider.getFunctionAddress("clCreateContext"),
-            provider.getFunctionAddress("clCreateContextFromType"),
-            provider.getFunctionAddress("clRetainContext"),
-            provider.getFunctionAddress("clReleaseContext"),
-            provider.getFunctionAddress("clGetContextInfo"),
-            provider.getFunctionAddress("clCreateCommandQueue"),
-            provider.getFunctionAddress("clRetainCommandQueue"),
-            provider.getFunctionAddress("clReleaseCommandQueue"),
-            provider.getFunctionAddress("clGetCommandQueueInfo"),
-            provider.getFunctionAddress("clCreateBuffer"),
-            provider.getFunctionAddress("clEnqueueReadBuffer"),
-            provider.getFunctionAddress("clEnqueueWriteBuffer"),
-            provider.getFunctionAddress("clEnqueueCopyBuffer"),
-            provider.getFunctionAddress("clEnqueueMapBuffer"),
-            provider.getFunctionAddress("clCreateImage2D"),
-            provider.getFunctionAddress("clCreateImage3D"),
-            provider.getFunctionAddress("clGetSupportedImageFormats"),
-            provider.getFunctionAddress("clEnqueueReadImage"),
-            provider.getFunctionAddress("clEnqueueWriteImage"),
-            provider.getFunctionAddress("clEnqueueCopyImage"),
-            provider.getFunctionAddress("clEnqueueCopyImageToBuffer"),
-            provider.getFunctionAddress("clEnqueueCopyBufferToImage"),
-            provider.getFunctionAddress("clEnqueueMapImage"),
-            provider.getFunctionAddress("clGetImageInfo"),
-            provider.getFunctionAddress("clRetainMemObject"),
-            provider.getFunctionAddress("clReleaseMemObject"),
-            provider.getFunctionAddress("clEnqueueUnmapMemObject"),
-            provider.getFunctionAddress("clGetMemObjectInfo"),
-            provider.getFunctionAddress("clCreateSampler"),
-            provider.getFunctionAddress("clRetainSampler"),
-            provider.getFunctionAddress("clReleaseSampler"),
-            provider.getFunctionAddress("clGetSamplerInfo"),
-            provider.getFunctionAddress("clCreateProgramWithSource"),
-            provider.getFunctionAddress("clCreateProgramWithBinary"),
-            provider.getFunctionAddress("clRetainProgram"),
-            provider.getFunctionAddress("clReleaseProgram"),
-            provider.getFunctionAddress("clBuildProgram"),
-            provider.getFunctionAddress("clUnloadCompiler"),
-            provider.getFunctionAddress("clGetProgramInfo"),
-            provider.getFunctionAddress("clGetProgramBuildInfo"),
-            provider.getFunctionAddress("clCreateKernel"),
-            provider.getFunctionAddress("clCreateKernelsInProgram"),
-            provider.getFunctionAddress("clRetainKernel"),
-            provider.getFunctionAddress("clReleaseKernel"),
-            provider.getFunctionAddress("clSetKernelArg"),
-            provider.getFunctionAddress("clGetKernelInfo"),
-            provider.getFunctionAddress("clGetKernelWorkGroupInfo"),
-            provider.getFunctionAddress("clEnqueueNDRangeKernel"),
-            provider.getFunctionAddress("clEnqueueTask"),
-            provider.getFunctionAddress("clEnqueueNativeKernel"),
-            provider.getFunctionAddress("clWaitForEvents"),
-            provider.getFunctionAddress("clGetEventInfo"),
-            provider.getFunctionAddress("clRetainEvent"),
-            provider.getFunctionAddress("clReleaseEvent"),
-            provider.getFunctionAddress("clEnqueueMarker"),
-            provider.getFunctionAddress("clEnqueueBarrier"),
-            provider.getFunctionAddress("clEnqueueWaitForEvents"),
-            provider.getFunctionAddress("clGetEventProfilingInfo"),
-            provider.getFunctionAddress("clFlush"),
-            provider.getFunctionAddress("clFinish"),
-            provider.getFunctionAddress("clGetExtensionFunctionAddress"),
-            provider.getFunctionAddress("clCreateFromGLBuffer"),
-            provider.getFunctionAddress("clCreateFromGLTexture2D"),
-            provider.getFunctionAddress("clCreateFromGLTexture3D"),
-            provider.getFunctionAddress("clCreateFromGLRenderbuffer"),
-            provider.getFunctionAddress("clGetGLObjectInfo"),
-            provider.getFunctionAddress("clGetGLTextureInfo"),
-            provider.getFunctionAddress("clEnqueueAcquireGLObjects"),
-            provider.getFunctionAddress("clEnqueueReleaseGLObjects"),
-            provider.getFunctionAddress("clCreateSubBuffer"),
-            provider.getFunctionAddress("clSetMemObjectDestructorCallback"),
-            provider.getFunctionAddress("clEnqueueReadBufferRect"),
-            provider.getFunctionAddress("clEnqueueWriteBufferRect"),
-            provider.getFunctionAddress("clEnqueueCopyBufferRect"),
-            provider.getFunctionAddress("clCreateUserEvent"),
-            provider.getFunctionAddress("clSetUserEventStatus"),
-            provider.getFunctionAddress("clSetEventCallback"),
-            provider.getFunctionAddress("clGetExtensionFunctionAddressForPlatform"),
-            provider.getFunctionAddress("clRetainDevice"),
-            provider.getFunctionAddress("clReleaseDevice"),
-            provider.getFunctionAddress("clCreateSubDevices"),
-            provider.getFunctionAddress("clCreateImage"),
-            provider.getFunctionAddress("clCreateProgramWithBuiltInKernels"),
-            provider.getFunctionAddress("clCompileProgram"),
-            provider.getFunctionAddress("clLinkProgram"),
-            provider.getFunctionAddress("clUnloadPlatformCompiler"),
-            provider.getFunctionAddress("clGetKernelArgInfo"),
-            provider.getFunctionAddress("clEnqueueFillBuffer"),
-            provider.getFunctionAddress("clEnqueueFillImage"),
-            provider.getFunctionAddress("clEnqueueMigrateMemObjects"),
-            provider.getFunctionAddress("clEnqueueMarkerWithWaitList"),
-            provider.getFunctionAddress("clEnqueueBarrierWithWaitList"),
-            provider.getFunctionAddress("clCreateFromGLTexture"),
-            provider.getFunctionAddress("clCreateCommandQueueWithProperties"),
-            provider.getFunctionAddress("clCreatePipe"),
-            provider.getFunctionAddress("clGetPipeInfo"),
-            provider.getFunctionAddress("clSVMAlloc"),
-            provider.getFunctionAddress("clSVMFree"),
-            provider.getFunctionAddress("clEnqueueSVMFree"),
-            provider.getFunctionAddress("clEnqueueSVMMemcpy"),
-            provider.getFunctionAddress("clEnqueueSVMMemFill"),
-            provider.getFunctionAddress("clEnqueueSVMMap"),
-            provider.getFunctionAddress("clEnqueueSVMUnmap"),
-            provider.getFunctionAddress("clSetKernelArgSVMPointer"),
-            provider.getFunctionAddress("clSetKernelExecInfo"),
-            provider.getFunctionAddress("clCreateSamplerWithProperties"),
-            provider.getFunctionAddress("clSetDefaultDeviceCommandQueue"),
-            provider.getFunctionAddress("clGetDeviceAndHostTimer"),
-            provider.getFunctionAddress("clGetHostTimer"),
-            provider.getFunctionAddress("clCreateProgramWithIL"),
-            provider.getFunctionAddress("clCloneKernel"),
-            provider.getFunctionAddress("clGetKernelSubGroupInfo"),
-            provider.getFunctionAddress("clEnqueueSVMMigrateMem"),
-            provider.getFunctionAddress("clSetProgramReleaseCallback"),
-            provider.getFunctionAddress("clSetProgramSpecializationConstant"),
-            provider.getFunctionAddress("clSetContextDestructorCallback"),
-            provider.getFunctionAddress("clCreateBufferWithProperties"),
-            provider.getFunctionAddress("clCreateImageWithProperties"),
-            provider.getFunctionAddress("clGetKernelSuggestedLocalWorkSize"),
-            provider.getFunctionAddress("clTrackLiveObjectsAltera"),
-            provider.getFunctionAddress("clReportLiveObjectsAltera"),
-            provider.getFunctionAddress("clEnqueueWaitSignalAMD"),
-            provider.getFunctionAddress("clEnqueueWriteSignalAMD"),
-            provider.getFunctionAddress("clEnqueueMakeBuffersResidentAMD"),
-            provider.getFunctionAddress("clCreateCommandQueueWithPropertiesAPPLE"),
-            provider.getFunctionAddress("clLogMessagesToSystemLogAPPLE"),
-            provider.getFunctionAddress("clLogMessagesToStdoutAPPLE"),
-            provider.getFunctionAddress("clLogMessagesToStderrAPPLE"),
-            provider.getFunctionAddress("clGetGLContextInfoAPPLE"),
-            provider.getFunctionAddress("clImportMemoryARM"),
-            provider.getFunctionAddress("clSetKernelArgDevicePointerEXT"),
-            provider.getFunctionAddress("clReleaseDeviceEXT"),
-            provider.getFunctionAddress("clRetainDeviceEXT"),
-            provider.getFunctionAddress("clCreateSubDevicesEXT"),
-            provider.getFunctionAddress("clGetImageRequirementsInfoEXT"),
-            provider.getFunctionAddress("clEnqueueMigrateMemObjectEXT"),
-            provider.getFunctionAddress("clCancelCommandsIMG"),
-            provider.getFunctionAddress("clEnqueueGenerateMipmapIMG"),
-            provider.getFunctionAddress("clEnqueueAcquireGrallocObjectsIMG"),
-            provider.getFunctionAddress("clEnqueueReleaseGrallocObjectsIMG"),
-            provider.getFunctionAddress("clCreateAcceleratorINTEL"),
-            provider.getFunctionAddress("clRetainAcceleratorINTEL"),
-            provider.getFunctionAddress("clReleaseAcceleratorINTEL"),
-            provider.getFunctionAddress("clGetAcceleratorInfoINTEL"),
-            provider.getFunctionAddress("clCreateBufferWithPropertiesINTEL"),
-            provider.getFunctionAddress("clEnqueueReadHostPipeINTEL"),
-            provider.getFunctionAddress("clEnqueueWriteHostPipeINTEL"),
-            provider.getFunctionAddress("clGetSupportedGLTextureFormatsINTEL"),
-            provider.getFunctionAddress("clGetSupportedVA_APIMediaSurfaceFormatsINTEL"),
-            provider.getFunctionAddress("clHostMemAllocINTEL"),
-            provider.getFunctionAddress("clDeviceMemAllocINTEL"),
-            provider.getFunctionAddress("clSharedMemAllocINTEL"),
-            provider.getFunctionAddress("clMemFreeINTEL"),
-            provider.getFunctionAddress("clMemBlockingFreeINTEL"),
-            provider.getFunctionAddress("clGetMemAllocInfoINTEL"),
-            provider.getFunctionAddress("clSetKernelArgMemPointerINTEL"),
-            provider.getFunctionAddress("clEnqueueMemFillINTEL"),
-            provider.getFunctionAddress("clEnqueueMemcpyINTEL"),
-            provider.getFunctionAddress("clEnqueueMigrateMemINTEL"),
-            provider.getFunctionAddress("clEnqueueMemAdviseINTEL"),
-            provider.getFunctionAddress("clGetDeviceIDsFromVA_APIMediaAdapterINTEL"),
-            provider.getFunctionAddress("clCreateFromVA_APIMediaSurfaceINTEL"),
-            provider.getFunctionAddress("clEnqueueAcquireVA_APIMediaSurfacesINTEL"),
-            provider.getFunctionAddress("clEnqueueReleaseVA_APIMediaSurfacesINTEL"),
-            provider.getFunctionAddress("clCreateCommandBufferKHR"),
-            provider.getFunctionAddress("clRetainCommandBufferKHR"),
-            provider.getFunctionAddress("clReleaseCommandBufferKHR"),
-            provider.getFunctionAddress("clFinalizeCommandBufferKHR"),
-            provider.getFunctionAddress("clEnqueueCommandBufferKHR"),
-            provider.getFunctionAddress("clCommandBarrierWithWaitListKHR"),
-            provider.getFunctionAddress("clCommandCopyBufferKHR"),
-            provider.getFunctionAddress("clCommandCopyBufferRectKHR"),
-            provider.getFunctionAddress("clCommandCopyBufferToImageKHR"),
-            provider.getFunctionAddress("clCommandCopyImageKHR"),
-            provider.getFunctionAddress("clCommandCopyImageToBufferKHR"),
-            provider.getFunctionAddress("clCommandFillBufferKHR"),
-            provider.getFunctionAddress("clCommandFillImageKHR"),
-            provider.getFunctionAddress("clCommandNDRangeKernelKHR"),
-            provider.getFunctionAddress("clGetCommandBufferInfoKHR"),
-            provider.getFunctionAddress("clCommandSVMMemcpyKHR"),
-            provider.getFunctionAddress("clCommandSVMMemFillKHR"),
-            provider.getFunctionAddress("clRemapCommandBufferKHR"),
-            provider.getFunctionAddress("clUpdateMutableCommandsKHR"),
-            provider.getFunctionAddress("clGetMutableCommandInfoKHR"),
-            provider.getFunctionAddress("clCreateCommandQueueWithPropertiesKHR"),
-            provider.getFunctionAddress("clCreateEventFromEGLSyncKHR"),
-            provider.getFunctionAddress("clCreateFromEGLImageKHR"),
-            provider.getFunctionAddress("clEnqueueAcquireEGLObjectsKHR"),
-            provider.getFunctionAddress("clEnqueueReleaseEGLObjectsKHR"),
-            provider.getFunctionAddress("clEnqueueAcquireExternalMemObjectsKHR"),
-            provider.getFunctionAddress("clEnqueueReleaseExternalMemObjectsKHR"),
-            provider.getFunctionAddress("clReImportSemaphoreSyncFdKHR"),
-            provider.getFunctionAddress("clCreateEventFromGLsyncKHR"),
-            provider.getFunctionAddress("clGetGLContextInfoKHR"),
-            provider.getFunctionAddress("clCreateProgramWithILKHR"),
-            provider.getFunctionAddress("clCreateSemaphoreWithPropertiesKHR"),
-            provider.getFunctionAddress("clEnqueueWaitSemaphoresKHR"),
-            provider.getFunctionAddress("clEnqueueSignalSemaphoresKHR"),
-            provider.getFunctionAddress("clGetSemaphoreInfoKHR"),
-            provider.getFunctionAddress("clReleaseSemaphoreKHR"),
-            provider.getFunctionAddress("clRetainSemaphoreKHR"),
-            provider.getFunctionAddress("clGetKernelSubGroupInfoKHR"),
-            provider.getFunctionAddress("clGetKernelSuggestedLocalWorkSizeKHR"),
-            provider.getFunctionAddress("clTerminateContextKHR"),
-            provider.getFunctionAddress("clSVMAllocWithPropertiesKHR"),
-            provider.getFunctionAddress("clSVMFreeWithPropertiesKHR"),
-            provider.getFunctionAddress("clGetSVMPointerInfoKHR"),
-            provider.getFunctionAddress("clGetSVMSuggestedTypeIndexKHR"),
-            provider.getFunctionAddress("clGetICDLoaderInfoOCLICD"),
-            provider.getFunctionAddress("clCreateBufferNV"),
-            provider.getFunctionAddress("clSetContentSizeBufferPoCL"),
-            provider.getFunctionAddress("clGetDeviceImageInfoQCOM"),
-            provider.getFunctionAddress("clSetPerfHintQCOM")
+            getFunctionAddress(provider, "clGetPlatformIDs"),
+            getFunctionAddress(provider, "clGetPlatformInfo"),
+            getFunctionAddress(provider, "clGetDeviceIDs"),
+            getFunctionAddress(provider, "clGetDeviceInfo"),
+            getFunctionAddress(provider, "clCreateContext"),
+            getFunctionAddress(provider, "clCreateContextFromType"),
+            getFunctionAddress(provider, "clRetainContext"),
+            getFunctionAddress(provider, "clReleaseContext"),
+            getFunctionAddress(provider, "clGetContextInfo"),
+            getFunctionAddress(provider, "clCreateCommandQueue"),
+            getFunctionAddress(provider, "clRetainCommandQueue"),
+            getFunctionAddress(provider, "clReleaseCommandQueue"),
+            getFunctionAddress(provider, "clGetCommandQueueInfo"),
+            getFunctionAddress(provider, "clCreateBuffer"),
+            getFunctionAddress(provider, "clEnqueueReadBuffer"),
+            getFunctionAddress(provider, "clEnqueueWriteBuffer"),
+            getFunctionAddress(provider, "clEnqueueCopyBuffer"),
+            getFunctionAddress(provider, "clEnqueueMapBuffer"),
+            getFunctionAddress(provider, "clCreateImage2D"),
+            getFunctionAddress(provider, "clCreateImage3D"),
+            getFunctionAddress(provider, "clGetSupportedImageFormats"),
+            getFunctionAddress(provider, "clEnqueueReadImage"),
+            getFunctionAddress(provider, "clEnqueueWriteImage"),
+            getFunctionAddress(provider, "clEnqueueCopyImage"),
+            getFunctionAddress(provider, "clEnqueueCopyImageToBuffer"),
+            getFunctionAddress(provider, "clEnqueueCopyBufferToImage"),
+            getFunctionAddress(provider, "clEnqueueMapImage"),
+            getFunctionAddress(provider, "clGetImageInfo"),
+            getFunctionAddress(provider, "clRetainMemObject"),
+            getFunctionAddress(provider, "clReleaseMemObject"),
+            getFunctionAddress(provider, "clEnqueueUnmapMemObject"),
+            getFunctionAddress(provider, "clGetMemObjectInfo"),
+            getFunctionAddress(provider, "clCreateSampler"),
+            getFunctionAddress(provider, "clRetainSampler"),
+            getFunctionAddress(provider, "clReleaseSampler"),
+            getFunctionAddress(provider, "clGetSamplerInfo"),
+            getFunctionAddress(provider, "clCreateProgramWithSource"),
+            getFunctionAddress(provider, "clCreateProgramWithBinary"),
+            getFunctionAddress(provider, "clRetainProgram"),
+            getFunctionAddress(provider, "clReleaseProgram"),
+            getFunctionAddress(provider, "clBuildProgram"),
+            getFunctionAddress(provider, "clUnloadCompiler"),
+            getFunctionAddress(provider, "clGetProgramInfo"),
+            getFunctionAddress(provider, "clGetProgramBuildInfo"),
+            getFunctionAddress(provider, "clCreateKernel"),
+            getFunctionAddress(provider, "clCreateKernelsInProgram"),
+            getFunctionAddress(provider, "clRetainKernel"),
+            getFunctionAddress(provider, "clReleaseKernel"),
+            getFunctionAddress(provider, "clSetKernelArg"),
+            getFunctionAddress(provider, "clGetKernelInfo"),
+            getFunctionAddress(provider, "clGetKernelWorkGroupInfo"),
+            getFunctionAddress(provider, "clEnqueueNDRangeKernel"),
+            getFunctionAddress(provider, "clEnqueueTask"),
+            getFunctionAddress(provider, "clEnqueueNativeKernel"),
+            getFunctionAddress(provider, "clWaitForEvents"),
+            getFunctionAddress(provider, "clGetEventInfo"),
+            getFunctionAddress(provider, "clRetainEvent"),
+            getFunctionAddress(provider, "clReleaseEvent"),
+            getFunctionAddress(provider, "clEnqueueMarker"),
+            getFunctionAddress(provider, "clEnqueueBarrier"),
+            getFunctionAddress(provider, "clEnqueueWaitForEvents"),
+            getFunctionAddress(provider, "clGetEventProfilingInfo"),
+            getFunctionAddress(provider, "clFlush"),
+            getFunctionAddress(provider, "clFinish"),
+            getFunctionAddress(provider, "clGetExtensionFunctionAddress"),
+            getFunctionAddress(provider, "clCreateFromGLBuffer"),
+            getFunctionAddress(provider, "clCreateFromGLTexture2D"),
+            getFunctionAddress(provider, "clCreateFromGLTexture3D"),
+            getFunctionAddress(provider, "clCreateFromGLRenderbuffer"),
+            getFunctionAddress(provider, "clGetGLObjectInfo"),
+            getFunctionAddress(provider, "clGetGLTextureInfo"),
+            getFunctionAddress(provider, "clEnqueueAcquireGLObjects"),
+            getFunctionAddress(provider, "clEnqueueReleaseGLObjects"),
+            getFunctionAddress(provider, "clCreateSubBuffer"),
+            getFunctionAddress(provider, "clSetMemObjectDestructorCallback"),
+            getFunctionAddress(provider, "clEnqueueReadBufferRect"),
+            getFunctionAddress(provider, "clEnqueueWriteBufferRect"),
+            getFunctionAddress(provider, "clEnqueueCopyBufferRect"),
+            getFunctionAddress(provider, "clCreateUserEvent"),
+            getFunctionAddress(provider, "clSetUserEventStatus"),
+            getFunctionAddress(provider, "clSetEventCallback"),
+            getFunctionAddress(provider, "clGetExtensionFunctionAddressForPlatform"),
+            getFunctionAddress(provider, "clRetainDevice"),
+            getFunctionAddress(provider, "clReleaseDevice"),
+            getFunctionAddress(provider, "clCreateSubDevices"),
+            getFunctionAddress(provider, "clCreateImage"),
+            getFunctionAddress(provider, "clCreateProgramWithBuiltInKernels"),
+            getFunctionAddress(provider, "clCompileProgram"),
+            getFunctionAddress(provider, "clLinkProgram"),
+            getFunctionAddress(provider, "clUnloadPlatformCompiler"),
+            getFunctionAddress(provider, "clGetKernelArgInfo"),
+            getFunctionAddress(provider, "clEnqueueFillBuffer"),
+            getFunctionAddress(provider, "clEnqueueFillImage"),
+            getFunctionAddress(provider, "clEnqueueMigrateMemObjects"),
+            getFunctionAddress(provider, "clEnqueueMarkerWithWaitList"),
+            getFunctionAddress(provider, "clEnqueueBarrierWithWaitList"),
+            getFunctionAddress(provider, "clCreateFromGLTexture"),
+            getFunctionAddress(provider, "clCreateCommandQueueWithProperties"),
+            getFunctionAddress(provider, "clCreatePipe"),
+            getFunctionAddress(provider, "clGetPipeInfo"),
+            getFunctionAddress(provider, "clSVMAlloc"),
+            getFunctionAddress(provider, "clSVMFree"),
+            getFunctionAddress(provider, "clEnqueueSVMFree"),
+            getFunctionAddress(provider, "clEnqueueSVMMemcpy"),
+            getFunctionAddress(provider, "clEnqueueSVMMemFill"),
+            getFunctionAddress(provider, "clEnqueueSVMMap"),
+            getFunctionAddress(provider, "clEnqueueSVMUnmap"),
+            getFunctionAddress(provider, "clSetKernelArgSVMPointer"),
+            getFunctionAddress(provider, "clSetKernelExecInfo"),
+            getFunctionAddress(provider, "clCreateSamplerWithProperties"),
+            getFunctionAddress(provider, "clSetDefaultDeviceCommandQueue"),
+            getFunctionAddress(provider, "clGetDeviceAndHostTimer"),
+            getFunctionAddress(provider, "clGetHostTimer"),
+            getFunctionAddress(provider, "clCreateProgramWithIL"),
+            getFunctionAddress(provider, "clCloneKernel"),
+            getFunctionAddress(provider, "clGetKernelSubGroupInfo"),
+            getFunctionAddress(provider, "clEnqueueSVMMigrateMem"),
+            getFunctionAddress(provider, "clSetProgramReleaseCallback"),
+            getFunctionAddress(provider, "clSetProgramSpecializationConstant"),
+            getFunctionAddress(provider, "clSetContextDestructorCallback"),
+            getFunctionAddress(provider, "clCreateBufferWithProperties"),
+            getFunctionAddress(provider, "clCreateImageWithProperties"),
+            getFunctionAddress(provider, "clGetKernelSuggestedLocalWorkSize"),
+            getFunctionAddress(provider, "clTrackLiveObjectsAltera"),
+            getFunctionAddress(provider, "clReportLiveObjectsAltera"),
+            getFunctionAddress(provider, "clEnqueueWaitSignalAMD"),
+            getFunctionAddress(provider, "clEnqueueWriteSignalAMD"),
+            getFunctionAddress(provider, "clEnqueueMakeBuffersResidentAMD"),
+            getFunctionAddress(provider, "clCreateCommandQueueWithPropertiesAPPLE"),
+            getFunctionAddress(provider, "clLogMessagesToSystemLogAPPLE"),
+            getFunctionAddress(provider, "clLogMessagesToStdoutAPPLE"),
+            getFunctionAddress(provider, "clLogMessagesToStderrAPPLE"),
+            getFunctionAddress(provider, "clGetGLContextInfoAPPLE"),
+            getFunctionAddress(provider, "clImportMemoryARM"),
+            getFunctionAddress(provider, "clSetKernelArgDevicePointerEXT"),
+            getFunctionAddress(provider, "clReleaseDeviceEXT"),
+            getFunctionAddress(provider, "clRetainDeviceEXT"),
+            getFunctionAddress(provider, "clCreateSubDevicesEXT"),
+            getFunctionAddress(provider, "clGetImageRequirementsInfoEXT"),
+            getFunctionAddress(provider, "clEnqueueMigrateMemObjectEXT"),
+            getFunctionAddress(provider, "clCancelCommandsIMG"),
+            getFunctionAddress(provider, "clEnqueueGenerateMipmapIMG"),
+            getFunctionAddress(provider, "clEnqueueAcquireGrallocObjectsIMG"),
+            getFunctionAddress(provider, "clEnqueueReleaseGrallocObjectsIMG"),
+            getFunctionAddress(provider, "clCreateAcceleratorINTEL"),
+            getFunctionAddress(provider, "clRetainAcceleratorINTEL"),
+            getFunctionAddress(provider, "clReleaseAcceleratorINTEL"),
+            getFunctionAddress(provider, "clGetAcceleratorInfoINTEL"),
+            getFunctionAddress(provider, "clCreateBufferWithPropertiesINTEL"),
+            getFunctionAddress(provider, "clEnqueueReadHostPipeINTEL"),
+            getFunctionAddress(provider, "clEnqueueWriteHostPipeINTEL"),
+            getFunctionAddress(provider, "clGetSupportedGLTextureFormatsINTEL"),
+            getFunctionAddress(provider, "clGetSupportedVA_APIMediaSurfaceFormatsINTEL"),
+            getFunctionAddress(provider, "clHostMemAllocINTEL"),
+            getFunctionAddress(provider, "clDeviceMemAllocINTEL"),
+            getFunctionAddress(provider, "clSharedMemAllocINTEL"),
+            getFunctionAddress(provider, "clMemFreeINTEL"),
+            getFunctionAddress(provider, "clMemBlockingFreeINTEL"),
+            getFunctionAddress(provider, "clGetMemAllocInfoINTEL"),
+            getFunctionAddress(provider, "clSetKernelArgMemPointerINTEL"),
+            getFunctionAddress(provider, "clEnqueueMemFillINTEL"),
+            getFunctionAddress(provider, "clEnqueueMemcpyINTEL"),
+            getFunctionAddress(provider, "clEnqueueMigrateMemINTEL"),
+            getFunctionAddress(provider, "clEnqueueMemAdviseINTEL"),
+            getFunctionAddress(provider, "clGetDeviceIDsFromVA_APIMediaAdapterINTEL"),
+            getFunctionAddress(provider, "clCreateFromVA_APIMediaSurfaceINTEL"),
+            getFunctionAddress(provider, "clEnqueueAcquireVA_APIMediaSurfacesINTEL"),
+            getFunctionAddress(provider, "clEnqueueReleaseVA_APIMediaSurfacesINTEL"),
+            getFunctionAddress(provider, "clCreateCommandBufferKHR"),
+            getFunctionAddress(provider, "clRetainCommandBufferKHR"),
+            getFunctionAddress(provider, "clReleaseCommandBufferKHR"),
+            getFunctionAddress(provider, "clFinalizeCommandBufferKHR"),
+            getFunctionAddress(provider, "clEnqueueCommandBufferKHR"),
+            getFunctionAddress(provider, "clCommandBarrierWithWaitListKHR"),
+            getFunctionAddress(provider, "clCommandCopyBufferKHR"),
+            getFunctionAddress(provider, "clCommandCopyBufferRectKHR"),
+            getFunctionAddress(provider, "clCommandCopyBufferToImageKHR"),
+            getFunctionAddress(provider, "clCommandCopyImageKHR"),
+            getFunctionAddress(provider, "clCommandCopyImageToBufferKHR"),
+            getFunctionAddress(provider, "clCommandFillBufferKHR"),
+            getFunctionAddress(provider, "clCommandFillImageKHR"),
+            getFunctionAddress(provider, "clCommandNDRangeKernelKHR"),
+            getFunctionAddress(provider, "clGetCommandBufferInfoKHR"),
+            getFunctionAddress(provider, "clCommandSVMMemcpyKHR"),
+            getFunctionAddress(provider, "clCommandSVMMemFillKHR"),
+            getFunctionAddress(provider, "clRemapCommandBufferKHR"),
+            getFunctionAddress(provider, "clUpdateMutableCommandsKHR"),
+            getFunctionAddress(provider, "clGetMutableCommandInfoKHR"),
+            getFunctionAddress(provider, "clCreateCommandQueueWithPropertiesKHR"),
+            getFunctionAddress(provider, "clCreateEventFromEGLSyncKHR"),
+            getFunctionAddress(provider, "clCreateFromEGLImageKHR"),
+            getFunctionAddress(provider, "clEnqueueAcquireEGLObjectsKHR"),
+            getFunctionAddress(provider, "clEnqueueReleaseEGLObjectsKHR"),
+            getFunctionAddress(provider, "clEnqueueAcquireExternalMemObjectsKHR"),
+            getFunctionAddress(provider, "clEnqueueReleaseExternalMemObjectsKHR"),
+            getFunctionAddress(provider, "clGetSemaphoreHandleForTypeKHR"),
+            getFunctionAddress(provider, "clReImportSemaphoreSyncFdKHR"),
+            getFunctionAddress(provider, "clCreateEventFromGLsyncKHR"),
+            getFunctionAddress(provider, "clGetGLContextInfoKHR"),
+            getFunctionAddress(provider, "clCreateProgramWithILKHR"),
+            getFunctionAddress(provider, "clCreateSemaphoreWithPropertiesKHR"),
+            getFunctionAddress(provider, "clEnqueueWaitSemaphoresKHR"),
+            getFunctionAddress(provider, "clEnqueueSignalSemaphoresKHR"),
+            getFunctionAddress(provider, "clGetSemaphoreInfoKHR"),
+            getFunctionAddress(provider, "clReleaseSemaphoreKHR"),
+            getFunctionAddress(provider, "clRetainSemaphoreKHR"),
+            getFunctionAddress(provider, "clGetKernelSubGroupInfoKHR"),
+            getFunctionAddress(provider, "clGetKernelSuggestedLocalWorkSizeKHR"),
+            getFunctionAddress(provider, "clTerminateContextKHR"),
+            getFunctionAddress(provider, "clSVMAllocWithPropertiesKHR"),
+            getFunctionAddress(provider, "clSVMFreeWithPropertiesKHR"),
+            getFunctionAddress(provider, "clGetSVMPointerInfoKHR"),
+            getFunctionAddress(provider, "clGetSVMSuggestedTypeIndexKHR"),
+            getFunctionAddress(provider, "clGetICDLoaderInfoOCLICD"),
+            getFunctionAddress(provider, "clCreateBufferNV"),
+            getFunctionAddress(provider, "clSetContentSizeBufferPoCL"),
+            getFunctionAddress(provider, "clGetDeviceImageInfoQCOM"),
+            getFunctionAddress(provider, "clSetPerfHintQCOM")
         );
     }
 
@@ -1052,6 +1057,7 @@ public class CLCapabilities {
             caps.clEnqueueReleaseEGLObjectsKHR,
             caps.clEnqueueAcquireExternalMemObjectsKHR,
             caps.clEnqueueReleaseExternalMemObjectsKHR,
+            caps.clGetSemaphoreHandleForTypeKHR,
             caps.clReImportSemaphoreSyncFdKHR,
             caps.clCreateEventFromGLsyncKHR,
             caps.clGetGLContextInfoKHR,
@@ -1077,7 +1083,7 @@ public class CLCapabilities {
         );
     }
 
-    private CLCapabilities(Set<String> ext, long... functions) {
+    private CLCapabilities(Set<String> ext, MemorySegment... functions) {
         clGetPlatformIDs = functions[0];
         clGetPlatformInfo = functions[1];
         clGetDeviceIDs = functions[2];
@@ -1273,28 +1279,29 @@ public class CLCapabilities {
         clEnqueueReleaseEGLObjectsKHR = functions[192];
         clEnqueueAcquireExternalMemObjectsKHR = functions[193];
         clEnqueueReleaseExternalMemObjectsKHR = functions[194];
-        clReImportSemaphoreSyncFdKHR = functions[195];
-        clCreateEventFromGLsyncKHR = functions[196];
-        clGetGLContextInfoKHR = functions[197];
-        clCreateProgramWithILKHR = functions[198];
-        clCreateSemaphoreWithPropertiesKHR = functions[199];
-        clEnqueueWaitSemaphoresKHR = functions[200];
-        clEnqueueSignalSemaphoresKHR = functions[201];
-        clGetSemaphoreInfoKHR = functions[202];
-        clReleaseSemaphoreKHR = functions[203];
-        clRetainSemaphoreKHR = functions[204];
-        clGetKernelSubGroupInfoKHR = functions[205];
-        clGetKernelSuggestedLocalWorkSizeKHR = functions[206];
-        clTerminateContextKHR = functions[207];
-        clSVMAllocWithPropertiesKHR = functions[208];
-        clSVMFreeWithPropertiesKHR = functions[209];
-        clGetSVMPointerInfoKHR = functions[210];
-        clGetSVMSuggestedTypeIndexKHR = functions[211];
-        clGetICDLoaderInfoOCLICD = functions[212];
-        clCreateBufferNV = functions[213];
-        clSetContentSizeBufferPoCL = functions[214];
-        clGetDeviceImageInfoQCOM = functions[215];
-        clSetPerfHintQCOM = functions[216];
+        clGetSemaphoreHandleForTypeKHR = functions[195];
+        clReImportSemaphoreSyncFdKHR = functions[196];
+        clCreateEventFromGLsyncKHR = functions[197];
+        clGetGLContextInfoKHR = functions[198];
+        clCreateProgramWithILKHR = functions[199];
+        clCreateSemaphoreWithPropertiesKHR = functions[200];
+        clEnqueueWaitSemaphoresKHR = functions[201];
+        clEnqueueSignalSemaphoresKHR = functions[202];
+        clGetSemaphoreInfoKHR = functions[203];
+        clReleaseSemaphoreKHR = functions[204];
+        clRetainSemaphoreKHR = functions[205];
+        clGetKernelSubGroupInfoKHR = functions[206];
+        clGetKernelSuggestedLocalWorkSizeKHR = functions[207];
+        clTerminateContextKHR = functions[208];
+        clSVMAllocWithPropertiesKHR = functions[209];
+        clSVMFreeWithPropertiesKHR = functions[210];
+        clGetSVMPointerInfoKHR = functions[211];
+        clGetSVMSuggestedTypeIndexKHR = functions[212];
+        clGetICDLoaderInfoOCLICD = functions[213];
+        clCreateBufferNV = functions[214];
+        clSetContentSizeBufferPoCL = functions[215];
+        clGetDeviceImageInfoQCOM = functions[216];
+        clSetPerfHintQCOM = functions[217];
 
         OpenCL10 = check_CL10(ext);
         OpenCL10GL = check_CL10GL(ext);
@@ -1431,12 +1438,12 @@ public class CLCapabilities {
         cl_khr_expect_assume = ext.contains("cl_khr_expect_assume");
         cl_khr_extended_async_copies = ext.contains("cl_khr_extended_async_copies");
         cl_khr_extended_bit_ops = ext.contains("cl_khr_extended_bit_ops");
-        cl_khr_extended_versioning = check_khr_extended_versioning(ext);
+        cl_khr_extended_versioning = ext.contains("cl_khr_extended_versioning");
         cl_khr_external_memory = check_khr_external_memory(ext);
         cl_khr_external_memory_dma_buf = ext.contains("cl_khr_external_memory_dma_buf");
         cl_khr_external_memory_opaque_fd = ext.contains("cl_khr_external_memory_opaque_fd");
         cl_khr_external_memory_win32 = ext.contains("cl_khr_external_memory_win32");
-        cl_khr_external_semaphore = ext.contains("cl_khr_external_semaphore");
+        cl_khr_external_semaphore = check_khr_external_semaphore(ext);
         cl_khr_external_semaphore_opaque_fd = ext.contains("cl_khr_external_semaphore_opaque_fd");
         cl_khr_external_semaphore_sync_fd = check_khr_external_semaphore_sync_fd(ext);
         cl_khr_external_semaphore_win32 = ext.contains("cl_khr_external_semaphore_win32");
@@ -1498,6 +1505,11 @@ public class CLCapabilities {
         cl_qcom_perf_hint = check_qcom_perf_hint(ext);
     }
 
+    private static MemorySegment getFunctionAddress(FunctionProvider provider, String functionName) {
+        var address = provider.getFunctionAddress(functionName);
+        return address == NULL ? MemorySegment.NULL : MemorySegment.ofAddress(address);
+    }
+
     private static boolean checkExtension(String extension, boolean supported) {
         if (supported) {
             return true;
@@ -1509,37 +1521,37 @@ public class CLCapabilities {
 
     private boolean check_CL10(Set<String> ext) {
         return ext.contains("OpenCL10") && checkExtension("OpenCL10", checkFunctions(
-            clGetPlatformIDs, clGetPlatformInfo, clGetDeviceIDs, clGetDeviceInfo, clCreateContext, clCreateContextFromType, clRetainContext, clReleaseContext, 
-            clGetContextInfo, clCreateCommandQueue, clRetainCommandQueue, clReleaseCommandQueue, clGetCommandQueueInfo, clCreateBuffer, clEnqueueReadBuffer, 
-            clEnqueueWriteBuffer, clEnqueueCopyBuffer, clEnqueueMapBuffer, clCreateImage2D, clCreateImage3D, clGetSupportedImageFormats, clEnqueueReadImage, 
-            clEnqueueWriteImage, clEnqueueCopyImage, clEnqueueCopyImageToBuffer, clEnqueueCopyBufferToImage, clEnqueueMapImage, clGetImageInfo, 
-            clRetainMemObject, clReleaseMemObject, clEnqueueUnmapMemObject, clGetMemObjectInfo, clCreateSampler, clRetainSampler, clReleaseSampler, 
-            clGetSamplerInfo, clCreateProgramWithSource, clCreateProgramWithBinary, clRetainProgram, clReleaseProgram, clBuildProgram, clUnloadCompiler, 
-            clGetProgramInfo, clGetProgramBuildInfo, clCreateKernel, clCreateKernelsInProgram, clRetainKernel, clReleaseKernel, clSetKernelArg, clGetKernelInfo, 
-            clGetKernelWorkGroupInfo, clEnqueueNDRangeKernel, clEnqueueTask, clEnqueueNativeKernel, clWaitForEvents, clGetEventInfo, clRetainEvent, 
-            clReleaseEvent, clEnqueueMarker, clEnqueueBarrier, clEnqueueWaitForEvents, clGetEventProfilingInfo, clFlush, clFinish, 
+            clGetPlatformIDs, clGetPlatformInfo, clGetDeviceIDs, clGetDeviceInfo, clCreateContext, clCreateContextFromType, clRetainContext, clReleaseContext,
+            clGetContextInfo, clCreateCommandQueue, clRetainCommandQueue, clReleaseCommandQueue, clGetCommandQueueInfo, clCreateBuffer, clEnqueueReadBuffer,
+            clEnqueueWriteBuffer, clEnqueueCopyBuffer, clEnqueueMapBuffer, clCreateImage2D, clCreateImage3D, clGetSupportedImageFormats, clEnqueueReadImage,
+            clEnqueueWriteImage, clEnqueueCopyImage, clEnqueueCopyImageToBuffer, clEnqueueCopyBufferToImage, clEnqueueMapImage, clGetImageInfo,
+            clRetainMemObject, clReleaseMemObject, clEnqueueUnmapMemObject, clGetMemObjectInfo, clCreateSampler, clRetainSampler, clReleaseSampler,
+            clGetSamplerInfo, clCreateProgramWithSource, clCreateProgramWithBinary, clRetainProgram, clReleaseProgram, clBuildProgram, clUnloadCompiler,
+            clGetProgramInfo, clGetProgramBuildInfo, clCreateKernel, clCreateKernelsInProgram, clRetainKernel, clReleaseKernel, clSetKernelArg, clGetKernelInfo,
+            clGetKernelWorkGroupInfo, clEnqueueNDRangeKernel, clEnqueueTask, clEnqueueNativeKernel, clWaitForEvents, clGetEventInfo, clRetainEvent,
+            clReleaseEvent, clEnqueueMarker, clEnqueueBarrier, clEnqueueWaitForEvents, clGetEventProfilingInfo, clFlush, clFinish,
             clGetExtensionFunctionAddress
         ));
     }
 
     private boolean check_CL10GL(Set<String> ext) {
         return ext.contains("OpenCL10GL") && checkExtension("OpenCL10GL", checkFunctions(
-            clCreateFromGLBuffer, clCreateFromGLTexture2D, clCreateFromGLTexture3D, clCreateFromGLRenderbuffer, clGetGLObjectInfo, clGetGLTextureInfo, 
+            clCreateFromGLBuffer, clCreateFromGLTexture2D, clCreateFromGLTexture3D, clCreateFromGLRenderbuffer, clGetGLObjectInfo, clGetGLTextureInfo,
             clEnqueueAcquireGLObjects, clEnqueueReleaseGLObjects
         ));
     }
 
     private boolean check_CL11(Set<String> ext) {
         return ext.contains("OpenCL11") && checkExtension("OpenCL11", checkFunctions(
-            clCreateSubBuffer, clSetMemObjectDestructorCallback, clEnqueueReadBufferRect, clEnqueueWriteBufferRect, clEnqueueCopyBufferRect, clCreateUserEvent, 
+            clCreateSubBuffer, clSetMemObjectDestructorCallback, clEnqueueReadBufferRect, clEnqueueWriteBufferRect, clEnqueueCopyBufferRect, clCreateUserEvent,
             clSetUserEventStatus, clSetEventCallback
         ));
     }
 
     private boolean check_CL12(Set<String> ext) {
         return ext.contains("OpenCL12") && checkExtension("OpenCL12", checkFunctions(
-            clGetExtensionFunctionAddressForPlatform, clRetainDevice, clReleaseDevice, clCreateSubDevices, clCreateImage, clCreateProgramWithBuiltInKernels, 
-            clCompileProgram, clLinkProgram, clUnloadPlatformCompiler, clGetKernelArgInfo, clEnqueueFillBuffer, clEnqueueFillImage, clEnqueueMigrateMemObjects, 
+            clGetExtensionFunctionAddressForPlatform, clRetainDevice, clReleaseDevice, clCreateSubDevices, clCreateImage, clCreateProgramWithBuiltInKernels,
+            clCompileProgram, clLinkProgram, clUnloadPlatformCompiler, clGetKernelArgInfo, clEnqueueFillBuffer, clEnqueueFillImage, clEnqueueMigrateMemObjects,
             clEnqueueMarkerWithWaitList, clEnqueueBarrierWithWaitList
         ));
     }
@@ -1552,14 +1564,14 @@ public class CLCapabilities {
 
     private boolean check_CL20(Set<String> ext) {
         return ext.contains("OpenCL20") && checkExtension("OpenCL20", checkFunctions(
-            clCreateCommandQueueWithProperties, clCreatePipe, clGetPipeInfo, clSVMAlloc, clSVMFree, clEnqueueSVMFree, clEnqueueSVMMemcpy, clEnqueueSVMMemFill, 
+            clCreateCommandQueueWithProperties, clCreatePipe, clGetPipeInfo, clSVMAlloc, clSVMFree, clEnqueueSVMFree, clEnqueueSVMMemcpy, clEnqueueSVMMemFill,
             clEnqueueSVMMap, clEnqueueSVMUnmap, clSetKernelArgSVMPointer, clSetKernelExecInfo, clCreateSamplerWithProperties
         ));
     }
 
     private boolean check_CL21(Set<String> ext) {
         return ext.contains("OpenCL21") && checkExtension("OpenCL21", checkFunctions(
-            clSetDefaultDeviceCommandQueue, clGetDeviceAndHostTimer, clGetHostTimer, clCreateProgramWithIL, clCloneKernel, clGetKernelSubGroupInfo, 
+            clSetDefaultDeviceCommandQueue, clGetDeviceAndHostTimer, clGetHostTimer, clCreateProgramWithIL, clCloneKernel, clGetKernelSubGroupInfo,
             clEnqueueSVMMigrateMem
         ));
     }
@@ -1692,24 +1704,23 @@ public class CLCapabilities {
 
     private boolean check_intel_unified_shared_memory(Set<String> ext) {
         return ext.contains("cl_intel_unified_shared_memory") && checkExtension("cl_intel_unified_shared_memory", checkFunctions(
-            clHostMemAllocINTEL, clDeviceMemAllocINTEL, clSharedMemAllocINTEL, clMemFreeINTEL, clMemBlockingFreeINTEL, clGetMemAllocInfoINTEL, 
+            clHostMemAllocINTEL, clDeviceMemAllocINTEL, clSharedMemAllocINTEL, clMemFreeINTEL, clMemBlockingFreeINTEL, clGetMemAllocInfoINTEL,
             clSetKernelArgMemPointerINTEL, clEnqueueMemFillINTEL, clEnqueueMemcpyINTEL, clEnqueueMigrateMemINTEL, clEnqueueMemAdviseINTEL
         ));
     }
 
     private boolean check_intel_va_api_media_sharing(Set<String> ext) {
         return ext.contains("cl_intel_va_api_media_sharing") && checkExtension("cl_intel_va_api_media_sharing", checkFunctions(
-            clGetDeviceIDsFromVA_APIMediaAdapterINTEL, clCreateFromVA_APIMediaSurfaceINTEL, clEnqueueAcquireVA_APIMediaSurfacesINTEL, 
+            clGetDeviceIDsFromVA_APIMediaAdapterINTEL, clCreateFromVA_APIMediaSurfaceINTEL, clEnqueueAcquireVA_APIMediaSurfacesINTEL,
             clEnqueueReleaseVA_APIMediaSurfacesINTEL
         ));
     }
 
     private boolean check_khr_command_buffer(Set<String> ext) {
         return ext.contains("cl_khr_command_buffer") && checkExtension("cl_khr_command_buffer", checkFunctions(
-            clCreateCommandBufferKHR, clRetainCommandBufferKHR, clReleaseCommandBufferKHR, clFinalizeCommandBufferKHR, clEnqueueCommandBufferKHR, 
-            clCommandBarrierWithWaitListKHR, clCommandCopyBufferKHR, clCommandCopyBufferRectKHR, clCommandCopyBufferToImageKHR, clCommandCopyImageKHR, 
-            clCommandCopyImageToBufferKHR, clCommandFillBufferKHR, clCommandFillImageKHR, clCommandNDRangeKernelKHR, clGetCommandBufferInfoKHR, 
-            clCommandSVMMemcpyKHR, clCommandSVMMemFillKHR
+            clCreateCommandBufferKHR, clRetainCommandBufferKHR, clReleaseCommandBufferKHR, clFinalizeCommandBufferKHR, clEnqueueCommandBufferKHR,
+            clCommandBarrierWithWaitListKHR, clCommandCopyBufferKHR, clCommandCopyBufferRectKHR, clCommandCopyBufferToImageKHR, clCommandCopyImageKHR,
+            clCommandCopyImageToBufferKHR, clCommandFillBufferKHR, clCommandFillImageKHR, clCommandNDRangeKernelKHR, clGetCommandBufferInfoKHR
         ));
     }
 
@@ -1743,15 +1754,15 @@ public class CLCapabilities {
         ));
     }
 
-    private boolean check_khr_extended_versioning(Set<String> ext) {
-        return ext.contains("cl_khr_extended_versioning") && checkExtension("cl_khr_extended_versioning", checkFunctions(
-            
-        ));
-    }
-
     private boolean check_khr_external_memory(Set<String> ext) {
         return ext.contains("cl_khr_external_memory") && checkExtension("cl_khr_external_memory", checkFunctions(
             clEnqueueAcquireExternalMemObjectsKHR, clEnqueueReleaseExternalMemObjectsKHR
+        ));
+    }
+
+    private boolean check_khr_external_semaphore(Set<String> ext) {
+        return ext.contains("cl_khr_external_semaphore") && checkExtension("cl_khr_external_semaphore", checkFunctions(
+            clGetSemaphoreHandleForTypeKHR
         ));
     }
 
@@ -1781,7 +1792,7 @@ public class CLCapabilities {
 
     private boolean check_khr_semaphore(Set<String> ext) {
         return ext.contains("cl_khr_semaphore") && checkExtension("cl_khr_semaphore", checkFunctions(
-            clCreateSemaphoreWithPropertiesKHR, clEnqueueWaitSemaphoresKHR, clEnqueueSignalSemaphoresKHR, clGetSemaphoreInfoKHR, clReleaseSemaphoreKHR, 
+            clCreateSemaphoreWithPropertiesKHR, clEnqueueWaitSemaphoresKHR, clEnqueueSignalSemaphoresKHR, clGetSemaphoreInfoKHR, clReleaseSemaphoreKHR,
             clRetainSemaphoreKHR
         ));
     }

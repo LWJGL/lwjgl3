@@ -10,11 +10,10 @@ import org.jspecify.annotations.*;
 import java.nio.*;
 
 import org.lwjgl.*;
-
 import org.lwjgl.system.*;
 
+import static org.lwjgl.system.APIUtil.*;
 import static org.lwjgl.system.Checks.*;
-import static org.lwjgl.system.JNI.*;
 import static org.lwjgl.system.MemoryStack.*;
 import static org.lwjgl.system.MemoryUtil.*;
 
@@ -74,8 +73,7 @@ public class ARBShaderObjects {
     // --- [ glGetHandleARB ] ---
 
     /** {@code GLhandleARB glGetHandleARB(GLenum pname)} */
-    @NativeType("GLhandleARB")
-    public static native int glGetHandleARB(@NativeType("GLenum") int pname);
+    public static native @NativeType("GLhandleARB") int glGetHandleARB(@NativeType("GLenum") int pname);
 
     // --- [ glDetachObjectARB ] ---
 
@@ -85,8 +83,7 @@ public class ARBShaderObjects {
     // --- [ glCreateShaderObjectARB ] ---
 
     /** {@code GLhandleARB glCreateShaderObjectARB(GLenum shaderType)} */
-    @NativeType("GLhandleARB")
-    public static native int glCreateShaderObjectARB(@NativeType("GLenum") int shaderType);
+    public static native @NativeType("GLhandleARB") int glCreateShaderObjectARB(@NativeType("GLenum") int shaderType);
 
     // --- [ glShaderSourceARB ] ---
 
@@ -94,7 +91,7 @@ public class ARBShaderObjects {
     public static native void nglShaderSourceARB(int shaderObj, int count, long string, long length);
 
     /** {@code void glShaderSourceARB(GLhandleARB shaderObj, GLsizei count, GLcharARB const ** string, GLint const * length)} */
-    public static void glShaderSourceARB(@NativeType("GLhandleARB") int shaderObj, @NativeType("GLcharARB const **") PointerBuffer string, @NativeType("GLint const *") @Nullable IntBuffer length) {
+    public static void glShaderSourceARB(@NativeType("GLhandleARB") int shaderObj, @NativeType("GLcharARB const **") PointerBuffer string, @Nullable @NativeType("GLint const *") IntBuffer length) {
         if (CHECKS) {
             checkSafe(length, string.remaining());
         }
@@ -103,11 +100,12 @@ public class ARBShaderObjects {
 
     /** {@code void glShaderSourceARB(GLhandleARB shaderObj, GLsizei count, GLcharARB const ** string, GLint const * length)} */
     public static void glShaderSourceARB(@NativeType("GLhandleARB") int shaderObj, @NativeType("GLcharARB const **") CharSequence... string) {
-        MemoryStack stack = stackGet(); int stackPointer = stack.getPointer();
+        var stack = stackGet();
+        var stackPointer = stack.getPointer();
         try {
-            long stringAddress = org.lwjgl.system.APIUtil.apiArrayi(stack, MemoryUtil::memUTF8, string);
+            var stringAddress = apiArrayi(stack, MemoryUtil::memUTF8, string);
             nglShaderSourceARB(shaderObj, string.length, stringAddress, stringAddress - (string.length << 2));
-            org.lwjgl.system.APIUtil.apiArrayFree(stringAddress, string.length);
+            apiArrayFree(stringAddress, string.length);
         } finally {
             stack.setPointer(stackPointer);
         }
@@ -115,11 +113,12 @@ public class ARBShaderObjects {
 
     /** {@code void glShaderSourceARB(GLhandleARB shaderObj, GLsizei count, GLcharARB const ** string, GLint const * length)} */
     public static void glShaderSourceARB(@NativeType("GLhandleARB") int shaderObj, @NativeType("GLcharARB const **") CharSequence string) {
-        MemoryStack stack = stackGet(); int stackPointer = stack.getPointer();
+        var stack = stackGet();
+        var stackPointer = stack.getPointer();
         try {
-            long stringAddress = org.lwjgl.system.APIUtil.apiArrayi(stack, MemoryUtil::memUTF8, string);
+            var stringAddress = apiArrayi(stack, MemoryUtil::memUTF8, string);
             nglShaderSourceARB(shaderObj, 1, stringAddress, stringAddress - 4);
-            org.lwjgl.system.APIUtil.apiArrayFree(stringAddress, 1);
+            apiArrayFree(stringAddress, 1);
         } finally {
             stack.setPointer(stackPointer);
         }
@@ -133,8 +132,7 @@ public class ARBShaderObjects {
     // --- [ glCreateProgramObjectARB ] ---
 
     /** {@code GLhandleARB glCreateProgramObjectARB(void)} */
-    @NativeType("GLhandleARB")
-    public static native int glCreateProgramObjectARB();
+    public static native @NativeType("GLhandleARB") int glCreateProgramObjectARB();
 
     // --- [ glAttachObjectARB ] ---
 
@@ -333,11 +331,11 @@ public class ARBShaderObjects {
     }
 
     /** {@code void glGetObjectParameterivARB(GLhandleARB obj, GLenum pname, GLint * params)} */
-    @NativeType("void")
-    public static int glGetObjectParameteriARB(@NativeType("GLhandleARB") int obj, @NativeType("GLenum") int pname) {
-        MemoryStack stack = stackGet(); int stackPointer = stack.getPointer();
+    public static @NativeType("void") int glGetObjectParameteriARB(@NativeType("GLhandleARB") int obj, @NativeType("GLenum") int pname) {
+        var stack = stackGet();
+        var stackPointer = stack.getPointer();
         try {
-            IntBuffer params = stack.callocInt(1);
+            var params = stack.callocInt(1);
             nglGetObjectParameterivARB(obj, pname, memAddress(params));
             return params.get(0);
         } finally {
@@ -351,7 +349,7 @@ public class ARBShaderObjects {
     public static native void nglGetInfoLogARB(int obj, int maxLength, long length, long infoLog);
 
     /** {@code void glGetInfoLogARB(GLhandleARB obj, GLsizei maxLength, GLsizei * length, GLcharARB * infoLog)} */
-    public static void glGetInfoLogARB(@NativeType("GLhandleARB") int obj, @NativeType("GLsizei *") @Nullable IntBuffer length, @NativeType("GLcharARB *") ByteBuffer infoLog) {
+    public static void glGetInfoLogARB(@NativeType("GLhandleARB") int obj, @Nullable @NativeType("GLsizei *") IntBuffer length, @NativeType("GLcharARB *") ByteBuffer infoLog) {
         if (CHECKS) {
             checkSafe(length, 1);
         }
@@ -359,12 +357,12 @@ public class ARBShaderObjects {
     }
 
     /** {@code void glGetInfoLogARB(GLhandleARB obj, GLsizei maxLength, GLsizei * length, GLcharARB * infoLog)} */
-    @NativeType("void")
-    public static String glGetInfoLogARB(@NativeType("GLhandleARB") int obj, @NativeType("GLsizei") int maxLength) {
-        MemoryStack stack = stackGet(); int stackPointer = stack.getPointer();
-        ByteBuffer infoLog = memAlloc(maxLength);
+    public static @NativeType("void") String glGetInfoLogARB(@NativeType("GLhandleARB") int obj, @NativeType("GLsizei") int maxLength) {
+        var stack = stackGet();
+        var stackPointer = stack.getPointer();
+        var infoLog = memAlloc(maxLength);
         try {
-            IntBuffer length = stack.ints(0);
+            var length = stack.ints(0);
             nglGetInfoLogARB(obj, maxLength, memAddress(length), memAddress(infoLog));
             return memUTF8(infoLog, length.get(0));
         } finally {
@@ -374,8 +372,7 @@ public class ARBShaderObjects {
     }
 
     /** {@code void glGetInfoLogARB(GLhandleARB obj, GLsizei maxLength, GLsizei * length, GLcharARB * infoLog)} */
-    @NativeType("void")
-    public static String glGetInfoLogARB(@NativeType("GLhandleARB") int obj) {
+    public static @NativeType("void") String glGetInfoLogARB(@NativeType("GLhandleARB") int obj) {
         return glGetInfoLogARB(obj, glGetObjectParameteriARB(obj, GL_OBJECT_INFO_LOG_LENGTH_ARB));
     }
 
@@ -385,7 +382,7 @@ public class ARBShaderObjects {
     public static native void nglGetAttachedObjectsARB(int containerObj, int maxCount, long count, long obj);
 
     /** {@code void glGetAttachedObjectsARB(GLhandleARB containerObj, GLsizei maxCount, GLsizei * count, GLhandleARB * obj)} */
-    public static void glGetAttachedObjectsARB(@NativeType("GLhandleARB") int containerObj, @NativeType("GLsizei *") @Nullable IntBuffer count, @NativeType("GLhandleARB *") IntBuffer obj) {
+    public static void glGetAttachedObjectsARB(@NativeType("GLhandleARB") int containerObj, @Nullable @NativeType("GLsizei *") IntBuffer count, @NativeType("GLhandleARB *") IntBuffer obj) {
         if (CHECKS) {
             checkSafe(count, 1);
         }
@@ -398,8 +395,7 @@ public class ARBShaderObjects {
     public static native int nglGetUniformLocationARB(int programObj, long name);
 
     /** {@code GLint glGetUniformLocationARB(GLhandleARB programObj, GLcharARB const * name)} */
-    @NativeType("GLint")
-    public static int glGetUniformLocationARB(@NativeType("GLhandleARB") int programObj, @NativeType("GLcharARB const *") ByteBuffer name) {
+    public static @NativeType("GLint") int glGetUniformLocationARB(@NativeType("GLhandleARB") int programObj, @NativeType("GLcharARB const *") ByteBuffer name) {
         if (CHECKS) {
             checkNT1(name);
         }
@@ -407,12 +403,12 @@ public class ARBShaderObjects {
     }
 
     /** {@code GLint glGetUniformLocationARB(GLhandleARB programObj, GLcharARB const * name)} */
-    @NativeType("GLint")
-    public static int glGetUniformLocationARB(@NativeType("GLhandleARB") int programObj, @NativeType("GLcharARB const *") CharSequence name) {
-        MemoryStack stack = stackGet(); int stackPointer = stack.getPointer();
+    public static @NativeType("GLint") int glGetUniformLocationARB(@NativeType("GLhandleARB") int programObj, @NativeType("GLcharARB const *") CharSequence name) {
+        var stack = stackGet();
+        var stackPointer = stack.getPointer();
         try {
             stack.nUTF8(name, true);
-            long nameEncoded = stack.getPointerAddress();
+            var nameEncoded = stack.getPointerAddress();
             return nglGetUniformLocationARB(programObj, nameEncoded);
         } finally {
             stack.setPointer(stackPointer);
@@ -425,7 +421,7 @@ public class ARBShaderObjects {
     public static native void nglGetActiveUniformARB(int programObj, int index, int maxLength, long length, long size, long type, long name);
 
     /** {@code void glGetActiveUniformARB(GLhandleARB programObj, GLuint index, GLsizei maxLength, GLsizei * length, GLint * size, GLenum * type, GLcharARB * name)} */
-    public static void glGetActiveUniformARB(@NativeType("GLhandleARB") int programObj, @NativeType("GLuint") int index, @NativeType("GLsizei *") @Nullable IntBuffer length, @NativeType("GLint *") IntBuffer size, @NativeType("GLenum *") IntBuffer type, @NativeType("GLcharARB *") ByteBuffer name) {
+    public static void glGetActiveUniformARB(@NativeType("GLhandleARB") int programObj, @NativeType("GLuint") int index, @Nullable @NativeType("GLsizei *") IntBuffer length, @NativeType("GLint *") IntBuffer size, @NativeType("GLenum *") IntBuffer type, @NativeType("GLcharARB *") ByteBuffer name) {
         if (CHECKS) {
             checkSafe(length, 1);
             check(size, 1);
@@ -435,16 +431,16 @@ public class ARBShaderObjects {
     }
 
     /** {@code void glGetActiveUniformARB(GLhandleARB programObj, GLuint index, GLsizei maxLength, GLsizei * length, GLint * size, GLenum * type, GLcharARB * name)} */
-    @NativeType("void")
-    public static String glGetActiveUniformARB(@NativeType("GLhandleARB") int programObj, @NativeType("GLuint") int index, @NativeType("GLsizei") int maxLength, @NativeType("GLint *") IntBuffer size, @NativeType("GLenum *") IntBuffer type) {
+    public static @NativeType("void") String glGetActiveUniformARB(@NativeType("GLhandleARB") int programObj, @NativeType("GLuint") int index, @NativeType("GLsizei") int maxLength, @NativeType("GLint *") IntBuffer size, @NativeType("GLenum *") IntBuffer type) {
         if (CHECKS) {
             check(size, 1);
             check(type, 1);
         }
-        MemoryStack stack = stackGet(); int stackPointer = stack.getPointer();
+        var stack = stackGet();
+        var stackPointer = stack.getPointer();
         try {
-            IntBuffer length = stack.ints(0);
-            ByteBuffer name = stack.malloc(maxLength);
+            var length = stack.ints(0);
+            var name = stack.malloc(maxLength);
             nglGetActiveUniformARB(programObj, index, maxLength, memAddress(length), memAddress(size), memAddress(type), memAddress(name));
             return memUTF8(name, length.get(0));
         } finally {
@@ -453,8 +449,7 @@ public class ARBShaderObjects {
     }
 
     /** {@code void glGetActiveUniformARB(GLhandleARB programObj, GLuint index, GLsizei maxLength, GLsizei * length, GLint * size, GLenum * type, GLcharARB * name)} */
-    @NativeType("void")
-    public static String glGetActiveUniformARB(@NativeType("GLhandleARB") int programObj, @NativeType("GLuint") int index, @NativeType("GLint *") IntBuffer size, @NativeType("GLenum *") IntBuffer type) {
+    public static @NativeType("void") String glGetActiveUniformARB(@NativeType("GLhandleARB") int programObj, @NativeType("GLuint") int index, @NativeType("GLint *") IntBuffer size, @NativeType("GLenum *") IntBuffer type) {
         return glGetActiveUniformARB(programObj, index, glGetObjectParameteriARB(programObj, GL_OBJECT_ACTIVE_UNIFORM_MAX_LENGTH_ARB), size, type);
     }
 
@@ -472,11 +467,11 @@ public class ARBShaderObjects {
     }
 
     /** {@code void glGetUniformfvARB(GLhandleARB programObj, GLint location, GLfloat * params)} */
-    @NativeType("void")
-    public static float glGetUniformfARB(@NativeType("GLhandleARB") int programObj, @NativeType("GLint") int location) {
-        MemoryStack stack = stackGet(); int stackPointer = stack.getPointer();
+    public static @NativeType("void") float glGetUniformfARB(@NativeType("GLhandleARB") int programObj, @NativeType("GLint") int location) {
+        var stack = stackGet();
+        var stackPointer = stack.getPointer();
         try {
-            FloatBuffer params = stack.callocFloat(1);
+            var params = stack.callocFloat(1);
             nglGetUniformfvARB(programObj, location, memAddress(params));
             return params.get(0);
         } finally {
@@ -498,11 +493,11 @@ public class ARBShaderObjects {
     }
 
     /** {@code void glGetUniformivARB(GLhandleARB programObj, GLint location, GLint * params)} */
-    @NativeType("void")
-    public static int glGetUniformiARB(@NativeType("GLhandleARB") int programObj, @NativeType("GLint") int location) {
-        MemoryStack stack = stackGet(); int stackPointer = stack.getPointer();
+    public static @NativeType("void") int glGetUniformiARB(@NativeType("GLhandleARB") int programObj, @NativeType("GLint") int location) {
+        var stack = stackGet();
+        var stackPointer = stack.getPointer();
         try {
-            IntBuffer params = stack.callocInt(1);
+            var params = stack.callocInt(1);
             nglGetUniformivARB(programObj, location, memAddress(params));
             return params.get(0);
         } finally {
@@ -516,7 +511,7 @@ public class ARBShaderObjects {
     public static native void nglGetShaderSourceARB(int obj, int maxLength, long length, long source);
 
     /** {@code void glGetShaderSourceARB(GLhandleARB obj, GLsizei maxLength, GLsizei * length, GLcharARB * source)} */
-    public static void glGetShaderSourceARB(@NativeType("GLhandleARB") int obj, @NativeType("GLsizei *") @Nullable IntBuffer length, @NativeType("GLcharARB *") ByteBuffer source) {
+    public static void glGetShaderSourceARB(@NativeType("GLhandleARB") int obj, @Nullable @NativeType("GLsizei *") IntBuffer length, @NativeType("GLcharARB *") ByteBuffer source) {
         if (CHECKS) {
             checkSafe(length, 1);
         }
@@ -524,12 +519,12 @@ public class ARBShaderObjects {
     }
 
     /** {@code void glGetShaderSourceARB(GLhandleARB obj, GLsizei maxLength, GLsizei * length, GLcharARB * source)} */
-    @NativeType("void")
-    public static String glGetShaderSourceARB(@NativeType("GLhandleARB") int obj, @NativeType("GLsizei") int maxLength) {
-        MemoryStack stack = stackGet(); int stackPointer = stack.getPointer();
-        ByteBuffer source = memAlloc(maxLength);
+    public static @NativeType("void") String glGetShaderSourceARB(@NativeType("GLhandleARB") int obj, @NativeType("GLsizei") int maxLength) {
+        var stack = stackGet();
+        var stackPointer = stack.getPointer();
+        var source = memAlloc(maxLength);
         try {
-            IntBuffer length = stack.ints(0);
+            var length = stack.ints(0);
             nglGetShaderSourceARB(obj, maxLength, memAddress(length), memAddress(source));
             return memUTF8(source, length.get(0));
         } finally {
@@ -539,200 +534,8 @@ public class ARBShaderObjects {
     }
 
     /** {@code void glGetShaderSourceARB(GLhandleARB obj, GLsizei maxLength, GLsizei * length, GLcharARB * source)} */
-    @NativeType("void")
-    public static String glGetShaderSourceARB(@NativeType("GLhandleARB") int obj) {
+    public static @NativeType("void") String glGetShaderSourceARB(@NativeType("GLhandleARB") int obj) {
         return glGetShaderSourceARB(obj, glGetObjectParameteriARB(obj, GL_OBJECT_SHADER_SOURCE_LENGTH_ARB));
-    }
-
-    /** {@code void glShaderSourceARB(GLhandleARB shaderObj, GLsizei count, GLcharARB const ** string, GLint const * length)} */
-    public static void glShaderSourceARB(@NativeType("GLhandleARB") int shaderObj, @NativeType("GLcharARB const **") PointerBuffer string, @NativeType("GLint const *") int @Nullable [] length) {
-        long __functionAddress = GL.getICD().glShaderSourceARB;
-        if (CHECKS) {
-            check(__functionAddress);
-            checkSafe(length, string.remaining());
-        }
-        callPPV(shaderObj, string.remaining(), memAddress(string), length, __functionAddress);
-    }
-
-    /** {@code void glUniform1fvARB(GLint location, GLsizei count, GLfloat const * value)} */
-    public static void glUniform1fvARB(@NativeType("GLint") int location, @NativeType("GLfloat const *") float[] value) {
-        long __functionAddress = GL.getICD().glUniform1fvARB;
-        if (CHECKS) {
-            check(__functionAddress);
-        }
-        callPV(location, value.length, value, __functionAddress);
-    }
-
-    /** {@code void glUniform2fvARB(GLint location, GLsizei count, GLfloat const * value)} */
-    public static void glUniform2fvARB(@NativeType("GLint") int location, @NativeType("GLfloat const *") float[] value) {
-        long __functionAddress = GL.getICD().glUniform2fvARB;
-        if (CHECKS) {
-            check(__functionAddress);
-        }
-        callPV(location, value.length >> 1, value, __functionAddress);
-    }
-
-    /** {@code void glUniform3fvARB(GLint location, GLsizei count, GLfloat const * value)} */
-    public static void glUniform3fvARB(@NativeType("GLint") int location, @NativeType("GLfloat const *") float[] value) {
-        long __functionAddress = GL.getICD().glUniform3fvARB;
-        if (CHECKS) {
-            check(__functionAddress);
-        }
-        callPV(location, value.length / 3, value, __functionAddress);
-    }
-
-    /** {@code void glUniform4fvARB(GLint location, GLsizei count, GLfloat const * value)} */
-    public static void glUniform4fvARB(@NativeType("GLint") int location, @NativeType("GLfloat const *") float[] value) {
-        long __functionAddress = GL.getICD().glUniform4fvARB;
-        if (CHECKS) {
-            check(__functionAddress);
-        }
-        callPV(location, value.length >> 2, value, __functionAddress);
-    }
-
-    /** {@code void glUniform1ivARB(GLint location, GLsizei count, GLint const * value)} */
-    public static void glUniform1ivARB(@NativeType("GLint") int location, @NativeType("GLint const *") int[] value) {
-        long __functionAddress = GL.getICD().glUniform1ivARB;
-        if (CHECKS) {
-            check(__functionAddress);
-        }
-        callPV(location, value.length, value, __functionAddress);
-    }
-
-    /** {@code void glUniform2ivARB(GLint location, GLsizei count, GLint const * value)} */
-    public static void glUniform2ivARB(@NativeType("GLint") int location, @NativeType("GLint const *") int[] value) {
-        long __functionAddress = GL.getICD().glUniform2ivARB;
-        if (CHECKS) {
-            check(__functionAddress);
-        }
-        callPV(location, value.length >> 1, value, __functionAddress);
-    }
-
-    /** {@code void glUniform3ivARB(GLint location, GLsizei count, GLint const * value)} */
-    public static void glUniform3ivARB(@NativeType("GLint") int location, @NativeType("GLint const *") int[] value) {
-        long __functionAddress = GL.getICD().glUniform3ivARB;
-        if (CHECKS) {
-            check(__functionAddress);
-        }
-        callPV(location, value.length / 3, value, __functionAddress);
-    }
-
-    /** {@code void glUniform4ivARB(GLint location, GLsizei count, GLint const * value)} */
-    public static void glUniform4ivARB(@NativeType("GLint") int location, @NativeType("GLint const *") int[] value) {
-        long __functionAddress = GL.getICD().glUniform4ivARB;
-        if (CHECKS) {
-            check(__functionAddress);
-        }
-        callPV(location, value.length >> 2, value, __functionAddress);
-    }
-
-    /** {@code void glUniformMatrix2fvARB(GLint location, GLsizei count, GLboolean transpose, GLfloat const * value)} */
-    public static void glUniformMatrix2fvARB(@NativeType("GLint") int location, @NativeType("GLboolean") boolean transpose, @NativeType("GLfloat const *") float[] value) {
-        long __functionAddress = GL.getICD().glUniformMatrix2fvARB;
-        if (CHECKS) {
-            check(__functionAddress);
-        }
-        callPV(location, value.length >> 2, transpose, value, __functionAddress);
-    }
-
-    /** {@code void glUniformMatrix3fvARB(GLint location, GLsizei count, GLboolean transpose, GLfloat const * value)} */
-    public static void glUniformMatrix3fvARB(@NativeType("GLint") int location, @NativeType("GLboolean") boolean transpose, @NativeType("GLfloat const *") float[] value) {
-        long __functionAddress = GL.getICD().glUniformMatrix3fvARB;
-        if (CHECKS) {
-            check(__functionAddress);
-        }
-        callPV(location, value.length / 9, transpose, value, __functionAddress);
-    }
-
-    /** {@code void glUniformMatrix4fvARB(GLint location, GLsizei count, GLboolean transpose, GLfloat const * value)} */
-    public static void glUniformMatrix4fvARB(@NativeType("GLint") int location, @NativeType("GLboolean") boolean transpose, @NativeType("GLfloat const *") float[] value) {
-        long __functionAddress = GL.getICD().glUniformMatrix4fvARB;
-        if (CHECKS) {
-            check(__functionAddress);
-        }
-        callPV(location, value.length >> 4, transpose, value, __functionAddress);
-    }
-
-    /** {@code void glGetObjectParameterfvARB(GLhandleARB obj, GLenum pname, GLfloat * params)} */
-    public static void glGetObjectParameterfvARB(@NativeType("GLhandleARB") int obj, @NativeType("GLenum") int pname, @NativeType("GLfloat *") float[] params) {
-        long __functionAddress = GL.getICD().glGetObjectParameterfvARB;
-        if (CHECKS) {
-            check(__functionAddress);
-            check(params, 1);
-        }
-        callPV(obj, pname, params, __functionAddress);
-    }
-
-    /** {@code void glGetObjectParameterivARB(GLhandleARB obj, GLenum pname, GLint * params)} */
-    public static void glGetObjectParameterivARB(@NativeType("GLhandleARB") int obj, @NativeType("GLenum") int pname, @NativeType("GLint *") int[] params) {
-        long __functionAddress = GL.getICD().glGetObjectParameterivARB;
-        if (CHECKS) {
-            check(__functionAddress);
-            check(params, 1);
-        }
-        callPV(obj, pname, params, __functionAddress);
-    }
-
-    /** {@code void glGetInfoLogARB(GLhandleARB obj, GLsizei maxLength, GLsizei * length, GLcharARB * infoLog)} */
-    public static void glGetInfoLogARB(@NativeType("GLhandleARB") int obj, @NativeType("GLsizei *") int @Nullable [] length, @NativeType("GLcharARB *") ByteBuffer infoLog) {
-        long __functionAddress = GL.getICD().glGetInfoLogARB;
-        if (CHECKS) {
-            check(__functionAddress);
-            checkSafe(length, 1);
-        }
-        callPPV(obj, infoLog.remaining(), length, memAddress(infoLog), __functionAddress);
-    }
-
-    /** {@code void glGetAttachedObjectsARB(GLhandleARB containerObj, GLsizei maxCount, GLsizei * count, GLhandleARB * obj)} */
-    public static void glGetAttachedObjectsARB(@NativeType("GLhandleARB") int containerObj, @NativeType("GLsizei *") int @Nullable [] count, @NativeType("GLhandleARB *") int[] obj) {
-        long __functionAddress = GL.getICD().glGetAttachedObjectsARB;
-        if (CHECKS) {
-            check(__functionAddress);
-            checkSafe(count, 1);
-        }
-        callPPV(containerObj, obj.length, count, obj, __functionAddress);
-    }
-
-    /** {@code void glGetActiveUniformARB(GLhandleARB programObj, GLuint index, GLsizei maxLength, GLsizei * length, GLint * size, GLenum * type, GLcharARB * name)} */
-    public static void glGetActiveUniformARB(@NativeType("GLhandleARB") int programObj, @NativeType("GLuint") int index, @NativeType("GLsizei *") int @Nullable [] length, @NativeType("GLint *") int[] size, @NativeType("GLenum *") int[] type, @NativeType("GLcharARB *") ByteBuffer name) {
-        long __functionAddress = GL.getICD().glGetActiveUniformARB;
-        if (CHECKS) {
-            check(__functionAddress);
-            checkSafe(length, 1);
-            check(size, 1);
-            check(type, 1);
-        }
-        callPPPPV(programObj, index, name.remaining(), length, size, type, memAddress(name), __functionAddress);
-    }
-
-    /** {@code void glGetUniformfvARB(GLhandleARB programObj, GLint location, GLfloat * params)} */
-    public static void glGetUniformfvARB(@NativeType("GLhandleARB") int programObj, @NativeType("GLint") int location, @NativeType("GLfloat *") float[] params) {
-        long __functionAddress = GL.getICD().glGetUniformfvARB;
-        if (CHECKS) {
-            check(__functionAddress);
-            check(params, 1);
-        }
-        callPV(programObj, location, params, __functionAddress);
-    }
-
-    /** {@code void glGetUniformivARB(GLhandleARB programObj, GLint location, GLint * params)} */
-    public static void glGetUniformivARB(@NativeType("GLhandleARB") int programObj, @NativeType("GLint") int location, @NativeType("GLint *") int[] params) {
-        long __functionAddress = GL.getICD().glGetUniformivARB;
-        if (CHECKS) {
-            check(__functionAddress);
-            check(params, 1);
-        }
-        callPV(programObj, location, params, __functionAddress);
-    }
-
-    /** {@code void glGetShaderSourceARB(GLhandleARB obj, GLsizei maxLength, GLsizei * length, GLcharARB * source)} */
-    public static void glGetShaderSourceARB(@NativeType("GLhandleARB") int obj, @NativeType("GLsizei *") int @Nullable [] length, @NativeType("GLcharARB *") ByteBuffer source) {
-        long __functionAddress = GL.getICD().glGetShaderSourceARB;
-        if (CHECKS) {
-            check(__functionAddress);
-            checkSafe(length, 1);
-        }
-        callPPV(obj, source.remaining(), length, memAddress(source), __functionAddress);
     }
 
 }

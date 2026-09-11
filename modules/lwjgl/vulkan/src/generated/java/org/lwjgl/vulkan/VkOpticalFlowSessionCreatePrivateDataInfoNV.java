@@ -14,7 +14,6 @@ import org.lwjgl.system.*;
 
 import static org.lwjgl.system.Checks.*;
 import static org.lwjgl.system.MemoryUtil.*;
-import static org.lwjgl.system.MemoryStack.*;
 
 /**
  * <pre>{@code
@@ -43,7 +42,7 @@ public class VkOpticalFlowSessionCreatePrivateDataInfoNV extends Struct<VkOptica
         PPRIVATEDATA;
 
     static {
-        Layout layout = __struct(
+        var layout = __struct(
             __member(4),
             __member(POINTER_SIZE),
             __member(4),
@@ -77,27 +76,23 @@ public class VkOpticalFlowSessionCreatePrivateDataInfoNV extends Struct<VkOptica
      * <p>The created instance holds a strong reference to the container object.</p>
      */
     public VkOpticalFlowSessionCreatePrivateDataInfoNV(ByteBuffer container) {
-        super(memAddress(container), __checkContainer(container, SIZEOF));
+        __checkContainer(container, SIZEOF);
+        super(memAddress(container), container);
     }
 
     @Override
     public int sizeof() { return SIZEOF; }
 
     /** @return the value of the {@code sType} field. */
-    @NativeType("VkStructureType")
-    public int sType() { return nsType(address()); }
+    public @NativeType("VkStructureType") int sType() { return nsType(address()); }
     /** @return the value of the {@code pNext} field. */
-    @NativeType("void *")
-    public long pNext() { return npNext(address()); }
+    public @NativeType("void *") long pNext() { return npNext(address()); }
     /** @return the value of the {@code id} field. */
-    @NativeType("uint32_t")
-    public int id() { return nid(address()); }
+    public @NativeType("uint32_t") int id() { return nid(address()); }
     /** @return the value of the {@code size} field. */
-    @NativeType("uint32_t")
-    public int size() { return nsize(address()); }
+    public @NativeType("uint32_t") int size() { return nsize(address()); }
     /** @return the value of the {@code pPrivateData} field. */
-    @NativeType("void const *")
-    public long pPrivateData() { return npPrivateData(address()); }
+    public @NativeType("void const *") long pPrivateData() { return npPrivateData(address()); }
 
     /** Sets the specified value to the {@code sType} field. */
     public VkOpticalFlowSessionCreatePrivateDataInfoNV sType(@NativeType("VkStructureType") int value) { nsType(address(), value); return this; }
@@ -125,7 +120,6 @@ public class VkOpticalFlowSessionCreatePrivateDataInfoNV extends Struct<VkOptica
         id(id);
         size(size);
         pPrivateData(pPrivateData);
-
         return this;
     }
 
@@ -155,7 +149,7 @@ public class VkOpticalFlowSessionCreatePrivateDataInfoNV extends Struct<VkOptica
 
     /** Returns a new {@code VkOpticalFlowSessionCreatePrivateDataInfoNV} instance allocated with {@link BufferUtils}. */
     public static VkOpticalFlowSessionCreatePrivateDataInfoNV create() {
-        ByteBuffer container = BufferUtils.createByteBuffer(SIZEOF);
+        var container = BufferUtils.createByteBuffer(SIZEOF);
         return new VkOpticalFlowSessionCreatePrivateDataInfoNV(memAddress(container), container);
     }
 
@@ -193,7 +187,7 @@ public class VkOpticalFlowSessionCreatePrivateDataInfoNV extends Struct<VkOptica
      * @param capacity the buffer capacity
      */
     public static VkOpticalFlowSessionCreatePrivateDataInfoNV.Buffer create(int capacity) {
-        ByteBuffer container = __create(capacity, SIZEOF);
+        var container = __create(capacity, SIZEOF);
         return new Buffer(memAddress(container), container, -1, 0, capacity, capacity);
     }
 
@@ -252,15 +246,15 @@ public class VkOpticalFlowSessionCreatePrivateDataInfoNV extends Struct<VkOptica
 
     // -----------------------------------
 
-    /** Unsafe version of {@link #sType}. */
+    /** Unsafe version of {@link #sType() sType}. */
     public static int nsType(long struct) { return memGetInt(struct + VkOpticalFlowSessionCreatePrivateDataInfoNV.STYPE); }
-    /** Unsafe version of {@link #pNext}. */
+    /** Unsafe version of {@link #pNext() pNext}. */
     public static long npNext(long struct) { return memGetAddress(struct + VkOpticalFlowSessionCreatePrivateDataInfoNV.PNEXT); }
-    /** Unsafe version of {@link #id}. */
+    /** Unsafe version of {@link #id() id}. */
     public static int nid(long struct) { return memGetInt(struct + VkOpticalFlowSessionCreatePrivateDataInfoNV.ID); }
-    /** Unsafe version of {@link #size}. */
+    /** Unsafe version of {@link #size() size}. */
     public static int nsize(long struct) { return memGetInt(struct + VkOpticalFlowSessionCreatePrivateDataInfoNV.SIZE); }
-    /** Unsafe version of {@link #pPrivateData}. */
+    /** Unsafe version of {@link #pPrivateData() pPrivateData}. */
     public static long npPrivateData(long struct) { return memGetAddress(struct + VkOpticalFlowSessionCreatePrivateDataInfoNV.PPRIVATEDATA); }
 
     /** Unsafe version of {@link #sType(int) sType}. */
@@ -327,20 +321,15 @@ public class VkOpticalFlowSessionCreatePrivateDataInfoNV extends Struct<VkOptica
         }
 
         /** @return the value of the {@code sType} field. */
-        @NativeType("VkStructureType")
-        public int sType() { return VkOpticalFlowSessionCreatePrivateDataInfoNV.nsType(address()); }
+        public @NativeType("VkStructureType") int sType() { return VkOpticalFlowSessionCreatePrivateDataInfoNV.nsType(address()); }
         /** @return the value of the {@code pNext} field. */
-        @NativeType("void *")
-        public long pNext() { return VkOpticalFlowSessionCreatePrivateDataInfoNV.npNext(address()); }
+        public @NativeType("void *") long pNext() { return VkOpticalFlowSessionCreatePrivateDataInfoNV.npNext(address()); }
         /** @return the value of the {@code id} field. */
-        @NativeType("uint32_t")
-        public int id() { return VkOpticalFlowSessionCreatePrivateDataInfoNV.nid(address()); }
+        public @NativeType("uint32_t") int id() { return VkOpticalFlowSessionCreatePrivateDataInfoNV.nid(address()); }
         /** @return the value of the {@code size} field. */
-        @NativeType("uint32_t")
-        public int size() { return VkOpticalFlowSessionCreatePrivateDataInfoNV.nsize(address()); }
+        public @NativeType("uint32_t") int size() { return VkOpticalFlowSessionCreatePrivateDataInfoNV.nsize(address()); }
         /** @return the value of the {@code pPrivateData} field. */
-        @NativeType("void const *")
-        public long pPrivateData() { return VkOpticalFlowSessionCreatePrivateDataInfoNV.npPrivateData(address()); }
+        public @NativeType("void const *") long pPrivateData() { return VkOpticalFlowSessionCreatePrivateDataInfoNV.npPrivateData(address()); }
 
         /** Sets the specified value to the {@code sType} field. */
         public VkOpticalFlowSessionCreatePrivateDataInfoNV.Buffer sType(@NativeType("VkStructureType") int value) { VkOpticalFlowSessionCreatePrivateDataInfoNV.nsType(address(), value); return this; }

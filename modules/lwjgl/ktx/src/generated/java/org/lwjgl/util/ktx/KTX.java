@@ -7,123 +7,153 @@ package org.lwjgl.util.ktx;
 
 import org.jspecify.annotations.*;
 
+import java.lang.foreign.*;
+import java.lang.invoke.*;
 import java.nio.*;
 
 import org.lwjgl.*;
-
 import org.lwjgl.system.*;
+import org.lwjgl.system.ffm.*;
 
 import static org.lwjgl.system.APIUtil.*;
 import static org.lwjgl.system.Checks.*;
-import static org.lwjgl.system.JNI.*;
 import static org.lwjgl.system.MemoryStack.*;
 import static org.lwjgl.system.MemoryUtil.*;
+import static org.lwjgl.system.ffm.FFM.*;
 
 public class KTX {
 
+    static final class LazyInit {
+        static final FFMConfig BINDER_CONFIG = ffmConfigBuilder(MethodHandles.lookup()).build();
+    }
+
     private static final SharedLibrary KTX = Library.loadNative(KTX.class, "org.lwjgl.ktx", Configuration.KTX_LIBRARY_NAME.get(Platform.mapLibraryNameBundled("ktx")), true);
 
-    /** Contains the function pointers loaded from the ktx {@link SharedLibrary}. */
-    public static final class Functions {
+    static final FFMConfig LIBRARY_CONFIG = apiGetFFMConfig(KTX, LazyInit.BINDER_CONFIG);
 
-        private Functions() {}
+    public static final Binding $ = ffmGenerate(Binding.class, LIBRARY_CONFIG);
 
-        /** Function address. */
-        public static final long
-            LoadOpenGL                       = apiGetFunctionAddressOptional(KTX, "ktxLoadOpenGL"),
-            Texture_CreateFromNamedFile      = apiGetFunctionAddress(KTX, "ktxTexture_CreateFromNamedFile"),
-            Texture_CreateFromMemory         = apiGetFunctionAddress(KTX, "ktxTexture_CreateFromMemory"),
-            Texture_CreateFromStream         = apiGetFunctionAddress(KTX, "ktxTexture_CreateFromStream"),
-            Texture_GetData                  = apiGetFunctionAddress(KTX, "ktxTexture_GetData"),
-            Texture_GetRowPitch              = apiGetFunctionAddress(KTX, "ktxTexture_GetRowPitch"),
-            Texture_GetElementSize           = apiGetFunctionAddress(KTX, "ktxTexture_GetElementSize"),
-            Texture_GetDataSize              = apiGetFunctionAddress(KTX, "ktxTexture_GetDataSize"),
-            Texture_GLUpload                 = apiGetFunctionAddress(KTX, "ktxTexture_GLUpload"),
-            Texture_IterateLevelFaces        = apiGetFunctionAddress(KTX, "ktxTexture_IterateLevelFaces"),
-            Texture1_Create                  = apiGetFunctionAddress(KTX, "ktxTexture1_Create"),
-            Texture1_CreateFromNamedFile     = apiGetFunctionAddress(KTX, "ktxTexture1_CreateFromNamedFile"),
-            Texture1_CreateFromMemory        = apiGetFunctionAddress(KTX, "ktxTexture1_CreateFromMemory"),
-            Texture1_CreateFromStream        = apiGetFunctionAddress(KTX, "ktxTexture1_CreateFromStream"),
-            Texture1_Destroy                 = apiGetFunctionAddressOptional(KTX, "ktxTexture1_Destroy"),
-            Texture1_GetImageOffset          = apiGetFunctionAddressOptional(KTX, "ktxTexture1_GetImageOffset"),
-            Texture1_IsHDR                   = apiGetFunctionAddress(KTX, "ktxTexture1_IsHDR"),
-            Texture1_NeedsTranscoding        = apiGetFunctionAddress(KTX, "ktxTexture1_NeedsTranscoding"),
-            Texture1_IsTranscodable          = apiGetFunctionAddress(KTX, "ktxTexture1_IsTranscodable"),
-            Texture1_GetDataSizeUncompressed = apiGetFunctionAddress(KTX, "ktxTexture1_GetDataSizeUncompressed"),
-            Texture1_GetImageSize            = apiGetFunctionAddress(KTX, "ktxTexture1_GetImageSize"),
-            Texture1_LoadImageData           = apiGetFunctionAddressOptional(KTX, "ktxTexture1_LoadImageData"),
-            Texture1_WriteToNamedFile        = apiGetFunctionAddressOptional(KTX, "ktxTexture1_WriteToNamedFile"),
-            Texture1_WriteToMemory           = apiGetFunctionAddressOptional(KTX, "ktxTexture1_WriteToMemory"),
-            Texture1_WriteToStream           = apiGetFunctionAddressOptional(KTX, "ktxTexture1_WriteToStream"),
-            Texture1_WriteKTX2ToNamedFile    = apiGetFunctionAddressOptional(KTX, "ktxTexture1_WriteKTX2ToNamedFile"),
-            Texture1_WriteKTX2ToMemory       = apiGetFunctionAddressOptional(KTX, "ktxTexture1_WriteKTX2ToMemory"),
-            Texture1_WriteKTX2ToStream       = apiGetFunctionAddressOptional(KTX, "ktxTexture1_WriteKTX2ToStream"),
-            Texture2_Create                  = apiGetFunctionAddress(KTX, "ktxTexture2_Create"),
-            Texture2_CreateCopy              = apiGetFunctionAddress(KTX, "ktxTexture2_CreateCopy"),
-            Texture2_CreateFromNamedFile     = apiGetFunctionAddress(KTX, "ktxTexture2_CreateFromNamedFile"),
-            Texture2_CreateFromMemory        = apiGetFunctionAddress(KTX, "ktxTexture2_CreateFromMemory"),
-            Texture2_CreateFromStream        = apiGetFunctionAddress(KTX, "ktxTexture2_CreateFromStream"),
-            Texture2_Destroy                 = apiGetFunctionAddressOptional(KTX, "ktxTexture2_Destroy"),
-            Texture2_CompressBasis           = apiGetFunctionAddressOptional(KTX, "ktxTexture2_CompressBasis"),
-            Texture2_DeflateZstd             = apiGetFunctionAddressOptional(KTX, "ktxTexture2_DeflateZstd"),
-            Texture2_DeflateZLIB             = apiGetFunctionAddress(KTX, "ktxTexture2_DeflateZLIB"),
-            Texture2_GetComponentInfo        = apiGetFunctionAddress(KTX, "ktxTexture2_GetComponentInfo"),
-            Texture2_GetImageOffset          = apiGetFunctionAddressOptional(KTX, "ktxTexture2_GetImageOffset"),
-            Texture2_GetNumComponents        = apiGetFunctionAddress(KTX, "ktxTexture2_GetNumComponents"),
-            Texture2_GetTransferFunction_e   = apiGetFunctionAddressOptional(KTX, "ktxTexture2_GetTransferFunction_e"),
-            Texture2_GetOETF_e               = apiGetFunctionAddress(KTX, "ktxTexture2_GetOETF_e"),
-            Texture2_GetOETF                 = apiGetFunctionAddress(KTX, "ktxTexture2_GetOETF"),
-            Texture2_GetColorModel_e         = apiGetFunctionAddress(KTX, "ktxTexture2_GetColorModel_e"),
-            Texture2_GetPremultipliedAlpha   = apiGetFunctionAddress(KTX, "ktxTexture2_GetPremultipliedAlpha"),
-            Texture2_GetPrimaries_e          = apiGetFunctionAddressOptional(KTX, "ktxTexture2_GetPrimaries_e"),
-            Texture2_IsHDR                   = apiGetFunctionAddress(KTX, "ktxTexture2_IsHDR"),
-            Texture2_NeedsTranscoding        = apiGetFunctionAddress(KTX, "ktxTexture2_NeedsTranscoding"),
-            Texture2_IsTranscodable          = apiGetFunctionAddress(KTX, "ktxTexture2_IsTranscodable"),
-            Texture2_GetDataSizeUncompressed = apiGetFunctionAddress(KTX, "ktxTexture2_GetDataSizeUncompressed"),
-            Texture2_GetImageSize            = apiGetFunctionAddress(KTX, "ktxTexture2_GetImageSize"),
-            Texture2_SetTransferFunction     = apiGetFunctionAddress(KTX, "ktxTexture2_SetTransferFunction"),
-            Texture2_SetOETF                 = apiGetFunctionAddress(KTX, "ktxTexture2_SetOETF"),
-            Texture2_SetPrimaries            = apiGetFunctionAddress(KTX, "ktxTexture2_SetPrimaries"),
-            Texture2_LoadImageData           = apiGetFunctionAddress(KTX, "ktxTexture2_LoadImageData"),
-            Texture2_LoadDeflatedImageData   = apiGetFunctionAddress(KTX, "ktxTexture2_LoadDeflatedImageData"),
-            Texture2_WriteToNamedFile        = apiGetFunctionAddress(KTX, "ktxTexture2_WriteToNamedFile"),
-            Texture2_WriteToMemory           = apiGetFunctionAddress(KTX, "ktxTexture2_WriteToMemory"),
-            Texture2_WriteToStream           = apiGetFunctionAddress(KTX, "ktxTexture2_WriteToStream"),
-            Texture2_CompressAstcEx          = apiGetFunctionAddressOptional(KTX, "ktxTexture2_CompressAstcEx"),
-            Texture2_DecodeAstc              = apiGetFunctionAddress(KTX, "ktxTexture2_DecodeAstc"),
-            Texture2_CompressAstc            = apiGetFunctionAddressOptional(KTX, "ktxTexture2_CompressAstc"),
-            Texture2_CompressBasisEx         = apiGetFunctionAddressOptional(KTX, "ktxTexture2_CompressBasisEx"),
-            Texture2_TranscodeBasis          = apiGetFunctionAddress(KTX, "ktxTexture2_TranscodeBasis"),
-            ErrorString                      = apiGetFunctionAddress(KTX, "ktxErrorString"),
-            SupercompressionSchemeString     = apiGetFunctionAddress(KTX, "ktxSupercompressionSchemeString"),
-            TranscodeFormatString            = apiGetFunctionAddress(KTX, "ktxTranscodeFormatString"),
-            HashList_Create                  = apiGetFunctionAddress(KTX, "ktxHashList_Create"),
-            HashList_CreateCopy              = apiGetFunctionAddress(KTX, "ktxHashList_CreateCopy"),
-            HashList_Construct               = apiGetFunctionAddress(KTX, "ktxHashList_Construct"),
-            HashList_ConstructCopy           = apiGetFunctionAddress(KTX, "ktxHashList_ConstructCopy"),
-            HashList_Destroy                 = apiGetFunctionAddress(KTX, "ktxHashList_Destroy"),
-            HashList_Destruct                = apiGetFunctionAddress(KTX, "ktxHashList_Destruct"),
-            HashList_AddKVPair               = apiGetFunctionAddress(KTX, "ktxHashList_AddKVPair"),
-            HashList_DeleteEntry             = apiGetFunctionAddress(KTX, "ktxHashList_DeleteEntry"),
-            HashList_DeleteKVPair            = apiGetFunctionAddress(KTX, "ktxHashList_DeleteKVPair"),
-            HashList_FindEntry               = apiGetFunctionAddress(KTX, "ktxHashList_FindEntry"),
-            HashList_FindValue               = apiGetFunctionAddress(KTX, "ktxHashList_FindValue"),
-            HashList_Next                    = apiGetFunctionAddress(KTX, "ktxHashList_Next"),
-            HashList_Sort                    = apiGetFunctionAddress(KTX, "ktxHashList_Sort"),
-            HashList_Serialize               = apiGetFunctionAddress(KTX, "ktxHashList_Serialize"),
-            HashList_Deserialize             = apiGetFunctionAddress(KTX, "ktxHashList_Deserialize"),
-            HashListEntry_GetKey             = apiGetFunctionAddress(KTX, "ktxHashListEntry_GetKey"),
-            HashListEntry_GetValue           = apiGetFunctionAddress(KTX, "ktxHashListEntry_GetValue"),
-            PrintInfoForNamedFile            = apiGetFunctionAddress(KTX, "ktxPrintInfoForNamedFile"),
-            PrintInfoForMemory               = apiGetFunctionAddress(KTX, "ktxPrintInfoForMemory"),
-            PrintKTX1InfoTextForStream       = apiGetFunctionAddress(KTX, "ktxPrintKTX1InfoTextForStream"),
-            PrintKTX2InfoTextForMemory       = apiGetFunctionAddress(KTX, "ktxPrintKTX2InfoTextForMemory"),
-            PrintKTX2InfoTextForNamedFile    = apiGetFunctionAddress(KTX, "ktxPrintKTX2InfoTextForNamedFile"),
-            PrintKTX2InfoTextForStream       = apiGetFunctionAddress(KTX, "ktxPrintKTX2InfoTextForStream"),
-            PrintKTX2InfoJSONForMemory       = apiGetFunctionAddress(KTX, "ktxPrintKTX2InfoJSONForMemory"),
-            PrintKTX2InfoJSONForNamedFile    = apiGetFunctionAddress(KTX, "ktxPrintKTX2InfoJSONForNamedFile"),
-            PrintKTX2InfoJSONForStream       = apiGetFunctionAddress(KTX, "ktxPrintKTX2InfoJSONForStream");
-
+    @FFMPrefix("ktx")
+    public interface Binding {
+        int LoadOpenGL(@FFMNullable @FFMPointer long pfnGLGetProcAddress);
+        int Texture_CreateFromNamedFile(@FFMPointer long filename, @FFMUnsigned int createFlags, @FFMPointer long newTex);
+        int Texture_CreateFromMemory(@FFMPointer long bytes, long size, @FFMUnsigned int createFlags, @FFMPointer long newTex);
+        int Texture_CreateFromStream(@FFMPointer long stream, @FFMUnsigned int createFlags, @FFMPointer long newTex);
+        @FFMPointer long Texture_GetData(@FFMPointer long This);
+        int Texture_GetRowPitch(@FFMPointer long This, @FFMUnsigned int level);
+        int Texture_GetElementSize(@FFMPointer long This);
+        long Texture_GetDataSize(@FFMPointer long This);
+        int Texture_GLUpload(@FFMPointer long This, @FFMPointer long pTexture, @FFMPointer long pTarget, @FFMPointer long pGlerror);
+        int Texture_IterateLevelFaces(@FFMPointer long This, @FFMPointer long iterCb, @FFMNullable @FFMPointer long userdata);
+        int Texture1_Create(@FFMPointer long createInfo, @FFMUnsigned int storageAllocation, @FFMPointer long newTex);
+        int Texture1_CreateFromNamedFile(@FFMPointer long filename, @FFMUnsigned int createFlags, @FFMPointer long newTex);
+        int Texture1_CreateFromMemory(@FFMPointer long bytes, long size, @FFMUnsigned int createFlags, @FFMPointer long newTex);
+        int Texture1_CreateFromStream(@FFMPointer long stream, @FFMUnsigned int createFlags, @FFMPointer long newTex);
+        void Texture1_Destroy(@FFMPointer long This);
+        int Texture1_GetImageOffset(@FFMPointer long This, @FFMUnsigned int level, @FFMUnsigned int layer, @FFMUnsigned int faceSlice, @FFMPointer long pOffset);
+        boolean Texture1_IsHDR(@FFMPointer long This);
+        boolean Texture1_NeedsTranscoding(@FFMPointer long This);
+        boolean Texture1_IsTranscodable(@FFMPointer long This);
+        long Texture1_GetDataSizeUncompressed(@FFMPointer long This);
+        long Texture1_GetImageSize(@FFMPointer long This, @FFMUnsigned int level);
+        int Texture1_LoadImageData(@FFMPointer long This, @FFMPointer long pBuffer, long bufSize);
+        int Texture1_WriteToNamedFile(@FFMPointer long This, @FFMPointer long dstname);
+        int Texture1_WriteToMemory(@FFMPointer long This, @FFMPointer long bytes, @FFMPointer long size);
+        int Texture1_WriteToStream(@FFMPointer long This, @FFMPointer long dststr);
+        int Texture1_WriteKTX2ToNamedFile(@FFMPointer long This, @FFMPointer long dstname);
+        int Texture1_WriteKTX2ToMemory(@FFMPointer long This, @FFMPointer long bytes, @FFMPointer long size);
+        int Texture1_WriteKTX2ToStream(@FFMPointer long This, @FFMPointer long dststr);
+        int Texture2_Create(@FFMPointer long createInfo, @FFMUnsigned int storageAllocation, @FFMPointer long newTex);
+        int Texture2_CreateCopy(@FFMPointer long orig, @FFMPointer long newTex);
+        int Texture2_CreateFromNamedFile(@FFMPointer long filename, @FFMUnsigned int createFlags, @FFMPointer long newTex);
+        int Texture2_CreateFromMemory(@FFMPointer long bytes, long size, @FFMUnsigned int createFlags, @FFMPointer long newTex);
+        int Texture2_CreateFromStream(@FFMPointer long stream, @FFMUnsigned int createFlags, @FFMPointer long newTex);
+        void Texture2_Destroy(@FFMPointer long This);
+        int Texture2_CompressBasis(@FFMPointer long This, @FFMUnsigned int quality);
+        int Texture2_DeflateZstd(@FFMPointer long This, @FFMUnsigned int level);
+        int Texture2_DeflateZLIB(@FFMPointer long This, @FFMUnsigned int level);
+        void Texture2_GetComponentInfo(@FFMPointer long This, @FFMPointer long numComponents, @FFMPointer long componentByteLength);
+        int Texture2_GetImageOffset(@FFMPointer long This, @FFMUnsigned int level, @FFMUnsigned int layer, @FFMUnsigned int faceSlice, @FFMPointer long pOffset);
+        int Texture2_GetNumComponents(@FFMPointer long This);
+        int Texture2_GetTransferFunction_e(@FFMPointer long This);
+        int Texture2_GetOETF_e(@FFMPointer long This);
+        int Texture2_GetOETF(@FFMPointer long This);
+        int Texture2_GetColorModel_e(@FFMPointer long This);
+        boolean Texture2_GetPremultipliedAlpha(@FFMPointer long This);
+        int Texture2_GetPrimaries_e(@FFMPointer long This);
+        boolean Texture2_IsHDR(@FFMPointer long This);
+        boolean Texture2_NeedsTranscoding(@FFMPointer long This);
+        boolean Texture2_IsTranscodable(@FFMPointer long This);
+        long Texture2_GetDataSizeUncompressed(@FFMPointer long This);
+        long Texture2_GetImageSize(@FFMPointer long This, @FFMUnsigned int level);
+        int Texture2_SetTransferFunction(@FFMPointer long This, @FFMUnsigned int tf);
+        int Texture2_SetOETF(@FFMPointer long This, @FFMUnsigned int oetf);
+        int Texture2_SetPrimaries(@FFMPointer long This, @FFMUnsigned int primaries);
+        int Texture2_LoadImageData(@FFMPointer long This, @FFMPointer long pBuffer, long bufSize);
+        int Texture2_LoadDeflatedImageData(@FFMPointer long This, @FFMPointer long pBuffer, long bufSize);
+        int Texture2_WriteToNamedFile(@FFMPointer long This, @FFMPointer long dstname);
+        int Texture2_WriteToMemory(@FFMPointer long This, @FFMPointer long bytes, @FFMPointer long size);
+        int Texture2_WriteToStream(@FFMPointer long This, @FFMPointer long dststr);
+        int Texture2_CompressAstcEx(@FFMPointer long This, @FFMPointer long params);
+        int Texture2_DecodeAstc(@FFMPointer long This);
+        int Texture2_CompressAstc(@FFMPointer long This, @FFMUnsigned int quality);
+        int Texture2_CompressBasisEx(@FFMPointer long This, @FFMPointer long params);
+        int Texture2_TranscodeBasis(@FFMPointer long This, @FFMUnsigned int fmt, @FFMUnsigned int transcodeFlags);
+        @FFMPointer long ErrorString(@FFMUnsigned int error);
+        @FFMPointer long SupercompressionSchemeString(@FFMUnsigned int scheme);
+        @FFMPointer long TranscodeFormatString(@FFMUnsigned int format);
+        int HashList_Create(@FFMPointer long ppHl);
+        int HashList_CreateCopy(@FFMPointer long ppHl, @FFMPointer long orig);
+        void HashList_Construct(@FFMPointer long pHl);
+        void HashList_ConstructCopy(@FFMPointer long pHl, @FFMPointer long orig);
+        void HashList_Destroy(@FFMPointer long head);
+        void HashList_Destruct(@FFMPointer long head);
+        int HashList_AddKVPair(@FFMPointer long pHead, @FFMPointer long key, @FFMUnsigned int valueLen, @FFMPointer long value);
+        int HashList_DeleteEntry(@FFMPointer long pHead, @FFMPointer long pEntry);
+        int HashList_DeleteKVPair(@FFMPointer long pHead, @FFMPointer long key);
+        int HashList_FindEntry(@FFMPointer long pHead, @FFMPointer long key, @FFMPointer long ppEntry);
+        int HashList_FindValue(@FFMPointer long pHead, @FFMPointer long key, @FFMPointer long pValueLen, @FFMPointer long pValue);
+        @FFMPointer long HashList_Next(@FFMPointer long entry);
+        int HashList_Sort(@FFMPointer long pHead);
+        int HashList_Serialize(@FFMPointer long pHead, @FFMPointer long kvdLen, @FFMPointer long kvd);
+        int HashList_Deserialize(@FFMPointer long pHead, @FFMUnsigned int kvdLen, @FFMPointer long kvd);
+        int HashListEntry_GetKey(@FFMPointer long This, @FFMPointer long pKeyLen, @FFMPointer long ppKey);
+        int HashListEntry_GetValue(@FFMPointer long This, @FFMPointer long pValueLen, @FFMPointer long ppValue);
+        int PrintInfoForNamedFile(@FFMPointer long filename);
+        int PrintInfoForMemory(@FFMPointer long bytes, long size);
+        int PrintKTX1InfoTextForStream(@FFMPointer long stream);
+        int PrintKTX2InfoTextForMemory(@FFMPointer long bytes, long size);
+        int PrintKTX2InfoTextForNamedFile(@FFMPointer long filename);
+        int PrintKTX2InfoTextForStream(@FFMPointer long stream);
+        int PrintKTX2InfoJSONForMemory(@FFMPointer long bytes, long size, @FFMUnsigned int base_indent, @FFMUnsigned int indent_width, boolean minified);
+        int PrintKTX2InfoJSONForNamedFile(@FFMPointer long filename, @FFMUnsigned int base_indent, @FFMUnsigned int indent_width, boolean minified);
+        int PrintKTX2InfoJSONForStream(@FFMPointer long stream, @FFMUnsigned int base_indent, @FFMUnsigned int indent_width, boolean minified);
+        @FFMFunctionAddress
+        void Destroy(MemorySegment __functionAddress, @FFMPointer long This);
+        @FFMFunctionAddress
+        int GetImageOffset(MemorySegment __functionAddress, @FFMPointer long This, @FFMUnsigned int level, @FFMUnsigned int layer, @FFMUnsigned int faceSlice, @FFMPointer long pOffset);
+        @FFMFunctionAddress
+        long GetDataSizeUncompressed(MemorySegment __functionAddress, @FFMPointer long This);
+        @FFMFunctionAddress
+        long GetImageSize(MemorySegment __functionAddress, @FFMPointer long This, @FFMUnsigned int level);
+        @FFMFunctionAddress
+        long GetLevelSize(MemorySegment __functionAddress, @FFMPointer long This, @FFMUnsigned int level);
+        @FFMFunctionAddress
+        int IterateLevels(MemorySegment __functionAddress, @FFMPointer long This, @FFMPointer long iterCb, @FFMNullable @FFMPointer long userdata);
+        @FFMFunctionAddress
+        int IterateLoadLevelFaces(MemorySegment __functionAddress, @FFMPointer long This, @FFMPointer long iterCb, @FFMNullable @FFMPointer long userdata);
+        @FFMFunctionAddress
+        int LoadImageData(MemorySegment __functionAddress, @FFMPointer long This, @FFMPointer long pBuffer, long bufSize);
+        @FFMFunctionAddress
+        boolean NeedsTranscoding(MemorySegment __functionAddress, @FFMPointer long This);
+        @FFMFunctionAddress
+        int SetImageFromMemory(MemorySegment __functionAddress, @FFMPointer long This, @FFMUnsigned int level, @FFMUnsigned int layer, @FFMUnsigned int faceSlice, @FFMPointer long src, long srcSize);
+        @FFMFunctionAddress
+        int WriteToNamedFile(MemorySegment __functionAddress, @FFMPointer long This, @FFMPointer long dstname);
+        @FFMFunctionAddress
+        int WriteToMemory(MemorySegment __functionAddress, @FFMPointer long This, @FFMPointer long bytes, @FFMPointer long size);
+        @FFMFunctionAddress
+        int WriteToStream(MemorySegment __functionAddress, @FFMPointer long This, @FFMPointer long dststr);
     }
 
     /** Returns the ktx {@link SharedLibrary}. */
@@ -334,44 +364,32 @@ public class KTX {
     // --- [ ktxLoadOpenGL ] ---
 
     /** {@code KTX_error_code ktxLoadOpenGL(PFNGLGETPROCADDRESS pfnGLGetProcAddress)} */
-    @NativeType("KTX_error_code")
-    public static int ktxLoadOpenGL(@NativeType("PFNGLGETPROCADDRESS") long pfnGLGetProcAddress) {
-        long __functionAddress = Functions.LoadOpenGL;
-        if (CHECKS) {
-            check(__functionAddress);
-        }
-        return callPI(pfnGLGetProcAddress, __functionAddress);
+    public static @NativeType("KTX_error_code") int ktxLoadOpenGL(@NativeType("PFNGLGETPROCADDRESS") long pfnGLGetProcAddress) {
+        return $.LoadOpenGL(pfnGLGetProcAddress);
     }
 
     // --- [ ktxTexture_CreateFromNamedFile ] ---
 
     /** {@code KTX_error_code ktxTexture_CreateFromNamedFile(char const * const filename, ktxTextureCreateFlags createFlags, ktxTexture ** newTex)} */
-    public static int nktxTexture_CreateFromNamedFile(long filename, int createFlags, long newTex) {
-        long __functionAddress = Functions.Texture_CreateFromNamedFile;
-        return callPPI(filename, createFlags, newTex, __functionAddress);
-    }
-
-    /** {@code KTX_error_code ktxTexture_CreateFromNamedFile(char const * const filename, ktxTextureCreateFlags createFlags, ktxTexture ** newTex)} */
-    @NativeType("KTX_error_code")
-    public static int ktxTexture_CreateFromNamedFile(@NativeType("char const * const") ByteBuffer filename, @NativeType("ktxTextureCreateFlags") int createFlags, @NativeType("ktxTexture **") PointerBuffer newTex) {
+    public static @NativeType("KTX_error_code") int ktxTexture_CreateFromNamedFile(@NativeType("char const * const") ByteBuffer filename, @NativeType("ktxTextureCreateFlags") int createFlags, @NativeType("ktxTexture **") PointerBuffer newTex) {
         if (CHECKS) {
             checkNT1(filename);
             check(newTex, 1);
         }
-        return nktxTexture_CreateFromNamedFile(memAddress(filename), createFlags, memAddress(newTex));
+        return $.Texture_CreateFromNamedFile(memAddress(filename), createFlags, memAddress(newTex));
     }
 
     /** {@code KTX_error_code ktxTexture_CreateFromNamedFile(char const * const filename, ktxTextureCreateFlags createFlags, ktxTexture ** newTex)} */
-    @NativeType("KTX_error_code")
-    public static int ktxTexture_CreateFromNamedFile(@NativeType("char const * const") CharSequence filename, @NativeType("ktxTextureCreateFlags") int createFlags, @NativeType("ktxTexture **") PointerBuffer newTex) {
+    public static @NativeType("KTX_error_code") int ktxTexture_CreateFromNamedFile(@NativeType("char const * const") CharSequence filename, @NativeType("ktxTextureCreateFlags") int createFlags, @NativeType("ktxTexture **") PointerBuffer newTex) {
         if (CHECKS) {
             check(newTex, 1);
         }
-        MemoryStack stack = stackGet(); int stackPointer = stack.getPointer();
+        var stack = stackGet();
+        var stackPointer = stack.getPointer();
         try {
             stack.nUTF8(filename, true);
-            long filenameEncoded = stack.getPointerAddress();
-            return nktxTexture_CreateFromNamedFile(filenameEncoded, createFlags, memAddress(newTex));
+            var filenameEncoded = stack.getPointerAddress();
+            return $.Texture_CreateFromNamedFile(filenameEncoded, createFlags, memAddress(newTex));
         } finally {
             stack.setPointer(stackPointer);
         }
@@ -380,180 +398,109 @@ public class KTX {
     // --- [ ktxTexture_CreateFromMemory ] ---
 
     /** {@code KTX_error_code ktxTexture_CreateFromMemory(ktx_uint8_t const * bytes, ktx_size_t size, ktxTextureCreateFlags createFlags, ktxTexture ** newTex)} */
-    public static int nktxTexture_CreateFromMemory(long bytes, long size, int createFlags, long newTex) {
-        long __functionAddress = Functions.Texture_CreateFromMemory;
-        return callPPPI(bytes, size, createFlags, newTex, __functionAddress);
-    }
-
-    /** {@code KTX_error_code ktxTexture_CreateFromMemory(ktx_uint8_t const * bytes, ktx_size_t size, ktxTextureCreateFlags createFlags, ktxTexture ** newTex)} */
-    @NativeType("KTX_error_code")
-    public static int ktxTexture_CreateFromMemory(@NativeType("ktx_uint8_t const *") ByteBuffer bytes, @NativeType("ktxTextureCreateFlags") int createFlags, @NativeType("ktxTexture **") PointerBuffer newTex) {
+    public static @NativeType("KTX_error_code") int ktxTexture_CreateFromMemory(@NativeType("ktx_uint8_t const *") ByteBuffer bytes, @NativeType("ktxTextureCreateFlags") int createFlags, @NativeType("ktxTexture **") PointerBuffer newTex) {
         if (CHECKS) {
             check(newTex, 1);
         }
-        return nktxTexture_CreateFromMemory(memAddress(bytes), bytes.remaining(), createFlags, memAddress(newTex));
+        return $.Texture_CreateFromMemory(memAddress(bytes), (long)bytes.remaining(), createFlags, memAddress(newTex));
     }
 
     // --- [ ktxTexture_CreateFromStream ] ---
 
     /** {@code KTX_error_code ktxTexture_CreateFromStream(struct ktxStream * stream, ktxTextureCreateFlags createFlags, ktxTexture ** newTex)} */
-    public static int nktxTexture_CreateFromStream(long stream, int createFlags, long newTex) {
-        long __functionAddress = Functions.Texture_CreateFromStream;
-        return callPPI(stream, createFlags, newTex, __functionAddress);
-    }
-
-    /** {@code KTX_error_code ktxTexture_CreateFromStream(struct ktxStream * stream, ktxTextureCreateFlags createFlags, ktxTexture ** newTex)} */
-    @NativeType("KTX_error_code")
-    public static int ktxTexture_CreateFromStream(@NativeType("struct ktxStream *") ktxStream stream, @NativeType("ktxTextureCreateFlags") int createFlags, @NativeType("ktxTexture **") PointerBuffer newTex) {
+    public static @NativeType("KTX_error_code") int ktxTexture_CreateFromStream(@NativeType("struct ktxStream *") ktxStream stream, @NativeType("ktxTextureCreateFlags") int createFlags, @NativeType("ktxTexture **") PointerBuffer newTex) {
         if (CHECKS) {
             check(newTex, 1);
         }
-        return nktxTexture_CreateFromStream(stream.address(), createFlags, memAddress(newTex));
+        return $.Texture_CreateFromStream(stream.address(), createFlags, memAddress(newTex));
     }
 
     // --- [ ktxTexture_GetData ] ---
 
     /** {@code ktx_uint8_t * ktxTexture_GetData(ktxTexture * This)} */
-    public static long nktxTexture_GetData(long This) {
-        long __functionAddress = Functions.Texture_GetData;
-        return callPP(This, __functionAddress);
-    }
-
-    /** {@code ktx_uint8_t * ktxTexture_GetData(ktxTexture * This)} */
-    @NativeType("ktx_uint8_t *")
-    public static @Nullable ByteBuffer ktxTexture_GetData(@NativeType("ktxTexture *") ktxTexture This) {
-        long __result = nktxTexture_GetData(This.address());
+    public static @Nullable @NativeType("ktx_uint8_t *") ByteBuffer ktxTexture_GetData(@NativeType("ktxTexture *") ktxTexture This) {
+        var __result = $.Texture_GetData(This.address());
         return memByteBufferSafe(__result, (int)ktxTexture_GetDataSize(This));
     }
 
     /** {@code ktx_uint8_t * ktxTexture_GetData(ktxTexture * This)} */
-    @NativeType("ktx_uint8_t *")
-    public static @Nullable ByteBuffer ktxTexture_GetData(@NativeType("ktxTexture *") ktxTexture This, long length) {
-        long __result = nktxTexture_GetData(This.address());
+    public static @Nullable @NativeType("ktx_uint8_t *") ByteBuffer ktxTexture_GetData(@NativeType("ktxTexture *") ktxTexture This, long length) {
+        var __result = $.Texture_GetData(This.address());
         return memByteBufferSafe(__result, (int)length);
     }
 
     // --- [ ktxTexture_GetRowPitch ] ---
 
     /** {@code ktx_uint32_t ktxTexture_GetRowPitch(ktxTexture * This, ktx_uint32_t level)} */
-    public static int nktxTexture_GetRowPitch(long This, int level) {
-        long __functionAddress = Functions.Texture_GetRowPitch;
-        return callPI(This, level, __functionAddress);
-    }
-
-    /** {@code ktx_uint32_t ktxTexture_GetRowPitch(ktxTexture * This, ktx_uint32_t level)} */
-    @NativeType("ktx_uint32_t")
-    public static int ktxTexture_GetRowPitch(@NativeType("ktxTexture *") ktxTexture This, @NativeType("ktx_uint32_t") int level) {
-        return nktxTexture_GetRowPitch(This.address(), level);
+    public static @NativeType("ktx_uint32_t") int ktxTexture_GetRowPitch(@NativeType("ktxTexture *") ktxTexture This, @NativeType("ktx_uint32_t") int level) {
+        return $.Texture_GetRowPitch(This.address(), level);
     }
 
     // --- [ ktxTexture_GetElementSize ] ---
 
     /** {@code ktx_uint32_t ktxTexture_GetElementSize(ktxTexture * This)} */
-    public static int nktxTexture_GetElementSize(long This) {
-        long __functionAddress = Functions.Texture_GetElementSize;
-        return callPI(This, __functionAddress);
-    }
-
-    /** {@code ktx_uint32_t ktxTexture_GetElementSize(ktxTexture * This)} */
-    @NativeType("ktx_uint32_t")
-    public static int ktxTexture_GetElementSize(@NativeType("ktxTexture *") ktxTexture This) {
-        return nktxTexture_GetElementSize(This.address());
+    public static @NativeType("ktx_uint32_t") int ktxTexture_GetElementSize(@NativeType("ktxTexture *") ktxTexture This) {
+        return $.Texture_GetElementSize(This.address());
     }
 
     // --- [ ktxTexture_GetDataSize ] ---
 
     /** {@code ktx_size_t ktxTexture_GetDataSize(ktxTexture * This)} */
-    public static long nktxTexture_GetDataSize(long This) {
-        long __functionAddress = Functions.Texture_GetDataSize;
-        return callPP(This, __functionAddress);
-    }
-
-    /** {@code ktx_size_t ktxTexture_GetDataSize(ktxTexture * This)} */
-    @NativeType("ktx_size_t")
-    public static long ktxTexture_GetDataSize(@NativeType("ktxTexture *") ktxTexture This) {
-        return nktxTexture_GetDataSize(This.address());
+    public static @NativeType("ktx_size_t") long ktxTexture_GetDataSize(@NativeType("ktxTexture *") ktxTexture This) {
+        return $.Texture_GetDataSize(This.address());
     }
 
     // --- [ ktxTexture_GLUpload ] ---
 
     /** {@code KTX_error_code ktxTexture_GLUpload(ktxTexture * This, GLuint * pTexture, GLenum * pTarget, GLenum * pGlerror)} */
-    public static int nktxTexture_GLUpload(long This, long pTexture, long pTarget, long pGlerror) {
-        long __functionAddress = Functions.Texture_GLUpload;
-        return callPPPPI(This, pTexture, pTarget, pGlerror, __functionAddress);
-    }
-
-    /** {@code KTX_error_code ktxTexture_GLUpload(ktxTexture * This, GLuint * pTexture, GLenum * pTarget, GLenum * pGlerror)} */
-    @NativeType("KTX_error_code")
-    public static int ktxTexture_GLUpload(@NativeType("ktxTexture *") ktxTexture This, @NativeType("GLuint *") IntBuffer pTexture, @NativeType("GLenum *") IntBuffer pTarget, @NativeType("GLenum *") IntBuffer pGlerror) {
+    public static @NativeType("KTX_error_code") int ktxTexture_GLUpload(@NativeType("ktxTexture *") ktxTexture This, @NativeType("GLuint *") IntBuffer pTexture, @NativeType("GLenum *") IntBuffer pTarget, @NativeType("GLenum *") IntBuffer pGlerror) {
         if (CHECKS) {
             check(pTexture, 1);
             check(pTarget, 1);
             check(pGlerror, 1);
         }
-        return nktxTexture_GLUpload(This.address(), memAddress(pTexture), memAddress(pTarget), memAddress(pGlerror));
+        return $.Texture_GLUpload(This.address(), memAddress(pTexture), memAddress(pTarget), memAddress(pGlerror));
     }
 
     // --- [ ktxTexture_IterateLevelFaces ] ---
 
     /** {@code KTX_error_code ktxTexture_IterateLevelFaces(ktxTexture * This, PFNKTXITERCB iterCb, void * userdata)} */
-    public static int nktxTexture_IterateLevelFaces(long This, long iterCb, long userdata) {
-        long __functionAddress = Functions.Texture_IterateLevelFaces;
-        return callPPPI(This, iterCb, userdata, __functionAddress);
-    }
-
-    /** {@code KTX_error_code ktxTexture_IterateLevelFaces(ktxTexture * This, PFNKTXITERCB iterCb, void * userdata)} */
-    @NativeType("KTX_error_code")
-    public static int ktxTexture_IterateLevelFaces(@NativeType("ktxTexture *") ktxTexture This, @NativeType("PFNKTXITERCB") PFNKTXITERCBI iterCb, @NativeType("void *") long userdata) {
-        return nktxTexture_IterateLevelFaces(This.address(), iterCb.address(), userdata);
+    public static @NativeType("KTX_error_code") int ktxTexture_IterateLevelFaces(@NativeType("ktxTexture *") ktxTexture This, PFNKTXITERCB iterCb, @NativeType("void *") long userdata) {
+        return $.Texture_IterateLevelFaces(This.address(), iterCb.address(), userdata);
     }
 
     // --- [ ktxTexture1_Create ] ---
 
     /** {@code KTX_error_code ktxTexture1_Create(ktxTextureCreateInfo const * const createInfo, ktxTextureCreateStorageEnum storageAllocation, ktxTexture1 ** newTex)} */
-    public static int nktxTexture1_Create(long createInfo, int storageAllocation, long newTex) {
-        long __functionAddress = Functions.Texture1_Create;
-        return callPPI(createInfo, storageAllocation, newTex, __functionAddress);
-    }
-
-    /** {@code KTX_error_code ktxTexture1_Create(ktxTextureCreateInfo const * const createInfo, ktxTextureCreateStorageEnum storageAllocation, ktxTexture1 ** newTex)} */
-    @NativeType("KTX_error_code")
-    public static int ktxTexture1_Create(@NativeType("ktxTextureCreateInfo const * const") ktxTextureCreateInfo createInfo, @NativeType("ktxTextureCreateStorageEnum") int storageAllocation, @NativeType("ktxTexture1 **") PointerBuffer newTex) {
+    public static @NativeType("KTX_error_code") int ktxTexture1_Create(@NativeType("ktxTextureCreateInfo const * const") ktxTextureCreateInfo createInfo, @NativeType("ktxTextureCreateStorageEnum") int storageAllocation, @NativeType("ktxTexture1 **") PointerBuffer newTex) {
         if (CHECKS) {
             check(newTex, 1);
         }
-        return nktxTexture1_Create(createInfo.address(), storageAllocation, memAddress(newTex));
+        return $.Texture1_Create(createInfo.address(), storageAllocation, memAddress(newTex));
     }
 
     // --- [ ktxTexture1_CreateFromNamedFile ] ---
 
     /** {@code KTX_error_code ktxTexture1_CreateFromNamedFile(char const * const filename, ktxTextureCreateFlags createFlags, ktxTexture1 ** newTex)} */
-    public static int nktxTexture1_CreateFromNamedFile(long filename, int createFlags, long newTex) {
-        long __functionAddress = Functions.Texture1_CreateFromNamedFile;
-        return callPPI(filename, createFlags, newTex, __functionAddress);
-    }
-
-    /** {@code KTX_error_code ktxTexture1_CreateFromNamedFile(char const * const filename, ktxTextureCreateFlags createFlags, ktxTexture1 ** newTex)} */
-    @NativeType("KTX_error_code")
-    public static int ktxTexture1_CreateFromNamedFile(@NativeType("char const * const") ByteBuffer filename, @NativeType("ktxTextureCreateFlags") int createFlags, @NativeType("ktxTexture1 **") PointerBuffer newTex) {
+    public static @NativeType("KTX_error_code") int ktxTexture1_CreateFromNamedFile(@NativeType("char const * const") ByteBuffer filename, @NativeType("ktxTextureCreateFlags") int createFlags, @NativeType("ktxTexture1 **") PointerBuffer newTex) {
         if (CHECKS) {
             checkNT1(filename);
             check(newTex, 1);
         }
-        return nktxTexture1_CreateFromNamedFile(memAddress(filename), createFlags, memAddress(newTex));
+        return $.Texture1_CreateFromNamedFile(memAddress(filename), createFlags, memAddress(newTex));
     }
 
     /** {@code KTX_error_code ktxTexture1_CreateFromNamedFile(char const * const filename, ktxTextureCreateFlags createFlags, ktxTexture1 ** newTex)} */
-    @NativeType("KTX_error_code")
-    public static int ktxTexture1_CreateFromNamedFile(@NativeType("char const * const") CharSequence filename, @NativeType("ktxTextureCreateFlags") int createFlags, @NativeType("ktxTexture1 **") PointerBuffer newTex) {
+    public static @NativeType("KTX_error_code") int ktxTexture1_CreateFromNamedFile(@NativeType("char const * const") CharSequence filename, @NativeType("ktxTextureCreateFlags") int createFlags, @NativeType("ktxTexture1 **") PointerBuffer newTex) {
         if (CHECKS) {
             check(newTex, 1);
         }
-        MemoryStack stack = stackGet(); int stackPointer = stack.getPointer();
+        var stack = stackGet();
+        var stackPointer = stack.getPointer();
         try {
             stack.nUTF8(filename, true);
-            long filenameEncoded = stack.getPointerAddress();
-            return nktxTexture1_CreateFromNamedFile(filenameEncoded, createFlags, memAddress(newTex));
+            var filenameEncoded = stack.getPointerAddress();
+            return $.Texture1_CreateFromNamedFile(filenameEncoded, createFlags, memAddress(newTex));
         } finally {
             stack.setPointer(stackPointer);
         }
@@ -562,188 +509,100 @@ public class KTX {
     // --- [ ktxTexture1_CreateFromMemory ] ---
 
     /** {@code KTX_error_code ktxTexture1_CreateFromMemory(ktx_uint8_t const * bytes, ktx_size_t size, ktxTextureCreateFlags createFlags, ktxTexture1 ** newTex)} */
-    public static int nktxTexture1_CreateFromMemory(long bytes, long size, int createFlags, long newTex) {
-        long __functionAddress = Functions.Texture1_CreateFromMemory;
-        return callPPPI(bytes, size, createFlags, newTex, __functionAddress);
-    }
-
-    /** {@code KTX_error_code ktxTexture1_CreateFromMemory(ktx_uint8_t const * bytes, ktx_size_t size, ktxTextureCreateFlags createFlags, ktxTexture1 ** newTex)} */
-    @NativeType("KTX_error_code")
-    public static int ktxTexture1_CreateFromMemory(@NativeType("ktx_uint8_t const *") ByteBuffer bytes, @NativeType("ktxTextureCreateFlags") int createFlags, @NativeType("ktxTexture1 **") PointerBuffer newTex) {
+    public static @NativeType("KTX_error_code") int ktxTexture1_CreateFromMemory(@NativeType("ktx_uint8_t const *") ByteBuffer bytes, @NativeType("ktxTextureCreateFlags") int createFlags, @NativeType("ktxTexture1 **") PointerBuffer newTex) {
         if (CHECKS) {
             check(newTex, 1);
         }
-        return nktxTexture1_CreateFromMemory(memAddress(bytes), bytes.remaining(), createFlags, memAddress(newTex));
+        return $.Texture1_CreateFromMemory(memAddress(bytes), (long)bytes.remaining(), createFlags, memAddress(newTex));
     }
 
     // --- [ ktxTexture1_CreateFromStream ] ---
 
     /** {@code KTX_error_code ktxTexture1_CreateFromStream(struct ktxStream * stream, ktxTextureCreateFlags createFlags, ktxTexture1 ** newTex)} */
-    public static int nktxTexture1_CreateFromStream(long stream, int createFlags, long newTex) {
-        long __functionAddress = Functions.Texture1_CreateFromStream;
-        return callPPI(stream, createFlags, newTex, __functionAddress);
-    }
-
-    /** {@code KTX_error_code ktxTexture1_CreateFromStream(struct ktxStream * stream, ktxTextureCreateFlags createFlags, ktxTexture1 ** newTex)} */
-    @NativeType("KTX_error_code")
-    public static int ktxTexture1_CreateFromStream(@NativeType("struct ktxStream *") ktxStream stream, @NativeType("ktxTextureCreateFlags") int createFlags, @NativeType("ktxTexture1 **") PointerBuffer newTex) {
+    public static @NativeType("KTX_error_code") int ktxTexture1_CreateFromStream(@NativeType("struct ktxStream *") ktxStream stream, @NativeType("ktxTextureCreateFlags") int createFlags, @NativeType("ktxTexture1 **") PointerBuffer newTex) {
         if (CHECKS) {
             check(newTex, 1);
         }
-        return nktxTexture1_CreateFromStream(stream.address(), createFlags, memAddress(newTex));
+        return $.Texture1_CreateFromStream(stream.address(), createFlags, memAddress(newTex));
     }
 
     // --- [ ktxTexture1_Destroy ] ---
 
     /** {@code void ktxTexture1_Destroy(ktxTexture1 * This)} */
-    public static void nktxTexture1_Destroy(long This) {
-        long __functionAddress = Functions.Texture1_Destroy;
-        if (CHECKS) {
-            check(__functionAddress);
-        }
-        callPV(This, __functionAddress);
-    }
-
-    /** {@code void ktxTexture1_Destroy(ktxTexture1 * This)} */
     public static void ktxTexture1_Destroy(@NativeType("ktxTexture1 *") ktxTexture1 This) {
-        nktxTexture1_Destroy(This.address());
+        $.Texture1_Destroy(This.address());
     }
 
     // --- [ ktxTexture1_GetImageOffset ] ---
 
     /** {@code KTX_error_code ktxTexture1_GetImageOffset(ktxTexture1 * This, ktx_uint32_t level, ktx_uint32_t layer, ktx_uint32_t faceSlice, ktx_size_t * pOffset)} */
-    public static int nktxTexture1_GetImageOffset(long This, int level, int layer, int faceSlice, long pOffset) {
-        long __functionAddress = Functions.Texture1_GetImageOffset;
-        if (CHECKS) {
-            check(__functionAddress);
-        }
-        return callPPI(This, level, layer, faceSlice, pOffset, __functionAddress);
-    }
-
-    /** {@code KTX_error_code ktxTexture1_GetImageOffset(ktxTexture1 * This, ktx_uint32_t level, ktx_uint32_t layer, ktx_uint32_t faceSlice, ktx_size_t * pOffset)} */
-    @NativeType("KTX_error_code")
-    public static int ktxTexture1_GetImageOffset(@NativeType("ktxTexture1 *") ktxTexture1 This, @NativeType("ktx_uint32_t") int level, @NativeType("ktx_uint32_t") int layer, @NativeType("ktx_uint32_t") int faceSlice, @NativeType("ktx_size_t *") PointerBuffer pOffset) {
+    public static @NativeType("KTX_error_code") int ktxTexture1_GetImageOffset(@NativeType("ktxTexture1 *") ktxTexture1 This, @NativeType("ktx_uint32_t") int level, @NativeType("ktx_uint32_t") int layer, @NativeType("ktx_uint32_t") int faceSlice, @NativeType("ktx_size_t *") PointerBuffer pOffset) {
         if (CHECKS) {
             check(pOffset, 1);
         }
-        return nktxTexture1_GetImageOffset(This.address(), level, layer, faceSlice, memAddress(pOffset));
+        return $.Texture1_GetImageOffset(This.address(), level, layer, faceSlice, memAddress(pOffset));
     }
 
     // --- [ ktxTexture1_IsHDR ] ---
 
     /** {@code ktx_bool_t ktxTexture1_IsHDR(ktxTexture1 * This)} */
-    public static boolean nktxTexture1_IsHDR(long This) {
-        long __functionAddress = Functions.Texture1_IsHDR;
-        return callPZ(This, __functionAddress);
-    }
-
-    /** {@code ktx_bool_t ktxTexture1_IsHDR(ktxTexture1 * This)} */
-    @NativeType("ktx_bool_t")
-    public static boolean ktxTexture1_IsHDR(@NativeType("ktxTexture1 *") ktxTexture1 This) {
-        return nktxTexture1_IsHDR(This.address());
+    public static @NativeType("ktx_bool_t") boolean ktxTexture1_IsHDR(@NativeType("ktxTexture1 *") ktxTexture1 This) {
+        return $.Texture1_IsHDR(This.address());
     }
 
     // --- [ ktxTexture1_NeedsTranscoding ] ---
 
     /** {@code ktx_bool_t ktxTexture1_NeedsTranscoding(ktxTexture1 * This)} */
-    public static boolean nktxTexture1_NeedsTranscoding(long This) {
-        long __functionAddress = Functions.Texture1_NeedsTranscoding;
-        return callPZ(This, __functionAddress);
-    }
-
-    /** {@code ktx_bool_t ktxTexture1_NeedsTranscoding(ktxTexture1 * This)} */
-    @NativeType("ktx_bool_t")
-    public static boolean ktxTexture1_NeedsTranscoding(@NativeType("ktxTexture1 *") ktxTexture1 This) {
-        return nktxTexture1_NeedsTranscoding(This.address());
+    public static @NativeType("ktx_bool_t") boolean ktxTexture1_NeedsTranscoding(@NativeType("ktxTexture1 *") ktxTexture1 This) {
+        return $.Texture1_NeedsTranscoding(This.address());
     }
 
     // --- [ ktxTexture1_IsTranscodable ] ---
 
     /** {@code ktx_bool_t ktxTexture1_IsTranscodable(ktxTexture1 * This)} */
-    public static boolean nktxTexture1_IsTranscodable(long This) {
-        long __functionAddress = Functions.Texture1_IsTranscodable;
-        return callPZ(This, __functionAddress);
-    }
-
-    /** {@code ktx_bool_t ktxTexture1_IsTranscodable(ktxTexture1 * This)} */
-    @NativeType("ktx_bool_t")
-    public static boolean ktxTexture1_IsTranscodable(@NativeType("ktxTexture1 *") ktxTexture1 This) {
-        return nktxTexture1_IsTranscodable(This.address());
+    public static @NativeType("ktx_bool_t") boolean ktxTexture1_IsTranscodable(@NativeType("ktxTexture1 *") ktxTexture1 This) {
+        return $.Texture1_IsTranscodable(This.address());
     }
 
     // --- [ ktxTexture1_GetDataSizeUncompressed ] ---
 
     /** {@code ktx_size_t ktxTexture1_GetDataSizeUncompressed(ktxTexture1 * This)} */
-    public static long nktxTexture1_GetDataSizeUncompressed(long This) {
-        long __functionAddress = Functions.Texture1_GetDataSizeUncompressed;
-        return callPP(This, __functionAddress);
-    }
-
-    /** {@code ktx_size_t ktxTexture1_GetDataSizeUncompressed(ktxTexture1 * This)} */
-    @NativeType("ktx_size_t")
-    public static long ktxTexture1_GetDataSizeUncompressed(@NativeType("ktxTexture1 *") ktxTexture1 This) {
-        return nktxTexture1_GetDataSizeUncompressed(This.address());
+    public static @NativeType("ktx_size_t") long ktxTexture1_GetDataSizeUncompressed(@NativeType("ktxTexture1 *") ktxTexture1 This) {
+        return $.Texture1_GetDataSizeUncompressed(This.address());
     }
 
     // --- [ ktxTexture1_GetImageSize ] ---
 
     /** {@code ktx_size_t ktxTexture1_GetImageSize(ktxTexture1 * This, ktx_uint32_t level)} */
-    public static long nktxTexture1_GetImageSize(long This, int level) {
-        long __functionAddress = Functions.Texture1_GetImageSize;
-        return callPP(This, level, __functionAddress);
-    }
-
-    /** {@code ktx_size_t ktxTexture1_GetImageSize(ktxTexture1 * This, ktx_uint32_t level)} */
-    @NativeType("ktx_size_t")
-    public static long ktxTexture1_GetImageSize(@NativeType("ktxTexture1 *") ktxTexture1 This, @NativeType("ktx_uint32_t") int level) {
-        return nktxTexture1_GetImageSize(This.address(), level);
+    public static @NativeType("ktx_size_t") long ktxTexture1_GetImageSize(@NativeType("ktxTexture1 *") ktxTexture1 This, @NativeType("ktx_uint32_t") int level) {
+        return $.Texture1_GetImageSize(This.address(), level);
     }
 
     // --- [ ktxTexture1_LoadImageData ] ---
 
     /** {@code KTX_error_code ktxTexture1_LoadImageData(ktxTexture1 * This, ktx_uint8_t * pBuffer, ktx_size_t bufSize)} */
-    public static int nktxTexture1_LoadImageData(long This, long pBuffer, long bufSize) {
-        long __functionAddress = Functions.Texture1_LoadImageData;
-        if (CHECKS) {
-            check(__functionAddress);
-        }
-        return callPPPI(This, pBuffer, bufSize, __functionAddress);
-    }
-
-    /** {@code KTX_error_code ktxTexture1_LoadImageData(ktxTexture1 * This, ktx_uint8_t * pBuffer, ktx_size_t bufSize)} */
-    @NativeType("KTX_error_code")
-    public static int ktxTexture1_LoadImageData(@NativeType("ktxTexture1 *") ktxTexture1 This, @NativeType("ktx_uint8_t *") ByteBuffer pBuffer) {
-        return nktxTexture1_LoadImageData(This.address(), memAddress(pBuffer), pBuffer.remaining());
+    public static @NativeType("KTX_error_code") int ktxTexture1_LoadImageData(@NativeType("ktxTexture1 *") ktxTexture1 This, @NativeType("ktx_uint8_t *") ByteBuffer pBuffer) {
+        return $.Texture1_LoadImageData(This.address(), memAddress(pBuffer), (long)pBuffer.remaining());
     }
 
     // --- [ ktxTexture1_WriteToNamedFile ] ---
 
     /** {@code KTX_error_code ktxTexture1_WriteToNamedFile(ktxTexture1 * This, char const * const dstname)} */
-    public static int nktxTexture1_WriteToNamedFile(long This, long dstname) {
-        long __functionAddress = Functions.Texture1_WriteToNamedFile;
-        if (CHECKS) {
-            check(__functionAddress);
-        }
-        return callPPI(This, dstname, __functionAddress);
-    }
-
-    /** {@code KTX_error_code ktxTexture1_WriteToNamedFile(ktxTexture1 * This, char const * const dstname)} */
-    @NativeType("KTX_error_code")
-    public static int ktxTexture1_WriteToNamedFile(@NativeType("ktxTexture1 *") ktxTexture1 This, @NativeType("char const * const") ByteBuffer dstname) {
+    public static @NativeType("KTX_error_code") int ktxTexture1_WriteToNamedFile(@NativeType("ktxTexture1 *") ktxTexture1 This, @NativeType("char const * const") ByteBuffer dstname) {
         if (CHECKS) {
             checkNT1(dstname);
         }
-        return nktxTexture1_WriteToNamedFile(This.address(), memAddress(dstname));
+        return $.Texture1_WriteToNamedFile(This.address(), memAddress(dstname));
     }
 
     /** {@code KTX_error_code ktxTexture1_WriteToNamedFile(ktxTexture1 * This, char const * const dstname)} */
-    @NativeType("KTX_error_code")
-    public static int ktxTexture1_WriteToNamedFile(@NativeType("ktxTexture1 *") ktxTexture1 This, @NativeType("char const * const") CharSequence dstname) {
-        MemoryStack stack = stackGet(); int stackPointer = stack.getPointer();
+    public static @NativeType("KTX_error_code") int ktxTexture1_WriteToNamedFile(@NativeType("ktxTexture1 *") ktxTexture1 This, @NativeType("char const * const") CharSequence dstname) {
+        var stack = stackGet();
+        var stackPointer = stack.getPointer();
         try {
             stack.nUTF8(dstname, true);
-            long dstnameEncoded = stack.getPointerAddress();
-            return nktxTexture1_WriteToNamedFile(This.address(), dstnameEncoded);
+            var dstnameEncoded = stack.getPointerAddress();
+            return $.Texture1_WriteToNamedFile(This.address(), dstnameEncoded);
         } finally {
             stack.setPointer(stackPointer);
         }
@@ -752,69 +611,39 @@ public class KTX {
     // --- [ ktxTexture1_WriteToMemory ] ---
 
     /** {@code KTX_error_code ktxTexture1_WriteToMemory(ktxTexture1 * This, ktx_uint8_t ** bytes, ktx_size_t * size)} */
-    public static int nktxTexture1_WriteToMemory(long This, long bytes, long size) {
-        long __functionAddress = Functions.Texture1_WriteToMemory;
-        if (CHECKS) {
-            check(__functionAddress);
-        }
-        return callPPPI(This, bytes, size, __functionAddress);
-    }
-
-    /** {@code KTX_error_code ktxTexture1_WriteToMemory(ktxTexture1 * This, ktx_uint8_t ** bytes, ktx_size_t * size)} */
-    @NativeType("KTX_error_code")
-    public static int ktxTexture1_WriteToMemory(@NativeType("ktxTexture1 *") ktxTexture1 This, @NativeType("ktx_uint8_t **") PointerBuffer bytes, @NativeType("ktx_size_t *") PointerBuffer size) {
+    public static @NativeType("KTX_error_code") int ktxTexture1_WriteToMemory(@NativeType("ktxTexture1 *") ktxTexture1 This, @NativeType("ktx_uint8_t **") PointerBuffer bytes, @NativeType("ktx_size_t *") PointerBuffer size) {
         if (CHECKS) {
             check(bytes, 1);
             check(size, 1);
         }
-        return nktxTexture1_WriteToMemory(This.address(), memAddress(bytes), memAddress(size));
+        return $.Texture1_WriteToMemory(This.address(), memAddress(bytes), memAddress(size));
     }
 
     // --- [ ktxTexture1_WriteToStream ] ---
 
     /** {@code KTX_error_code ktxTexture1_WriteToStream(ktxTexture1 * This, struct ktxStream * dststr)} */
-    public static int nktxTexture1_WriteToStream(long This, long dststr) {
-        long __functionAddress = Functions.Texture1_WriteToStream;
-        if (CHECKS) {
-            check(__functionAddress);
-        }
-        return callPPI(This, dststr, __functionAddress);
-    }
-
-    /** {@code KTX_error_code ktxTexture1_WriteToStream(ktxTexture1 * This, struct ktxStream * dststr)} */
-    @NativeType("KTX_error_code")
-    public static int ktxTexture1_WriteToStream(@NativeType("ktxTexture1 *") ktxTexture1 This, @NativeType("struct ktxStream *") ktxStream dststr) {
-        return nktxTexture1_WriteToStream(This.address(), dststr.address());
+    public static @NativeType("KTX_error_code") int ktxTexture1_WriteToStream(@NativeType("ktxTexture1 *") ktxTexture1 This, @NativeType("struct ktxStream *") ktxStream dststr) {
+        return $.Texture1_WriteToStream(This.address(), dststr.address());
     }
 
     // --- [ ktxTexture1_WriteKTX2ToNamedFile ] ---
 
     /** {@code KTX_error_code ktxTexture1_WriteKTX2ToNamedFile(ktxTexture1 * This, char const * const dstname)} */
-    public static int nktxTexture1_WriteKTX2ToNamedFile(long This, long dstname) {
-        long __functionAddress = Functions.Texture1_WriteKTX2ToNamedFile;
-        if (CHECKS) {
-            check(__functionAddress);
-        }
-        return callPPI(This, dstname, __functionAddress);
-    }
-
-    /** {@code KTX_error_code ktxTexture1_WriteKTX2ToNamedFile(ktxTexture1 * This, char const * const dstname)} */
-    @NativeType("KTX_error_code")
-    public static int ktxTexture1_WriteKTX2ToNamedFile(@NativeType("ktxTexture1 *") ktxTexture1 This, @NativeType("char const * const") ByteBuffer dstname) {
+    public static @NativeType("KTX_error_code") int ktxTexture1_WriteKTX2ToNamedFile(@NativeType("ktxTexture1 *") ktxTexture1 This, @NativeType("char const * const") ByteBuffer dstname) {
         if (CHECKS) {
             checkNT1(dstname);
         }
-        return nktxTexture1_WriteKTX2ToNamedFile(This.address(), memAddress(dstname));
+        return $.Texture1_WriteKTX2ToNamedFile(This.address(), memAddress(dstname));
     }
 
     /** {@code KTX_error_code ktxTexture1_WriteKTX2ToNamedFile(ktxTexture1 * This, char const * const dstname)} */
-    @NativeType("KTX_error_code")
-    public static int ktxTexture1_WriteKTX2ToNamedFile(@NativeType("ktxTexture1 *") ktxTexture1 This, @NativeType("char const * const") CharSequence dstname) {
-        MemoryStack stack = stackGet(); int stackPointer = stack.getPointer();
+    public static @NativeType("KTX_error_code") int ktxTexture1_WriteKTX2ToNamedFile(@NativeType("ktxTexture1 *") ktxTexture1 This, @NativeType("char const * const") CharSequence dstname) {
+        var stack = stackGet();
+        var stackPointer = stack.getPointer();
         try {
             stack.nUTF8(dstname, true);
-            long dstnameEncoded = stack.getPointerAddress();
-            return nktxTexture1_WriteKTX2ToNamedFile(This.address(), dstnameEncoded);
+            var dstnameEncoded = stack.getPointerAddress();
+            return $.Texture1_WriteKTX2ToNamedFile(This.address(), dstnameEncoded);
         } finally {
             stack.setPointer(stackPointer);
         }
@@ -823,104 +652,63 @@ public class KTX {
     // --- [ ktxTexture1_WriteKTX2ToMemory ] ---
 
     /** {@code KTX_error_code ktxTexture1_WriteKTX2ToMemory(ktxTexture1 * This, ktx_uint8_t ** bytes, ktx_size_t * size)} */
-    public static int nktxTexture1_WriteKTX2ToMemory(long This, long bytes, long size) {
-        long __functionAddress = Functions.Texture1_WriteKTX2ToMemory;
-        if (CHECKS) {
-            check(__functionAddress);
-        }
-        return callPPPI(This, bytes, size, __functionAddress);
-    }
-
-    /** {@code KTX_error_code ktxTexture1_WriteKTX2ToMemory(ktxTexture1 * This, ktx_uint8_t ** bytes, ktx_size_t * size)} */
-    @NativeType("KTX_error_code")
-    public static int ktxTexture1_WriteKTX2ToMemory(@NativeType("ktxTexture1 *") ktxTexture1 This, @NativeType("ktx_uint8_t **") PointerBuffer bytes, @NativeType("ktx_size_t *") PointerBuffer size) {
+    public static @NativeType("KTX_error_code") int ktxTexture1_WriteKTX2ToMemory(@NativeType("ktxTexture1 *") ktxTexture1 This, @NativeType("ktx_uint8_t **") PointerBuffer bytes, @NativeType("ktx_size_t *") PointerBuffer size) {
         if (CHECKS) {
             check(bytes, 1);
             check(size, 1);
         }
-        return nktxTexture1_WriteKTX2ToMemory(This.address(), memAddress(bytes), memAddress(size));
+        return $.Texture1_WriteKTX2ToMemory(This.address(), memAddress(bytes), memAddress(size));
     }
 
     // --- [ ktxTexture1_WriteKTX2ToStream ] ---
 
     /** {@code KTX_error_code ktxTexture1_WriteKTX2ToStream(ktxTexture1 * This, struct ktxStream * dststr)} */
-    public static int nktxTexture1_WriteKTX2ToStream(long This, long dststr) {
-        long __functionAddress = Functions.Texture1_WriteKTX2ToStream;
-        if (CHECKS) {
-            check(__functionAddress);
-        }
-        return callPPI(This, dststr, __functionAddress);
-    }
-
-    /** {@code KTX_error_code ktxTexture1_WriteKTX2ToStream(ktxTexture1 * This, struct ktxStream * dststr)} */
-    @NativeType("KTX_error_code")
-    public static int ktxTexture1_WriteKTX2ToStream(@NativeType("ktxTexture1 *") ktxTexture1 This, @NativeType("struct ktxStream *") ktxStream dststr) {
-        return nktxTexture1_WriteKTX2ToStream(This.address(), dststr.address());
+    public static @NativeType("KTX_error_code") int ktxTexture1_WriteKTX2ToStream(@NativeType("ktxTexture1 *") ktxTexture1 This, @NativeType("struct ktxStream *") ktxStream dststr) {
+        return $.Texture1_WriteKTX2ToStream(This.address(), dststr.address());
     }
 
     // --- [ ktxTexture2_Create ] ---
 
     /** {@code KTX_error_code ktxTexture2_Create(ktxTextureCreateInfo const * const createInfo, ktxTextureCreateStorageEnum storageAllocation, ktxTexture2 ** newTex)} */
-    public static int nktxTexture2_Create(long createInfo, int storageAllocation, long newTex) {
-        long __functionAddress = Functions.Texture2_Create;
-        return callPPI(createInfo, storageAllocation, newTex, __functionAddress);
-    }
-
-    /** {@code KTX_error_code ktxTexture2_Create(ktxTextureCreateInfo const * const createInfo, ktxTextureCreateStorageEnum storageAllocation, ktxTexture2 ** newTex)} */
-    @NativeType("KTX_error_code")
-    public static int ktxTexture2_Create(@NativeType("ktxTextureCreateInfo const * const") ktxTextureCreateInfo createInfo, @NativeType("ktxTextureCreateStorageEnum") int storageAllocation, @NativeType("ktxTexture2 **") PointerBuffer newTex) {
+    public static @NativeType("KTX_error_code") int ktxTexture2_Create(@NativeType("ktxTextureCreateInfo const * const") ktxTextureCreateInfo createInfo, @NativeType("ktxTextureCreateStorageEnum") int storageAllocation, @NativeType("ktxTexture2 **") PointerBuffer newTex) {
         if (CHECKS) {
             check(newTex, 1);
         }
-        return nktxTexture2_Create(createInfo.address(), storageAllocation, memAddress(newTex));
+        return $.Texture2_Create(createInfo.address(), storageAllocation, memAddress(newTex));
     }
 
     // --- [ ktxTexture2_CreateCopy ] ---
 
     /** {@code KTX_error_code ktxTexture2_CreateCopy(ktxTexture2 * orig, ktxTexture2 ** newTex)} */
-    public static int nktxTexture2_CreateCopy(long orig, long newTex) {
-        long __functionAddress = Functions.Texture2_CreateCopy;
-        return callPPI(orig, newTex, __functionAddress);
-    }
-
-    /** {@code KTX_error_code ktxTexture2_CreateCopy(ktxTexture2 * orig, ktxTexture2 ** newTex)} */
-    @NativeType("KTX_error_code")
-    public static int ktxTexture2_CreateCopy(@NativeType("ktxTexture2 *") ktxTexture2 orig, @NativeType("ktxTexture2 **") PointerBuffer newTex) {
+    public static @NativeType("KTX_error_code") int ktxTexture2_CreateCopy(@NativeType("ktxTexture2 *") ktxTexture2 orig, @NativeType("ktxTexture2 **") PointerBuffer newTex) {
         if (CHECKS) {
             check(newTex, 1);
         }
-        return nktxTexture2_CreateCopy(orig.address(), memAddress(newTex));
+        return $.Texture2_CreateCopy(orig.address(), memAddress(newTex));
     }
 
     // --- [ ktxTexture2_CreateFromNamedFile ] ---
 
     /** {@code KTX_error_code ktxTexture2_CreateFromNamedFile(char const * const filename, ktxTextureCreateFlags createFlags, ktxTexture2 ** newTex)} */
-    public static int nktxTexture2_CreateFromNamedFile(long filename, int createFlags, long newTex) {
-        long __functionAddress = Functions.Texture2_CreateFromNamedFile;
-        return callPPI(filename, createFlags, newTex, __functionAddress);
-    }
-
-    /** {@code KTX_error_code ktxTexture2_CreateFromNamedFile(char const * const filename, ktxTextureCreateFlags createFlags, ktxTexture2 ** newTex)} */
-    @NativeType("KTX_error_code")
-    public static int ktxTexture2_CreateFromNamedFile(@NativeType("char const * const") ByteBuffer filename, @NativeType("ktxTextureCreateFlags") int createFlags, @NativeType("ktxTexture2 **") PointerBuffer newTex) {
+    public static @NativeType("KTX_error_code") int ktxTexture2_CreateFromNamedFile(@NativeType("char const * const") ByteBuffer filename, @NativeType("ktxTextureCreateFlags") int createFlags, @NativeType("ktxTexture2 **") PointerBuffer newTex) {
         if (CHECKS) {
             checkNT1(filename);
             check(newTex, 1);
         }
-        return nktxTexture2_CreateFromNamedFile(memAddress(filename), createFlags, memAddress(newTex));
+        return $.Texture2_CreateFromNamedFile(memAddress(filename), createFlags, memAddress(newTex));
     }
 
     /** {@code KTX_error_code ktxTexture2_CreateFromNamedFile(char const * const filename, ktxTextureCreateFlags createFlags, ktxTexture2 ** newTex)} */
-    @NativeType("KTX_error_code")
-    public static int ktxTexture2_CreateFromNamedFile(@NativeType("char const * const") CharSequence filename, @NativeType("ktxTextureCreateFlags") int createFlags, @NativeType("ktxTexture2 **") PointerBuffer newTex) {
+    public static @NativeType("KTX_error_code") int ktxTexture2_CreateFromNamedFile(@NativeType("char const * const") CharSequence filename, @NativeType("ktxTextureCreateFlags") int createFlags, @NativeType("ktxTexture2 **") PointerBuffer newTex) {
         if (CHECKS) {
             check(newTex, 1);
         }
-        MemoryStack stack = stackGet(); int stackPointer = stack.getPointer();
+        var stack = stackGet();
+        var stackPointer = stack.getPointer();
         try {
             stack.nUTF8(filename, true);
-            long filenameEncoded = stack.getPointerAddress();
-            return nktxTexture2_CreateFromNamedFile(filenameEncoded, createFlags, memAddress(newTex));
+            var filenameEncoded = stack.getPointerAddress();
+            return $.Texture2_CreateFromNamedFile(filenameEncoded, createFlags, memAddress(newTex));
         } finally {
             stack.setPointer(stackPointer);
         }
@@ -929,108 +717,52 @@ public class KTX {
     // --- [ ktxTexture2_CreateFromMemory ] ---
 
     /** {@code KTX_error_code ktxTexture2_CreateFromMemory(ktx_uint8_t const * bytes, ktx_size_t size, ktxTextureCreateFlags createFlags, ktxTexture2 ** newTex)} */
-    public static int nktxTexture2_CreateFromMemory(long bytes, long size, int createFlags, long newTex) {
-        long __functionAddress = Functions.Texture2_CreateFromMemory;
-        return callPPPI(bytes, size, createFlags, newTex, __functionAddress);
-    }
-
-    /** {@code KTX_error_code ktxTexture2_CreateFromMemory(ktx_uint8_t const * bytes, ktx_size_t size, ktxTextureCreateFlags createFlags, ktxTexture2 ** newTex)} */
-    @NativeType("KTX_error_code")
-    public static int ktxTexture2_CreateFromMemory(@NativeType("ktx_uint8_t const *") ByteBuffer bytes, @NativeType("ktxTextureCreateFlags") int createFlags, @NativeType("ktxTexture2 **") PointerBuffer newTex) {
+    public static @NativeType("KTX_error_code") int ktxTexture2_CreateFromMemory(@NativeType("ktx_uint8_t const *") ByteBuffer bytes, @NativeType("ktxTextureCreateFlags") int createFlags, @NativeType("ktxTexture2 **") PointerBuffer newTex) {
         if (CHECKS) {
             check(newTex, 1);
         }
-        return nktxTexture2_CreateFromMemory(memAddress(bytes), bytes.remaining(), createFlags, memAddress(newTex));
+        return $.Texture2_CreateFromMemory(memAddress(bytes), (long)bytes.remaining(), createFlags, memAddress(newTex));
     }
 
     // --- [ ktxTexture2_CreateFromStream ] ---
 
     /** {@code KTX_error_code ktxTexture2_CreateFromStream(struct ktxStream * stream, ktxTextureCreateFlags createFlags, ktxTexture2 ** newTex)} */
-    public static int nktxTexture2_CreateFromStream(long stream, int createFlags, long newTex) {
-        long __functionAddress = Functions.Texture2_CreateFromStream;
-        return callPPI(stream, createFlags, newTex, __functionAddress);
-    }
-
-    /** {@code KTX_error_code ktxTexture2_CreateFromStream(struct ktxStream * stream, ktxTextureCreateFlags createFlags, ktxTexture2 ** newTex)} */
-    @NativeType("KTX_error_code")
-    public static int ktxTexture2_CreateFromStream(@NativeType("struct ktxStream *") ktxStream stream, @NativeType("ktxTextureCreateFlags") int createFlags, @NativeType("ktxTexture2 **") PointerBuffer newTex) {
+    public static @NativeType("KTX_error_code") int ktxTexture2_CreateFromStream(@NativeType("struct ktxStream *") ktxStream stream, @NativeType("ktxTextureCreateFlags") int createFlags, @NativeType("ktxTexture2 **") PointerBuffer newTex) {
         if (CHECKS) {
             check(newTex, 1);
         }
-        return nktxTexture2_CreateFromStream(stream.address(), createFlags, memAddress(newTex));
+        return $.Texture2_CreateFromStream(stream.address(), createFlags, memAddress(newTex));
     }
 
     // --- [ ktxTexture2_Destroy ] ---
 
     /** {@code void ktxTexture2_Destroy(ktxTexture2 * This)} */
-    public static void nktxTexture2_Destroy(long This) {
-        long __functionAddress = Functions.Texture2_Destroy;
-        if (CHECKS) {
-            check(__functionAddress);
-        }
-        callPV(This, __functionAddress);
-    }
-
-    /** {@code void ktxTexture2_Destroy(ktxTexture2 * This)} */
     public static void ktxTexture2_Destroy(@NativeType("ktxTexture2 *") ktxTexture2 This) {
-        nktxTexture2_Destroy(This.address());
+        $.Texture2_Destroy(This.address());
     }
 
     // --- [ ktxTexture2_CompressBasis ] ---
 
     /** {@code KTX_error_code ktxTexture2_CompressBasis(ktxTexture2 * This, ktx_uint32_t quality)} */
-    public static int nktxTexture2_CompressBasis(long This, int quality) {
-        long __functionAddress = Functions.Texture2_CompressBasis;
-        if (CHECKS) {
-            check(__functionAddress);
-        }
-        return callPI(This, quality, __functionAddress);
-    }
-
-    /** {@code KTX_error_code ktxTexture2_CompressBasis(ktxTexture2 * This, ktx_uint32_t quality)} */
-    @NativeType("KTX_error_code")
-    public static int ktxTexture2_CompressBasis(@NativeType("ktxTexture2 *") ktxTexture2 This, @NativeType("ktx_uint32_t") int quality) {
-        return nktxTexture2_CompressBasis(This.address(), quality);
+    public static @NativeType("KTX_error_code") int ktxTexture2_CompressBasis(@NativeType("ktxTexture2 *") ktxTexture2 This, @NativeType("ktx_uint32_t") int quality) {
+        return $.Texture2_CompressBasis(This.address(), quality);
     }
 
     // --- [ ktxTexture2_DeflateZstd ] ---
 
     /** {@code KTX_error_code ktxTexture2_DeflateZstd(ktxTexture2 * This, ktx_uint32_t level)} */
-    public static int nktxTexture2_DeflateZstd(long This, int level) {
-        long __functionAddress = Functions.Texture2_DeflateZstd;
-        if (CHECKS) {
-            check(__functionAddress);
-        }
-        return callPI(This, level, __functionAddress);
-    }
-
-    /** {@code KTX_error_code ktxTexture2_DeflateZstd(ktxTexture2 * This, ktx_uint32_t level)} */
-    @NativeType("KTX_error_code")
-    public static int ktxTexture2_DeflateZstd(@NativeType("ktxTexture2 *") ktxTexture2 This, @NativeType("ktx_uint32_t") int level) {
-        return nktxTexture2_DeflateZstd(This.address(), level);
+    public static @NativeType("KTX_error_code") int ktxTexture2_DeflateZstd(@NativeType("ktxTexture2 *") ktxTexture2 This, @NativeType("ktx_uint32_t") int level) {
+        return $.Texture2_DeflateZstd(This.address(), level);
     }
 
     // --- [ ktxTexture2_DeflateZLIB ] ---
 
     /** {@code KTX_error_code ktxTexture2_DeflateZLIB(ktxTexture2 * This, ktx_uint32_t level)} */
-    public static int nktxTexture2_DeflateZLIB(long This, int level) {
-        long __functionAddress = Functions.Texture2_DeflateZLIB;
-        return callPI(This, level, __functionAddress);
-    }
-
-    /** {@code KTX_error_code ktxTexture2_DeflateZLIB(ktxTexture2 * This, ktx_uint32_t level)} */
-    @NativeType("KTX_error_code")
-    public static int ktxTexture2_DeflateZLIB(@NativeType("ktxTexture2 *") ktxTexture2 This, @NativeType("ktx_uint32_t") int level) {
-        return nktxTexture2_DeflateZLIB(This.address(), level);
+    public static @NativeType("KTX_error_code") int ktxTexture2_DeflateZLIB(@NativeType("ktxTexture2 *") ktxTexture2 This, @NativeType("ktx_uint32_t") int level) {
+        return $.Texture2_DeflateZLIB(This.address(), level);
     }
 
     // --- [ ktxTexture2_GetComponentInfo ] ---
-
-    /** {@code void ktxTexture2_GetComponentInfo(ktxTexture2 * This, ktx_uint32_t * numComponents, ktx_uint32_t * componentByteLength)} */
-    public static void nktxTexture2_GetComponentInfo(long This, long numComponents, long componentByteLength) {
-        long __functionAddress = Functions.Texture2_GetComponentInfo;
-        callPPPV(This, numComponents, componentByteLength, __functionAddress);
-    }
 
     /** {@code void ktxTexture2_GetComponentInfo(ktxTexture2 * This, ktx_uint32_t * numComponents, ktx_uint32_t * componentByteLength)} */
     public static void ktxTexture2_GetComponentInfo(@NativeType("ktxTexture2 *") ktxTexture2 This, @NativeType("ktx_uint32_t *") IntBuffer numComponents, @NativeType("ktx_uint32_t *") IntBuffer componentByteLength) {
@@ -1038,298 +770,156 @@ public class KTX {
             check(numComponents, 1);
             check(componentByteLength, 1);
         }
-        nktxTexture2_GetComponentInfo(This.address(), memAddress(numComponents), memAddress(componentByteLength));
+        $.Texture2_GetComponentInfo(This.address(), memAddress(numComponents), memAddress(componentByteLength));
     }
 
     // --- [ ktxTexture2_GetImageOffset ] ---
 
     /** {@code KTX_error_code ktxTexture2_GetImageOffset(ktxTexture2 * This, ktx_uint32_t level, ktx_uint32_t layer, ktx_uint32_t faceSlice, ktx_size_t * pOffset)} */
-    public static int nktxTexture2_GetImageOffset(long This, int level, int layer, int faceSlice, long pOffset) {
-        long __functionAddress = Functions.Texture2_GetImageOffset;
-        if (CHECKS) {
-            check(__functionAddress);
-        }
-        return callPPI(This, level, layer, faceSlice, pOffset, __functionAddress);
-    }
-
-    /** {@code KTX_error_code ktxTexture2_GetImageOffset(ktxTexture2 * This, ktx_uint32_t level, ktx_uint32_t layer, ktx_uint32_t faceSlice, ktx_size_t * pOffset)} */
-    @NativeType("KTX_error_code")
-    public static int ktxTexture2_GetImageOffset(@NativeType("ktxTexture2 *") ktxTexture2 This, @NativeType("ktx_uint32_t") int level, @NativeType("ktx_uint32_t") int layer, @NativeType("ktx_uint32_t") int faceSlice, @NativeType("ktx_size_t *") PointerBuffer pOffset) {
+    public static @NativeType("KTX_error_code") int ktxTexture2_GetImageOffset(@NativeType("ktxTexture2 *") ktxTexture2 This, @NativeType("ktx_uint32_t") int level, @NativeType("ktx_uint32_t") int layer, @NativeType("ktx_uint32_t") int faceSlice, @NativeType("ktx_size_t *") PointerBuffer pOffset) {
         if (CHECKS) {
             check(pOffset, 1);
         }
-        return nktxTexture2_GetImageOffset(This.address(), level, layer, faceSlice, memAddress(pOffset));
+        return $.Texture2_GetImageOffset(This.address(), level, layer, faceSlice, memAddress(pOffset));
     }
 
     // --- [ ktxTexture2_GetNumComponents ] ---
 
     /** {@code ktx_uint32_t ktxTexture2_GetNumComponents(ktxTexture2 * This)} */
-    public static int nktxTexture2_GetNumComponents(long This) {
-        long __functionAddress = Functions.Texture2_GetNumComponents;
-        return callPI(This, __functionAddress);
-    }
-
-    /** {@code ktx_uint32_t ktxTexture2_GetNumComponents(ktxTexture2 * This)} */
-    @NativeType("ktx_uint32_t")
-    public static int ktxTexture2_GetNumComponents(@NativeType("ktxTexture2 *") ktxTexture2 This) {
-        return nktxTexture2_GetNumComponents(This.address());
+    public static @NativeType("ktx_uint32_t") int ktxTexture2_GetNumComponents(@NativeType("ktxTexture2 *") ktxTexture2 This) {
+        return $.Texture2_GetNumComponents(This.address());
     }
 
     // --- [ ktxTexture2_GetTransferFunction_e ] ---
 
     /** {@code khr_df_transfer_e ktxTexture2_GetTransferFunction_e(ktxTexture2 * This)} */
-    public static int nktxTexture2_GetTransferFunction_e(long This) {
-        long __functionAddress = Functions.Texture2_GetTransferFunction_e;
-        if (CHECKS) {
-            check(__functionAddress);
-        }
-        return callPI(This, __functionAddress);
-    }
-
-    /** {@code khr_df_transfer_e ktxTexture2_GetTransferFunction_e(ktxTexture2 * This)} */
-    @NativeType("khr_df_transfer_e")
-    public static int ktxTexture2_GetTransferFunction_e(@NativeType("ktxTexture2 *") ktxTexture2 This) {
-        return nktxTexture2_GetTransferFunction_e(This.address());
+    public static @NativeType("khr_df_transfer_e") int ktxTexture2_GetTransferFunction_e(@NativeType("ktxTexture2 *") ktxTexture2 This) {
+        return $.Texture2_GetTransferFunction_e(This.address());
     }
 
     // --- [ ktxTexture2_GetOETF_e ] ---
 
     /** {@code khr_df_transfer_e ktxTexture2_GetOETF_e(ktxTexture2 * This)} */
-    public static int nktxTexture2_GetOETF_e(long This) {
-        long __functionAddress = Functions.Texture2_GetOETF_e;
-        return callPI(This, __functionAddress);
-    }
-
-    /** {@code khr_df_transfer_e ktxTexture2_GetOETF_e(ktxTexture2 * This)} */
-    @NativeType("khr_df_transfer_e")
-    public static int ktxTexture2_GetOETF_e(@NativeType("ktxTexture2 *") ktxTexture2 This) {
-        return nktxTexture2_GetOETF_e(This.address());
+    public static @NativeType("khr_df_transfer_e") int ktxTexture2_GetOETF_e(@NativeType("ktxTexture2 *") ktxTexture2 This) {
+        return $.Texture2_GetOETF_e(This.address());
     }
 
     // --- [ ktxTexture2_GetOETF ] ---
 
     /** {@code ktx_uint32_t ktxTexture2_GetOETF(ktxTexture2 * This)} */
-    public static int nktxTexture2_GetOETF(long This) {
-        long __functionAddress = Functions.Texture2_GetOETF;
-        return callPI(This, __functionAddress);
-    }
-
-    /** {@code ktx_uint32_t ktxTexture2_GetOETF(ktxTexture2 * This)} */
-    @NativeType("ktx_uint32_t")
-    public static int ktxTexture2_GetOETF(@NativeType("ktxTexture2 *") ktxTexture2 This) {
-        return nktxTexture2_GetOETF(This.address());
+    public static @NativeType("ktx_uint32_t") int ktxTexture2_GetOETF(@NativeType("ktxTexture2 *") ktxTexture2 This) {
+        return $.Texture2_GetOETF(This.address());
     }
 
     // --- [ ktxTexture2_GetColorModel_e ] ---
 
     /** {@code khr_df_model_e ktxTexture2_GetColorModel_e(ktxTexture2 * This)} */
-    public static int nktxTexture2_GetColorModel_e(long This) {
-        long __functionAddress = Functions.Texture2_GetColorModel_e;
-        return callPI(This, __functionAddress);
-    }
-
-    /** {@code khr_df_model_e ktxTexture2_GetColorModel_e(ktxTexture2 * This)} */
-    @NativeType("khr_df_model_e")
-    public static int ktxTexture2_GetColorModel_e(@NativeType("ktxTexture2 *") ktxTexture2 This) {
-        return nktxTexture2_GetColorModel_e(This.address());
+    public static @NativeType("khr_df_model_e") int ktxTexture2_GetColorModel_e(@NativeType("ktxTexture2 *") ktxTexture2 This) {
+        return $.Texture2_GetColorModel_e(This.address());
     }
 
     // --- [ ktxTexture2_GetPremultipliedAlpha ] ---
 
     /** {@code ktx_bool_t ktxTexture2_GetPremultipliedAlpha(ktxTexture2 * This)} */
-    public static boolean nktxTexture2_GetPremultipliedAlpha(long This) {
-        long __functionAddress = Functions.Texture2_GetPremultipliedAlpha;
-        return callPZ(This, __functionAddress);
-    }
-
-    /** {@code ktx_bool_t ktxTexture2_GetPremultipliedAlpha(ktxTexture2 * This)} */
-    @NativeType("ktx_bool_t")
-    public static boolean ktxTexture2_GetPremultipliedAlpha(@NativeType("ktxTexture2 *") ktxTexture2 This) {
-        return nktxTexture2_GetPremultipliedAlpha(This.address());
+    public static @NativeType("ktx_bool_t") boolean ktxTexture2_GetPremultipliedAlpha(@NativeType("ktxTexture2 *") ktxTexture2 This) {
+        return $.Texture2_GetPremultipliedAlpha(This.address());
     }
 
     // --- [ ktxTexture2_GetPrimaries_e ] ---
 
     /** {@code khr_df_primaries_e ktxTexture2_GetPrimaries_e(ktxTexture2 * This)} */
-    public static int nktxTexture2_GetPrimaries_e(long This) {
-        long __functionAddress = Functions.Texture2_GetPrimaries_e;
-        if (CHECKS) {
-            check(__functionAddress);
-        }
-        return callPI(This, __functionAddress);
-    }
-
-    /** {@code khr_df_primaries_e ktxTexture2_GetPrimaries_e(ktxTexture2 * This)} */
-    @NativeType("khr_df_primaries_e")
-    public static int ktxTexture2_GetPrimaries_e(@NativeType("ktxTexture2 *") ktxTexture2 This) {
-        return nktxTexture2_GetPrimaries_e(This.address());
+    public static @NativeType("khr_df_primaries_e") int ktxTexture2_GetPrimaries_e(@NativeType("ktxTexture2 *") ktxTexture2 This) {
+        return $.Texture2_GetPrimaries_e(This.address());
     }
 
     // --- [ ktxTexture2_IsHDR ] ---
 
     /** {@code ktx_bool_t ktxTexture2_IsHDR(ktxTexture2 * This)} */
-    public static boolean nktxTexture2_IsHDR(long This) {
-        long __functionAddress = Functions.Texture2_IsHDR;
-        return callPZ(This, __functionAddress);
-    }
-
-    /** {@code ktx_bool_t ktxTexture2_IsHDR(ktxTexture2 * This)} */
-    @NativeType("ktx_bool_t")
-    public static boolean ktxTexture2_IsHDR(@NativeType("ktxTexture2 *") ktxTexture2 This) {
-        return nktxTexture2_IsHDR(This.address());
+    public static @NativeType("ktx_bool_t") boolean ktxTexture2_IsHDR(@NativeType("ktxTexture2 *") ktxTexture2 This) {
+        return $.Texture2_IsHDR(This.address());
     }
 
     // --- [ ktxTexture2_NeedsTranscoding ] ---
 
     /** {@code ktx_bool_t ktxTexture2_NeedsTranscoding(ktxTexture2 * This)} */
-    public static boolean nktxTexture2_NeedsTranscoding(long This) {
-        long __functionAddress = Functions.Texture2_NeedsTranscoding;
-        return callPZ(This, __functionAddress);
-    }
-
-    /** {@code ktx_bool_t ktxTexture2_NeedsTranscoding(ktxTexture2 * This)} */
-    @NativeType("ktx_bool_t")
-    public static boolean ktxTexture2_NeedsTranscoding(@NativeType("ktxTexture2 *") ktxTexture2 This) {
-        return nktxTexture2_NeedsTranscoding(This.address());
+    public static @NativeType("ktx_bool_t") boolean ktxTexture2_NeedsTranscoding(@NativeType("ktxTexture2 *") ktxTexture2 This) {
+        return $.Texture2_NeedsTranscoding(This.address());
     }
 
     // --- [ ktxTexture2_IsTranscodable ] ---
 
     /** {@code ktx_bool_t ktxTexture2_IsTranscodable(ktxTexture2 * This)} */
-    public static boolean nktxTexture2_IsTranscodable(long This) {
-        long __functionAddress = Functions.Texture2_IsTranscodable;
-        return callPZ(This, __functionAddress);
-    }
-
-    /** {@code ktx_bool_t ktxTexture2_IsTranscodable(ktxTexture2 * This)} */
-    @NativeType("ktx_bool_t")
-    public static boolean ktxTexture2_IsTranscodable(@NativeType("ktxTexture2 *") ktxTexture2 This) {
-        return nktxTexture2_IsTranscodable(This.address());
+    public static @NativeType("ktx_bool_t") boolean ktxTexture2_IsTranscodable(@NativeType("ktxTexture2 *") ktxTexture2 This) {
+        return $.Texture2_IsTranscodable(This.address());
     }
 
     // --- [ ktxTexture2_GetDataSizeUncompressed ] ---
 
     /** {@code ktx_size_t ktxTexture2_GetDataSizeUncompressed(ktxTexture2 * This)} */
-    public static long nktxTexture2_GetDataSizeUncompressed(long This) {
-        long __functionAddress = Functions.Texture2_GetDataSizeUncompressed;
-        return callPP(This, __functionAddress);
-    }
-
-    /** {@code ktx_size_t ktxTexture2_GetDataSizeUncompressed(ktxTexture2 * This)} */
-    @NativeType("ktx_size_t")
-    public static long ktxTexture2_GetDataSizeUncompressed(@NativeType("ktxTexture2 *") ktxTexture2 This) {
-        return nktxTexture2_GetDataSizeUncompressed(This.address());
+    public static @NativeType("ktx_size_t") long ktxTexture2_GetDataSizeUncompressed(@NativeType("ktxTexture2 *") ktxTexture2 This) {
+        return $.Texture2_GetDataSizeUncompressed(This.address());
     }
 
     // --- [ ktxTexture2_GetImageSize ] ---
 
     /** {@code ktx_size_t ktxTexture2_GetImageSize(ktxTexture2 * This, ktx_uint32_t level)} */
-    public static long nktxTexture2_GetImageSize(long This, int level) {
-        long __functionAddress = Functions.Texture2_GetImageSize;
-        return callPP(This, level, __functionAddress);
-    }
-
-    /** {@code ktx_size_t ktxTexture2_GetImageSize(ktxTexture2 * This, ktx_uint32_t level)} */
-    @NativeType("ktx_size_t")
-    public static long ktxTexture2_GetImageSize(@NativeType("ktxTexture2 *") ktxTexture2 This, @NativeType("ktx_uint32_t") int level) {
-        return nktxTexture2_GetImageSize(This.address(), level);
+    public static @NativeType("ktx_size_t") long ktxTexture2_GetImageSize(@NativeType("ktxTexture2 *") ktxTexture2 This, @NativeType("ktx_uint32_t") int level) {
+        return $.Texture2_GetImageSize(This.address(), level);
     }
 
     // --- [ ktxTexture2_SetTransferFunction ] ---
 
     /** {@code KTX_error_code ktxTexture2_SetTransferFunction(ktxTexture2 * This, khr_df_transfer_e tf)} */
-    public static int nktxTexture2_SetTransferFunction(long This, int tf) {
-        long __functionAddress = Functions.Texture2_SetTransferFunction;
-        return callPI(This, tf, __functionAddress);
-    }
-
-    /** {@code KTX_error_code ktxTexture2_SetTransferFunction(ktxTexture2 * This, khr_df_transfer_e tf)} */
-    @NativeType("KTX_error_code")
-    public static int ktxTexture2_SetTransferFunction(@NativeType("ktxTexture2 *") ktxTexture2 This, @NativeType("khr_df_transfer_e") int tf) {
-        return nktxTexture2_SetTransferFunction(This.address(), tf);
+    public static @NativeType("KTX_error_code") int ktxTexture2_SetTransferFunction(@NativeType("ktxTexture2 *") ktxTexture2 This, @NativeType("khr_df_transfer_e") int tf) {
+        return $.Texture2_SetTransferFunction(This.address(), tf);
     }
 
     // --- [ ktxTexture2_SetOETF ] ---
 
     /** {@code KTX_error_code ktxTexture2_SetOETF(ktxTexture2 * This, khr_df_transfer_e oetf)} */
-    public static int nktxTexture2_SetOETF(long This, int oetf) {
-        long __functionAddress = Functions.Texture2_SetOETF;
-        return callPI(This, oetf, __functionAddress);
-    }
-
-    /** {@code KTX_error_code ktxTexture2_SetOETF(ktxTexture2 * This, khr_df_transfer_e oetf)} */
-    @NativeType("KTX_error_code")
-    public static int ktxTexture2_SetOETF(@NativeType("ktxTexture2 *") ktxTexture2 This, @NativeType("khr_df_transfer_e") int oetf) {
-        return nktxTexture2_SetOETF(This.address(), oetf);
+    public static @NativeType("KTX_error_code") int ktxTexture2_SetOETF(@NativeType("ktxTexture2 *") ktxTexture2 This, @NativeType("khr_df_transfer_e") int oetf) {
+        return $.Texture2_SetOETF(This.address(), oetf);
     }
 
     // --- [ ktxTexture2_SetPrimaries ] ---
 
     /** {@code KTX_error_code ktxTexture2_SetPrimaries(ktxTexture2 * This, khr_df_primaries_e primaries)} */
-    public static int nktxTexture2_SetPrimaries(long This, int primaries) {
-        long __functionAddress = Functions.Texture2_SetPrimaries;
-        return callPI(This, primaries, __functionAddress);
-    }
-
-    /** {@code KTX_error_code ktxTexture2_SetPrimaries(ktxTexture2 * This, khr_df_primaries_e primaries)} */
-    @NativeType("KTX_error_code")
-    public static int ktxTexture2_SetPrimaries(@NativeType("ktxTexture2 *") ktxTexture2 This, @NativeType("khr_df_primaries_e") int primaries) {
-        return nktxTexture2_SetPrimaries(This.address(), primaries);
+    public static @NativeType("KTX_error_code") int ktxTexture2_SetPrimaries(@NativeType("ktxTexture2 *") ktxTexture2 This, @NativeType("khr_df_primaries_e") int primaries) {
+        return $.Texture2_SetPrimaries(This.address(), primaries);
     }
 
     // --- [ ktxTexture2_LoadImageData ] ---
 
     /** {@code KTX_error_code ktxTexture2_LoadImageData(ktxTexture2 * This, ktx_uint8_t * pBuffer, ktx_size_t bufSize)} */
-    public static int nktxTexture2_LoadImageData(long This, long pBuffer, long bufSize) {
-        long __functionAddress = Functions.Texture2_LoadImageData;
-        return callPPPI(This, pBuffer, bufSize, __functionAddress);
-    }
-
-    /** {@code KTX_error_code ktxTexture2_LoadImageData(ktxTexture2 * This, ktx_uint8_t * pBuffer, ktx_size_t bufSize)} */
-    @NativeType("KTX_error_code")
-    public static int ktxTexture2_LoadImageData(@NativeType("ktxTexture2 *") ktxTexture2 This, @NativeType("ktx_uint8_t *") ByteBuffer pBuffer) {
-        return nktxTexture2_LoadImageData(This.address(), memAddress(pBuffer), pBuffer.remaining());
+    public static @NativeType("KTX_error_code") int ktxTexture2_LoadImageData(@NativeType("ktxTexture2 *") ktxTexture2 This, @NativeType("ktx_uint8_t *") ByteBuffer pBuffer) {
+        return $.Texture2_LoadImageData(This.address(), memAddress(pBuffer), (long)pBuffer.remaining());
     }
 
     // --- [ ktxTexture2_LoadDeflatedImageData ] ---
 
     /** {@code KTX_error_code ktxTexture2_LoadDeflatedImageData(ktxTexture2 * This, ktx_uint8_t * pBuffer, ktx_size_t bufSize)} */
-    public static int nktxTexture2_LoadDeflatedImageData(long This, long pBuffer, long bufSize) {
-        long __functionAddress = Functions.Texture2_LoadDeflatedImageData;
-        return callPPPI(This, pBuffer, bufSize, __functionAddress);
-    }
-
-    /** {@code KTX_error_code ktxTexture2_LoadDeflatedImageData(ktxTexture2 * This, ktx_uint8_t * pBuffer, ktx_size_t bufSize)} */
-    @NativeType("KTX_error_code")
-    public static int ktxTexture2_LoadDeflatedImageData(@NativeType("ktxTexture2 *") ktxTexture2 This, @NativeType("ktx_uint8_t *") ByteBuffer pBuffer) {
-        return nktxTexture2_LoadDeflatedImageData(This.address(), memAddress(pBuffer), pBuffer.remaining());
+    public static @NativeType("KTX_error_code") int ktxTexture2_LoadDeflatedImageData(@NativeType("ktxTexture2 *") ktxTexture2 This, @NativeType("ktx_uint8_t *") ByteBuffer pBuffer) {
+        return $.Texture2_LoadDeflatedImageData(This.address(), memAddress(pBuffer), (long)pBuffer.remaining());
     }
 
     // --- [ ktxTexture2_WriteToNamedFile ] ---
 
     /** {@code KTX_error_code ktxTexture2_WriteToNamedFile(ktxTexture2 * This, char const * const dstname)} */
-    public static int nktxTexture2_WriteToNamedFile(long This, long dstname) {
-        long __functionAddress = Functions.Texture2_WriteToNamedFile;
-        return callPPI(This, dstname, __functionAddress);
-    }
-
-    /** {@code KTX_error_code ktxTexture2_WriteToNamedFile(ktxTexture2 * This, char const * const dstname)} */
-    @NativeType("KTX_error_code")
-    public static int ktxTexture2_WriteToNamedFile(@NativeType("ktxTexture2 *") ktxTexture2 This, @NativeType("char const * const") ByteBuffer dstname) {
+    public static @NativeType("KTX_error_code") int ktxTexture2_WriteToNamedFile(@NativeType("ktxTexture2 *") ktxTexture2 This, @NativeType("char const * const") ByteBuffer dstname) {
         if (CHECKS) {
             checkNT1(dstname);
         }
-        return nktxTexture2_WriteToNamedFile(This.address(), memAddress(dstname));
+        return $.Texture2_WriteToNamedFile(This.address(), memAddress(dstname));
     }
 
     /** {@code KTX_error_code ktxTexture2_WriteToNamedFile(ktxTexture2 * This, char const * const dstname)} */
-    @NativeType("KTX_error_code")
-    public static int ktxTexture2_WriteToNamedFile(@NativeType("ktxTexture2 *") ktxTexture2 This, @NativeType("char const * const") CharSequence dstname) {
-        MemoryStack stack = stackGet(); int stackPointer = stack.getPointer();
+    public static @NativeType("KTX_error_code") int ktxTexture2_WriteToNamedFile(@NativeType("ktxTexture2 *") ktxTexture2 This, @NativeType("char const * const") CharSequence dstname) {
+        var stack = stackGet();
+        var stackPointer = stack.getPointer();
         try {
             stack.nUTF8(dstname, true);
-            long dstnameEncoded = stack.getPointerAddress();
-            return nktxTexture2_WriteToNamedFile(This.address(), dstnameEncoded);
+            var dstnameEncoded = stack.getPointerAddress();
+            return $.Texture2_WriteToNamedFile(This.address(), dstnameEncoded);
         } finally {
             stack.setPointer(stackPointer);
         }
@@ -1338,269 +928,146 @@ public class KTX {
     // --- [ ktxTexture2_WriteToMemory ] ---
 
     /** {@code KTX_error_code ktxTexture2_WriteToMemory(ktxTexture2 * This, ktx_uint8_t ** bytes, ktx_size_t * size)} */
-    public static int nktxTexture2_WriteToMemory(long This, long bytes, long size) {
-        long __functionAddress = Functions.Texture2_WriteToMemory;
-        return callPPPI(This, bytes, size, __functionAddress);
-    }
-
-    /** {@code KTX_error_code ktxTexture2_WriteToMemory(ktxTexture2 * This, ktx_uint8_t ** bytes, ktx_size_t * size)} */
-    @NativeType("KTX_error_code")
-    public static int ktxTexture2_WriteToMemory(@NativeType("ktxTexture2 *") ktxTexture2 This, @NativeType("ktx_uint8_t **") PointerBuffer bytes, @NativeType("ktx_size_t *") PointerBuffer size) {
+    public static @NativeType("KTX_error_code") int ktxTexture2_WriteToMemory(@NativeType("ktxTexture2 *") ktxTexture2 This, @NativeType("ktx_uint8_t **") PointerBuffer bytes, @NativeType("ktx_size_t *") PointerBuffer size) {
         if (CHECKS) {
             check(bytes, 1);
             check(size, 1);
         }
-        return nktxTexture2_WriteToMemory(This.address(), memAddress(bytes), memAddress(size));
+        return $.Texture2_WriteToMemory(This.address(), memAddress(bytes), memAddress(size));
     }
 
     // --- [ ktxTexture2_WriteToStream ] ---
 
     /** {@code KTX_error_code ktxTexture2_WriteToStream(ktxTexture2 * This, struct ktxStream * dststr)} */
-    public static int nktxTexture2_WriteToStream(long This, long dststr) {
-        long __functionAddress = Functions.Texture2_WriteToStream;
-        return callPPI(This, dststr, __functionAddress);
-    }
-
-    /** {@code KTX_error_code ktxTexture2_WriteToStream(ktxTexture2 * This, struct ktxStream * dststr)} */
-    @NativeType("KTX_error_code")
-    public static int ktxTexture2_WriteToStream(@NativeType("ktxTexture2 *") ktxTexture2 This, @NativeType("struct ktxStream *") ktxStream dststr) {
-        return nktxTexture2_WriteToStream(This.address(), dststr.address());
+    public static @NativeType("KTX_error_code") int ktxTexture2_WriteToStream(@NativeType("ktxTexture2 *") ktxTexture2 This, @NativeType("struct ktxStream *") ktxStream dststr) {
+        return $.Texture2_WriteToStream(This.address(), dststr.address());
     }
 
     // --- [ ktxTexture2_CompressAstcEx ] ---
 
     /** {@code KTX_error_code ktxTexture2_CompressAstcEx(ktxTexture2 * This, ktxAstcParams * params)} */
-    public static int nktxTexture2_CompressAstcEx(long This, long params) {
-        long __functionAddress = Functions.Texture2_CompressAstcEx;
-        if (CHECKS) {
-            check(__functionAddress);
-        }
-        return callPPI(This, params, __functionAddress);
-    }
-
-    /** {@code KTX_error_code ktxTexture2_CompressAstcEx(ktxTexture2 * This, ktxAstcParams * params)} */
-    @NativeType("KTX_error_code")
-    public static int ktxTexture2_CompressAstcEx(@NativeType("ktxTexture2 *") ktxTexture2 This, @NativeType("ktxAstcParams *") ktxAstcParams params) {
-        return nktxTexture2_CompressAstcEx(This.address(), params.address());
+    public static @NativeType("KTX_error_code") int ktxTexture2_CompressAstcEx(@NativeType("ktxTexture2 *") ktxTexture2 This, @NativeType("ktxAstcParams *") ktxAstcParams params) {
+        return $.Texture2_CompressAstcEx(This.address(), params.address());
     }
 
     // --- [ ktxTexture2_DecodeAstc ] ---
 
     /** {@code KTX_error_code ktxTexture2_DecodeAstc(ktxTexture2 * This)} */
-    public static int nktxTexture2_DecodeAstc(long This) {
-        long __functionAddress = Functions.Texture2_DecodeAstc;
-        return callPI(This, __functionAddress);
-    }
-
-    /** {@code KTX_error_code ktxTexture2_DecodeAstc(ktxTexture2 * This)} */
-    @NativeType("KTX_error_code")
-    public static int ktxTexture2_DecodeAstc(@NativeType("ktxTexture2 *") ktxTexture2 This) {
-        return nktxTexture2_DecodeAstc(This.address());
+    public static @NativeType("KTX_error_code") int ktxTexture2_DecodeAstc(@NativeType("ktxTexture2 *") ktxTexture2 This) {
+        return $.Texture2_DecodeAstc(This.address());
     }
 
     // --- [ ktxTexture2_CompressAstc ] ---
 
     /** {@code KTX_error_code ktxTexture2_CompressAstc(ktxTexture2 * This, ktx_uint32_t quality)} */
-    public static int nktxTexture2_CompressAstc(long This, int quality) {
-        long __functionAddress = Functions.Texture2_CompressAstc;
-        if (CHECKS) {
-            check(__functionAddress);
-        }
-        return callPI(This, quality, __functionAddress);
-    }
-
-    /** {@code KTX_error_code ktxTexture2_CompressAstc(ktxTexture2 * This, ktx_uint32_t quality)} */
-    @NativeType("KTX_error_code")
-    public static int ktxTexture2_CompressAstc(@NativeType("ktxTexture2 *") ktxTexture2 This, @NativeType("ktx_uint32_t") int quality) {
-        return nktxTexture2_CompressAstc(This.address(), quality);
+    public static @NativeType("KTX_error_code") int ktxTexture2_CompressAstc(@NativeType("ktxTexture2 *") ktxTexture2 This, @NativeType("ktx_uint32_t") int quality) {
+        return $.Texture2_CompressAstc(This.address(), quality);
     }
 
     // --- [ ktxTexture2_CompressBasisEx ] ---
 
     /** {@code KTX_error_code ktxTexture2_CompressBasisEx(ktxTexture2 * This, ktxBasisParams * params)} */
-    public static int nktxTexture2_CompressBasisEx(long This, long params) {
-        long __functionAddress = Functions.Texture2_CompressBasisEx;
-        if (CHECKS) {
-            check(__functionAddress);
-        }
-        return callPPI(This, params, __functionAddress);
-    }
-
-    /** {@code KTX_error_code ktxTexture2_CompressBasisEx(ktxTexture2 * This, ktxBasisParams * params)} */
-    @NativeType("KTX_error_code")
-    public static int ktxTexture2_CompressBasisEx(@NativeType("ktxTexture2 *") ktxTexture2 This, @NativeType("ktxBasisParams *") ktxBasisParams params) {
-        return nktxTexture2_CompressBasisEx(This.address(), params.address());
+    public static @NativeType("KTX_error_code") int ktxTexture2_CompressBasisEx(@NativeType("ktxTexture2 *") ktxTexture2 This, @NativeType("ktxBasisParams *") ktxBasisParams params) {
+        return $.Texture2_CompressBasisEx(This.address(), params.address());
     }
 
     // --- [ ktxTexture2_TranscodeBasis ] ---
 
     /** {@code KTX_error_code ktxTexture2_TranscodeBasis(ktxTexture2 * This, ktx_transcode_fmt_e fmt, ktx_transcode_flags transcodeFlags)} */
-    public static int nktxTexture2_TranscodeBasis(long This, int fmt, int transcodeFlags) {
-        long __functionAddress = Functions.Texture2_TranscodeBasis;
-        return callPI(This, fmt, transcodeFlags, __functionAddress);
-    }
-
-    /** {@code KTX_error_code ktxTexture2_TranscodeBasis(ktxTexture2 * This, ktx_transcode_fmt_e fmt, ktx_transcode_flags transcodeFlags)} */
-    @NativeType("KTX_error_code")
-    public static int ktxTexture2_TranscodeBasis(@NativeType("ktxTexture2 *") ktxTexture2 This, @NativeType("ktx_transcode_fmt_e") int fmt, @NativeType("ktx_transcode_flags") int transcodeFlags) {
-        return nktxTexture2_TranscodeBasis(This.address(), fmt, transcodeFlags);
+    public static @NativeType("KTX_error_code") int ktxTexture2_TranscodeBasis(@NativeType("ktxTexture2 *") ktxTexture2 This, @NativeType("ktx_transcode_fmt_e") int fmt, @NativeType("ktx_transcode_flags") int transcodeFlags) {
+        return $.Texture2_TranscodeBasis(This.address(), fmt, transcodeFlags);
     }
 
     // --- [ ktxErrorString ] ---
 
     /** {@code char const * ktxErrorString(KTX_error_code error)} */
-    public static long nktxErrorString(int error) {
-        long __functionAddress = Functions.ErrorString;
-        return callP(error, __functionAddress);
-    }
-
-    /** {@code char const * ktxErrorString(KTX_error_code error)} */
-    @NativeType("char const *")
-    public static @Nullable String ktxErrorString(@NativeType("KTX_error_code") int error) {
-        long __result = nktxErrorString(error);
+    public static @Nullable @NativeType("char const *") String ktxErrorString(@NativeType("KTX_error_code") int error) {
+        var __result = $.ErrorString(error);
         return memASCIISafe(__result);
     }
 
     // --- [ ktxSupercompressionSchemeString ] ---
 
     /** {@code char const * ktxSupercompressionSchemeString(ktxSupercmpScheme scheme)} */
-    public static long nktxSupercompressionSchemeString(int scheme) {
-        long __functionAddress = Functions.SupercompressionSchemeString;
-        return callP(scheme, __functionAddress);
-    }
-
-    /** {@code char const * ktxSupercompressionSchemeString(ktxSupercmpScheme scheme)} */
-    @NativeType("char const *")
-    public static @Nullable String ktxSupercompressionSchemeString(@NativeType("ktxSupercmpScheme") int scheme) {
-        long __result = nktxSupercompressionSchemeString(scheme);
+    public static @Nullable @NativeType("char const *") String ktxSupercompressionSchemeString(@NativeType("ktxSupercmpScheme") int scheme) {
+        var __result = $.SupercompressionSchemeString(scheme);
         return memASCIISafe(__result);
     }
 
     // --- [ ktxTranscodeFormatString ] ---
 
     /** {@code char const * ktxTranscodeFormatString(ktx_transcode_fmt_e format)} */
-    public static long nktxTranscodeFormatString(int format) {
-        long __functionAddress = Functions.TranscodeFormatString;
-        return callP(format, __functionAddress);
-    }
-
-    /** {@code char const * ktxTranscodeFormatString(ktx_transcode_fmt_e format)} */
-    @NativeType("char const *")
-    public static @Nullable String ktxTranscodeFormatString(@NativeType("ktx_transcode_fmt_e") int format) {
-        long __result = nktxTranscodeFormatString(format);
+    public static @Nullable @NativeType("char const *") String ktxTranscodeFormatString(@NativeType("ktx_transcode_fmt_e") int format) {
+        var __result = $.TranscodeFormatString(format);
         return memASCIISafe(__result);
     }
 
     // --- [ ktxHashList_Create ] ---
 
     /** {@code KTX_error_code ktxHashList_Create(ktxHashList** ppHl)} */
-    public static int nktxHashList_Create(long ppHl) {
-        long __functionAddress = Functions.HashList_Create;
-        return callPI(ppHl, __functionAddress);
-    }
-
-    /** {@code KTX_error_code ktxHashList_Create(ktxHashList** ppHl)} */
-    @NativeType("KTX_error_code")
-    public static int ktxHashList_Create(@NativeType("ktxHashList**") PointerBuffer ppHl) {
+    public static @NativeType("KTX_error_code") int ktxHashList_Create(@NativeType("ktxHashList**") PointerBuffer ppHl) {
         if (CHECKS) {
             check(ppHl, 1);
         }
-        return nktxHashList_Create(memAddress(ppHl));
+        return $.HashList_Create(memAddress(ppHl));
     }
 
     // --- [ ktxHashList_CreateCopy ] ---
 
     /** {@code KTX_error_code ktxHashList_CreateCopy(ktxHashList** ppHl, ktxHashList orig)} */
-    public static int nktxHashList_CreateCopy(long ppHl, long orig) {
-        long __functionAddress = Functions.HashList_CreateCopy;
-        if (CHECKS) {
-            check(orig);
-        }
-        return callPPI(ppHl, orig, __functionAddress);
-    }
-
-    /** {@code KTX_error_code ktxHashList_CreateCopy(ktxHashList** ppHl, ktxHashList orig)} */
-    @NativeType("KTX_error_code")
-    public static int ktxHashList_CreateCopy(@NativeType("ktxHashList**") PointerBuffer ppHl, @NativeType("ktxHashList") long orig) {
+    public static @NativeType("KTX_error_code") int ktxHashList_CreateCopy(@NativeType("ktxHashList**") PointerBuffer ppHl, @NativeType("ktxHashList") long orig) {
         if (CHECKS) {
             check(ppHl, 1);
         }
-        return nktxHashList_CreateCopy(memAddress(ppHl), orig);
+        return $.HashList_CreateCopy(memAddress(ppHl), orig);
     }
 
     // --- [ ktxHashList_Construct ] ---
 
     /** {@code void ktxHashList_Construct(ktxHashList* pHl)} */
     public static void ktxHashList_Construct(@NativeType("ktxHashList*") long pHl) {
-        long __functionAddress = Functions.HashList_Construct;
-        if (CHECKS) {
-            check(pHl);
-        }
-        callPV(pHl, __functionAddress);
+        $.HashList_Construct(pHl);
     }
 
     // --- [ ktxHashList_ConstructCopy ] ---
 
     /** {@code void ktxHashList_ConstructCopy(ktxHashList* pHl, ktxHashList orig)} */
     public static void ktxHashList_ConstructCopy(@NativeType("ktxHashList*") long pHl, @NativeType("ktxHashList") long orig) {
-        long __functionAddress = Functions.HashList_ConstructCopy;
-        if (CHECKS) {
-            check(pHl);
-            check(orig);
-        }
-        callPPV(pHl, orig, __functionAddress);
+        $.HashList_ConstructCopy(pHl, orig);
     }
 
     // --- [ ktxHashList_Destroy ] ---
 
     /** {@code void ktxHashList_Destroy(ktxHashList* head)} */
     public static void ktxHashList_Destroy(@NativeType("ktxHashList*") long head) {
-        long __functionAddress = Functions.HashList_Destroy;
-        if (CHECKS) {
-            check(head);
-        }
-        callPV(head, __functionAddress);
+        $.HashList_Destroy(head);
     }
 
     // --- [ ktxHashList_Destruct ] ---
 
     /** {@code void ktxHashList_Destruct(ktxHashList* head)} */
     public static void ktxHashList_Destruct(@NativeType("ktxHashList*") long head) {
-        long __functionAddress = Functions.HashList_Destruct;
-        if (CHECKS) {
-            check(head);
-        }
-        callPV(head, __functionAddress);
+        $.HashList_Destruct(head);
     }
 
     // --- [ ktxHashList_AddKVPair ] ---
 
     /** {@code KTX_error_code ktxHashList_AddKVPair(ktxHashList* pHead, char const * key, unsigned int valueLen, void const * value)} */
-    public static int nktxHashList_AddKVPair(long pHead, long key, int valueLen, long value) {
-        long __functionAddress = Functions.HashList_AddKVPair;
-        if (CHECKS) {
-            check(pHead);
-        }
-        return callPPPI(pHead, key, valueLen, value, __functionAddress);
-    }
-
-    /** {@code KTX_error_code ktxHashList_AddKVPair(ktxHashList* pHead, char const * key, unsigned int valueLen, void const * value)} */
-    @NativeType("KTX_error_code")
-    public static int ktxHashList_AddKVPair(@NativeType("ktxHashList*") long pHead, @NativeType("char const *") ByteBuffer key, @NativeType("void const *") ByteBuffer value) {
+    public static @NativeType("KTX_error_code") int ktxHashList_AddKVPair(@NativeType("ktxHashList*") long pHead, @NativeType("char const *") ByteBuffer key, @NativeType("void const *") ByteBuffer value) {
         if (CHECKS) {
             checkNT1(key);
         }
-        return nktxHashList_AddKVPair(pHead, memAddress(key), value.remaining(), memAddress(value));
+        return $.HashList_AddKVPair(pHead, memAddress(key), value.remaining(), memAddress(value));
     }
 
     /** {@code KTX_error_code ktxHashList_AddKVPair(ktxHashList* pHead, char const * key, unsigned int valueLen, void const * value)} */
-    @NativeType("KTX_error_code")
-    public static int ktxHashList_AddKVPair(@NativeType("ktxHashList*") long pHead, @NativeType("char const *") CharSequence key, @NativeType("void const *") ByteBuffer value) {
-        MemoryStack stack = stackGet(); int stackPointer = stack.getPointer();
+    public static @NativeType("KTX_error_code") int ktxHashList_AddKVPair(@NativeType("ktxHashList*") long pHead, @NativeType("char const *") CharSequence key, @NativeType("void const *") ByteBuffer value) {
+        var stack = stackGet();
+        var stackPointer = stack.getPointer();
         try {
             stack.nUTF8(key, true);
-            long keyEncoded = stack.getPointerAddress();
-            return nktxHashList_AddKVPair(pHead, keyEncoded, value.remaining(), memAddress(value));
+            var keyEncoded = stack.getPointerAddress();
+            return $.HashList_AddKVPair(pHead, keyEncoded, value.remaining(), memAddress(value));
         } finally {
             stack.setPointer(stackPointer);
         }
@@ -1609,44 +1076,28 @@ public class KTX {
     // --- [ ktxHashList_DeleteEntry ] ---
 
     /** {@code KTX_error_code ktxHashList_DeleteEntry(ktxHashList* pHead, ktxHashListEntry * pEntry)} */
-    @NativeType("KTX_error_code")
-    public static int ktxHashList_DeleteEntry(@NativeType("ktxHashList*") long pHead, @NativeType("ktxHashListEntry *") long pEntry) {
-        long __functionAddress = Functions.HashList_DeleteEntry;
-        if (CHECKS) {
-            check(pHead);
-            check(pEntry);
-        }
-        return callPPI(pHead, pEntry, __functionAddress);
+    public static @NativeType("KTX_error_code") int ktxHashList_DeleteEntry(@NativeType("ktxHashList*") long pHead, @NativeType("ktxHashListEntry *") long pEntry) {
+        return $.HashList_DeleteEntry(pHead, pEntry);
     }
 
     // --- [ ktxHashList_DeleteKVPair ] ---
 
     /** {@code KTX_error_code ktxHashList_DeleteKVPair(ktxHashList* pHead, char const * key)} */
-    public static int nktxHashList_DeleteKVPair(long pHead, long key) {
-        long __functionAddress = Functions.HashList_DeleteKVPair;
-        if (CHECKS) {
-            check(pHead);
-        }
-        return callPPI(pHead, key, __functionAddress);
-    }
-
-    /** {@code KTX_error_code ktxHashList_DeleteKVPair(ktxHashList* pHead, char const * key)} */
-    @NativeType("KTX_error_code")
-    public static int ktxHashList_DeleteKVPair(@NativeType("ktxHashList*") long pHead, @NativeType("char const *") ByteBuffer key) {
+    public static @NativeType("KTX_error_code") int ktxHashList_DeleteKVPair(@NativeType("ktxHashList*") long pHead, @NativeType("char const *") ByteBuffer key) {
         if (CHECKS) {
             checkNT1(key);
         }
-        return nktxHashList_DeleteKVPair(pHead, memAddress(key));
+        return $.HashList_DeleteKVPair(pHead, memAddress(key));
     }
 
     /** {@code KTX_error_code ktxHashList_DeleteKVPair(ktxHashList* pHead, char const * key)} */
-    @NativeType("KTX_error_code")
-    public static int ktxHashList_DeleteKVPair(@NativeType("ktxHashList*") long pHead, @NativeType("char const *") CharSequence key) {
-        MemoryStack stack = stackGet(); int stackPointer = stack.getPointer();
+    public static @NativeType("KTX_error_code") int ktxHashList_DeleteKVPair(@NativeType("ktxHashList*") long pHead, @NativeType("char const *") CharSequence key) {
+        var stack = stackGet();
+        var stackPointer = stack.getPointer();
         try {
             stack.nUTF8(key, true);
-            long keyEncoded = stack.getPointerAddress();
-            return nktxHashList_DeleteKVPair(pHead, keyEncoded);
+            var keyEncoded = stack.getPointerAddress();
+            return $.HashList_DeleteKVPair(pHead, keyEncoded);
         } finally {
             stack.setPointer(stackPointer);
         }
@@ -1655,35 +1106,25 @@ public class KTX {
     // --- [ ktxHashList_FindEntry ] ---
 
     /** {@code KTX_error_code ktxHashList_FindEntry(ktxHashList* pHead, char const * key, ktxHashListEntry ** ppEntry)} */
-    public static int nktxHashList_FindEntry(long pHead, long key, long ppEntry) {
-        long __functionAddress = Functions.HashList_FindEntry;
-        if (CHECKS) {
-            check(pHead);
-        }
-        return callPPPI(pHead, key, ppEntry, __functionAddress);
-    }
-
-    /** {@code KTX_error_code ktxHashList_FindEntry(ktxHashList* pHead, char const * key, ktxHashListEntry ** ppEntry)} */
-    @NativeType("KTX_error_code")
-    public static int ktxHashList_FindEntry(@NativeType("ktxHashList*") long pHead, @NativeType("char const *") ByteBuffer key, @NativeType("ktxHashListEntry **") PointerBuffer ppEntry) {
+    public static @NativeType("KTX_error_code") int ktxHashList_FindEntry(@NativeType("ktxHashList*") long pHead, @NativeType("char const *") ByteBuffer key, @NativeType("ktxHashListEntry **") PointerBuffer ppEntry) {
         if (CHECKS) {
             checkNT1(key);
             check(ppEntry, 1);
         }
-        return nktxHashList_FindEntry(pHead, memAddress(key), memAddress(ppEntry));
+        return $.HashList_FindEntry(pHead, memAddress(key), memAddress(ppEntry));
     }
 
     /** {@code KTX_error_code ktxHashList_FindEntry(ktxHashList* pHead, char const * key, ktxHashListEntry ** ppEntry)} */
-    @NativeType("KTX_error_code")
-    public static int ktxHashList_FindEntry(@NativeType("ktxHashList*") long pHead, @NativeType("char const *") CharSequence key, @NativeType("ktxHashListEntry **") PointerBuffer ppEntry) {
+    public static @NativeType("KTX_error_code") int ktxHashList_FindEntry(@NativeType("ktxHashList*") long pHead, @NativeType("char const *") CharSequence key, @NativeType("ktxHashListEntry **") PointerBuffer ppEntry) {
         if (CHECKS) {
             check(ppEntry, 1);
         }
-        MemoryStack stack = stackGet(); int stackPointer = stack.getPointer();
+        var stack = stackGet();
+        var stackPointer = stack.getPointer();
         try {
             stack.nUTF8(key, true);
-            long keyEncoded = stack.getPointerAddress();
-            return nktxHashList_FindEntry(pHead, keyEncoded, memAddress(ppEntry));
+            var keyEncoded = stack.getPointerAddress();
+            return $.HashList_FindEntry(pHead, keyEncoded, memAddress(ppEntry));
         } finally {
             stack.setPointer(stackPointer);
         }
@@ -1692,37 +1133,27 @@ public class KTX {
     // --- [ ktxHashList_FindValue ] ---
 
     /** {@code KTX_error_code ktxHashList_FindValue(ktxHashList* pHead, char const * key, unsigned int * pValueLen, void ** pValue)} */
-    public static int nktxHashList_FindValue(long pHead, long key, long pValueLen, long pValue) {
-        long __functionAddress = Functions.HashList_FindValue;
-        if (CHECKS) {
-            check(pHead);
-        }
-        return callPPPPI(pHead, key, pValueLen, pValue, __functionAddress);
-    }
-
-    /** {@code KTX_error_code ktxHashList_FindValue(ktxHashList* pHead, char const * key, unsigned int * pValueLen, void ** pValue)} */
-    @NativeType("KTX_error_code")
-    public static int ktxHashList_FindValue(@NativeType("ktxHashList*") long pHead, @NativeType("char const *") ByteBuffer key, @NativeType("unsigned int *") IntBuffer pValueLen, @NativeType("void **") PointerBuffer pValue) {
+    public static @NativeType("KTX_error_code") int ktxHashList_FindValue(@NativeType("ktxHashList*") long pHead, @NativeType("char const *") ByteBuffer key, @NativeType("unsigned int *") IntBuffer pValueLen, @NativeType("void **") PointerBuffer pValue) {
         if (CHECKS) {
             checkNT1(key);
             check(pValueLen, 1);
             check(pValue, 1);
         }
-        return nktxHashList_FindValue(pHead, memAddress(key), memAddress(pValueLen), memAddress(pValue));
+        return $.HashList_FindValue(pHead, memAddress(key), memAddress(pValueLen), memAddress(pValue));
     }
 
     /** {@code KTX_error_code ktxHashList_FindValue(ktxHashList* pHead, char const * key, unsigned int * pValueLen, void ** pValue)} */
-    @NativeType("KTX_error_code")
-    public static int ktxHashList_FindValue(@NativeType("ktxHashList*") long pHead, @NativeType("char const *") CharSequence key, @NativeType("unsigned int *") IntBuffer pValueLen, @NativeType("void **") PointerBuffer pValue) {
+    public static @NativeType("KTX_error_code") int ktxHashList_FindValue(@NativeType("ktxHashList*") long pHead, @NativeType("char const *") CharSequence key, @NativeType("unsigned int *") IntBuffer pValueLen, @NativeType("void **") PointerBuffer pValue) {
         if (CHECKS) {
             check(pValueLen, 1);
             check(pValue, 1);
         }
-        MemoryStack stack = stackGet(); int stackPointer = stack.getPointer();
+        var stack = stackGet();
+        var stackPointer = stack.getPointer();
         try {
             stack.nUTF8(key, true);
-            long keyEncoded = stack.getPointerAddress();
-            return nktxHashList_FindValue(pHead, keyEncoded, memAddress(pValueLen), memAddress(pValue));
+            var keyEncoded = stack.getPointerAddress();
+            return $.HashList_FindValue(pHead, keyEncoded, memAddress(pValueLen), memAddress(pValue));
         } finally {
             stack.setPointer(stackPointer);
         }
@@ -1731,132 +1162,75 @@ public class KTX {
     // --- [ ktxHashList_Next ] ---
 
     /** {@code ktxHashListEntry * ktxHashList_Next(ktxHashListEntry * entry)} */
-    @NativeType("ktxHashListEntry *")
-    public static long ktxHashList_Next(@NativeType("ktxHashListEntry *") long entry) {
-        long __functionAddress = Functions.HashList_Next;
-        if (CHECKS) {
-            check(entry);
-        }
-        return callPP(entry, __functionAddress);
+    public static @NativeType("ktxHashListEntry *") long ktxHashList_Next(@NativeType("ktxHashListEntry *") long entry) {
+        return $.HashList_Next(entry);
     }
 
     // --- [ ktxHashList_Sort ] ---
 
     /** {@code KTX_error_code ktxHashList_Sort(ktxHashList* pHead)} */
-    @NativeType("KTX_error_code")
-    public static int ktxHashList_Sort(@NativeType("ktxHashList*") long pHead) {
-        long __functionAddress = Functions.HashList_Sort;
-        if (CHECKS) {
-            check(pHead);
-        }
-        return callPI(pHead, __functionAddress);
+    public static @NativeType("KTX_error_code") int ktxHashList_Sort(@NativeType("ktxHashList*") long pHead) {
+        return $.HashList_Sort(pHead);
     }
 
     // --- [ ktxHashList_Serialize ] ---
 
     /** {@code KTX_error_code ktxHashList_Serialize(ktxHashList* pHead, unsigned int * kvdLen, unsigned char ** kvd)} */
-    public static int nktxHashList_Serialize(long pHead, long kvdLen, long kvd) {
-        long __functionAddress = Functions.HashList_Serialize;
-        if (CHECKS) {
-            check(pHead);
-        }
-        return callPPPI(pHead, kvdLen, kvd, __functionAddress);
-    }
-
-    /** {@code KTX_error_code ktxHashList_Serialize(ktxHashList* pHead, unsigned int * kvdLen, unsigned char ** kvd)} */
-    @NativeType("KTX_error_code")
-    public static int ktxHashList_Serialize(@NativeType("ktxHashList*") long pHead, @NativeType("unsigned int *") IntBuffer kvdLen, @NativeType("unsigned char **") PointerBuffer kvd) {
+    public static @NativeType("KTX_error_code") int ktxHashList_Serialize(@NativeType("ktxHashList*") long pHead, @NativeType("unsigned int *") IntBuffer kvdLen, @NativeType("unsigned char **") PointerBuffer kvd) {
         if (CHECKS) {
             check(kvdLen, 1);
             check(kvd, 1);
         }
-        return nktxHashList_Serialize(pHead, memAddress(kvdLen), memAddress(kvd));
+        return $.HashList_Serialize(pHead, memAddress(kvdLen), memAddress(kvd));
     }
 
     // --- [ ktxHashList_Deserialize ] ---
 
     /** {@code KTX_error_code ktxHashList_Deserialize(ktxHashList* pHead, unsigned int kvdLen, void * kvd)} */
-    public static int nktxHashList_Deserialize(long pHead, int kvdLen, long kvd) {
-        long __functionAddress = Functions.HashList_Deserialize;
-        if (CHECKS) {
-            check(pHead);
-        }
-        return callPPI(pHead, kvdLen, kvd, __functionAddress);
-    }
-
-    /** {@code KTX_error_code ktxHashList_Deserialize(ktxHashList* pHead, unsigned int kvdLen, void * kvd)} */
-    @NativeType("KTX_error_code")
-    public static int ktxHashList_Deserialize(@NativeType("ktxHashList*") long pHead, @NativeType("void *") ByteBuffer kvd) {
-        return nktxHashList_Deserialize(pHead, kvd.remaining(), memAddress(kvd));
+    public static @NativeType("KTX_error_code") int ktxHashList_Deserialize(@NativeType("ktxHashList*") long pHead, @NativeType("void *") ByteBuffer kvd) {
+        return $.HashList_Deserialize(pHead, kvd.remaining(), memAddress(kvd));
     }
 
     // --- [ ktxHashListEntry_GetKey ] ---
 
     /** {@code KTX_error_code ktxHashListEntry_GetKey(ktxHashListEntry * This, unsigned int * pKeyLen, char ** ppKey)} */
-    public static int nktxHashListEntry_GetKey(long This, long pKeyLen, long ppKey) {
-        long __functionAddress = Functions.HashListEntry_GetKey;
-        if (CHECKS) {
-            check(This);
-        }
-        return callPPPI(This, pKeyLen, ppKey, __functionAddress);
-    }
-
-    /** {@code KTX_error_code ktxHashListEntry_GetKey(ktxHashListEntry * This, unsigned int * pKeyLen, char ** ppKey)} */
-    @NativeType("KTX_error_code")
-    public static int ktxHashListEntry_GetKey(@NativeType("ktxHashListEntry *") long This, @NativeType("unsigned int *") IntBuffer pKeyLen, @NativeType("char **") PointerBuffer ppKey) {
+    public static @NativeType("KTX_error_code") int ktxHashListEntry_GetKey(@NativeType("ktxHashListEntry *") long This, @NativeType("unsigned int *") IntBuffer pKeyLen, @NativeType("char **") PointerBuffer ppKey) {
         if (CHECKS) {
             check(pKeyLen, 1);
             check(ppKey, 1);
         }
-        return nktxHashListEntry_GetKey(This, memAddress(pKeyLen), memAddress(ppKey));
+        return $.HashListEntry_GetKey(This, memAddress(pKeyLen), memAddress(ppKey));
     }
 
     // --- [ ktxHashListEntry_GetValue ] ---
 
     /** {@code KTX_error_code ktxHashListEntry_GetValue(ktxHashListEntry * This, unsigned int * pValueLen, void ** ppValue)} */
-    public static int nktxHashListEntry_GetValue(long This, long pValueLen, long ppValue) {
-        long __functionAddress = Functions.HashListEntry_GetValue;
-        if (CHECKS) {
-            check(This);
-        }
-        return callPPPI(This, pValueLen, ppValue, __functionAddress);
-    }
-
-    /** {@code KTX_error_code ktxHashListEntry_GetValue(ktxHashListEntry * This, unsigned int * pValueLen, void ** ppValue)} */
-    @NativeType("KTX_error_code")
-    public static int ktxHashListEntry_GetValue(@NativeType("ktxHashListEntry *") long This, @NativeType("unsigned int *") IntBuffer pValueLen, @NativeType("void **") PointerBuffer ppValue) {
+    public static @NativeType("KTX_error_code") int ktxHashListEntry_GetValue(@NativeType("ktxHashListEntry *") long This, @NativeType("unsigned int *") IntBuffer pValueLen, @NativeType("void **") PointerBuffer ppValue) {
         if (CHECKS) {
             check(pValueLen, 1);
             check(ppValue, 1);
         }
-        return nktxHashListEntry_GetValue(This, memAddress(pValueLen), memAddress(ppValue));
+        return $.HashListEntry_GetValue(This, memAddress(pValueLen), memAddress(ppValue));
     }
 
     // --- [ ktxPrintInfoForNamedFile ] ---
 
     /** {@code KTX_error_code ktxPrintInfoForNamedFile(char const * const filename)} */
-    public static int nktxPrintInfoForNamedFile(long filename) {
-        long __functionAddress = Functions.PrintInfoForNamedFile;
-        return callPI(filename, __functionAddress);
-    }
-
-    /** {@code KTX_error_code ktxPrintInfoForNamedFile(char const * const filename)} */
-    @NativeType("KTX_error_code")
-    public static int ktxPrintInfoForNamedFile(@NativeType("char const * const") ByteBuffer filename) {
+    public static @NativeType("KTX_error_code") int ktxPrintInfoForNamedFile(@NativeType("char const * const") ByteBuffer filename) {
         if (CHECKS) {
             checkNT1(filename);
         }
-        return nktxPrintInfoForNamedFile(memAddress(filename));
+        return $.PrintInfoForNamedFile(memAddress(filename));
     }
 
     /** {@code KTX_error_code ktxPrintInfoForNamedFile(char const * const filename)} */
-    @NativeType("KTX_error_code")
-    public static int ktxPrintInfoForNamedFile(@NativeType("char const * const") CharSequence filename) {
-        MemoryStack stack = stackGet(); int stackPointer = stack.getPointer();
+    public static @NativeType("KTX_error_code") int ktxPrintInfoForNamedFile(@NativeType("char const * const") CharSequence filename) {
+        var stack = stackGet();
+        var stackPointer = stack.getPointer();
         try {
             stack.nUTF8(filename, true);
-            long filenameEncoded = stack.getPointerAddress();
-            return nktxPrintInfoForNamedFile(filenameEncoded);
+            var filenameEncoded = stack.getPointerAddress();
+            return $.PrintInfoForNamedFile(filenameEncoded);
         } finally {
             stack.setPointer(stackPointer);
         }
@@ -1865,70 +1239,42 @@ public class KTX {
     // --- [ ktxPrintInfoForMemory ] ---
 
     /** {@code KTX_error_code ktxPrintInfoForMemory(ktx_uint8_t const * bytes, ktx_size_t size)} */
-    public static int nktxPrintInfoForMemory(long bytes, long size) {
-        long __functionAddress = Functions.PrintInfoForMemory;
-        return callPPI(bytes, size, __functionAddress);
-    }
-
-    /** {@code KTX_error_code ktxPrintInfoForMemory(ktx_uint8_t const * bytes, ktx_size_t size)} */
-    @NativeType("KTX_error_code")
-    public static int ktxPrintInfoForMemory(@NativeType("ktx_uint8_t const *") ByteBuffer bytes) {
-        return nktxPrintInfoForMemory(memAddress(bytes), bytes.remaining());
+    public static @NativeType("KTX_error_code") int ktxPrintInfoForMemory(@NativeType("ktx_uint8_t const *") ByteBuffer bytes) {
+        return $.PrintInfoForMemory(memAddress(bytes), (long)bytes.remaining());
     }
 
     // --- [ ktxPrintKTX1InfoTextForStream ] ---
 
     /** {@code KTX_error_code ktxPrintKTX1InfoTextForStream(struct ktxStream * stream)} */
-    public static int nktxPrintKTX1InfoTextForStream(long stream) {
-        long __functionAddress = Functions.PrintKTX1InfoTextForStream;
-        return callPI(stream, __functionAddress);
-    }
-
-    /** {@code KTX_error_code ktxPrintKTX1InfoTextForStream(struct ktxStream * stream)} */
-    @NativeType("KTX_error_code")
-    public static int ktxPrintKTX1InfoTextForStream(@NativeType("struct ktxStream *") ktxStream stream) {
-        return nktxPrintKTX1InfoTextForStream(stream.address());
+    public static @NativeType("KTX_error_code") int ktxPrintKTX1InfoTextForStream(@NativeType("struct ktxStream *") ktxStream stream) {
+        return $.PrintKTX1InfoTextForStream(stream.address());
     }
 
     // --- [ ktxPrintKTX2InfoTextForMemory ] ---
 
     /** {@code KTX_error_code ktxPrintKTX2InfoTextForMemory(ktx_uint8_t const * bytes, ktx_size_t size)} */
-    public static int nktxPrintKTX2InfoTextForMemory(long bytes, long size) {
-        long __functionAddress = Functions.PrintKTX2InfoTextForMemory;
-        return callPPI(bytes, size, __functionAddress);
-    }
-
-    /** {@code KTX_error_code ktxPrintKTX2InfoTextForMemory(ktx_uint8_t const * bytes, ktx_size_t size)} */
-    @NativeType("KTX_error_code")
-    public static int ktxPrintKTX2InfoTextForMemory(@NativeType("ktx_uint8_t const *") ByteBuffer bytes) {
-        return nktxPrintKTX2InfoTextForMemory(memAddress(bytes), bytes.remaining());
+    public static @NativeType("KTX_error_code") int ktxPrintKTX2InfoTextForMemory(@NativeType("ktx_uint8_t const *") ByteBuffer bytes) {
+        return $.PrintKTX2InfoTextForMemory(memAddress(bytes), (long)bytes.remaining());
     }
 
     // --- [ ktxPrintKTX2InfoTextForNamedFile ] ---
 
     /** {@code KTX_error_code ktxPrintKTX2InfoTextForNamedFile(char const * const filename)} */
-    public static int nktxPrintKTX2InfoTextForNamedFile(long filename) {
-        long __functionAddress = Functions.PrintKTX2InfoTextForNamedFile;
-        return callPI(filename, __functionAddress);
-    }
-
-    /** {@code KTX_error_code ktxPrintKTX2InfoTextForNamedFile(char const * const filename)} */
-    @NativeType("KTX_error_code")
-    public static int ktxPrintKTX2InfoTextForNamedFile(@NativeType("char const * const") ByteBuffer filename) {
+    public static @NativeType("KTX_error_code") int ktxPrintKTX2InfoTextForNamedFile(@NativeType("char const * const") ByteBuffer filename) {
         if (CHECKS) {
             checkNT1(filename);
         }
-        return nktxPrintKTX2InfoTextForNamedFile(memAddress(filename));
+        return $.PrintKTX2InfoTextForNamedFile(memAddress(filename));
     }
 
     /** {@code KTX_error_code ktxPrintKTX2InfoTextForNamedFile(char const * const filename)} */
-    @NativeType("KTX_error_code")
-    public static int ktxPrintKTX2InfoTextForNamedFile(@NativeType("char const * const") CharSequence filename) {
-        MemoryStack stack = stackGet(); int stackPointer = stack.getPointer();
+    public static @NativeType("KTX_error_code") int ktxPrintKTX2InfoTextForNamedFile(@NativeType("char const * const") CharSequence filename) {
+        var stack = stackGet();
+        var stackPointer = stack.getPointer();
         try {
             stack.nUTF8(filename, true);
-            long filenameEncoded = stack.getPointerAddress();
-            return nktxPrintKTX2InfoTextForNamedFile(filenameEncoded);
+            var filenameEncoded = stack.getPointerAddress();
+            return $.PrintKTX2InfoTextForNamedFile(filenameEncoded);
         } finally {
             stack.setPointer(stackPointer);
         }
@@ -1937,56 +1283,35 @@ public class KTX {
     // --- [ ktxPrintKTX2InfoTextForStream ] ---
 
     /** {@code KTX_error_code ktxPrintKTX2InfoTextForStream(struct ktxStream * stream)} */
-    public static int nktxPrintKTX2InfoTextForStream(long stream) {
-        long __functionAddress = Functions.PrintKTX2InfoTextForStream;
-        return callPI(stream, __functionAddress);
-    }
-
-    /** {@code KTX_error_code ktxPrintKTX2InfoTextForStream(struct ktxStream * stream)} */
-    @NativeType("KTX_error_code")
-    public static int ktxPrintKTX2InfoTextForStream(@NativeType("struct ktxStream *") ktxStream stream) {
-        return nktxPrintKTX2InfoTextForStream(stream.address());
+    public static @NativeType("KTX_error_code") int ktxPrintKTX2InfoTextForStream(@NativeType("struct ktxStream *") ktxStream stream) {
+        return $.PrintKTX2InfoTextForStream(stream.address());
     }
 
     // --- [ ktxPrintKTX2InfoJSONForMemory ] ---
 
     /** {@code KTX_error_code ktxPrintKTX2InfoJSONForMemory(ktx_uint8_t const * bytes, ktx_size_t size, ktx_uint32_t base_indent, ktx_uint32_t indent_width, bool minified)} */
-    public static int nktxPrintKTX2InfoJSONForMemory(long bytes, long size, int base_indent, int indent_width, boolean minified) {
-        long __functionAddress = Functions.PrintKTX2InfoJSONForMemory;
-        return callPPI(bytes, size, base_indent, indent_width, minified, __functionAddress);
-    }
-
-    /** {@code KTX_error_code ktxPrintKTX2InfoJSONForMemory(ktx_uint8_t const * bytes, ktx_size_t size, ktx_uint32_t base_indent, ktx_uint32_t indent_width, bool minified)} */
-    @NativeType("KTX_error_code")
-    public static int ktxPrintKTX2InfoJSONForMemory(@NativeType("ktx_uint8_t const *") ByteBuffer bytes, @NativeType("ktx_uint32_t") int base_indent, @NativeType("ktx_uint32_t") int indent_width, @NativeType("bool") boolean minified) {
-        return nktxPrintKTX2InfoJSONForMemory(memAddress(bytes), bytes.remaining(), base_indent, indent_width, minified);
+    public static @NativeType("KTX_error_code") int ktxPrintKTX2InfoJSONForMemory(@NativeType("ktx_uint8_t const *") ByteBuffer bytes, @NativeType("ktx_uint32_t") int base_indent, @NativeType("ktx_uint32_t") int indent_width, @NativeType("bool") boolean minified) {
+        return $.PrintKTX2InfoJSONForMemory(memAddress(bytes), (long)bytes.remaining(), base_indent, indent_width, minified);
     }
 
     // --- [ ktxPrintKTX2InfoJSONForNamedFile ] ---
 
     /** {@code KTX_error_code ktxPrintKTX2InfoJSONForNamedFile(char const * const filename, ktx_uint32_t base_indent, ktx_uint32_t indent_width, bool minified)} */
-    public static int nktxPrintKTX2InfoJSONForNamedFile(long filename, int base_indent, int indent_width, boolean minified) {
-        long __functionAddress = Functions.PrintKTX2InfoJSONForNamedFile;
-        return callPI(filename, base_indent, indent_width, minified, __functionAddress);
-    }
-
-    /** {@code KTX_error_code ktxPrintKTX2InfoJSONForNamedFile(char const * const filename, ktx_uint32_t base_indent, ktx_uint32_t indent_width, bool minified)} */
-    @NativeType("KTX_error_code")
-    public static int ktxPrintKTX2InfoJSONForNamedFile(@NativeType("char const * const") ByteBuffer filename, @NativeType("ktx_uint32_t") int base_indent, @NativeType("ktx_uint32_t") int indent_width, @NativeType("bool") boolean minified) {
+    public static @NativeType("KTX_error_code") int ktxPrintKTX2InfoJSONForNamedFile(@NativeType("char const * const") ByteBuffer filename, @NativeType("ktx_uint32_t") int base_indent, @NativeType("ktx_uint32_t") int indent_width, @NativeType("bool") boolean minified) {
         if (CHECKS) {
             checkNT1(filename);
         }
-        return nktxPrintKTX2InfoJSONForNamedFile(memAddress(filename), base_indent, indent_width, minified);
+        return $.PrintKTX2InfoJSONForNamedFile(memAddress(filename), base_indent, indent_width, minified);
     }
 
     /** {@code KTX_error_code ktxPrintKTX2InfoJSONForNamedFile(char const * const filename, ktx_uint32_t base_indent, ktx_uint32_t indent_width, bool minified)} */
-    @NativeType("KTX_error_code")
-    public static int ktxPrintKTX2InfoJSONForNamedFile(@NativeType("char const * const") CharSequence filename, @NativeType("ktx_uint32_t") int base_indent, @NativeType("ktx_uint32_t") int indent_width, @NativeType("bool") boolean minified) {
-        MemoryStack stack = stackGet(); int stackPointer = stack.getPointer();
+    public static @NativeType("KTX_error_code") int ktxPrintKTX2InfoJSONForNamedFile(@NativeType("char const * const") CharSequence filename, @NativeType("ktx_uint32_t") int base_indent, @NativeType("ktx_uint32_t") int indent_width, @NativeType("bool") boolean minified) {
+        var stack = stackGet();
+        var stackPointer = stack.getPointer();
         try {
             stack.nUTF8(filename, true);
-            long filenameEncoded = stack.getPointerAddress();
-            return nktxPrintKTX2InfoJSONForNamedFile(filenameEncoded, base_indent, indent_width, minified);
+            var filenameEncoded = stack.getPointerAddress();
+            return $.PrintKTX2InfoJSONForNamedFile(filenameEncoded, base_indent, indent_width, minified);
         } finally {
             stack.setPointer(stackPointer);
         }
@@ -1995,15 +1320,187 @@ public class KTX {
     // --- [ ktxPrintKTX2InfoJSONForStream ] ---
 
     /** {@code KTX_error_code ktxPrintKTX2InfoJSONForStream(struct ktxStream * stream, ktx_uint32_t base_indent, ktx_uint32_t indent_width, bool minified)} */
-    public static int nktxPrintKTX2InfoJSONForStream(long stream, int base_indent, int indent_width, boolean minified) {
-        long __functionAddress = Functions.PrintKTX2InfoJSONForStream;
-        return callPI(stream, base_indent, indent_width, minified, __functionAddress);
+    public static @NativeType("KTX_error_code") int ktxPrintKTX2InfoJSONForStream(@NativeType("struct ktxStream *") ktxStream stream, @NativeType("ktx_uint32_t") int base_indent, @NativeType("ktx_uint32_t") int indent_width, @NativeType("bool") boolean minified) {
+        return $.PrintKTX2InfoJSONForStream(stream.address(), base_indent, indent_width, minified);
     }
 
-    /** {@code KTX_error_code ktxPrintKTX2InfoJSONForStream(struct ktxStream * stream, ktx_uint32_t base_indent, ktx_uint32_t indent_width, bool minified)} */
-    @NativeType("KTX_error_code")
-    public static int ktxPrintKTX2InfoJSONForStream(@NativeType("struct ktxStream *") ktxStream stream, @NativeType("ktx_uint32_t") int base_indent, @NativeType("ktx_uint32_t") int indent_width, @NativeType("bool") boolean minified) {
-        return nktxPrintKTX2InfoJSONForStream(stream.address(), base_indent, indent_width, minified);
+    // --- [ ktxDestroy ] ---
+
+    /** {@code void ktxDestroy(ktxTexture * This, void * __functionAddress)} */
+    private static void nktxDestroy(long This, long __functionAddress) {
+        $.Destroy(MemorySegment.ofAddress(__functionAddress), This);
+    }
+
+    /** {@code void ktxDestroy(ktxTexture * This, void * __functionAddress)} */
+    private static void ktxDestroy(@NativeType("ktxTexture *") ktxTexture This, @NativeType("void *") long __functionAddress) {
+        nktxDestroy(This.address(), __functionAddress);
+    }
+
+    // --- [ ktxGetImageOffset ] ---
+
+    /** {@code KTX_error_code ktxGetImageOffset(ktxTexture * This, ktx_uint32_t level, ktx_uint32_t layer, ktx_uint32_t faceSlice, ktx_size_t * pOffset, void * __functionAddress)} */
+    private static int nktxGetImageOffset(long This, int level, int layer, int faceSlice, long pOffset, long __functionAddress) {
+        return $.GetImageOffset(MemorySegment.ofAddress(__functionAddress), This, level, layer, faceSlice, pOffset);
+    }
+
+    /** {@code KTX_error_code ktxGetImageOffset(ktxTexture * This, ktx_uint32_t level, ktx_uint32_t layer, ktx_uint32_t faceSlice, ktx_size_t * pOffset, void * __functionAddress)} */
+    private static @NativeType("KTX_error_code") int ktxGetImageOffset(@NativeType("ktxTexture *") ktxTexture This, @NativeType("ktx_uint32_t") int level, @NativeType("ktx_uint32_t") int layer, @NativeType("ktx_uint32_t") int faceSlice, @NativeType("ktx_size_t *") PointerBuffer pOffset, @NativeType("void *") long __functionAddress) {
+        if (CHECKS) {
+            check(pOffset, 1);
+        }
+        return nktxGetImageOffset(This.address(), level, layer, faceSlice, memAddress(pOffset), __functionAddress);
+    }
+
+    // --- [ ktxGetDataSizeUncompressed ] ---
+
+    /** {@code ktx_size_t ktxGetDataSizeUncompressed(ktxTexture * This, void * __functionAddress)} */
+    private static long nktxGetDataSizeUncompressed(long This, long __functionAddress) {
+        return $.GetDataSizeUncompressed(MemorySegment.ofAddress(__functionAddress), This);
+    }
+
+    /** {@code ktx_size_t ktxGetDataSizeUncompressed(ktxTexture * This, void * __functionAddress)} */
+    private static @NativeType("ktx_size_t") long ktxGetDataSizeUncompressed(@NativeType("ktxTexture *") ktxTexture This, @NativeType("void *") long __functionAddress) {
+        return nktxGetDataSizeUncompressed(This.address(), __functionAddress);
+    }
+
+    // --- [ ktxGetImageSize ] ---
+
+    /** {@code ktx_size_t ktxGetImageSize(ktxTexture * This, ktx_uint32_t level, void * __functionAddress)} */
+    private static long nktxGetImageSize(long This, int level, long __functionAddress) {
+        return $.GetImageSize(MemorySegment.ofAddress(__functionAddress), This, level);
+    }
+
+    /** {@code ktx_size_t ktxGetImageSize(ktxTexture * This, ktx_uint32_t level, void * __functionAddress)} */
+    private static @NativeType("ktx_size_t") long ktxGetImageSize(@NativeType("ktxTexture *") ktxTexture This, @NativeType("ktx_uint32_t") int level, @NativeType("void *") long __functionAddress) {
+        return nktxGetImageSize(This.address(), level, __functionAddress);
+    }
+
+    // --- [ ktxGetLevelSize ] ---
+
+    /** {@code ktx_size_t ktxGetLevelSize(ktxTexture * This, ktx_uint32_t level, void * __functionAddress)} */
+    private static long nktxGetLevelSize(long This, int level, long __functionAddress) {
+        return $.GetLevelSize(MemorySegment.ofAddress(__functionAddress), This, level);
+    }
+
+    /** {@code ktx_size_t ktxGetLevelSize(ktxTexture * This, ktx_uint32_t level, void * __functionAddress)} */
+    private static @NativeType("ktx_size_t") long ktxGetLevelSize(@NativeType("ktxTexture *") ktxTexture This, @NativeType("ktx_uint32_t") int level, @NativeType("void *") long __functionAddress) {
+        return nktxGetLevelSize(This.address(), level, __functionAddress);
+    }
+
+    // --- [ ktxIterateLevels ] ---
+
+    /** {@code KTX_error_code ktxIterateLevels(ktxTexture * This, PFNKTXITERCB iterCb, void * userdata, void * __functionAddress)} */
+    private static int nktxIterateLevels(long This, long iterCb, long userdata, long __functionAddress) {
+        return $.IterateLevels(MemorySegment.ofAddress(__functionAddress), This, iterCb, userdata);
+    }
+
+    /** {@code KTX_error_code ktxIterateLevels(ktxTexture * This, PFNKTXITERCB iterCb, void * userdata, void * __functionAddress)} */
+    private static @NativeType("KTX_error_code") int ktxIterateLevels(@NativeType("ktxTexture *") ktxTexture This, PFNKTXITERCB iterCb, @NativeType("void *") long userdata, @NativeType("void *") long __functionAddress) {
+        return nktxIterateLevels(This.address(), iterCb.address(), userdata, __functionAddress);
+    }
+
+    // --- [ ktxIterateLoadLevelFaces ] ---
+
+    /** {@code KTX_error_code ktxIterateLoadLevelFaces(ktxTexture * This, PFNKTXITERCB iterCb, void * userdata, void * __functionAddress)} */
+    private static int nktxIterateLoadLevelFaces(long This, long iterCb, long userdata, long __functionAddress) {
+        return $.IterateLoadLevelFaces(MemorySegment.ofAddress(__functionAddress), This, iterCb, userdata);
+    }
+
+    /** {@code KTX_error_code ktxIterateLoadLevelFaces(ktxTexture * This, PFNKTXITERCB iterCb, void * userdata, void * __functionAddress)} */
+    private static @NativeType("KTX_error_code") int ktxIterateLoadLevelFaces(@NativeType("ktxTexture *") ktxTexture This, PFNKTXITERCB iterCb, @NativeType("void *") long userdata, @NativeType("void *") long __functionAddress) {
+        return nktxIterateLoadLevelFaces(This.address(), iterCb.address(), userdata, __functionAddress);
+    }
+
+    // --- [ ktxLoadImageData ] ---
+
+    /** {@code KTX_error_code ktxLoadImageData(ktxTexture * This, ktx_uint8_t * pBuffer, ktx_size_t bufSize, void * __functionAddress)} */
+    private static int nktxLoadImageData(long This, long pBuffer, long bufSize, long __functionAddress) {
+        return $.LoadImageData(MemorySegment.ofAddress(__functionAddress), This, pBuffer, bufSize);
+    }
+
+    /** {@code KTX_error_code ktxLoadImageData(ktxTexture * This, ktx_uint8_t * pBuffer, ktx_size_t bufSize, void * __functionAddress)} */
+    private static @NativeType("KTX_error_code") int ktxLoadImageData(@NativeType("ktxTexture *") ktxTexture This, @NativeType("ktx_uint8_t *") ByteBuffer pBuffer, @NativeType("void *") long __functionAddress) {
+        return nktxLoadImageData(This.address(), memAddress(pBuffer), pBuffer.remaining(), __functionAddress);
+    }
+
+    // --- [ ktxNeedsTranscoding ] ---
+
+    /** {@code ktx_bool_t ktxNeedsTranscoding(ktxTexture * This, void * __functionAddress)} */
+    private static boolean nktxNeedsTranscoding(long This, long __functionAddress) {
+        return $.NeedsTranscoding(MemorySegment.ofAddress(__functionAddress), This);
+    }
+
+    /** {@code ktx_bool_t ktxNeedsTranscoding(ktxTexture * This, void * __functionAddress)} */
+    private static @NativeType("ktx_bool_t") boolean ktxNeedsTranscoding(@NativeType("ktxTexture *") ktxTexture This, @NativeType("void *") long __functionAddress) {
+        return nktxNeedsTranscoding(This.address(), __functionAddress);
+    }
+
+    // --- [ ktxSetImageFromMemory ] ---
+
+    /** {@code KTX_error_code ktxSetImageFromMemory(ktxTexture * This, ktx_uint32_t level, ktx_uint32_t layer, ktx_uint32_t faceSlice, ktx_uint8_t const * src, ktx_size_t srcSize, void * __functionAddress)} */
+    private static int nktxSetImageFromMemory(long This, int level, int layer, int faceSlice, long src, long srcSize, long __functionAddress) {
+        return $.SetImageFromMemory(MemorySegment.ofAddress(__functionAddress), This, level, layer, faceSlice, src, srcSize);
+    }
+
+    /** {@code KTX_error_code ktxSetImageFromMemory(ktxTexture * This, ktx_uint32_t level, ktx_uint32_t layer, ktx_uint32_t faceSlice, ktx_uint8_t const * src, ktx_size_t srcSize, void * __functionAddress)} */
+    private static @NativeType("KTX_error_code") int ktxSetImageFromMemory(@NativeType("ktxTexture *") ktxTexture This, @NativeType("ktx_uint32_t") int level, @NativeType("ktx_uint32_t") int layer, @NativeType("ktx_uint32_t") int faceSlice, @NativeType("ktx_uint8_t const *") ByteBuffer src, @NativeType("void *") long __functionAddress) {
+        return nktxSetImageFromMemory(This.address(), level, layer, faceSlice, memAddress(src), src.remaining(), __functionAddress);
+    }
+
+    // --- [ ktxWriteToNamedFile ] ---
+
+    /** {@code KTX_error_code ktxWriteToNamedFile(ktxTexture * This, char const * const dstname, void * __functionAddress)} */
+    private static int nktxWriteToNamedFile(long This, long dstname, long __functionAddress) {
+        return $.WriteToNamedFile(MemorySegment.ofAddress(__functionAddress), This, dstname);
+    }
+
+    /** {@code KTX_error_code ktxWriteToNamedFile(ktxTexture * This, char const * const dstname, void * __functionAddress)} */
+    private static @NativeType("KTX_error_code") int ktxWriteToNamedFile(@NativeType("ktxTexture *") ktxTexture This, @NativeType("char const * const") ByteBuffer dstname, @NativeType("void *") long __functionAddress) {
+        if (CHECKS) {
+            checkNT1(dstname);
+        }
+        return nktxWriteToNamedFile(This.address(), memAddress(dstname), __functionAddress);
+    }
+
+    /** {@code KTX_error_code ktxWriteToNamedFile(ktxTexture * This, char const * const dstname, void * __functionAddress)} */
+    private static @NativeType("KTX_error_code") int ktxWriteToNamedFile(@NativeType("ktxTexture *") ktxTexture This, @NativeType("char const * const") CharSequence dstname, @NativeType("void *") long __functionAddress) {
+        var stack = stackGet();
+        var stackPointer = stack.getPointer();
+        try {
+            stack.nUTF8(dstname, true);
+            var dstnameEncoded = stack.getPointerAddress();
+            return nktxWriteToNamedFile(This.address(), dstnameEncoded, __functionAddress);
+        } finally {
+            stack.setPointer(stackPointer);
+        }
+    }
+
+    // --- [ ktxWriteToMemory ] ---
+
+    /** {@code KTX_error_code ktxWriteToMemory(ktxTexture * This, ktx_uint8_t ** bytes, ktx_size_t * size, void * __functionAddress)} */
+    private static int nktxWriteToMemory(long This, long bytes, long size, long __functionAddress) {
+        return $.WriteToMemory(MemorySegment.ofAddress(__functionAddress), This, bytes, size);
+    }
+
+    /** {@code KTX_error_code ktxWriteToMemory(ktxTexture * This, ktx_uint8_t ** bytes, ktx_size_t * size, void * __functionAddress)} */
+    private static @NativeType("KTX_error_code") int ktxWriteToMemory(@NativeType("ktxTexture *") ktxTexture This, @NativeType("ktx_uint8_t **") PointerBuffer bytes, @NativeType("ktx_size_t *") PointerBuffer size, @NativeType("void *") long __functionAddress) {
+        if (CHECKS) {
+            check(bytes, 1);
+            check(size, 1);
+        }
+        return nktxWriteToMemory(This.address(), memAddress(bytes), memAddress(size), __functionAddress);
+    }
+
+    // --- [ ktxWriteToStream ] ---
+
+    /** {@code KTX_error_code ktxWriteToStream(ktxTexture * This, ktxStream * dststr, void * __functionAddress)} */
+    private static int nktxWriteToStream(long This, long dststr, long __functionAddress) {
+        return $.WriteToStream(MemorySegment.ofAddress(__functionAddress), This, dststr);
+    }
+
+    /** {@code KTX_error_code ktxWriteToStream(ktxTexture * This, ktxStream * dststr, void * __functionAddress)} */
+    private static @NativeType("KTX_error_code") int ktxWriteToStream(@NativeType("ktxTexture *") ktxTexture This, @NativeType("ktxStream *") long dststr, @NativeType("void *") long __functionAddress) {
+        return nktxWriteToStream(This.address(), dststr, __functionAddress);
     }
 
     public static final byte[] KTX_IDENTIFIER_REF = {
@@ -2021,92 +1518,59 @@ public class KTX {
     // --- [ vtbl macros ] ---
 
     public static void ktxTexture_Destroy(@NativeType("ktxTexture *") ktxTexture This) {
-        callPV(This.address(), This.vtbl().Destroy());
+        ktxDestroy(This, This.vtbl().Destroy());
     }
 
-    @NativeType("KTX_error_code")
-    public static int ktxTexture_GetImageOffset(@NativeType("ktxTexture *") ktxTexture This, @NativeType("ktx_uint32_t") int level, @NativeType("ktx_uint32_t") int layer, @NativeType("ktx_uint32_t") int faceSlice, @NativeType("ktx_size_t *") PointerBuffer pOffset) {
-        if (CHECKS) {
-            check(pOffset, 1);
-        }
-        return callPPI(This.address(), level, layer, faceSlice, memAddress(pOffset), This.vtbl().GetImageOffset());
+    public static @NativeType("KTX_error_code") int ktxTexture_GetImageOffset(@NativeType("ktxTexture *") ktxTexture This, @NativeType("ktx_uint32_t") int level, @NativeType("ktx_uint32_t") int layer, @NativeType("ktx_uint32_t") int faceSlice, @NativeType("ktx_size_t *") PointerBuffer pOffset) {
+        return ktxGetImageOffset(This, level, layer, faceSlice, pOffset, This.vtbl().GetImageOffset());
     }
 
-    @NativeType("ktx_size_t")
-    public static long ktxTexture_GetDataSizeUncompressed(@NativeType("ktxTexture *") ktxTexture This) {
-        return callPP(This.address(), This.vtbl().GetDataSizeUncompressed());
+    public static @NativeType("ktx_size_t") long ktxTexture_GetDataSizeUncompressed(@NativeType("ktxTexture *") ktxTexture This) {
+        return ktxGetDataSizeUncompressed(This, This.vtbl().GetDataSizeUncompressed());
     }
 
-    @NativeType("ktx_size_t")
-    public static long ktxTexture_GetImageSize(@NativeType("ktxTexture *") ktxTexture This, @NativeType("ktx_uint32_t") int level) {
-        return callPP(This.address(), level, This.vtbl().GetImageSize());
+    public static @NativeType("ktx_size_t") long ktxTexture_GetImageSize(@NativeType("ktxTexture *") ktxTexture This, @NativeType("ktx_uint32_t") int level) {
+        return ktxGetImageSize(This, level, This.vtbl().GetImageSize());
     }
 
-    @NativeType("ktx_size_t")
-    public static long ktxTexture_GetLevelSize(@NativeType("ktxTexture *") ktxTexture This, @NativeType("ktx_uint32_t") int level) {
-        return callPP(This.address(), level, This.vtbl().GetLevelSize());
+    public static @NativeType("ktx_size_t") long ktxTexture_GetLevelSize(@NativeType("ktxTexture *") ktxTexture This, @NativeType("ktx_uint32_t") int level) {
+        return ktxGetLevelSize(This, level, This.vtbl().GetLevelSize());
     }
 
-    @NativeType("KTX_error_code")
-    public static int ktxTexture_IterateLevels(@NativeType("ktxTexture *") ktxTexture This, @NativeType("PFNKTXITERCB") PFNKTXITERCBI iterCb, @NativeType("void *") long userdata) {
-        return callPPPI(This.address(), iterCb.address(), userdata, This.vtbl().IterateLevels());
+    public static @NativeType("KTX_error_code") int ktxTexture_IterateLevels(@NativeType("ktxTexture *") ktxTexture This, PFNKTXITERCB iterCb, @NativeType("void *") long userdata) {
+        return ktxIterateLevels(This, iterCb, userdata, This.vtbl().IterateLevels());
     }
 
-    @NativeType("KTX_error_code")
-    public static int ktxTexture_IterateLoadLevelFaces(@NativeType("ktxTexture *") ktxTexture This, @NativeType("PFNKTXITERCB") PFNKTXITERCBI iterCb, @NativeType("void *") long userdata) {
-        return callPPPI(This.address(), iterCb.address(), userdata, This.vtbl().IterateLoadLevelFaces());
+    public static @NativeType("KTX_error_code") int ktxTexture_IterateLoadLevelFaces(@NativeType("ktxTexture *") ktxTexture This, PFNKTXITERCB iterCb, @NativeType("void *") long userdata) {
+        return ktxIterateLoadLevelFaces(This, iterCb, userdata, This.vtbl().IterateLoadLevelFaces());
     }
 
-    @NativeType("KTX_error_code")
-    public static int ktxTexture_LoadImageData(@NativeType("ktxTexture *") ktxTexture This, @NativeType("ktx_uint8_t *") ByteBuffer pBuffer) {
-        return callPPPI(This.address(), memAddress(pBuffer), pBuffer.remaining(), This.vtbl().LoadImageData());
+    public static @NativeType("KTX_error_code") int ktxTexture_LoadImageData(@NativeType("ktxTexture *") ktxTexture This, @NativeType("ktx_uint8_t *") ByteBuffer pBuffer) {
+        return ktxLoadImageData(This, pBuffer, This.vtbl().LoadImageData());
     }
 
-    @NativeType("ktx_bool_t")
-    public static boolean ktxTexture_NeedsTranscoding(@NativeType("ktxTexture *") ktxTexture This) {
-        return callPZ(This.address(), This.vtbl().NeedsTranscoding());
+    public static @NativeType("ktx_bool_t") boolean ktxTexture_NeedsTranscoding(@NativeType("ktxTexture *") ktxTexture This) {
+        return ktxNeedsTranscoding(This, This.vtbl().NeedsTranscoding());
     }
 
-    @NativeType("KTX_error_code")
-    public static int ktxTexture_SetImageFromMemory(@NativeType("ktxTexture *") ktxTexture This, @NativeType("ktx_uint32_t") int level, @NativeType("ktx_uint32_t") int layer, @NativeType("ktx_uint32_t") int faceSlice, @NativeType("ktx_uint8_t const *") ByteBuffer src) {
-        return callPPPI(This.address(), level, layer, faceSlice, memAddress(src), src.remaining(), This.vtbl().SetImageFromMemory());
+    public static @NativeType("KTX_error_code") int ktxTexture_SetImageFromMemory(@NativeType("ktxTexture *") ktxTexture This, @NativeType("ktx_uint32_t") int level, @NativeType("ktx_uint32_t") int layer, @NativeType("ktx_uint32_t") int faceSlice, @NativeType("ktx_uint8_t const *") ByteBuffer src) {
+        return ktxSetImageFromMemory(This, level, layer, faceSlice, src, This.vtbl().SetImageFromMemory());
     }
 
-    @NativeType("KTX_error_code")
-    public static int ktxWriteToNamedFile(@NativeType("ktxTexture *") ktxTexture This, @NativeType("char const * const") ByteBuffer dstname) {
-        if (CHECKS) {
-            checkNT1(dstname);
-        }
-        return callPPI(This.address(), memAddress(dstname), This.vtbl().WriteToNamedFile());
+    public static @NativeType("KTX_error_code") int ktxWriteToNamedFile(@NativeType("ktxTexture *") ktxTexture This, @NativeType("char const * const") ByteBuffer dstname) {
+        return ktxWriteToNamedFile(This, dstname, This.vtbl().WriteToNamedFile());
     }
 
-    @NativeType("KTX_error_code")
-    public static int ktxWriteToNamedFile(@NativeType("ktxTexture *") ktxTexture This, @NativeType("char const * const") CharSequence dstname) {
-        MemoryStack stack = stackGet(); int stackPointer = stack.getPointer();
-        try {
-            stack.nUTF8(dstname, true);
-            long dstnameEncoded = stack.getPointerAddress();
-            return callPPI(This.address(), dstnameEncoded, This.vtbl().WriteToNamedFile());
-        } finally {
-            stack.setPointer(stackPointer);
-        }
+    public static @NativeType("KTX_error_code") int ktxWriteToNamedFile(@NativeType("ktxTexture *") ktxTexture This, @NativeType("char const * const") CharSequence dstname) {
+        return ktxWriteToNamedFile(This, dstname, This.vtbl().WriteToNamedFile());
     }
 
-    @NativeType("KTX_error_code")
-    public static int ktxTexture_WriteToMemory(@NativeType("ktxTexture *") ktxTexture This, @NativeType("ktx_uint8_t **") PointerBuffer bytes, @NativeType("ktx_size_t *") PointerBuffer size) {
-        if (CHECKS) {
-            check(bytes, 1);
-            check(size, 1);
-        }
-        return callPPPI(This.address(), memAddress(bytes), memAddress(size), This.vtbl().WriteToMemory());
+    public static @NativeType("KTX_error_code") int ktxTexture_WriteToMemory(@NativeType("ktxTexture *") ktxTexture This, @NativeType("ktx_uint8_t **") PointerBuffer bytes, @NativeType("ktx_size_t *") PointerBuffer size) {
+        return ktxWriteToMemory(This, bytes, size, This.vtbl().WriteToMemory());
     }
 
-    @NativeType("KTX_error_code")
-    public static int ktxTexture_WriteToStream(@NativeType("ktxTexture *") ktxTexture This, @NativeType("ktxStream *") long dststr) {
-        if (CHECKS) {
-            check(dststr);
-        }
-        return callPPI(This.address(), dststr, This.vtbl().WriteToStream());
+    public static @NativeType("KTX_error_code") int ktxTexture_WriteToStream(@NativeType("ktxTexture *") ktxTexture This, @NativeType("ktxStream *") long dststr) {
+        return ktxWriteToStream(This, dststr, This.vtbl().WriteToStream());
     }
 
 }

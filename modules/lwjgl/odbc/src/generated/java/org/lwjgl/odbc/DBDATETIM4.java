@@ -13,7 +13,6 @@ import org.lwjgl.*;
 import org.lwjgl.system.*;
 
 import static org.lwjgl.system.MemoryUtil.*;
-import static org.lwjgl.system.MemoryStack.*;
 
 /**
  * <pre>{@code
@@ -36,7 +35,7 @@ public class DBDATETIM4 extends Struct<DBDATETIM4> implements NativeResource {
         NUMMINS;
 
     static {
-        Layout layout = __struct(
+        var layout = __struct(
             __member(2),
             __member(2)
         );
@@ -64,18 +63,17 @@ public class DBDATETIM4 extends Struct<DBDATETIM4> implements NativeResource {
      * <p>The created instance holds a strong reference to the container object.</p>
      */
     public DBDATETIM4(ByteBuffer container) {
-        super(memAddress(container), __checkContainer(container, SIZEOF));
+        __checkContainer(container, SIZEOF);
+        super(memAddress(container), container);
     }
 
     @Override
     public int sizeof() { return SIZEOF; }
 
     /** @return the value of the {@code numdays} field. */
-    @NativeType("USHORT")
-    public short numdays() { return nnumdays(address()); }
+    public @NativeType("USHORT") short numdays() { return nnumdays(address()); }
     /** @return the value of the {@code nummins} field. */
-    @NativeType("USHORT")
-    public short nummins() { return nnummins(address()); }
+    public @NativeType("USHORT") short nummins() { return nnummins(address()); }
 
     /** Sets the specified value to the {@code numdays} field. */
     public DBDATETIM4 numdays(@NativeType("USHORT") short value) { nnumdays(address(), value); return this; }
@@ -89,7 +87,6 @@ public class DBDATETIM4 extends Struct<DBDATETIM4> implements NativeResource {
     ) {
         numdays(numdays);
         nummins(nummins);
-
         return this;
     }
 
@@ -119,7 +116,7 @@ public class DBDATETIM4 extends Struct<DBDATETIM4> implements NativeResource {
 
     /** Returns a new {@code DBDATETIM4} instance allocated with {@link BufferUtils}. */
     public static DBDATETIM4 create() {
-        ByteBuffer container = BufferUtils.createByteBuffer(SIZEOF);
+        var container = BufferUtils.createByteBuffer(SIZEOF);
         return new DBDATETIM4(memAddress(container), container);
     }
 
@@ -157,7 +154,7 @@ public class DBDATETIM4 extends Struct<DBDATETIM4> implements NativeResource {
      * @param capacity the buffer capacity
      */
     public static DBDATETIM4.Buffer create(int capacity) {
-        ByteBuffer container = __create(capacity, SIZEOF);
+        var container = __create(capacity, SIZEOF);
         return new Buffer(memAddress(container), container, -1, 0, capacity, capacity);
     }
 
@@ -216,9 +213,9 @@ public class DBDATETIM4 extends Struct<DBDATETIM4> implements NativeResource {
 
     // -----------------------------------
 
-    /** Unsafe version of {@link #numdays}. */
+    /** Unsafe version of {@link #numdays() numdays}. */
     public static short nnumdays(long struct) { return memGetShort(struct + DBDATETIM4.NUMDAYS); }
-    /** Unsafe version of {@link #nummins}. */
+    /** Unsafe version of {@link #nummins() nummins}. */
     public static short nnummins(long struct) { return memGetShort(struct + DBDATETIM4.NUMMINS); }
 
     /** Unsafe version of {@link #numdays(short) numdays}. */
@@ -270,11 +267,9 @@ public class DBDATETIM4 extends Struct<DBDATETIM4> implements NativeResource {
         }
 
         /** @return the value of the {@code numdays} field. */
-        @NativeType("USHORT")
-        public short numdays() { return DBDATETIM4.nnumdays(address()); }
+        public @NativeType("USHORT") short numdays() { return DBDATETIM4.nnumdays(address()); }
         /** @return the value of the {@code nummins} field. */
-        @NativeType("USHORT")
-        public short nummins() { return DBDATETIM4.nnummins(address()); }
+        public @NativeType("USHORT") short nummins() { return DBDATETIM4.nnummins(address()); }
 
         /** Sets the specified value to the {@code numdays} field. */
         public DBDATETIM4.Buffer numdays(@NativeType("USHORT") short value) { DBDATETIM4.nnumdays(address(), value); return this; }

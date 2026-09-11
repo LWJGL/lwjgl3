@@ -14,8 +14,6 @@ import org.lwjgl.system.*;
 
 import static org.lwjgl.system.Checks.*;
 import static org.lwjgl.system.MemoryUtil.*;
-import static org.lwjgl.system.MemoryStack.*;
-
 import static org.lwjgl.util.freetype.FreeType.*;
 
 /**
@@ -43,7 +41,7 @@ public class FT_Multi_Master extends Struct<FT_Multi_Master> implements NativeRe
     static {
         FT_MM_Axis.createSafe(NULL);
 
-        Layout layout = __struct(
+        var layout = __struct(
             __member(4),
             __member(4),
             __array(FT_MM_Axis.SIZEOF, FT_MM_Axis.ALIGNOF, T1_MAX_MM_AXIS)
@@ -73,21 +71,19 @@ public class FT_Multi_Master extends Struct<FT_Multi_Master> implements NativeRe
      * <p>The created instance holds a strong reference to the container object.</p>
      */
     public FT_Multi_Master(ByteBuffer container) {
-        super(memAddress(container), __checkContainer(container, SIZEOF));
+        __checkContainer(container, SIZEOF);
+        super(memAddress(container), container);
     }
 
     @Override
     public int sizeof() { return SIZEOF; }
 
     /** @return the value of the {@code num_axis} field. */
-    @NativeType("FT_UInt")
-    public int num_axis() { return nnum_axis(address()); }
+    public @NativeType("FT_UInt") int num_axis() { return nnum_axis(address()); }
     /** @return the value of the {@code num_designs} field. */
-    @NativeType("FT_UInt")
-    public int num_designs() { return nnum_designs(address()); }
+    public @NativeType("FT_UInt") int num_designs() { return nnum_designs(address()); }
     /** @return a {@link FT_MM_Axis}.Buffer view of the {@code axis} field. */
-    @NativeType("FT_MM_Axis[T1_MAX_MM_AXIS]")
-    public FT_MM_Axis.Buffer axis() { return naxis(address()); }
+    public @NativeType("FT_MM_Axis[T1_MAX_MM_AXIS]") FT_MM_Axis.Buffer axis() { return naxis(address()); }
     /** @return a {@link FT_MM_Axis} view of the struct at the specified index of the {@code axis} field. */
     public FT_MM_Axis axis(int index) { return naxis(address(), index); }
 
@@ -105,7 +101,7 @@ public class FT_Multi_Master extends Struct<FT_Multi_Master> implements NativeRe
 
     /** Returns a new {@code FT_Multi_Master} instance allocated with {@link BufferUtils}. */
     public static FT_Multi_Master create() {
-        ByteBuffer container = BufferUtils.createByteBuffer(SIZEOF);
+        var container = BufferUtils.createByteBuffer(SIZEOF);
         return new FT_Multi_Master(memAddress(container), container);
     }
 
@@ -143,7 +139,7 @@ public class FT_Multi_Master extends Struct<FT_Multi_Master> implements NativeRe
      * @param capacity the buffer capacity
      */
     public static FT_Multi_Master.Buffer create(int capacity) {
-        ByteBuffer container = __create(capacity, SIZEOF);
+        var container = __create(capacity, SIZEOF);
         return new Buffer(memAddress(container), container, -1, 0, capacity, capacity);
     }
 
@@ -202,16 +198,14 @@ public class FT_Multi_Master extends Struct<FT_Multi_Master> implements NativeRe
 
     // -----------------------------------
 
-    /** Unsafe version of {@link #num_axis}. */
+    /** Unsafe version of {@link #num_axis() num_axis}. */
     public static int nnum_axis(long struct) { return memGetInt(struct + FT_Multi_Master.NUM_AXIS); }
-    /** Unsafe version of {@link #num_designs}. */
+    /** Unsafe version of {@link #num_designs() num_designs}. */
     public static int nnum_designs(long struct) { return memGetInt(struct + FT_Multi_Master.NUM_DESIGNS); }
-    /** Unsafe version of {@link #axis}. */
+    /** Unsafe version of {@link #axis() axis}. */
     public static FT_MM_Axis.Buffer naxis(long struct) { return FT_MM_Axis.create(struct + FT_Multi_Master.AXIS, T1_MAX_MM_AXIS); }
     /** Unsafe version of {@link #axis(int) axis}. */
-    public static FT_MM_Axis naxis(long struct, int index) {
-        return FT_MM_Axis.create(struct + FT_Multi_Master.AXIS + check(index, T1_MAX_MM_AXIS) * FT_MM_Axis.SIZEOF);
-    }
+    public static FT_MM_Axis naxis(long struct, int index) { return FT_MM_Axis.create(struct + FT_Multi_Master.AXIS + check(index, T1_MAX_MM_AXIS) * FT_MM_Axis.SIZEOF); }
 
     // -----------------------------------
 
@@ -257,14 +251,11 @@ public class FT_Multi_Master extends Struct<FT_Multi_Master> implements NativeRe
         }
 
         /** @return the value of the {@code num_axis} field. */
-        @NativeType("FT_UInt")
-        public int num_axis() { return FT_Multi_Master.nnum_axis(address()); }
+        public @NativeType("FT_UInt") int num_axis() { return FT_Multi_Master.nnum_axis(address()); }
         /** @return the value of the {@code num_designs} field. */
-        @NativeType("FT_UInt")
-        public int num_designs() { return FT_Multi_Master.nnum_designs(address()); }
+        public @NativeType("FT_UInt") int num_designs() { return FT_Multi_Master.nnum_designs(address()); }
         /** @return a {@link FT_MM_Axis}.Buffer view of the {@code axis} field. */
-        @NativeType("FT_MM_Axis[T1_MAX_MM_AXIS]")
-        public FT_MM_Axis.Buffer axis() { return FT_Multi_Master.naxis(address()); }
+        public @NativeType("FT_MM_Axis[T1_MAX_MM_AXIS]") FT_MM_Axis.Buffer axis() { return FT_Multi_Master.naxis(address()); }
         /** @return a {@link FT_MM_Axis} view of the struct at the specified index of the {@code axis} field. */
         public FT_MM_Axis axis(int index) { return FT_Multi_Master.naxis(address(), index); }
 

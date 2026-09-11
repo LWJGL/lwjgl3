@@ -5,12 +5,24 @@
  */
 package org.lwjgl.vulkan;
 
-import org.lwjgl.system.*;
+import java.lang.foreign.*;
 
-import static org.lwjgl.system.Checks.*;
-import static org.lwjgl.system.JNI.*;
+import org.lwjgl.system.*;
+import org.lwjgl.system.ffm.*;
+
+import static org.lwjgl.system.ffm.FFM.*;
 
 public class EXTDiscardRectangles {
+
+    public static final Binding $ = ffmGenerate(Binding.class, VK.LIBRARY_CONFIG);
+
+    @FFMFunctionAddress
+    @FFMPrefix("vk")
+    public interface Binding {
+        void CmdSetDiscardRectangleEXT(MemorySegment __functionAddress, @FFMPointer long commandBuffer, @FFMUnsigned int firstDiscardRectangle, @FFMUnsigned int discardRectangleCount, @FFMPointer long pDiscardRectangles);
+        void CmdSetDiscardRectangleEnableEXT(MemorySegment __functionAddress, @FFMPointer long commandBuffer, @FFMBooleanInt boolean discardRectangleEnable);
+        void CmdSetDiscardRectangleModeEXT(MemorySegment __functionAddress, @FFMPointer long commandBuffer, @FFMUnsigned int discardRectangleMode);
+    }
 
     public static final int VK_EXT_DISCARD_RECTANGLES_SPEC_VERSION = 2;
 
@@ -37,11 +49,8 @@ public class EXTDiscardRectangles {
 
     /** {@code void vkCmdSetDiscardRectangleEXT(VkCommandBuffer commandBuffer, uint32_t firstDiscardRectangle, uint32_t discardRectangleCount, VkRect2D const * pDiscardRectangles)} */
     public static void nvkCmdSetDiscardRectangleEXT(VkCommandBuffer commandBuffer, int firstDiscardRectangle, int discardRectangleCount, long pDiscardRectangles) {
-        long __functionAddress = commandBuffer.getCapabilities().vkCmdSetDiscardRectangleEXT;
-        if (CHECKS) {
-            check(__functionAddress);
-        }
-        callPPV(commandBuffer.address(), firstDiscardRectangle, discardRectangleCount, pDiscardRectangles, __functionAddress);
+        var __functionAddress = commandBuffer.capabilities().vkCmdSetDiscardRectangleEXT;
+        $.CmdSetDiscardRectangleEXT(__functionAddress, commandBuffer.address(), firstDiscardRectangle, discardRectangleCount, pDiscardRectangles);
     }
 
     /** {@code void vkCmdSetDiscardRectangleEXT(VkCommandBuffer commandBuffer, uint32_t firstDiscardRectangle, uint32_t discardRectangleCount, VkRect2D const * pDiscardRectangles)} */
@@ -53,22 +62,16 @@ public class EXTDiscardRectangles {
 
     /** {@code void vkCmdSetDiscardRectangleEnableEXT(VkCommandBuffer commandBuffer, VkBool32 discardRectangleEnable)} */
     public static void vkCmdSetDiscardRectangleEnableEXT(VkCommandBuffer commandBuffer, @NativeType("VkBool32") boolean discardRectangleEnable) {
-        long __functionAddress = commandBuffer.getCapabilities().vkCmdSetDiscardRectangleEnableEXT;
-        if (CHECKS) {
-            check(__functionAddress);
-        }
-        callPV(commandBuffer.address(), discardRectangleEnable ? 1 : 0, __functionAddress);
+        var __functionAddress = commandBuffer.capabilities().vkCmdSetDiscardRectangleEnableEXT;
+        $.CmdSetDiscardRectangleEnableEXT(__functionAddress, commandBuffer.address(), discardRectangleEnable);
     }
 
     // --- [ vkCmdSetDiscardRectangleModeEXT ] ---
 
     /** {@code void vkCmdSetDiscardRectangleModeEXT(VkCommandBuffer commandBuffer, VkDiscardRectangleModeEXT discardRectangleMode)} */
     public static void vkCmdSetDiscardRectangleModeEXT(VkCommandBuffer commandBuffer, @NativeType("VkDiscardRectangleModeEXT") int discardRectangleMode) {
-        long __functionAddress = commandBuffer.getCapabilities().vkCmdSetDiscardRectangleModeEXT;
-        if (CHECKS) {
-            check(__functionAddress);
-        }
-        callPV(commandBuffer.address(), discardRectangleMode, __functionAddress);
+        var __functionAddress = commandBuffer.capabilities().vkCmdSetDiscardRectangleModeEXT;
+        $.CmdSetDiscardRectangleModeEXT(__functionAddress, commandBuffer.address(), discardRectangleMode);
     }
 
 }

@@ -13,7 +13,6 @@ import org.lwjgl.*;
 import org.lwjgl.system.*;
 
 import static org.lwjgl.system.MemoryUtil.*;
-import static org.lwjgl.system.MemoryStack.*;
 
 /**
  * <pre>{@code
@@ -38,7 +37,7 @@ public class VkSurfaceFullScreenExclusiveInfoEXT extends Struct<VkSurfaceFullScr
         FULLSCREENEXCLUSIVE;
 
     static {
-        Layout layout = __struct(
+        var layout = __struct(
             __member(4),
             __member(POINTER_SIZE),
             __member(4)
@@ -68,21 +67,19 @@ public class VkSurfaceFullScreenExclusiveInfoEXT extends Struct<VkSurfaceFullScr
      * <p>The created instance holds a strong reference to the container object.</p>
      */
     public VkSurfaceFullScreenExclusiveInfoEXT(ByteBuffer container) {
-        super(memAddress(container), __checkContainer(container, SIZEOF));
+        __checkContainer(container, SIZEOF);
+        super(memAddress(container), container);
     }
 
     @Override
     public int sizeof() { return SIZEOF; }
 
     /** @return the value of the {@code sType} field. */
-    @NativeType("VkStructureType")
-    public int sType() { return nsType(address()); }
+    public @NativeType("VkStructureType") int sType() { return nsType(address()); }
     /** @return the value of the {@code pNext} field. */
-    @NativeType("void *")
-    public long pNext() { return npNext(address()); }
+    public @NativeType("void *") long pNext() { return npNext(address()); }
     /** @return the value of the {@code fullScreenExclusive} field. */
-    @NativeType("VkFullScreenExclusiveEXT")
-    public int fullScreenExclusive() { return nfullScreenExclusive(address()); }
+    public @NativeType("VkFullScreenExclusiveEXT") int fullScreenExclusive() { return nfullScreenExclusive(address()); }
 
     /** Sets the specified value to the {@code sType} field. */
     public VkSurfaceFullScreenExclusiveInfoEXT sType(@NativeType("VkStructureType") int value) { nsType(address(), value); return this; }
@@ -102,7 +99,6 @@ public class VkSurfaceFullScreenExclusiveInfoEXT extends Struct<VkSurfaceFullScr
         sType(sType);
         pNext(pNext);
         fullScreenExclusive(fullScreenExclusive);
-
         return this;
     }
 
@@ -132,7 +128,7 @@ public class VkSurfaceFullScreenExclusiveInfoEXT extends Struct<VkSurfaceFullScr
 
     /** Returns a new {@code VkSurfaceFullScreenExclusiveInfoEXT} instance allocated with {@link BufferUtils}. */
     public static VkSurfaceFullScreenExclusiveInfoEXT create() {
-        ByteBuffer container = BufferUtils.createByteBuffer(SIZEOF);
+        var container = BufferUtils.createByteBuffer(SIZEOF);
         return new VkSurfaceFullScreenExclusiveInfoEXT(memAddress(container), container);
     }
 
@@ -170,7 +166,7 @@ public class VkSurfaceFullScreenExclusiveInfoEXT extends Struct<VkSurfaceFullScr
      * @param capacity the buffer capacity
      */
     public static VkSurfaceFullScreenExclusiveInfoEXT.Buffer create(int capacity) {
-        ByteBuffer container = __create(capacity, SIZEOF);
+        var container = __create(capacity, SIZEOF);
         return new Buffer(memAddress(container), container, -1, 0, capacity, capacity);
     }
 
@@ -229,11 +225,11 @@ public class VkSurfaceFullScreenExclusiveInfoEXT extends Struct<VkSurfaceFullScr
 
     // -----------------------------------
 
-    /** Unsafe version of {@link #sType}. */
+    /** Unsafe version of {@link #sType() sType}. */
     public static int nsType(long struct) { return memGetInt(struct + VkSurfaceFullScreenExclusiveInfoEXT.STYPE); }
-    /** Unsafe version of {@link #pNext}. */
+    /** Unsafe version of {@link #pNext() pNext}. */
     public static long npNext(long struct) { return memGetAddress(struct + VkSurfaceFullScreenExclusiveInfoEXT.PNEXT); }
-    /** Unsafe version of {@link #fullScreenExclusive}. */
+    /** Unsafe version of {@link #fullScreenExclusive() fullScreenExclusive}. */
     public static int nfullScreenExclusive(long struct) { return memGetInt(struct + VkSurfaceFullScreenExclusiveInfoEXT.FULLSCREENEXCLUSIVE); }
 
     /** Unsafe version of {@link #sType(int) sType}. */
@@ -287,14 +283,11 @@ public class VkSurfaceFullScreenExclusiveInfoEXT extends Struct<VkSurfaceFullScr
         }
 
         /** @return the value of the {@code sType} field. */
-        @NativeType("VkStructureType")
-        public int sType() { return VkSurfaceFullScreenExclusiveInfoEXT.nsType(address()); }
+        public @NativeType("VkStructureType") int sType() { return VkSurfaceFullScreenExclusiveInfoEXT.nsType(address()); }
         /** @return the value of the {@code pNext} field. */
-        @NativeType("void *")
-        public long pNext() { return VkSurfaceFullScreenExclusiveInfoEXT.npNext(address()); }
+        public @NativeType("void *") long pNext() { return VkSurfaceFullScreenExclusiveInfoEXT.npNext(address()); }
         /** @return the value of the {@code fullScreenExclusive} field. */
-        @NativeType("VkFullScreenExclusiveEXT")
-        public int fullScreenExclusive() { return VkSurfaceFullScreenExclusiveInfoEXT.nfullScreenExclusive(address()); }
+        public @NativeType("VkFullScreenExclusiveEXT") int fullScreenExclusive() { return VkSurfaceFullScreenExclusiveInfoEXT.nfullScreenExclusive(address()); }
 
         /** Sets the specified value to the {@code sType} field. */
         public VkSurfaceFullScreenExclusiveInfoEXT.Buffer sType(@NativeType("VkStructureType") int value) { VkSurfaceFullScreenExclusiveInfoEXT.nsType(address(), value); return this; }

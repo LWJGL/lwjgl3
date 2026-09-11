@@ -13,7 +13,6 @@ import org.lwjgl.*;
 import org.lwjgl.system.*;
 
 import static org.lwjgl.system.MemoryUtil.*;
-import static org.lwjgl.system.MemoryStack.*;
 
 /**
  * <pre><code>
@@ -44,7 +43,7 @@ public class hb_glyph_position_t extends Struct<hb_glyph_position_t> implements 
     static {
         hb_var_int_t.createSafe(NULL);
 
-        Layout layout = __struct(
+        var layout = __struct(
             __member(4),
             __member(4),
             __member(4),
@@ -78,24 +77,21 @@ public class hb_glyph_position_t extends Struct<hb_glyph_position_t> implements 
      * <p>The created instance holds a strong reference to the container object.</p>
      */
     public hb_glyph_position_t(ByteBuffer container) {
-        super(memAddress(container), __checkContainer(container, SIZEOF));
+        __checkContainer(container, SIZEOF);
+        super(memAddress(container), container);
     }
 
     @Override
     public int sizeof() { return SIZEOF; }
 
     /** @return the value of the {@code x_advance} field. */
-    @NativeType("hb_position_t")
-    public int x_advance() { return nx_advance(address()); }
+    public @NativeType("hb_position_t") int x_advance() { return nx_advance(address()); }
     /** @return the value of the {@code y_advance} field. */
-    @NativeType("hb_position_t")
-    public int y_advance() { return ny_advance(address()); }
+    public @NativeType("hb_position_t") int y_advance() { return ny_advance(address()); }
     /** @return the value of the {@code x_offset} field. */
-    @NativeType("hb_position_t")
-    public int x_offset() { return nx_offset(address()); }
+    public @NativeType("hb_position_t") int x_offset() { return nx_offset(address()); }
     /** @return the value of the {@code y_offset} field. */
-    @NativeType("hb_position_t")
-    public int y_offset() { return ny_offset(address()); }
+    public @NativeType("hb_position_t") int y_offset() { return ny_offset(address()); }
 
     /** Sets the specified value to the {@code x_advance} field. */
     public hb_glyph_position_t x_advance(@NativeType("hb_position_t") int value) { nx_advance(address(), value); return this; }
@@ -117,7 +113,6 @@ public class hb_glyph_position_t extends Struct<hb_glyph_position_t> implements 
         y_advance(y_advance);
         x_offset(x_offset);
         y_offset(y_offset);
-
         return this;
     }
 
@@ -147,7 +142,7 @@ public class hb_glyph_position_t extends Struct<hb_glyph_position_t> implements 
 
     /** Returns a new {@code hb_glyph_position_t} instance allocated with {@link BufferUtils}. */
     public static hb_glyph_position_t create() {
-        ByteBuffer container = BufferUtils.createByteBuffer(SIZEOF);
+        var container = BufferUtils.createByteBuffer(SIZEOF);
         return new hb_glyph_position_t(memAddress(container), container);
     }
 
@@ -185,7 +180,7 @@ public class hb_glyph_position_t extends Struct<hb_glyph_position_t> implements 
      * @param capacity the buffer capacity
      */
     public static hb_glyph_position_t.Buffer create(int capacity) {
-        ByteBuffer container = __create(capacity, SIZEOF);
+        var container = __create(capacity, SIZEOF);
         return new Buffer(memAddress(container), container, -1, 0, capacity, capacity);
     }
 
@@ -244,13 +239,13 @@ public class hb_glyph_position_t extends Struct<hb_glyph_position_t> implements 
 
     // -----------------------------------
 
-    /** Unsafe version of {@link #x_advance}. */
+    /** Unsafe version of {@link #x_advance() x_advance}. */
     public static int nx_advance(long struct) { return memGetInt(struct + hb_glyph_position_t.X_ADVANCE); }
-    /** Unsafe version of {@link #y_advance}. */
+    /** Unsafe version of {@link #y_advance() y_advance}. */
     public static int ny_advance(long struct) { return memGetInt(struct + hb_glyph_position_t.Y_ADVANCE); }
-    /** Unsafe version of {@link #x_offset}. */
+    /** Unsafe version of {@link #x_offset() x_offset}. */
     public static int nx_offset(long struct) { return memGetInt(struct + hb_glyph_position_t.X_OFFSET); }
-    /** Unsafe version of {@link #y_offset}. */
+    /** Unsafe version of {@link #y_offset() y_offset}. */
     public static int ny_offset(long struct) { return memGetInt(struct + hb_glyph_position_t.Y_OFFSET); }
     static hb_var_int_t nvar(long struct) { return hb_var_int_t.create(struct + hb_glyph_position_t.VAR); }
 
@@ -308,17 +303,13 @@ public class hb_glyph_position_t extends Struct<hb_glyph_position_t> implements 
         }
 
         /** @return the value of the {@code x_advance} field. */
-        @NativeType("hb_position_t")
-        public int x_advance() { return hb_glyph_position_t.nx_advance(address()); }
+        public @NativeType("hb_position_t") int x_advance() { return hb_glyph_position_t.nx_advance(address()); }
         /** @return the value of the {@code y_advance} field. */
-        @NativeType("hb_position_t")
-        public int y_advance() { return hb_glyph_position_t.ny_advance(address()); }
+        public @NativeType("hb_position_t") int y_advance() { return hb_glyph_position_t.ny_advance(address()); }
         /** @return the value of the {@code x_offset} field. */
-        @NativeType("hb_position_t")
-        public int x_offset() { return hb_glyph_position_t.nx_offset(address()); }
+        public @NativeType("hb_position_t") int x_offset() { return hb_glyph_position_t.nx_offset(address()); }
         /** @return the value of the {@code y_offset} field. */
-        @NativeType("hb_position_t")
-        public int y_offset() { return hb_glyph_position_t.ny_offset(address()); }
+        public @NativeType("hb_position_t") int y_offset() { return hb_glyph_position_t.ny_offset(address()); }
 
         /** Sets the specified value to the {@code x_advance} field. */
         public hb_glyph_position_t.Buffer x_advance(@NativeType("hb_position_t") int value) { hb_glyph_position_t.nx_advance(address(), value); return this; }

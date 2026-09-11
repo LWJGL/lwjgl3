@@ -9,8 +9,6 @@ import java.nio.*;
 
 import org.lwjgl.system.*;
 
-import static org.lwjgl.system.Checks.*;
-import static org.lwjgl.system.JNI.*;
 import static org.lwjgl.system.MemoryUtil.*;
 
 public class ARBSampleLocations {
@@ -55,23 +53,5 @@ public class ARBSampleLocations {
 
     /** {@code void glEvaluateDepthValuesARB(void)} */
     public static native void glEvaluateDepthValuesARB();
-
-    /** {@code void glFramebufferSampleLocationsfvARB(GLenum target, GLuint start, GLsizei count, GLfloat const * v)} */
-    public static void glFramebufferSampleLocationsfvARB(@NativeType("GLenum") int target, @NativeType("GLuint") int start, @NativeType("GLfloat const *") float[] v) {
-        long __functionAddress = GL.getICD().glFramebufferSampleLocationsfvARB;
-        if (CHECKS) {
-            check(__functionAddress);
-        }
-        callPV(target, start, v.length >> 1, v, __functionAddress);
-    }
-
-    /** {@code void glNamedFramebufferSampleLocationsfvARB(GLuint framebuffer, GLuint start, GLsizei count, GLfloat const * v)} */
-    public static void glNamedFramebufferSampleLocationsfvARB(@NativeType("GLuint") int framebuffer, @NativeType("GLuint") int start, @NativeType("GLfloat const *") float[] v) {
-        long __functionAddress = GL.getICD().glNamedFramebufferSampleLocationsfvARB;
-        if (CHECKS) {
-            check(__functionAddress);
-        }
-        callPV(framebuffer, start, v.length >> 1, v, __functionAddress);
-    }
 
 }

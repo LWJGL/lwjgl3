@@ -14,7 +14,6 @@ import org.lwjgl.system.*;
 
 import static org.lwjgl.system.Checks.*;
 import static org.lwjgl.system.MemoryUtil.*;
-import static org.lwjgl.system.MemoryStack.*;
 
 /**
  * <pre><code>
@@ -53,7 +52,7 @@ public class VkDeviceCreateInfo extends Struct<VkDeviceCreateInfo> implements Na
         PENABLEDFEATURES;
 
     static {
-        Layout layout = __struct(
+        var layout = __struct(
             __member(4),
             __member(POINTER_SIZE),
             __member(4),
@@ -97,42 +96,33 @@ public class VkDeviceCreateInfo extends Struct<VkDeviceCreateInfo> implements Na
      * <p>The created instance holds a strong reference to the container object.</p>
      */
     public VkDeviceCreateInfo(ByteBuffer container) {
-        super(memAddress(container), __checkContainer(container, SIZEOF));
+        __checkContainer(container, SIZEOF);
+        super(memAddress(container), container);
     }
 
     @Override
     public int sizeof() { return SIZEOF; }
 
     /** @return the value of the {@code sType} field. */
-    @NativeType("VkStructureType")
-    public int sType() { return nsType(address()); }
+    public @NativeType("VkStructureType") int sType() { return nsType(address()); }
     /** @return the value of the {@code pNext} field. */
-    @NativeType("void const *")
-    public long pNext() { return npNext(address()); }
+    public @NativeType("void const *") long pNext() { return npNext(address()); }
     /** @return the value of the {@code flags} field. */
-    @NativeType("VkDeviceCreateFlags")
-    public int flags() { return nflags(address()); }
+    public @NativeType("VkDeviceCreateFlags") int flags() { return nflags(address()); }
     /** @return the value of the {@code queueCreateInfoCount} field. */
-    @NativeType("uint32_t")
-    public int queueCreateInfoCount() { return nqueueCreateInfoCount(address()); }
+    public @NativeType("uint32_t") int queueCreateInfoCount() { return nqueueCreateInfoCount(address()); }
     /** @return a {@link VkDeviceQueueCreateInfo.Buffer} view of the struct array pointed to by the {@code pQueueCreateInfos} field. */
-    @NativeType("VkDeviceQueueCreateInfo const *")
-    public VkDeviceQueueCreateInfo.@Nullable Buffer pQueueCreateInfos() { return npQueueCreateInfos(address()); }
+    public @NativeType("VkDeviceQueueCreateInfo const *") VkDeviceQueueCreateInfo.@Nullable Buffer pQueueCreateInfos() { return npQueueCreateInfos(address()); }
     /** @return the value of the {@code enabledLayerCount} field. */
-    @NativeType("uint32_t")
-    public int enabledLayerCount() { return nenabledLayerCount(address()); }
+    public @NativeType("uint32_t") int enabledLayerCount() { return nenabledLayerCount(address()); }
     /** @return a {@link PointerBuffer} view of the data pointed to by the {@code ppEnabledLayerNames} field. */
-    @NativeType("char const * const *")
-    public @Nullable PointerBuffer ppEnabledLayerNames() { return nppEnabledLayerNames(address()); }
+    public @Nullable @NativeType("char const * const *") PointerBuffer ppEnabledLayerNames() { return nppEnabledLayerNames(address()); }
     /** @return the value of the {@code enabledExtensionCount} field. */
-    @NativeType("uint32_t")
-    public int enabledExtensionCount() { return nenabledExtensionCount(address()); }
+    public @NativeType("uint32_t") int enabledExtensionCount() { return nenabledExtensionCount(address()); }
     /** @return a {@link PointerBuffer} view of the data pointed to by the {@code ppEnabledExtensionNames} field. */
-    @NativeType("char const * const *")
-    public @Nullable PointerBuffer ppEnabledExtensionNames() { return nppEnabledExtensionNames(address()); }
+    public @Nullable @NativeType("char const * const *") PointerBuffer ppEnabledExtensionNames() { return nppEnabledExtensionNames(address()); }
     /** @return a {@link VkPhysicalDeviceFeatures} view of the struct pointed to by the {@code pEnabledFeatures} field. */
-    @NativeType("VkPhysicalDeviceFeatures const *")
-    public @Nullable VkPhysicalDeviceFeatures pEnabledFeatures() { return npEnabledFeatures(address()); }
+    public @Nullable @NativeType("VkPhysicalDeviceFeatures const *") VkPhysicalDeviceFeatures pEnabledFeatures() { return npEnabledFeatures(address()); }
 
     /** Sets the specified value to the {@code sType} field. */
     public VkDeviceCreateInfo sType(@NativeType("VkStructureType") int value) { nsType(address(), value); return this; }
@@ -870,7 +860,6 @@ public class VkDeviceCreateInfo extends Struct<VkDeviceCreateInfo> implements Na
         ppEnabledLayerNames(ppEnabledLayerNames);
         ppEnabledExtensionNames(ppEnabledExtensionNames);
         pEnabledFeatures(pEnabledFeatures);
-
         return this;
     }
 
@@ -900,7 +889,7 @@ public class VkDeviceCreateInfo extends Struct<VkDeviceCreateInfo> implements Na
 
     /** Returns a new {@code VkDeviceCreateInfo} instance allocated with {@link BufferUtils}. */
     public static VkDeviceCreateInfo create() {
-        ByteBuffer container = BufferUtils.createByteBuffer(SIZEOF);
+        var container = BufferUtils.createByteBuffer(SIZEOF);
         return new VkDeviceCreateInfo(memAddress(container), container);
     }
 
@@ -938,7 +927,7 @@ public class VkDeviceCreateInfo extends Struct<VkDeviceCreateInfo> implements Na
      * @param capacity the buffer capacity
      */
     public static VkDeviceCreateInfo.Buffer create(int capacity) {
-        ByteBuffer container = __create(capacity, SIZEOF);
+        var container = __create(capacity, SIZEOF);
         return new Buffer(memAddress(container), container, -1, 0, capacity, capacity);
     }
 
@@ -997,25 +986,25 @@ public class VkDeviceCreateInfo extends Struct<VkDeviceCreateInfo> implements Na
 
     // -----------------------------------
 
-    /** Unsafe version of {@link #sType}. */
+    /** Unsafe version of {@link #sType() sType}. */
     public static int nsType(long struct) { return memGetInt(struct + VkDeviceCreateInfo.STYPE); }
-    /** Unsafe version of {@link #pNext}. */
+    /** Unsafe version of {@link #pNext() pNext}. */
     public static long npNext(long struct) { return memGetAddress(struct + VkDeviceCreateInfo.PNEXT); }
-    /** Unsafe version of {@link #flags}. */
+    /** Unsafe version of {@link #flags() flags}. */
     public static int nflags(long struct) { return memGetInt(struct + VkDeviceCreateInfo.FLAGS); }
-    /** Unsafe version of {@link #queueCreateInfoCount}. */
+    /** Unsafe version of {@link #queueCreateInfoCount() queueCreateInfoCount}. */
     public static int nqueueCreateInfoCount(long struct) { return memGetInt(struct + VkDeviceCreateInfo.QUEUECREATEINFOCOUNT); }
-    /** Unsafe version of {@link #pQueueCreateInfos}. */
+    /** Unsafe version of {@link #pQueueCreateInfos() pQueueCreateInfos}. */
     public static VkDeviceQueueCreateInfo.@Nullable Buffer npQueueCreateInfos(long struct) { return VkDeviceQueueCreateInfo.createSafe(memGetAddress(struct + VkDeviceCreateInfo.PQUEUECREATEINFOS), nqueueCreateInfoCount(struct)); }
-    /** Unsafe version of {@link #enabledLayerCount}. */
+    /** Unsafe version of {@link #enabledLayerCount() enabledLayerCount}. */
     public static int nenabledLayerCount(long struct) { return memGetInt(struct + VkDeviceCreateInfo.ENABLEDLAYERCOUNT); }
     /** Unsafe version of {@link #ppEnabledLayerNames() ppEnabledLayerNames}. */
     public static @Nullable PointerBuffer nppEnabledLayerNames(long struct) { return memPointerBufferSafe(memGetAddress(struct + VkDeviceCreateInfo.PPENABLEDLAYERNAMES), nenabledLayerCount(struct)); }
-    /** Unsafe version of {@link #enabledExtensionCount}. */
+    /** Unsafe version of {@link #enabledExtensionCount() enabledExtensionCount}. */
     public static int nenabledExtensionCount(long struct) { return memGetInt(struct + VkDeviceCreateInfo.ENABLEDEXTENSIONCOUNT); }
     /** Unsafe version of {@link #ppEnabledExtensionNames() ppEnabledExtensionNames}. */
     public static @Nullable PointerBuffer nppEnabledExtensionNames(long struct) { return memPointerBufferSafe(memGetAddress(struct + VkDeviceCreateInfo.PPENABLEDEXTENSIONNAMES), nenabledExtensionCount(struct)); }
-    /** Unsafe version of {@link #pEnabledFeatures}. */
+    /** Unsafe version of {@link #pEnabledFeatures() pEnabledFeatures}. */
     public static @Nullable VkPhysicalDeviceFeatures npEnabledFeatures(long struct) { return VkPhysicalDeviceFeatures.createSafe(memGetAddress(struct + VkDeviceCreateInfo.PENABLEDFEATURES)); }
 
     /** Unsafe version of {@link #sType(int) sType}. */
@@ -1027,15 +1016,26 @@ public class VkDeviceCreateInfo extends Struct<VkDeviceCreateInfo> implements Na
     /** Sets the specified value to the {@code queueCreateInfoCount} field of the specified {@code struct}. */
     public static void nqueueCreateInfoCount(long struct, int value) { memPutInt(struct + VkDeviceCreateInfo.QUEUECREATEINFOCOUNT, value); }
     /** Unsafe version of {@link #pQueueCreateInfos(VkDeviceQueueCreateInfo.Buffer) pQueueCreateInfos}. */
-    public static void npQueueCreateInfos(long struct, VkDeviceQueueCreateInfo.@Nullable Buffer value) { memPutAddress(struct + VkDeviceCreateInfo.PQUEUECREATEINFOS, memAddressSafe(value)); nqueueCreateInfoCount(struct, value == null ? 0 : value.remaining()); }
+    public static void npQueueCreateInfos(long struct, VkDeviceQueueCreateInfo.@Nullable Buffer value) {
+        memPutAddress(struct + VkDeviceCreateInfo.PQUEUECREATEINFOS, memAddressSafe(value));
+        nqueueCreateInfoCount(struct, value == null ? 0 : value.remaining());
+    }
     /** Sets the specified value to the {@code enabledLayerCount} field of the specified {@code struct}. */
     public static void nenabledLayerCount(long struct, int value) { memPutInt(struct + VkDeviceCreateInfo.ENABLEDLAYERCOUNT, value); }
     /** Unsafe version of {@link #ppEnabledLayerNames(PointerBuffer) ppEnabledLayerNames}. */
-    public static void nppEnabledLayerNames(long struct, @Nullable PointerBuffer value) { memPutAddress(struct + VkDeviceCreateInfo.PPENABLEDLAYERNAMES, memAddressSafe(value)); if (value != null) { nenabledLayerCount(struct, value.remaining()); } }
+    public static void nppEnabledLayerNames(long struct, @Nullable PointerBuffer value) {
+        memPutAddress(struct + VkDeviceCreateInfo.PPENABLEDLAYERNAMES, memAddressSafe(value));
+        if (value != null) {
+            nenabledLayerCount(struct, value.remaining());
+        }
+    }
     /** Sets the specified value to the {@code enabledExtensionCount} field of the specified {@code struct}. */
     public static void nenabledExtensionCount(long struct, int value) { memPutInt(struct + VkDeviceCreateInfo.ENABLEDEXTENSIONCOUNT, value); }
     /** Unsafe version of {@link #ppEnabledExtensionNames(PointerBuffer) ppEnabledExtensionNames}. */
-    public static void nppEnabledExtensionNames(long struct, @Nullable PointerBuffer value) { memPutAddress(struct + VkDeviceCreateInfo.PPENABLEDEXTENSIONNAMES, memAddressSafe(value)); nenabledExtensionCount(struct, value == null ? 0 : value.remaining()); }
+    public static void nppEnabledExtensionNames(long struct, @Nullable PointerBuffer value) {
+        memPutAddress(struct + VkDeviceCreateInfo.PPENABLEDEXTENSIONNAMES, memAddressSafe(value));
+        nenabledExtensionCount(struct, value == null ? 0 : value.remaining());
+    }
     /** Unsafe version of {@link #pEnabledFeatures(VkPhysicalDeviceFeatures) pEnabledFeatures}. */
     public static void npEnabledFeatures(long struct, @Nullable VkPhysicalDeviceFeatures value) { memPutAddress(struct + VkDeviceCreateInfo.PENABLEDFEATURES, memAddressSafe(value)); }
 
@@ -1047,7 +1047,7 @@ public class VkDeviceCreateInfo extends Struct<VkDeviceCreateInfo> implements Na
     public static void validate(long struct) {
         int queueCreateInfoCount = nqueueCreateInfoCount(struct);
         if (queueCreateInfoCount != 0) {
-            long pQueueCreateInfos = memGetAddress(struct + VkDeviceCreateInfo.PQUEUECREATEINFOS);
+            var pQueueCreateInfos = memGetAddress(struct + VkDeviceCreateInfo.PQUEUECREATEINFOS);
             check(pQueueCreateInfos);
             validate(pQueueCreateInfos, queueCreateInfoCount, VkDeviceQueueCreateInfo.SIZEOF, VkDeviceQueueCreateInfo::validate);
         }
@@ -1100,35 +1100,25 @@ public class VkDeviceCreateInfo extends Struct<VkDeviceCreateInfo> implements Na
         }
 
         /** @return the value of the {@code sType} field. */
-        @NativeType("VkStructureType")
-        public int sType() { return VkDeviceCreateInfo.nsType(address()); }
+        public @NativeType("VkStructureType") int sType() { return VkDeviceCreateInfo.nsType(address()); }
         /** @return the value of the {@code pNext} field. */
-        @NativeType("void const *")
-        public long pNext() { return VkDeviceCreateInfo.npNext(address()); }
+        public @NativeType("void const *") long pNext() { return VkDeviceCreateInfo.npNext(address()); }
         /** @return the value of the {@code flags} field. */
-        @NativeType("VkDeviceCreateFlags")
-        public int flags() { return VkDeviceCreateInfo.nflags(address()); }
+        public @NativeType("VkDeviceCreateFlags") int flags() { return VkDeviceCreateInfo.nflags(address()); }
         /** @return the value of the {@code queueCreateInfoCount} field. */
-        @NativeType("uint32_t")
-        public int queueCreateInfoCount() { return VkDeviceCreateInfo.nqueueCreateInfoCount(address()); }
+        public @NativeType("uint32_t") int queueCreateInfoCount() { return VkDeviceCreateInfo.nqueueCreateInfoCount(address()); }
         /** @return a {@link VkDeviceQueueCreateInfo.Buffer} view of the struct array pointed to by the {@code pQueueCreateInfos} field. */
-        @NativeType("VkDeviceQueueCreateInfo const *")
-        public VkDeviceQueueCreateInfo.@Nullable Buffer pQueueCreateInfos() { return VkDeviceCreateInfo.npQueueCreateInfos(address()); }
+        public @NativeType("VkDeviceQueueCreateInfo const *") VkDeviceQueueCreateInfo.@Nullable Buffer pQueueCreateInfos() { return VkDeviceCreateInfo.npQueueCreateInfos(address()); }
         /** @return the value of the {@code enabledLayerCount} field. */
-        @NativeType("uint32_t")
-        public int enabledLayerCount() { return VkDeviceCreateInfo.nenabledLayerCount(address()); }
+        public @NativeType("uint32_t") int enabledLayerCount() { return VkDeviceCreateInfo.nenabledLayerCount(address()); }
         /** @return a {@link PointerBuffer} view of the data pointed to by the {@code ppEnabledLayerNames} field. */
-        @NativeType("char const * const *")
-        public @Nullable PointerBuffer ppEnabledLayerNames() { return VkDeviceCreateInfo.nppEnabledLayerNames(address()); }
+        public @Nullable @NativeType("char const * const *") PointerBuffer ppEnabledLayerNames() { return VkDeviceCreateInfo.nppEnabledLayerNames(address()); }
         /** @return the value of the {@code enabledExtensionCount} field. */
-        @NativeType("uint32_t")
-        public int enabledExtensionCount() { return VkDeviceCreateInfo.nenabledExtensionCount(address()); }
+        public @NativeType("uint32_t") int enabledExtensionCount() { return VkDeviceCreateInfo.nenabledExtensionCount(address()); }
         /** @return a {@link PointerBuffer} view of the data pointed to by the {@code ppEnabledExtensionNames} field. */
-        @NativeType("char const * const *")
-        public @Nullable PointerBuffer ppEnabledExtensionNames() { return VkDeviceCreateInfo.nppEnabledExtensionNames(address()); }
+        public @Nullable @NativeType("char const * const *") PointerBuffer ppEnabledExtensionNames() { return VkDeviceCreateInfo.nppEnabledExtensionNames(address()); }
         /** @return a {@link VkPhysicalDeviceFeatures} view of the struct pointed to by the {@code pEnabledFeatures} field. */
-        @NativeType("VkPhysicalDeviceFeatures const *")
-        public @Nullable VkPhysicalDeviceFeatures pEnabledFeatures() { return VkDeviceCreateInfo.npEnabledFeatures(address()); }
+        public @Nullable @NativeType("VkPhysicalDeviceFeatures const *") VkPhysicalDeviceFeatures pEnabledFeatures() { return VkDeviceCreateInfo.npEnabledFeatures(address()); }
 
         /** Sets the specified value to the {@code sType} field. */
         public VkDeviceCreateInfo.Buffer sType(@NativeType("VkStructureType") int value) { VkDeviceCreateInfo.nsType(address(), value); return this; }

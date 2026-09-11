@@ -13,7 +13,6 @@ import org.lwjgl.*;
 import org.lwjgl.system.*;
 
 import static org.lwjgl.system.MemoryUtil.*;
-import static org.lwjgl.system.MemoryStack.*;
 
 /**
  * <pre>{@code
@@ -38,7 +37,7 @@ public class XrSpatialImageSizeEXT extends Struct<XrSpatialImageSizeEXT> impleme
         PHYSICALWIDTH;
 
     static {
-        Layout layout = __struct(
+        var layout = __struct(
             __member(4),
             __member(POINTER_SIZE),
             __member(4)
@@ -68,18 +67,17 @@ public class XrSpatialImageSizeEXT extends Struct<XrSpatialImageSizeEXT> impleme
      * <p>The created instance holds a strong reference to the container object.</p>
      */
     public XrSpatialImageSizeEXT(ByteBuffer container) {
-        super(memAddress(container), __checkContainer(container, SIZEOF));
+        __checkContainer(container, SIZEOF);
+        super(memAddress(container), container);
     }
 
     @Override
     public int sizeof() { return SIZEOF; }
 
     /** @return the value of the {@code type} field. */
-    @NativeType("XrStructureType")
-    public int type() { return ntype(address()); }
+    public @NativeType("XrStructureType") int type() { return ntype(address()); }
     /** @return the value of the {@code next} field. */
-    @NativeType("void const *")
-    public long next() { return nnext(address()); }
+    public @NativeType("void const *") long next() { return nnext(address()); }
     /** @return the value of the {@code physicalWidth} field. */
     public float physicalWidth() { return nphysicalWidth(address()); }
 
@@ -101,7 +99,6 @@ public class XrSpatialImageSizeEXT extends Struct<XrSpatialImageSizeEXT> impleme
         type(type);
         next(next);
         physicalWidth(physicalWidth);
-
         return this;
     }
 
@@ -131,7 +128,7 @@ public class XrSpatialImageSizeEXT extends Struct<XrSpatialImageSizeEXT> impleme
 
     /** Returns a new {@code XrSpatialImageSizeEXT} instance allocated with {@link BufferUtils}. */
     public static XrSpatialImageSizeEXT create() {
-        ByteBuffer container = BufferUtils.createByteBuffer(SIZEOF);
+        var container = BufferUtils.createByteBuffer(SIZEOF);
         return new XrSpatialImageSizeEXT(memAddress(container), container);
     }
 
@@ -169,7 +166,7 @@ public class XrSpatialImageSizeEXT extends Struct<XrSpatialImageSizeEXT> impleme
      * @param capacity the buffer capacity
      */
     public static XrSpatialImageSizeEXT.Buffer create(int capacity) {
-        ByteBuffer container = __create(capacity, SIZEOF);
+        var container = __create(capacity, SIZEOF);
         return new Buffer(memAddress(container), container, -1, 0, capacity, capacity);
     }
 
@@ -228,11 +225,11 @@ public class XrSpatialImageSizeEXT extends Struct<XrSpatialImageSizeEXT> impleme
 
     // -----------------------------------
 
-    /** Unsafe version of {@link #type}. */
+    /** Unsafe version of {@link #type() type}. */
     public static int ntype(long struct) { return memGetInt(struct + XrSpatialImageSizeEXT.TYPE); }
-    /** Unsafe version of {@link #next}. */
+    /** Unsafe version of {@link #next() next}. */
     public static long nnext(long struct) { return memGetAddress(struct + XrSpatialImageSizeEXT.NEXT); }
-    /** Unsafe version of {@link #physicalWidth}. */
+    /** Unsafe version of {@link #physicalWidth() physicalWidth}. */
     public static float nphysicalWidth(long struct) { return memGetFloat(struct + XrSpatialImageSizeEXT.PHYSICALWIDTH); }
 
     /** Unsafe version of {@link #type(int) type}. */
@@ -286,11 +283,9 @@ public class XrSpatialImageSizeEXT extends Struct<XrSpatialImageSizeEXT> impleme
         }
 
         /** @return the value of the {@code type} field. */
-        @NativeType("XrStructureType")
-        public int type() { return XrSpatialImageSizeEXT.ntype(address()); }
+        public @NativeType("XrStructureType") int type() { return XrSpatialImageSizeEXT.ntype(address()); }
         /** @return the value of the {@code next} field. */
-        @NativeType("void const *")
-        public long next() { return XrSpatialImageSizeEXT.nnext(address()); }
+        public @NativeType("void const *") long next() { return XrSpatialImageSizeEXT.nnext(address()); }
         /** @return the value of the {@code physicalWidth} field. */
         public float physicalWidth() { return XrSpatialImageSizeEXT.nphysicalWidth(address()); }
 

@@ -14,8 +14,6 @@ import org.lwjgl.system.*;
 
 import static org.lwjgl.system.Checks.*;
 import static org.lwjgl.system.MemoryUtil.*;
-import static org.lwjgl.system.MemoryStack.*;
-
 import static org.lwjgl.vulkan.VK10.*;
 
 /**
@@ -41,7 +39,7 @@ public class VkPhysicalDeviceShaderModuleIdentifierPropertiesEXT extends Struct<
         SHADERMODULEIDENTIFIERALGORITHMUUID;
 
     static {
-        Layout layout = __struct(
+        var layout = __struct(
             __member(4),
             __member(POINTER_SIZE),
             __array(1, VK_UUID_SIZE)
@@ -71,24 +69,21 @@ public class VkPhysicalDeviceShaderModuleIdentifierPropertiesEXT extends Struct<
      * <p>The created instance holds a strong reference to the container object.</p>
      */
     public VkPhysicalDeviceShaderModuleIdentifierPropertiesEXT(ByteBuffer container) {
-        super(memAddress(container), __checkContainer(container, SIZEOF));
+        __checkContainer(container, SIZEOF);
+        super(memAddress(container), container);
     }
 
     @Override
     public int sizeof() { return SIZEOF; }
 
     /** @return the value of the {@code sType} field. */
-    @NativeType("VkStructureType")
-    public int sType() { return nsType(address()); }
+    public @NativeType("VkStructureType") int sType() { return nsType(address()); }
     /** @return the value of the {@code pNext} field. */
-    @NativeType("void *")
-    public long pNext() { return npNext(address()); }
+    public @NativeType("void *") long pNext() { return npNext(address()); }
     /** @return a {@link ByteBuffer} view of the {@code shaderModuleIdentifierAlgorithmUUID} field. */
-    @NativeType("uint8_t[VK_UUID_SIZE]")
-    public ByteBuffer shaderModuleIdentifierAlgorithmUUID() { return nshaderModuleIdentifierAlgorithmUUID(address()); }
+    public @NativeType("uint8_t[VK_UUID_SIZE]") ByteBuffer shaderModuleIdentifierAlgorithmUUID() { return nshaderModuleIdentifierAlgorithmUUID(address()); }
     /** @return the value at the specified index of the {@code shaderModuleIdentifierAlgorithmUUID} field. */
-    @NativeType("uint8_t")
-    public byte shaderModuleIdentifierAlgorithmUUID(int index) { return nshaderModuleIdentifierAlgorithmUUID(address(), index); }
+    public @NativeType("uint8_t") byte shaderModuleIdentifierAlgorithmUUID(int index) { return nshaderModuleIdentifierAlgorithmUUID(address(), index); }
 
     /** Sets the specified value to the {@code sType} field. */
     public VkPhysicalDeviceShaderModuleIdentifierPropertiesEXT sType(@NativeType("VkStructureType") int value) { nsType(address(), value); return this; }
@@ -104,7 +99,6 @@ public class VkPhysicalDeviceShaderModuleIdentifierPropertiesEXT extends Struct<
     ) {
         sType(sType);
         pNext(pNext);
-
         return this;
     }
 
@@ -134,7 +128,7 @@ public class VkPhysicalDeviceShaderModuleIdentifierPropertiesEXT extends Struct<
 
     /** Returns a new {@code VkPhysicalDeviceShaderModuleIdentifierPropertiesEXT} instance allocated with {@link BufferUtils}. */
     public static VkPhysicalDeviceShaderModuleIdentifierPropertiesEXT create() {
-        ByteBuffer container = BufferUtils.createByteBuffer(SIZEOF);
+        var container = BufferUtils.createByteBuffer(SIZEOF);
         return new VkPhysicalDeviceShaderModuleIdentifierPropertiesEXT(memAddress(container), container);
     }
 
@@ -172,7 +166,7 @@ public class VkPhysicalDeviceShaderModuleIdentifierPropertiesEXT extends Struct<
      * @param capacity the buffer capacity
      */
     public static VkPhysicalDeviceShaderModuleIdentifierPropertiesEXT.Buffer create(int capacity) {
-        ByteBuffer container = __create(capacity, SIZEOF);
+        var container = __create(capacity, SIZEOF);
         return new Buffer(memAddress(container), container, -1, 0, capacity, capacity);
     }
 
@@ -231,16 +225,14 @@ public class VkPhysicalDeviceShaderModuleIdentifierPropertiesEXT extends Struct<
 
     // -----------------------------------
 
-    /** Unsafe version of {@link #sType}. */
+    /** Unsafe version of {@link #sType() sType}. */
     public static int nsType(long struct) { return memGetInt(struct + VkPhysicalDeviceShaderModuleIdentifierPropertiesEXT.STYPE); }
-    /** Unsafe version of {@link #pNext}. */
+    /** Unsafe version of {@link #pNext() pNext}. */
     public static long npNext(long struct) { return memGetAddress(struct + VkPhysicalDeviceShaderModuleIdentifierPropertiesEXT.PNEXT); }
-    /** Unsafe version of {@link #shaderModuleIdentifierAlgorithmUUID}. */
+    /** Unsafe version of {@link #shaderModuleIdentifierAlgorithmUUID() shaderModuleIdentifierAlgorithmUUID}. */
     public static ByteBuffer nshaderModuleIdentifierAlgorithmUUID(long struct) { return memByteBuffer(struct + VkPhysicalDeviceShaderModuleIdentifierPropertiesEXT.SHADERMODULEIDENTIFIERALGORITHMUUID, VK_UUID_SIZE); }
     /** Unsafe version of {@link #shaderModuleIdentifierAlgorithmUUID(int) shaderModuleIdentifierAlgorithmUUID}. */
-    public static byte nshaderModuleIdentifierAlgorithmUUID(long struct, int index) {
-        return memGetByte(struct + VkPhysicalDeviceShaderModuleIdentifierPropertiesEXT.SHADERMODULEIDENTIFIERALGORITHMUUID + check(index, VK_UUID_SIZE) * 1);
-    }
+    public static byte nshaderModuleIdentifierAlgorithmUUID(long struct, int index) { return memGetByte(struct + VkPhysicalDeviceShaderModuleIdentifierPropertiesEXT.SHADERMODULEIDENTIFIERALGORITHMUUID + check(index, VK_UUID_SIZE) * 1); }
 
     /** Unsafe version of {@link #sType(int) sType}. */
     public static void nsType(long struct, int value) { memPutInt(struct + VkPhysicalDeviceShaderModuleIdentifierPropertiesEXT.STYPE, value); }
@@ -291,17 +283,13 @@ public class VkPhysicalDeviceShaderModuleIdentifierPropertiesEXT extends Struct<
         }
 
         /** @return the value of the {@code sType} field. */
-        @NativeType("VkStructureType")
-        public int sType() { return VkPhysicalDeviceShaderModuleIdentifierPropertiesEXT.nsType(address()); }
+        public @NativeType("VkStructureType") int sType() { return VkPhysicalDeviceShaderModuleIdentifierPropertiesEXT.nsType(address()); }
         /** @return the value of the {@code pNext} field. */
-        @NativeType("void *")
-        public long pNext() { return VkPhysicalDeviceShaderModuleIdentifierPropertiesEXT.npNext(address()); }
+        public @NativeType("void *") long pNext() { return VkPhysicalDeviceShaderModuleIdentifierPropertiesEXT.npNext(address()); }
         /** @return a {@link ByteBuffer} view of the {@code shaderModuleIdentifierAlgorithmUUID} field. */
-        @NativeType("uint8_t[VK_UUID_SIZE]")
-        public ByteBuffer shaderModuleIdentifierAlgorithmUUID() { return VkPhysicalDeviceShaderModuleIdentifierPropertiesEXT.nshaderModuleIdentifierAlgorithmUUID(address()); }
+        public @NativeType("uint8_t[VK_UUID_SIZE]") ByteBuffer shaderModuleIdentifierAlgorithmUUID() { return VkPhysicalDeviceShaderModuleIdentifierPropertiesEXT.nshaderModuleIdentifierAlgorithmUUID(address()); }
         /** @return the value at the specified index of the {@code shaderModuleIdentifierAlgorithmUUID} field. */
-        @NativeType("uint8_t")
-        public byte shaderModuleIdentifierAlgorithmUUID(int index) { return VkPhysicalDeviceShaderModuleIdentifierPropertiesEXT.nshaderModuleIdentifierAlgorithmUUID(address(), index); }
+        public @NativeType("uint8_t") byte shaderModuleIdentifierAlgorithmUUID(int index) { return VkPhysicalDeviceShaderModuleIdentifierPropertiesEXT.nshaderModuleIdentifierAlgorithmUUID(address(), index); }
 
         /** Sets the specified value to the {@code sType} field. */
         public VkPhysicalDeviceShaderModuleIdentifierPropertiesEXT.Buffer sType(@NativeType("VkStructureType") int value) { VkPhysicalDeviceShaderModuleIdentifierPropertiesEXT.nsType(address(), value); return this; }

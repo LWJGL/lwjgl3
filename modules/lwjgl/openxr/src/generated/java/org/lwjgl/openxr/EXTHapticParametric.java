@@ -5,12 +5,23 @@
  */
 package org.lwjgl.openxr;
 
+import java.lang.foreign.*;
+
 import org.lwjgl.system.*;
+import org.lwjgl.system.ffm.*;
 
 import static org.lwjgl.system.Checks.*;
-import static org.lwjgl.system.JNI.*;
+import static org.lwjgl.system.ffm.FFM.*;
 
 public class EXTHapticParametric {
+
+    public static final Binding $ = ffmGenerate(Binding.class, XR.LIBRARY_CONFIG);
+
+    @FFMFunctionAddress
+    @FFMPrefix("xr")
+    public interface Binding {
+        int HapticParametricGetPropertiesEXT(MemorySegment __functionAddress, @FFMPointer long session, @FFMPointer long hapticActionInfo, @FFMPointer long parametricProperties);
+    }
 
     public static final int XR_EXT_haptic_parametric_SPEC_VERSION = 1;
 
@@ -35,17 +46,15 @@ public class EXTHapticParametric {
 
     /** {@code XrResult xrHapticParametricGetPropertiesEXT(XrSession session, XrHapticActionInfo const * hapticActionInfo, XrHapticParametricPropertiesEXT * parametricProperties)} */
     public static int nxrHapticParametricGetPropertiesEXT(XrSession session, long hapticActionInfo, long parametricProperties) {
-        long __functionAddress = session.getCapabilities().xrHapticParametricGetPropertiesEXT;
+        var __functionAddress = session.capabilities().xrHapticParametricGetPropertiesEXT;
         if (CHECKS) {
-            check(__functionAddress);
             XrHapticActionInfo.validate(hapticActionInfo);
         }
-        return callPPPI(session.address(), hapticActionInfo, parametricProperties, __functionAddress);
+        return $.HapticParametricGetPropertiesEXT(__functionAddress, session.address(), hapticActionInfo, parametricProperties);
     }
 
     /** {@code XrResult xrHapticParametricGetPropertiesEXT(XrSession session, XrHapticActionInfo const * hapticActionInfo, XrHapticParametricPropertiesEXT * parametricProperties)} */
-    @NativeType("XrResult")
-    public static int xrHapticParametricGetPropertiesEXT(XrSession session, @NativeType("XrHapticActionInfo const *") XrHapticActionInfo hapticActionInfo, @NativeType("XrHapticParametricPropertiesEXT *") XrHapticParametricPropertiesEXT parametricProperties) {
+    public static @NativeType("XrResult") int xrHapticParametricGetPropertiesEXT(XrSession session, @NativeType("XrHapticActionInfo const *") XrHapticActionInfo hapticActionInfo, @NativeType("XrHapticParametricPropertiesEXT *") XrHapticParametricPropertiesEXT parametricProperties) {
         return nxrHapticParametricGetPropertiesEXT(session, hapticActionInfo.address(), parametricProperties.address());
     }
 

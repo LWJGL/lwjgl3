@@ -10,7 +10,6 @@ import java.nio.*;
 import org.lwjgl.system.*;
 
 import static org.lwjgl.system.Checks.*;
-import static org.lwjgl.system.JNI.*;
 import static org.lwjgl.system.MemoryStack.*;
 import static org.lwjgl.system.MemoryUtil.*;
 
@@ -27,14 +26,12 @@ public class ARBBindlessTexture {
     // --- [ glGetTextureHandleARB ] ---
 
     /** {@code GLuint64 glGetTextureHandleARB(GLuint texture)} */
-    @NativeType("GLuint64")
-    public static native long glGetTextureHandleARB(@NativeType("GLuint") int texture);
+    public static native @NativeType("GLuint64") long glGetTextureHandleARB(@NativeType("GLuint") int texture);
 
     // --- [ glGetTextureSamplerHandleARB ] ---
 
     /** {@code GLuint64 glGetTextureSamplerHandleARB(GLuint texture, GLuint sampler)} */
-    @NativeType("GLuint64")
-    public static native long glGetTextureSamplerHandleARB(@NativeType("GLuint") int texture, @NativeType("GLuint") int sampler);
+    public static native @NativeType("GLuint64") long glGetTextureSamplerHandleARB(@NativeType("GLuint") int texture, @NativeType("GLuint") int sampler);
 
     // --- [ glMakeTextureHandleResidentARB ] ---
 
@@ -49,8 +46,7 @@ public class ARBBindlessTexture {
     // --- [ glGetImageHandleARB ] ---
 
     /** {@code GLuint64 glGetImageHandleARB(GLuint texture, GLint level, GLboolean layered, GLint layer, GLenum format)} */
-    @NativeType("GLuint64")
-    public static native long glGetImageHandleARB(@NativeType("GLuint") int texture, @NativeType("GLint") int level, @NativeType("GLboolean") boolean layered, @NativeType("GLint") int layer, @NativeType("GLenum") int format);
+    public static native @NativeType("GLuint64") long glGetImageHandleARB(@NativeType("GLuint") int texture, @NativeType("GLint") int level, @NativeType("GLboolean") boolean layered, @NativeType("GLint") int layer, @NativeType("GLenum") int format);
 
     // --- [ glMakeImageHandleResidentARB ] ---
 
@@ -95,14 +91,12 @@ public class ARBBindlessTexture {
     // --- [ glIsTextureHandleResidentARB ] ---
 
     /** {@code GLboolean glIsTextureHandleResidentARB(GLuint64 handle)} */
-    @NativeType("GLboolean")
-    public static native boolean glIsTextureHandleResidentARB(@NativeType("GLuint64") long handle);
+    public static native @NativeType("GLboolean") boolean glIsTextureHandleResidentARB(@NativeType("GLuint64") long handle);
 
     // --- [ glIsImageHandleResidentARB ] ---
 
     /** {@code GLboolean glIsImageHandleResidentARB(GLuint64 handle)} */
-    @NativeType("GLboolean")
-    public static native boolean glIsImageHandleResidentARB(@NativeType("GLuint64") long handle);
+    public static native @NativeType("GLboolean") boolean glIsImageHandleResidentARB(@NativeType("GLuint64") long handle);
 
     // --- [ glVertexAttribL1ui64ARB ] ---
 
@@ -136,54 +130,16 @@ public class ARBBindlessTexture {
     }
 
     /** {@code void glGetVertexAttribLui64vARB(GLuint index, GLenum pname, GLuint64 * params)} */
-    @NativeType("void")
-    public static long glGetVertexAttribLui64ARB(@NativeType("GLuint") int index, @NativeType("GLenum") int pname) {
-        MemoryStack stack = stackGet(); int stackPointer = stack.getPointer();
+    public static @NativeType("void") long glGetVertexAttribLui64ARB(@NativeType("GLuint") int index, @NativeType("GLenum") int pname) {
+        var stack = stackGet();
+        var stackPointer = stack.getPointer();
         try {
-            LongBuffer params = stack.callocLong(1);
+            var params = stack.callocLong(1);
             nglGetVertexAttribLui64vARB(index, pname, memAddress(params));
             return params.get(0);
         } finally {
             stack.setPointer(stackPointer);
         }
-    }
-
-    /** {@code void glUniformHandleui64vARB(GLint location, GLsizei count, GLuint64 const * values)} */
-    public static void glUniformHandleui64vARB(@NativeType("GLint") int location, @NativeType("GLuint64 const *") long[] values) {
-        long __functionAddress = GL.getICD().glUniformHandleui64vARB;
-        if (CHECKS) {
-            check(__functionAddress);
-        }
-        callPV(location, values.length, values, __functionAddress);
-    }
-
-    /** {@code void glProgramUniformHandleui64vARB(GLuint program, GLint location, GLsizei count, GLuint64 const * values)} */
-    public static void glProgramUniformHandleui64vARB(@NativeType("GLuint") int program, @NativeType("GLint") int location, @NativeType("GLuint64 const *") long[] values) {
-        long __functionAddress = GL.getICD().glProgramUniformHandleui64vARB;
-        if (CHECKS) {
-            check(__functionAddress);
-        }
-        callPV(program, location, values.length, values, __functionAddress);
-    }
-
-    /** {@code void glVertexAttribL1ui64vARB(GLuint index, GLuint64 const * v)} */
-    public static void glVertexAttribL1ui64vARB(@NativeType("GLuint") int index, @NativeType("GLuint64 const *") long[] v) {
-        long __functionAddress = GL.getICD().glVertexAttribL1ui64vARB;
-        if (CHECKS) {
-            check(__functionAddress);
-            check(v, 1);
-        }
-        callPV(index, v, __functionAddress);
-    }
-
-    /** {@code void glGetVertexAttribLui64vARB(GLuint index, GLenum pname, GLuint64 * params)} */
-    public static void glGetVertexAttribLui64vARB(@NativeType("GLuint") int index, @NativeType("GLenum") int pname, @NativeType("GLuint64 *") long[] params) {
-        long __functionAddress = GL.getICD().glGetVertexAttribLui64vARB;
-        if (CHECKS) {
-            check(__functionAddress);
-            check(params, 1);
-        }
-        callPV(index, pname, params, __functionAddress);
     }
 
 }

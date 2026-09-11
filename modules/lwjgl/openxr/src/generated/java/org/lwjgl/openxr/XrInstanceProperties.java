@@ -12,10 +12,8 @@ import java.nio.*;
 import org.lwjgl.*;
 import org.lwjgl.system.*;
 
-import static org.lwjgl.system.MemoryUtil.*;
-import static org.lwjgl.system.MemoryStack.*;
-
 import static org.lwjgl.openxr.XR10.*;
+import static org.lwjgl.system.MemoryUtil.*;
 
 /**
  * <pre>{@code
@@ -42,7 +40,7 @@ public class XrInstanceProperties extends Struct<XrInstanceProperties> implement
         RUNTIMENAME;
 
     static {
-        Layout layout = __struct(
+        var layout = __struct(
             __member(4),
             __member(POINTER_SIZE),
             __member(8),
@@ -74,27 +72,23 @@ public class XrInstanceProperties extends Struct<XrInstanceProperties> implement
      * <p>The created instance holds a strong reference to the container object.</p>
      */
     public XrInstanceProperties(ByteBuffer container) {
-        super(memAddress(container), __checkContainer(container, SIZEOF));
+        __checkContainer(container, SIZEOF);
+        super(memAddress(container), container);
     }
 
     @Override
     public int sizeof() { return SIZEOF; }
 
     /** @return the value of the {@code type} field. */
-    @NativeType("XrStructureType")
-    public int type() { return ntype(address()); }
+    public @NativeType("XrStructureType") int type() { return ntype(address()); }
     /** @return the value of the {@code next} field. */
-    @NativeType("void *")
-    public long next() { return nnext(address()); }
+    public @NativeType("void *") long next() { return nnext(address()); }
     /** @return the value of the {@code runtimeVersion} field. */
-    @NativeType("XrVersion")
-    public long runtimeVersion() { return nruntimeVersion(address()); }
+    public @NativeType("XrVersion") long runtimeVersion() { return nruntimeVersion(address()); }
     /** @return a {@link ByteBuffer} view of the {@code runtimeName} field. */
-    @NativeType("char[XR_MAX_RUNTIME_NAME_SIZE]")
-    public ByteBuffer runtimeName() { return nruntimeName(address()); }
+    public @NativeType("char[XR_MAX_RUNTIME_NAME_SIZE]") ByteBuffer runtimeName() { return nruntimeName(address()); }
     /** @return the null-terminated string stored in the {@code runtimeName} field. */
-    @NativeType("char[XR_MAX_RUNTIME_NAME_SIZE]")
-    public String runtimeNameString() { return nruntimeNameString(address()); }
+    public @NativeType("char[XR_MAX_RUNTIME_NAME_SIZE]") String runtimeNameString() { return nruntimeNameString(address()); }
 
     /** Sets the specified value to the {@code type} field. */
     public XrInstanceProperties type(@NativeType("XrStructureType") int value) { ntype(address(), value); return this; }
@@ -110,7 +104,6 @@ public class XrInstanceProperties extends Struct<XrInstanceProperties> implement
     ) {
         type(type);
         next(next);
-
         return this;
     }
 
@@ -140,7 +133,7 @@ public class XrInstanceProperties extends Struct<XrInstanceProperties> implement
 
     /** Returns a new {@code XrInstanceProperties} instance allocated with {@link BufferUtils}. */
     public static XrInstanceProperties create() {
-        ByteBuffer container = BufferUtils.createByteBuffer(SIZEOF);
+        var container = BufferUtils.createByteBuffer(SIZEOF);
         return new XrInstanceProperties(memAddress(container), container);
     }
 
@@ -178,7 +171,7 @@ public class XrInstanceProperties extends Struct<XrInstanceProperties> implement
      * @param capacity the buffer capacity
      */
     public static XrInstanceProperties.Buffer create(int capacity) {
-        ByteBuffer container = __create(capacity, SIZEOF);
+        var container = __create(capacity, SIZEOF);
         return new Buffer(memAddress(container), container, -1, 0, capacity, capacity);
     }
 
@@ -237,15 +230,15 @@ public class XrInstanceProperties extends Struct<XrInstanceProperties> implement
 
     // -----------------------------------
 
-    /** Unsafe version of {@link #type}. */
+    /** Unsafe version of {@link #type() type}. */
     public static int ntype(long struct) { return memGetInt(struct + XrInstanceProperties.TYPE); }
-    /** Unsafe version of {@link #next}. */
+    /** Unsafe version of {@link #next() next}. */
     public static long nnext(long struct) { return memGetAddress(struct + XrInstanceProperties.NEXT); }
-    /** Unsafe version of {@link #runtimeVersion}. */
+    /** Unsafe version of {@link #runtimeVersion() runtimeVersion}. */
     public static long nruntimeVersion(long struct) { return memGetLong(struct + XrInstanceProperties.RUNTIMEVERSION); }
-    /** Unsafe version of {@link #runtimeName}. */
+    /** Unsafe version of {@link #runtimeName() runtimeName}. */
     public static ByteBuffer nruntimeName(long struct) { return memByteBuffer(struct + XrInstanceProperties.RUNTIMENAME, XR_MAX_RUNTIME_NAME_SIZE); }
-    /** Unsafe version of {@link #runtimeNameString}. */
+    /** Unsafe version of {@link #runtimeNameString() runtimeNameString}. */
     public static String nruntimeNameString(long struct) { return memUTF8(struct + XrInstanceProperties.RUNTIMENAME); }
 
     /** Unsafe version of {@link #type(int) type}. */
@@ -297,20 +290,15 @@ public class XrInstanceProperties extends Struct<XrInstanceProperties> implement
         }
 
         /** @return the value of the {@code type} field. */
-        @NativeType("XrStructureType")
-        public int type() { return XrInstanceProperties.ntype(address()); }
+        public @NativeType("XrStructureType") int type() { return XrInstanceProperties.ntype(address()); }
         /** @return the value of the {@code next} field. */
-        @NativeType("void *")
-        public long next() { return XrInstanceProperties.nnext(address()); }
+        public @NativeType("void *") long next() { return XrInstanceProperties.nnext(address()); }
         /** @return the value of the {@code runtimeVersion} field. */
-        @NativeType("XrVersion")
-        public long runtimeVersion() { return XrInstanceProperties.nruntimeVersion(address()); }
+        public @NativeType("XrVersion") long runtimeVersion() { return XrInstanceProperties.nruntimeVersion(address()); }
         /** @return a {@link ByteBuffer} view of the {@code runtimeName} field. */
-        @NativeType("char[XR_MAX_RUNTIME_NAME_SIZE]")
-        public ByteBuffer runtimeName() { return XrInstanceProperties.nruntimeName(address()); }
+        public @NativeType("char[XR_MAX_RUNTIME_NAME_SIZE]") ByteBuffer runtimeName() { return XrInstanceProperties.nruntimeName(address()); }
         /** @return the null-terminated string stored in the {@code runtimeName} field. */
-        @NativeType("char[XR_MAX_RUNTIME_NAME_SIZE]")
-        public String runtimeNameString() { return XrInstanceProperties.nruntimeNameString(address()); }
+        public @NativeType("char[XR_MAX_RUNTIME_NAME_SIZE]") String runtimeNameString() { return XrInstanceProperties.nruntimeNameString(address()); }
 
         /** Sets the specified value to the {@code type} field. */
         public XrInstanceProperties.Buffer type(@NativeType("XrStructureType") int value) { XrInstanceProperties.ntype(address(), value); return this; }

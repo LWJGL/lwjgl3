@@ -8,41 +8,31 @@ package org.lwjgl.fmod;
 import org.jspecify.annotations.*;
 
 import org.lwjgl.system.*;
+import org.lwjgl.system.ffm.*;
 
 import static org.lwjgl.system.MemoryUtil.*;
+import static org.lwjgl.system.ffm.FFM.*;
 
 /** Callback function: {@link #invoke FMOD_CODEC_ALLOC_FUNC} */
-public abstract class FMOD_CODEC_ALLOC_FUNC extends Callback implements FMOD_CODEC_ALLOC_FUNCI {
+@FunctionalInterface
+@NativeType("FMOD_CODEC_ALLOC_FUNC")
+public interface FMOD_CODEC_ALLOC_FUNC extends Callback {
 
-    /**
-     * Creates a {@code FMOD_CODEC_ALLOC_FUNC} instance from the specified function pointer.
-     *
-     * @return the new {@code FMOD_CODEC_ALLOC_FUNC}
-     */
-    public static FMOD_CODEC_ALLOC_FUNC create(long functionPointer) { return create(Callback.get(functionPointer), functionPointer); }
+    UpcallBinder<FMOD_CODEC_ALLOC_FUNC> $ = ffmUpcall(FMOD_CODEC_ALLOC_FUNC.class, FMODStudio.LazyInit.BINDER_CONFIG);
+
+    @Override
+    default UpcallBinder<FMOD_CODEC_ALLOC_FUNC> binder() { return $; }
+
+    /** Creates a {@code FMOD_CODEC_ALLOC_FUNC} instance from the specified function pointer. */
+    static FMOD_CODEC_ALLOC_FUNC create(long functionPointer) { return $.container(Upcalls.get(functionPointer), functionPointer); }
 
     /** Like {@link #create(long) create}, but returns {@code null} if {@code functionPointer} is {@code NULL}. */
-    public static @Nullable FMOD_CODEC_ALLOC_FUNC createSafe(long functionPointer) { return functionPointer == NULL ? null : create(functionPointer); }
+    static @Nullable FMOD_CODEC_ALLOC_FUNC createSafe(long functionPointer) { return functionPointer == NULL ? null : create(functionPointer); }
 
-    /** Creates a {@code FMOD_CODEC_ALLOC_FUNC} instance that delegates to the specified {@code FMOD_CODEC_ALLOC_FUNCI} instance. */
-    public static FMOD_CODEC_ALLOC_FUNC create(FMOD_CODEC_ALLOC_FUNCI instance) { return create(instance, instance.address()); }
+    /** Creates a {@code FMOD_CODEC_ALLOC_FUNC} instance that delegates to the specified callback. */
+    static FMOD_CODEC_ALLOC_FUNC create(FMOD_CODEC_ALLOC_FUNC instance) { return $.container(instance, instance.address()); }
 
-    private static FMOD_CODEC_ALLOC_FUNC create(FMOD_CODEC_ALLOC_FUNCI instance, long functionPointer) {
-        return instance instanceof FMOD_CODEC_ALLOC_FUNC
-            ? (FMOD_CODEC_ALLOC_FUNC)instance
-            : new FMOD_CODEC_ALLOC_FUNC(functionPointer) {
-                @Override public long invoke(int size, int align, long file, int line) {
-                    return instance.invoke(size, align, file, line);
-                }
-            };
-    }
-
-    protected FMOD_CODEC_ALLOC_FUNC() {
-        super(DESCRIPTOR);
-    }
-
-    FMOD_CODEC_ALLOC_FUNC(long functionPointer) {
-        super(functionPointer);
-    }
+    /** {@code void * (* FMOD_CODEC_ALLOC_FUNC) (unsigned int size, unsigned int align, char const * file, int line)} */
+    @FFMPointer @NativeType("void *") long invoke(@NativeType("unsigned int") int size, @NativeType("unsigned int") int align, @FFMPointer @NativeType("char const *") long file, int line);
 
 }

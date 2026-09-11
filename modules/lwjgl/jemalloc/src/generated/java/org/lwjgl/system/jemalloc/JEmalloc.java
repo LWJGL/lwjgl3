@@ -7,51 +7,56 @@ package org.lwjgl.system.jemalloc;
 
 import org.jspecify.annotations.*;
 
+import java.lang.foreign.*;
+import java.lang.invoke.*;
 import java.nio.*;
 
 import org.lwjgl.*;
-
 import org.lwjgl.system.*;
+import org.lwjgl.system.ffm.*;
 
 import static org.lwjgl.system.APIUtil.*;
 import static org.lwjgl.system.Checks.*;
-import static org.lwjgl.system.JNI.*;
 import static org.lwjgl.system.MemoryStack.*;
 import static org.lwjgl.system.MemoryUtil.*;
+import static org.lwjgl.system.ffm.FFM.*;
 
 public class JEmalloc {
 
+    static final class LazyInit {
+        static final FFMConfig BINDER_CONFIG = ffmConfigBuilder(MethodHandles.lookup()).build();
+    }
+
     private static final SharedLibrary JEMALLOC = Library.loadNative(JEmalloc.class, "org.lwjgl.jemalloc", Configuration.JEMALLOC_LIBRARY_NAME.get(Platform.mapLibraryNameBundled("jemalloc")), true);
 
-    /** Contains the function pointers loaded from the jemalloc {@link SharedLibrary}. */
-    public static final class Functions {
+    static final FFMConfig LIBRARY_CONFIG = apiGetFFMConfig(JEMALLOC, LazyInit.BINDER_CONFIG);
 
-        private Functions() {}
+    public static final Binding $ = ffmGenerate(Binding.class, LIBRARY_CONFIG);
 
-        /** Function address. */
-        public static final long
-            malloc_message     = apiGetFunctionAddress(JEMALLOC, "je_malloc_message"),
-            malloc             = apiGetFunctionAddress(JEMALLOC, "je_malloc"),
-            calloc             = apiGetFunctionAddress(JEMALLOC, "je_calloc"),
-            posix_memalign     = apiGetFunctionAddress(JEMALLOC, "je_posix_memalign"),
-            aligned_alloc      = apiGetFunctionAddress(JEMALLOC, "je_aligned_alloc"),
-            realloc            = apiGetFunctionAddress(JEMALLOC, "je_realloc"),
-            free               = apiGetFunctionAddress(JEMALLOC, "je_free"),
-            free_sized         = apiGetFunctionAddress(JEMALLOC, "je_free_sized"),
-            free_aligned_sized = apiGetFunctionAddress(JEMALLOC, "je_free_aligned_sized"),
-            mallocx            = apiGetFunctionAddress(JEMALLOC, "je_mallocx"),
-            rallocx            = apiGetFunctionAddress(JEMALLOC, "je_rallocx"),
-            xallocx            = apiGetFunctionAddress(JEMALLOC, "je_xallocx"),
-            sallocx            = apiGetFunctionAddress(JEMALLOC, "je_sallocx"),
-            dallocx            = apiGetFunctionAddress(JEMALLOC, "je_dallocx"),
-            sdallocx           = apiGetFunctionAddress(JEMALLOC, "je_sdallocx"),
-            nallocx            = apiGetFunctionAddress(JEMALLOC, "je_nallocx"),
-            mallctl            = apiGetFunctionAddress(JEMALLOC, "je_mallctl"),
-            mallctlnametomib   = apiGetFunctionAddress(JEMALLOC, "je_mallctlnametomib"),
-            mallctlbymib       = apiGetFunctionAddress(JEMALLOC, "je_mallctlbymib"),
-            malloc_stats_print = apiGetFunctionAddress(JEMALLOC, "je_malloc_stats_print"),
-            malloc_usable_size = apiGetFunctionAddress(JEMALLOC, "je_malloc_usable_size");
+    @FFMPrefix("je_")
+    public interface Binding {
 
+        MemorySegment malloc_message = apiGetFunctionAddress(JEMALLOC, "je_malloc_message");
+        @FFMPointer long malloc(long size);
+        @FFMPointer long calloc(long num, long size);
+        int posix_memalign(@FFMPointer long memptr, long alignment, long size);
+        @FFMPointer long aligned_alloc(long alignment, long size);
+        @FFMPointer long realloc(@FFMNullable @FFMPointer long ptr, long size);
+        void free(@FFMNullable @FFMPointer long ptr);
+        void free_sized(@FFMNullable @FFMPointer long ptr, long size);
+        void free_aligned_sized(@FFMNullable @FFMPointer long ptr, long alignment, long size);
+        @FFMPointer long mallocx(long size, int flags);
+        @FFMPointer long rallocx(@FFMNullable @FFMPointer long ptr, long size, int flags);
+        long xallocx(@FFMNullable @FFMPointer long ptr, long size, long extra, int flags);
+        long sallocx(@FFMPointer long ptr, int flags);
+        void dallocx(@FFMPointer long ptr, int flags);
+        void sdallocx(@FFMPointer long ptr, long size, int flags);
+        long nallocx(long size, int flags);
+        int mallctl(@FFMPointer long name, @FFMNullable @FFMPointer long oldp, @FFMNullable @FFMPointer long oldlenp, @FFMNullable @FFMPointer long newp, long newlen);
+        int mallctlnametomib(@FFMPointer long name, @FFMPointer long mibp, @FFMPointer long miblenp);
+        int mallctlbymib(@FFMPointer long mib, long miblen, @FFMNullable @FFMPointer long oldp, @FFMNullable @FFMPointer long oldlenp, @FFMNullable @FFMPointer long newp, long newlen);
+        void malloc_stats_print(@FFMNullable @FFMPointer long write_cb, @FFMNullable @FFMPointer long cbopaque, @FFMNullable @FFMPointer long opts);
+        long malloc_usable_size(@FFMPointer long ptr);
     }
 
     /** Returns the jemalloc {@link SharedLibrary}. */
@@ -81,7 +86,7 @@ public class JEmalloc {
         // Force jemalloc to initialize before anyone else uses it.
         // This avoids a dangerous race when the first jemalloc functions are called concurrently.
         if (Platform.get() == Platform.WINDOWS) {
-            invokePV(invokePP(8L, apiGetFunctionAddress(JEMALLOC, "je_malloc")), apiGetFunctionAddress(JEMALLOC, "je_free"));
+            $.free($.malloc(8L));
         }
     }
 
@@ -92,403 +97,297 @@ public class JEmalloc {
     // --- [ je_malloc_message ] ---
 
     /** {@code void (*) (void *, char const *) * je_malloc_message(void)} */
-    @NativeType("void (*) (void *, char const *) *")
-    public static PointerBuffer je_malloc_message() {
-        long __result = Functions.malloc_message;
+    public static @NativeType("void (*) (void *, char const *) *") PointerBuffer je_malloc_message() {
+        var __result = Binding.malloc_message.address();
         return memPointerBuffer(__result, 1);
     }
 
     // --- [ je_malloc ] ---
 
     /** {@code void * je_malloc(size_t size)} */
-    public static long nje_malloc(long size) {
-        long __functionAddress = Functions.malloc;
-        return invokePP(size, __functionAddress);
-    }
-
-    /** {@code void * je_malloc(size_t size)} */
-    @NativeType("void *")
-    public static @Nullable ByteBuffer je_malloc(@NativeType("size_t") long size) {
-        long __result = nje_malloc(size);
+    public static @Nullable @NativeType("void *") ByteBuffer je_malloc(@NativeType("size_t") long size) {
+        var __result = $.malloc(size);
         return memByteBufferSafe(__result, (int)size);
     }
 
     // --- [ je_calloc ] ---
 
     /** {@code void * je_calloc(size_t num, size_t size)} */
-    public static long nje_calloc(long num, long size) {
-        long __functionAddress = Functions.calloc;
-        return invokePPP(num, size, __functionAddress);
-    }
-
-    /** {@code void * je_calloc(size_t num, size_t size)} */
-    @NativeType("void *")
-    public static @Nullable ByteBuffer je_calloc(@NativeType("size_t") long num, @NativeType("size_t") long size) {
-        long __result = nje_calloc(num, size);
+    public static @Nullable @NativeType("void *") ByteBuffer je_calloc(@NativeType("size_t") long num, @NativeType("size_t") long size) {
+        var __result = $.calloc(num, size);
         return memByteBufferSafe(__result, (int)num * (int)size);
     }
 
     // --- [ je_posix_memalign ] ---
 
     /** {@code int je_posix_memalign(void ** memptr, size_t alignment, size_t size)} */
-    public static int nje_posix_memalign(long memptr, long alignment, long size) {
-        long __functionAddress = Functions.posix_memalign;
-        return invokePPPI(memptr, alignment, size, __functionAddress);
-    }
-
-    /** {@code int je_posix_memalign(void ** memptr, size_t alignment, size_t size)} */
     public static int je_posix_memalign(@NativeType("void **") PointerBuffer memptr, @NativeType("size_t") long alignment, @NativeType("size_t") long size) {
         if (CHECKS) {
             check(memptr, 1);
         }
-        return nje_posix_memalign(memAddress(memptr), alignment, size);
+        return $.posix_memalign(memAddress(memptr), alignment, size);
     }
 
     // --- [ je_aligned_alloc ] ---
 
     /** {@code void * je_aligned_alloc(size_t alignment, size_t size)} */
-    public static long nje_aligned_alloc(long alignment, long size) {
-        long __functionAddress = Functions.aligned_alloc;
-        return invokePPP(alignment, size, __functionAddress);
-    }
-
-    /** {@code void * je_aligned_alloc(size_t alignment, size_t size)} */
-    @NativeType("void *")
-    public static @Nullable ByteBuffer je_aligned_alloc(@NativeType("size_t") long alignment, @NativeType("size_t") long size) {
-        long __result = nje_aligned_alloc(alignment, size);
+    public static @Nullable @NativeType("void *") ByteBuffer je_aligned_alloc(@NativeType("size_t") long alignment, @NativeType("size_t") long size) {
+        var __result = $.aligned_alloc(alignment, size);
         return memByteBufferSafe(__result, (int)size);
     }
 
     // --- [ je_realloc ] ---
 
     /** {@code void * je_realloc(void * ptr, size_t size)} */
-    public static long nje_realloc(long ptr, long size) {
-        long __functionAddress = Functions.realloc;
-        return invokePPP(ptr, size, __functionAddress);
-    }
-
-    /** {@code void * je_realloc(void * ptr, size_t size)} */
-    @NativeType("void *")
-    public static @Nullable ByteBuffer je_realloc(@NativeType("void *") @Nullable ByteBuffer ptr, @NativeType("size_t") long size) {
-        long __result = nje_realloc(memAddressSafe(ptr), size);
+    public static @Nullable @NativeType("void *") ByteBuffer je_realloc(@Nullable @NativeType("void *") ByteBuffer ptr, @NativeType("size_t") long size) {
+        var __result = $.realloc(memAddressSafe(ptr), size);
         return memByteBufferSafe(__result, (int)size);
     }
 
     // --- [ je_free ] ---
 
     /** {@code void je_free(void * ptr)} */
-    public static void nje_free(long ptr) {
-        long __functionAddress = Functions.free;
-        invokePV(ptr, __functionAddress);
+    public static void je_free(@Nullable @NativeType("void *") ByteBuffer ptr) {
+        $.free(memAddressSafe(ptr));
     }
 
     /** {@code void je_free(void * ptr)} */
-    public static void je_free(@NativeType("void *") @Nullable ByteBuffer ptr) {
-        nje_free(memAddressSafe(ptr));
+    public static void je_free(@Nullable @NativeType("void *") ShortBuffer ptr) {
+        $.free(memAddressSafe(ptr));
     }
 
     /** {@code void je_free(void * ptr)} */
-    public static void je_free(@NativeType("void *") @Nullable ShortBuffer ptr) {
-        nje_free(memAddressSafe(ptr));
+    public static void je_free(@Nullable @NativeType("void *") IntBuffer ptr) {
+        $.free(memAddressSafe(ptr));
     }
 
     /** {@code void je_free(void * ptr)} */
-    public static void je_free(@NativeType("void *") @Nullable IntBuffer ptr) {
-        nje_free(memAddressSafe(ptr));
+    public static void je_free(@Nullable @NativeType("void *") LongBuffer ptr) {
+        $.free(memAddressSafe(ptr));
     }
 
     /** {@code void je_free(void * ptr)} */
-    public static void je_free(@NativeType("void *") @Nullable LongBuffer ptr) {
-        nje_free(memAddressSafe(ptr));
+    public static void je_free(@Nullable @NativeType("void *") FloatBuffer ptr) {
+        $.free(memAddressSafe(ptr));
     }
 
     /** {@code void je_free(void * ptr)} */
-    public static void je_free(@NativeType("void *") @Nullable FloatBuffer ptr) {
-        nje_free(memAddressSafe(ptr));
+    public static void je_free(@Nullable @NativeType("void *") DoubleBuffer ptr) {
+        $.free(memAddressSafe(ptr));
     }
 
     /** {@code void je_free(void * ptr)} */
-    public static void je_free(@NativeType("void *") @Nullable DoubleBuffer ptr) {
-        nje_free(memAddressSafe(ptr));
-    }
-
-    /** {@code void je_free(void * ptr)} */
-    public static void je_free(@NativeType("void *") @Nullable PointerBuffer ptr) {
-        nje_free(memAddressSafe(ptr));
+    public static void je_free(@Nullable @NativeType("void *") PointerBuffer ptr) {
+        $.free(memAddressSafe(ptr));
     }
 
     // --- [ je_free_sized ] ---
 
     /** {@code void je_free_sized(void * ptr, size_t size)} */
-    public static void nje_free_sized(long ptr, long size) {
-        long __functionAddress = Functions.free_sized;
-        invokePPV(ptr, size, __functionAddress);
+    public static void je_free_sized(@Nullable @NativeType("void *") ByteBuffer ptr) {
+        $.free_sized(memAddressSafe(ptr), (long)remainingSafe(ptr));
     }
 
     /** {@code void je_free_sized(void * ptr, size_t size)} */
-    public static void je_free_sized(@NativeType("void *") @Nullable ByteBuffer ptr) {
-        nje_free_sized(memAddressSafe(ptr), remainingSafe(ptr));
+    public static void je_free_sized(@Nullable @NativeType("void *") ShortBuffer ptr) {
+        $.free_sized(memAddressSafe(ptr), Integer.toUnsignedLong(remainingSafe(ptr)) << 1);
     }
 
     /** {@code void je_free_sized(void * ptr, size_t size)} */
-    public static void je_free_sized(@NativeType("void *") @Nullable ShortBuffer ptr) {
-        nje_free_sized(memAddressSafe(ptr), Integer.toUnsignedLong(remainingSafe(ptr)) << 1);
+    public static void je_free_sized(@Nullable @NativeType("void *") IntBuffer ptr) {
+        $.free_sized(memAddressSafe(ptr), Integer.toUnsignedLong(remainingSafe(ptr)) << 2);
     }
 
     /** {@code void je_free_sized(void * ptr, size_t size)} */
-    public static void je_free_sized(@NativeType("void *") @Nullable IntBuffer ptr) {
-        nje_free_sized(memAddressSafe(ptr), Integer.toUnsignedLong(remainingSafe(ptr)) << 2);
+    public static void je_free_sized(@Nullable @NativeType("void *") LongBuffer ptr) {
+        $.free_sized(memAddressSafe(ptr), Integer.toUnsignedLong(remainingSafe(ptr)) << 3);
     }
 
     /** {@code void je_free_sized(void * ptr, size_t size)} */
-    public static void je_free_sized(@NativeType("void *") @Nullable LongBuffer ptr) {
-        nje_free_sized(memAddressSafe(ptr), Integer.toUnsignedLong(remainingSafe(ptr)) << 3);
+    public static void je_free_sized(@Nullable @NativeType("void *") FloatBuffer ptr) {
+        $.free_sized(memAddressSafe(ptr), Integer.toUnsignedLong(remainingSafe(ptr)) << 2);
     }
 
     /** {@code void je_free_sized(void * ptr, size_t size)} */
-    public static void je_free_sized(@NativeType("void *") @Nullable FloatBuffer ptr) {
-        nje_free_sized(memAddressSafe(ptr), Integer.toUnsignedLong(remainingSafe(ptr)) << 2);
+    public static void je_free_sized(@Nullable @NativeType("void *") DoubleBuffer ptr) {
+        $.free_sized(memAddressSafe(ptr), Integer.toUnsignedLong(remainingSafe(ptr)) << 3);
     }
 
     /** {@code void je_free_sized(void * ptr, size_t size)} */
-    public static void je_free_sized(@NativeType("void *") @Nullable DoubleBuffer ptr) {
-        nje_free_sized(memAddressSafe(ptr), Integer.toUnsignedLong(remainingSafe(ptr)) << 3);
-    }
-
-    /** {@code void je_free_sized(void * ptr, size_t size)} */
-    public static void je_free_sized(@NativeType("void *") @Nullable PointerBuffer ptr) {
-        nje_free_sized(memAddressSafe(ptr), Integer.toUnsignedLong(remainingSafe(ptr)) << POINTER_SHIFT);
+    public static void je_free_sized(@Nullable @NativeType("void *") PointerBuffer ptr) {
+        $.free_sized(memAddressSafe(ptr), Integer.toUnsignedLong(remainingSafe(ptr)) << POINTER_SHIFT);
     }
 
     // --- [ je_free_aligned_sized ] ---
 
     /** {@code void je_free_aligned_sized(void * ptr, size_t alignment, size_t size)} */
-    public static void nje_free_aligned_sized(long ptr, long alignment, long size) {
-        long __functionAddress = Functions.free_aligned_sized;
-        invokePPPV(ptr, alignment, size, __functionAddress);
+    public static void je_free_aligned_sized(@Nullable @NativeType("void *") ByteBuffer ptr, @NativeType("size_t") long alignment) {
+        $.free_aligned_sized(memAddressSafe(ptr), alignment, (long)remainingSafe(ptr));
     }
 
     /** {@code void je_free_aligned_sized(void * ptr, size_t alignment, size_t size)} */
-    public static void je_free_aligned_sized(@NativeType("void *") @Nullable ByteBuffer ptr, @NativeType("size_t") long alignment) {
-        nje_free_aligned_sized(memAddressSafe(ptr), alignment, remainingSafe(ptr));
+    public static void je_free_aligned_sized(@Nullable @NativeType("void *") ShortBuffer ptr, @NativeType("size_t") long alignment) {
+        $.free_aligned_sized(memAddressSafe(ptr), alignment, Integer.toUnsignedLong(remainingSafe(ptr)) << 1);
     }
 
     /** {@code void je_free_aligned_sized(void * ptr, size_t alignment, size_t size)} */
-    public static void je_free_aligned_sized(@NativeType("void *") @Nullable ShortBuffer ptr, @NativeType("size_t") long alignment) {
-        nje_free_aligned_sized(memAddressSafe(ptr), alignment, Integer.toUnsignedLong(remainingSafe(ptr)) << 1);
+    public static void je_free_aligned_sized(@Nullable @NativeType("void *") IntBuffer ptr, @NativeType("size_t") long alignment) {
+        $.free_aligned_sized(memAddressSafe(ptr), alignment, Integer.toUnsignedLong(remainingSafe(ptr)) << 2);
     }
 
     /** {@code void je_free_aligned_sized(void * ptr, size_t alignment, size_t size)} */
-    public static void je_free_aligned_sized(@NativeType("void *") @Nullable IntBuffer ptr, @NativeType("size_t") long alignment) {
-        nje_free_aligned_sized(memAddressSafe(ptr), alignment, Integer.toUnsignedLong(remainingSafe(ptr)) << 2);
+    public static void je_free_aligned_sized(@Nullable @NativeType("void *") LongBuffer ptr, @NativeType("size_t") long alignment) {
+        $.free_aligned_sized(memAddressSafe(ptr), alignment, Integer.toUnsignedLong(remainingSafe(ptr)) << 3);
     }
 
     /** {@code void je_free_aligned_sized(void * ptr, size_t alignment, size_t size)} */
-    public static void je_free_aligned_sized(@NativeType("void *") @Nullable LongBuffer ptr, @NativeType("size_t") long alignment) {
-        nje_free_aligned_sized(memAddressSafe(ptr), alignment, Integer.toUnsignedLong(remainingSafe(ptr)) << 3);
+    public static void je_free_aligned_sized(@Nullable @NativeType("void *") FloatBuffer ptr, @NativeType("size_t") long alignment) {
+        $.free_aligned_sized(memAddressSafe(ptr), alignment, Integer.toUnsignedLong(remainingSafe(ptr)) << 2);
     }
 
     /** {@code void je_free_aligned_sized(void * ptr, size_t alignment, size_t size)} */
-    public static void je_free_aligned_sized(@NativeType("void *") @Nullable FloatBuffer ptr, @NativeType("size_t") long alignment) {
-        nje_free_aligned_sized(memAddressSafe(ptr), alignment, Integer.toUnsignedLong(remainingSafe(ptr)) << 2);
+    public static void je_free_aligned_sized(@Nullable @NativeType("void *") DoubleBuffer ptr, @NativeType("size_t") long alignment) {
+        $.free_aligned_sized(memAddressSafe(ptr), alignment, Integer.toUnsignedLong(remainingSafe(ptr)) << 3);
     }
 
     /** {@code void je_free_aligned_sized(void * ptr, size_t alignment, size_t size)} */
-    public static void je_free_aligned_sized(@NativeType("void *") @Nullable DoubleBuffer ptr, @NativeType("size_t") long alignment) {
-        nje_free_aligned_sized(memAddressSafe(ptr), alignment, Integer.toUnsignedLong(remainingSafe(ptr)) << 3);
-    }
-
-    /** {@code void je_free_aligned_sized(void * ptr, size_t alignment, size_t size)} */
-    public static void je_free_aligned_sized(@NativeType("void *") @Nullable PointerBuffer ptr, @NativeType("size_t") long alignment) {
-        nje_free_aligned_sized(memAddressSafe(ptr), alignment, Integer.toUnsignedLong(remainingSafe(ptr)) << POINTER_SHIFT);
+    public static void je_free_aligned_sized(@Nullable @NativeType("void *") PointerBuffer ptr, @NativeType("size_t") long alignment) {
+        $.free_aligned_sized(memAddressSafe(ptr), alignment, Integer.toUnsignedLong(remainingSafe(ptr)) << POINTER_SHIFT);
     }
 
     // --- [ je_mallocx ] ---
 
     /** {@code void * je_mallocx(size_t size, int flags)} */
-    public static long nje_mallocx(long size, int flags) {
-        long __functionAddress = Functions.mallocx;
-        return invokePP(size, flags, __functionAddress);
-    }
-
-    /** {@code void * je_mallocx(size_t size, int flags)} */
-    @NativeType("void *")
-    public static @Nullable ByteBuffer je_mallocx(@NativeType("size_t") long size, int flags) {
-        long __result = nje_mallocx(size, flags);
+    public static @Nullable @NativeType("void *") ByteBuffer je_mallocx(@NativeType("size_t") long size, int flags) {
+        var __result = $.mallocx(size, flags);
         return memByteBufferSafe(__result, (int)size);
     }
 
     // --- [ je_rallocx ] ---
 
     /** {@code void * je_rallocx(void * ptr, size_t size, int flags)} */
-    public static long nje_rallocx(long ptr, long size, int flags) {
-        long __functionAddress = Functions.rallocx;
-        return invokePPP(ptr, size, flags, __functionAddress);
-    }
-
-    /** {@code void * je_rallocx(void * ptr, size_t size, int flags)} */
-    @NativeType("void *")
-    public static @Nullable ByteBuffer je_rallocx(@NativeType("void *") @Nullable ByteBuffer ptr, @NativeType("size_t") long size, int flags) {
-        long __result = nje_rallocx(memAddressSafe(ptr), size, flags);
+    public static @Nullable @NativeType("void *") ByteBuffer je_rallocx(@Nullable @NativeType("void *") ByteBuffer ptr, @NativeType("size_t") long size, int flags) {
+        var __result = $.rallocx(memAddressSafe(ptr), size, flags);
         return memByteBufferSafe(__result, (int)size);
     }
 
     // --- [ je_xallocx ] ---
 
     /** {@code size_t je_xallocx(void * ptr, size_t size, size_t extra, int flags)} */
-    public static long nje_xallocx(long ptr, long size, long extra, int flags) {
-        long __functionAddress = Functions.xallocx;
-        return invokePPPP(ptr, size, extra, flags, __functionAddress);
-    }
-
-    /** {@code size_t je_xallocx(void * ptr, size_t size, size_t extra, int flags)} */
-    @NativeType("size_t")
-    public static long je_xallocx(@NativeType("void *") @Nullable ByteBuffer ptr, @NativeType("size_t") long size, @NativeType("size_t") long extra, int flags) {
-        return nje_xallocx(memAddressSafe(ptr), size, extra, flags);
+    public static @NativeType("size_t") long je_xallocx(@Nullable @NativeType("void *") ByteBuffer ptr, @NativeType("size_t") long size, @NativeType("size_t") long extra, int flags) {
+        return $.xallocx(memAddressSafe(ptr), size, extra, flags);
     }
 
     // --- [ je_sallocx ] ---
 
     /** {@code size_t je_sallocx(void const * ptr, int flags)} */
-    public static long nje_sallocx(long ptr, int flags) {
-        long __functionAddress = Functions.sallocx;
-        return invokePP(ptr, flags, __functionAddress);
-    }
-
-    /** {@code size_t je_sallocx(void const * ptr, int flags)} */
-    @NativeType("size_t")
-    public static long je_sallocx(@NativeType("void const *") ByteBuffer ptr, int flags) {
-        return nje_sallocx(memAddress(ptr), flags);
+    public static @NativeType("size_t") long je_sallocx(@NativeType("void const *") ByteBuffer ptr, int flags) {
+        return $.sallocx(memAddress(ptr), flags);
     }
 
     // --- [ je_dallocx ] ---
 
     /** {@code void je_dallocx(void * ptr, int flags)} */
-    public static void nje_dallocx(long ptr, int flags) {
-        long __functionAddress = Functions.dallocx;
-        invokePV(ptr, flags, __functionAddress);
-    }
-
-    /** {@code void je_dallocx(void * ptr, int flags)} */
     public static void je_dallocx(@NativeType("void *") ByteBuffer ptr, int flags) {
-        nje_dallocx(memAddress(ptr), flags);
+        $.dallocx(memAddress(ptr), flags);
     }
 
     /** {@code void je_dallocx(void * ptr, int flags)} */
     public static void je_dallocx(@NativeType("void *") ShortBuffer ptr, int flags) {
-        nje_dallocx(memAddress(ptr), flags);
+        $.dallocx(memAddress(ptr), flags);
     }
 
     /** {@code void je_dallocx(void * ptr, int flags)} */
     public static void je_dallocx(@NativeType("void *") IntBuffer ptr, int flags) {
-        nje_dallocx(memAddress(ptr), flags);
+        $.dallocx(memAddress(ptr), flags);
     }
 
     /** {@code void je_dallocx(void * ptr, int flags)} */
     public static void je_dallocx(@NativeType("void *") LongBuffer ptr, int flags) {
-        nje_dallocx(memAddress(ptr), flags);
+        $.dallocx(memAddress(ptr), flags);
     }
 
     /** {@code void je_dallocx(void * ptr, int flags)} */
     public static void je_dallocx(@NativeType("void *") FloatBuffer ptr, int flags) {
-        nje_dallocx(memAddress(ptr), flags);
+        $.dallocx(memAddress(ptr), flags);
     }
 
     /** {@code void je_dallocx(void * ptr, int flags)} */
     public static void je_dallocx(@NativeType("void *") DoubleBuffer ptr, int flags) {
-        nje_dallocx(memAddress(ptr), flags);
+        $.dallocx(memAddress(ptr), flags);
     }
 
     /** {@code void je_dallocx(void * ptr, int flags)} */
     public static void je_dallocx(@NativeType("void *") PointerBuffer ptr, int flags) {
-        nje_dallocx(memAddress(ptr), flags);
+        $.dallocx(memAddress(ptr), flags);
     }
 
     // --- [ je_sdallocx ] ---
 
     /** {@code void je_sdallocx(void * ptr, size_t size, int flags)} */
-    public static void nje_sdallocx(long ptr, long size, int flags) {
-        long __functionAddress = Functions.sdallocx;
-        invokePPV(ptr, size, flags, __functionAddress);
-    }
-
-    /** {@code void je_sdallocx(void * ptr, size_t size, int flags)} */
     public static void je_sdallocx(@NativeType("void *") ByteBuffer ptr, int flags) {
-        nje_sdallocx(memAddress(ptr), ptr.remaining(), flags);
+        $.sdallocx(memAddress(ptr), (long)ptr.remaining(), flags);
     }
 
     /** {@code void je_sdallocx(void * ptr, size_t size, int flags)} */
     public static void je_sdallocx(@NativeType("void *") ShortBuffer ptr, int flags) {
-        nje_sdallocx(memAddress(ptr), Integer.toUnsignedLong(ptr.remaining()) << 1, flags);
+        $.sdallocx(memAddress(ptr), Integer.toUnsignedLong(ptr.remaining()) << 1, flags);
     }
 
     /** {@code void je_sdallocx(void * ptr, size_t size, int flags)} */
     public static void je_sdallocx(@NativeType("void *") IntBuffer ptr, int flags) {
-        nje_sdallocx(memAddress(ptr), Integer.toUnsignedLong(ptr.remaining()) << 2, flags);
+        $.sdallocx(memAddress(ptr), Integer.toUnsignedLong(ptr.remaining()) << 2, flags);
     }
 
     /** {@code void je_sdallocx(void * ptr, size_t size, int flags)} */
     public static void je_sdallocx(@NativeType("void *") LongBuffer ptr, int flags) {
-        nje_sdallocx(memAddress(ptr), Integer.toUnsignedLong(ptr.remaining()) << 3, flags);
+        $.sdallocx(memAddress(ptr), Integer.toUnsignedLong(ptr.remaining()) << 3, flags);
     }
 
     /** {@code void je_sdallocx(void * ptr, size_t size, int flags)} */
     public static void je_sdallocx(@NativeType("void *") FloatBuffer ptr, int flags) {
-        nje_sdallocx(memAddress(ptr), Integer.toUnsignedLong(ptr.remaining()) << 2, flags);
+        $.sdallocx(memAddress(ptr), Integer.toUnsignedLong(ptr.remaining()) << 2, flags);
     }
 
     /** {@code void je_sdallocx(void * ptr, size_t size, int flags)} */
     public static void je_sdallocx(@NativeType("void *") DoubleBuffer ptr, int flags) {
-        nje_sdallocx(memAddress(ptr), Integer.toUnsignedLong(ptr.remaining()) << 3, flags);
+        $.sdallocx(memAddress(ptr), Integer.toUnsignedLong(ptr.remaining()) << 3, flags);
     }
 
     /** {@code void je_sdallocx(void * ptr, size_t size, int flags)} */
     public static void je_sdallocx(@NativeType("void *") PointerBuffer ptr, int flags) {
-        nje_sdallocx(memAddress(ptr), Integer.toUnsignedLong(ptr.remaining()) << POINTER_SHIFT, flags);
+        $.sdallocx(memAddress(ptr), Integer.toUnsignedLong(ptr.remaining()) << POINTER_SHIFT, flags);
     }
 
     // --- [ je_nallocx ] ---
 
-    /** {@code void * je_nallocx(size_t size, int flags)} */
-    public static long nje_nallocx(long size, int flags) {
-        long __functionAddress = Functions.nallocx;
-        return invokePP(size, flags, __functionAddress);
-    }
-
-    /** {@code void * je_nallocx(size_t size, int flags)} */
-    @NativeType("void *")
-    public static @Nullable ByteBuffer je_nallocx(@NativeType("size_t") long size, int flags) {
-        long __result = nje_nallocx(size, flags);
-        return memByteBufferSafe(__result, (int)size);
+    /** {@code size_t je_nallocx(size_t size, int flags)} */
+    public static @NativeType("size_t") long je_nallocx(@NativeType("size_t") long size, int flags) {
+        return $.nallocx(size, flags);
     }
 
     // --- [ je_mallctl ] ---
 
     /** {@code int je_mallctl(char const * name, void * oldp, size_t * oldlenp, void * newp, size_t newlen)} */
-    public static int nje_mallctl(long name, long oldp, long oldlenp, long newp, long newlen) {
-        long __functionAddress = Functions.mallctl;
-        return invokePPPPPI(name, oldp, oldlenp, newp, newlen, __functionAddress);
-    }
-
-    /** {@code int je_mallctl(char const * name, void * oldp, size_t * oldlenp, void * newp, size_t newlen)} */
-    public static int je_mallctl(@NativeType("char const *") ByteBuffer name, @NativeType("void *") @Nullable ByteBuffer oldp, @NativeType("size_t *") @Nullable PointerBuffer oldlenp, @NativeType("void *") @Nullable ByteBuffer newp) {
+    public static int je_mallctl(@NativeType("char const *") ByteBuffer name, @Nullable @NativeType("void *") ByteBuffer oldp, @Nullable @NativeType("size_t *") PointerBuffer oldlenp, @Nullable @NativeType("void *") ByteBuffer newp) {
         if (CHECKS) {
             checkNT1(name);
             checkSafe(oldlenp, 1);
         }
-        return nje_mallctl(memAddress(name), memAddressSafe(oldp), memAddressSafe(oldlenp), memAddressSafe(newp), remainingSafe(newp));
+        return $.mallctl(memAddress(name), memAddressSafe(oldp), memAddressSafe(oldlenp), memAddressSafe(newp), (long)remainingSafe(newp));
     }
 
     /** {@code int je_mallctl(char const * name, void * oldp, size_t * oldlenp, void * newp, size_t newlen)} */
-    public static int je_mallctl(@NativeType("char const *") CharSequence name, @NativeType("void *") @Nullable ByteBuffer oldp, @NativeType("size_t *") @Nullable PointerBuffer oldlenp, @NativeType("void *") @Nullable ByteBuffer newp) {
+    public static int je_mallctl(@NativeType("char const *") CharSequence name, @Nullable @NativeType("void *") ByteBuffer oldp, @Nullable @NativeType("size_t *") PointerBuffer oldlenp, @Nullable @NativeType("void *") ByteBuffer newp) {
         if (CHECKS) {
             checkSafe(oldlenp, 1);
         }
-        MemoryStack stack = stackGet(); int stackPointer = stack.getPointer();
+        var stack = stackGet();
+        var stackPointer = stack.getPointer();
         try {
             stack.nASCII(name, true);
-            long nameEncoded = stack.getPointerAddress();
-            return nje_mallctl(nameEncoded, memAddressSafe(oldp), memAddressSafe(oldlenp), memAddressSafe(newp), remainingSafe(newp));
+            var nameEncoded = stack.getPointerAddress();
+            return $.mallctl(nameEncoded, memAddressSafe(oldp), memAddressSafe(oldlenp), memAddressSafe(newp), (long)remainingSafe(newp));
         } finally {
             stack.setPointer(stackPointer);
         }
@@ -497,19 +396,13 @@ public class JEmalloc {
     // --- [ je_mallctlnametomib ] ---
 
     /** {@code int je_mallctlnametomib(char const * name, size_t * mibp, size_t * miblenp)} */
-    public static int nje_mallctlnametomib(long name, long mibp, long miblenp) {
-        long __functionAddress = Functions.mallctlnametomib;
-        return invokePPPI(name, mibp, miblenp, __functionAddress);
-    }
-
-    /** {@code int je_mallctlnametomib(char const * name, size_t * mibp, size_t * miblenp)} */
     public static int je_mallctlnametomib(@NativeType("char const *") ByteBuffer name, @NativeType("size_t *") PointerBuffer mibp, @NativeType("size_t *") PointerBuffer miblenp) {
         if (CHECKS) {
             checkNT1(name);
             check(miblenp, 1);
             check(mibp, miblenp.get(miblenp.position()));
         }
-        return nje_mallctlnametomib(memAddress(name), memAddress(mibp), memAddress(miblenp));
+        return $.mallctlnametomib(memAddress(name), memAddress(mibp), memAddress(miblenp));
     }
 
     /** {@code int je_mallctlnametomib(char const * name, size_t * mibp, size_t * miblenp)} */
@@ -518,11 +411,12 @@ public class JEmalloc {
             check(miblenp, 1);
             check(mibp, miblenp.get(miblenp.position()));
         }
-        MemoryStack stack = stackGet(); int stackPointer = stack.getPointer();
+        var stack = stackGet();
+        var stackPointer = stack.getPointer();
         try {
             stack.nASCII(name, true);
-            long nameEncoded = stack.getPointerAddress();
-            return nje_mallctlnametomib(nameEncoded, memAddress(mibp), memAddress(miblenp));
+            var nameEncoded = stack.getPointerAddress();
+            return $.mallctlnametomib(nameEncoded, memAddress(mibp), memAddress(miblenp));
         } finally {
             stack.setPointer(stackPointer);
         }
@@ -531,42 +425,31 @@ public class JEmalloc {
     // --- [ je_mallctlbymib ] ---
 
     /** {@code int je_mallctlbymib(size_t const * mib, size_t miblen, void * oldp, size_t * oldlenp, void * newp, size_t newlen)} */
-    public static int nje_mallctlbymib(long mib, long miblen, long oldp, long oldlenp, long newp, long newlen) {
-        long __functionAddress = Functions.mallctlbymib;
-        return invokePPPPPPI(mib, miblen, oldp, oldlenp, newp, newlen, __functionAddress);
-    }
-
-    /** {@code int je_mallctlbymib(size_t const * mib, size_t miblen, void * oldp, size_t * oldlenp, void * newp, size_t newlen)} */
-    public static int je_mallctlbymib(@NativeType("size_t const *") PointerBuffer mib, @NativeType("void *") @Nullable ByteBuffer oldp, @NativeType("size_t *") @Nullable PointerBuffer oldlenp, @NativeType("void *") @Nullable ByteBuffer newp) {
+    public static int je_mallctlbymib(@NativeType("size_t const *") PointerBuffer mib, @Nullable @NativeType("void *") ByteBuffer oldp, @Nullable @NativeType("size_t *") PointerBuffer oldlenp, @Nullable @NativeType("void *") ByteBuffer newp) {
         if (CHECKS) {
             checkSafe(oldlenp, 1);
         }
-        return nje_mallctlbymib(memAddress(mib), mib.remaining(), memAddressSafe(oldp), memAddressSafe(oldlenp), memAddressSafe(newp), remainingSafe(newp));
+        return $.mallctlbymib(memAddress(mib), (long)mib.remaining(), memAddressSafe(oldp), memAddressSafe(oldlenp), memAddressSafe(newp), (long)remainingSafe(newp));
     }
 
     // --- [ je_malloc_stats_print ] ---
 
     /** {@code void je_malloc_stats_print(void (*) (void *, char const *) write_cb, void * cbopaque, char const * opts)} */
-    public static void nje_malloc_stats_print(long write_cb, long cbopaque, long opts) {
-        long __functionAddress = Functions.malloc_stats_print;
-        invokePPPV(write_cb, cbopaque, opts, __functionAddress);
-    }
-
-    /** {@code void je_malloc_stats_print(void (*) (void *, char const *) write_cb, void * cbopaque, char const * opts)} */
-    public static void je_malloc_stats_print(@NativeType("void (*) (void *, char const *)") @Nullable MallocMessageCallbackI write_cb, @NativeType("void *") long cbopaque, @NativeType("char const *") @Nullable ByteBuffer opts) {
+    public static void je_malloc_stats_print(@Nullable @NativeType("void (*) (void *, char const *)") MallocMessageCallback write_cb, @NativeType("void *") long cbopaque, @Nullable @NativeType("char const *") ByteBuffer opts) {
         if (CHECKS) {
             checkNT1Safe(opts);
         }
-        nje_malloc_stats_print(memAddressSafe(write_cb), cbopaque, memAddressSafe(opts));
+        $.malloc_stats_print(memAddressSafe(write_cb), cbopaque, memAddressSafe(opts));
     }
 
     /** {@code void je_malloc_stats_print(void (*) (void *, char const *) write_cb, void * cbopaque, char const * opts)} */
-    public static void je_malloc_stats_print(@NativeType("void (*) (void *, char const *)") @Nullable MallocMessageCallbackI write_cb, @NativeType("void *") long cbopaque, @NativeType("char const *") @Nullable CharSequence opts) {
-        MemoryStack stack = stackGet(); int stackPointer = stack.getPointer();
+    public static void je_malloc_stats_print(@Nullable @NativeType("void (*) (void *, char const *)") MallocMessageCallback write_cb, @NativeType("void *") long cbopaque, @Nullable @NativeType("char const *") CharSequence opts) {
+        var stack = stackGet();
+        var stackPointer = stack.getPointer();
         try {
             stack.nASCIISafe(opts, true);
-            long optsEncoded = opts == null ? NULL : stack.getPointerAddress();
-            nje_malloc_stats_print(memAddressSafe(write_cb), cbopaque, optsEncoded);
+            var optsEncoded = opts == null ? NULL : stack.getPointerAddress();
+            $.malloc_stats_print(memAddressSafe(write_cb), cbopaque, optsEncoded);
         } finally {
             stack.setPointer(stackPointer);
         }
@@ -575,15 +458,8 @@ public class JEmalloc {
     // --- [ je_malloc_usable_size ] ---
 
     /** {@code size_t je_malloc_usable_size(void const * ptr)} */
-    public static long nje_malloc_usable_size(long ptr) {
-        long __functionAddress = Functions.malloc_usable_size;
-        return invokePP(ptr, __functionAddress);
-    }
-
-    /** {@code size_t je_malloc_usable_size(void const * ptr)} */
-    @NativeType("size_t")
-    public static long je_malloc_usable_size(@NativeType("void const *") ByteBuffer ptr) {
-        return nje_malloc_usable_size(memAddress(ptr));
+    public static @NativeType("size_t") long je_malloc_usable_size(@NativeType("void const *") ByteBuffer ptr) {
+        return $.malloc_usable_size(memAddress(ptr));
     }
 
     /**
@@ -627,19 +503,21 @@ public class JEmalloc {
     }
 
     public static final class Allocator implements MemoryAllocator {
-        @Override public long getMalloc()                              { return Functions.malloc; }
-        @Override public long getCalloc()                              { return Functions.calloc; }
-        @Override public long getRealloc()                             { return Functions.realloc; }
-        @Override public long getFree()                                { return Functions.free; }
-        @Override public long getAlignedAlloc()                        { return Functions.aligned_alloc; }
-        @Override public long getAlignedFree()                         { return Functions.free; }
+        public Allocator() { }
 
-        @Override public long malloc(long size)                        { return nje_malloc(size); }
-        @Override public long calloc(long num, long size)              { return nje_calloc(num, size); }
-        @Override public long realloc(long ptr, long size)             { return nje_realloc(ptr, size); }
-        @Override public void free(long ptr)                           { nje_free(ptr); }
-        @Override public long aligned_alloc(long alignment, long size) { return nje_aligned_alloc(alignment, size); }
-        @Override public void aligned_free(long ptr)                   { nje_free(ptr); }
+        @Override public long getMalloc()                              { return JEMALLOC.getFunctionAddress("je_malloc"); }
+        @Override public long getCalloc()                              { return JEMALLOC.getFunctionAddress("je_calloc"); }
+        @Override public long getRealloc()                             { return JEMALLOC.getFunctionAddress("je_realloc"); }
+        @Override public long getFree()                                { return JEMALLOC.getFunctionAddress("je_free"); }
+        @Override public long getAlignedAlloc()                        { return JEMALLOC.getFunctionAddress("je_aligned_alloc"); }
+        @Override public long getAlignedFree()                         { return JEMALLOC.getFunctionAddress("je_free"); }
+
+        @Override public long malloc(long size)                        { return $.malloc(size); }
+        @Override public long calloc(long num, long size)              { return $.calloc(num, size); }
+        @Override public long realloc(long ptr, long size)             { return $.realloc(ptr, size); }
+        @Override public void free(long ptr)                           { $.free(ptr); }
+        @Override public long aligned_alloc(long alignment, long size) { return $.aligned_alloc(alignment, size); }
+        @Override public void aligned_free(long ptr)                   { $.free(ptr); }
     }
 
 }

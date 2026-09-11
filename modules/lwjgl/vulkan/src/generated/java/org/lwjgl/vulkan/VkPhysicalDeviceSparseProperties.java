@@ -40,7 +40,7 @@ public class VkPhysicalDeviceSparseProperties extends Struct<VkPhysicalDeviceSpa
         RESIDENCYNONRESIDENTSTRICT;
 
     static {
-        Layout layout = __struct(
+        var layout = __struct(
             __member(4),
             __member(4),
             __member(4),
@@ -74,27 +74,23 @@ public class VkPhysicalDeviceSparseProperties extends Struct<VkPhysicalDeviceSpa
      * <p>The created instance holds a strong reference to the container object.</p>
      */
     public VkPhysicalDeviceSparseProperties(ByteBuffer container) {
-        super(memAddress(container), __checkContainer(container, SIZEOF));
+        __checkContainer(container, SIZEOF);
+        super(memAddress(container), container);
     }
 
     @Override
     public int sizeof() { return SIZEOF; }
 
     /** @return the value of the {@code residencyStandard2DBlockShape} field. */
-    @NativeType("VkBool32")
-    public boolean residencyStandard2DBlockShape() { return nresidencyStandard2DBlockShape(address()) != 0; }
+    public @NativeType("VkBool32") boolean residencyStandard2DBlockShape() { return nresidencyStandard2DBlockShape(address()) != 0; }
     /** @return the value of the {@code residencyStandard2DMultisampleBlockShape} field. */
-    @NativeType("VkBool32")
-    public boolean residencyStandard2DMultisampleBlockShape() { return nresidencyStandard2DMultisampleBlockShape(address()) != 0; }
+    public @NativeType("VkBool32") boolean residencyStandard2DMultisampleBlockShape() { return nresidencyStandard2DMultisampleBlockShape(address()) != 0; }
     /** @return the value of the {@code residencyStandard3DBlockShape} field. */
-    @NativeType("VkBool32")
-    public boolean residencyStandard3DBlockShape() { return nresidencyStandard3DBlockShape(address()) != 0; }
+    public @NativeType("VkBool32") boolean residencyStandard3DBlockShape() { return nresidencyStandard3DBlockShape(address()) != 0; }
     /** @return the value of the {@code residencyAlignedMipSize} field. */
-    @NativeType("VkBool32")
-    public boolean residencyAlignedMipSize() { return nresidencyAlignedMipSize(address()) != 0; }
+    public @NativeType("VkBool32") boolean residencyAlignedMipSize() { return nresidencyAlignedMipSize(address()) != 0; }
     /** @return the value of the {@code residencyNonResidentStrict} field. */
-    @NativeType("VkBool32")
-    public boolean residencyNonResidentStrict() { return nresidencyNonResidentStrict(address()) != 0; }
+    public @NativeType("VkBool32") boolean residencyNonResidentStrict() { return nresidencyNonResidentStrict(address()) != 0; }
 
     // -----------------------------------
 
@@ -125,15 +121,15 @@ public class VkPhysicalDeviceSparseProperties extends Struct<VkPhysicalDeviceSpa
 
     // -----------------------------------
 
-    /** Unsafe version of {@link #residencyStandard2DBlockShape}. */
+    /** Unsafe version of {@link #residencyStandard2DBlockShape() residencyStandard2DBlockShape}. */
     public static int nresidencyStandard2DBlockShape(long struct) { return memGetInt(struct + VkPhysicalDeviceSparseProperties.RESIDENCYSTANDARD2DBLOCKSHAPE); }
-    /** Unsafe version of {@link #residencyStandard2DMultisampleBlockShape}. */
+    /** Unsafe version of {@link #residencyStandard2DMultisampleBlockShape() residencyStandard2DMultisampleBlockShape}. */
     public static int nresidencyStandard2DMultisampleBlockShape(long struct) { return memGetInt(struct + VkPhysicalDeviceSparseProperties.RESIDENCYSTANDARD2DMULTISAMPLEBLOCKSHAPE); }
-    /** Unsafe version of {@link #residencyStandard3DBlockShape}. */
+    /** Unsafe version of {@link #residencyStandard3DBlockShape() residencyStandard3DBlockShape}. */
     public static int nresidencyStandard3DBlockShape(long struct) { return memGetInt(struct + VkPhysicalDeviceSparseProperties.RESIDENCYSTANDARD3DBLOCKSHAPE); }
-    /** Unsafe version of {@link #residencyAlignedMipSize}. */
+    /** Unsafe version of {@link #residencyAlignedMipSize() residencyAlignedMipSize}. */
     public static int nresidencyAlignedMipSize(long struct) { return memGetInt(struct + VkPhysicalDeviceSparseProperties.RESIDENCYALIGNEDMIPSIZE); }
-    /** Unsafe version of {@link #residencyNonResidentStrict}. */
+    /** Unsafe version of {@link #residencyNonResidentStrict() residencyNonResidentStrict}. */
     public static int nresidencyNonResidentStrict(long struct) { return memGetInt(struct + VkPhysicalDeviceSparseProperties.RESIDENCYNONRESIDENTSTRICT); }
 
     // -----------------------------------
@@ -180,20 +176,15 @@ public class VkPhysicalDeviceSparseProperties extends Struct<VkPhysicalDeviceSpa
         }
 
         /** @return the value of the {@code residencyStandard2DBlockShape} field. */
-        @NativeType("VkBool32")
-        public boolean residencyStandard2DBlockShape() { return VkPhysicalDeviceSparseProperties.nresidencyStandard2DBlockShape(address()) != 0; }
+        public @NativeType("VkBool32") boolean residencyStandard2DBlockShape() { return VkPhysicalDeviceSparseProperties.nresidencyStandard2DBlockShape(address()) != 0; }
         /** @return the value of the {@code residencyStandard2DMultisampleBlockShape} field. */
-        @NativeType("VkBool32")
-        public boolean residencyStandard2DMultisampleBlockShape() { return VkPhysicalDeviceSparseProperties.nresidencyStandard2DMultisampleBlockShape(address()) != 0; }
+        public @NativeType("VkBool32") boolean residencyStandard2DMultisampleBlockShape() { return VkPhysicalDeviceSparseProperties.nresidencyStandard2DMultisampleBlockShape(address()) != 0; }
         /** @return the value of the {@code residencyStandard3DBlockShape} field. */
-        @NativeType("VkBool32")
-        public boolean residencyStandard3DBlockShape() { return VkPhysicalDeviceSparseProperties.nresidencyStandard3DBlockShape(address()) != 0; }
+        public @NativeType("VkBool32") boolean residencyStandard3DBlockShape() { return VkPhysicalDeviceSparseProperties.nresidencyStandard3DBlockShape(address()) != 0; }
         /** @return the value of the {@code residencyAlignedMipSize} field. */
-        @NativeType("VkBool32")
-        public boolean residencyAlignedMipSize() { return VkPhysicalDeviceSparseProperties.nresidencyAlignedMipSize(address()) != 0; }
+        public @NativeType("VkBool32") boolean residencyAlignedMipSize() { return VkPhysicalDeviceSparseProperties.nresidencyAlignedMipSize(address()) != 0; }
         /** @return the value of the {@code residencyNonResidentStrict} field. */
-        @NativeType("VkBool32")
-        public boolean residencyNonResidentStrict() { return VkPhysicalDeviceSparseProperties.nresidencyNonResidentStrict(address()) != 0; }
+        public @NativeType("VkBool32") boolean residencyNonResidentStrict() { return VkPhysicalDeviceSparseProperties.nresidencyNonResidentStrict(address()) != 0; }
 
     }
 

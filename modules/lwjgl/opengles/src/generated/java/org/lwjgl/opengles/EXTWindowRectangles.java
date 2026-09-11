@@ -12,7 +12,6 @@ import java.nio.*;
 import org.lwjgl.system.*;
 
 import static org.lwjgl.system.Checks.*;
-import static org.lwjgl.system.JNI.*;
 import static org.lwjgl.system.MemoryUtil.*;
 
 public class EXTWindowRectangles {
@@ -40,17 +39,8 @@ public class EXTWindowRectangles {
     public static native void nglWindowRectanglesEXT(int mode, int count, long box);
 
     /** {@code void glWindowRectanglesEXT(GLenum mode, GLsizei count, GLint const * box)} */
-    public static void glWindowRectanglesEXT(@NativeType("GLenum") int mode, @NativeType("GLint const *") @Nullable IntBuffer box) {
+    public static void glWindowRectanglesEXT(@NativeType("GLenum") int mode, @Nullable @NativeType("GLint const *") IntBuffer box) {
         nglWindowRectanglesEXT(mode, remainingSafe(box) >> 2, memAddressSafe(box));
-    }
-
-    /** {@code void glWindowRectanglesEXT(GLenum mode, GLsizei count, GLint const * box)} */
-    public static void glWindowRectanglesEXT(@NativeType("GLenum") int mode, @NativeType("GLint const *") int @Nullable [] box) {
-        long __functionAddress = GLES.getICD().glWindowRectanglesEXT;
-        if (CHECKS) {
-            check(__functionAddress);
-        }
-        callPV(mode, lengthSafe(box) >> 2, box, __functionAddress);
     }
 
 }

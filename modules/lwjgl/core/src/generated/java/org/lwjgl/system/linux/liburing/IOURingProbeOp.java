@@ -13,7 +13,6 @@ import org.lwjgl.*;
 import org.lwjgl.system.*;
 
 import static org.lwjgl.system.MemoryUtil.*;
-import static org.lwjgl.system.MemoryStack.*;
 
 /**
  * <pre>{@code
@@ -41,7 +40,7 @@ public class IOURingProbeOp extends Struct<IOURingProbeOp> implements NativeReso
         RESV2;
 
     static {
-        Layout layout = __struct(
+        var layout = __struct(
             __member(1),
             __member(1),
             __member(2),
@@ -73,18 +72,17 @@ public class IOURingProbeOp extends Struct<IOURingProbeOp> implements NativeReso
      * <p>The created instance holds a strong reference to the container object.</p>
      */
     public IOURingProbeOp(ByteBuffer container) {
-        super(memAddress(container), __checkContainer(container, SIZEOF));
+        __checkContainer(container, SIZEOF);
+        super(memAddress(container), container);
     }
 
     @Override
     public int sizeof() { return SIZEOF; }
 
     /** @return the value of the {@code op} field. */
-    @NativeType("__u8")
-    public byte op() { return nop(address()); }
+    public @NativeType("__u8") byte op() { return nop(address()); }
     /** @return the value of the {@code flags} field. */
-    @NativeType("__u16")
-    public short flags() { return nflags(address()); }
+    public @NativeType("__u16") short flags() { return nflags(address()); }
 
     /** Sets the specified value to the {@code op} field. */
     public IOURingProbeOp op(@NativeType("__u8") byte value) { nop(address(), value); return this; }
@@ -98,7 +96,6 @@ public class IOURingProbeOp extends Struct<IOURingProbeOp> implements NativeReso
     ) {
         op(op);
         flags(flags);
-
         return this;
     }
 
@@ -128,7 +125,7 @@ public class IOURingProbeOp extends Struct<IOURingProbeOp> implements NativeReso
 
     /** Returns a new {@code IOURingProbeOp} instance allocated with {@link BufferUtils}. */
     public static IOURingProbeOp create() {
-        ByteBuffer container = BufferUtils.createByteBuffer(SIZEOF);
+        var container = BufferUtils.createByteBuffer(SIZEOF);
         return new IOURingProbeOp(memAddress(container), container);
     }
 
@@ -166,7 +163,7 @@ public class IOURingProbeOp extends Struct<IOURingProbeOp> implements NativeReso
      * @param capacity the buffer capacity
      */
     public static IOURingProbeOp.Buffer create(int capacity) {
-        ByteBuffer container = __create(capacity, SIZEOF);
+        var container = __create(capacity, SIZEOF);
         return new Buffer(memAddress(container), container, -1, 0, capacity, capacity);
     }
 
@@ -225,10 +222,10 @@ public class IOURingProbeOp extends Struct<IOURingProbeOp> implements NativeReso
 
     // -----------------------------------
 
-    /** Unsafe version of {@link #op}. */
+    /** Unsafe version of {@link #op() op}. */
     public static byte nop(long struct) { return memGetByte(struct + IOURingProbeOp.OP); }
     static byte nresv(long struct) { return memGetByte(struct + IOURingProbeOp.RESV); }
-    /** Unsafe version of {@link #flags}. */
+    /** Unsafe version of {@link #flags() flags}. */
     public static short nflags(long struct) { return memGetShort(struct + IOURingProbeOp.FLAGS); }
     static int nresv2(long struct) { return memGetInt(struct + IOURingProbeOp.RESV2); }
 
@@ -283,11 +280,9 @@ public class IOURingProbeOp extends Struct<IOURingProbeOp> implements NativeReso
         }
 
         /** @return the value of the {@code op} field. */
-        @NativeType("__u8")
-        public byte op() { return IOURingProbeOp.nop(address()); }
+        public @NativeType("__u8") byte op() { return IOURingProbeOp.nop(address()); }
         /** @return the value of the {@code flags} field. */
-        @NativeType("__u16")
-        public short flags() { return IOURingProbeOp.nflags(address()); }
+        public @NativeType("__u16") short flags() { return IOURingProbeOp.nflags(address()); }
 
         /** Sets the specified value to the {@code op} field. */
         public IOURingProbeOp.Buffer op(@NativeType("__u8") byte value) { IOURingProbeOp.nop(address(), value); return this; }

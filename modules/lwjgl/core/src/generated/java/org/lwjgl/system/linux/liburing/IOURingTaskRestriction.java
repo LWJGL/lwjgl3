@@ -14,7 +14,6 @@ import org.lwjgl.system.*;
 
 import static org.lwjgl.system.Checks.*;
 import static org.lwjgl.system.MemoryUtil.*;
-import static org.lwjgl.system.MemoryStack.*;
 
 /**
  * <pre><code>
@@ -44,7 +43,7 @@ public class IOURingTaskRestriction extends Struct<IOURingTaskRestriction> imple
     static {
         IOURingRestriction.createSafe(NULL);
 
-        Layout layout = __struct(
+        var layout = __struct(
             __member(2),
             __member(2),
             __array(4, 3),
@@ -76,24 +75,21 @@ public class IOURingTaskRestriction extends Struct<IOURingTaskRestriction> imple
      * <p>The created instance holds a strong reference to the container object.</p>
      */
     public IOURingTaskRestriction(ByteBuffer container) {
-        super(memAddress(container), __checkContainer(container, SIZEOF));
+        __checkContainer(container, SIZEOF);
+        super(memAddress(container), container);
     }
 
     @Override
     public int sizeof() { return SIZEOF; }
 
     /** @return the value of the {@code flags} field. */
-    @NativeType("__u16")
-    public short flags() { return nflags(address()); }
+    public @NativeType("__u16") short flags() { return nflags(address()); }
     /** @return the value of the {@code nr_res} field. */
-    @NativeType("__u16")
-    public short nr_res() { return nnr_res(address()); }
+    public @NativeType("__u16") short nr_res() { return nnr_res(address()); }
     /** @return a {@link IOURingRestriction}.Buffer view of the {@code restrictions} field. */
-    @NativeType("struct io_uring_restriction[0]")
-    public IOURingRestriction.Buffer restrictions() { return nrestrictions(address()); }
+    public @NativeType("struct io_uring_restriction[0]") IOURingRestriction.Buffer restrictions() { return nrestrictions(address()); }
     /** @return a {@link IOURingRestriction} view of the struct at the specified index of the {@code restrictions} field. */
-    @NativeType("struct io_uring_restriction")
-    public IOURingRestriction restrictions(int index) { return nrestrictions(address(), index); }
+    public @NativeType("struct io_uring_restriction") IOURingRestriction restrictions(int index) { return nrestrictions(address(), index); }
 
     /** Sets the specified value to the {@code flags} field. */
     public IOURingTaskRestriction flags(@NativeType("__u16") short value) { nflags(address(), value); return this; }
@@ -117,7 +113,6 @@ public class IOURingTaskRestriction extends Struct<IOURingTaskRestriction> imple
         flags(flags);
         nr_res(nr_res);
         restrictions(restrictions);
-
         return this;
     }
 
@@ -147,7 +142,7 @@ public class IOURingTaskRestriction extends Struct<IOURingTaskRestriction> imple
 
     /** Returns a new {@code IOURingTaskRestriction} instance allocated with {@link BufferUtils}. */
     public static IOURingTaskRestriction create() {
-        ByteBuffer container = BufferUtils.createByteBuffer(SIZEOF);
+        var container = BufferUtils.createByteBuffer(SIZEOF);
         return new IOURingTaskRestriction(memAddress(container), container);
     }
 
@@ -185,7 +180,7 @@ public class IOURingTaskRestriction extends Struct<IOURingTaskRestriction> imple
      * @param capacity the buffer capacity
      */
     public static IOURingTaskRestriction.Buffer create(int capacity) {
-        ByteBuffer container = __create(capacity, SIZEOF);
+        var container = __create(capacity, SIZEOF);
         return new Buffer(memAddress(container), container, -1, 0, capacity, capacity);
     }
 
@@ -244,41 +239,37 @@ public class IOURingTaskRestriction extends Struct<IOURingTaskRestriction> imple
 
     // -----------------------------------
 
-    /** Unsafe version of {@link #flags}. */
+    /** Unsafe version of {@link #flags() flags}. */
     public static short nflags(long struct) { return memGetShort(struct + IOURingTaskRestriction.FLAGS); }
-    /** Unsafe version of {@link #nr_res}. */
+    /** Unsafe version of {@link #nr_res() nr_res}. */
     public static short nnr_res(long struct) { return memGetShort(struct + IOURingTaskRestriction.NR_RES); }
     static IntBuffer nresv(long struct) { return memIntBuffer(struct + IOURingTaskRestriction.RESV, 3); }
-    static int nresv(long struct, int index) {
-        return memGetInt(struct + IOURingTaskRestriction.RESV + check(index, 3) * 4);
-    }
-    /** Unsafe version of {@link #restrictions}. */
+    static int nresv(long struct, int index) { return memGetInt(struct + IOURingTaskRestriction.RESV + check(index, 3) * 4); }
+    /** Unsafe version of {@link #restrictions() restrictions}. */
     public static IOURingRestriction.Buffer nrestrictions(long struct) { return IOURingRestriction.create(struct + IOURingTaskRestriction.RESTRICTIONS, 0); }
     /** Unsafe version of {@link #restrictions(int) restrictions}. */
-    public static IOURingRestriction nrestrictions(long struct, int index) {
-        return IOURingRestriction.create(struct + IOURingTaskRestriction.RESTRICTIONS + check(index, 0) * IOURingRestriction.SIZEOF);
-    }
+    public static IOURingRestriction nrestrictions(long struct, int index) { return IOURingRestriction.create(struct + IOURingTaskRestriction.RESTRICTIONS + check(index, 0) * IOURingRestriction.SIZEOF); }
 
     /** Unsafe version of {@link #flags(short) flags}. */
     public static void nflags(long struct, short value) { memPutShort(struct + IOURingTaskRestriction.FLAGS, value); }
     /** Unsafe version of {@link #nr_res(short) nr_res}. */
     public static void nnr_res(long struct, short value) { memPutShort(struct + IOURingTaskRestriction.NR_RES, value); }
     static void nresv(long struct, IntBuffer value) {
-        if (CHECKS) { checkGT(value, 3); }
+        if (CHECKS) {
+            checkGT(value, 3);
+        }
         memCopy(memAddress(value), struct + IOURingTaskRestriction.RESV, value.remaining() * 4);
     }
-    static void nresv(long struct, int index, int value) {
-        memPutInt(struct + IOURingTaskRestriction.RESV + check(index, 3) * 4, value);
-    }
+    static void nresv(long struct, int index, int value) { memPutInt(struct + IOURingTaskRestriction.RESV + check(index, 3) * 4, value); }
     /** Unsafe version of {@link #restrictions(IOURingRestriction.Buffer) restrictions}. */
     public static void nrestrictions(long struct, IOURingRestriction.Buffer value) {
-        if (CHECKS) { checkGT(value, 0); }
+        if (CHECKS) {
+            checkGT(value, 0);
+        }
         memCopy(value.address(), struct + IOURingTaskRestriction.RESTRICTIONS, value.remaining() * IOURingRestriction.SIZEOF);
     }
     /** Unsafe version of {@link #restrictions(int, IOURingRestriction) restrictions}. */
-    public static void nrestrictions(long struct, int index, IOURingRestriction value) {
-        memCopy(value.address(), struct + IOURingTaskRestriction.RESTRICTIONS + check(index, 0) * IOURingRestriction.SIZEOF, IOURingRestriction.SIZEOF);
-    }
+    public static void nrestrictions(long struct, int index, IOURingRestriction value) { memCopy(value.address(), struct + IOURingTaskRestriction.RESTRICTIONS + check(index, 0) * IOURingRestriction.SIZEOF, IOURingRestriction.SIZEOF); }
 
     // -----------------------------------
 
@@ -324,17 +315,13 @@ public class IOURingTaskRestriction extends Struct<IOURingTaskRestriction> imple
         }
 
         /** @return the value of the {@code flags} field. */
-        @NativeType("__u16")
-        public short flags() { return IOURingTaskRestriction.nflags(address()); }
+        public @NativeType("__u16") short flags() { return IOURingTaskRestriction.nflags(address()); }
         /** @return the value of the {@code nr_res} field. */
-        @NativeType("__u16")
-        public short nr_res() { return IOURingTaskRestriction.nnr_res(address()); }
+        public @NativeType("__u16") short nr_res() { return IOURingTaskRestriction.nnr_res(address()); }
         /** @return a {@link IOURingRestriction}.Buffer view of the {@code restrictions} field. */
-        @NativeType("struct io_uring_restriction[0]")
-        public IOURingRestriction.Buffer restrictions() { return IOURingTaskRestriction.nrestrictions(address()); }
+        public @NativeType("struct io_uring_restriction[0]") IOURingRestriction.Buffer restrictions() { return IOURingTaskRestriction.nrestrictions(address()); }
         /** @return a {@link IOURingRestriction} view of the struct at the specified index of the {@code restrictions} field. */
-        @NativeType("struct io_uring_restriction")
-        public IOURingRestriction restrictions(int index) { return IOURingTaskRestriction.nrestrictions(address(), index); }
+        public @NativeType("struct io_uring_restriction") IOURingRestriction restrictions(int index) { return IOURingTaskRestriction.nrestrictions(address(), index); }
 
         /** Sets the specified value to the {@code flags} field. */
         public IOURingTaskRestriction.Buffer flags(@NativeType("__u16") short value) { IOURingTaskRestriction.nflags(address(), value); return this; }

@@ -14,9 +14,6 @@ import org.lwjgl.system.*;
 
 import static org.lwjgl.system.Checks.*;
 import static org.lwjgl.system.MemoryUtil.*;
-import static org.lwjgl.system.MemoryStack.*;
-
-import org.lwjgl.system.windows.*;
 
 /**
  * <pre>{@code
@@ -45,7 +42,7 @@ public class VkWin32SurfaceCreateInfoKHR extends Struct<VkWin32SurfaceCreateInfo
         HWND;
 
     static {
-        Layout layout = __struct(
+        var layout = __struct(
             __member(4),
             __member(POINTER_SIZE),
             __member(4),
@@ -79,27 +76,23 @@ public class VkWin32SurfaceCreateInfoKHR extends Struct<VkWin32SurfaceCreateInfo
      * <p>The created instance holds a strong reference to the container object.</p>
      */
     public VkWin32SurfaceCreateInfoKHR(ByteBuffer container) {
-        super(memAddress(container), __checkContainer(container, SIZEOF));
+        __checkContainer(container, SIZEOF);
+        super(memAddress(container), container);
     }
 
     @Override
     public int sizeof() { return SIZEOF; }
 
     /** @return the value of the {@code sType} field. */
-    @NativeType("VkStructureType")
-    public int sType() { return nsType(address()); }
+    public @NativeType("VkStructureType") int sType() { return nsType(address()); }
     /** @return the value of the {@code pNext} field. */
-    @NativeType("void const *")
-    public long pNext() { return npNext(address()); }
+    public @NativeType("void const *") long pNext() { return npNext(address()); }
     /** @return the value of the {@code flags} field. */
-    @NativeType("VkWin32SurfaceCreateFlagsKHR")
-    public int flags() { return nflags(address()); }
+    public @NativeType("VkWin32SurfaceCreateFlagsKHR") int flags() { return nflags(address()); }
     /** @return the value of the {@code hinstance} field. */
-    @NativeType("HINSTANCE")
-    public long hinstance() { return nhinstance(address()); }
+    public @NativeType("HINSTANCE") long hinstance() { return nhinstance(address()); }
     /** @return the value of the {@code hwnd} field. */
-    @NativeType("HWND")
-    public long hwnd() { return nhwnd(address()); }
+    public @NativeType("HWND") long hwnd() { return nhwnd(address()); }
 
     /** Sets the specified value to the {@code sType} field. */
     public VkWin32SurfaceCreateInfoKHR sType(@NativeType("VkStructureType") int value) { nsType(address(), value); return this; }
@@ -127,7 +120,6 @@ public class VkWin32SurfaceCreateInfoKHR extends Struct<VkWin32SurfaceCreateInfo
         flags(flags);
         hinstance(hinstance);
         hwnd(hwnd);
-
         return this;
     }
 
@@ -157,7 +149,7 @@ public class VkWin32SurfaceCreateInfoKHR extends Struct<VkWin32SurfaceCreateInfo
 
     /** Returns a new {@code VkWin32SurfaceCreateInfoKHR} instance allocated with {@link BufferUtils}. */
     public static VkWin32SurfaceCreateInfoKHR create() {
-        ByteBuffer container = BufferUtils.createByteBuffer(SIZEOF);
+        var container = BufferUtils.createByteBuffer(SIZEOF);
         return new VkWin32SurfaceCreateInfoKHR(memAddress(container), container);
     }
 
@@ -195,7 +187,7 @@ public class VkWin32SurfaceCreateInfoKHR extends Struct<VkWin32SurfaceCreateInfo
      * @param capacity the buffer capacity
      */
     public static VkWin32SurfaceCreateInfoKHR.Buffer create(int capacity) {
-        ByteBuffer container = __create(capacity, SIZEOF);
+        var container = __create(capacity, SIZEOF);
         return new Buffer(memAddress(container), container, -1, 0, capacity, capacity);
     }
 
@@ -254,15 +246,15 @@ public class VkWin32SurfaceCreateInfoKHR extends Struct<VkWin32SurfaceCreateInfo
 
     // -----------------------------------
 
-    /** Unsafe version of {@link #sType}. */
+    /** Unsafe version of {@link #sType() sType}. */
     public static int nsType(long struct) { return memGetInt(struct + VkWin32SurfaceCreateInfoKHR.STYPE); }
-    /** Unsafe version of {@link #pNext}. */
+    /** Unsafe version of {@link #pNext() pNext}. */
     public static long npNext(long struct) { return memGetAddress(struct + VkWin32SurfaceCreateInfoKHR.PNEXT); }
-    /** Unsafe version of {@link #flags}. */
+    /** Unsafe version of {@link #flags() flags}. */
     public static int nflags(long struct) { return memGetInt(struct + VkWin32SurfaceCreateInfoKHR.FLAGS); }
-    /** Unsafe version of {@link #hinstance}. */
+    /** Unsafe version of {@link #hinstance() hinstance}. */
     public static long nhinstance(long struct) { return memGetAddress(struct + VkWin32SurfaceCreateInfoKHR.HINSTANCE); }
-    /** Unsafe version of {@link #hwnd}. */
+    /** Unsafe version of {@link #hwnd() hwnd}. */
     public static long nhwnd(long struct) { return memGetAddress(struct + VkWin32SurfaceCreateInfoKHR.HWND); }
 
     /** Unsafe version of {@link #sType(int) sType}. */
@@ -330,20 +322,15 @@ public class VkWin32SurfaceCreateInfoKHR extends Struct<VkWin32SurfaceCreateInfo
         }
 
         /** @return the value of the {@code sType} field. */
-        @NativeType("VkStructureType")
-        public int sType() { return VkWin32SurfaceCreateInfoKHR.nsType(address()); }
+        public @NativeType("VkStructureType") int sType() { return VkWin32SurfaceCreateInfoKHR.nsType(address()); }
         /** @return the value of the {@code pNext} field. */
-        @NativeType("void const *")
-        public long pNext() { return VkWin32SurfaceCreateInfoKHR.npNext(address()); }
+        public @NativeType("void const *") long pNext() { return VkWin32SurfaceCreateInfoKHR.npNext(address()); }
         /** @return the value of the {@code flags} field. */
-        @NativeType("VkWin32SurfaceCreateFlagsKHR")
-        public int flags() { return VkWin32SurfaceCreateInfoKHR.nflags(address()); }
+        public @NativeType("VkWin32SurfaceCreateFlagsKHR") int flags() { return VkWin32SurfaceCreateInfoKHR.nflags(address()); }
         /** @return the value of the {@code hinstance} field. */
-        @NativeType("HINSTANCE")
-        public long hinstance() { return VkWin32SurfaceCreateInfoKHR.nhinstance(address()); }
+        public @NativeType("HINSTANCE") long hinstance() { return VkWin32SurfaceCreateInfoKHR.nhinstance(address()); }
         /** @return the value of the {@code hwnd} field. */
-        @NativeType("HWND")
-        public long hwnd() { return VkWin32SurfaceCreateInfoKHR.nhwnd(address()); }
+        public @NativeType("HWND") long hwnd() { return VkWin32SurfaceCreateInfoKHR.nhwnd(address()); }
 
         /** Sets the specified value to the {@code sType} field. */
         public VkWin32SurfaceCreateInfoKHR.Buffer sType(@NativeType("VkStructureType") int value) { VkWin32SurfaceCreateInfoKHR.nsType(address(), value); return this; }

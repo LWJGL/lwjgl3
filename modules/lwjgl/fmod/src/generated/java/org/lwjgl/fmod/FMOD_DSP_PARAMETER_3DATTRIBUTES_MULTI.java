@@ -14,7 +14,6 @@ import org.lwjgl.system.*;
 
 import static org.lwjgl.system.Checks.*;
 import static org.lwjgl.system.MemoryUtil.*;
-import static org.lwjgl.system.MemoryStack.*;
 
 /**
  * <pre><code>
@@ -43,7 +42,7 @@ public class FMOD_DSP_PARAMETER_3DATTRIBUTES_MULTI extends Struct<FMOD_DSP_PARAM
     static {
         FMOD_3D_ATTRIBUTES.createSafe(NULL);
 
-        Layout layout = __struct(
+        var layout = __struct(
             __member(4),
             __array(FMOD_3D_ATTRIBUTES.SIZEOF, FMOD_3D_ATTRIBUTES.ALIGNOF, 8),
             __array(4, 8),
@@ -75,7 +74,8 @@ public class FMOD_DSP_PARAMETER_3DATTRIBUTES_MULTI extends Struct<FMOD_DSP_PARAM
      * <p>The created instance holds a strong reference to the container object.</p>
      */
     public FMOD_DSP_PARAMETER_3DATTRIBUTES_MULTI(ByteBuffer container) {
-        super(memAddress(container), __checkContainer(container, SIZEOF));
+        __checkContainer(container, SIZEOF);
+        super(memAddress(container), container);
     }
 
     @Override
@@ -84,13 +84,11 @@ public class FMOD_DSP_PARAMETER_3DATTRIBUTES_MULTI extends Struct<FMOD_DSP_PARAM
     /** @return the value of the {@code numlisteners} field. */
     public int numlisteners() { return nnumlisteners(address()); }
     /** @return a {@link FMOD_3D_ATTRIBUTES}.Buffer view of the {@code relative} field. */
-    @NativeType("FMOD_3D_ATTRIBUTES[8]")
-    public FMOD_3D_ATTRIBUTES.Buffer relative() { return nrelative(address()); }
+    public @NativeType("FMOD_3D_ATTRIBUTES[8]") FMOD_3D_ATTRIBUTES.Buffer relative() { return nrelative(address()); }
     /** @return a {@link FMOD_3D_ATTRIBUTES} view of the struct at the specified index of the {@code relative} field. */
     public FMOD_3D_ATTRIBUTES relative(int index) { return nrelative(address(), index); }
     /** @return a {@link FloatBuffer} view of the {@code weight} field. */
-    @NativeType("float[8]")
-    public FloatBuffer weight() { return nweight(address()); }
+    public @NativeType("float[8]") FloatBuffer weight() { return nweight(address()); }
     /** @return the value at the specified index of the {@code weight} field. */
     public float weight(int index) { return nweight(address(), index); }
     /** @return a {@link FMOD_3D_ATTRIBUTES} view of the {@code absolute} field. */
@@ -126,7 +124,6 @@ public class FMOD_DSP_PARAMETER_3DATTRIBUTES_MULTI extends Struct<FMOD_DSP_PARAM
         relative(relative);
         weight(weight);
         absolute(absolute);
-
         return this;
     }
 
@@ -156,7 +153,7 @@ public class FMOD_DSP_PARAMETER_3DATTRIBUTES_MULTI extends Struct<FMOD_DSP_PARAM
 
     /** Returns a new {@code FMOD_DSP_PARAMETER_3DATTRIBUTES_MULTI} instance allocated with {@link BufferUtils}. */
     public static FMOD_DSP_PARAMETER_3DATTRIBUTES_MULTI create() {
-        ByteBuffer container = BufferUtils.createByteBuffer(SIZEOF);
+        var container = BufferUtils.createByteBuffer(SIZEOF);
         return new FMOD_DSP_PARAMETER_3DATTRIBUTES_MULTI(memAddress(container), container);
     }
 
@@ -194,7 +191,7 @@ public class FMOD_DSP_PARAMETER_3DATTRIBUTES_MULTI extends Struct<FMOD_DSP_PARAM
      * @param capacity the buffer capacity
      */
     public static FMOD_DSP_PARAMETER_3DATTRIBUTES_MULTI.Buffer create(int capacity) {
-        ByteBuffer container = __create(capacity, SIZEOF);
+        var container = __create(capacity, SIZEOF);
         return new Buffer(memAddress(container), container, -1, 0, capacity, capacity);
     }
 
@@ -253,43 +250,39 @@ public class FMOD_DSP_PARAMETER_3DATTRIBUTES_MULTI extends Struct<FMOD_DSP_PARAM
 
     // -----------------------------------
 
-    /** Unsafe version of {@link #numlisteners}. */
+    /** Unsafe version of {@link #numlisteners() numlisteners}. */
     public static int nnumlisteners(long struct) { return memGetInt(struct + FMOD_DSP_PARAMETER_3DATTRIBUTES_MULTI.NUMLISTENERS); }
-    /** Unsafe version of {@link #relative}. */
+    /** Unsafe version of {@link #relative() relative}. */
     public static FMOD_3D_ATTRIBUTES.Buffer nrelative(long struct) { return FMOD_3D_ATTRIBUTES.create(struct + FMOD_DSP_PARAMETER_3DATTRIBUTES_MULTI.RELATIVE, 8); }
     /** Unsafe version of {@link #relative(int) relative}. */
-    public static FMOD_3D_ATTRIBUTES nrelative(long struct, int index) {
-        return FMOD_3D_ATTRIBUTES.create(struct + FMOD_DSP_PARAMETER_3DATTRIBUTES_MULTI.RELATIVE + check(index, 8) * FMOD_3D_ATTRIBUTES.SIZEOF);
-    }
-    /** Unsafe version of {@link #weight}. */
+    public static FMOD_3D_ATTRIBUTES nrelative(long struct, int index) { return FMOD_3D_ATTRIBUTES.create(struct + FMOD_DSP_PARAMETER_3DATTRIBUTES_MULTI.RELATIVE + check(index, 8) * FMOD_3D_ATTRIBUTES.SIZEOF); }
+    /** Unsafe version of {@link #weight() weight}. */
     public static FloatBuffer nweight(long struct) { return memFloatBuffer(struct + FMOD_DSP_PARAMETER_3DATTRIBUTES_MULTI.WEIGHT, 8); }
     /** Unsafe version of {@link #weight(int) weight}. */
-    public static float nweight(long struct, int index) {
-        return memGetFloat(struct + FMOD_DSP_PARAMETER_3DATTRIBUTES_MULTI.WEIGHT + check(index, 8) * 4);
-    }
-    /** Unsafe version of {@link #absolute}. */
+    public static float nweight(long struct, int index) { return memGetFloat(struct + FMOD_DSP_PARAMETER_3DATTRIBUTES_MULTI.WEIGHT + check(index, 8) * 4); }
+    /** Unsafe version of {@link #absolute() absolute}. */
     public static FMOD_3D_ATTRIBUTES nabsolute(long struct) { return FMOD_3D_ATTRIBUTES.create(struct + FMOD_DSP_PARAMETER_3DATTRIBUTES_MULTI.ABSOLUTE); }
 
     /** Unsafe version of {@link #numlisteners(int) numlisteners}. */
     public static void nnumlisteners(long struct, int value) { memPutInt(struct + FMOD_DSP_PARAMETER_3DATTRIBUTES_MULTI.NUMLISTENERS, value); }
     /** Unsafe version of {@link #relative(FMOD_3D_ATTRIBUTES.Buffer) relative}. */
     public static void nrelative(long struct, FMOD_3D_ATTRIBUTES.Buffer value) {
-        if (CHECKS) { checkGT(value, 8); }
+        if (CHECKS) {
+            checkGT(value, 8);
+        }
         memCopy(value.address(), struct + FMOD_DSP_PARAMETER_3DATTRIBUTES_MULTI.RELATIVE, value.remaining() * FMOD_3D_ATTRIBUTES.SIZEOF);
     }
     /** Unsafe version of {@link #relative(int, FMOD_3D_ATTRIBUTES) relative}. */
-    public static void nrelative(long struct, int index, FMOD_3D_ATTRIBUTES value) {
-        memCopy(value.address(), struct + FMOD_DSP_PARAMETER_3DATTRIBUTES_MULTI.RELATIVE + check(index, 8) * FMOD_3D_ATTRIBUTES.SIZEOF, FMOD_3D_ATTRIBUTES.SIZEOF);
-    }
+    public static void nrelative(long struct, int index, FMOD_3D_ATTRIBUTES value) { memCopy(value.address(), struct + FMOD_DSP_PARAMETER_3DATTRIBUTES_MULTI.RELATIVE + check(index, 8) * FMOD_3D_ATTRIBUTES.SIZEOF, FMOD_3D_ATTRIBUTES.SIZEOF); }
     /** Unsafe version of {@link #weight(FloatBuffer) weight}. */
     public static void nweight(long struct, FloatBuffer value) {
-        if (CHECKS) { checkGT(value, 8); }
+        if (CHECKS) {
+            checkGT(value, 8);
+        }
         memCopy(memAddress(value), struct + FMOD_DSP_PARAMETER_3DATTRIBUTES_MULTI.WEIGHT, value.remaining() * 4);
     }
     /** Unsafe version of {@link #weight(int, float) weight}. */
-    public static void nweight(long struct, int index, float value) {
-        memPutFloat(struct + FMOD_DSP_PARAMETER_3DATTRIBUTES_MULTI.WEIGHT + check(index, 8) * 4, value);
-    }
+    public static void nweight(long struct, int index, float value) { memPutFloat(struct + FMOD_DSP_PARAMETER_3DATTRIBUTES_MULTI.WEIGHT + check(index, 8) * 4, value); }
     /** Unsafe version of {@link #absolute(FMOD_3D_ATTRIBUTES) absolute}. */
     public static void nabsolute(long struct, FMOD_3D_ATTRIBUTES value) { memCopy(value.address(), struct + FMOD_DSP_PARAMETER_3DATTRIBUTES_MULTI.ABSOLUTE, FMOD_3D_ATTRIBUTES.SIZEOF); }
 
@@ -339,13 +332,11 @@ public class FMOD_DSP_PARAMETER_3DATTRIBUTES_MULTI extends Struct<FMOD_DSP_PARAM
         /** @return the value of the {@code numlisteners} field. */
         public int numlisteners() { return FMOD_DSP_PARAMETER_3DATTRIBUTES_MULTI.nnumlisteners(address()); }
         /** @return a {@link FMOD_3D_ATTRIBUTES}.Buffer view of the {@code relative} field. */
-        @NativeType("FMOD_3D_ATTRIBUTES[8]")
-        public FMOD_3D_ATTRIBUTES.Buffer relative() { return FMOD_DSP_PARAMETER_3DATTRIBUTES_MULTI.nrelative(address()); }
+        public @NativeType("FMOD_3D_ATTRIBUTES[8]") FMOD_3D_ATTRIBUTES.Buffer relative() { return FMOD_DSP_PARAMETER_3DATTRIBUTES_MULTI.nrelative(address()); }
         /** @return a {@link FMOD_3D_ATTRIBUTES} view of the struct at the specified index of the {@code relative} field. */
         public FMOD_3D_ATTRIBUTES relative(int index) { return FMOD_DSP_PARAMETER_3DATTRIBUTES_MULTI.nrelative(address(), index); }
         /** @return a {@link FloatBuffer} view of the {@code weight} field. */
-        @NativeType("float[8]")
-        public FloatBuffer weight() { return FMOD_DSP_PARAMETER_3DATTRIBUTES_MULTI.nweight(address()); }
+        public @NativeType("float[8]") FloatBuffer weight() { return FMOD_DSP_PARAMETER_3DATTRIBUTES_MULTI.nweight(address()); }
         /** @return the value at the specified index of the {@code weight} field. */
         public float weight(int index) { return FMOD_DSP_PARAMETER_3DATTRIBUTES_MULTI.nweight(address(), index); }
         /** @return a {@link FMOD_3D_ATTRIBUTES} view of the {@code absolute} field. */

@@ -13,7 +13,6 @@ import org.lwjgl.*;
 import org.lwjgl.system.*;
 
 import static org.lwjgl.system.MemoryUtil.*;
-import static org.lwjgl.system.MemoryStack.*;
 
 /**
  * <pre>{@code
@@ -39,7 +38,7 @@ public class StdVideoAV1FilmGrainFlags extends Struct<StdVideoAV1FilmGrainFlags>
         BITFIELD1;
 
     static {
-        Layout layout = __struct(
+        var layout = __struct(
             __member(4),
             __member(4)
         );
@@ -67,24 +66,21 @@ public class StdVideoAV1FilmGrainFlags extends Struct<StdVideoAV1FilmGrainFlags>
      * <p>The created instance holds a strong reference to the container object.</p>
      */
     public StdVideoAV1FilmGrainFlags(ByteBuffer container) {
-        super(memAddress(container), __checkContainer(container, SIZEOF));
+        __checkContainer(container, SIZEOF);
+        super(memAddress(container), container);
     }
 
     @Override
     public int sizeof() { return SIZEOF; }
 
     /** @return the value of the {@code chroma_scaling_from_luma} field. */
-    @NativeType("uint32_t")
-    public boolean chroma_scaling_from_luma() { return nchroma_scaling_from_luma(address()) != 0; }
+    public @NativeType("uint32_t") boolean chroma_scaling_from_luma() { return nchroma_scaling_from_luma(address()) != 0; }
     /** @return the value of the {@code overlap_flag} field. */
-    @NativeType("uint32_t")
-    public boolean overlap_flag() { return noverlap_flag(address()) != 0; }
+    public @NativeType("uint32_t") boolean overlap_flag() { return noverlap_flag(address()) != 0; }
     /** @return the value of the {@code clip_to_restricted_range} field. */
-    @NativeType("uint32_t")
-    public boolean clip_to_restricted_range() { return nclip_to_restricted_range(address()) != 0; }
+    public @NativeType("uint32_t") boolean clip_to_restricted_range() { return nclip_to_restricted_range(address()) != 0; }
     /** @return the value of the {@code update_grain} field. */
-    @NativeType("uint32_t")
-    public boolean update_grain() { return nupdate_grain(address()) != 0; }
+    public @NativeType("uint32_t") boolean update_grain() { return nupdate_grain(address()) != 0; }
 
     /** Sets the specified value to the {@code chroma_scaling_from_luma} field. */
     public StdVideoAV1FilmGrainFlags chroma_scaling_from_luma(@NativeType("uint32_t") boolean value) { nchroma_scaling_from_luma(address(), value ? 1 : 0); return this; }
@@ -106,7 +102,6 @@ public class StdVideoAV1FilmGrainFlags extends Struct<StdVideoAV1FilmGrainFlags>
         overlap_flag(overlap_flag);
         clip_to_restricted_range(clip_to_restricted_range);
         update_grain(update_grain);
-
         return this;
     }
 
@@ -136,7 +131,7 @@ public class StdVideoAV1FilmGrainFlags extends Struct<StdVideoAV1FilmGrainFlags>
 
     /** Returns a new {@code StdVideoAV1FilmGrainFlags} instance allocated with {@link BufferUtils}. */
     public static StdVideoAV1FilmGrainFlags create() {
-        ByteBuffer container = BufferUtils.createByteBuffer(SIZEOF);
+        var container = BufferUtils.createByteBuffer(SIZEOF);
         return new StdVideoAV1FilmGrainFlags(memAddress(container), container);
     }
 
@@ -174,7 +169,7 @@ public class StdVideoAV1FilmGrainFlags extends Struct<StdVideoAV1FilmGrainFlags>
      * @param capacity the buffer capacity
      */
     public static StdVideoAV1FilmGrainFlags.Buffer create(int capacity) {
-        ByteBuffer container = __create(capacity, SIZEOF);
+        var container = __create(capacity, SIZEOF);
         return new Buffer(memAddress(container), container, -1, 0, capacity, capacity);
     }
 
@@ -234,13 +229,13 @@ public class StdVideoAV1FilmGrainFlags extends Struct<StdVideoAV1FilmGrainFlags>
     // -----------------------------------
 
     static int nbitfield0(long struct) { return memGetInt(struct + StdVideoAV1FilmGrainFlags.BITFIELD0); }
-    /** Unsafe version of {@link #chroma_scaling_from_luma}. */
+    /** Unsafe version of {@link #chroma_scaling_from_luma() chroma_scaling_from_luma}. */
     public static int nchroma_scaling_from_luma(long struct) { return nbitfield0(struct) & 0x00_00_00_01; }
-    /** Unsafe version of {@link #overlap_flag}. */
+    /** Unsafe version of {@link #overlap_flag() overlap_flag}. */
     public static int noverlap_flag(long struct) { return (nbitfield0(struct) & 0x00_00_00_02) >>> 1; }
-    /** Unsafe version of {@link #clip_to_restricted_range}. */
+    /** Unsafe version of {@link #clip_to_restricted_range() clip_to_restricted_range}. */
     public static int nclip_to_restricted_range(long struct) { return (nbitfield0(struct) & 0x00_00_00_04) >>> 2; }
-    /** Unsafe version of {@link #update_grain}. */
+    /** Unsafe version of {@link #update_grain() update_grain}. */
     public static int nupdate_grain(long struct) { return (nbitfield0(struct) & 0x00_00_00_08) >>> 3; }
     static int nbitfield1(long struct) { return memGetInt(struct + StdVideoAV1FilmGrainFlags.BITFIELD1); }
     static int nreserved(long struct) { return nbitfield1(struct) & 0x0F_FF_FF_FF; }
@@ -301,17 +296,13 @@ public class StdVideoAV1FilmGrainFlags extends Struct<StdVideoAV1FilmGrainFlags>
         }
 
         /** @return the value of the {@code chroma_scaling_from_luma} field. */
-        @NativeType("uint32_t")
-        public boolean chroma_scaling_from_luma() { return StdVideoAV1FilmGrainFlags.nchroma_scaling_from_luma(address()) != 0; }
+        public @NativeType("uint32_t") boolean chroma_scaling_from_luma() { return StdVideoAV1FilmGrainFlags.nchroma_scaling_from_luma(address()) != 0; }
         /** @return the value of the {@code overlap_flag} field. */
-        @NativeType("uint32_t")
-        public boolean overlap_flag() { return StdVideoAV1FilmGrainFlags.noverlap_flag(address()) != 0; }
+        public @NativeType("uint32_t") boolean overlap_flag() { return StdVideoAV1FilmGrainFlags.noverlap_flag(address()) != 0; }
         /** @return the value of the {@code clip_to_restricted_range} field. */
-        @NativeType("uint32_t")
-        public boolean clip_to_restricted_range() { return StdVideoAV1FilmGrainFlags.nclip_to_restricted_range(address()) != 0; }
+        public @NativeType("uint32_t") boolean clip_to_restricted_range() { return StdVideoAV1FilmGrainFlags.nclip_to_restricted_range(address()) != 0; }
         /** @return the value of the {@code update_grain} field. */
-        @NativeType("uint32_t")
-        public boolean update_grain() { return StdVideoAV1FilmGrainFlags.nupdate_grain(address()) != 0; }
+        public @NativeType("uint32_t") boolean update_grain() { return StdVideoAV1FilmGrainFlags.nupdate_grain(address()) != 0; }
 
         /** Sets the specified value to the {@code chroma_scaling_from_luma} field. */
         public StdVideoAV1FilmGrainFlags.Buffer chroma_scaling_from_luma(@NativeType("uint32_t") boolean value) { StdVideoAV1FilmGrainFlags.nchroma_scaling_from_luma(address(), value ? 1 : 0); return this; }

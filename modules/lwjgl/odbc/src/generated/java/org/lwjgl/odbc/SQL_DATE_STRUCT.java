@@ -13,7 +13,6 @@ import org.lwjgl.*;
 import org.lwjgl.system.*;
 
 import static org.lwjgl.system.MemoryUtil.*;
-import static org.lwjgl.system.MemoryStack.*;
 
 /**
  * <pre>{@code
@@ -38,7 +37,7 @@ public class SQL_DATE_STRUCT extends Struct<SQL_DATE_STRUCT> implements NativeRe
         DAY;
 
     static {
-        Layout layout = __struct(
+        var layout = __struct(
             __member(2),
             __member(2),
             __member(2)
@@ -68,21 +67,19 @@ public class SQL_DATE_STRUCT extends Struct<SQL_DATE_STRUCT> implements NativeRe
      * <p>The created instance holds a strong reference to the container object.</p>
      */
     public SQL_DATE_STRUCT(ByteBuffer container) {
-        super(memAddress(container), __checkContainer(container, SIZEOF));
+        __checkContainer(container, SIZEOF);
+        super(memAddress(container), container);
     }
 
     @Override
     public int sizeof() { return SIZEOF; }
 
     /** @return the value of the {@code year} field. */
-    @NativeType("SQLSMALLINT")
-    public short year() { return nyear(address()); }
+    public @NativeType("SQLSMALLINT") short year() { return nyear(address()); }
     /** @return the value of the {@code month} field. */
-    @NativeType("SQLUSMALLINT")
-    public short month() { return nmonth(address()); }
+    public @NativeType("SQLUSMALLINT") short month() { return nmonth(address()); }
     /** @return the value of the {@code day} field. */
-    @NativeType("SQLUSMALLINT")
-    public short day() { return nday(address()); }
+    public @NativeType("SQLUSMALLINT") short day() { return nday(address()); }
 
     /** Sets the specified value to the {@code year} field. */
     public SQL_DATE_STRUCT year(@NativeType("SQLSMALLINT") short value) { nyear(address(), value); return this; }
@@ -100,7 +97,6 @@ public class SQL_DATE_STRUCT extends Struct<SQL_DATE_STRUCT> implements NativeRe
         year(year);
         month(month);
         day(day);
-
         return this;
     }
 
@@ -130,7 +126,7 @@ public class SQL_DATE_STRUCT extends Struct<SQL_DATE_STRUCT> implements NativeRe
 
     /** Returns a new {@code SQL_DATE_STRUCT} instance allocated with {@link BufferUtils}. */
     public static SQL_DATE_STRUCT create() {
-        ByteBuffer container = BufferUtils.createByteBuffer(SIZEOF);
+        var container = BufferUtils.createByteBuffer(SIZEOF);
         return new SQL_DATE_STRUCT(memAddress(container), container);
     }
 
@@ -168,7 +164,7 @@ public class SQL_DATE_STRUCT extends Struct<SQL_DATE_STRUCT> implements NativeRe
      * @param capacity the buffer capacity
      */
     public static SQL_DATE_STRUCT.Buffer create(int capacity) {
-        ByteBuffer container = __create(capacity, SIZEOF);
+        var container = __create(capacity, SIZEOF);
         return new Buffer(memAddress(container), container, -1, 0, capacity, capacity);
     }
 
@@ -227,11 +223,11 @@ public class SQL_DATE_STRUCT extends Struct<SQL_DATE_STRUCT> implements NativeRe
 
     // -----------------------------------
 
-    /** Unsafe version of {@link #year}. */
+    /** Unsafe version of {@link #year() year}. */
     public static short nyear(long struct) { return memGetShort(struct + SQL_DATE_STRUCT.YEAR); }
-    /** Unsafe version of {@link #month}. */
+    /** Unsafe version of {@link #month() month}. */
     public static short nmonth(long struct) { return memGetShort(struct + SQL_DATE_STRUCT.MONTH); }
-    /** Unsafe version of {@link #day}. */
+    /** Unsafe version of {@link #day() day}. */
     public static short nday(long struct) { return memGetShort(struct + SQL_DATE_STRUCT.DAY); }
 
     /** Unsafe version of {@link #year(short) year}. */
@@ -285,14 +281,11 @@ public class SQL_DATE_STRUCT extends Struct<SQL_DATE_STRUCT> implements NativeRe
         }
 
         /** @return the value of the {@code year} field. */
-        @NativeType("SQLSMALLINT")
-        public short year() { return SQL_DATE_STRUCT.nyear(address()); }
+        public @NativeType("SQLSMALLINT") short year() { return SQL_DATE_STRUCT.nyear(address()); }
         /** @return the value of the {@code month} field. */
-        @NativeType("SQLUSMALLINT")
-        public short month() { return SQL_DATE_STRUCT.nmonth(address()); }
+        public @NativeType("SQLUSMALLINT") short month() { return SQL_DATE_STRUCT.nmonth(address()); }
         /** @return the value of the {@code day} field. */
-        @NativeType("SQLUSMALLINT")
-        public short day() { return SQL_DATE_STRUCT.nday(address()); }
+        public @NativeType("SQLUSMALLINT") short day() { return SQL_DATE_STRUCT.nday(address()); }
 
         /** Sets the specified value to the {@code year} field. */
         public SQL_DATE_STRUCT.Buffer year(@NativeType("SQLSMALLINT") short value) { SQL_DATE_STRUCT.nyear(address(), value); return this; }

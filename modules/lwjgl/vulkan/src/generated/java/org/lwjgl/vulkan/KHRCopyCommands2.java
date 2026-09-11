@@ -5,12 +5,28 @@
  */
 package org.lwjgl.vulkan;
 
+import java.lang.foreign.*;
+
 import org.lwjgl.system.*;
+import org.lwjgl.system.ffm.*;
 
 import static org.lwjgl.system.Checks.*;
-import static org.lwjgl.system.JNI.*;
+import static org.lwjgl.system.ffm.FFM.*;
 
 public class KHRCopyCommands2 {
+
+    public static final Binding $ = ffmGenerate(Binding.class, VK.LIBRARY_CONFIG);
+
+    @FFMFunctionAddress
+    @FFMPrefix("vk")
+    public interface Binding {
+        void CmdCopyBuffer2KHR(MemorySegment __functionAddress, @FFMPointer long commandBuffer, @FFMPointer long pCopyBufferInfo);
+        void CmdCopyImage2KHR(MemorySegment __functionAddress, @FFMPointer long commandBuffer, @FFMPointer long pCopyImageInfo);
+        void CmdCopyBufferToImage2KHR(MemorySegment __functionAddress, @FFMPointer long commandBuffer, @FFMPointer long pCopyBufferToImageInfo);
+        void CmdCopyImageToBuffer2KHR(MemorySegment __functionAddress, @FFMPointer long commandBuffer, @FFMPointer long pCopyImageToBufferInfo);
+        void CmdBlitImage2KHR(MemorySegment __functionAddress, @FFMPointer long commandBuffer, @FFMPointer long pBlitImageInfo);
+        void CmdResolveImage2KHR(MemorySegment __functionAddress, @FFMPointer long commandBuffer, @FFMPointer long pResolveImageInfo);
+    }
 
     public static final int VK_KHR_COPY_COMMANDS_2_SPEC_VERSION = 1;
 
@@ -37,12 +53,11 @@ public class KHRCopyCommands2 {
 
     /** {@code void vkCmdCopyBuffer2KHR(VkCommandBuffer commandBuffer, VkCopyBufferInfo2 const * pCopyBufferInfo)} */
     public static void nvkCmdCopyBuffer2KHR(VkCommandBuffer commandBuffer, long pCopyBufferInfo) {
-        long __functionAddress = commandBuffer.getCapabilities().vkCmdCopyBuffer2KHR;
+        var __functionAddress = commandBuffer.capabilities().vkCmdCopyBuffer2KHR;
         if (CHECKS) {
-            check(__functionAddress);
             VkCopyBufferInfo2.validate(pCopyBufferInfo);
         }
-        callPPV(commandBuffer.address(), pCopyBufferInfo, __functionAddress);
+        $.CmdCopyBuffer2KHR(__functionAddress, commandBuffer.address(), pCopyBufferInfo);
     }
 
     /** {@code void vkCmdCopyBuffer2KHR(VkCommandBuffer commandBuffer, VkCopyBufferInfo2 const * pCopyBufferInfo)} */
@@ -54,12 +69,11 @@ public class KHRCopyCommands2 {
 
     /** {@code void vkCmdCopyImage2KHR(VkCommandBuffer commandBuffer, VkCopyImageInfo2 const * pCopyImageInfo)} */
     public static void nvkCmdCopyImage2KHR(VkCommandBuffer commandBuffer, long pCopyImageInfo) {
-        long __functionAddress = commandBuffer.getCapabilities().vkCmdCopyImage2KHR;
+        var __functionAddress = commandBuffer.capabilities().vkCmdCopyImage2KHR;
         if (CHECKS) {
-            check(__functionAddress);
             VkCopyImageInfo2.validate(pCopyImageInfo);
         }
-        callPPV(commandBuffer.address(), pCopyImageInfo, __functionAddress);
+        $.CmdCopyImage2KHR(__functionAddress, commandBuffer.address(), pCopyImageInfo);
     }
 
     /** {@code void vkCmdCopyImage2KHR(VkCommandBuffer commandBuffer, VkCopyImageInfo2 const * pCopyImageInfo)} */
@@ -71,12 +85,11 @@ public class KHRCopyCommands2 {
 
     /** {@code void vkCmdCopyBufferToImage2KHR(VkCommandBuffer commandBuffer, VkCopyBufferToImageInfo2 const * pCopyBufferToImageInfo)} */
     public static void nvkCmdCopyBufferToImage2KHR(VkCommandBuffer commandBuffer, long pCopyBufferToImageInfo) {
-        long __functionAddress = commandBuffer.getCapabilities().vkCmdCopyBufferToImage2KHR;
+        var __functionAddress = commandBuffer.capabilities().vkCmdCopyBufferToImage2KHR;
         if (CHECKS) {
-            check(__functionAddress);
             VkCopyBufferToImageInfo2.validate(pCopyBufferToImageInfo);
         }
-        callPPV(commandBuffer.address(), pCopyBufferToImageInfo, __functionAddress);
+        $.CmdCopyBufferToImage2KHR(__functionAddress, commandBuffer.address(), pCopyBufferToImageInfo);
     }
 
     /** {@code void vkCmdCopyBufferToImage2KHR(VkCommandBuffer commandBuffer, VkCopyBufferToImageInfo2 const * pCopyBufferToImageInfo)} */
@@ -88,12 +101,11 @@ public class KHRCopyCommands2 {
 
     /** {@code void vkCmdCopyImageToBuffer2KHR(VkCommandBuffer commandBuffer, VkCopyImageToBufferInfo2 const * pCopyImageToBufferInfo)} */
     public static void nvkCmdCopyImageToBuffer2KHR(VkCommandBuffer commandBuffer, long pCopyImageToBufferInfo) {
-        long __functionAddress = commandBuffer.getCapabilities().vkCmdCopyImageToBuffer2KHR;
+        var __functionAddress = commandBuffer.capabilities().vkCmdCopyImageToBuffer2KHR;
         if (CHECKS) {
-            check(__functionAddress);
             VkCopyImageToBufferInfo2.validate(pCopyImageToBufferInfo);
         }
-        callPPV(commandBuffer.address(), pCopyImageToBufferInfo, __functionAddress);
+        $.CmdCopyImageToBuffer2KHR(__functionAddress, commandBuffer.address(), pCopyImageToBufferInfo);
     }
 
     /** {@code void vkCmdCopyImageToBuffer2KHR(VkCommandBuffer commandBuffer, VkCopyImageToBufferInfo2 const * pCopyImageToBufferInfo)} */
@@ -105,12 +117,11 @@ public class KHRCopyCommands2 {
 
     /** {@code void vkCmdBlitImage2KHR(VkCommandBuffer commandBuffer, VkBlitImageInfo2 const * pBlitImageInfo)} */
     public static void nvkCmdBlitImage2KHR(VkCommandBuffer commandBuffer, long pBlitImageInfo) {
-        long __functionAddress = commandBuffer.getCapabilities().vkCmdBlitImage2KHR;
+        var __functionAddress = commandBuffer.capabilities().vkCmdBlitImage2KHR;
         if (CHECKS) {
-            check(__functionAddress);
             VkBlitImageInfo2.validate(pBlitImageInfo);
         }
-        callPPV(commandBuffer.address(), pBlitImageInfo, __functionAddress);
+        $.CmdBlitImage2KHR(__functionAddress, commandBuffer.address(), pBlitImageInfo);
     }
 
     /** {@code void vkCmdBlitImage2KHR(VkCommandBuffer commandBuffer, VkBlitImageInfo2 const * pBlitImageInfo)} */
@@ -122,12 +133,11 @@ public class KHRCopyCommands2 {
 
     /** {@code void vkCmdResolveImage2KHR(VkCommandBuffer commandBuffer, VkResolveImageInfo2 const * pResolveImageInfo)} */
     public static void nvkCmdResolveImage2KHR(VkCommandBuffer commandBuffer, long pResolveImageInfo) {
-        long __functionAddress = commandBuffer.getCapabilities().vkCmdResolveImage2KHR;
+        var __functionAddress = commandBuffer.capabilities().vkCmdResolveImage2KHR;
         if (CHECKS) {
-            check(__functionAddress);
             VkResolveImageInfo2.validate(pResolveImageInfo);
         }
-        callPPV(commandBuffer.address(), pResolveImageInfo, __functionAddress);
+        $.CmdResolveImage2KHR(__functionAddress, commandBuffer.address(), pResolveImageInfo);
     }
 
     /** {@code void vkCmdResolveImage2KHR(VkCommandBuffer commandBuffer, VkResolveImageInfo2 const * pResolveImageInfo)} */

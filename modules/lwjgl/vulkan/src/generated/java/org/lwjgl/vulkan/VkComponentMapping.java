@@ -13,7 +13,6 @@ import org.lwjgl.*;
 import org.lwjgl.system.*;
 
 import static org.lwjgl.system.MemoryUtil.*;
-import static org.lwjgl.system.MemoryStack.*;
 
 /**
  * <pre>{@code
@@ -40,7 +39,7 @@ public class VkComponentMapping extends Struct<VkComponentMapping> implements Na
         A;
 
     static {
-        Layout layout = __struct(
+        var layout = __struct(
             __member(4),
             __member(4),
             __member(4),
@@ -72,24 +71,21 @@ public class VkComponentMapping extends Struct<VkComponentMapping> implements Na
      * <p>The created instance holds a strong reference to the container object.</p>
      */
     public VkComponentMapping(ByteBuffer container) {
-        super(memAddress(container), __checkContainer(container, SIZEOF));
+        __checkContainer(container, SIZEOF);
+        super(memAddress(container), container);
     }
 
     @Override
     public int sizeof() { return SIZEOF; }
 
     /** @return the value of the {@code r} field. */
-    @NativeType("VkComponentSwizzle")
-    public int r() { return nr(address()); }
+    public @NativeType("VkComponentSwizzle") int r() { return nr(address()); }
     /** @return the value of the {@code g} field. */
-    @NativeType("VkComponentSwizzle")
-    public int g() { return ng(address()); }
+    public @NativeType("VkComponentSwizzle") int g() { return ng(address()); }
     /** @return the value of the {@code b} field. */
-    @NativeType("VkComponentSwizzle")
-    public int b() { return nb(address()); }
+    public @NativeType("VkComponentSwizzle") int b() { return nb(address()); }
     /** @return the value of the {@code a} field. */
-    @NativeType("VkComponentSwizzle")
-    public int a() { return na(address()); }
+    public @NativeType("VkComponentSwizzle") int a() { return na(address()); }
 
     /** Sets the specified value to the {@code r} field. */
     public VkComponentMapping r(@NativeType("VkComponentSwizzle") int value) { nr(address(), value); return this; }
@@ -111,7 +107,6 @@ public class VkComponentMapping extends Struct<VkComponentMapping> implements Na
         g(g);
         b(b);
         a(a);
-
         return this;
     }
 
@@ -141,7 +136,7 @@ public class VkComponentMapping extends Struct<VkComponentMapping> implements Na
 
     /** Returns a new {@code VkComponentMapping} instance allocated with {@link BufferUtils}. */
     public static VkComponentMapping create() {
-        ByteBuffer container = BufferUtils.createByteBuffer(SIZEOF);
+        var container = BufferUtils.createByteBuffer(SIZEOF);
         return new VkComponentMapping(memAddress(container), container);
     }
 
@@ -179,7 +174,7 @@ public class VkComponentMapping extends Struct<VkComponentMapping> implements Na
      * @param capacity the buffer capacity
      */
     public static VkComponentMapping.Buffer create(int capacity) {
-        ByteBuffer container = __create(capacity, SIZEOF);
+        var container = __create(capacity, SIZEOF);
         return new Buffer(memAddress(container), container, -1, 0, capacity, capacity);
     }
 
@@ -238,13 +233,13 @@ public class VkComponentMapping extends Struct<VkComponentMapping> implements Na
 
     // -----------------------------------
 
-    /** Unsafe version of {@link #r}. */
+    /** Unsafe version of {@link #r() r}. */
     public static int nr(long struct) { return memGetInt(struct + VkComponentMapping.R); }
-    /** Unsafe version of {@link #g}. */
+    /** Unsafe version of {@link #g() g}. */
     public static int ng(long struct) { return memGetInt(struct + VkComponentMapping.G); }
-    /** Unsafe version of {@link #b}. */
+    /** Unsafe version of {@link #b() b}. */
     public static int nb(long struct) { return memGetInt(struct + VkComponentMapping.B); }
-    /** Unsafe version of {@link #a}. */
+    /** Unsafe version of {@link #a() a}. */
     public static int na(long struct) { return memGetInt(struct + VkComponentMapping.A); }
 
     /** Unsafe version of {@link #r(int) r}. */
@@ -300,17 +295,13 @@ public class VkComponentMapping extends Struct<VkComponentMapping> implements Na
         }
 
         /** @return the value of the {@code r} field. */
-        @NativeType("VkComponentSwizzle")
-        public int r() { return VkComponentMapping.nr(address()); }
+        public @NativeType("VkComponentSwizzle") int r() { return VkComponentMapping.nr(address()); }
         /** @return the value of the {@code g} field. */
-        @NativeType("VkComponentSwizzle")
-        public int g() { return VkComponentMapping.ng(address()); }
+        public @NativeType("VkComponentSwizzle") int g() { return VkComponentMapping.ng(address()); }
         /** @return the value of the {@code b} field. */
-        @NativeType("VkComponentSwizzle")
-        public int b() { return VkComponentMapping.nb(address()); }
+        public @NativeType("VkComponentSwizzle") int b() { return VkComponentMapping.nb(address()); }
         /** @return the value of the {@code a} field. */
-        @NativeType("VkComponentSwizzle")
-        public int a() { return VkComponentMapping.na(address()); }
+        public @NativeType("VkComponentSwizzle") int a() { return VkComponentMapping.na(address()); }
 
         /** Sets the specified value to the {@code r} field. */
         public VkComponentMapping.Buffer r(@NativeType("VkComponentSwizzle") int value) { VkComponentMapping.nr(address(), value); return this; }

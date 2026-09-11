@@ -55,14 +55,8 @@ public class ARBTransformFeedback3 {
     }
 
     /** {@code void glGetQueryIndexediv(GLenum target, GLuint index, GLenum pname, GLint * params)} */
-    @NativeType("void")
-    public static int glGetQueryIndexedi(@NativeType("GLenum") int target, @NativeType("GLuint") int index, @NativeType("GLenum") int pname) {
+    public static @NativeType("void") int glGetQueryIndexedi(@NativeType("GLenum") int target, @NativeType("GLuint") int index, @NativeType("GLenum") int pname) {
         return GL40C.glGetQueryIndexedi(target, index, pname);
-    }
-
-    /** {@code void glGetQueryIndexediv(GLenum target, GLuint index, GLenum pname, GLint * params)} */
-    public static void glGetQueryIndexediv(@NativeType("GLenum") int target, @NativeType("GLuint") int index, @NativeType("GLenum") int pname, @NativeType("GLint *") int[] params) {
-        GL40C.glGetQueryIndexediv(target, index, pname, params);
     }
 
 }

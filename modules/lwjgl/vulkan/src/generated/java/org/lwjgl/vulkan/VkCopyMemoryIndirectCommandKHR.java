@@ -13,7 +13,6 @@ import org.lwjgl.*;
 import org.lwjgl.system.*;
 
 import static org.lwjgl.system.MemoryUtil.*;
-import static org.lwjgl.system.MemoryStack.*;
 
 /**
  * <pre>{@code
@@ -38,7 +37,7 @@ public class VkCopyMemoryIndirectCommandKHR extends Struct<VkCopyMemoryIndirectC
         SIZE;
 
     static {
-        Layout layout = __struct(
+        var layout = __struct(
             __member(8),
             __member(8),
             __member(8)
@@ -68,21 +67,19 @@ public class VkCopyMemoryIndirectCommandKHR extends Struct<VkCopyMemoryIndirectC
      * <p>The created instance holds a strong reference to the container object.</p>
      */
     public VkCopyMemoryIndirectCommandKHR(ByteBuffer container) {
-        super(memAddress(container), __checkContainer(container, SIZEOF));
+        __checkContainer(container, SIZEOF);
+        super(memAddress(container), container);
     }
 
     @Override
     public int sizeof() { return SIZEOF; }
 
     /** @return the value of the {@code srcAddress} field. */
-    @NativeType("VkDeviceAddress")
-    public long srcAddress() { return nsrcAddress(address()); }
+    public @NativeType("VkDeviceAddress") long srcAddress() { return nsrcAddress(address()); }
     /** @return the value of the {@code dstAddress} field. */
-    @NativeType("VkDeviceAddress")
-    public long dstAddress() { return ndstAddress(address()); }
+    public @NativeType("VkDeviceAddress") long dstAddress() { return ndstAddress(address()); }
     /** @return the value of the {@code size} field. */
-    @NativeType("VkDeviceSize")
-    public long size() { return nsize(address()); }
+    public @NativeType("VkDeviceSize") long size() { return nsize(address()); }
 
     /** Sets the specified value to the {@code srcAddress} field. */
     public VkCopyMemoryIndirectCommandKHR srcAddress(@NativeType("VkDeviceAddress") long value) { nsrcAddress(address(), value); return this; }
@@ -100,7 +97,6 @@ public class VkCopyMemoryIndirectCommandKHR extends Struct<VkCopyMemoryIndirectC
         srcAddress(srcAddress);
         dstAddress(dstAddress);
         size(size);
-
         return this;
     }
 
@@ -130,7 +126,7 @@ public class VkCopyMemoryIndirectCommandKHR extends Struct<VkCopyMemoryIndirectC
 
     /** Returns a new {@code VkCopyMemoryIndirectCommandKHR} instance allocated with {@link BufferUtils}. */
     public static VkCopyMemoryIndirectCommandKHR create() {
-        ByteBuffer container = BufferUtils.createByteBuffer(SIZEOF);
+        var container = BufferUtils.createByteBuffer(SIZEOF);
         return new VkCopyMemoryIndirectCommandKHR(memAddress(container), container);
     }
 
@@ -168,7 +164,7 @@ public class VkCopyMemoryIndirectCommandKHR extends Struct<VkCopyMemoryIndirectC
      * @param capacity the buffer capacity
      */
     public static VkCopyMemoryIndirectCommandKHR.Buffer create(int capacity) {
-        ByteBuffer container = __create(capacity, SIZEOF);
+        var container = __create(capacity, SIZEOF);
         return new Buffer(memAddress(container), container, -1, 0, capacity, capacity);
     }
 
@@ -227,11 +223,11 @@ public class VkCopyMemoryIndirectCommandKHR extends Struct<VkCopyMemoryIndirectC
 
     // -----------------------------------
 
-    /** Unsafe version of {@link #srcAddress}. */
+    /** Unsafe version of {@link #srcAddress() srcAddress}. */
     public static long nsrcAddress(long struct) { return memGetLong(struct + VkCopyMemoryIndirectCommandKHR.SRCADDRESS); }
-    /** Unsafe version of {@link #dstAddress}. */
+    /** Unsafe version of {@link #dstAddress() dstAddress}. */
     public static long ndstAddress(long struct) { return memGetLong(struct + VkCopyMemoryIndirectCommandKHR.DSTADDRESS); }
-    /** Unsafe version of {@link #size}. */
+    /** Unsafe version of {@link #size() size}. */
     public static long nsize(long struct) { return memGetLong(struct + VkCopyMemoryIndirectCommandKHR.SIZE); }
 
     /** Unsafe version of {@link #srcAddress(long) srcAddress}. */
@@ -285,14 +281,11 @@ public class VkCopyMemoryIndirectCommandKHR extends Struct<VkCopyMemoryIndirectC
         }
 
         /** @return the value of the {@code srcAddress} field. */
-        @NativeType("VkDeviceAddress")
-        public long srcAddress() { return VkCopyMemoryIndirectCommandKHR.nsrcAddress(address()); }
+        public @NativeType("VkDeviceAddress") long srcAddress() { return VkCopyMemoryIndirectCommandKHR.nsrcAddress(address()); }
         /** @return the value of the {@code dstAddress} field. */
-        @NativeType("VkDeviceAddress")
-        public long dstAddress() { return VkCopyMemoryIndirectCommandKHR.ndstAddress(address()); }
+        public @NativeType("VkDeviceAddress") long dstAddress() { return VkCopyMemoryIndirectCommandKHR.ndstAddress(address()); }
         /** @return the value of the {@code size} field. */
-        @NativeType("VkDeviceSize")
-        public long size() { return VkCopyMemoryIndirectCommandKHR.nsize(address()); }
+        public @NativeType("VkDeviceSize") long size() { return VkCopyMemoryIndirectCommandKHR.nsize(address()); }
 
         /** Sets the specified value to the {@code srcAddress} field. */
         public VkCopyMemoryIndirectCommandKHR.Buffer srcAddress(@NativeType("VkDeviceAddress") long value) { VkCopyMemoryIndirectCommandKHR.nsrcAddress(address(), value); return this; }

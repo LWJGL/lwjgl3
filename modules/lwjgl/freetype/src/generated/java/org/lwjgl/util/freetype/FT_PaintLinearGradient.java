@@ -41,7 +41,7 @@ public class FT_PaintLinearGradient extends Struct<FT_PaintLinearGradient> {
         FT_ColorLine.createSafe(NULL);
         FT_Vector.createSafe(NULL);
 
-        Layout layout = __struct(
+        var layout = __struct(
             __member(FT_ColorLine.SIZEOF, FT_ColorLine.ALIGNOF),
             __member(FT_Vector.SIZEOF, FT_Vector.ALIGNOF),
             __member(FT_Vector.SIZEOF, FT_Vector.ALIGNOF),
@@ -73,7 +73,8 @@ public class FT_PaintLinearGradient extends Struct<FT_PaintLinearGradient> {
      * <p>The created instance holds a strong reference to the container object.</p>
      */
     public FT_PaintLinearGradient(ByteBuffer container) {
-        super(memAddress(container), __checkContainer(container, SIZEOF));
+        __checkContainer(container, SIZEOF);
+        super(memAddress(container), container);
     }
 
     @Override
@@ -117,13 +118,13 @@ public class FT_PaintLinearGradient extends Struct<FT_PaintLinearGradient> {
 
     // -----------------------------------
 
-    /** Unsafe version of {@link #colorline}. */
+    /** Unsafe version of {@link #colorline() colorline}. */
     public static FT_ColorLine ncolorline(long struct) { return FT_ColorLine.create(struct + FT_PaintLinearGradient.COLORLINE); }
-    /** Unsafe version of {@link #p0}. */
+    /** Unsafe version of {@link #p0() p0}. */
     public static FT_Vector np0(long struct) { return FT_Vector.create(struct + FT_PaintLinearGradient.P0); }
-    /** Unsafe version of {@link #p1}. */
+    /** Unsafe version of {@link #p1() p1}. */
     public static FT_Vector np1(long struct) { return FT_Vector.create(struct + FT_PaintLinearGradient.P1); }
-    /** Unsafe version of {@link #p2}. */
+    /** Unsafe version of {@link #p2() p2}. */
     public static FT_Vector np2(long struct) { return FT_Vector.create(struct + FT_PaintLinearGradient.P2); }
 
     // -----------------------------------

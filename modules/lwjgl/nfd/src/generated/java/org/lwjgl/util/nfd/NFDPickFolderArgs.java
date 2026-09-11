@@ -14,7 +14,6 @@ import org.lwjgl.system.*;
 
 import static org.lwjgl.system.Checks.*;
 import static org.lwjgl.system.MemoryUtil.*;
-import static org.lwjgl.system.MemoryStack.*;
 
 /**
  * <pre><code>
@@ -40,7 +39,7 @@ public class NFDPickFolderArgs extends Struct<NFDPickFolderArgs> implements Nati
     static {
         NFDWindowHandle.createSafe(NULL);
 
-        Layout layout = __struct(
+        var layout = __struct(
             __member(POINTER_SIZE),
             __member(NFDWindowHandle.SIZEOF, NFDWindowHandle.ALIGNOF)
         );
@@ -68,21 +67,19 @@ public class NFDPickFolderArgs extends Struct<NFDPickFolderArgs> implements Nati
      * <p>The created instance holds a strong reference to the container object.</p>
      */
     public NFDPickFolderArgs(ByteBuffer container) {
-        super(memAddress(container), __checkContainer(container, SIZEOF));
+        __checkContainer(container, SIZEOF);
+        super(memAddress(container), container);
     }
 
     @Override
     public int sizeof() { return SIZEOF; }
 
     /** @return a {@link ByteBuffer} view of the null-terminated string pointed to by the {@code defaultPath} field. */
-    @NativeType("nfdchar_t const *")
-    public @Nullable ByteBuffer defaultPath() { return ndefaultPath(address()); }
+    public @Nullable @NativeType("nfdchar_t const *") ByteBuffer defaultPath() { return ndefaultPath(address()); }
     /** @return the null-terminated string pointed to by the {@code defaultPath} field. */
-    @NativeType("nfdchar_t const *")
-    public @Nullable String defaultPathString() { return ndefaultPathString(address()); }
+    public @Nullable @NativeType("nfdchar_t const *") String defaultPathString() { return ndefaultPathString(address()); }
     /** @return a {@link NFDWindowHandle} view of the {@code parentWindow} field. */
-    @NativeType("nfdwindowhandle_t")
-    public NFDWindowHandle parentWindow() { return nparentWindow(address()); }
+    public @NativeType("nfdwindowhandle_t") NFDWindowHandle parentWindow() { return nparentWindow(address()); }
 
     /** Sets the address of the specified encoded string to the {@code defaultPath} field. */
     public NFDPickFolderArgs defaultPath(@Nullable @NativeType("nfdchar_t const *") ByteBuffer value) { ndefaultPath(address(), value); return this; }
@@ -98,7 +95,6 @@ public class NFDPickFolderArgs extends Struct<NFDPickFolderArgs> implements Nati
     ) {
         defaultPath(defaultPath);
         parentWindow(parentWindow);
-
         return this;
     }
 
@@ -128,7 +124,7 @@ public class NFDPickFolderArgs extends Struct<NFDPickFolderArgs> implements Nati
 
     /** Returns a new {@code NFDPickFolderArgs} instance allocated with {@link BufferUtils}. */
     public static NFDPickFolderArgs create() {
-        ByteBuffer container = BufferUtils.createByteBuffer(SIZEOF);
+        var container = BufferUtils.createByteBuffer(SIZEOF);
         return new NFDPickFolderArgs(memAddress(container), container);
     }
 
@@ -166,7 +162,7 @@ public class NFDPickFolderArgs extends Struct<NFDPickFolderArgs> implements Nati
      * @param capacity the buffer capacity
      */
     public static NFDPickFolderArgs.Buffer create(int capacity) {
-        ByteBuffer container = __create(capacity, SIZEOF);
+        var container = __create(capacity, SIZEOF);
         return new Buffer(memAddress(container), container, -1, 0, capacity, capacity);
     }
 
@@ -225,16 +221,18 @@ public class NFDPickFolderArgs extends Struct<NFDPickFolderArgs> implements Nati
 
     // -----------------------------------
 
-    /** Unsafe version of {@link #defaultPath}. */
+    /** Unsafe version of {@link #defaultPath() defaultPath}. */
     public static @Nullable ByteBuffer ndefaultPath(long struct) { return memByteBufferNT1Safe(memGetAddress(struct + NFDPickFolderArgs.DEFAULTPATH)); }
-    /** Unsafe version of {@link #defaultPathString}. */
+    /** Unsafe version of {@link #defaultPathString() defaultPathString}. */
     public static @Nullable String ndefaultPathString(long struct) { return memUTF8Safe(memGetAddress(struct + NFDPickFolderArgs.DEFAULTPATH)); }
-    /** Unsafe version of {@link #parentWindow}. */
+    /** Unsafe version of {@link #parentWindow() parentWindow}. */
     public static NFDWindowHandle nparentWindow(long struct) { return NFDWindowHandle.create(struct + NFDPickFolderArgs.PARENTWINDOW); }
 
     /** Unsafe version of {@link #defaultPath(ByteBuffer) defaultPath}. */
     public static void ndefaultPath(long struct, @Nullable ByteBuffer value) {
-        if (CHECKS) { checkNT1Safe(value); }
+        if (CHECKS) {
+            checkNT1Safe(value);
+        }
         memPutAddress(struct + NFDPickFolderArgs.DEFAULTPATH, memAddressSafe(value));
     }
     /** Unsafe version of {@link #parentWindow(NFDWindowHandle) parentWindow}. */
@@ -284,14 +282,11 @@ public class NFDPickFolderArgs extends Struct<NFDPickFolderArgs> implements Nati
         }
 
         /** @return a {@link ByteBuffer} view of the null-terminated string pointed to by the {@code defaultPath} field. */
-        @NativeType("nfdchar_t const *")
-        public @Nullable ByteBuffer defaultPath() { return NFDPickFolderArgs.ndefaultPath(address()); }
+        public @Nullable @NativeType("nfdchar_t const *") ByteBuffer defaultPath() { return NFDPickFolderArgs.ndefaultPath(address()); }
         /** @return the null-terminated string pointed to by the {@code defaultPath} field. */
-        @NativeType("nfdchar_t const *")
-        public @Nullable String defaultPathString() { return NFDPickFolderArgs.ndefaultPathString(address()); }
+        public @Nullable @NativeType("nfdchar_t const *") String defaultPathString() { return NFDPickFolderArgs.ndefaultPathString(address()); }
         /** @return a {@link NFDWindowHandle} view of the {@code parentWindow} field. */
-        @NativeType("nfdwindowhandle_t")
-        public NFDWindowHandle parentWindow() { return NFDPickFolderArgs.nparentWindow(address()); }
+        public @NativeType("nfdwindowhandle_t") NFDWindowHandle parentWindow() { return NFDPickFolderArgs.nparentWindow(address()); }
 
         /** Sets the address of the specified encoded string to the {@code defaultPath} field. */
         public NFDPickFolderArgs.Buffer defaultPath(@Nullable @NativeType("nfdchar_t const *") ByteBuffer value) { NFDPickFolderArgs.ndefaultPath(address(), value); return this; }

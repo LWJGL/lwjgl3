@@ -13,7 +13,6 @@ import org.lwjgl.*;
 import org.lwjgl.system.*;
 
 import static org.lwjgl.system.MemoryUtil.*;
-import static org.lwjgl.system.MemoryStack.*;
 
 /**
  * <pre>{@code
@@ -38,7 +37,7 @@ public class XrMarkerDetectorAprilTagInfoML extends Struct<XrMarkerDetectorApril
         APRILTAGDICT;
 
     static {
-        Layout layout = __struct(
+        var layout = __struct(
             __member(4),
             __member(POINTER_SIZE),
             __member(4)
@@ -68,21 +67,19 @@ public class XrMarkerDetectorAprilTagInfoML extends Struct<XrMarkerDetectorApril
      * <p>The created instance holds a strong reference to the container object.</p>
      */
     public XrMarkerDetectorAprilTagInfoML(ByteBuffer container) {
-        super(memAddress(container), __checkContainer(container, SIZEOF));
+        __checkContainer(container, SIZEOF);
+        super(memAddress(container), container);
     }
 
     @Override
     public int sizeof() { return SIZEOF; }
 
     /** @return the value of the {@code type} field. */
-    @NativeType("XrStructureType")
-    public int type() { return ntype(address()); }
+    public @NativeType("XrStructureType") int type() { return ntype(address()); }
     /** @return the value of the {@code next} field. */
-    @NativeType("void const *")
-    public long next() { return nnext(address()); }
+    public @NativeType("void const *") long next() { return nnext(address()); }
     /** @return the value of the {@code aprilTagDict} field. */
-    @NativeType("XrMarkerAprilTagDictML")
-    public int aprilTagDict() { return naprilTagDict(address()); }
+    public @NativeType("XrMarkerAprilTagDictML") int aprilTagDict() { return naprilTagDict(address()); }
 
     /** Sets the specified value to the {@code type} field. */
     public XrMarkerDetectorAprilTagInfoML type(@NativeType("XrStructureType") int value) { ntype(address(), value); return this; }
@@ -102,7 +99,6 @@ public class XrMarkerDetectorAprilTagInfoML extends Struct<XrMarkerDetectorApril
         type(type);
         next(next);
         aprilTagDict(aprilTagDict);
-
         return this;
     }
 
@@ -132,7 +128,7 @@ public class XrMarkerDetectorAprilTagInfoML extends Struct<XrMarkerDetectorApril
 
     /** Returns a new {@code XrMarkerDetectorAprilTagInfoML} instance allocated with {@link BufferUtils}. */
     public static XrMarkerDetectorAprilTagInfoML create() {
-        ByteBuffer container = BufferUtils.createByteBuffer(SIZEOF);
+        var container = BufferUtils.createByteBuffer(SIZEOF);
         return new XrMarkerDetectorAprilTagInfoML(memAddress(container), container);
     }
 
@@ -170,7 +166,7 @@ public class XrMarkerDetectorAprilTagInfoML extends Struct<XrMarkerDetectorApril
      * @param capacity the buffer capacity
      */
     public static XrMarkerDetectorAprilTagInfoML.Buffer create(int capacity) {
-        ByteBuffer container = __create(capacity, SIZEOF);
+        var container = __create(capacity, SIZEOF);
         return new Buffer(memAddress(container), container, -1, 0, capacity, capacity);
     }
 
@@ -229,11 +225,11 @@ public class XrMarkerDetectorAprilTagInfoML extends Struct<XrMarkerDetectorApril
 
     // -----------------------------------
 
-    /** Unsafe version of {@link #type}. */
+    /** Unsafe version of {@link #type() type}. */
     public static int ntype(long struct) { return memGetInt(struct + XrMarkerDetectorAprilTagInfoML.TYPE); }
-    /** Unsafe version of {@link #next}. */
+    /** Unsafe version of {@link #next() next}. */
     public static long nnext(long struct) { return memGetAddress(struct + XrMarkerDetectorAprilTagInfoML.NEXT); }
-    /** Unsafe version of {@link #aprilTagDict}. */
+    /** Unsafe version of {@link #aprilTagDict() aprilTagDict}. */
     public static int naprilTagDict(long struct) { return memGetInt(struct + XrMarkerDetectorAprilTagInfoML.APRILTAGDICT); }
 
     /** Unsafe version of {@link #type(int) type}. */
@@ -287,14 +283,11 @@ public class XrMarkerDetectorAprilTagInfoML extends Struct<XrMarkerDetectorApril
         }
 
         /** @return the value of the {@code type} field. */
-        @NativeType("XrStructureType")
-        public int type() { return XrMarkerDetectorAprilTagInfoML.ntype(address()); }
+        public @NativeType("XrStructureType") int type() { return XrMarkerDetectorAprilTagInfoML.ntype(address()); }
         /** @return the value of the {@code next} field. */
-        @NativeType("void const *")
-        public long next() { return XrMarkerDetectorAprilTagInfoML.nnext(address()); }
+        public @NativeType("void const *") long next() { return XrMarkerDetectorAprilTagInfoML.nnext(address()); }
         /** @return the value of the {@code aprilTagDict} field. */
-        @NativeType("XrMarkerAprilTagDictML")
-        public int aprilTagDict() { return XrMarkerDetectorAprilTagInfoML.naprilTagDict(address()); }
+        public @NativeType("XrMarkerAprilTagDictML") int aprilTagDict() { return XrMarkerDetectorAprilTagInfoML.naprilTagDict(address()); }
 
         /** Sets the specified value to the {@code type} field. */
         public XrMarkerDetectorAprilTagInfoML.Buffer type(@NativeType("XrStructureType") int value) { XrMarkerDetectorAprilTagInfoML.ntype(address(), value); return this; }

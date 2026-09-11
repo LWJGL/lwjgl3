@@ -13,7 +13,6 @@ import org.lwjgl.*;
 import org.lwjgl.system.*;
 
 import static org.lwjgl.system.MemoryUtil.*;
-import static org.lwjgl.system.MemoryStack.*;
 
 /**
  * <pre>{@code
@@ -42,7 +41,7 @@ public class XrSpatialCapabilityComponentTypesEXT extends Struct<XrSpatialCapabi
         COMPONENTTYPES;
 
     static {
-        Layout layout = __struct(
+        var layout = __struct(
             __member(4),
             __member(POINTER_SIZE),
             __member(4),
@@ -76,27 +75,23 @@ public class XrSpatialCapabilityComponentTypesEXT extends Struct<XrSpatialCapabi
      * <p>The created instance holds a strong reference to the container object.</p>
      */
     public XrSpatialCapabilityComponentTypesEXT(ByteBuffer container) {
-        super(memAddress(container), __checkContainer(container, SIZEOF));
+        __checkContainer(container, SIZEOF);
+        super(memAddress(container), container);
     }
 
     @Override
     public int sizeof() { return SIZEOF; }
 
     /** @return the value of the {@code type} field. */
-    @NativeType("XrStructureType")
-    public int type() { return ntype(address()); }
+    public @NativeType("XrStructureType") int type() { return ntype(address()); }
     /** @return the value of the {@code next} field. */
-    @NativeType("void *")
-    public long next() { return nnext(address()); }
+    public @NativeType("void *") long next() { return nnext(address()); }
     /** @return the value of the {@code componentTypeCapacityInput} field. */
-    @NativeType("uint32_t")
-    public int componentTypeCapacityInput() { return ncomponentTypeCapacityInput(address()); }
+    public @NativeType("uint32_t") int componentTypeCapacityInput() { return ncomponentTypeCapacityInput(address()); }
     /** @return the value of the {@code componentTypeCountOutput} field. */
-    @NativeType("uint32_t")
-    public int componentTypeCountOutput() { return ncomponentTypeCountOutput(address()); }
+    public @NativeType("uint32_t") int componentTypeCountOutput() { return ncomponentTypeCountOutput(address()); }
     /** @return a {@link IntBuffer} view of the data pointed to by the {@code componentTypes} field. */
-    @NativeType("XrSpatialComponentTypeEXT *")
-    public @Nullable IntBuffer componentTypes() { return ncomponentTypes(address()); }
+    public @Nullable @NativeType("XrSpatialComponentTypeEXT *") IntBuffer componentTypes() { return ncomponentTypes(address()); }
 
     /** Sets the specified value to the {@code type} field. */
     public XrSpatialCapabilityComponentTypesEXT type(@NativeType("XrStructureType") int value) { ntype(address(), value); return this; }
@@ -124,7 +119,6 @@ public class XrSpatialCapabilityComponentTypesEXT extends Struct<XrSpatialCapabi
         componentTypeCapacityInput(componentTypeCapacityInput);
         componentTypeCountOutput(componentTypeCountOutput);
         componentTypes(componentTypes);
-
         return this;
     }
 
@@ -154,7 +148,7 @@ public class XrSpatialCapabilityComponentTypesEXT extends Struct<XrSpatialCapabi
 
     /** Returns a new {@code XrSpatialCapabilityComponentTypesEXT} instance allocated with {@link BufferUtils}. */
     public static XrSpatialCapabilityComponentTypesEXT create() {
-        ByteBuffer container = BufferUtils.createByteBuffer(SIZEOF);
+        var container = BufferUtils.createByteBuffer(SIZEOF);
         return new XrSpatialCapabilityComponentTypesEXT(memAddress(container), container);
     }
 
@@ -192,7 +186,7 @@ public class XrSpatialCapabilityComponentTypesEXT extends Struct<XrSpatialCapabi
      * @param capacity the buffer capacity
      */
     public static XrSpatialCapabilityComponentTypesEXT.Buffer create(int capacity) {
-        ByteBuffer container = __create(capacity, SIZEOF);
+        var container = __create(capacity, SIZEOF);
         return new Buffer(memAddress(container), container, -1, 0, capacity, capacity);
     }
 
@@ -251,13 +245,13 @@ public class XrSpatialCapabilityComponentTypesEXT extends Struct<XrSpatialCapabi
 
     // -----------------------------------
 
-    /** Unsafe version of {@link #type}. */
+    /** Unsafe version of {@link #type() type}. */
     public static int ntype(long struct) { return memGetInt(struct + XrSpatialCapabilityComponentTypesEXT.TYPE); }
-    /** Unsafe version of {@link #next}. */
+    /** Unsafe version of {@link #next() next}. */
     public static long nnext(long struct) { return memGetAddress(struct + XrSpatialCapabilityComponentTypesEXT.NEXT); }
-    /** Unsafe version of {@link #componentTypeCapacityInput}. */
+    /** Unsafe version of {@link #componentTypeCapacityInput() componentTypeCapacityInput}. */
     public static int ncomponentTypeCapacityInput(long struct) { return memGetInt(struct + XrSpatialCapabilityComponentTypesEXT.COMPONENTTYPECAPACITYINPUT); }
-    /** Unsafe version of {@link #componentTypeCountOutput}. */
+    /** Unsafe version of {@link #componentTypeCountOutput() componentTypeCountOutput}. */
     public static int ncomponentTypeCountOutput(long struct) { return memGetInt(struct + XrSpatialCapabilityComponentTypesEXT.COMPONENTTYPECOUNTOUTPUT); }
     /** Unsafe version of {@link #componentTypes() componentTypes}. */
     public static @Nullable IntBuffer ncomponentTypes(long struct) { return memIntBufferSafe(memGetAddress(struct + XrSpatialCapabilityComponentTypesEXT.COMPONENTTYPES), ncomponentTypeCapacityInput(struct)); }
@@ -271,7 +265,12 @@ public class XrSpatialCapabilityComponentTypesEXT extends Struct<XrSpatialCapabi
     /** Unsafe version of {@link #componentTypeCountOutput(int) componentTypeCountOutput}. */
     public static void ncomponentTypeCountOutput(long struct, int value) { memPutInt(struct + XrSpatialCapabilityComponentTypesEXT.COMPONENTTYPECOUNTOUTPUT, value); }
     /** Unsafe version of {@link #componentTypes(IntBuffer) componentTypes}. */
-    public static void ncomponentTypes(long struct, @Nullable IntBuffer value) { memPutAddress(struct + XrSpatialCapabilityComponentTypesEXT.COMPONENTTYPES, memAddressSafe(value)); if (value != null) { ncomponentTypeCapacityInput(struct, value.remaining()); } }
+    public static void ncomponentTypes(long struct, @Nullable IntBuffer value) {
+        memPutAddress(struct + XrSpatialCapabilityComponentTypesEXT.COMPONENTTYPES, memAddressSafe(value));
+        if (value != null) {
+            ncomponentTypeCapacityInput(struct, value.remaining());
+        }
+    }
 
     // -----------------------------------
 
@@ -317,20 +316,15 @@ public class XrSpatialCapabilityComponentTypesEXT extends Struct<XrSpatialCapabi
         }
 
         /** @return the value of the {@code type} field. */
-        @NativeType("XrStructureType")
-        public int type() { return XrSpatialCapabilityComponentTypesEXT.ntype(address()); }
+        public @NativeType("XrStructureType") int type() { return XrSpatialCapabilityComponentTypesEXT.ntype(address()); }
         /** @return the value of the {@code next} field. */
-        @NativeType("void *")
-        public long next() { return XrSpatialCapabilityComponentTypesEXT.nnext(address()); }
+        public @NativeType("void *") long next() { return XrSpatialCapabilityComponentTypesEXT.nnext(address()); }
         /** @return the value of the {@code componentTypeCapacityInput} field. */
-        @NativeType("uint32_t")
-        public int componentTypeCapacityInput() { return XrSpatialCapabilityComponentTypesEXT.ncomponentTypeCapacityInput(address()); }
+        public @NativeType("uint32_t") int componentTypeCapacityInput() { return XrSpatialCapabilityComponentTypesEXT.ncomponentTypeCapacityInput(address()); }
         /** @return the value of the {@code componentTypeCountOutput} field. */
-        @NativeType("uint32_t")
-        public int componentTypeCountOutput() { return XrSpatialCapabilityComponentTypesEXT.ncomponentTypeCountOutput(address()); }
+        public @NativeType("uint32_t") int componentTypeCountOutput() { return XrSpatialCapabilityComponentTypesEXT.ncomponentTypeCountOutput(address()); }
         /** @return a {@link IntBuffer} view of the data pointed to by the {@code componentTypes} field. */
-        @NativeType("XrSpatialComponentTypeEXT *")
-        public @Nullable IntBuffer componentTypes() { return XrSpatialCapabilityComponentTypesEXT.ncomponentTypes(address()); }
+        public @Nullable @NativeType("XrSpatialComponentTypeEXT *") IntBuffer componentTypes() { return XrSpatialCapabilityComponentTypesEXT.ncomponentTypes(address()); }
 
         /** Sets the specified value to the {@code type} field. */
         public XrSpatialCapabilityComponentTypesEXT.Buffer type(@NativeType("XrStructureType") int value) { XrSpatialCapabilityComponentTypesEXT.ntype(address(), value); return this; }

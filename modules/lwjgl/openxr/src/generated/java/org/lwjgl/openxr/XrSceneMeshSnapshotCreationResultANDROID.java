@@ -14,7 +14,6 @@ import org.lwjgl.system.*;
 
 import static org.lwjgl.system.Checks.*;
 import static org.lwjgl.system.MemoryUtil.*;
-import static org.lwjgl.system.MemoryStack.*;
 
 /**
  * <pre>{@code
@@ -41,7 +40,7 @@ public class XrSceneMeshSnapshotCreationResultANDROID extends Struct<XrSceneMesh
         TRACKINGSTATE;
 
     static {
-        Layout layout = __struct(
+        var layout = __struct(
             __member(4),
             __member(POINTER_SIZE),
             __member(POINTER_SIZE),
@@ -73,24 +72,21 @@ public class XrSceneMeshSnapshotCreationResultANDROID extends Struct<XrSceneMesh
      * <p>The created instance holds a strong reference to the container object.</p>
      */
     public XrSceneMeshSnapshotCreationResultANDROID(ByteBuffer container) {
-        super(memAddress(container), __checkContainer(container, SIZEOF));
+        __checkContainer(container, SIZEOF);
+        super(memAddress(container), container);
     }
 
     @Override
     public int sizeof() { return SIZEOF; }
 
     /** @return the value of the {@code type} field. */
-    @NativeType("XrStructureType")
-    public int type() { return ntype(address()); }
+    public @NativeType("XrStructureType") int type() { return ntype(address()); }
     /** @return the value of the {@code next} field. */
-    @NativeType("void const *")
-    public long next() { return nnext(address()); }
+    public @NativeType("void const *") long next() { return nnext(address()); }
     /** @return the value of the {@code snapshot} field. */
-    @NativeType("XrSceneMeshSnapshotANDROID")
-    public long snapshot() { return nsnapshot(address()); }
+    public @NativeType("XrSceneMeshSnapshotANDROID") long snapshot() { return nsnapshot(address()); }
     /** @return the value of the {@code trackingState} field. */
-    @NativeType("XrSceneMeshTrackingStateANDROID")
-    public int trackingState() { return ntrackingState(address()); }
+    public @NativeType("XrSceneMeshTrackingStateANDROID") int trackingState() { return ntrackingState(address()); }
 
     /** Sets the specified value to the {@code type} field. */
     public XrSceneMeshSnapshotCreationResultANDROID type(@NativeType("XrStructureType") int value) { ntype(address(), value); return this; }
@@ -114,7 +110,6 @@ public class XrSceneMeshSnapshotCreationResultANDROID extends Struct<XrSceneMesh
         next(next);
         snapshot(snapshot);
         trackingState(trackingState);
-
         return this;
     }
 
@@ -144,7 +139,7 @@ public class XrSceneMeshSnapshotCreationResultANDROID extends Struct<XrSceneMesh
 
     /** Returns a new {@code XrSceneMeshSnapshotCreationResultANDROID} instance allocated with {@link BufferUtils}. */
     public static XrSceneMeshSnapshotCreationResultANDROID create() {
-        ByteBuffer container = BufferUtils.createByteBuffer(SIZEOF);
+        var container = BufferUtils.createByteBuffer(SIZEOF);
         return new XrSceneMeshSnapshotCreationResultANDROID(memAddress(container), container);
     }
 
@@ -182,7 +177,7 @@ public class XrSceneMeshSnapshotCreationResultANDROID extends Struct<XrSceneMesh
      * @param capacity the buffer capacity
      */
     public static XrSceneMeshSnapshotCreationResultANDROID.Buffer create(int capacity) {
-        ByteBuffer container = __create(capacity, SIZEOF);
+        var container = __create(capacity, SIZEOF);
         return new Buffer(memAddress(container), container, -1, 0, capacity, capacity);
     }
 
@@ -241,13 +236,13 @@ public class XrSceneMeshSnapshotCreationResultANDROID extends Struct<XrSceneMesh
 
     // -----------------------------------
 
-    /** Unsafe version of {@link #type}. */
+    /** Unsafe version of {@link #type() type}. */
     public static int ntype(long struct) { return memGetInt(struct + XrSceneMeshSnapshotCreationResultANDROID.TYPE); }
-    /** Unsafe version of {@link #next}. */
+    /** Unsafe version of {@link #next() next}. */
     public static long nnext(long struct) { return memGetAddress(struct + XrSceneMeshSnapshotCreationResultANDROID.NEXT); }
-    /** Unsafe version of {@link #snapshot}. */
+    /** Unsafe version of {@link #snapshot() snapshot}. */
     public static long nsnapshot(long struct) { return memGetAddress(struct + XrSceneMeshSnapshotCreationResultANDROID.SNAPSHOT); }
-    /** Unsafe version of {@link #trackingState}. */
+    /** Unsafe version of {@link #trackingState() trackingState}. */
     public static int ntrackingState(long struct) { return memGetInt(struct + XrSceneMeshSnapshotCreationResultANDROID.TRACKINGSTATE); }
 
     /** Unsafe version of {@link #type(int) type}. */
@@ -312,17 +307,13 @@ public class XrSceneMeshSnapshotCreationResultANDROID extends Struct<XrSceneMesh
         }
 
         /** @return the value of the {@code type} field. */
-        @NativeType("XrStructureType")
-        public int type() { return XrSceneMeshSnapshotCreationResultANDROID.ntype(address()); }
+        public @NativeType("XrStructureType") int type() { return XrSceneMeshSnapshotCreationResultANDROID.ntype(address()); }
         /** @return the value of the {@code next} field. */
-        @NativeType("void const *")
-        public long next() { return XrSceneMeshSnapshotCreationResultANDROID.nnext(address()); }
+        public @NativeType("void const *") long next() { return XrSceneMeshSnapshotCreationResultANDROID.nnext(address()); }
         /** @return the value of the {@code snapshot} field. */
-        @NativeType("XrSceneMeshSnapshotANDROID")
-        public long snapshot() { return XrSceneMeshSnapshotCreationResultANDROID.nsnapshot(address()); }
+        public @NativeType("XrSceneMeshSnapshotANDROID") long snapshot() { return XrSceneMeshSnapshotCreationResultANDROID.nsnapshot(address()); }
         /** @return the value of the {@code trackingState} field. */
-        @NativeType("XrSceneMeshTrackingStateANDROID")
-        public int trackingState() { return XrSceneMeshSnapshotCreationResultANDROID.ntrackingState(address()); }
+        public @NativeType("XrSceneMeshTrackingStateANDROID") int trackingState() { return XrSceneMeshSnapshotCreationResultANDROID.ntrackingState(address()); }
 
         /** Sets the specified value to the {@code type} field. */
         public XrSceneMeshSnapshotCreationResultANDROID.Buffer type(@NativeType("XrStructureType") int value) { XrSceneMeshSnapshotCreationResultANDROID.ntype(address(), value); return this; }

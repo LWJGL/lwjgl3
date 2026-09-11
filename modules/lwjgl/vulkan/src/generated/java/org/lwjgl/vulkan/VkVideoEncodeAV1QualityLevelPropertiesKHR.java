@@ -13,7 +13,6 @@ import org.lwjgl.*;
 import org.lwjgl.system.*;
 
 import static org.lwjgl.system.MemoryUtil.*;
-import static org.lwjgl.system.MemoryStack.*;
 
 /**
  * <pre><code>
@@ -68,7 +67,7 @@ public class VkVideoEncodeAV1QualityLevelPropertiesKHR extends Struct<VkVideoEnc
     static {
         VkVideoEncodeAV1QIndexKHR.createSafe(NULL);
 
-        Layout layout = __struct(
+        var layout = __struct(
             __member(4),
             __member(POINTER_SIZE),
             __member(4),
@@ -126,62 +125,47 @@ public class VkVideoEncodeAV1QualityLevelPropertiesKHR extends Struct<VkVideoEnc
      * <p>The created instance holds a strong reference to the container object.</p>
      */
     public VkVideoEncodeAV1QualityLevelPropertiesKHR(ByteBuffer container) {
-        super(memAddress(container), __checkContainer(container, SIZEOF));
+        __checkContainer(container, SIZEOF);
+        super(memAddress(container), container);
     }
 
     @Override
     public int sizeof() { return SIZEOF; }
 
     /** @return the value of the {@code sType} field. */
-    @NativeType("VkStructureType")
-    public int sType() { return nsType(address()); }
+    public @NativeType("VkStructureType") int sType() { return nsType(address()); }
     /** @return the value of the {@code pNext} field. */
-    @NativeType("void *")
-    public long pNext() { return npNext(address()); }
+    public @NativeType("void *") long pNext() { return npNext(address()); }
     /** @return the value of the {@code preferredRateControlFlags} field. */
-    @NativeType("VkVideoEncodeAV1RateControlFlagsKHR")
-    public int preferredRateControlFlags() { return npreferredRateControlFlags(address()); }
+    public @NativeType("VkVideoEncodeAV1RateControlFlagsKHR") int preferredRateControlFlags() { return npreferredRateControlFlags(address()); }
     /** @return the value of the {@code preferredGopFrameCount} field. */
-    @NativeType("uint32_t")
-    public int preferredGopFrameCount() { return npreferredGopFrameCount(address()); }
+    public @NativeType("uint32_t") int preferredGopFrameCount() { return npreferredGopFrameCount(address()); }
     /** @return the value of the {@code preferredKeyFramePeriod} field. */
-    @NativeType("uint32_t")
-    public int preferredKeyFramePeriod() { return npreferredKeyFramePeriod(address()); }
+    public @NativeType("uint32_t") int preferredKeyFramePeriod() { return npreferredKeyFramePeriod(address()); }
     /** @return the value of the {@code preferredConsecutiveBipredictiveFrameCount} field. */
-    @NativeType("uint32_t")
-    public int preferredConsecutiveBipredictiveFrameCount() { return npreferredConsecutiveBipredictiveFrameCount(address()); }
+    public @NativeType("uint32_t") int preferredConsecutiveBipredictiveFrameCount() { return npreferredConsecutiveBipredictiveFrameCount(address()); }
     /** @return the value of the {@code preferredTemporalLayerCount} field. */
-    @NativeType("uint32_t")
-    public int preferredTemporalLayerCount() { return npreferredTemporalLayerCount(address()); }
+    public @NativeType("uint32_t") int preferredTemporalLayerCount() { return npreferredTemporalLayerCount(address()); }
     /** @return a {@link VkVideoEncodeAV1QIndexKHR} view of the {@code preferredConstantQIndex} field. */
     public VkVideoEncodeAV1QIndexKHR preferredConstantQIndex() { return npreferredConstantQIndex(address()); }
     /** @return the value of the {@code preferredMaxSingleReferenceCount} field. */
-    @NativeType("uint32_t")
-    public int preferredMaxSingleReferenceCount() { return npreferredMaxSingleReferenceCount(address()); }
+    public @NativeType("uint32_t") int preferredMaxSingleReferenceCount() { return npreferredMaxSingleReferenceCount(address()); }
     /** @return the value of the {@code preferredSingleReferenceNameMask} field. */
-    @NativeType("uint32_t")
-    public int preferredSingleReferenceNameMask() { return npreferredSingleReferenceNameMask(address()); }
+    public @NativeType("uint32_t") int preferredSingleReferenceNameMask() { return npreferredSingleReferenceNameMask(address()); }
     /** @return the value of the {@code preferredMaxUnidirectionalCompoundReferenceCount} field. */
-    @NativeType("uint32_t")
-    public int preferredMaxUnidirectionalCompoundReferenceCount() { return npreferredMaxUnidirectionalCompoundReferenceCount(address()); }
+    public @NativeType("uint32_t") int preferredMaxUnidirectionalCompoundReferenceCount() { return npreferredMaxUnidirectionalCompoundReferenceCount(address()); }
     /** @return the value of the {@code preferredMaxUnidirectionalCompoundGroup1ReferenceCount} field. */
-    @NativeType("uint32_t")
-    public int preferredMaxUnidirectionalCompoundGroup1ReferenceCount() { return npreferredMaxUnidirectionalCompoundGroup1ReferenceCount(address()); }
+    public @NativeType("uint32_t") int preferredMaxUnidirectionalCompoundGroup1ReferenceCount() { return npreferredMaxUnidirectionalCompoundGroup1ReferenceCount(address()); }
     /** @return the value of the {@code preferredUnidirectionalCompoundReferenceNameMask} field. */
-    @NativeType("uint32_t")
-    public int preferredUnidirectionalCompoundReferenceNameMask() { return npreferredUnidirectionalCompoundReferenceNameMask(address()); }
+    public @NativeType("uint32_t") int preferredUnidirectionalCompoundReferenceNameMask() { return npreferredUnidirectionalCompoundReferenceNameMask(address()); }
     /** @return the value of the {@code preferredMaxBidirectionalCompoundReferenceCount} field. */
-    @NativeType("uint32_t")
-    public int preferredMaxBidirectionalCompoundReferenceCount() { return npreferredMaxBidirectionalCompoundReferenceCount(address()); }
+    public @NativeType("uint32_t") int preferredMaxBidirectionalCompoundReferenceCount() { return npreferredMaxBidirectionalCompoundReferenceCount(address()); }
     /** @return the value of the {@code preferredMaxBidirectionalCompoundGroup1ReferenceCount} field. */
-    @NativeType("uint32_t")
-    public int preferredMaxBidirectionalCompoundGroup1ReferenceCount() { return npreferredMaxBidirectionalCompoundGroup1ReferenceCount(address()); }
+    public @NativeType("uint32_t") int preferredMaxBidirectionalCompoundGroup1ReferenceCount() { return npreferredMaxBidirectionalCompoundGroup1ReferenceCount(address()); }
     /** @return the value of the {@code preferredMaxBidirectionalCompoundGroup2ReferenceCount} field. */
-    @NativeType("uint32_t")
-    public int preferredMaxBidirectionalCompoundGroup2ReferenceCount() { return npreferredMaxBidirectionalCompoundGroup2ReferenceCount(address()); }
+    public @NativeType("uint32_t") int preferredMaxBidirectionalCompoundGroup2ReferenceCount() { return npreferredMaxBidirectionalCompoundGroup2ReferenceCount(address()); }
     /** @return the value of the {@code preferredBidirectionalCompoundReferenceNameMask} field. */
-    @NativeType("uint32_t")
-    public int preferredBidirectionalCompoundReferenceNameMask() { return npreferredBidirectionalCompoundReferenceNameMask(address()); }
+    public @NativeType("uint32_t") int preferredBidirectionalCompoundReferenceNameMask() { return npreferredBidirectionalCompoundReferenceNameMask(address()); }
 
     /** Sets the specified value to the {@code sType} field. */
     public VkVideoEncodeAV1QualityLevelPropertiesKHR sType(@NativeType("VkStructureType") int value) { nsType(address(), value); return this; }
@@ -197,7 +181,6 @@ public class VkVideoEncodeAV1QualityLevelPropertiesKHR extends Struct<VkVideoEnc
     ) {
         sType(sType);
         pNext(pNext);
-
         return this;
     }
 
@@ -227,7 +210,7 @@ public class VkVideoEncodeAV1QualityLevelPropertiesKHR extends Struct<VkVideoEnc
 
     /** Returns a new {@code VkVideoEncodeAV1QualityLevelPropertiesKHR} instance allocated with {@link BufferUtils}. */
     public static VkVideoEncodeAV1QualityLevelPropertiesKHR create() {
-        ByteBuffer container = BufferUtils.createByteBuffer(SIZEOF);
+        var container = BufferUtils.createByteBuffer(SIZEOF);
         return new VkVideoEncodeAV1QualityLevelPropertiesKHR(memAddress(container), container);
     }
 
@@ -265,7 +248,7 @@ public class VkVideoEncodeAV1QualityLevelPropertiesKHR extends Struct<VkVideoEnc
      * @param capacity the buffer capacity
      */
     public static VkVideoEncodeAV1QualityLevelPropertiesKHR.Buffer create(int capacity) {
-        ByteBuffer container = __create(capacity, SIZEOF);
+        var container = __create(capacity, SIZEOF);
         return new Buffer(memAddress(container), container, -1, 0, capacity, capacity);
     }
 
@@ -324,39 +307,39 @@ public class VkVideoEncodeAV1QualityLevelPropertiesKHR extends Struct<VkVideoEnc
 
     // -----------------------------------
 
-    /** Unsafe version of {@link #sType}. */
+    /** Unsafe version of {@link #sType() sType}. */
     public static int nsType(long struct) { return memGetInt(struct + VkVideoEncodeAV1QualityLevelPropertiesKHR.STYPE); }
-    /** Unsafe version of {@link #pNext}. */
+    /** Unsafe version of {@link #pNext() pNext}. */
     public static long npNext(long struct) { return memGetAddress(struct + VkVideoEncodeAV1QualityLevelPropertiesKHR.PNEXT); }
-    /** Unsafe version of {@link #preferredRateControlFlags}. */
+    /** Unsafe version of {@link #preferredRateControlFlags() preferredRateControlFlags}. */
     public static int npreferredRateControlFlags(long struct) { return memGetInt(struct + VkVideoEncodeAV1QualityLevelPropertiesKHR.PREFERREDRATECONTROLFLAGS); }
-    /** Unsafe version of {@link #preferredGopFrameCount}. */
+    /** Unsafe version of {@link #preferredGopFrameCount() preferredGopFrameCount}. */
     public static int npreferredGopFrameCount(long struct) { return memGetInt(struct + VkVideoEncodeAV1QualityLevelPropertiesKHR.PREFERREDGOPFRAMECOUNT); }
-    /** Unsafe version of {@link #preferredKeyFramePeriod}. */
+    /** Unsafe version of {@link #preferredKeyFramePeriod() preferredKeyFramePeriod}. */
     public static int npreferredKeyFramePeriod(long struct) { return memGetInt(struct + VkVideoEncodeAV1QualityLevelPropertiesKHR.PREFERREDKEYFRAMEPERIOD); }
-    /** Unsafe version of {@link #preferredConsecutiveBipredictiveFrameCount}. */
+    /** Unsafe version of {@link #preferredConsecutiveBipredictiveFrameCount() preferredConsecutiveBipredictiveFrameCount}. */
     public static int npreferredConsecutiveBipredictiveFrameCount(long struct) { return memGetInt(struct + VkVideoEncodeAV1QualityLevelPropertiesKHR.PREFERREDCONSECUTIVEBIPREDICTIVEFRAMECOUNT); }
-    /** Unsafe version of {@link #preferredTemporalLayerCount}. */
+    /** Unsafe version of {@link #preferredTemporalLayerCount() preferredTemporalLayerCount}. */
     public static int npreferredTemporalLayerCount(long struct) { return memGetInt(struct + VkVideoEncodeAV1QualityLevelPropertiesKHR.PREFERREDTEMPORALLAYERCOUNT); }
-    /** Unsafe version of {@link #preferredConstantQIndex}. */
+    /** Unsafe version of {@link #preferredConstantQIndex() preferredConstantQIndex}. */
     public static VkVideoEncodeAV1QIndexKHR npreferredConstantQIndex(long struct) { return VkVideoEncodeAV1QIndexKHR.create(struct + VkVideoEncodeAV1QualityLevelPropertiesKHR.PREFERREDCONSTANTQINDEX); }
-    /** Unsafe version of {@link #preferredMaxSingleReferenceCount}. */
+    /** Unsafe version of {@link #preferredMaxSingleReferenceCount() preferredMaxSingleReferenceCount}. */
     public static int npreferredMaxSingleReferenceCount(long struct) { return memGetInt(struct + VkVideoEncodeAV1QualityLevelPropertiesKHR.PREFERREDMAXSINGLEREFERENCECOUNT); }
-    /** Unsafe version of {@link #preferredSingleReferenceNameMask}. */
+    /** Unsafe version of {@link #preferredSingleReferenceNameMask() preferredSingleReferenceNameMask}. */
     public static int npreferredSingleReferenceNameMask(long struct) { return memGetInt(struct + VkVideoEncodeAV1QualityLevelPropertiesKHR.PREFERREDSINGLEREFERENCENAMEMASK); }
-    /** Unsafe version of {@link #preferredMaxUnidirectionalCompoundReferenceCount}. */
+    /** Unsafe version of {@link #preferredMaxUnidirectionalCompoundReferenceCount() preferredMaxUnidirectionalCompoundReferenceCount}. */
     public static int npreferredMaxUnidirectionalCompoundReferenceCount(long struct) { return memGetInt(struct + VkVideoEncodeAV1QualityLevelPropertiesKHR.PREFERREDMAXUNIDIRECTIONALCOMPOUNDREFERENCECOUNT); }
-    /** Unsafe version of {@link #preferredMaxUnidirectionalCompoundGroup1ReferenceCount}. */
+    /** Unsafe version of {@link #preferredMaxUnidirectionalCompoundGroup1ReferenceCount() preferredMaxUnidirectionalCompoundGroup1ReferenceCount}. */
     public static int npreferredMaxUnidirectionalCompoundGroup1ReferenceCount(long struct) { return memGetInt(struct + VkVideoEncodeAV1QualityLevelPropertiesKHR.PREFERREDMAXUNIDIRECTIONALCOMPOUNDGROUP1REFERENCECOUNT); }
-    /** Unsafe version of {@link #preferredUnidirectionalCompoundReferenceNameMask}. */
+    /** Unsafe version of {@link #preferredUnidirectionalCompoundReferenceNameMask() preferredUnidirectionalCompoundReferenceNameMask}. */
     public static int npreferredUnidirectionalCompoundReferenceNameMask(long struct) { return memGetInt(struct + VkVideoEncodeAV1QualityLevelPropertiesKHR.PREFERREDUNIDIRECTIONALCOMPOUNDREFERENCENAMEMASK); }
-    /** Unsafe version of {@link #preferredMaxBidirectionalCompoundReferenceCount}. */
+    /** Unsafe version of {@link #preferredMaxBidirectionalCompoundReferenceCount() preferredMaxBidirectionalCompoundReferenceCount}. */
     public static int npreferredMaxBidirectionalCompoundReferenceCount(long struct) { return memGetInt(struct + VkVideoEncodeAV1QualityLevelPropertiesKHR.PREFERREDMAXBIDIRECTIONALCOMPOUNDREFERENCECOUNT); }
-    /** Unsafe version of {@link #preferredMaxBidirectionalCompoundGroup1ReferenceCount}. */
+    /** Unsafe version of {@link #preferredMaxBidirectionalCompoundGroup1ReferenceCount() preferredMaxBidirectionalCompoundGroup1ReferenceCount}. */
     public static int npreferredMaxBidirectionalCompoundGroup1ReferenceCount(long struct) { return memGetInt(struct + VkVideoEncodeAV1QualityLevelPropertiesKHR.PREFERREDMAXBIDIRECTIONALCOMPOUNDGROUP1REFERENCECOUNT); }
-    /** Unsafe version of {@link #preferredMaxBidirectionalCompoundGroup2ReferenceCount}. */
+    /** Unsafe version of {@link #preferredMaxBidirectionalCompoundGroup2ReferenceCount() preferredMaxBidirectionalCompoundGroup2ReferenceCount}. */
     public static int npreferredMaxBidirectionalCompoundGroup2ReferenceCount(long struct) { return memGetInt(struct + VkVideoEncodeAV1QualityLevelPropertiesKHR.PREFERREDMAXBIDIRECTIONALCOMPOUNDGROUP2REFERENCECOUNT); }
-    /** Unsafe version of {@link #preferredBidirectionalCompoundReferenceNameMask}. */
+    /** Unsafe version of {@link #preferredBidirectionalCompoundReferenceNameMask() preferredBidirectionalCompoundReferenceNameMask}. */
     public static int npreferredBidirectionalCompoundReferenceNameMask(long struct) { return memGetInt(struct + VkVideoEncodeAV1QualityLevelPropertiesKHR.PREFERREDBIDIRECTIONALCOMPOUNDREFERENCENAMEMASK); }
 
     /** Unsafe version of {@link #sType(int) sType}. */
@@ -408,55 +391,39 @@ public class VkVideoEncodeAV1QualityLevelPropertiesKHR extends Struct<VkVideoEnc
         }
 
         /** @return the value of the {@code sType} field. */
-        @NativeType("VkStructureType")
-        public int sType() { return VkVideoEncodeAV1QualityLevelPropertiesKHR.nsType(address()); }
+        public @NativeType("VkStructureType") int sType() { return VkVideoEncodeAV1QualityLevelPropertiesKHR.nsType(address()); }
         /** @return the value of the {@code pNext} field. */
-        @NativeType("void *")
-        public long pNext() { return VkVideoEncodeAV1QualityLevelPropertiesKHR.npNext(address()); }
+        public @NativeType("void *") long pNext() { return VkVideoEncodeAV1QualityLevelPropertiesKHR.npNext(address()); }
         /** @return the value of the {@code preferredRateControlFlags} field. */
-        @NativeType("VkVideoEncodeAV1RateControlFlagsKHR")
-        public int preferredRateControlFlags() { return VkVideoEncodeAV1QualityLevelPropertiesKHR.npreferredRateControlFlags(address()); }
+        public @NativeType("VkVideoEncodeAV1RateControlFlagsKHR") int preferredRateControlFlags() { return VkVideoEncodeAV1QualityLevelPropertiesKHR.npreferredRateControlFlags(address()); }
         /** @return the value of the {@code preferredGopFrameCount} field. */
-        @NativeType("uint32_t")
-        public int preferredGopFrameCount() { return VkVideoEncodeAV1QualityLevelPropertiesKHR.npreferredGopFrameCount(address()); }
+        public @NativeType("uint32_t") int preferredGopFrameCount() { return VkVideoEncodeAV1QualityLevelPropertiesKHR.npreferredGopFrameCount(address()); }
         /** @return the value of the {@code preferredKeyFramePeriod} field. */
-        @NativeType("uint32_t")
-        public int preferredKeyFramePeriod() { return VkVideoEncodeAV1QualityLevelPropertiesKHR.npreferredKeyFramePeriod(address()); }
+        public @NativeType("uint32_t") int preferredKeyFramePeriod() { return VkVideoEncodeAV1QualityLevelPropertiesKHR.npreferredKeyFramePeriod(address()); }
         /** @return the value of the {@code preferredConsecutiveBipredictiveFrameCount} field. */
-        @NativeType("uint32_t")
-        public int preferredConsecutiveBipredictiveFrameCount() { return VkVideoEncodeAV1QualityLevelPropertiesKHR.npreferredConsecutiveBipredictiveFrameCount(address()); }
+        public @NativeType("uint32_t") int preferredConsecutiveBipredictiveFrameCount() { return VkVideoEncodeAV1QualityLevelPropertiesKHR.npreferredConsecutiveBipredictiveFrameCount(address()); }
         /** @return the value of the {@code preferredTemporalLayerCount} field. */
-        @NativeType("uint32_t")
-        public int preferredTemporalLayerCount() { return VkVideoEncodeAV1QualityLevelPropertiesKHR.npreferredTemporalLayerCount(address()); }
+        public @NativeType("uint32_t") int preferredTemporalLayerCount() { return VkVideoEncodeAV1QualityLevelPropertiesKHR.npreferredTemporalLayerCount(address()); }
         /** @return a {@link VkVideoEncodeAV1QIndexKHR} view of the {@code preferredConstantQIndex} field. */
         public VkVideoEncodeAV1QIndexKHR preferredConstantQIndex() { return VkVideoEncodeAV1QualityLevelPropertiesKHR.npreferredConstantQIndex(address()); }
         /** @return the value of the {@code preferredMaxSingleReferenceCount} field. */
-        @NativeType("uint32_t")
-        public int preferredMaxSingleReferenceCount() { return VkVideoEncodeAV1QualityLevelPropertiesKHR.npreferredMaxSingleReferenceCount(address()); }
+        public @NativeType("uint32_t") int preferredMaxSingleReferenceCount() { return VkVideoEncodeAV1QualityLevelPropertiesKHR.npreferredMaxSingleReferenceCount(address()); }
         /** @return the value of the {@code preferredSingleReferenceNameMask} field. */
-        @NativeType("uint32_t")
-        public int preferredSingleReferenceNameMask() { return VkVideoEncodeAV1QualityLevelPropertiesKHR.npreferredSingleReferenceNameMask(address()); }
+        public @NativeType("uint32_t") int preferredSingleReferenceNameMask() { return VkVideoEncodeAV1QualityLevelPropertiesKHR.npreferredSingleReferenceNameMask(address()); }
         /** @return the value of the {@code preferredMaxUnidirectionalCompoundReferenceCount} field. */
-        @NativeType("uint32_t")
-        public int preferredMaxUnidirectionalCompoundReferenceCount() { return VkVideoEncodeAV1QualityLevelPropertiesKHR.npreferredMaxUnidirectionalCompoundReferenceCount(address()); }
+        public @NativeType("uint32_t") int preferredMaxUnidirectionalCompoundReferenceCount() { return VkVideoEncodeAV1QualityLevelPropertiesKHR.npreferredMaxUnidirectionalCompoundReferenceCount(address()); }
         /** @return the value of the {@code preferredMaxUnidirectionalCompoundGroup1ReferenceCount} field. */
-        @NativeType("uint32_t")
-        public int preferredMaxUnidirectionalCompoundGroup1ReferenceCount() { return VkVideoEncodeAV1QualityLevelPropertiesKHR.npreferredMaxUnidirectionalCompoundGroup1ReferenceCount(address()); }
+        public @NativeType("uint32_t") int preferredMaxUnidirectionalCompoundGroup1ReferenceCount() { return VkVideoEncodeAV1QualityLevelPropertiesKHR.npreferredMaxUnidirectionalCompoundGroup1ReferenceCount(address()); }
         /** @return the value of the {@code preferredUnidirectionalCompoundReferenceNameMask} field. */
-        @NativeType("uint32_t")
-        public int preferredUnidirectionalCompoundReferenceNameMask() { return VkVideoEncodeAV1QualityLevelPropertiesKHR.npreferredUnidirectionalCompoundReferenceNameMask(address()); }
+        public @NativeType("uint32_t") int preferredUnidirectionalCompoundReferenceNameMask() { return VkVideoEncodeAV1QualityLevelPropertiesKHR.npreferredUnidirectionalCompoundReferenceNameMask(address()); }
         /** @return the value of the {@code preferredMaxBidirectionalCompoundReferenceCount} field. */
-        @NativeType("uint32_t")
-        public int preferredMaxBidirectionalCompoundReferenceCount() { return VkVideoEncodeAV1QualityLevelPropertiesKHR.npreferredMaxBidirectionalCompoundReferenceCount(address()); }
+        public @NativeType("uint32_t") int preferredMaxBidirectionalCompoundReferenceCount() { return VkVideoEncodeAV1QualityLevelPropertiesKHR.npreferredMaxBidirectionalCompoundReferenceCount(address()); }
         /** @return the value of the {@code preferredMaxBidirectionalCompoundGroup1ReferenceCount} field. */
-        @NativeType("uint32_t")
-        public int preferredMaxBidirectionalCompoundGroup1ReferenceCount() { return VkVideoEncodeAV1QualityLevelPropertiesKHR.npreferredMaxBidirectionalCompoundGroup1ReferenceCount(address()); }
+        public @NativeType("uint32_t") int preferredMaxBidirectionalCompoundGroup1ReferenceCount() { return VkVideoEncodeAV1QualityLevelPropertiesKHR.npreferredMaxBidirectionalCompoundGroup1ReferenceCount(address()); }
         /** @return the value of the {@code preferredMaxBidirectionalCompoundGroup2ReferenceCount} field. */
-        @NativeType("uint32_t")
-        public int preferredMaxBidirectionalCompoundGroup2ReferenceCount() { return VkVideoEncodeAV1QualityLevelPropertiesKHR.npreferredMaxBidirectionalCompoundGroup2ReferenceCount(address()); }
+        public @NativeType("uint32_t") int preferredMaxBidirectionalCompoundGroup2ReferenceCount() { return VkVideoEncodeAV1QualityLevelPropertiesKHR.npreferredMaxBidirectionalCompoundGroup2ReferenceCount(address()); }
         /** @return the value of the {@code preferredBidirectionalCompoundReferenceNameMask} field. */
-        @NativeType("uint32_t")
-        public int preferredBidirectionalCompoundReferenceNameMask() { return VkVideoEncodeAV1QualityLevelPropertiesKHR.npreferredBidirectionalCompoundReferenceNameMask(address()); }
+        public @NativeType("uint32_t") int preferredBidirectionalCompoundReferenceNameMask() { return VkVideoEncodeAV1QualityLevelPropertiesKHR.npreferredBidirectionalCompoundReferenceNameMask(address()); }
 
         /** Sets the specified value to the {@code sType} field. */
         public VkVideoEncodeAV1QualityLevelPropertiesKHR.Buffer sType(@NativeType("VkStructureType") int value) { VkVideoEncodeAV1QualityLevelPropertiesKHR.nsType(address(), value); return this; }

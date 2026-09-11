@@ -14,7 +14,6 @@ import org.lwjgl.system.*;
 
 import static org.lwjgl.system.Checks.*;
 import static org.lwjgl.system.MemoryUtil.*;
-import static org.lwjgl.system.MemoryStack.*;
 
 /**
  * <pre>{@code
@@ -37,7 +36,7 @@ public class XrActionSuggestedBinding extends Struct<XrActionSuggestedBinding> i
         BINDING;
 
     static {
-        Layout layout = __struct(
+        var layout = __struct(
             __member(POINTER_SIZE),
             __member(8)
         );
@@ -65,18 +64,17 @@ public class XrActionSuggestedBinding extends Struct<XrActionSuggestedBinding> i
      * <p>The created instance holds a strong reference to the container object.</p>
      */
     public XrActionSuggestedBinding(ByteBuffer container) {
-        super(memAddress(container), __checkContainer(container, SIZEOF));
+        __checkContainer(container, SIZEOF);
+        super(memAddress(container), container);
     }
 
     @Override
     public int sizeof() { return SIZEOF; }
 
     /** @return the value of the {@code action} field. */
-    @NativeType("XrAction")
-    public long action() { return naction(address()); }
+    public @NativeType("XrAction") long action() { return naction(address()); }
     /** @return the value of the {@code binding} field. */
-    @NativeType("XrPath")
-    public long binding() { return nbinding(address()); }
+    public @NativeType("XrPath") long binding() { return nbinding(address()); }
 
     /** Sets the specified value to the {@code action} field. */
     public XrActionSuggestedBinding action(XrAction value) { naction(address(), value); return this; }
@@ -90,7 +88,6 @@ public class XrActionSuggestedBinding extends Struct<XrActionSuggestedBinding> i
     ) {
         action(action);
         binding(binding);
-
         return this;
     }
 
@@ -120,7 +117,7 @@ public class XrActionSuggestedBinding extends Struct<XrActionSuggestedBinding> i
 
     /** Returns a new {@code XrActionSuggestedBinding} instance allocated with {@link BufferUtils}. */
     public static XrActionSuggestedBinding create() {
-        ByteBuffer container = BufferUtils.createByteBuffer(SIZEOF);
+        var container = BufferUtils.createByteBuffer(SIZEOF);
         return new XrActionSuggestedBinding(memAddress(container), container);
     }
 
@@ -158,7 +155,7 @@ public class XrActionSuggestedBinding extends Struct<XrActionSuggestedBinding> i
      * @param capacity the buffer capacity
      */
     public static XrActionSuggestedBinding.Buffer create(int capacity) {
-        ByteBuffer container = __create(capacity, SIZEOF);
+        var container = __create(capacity, SIZEOF);
         return new Buffer(memAddress(container), container, -1, 0, capacity, capacity);
     }
 
@@ -217,9 +214,9 @@ public class XrActionSuggestedBinding extends Struct<XrActionSuggestedBinding> i
 
     // -----------------------------------
 
-    /** Unsafe version of {@link #action}. */
+    /** Unsafe version of {@link #action() action}. */
     public static long naction(long struct) { return memGetAddress(struct + XrActionSuggestedBinding.ACTION); }
-    /** Unsafe version of {@link #binding}. */
+    /** Unsafe version of {@link #binding() binding}. */
     public static long nbinding(long struct) { return memGetLong(struct + XrActionSuggestedBinding.BINDING); }
 
     /** Unsafe version of {@link #action(XrAction) action}. */
@@ -280,11 +277,9 @@ public class XrActionSuggestedBinding extends Struct<XrActionSuggestedBinding> i
         }
 
         /** @return the value of the {@code action} field. */
-        @NativeType("XrAction")
-        public long action() { return XrActionSuggestedBinding.naction(address()); }
+        public @NativeType("XrAction") long action() { return XrActionSuggestedBinding.naction(address()); }
         /** @return the value of the {@code binding} field. */
-        @NativeType("XrPath")
-        public long binding() { return XrActionSuggestedBinding.nbinding(address()); }
+        public @NativeType("XrPath") long binding() { return XrActionSuggestedBinding.nbinding(address()); }
 
         /** Sets the specified value to the {@code action} field. */
         public XrActionSuggestedBinding.Buffer action(XrAction value) { XrActionSuggestedBinding.naction(address(), value); return this; }

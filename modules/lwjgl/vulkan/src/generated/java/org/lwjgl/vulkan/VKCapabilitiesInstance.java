@@ -5,8 +5,10 @@
  */
 package org.lwjgl.vulkan;
 
+import java.lang.foreign.*;
+import java.util.*;
+
 import org.lwjgl.system.*;
-import java.util.Set;
 
 import static org.lwjgl.system.Checks.*;
 
@@ -16,10 +18,10 @@ import static org.lwjgl.system.Checks.*;
  * <p>The addresses are cached for future use. This class also allows developers to query the capabilities made available to the Vulkan instance handle.</p>
  */
 @SuppressWarnings("SimplifiableIfStatement")
-public class VKCapabilitiesInstance {
+public final class VKCapabilitiesInstance {
 
     /** Function pointers for VK10 */
-    public final long
+    public final MemorySegment
         vkDestroyInstance,
         vkEnumeratePhysicalDevices,
         vkGetPhysicalDeviceFeatures,
@@ -34,7 +36,7 @@ public class VKCapabilitiesInstance {
         vkGetPhysicalDeviceSparseImageFormatProperties;
 
     /** Function pointers for VK11 */
-    public final long
+    public final MemorySegment
         vkEnumeratePhysicalDeviceGroups,
         vkGetPhysicalDeviceFeatures2,
         vkGetPhysicalDeviceProperties2,
@@ -48,60 +50,60 @@ public class VKCapabilitiesInstance {
         vkGetPhysicalDeviceExternalSemaphoreProperties;
 
     /** Function pointers for VK13 */
-    public final long
+    public final MemorySegment
         vkGetPhysicalDeviceToolProperties;
 
     /** Function pointers for ARM_data_graph */
-    public final long
+    public final MemorySegment
         vkGetPhysicalDeviceQueueFamilyDataGraphPropertiesARM,
         vkGetPhysicalDeviceQueueFamilyDataGraphProcessingEnginePropertiesARM;
 
     /** Function pointers for ARM_data_graph_instruction_set_tosa */
-    public final long
+    public final MemorySegment
         vkGetPhysicalDeviceQueueFamilyDataGraphEngineOperationPropertiesARM;
 
     /** Function pointers for ARM_data_graph_optical_flow */
-    public final long
+    public final MemorySegment
         vkGetPhysicalDeviceQueueFamilyDataGraphOpticalFlowImageFormatsARM;
 
     /** Function pointers for ARM_performance_counters_by_region */
-    public final long
+    public final MemorySegment
         vkEnumeratePhysicalDeviceQueueFamilyPerformanceCountersByRegionARM;
 
     /** Function pointers for ARM_shader_instrumentation */
-    public final long
+    public final MemorySegment
         vkEnumeratePhysicalDeviceShaderInstrumentationMetricsARM;
 
     /** Function pointers for ARM_tensors */
-    public final long
+    public final MemorySegment
         vkGetPhysicalDeviceExternalTensorPropertiesARM;
 
     /** Function pointers for EXT_acquire_drm_display */
-    public final long
+    public final MemorySegment
         vkAcquireDrmDisplayEXT,
         vkGetDrmDisplayEXT;
 
     /** Function pointers for EXT_acquire_xlib_display */
-    public final long
+    public final MemorySegment
         vkAcquireXlibDisplayEXT,
         vkGetRandROutputDisplayEXT;
 
     /** Function pointers for EXT_calibrated_timestamps */
-    public final long
+    public final MemorySegment
         vkGetPhysicalDeviceCalibrateableTimeDomainsEXT;
 
     /** Function pointers for EXT_cooperative_matrix_maintenance1 */
-    public final long
+    public final MemorySegment
         vkGetPhysicalDeviceCooperativeMatrixProperties2EXT;
 
     /** Function pointers for EXT_debug_report */
-    public final long
+    public final MemorySegment
         vkCreateDebugReportCallbackEXT,
         vkDestroyDebugReportCallbackEXT,
         vkDebugReportMessageEXT;
 
     /** Function pointers for EXT_debug_utils */
-    public final long
+    public final MemorySegment
         vkSetDebugUtilsObjectNameEXT,
         vkSetDebugUtilsObjectTagEXT,
         vkQueueBeginDebugUtilsLabelEXT,
@@ -115,64 +117,64 @@ public class VKCapabilitiesInstance {
         vkSubmitDebugUtilsMessageEXT;
 
     /** Function pointers for EXT_descriptor_heap */
-    public final long
+    public final MemorySegment
         vkGetPhysicalDeviceDescriptorSizeEXT;
 
     /** Function pointers for EXT_direct_mode_display */
-    public final long
+    public final MemorySegment
         vkReleaseDisplayEXT;
 
     /** Function pointers for EXT_directfb_surface */
-    public final long
+    public final MemorySegment
         vkCreateDirectFBSurfaceEXT,
         vkGetPhysicalDeviceDirectFBPresentationSupportEXT;
 
     /** Function pointers for EXT_display_surface_counter */
-    public final long
+    public final MemorySegment
         vkGetPhysicalDeviceSurfaceCapabilities2EXT;
 
     /** Function pointers for EXT_full_screen_exclusive */
-    public final long
+    public final MemorySegment
         vkGetPhysicalDeviceSurfacePresentModes2EXT;
 
     /** Function pointers for EXT_headless_surface */
-    public final long
+    public final MemorySegment
         vkCreateHeadlessSurfaceEXT;
 
     /** Function pointers for EXT_metal_surface */
-    public final long
+    public final MemorySegment
         vkCreateMetalSurfaceEXT;
 
     /** Function pointers for EXT_sample_locations */
-    public final long
+    public final MemorySegment
         vkGetPhysicalDeviceMultisamplePropertiesEXT;
 
     /** Function pointers for EXT_tooling_info */
-    public final long
+    public final MemorySegment
         vkGetPhysicalDeviceToolPropertiesEXT;
 
     /** Function pointers for KHR_android_surface */
-    public final long
+    public final MemorySegment
         vkCreateAndroidSurfaceKHR;
 
     /** Function pointers for KHR_calibrated_timestamps */
-    public final long
+    public final MemorySegment
         vkGetPhysicalDeviceCalibrateableTimeDomainsKHR;
 
     /** Function pointers for KHR_cooperative_matrix */
-    public final long
+    public final MemorySegment
         vkGetPhysicalDeviceCooperativeMatrixPropertiesKHR;
 
     /** Function pointers for KHR_device_group */
-    public final long
+    public final MemorySegment
         vkGetPhysicalDevicePresentRectanglesKHR;
 
     /** Function pointers for KHR_device_group_creation */
-    public final long
+    public final MemorySegment
         vkEnumeratePhysicalDeviceGroupsKHR;
 
     /** Function pointers for KHR_display */
-    public final long
+    public final MemorySegment
         vkGetPhysicalDeviceDisplayPropertiesKHR,
         vkGetPhysicalDeviceDisplayPlanePropertiesKHR,
         vkGetDisplayPlaneSupportedDisplaysKHR,
@@ -182,30 +184,30 @@ public class VKCapabilitiesInstance {
         vkCreateDisplayPlaneSurfaceKHR;
 
     /** Function pointers for KHR_external_fence_capabilities */
-    public final long
+    public final MemorySegment
         vkGetPhysicalDeviceExternalFencePropertiesKHR;
 
     /** Function pointers for KHR_external_memory_capabilities */
-    public final long
+    public final MemorySegment
         vkGetPhysicalDeviceExternalBufferPropertiesKHR;
 
     /** Function pointers for KHR_external_semaphore_capabilities */
-    public final long
+    public final MemorySegment
         vkGetPhysicalDeviceExternalSemaphorePropertiesKHR;
 
     /** Function pointers for KHR_fragment_shading_rate */
-    public final long
+    public final MemorySegment
         vkGetPhysicalDeviceFragmentShadingRatesKHR;
 
     /** Function pointers for KHR_get_display_properties2 */
-    public final long
+    public final MemorySegment
         vkGetPhysicalDeviceDisplayProperties2KHR,
         vkGetPhysicalDeviceDisplayPlaneProperties2KHR,
         vkGetDisplayModeProperties2KHR,
         vkGetDisplayPlaneCapabilities2KHR;
 
     /** Function pointers for KHR_get_physical_device_properties2 */
-    public final long
+    public final MemorySegment
         vkGetPhysicalDeviceFeatures2KHR,
         vkGetPhysicalDeviceProperties2KHR,
         vkGetPhysicalDeviceFormatProperties2KHR,
@@ -215,17 +217,17 @@ public class VKCapabilitiesInstance {
         vkGetPhysicalDeviceSparseImageFormatProperties2KHR;
 
     /** Function pointers for KHR_get_surface_capabilities2 */
-    public final long
+    public final MemorySegment
         vkGetPhysicalDeviceSurfaceCapabilities2KHR,
         vkGetPhysicalDeviceSurfaceFormats2KHR;
 
     /** Function pointers for KHR_performance_query */
-    public final long
+    public final MemorySegment
         vkEnumeratePhysicalDeviceQueueFamilyPerformanceQueryCountersKHR,
         vkGetPhysicalDeviceQueueFamilyPerformanceQueryPassesKHR;
 
     /** Function pointers for KHR_surface */
-    public final long
+    public final MemorySegment
         vkDestroySurfaceKHR,
         vkGetPhysicalDeviceSurfaceSupportKHR,
         vkGetPhysicalDeviceSurfaceCapabilitiesKHR,
@@ -233,233 +235,137 @@ public class VKCapabilitiesInstance {
         vkGetPhysicalDeviceSurfacePresentModesKHR;
 
     /** Function pointers for KHR_video_encode_queue */
-    public final long
+    public final MemorySegment
         vkGetPhysicalDeviceVideoEncodeQualityLevelPropertiesKHR;
 
     /** Function pointers for KHR_video_queue */
-    public final long
+    public final MemorySegment
         vkGetPhysicalDeviceVideoCapabilitiesKHR,
         vkGetPhysicalDeviceVideoFormatPropertiesKHR;
 
     /** Function pointers for KHR_wayland_surface */
-    public final long
+    public final MemorySegment
         vkCreateWaylandSurfaceKHR,
         vkGetPhysicalDeviceWaylandPresentationSupportKHR;
 
     /** Function pointers for KHR_win32_surface */
-    public final long
+    public final MemorySegment
         vkCreateWin32SurfaceKHR,
         vkGetPhysicalDeviceWin32PresentationSupportKHR;
 
     /** Function pointers for KHR_xcb_surface */
-    public final long
+    public final MemorySegment
         vkCreateXcbSurfaceKHR,
         vkGetPhysicalDeviceXcbPresentationSupportKHR;
 
     /** Function pointers for KHR_xlib_surface */
-    public final long
+    public final MemorySegment
         vkCreateXlibSurfaceKHR,
         vkGetPhysicalDeviceXlibPresentationSupportKHR;
 
     /** Function pointers for MVK_macos_surface */
-    public final long
+    public final MemorySegment
         vkCreateMacOSSurfaceMVK;
 
     /** Function pointers for NV_acquire_winrt_display */
-    public final long
+    public final MemorySegment
         vkAcquireWinrtDisplayNV,
         vkGetWinrtDisplayNV;
 
     /** Function pointers for NV_cooperative_matrix */
-    public final long
+    public final MemorySegment
         vkGetPhysicalDeviceCooperativeMatrixPropertiesNV;
 
     /** Function pointers for NV_cooperative_matrix2 */
-    public final long
+    public final MemorySegment
         vkGetPhysicalDeviceCooperativeMatrixFlexibleDimensionsPropertiesNV;
 
     /** Function pointers for NV_cooperative_vector */
-    public final long
+    public final MemorySegment
         vkGetPhysicalDeviceCooperativeVectorPropertiesNV;
 
     /** Function pointers for NV_coverage_reduction_mode */
-    public final long
+    public final MemorySegment
         vkGetPhysicalDeviceSupportedFramebufferMixedSamplesCombinationsNV;
 
     /** Function pointers for NV_external_memory_capabilities */
-    public final long
+    public final MemorySegment
         vkGetPhysicalDeviceExternalImageFormatPropertiesNV;
 
     /** Function pointers for NV_optical_flow */
-    public final long
+    public final MemorySegment
         vkGetPhysicalDeviceOpticalFlowImageFormatsNV;
 
     /** Function pointers for SEC_ubm_surface */
-    public final long
+    public final MemorySegment
         vkCreateUbmSurfaceSEC,
         vkGetPhysicalDeviceUbmPresentationSupportSEC;
 
     /** The Vulkan API version number. */
     public final int apiVersion;
 
-    /** When true, {@code VK10} is supported. */
-    public final boolean Vulkan10;
-    /** When true, {@code VK11} is supported. */
-    public final boolean Vulkan11;
-    /** When true, {@code VK12} is supported. */
-    public final boolean Vulkan12;
-    /** When true, {@code VK13} is supported. */
-    public final boolean Vulkan13;
-    /** When true, {@code VK14} is supported. */
-    public final boolean Vulkan14;
-    /** When true, {@code EXT_acquire_drm_display} is supported. */
-    public final boolean VK_EXT_acquire_drm_display;
-    /** When true, {@code EXT_acquire_xlib_display} is supported. */
-    public final boolean VK_EXT_acquire_xlib_display;
-    /** When true, {@code EXT_debug_report} is supported. */
-    public final boolean VK_EXT_debug_report;
-    /** When true, {@code EXT_debug_utils} is supported. */
-    public final boolean VK_EXT_debug_utils;
-    /** When true, {@code EXT_direct_mode_display} is supported. */
-    public final boolean VK_EXT_direct_mode_display;
-    /** When true, {@code EXT_directfb_surface} is supported. */
-    public final boolean VK_EXT_directfb_surface;
-    /** When true, {@code EXT_display_surface_counter} is supported. */
-    public final boolean VK_EXT_display_surface_counter;
-    /** When true, {@code EXT_headless_surface} is supported. */
-    public final boolean VK_EXT_headless_surface;
-    /** When true, {@code EXT_layer_settings} is supported. */
-    public final boolean VK_EXT_layer_settings;
-    /** When true, {@code EXT_metal_surface} is supported. */
-    public final boolean VK_EXT_metal_surface;
-    /** When true, {@code EXT_surface_maintenance1} is supported. */
-    public final boolean VK_EXT_surface_maintenance1;
-    /** When true, {@code EXT_swapchain_colorspace} is supported. */
-    public final boolean VK_EXT_swapchain_colorspace;
-    /** When true, {@code EXT_validation_features} is supported. */
-    public final boolean VK_EXT_validation_features;
-    /** When true, {@code EXT_validation_flags} is supported. */
-    public final boolean VK_EXT_validation_flags;
-    /** When true, {@code GOOGLE_surfaceless_query} is supported. */
-    public final boolean VK_GOOGLE_surfaceless_query;
-    /** When true, {@code KHR_android_surface} is supported. */
-    public final boolean VK_KHR_android_surface;
-    /** When true, {@code KHR_device_group_creation} is supported. */
-    public final boolean VK_KHR_device_group_creation;
-    /** When true, {@code KHR_display} is supported. */
-    public final boolean VK_KHR_display;
-    /** When true, {@code KHR_external_fence_capabilities} is supported. */
-    public final boolean VK_KHR_external_fence_capabilities;
-    /** When true, {@code KHR_external_memory_capabilities} is supported. */
-    public final boolean VK_KHR_external_memory_capabilities;
-    /** When true, {@code KHR_external_semaphore_capabilities} is supported. */
-    public final boolean VK_KHR_external_semaphore_capabilities;
-    /** When true, {@code KHR_get_display_properties2} is supported. */
-    public final boolean VK_KHR_get_display_properties2;
-    /** When true, {@code KHR_get_physical_device_properties2} is supported. */
-    public final boolean VK_KHR_get_physical_device_properties2;
-    /** When true, {@code KHR_get_surface_capabilities2} is supported. */
-    public final boolean VK_KHR_get_surface_capabilities2;
-    /** When true, {@code KHR_portability_enumeration} is supported. */
-    public final boolean VK_KHR_portability_enumeration;
-    /** When true, {@code KHR_surface} is supported. */
-    public final boolean VK_KHR_surface;
-    /** When true, {@code KHR_surface_maintenance1} is supported. */
-    public final boolean VK_KHR_surface_maintenance1;
-    /** When true, {@code KHR_surface_protected_capabilities} is supported. */
-    public final boolean VK_KHR_surface_protected_capabilities;
-    /** When true, {@code KHR_wayland_surface} is supported. */
-    public final boolean VK_KHR_wayland_surface;
-    /** When true, {@code KHR_win32_surface} is supported. */
-    public final boolean VK_KHR_win32_surface;
-    /** When true, {@code KHR_xcb_surface} is supported. */
-    public final boolean VK_KHR_xcb_surface;
-    /** When true, {@code KHR_xlib_surface} is supported. */
-    public final boolean VK_KHR_xlib_surface;
-    /** When true, {@code LUNARG_direct_driver_loading} is supported. */
-    public final boolean VK_LUNARG_direct_driver_loading;
-    /** When true, {@code MVK_macos_surface} is supported. */
-    public final boolean VK_MVK_macos_surface;
-    /** When true, {@code NV_display_stereo} is supported. */
-    public final boolean VK_NV_display_stereo;
-    /** When true, {@code NV_external_memory_capabilities} is supported. */
-    public final boolean VK_NV_external_memory_capabilities;
-    /** When true, {@code SEC_ubm_surface} is supported. */
-    public final boolean VK_SEC_ubm_surface;
 
     VKCapabilitiesInstance(FunctionProvider provider, int apiVersion, Set<String> ext, Set<String> deviceExt) {
         this.apiVersion = apiVersion;
 
-        long[] caps = new long[119];
+        var caps = new MemorySegment[119];
+        Arrays.fill(caps, MemorySegment.NULL);
 
-        Vulkan10 = check_VK10(provider, caps, ext);
-        Vulkan11 = check_VK11(provider, caps, ext);
-        Vulkan12 = ext.contains("Vulkan12");
-        Vulkan13 = check_VK13(provider, caps, ext);
-        Vulkan14 = ext.contains("Vulkan14");
+        check_VK10(provider, caps, ext);
+        check_VK11(provider, caps, ext);
+        check_VK13(provider, caps, ext);
         check_ARM_data_graph(provider, caps, deviceExt);
         check_ARM_data_graph_instruction_set_tosa(provider, caps, deviceExt);
         check_ARM_data_graph_optical_flow(provider, caps, deviceExt);
         check_ARM_performance_counters_by_region(provider, caps, deviceExt);
         check_ARM_shader_instrumentation(provider, caps, deviceExt);
         check_ARM_tensors(provider, caps, deviceExt);
-        VK_EXT_acquire_drm_display = check_EXT_acquire_drm_display(provider, caps, ext);
-        VK_EXT_acquire_xlib_display = check_EXT_acquire_xlib_display(provider, caps, ext);
+        check_EXT_acquire_drm_display(provider, caps, ext);
+        check_EXT_acquire_xlib_display(provider, caps, ext);
         check_EXT_calibrated_timestamps(provider, caps, deviceExt);
         check_EXT_cooperative_matrix_maintenance1(provider, caps, deviceExt);
-        VK_EXT_debug_report = check_EXT_debug_report(provider, caps, ext);
-        VK_EXT_debug_utils = check_EXT_debug_utils(provider, caps, ext);
+        check_EXT_debug_report(provider, caps, ext);
+        check_EXT_debug_utils(provider, caps, ext);
         check_EXT_descriptor_heap(provider, caps, deviceExt);
-        VK_EXT_direct_mode_display = check_EXT_direct_mode_display(provider, caps, ext);
-        VK_EXT_directfb_surface = check_EXT_directfb_surface(provider, caps, ext);
-        VK_EXT_display_surface_counter = check_EXT_display_surface_counter(provider, caps, ext);
+        check_EXT_direct_mode_display(provider, caps, ext);
+        check_EXT_directfb_surface(provider, caps, ext);
+        check_EXT_display_surface_counter(provider, caps, ext);
         check_EXT_full_screen_exclusive(provider, caps, deviceExt);
-        VK_EXT_headless_surface = check_EXT_headless_surface(provider, caps, ext);
-        VK_EXT_layer_settings = ext.contains("VK_EXT_layer_settings");
-        VK_EXT_metal_surface = check_EXT_metal_surface(provider, caps, ext);
+        check_EXT_headless_surface(provider, caps, ext);
+        check_EXT_metal_surface(provider, caps, ext);
         check_EXT_sample_locations(provider, caps, deviceExt);
-        VK_EXT_surface_maintenance1 = ext.contains("VK_EXT_surface_maintenance1");
-        VK_EXT_swapchain_colorspace = ext.contains("VK_EXT_swapchain_colorspace");
         check_EXT_tooling_info(provider, caps, deviceExt);
-        VK_EXT_validation_features = ext.contains("VK_EXT_validation_features");
-        VK_EXT_validation_flags = ext.contains("VK_EXT_validation_flags");
-        VK_GOOGLE_surfaceless_query = ext.contains("VK_GOOGLE_surfaceless_query");
-        VK_KHR_android_surface = check_KHR_android_surface(provider, caps, ext);
+        check_KHR_android_surface(provider, caps, ext);
         check_KHR_calibrated_timestamps(provider, caps, deviceExt);
         check_KHR_cooperative_matrix(provider, caps, deviceExt);
         check_KHR_device_group(provider, caps, deviceExt);
-        VK_KHR_device_group_creation = check_KHR_device_group_creation(provider, caps, ext);
-        VK_KHR_display = check_KHR_display(provider, caps, ext);
-        VK_KHR_external_fence_capabilities = check_KHR_external_fence_capabilities(provider, caps, ext);
-        VK_KHR_external_memory_capabilities = check_KHR_external_memory_capabilities(provider, caps, ext);
-        VK_KHR_external_semaphore_capabilities = check_KHR_external_semaphore_capabilities(provider, caps, ext);
+        check_KHR_device_group_creation(provider, caps, ext);
+        check_KHR_display(provider, caps, ext);
+        check_KHR_external_fence_capabilities(provider, caps, ext);
+        check_KHR_external_memory_capabilities(provider, caps, ext);
+        check_KHR_external_semaphore_capabilities(provider, caps, ext);
         check_KHR_fragment_shading_rate(provider, caps, deviceExt);
-        VK_KHR_get_display_properties2 = check_KHR_get_display_properties2(provider, caps, ext);
-        VK_KHR_get_physical_device_properties2 = check_KHR_get_physical_device_properties2(provider, caps, ext);
-        VK_KHR_get_surface_capabilities2 = check_KHR_get_surface_capabilities2(provider, caps, ext);
+        check_KHR_get_display_properties2(provider, caps, ext);
+        check_KHR_get_physical_device_properties2(provider, caps, ext);
+        check_KHR_get_surface_capabilities2(provider, caps, ext);
         check_KHR_performance_query(provider, caps, deviceExt);
-        VK_KHR_portability_enumeration = ext.contains("VK_KHR_portability_enumeration");
-        VK_KHR_surface = check_KHR_surface(provider, caps, ext);
-        VK_KHR_surface_maintenance1 = ext.contains("VK_KHR_surface_maintenance1");
-        VK_KHR_surface_protected_capabilities = ext.contains("VK_KHR_surface_protected_capabilities");
+        check_KHR_surface(provider, caps, ext);
         check_KHR_swapchain(provider, caps, deviceExt);
         check_KHR_video_encode_queue(provider, caps, deviceExt);
         check_KHR_video_queue(provider, caps, deviceExt);
-        VK_KHR_wayland_surface = check_KHR_wayland_surface(provider, caps, ext);
-        VK_KHR_win32_surface = check_KHR_win32_surface(provider, caps, ext);
-        VK_KHR_xcb_surface = check_KHR_xcb_surface(provider, caps, ext);
-        VK_KHR_xlib_surface = check_KHR_xlib_surface(provider, caps, ext);
-        VK_LUNARG_direct_driver_loading = ext.contains("VK_LUNARG_direct_driver_loading");
-        VK_MVK_macos_surface = check_MVK_macos_surface(provider, caps, ext);
+        check_KHR_wayland_surface(provider, caps, ext);
+        check_KHR_win32_surface(provider, caps, ext);
+        check_KHR_xcb_surface(provider, caps, ext);
+        check_KHR_xlib_surface(provider, caps, ext);
+        check_MVK_macos_surface(provider, caps, ext);
         check_NV_acquire_winrt_display(provider, caps, deviceExt);
         check_NV_cooperative_matrix(provider, caps, deviceExt);
         check_NV_cooperative_matrix2(provider, caps, deviceExt);
         check_NV_cooperative_vector(provider, caps, deviceExt);
         check_NV_coverage_reduction_mode(provider, caps, deviceExt);
-        VK_NV_display_stereo = ext.contains("VK_NV_display_stereo");
-        VK_NV_external_memory_capabilities = check_NV_external_memory_capabilities(provider, caps, ext);
+        check_NV_external_memory_capabilities(provider, caps, ext);
         check_NV_optical_flow(provider, caps, deviceExt);
-        VK_SEC_ubm_surface = check_SEC_ubm_surface(provider, caps, ext);
+        check_SEC_ubm_surface(provider, caps, ext);
 
         vkDestroyInstance = caps[0];
         vkEnumeratePhysicalDevices = caps[1];
@@ -582,677 +488,677 @@ public class VKCapabilitiesInstance {
         vkGetPhysicalDeviceUbmPresentationSupportSEC = caps[118];
     }
 
-    private static boolean check_VK10(FunctionProvider provider, long[] caps, Set<String> ext) {
+    private static void check_VK10(FunctionProvider provider, MemorySegment[] caps, Set<String> ext) {
         if (!ext.contains("Vulkan10")) {
-            return false;
+            return;
         }
 
-        return checkFunctions(provider, caps, new int[] {
+        var _ = checkFunctions(provider, caps, new int[] {
             0, 1, 2, 3, 4, 5, 6, 7, 8, 9, 10, 11
         },
-            "vkDestroyInstance", "vkEnumeratePhysicalDevices", "vkGetPhysicalDeviceFeatures", "vkGetPhysicalDeviceFormatProperties", 
-            "vkGetPhysicalDeviceImageFormatProperties", "vkGetPhysicalDeviceProperties", "vkGetPhysicalDeviceQueueFamilyProperties", 
-            "vkGetPhysicalDeviceMemoryProperties", "vkCreateDevice", "vkEnumerateDeviceExtensionProperties", "vkEnumerateDeviceLayerProperties", 
+            "vkDestroyInstance", "vkEnumeratePhysicalDevices", "vkGetPhysicalDeviceFeatures", "vkGetPhysicalDeviceFormatProperties",
+            "vkGetPhysicalDeviceImageFormatProperties", "vkGetPhysicalDeviceProperties", "vkGetPhysicalDeviceQueueFamilyProperties",
+            "vkGetPhysicalDeviceMemoryProperties", "vkCreateDevice", "vkEnumerateDeviceExtensionProperties", "vkEnumerateDeviceLayerProperties",
             "vkGetPhysicalDeviceSparseImageFormatProperties"
         ) || reportMissing("VK", "Vulkan10");
     }
 
-    private static boolean check_VK11(FunctionProvider provider, long[] caps, Set<String> ext) {
+    private static void check_VK11(FunctionProvider provider, MemorySegment[] caps, Set<String> ext) {
         if (!ext.contains("Vulkan11")) {
-            return false;
+            return;
         }
 
-        return checkFunctions(provider, caps, new int[] {
+        var _ = checkFunctions(provider, caps, new int[] {
             12, 13, 14, 15, 16, 17, 18, 19, 20, 21, 22
         },
-            "vkEnumeratePhysicalDeviceGroups", "vkGetPhysicalDeviceFeatures2", "vkGetPhysicalDeviceProperties2", "vkGetPhysicalDeviceFormatProperties2", 
-            "vkGetPhysicalDeviceImageFormatProperties2", "vkGetPhysicalDeviceQueueFamilyProperties2", "vkGetPhysicalDeviceMemoryProperties2", 
-            "vkGetPhysicalDeviceSparseImageFormatProperties2", "vkGetPhysicalDeviceExternalBufferProperties", "vkGetPhysicalDeviceExternalFenceProperties", 
+            "vkEnumeratePhysicalDeviceGroups", "vkGetPhysicalDeviceFeatures2", "vkGetPhysicalDeviceProperties2", "vkGetPhysicalDeviceFormatProperties2",
+            "vkGetPhysicalDeviceImageFormatProperties2", "vkGetPhysicalDeviceQueueFamilyProperties2", "vkGetPhysicalDeviceMemoryProperties2",
+            "vkGetPhysicalDeviceSparseImageFormatProperties2", "vkGetPhysicalDeviceExternalBufferProperties", "vkGetPhysicalDeviceExternalFenceProperties",
             "vkGetPhysicalDeviceExternalSemaphoreProperties"
         ) || reportMissing("VK", "Vulkan11");
     }
 
-    private static boolean check_VK13(FunctionProvider provider, long[] caps, Set<String> ext) {
+    private static void check_VK13(FunctionProvider provider, MemorySegment[] caps, Set<String> ext) {
         if (!ext.contains("Vulkan13")) {
-            return false;
+            return;
         }
 
-        return checkFunctions(provider, caps, new int[] {
+        var _ = checkFunctions(provider, caps, new int[] {
             23
         },
             "vkGetPhysicalDeviceToolProperties"
         ) || reportMissing("VK", "Vulkan13");
     }
 
-    private static boolean check_ARM_data_graph(FunctionProvider provider, long[] caps, Set<String> ext) {
+    private static void check_ARM_data_graph(FunctionProvider provider, MemorySegment[] caps, Set<String> ext) {
         if (!ext.contains("VK_ARM_data_graph")) {
-            return false;
+            return;
         }
 
-        return checkFunctions(provider, caps, new int[] {
+        var _ = checkFunctions(provider, caps, new int[] {
             24, 25
         },
             "vkGetPhysicalDeviceQueueFamilyDataGraphPropertiesARM", "vkGetPhysicalDeviceQueueFamilyDataGraphProcessingEnginePropertiesARM"
         ) || reportMissing("VK", "VK_ARM_data_graph");
     }
 
-    private static boolean check_ARM_data_graph_instruction_set_tosa(FunctionProvider provider, long[] caps, Set<String> ext) {
+    private static void check_ARM_data_graph_instruction_set_tosa(FunctionProvider provider, MemorySegment[] caps, Set<String> ext) {
         if (!ext.contains("VK_ARM_data_graph_instruction_set_tosa")) {
-            return false;
+            return;
         }
 
-        return checkFunctions(provider, caps, new int[] {
+        var _ = checkFunctions(provider, caps, new int[] {
             26
         },
             "vkGetPhysicalDeviceQueueFamilyDataGraphEngineOperationPropertiesARM"
         ) || reportMissing("VK", "VK_ARM_data_graph_instruction_set_tosa");
     }
 
-    private static boolean check_ARM_data_graph_optical_flow(FunctionProvider provider, long[] caps, Set<String> ext) {
+    private static void check_ARM_data_graph_optical_flow(FunctionProvider provider, MemorySegment[] caps, Set<String> ext) {
         if (!ext.contains("VK_ARM_data_graph_optical_flow")) {
-            return false;
+            return;
         }
 
-        return checkFunctions(provider, caps, new int[] {
+        var _ = checkFunctions(provider, caps, new int[] {
             27, 26
         },
             "vkGetPhysicalDeviceQueueFamilyDataGraphOpticalFlowImageFormatsARM", "vkGetPhysicalDeviceQueueFamilyDataGraphEngineOperationPropertiesARM"
         ) || reportMissing("VK", "VK_ARM_data_graph_optical_flow");
     }
 
-    private static boolean check_ARM_performance_counters_by_region(FunctionProvider provider, long[] caps, Set<String> ext) {
+    private static void check_ARM_performance_counters_by_region(FunctionProvider provider, MemorySegment[] caps, Set<String> ext) {
         if (!ext.contains("VK_ARM_performance_counters_by_region")) {
-            return false;
+            return;
         }
 
-        return checkFunctions(provider, caps, new int[] {
+        var _ = checkFunctions(provider, caps, new int[] {
             28
         },
             "vkEnumeratePhysicalDeviceQueueFamilyPerformanceCountersByRegionARM"
         ) || reportMissing("VK", "VK_ARM_performance_counters_by_region");
     }
 
-    private static boolean check_ARM_shader_instrumentation(FunctionProvider provider, long[] caps, Set<String> ext) {
+    private static void check_ARM_shader_instrumentation(FunctionProvider provider, MemorySegment[] caps, Set<String> ext) {
         if (!ext.contains("VK_ARM_shader_instrumentation")) {
-            return false;
+            return;
         }
 
-        return checkFunctions(provider, caps, new int[] {
+        var _ = checkFunctions(provider, caps, new int[] {
             29
         },
             "vkEnumeratePhysicalDeviceShaderInstrumentationMetricsARM"
         ) || reportMissing("VK", "VK_ARM_shader_instrumentation");
     }
 
-    private static boolean check_ARM_tensors(FunctionProvider provider, long[] caps, Set<String> ext) {
+    private static void check_ARM_tensors(FunctionProvider provider, MemorySegment[] caps, Set<String> ext) {
         if (!ext.contains("VK_ARM_tensors")) {
-            return false;
+            return;
         }
 
-        return checkFunctions(provider, caps, new int[] {
+        var _ = checkFunctions(provider, caps, new int[] {
             30
         },
             "vkGetPhysicalDeviceExternalTensorPropertiesARM"
         ) || reportMissing("VK", "VK_ARM_tensors");
     }
 
-    private static boolean check_EXT_acquire_drm_display(FunctionProvider provider, long[] caps, Set<String> ext) {
+    private static void check_EXT_acquire_drm_display(FunctionProvider provider, MemorySegment[] caps, Set<String> ext) {
         if (!ext.contains("VK_EXT_acquire_drm_display")) {
-            return false;
+            return;
         }
 
-        return checkFunctions(provider, caps, new int[] {
+        var _ = checkFunctions(provider, caps, new int[] {
             31, 32
         },
             "vkAcquireDrmDisplayEXT", "vkGetDrmDisplayEXT"
         ) || reportMissing("VK", "VK_EXT_acquire_drm_display");
     }
 
-    private static boolean check_EXT_acquire_xlib_display(FunctionProvider provider, long[] caps, Set<String> ext) {
+    private static void check_EXT_acquire_xlib_display(FunctionProvider provider, MemorySegment[] caps, Set<String> ext) {
         if (!ext.contains("VK_EXT_acquire_xlib_display")) {
-            return false;
+            return;
         }
 
-        return checkFunctions(provider, caps, new int[] {
+        var _ = checkFunctions(provider, caps, new int[] {
             33, 34
         },
             "vkAcquireXlibDisplayEXT", "vkGetRandROutputDisplayEXT"
         ) || reportMissing("VK", "VK_EXT_acquire_xlib_display");
     }
 
-    private static boolean check_EXT_calibrated_timestamps(FunctionProvider provider, long[] caps, Set<String> ext) {
+    private static void check_EXT_calibrated_timestamps(FunctionProvider provider, MemorySegment[] caps, Set<String> ext) {
         if (!ext.contains("VK_EXT_calibrated_timestamps")) {
-            return false;
+            return;
         }
 
-        return checkFunctions(provider, caps, new int[] {
+        var _ = checkFunctions(provider, caps, new int[] {
             35
         },
             "vkGetPhysicalDeviceCalibrateableTimeDomainsEXT"
         ) || reportMissing("VK", "VK_EXT_calibrated_timestamps");
     }
 
-    private static boolean check_EXT_cooperative_matrix_maintenance1(FunctionProvider provider, long[] caps, Set<String> ext) {
+    private static void check_EXT_cooperative_matrix_maintenance1(FunctionProvider provider, MemorySegment[] caps, Set<String> ext) {
         if (!ext.contains("VK_EXT_cooperative_matrix_maintenance1")) {
-            return false;
+            return;
         }
 
-        return checkFunctions(provider, caps, new int[] {
+        var _ = checkFunctions(provider, caps, new int[] {
             36
         },
             "vkGetPhysicalDeviceCooperativeMatrixProperties2EXT"
         ) || reportMissing("VK", "VK_EXT_cooperative_matrix_maintenance1");
     }
 
-    private static boolean check_EXT_debug_report(FunctionProvider provider, long[] caps, Set<String> ext) {
+    private static void check_EXT_debug_report(FunctionProvider provider, MemorySegment[] caps, Set<String> ext) {
         if (!ext.contains("VK_EXT_debug_report")) {
-            return false;
+            return;
         }
 
-        return checkFunctions(provider, caps, new int[] {
+        var _ = checkFunctions(provider, caps, new int[] {
             37, 38, 39
         },
             "vkCreateDebugReportCallbackEXT", "vkDestroyDebugReportCallbackEXT", "vkDebugReportMessageEXT"
         ) || reportMissing("VK", "VK_EXT_debug_report");
     }
 
-    private static boolean check_EXT_debug_utils(FunctionProvider provider, long[] caps, Set<String> ext) {
+    private static void check_EXT_debug_utils(FunctionProvider provider, MemorySegment[] caps, Set<String> ext) {
         if (!ext.contains("VK_EXT_debug_utils")) {
-            return false;
+            return;
         }
 
-        return checkFunctions(provider, caps, new int[] {
+        var _ = checkFunctions(provider, caps, new int[] {
             40, 41, 42, 43, 44, 45, 46, 47, 48, 49, 50
         },
-            "vkSetDebugUtilsObjectNameEXT", "vkSetDebugUtilsObjectTagEXT", "vkQueueBeginDebugUtilsLabelEXT", "vkQueueEndDebugUtilsLabelEXT", 
-            "vkQueueInsertDebugUtilsLabelEXT", "vkCmdBeginDebugUtilsLabelEXT", "vkCmdEndDebugUtilsLabelEXT", "vkCmdInsertDebugUtilsLabelEXT", 
+            "vkSetDebugUtilsObjectNameEXT", "vkSetDebugUtilsObjectTagEXT", "vkQueueBeginDebugUtilsLabelEXT", "vkQueueEndDebugUtilsLabelEXT",
+            "vkQueueInsertDebugUtilsLabelEXT", "vkCmdBeginDebugUtilsLabelEXT", "vkCmdEndDebugUtilsLabelEXT", "vkCmdInsertDebugUtilsLabelEXT",
             "vkCreateDebugUtilsMessengerEXT", "vkDestroyDebugUtilsMessengerEXT", "vkSubmitDebugUtilsMessageEXT"
         ) || reportMissing("VK", "VK_EXT_debug_utils");
     }
 
-    private static boolean check_EXT_descriptor_heap(FunctionProvider provider, long[] caps, Set<String> ext) {
+    private static void check_EXT_descriptor_heap(FunctionProvider provider, MemorySegment[] caps, Set<String> ext) {
         if (!ext.contains("VK_EXT_descriptor_heap")) {
-            return false;
+            return;
         }
 
-        return checkFunctions(provider, caps, new int[] {
+        var _ = checkFunctions(provider, caps, new int[] {
             51
         },
             "vkGetPhysicalDeviceDescriptorSizeEXT"
         ) || reportMissing("VK", "VK_EXT_descriptor_heap");
     }
 
-    private static boolean check_EXT_direct_mode_display(FunctionProvider provider, long[] caps, Set<String> ext) {
+    private static void check_EXT_direct_mode_display(FunctionProvider provider, MemorySegment[] caps, Set<String> ext) {
         if (!ext.contains("VK_EXT_direct_mode_display")) {
-            return false;
+            return;
         }
 
-        return checkFunctions(provider, caps, new int[] {
+        var _ = checkFunctions(provider, caps, new int[] {
             52
         },
             "vkReleaseDisplayEXT"
         ) || reportMissing("VK", "VK_EXT_direct_mode_display");
     }
 
-    private static boolean check_EXT_directfb_surface(FunctionProvider provider, long[] caps, Set<String> ext) {
+    private static void check_EXT_directfb_surface(FunctionProvider provider, MemorySegment[] caps, Set<String> ext) {
         if (!ext.contains("VK_EXT_directfb_surface")) {
-            return false;
+            return;
         }
 
-        return checkFunctions(provider, caps, new int[] {
+        var _ = checkFunctions(provider, caps, new int[] {
             53, 54
         },
             "vkCreateDirectFBSurfaceEXT", "vkGetPhysicalDeviceDirectFBPresentationSupportEXT"
         ) || reportMissing("VK", "VK_EXT_directfb_surface");
     }
 
-    private static boolean check_EXT_display_surface_counter(FunctionProvider provider, long[] caps, Set<String> ext) {
+    private static void check_EXT_display_surface_counter(FunctionProvider provider, MemorySegment[] caps, Set<String> ext) {
         if (!ext.contains("VK_EXT_display_surface_counter")) {
-            return false;
+            return;
         }
 
-        return checkFunctions(provider, caps, new int[] {
+        var _ = checkFunctions(provider, caps, new int[] {
             55
         },
             "vkGetPhysicalDeviceSurfaceCapabilities2EXT"
         ) || reportMissing("VK", "VK_EXT_display_surface_counter");
     }
 
-    private static boolean check_EXT_full_screen_exclusive(FunctionProvider provider, long[] caps, Set<String> ext) {
+    private static void check_EXT_full_screen_exclusive(FunctionProvider provider, MemorySegment[] caps, Set<String> ext) {
         if (!ext.contains("VK_EXT_full_screen_exclusive")) {
-            return false;
+            return;
         }
 
-        return checkFunctions(provider, caps, new int[] {
+        var _ = checkFunctions(provider, caps, new int[] {
             56
         },
             "vkGetPhysicalDeviceSurfacePresentModes2EXT"
         ) || reportMissing("VK", "VK_EXT_full_screen_exclusive");
     }
 
-    private static boolean check_EXT_headless_surface(FunctionProvider provider, long[] caps, Set<String> ext) {
+    private static void check_EXT_headless_surface(FunctionProvider provider, MemorySegment[] caps, Set<String> ext) {
         if (!ext.contains("VK_EXT_headless_surface")) {
-            return false;
+            return;
         }
 
-        return checkFunctions(provider, caps, new int[] {
+        var _ = checkFunctions(provider, caps, new int[] {
             57
         },
             "vkCreateHeadlessSurfaceEXT"
         ) || reportMissing("VK", "VK_EXT_headless_surface");
     }
 
-    private static boolean check_EXT_metal_surface(FunctionProvider provider, long[] caps, Set<String> ext) {
+    private static void check_EXT_metal_surface(FunctionProvider provider, MemorySegment[] caps, Set<String> ext) {
         if (!ext.contains("VK_EXT_metal_surface")) {
-            return false;
+            return;
         }
 
-        return checkFunctions(provider, caps, new int[] {
+        var _ = checkFunctions(provider, caps, new int[] {
             58
         },
             "vkCreateMetalSurfaceEXT"
         ) || reportMissing("VK", "VK_EXT_metal_surface");
     }
 
-    private static boolean check_EXT_sample_locations(FunctionProvider provider, long[] caps, Set<String> ext) {
+    private static void check_EXT_sample_locations(FunctionProvider provider, MemorySegment[] caps, Set<String> ext) {
         if (!ext.contains("VK_EXT_sample_locations")) {
-            return false;
+            return;
         }
 
-        return checkFunctions(provider, caps, new int[] {
+        var _ = checkFunctions(provider, caps, new int[] {
             59
         },
             "vkGetPhysicalDeviceMultisamplePropertiesEXT"
         ) || reportMissing("VK", "VK_EXT_sample_locations");
     }
 
-    private static boolean check_EXT_tooling_info(FunctionProvider provider, long[] caps, Set<String> ext) {
+    private static void check_EXT_tooling_info(FunctionProvider provider, MemorySegment[] caps, Set<String> ext) {
         if (!ext.contains("VK_EXT_tooling_info")) {
-            return false;
+            return;
         }
 
-        return checkFunctions(provider, caps, new int[] {
+        var _ = checkFunctions(provider, caps, new int[] {
             60
         },
             "vkGetPhysicalDeviceToolPropertiesEXT"
         ) || reportMissing("VK", "VK_EXT_tooling_info");
     }
 
-    private static boolean check_KHR_android_surface(FunctionProvider provider, long[] caps, Set<String> ext) {
+    private static void check_KHR_android_surface(FunctionProvider provider, MemorySegment[] caps, Set<String> ext) {
         if (!ext.contains("VK_KHR_android_surface")) {
-            return false;
+            return;
         }
 
-        return checkFunctions(provider, caps, new int[] {
+        var _ = checkFunctions(provider, caps, new int[] {
             61
         },
             "vkCreateAndroidSurfaceKHR"
         ) || reportMissing("VK", "VK_KHR_android_surface");
     }
 
-    private static boolean check_KHR_calibrated_timestamps(FunctionProvider provider, long[] caps, Set<String> ext) {
+    private static void check_KHR_calibrated_timestamps(FunctionProvider provider, MemorySegment[] caps, Set<String> ext) {
         if (!ext.contains("VK_KHR_calibrated_timestamps")) {
-            return false;
+            return;
         }
 
-        return checkFunctions(provider, caps, new int[] {
+        var _ = checkFunctions(provider, caps, new int[] {
             62
         },
             "vkGetPhysicalDeviceCalibrateableTimeDomainsKHR"
         ) || reportMissing("VK", "VK_KHR_calibrated_timestamps");
     }
 
-    private static boolean check_KHR_cooperative_matrix(FunctionProvider provider, long[] caps, Set<String> ext) {
+    private static void check_KHR_cooperative_matrix(FunctionProvider provider, MemorySegment[] caps, Set<String> ext) {
         if (!ext.contains("VK_KHR_cooperative_matrix")) {
-            return false;
+            return;
         }
 
-        return checkFunctions(provider, caps, new int[] {
+        var _ = checkFunctions(provider, caps, new int[] {
             63
         },
             "vkGetPhysicalDeviceCooperativeMatrixPropertiesKHR"
         ) || reportMissing("VK", "VK_KHR_cooperative_matrix");
     }
 
-    private static boolean check_KHR_device_group(FunctionProvider provider, long[] caps, Set<String> ext) {
+    private static void check_KHR_device_group(FunctionProvider provider, MemorySegment[] caps, Set<String> ext) {
         if (!ext.contains("VK_KHR_device_group")) {
-            return false;
+            return;
         }
 
-        int flag0 = ext.contains("VK_KHR_surface") ? 0 : Integer.MIN_VALUE;
+        var flag0 = ext.contains("VK_KHR_surface") ? 0 : Integer.MIN_VALUE;
 
-        return checkFunctions(provider, caps, new int[] {
+        var _ = checkFunctions(provider, caps, new int[] {
             flag0 + 64
         },
             "vkGetPhysicalDevicePresentRectanglesKHR"
         ) || reportMissing("VK", "VK_KHR_device_group");
     }
 
-    private static boolean check_KHR_device_group_creation(FunctionProvider provider, long[] caps, Set<String> ext) {
+    private static void check_KHR_device_group_creation(FunctionProvider provider, MemorySegment[] caps, Set<String> ext) {
         if (!ext.contains("VK_KHR_device_group_creation")) {
-            return false;
+            return;
         }
 
-        return checkFunctions(provider, caps, new int[] {
+        var _ = checkFunctions(provider, caps, new int[] {
             65
         },
             "vkEnumeratePhysicalDeviceGroupsKHR"
         ) || reportMissing("VK", "VK_KHR_device_group_creation");
     }
 
-    private static boolean check_KHR_display(FunctionProvider provider, long[] caps, Set<String> ext) {
+    private static void check_KHR_display(FunctionProvider provider, MemorySegment[] caps, Set<String> ext) {
         if (!ext.contains("VK_KHR_display")) {
-            return false;
+            return;
         }
 
-        return checkFunctions(provider, caps, new int[] {
+        var _ = checkFunctions(provider, caps, new int[] {
             66, 67, 68, 69, 70, 71, 72
         },
-            "vkGetPhysicalDeviceDisplayPropertiesKHR", "vkGetPhysicalDeviceDisplayPlanePropertiesKHR", "vkGetDisplayPlaneSupportedDisplaysKHR", 
+            "vkGetPhysicalDeviceDisplayPropertiesKHR", "vkGetPhysicalDeviceDisplayPlanePropertiesKHR", "vkGetDisplayPlaneSupportedDisplaysKHR",
             "vkGetDisplayModePropertiesKHR", "vkCreateDisplayModeKHR", "vkGetDisplayPlaneCapabilitiesKHR", "vkCreateDisplayPlaneSurfaceKHR"
         ) || reportMissing("VK", "VK_KHR_display");
     }
 
-    private static boolean check_KHR_external_fence_capabilities(FunctionProvider provider, long[] caps, Set<String> ext) {
+    private static void check_KHR_external_fence_capabilities(FunctionProvider provider, MemorySegment[] caps, Set<String> ext) {
         if (!ext.contains("VK_KHR_external_fence_capabilities")) {
-            return false;
+            return;
         }
 
-        return checkFunctions(provider, caps, new int[] {
+        var _ = checkFunctions(provider, caps, new int[] {
             73
         },
             "vkGetPhysicalDeviceExternalFencePropertiesKHR"
         ) || reportMissing("VK", "VK_KHR_external_fence_capabilities");
     }
 
-    private static boolean check_KHR_external_memory_capabilities(FunctionProvider provider, long[] caps, Set<String> ext) {
+    private static void check_KHR_external_memory_capabilities(FunctionProvider provider, MemorySegment[] caps, Set<String> ext) {
         if (!ext.contains("VK_KHR_external_memory_capabilities")) {
-            return false;
+            return;
         }
 
-        return checkFunctions(provider, caps, new int[] {
+        var _ = checkFunctions(provider, caps, new int[] {
             74
         },
             "vkGetPhysicalDeviceExternalBufferPropertiesKHR"
         ) || reportMissing("VK", "VK_KHR_external_memory_capabilities");
     }
 
-    private static boolean check_KHR_external_semaphore_capabilities(FunctionProvider provider, long[] caps, Set<String> ext) {
+    private static void check_KHR_external_semaphore_capabilities(FunctionProvider provider, MemorySegment[] caps, Set<String> ext) {
         if (!ext.contains("VK_KHR_external_semaphore_capabilities")) {
-            return false;
+            return;
         }
 
-        return checkFunctions(provider, caps, new int[] {
+        var _ = checkFunctions(provider, caps, new int[] {
             75
         },
             "vkGetPhysicalDeviceExternalSemaphorePropertiesKHR"
         ) || reportMissing("VK", "VK_KHR_external_semaphore_capabilities");
     }
 
-    private static boolean check_KHR_fragment_shading_rate(FunctionProvider provider, long[] caps, Set<String> ext) {
+    private static void check_KHR_fragment_shading_rate(FunctionProvider provider, MemorySegment[] caps, Set<String> ext) {
         if (!ext.contains("VK_KHR_fragment_shading_rate")) {
-            return false;
+            return;
         }
 
-        return checkFunctions(provider, caps, new int[] {
+        var _ = checkFunctions(provider, caps, new int[] {
             76
         },
             "vkGetPhysicalDeviceFragmentShadingRatesKHR"
         ) || reportMissing("VK", "VK_KHR_fragment_shading_rate");
     }
 
-    private static boolean check_KHR_get_display_properties2(FunctionProvider provider, long[] caps, Set<String> ext) {
+    private static void check_KHR_get_display_properties2(FunctionProvider provider, MemorySegment[] caps, Set<String> ext) {
         if (!ext.contains("VK_KHR_get_display_properties2")) {
-            return false;
+            return;
         }
 
-        return checkFunctions(provider, caps, new int[] {
+        var _ = checkFunctions(provider, caps, new int[] {
             77, 78, 79, 80
         },
-            "vkGetPhysicalDeviceDisplayProperties2KHR", "vkGetPhysicalDeviceDisplayPlaneProperties2KHR", "vkGetDisplayModeProperties2KHR", 
+            "vkGetPhysicalDeviceDisplayProperties2KHR", "vkGetPhysicalDeviceDisplayPlaneProperties2KHR", "vkGetDisplayModeProperties2KHR",
             "vkGetDisplayPlaneCapabilities2KHR"
         ) || reportMissing("VK", "VK_KHR_get_display_properties2");
     }
 
-    private static boolean check_KHR_get_physical_device_properties2(FunctionProvider provider, long[] caps, Set<String> ext) {
+    private static void check_KHR_get_physical_device_properties2(FunctionProvider provider, MemorySegment[] caps, Set<String> ext) {
         if (!ext.contains("VK_KHR_get_physical_device_properties2")) {
-            return false;
+            return;
         }
 
-        return checkFunctions(provider, caps, new int[] {
+        var _ = checkFunctions(provider, caps, new int[] {
             81, 82, 83, 84, 85, 86, 87
         },
-            "vkGetPhysicalDeviceFeatures2KHR", "vkGetPhysicalDeviceProperties2KHR", "vkGetPhysicalDeviceFormatProperties2KHR", 
-            "vkGetPhysicalDeviceImageFormatProperties2KHR", "vkGetPhysicalDeviceQueueFamilyProperties2KHR", "vkGetPhysicalDeviceMemoryProperties2KHR", 
+            "vkGetPhysicalDeviceFeatures2KHR", "vkGetPhysicalDeviceProperties2KHR", "vkGetPhysicalDeviceFormatProperties2KHR",
+            "vkGetPhysicalDeviceImageFormatProperties2KHR", "vkGetPhysicalDeviceQueueFamilyProperties2KHR", "vkGetPhysicalDeviceMemoryProperties2KHR",
             "vkGetPhysicalDeviceSparseImageFormatProperties2KHR"
         ) || reportMissing("VK", "VK_KHR_get_physical_device_properties2");
     }
 
-    private static boolean check_KHR_get_surface_capabilities2(FunctionProvider provider, long[] caps, Set<String> ext) {
+    private static void check_KHR_get_surface_capabilities2(FunctionProvider provider, MemorySegment[] caps, Set<String> ext) {
         if (!ext.contains("VK_KHR_get_surface_capabilities2")) {
-            return false;
+            return;
         }
 
-        return checkFunctions(provider, caps, new int[] {
+        var _ = checkFunctions(provider, caps, new int[] {
             88, 89
         },
             "vkGetPhysicalDeviceSurfaceCapabilities2KHR", "vkGetPhysicalDeviceSurfaceFormats2KHR"
         ) || reportMissing("VK", "VK_KHR_get_surface_capabilities2");
     }
 
-    private static boolean check_KHR_performance_query(FunctionProvider provider, long[] caps, Set<String> ext) {
+    private static void check_KHR_performance_query(FunctionProvider provider, MemorySegment[] caps, Set<String> ext) {
         if (!ext.contains("VK_KHR_performance_query")) {
-            return false;
+            return;
         }
 
-        return checkFunctions(provider, caps, new int[] {
+        var _ = checkFunctions(provider, caps, new int[] {
             90, 91
         },
             "vkEnumeratePhysicalDeviceQueueFamilyPerformanceQueryCountersKHR", "vkGetPhysicalDeviceQueueFamilyPerformanceQueryPassesKHR"
         ) || reportMissing("VK", "VK_KHR_performance_query");
     }
 
-    private static boolean check_KHR_surface(FunctionProvider provider, long[] caps, Set<String> ext) {
+    private static void check_KHR_surface(FunctionProvider provider, MemorySegment[] caps, Set<String> ext) {
         if (!ext.contains("VK_KHR_surface")) {
-            return false;
+            return;
         }
 
-        return checkFunctions(provider, caps, new int[] {
+        var _ = checkFunctions(provider, caps, new int[] {
             92, 93, 94, 95, 96
         },
-            "vkDestroySurfaceKHR", "vkGetPhysicalDeviceSurfaceSupportKHR", "vkGetPhysicalDeviceSurfaceCapabilitiesKHR", "vkGetPhysicalDeviceSurfaceFormatsKHR", 
+            "vkDestroySurfaceKHR", "vkGetPhysicalDeviceSurfaceSupportKHR", "vkGetPhysicalDeviceSurfaceCapabilitiesKHR", "vkGetPhysicalDeviceSurfaceFormatsKHR",
             "vkGetPhysicalDeviceSurfacePresentModesKHR"
         ) || reportMissing("VK", "VK_KHR_surface");
     }
 
-    private static boolean check_KHR_swapchain(FunctionProvider provider, long[] caps, Set<String> ext) {
+    private static void check_KHR_swapchain(FunctionProvider provider, MemorySegment[] caps, Set<String> ext) {
         if (!ext.contains("VK_KHR_swapchain")) {
-            return false;
+            return;
         }
 
-        int flag0 = ext.contains("Vulkan11") ? 0 : Integer.MIN_VALUE;
+        var flag0 = ext.contains("Vulkan11") ? 0 : Integer.MIN_VALUE;
 
-        return checkFunctions(provider, caps, new int[] {
+        var _ = checkFunctions(provider, caps, new int[] {
             flag0 + 64
         },
             "vkGetPhysicalDevicePresentRectanglesKHR"
         ) || reportMissing("VK", "VK_KHR_swapchain");
     }
 
-    private static boolean check_KHR_video_encode_queue(FunctionProvider provider, long[] caps, Set<String> ext) {
+    private static void check_KHR_video_encode_queue(FunctionProvider provider, MemorySegment[] caps, Set<String> ext) {
         if (!ext.contains("VK_KHR_video_encode_queue")) {
-            return false;
+            return;
         }
 
-        return checkFunctions(provider, caps, new int[] {
+        var _ = checkFunctions(provider, caps, new int[] {
             97
         },
             "vkGetPhysicalDeviceVideoEncodeQualityLevelPropertiesKHR"
         ) || reportMissing("VK", "VK_KHR_video_encode_queue");
     }
 
-    private static boolean check_KHR_video_queue(FunctionProvider provider, long[] caps, Set<String> ext) {
+    private static void check_KHR_video_queue(FunctionProvider provider, MemorySegment[] caps, Set<String> ext) {
         if (!ext.contains("VK_KHR_video_queue")) {
-            return false;
+            return;
         }
 
-        return checkFunctions(provider, caps, new int[] {
+        var _ = checkFunctions(provider, caps, new int[] {
             98, 99
         },
             "vkGetPhysicalDeviceVideoCapabilitiesKHR", "vkGetPhysicalDeviceVideoFormatPropertiesKHR"
         ) || reportMissing("VK", "VK_KHR_video_queue");
     }
 
-    private static boolean check_KHR_wayland_surface(FunctionProvider provider, long[] caps, Set<String> ext) {
+    private static void check_KHR_wayland_surface(FunctionProvider provider, MemorySegment[] caps, Set<String> ext) {
         if (!ext.contains("VK_KHR_wayland_surface")) {
-            return false;
+            return;
         }
 
-        return checkFunctions(provider, caps, new int[] {
+        var _ = checkFunctions(provider, caps, new int[] {
             100, 101
         },
             "vkCreateWaylandSurfaceKHR", "vkGetPhysicalDeviceWaylandPresentationSupportKHR"
         ) || reportMissing("VK", "VK_KHR_wayland_surface");
     }
 
-    private static boolean check_KHR_win32_surface(FunctionProvider provider, long[] caps, Set<String> ext) {
+    private static void check_KHR_win32_surface(FunctionProvider provider, MemorySegment[] caps, Set<String> ext) {
         if (!ext.contains("VK_KHR_win32_surface")) {
-            return false;
+            return;
         }
 
-        return checkFunctions(provider, caps, new int[] {
+        var _ = checkFunctions(provider, caps, new int[] {
             102, 103
         },
             "vkCreateWin32SurfaceKHR", "vkGetPhysicalDeviceWin32PresentationSupportKHR"
         ) || reportMissing("VK", "VK_KHR_win32_surface");
     }
 
-    private static boolean check_KHR_xcb_surface(FunctionProvider provider, long[] caps, Set<String> ext) {
+    private static void check_KHR_xcb_surface(FunctionProvider provider, MemorySegment[] caps, Set<String> ext) {
         if (!ext.contains("VK_KHR_xcb_surface")) {
-            return false;
+            return;
         }
 
-        return checkFunctions(provider, caps, new int[] {
+        var _ = checkFunctions(provider, caps, new int[] {
             104, 105
         },
             "vkCreateXcbSurfaceKHR", "vkGetPhysicalDeviceXcbPresentationSupportKHR"
         ) || reportMissing("VK", "VK_KHR_xcb_surface");
     }
 
-    private static boolean check_KHR_xlib_surface(FunctionProvider provider, long[] caps, Set<String> ext) {
+    private static void check_KHR_xlib_surface(FunctionProvider provider, MemorySegment[] caps, Set<String> ext) {
         if (!ext.contains("VK_KHR_xlib_surface")) {
-            return false;
+            return;
         }
 
-        return checkFunctions(provider, caps, new int[] {
+        var _ = checkFunctions(provider, caps, new int[] {
             106, 107
         },
             "vkCreateXlibSurfaceKHR", "vkGetPhysicalDeviceXlibPresentationSupportKHR"
         ) || reportMissing("VK", "VK_KHR_xlib_surface");
     }
 
-    private static boolean check_MVK_macos_surface(FunctionProvider provider, long[] caps, Set<String> ext) {
+    private static void check_MVK_macos_surface(FunctionProvider provider, MemorySegment[] caps, Set<String> ext) {
         if (!ext.contains("VK_MVK_macos_surface")) {
-            return false;
+            return;
         }
 
-        return checkFunctions(provider, caps, new int[] {
+        var _ = checkFunctions(provider, caps, new int[] {
             108
         },
             "vkCreateMacOSSurfaceMVK"
         ) || reportMissing("VK", "VK_MVK_macos_surface");
     }
 
-    private static boolean check_NV_acquire_winrt_display(FunctionProvider provider, long[] caps, Set<String> ext) {
+    private static void check_NV_acquire_winrt_display(FunctionProvider provider, MemorySegment[] caps, Set<String> ext) {
         if (!ext.contains("VK_NV_acquire_winrt_display")) {
-            return false;
+            return;
         }
 
-        return checkFunctions(provider, caps, new int[] {
+        var _ = checkFunctions(provider, caps, new int[] {
             109, 110
         },
             "vkAcquireWinrtDisplayNV", "vkGetWinrtDisplayNV"
         ) || reportMissing("VK", "VK_NV_acquire_winrt_display");
     }
 
-    private static boolean check_NV_cooperative_matrix(FunctionProvider provider, long[] caps, Set<String> ext) {
+    private static void check_NV_cooperative_matrix(FunctionProvider provider, MemorySegment[] caps, Set<String> ext) {
         if (!ext.contains("VK_NV_cooperative_matrix")) {
-            return false;
+            return;
         }
 
-        return checkFunctions(provider, caps, new int[] {
+        var _ = checkFunctions(provider, caps, new int[] {
             111
         },
             "vkGetPhysicalDeviceCooperativeMatrixPropertiesNV"
         ) || reportMissing("VK", "VK_NV_cooperative_matrix");
     }
 
-    private static boolean check_NV_cooperative_matrix2(FunctionProvider provider, long[] caps, Set<String> ext) {
+    private static void check_NV_cooperative_matrix2(FunctionProvider provider, MemorySegment[] caps, Set<String> ext) {
         if (!ext.contains("VK_NV_cooperative_matrix2")) {
-            return false;
+            return;
         }
 
-        return checkFunctions(provider, caps, new int[] {
+        var _ = checkFunctions(provider, caps, new int[] {
             112
         },
             "vkGetPhysicalDeviceCooperativeMatrixFlexibleDimensionsPropertiesNV"
         ) || reportMissing("VK", "VK_NV_cooperative_matrix2");
     }
 
-    private static boolean check_NV_cooperative_vector(FunctionProvider provider, long[] caps, Set<String> ext) {
+    private static void check_NV_cooperative_vector(FunctionProvider provider, MemorySegment[] caps, Set<String> ext) {
         if (!ext.contains("VK_NV_cooperative_vector")) {
-            return false;
+            return;
         }
 
-        return checkFunctions(provider, caps, new int[] {
+        var _ = checkFunctions(provider, caps, new int[] {
             113
         },
             "vkGetPhysicalDeviceCooperativeVectorPropertiesNV"
         ) || reportMissing("VK", "VK_NV_cooperative_vector");
     }
 
-    private static boolean check_NV_coverage_reduction_mode(FunctionProvider provider, long[] caps, Set<String> ext) {
+    private static void check_NV_coverage_reduction_mode(FunctionProvider provider, MemorySegment[] caps, Set<String> ext) {
         if (!ext.contains("VK_NV_coverage_reduction_mode")) {
-            return false;
+            return;
         }
 
-        return checkFunctions(provider, caps, new int[] {
+        var _ = checkFunctions(provider, caps, new int[] {
             114
         },
             "vkGetPhysicalDeviceSupportedFramebufferMixedSamplesCombinationsNV"
         ) || reportMissing("VK", "VK_NV_coverage_reduction_mode");
     }
 
-    private static boolean check_NV_external_memory_capabilities(FunctionProvider provider, long[] caps, Set<String> ext) {
+    private static void check_NV_external_memory_capabilities(FunctionProvider provider, MemorySegment[] caps, Set<String> ext) {
         if (!ext.contains("VK_NV_external_memory_capabilities")) {
-            return false;
+            return;
         }
 
-        return checkFunctions(provider, caps, new int[] {
+        var _ = checkFunctions(provider, caps, new int[] {
             115
         },
             "vkGetPhysicalDeviceExternalImageFormatPropertiesNV"
         ) || reportMissing("VK", "VK_NV_external_memory_capabilities");
     }
 
-    private static boolean check_NV_optical_flow(FunctionProvider provider, long[] caps, Set<String> ext) {
+    private static void check_NV_optical_flow(FunctionProvider provider, MemorySegment[] caps, Set<String> ext) {
         if (!ext.contains("VK_NV_optical_flow")) {
-            return false;
+            return;
         }
 
-        return checkFunctions(provider, caps, new int[] {
+        var _ = checkFunctions(provider, caps, new int[] {
             116
         },
             "vkGetPhysicalDeviceOpticalFlowImageFormatsNV"
         ) || reportMissing("VK", "VK_NV_optical_flow");
     }
 
-    private static boolean check_SEC_ubm_surface(FunctionProvider provider, long[] caps, Set<String> ext) {
+    private static void check_SEC_ubm_surface(FunctionProvider provider, MemorySegment[] caps, Set<String> ext) {
         if (!ext.contains("VK_SEC_ubm_surface")) {
-            return false;
+            return;
         }
 
-        return checkFunctions(provider, caps, new int[] {
+        var _ = checkFunctions(provider, caps, new int[] {
             117, 118
         },
             "vkCreateUbmSurfaceSEC", "vkGetPhysicalDeviceUbmPresentationSupportSEC"

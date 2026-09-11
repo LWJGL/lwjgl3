@@ -13,7 +13,6 @@ import org.lwjgl.*;
 import org.lwjgl.system.*;
 
 import static org.lwjgl.system.MemoryUtil.*;
-import static org.lwjgl.system.MemoryStack.*;
 
 /**
  * <pre><code>
@@ -43,7 +42,7 @@ public class XrFrustumf extends Struct<XrFrustumf> implements NativeResource {
         XrPosef.createSafe(NULL);
         XrFovf.createSafe(NULL);
 
-        Layout layout = __struct(
+        var layout = __struct(
             __member(XrPosef.SIZEOF, XrPosef.ALIGNOF),
             __member(XrFovf.SIZEOF, XrFovf.ALIGNOF),
             __member(4),
@@ -75,7 +74,8 @@ public class XrFrustumf extends Struct<XrFrustumf> implements NativeResource {
      * <p>The created instance holds a strong reference to the container object.</p>
      */
     public XrFrustumf(ByteBuffer container) {
-        super(memAddress(container), __checkContainer(container, SIZEOF));
+        __checkContainer(container, SIZEOF);
+        super(memAddress(container), container);
     }
 
     @Override
@@ -114,7 +114,6 @@ public class XrFrustumf extends Struct<XrFrustumf> implements NativeResource {
         fov(fov);
         nearZ(nearZ);
         farZ(farZ);
-
         return this;
     }
 
@@ -144,7 +143,7 @@ public class XrFrustumf extends Struct<XrFrustumf> implements NativeResource {
 
     /** Returns a new {@code XrFrustumf} instance allocated with {@link BufferUtils}. */
     public static XrFrustumf create() {
-        ByteBuffer container = BufferUtils.createByteBuffer(SIZEOF);
+        var container = BufferUtils.createByteBuffer(SIZEOF);
         return new XrFrustumf(memAddress(container), container);
     }
 
@@ -182,7 +181,7 @@ public class XrFrustumf extends Struct<XrFrustumf> implements NativeResource {
      * @param capacity the buffer capacity
      */
     public static XrFrustumf.Buffer create(int capacity) {
-        ByteBuffer container = __create(capacity, SIZEOF);
+        var container = __create(capacity, SIZEOF);
         return new Buffer(memAddress(container), container, -1, 0, capacity, capacity);
     }
 
@@ -241,13 +240,13 @@ public class XrFrustumf extends Struct<XrFrustumf> implements NativeResource {
 
     // -----------------------------------
 
-    /** Unsafe version of {@link #pose}. */
+    /** Unsafe version of {@link #pose() pose}. */
     public static XrPosef npose(long struct) { return XrPosef.create(struct + XrFrustumf.POSE); }
-    /** Unsafe version of {@link #fov}. */
+    /** Unsafe version of {@link #fov() fov}. */
     public static XrFovf nfov(long struct) { return XrFovf.create(struct + XrFrustumf.FOV); }
-    /** Unsafe version of {@link #nearZ}. */
+    /** Unsafe version of {@link #nearZ() nearZ}. */
     public static float nnearZ(long struct) { return memGetFloat(struct + XrFrustumf.NEARZ); }
-    /** Unsafe version of {@link #farZ}. */
+    /** Unsafe version of {@link #farZ() farZ}. */
     public static float nfarZ(long struct) { return memGetFloat(struct + XrFrustumf.FARZ); }
 
     /** Unsafe version of {@link #pose(XrPosef) pose}. */

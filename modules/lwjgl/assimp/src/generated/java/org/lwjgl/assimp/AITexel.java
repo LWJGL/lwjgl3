@@ -39,7 +39,7 @@ public class AITexel extends Struct<AITexel> {
         A;
 
     static {
-        Layout layout = __struct(
+        var layout = __struct(
             __member(1),
             __member(1),
             __member(1),
@@ -71,24 +71,21 @@ public class AITexel extends Struct<AITexel> {
      * <p>The created instance holds a strong reference to the container object.</p>
      */
     public AITexel(ByteBuffer container) {
-        super(memAddress(container), __checkContainer(container, SIZEOF));
+        __checkContainer(container, SIZEOF);
+        super(memAddress(container), container);
     }
 
     @Override
     public int sizeof() { return SIZEOF; }
 
     /** @return the value of the {@code b} field. */
-    @NativeType("unsigned char")
-    public byte b() { return nb(address()); }
+    public @NativeType("unsigned char") byte b() { return nb(address()); }
     /** @return the value of the {@code g} field. */
-    @NativeType("unsigned char")
-    public byte g() { return ng(address()); }
+    public @NativeType("unsigned char") byte g() { return ng(address()); }
     /** @return the value of the {@code r} field. */
-    @NativeType("unsigned char")
-    public byte r() { return nr(address()); }
+    public @NativeType("unsigned char") byte r() { return nr(address()); }
     /** @return the value of the {@code a} field. */
-    @NativeType("unsigned char")
-    public byte a() { return na(address()); }
+    public @NativeType("unsigned char") byte a() { return na(address()); }
 
     // -----------------------------------
 
@@ -119,13 +116,13 @@ public class AITexel extends Struct<AITexel> {
 
     // -----------------------------------
 
-    /** Unsafe version of {@link #b}. */
+    /** Unsafe version of {@link #b() b}. */
     public static byte nb(long struct) { return memGetByte(struct + AITexel.B); }
-    /** Unsafe version of {@link #g}. */
+    /** Unsafe version of {@link #g() g}. */
     public static byte ng(long struct) { return memGetByte(struct + AITexel.G); }
-    /** Unsafe version of {@link #r}. */
+    /** Unsafe version of {@link #r() r}. */
     public static byte nr(long struct) { return memGetByte(struct + AITexel.R); }
-    /** Unsafe version of {@link #a}. */
+    /** Unsafe version of {@link #a() a}. */
     public static byte na(long struct) { return memGetByte(struct + AITexel.A); }
 
     // -----------------------------------
@@ -172,17 +169,13 @@ public class AITexel extends Struct<AITexel> {
         }
 
         /** @return the value of the {@code b} field. */
-        @NativeType("unsigned char")
-        public byte b() { return AITexel.nb(address()); }
+        public @NativeType("unsigned char") byte b() { return AITexel.nb(address()); }
         /** @return the value of the {@code g} field. */
-        @NativeType("unsigned char")
-        public byte g() { return AITexel.ng(address()); }
+        public @NativeType("unsigned char") byte g() { return AITexel.ng(address()); }
         /** @return the value of the {@code r} field. */
-        @NativeType("unsigned char")
-        public byte r() { return AITexel.nr(address()); }
+        public @NativeType("unsigned char") byte r() { return AITexel.nr(address()); }
         /** @return the value of the {@code a} field. */
-        @NativeType("unsigned char")
-        public byte a() { return AITexel.na(address()); }
+        public @NativeType("unsigned char") byte a() { return AITexel.na(address()); }
 
     }
 

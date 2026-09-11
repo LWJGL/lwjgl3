@@ -13,7 +13,6 @@ import org.lwjgl.*;
 import org.lwjgl.system.*;
 
 import static org.lwjgl.system.MemoryUtil.*;
-import static org.lwjgl.system.MemoryStack.*;
 
 /**
  * <pre>{@code
@@ -44,7 +43,7 @@ public class VkPhysicalDeviceImageDrmFormatModifierInfoEXT extends Struct<VkPhys
         PQUEUEFAMILYINDICES;
 
     static {
-        Layout layout = __struct(
+        var layout = __struct(
             __member(4),
             __member(POINTER_SIZE),
             __member(8),
@@ -80,30 +79,25 @@ public class VkPhysicalDeviceImageDrmFormatModifierInfoEXT extends Struct<VkPhys
      * <p>The created instance holds a strong reference to the container object.</p>
      */
     public VkPhysicalDeviceImageDrmFormatModifierInfoEXT(ByteBuffer container) {
-        super(memAddress(container), __checkContainer(container, SIZEOF));
+        __checkContainer(container, SIZEOF);
+        super(memAddress(container), container);
     }
 
     @Override
     public int sizeof() { return SIZEOF; }
 
     /** @return the value of the {@code sType} field. */
-    @NativeType("VkStructureType")
-    public int sType() { return nsType(address()); }
+    public @NativeType("VkStructureType") int sType() { return nsType(address()); }
     /** @return the value of the {@code pNext} field. */
-    @NativeType("void const *")
-    public long pNext() { return npNext(address()); }
+    public @NativeType("void const *") long pNext() { return npNext(address()); }
     /** @return the value of the {@code drmFormatModifier} field. */
-    @NativeType("uint64_t")
-    public long drmFormatModifier() { return ndrmFormatModifier(address()); }
+    public @NativeType("uint64_t") long drmFormatModifier() { return ndrmFormatModifier(address()); }
     /** @return the value of the {@code sharingMode} field. */
-    @NativeType("VkSharingMode")
-    public int sharingMode() { return nsharingMode(address()); }
+    public @NativeType("VkSharingMode") int sharingMode() { return nsharingMode(address()); }
     /** @return the value of the {@code queueFamilyIndexCount} field. */
-    @NativeType("uint32_t")
-    public int queueFamilyIndexCount() { return nqueueFamilyIndexCount(address()); }
+    public @NativeType("uint32_t") int queueFamilyIndexCount() { return nqueueFamilyIndexCount(address()); }
     /** @return a {@link IntBuffer} view of the data pointed to by the {@code pQueueFamilyIndices} field. */
-    @NativeType("uint32_t const *")
-    public @Nullable IntBuffer pQueueFamilyIndices() { return npQueueFamilyIndices(address()); }
+    public @Nullable @NativeType("uint32_t const *") IntBuffer pQueueFamilyIndices() { return npQueueFamilyIndices(address()); }
 
     /** Sets the specified value to the {@code sType} field. */
     public VkPhysicalDeviceImageDrmFormatModifierInfoEXT sType(@NativeType("VkStructureType") int value) { nsType(address(), value); return this; }
@@ -135,7 +129,6 @@ public class VkPhysicalDeviceImageDrmFormatModifierInfoEXT extends Struct<VkPhys
         sharingMode(sharingMode);
         queueFamilyIndexCount(queueFamilyIndexCount);
         pQueueFamilyIndices(pQueueFamilyIndices);
-
         return this;
     }
 
@@ -165,7 +158,7 @@ public class VkPhysicalDeviceImageDrmFormatModifierInfoEXT extends Struct<VkPhys
 
     /** Returns a new {@code VkPhysicalDeviceImageDrmFormatModifierInfoEXT} instance allocated with {@link BufferUtils}. */
     public static VkPhysicalDeviceImageDrmFormatModifierInfoEXT create() {
-        ByteBuffer container = BufferUtils.createByteBuffer(SIZEOF);
+        var container = BufferUtils.createByteBuffer(SIZEOF);
         return new VkPhysicalDeviceImageDrmFormatModifierInfoEXT(memAddress(container), container);
     }
 
@@ -203,7 +196,7 @@ public class VkPhysicalDeviceImageDrmFormatModifierInfoEXT extends Struct<VkPhys
      * @param capacity the buffer capacity
      */
     public static VkPhysicalDeviceImageDrmFormatModifierInfoEXT.Buffer create(int capacity) {
-        ByteBuffer container = __create(capacity, SIZEOF);
+        var container = __create(capacity, SIZEOF);
         return new Buffer(memAddress(container), container, -1, 0, capacity, capacity);
     }
 
@@ -262,15 +255,15 @@ public class VkPhysicalDeviceImageDrmFormatModifierInfoEXT extends Struct<VkPhys
 
     // -----------------------------------
 
-    /** Unsafe version of {@link #sType}. */
+    /** Unsafe version of {@link #sType() sType}. */
     public static int nsType(long struct) { return memGetInt(struct + VkPhysicalDeviceImageDrmFormatModifierInfoEXT.STYPE); }
-    /** Unsafe version of {@link #pNext}. */
+    /** Unsafe version of {@link #pNext() pNext}. */
     public static long npNext(long struct) { return memGetAddress(struct + VkPhysicalDeviceImageDrmFormatModifierInfoEXT.PNEXT); }
-    /** Unsafe version of {@link #drmFormatModifier}. */
+    /** Unsafe version of {@link #drmFormatModifier() drmFormatModifier}. */
     public static long ndrmFormatModifier(long struct) { return memGetLong(struct + VkPhysicalDeviceImageDrmFormatModifierInfoEXT.DRMFORMATMODIFIER); }
-    /** Unsafe version of {@link #sharingMode}. */
+    /** Unsafe version of {@link #sharingMode() sharingMode}. */
     public static int nsharingMode(long struct) { return memGetInt(struct + VkPhysicalDeviceImageDrmFormatModifierInfoEXT.SHARINGMODE); }
-    /** Unsafe version of {@link #queueFamilyIndexCount}. */
+    /** Unsafe version of {@link #queueFamilyIndexCount() queueFamilyIndexCount}. */
     public static int nqueueFamilyIndexCount(long struct) { return memGetInt(struct + VkPhysicalDeviceImageDrmFormatModifierInfoEXT.QUEUEFAMILYINDEXCOUNT); }
     /** Unsafe version of {@link #pQueueFamilyIndices() pQueueFamilyIndices}. */
     public static @Nullable IntBuffer npQueueFamilyIndices(long struct) { return memIntBufferSafe(memGetAddress(struct + VkPhysicalDeviceImageDrmFormatModifierInfoEXT.PQUEUEFAMILYINDICES), nqueueFamilyIndexCount(struct)); }
@@ -286,7 +279,12 @@ public class VkPhysicalDeviceImageDrmFormatModifierInfoEXT extends Struct<VkPhys
     /** Sets the specified value to the {@code queueFamilyIndexCount} field of the specified {@code struct}. */
     public static void nqueueFamilyIndexCount(long struct, int value) { memPutInt(struct + VkPhysicalDeviceImageDrmFormatModifierInfoEXT.QUEUEFAMILYINDEXCOUNT, value); }
     /** Unsafe version of {@link #pQueueFamilyIndices(IntBuffer) pQueueFamilyIndices}. */
-    public static void npQueueFamilyIndices(long struct, @Nullable IntBuffer value) { memPutAddress(struct + VkPhysicalDeviceImageDrmFormatModifierInfoEXT.PQUEUEFAMILYINDICES, memAddressSafe(value)); if (value != null) { nqueueFamilyIndexCount(struct, value.remaining()); } }
+    public static void npQueueFamilyIndices(long struct, @Nullable IntBuffer value) {
+        memPutAddress(struct + VkPhysicalDeviceImageDrmFormatModifierInfoEXT.PQUEUEFAMILYINDICES, memAddressSafe(value));
+        if (value != null) {
+            nqueueFamilyIndexCount(struct, value.remaining());
+        }
+    }
 
     // -----------------------------------
 
@@ -332,23 +330,17 @@ public class VkPhysicalDeviceImageDrmFormatModifierInfoEXT extends Struct<VkPhys
         }
 
         /** @return the value of the {@code sType} field. */
-        @NativeType("VkStructureType")
-        public int sType() { return VkPhysicalDeviceImageDrmFormatModifierInfoEXT.nsType(address()); }
+        public @NativeType("VkStructureType") int sType() { return VkPhysicalDeviceImageDrmFormatModifierInfoEXT.nsType(address()); }
         /** @return the value of the {@code pNext} field. */
-        @NativeType("void const *")
-        public long pNext() { return VkPhysicalDeviceImageDrmFormatModifierInfoEXT.npNext(address()); }
+        public @NativeType("void const *") long pNext() { return VkPhysicalDeviceImageDrmFormatModifierInfoEXT.npNext(address()); }
         /** @return the value of the {@code drmFormatModifier} field. */
-        @NativeType("uint64_t")
-        public long drmFormatModifier() { return VkPhysicalDeviceImageDrmFormatModifierInfoEXT.ndrmFormatModifier(address()); }
+        public @NativeType("uint64_t") long drmFormatModifier() { return VkPhysicalDeviceImageDrmFormatModifierInfoEXT.ndrmFormatModifier(address()); }
         /** @return the value of the {@code sharingMode} field. */
-        @NativeType("VkSharingMode")
-        public int sharingMode() { return VkPhysicalDeviceImageDrmFormatModifierInfoEXT.nsharingMode(address()); }
+        public @NativeType("VkSharingMode") int sharingMode() { return VkPhysicalDeviceImageDrmFormatModifierInfoEXT.nsharingMode(address()); }
         /** @return the value of the {@code queueFamilyIndexCount} field. */
-        @NativeType("uint32_t")
-        public int queueFamilyIndexCount() { return VkPhysicalDeviceImageDrmFormatModifierInfoEXT.nqueueFamilyIndexCount(address()); }
+        public @NativeType("uint32_t") int queueFamilyIndexCount() { return VkPhysicalDeviceImageDrmFormatModifierInfoEXT.nqueueFamilyIndexCount(address()); }
         /** @return a {@link IntBuffer} view of the data pointed to by the {@code pQueueFamilyIndices} field. */
-        @NativeType("uint32_t const *")
-        public @Nullable IntBuffer pQueueFamilyIndices() { return VkPhysicalDeviceImageDrmFormatModifierInfoEXT.npQueueFamilyIndices(address()); }
+        public @Nullable @NativeType("uint32_t const *") IntBuffer pQueueFamilyIndices() { return VkPhysicalDeviceImageDrmFormatModifierInfoEXT.npQueueFamilyIndices(address()); }
 
         /** Sets the specified value to the {@code sType} field. */
         public VkPhysicalDeviceImageDrmFormatModifierInfoEXT.Buffer sType(@NativeType("VkStructureType") int value) { VkPhysicalDeviceImageDrmFormatModifierInfoEXT.nsType(address(), value); return this; }

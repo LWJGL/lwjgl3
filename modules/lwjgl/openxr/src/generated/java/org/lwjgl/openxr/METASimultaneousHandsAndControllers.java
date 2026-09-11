@@ -5,12 +5,23 @@
  */
 package org.lwjgl.openxr;
 
-import org.lwjgl.system.*;
+import java.lang.foreign.*;
 
-import static org.lwjgl.system.Checks.*;
-import static org.lwjgl.system.JNI.*;
+import org.lwjgl.system.*;
+import org.lwjgl.system.ffm.*;
+
+import static org.lwjgl.system.ffm.FFM.*;
 
 public class METASimultaneousHandsAndControllers {
+
+    public static final Binding $ = ffmGenerate(Binding.class, XR.LIBRARY_CONFIG);
+
+    @FFMFunctionAddress
+    @FFMPrefix("xr")
+    public interface Binding {
+        int ResumeSimultaneousHandsAndControllersTrackingMETA(MemorySegment __functionAddress, @FFMPointer long session, @FFMPointer long resumeInfo);
+        int PauseSimultaneousHandsAndControllersTrackingMETA(MemorySegment __functionAddress, @FFMPointer long session, @FFMPointer long pauseInfo);
+    }
 
     public static final int XR_META_simultaneous_hands_and_controllers_SPEC_VERSION = 1;
 
@@ -29,16 +40,12 @@ public class METASimultaneousHandsAndControllers {
 
     /** {@code XrResult xrResumeSimultaneousHandsAndControllersTrackingMETA(XrSession session, XrSimultaneousHandsAndControllersTrackingResumeInfoMETA const * resumeInfo)} */
     public static int nxrResumeSimultaneousHandsAndControllersTrackingMETA(XrSession session, long resumeInfo) {
-        long __functionAddress = session.getCapabilities().xrResumeSimultaneousHandsAndControllersTrackingMETA;
-        if (CHECKS) {
-            check(__functionAddress);
-        }
-        return callPPI(session.address(), resumeInfo, __functionAddress);
+        var __functionAddress = session.capabilities().xrResumeSimultaneousHandsAndControllersTrackingMETA;
+        return $.ResumeSimultaneousHandsAndControllersTrackingMETA(__functionAddress, session.address(), resumeInfo);
     }
 
     /** {@code XrResult xrResumeSimultaneousHandsAndControllersTrackingMETA(XrSession session, XrSimultaneousHandsAndControllersTrackingResumeInfoMETA const * resumeInfo)} */
-    @NativeType("XrResult")
-    public static int xrResumeSimultaneousHandsAndControllersTrackingMETA(XrSession session, @NativeType("XrSimultaneousHandsAndControllersTrackingResumeInfoMETA const *") XrSimultaneousHandsAndControllersTrackingResumeInfoMETA resumeInfo) {
+    public static @NativeType("XrResult") int xrResumeSimultaneousHandsAndControllersTrackingMETA(XrSession session, @NativeType("XrSimultaneousHandsAndControllersTrackingResumeInfoMETA const *") XrSimultaneousHandsAndControllersTrackingResumeInfoMETA resumeInfo) {
         return nxrResumeSimultaneousHandsAndControllersTrackingMETA(session, resumeInfo.address());
     }
 
@@ -46,16 +53,12 @@ public class METASimultaneousHandsAndControllers {
 
     /** {@code XrResult xrPauseSimultaneousHandsAndControllersTrackingMETA(XrSession session, XrSimultaneousHandsAndControllersTrackingPauseInfoMETA const * pauseInfo)} */
     public static int nxrPauseSimultaneousHandsAndControllersTrackingMETA(XrSession session, long pauseInfo) {
-        long __functionAddress = session.getCapabilities().xrPauseSimultaneousHandsAndControllersTrackingMETA;
-        if (CHECKS) {
-            check(__functionAddress);
-        }
-        return callPPI(session.address(), pauseInfo, __functionAddress);
+        var __functionAddress = session.capabilities().xrPauseSimultaneousHandsAndControllersTrackingMETA;
+        return $.PauseSimultaneousHandsAndControllersTrackingMETA(__functionAddress, session.address(), pauseInfo);
     }
 
     /** {@code XrResult xrPauseSimultaneousHandsAndControllersTrackingMETA(XrSession session, XrSimultaneousHandsAndControllersTrackingPauseInfoMETA const * pauseInfo)} */
-    @NativeType("XrResult")
-    public static int xrPauseSimultaneousHandsAndControllersTrackingMETA(XrSession session, @NativeType("XrSimultaneousHandsAndControllersTrackingPauseInfoMETA const *") XrSimultaneousHandsAndControllersTrackingPauseInfoMETA pauseInfo) {
+    public static @NativeType("XrResult") int xrPauseSimultaneousHandsAndControllersTrackingMETA(XrSession session, @NativeType("XrSimultaneousHandsAndControllersTrackingPauseInfoMETA const *") XrSimultaneousHandsAndControllersTrackingPauseInfoMETA pauseInfo) {
         return nxrPauseSimultaneousHandsAndControllersTrackingMETA(session, pauseInfo.address());
     }
 

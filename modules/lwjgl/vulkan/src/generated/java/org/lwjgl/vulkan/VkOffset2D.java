@@ -13,7 +13,6 @@ import org.lwjgl.*;
 import org.lwjgl.system.*;
 
 import static org.lwjgl.system.MemoryUtil.*;
-import static org.lwjgl.system.MemoryStack.*;
 
 /**
  * <pre>{@code
@@ -36,7 +35,7 @@ public class VkOffset2D extends Struct<VkOffset2D> implements NativeResource {
         Y;
 
     static {
-        Layout layout = __struct(
+        var layout = __struct(
             __member(4),
             __member(4)
         );
@@ -64,18 +63,17 @@ public class VkOffset2D extends Struct<VkOffset2D> implements NativeResource {
      * <p>The created instance holds a strong reference to the container object.</p>
      */
     public VkOffset2D(ByteBuffer container) {
-        super(memAddress(container), __checkContainer(container, SIZEOF));
+        __checkContainer(container, SIZEOF);
+        super(memAddress(container), container);
     }
 
     @Override
     public int sizeof() { return SIZEOF; }
 
     /** @return the value of the {@code x} field. */
-    @NativeType("int32_t")
-    public int x() { return nx(address()); }
+    public @NativeType("int32_t") int x() { return nx(address()); }
     /** @return the value of the {@code y} field. */
-    @NativeType("int32_t")
-    public int y() { return ny(address()); }
+    public @NativeType("int32_t") int y() { return ny(address()); }
 
     /** Sets the specified value to the {@code x} field. */
     public VkOffset2D x(@NativeType("int32_t") int value) { nx(address(), value); return this; }
@@ -89,7 +87,6 @@ public class VkOffset2D extends Struct<VkOffset2D> implements NativeResource {
     ) {
         x(x);
         y(y);
-
         return this;
     }
 
@@ -119,7 +116,7 @@ public class VkOffset2D extends Struct<VkOffset2D> implements NativeResource {
 
     /** Returns a new {@code VkOffset2D} instance allocated with {@link BufferUtils}. */
     public static VkOffset2D create() {
-        ByteBuffer container = BufferUtils.createByteBuffer(SIZEOF);
+        var container = BufferUtils.createByteBuffer(SIZEOF);
         return new VkOffset2D(memAddress(container), container);
     }
 
@@ -157,7 +154,7 @@ public class VkOffset2D extends Struct<VkOffset2D> implements NativeResource {
      * @param capacity the buffer capacity
      */
     public static VkOffset2D.Buffer create(int capacity) {
-        ByteBuffer container = __create(capacity, SIZEOF);
+        var container = __create(capacity, SIZEOF);
         return new Buffer(memAddress(container), container, -1, 0, capacity, capacity);
     }
 
@@ -216,9 +213,9 @@ public class VkOffset2D extends Struct<VkOffset2D> implements NativeResource {
 
     // -----------------------------------
 
-    /** Unsafe version of {@link #x}. */
+    /** Unsafe version of {@link #x() x}. */
     public static int nx(long struct) { return memGetInt(struct + VkOffset2D.X); }
-    /** Unsafe version of {@link #y}. */
+    /** Unsafe version of {@link #y() y}. */
     public static int ny(long struct) { return memGetInt(struct + VkOffset2D.Y); }
 
     /** Unsafe version of {@link #x(int) x}. */
@@ -270,11 +267,9 @@ public class VkOffset2D extends Struct<VkOffset2D> implements NativeResource {
         }
 
         /** @return the value of the {@code x} field. */
-        @NativeType("int32_t")
-        public int x() { return VkOffset2D.nx(address()); }
+        public @NativeType("int32_t") int x() { return VkOffset2D.nx(address()); }
         /** @return the value of the {@code y} field. */
-        @NativeType("int32_t")
-        public int y() { return VkOffset2D.ny(address()); }
+        public @NativeType("int32_t") int y() { return VkOffset2D.ny(address()); }
 
         /** Sets the specified value to the {@code x} field. */
         public VkOffset2D.Buffer x(@NativeType("int32_t") int value) { VkOffset2D.nx(address(), value); return this; }

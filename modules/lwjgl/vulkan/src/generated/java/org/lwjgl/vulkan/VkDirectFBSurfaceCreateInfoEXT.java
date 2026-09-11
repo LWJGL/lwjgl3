@@ -13,7 +13,6 @@ import org.lwjgl.*;
 import org.lwjgl.system.*;
 
 import static org.lwjgl.system.MemoryUtil.*;
-import static org.lwjgl.system.MemoryStack.*;
 
 /**
  * <pre>{@code
@@ -42,7 +41,7 @@ public class VkDirectFBSurfaceCreateInfoEXT extends Struct<VkDirectFBSurfaceCrea
         SURFACE;
 
     static {
-        Layout layout = __struct(
+        var layout = __struct(
             __member(4),
             __member(POINTER_SIZE),
             __member(4),
@@ -76,27 +75,23 @@ public class VkDirectFBSurfaceCreateInfoEXT extends Struct<VkDirectFBSurfaceCrea
      * <p>The created instance holds a strong reference to the container object.</p>
      */
     public VkDirectFBSurfaceCreateInfoEXT(ByteBuffer container) {
-        super(memAddress(container), __checkContainer(container, SIZEOF));
+        __checkContainer(container, SIZEOF);
+        super(memAddress(container), container);
     }
 
     @Override
     public int sizeof() { return SIZEOF; }
 
     /** @return the value of the {@code sType} field. */
-    @NativeType("VkStructureType")
-    public int sType() { return nsType(address()); }
+    public @NativeType("VkStructureType") int sType() { return nsType(address()); }
     /** @return the value of the {@code pNext} field. */
-    @NativeType("void const *")
-    public long pNext() { return npNext(address()); }
+    public @NativeType("void const *") long pNext() { return npNext(address()); }
     /** @return the value of the {@code flags} field. */
-    @NativeType("VkDirectFBSurfaceCreateFlagsEXT")
-    public int flags() { return nflags(address()); }
+    public @NativeType("VkDirectFBSurfaceCreateFlagsEXT") int flags() { return nflags(address()); }
     /** @return the value of the {@code dfb} field. */
-    @NativeType("IDirectFB *")
-    public long dfb() { return ndfb(address()); }
+    public @NativeType("IDirectFB *") long dfb() { return ndfb(address()); }
     /** @return the value of the {@code surface} field. */
-    @NativeType("IDirectFBSurface *")
-    public long surface() { return nsurface(address()); }
+    public @NativeType("IDirectFBSurface *") long surface() { return nsurface(address()); }
 
     /** Sets the specified value to the {@code sType} field. */
     public VkDirectFBSurfaceCreateInfoEXT sType(@NativeType("VkStructureType") int value) { nsType(address(), value); return this; }
@@ -124,7 +119,6 @@ public class VkDirectFBSurfaceCreateInfoEXT extends Struct<VkDirectFBSurfaceCrea
         flags(flags);
         dfb(dfb);
         surface(surface);
-
         return this;
     }
 
@@ -154,7 +148,7 @@ public class VkDirectFBSurfaceCreateInfoEXT extends Struct<VkDirectFBSurfaceCrea
 
     /** Returns a new {@code VkDirectFBSurfaceCreateInfoEXT} instance allocated with {@link BufferUtils}. */
     public static VkDirectFBSurfaceCreateInfoEXT create() {
-        ByteBuffer container = BufferUtils.createByteBuffer(SIZEOF);
+        var container = BufferUtils.createByteBuffer(SIZEOF);
         return new VkDirectFBSurfaceCreateInfoEXT(memAddress(container), container);
     }
 
@@ -192,7 +186,7 @@ public class VkDirectFBSurfaceCreateInfoEXT extends Struct<VkDirectFBSurfaceCrea
      * @param capacity the buffer capacity
      */
     public static VkDirectFBSurfaceCreateInfoEXT.Buffer create(int capacity) {
-        ByteBuffer container = __create(capacity, SIZEOF);
+        var container = __create(capacity, SIZEOF);
         return new Buffer(memAddress(container), container, -1, 0, capacity, capacity);
     }
 
@@ -251,15 +245,15 @@ public class VkDirectFBSurfaceCreateInfoEXT extends Struct<VkDirectFBSurfaceCrea
 
     // -----------------------------------
 
-    /** Unsafe version of {@link #sType}. */
+    /** Unsafe version of {@link #sType() sType}. */
     public static int nsType(long struct) { return memGetInt(struct + VkDirectFBSurfaceCreateInfoEXT.STYPE); }
-    /** Unsafe version of {@link #pNext}. */
+    /** Unsafe version of {@link #pNext() pNext}. */
     public static long npNext(long struct) { return memGetAddress(struct + VkDirectFBSurfaceCreateInfoEXT.PNEXT); }
-    /** Unsafe version of {@link #flags}. */
+    /** Unsafe version of {@link #flags() flags}. */
     public static int nflags(long struct) { return memGetInt(struct + VkDirectFBSurfaceCreateInfoEXT.FLAGS); }
-    /** Unsafe version of {@link #dfb}. */
+    /** Unsafe version of {@link #dfb() dfb}. */
     public static long ndfb(long struct) { return memGetAddress(struct + VkDirectFBSurfaceCreateInfoEXT.DFB); }
-    /** Unsafe version of {@link #surface}. */
+    /** Unsafe version of {@link #surface() surface}. */
     public static long nsurface(long struct) { return memGetAddress(struct + VkDirectFBSurfaceCreateInfoEXT.SURFACE); }
 
     /** Unsafe version of {@link #sType(int) sType}. */
@@ -317,20 +311,15 @@ public class VkDirectFBSurfaceCreateInfoEXT extends Struct<VkDirectFBSurfaceCrea
         }
 
         /** @return the value of the {@code sType} field. */
-        @NativeType("VkStructureType")
-        public int sType() { return VkDirectFBSurfaceCreateInfoEXT.nsType(address()); }
+        public @NativeType("VkStructureType") int sType() { return VkDirectFBSurfaceCreateInfoEXT.nsType(address()); }
         /** @return the value of the {@code pNext} field. */
-        @NativeType("void const *")
-        public long pNext() { return VkDirectFBSurfaceCreateInfoEXT.npNext(address()); }
+        public @NativeType("void const *") long pNext() { return VkDirectFBSurfaceCreateInfoEXT.npNext(address()); }
         /** @return the value of the {@code flags} field. */
-        @NativeType("VkDirectFBSurfaceCreateFlagsEXT")
-        public int flags() { return VkDirectFBSurfaceCreateInfoEXT.nflags(address()); }
+        public @NativeType("VkDirectFBSurfaceCreateFlagsEXT") int flags() { return VkDirectFBSurfaceCreateInfoEXT.nflags(address()); }
         /** @return the value of the {@code dfb} field. */
-        @NativeType("IDirectFB *")
-        public long dfb() { return VkDirectFBSurfaceCreateInfoEXT.ndfb(address()); }
+        public @NativeType("IDirectFB *") long dfb() { return VkDirectFBSurfaceCreateInfoEXT.ndfb(address()); }
         /** @return the value of the {@code surface} field. */
-        @NativeType("IDirectFBSurface *")
-        public long surface() { return VkDirectFBSurfaceCreateInfoEXT.nsurface(address()); }
+        public @NativeType("IDirectFBSurface *") long surface() { return VkDirectFBSurfaceCreateInfoEXT.nsurface(address()); }
 
         /** Sets the specified value to the {@code sType} field. */
         public VkDirectFBSurfaceCreateInfoEXT.Buffer sType(@NativeType("VkStructureType") int value) { VkDirectFBSurfaceCreateInfoEXT.nsType(address(), value); return this; }

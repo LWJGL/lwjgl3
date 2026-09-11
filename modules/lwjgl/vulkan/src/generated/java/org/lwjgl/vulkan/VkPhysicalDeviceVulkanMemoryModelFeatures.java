@@ -13,7 +13,6 @@ import org.lwjgl.*;
 import org.lwjgl.system.*;
 
 import static org.lwjgl.system.MemoryUtil.*;
-import static org.lwjgl.system.MemoryStack.*;
 
 /**
  * <pre>{@code
@@ -42,7 +41,7 @@ public class VkPhysicalDeviceVulkanMemoryModelFeatures extends Struct<VkPhysical
         VULKANMEMORYMODELAVAILABILITYVISIBILITYCHAINS;
 
     static {
-        Layout layout = __struct(
+        var layout = __struct(
             __member(4),
             __member(POINTER_SIZE),
             __member(4),
@@ -76,27 +75,23 @@ public class VkPhysicalDeviceVulkanMemoryModelFeatures extends Struct<VkPhysical
      * <p>The created instance holds a strong reference to the container object.</p>
      */
     public VkPhysicalDeviceVulkanMemoryModelFeatures(ByteBuffer container) {
-        super(memAddress(container), __checkContainer(container, SIZEOF));
+        __checkContainer(container, SIZEOF);
+        super(memAddress(container), container);
     }
 
     @Override
     public int sizeof() { return SIZEOF; }
 
     /** @return the value of the {@code sType} field. */
-    @NativeType("VkStructureType")
-    public int sType() { return nsType(address()); }
+    public @NativeType("VkStructureType") int sType() { return nsType(address()); }
     /** @return the value of the {@code pNext} field. */
-    @NativeType("void *")
-    public long pNext() { return npNext(address()); }
+    public @NativeType("void *") long pNext() { return npNext(address()); }
     /** @return the value of the {@code vulkanMemoryModel} field. */
-    @NativeType("VkBool32")
-    public boolean vulkanMemoryModel() { return nvulkanMemoryModel(address()) != 0; }
+    public @NativeType("VkBool32") boolean vulkanMemoryModel() { return nvulkanMemoryModel(address()) != 0; }
     /** @return the value of the {@code vulkanMemoryModelDeviceScope} field. */
-    @NativeType("VkBool32")
-    public boolean vulkanMemoryModelDeviceScope() { return nvulkanMemoryModelDeviceScope(address()) != 0; }
+    public @NativeType("VkBool32") boolean vulkanMemoryModelDeviceScope() { return nvulkanMemoryModelDeviceScope(address()) != 0; }
     /** @return the value of the {@code vulkanMemoryModelAvailabilityVisibilityChains} field. */
-    @NativeType("VkBool32")
-    public boolean vulkanMemoryModelAvailabilityVisibilityChains() { return nvulkanMemoryModelAvailabilityVisibilityChains(address()) != 0; }
+    public @NativeType("VkBool32") boolean vulkanMemoryModelAvailabilityVisibilityChains() { return nvulkanMemoryModelAvailabilityVisibilityChains(address()) != 0; }
 
     /** Sets the specified value to the {@code sType} field. */
     public VkPhysicalDeviceVulkanMemoryModelFeatures sType(@NativeType("VkStructureType") int value) { nsType(address(), value); return this; }
@@ -124,7 +119,6 @@ public class VkPhysicalDeviceVulkanMemoryModelFeatures extends Struct<VkPhysical
         vulkanMemoryModel(vulkanMemoryModel);
         vulkanMemoryModelDeviceScope(vulkanMemoryModelDeviceScope);
         vulkanMemoryModelAvailabilityVisibilityChains(vulkanMemoryModelAvailabilityVisibilityChains);
-
         return this;
     }
 
@@ -154,7 +148,7 @@ public class VkPhysicalDeviceVulkanMemoryModelFeatures extends Struct<VkPhysical
 
     /** Returns a new {@code VkPhysicalDeviceVulkanMemoryModelFeatures} instance allocated with {@link BufferUtils}. */
     public static VkPhysicalDeviceVulkanMemoryModelFeatures create() {
-        ByteBuffer container = BufferUtils.createByteBuffer(SIZEOF);
+        var container = BufferUtils.createByteBuffer(SIZEOF);
         return new VkPhysicalDeviceVulkanMemoryModelFeatures(memAddress(container), container);
     }
 
@@ -192,7 +186,7 @@ public class VkPhysicalDeviceVulkanMemoryModelFeatures extends Struct<VkPhysical
      * @param capacity the buffer capacity
      */
     public static VkPhysicalDeviceVulkanMemoryModelFeatures.Buffer create(int capacity) {
-        ByteBuffer container = __create(capacity, SIZEOF);
+        var container = __create(capacity, SIZEOF);
         return new Buffer(memAddress(container), container, -1, 0, capacity, capacity);
     }
 
@@ -251,15 +245,15 @@ public class VkPhysicalDeviceVulkanMemoryModelFeatures extends Struct<VkPhysical
 
     // -----------------------------------
 
-    /** Unsafe version of {@link #sType}. */
+    /** Unsafe version of {@link #sType() sType}. */
     public static int nsType(long struct) { return memGetInt(struct + VkPhysicalDeviceVulkanMemoryModelFeatures.STYPE); }
-    /** Unsafe version of {@link #pNext}. */
+    /** Unsafe version of {@link #pNext() pNext}. */
     public static long npNext(long struct) { return memGetAddress(struct + VkPhysicalDeviceVulkanMemoryModelFeatures.PNEXT); }
-    /** Unsafe version of {@link #vulkanMemoryModel}. */
+    /** Unsafe version of {@link #vulkanMemoryModel() vulkanMemoryModel}. */
     public static int nvulkanMemoryModel(long struct) { return memGetInt(struct + VkPhysicalDeviceVulkanMemoryModelFeatures.VULKANMEMORYMODEL); }
-    /** Unsafe version of {@link #vulkanMemoryModelDeviceScope}. */
+    /** Unsafe version of {@link #vulkanMemoryModelDeviceScope() vulkanMemoryModelDeviceScope}. */
     public static int nvulkanMemoryModelDeviceScope(long struct) { return memGetInt(struct + VkPhysicalDeviceVulkanMemoryModelFeatures.VULKANMEMORYMODELDEVICESCOPE); }
-    /** Unsafe version of {@link #vulkanMemoryModelAvailabilityVisibilityChains}. */
+    /** Unsafe version of {@link #vulkanMemoryModelAvailabilityVisibilityChains() vulkanMemoryModelAvailabilityVisibilityChains}. */
     public static int nvulkanMemoryModelAvailabilityVisibilityChains(long struct) { return memGetInt(struct + VkPhysicalDeviceVulkanMemoryModelFeatures.VULKANMEMORYMODELAVAILABILITYVISIBILITYCHAINS); }
 
     /** Unsafe version of {@link #sType(int) sType}. */
@@ -317,20 +311,15 @@ public class VkPhysicalDeviceVulkanMemoryModelFeatures extends Struct<VkPhysical
         }
 
         /** @return the value of the {@code sType} field. */
-        @NativeType("VkStructureType")
-        public int sType() { return VkPhysicalDeviceVulkanMemoryModelFeatures.nsType(address()); }
+        public @NativeType("VkStructureType") int sType() { return VkPhysicalDeviceVulkanMemoryModelFeatures.nsType(address()); }
         /** @return the value of the {@code pNext} field. */
-        @NativeType("void *")
-        public long pNext() { return VkPhysicalDeviceVulkanMemoryModelFeatures.npNext(address()); }
+        public @NativeType("void *") long pNext() { return VkPhysicalDeviceVulkanMemoryModelFeatures.npNext(address()); }
         /** @return the value of the {@code vulkanMemoryModel} field. */
-        @NativeType("VkBool32")
-        public boolean vulkanMemoryModel() { return VkPhysicalDeviceVulkanMemoryModelFeatures.nvulkanMemoryModel(address()) != 0; }
+        public @NativeType("VkBool32") boolean vulkanMemoryModel() { return VkPhysicalDeviceVulkanMemoryModelFeatures.nvulkanMemoryModel(address()) != 0; }
         /** @return the value of the {@code vulkanMemoryModelDeviceScope} field. */
-        @NativeType("VkBool32")
-        public boolean vulkanMemoryModelDeviceScope() { return VkPhysicalDeviceVulkanMemoryModelFeatures.nvulkanMemoryModelDeviceScope(address()) != 0; }
+        public @NativeType("VkBool32") boolean vulkanMemoryModelDeviceScope() { return VkPhysicalDeviceVulkanMemoryModelFeatures.nvulkanMemoryModelDeviceScope(address()) != 0; }
         /** @return the value of the {@code vulkanMemoryModelAvailabilityVisibilityChains} field. */
-        @NativeType("VkBool32")
-        public boolean vulkanMemoryModelAvailabilityVisibilityChains() { return VkPhysicalDeviceVulkanMemoryModelFeatures.nvulkanMemoryModelAvailabilityVisibilityChains(address()) != 0; }
+        public @NativeType("VkBool32") boolean vulkanMemoryModelAvailabilityVisibilityChains() { return VkPhysicalDeviceVulkanMemoryModelFeatures.nvulkanMemoryModelAvailabilityVisibilityChains(address()) != 0; }
 
         /** Sets the specified value to the {@code sType} field. */
         public VkPhysicalDeviceVulkanMemoryModelFeatures.Buffer sType(@NativeType("VkStructureType") int value) { VkPhysicalDeviceVulkanMemoryModelFeatures.nsType(address(), value); return this; }

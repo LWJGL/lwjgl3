@@ -14,7 +14,6 @@ import org.lwjgl.system.*;
 
 import static org.lwjgl.system.Checks.*;
 import static org.lwjgl.system.MemoryUtil.*;
-import static org.lwjgl.system.MemoryStack.*;
 
 /**
  * <pre><code>
@@ -56,7 +55,7 @@ public class XrPassthroughMeshTransformInfoHTC extends Struct<XrPassthroughMeshT
         XrPosef.createSafe(NULL);
         XrVector3f.createSafe(NULL);
 
-        Layout layout = __struct(
+        var layout = __struct(
             __member(4),
             __member(POINTER_SIZE),
             __member(4),
@@ -100,36 +99,29 @@ public class XrPassthroughMeshTransformInfoHTC extends Struct<XrPassthroughMeshT
      * <p>The created instance holds a strong reference to the container object.</p>
      */
     public XrPassthroughMeshTransformInfoHTC(ByteBuffer container) {
-        super(memAddress(container), __checkContainer(container, SIZEOF));
+        __checkContainer(container, SIZEOF);
+        super(memAddress(container), container);
     }
 
     @Override
     public int sizeof() { return SIZEOF; }
 
     /** @return the value of the {@code type} field. */
-    @NativeType("XrStructureType")
-    public int type() { return ntype(address()); }
+    public @NativeType("XrStructureType") int type() { return ntype(address()); }
     /** @return the value of the {@code next} field. */
-    @NativeType("void const *")
-    public long next() { return nnext(address()); }
+    public @NativeType("void const *") long next() { return nnext(address()); }
     /** @return the value of the {@code vertexCount} field. */
-    @NativeType("uint32_t")
-    public int vertexCount() { return nvertexCount(address()); }
+    public @NativeType("uint32_t") int vertexCount() { return nvertexCount(address()); }
     /** @return a {@link XrVector3f.Buffer} view of the struct array pointed to by the {@code vertices} field. */
-    @NativeType("XrVector3f const *")
-    public XrVector3f.Buffer vertices() { return nvertices(address()); }
+    public @NativeType("XrVector3f const *") XrVector3f.Buffer vertices() { return nvertices(address()); }
     /** @return the value of the {@code indexCount} field. */
-    @NativeType("uint32_t")
-    public int indexCount() { return nindexCount(address()); }
+    public @NativeType("uint32_t") int indexCount() { return nindexCount(address()); }
     /** @return a {@link IntBuffer} view of the data pointed to by the {@code indices} field. */
-    @NativeType("uint32_t const *")
-    public IntBuffer indices() { return nindices(address()); }
+    public @NativeType("uint32_t const *") IntBuffer indices() { return nindices(address()); }
     /** @return the value of the {@code baseSpace} field. */
-    @NativeType("XrSpace")
-    public long baseSpace() { return nbaseSpace(address()); }
+    public @NativeType("XrSpace") long baseSpace() { return nbaseSpace(address()); }
     /** @return the value of the {@code time} field. */
-    @NativeType("XrTime")
-    public long time() { return ntime(address()); }
+    public @NativeType("XrTime") long time() { return ntime(address()); }
     /** @return a {@link XrPosef} view of the {@code pose} field. */
     public XrPosef pose() { return npose(address()); }
     /** @return a {@link XrVector3f} view of the {@code scale} field. */
@@ -177,7 +169,6 @@ public class XrPassthroughMeshTransformInfoHTC extends Struct<XrPassthroughMeshT
         time(time);
         pose(pose);
         scale(scale);
-
         return this;
     }
 
@@ -207,7 +198,7 @@ public class XrPassthroughMeshTransformInfoHTC extends Struct<XrPassthroughMeshT
 
     /** Returns a new {@code XrPassthroughMeshTransformInfoHTC} instance allocated with {@link BufferUtils}. */
     public static XrPassthroughMeshTransformInfoHTC create() {
-        ByteBuffer container = BufferUtils.createByteBuffer(SIZEOF);
+        var container = BufferUtils.createByteBuffer(SIZEOF);
         return new XrPassthroughMeshTransformInfoHTC(memAddress(container), container);
     }
 
@@ -245,7 +236,7 @@ public class XrPassthroughMeshTransformInfoHTC extends Struct<XrPassthroughMeshT
      * @param capacity the buffer capacity
      */
     public static XrPassthroughMeshTransformInfoHTC.Buffer create(int capacity) {
-        ByteBuffer container = __create(capacity, SIZEOF);
+        var container = __create(capacity, SIZEOF);
         return new Buffer(memAddress(container), container, -1, 0, capacity, capacity);
     }
 
@@ -304,25 +295,25 @@ public class XrPassthroughMeshTransformInfoHTC extends Struct<XrPassthroughMeshT
 
     // -----------------------------------
 
-    /** Unsafe version of {@link #type}. */
+    /** Unsafe version of {@link #type() type}. */
     public static int ntype(long struct) { return memGetInt(struct + XrPassthroughMeshTransformInfoHTC.TYPE); }
-    /** Unsafe version of {@link #next}. */
+    /** Unsafe version of {@link #next() next}. */
     public static long nnext(long struct) { return memGetAddress(struct + XrPassthroughMeshTransformInfoHTC.NEXT); }
-    /** Unsafe version of {@link #vertexCount}. */
+    /** Unsafe version of {@link #vertexCount() vertexCount}. */
     public static int nvertexCount(long struct) { return memGetInt(struct + XrPassthroughMeshTransformInfoHTC.VERTEXCOUNT); }
-    /** Unsafe version of {@link #vertices}. */
+    /** Unsafe version of {@link #vertices() vertices}. */
     public static XrVector3f.Buffer nvertices(long struct) { return XrVector3f.create(memGetAddress(struct + XrPassthroughMeshTransformInfoHTC.VERTICES), nvertexCount(struct)); }
-    /** Unsafe version of {@link #indexCount}. */
+    /** Unsafe version of {@link #indexCount() indexCount}. */
     public static int nindexCount(long struct) { return memGetInt(struct + XrPassthroughMeshTransformInfoHTC.INDEXCOUNT); }
     /** Unsafe version of {@link #indices() indices}. */
     public static IntBuffer nindices(long struct) { return memIntBuffer(memGetAddress(struct + XrPassthroughMeshTransformInfoHTC.INDICES), nindexCount(struct)); }
-    /** Unsafe version of {@link #baseSpace}. */
+    /** Unsafe version of {@link #baseSpace() baseSpace}. */
     public static long nbaseSpace(long struct) { return memGetAddress(struct + XrPassthroughMeshTransformInfoHTC.BASESPACE); }
-    /** Unsafe version of {@link #time}. */
+    /** Unsafe version of {@link #time() time}. */
     public static long ntime(long struct) { return memGetLong(struct + XrPassthroughMeshTransformInfoHTC.TIME); }
-    /** Unsafe version of {@link #pose}. */
+    /** Unsafe version of {@link #pose() pose}. */
     public static XrPosef npose(long struct) { return XrPosef.create(struct + XrPassthroughMeshTransformInfoHTC.POSE); }
-    /** Unsafe version of {@link #scale}. */
+    /** Unsafe version of {@link #scale() scale}. */
     public static XrVector3f nscale(long struct) { return XrVector3f.create(struct + XrPassthroughMeshTransformInfoHTC.SCALE); }
 
     /** Unsafe version of {@link #type(int) type}. */
@@ -332,11 +323,17 @@ public class XrPassthroughMeshTransformInfoHTC extends Struct<XrPassthroughMeshT
     /** Sets the specified value to the {@code vertexCount} field of the specified {@code struct}. */
     public static void nvertexCount(long struct, int value) { memPutInt(struct + XrPassthroughMeshTransformInfoHTC.VERTEXCOUNT, value); }
     /** Unsafe version of {@link #vertices(XrVector3f.Buffer) vertices}. */
-    public static void nvertices(long struct, XrVector3f.Buffer value) { memPutAddress(struct + XrPassthroughMeshTransformInfoHTC.VERTICES, value.address()); nvertexCount(struct, value.remaining()); }
+    public static void nvertices(long struct, XrVector3f.Buffer value) {
+        memPutAddress(struct + XrPassthroughMeshTransformInfoHTC.VERTICES, value.address());
+        nvertexCount(struct, value.remaining());
+    }
     /** Sets the specified value to the {@code indexCount} field of the specified {@code struct}. */
     public static void nindexCount(long struct, int value) { memPutInt(struct + XrPassthroughMeshTransformInfoHTC.INDEXCOUNT, value); }
     /** Unsafe version of {@link #indices(IntBuffer) indices}. */
-    public static void nindices(long struct, IntBuffer value) { memPutAddress(struct + XrPassthroughMeshTransformInfoHTC.INDICES, memAddress(value)); nindexCount(struct, value.remaining()); }
+    public static void nindices(long struct, IntBuffer value) {
+        memPutAddress(struct + XrPassthroughMeshTransformInfoHTC.INDICES, memAddress(value));
+        nindexCount(struct, value.remaining());
+    }
     /** Unsafe version of {@link #baseSpace(XrSpace) baseSpace}. */
     public static void nbaseSpace(long struct, XrSpace value) { memPutAddress(struct + XrPassthroughMeshTransformInfoHTC.BASESPACE, value.address()); }
     /** Unsafe version of {@link #time(long) time}. */
@@ -401,29 +398,21 @@ public class XrPassthroughMeshTransformInfoHTC extends Struct<XrPassthroughMeshT
         }
 
         /** @return the value of the {@code type} field. */
-        @NativeType("XrStructureType")
-        public int type() { return XrPassthroughMeshTransformInfoHTC.ntype(address()); }
+        public @NativeType("XrStructureType") int type() { return XrPassthroughMeshTransformInfoHTC.ntype(address()); }
         /** @return the value of the {@code next} field. */
-        @NativeType("void const *")
-        public long next() { return XrPassthroughMeshTransformInfoHTC.nnext(address()); }
+        public @NativeType("void const *") long next() { return XrPassthroughMeshTransformInfoHTC.nnext(address()); }
         /** @return the value of the {@code vertexCount} field. */
-        @NativeType("uint32_t")
-        public int vertexCount() { return XrPassthroughMeshTransformInfoHTC.nvertexCount(address()); }
+        public @NativeType("uint32_t") int vertexCount() { return XrPassthroughMeshTransformInfoHTC.nvertexCount(address()); }
         /** @return a {@link XrVector3f.Buffer} view of the struct array pointed to by the {@code vertices} field. */
-        @NativeType("XrVector3f const *")
-        public XrVector3f.Buffer vertices() { return XrPassthroughMeshTransformInfoHTC.nvertices(address()); }
+        public @NativeType("XrVector3f const *") XrVector3f.Buffer vertices() { return XrPassthroughMeshTransformInfoHTC.nvertices(address()); }
         /** @return the value of the {@code indexCount} field. */
-        @NativeType("uint32_t")
-        public int indexCount() { return XrPassthroughMeshTransformInfoHTC.nindexCount(address()); }
+        public @NativeType("uint32_t") int indexCount() { return XrPassthroughMeshTransformInfoHTC.nindexCount(address()); }
         /** @return a {@link IntBuffer} view of the data pointed to by the {@code indices} field. */
-        @NativeType("uint32_t const *")
-        public IntBuffer indices() { return XrPassthroughMeshTransformInfoHTC.nindices(address()); }
+        public @NativeType("uint32_t const *") IntBuffer indices() { return XrPassthroughMeshTransformInfoHTC.nindices(address()); }
         /** @return the value of the {@code baseSpace} field. */
-        @NativeType("XrSpace")
-        public long baseSpace() { return XrPassthroughMeshTransformInfoHTC.nbaseSpace(address()); }
+        public @NativeType("XrSpace") long baseSpace() { return XrPassthroughMeshTransformInfoHTC.nbaseSpace(address()); }
         /** @return the value of the {@code time} field. */
-        @NativeType("XrTime")
-        public long time() { return XrPassthroughMeshTransformInfoHTC.ntime(address()); }
+        public @NativeType("XrTime") long time() { return XrPassthroughMeshTransformInfoHTC.ntime(address()); }
         /** @return a {@link XrPosef} view of the {@code pose} field. */
         public XrPosef pose() { return XrPassthroughMeshTransformInfoHTC.npose(address()); }
         /** @return a {@link XrVector3f} view of the {@code scale} field. */

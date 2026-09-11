@@ -8,41 +8,31 @@ package org.lwjgl.util.freetype;
 import org.jspecify.annotations.*;
 
 import org.lwjgl.system.*;
+import org.lwjgl.system.ffm.*;
 
 import static org.lwjgl.system.MemoryUtil.*;
+import static org.lwjgl.system.ffm.FFM.*;
 
 /** Callback function: {@link #invoke FT_Raster_SetModeFunc} */
-public abstract class FT_Raster_SetModeFunc extends Callback implements FT_Raster_SetModeFuncI {
+@FunctionalInterface
+@NativeType("FT_Raster_SetModeFunc")
+public interface FT_Raster_SetModeFunc extends Callback {
 
-    /**
-     * Creates a {@code FT_Raster_SetModeFunc} instance from the specified function pointer.
-     *
-     * @return the new {@code FT_Raster_SetModeFunc}
-     */
-    public static FT_Raster_SetModeFunc create(long functionPointer) { return create(Callback.get(functionPointer), functionPointer); }
+    UpcallBinder<FT_Raster_SetModeFunc> $ = ffmUpcall(FT_Raster_SetModeFunc.class, FreeType.LazyInit.BINDER_CONFIG);
+
+    @Override
+    default UpcallBinder<FT_Raster_SetModeFunc> binder() { return $; }
+
+    /** Creates a {@code FT_Raster_SetModeFunc} instance from the specified function pointer. */
+    static FT_Raster_SetModeFunc create(long functionPointer) { return $.container(Upcalls.get(functionPointer), functionPointer); }
 
     /** Like {@link #create(long) create}, but returns {@code null} if {@code functionPointer} is {@code NULL}. */
-    public static @Nullable FT_Raster_SetModeFunc createSafe(long functionPointer) { return functionPointer == NULL ? null : create(functionPointer); }
+    static @Nullable FT_Raster_SetModeFunc createSafe(long functionPointer) { return functionPointer == NULL ? null : create(functionPointer); }
 
-    /** Creates a {@code FT_Raster_SetModeFunc} instance that delegates to the specified {@code FT_Raster_SetModeFuncI} instance. */
-    public static FT_Raster_SetModeFunc create(FT_Raster_SetModeFuncI instance) { return create(instance, instance.address()); }
+    /** Creates a {@code FT_Raster_SetModeFunc} instance that delegates to the specified callback. */
+    static FT_Raster_SetModeFunc create(FT_Raster_SetModeFunc instance) { return $.container(instance, instance.address()); }
 
-    private static FT_Raster_SetModeFunc create(FT_Raster_SetModeFuncI instance, long functionPointer) {
-        return instance instanceof FT_Raster_SetModeFunc
-            ? (FT_Raster_SetModeFunc)instance
-            : new FT_Raster_SetModeFunc(functionPointer) {
-                @Override public int invoke(long raster, long mode, long args) {
-                    return instance.invoke(raster, mode, args);
-                }
-            };
-    }
-
-    protected FT_Raster_SetModeFunc() {
-        super(DESCRIPTOR);
-    }
-
-    FT_Raster_SetModeFunc(long functionPointer) {
-        super(functionPointer);
-    }
+    /** {@code int (* FT_Raster_SetModeFunc) (FT_Raster raster, unsigned long mode, void * args)} */
+    int invoke(@FFMPointer @NativeType("FT_Raster") long raster, @FFMCLong @FFMUnsigned @NativeType("unsigned long") long mode, @FFMPointer @NativeType("void *") long args);
 
 }

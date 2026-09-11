@@ -13,7 +13,6 @@ import org.lwjgl.*;
 import org.lwjgl.system.*;
 
 import static org.lwjgl.system.MemoryUtil.*;
-import static org.lwjgl.system.MemoryStack.*;
 
 /**
  * <pre><code>
@@ -42,7 +41,7 @@ public class XrSceneComponentMSFT extends Struct<XrSceneComponentMSFT> implement
     static {
         XrUuidMSFT.createSafe(NULL);
 
-        Layout layout = __struct(
+        var layout = __struct(
             __member(4),
             __member(XrUuidMSFT.SIZEOF, XrUuidMSFT.ALIGNOF),
             __member(XrUuidMSFT.SIZEOF, XrUuidMSFT.ALIGNOF),
@@ -74,22 +73,21 @@ public class XrSceneComponentMSFT extends Struct<XrSceneComponentMSFT> implement
      * <p>The created instance holds a strong reference to the container object.</p>
      */
     public XrSceneComponentMSFT(ByteBuffer container) {
-        super(memAddress(container), __checkContainer(container, SIZEOF));
+        __checkContainer(container, SIZEOF);
+        super(memAddress(container), container);
     }
 
     @Override
     public int sizeof() { return SIZEOF; }
 
     /** @return the value of the {@code componentType} field. */
-    @NativeType("XrSceneComponentTypeMSFT")
-    public int componentType() { return ncomponentType(address()); }
+    public @NativeType("XrSceneComponentTypeMSFT") int componentType() { return ncomponentType(address()); }
     /** @return a {@link XrUuidMSFT} view of the {@code id} field. */
     public XrUuidMSFT id() { return nid(address()); }
     /** @return a {@link XrUuidMSFT} view of the {@code parentId} field. */
     public XrUuidMSFT parentId() { return nparentId(address()); }
     /** @return the value of the {@code updateTime} field. */
-    @NativeType("XrTime")
-    public long updateTime() { return nupdateTime(address()); }
+    public @NativeType("XrTime") long updateTime() { return nupdateTime(address()); }
 
     /** Sets the specified value to the {@code componentType} field. */
     public XrSceneComponentMSFT componentType(@NativeType("XrSceneComponentTypeMSFT") int value) { ncomponentType(address(), value); return this; }
@@ -115,7 +113,6 @@ public class XrSceneComponentMSFT extends Struct<XrSceneComponentMSFT> implement
         id(id);
         parentId(parentId);
         updateTime(updateTime);
-
         return this;
     }
 
@@ -145,7 +142,7 @@ public class XrSceneComponentMSFT extends Struct<XrSceneComponentMSFT> implement
 
     /** Returns a new {@code XrSceneComponentMSFT} instance allocated with {@link BufferUtils}. */
     public static XrSceneComponentMSFT create() {
-        ByteBuffer container = BufferUtils.createByteBuffer(SIZEOF);
+        var container = BufferUtils.createByteBuffer(SIZEOF);
         return new XrSceneComponentMSFT(memAddress(container), container);
     }
 
@@ -183,7 +180,7 @@ public class XrSceneComponentMSFT extends Struct<XrSceneComponentMSFT> implement
      * @param capacity the buffer capacity
      */
     public static XrSceneComponentMSFT.Buffer create(int capacity) {
-        ByteBuffer container = __create(capacity, SIZEOF);
+        var container = __create(capacity, SIZEOF);
         return new Buffer(memAddress(container), container, -1, 0, capacity, capacity);
     }
 
@@ -242,13 +239,13 @@ public class XrSceneComponentMSFT extends Struct<XrSceneComponentMSFT> implement
 
     // -----------------------------------
 
-    /** Unsafe version of {@link #componentType}. */
+    /** Unsafe version of {@link #componentType() componentType}. */
     public static int ncomponentType(long struct) { return memGetInt(struct + XrSceneComponentMSFT.COMPONENTTYPE); }
-    /** Unsafe version of {@link #id}. */
+    /** Unsafe version of {@link #id() id}. */
     public static XrUuidMSFT nid(long struct) { return XrUuidMSFT.create(struct + XrSceneComponentMSFT.ID); }
-    /** Unsafe version of {@link #parentId}. */
+    /** Unsafe version of {@link #parentId() parentId}. */
     public static XrUuidMSFT nparentId(long struct) { return XrUuidMSFT.create(struct + XrSceneComponentMSFT.PARENTID); }
-    /** Unsafe version of {@link #updateTime}. */
+    /** Unsafe version of {@link #updateTime() updateTime}. */
     public static long nupdateTime(long struct) { return memGetLong(struct + XrSceneComponentMSFT.UPDATETIME); }
 
     /** Unsafe version of {@link #componentType(int) componentType}. */
@@ -304,15 +301,13 @@ public class XrSceneComponentMSFT extends Struct<XrSceneComponentMSFT> implement
         }
 
         /** @return the value of the {@code componentType} field. */
-        @NativeType("XrSceneComponentTypeMSFT")
-        public int componentType() { return XrSceneComponentMSFT.ncomponentType(address()); }
+        public @NativeType("XrSceneComponentTypeMSFT") int componentType() { return XrSceneComponentMSFT.ncomponentType(address()); }
         /** @return a {@link XrUuidMSFT} view of the {@code id} field. */
         public XrUuidMSFT id() { return XrSceneComponentMSFT.nid(address()); }
         /** @return a {@link XrUuidMSFT} view of the {@code parentId} field. */
         public XrUuidMSFT parentId() { return XrSceneComponentMSFT.nparentId(address()); }
         /** @return the value of the {@code updateTime} field. */
-        @NativeType("XrTime")
-        public long updateTime() { return XrSceneComponentMSFT.nupdateTime(address()); }
+        public @NativeType("XrTime") long updateTime() { return XrSceneComponentMSFT.nupdateTime(address()); }
 
         /** Sets the specified value to the {@code componentType} field. */
         public XrSceneComponentMSFT.Buffer componentType(@NativeType("XrSceneComponentTypeMSFT") int value) { XrSceneComponentMSFT.ncomponentType(address(), value); return this; }

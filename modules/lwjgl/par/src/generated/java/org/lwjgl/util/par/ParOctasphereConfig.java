@@ -13,7 +13,6 @@ import org.lwjgl.*;
 import org.lwjgl.system.*;
 
 import static org.lwjgl.system.MemoryUtil.*;
-import static org.lwjgl.system.MemoryStack.*;
 
 /**
  * <pre>{@code
@@ -47,7 +46,7 @@ public class ParOctasphereConfig extends Struct<ParOctasphereConfig> implements 
         NORMALS_MODE;
 
     static {
-        Layout layout = __struct(
+        var layout = __struct(
             __member(4),
             __member(4),
             __member(4),
@@ -85,7 +84,8 @@ public class ParOctasphereConfig extends Struct<ParOctasphereConfig> implements 
      * <p>The created instance holds a strong reference to the container object.</p>
      */
     public ParOctasphereConfig(ByteBuffer container) {
-        super(memAddress(container), __checkContainer(container, SIZEOF));
+        __checkContainer(container, SIZEOF);
+        super(memAddress(container), container);
     }
 
     @Override
@@ -102,11 +102,9 @@ public class ParOctasphereConfig extends Struct<ParOctasphereConfig> implements 
     /** @return the value of the {@code num_subdivisions} field. */
     public int num_subdivisions() { return nnum_subdivisions(address()); }
     /** @return the value of the {@code uv_mode} field. */
-    @NativeType("par_octasphere_uv_mode")
-    public int uv_mode() { return nuv_mode(address()); }
+    public @NativeType("par_octasphere_uv_mode") int uv_mode() { return nuv_mode(address()); }
     /** @return the value of the {@code normals_mode} field. */
-    @NativeType("par_octasphere_normals_mode")
-    public int normals_mode() { return nnormals_mode(address()); }
+    public @NativeType("par_octasphere_normals_mode") int normals_mode() { return nnormals_mode(address()); }
 
     /** Sets the specified value to the {@code corner_radius} field. */
     public ParOctasphereConfig corner_radius(float value) { ncorner_radius(address(), value); return this; }
@@ -140,7 +138,6 @@ public class ParOctasphereConfig extends Struct<ParOctasphereConfig> implements 
         num_subdivisions(num_subdivisions);
         uv_mode(uv_mode);
         normals_mode(normals_mode);
-
         return this;
     }
 
@@ -170,7 +167,7 @@ public class ParOctasphereConfig extends Struct<ParOctasphereConfig> implements 
 
     /** Returns a new {@code ParOctasphereConfig} instance allocated with {@link BufferUtils}. */
     public static ParOctasphereConfig create() {
-        ByteBuffer container = BufferUtils.createByteBuffer(SIZEOF);
+        var container = BufferUtils.createByteBuffer(SIZEOF);
         return new ParOctasphereConfig(memAddress(container), container);
     }
 
@@ -208,7 +205,7 @@ public class ParOctasphereConfig extends Struct<ParOctasphereConfig> implements 
      * @param capacity the buffer capacity
      */
     public static ParOctasphereConfig.Buffer create(int capacity) {
-        ByteBuffer container = __create(capacity, SIZEOF);
+        var container = __create(capacity, SIZEOF);
         return new Buffer(memAddress(container), container, -1, 0, capacity, capacity);
     }
 
@@ -267,19 +264,19 @@ public class ParOctasphereConfig extends Struct<ParOctasphereConfig> implements 
 
     // -----------------------------------
 
-    /** Unsafe version of {@link #corner_radius}. */
+    /** Unsafe version of {@link #corner_radius() corner_radius}. */
     public static float ncorner_radius(long struct) { return memGetFloat(struct + ParOctasphereConfig.CORNER_RADIUS); }
-    /** Unsafe version of {@link #width}. */
+    /** Unsafe version of {@link #width() width}. */
     public static float nwidth(long struct) { return memGetFloat(struct + ParOctasphereConfig.WIDTH); }
-    /** Unsafe version of {@link #height}. */
+    /** Unsafe version of {@link #height() height}. */
     public static float nheight(long struct) { return memGetFloat(struct + ParOctasphereConfig.HEIGHT); }
-    /** Unsafe version of {@link #depth}. */
+    /** Unsafe version of {@link #depth() depth}. */
     public static float ndepth(long struct) { return memGetFloat(struct + ParOctasphereConfig.DEPTH); }
-    /** Unsafe version of {@link #num_subdivisions}. */
+    /** Unsafe version of {@link #num_subdivisions() num_subdivisions}. */
     public static int nnum_subdivisions(long struct) { return memGetInt(struct + ParOctasphereConfig.NUM_SUBDIVISIONS); }
-    /** Unsafe version of {@link #uv_mode}. */
+    /** Unsafe version of {@link #uv_mode() uv_mode}. */
     public static int nuv_mode(long struct) { return memGetInt(struct + ParOctasphereConfig.UV_MODE); }
-    /** Unsafe version of {@link #normals_mode}. */
+    /** Unsafe version of {@link #normals_mode() normals_mode}. */
     public static int nnormals_mode(long struct) { return memGetInt(struct + ParOctasphereConfig.NORMALS_MODE); }
 
     /** Unsafe version of {@link #corner_radius(float) corner_radius}. */
@@ -351,11 +348,9 @@ public class ParOctasphereConfig extends Struct<ParOctasphereConfig> implements 
         /** @return the value of the {@code num_subdivisions} field. */
         public int num_subdivisions() { return ParOctasphereConfig.nnum_subdivisions(address()); }
         /** @return the value of the {@code uv_mode} field. */
-        @NativeType("par_octasphere_uv_mode")
-        public int uv_mode() { return ParOctasphereConfig.nuv_mode(address()); }
+        public @NativeType("par_octasphere_uv_mode") int uv_mode() { return ParOctasphereConfig.nuv_mode(address()); }
         /** @return the value of the {@code normals_mode} field. */
-        @NativeType("par_octasphere_normals_mode")
-        public int normals_mode() { return ParOctasphereConfig.nnormals_mode(address()); }
+        public @NativeType("par_octasphere_normals_mode") int normals_mode() { return ParOctasphereConfig.nnormals_mode(address()); }
 
         /** Sets the specified value to the {@code corner_radius} field. */
         public ParOctasphereConfig.Buffer corner_radius(float value) { ParOctasphereConfig.ncorner_radius(address(), value); return this; }

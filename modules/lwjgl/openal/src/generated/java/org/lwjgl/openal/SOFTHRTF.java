@@ -7,15 +7,26 @@ package org.lwjgl.openal;
 
 import org.jspecify.annotations.*;
 
+import java.lang.foreign.*;
 import java.nio.*;
 
 import org.lwjgl.system.*;
+import org.lwjgl.system.ffm.*;
 
 import static org.lwjgl.system.Checks.*;
-import static org.lwjgl.system.JNI.*;
 import static org.lwjgl.system.MemoryUtil.*;
+import static org.lwjgl.system.ffm.FFM.*;
 
 public class SOFTHRTF {
+
+    public static final Binding $ = ffmGenerate(Binding.class, ALC.LIBRARY_CONFIG);
+
+    @FFMFunctionAddress
+    @FFMPrefix("alc")
+    public interface Binding {
+        @FFMPointer long GetStringiSOFT(MemorySegment __functionAddress, @FFMPointer long device, int paramName, int index);
+        boolean ResetDeviceSOFT(MemorySegment __functionAddress, @FFMPointer long device, @FFMNullable @FFMPointer long attrList);
+    }
 
     public static final int ALC_HRTF_SOFT = 0x1992;
 
@@ -45,18 +56,13 @@ public class SOFTHRTF {
 
     /** {@code ALCchar const * alcGetStringiSOFT(ALCdevice * device, ALCenum paramName, ALCsizei index)} */
     public static long nalcGetStringiSOFT(long device, int paramName, int index) {
-		long __functionAddress = ALC.getICD().alcGetStringiSOFT;
-        if (CHECKS) {
-            check(__functionAddress);
-            check(device);
-        }
-        return invokePP(device, paramName, index, __functionAddress);
+        var __functionAddress = ALC.getICD().alcGetStringiSOFT;
+        return $.GetStringiSOFT(__functionAddress, device, paramName, index);
     }
 
     /** {@code ALCchar const * alcGetStringiSOFT(ALCdevice * device, ALCenum paramName, ALCsizei index)} */
-    @NativeType("ALCchar const *")
-    public static @Nullable String alcGetStringiSOFT(@NativeType("ALCdevice *") long device, @NativeType("ALCenum") int paramName, @NativeType("ALCsizei") int index) {
-        long __result = nalcGetStringiSOFT(device, paramName, index);
+    public static @Nullable @NativeType("ALCchar const *") String alcGetStringiSOFT(@NativeType("ALCdevice *") long device, @NativeType("ALCenum") int paramName, @NativeType("ALCsizei") int index) {
+        var __result = nalcGetStringiSOFT(device, paramName, index);
         return memUTF8Safe(__result);
     }
 
@@ -64,33 +70,16 @@ public class SOFTHRTF {
 
     /** {@code ALCboolean alcResetDeviceSOFT(ALCdevice * device, ALCint const * attrList)} */
     public static boolean nalcResetDeviceSOFT(long device, long attrList) {
-		long __functionAddress = ALC.getICD().alcResetDeviceSOFT;
-        if (CHECKS) {
-            check(__functionAddress);
-            check(device);
-        }
-        return invokePPZ(device, attrList, __functionAddress);
+        var __functionAddress = ALC.getICD().alcResetDeviceSOFT;
+        return $.ResetDeviceSOFT(__functionAddress, device, attrList);
     }
 
     /** {@code ALCboolean alcResetDeviceSOFT(ALCdevice * device, ALCint const * attrList)} */
-    @NativeType("ALCboolean")
-    public static boolean alcResetDeviceSOFT(@NativeType("ALCdevice *") long device, @NativeType("ALCint const *") @Nullable IntBuffer attrList) {
+    public static @NativeType("ALCboolean") boolean alcResetDeviceSOFT(@NativeType("ALCdevice *") long device, @Nullable @NativeType("ALCint const *") IntBuffer attrList) {
         if (CHECKS) {
             checkNTSafe(attrList);
         }
         return nalcResetDeviceSOFT(device, memAddressSafe(attrList));
-    }
-
-    /** {@code ALCboolean alcResetDeviceSOFT(ALCdevice * device, ALCint const * attrList)} */
-    @NativeType("ALCboolean")
-    public static boolean alcResetDeviceSOFT(@NativeType("ALCdevice *") long device, @NativeType("ALCint const *") int @Nullable [] attrList) {
-		long __functionAddress = ALC.getICD().alcResetDeviceSOFT;
-        if (CHECKS) {
-            check(__functionAddress);
-            check(device);
-            checkNTSafe(attrList);
-        }
-        return invokePPZ(device, attrList, __functionAddress);
     }
 
 }

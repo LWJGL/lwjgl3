@@ -13,7 +13,6 @@ import org.lwjgl.*;
 import org.lwjgl.system.*;
 
 import static org.lwjgl.system.MemoryUtil.*;
-import static org.lwjgl.system.MemoryStack.*;
 
 /**
  * <pre>{@code
@@ -41,7 +40,7 @@ public class CLDevicePCIBusInfoKHR extends Struct<CLDevicePCIBusInfoKHR> impleme
         PCI_FUNCTION;
 
     static {
-        Layout layout = __struct(
+        var layout = __struct(
             __member(4),
             __member(4),
             __member(4),
@@ -73,24 +72,21 @@ public class CLDevicePCIBusInfoKHR extends Struct<CLDevicePCIBusInfoKHR> impleme
      * <p>The created instance holds a strong reference to the container object.</p>
      */
     public CLDevicePCIBusInfoKHR(ByteBuffer container) {
-        super(memAddress(container), __checkContainer(container, SIZEOF));
+        __checkContainer(container, SIZEOF);
+        super(memAddress(container), container);
     }
 
     @Override
     public int sizeof() { return SIZEOF; }
 
     /** @return the value of the {@code pci_domain} field. */
-    @NativeType("cl_uint")
-    public int pci_domain() { return npci_domain(address()); }
+    public @NativeType("cl_uint") int pci_domain() { return npci_domain(address()); }
     /** @return the value of the {@code pci_bus} field. */
-    @NativeType("cl_uint")
-    public int pci_bus() { return npci_bus(address()); }
+    public @NativeType("cl_uint") int pci_bus() { return npci_bus(address()); }
     /** @return the value of the {@code pci_device} field. */
-    @NativeType("cl_uint")
-    public int pci_device() { return npci_device(address()); }
+    public @NativeType("cl_uint") int pci_device() { return npci_device(address()); }
     /** @return the value of the {@code pci_function} field. */
-    @NativeType("cl_uint")
-    public int pci_function() { return npci_function(address()); }
+    public @NativeType("cl_uint") int pci_function() { return npci_function(address()); }
 
     // -----------------------------------
 
@@ -106,7 +102,7 @@ public class CLDevicePCIBusInfoKHR extends Struct<CLDevicePCIBusInfoKHR> impleme
 
     /** Returns a new {@code CLDevicePCIBusInfoKHR} instance allocated with {@link BufferUtils}. */
     public static CLDevicePCIBusInfoKHR create() {
-        ByteBuffer container = BufferUtils.createByteBuffer(SIZEOF);
+        var container = BufferUtils.createByteBuffer(SIZEOF);
         return new CLDevicePCIBusInfoKHR(memAddress(container), container);
     }
 
@@ -144,7 +140,7 @@ public class CLDevicePCIBusInfoKHR extends Struct<CLDevicePCIBusInfoKHR> impleme
      * @param capacity the buffer capacity
      */
     public static CLDevicePCIBusInfoKHR.Buffer create(int capacity) {
-        ByteBuffer container = __create(capacity, SIZEOF);
+        var container = __create(capacity, SIZEOF);
         return new Buffer(memAddress(container), container, -1, 0, capacity, capacity);
     }
 
@@ -203,13 +199,13 @@ public class CLDevicePCIBusInfoKHR extends Struct<CLDevicePCIBusInfoKHR> impleme
 
     // -----------------------------------
 
-    /** Unsafe version of {@link #pci_domain}. */
+    /** Unsafe version of {@link #pci_domain() pci_domain}. */
     public static int npci_domain(long struct) { return memGetInt(struct + CLDevicePCIBusInfoKHR.PCI_DOMAIN); }
-    /** Unsafe version of {@link #pci_bus}. */
+    /** Unsafe version of {@link #pci_bus() pci_bus}. */
     public static int npci_bus(long struct) { return memGetInt(struct + CLDevicePCIBusInfoKHR.PCI_BUS); }
-    /** Unsafe version of {@link #pci_device}. */
+    /** Unsafe version of {@link #pci_device() pci_device}. */
     public static int npci_device(long struct) { return memGetInt(struct + CLDevicePCIBusInfoKHR.PCI_DEVICE); }
-    /** Unsafe version of {@link #pci_function}. */
+    /** Unsafe version of {@link #pci_function() pci_function}. */
     public static int npci_function(long struct) { return memGetInt(struct + CLDevicePCIBusInfoKHR.PCI_FUNCTION); }
 
     // -----------------------------------
@@ -256,17 +252,13 @@ public class CLDevicePCIBusInfoKHR extends Struct<CLDevicePCIBusInfoKHR> impleme
         }
 
         /** @return the value of the {@code pci_domain} field. */
-        @NativeType("cl_uint")
-        public int pci_domain() { return CLDevicePCIBusInfoKHR.npci_domain(address()); }
+        public @NativeType("cl_uint") int pci_domain() { return CLDevicePCIBusInfoKHR.npci_domain(address()); }
         /** @return the value of the {@code pci_bus} field. */
-        @NativeType("cl_uint")
-        public int pci_bus() { return CLDevicePCIBusInfoKHR.npci_bus(address()); }
+        public @NativeType("cl_uint") int pci_bus() { return CLDevicePCIBusInfoKHR.npci_bus(address()); }
         /** @return the value of the {@code pci_device} field. */
-        @NativeType("cl_uint")
-        public int pci_device() { return CLDevicePCIBusInfoKHR.npci_device(address()); }
+        public @NativeType("cl_uint") int pci_device() { return CLDevicePCIBusInfoKHR.npci_device(address()); }
         /** @return the value of the {@code pci_function} field. */
-        @NativeType("cl_uint")
-        public int pci_function() { return CLDevicePCIBusInfoKHR.npci_function(address()); }
+        public @NativeType("cl_uint") int pci_function() { return CLDevicePCIBusInfoKHR.npci_function(address()); }
 
     }
 

@@ -14,9 +14,6 @@ import org.lwjgl.system.*;
 
 import static org.lwjgl.system.Checks.*;
 import static org.lwjgl.system.MemoryUtil.*;
-import static org.lwjgl.system.MemoryStack.*;
-
-import org.lwjgl.system.windows.*;
 
 /**
  * <pre>{@code
@@ -43,7 +40,7 @@ public class XrGraphicsBindingOpenGLWin32KHR extends Struct<XrGraphicsBindingOpe
         HGLRC;
 
     static {
-        Layout layout = __struct(
+        var layout = __struct(
             __member(4),
             __member(POINTER_SIZE),
             __member(POINTER_SIZE),
@@ -75,24 +72,21 @@ public class XrGraphicsBindingOpenGLWin32KHR extends Struct<XrGraphicsBindingOpe
      * <p>The created instance holds a strong reference to the container object.</p>
      */
     public XrGraphicsBindingOpenGLWin32KHR(ByteBuffer container) {
-        super(memAddress(container), __checkContainer(container, SIZEOF));
+        __checkContainer(container, SIZEOF);
+        super(memAddress(container), container);
     }
 
     @Override
     public int sizeof() { return SIZEOF; }
 
     /** @return the value of the {@code type} field. */
-    @NativeType("XrStructureType")
-    public int type() { return ntype(address()); }
+    public @NativeType("XrStructureType") int type() { return ntype(address()); }
     /** @return the value of the {@code next} field. */
-    @NativeType("void const *")
-    public long next() { return nnext(address()); }
+    public @NativeType("void const *") long next() { return nnext(address()); }
     /** @return the value of the {@code hDC} field. */
-    @NativeType("HDC")
-    public long hDC() { return nhDC(address()); }
+    public @NativeType("HDC") long hDC() { return nhDC(address()); }
     /** @return the value of the {@code hGLRC} field. */
-    @NativeType("HGLRC")
-    public long hGLRC() { return nhGLRC(address()); }
+    public @NativeType("HGLRC") long hGLRC() { return nhGLRC(address()); }
 
     /** Sets the specified value to the {@code type} field. */
     public XrGraphicsBindingOpenGLWin32KHR type(@NativeType("XrStructureType") int value) { ntype(address(), value); return this; }
@@ -116,7 +110,6 @@ public class XrGraphicsBindingOpenGLWin32KHR extends Struct<XrGraphicsBindingOpe
         next(next);
         hDC(hDC);
         hGLRC(hGLRC);
-
         return this;
     }
 
@@ -146,7 +139,7 @@ public class XrGraphicsBindingOpenGLWin32KHR extends Struct<XrGraphicsBindingOpe
 
     /** Returns a new {@code XrGraphicsBindingOpenGLWin32KHR} instance allocated with {@link BufferUtils}. */
     public static XrGraphicsBindingOpenGLWin32KHR create() {
-        ByteBuffer container = BufferUtils.createByteBuffer(SIZEOF);
+        var container = BufferUtils.createByteBuffer(SIZEOF);
         return new XrGraphicsBindingOpenGLWin32KHR(memAddress(container), container);
     }
 
@@ -184,7 +177,7 @@ public class XrGraphicsBindingOpenGLWin32KHR extends Struct<XrGraphicsBindingOpe
      * @param capacity the buffer capacity
      */
     public static XrGraphicsBindingOpenGLWin32KHR.Buffer create(int capacity) {
-        ByteBuffer container = __create(capacity, SIZEOF);
+        var container = __create(capacity, SIZEOF);
         return new Buffer(memAddress(container), container, -1, 0, capacity, capacity);
     }
 
@@ -243,13 +236,13 @@ public class XrGraphicsBindingOpenGLWin32KHR extends Struct<XrGraphicsBindingOpe
 
     // -----------------------------------
 
-    /** Unsafe version of {@link #type}. */
+    /** Unsafe version of {@link #type() type}. */
     public static int ntype(long struct) { return memGetInt(struct + XrGraphicsBindingOpenGLWin32KHR.TYPE); }
-    /** Unsafe version of {@link #next}. */
+    /** Unsafe version of {@link #next() next}. */
     public static long nnext(long struct) { return memGetAddress(struct + XrGraphicsBindingOpenGLWin32KHR.NEXT); }
-    /** Unsafe version of {@link #hDC}. */
+    /** Unsafe version of {@link #hDC() hDC}. */
     public static long nhDC(long struct) { return memGetAddress(struct + XrGraphicsBindingOpenGLWin32KHR.HDC); }
-    /** Unsafe version of {@link #hGLRC}. */
+    /** Unsafe version of {@link #hGLRC() hGLRC}. */
     public static long nhGLRC(long struct) { return memGetAddress(struct + XrGraphicsBindingOpenGLWin32KHR.HGLRC); }
 
     /** Unsafe version of {@link #type(int) type}. */
@@ -315,17 +308,13 @@ public class XrGraphicsBindingOpenGLWin32KHR extends Struct<XrGraphicsBindingOpe
         }
 
         /** @return the value of the {@code type} field. */
-        @NativeType("XrStructureType")
-        public int type() { return XrGraphicsBindingOpenGLWin32KHR.ntype(address()); }
+        public @NativeType("XrStructureType") int type() { return XrGraphicsBindingOpenGLWin32KHR.ntype(address()); }
         /** @return the value of the {@code next} field. */
-        @NativeType("void const *")
-        public long next() { return XrGraphicsBindingOpenGLWin32KHR.nnext(address()); }
+        public @NativeType("void const *") long next() { return XrGraphicsBindingOpenGLWin32KHR.nnext(address()); }
         /** @return the value of the {@code hDC} field. */
-        @NativeType("HDC")
-        public long hDC() { return XrGraphicsBindingOpenGLWin32KHR.nhDC(address()); }
+        public @NativeType("HDC") long hDC() { return XrGraphicsBindingOpenGLWin32KHR.nhDC(address()); }
         /** @return the value of the {@code hGLRC} field. */
-        @NativeType("HGLRC")
-        public long hGLRC() { return XrGraphicsBindingOpenGLWin32KHR.nhGLRC(address()); }
+        public @NativeType("HGLRC") long hGLRC() { return XrGraphicsBindingOpenGLWin32KHR.nhGLRC(address()); }
 
         /** Sets the specified value to the {@code type} field. */
         public XrGraphicsBindingOpenGLWin32KHR.Buffer type(@NativeType("XrStructureType") int value) { XrGraphicsBindingOpenGLWin32KHR.ntype(address(), value); return this; }

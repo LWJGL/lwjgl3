@@ -61,16 +61,14 @@ public class ARBTransformFeedback2 {
     }
 
     /** {@code void glGenTransformFeedbacks(GLsizei n, GLuint * ids)} */
-    @NativeType("void")
-    public static int glGenTransformFeedbacks() {
+    public static @NativeType("void") int glGenTransformFeedbacks() {
         return GL40C.glGenTransformFeedbacks();
     }
 
     // --- [ glIsTransformFeedback ] ---
 
     /** {@code GLboolean glIsTransformFeedback(GLuint id)} */
-    @NativeType("GLboolean")
-    public static boolean glIsTransformFeedback(@NativeType("GLuint") int id) {
+    public static @NativeType("GLboolean") boolean glIsTransformFeedback(@NativeType("GLuint") int id) {
         return GL40C.glIsTransformFeedback(id);
     }
 
@@ -93,16 +91,6 @@ public class ARBTransformFeedback2 {
     /** {@code void glDrawTransformFeedback(GLenum mode, GLuint id)} */
     public static void glDrawTransformFeedback(@NativeType("GLenum") int mode, @NativeType("GLuint") int id) {
         GL40C.glDrawTransformFeedback(mode, id);
-    }
-
-    /** {@code void glDeleteTransformFeedbacks(GLsizei n, GLuint const * ids)} */
-    public static void glDeleteTransformFeedbacks(@NativeType("GLuint const *") int[] ids) {
-        GL40C.glDeleteTransformFeedbacks(ids);
-    }
-
-    /** {@code void glGenTransformFeedbacks(GLsizei n, GLuint * ids)} */
-    public static void glGenTransformFeedbacks(@NativeType("GLuint *") int[] ids) {
-        GL40C.glGenTransformFeedbacks(ids);
     }
 
 }

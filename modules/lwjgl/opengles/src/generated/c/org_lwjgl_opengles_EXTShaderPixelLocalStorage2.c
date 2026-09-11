@@ -6,9 +6,9 @@
 #include "common_tools.h"
 #include "opengles.h"
 
-typedef void (APIENTRY *glFramebufferPixelLocalStorageSizeEXTPROC) (jint, jint);
-typedef jint (APIENTRY *glGetFramebufferPixelLocalStorageSizeEXTPROC) (jint);
-typedef void (APIENTRY *glClearPixelLocalStorageuiEXTPROC) (jint, jint, uintptr_t);
+typedef void (*glFramebufferPixelLocalStorageSizeEXTPROC) (jint, jint);
+typedef jint (*glGetFramebufferPixelLocalStorageSizeEXTPROC) (jint);
+typedef void (*glClearPixelLocalStorageuiEXTPROC) (jint, jint, uintptr_t);
 
 EXTERN_C_ENTER
 
@@ -24,7 +24,7 @@ JNIEXPORT jint JNICALL Java_org_lwjgl_opengles_EXTShaderPixelLocalStorage2_glGet
     return glGetFramebufferPixelLocalStorageSizeEXT(target);
 }
 
-JNIEXPORT void JNICALL Java_org_lwjgl_opengles_EXTShaderPixelLocalStorage2_nglClearPixelLocalStorageuiEXT__IIJ(JNIEnv *__env, jclass clazz, jint offset, jint n, jlong valuesAddress) {
+JNIEXPORT void JNICALL Java_org_lwjgl_opengles_EXTShaderPixelLocalStorage2_nglClearPixelLocalStorageuiEXT(JNIEnv *__env, jclass clazz, jint offset, jint n, jlong valuesAddress) {
     glClearPixelLocalStorageuiEXTPROC glClearPixelLocalStorageuiEXT = (glClearPixelLocalStorageuiEXTPROC)tlsGetFunction(546);
     uintptr_t values = (uintptr_t)valuesAddress;
     UNUSED_PARAM(clazz)

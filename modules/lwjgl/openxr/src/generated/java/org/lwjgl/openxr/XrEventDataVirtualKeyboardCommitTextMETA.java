@@ -12,10 +12,8 @@ import java.nio.*;
 import org.lwjgl.*;
 import org.lwjgl.system.*;
 
-import static org.lwjgl.system.MemoryUtil.*;
-import static org.lwjgl.system.MemoryStack.*;
-
 import static org.lwjgl.openxr.METAVirtualKeyboard.*;
+import static org.lwjgl.system.MemoryUtil.*;
 
 /**
  * <pre>{@code
@@ -42,7 +40,7 @@ public class XrEventDataVirtualKeyboardCommitTextMETA extends Struct<XrEventData
         TEXT;
 
     static {
-        Layout layout = __struct(
+        var layout = __struct(
             __member(4),
             __member(POINTER_SIZE),
             __member(POINTER_SIZE),
@@ -74,27 +72,23 @@ public class XrEventDataVirtualKeyboardCommitTextMETA extends Struct<XrEventData
      * <p>The created instance holds a strong reference to the container object.</p>
      */
     public XrEventDataVirtualKeyboardCommitTextMETA(ByteBuffer container) {
-        super(memAddress(container), __checkContainer(container, SIZEOF));
+        __checkContainer(container, SIZEOF);
+        super(memAddress(container), container);
     }
 
     @Override
     public int sizeof() { return SIZEOF; }
 
     /** @return the value of the {@code type} field. */
-    @NativeType("XrStructureType")
-    public int type() { return ntype(address()); }
+    public @NativeType("XrStructureType") int type() { return ntype(address()); }
     /** @return the value of the {@code next} field. */
-    @NativeType("void const *")
-    public long next() { return nnext(address()); }
+    public @NativeType("void const *") long next() { return nnext(address()); }
     /** @return the value of the {@code keyboard} field. */
-    @NativeType("XrVirtualKeyboardMETA")
-    public long keyboard() { return nkeyboard(address()); }
+    public @NativeType("XrVirtualKeyboardMETA") long keyboard() { return nkeyboard(address()); }
     /** @return a {@link ByteBuffer} view of the {@code text} field. */
-    @NativeType("char[XR_MAX_VIRTUAL_KEYBOARD_COMMIT_TEXT_SIZE_META]")
-    public ByteBuffer text() { return ntext(address()); }
+    public @NativeType("char[XR_MAX_VIRTUAL_KEYBOARD_COMMIT_TEXT_SIZE_META]") ByteBuffer text() { return ntext(address()); }
     /** @return the null-terminated string stored in the {@code text} field. */
-    @NativeType("char[XR_MAX_VIRTUAL_KEYBOARD_COMMIT_TEXT_SIZE_META]")
-    public String textString() { return ntextString(address()); }
+    public @NativeType("char[XR_MAX_VIRTUAL_KEYBOARD_COMMIT_TEXT_SIZE_META]") String textString() { return ntextString(address()); }
 
     /** Sets the specified value to the {@code type} field. */
     public XrEventDataVirtualKeyboardCommitTextMETA type(@NativeType("XrStructureType") int value) { ntype(address(), value); return this; }
@@ -110,7 +104,6 @@ public class XrEventDataVirtualKeyboardCommitTextMETA extends Struct<XrEventData
     ) {
         type(type);
         next(next);
-
         return this;
     }
 
@@ -140,7 +133,7 @@ public class XrEventDataVirtualKeyboardCommitTextMETA extends Struct<XrEventData
 
     /** Returns a new {@code XrEventDataVirtualKeyboardCommitTextMETA} instance allocated with {@link BufferUtils}. */
     public static XrEventDataVirtualKeyboardCommitTextMETA create() {
-        ByteBuffer container = BufferUtils.createByteBuffer(SIZEOF);
+        var container = BufferUtils.createByteBuffer(SIZEOF);
         return new XrEventDataVirtualKeyboardCommitTextMETA(memAddress(container), container);
     }
 
@@ -183,7 +176,7 @@ public class XrEventDataVirtualKeyboardCommitTextMETA extends Struct<XrEventData
      * @param capacity the buffer capacity
      */
     public static XrEventDataVirtualKeyboardCommitTextMETA.Buffer create(int capacity) {
-        ByteBuffer container = __create(capacity, SIZEOF);
+        var container = __create(capacity, SIZEOF);
         return new Buffer(memAddress(container), container, -1, 0, capacity, capacity);
     }
 
@@ -247,15 +240,15 @@ public class XrEventDataVirtualKeyboardCommitTextMETA extends Struct<XrEventData
 
     // -----------------------------------
 
-    /** Unsafe version of {@link #type}. */
+    /** Unsafe version of {@link #type() type}. */
     public static int ntype(long struct) { return memGetInt(struct + XrEventDataVirtualKeyboardCommitTextMETA.TYPE); }
-    /** Unsafe version of {@link #next}. */
+    /** Unsafe version of {@link #next() next}. */
     public static long nnext(long struct) { return memGetAddress(struct + XrEventDataVirtualKeyboardCommitTextMETA.NEXT); }
-    /** Unsafe version of {@link #keyboard}. */
+    /** Unsafe version of {@link #keyboard() keyboard}. */
     public static long nkeyboard(long struct) { return memGetAddress(struct + XrEventDataVirtualKeyboardCommitTextMETA.KEYBOARD); }
-    /** Unsafe version of {@link #text}. */
+    /** Unsafe version of {@link #text() text}. */
     public static ByteBuffer ntext(long struct) { return memByteBuffer(struct + XrEventDataVirtualKeyboardCommitTextMETA.TEXT, XR_MAX_VIRTUAL_KEYBOARD_COMMIT_TEXT_SIZE_META); }
-    /** Unsafe version of {@link #textString}. */
+    /** Unsafe version of {@link #textString() textString}. */
     public static String ntextString(long struct) { return memUTF8(struct + XrEventDataVirtualKeyboardCommitTextMETA.TEXT); }
 
     /** Unsafe version of {@link #type(int) type}. */
@@ -307,20 +300,15 @@ public class XrEventDataVirtualKeyboardCommitTextMETA extends Struct<XrEventData
         }
 
         /** @return the value of the {@code type} field. */
-        @NativeType("XrStructureType")
-        public int type() { return XrEventDataVirtualKeyboardCommitTextMETA.ntype(address()); }
+        public @NativeType("XrStructureType") int type() { return XrEventDataVirtualKeyboardCommitTextMETA.ntype(address()); }
         /** @return the value of the {@code next} field. */
-        @NativeType("void const *")
-        public long next() { return XrEventDataVirtualKeyboardCommitTextMETA.nnext(address()); }
+        public @NativeType("void const *") long next() { return XrEventDataVirtualKeyboardCommitTextMETA.nnext(address()); }
         /** @return the value of the {@code keyboard} field. */
-        @NativeType("XrVirtualKeyboardMETA")
-        public long keyboard() { return XrEventDataVirtualKeyboardCommitTextMETA.nkeyboard(address()); }
+        public @NativeType("XrVirtualKeyboardMETA") long keyboard() { return XrEventDataVirtualKeyboardCommitTextMETA.nkeyboard(address()); }
         /** @return a {@link ByteBuffer} view of the {@code text} field. */
-        @NativeType("char[XR_MAX_VIRTUAL_KEYBOARD_COMMIT_TEXT_SIZE_META]")
-        public ByteBuffer text() { return XrEventDataVirtualKeyboardCommitTextMETA.ntext(address()); }
+        public @NativeType("char[XR_MAX_VIRTUAL_KEYBOARD_COMMIT_TEXT_SIZE_META]") ByteBuffer text() { return XrEventDataVirtualKeyboardCommitTextMETA.ntext(address()); }
         /** @return the null-terminated string stored in the {@code text} field. */
-        @NativeType("char[XR_MAX_VIRTUAL_KEYBOARD_COMMIT_TEXT_SIZE_META]")
-        public String textString() { return XrEventDataVirtualKeyboardCommitTextMETA.ntextString(address()); }
+        public @NativeType("char[XR_MAX_VIRTUAL_KEYBOARD_COMMIT_TEXT_SIZE_META]") String textString() { return XrEventDataVirtualKeyboardCommitTextMETA.ntextString(address()); }
 
         /** Sets the specified value to the {@code type} field. */
         public XrEventDataVirtualKeyboardCommitTextMETA.Buffer type(@NativeType("XrStructureType") int value) { XrEventDataVirtualKeyboardCommitTextMETA.ntype(address(), value); return this; }

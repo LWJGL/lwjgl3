@@ -13,7 +13,6 @@ import org.lwjgl.*;
 import org.lwjgl.system.*;
 
 import static org.lwjgl.system.MemoryUtil.*;
-import static org.lwjgl.system.MemoryStack.*;
 
 /**
  * <pre>{@code
@@ -40,7 +39,7 @@ public class XrVirtualKeyboardAnimationStateMETA extends Struct<XrVirtualKeyboar
         FRACTION;
 
     static {
-        Layout layout = __struct(
+        var layout = __struct(
             __member(4),
             __member(POINTER_SIZE),
             __member(4),
@@ -72,21 +71,19 @@ public class XrVirtualKeyboardAnimationStateMETA extends Struct<XrVirtualKeyboar
      * <p>The created instance holds a strong reference to the container object.</p>
      */
     public XrVirtualKeyboardAnimationStateMETA(ByteBuffer container) {
-        super(memAddress(container), __checkContainer(container, SIZEOF));
+        __checkContainer(container, SIZEOF);
+        super(memAddress(container), container);
     }
 
     @Override
     public int sizeof() { return SIZEOF; }
 
     /** @return the value of the {@code type} field. */
-    @NativeType("XrStructureType")
-    public int type() { return ntype(address()); }
+    public @NativeType("XrStructureType") int type() { return ntype(address()); }
     /** @return the value of the {@code next} field. */
-    @NativeType("void *")
-    public long next() { return nnext(address()); }
+    public @NativeType("void *") long next() { return nnext(address()); }
     /** @return the value of the {@code animationIndex} field. */
-    @NativeType("int32_t")
-    public int animationIndex() { return nanimationIndex(address()); }
+    public @NativeType("int32_t") int animationIndex() { return nanimationIndex(address()); }
     /** @return the value of the {@code fraction} field. */
     public float fraction() { return nfraction(address()); }
 
@@ -112,7 +109,6 @@ public class XrVirtualKeyboardAnimationStateMETA extends Struct<XrVirtualKeyboar
         next(next);
         animationIndex(animationIndex);
         fraction(fraction);
-
         return this;
     }
 
@@ -142,7 +138,7 @@ public class XrVirtualKeyboardAnimationStateMETA extends Struct<XrVirtualKeyboar
 
     /** Returns a new {@code XrVirtualKeyboardAnimationStateMETA} instance allocated with {@link BufferUtils}. */
     public static XrVirtualKeyboardAnimationStateMETA create() {
-        ByteBuffer container = BufferUtils.createByteBuffer(SIZEOF);
+        var container = BufferUtils.createByteBuffer(SIZEOF);
         return new XrVirtualKeyboardAnimationStateMETA(memAddress(container), container);
     }
 
@@ -180,7 +176,7 @@ public class XrVirtualKeyboardAnimationStateMETA extends Struct<XrVirtualKeyboar
      * @param capacity the buffer capacity
      */
     public static XrVirtualKeyboardAnimationStateMETA.Buffer create(int capacity) {
-        ByteBuffer container = __create(capacity, SIZEOF);
+        var container = __create(capacity, SIZEOF);
         return new Buffer(memAddress(container), container, -1, 0, capacity, capacity);
     }
 
@@ -239,13 +235,13 @@ public class XrVirtualKeyboardAnimationStateMETA extends Struct<XrVirtualKeyboar
 
     // -----------------------------------
 
-    /** Unsafe version of {@link #type}. */
+    /** Unsafe version of {@link #type() type}. */
     public static int ntype(long struct) { return memGetInt(struct + XrVirtualKeyboardAnimationStateMETA.TYPE); }
-    /** Unsafe version of {@link #next}. */
+    /** Unsafe version of {@link #next() next}. */
     public static long nnext(long struct) { return memGetAddress(struct + XrVirtualKeyboardAnimationStateMETA.NEXT); }
-    /** Unsafe version of {@link #animationIndex}. */
+    /** Unsafe version of {@link #animationIndex() animationIndex}. */
     public static int nanimationIndex(long struct) { return memGetInt(struct + XrVirtualKeyboardAnimationStateMETA.ANIMATIONINDEX); }
-    /** Unsafe version of {@link #fraction}. */
+    /** Unsafe version of {@link #fraction() fraction}. */
     public static float nfraction(long struct) { return memGetFloat(struct + XrVirtualKeyboardAnimationStateMETA.FRACTION); }
 
     /** Unsafe version of {@link #type(int) type}. */
@@ -301,14 +297,11 @@ public class XrVirtualKeyboardAnimationStateMETA extends Struct<XrVirtualKeyboar
         }
 
         /** @return the value of the {@code type} field. */
-        @NativeType("XrStructureType")
-        public int type() { return XrVirtualKeyboardAnimationStateMETA.ntype(address()); }
+        public @NativeType("XrStructureType") int type() { return XrVirtualKeyboardAnimationStateMETA.ntype(address()); }
         /** @return the value of the {@code next} field. */
-        @NativeType("void *")
-        public long next() { return XrVirtualKeyboardAnimationStateMETA.nnext(address()); }
+        public @NativeType("void *") long next() { return XrVirtualKeyboardAnimationStateMETA.nnext(address()); }
         /** @return the value of the {@code animationIndex} field. */
-        @NativeType("int32_t")
-        public int animationIndex() { return XrVirtualKeyboardAnimationStateMETA.nanimationIndex(address()); }
+        public @NativeType("int32_t") int animationIndex() { return XrVirtualKeyboardAnimationStateMETA.nanimationIndex(address()); }
         /** @return the value of the {@code fraction} field. */
         public float fraction() { return XrVirtualKeyboardAnimationStateMETA.nfraction(address()); }
 

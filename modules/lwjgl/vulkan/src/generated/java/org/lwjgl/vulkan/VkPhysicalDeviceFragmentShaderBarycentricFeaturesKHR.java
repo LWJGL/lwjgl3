@@ -13,7 +13,6 @@ import org.lwjgl.*;
 import org.lwjgl.system.*;
 
 import static org.lwjgl.system.MemoryUtil.*;
-import static org.lwjgl.system.MemoryStack.*;
 
 /**
  * <pre>{@code
@@ -38,7 +37,7 @@ public class VkPhysicalDeviceFragmentShaderBarycentricFeaturesKHR extends Struct
         FRAGMENTSHADERBARYCENTRIC;
 
     static {
-        Layout layout = __struct(
+        var layout = __struct(
             __member(4),
             __member(POINTER_SIZE),
             __member(4)
@@ -68,21 +67,19 @@ public class VkPhysicalDeviceFragmentShaderBarycentricFeaturesKHR extends Struct
      * <p>The created instance holds a strong reference to the container object.</p>
      */
     public VkPhysicalDeviceFragmentShaderBarycentricFeaturesKHR(ByteBuffer container) {
-        super(memAddress(container), __checkContainer(container, SIZEOF));
+        __checkContainer(container, SIZEOF);
+        super(memAddress(container), container);
     }
 
     @Override
     public int sizeof() { return SIZEOF; }
 
     /** @return the value of the {@code sType} field. */
-    @NativeType("VkStructureType")
-    public int sType() { return nsType(address()); }
+    public @NativeType("VkStructureType") int sType() { return nsType(address()); }
     /** @return the value of the {@code pNext} field. */
-    @NativeType("void *")
-    public long pNext() { return npNext(address()); }
+    public @NativeType("void *") long pNext() { return npNext(address()); }
     /** @return the value of the {@code fragmentShaderBarycentric} field. */
-    @NativeType("VkBool32")
-    public boolean fragmentShaderBarycentric() { return nfragmentShaderBarycentric(address()) != 0; }
+    public @NativeType("VkBool32") boolean fragmentShaderBarycentric() { return nfragmentShaderBarycentric(address()) != 0; }
 
     /** Sets the specified value to the {@code sType} field. */
     public VkPhysicalDeviceFragmentShaderBarycentricFeaturesKHR sType(@NativeType("VkStructureType") int value) { nsType(address(), value); return this; }
@@ -102,7 +99,6 @@ public class VkPhysicalDeviceFragmentShaderBarycentricFeaturesKHR extends Struct
         sType(sType);
         pNext(pNext);
         fragmentShaderBarycentric(fragmentShaderBarycentric);
-
         return this;
     }
 
@@ -132,7 +128,7 @@ public class VkPhysicalDeviceFragmentShaderBarycentricFeaturesKHR extends Struct
 
     /** Returns a new {@code VkPhysicalDeviceFragmentShaderBarycentricFeaturesKHR} instance allocated with {@link BufferUtils}. */
     public static VkPhysicalDeviceFragmentShaderBarycentricFeaturesKHR create() {
-        ByteBuffer container = BufferUtils.createByteBuffer(SIZEOF);
+        var container = BufferUtils.createByteBuffer(SIZEOF);
         return new VkPhysicalDeviceFragmentShaderBarycentricFeaturesKHR(memAddress(container), container);
     }
 
@@ -170,7 +166,7 @@ public class VkPhysicalDeviceFragmentShaderBarycentricFeaturesKHR extends Struct
      * @param capacity the buffer capacity
      */
     public static VkPhysicalDeviceFragmentShaderBarycentricFeaturesKHR.Buffer create(int capacity) {
-        ByteBuffer container = __create(capacity, SIZEOF);
+        var container = __create(capacity, SIZEOF);
         return new Buffer(memAddress(container), container, -1, 0, capacity, capacity);
     }
 
@@ -229,11 +225,11 @@ public class VkPhysicalDeviceFragmentShaderBarycentricFeaturesKHR extends Struct
 
     // -----------------------------------
 
-    /** Unsafe version of {@link #sType}. */
+    /** Unsafe version of {@link #sType() sType}. */
     public static int nsType(long struct) { return memGetInt(struct + VkPhysicalDeviceFragmentShaderBarycentricFeaturesKHR.STYPE); }
-    /** Unsafe version of {@link #pNext}. */
+    /** Unsafe version of {@link #pNext() pNext}. */
     public static long npNext(long struct) { return memGetAddress(struct + VkPhysicalDeviceFragmentShaderBarycentricFeaturesKHR.PNEXT); }
-    /** Unsafe version of {@link #fragmentShaderBarycentric}. */
+    /** Unsafe version of {@link #fragmentShaderBarycentric() fragmentShaderBarycentric}. */
     public static int nfragmentShaderBarycentric(long struct) { return memGetInt(struct + VkPhysicalDeviceFragmentShaderBarycentricFeaturesKHR.FRAGMENTSHADERBARYCENTRIC); }
 
     /** Unsafe version of {@link #sType(int) sType}. */
@@ -287,14 +283,11 @@ public class VkPhysicalDeviceFragmentShaderBarycentricFeaturesKHR extends Struct
         }
 
         /** @return the value of the {@code sType} field. */
-        @NativeType("VkStructureType")
-        public int sType() { return VkPhysicalDeviceFragmentShaderBarycentricFeaturesKHR.nsType(address()); }
+        public @NativeType("VkStructureType") int sType() { return VkPhysicalDeviceFragmentShaderBarycentricFeaturesKHR.nsType(address()); }
         /** @return the value of the {@code pNext} field. */
-        @NativeType("void *")
-        public long pNext() { return VkPhysicalDeviceFragmentShaderBarycentricFeaturesKHR.npNext(address()); }
+        public @NativeType("void *") long pNext() { return VkPhysicalDeviceFragmentShaderBarycentricFeaturesKHR.npNext(address()); }
         /** @return the value of the {@code fragmentShaderBarycentric} field. */
-        @NativeType("VkBool32")
-        public boolean fragmentShaderBarycentric() { return VkPhysicalDeviceFragmentShaderBarycentricFeaturesKHR.nfragmentShaderBarycentric(address()) != 0; }
+        public @NativeType("VkBool32") boolean fragmentShaderBarycentric() { return VkPhysicalDeviceFragmentShaderBarycentricFeaturesKHR.nfragmentShaderBarycentric(address()) != 0; }
 
         /** Sets the specified value to the {@code sType} field. */
         public VkPhysicalDeviceFragmentShaderBarycentricFeaturesKHR.Buffer sType(@NativeType("VkStructureType") int value) { VkPhysicalDeviceFragmentShaderBarycentricFeaturesKHR.nsType(address(), value); return this; }

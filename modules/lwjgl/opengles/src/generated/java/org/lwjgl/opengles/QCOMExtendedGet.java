@@ -10,11 +10,9 @@ import org.jspecify.annotations.*;
 import java.nio.*;
 
 import org.lwjgl.*;
-
 import org.lwjgl.system.*;
 
 import static org.lwjgl.system.Checks.*;
-import static org.lwjgl.system.JNI.*;
 import static org.lwjgl.system.MemoryStack.*;
 import static org.lwjgl.system.MemoryUtil.*;
 
@@ -46,7 +44,7 @@ public class QCOMExtendedGet {
     public static native void nglExtGetTexturesQCOM(long textures, int maxTextures, long numTextures);
 
     /** {@code void glExtGetTexturesQCOM(GLuint * textures, GLint maxTextures, GLint * numTextures)} */
-    public static void glExtGetTexturesQCOM(@NativeType("GLuint *") @Nullable IntBuffer textures, @NativeType("GLint *") @Nullable IntBuffer numTextures) {
+    public static void glExtGetTexturesQCOM(@Nullable @NativeType("GLuint *") IntBuffer textures, @Nullable @NativeType("GLint *") IntBuffer numTextures) {
         if (CHECKS) {
             checkSafe(numTextures, 1);
         }
@@ -59,7 +57,7 @@ public class QCOMExtendedGet {
     public static native void nglExtGetBuffersQCOM(long buffers, int maxBuffers, long numBuffers);
 
     /** {@code void glExtGetBuffersQCOM(GLuint * buffers, GLint maxBuffers, GLint * numBuffers)} */
-    public static void glExtGetBuffersQCOM(@NativeType("GLuint *") @Nullable IntBuffer buffers, @NativeType("GLint *") @Nullable IntBuffer numBuffers) {
+    public static void glExtGetBuffersQCOM(@Nullable @NativeType("GLuint *") IntBuffer buffers, @Nullable @NativeType("GLint *") IntBuffer numBuffers) {
         if (CHECKS) {
             checkSafe(numBuffers, 1);
         }
@@ -72,7 +70,7 @@ public class QCOMExtendedGet {
     public static native void nglExtGetRenderbuffersQCOM(long renderbuffers, int maxRenderbuffers, long numRenderbuffers);
 
     /** {@code void glExtGetRenderbuffersQCOM(GLuint * renderbuffers, GLint maxRenderbuffers, GLint * numRenderbuffers)} */
-    public static void glExtGetRenderbuffersQCOM(@NativeType("GLuint *") @Nullable IntBuffer renderbuffers, @NativeType("GLint *") @Nullable IntBuffer numRenderbuffers) {
+    public static void glExtGetRenderbuffersQCOM(@Nullable @NativeType("GLuint *") IntBuffer renderbuffers, @Nullable @NativeType("GLint *") IntBuffer numRenderbuffers) {
         if (CHECKS) {
             checkSafe(numRenderbuffers, 1);
         }
@@ -85,7 +83,7 @@ public class QCOMExtendedGet {
     public static native void nglExtGetFramebuffersQCOM(long framebuffers, int maxFramebuffers, long numFramebuffers);
 
     /** {@code void glExtGetFramebuffersQCOM(GLuint * framebuffers, GLint maxFramebuffers, GLint * numFramebuffers)} */
-    public static void glExtGetFramebuffersQCOM(@NativeType("GLuint *") @Nullable IntBuffer framebuffers, @NativeType("GLint *") @Nullable IntBuffer numFramebuffers) {
+    public static void glExtGetFramebuffersQCOM(@Nullable @NativeType("GLuint *") IntBuffer framebuffers, @Nullable @NativeType("GLint *") IntBuffer numFramebuffers) {
         if (CHECKS) {
             checkSafe(numFramebuffers, 1);
         }
@@ -106,11 +104,11 @@ public class QCOMExtendedGet {
     }
 
     /** {@code void glExtGetTexLevelParameterivQCOM(GLuint texture, GLenum face, GLint level, GLenum pname, GLint * params)} */
-    @NativeType("void")
-    public static int glExtGetTexLevelParameteriQCOM(@NativeType("GLuint") int texture, @NativeType("GLenum") int face, @NativeType("GLint") int level, @NativeType("GLenum") int pname) {
-        MemoryStack stack = stackGet(); int stackPointer = stack.getPointer();
+    public static @NativeType("void") int glExtGetTexLevelParameteriQCOM(@NativeType("GLuint") int texture, @NativeType("GLenum") int face, @NativeType("GLint") int level, @NativeType("GLenum") int pname) {
+        var stack = stackGet();
+        var stackPointer = stack.getPointer();
         try {
-            IntBuffer params = stack.callocInt(1);
+            var params = stack.callocInt(1);
             nglExtGetTexLevelParameterivQCOM(texture, face, level, pname, memAddress(params));
             return params.get(0);
         } finally {
@@ -147,66 +145,16 @@ public class QCOMExtendedGet {
     }
 
     /** {@code void glExtGetBufferPointervQCOM(GLenum target, void ** params)} */
-    @NativeType("void")
-    public static long glExtGetBufferPointerQCOM(@NativeType("GLenum") int target) {
-        MemoryStack stack = stackGet(); int stackPointer = stack.getPointer();
+    public static @NativeType("void") long glExtGetBufferPointerQCOM(@NativeType("GLenum") int target) {
+        var stack = stackGet();
+        var stackPointer = stack.getPointer();
         try {
-            PointerBuffer params = stack.callocPointer(1);
+            var params = stack.callocPointer(1);
             nglExtGetBufferPointervQCOM(target, memAddress(params));
             return params.get(0);
         } finally {
             stack.setPointer(stackPointer);
         }
-    }
-
-    /** {@code void glExtGetTexturesQCOM(GLuint * textures, GLint maxTextures, GLint * numTextures)} */
-    public static void glExtGetTexturesQCOM(@NativeType("GLuint *") int @Nullable [] textures, @NativeType("GLint *") int @Nullable [] numTextures) {
-        long __functionAddress = GLES.getICD().glExtGetTexturesQCOM;
-        if (CHECKS) {
-            check(__functionAddress);
-            checkSafe(numTextures, 1);
-        }
-        callPPV(textures, lengthSafe(textures), numTextures, __functionAddress);
-    }
-
-    /** {@code void glExtGetBuffersQCOM(GLuint * buffers, GLint maxBuffers, GLint * numBuffers)} */
-    public static void glExtGetBuffersQCOM(@NativeType("GLuint *") int @Nullable [] buffers, @NativeType("GLint *") int @Nullable [] numBuffers) {
-        long __functionAddress = GLES.getICD().glExtGetBuffersQCOM;
-        if (CHECKS) {
-            check(__functionAddress);
-            checkSafe(numBuffers, 1);
-        }
-        callPPV(buffers, lengthSafe(buffers), numBuffers, __functionAddress);
-    }
-
-    /** {@code void glExtGetRenderbuffersQCOM(GLuint * renderbuffers, GLint maxRenderbuffers, GLint * numRenderbuffers)} */
-    public static void glExtGetRenderbuffersQCOM(@NativeType("GLuint *") int @Nullable [] renderbuffers, @NativeType("GLint *") int @Nullable [] numRenderbuffers) {
-        long __functionAddress = GLES.getICD().glExtGetRenderbuffersQCOM;
-        if (CHECKS) {
-            check(__functionAddress);
-            checkSafe(numRenderbuffers, 1);
-        }
-        callPPV(renderbuffers, lengthSafe(renderbuffers), numRenderbuffers, __functionAddress);
-    }
-
-    /** {@code void glExtGetFramebuffersQCOM(GLuint * framebuffers, GLint maxFramebuffers, GLint * numFramebuffers)} */
-    public static void glExtGetFramebuffersQCOM(@NativeType("GLuint *") int @Nullable [] framebuffers, @NativeType("GLint *") int @Nullable [] numFramebuffers) {
-        long __functionAddress = GLES.getICD().glExtGetFramebuffersQCOM;
-        if (CHECKS) {
-            check(__functionAddress);
-            checkSafe(numFramebuffers, 1);
-        }
-        callPPV(framebuffers, lengthSafe(framebuffers), numFramebuffers, __functionAddress);
-    }
-
-    /** {@code void glExtGetTexLevelParameterivQCOM(GLuint texture, GLenum face, GLint level, GLenum pname, GLint * params)} */
-    public static void glExtGetTexLevelParameterivQCOM(@NativeType("GLuint") int texture, @NativeType("GLenum") int face, @NativeType("GLint") int level, @NativeType("GLenum") int pname, @NativeType("GLint *") int[] params) {
-        long __functionAddress = GLES.getICD().glExtGetTexLevelParameterivQCOM;
-        if (CHECKS) {
-            check(__functionAddress);
-            check(params, 1);
-        }
-        callPV(texture, face, level, pname, params, __functionAddress);
     }
 
 }

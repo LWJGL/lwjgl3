@@ -13,7 +13,6 @@ import org.lwjgl.*;
 import org.lwjgl.system.*;
 
 import static org.lwjgl.system.MemoryUtil.*;
-import static org.lwjgl.system.MemoryStack.*;
 
 /**
  * <pre>{@code
@@ -48,7 +47,7 @@ public class VkPhysicalDeviceBlendOperationAdvancedPropertiesEXT extends Struct<
         ADVANCEDBLENDALLOPERATIONS;
 
     static {
-        Layout layout = __struct(
+        var layout = __struct(
             __member(4),
             __member(POINTER_SIZE),
             __member(4),
@@ -88,36 +87,29 @@ public class VkPhysicalDeviceBlendOperationAdvancedPropertiesEXT extends Struct<
      * <p>The created instance holds a strong reference to the container object.</p>
      */
     public VkPhysicalDeviceBlendOperationAdvancedPropertiesEXT(ByteBuffer container) {
-        super(memAddress(container), __checkContainer(container, SIZEOF));
+        __checkContainer(container, SIZEOF);
+        super(memAddress(container), container);
     }
 
     @Override
     public int sizeof() { return SIZEOF; }
 
     /** @return the value of the {@code sType} field. */
-    @NativeType("VkStructureType")
-    public int sType() { return nsType(address()); }
+    public @NativeType("VkStructureType") int sType() { return nsType(address()); }
     /** @return the value of the {@code pNext} field. */
-    @NativeType("void *")
-    public long pNext() { return npNext(address()); }
+    public @NativeType("void *") long pNext() { return npNext(address()); }
     /** @return the value of the {@code advancedBlendMaxColorAttachments} field. */
-    @NativeType("uint32_t")
-    public int advancedBlendMaxColorAttachments() { return nadvancedBlendMaxColorAttachments(address()); }
+    public @NativeType("uint32_t") int advancedBlendMaxColorAttachments() { return nadvancedBlendMaxColorAttachments(address()); }
     /** @return the value of the {@code advancedBlendIndependentBlend} field. */
-    @NativeType("VkBool32")
-    public boolean advancedBlendIndependentBlend() { return nadvancedBlendIndependentBlend(address()) != 0; }
+    public @NativeType("VkBool32") boolean advancedBlendIndependentBlend() { return nadvancedBlendIndependentBlend(address()) != 0; }
     /** @return the value of the {@code advancedBlendNonPremultipliedSrcColor} field. */
-    @NativeType("VkBool32")
-    public boolean advancedBlendNonPremultipliedSrcColor() { return nadvancedBlendNonPremultipliedSrcColor(address()) != 0; }
+    public @NativeType("VkBool32") boolean advancedBlendNonPremultipliedSrcColor() { return nadvancedBlendNonPremultipliedSrcColor(address()) != 0; }
     /** @return the value of the {@code advancedBlendNonPremultipliedDstColor} field. */
-    @NativeType("VkBool32")
-    public boolean advancedBlendNonPremultipliedDstColor() { return nadvancedBlendNonPremultipliedDstColor(address()) != 0; }
+    public @NativeType("VkBool32") boolean advancedBlendNonPremultipliedDstColor() { return nadvancedBlendNonPremultipliedDstColor(address()) != 0; }
     /** @return the value of the {@code advancedBlendCorrelatedOverlap} field. */
-    @NativeType("VkBool32")
-    public boolean advancedBlendCorrelatedOverlap() { return nadvancedBlendCorrelatedOverlap(address()) != 0; }
+    public @NativeType("VkBool32") boolean advancedBlendCorrelatedOverlap() { return nadvancedBlendCorrelatedOverlap(address()) != 0; }
     /** @return the value of the {@code advancedBlendAllOperations} field. */
-    @NativeType("VkBool32")
-    public boolean advancedBlendAllOperations() { return nadvancedBlendAllOperations(address()) != 0; }
+    public @NativeType("VkBool32") boolean advancedBlendAllOperations() { return nadvancedBlendAllOperations(address()) != 0; }
 
     /** Sets the specified value to the {@code sType} field. */
     public VkPhysicalDeviceBlendOperationAdvancedPropertiesEXT sType(@NativeType("VkStructureType") int value) { nsType(address(), value); return this; }
@@ -133,7 +125,6 @@ public class VkPhysicalDeviceBlendOperationAdvancedPropertiesEXT extends Struct<
     ) {
         sType(sType);
         pNext(pNext);
-
         return this;
     }
 
@@ -163,7 +154,7 @@ public class VkPhysicalDeviceBlendOperationAdvancedPropertiesEXT extends Struct<
 
     /** Returns a new {@code VkPhysicalDeviceBlendOperationAdvancedPropertiesEXT} instance allocated with {@link BufferUtils}. */
     public static VkPhysicalDeviceBlendOperationAdvancedPropertiesEXT create() {
-        ByteBuffer container = BufferUtils.createByteBuffer(SIZEOF);
+        var container = BufferUtils.createByteBuffer(SIZEOF);
         return new VkPhysicalDeviceBlendOperationAdvancedPropertiesEXT(memAddress(container), container);
     }
 
@@ -201,7 +192,7 @@ public class VkPhysicalDeviceBlendOperationAdvancedPropertiesEXT extends Struct<
      * @param capacity the buffer capacity
      */
     public static VkPhysicalDeviceBlendOperationAdvancedPropertiesEXT.Buffer create(int capacity) {
-        ByteBuffer container = __create(capacity, SIZEOF);
+        var container = __create(capacity, SIZEOF);
         return new Buffer(memAddress(container), container, -1, 0, capacity, capacity);
     }
 
@@ -260,21 +251,21 @@ public class VkPhysicalDeviceBlendOperationAdvancedPropertiesEXT extends Struct<
 
     // -----------------------------------
 
-    /** Unsafe version of {@link #sType}. */
+    /** Unsafe version of {@link #sType() sType}. */
     public static int nsType(long struct) { return memGetInt(struct + VkPhysicalDeviceBlendOperationAdvancedPropertiesEXT.STYPE); }
-    /** Unsafe version of {@link #pNext}. */
+    /** Unsafe version of {@link #pNext() pNext}. */
     public static long npNext(long struct) { return memGetAddress(struct + VkPhysicalDeviceBlendOperationAdvancedPropertiesEXT.PNEXT); }
-    /** Unsafe version of {@link #advancedBlendMaxColorAttachments}. */
+    /** Unsafe version of {@link #advancedBlendMaxColorAttachments() advancedBlendMaxColorAttachments}. */
     public static int nadvancedBlendMaxColorAttachments(long struct) { return memGetInt(struct + VkPhysicalDeviceBlendOperationAdvancedPropertiesEXT.ADVANCEDBLENDMAXCOLORATTACHMENTS); }
-    /** Unsafe version of {@link #advancedBlendIndependentBlend}. */
+    /** Unsafe version of {@link #advancedBlendIndependentBlend() advancedBlendIndependentBlend}. */
     public static int nadvancedBlendIndependentBlend(long struct) { return memGetInt(struct + VkPhysicalDeviceBlendOperationAdvancedPropertiesEXT.ADVANCEDBLENDINDEPENDENTBLEND); }
-    /** Unsafe version of {@link #advancedBlendNonPremultipliedSrcColor}. */
+    /** Unsafe version of {@link #advancedBlendNonPremultipliedSrcColor() advancedBlendNonPremultipliedSrcColor}. */
     public static int nadvancedBlendNonPremultipliedSrcColor(long struct) { return memGetInt(struct + VkPhysicalDeviceBlendOperationAdvancedPropertiesEXT.ADVANCEDBLENDNONPREMULTIPLIEDSRCCOLOR); }
-    /** Unsafe version of {@link #advancedBlendNonPremultipliedDstColor}. */
+    /** Unsafe version of {@link #advancedBlendNonPremultipliedDstColor() advancedBlendNonPremultipliedDstColor}. */
     public static int nadvancedBlendNonPremultipliedDstColor(long struct) { return memGetInt(struct + VkPhysicalDeviceBlendOperationAdvancedPropertiesEXT.ADVANCEDBLENDNONPREMULTIPLIEDDSTCOLOR); }
-    /** Unsafe version of {@link #advancedBlendCorrelatedOverlap}. */
+    /** Unsafe version of {@link #advancedBlendCorrelatedOverlap() advancedBlendCorrelatedOverlap}. */
     public static int nadvancedBlendCorrelatedOverlap(long struct) { return memGetInt(struct + VkPhysicalDeviceBlendOperationAdvancedPropertiesEXT.ADVANCEDBLENDCORRELATEDOVERLAP); }
-    /** Unsafe version of {@link #advancedBlendAllOperations}. */
+    /** Unsafe version of {@link #advancedBlendAllOperations() advancedBlendAllOperations}. */
     public static int nadvancedBlendAllOperations(long struct) { return memGetInt(struct + VkPhysicalDeviceBlendOperationAdvancedPropertiesEXT.ADVANCEDBLENDALLOPERATIONS); }
 
     /** Unsafe version of {@link #sType(int) sType}. */
@@ -326,29 +317,21 @@ public class VkPhysicalDeviceBlendOperationAdvancedPropertiesEXT extends Struct<
         }
 
         /** @return the value of the {@code sType} field. */
-        @NativeType("VkStructureType")
-        public int sType() { return VkPhysicalDeviceBlendOperationAdvancedPropertiesEXT.nsType(address()); }
+        public @NativeType("VkStructureType") int sType() { return VkPhysicalDeviceBlendOperationAdvancedPropertiesEXT.nsType(address()); }
         /** @return the value of the {@code pNext} field. */
-        @NativeType("void *")
-        public long pNext() { return VkPhysicalDeviceBlendOperationAdvancedPropertiesEXT.npNext(address()); }
+        public @NativeType("void *") long pNext() { return VkPhysicalDeviceBlendOperationAdvancedPropertiesEXT.npNext(address()); }
         /** @return the value of the {@code advancedBlendMaxColorAttachments} field. */
-        @NativeType("uint32_t")
-        public int advancedBlendMaxColorAttachments() { return VkPhysicalDeviceBlendOperationAdvancedPropertiesEXT.nadvancedBlendMaxColorAttachments(address()); }
+        public @NativeType("uint32_t") int advancedBlendMaxColorAttachments() { return VkPhysicalDeviceBlendOperationAdvancedPropertiesEXT.nadvancedBlendMaxColorAttachments(address()); }
         /** @return the value of the {@code advancedBlendIndependentBlend} field. */
-        @NativeType("VkBool32")
-        public boolean advancedBlendIndependentBlend() { return VkPhysicalDeviceBlendOperationAdvancedPropertiesEXT.nadvancedBlendIndependentBlend(address()) != 0; }
+        public @NativeType("VkBool32") boolean advancedBlendIndependentBlend() { return VkPhysicalDeviceBlendOperationAdvancedPropertiesEXT.nadvancedBlendIndependentBlend(address()) != 0; }
         /** @return the value of the {@code advancedBlendNonPremultipliedSrcColor} field. */
-        @NativeType("VkBool32")
-        public boolean advancedBlendNonPremultipliedSrcColor() { return VkPhysicalDeviceBlendOperationAdvancedPropertiesEXT.nadvancedBlendNonPremultipliedSrcColor(address()) != 0; }
+        public @NativeType("VkBool32") boolean advancedBlendNonPremultipliedSrcColor() { return VkPhysicalDeviceBlendOperationAdvancedPropertiesEXT.nadvancedBlendNonPremultipliedSrcColor(address()) != 0; }
         /** @return the value of the {@code advancedBlendNonPremultipliedDstColor} field. */
-        @NativeType("VkBool32")
-        public boolean advancedBlendNonPremultipliedDstColor() { return VkPhysicalDeviceBlendOperationAdvancedPropertiesEXT.nadvancedBlendNonPremultipliedDstColor(address()) != 0; }
+        public @NativeType("VkBool32") boolean advancedBlendNonPremultipliedDstColor() { return VkPhysicalDeviceBlendOperationAdvancedPropertiesEXT.nadvancedBlendNonPremultipliedDstColor(address()) != 0; }
         /** @return the value of the {@code advancedBlendCorrelatedOverlap} field. */
-        @NativeType("VkBool32")
-        public boolean advancedBlendCorrelatedOverlap() { return VkPhysicalDeviceBlendOperationAdvancedPropertiesEXT.nadvancedBlendCorrelatedOverlap(address()) != 0; }
+        public @NativeType("VkBool32") boolean advancedBlendCorrelatedOverlap() { return VkPhysicalDeviceBlendOperationAdvancedPropertiesEXT.nadvancedBlendCorrelatedOverlap(address()) != 0; }
         /** @return the value of the {@code advancedBlendAllOperations} field. */
-        @NativeType("VkBool32")
-        public boolean advancedBlendAllOperations() { return VkPhysicalDeviceBlendOperationAdvancedPropertiesEXT.nadvancedBlendAllOperations(address()) != 0; }
+        public @NativeType("VkBool32") boolean advancedBlendAllOperations() { return VkPhysicalDeviceBlendOperationAdvancedPropertiesEXT.nadvancedBlendAllOperations(address()) != 0; }
 
         /** Sets the specified value to the {@code sType} field. */
         public VkPhysicalDeviceBlendOperationAdvancedPropertiesEXT.Buffer sType(@NativeType("VkStructureType") int value) { VkPhysicalDeviceBlendOperationAdvancedPropertiesEXT.nsType(address(), value); return this; }

@@ -14,7 +14,6 @@ import org.lwjgl.system.*;
 
 import static org.lwjgl.system.Checks.*;
 import static org.lwjgl.system.MemoryUtil.*;
-import static org.lwjgl.system.MemoryStack.*;
 
 /**
  * <pre>{@code
@@ -47,7 +46,7 @@ public class VkRenderPassPerformanceCountersByRegionBeginInfoARM extends Struct<
         PCOUNTERINDICES;
 
     static {
-        Layout layout = __struct(
+        var layout = __struct(
             __member(4),
             __member(POINTER_SIZE),
             __member(4),
@@ -85,33 +84,27 @@ public class VkRenderPassPerformanceCountersByRegionBeginInfoARM extends Struct<
      * <p>The created instance holds a strong reference to the container object.</p>
      */
     public VkRenderPassPerformanceCountersByRegionBeginInfoARM(ByteBuffer container) {
-        super(memAddress(container), __checkContainer(container, SIZEOF));
+        __checkContainer(container, SIZEOF);
+        super(memAddress(container), container);
     }
 
     @Override
     public int sizeof() { return SIZEOF; }
 
     /** @return the value of the {@code sType} field. */
-    @NativeType("VkStructureType")
-    public int sType() { return nsType(address()); }
+    public @NativeType("VkStructureType") int sType() { return nsType(address()); }
     /** @return the value of the {@code pNext} field. */
-    @NativeType("void *")
-    public long pNext() { return npNext(address()); }
+    public @NativeType("void *") long pNext() { return npNext(address()); }
     /** @return the value of the {@code counterAddressCount} field. */
-    @NativeType("uint32_t")
-    public int counterAddressCount() { return ncounterAddressCount(address()); }
+    public @NativeType("uint32_t") int counterAddressCount() { return ncounterAddressCount(address()); }
     /** @return a {@link LongBuffer} view of the data pointed to by the {@code pCounterAddresses} field. */
-    @NativeType("VkDeviceAddress const *")
-    public LongBuffer pCounterAddresses() { return npCounterAddresses(address()); }
+    public @NativeType("VkDeviceAddress const *") LongBuffer pCounterAddresses() { return npCounterAddresses(address()); }
     /** @return the value of the {@code serializeRegions} field. */
-    @NativeType("VkBool32")
-    public boolean serializeRegions() { return nserializeRegions(address()) != 0; }
+    public @NativeType("VkBool32") boolean serializeRegions() { return nserializeRegions(address()) != 0; }
     /** @return the value of the {@code counterIndexCount} field. */
-    @NativeType("uint32_t")
-    public int counterIndexCount() { return ncounterIndexCount(address()); }
+    public @NativeType("uint32_t") int counterIndexCount() { return ncounterIndexCount(address()); }
     /** @return a {@link IntBuffer} view of the data pointed to by the {@code pCounterIndices} field. */
-    @NativeType("uint32_t *")
-    public IntBuffer pCounterIndices() { return npCounterIndices(address()); }
+    public @NativeType("uint32_t *") IntBuffer pCounterIndices() { return npCounterIndices(address()); }
 
     /** Sets the specified value to the {@code sType} field. */
     public VkRenderPassPerformanceCountersByRegionBeginInfoARM sType(@NativeType("VkStructureType") int value) { nsType(address(), value); return this; }
@@ -139,7 +132,6 @@ public class VkRenderPassPerformanceCountersByRegionBeginInfoARM extends Struct<
         pCounterAddresses(pCounterAddresses);
         serializeRegions(serializeRegions);
         pCounterIndices(pCounterIndices);
-
         return this;
     }
 
@@ -169,7 +161,7 @@ public class VkRenderPassPerformanceCountersByRegionBeginInfoARM extends Struct<
 
     /** Returns a new {@code VkRenderPassPerformanceCountersByRegionBeginInfoARM} instance allocated with {@link BufferUtils}. */
     public static VkRenderPassPerformanceCountersByRegionBeginInfoARM create() {
-        ByteBuffer container = BufferUtils.createByteBuffer(SIZEOF);
+        var container = BufferUtils.createByteBuffer(SIZEOF);
         return new VkRenderPassPerformanceCountersByRegionBeginInfoARM(memAddress(container), container);
     }
 
@@ -207,7 +199,7 @@ public class VkRenderPassPerformanceCountersByRegionBeginInfoARM extends Struct<
      * @param capacity the buffer capacity
      */
     public static VkRenderPassPerformanceCountersByRegionBeginInfoARM.Buffer create(int capacity) {
-        ByteBuffer container = __create(capacity, SIZEOF);
+        var container = __create(capacity, SIZEOF);
         return new Buffer(memAddress(container), container, -1, 0, capacity, capacity);
     }
 
@@ -266,17 +258,17 @@ public class VkRenderPassPerformanceCountersByRegionBeginInfoARM extends Struct<
 
     // -----------------------------------
 
-    /** Unsafe version of {@link #sType}. */
+    /** Unsafe version of {@link #sType() sType}. */
     public static int nsType(long struct) { return memGetInt(struct + VkRenderPassPerformanceCountersByRegionBeginInfoARM.STYPE); }
-    /** Unsafe version of {@link #pNext}. */
+    /** Unsafe version of {@link #pNext() pNext}. */
     public static long npNext(long struct) { return memGetAddress(struct + VkRenderPassPerformanceCountersByRegionBeginInfoARM.PNEXT); }
-    /** Unsafe version of {@link #counterAddressCount}. */
+    /** Unsafe version of {@link #counterAddressCount() counterAddressCount}. */
     public static int ncounterAddressCount(long struct) { return memGetInt(struct + VkRenderPassPerformanceCountersByRegionBeginInfoARM.COUNTERADDRESSCOUNT); }
     /** Unsafe version of {@link #pCounterAddresses() pCounterAddresses}. */
     public static LongBuffer npCounterAddresses(long struct) { return memLongBuffer(memGetAddress(struct + VkRenderPassPerformanceCountersByRegionBeginInfoARM.PCOUNTERADDRESSES), ncounterAddressCount(struct)); }
-    /** Unsafe version of {@link #serializeRegions}. */
+    /** Unsafe version of {@link #serializeRegions() serializeRegions}. */
     public static int nserializeRegions(long struct) { return memGetInt(struct + VkRenderPassPerformanceCountersByRegionBeginInfoARM.SERIALIZEREGIONS); }
-    /** Unsafe version of {@link #counterIndexCount}. */
+    /** Unsafe version of {@link #counterIndexCount() counterIndexCount}. */
     public static int ncounterIndexCount(long struct) { return memGetInt(struct + VkRenderPassPerformanceCountersByRegionBeginInfoARM.COUNTERINDEXCOUNT); }
     /** Unsafe version of {@link #pCounterIndices() pCounterIndices}. */
     public static IntBuffer npCounterIndices(long struct) { return memIntBuffer(memGetAddress(struct + VkRenderPassPerformanceCountersByRegionBeginInfoARM.PCOUNTERINDICES), ncounterIndexCount(struct)); }
@@ -288,13 +280,19 @@ public class VkRenderPassPerformanceCountersByRegionBeginInfoARM extends Struct<
     /** Sets the specified value to the {@code counterAddressCount} field of the specified {@code struct}. */
     public static void ncounterAddressCount(long struct, int value) { memPutInt(struct + VkRenderPassPerformanceCountersByRegionBeginInfoARM.COUNTERADDRESSCOUNT, value); }
     /** Unsafe version of {@link #pCounterAddresses(LongBuffer) pCounterAddresses}. */
-    public static void npCounterAddresses(long struct, LongBuffer value) { memPutAddress(struct + VkRenderPassPerformanceCountersByRegionBeginInfoARM.PCOUNTERADDRESSES, memAddress(value)); ncounterAddressCount(struct, value.remaining()); }
+    public static void npCounterAddresses(long struct, LongBuffer value) {
+        memPutAddress(struct + VkRenderPassPerformanceCountersByRegionBeginInfoARM.PCOUNTERADDRESSES, memAddress(value));
+        ncounterAddressCount(struct, value.remaining());
+    }
     /** Unsafe version of {@link #serializeRegions(boolean) serializeRegions}. */
     public static void nserializeRegions(long struct, int value) { memPutInt(struct + VkRenderPassPerformanceCountersByRegionBeginInfoARM.SERIALIZEREGIONS, value); }
     /** Sets the specified value to the {@code counterIndexCount} field of the specified {@code struct}. */
     public static void ncounterIndexCount(long struct, int value) { memPutInt(struct + VkRenderPassPerformanceCountersByRegionBeginInfoARM.COUNTERINDEXCOUNT, value); }
     /** Unsafe version of {@link #pCounterIndices(IntBuffer) pCounterIndices}. */
-    public static void npCounterIndices(long struct, IntBuffer value) { memPutAddress(struct + VkRenderPassPerformanceCountersByRegionBeginInfoARM.PCOUNTERINDICES, memAddress(value)); ncounterIndexCount(struct, value.remaining()); }
+    public static void npCounterIndices(long struct, IntBuffer value) {
+        memPutAddress(struct + VkRenderPassPerformanceCountersByRegionBeginInfoARM.PCOUNTERINDICES, memAddress(value));
+        ncounterIndexCount(struct, value.remaining());
+    }
 
     /**
      * Validates pointer members that should not be {@code NULL}.
@@ -350,26 +348,19 @@ public class VkRenderPassPerformanceCountersByRegionBeginInfoARM extends Struct<
         }
 
         /** @return the value of the {@code sType} field. */
-        @NativeType("VkStructureType")
-        public int sType() { return VkRenderPassPerformanceCountersByRegionBeginInfoARM.nsType(address()); }
+        public @NativeType("VkStructureType") int sType() { return VkRenderPassPerformanceCountersByRegionBeginInfoARM.nsType(address()); }
         /** @return the value of the {@code pNext} field. */
-        @NativeType("void *")
-        public long pNext() { return VkRenderPassPerformanceCountersByRegionBeginInfoARM.npNext(address()); }
+        public @NativeType("void *") long pNext() { return VkRenderPassPerformanceCountersByRegionBeginInfoARM.npNext(address()); }
         /** @return the value of the {@code counterAddressCount} field. */
-        @NativeType("uint32_t")
-        public int counterAddressCount() { return VkRenderPassPerformanceCountersByRegionBeginInfoARM.ncounterAddressCount(address()); }
+        public @NativeType("uint32_t") int counterAddressCount() { return VkRenderPassPerformanceCountersByRegionBeginInfoARM.ncounterAddressCount(address()); }
         /** @return a {@link LongBuffer} view of the data pointed to by the {@code pCounterAddresses} field. */
-        @NativeType("VkDeviceAddress const *")
-        public LongBuffer pCounterAddresses() { return VkRenderPassPerformanceCountersByRegionBeginInfoARM.npCounterAddresses(address()); }
+        public @NativeType("VkDeviceAddress const *") LongBuffer pCounterAddresses() { return VkRenderPassPerformanceCountersByRegionBeginInfoARM.npCounterAddresses(address()); }
         /** @return the value of the {@code serializeRegions} field. */
-        @NativeType("VkBool32")
-        public boolean serializeRegions() { return VkRenderPassPerformanceCountersByRegionBeginInfoARM.nserializeRegions(address()) != 0; }
+        public @NativeType("VkBool32") boolean serializeRegions() { return VkRenderPassPerformanceCountersByRegionBeginInfoARM.nserializeRegions(address()) != 0; }
         /** @return the value of the {@code counterIndexCount} field. */
-        @NativeType("uint32_t")
-        public int counterIndexCount() { return VkRenderPassPerformanceCountersByRegionBeginInfoARM.ncounterIndexCount(address()); }
+        public @NativeType("uint32_t") int counterIndexCount() { return VkRenderPassPerformanceCountersByRegionBeginInfoARM.ncounterIndexCount(address()); }
         /** @return a {@link IntBuffer} view of the data pointed to by the {@code pCounterIndices} field. */
-        @NativeType("uint32_t *")
-        public IntBuffer pCounterIndices() { return VkRenderPassPerformanceCountersByRegionBeginInfoARM.npCounterIndices(address()); }
+        public @NativeType("uint32_t *") IntBuffer pCounterIndices() { return VkRenderPassPerformanceCountersByRegionBeginInfoARM.npCounterIndices(address()); }
 
         /** Sets the specified value to the {@code sType} field. */
         public VkRenderPassPerformanceCountersByRegionBeginInfoARM.Buffer sType(@NativeType("VkStructureType") int value) { VkRenderPassPerformanceCountersByRegionBeginInfoARM.nsType(address(), value); return this; }

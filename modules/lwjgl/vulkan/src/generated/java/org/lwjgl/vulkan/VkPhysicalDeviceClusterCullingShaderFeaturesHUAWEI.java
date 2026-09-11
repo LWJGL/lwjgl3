@@ -13,7 +13,6 @@ import org.lwjgl.*;
 import org.lwjgl.system.*;
 
 import static org.lwjgl.system.MemoryUtil.*;
-import static org.lwjgl.system.MemoryStack.*;
 
 /**
  * <pre>{@code
@@ -40,7 +39,7 @@ public class VkPhysicalDeviceClusterCullingShaderFeaturesHUAWEI extends Struct<V
         MULTIVIEWCLUSTERCULLINGSHADER;
 
     static {
-        Layout layout = __struct(
+        var layout = __struct(
             __member(4),
             __member(POINTER_SIZE),
             __member(4),
@@ -72,24 +71,21 @@ public class VkPhysicalDeviceClusterCullingShaderFeaturesHUAWEI extends Struct<V
      * <p>The created instance holds a strong reference to the container object.</p>
      */
     public VkPhysicalDeviceClusterCullingShaderFeaturesHUAWEI(ByteBuffer container) {
-        super(memAddress(container), __checkContainer(container, SIZEOF));
+        __checkContainer(container, SIZEOF);
+        super(memAddress(container), container);
     }
 
     @Override
     public int sizeof() { return SIZEOF; }
 
     /** @return the value of the {@code sType} field. */
-    @NativeType("VkStructureType")
-    public int sType() { return nsType(address()); }
+    public @NativeType("VkStructureType") int sType() { return nsType(address()); }
     /** @return the value of the {@code pNext} field. */
-    @NativeType("void *")
-    public long pNext() { return npNext(address()); }
+    public @NativeType("void *") long pNext() { return npNext(address()); }
     /** @return the value of the {@code clustercullingShader} field. */
-    @NativeType("VkBool32")
-    public boolean clustercullingShader() { return nclustercullingShader(address()) != 0; }
+    public @NativeType("VkBool32") boolean clustercullingShader() { return nclustercullingShader(address()) != 0; }
     /** @return the value of the {@code multiviewClusterCullingShader} field. */
-    @NativeType("VkBool32")
-    public boolean multiviewClusterCullingShader() { return nmultiviewClusterCullingShader(address()) != 0; }
+    public @NativeType("VkBool32") boolean multiviewClusterCullingShader() { return nmultiviewClusterCullingShader(address()) != 0; }
 
     /** Sets the specified value to the {@code sType} field. */
     public VkPhysicalDeviceClusterCullingShaderFeaturesHUAWEI sType(@NativeType("VkStructureType") int value) { nsType(address(), value); return this; }
@@ -115,7 +111,6 @@ public class VkPhysicalDeviceClusterCullingShaderFeaturesHUAWEI extends Struct<V
         pNext(pNext);
         clustercullingShader(clustercullingShader);
         multiviewClusterCullingShader(multiviewClusterCullingShader);
-
         return this;
     }
 
@@ -145,7 +140,7 @@ public class VkPhysicalDeviceClusterCullingShaderFeaturesHUAWEI extends Struct<V
 
     /** Returns a new {@code VkPhysicalDeviceClusterCullingShaderFeaturesHUAWEI} instance allocated with {@link BufferUtils}. */
     public static VkPhysicalDeviceClusterCullingShaderFeaturesHUAWEI create() {
-        ByteBuffer container = BufferUtils.createByteBuffer(SIZEOF);
+        var container = BufferUtils.createByteBuffer(SIZEOF);
         return new VkPhysicalDeviceClusterCullingShaderFeaturesHUAWEI(memAddress(container), container);
     }
 
@@ -183,7 +178,7 @@ public class VkPhysicalDeviceClusterCullingShaderFeaturesHUAWEI extends Struct<V
      * @param capacity the buffer capacity
      */
     public static VkPhysicalDeviceClusterCullingShaderFeaturesHUAWEI.Buffer create(int capacity) {
-        ByteBuffer container = __create(capacity, SIZEOF);
+        var container = __create(capacity, SIZEOF);
         return new Buffer(memAddress(container), container, -1, 0, capacity, capacity);
     }
 
@@ -242,13 +237,13 @@ public class VkPhysicalDeviceClusterCullingShaderFeaturesHUAWEI extends Struct<V
 
     // -----------------------------------
 
-    /** Unsafe version of {@link #sType}. */
+    /** Unsafe version of {@link #sType() sType}. */
     public static int nsType(long struct) { return memGetInt(struct + VkPhysicalDeviceClusterCullingShaderFeaturesHUAWEI.STYPE); }
-    /** Unsafe version of {@link #pNext}. */
+    /** Unsafe version of {@link #pNext() pNext}. */
     public static long npNext(long struct) { return memGetAddress(struct + VkPhysicalDeviceClusterCullingShaderFeaturesHUAWEI.PNEXT); }
-    /** Unsafe version of {@link #clustercullingShader}. */
+    /** Unsafe version of {@link #clustercullingShader() clustercullingShader}. */
     public static int nclustercullingShader(long struct) { return memGetInt(struct + VkPhysicalDeviceClusterCullingShaderFeaturesHUAWEI.CLUSTERCULLINGSHADER); }
-    /** Unsafe version of {@link #multiviewClusterCullingShader}. */
+    /** Unsafe version of {@link #multiviewClusterCullingShader() multiviewClusterCullingShader}. */
     public static int nmultiviewClusterCullingShader(long struct) { return memGetInt(struct + VkPhysicalDeviceClusterCullingShaderFeaturesHUAWEI.MULTIVIEWCLUSTERCULLINGSHADER); }
 
     /** Unsafe version of {@link #sType(int) sType}. */
@@ -304,17 +299,13 @@ public class VkPhysicalDeviceClusterCullingShaderFeaturesHUAWEI extends Struct<V
         }
 
         /** @return the value of the {@code sType} field. */
-        @NativeType("VkStructureType")
-        public int sType() { return VkPhysicalDeviceClusterCullingShaderFeaturesHUAWEI.nsType(address()); }
+        public @NativeType("VkStructureType") int sType() { return VkPhysicalDeviceClusterCullingShaderFeaturesHUAWEI.nsType(address()); }
         /** @return the value of the {@code pNext} field. */
-        @NativeType("void *")
-        public long pNext() { return VkPhysicalDeviceClusterCullingShaderFeaturesHUAWEI.npNext(address()); }
+        public @NativeType("void *") long pNext() { return VkPhysicalDeviceClusterCullingShaderFeaturesHUAWEI.npNext(address()); }
         /** @return the value of the {@code clustercullingShader} field. */
-        @NativeType("VkBool32")
-        public boolean clustercullingShader() { return VkPhysicalDeviceClusterCullingShaderFeaturesHUAWEI.nclustercullingShader(address()) != 0; }
+        public @NativeType("VkBool32") boolean clustercullingShader() { return VkPhysicalDeviceClusterCullingShaderFeaturesHUAWEI.nclustercullingShader(address()) != 0; }
         /** @return the value of the {@code multiviewClusterCullingShader} field. */
-        @NativeType("VkBool32")
-        public boolean multiviewClusterCullingShader() { return VkPhysicalDeviceClusterCullingShaderFeaturesHUAWEI.nmultiviewClusterCullingShader(address()) != 0; }
+        public @NativeType("VkBool32") boolean multiviewClusterCullingShader() { return VkPhysicalDeviceClusterCullingShaderFeaturesHUAWEI.nmultiviewClusterCullingShader(address()) != 0; }
 
         /** Sets the specified value to the {@code sType} field. */
         public VkPhysicalDeviceClusterCullingShaderFeaturesHUAWEI.Buffer sType(@NativeType("VkStructureType") int value) { VkPhysicalDeviceClusterCullingShaderFeaturesHUAWEI.nsType(address(), value); return this; }

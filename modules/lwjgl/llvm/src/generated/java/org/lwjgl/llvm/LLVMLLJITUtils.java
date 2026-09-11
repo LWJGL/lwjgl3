@@ -6,22 +6,17 @@
 package org.lwjgl.llvm;
 
 import org.lwjgl.system.*;
+import org.lwjgl.system.ffm.*;
 
-import static org.lwjgl.system.APIUtil.*;
-import static org.lwjgl.system.Checks.*;
-import static org.lwjgl.system.JNI.*;
+import static org.lwjgl.system.ffm.FFM.*;
 
 public class LLVMLLJITUtils {
 
-    /** Contains the function pointers loaded from {@code LLVMCore.getLibrary()}. */
-    public static final class Functions {
+    public static final Binding $ = ffmGenerate(Binding.class, LLVMCore.LIBRARY_CONFIG);
 
-        private Functions() {}
-
-        /** Function address. */
-        public static final long
-            OrcLLJITEnableDebugSupport = apiGetFunctionAddress(LLVMCore.getLibrary(), "LLVMOrcLLJITEnableDebugSupport");
-
+    @FFMPrefix("LLVM")
+    public interface Binding {
+        @FFMPointer long OrcLLJITEnableDebugSupport(@FFMPointer long J);
     }
 
     protected LLVMLLJITUtils() {
@@ -31,13 +26,8 @@ public class LLVMLLJITUtils {
     // --- [ LLVMOrcLLJITEnableDebugSupport ] ---
 
     /** {@code LLVMErrorRef LLVMOrcLLJITEnableDebugSupport(LLVMOrcLLJITRef J)} */
-    @NativeType("LLVMErrorRef")
-    public static long LLVMOrcLLJITEnableDebugSupport(@NativeType("LLVMOrcLLJITRef") long J) {
-        long __functionAddress = Functions.OrcLLJITEnableDebugSupport;
-        if (CHECKS) {
-            check(J);
-        }
-        return invokePP(J, __functionAddress);
+    public static @NativeType("LLVMErrorRef") long LLVMOrcLLJITEnableDebugSupport(@NativeType("LLVMOrcLLJITRef") long J) {
+        return $.OrcLLJITEnableDebugSupport(J);
     }
 
 }

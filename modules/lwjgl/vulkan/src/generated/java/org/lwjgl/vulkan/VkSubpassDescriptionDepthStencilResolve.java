@@ -13,7 +13,6 @@ import org.lwjgl.*;
 import org.lwjgl.system.*;
 
 import static org.lwjgl.system.MemoryUtil.*;
-import static org.lwjgl.system.MemoryStack.*;
 
 /**
  * <pre><code>
@@ -42,7 +41,7 @@ public class VkSubpassDescriptionDepthStencilResolve extends Struct<VkSubpassDes
         PDEPTHSTENCILRESOLVEATTACHMENT;
 
     static {
-        Layout layout = __struct(
+        var layout = __struct(
             __member(4),
             __member(POINTER_SIZE),
             __member(4),
@@ -76,27 +75,23 @@ public class VkSubpassDescriptionDepthStencilResolve extends Struct<VkSubpassDes
      * <p>The created instance holds a strong reference to the container object.</p>
      */
     public VkSubpassDescriptionDepthStencilResolve(ByteBuffer container) {
-        super(memAddress(container), __checkContainer(container, SIZEOF));
+        __checkContainer(container, SIZEOF);
+        super(memAddress(container), container);
     }
 
     @Override
     public int sizeof() { return SIZEOF; }
 
     /** @return the value of the {@code sType} field. */
-    @NativeType("VkStructureType")
-    public int sType() { return nsType(address()); }
+    public @NativeType("VkStructureType") int sType() { return nsType(address()); }
     /** @return the value of the {@code pNext} field. */
-    @NativeType("void const *")
-    public long pNext() { return npNext(address()); }
+    public @NativeType("void const *") long pNext() { return npNext(address()); }
     /** @return the value of the {@code depthResolveMode} field. */
-    @NativeType("VkResolveModeFlagBits")
-    public int depthResolveMode() { return ndepthResolveMode(address()); }
+    public @NativeType("VkResolveModeFlagBits") int depthResolveMode() { return ndepthResolveMode(address()); }
     /** @return the value of the {@code stencilResolveMode} field. */
-    @NativeType("VkResolveModeFlagBits")
-    public int stencilResolveMode() { return nstencilResolveMode(address()); }
+    public @NativeType("VkResolveModeFlagBits") int stencilResolveMode() { return nstencilResolveMode(address()); }
     /** @return a {@link VkAttachmentReference2} view of the struct pointed to by the {@code pDepthStencilResolveAttachment} field. */
-    @NativeType("VkAttachmentReference2 const *")
-    public @Nullable VkAttachmentReference2 pDepthStencilResolveAttachment() { return npDepthStencilResolveAttachment(address()); }
+    public @Nullable @NativeType("VkAttachmentReference2 const *") VkAttachmentReference2 pDepthStencilResolveAttachment() { return npDepthStencilResolveAttachment(address()); }
 
     /** Sets the specified value to the {@code sType} field. */
     public VkSubpassDescriptionDepthStencilResolve sType(@NativeType("VkStructureType") int value) { nsType(address(), value); return this; }
@@ -124,7 +119,6 @@ public class VkSubpassDescriptionDepthStencilResolve extends Struct<VkSubpassDes
         depthResolveMode(depthResolveMode);
         stencilResolveMode(stencilResolveMode);
         pDepthStencilResolveAttachment(pDepthStencilResolveAttachment);
-
         return this;
     }
 
@@ -154,7 +148,7 @@ public class VkSubpassDescriptionDepthStencilResolve extends Struct<VkSubpassDes
 
     /** Returns a new {@code VkSubpassDescriptionDepthStencilResolve} instance allocated with {@link BufferUtils}. */
     public static VkSubpassDescriptionDepthStencilResolve create() {
-        ByteBuffer container = BufferUtils.createByteBuffer(SIZEOF);
+        var container = BufferUtils.createByteBuffer(SIZEOF);
         return new VkSubpassDescriptionDepthStencilResolve(memAddress(container), container);
     }
 
@@ -192,7 +186,7 @@ public class VkSubpassDescriptionDepthStencilResolve extends Struct<VkSubpassDes
      * @param capacity the buffer capacity
      */
     public static VkSubpassDescriptionDepthStencilResolve.Buffer create(int capacity) {
-        ByteBuffer container = __create(capacity, SIZEOF);
+        var container = __create(capacity, SIZEOF);
         return new Buffer(memAddress(container), container, -1, 0, capacity, capacity);
     }
 
@@ -251,15 +245,15 @@ public class VkSubpassDescriptionDepthStencilResolve extends Struct<VkSubpassDes
 
     // -----------------------------------
 
-    /** Unsafe version of {@link #sType}. */
+    /** Unsafe version of {@link #sType() sType}. */
     public static int nsType(long struct) { return memGetInt(struct + VkSubpassDescriptionDepthStencilResolve.STYPE); }
-    /** Unsafe version of {@link #pNext}. */
+    /** Unsafe version of {@link #pNext() pNext}. */
     public static long npNext(long struct) { return memGetAddress(struct + VkSubpassDescriptionDepthStencilResolve.PNEXT); }
-    /** Unsafe version of {@link #depthResolveMode}. */
+    /** Unsafe version of {@link #depthResolveMode() depthResolveMode}. */
     public static int ndepthResolveMode(long struct) { return memGetInt(struct + VkSubpassDescriptionDepthStencilResolve.DEPTHRESOLVEMODE); }
-    /** Unsafe version of {@link #stencilResolveMode}. */
+    /** Unsafe version of {@link #stencilResolveMode() stencilResolveMode}. */
     public static int nstencilResolveMode(long struct) { return memGetInt(struct + VkSubpassDescriptionDepthStencilResolve.STENCILRESOLVEMODE); }
-    /** Unsafe version of {@link #pDepthStencilResolveAttachment}. */
+    /** Unsafe version of {@link #pDepthStencilResolveAttachment() pDepthStencilResolveAttachment}. */
     public static @Nullable VkAttachmentReference2 npDepthStencilResolveAttachment(long struct) { return VkAttachmentReference2.createSafe(memGetAddress(struct + VkSubpassDescriptionDepthStencilResolve.PDEPTHSTENCILRESOLVEATTACHMENT)); }
 
     /** Unsafe version of {@link #sType(int) sType}. */
@@ -317,20 +311,15 @@ public class VkSubpassDescriptionDepthStencilResolve extends Struct<VkSubpassDes
         }
 
         /** @return the value of the {@code sType} field. */
-        @NativeType("VkStructureType")
-        public int sType() { return VkSubpassDescriptionDepthStencilResolve.nsType(address()); }
+        public @NativeType("VkStructureType") int sType() { return VkSubpassDescriptionDepthStencilResolve.nsType(address()); }
         /** @return the value of the {@code pNext} field. */
-        @NativeType("void const *")
-        public long pNext() { return VkSubpassDescriptionDepthStencilResolve.npNext(address()); }
+        public @NativeType("void const *") long pNext() { return VkSubpassDescriptionDepthStencilResolve.npNext(address()); }
         /** @return the value of the {@code depthResolveMode} field. */
-        @NativeType("VkResolveModeFlagBits")
-        public int depthResolveMode() { return VkSubpassDescriptionDepthStencilResolve.ndepthResolveMode(address()); }
+        public @NativeType("VkResolveModeFlagBits") int depthResolveMode() { return VkSubpassDescriptionDepthStencilResolve.ndepthResolveMode(address()); }
         /** @return the value of the {@code stencilResolveMode} field. */
-        @NativeType("VkResolveModeFlagBits")
-        public int stencilResolveMode() { return VkSubpassDescriptionDepthStencilResolve.nstencilResolveMode(address()); }
+        public @NativeType("VkResolveModeFlagBits") int stencilResolveMode() { return VkSubpassDescriptionDepthStencilResolve.nstencilResolveMode(address()); }
         /** @return a {@link VkAttachmentReference2} view of the struct pointed to by the {@code pDepthStencilResolveAttachment} field. */
-        @NativeType("VkAttachmentReference2 const *")
-        public @Nullable VkAttachmentReference2 pDepthStencilResolveAttachment() { return VkSubpassDescriptionDepthStencilResolve.npDepthStencilResolveAttachment(address()); }
+        public @Nullable @NativeType("VkAttachmentReference2 const *") VkAttachmentReference2 pDepthStencilResolveAttachment() { return VkSubpassDescriptionDepthStencilResolve.npDepthStencilResolveAttachment(address()); }
 
         /** Sets the specified value to the {@code sType} field. */
         public VkSubpassDescriptionDepthStencilResolve.Buffer sType(@NativeType("VkStructureType") int value) { VkSubpassDescriptionDepthStencilResolve.nsType(address(), value); return this; }

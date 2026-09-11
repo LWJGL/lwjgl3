@@ -14,7 +14,6 @@ import org.lwjgl.system.*;
 
 import static org.lwjgl.system.Checks.*;
 import static org.lwjgl.system.MemoryUtil.*;
-import static org.lwjgl.system.MemoryStack.*;
 
 /**
  * <pre>{@code
@@ -43,7 +42,7 @@ public class VkPerformanceValueDataINTEL extends Struct<VkPerformanceValueDataIN
         VALUESTRING;
 
     static {
-        Layout layout = __union(
+        var layout = __union(
             __member(4),
             __member(8),
             __member(4),
@@ -77,29 +76,25 @@ public class VkPerformanceValueDataINTEL extends Struct<VkPerformanceValueDataIN
      * <p>The created instance holds a strong reference to the container object.</p>
      */
     public VkPerformanceValueDataINTEL(ByteBuffer container) {
-        super(memAddress(container), __checkContainer(container, SIZEOF));
+        __checkContainer(container, SIZEOF);
+        super(memAddress(container), container);
     }
 
     @Override
     public int sizeof() { return SIZEOF; }
 
     /** @return the value of the {@code value32} field. */
-    @NativeType("uint32_t")
-    public int value32() { return nvalue32(address()); }
+    public @NativeType("uint32_t") int value32() { return nvalue32(address()); }
     /** @return the value of the {@code value64} field. */
-    @NativeType("uint64_t")
-    public long value64() { return nvalue64(address()); }
+    public @NativeType("uint64_t") long value64() { return nvalue64(address()); }
     /** @return the value of the {@code valueFloat} field. */
     public float valueFloat() { return nvalueFloat(address()); }
     /** @return the value of the {@code valueBool} field. */
-    @NativeType("VkBool32")
-    public boolean valueBool() { return nvalueBool(address()) != 0; }
+    public @NativeType("VkBool32") boolean valueBool() { return nvalueBool(address()) != 0; }
     /** @return a {@link ByteBuffer} view of the null-terminated string pointed to by the {@code valueString} field. */
-    @NativeType("char const *")
-    public ByteBuffer valueString() { return nvalueString(address()); }
+    public @NativeType("char const *") ByteBuffer valueString() { return nvalueString(address()); }
     /** @return the null-terminated string pointed to by the {@code valueString} field. */
-    @NativeType("char const *")
-    public String valueStringString() { return nvalueStringString(address()); }
+    public @NativeType("char const *") String valueStringString() { return nvalueStringString(address()); }
 
     /** Sets the specified value to the {@code value32} field. */
     public VkPerformanceValueDataINTEL value32(@NativeType("uint32_t") int value) { nvalue32(address(), value); return this; }
@@ -138,7 +133,7 @@ public class VkPerformanceValueDataINTEL extends Struct<VkPerformanceValueDataIN
 
     /** Returns a new {@code VkPerformanceValueDataINTEL} instance allocated with {@link BufferUtils}. */
     public static VkPerformanceValueDataINTEL create() {
-        ByteBuffer container = BufferUtils.createByteBuffer(SIZEOF);
+        var container = BufferUtils.createByteBuffer(SIZEOF);
         return new VkPerformanceValueDataINTEL(memAddress(container), container);
     }
 
@@ -176,7 +171,7 @@ public class VkPerformanceValueDataINTEL extends Struct<VkPerformanceValueDataIN
      * @param capacity the buffer capacity
      */
     public static VkPerformanceValueDataINTEL.Buffer create(int capacity) {
-        ByteBuffer container = __create(capacity, SIZEOF);
+        var container = __create(capacity, SIZEOF);
         return new Buffer(memAddress(container), container, -1, 0, capacity, capacity);
     }
 
@@ -235,17 +230,17 @@ public class VkPerformanceValueDataINTEL extends Struct<VkPerformanceValueDataIN
 
     // -----------------------------------
 
-    /** Unsafe version of {@link #value32}. */
+    /** Unsafe version of {@link #value32() value32}. */
     public static int nvalue32(long struct) { return memGetInt(struct + VkPerformanceValueDataINTEL.VALUE32); }
-    /** Unsafe version of {@link #value64}. */
+    /** Unsafe version of {@link #value64() value64}. */
     public static long nvalue64(long struct) { return memGetLong(struct + VkPerformanceValueDataINTEL.VALUE64); }
-    /** Unsafe version of {@link #valueFloat}. */
+    /** Unsafe version of {@link #valueFloat() valueFloat}. */
     public static float nvalueFloat(long struct) { return memGetFloat(struct + VkPerformanceValueDataINTEL.VALUEFLOAT); }
-    /** Unsafe version of {@link #valueBool}. */
+    /** Unsafe version of {@link #valueBool() valueBool}. */
     public static int nvalueBool(long struct) { return memGetInt(struct + VkPerformanceValueDataINTEL.VALUEBOOL); }
-    /** Unsafe version of {@link #valueString}. */
+    /** Unsafe version of {@link #valueString() valueString}. */
     public static ByteBuffer nvalueString(long struct) { return memByteBufferNT1(memGetAddress(struct + VkPerformanceValueDataINTEL.VALUESTRING)); }
-    /** Unsafe version of {@link #valueStringString}. */
+    /** Unsafe version of {@link #valueStringString() valueStringString}. */
     public static String nvalueStringString(long struct) { return memUTF8(memGetAddress(struct + VkPerformanceValueDataINTEL.VALUESTRING)); }
 
     /** Unsafe version of {@link #value32(int) value32}. */
@@ -258,7 +253,9 @@ public class VkPerformanceValueDataINTEL extends Struct<VkPerformanceValueDataIN
     public static void nvalueBool(long struct, int value) { memPutInt(struct + VkPerformanceValueDataINTEL.VALUEBOOL, value); }
     /** Unsafe version of {@link #valueString(ByteBuffer) valueString}. */
     public static void nvalueString(long struct, ByteBuffer value) {
-        if (CHECKS) { checkNT1(value); }
+        if (CHECKS) {
+            checkNT1(value);
+        }
         memPutAddress(struct + VkPerformanceValueDataINTEL.VALUESTRING, memAddress(value));
     }
 
@@ -306,22 +303,17 @@ public class VkPerformanceValueDataINTEL extends Struct<VkPerformanceValueDataIN
         }
 
         /** @return the value of the {@code value32} field. */
-        @NativeType("uint32_t")
-        public int value32() { return VkPerformanceValueDataINTEL.nvalue32(address()); }
+        public @NativeType("uint32_t") int value32() { return VkPerformanceValueDataINTEL.nvalue32(address()); }
         /** @return the value of the {@code value64} field. */
-        @NativeType("uint64_t")
-        public long value64() { return VkPerformanceValueDataINTEL.nvalue64(address()); }
+        public @NativeType("uint64_t") long value64() { return VkPerformanceValueDataINTEL.nvalue64(address()); }
         /** @return the value of the {@code valueFloat} field. */
         public float valueFloat() { return VkPerformanceValueDataINTEL.nvalueFloat(address()); }
         /** @return the value of the {@code valueBool} field. */
-        @NativeType("VkBool32")
-        public boolean valueBool() { return VkPerformanceValueDataINTEL.nvalueBool(address()) != 0; }
+        public @NativeType("VkBool32") boolean valueBool() { return VkPerformanceValueDataINTEL.nvalueBool(address()) != 0; }
         /** @return a {@link ByteBuffer} view of the null-terminated string pointed to by the {@code valueString} field. */
-        @NativeType("char const *")
-        public ByteBuffer valueString() { return VkPerformanceValueDataINTEL.nvalueString(address()); }
+        public @NativeType("char const *") ByteBuffer valueString() { return VkPerformanceValueDataINTEL.nvalueString(address()); }
         /** @return the null-terminated string pointed to by the {@code valueString} field. */
-        @NativeType("char const *")
-        public String valueStringString() { return VkPerformanceValueDataINTEL.nvalueStringString(address()); }
+        public @NativeType("char const *") String valueStringString() { return VkPerformanceValueDataINTEL.nvalueStringString(address()); }
 
         /** Sets the specified value to the {@code value32} field. */
         public VkPerformanceValueDataINTEL.Buffer value32(@NativeType("uint32_t") int value) { VkPerformanceValueDataINTEL.nvalue32(address(), value); return this; }

@@ -12,7 +12,6 @@ import java.nio.*;
 import org.lwjgl.system.*;
 
 import static org.lwjgl.system.Checks.*;
-import static org.lwjgl.system.JNI.*;
 import static org.lwjgl.system.MemoryStack.*;
 import static org.lwjgl.system.MemoryUtil.*;
 
@@ -127,10 +126,11 @@ public class NVTransformFeedback {
 
     /** {@code void glActiveVaryingNV(GLuint program, GLchar const * name)} */
     public static void glActiveVaryingNV(@NativeType("GLuint") int program, @NativeType("GLchar const *") CharSequence name) {
-        MemoryStack stack = stackGet(); int stackPointer = stack.getPointer();
+        var stack = stackGet();
+        var stackPointer = stack.getPointer();
         try {
             stack.nASCII(name, true);
-            long nameEncoded = stack.getPointerAddress();
+            var nameEncoded = stack.getPointerAddress();
             nglActiveVaryingNV(program, nameEncoded);
         } finally {
             stack.setPointer(stackPointer);
@@ -143,8 +143,7 @@ public class NVTransformFeedback {
     public static native int nglGetVaryingLocationNV(int program, long name);
 
     /** {@code GLint glGetVaryingLocationNV(GLuint program, GLchar const * name)} */
-    @NativeType("GLint")
-    public static int glGetVaryingLocationNV(@NativeType("GLuint") int program, @NativeType("GLchar const *") ByteBuffer name) {
+    public static @NativeType("GLint") int glGetVaryingLocationNV(@NativeType("GLuint") int program, @NativeType("GLchar const *") ByteBuffer name) {
         if (CHECKS) {
             checkNT1(name);
         }
@@ -152,12 +151,12 @@ public class NVTransformFeedback {
     }
 
     /** {@code GLint glGetVaryingLocationNV(GLuint program, GLchar const * name)} */
-    @NativeType("GLint")
-    public static int glGetVaryingLocationNV(@NativeType("GLuint") int program, @NativeType("GLchar const *") CharSequence name) {
-        MemoryStack stack = stackGet(); int stackPointer = stack.getPointer();
+    public static @NativeType("GLint") int glGetVaryingLocationNV(@NativeType("GLuint") int program, @NativeType("GLchar const *") CharSequence name) {
+        var stack = stackGet();
+        var stackPointer = stack.getPointer();
         try {
             stack.nASCII(name, true);
-            long nameEncoded = stack.getPointerAddress();
+            var nameEncoded = stack.getPointerAddress();
             return nglGetVaryingLocationNV(program, nameEncoded);
         } finally {
             stack.setPointer(stackPointer);
@@ -170,7 +169,7 @@ public class NVTransformFeedback {
     public static native void nglGetActiveVaryingNV(int program, int index, int bufSize, long length, long size, long type, long name);
 
     /** {@code void glGetActiveVaryingNV(GLuint program, GLuint index, GLsizei bufSize, GLsizei * length, GLsizei * size, GLenum * type, GLchar * name)} */
-    public static void glGetActiveVaryingNV(@NativeType("GLuint") int program, @NativeType("GLuint") int index, @NativeType("GLsizei *") @Nullable IntBuffer length, @NativeType("GLsizei *") IntBuffer size, @NativeType("GLenum *") IntBuffer type, @NativeType("GLchar *") ByteBuffer name) {
+    public static void glGetActiveVaryingNV(@NativeType("GLuint") int program, @NativeType("GLuint") int index, @Nullable @NativeType("GLsizei *") IntBuffer length, @NativeType("GLsizei *") IntBuffer size, @NativeType("GLenum *") IntBuffer type, @NativeType("GLchar *") ByteBuffer name) {
         if (CHECKS) {
             checkSafe(length, 1);
             check(size, 1);
@@ -193,11 +192,11 @@ public class NVTransformFeedback {
     }
 
     /** {@code void glGetTransformFeedbackVaryingNV(GLuint program, GLuint index, GLint * location)} */
-    @NativeType("void")
-    public static int glGetTransformFeedbackVaryingNV(@NativeType("GLuint") int program, @NativeType("GLuint") int index) {
-        MemoryStack stack = stackGet(); int stackPointer = stack.getPointer();
+    public static @NativeType("void") int glGetTransformFeedbackVaryingNV(@NativeType("GLuint") int program, @NativeType("GLuint") int index) {
+        var stack = stackGet();
+        var stackPointer = stack.getPointer();
         try {
-            IntBuffer location = stack.callocInt(1);
+            var location = stack.callocInt(1);
             nglGetTransformFeedbackVaryingNV(program, index, memAddress(location));
             return location.get(0);
         } finally {
@@ -213,55 +212,6 @@ public class NVTransformFeedback {
     /** {@code void glTransformFeedbackStreamAttribsNV(GLsizei count, GLint const * attribs, GLsizei nbuffers, GLint const * bufstreams, GLenum bufferMode)} */
     public static void glTransformFeedbackStreamAttribsNV(@NativeType("GLint const *") IntBuffer attribs, @NativeType("GLint const *") IntBuffer bufstreams, @NativeType("GLenum") int bufferMode) {
         nglTransformFeedbackStreamAttribsNV(attribs.remaining(), memAddress(attribs), bufstreams.remaining(), memAddress(bufstreams), bufferMode);
-    }
-
-    /** {@code void glTransformFeedbackAttribsNV(GLsizei count, GLint const * attribs, GLenum bufferMode)} */
-    public static void glTransformFeedbackAttribsNV(@NativeType("GLint const *") int[] attribs, @NativeType("GLenum") int bufferMode) {
-        long __functionAddress = GL.getICD().glTransformFeedbackAttribsNV;
-        if (CHECKS) {
-            check(__functionAddress);
-        }
-        callPV(attribs.length, attribs, bufferMode, __functionAddress);
-    }
-
-    /** {@code void glTransformFeedbackVaryingsNV(GLuint program, GLsizei count, GLint const * locations, GLenum bufferMode)} */
-    public static void glTransformFeedbackVaryingsNV(@NativeType("GLuint") int program, @NativeType("GLint const *") int[] locations, @NativeType("GLenum") int bufferMode) {
-        long __functionAddress = GL.getICD().glTransformFeedbackVaryingsNV;
-        if (CHECKS) {
-            check(__functionAddress);
-        }
-        callPV(program, locations.length, locations, bufferMode, __functionAddress);
-    }
-
-    /** {@code void glGetActiveVaryingNV(GLuint program, GLuint index, GLsizei bufSize, GLsizei * length, GLsizei * size, GLenum * type, GLchar * name)} */
-    public static void glGetActiveVaryingNV(@NativeType("GLuint") int program, @NativeType("GLuint") int index, @NativeType("GLsizei *") int @Nullable [] length, @NativeType("GLsizei *") int[] size, @NativeType("GLenum *") int[] type, @NativeType("GLchar *") ByteBuffer name) {
-        long __functionAddress = GL.getICD().glGetActiveVaryingNV;
-        if (CHECKS) {
-            check(__functionAddress);
-            checkSafe(length, 1);
-            check(size, 1);
-            check(type, 1);
-        }
-        callPPPPV(program, index, name.remaining(), length, size, type, memAddress(name), __functionAddress);
-    }
-
-    /** {@code void glGetTransformFeedbackVaryingNV(GLuint program, GLuint index, GLint * location)} */
-    public static void glGetTransformFeedbackVaryingNV(@NativeType("GLuint") int program, @NativeType("GLuint") int index, @NativeType("GLint *") int[] location) {
-        long __functionAddress = GL.getICD().glGetTransformFeedbackVaryingNV;
-        if (CHECKS) {
-            check(__functionAddress);
-            check(location, 1);
-        }
-        callPV(program, index, location, __functionAddress);
-    }
-
-    /** {@code void glTransformFeedbackStreamAttribsNV(GLsizei count, GLint const * attribs, GLsizei nbuffers, GLint const * bufstreams, GLenum bufferMode)} */
-    public static void glTransformFeedbackStreamAttribsNV(@NativeType("GLint const *") int[] attribs, @NativeType("GLint const *") int[] bufstreams, @NativeType("GLenum") int bufferMode) {
-        long __functionAddress = GL.getICD().glTransformFeedbackStreamAttribsNV;
-        if (CHECKS) {
-            check(__functionAddress);
-        }
-        callPPV(attribs.length, attribs, bufstreams.length, bufstreams, bufferMode, __functionAddress);
     }
 
 }

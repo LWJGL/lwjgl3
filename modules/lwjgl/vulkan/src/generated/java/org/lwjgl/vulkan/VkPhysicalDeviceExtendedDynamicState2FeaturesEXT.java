@@ -13,7 +13,6 @@ import org.lwjgl.*;
 import org.lwjgl.system.*;
 
 import static org.lwjgl.system.MemoryUtil.*;
-import static org.lwjgl.system.MemoryStack.*;
 
 /**
  * <pre>{@code
@@ -42,7 +41,7 @@ public class VkPhysicalDeviceExtendedDynamicState2FeaturesEXT extends Struct<VkP
         EXTENDEDDYNAMICSTATE2PATCHCONTROLPOINTS;
 
     static {
-        Layout layout = __struct(
+        var layout = __struct(
             __member(4),
             __member(POINTER_SIZE),
             __member(4),
@@ -76,27 +75,23 @@ public class VkPhysicalDeviceExtendedDynamicState2FeaturesEXT extends Struct<VkP
      * <p>The created instance holds a strong reference to the container object.</p>
      */
     public VkPhysicalDeviceExtendedDynamicState2FeaturesEXT(ByteBuffer container) {
-        super(memAddress(container), __checkContainer(container, SIZEOF));
+        __checkContainer(container, SIZEOF);
+        super(memAddress(container), container);
     }
 
     @Override
     public int sizeof() { return SIZEOF; }
 
     /** @return the value of the {@code sType} field. */
-    @NativeType("VkStructureType")
-    public int sType() { return nsType(address()); }
+    public @NativeType("VkStructureType") int sType() { return nsType(address()); }
     /** @return the value of the {@code pNext} field. */
-    @NativeType("void *")
-    public long pNext() { return npNext(address()); }
+    public @NativeType("void *") long pNext() { return npNext(address()); }
     /** @return the value of the {@code extendedDynamicState2} field. */
-    @NativeType("VkBool32")
-    public boolean extendedDynamicState2() { return nextendedDynamicState2(address()) != 0; }
+    public @NativeType("VkBool32") boolean extendedDynamicState2() { return nextendedDynamicState2(address()) != 0; }
     /** @return the value of the {@code extendedDynamicState2LogicOp} field. */
-    @NativeType("VkBool32")
-    public boolean extendedDynamicState2LogicOp() { return nextendedDynamicState2LogicOp(address()) != 0; }
+    public @NativeType("VkBool32") boolean extendedDynamicState2LogicOp() { return nextendedDynamicState2LogicOp(address()) != 0; }
     /** @return the value of the {@code extendedDynamicState2PatchControlPoints} field. */
-    @NativeType("VkBool32")
-    public boolean extendedDynamicState2PatchControlPoints() { return nextendedDynamicState2PatchControlPoints(address()) != 0; }
+    public @NativeType("VkBool32") boolean extendedDynamicState2PatchControlPoints() { return nextendedDynamicState2PatchControlPoints(address()) != 0; }
 
     /** Sets the specified value to the {@code sType} field. */
     public VkPhysicalDeviceExtendedDynamicState2FeaturesEXT sType(@NativeType("VkStructureType") int value) { nsType(address(), value); return this; }
@@ -124,7 +119,6 @@ public class VkPhysicalDeviceExtendedDynamicState2FeaturesEXT extends Struct<VkP
         extendedDynamicState2(extendedDynamicState2);
         extendedDynamicState2LogicOp(extendedDynamicState2LogicOp);
         extendedDynamicState2PatchControlPoints(extendedDynamicState2PatchControlPoints);
-
         return this;
     }
 
@@ -154,7 +148,7 @@ public class VkPhysicalDeviceExtendedDynamicState2FeaturesEXT extends Struct<VkP
 
     /** Returns a new {@code VkPhysicalDeviceExtendedDynamicState2FeaturesEXT} instance allocated with {@link BufferUtils}. */
     public static VkPhysicalDeviceExtendedDynamicState2FeaturesEXT create() {
-        ByteBuffer container = BufferUtils.createByteBuffer(SIZEOF);
+        var container = BufferUtils.createByteBuffer(SIZEOF);
         return new VkPhysicalDeviceExtendedDynamicState2FeaturesEXT(memAddress(container), container);
     }
 
@@ -192,7 +186,7 @@ public class VkPhysicalDeviceExtendedDynamicState2FeaturesEXT extends Struct<VkP
      * @param capacity the buffer capacity
      */
     public static VkPhysicalDeviceExtendedDynamicState2FeaturesEXT.Buffer create(int capacity) {
-        ByteBuffer container = __create(capacity, SIZEOF);
+        var container = __create(capacity, SIZEOF);
         return new Buffer(memAddress(container), container, -1, 0, capacity, capacity);
     }
 
@@ -251,15 +245,15 @@ public class VkPhysicalDeviceExtendedDynamicState2FeaturesEXT extends Struct<VkP
 
     // -----------------------------------
 
-    /** Unsafe version of {@link #sType}. */
+    /** Unsafe version of {@link #sType() sType}. */
     public static int nsType(long struct) { return memGetInt(struct + VkPhysicalDeviceExtendedDynamicState2FeaturesEXT.STYPE); }
-    /** Unsafe version of {@link #pNext}. */
+    /** Unsafe version of {@link #pNext() pNext}. */
     public static long npNext(long struct) { return memGetAddress(struct + VkPhysicalDeviceExtendedDynamicState2FeaturesEXT.PNEXT); }
-    /** Unsafe version of {@link #extendedDynamicState2}. */
+    /** Unsafe version of {@link #extendedDynamicState2() extendedDynamicState2}. */
     public static int nextendedDynamicState2(long struct) { return memGetInt(struct + VkPhysicalDeviceExtendedDynamicState2FeaturesEXT.EXTENDEDDYNAMICSTATE2); }
-    /** Unsafe version of {@link #extendedDynamicState2LogicOp}. */
+    /** Unsafe version of {@link #extendedDynamicState2LogicOp() extendedDynamicState2LogicOp}. */
     public static int nextendedDynamicState2LogicOp(long struct) { return memGetInt(struct + VkPhysicalDeviceExtendedDynamicState2FeaturesEXT.EXTENDEDDYNAMICSTATE2LOGICOP); }
-    /** Unsafe version of {@link #extendedDynamicState2PatchControlPoints}. */
+    /** Unsafe version of {@link #extendedDynamicState2PatchControlPoints() extendedDynamicState2PatchControlPoints}. */
     public static int nextendedDynamicState2PatchControlPoints(long struct) { return memGetInt(struct + VkPhysicalDeviceExtendedDynamicState2FeaturesEXT.EXTENDEDDYNAMICSTATE2PATCHCONTROLPOINTS); }
 
     /** Unsafe version of {@link #sType(int) sType}. */
@@ -317,20 +311,15 @@ public class VkPhysicalDeviceExtendedDynamicState2FeaturesEXT extends Struct<VkP
         }
 
         /** @return the value of the {@code sType} field. */
-        @NativeType("VkStructureType")
-        public int sType() { return VkPhysicalDeviceExtendedDynamicState2FeaturesEXT.nsType(address()); }
+        public @NativeType("VkStructureType") int sType() { return VkPhysicalDeviceExtendedDynamicState2FeaturesEXT.nsType(address()); }
         /** @return the value of the {@code pNext} field. */
-        @NativeType("void *")
-        public long pNext() { return VkPhysicalDeviceExtendedDynamicState2FeaturesEXT.npNext(address()); }
+        public @NativeType("void *") long pNext() { return VkPhysicalDeviceExtendedDynamicState2FeaturesEXT.npNext(address()); }
         /** @return the value of the {@code extendedDynamicState2} field. */
-        @NativeType("VkBool32")
-        public boolean extendedDynamicState2() { return VkPhysicalDeviceExtendedDynamicState2FeaturesEXT.nextendedDynamicState2(address()) != 0; }
+        public @NativeType("VkBool32") boolean extendedDynamicState2() { return VkPhysicalDeviceExtendedDynamicState2FeaturesEXT.nextendedDynamicState2(address()) != 0; }
         /** @return the value of the {@code extendedDynamicState2LogicOp} field. */
-        @NativeType("VkBool32")
-        public boolean extendedDynamicState2LogicOp() { return VkPhysicalDeviceExtendedDynamicState2FeaturesEXT.nextendedDynamicState2LogicOp(address()) != 0; }
+        public @NativeType("VkBool32") boolean extendedDynamicState2LogicOp() { return VkPhysicalDeviceExtendedDynamicState2FeaturesEXT.nextendedDynamicState2LogicOp(address()) != 0; }
         /** @return the value of the {@code extendedDynamicState2PatchControlPoints} field. */
-        @NativeType("VkBool32")
-        public boolean extendedDynamicState2PatchControlPoints() { return VkPhysicalDeviceExtendedDynamicState2FeaturesEXT.nextendedDynamicState2PatchControlPoints(address()) != 0; }
+        public @NativeType("VkBool32") boolean extendedDynamicState2PatchControlPoints() { return VkPhysicalDeviceExtendedDynamicState2FeaturesEXT.nextendedDynamicState2PatchControlPoints(address()) != 0; }
 
         /** Sets the specified value to the {@code sType} field. */
         public VkPhysicalDeviceExtendedDynamicState2FeaturesEXT.Buffer sType(@NativeType("VkStructureType") int value) { VkPhysicalDeviceExtendedDynamicState2FeaturesEXT.nsType(address(), value); return this; }

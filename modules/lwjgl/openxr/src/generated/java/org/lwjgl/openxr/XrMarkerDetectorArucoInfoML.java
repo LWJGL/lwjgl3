@@ -13,7 +13,6 @@ import org.lwjgl.*;
 import org.lwjgl.system.*;
 
 import static org.lwjgl.system.MemoryUtil.*;
-import static org.lwjgl.system.MemoryStack.*;
 
 /**
  * <pre>{@code
@@ -38,7 +37,7 @@ public class XrMarkerDetectorArucoInfoML extends Struct<XrMarkerDetectorArucoInf
         ARUCODICT;
 
     static {
-        Layout layout = __struct(
+        var layout = __struct(
             __member(4),
             __member(POINTER_SIZE),
             __member(4)
@@ -68,21 +67,19 @@ public class XrMarkerDetectorArucoInfoML extends Struct<XrMarkerDetectorArucoInf
      * <p>The created instance holds a strong reference to the container object.</p>
      */
     public XrMarkerDetectorArucoInfoML(ByteBuffer container) {
-        super(memAddress(container), __checkContainer(container, SIZEOF));
+        __checkContainer(container, SIZEOF);
+        super(memAddress(container), container);
     }
 
     @Override
     public int sizeof() { return SIZEOF; }
 
     /** @return the value of the {@code type} field. */
-    @NativeType("XrStructureType")
-    public int type() { return ntype(address()); }
+    public @NativeType("XrStructureType") int type() { return ntype(address()); }
     /** @return the value of the {@code next} field. */
-    @NativeType("void const *")
-    public long next() { return nnext(address()); }
+    public @NativeType("void const *") long next() { return nnext(address()); }
     /** @return the value of the {@code arucoDict} field. */
-    @NativeType("XrMarkerArucoDictML")
-    public int arucoDict() { return narucoDict(address()); }
+    public @NativeType("XrMarkerArucoDictML") int arucoDict() { return narucoDict(address()); }
 
     /** Sets the specified value to the {@code type} field. */
     public XrMarkerDetectorArucoInfoML type(@NativeType("XrStructureType") int value) { ntype(address(), value); return this; }
@@ -102,7 +99,6 @@ public class XrMarkerDetectorArucoInfoML extends Struct<XrMarkerDetectorArucoInf
         type(type);
         next(next);
         arucoDict(arucoDict);
-
         return this;
     }
 
@@ -132,7 +128,7 @@ public class XrMarkerDetectorArucoInfoML extends Struct<XrMarkerDetectorArucoInf
 
     /** Returns a new {@code XrMarkerDetectorArucoInfoML} instance allocated with {@link BufferUtils}. */
     public static XrMarkerDetectorArucoInfoML create() {
-        ByteBuffer container = BufferUtils.createByteBuffer(SIZEOF);
+        var container = BufferUtils.createByteBuffer(SIZEOF);
         return new XrMarkerDetectorArucoInfoML(memAddress(container), container);
     }
 
@@ -170,7 +166,7 @@ public class XrMarkerDetectorArucoInfoML extends Struct<XrMarkerDetectorArucoInf
      * @param capacity the buffer capacity
      */
     public static XrMarkerDetectorArucoInfoML.Buffer create(int capacity) {
-        ByteBuffer container = __create(capacity, SIZEOF);
+        var container = __create(capacity, SIZEOF);
         return new Buffer(memAddress(container), container, -1, 0, capacity, capacity);
     }
 
@@ -229,11 +225,11 @@ public class XrMarkerDetectorArucoInfoML extends Struct<XrMarkerDetectorArucoInf
 
     // -----------------------------------
 
-    /** Unsafe version of {@link #type}. */
+    /** Unsafe version of {@link #type() type}. */
     public static int ntype(long struct) { return memGetInt(struct + XrMarkerDetectorArucoInfoML.TYPE); }
-    /** Unsafe version of {@link #next}. */
+    /** Unsafe version of {@link #next() next}. */
     public static long nnext(long struct) { return memGetAddress(struct + XrMarkerDetectorArucoInfoML.NEXT); }
-    /** Unsafe version of {@link #arucoDict}. */
+    /** Unsafe version of {@link #arucoDict() arucoDict}. */
     public static int narucoDict(long struct) { return memGetInt(struct + XrMarkerDetectorArucoInfoML.ARUCODICT); }
 
     /** Unsafe version of {@link #type(int) type}. */
@@ -287,14 +283,11 @@ public class XrMarkerDetectorArucoInfoML extends Struct<XrMarkerDetectorArucoInf
         }
 
         /** @return the value of the {@code type} field. */
-        @NativeType("XrStructureType")
-        public int type() { return XrMarkerDetectorArucoInfoML.ntype(address()); }
+        public @NativeType("XrStructureType") int type() { return XrMarkerDetectorArucoInfoML.ntype(address()); }
         /** @return the value of the {@code next} field. */
-        @NativeType("void const *")
-        public long next() { return XrMarkerDetectorArucoInfoML.nnext(address()); }
+        public @NativeType("void const *") long next() { return XrMarkerDetectorArucoInfoML.nnext(address()); }
         /** @return the value of the {@code arucoDict} field. */
-        @NativeType("XrMarkerArucoDictML")
-        public int arucoDict() { return XrMarkerDetectorArucoInfoML.narucoDict(address()); }
+        public @NativeType("XrMarkerArucoDictML") int arucoDict() { return XrMarkerDetectorArucoInfoML.narucoDict(address()); }
 
         /** Sets the specified value to the {@code type} field. */
         public XrMarkerDetectorArucoInfoML.Buffer type(@NativeType("XrStructureType") int value) { XrMarkerDetectorArucoInfoML.ntype(address(), value); return this; }

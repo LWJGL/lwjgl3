@@ -14,7 +14,6 @@ import org.lwjgl.system.*;
 
 import static org.lwjgl.system.Checks.*;
 import static org.lwjgl.system.MemoryUtil.*;
-import static org.lwjgl.system.MemoryStack.*;
 
 /**
  * <pre>{@code
@@ -38,7 +37,7 @@ public class STBVorbisAlloc extends Struct<STBVorbisAlloc> implements NativeReso
         ALLOC_BUFFER_LENGTH_IN_BYTES;
 
     static {
-        Layout layout = __struct(
+        var layout = __struct(
             __member(POINTER_SIZE),
             __member(4)
         );
@@ -66,15 +65,15 @@ public class STBVorbisAlloc extends Struct<STBVorbisAlloc> implements NativeReso
      * <p>The created instance holds a strong reference to the container object.</p>
      */
     public STBVorbisAlloc(ByteBuffer container) {
-        super(memAddress(container), __checkContainer(container, SIZEOF));
+        __checkContainer(container, SIZEOF);
+        super(memAddress(container), container);
     }
 
     @Override
     public int sizeof() { return SIZEOF; }
 
     /** @return a {@link ByteBuffer} view of the data pointed to by the {@code alloc_buffer} field. */
-    @NativeType("char *")
-    public ByteBuffer alloc_buffer() { return nalloc_buffer(address()); }
+    public @NativeType("char *") ByteBuffer alloc_buffer() { return nalloc_buffer(address()); }
     /** @return the value of the {@code alloc_buffer_length_in_bytes} field. */
     public int alloc_buffer_length_in_bytes() { return nalloc_buffer_length_in_bytes(address()); }
 
@@ -107,7 +106,7 @@ public class STBVorbisAlloc extends Struct<STBVorbisAlloc> implements NativeReso
 
     /** Returns a new {@code STBVorbisAlloc} instance allocated with {@link BufferUtils}. */
     public static STBVorbisAlloc create() {
-        ByteBuffer container = BufferUtils.createByteBuffer(SIZEOF);
+        var container = BufferUtils.createByteBuffer(SIZEOF);
         return new STBVorbisAlloc(memAddress(container), container);
     }
 
@@ -145,7 +144,7 @@ public class STBVorbisAlloc extends Struct<STBVorbisAlloc> implements NativeReso
      * @param capacity the buffer capacity
      */
     public static STBVorbisAlloc.Buffer create(int capacity) {
-        ByteBuffer container = __create(capacity, SIZEOF);
+        var container = __create(capacity, SIZEOF);
         return new Buffer(memAddress(container), container, -1, 0, capacity, capacity);
     }
 
@@ -206,11 +205,14 @@ public class STBVorbisAlloc extends Struct<STBVorbisAlloc> implements NativeReso
 
     /** Unsafe version of {@link #alloc_buffer() alloc_buffer}. */
     public static ByteBuffer nalloc_buffer(long struct) { return memByteBuffer(memGetAddress(struct + STBVorbisAlloc.ALLOC_BUFFER), nalloc_buffer_length_in_bytes(struct)); }
-    /** Unsafe version of {@link #alloc_buffer_length_in_bytes}. */
+    /** Unsafe version of {@link #alloc_buffer_length_in_bytes() alloc_buffer_length_in_bytes}. */
     public static int nalloc_buffer_length_in_bytes(long struct) { return memGetInt(struct + STBVorbisAlloc.ALLOC_BUFFER_LENGTH_IN_BYTES); }
 
     /** Unsafe version of {@link #alloc_buffer(ByteBuffer) alloc_buffer}. */
-    public static void nalloc_buffer(long struct, ByteBuffer value) { memPutAddress(struct + STBVorbisAlloc.ALLOC_BUFFER, memAddress(value)); nalloc_buffer_length_in_bytes(struct, value.remaining()); }
+    public static void nalloc_buffer(long struct, ByteBuffer value) {
+        memPutAddress(struct + STBVorbisAlloc.ALLOC_BUFFER, memAddress(value));
+        nalloc_buffer_length_in_bytes(struct, value.remaining());
+    }
     /** Sets the specified value to the {@code alloc_buffer_length_in_bytes} field of the specified {@code struct}. */
     public static void nalloc_buffer_length_in_bytes(long struct, int value) { memPutInt(struct + STBVorbisAlloc.ALLOC_BUFFER_LENGTH_IN_BYTES, value); }
 
@@ -267,8 +269,7 @@ public class STBVorbisAlloc extends Struct<STBVorbisAlloc> implements NativeReso
         }
 
         /** @return a {@link ByteBuffer} view of the data pointed to by the {@code alloc_buffer} field. */
-        @NativeType("char *")
-        public ByteBuffer alloc_buffer() { return STBVorbisAlloc.nalloc_buffer(address()); }
+        public @NativeType("char *") ByteBuffer alloc_buffer() { return STBVorbisAlloc.nalloc_buffer(address()); }
         /** @return the value of the {@code alloc_buffer_length_in_bytes} field. */
         public int alloc_buffer_length_in_bytes() { return STBVorbisAlloc.nalloc_buffer_length_in_bytes(address()); }
 

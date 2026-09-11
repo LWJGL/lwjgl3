@@ -13,7 +13,6 @@ import org.lwjgl.*;
 import org.lwjgl.system.*;
 
 import static org.lwjgl.system.MemoryUtil.*;
-import static org.lwjgl.system.MemoryStack.*;
 
 /**
  * <pre>{@code
@@ -44,7 +43,7 @@ public class XrCompositionLayerAlphaBlendFB extends Struct<XrCompositionLayerAlp
         DSTFACTORALPHA;
 
     static {
-        Layout layout = __struct(
+        var layout = __struct(
             __member(4),
             __member(POINTER_SIZE),
             __member(4),
@@ -80,30 +79,25 @@ public class XrCompositionLayerAlphaBlendFB extends Struct<XrCompositionLayerAlp
      * <p>The created instance holds a strong reference to the container object.</p>
      */
     public XrCompositionLayerAlphaBlendFB(ByteBuffer container) {
-        super(memAddress(container), __checkContainer(container, SIZEOF));
+        __checkContainer(container, SIZEOF);
+        super(memAddress(container), container);
     }
 
     @Override
     public int sizeof() { return SIZEOF; }
 
     /** @return the value of the {@code type} field. */
-    @NativeType("XrStructureType")
-    public int type() { return ntype(address()); }
+    public @NativeType("XrStructureType") int type() { return ntype(address()); }
     /** @return the value of the {@code next} field. */
-    @NativeType("void *")
-    public long next() { return nnext(address()); }
+    public @NativeType("void *") long next() { return nnext(address()); }
     /** @return the value of the {@code srcFactorColor} field. */
-    @NativeType("XrBlendFactorFB")
-    public int srcFactorColor() { return nsrcFactorColor(address()); }
+    public @NativeType("XrBlendFactorFB") int srcFactorColor() { return nsrcFactorColor(address()); }
     /** @return the value of the {@code dstFactorColor} field. */
-    @NativeType("XrBlendFactorFB")
-    public int dstFactorColor() { return ndstFactorColor(address()); }
+    public @NativeType("XrBlendFactorFB") int dstFactorColor() { return ndstFactorColor(address()); }
     /** @return the value of the {@code srcFactorAlpha} field. */
-    @NativeType("XrBlendFactorFB")
-    public int srcFactorAlpha() { return nsrcFactorAlpha(address()); }
+    public @NativeType("XrBlendFactorFB") int srcFactorAlpha() { return nsrcFactorAlpha(address()); }
     /** @return the value of the {@code dstFactorAlpha} field. */
-    @NativeType("XrBlendFactorFB")
-    public int dstFactorAlpha() { return ndstFactorAlpha(address()); }
+    public @NativeType("XrBlendFactorFB") int dstFactorAlpha() { return ndstFactorAlpha(address()); }
 
     /** Sets the specified value to the {@code type} field. */
     public XrCompositionLayerAlphaBlendFB type(@NativeType("XrStructureType") int value) { ntype(address(), value); return this; }
@@ -135,7 +129,6 @@ public class XrCompositionLayerAlphaBlendFB extends Struct<XrCompositionLayerAlp
         dstFactorColor(dstFactorColor);
         srcFactorAlpha(srcFactorAlpha);
         dstFactorAlpha(dstFactorAlpha);
-
         return this;
     }
 
@@ -165,7 +158,7 @@ public class XrCompositionLayerAlphaBlendFB extends Struct<XrCompositionLayerAlp
 
     /** Returns a new {@code XrCompositionLayerAlphaBlendFB} instance allocated with {@link BufferUtils}. */
     public static XrCompositionLayerAlphaBlendFB create() {
-        ByteBuffer container = BufferUtils.createByteBuffer(SIZEOF);
+        var container = BufferUtils.createByteBuffer(SIZEOF);
         return new XrCompositionLayerAlphaBlendFB(memAddress(container), container);
     }
 
@@ -203,7 +196,7 @@ public class XrCompositionLayerAlphaBlendFB extends Struct<XrCompositionLayerAlp
      * @param capacity the buffer capacity
      */
     public static XrCompositionLayerAlphaBlendFB.Buffer create(int capacity) {
-        ByteBuffer container = __create(capacity, SIZEOF);
+        var container = __create(capacity, SIZEOF);
         return new Buffer(memAddress(container), container, -1, 0, capacity, capacity);
     }
 
@@ -262,17 +255,17 @@ public class XrCompositionLayerAlphaBlendFB extends Struct<XrCompositionLayerAlp
 
     // -----------------------------------
 
-    /** Unsafe version of {@link #type}. */
+    /** Unsafe version of {@link #type() type}. */
     public static int ntype(long struct) { return memGetInt(struct + XrCompositionLayerAlphaBlendFB.TYPE); }
-    /** Unsafe version of {@link #next}. */
+    /** Unsafe version of {@link #next() next}. */
     public static long nnext(long struct) { return memGetAddress(struct + XrCompositionLayerAlphaBlendFB.NEXT); }
-    /** Unsafe version of {@link #srcFactorColor}. */
+    /** Unsafe version of {@link #srcFactorColor() srcFactorColor}. */
     public static int nsrcFactorColor(long struct) { return memGetInt(struct + XrCompositionLayerAlphaBlendFB.SRCFACTORCOLOR); }
-    /** Unsafe version of {@link #dstFactorColor}. */
+    /** Unsafe version of {@link #dstFactorColor() dstFactorColor}. */
     public static int ndstFactorColor(long struct) { return memGetInt(struct + XrCompositionLayerAlphaBlendFB.DSTFACTORCOLOR); }
-    /** Unsafe version of {@link #srcFactorAlpha}. */
+    /** Unsafe version of {@link #srcFactorAlpha() srcFactorAlpha}. */
     public static int nsrcFactorAlpha(long struct) { return memGetInt(struct + XrCompositionLayerAlphaBlendFB.SRCFACTORALPHA); }
-    /** Unsafe version of {@link #dstFactorAlpha}. */
+    /** Unsafe version of {@link #dstFactorAlpha() dstFactorAlpha}. */
     public static int ndstFactorAlpha(long struct) { return memGetInt(struct + XrCompositionLayerAlphaBlendFB.DSTFACTORALPHA); }
 
     /** Unsafe version of {@link #type(int) type}. */
@@ -332,23 +325,17 @@ public class XrCompositionLayerAlphaBlendFB extends Struct<XrCompositionLayerAlp
         }
 
         /** @return the value of the {@code type} field. */
-        @NativeType("XrStructureType")
-        public int type() { return XrCompositionLayerAlphaBlendFB.ntype(address()); }
+        public @NativeType("XrStructureType") int type() { return XrCompositionLayerAlphaBlendFB.ntype(address()); }
         /** @return the value of the {@code next} field. */
-        @NativeType("void *")
-        public long next() { return XrCompositionLayerAlphaBlendFB.nnext(address()); }
+        public @NativeType("void *") long next() { return XrCompositionLayerAlphaBlendFB.nnext(address()); }
         /** @return the value of the {@code srcFactorColor} field. */
-        @NativeType("XrBlendFactorFB")
-        public int srcFactorColor() { return XrCompositionLayerAlphaBlendFB.nsrcFactorColor(address()); }
+        public @NativeType("XrBlendFactorFB") int srcFactorColor() { return XrCompositionLayerAlphaBlendFB.nsrcFactorColor(address()); }
         /** @return the value of the {@code dstFactorColor} field. */
-        @NativeType("XrBlendFactorFB")
-        public int dstFactorColor() { return XrCompositionLayerAlphaBlendFB.ndstFactorColor(address()); }
+        public @NativeType("XrBlendFactorFB") int dstFactorColor() { return XrCompositionLayerAlphaBlendFB.ndstFactorColor(address()); }
         /** @return the value of the {@code srcFactorAlpha} field. */
-        @NativeType("XrBlendFactorFB")
-        public int srcFactorAlpha() { return XrCompositionLayerAlphaBlendFB.nsrcFactorAlpha(address()); }
+        public @NativeType("XrBlendFactorFB") int srcFactorAlpha() { return XrCompositionLayerAlphaBlendFB.nsrcFactorAlpha(address()); }
         /** @return the value of the {@code dstFactorAlpha} field. */
-        @NativeType("XrBlendFactorFB")
-        public int dstFactorAlpha() { return XrCompositionLayerAlphaBlendFB.ndstFactorAlpha(address()); }
+        public @NativeType("XrBlendFactorFB") int dstFactorAlpha() { return XrCompositionLayerAlphaBlendFB.ndstFactorAlpha(address()); }
 
         /** Sets the specified value to the {@code type} field. */
         public XrCompositionLayerAlphaBlendFB.Buffer type(@NativeType("XrStructureType") int value) { XrCompositionLayerAlphaBlendFB.ntype(address(), value); return this; }

@@ -13,7 +13,6 @@ import org.lwjgl.*;
 import org.lwjgl.system.*;
 
 import static org.lwjgl.system.MemoryUtil.*;
-import static org.lwjgl.system.MemoryStack.*;
 
 /**
  * <pre>{@code
@@ -38,7 +37,7 @@ public class VkImageViewASTCDecodeModeEXT extends Struct<VkImageViewASTCDecodeMo
         DECODEMODE;
 
     static {
-        Layout layout = __struct(
+        var layout = __struct(
             __member(4),
             __member(POINTER_SIZE),
             __member(4)
@@ -68,21 +67,19 @@ public class VkImageViewASTCDecodeModeEXT extends Struct<VkImageViewASTCDecodeMo
      * <p>The created instance holds a strong reference to the container object.</p>
      */
     public VkImageViewASTCDecodeModeEXT(ByteBuffer container) {
-        super(memAddress(container), __checkContainer(container, SIZEOF));
+        __checkContainer(container, SIZEOF);
+        super(memAddress(container), container);
     }
 
     @Override
     public int sizeof() { return SIZEOF; }
 
     /** @return the value of the {@code sType} field. */
-    @NativeType("VkStructureType")
-    public int sType() { return nsType(address()); }
+    public @NativeType("VkStructureType") int sType() { return nsType(address()); }
     /** @return the value of the {@code pNext} field. */
-    @NativeType("void const *")
-    public long pNext() { return npNext(address()); }
+    public @NativeType("void const *") long pNext() { return npNext(address()); }
     /** @return the value of the {@code decodeMode} field. */
-    @NativeType("VkFormat")
-    public int decodeMode() { return ndecodeMode(address()); }
+    public @NativeType("VkFormat") int decodeMode() { return ndecodeMode(address()); }
 
     /** Sets the specified value to the {@code sType} field. */
     public VkImageViewASTCDecodeModeEXT sType(@NativeType("VkStructureType") int value) { nsType(address(), value); return this; }
@@ -102,7 +99,6 @@ public class VkImageViewASTCDecodeModeEXT extends Struct<VkImageViewASTCDecodeMo
         sType(sType);
         pNext(pNext);
         decodeMode(decodeMode);
-
         return this;
     }
 
@@ -132,7 +128,7 @@ public class VkImageViewASTCDecodeModeEXT extends Struct<VkImageViewASTCDecodeMo
 
     /** Returns a new {@code VkImageViewASTCDecodeModeEXT} instance allocated with {@link BufferUtils}. */
     public static VkImageViewASTCDecodeModeEXT create() {
-        ByteBuffer container = BufferUtils.createByteBuffer(SIZEOF);
+        var container = BufferUtils.createByteBuffer(SIZEOF);
         return new VkImageViewASTCDecodeModeEXT(memAddress(container), container);
     }
 
@@ -170,7 +166,7 @@ public class VkImageViewASTCDecodeModeEXT extends Struct<VkImageViewASTCDecodeMo
      * @param capacity the buffer capacity
      */
     public static VkImageViewASTCDecodeModeEXT.Buffer create(int capacity) {
-        ByteBuffer container = __create(capacity, SIZEOF);
+        var container = __create(capacity, SIZEOF);
         return new Buffer(memAddress(container), container, -1, 0, capacity, capacity);
     }
 
@@ -229,11 +225,11 @@ public class VkImageViewASTCDecodeModeEXT extends Struct<VkImageViewASTCDecodeMo
 
     // -----------------------------------
 
-    /** Unsafe version of {@link #sType}. */
+    /** Unsafe version of {@link #sType() sType}. */
     public static int nsType(long struct) { return memGetInt(struct + VkImageViewASTCDecodeModeEXT.STYPE); }
-    /** Unsafe version of {@link #pNext}. */
+    /** Unsafe version of {@link #pNext() pNext}. */
     public static long npNext(long struct) { return memGetAddress(struct + VkImageViewASTCDecodeModeEXT.PNEXT); }
-    /** Unsafe version of {@link #decodeMode}. */
+    /** Unsafe version of {@link #decodeMode() decodeMode}. */
     public static int ndecodeMode(long struct) { return memGetInt(struct + VkImageViewASTCDecodeModeEXT.DECODEMODE); }
 
     /** Unsafe version of {@link #sType(int) sType}. */
@@ -287,14 +283,11 @@ public class VkImageViewASTCDecodeModeEXT extends Struct<VkImageViewASTCDecodeMo
         }
 
         /** @return the value of the {@code sType} field. */
-        @NativeType("VkStructureType")
-        public int sType() { return VkImageViewASTCDecodeModeEXT.nsType(address()); }
+        public @NativeType("VkStructureType") int sType() { return VkImageViewASTCDecodeModeEXT.nsType(address()); }
         /** @return the value of the {@code pNext} field. */
-        @NativeType("void const *")
-        public long pNext() { return VkImageViewASTCDecodeModeEXT.npNext(address()); }
+        public @NativeType("void const *") long pNext() { return VkImageViewASTCDecodeModeEXT.npNext(address()); }
         /** @return the value of the {@code decodeMode} field. */
-        @NativeType("VkFormat")
-        public int decodeMode() { return VkImageViewASTCDecodeModeEXT.ndecodeMode(address()); }
+        public @NativeType("VkFormat") int decodeMode() { return VkImageViewASTCDecodeModeEXT.ndecodeMode(address()); }
 
         /** Sets the specified value to the {@code sType} field. */
         public VkImageViewASTCDecodeModeEXT.Buffer sType(@NativeType("VkStructureType") int value) { VkImageViewASTCDecodeModeEXT.nsType(address(), value); return this; }

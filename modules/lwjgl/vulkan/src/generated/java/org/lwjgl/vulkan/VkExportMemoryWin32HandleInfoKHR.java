@@ -11,12 +11,10 @@ import java.nio.*;
 
 import org.lwjgl.*;
 import org.lwjgl.system.*;
+import org.lwjgl.system.windows.*;
 
 import static org.lwjgl.system.Checks.*;
 import static org.lwjgl.system.MemoryUtil.*;
-import static org.lwjgl.system.MemoryStack.*;
-
-import org.lwjgl.system.windows.*;
 
 /**
  * <pre><code>
@@ -45,7 +43,7 @@ public class VkExportMemoryWin32HandleInfoKHR extends Struct<VkExportMemoryWin32
         NAME;
 
     static {
-        Layout layout = __struct(
+        var layout = __struct(
             __member(4),
             __member(POINTER_SIZE),
             __member(POINTER_SIZE),
@@ -79,30 +77,25 @@ public class VkExportMemoryWin32HandleInfoKHR extends Struct<VkExportMemoryWin32
      * <p>The created instance holds a strong reference to the container object.</p>
      */
     public VkExportMemoryWin32HandleInfoKHR(ByteBuffer container) {
-        super(memAddress(container), __checkContainer(container, SIZEOF));
+        __checkContainer(container, SIZEOF);
+        super(memAddress(container), container);
     }
 
     @Override
     public int sizeof() { return SIZEOF; }
 
     /** @return the value of the {@code sType} field. */
-    @NativeType("VkStructureType")
-    public int sType() { return nsType(address()); }
+    public @NativeType("VkStructureType") int sType() { return nsType(address()); }
     /** @return the value of the {@code pNext} field. */
-    @NativeType("void const *")
-    public long pNext() { return npNext(address()); }
+    public @NativeType("void const *") long pNext() { return npNext(address()); }
     /** @return a {@link SECURITY_ATTRIBUTES} view of the struct pointed to by the {@code pAttributes} field. */
-    @NativeType("SECURITY_ATTRIBUTES const *")
-    public @Nullable SECURITY_ATTRIBUTES pAttributes() { return npAttributes(address()); }
+    public @Nullable @NativeType("SECURITY_ATTRIBUTES const *") SECURITY_ATTRIBUTES pAttributes() { return npAttributes(address()); }
     /** @return the value of the {@code dwAccess} field. */
-    @NativeType("DWORD")
-    public int dwAccess() { return ndwAccess(address()); }
+    public @NativeType("DWORD") int dwAccess() { return ndwAccess(address()); }
     /** @return a {@link ByteBuffer} view of the null-terminated string pointed to by the {@code name} field. */
-    @NativeType("LPCWSTR")
-    public ByteBuffer name() { return nname(address()); }
+    public @NativeType("LPCWSTR") ByteBuffer name() { return nname(address()); }
     /** @return the null-terminated string pointed to by the {@code name} field. */
-    @NativeType("LPCWSTR")
-    public String nameString() { return nnameString(address()); }
+    public @NativeType("LPCWSTR") String nameString() { return nnameString(address()); }
 
     /** Sets the specified value to the {@code sType} field. */
     public VkExportMemoryWin32HandleInfoKHR sType(@NativeType("VkStructureType") int value) { nsType(address(), value); return this; }
@@ -130,7 +123,6 @@ public class VkExportMemoryWin32HandleInfoKHR extends Struct<VkExportMemoryWin32
         pAttributes(pAttributes);
         dwAccess(dwAccess);
         name(name);
-
         return this;
     }
 
@@ -160,7 +152,7 @@ public class VkExportMemoryWin32HandleInfoKHR extends Struct<VkExportMemoryWin32
 
     /** Returns a new {@code VkExportMemoryWin32HandleInfoKHR} instance allocated with {@link BufferUtils}. */
     public static VkExportMemoryWin32HandleInfoKHR create() {
-        ByteBuffer container = BufferUtils.createByteBuffer(SIZEOF);
+        var container = BufferUtils.createByteBuffer(SIZEOF);
         return new VkExportMemoryWin32HandleInfoKHR(memAddress(container), container);
     }
 
@@ -198,7 +190,7 @@ public class VkExportMemoryWin32HandleInfoKHR extends Struct<VkExportMemoryWin32
      * @param capacity the buffer capacity
      */
     public static VkExportMemoryWin32HandleInfoKHR.Buffer create(int capacity) {
-        ByteBuffer container = __create(capacity, SIZEOF);
+        var container = __create(capacity, SIZEOF);
         return new Buffer(memAddress(container), container, -1, 0, capacity, capacity);
     }
 
@@ -257,17 +249,17 @@ public class VkExportMemoryWin32HandleInfoKHR extends Struct<VkExportMemoryWin32
 
     // -----------------------------------
 
-    /** Unsafe version of {@link #sType}. */
+    /** Unsafe version of {@link #sType() sType}. */
     public static int nsType(long struct) { return memGetInt(struct + VkExportMemoryWin32HandleInfoKHR.STYPE); }
-    /** Unsafe version of {@link #pNext}. */
+    /** Unsafe version of {@link #pNext() pNext}. */
     public static long npNext(long struct) { return memGetAddress(struct + VkExportMemoryWin32HandleInfoKHR.PNEXT); }
-    /** Unsafe version of {@link #pAttributes}. */
+    /** Unsafe version of {@link #pAttributes() pAttributes}. */
     public static @Nullable SECURITY_ATTRIBUTES npAttributes(long struct) { return SECURITY_ATTRIBUTES.createSafe(memGetAddress(struct + VkExportMemoryWin32HandleInfoKHR.PATTRIBUTES)); }
-    /** Unsafe version of {@link #dwAccess}. */
+    /** Unsafe version of {@link #dwAccess() dwAccess}. */
     public static int ndwAccess(long struct) { return memGetInt(struct + VkExportMemoryWin32HandleInfoKHR.DWACCESS); }
-    /** Unsafe version of {@link #name}. */
+    /** Unsafe version of {@link #name() name}. */
     public static ByteBuffer nname(long struct) { return memByteBufferNT2(memGetAddress(struct + VkExportMemoryWin32HandleInfoKHR.NAME)); }
-    /** Unsafe version of {@link #nameString}. */
+    /** Unsafe version of {@link #nameString() nameString}. */
     public static String nnameString(long struct) { return memUTF16(memGetAddress(struct + VkExportMemoryWin32HandleInfoKHR.NAME)); }
 
     /** Unsafe version of {@link #sType(int) sType}. */
@@ -280,7 +272,9 @@ public class VkExportMemoryWin32HandleInfoKHR extends Struct<VkExportMemoryWin32
     public static void ndwAccess(long struct, int value) { memPutInt(struct + VkExportMemoryWin32HandleInfoKHR.DWACCESS, value); }
     /** Unsafe version of {@link #name(ByteBuffer) name}. */
     public static void nname(long struct, ByteBuffer value) {
-        if (CHECKS) { checkNT2(value); }
+        if (CHECKS) {
+            checkNT2(value);
+        }
         memPutAddress(struct + VkExportMemoryWin32HandleInfoKHR.NAME, memAddress(value));
     }
 
@@ -290,7 +284,7 @@ public class VkExportMemoryWin32HandleInfoKHR extends Struct<VkExportMemoryWin32
      * @param struct the struct to validate
      */
     public static void validate(long struct) {
-        long pAttributes = memGetAddress(struct + VkExportMemoryWin32HandleInfoKHR.PATTRIBUTES);
+        var pAttributes = memGetAddress(struct + VkExportMemoryWin32HandleInfoKHR.PATTRIBUTES);
         if (pAttributes != NULL) {
             SECURITY_ATTRIBUTES.validate(pAttributes);
         }
@@ -341,23 +335,17 @@ public class VkExportMemoryWin32HandleInfoKHR extends Struct<VkExportMemoryWin32
         }
 
         /** @return the value of the {@code sType} field. */
-        @NativeType("VkStructureType")
-        public int sType() { return VkExportMemoryWin32HandleInfoKHR.nsType(address()); }
+        public @NativeType("VkStructureType") int sType() { return VkExportMemoryWin32HandleInfoKHR.nsType(address()); }
         /** @return the value of the {@code pNext} field. */
-        @NativeType("void const *")
-        public long pNext() { return VkExportMemoryWin32HandleInfoKHR.npNext(address()); }
+        public @NativeType("void const *") long pNext() { return VkExportMemoryWin32HandleInfoKHR.npNext(address()); }
         /** @return a {@link SECURITY_ATTRIBUTES} view of the struct pointed to by the {@code pAttributes} field. */
-        @NativeType("SECURITY_ATTRIBUTES const *")
-        public @Nullable SECURITY_ATTRIBUTES pAttributes() { return VkExportMemoryWin32HandleInfoKHR.npAttributes(address()); }
+        public @Nullable @NativeType("SECURITY_ATTRIBUTES const *") SECURITY_ATTRIBUTES pAttributes() { return VkExportMemoryWin32HandleInfoKHR.npAttributes(address()); }
         /** @return the value of the {@code dwAccess} field. */
-        @NativeType("DWORD")
-        public int dwAccess() { return VkExportMemoryWin32HandleInfoKHR.ndwAccess(address()); }
+        public @NativeType("DWORD") int dwAccess() { return VkExportMemoryWin32HandleInfoKHR.ndwAccess(address()); }
         /** @return a {@link ByteBuffer} view of the null-terminated string pointed to by the {@code name} field. */
-        @NativeType("LPCWSTR")
-        public ByteBuffer name() { return VkExportMemoryWin32HandleInfoKHR.nname(address()); }
+        public @NativeType("LPCWSTR") ByteBuffer name() { return VkExportMemoryWin32HandleInfoKHR.nname(address()); }
         /** @return the null-terminated string pointed to by the {@code name} field. */
-        @NativeType("LPCWSTR")
-        public String nameString() { return VkExportMemoryWin32HandleInfoKHR.nnameString(address()); }
+        public @NativeType("LPCWSTR") String nameString() { return VkExportMemoryWin32HandleInfoKHR.nnameString(address()); }
 
         /** Sets the specified value to the {@code sType} field. */
         public VkExportMemoryWin32HandleInfoKHR.Buffer sType(@NativeType("VkStructureType") int value) { VkExportMemoryWin32HandleInfoKHR.nsType(address(), value); return this; }

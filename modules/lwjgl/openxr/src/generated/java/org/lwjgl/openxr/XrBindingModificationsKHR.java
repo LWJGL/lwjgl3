@@ -13,7 +13,6 @@ import org.lwjgl.*;
 import org.lwjgl.system.*;
 
 import static org.lwjgl.system.MemoryUtil.*;
-import static org.lwjgl.system.MemoryStack.*;
 
 /**
  * <pre><code>
@@ -40,7 +39,7 @@ public class XrBindingModificationsKHR extends Struct<XrBindingModificationsKHR>
         BINDINGMODIFICATIONS;
 
     static {
-        Layout layout = __struct(
+        var layout = __struct(
             __member(4),
             __member(POINTER_SIZE),
             __member(4),
@@ -72,24 +71,21 @@ public class XrBindingModificationsKHR extends Struct<XrBindingModificationsKHR>
      * <p>The created instance holds a strong reference to the container object.</p>
      */
     public XrBindingModificationsKHR(ByteBuffer container) {
-        super(memAddress(container), __checkContainer(container, SIZEOF));
+        __checkContainer(container, SIZEOF);
+        super(memAddress(container), container);
     }
 
     @Override
     public int sizeof() { return SIZEOF; }
 
     /** @return the value of the {@code type} field. */
-    @NativeType("XrStructureType")
-    public int type() { return ntype(address()); }
+    public @NativeType("XrStructureType") int type() { return ntype(address()); }
     /** @return the value of the {@code next} field. */
-    @NativeType("void const *")
-    public long next() { return nnext(address()); }
+    public @NativeType("void const *") long next() { return nnext(address()); }
     /** @return the value of the {@code bindingModificationCount} field. */
-    @NativeType("uint32_t")
-    public int bindingModificationCount() { return nbindingModificationCount(address()); }
+    public @NativeType("uint32_t") int bindingModificationCount() { return nbindingModificationCount(address()); }
     /** @return a {@link PointerBuffer} view of the data pointed to by the {@code bindingModifications} field. */
-    @NativeType("XrBindingModificationBaseHeaderKHR const * const *")
-    public @Nullable PointerBuffer bindingModifications() { return nbindingModifications(address()); }
+    public @Nullable @NativeType("XrBindingModificationBaseHeaderKHR const * const *") PointerBuffer bindingModifications() { return nbindingModifications(address()); }
 
     /** Sets the specified value to the {@code type} field. */
     public XrBindingModificationsKHR type(@NativeType("XrStructureType") int value) { ntype(address(), value); return this; }
@@ -113,7 +109,6 @@ public class XrBindingModificationsKHR extends Struct<XrBindingModificationsKHR>
         next(next);
         bindingModificationCount(bindingModificationCount);
         bindingModifications(bindingModifications);
-
         return this;
     }
 
@@ -143,7 +138,7 @@ public class XrBindingModificationsKHR extends Struct<XrBindingModificationsKHR>
 
     /** Returns a new {@code XrBindingModificationsKHR} instance allocated with {@link BufferUtils}. */
     public static XrBindingModificationsKHR create() {
-        ByteBuffer container = BufferUtils.createByteBuffer(SIZEOF);
+        var container = BufferUtils.createByteBuffer(SIZEOF);
         return new XrBindingModificationsKHR(memAddress(container), container);
     }
 
@@ -181,7 +176,7 @@ public class XrBindingModificationsKHR extends Struct<XrBindingModificationsKHR>
      * @param capacity the buffer capacity
      */
     public static XrBindingModificationsKHR.Buffer create(int capacity) {
-        ByteBuffer container = __create(capacity, SIZEOF);
+        var container = __create(capacity, SIZEOF);
         return new Buffer(memAddress(container), container, -1, 0, capacity, capacity);
     }
 
@@ -240,11 +235,11 @@ public class XrBindingModificationsKHR extends Struct<XrBindingModificationsKHR>
 
     // -----------------------------------
 
-    /** Unsafe version of {@link #type}. */
+    /** Unsafe version of {@link #type() type}. */
     public static int ntype(long struct) { return memGetInt(struct + XrBindingModificationsKHR.TYPE); }
-    /** Unsafe version of {@link #next}. */
+    /** Unsafe version of {@link #next() next}. */
     public static long nnext(long struct) { return memGetAddress(struct + XrBindingModificationsKHR.NEXT); }
-    /** Unsafe version of {@link #bindingModificationCount}. */
+    /** Unsafe version of {@link #bindingModificationCount() bindingModificationCount}. */
     public static int nbindingModificationCount(long struct) { return memGetInt(struct + XrBindingModificationsKHR.BINDINGMODIFICATIONCOUNT); }
     /** Unsafe version of {@link #bindingModifications() bindingModifications}. */
     public static @Nullable PointerBuffer nbindingModifications(long struct) { return memPointerBufferSafe(memGetAddress(struct + XrBindingModificationsKHR.BINDINGMODIFICATIONS), nbindingModificationCount(struct)); }
@@ -256,7 +251,12 @@ public class XrBindingModificationsKHR extends Struct<XrBindingModificationsKHR>
     /** Sets the specified value to the {@code bindingModificationCount} field of the specified {@code struct}. */
     public static void nbindingModificationCount(long struct, int value) { memPutInt(struct + XrBindingModificationsKHR.BINDINGMODIFICATIONCOUNT, value); }
     /** Unsafe version of {@link #bindingModifications(PointerBuffer) bindingModifications}. */
-    public static void nbindingModifications(long struct, @Nullable PointerBuffer value) { memPutAddress(struct + XrBindingModificationsKHR.BINDINGMODIFICATIONS, memAddressSafe(value)); if (value != null) { nbindingModificationCount(struct, value.remaining()); } }
+    public static void nbindingModifications(long struct, @Nullable PointerBuffer value) {
+        memPutAddress(struct + XrBindingModificationsKHR.BINDINGMODIFICATIONS, memAddressSafe(value));
+        if (value != null) {
+            nbindingModificationCount(struct, value.remaining());
+        }
+    }
 
     // -----------------------------------
 
@@ -302,17 +302,13 @@ public class XrBindingModificationsKHR extends Struct<XrBindingModificationsKHR>
         }
 
         /** @return the value of the {@code type} field. */
-        @NativeType("XrStructureType")
-        public int type() { return XrBindingModificationsKHR.ntype(address()); }
+        public @NativeType("XrStructureType") int type() { return XrBindingModificationsKHR.ntype(address()); }
         /** @return the value of the {@code next} field. */
-        @NativeType("void const *")
-        public long next() { return XrBindingModificationsKHR.nnext(address()); }
+        public @NativeType("void const *") long next() { return XrBindingModificationsKHR.nnext(address()); }
         /** @return the value of the {@code bindingModificationCount} field. */
-        @NativeType("uint32_t")
-        public int bindingModificationCount() { return XrBindingModificationsKHR.nbindingModificationCount(address()); }
+        public @NativeType("uint32_t") int bindingModificationCount() { return XrBindingModificationsKHR.nbindingModificationCount(address()); }
         /** @return a {@link PointerBuffer} view of the data pointed to by the {@code bindingModifications} field. */
-        @NativeType("XrBindingModificationBaseHeaderKHR const * const *")
-        public @Nullable PointerBuffer bindingModifications() { return XrBindingModificationsKHR.nbindingModifications(address()); }
+        public @Nullable @NativeType("XrBindingModificationBaseHeaderKHR const * const *") PointerBuffer bindingModifications() { return XrBindingModificationsKHR.nbindingModifications(address()); }
 
         /** Sets the specified value to the {@code type} field. */
         public XrBindingModificationsKHR.Buffer type(@NativeType("XrStructureType") int value) { XrBindingModificationsKHR.ntype(address(), value); return this; }

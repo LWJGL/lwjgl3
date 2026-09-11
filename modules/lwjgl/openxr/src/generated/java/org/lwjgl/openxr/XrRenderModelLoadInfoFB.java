@@ -13,7 +13,6 @@ import org.lwjgl.*;
 import org.lwjgl.system.*;
 
 import static org.lwjgl.system.MemoryUtil.*;
-import static org.lwjgl.system.MemoryStack.*;
 
 /**
  * <pre>{@code
@@ -38,7 +37,7 @@ public class XrRenderModelLoadInfoFB extends Struct<XrRenderModelLoadInfoFB> imp
         MODELKEY;
 
     static {
-        Layout layout = __struct(
+        var layout = __struct(
             __member(4),
             __member(POINTER_SIZE),
             __member(8)
@@ -68,21 +67,19 @@ public class XrRenderModelLoadInfoFB extends Struct<XrRenderModelLoadInfoFB> imp
      * <p>The created instance holds a strong reference to the container object.</p>
      */
     public XrRenderModelLoadInfoFB(ByteBuffer container) {
-        super(memAddress(container), __checkContainer(container, SIZEOF));
+        __checkContainer(container, SIZEOF);
+        super(memAddress(container), container);
     }
 
     @Override
     public int sizeof() { return SIZEOF; }
 
     /** @return the value of the {@code type} field. */
-    @NativeType("XrStructureType")
-    public int type() { return ntype(address()); }
+    public @NativeType("XrStructureType") int type() { return ntype(address()); }
     /** @return the value of the {@code next} field. */
-    @NativeType("void *")
-    public long next() { return nnext(address()); }
+    public @NativeType("void *") long next() { return nnext(address()); }
     /** @return the value of the {@code modelKey} field. */
-    @NativeType("XrRenderModelKeyFB")
-    public long modelKey() { return nmodelKey(address()); }
+    public @NativeType("XrRenderModelKeyFB") long modelKey() { return nmodelKey(address()); }
 
     /** Sets the specified value to the {@code type} field. */
     public XrRenderModelLoadInfoFB type(@NativeType("XrStructureType") int value) { ntype(address(), value); return this; }
@@ -102,7 +99,6 @@ public class XrRenderModelLoadInfoFB extends Struct<XrRenderModelLoadInfoFB> imp
         type(type);
         next(next);
         modelKey(modelKey);
-
         return this;
     }
 
@@ -132,7 +128,7 @@ public class XrRenderModelLoadInfoFB extends Struct<XrRenderModelLoadInfoFB> imp
 
     /** Returns a new {@code XrRenderModelLoadInfoFB} instance allocated with {@link BufferUtils}. */
     public static XrRenderModelLoadInfoFB create() {
-        ByteBuffer container = BufferUtils.createByteBuffer(SIZEOF);
+        var container = BufferUtils.createByteBuffer(SIZEOF);
         return new XrRenderModelLoadInfoFB(memAddress(container), container);
     }
 
@@ -170,7 +166,7 @@ public class XrRenderModelLoadInfoFB extends Struct<XrRenderModelLoadInfoFB> imp
      * @param capacity the buffer capacity
      */
     public static XrRenderModelLoadInfoFB.Buffer create(int capacity) {
-        ByteBuffer container = __create(capacity, SIZEOF);
+        var container = __create(capacity, SIZEOF);
         return new Buffer(memAddress(container), container, -1, 0, capacity, capacity);
     }
 
@@ -229,11 +225,11 @@ public class XrRenderModelLoadInfoFB extends Struct<XrRenderModelLoadInfoFB> imp
 
     // -----------------------------------
 
-    /** Unsafe version of {@link #type}. */
+    /** Unsafe version of {@link #type() type}. */
     public static int ntype(long struct) { return memGetInt(struct + XrRenderModelLoadInfoFB.TYPE); }
-    /** Unsafe version of {@link #next}. */
+    /** Unsafe version of {@link #next() next}. */
     public static long nnext(long struct) { return memGetAddress(struct + XrRenderModelLoadInfoFB.NEXT); }
-    /** Unsafe version of {@link #modelKey}. */
+    /** Unsafe version of {@link #modelKey() modelKey}. */
     public static long nmodelKey(long struct) { return memGetLong(struct + XrRenderModelLoadInfoFB.MODELKEY); }
 
     /** Unsafe version of {@link #type(int) type}. */
@@ -287,14 +283,11 @@ public class XrRenderModelLoadInfoFB extends Struct<XrRenderModelLoadInfoFB> imp
         }
 
         /** @return the value of the {@code type} field. */
-        @NativeType("XrStructureType")
-        public int type() { return XrRenderModelLoadInfoFB.ntype(address()); }
+        public @NativeType("XrStructureType") int type() { return XrRenderModelLoadInfoFB.ntype(address()); }
         /** @return the value of the {@code next} field. */
-        @NativeType("void *")
-        public long next() { return XrRenderModelLoadInfoFB.nnext(address()); }
+        public @NativeType("void *") long next() { return XrRenderModelLoadInfoFB.nnext(address()); }
         /** @return the value of the {@code modelKey} field. */
-        @NativeType("XrRenderModelKeyFB")
-        public long modelKey() { return XrRenderModelLoadInfoFB.nmodelKey(address()); }
+        public @NativeType("XrRenderModelKeyFB") long modelKey() { return XrRenderModelLoadInfoFB.nmodelKey(address()); }
 
         /** Sets the specified value to the {@code type} field. */
         public XrRenderModelLoadInfoFB.Buffer type(@NativeType("XrStructureType") int value) { XrRenderModelLoadInfoFB.ntype(address(), value); return this; }

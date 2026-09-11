@@ -13,7 +13,6 @@ import org.lwjgl.*;
 import org.lwjgl.system.*;
 
 import static org.lwjgl.system.MemoryUtil.*;
-import static org.lwjgl.system.MemoryStack.*;
 
 /**
  * <pre>{@code
@@ -40,7 +39,7 @@ public class XrHandTrackerCreateInfoEXT extends Struct<XrHandTrackerCreateInfoEX
         HANDJOINTSET;
 
     static {
-        Layout layout = __struct(
+        var layout = __struct(
             __member(4),
             __member(POINTER_SIZE),
             __member(4),
@@ -72,24 +71,21 @@ public class XrHandTrackerCreateInfoEXT extends Struct<XrHandTrackerCreateInfoEX
      * <p>The created instance holds a strong reference to the container object.</p>
      */
     public XrHandTrackerCreateInfoEXT(ByteBuffer container) {
-        super(memAddress(container), __checkContainer(container, SIZEOF));
+        __checkContainer(container, SIZEOF);
+        super(memAddress(container), container);
     }
 
     @Override
     public int sizeof() { return SIZEOF; }
 
     /** @return the value of the {@code type} field. */
-    @NativeType("XrStructureType")
-    public int type() { return ntype(address()); }
+    public @NativeType("XrStructureType") int type() { return ntype(address()); }
     /** @return the value of the {@code next} field. */
-    @NativeType("void const *")
-    public long next() { return nnext(address()); }
+    public @NativeType("void const *") long next() { return nnext(address()); }
     /** @return the value of the {@code hand} field. */
-    @NativeType("XrHandEXT")
-    public int hand() { return nhand(address()); }
+    public @NativeType("XrHandEXT") int hand() { return nhand(address()); }
     /** @return the value of the {@code handJointSet} field. */
-    @NativeType("XrHandJointSetEXT")
-    public int handJointSet() { return nhandJointSet(address()); }
+    public @NativeType("XrHandJointSetEXT") int handJointSet() { return nhandJointSet(address()); }
 
     /** Sets the specified value to the {@code type} field. */
     public XrHandTrackerCreateInfoEXT type(@NativeType("XrStructureType") int value) { ntype(address(), value); return this; }
@@ -117,7 +113,6 @@ public class XrHandTrackerCreateInfoEXT extends Struct<XrHandTrackerCreateInfoEX
         next(next);
         hand(hand);
         handJointSet(handJointSet);
-
         return this;
     }
 
@@ -147,7 +142,7 @@ public class XrHandTrackerCreateInfoEXT extends Struct<XrHandTrackerCreateInfoEX
 
     /** Returns a new {@code XrHandTrackerCreateInfoEXT} instance allocated with {@link BufferUtils}. */
     public static XrHandTrackerCreateInfoEXT create() {
-        ByteBuffer container = BufferUtils.createByteBuffer(SIZEOF);
+        var container = BufferUtils.createByteBuffer(SIZEOF);
         return new XrHandTrackerCreateInfoEXT(memAddress(container), container);
     }
 
@@ -185,7 +180,7 @@ public class XrHandTrackerCreateInfoEXT extends Struct<XrHandTrackerCreateInfoEX
      * @param capacity the buffer capacity
      */
     public static XrHandTrackerCreateInfoEXT.Buffer create(int capacity) {
-        ByteBuffer container = __create(capacity, SIZEOF);
+        var container = __create(capacity, SIZEOF);
         return new Buffer(memAddress(container), container, -1, 0, capacity, capacity);
     }
 
@@ -244,13 +239,13 @@ public class XrHandTrackerCreateInfoEXT extends Struct<XrHandTrackerCreateInfoEX
 
     // -----------------------------------
 
-    /** Unsafe version of {@link #type}. */
+    /** Unsafe version of {@link #type() type}. */
     public static int ntype(long struct) { return memGetInt(struct + XrHandTrackerCreateInfoEXT.TYPE); }
-    /** Unsafe version of {@link #next}. */
+    /** Unsafe version of {@link #next() next}. */
     public static long nnext(long struct) { return memGetAddress(struct + XrHandTrackerCreateInfoEXT.NEXT); }
-    /** Unsafe version of {@link #hand}. */
+    /** Unsafe version of {@link #hand() hand}. */
     public static int nhand(long struct) { return memGetInt(struct + XrHandTrackerCreateInfoEXT.HAND); }
-    /** Unsafe version of {@link #handJointSet}. */
+    /** Unsafe version of {@link #handJointSet() handJointSet}. */
     public static int nhandJointSet(long struct) { return memGetInt(struct + XrHandTrackerCreateInfoEXT.HANDJOINTSET); }
 
     /** Unsafe version of {@link #type(int) type}. */
@@ -306,17 +301,13 @@ public class XrHandTrackerCreateInfoEXT extends Struct<XrHandTrackerCreateInfoEX
         }
 
         /** @return the value of the {@code type} field. */
-        @NativeType("XrStructureType")
-        public int type() { return XrHandTrackerCreateInfoEXT.ntype(address()); }
+        public @NativeType("XrStructureType") int type() { return XrHandTrackerCreateInfoEXT.ntype(address()); }
         /** @return the value of the {@code next} field. */
-        @NativeType("void const *")
-        public long next() { return XrHandTrackerCreateInfoEXT.nnext(address()); }
+        public @NativeType("void const *") long next() { return XrHandTrackerCreateInfoEXT.nnext(address()); }
         /** @return the value of the {@code hand} field. */
-        @NativeType("XrHandEXT")
-        public int hand() { return XrHandTrackerCreateInfoEXT.nhand(address()); }
+        public @NativeType("XrHandEXT") int hand() { return XrHandTrackerCreateInfoEXT.nhand(address()); }
         /** @return the value of the {@code handJointSet} field. */
-        @NativeType("XrHandJointSetEXT")
-        public int handJointSet() { return XrHandTrackerCreateInfoEXT.nhandJointSet(address()); }
+        public @NativeType("XrHandJointSetEXT") int handJointSet() { return XrHandTrackerCreateInfoEXT.nhandJointSet(address()); }
 
         /** Sets the specified value to the {@code type} field. */
         public XrHandTrackerCreateInfoEXT.Buffer type(@NativeType("XrStructureType") int value) { XrHandTrackerCreateInfoEXT.ntype(address(), value); return this; }

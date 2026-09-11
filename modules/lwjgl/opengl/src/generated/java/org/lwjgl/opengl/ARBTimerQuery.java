@@ -46,8 +46,7 @@ public class ARBTimerQuery {
     }
 
     /** {@code void glGetQueryObjecti64v(GLuint id, GLenum pname, GLint64 * params)} */
-    @NativeType("void")
-    public static long glGetQueryObjecti64(@NativeType("GLuint") int id, @NativeType("GLenum") int pname) {
+    public static @NativeType("void") long glGetQueryObjecti64(@NativeType("GLuint") int id, @NativeType("GLenum") int pname) {
         return GL33C.glGetQueryObjecti64(id, pname);
     }
 
@@ -69,19 +68,8 @@ public class ARBTimerQuery {
     }
 
     /** {@code void glGetQueryObjectui64v(GLuint id, GLenum pname, GLuint64 * params)} */
-    @NativeType("void")
-    public static long glGetQueryObjectui64(@NativeType("GLuint") int id, @NativeType("GLenum") int pname) {
+    public static @NativeType("void") long glGetQueryObjectui64(@NativeType("GLuint") int id, @NativeType("GLenum") int pname) {
         return GL33C.glGetQueryObjectui64(id, pname);
-    }
-
-    /** {@code void glGetQueryObjecti64v(GLuint id, GLenum pname, GLint64 * params)} */
-    public static void glGetQueryObjecti64v(@NativeType("GLuint") int id, @NativeType("GLenum") int pname, @NativeType("GLint64 *") long[] params) {
-        GL33C.glGetQueryObjecti64v(id, pname, params);
-    }
-
-    /** {@code void glGetQueryObjectui64v(GLuint id, GLenum pname, GLuint64 * params)} */
-    public static void glGetQueryObjectui64v(@NativeType("GLuint") int id, @NativeType("GLenum") int pname, @NativeType("GLuint64 *") long[] params) {
-        GL33C.glGetQueryObjectui64v(id, pname, params);
     }
 
 }

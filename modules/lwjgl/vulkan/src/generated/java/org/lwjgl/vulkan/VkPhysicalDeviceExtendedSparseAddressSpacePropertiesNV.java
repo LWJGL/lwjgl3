@@ -13,7 +13,6 @@ import org.lwjgl.*;
 import org.lwjgl.system.*;
 
 import static org.lwjgl.system.MemoryUtil.*;
-import static org.lwjgl.system.MemoryStack.*;
 
 /**
  * <pre>{@code
@@ -42,7 +41,7 @@ public class VkPhysicalDeviceExtendedSparseAddressSpacePropertiesNV extends Stru
         EXTENDEDSPARSEBUFFERUSAGEFLAGS;
 
     static {
-        Layout layout = __struct(
+        var layout = __struct(
             __member(4),
             __member(POINTER_SIZE),
             __member(8),
@@ -76,27 +75,23 @@ public class VkPhysicalDeviceExtendedSparseAddressSpacePropertiesNV extends Stru
      * <p>The created instance holds a strong reference to the container object.</p>
      */
     public VkPhysicalDeviceExtendedSparseAddressSpacePropertiesNV(ByteBuffer container) {
-        super(memAddress(container), __checkContainer(container, SIZEOF));
+        __checkContainer(container, SIZEOF);
+        super(memAddress(container), container);
     }
 
     @Override
     public int sizeof() { return SIZEOF; }
 
     /** @return the value of the {@code sType} field. */
-    @NativeType("VkStructureType")
-    public int sType() { return nsType(address()); }
+    public @NativeType("VkStructureType") int sType() { return nsType(address()); }
     /** @return the value of the {@code pNext} field. */
-    @NativeType("void *")
-    public long pNext() { return npNext(address()); }
+    public @NativeType("void *") long pNext() { return npNext(address()); }
     /** @return the value of the {@code extendedSparseAddressSpaceSize} field. */
-    @NativeType("VkDeviceSize")
-    public long extendedSparseAddressSpaceSize() { return nextendedSparseAddressSpaceSize(address()); }
+    public @NativeType("VkDeviceSize") long extendedSparseAddressSpaceSize() { return nextendedSparseAddressSpaceSize(address()); }
     /** @return the value of the {@code extendedSparseImageUsageFlags} field. */
-    @NativeType("VkImageUsageFlags")
-    public int extendedSparseImageUsageFlags() { return nextendedSparseImageUsageFlags(address()); }
+    public @NativeType("VkImageUsageFlags") int extendedSparseImageUsageFlags() { return nextendedSparseImageUsageFlags(address()); }
     /** @return the value of the {@code extendedSparseBufferUsageFlags} field. */
-    @NativeType("VkBufferUsageFlags")
-    public int extendedSparseBufferUsageFlags() { return nextendedSparseBufferUsageFlags(address()); }
+    public @NativeType("VkBufferUsageFlags") int extendedSparseBufferUsageFlags() { return nextendedSparseBufferUsageFlags(address()); }
 
     /** Sets the specified value to the {@code sType} field. */
     public VkPhysicalDeviceExtendedSparseAddressSpacePropertiesNV sType(@NativeType("VkStructureType") int value) { nsType(address(), value); return this; }
@@ -112,7 +107,6 @@ public class VkPhysicalDeviceExtendedSparseAddressSpacePropertiesNV extends Stru
     ) {
         sType(sType);
         pNext(pNext);
-
         return this;
     }
 
@@ -142,7 +136,7 @@ public class VkPhysicalDeviceExtendedSparseAddressSpacePropertiesNV extends Stru
 
     /** Returns a new {@code VkPhysicalDeviceExtendedSparseAddressSpacePropertiesNV} instance allocated with {@link BufferUtils}. */
     public static VkPhysicalDeviceExtendedSparseAddressSpacePropertiesNV create() {
-        ByteBuffer container = BufferUtils.createByteBuffer(SIZEOF);
+        var container = BufferUtils.createByteBuffer(SIZEOF);
         return new VkPhysicalDeviceExtendedSparseAddressSpacePropertiesNV(memAddress(container), container);
     }
 
@@ -180,7 +174,7 @@ public class VkPhysicalDeviceExtendedSparseAddressSpacePropertiesNV extends Stru
      * @param capacity the buffer capacity
      */
     public static VkPhysicalDeviceExtendedSparseAddressSpacePropertiesNV.Buffer create(int capacity) {
-        ByteBuffer container = __create(capacity, SIZEOF);
+        var container = __create(capacity, SIZEOF);
         return new Buffer(memAddress(container), container, -1, 0, capacity, capacity);
     }
 
@@ -239,15 +233,15 @@ public class VkPhysicalDeviceExtendedSparseAddressSpacePropertiesNV extends Stru
 
     // -----------------------------------
 
-    /** Unsafe version of {@link #sType}. */
+    /** Unsafe version of {@link #sType() sType}. */
     public static int nsType(long struct) { return memGetInt(struct + VkPhysicalDeviceExtendedSparseAddressSpacePropertiesNV.STYPE); }
-    /** Unsafe version of {@link #pNext}. */
+    /** Unsafe version of {@link #pNext() pNext}. */
     public static long npNext(long struct) { return memGetAddress(struct + VkPhysicalDeviceExtendedSparseAddressSpacePropertiesNV.PNEXT); }
-    /** Unsafe version of {@link #extendedSparseAddressSpaceSize}. */
+    /** Unsafe version of {@link #extendedSparseAddressSpaceSize() extendedSparseAddressSpaceSize}. */
     public static long nextendedSparseAddressSpaceSize(long struct) { return memGetLong(struct + VkPhysicalDeviceExtendedSparseAddressSpacePropertiesNV.EXTENDEDSPARSEADDRESSSPACESIZE); }
-    /** Unsafe version of {@link #extendedSparseImageUsageFlags}. */
+    /** Unsafe version of {@link #extendedSparseImageUsageFlags() extendedSparseImageUsageFlags}. */
     public static int nextendedSparseImageUsageFlags(long struct) { return memGetInt(struct + VkPhysicalDeviceExtendedSparseAddressSpacePropertiesNV.EXTENDEDSPARSEIMAGEUSAGEFLAGS); }
-    /** Unsafe version of {@link #extendedSparseBufferUsageFlags}. */
+    /** Unsafe version of {@link #extendedSparseBufferUsageFlags() extendedSparseBufferUsageFlags}. */
     public static int nextendedSparseBufferUsageFlags(long struct) { return memGetInt(struct + VkPhysicalDeviceExtendedSparseAddressSpacePropertiesNV.EXTENDEDSPARSEBUFFERUSAGEFLAGS); }
 
     /** Unsafe version of {@link #sType(int) sType}. */
@@ -299,20 +293,15 @@ public class VkPhysicalDeviceExtendedSparseAddressSpacePropertiesNV extends Stru
         }
 
         /** @return the value of the {@code sType} field. */
-        @NativeType("VkStructureType")
-        public int sType() { return VkPhysicalDeviceExtendedSparseAddressSpacePropertiesNV.nsType(address()); }
+        public @NativeType("VkStructureType") int sType() { return VkPhysicalDeviceExtendedSparseAddressSpacePropertiesNV.nsType(address()); }
         /** @return the value of the {@code pNext} field. */
-        @NativeType("void *")
-        public long pNext() { return VkPhysicalDeviceExtendedSparseAddressSpacePropertiesNV.npNext(address()); }
+        public @NativeType("void *") long pNext() { return VkPhysicalDeviceExtendedSparseAddressSpacePropertiesNV.npNext(address()); }
         /** @return the value of the {@code extendedSparseAddressSpaceSize} field. */
-        @NativeType("VkDeviceSize")
-        public long extendedSparseAddressSpaceSize() { return VkPhysicalDeviceExtendedSparseAddressSpacePropertiesNV.nextendedSparseAddressSpaceSize(address()); }
+        public @NativeType("VkDeviceSize") long extendedSparseAddressSpaceSize() { return VkPhysicalDeviceExtendedSparseAddressSpacePropertiesNV.nextendedSparseAddressSpaceSize(address()); }
         /** @return the value of the {@code extendedSparseImageUsageFlags} field. */
-        @NativeType("VkImageUsageFlags")
-        public int extendedSparseImageUsageFlags() { return VkPhysicalDeviceExtendedSparseAddressSpacePropertiesNV.nextendedSparseImageUsageFlags(address()); }
+        public @NativeType("VkImageUsageFlags") int extendedSparseImageUsageFlags() { return VkPhysicalDeviceExtendedSparseAddressSpacePropertiesNV.nextendedSparseImageUsageFlags(address()); }
         /** @return the value of the {@code extendedSparseBufferUsageFlags} field. */
-        @NativeType("VkBufferUsageFlags")
-        public int extendedSparseBufferUsageFlags() { return VkPhysicalDeviceExtendedSparseAddressSpacePropertiesNV.nextendedSparseBufferUsageFlags(address()); }
+        public @NativeType("VkBufferUsageFlags") int extendedSparseBufferUsageFlags() { return VkPhysicalDeviceExtendedSparseAddressSpacePropertiesNV.nextendedSparseBufferUsageFlags(address()); }
 
         /** Sets the specified value to the {@code sType} field. */
         public VkPhysicalDeviceExtendedSparseAddressSpacePropertiesNV.Buffer sType(@NativeType("VkStructureType") int value) { VkPhysicalDeviceExtendedSparseAddressSpacePropertiesNV.nsType(address(), value); return this; }

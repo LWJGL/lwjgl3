@@ -109,7 +109,7 @@ public class TT_OS2 extends Struct<TT_OS2> {
         USUPPEROPTICALPOINTSIZE;
 
     static {
-        Layout layout = __struct(
+        var layout = __struct(
             __member(2),
             __member(2),
             __member(2),
@@ -211,135 +211,95 @@ public class TT_OS2 extends Struct<TT_OS2> {
      * <p>The created instance holds a strong reference to the container object.</p>
      */
     public TT_OS2(ByteBuffer container) {
-        super(memAddress(container), __checkContainer(container, SIZEOF));
+        __checkContainer(container, SIZEOF);
+        super(memAddress(container), container);
     }
 
     @Override
     public int sizeof() { return SIZEOF; }
 
     /** @return the value of the {@code version} field. */
-    @NativeType("FT_UShort")
-    public short version() { return nversion(address()); }
+    public @NativeType("FT_UShort") short version() { return nversion(address()); }
     /** @return the value of the {@code xAvgCharWidth} field. */
-    @NativeType("FT_Short")
-    public short xAvgCharWidth() { return nxAvgCharWidth(address()); }
+    public @NativeType("FT_Short") short xAvgCharWidth() { return nxAvgCharWidth(address()); }
     /** @return the value of the {@code usWeightClass} field. */
-    @NativeType("FT_UShort")
-    public short usWeightClass() { return nusWeightClass(address()); }
+    public @NativeType("FT_UShort") short usWeightClass() { return nusWeightClass(address()); }
     /** @return the value of the {@code usWidthClass} field. */
-    @NativeType("FT_UShort")
-    public short usWidthClass() { return nusWidthClass(address()); }
+    public @NativeType("FT_UShort") short usWidthClass() { return nusWidthClass(address()); }
     /** @return the value of the {@code fsType} field. */
-    @NativeType("FT_UShort")
-    public short fsType() { return nfsType(address()); }
+    public @NativeType("FT_UShort") short fsType() { return nfsType(address()); }
     /** @return the value of the {@code ySubscriptXSize} field. */
-    @NativeType("FT_Short")
-    public short ySubscriptXSize() { return nySubscriptXSize(address()); }
+    public @NativeType("FT_Short") short ySubscriptXSize() { return nySubscriptXSize(address()); }
     /** @return the value of the {@code ySubscriptYSize} field. */
-    @NativeType("FT_Short")
-    public short ySubscriptYSize() { return nySubscriptYSize(address()); }
+    public @NativeType("FT_Short") short ySubscriptYSize() { return nySubscriptYSize(address()); }
     /** @return the value of the {@code ySubscriptXOffset} field. */
-    @NativeType("FT_Short")
-    public short ySubscriptXOffset() { return nySubscriptXOffset(address()); }
+    public @NativeType("FT_Short") short ySubscriptXOffset() { return nySubscriptXOffset(address()); }
     /** @return the value of the {@code ySubscriptYOffset} field. */
-    @NativeType("FT_Short")
-    public short ySubscriptYOffset() { return nySubscriptYOffset(address()); }
+    public @NativeType("FT_Short") short ySubscriptYOffset() { return nySubscriptYOffset(address()); }
     /** @return the value of the {@code ySuperscriptXSize} field. */
-    @NativeType("FT_Short")
-    public short ySuperscriptXSize() { return nySuperscriptXSize(address()); }
+    public @NativeType("FT_Short") short ySuperscriptXSize() { return nySuperscriptXSize(address()); }
     /** @return the value of the {@code ySuperscriptYSize} field. */
-    @NativeType("FT_Short")
-    public short ySuperscriptYSize() { return nySuperscriptYSize(address()); }
+    public @NativeType("FT_Short") short ySuperscriptYSize() { return nySuperscriptYSize(address()); }
     /** @return the value of the {@code ySuperscriptXOffset} field. */
-    @NativeType("FT_Short")
-    public short ySuperscriptXOffset() { return nySuperscriptXOffset(address()); }
+    public @NativeType("FT_Short") short ySuperscriptXOffset() { return nySuperscriptXOffset(address()); }
     /** @return the value of the {@code ySuperscriptYOffset} field. */
-    @NativeType("FT_Short")
-    public short ySuperscriptYOffset() { return nySuperscriptYOffset(address()); }
+    public @NativeType("FT_Short") short ySuperscriptYOffset() { return nySuperscriptYOffset(address()); }
     /** @return the value of the {@code yStrikeoutSize} field. */
-    @NativeType("FT_Short")
-    public short yStrikeoutSize() { return nyStrikeoutSize(address()); }
+    public @NativeType("FT_Short") short yStrikeoutSize() { return nyStrikeoutSize(address()); }
     /** @return the value of the {@code yStrikeoutPosition} field. */
-    @NativeType("FT_Short")
-    public short yStrikeoutPosition() { return nyStrikeoutPosition(address()); }
+    public @NativeType("FT_Short") short yStrikeoutPosition() { return nyStrikeoutPosition(address()); }
     /** @return the value of the {@code sFamilyClass} field. */
-    @NativeType("FT_Short")
-    public short sFamilyClass() { return nsFamilyClass(address()); }
+    public @NativeType("FT_Short") short sFamilyClass() { return nsFamilyClass(address()); }
     /** @return a {@link ByteBuffer} view of the {@code panose} field. */
-    @NativeType("FT_Byte[10]")
-    public ByteBuffer panose() { return npanose(address()); }
+    public @NativeType("FT_Byte[10]") ByteBuffer panose() { return npanose(address()); }
     /** @return the value at the specified index of the {@code panose} field. */
-    @NativeType("FT_Byte")
-    public byte panose(int index) { return npanose(address(), index); }
+    public @NativeType("FT_Byte") byte panose(int index) { return npanose(address(), index); }
     /** @return the value of the {@code ulUnicodeRange1} field. */
-    @NativeType("FT_ULong")
-    public long ulUnicodeRange1() { return nulUnicodeRange1(address()); }
+    public @NativeType("FT_ULong") long ulUnicodeRange1() { return nulUnicodeRange1(address()); }
     /** @return the value of the {@code ulUnicodeRange2} field. */
-    @NativeType("FT_ULong")
-    public long ulUnicodeRange2() { return nulUnicodeRange2(address()); }
+    public @NativeType("FT_ULong") long ulUnicodeRange2() { return nulUnicodeRange2(address()); }
     /** @return the value of the {@code ulUnicodeRange3} field. */
-    @NativeType("FT_ULong")
-    public long ulUnicodeRange3() { return nulUnicodeRange3(address()); }
+    public @NativeType("FT_ULong") long ulUnicodeRange3() { return nulUnicodeRange3(address()); }
     /** @return the value of the {@code ulUnicodeRange4} field. */
-    @NativeType("FT_ULong")
-    public long ulUnicodeRange4() { return nulUnicodeRange4(address()); }
+    public @NativeType("FT_ULong") long ulUnicodeRange4() { return nulUnicodeRange4(address()); }
     /** @return a {@link ByteBuffer} view of the {@code achVendID} field. */
-    @NativeType("FT_Char[4]")
-    public ByteBuffer achVendID() { return nachVendID(address()); }
+    public @NativeType("FT_Char[4]") ByteBuffer achVendID() { return nachVendID(address()); }
     /** @return the value at the specified index of the {@code achVendID} field. */
-    @NativeType("FT_Char")
-    public byte achVendID(int index) { return nachVendID(address(), index); }
+    public @NativeType("FT_Char") byte achVendID(int index) { return nachVendID(address(), index); }
     /** @return the value of the {@code fsSelection} field. */
-    @NativeType("FT_UShort")
-    public short fsSelection() { return nfsSelection(address()); }
+    public @NativeType("FT_UShort") short fsSelection() { return nfsSelection(address()); }
     /** @return the value of the {@code usFirstCharIndex} field. */
-    @NativeType("FT_UShort")
-    public short usFirstCharIndex() { return nusFirstCharIndex(address()); }
+    public @NativeType("FT_UShort") short usFirstCharIndex() { return nusFirstCharIndex(address()); }
     /** @return the value of the {@code usLastCharIndex} field. */
-    @NativeType("FT_UShort")
-    public short usLastCharIndex() { return nusLastCharIndex(address()); }
+    public @NativeType("FT_UShort") short usLastCharIndex() { return nusLastCharIndex(address()); }
     /** @return the value of the {@code sTypoAscender} field. */
-    @NativeType("FT_Short")
-    public short sTypoAscender() { return nsTypoAscender(address()); }
+    public @NativeType("FT_Short") short sTypoAscender() { return nsTypoAscender(address()); }
     /** @return the value of the {@code sTypoDescender} field. */
-    @NativeType("FT_Short")
-    public short sTypoDescender() { return nsTypoDescender(address()); }
+    public @NativeType("FT_Short") short sTypoDescender() { return nsTypoDescender(address()); }
     /** @return the value of the {@code sTypoLineGap} field. */
-    @NativeType("FT_Short")
-    public short sTypoLineGap() { return nsTypoLineGap(address()); }
+    public @NativeType("FT_Short") short sTypoLineGap() { return nsTypoLineGap(address()); }
     /** @return the value of the {@code usWinAscent} field. */
-    @NativeType("FT_UShort")
-    public short usWinAscent() { return nusWinAscent(address()); }
+    public @NativeType("FT_UShort") short usWinAscent() { return nusWinAscent(address()); }
     /** @return the value of the {@code usWinDescent} field. */
-    @NativeType("FT_UShort")
-    public short usWinDescent() { return nusWinDescent(address()); }
+    public @NativeType("FT_UShort") short usWinDescent() { return nusWinDescent(address()); }
     /** @return the value of the {@code ulCodePageRange1} field. */
-    @NativeType("FT_ULong")
-    public long ulCodePageRange1() { return nulCodePageRange1(address()); }
+    public @NativeType("FT_ULong") long ulCodePageRange1() { return nulCodePageRange1(address()); }
     /** @return the value of the {@code ulCodePageRange2} field. */
-    @NativeType("FT_ULong")
-    public long ulCodePageRange2() { return nulCodePageRange2(address()); }
+    public @NativeType("FT_ULong") long ulCodePageRange2() { return nulCodePageRange2(address()); }
     /** @return the value of the {@code sxHeight} field. */
-    @NativeType("FT_Short")
-    public short sxHeight() { return nsxHeight(address()); }
+    public @NativeType("FT_Short") short sxHeight() { return nsxHeight(address()); }
     /** @return the value of the {@code sCapHeight} field. */
-    @NativeType("FT_Short")
-    public short sCapHeight() { return nsCapHeight(address()); }
+    public @NativeType("FT_Short") short sCapHeight() { return nsCapHeight(address()); }
     /** @return the value of the {@code usDefaultChar} field. */
-    @NativeType("FT_UShort")
-    public short usDefaultChar() { return nusDefaultChar(address()); }
+    public @NativeType("FT_UShort") short usDefaultChar() { return nusDefaultChar(address()); }
     /** @return the value of the {@code usBreakChar} field. */
-    @NativeType("FT_UShort")
-    public short usBreakChar() { return nusBreakChar(address()); }
+    public @NativeType("FT_UShort") short usBreakChar() { return nusBreakChar(address()); }
     /** @return the value of the {@code usMaxContext} field. */
-    @NativeType("FT_UShort")
-    public short usMaxContext() { return nusMaxContext(address()); }
+    public @NativeType("FT_UShort") short usMaxContext() { return nusMaxContext(address()); }
     /** @return the value of the {@code usLowerOpticalPointSize} field. */
-    @NativeType("FT_UShort")
-    public short usLowerOpticalPointSize() { return nusLowerOpticalPointSize(address()); }
+    public @NativeType("FT_UShort") short usLowerOpticalPointSize() { return nusLowerOpticalPointSize(address()); }
     /** @return the value of the {@code usUpperOpticalPointSize} field. */
-    @NativeType("FT_UShort")
-    public short usUpperOpticalPointSize() { return nusUpperOpticalPointSize(address()); }
+    public @NativeType("FT_UShort") short usUpperOpticalPointSize() { return nusUpperOpticalPointSize(address()); }
 
     // -----------------------------------
 
@@ -370,91 +330,87 @@ public class TT_OS2 extends Struct<TT_OS2> {
 
     // -----------------------------------
 
-    /** Unsafe version of {@link #version}. */
+    /** Unsafe version of {@link #version() version}. */
     public static short nversion(long struct) { return memGetShort(struct + TT_OS2.VERSION); }
-    /** Unsafe version of {@link #xAvgCharWidth}. */
+    /** Unsafe version of {@link #xAvgCharWidth() xAvgCharWidth}. */
     public static short nxAvgCharWidth(long struct) { return memGetShort(struct + TT_OS2.XAVGCHARWIDTH); }
-    /** Unsafe version of {@link #usWeightClass}. */
+    /** Unsafe version of {@link #usWeightClass() usWeightClass}. */
     public static short nusWeightClass(long struct) { return memGetShort(struct + TT_OS2.USWEIGHTCLASS); }
-    /** Unsafe version of {@link #usWidthClass}. */
+    /** Unsafe version of {@link #usWidthClass() usWidthClass}. */
     public static short nusWidthClass(long struct) { return memGetShort(struct + TT_OS2.USWIDTHCLASS); }
-    /** Unsafe version of {@link #fsType}. */
+    /** Unsafe version of {@link #fsType() fsType}. */
     public static short nfsType(long struct) { return memGetShort(struct + TT_OS2.FSTYPE); }
-    /** Unsafe version of {@link #ySubscriptXSize}. */
+    /** Unsafe version of {@link #ySubscriptXSize() ySubscriptXSize}. */
     public static short nySubscriptXSize(long struct) { return memGetShort(struct + TT_OS2.YSUBSCRIPTXSIZE); }
-    /** Unsafe version of {@link #ySubscriptYSize}. */
+    /** Unsafe version of {@link #ySubscriptYSize() ySubscriptYSize}. */
     public static short nySubscriptYSize(long struct) { return memGetShort(struct + TT_OS2.YSUBSCRIPTYSIZE); }
-    /** Unsafe version of {@link #ySubscriptXOffset}. */
+    /** Unsafe version of {@link #ySubscriptXOffset() ySubscriptXOffset}. */
     public static short nySubscriptXOffset(long struct) { return memGetShort(struct + TT_OS2.YSUBSCRIPTXOFFSET); }
-    /** Unsafe version of {@link #ySubscriptYOffset}. */
+    /** Unsafe version of {@link #ySubscriptYOffset() ySubscriptYOffset}. */
     public static short nySubscriptYOffset(long struct) { return memGetShort(struct + TT_OS2.YSUBSCRIPTYOFFSET); }
-    /** Unsafe version of {@link #ySuperscriptXSize}. */
+    /** Unsafe version of {@link #ySuperscriptXSize() ySuperscriptXSize}. */
     public static short nySuperscriptXSize(long struct) { return memGetShort(struct + TT_OS2.YSUPERSCRIPTXSIZE); }
-    /** Unsafe version of {@link #ySuperscriptYSize}. */
+    /** Unsafe version of {@link #ySuperscriptYSize() ySuperscriptYSize}. */
     public static short nySuperscriptYSize(long struct) { return memGetShort(struct + TT_OS2.YSUPERSCRIPTYSIZE); }
-    /** Unsafe version of {@link #ySuperscriptXOffset}. */
+    /** Unsafe version of {@link #ySuperscriptXOffset() ySuperscriptXOffset}. */
     public static short nySuperscriptXOffset(long struct) { return memGetShort(struct + TT_OS2.YSUPERSCRIPTXOFFSET); }
-    /** Unsafe version of {@link #ySuperscriptYOffset}. */
+    /** Unsafe version of {@link #ySuperscriptYOffset() ySuperscriptYOffset}. */
     public static short nySuperscriptYOffset(long struct) { return memGetShort(struct + TT_OS2.YSUPERSCRIPTYOFFSET); }
-    /** Unsafe version of {@link #yStrikeoutSize}. */
+    /** Unsafe version of {@link #yStrikeoutSize() yStrikeoutSize}. */
     public static short nyStrikeoutSize(long struct) { return memGetShort(struct + TT_OS2.YSTRIKEOUTSIZE); }
-    /** Unsafe version of {@link #yStrikeoutPosition}. */
+    /** Unsafe version of {@link #yStrikeoutPosition() yStrikeoutPosition}. */
     public static short nyStrikeoutPosition(long struct) { return memGetShort(struct + TT_OS2.YSTRIKEOUTPOSITION); }
-    /** Unsafe version of {@link #sFamilyClass}. */
+    /** Unsafe version of {@link #sFamilyClass() sFamilyClass}. */
     public static short nsFamilyClass(long struct) { return memGetShort(struct + TT_OS2.SFAMILYCLASS); }
-    /** Unsafe version of {@link #panose}. */
+    /** Unsafe version of {@link #panose() panose}. */
     public static ByteBuffer npanose(long struct) { return memByteBuffer(struct + TT_OS2.PANOSE, 10); }
     /** Unsafe version of {@link #panose(int) panose}. */
-    public static byte npanose(long struct, int index) {
-        return memGetByte(struct + TT_OS2.PANOSE + check(index, 10) * 1);
-    }
-    /** Unsafe version of {@link #ulUnicodeRange1}. */
-    public static long nulUnicodeRange1(long struct) { return memGetCLong(struct + TT_OS2.ULUNICODERANGE1); }
-    /** Unsafe version of {@link #ulUnicodeRange2}. */
-    public static long nulUnicodeRange2(long struct) { return memGetCLong(struct + TT_OS2.ULUNICODERANGE2); }
-    /** Unsafe version of {@link #ulUnicodeRange3}. */
-    public static long nulUnicodeRange3(long struct) { return memGetCLong(struct + TT_OS2.ULUNICODERANGE3); }
-    /** Unsafe version of {@link #ulUnicodeRange4}. */
-    public static long nulUnicodeRange4(long struct) { return memGetCLong(struct + TT_OS2.ULUNICODERANGE4); }
-    /** Unsafe version of {@link #achVendID}. */
+    public static byte npanose(long struct, int index) { return memGetByte(struct + TT_OS2.PANOSE + check(index, 10) * 1); }
+    /** Unsafe version of {@link #ulUnicodeRange1() ulUnicodeRange1}. */
+    public static long nulUnicodeRange1(long struct) { return memGetCULong(struct + TT_OS2.ULUNICODERANGE1); }
+    /** Unsafe version of {@link #ulUnicodeRange2() ulUnicodeRange2}. */
+    public static long nulUnicodeRange2(long struct) { return memGetCULong(struct + TT_OS2.ULUNICODERANGE2); }
+    /** Unsafe version of {@link #ulUnicodeRange3() ulUnicodeRange3}. */
+    public static long nulUnicodeRange3(long struct) { return memGetCULong(struct + TT_OS2.ULUNICODERANGE3); }
+    /** Unsafe version of {@link #ulUnicodeRange4() ulUnicodeRange4}. */
+    public static long nulUnicodeRange4(long struct) { return memGetCULong(struct + TT_OS2.ULUNICODERANGE4); }
+    /** Unsafe version of {@link #achVendID() achVendID}. */
     public static ByteBuffer nachVendID(long struct) { return memByteBuffer(struct + TT_OS2.ACHVENDID, 4); }
     /** Unsafe version of {@link #achVendID(int) achVendID}. */
-    public static byte nachVendID(long struct, int index) {
-        return memGetByte(struct + TT_OS2.ACHVENDID + check(index, 4) * 1);
-    }
-    /** Unsafe version of {@link #fsSelection}. */
+    public static byte nachVendID(long struct, int index) { return memGetByte(struct + TT_OS2.ACHVENDID + check(index, 4) * 1); }
+    /** Unsafe version of {@link #fsSelection() fsSelection}. */
     public static short nfsSelection(long struct) { return memGetShort(struct + TT_OS2.FSSELECTION); }
-    /** Unsafe version of {@link #usFirstCharIndex}. */
+    /** Unsafe version of {@link #usFirstCharIndex() usFirstCharIndex}. */
     public static short nusFirstCharIndex(long struct) { return memGetShort(struct + TT_OS2.USFIRSTCHARINDEX); }
-    /** Unsafe version of {@link #usLastCharIndex}. */
+    /** Unsafe version of {@link #usLastCharIndex() usLastCharIndex}. */
     public static short nusLastCharIndex(long struct) { return memGetShort(struct + TT_OS2.USLASTCHARINDEX); }
-    /** Unsafe version of {@link #sTypoAscender}. */
+    /** Unsafe version of {@link #sTypoAscender() sTypoAscender}. */
     public static short nsTypoAscender(long struct) { return memGetShort(struct + TT_OS2.STYPOASCENDER); }
-    /** Unsafe version of {@link #sTypoDescender}. */
+    /** Unsafe version of {@link #sTypoDescender() sTypoDescender}. */
     public static short nsTypoDescender(long struct) { return memGetShort(struct + TT_OS2.STYPODESCENDER); }
-    /** Unsafe version of {@link #sTypoLineGap}. */
+    /** Unsafe version of {@link #sTypoLineGap() sTypoLineGap}. */
     public static short nsTypoLineGap(long struct) { return memGetShort(struct + TT_OS2.STYPOLINEGAP); }
-    /** Unsafe version of {@link #usWinAscent}. */
+    /** Unsafe version of {@link #usWinAscent() usWinAscent}. */
     public static short nusWinAscent(long struct) { return memGetShort(struct + TT_OS2.USWINASCENT); }
-    /** Unsafe version of {@link #usWinDescent}. */
+    /** Unsafe version of {@link #usWinDescent() usWinDescent}. */
     public static short nusWinDescent(long struct) { return memGetShort(struct + TT_OS2.USWINDESCENT); }
-    /** Unsafe version of {@link #ulCodePageRange1}. */
-    public static long nulCodePageRange1(long struct) { return memGetCLong(struct + TT_OS2.ULCODEPAGERANGE1); }
-    /** Unsafe version of {@link #ulCodePageRange2}. */
-    public static long nulCodePageRange2(long struct) { return memGetCLong(struct + TT_OS2.ULCODEPAGERANGE2); }
-    /** Unsafe version of {@link #sxHeight}. */
+    /** Unsafe version of {@link #ulCodePageRange1() ulCodePageRange1}. */
+    public static long nulCodePageRange1(long struct) { return memGetCULong(struct + TT_OS2.ULCODEPAGERANGE1); }
+    /** Unsafe version of {@link #ulCodePageRange2() ulCodePageRange2}. */
+    public static long nulCodePageRange2(long struct) { return memGetCULong(struct + TT_OS2.ULCODEPAGERANGE2); }
+    /** Unsafe version of {@link #sxHeight() sxHeight}. */
     public static short nsxHeight(long struct) { return memGetShort(struct + TT_OS2.SXHEIGHT); }
-    /** Unsafe version of {@link #sCapHeight}. */
+    /** Unsafe version of {@link #sCapHeight() sCapHeight}. */
     public static short nsCapHeight(long struct) { return memGetShort(struct + TT_OS2.SCAPHEIGHT); }
-    /** Unsafe version of {@link #usDefaultChar}. */
+    /** Unsafe version of {@link #usDefaultChar() usDefaultChar}. */
     public static short nusDefaultChar(long struct) { return memGetShort(struct + TT_OS2.USDEFAULTCHAR); }
-    /** Unsafe version of {@link #usBreakChar}. */
+    /** Unsafe version of {@link #usBreakChar() usBreakChar}. */
     public static short nusBreakChar(long struct) { return memGetShort(struct + TT_OS2.USBREAKCHAR); }
-    /** Unsafe version of {@link #usMaxContext}. */
+    /** Unsafe version of {@link #usMaxContext() usMaxContext}. */
     public static short nusMaxContext(long struct) { return memGetShort(struct + TT_OS2.USMAXCONTEXT); }
-    /** Unsafe version of {@link #usLowerOpticalPointSize}. */
+    /** Unsafe version of {@link #usLowerOpticalPointSize() usLowerOpticalPointSize}. */
     public static short nusLowerOpticalPointSize(long struct) { return memGetShort(struct + TT_OS2.USLOWEROPTICALPOINTSIZE); }
-    /** Unsafe version of {@link #usUpperOpticalPointSize}. */
+    /** Unsafe version of {@link #usUpperOpticalPointSize() usUpperOpticalPointSize}. */
     public static short nusUpperOpticalPointSize(long struct) { return memGetShort(struct + TT_OS2.USUPPEROPTICALPOINTSIZE); }
 
     // -----------------------------------
@@ -501,128 +457,87 @@ public class TT_OS2 extends Struct<TT_OS2> {
         }
 
         /** @return the value of the {@code version} field. */
-        @NativeType("FT_UShort")
-        public short version() { return TT_OS2.nversion(address()); }
+        public @NativeType("FT_UShort") short version() { return TT_OS2.nversion(address()); }
         /** @return the value of the {@code xAvgCharWidth} field. */
-        @NativeType("FT_Short")
-        public short xAvgCharWidth() { return TT_OS2.nxAvgCharWidth(address()); }
+        public @NativeType("FT_Short") short xAvgCharWidth() { return TT_OS2.nxAvgCharWidth(address()); }
         /** @return the value of the {@code usWeightClass} field. */
-        @NativeType("FT_UShort")
-        public short usWeightClass() { return TT_OS2.nusWeightClass(address()); }
+        public @NativeType("FT_UShort") short usWeightClass() { return TT_OS2.nusWeightClass(address()); }
         /** @return the value of the {@code usWidthClass} field. */
-        @NativeType("FT_UShort")
-        public short usWidthClass() { return TT_OS2.nusWidthClass(address()); }
+        public @NativeType("FT_UShort") short usWidthClass() { return TT_OS2.nusWidthClass(address()); }
         /** @return the value of the {@code fsType} field. */
-        @NativeType("FT_UShort")
-        public short fsType() { return TT_OS2.nfsType(address()); }
+        public @NativeType("FT_UShort") short fsType() { return TT_OS2.nfsType(address()); }
         /** @return the value of the {@code ySubscriptXSize} field. */
-        @NativeType("FT_Short")
-        public short ySubscriptXSize() { return TT_OS2.nySubscriptXSize(address()); }
+        public @NativeType("FT_Short") short ySubscriptXSize() { return TT_OS2.nySubscriptXSize(address()); }
         /** @return the value of the {@code ySubscriptYSize} field. */
-        @NativeType("FT_Short")
-        public short ySubscriptYSize() { return TT_OS2.nySubscriptYSize(address()); }
+        public @NativeType("FT_Short") short ySubscriptYSize() { return TT_OS2.nySubscriptYSize(address()); }
         /** @return the value of the {@code ySubscriptXOffset} field. */
-        @NativeType("FT_Short")
-        public short ySubscriptXOffset() { return TT_OS2.nySubscriptXOffset(address()); }
+        public @NativeType("FT_Short") short ySubscriptXOffset() { return TT_OS2.nySubscriptXOffset(address()); }
         /** @return the value of the {@code ySubscriptYOffset} field. */
-        @NativeType("FT_Short")
-        public short ySubscriptYOffset() { return TT_OS2.nySubscriptYOffset(address()); }
+        public @NativeType("FT_Short") short ySubscriptYOffset() { return TT_OS2.nySubscriptYOffset(address()); }
         /** @return the value of the {@code ySuperscriptXSize} field. */
-        @NativeType("FT_Short")
-        public short ySuperscriptXSize() { return TT_OS2.nySuperscriptXSize(address()); }
+        public @NativeType("FT_Short") short ySuperscriptXSize() { return TT_OS2.nySuperscriptXSize(address()); }
         /** @return the value of the {@code ySuperscriptYSize} field. */
-        @NativeType("FT_Short")
-        public short ySuperscriptYSize() { return TT_OS2.nySuperscriptYSize(address()); }
+        public @NativeType("FT_Short") short ySuperscriptYSize() { return TT_OS2.nySuperscriptYSize(address()); }
         /** @return the value of the {@code ySuperscriptXOffset} field. */
-        @NativeType("FT_Short")
-        public short ySuperscriptXOffset() { return TT_OS2.nySuperscriptXOffset(address()); }
+        public @NativeType("FT_Short") short ySuperscriptXOffset() { return TT_OS2.nySuperscriptXOffset(address()); }
         /** @return the value of the {@code ySuperscriptYOffset} field. */
-        @NativeType("FT_Short")
-        public short ySuperscriptYOffset() { return TT_OS2.nySuperscriptYOffset(address()); }
+        public @NativeType("FT_Short") short ySuperscriptYOffset() { return TT_OS2.nySuperscriptYOffset(address()); }
         /** @return the value of the {@code yStrikeoutSize} field. */
-        @NativeType("FT_Short")
-        public short yStrikeoutSize() { return TT_OS2.nyStrikeoutSize(address()); }
+        public @NativeType("FT_Short") short yStrikeoutSize() { return TT_OS2.nyStrikeoutSize(address()); }
         /** @return the value of the {@code yStrikeoutPosition} field. */
-        @NativeType("FT_Short")
-        public short yStrikeoutPosition() { return TT_OS2.nyStrikeoutPosition(address()); }
+        public @NativeType("FT_Short") short yStrikeoutPosition() { return TT_OS2.nyStrikeoutPosition(address()); }
         /** @return the value of the {@code sFamilyClass} field. */
-        @NativeType("FT_Short")
-        public short sFamilyClass() { return TT_OS2.nsFamilyClass(address()); }
+        public @NativeType("FT_Short") short sFamilyClass() { return TT_OS2.nsFamilyClass(address()); }
         /** @return a {@link ByteBuffer} view of the {@code panose} field. */
-        @NativeType("FT_Byte[10]")
-        public ByteBuffer panose() { return TT_OS2.npanose(address()); }
+        public @NativeType("FT_Byte[10]") ByteBuffer panose() { return TT_OS2.npanose(address()); }
         /** @return the value at the specified index of the {@code panose} field. */
-        @NativeType("FT_Byte")
-        public byte panose(int index) { return TT_OS2.npanose(address(), index); }
+        public @NativeType("FT_Byte") byte panose(int index) { return TT_OS2.npanose(address(), index); }
         /** @return the value of the {@code ulUnicodeRange1} field. */
-        @NativeType("FT_ULong")
-        public long ulUnicodeRange1() { return TT_OS2.nulUnicodeRange1(address()); }
+        public @NativeType("FT_ULong") long ulUnicodeRange1() { return TT_OS2.nulUnicodeRange1(address()); }
         /** @return the value of the {@code ulUnicodeRange2} field. */
-        @NativeType("FT_ULong")
-        public long ulUnicodeRange2() { return TT_OS2.nulUnicodeRange2(address()); }
+        public @NativeType("FT_ULong") long ulUnicodeRange2() { return TT_OS2.nulUnicodeRange2(address()); }
         /** @return the value of the {@code ulUnicodeRange3} field. */
-        @NativeType("FT_ULong")
-        public long ulUnicodeRange3() { return TT_OS2.nulUnicodeRange3(address()); }
+        public @NativeType("FT_ULong") long ulUnicodeRange3() { return TT_OS2.nulUnicodeRange3(address()); }
         /** @return the value of the {@code ulUnicodeRange4} field. */
-        @NativeType("FT_ULong")
-        public long ulUnicodeRange4() { return TT_OS2.nulUnicodeRange4(address()); }
+        public @NativeType("FT_ULong") long ulUnicodeRange4() { return TT_OS2.nulUnicodeRange4(address()); }
         /** @return a {@link ByteBuffer} view of the {@code achVendID} field. */
-        @NativeType("FT_Char[4]")
-        public ByteBuffer achVendID() { return TT_OS2.nachVendID(address()); }
+        public @NativeType("FT_Char[4]") ByteBuffer achVendID() { return TT_OS2.nachVendID(address()); }
         /** @return the value at the specified index of the {@code achVendID} field. */
-        @NativeType("FT_Char")
-        public byte achVendID(int index) { return TT_OS2.nachVendID(address(), index); }
+        public @NativeType("FT_Char") byte achVendID(int index) { return TT_OS2.nachVendID(address(), index); }
         /** @return the value of the {@code fsSelection} field. */
-        @NativeType("FT_UShort")
-        public short fsSelection() { return TT_OS2.nfsSelection(address()); }
+        public @NativeType("FT_UShort") short fsSelection() { return TT_OS2.nfsSelection(address()); }
         /** @return the value of the {@code usFirstCharIndex} field. */
-        @NativeType("FT_UShort")
-        public short usFirstCharIndex() { return TT_OS2.nusFirstCharIndex(address()); }
+        public @NativeType("FT_UShort") short usFirstCharIndex() { return TT_OS2.nusFirstCharIndex(address()); }
         /** @return the value of the {@code usLastCharIndex} field. */
-        @NativeType("FT_UShort")
-        public short usLastCharIndex() { return TT_OS2.nusLastCharIndex(address()); }
+        public @NativeType("FT_UShort") short usLastCharIndex() { return TT_OS2.nusLastCharIndex(address()); }
         /** @return the value of the {@code sTypoAscender} field. */
-        @NativeType("FT_Short")
-        public short sTypoAscender() { return TT_OS2.nsTypoAscender(address()); }
+        public @NativeType("FT_Short") short sTypoAscender() { return TT_OS2.nsTypoAscender(address()); }
         /** @return the value of the {@code sTypoDescender} field. */
-        @NativeType("FT_Short")
-        public short sTypoDescender() { return TT_OS2.nsTypoDescender(address()); }
+        public @NativeType("FT_Short") short sTypoDescender() { return TT_OS2.nsTypoDescender(address()); }
         /** @return the value of the {@code sTypoLineGap} field. */
-        @NativeType("FT_Short")
-        public short sTypoLineGap() { return TT_OS2.nsTypoLineGap(address()); }
+        public @NativeType("FT_Short") short sTypoLineGap() { return TT_OS2.nsTypoLineGap(address()); }
         /** @return the value of the {@code usWinAscent} field. */
-        @NativeType("FT_UShort")
-        public short usWinAscent() { return TT_OS2.nusWinAscent(address()); }
+        public @NativeType("FT_UShort") short usWinAscent() { return TT_OS2.nusWinAscent(address()); }
         /** @return the value of the {@code usWinDescent} field. */
-        @NativeType("FT_UShort")
-        public short usWinDescent() { return TT_OS2.nusWinDescent(address()); }
+        public @NativeType("FT_UShort") short usWinDescent() { return TT_OS2.nusWinDescent(address()); }
         /** @return the value of the {@code ulCodePageRange1} field. */
-        @NativeType("FT_ULong")
-        public long ulCodePageRange1() { return TT_OS2.nulCodePageRange1(address()); }
+        public @NativeType("FT_ULong") long ulCodePageRange1() { return TT_OS2.nulCodePageRange1(address()); }
         /** @return the value of the {@code ulCodePageRange2} field. */
-        @NativeType("FT_ULong")
-        public long ulCodePageRange2() { return TT_OS2.nulCodePageRange2(address()); }
+        public @NativeType("FT_ULong") long ulCodePageRange2() { return TT_OS2.nulCodePageRange2(address()); }
         /** @return the value of the {@code sxHeight} field. */
-        @NativeType("FT_Short")
-        public short sxHeight() { return TT_OS2.nsxHeight(address()); }
+        public @NativeType("FT_Short") short sxHeight() { return TT_OS2.nsxHeight(address()); }
         /** @return the value of the {@code sCapHeight} field. */
-        @NativeType("FT_Short")
-        public short sCapHeight() { return TT_OS2.nsCapHeight(address()); }
+        public @NativeType("FT_Short") short sCapHeight() { return TT_OS2.nsCapHeight(address()); }
         /** @return the value of the {@code usDefaultChar} field. */
-        @NativeType("FT_UShort")
-        public short usDefaultChar() { return TT_OS2.nusDefaultChar(address()); }
+        public @NativeType("FT_UShort") short usDefaultChar() { return TT_OS2.nusDefaultChar(address()); }
         /** @return the value of the {@code usBreakChar} field. */
-        @NativeType("FT_UShort")
-        public short usBreakChar() { return TT_OS2.nusBreakChar(address()); }
+        public @NativeType("FT_UShort") short usBreakChar() { return TT_OS2.nusBreakChar(address()); }
         /** @return the value of the {@code usMaxContext} field. */
-        @NativeType("FT_UShort")
-        public short usMaxContext() { return TT_OS2.nusMaxContext(address()); }
+        public @NativeType("FT_UShort") short usMaxContext() { return TT_OS2.nusMaxContext(address()); }
         /** @return the value of the {@code usLowerOpticalPointSize} field. */
-        @NativeType("FT_UShort")
-        public short usLowerOpticalPointSize() { return TT_OS2.nusLowerOpticalPointSize(address()); }
+        public @NativeType("FT_UShort") short usLowerOpticalPointSize() { return TT_OS2.nusLowerOpticalPointSize(address()); }
         /** @return the value of the {@code usUpperOpticalPointSize} field. */
-        @NativeType("FT_UShort")
-        public short usUpperOpticalPointSize() { return TT_OS2.nusUpperOpticalPointSize(address()); }
+        public @NativeType("FT_UShort") short usUpperOpticalPointSize() { return TT_OS2.nusUpperOpticalPointSize(address()); }
 
     }
 

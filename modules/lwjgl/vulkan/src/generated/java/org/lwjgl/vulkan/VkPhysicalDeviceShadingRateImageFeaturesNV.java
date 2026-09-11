@@ -13,7 +13,6 @@ import org.lwjgl.*;
 import org.lwjgl.system.*;
 
 import static org.lwjgl.system.MemoryUtil.*;
-import static org.lwjgl.system.MemoryStack.*;
 
 /**
  * <pre>{@code
@@ -40,7 +39,7 @@ public class VkPhysicalDeviceShadingRateImageFeaturesNV extends Struct<VkPhysica
         SHADINGRATECOARSESAMPLEORDER;
 
     static {
-        Layout layout = __struct(
+        var layout = __struct(
             __member(4),
             __member(POINTER_SIZE),
             __member(4),
@@ -72,24 +71,21 @@ public class VkPhysicalDeviceShadingRateImageFeaturesNV extends Struct<VkPhysica
      * <p>The created instance holds a strong reference to the container object.</p>
      */
     public VkPhysicalDeviceShadingRateImageFeaturesNV(ByteBuffer container) {
-        super(memAddress(container), __checkContainer(container, SIZEOF));
+        __checkContainer(container, SIZEOF);
+        super(memAddress(container), container);
     }
 
     @Override
     public int sizeof() { return SIZEOF; }
 
     /** @return the value of the {@code sType} field. */
-    @NativeType("VkStructureType")
-    public int sType() { return nsType(address()); }
+    public @NativeType("VkStructureType") int sType() { return nsType(address()); }
     /** @return the value of the {@code pNext} field. */
-    @NativeType("void *")
-    public long pNext() { return npNext(address()); }
+    public @NativeType("void *") long pNext() { return npNext(address()); }
     /** @return the value of the {@code shadingRateImage} field. */
-    @NativeType("VkBool32")
-    public boolean shadingRateImage() { return nshadingRateImage(address()) != 0; }
+    public @NativeType("VkBool32") boolean shadingRateImage() { return nshadingRateImage(address()) != 0; }
     /** @return the value of the {@code shadingRateCoarseSampleOrder} field. */
-    @NativeType("VkBool32")
-    public boolean shadingRateCoarseSampleOrder() { return nshadingRateCoarseSampleOrder(address()) != 0; }
+    public @NativeType("VkBool32") boolean shadingRateCoarseSampleOrder() { return nshadingRateCoarseSampleOrder(address()) != 0; }
 
     /** Sets the specified value to the {@code sType} field. */
     public VkPhysicalDeviceShadingRateImageFeaturesNV sType(@NativeType("VkStructureType") int value) { nsType(address(), value); return this; }
@@ -113,7 +109,6 @@ public class VkPhysicalDeviceShadingRateImageFeaturesNV extends Struct<VkPhysica
         pNext(pNext);
         shadingRateImage(shadingRateImage);
         shadingRateCoarseSampleOrder(shadingRateCoarseSampleOrder);
-
         return this;
     }
 
@@ -143,7 +138,7 @@ public class VkPhysicalDeviceShadingRateImageFeaturesNV extends Struct<VkPhysica
 
     /** Returns a new {@code VkPhysicalDeviceShadingRateImageFeaturesNV} instance allocated with {@link BufferUtils}. */
     public static VkPhysicalDeviceShadingRateImageFeaturesNV create() {
-        ByteBuffer container = BufferUtils.createByteBuffer(SIZEOF);
+        var container = BufferUtils.createByteBuffer(SIZEOF);
         return new VkPhysicalDeviceShadingRateImageFeaturesNV(memAddress(container), container);
     }
 
@@ -181,7 +176,7 @@ public class VkPhysicalDeviceShadingRateImageFeaturesNV extends Struct<VkPhysica
      * @param capacity the buffer capacity
      */
     public static VkPhysicalDeviceShadingRateImageFeaturesNV.Buffer create(int capacity) {
-        ByteBuffer container = __create(capacity, SIZEOF);
+        var container = __create(capacity, SIZEOF);
         return new Buffer(memAddress(container), container, -1, 0, capacity, capacity);
     }
 
@@ -240,13 +235,13 @@ public class VkPhysicalDeviceShadingRateImageFeaturesNV extends Struct<VkPhysica
 
     // -----------------------------------
 
-    /** Unsafe version of {@link #sType}. */
+    /** Unsafe version of {@link #sType() sType}. */
     public static int nsType(long struct) { return memGetInt(struct + VkPhysicalDeviceShadingRateImageFeaturesNV.STYPE); }
-    /** Unsafe version of {@link #pNext}. */
+    /** Unsafe version of {@link #pNext() pNext}. */
     public static long npNext(long struct) { return memGetAddress(struct + VkPhysicalDeviceShadingRateImageFeaturesNV.PNEXT); }
-    /** Unsafe version of {@link #shadingRateImage}. */
+    /** Unsafe version of {@link #shadingRateImage() shadingRateImage}. */
     public static int nshadingRateImage(long struct) { return memGetInt(struct + VkPhysicalDeviceShadingRateImageFeaturesNV.SHADINGRATEIMAGE); }
-    /** Unsafe version of {@link #shadingRateCoarseSampleOrder}. */
+    /** Unsafe version of {@link #shadingRateCoarseSampleOrder() shadingRateCoarseSampleOrder}. */
     public static int nshadingRateCoarseSampleOrder(long struct) { return memGetInt(struct + VkPhysicalDeviceShadingRateImageFeaturesNV.SHADINGRATECOARSESAMPLEORDER); }
 
     /** Unsafe version of {@link #sType(int) sType}. */
@@ -302,17 +297,13 @@ public class VkPhysicalDeviceShadingRateImageFeaturesNV extends Struct<VkPhysica
         }
 
         /** @return the value of the {@code sType} field. */
-        @NativeType("VkStructureType")
-        public int sType() { return VkPhysicalDeviceShadingRateImageFeaturesNV.nsType(address()); }
+        public @NativeType("VkStructureType") int sType() { return VkPhysicalDeviceShadingRateImageFeaturesNV.nsType(address()); }
         /** @return the value of the {@code pNext} field. */
-        @NativeType("void *")
-        public long pNext() { return VkPhysicalDeviceShadingRateImageFeaturesNV.npNext(address()); }
+        public @NativeType("void *") long pNext() { return VkPhysicalDeviceShadingRateImageFeaturesNV.npNext(address()); }
         /** @return the value of the {@code shadingRateImage} field. */
-        @NativeType("VkBool32")
-        public boolean shadingRateImage() { return VkPhysicalDeviceShadingRateImageFeaturesNV.nshadingRateImage(address()) != 0; }
+        public @NativeType("VkBool32") boolean shadingRateImage() { return VkPhysicalDeviceShadingRateImageFeaturesNV.nshadingRateImage(address()) != 0; }
         /** @return the value of the {@code shadingRateCoarseSampleOrder} field. */
-        @NativeType("VkBool32")
-        public boolean shadingRateCoarseSampleOrder() { return VkPhysicalDeviceShadingRateImageFeaturesNV.nshadingRateCoarseSampleOrder(address()) != 0; }
+        public @NativeType("VkBool32") boolean shadingRateCoarseSampleOrder() { return VkPhysicalDeviceShadingRateImageFeaturesNV.nshadingRateCoarseSampleOrder(address()) != 0; }
 
         /** Sets the specified value to the {@code sType} field. */
         public VkPhysicalDeviceShadingRateImageFeaturesNV.Buffer sType(@NativeType("VkStructureType") int value) { VkPhysicalDeviceShadingRateImageFeaturesNV.nsType(address(), value); return this; }

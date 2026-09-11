@@ -13,7 +13,6 @@ import org.lwjgl.*;
 import org.lwjgl.system.*;
 
 import static org.lwjgl.system.MemoryUtil.*;
-import static org.lwjgl.system.MemoryStack.*;
 
 /**
  * <pre><code>
@@ -42,7 +41,7 @@ public class XrSceneMeshVertexBufferMSFT extends Struct<XrSceneMeshVertexBufferM
         VERTICES;
 
     static {
-        Layout layout = __struct(
+        var layout = __struct(
             __member(4),
             __member(POINTER_SIZE),
             __member(4),
@@ -76,27 +75,23 @@ public class XrSceneMeshVertexBufferMSFT extends Struct<XrSceneMeshVertexBufferM
      * <p>The created instance holds a strong reference to the container object.</p>
      */
     public XrSceneMeshVertexBufferMSFT(ByteBuffer container) {
-        super(memAddress(container), __checkContainer(container, SIZEOF));
+        __checkContainer(container, SIZEOF);
+        super(memAddress(container), container);
     }
 
     @Override
     public int sizeof() { return SIZEOF; }
 
     /** @return the value of the {@code type} field. */
-    @NativeType("XrStructureType")
-    public int type() { return ntype(address()); }
+    public @NativeType("XrStructureType") int type() { return ntype(address()); }
     /** @return the value of the {@code next} field. */
-    @NativeType("void *")
-    public long next() { return nnext(address()); }
+    public @NativeType("void *") long next() { return nnext(address()); }
     /** @return the value of the {@code vertexCapacityInput} field. */
-    @NativeType("uint32_t")
-    public int vertexCapacityInput() { return nvertexCapacityInput(address()); }
+    public @NativeType("uint32_t") int vertexCapacityInput() { return nvertexCapacityInput(address()); }
     /** @return the value of the {@code vertexCountOutput} field. */
-    @NativeType("uint32_t")
-    public int vertexCountOutput() { return nvertexCountOutput(address()); }
+    public @NativeType("uint32_t") int vertexCountOutput() { return nvertexCountOutput(address()); }
     /** @return a {@link XrVector3f.Buffer} view of the struct array pointed to by the {@code vertices} field. */
-    @NativeType("XrVector3f *")
-    public XrVector3f.@Nullable Buffer vertices() { return nvertices(address()); }
+    public @NativeType("XrVector3f *") XrVector3f.@Nullable Buffer vertices() { return nvertices(address()); }
 
     /** Sets the specified value to the {@code type} field. */
     public XrSceneMeshVertexBufferMSFT type(@NativeType("XrStructureType") int value) { ntype(address(), value); return this; }
@@ -124,7 +119,6 @@ public class XrSceneMeshVertexBufferMSFT extends Struct<XrSceneMeshVertexBufferM
         vertexCapacityInput(vertexCapacityInput);
         vertexCountOutput(vertexCountOutput);
         vertices(vertices);
-
         return this;
     }
 
@@ -154,7 +148,7 @@ public class XrSceneMeshVertexBufferMSFT extends Struct<XrSceneMeshVertexBufferM
 
     /** Returns a new {@code XrSceneMeshVertexBufferMSFT} instance allocated with {@link BufferUtils}. */
     public static XrSceneMeshVertexBufferMSFT create() {
-        ByteBuffer container = BufferUtils.createByteBuffer(SIZEOF);
+        var container = BufferUtils.createByteBuffer(SIZEOF);
         return new XrSceneMeshVertexBufferMSFT(memAddress(container), container);
     }
 
@@ -192,7 +186,7 @@ public class XrSceneMeshVertexBufferMSFT extends Struct<XrSceneMeshVertexBufferM
      * @param capacity the buffer capacity
      */
     public static XrSceneMeshVertexBufferMSFT.Buffer create(int capacity) {
-        ByteBuffer container = __create(capacity, SIZEOF);
+        var container = __create(capacity, SIZEOF);
         return new Buffer(memAddress(container), container, -1, 0, capacity, capacity);
     }
 
@@ -251,15 +245,15 @@ public class XrSceneMeshVertexBufferMSFT extends Struct<XrSceneMeshVertexBufferM
 
     // -----------------------------------
 
-    /** Unsafe version of {@link #type}. */
+    /** Unsafe version of {@link #type() type}. */
     public static int ntype(long struct) { return memGetInt(struct + XrSceneMeshVertexBufferMSFT.TYPE); }
-    /** Unsafe version of {@link #next}. */
+    /** Unsafe version of {@link #next() next}. */
     public static long nnext(long struct) { return memGetAddress(struct + XrSceneMeshVertexBufferMSFT.NEXT); }
-    /** Unsafe version of {@link #vertexCapacityInput}. */
+    /** Unsafe version of {@link #vertexCapacityInput() vertexCapacityInput}. */
     public static int nvertexCapacityInput(long struct) { return memGetInt(struct + XrSceneMeshVertexBufferMSFT.VERTEXCAPACITYINPUT); }
-    /** Unsafe version of {@link #vertexCountOutput}. */
+    /** Unsafe version of {@link #vertexCountOutput() vertexCountOutput}. */
     public static int nvertexCountOutput(long struct) { return memGetInt(struct + XrSceneMeshVertexBufferMSFT.VERTEXCOUNTOUTPUT); }
-    /** Unsafe version of {@link #vertices}. */
+    /** Unsafe version of {@link #vertices() vertices}. */
     public static XrVector3f.@Nullable Buffer nvertices(long struct) { return XrVector3f.createSafe(memGetAddress(struct + XrSceneMeshVertexBufferMSFT.VERTICES), nvertexCapacityInput(struct)); }
 
     /** Unsafe version of {@link #type(int) type}. */
@@ -271,7 +265,12 @@ public class XrSceneMeshVertexBufferMSFT extends Struct<XrSceneMeshVertexBufferM
     /** Unsafe version of {@link #vertexCountOutput(int) vertexCountOutput}. */
     public static void nvertexCountOutput(long struct, int value) { memPutInt(struct + XrSceneMeshVertexBufferMSFT.VERTEXCOUNTOUTPUT, value); }
     /** Unsafe version of {@link #vertices(XrVector3f.Buffer) vertices}. */
-    public static void nvertices(long struct, XrVector3f.@Nullable Buffer value) { memPutAddress(struct + XrSceneMeshVertexBufferMSFT.VERTICES, memAddressSafe(value)); if (value != null) { nvertexCapacityInput(struct, value.remaining()); } }
+    public static void nvertices(long struct, XrVector3f.@Nullable Buffer value) {
+        memPutAddress(struct + XrSceneMeshVertexBufferMSFT.VERTICES, memAddressSafe(value));
+        if (value != null) {
+            nvertexCapacityInput(struct, value.remaining());
+        }
+    }
 
     // -----------------------------------
 
@@ -317,20 +316,15 @@ public class XrSceneMeshVertexBufferMSFT extends Struct<XrSceneMeshVertexBufferM
         }
 
         /** @return the value of the {@code type} field. */
-        @NativeType("XrStructureType")
-        public int type() { return XrSceneMeshVertexBufferMSFT.ntype(address()); }
+        public @NativeType("XrStructureType") int type() { return XrSceneMeshVertexBufferMSFT.ntype(address()); }
         /** @return the value of the {@code next} field. */
-        @NativeType("void *")
-        public long next() { return XrSceneMeshVertexBufferMSFT.nnext(address()); }
+        public @NativeType("void *") long next() { return XrSceneMeshVertexBufferMSFT.nnext(address()); }
         /** @return the value of the {@code vertexCapacityInput} field. */
-        @NativeType("uint32_t")
-        public int vertexCapacityInput() { return XrSceneMeshVertexBufferMSFT.nvertexCapacityInput(address()); }
+        public @NativeType("uint32_t") int vertexCapacityInput() { return XrSceneMeshVertexBufferMSFT.nvertexCapacityInput(address()); }
         /** @return the value of the {@code vertexCountOutput} field. */
-        @NativeType("uint32_t")
-        public int vertexCountOutput() { return XrSceneMeshVertexBufferMSFT.nvertexCountOutput(address()); }
+        public @NativeType("uint32_t") int vertexCountOutput() { return XrSceneMeshVertexBufferMSFT.nvertexCountOutput(address()); }
         /** @return a {@link XrVector3f.Buffer} view of the struct array pointed to by the {@code vertices} field. */
-        @NativeType("XrVector3f *")
-        public XrVector3f.@Nullable Buffer vertices() { return XrSceneMeshVertexBufferMSFT.nvertices(address()); }
+        public @NativeType("XrVector3f *") XrVector3f.@Nullable Buffer vertices() { return XrSceneMeshVertexBufferMSFT.nvertices(address()); }
 
         /** Sets the specified value to the {@code type} field. */
         public XrSceneMeshVertexBufferMSFT.Buffer type(@NativeType("XrStructureType") int value) { XrSceneMeshVertexBufferMSFT.ntype(address(), value); return this; }

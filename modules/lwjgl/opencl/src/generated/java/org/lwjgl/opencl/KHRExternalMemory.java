@@ -7,15 +7,26 @@ package org.lwjgl.opencl;
 
 import org.jspecify.annotations.*;
 
-import org.lwjgl.*;
+import java.lang.foreign.*;
 
+import org.lwjgl.*;
 import org.lwjgl.system.*;
+import org.lwjgl.system.ffm.*;
 
 import static org.lwjgl.system.Checks.*;
-import static org.lwjgl.system.JNI.*;
 import static org.lwjgl.system.MemoryUtil.*;
+import static org.lwjgl.system.ffm.FFM.*;
 
 public class KHRExternalMemory {
+
+    public static final Binding $ = ffmGenerate(Binding.class, CL.LIBRARY_CONFIG);
+
+    @FFMFunctionAddress
+    @FFMPrefix("cl")
+    public interface Binding {
+        int EnqueueAcquireExternalMemObjectsKHR(MemorySegment __functionAddress, @FFMPointer long command_queue, @FFMUnsigned int num_mem_objects, @FFMPointer long mem_objects, @FFMUnsigned int num_events_in_wait_list, @FFMNullable @FFMPointer long event_wait_list, @FFMNullable @FFMPointer long event);
+        int EnqueueReleaseExternalMemObjectsKHR(MemorySegment __functionAddress, @FFMPointer long command_queue, @FFMUnsigned int num_mem_objects, @FFMPointer long mem_objects, @FFMUnsigned int num_events_in_wait_list, @FFMNullable @FFMPointer long event_wait_list, @FFMNullable @FFMPointer long event);
+    }
 
     public static final int CL_PLATFORM_EXTERNAL_MEMORY_IMPORT_HANDLE_TYPES_KHR = 0x2044;
 
@@ -39,17 +50,12 @@ public class KHRExternalMemory {
 
     /** {@code cl_int clEnqueueAcquireExternalMemObjectsKHR(cl_command_queue command_queue, cl_uint num_mem_objects, cl_mem const * mem_objects, cl_uint num_events_in_wait_list, cl_event const * event_wait_list, cl_event * event)} */
     public static int nclEnqueueAcquireExternalMemObjectsKHR(long command_queue, int num_mem_objects, long mem_objects, int num_events_in_wait_list, long event_wait_list, long event) {
-        long __functionAddress = CL.getICD().clEnqueueAcquireExternalMemObjectsKHR;
-        if (CHECKS) {
-            check(__functionAddress);
-            check(command_queue);
-        }
-        return callPPPPI(command_queue, num_mem_objects, mem_objects, num_events_in_wait_list, event_wait_list, event, __functionAddress);
+        var __functionAddress = CL.getICD().clEnqueueAcquireExternalMemObjectsKHR;
+        return $.EnqueueAcquireExternalMemObjectsKHR(__functionAddress, command_queue, num_mem_objects, mem_objects, num_events_in_wait_list, event_wait_list, event);
     }
 
     /** {@code cl_int clEnqueueAcquireExternalMemObjectsKHR(cl_command_queue command_queue, cl_uint num_mem_objects, cl_mem const * mem_objects, cl_uint num_events_in_wait_list, cl_event const * event_wait_list, cl_event * event)} */
-    @NativeType("cl_int")
-    public static int clEnqueueAcquireExternalMemObjectsKHR(@NativeType("cl_command_queue") long command_queue, @NativeType("cl_mem const *") PointerBuffer mem_objects, @NativeType("cl_event const *") @Nullable PointerBuffer event_wait_list, @NativeType("cl_event *") @Nullable PointerBuffer event) {
+    public static @NativeType("cl_int") int clEnqueueAcquireExternalMemObjectsKHR(@NativeType("cl_command_queue") long command_queue, @NativeType("cl_mem const *") PointerBuffer mem_objects, @Nullable @NativeType("cl_event const *") PointerBuffer event_wait_list, @Nullable @NativeType("cl_event *") PointerBuffer event) {
         if (CHECKS) {
             checkSafe(event, 1);
         }
@@ -60,17 +66,12 @@ public class KHRExternalMemory {
 
     /** {@code cl_int clEnqueueReleaseExternalMemObjectsKHR(cl_command_queue command_queue, cl_uint num_mem_objects, cl_mem const * mem_objects, cl_uint num_events_in_wait_list, cl_event const * event_wait_list, cl_event * event)} */
     public static int nclEnqueueReleaseExternalMemObjectsKHR(long command_queue, int num_mem_objects, long mem_objects, int num_events_in_wait_list, long event_wait_list, long event) {
-        long __functionAddress = CL.getICD().clEnqueueReleaseExternalMemObjectsKHR;
-        if (CHECKS) {
-            check(__functionAddress);
-            check(command_queue);
-        }
-        return callPPPPI(command_queue, num_mem_objects, mem_objects, num_events_in_wait_list, event_wait_list, event, __functionAddress);
+        var __functionAddress = CL.getICD().clEnqueueReleaseExternalMemObjectsKHR;
+        return $.EnqueueReleaseExternalMemObjectsKHR(__functionAddress, command_queue, num_mem_objects, mem_objects, num_events_in_wait_list, event_wait_list, event);
     }
 
     /** {@code cl_int clEnqueueReleaseExternalMemObjectsKHR(cl_command_queue command_queue, cl_uint num_mem_objects, cl_mem const * mem_objects, cl_uint num_events_in_wait_list, cl_event const * event_wait_list, cl_event * event)} */
-    @NativeType("cl_int")
-    public static int clEnqueueReleaseExternalMemObjectsKHR(@NativeType("cl_command_queue") long command_queue, @NativeType("cl_mem const *") PointerBuffer mem_objects, @NativeType("cl_event const *") @Nullable PointerBuffer event_wait_list, @NativeType("cl_event *") @Nullable PointerBuffer event) {
+    public static @NativeType("cl_int") int clEnqueueReleaseExternalMemObjectsKHR(@NativeType("cl_command_queue") long command_queue, @NativeType("cl_mem const *") PointerBuffer mem_objects, @Nullable @NativeType("cl_event const *") PointerBuffer event_wait_list, @Nullable @NativeType("cl_event *") PointerBuffer event) {
         if (CHECKS) {
             checkSafe(event, 1);
         }

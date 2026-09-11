@@ -11,10 +11,9 @@ import java.nio.*;
 
 import org.lwjgl.system.*;
 
+import static org.lwjgl.bgfx.BGFX.BGFX_TOPOLOGY_COUNT;
 import static org.lwjgl.system.Checks.*;
 import static org.lwjgl.system.MemoryUtil.*;
-
-import static org.lwjgl.bgfx.BGFX.BGFX_TOPOLOGY_COUNT;
 
 /**
  * <pre><code>
@@ -118,7 +117,7 @@ public class BGFXStats extends Struct<BGFXStats> {
         ENCODERSTATS;
 
     static {
-        Layout layout = __struct(
+        var layout = __struct(
             __member(8),
             __member(8),
             __member(8),
@@ -226,141 +225,99 @@ public class BGFXStats extends Struct<BGFXStats> {
      * <p>The created instance holds a strong reference to the container object.</p>
      */
     public BGFXStats(ByteBuffer container) {
-        super(memAddress(container), __checkContainer(container, SIZEOF));
+        __checkContainer(container, SIZEOF);
+        super(memAddress(container), container);
     }
 
     @Override
     public int sizeof() { return SIZEOF; }
 
     /** @return the value of the {@code cpuTimeFrame} field. */
-    @NativeType("int64_t")
-    public long cpuTimeFrame() { return ncpuTimeFrame(address()); }
+    public @NativeType("int64_t") long cpuTimeFrame() { return ncpuTimeFrame(address()); }
     /** @return the value of the {@code cpuTimeBegin} field. */
-    @NativeType("int64_t")
-    public long cpuTimeBegin() { return ncpuTimeBegin(address()); }
+    public @NativeType("int64_t") long cpuTimeBegin() { return ncpuTimeBegin(address()); }
     /** @return the value of the {@code cpuTimeEnd} field. */
-    @NativeType("int64_t")
-    public long cpuTimeEnd() { return ncpuTimeEnd(address()); }
+    public @NativeType("int64_t") long cpuTimeEnd() { return ncpuTimeEnd(address()); }
     /** @return the value of the {@code cpuTimerFreq} field. */
-    @NativeType("int64_t")
-    public long cpuTimerFreq() { return ncpuTimerFreq(address()); }
+    public @NativeType("int64_t") long cpuTimerFreq() { return ncpuTimerFreq(address()); }
     /** @return the value of the {@code gpuTimeBegin} field. */
-    @NativeType("int64_t")
-    public long gpuTimeBegin() { return ngpuTimeBegin(address()); }
+    public @NativeType("int64_t") long gpuTimeBegin() { return ngpuTimeBegin(address()); }
     /** @return the value of the {@code gpuTimeEnd} field. */
-    @NativeType("int64_t")
-    public long gpuTimeEnd() { return ngpuTimeEnd(address()); }
+    public @NativeType("int64_t") long gpuTimeEnd() { return ngpuTimeEnd(address()); }
     /** @return the value of the {@code gpuTimerFreq} field. */
-    @NativeType("int64_t")
-    public long gpuTimerFreq() { return ngpuTimerFreq(address()); }
+    public @NativeType("int64_t") long gpuTimerFreq() { return ngpuTimerFreq(address()); }
     /** @return the value of the {@code waitRender} field. */
-    @NativeType("int64_t")
-    public long waitRender() { return nwaitRender(address()); }
+    public @NativeType("int64_t") long waitRender() { return nwaitRender(address()); }
     /** @return the value of the {@code waitSubmit} field. */
-    @NativeType("int64_t")
-    public long waitSubmit() { return nwaitSubmit(address()); }
+    public @NativeType("int64_t") long waitSubmit() { return nwaitSubmit(address()); }
     /** @return the value of the {@code numDraw} field. */
-    @NativeType("uint32_t")
-    public int numDraw() { return nnumDraw(address()); }
+    public @NativeType("uint32_t") int numDraw() { return nnumDraw(address()); }
     /** @return the value of the {@code numCompute} field. */
-    @NativeType("uint32_t")
-    public int numCompute() { return nnumCompute(address()); }
+    public @NativeType("uint32_t") int numCompute() { return nnumCompute(address()); }
     /** @return the value of the {@code numBlit} field. */
-    @NativeType("uint32_t")
-    public int numBlit() { return nnumBlit(address()); }
+    public @NativeType("uint32_t") int numBlit() { return nnumBlit(address()); }
     /** @return the value of the {@code numBlitRepack} field. */
-    @NativeType("uint32_t")
-    public int numBlitRepack() { return nnumBlitRepack(address()); }
+    public @NativeType("uint32_t") int numBlitRepack() { return nnumBlitRepack(address()); }
     /** @return the value of the {@code numDrawCallsPeak} field. */
-    @NativeType("uint32_t")
-    public int numDrawCallsPeak() { return nnumDrawCallsPeak(address()); }
+    public @NativeType("uint32_t") int numDrawCallsPeak() { return nnumDrawCallsPeak(address()); }
     /** @return the value of the {@code maxGpuLatency} field. */
-    @NativeType("uint32_t")
-    public int maxGpuLatency() { return nmaxGpuLatency(address()); }
+    public @NativeType("uint32_t") int maxGpuLatency() { return nmaxGpuLatency(address()); }
     /** @return the value of the {@code gpuFrameNum} field. */
-    @NativeType("uint32_t")
-    public int gpuFrameNum() { return ngpuFrameNum(address()); }
+    public @NativeType("uint32_t") int gpuFrameNum() { return ngpuFrameNum(address()); }
     /** @return the value of the {@code numDynamicIndexBuffers} field. */
-    @NativeType("uint16_t")
-    public short numDynamicIndexBuffers() { return nnumDynamicIndexBuffers(address()); }
+    public @NativeType("uint16_t") short numDynamicIndexBuffers() { return nnumDynamicIndexBuffers(address()); }
     /** @return the value of the {@code numDynamicVertexBuffers} field. */
-    @NativeType("uint16_t")
-    public short numDynamicVertexBuffers() { return nnumDynamicVertexBuffers(address()); }
+    public @NativeType("uint16_t") short numDynamicVertexBuffers() { return nnumDynamicVertexBuffers(address()); }
     /** @return the value of the {@code numFrameBuffers} field. */
-    @NativeType("uint16_t")
-    public short numFrameBuffers() { return nnumFrameBuffers(address()); }
+    public @NativeType("uint16_t") short numFrameBuffers() { return nnumFrameBuffers(address()); }
     /** @return the value of the {@code numIndexBuffers} field. */
-    @NativeType("uint16_t")
-    public short numIndexBuffers() { return nnumIndexBuffers(address()); }
+    public @NativeType("uint16_t") short numIndexBuffers() { return nnumIndexBuffers(address()); }
     /** @return the value of the {@code numOcclusionQueries} field. */
-    @NativeType("uint16_t")
-    public short numOcclusionQueries() { return nnumOcclusionQueries(address()); }
+    public @NativeType("uint16_t") short numOcclusionQueries() { return nnumOcclusionQueries(address()); }
     /** @return the value of the {@code numPrograms} field. */
-    @NativeType("uint16_t")
-    public short numPrograms() { return nnumPrograms(address()); }
+    public @NativeType("uint16_t") short numPrograms() { return nnumPrograms(address()); }
     /** @return the value of the {@code numShaders} field. */
-    @NativeType("uint16_t")
-    public short numShaders() { return nnumShaders(address()); }
+    public @NativeType("uint16_t") short numShaders() { return nnumShaders(address()); }
     /** @return the value of the {@code numTextures} field. */
-    @NativeType("uint16_t")
-    public short numTextures() { return nnumTextures(address()); }
+    public @NativeType("uint16_t") short numTextures() { return nnumTextures(address()); }
     /** @return the value of the {@code numUniforms} field. */
-    @NativeType("uint16_t")
-    public short numUniforms() { return nnumUniforms(address()); }
+    public @NativeType("uint16_t") short numUniforms() { return nnumUniforms(address()); }
     /** @return the value of the {@code numVertexBuffers} field. */
-    @NativeType("uint16_t")
-    public short numVertexBuffers() { return nnumVertexBuffers(address()); }
+    public @NativeType("uint16_t") short numVertexBuffers() { return nnumVertexBuffers(address()); }
     /** @return the value of the {@code numVertexLayouts} field. */
-    @NativeType("uint16_t")
-    public short numVertexLayouts() { return nnumVertexLayouts(address()); }
+    public @NativeType("uint16_t") short numVertexLayouts() { return nnumVertexLayouts(address()); }
     /** @return the value of the {@code textureMemoryUsed} field. */
-    @NativeType("int64_t")
-    public long textureMemoryUsed() { return ntextureMemoryUsed(address()); }
+    public @NativeType("int64_t") long textureMemoryUsed() { return ntextureMemoryUsed(address()); }
     /** @return the value of the {@code rtMemoryUsed} field. */
-    @NativeType("int64_t")
-    public long rtMemoryUsed() { return nrtMemoryUsed(address()); }
+    public @NativeType("int64_t") long rtMemoryUsed() { return nrtMemoryUsed(address()); }
     /** @return the value of the {@code transientVbUsed} field. */
-    @NativeType("int32_t")
-    public int transientVbUsed() { return ntransientVbUsed(address()); }
+    public @NativeType("int32_t") int transientVbUsed() { return ntransientVbUsed(address()); }
     /** @return the value of the {@code transientIbUsed} field. */
-    @NativeType("int32_t")
-    public int transientIbUsed() { return ntransientIbUsed(address()); }
+    public @NativeType("int32_t") int transientIbUsed() { return ntransientIbUsed(address()); }
     /** @return a {@link IntBuffer} view of the {@code numPrims} field. */
-    @NativeType("uint32_t[BGFX_TOPOLOGY_COUNT]")
-    public IntBuffer numPrims() { return nnumPrims(address()); }
+    public @NativeType("uint32_t[BGFX_TOPOLOGY_COUNT]") IntBuffer numPrims() { return nnumPrims(address()); }
     /** @return the value at the specified index of the {@code numPrims} field. */
-    @NativeType("uint32_t")
-    public int numPrims(int index) { return nnumPrims(address(), index); }
+    public @NativeType("uint32_t") int numPrims(int index) { return nnumPrims(address(), index); }
     /** @return the value of the {@code gpuMemoryMax} field. */
-    @NativeType("int64_t")
-    public long gpuMemoryMax() { return ngpuMemoryMax(address()); }
+    public @NativeType("int64_t") long gpuMemoryMax() { return ngpuMemoryMax(address()); }
     /** @return the value of the {@code gpuMemoryUsed} field. */
-    @NativeType("int64_t")
-    public long gpuMemoryUsed() { return ngpuMemoryUsed(address()); }
+    public @NativeType("int64_t") long gpuMemoryUsed() { return ngpuMemoryUsed(address()); }
     /** @return the value of the {@code width} field. */
-    @NativeType("uint16_t")
-    public short width() { return nwidth(address()); }
+    public @NativeType("uint16_t") short width() { return nwidth(address()); }
     /** @return the value of the {@code height} field. */
-    @NativeType("uint16_t")
-    public short height() { return nheight(address()); }
+    public @NativeType("uint16_t") short height() { return nheight(address()); }
     /** @return the value of the {@code textWidth} field. */
-    @NativeType("uint16_t")
-    public short textWidth() { return ntextWidth(address()); }
+    public @NativeType("uint16_t") short textWidth() { return ntextWidth(address()); }
     /** @return the value of the {@code textHeight} field. */
-    @NativeType("uint16_t")
-    public short textHeight() { return ntextHeight(address()); }
+    public @NativeType("uint16_t") short textHeight() { return ntextHeight(address()); }
     /** @return the value of the {@code numViews} field. */
-    @NativeType("uint16_t")
-    public short numViews() { return nnumViews(address()); }
+    public @NativeType("uint16_t") short numViews() { return nnumViews(address()); }
     /** @return a {@link BGFXViewStats.Buffer} view of the struct array pointed to by the {@code viewStats} field. */
-    @NativeType("bgfx_view_stats_t *")
-    public BGFXViewStats.Buffer viewStats() { return nviewStats(address()); }
+    public @NativeType("bgfx_view_stats_t *") BGFXViewStats.Buffer viewStats() { return nviewStats(address()); }
     /** @return the value of the {@code numEncoders} field. */
-    @NativeType("uint16_t")
-    public short numEncoders() { return nnumEncoders(address()); }
+    public @NativeType("uint16_t") short numEncoders() { return nnumEncoders(address()); }
     /** @return a {@link BGFXEncoderStats.Buffer} view of the struct array pointed to by the {@code encoderStats} field. */
-    @NativeType("bgfx_encoder_stats_t *")
-    public BGFXEncoderStats.Buffer encoderStats() { return nencoderStats(address()); }
+    public @NativeType("bgfx_encoder_stats_t *") BGFXEncoderStats.Buffer encoderStats() { return nencoderStats(address()); }
 
     // -----------------------------------
 
@@ -391,93 +348,91 @@ public class BGFXStats extends Struct<BGFXStats> {
 
     // -----------------------------------
 
-    /** Unsafe version of {@link #cpuTimeFrame}. */
+    /** Unsafe version of {@link #cpuTimeFrame() cpuTimeFrame}. */
     public static long ncpuTimeFrame(long struct) { return memGetLong(struct + BGFXStats.CPUTIMEFRAME); }
-    /** Unsafe version of {@link #cpuTimeBegin}. */
+    /** Unsafe version of {@link #cpuTimeBegin() cpuTimeBegin}. */
     public static long ncpuTimeBegin(long struct) { return memGetLong(struct + BGFXStats.CPUTIMEBEGIN); }
-    /** Unsafe version of {@link #cpuTimeEnd}. */
+    /** Unsafe version of {@link #cpuTimeEnd() cpuTimeEnd}. */
     public static long ncpuTimeEnd(long struct) { return memGetLong(struct + BGFXStats.CPUTIMEEND); }
-    /** Unsafe version of {@link #cpuTimerFreq}. */
+    /** Unsafe version of {@link #cpuTimerFreq() cpuTimerFreq}. */
     public static long ncpuTimerFreq(long struct) { return memGetLong(struct + BGFXStats.CPUTIMERFREQ); }
-    /** Unsafe version of {@link #gpuTimeBegin}. */
+    /** Unsafe version of {@link #gpuTimeBegin() gpuTimeBegin}. */
     public static long ngpuTimeBegin(long struct) { return memGetLong(struct + BGFXStats.GPUTIMEBEGIN); }
-    /** Unsafe version of {@link #gpuTimeEnd}. */
+    /** Unsafe version of {@link #gpuTimeEnd() gpuTimeEnd}. */
     public static long ngpuTimeEnd(long struct) { return memGetLong(struct + BGFXStats.GPUTIMEEND); }
-    /** Unsafe version of {@link #gpuTimerFreq}. */
+    /** Unsafe version of {@link #gpuTimerFreq() gpuTimerFreq}. */
     public static long ngpuTimerFreq(long struct) { return memGetLong(struct + BGFXStats.GPUTIMERFREQ); }
-    /** Unsafe version of {@link #waitRender}. */
+    /** Unsafe version of {@link #waitRender() waitRender}. */
     public static long nwaitRender(long struct) { return memGetLong(struct + BGFXStats.WAITRENDER); }
-    /** Unsafe version of {@link #waitSubmit}. */
+    /** Unsafe version of {@link #waitSubmit() waitSubmit}. */
     public static long nwaitSubmit(long struct) { return memGetLong(struct + BGFXStats.WAITSUBMIT); }
-    /** Unsafe version of {@link #numDraw}. */
+    /** Unsafe version of {@link #numDraw() numDraw}. */
     public static int nnumDraw(long struct) { return memGetInt(struct + BGFXStats.NUMDRAW); }
-    /** Unsafe version of {@link #numCompute}. */
+    /** Unsafe version of {@link #numCompute() numCompute}. */
     public static int nnumCompute(long struct) { return memGetInt(struct + BGFXStats.NUMCOMPUTE); }
-    /** Unsafe version of {@link #numBlit}. */
+    /** Unsafe version of {@link #numBlit() numBlit}. */
     public static int nnumBlit(long struct) { return memGetInt(struct + BGFXStats.NUMBLIT); }
-    /** Unsafe version of {@link #numBlitRepack}. */
+    /** Unsafe version of {@link #numBlitRepack() numBlitRepack}. */
     public static int nnumBlitRepack(long struct) { return memGetInt(struct + BGFXStats.NUMBLITREPACK); }
-    /** Unsafe version of {@link #numDrawCallsPeak}. */
+    /** Unsafe version of {@link #numDrawCallsPeak() numDrawCallsPeak}. */
     public static int nnumDrawCallsPeak(long struct) { return memGetInt(struct + BGFXStats.NUMDRAWCALLSPEAK); }
-    /** Unsafe version of {@link #maxGpuLatency}. */
+    /** Unsafe version of {@link #maxGpuLatency() maxGpuLatency}. */
     public static int nmaxGpuLatency(long struct) { return memGetInt(struct + BGFXStats.MAXGPULATENCY); }
-    /** Unsafe version of {@link #gpuFrameNum}. */
+    /** Unsafe version of {@link #gpuFrameNum() gpuFrameNum}. */
     public static int ngpuFrameNum(long struct) { return memGetInt(struct + BGFXStats.GPUFRAMENUM); }
-    /** Unsafe version of {@link #numDynamicIndexBuffers}. */
+    /** Unsafe version of {@link #numDynamicIndexBuffers() numDynamicIndexBuffers}. */
     public static short nnumDynamicIndexBuffers(long struct) { return memGetShort(struct + BGFXStats.NUMDYNAMICINDEXBUFFERS); }
-    /** Unsafe version of {@link #numDynamicVertexBuffers}. */
+    /** Unsafe version of {@link #numDynamicVertexBuffers() numDynamicVertexBuffers}. */
     public static short nnumDynamicVertexBuffers(long struct) { return memGetShort(struct + BGFXStats.NUMDYNAMICVERTEXBUFFERS); }
-    /** Unsafe version of {@link #numFrameBuffers}. */
+    /** Unsafe version of {@link #numFrameBuffers() numFrameBuffers}. */
     public static short nnumFrameBuffers(long struct) { return memGetShort(struct + BGFXStats.NUMFRAMEBUFFERS); }
-    /** Unsafe version of {@link #numIndexBuffers}. */
+    /** Unsafe version of {@link #numIndexBuffers() numIndexBuffers}. */
     public static short nnumIndexBuffers(long struct) { return memGetShort(struct + BGFXStats.NUMINDEXBUFFERS); }
-    /** Unsafe version of {@link #numOcclusionQueries}. */
+    /** Unsafe version of {@link #numOcclusionQueries() numOcclusionQueries}. */
     public static short nnumOcclusionQueries(long struct) { return memGetShort(struct + BGFXStats.NUMOCCLUSIONQUERIES); }
-    /** Unsafe version of {@link #numPrograms}. */
+    /** Unsafe version of {@link #numPrograms() numPrograms}. */
     public static short nnumPrograms(long struct) { return memGetShort(struct + BGFXStats.NUMPROGRAMS); }
-    /** Unsafe version of {@link #numShaders}. */
+    /** Unsafe version of {@link #numShaders() numShaders}. */
     public static short nnumShaders(long struct) { return memGetShort(struct + BGFXStats.NUMSHADERS); }
-    /** Unsafe version of {@link #numTextures}. */
+    /** Unsafe version of {@link #numTextures() numTextures}. */
     public static short nnumTextures(long struct) { return memGetShort(struct + BGFXStats.NUMTEXTURES); }
-    /** Unsafe version of {@link #numUniforms}. */
+    /** Unsafe version of {@link #numUniforms() numUniforms}. */
     public static short nnumUniforms(long struct) { return memGetShort(struct + BGFXStats.NUMUNIFORMS); }
-    /** Unsafe version of {@link #numVertexBuffers}. */
+    /** Unsafe version of {@link #numVertexBuffers() numVertexBuffers}. */
     public static short nnumVertexBuffers(long struct) { return memGetShort(struct + BGFXStats.NUMVERTEXBUFFERS); }
-    /** Unsafe version of {@link #numVertexLayouts}. */
+    /** Unsafe version of {@link #numVertexLayouts() numVertexLayouts}. */
     public static short nnumVertexLayouts(long struct) { return memGetShort(struct + BGFXStats.NUMVERTEXLAYOUTS); }
-    /** Unsafe version of {@link #textureMemoryUsed}. */
+    /** Unsafe version of {@link #textureMemoryUsed() textureMemoryUsed}. */
     public static long ntextureMemoryUsed(long struct) { return memGetLong(struct + BGFXStats.TEXTUREMEMORYUSED); }
-    /** Unsafe version of {@link #rtMemoryUsed}. */
+    /** Unsafe version of {@link #rtMemoryUsed() rtMemoryUsed}. */
     public static long nrtMemoryUsed(long struct) { return memGetLong(struct + BGFXStats.RTMEMORYUSED); }
-    /** Unsafe version of {@link #transientVbUsed}. */
+    /** Unsafe version of {@link #transientVbUsed() transientVbUsed}. */
     public static int ntransientVbUsed(long struct) { return memGetInt(struct + BGFXStats.TRANSIENTVBUSED); }
-    /** Unsafe version of {@link #transientIbUsed}. */
+    /** Unsafe version of {@link #transientIbUsed() transientIbUsed}. */
     public static int ntransientIbUsed(long struct) { return memGetInt(struct + BGFXStats.TRANSIENTIBUSED); }
-    /** Unsafe version of {@link #numPrims}. */
+    /** Unsafe version of {@link #numPrims() numPrims}. */
     public static IntBuffer nnumPrims(long struct) { return memIntBuffer(struct + BGFXStats.NUMPRIMS, BGFX_TOPOLOGY_COUNT); }
     /** Unsafe version of {@link #numPrims(int) numPrims}. */
-    public static int nnumPrims(long struct, int index) {
-        return memGetInt(struct + BGFXStats.NUMPRIMS + check(index, BGFX_TOPOLOGY_COUNT) * 4);
-    }
-    /** Unsafe version of {@link #gpuMemoryMax}. */
+    public static int nnumPrims(long struct, int index) { return memGetInt(struct + BGFXStats.NUMPRIMS + check(index, BGFX_TOPOLOGY_COUNT) * 4); }
+    /** Unsafe version of {@link #gpuMemoryMax() gpuMemoryMax}. */
     public static long ngpuMemoryMax(long struct) { return memGetLong(struct + BGFXStats.GPUMEMORYMAX); }
-    /** Unsafe version of {@link #gpuMemoryUsed}. */
+    /** Unsafe version of {@link #gpuMemoryUsed() gpuMemoryUsed}. */
     public static long ngpuMemoryUsed(long struct) { return memGetLong(struct + BGFXStats.GPUMEMORYUSED); }
-    /** Unsafe version of {@link #width}. */
+    /** Unsafe version of {@link #width() width}. */
     public static short nwidth(long struct) { return memGetShort(struct + BGFXStats.WIDTH); }
-    /** Unsafe version of {@link #height}. */
+    /** Unsafe version of {@link #height() height}. */
     public static short nheight(long struct) { return memGetShort(struct + BGFXStats.HEIGHT); }
-    /** Unsafe version of {@link #textWidth}. */
+    /** Unsafe version of {@link #textWidth() textWidth}. */
     public static short ntextWidth(long struct) { return memGetShort(struct + BGFXStats.TEXTWIDTH); }
-    /** Unsafe version of {@link #textHeight}. */
+    /** Unsafe version of {@link #textHeight() textHeight}. */
     public static short ntextHeight(long struct) { return memGetShort(struct + BGFXStats.TEXTHEIGHT); }
-    /** Unsafe version of {@link #numViews}. */
+    /** Unsafe version of {@link #numViews() numViews}. */
     public static short nnumViews(long struct) { return memGetShort(struct + BGFXStats.NUMVIEWS); }
-    /** Unsafe version of {@link #viewStats}. */
+    /** Unsafe version of {@link #viewStats() viewStats}. */
     public static BGFXViewStats.Buffer nviewStats(long struct) { return BGFXViewStats.create(memGetAddress(struct + BGFXStats.VIEWSTATS), Short.toUnsignedInt(nnumViews(struct))); }
-    /** Unsafe version of {@link #numEncoders}. */
+    /** Unsafe version of {@link #numEncoders() numEncoders}. */
     public static short nnumEncoders(long struct) { return memGetShort(struct + BGFXStats.NUMENCODERS); }
-    /** Unsafe version of {@link #encoderStats}. */
+    /** Unsafe version of {@link #encoderStats() encoderStats}. */
     public static BGFXEncoderStats.Buffer nencoderStats(long struct) { return BGFXEncoderStats.create(memGetAddress(struct + BGFXStats.ENCODERSTATS), Short.toUnsignedInt(nnumEncoders(struct))); }
 
     // -----------------------------------
@@ -524,134 +479,91 @@ public class BGFXStats extends Struct<BGFXStats> {
         }
 
         /** @return the value of the {@code cpuTimeFrame} field. */
-        @NativeType("int64_t")
-        public long cpuTimeFrame() { return BGFXStats.ncpuTimeFrame(address()); }
+        public @NativeType("int64_t") long cpuTimeFrame() { return BGFXStats.ncpuTimeFrame(address()); }
         /** @return the value of the {@code cpuTimeBegin} field. */
-        @NativeType("int64_t")
-        public long cpuTimeBegin() { return BGFXStats.ncpuTimeBegin(address()); }
+        public @NativeType("int64_t") long cpuTimeBegin() { return BGFXStats.ncpuTimeBegin(address()); }
         /** @return the value of the {@code cpuTimeEnd} field. */
-        @NativeType("int64_t")
-        public long cpuTimeEnd() { return BGFXStats.ncpuTimeEnd(address()); }
+        public @NativeType("int64_t") long cpuTimeEnd() { return BGFXStats.ncpuTimeEnd(address()); }
         /** @return the value of the {@code cpuTimerFreq} field. */
-        @NativeType("int64_t")
-        public long cpuTimerFreq() { return BGFXStats.ncpuTimerFreq(address()); }
+        public @NativeType("int64_t") long cpuTimerFreq() { return BGFXStats.ncpuTimerFreq(address()); }
         /** @return the value of the {@code gpuTimeBegin} field. */
-        @NativeType("int64_t")
-        public long gpuTimeBegin() { return BGFXStats.ngpuTimeBegin(address()); }
+        public @NativeType("int64_t") long gpuTimeBegin() { return BGFXStats.ngpuTimeBegin(address()); }
         /** @return the value of the {@code gpuTimeEnd} field. */
-        @NativeType("int64_t")
-        public long gpuTimeEnd() { return BGFXStats.ngpuTimeEnd(address()); }
+        public @NativeType("int64_t") long gpuTimeEnd() { return BGFXStats.ngpuTimeEnd(address()); }
         /** @return the value of the {@code gpuTimerFreq} field. */
-        @NativeType("int64_t")
-        public long gpuTimerFreq() { return BGFXStats.ngpuTimerFreq(address()); }
+        public @NativeType("int64_t") long gpuTimerFreq() { return BGFXStats.ngpuTimerFreq(address()); }
         /** @return the value of the {@code waitRender} field. */
-        @NativeType("int64_t")
-        public long waitRender() { return BGFXStats.nwaitRender(address()); }
+        public @NativeType("int64_t") long waitRender() { return BGFXStats.nwaitRender(address()); }
         /** @return the value of the {@code waitSubmit} field. */
-        @NativeType("int64_t")
-        public long waitSubmit() { return BGFXStats.nwaitSubmit(address()); }
+        public @NativeType("int64_t") long waitSubmit() { return BGFXStats.nwaitSubmit(address()); }
         /** @return the value of the {@code numDraw} field. */
-        @NativeType("uint32_t")
-        public int numDraw() { return BGFXStats.nnumDraw(address()); }
+        public @NativeType("uint32_t") int numDraw() { return BGFXStats.nnumDraw(address()); }
         /** @return the value of the {@code numCompute} field. */
-        @NativeType("uint32_t")
-        public int numCompute() { return BGFXStats.nnumCompute(address()); }
+        public @NativeType("uint32_t") int numCompute() { return BGFXStats.nnumCompute(address()); }
         /** @return the value of the {@code numBlit} field. */
-        @NativeType("uint32_t")
-        public int numBlit() { return BGFXStats.nnumBlit(address()); }
+        public @NativeType("uint32_t") int numBlit() { return BGFXStats.nnumBlit(address()); }
         /** @return the value of the {@code numBlitRepack} field. */
-        @NativeType("uint32_t")
-        public int numBlitRepack() { return BGFXStats.nnumBlitRepack(address()); }
+        public @NativeType("uint32_t") int numBlitRepack() { return BGFXStats.nnumBlitRepack(address()); }
         /** @return the value of the {@code numDrawCallsPeak} field. */
-        @NativeType("uint32_t")
-        public int numDrawCallsPeak() { return BGFXStats.nnumDrawCallsPeak(address()); }
+        public @NativeType("uint32_t") int numDrawCallsPeak() { return BGFXStats.nnumDrawCallsPeak(address()); }
         /** @return the value of the {@code maxGpuLatency} field. */
-        @NativeType("uint32_t")
-        public int maxGpuLatency() { return BGFXStats.nmaxGpuLatency(address()); }
+        public @NativeType("uint32_t") int maxGpuLatency() { return BGFXStats.nmaxGpuLatency(address()); }
         /** @return the value of the {@code gpuFrameNum} field. */
-        @NativeType("uint32_t")
-        public int gpuFrameNum() { return BGFXStats.ngpuFrameNum(address()); }
+        public @NativeType("uint32_t") int gpuFrameNum() { return BGFXStats.ngpuFrameNum(address()); }
         /** @return the value of the {@code numDynamicIndexBuffers} field. */
-        @NativeType("uint16_t")
-        public short numDynamicIndexBuffers() { return BGFXStats.nnumDynamicIndexBuffers(address()); }
+        public @NativeType("uint16_t") short numDynamicIndexBuffers() { return BGFXStats.nnumDynamicIndexBuffers(address()); }
         /** @return the value of the {@code numDynamicVertexBuffers} field. */
-        @NativeType("uint16_t")
-        public short numDynamicVertexBuffers() { return BGFXStats.nnumDynamicVertexBuffers(address()); }
+        public @NativeType("uint16_t") short numDynamicVertexBuffers() { return BGFXStats.nnumDynamicVertexBuffers(address()); }
         /** @return the value of the {@code numFrameBuffers} field. */
-        @NativeType("uint16_t")
-        public short numFrameBuffers() { return BGFXStats.nnumFrameBuffers(address()); }
+        public @NativeType("uint16_t") short numFrameBuffers() { return BGFXStats.nnumFrameBuffers(address()); }
         /** @return the value of the {@code numIndexBuffers} field. */
-        @NativeType("uint16_t")
-        public short numIndexBuffers() { return BGFXStats.nnumIndexBuffers(address()); }
+        public @NativeType("uint16_t") short numIndexBuffers() { return BGFXStats.nnumIndexBuffers(address()); }
         /** @return the value of the {@code numOcclusionQueries} field. */
-        @NativeType("uint16_t")
-        public short numOcclusionQueries() { return BGFXStats.nnumOcclusionQueries(address()); }
+        public @NativeType("uint16_t") short numOcclusionQueries() { return BGFXStats.nnumOcclusionQueries(address()); }
         /** @return the value of the {@code numPrograms} field. */
-        @NativeType("uint16_t")
-        public short numPrograms() { return BGFXStats.nnumPrograms(address()); }
+        public @NativeType("uint16_t") short numPrograms() { return BGFXStats.nnumPrograms(address()); }
         /** @return the value of the {@code numShaders} field. */
-        @NativeType("uint16_t")
-        public short numShaders() { return BGFXStats.nnumShaders(address()); }
+        public @NativeType("uint16_t") short numShaders() { return BGFXStats.nnumShaders(address()); }
         /** @return the value of the {@code numTextures} field. */
-        @NativeType("uint16_t")
-        public short numTextures() { return BGFXStats.nnumTextures(address()); }
+        public @NativeType("uint16_t") short numTextures() { return BGFXStats.nnumTextures(address()); }
         /** @return the value of the {@code numUniforms} field. */
-        @NativeType("uint16_t")
-        public short numUniforms() { return BGFXStats.nnumUniforms(address()); }
+        public @NativeType("uint16_t") short numUniforms() { return BGFXStats.nnumUniforms(address()); }
         /** @return the value of the {@code numVertexBuffers} field. */
-        @NativeType("uint16_t")
-        public short numVertexBuffers() { return BGFXStats.nnumVertexBuffers(address()); }
+        public @NativeType("uint16_t") short numVertexBuffers() { return BGFXStats.nnumVertexBuffers(address()); }
         /** @return the value of the {@code numVertexLayouts} field. */
-        @NativeType("uint16_t")
-        public short numVertexLayouts() { return BGFXStats.nnumVertexLayouts(address()); }
+        public @NativeType("uint16_t") short numVertexLayouts() { return BGFXStats.nnumVertexLayouts(address()); }
         /** @return the value of the {@code textureMemoryUsed} field. */
-        @NativeType("int64_t")
-        public long textureMemoryUsed() { return BGFXStats.ntextureMemoryUsed(address()); }
+        public @NativeType("int64_t") long textureMemoryUsed() { return BGFXStats.ntextureMemoryUsed(address()); }
         /** @return the value of the {@code rtMemoryUsed} field. */
-        @NativeType("int64_t")
-        public long rtMemoryUsed() { return BGFXStats.nrtMemoryUsed(address()); }
+        public @NativeType("int64_t") long rtMemoryUsed() { return BGFXStats.nrtMemoryUsed(address()); }
         /** @return the value of the {@code transientVbUsed} field. */
-        @NativeType("int32_t")
-        public int transientVbUsed() { return BGFXStats.ntransientVbUsed(address()); }
+        public @NativeType("int32_t") int transientVbUsed() { return BGFXStats.ntransientVbUsed(address()); }
         /** @return the value of the {@code transientIbUsed} field. */
-        @NativeType("int32_t")
-        public int transientIbUsed() { return BGFXStats.ntransientIbUsed(address()); }
+        public @NativeType("int32_t") int transientIbUsed() { return BGFXStats.ntransientIbUsed(address()); }
         /** @return a {@link IntBuffer} view of the {@code numPrims} field. */
-        @NativeType("uint32_t[BGFX_TOPOLOGY_COUNT]")
-        public IntBuffer numPrims() { return BGFXStats.nnumPrims(address()); }
+        public @NativeType("uint32_t[BGFX_TOPOLOGY_COUNT]") IntBuffer numPrims() { return BGFXStats.nnumPrims(address()); }
         /** @return the value at the specified index of the {@code numPrims} field. */
-        @NativeType("uint32_t")
-        public int numPrims(int index) { return BGFXStats.nnumPrims(address(), index); }
+        public @NativeType("uint32_t") int numPrims(int index) { return BGFXStats.nnumPrims(address(), index); }
         /** @return the value of the {@code gpuMemoryMax} field. */
-        @NativeType("int64_t")
-        public long gpuMemoryMax() { return BGFXStats.ngpuMemoryMax(address()); }
+        public @NativeType("int64_t") long gpuMemoryMax() { return BGFXStats.ngpuMemoryMax(address()); }
         /** @return the value of the {@code gpuMemoryUsed} field. */
-        @NativeType("int64_t")
-        public long gpuMemoryUsed() { return BGFXStats.ngpuMemoryUsed(address()); }
+        public @NativeType("int64_t") long gpuMemoryUsed() { return BGFXStats.ngpuMemoryUsed(address()); }
         /** @return the value of the {@code width} field. */
-        @NativeType("uint16_t")
-        public short width() { return BGFXStats.nwidth(address()); }
+        public @NativeType("uint16_t") short width() { return BGFXStats.nwidth(address()); }
         /** @return the value of the {@code height} field. */
-        @NativeType("uint16_t")
-        public short height() { return BGFXStats.nheight(address()); }
+        public @NativeType("uint16_t") short height() { return BGFXStats.nheight(address()); }
         /** @return the value of the {@code textWidth} field. */
-        @NativeType("uint16_t")
-        public short textWidth() { return BGFXStats.ntextWidth(address()); }
+        public @NativeType("uint16_t") short textWidth() { return BGFXStats.ntextWidth(address()); }
         /** @return the value of the {@code textHeight} field. */
-        @NativeType("uint16_t")
-        public short textHeight() { return BGFXStats.ntextHeight(address()); }
+        public @NativeType("uint16_t") short textHeight() { return BGFXStats.ntextHeight(address()); }
         /** @return the value of the {@code numViews} field. */
-        @NativeType("uint16_t")
-        public short numViews() { return BGFXStats.nnumViews(address()); }
+        public @NativeType("uint16_t") short numViews() { return BGFXStats.nnumViews(address()); }
         /** @return a {@link BGFXViewStats.Buffer} view of the struct array pointed to by the {@code viewStats} field. */
-        @NativeType("bgfx_view_stats_t *")
-        public BGFXViewStats.Buffer viewStats() { return BGFXStats.nviewStats(address()); }
+        public @NativeType("bgfx_view_stats_t *") BGFXViewStats.Buffer viewStats() { return BGFXStats.nviewStats(address()); }
         /** @return the value of the {@code numEncoders} field. */
-        @NativeType("uint16_t")
-        public short numEncoders() { return BGFXStats.nnumEncoders(address()); }
+        public @NativeType("uint16_t") short numEncoders() { return BGFXStats.nnumEncoders(address()); }
         /** @return a {@link BGFXEncoderStats.Buffer} view of the struct array pointed to by the {@code encoderStats} field. */
-        @NativeType("bgfx_encoder_stats_t *")
-        public BGFXEncoderStats.Buffer encoderStats() { return BGFXStats.nencoderStats(address()); }
+        public @NativeType("bgfx_encoder_stats_t *") BGFXEncoderStats.Buffer encoderStats() { return BGFXStats.nencoderStats(address()); }
 
     }
 

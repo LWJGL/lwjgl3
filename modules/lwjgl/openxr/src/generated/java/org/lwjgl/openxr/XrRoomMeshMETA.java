@@ -13,7 +13,6 @@ import org.lwjgl.*;
 import org.lwjgl.system.*;
 
 import static org.lwjgl.system.MemoryUtil.*;
-import static org.lwjgl.system.MemoryStack.*;
 
 /**
  * <pre><code>
@@ -48,7 +47,7 @@ public class XrRoomMeshMETA extends Struct<XrRoomMeshMETA> implements NativeReso
         FACES;
 
     static {
-        Layout layout = __struct(
+        var layout = __struct(
             __member(4),
             __member(POINTER_SIZE),
             __member(4),
@@ -88,36 +87,29 @@ public class XrRoomMeshMETA extends Struct<XrRoomMeshMETA> implements NativeReso
      * <p>The created instance holds a strong reference to the container object.</p>
      */
     public XrRoomMeshMETA(ByteBuffer container) {
-        super(memAddress(container), __checkContainer(container, SIZEOF));
+        __checkContainer(container, SIZEOF);
+        super(memAddress(container), container);
     }
 
     @Override
     public int sizeof() { return SIZEOF; }
 
     /** @return the value of the {@code type} field. */
-    @NativeType("XrStructureType")
-    public int type() { return ntype(address()); }
+    public @NativeType("XrStructureType") int type() { return ntype(address()); }
     /** @return the value of the {@code next} field. */
-    @NativeType("void *")
-    public long next() { return nnext(address()); }
+    public @NativeType("void *") long next() { return nnext(address()); }
     /** @return the value of the {@code vertexCapacityInput} field. */
-    @NativeType("uint32_t")
-    public int vertexCapacityInput() { return nvertexCapacityInput(address()); }
+    public @NativeType("uint32_t") int vertexCapacityInput() { return nvertexCapacityInput(address()); }
     /** @return the value of the {@code vertexCountOutput} field. */
-    @NativeType("uint32_t")
-    public int vertexCountOutput() { return nvertexCountOutput(address()); }
+    public @NativeType("uint32_t") int vertexCountOutput() { return nvertexCountOutput(address()); }
     /** @return a {@link XrVector3f.Buffer} view of the struct array pointed to by the {@code vertices} field. */
-    @NativeType("XrVector3f *")
-    public XrVector3f.@Nullable Buffer vertices() { return nvertices(address()); }
+    public @NativeType("XrVector3f *") XrVector3f.@Nullable Buffer vertices() { return nvertices(address()); }
     /** @return the value of the {@code faceCapacityInput} field. */
-    @NativeType("uint32_t")
-    public int faceCapacityInput() { return nfaceCapacityInput(address()); }
+    public @NativeType("uint32_t") int faceCapacityInput() { return nfaceCapacityInput(address()); }
     /** @return the value of the {@code faceCountOutput} field. */
-    @NativeType("uint32_t")
-    public int faceCountOutput() { return nfaceCountOutput(address()); }
+    public @NativeType("uint32_t") int faceCountOutput() { return nfaceCountOutput(address()); }
     /** @return a {@link XrRoomMeshFaceMETA.Buffer} view of the struct array pointed to by the {@code faces} field. */
-    @NativeType("XrRoomMeshFaceMETA *")
-    public XrRoomMeshFaceMETA.@Nullable Buffer faces() { return nfaces(address()); }
+    public @NativeType("XrRoomMeshFaceMETA *") XrRoomMeshFaceMETA.@Nullable Buffer faces() { return nfaces(address()); }
 
     /** Sets the specified value to the {@code type} field. */
     public XrRoomMeshMETA type(@NativeType("XrStructureType") int value) { ntype(address(), value); return this; }
@@ -157,7 +149,6 @@ public class XrRoomMeshMETA extends Struct<XrRoomMeshMETA> implements NativeReso
         faceCapacityInput(faceCapacityInput);
         faceCountOutput(faceCountOutput);
         faces(faces);
-
         return this;
     }
 
@@ -187,7 +178,7 @@ public class XrRoomMeshMETA extends Struct<XrRoomMeshMETA> implements NativeReso
 
     /** Returns a new {@code XrRoomMeshMETA} instance allocated with {@link BufferUtils}. */
     public static XrRoomMeshMETA create() {
-        ByteBuffer container = BufferUtils.createByteBuffer(SIZEOF);
+        var container = BufferUtils.createByteBuffer(SIZEOF);
         return new XrRoomMeshMETA(memAddress(container), container);
     }
 
@@ -225,7 +216,7 @@ public class XrRoomMeshMETA extends Struct<XrRoomMeshMETA> implements NativeReso
      * @param capacity the buffer capacity
      */
     public static XrRoomMeshMETA.Buffer create(int capacity) {
-        ByteBuffer container = __create(capacity, SIZEOF);
+        var container = __create(capacity, SIZEOF);
         return new Buffer(memAddress(container), container, -1, 0, capacity, capacity);
     }
 
@@ -284,21 +275,21 @@ public class XrRoomMeshMETA extends Struct<XrRoomMeshMETA> implements NativeReso
 
     // -----------------------------------
 
-    /** Unsafe version of {@link #type}. */
+    /** Unsafe version of {@link #type() type}. */
     public static int ntype(long struct) { return memGetInt(struct + XrRoomMeshMETA.TYPE); }
-    /** Unsafe version of {@link #next}. */
+    /** Unsafe version of {@link #next() next}. */
     public static long nnext(long struct) { return memGetAddress(struct + XrRoomMeshMETA.NEXT); }
-    /** Unsafe version of {@link #vertexCapacityInput}. */
+    /** Unsafe version of {@link #vertexCapacityInput() vertexCapacityInput}. */
     public static int nvertexCapacityInput(long struct) { return memGetInt(struct + XrRoomMeshMETA.VERTEXCAPACITYINPUT); }
-    /** Unsafe version of {@link #vertexCountOutput}. */
+    /** Unsafe version of {@link #vertexCountOutput() vertexCountOutput}. */
     public static int nvertexCountOutput(long struct) { return memGetInt(struct + XrRoomMeshMETA.VERTEXCOUNTOUTPUT); }
-    /** Unsafe version of {@link #vertices}. */
+    /** Unsafe version of {@link #vertices() vertices}. */
     public static XrVector3f.@Nullable Buffer nvertices(long struct) { return XrVector3f.createSafe(memGetAddress(struct + XrRoomMeshMETA.VERTICES), nvertexCapacityInput(struct)); }
-    /** Unsafe version of {@link #faceCapacityInput}. */
+    /** Unsafe version of {@link #faceCapacityInput() faceCapacityInput}. */
     public static int nfaceCapacityInput(long struct) { return memGetInt(struct + XrRoomMeshMETA.FACECAPACITYINPUT); }
-    /** Unsafe version of {@link #faceCountOutput}. */
+    /** Unsafe version of {@link #faceCountOutput() faceCountOutput}. */
     public static int nfaceCountOutput(long struct) { return memGetInt(struct + XrRoomMeshMETA.FACECOUNTOUTPUT); }
-    /** Unsafe version of {@link #faces}. */
+    /** Unsafe version of {@link #faces() faces}. */
     public static XrRoomMeshFaceMETA.@Nullable Buffer nfaces(long struct) { return XrRoomMeshFaceMETA.createSafe(memGetAddress(struct + XrRoomMeshMETA.FACES), nfaceCapacityInput(struct)); }
 
     /** Unsafe version of {@link #type(int) type}. */
@@ -310,13 +301,23 @@ public class XrRoomMeshMETA extends Struct<XrRoomMeshMETA> implements NativeReso
     /** Unsafe version of {@link #vertexCountOutput(int) vertexCountOutput}. */
     public static void nvertexCountOutput(long struct, int value) { memPutInt(struct + XrRoomMeshMETA.VERTEXCOUNTOUTPUT, value); }
     /** Unsafe version of {@link #vertices(XrVector3f.Buffer) vertices}. */
-    public static void nvertices(long struct, XrVector3f.@Nullable Buffer value) { memPutAddress(struct + XrRoomMeshMETA.VERTICES, memAddressSafe(value)); if (value != null) { nvertexCapacityInput(struct, value.remaining()); } }
+    public static void nvertices(long struct, XrVector3f.@Nullable Buffer value) {
+        memPutAddress(struct + XrRoomMeshMETA.VERTICES, memAddressSafe(value));
+        if (value != null) {
+            nvertexCapacityInput(struct, value.remaining());
+        }
+    }
     /** Sets the specified value to the {@code faceCapacityInput} field of the specified {@code struct}. */
     public static void nfaceCapacityInput(long struct, int value) { memPutInt(struct + XrRoomMeshMETA.FACECAPACITYINPUT, value); }
     /** Unsafe version of {@link #faceCountOutput(int) faceCountOutput}. */
     public static void nfaceCountOutput(long struct, int value) { memPutInt(struct + XrRoomMeshMETA.FACECOUNTOUTPUT, value); }
     /** Unsafe version of {@link #faces(XrRoomMeshFaceMETA.Buffer) faces}. */
-    public static void nfaces(long struct, XrRoomMeshFaceMETA.@Nullable Buffer value) { memPutAddress(struct + XrRoomMeshMETA.FACES, memAddressSafe(value)); if (value != null) { nfaceCapacityInput(struct, value.remaining()); } }
+    public static void nfaces(long struct, XrRoomMeshFaceMETA.@Nullable Buffer value) {
+        memPutAddress(struct + XrRoomMeshMETA.FACES, memAddressSafe(value));
+        if (value != null) {
+            nfaceCapacityInput(struct, value.remaining());
+        }
+    }
 
     // -----------------------------------
 
@@ -362,29 +363,21 @@ public class XrRoomMeshMETA extends Struct<XrRoomMeshMETA> implements NativeReso
         }
 
         /** @return the value of the {@code type} field. */
-        @NativeType("XrStructureType")
-        public int type() { return XrRoomMeshMETA.ntype(address()); }
+        public @NativeType("XrStructureType") int type() { return XrRoomMeshMETA.ntype(address()); }
         /** @return the value of the {@code next} field. */
-        @NativeType("void *")
-        public long next() { return XrRoomMeshMETA.nnext(address()); }
+        public @NativeType("void *") long next() { return XrRoomMeshMETA.nnext(address()); }
         /** @return the value of the {@code vertexCapacityInput} field. */
-        @NativeType("uint32_t")
-        public int vertexCapacityInput() { return XrRoomMeshMETA.nvertexCapacityInput(address()); }
+        public @NativeType("uint32_t") int vertexCapacityInput() { return XrRoomMeshMETA.nvertexCapacityInput(address()); }
         /** @return the value of the {@code vertexCountOutput} field. */
-        @NativeType("uint32_t")
-        public int vertexCountOutput() { return XrRoomMeshMETA.nvertexCountOutput(address()); }
+        public @NativeType("uint32_t") int vertexCountOutput() { return XrRoomMeshMETA.nvertexCountOutput(address()); }
         /** @return a {@link XrVector3f.Buffer} view of the struct array pointed to by the {@code vertices} field. */
-        @NativeType("XrVector3f *")
-        public XrVector3f.@Nullable Buffer vertices() { return XrRoomMeshMETA.nvertices(address()); }
+        public @NativeType("XrVector3f *") XrVector3f.@Nullable Buffer vertices() { return XrRoomMeshMETA.nvertices(address()); }
         /** @return the value of the {@code faceCapacityInput} field. */
-        @NativeType("uint32_t")
-        public int faceCapacityInput() { return XrRoomMeshMETA.nfaceCapacityInput(address()); }
+        public @NativeType("uint32_t") int faceCapacityInput() { return XrRoomMeshMETA.nfaceCapacityInput(address()); }
         /** @return the value of the {@code faceCountOutput} field. */
-        @NativeType("uint32_t")
-        public int faceCountOutput() { return XrRoomMeshMETA.nfaceCountOutput(address()); }
+        public @NativeType("uint32_t") int faceCountOutput() { return XrRoomMeshMETA.nfaceCountOutput(address()); }
         /** @return a {@link XrRoomMeshFaceMETA.Buffer} view of the struct array pointed to by the {@code faces} field. */
-        @NativeType("XrRoomMeshFaceMETA *")
-        public XrRoomMeshFaceMETA.@Nullable Buffer faces() { return XrRoomMeshMETA.nfaces(address()); }
+        public @NativeType("XrRoomMeshFaceMETA *") XrRoomMeshFaceMETA.@Nullable Buffer faces() { return XrRoomMeshMETA.nfaces(address()); }
 
         /** Sets the specified value to the {@code type} field. */
         public XrRoomMeshMETA.Buffer type(@NativeType("XrStructureType") int value) { XrRoomMeshMETA.ntype(address(), value); return this; }

@@ -5,8 +5,6 @@
  */
 package org.lwjgl.opengles;
 
-import org.lwjgl.system.*;
-
 public class EXTShaderFramebufferFetchNonCoherent {
 
     static { GLES.initialize(); }

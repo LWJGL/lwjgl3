@@ -13,7 +13,6 @@ import org.lwjgl.*;
 import org.lwjgl.system.*;
 
 import static org.lwjgl.system.MemoryUtil.*;
-import static org.lwjgl.system.MemoryStack.*;
 
 /**
  * <pre>{@code
@@ -42,7 +41,7 @@ public class VkPhysicalDeviceShaderTileImagePropertiesEXT extends Struct<VkPhysi
         SHADERTILEIMAGEREADFROMHELPERINVOCATION;
 
     static {
-        Layout layout = __struct(
+        var layout = __struct(
             __member(4),
             __member(POINTER_SIZE),
             __member(4),
@@ -76,27 +75,23 @@ public class VkPhysicalDeviceShaderTileImagePropertiesEXT extends Struct<VkPhysi
      * <p>The created instance holds a strong reference to the container object.</p>
      */
     public VkPhysicalDeviceShaderTileImagePropertiesEXT(ByteBuffer container) {
-        super(memAddress(container), __checkContainer(container, SIZEOF));
+        __checkContainer(container, SIZEOF);
+        super(memAddress(container), container);
     }
 
     @Override
     public int sizeof() { return SIZEOF; }
 
     /** @return the value of the {@code sType} field. */
-    @NativeType("VkStructureType")
-    public int sType() { return nsType(address()); }
+    public @NativeType("VkStructureType") int sType() { return nsType(address()); }
     /** @return the value of the {@code pNext} field. */
-    @NativeType("void *")
-    public long pNext() { return npNext(address()); }
+    public @NativeType("void *") long pNext() { return npNext(address()); }
     /** @return the value of the {@code shaderTileImageCoherentReadAccelerated} field. */
-    @NativeType("VkBool32")
-    public boolean shaderTileImageCoherentReadAccelerated() { return nshaderTileImageCoherentReadAccelerated(address()) != 0; }
+    public @NativeType("VkBool32") boolean shaderTileImageCoherentReadAccelerated() { return nshaderTileImageCoherentReadAccelerated(address()) != 0; }
     /** @return the value of the {@code shaderTileImageReadSampleFromPixelRateInvocation} field. */
-    @NativeType("VkBool32")
-    public boolean shaderTileImageReadSampleFromPixelRateInvocation() { return nshaderTileImageReadSampleFromPixelRateInvocation(address()) != 0; }
+    public @NativeType("VkBool32") boolean shaderTileImageReadSampleFromPixelRateInvocation() { return nshaderTileImageReadSampleFromPixelRateInvocation(address()) != 0; }
     /** @return the value of the {@code shaderTileImageReadFromHelperInvocation} field. */
-    @NativeType("VkBool32")
-    public boolean shaderTileImageReadFromHelperInvocation() { return nshaderTileImageReadFromHelperInvocation(address()) != 0; }
+    public @NativeType("VkBool32") boolean shaderTileImageReadFromHelperInvocation() { return nshaderTileImageReadFromHelperInvocation(address()) != 0; }
 
     /** Sets the specified value to the {@code sType} field. */
     public VkPhysicalDeviceShaderTileImagePropertiesEXT sType(@NativeType("VkStructureType") int value) { nsType(address(), value); return this; }
@@ -112,7 +107,6 @@ public class VkPhysicalDeviceShaderTileImagePropertiesEXT extends Struct<VkPhysi
     ) {
         sType(sType);
         pNext(pNext);
-
         return this;
     }
 
@@ -142,7 +136,7 @@ public class VkPhysicalDeviceShaderTileImagePropertiesEXT extends Struct<VkPhysi
 
     /** Returns a new {@code VkPhysicalDeviceShaderTileImagePropertiesEXT} instance allocated with {@link BufferUtils}. */
     public static VkPhysicalDeviceShaderTileImagePropertiesEXT create() {
-        ByteBuffer container = BufferUtils.createByteBuffer(SIZEOF);
+        var container = BufferUtils.createByteBuffer(SIZEOF);
         return new VkPhysicalDeviceShaderTileImagePropertiesEXT(memAddress(container), container);
     }
 
@@ -180,7 +174,7 @@ public class VkPhysicalDeviceShaderTileImagePropertiesEXT extends Struct<VkPhysi
      * @param capacity the buffer capacity
      */
     public static VkPhysicalDeviceShaderTileImagePropertiesEXT.Buffer create(int capacity) {
-        ByteBuffer container = __create(capacity, SIZEOF);
+        var container = __create(capacity, SIZEOF);
         return new Buffer(memAddress(container), container, -1, 0, capacity, capacity);
     }
 
@@ -239,15 +233,15 @@ public class VkPhysicalDeviceShaderTileImagePropertiesEXT extends Struct<VkPhysi
 
     // -----------------------------------
 
-    /** Unsafe version of {@link #sType}. */
+    /** Unsafe version of {@link #sType() sType}. */
     public static int nsType(long struct) { return memGetInt(struct + VkPhysicalDeviceShaderTileImagePropertiesEXT.STYPE); }
-    /** Unsafe version of {@link #pNext}. */
+    /** Unsafe version of {@link #pNext() pNext}. */
     public static long npNext(long struct) { return memGetAddress(struct + VkPhysicalDeviceShaderTileImagePropertiesEXT.PNEXT); }
-    /** Unsafe version of {@link #shaderTileImageCoherentReadAccelerated}. */
+    /** Unsafe version of {@link #shaderTileImageCoherentReadAccelerated() shaderTileImageCoherentReadAccelerated}. */
     public static int nshaderTileImageCoherentReadAccelerated(long struct) { return memGetInt(struct + VkPhysicalDeviceShaderTileImagePropertiesEXT.SHADERTILEIMAGECOHERENTREADACCELERATED); }
-    /** Unsafe version of {@link #shaderTileImageReadSampleFromPixelRateInvocation}. */
+    /** Unsafe version of {@link #shaderTileImageReadSampleFromPixelRateInvocation() shaderTileImageReadSampleFromPixelRateInvocation}. */
     public static int nshaderTileImageReadSampleFromPixelRateInvocation(long struct) { return memGetInt(struct + VkPhysicalDeviceShaderTileImagePropertiesEXT.SHADERTILEIMAGEREADSAMPLEFROMPIXELRATEINVOCATION); }
-    /** Unsafe version of {@link #shaderTileImageReadFromHelperInvocation}. */
+    /** Unsafe version of {@link #shaderTileImageReadFromHelperInvocation() shaderTileImageReadFromHelperInvocation}. */
     public static int nshaderTileImageReadFromHelperInvocation(long struct) { return memGetInt(struct + VkPhysicalDeviceShaderTileImagePropertiesEXT.SHADERTILEIMAGEREADFROMHELPERINVOCATION); }
 
     /** Unsafe version of {@link #sType(int) sType}. */
@@ -299,20 +293,15 @@ public class VkPhysicalDeviceShaderTileImagePropertiesEXT extends Struct<VkPhysi
         }
 
         /** @return the value of the {@code sType} field. */
-        @NativeType("VkStructureType")
-        public int sType() { return VkPhysicalDeviceShaderTileImagePropertiesEXT.nsType(address()); }
+        public @NativeType("VkStructureType") int sType() { return VkPhysicalDeviceShaderTileImagePropertiesEXT.nsType(address()); }
         /** @return the value of the {@code pNext} field. */
-        @NativeType("void *")
-        public long pNext() { return VkPhysicalDeviceShaderTileImagePropertiesEXT.npNext(address()); }
+        public @NativeType("void *") long pNext() { return VkPhysicalDeviceShaderTileImagePropertiesEXT.npNext(address()); }
         /** @return the value of the {@code shaderTileImageCoherentReadAccelerated} field. */
-        @NativeType("VkBool32")
-        public boolean shaderTileImageCoherentReadAccelerated() { return VkPhysicalDeviceShaderTileImagePropertiesEXT.nshaderTileImageCoherentReadAccelerated(address()) != 0; }
+        public @NativeType("VkBool32") boolean shaderTileImageCoherentReadAccelerated() { return VkPhysicalDeviceShaderTileImagePropertiesEXT.nshaderTileImageCoherentReadAccelerated(address()) != 0; }
         /** @return the value of the {@code shaderTileImageReadSampleFromPixelRateInvocation} field. */
-        @NativeType("VkBool32")
-        public boolean shaderTileImageReadSampleFromPixelRateInvocation() { return VkPhysicalDeviceShaderTileImagePropertiesEXT.nshaderTileImageReadSampleFromPixelRateInvocation(address()) != 0; }
+        public @NativeType("VkBool32") boolean shaderTileImageReadSampleFromPixelRateInvocation() { return VkPhysicalDeviceShaderTileImagePropertiesEXT.nshaderTileImageReadSampleFromPixelRateInvocation(address()) != 0; }
         /** @return the value of the {@code shaderTileImageReadFromHelperInvocation} field. */
-        @NativeType("VkBool32")
-        public boolean shaderTileImageReadFromHelperInvocation() { return VkPhysicalDeviceShaderTileImagePropertiesEXT.nshaderTileImageReadFromHelperInvocation(address()) != 0; }
+        public @NativeType("VkBool32") boolean shaderTileImageReadFromHelperInvocation() { return VkPhysicalDeviceShaderTileImagePropertiesEXT.nshaderTileImageReadFromHelperInvocation(address()) != 0; }
 
         /** Sets the specified value to the {@code sType} field. */
         public VkPhysicalDeviceShaderTileImagePropertiesEXT.Buffer sType(@NativeType("VkStructureType") int value) { VkPhysicalDeviceShaderTileImagePropertiesEXT.nsType(address(), value); return this; }

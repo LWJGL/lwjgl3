@@ -13,7 +13,6 @@ import org.lwjgl.*;
 import org.lwjgl.system.*;
 
 import static org.lwjgl.system.MemoryUtil.*;
-import static org.lwjgl.system.MemoryStack.*;
 
 /**
  * <pre>{@code
@@ -42,7 +41,7 @@ public class XrSpatialEntityComponentDataSemanticBD extends Struct<XrSpatialEnti
         LABELS;
 
     static {
-        Layout layout = __struct(
+        var layout = __struct(
             __member(4),
             __member(POINTER_SIZE),
             __member(4),
@@ -76,27 +75,23 @@ public class XrSpatialEntityComponentDataSemanticBD extends Struct<XrSpatialEnti
      * <p>The created instance holds a strong reference to the container object.</p>
      */
     public XrSpatialEntityComponentDataSemanticBD(ByteBuffer container) {
-        super(memAddress(container), __checkContainer(container, SIZEOF));
+        __checkContainer(container, SIZEOF);
+        super(memAddress(container), container);
     }
 
     @Override
     public int sizeof() { return SIZEOF; }
 
     /** @return the value of the {@code type} field. */
-    @NativeType("XrStructureType")
-    public int type() { return ntype(address()); }
+    public @NativeType("XrStructureType") int type() { return ntype(address()); }
     /** @return the value of the {@code next} field. */
-    @NativeType("void *")
-    public long next() { return nnext(address()); }
+    public @NativeType("void *") long next() { return nnext(address()); }
     /** @return the value of the {@code labelCapacityInput} field. */
-    @NativeType("uint32_t")
-    public int labelCapacityInput() { return nlabelCapacityInput(address()); }
+    public @NativeType("uint32_t") int labelCapacityInput() { return nlabelCapacityInput(address()); }
     /** @return the value of the {@code labelCountOutput} field. */
-    @NativeType("uint32_t")
-    public int labelCountOutput() { return nlabelCountOutput(address()); }
+    public @NativeType("uint32_t") int labelCountOutput() { return nlabelCountOutput(address()); }
     /** @return a {@link IntBuffer} view of the data pointed to by the {@code labels} field. */
-    @NativeType("XrSemanticLabelBD *")
-    public @Nullable IntBuffer labels() { return nlabels(address()); }
+    public @Nullable @NativeType("XrSemanticLabelBD *") IntBuffer labels() { return nlabels(address()); }
 
     /** Sets the specified value to the {@code type} field. */
     public XrSpatialEntityComponentDataSemanticBD type(@NativeType("XrStructureType") int value) { ntype(address(), value); return this; }
@@ -124,7 +119,6 @@ public class XrSpatialEntityComponentDataSemanticBD extends Struct<XrSpatialEnti
         labelCapacityInput(labelCapacityInput);
         labelCountOutput(labelCountOutput);
         labels(labels);
-
         return this;
     }
 
@@ -154,7 +148,7 @@ public class XrSpatialEntityComponentDataSemanticBD extends Struct<XrSpatialEnti
 
     /** Returns a new {@code XrSpatialEntityComponentDataSemanticBD} instance allocated with {@link BufferUtils}. */
     public static XrSpatialEntityComponentDataSemanticBD create() {
-        ByteBuffer container = BufferUtils.createByteBuffer(SIZEOF);
+        var container = BufferUtils.createByteBuffer(SIZEOF);
         return new XrSpatialEntityComponentDataSemanticBD(memAddress(container), container);
     }
 
@@ -192,7 +186,7 @@ public class XrSpatialEntityComponentDataSemanticBD extends Struct<XrSpatialEnti
      * @param capacity the buffer capacity
      */
     public static XrSpatialEntityComponentDataSemanticBD.Buffer create(int capacity) {
-        ByteBuffer container = __create(capacity, SIZEOF);
+        var container = __create(capacity, SIZEOF);
         return new Buffer(memAddress(container), container, -1, 0, capacity, capacity);
     }
 
@@ -251,13 +245,13 @@ public class XrSpatialEntityComponentDataSemanticBD extends Struct<XrSpatialEnti
 
     // -----------------------------------
 
-    /** Unsafe version of {@link #type}. */
+    /** Unsafe version of {@link #type() type}. */
     public static int ntype(long struct) { return memGetInt(struct + XrSpatialEntityComponentDataSemanticBD.TYPE); }
-    /** Unsafe version of {@link #next}. */
+    /** Unsafe version of {@link #next() next}. */
     public static long nnext(long struct) { return memGetAddress(struct + XrSpatialEntityComponentDataSemanticBD.NEXT); }
-    /** Unsafe version of {@link #labelCapacityInput}. */
+    /** Unsafe version of {@link #labelCapacityInput() labelCapacityInput}. */
     public static int nlabelCapacityInput(long struct) { return memGetInt(struct + XrSpatialEntityComponentDataSemanticBD.LABELCAPACITYINPUT); }
-    /** Unsafe version of {@link #labelCountOutput}. */
+    /** Unsafe version of {@link #labelCountOutput() labelCountOutput}. */
     public static int nlabelCountOutput(long struct) { return memGetInt(struct + XrSpatialEntityComponentDataSemanticBD.LABELCOUNTOUTPUT); }
     /** Unsafe version of {@link #labels() labels}. */
     public static @Nullable IntBuffer nlabels(long struct) { return memIntBufferSafe(memGetAddress(struct + XrSpatialEntityComponentDataSemanticBD.LABELS), nlabelCapacityInput(struct)); }
@@ -271,7 +265,12 @@ public class XrSpatialEntityComponentDataSemanticBD extends Struct<XrSpatialEnti
     /** Unsafe version of {@link #labelCountOutput(int) labelCountOutput}. */
     public static void nlabelCountOutput(long struct, int value) { memPutInt(struct + XrSpatialEntityComponentDataSemanticBD.LABELCOUNTOUTPUT, value); }
     /** Unsafe version of {@link #labels(IntBuffer) labels}. */
-    public static void nlabels(long struct, @Nullable IntBuffer value) { memPutAddress(struct + XrSpatialEntityComponentDataSemanticBD.LABELS, memAddressSafe(value)); if (value != null) { nlabelCapacityInput(struct, value.remaining()); } }
+    public static void nlabels(long struct, @Nullable IntBuffer value) {
+        memPutAddress(struct + XrSpatialEntityComponentDataSemanticBD.LABELS, memAddressSafe(value));
+        if (value != null) {
+            nlabelCapacityInput(struct, value.remaining());
+        }
+    }
 
     // -----------------------------------
 
@@ -317,20 +316,15 @@ public class XrSpatialEntityComponentDataSemanticBD extends Struct<XrSpatialEnti
         }
 
         /** @return the value of the {@code type} field. */
-        @NativeType("XrStructureType")
-        public int type() { return XrSpatialEntityComponentDataSemanticBD.ntype(address()); }
+        public @NativeType("XrStructureType") int type() { return XrSpatialEntityComponentDataSemanticBD.ntype(address()); }
         /** @return the value of the {@code next} field. */
-        @NativeType("void *")
-        public long next() { return XrSpatialEntityComponentDataSemanticBD.nnext(address()); }
+        public @NativeType("void *") long next() { return XrSpatialEntityComponentDataSemanticBD.nnext(address()); }
         /** @return the value of the {@code labelCapacityInput} field. */
-        @NativeType("uint32_t")
-        public int labelCapacityInput() { return XrSpatialEntityComponentDataSemanticBD.nlabelCapacityInput(address()); }
+        public @NativeType("uint32_t") int labelCapacityInput() { return XrSpatialEntityComponentDataSemanticBD.nlabelCapacityInput(address()); }
         /** @return the value of the {@code labelCountOutput} field. */
-        @NativeType("uint32_t")
-        public int labelCountOutput() { return XrSpatialEntityComponentDataSemanticBD.nlabelCountOutput(address()); }
+        public @NativeType("uint32_t") int labelCountOutput() { return XrSpatialEntityComponentDataSemanticBD.nlabelCountOutput(address()); }
         /** @return a {@link IntBuffer} view of the data pointed to by the {@code labels} field. */
-        @NativeType("XrSemanticLabelBD *")
-        public @Nullable IntBuffer labels() { return XrSpatialEntityComponentDataSemanticBD.nlabels(address()); }
+        public @Nullable @NativeType("XrSemanticLabelBD *") IntBuffer labels() { return XrSpatialEntityComponentDataSemanticBD.nlabels(address()); }
 
         /** Sets the specified value to the {@code type} field. */
         public XrSpatialEntityComponentDataSemanticBD.Buffer type(@NativeType("XrStructureType") int value) { XrSpatialEntityComponentDataSemanticBD.ntype(address(), value); return this; }

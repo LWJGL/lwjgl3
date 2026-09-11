@@ -13,7 +13,6 @@ import org.lwjgl.*;
 import org.lwjgl.system.*;
 
 import static org.lwjgl.system.MemoryUtil.*;
-import static org.lwjgl.system.MemoryStack.*;
 
 /**
  * <pre>{@code
@@ -48,7 +47,7 @@ public class SDL_Surface extends Struct<SDL_Surface> implements NativeResource {
         RESERVED;
 
     static {
-        Layout layout = __struct(
+        var layout = __struct(
             __member(4),
             __member(4),
             __member(4),
@@ -88,18 +87,17 @@ public class SDL_Surface extends Struct<SDL_Surface> implements NativeResource {
      * <p>The created instance holds a strong reference to the container object.</p>
      */
     public SDL_Surface(ByteBuffer container) {
-        super(memAddress(container), __checkContainer(container, SIZEOF));
+        __checkContainer(container, SIZEOF);
+        super(memAddress(container), container);
     }
 
     @Override
     public int sizeof() { return SIZEOF; }
 
     /** @return the value of the {@code flags} field. */
-    @NativeType("SDL_SurfaceFlags")
-    public int flags() { return nflags(address()); }
+    public @NativeType("SDL_SurfaceFlags") int flags() { return nflags(address()); }
     /** @return the value of the {@code format} field. */
-    @NativeType("SDL_PixelFormat")
-    public int format() { return nformat(address()); }
+    public @NativeType("SDL_PixelFormat") int format() { return nformat(address()); }
     /** @return the value of the {@code w} field. */
     public int w() { return nw(address()); }
     /** @return the value of the {@code h} field. */
@@ -107,8 +105,7 @@ public class SDL_Surface extends Struct<SDL_Surface> implements NativeResource {
     /** @return the value of the {@code pitch} field. */
     public int pitch() { return npitch(address()); }
     /** @return a {@link ByteBuffer} view of the data pointed to by the {@code pixels} field. */
-    @NativeType("void *")
-    public @Nullable ByteBuffer pixels() { return npixels(address()); }
+    public @Nullable @NativeType("void *") ByteBuffer pixels() { return npixels(address()); }
     /** @return the value of the {@code refcount} field. */
     public int refcount() { return nrefcount(address()); }
 
@@ -144,7 +141,6 @@ public class SDL_Surface extends Struct<SDL_Surface> implements NativeResource {
         pitch(pitch);
         pixels(pixels);
         refcount(refcount);
-
         return this;
     }
 
@@ -174,7 +170,7 @@ public class SDL_Surface extends Struct<SDL_Surface> implements NativeResource {
 
     /** Returns a new {@code SDL_Surface} instance allocated with {@link BufferUtils}. */
     public static SDL_Surface create() {
-        ByteBuffer container = BufferUtils.createByteBuffer(SIZEOF);
+        var container = BufferUtils.createByteBuffer(SIZEOF);
         return new SDL_Surface(memAddress(container), container);
     }
 
@@ -212,7 +208,7 @@ public class SDL_Surface extends Struct<SDL_Surface> implements NativeResource {
      * @param capacity the buffer capacity
      */
     public static SDL_Surface.Buffer create(int capacity) {
-        ByteBuffer container = __create(capacity, SIZEOF);
+        var container = __create(capacity, SIZEOF);
         return new Buffer(memAddress(container), container, -1, 0, capacity, capacity);
     }
 
@@ -271,19 +267,19 @@ public class SDL_Surface extends Struct<SDL_Surface> implements NativeResource {
 
     // -----------------------------------
 
-    /** Unsafe version of {@link #flags}. */
+    /** Unsafe version of {@link #flags() flags}. */
     public static int nflags(long struct) { return memGetInt(struct + SDL_Surface.FLAGS); }
-    /** Unsafe version of {@link #format}. */
+    /** Unsafe version of {@link #format() format}. */
     public static int nformat(long struct) { return memGetInt(struct + SDL_Surface.FORMAT); }
-    /** Unsafe version of {@link #w}. */
+    /** Unsafe version of {@link #w() w}. */
     public static int nw(long struct) { return memGetInt(struct + SDL_Surface.W); }
-    /** Unsafe version of {@link #h}. */
+    /** Unsafe version of {@link #h() h}. */
     public static int nh(long struct) { return memGetInt(struct + SDL_Surface.H); }
-    /** Unsafe version of {@link #pitch}. */
+    /** Unsafe version of {@link #pitch() pitch}. */
     public static int npitch(long struct) { return memGetInt(struct + SDL_Surface.PITCH); }
     /** Unsafe version of {@link #pixels() pixels}. */
     public static @Nullable ByteBuffer npixels(long struct) { return memByteBufferSafe(memGetAddress(struct + SDL_Surface.PIXELS), npitch(struct) * nh(struct)); }
-    /** Unsafe version of {@link #refcount}. */
+    /** Unsafe version of {@link #refcount() refcount}. */
     public static int nrefcount(long struct) { return memGetInt(struct + SDL_Surface.REFCOUNT); }
     static long nreserved(long struct) { return memGetAddress(struct + SDL_Surface.RESERVED); }
 
@@ -347,11 +343,9 @@ public class SDL_Surface extends Struct<SDL_Surface> implements NativeResource {
         }
 
         /** @return the value of the {@code flags} field. */
-        @NativeType("SDL_SurfaceFlags")
-        public int flags() { return SDL_Surface.nflags(address()); }
+        public @NativeType("SDL_SurfaceFlags") int flags() { return SDL_Surface.nflags(address()); }
         /** @return the value of the {@code format} field. */
-        @NativeType("SDL_PixelFormat")
-        public int format() { return SDL_Surface.nformat(address()); }
+        public @NativeType("SDL_PixelFormat") int format() { return SDL_Surface.nformat(address()); }
         /** @return the value of the {@code w} field. */
         public int w() { return SDL_Surface.nw(address()); }
         /** @return the value of the {@code h} field. */
@@ -359,8 +353,7 @@ public class SDL_Surface extends Struct<SDL_Surface> implements NativeResource {
         /** @return the value of the {@code pitch} field. */
         public int pitch() { return SDL_Surface.npitch(address()); }
         /** @return a {@link ByteBuffer} view of the data pointed to by the {@code pixels} field. */
-        @NativeType("void *")
-        public @Nullable ByteBuffer pixels() { return SDL_Surface.npixels(address()); }
+        public @Nullable @NativeType("void *") ByteBuffer pixels() { return SDL_Surface.npixels(address()); }
         /** @return the value of the {@code refcount} field. */
         public int refcount() { return SDL_Surface.nrefcount(address()); }
 

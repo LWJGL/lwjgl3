@@ -14,7 +14,6 @@ import org.lwjgl.system.*;
 
 import static org.lwjgl.system.Checks.*;
 import static org.lwjgl.system.MemoryUtil.*;
-import static org.lwjgl.system.MemoryStack.*;
 
 /**
  * <pre>{@code
@@ -60,7 +59,7 @@ public class RMTVulkanFunctions extends Struct<RMTVulkanFunctions> implements Na
         VKGETCALIBRATEDTIMESTAMPSEXT;
 
     static {
-        Layout layout = __struct(
+        var layout = __struct(
             __member(POINTER_SIZE),
             __member(POINTER_SIZE),
             __member(POINTER_SIZE),
@@ -110,51 +109,39 @@ public class RMTVulkanFunctions extends Struct<RMTVulkanFunctions> implements Na
      * <p>The created instance holds a strong reference to the container object.</p>
      */
     public RMTVulkanFunctions(ByteBuffer container) {
-        super(memAddress(container), __checkContainer(container, SIZEOF));
+        __checkContainer(container, SIZEOF);
+        super(memAddress(container), container);
     }
 
     @Override
     public int sizeof() { return SIZEOF; }
 
     /** @return the value of the {@code vkGetPhysicalDeviceProperties} field. */
-    @NativeType("void *")
-    public long vkGetPhysicalDeviceProperties() { return nvkGetPhysicalDeviceProperties(address()); }
+    public @NativeType("void *") long vkGetPhysicalDeviceProperties() { return nvkGetPhysicalDeviceProperties(address()); }
     /** @return the value of the {@code vkQueueSubmit} field. */
-    @NativeType("void *")
-    public long vkQueueSubmit() { return nvkQueueSubmit(address()); }
+    public @NativeType("void *") long vkQueueSubmit() { return nvkQueueSubmit(address()); }
     /** @return the value of the {@code vkQueueWaitIdle} field. */
-    @NativeType("void *")
-    public long vkQueueWaitIdle() { return nvkQueueWaitIdle(address()); }
+    public @NativeType("void *") long vkQueueWaitIdle() { return nvkQueueWaitIdle(address()); }
     /** @return the value of the {@code vkCreateQueryPool} field. */
-    @NativeType("void *")
-    public long vkCreateQueryPool() { return nvkCreateQueryPool(address()); }
+    public @NativeType("void *") long vkCreateQueryPool() { return nvkCreateQueryPool(address()); }
     /** @return the value of the {@code vkDestroyQueryPool} field. */
-    @NativeType("void *")
-    public long vkDestroyQueryPool() { return nvkDestroyQueryPool(address()); }
+    public @NativeType("void *") long vkDestroyQueryPool() { return nvkDestroyQueryPool(address()); }
     /** @return the value of the {@code vkResetQueryPool} field. */
-    @NativeType("void *")
-    public long vkResetQueryPool() { return nvkResetQueryPool(address()); }
+    public @NativeType("void *") long vkResetQueryPool() { return nvkResetQueryPool(address()); }
     /** @return the value of the {@code vkGetQueryPoolResults} field. */
-    @NativeType("void *")
-    public long vkGetQueryPoolResults() { return nvkGetQueryPoolResults(address()); }
+    public @NativeType("void *") long vkGetQueryPoolResults() { return nvkGetQueryPoolResults(address()); }
     /** @return the value of the {@code vkCmdWriteTimestamp} field. */
-    @NativeType("void *")
-    public long vkCmdWriteTimestamp() { return nvkCmdWriteTimestamp(address()); }
+    public @NativeType("void *") long vkCmdWriteTimestamp() { return nvkCmdWriteTimestamp(address()); }
     /** @return the value of the {@code vkCreateSemaphore} field. */
-    @NativeType("void *")
-    public long vkCreateSemaphore() { return nvkCreateSemaphore(address()); }
+    public @NativeType("void *") long vkCreateSemaphore() { return nvkCreateSemaphore(address()); }
     /** @return the value of the {@code vkDestroySemaphore} field. */
-    @NativeType("void *")
-    public long vkDestroySemaphore() { return nvkDestroySemaphore(address()); }
+    public @NativeType("void *") long vkDestroySemaphore() { return nvkDestroySemaphore(address()); }
     /** @return the value of the {@code vkSignalSemaphore} field. */
-    @NativeType("void *")
-    public long vkSignalSemaphore() { return nvkSignalSemaphore(address()); }
+    public @NativeType("void *") long vkSignalSemaphore() { return nvkSignalSemaphore(address()); }
     /** @return the value of the {@code vkGetSemaphoreCounterValue} field. */
-    @NativeType("void *")
-    public long vkGetSemaphoreCounterValue() { return nvkGetSemaphoreCounterValue(address()); }
+    public @NativeType("void *") long vkGetSemaphoreCounterValue() { return nvkGetSemaphoreCounterValue(address()); }
     /** @return the value of the {@code vkGetCalibratedTimestampsEXT} field. */
-    @NativeType("void *")
-    public long vkGetCalibratedTimestampsEXT() { return nvkGetCalibratedTimestampsEXT(address()); }
+    public @NativeType("void *") long vkGetCalibratedTimestampsEXT() { return nvkGetCalibratedTimestampsEXT(address()); }
 
     /** Sets the specified value to the {@code vkGetPhysicalDeviceProperties} field. */
     public RMTVulkanFunctions vkGetPhysicalDeviceProperties(@NativeType("void *") long value) { nvkGetPhysicalDeviceProperties(address(), value); return this; }
@@ -212,7 +199,6 @@ public class RMTVulkanFunctions extends Struct<RMTVulkanFunctions> implements Na
         vkSignalSemaphore(vkSignalSemaphore);
         vkGetSemaphoreCounterValue(vkGetSemaphoreCounterValue);
         vkGetCalibratedTimestampsEXT(vkGetCalibratedTimestampsEXT);
-
         return this;
     }
 
@@ -242,7 +228,7 @@ public class RMTVulkanFunctions extends Struct<RMTVulkanFunctions> implements Na
 
     /** Returns a new {@code RMTVulkanFunctions} instance allocated with {@link BufferUtils}. */
     public static RMTVulkanFunctions create() {
-        ByteBuffer container = BufferUtils.createByteBuffer(SIZEOF);
+        var container = BufferUtils.createByteBuffer(SIZEOF);
         return new RMTVulkanFunctions(memAddress(container), container);
     }
 
@@ -280,7 +266,7 @@ public class RMTVulkanFunctions extends Struct<RMTVulkanFunctions> implements Na
      * @param capacity the buffer capacity
      */
     public static RMTVulkanFunctions.Buffer create(int capacity) {
-        ByteBuffer container = __create(capacity, SIZEOF);
+        var container = __create(capacity, SIZEOF);
         return new Buffer(memAddress(container), container, -1, 0, capacity, capacity);
     }
 
@@ -339,31 +325,31 @@ public class RMTVulkanFunctions extends Struct<RMTVulkanFunctions> implements Na
 
     // -----------------------------------
 
-    /** Unsafe version of {@link #vkGetPhysicalDeviceProperties}. */
+    /** Unsafe version of {@link #vkGetPhysicalDeviceProperties() vkGetPhysicalDeviceProperties}. */
     public static long nvkGetPhysicalDeviceProperties(long struct) { return memGetAddress(struct + RMTVulkanFunctions.VKGETPHYSICALDEVICEPROPERTIES); }
-    /** Unsafe version of {@link #vkQueueSubmit}. */
+    /** Unsafe version of {@link #vkQueueSubmit() vkQueueSubmit}. */
     public static long nvkQueueSubmit(long struct) { return memGetAddress(struct + RMTVulkanFunctions.VKQUEUESUBMIT); }
-    /** Unsafe version of {@link #vkQueueWaitIdle}. */
+    /** Unsafe version of {@link #vkQueueWaitIdle() vkQueueWaitIdle}. */
     public static long nvkQueueWaitIdle(long struct) { return memGetAddress(struct + RMTVulkanFunctions.VKQUEUEWAITIDLE); }
-    /** Unsafe version of {@link #vkCreateQueryPool}. */
+    /** Unsafe version of {@link #vkCreateQueryPool() vkCreateQueryPool}. */
     public static long nvkCreateQueryPool(long struct) { return memGetAddress(struct + RMTVulkanFunctions.VKCREATEQUERYPOOL); }
-    /** Unsafe version of {@link #vkDestroyQueryPool}. */
+    /** Unsafe version of {@link #vkDestroyQueryPool() vkDestroyQueryPool}. */
     public static long nvkDestroyQueryPool(long struct) { return memGetAddress(struct + RMTVulkanFunctions.VKDESTROYQUERYPOOL); }
-    /** Unsafe version of {@link #vkResetQueryPool}. */
+    /** Unsafe version of {@link #vkResetQueryPool() vkResetQueryPool}. */
     public static long nvkResetQueryPool(long struct) { return memGetAddress(struct + RMTVulkanFunctions.VKRESETQUERYPOOL); }
-    /** Unsafe version of {@link #vkGetQueryPoolResults}. */
+    /** Unsafe version of {@link #vkGetQueryPoolResults() vkGetQueryPoolResults}. */
     public static long nvkGetQueryPoolResults(long struct) { return memGetAddress(struct + RMTVulkanFunctions.VKGETQUERYPOOLRESULTS); }
-    /** Unsafe version of {@link #vkCmdWriteTimestamp}. */
+    /** Unsafe version of {@link #vkCmdWriteTimestamp() vkCmdWriteTimestamp}. */
     public static long nvkCmdWriteTimestamp(long struct) { return memGetAddress(struct + RMTVulkanFunctions.VKCMDWRITETIMESTAMP); }
-    /** Unsafe version of {@link #vkCreateSemaphore}. */
+    /** Unsafe version of {@link #vkCreateSemaphore() vkCreateSemaphore}. */
     public static long nvkCreateSemaphore(long struct) { return memGetAddress(struct + RMTVulkanFunctions.VKCREATESEMAPHORE); }
-    /** Unsafe version of {@link #vkDestroySemaphore}. */
+    /** Unsafe version of {@link #vkDestroySemaphore() vkDestroySemaphore}. */
     public static long nvkDestroySemaphore(long struct) { return memGetAddress(struct + RMTVulkanFunctions.VKDESTROYSEMAPHORE); }
-    /** Unsafe version of {@link #vkSignalSemaphore}. */
+    /** Unsafe version of {@link #vkSignalSemaphore() vkSignalSemaphore}. */
     public static long nvkSignalSemaphore(long struct) { return memGetAddress(struct + RMTVulkanFunctions.VKSIGNALSEMAPHORE); }
-    /** Unsafe version of {@link #vkGetSemaphoreCounterValue}. */
+    /** Unsafe version of {@link #vkGetSemaphoreCounterValue() vkGetSemaphoreCounterValue}. */
     public static long nvkGetSemaphoreCounterValue(long struct) { return memGetAddress(struct + RMTVulkanFunctions.VKGETSEMAPHORECOUNTERVALUE); }
-    /** Unsafe version of {@link #vkGetCalibratedTimestampsEXT}. */
+    /** Unsafe version of {@link #vkGetCalibratedTimestampsEXT() vkGetCalibratedTimestampsEXT}. */
     public static long nvkGetCalibratedTimestampsEXT(long struct) { return memGetAddress(struct + RMTVulkanFunctions.VKGETCALIBRATEDTIMESTAMPSEXT); }
 
     /** Unsafe version of {@link #vkGetPhysicalDeviceProperties(long) vkGetPhysicalDeviceProperties}. */
@@ -458,44 +444,31 @@ public class RMTVulkanFunctions extends Struct<RMTVulkanFunctions> implements Na
         }
 
         /** @return the value of the {@code vkGetPhysicalDeviceProperties} field. */
-        @NativeType("void *")
-        public long vkGetPhysicalDeviceProperties() { return RMTVulkanFunctions.nvkGetPhysicalDeviceProperties(address()); }
+        public @NativeType("void *") long vkGetPhysicalDeviceProperties() { return RMTVulkanFunctions.nvkGetPhysicalDeviceProperties(address()); }
         /** @return the value of the {@code vkQueueSubmit} field. */
-        @NativeType("void *")
-        public long vkQueueSubmit() { return RMTVulkanFunctions.nvkQueueSubmit(address()); }
+        public @NativeType("void *") long vkQueueSubmit() { return RMTVulkanFunctions.nvkQueueSubmit(address()); }
         /** @return the value of the {@code vkQueueWaitIdle} field. */
-        @NativeType("void *")
-        public long vkQueueWaitIdle() { return RMTVulkanFunctions.nvkQueueWaitIdle(address()); }
+        public @NativeType("void *") long vkQueueWaitIdle() { return RMTVulkanFunctions.nvkQueueWaitIdle(address()); }
         /** @return the value of the {@code vkCreateQueryPool} field. */
-        @NativeType("void *")
-        public long vkCreateQueryPool() { return RMTVulkanFunctions.nvkCreateQueryPool(address()); }
+        public @NativeType("void *") long vkCreateQueryPool() { return RMTVulkanFunctions.nvkCreateQueryPool(address()); }
         /** @return the value of the {@code vkDestroyQueryPool} field. */
-        @NativeType("void *")
-        public long vkDestroyQueryPool() { return RMTVulkanFunctions.nvkDestroyQueryPool(address()); }
+        public @NativeType("void *") long vkDestroyQueryPool() { return RMTVulkanFunctions.nvkDestroyQueryPool(address()); }
         /** @return the value of the {@code vkResetQueryPool} field. */
-        @NativeType("void *")
-        public long vkResetQueryPool() { return RMTVulkanFunctions.nvkResetQueryPool(address()); }
+        public @NativeType("void *") long vkResetQueryPool() { return RMTVulkanFunctions.nvkResetQueryPool(address()); }
         /** @return the value of the {@code vkGetQueryPoolResults} field. */
-        @NativeType("void *")
-        public long vkGetQueryPoolResults() { return RMTVulkanFunctions.nvkGetQueryPoolResults(address()); }
+        public @NativeType("void *") long vkGetQueryPoolResults() { return RMTVulkanFunctions.nvkGetQueryPoolResults(address()); }
         /** @return the value of the {@code vkCmdWriteTimestamp} field. */
-        @NativeType("void *")
-        public long vkCmdWriteTimestamp() { return RMTVulkanFunctions.nvkCmdWriteTimestamp(address()); }
+        public @NativeType("void *") long vkCmdWriteTimestamp() { return RMTVulkanFunctions.nvkCmdWriteTimestamp(address()); }
         /** @return the value of the {@code vkCreateSemaphore} field. */
-        @NativeType("void *")
-        public long vkCreateSemaphore() { return RMTVulkanFunctions.nvkCreateSemaphore(address()); }
+        public @NativeType("void *") long vkCreateSemaphore() { return RMTVulkanFunctions.nvkCreateSemaphore(address()); }
         /** @return the value of the {@code vkDestroySemaphore} field. */
-        @NativeType("void *")
-        public long vkDestroySemaphore() { return RMTVulkanFunctions.nvkDestroySemaphore(address()); }
+        public @NativeType("void *") long vkDestroySemaphore() { return RMTVulkanFunctions.nvkDestroySemaphore(address()); }
         /** @return the value of the {@code vkSignalSemaphore} field. */
-        @NativeType("void *")
-        public long vkSignalSemaphore() { return RMTVulkanFunctions.nvkSignalSemaphore(address()); }
+        public @NativeType("void *") long vkSignalSemaphore() { return RMTVulkanFunctions.nvkSignalSemaphore(address()); }
         /** @return the value of the {@code vkGetSemaphoreCounterValue} field. */
-        @NativeType("void *")
-        public long vkGetSemaphoreCounterValue() { return RMTVulkanFunctions.nvkGetSemaphoreCounterValue(address()); }
+        public @NativeType("void *") long vkGetSemaphoreCounterValue() { return RMTVulkanFunctions.nvkGetSemaphoreCounterValue(address()); }
         /** @return the value of the {@code vkGetCalibratedTimestampsEXT} field. */
-        @NativeType("void *")
-        public long vkGetCalibratedTimestampsEXT() { return RMTVulkanFunctions.nvkGetCalibratedTimestampsEXT(address()); }
+        public @NativeType("void *") long vkGetCalibratedTimestampsEXT() { return RMTVulkanFunctions.nvkGetCalibratedTimestampsEXT(address()); }
 
         /** Sets the specified value to the {@code vkGetPhysicalDeviceProperties} field. */
         public RMTVulkanFunctions.Buffer vkGetPhysicalDeviceProperties(@NativeType("void *") long value) { RMTVulkanFunctions.nvkGetPhysicalDeviceProperties(address(), value); return this; }

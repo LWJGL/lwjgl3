@@ -14,8 +14,6 @@ import org.lwjgl.system.*;
 
 import static org.lwjgl.system.Checks.*;
 import static org.lwjgl.system.MemoryUtil.*;
-import static org.lwjgl.system.MemoryStack.*;
-
 import static org.lwjgl.vulkan.video.STDVulkanVideoCodecAV1.*;
 
 /**
@@ -39,7 +37,7 @@ public class StdVideoAV1GlobalMotion extends Struct<StdVideoAV1GlobalMotion> imp
         GM_PARAMS;
 
     static {
-        Layout layout = __struct(
+        var layout = __struct(
             __array(1, STD_VIDEO_AV1_NUM_REF_FRAMES),
             __array(4, STD_VIDEO_AV1_GLOBAL_MOTION_PARAMS)
         );
@@ -67,24 +65,21 @@ public class StdVideoAV1GlobalMotion extends Struct<StdVideoAV1GlobalMotion> imp
      * <p>The created instance holds a strong reference to the container object.</p>
      */
     public StdVideoAV1GlobalMotion(ByteBuffer container) {
-        super(memAddress(container), __checkContainer(container, SIZEOF));
+        __checkContainer(container, SIZEOF);
+        super(memAddress(container), container);
     }
 
     @Override
     public int sizeof() { return SIZEOF; }
 
     /** @return a {@link ByteBuffer} view of the {@code GmType} field. */
-    @NativeType("uint8_t[STD_VIDEO_AV1_NUM_REF_FRAMES]")
-    public ByteBuffer GmType() { return nGmType(address()); }
+    public @NativeType("uint8_t[STD_VIDEO_AV1_NUM_REF_FRAMES]") ByteBuffer GmType() { return nGmType(address()); }
     /** @return the value at the specified index of the {@code GmType} field. */
-    @NativeType("uint8_t")
-    public byte GmType(int index) { return nGmType(address(), index); }
+    public @NativeType("uint8_t") byte GmType(int index) { return nGmType(address(), index); }
     /** @return a {@link IntBuffer} view of the {@code gm_params} field. */
-    @NativeType("int32_t[STD_VIDEO_AV1_GLOBAL_MOTION_PARAMS]")
-    public IntBuffer gm_params() { return ngm_params(address()); }
+    public @NativeType("int32_t[STD_VIDEO_AV1_GLOBAL_MOTION_PARAMS]") IntBuffer gm_params() { return ngm_params(address()); }
     /** @return the value at the specified index of the {@code gm_params} field. */
-    @NativeType("int32_t")
-    public int gm_params(int index) { return ngm_params(address(), index); }
+    public @NativeType("int32_t") int gm_params(int index) { return ngm_params(address(), index); }
 
     /** Copies the specified {@link ByteBuffer} to the {@code GmType} field. */
     public StdVideoAV1GlobalMotion GmType(@NativeType("uint8_t[STD_VIDEO_AV1_NUM_REF_FRAMES]") ByteBuffer value) { nGmType(address(), value); return this; }
@@ -102,7 +97,6 @@ public class StdVideoAV1GlobalMotion extends Struct<StdVideoAV1GlobalMotion> imp
     ) {
         GmType(GmType);
         gm_params(gm_params);
-
         return this;
     }
 
@@ -132,7 +126,7 @@ public class StdVideoAV1GlobalMotion extends Struct<StdVideoAV1GlobalMotion> imp
 
     /** Returns a new {@code StdVideoAV1GlobalMotion} instance allocated with {@link BufferUtils}. */
     public static StdVideoAV1GlobalMotion create() {
-        ByteBuffer container = BufferUtils.createByteBuffer(SIZEOF);
+        var container = BufferUtils.createByteBuffer(SIZEOF);
         return new StdVideoAV1GlobalMotion(memAddress(container), container);
     }
 
@@ -170,7 +164,7 @@ public class StdVideoAV1GlobalMotion extends Struct<StdVideoAV1GlobalMotion> imp
      * @param capacity the buffer capacity
      */
     public static StdVideoAV1GlobalMotion.Buffer create(int capacity) {
-        ByteBuffer container = __create(capacity, SIZEOF);
+        var container = __create(capacity, SIZEOF);
         return new Buffer(memAddress(container), container, -1, 0, capacity, capacity);
     }
 
@@ -229,37 +223,33 @@ public class StdVideoAV1GlobalMotion extends Struct<StdVideoAV1GlobalMotion> imp
 
     // -----------------------------------
 
-    /** Unsafe version of {@link #GmType}. */
+    /** Unsafe version of {@link #GmType() GmType}. */
     public static ByteBuffer nGmType(long struct) { return memByteBuffer(struct + StdVideoAV1GlobalMotion.GMTYPE, STD_VIDEO_AV1_NUM_REF_FRAMES); }
     /** Unsafe version of {@link #GmType(int) GmType}. */
-    public static byte nGmType(long struct, int index) {
-        return memGetByte(struct + StdVideoAV1GlobalMotion.GMTYPE + check(index, STD_VIDEO_AV1_NUM_REF_FRAMES) * 1);
-    }
-    /** Unsafe version of {@link #gm_params}. */
+    public static byte nGmType(long struct, int index) { return memGetByte(struct + StdVideoAV1GlobalMotion.GMTYPE + check(index, STD_VIDEO_AV1_NUM_REF_FRAMES) * 1); }
+    /** Unsafe version of {@link #gm_params() gm_params}. */
     public static IntBuffer ngm_params(long struct) { return memIntBuffer(struct + StdVideoAV1GlobalMotion.GM_PARAMS, STD_VIDEO_AV1_GLOBAL_MOTION_PARAMS); }
     /** Unsafe version of {@link #gm_params(int) gm_params}. */
-    public static int ngm_params(long struct, int index) {
-        return memGetInt(struct + StdVideoAV1GlobalMotion.GM_PARAMS + check(index, STD_VIDEO_AV1_GLOBAL_MOTION_PARAMS) * 4);
-    }
+    public static int ngm_params(long struct, int index) { return memGetInt(struct + StdVideoAV1GlobalMotion.GM_PARAMS + check(index, STD_VIDEO_AV1_GLOBAL_MOTION_PARAMS) * 4); }
 
     /** Unsafe version of {@link #GmType(ByteBuffer) GmType}. */
     public static void nGmType(long struct, ByteBuffer value) {
-        if (CHECKS) { checkGT(value, STD_VIDEO_AV1_NUM_REF_FRAMES); }
+        if (CHECKS) {
+            checkGT(value, STD_VIDEO_AV1_NUM_REF_FRAMES);
+        }
         memCopy(memAddress(value), struct + StdVideoAV1GlobalMotion.GMTYPE, value.remaining() * 1);
     }
     /** Unsafe version of {@link #GmType(int, byte) GmType}. */
-    public static void nGmType(long struct, int index, byte value) {
-        memPutByte(struct + StdVideoAV1GlobalMotion.GMTYPE + check(index, STD_VIDEO_AV1_NUM_REF_FRAMES) * 1, value);
-    }
+    public static void nGmType(long struct, int index, byte value) { memPutByte(struct + StdVideoAV1GlobalMotion.GMTYPE + check(index, STD_VIDEO_AV1_NUM_REF_FRAMES) * 1, value); }
     /** Unsafe version of {@link #gm_params(IntBuffer) gm_params}. */
     public static void ngm_params(long struct, IntBuffer value) {
-        if (CHECKS) { checkGT(value, STD_VIDEO_AV1_GLOBAL_MOTION_PARAMS); }
+        if (CHECKS) {
+            checkGT(value, STD_VIDEO_AV1_GLOBAL_MOTION_PARAMS);
+        }
         memCopy(memAddress(value), struct + StdVideoAV1GlobalMotion.GM_PARAMS, value.remaining() * 4);
     }
     /** Unsafe version of {@link #gm_params(int, int) gm_params}. */
-    public static void ngm_params(long struct, int index, int value) {
-        memPutInt(struct + StdVideoAV1GlobalMotion.GM_PARAMS + check(index, STD_VIDEO_AV1_GLOBAL_MOTION_PARAMS) * 4, value);
-    }
+    public static void ngm_params(long struct, int index, int value) { memPutInt(struct + StdVideoAV1GlobalMotion.GM_PARAMS + check(index, STD_VIDEO_AV1_GLOBAL_MOTION_PARAMS) * 4, value); }
 
     // -----------------------------------
 
@@ -305,17 +295,13 @@ public class StdVideoAV1GlobalMotion extends Struct<StdVideoAV1GlobalMotion> imp
         }
 
         /** @return a {@link ByteBuffer} view of the {@code GmType} field. */
-        @NativeType("uint8_t[STD_VIDEO_AV1_NUM_REF_FRAMES]")
-        public ByteBuffer GmType() { return StdVideoAV1GlobalMotion.nGmType(address()); }
+        public @NativeType("uint8_t[STD_VIDEO_AV1_NUM_REF_FRAMES]") ByteBuffer GmType() { return StdVideoAV1GlobalMotion.nGmType(address()); }
         /** @return the value at the specified index of the {@code GmType} field. */
-        @NativeType("uint8_t")
-        public byte GmType(int index) { return StdVideoAV1GlobalMotion.nGmType(address(), index); }
+        public @NativeType("uint8_t") byte GmType(int index) { return StdVideoAV1GlobalMotion.nGmType(address(), index); }
         /** @return a {@link IntBuffer} view of the {@code gm_params} field. */
-        @NativeType("int32_t[STD_VIDEO_AV1_GLOBAL_MOTION_PARAMS]")
-        public IntBuffer gm_params() { return StdVideoAV1GlobalMotion.ngm_params(address()); }
+        public @NativeType("int32_t[STD_VIDEO_AV1_GLOBAL_MOTION_PARAMS]") IntBuffer gm_params() { return StdVideoAV1GlobalMotion.ngm_params(address()); }
         /** @return the value at the specified index of the {@code gm_params} field. */
-        @NativeType("int32_t")
-        public int gm_params(int index) { return StdVideoAV1GlobalMotion.ngm_params(address(), index); }
+        public @NativeType("int32_t") int gm_params(int index) { return StdVideoAV1GlobalMotion.ngm_params(address(), index); }
 
         /** Copies the specified {@link ByteBuffer} to the {@code GmType} field. */
         public StdVideoAV1GlobalMotion.Buffer GmType(@NativeType("uint8_t[STD_VIDEO_AV1_NUM_REF_FRAMES]") ByteBuffer value) { StdVideoAV1GlobalMotion.nGmType(address(), value); return this; }

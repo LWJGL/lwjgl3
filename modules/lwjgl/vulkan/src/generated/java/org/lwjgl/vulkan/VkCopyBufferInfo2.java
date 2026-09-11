@@ -14,7 +14,6 @@ import org.lwjgl.system.*;
 
 import static org.lwjgl.system.Checks.*;
 import static org.lwjgl.system.MemoryUtil.*;
-import static org.lwjgl.system.MemoryStack.*;
 
 /**
  * <pre><code>
@@ -45,7 +44,7 @@ public class VkCopyBufferInfo2 extends Struct<VkCopyBufferInfo2> implements Nati
         PREGIONS;
 
     static {
-        Layout layout = __struct(
+        var layout = __struct(
             __member(4),
             __member(POINTER_SIZE),
             __member(8),
@@ -81,30 +80,25 @@ public class VkCopyBufferInfo2 extends Struct<VkCopyBufferInfo2> implements Nati
      * <p>The created instance holds a strong reference to the container object.</p>
      */
     public VkCopyBufferInfo2(ByteBuffer container) {
-        super(memAddress(container), __checkContainer(container, SIZEOF));
+        __checkContainer(container, SIZEOF);
+        super(memAddress(container), container);
     }
 
     @Override
     public int sizeof() { return SIZEOF; }
 
     /** @return the value of the {@code sType} field. */
-    @NativeType("VkStructureType")
-    public int sType() { return nsType(address()); }
+    public @NativeType("VkStructureType") int sType() { return nsType(address()); }
     /** @return the value of the {@code pNext} field. */
-    @NativeType("void const *")
-    public long pNext() { return npNext(address()); }
+    public @NativeType("void const *") long pNext() { return npNext(address()); }
     /** @return the value of the {@code srcBuffer} field. */
-    @NativeType("VkBuffer")
-    public long srcBuffer() { return nsrcBuffer(address()); }
+    public @NativeType("VkBuffer") long srcBuffer() { return nsrcBuffer(address()); }
     /** @return the value of the {@code dstBuffer} field. */
-    @NativeType("VkBuffer")
-    public long dstBuffer() { return ndstBuffer(address()); }
+    public @NativeType("VkBuffer") long dstBuffer() { return ndstBuffer(address()); }
     /** @return the value of the {@code regionCount} field. */
-    @NativeType("uint32_t")
-    public int regionCount() { return nregionCount(address()); }
+    public @NativeType("uint32_t") int regionCount() { return nregionCount(address()); }
     /** @return a {@link VkBufferCopy2.Buffer} view of the struct array pointed to by the {@code pRegions} field. */
-    @NativeType("VkBufferCopy2 const *")
-    public VkBufferCopy2.Buffer pRegions() { return npRegions(address()); }
+    public @NativeType("VkBufferCopy2 const *") VkBufferCopy2.Buffer pRegions() { return npRegions(address()); }
 
     /** Sets the specified value to the {@code sType} field. */
     public VkCopyBufferInfo2 sType(@NativeType("VkStructureType") int value) { nsType(address(), value); return this; }
@@ -132,7 +126,6 @@ public class VkCopyBufferInfo2 extends Struct<VkCopyBufferInfo2> implements Nati
         srcBuffer(srcBuffer);
         dstBuffer(dstBuffer);
         pRegions(pRegions);
-
         return this;
     }
 
@@ -162,7 +155,7 @@ public class VkCopyBufferInfo2 extends Struct<VkCopyBufferInfo2> implements Nati
 
     /** Returns a new {@code VkCopyBufferInfo2} instance allocated with {@link BufferUtils}. */
     public static VkCopyBufferInfo2 create() {
-        ByteBuffer container = BufferUtils.createByteBuffer(SIZEOF);
+        var container = BufferUtils.createByteBuffer(SIZEOF);
         return new VkCopyBufferInfo2(memAddress(container), container);
     }
 
@@ -200,7 +193,7 @@ public class VkCopyBufferInfo2 extends Struct<VkCopyBufferInfo2> implements Nati
      * @param capacity the buffer capacity
      */
     public static VkCopyBufferInfo2.Buffer create(int capacity) {
-        ByteBuffer container = __create(capacity, SIZEOF);
+        var container = __create(capacity, SIZEOF);
         return new Buffer(memAddress(container), container, -1, 0, capacity, capacity);
     }
 
@@ -259,17 +252,17 @@ public class VkCopyBufferInfo2 extends Struct<VkCopyBufferInfo2> implements Nati
 
     // -----------------------------------
 
-    /** Unsafe version of {@link #sType}. */
+    /** Unsafe version of {@link #sType() sType}. */
     public static int nsType(long struct) { return memGetInt(struct + VkCopyBufferInfo2.STYPE); }
-    /** Unsafe version of {@link #pNext}. */
+    /** Unsafe version of {@link #pNext() pNext}. */
     public static long npNext(long struct) { return memGetAddress(struct + VkCopyBufferInfo2.PNEXT); }
-    /** Unsafe version of {@link #srcBuffer}. */
+    /** Unsafe version of {@link #srcBuffer() srcBuffer}. */
     public static long nsrcBuffer(long struct) { return memGetLong(struct + VkCopyBufferInfo2.SRCBUFFER); }
-    /** Unsafe version of {@link #dstBuffer}. */
+    /** Unsafe version of {@link #dstBuffer() dstBuffer}. */
     public static long ndstBuffer(long struct) { return memGetLong(struct + VkCopyBufferInfo2.DSTBUFFER); }
-    /** Unsafe version of {@link #regionCount}. */
+    /** Unsafe version of {@link #regionCount() regionCount}. */
     public static int nregionCount(long struct) { return memGetInt(struct + VkCopyBufferInfo2.REGIONCOUNT); }
-    /** Unsafe version of {@link #pRegions}. */
+    /** Unsafe version of {@link #pRegions() pRegions}. */
     public static VkBufferCopy2.Buffer npRegions(long struct) { return VkBufferCopy2.create(memGetAddress(struct + VkCopyBufferInfo2.PREGIONS), nregionCount(struct)); }
 
     /** Unsafe version of {@link #sType(int) sType}. */
@@ -283,7 +276,10 @@ public class VkCopyBufferInfo2 extends Struct<VkCopyBufferInfo2> implements Nati
     /** Sets the specified value to the {@code regionCount} field of the specified {@code struct}. */
     public static void nregionCount(long struct, int value) { memPutInt(struct + VkCopyBufferInfo2.REGIONCOUNT, value); }
     /** Unsafe version of {@link #pRegions(VkBufferCopy2.Buffer) pRegions}. */
-    public static void npRegions(long struct, VkBufferCopy2.Buffer value) { memPutAddress(struct + VkCopyBufferInfo2.PREGIONS, value.address()); nregionCount(struct, value.remaining()); }
+    public static void npRegions(long struct, VkBufferCopy2.Buffer value) {
+        memPutAddress(struct + VkCopyBufferInfo2.PREGIONS, value.address());
+        nregionCount(struct, value.remaining());
+    }
 
     /**
      * Validates pointer members that should not be {@code NULL}.
@@ -338,23 +334,17 @@ public class VkCopyBufferInfo2 extends Struct<VkCopyBufferInfo2> implements Nati
         }
 
         /** @return the value of the {@code sType} field. */
-        @NativeType("VkStructureType")
-        public int sType() { return VkCopyBufferInfo2.nsType(address()); }
+        public @NativeType("VkStructureType") int sType() { return VkCopyBufferInfo2.nsType(address()); }
         /** @return the value of the {@code pNext} field. */
-        @NativeType("void const *")
-        public long pNext() { return VkCopyBufferInfo2.npNext(address()); }
+        public @NativeType("void const *") long pNext() { return VkCopyBufferInfo2.npNext(address()); }
         /** @return the value of the {@code srcBuffer} field. */
-        @NativeType("VkBuffer")
-        public long srcBuffer() { return VkCopyBufferInfo2.nsrcBuffer(address()); }
+        public @NativeType("VkBuffer") long srcBuffer() { return VkCopyBufferInfo2.nsrcBuffer(address()); }
         /** @return the value of the {@code dstBuffer} field. */
-        @NativeType("VkBuffer")
-        public long dstBuffer() { return VkCopyBufferInfo2.ndstBuffer(address()); }
+        public @NativeType("VkBuffer") long dstBuffer() { return VkCopyBufferInfo2.ndstBuffer(address()); }
         /** @return the value of the {@code regionCount} field. */
-        @NativeType("uint32_t")
-        public int regionCount() { return VkCopyBufferInfo2.nregionCount(address()); }
+        public @NativeType("uint32_t") int regionCount() { return VkCopyBufferInfo2.nregionCount(address()); }
         /** @return a {@link VkBufferCopy2.Buffer} view of the struct array pointed to by the {@code pRegions} field. */
-        @NativeType("VkBufferCopy2 const *")
-        public VkBufferCopy2.Buffer pRegions() { return VkCopyBufferInfo2.npRegions(address()); }
+        public @NativeType("VkBufferCopy2 const *") VkBufferCopy2.Buffer pRegions() { return VkCopyBufferInfo2.npRegions(address()); }
 
         /** Sets the specified value to the {@code sType} field. */
         public VkCopyBufferInfo2.Buffer sType(@NativeType("VkStructureType") int value) { VkCopyBufferInfo2.nsType(address(), value); return this; }

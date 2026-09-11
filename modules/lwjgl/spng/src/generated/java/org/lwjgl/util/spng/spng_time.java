@@ -13,7 +13,6 @@ import org.lwjgl.*;
 import org.lwjgl.system.*;
 
 import static org.lwjgl.system.MemoryUtil.*;
-import static org.lwjgl.system.MemoryStack.*;
 
 /**
  * <pre>{@code
@@ -45,7 +44,7 @@ public class spng_time extends Struct<spng_time> implements NativeResource {
         SECOND;
 
     static {
-        Layout layout = __struct(
+        var layout = __struct(
             __member(2),
             __member(1),
             __member(1),
@@ -81,30 +80,25 @@ public class spng_time extends Struct<spng_time> implements NativeResource {
      * <p>The created instance holds a strong reference to the container object.</p>
      */
     public spng_time(ByteBuffer container) {
-        super(memAddress(container), __checkContainer(container, SIZEOF));
+        __checkContainer(container, SIZEOF);
+        super(memAddress(container), container);
     }
 
     @Override
     public int sizeof() { return SIZEOF; }
 
     /** @return the value of the {@code year} field. */
-    @NativeType("uint16_t")
-    public short year() { return nyear(address()); }
+    public @NativeType("uint16_t") short year() { return nyear(address()); }
     /** @return the value of the {@code month} field. */
-    @NativeType("uint8_t")
-    public byte month() { return nmonth(address()); }
+    public @NativeType("uint8_t") byte month() { return nmonth(address()); }
     /** @return the value of the {@code day} field. */
-    @NativeType("uint8_t")
-    public byte day() { return nday(address()); }
+    public @NativeType("uint8_t") byte day() { return nday(address()); }
     /** @return the value of the {@code hour} field. */
-    @NativeType("uint8_t")
-    public byte hour() { return nhour(address()); }
+    public @NativeType("uint8_t") byte hour() { return nhour(address()); }
     /** @return the value of the {@code minute} field. */
-    @NativeType("uint8_t")
-    public byte minute() { return nminute(address()); }
+    public @NativeType("uint8_t") byte minute() { return nminute(address()); }
     /** @return the value of the {@code second} field. */
-    @NativeType("uint8_t")
-    public byte second() { return nsecond(address()); }
+    public @NativeType("uint8_t") byte second() { return nsecond(address()); }
 
     /** Sets the specified value to the {@code year} field. */
     public spng_time year(@NativeType("uint16_t") short value) { nyear(address(), value); return this; }
@@ -134,7 +128,6 @@ public class spng_time extends Struct<spng_time> implements NativeResource {
         hour(hour);
         minute(minute);
         second(second);
-
         return this;
     }
 
@@ -164,7 +157,7 @@ public class spng_time extends Struct<spng_time> implements NativeResource {
 
     /** Returns a new {@code spng_time} instance allocated with {@link BufferUtils}. */
     public static spng_time create() {
-        ByteBuffer container = BufferUtils.createByteBuffer(SIZEOF);
+        var container = BufferUtils.createByteBuffer(SIZEOF);
         return new spng_time(memAddress(container), container);
     }
 
@@ -202,7 +195,7 @@ public class spng_time extends Struct<spng_time> implements NativeResource {
      * @param capacity the buffer capacity
      */
     public static spng_time.Buffer create(int capacity) {
-        ByteBuffer container = __create(capacity, SIZEOF);
+        var container = __create(capacity, SIZEOF);
         return new Buffer(memAddress(container), container, -1, 0, capacity, capacity);
     }
 
@@ -261,17 +254,17 @@ public class spng_time extends Struct<spng_time> implements NativeResource {
 
     // -----------------------------------
 
-    /** Unsafe version of {@link #year}. */
+    /** Unsafe version of {@link #year() year}. */
     public static short nyear(long struct) { return memGetShort(struct + spng_time.YEAR); }
-    /** Unsafe version of {@link #month}. */
+    /** Unsafe version of {@link #month() month}. */
     public static byte nmonth(long struct) { return memGetByte(struct + spng_time.MONTH); }
-    /** Unsafe version of {@link #day}. */
+    /** Unsafe version of {@link #day() day}. */
     public static byte nday(long struct) { return memGetByte(struct + spng_time.DAY); }
-    /** Unsafe version of {@link #hour}. */
+    /** Unsafe version of {@link #hour() hour}. */
     public static byte nhour(long struct) { return memGetByte(struct + spng_time.HOUR); }
-    /** Unsafe version of {@link #minute}. */
+    /** Unsafe version of {@link #minute() minute}. */
     public static byte nminute(long struct) { return memGetByte(struct + spng_time.MINUTE); }
-    /** Unsafe version of {@link #second}. */
+    /** Unsafe version of {@link #second() second}. */
     public static byte nsecond(long struct) { return memGetByte(struct + spng_time.SECOND); }
 
     /** Unsafe version of {@link #year(short) year}. */
@@ -331,23 +324,17 @@ public class spng_time extends Struct<spng_time> implements NativeResource {
         }
 
         /** @return the value of the {@code year} field. */
-        @NativeType("uint16_t")
-        public short year() { return spng_time.nyear(address()); }
+        public @NativeType("uint16_t") short year() { return spng_time.nyear(address()); }
         /** @return the value of the {@code month} field. */
-        @NativeType("uint8_t")
-        public byte month() { return spng_time.nmonth(address()); }
+        public @NativeType("uint8_t") byte month() { return spng_time.nmonth(address()); }
         /** @return the value of the {@code day} field. */
-        @NativeType("uint8_t")
-        public byte day() { return spng_time.nday(address()); }
+        public @NativeType("uint8_t") byte day() { return spng_time.nday(address()); }
         /** @return the value of the {@code hour} field. */
-        @NativeType("uint8_t")
-        public byte hour() { return spng_time.nhour(address()); }
+        public @NativeType("uint8_t") byte hour() { return spng_time.nhour(address()); }
         /** @return the value of the {@code minute} field. */
-        @NativeType("uint8_t")
-        public byte minute() { return spng_time.nminute(address()); }
+        public @NativeType("uint8_t") byte minute() { return spng_time.nminute(address()); }
         /** @return the value of the {@code second} field. */
-        @NativeType("uint8_t")
-        public byte second() { return spng_time.nsecond(address()); }
+        public @NativeType("uint8_t") byte second() { return spng_time.nsecond(address()); }
 
         /** Sets the specified value to the {@code year} field. */
         public spng_time.Buffer year(@NativeType("uint16_t") short value) { spng_time.nyear(address(), value); return this; }

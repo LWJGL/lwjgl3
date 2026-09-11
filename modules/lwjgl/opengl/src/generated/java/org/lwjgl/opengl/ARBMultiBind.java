@@ -10,7 +10,6 @@ import org.jspecify.annotations.*;
 import java.nio.*;
 
 import org.lwjgl.*;
-
 import org.lwjgl.system.*;
 
 public class ARBMultiBind {
@@ -29,7 +28,7 @@ public class ARBMultiBind {
     }
 
     /** {@code void glBindBuffersBase(GLenum target, GLuint first, GLsizei count, GLuint const * buffers)} */
-    public static void glBindBuffersBase(@NativeType("GLenum") int target, @NativeType("GLuint") int first, @NativeType("GLuint const *") @Nullable IntBuffer buffers) {
+    public static void glBindBuffersBase(@NativeType("GLenum") int target, @NativeType("GLuint") int first, @Nullable @NativeType("GLuint const *") IntBuffer buffers) {
         GL44C.glBindBuffersBase(target, first, buffers);
     }
 
@@ -41,7 +40,7 @@ public class ARBMultiBind {
     }
 
     /** {@code void glBindBuffersRange(GLenum target, GLuint first, GLsizei count, GLuint const * buffers, GLintptr const * offsets, GLsizeiptr const * sizes)} */
-    public static void glBindBuffersRange(@NativeType("GLenum") int target, @NativeType("GLuint") int first, @NativeType("GLuint const *") @Nullable IntBuffer buffers, @NativeType("GLintptr const *") @Nullable PointerBuffer offsets, @NativeType("GLsizeiptr const *") @Nullable PointerBuffer sizes) {
+    public static void glBindBuffersRange(@NativeType("GLenum") int target, @NativeType("GLuint") int first, @Nullable @NativeType("GLuint const *") IntBuffer buffers, @Nullable @NativeType("GLintptr const *") PointerBuffer offsets, @Nullable @NativeType("GLsizeiptr const *") PointerBuffer sizes) {
         GL44C.glBindBuffersRange(target, first, buffers, offsets, sizes);
     }
 
@@ -53,7 +52,7 @@ public class ARBMultiBind {
     }
 
     /** {@code void glBindTextures(GLuint first, GLsizei count, GLuint const * textures)} */
-    public static void glBindTextures(@NativeType("GLuint") int first, @NativeType("GLuint const *") @Nullable IntBuffer textures) {
+    public static void glBindTextures(@NativeType("GLuint") int first, @Nullable @NativeType("GLuint const *") IntBuffer textures) {
         GL44C.glBindTextures(first, textures);
     }
 
@@ -65,7 +64,7 @@ public class ARBMultiBind {
     }
 
     /** {@code void glBindSamplers(GLuint first, GLsizei count, GLuint const * samplers)} */
-    public static void glBindSamplers(@NativeType("GLuint") int first, @NativeType("GLuint const *") @Nullable IntBuffer samplers) {
+    public static void glBindSamplers(@NativeType("GLuint") int first, @Nullable @NativeType("GLuint const *") IntBuffer samplers) {
         GL44C.glBindSamplers(first, samplers);
     }
 
@@ -77,7 +76,7 @@ public class ARBMultiBind {
     }
 
     /** {@code void glBindImageTextures(GLuint first, GLsizei count, GLuint const * textures)} */
-    public static void glBindImageTextures(@NativeType("GLuint") int first, @NativeType("GLuint const *") @Nullable IntBuffer textures) {
+    public static void glBindImageTextures(@NativeType("GLuint") int first, @Nullable @NativeType("GLuint const *") IntBuffer textures) {
         GL44C.glBindImageTextures(first, textures);
     }
 
@@ -89,37 +88,7 @@ public class ARBMultiBind {
     }
 
     /** {@code void glBindVertexBuffers(GLuint first, GLsizei count, GLuint const * buffers, GLintptr const * offsets, GLsizei const * strides)} */
-    public static void glBindVertexBuffers(@NativeType("GLuint") int first, @NativeType("GLuint const *") @Nullable IntBuffer buffers, @NativeType("GLintptr const *") @Nullable PointerBuffer offsets, @NativeType("GLsizei const *") @Nullable IntBuffer strides) {
-        GL44C.glBindVertexBuffers(first, buffers, offsets, strides);
-    }
-
-    /** {@code void glBindBuffersBase(GLenum target, GLuint first, GLsizei count, GLuint const * buffers)} */
-    public static void glBindBuffersBase(@NativeType("GLenum") int target, @NativeType("GLuint") int first, @NativeType("GLuint const *") int @Nullable [] buffers) {
-        GL44C.glBindBuffersBase(target, first, buffers);
-    }
-
-    /** {@code void glBindBuffersRange(GLenum target, GLuint first, GLsizei count, GLuint const * buffers, GLintptr const * offsets, GLsizeiptr const * sizes)} */
-    public static void glBindBuffersRange(@NativeType("GLenum") int target, @NativeType("GLuint") int first, @NativeType("GLuint const *") int @Nullable [] buffers, @NativeType("GLintptr const *") @Nullable PointerBuffer offsets, @NativeType("GLsizeiptr const *") @Nullable PointerBuffer sizes) {
-        GL44C.glBindBuffersRange(target, first, buffers, offsets, sizes);
-    }
-
-    /** {@code void glBindTextures(GLuint first, GLsizei count, GLuint const * textures)} */
-    public static void glBindTextures(@NativeType("GLuint") int first, @NativeType("GLuint const *") int @Nullable [] textures) {
-        GL44C.glBindTextures(first, textures);
-    }
-
-    /** {@code void glBindSamplers(GLuint first, GLsizei count, GLuint const * samplers)} */
-    public static void glBindSamplers(@NativeType("GLuint") int first, @NativeType("GLuint const *") int @Nullable [] samplers) {
-        GL44C.glBindSamplers(first, samplers);
-    }
-
-    /** {@code void glBindImageTextures(GLuint first, GLsizei count, GLuint const * textures)} */
-    public static void glBindImageTextures(@NativeType("GLuint") int first, @NativeType("GLuint const *") int @Nullable [] textures) {
-        GL44C.glBindImageTextures(first, textures);
-    }
-
-    /** {@code void glBindVertexBuffers(GLuint first, GLsizei count, GLuint const * buffers, GLintptr const * offsets, GLsizei const * strides)} */
-    public static void glBindVertexBuffers(@NativeType("GLuint") int first, @NativeType("GLuint const *") int @Nullable [] buffers, @NativeType("GLintptr const *") @Nullable PointerBuffer offsets, @NativeType("GLsizei const *") int @Nullable [] strides) {
+    public static void glBindVertexBuffers(@NativeType("GLuint") int first, @Nullable @NativeType("GLuint const *") IntBuffer buffers, @Nullable @NativeType("GLintptr const *") PointerBuffer offsets, @Nullable @NativeType("GLsizei const *") IntBuffer strides) {
         GL44C.glBindVertexBuffers(first, buffers, offsets, strides);
     }
 

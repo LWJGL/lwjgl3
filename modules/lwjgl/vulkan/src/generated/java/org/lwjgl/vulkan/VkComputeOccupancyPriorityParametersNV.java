@@ -13,7 +13,6 @@ import org.lwjgl.*;
 import org.lwjgl.system.*;
 
 import static org.lwjgl.system.MemoryUtil.*;
-import static org.lwjgl.system.MemoryStack.*;
 
 /**
  * <pre>{@code
@@ -40,7 +39,7 @@ public class VkComputeOccupancyPriorityParametersNV extends Struct<VkComputeOccu
         OCCUPANCYTHROTTLING;
 
     static {
-        Layout layout = __struct(
+        var layout = __struct(
             __member(4),
             __member(POINTER_SIZE),
             __member(4),
@@ -72,18 +71,17 @@ public class VkComputeOccupancyPriorityParametersNV extends Struct<VkComputeOccu
      * <p>The created instance holds a strong reference to the container object.</p>
      */
     public VkComputeOccupancyPriorityParametersNV(ByteBuffer container) {
-        super(memAddress(container), __checkContainer(container, SIZEOF));
+        __checkContainer(container, SIZEOF);
+        super(memAddress(container), container);
     }
 
     @Override
     public int sizeof() { return SIZEOF; }
 
     /** @return the value of the {@code sType} field. */
-    @NativeType("VkStructureType")
-    public int sType() { return nsType(address()); }
+    public @NativeType("VkStructureType") int sType() { return nsType(address()); }
     /** @return the value of the {@code pNext} field. */
-    @NativeType("void const *")
-    public long pNext() { return npNext(address()); }
+    public @NativeType("void const *") long pNext() { return npNext(address()); }
     /** @return the value of the {@code occupancyPriority} field. */
     public float occupancyPriority() { return noccupancyPriority(address()); }
     /** @return the value of the {@code occupancyThrottling} field. */
@@ -111,7 +109,6 @@ public class VkComputeOccupancyPriorityParametersNV extends Struct<VkComputeOccu
         pNext(pNext);
         occupancyPriority(occupancyPriority);
         occupancyThrottling(occupancyThrottling);
-
         return this;
     }
 
@@ -141,7 +138,7 @@ public class VkComputeOccupancyPriorityParametersNV extends Struct<VkComputeOccu
 
     /** Returns a new {@code VkComputeOccupancyPriorityParametersNV} instance allocated with {@link BufferUtils}. */
     public static VkComputeOccupancyPriorityParametersNV create() {
-        ByteBuffer container = BufferUtils.createByteBuffer(SIZEOF);
+        var container = BufferUtils.createByteBuffer(SIZEOF);
         return new VkComputeOccupancyPriorityParametersNV(memAddress(container), container);
     }
 
@@ -179,7 +176,7 @@ public class VkComputeOccupancyPriorityParametersNV extends Struct<VkComputeOccu
      * @param capacity the buffer capacity
      */
     public static VkComputeOccupancyPriorityParametersNV.Buffer create(int capacity) {
-        ByteBuffer container = __create(capacity, SIZEOF);
+        var container = __create(capacity, SIZEOF);
         return new Buffer(memAddress(container), container, -1, 0, capacity, capacity);
     }
 
@@ -238,13 +235,13 @@ public class VkComputeOccupancyPriorityParametersNV extends Struct<VkComputeOccu
 
     // -----------------------------------
 
-    /** Unsafe version of {@link #sType}. */
+    /** Unsafe version of {@link #sType() sType}. */
     public static int nsType(long struct) { return memGetInt(struct + VkComputeOccupancyPriorityParametersNV.STYPE); }
-    /** Unsafe version of {@link #pNext}. */
+    /** Unsafe version of {@link #pNext() pNext}. */
     public static long npNext(long struct) { return memGetAddress(struct + VkComputeOccupancyPriorityParametersNV.PNEXT); }
-    /** Unsafe version of {@link #occupancyPriority}. */
+    /** Unsafe version of {@link #occupancyPriority() occupancyPriority}. */
     public static float noccupancyPriority(long struct) { return memGetFloat(struct + VkComputeOccupancyPriorityParametersNV.OCCUPANCYPRIORITY); }
-    /** Unsafe version of {@link #occupancyThrottling}. */
+    /** Unsafe version of {@link #occupancyThrottling() occupancyThrottling}. */
     public static float noccupancyThrottling(long struct) { return memGetFloat(struct + VkComputeOccupancyPriorityParametersNV.OCCUPANCYTHROTTLING); }
 
     /** Unsafe version of {@link #sType(int) sType}. */
@@ -300,11 +297,9 @@ public class VkComputeOccupancyPriorityParametersNV extends Struct<VkComputeOccu
         }
 
         /** @return the value of the {@code sType} field. */
-        @NativeType("VkStructureType")
-        public int sType() { return VkComputeOccupancyPriorityParametersNV.nsType(address()); }
+        public @NativeType("VkStructureType") int sType() { return VkComputeOccupancyPriorityParametersNV.nsType(address()); }
         /** @return the value of the {@code pNext} field. */
-        @NativeType("void const *")
-        public long pNext() { return VkComputeOccupancyPriorityParametersNV.npNext(address()); }
+        public @NativeType("void const *") long pNext() { return VkComputeOccupancyPriorityParametersNV.npNext(address()); }
         /** @return the value of the {@code occupancyPriority} field. */
         public float occupancyPriority() { return VkComputeOccupancyPriorityParametersNV.noccupancyPriority(address()); }
         /** @return the value of the {@code occupancyThrottling} field. */

@@ -8,7 +8,6 @@ package org.lwjgl.opengl;
 import java.nio.*;
 
 import org.lwjgl.*;
-
 import org.lwjgl.system.*;
 
 import static org.lwjgl.system.Checks.*;
@@ -58,11 +57,11 @@ public class APPLETextureRange {
     }
 
     /** {@code void glGetTexParameterPointervAPPLE(GLenum target, GLenum pname, void ** params)} */
-    @NativeType("void")
-    public static long glGetTexParameterPointervAPPLE(@NativeType("GLenum") int target, @NativeType("GLenum") int pname) {
-        MemoryStack stack = stackGet(); int stackPointer = stack.getPointer();
+    public static @NativeType("void") long glGetTexParameterPointervAPPLE(@NativeType("GLenum") int target, @NativeType("GLenum") int pname) {
+        var stack = stackGet();
+        var stackPointer = stack.getPointer();
         try {
-            PointerBuffer params = stack.callocPointer(1);
+            var params = stack.callocPointer(1);
             nglGetTexParameterPointervAPPLE(target, pname, memAddress(params));
             return params.get(0);
         } finally {

@@ -5,15 +5,27 @@
  */
 package org.lwjgl.openxr;
 
-import org.lwjgl.*;
+import java.lang.foreign.*;
 
+import org.lwjgl.*;
 import org.lwjgl.system.*;
+import org.lwjgl.system.ffm.*;
 
 import static org.lwjgl.system.Checks.*;
-import static org.lwjgl.system.JNI.*;
 import static org.lwjgl.system.MemoryUtil.*;
+import static org.lwjgl.system.ffm.FFM.*;
 
 public class FBEyeTrackingSocial {
+
+    public static final Binding $ = ffmGenerate(Binding.class, XR.LIBRARY_CONFIG);
+
+    @FFMFunctionAddress
+    @FFMPrefix("xr")
+    public interface Binding {
+        int CreateEyeTrackerFB(MemorySegment __functionAddress, @FFMPointer long session, @FFMPointer long createInfo, @FFMPointer long eyeTracker);
+        int DestroyEyeTrackerFB(MemorySegment __functionAddress, @FFMPointer long eyeTracker);
+        int GetEyeGazesFB(MemorySegment __functionAddress, @FFMPointer long eyeTracker, @FFMPointer long gazeInfo, @FFMPointer long eyeGazes);
+    }
 
     public static final int XR_FB_eye_tracking_social_SPEC_VERSION = 1;
 
@@ -40,16 +52,12 @@ public class FBEyeTrackingSocial {
 
     /** {@code XrResult xrCreateEyeTrackerFB(XrSession session, XrEyeTrackerCreateInfoFB const * createInfo, XrEyeTrackerFB * eyeTracker)} */
     public static int nxrCreateEyeTrackerFB(XrSession session, long createInfo, long eyeTracker) {
-        long __functionAddress = session.getCapabilities().xrCreateEyeTrackerFB;
-        if (CHECKS) {
-            check(__functionAddress);
-        }
-        return callPPPI(session.address(), createInfo, eyeTracker, __functionAddress);
+        var __functionAddress = session.capabilities().xrCreateEyeTrackerFB;
+        return $.CreateEyeTrackerFB(__functionAddress, session.address(), createInfo, eyeTracker);
     }
 
     /** {@code XrResult xrCreateEyeTrackerFB(XrSession session, XrEyeTrackerCreateInfoFB const * createInfo, XrEyeTrackerFB * eyeTracker)} */
-    @NativeType("XrResult")
-    public static int xrCreateEyeTrackerFB(XrSession session, @NativeType("XrEyeTrackerCreateInfoFB const *") XrEyeTrackerCreateInfoFB createInfo, @NativeType("XrEyeTrackerFB *") PointerBuffer eyeTracker) {
+    public static @NativeType("XrResult") int xrCreateEyeTrackerFB(XrSession session, @NativeType("XrEyeTrackerCreateInfoFB const *") XrEyeTrackerCreateInfoFB createInfo, @NativeType("XrEyeTrackerFB *") PointerBuffer eyeTracker) {
         if (CHECKS) {
             check(eyeTracker, 1);
         }
@@ -59,30 +67,24 @@ public class FBEyeTrackingSocial {
     // --- [ xrDestroyEyeTrackerFB ] ---
 
     /** {@code XrResult xrDestroyEyeTrackerFB(XrEyeTrackerFB eyeTracker)} */
-    @NativeType("XrResult")
-    public static int xrDestroyEyeTrackerFB(XrEyeTrackerFB eyeTracker) {
-        long __functionAddress = eyeTracker.getCapabilities().xrDestroyEyeTrackerFB;
-        if (CHECKS) {
-            check(__functionAddress);
-        }
-        return callPI(eyeTracker.address(), __functionAddress);
+    public static @NativeType("XrResult") int xrDestroyEyeTrackerFB(XrEyeTrackerFB eyeTracker) {
+        var __functionAddress = eyeTracker.capabilities().xrDestroyEyeTrackerFB;
+        return $.DestroyEyeTrackerFB(__functionAddress, eyeTracker.address());
     }
 
     // --- [ xrGetEyeGazesFB ] ---
 
     /** {@code XrResult xrGetEyeGazesFB(XrEyeTrackerFB eyeTracker, XrEyeGazesInfoFB const * gazeInfo, XrEyeGazesFB * eyeGazes)} */
     public static int nxrGetEyeGazesFB(XrEyeTrackerFB eyeTracker, long gazeInfo, long eyeGazes) {
-        long __functionAddress = eyeTracker.getCapabilities().xrGetEyeGazesFB;
+        var __functionAddress = eyeTracker.capabilities().xrGetEyeGazesFB;
         if (CHECKS) {
-            check(__functionAddress);
             XrEyeGazesInfoFB.validate(gazeInfo);
         }
-        return callPPPI(eyeTracker.address(), gazeInfo, eyeGazes, __functionAddress);
+        return $.GetEyeGazesFB(__functionAddress, eyeTracker.address(), gazeInfo, eyeGazes);
     }
 
     /** {@code XrResult xrGetEyeGazesFB(XrEyeTrackerFB eyeTracker, XrEyeGazesInfoFB const * gazeInfo, XrEyeGazesFB * eyeGazes)} */
-    @NativeType("XrResult")
-    public static int xrGetEyeGazesFB(XrEyeTrackerFB eyeTracker, @NativeType("XrEyeGazesInfoFB const *") XrEyeGazesInfoFB gazeInfo, @NativeType("XrEyeGazesFB *") XrEyeGazesFB eyeGazes) {
+    public static @NativeType("XrResult") int xrGetEyeGazesFB(XrEyeTrackerFB eyeTracker, @NativeType("XrEyeGazesInfoFB const *") XrEyeGazesInfoFB gazeInfo, @NativeType("XrEyeGazesFB *") XrEyeGazesFB eyeGazes) {
         return nxrGetEyeGazesFB(eyeTracker, gazeInfo.address(), eyeGazes.address());
     }
 

@@ -13,7 +13,6 @@ import org.lwjgl.*;
 import org.lwjgl.system.*;
 
 import static org.lwjgl.system.MemoryUtil.*;
-import static org.lwjgl.system.MemoryStack.*;
 
 /**
  * <pre><code>
@@ -42,7 +41,7 @@ public class VkDescriptorMappingSourceConstantOffsetEXT extends Struct<VkDescrip
         SAMPLERHEAPARRAYSTRIDE;
 
     static {
-        Layout layout = __struct(
+        var layout = __struct(
             __member(4),
             __member(4),
             __member(POINTER_SIZE),
@@ -76,27 +75,23 @@ public class VkDescriptorMappingSourceConstantOffsetEXT extends Struct<VkDescrip
      * <p>The created instance holds a strong reference to the container object.</p>
      */
     public VkDescriptorMappingSourceConstantOffsetEXT(ByteBuffer container) {
-        super(memAddress(container), __checkContainer(container, SIZEOF));
+        __checkContainer(container, SIZEOF);
+        super(memAddress(container), container);
     }
 
     @Override
     public int sizeof() { return SIZEOF; }
 
     /** @return the value of the {@code heapOffset} field. */
-    @NativeType("uint32_t")
-    public int heapOffset() { return nheapOffset(address()); }
+    public @NativeType("uint32_t") int heapOffset() { return nheapOffset(address()); }
     /** @return the value of the {@code heapArrayStride} field. */
-    @NativeType("uint32_t")
-    public int heapArrayStride() { return nheapArrayStride(address()); }
+    public @NativeType("uint32_t") int heapArrayStride() { return nheapArrayStride(address()); }
     /** @return a {@link VkSamplerCreateInfo} view of the struct pointed to by the {@code pEmbeddedSampler} field. */
-    @NativeType("VkSamplerCreateInfo const *")
-    public @Nullable VkSamplerCreateInfo pEmbeddedSampler() { return npEmbeddedSampler(address()); }
+    public @Nullable @NativeType("VkSamplerCreateInfo const *") VkSamplerCreateInfo pEmbeddedSampler() { return npEmbeddedSampler(address()); }
     /** @return the value of the {@code samplerHeapOffset} field. */
-    @NativeType("uint32_t")
-    public int samplerHeapOffset() { return nsamplerHeapOffset(address()); }
+    public @NativeType("uint32_t") int samplerHeapOffset() { return nsamplerHeapOffset(address()); }
     /** @return the value of the {@code samplerHeapArrayStride} field. */
-    @NativeType("uint32_t")
-    public int samplerHeapArrayStride() { return nsamplerHeapArrayStride(address()); }
+    public @NativeType("uint32_t") int samplerHeapArrayStride() { return nsamplerHeapArrayStride(address()); }
 
     /** Sets the specified value to the {@code heapOffset} field. */
     public VkDescriptorMappingSourceConstantOffsetEXT heapOffset(@NativeType("uint32_t") int value) { nheapOffset(address(), value); return this; }
@@ -122,7 +117,6 @@ public class VkDescriptorMappingSourceConstantOffsetEXT extends Struct<VkDescrip
         pEmbeddedSampler(pEmbeddedSampler);
         samplerHeapOffset(samplerHeapOffset);
         samplerHeapArrayStride(samplerHeapArrayStride);
-
         return this;
     }
 
@@ -152,7 +146,7 @@ public class VkDescriptorMappingSourceConstantOffsetEXT extends Struct<VkDescrip
 
     /** Returns a new {@code VkDescriptorMappingSourceConstantOffsetEXT} instance allocated with {@link BufferUtils}. */
     public static VkDescriptorMappingSourceConstantOffsetEXT create() {
-        ByteBuffer container = BufferUtils.createByteBuffer(SIZEOF);
+        var container = BufferUtils.createByteBuffer(SIZEOF);
         return new VkDescriptorMappingSourceConstantOffsetEXT(memAddress(container), container);
     }
 
@@ -190,7 +184,7 @@ public class VkDescriptorMappingSourceConstantOffsetEXT extends Struct<VkDescrip
      * @param capacity the buffer capacity
      */
     public static VkDescriptorMappingSourceConstantOffsetEXT.Buffer create(int capacity) {
-        ByteBuffer container = __create(capacity, SIZEOF);
+        var container = __create(capacity, SIZEOF);
         return new Buffer(memAddress(container), container, -1, 0, capacity, capacity);
     }
 
@@ -249,15 +243,15 @@ public class VkDescriptorMappingSourceConstantOffsetEXT extends Struct<VkDescrip
 
     // -----------------------------------
 
-    /** Unsafe version of {@link #heapOffset}. */
+    /** Unsafe version of {@link #heapOffset() heapOffset}. */
     public static int nheapOffset(long struct) { return memGetInt(struct + VkDescriptorMappingSourceConstantOffsetEXT.HEAPOFFSET); }
-    /** Unsafe version of {@link #heapArrayStride}. */
+    /** Unsafe version of {@link #heapArrayStride() heapArrayStride}. */
     public static int nheapArrayStride(long struct) { return memGetInt(struct + VkDescriptorMappingSourceConstantOffsetEXT.HEAPARRAYSTRIDE); }
-    /** Unsafe version of {@link #pEmbeddedSampler}. */
+    /** Unsafe version of {@link #pEmbeddedSampler() pEmbeddedSampler}. */
     public static @Nullable VkSamplerCreateInfo npEmbeddedSampler(long struct) { return VkSamplerCreateInfo.createSafe(memGetAddress(struct + VkDescriptorMappingSourceConstantOffsetEXT.PEMBEDDEDSAMPLER)); }
-    /** Unsafe version of {@link #samplerHeapOffset}. */
+    /** Unsafe version of {@link #samplerHeapOffset() samplerHeapOffset}. */
     public static int nsamplerHeapOffset(long struct) { return memGetInt(struct + VkDescriptorMappingSourceConstantOffsetEXT.SAMPLERHEAPOFFSET); }
-    /** Unsafe version of {@link #samplerHeapArrayStride}. */
+    /** Unsafe version of {@link #samplerHeapArrayStride() samplerHeapArrayStride}. */
     public static int nsamplerHeapArrayStride(long struct) { return memGetInt(struct + VkDescriptorMappingSourceConstantOffsetEXT.SAMPLERHEAPARRAYSTRIDE); }
 
     /** Unsafe version of {@link #heapOffset(int) heapOffset}. */
@@ -315,20 +309,15 @@ public class VkDescriptorMappingSourceConstantOffsetEXT extends Struct<VkDescrip
         }
 
         /** @return the value of the {@code heapOffset} field. */
-        @NativeType("uint32_t")
-        public int heapOffset() { return VkDescriptorMappingSourceConstantOffsetEXT.nheapOffset(address()); }
+        public @NativeType("uint32_t") int heapOffset() { return VkDescriptorMappingSourceConstantOffsetEXT.nheapOffset(address()); }
         /** @return the value of the {@code heapArrayStride} field. */
-        @NativeType("uint32_t")
-        public int heapArrayStride() { return VkDescriptorMappingSourceConstantOffsetEXT.nheapArrayStride(address()); }
+        public @NativeType("uint32_t") int heapArrayStride() { return VkDescriptorMappingSourceConstantOffsetEXT.nheapArrayStride(address()); }
         /** @return a {@link VkSamplerCreateInfo} view of the struct pointed to by the {@code pEmbeddedSampler} field. */
-        @NativeType("VkSamplerCreateInfo const *")
-        public @Nullable VkSamplerCreateInfo pEmbeddedSampler() { return VkDescriptorMappingSourceConstantOffsetEXT.npEmbeddedSampler(address()); }
+        public @Nullable @NativeType("VkSamplerCreateInfo const *") VkSamplerCreateInfo pEmbeddedSampler() { return VkDescriptorMappingSourceConstantOffsetEXT.npEmbeddedSampler(address()); }
         /** @return the value of the {@code samplerHeapOffset} field. */
-        @NativeType("uint32_t")
-        public int samplerHeapOffset() { return VkDescriptorMappingSourceConstantOffsetEXT.nsamplerHeapOffset(address()); }
+        public @NativeType("uint32_t") int samplerHeapOffset() { return VkDescriptorMappingSourceConstantOffsetEXT.nsamplerHeapOffset(address()); }
         /** @return the value of the {@code samplerHeapArrayStride} field. */
-        @NativeType("uint32_t")
-        public int samplerHeapArrayStride() { return VkDescriptorMappingSourceConstantOffsetEXT.nsamplerHeapArrayStride(address()); }
+        public @NativeType("uint32_t") int samplerHeapArrayStride() { return VkDescriptorMappingSourceConstantOffsetEXT.nsamplerHeapArrayStride(address()); }
 
         /** Sets the specified value to the {@code heapOffset} field. */
         public VkDescriptorMappingSourceConstantOffsetEXT.Buffer heapOffset(@NativeType("uint32_t") int value) { VkDescriptorMappingSourceConstantOffsetEXT.nheapOffset(address(), value); return this; }

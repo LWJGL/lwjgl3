@@ -51,7 +51,7 @@ public class FT_SVG_Document extends Struct<FT_SVG_Document> {
         FT_Matrix.createSafe(NULL);
         FT_Vector.createSafe(NULL);
 
-        Layout layout = __struct(
+        var layout = __struct(
             __member(POINTER_SIZE),
             __member(CLONG_SIZE),
             __member(FT_Size_Metrics.SIZEOF, FT_Size_Metrics.ALIGNOF),
@@ -91,29 +91,25 @@ public class FT_SVG_Document extends Struct<FT_SVG_Document> {
      * <p>The created instance holds a strong reference to the container object.</p>
      */
     public FT_SVG_Document(ByteBuffer container) {
-        super(memAddress(container), __checkContainer(container, SIZEOF));
+        __checkContainer(container, SIZEOF);
+        super(memAddress(container), container);
     }
 
     @Override
     public int sizeof() { return SIZEOF; }
 
     /** @return a {@link ByteBuffer} view of the data pointed to by the {@code svg_document} field. */
-    @NativeType("FT_Byte *")
-    public ByteBuffer svg_document() { return nsvg_document(address()); }
+    public @NativeType("FT_Byte *") ByteBuffer svg_document() { return nsvg_document(address()); }
     /** @return the value of the {@code svg_document_length} field. */
-    @NativeType("FT_ULong")
-    public long svg_document_length() { return nsvg_document_length(address()); }
+    public @NativeType("FT_ULong") long svg_document_length() { return nsvg_document_length(address()); }
     /** @return a {@link FT_Size_Metrics} view of the {@code metrics} field. */
     public FT_Size_Metrics metrics() { return nmetrics(address()); }
     /** @return the value of the {@code units_per_EM} field. */
-    @NativeType("FT_UShort")
-    public short units_per_EM() { return nunits_per_EM(address()); }
+    public @NativeType("FT_UShort") short units_per_EM() { return nunits_per_EM(address()); }
     /** @return the value of the {@code start_glyph_id} field. */
-    @NativeType("FT_UShort")
-    public short start_glyph_id() { return nstart_glyph_id(address()); }
+    public @NativeType("FT_UShort") short start_glyph_id() { return nstart_glyph_id(address()); }
     /** @return the value of the {@code end_glyph_id} field. */
-    @NativeType("FT_UShort")
-    public short end_glyph_id() { return nend_glyph_id(address()); }
+    public @NativeType("FT_UShort") short end_glyph_id() { return nend_glyph_id(address()); }
     /** @return a {@link FT_Matrix} view of the {@code transform} field. */
     public FT_Matrix transform() { return ntransform(address()); }
     /** @return a {@link FT_Vector} view of the {@code delta} field. */
@@ -150,19 +146,19 @@ public class FT_SVG_Document extends Struct<FT_SVG_Document> {
 
     /** Unsafe version of {@link #svg_document() svg_document}. */
     public static ByteBuffer nsvg_document(long struct) { return memByteBuffer(memGetAddress(struct + FT_SVG_Document.SVG_DOCUMENT), (int)nsvg_document_length(struct)); }
-    /** Unsafe version of {@link #svg_document_length}. */
-    public static long nsvg_document_length(long struct) { return memGetCLong(struct + FT_SVG_Document.SVG_DOCUMENT_LENGTH); }
-    /** Unsafe version of {@link #metrics}. */
+    /** Unsafe version of {@link #svg_document_length() svg_document_length}. */
+    public static long nsvg_document_length(long struct) { return memGetCULong(struct + FT_SVG_Document.SVG_DOCUMENT_LENGTH); }
+    /** Unsafe version of {@link #metrics() metrics}. */
     public static FT_Size_Metrics nmetrics(long struct) { return FT_Size_Metrics.create(struct + FT_SVG_Document.METRICS); }
-    /** Unsafe version of {@link #units_per_EM}. */
+    /** Unsafe version of {@link #units_per_EM() units_per_EM}. */
     public static short nunits_per_EM(long struct) { return memGetShort(struct + FT_SVG_Document.UNITS_PER_EM); }
-    /** Unsafe version of {@link #start_glyph_id}. */
+    /** Unsafe version of {@link #start_glyph_id() start_glyph_id}. */
     public static short nstart_glyph_id(long struct) { return memGetShort(struct + FT_SVG_Document.START_GLYPH_ID); }
-    /** Unsafe version of {@link #end_glyph_id}. */
+    /** Unsafe version of {@link #end_glyph_id() end_glyph_id}. */
     public static short nend_glyph_id(long struct) { return memGetShort(struct + FT_SVG_Document.END_GLYPH_ID); }
-    /** Unsafe version of {@link #transform}. */
+    /** Unsafe version of {@link #transform() transform}. */
     public static FT_Matrix ntransform(long struct) { return FT_Matrix.create(struct + FT_SVG_Document.TRANSFORM); }
-    /** Unsafe version of {@link #delta}. */
+    /** Unsafe version of {@link #delta() delta}. */
     public static FT_Vector ndelta(long struct) { return FT_Vector.create(struct + FT_SVG_Document.DELTA); }
 
     // -----------------------------------
@@ -209,22 +205,17 @@ public class FT_SVG_Document extends Struct<FT_SVG_Document> {
         }
 
         /** @return a {@link ByteBuffer} view of the data pointed to by the {@code svg_document} field. */
-        @NativeType("FT_Byte *")
-        public ByteBuffer svg_document() { return FT_SVG_Document.nsvg_document(address()); }
+        public @NativeType("FT_Byte *") ByteBuffer svg_document() { return FT_SVG_Document.nsvg_document(address()); }
         /** @return the value of the {@code svg_document_length} field. */
-        @NativeType("FT_ULong")
-        public long svg_document_length() { return FT_SVG_Document.nsvg_document_length(address()); }
+        public @NativeType("FT_ULong") long svg_document_length() { return FT_SVG_Document.nsvg_document_length(address()); }
         /** @return a {@link FT_Size_Metrics} view of the {@code metrics} field. */
         public FT_Size_Metrics metrics() { return FT_SVG_Document.nmetrics(address()); }
         /** @return the value of the {@code units_per_EM} field. */
-        @NativeType("FT_UShort")
-        public short units_per_EM() { return FT_SVG_Document.nunits_per_EM(address()); }
+        public @NativeType("FT_UShort") short units_per_EM() { return FT_SVG_Document.nunits_per_EM(address()); }
         /** @return the value of the {@code start_glyph_id} field. */
-        @NativeType("FT_UShort")
-        public short start_glyph_id() { return FT_SVG_Document.nstart_glyph_id(address()); }
+        public @NativeType("FT_UShort") short start_glyph_id() { return FT_SVG_Document.nstart_glyph_id(address()); }
         /** @return the value of the {@code end_glyph_id} field. */
-        @NativeType("FT_UShort")
-        public short end_glyph_id() { return FT_SVG_Document.nend_glyph_id(address()); }
+        public @NativeType("FT_UShort") short end_glyph_id() { return FT_SVG_Document.nend_glyph_id(address()); }
         /** @return a {@link FT_Matrix} view of the {@code transform} field. */
         public FT_Matrix transform() { return FT_SVG_Document.ntransform(address()); }
         /** @return a {@link FT_Vector} view of the {@code delta} field. */

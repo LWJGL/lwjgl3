@@ -13,7 +13,6 @@ import org.lwjgl.*;
 import org.lwjgl.system.*;
 
 import static org.lwjgl.system.MemoryUtil.*;
-import static org.lwjgl.system.MemoryStack.*;
 
 /**
  * <pre>{@code
@@ -67,7 +66,6 @@ public class VkPhysicalDeviceGlobalPriorityQueryFeaturesKHR extends VkPhysicalDe
         sType(sType);
         pNext(pNext);
         globalPriorityQuery(globalPriorityQuery);
-
         return this;
     }
 
@@ -97,7 +95,7 @@ public class VkPhysicalDeviceGlobalPriorityQueryFeaturesKHR extends VkPhysicalDe
 
     /** Returns a new {@code VkPhysicalDeviceGlobalPriorityQueryFeaturesKHR} instance allocated with {@link BufferUtils}. */
     public static VkPhysicalDeviceGlobalPriorityQueryFeaturesKHR create() {
-        ByteBuffer container = BufferUtils.createByteBuffer(SIZEOF);
+        var container = BufferUtils.createByteBuffer(SIZEOF);
         return new VkPhysicalDeviceGlobalPriorityQueryFeaturesKHR(memAddress(container), container);
     }
 
@@ -135,7 +133,7 @@ public class VkPhysicalDeviceGlobalPriorityQueryFeaturesKHR extends VkPhysicalDe
      * @param capacity the buffer capacity
      */
     public static VkPhysicalDeviceGlobalPriorityQueryFeaturesKHR.Buffer create(int capacity) {
-        ByteBuffer container = __create(capacity, SIZEOF);
+        var container = __create(capacity, SIZEOF);
         return new Buffer(memAddress(container), container, -1, 0, capacity, capacity);
     }
 

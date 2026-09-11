@@ -13,7 +13,6 @@ import org.lwjgl.*;
 import org.lwjgl.system.*;
 
 import static org.lwjgl.system.MemoryUtil.*;
-import static org.lwjgl.system.MemoryStack.*;
 
 /**
  * <pre>{@code
@@ -64,7 +63,6 @@ public class VkExternalSemaphorePropertiesKHR extends VkExternalSemaphorePropert
     ) {
         sType(sType);
         pNext(pNext);
-
         return this;
     }
 
@@ -94,7 +92,7 @@ public class VkExternalSemaphorePropertiesKHR extends VkExternalSemaphorePropert
 
     /** Returns a new {@code VkExternalSemaphorePropertiesKHR} instance allocated with {@link BufferUtils}. */
     public static VkExternalSemaphorePropertiesKHR create() {
-        ByteBuffer container = BufferUtils.createByteBuffer(SIZEOF);
+        var container = BufferUtils.createByteBuffer(SIZEOF);
         return new VkExternalSemaphorePropertiesKHR(memAddress(container), container);
     }
 
@@ -132,7 +130,7 @@ public class VkExternalSemaphorePropertiesKHR extends VkExternalSemaphorePropert
      * @param capacity the buffer capacity
      */
     public static VkExternalSemaphorePropertiesKHR.Buffer create(int capacity) {
-        ByteBuffer container = __create(capacity, SIZEOF);
+        var container = __create(capacity, SIZEOF);
         return new Buffer(memAddress(container), container, -1, 0, capacity, capacity);
     }
 

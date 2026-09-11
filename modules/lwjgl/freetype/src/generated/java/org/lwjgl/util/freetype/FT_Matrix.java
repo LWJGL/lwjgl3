@@ -13,7 +13,6 @@ import org.lwjgl.*;
 import org.lwjgl.system.*;
 
 import static org.lwjgl.system.MemoryUtil.*;
-import static org.lwjgl.system.MemoryStack.*;
 
 /**
  * <pre>{@code
@@ -40,7 +39,7 @@ public class FT_Matrix extends Struct<FT_Matrix> implements NativeResource {
         YY;
 
     static {
-        Layout layout = __struct(
+        var layout = __struct(
             __member(CLONG_SIZE),
             __member(CLONG_SIZE),
             __member(CLONG_SIZE),
@@ -72,24 +71,21 @@ public class FT_Matrix extends Struct<FT_Matrix> implements NativeResource {
      * <p>The created instance holds a strong reference to the container object.</p>
      */
     public FT_Matrix(ByteBuffer container) {
-        super(memAddress(container), __checkContainer(container, SIZEOF));
+        __checkContainer(container, SIZEOF);
+        super(memAddress(container), container);
     }
 
     @Override
     public int sizeof() { return SIZEOF; }
 
     /** @return the value of the {@code xx} field. */
-    @NativeType("FT_Fixed")
-    public long xx() { return nxx(address()); }
+    public @NativeType("FT_Fixed") long xx() { return nxx(address()); }
     /** @return the value of the {@code xy} field. */
-    @NativeType("FT_Fixed")
-    public long xy() { return nxy(address()); }
+    public @NativeType("FT_Fixed") long xy() { return nxy(address()); }
     /** @return the value of the {@code yx} field. */
-    @NativeType("FT_Fixed")
-    public long yx() { return nyx(address()); }
+    public @NativeType("FT_Fixed") long yx() { return nyx(address()); }
     /** @return the value of the {@code yy} field. */
-    @NativeType("FT_Fixed")
-    public long yy() { return nyy(address()); }
+    public @NativeType("FT_Fixed") long yy() { return nyy(address()); }
 
     /** Sets the specified value to the {@code xx} field. */
     public FT_Matrix xx(@NativeType("FT_Fixed") long value) { nxx(address(), value); return this; }
@@ -111,7 +107,6 @@ public class FT_Matrix extends Struct<FT_Matrix> implements NativeResource {
         xy(xy);
         yx(yx);
         yy(yy);
-
         return this;
     }
 
@@ -141,7 +136,7 @@ public class FT_Matrix extends Struct<FT_Matrix> implements NativeResource {
 
     /** Returns a new {@code FT_Matrix} instance allocated with {@link BufferUtils}. */
     public static FT_Matrix create() {
-        ByteBuffer container = BufferUtils.createByteBuffer(SIZEOF);
+        var container = BufferUtils.createByteBuffer(SIZEOF);
         return new FT_Matrix(memAddress(container), container);
     }
 
@@ -179,7 +174,7 @@ public class FT_Matrix extends Struct<FT_Matrix> implements NativeResource {
      * @param capacity the buffer capacity
      */
     public static FT_Matrix.Buffer create(int capacity) {
-        ByteBuffer container = __create(capacity, SIZEOF);
+        var container = __create(capacity, SIZEOF);
         return new Buffer(memAddress(container), container, -1, 0, capacity, capacity);
     }
 
@@ -238,13 +233,13 @@ public class FT_Matrix extends Struct<FT_Matrix> implements NativeResource {
 
     // -----------------------------------
 
-    /** Unsafe version of {@link #xx}. */
+    /** Unsafe version of {@link #xx() xx}. */
     public static long nxx(long struct) { return memGetCLong(struct + FT_Matrix.XX); }
-    /** Unsafe version of {@link #xy}. */
+    /** Unsafe version of {@link #xy() xy}. */
     public static long nxy(long struct) { return memGetCLong(struct + FT_Matrix.XY); }
-    /** Unsafe version of {@link #yx}. */
+    /** Unsafe version of {@link #yx() yx}. */
     public static long nyx(long struct) { return memGetCLong(struct + FT_Matrix.YX); }
-    /** Unsafe version of {@link #yy}. */
+    /** Unsafe version of {@link #yy() yy}. */
     public static long nyy(long struct) { return memGetCLong(struct + FT_Matrix.YY); }
 
     /** Unsafe version of {@link #xx(long) xx}. */
@@ -300,17 +295,13 @@ public class FT_Matrix extends Struct<FT_Matrix> implements NativeResource {
         }
 
         /** @return the value of the {@code xx} field. */
-        @NativeType("FT_Fixed")
-        public long xx() { return FT_Matrix.nxx(address()); }
+        public @NativeType("FT_Fixed") long xx() { return FT_Matrix.nxx(address()); }
         /** @return the value of the {@code xy} field. */
-        @NativeType("FT_Fixed")
-        public long xy() { return FT_Matrix.nxy(address()); }
+        public @NativeType("FT_Fixed") long xy() { return FT_Matrix.nxy(address()); }
         /** @return the value of the {@code yx} field. */
-        @NativeType("FT_Fixed")
-        public long yx() { return FT_Matrix.nyx(address()); }
+        public @NativeType("FT_Fixed") long yx() { return FT_Matrix.nyx(address()); }
         /** @return the value of the {@code yy} field. */
-        @NativeType("FT_Fixed")
-        public long yy() { return FT_Matrix.nyy(address()); }
+        public @NativeType("FT_Fixed") long yy() { return FT_Matrix.nyy(address()); }
 
         /** Sets the specified value to the {@code xx} field. */
         public FT_Matrix.Buffer xx(@NativeType("FT_Fixed") long value) { FT_Matrix.nxx(address(), value); return this; }

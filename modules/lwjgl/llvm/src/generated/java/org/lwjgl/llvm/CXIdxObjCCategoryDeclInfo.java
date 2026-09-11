@@ -43,7 +43,7 @@ public class CXIdxObjCCategoryDeclInfo extends Struct<CXIdxObjCCategoryDeclInfo>
         CXCursor.createSafe(NULL);
         CXIdxLoc.createSafe(NULL);
 
-        Layout layout = __struct(
+        var layout = __struct(
             __member(POINTER_SIZE),
             __member(POINTER_SIZE),
             __member(CXCursor.SIZEOF, CXCursor.ALIGNOF),
@@ -77,25 +77,23 @@ public class CXIdxObjCCategoryDeclInfo extends Struct<CXIdxObjCCategoryDeclInfo>
      * <p>The created instance holds a strong reference to the container object.</p>
      */
     public CXIdxObjCCategoryDeclInfo(ByteBuffer container) {
-        super(memAddress(container), __checkContainer(container, SIZEOF));
+        __checkContainer(container, SIZEOF);
+        super(memAddress(container), container);
     }
 
     @Override
     public int sizeof() { return SIZEOF; }
 
     /** @return a {@link CXIdxObjCContainerDeclInfo} view of the struct pointed to by the {@code containerInfo} field. */
-    @NativeType("CXIdxObjCContainerDeclInfo const *")
-    public CXIdxObjCContainerDeclInfo containerInfo() { return ncontainerInfo(address()); }
+    public @NativeType("CXIdxObjCContainerDeclInfo const *") CXIdxObjCContainerDeclInfo containerInfo() { return ncontainerInfo(address()); }
     /** @return a {@link CXIdxEntityInfo} view of the struct pointed to by the {@code objcClass} field. */
-    @NativeType("CXIdxEntityInfo const *")
-    public CXIdxEntityInfo objcClass() { return nobjcClass(address()); }
+    public @NativeType("CXIdxEntityInfo const *") CXIdxEntityInfo objcClass() { return nobjcClass(address()); }
     /** @return a {@link CXCursor} view of the {@code classCursor} field. */
     public CXCursor classCursor() { return nclassCursor(address()); }
     /** @return a {@link CXIdxLoc} view of the {@code classLoc} field. */
     public CXIdxLoc classLoc() { return nclassLoc(address()); }
     /** @return a {@link CXIdxObjCProtocolRefListInfo} view of the struct pointed to by the {@code protocols} field. */
-    @NativeType("CXIdxObjCProtocolRefListInfo const *")
-    public CXIdxObjCProtocolRefListInfo protocols() { return nprotocols(address()); }
+    public @NativeType("CXIdxObjCProtocolRefListInfo const *") CXIdxObjCProtocolRefListInfo protocols() { return nprotocols(address()); }
 
     // -----------------------------------
 
@@ -126,15 +124,15 @@ public class CXIdxObjCCategoryDeclInfo extends Struct<CXIdxObjCCategoryDeclInfo>
 
     // -----------------------------------
 
-    /** Unsafe version of {@link #containerInfo}. */
+    /** Unsafe version of {@link #containerInfo() containerInfo}. */
     public static CXIdxObjCContainerDeclInfo ncontainerInfo(long struct) { return CXIdxObjCContainerDeclInfo.create(memGetAddress(struct + CXIdxObjCCategoryDeclInfo.CONTAINERINFO)); }
-    /** Unsafe version of {@link #objcClass}. */
+    /** Unsafe version of {@link #objcClass() objcClass}. */
     public static CXIdxEntityInfo nobjcClass(long struct) { return CXIdxEntityInfo.create(memGetAddress(struct + CXIdxObjCCategoryDeclInfo.OBJCCLASS)); }
-    /** Unsafe version of {@link #classCursor}. */
+    /** Unsafe version of {@link #classCursor() classCursor}. */
     public static CXCursor nclassCursor(long struct) { return CXCursor.create(struct + CXIdxObjCCategoryDeclInfo.CLASSCURSOR); }
-    /** Unsafe version of {@link #classLoc}. */
+    /** Unsafe version of {@link #classLoc() classLoc}. */
     public static CXIdxLoc nclassLoc(long struct) { return CXIdxLoc.create(struct + CXIdxObjCCategoryDeclInfo.CLASSLOC); }
-    /** Unsafe version of {@link #protocols}. */
+    /** Unsafe version of {@link #protocols() protocols}. */
     public static CXIdxObjCProtocolRefListInfo nprotocols(long struct) { return CXIdxObjCProtocolRefListInfo.create(memGetAddress(struct + CXIdxObjCCategoryDeclInfo.PROTOCOLS)); }
 
     // -----------------------------------
@@ -181,18 +179,15 @@ public class CXIdxObjCCategoryDeclInfo extends Struct<CXIdxObjCCategoryDeclInfo>
         }
 
         /** @return a {@link CXIdxObjCContainerDeclInfo} view of the struct pointed to by the {@code containerInfo} field. */
-        @NativeType("CXIdxObjCContainerDeclInfo const *")
-        public CXIdxObjCContainerDeclInfo containerInfo() { return CXIdxObjCCategoryDeclInfo.ncontainerInfo(address()); }
+        public @NativeType("CXIdxObjCContainerDeclInfo const *") CXIdxObjCContainerDeclInfo containerInfo() { return CXIdxObjCCategoryDeclInfo.ncontainerInfo(address()); }
         /** @return a {@link CXIdxEntityInfo} view of the struct pointed to by the {@code objcClass} field. */
-        @NativeType("CXIdxEntityInfo const *")
-        public CXIdxEntityInfo objcClass() { return CXIdxObjCCategoryDeclInfo.nobjcClass(address()); }
+        public @NativeType("CXIdxEntityInfo const *") CXIdxEntityInfo objcClass() { return CXIdxObjCCategoryDeclInfo.nobjcClass(address()); }
         /** @return a {@link CXCursor} view of the {@code classCursor} field. */
         public CXCursor classCursor() { return CXIdxObjCCategoryDeclInfo.nclassCursor(address()); }
         /** @return a {@link CXIdxLoc} view of the {@code classLoc} field. */
         public CXIdxLoc classLoc() { return CXIdxObjCCategoryDeclInfo.nclassLoc(address()); }
         /** @return a {@link CXIdxObjCProtocolRefListInfo} view of the struct pointed to by the {@code protocols} field. */
-        @NativeType("CXIdxObjCProtocolRefListInfo const *")
-        public CXIdxObjCProtocolRefListInfo protocols() { return CXIdxObjCCategoryDeclInfo.nprotocols(address()); }
+        public @NativeType("CXIdxObjCProtocolRefListInfo const *") CXIdxObjCProtocolRefListInfo protocols() { return CXIdxObjCCategoryDeclInfo.nprotocols(address()); }
 
     }
 

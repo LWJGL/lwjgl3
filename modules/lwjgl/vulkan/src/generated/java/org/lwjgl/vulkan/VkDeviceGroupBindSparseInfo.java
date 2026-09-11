@@ -13,7 +13,6 @@ import org.lwjgl.*;
 import org.lwjgl.system.*;
 
 import static org.lwjgl.system.MemoryUtil.*;
-import static org.lwjgl.system.MemoryStack.*;
 
 /**
  * <pre>{@code
@@ -40,7 +39,7 @@ public class VkDeviceGroupBindSparseInfo extends Struct<VkDeviceGroupBindSparseI
         MEMORYDEVICEINDEX;
 
     static {
-        Layout layout = __struct(
+        var layout = __struct(
             __member(4),
             __member(POINTER_SIZE),
             __member(4),
@@ -72,24 +71,21 @@ public class VkDeviceGroupBindSparseInfo extends Struct<VkDeviceGroupBindSparseI
      * <p>The created instance holds a strong reference to the container object.</p>
      */
     public VkDeviceGroupBindSparseInfo(ByteBuffer container) {
-        super(memAddress(container), __checkContainer(container, SIZEOF));
+        __checkContainer(container, SIZEOF);
+        super(memAddress(container), container);
     }
 
     @Override
     public int sizeof() { return SIZEOF; }
 
     /** @return the value of the {@code sType} field. */
-    @NativeType("VkStructureType")
-    public int sType() { return nsType(address()); }
+    public @NativeType("VkStructureType") int sType() { return nsType(address()); }
     /** @return the value of the {@code pNext} field. */
-    @NativeType("void const *")
-    public long pNext() { return npNext(address()); }
+    public @NativeType("void const *") long pNext() { return npNext(address()); }
     /** @return the value of the {@code resourceDeviceIndex} field. */
-    @NativeType("uint32_t")
-    public int resourceDeviceIndex() { return nresourceDeviceIndex(address()); }
+    public @NativeType("uint32_t") int resourceDeviceIndex() { return nresourceDeviceIndex(address()); }
     /** @return the value of the {@code memoryDeviceIndex} field. */
-    @NativeType("uint32_t")
-    public int memoryDeviceIndex() { return nmemoryDeviceIndex(address()); }
+    public @NativeType("uint32_t") int memoryDeviceIndex() { return nmemoryDeviceIndex(address()); }
 
     /** Sets the specified value to the {@code sType} field. */
     public VkDeviceGroupBindSparseInfo sType(@NativeType("VkStructureType") int value) { nsType(address(), value); return this; }
@@ -113,7 +109,6 @@ public class VkDeviceGroupBindSparseInfo extends Struct<VkDeviceGroupBindSparseI
         pNext(pNext);
         resourceDeviceIndex(resourceDeviceIndex);
         memoryDeviceIndex(memoryDeviceIndex);
-
         return this;
     }
 
@@ -143,7 +138,7 @@ public class VkDeviceGroupBindSparseInfo extends Struct<VkDeviceGroupBindSparseI
 
     /** Returns a new {@code VkDeviceGroupBindSparseInfo} instance allocated with {@link BufferUtils}. */
     public static VkDeviceGroupBindSparseInfo create() {
-        ByteBuffer container = BufferUtils.createByteBuffer(SIZEOF);
+        var container = BufferUtils.createByteBuffer(SIZEOF);
         return new VkDeviceGroupBindSparseInfo(memAddress(container), container);
     }
 
@@ -181,7 +176,7 @@ public class VkDeviceGroupBindSparseInfo extends Struct<VkDeviceGroupBindSparseI
      * @param capacity the buffer capacity
      */
     public static VkDeviceGroupBindSparseInfo.Buffer create(int capacity) {
-        ByteBuffer container = __create(capacity, SIZEOF);
+        var container = __create(capacity, SIZEOF);
         return new Buffer(memAddress(container), container, -1, 0, capacity, capacity);
     }
 
@@ -240,13 +235,13 @@ public class VkDeviceGroupBindSparseInfo extends Struct<VkDeviceGroupBindSparseI
 
     // -----------------------------------
 
-    /** Unsafe version of {@link #sType}. */
+    /** Unsafe version of {@link #sType() sType}. */
     public static int nsType(long struct) { return memGetInt(struct + VkDeviceGroupBindSparseInfo.STYPE); }
-    /** Unsafe version of {@link #pNext}. */
+    /** Unsafe version of {@link #pNext() pNext}. */
     public static long npNext(long struct) { return memGetAddress(struct + VkDeviceGroupBindSparseInfo.PNEXT); }
-    /** Unsafe version of {@link #resourceDeviceIndex}. */
+    /** Unsafe version of {@link #resourceDeviceIndex() resourceDeviceIndex}. */
     public static int nresourceDeviceIndex(long struct) { return memGetInt(struct + VkDeviceGroupBindSparseInfo.RESOURCEDEVICEINDEX); }
-    /** Unsafe version of {@link #memoryDeviceIndex}. */
+    /** Unsafe version of {@link #memoryDeviceIndex() memoryDeviceIndex}. */
     public static int nmemoryDeviceIndex(long struct) { return memGetInt(struct + VkDeviceGroupBindSparseInfo.MEMORYDEVICEINDEX); }
 
     /** Unsafe version of {@link #sType(int) sType}. */
@@ -302,17 +297,13 @@ public class VkDeviceGroupBindSparseInfo extends Struct<VkDeviceGroupBindSparseI
         }
 
         /** @return the value of the {@code sType} field. */
-        @NativeType("VkStructureType")
-        public int sType() { return VkDeviceGroupBindSparseInfo.nsType(address()); }
+        public @NativeType("VkStructureType") int sType() { return VkDeviceGroupBindSparseInfo.nsType(address()); }
         /** @return the value of the {@code pNext} field. */
-        @NativeType("void const *")
-        public long pNext() { return VkDeviceGroupBindSparseInfo.npNext(address()); }
+        public @NativeType("void const *") long pNext() { return VkDeviceGroupBindSparseInfo.npNext(address()); }
         /** @return the value of the {@code resourceDeviceIndex} field. */
-        @NativeType("uint32_t")
-        public int resourceDeviceIndex() { return VkDeviceGroupBindSparseInfo.nresourceDeviceIndex(address()); }
+        public @NativeType("uint32_t") int resourceDeviceIndex() { return VkDeviceGroupBindSparseInfo.nresourceDeviceIndex(address()); }
         /** @return the value of the {@code memoryDeviceIndex} field. */
-        @NativeType("uint32_t")
-        public int memoryDeviceIndex() { return VkDeviceGroupBindSparseInfo.nmemoryDeviceIndex(address()); }
+        public @NativeType("uint32_t") int memoryDeviceIndex() { return VkDeviceGroupBindSparseInfo.nmemoryDeviceIndex(address()); }
 
         /** Sets the specified value to the {@code sType} field. */
         public VkDeviceGroupBindSparseInfo.Buffer sType(@NativeType("VkStructureType") int value) { VkDeviceGroupBindSparseInfo.nsType(address(), value); return this; }

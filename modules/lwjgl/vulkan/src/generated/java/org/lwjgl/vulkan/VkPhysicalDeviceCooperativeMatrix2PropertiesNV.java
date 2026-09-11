@@ -13,7 +13,6 @@ import org.lwjgl.*;
 import org.lwjgl.system.*;
 
 import static org.lwjgl.system.MemoryUtil.*;
-import static org.lwjgl.system.MemoryStack.*;
 
 /**
  * <pre>{@code
@@ -42,7 +41,7 @@ public class VkPhysicalDeviceCooperativeMatrix2PropertiesNV extends Struct<VkPhy
         COOPERATIVEMATRIXWORKGROUPSCOPERESERVEDSHAREDMEMORY;
 
     static {
-        Layout layout = __struct(
+        var layout = __struct(
             __member(4),
             __member(POINTER_SIZE),
             __member(4),
@@ -76,27 +75,23 @@ public class VkPhysicalDeviceCooperativeMatrix2PropertiesNV extends Struct<VkPhy
      * <p>The created instance holds a strong reference to the container object.</p>
      */
     public VkPhysicalDeviceCooperativeMatrix2PropertiesNV(ByteBuffer container) {
-        super(memAddress(container), __checkContainer(container, SIZEOF));
+        __checkContainer(container, SIZEOF);
+        super(memAddress(container), container);
     }
 
     @Override
     public int sizeof() { return SIZEOF; }
 
     /** @return the value of the {@code sType} field. */
-    @NativeType("VkStructureType")
-    public int sType() { return nsType(address()); }
+    public @NativeType("VkStructureType") int sType() { return nsType(address()); }
     /** @return the value of the {@code pNext} field. */
-    @NativeType("void *")
-    public long pNext() { return npNext(address()); }
+    public @NativeType("void *") long pNext() { return npNext(address()); }
     /** @return the value of the {@code cooperativeMatrixWorkgroupScopeMaxWorkgroupSize} field. */
-    @NativeType("uint32_t")
-    public int cooperativeMatrixWorkgroupScopeMaxWorkgroupSize() { return ncooperativeMatrixWorkgroupScopeMaxWorkgroupSize(address()); }
+    public @NativeType("uint32_t") int cooperativeMatrixWorkgroupScopeMaxWorkgroupSize() { return ncooperativeMatrixWorkgroupScopeMaxWorkgroupSize(address()); }
     /** @return the value of the {@code cooperativeMatrixFlexibleDimensionsMaxDimension} field. */
-    @NativeType("uint32_t")
-    public int cooperativeMatrixFlexibleDimensionsMaxDimension() { return ncooperativeMatrixFlexibleDimensionsMaxDimension(address()); }
+    public @NativeType("uint32_t") int cooperativeMatrixFlexibleDimensionsMaxDimension() { return ncooperativeMatrixFlexibleDimensionsMaxDimension(address()); }
     /** @return the value of the {@code cooperativeMatrixWorkgroupScopeReservedSharedMemory} field. */
-    @NativeType("uint32_t")
-    public int cooperativeMatrixWorkgroupScopeReservedSharedMemory() { return ncooperativeMatrixWorkgroupScopeReservedSharedMemory(address()); }
+    public @NativeType("uint32_t") int cooperativeMatrixWorkgroupScopeReservedSharedMemory() { return ncooperativeMatrixWorkgroupScopeReservedSharedMemory(address()); }
 
     /** Sets the specified value to the {@code sType} field. */
     public VkPhysicalDeviceCooperativeMatrix2PropertiesNV sType(@NativeType("VkStructureType") int value) { nsType(address(), value); return this; }
@@ -112,7 +107,6 @@ public class VkPhysicalDeviceCooperativeMatrix2PropertiesNV extends Struct<VkPhy
     ) {
         sType(sType);
         pNext(pNext);
-
         return this;
     }
 
@@ -142,7 +136,7 @@ public class VkPhysicalDeviceCooperativeMatrix2PropertiesNV extends Struct<VkPhy
 
     /** Returns a new {@code VkPhysicalDeviceCooperativeMatrix2PropertiesNV} instance allocated with {@link BufferUtils}. */
     public static VkPhysicalDeviceCooperativeMatrix2PropertiesNV create() {
-        ByteBuffer container = BufferUtils.createByteBuffer(SIZEOF);
+        var container = BufferUtils.createByteBuffer(SIZEOF);
         return new VkPhysicalDeviceCooperativeMatrix2PropertiesNV(memAddress(container), container);
     }
 
@@ -180,7 +174,7 @@ public class VkPhysicalDeviceCooperativeMatrix2PropertiesNV extends Struct<VkPhy
      * @param capacity the buffer capacity
      */
     public static VkPhysicalDeviceCooperativeMatrix2PropertiesNV.Buffer create(int capacity) {
-        ByteBuffer container = __create(capacity, SIZEOF);
+        var container = __create(capacity, SIZEOF);
         return new Buffer(memAddress(container), container, -1, 0, capacity, capacity);
     }
 
@@ -239,15 +233,15 @@ public class VkPhysicalDeviceCooperativeMatrix2PropertiesNV extends Struct<VkPhy
 
     // -----------------------------------
 
-    /** Unsafe version of {@link #sType}. */
+    /** Unsafe version of {@link #sType() sType}. */
     public static int nsType(long struct) { return memGetInt(struct + VkPhysicalDeviceCooperativeMatrix2PropertiesNV.STYPE); }
-    /** Unsafe version of {@link #pNext}. */
+    /** Unsafe version of {@link #pNext() pNext}. */
     public static long npNext(long struct) { return memGetAddress(struct + VkPhysicalDeviceCooperativeMatrix2PropertiesNV.PNEXT); }
-    /** Unsafe version of {@link #cooperativeMatrixWorkgroupScopeMaxWorkgroupSize}. */
+    /** Unsafe version of {@link #cooperativeMatrixWorkgroupScopeMaxWorkgroupSize() cooperativeMatrixWorkgroupScopeMaxWorkgroupSize}. */
     public static int ncooperativeMatrixWorkgroupScopeMaxWorkgroupSize(long struct) { return memGetInt(struct + VkPhysicalDeviceCooperativeMatrix2PropertiesNV.COOPERATIVEMATRIXWORKGROUPSCOPEMAXWORKGROUPSIZE); }
-    /** Unsafe version of {@link #cooperativeMatrixFlexibleDimensionsMaxDimension}. */
+    /** Unsafe version of {@link #cooperativeMatrixFlexibleDimensionsMaxDimension() cooperativeMatrixFlexibleDimensionsMaxDimension}. */
     public static int ncooperativeMatrixFlexibleDimensionsMaxDimension(long struct) { return memGetInt(struct + VkPhysicalDeviceCooperativeMatrix2PropertiesNV.COOPERATIVEMATRIXFLEXIBLEDIMENSIONSMAXDIMENSION); }
-    /** Unsafe version of {@link #cooperativeMatrixWorkgroupScopeReservedSharedMemory}. */
+    /** Unsafe version of {@link #cooperativeMatrixWorkgroupScopeReservedSharedMemory() cooperativeMatrixWorkgroupScopeReservedSharedMemory}. */
     public static int ncooperativeMatrixWorkgroupScopeReservedSharedMemory(long struct) { return memGetInt(struct + VkPhysicalDeviceCooperativeMatrix2PropertiesNV.COOPERATIVEMATRIXWORKGROUPSCOPERESERVEDSHAREDMEMORY); }
 
     /** Unsafe version of {@link #sType(int) sType}. */
@@ -299,20 +293,15 @@ public class VkPhysicalDeviceCooperativeMatrix2PropertiesNV extends Struct<VkPhy
         }
 
         /** @return the value of the {@code sType} field. */
-        @NativeType("VkStructureType")
-        public int sType() { return VkPhysicalDeviceCooperativeMatrix2PropertiesNV.nsType(address()); }
+        public @NativeType("VkStructureType") int sType() { return VkPhysicalDeviceCooperativeMatrix2PropertiesNV.nsType(address()); }
         /** @return the value of the {@code pNext} field. */
-        @NativeType("void *")
-        public long pNext() { return VkPhysicalDeviceCooperativeMatrix2PropertiesNV.npNext(address()); }
+        public @NativeType("void *") long pNext() { return VkPhysicalDeviceCooperativeMatrix2PropertiesNV.npNext(address()); }
         /** @return the value of the {@code cooperativeMatrixWorkgroupScopeMaxWorkgroupSize} field. */
-        @NativeType("uint32_t")
-        public int cooperativeMatrixWorkgroupScopeMaxWorkgroupSize() { return VkPhysicalDeviceCooperativeMatrix2PropertiesNV.ncooperativeMatrixWorkgroupScopeMaxWorkgroupSize(address()); }
+        public @NativeType("uint32_t") int cooperativeMatrixWorkgroupScopeMaxWorkgroupSize() { return VkPhysicalDeviceCooperativeMatrix2PropertiesNV.ncooperativeMatrixWorkgroupScopeMaxWorkgroupSize(address()); }
         /** @return the value of the {@code cooperativeMatrixFlexibleDimensionsMaxDimension} field. */
-        @NativeType("uint32_t")
-        public int cooperativeMatrixFlexibleDimensionsMaxDimension() { return VkPhysicalDeviceCooperativeMatrix2PropertiesNV.ncooperativeMatrixFlexibleDimensionsMaxDimension(address()); }
+        public @NativeType("uint32_t") int cooperativeMatrixFlexibleDimensionsMaxDimension() { return VkPhysicalDeviceCooperativeMatrix2PropertiesNV.ncooperativeMatrixFlexibleDimensionsMaxDimension(address()); }
         /** @return the value of the {@code cooperativeMatrixWorkgroupScopeReservedSharedMemory} field. */
-        @NativeType("uint32_t")
-        public int cooperativeMatrixWorkgroupScopeReservedSharedMemory() { return VkPhysicalDeviceCooperativeMatrix2PropertiesNV.ncooperativeMatrixWorkgroupScopeReservedSharedMemory(address()); }
+        public @NativeType("uint32_t") int cooperativeMatrixWorkgroupScopeReservedSharedMemory() { return VkPhysicalDeviceCooperativeMatrix2PropertiesNV.ncooperativeMatrixWorkgroupScopeReservedSharedMemory(address()); }
 
         /** Sets the specified value to the {@code sType} field. */
         public VkPhysicalDeviceCooperativeMatrix2PropertiesNV.Buffer sType(@NativeType("VkStructureType") int value) { VkPhysicalDeviceCooperativeMatrix2PropertiesNV.nsType(address(), value); return this; }

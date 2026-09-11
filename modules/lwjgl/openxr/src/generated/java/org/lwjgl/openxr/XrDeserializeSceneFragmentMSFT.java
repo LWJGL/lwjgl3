@@ -13,7 +13,6 @@ import org.lwjgl.*;
 import org.lwjgl.system.*;
 
 import static org.lwjgl.system.MemoryUtil.*;
-import static org.lwjgl.system.MemoryStack.*;
 
 /**
  * <pre>{@code
@@ -36,7 +35,7 @@ public class XrDeserializeSceneFragmentMSFT extends Struct<XrDeserializeSceneFra
         BUFFER;
 
     static {
-        Layout layout = __struct(
+        var layout = __struct(
             __member(4),
             __member(POINTER_SIZE)
         );
@@ -64,18 +63,17 @@ public class XrDeserializeSceneFragmentMSFT extends Struct<XrDeserializeSceneFra
      * <p>The created instance holds a strong reference to the container object.</p>
      */
     public XrDeserializeSceneFragmentMSFT(ByteBuffer container) {
-        super(memAddress(container), __checkContainer(container, SIZEOF));
+        __checkContainer(container, SIZEOF);
+        super(memAddress(container), container);
     }
 
     @Override
     public int sizeof() { return SIZEOF; }
 
     /** @return the value of the {@code bufferSize} field. */
-    @NativeType("uint32_t")
-    public int bufferSize() { return nbufferSize(address()); }
+    public @NativeType("uint32_t") int bufferSize() { return nbufferSize(address()); }
     /** @return a {@link ByteBuffer} view of the data pointed to by the {@code buffer} field. */
-    @NativeType("uint8_t const *")
-    public @Nullable ByteBuffer buffer() { return nbuffer(address()); }
+    public @Nullable @NativeType("uint8_t const *") ByteBuffer buffer() { return nbuffer(address()); }
 
     /** Sets the specified value to the {@code bufferSize} field. */
     public XrDeserializeSceneFragmentMSFT bufferSize(@NativeType("uint32_t") int value) { nbufferSize(address(), value); return this; }
@@ -89,7 +87,6 @@ public class XrDeserializeSceneFragmentMSFT extends Struct<XrDeserializeSceneFra
     ) {
         bufferSize(bufferSize);
         buffer(buffer);
-
         return this;
     }
 
@@ -119,7 +116,7 @@ public class XrDeserializeSceneFragmentMSFT extends Struct<XrDeserializeSceneFra
 
     /** Returns a new {@code XrDeserializeSceneFragmentMSFT} instance allocated with {@link BufferUtils}. */
     public static XrDeserializeSceneFragmentMSFT create() {
-        ByteBuffer container = BufferUtils.createByteBuffer(SIZEOF);
+        var container = BufferUtils.createByteBuffer(SIZEOF);
         return new XrDeserializeSceneFragmentMSFT(memAddress(container), container);
     }
 
@@ -157,7 +154,7 @@ public class XrDeserializeSceneFragmentMSFT extends Struct<XrDeserializeSceneFra
      * @param capacity the buffer capacity
      */
     public static XrDeserializeSceneFragmentMSFT.Buffer create(int capacity) {
-        ByteBuffer container = __create(capacity, SIZEOF);
+        var container = __create(capacity, SIZEOF);
         return new Buffer(memAddress(container), container, -1, 0, capacity, capacity);
     }
 
@@ -216,7 +213,7 @@ public class XrDeserializeSceneFragmentMSFT extends Struct<XrDeserializeSceneFra
 
     // -----------------------------------
 
-    /** Unsafe version of {@link #bufferSize}. */
+    /** Unsafe version of {@link #bufferSize() bufferSize}. */
     public static int nbufferSize(long struct) { return memGetInt(struct + XrDeserializeSceneFragmentMSFT.BUFFERSIZE); }
     /** Unsafe version of {@link #buffer() buffer}. */
     public static @Nullable ByteBuffer nbuffer(long struct) { return memByteBufferSafe(memGetAddress(struct + XrDeserializeSceneFragmentMSFT.BUFFER), nbufferSize(struct)); }
@@ -224,7 +221,12 @@ public class XrDeserializeSceneFragmentMSFT extends Struct<XrDeserializeSceneFra
     /** Sets the specified value to the {@code bufferSize} field of the specified {@code struct}. */
     public static void nbufferSize(long struct, int value) { memPutInt(struct + XrDeserializeSceneFragmentMSFT.BUFFERSIZE, value); }
     /** Unsafe version of {@link #buffer(ByteBuffer) buffer}. */
-    public static void nbuffer(long struct, @Nullable ByteBuffer value) { memPutAddress(struct + XrDeserializeSceneFragmentMSFT.BUFFER, memAddressSafe(value)); if (value != null) { nbufferSize(struct, value.remaining()); } }
+    public static void nbuffer(long struct, @Nullable ByteBuffer value) {
+        memPutAddress(struct + XrDeserializeSceneFragmentMSFT.BUFFER, memAddressSafe(value));
+        if (value != null) {
+            nbufferSize(struct, value.remaining());
+        }
+    }
 
     // -----------------------------------
 
@@ -270,11 +272,9 @@ public class XrDeserializeSceneFragmentMSFT extends Struct<XrDeserializeSceneFra
         }
 
         /** @return the value of the {@code bufferSize} field. */
-        @NativeType("uint32_t")
-        public int bufferSize() { return XrDeserializeSceneFragmentMSFT.nbufferSize(address()); }
+        public @NativeType("uint32_t") int bufferSize() { return XrDeserializeSceneFragmentMSFT.nbufferSize(address()); }
         /** @return a {@link ByteBuffer} view of the data pointed to by the {@code buffer} field. */
-        @NativeType("uint8_t const *")
-        public @Nullable ByteBuffer buffer() { return XrDeserializeSceneFragmentMSFT.nbuffer(address()); }
+        public @Nullable @NativeType("uint8_t const *") ByteBuffer buffer() { return XrDeserializeSceneFragmentMSFT.nbuffer(address()); }
 
         /** Sets the specified value to the {@code bufferSize} field. */
         public XrDeserializeSceneFragmentMSFT.Buffer bufferSize(@NativeType("uint32_t") int value) { XrDeserializeSceneFragmentMSFT.nbufferSize(address(), value); return this; }

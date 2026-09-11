@@ -14,7 +14,6 @@ import org.lwjgl.system.*;
 
 import static org.lwjgl.system.Checks.*;
 import static org.lwjgl.system.MemoryUtil.*;
-import static org.lwjgl.system.MemoryStack.*;
 
 /**
  * <pre>{@code
@@ -41,7 +40,7 @@ public class VkImageFormatListCreateInfo extends Struct<VkImageFormatListCreateI
         PVIEWFORMATS;
 
     static {
-        Layout layout = __struct(
+        var layout = __struct(
             __member(4),
             __member(POINTER_SIZE),
             __member(4),
@@ -73,24 +72,21 @@ public class VkImageFormatListCreateInfo extends Struct<VkImageFormatListCreateI
      * <p>The created instance holds a strong reference to the container object.</p>
      */
     public VkImageFormatListCreateInfo(ByteBuffer container) {
-        super(memAddress(container), __checkContainer(container, SIZEOF));
+        __checkContainer(container, SIZEOF);
+        super(memAddress(container), container);
     }
 
     @Override
     public int sizeof() { return SIZEOF; }
 
     /** @return the value of the {@code sType} field. */
-    @NativeType("VkStructureType")
-    public int sType() { return nsType(address()); }
+    public @NativeType("VkStructureType") int sType() { return nsType(address()); }
     /** @return the value of the {@code pNext} field. */
-    @NativeType("void const *")
-    public long pNext() { return npNext(address()); }
+    public @NativeType("void const *") long pNext() { return npNext(address()); }
     /** @return the value of the {@code viewFormatCount} field. */
-    @NativeType("uint32_t")
-    public int viewFormatCount() { return nviewFormatCount(address()); }
+    public @NativeType("uint32_t") int viewFormatCount() { return nviewFormatCount(address()); }
     /** @return a {@link IntBuffer} view of the data pointed to by the {@code pViewFormats} field. */
-    @NativeType("VkFormat const *")
-    public @Nullable IntBuffer pViewFormats() { return npViewFormats(address()); }
+    public @Nullable @NativeType("VkFormat const *") IntBuffer pViewFormats() { return npViewFormats(address()); }
 
     /** Sets the specified value to the {@code sType} field. */
     public VkImageFormatListCreateInfo sType(@NativeType("VkStructureType") int value) { nsType(address(), value); return this; }
@@ -110,7 +106,6 @@ public class VkImageFormatListCreateInfo extends Struct<VkImageFormatListCreateI
         sType(sType);
         pNext(pNext);
         pViewFormats(pViewFormats);
-
         return this;
     }
 
@@ -140,7 +135,7 @@ public class VkImageFormatListCreateInfo extends Struct<VkImageFormatListCreateI
 
     /** Returns a new {@code VkImageFormatListCreateInfo} instance allocated with {@link BufferUtils}. */
     public static VkImageFormatListCreateInfo create() {
-        ByteBuffer container = BufferUtils.createByteBuffer(SIZEOF);
+        var container = BufferUtils.createByteBuffer(SIZEOF);
         return new VkImageFormatListCreateInfo(memAddress(container), container);
     }
 
@@ -178,7 +173,7 @@ public class VkImageFormatListCreateInfo extends Struct<VkImageFormatListCreateI
      * @param capacity the buffer capacity
      */
     public static VkImageFormatListCreateInfo.Buffer create(int capacity) {
-        ByteBuffer container = __create(capacity, SIZEOF);
+        var container = __create(capacity, SIZEOF);
         return new Buffer(memAddress(container), container, -1, 0, capacity, capacity);
     }
 
@@ -237,11 +232,11 @@ public class VkImageFormatListCreateInfo extends Struct<VkImageFormatListCreateI
 
     // -----------------------------------
 
-    /** Unsafe version of {@link #sType}. */
+    /** Unsafe version of {@link #sType() sType}. */
     public static int nsType(long struct) { return memGetInt(struct + VkImageFormatListCreateInfo.STYPE); }
-    /** Unsafe version of {@link #pNext}. */
+    /** Unsafe version of {@link #pNext() pNext}. */
     public static long npNext(long struct) { return memGetAddress(struct + VkImageFormatListCreateInfo.PNEXT); }
-    /** Unsafe version of {@link #viewFormatCount}. */
+    /** Unsafe version of {@link #viewFormatCount() viewFormatCount}. */
     public static int nviewFormatCount(long struct) { return memGetInt(struct + VkImageFormatListCreateInfo.VIEWFORMATCOUNT); }
     /** Unsafe version of {@link #pViewFormats() pViewFormats}. */
     public static @Nullable IntBuffer npViewFormats(long struct) { return memIntBufferSafe(memGetAddress(struct + VkImageFormatListCreateInfo.PVIEWFORMATS), nviewFormatCount(struct)); }
@@ -253,7 +248,10 @@ public class VkImageFormatListCreateInfo extends Struct<VkImageFormatListCreateI
     /** Sets the specified value to the {@code viewFormatCount} field of the specified {@code struct}. */
     public static void nviewFormatCount(long struct, int value) { memPutInt(struct + VkImageFormatListCreateInfo.VIEWFORMATCOUNT, value); }
     /** Unsafe version of {@link #pViewFormats(IntBuffer) pViewFormats}. */
-    public static void npViewFormats(long struct, @Nullable IntBuffer value) { memPutAddress(struct + VkImageFormatListCreateInfo.PVIEWFORMATS, memAddressSafe(value)); nviewFormatCount(struct, value == null ? 0 : value.remaining()); }
+    public static void npViewFormats(long struct, @Nullable IntBuffer value) {
+        memPutAddress(struct + VkImageFormatListCreateInfo.PVIEWFORMATS, memAddressSafe(value));
+        nviewFormatCount(struct, value == null ? 0 : value.remaining());
+    }
 
     /**
      * Validates pointer members that should not be {@code NULL}.
@@ -310,17 +308,13 @@ public class VkImageFormatListCreateInfo extends Struct<VkImageFormatListCreateI
         }
 
         /** @return the value of the {@code sType} field. */
-        @NativeType("VkStructureType")
-        public int sType() { return VkImageFormatListCreateInfo.nsType(address()); }
+        public @NativeType("VkStructureType") int sType() { return VkImageFormatListCreateInfo.nsType(address()); }
         /** @return the value of the {@code pNext} field. */
-        @NativeType("void const *")
-        public long pNext() { return VkImageFormatListCreateInfo.npNext(address()); }
+        public @NativeType("void const *") long pNext() { return VkImageFormatListCreateInfo.npNext(address()); }
         /** @return the value of the {@code viewFormatCount} field. */
-        @NativeType("uint32_t")
-        public int viewFormatCount() { return VkImageFormatListCreateInfo.nviewFormatCount(address()); }
+        public @NativeType("uint32_t") int viewFormatCount() { return VkImageFormatListCreateInfo.nviewFormatCount(address()); }
         /** @return a {@link IntBuffer} view of the data pointed to by the {@code pViewFormats} field. */
-        @NativeType("VkFormat const *")
-        public @Nullable IntBuffer pViewFormats() { return VkImageFormatListCreateInfo.npViewFormats(address()); }
+        public @Nullable @NativeType("VkFormat const *") IntBuffer pViewFormats() { return VkImageFormatListCreateInfo.npViewFormats(address()); }
 
         /** Sets the specified value to the {@code sType} field. */
         public VkImageFormatListCreateInfo.Buffer sType(@NativeType("VkStructureType") int value) { VkImageFormatListCreateInfo.nsType(address(), value); return this; }

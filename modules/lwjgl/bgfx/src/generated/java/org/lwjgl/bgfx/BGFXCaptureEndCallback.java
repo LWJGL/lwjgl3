@@ -8,41 +8,31 @@ package org.lwjgl.bgfx;
 import org.jspecify.annotations.*;
 
 import org.lwjgl.system.*;
+import org.lwjgl.system.ffm.*;
 
 import static org.lwjgl.system.MemoryUtil.*;
+import static org.lwjgl.system.ffm.FFM.*;
 
 /** Callback function: {@link #invoke (* anonymous)} */
-public abstract class BGFXCaptureEndCallback extends Callback implements BGFXCaptureEndCallbackI {
+@FunctionalInterface
+@NativeType("void (*) (bgfx_callback_interface_t *)")
+public interface BGFXCaptureEndCallback extends Callback {
 
-    /**
-     * Creates a {@code BGFXCaptureEndCallback} instance from the specified function pointer.
-     *
-     * @return the new {@code BGFXCaptureEndCallback}
-     */
-    public static BGFXCaptureEndCallback create(long functionPointer) { return create(Callback.get(functionPointer), functionPointer); }
+    UpcallBinder<BGFXCaptureEndCallback> $ = ffmUpcall(BGFXCaptureEndCallback.class, BGFX.LazyInit.BINDER_CONFIG);
+
+    @Override
+    default UpcallBinder<BGFXCaptureEndCallback> binder() { return $; }
+
+    /** Creates a {@code BGFXCaptureEndCallback} instance from the specified function pointer. */
+    static BGFXCaptureEndCallback create(long functionPointer) { return $.container(Upcalls.get(functionPointer), functionPointer); }
 
     /** Like {@link #create(long) create}, but returns {@code null} if {@code functionPointer} is {@code NULL}. */
-    public static @Nullable BGFXCaptureEndCallback createSafe(long functionPointer) { return functionPointer == NULL ? null : create(functionPointer); }
+    static @Nullable BGFXCaptureEndCallback createSafe(long functionPointer) { return functionPointer == NULL ? null : create(functionPointer); }
 
-    /** Creates a {@code BGFXCaptureEndCallback} instance that delegates to the specified {@code BGFXCaptureEndCallbackI} instance. */
-    public static BGFXCaptureEndCallback create(BGFXCaptureEndCallbackI instance) { return create(instance, instance.address()); }
+    /** Creates a {@code BGFXCaptureEndCallback} instance that delegates to the specified callback. */
+    static BGFXCaptureEndCallback create(BGFXCaptureEndCallback instance) { return $.container(instance, instance.address()); }
 
-    private static BGFXCaptureEndCallback create(BGFXCaptureEndCallbackI instance, long functionPointer) {
-        return instance instanceof BGFXCaptureEndCallback
-            ? (BGFXCaptureEndCallback)instance
-            : new BGFXCaptureEndCallback(functionPointer) {
-                @Override public void invoke(long _this) {
-                    instance.invoke(_this);
-                }
-            };
-    }
-
-    protected BGFXCaptureEndCallback() {
-        super(DESCRIPTOR);
-    }
-
-    BGFXCaptureEndCallback(long functionPointer) {
-        super(functionPointer);
-    }
+    /** {@code void (*) (bgfx_callback_interface_t * _this)} */
+    void invoke(@FFMPointer @NativeType("bgfx_callback_interface_t *") long _this);
 
 }

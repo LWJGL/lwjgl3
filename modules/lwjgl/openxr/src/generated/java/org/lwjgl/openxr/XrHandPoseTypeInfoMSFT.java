@@ -13,7 +13,6 @@ import org.lwjgl.*;
 import org.lwjgl.system.*;
 
 import static org.lwjgl.system.MemoryUtil.*;
-import static org.lwjgl.system.MemoryStack.*;
 
 /**
  * <pre>{@code
@@ -38,7 +37,7 @@ public class XrHandPoseTypeInfoMSFT extends Struct<XrHandPoseTypeInfoMSFT> imple
         HANDPOSETYPE;
 
     static {
-        Layout layout = __struct(
+        var layout = __struct(
             __member(4),
             __member(POINTER_SIZE),
             __member(4)
@@ -68,21 +67,19 @@ public class XrHandPoseTypeInfoMSFT extends Struct<XrHandPoseTypeInfoMSFT> imple
      * <p>The created instance holds a strong reference to the container object.</p>
      */
     public XrHandPoseTypeInfoMSFT(ByteBuffer container) {
-        super(memAddress(container), __checkContainer(container, SIZEOF));
+        __checkContainer(container, SIZEOF);
+        super(memAddress(container), container);
     }
 
     @Override
     public int sizeof() { return SIZEOF; }
 
     /** @return the value of the {@code type} field. */
-    @NativeType("XrStructureType")
-    public int type() { return ntype(address()); }
+    public @NativeType("XrStructureType") int type() { return ntype(address()); }
     /** @return the value of the {@code next} field. */
-    @NativeType("void const *")
-    public long next() { return nnext(address()); }
+    public @NativeType("void const *") long next() { return nnext(address()); }
     /** @return the value of the {@code handPoseType} field. */
-    @NativeType("XrHandPoseTypeMSFT")
-    public int handPoseType() { return nhandPoseType(address()); }
+    public @NativeType("XrHandPoseTypeMSFT") int handPoseType() { return nhandPoseType(address()); }
 
     /** Sets the specified value to the {@code type} field. */
     public XrHandPoseTypeInfoMSFT type(@NativeType("XrStructureType") int value) { ntype(address(), value); return this; }
@@ -102,7 +99,6 @@ public class XrHandPoseTypeInfoMSFT extends Struct<XrHandPoseTypeInfoMSFT> imple
         type(type);
         next(next);
         handPoseType(handPoseType);
-
         return this;
     }
 
@@ -132,7 +128,7 @@ public class XrHandPoseTypeInfoMSFT extends Struct<XrHandPoseTypeInfoMSFT> imple
 
     /** Returns a new {@code XrHandPoseTypeInfoMSFT} instance allocated with {@link BufferUtils}. */
     public static XrHandPoseTypeInfoMSFT create() {
-        ByteBuffer container = BufferUtils.createByteBuffer(SIZEOF);
+        var container = BufferUtils.createByteBuffer(SIZEOF);
         return new XrHandPoseTypeInfoMSFT(memAddress(container), container);
     }
 
@@ -170,7 +166,7 @@ public class XrHandPoseTypeInfoMSFT extends Struct<XrHandPoseTypeInfoMSFT> imple
      * @param capacity the buffer capacity
      */
     public static XrHandPoseTypeInfoMSFT.Buffer create(int capacity) {
-        ByteBuffer container = __create(capacity, SIZEOF);
+        var container = __create(capacity, SIZEOF);
         return new Buffer(memAddress(container), container, -1, 0, capacity, capacity);
     }
 
@@ -229,11 +225,11 @@ public class XrHandPoseTypeInfoMSFT extends Struct<XrHandPoseTypeInfoMSFT> imple
 
     // -----------------------------------
 
-    /** Unsafe version of {@link #type}. */
+    /** Unsafe version of {@link #type() type}. */
     public static int ntype(long struct) { return memGetInt(struct + XrHandPoseTypeInfoMSFT.TYPE); }
-    /** Unsafe version of {@link #next}. */
+    /** Unsafe version of {@link #next() next}. */
     public static long nnext(long struct) { return memGetAddress(struct + XrHandPoseTypeInfoMSFT.NEXT); }
-    /** Unsafe version of {@link #handPoseType}. */
+    /** Unsafe version of {@link #handPoseType() handPoseType}. */
     public static int nhandPoseType(long struct) { return memGetInt(struct + XrHandPoseTypeInfoMSFT.HANDPOSETYPE); }
 
     /** Unsafe version of {@link #type(int) type}. */
@@ -287,14 +283,11 @@ public class XrHandPoseTypeInfoMSFT extends Struct<XrHandPoseTypeInfoMSFT> imple
         }
 
         /** @return the value of the {@code type} field. */
-        @NativeType("XrStructureType")
-        public int type() { return XrHandPoseTypeInfoMSFT.ntype(address()); }
+        public @NativeType("XrStructureType") int type() { return XrHandPoseTypeInfoMSFT.ntype(address()); }
         /** @return the value of the {@code next} field. */
-        @NativeType("void const *")
-        public long next() { return XrHandPoseTypeInfoMSFT.nnext(address()); }
+        public @NativeType("void const *") long next() { return XrHandPoseTypeInfoMSFT.nnext(address()); }
         /** @return the value of the {@code handPoseType} field. */
-        @NativeType("XrHandPoseTypeMSFT")
-        public int handPoseType() { return XrHandPoseTypeInfoMSFT.nhandPoseType(address()); }
+        public @NativeType("XrHandPoseTypeMSFT") int handPoseType() { return XrHandPoseTypeInfoMSFT.nhandPoseType(address()); }
 
         /** Sets the specified value to the {@code type} field. */
         public XrHandPoseTypeInfoMSFT.Buffer type(@NativeType("XrStructureType") int value) { XrHandPoseTypeInfoMSFT.ntype(address(), value); return this; }

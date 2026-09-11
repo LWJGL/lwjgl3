@@ -13,7 +13,6 @@ import org.lwjgl.*;
 import org.lwjgl.system.*;
 
 import static org.lwjgl.system.MemoryUtil.*;
-import static org.lwjgl.system.MemoryStack.*;
 
 /**
  * <pre><code>
@@ -42,7 +41,7 @@ public class XrPassthroughStyleFB extends Struct<XrPassthroughStyleFB> implement
     static {
         XrColor4f.createSafe(NULL);
 
-        Layout layout = __struct(
+        var layout = __struct(
             __member(4),
             __member(POINTER_SIZE),
             __member(4),
@@ -74,18 +73,17 @@ public class XrPassthroughStyleFB extends Struct<XrPassthroughStyleFB> implement
      * <p>The created instance holds a strong reference to the container object.</p>
      */
     public XrPassthroughStyleFB(ByteBuffer container) {
-        super(memAddress(container), __checkContainer(container, SIZEOF));
+        __checkContainer(container, SIZEOF);
+        super(memAddress(container), container);
     }
 
     @Override
     public int sizeof() { return SIZEOF; }
 
     /** @return the value of the {@code type} field. */
-    @NativeType("XrStructureType")
-    public int type() { return ntype(address()); }
+    public @NativeType("XrStructureType") int type() { return ntype(address()); }
     /** @return the value of the {@code next} field. */
-    @NativeType("void const *")
-    public long next() { return nnext(address()); }
+    public @NativeType("void const *") long next() { return nnext(address()); }
     /** @return the value of the {@code textureOpacityFactor} field. */
     public float textureOpacityFactor() { return ntextureOpacityFactor(address()); }
     /** @return a {@link XrColor4f} view of the {@code edgeColor} field. */
@@ -125,7 +123,6 @@ public class XrPassthroughStyleFB extends Struct<XrPassthroughStyleFB> implement
         next(next);
         textureOpacityFactor(textureOpacityFactor);
         edgeColor(edgeColor);
-
         return this;
     }
 
@@ -155,7 +152,7 @@ public class XrPassthroughStyleFB extends Struct<XrPassthroughStyleFB> implement
 
     /** Returns a new {@code XrPassthroughStyleFB} instance allocated with {@link BufferUtils}. */
     public static XrPassthroughStyleFB create() {
-        ByteBuffer container = BufferUtils.createByteBuffer(SIZEOF);
+        var container = BufferUtils.createByteBuffer(SIZEOF);
         return new XrPassthroughStyleFB(memAddress(container), container);
     }
 
@@ -193,7 +190,7 @@ public class XrPassthroughStyleFB extends Struct<XrPassthroughStyleFB> implement
      * @param capacity the buffer capacity
      */
     public static XrPassthroughStyleFB.Buffer create(int capacity) {
-        ByteBuffer container = __create(capacity, SIZEOF);
+        var container = __create(capacity, SIZEOF);
         return new Buffer(memAddress(container), container, -1, 0, capacity, capacity);
     }
 
@@ -252,13 +249,13 @@ public class XrPassthroughStyleFB extends Struct<XrPassthroughStyleFB> implement
 
     // -----------------------------------
 
-    /** Unsafe version of {@link #type}. */
+    /** Unsafe version of {@link #type() type}. */
     public static int ntype(long struct) { return memGetInt(struct + XrPassthroughStyleFB.TYPE); }
-    /** Unsafe version of {@link #next}. */
+    /** Unsafe version of {@link #next() next}. */
     public static long nnext(long struct) { return memGetAddress(struct + XrPassthroughStyleFB.NEXT); }
-    /** Unsafe version of {@link #textureOpacityFactor}. */
+    /** Unsafe version of {@link #textureOpacityFactor() textureOpacityFactor}. */
     public static float ntextureOpacityFactor(long struct) { return memGetFloat(struct + XrPassthroughStyleFB.TEXTUREOPACITYFACTOR); }
-    /** Unsafe version of {@link #edgeColor}. */
+    /** Unsafe version of {@link #edgeColor() edgeColor}. */
     public static XrColor4f nedgeColor(long struct) { return XrColor4f.create(struct + XrPassthroughStyleFB.EDGECOLOR); }
 
     /** Unsafe version of {@link #type(int) type}. */
@@ -314,11 +311,9 @@ public class XrPassthroughStyleFB extends Struct<XrPassthroughStyleFB> implement
         }
 
         /** @return the value of the {@code type} field. */
-        @NativeType("XrStructureType")
-        public int type() { return XrPassthroughStyleFB.ntype(address()); }
+        public @NativeType("XrStructureType") int type() { return XrPassthroughStyleFB.ntype(address()); }
         /** @return the value of the {@code next} field. */
-        @NativeType("void const *")
-        public long next() { return XrPassthroughStyleFB.nnext(address()); }
+        public @NativeType("void const *") long next() { return XrPassthroughStyleFB.nnext(address()); }
         /** @return the value of the {@code textureOpacityFactor} field. */
         public float textureOpacityFactor() { return XrPassthroughStyleFB.ntextureOpacityFactor(address()); }
         /** @return a {@link XrColor4f} view of the {@code edgeColor} field. */

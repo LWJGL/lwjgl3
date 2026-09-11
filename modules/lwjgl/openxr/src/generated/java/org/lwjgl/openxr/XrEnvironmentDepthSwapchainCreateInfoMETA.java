@@ -13,7 +13,6 @@ import org.lwjgl.*;
 import org.lwjgl.system.*;
 
 import static org.lwjgl.system.MemoryUtil.*;
-import static org.lwjgl.system.MemoryStack.*;
 
 /**
  * <pre>{@code
@@ -38,7 +37,7 @@ public class XrEnvironmentDepthSwapchainCreateInfoMETA extends Struct<XrEnvironm
         CREATEFLAGS;
 
     static {
-        Layout layout = __struct(
+        var layout = __struct(
             __member(4),
             __member(POINTER_SIZE),
             __member(8)
@@ -68,21 +67,19 @@ public class XrEnvironmentDepthSwapchainCreateInfoMETA extends Struct<XrEnvironm
      * <p>The created instance holds a strong reference to the container object.</p>
      */
     public XrEnvironmentDepthSwapchainCreateInfoMETA(ByteBuffer container) {
-        super(memAddress(container), __checkContainer(container, SIZEOF));
+        __checkContainer(container, SIZEOF);
+        super(memAddress(container), container);
     }
 
     @Override
     public int sizeof() { return SIZEOF; }
 
     /** @return the value of the {@code type} field. */
-    @NativeType("XrStructureType")
-    public int type() { return ntype(address()); }
+    public @NativeType("XrStructureType") int type() { return ntype(address()); }
     /** @return the value of the {@code next} field. */
-    @NativeType("void const *")
-    public long next() { return nnext(address()); }
+    public @NativeType("void const *") long next() { return nnext(address()); }
     /** @return the value of the {@code createFlags} field. */
-    @NativeType("XrEnvironmentDepthSwapchainCreateFlagsMETA")
-    public long createFlags() { return ncreateFlags(address()); }
+    public @NativeType("XrEnvironmentDepthSwapchainCreateFlagsMETA") long createFlags() { return ncreateFlags(address()); }
 
     /** Sets the specified value to the {@code type} field. */
     public XrEnvironmentDepthSwapchainCreateInfoMETA type(@NativeType("XrStructureType") int value) { ntype(address(), value); return this; }
@@ -102,7 +99,6 @@ public class XrEnvironmentDepthSwapchainCreateInfoMETA extends Struct<XrEnvironm
         type(type);
         next(next);
         createFlags(createFlags);
-
         return this;
     }
 
@@ -132,7 +128,7 @@ public class XrEnvironmentDepthSwapchainCreateInfoMETA extends Struct<XrEnvironm
 
     /** Returns a new {@code XrEnvironmentDepthSwapchainCreateInfoMETA} instance allocated with {@link BufferUtils}. */
     public static XrEnvironmentDepthSwapchainCreateInfoMETA create() {
-        ByteBuffer container = BufferUtils.createByteBuffer(SIZEOF);
+        var container = BufferUtils.createByteBuffer(SIZEOF);
         return new XrEnvironmentDepthSwapchainCreateInfoMETA(memAddress(container), container);
     }
 
@@ -170,7 +166,7 @@ public class XrEnvironmentDepthSwapchainCreateInfoMETA extends Struct<XrEnvironm
      * @param capacity the buffer capacity
      */
     public static XrEnvironmentDepthSwapchainCreateInfoMETA.Buffer create(int capacity) {
-        ByteBuffer container = __create(capacity, SIZEOF);
+        var container = __create(capacity, SIZEOF);
         return new Buffer(memAddress(container), container, -1, 0, capacity, capacity);
     }
 
@@ -229,11 +225,11 @@ public class XrEnvironmentDepthSwapchainCreateInfoMETA extends Struct<XrEnvironm
 
     // -----------------------------------
 
-    /** Unsafe version of {@link #type}. */
+    /** Unsafe version of {@link #type() type}. */
     public static int ntype(long struct) { return memGetInt(struct + XrEnvironmentDepthSwapchainCreateInfoMETA.TYPE); }
-    /** Unsafe version of {@link #next}. */
+    /** Unsafe version of {@link #next() next}. */
     public static long nnext(long struct) { return memGetAddress(struct + XrEnvironmentDepthSwapchainCreateInfoMETA.NEXT); }
-    /** Unsafe version of {@link #createFlags}. */
+    /** Unsafe version of {@link #createFlags() createFlags}. */
     public static long ncreateFlags(long struct) { return memGetLong(struct + XrEnvironmentDepthSwapchainCreateInfoMETA.CREATEFLAGS); }
 
     /** Unsafe version of {@link #type(int) type}. */
@@ -287,14 +283,11 @@ public class XrEnvironmentDepthSwapchainCreateInfoMETA extends Struct<XrEnvironm
         }
 
         /** @return the value of the {@code type} field. */
-        @NativeType("XrStructureType")
-        public int type() { return XrEnvironmentDepthSwapchainCreateInfoMETA.ntype(address()); }
+        public @NativeType("XrStructureType") int type() { return XrEnvironmentDepthSwapchainCreateInfoMETA.ntype(address()); }
         /** @return the value of the {@code next} field. */
-        @NativeType("void const *")
-        public long next() { return XrEnvironmentDepthSwapchainCreateInfoMETA.nnext(address()); }
+        public @NativeType("void const *") long next() { return XrEnvironmentDepthSwapchainCreateInfoMETA.nnext(address()); }
         /** @return the value of the {@code createFlags} field. */
-        @NativeType("XrEnvironmentDepthSwapchainCreateFlagsMETA")
-        public long createFlags() { return XrEnvironmentDepthSwapchainCreateInfoMETA.ncreateFlags(address()); }
+        public @NativeType("XrEnvironmentDepthSwapchainCreateFlagsMETA") long createFlags() { return XrEnvironmentDepthSwapchainCreateInfoMETA.ncreateFlags(address()); }
 
         /** Sets the specified value to the {@code type} field. */
         public XrEnvironmentDepthSwapchainCreateInfoMETA.Buffer type(@NativeType("XrStructureType") int value) { XrEnvironmentDepthSwapchainCreateInfoMETA.ntype(address(), value); return this; }

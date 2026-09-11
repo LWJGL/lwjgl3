@@ -13,7 +13,6 @@ import org.lwjgl.*;
 import org.lwjgl.system.*;
 
 import static org.lwjgl.system.MemoryUtil.*;
-import static org.lwjgl.system.MemoryStack.*;
 
 /**
  * <pre><code>
@@ -86,7 +85,7 @@ public class NkStyleEdit extends Struct<NkStyleEdit> implements NativeResource {
         NkStyleScrollbar.createSafe(NULL);
         NkVec2.createSafe(NULL);
 
-        Layout layout = __struct(
+        var layout = __struct(
             __member(NkStyleItem.SIZEOF, NkStyleItem.ALIGNOF),
             __member(NkStyleItem.SIZEOF, NkStyleItem.ALIGNOF),
             __member(NkStyleItem.SIZEOF, NkStyleItem.ALIGNOF),
@@ -158,60 +157,45 @@ public class NkStyleEdit extends Struct<NkStyleEdit> implements NativeResource {
      * <p>The created instance holds a strong reference to the container object.</p>
      */
     public NkStyleEdit(ByteBuffer container) {
-        super(memAddress(container), __checkContainer(container, SIZEOF));
+        __checkContainer(container, SIZEOF);
+        super(memAddress(container), container);
     }
 
     @Override
     public int sizeof() { return SIZEOF; }
 
     /** @return a {@link NkStyleItem} view of the {@code normal} field. */
-    @NativeType("struct nk_style_item")
-    public NkStyleItem normal() { return nnormal(address()); }
+    public @NativeType("struct nk_style_item") NkStyleItem normal() { return nnormal(address()); }
     /** @return a {@link NkStyleItem} view of the {@code hover} field. */
-    @NativeType("struct nk_style_item")
-    public NkStyleItem hover() { return nhover(address()); }
+    public @NativeType("struct nk_style_item") NkStyleItem hover() { return nhover(address()); }
     /** @return a {@link NkStyleItem} view of the {@code active} field. */
-    @NativeType("struct nk_style_item")
-    public NkStyleItem active() { return nactive(address()); }
+    public @NativeType("struct nk_style_item") NkStyleItem active() { return nactive(address()); }
     /** @return a {@link NkColor} view of the {@code border_color} field. */
-    @NativeType("struct nk_color")
-    public NkColor border_color() { return nborder_color(address()); }
+    public @NativeType("struct nk_color") NkColor border_color() { return nborder_color(address()); }
     /** @return a {@link NkStyleScrollbar} view of the {@code scrollbar} field. */
-    @NativeType("struct nk_style_scrollbar")
-    public NkStyleScrollbar scrollbar() { return nscrollbar(address()); }
+    public @NativeType("struct nk_style_scrollbar") NkStyleScrollbar scrollbar() { return nscrollbar(address()); }
     /** @return a {@link NkColor} view of the {@code cursor_normal} field. */
-    @NativeType("struct nk_color")
-    public NkColor cursor_normal() { return ncursor_normal(address()); }
+    public @NativeType("struct nk_color") NkColor cursor_normal() { return ncursor_normal(address()); }
     /** @return a {@link NkColor} view of the {@code cursor_hover} field. */
-    @NativeType("struct nk_color")
-    public NkColor cursor_hover() { return ncursor_hover(address()); }
+    public @NativeType("struct nk_color") NkColor cursor_hover() { return ncursor_hover(address()); }
     /** @return a {@link NkColor} view of the {@code cursor_text_normal} field. */
-    @NativeType("struct nk_color")
-    public NkColor cursor_text_normal() { return ncursor_text_normal(address()); }
+    public @NativeType("struct nk_color") NkColor cursor_text_normal() { return ncursor_text_normal(address()); }
     /** @return a {@link NkColor} view of the {@code cursor_text_hover} field. */
-    @NativeType("struct nk_color")
-    public NkColor cursor_text_hover() { return ncursor_text_hover(address()); }
+    public @NativeType("struct nk_color") NkColor cursor_text_hover() { return ncursor_text_hover(address()); }
     /** @return a {@link NkColor} view of the {@code text_normal} field. */
-    @NativeType("struct nk_color")
-    public NkColor text_normal() { return ntext_normal(address()); }
+    public @NativeType("struct nk_color") NkColor text_normal() { return ntext_normal(address()); }
     /** @return a {@link NkColor} view of the {@code text_hover} field. */
-    @NativeType("struct nk_color")
-    public NkColor text_hover() { return ntext_hover(address()); }
+    public @NativeType("struct nk_color") NkColor text_hover() { return ntext_hover(address()); }
     /** @return a {@link NkColor} view of the {@code text_active} field. */
-    @NativeType("struct nk_color")
-    public NkColor text_active() { return ntext_active(address()); }
+    public @NativeType("struct nk_color") NkColor text_active() { return ntext_active(address()); }
     /** @return a {@link NkColor} view of the {@code selected_normal} field. */
-    @NativeType("struct nk_color")
-    public NkColor selected_normal() { return nselected_normal(address()); }
+    public @NativeType("struct nk_color") NkColor selected_normal() { return nselected_normal(address()); }
     /** @return a {@link NkColor} view of the {@code selected_hover} field. */
-    @NativeType("struct nk_color")
-    public NkColor selected_hover() { return nselected_hover(address()); }
+    public @NativeType("struct nk_color") NkColor selected_hover() { return nselected_hover(address()); }
     /** @return a {@link NkColor} view of the {@code selected_text_normal} field. */
-    @NativeType("struct nk_color")
-    public NkColor selected_text_normal() { return nselected_text_normal(address()); }
+    public @NativeType("struct nk_color") NkColor selected_text_normal() { return nselected_text_normal(address()); }
     /** @return a {@link NkColor} view of the {@code selected_text_hover} field. */
-    @NativeType("struct nk_color")
-    public NkColor selected_text_hover() { return nselected_text_hover(address()); }
+    public @NativeType("struct nk_color") NkColor selected_text_hover() { return nselected_text_hover(address()); }
     /** @return the value of the {@code border} field. */
     public float border() { return nborder(address()); }
     /** @return the value of the {@code rounding} field. */
@@ -219,11 +203,9 @@ public class NkStyleEdit extends Struct<NkStyleEdit> implements NativeResource {
     /** @return the value of the {@code cursor_size} field. */
     public float cursor_size() { return ncursor_size(address()); }
     /** @return a {@link NkVec2} view of the {@code scrollbar_size} field. */
-    @NativeType("struct nk_vec2")
-    public NkVec2 scrollbar_size() { return nscrollbar_size(address()); }
+    public @NativeType("struct nk_vec2") NkVec2 scrollbar_size() { return nscrollbar_size(address()); }
     /** @return a {@link NkVec2} view of the {@code padding} field. */
-    @NativeType("struct nk_vec2")
-    public NkVec2 padding() { return npadding(address()); }
+    public @NativeType("struct nk_vec2") NkVec2 padding() { return npadding(address()); }
     /** @return the value of the {@code row_padding} field. */
     public float row_padding() { return nrow_padding(address()); }
     /** @return the value of the {@code color_factor} field. */
@@ -367,7 +349,6 @@ public class NkStyleEdit extends Struct<NkStyleEdit> implements NativeResource {
         row_padding(row_padding);
         color_factor(color_factor);
         disabled_factor(disabled_factor);
-
         return this;
     }
 
@@ -397,7 +378,7 @@ public class NkStyleEdit extends Struct<NkStyleEdit> implements NativeResource {
 
     /** Returns a new {@code NkStyleEdit} instance allocated with {@link BufferUtils}. */
     public static NkStyleEdit create() {
-        ByteBuffer container = BufferUtils.createByteBuffer(SIZEOF);
+        var container = BufferUtils.createByteBuffer(SIZEOF);
         return new NkStyleEdit(memAddress(container), container);
     }
 
@@ -435,7 +416,7 @@ public class NkStyleEdit extends Struct<NkStyleEdit> implements NativeResource {
      * @param capacity the buffer capacity
      */
     public static NkStyleEdit.Buffer create(int capacity) {
-        ByteBuffer container = __create(capacity, SIZEOF);
+        var container = __create(capacity, SIZEOF);
         return new Buffer(memAddress(container), container, -1, 0, capacity, capacity);
     }
 
@@ -494,53 +475,53 @@ public class NkStyleEdit extends Struct<NkStyleEdit> implements NativeResource {
 
     // -----------------------------------
 
-    /** Unsafe version of {@link #normal}. */
+    /** Unsafe version of {@link #normal() normal}. */
     public static NkStyleItem nnormal(long struct) { return NkStyleItem.create(struct + NkStyleEdit.NORMAL); }
-    /** Unsafe version of {@link #hover}. */
+    /** Unsafe version of {@link #hover() hover}. */
     public static NkStyleItem nhover(long struct) { return NkStyleItem.create(struct + NkStyleEdit.HOVER); }
-    /** Unsafe version of {@link #active}. */
+    /** Unsafe version of {@link #active() active}. */
     public static NkStyleItem nactive(long struct) { return NkStyleItem.create(struct + NkStyleEdit.ACTIVE); }
-    /** Unsafe version of {@link #border_color}. */
+    /** Unsafe version of {@link #border_color() border_color}. */
     public static NkColor nborder_color(long struct) { return NkColor.create(struct + NkStyleEdit.BORDER_COLOR); }
-    /** Unsafe version of {@link #scrollbar}. */
+    /** Unsafe version of {@link #scrollbar() scrollbar}. */
     public static NkStyleScrollbar nscrollbar(long struct) { return NkStyleScrollbar.create(struct + NkStyleEdit.SCROLLBAR); }
-    /** Unsafe version of {@link #cursor_normal}. */
+    /** Unsafe version of {@link #cursor_normal() cursor_normal}. */
     public static NkColor ncursor_normal(long struct) { return NkColor.create(struct + NkStyleEdit.CURSOR_NORMAL); }
-    /** Unsafe version of {@link #cursor_hover}. */
+    /** Unsafe version of {@link #cursor_hover() cursor_hover}. */
     public static NkColor ncursor_hover(long struct) { return NkColor.create(struct + NkStyleEdit.CURSOR_HOVER); }
-    /** Unsafe version of {@link #cursor_text_normal}. */
+    /** Unsafe version of {@link #cursor_text_normal() cursor_text_normal}. */
     public static NkColor ncursor_text_normal(long struct) { return NkColor.create(struct + NkStyleEdit.CURSOR_TEXT_NORMAL); }
-    /** Unsafe version of {@link #cursor_text_hover}. */
+    /** Unsafe version of {@link #cursor_text_hover() cursor_text_hover}. */
     public static NkColor ncursor_text_hover(long struct) { return NkColor.create(struct + NkStyleEdit.CURSOR_TEXT_HOVER); }
-    /** Unsafe version of {@link #text_normal}. */
+    /** Unsafe version of {@link #text_normal() text_normal}. */
     public static NkColor ntext_normal(long struct) { return NkColor.create(struct + NkStyleEdit.TEXT_NORMAL); }
-    /** Unsafe version of {@link #text_hover}. */
+    /** Unsafe version of {@link #text_hover() text_hover}. */
     public static NkColor ntext_hover(long struct) { return NkColor.create(struct + NkStyleEdit.TEXT_HOVER); }
-    /** Unsafe version of {@link #text_active}. */
+    /** Unsafe version of {@link #text_active() text_active}. */
     public static NkColor ntext_active(long struct) { return NkColor.create(struct + NkStyleEdit.TEXT_ACTIVE); }
-    /** Unsafe version of {@link #selected_normal}. */
+    /** Unsafe version of {@link #selected_normal() selected_normal}. */
     public static NkColor nselected_normal(long struct) { return NkColor.create(struct + NkStyleEdit.SELECTED_NORMAL); }
-    /** Unsafe version of {@link #selected_hover}. */
+    /** Unsafe version of {@link #selected_hover() selected_hover}. */
     public static NkColor nselected_hover(long struct) { return NkColor.create(struct + NkStyleEdit.SELECTED_HOVER); }
-    /** Unsafe version of {@link #selected_text_normal}. */
+    /** Unsafe version of {@link #selected_text_normal() selected_text_normal}. */
     public static NkColor nselected_text_normal(long struct) { return NkColor.create(struct + NkStyleEdit.SELECTED_TEXT_NORMAL); }
-    /** Unsafe version of {@link #selected_text_hover}. */
+    /** Unsafe version of {@link #selected_text_hover() selected_text_hover}. */
     public static NkColor nselected_text_hover(long struct) { return NkColor.create(struct + NkStyleEdit.SELECTED_TEXT_HOVER); }
-    /** Unsafe version of {@link #border}. */
+    /** Unsafe version of {@link #border() border}. */
     public static float nborder(long struct) { return memGetFloat(struct + NkStyleEdit.BORDER); }
-    /** Unsafe version of {@link #rounding}. */
+    /** Unsafe version of {@link #rounding() rounding}. */
     public static float nrounding(long struct) { return memGetFloat(struct + NkStyleEdit.ROUNDING); }
-    /** Unsafe version of {@link #cursor_size}. */
+    /** Unsafe version of {@link #cursor_size() cursor_size}. */
     public static float ncursor_size(long struct) { return memGetFloat(struct + NkStyleEdit.CURSOR_SIZE); }
-    /** Unsafe version of {@link #scrollbar_size}. */
+    /** Unsafe version of {@link #scrollbar_size() scrollbar_size}. */
     public static NkVec2 nscrollbar_size(long struct) { return NkVec2.create(struct + NkStyleEdit.SCROLLBAR_SIZE); }
-    /** Unsafe version of {@link #padding}. */
+    /** Unsafe version of {@link #padding() padding}. */
     public static NkVec2 npadding(long struct) { return NkVec2.create(struct + NkStyleEdit.PADDING); }
-    /** Unsafe version of {@link #row_padding}. */
+    /** Unsafe version of {@link #row_padding() row_padding}. */
     public static float nrow_padding(long struct) { return memGetFloat(struct + NkStyleEdit.ROW_PADDING); }
-    /** Unsafe version of {@link #color_factor}. */
+    /** Unsafe version of {@link #color_factor() color_factor}. */
     public static float ncolor_factor(long struct) { return memGetFloat(struct + NkStyleEdit.COLOR_FACTOR); }
-    /** Unsafe version of {@link #disabled_factor}. */
+    /** Unsafe version of {@link #disabled_factor() disabled_factor}. */
     public static float ndisabled_factor(long struct) { return memGetFloat(struct + NkStyleEdit.DISABLED_FACTOR); }
 
     /** Unsafe version of {@link #normal(NkStyleItem) normal}. */
@@ -636,53 +617,37 @@ public class NkStyleEdit extends Struct<NkStyleEdit> implements NativeResource {
         }
 
         /** @return a {@link NkStyleItem} view of the {@code normal} field. */
-        @NativeType("struct nk_style_item")
-        public NkStyleItem normal() { return NkStyleEdit.nnormal(address()); }
+        public @NativeType("struct nk_style_item") NkStyleItem normal() { return NkStyleEdit.nnormal(address()); }
         /** @return a {@link NkStyleItem} view of the {@code hover} field. */
-        @NativeType("struct nk_style_item")
-        public NkStyleItem hover() { return NkStyleEdit.nhover(address()); }
+        public @NativeType("struct nk_style_item") NkStyleItem hover() { return NkStyleEdit.nhover(address()); }
         /** @return a {@link NkStyleItem} view of the {@code active} field. */
-        @NativeType("struct nk_style_item")
-        public NkStyleItem active() { return NkStyleEdit.nactive(address()); }
+        public @NativeType("struct nk_style_item") NkStyleItem active() { return NkStyleEdit.nactive(address()); }
         /** @return a {@link NkColor} view of the {@code border_color} field. */
-        @NativeType("struct nk_color")
-        public NkColor border_color() { return NkStyleEdit.nborder_color(address()); }
+        public @NativeType("struct nk_color") NkColor border_color() { return NkStyleEdit.nborder_color(address()); }
         /** @return a {@link NkStyleScrollbar} view of the {@code scrollbar} field. */
-        @NativeType("struct nk_style_scrollbar")
-        public NkStyleScrollbar scrollbar() { return NkStyleEdit.nscrollbar(address()); }
+        public @NativeType("struct nk_style_scrollbar") NkStyleScrollbar scrollbar() { return NkStyleEdit.nscrollbar(address()); }
         /** @return a {@link NkColor} view of the {@code cursor_normal} field. */
-        @NativeType("struct nk_color")
-        public NkColor cursor_normal() { return NkStyleEdit.ncursor_normal(address()); }
+        public @NativeType("struct nk_color") NkColor cursor_normal() { return NkStyleEdit.ncursor_normal(address()); }
         /** @return a {@link NkColor} view of the {@code cursor_hover} field. */
-        @NativeType("struct nk_color")
-        public NkColor cursor_hover() { return NkStyleEdit.ncursor_hover(address()); }
+        public @NativeType("struct nk_color") NkColor cursor_hover() { return NkStyleEdit.ncursor_hover(address()); }
         /** @return a {@link NkColor} view of the {@code cursor_text_normal} field. */
-        @NativeType("struct nk_color")
-        public NkColor cursor_text_normal() { return NkStyleEdit.ncursor_text_normal(address()); }
+        public @NativeType("struct nk_color") NkColor cursor_text_normal() { return NkStyleEdit.ncursor_text_normal(address()); }
         /** @return a {@link NkColor} view of the {@code cursor_text_hover} field. */
-        @NativeType("struct nk_color")
-        public NkColor cursor_text_hover() { return NkStyleEdit.ncursor_text_hover(address()); }
+        public @NativeType("struct nk_color") NkColor cursor_text_hover() { return NkStyleEdit.ncursor_text_hover(address()); }
         /** @return a {@link NkColor} view of the {@code text_normal} field. */
-        @NativeType("struct nk_color")
-        public NkColor text_normal() { return NkStyleEdit.ntext_normal(address()); }
+        public @NativeType("struct nk_color") NkColor text_normal() { return NkStyleEdit.ntext_normal(address()); }
         /** @return a {@link NkColor} view of the {@code text_hover} field. */
-        @NativeType("struct nk_color")
-        public NkColor text_hover() { return NkStyleEdit.ntext_hover(address()); }
+        public @NativeType("struct nk_color") NkColor text_hover() { return NkStyleEdit.ntext_hover(address()); }
         /** @return a {@link NkColor} view of the {@code text_active} field. */
-        @NativeType("struct nk_color")
-        public NkColor text_active() { return NkStyleEdit.ntext_active(address()); }
+        public @NativeType("struct nk_color") NkColor text_active() { return NkStyleEdit.ntext_active(address()); }
         /** @return a {@link NkColor} view of the {@code selected_normal} field. */
-        @NativeType("struct nk_color")
-        public NkColor selected_normal() { return NkStyleEdit.nselected_normal(address()); }
+        public @NativeType("struct nk_color") NkColor selected_normal() { return NkStyleEdit.nselected_normal(address()); }
         /** @return a {@link NkColor} view of the {@code selected_hover} field. */
-        @NativeType("struct nk_color")
-        public NkColor selected_hover() { return NkStyleEdit.nselected_hover(address()); }
+        public @NativeType("struct nk_color") NkColor selected_hover() { return NkStyleEdit.nselected_hover(address()); }
         /** @return a {@link NkColor} view of the {@code selected_text_normal} field. */
-        @NativeType("struct nk_color")
-        public NkColor selected_text_normal() { return NkStyleEdit.nselected_text_normal(address()); }
+        public @NativeType("struct nk_color") NkColor selected_text_normal() { return NkStyleEdit.nselected_text_normal(address()); }
         /** @return a {@link NkColor} view of the {@code selected_text_hover} field. */
-        @NativeType("struct nk_color")
-        public NkColor selected_text_hover() { return NkStyleEdit.nselected_text_hover(address()); }
+        public @NativeType("struct nk_color") NkColor selected_text_hover() { return NkStyleEdit.nselected_text_hover(address()); }
         /** @return the value of the {@code border} field. */
         public float border() { return NkStyleEdit.nborder(address()); }
         /** @return the value of the {@code rounding} field. */
@@ -690,11 +655,9 @@ public class NkStyleEdit extends Struct<NkStyleEdit> implements NativeResource {
         /** @return the value of the {@code cursor_size} field. */
         public float cursor_size() { return NkStyleEdit.ncursor_size(address()); }
         /** @return a {@link NkVec2} view of the {@code scrollbar_size} field. */
-        @NativeType("struct nk_vec2")
-        public NkVec2 scrollbar_size() { return NkStyleEdit.nscrollbar_size(address()); }
+        public @NativeType("struct nk_vec2") NkVec2 scrollbar_size() { return NkStyleEdit.nscrollbar_size(address()); }
         /** @return a {@link NkVec2} view of the {@code padding} field. */
-        @NativeType("struct nk_vec2")
-        public NkVec2 padding() { return NkStyleEdit.npadding(address()); }
+        public @NativeType("struct nk_vec2") NkVec2 padding() { return NkStyleEdit.npadding(address()); }
         /** @return the value of the {@code row_padding} field. */
         public float row_padding() { return NkStyleEdit.nrow_padding(address()); }
         /** @return the value of the {@code color_factor} field. */

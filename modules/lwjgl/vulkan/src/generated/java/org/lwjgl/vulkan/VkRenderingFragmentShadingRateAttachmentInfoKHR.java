@@ -13,7 +13,6 @@ import org.lwjgl.*;
 import org.lwjgl.system.*;
 
 import static org.lwjgl.system.MemoryUtil.*;
-import static org.lwjgl.system.MemoryStack.*;
 
 /**
  * <pre><code>
@@ -44,7 +43,7 @@ public class VkRenderingFragmentShadingRateAttachmentInfoKHR extends Struct<VkRe
     static {
         VkExtent2D.createSafe(NULL);
 
-        Layout layout = __struct(
+        var layout = __struct(
             __member(4),
             __member(POINTER_SIZE),
             __member(8),
@@ -78,24 +77,21 @@ public class VkRenderingFragmentShadingRateAttachmentInfoKHR extends Struct<VkRe
      * <p>The created instance holds a strong reference to the container object.</p>
      */
     public VkRenderingFragmentShadingRateAttachmentInfoKHR(ByteBuffer container) {
-        super(memAddress(container), __checkContainer(container, SIZEOF));
+        __checkContainer(container, SIZEOF);
+        super(memAddress(container), container);
     }
 
     @Override
     public int sizeof() { return SIZEOF; }
 
     /** @return the value of the {@code sType} field. */
-    @NativeType("VkStructureType")
-    public int sType() { return nsType(address()); }
+    public @NativeType("VkStructureType") int sType() { return nsType(address()); }
     /** @return the value of the {@code pNext} field. */
-    @NativeType("void const *")
-    public long pNext() { return npNext(address()); }
+    public @NativeType("void const *") long pNext() { return npNext(address()); }
     /** @return the value of the {@code imageView} field. */
-    @NativeType("VkImageView")
-    public long imageView() { return nimageView(address()); }
+    public @NativeType("VkImageView") long imageView() { return nimageView(address()); }
     /** @return the value of the {@code imageLayout} field. */
-    @NativeType("VkImageLayout")
-    public int imageLayout() { return nimageLayout(address()); }
+    public @NativeType("VkImageLayout") int imageLayout() { return nimageLayout(address()); }
     /** @return a {@link VkExtent2D} view of the {@code shadingRateAttachmentTexelSize} field. */
     public VkExtent2D shadingRateAttachmentTexelSize() { return nshadingRateAttachmentTexelSize(address()); }
 
@@ -127,7 +123,6 @@ public class VkRenderingFragmentShadingRateAttachmentInfoKHR extends Struct<VkRe
         imageView(imageView);
         imageLayout(imageLayout);
         shadingRateAttachmentTexelSize(shadingRateAttachmentTexelSize);
-
         return this;
     }
 
@@ -157,7 +152,7 @@ public class VkRenderingFragmentShadingRateAttachmentInfoKHR extends Struct<VkRe
 
     /** Returns a new {@code VkRenderingFragmentShadingRateAttachmentInfoKHR} instance allocated with {@link BufferUtils}. */
     public static VkRenderingFragmentShadingRateAttachmentInfoKHR create() {
-        ByteBuffer container = BufferUtils.createByteBuffer(SIZEOF);
+        var container = BufferUtils.createByteBuffer(SIZEOF);
         return new VkRenderingFragmentShadingRateAttachmentInfoKHR(memAddress(container), container);
     }
 
@@ -195,7 +190,7 @@ public class VkRenderingFragmentShadingRateAttachmentInfoKHR extends Struct<VkRe
      * @param capacity the buffer capacity
      */
     public static VkRenderingFragmentShadingRateAttachmentInfoKHR.Buffer create(int capacity) {
-        ByteBuffer container = __create(capacity, SIZEOF);
+        var container = __create(capacity, SIZEOF);
         return new Buffer(memAddress(container), container, -1, 0, capacity, capacity);
     }
 
@@ -254,15 +249,15 @@ public class VkRenderingFragmentShadingRateAttachmentInfoKHR extends Struct<VkRe
 
     // -----------------------------------
 
-    /** Unsafe version of {@link #sType}. */
+    /** Unsafe version of {@link #sType() sType}. */
     public static int nsType(long struct) { return memGetInt(struct + VkRenderingFragmentShadingRateAttachmentInfoKHR.STYPE); }
-    /** Unsafe version of {@link #pNext}. */
+    /** Unsafe version of {@link #pNext() pNext}. */
     public static long npNext(long struct) { return memGetAddress(struct + VkRenderingFragmentShadingRateAttachmentInfoKHR.PNEXT); }
-    /** Unsafe version of {@link #imageView}. */
+    /** Unsafe version of {@link #imageView() imageView}. */
     public static long nimageView(long struct) { return memGetLong(struct + VkRenderingFragmentShadingRateAttachmentInfoKHR.IMAGEVIEW); }
-    /** Unsafe version of {@link #imageLayout}. */
+    /** Unsafe version of {@link #imageLayout() imageLayout}. */
     public static int nimageLayout(long struct) { return memGetInt(struct + VkRenderingFragmentShadingRateAttachmentInfoKHR.IMAGELAYOUT); }
-    /** Unsafe version of {@link #shadingRateAttachmentTexelSize}. */
+    /** Unsafe version of {@link #shadingRateAttachmentTexelSize() shadingRateAttachmentTexelSize}. */
     public static VkExtent2D nshadingRateAttachmentTexelSize(long struct) { return VkExtent2D.create(struct + VkRenderingFragmentShadingRateAttachmentInfoKHR.SHADINGRATEATTACHMENTTEXELSIZE); }
 
     /** Unsafe version of {@link #sType(int) sType}. */
@@ -320,17 +315,13 @@ public class VkRenderingFragmentShadingRateAttachmentInfoKHR extends Struct<VkRe
         }
 
         /** @return the value of the {@code sType} field. */
-        @NativeType("VkStructureType")
-        public int sType() { return VkRenderingFragmentShadingRateAttachmentInfoKHR.nsType(address()); }
+        public @NativeType("VkStructureType") int sType() { return VkRenderingFragmentShadingRateAttachmentInfoKHR.nsType(address()); }
         /** @return the value of the {@code pNext} field. */
-        @NativeType("void const *")
-        public long pNext() { return VkRenderingFragmentShadingRateAttachmentInfoKHR.npNext(address()); }
+        public @NativeType("void const *") long pNext() { return VkRenderingFragmentShadingRateAttachmentInfoKHR.npNext(address()); }
         /** @return the value of the {@code imageView} field. */
-        @NativeType("VkImageView")
-        public long imageView() { return VkRenderingFragmentShadingRateAttachmentInfoKHR.nimageView(address()); }
+        public @NativeType("VkImageView") long imageView() { return VkRenderingFragmentShadingRateAttachmentInfoKHR.nimageView(address()); }
         /** @return the value of the {@code imageLayout} field. */
-        @NativeType("VkImageLayout")
-        public int imageLayout() { return VkRenderingFragmentShadingRateAttachmentInfoKHR.nimageLayout(address()); }
+        public @NativeType("VkImageLayout") int imageLayout() { return VkRenderingFragmentShadingRateAttachmentInfoKHR.nimageLayout(address()); }
         /** @return a {@link VkExtent2D} view of the {@code shadingRateAttachmentTexelSize} field. */
         public VkExtent2D shadingRateAttachmentTexelSize() { return VkRenderingFragmentShadingRateAttachmentInfoKHR.nshadingRateAttachmentTexelSize(address()); }
 

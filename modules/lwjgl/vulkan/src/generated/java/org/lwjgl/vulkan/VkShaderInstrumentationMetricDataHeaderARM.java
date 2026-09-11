@@ -13,7 +13,6 @@ import org.lwjgl.*;
 import org.lwjgl.system.*;
 
 import static org.lwjgl.system.MemoryUtil.*;
-import static org.lwjgl.system.MemoryStack.*;
 
 /**
  * <pre>{@code
@@ -40,7 +39,7 @@ public class VkShaderInstrumentationMetricDataHeaderARM extends Struct<VkShaderI
         BASICBLOCKINDEX;
 
     static {
-        Layout layout = __struct(
+        var layout = __struct(
             __member(4),
             __member(4),
             __member(4),
@@ -72,24 +71,21 @@ public class VkShaderInstrumentationMetricDataHeaderARM extends Struct<VkShaderI
      * <p>The created instance holds a strong reference to the container object.</p>
      */
     public VkShaderInstrumentationMetricDataHeaderARM(ByteBuffer container) {
-        super(memAddress(container), __checkContainer(container, SIZEOF));
+        __checkContainer(container, SIZEOF);
+        super(memAddress(container), container);
     }
 
     @Override
     public int sizeof() { return SIZEOF; }
 
     /** @return the value of the {@code resultIndex} field. */
-    @NativeType("uint32_t")
-    public int resultIndex() { return nresultIndex(address()); }
+    public @NativeType("uint32_t") int resultIndex() { return nresultIndex(address()); }
     /** @return the value of the {@code resultSubIndex} field. */
-    @NativeType("uint32_t")
-    public int resultSubIndex() { return nresultSubIndex(address()); }
+    public @NativeType("uint32_t") int resultSubIndex() { return nresultSubIndex(address()); }
     /** @return the value of the {@code stages} field. */
-    @NativeType("VkShaderStageFlags")
-    public int stages() { return nstages(address()); }
+    public @NativeType("VkShaderStageFlags") int stages() { return nstages(address()); }
     /** @return the value of the {@code basicBlockIndex} field. */
-    @NativeType("uint32_t")
-    public int basicBlockIndex() { return nbasicBlockIndex(address()); }
+    public @NativeType("uint32_t") int basicBlockIndex() { return nbasicBlockIndex(address()); }
 
     /** Sets the specified value to the {@code resultIndex} field. */
     public VkShaderInstrumentationMetricDataHeaderARM resultIndex(@NativeType("uint32_t") int value) { nresultIndex(address(), value); return this; }
@@ -111,7 +107,6 @@ public class VkShaderInstrumentationMetricDataHeaderARM extends Struct<VkShaderI
         resultSubIndex(resultSubIndex);
         stages(stages);
         basicBlockIndex(basicBlockIndex);
-
         return this;
     }
 
@@ -141,7 +136,7 @@ public class VkShaderInstrumentationMetricDataHeaderARM extends Struct<VkShaderI
 
     /** Returns a new {@code VkShaderInstrumentationMetricDataHeaderARM} instance allocated with {@link BufferUtils}. */
     public static VkShaderInstrumentationMetricDataHeaderARM create() {
-        ByteBuffer container = BufferUtils.createByteBuffer(SIZEOF);
+        var container = BufferUtils.createByteBuffer(SIZEOF);
         return new VkShaderInstrumentationMetricDataHeaderARM(memAddress(container), container);
     }
 
@@ -179,7 +174,7 @@ public class VkShaderInstrumentationMetricDataHeaderARM extends Struct<VkShaderI
      * @param capacity the buffer capacity
      */
     public static VkShaderInstrumentationMetricDataHeaderARM.Buffer create(int capacity) {
-        ByteBuffer container = __create(capacity, SIZEOF);
+        var container = __create(capacity, SIZEOF);
         return new Buffer(memAddress(container), container, -1, 0, capacity, capacity);
     }
 
@@ -238,13 +233,13 @@ public class VkShaderInstrumentationMetricDataHeaderARM extends Struct<VkShaderI
 
     // -----------------------------------
 
-    /** Unsafe version of {@link #resultIndex}. */
+    /** Unsafe version of {@link #resultIndex() resultIndex}. */
     public static int nresultIndex(long struct) { return memGetInt(struct + VkShaderInstrumentationMetricDataHeaderARM.RESULTINDEX); }
-    /** Unsafe version of {@link #resultSubIndex}. */
+    /** Unsafe version of {@link #resultSubIndex() resultSubIndex}. */
     public static int nresultSubIndex(long struct) { return memGetInt(struct + VkShaderInstrumentationMetricDataHeaderARM.RESULTSUBINDEX); }
-    /** Unsafe version of {@link #stages}. */
+    /** Unsafe version of {@link #stages() stages}. */
     public static int nstages(long struct) { return memGetInt(struct + VkShaderInstrumentationMetricDataHeaderARM.STAGES); }
-    /** Unsafe version of {@link #basicBlockIndex}. */
+    /** Unsafe version of {@link #basicBlockIndex() basicBlockIndex}. */
     public static int nbasicBlockIndex(long struct) { return memGetInt(struct + VkShaderInstrumentationMetricDataHeaderARM.BASICBLOCKINDEX); }
 
     /** Unsafe version of {@link #resultIndex(int) resultIndex}. */
@@ -300,17 +295,13 @@ public class VkShaderInstrumentationMetricDataHeaderARM extends Struct<VkShaderI
         }
 
         /** @return the value of the {@code resultIndex} field. */
-        @NativeType("uint32_t")
-        public int resultIndex() { return VkShaderInstrumentationMetricDataHeaderARM.nresultIndex(address()); }
+        public @NativeType("uint32_t") int resultIndex() { return VkShaderInstrumentationMetricDataHeaderARM.nresultIndex(address()); }
         /** @return the value of the {@code resultSubIndex} field. */
-        @NativeType("uint32_t")
-        public int resultSubIndex() { return VkShaderInstrumentationMetricDataHeaderARM.nresultSubIndex(address()); }
+        public @NativeType("uint32_t") int resultSubIndex() { return VkShaderInstrumentationMetricDataHeaderARM.nresultSubIndex(address()); }
         /** @return the value of the {@code stages} field. */
-        @NativeType("VkShaderStageFlags")
-        public int stages() { return VkShaderInstrumentationMetricDataHeaderARM.nstages(address()); }
+        public @NativeType("VkShaderStageFlags") int stages() { return VkShaderInstrumentationMetricDataHeaderARM.nstages(address()); }
         /** @return the value of the {@code basicBlockIndex} field. */
-        @NativeType("uint32_t")
-        public int basicBlockIndex() { return VkShaderInstrumentationMetricDataHeaderARM.nbasicBlockIndex(address()); }
+        public @NativeType("uint32_t") int basicBlockIndex() { return VkShaderInstrumentationMetricDataHeaderARM.nbasicBlockIndex(address()); }
 
         /** Sets the specified value to the {@code resultIndex} field. */
         public VkShaderInstrumentationMetricDataHeaderARM.Buffer resultIndex(@NativeType("uint32_t") int value) { VkShaderInstrumentationMetricDataHeaderARM.nresultIndex(address(), value); return this; }

@@ -11,10 +11,12 @@ import java.nio.*;
 
 import org.lwjgl.*;
 import org.lwjgl.system.*;
+import org.lwjgl.system.Struct;
+import org.lwjgl.system.ffm.*;
 
 import static org.lwjgl.system.Checks.*;
 import static org.lwjgl.system.MemoryUtil.*;
-import static org.lwjgl.system.MemoryStack.*;
+import static org.lwjgl.system.ffm.FFM.*;
 
 /**
  * <pre><code>
@@ -44,7 +46,7 @@ public class ParSLSpineList extends Struct<ParSLSpineList> implements NativeReso
         CLOSED;
 
     static {
-        Layout layout = __struct(
+        var layout = __struct(
             __member(4),
             __member(2),
             __member(POINTER_SIZE),
@@ -62,6 +64,18 @@ public class ParSLSpineList extends Struct<ParSLSpineList> implements NativeReso
         CLOSED = layout.offsetof(4);
     }
 
+    /** Native layout model for by-value calls. */
+    public interface FFM {}
+
+    /** The FFM binder for this struct. */
+    public static final StructBinder<FFM> $ = ffmStruct(FFM.class, ParShapes.LazyInit.BINDER_CONFIG)
+        .m("num_vertices", uint32_t)
+        .m("num_spines", uint16_t)
+        .m("vertices", opaque.p())
+        .m("spine_lengths", opaque.p())
+        .m("closed", bool)
+        .build();
+
     protected ParSLSpineList(long address, @Nullable ByteBuffer container) {
         super(address, container);
     }
@@ -78,27 +92,23 @@ public class ParSLSpineList extends Struct<ParSLSpineList> implements NativeReso
      * <p>The created instance holds a strong reference to the container object.</p>
      */
     public ParSLSpineList(ByteBuffer container) {
-        super(memAddress(container), __checkContainer(container, SIZEOF));
+        __checkContainer(container, SIZEOF);
+        super(memAddress(container), container);
     }
 
     @Override
     public int sizeof() { return SIZEOF; }
 
     /** @return the value of the {@code num_vertices} field. */
-    @NativeType("uint32_t")
-    public int num_vertices() { return nnum_vertices(address()); }
+    public @NativeType("uint32_t") int num_vertices() { return nnum_vertices(address()); }
     /** @return the value of the {@code num_spines} field. */
-    @NativeType("uint16_t")
-    public short num_spines() { return nnum_spines(address()); }
+    public @NativeType("uint16_t") short num_spines() { return nnum_spines(address()); }
     /** @return a {@link ParSLPosition.Buffer} view of the struct array pointed to by the {@code vertices} field. */
-    @NativeType("parsl_position *")
-    public ParSLPosition.Buffer vertices() { return nvertices(address()); }
+    public @NativeType("parsl_position *") ParSLPosition.Buffer vertices() { return nvertices(address()); }
     /** @return a {@link ShortBuffer} view of the data pointed to by the {@code spine_lengths} field. */
-    @NativeType("uint16_t *")
-    public ShortBuffer spine_lengths() { return nspine_lengths(address()); }
+    public @NativeType("uint16_t *") ShortBuffer spine_lengths() { return nspine_lengths(address()); }
     /** @return the value of the {@code closed} field. */
-    @NativeType("bool")
-    public boolean closed() { return nclosed(address()); }
+    public @NativeType("bool") boolean closed() { return nclosed(address()); }
 
     /** Sets the address of the specified {@link ParSLPosition.Buffer} to the {@code vertices} field. */
     public ParSLSpineList vertices(@NativeType("parsl_position *") ParSLPosition.Buffer value) { nvertices(address(), value); return this; }
@@ -116,7 +126,6 @@ public class ParSLSpineList extends Struct<ParSLSpineList> implements NativeReso
         vertices(vertices);
         spine_lengths(spine_lengths);
         closed(closed);
-
         return this;
     }
 
@@ -146,7 +155,7 @@ public class ParSLSpineList extends Struct<ParSLSpineList> implements NativeReso
 
     /** Returns a new {@code ParSLSpineList} instance allocated with {@link BufferUtils}. */
     public static ParSLSpineList create() {
-        ByteBuffer container = BufferUtils.createByteBuffer(SIZEOF);
+        var container = BufferUtils.createByteBuffer(SIZEOF);
         return new ParSLSpineList(memAddress(container), container);
     }
 
@@ -184,7 +193,7 @@ public class ParSLSpineList extends Struct<ParSLSpineList> implements NativeReso
      * @param capacity the buffer capacity
      */
     public static ParSLSpineList.Buffer create(int capacity) {
-        ByteBuffer container = __create(capacity, SIZEOF);
+        var container = __create(capacity, SIZEOF);
         return new Buffer(memAddress(container), container, -1, 0, capacity, capacity);
     }
 
@@ -243,15 +252,15 @@ public class ParSLSpineList extends Struct<ParSLSpineList> implements NativeReso
 
     // -----------------------------------
 
-    /** Unsafe version of {@link #num_vertices}. */
+    /** Unsafe version of {@link #num_vertices() num_vertices}. */
     public static int nnum_vertices(long struct) { return memGetInt(struct + ParSLSpineList.NUM_VERTICES); }
-    /** Unsafe version of {@link #num_spines}. */
+    /** Unsafe version of {@link #num_spines() num_spines}. */
     public static short nnum_spines(long struct) { return memGetShort(struct + ParSLSpineList.NUM_SPINES); }
-    /** Unsafe version of {@link #vertices}. */
+    /** Unsafe version of {@link #vertices() vertices}. */
     public static ParSLPosition.Buffer nvertices(long struct) { return ParSLPosition.create(memGetAddress(struct + ParSLSpineList.VERTICES), nnum_vertices(struct)); }
     /** Unsafe version of {@link #spine_lengths() spine_lengths}. */
     public static ShortBuffer nspine_lengths(long struct) { return memShortBuffer(memGetAddress(struct + ParSLSpineList.SPINE_LENGTHS), Short.toUnsignedInt(nnum_spines(struct))); }
-    /** Unsafe version of {@link #closed}. */
+    /** Unsafe version of {@link #closed() closed}. */
     public static boolean nclosed(long struct) { return memGetByte(struct + ParSLSpineList.CLOSED) != 0; }
 
     /** Sets the specified value to the {@code num_vertices} field of the specified {@code struct}. */
@@ -259,9 +268,15 @@ public class ParSLSpineList extends Struct<ParSLSpineList> implements NativeReso
     /** Sets the specified value to the {@code num_spines} field of the specified {@code struct}. */
     public static void nnum_spines(long struct, short value) { memPutShort(struct + ParSLSpineList.NUM_SPINES, value); }
     /** Unsafe version of {@link #vertices(ParSLPosition.Buffer) vertices}. */
-    public static void nvertices(long struct, ParSLPosition.Buffer value) { memPutAddress(struct + ParSLSpineList.VERTICES, value.address()); nnum_vertices(struct, value.remaining()); }
+    public static void nvertices(long struct, ParSLPosition.Buffer value) {
+        memPutAddress(struct + ParSLSpineList.VERTICES, value.address());
+        nnum_vertices(struct, value.remaining());
+    }
     /** Unsafe version of {@link #spine_lengths(ShortBuffer) spine_lengths}. */
-    public static void nspine_lengths(long struct, ShortBuffer value) { memPutAddress(struct + ParSLSpineList.SPINE_LENGTHS, memAddress(value)); nnum_spines(struct, (short)value.remaining()); }
+    public static void nspine_lengths(long struct, ShortBuffer value) {
+        memPutAddress(struct + ParSLSpineList.SPINE_LENGTHS, memAddress(value));
+        nnum_spines(struct, (short)value.remaining());
+    }
     /** Unsafe version of {@link #closed(boolean) closed}. */
     public static void nclosed(long struct, boolean value) { memPutByte(struct + ParSLSpineList.CLOSED, value ? (byte)1 : (byte)0); }
 
@@ -319,20 +334,15 @@ public class ParSLSpineList extends Struct<ParSLSpineList> implements NativeReso
         }
 
         /** @return the value of the {@code num_vertices} field. */
-        @NativeType("uint32_t")
-        public int num_vertices() { return ParSLSpineList.nnum_vertices(address()); }
+        public @NativeType("uint32_t") int num_vertices() { return ParSLSpineList.nnum_vertices(address()); }
         /** @return the value of the {@code num_spines} field. */
-        @NativeType("uint16_t")
-        public short num_spines() { return ParSLSpineList.nnum_spines(address()); }
+        public @NativeType("uint16_t") short num_spines() { return ParSLSpineList.nnum_spines(address()); }
         /** @return a {@link ParSLPosition.Buffer} view of the struct array pointed to by the {@code vertices} field. */
-        @NativeType("parsl_position *")
-        public ParSLPosition.Buffer vertices() { return ParSLSpineList.nvertices(address()); }
+        public @NativeType("parsl_position *") ParSLPosition.Buffer vertices() { return ParSLSpineList.nvertices(address()); }
         /** @return a {@link ShortBuffer} view of the data pointed to by the {@code spine_lengths} field. */
-        @NativeType("uint16_t *")
-        public ShortBuffer spine_lengths() { return ParSLSpineList.nspine_lengths(address()); }
+        public @NativeType("uint16_t *") ShortBuffer spine_lengths() { return ParSLSpineList.nspine_lengths(address()); }
         /** @return the value of the {@code closed} field. */
-        @NativeType("bool")
-        public boolean closed() { return ParSLSpineList.nclosed(address()); }
+        public @NativeType("bool") boolean closed() { return ParSLSpineList.nclosed(address()); }
 
         /** Sets the address of the specified {@link ParSLPosition.Buffer} to the {@code vertices} field. */
         public ParSLSpineList.Buffer vertices(@NativeType("parsl_position *") ParSLPosition.Buffer value) { ParSLSpineList.nvertices(address(), value); return this; }

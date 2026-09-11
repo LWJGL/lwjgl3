@@ -10,7 +10,6 @@ import org.jspecify.annotations.*;
 import java.nio.*;
 
 import org.lwjgl.*;
-
 import org.lwjgl.system.*;
 
 public class GL15 extends GL14 {
@@ -127,16 +126,14 @@ public class GL15 extends GL14 {
     }
 
     /** {@code void glGenBuffers(GLsizei n, GLuint * buffers)} */
-    @NativeType("void")
-    public static int glGenBuffers() {
+    public static @NativeType("void") int glGenBuffers() {
         return GL15C.glGenBuffers();
     }
 
     // --- [ glIsBuffer ] ---
 
     /** {@code GLboolean glIsBuffer(GLuint buffer)} */
-    @NativeType("GLboolean")
-    public static boolean glIsBuffer(@NativeType("GLuint") int buffer) {
+    public static @NativeType("GLboolean") boolean glIsBuffer(@NativeType("GLuint") int buffer) {
         return GL15C.glIsBuffer(buffer);
     }
 
@@ -264,28 +261,24 @@ public class GL15 extends GL14 {
     }
 
     /** {@code void * glMapBuffer(GLenum target, GLenum access)} */
-    @NativeType("void *")
-    public static @Nullable ByteBuffer glMapBuffer(@NativeType("GLenum") int target, @NativeType("GLenum") int access) {
+    public static @Nullable @NativeType("void *") ByteBuffer glMapBuffer(@NativeType("GLenum") int target, @NativeType("GLenum") int access) {
         return GL15C.glMapBuffer(target, access);
     }
 
     /** {@code void * glMapBuffer(GLenum target, GLenum access)} */
-    @NativeType("void *")
-    public static @Nullable ByteBuffer glMapBuffer(@NativeType("GLenum") int target, @NativeType("GLenum") int access, @Nullable ByteBuffer old_buffer) {
+    public static @Nullable @NativeType("void *") ByteBuffer glMapBuffer(@NativeType("GLenum") int target, @NativeType("GLenum") int access, @Nullable ByteBuffer old_buffer) {
         return GL15C.glMapBuffer(target, access, old_buffer);
     }
 
     /** {@code void * glMapBuffer(GLenum target, GLenum access)} */
-    @NativeType("void *")
-    public static @Nullable ByteBuffer glMapBuffer(@NativeType("GLenum") int target, @NativeType("GLenum") int access, long length, @Nullable ByteBuffer old_buffer) {
+    public static @Nullable @NativeType("void *") ByteBuffer glMapBuffer(@NativeType("GLenum") int target, @NativeType("GLenum") int access, long length, @Nullable ByteBuffer old_buffer) {
         return GL15C.glMapBuffer(target, access, length, old_buffer);
     }
 
     // --- [ glUnmapBuffer ] ---
 
     /** {@code GLboolean glUnmapBuffer(GLenum target)} */
-    @NativeType("GLboolean")
-    public static boolean glUnmapBuffer(@NativeType("GLenum") int target) {
+    public static @NativeType("GLboolean") boolean glUnmapBuffer(@NativeType("GLenum") int target) {
         return GL15C.glUnmapBuffer(target);
     }
 
@@ -302,8 +295,7 @@ public class GL15 extends GL14 {
     }
 
     /** {@code void glGetBufferParameteriv(GLenum target, GLenum pname, GLint * params)} */
-    @NativeType("void")
-    public static int glGetBufferParameteri(@NativeType("GLenum") int target, @NativeType("GLenum") int pname) {
+    public static @NativeType("void") int glGetBufferParameteri(@NativeType("GLenum") int target, @NativeType("GLenum") int pname) {
         return GL15C.glGetBufferParameteri(target, pname);
     }
 
@@ -320,8 +312,7 @@ public class GL15 extends GL14 {
     }
 
     /** {@code void glGetBufferPointerv(GLenum target, GLenum pname, void ** params)} */
-    @NativeType("void")
-    public static long glGetBufferPointer(@NativeType("GLenum") int target, @NativeType("GLenum") int pname) {
+    public static @NativeType("void") long glGetBufferPointer(@NativeType("GLenum") int target, @NativeType("GLenum") int pname) {
         return GL15C.glGetBufferPointer(target, pname);
     }
 
@@ -338,8 +329,7 @@ public class GL15 extends GL14 {
     }
 
     /** {@code void glGenQueries(GLsizei n, GLuint * ids)} */
-    @NativeType("void")
-    public static int glGenQueries() {
+    public static @NativeType("void") int glGenQueries() {
         return GL15C.glGenQueries();
     }
 
@@ -363,8 +353,7 @@ public class GL15 extends GL14 {
     // --- [ glIsQuery ] ---
 
     /** {@code GLboolean glIsQuery(GLuint id)} */
-    @NativeType("GLboolean")
-    public static boolean glIsQuery(@NativeType("GLuint") int id) {
+    public static @NativeType("GLboolean") boolean glIsQuery(@NativeType("GLuint") int id) {
         return GL15C.glIsQuery(id);
     }
 
@@ -395,8 +384,7 @@ public class GL15 extends GL14 {
     }
 
     /** {@code void glGetQueryiv(GLenum target, GLenum pname, GLint * params)} */
-    @NativeType("void")
-    public static int glGetQueryi(@NativeType("GLenum") int target, @NativeType("GLenum") int pname) {
+    public static @NativeType("void") int glGetQueryi(@NativeType("GLenum") int target, @NativeType("GLenum") int pname) {
         return GL15C.glGetQueryi(target, pname);
     }
 
@@ -418,8 +406,7 @@ public class GL15 extends GL14 {
     }
 
     /** {@code void glGetQueryObjectiv(GLuint id, GLenum pname, GLint * params)} */
-    @NativeType("void")
-    public static int glGetQueryObjecti(@NativeType("GLuint") int id, @NativeType("GLenum") int pname) {
+    public static @NativeType("void") int glGetQueryObjecti(@NativeType("GLuint") int id, @NativeType("GLenum") int pname) {
         return GL15C.glGetQueryObjecti(id, pname);
     }
 
@@ -441,124 +428,8 @@ public class GL15 extends GL14 {
     }
 
     /** {@code void glGetQueryObjectuiv(GLuint id, GLenum pname, GLuint * params)} */
-    @NativeType("void")
-    public static int glGetQueryObjectui(@NativeType("GLuint") int id, @NativeType("GLenum") int pname) {
+    public static @NativeType("void") int glGetQueryObjectui(@NativeType("GLuint") int id, @NativeType("GLenum") int pname) {
         return GL15C.glGetQueryObjectui(id, pname);
-    }
-
-    /** {@code void glDeleteBuffers(GLsizei n, GLuint const * buffers)} */
-    public static void glDeleteBuffers(@NativeType("GLuint const *") int[] buffers) {
-        GL15C.glDeleteBuffers(buffers);
-    }
-
-    /** {@code void glGenBuffers(GLsizei n, GLuint * buffers)} */
-    public static void glGenBuffers(@NativeType("GLuint *") int[] buffers) {
-        GL15C.glGenBuffers(buffers);
-    }
-
-    /** {@code void glBufferData(GLenum target, GLsizeiptr size, void const * data, GLenum usage)} */
-    public static void glBufferData(@NativeType("GLenum") int target, @NativeType("void const *") short[] data, @NativeType("GLenum") int usage) {
-        GL15C.glBufferData(target, data, usage);
-    }
-
-    /** {@code void glBufferData(GLenum target, GLsizeiptr size, void const * data, GLenum usage)} */
-    public static void glBufferData(@NativeType("GLenum") int target, @NativeType("void const *") int[] data, @NativeType("GLenum") int usage) {
-        GL15C.glBufferData(target, data, usage);
-    }
-
-    /** {@code void glBufferData(GLenum target, GLsizeiptr size, void const * data, GLenum usage)} */
-    public static void glBufferData(@NativeType("GLenum") int target, @NativeType("void const *") long[] data, @NativeType("GLenum") int usage) {
-        GL15C.glBufferData(target, data, usage);
-    }
-
-    /** {@code void glBufferData(GLenum target, GLsizeiptr size, void const * data, GLenum usage)} */
-    public static void glBufferData(@NativeType("GLenum") int target, @NativeType("void const *") float[] data, @NativeType("GLenum") int usage) {
-        GL15C.glBufferData(target, data, usage);
-    }
-
-    /** {@code void glBufferData(GLenum target, GLsizeiptr size, void const * data, GLenum usage)} */
-    public static void glBufferData(@NativeType("GLenum") int target, @NativeType("void const *") double[] data, @NativeType("GLenum") int usage) {
-        GL15C.glBufferData(target, data, usage);
-    }
-
-    /** {@code void glBufferSubData(GLenum target, GLintptr offset, GLsizeiptr size, void const * data)} */
-    public static void glBufferSubData(@NativeType("GLenum") int target, @NativeType("GLintptr") long offset, @NativeType("void const *") short[] data) {
-        GL15C.glBufferSubData(target, offset, data);
-    }
-
-    /** {@code void glBufferSubData(GLenum target, GLintptr offset, GLsizeiptr size, void const * data)} */
-    public static void glBufferSubData(@NativeType("GLenum") int target, @NativeType("GLintptr") long offset, @NativeType("void const *") int[] data) {
-        GL15C.glBufferSubData(target, offset, data);
-    }
-
-    /** {@code void glBufferSubData(GLenum target, GLintptr offset, GLsizeiptr size, void const * data)} */
-    public static void glBufferSubData(@NativeType("GLenum") int target, @NativeType("GLintptr") long offset, @NativeType("void const *") long[] data) {
-        GL15C.glBufferSubData(target, offset, data);
-    }
-
-    /** {@code void glBufferSubData(GLenum target, GLintptr offset, GLsizeiptr size, void const * data)} */
-    public static void glBufferSubData(@NativeType("GLenum") int target, @NativeType("GLintptr") long offset, @NativeType("void const *") float[] data) {
-        GL15C.glBufferSubData(target, offset, data);
-    }
-
-    /** {@code void glBufferSubData(GLenum target, GLintptr offset, GLsizeiptr size, void const * data)} */
-    public static void glBufferSubData(@NativeType("GLenum") int target, @NativeType("GLintptr") long offset, @NativeType("void const *") double[] data) {
-        GL15C.glBufferSubData(target, offset, data);
-    }
-
-    /** {@code void glGetBufferSubData(GLenum target, GLintptr offset, GLsizeiptr size, void * data)} */
-    public static void glGetBufferSubData(@NativeType("GLenum") int target, @NativeType("GLintptr") long offset, @NativeType("void *") short[] data) {
-        GL15C.glGetBufferSubData(target, offset, data);
-    }
-
-    /** {@code void glGetBufferSubData(GLenum target, GLintptr offset, GLsizeiptr size, void * data)} */
-    public static void glGetBufferSubData(@NativeType("GLenum") int target, @NativeType("GLintptr") long offset, @NativeType("void *") int[] data) {
-        GL15C.glGetBufferSubData(target, offset, data);
-    }
-
-    /** {@code void glGetBufferSubData(GLenum target, GLintptr offset, GLsizeiptr size, void * data)} */
-    public static void glGetBufferSubData(@NativeType("GLenum") int target, @NativeType("GLintptr") long offset, @NativeType("void *") long[] data) {
-        GL15C.glGetBufferSubData(target, offset, data);
-    }
-
-    /** {@code void glGetBufferSubData(GLenum target, GLintptr offset, GLsizeiptr size, void * data)} */
-    public static void glGetBufferSubData(@NativeType("GLenum") int target, @NativeType("GLintptr") long offset, @NativeType("void *") float[] data) {
-        GL15C.glGetBufferSubData(target, offset, data);
-    }
-
-    /** {@code void glGetBufferSubData(GLenum target, GLintptr offset, GLsizeiptr size, void * data)} */
-    public static void glGetBufferSubData(@NativeType("GLenum") int target, @NativeType("GLintptr") long offset, @NativeType("void *") double[] data) {
-        GL15C.glGetBufferSubData(target, offset, data);
-    }
-
-    /** {@code void glGetBufferParameteriv(GLenum target, GLenum pname, GLint * params)} */
-    public static void glGetBufferParameteriv(@NativeType("GLenum") int target, @NativeType("GLenum") int pname, @NativeType("GLint *") int[] params) {
-        GL15C.glGetBufferParameteriv(target, pname, params);
-    }
-
-    /** {@code void glGenQueries(GLsizei n, GLuint * ids)} */
-    public static void glGenQueries(@NativeType("GLuint *") int[] ids) {
-        GL15C.glGenQueries(ids);
-    }
-
-    /** {@code void glDeleteQueries(GLsizei n, GLuint const * ids)} */
-    public static void glDeleteQueries(@NativeType("GLuint const *") int[] ids) {
-        GL15C.glDeleteQueries(ids);
-    }
-
-    /** {@code void glGetQueryiv(GLenum target, GLenum pname, GLint * params)} */
-    public static void glGetQueryiv(@NativeType("GLenum") int target, @NativeType("GLenum") int pname, @NativeType("GLint *") int[] params) {
-        GL15C.glGetQueryiv(target, pname, params);
-    }
-
-    /** {@code void glGetQueryObjectiv(GLuint id, GLenum pname, GLint * params)} */
-    public static void glGetQueryObjectiv(@NativeType("GLuint") int id, @NativeType("GLenum") int pname, @NativeType("GLint *") int[] params) {
-        GL15C.glGetQueryObjectiv(id, pname, params);
-    }
-
-    /** {@code void glGetQueryObjectuiv(GLuint id, GLenum pname, GLuint * params)} */
-    public static void glGetQueryObjectuiv(@NativeType("GLuint") int id, @NativeType("GLenum") int pname, @NativeType("GLuint *") int[] params) {
-        GL15C.glGetQueryObjectuiv(id, pname, params);
     }
 
 }

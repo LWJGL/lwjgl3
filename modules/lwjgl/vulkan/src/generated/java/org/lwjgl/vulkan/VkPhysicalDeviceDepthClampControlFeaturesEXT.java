@@ -13,7 +13,6 @@ import org.lwjgl.*;
 import org.lwjgl.system.*;
 
 import static org.lwjgl.system.MemoryUtil.*;
-import static org.lwjgl.system.MemoryStack.*;
 
 /**
  * <pre>{@code
@@ -38,7 +37,7 @@ public class VkPhysicalDeviceDepthClampControlFeaturesEXT extends Struct<VkPhysi
         DEPTHCLAMPCONTROL;
 
     static {
-        Layout layout = __struct(
+        var layout = __struct(
             __member(4),
             __member(POINTER_SIZE),
             __member(4)
@@ -68,21 +67,19 @@ public class VkPhysicalDeviceDepthClampControlFeaturesEXT extends Struct<VkPhysi
      * <p>The created instance holds a strong reference to the container object.</p>
      */
     public VkPhysicalDeviceDepthClampControlFeaturesEXT(ByteBuffer container) {
-        super(memAddress(container), __checkContainer(container, SIZEOF));
+        __checkContainer(container, SIZEOF);
+        super(memAddress(container), container);
     }
 
     @Override
     public int sizeof() { return SIZEOF; }
 
     /** @return the value of the {@code sType} field. */
-    @NativeType("VkStructureType")
-    public int sType() { return nsType(address()); }
+    public @NativeType("VkStructureType") int sType() { return nsType(address()); }
     /** @return the value of the {@code pNext} field. */
-    @NativeType("void *")
-    public long pNext() { return npNext(address()); }
+    public @NativeType("void *") long pNext() { return npNext(address()); }
     /** @return the value of the {@code depthClampControl} field. */
-    @NativeType("VkBool32")
-    public boolean depthClampControl() { return ndepthClampControl(address()) != 0; }
+    public @NativeType("VkBool32") boolean depthClampControl() { return ndepthClampControl(address()) != 0; }
 
     /** Sets the specified value to the {@code sType} field. */
     public VkPhysicalDeviceDepthClampControlFeaturesEXT sType(@NativeType("VkStructureType") int value) { nsType(address(), value); return this; }
@@ -102,7 +99,6 @@ public class VkPhysicalDeviceDepthClampControlFeaturesEXT extends Struct<VkPhysi
         sType(sType);
         pNext(pNext);
         depthClampControl(depthClampControl);
-
         return this;
     }
 
@@ -132,7 +128,7 @@ public class VkPhysicalDeviceDepthClampControlFeaturesEXT extends Struct<VkPhysi
 
     /** Returns a new {@code VkPhysicalDeviceDepthClampControlFeaturesEXT} instance allocated with {@link BufferUtils}. */
     public static VkPhysicalDeviceDepthClampControlFeaturesEXT create() {
-        ByteBuffer container = BufferUtils.createByteBuffer(SIZEOF);
+        var container = BufferUtils.createByteBuffer(SIZEOF);
         return new VkPhysicalDeviceDepthClampControlFeaturesEXT(memAddress(container), container);
     }
 
@@ -170,7 +166,7 @@ public class VkPhysicalDeviceDepthClampControlFeaturesEXT extends Struct<VkPhysi
      * @param capacity the buffer capacity
      */
     public static VkPhysicalDeviceDepthClampControlFeaturesEXT.Buffer create(int capacity) {
-        ByteBuffer container = __create(capacity, SIZEOF);
+        var container = __create(capacity, SIZEOF);
         return new Buffer(memAddress(container), container, -1, 0, capacity, capacity);
     }
 
@@ -229,11 +225,11 @@ public class VkPhysicalDeviceDepthClampControlFeaturesEXT extends Struct<VkPhysi
 
     // -----------------------------------
 
-    /** Unsafe version of {@link #sType}. */
+    /** Unsafe version of {@link #sType() sType}. */
     public static int nsType(long struct) { return memGetInt(struct + VkPhysicalDeviceDepthClampControlFeaturesEXT.STYPE); }
-    /** Unsafe version of {@link #pNext}. */
+    /** Unsafe version of {@link #pNext() pNext}. */
     public static long npNext(long struct) { return memGetAddress(struct + VkPhysicalDeviceDepthClampControlFeaturesEXT.PNEXT); }
-    /** Unsafe version of {@link #depthClampControl}. */
+    /** Unsafe version of {@link #depthClampControl() depthClampControl}. */
     public static int ndepthClampControl(long struct) { return memGetInt(struct + VkPhysicalDeviceDepthClampControlFeaturesEXT.DEPTHCLAMPCONTROL); }
 
     /** Unsafe version of {@link #sType(int) sType}. */
@@ -287,14 +283,11 @@ public class VkPhysicalDeviceDepthClampControlFeaturesEXT extends Struct<VkPhysi
         }
 
         /** @return the value of the {@code sType} field. */
-        @NativeType("VkStructureType")
-        public int sType() { return VkPhysicalDeviceDepthClampControlFeaturesEXT.nsType(address()); }
+        public @NativeType("VkStructureType") int sType() { return VkPhysicalDeviceDepthClampControlFeaturesEXT.nsType(address()); }
         /** @return the value of the {@code pNext} field. */
-        @NativeType("void *")
-        public long pNext() { return VkPhysicalDeviceDepthClampControlFeaturesEXT.npNext(address()); }
+        public @NativeType("void *") long pNext() { return VkPhysicalDeviceDepthClampControlFeaturesEXT.npNext(address()); }
         /** @return the value of the {@code depthClampControl} field. */
-        @NativeType("VkBool32")
-        public boolean depthClampControl() { return VkPhysicalDeviceDepthClampControlFeaturesEXT.ndepthClampControl(address()) != 0; }
+        public @NativeType("VkBool32") boolean depthClampControl() { return VkPhysicalDeviceDepthClampControlFeaturesEXT.ndepthClampControl(address()) != 0; }
 
         /** Sets the specified value to the {@code sType} field. */
         public VkPhysicalDeviceDepthClampControlFeaturesEXT.Buffer sType(@NativeType("VkStructureType") int value) { VkPhysicalDeviceDepthClampControlFeaturesEXT.nsType(address(), value); return this; }

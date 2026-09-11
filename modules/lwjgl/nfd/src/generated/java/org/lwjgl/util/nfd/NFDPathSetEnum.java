@@ -13,8 +13,14 @@ import org.lwjgl.*;
 import org.lwjgl.system.*;
 
 import static org.lwjgl.system.MemoryUtil.*;
-import static org.lwjgl.system.MemoryStack.*;
 
+/**
+ * <pre>{@code
+ * struct nfdpathsetenum_t {
+ *     void * ptr;
+ *     char[3 * POINTER_SIZE + 10 * 4];
+ * }}</pre>
+ */
 @NativeType("struct nfdpathsetenum_t")
 public class NFDPathSetEnum extends Struct<NFDPathSetEnum> implements NativeResource {
 
@@ -24,17 +30,21 @@ public class NFDPathSetEnum extends Struct<NFDPathSetEnum> implements NativeReso
     /** The struct alignment in bytes. */
     public static final int ALIGNOF;
 
+    /** The struct member offsets. */
+    public static final int
+        PTR;
+
     static {
-        LibNFD.initialize();
+        var layout = __struct(
+            __member(POINTER_SIZE),
+            __padding(3 * POINTER_SIZE + 10 * 4, (Platform.get() == Platform.FREEBSD || Platform.get() == Platform.LINUX) && Configuration.NFD_LINUX_PORTAL.get(false))
+        );
 
-        try (MemoryStack stack = stackPush()) {
-            IntBuffer offsets = stack.mallocInt(1);
-            SIZEOF = offsets(memAddress(offsets));
-            ALIGNOF = offsets.get(0);
-        }
+        SIZEOF = layout.getSize();
+        ALIGNOF = layout.getAlignment();
+
+        PTR = layout.offsetof(0);
     }
-
-    private static native int offsets(long buffer);
 
     protected NFDPathSetEnum(long address, @Nullable ByteBuffer container) {
         super(address, container);
@@ -52,11 +62,15 @@ public class NFDPathSetEnum extends Struct<NFDPathSetEnum> implements NativeReso
      * <p>The created instance holds a strong reference to the container object.</p>
      */
     public NFDPathSetEnum(ByteBuffer container) {
-        super(memAddress(container), __checkContainer(container, SIZEOF));
+        __checkContainer(container, SIZEOF);
+        super(memAddress(container), container);
     }
 
     @Override
     public int sizeof() { return SIZEOF; }
+
+    /** @return the value of the {@code ptr} field. */
+    public @NativeType("void *") long ptr() { return nptr(address()); }
 
     // -----------------------------------
 
@@ -72,7 +86,7 @@ public class NFDPathSetEnum extends Struct<NFDPathSetEnum> implements NativeReso
 
     /** Returns a new {@code NFDPathSetEnum} instance allocated with {@link BufferUtils}. */
     public static NFDPathSetEnum create() {
-        ByteBuffer container = BufferUtils.createByteBuffer(SIZEOF);
+        var container = BufferUtils.createByteBuffer(SIZEOF);
         return new NFDPathSetEnum(memAddress(container), container);
     }
 
@@ -110,7 +124,7 @@ public class NFDPathSetEnum extends Struct<NFDPathSetEnum> implements NativeReso
      * @param capacity the buffer capacity
      */
     public static NFDPathSetEnum.Buffer create(int capacity) {
-        ByteBuffer container = __create(capacity, SIZEOF);
+        var container = __create(capacity, SIZEOF);
         return new Buffer(memAddress(container), container, -1, 0, capacity, capacity);
     }
 
@@ -169,6 +183,9 @@ public class NFDPathSetEnum extends Struct<NFDPathSetEnum> implements NativeReso
 
     // -----------------------------------
 
+    /** Unsafe version of {@link #ptr() ptr}. */
+    public static long nptr(long struct) { return memGetAddress(struct + NFDPathSetEnum.PTR); }
+
     // -----------------------------------
 
     /** An array of {@link NFDPathSetEnum} structs. */
@@ -211,6 +228,9 @@ public class NFDPathSetEnum extends Struct<NFDPathSetEnum> implements NativeReso
         protected NFDPathSetEnum getElementFactory() {
             return ELEMENT_FACTORY;
         }
+
+        /** @return the value of the {@code ptr} field. */
+        public @NativeType("void *") long ptr() { return NFDPathSetEnum.nptr(address()); }
 
     }
 

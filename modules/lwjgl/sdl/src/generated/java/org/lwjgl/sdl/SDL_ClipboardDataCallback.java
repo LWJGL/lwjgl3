@@ -8,41 +8,31 @@ package org.lwjgl.sdl;
 import org.jspecify.annotations.*;
 
 import org.lwjgl.system.*;
+import org.lwjgl.system.ffm.*;
 
 import static org.lwjgl.system.MemoryUtil.*;
+import static org.lwjgl.system.ffm.FFM.*;
 
 /** Callback function: {@link #invoke SDL_ClipboardDataCallback} */
-public abstract class SDL_ClipboardDataCallback extends Callback implements SDL_ClipboardDataCallbackI {
+@FunctionalInterface
+@NativeType("SDL_ClipboardDataCallback")
+public interface SDL_ClipboardDataCallback extends Callback {
 
-    /**
-     * Creates a {@code SDL_ClipboardDataCallback} instance from the specified function pointer.
-     *
-     * @return the new {@code SDL_ClipboardDataCallback}
-     */
-    public static SDL_ClipboardDataCallback create(long functionPointer) { return create(Callback.get(functionPointer), functionPointer); }
+    UpcallBinder<SDL_ClipboardDataCallback> $ = ffmUpcall(SDL_ClipboardDataCallback.class, SDL.LazyInit.BINDER_CONFIG);
+
+    @Override
+    default UpcallBinder<SDL_ClipboardDataCallback> binder() { return $; }
+
+    /** Creates a {@code SDL_ClipboardDataCallback} instance from the specified function pointer. */
+    static SDL_ClipboardDataCallback create(long functionPointer) { return $.container(Upcalls.get(functionPointer), functionPointer); }
 
     /** Like {@link #create(long) create}, but returns {@code null} if {@code functionPointer} is {@code NULL}. */
-    public static @Nullable SDL_ClipboardDataCallback createSafe(long functionPointer) { return functionPointer == NULL ? null : create(functionPointer); }
+    static @Nullable SDL_ClipboardDataCallback createSafe(long functionPointer) { return functionPointer == NULL ? null : create(functionPointer); }
 
-    /** Creates a {@code SDL_ClipboardDataCallback} instance that delegates to the specified {@code SDL_ClipboardDataCallbackI} instance. */
-    public static SDL_ClipboardDataCallback create(SDL_ClipboardDataCallbackI instance) { return create(instance, instance.address()); }
+    /** Creates a {@code SDL_ClipboardDataCallback} instance that delegates to the specified callback. */
+    static SDL_ClipboardDataCallback create(SDL_ClipboardDataCallback instance) { return $.container(instance, instance.address()); }
 
-    private static SDL_ClipboardDataCallback create(SDL_ClipboardDataCallbackI instance, long functionPointer) {
-        return instance instanceof SDL_ClipboardDataCallback
-            ? (SDL_ClipboardDataCallback)instance
-            : new SDL_ClipboardDataCallback(functionPointer) {
-                @Override public long invoke(long userdata, long mime_type, long size) {
-                    return instance.invoke(userdata, mime_type, size);
-                }
-            };
-    }
-
-    protected SDL_ClipboardDataCallback() {
-        super(DESCRIPTOR);
-    }
-
-    SDL_ClipboardDataCallback(long functionPointer) {
-        super(functionPointer);
-    }
+    /** {@code void const * (* SDL_ClipboardDataCallback) (void * userdata, char const * mime_type, size_t * size)} */
+    @FFMPointer @NativeType("void const *") long invoke(@FFMPointer @NativeType("void *") long userdata, @FFMPointer @NativeType("char const *") long mime_type, @FFMPointer @NativeType("size_t *") long size);
 
 }

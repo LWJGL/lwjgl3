@@ -6,27 +6,17 @@
 package org.lwjgl.glfw;
 
 import org.lwjgl.system.*;
+import org.lwjgl.system.ffm.*;
 
-import static org.lwjgl.system.APIUtil.*;
-import static org.lwjgl.system.Checks.*;
-import static org.lwjgl.system.JNI.*;
-
-import org.jspecify.annotations.*;
-import org.lwjgl.system.macosx.*;
-
-import static org.lwjgl.system.MemoryUtil.*;
+import static org.lwjgl.system.ffm.FFM.*;
 
 public class GLFWNativeNSGL {
 
-    /** Contains the function pointers loaded from {@code GLFW.getLibrary()}. */
-    public static final class Functions {
+    public static final Binding $ = ffmGenerate(Binding.class, GLFW.LIBRARY_CONFIG);
 
-        private Functions() {}
-
-        /** Function address. */
-        public static final long
-            GetNSGLContext = apiGetFunctionAddress(GLFW.getLibrary(), "glfwGetNSGLContext");
-
+    @FFMPrefix("glfw")
+    public interface Binding {
+        @FFMPointer long GetNSGLContext(@FFMPointer long window);
     }
 
     protected GLFWNativeNSGL() {
@@ -36,13 +26,8 @@ public class GLFWNativeNSGL {
     // --- [ glfwGetNSGLContext ] ---
 
     /** {@code id glfwGetNSGLContext(GLFWwindow * window)} */
-    @NativeType("id")
-    public static long glfwGetNSGLContext(@NativeType("GLFWwindow *") long window) {
-        long __functionAddress = Functions.GetNSGLContext;
-        if (CHECKS) {
-            check(window);
-        }
-        return invokePP(window, __functionAddress);
+    public static @NativeType("id") long glfwGetNSGLContext(@NativeType("GLFWwindow *") long window) {
+        return $.GetNSGLContext(window);
     }
 
 }

@@ -8,41 +8,31 @@ package org.lwjgl.util.shaderc;
 import org.jspecify.annotations.*;
 
 import org.lwjgl.system.*;
+import org.lwjgl.system.ffm.*;
 
 import static org.lwjgl.system.MemoryUtil.*;
+import static org.lwjgl.system.ffm.FFM.*;
 
 /** Callback function: {@link #invoke spv_message_consumer} */
-public abstract class SPVMessageConsumer extends Callback implements SPVMessageConsumerI {
+@FunctionalInterface
+@NativeType("spv_message_consumer")
+public interface SPVMessageConsumer extends Callback {
 
-    /**
-     * Creates a {@code SPVMessageConsumer} instance from the specified function pointer.
-     *
-     * @return the new {@code SPVMessageConsumer}
-     */
-    public static SPVMessageConsumer create(long functionPointer) { return create(Callback.get(functionPointer), functionPointer); }
+    UpcallBinder<SPVMessageConsumer> $ = ffmUpcall(SPVMessageConsumer.class, Shaderc.LazyInit.BINDER_CONFIG);
+
+    @Override
+    default UpcallBinder<SPVMessageConsumer> binder() { return $; }
+
+    /** Creates a {@code SPVMessageConsumer} instance from the specified function pointer. */
+    static SPVMessageConsumer create(long functionPointer) { return $.container(Upcalls.get(functionPointer), functionPointer); }
 
     /** Like {@link #create(long) create}, but returns {@code null} if {@code functionPointer} is {@code NULL}. */
-    public static @Nullable SPVMessageConsumer createSafe(long functionPointer) { return functionPointer == NULL ? null : create(functionPointer); }
+    static @Nullable SPVMessageConsumer createSafe(long functionPointer) { return functionPointer == NULL ? null : create(functionPointer); }
 
-    /** Creates a {@code SPVMessageConsumer} instance that delegates to the specified {@code SPVMessageConsumerI} instance. */
-    public static SPVMessageConsumer create(SPVMessageConsumerI instance) { return create(instance, instance.address()); }
+    /** Creates a {@code SPVMessageConsumer} instance that delegates to the specified callback. */
+    static SPVMessageConsumer create(SPVMessageConsumer instance) { return $.container(instance, instance.address()); }
 
-    private static SPVMessageConsumer create(SPVMessageConsumerI instance, long functionPointer) {
-        return instance instanceof SPVMessageConsumer
-            ? (SPVMessageConsumer)instance
-            : new SPVMessageConsumer(functionPointer) {
-                @Override public void invoke(int level, long source, long position, long message) {
-                    instance.invoke(level, source, position, message);
-                }
-            };
-    }
-
-    protected SPVMessageConsumer() {
-        super(DESCRIPTOR);
-    }
-
-    SPVMessageConsumer(long functionPointer) {
-        super(functionPointer);
-    }
+    /** {@code void (* spv_message_consumer) (spv_message_level_t level, char const * source, spv_position_t const * position, char const * message)} */
+    void invoke(@NativeType("spv_message_level_t") int level, @FFMPointer @NativeType("char const *") long source, @FFMPointer @NativeType("spv_position_t const *") long position, @FFMPointer @NativeType("char const *") long message);
 
 }

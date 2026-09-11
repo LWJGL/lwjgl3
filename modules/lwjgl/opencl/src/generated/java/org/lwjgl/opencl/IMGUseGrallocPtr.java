@@ -7,15 +7,26 @@ package org.lwjgl.opencl;
 
 import org.jspecify.annotations.*;
 
-import org.lwjgl.*;
+import java.lang.foreign.*;
 
+import org.lwjgl.*;
 import org.lwjgl.system.*;
+import org.lwjgl.system.ffm.*;
 
 import static org.lwjgl.system.Checks.*;
-import static org.lwjgl.system.JNI.*;
 import static org.lwjgl.system.MemoryUtil.*;
+import static org.lwjgl.system.ffm.FFM.*;
 
 public class IMGUseGrallocPtr {
+
+    public static final Binding $ = ffmGenerate(Binding.class, CL.LIBRARY_CONFIG);
+
+    @FFMFunctionAddress
+    @FFMPrefix("cl")
+    public interface Binding {
+        int EnqueueAcquireGrallocObjectsIMG(MemorySegment __functionAddress, @FFMPointer long command_queue, @FFMUnsigned int num_objects, @FFMNullable @FFMPointer long mem_objects, @FFMUnsigned int num_events_in_wait_list, @FFMNullable @FFMPointer long event_wait_list, @FFMNullable @FFMPointer long event);
+        int EnqueueReleaseGrallocObjectsIMG(MemorySegment __functionAddress, @FFMPointer long command_queue, @FFMUnsigned int num_objects, @FFMNullable @FFMPointer long mem_objects, @FFMUnsigned int num_events_in_wait_list, @FFMNullable @FFMPointer long event_wait_list, @FFMNullable @FFMPointer long event);
+    }
 
     public static final int
         CL_COMMAND_ACQUIRE_GRALLOC_OBJECTS_IMG = 0x40D2,
@@ -35,17 +46,12 @@ public class IMGUseGrallocPtr {
 
     /** {@code cl_int clEnqueueAcquireGrallocObjectsIMG(cl_command_queue command_queue, cl_uint num_objects, cl_mem const * mem_objects, cl_uint num_events_in_wait_list, cl_event const * event_wait_list, cl_event * event)} */
     public static int nclEnqueueAcquireGrallocObjectsIMG(long command_queue, int num_objects, long mem_objects, int num_events_in_wait_list, long event_wait_list, long event) {
-        long __functionAddress = CL.getICD().clEnqueueAcquireGrallocObjectsIMG;
-        if (CHECKS) {
-            check(__functionAddress);
-            check(command_queue);
-        }
-        return callPPPPI(command_queue, num_objects, mem_objects, num_events_in_wait_list, event_wait_list, event, __functionAddress);
+        var __functionAddress = CL.getICD().clEnqueueAcquireGrallocObjectsIMG;
+        return $.EnqueueAcquireGrallocObjectsIMG(__functionAddress, command_queue, num_objects, mem_objects, num_events_in_wait_list, event_wait_list, event);
     }
 
     /** {@code cl_int clEnqueueAcquireGrallocObjectsIMG(cl_command_queue command_queue, cl_uint num_objects, cl_mem const * mem_objects, cl_uint num_events_in_wait_list, cl_event const * event_wait_list, cl_event * event)} */
-    @NativeType("cl_int")
-    public static int clEnqueueAcquireGrallocObjectsIMG(@NativeType("cl_command_queue") long command_queue, @NativeType("cl_mem const *") @Nullable PointerBuffer mem_objects, @NativeType("cl_event const *") @Nullable PointerBuffer event_wait_list, @NativeType("cl_event *") @Nullable PointerBuffer event) {
+    public static @NativeType("cl_int") int clEnqueueAcquireGrallocObjectsIMG(@NativeType("cl_command_queue") long command_queue, @Nullable @NativeType("cl_mem const *") PointerBuffer mem_objects, @Nullable @NativeType("cl_event const *") PointerBuffer event_wait_list, @Nullable @NativeType("cl_event *") PointerBuffer event) {
         if (CHECKS) {
             checkSafe(event, 1);
         }
@@ -56,17 +62,12 @@ public class IMGUseGrallocPtr {
 
     /** {@code cl_int clEnqueueReleaseGrallocObjectsIMG(cl_command_queue command_queue, cl_uint num_objects, cl_mem const * mem_objects, cl_uint num_events_in_wait_list, cl_event const * event_wait_list, cl_event * event)} */
     public static int nclEnqueueReleaseGrallocObjectsIMG(long command_queue, int num_objects, long mem_objects, int num_events_in_wait_list, long event_wait_list, long event) {
-        long __functionAddress = CL.getICD().clEnqueueReleaseGrallocObjectsIMG;
-        if (CHECKS) {
-            check(__functionAddress);
-            check(command_queue);
-        }
-        return callPPPPI(command_queue, num_objects, mem_objects, num_events_in_wait_list, event_wait_list, event, __functionAddress);
+        var __functionAddress = CL.getICD().clEnqueueReleaseGrallocObjectsIMG;
+        return $.EnqueueReleaseGrallocObjectsIMG(__functionAddress, command_queue, num_objects, mem_objects, num_events_in_wait_list, event_wait_list, event);
     }
 
     /** {@code cl_int clEnqueueReleaseGrallocObjectsIMG(cl_command_queue command_queue, cl_uint num_objects, cl_mem const * mem_objects, cl_uint num_events_in_wait_list, cl_event const * event_wait_list, cl_event * event)} */
-    @NativeType("cl_int")
-    public static int clEnqueueReleaseGrallocObjectsIMG(@NativeType("cl_command_queue") long command_queue, @NativeType("cl_mem const *") @Nullable PointerBuffer mem_objects, @NativeType("cl_event const *") @Nullable PointerBuffer event_wait_list, @NativeType("cl_event *") @Nullable PointerBuffer event) {
+    public static @NativeType("cl_int") int clEnqueueReleaseGrallocObjectsIMG(@NativeType("cl_command_queue") long command_queue, @Nullable @NativeType("cl_mem const *") PointerBuffer mem_objects, @Nullable @NativeType("cl_event const *") PointerBuffer event_wait_list, @Nullable @NativeType("cl_event *") PointerBuffer event) {
         if (CHECKS) {
             checkSafe(event, 1);
         }

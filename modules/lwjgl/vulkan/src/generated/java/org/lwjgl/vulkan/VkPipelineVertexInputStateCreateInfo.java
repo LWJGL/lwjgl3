@@ -14,7 +14,6 @@ import org.lwjgl.system.*;
 
 import static org.lwjgl.system.Checks.*;
 import static org.lwjgl.system.MemoryUtil.*;
-import static org.lwjgl.system.MemoryStack.*;
 
 /**
  * <pre><code>
@@ -47,7 +46,7 @@ public class VkPipelineVertexInputStateCreateInfo extends Struct<VkPipelineVerte
         PVERTEXATTRIBUTEDESCRIPTIONS;
 
     static {
-        Layout layout = __struct(
+        var layout = __struct(
             __member(4),
             __member(POINTER_SIZE),
             __member(4),
@@ -85,33 +84,27 @@ public class VkPipelineVertexInputStateCreateInfo extends Struct<VkPipelineVerte
      * <p>The created instance holds a strong reference to the container object.</p>
      */
     public VkPipelineVertexInputStateCreateInfo(ByteBuffer container) {
-        super(memAddress(container), __checkContainer(container, SIZEOF));
+        __checkContainer(container, SIZEOF);
+        super(memAddress(container), container);
     }
 
     @Override
     public int sizeof() { return SIZEOF; }
 
     /** @return the value of the {@code sType} field. */
-    @NativeType("VkStructureType")
-    public int sType() { return nsType(address()); }
+    public @NativeType("VkStructureType") int sType() { return nsType(address()); }
     /** @return the value of the {@code pNext} field. */
-    @NativeType("void const *")
-    public long pNext() { return npNext(address()); }
+    public @NativeType("void const *") long pNext() { return npNext(address()); }
     /** @return the value of the {@code flags} field. */
-    @NativeType("VkPipelineVertexInputStateCreateFlags")
-    public int flags() { return nflags(address()); }
+    public @NativeType("VkPipelineVertexInputStateCreateFlags") int flags() { return nflags(address()); }
     /** @return the value of the {@code vertexBindingDescriptionCount} field. */
-    @NativeType("uint32_t")
-    public int vertexBindingDescriptionCount() { return nvertexBindingDescriptionCount(address()); }
+    public @NativeType("uint32_t") int vertexBindingDescriptionCount() { return nvertexBindingDescriptionCount(address()); }
     /** @return a {@link VkVertexInputBindingDescription.Buffer} view of the struct array pointed to by the {@code pVertexBindingDescriptions} field. */
-    @NativeType("VkVertexInputBindingDescription const *")
-    public VkVertexInputBindingDescription.@Nullable Buffer pVertexBindingDescriptions() { return npVertexBindingDescriptions(address()); }
+    public @NativeType("VkVertexInputBindingDescription const *") VkVertexInputBindingDescription.@Nullable Buffer pVertexBindingDescriptions() { return npVertexBindingDescriptions(address()); }
     /** @return the value of the {@code vertexAttributeDescriptionCount} field. */
-    @NativeType("uint32_t")
-    public int vertexAttributeDescriptionCount() { return nvertexAttributeDescriptionCount(address()); }
+    public @NativeType("uint32_t") int vertexAttributeDescriptionCount() { return nvertexAttributeDescriptionCount(address()); }
     /** @return a {@link VkVertexInputAttributeDescription.Buffer} view of the struct array pointed to by the {@code pVertexAttributeDescriptions} field. */
-    @NativeType("VkVertexInputAttributeDescription const *")
-    public VkVertexInputAttributeDescription.@Nullable Buffer pVertexAttributeDescriptions() { return npVertexAttributeDescriptions(address()); }
+    public @NativeType("VkVertexInputAttributeDescription const *") VkVertexInputAttributeDescription.@Nullable Buffer pVertexAttributeDescriptions() { return npVertexAttributeDescriptions(address()); }
 
     /** Sets the specified value to the {@code sType} field. */
     public VkPipelineVertexInputStateCreateInfo sType(@NativeType("VkStructureType") int value) { nsType(address(), value); return this; }
@@ -145,7 +138,6 @@ public class VkPipelineVertexInputStateCreateInfo extends Struct<VkPipelineVerte
         flags(flags);
         pVertexBindingDescriptions(pVertexBindingDescriptions);
         pVertexAttributeDescriptions(pVertexAttributeDescriptions);
-
         return this;
     }
 
@@ -175,7 +167,7 @@ public class VkPipelineVertexInputStateCreateInfo extends Struct<VkPipelineVerte
 
     /** Returns a new {@code VkPipelineVertexInputStateCreateInfo} instance allocated with {@link BufferUtils}. */
     public static VkPipelineVertexInputStateCreateInfo create() {
-        ByteBuffer container = BufferUtils.createByteBuffer(SIZEOF);
+        var container = BufferUtils.createByteBuffer(SIZEOF);
         return new VkPipelineVertexInputStateCreateInfo(memAddress(container), container);
     }
 
@@ -213,7 +205,7 @@ public class VkPipelineVertexInputStateCreateInfo extends Struct<VkPipelineVerte
      * @param capacity the buffer capacity
      */
     public static VkPipelineVertexInputStateCreateInfo.Buffer create(int capacity) {
-        ByteBuffer container = __create(capacity, SIZEOF);
+        var container = __create(capacity, SIZEOF);
         return new Buffer(memAddress(container), container, -1, 0, capacity, capacity);
     }
 
@@ -272,19 +264,19 @@ public class VkPipelineVertexInputStateCreateInfo extends Struct<VkPipelineVerte
 
     // -----------------------------------
 
-    /** Unsafe version of {@link #sType}. */
+    /** Unsafe version of {@link #sType() sType}. */
     public static int nsType(long struct) { return memGetInt(struct + VkPipelineVertexInputStateCreateInfo.STYPE); }
-    /** Unsafe version of {@link #pNext}. */
+    /** Unsafe version of {@link #pNext() pNext}. */
     public static long npNext(long struct) { return memGetAddress(struct + VkPipelineVertexInputStateCreateInfo.PNEXT); }
-    /** Unsafe version of {@link #flags}. */
+    /** Unsafe version of {@link #flags() flags}. */
     public static int nflags(long struct) { return memGetInt(struct + VkPipelineVertexInputStateCreateInfo.FLAGS); }
-    /** Unsafe version of {@link #vertexBindingDescriptionCount}. */
+    /** Unsafe version of {@link #vertexBindingDescriptionCount() vertexBindingDescriptionCount}. */
     public static int nvertexBindingDescriptionCount(long struct) { return memGetInt(struct + VkPipelineVertexInputStateCreateInfo.VERTEXBINDINGDESCRIPTIONCOUNT); }
-    /** Unsafe version of {@link #pVertexBindingDescriptions}. */
+    /** Unsafe version of {@link #pVertexBindingDescriptions() pVertexBindingDescriptions}. */
     public static VkVertexInputBindingDescription.@Nullable Buffer npVertexBindingDescriptions(long struct) { return VkVertexInputBindingDescription.createSafe(memGetAddress(struct + VkPipelineVertexInputStateCreateInfo.PVERTEXBINDINGDESCRIPTIONS), nvertexBindingDescriptionCount(struct)); }
-    /** Unsafe version of {@link #vertexAttributeDescriptionCount}. */
+    /** Unsafe version of {@link #vertexAttributeDescriptionCount() vertexAttributeDescriptionCount}. */
     public static int nvertexAttributeDescriptionCount(long struct) { return memGetInt(struct + VkPipelineVertexInputStateCreateInfo.VERTEXATTRIBUTEDESCRIPTIONCOUNT); }
-    /** Unsafe version of {@link #pVertexAttributeDescriptions}. */
+    /** Unsafe version of {@link #pVertexAttributeDescriptions() pVertexAttributeDescriptions}. */
     public static VkVertexInputAttributeDescription.@Nullable Buffer npVertexAttributeDescriptions(long struct) { return VkVertexInputAttributeDescription.createSafe(memGetAddress(struct + VkPipelineVertexInputStateCreateInfo.PVERTEXATTRIBUTEDESCRIPTIONS), nvertexAttributeDescriptionCount(struct)); }
 
     /** Unsafe version of {@link #sType(int) sType}. */
@@ -296,11 +288,17 @@ public class VkPipelineVertexInputStateCreateInfo extends Struct<VkPipelineVerte
     /** Sets the specified value to the {@code vertexBindingDescriptionCount} field of the specified {@code struct}. */
     public static void nvertexBindingDescriptionCount(long struct, int value) { memPutInt(struct + VkPipelineVertexInputStateCreateInfo.VERTEXBINDINGDESCRIPTIONCOUNT, value); }
     /** Unsafe version of {@link #pVertexBindingDescriptions(VkVertexInputBindingDescription.Buffer) pVertexBindingDescriptions}. */
-    public static void npVertexBindingDescriptions(long struct, VkVertexInputBindingDescription.@Nullable Buffer value) { memPutAddress(struct + VkPipelineVertexInputStateCreateInfo.PVERTEXBINDINGDESCRIPTIONS, memAddressSafe(value)); nvertexBindingDescriptionCount(struct, value == null ? 0 : value.remaining()); }
+    public static void npVertexBindingDescriptions(long struct, VkVertexInputBindingDescription.@Nullable Buffer value) {
+        memPutAddress(struct + VkPipelineVertexInputStateCreateInfo.PVERTEXBINDINGDESCRIPTIONS, memAddressSafe(value));
+        nvertexBindingDescriptionCount(struct, value == null ? 0 : value.remaining());
+    }
     /** Sets the specified value to the {@code vertexAttributeDescriptionCount} field of the specified {@code struct}. */
     public static void nvertexAttributeDescriptionCount(long struct, int value) { memPutInt(struct + VkPipelineVertexInputStateCreateInfo.VERTEXATTRIBUTEDESCRIPTIONCOUNT, value); }
     /** Unsafe version of {@link #pVertexAttributeDescriptions(VkVertexInputAttributeDescription.Buffer) pVertexAttributeDescriptions}. */
-    public static void npVertexAttributeDescriptions(long struct, VkVertexInputAttributeDescription.@Nullable Buffer value) { memPutAddress(struct + VkPipelineVertexInputStateCreateInfo.PVERTEXATTRIBUTEDESCRIPTIONS, memAddressSafe(value)); nvertexAttributeDescriptionCount(struct, value == null ? 0 : value.remaining()); }
+    public static void npVertexAttributeDescriptions(long struct, VkVertexInputAttributeDescription.@Nullable Buffer value) {
+        memPutAddress(struct + VkPipelineVertexInputStateCreateInfo.PVERTEXATTRIBUTEDESCRIPTIONS, memAddressSafe(value));
+        nvertexAttributeDescriptionCount(struct, value == null ? 0 : value.remaining());
+    }
 
     /**
      * Validates pointer members that should not be {@code NULL}.
@@ -360,26 +358,19 @@ public class VkPipelineVertexInputStateCreateInfo extends Struct<VkPipelineVerte
         }
 
         /** @return the value of the {@code sType} field. */
-        @NativeType("VkStructureType")
-        public int sType() { return VkPipelineVertexInputStateCreateInfo.nsType(address()); }
+        public @NativeType("VkStructureType") int sType() { return VkPipelineVertexInputStateCreateInfo.nsType(address()); }
         /** @return the value of the {@code pNext} field. */
-        @NativeType("void const *")
-        public long pNext() { return VkPipelineVertexInputStateCreateInfo.npNext(address()); }
+        public @NativeType("void const *") long pNext() { return VkPipelineVertexInputStateCreateInfo.npNext(address()); }
         /** @return the value of the {@code flags} field. */
-        @NativeType("VkPipelineVertexInputStateCreateFlags")
-        public int flags() { return VkPipelineVertexInputStateCreateInfo.nflags(address()); }
+        public @NativeType("VkPipelineVertexInputStateCreateFlags") int flags() { return VkPipelineVertexInputStateCreateInfo.nflags(address()); }
         /** @return the value of the {@code vertexBindingDescriptionCount} field. */
-        @NativeType("uint32_t")
-        public int vertexBindingDescriptionCount() { return VkPipelineVertexInputStateCreateInfo.nvertexBindingDescriptionCount(address()); }
+        public @NativeType("uint32_t") int vertexBindingDescriptionCount() { return VkPipelineVertexInputStateCreateInfo.nvertexBindingDescriptionCount(address()); }
         /** @return a {@link VkVertexInputBindingDescription.Buffer} view of the struct array pointed to by the {@code pVertexBindingDescriptions} field. */
-        @NativeType("VkVertexInputBindingDescription const *")
-        public VkVertexInputBindingDescription.@Nullable Buffer pVertexBindingDescriptions() { return VkPipelineVertexInputStateCreateInfo.npVertexBindingDescriptions(address()); }
+        public @NativeType("VkVertexInputBindingDescription const *") VkVertexInputBindingDescription.@Nullable Buffer pVertexBindingDescriptions() { return VkPipelineVertexInputStateCreateInfo.npVertexBindingDescriptions(address()); }
         /** @return the value of the {@code vertexAttributeDescriptionCount} field. */
-        @NativeType("uint32_t")
-        public int vertexAttributeDescriptionCount() { return VkPipelineVertexInputStateCreateInfo.nvertexAttributeDescriptionCount(address()); }
+        public @NativeType("uint32_t") int vertexAttributeDescriptionCount() { return VkPipelineVertexInputStateCreateInfo.nvertexAttributeDescriptionCount(address()); }
         /** @return a {@link VkVertexInputAttributeDescription.Buffer} view of the struct array pointed to by the {@code pVertexAttributeDescriptions} field. */
-        @NativeType("VkVertexInputAttributeDescription const *")
-        public VkVertexInputAttributeDescription.@Nullable Buffer pVertexAttributeDescriptions() { return VkPipelineVertexInputStateCreateInfo.npVertexAttributeDescriptions(address()); }
+        public @NativeType("VkVertexInputAttributeDescription const *") VkVertexInputAttributeDescription.@Nullable Buffer pVertexAttributeDescriptions() { return VkPipelineVertexInputStateCreateInfo.npVertexAttributeDescriptions(address()); }
 
         /** Sets the specified value to the {@code sType} field. */
         public VkPipelineVertexInputStateCreateInfo.Buffer sType(@NativeType("VkStructureType") int value) { VkPipelineVertexInputStateCreateInfo.nsType(address(), value); return this; }

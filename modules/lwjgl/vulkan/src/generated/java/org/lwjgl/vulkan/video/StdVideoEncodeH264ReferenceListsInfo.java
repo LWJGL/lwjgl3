@@ -14,8 +14,6 @@ import org.lwjgl.system.*;
 
 import static org.lwjgl.system.Checks.*;
 import static org.lwjgl.system.MemoryUtil.*;
-import static org.lwjgl.system.MemoryStack.*;
-
 import static org.lwjgl.vulkan.video.STDVulkanVideoCodecH264.*;
 
 /**
@@ -61,7 +59,7 @@ public class StdVideoEncodeH264ReferenceListsInfo extends Struct<StdVideoEncodeH
     static {
         StdVideoEncodeH264ReferenceListsInfoFlags.createSafe(NULL);
 
-        Layout layout = __struct(
+        var layout = __struct(
             __member(StdVideoEncodeH264ReferenceListsInfoFlags.SIZEOF, StdVideoEncodeH264ReferenceListsInfoFlags.ALIGNOF),
             __member(1),
             __member(1),
@@ -109,7 +107,8 @@ public class StdVideoEncodeH264ReferenceListsInfo extends Struct<StdVideoEncodeH
      * <p>The created instance holds a strong reference to the container object.</p>
      */
     public StdVideoEncodeH264ReferenceListsInfo(ByteBuffer container) {
-        super(memAddress(container), __checkContainer(container, SIZEOF));
+        __checkContainer(container, SIZEOF);
+        super(memAddress(container), container);
     }
 
     @Override
@@ -118,41 +117,29 @@ public class StdVideoEncodeH264ReferenceListsInfo extends Struct<StdVideoEncodeH
     /** @return a {@link StdVideoEncodeH264ReferenceListsInfoFlags} view of the {@code flags} field. */
     public StdVideoEncodeH264ReferenceListsInfoFlags flags() { return nflags(address()); }
     /** @return the value of the {@code num_ref_idx_l0_active_minus1} field. */
-    @NativeType("uint8_t")
-    public byte num_ref_idx_l0_active_minus1() { return nnum_ref_idx_l0_active_minus1(address()); }
+    public @NativeType("uint8_t") byte num_ref_idx_l0_active_minus1() { return nnum_ref_idx_l0_active_minus1(address()); }
     /** @return the value of the {@code num_ref_idx_l1_active_minus1} field. */
-    @NativeType("uint8_t")
-    public byte num_ref_idx_l1_active_minus1() { return nnum_ref_idx_l1_active_minus1(address()); }
+    public @NativeType("uint8_t") byte num_ref_idx_l1_active_minus1() { return nnum_ref_idx_l1_active_minus1(address()); }
     /** @return a {@link ByteBuffer} view of the {@code RefPicList0} field. */
-    @NativeType("uint8_t[STD_VIDEO_H264_MAX_NUM_LIST_REF]")
-    public ByteBuffer RefPicList0() { return nRefPicList0(address()); }
+    public @NativeType("uint8_t[STD_VIDEO_H264_MAX_NUM_LIST_REF]") ByteBuffer RefPicList0() { return nRefPicList0(address()); }
     /** @return the value at the specified index of the {@code RefPicList0} field. */
-    @NativeType("uint8_t")
-    public byte RefPicList0(int index) { return nRefPicList0(address(), index); }
+    public @NativeType("uint8_t") byte RefPicList0(int index) { return nRefPicList0(address(), index); }
     /** @return a {@link ByteBuffer} view of the {@code RefPicList1} field. */
-    @NativeType("uint8_t[STD_VIDEO_H264_MAX_NUM_LIST_REF]")
-    public ByteBuffer RefPicList1() { return nRefPicList1(address()); }
+    public @NativeType("uint8_t[STD_VIDEO_H264_MAX_NUM_LIST_REF]") ByteBuffer RefPicList1() { return nRefPicList1(address()); }
     /** @return the value at the specified index of the {@code RefPicList1} field. */
-    @NativeType("uint8_t")
-    public byte RefPicList1(int index) { return nRefPicList1(address(), index); }
+    public @NativeType("uint8_t") byte RefPicList1(int index) { return nRefPicList1(address(), index); }
     /** @return the value of the {@code refList0ModOpCount} field. */
-    @NativeType("uint8_t")
-    public byte refList0ModOpCount() { return nrefList0ModOpCount(address()); }
+    public @NativeType("uint8_t") byte refList0ModOpCount() { return nrefList0ModOpCount(address()); }
     /** @return the value of the {@code refList1ModOpCount} field. */
-    @NativeType("uint8_t")
-    public byte refList1ModOpCount() { return nrefList1ModOpCount(address()); }
+    public @NativeType("uint8_t") byte refList1ModOpCount() { return nrefList1ModOpCount(address()); }
     /** @return the value of the {@code refPicMarkingOpCount} field. */
-    @NativeType("uint8_t")
-    public byte refPicMarkingOpCount() { return nrefPicMarkingOpCount(address()); }
+    public @NativeType("uint8_t") byte refPicMarkingOpCount() { return nrefPicMarkingOpCount(address()); }
     /** @return a {@link StdVideoEncodeH264RefListModEntry.Buffer} view of the struct array pointed to by the {@code pRefList0ModOperations} field. */
-    @NativeType("StdVideoEncodeH264RefListModEntry const *")
-    public StdVideoEncodeH264RefListModEntry.@Nullable Buffer pRefList0ModOperations() { return npRefList0ModOperations(address()); }
+    public @NativeType("StdVideoEncodeH264RefListModEntry const *") StdVideoEncodeH264RefListModEntry.@Nullable Buffer pRefList0ModOperations() { return npRefList0ModOperations(address()); }
     /** @return a {@link StdVideoEncodeH264RefListModEntry.Buffer} view of the struct array pointed to by the {@code pRefList1ModOperations} field. */
-    @NativeType("StdVideoEncodeH264RefListModEntry const *")
-    public StdVideoEncodeH264RefListModEntry.@Nullable Buffer pRefList1ModOperations() { return npRefList1ModOperations(address()); }
+    public @NativeType("StdVideoEncodeH264RefListModEntry const *") StdVideoEncodeH264RefListModEntry.@Nullable Buffer pRefList1ModOperations() { return npRefList1ModOperations(address()); }
     /** @return a {@link StdVideoEncodeH264RefPicMarkingEntry.Buffer} view of the struct array pointed to by the {@code pRefPicMarkingOperations} field. */
-    @NativeType("StdVideoEncodeH264RefPicMarkingEntry const *")
-    public StdVideoEncodeH264RefPicMarkingEntry.Buffer pRefPicMarkingOperations() { return npRefPicMarkingOperations(address()); }
+    public @NativeType("StdVideoEncodeH264RefPicMarkingEntry const *") StdVideoEncodeH264RefPicMarkingEntry.Buffer pRefPicMarkingOperations() { return npRefPicMarkingOperations(address()); }
 
     /** Copies the specified {@link StdVideoEncodeH264ReferenceListsInfoFlags} to the {@code flags} field. */
     public StdVideoEncodeH264ReferenceListsInfo flags(StdVideoEncodeH264ReferenceListsInfoFlags value) { nflags(address(), value); return this; }
@@ -204,7 +191,6 @@ public class StdVideoEncodeH264ReferenceListsInfo extends Struct<StdVideoEncodeH
         pRefList0ModOperations(pRefList0ModOperations);
         pRefList1ModOperations(pRefList1ModOperations);
         pRefPicMarkingOperations(pRefPicMarkingOperations);
-
         return this;
     }
 
@@ -234,7 +220,7 @@ public class StdVideoEncodeH264ReferenceListsInfo extends Struct<StdVideoEncodeH
 
     /** Returns a new {@code StdVideoEncodeH264ReferenceListsInfo} instance allocated with {@link BufferUtils}. */
     public static StdVideoEncodeH264ReferenceListsInfo create() {
-        ByteBuffer container = BufferUtils.createByteBuffer(SIZEOF);
+        var container = BufferUtils.createByteBuffer(SIZEOF);
         return new StdVideoEncodeH264ReferenceListsInfo(memAddress(container), container);
     }
 
@@ -272,7 +258,7 @@ public class StdVideoEncodeH264ReferenceListsInfo extends Struct<StdVideoEncodeH
      * @param capacity the buffer capacity
      */
     public static StdVideoEncodeH264ReferenceListsInfo.Buffer create(int capacity) {
-        ByteBuffer container = __create(capacity, SIZEOF);
+        var container = __create(capacity, SIZEOF);
         return new Buffer(memAddress(container), container, -1, 0, capacity, capacity);
     }
 
@@ -331,39 +317,33 @@ public class StdVideoEncodeH264ReferenceListsInfo extends Struct<StdVideoEncodeH
 
     // -----------------------------------
 
-    /** Unsafe version of {@link #flags}. */
+    /** Unsafe version of {@link #flags() flags}. */
     public static StdVideoEncodeH264ReferenceListsInfoFlags nflags(long struct) { return StdVideoEncodeH264ReferenceListsInfoFlags.create(struct + StdVideoEncodeH264ReferenceListsInfo.FLAGS); }
-    /** Unsafe version of {@link #num_ref_idx_l0_active_minus1}. */
+    /** Unsafe version of {@link #num_ref_idx_l0_active_minus1() num_ref_idx_l0_active_minus1}. */
     public static byte nnum_ref_idx_l0_active_minus1(long struct) { return memGetByte(struct + StdVideoEncodeH264ReferenceListsInfo.NUM_REF_IDX_L0_ACTIVE_MINUS1); }
-    /** Unsafe version of {@link #num_ref_idx_l1_active_minus1}. */
+    /** Unsafe version of {@link #num_ref_idx_l1_active_minus1() num_ref_idx_l1_active_minus1}. */
     public static byte nnum_ref_idx_l1_active_minus1(long struct) { return memGetByte(struct + StdVideoEncodeH264ReferenceListsInfo.NUM_REF_IDX_L1_ACTIVE_MINUS1); }
-    /** Unsafe version of {@link #RefPicList0}. */
+    /** Unsafe version of {@link #RefPicList0() RefPicList0}. */
     public static ByteBuffer nRefPicList0(long struct) { return memByteBuffer(struct + StdVideoEncodeH264ReferenceListsInfo.REFPICLIST0, STD_VIDEO_H264_MAX_NUM_LIST_REF); }
     /** Unsafe version of {@link #RefPicList0(int) RefPicList0}. */
-    public static byte nRefPicList0(long struct, int index) {
-        return memGetByte(struct + StdVideoEncodeH264ReferenceListsInfo.REFPICLIST0 + check(index, STD_VIDEO_H264_MAX_NUM_LIST_REF) * 1);
-    }
-    /** Unsafe version of {@link #RefPicList1}. */
+    public static byte nRefPicList0(long struct, int index) { return memGetByte(struct + StdVideoEncodeH264ReferenceListsInfo.REFPICLIST0 + check(index, STD_VIDEO_H264_MAX_NUM_LIST_REF) * 1); }
+    /** Unsafe version of {@link #RefPicList1() RefPicList1}. */
     public static ByteBuffer nRefPicList1(long struct) { return memByteBuffer(struct + StdVideoEncodeH264ReferenceListsInfo.REFPICLIST1, STD_VIDEO_H264_MAX_NUM_LIST_REF); }
     /** Unsafe version of {@link #RefPicList1(int) RefPicList1}. */
-    public static byte nRefPicList1(long struct, int index) {
-        return memGetByte(struct + StdVideoEncodeH264ReferenceListsInfo.REFPICLIST1 + check(index, STD_VIDEO_H264_MAX_NUM_LIST_REF) * 1);
-    }
-    /** Unsafe version of {@link #refList0ModOpCount}. */
+    public static byte nRefPicList1(long struct, int index) { return memGetByte(struct + StdVideoEncodeH264ReferenceListsInfo.REFPICLIST1 + check(index, STD_VIDEO_H264_MAX_NUM_LIST_REF) * 1); }
+    /** Unsafe version of {@link #refList0ModOpCount() refList0ModOpCount}. */
     public static byte nrefList0ModOpCount(long struct) { return memGetByte(struct + StdVideoEncodeH264ReferenceListsInfo.REFLIST0MODOPCOUNT); }
-    /** Unsafe version of {@link #refList1ModOpCount}. */
+    /** Unsafe version of {@link #refList1ModOpCount() refList1ModOpCount}. */
     public static byte nrefList1ModOpCount(long struct) { return memGetByte(struct + StdVideoEncodeH264ReferenceListsInfo.REFLIST1MODOPCOUNT); }
-    /** Unsafe version of {@link #refPicMarkingOpCount}. */
+    /** Unsafe version of {@link #refPicMarkingOpCount() refPicMarkingOpCount}. */
     public static byte nrefPicMarkingOpCount(long struct) { return memGetByte(struct + StdVideoEncodeH264ReferenceListsInfo.REFPICMARKINGOPCOUNT); }
     static ByteBuffer nreserved1(long struct) { return memByteBuffer(struct + StdVideoEncodeH264ReferenceListsInfo.RESERVED1, 7); }
-    static byte nreserved1(long struct, int index) {
-        return memGetByte(struct + StdVideoEncodeH264ReferenceListsInfo.RESERVED1 + check(index, 7) * 1);
-    }
-    /** Unsafe version of {@link #pRefList0ModOperations}. */
+    static byte nreserved1(long struct, int index) { return memGetByte(struct + StdVideoEncodeH264ReferenceListsInfo.RESERVED1 + check(index, 7) * 1); }
+    /** Unsafe version of {@link #pRefList0ModOperations() pRefList0ModOperations}. */
     public static StdVideoEncodeH264RefListModEntry.@Nullable Buffer npRefList0ModOperations(long struct) { return StdVideoEncodeH264RefListModEntry.createSafe(memGetAddress(struct + StdVideoEncodeH264ReferenceListsInfo.PREFLIST0MODOPERATIONS), Byte.toUnsignedInt(nrefList0ModOpCount(struct))); }
-    /** Unsafe version of {@link #pRefList1ModOperations}. */
+    /** Unsafe version of {@link #pRefList1ModOperations() pRefList1ModOperations}. */
     public static StdVideoEncodeH264RefListModEntry.@Nullable Buffer npRefList1ModOperations(long struct) { return StdVideoEncodeH264RefListModEntry.createSafe(memGetAddress(struct + StdVideoEncodeH264ReferenceListsInfo.PREFLIST1MODOPERATIONS), Byte.toUnsignedInt(nrefList1ModOpCount(struct))); }
-    /** Unsafe version of {@link #pRefPicMarkingOperations}. */
+    /** Unsafe version of {@link #pRefPicMarkingOperations() pRefPicMarkingOperations}. */
     public static StdVideoEncodeH264RefPicMarkingEntry.Buffer npRefPicMarkingOperations(long struct) { return StdVideoEncodeH264RefPicMarkingEntry.create(memGetAddress(struct + StdVideoEncodeH264ReferenceListsInfo.PREFPICMARKINGOPERATIONS), Byte.toUnsignedInt(nrefPicMarkingOpCount(struct))); }
 
     /** Unsafe version of {@link #flags(StdVideoEncodeH264ReferenceListsInfoFlags) flags}. */
@@ -374,22 +354,22 @@ public class StdVideoEncodeH264ReferenceListsInfo extends Struct<StdVideoEncodeH
     public static void nnum_ref_idx_l1_active_minus1(long struct, byte value) { memPutByte(struct + StdVideoEncodeH264ReferenceListsInfo.NUM_REF_IDX_L1_ACTIVE_MINUS1, value); }
     /** Unsafe version of {@link #RefPicList0(ByteBuffer) RefPicList0}. */
     public static void nRefPicList0(long struct, ByteBuffer value) {
-        if (CHECKS) { checkGT(value, STD_VIDEO_H264_MAX_NUM_LIST_REF); }
+        if (CHECKS) {
+            checkGT(value, STD_VIDEO_H264_MAX_NUM_LIST_REF);
+        }
         memCopy(memAddress(value), struct + StdVideoEncodeH264ReferenceListsInfo.REFPICLIST0, value.remaining() * 1);
     }
     /** Unsafe version of {@link #RefPicList0(int, byte) RefPicList0}. */
-    public static void nRefPicList0(long struct, int index, byte value) {
-        memPutByte(struct + StdVideoEncodeH264ReferenceListsInfo.REFPICLIST0 + check(index, STD_VIDEO_H264_MAX_NUM_LIST_REF) * 1, value);
-    }
+    public static void nRefPicList0(long struct, int index, byte value) { memPutByte(struct + StdVideoEncodeH264ReferenceListsInfo.REFPICLIST0 + check(index, STD_VIDEO_H264_MAX_NUM_LIST_REF) * 1, value); }
     /** Unsafe version of {@link #RefPicList1(ByteBuffer) RefPicList1}. */
     public static void nRefPicList1(long struct, ByteBuffer value) {
-        if (CHECKS) { checkGT(value, STD_VIDEO_H264_MAX_NUM_LIST_REF); }
+        if (CHECKS) {
+            checkGT(value, STD_VIDEO_H264_MAX_NUM_LIST_REF);
+        }
         memCopy(memAddress(value), struct + StdVideoEncodeH264ReferenceListsInfo.REFPICLIST1, value.remaining() * 1);
     }
     /** Unsafe version of {@link #RefPicList1(int, byte) RefPicList1}. */
-    public static void nRefPicList1(long struct, int index, byte value) {
-        memPutByte(struct + StdVideoEncodeH264ReferenceListsInfo.REFPICLIST1 + check(index, STD_VIDEO_H264_MAX_NUM_LIST_REF) * 1, value);
-    }
+    public static void nRefPicList1(long struct, int index, byte value) { memPutByte(struct + StdVideoEncodeH264ReferenceListsInfo.REFPICLIST1 + check(index, STD_VIDEO_H264_MAX_NUM_LIST_REF) * 1, value); }
     /** Sets the specified value to the {@code refList0ModOpCount} field of the specified {@code struct}. */
     public static void nrefList0ModOpCount(long struct, byte value) { memPutByte(struct + StdVideoEncodeH264ReferenceListsInfo.REFLIST0MODOPCOUNT, value); }
     /** Sets the specified value to the {@code refList1ModOpCount} field of the specified {@code struct}. */
@@ -397,18 +377,27 @@ public class StdVideoEncodeH264ReferenceListsInfo extends Struct<StdVideoEncodeH
     /** Sets the specified value to the {@code refPicMarkingOpCount} field of the specified {@code struct}. */
     public static void nrefPicMarkingOpCount(long struct, byte value) { memPutByte(struct + StdVideoEncodeH264ReferenceListsInfo.REFPICMARKINGOPCOUNT, value); }
     static void nreserved1(long struct, ByteBuffer value) {
-        if (CHECKS) { checkGT(value, 7); }
+        if (CHECKS) {
+            checkGT(value, 7);
+        }
         memCopy(memAddress(value), struct + StdVideoEncodeH264ReferenceListsInfo.RESERVED1, value.remaining() * 1);
     }
-    static void nreserved1(long struct, int index, byte value) {
-        memPutByte(struct + StdVideoEncodeH264ReferenceListsInfo.RESERVED1 + check(index, 7) * 1, value);
-    }
+    static void nreserved1(long struct, int index, byte value) { memPutByte(struct + StdVideoEncodeH264ReferenceListsInfo.RESERVED1 + check(index, 7) * 1, value); }
     /** Unsafe version of {@link #pRefList0ModOperations(StdVideoEncodeH264RefListModEntry.Buffer) pRefList0ModOperations}. */
-    public static void npRefList0ModOperations(long struct, StdVideoEncodeH264RefListModEntry.@Nullable Buffer value) { memPutAddress(struct + StdVideoEncodeH264ReferenceListsInfo.PREFLIST0MODOPERATIONS, memAddressSafe(value)); nrefList0ModOpCount(struct, value == null ? 0 : (byte)value.remaining()); }
+    public static void npRefList0ModOperations(long struct, StdVideoEncodeH264RefListModEntry.@Nullable Buffer value) {
+        memPutAddress(struct + StdVideoEncodeH264ReferenceListsInfo.PREFLIST0MODOPERATIONS, memAddressSafe(value));
+        nrefList0ModOpCount(struct, value == null ? 0 : (byte)value.remaining());
+    }
     /** Unsafe version of {@link #pRefList1ModOperations(StdVideoEncodeH264RefListModEntry.Buffer) pRefList1ModOperations}. */
-    public static void npRefList1ModOperations(long struct, StdVideoEncodeH264RefListModEntry.@Nullable Buffer value) { memPutAddress(struct + StdVideoEncodeH264ReferenceListsInfo.PREFLIST1MODOPERATIONS, memAddressSafe(value)); nrefList1ModOpCount(struct, value == null ? 0 : (byte)value.remaining()); }
+    public static void npRefList1ModOperations(long struct, StdVideoEncodeH264RefListModEntry.@Nullable Buffer value) {
+        memPutAddress(struct + StdVideoEncodeH264ReferenceListsInfo.PREFLIST1MODOPERATIONS, memAddressSafe(value));
+        nrefList1ModOpCount(struct, value == null ? 0 : (byte)value.remaining());
+    }
     /** Unsafe version of {@link #pRefPicMarkingOperations(StdVideoEncodeH264RefPicMarkingEntry.Buffer) pRefPicMarkingOperations}. */
-    public static void npRefPicMarkingOperations(long struct, StdVideoEncodeH264RefPicMarkingEntry.Buffer value) { memPutAddress(struct + StdVideoEncodeH264ReferenceListsInfo.PREFPICMARKINGOPERATIONS, value.address()); nrefPicMarkingOpCount(struct, (byte)value.remaining()); }
+    public static void npRefPicMarkingOperations(long struct, StdVideoEncodeH264RefPicMarkingEntry.Buffer value) {
+        memPutAddress(struct + StdVideoEncodeH264ReferenceListsInfo.PREFPICMARKINGOPERATIONS, value.address());
+        nrefPicMarkingOpCount(struct, (byte)value.remaining());
+    }
 
     /**
      * Validates pointer members that should not be {@code NULL}.
@@ -465,41 +454,29 @@ public class StdVideoEncodeH264ReferenceListsInfo extends Struct<StdVideoEncodeH
         /** @return a {@link StdVideoEncodeH264ReferenceListsInfoFlags} view of the {@code flags} field. */
         public StdVideoEncodeH264ReferenceListsInfoFlags flags() { return StdVideoEncodeH264ReferenceListsInfo.nflags(address()); }
         /** @return the value of the {@code num_ref_idx_l0_active_minus1} field. */
-        @NativeType("uint8_t")
-        public byte num_ref_idx_l0_active_minus1() { return StdVideoEncodeH264ReferenceListsInfo.nnum_ref_idx_l0_active_minus1(address()); }
+        public @NativeType("uint8_t") byte num_ref_idx_l0_active_minus1() { return StdVideoEncodeH264ReferenceListsInfo.nnum_ref_idx_l0_active_minus1(address()); }
         /** @return the value of the {@code num_ref_idx_l1_active_minus1} field. */
-        @NativeType("uint8_t")
-        public byte num_ref_idx_l1_active_minus1() { return StdVideoEncodeH264ReferenceListsInfo.nnum_ref_idx_l1_active_minus1(address()); }
+        public @NativeType("uint8_t") byte num_ref_idx_l1_active_minus1() { return StdVideoEncodeH264ReferenceListsInfo.nnum_ref_idx_l1_active_minus1(address()); }
         /** @return a {@link ByteBuffer} view of the {@code RefPicList0} field. */
-        @NativeType("uint8_t[STD_VIDEO_H264_MAX_NUM_LIST_REF]")
-        public ByteBuffer RefPicList0() { return StdVideoEncodeH264ReferenceListsInfo.nRefPicList0(address()); }
+        public @NativeType("uint8_t[STD_VIDEO_H264_MAX_NUM_LIST_REF]") ByteBuffer RefPicList0() { return StdVideoEncodeH264ReferenceListsInfo.nRefPicList0(address()); }
         /** @return the value at the specified index of the {@code RefPicList0} field. */
-        @NativeType("uint8_t")
-        public byte RefPicList0(int index) { return StdVideoEncodeH264ReferenceListsInfo.nRefPicList0(address(), index); }
+        public @NativeType("uint8_t") byte RefPicList0(int index) { return StdVideoEncodeH264ReferenceListsInfo.nRefPicList0(address(), index); }
         /** @return a {@link ByteBuffer} view of the {@code RefPicList1} field. */
-        @NativeType("uint8_t[STD_VIDEO_H264_MAX_NUM_LIST_REF]")
-        public ByteBuffer RefPicList1() { return StdVideoEncodeH264ReferenceListsInfo.nRefPicList1(address()); }
+        public @NativeType("uint8_t[STD_VIDEO_H264_MAX_NUM_LIST_REF]") ByteBuffer RefPicList1() { return StdVideoEncodeH264ReferenceListsInfo.nRefPicList1(address()); }
         /** @return the value at the specified index of the {@code RefPicList1} field. */
-        @NativeType("uint8_t")
-        public byte RefPicList1(int index) { return StdVideoEncodeH264ReferenceListsInfo.nRefPicList1(address(), index); }
+        public @NativeType("uint8_t") byte RefPicList1(int index) { return StdVideoEncodeH264ReferenceListsInfo.nRefPicList1(address(), index); }
         /** @return the value of the {@code refList0ModOpCount} field. */
-        @NativeType("uint8_t")
-        public byte refList0ModOpCount() { return StdVideoEncodeH264ReferenceListsInfo.nrefList0ModOpCount(address()); }
+        public @NativeType("uint8_t") byte refList0ModOpCount() { return StdVideoEncodeH264ReferenceListsInfo.nrefList0ModOpCount(address()); }
         /** @return the value of the {@code refList1ModOpCount} field. */
-        @NativeType("uint8_t")
-        public byte refList1ModOpCount() { return StdVideoEncodeH264ReferenceListsInfo.nrefList1ModOpCount(address()); }
+        public @NativeType("uint8_t") byte refList1ModOpCount() { return StdVideoEncodeH264ReferenceListsInfo.nrefList1ModOpCount(address()); }
         /** @return the value of the {@code refPicMarkingOpCount} field. */
-        @NativeType("uint8_t")
-        public byte refPicMarkingOpCount() { return StdVideoEncodeH264ReferenceListsInfo.nrefPicMarkingOpCount(address()); }
+        public @NativeType("uint8_t") byte refPicMarkingOpCount() { return StdVideoEncodeH264ReferenceListsInfo.nrefPicMarkingOpCount(address()); }
         /** @return a {@link StdVideoEncodeH264RefListModEntry.Buffer} view of the struct array pointed to by the {@code pRefList0ModOperations} field. */
-        @NativeType("StdVideoEncodeH264RefListModEntry const *")
-        public StdVideoEncodeH264RefListModEntry.@Nullable Buffer pRefList0ModOperations() { return StdVideoEncodeH264ReferenceListsInfo.npRefList0ModOperations(address()); }
+        public @NativeType("StdVideoEncodeH264RefListModEntry const *") StdVideoEncodeH264RefListModEntry.@Nullable Buffer pRefList0ModOperations() { return StdVideoEncodeH264ReferenceListsInfo.npRefList0ModOperations(address()); }
         /** @return a {@link StdVideoEncodeH264RefListModEntry.Buffer} view of the struct array pointed to by the {@code pRefList1ModOperations} field. */
-        @NativeType("StdVideoEncodeH264RefListModEntry const *")
-        public StdVideoEncodeH264RefListModEntry.@Nullable Buffer pRefList1ModOperations() { return StdVideoEncodeH264ReferenceListsInfo.npRefList1ModOperations(address()); }
+        public @NativeType("StdVideoEncodeH264RefListModEntry const *") StdVideoEncodeH264RefListModEntry.@Nullable Buffer pRefList1ModOperations() { return StdVideoEncodeH264ReferenceListsInfo.npRefList1ModOperations(address()); }
         /** @return a {@link StdVideoEncodeH264RefPicMarkingEntry.Buffer} view of the struct array pointed to by the {@code pRefPicMarkingOperations} field. */
-        @NativeType("StdVideoEncodeH264RefPicMarkingEntry const *")
-        public StdVideoEncodeH264RefPicMarkingEntry.Buffer pRefPicMarkingOperations() { return StdVideoEncodeH264ReferenceListsInfo.npRefPicMarkingOperations(address()); }
+        public @NativeType("StdVideoEncodeH264RefPicMarkingEntry const *") StdVideoEncodeH264RefPicMarkingEntry.Buffer pRefPicMarkingOperations() { return StdVideoEncodeH264ReferenceListsInfo.npRefPicMarkingOperations(address()); }
 
         /** Copies the specified {@link StdVideoEncodeH264ReferenceListsInfoFlags} to the {@code flags} field. */
         public StdVideoEncodeH264ReferenceListsInfo.Buffer flags(StdVideoEncodeH264ReferenceListsInfoFlags value) { StdVideoEncodeH264ReferenceListsInfo.nflags(address(), value); return this; }

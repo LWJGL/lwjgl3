@@ -13,7 +13,6 @@ import org.lwjgl.*;
 import org.lwjgl.system.*;
 
 import static org.lwjgl.system.MemoryUtil.*;
-import static org.lwjgl.system.MemoryStack.*;
 
 /**
  * <pre><code>
@@ -36,7 +35,7 @@ public class VkPresentRegionKHR extends Struct<VkPresentRegionKHR> implements Na
         PRECTANGLES;
 
     static {
-        Layout layout = __struct(
+        var layout = __struct(
             __member(4),
             __member(POINTER_SIZE)
         );
@@ -64,18 +63,17 @@ public class VkPresentRegionKHR extends Struct<VkPresentRegionKHR> implements Na
      * <p>The created instance holds a strong reference to the container object.</p>
      */
     public VkPresentRegionKHR(ByteBuffer container) {
-        super(memAddress(container), __checkContainer(container, SIZEOF));
+        __checkContainer(container, SIZEOF);
+        super(memAddress(container), container);
     }
 
     @Override
     public int sizeof() { return SIZEOF; }
 
     /** @return the value of the {@code rectangleCount} field. */
-    @NativeType("uint32_t")
-    public int rectangleCount() { return nrectangleCount(address()); }
+    public @NativeType("uint32_t") int rectangleCount() { return nrectangleCount(address()); }
     /** @return a {@link VkRectLayerKHR.Buffer} view of the struct array pointed to by the {@code pRectangles} field. */
-    @NativeType("VkRectLayerKHR const *")
-    public VkRectLayerKHR.@Nullable Buffer pRectangles() { return npRectangles(address()); }
+    public @NativeType("VkRectLayerKHR const *") VkRectLayerKHR.@Nullable Buffer pRectangles() { return npRectangles(address()); }
 
     /** Sets the specified value to the {@code rectangleCount} field. */
     public VkPresentRegionKHR rectangleCount(@NativeType("uint32_t") int value) { nrectangleCount(address(), value); return this; }
@@ -89,7 +87,6 @@ public class VkPresentRegionKHR extends Struct<VkPresentRegionKHR> implements Na
     ) {
         rectangleCount(rectangleCount);
         pRectangles(pRectangles);
-
         return this;
     }
 
@@ -119,7 +116,7 @@ public class VkPresentRegionKHR extends Struct<VkPresentRegionKHR> implements Na
 
     /** Returns a new {@code VkPresentRegionKHR} instance allocated with {@link BufferUtils}. */
     public static VkPresentRegionKHR create() {
-        ByteBuffer container = BufferUtils.createByteBuffer(SIZEOF);
+        var container = BufferUtils.createByteBuffer(SIZEOF);
         return new VkPresentRegionKHR(memAddress(container), container);
     }
 
@@ -157,7 +154,7 @@ public class VkPresentRegionKHR extends Struct<VkPresentRegionKHR> implements Na
      * @param capacity the buffer capacity
      */
     public static VkPresentRegionKHR.Buffer create(int capacity) {
-        ByteBuffer container = __create(capacity, SIZEOF);
+        var container = __create(capacity, SIZEOF);
         return new Buffer(memAddress(container), container, -1, 0, capacity, capacity);
     }
 
@@ -216,15 +213,20 @@ public class VkPresentRegionKHR extends Struct<VkPresentRegionKHR> implements Na
 
     // -----------------------------------
 
-    /** Unsafe version of {@link #rectangleCount}. */
+    /** Unsafe version of {@link #rectangleCount() rectangleCount}. */
     public static int nrectangleCount(long struct) { return memGetInt(struct + VkPresentRegionKHR.RECTANGLECOUNT); }
-    /** Unsafe version of {@link #pRectangles}. */
+    /** Unsafe version of {@link #pRectangles() pRectangles}. */
     public static VkRectLayerKHR.@Nullable Buffer npRectangles(long struct) { return VkRectLayerKHR.createSafe(memGetAddress(struct + VkPresentRegionKHR.PRECTANGLES), nrectangleCount(struct)); }
 
     /** Sets the specified value to the {@code rectangleCount} field of the specified {@code struct}. */
     public static void nrectangleCount(long struct, int value) { memPutInt(struct + VkPresentRegionKHR.RECTANGLECOUNT, value); }
     /** Unsafe version of {@link #pRectangles(VkRectLayerKHR.Buffer) pRectangles}. */
-    public static void npRectangles(long struct, VkRectLayerKHR.@Nullable Buffer value) { memPutAddress(struct + VkPresentRegionKHR.PRECTANGLES, memAddressSafe(value)); if (value != null) { nrectangleCount(struct, value.remaining()); } }
+    public static void npRectangles(long struct, VkRectLayerKHR.@Nullable Buffer value) {
+        memPutAddress(struct + VkPresentRegionKHR.PRECTANGLES, memAddressSafe(value));
+        if (value != null) {
+            nrectangleCount(struct, value.remaining());
+        }
+    }
 
     // -----------------------------------
 
@@ -270,11 +272,9 @@ public class VkPresentRegionKHR extends Struct<VkPresentRegionKHR> implements Na
         }
 
         /** @return the value of the {@code rectangleCount} field. */
-        @NativeType("uint32_t")
-        public int rectangleCount() { return VkPresentRegionKHR.nrectangleCount(address()); }
+        public @NativeType("uint32_t") int rectangleCount() { return VkPresentRegionKHR.nrectangleCount(address()); }
         /** @return a {@link VkRectLayerKHR.Buffer} view of the struct array pointed to by the {@code pRectangles} field. */
-        @NativeType("VkRectLayerKHR const *")
-        public VkRectLayerKHR.@Nullable Buffer pRectangles() { return VkPresentRegionKHR.npRectangles(address()); }
+        public @NativeType("VkRectLayerKHR const *") VkRectLayerKHR.@Nullable Buffer pRectangles() { return VkPresentRegionKHR.npRectangles(address()); }
 
         /** Sets the specified value to the {@code rectangleCount} field. */
         public VkPresentRegionKHR.Buffer rectangleCount(@NativeType("uint32_t") int value) { VkPresentRegionKHR.nrectangleCount(address(), value); return this; }

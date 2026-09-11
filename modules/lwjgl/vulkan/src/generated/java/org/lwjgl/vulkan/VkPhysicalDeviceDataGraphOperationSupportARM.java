@@ -14,8 +14,6 @@ import org.lwjgl.system.*;
 
 import static org.lwjgl.system.Checks.*;
 import static org.lwjgl.system.MemoryUtil.*;
-import static org.lwjgl.system.MemoryStack.*;
-
 import static org.lwjgl.vulkan.ARMDataGraph.*;
 
 /**
@@ -41,7 +39,7 @@ public class VkPhysicalDeviceDataGraphOperationSupportARM extends Struct<VkPhysi
         VERSION;
 
     static {
-        Layout layout = __struct(
+        var layout = __struct(
             __member(4),
             __array(1, VK_MAX_PHYSICAL_DEVICE_DATA_GRAPH_OPERATION_SET_NAME_SIZE_ARM),
             __member(4)
@@ -71,24 +69,21 @@ public class VkPhysicalDeviceDataGraphOperationSupportARM extends Struct<VkPhysi
      * <p>The created instance holds a strong reference to the container object.</p>
      */
     public VkPhysicalDeviceDataGraphOperationSupportARM(ByteBuffer container) {
-        super(memAddress(container), __checkContainer(container, SIZEOF));
+        __checkContainer(container, SIZEOF);
+        super(memAddress(container), container);
     }
 
     @Override
     public int sizeof() { return SIZEOF; }
 
     /** @return the value of the {@code operationType} field. */
-    @NativeType("VkPhysicalDeviceDataGraphOperationTypeARM")
-    public int operationType() { return noperationType(address()); }
+    public @NativeType("VkPhysicalDeviceDataGraphOperationTypeARM") int operationType() { return noperationType(address()); }
     /** @return a {@link ByteBuffer} view of the {@code name} field. */
-    @NativeType("char[VK_MAX_PHYSICAL_DEVICE_DATA_GRAPH_OPERATION_SET_NAME_SIZE_ARM]")
-    public ByteBuffer name() { return nname(address()); }
+    public @NativeType("char[VK_MAX_PHYSICAL_DEVICE_DATA_GRAPH_OPERATION_SET_NAME_SIZE_ARM]") ByteBuffer name() { return nname(address()); }
     /** @return the null-terminated string stored in the {@code name} field. */
-    @NativeType("char[VK_MAX_PHYSICAL_DEVICE_DATA_GRAPH_OPERATION_SET_NAME_SIZE_ARM]")
-    public String nameString() { return nnameString(address()); }
+    public @NativeType("char[VK_MAX_PHYSICAL_DEVICE_DATA_GRAPH_OPERATION_SET_NAME_SIZE_ARM]") String nameString() { return nnameString(address()); }
     /** @return the value of the {@code version} field. */
-    @NativeType("uint32_t")
-    public int version() { return nversion(address()); }
+    public @NativeType("uint32_t") int version() { return nversion(address()); }
 
     /** Sets the specified value to the {@code operationType} field. */
     public VkPhysicalDeviceDataGraphOperationSupportARM operationType(@NativeType("VkPhysicalDeviceDataGraphOperationTypeARM") int value) { noperationType(address(), value); return this; }
@@ -106,7 +101,6 @@ public class VkPhysicalDeviceDataGraphOperationSupportARM extends Struct<VkPhysi
         operationType(operationType);
         name(name);
         version(version);
-
         return this;
     }
 
@@ -136,7 +130,7 @@ public class VkPhysicalDeviceDataGraphOperationSupportARM extends Struct<VkPhysi
 
     /** Returns a new {@code VkPhysicalDeviceDataGraphOperationSupportARM} instance allocated with {@link BufferUtils}. */
     public static VkPhysicalDeviceDataGraphOperationSupportARM create() {
-        ByteBuffer container = BufferUtils.createByteBuffer(SIZEOF);
+        var container = BufferUtils.createByteBuffer(SIZEOF);
         return new VkPhysicalDeviceDataGraphOperationSupportARM(memAddress(container), container);
     }
 
@@ -174,7 +168,7 @@ public class VkPhysicalDeviceDataGraphOperationSupportARM extends Struct<VkPhysi
      * @param capacity the buffer capacity
      */
     public static VkPhysicalDeviceDataGraphOperationSupportARM.Buffer create(int capacity) {
-        ByteBuffer container = __create(capacity, SIZEOF);
+        var container = __create(capacity, SIZEOF);
         return new Buffer(memAddress(container), container, -1, 0, capacity, capacity);
     }
 
@@ -233,13 +227,13 @@ public class VkPhysicalDeviceDataGraphOperationSupportARM extends Struct<VkPhysi
 
     // -----------------------------------
 
-    /** Unsafe version of {@link #operationType}. */
+    /** Unsafe version of {@link #operationType() operationType}. */
     public static int noperationType(long struct) { return memGetInt(struct + VkPhysicalDeviceDataGraphOperationSupportARM.OPERATIONTYPE); }
-    /** Unsafe version of {@link #name}. */
+    /** Unsafe version of {@link #name() name}. */
     public static ByteBuffer nname(long struct) { return memByteBuffer(struct + VkPhysicalDeviceDataGraphOperationSupportARM.NAME, VK_MAX_PHYSICAL_DEVICE_DATA_GRAPH_OPERATION_SET_NAME_SIZE_ARM); }
-    /** Unsafe version of {@link #nameString}. */
+    /** Unsafe version of {@link #nameString() nameString}. */
     public static String nnameString(long struct) { return memUTF8(struct + VkPhysicalDeviceDataGraphOperationSupportARM.NAME); }
-    /** Unsafe version of {@link #version}. */
+    /** Unsafe version of {@link #version() version}. */
     public static int nversion(long struct) { return memGetInt(struct + VkPhysicalDeviceDataGraphOperationSupportARM.VERSION); }
 
     /** Unsafe version of {@link #operationType(int) operationType}. */
@@ -299,17 +293,13 @@ public class VkPhysicalDeviceDataGraphOperationSupportARM extends Struct<VkPhysi
         }
 
         /** @return the value of the {@code operationType} field. */
-        @NativeType("VkPhysicalDeviceDataGraphOperationTypeARM")
-        public int operationType() { return VkPhysicalDeviceDataGraphOperationSupportARM.noperationType(address()); }
+        public @NativeType("VkPhysicalDeviceDataGraphOperationTypeARM") int operationType() { return VkPhysicalDeviceDataGraphOperationSupportARM.noperationType(address()); }
         /** @return a {@link ByteBuffer} view of the {@code name} field. */
-        @NativeType("char[VK_MAX_PHYSICAL_DEVICE_DATA_GRAPH_OPERATION_SET_NAME_SIZE_ARM]")
-        public ByteBuffer name() { return VkPhysicalDeviceDataGraphOperationSupportARM.nname(address()); }
+        public @NativeType("char[VK_MAX_PHYSICAL_DEVICE_DATA_GRAPH_OPERATION_SET_NAME_SIZE_ARM]") ByteBuffer name() { return VkPhysicalDeviceDataGraphOperationSupportARM.nname(address()); }
         /** @return the null-terminated string stored in the {@code name} field. */
-        @NativeType("char[VK_MAX_PHYSICAL_DEVICE_DATA_GRAPH_OPERATION_SET_NAME_SIZE_ARM]")
-        public String nameString() { return VkPhysicalDeviceDataGraphOperationSupportARM.nnameString(address()); }
+        public @NativeType("char[VK_MAX_PHYSICAL_DEVICE_DATA_GRAPH_OPERATION_SET_NAME_SIZE_ARM]") String nameString() { return VkPhysicalDeviceDataGraphOperationSupportARM.nnameString(address()); }
         /** @return the value of the {@code version} field. */
-        @NativeType("uint32_t")
-        public int version() { return VkPhysicalDeviceDataGraphOperationSupportARM.nversion(address()); }
+        public @NativeType("uint32_t") int version() { return VkPhysicalDeviceDataGraphOperationSupportARM.nversion(address()); }
 
         /** Sets the specified value to the {@code operationType} field. */
         public VkPhysicalDeviceDataGraphOperationSupportARM.Buffer operationType(@NativeType("VkPhysicalDeviceDataGraphOperationTypeARM") int value) { VkPhysicalDeviceDataGraphOperationSupportARM.noperationType(address(), value); return this; }

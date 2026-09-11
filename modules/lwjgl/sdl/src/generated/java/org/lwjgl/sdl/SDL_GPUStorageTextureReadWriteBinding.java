@@ -14,7 +14,6 @@ import org.lwjgl.system.*;
 
 import static org.lwjgl.system.Checks.*;
 import static org.lwjgl.system.MemoryUtil.*;
-import static org.lwjgl.system.MemoryStack.*;
 
 /**
  * <pre>{@code
@@ -47,7 +46,7 @@ public class SDL_GPUStorageTextureReadWriteBinding extends Struct<SDL_GPUStorage
         PADDING3;
 
     static {
-        Layout layout = __struct(
+        var layout = __struct(
             __member(POINTER_SIZE),
             __member(4),
             __member(4),
@@ -85,24 +84,21 @@ public class SDL_GPUStorageTextureReadWriteBinding extends Struct<SDL_GPUStorage
      * <p>The created instance holds a strong reference to the container object.</p>
      */
     public SDL_GPUStorageTextureReadWriteBinding(ByteBuffer container) {
-        super(memAddress(container), __checkContainer(container, SIZEOF));
+        __checkContainer(container, SIZEOF);
+        super(memAddress(container), container);
     }
 
     @Override
     public int sizeof() { return SIZEOF; }
 
     /** @return the value of the {@code texture} field. */
-    @NativeType("SDL_GPUTexture *")
-    public long texture() { return ntexture(address()); }
+    public @NativeType("SDL_GPUTexture *") long texture() { return ntexture(address()); }
     /** @return the value of the {@code mip_level} field. */
-    @NativeType("Uint32")
-    public int mip_level() { return nmip_level(address()); }
+    public @NativeType("Uint32") int mip_level() { return nmip_level(address()); }
     /** @return the value of the {@code layer} field. */
-    @NativeType("Uint32")
-    public int layer() { return nlayer(address()); }
+    public @NativeType("Uint32") int layer() { return nlayer(address()); }
     /** @return the value of the {@code cycle} field. */
-    @NativeType("bool")
-    public boolean cycle() { return ncycle(address()); }
+    public @NativeType("bool") boolean cycle() { return ncycle(address()); }
 
     /** Sets the specified value to the {@code texture} field. */
     public SDL_GPUStorageTextureReadWriteBinding texture(@NativeType("SDL_GPUTexture *") long value) { ntexture(address(), value); return this; }
@@ -124,7 +120,6 @@ public class SDL_GPUStorageTextureReadWriteBinding extends Struct<SDL_GPUStorage
         mip_level(mip_level);
         layer(layer);
         cycle(cycle);
-
         return this;
     }
 
@@ -154,7 +149,7 @@ public class SDL_GPUStorageTextureReadWriteBinding extends Struct<SDL_GPUStorage
 
     /** Returns a new {@code SDL_GPUStorageTextureReadWriteBinding} instance allocated with {@link BufferUtils}. */
     public static SDL_GPUStorageTextureReadWriteBinding create() {
-        ByteBuffer container = BufferUtils.createByteBuffer(SIZEOF);
+        var container = BufferUtils.createByteBuffer(SIZEOF);
         return new SDL_GPUStorageTextureReadWriteBinding(memAddress(container), container);
     }
 
@@ -192,7 +187,7 @@ public class SDL_GPUStorageTextureReadWriteBinding extends Struct<SDL_GPUStorage
      * @param capacity the buffer capacity
      */
     public static SDL_GPUStorageTextureReadWriteBinding.Buffer create(int capacity) {
-        ByteBuffer container = __create(capacity, SIZEOF);
+        var container = __create(capacity, SIZEOF);
         return new Buffer(memAddress(container), container, -1, 0, capacity, capacity);
     }
 
@@ -251,13 +246,13 @@ public class SDL_GPUStorageTextureReadWriteBinding extends Struct<SDL_GPUStorage
 
     // -----------------------------------
 
-    /** Unsafe version of {@link #texture}. */
+    /** Unsafe version of {@link #texture() texture}. */
     public static long ntexture(long struct) { return memGetAddress(struct + SDL_GPUStorageTextureReadWriteBinding.TEXTURE); }
-    /** Unsafe version of {@link #mip_level}. */
+    /** Unsafe version of {@link #mip_level() mip_level}. */
     public static int nmip_level(long struct) { return memGetInt(struct + SDL_GPUStorageTextureReadWriteBinding.MIP_LEVEL); }
-    /** Unsafe version of {@link #layer}. */
+    /** Unsafe version of {@link #layer() layer}. */
     public static int nlayer(long struct) { return memGetInt(struct + SDL_GPUStorageTextureReadWriteBinding.LAYER); }
-    /** Unsafe version of {@link #cycle}. */
+    /** Unsafe version of {@link #cycle() cycle}. */
     public static boolean ncycle(long struct) { return memGetByte(struct + SDL_GPUStorageTextureReadWriteBinding.CYCLE) != 0; }
     static byte npadding1(long struct) { return memGetByte(struct + SDL_GPUStorageTextureReadWriteBinding.PADDING1); }
     static byte npadding2(long struct) { return memGetByte(struct + SDL_GPUStorageTextureReadWriteBinding.PADDING2); }
@@ -328,17 +323,13 @@ public class SDL_GPUStorageTextureReadWriteBinding extends Struct<SDL_GPUStorage
         }
 
         /** @return the value of the {@code texture} field. */
-        @NativeType("SDL_GPUTexture *")
-        public long texture() { return SDL_GPUStorageTextureReadWriteBinding.ntexture(address()); }
+        public @NativeType("SDL_GPUTexture *") long texture() { return SDL_GPUStorageTextureReadWriteBinding.ntexture(address()); }
         /** @return the value of the {@code mip_level} field. */
-        @NativeType("Uint32")
-        public int mip_level() { return SDL_GPUStorageTextureReadWriteBinding.nmip_level(address()); }
+        public @NativeType("Uint32") int mip_level() { return SDL_GPUStorageTextureReadWriteBinding.nmip_level(address()); }
         /** @return the value of the {@code layer} field. */
-        @NativeType("Uint32")
-        public int layer() { return SDL_GPUStorageTextureReadWriteBinding.nlayer(address()); }
+        public @NativeType("Uint32") int layer() { return SDL_GPUStorageTextureReadWriteBinding.nlayer(address()); }
         /** @return the value of the {@code cycle} field. */
-        @NativeType("bool")
-        public boolean cycle() { return SDL_GPUStorageTextureReadWriteBinding.ncycle(address()); }
+        public @NativeType("bool") boolean cycle() { return SDL_GPUStorageTextureReadWriteBinding.ncycle(address()); }
 
         /** Sets the specified value to the {@code texture} field. */
         public SDL_GPUStorageTextureReadWriteBinding.Buffer texture(@NativeType("SDL_GPUTexture *") long value) { SDL_GPUStorageTextureReadWriteBinding.ntexture(address(), value); return this; }

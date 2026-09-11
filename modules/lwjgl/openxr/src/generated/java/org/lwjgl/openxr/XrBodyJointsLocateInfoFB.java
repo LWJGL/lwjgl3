@@ -14,7 +14,6 @@ import org.lwjgl.system.*;
 
 import static org.lwjgl.system.Checks.*;
 import static org.lwjgl.system.MemoryUtil.*;
-import static org.lwjgl.system.MemoryStack.*;
 
 /**
  * <pre>{@code
@@ -41,7 +40,7 @@ public class XrBodyJointsLocateInfoFB extends Struct<XrBodyJointsLocateInfoFB> i
         TIME;
 
     static {
-        Layout layout = __struct(
+        var layout = __struct(
             __member(4),
             __member(POINTER_SIZE),
             __member(POINTER_SIZE),
@@ -73,24 +72,21 @@ public class XrBodyJointsLocateInfoFB extends Struct<XrBodyJointsLocateInfoFB> i
      * <p>The created instance holds a strong reference to the container object.</p>
      */
     public XrBodyJointsLocateInfoFB(ByteBuffer container) {
-        super(memAddress(container), __checkContainer(container, SIZEOF));
+        __checkContainer(container, SIZEOF);
+        super(memAddress(container), container);
     }
 
     @Override
     public int sizeof() { return SIZEOF; }
 
     /** @return the value of the {@code type} field. */
-    @NativeType("XrStructureType")
-    public int type() { return ntype(address()); }
+    public @NativeType("XrStructureType") int type() { return ntype(address()); }
     /** @return the value of the {@code next} field. */
-    @NativeType("void const *")
-    public long next() { return nnext(address()); }
+    public @NativeType("void const *") long next() { return nnext(address()); }
     /** @return the value of the {@code baseSpace} field. */
-    @NativeType("XrSpace")
-    public long baseSpace() { return nbaseSpace(address()); }
+    public @NativeType("XrSpace") long baseSpace() { return nbaseSpace(address()); }
     /** @return the value of the {@code time} field. */
-    @NativeType("XrTime")
-    public long time() { return ntime(address()); }
+    public @NativeType("XrTime") long time() { return ntime(address()); }
 
     /** Sets the specified value to the {@code type} field. */
     public XrBodyJointsLocateInfoFB type(@NativeType("XrStructureType") int value) { ntype(address(), value); return this; }
@@ -114,7 +110,6 @@ public class XrBodyJointsLocateInfoFB extends Struct<XrBodyJointsLocateInfoFB> i
         next(next);
         baseSpace(baseSpace);
         time(time);
-
         return this;
     }
 
@@ -144,7 +139,7 @@ public class XrBodyJointsLocateInfoFB extends Struct<XrBodyJointsLocateInfoFB> i
 
     /** Returns a new {@code XrBodyJointsLocateInfoFB} instance allocated with {@link BufferUtils}. */
     public static XrBodyJointsLocateInfoFB create() {
-        ByteBuffer container = BufferUtils.createByteBuffer(SIZEOF);
+        var container = BufferUtils.createByteBuffer(SIZEOF);
         return new XrBodyJointsLocateInfoFB(memAddress(container), container);
     }
 
@@ -182,7 +177,7 @@ public class XrBodyJointsLocateInfoFB extends Struct<XrBodyJointsLocateInfoFB> i
      * @param capacity the buffer capacity
      */
     public static XrBodyJointsLocateInfoFB.Buffer create(int capacity) {
-        ByteBuffer container = __create(capacity, SIZEOF);
+        var container = __create(capacity, SIZEOF);
         return new Buffer(memAddress(container), container, -1, 0, capacity, capacity);
     }
 
@@ -241,13 +236,13 @@ public class XrBodyJointsLocateInfoFB extends Struct<XrBodyJointsLocateInfoFB> i
 
     // -----------------------------------
 
-    /** Unsafe version of {@link #type}. */
+    /** Unsafe version of {@link #type() type}. */
     public static int ntype(long struct) { return memGetInt(struct + XrBodyJointsLocateInfoFB.TYPE); }
-    /** Unsafe version of {@link #next}. */
+    /** Unsafe version of {@link #next() next}. */
     public static long nnext(long struct) { return memGetAddress(struct + XrBodyJointsLocateInfoFB.NEXT); }
-    /** Unsafe version of {@link #baseSpace}. */
+    /** Unsafe version of {@link #baseSpace() baseSpace}. */
     public static long nbaseSpace(long struct) { return memGetAddress(struct + XrBodyJointsLocateInfoFB.BASESPACE); }
-    /** Unsafe version of {@link #time}. */
+    /** Unsafe version of {@link #time() time}. */
     public static long ntime(long struct) { return memGetLong(struct + XrBodyJointsLocateInfoFB.TIME); }
 
     /** Unsafe version of {@link #type(int) type}. */
@@ -312,17 +307,13 @@ public class XrBodyJointsLocateInfoFB extends Struct<XrBodyJointsLocateInfoFB> i
         }
 
         /** @return the value of the {@code type} field. */
-        @NativeType("XrStructureType")
-        public int type() { return XrBodyJointsLocateInfoFB.ntype(address()); }
+        public @NativeType("XrStructureType") int type() { return XrBodyJointsLocateInfoFB.ntype(address()); }
         /** @return the value of the {@code next} field. */
-        @NativeType("void const *")
-        public long next() { return XrBodyJointsLocateInfoFB.nnext(address()); }
+        public @NativeType("void const *") long next() { return XrBodyJointsLocateInfoFB.nnext(address()); }
         /** @return the value of the {@code baseSpace} field. */
-        @NativeType("XrSpace")
-        public long baseSpace() { return XrBodyJointsLocateInfoFB.nbaseSpace(address()); }
+        public @NativeType("XrSpace") long baseSpace() { return XrBodyJointsLocateInfoFB.nbaseSpace(address()); }
         /** @return the value of the {@code time} field. */
-        @NativeType("XrTime")
-        public long time() { return XrBodyJointsLocateInfoFB.ntime(address()); }
+        public @NativeType("XrTime") long time() { return XrBodyJointsLocateInfoFB.ntime(address()); }
 
         /** Sets the specified value to the {@code type} field. */
         public XrBodyJointsLocateInfoFB.Buffer type(@NativeType("XrStructureType") int value) { XrBodyJointsLocateInfoFB.ntype(address(), value); return this; }

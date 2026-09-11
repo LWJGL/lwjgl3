@@ -13,7 +13,6 @@ import org.lwjgl.*;
 import org.lwjgl.system.*;
 
 import static org.lwjgl.system.MemoryUtil.*;
-import static org.lwjgl.system.MemoryStack.*;
 
 /**
  * <pre>{@code
@@ -71,7 +70,7 @@ public class SDL_GamepadBinding extends Struct<SDL_GamepadBinding> implements Na
                 OUTPUT_AXIS_AXIS_MAX;
 
     static {
-        Layout layout = __struct(
+        var layout = __struct(
             __member(4),
             __union(
                 __member(4),
@@ -134,15 +133,15 @@ public class SDL_GamepadBinding extends Struct<SDL_GamepadBinding> implements Na
      * <p>The created instance holds a strong reference to the container object.</p>
      */
     public SDL_GamepadBinding(ByteBuffer container) {
-        super(memAddress(container), __checkContainer(container, SIZEOF));
+        __checkContainer(container, SIZEOF);
+        super(memAddress(container), container);
     }
 
     @Override
     public int sizeof() { return SIZEOF; }
 
     /** @return the value of the {@code input_type} field. */
-    @NativeType("SDL_GamepadBindingType")
-    public int input_type() { return ninput_type(address()); }
+    public @NativeType("SDL_GamepadBindingType") int input_type() { return ninput_type(address()); }
     /** @return the value of the {@code input.button} field. */
     public int input_button() { return ninput_button(address()); }
     /** @return the value of the {@code input.axis.axis} field. */
@@ -156,14 +155,11 @@ public class SDL_GamepadBinding extends Struct<SDL_GamepadBinding> implements Na
     /** @return the value of the {@code input.hat.hat_mask} field. */
     public int input_hat_hat_mask() { return ninput_hat_hat_mask(address()); }
     /** @return the value of the {@code output_type} field. */
-    @NativeType("SDL_GamepadBindingType")
-    public int output_type() { return noutput_type(address()); }
+    public @NativeType("SDL_GamepadBindingType") int output_type() { return noutput_type(address()); }
     /** @return the value of the {@code output.button} field. */
-    @NativeType("SDL_GamepadButton")
-    public int output_button() { return noutput_button(address()); }
+    public @NativeType("SDL_GamepadButton") int output_button() { return noutput_button(address()); }
     /** @return the value of the {@code output.axis.axis} field. */
-    @NativeType("SDL_GamepadAxis")
-    public int output_axis_axis() { return noutput_axis_axis(address()); }
+    public @NativeType("SDL_GamepadAxis") int output_axis_axis() { return noutput_axis_axis(address()); }
     /** @return the value of the {@code output.axis.axis_min} field. */
     public int output_axis_axis_min() { return noutput_axis_axis_min(address()); }
     /** @return the value of the {@code output.axis.axis_max} field. */
@@ -220,7 +216,7 @@ public class SDL_GamepadBinding extends Struct<SDL_GamepadBinding> implements Na
 
     /** Returns a new {@code SDL_GamepadBinding} instance allocated with {@link BufferUtils}. */
     public static SDL_GamepadBinding create() {
-        ByteBuffer container = BufferUtils.createByteBuffer(SIZEOF);
+        var container = BufferUtils.createByteBuffer(SIZEOF);
         return new SDL_GamepadBinding(memAddress(container), container);
     }
 
@@ -258,7 +254,7 @@ public class SDL_GamepadBinding extends Struct<SDL_GamepadBinding> implements Na
      * @param capacity the buffer capacity
      */
     public static SDL_GamepadBinding.Buffer create(int capacity) {
-        ByteBuffer container = __create(capacity, SIZEOF);
+        var container = __create(capacity, SIZEOF);
         return new Buffer(memAddress(container), container, -1, 0, capacity, capacity);
     }
 
@@ -317,29 +313,29 @@ public class SDL_GamepadBinding extends Struct<SDL_GamepadBinding> implements Na
 
     // -----------------------------------
 
-    /** Unsafe version of {@link #input_type}. */
+    /** Unsafe version of {@link #input_type() input_type}. */
     public static int ninput_type(long struct) { return memGetInt(struct + SDL_GamepadBinding.INPUT_TYPE); }
-    /** Unsafe version of {@link #input_button}. */
+    /** Unsafe version of {@link #input_button() input_button}. */
     public static int ninput_button(long struct) { return memGetInt(struct + SDL_GamepadBinding.INPUT_BUTTON); }
-    /** Unsafe version of {@link #input_axis_axis}. */
+    /** Unsafe version of {@link #input_axis_axis() input_axis_axis}. */
     public static int ninput_axis_axis(long struct) { return memGetInt(struct + SDL_GamepadBinding.INPUT_AXIS_AXIS); }
-    /** Unsafe version of {@link #input_axis_axis_min}. */
+    /** Unsafe version of {@link #input_axis_axis_min() input_axis_axis_min}. */
     public static int ninput_axis_axis_min(long struct) { return memGetInt(struct + SDL_GamepadBinding.INPUT_AXIS_AXIS_MIN); }
-    /** Unsafe version of {@link #input_axis_axis_max}. */
+    /** Unsafe version of {@link #input_axis_axis_max() input_axis_axis_max}. */
     public static int ninput_axis_axis_max(long struct) { return memGetInt(struct + SDL_GamepadBinding.INPUT_AXIS_AXIS_MAX); }
-    /** Unsafe version of {@link #input_hat_hat}. */
+    /** Unsafe version of {@link #input_hat_hat() input_hat_hat}. */
     public static int ninput_hat_hat(long struct) { return memGetInt(struct + SDL_GamepadBinding.INPUT_HAT_HAT); }
-    /** Unsafe version of {@link #input_hat_hat_mask}. */
+    /** Unsafe version of {@link #input_hat_hat_mask() input_hat_hat_mask}. */
     public static int ninput_hat_hat_mask(long struct) { return memGetInt(struct + SDL_GamepadBinding.INPUT_HAT_HAT_MASK); }
-    /** Unsafe version of {@link #output_type}. */
+    /** Unsafe version of {@link #output_type() output_type}. */
     public static int noutput_type(long struct) { return memGetInt(struct + SDL_GamepadBinding.OUTPUT_TYPE); }
-    /** Unsafe version of {@link #output_button}. */
+    /** Unsafe version of {@link #output_button() output_button}. */
     public static int noutput_button(long struct) { return memGetInt(struct + SDL_GamepadBinding.OUTPUT_BUTTON); }
-    /** Unsafe version of {@link #output_axis_axis}. */
+    /** Unsafe version of {@link #output_axis_axis() output_axis_axis}. */
     public static int noutput_axis_axis(long struct) { return memGetInt(struct + SDL_GamepadBinding.OUTPUT_AXIS_AXIS); }
-    /** Unsafe version of {@link #output_axis_axis_min}. */
+    /** Unsafe version of {@link #output_axis_axis_min() output_axis_axis_min}. */
     public static int noutput_axis_axis_min(long struct) { return memGetInt(struct + SDL_GamepadBinding.OUTPUT_AXIS_AXIS_MIN); }
-    /** Unsafe version of {@link #output_axis_axis_max}. */
+    /** Unsafe version of {@link #output_axis_axis_max() output_axis_axis_max}. */
     public static int noutput_axis_axis_max(long struct) { return memGetInt(struct + SDL_GamepadBinding.OUTPUT_AXIS_AXIS_MAX); }
 
     /** Unsafe version of {@link #input_type(int) input_type}. */
@@ -411,8 +407,7 @@ public class SDL_GamepadBinding extends Struct<SDL_GamepadBinding> implements Na
         }
 
         /** @return the value of the {@code input_type} field. */
-        @NativeType("SDL_GamepadBindingType")
-        public int input_type() { return SDL_GamepadBinding.ninput_type(address()); }
+        public @NativeType("SDL_GamepadBindingType") int input_type() { return SDL_GamepadBinding.ninput_type(address()); }
         /** @return the value of the {@code input.button} field. */
         public int input_button() { return SDL_GamepadBinding.ninput_button(address()); }
         /** @return the value of the {@code input.axis.axis} field. */
@@ -426,14 +421,11 @@ public class SDL_GamepadBinding extends Struct<SDL_GamepadBinding> implements Na
         /** @return the value of the {@code input.hat.hat_mask} field. */
         public int input_hat_hat_mask() { return SDL_GamepadBinding.ninput_hat_hat_mask(address()); }
         /** @return the value of the {@code output_type} field. */
-        @NativeType("SDL_GamepadBindingType")
-        public int output_type() { return SDL_GamepadBinding.noutput_type(address()); }
+        public @NativeType("SDL_GamepadBindingType") int output_type() { return SDL_GamepadBinding.noutput_type(address()); }
         /** @return the value of the {@code output.button} field. */
-        @NativeType("SDL_GamepadButton")
-        public int output_button() { return SDL_GamepadBinding.noutput_button(address()); }
+        public @NativeType("SDL_GamepadButton") int output_button() { return SDL_GamepadBinding.noutput_button(address()); }
         /** @return the value of the {@code output.axis.axis} field. */
-        @NativeType("SDL_GamepadAxis")
-        public int output_axis_axis() { return SDL_GamepadBinding.noutput_axis_axis(address()); }
+        public @NativeType("SDL_GamepadAxis") int output_axis_axis() { return SDL_GamepadBinding.noutput_axis_axis(address()); }
         /** @return the value of the {@code output.axis.axis_min} field. */
         public int output_axis_axis_min() { return SDL_GamepadBinding.noutput_axis_axis_min(address()); }
         /** @return the value of the {@code output.axis.axis_max} field. */

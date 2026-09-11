@@ -9,8 +9,6 @@ import java.nio.*;
 
 import org.lwjgl.system.*;
 
-import static org.lwjgl.system.Checks.*;
-import static org.lwjgl.system.JNI.*;
 import static org.lwjgl.system.MemoryUtil.*;
 
 public class NVQueryResource {
@@ -36,19 +34,8 @@ public class NVQueryResource {
     public static native int nglQueryResourceNV(int queryType, int pname, int bufSize, long buffer);
 
     /** {@code GLint glQueryResourceNV(GLenum queryType, GLint pname, GLuint bufSize, GLint * buffer)} */
-    @NativeType("GLint")
-    public static int glQueryResourceNV(@NativeType("GLenum") int queryType, @NativeType("GLint") int pname, @NativeType("GLint *") IntBuffer buffer) {
+    public static @NativeType("GLint") int glQueryResourceNV(@NativeType("GLenum") int queryType, @NativeType("GLint") int pname, @NativeType("GLint *") IntBuffer buffer) {
         return nglQueryResourceNV(queryType, pname, buffer.remaining(), memAddress(buffer));
-    }
-
-    /** {@code GLint glQueryResourceNV(GLenum queryType, GLint pname, GLuint bufSize, GLint * buffer)} */
-    @NativeType("GLint")
-    public static int glQueryResourceNV(@NativeType("GLenum") int queryType, @NativeType("GLint") int pname, @NativeType("GLint *") int[] buffer) {
-        long __functionAddress = GL.getICD().glQueryResourceNV;
-        if (CHECKS) {
-            check(__functionAddress);
-        }
-        return callPI(queryType, pname, buffer.length, buffer, __functionAddress);
     }
 
 }

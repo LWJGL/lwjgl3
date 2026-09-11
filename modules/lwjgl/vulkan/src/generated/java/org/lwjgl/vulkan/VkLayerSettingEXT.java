@@ -14,7 +14,6 @@ import org.lwjgl.system.*;
 
 import static org.lwjgl.system.Checks.*;
 import static org.lwjgl.system.MemoryUtil.*;
-import static org.lwjgl.system.MemoryStack.*;
 
 /**
  * <pre>{@code
@@ -43,7 +42,7 @@ public class VkLayerSettingEXT extends Struct<VkLayerSettingEXT> implements Nati
         PVALUES;
 
     static {
-        Layout layout = __struct(
+        var layout = __struct(
             __member(POINTER_SIZE),
             __member(POINTER_SIZE),
             __member(4),
@@ -77,33 +76,27 @@ public class VkLayerSettingEXT extends Struct<VkLayerSettingEXT> implements Nati
      * <p>The created instance holds a strong reference to the container object.</p>
      */
     public VkLayerSettingEXT(ByteBuffer container) {
-        super(memAddress(container), __checkContainer(container, SIZEOF));
+        __checkContainer(container, SIZEOF);
+        super(memAddress(container), container);
     }
 
     @Override
     public int sizeof() { return SIZEOF; }
 
     /** @return a {@link ByteBuffer} view of the null-terminated string pointed to by the {@code pLayerName} field. */
-    @NativeType("char const *")
-    public ByteBuffer pLayerName() { return npLayerName(address()); }
+    public @NativeType("char const *") ByteBuffer pLayerName() { return npLayerName(address()); }
     /** @return the null-terminated string pointed to by the {@code pLayerName} field. */
-    @NativeType("char const *")
-    public String pLayerNameString() { return npLayerNameString(address()); }
+    public @NativeType("char const *") String pLayerNameString() { return npLayerNameString(address()); }
     /** @return a {@link ByteBuffer} view of the null-terminated string pointed to by the {@code pSettingName} field. */
-    @NativeType("char const *")
-    public ByteBuffer pSettingName() { return npSettingName(address()); }
+    public @NativeType("char const *") ByteBuffer pSettingName() { return npSettingName(address()); }
     /** @return the null-terminated string pointed to by the {@code pSettingName} field. */
-    @NativeType("char const *")
-    public String pSettingNameString() { return npSettingNameString(address()); }
+    public @NativeType("char const *") String pSettingNameString() { return npSettingNameString(address()); }
     /** @return the value of the {@code type} field. */
-    @NativeType("VkLayerSettingTypeEXT")
-    public int type() { return ntype(address()); }
+    public @NativeType("VkLayerSettingTypeEXT") int type() { return ntype(address()); }
     /** @return the value of the {@code valueCount} field. */
-    @NativeType("uint32_t")
-    public int valueCount() { return nvalueCount(address()); }
+    public @NativeType("uint32_t") int valueCount() { return nvalueCount(address()); }
     /** @return a {@link ByteBuffer} view of the data pointed to by the {@code pValues} field. */
-    @NativeType("void const *")
-    public @Nullable ByteBuffer pValues(int capacity) { return npValues(address(), capacity); }
+    public @Nullable @NativeType("void const *") ByteBuffer pValues(int capacity) { return npValues(address(), capacity); }
 
     /** Sets the address of the specified encoded string to the {@code pLayerName} field. */
     public VkLayerSettingEXT pLayerName(@NativeType("char const *") ByteBuffer value) { npLayerName(address(), value); return this; }
@@ -129,7 +122,6 @@ public class VkLayerSettingEXT extends Struct<VkLayerSettingEXT> implements Nati
         type(type);
         valueCount(valueCount);
         pValues(pValues);
-
         return this;
     }
 
@@ -159,7 +151,7 @@ public class VkLayerSettingEXT extends Struct<VkLayerSettingEXT> implements Nati
 
     /** Returns a new {@code VkLayerSettingEXT} instance allocated with {@link BufferUtils}. */
     public static VkLayerSettingEXT create() {
-        ByteBuffer container = BufferUtils.createByteBuffer(SIZEOF);
+        var container = BufferUtils.createByteBuffer(SIZEOF);
         return new VkLayerSettingEXT(memAddress(container), container);
     }
 
@@ -197,7 +189,7 @@ public class VkLayerSettingEXT extends Struct<VkLayerSettingEXT> implements Nati
      * @param capacity the buffer capacity
      */
     public static VkLayerSettingEXT.Buffer create(int capacity) {
-        ByteBuffer container = __create(capacity, SIZEOF);
+        var container = __create(capacity, SIZEOF);
         return new Buffer(memAddress(container), container, -1, 0, capacity, capacity);
     }
 
@@ -256,29 +248,33 @@ public class VkLayerSettingEXT extends Struct<VkLayerSettingEXT> implements Nati
 
     // -----------------------------------
 
-    /** Unsafe version of {@link #pLayerName}. */
+    /** Unsafe version of {@link #pLayerName() pLayerName}. */
     public static ByteBuffer npLayerName(long struct) { return memByteBufferNT1(memGetAddress(struct + VkLayerSettingEXT.PLAYERNAME)); }
-    /** Unsafe version of {@link #pLayerNameString}. */
+    /** Unsafe version of {@link #pLayerNameString() pLayerNameString}. */
     public static String npLayerNameString(long struct) { return memUTF8(memGetAddress(struct + VkLayerSettingEXT.PLAYERNAME)); }
-    /** Unsafe version of {@link #pSettingName}. */
+    /** Unsafe version of {@link #pSettingName() pSettingName}. */
     public static ByteBuffer npSettingName(long struct) { return memByteBufferNT1(memGetAddress(struct + VkLayerSettingEXT.PSETTINGNAME)); }
-    /** Unsafe version of {@link #pSettingNameString}. */
+    /** Unsafe version of {@link #pSettingNameString() pSettingNameString}. */
     public static String npSettingNameString(long struct) { return memUTF8(memGetAddress(struct + VkLayerSettingEXT.PSETTINGNAME)); }
-    /** Unsafe version of {@link #type}. */
+    /** Unsafe version of {@link #type() type}. */
     public static int ntype(long struct) { return memGetInt(struct + VkLayerSettingEXT.TYPE); }
-    /** Unsafe version of {@link #valueCount}. */
+    /** Unsafe version of {@link #valueCount() valueCount}. */
     public static int nvalueCount(long struct) { return memGetInt(struct + VkLayerSettingEXT.VALUECOUNT); }
     /** Unsafe version of {@link #pValues(int) pValues}. */
     public static @Nullable ByteBuffer npValues(long struct, int capacity) { return memByteBufferSafe(memGetAddress(struct + VkLayerSettingEXT.PVALUES), capacity); }
 
     /** Unsafe version of {@link #pLayerName(ByteBuffer) pLayerName}. */
     public static void npLayerName(long struct, ByteBuffer value) {
-        if (CHECKS) { checkNT1(value); }
+        if (CHECKS) {
+            checkNT1(value);
+        }
         memPutAddress(struct + VkLayerSettingEXT.PLAYERNAME, memAddress(value));
     }
     /** Unsafe version of {@link #pSettingName(ByteBuffer) pSettingName}. */
     public static void npSettingName(long struct, ByteBuffer value) {
-        if (CHECKS) { checkNT1(value); }
+        if (CHECKS) {
+            checkNT1(value);
+        }
         memPutAddress(struct + VkLayerSettingEXT.PSETTINGNAME, memAddress(value));
     }
     /** Unsafe version of {@link #type(int) type}. */
@@ -342,26 +338,19 @@ public class VkLayerSettingEXT extends Struct<VkLayerSettingEXT> implements Nati
         }
 
         /** @return a {@link ByteBuffer} view of the null-terminated string pointed to by the {@code pLayerName} field. */
-        @NativeType("char const *")
-        public ByteBuffer pLayerName() { return VkLayerSettingEXT.npLayerName(address()); }
+        public @NativeType("char const *") ByteBuffer pLayerName() { return VkLayerSettingEXT.npLayerName(address()); }
         /** @return the null-terminated string pointed to by the {@code pLayerName} field. */
-        @NativeType("char const *")
-        public String pLayerNameString() { return VkLayerSettingEXT.npLayerNameString(address()); }
+        public @NativeType("char const *") String pLayerNameString() { return VkLayerSettingEXT.npLayerNameString(address()); }
         /** @return a {@link ByteBuffer} view of the null-terminated string pointed to by the {@code pSettingName} field. */
-        @NativeType("char const *")
-        public ByteBuffer pSettingName() { return VkLayerSettingEXT.npSettingName(address()); }
+        public @NativeType("char const *") ByteBuffer pSettingName() { return VkLayerSettingEXT.npSettingName(address()); }
         /** @return the null-terminated string pointed to by the {@code pSettingName} field. */
-        @NativeType("char const *")
-        public String pSettingNameString() { return VkLayerSettingEXT.npSettingNameString(address()); }
+        public @NativeType("char const *") String pSettingNameString() { return VkLayerSettingEXT.npSettingNameString(address()); }
         /** @return the value of the {@code type} field. */
-        @NativeType("VkLayerSettingTypeEXT")
-        public int type() { return VkLayerSettingEXT.ntype(address()); }
+        public @NativeType("VkLayerSettingTypeEXT") int type() { return VkLayerSettingEXT.ntype(address()); }
         /** @return the value of the {@code valueCount} field. */
-        @NativeType("uint32_t")
-        public int valueCount() { return VkLayerSettingEXT.nvalueCount(address()); }
+        public @NativeType("uint32_t") int valueCount() { return VkLayerSettingEXT.nvalueCount(address()); }
         /** @return a {@link ByteBuffer} view of the data pointed to by the {@code pValues} field. */
-        @NativeType("void const *")
-        public @Nullable ByteBuffer pValues(int capacity) { return VkLayerSettingEXT.npValues(address(), capacity); }
+        public @Nullable @NativeType("void const *") ByteBuffer pValues(int capacity) { return VkLayerSettingEXT.npValues(address(), capacity); }
 
         /** Sets the address of the specified encoded string to the {@code pLayerName} field. */
         public VkLayerSettingEXT.Buffer pLayerName(@NativeType("char const *") ByteBuffer value) { VkLayerSettingEXT.npLayerName(address(), value); return this; }

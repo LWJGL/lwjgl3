@@ -14,7 +14,6 @@ import org.lwjgl.system.*;
 
 import static org.lwjgl.system.Checks.*;
 import static org.lwjgl.system.MemoryUtil.*;
-import static org.lwjgl.system.MemoryStack.*;
 
 /**
  * <pre>{@code
@@ -49,7 +48,7 @@ public class FMOD_DSP_LOUDNESS_METER_INFO_TYPE extends Struct<FMOD_DSP_LOUDNESS_
         MAXMOMENTARYLOUDNESS;
 
     static {
-        Layout layout = __struct(
+        var layout = __struct(
             __member(4),
             __member(4),
             __member(4),
@@ -89,7 +88,8 @@ public class FMOD_DSP_LOUDNESS_METER_INFO_TYPE extends Struct<FMOD_DSP_LOUDNESS_
      * <p>The created instance holds a strong reference to the container object.</p>
      */
     public FMOD_DSP_LOUDNESS_METER_INFO_TYPE(ByteBuffer container) {
-        super(memAddress(container), __checkContainer(container, SIZEOF));
+        __checkContainer(container, SIZEOF);
+        super(memAddress(container), container);
     }
 
     @Override
@@ -106,8 +106,7 @@ public class FMOD_DSP_LOUDNESS_METER_INFO_TYPE extends Struct<FMOD_DSP_LOUDNESS_
     /** @return the value of the {@code loudness95thpercentile} field. */
     public float loudness95thpercentile() { return nloudness95thpercentile(address()); }
     /** @return a {@link FloatBuffer} view of the {@code loudnesshistogram} field. */
-    @NativeType("float[66]")
-    public FloatBuffer loudnesshistogram() { return nloudnesshistogram(address()); }
+    public @NativeType("float[66]") FloatBuffer loudnesshistogram() { return nloudnesshistogram(address()); }
     /** @return the value at the specified index of the {@code loudnesshistogram} field. */
     public float loudnesshistogram(int index) { return nloudnesshistogram(address(), index); }
     /** @return the value of the {@code maxtruepeak} field. */
@@ -153,7 +152,6 @@ public class FMOD_DSP_LOUDNESS_METER_INFO_TYPE extends Struct<FMOD_DSP_LOUDNESS_
         loudnesshistogram(loudnesshistogram);
         maxtruepeak(maxtruepeak);
         maxmomentaryloudness(maxmomentaryloudness);
-
         return this;
     }
 
@@ -183,7 +181,7 @@ public class FMOD_DSP_LOUDNESS_METER_INFO_TYPE extends Struct<FMOD_DSP_LOUDNESS_
 
     /** Returns a new {@code FMOD_DSP_LOUDNESS_METER_INFO_TYPE} instance allocated with {@link BufferUtils}. */
     public static FMOD_DSP_LOUDNESS_METER_INFO_TYPE create() {
-        ByteBuffer container = BufferUtils.createByteBuffer(SIZEOF);
+        var container = BufferUtils.createByteBuffer(SIZEOF);
         return new FMOD_DSP_LOUDNESS_METER_INFO_TYPE(memAddress(container), container);
     }
 
@@ -221,7 +219,7 @@ public class FMOD_DSP_LOUDNESS_METER_INFO_TYPE extends Struct<FMOD_DSP_LOUDNESS_
      * @param capacity the buffer capacity
      */
     public static FMOD_DSP_LOUDNESS_METER_INFO_TYPE.Buffer create(int capacity) {
-        ByteBuffer container = __create(capacity, SIZEOF);
+        var container = __create(capacity, SIZEOF);
         return new Buffer(memAddress(container), container, -1, 0, capacity, capacity);
     }
 
@@ -280,25 +278,23 @@ public class FMOD_DSP_LOUDNESS_METER_INFO_TYPE extends Struct<FMOD_DSP_LOUDNESS_
 
     // -----------------------------------
 
-    /** Unsafe version of {@link #momentaryloudness}. */
+    /** Unsafe version of {@link #momentaryloudness() momentaryloudness}. */
     public static float nmomentaryloudness(long struct) { return memGetFloat(struct + FMOD_DSP_LOUDNESS_METER_INFO_TYPE.MOMENTARYLOUDNESS); }
-    /** Unsafe version of {@link #shorttermloudness}. */
+    /** Unsafe version of {@link #shorttermloudness() shorttermloudness}. */
     public static float nshorttermloudness(long struct) { return memGetFloat(struct + FMOD_DSP_LOUDNESS_METER_INFO_TYPE.SHORTTERMLOUDNESS); }
-    /** Unsafe version of {@link #integratedloudness}. */
+    /** Unsafe version of {@link #integratedloudness() integratedloudness}. */
     public static float nintegratedloudness(long struct) { return memGetFloat(struct + FMOD_DSP_LOUDNESS_METER_INFO_TYPE.INTEGRATEDLOUDNESS); }
-    /** Unsafe version of {@link #loudness10thpercentile}. */
+    /** Unsafe version of {@link #loudness10thpercentile() loudness10thpercentile}. */
     public static float nloudness10thpercentile(long struct) { return memGetFloat(struct + FMOD_DSP_LOUDNESS_METER_INFO_TYPE.LOUDNESS10THPERCENTILE); }
-    /** Unsafe version of {@link #loudness95thpercentile}. */
+    /** Unsafe version of {@link #loudness95thpercentile() loudness95thpercentile}. */
     public static float nloudness95thpercentile(long struct) { return memGetFloat(struct + FMOD_DSP_LOUDNESS_METER_INFO_TYPE.LOUDNESS95THPERCENTILE); }
-    /** Unsafe version of {@link #loudnesshistogram}. */
+    /** Unsafe version of {@link #loudnesshistogram() loudnesshistogram}. */
     public static FloatBuffer nloudnesshistogram(long struct) { return memFloatBuffer(struct + FMOD_DSP_LOUDNESS_METER_INFO_TYPE.LOUDNESSHISTOGRAM, 66); }
     /** Unsafe version of {@link #loudnesshistogram(int) loudnesshistogram}. */
-    public static float nloudnesshistogram(long struct, int index) {
-        return memGetFloat(struct + FMOD_DSP_LOUDNESS_METER_INFO_TYPE.LOUDNESSHISTOGRAM + check(index, 66) * 4);
-    }
-    /** Unsafe version of {@link #maxtruepeak}. */
+    public static float nloudnesshistogram(long struct, int index) { return memGetFloat(struct + FMOD_DSP_LOUDNESS_METER_INFO_TYPE.LOUDNESSHISTOGRAM + check(index, 66) * 4); }
+    /** Unsafe version of {@link #maxtruepeak() maxtruepeak}. */
     public static float nmaxtruepeak(long struct) { return memGetFloat(struct + FMOD_DSP_LOUDNESS_METER_INFO_TYPE.MAXTRUEPEAK); }
-    /** Unsafe version of {@link #maxmomentaryloudness}. */
+    /** Unsafe version of {@link #maxmomentaryloudness() maxmomentaryloudness}. */
     public static float nmaxmomentaryloudness(long struct) { return memGetFloat(struct + FMOD_DSP_LOUDNESS_METER_INFO_TYPE.MAXMOMENTARYLOUDNESS); }
 
     /** Unsafe version of {@link #momentaryloudness(float) momentaryloudness}. */
@@ -313,13 +309,13 @@ public class FMOD_DSP_LOUDNESS_METER_INFO_TYPE extends Struct<FMOD_DSP_LOUDNESS_
     public static void nloudness95thpercentile(long struct, float value) { memPutFloat(struct + FMOD_DSP_LOUDNESS_METER_INFO_TYPE.LOUDNESS95THPERCENTILE, value); }
     /** Unsafe version of {@link #loudnesshistogram(FloatBuffer) loudnesshistogram}. */
     public static void nloudnesshistogram(long struct, FloatBuffer value) {
-        if (CHECKS) { checkGT(value, 66); }
+        if (CHECKS) {
+            checkGT(value, 66);
+        }
         memCopy(memAddress(value), struct + FMOD_DSP_LOUDNESS_METER_INFO_TYPE.LOUDNESSHISTOGRAM, value.remaining() * 4);
     }
     /** Unsafe version of {@link #loudnesshistogram(int, float) loudnesshistogram}. */
-    public static void nloudnesshistogram(long struct, int index, float value) {
-        memPutFloat(struct + FMOD_DSP_LOUDNESS_METER_INFO_TYPE.LOUDNESSHISTOGRAM + check(index, 66) * 4, value);
-    }
+    public static void nloudnesshistogram(long struct, int index, float value) { memPutFloat(struct + FMOD_DSP_LOUDNESS_METER_INFO_TYPE.LOUDNESSHISTOGRAM + check(index, 66) * 4, value); }
     /** Unsafe version of {@link #maxtruepeak(float) maxtruepeak}. */
     public static void nmaxtruepeak(long struct, float value) { memPutFloat(struct + FMOD_DSP_LOUDNESS_METER_INFO_TYPE.MAXTRUEPEAK, value); }
     /** Unsafe version of {@link #maxmomentaryloudness(float) maxmomentaryloudness}. */
@@ -379,8 +375,7 @@ public class FMOD_DSP_LOUDNESS_METER_INFO_TYPE extends Struct<FMOD_DSP_LOUDNESS_
         /** @return the value of the {@code loudness95thpercentile} field. */
         public float loudness95thpercentile() { return FMOD_DSP_LOUDNESS_METER_INFO_TYPE.nloudness95thpercentile(address()); }
         /** @return a {@link FloatBuffer} view of the {@code loudnesshistogram} field. */
-        @NativeType("float[66]")
-        public FloatBuffer loudnesshistogram() { return FMOD_DSP_LOUDNESS_METER_INFO_TYPE.nloudnesshistogram(address()); }
+        public @NativeType("float[66]") FloatBuffer loudnesshistogram() { return FMOD_DSP_LOUDNESS_METER_INFO_TYPE.nloudnesshistogram(address()); }
         /** @return the value at the specified index of the {@code loudnesshistogram} field. */
         public float loudnesshistogram(int index) { return FMOD_DSP_LOUDNESS_METER_INFO_TYPE.nloudnesshistogram(address(), index); }
         /** @return the value of the {@code maxtruepeak} field. */

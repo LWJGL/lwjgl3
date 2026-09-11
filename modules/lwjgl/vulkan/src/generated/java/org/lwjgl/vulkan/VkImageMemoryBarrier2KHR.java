@@ -13,7 +13,6 @@ import org.lwjgl.*;
 import org.lwjgl.system.*;
 
 import static org.lwjgl.system.MemoryUtil.*;
-import static org.lwjgl.system.MemoryStack.*;
 
 /**
  * <pre><code>
@@ -124,7 +123,6 @@ public class VkImageMemoryBarrier2KHR extends VkImageMemoryBarrier2 {
         dstQueueFamilyIndex(dstQueueFamilyIndex);
         image(image);
         subresourceRange(subresourceRange);
-
         return this;
     }
 
@@ -154,7 +152,7 @@ public class VkImageMemoryBarrier2KHR extends VkImageMemoryBarrier2 {
 
     /** Returns a new {@code VkImageMemoryBarrier2KHR} instance allocated with {@link BufferUtils}. */
     public static VkImageMemoryBarrier2KHR create() {
-        ByteBuffer container = BufferUtils.createByteBuffer(SIZEOF);
+        var container = BufferUtils.createByteBuffer(SIZEOF);
         return new VkImageMemoryBarrier2KHR(memAddress(container), container);
     }
 
@@ -192,7 +190,7 @@ public class VkImageMemoryBarrier2KHR extends VkImageMemoryBarrier2 {
      * @param capacity the buffer capacity
      */
     public static VkImageMemoryBarrier2KHR.Buffer create(int capacity) {
-        ByteBuffer container = __create(capacity, SIZEOF);
+        var container = __create(capacity, SIZEOF);
         return new Buffer(memAddress(container), container, -1, 0, capacity, capacity);
     }
 

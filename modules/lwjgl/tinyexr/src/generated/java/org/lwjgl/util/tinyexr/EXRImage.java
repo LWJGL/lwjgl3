@@ -14,7 +14,6 @@ import org.lwjgl.system.*;
 
 import static org.lwjgl.system.Checks.*;
 import static org.lwjgl.system.MemoryUtil.*;
-import static org.lwjgl.system.MemoryStack.*;
 
 /**
  * <pre><code>
@@ -51,7 +50,7 @@ public class EXRImage extends Struct<EXRImage> implements NativeResource {
         NUM_TILES;
 
     static {
-        Layout layout = __struct(
+        var layout = __struct(
             __member(POINTER_SIZE),
             __member(POINTER_SIZE),
             __member(4),
@@ -93,25 +92,23 @@ public class EXRImage extends Struct<EXRImage> implements NativeResource {
      * <p>The created instance holds a strong reference to the container object.</p>
      */
     public EXRImage(ByteBuffer container) {
-        super(memAddress(container), __checkContainer(container, SIZEOF));
+        __checkContainer(container, SIZEOF);
+        super(memAddress(container), container);
     }
 
     @Override
     public int sizeof() { return SIZEOF; }
 
     /** @return a {@link EXRTile.Buffer} view of the struct array pointed to by the {@code tiles} field. */
-    @NativeType("EXRTile *")
-    public EXRTile.@Nullable Buffer tiles() { return ntiles(address()); }
+    public @NativeType("EXRTile *") EXRTile.@Nullable Buffer tiles() { return ntiles(address()); }
     /** @return a {@link EXRImage} view of the struct pointed to by the {@code next_level} field. */
-    @NativeType("struct _EXRImage *")
-    public @Nullable EXRImage next_level() { return nnext_level(address()); }
+    public @Nullable @NativeType("struct _EXRImage *") EXRImage next_level() { return nnext_level(address()); }
     /** @return the value of the {@code level_x} field. */
     public int level_x() { return nlevel_x(address()); }
     /** @return the value of the {@code level_y} field. */
     public int level_y() { return nlevel_y(address()); }
     /** @return a {@link PointerBuffer} view of the data pointed to by the {@code images} field. */
-    @NativeType("unsigned char **")
-    public @Nullable PointerBuffer images() { return nimages(address()); }
+    public @Nullable @NativeType("unsigned char **") PointerBuffer images() { return nimages(address()); }
     /** @return the value of the {@code width} field. */
     public int width() { return nwidth(address()); }
     /** @return the value of the {@code height} field. */
@@ -157,7 +154,6 @@ public class EXRImage extends Struct<EXRImage> implements NativeResource {
         width(width);
         height(height);
         num_channels(num_channels);
-
         return this;
     }
 
@@ -187,7 +183,7 @@ public class EXRImage extends Struct<EXRImage> implements NativeResource {
 
     /** Returns a new {@code EXRImage} instance allocated with {@link BufferUtils}. */
     public static EXRImage create() {
-        ByteBuffer container = BufferUtils.createByteBuffer(SIZEOF);
+        var container = BufferUtils.createByteBuffer(SIZEOF);
         return new EXRImage(memAddress(container), container);
     }
 
@@ -225,7 +221,7 @@ public class EXRImage extends Struct<EXRImage> implements NativeResource {
      * @param capacity the buffer capacity
      */
     public static EXRImage.Buffer create(int capacity) {
-        ByteBuffer container = __create(capacity, SIZEOF);
+        var container = __create(capacity, SIZEOF);
         return new Buffer(memAddress(container), container, -1, 0, capacity, capacity);
     }
 
@@ -284,27 +280,30 @@ public class EXRImage extends Struct<EXRImage> implements NativeResource {
 
     // -----------------------------------
 
-    /** Unsafe version of {@link #tiles}. */
+    /** Unsafe version of {@link #tiles() tiles}. */
     public static EXRTile.@Nullable Buffer ntiles(long struct) { return EXRTile.createSafe(memGetAddress(struct + EXRImage.TILES), nnum_tiles(struct)); }
-    /** Unsafe version of {@link #next_level}. */
+    /** Unsafe version of {@link #next_level() next_level}. */
     public static @Nullable EXRImage nnext_level(long struct) { return EXRImage.createSafe(memGetAddress(struct + EXRImage.NEXT_LEVEL)); }
-    /** Unsafe version of {@link #level_x}. */
+    /** Unsafe version of {@link #level_x() level_x}. */
     public static int nlevel_x(long struct) { return memGetInt(struct + EXRImage.LEVEL_X); }
-    /** Unsafe version of {@link #level_y}. */
+    /** Unsafe version of {@link #level_y() level_y}. */
     public static int nlevel_y(long struct) { return memGetInt(struct + EXRImage.LEVEL_Y); }
     /** Unsafe version of {@link #images() images}. */
     public static @Nullable PointerBuffer nimages(long struct) { return memPointerBufferSafe(memGetAddress(struct + EXRImage.IMAGES), nnum_channels(struct)); }
-    /** Unsafe version of {@link #width}. */
+    /** Unsafe version of {@link #width() width}. */
     public static int nwidth(long struct) { return memGetInt(struct + EXRImage.WIDTH); }
-    /** Unsafe version of {@link #height}. */
+    /** Unsafe version of {@link #height() height}. */
     public static int nheight(long struct) { return memGetInt(struct + EXRImage.HEIGHT); }
-    /** Unsafe version of {@link #num_channels}. */
+    /** Unsafe version of {@link #num_channels() num_channels}. */
     public static int nnum_channels(long struct) { return memGetInt(struct + EXRImage.NUM_CHANNELS); }
-    /** Unsafe version of {@link #num_tiles}. */
+    /** Unsafe version of {@link #num_tiles() num_tiles}. */
     public static int nnum_tiles(long struct) { return memGetInt(struct + EXRImage.NUM_TILES); }
 
     /** Unsafe version of {@link #tiles(EXRTile.Buffer) tiles}. */
-    public static void ntiles(long struct, EXRTile.@Nullable Buffer value) { memPutAddress(struct + EXRImage.TILES, memAddressSafe(value)); nnum_tiles(struct, value == null ? 0 : value.remaining()); }
+    public static void ntiles(long struct, EXRTile.@Nullable Buffer value) {
+        memPutAddress(struct + EXRImage.TILES, memAddressSafe(value));
+        nnum_tiles(struct, value == null ? 0 : value.remaining());
+    }
     /** Unsafe version of {@link #next_level(EXRImage) next_level}. */
     public static void nnext_level(long struct, @Nullable EXRImage value) { memPutAddress(struct + EXRImage.NEXT_LEVEL, memAddressSafe(value)); }
     /** Unsafe version of {@link #level_x(int) level_x}. */
@@ -312,7 +311,10 @@ public class EXRImage extends Struct<EXRImage> implements NativeResource {
     /** Unsafe version of {@link #level_y(int) level_y}. */
     public static void nlevel_y(long struct, int value) { memPutInt(struct + EXRImage.LEVEL_Y, value); }
     /** Unsafe version of {@link #images(PointerBuffer) images}. */
-    public static void nimages(long struct, @Nullable PointerBuffer value) { memPutAddress(struct + EXRImage.IMAGES, memAddressSafe(value)); nnum_channels(struct, value == null ? 0 : value.remaining()); }
+    public static void nimages(long struct, @Nullable PointerBuffer value) {
+        memPutAddress(struct + EXRImage.IMAGES, memAddressSafe(value));
+        nnum_channels(struct, value == null ? 0 : value.remaining());
+    }
     /** Unsafe version of {@link #width(int) width}. */
     public static void nwidth(long struct, int value) { memPutInt(struct + EXRImage.WIDTH, value); }
     /** Unsafe version of {@link #height(int) height}. */
@@ -330,7 +332,7 @@ public class EXRImage extends Struct<EXRImage> implements NativeResource {
     public static void validate(long struct) {
         int num_tiles = nnum_tiles(struct);
         if (num_tiles != 0) {
-            long tiles = memGetAddress(struct + EXRImage.TILES);
+            var tiles = memGetAddress(struct + EXRImage.TILES);
             check(tiles);
             validate(tiles, num_tiles, EXRTile.SIZEOF, EXRTile::validate);
         }
@@ -380,18 +382,15 @@ public class EXRImage extends Struct<EXRImage> implements NativeResource {
         }
 
         /** @return a {@link EXRTile.Buffer} view of the struct array pointed to by the {@code tiles} field. */
-        @NativeType("EXRTile *")
-        public EXRTile.@Nullable Buffer tiles() { return EXRImage.ntiles(address()); }
+        public @NativeType("EXRTile *") EXRTile.@Nullable Buffer tiles() { return EXRImage.ntiles(address()); }
         /** @return a {@link EXRImage} view of the struct pointed to by the {@code next_level} field. */
-        @NativeType("struct _EXRImage *")
-        public @Nullable EXRImage next_level() { return EXRImage.nnext_level(address()); }
+        public @Nullable @NativeType("struct _EXRImage *") EXRImage next_level() { return EXRImage.nnext_level(address()); }
         /** @return the value of the {@code level_x} field. */
         public int level_x() { return EXRImage.nlevel_x(address()); }
         /** @return the value of the {@code level_y} field. */
         public int level_y() { return EXRImage.nlevel_y(address()); }
         /** @return a {@link PointerBuffer} view of the data pointed to by the {@code images} field. */
-        @NativeType("unsigned char **")
-        public @Nullable PointerBuffer images() { return EXRImage.nimages(address()); }
+        public @Nullable @NativeType("unsigned char **") PointerBuffer images() { return EXRImage.nimages(address()); }
         /** @return the value of the {@code width} field. */
         public int width() { return EXRImage.nwidth(address()); }
         /** @return the value of the {@code height} field. */

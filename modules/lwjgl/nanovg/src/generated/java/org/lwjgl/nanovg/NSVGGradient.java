@@ -46,7 +46,7 @@ public class NSVGGradient extends Struct<NSVGGradient> {
     static {
         NSVGGradientStop.createSafe(NULL);
 
-        Layout layout = __struct(
+        var layout = __struct(
             __array(4, 6),
             __member(1),
             __member(4),
@@ -82,20 +82,19 @@ public class NSVGGradient extends Struct<NSVGGradient> {
      * <p>The created instance holds a strong reference to the container object.</p>
      */
     public NSVGGradient(ByteBuffer container) {
-        super(memAddress(container), __checkContainer(container, SIZEOF));
+        __checkContainer(container, SIZEOF);
+        super(memAddress(container), container);
     }
 
     @Override
     public int sizeof() { return SIZEOF; }
 
     /** @return a {@link FloatBuffer} view of the {@code xform} field. */
-    @NativeType("float[6]")
-    public FloatBuffer xform() { return nxform(address()); }
+    public @NativeType("float[6]") FloatBuffer xform() { return nxform(address()); }
     /** @return the value at the specified index of the {@code xform} field. */
     public float xform(int index) { return nxform(address(), index); }
     /** @return the value of the {@code spread} field. */
-    @NativeType("char")
-    public byte spread() { return nspread(address()); }
+    public @NativeType("char") byte spread() { return nspread(address()); }
     /** @return the value of the {@code fx} field. */
     public float fx() { return nfx(address()); }
     /** @return the value of the {@code fy} field. */
@@ -103,11 +102,9 @@ public class NSVGGradient extends Struct<NSVGGradient> {
     /** @return the value of the {@code nstops} field. */
     public int nstops() { return nnstops(address()); }
     /** @return a {@link NSVGGradientStop}.Buffer view of the {@code pstops} field. */
-    @NativeType("NSVGgradientStop[1]")
-    public NSVGGradientStop.Buffer pstops() { return npstops(address()); }
+    public @NativeType("NSVGgradientStop[1]") NSVGGradientStop.Buffer pstops() { return npstops(address()); }
     /** @return a {@link NSVGGradientStop} view of the struct at the specified index of the {@code pstops} field. */
-    @NativeType("NSVGgradientStop")
-    public NSVGGradientStop pstops(int index) { return npstops(address(), index); }
+    public @NativeType("NSVGgradientStop") NSVGGradientStop pstops(int index) { return npstops(address(), index); }
 
     // -----------------------------------
 
@@ -138,26 +135,22 @@ public class NSVGGradient extends Struct<NSVGGradient> {
 
     // -----------------------------------
 
-    /** Unsafe version of {@link #xform}. */
+    /** Unsafe version of {@link #xform() xform}. */
     public static FloatBuffer nxform(long struct) { return memFloatBuffer(struct + NSVGGradient.XFORM, 6); }
     /** Unsafe version of {@link #xform(int) xform}. */
-    public static float nxform(long struct, int index) {
-        return memGetFloat(struct + NSVGGradient.XFORM + check(index, 6) * 4);
-    }
-    /** Unsafe version of {@link #spread}. */
+    public static float nxform(long struct, int index) { return memGetFloat(struct + NSVGGradient.XFORM + check(index, 6) * 4); }
+    /** Unsafe version of {@link #spread() spread}. */
     public static byte nspread(long struct) { return memGetByte(struct + NSVGGradient.SPREAD); }
-    /** Unsafe version of {@link #fx}. */
+    /** Unsafe version of {@link #fx() fx}. */
     public static float nfx(long struct) { return memGetFloat(struct + NSVGGradient.FX); }
-    /** Unsafe version of {@link #fy}. */
+    /** Unsafe version of {@link #fy() fy}. */
     public static float nfy(long struct) { return memGetFloat(struct + NSVGGradient.FY); }
-    /** Unsafe version of {@link #nstops}. */
+    /** Unsafe version of {@link #nstops() nstops}. */
     public static int nnstops(long struct) { return memGetInt(struct + NSVGGradient.NSTOPS); }
-    /** Unsafe version of {@link #pstops}. */
+    /** Unsafe version of {@link #pstops() pstops}. */
     public static NSVGGradientStop.Buffer npstops(long struct) { return NSVGGradientStop.create(struct + NSVGGradient.PSTOPS, nnstops(struct)); }
     /** Unsafe version of {@link #pstops(int) pstops}. */
-    public static NSVGGradientStop npstops(long struct, int index) {
-        return NSVGGradientStop.create(struct + NSVGGradient.PSTOPS + check(index, nnstops(struct)) * NSVGGradientStop.SIZEOF);
-    }
+    public static NSVGGradientStop npstops(long struct, int index) { return NSVGGradientStop.create(struct + NSVGGradient.PSTOPS + check(index, nnstops(struct)) * NSVGGradientStop.SIZEOF); }
 
     // -----------------------------------
 
@@ -203,13 +196,11 @@ public class NSVGGradient extends Struct<NSVGGradient> {
         }
 
         /** @return a {@link FloatBuffer} view of the {@code xform} field. */
-        @NativeType("float[6]")
-        public FloatBuffer xform() { return NSVGGradient.nxform(address()); }
+        public @NativeType("float[6]") FloatBuffer xform() { return NSVGGradient.nxform(address()); }
         /** @return the value at the specified index of the {@code xform} field. */
         public float xform(int index) { return NSVGGradient.nxform(address(), index); }
         /** @return the value of the {@code spread} field. */
-        @NativeType("char")
-        public byte spread() { return NSVGGradient.nspread(address()); }
+        public @NativeType("char") byte spread() { return NSVGGradient.nspread(address()); }
         /** @return the value of the {@code fx} field. */
         public float fx() { return NSVGGradient.nfx(address()); }
         /** @return the value of the {@code fy} field. */
@@ -217,11 +208,9 @@ public class NSVGGradient extends Struct<NSVGGradient> {
         /** @return the value of the {@code nstops} field. */
         public int nstops() { return NSVGGradient.nnstops(address()); }
         /** @return a {@link NSVGGradientStop}.Buffer view of the {@code pstops} field. */
-        @NativeType("NSVGgradientStop[1]")
-        public NSVGGradientStop.Buffer pstops() { return NSVGGradient.npstops(address()); }
+        public @NativeType("NSVGgradientStop[1]") NSVGGradientStop.Buffer pstops() { return NSVGGradient.npstops(address()); }
         /** @return a {@link NSVGGradientStop} view of the struct at the specified index of the {@code pstops} field. */
-        @NativeType("NSVGgradientStop")
-        public NSVGGradientStop pstops(int index) { return NSVGGradient.npstops(address(), index); }
+        public @NativeType("NSVGgradientStop") NSVGGradientStop pstops(int index) { return NSVGGradient.npstops(address(), index); }
 
     }
 

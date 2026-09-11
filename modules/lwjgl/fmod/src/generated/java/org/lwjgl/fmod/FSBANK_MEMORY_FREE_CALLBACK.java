@@ -8,41 +8,31 @@ package org.lwjgl.fmod;
 import org.jspecify.annotations.*;
 
 import org.lwjgl.system.*;
+import org.lwjgl.system.ffm.*;
 
 import static org.lwjgl.system.MemoryUtil.*;
+import static org.lwjgl.system.ffm.FFM.*;
 
 /** Callback function: {@link #invoke FSBANK_MEMORY_FREE_CALLBACK} */
-public abstract class FSBANK_MEMORY_FREE_CALLBACK extends Callback implements FSBANK_MEMORY_FREE_CALLBACKI {
+@FunctionalInterface
+@NativeType("FSBANK_MEMORY_FREE_CALLBACK")
+public interface FSBANK_MEMORY_FREE_CALLBACK extends Callback {
 
-    /**
-     * Creates a {@code FSBANK_MEMORY_FREE_CALLBACK} instance from the specified function pointer.
-     *
-     * @return the new {@code FSBANK_MEMORY_FREE_CALLBACK}
-     */
-    public static FSBANK_MEMORY_FREE_CALLBACK create(long functionPointer) { return create(Callback.get(functionPointer), functionPointer); }
+    UpcallBinder<FSBANK_MEMORY_FREE_CALLBACK> $ = ffmUpcall(FSBANK_MEMORY_FREE_CALLBACK.class, FMODStudio.LazyInit.BINDER_CONFIG);
+
+    @Override
+    default UpcallBinder<FSBANK_MEMORY_FREE_CALLBACK> binder() { return $; }
+
+    /** Creates a {@code FSBANK_MEMORY_FREE_CALLBACK} instance from the specified function pointer. */
+    static FSBANK_MEMORY_FREE_CALLBACK create(long functionPointer) { return $.container(Upcalls.get(functionPointer), functionPointer); }
 
     /** Like {@link #create(long) create}, but returns {@code null} if {@code functionPointer} is {@code NULL}. */
-    public static @Nullable FSBANK_MEMORY_FREE_CALLBACK createSafe(long functionPointer) { return functionPointer == NULL ? null : create(functionPointer); }
+    static @Nullable FSBANK_MEMORY_FREE_CALLBACK createSafe(long functionPointer) { return functionPointer == NULL ? null : create(functionPointer); }
 
-    /** Creates a {@code FSBANK_MEMORY_FREE_CALLBACK} instance that delegates to the specified {@code FSBANK_MEMORY_FREE_CALLBACKI} instance. */
-    public static FSBANK_MEMORY_FREE_CALLBACK create(FSBANK_MEMORY_FREE_CALLBACKI instance) { return create(instance, instance.address()); }
+    /** Creates a {@code FSBANK_MEMORY_FREE_CALLBACK} instance that delegates to the specified callback. */
+    static FSBANK_MEMORY_FREE_CALLBACK create(FSBANK_MEMORY_FREE_CALLBACK instance) { return $.container(instance, instance.address()); }
 
-    private static FSBANK_MEMORY_FREE_CALLBACK create(FSBANK_MEMORY_FREE_CALLBACKI instance, long functionPointer) {
-        return instance instanceof FSBANK_MEMORY_FREE_CALLBACK
-            ? (FSBANK_MEMORY_FREE_CALLBACK)instance
-            : new FSBANK_MEMORY_FREE_CALLBACK(functionPointer) {
-                @Override public void invoke(long ptr, int type, long sourceStr) {
-                    instance.invoke(ptr, type, sourceStr);
-                }
-            };
-    }
-
-    protected FSBANK_MEMORY_FREE_CALLBACK() {
-        super(DESCRIPTOR);
-    }
-
-    FSBANK_MEMORY_FREE_CALLBACK(long functionPointer) {
-        super(functionPointer);
-    }
+    /** {@code void (* FSBANK_MEMORY_FREE_CALLBACK) (void * ptr, unsigned int type, char const * sourceStr)} */
+    void invoke(@FFMPointer @NativeType("void *") long ptr, @NativeType("unsigned int") int type, @FFMPointer @NativeType("char const *") long sourceStr);
 
 }

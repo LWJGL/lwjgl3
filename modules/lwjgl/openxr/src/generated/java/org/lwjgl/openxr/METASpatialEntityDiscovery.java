@@ -5,15 +5,26 @@
  */
 package org.lwjgl.openxr;
 
+import java.lang.foreign.*;
 import java.nio.*;
 
 import org.lwjgl.system.*;
+import org.lwjgl.system.ffm.*;
 
 import static org.lwjgl.system.Checks.*;
-import static org.lwjgl.system.JNI.*;
 import static org.lwjgl.system.MemoryUtil.*;
+import static org.lwjgl.system.ffm.FFM.*;
 
 public class METASpatialEntityDiscovery {
+
+    public static final Binding $ = ffmGenerate(Binding.class, XR.LIBRARY_CONFIG);
+
+    @FFMFunctionAddress
+    @FFMPrefix("xr")
+    public interface Binding {
+        int DiscoverSpacesMETA(MemorySegment __functionAddress, @FFMPointer long session, @FFMPointer long info, @FFMPointer long requestId);
+        int RetrieveSpaceDiscoveryResultsMETA(MemorySegment __functionAddress, @FFMPointer long session, long requestId, @FFMPointer long results);
+    }
 
     public static final int XR_META_spatial_entity_discovery_SPEC_VERSION = 1;
 
@@ -37,16 +48,12 @@ public class METASpatialEntityDiscovery {
 
     /** {@code XrResult xrDiscoverSpacesMETA(XrSession session, XrSpaceDiscoveryInfoMETA const * info, XrAsyncRequestIdFB * requestId)} */
     public static int nxrDiscoverSpacesMETA(XrSession session, long info, long requestId) {
-        long __functionAddress = session.getCapabilities().xrDiscoverSpacesMETA;
-        if (CHECKS) {
-            check(__functionAddress);
-        }
-        return callPPPI(session.address(), info, requestId, __functionAddress);
+        var __functionAddress = session.capabilities().xrDiscoverSpacesMETA;
+        return $.DiscoverSpacesMETA(__functionAddress, session.address(), info, requestId);
     }
 
     /** {@code XrResult xrDiscoverSpacesMETA(XrSession session, XrSpaceDiscoveryInfoMETA const * info, XrAsyncRequestIdFB * requestId)} */
-    @NativeType("XrResult")
-    public static int xrDiscoverSpacesMETA(XrSession session, @NativeType("XrSpaceDiscoveryInfoMETA const *") XrSpaceDiscoveryInfoMETA info, @NativeType("XrAsyncRequestIdFB *") LongBuffer requestId) {
+    public static @NativeType("XrResult") int xrDiscoverSpacesMETA(XrSession session, @NativeType("XrSpaceDiscoveryInfoMETA const *") XrSpaceDiscoveryInfoMETA info, @NativeType("XrAsyncRequestIdFB *") LongBuffer requestId) {
         if (CHECKS) {
             check(requestId, 1);
         }
@@ -57,16 +64,12 @@ public class METASpatialEntityDiscovery {
 
     /** {@code XrResult xrRetrieveSpaceDiscoveryResultsMETA(XrSession session, XrAsyncRequestIdFB requestId, XrSpaceDiscoveryResultsMETA * results)} */
     public static int nxrRetrieveSpaceDiscoveryResultsMETA(XrSession session, long requestId, long results) {
-        long __functionAddress = session.getCapabilities().xrRetrieveSpaceDiscoveryResultsMETA;
-        if (CHECKS) {
-            check(__functionAddress);
-        }
-        return callPJPI(session.address(), requestId, results, __functionAddress);
+        var __functionAddress = session.capabilities().xrRetrieveSpaceDiscoveryResultsMETA;
+        return $.RetrieveSpaceDiscoveryResultsMETA(__functionAddress, session.address(), requestId, results);
     }
 
     /** {@code XrResult xrRetrieveSpaceDiscoveryResultsMETA(XrSession session, XrAsyncRequestIdFB requestId, XrSpaceDiscoveryResultsMETA * results)} */
-    @NativeType("XrResult")
-    public static int xrRetrieveSpaceDiscoveryResultsMETA(XrSession session, @NativeType("XrAsyncRequestIdFB") long requestId, @NativeType("XrSpaceDiscoveryResultsMETA *") XrSpaceDiscoveryResultsMETA results) {
+    public static @NativeType("XrResult") int xrRetrieveSpaceDiscoveryResultsMETA(XrSession session, @NativeType("XrAsyncRequestIdFB") long requestId, @NativeType("XrSpaceDiscoveryResultsMETA *") XrSpaceDiscoveryResultsMETA results) {
         return nxrRetrieveSpaceDiscoveryResultsMETA(session, requestId, results.address());
     }
 

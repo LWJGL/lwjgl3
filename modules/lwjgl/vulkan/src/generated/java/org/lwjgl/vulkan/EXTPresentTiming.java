@@ -7,15 +7,28 @@ package org.lwjgl.vulkan;
 
 import org.jspecify.annotations.*;
 
+import java.lang.foreign.*;
 import java.nio.*;
 
 import org.lwjgl.system.*;
+import org.lwjgl.system.ffm.*;
 
 import static org.lwjgl.system.Checks.*;
-import static org.lwjgl.system.JNI.*;
 import static org.lwjgl.system.MemoryUtil.*;
+import static org.lwjgl.system.ffm.FFM.*;
 
 public class EXTPresentTiming {
+
+    public static final Binding $ = ffmGenerate(Binding.class, VK.LIBRARY_CONFIG);
+
+    @FFMFunctionAddress
+    @FFMPrefix("vk")
+    public interface Binding {
+        int SetSwapchainPresentTimingQueueSizeEXT(MemorySegment __functionAddress, @FFMPointer long device, long swapchain, @FFMUnsigned int size);
+        int GetSwapchainTimingPropertiesEXT(MemorySegment __functionAddress, @FFMPointer long device, long swapchain, @FFMPointer long pSwapchainTimingProperties, @FFMNullable @FFMPointer long pSwapchainTimingPropertiesCounter);
+        int GetSwapchainTimeDomainPropertiesEXT(MemorySegment __functionAddress, @FFMPointer long device, long swapchain, @FFMPointer long pSwapchainTimeDomainProperties, @FFMNullable @FFMPointer long pTimeDomainsCounter);
+        int GetPastPresentationTimingEXT(MemorySegment __functionAddress, @FFMPointer long device, @FFMPointer long pPastPresentationTimingInfo, @FFMPointer long pPastPresentationTimingProperties);
+    }
 
     public static final int VK_EXT_PRESENT_TIMING_SPEC_VERSION = 3;
 
@@ -62,29 +75,21 @@ public class EXTPresentTiming {
     // --- [ vkSetSwapchainPresentTimingQueueSizeEXT ] ---
 
     /** {@code VkResult vkSetSwapchainPresentTimingQueueSizeEXT(VkDevice device, VkSwapchainKHR swapchain, uint32_t size)} */
-    @NativeType("VkResult")
-    public static int vkSetSwapchainPresentTimingQueueSizeEXT(VkDevice device, @NativeType("VkSwapchainKHR") long swapchain, @NativeType("uint32_t") int size) {
-        long __functionAddress = device.getCapabilities().vkSetSwapchainPresentTimingQueueSizeEXT;
-        if (CHECKS) {
-            check(__functionAddress);
-        }
-        return callPJI(device.address(), swapchain, size, __functionAddress);
+    public static @NativeType("VkResult") int vkSetSwapchainPresentTimingQueueSizeEXT(VkDevice device, @NativeType("VkSwapchainKHR") long swapchain, @NativeType("uint32_t") int size) {
+        var __functionAddress = device.capabilities().vkSetSwapchainPresentTimingQueueSizeEXT;
+        return $.SetSwapchainPresentTimingQueueSizeEXT(__functionAddress, device.address(), swapchain, size);
     }
 
     // --- [ vkGetSwapchainTimingPropertiesEXT ] ---
 
     /** {@code VkResult vkGetSwapchainTimingPropertiesEXT(VkDevice device, VkSwapchainKHR swapchain, VkSwapchainTimingPropertiesEXT * pSwapchainTimingProperties, uint64_t * pSwapchainTimingPropertiesCounter)} */
     public static int nvkGetSwapchainTimingPropertiesEXT(VkDevice device, long swapchain, long pSwapchainTimingProperties, long pSwapchainTimingPropertiesCounter) {
-        long __functionAddress = device.getCapabilities().vkGetSwapchainTimingPropertiesEXT;
-        if (CHECKS) {
-            check(__functionAddress);
-        }
-        return callPJPPI(device.address(), swapchain, pSwapchainTimingProperties, pSwapchainTimingPropertiesCounter, __functionAddress);
+        var __functionAddress = device.capabilities().vkGetSwapchainTimingPropertiesEXT;
+        return $.GetSwapchainTimingPropertiesEXT(__functionAddress, device.address(), swapchain, pSwapchainTimingProperties, pSwapchainTimingPropertiesCounter);
     }
 
     /** {@code VkResult vkGetSwapchainTimingPropertiesEXT(VkDevice device, VkSwapchainKHR swapchain, VkSwapchainTimingPropertiesEXT * pSwapchainTimingProperties, uint64_t * pSwapchainTimingPropertiesCounter)} */
-    @NativeType("VkResult")
-    public static int vkGetSwapchainTimingPropertiesEXT(VkDevice device, @NativeType("VkSwapchainKHR") long swapchain, @NativeType("VkSwapchainTimingPropertiesEXT *") VkSwapchainTimingPropertiesEXT pSwapchainTimingProperties, @NativeType("uint64_t *") @Nullable LongBuffer pSwapchainTimingPropertiesCounter) {
+    public static @NativeType("VkResult") int vkGetSwapchainTimingPropertiesEXT(VkDevice device, @NativeType("VkSwapchainKHR") long swapchain, @NativeType("VkSwapchainTimingPropertiesEXT *") VkSwapchainTimingPropertiesEXT pSwapchainTimingProperties, @Nullable @NativeType("uint64_t *") LongBuffer pSwapchainTimingPropertiesCounter) {
         if (CHECKS) {
             checkSafe(pSwapchainTimingPropertiesCounter, 1);
         }
@@ -95,16 +100,12 @@ public class EXTPresentTiming {
 
     /** {@code VkResult vkGetSwapchainTimeDomainPropertiesEXT(VkDevice device, VkSwapchainKHR swapchain, VkSwapchainTimeDomainPropertiesEXT * pSwapchainTimeDomainProperties, uint64_t * pTimeDomainsCounter)} */
     public static int nvkGetSwapchainTimeDomainPropertiesEXT(VkDevice device, long swapchain, long pSwapchainTimeDomainProperties, long pTimeDomainsCounter) {
-        long __functionAddress = device.getCapabilities().vkGetSwapchainTimeDomainPropertiesEXT;
-        if (CHECKS) {
-            check(__functionAddress);
-        }
-        return callPJPPI(device.address(), swapchain, pSwapchainTimeDomainProperties, pTimeDomainsCounter, __functionAddress);
+        var __functionAddress = device.capabilities().vkGetSwapchainTimeDomainPropertiesEXT;
+        return $.GetSwapchainTimeDomainPropertiesEXT(__functionAddress, device.address(), swapchain, pSwapchainTimeDomainProperties, pTimeDomainsCounter);
     }
 
     /** {@code VkResult vkGetSwapchainTimeDomainPropertiesEXT(VkDevice device, VkSwapchainKHR swapchain, VkSwapchainTimeDomainPropertiesEXT * pSwapchainTimeDomainProperties, uint64_t * pTimeDomainsCounter)} */
-    @NativeType("VkResult")
-    public static int vkGetSwapchainTimeDomainPropertiesEXT(VkDevice device, @NativeType("VkSwapchainKHR") long swapchain, @NativeType("VkSwapchainTimeDomainPropertiesEXT *") VkSwapchainTimeDomainPropertiesEXT pSwapchainTimeDomainProperties, @NativeType("uint64_t *") @Nullable LongBuffer pTimeDomainsCounter) {
+    public static @NativeType("VkResult") int vkGetSwapchainTimeDomainPropertiesEXT(VkDevice device, @NativeType("VkSwapchainKHR") long swapchain, @NativeType("VkSwapchainTimeDomainPropertiesEXT *") VkSwapchainTimeDomainPropertiesEXT pSwapchainTimeDomainProperties, @Nullable @NativeType("uint64_t *") LongBuffer pTimeDomainsCounter) {
         if (CHECKS) {
             checkSafe(pTimeDomainsCounter, 1);
         }
@@ -115,39 +116,13 @@ public class EXTPresentTiming {
 
     /** {@code VkResult vkGetPastPresentationTimingEXT(VkDevice device, VkPastPresentationTimingInfoEXT const * pPastPresentationTimingInfo, VkPastPresentationTimingPropertiesEXT * pPastPresentationTimingProperties)} */
     public static int nvkGetPastPresentationTimingEXT(VkDevice device, long pPastPresentationTimingInfo, long pPastPresentationTimingProperties) {
-        long __functionAddress = device.getCapabilities().vkGetPastPresentationTimingEXT;
-        if (CHECKS) {
-            check(__functionAddress);
-        }
-        return callPPPI(device.address(), pPastPresentationTimingInfo, pPastPresentationTimingProperties, __functionAddress);
+        var __functionAddress = device.capabilities().vkGetPastPresentationTimingEXT;
+        return $.GetPastPresentationTimingEXT(__functionAddress, device.address(), pPastPresentationTimingInfo, pPastPresentationTimingProperties);
     }
 
     /** {@code VkResult vkGetPastPresentationTimingEXT(VkDevice device, VkPastPresentationTimingInfoEXT const * pPastPresentationTimingInfo, VkPastPresentationTimingPropertiesEXT * pPastPresentationTimingProperties)} */
-    @NativeType("VkResult")
-    public static int vkGetPastPresentationTimingEXT(VkDevice device, @NativeType("VkPastPresentationTimingInfoEXT const *") VkPastPresentationTimingInfoEXT pPastPresentationTimingInfo, @NativeType("VkPastPresentationTimingPropertiesEXT *") VkPastPresentationTimingPropertiesEXT pPastPresentationTimingProperties) {
+    public static @NativeType("VkResult") int vkGetPastPresentationTimingEXT(VkDevice device, @NativeType("VkPastPresentationTimingInfoEXT const *") VkPastPresentationTimingInfoEXT pPastPresentationTimingInfo, @NativeType("VkPastPresentationTimingPropertiesEXT *") VkPastPresentationTimingPropertiesEXT pPastPresentationTimingProperties) {
         return nvkGetPastPresentationTimingEXT(device, pPastPresentationTimingInfo.address(), pPastPresentationTimingProperties.address());
-    }
-
-    /** {@code VkResult vkGetSwapchainTimingPropertiesEXT(VkDevice device, VkSwapchainKHR swapchain, VkSwapchainTimingPropertiesEXT * pSwapchainTimingProperties, uint64_t * pSwapchainTimingPropertiesCounter)} */
-    @NativeType("VkResult")
-    public static int vkGetSwapchainTimingPropertiesEXT(VkDevice device, @NativeType("VkSwapchainKHR") long swapchain, @NativeType("VkSwapchainTimingPropertiesEXT *") VkSwapchainTimingPropertiesEXT pSwapchainTimingProperties, @NativeType("uint64_t *") long @Nullable [] pSwapchainTimingPropertiesCounter) {
-        long __functionAddress = device.getCapabilities().vkGetSwapchainTimingPropertiesEXT;
-        if (CHECKS) {
-            check(__functionAddress);
-            checkSafe(pSwapchainTimingPropertiesCounter, 1);
-        }
-        return callPJPPI(device.address(), swapchain, pSwapchainTimingProperties.address(), pSwapchainTimingPropertiesCounter, __functionAddress);
-    }
-
-    /** {@code VkResult vkGetSwapchainTimeDomainPropertiesEXT(VkDevice device, VkSwapchainKHR swapchain, VkSwapchainTimeDomainPropertiesEXT * pSwapchainTimeDomainProperties, uint64_t * pTimeDomainsCounter)} */
-    @NativeType("VkResult")
-    public static int vkGetSwapchainTimeDomainPropertiesEXT(VkDevice device, @NativeType("VkSwapchainKHR") long swapchain, @NativeType("VkSwapchainTimeDomainPropertiesEXT *") VkSwapchainTimeDomainPropertiesEXT pSwapchainTimeDomainProperties, @NativeType("uint64_t *") long @Nullable [] pTimeDomainsCounter) {
-        long __functionAddress = device.getCapabilities().vkGetSwapchainTimeDomainPropertiesEXT;
-        if (CHECKS) {
-            check(__functionAddress);
-            checkSafe(pTimeDomainsCounter, 1);
-        }
-        return callPJPPI(device.address(), swapchain, pSwapchainTimeDomainProperties.address(), pTimeDomainsCounter, __functionAddress);
     }
 
 }

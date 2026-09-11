@@ -116,8 +116,7 @@ public class ARBFramebufferObject {
     // --- [ glIsRenderbuffer ] ---
 
     /** {@code GLboolean glIsRenderbuffer(GLuint renderbuffer)} */
-    @NativeType("GLboolean")
-    public static boolean glIsRenderbuffer(@NativeType("GLuint") int renderbuffer) {
+    public static @NativeType("GLboolean") boolean glIsRenderbuffer(@NativeType("GLuint") int renderbuffer) {
         return GL30C.glIsRenderbuffer(renderbuffer);
     }
 
@@ -158,8 +157,7 @@ public class ARBFramebufferObject {
     }
 
     /** {@code void glGenRenderbuffers(GLsizei n, GLuint * renderbuffers)} */
-    @NativeType("void")
-    public static int glGenRenderbuffers() {
+    public static @NativeType("void") int glGenRenderbuffers() {
         return GL30C.glGenRenderbuffers();
     }
 
@@ -190,16 +188,14 @@ public class ARBFramebufferObject {
     }
 
     /** {@code void glGetRenderbufferParameteriv(GLenum target, GLenum pname, GLint * params)} */
-    @NativeType("void")
-    public static int glGetRenderbufferParameteri(@NativeType("GLenum") int target, @NativeType("GLenum") int pname) {
+    public static @NativeType("void") int glGetRenderbufferParameteri(@NativeType("GLenum") int target, @NativeType("GLenum") int pname) {
         return GL30C.glGetRenderbufferParameteri(target, pname);
     }
 
     // --- [ glIsFramebuffer ] ---
 
     /** {@code GLboolean glIsFramebuffer(GLuint framebuffer)} */
-    @NativeType("GLboolean")
-    public static boolean glIsFramebuffer(@NativeType("GLuint") int framebuffer) {
+    public static @NativeType("GLboolean") boolean glIsFramebuffer(@NativeType("GLuint") int framebuffer) {
         return GL30C.glIsFramebuffer(framebuffer);
     }
 
@@ -240,16 +236,14 @@ public class ARBFramebufferObject {
     }
 
     /** {@code void glGenFramebuffers(GLsizei n, GLuint * framebuffers)} */
-    @NativeType("void")
-    public static int glGenFramebuffers() {
+    public static @NativeType("void") int glGenFramebuffers() {
         return GL30C.glGenFramebuffers();
     }
 
     // --- [ glCheckFramebufferStatus ] ---
 
     /** {@code GLenum glCheckFramebufferStatus(GLenum target)} */
-    @NativeType("GLenum")
-    public static int glCheckFramebufferStatus(@NativeType("GLenum") int target) {
+    public static @NativeType("GLenum") int glCheckFramebufferStatus(@NativeType("GLenum") int target) {
         return GL30C.glCheckFramebufferStatus(target);
     }
 
@@ -301,8 +295,7 @@ public class ARBFramebufferObject {
     }
 
     /** {@code void glGetFramebufferAttachmentParameteriv(GLenum target, GLenum attachment, GLenum pname, GLint * params)} */
-    @NativeType("void")
-    public static int glGetFramebufferAttachmentParameteri(@NativeType("GLenum") int target, @NativeType("GLenum") int attachment, @NativeType("GLenum") int pname) {
+    public static @NativeType("void") int glGetFramebufferAttachmentParameteri(@NativeType("GLenum") int target, @NativeType("GLenum") int attachment, @NativeType("GLenum") int pname) {
         return GL30C.glGetFramebufferAttachmentParameteri(target, attachment, pname);
     }
 
@@ -318,36 +311,6 @@ public class ARBFramebufferObject {
     /** {@code void glGenerateMipmap(GLenum target)} */
     public static void glGenerateMipmap(@NativeType("GLenum") int target) {
         GL30C.glGenerateMipmap(target);
-    }
-
-    /** {@code void glDeleteRenderbuffers(GLsizei n, GLuint const * renderbuffers)} */
-    public static void glDeleteRenderbuffers(@NativeType("GLuint const *") int[] renderbuffers) {
-        GL30C.glDeleteRenderbuffers(renderbuffers);
-    }
-
-    /** {@code void glGenRenderbuffers(GLsizei n, GLuint * renderbuffers)} */
-    public static void glGenRenderbuffers(@NativeType("GLuint *") int[] renderbuffers) {
-        GL30C.glGenRenderbuffers(renderbuffers);
-    }
-
-    /** {@code void glGetRenderbufferParameteriv(GLenum target, GLenum pname, GLint * params)} */
-    public static void glGetRenderbufferParameteriv(@NativeType("GLenum") int target, @NativeType("GLenum") int pname, @NativeType("GLint *") int[] params) {
-        GL30C.glGetRenderbufferParameteriv(target, pname, params);
-    }
-
-    /** {@code void glDeleteFramebuffers(GLsizei n, GLuint const * framebuffers)} */
-    public static void glDeleteFramebuffers(@NativeType("GLuint const *") int[] framebuffers) {
-        GL30C.glDeleteFramebuffers(framebuffers);
-    }
-
-    /** {@code void glGenFramebuffers(GLsizei n, GLuint * framebuffers)} */
-    public static void glGenFramebuffers(@NativeType("GLuint *") int[] framebuffers) {
-        GL30C.glGenFramebuffers(framebuffers);
-    }
-
-    /** {@code void glGetFramebufferAttachmentParameteriv(GLenum target, GLenum attachment, GLenum pname, GLint * params)} */
-    public static void glGetFramebufferAttachmentParameteriv(@NativeType("GLenum") int target, @NativeType("GLenum") int attachment, @NativeType("GLenum") int pname, @NativeType("GLint *") int[] params) {
-        GL30C.glGetFramebufferAttachmentParameteriv(target, attachment, pname, params);
     }
 
 }

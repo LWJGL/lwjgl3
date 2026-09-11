@@ -13,7 +13,6 @@ import org.lwjgl.*;
 import org.lwjgl.system.*;
 
 import static org.lwjgl.system.MemoryUtil.*;
-import static org.lwjgl.system.MemoryStack.*;
 
 /**
  * <pre>{@code
@@ -37,7 +36,7 @@ public class StdVideoDecodeAV1ReferenceInfoFlags extends Struct<StdVideoDecodeAV
         BITFIELD1;
 
     static {
-        Layout layout = __struct(
+        var layout = __struct(
             __member(4),
             __member(4)
         );
@@ -65,18 +64,17 @@ public class StdVideoDecodeAV1ReferenceInfoFlags extends Struct<StdVideoDecodeAV
      * <p>The created instance holds a strong reference to the container object.</p>
      */
     public StdVideoDecodeAV1ReferenceInfoFlags(ByteBuffer container) {
-        super(memAddress(container), __checkContainer(container, SIZEOF));
+        __checkContainer(container, SIZEOF);
+        super(memAddress(container), container);
     }
 
     @Override
     public int sizeof() { return SIZEOF; }
 
     /** @return the value of the {@code disable_frame_end_update_cdf} field. */
-    @NativeType("uint32_t")
-    public boolean disable_frame_end_update_cdf() { return ndisable_frame_end_update_cdf(address()) != 0; }
+    public @NativeType("uint32_t") boolean disable_frame_end_update_cdf() { return ndisable_frame_end_update_cdf(address()) != 0; }
     /** @return the value of the {@code segmentation_enabled} field. */
-    @NativeType("uint32_t")
-    public boolean segmentation_enabled() { return nsegmentation_enabled(address()) != 0; }
+    public @NativeType("uint32_t") boolean segmentation_enabled() { return nsegmentation_enabled(address()) != 0; }
 
     /** Sets the specified value to the {@code disable_frame_end_update_cdf} field. */
     public StdVideoDecodeAV1ReferenceInfoFlags disable_frame_end_update_cdf(@NativeType("uint32_t") boolean value) { ndisable_frame_end_update_cdf(address(), value ? 1 : 0); return this; }
@@ -90,7 +88,6 @@ public class StdVideoDecodeAV1ReferenceInfoFlags extends Struct<StdVideoDecodeAV
     ) {
         disable_frame_end_update_cdf(disable_frame_end_update_cdf);
         segmentation_enabled(segmentation_enabled);
-
         return this;
     }
 
@@ -120,7 +117,7 @@ public class StdVideoDecodeAV1ReferenceInfoFlags extends Struct<StdVideoDecodeAV
 
     /** Returns a new {@code StdVideoDecodeAV1ReferenceInfoFlags} instance allocated with {@link BufferUtils}. */
     public static StdVideoDecodeAV1ReferenceInfoFlags create() {
-        ByteBuffer container = BufferUtils.createByteBuffer(SIZEOF);
+        var container = BufferUtils.createByteBuffer(SIZEOF);
         return new StdVideoDecodeAV1ReferenceInfoFlags(memAddress(container), container);
     }
 
@@ -158,7 +155,7 @@ public class StdVideoDecodeAV1ReferenceInfoFlags extends Struct<StdVideoDecodeAV
      * @param capacity the buffer capacity
      */
     public static StdVideoDecodeAV1ReferenceInfoFlags.Buffer create(int capacity) {
-        ByteBuffer container = __create(capacity, SIZEOF);
+        var container = __create(capacity, SIZEOF);
         return new Buffer(memAddress(container), container, -1, 0, capacity, capacity);
     }
 
@@ -218,9 +215,9 @@ public class StdVideoDecodeAV1ReferenceInfoFlags extends Struct<StdVideoDecodeAV
     // -----------------------------------
 
     static int nbitfield0(long struct) { return memGetInt(struct + StdVideoDecodeAV1ReferenceInfoFlags.BITFIELD0); }
-    /** Unsafe version of {@link #disable_frame_end_update_cdf}. */
+    /** Unsafe version of {@link #disable_frame_end_update_cdf() disable_frame_end_update_cdf}. */
     public static int ndisable_frame_end_update_cdf(long struct) { return nbitfield0(struct) & 0x00_00_00_01; }
-    /** Unsafe version of {@link #segmentation_enabled}. */
+    /** Unsafe version of {@link #segmentation_enabled() segmentation_enabled}. */
     public static int nsegmentation_enabled(long struct) { return (nbitfield0(struct) & 0x00_00_00_02) >>> 1; }
     static int nbitfield1(long struct) { return memGetInt(struct + StdVideoDecodeAV1ReferenceInfoFlags.BITFIELD1); }
     static int nreserved(long struct) { return nbitfield1(struct) & 0x3F_FF_FF_FF; }
@@ -277,11 +274,9 @@ public class StdVideoDecodeAV1ReferenceInfoFlags extends Struct<StdVideoDecodeAV
         }
 
         /** @return the value of the {@code disable_frame_end_update_cdf} field. */
-        @NativeType("uint32_t")
-        public boolean disable_frame_end_update_cdf() { return StdVideoDecodeAV1ReferenceInfoFlags.ndisable_frame_end_update_cdf(address()) != 0; }
+        public @NativeType("uint32_t") boolean disable_frame_end_update_cdf() { return StdVideoDecodeAV1ReferenceInfoFlags.ndisable_frame_end_update_cdf(address()) != 0; }
         /** @return the value of the {@code segmentation_enabled} field. */
-        @NativeType("uint32_t")
-        public boolean segmentation_enabled() { return StdVideoDecodeAV1ReferenceInfoFlags.nsegmentation_enabled(address()) != 0; }
+        public @NativeType("uint32_t") boolean segmentation_enabled() { return StdVideoDecodeAV1ReferenceInfoFlags.nsegmentation_enabled(address()) != 0; }
 
         /** Sets the specified value to the {@code disable_frame_end_update_cdf} field. */
         public StdVideoDecodeAV1ReferenceInfoFlags.Buffer disable_frame_end_update_cdf(@NativeType("uint32_t") boolean value) { StdVideoDecodeAV1ReferenceInfoFlags.ndisable_frame_end_update_cdf(address(), value ? 1 : 0); return this; }

@@ -13,7 +13,6 @@ import org.lwjgl.*;
 import org.lwjgl.system.*;
 
 import static org.lwjgl.system.MemoryUtil.*;
-import static org.lwjgl.system.MemoryStack.*;
 
 /**
  * <pre>{@code
@@ -38,7 +37,7 @@ public class VkSamplerCubicWeightsCreateInfoQCOM extends Struct<VkSamplerCubicWe
         CUBICWEIGHTS;
 
     static {
-        Layout layout = __struct(
+        var layout = __struct(
             __member(4),
             __member(POINTER_SIZE),
             __member(4)
@@ -68,21 +67,19 @@ public class VkSamplerCubicWeightsCreateInfoQCOM extends Struct<VkSamplerCubicWe
      * <p>The created instance holds a strong reference to the container object.</p>
      */
     public VkSamplerCubicWeightsCreateInfoQCOM(ByteBuffer container) {
-        super(memAddress(container), __checkContainer(container, SIZEOF));
+        __checkContainer(container, SIZEOF);
+        super(memAddress(container), container);
     }
 
     @Override
     public int sizeof() { return SIZEOF; }
 
     /** @return the value of the {@code sType} field. */
-    @NativeType("VkStructureType")
-    public int sType() { return nsType(address()); }
+    public @NativeType("VkStructureType") int sType() { return nsType(address()); }
     /** @return the value of the {@code pNext} field. */
-    @NativeType("void const *")
-    public long pNext() { return npNext(address()); }
+    public @NativeType("void const *") long pNext() { return npNext(address()); }
     /** @return the value of the {@code cubicWeights} field. */
-    @NativeType("VkCubicFilterWeightsQCOM")
-    public int cubicWeights() { return ncubicWeights(address()); }
+    public @NativeType("VkCubicFilterWeightsQCOM") int cubicWeights() { return ncubicWeights(address()); }
 
     /** Sets the specified value to the {@code sType} field. */
     public VkSamplerCubicWeightsCreateInfoQCOM sType(@NativeType("VkStructureType") int value) { nsType(address(), value); return this; }
@@ -102,7 +99,6 @@ public class VkSamplerCubicWeightsCreateInfoQCOM extends Struct<VkSamplerCubicWe
         sType(sType);
         pNext(pNext);
         cubicWeights(cubicWeights);
-
         return this;
     }
 
@@ -132,7 +128,7 @@ public class VkSamplerCubicWeightsCreateInfoQCOM extends Struct<VkSamplerCubicWe
 
     /** Returns a new {@code VkSamplerCubicWeightsCreateInfoQCOM} instance allocated with {@link BufferUtils}. */
     public static VkSamplerCubicWeightsCreateInfoQCOM create() {
-        ByteBuffer container = BufferUtils.createByteBuffer(SIZEOF);
+        var container = BufferUtils.createByteBuffer(SIZEOF);
         return new VkSamplerCubicWeightsCreateInfoQCOM(memAddress(container), container);
     }
 
@@ -170,7 +166,7 @@ public class VkSamplerCubicWeightsCreateInfoQCOM extends Struct<VkSamplerCubicWe
      * @param capacity the buffer capacity
      */
     public static VkSamplerCubicWeightsCreateInfoQCOM.Buffer create(int capacity) {
-        ByteBuffer container = __create(capacity, SIZEOF);
+        var container = __create(capacity, SIZEOF);
         return new Buffer(memAddress(container), container, -1, 0, capacity, capacity);
     }
 
@@ -229,11 +225,11 @@ public class VkSamplerCubicWeightsCreateInfoQCOM extends Struct<VkSamplerCubicWe
 
     // -----------------------------------
 
-    /** Unsafe version of {@link #sType}. */
+    /** Unsafe version of {@link #sType() sType}. */
     public static int nsType(long struct) { return memGetInt(struct + VkSamplerCubicWeightsCreateInfoQCOM.STYPE); }
-    /** Unsafe version of {@link #pNext}. */
+    /** Unsafe version of {@link #pNext() pNext}. */
     public static long npNext(long struct) { return memGetAddress(struct + VkSamplerCubicWeightsCreateInfoQCOM.PNEXT); }
-    /** Unsafe version of {@link #cubicWeights}. */
+    /** Unsafe version of {@link #cubicWeights() cubicWeights}. */
     public static int ncubicWeights(long struct) { return memGetInt(struct + VkSamplerCubicWeightsCreateInfoQCOM.CUBICWEIGHTS); }
 
     /** Unsafe version of {@link #sType(int) sType}. */
@@ -287,14 +283,11 @@ public class VkSamplerCubicWeightsCreateInfoQCOM extends Struct<VkSamplerCubicWe
         }
 
         /** @return the value of the {@code sType} field. */
-        @NativeType("VkStructureType")
-        public int sType() { return VkSamplerCubicWeightsCreateInfoQCOM.nsType(address()); }
+        public @NativeType("VkStructureType") int sType() { return VkSamplerCubicWeightsCreateInfoQCOM.nsType(address()); }
         /** @return the value of the {@code pNext} field. */
-        @NativeType("void const *")
-        public long pNext() { return VkSamplerCubicWeightsCreateInfoQCOM.npNext(address()); }
+        public @NativeType("void const *") long pNext() { return VkSamplerCubicWeightsCreateInfoQCOM.npNext(address()); }
         /** @return the value of the {@code cubicWeights} field. */
-        @NativeType("VkCubicFilterWeightsQCOM")
-        public int cubicWeights() { return VkSamplerCubicWeightsCreateInfoQCOM.ncubicWeights(address()); }
+        public @NativeType("VkCubicFilterWeightsQCOM") int cubicWeights() { return VkSamplerCubicWeightsCreateInfoQCOM.ncubicWeights(address()); }
 
         /** Sets the specified value to the {@code sType} field. */
         public VkSamplerCubicWeightsCreateInfoQCOM.Buffer sType(@NativeType("VkStructureType") int value) { VkSamplerCubicWeightsCreateInfoQCOM.nsType(address(), value); return this; }

@@ -13,7 +13,6 @@ import org.lwjgl.*;
 import org.lwjgl.system.*;
 
 import static org.lwjgl.system.MemoryUtil.*;
-import static org.lwjgl.system.MemoryStack.*;
 
 /**
  * <pre>{@code
@@ -36,7 +35,7 @@ public class XrExtent2Di extends Struct<XrExtent2Di> implements NativeResource {
         HEIGHT;
 
     static {
-        Layout layout = __struct(
+        var layout = __struct(
             __member(4),
             __member(4)
         );
@@ -64,18 +63,17 @@ public class XrExtent2Di extends Struct<XrExtent2Di> implements NativeResource {
      * <p>The created instance holds a strong reference to the container object.</p>
      */
     public XrExtent2Di(ByteBuffer container) {
-        super(memAddress(container), __checkContainer(container, SIZEOF));
+        __checkContainer(container, SIZEOF);
+        super(memAddress(container), container);
     }
 
     @Override
     public int sizeof() { return SIZEOF; }
 
     /** @return the value of the {@code width} field. */
-    @NativeType("int32_t")
-    public int width() { return nwidth(address()); }
+    public @NativeType("int32_t") int width() { return nwidth(address()); }
     /** @return the value of the {@code height} field. */
-    @NativeType("int32_t")
-    public int height() { return nheight(address()); }
+    public @NativeType("int32_t") int height() { return nheight(address()); }
 
     /** Sets the specified value to the {@code width} field. */
     public XrExtent2Di width(@NativeType("int32_t") int value) { nwidth(address(), value); return this; }
@@ -89,7 +87,6 @@ public class XrExtent2Di extends Struct<XrExtent2Di> implements NativeResource {
     ) {
         width(width);
         height(height);
-
         return this;
     }
 
@@ -119,7 +116,7 @@ public class XrExtent2Di extends Struct<XrExtent2Di> implements NativeResource {
 
     /** Returns a new {@code XrExtent2Di} instance allocated with {@link BufferUtils}. */
     public static XrExtent2Di create() {
-        ByteBuffer container = BufferUtils.createByteBuffer(SIZEOF);
+        var container = BufferUtils.createByteBuffer(SIZEOF);
         return new XrExtent2Di(memAddress(container), container);
     }
 
@@ -157,7 +154,7 @@ public class XrExtent2Di extends Struct<XrExtent2Di> implements NativeResource {
      * @param capacity the buffer capacity
      */
     public static XrExtent2Di.Buffer create(int capacity) {
-        ByteBuffer container = __create(capacity, SIZEOF);
+        var container = __create(capacity, SIZEOF);
         return new Buffer(memAddress(container), container, -1, 0, capacity, capacity);
     }
 
@@ -216,9 +213,9 @@ public class XrExtent2Di extends Struct<XrExtent2Di> implements NativeResource {
 
     // -----------------------------------
 
-    /** Unsafe version of {@link #width}. */
+    /** Unsafe version of {@link #width() width}. */
     public static int nwidth(long struct) { return memGetInt(struct + XrExtent2Di.WIDTH); }
-    /** Unsafe version of {@link #height}. */
+    /** Unsafe version of {@link #height() height}. */
     public static int nheight(long struct) { return memGetInt(struct + XrExtent2Di.HEIGHT); }
 
     /** Unsafe version of {@link #width(int) width}. */
@@ -270,11 +267,9 @@ public class XrExtent2Di extends Struct<XrExtent2Di> implements NativeResource {
         }
 
         /** @return the value of the {@code width} field. */
-        @NativeType("int32_t")
-        public int width() { return XrExtent2Di.nwidth(address()); }
+        public @NativeType("int32_t") int width() { return XrExtent2Di.nwidth(address()); }
         /** @return the value of the {@code height} field. */
-        @NativeType("int32_t")
-        public int height() { return XrExtent2Di.nheight(address()); }
+        public @NativeType("int32_t") int height() { return XrExtent2Di.nheight(address()); }
 
         /** Sets the specified value to the {@code width} field. */
         public XrExtent2Di.Buffer width(@NativeType("int32_t") int value) { XrExtent2Di.nwidth(address(), value); return this; }

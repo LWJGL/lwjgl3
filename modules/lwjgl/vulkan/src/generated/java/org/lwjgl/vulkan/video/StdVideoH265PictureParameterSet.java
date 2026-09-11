@@ -14,8 +14,6 @@ import org.lwjgl.system.*;
 
 import static org.lwjgl.system.Checks.*;
 import static org.lwjgl.system.MemoryUtil.*;
-import static org.lwjgl.system.MemoryStack.*;
-
 import static org.lwjgl.vulkan.video.STDVulkanVideoCodecH265.*;
 
 /**
@@ -109,7 +107,7 @@ public class StdVideoH265PictureParameterSet extends Struct<StdVideoH265PictureP
     static {
         StdVideoH265PpsFlags.createSafe(NULL);
 
-        Layout layout = __struct(
+        var layout = __struct(
             __member(StdVideoH265PpsFlags.SIZEOF, StdVideoH265PpsFlags.ALIGNOF),
             __member(1),
             __member(1),
@@ -205,7 +203,8 @@ public class StdVideoH265PictureParameterSet extends Struct<StdVideoH265PictureP
      * <p>The created instance holds a strong reference to the container object.</p>
      */
     public StdVideoH265PictureParameterSet(ByteBuffer container) {
-        super(memAddress(container), __checkContainer(container, SIZEOF));
+        __checkContainer(container, SIZEOF);
+        super(memAddress(container), container);
     }
 
     @Override
@@ -214,113 +213,77 @@ public class StdVideoH265PictureParameterSet extends Struct<StdVideoH265PictureP
     /** @return a {@link StdVideoH265PpsFlags} view of the {@code flags} field. */
     public StdVideoH265PpsFlags flags() { return nflags(address()); }
     /** @return the value of the {@code pps_pic_parameter_set_id} field. */
-    @NativeType("uint8_t")
-    public byte pps_pic_parameter_set_id() { return npps_pic_parameter_set_id(address()); }
+    public @NativeType("uint8_t") byte pps_pic_parameter_set_id() { return npps_pic_parameter_set_id(address()); }
     /** @return the value of the {@code pps_seq_parameter_set_id} field. */
-    @NativeType("uint8_t")
-    public byte pps_seq_parameter_set_id() { return npps_seq_parameter_set_id(address()); }
+    public @NativeType("uint8_t") byte pps_seq_parameter_set_id() { return npps_seq_parameter_set_id(address()); }
     /** @return the value of the {@code sps_video_parameter_set_id} field. */
-    @NativeType("uint8_t")
-    public byte sps_video_parameter_set_id() { return nsps_video_parameter_set_id(address()); }
+    public @NativeType("uint8_t") byte sps_video_parameter_set_id() { return nsps_video_parameter_set_id(address()); }
     /** @return the value of the {@code num_extra_slice_header_bits} field. */
-    @NativeType("uint8_t")
-    public byte num_extra_slice_header_bits() { return nnum_extra_slice_header_bits(address()); }
+    public @NativeType("uint8_t") byte num_extra_slice_header_bits() { return nnum_extra_slice_header_bits(address()); }
     /** @return the value of the {@code num_ref_idx_l0_default_active_minus1} field. */
-    @NativeType("uint8_t")
-    public byte num_ref_idx_l0_default_active_minus1() { return nnum_ref_idx_l0_default_active_minus1(address()); }
+    public @NativeType("uint8_t") byte num_ref_idx_l0_default_active_minus1() { return nnum_ref_idx_l0_default_active_minus1(address()); }
     /** @return the value of the {@code num_ref_idx_l1_default_active_minus1} field. */
-    @NativeType("uint8_t")
-    public byte num_ref_idx_l1_default_active_minus1() { return nnum_ref_idx_l1_default_active_minus1(address()); }
+    public @NativeType("uint8_t") byte num_ref_idx_l1_default_active_minus1() { return nnum_ref_idx_l1_default_active_minus1(address()); }
     /** @return the value of the {@code init_qp_minus26} field. */
-    @NativeType("int8_t")
-    public byte init_qp_minus26() { return ninit_qp_minus26(address()); }
+    public @NativeType("int8_t") byte init_qp_minus26() { return ninit_qp_minus26(address()); }
     /** @return the value of the {@code diff_cu_qp_delta_depth} field. */
-    @NativeType("uint8_t")
-    public byte diff_cu_qp_delta_depth() { return ndiff_cu_qp_delta_depth(address()); }
+    public @NativeType("uint8_t") byte diff_cu_qp_delta_depth() { return ndiff_cu_qp_delta_depth(address()); }
     /** @return the value of the {@code pps_cb_qp_offset} field. */
-    @NativeType("int8_t")
-    public byte pps_cb_qp_offset() { return npps_cb_qp_offset(address()); }
+    public @NativeType("int8_t") byte pps_cb_qp_offset() { return npps_cb_qp_offset(address()); }
     /** @return the value of the {@code pps_cr_qp_offset} field. */
-    @NativeType("int8_t")
-    public byte pps_cr_qp_offset() { return npps_cr_qp_offset(address()); }
+    public @NativeType("int8_t") byte pps_cr_qp_offset() { return npps_cr_qp_offset(address()); }
     /** @return the value of the {@code pps_beta_offset_div2} field. */
-    @NativeType("int8_t")
-    public byte pps_beta_offset_div2() { return npps_beta_offset_div2(address()); }
+    public @NativeType("int8_t") byte pps_beta_offset_div2() { return npps_beta_offset_div2(address()); }
     /** @return the value of the {@code pps_tc_offset_div2} field. */
-    @NativeType("int8_t")
-    public byte pps_tc_offset_div2() { return npps_tc_offset_div2(address()); }
+    public @NativeType("int8_t") byte pps_tc_offset_div2() { return npps_tc_offset_div2(address()); }
     /** @return the value of the {@code log2_parallel_merge_level_minus2} field. */
-    @NativeType("uint8_t")
-    public byte log2_parallel_merge_level_minus2() { return nlog2_parallel_merge_level_minus2(address()); }
+    public @NativeType("uint8_t") byte log2_parallel_merge_level_minus2() { return nlog2_parallel_merge_level_minus2(address()); }
     /** @return the value of the {@code log2_max_transform_skip_block_size_minus2} field. */
-    @NativeType("uint8_t")
-    public byte log2_max_transform_skip_block_size_minus2() { return nlog2_max_transform_skip_block_size_minus2(address()); }
+    public @NativeType("uint8_t") byte log2_max_transform_skip_block_size_minus2() { return nlog2_max_transform_skip_block_size_minus2(address()); }
     /** @return the value of the {@code diff_cu_chroma_qp_offset_depth} field. */
-    @NativeType("uint8_t")
-    public byte diff_cu_chroma_qp_offset_depth() { return ndiff_cu_chroma_qp_offset_depth(address()); }
+    public @NativeType("uint8_t") byte diff_cu_chroma_qp_offset_depth() { return ndiff_cu_chroma_qp_offset_depth(address()); }
     /** @return the value of the {@code chroma_qp_offset_list_len_minus1} field. */
-    @NativeType("uint8_t")
-    public byte chroma_qp_offset_list_len_minus1() { return nchroma_qp_offset_list_len_minus1(address()); }
+    public @NativeType("uint8_t") byte chroma_qp_offset_list_len_minus1() { return nchroma_qp_offset_list_len_minus1(address()); }
     /** @return a {@link ByteBuffer} view of the {@code cb_qp_offset_list} field. */
-    @NativeType("int8_t[STD_VIDEO_H265_CHROMA_QP_OFFSET_LIST_SIZE]")
-    public ByteBuffer cb_qp_offset_list() { return ncb_qp_offset_list(address()); }
+    public @NativeType("int8_t[STD_VIDEO_H265_CHROMA_QP_OFFSET_LIST_SIZE]") ByteBuffer cb_qp_offset_list() { return ncb_qp_offset_list(address()); }
     /** @return the value at the specified index of the {@code cb_qp_offset_list} field. */
-    @NativeType("int8_t")
-    public byte cb_qp_offset_list(int index) { return ncb_qp_offset_list(address(), index); }
+    public @NativeType("int8_t") byte cb_qp_offset_list(int index) { return ncb_qp_offset_list(address(), index); }
     /** @return a {@link ByteBuffer} view of the {@code cr_qp_offset_list} field. */
-    @NativeType("int8_t[STD_VIDEO_H265_CHROMA_QP_OFFSET_LIST_SIZE]")
-    public ByteBuffer cr_qp_offset_list() { return ncr_qp_offset_list(address()); }
+    public @NativeType("int8_t[STD_VIDEO_H265_CHROMA_QP_OFFSET_LIST_SIZE]") ByteBuffer cr_qp_offset_list() { return ncr_qp_offset_list(address()); }
     /** @return the value at the specified index of the {@code cr_qp_offset_list} field. */
-    @NativeType("int8_t")
-    public byte cr_qp_offset_list(int index) { return ncr_qp_offset_list(address(), index); }
+    public @NativeType("int8_t") byte cr_qp_offset_list(int index) { return ncr_qp_offset_list(address(), index); }
     /** @return the value of the {@code log2_sao_offset_scale_luma} field. */
-    @NativeType("uint8_t")
-    public byte log2_sao_offset_scale_luma() { return nlog2_sao_offset_scale_luma(address()); }
+    public @NativeType("uint8_t") byte log2_sao_offset_scale_luma() { return nlog2_sao_offset_scale_luma(address()); }
     /** @return the value of the {@code log2_sao_offset_scale_chroma} field. */
-    @NativeType("uint8_t")
-    public byte log2_sao_offset_scale_chroma() { return nlog2_sao_offset_scale_chroma(address()); }
+    public @NativeType("uint8_t") byte log2_sao_offset_scale_chroma() { return nlog2_sao_offset_scale_chroma(address()); }
     /** @return the value of the {@code pps_act_y_qp_offset_plus5} field. */
-    @NativeType("int8_t")
-    public byte pps_act_y_qp_offset_plus5() { return npps_act_y_qp_offset_plus5(address()); }
+    public @NativeType("int8_t") byte pps_act_y_qp_offset_plus5() { return npps_act_y_qp_offset_plus5(address()); }
     /** @return the value of the {@code pps_act_cb_qp_offset_plus5} field. */
-    @NativeType("int8_t")
-    public byte pps_act_cb_qp_offset_plus5() { return npps_act_cb_qp_offset_plus5(address()); }
+    public @NativeType("int8_t") byte pps_act_cb_qp_offset_plus5() { return npps_act_cb_qp_offset_plus5(address()); }
     /** @return the value of the {@code pps_act_cr_qp_offset_plus3} field. */
-    @NativeType("int8_t")
-    public byte pps_act_cr_qp_offset_plus3() { return npps_act_cr_qp_offset_plus3(address()); }
+    public @NativeType("int8_t") byte pps_act_cr_qp_offset_plus3() { return npps_act_cr_qp_offset_plus3(address()); }
     /** @return the value of the {@code pps_num_palette_predictor_initializers} field. */
-    @NativeType("uint8_t")
-    public byte pps_num_palette_predictor_initializers() { return npps_num_palette_predictor_initializers(address()); }
+    public @NativeType("uint8_t") byte pps_num_palette_predictor_initializers() { return npps_num_palette_predictor_initializers(address()); }
     /** @return the value of the {@code luma_bit_depth_entry_minus8} field. */
-    @NativeType("uint8_t")
-    public byte luma_bit_depth_entry_minus8() { return nluma_bit_depth_entry_minus8(address()); }
+    public @NativeType("uint8_t") byte luma_bit_depth_entry_minus8() { return nluma_bit_depth_entry_minus8(address()); }
     /** @return the value of the {@code chroma_bit_depth_entry_minus8} field. */
-    @NativeType("uint8_t")
-    public byte chroma_bit_depth_entry_minus8() { return nchroma_bit_depth_entry_minus8(address()); }
+    public @NativeType("uint8_t") byte chroma_bit_depth_entry_minus8() { return nchroma_bit_depth_entry_minus8(address()); }
     /** @return the value of the {@code num_tile_columns_minus1} field. */
-    @NativeType("uint8_t")
-    public byte num_tile_columns_minus1() { return nnum_tile_columns_minus1(address()); }
+    public @NativeType("uint8_t") byte num_tile_columns_minus1() { return nnum_tile_columns_minus1(address()); }
     /** @return the value of the {@code num_tile_rows_minus1} field. */
-    @NativeType("uint8_t")
-    public byte num_tile_rows_minus1() { return nnum_tile_rows_minus1(address()); }
+    public @NativeType("uint8_t") byte num_tile_rows_minus1() { return nnum_tile_rows_minus1(address()); }
     /** @return a {@link ShortBuffer} view of the {@code column_width_minus1} field. */
-    @NativeType("uint16_t[STD_VIDEO_H265_CHROMA_QP_OFFSET_TILE_COLS_LIST_SIZE]")
-    public ShortBuffer column_width_minus1() { return ncolumn_width_minus1(address()); }
+    public @NativeType("uint16_t[STD_VIDEO_H265_CHROMA_QP_OFFSET_TILE_COLS_LIST_SIZE]") ShortBuffer column_width_minus1() { return ncolumn_width_minus1(address()); }
     /** @return the value at the specified index of the {@code column_width_minus1} field. */
-    @NativeType("uint16_t")
-    public short column_width_minus1(int index) { return ncolumn_width_minus1(address(), index); }
+    public @NativeType("uint16_t") short column_width_minus1(int index) { return ncolumn_width_minus1(address(), index); }
     /** @return a {@link ShortBuffer} view of the {@code row_height_minus1} field. */
-    @NativeType("uint16_t[STD_VIDEO_H265_CHROMA_QP_OFFSET_TILE_ROWS_LIST_SIZE]")
-    public ShortBuffer row_height_minus1() { return nrow_height_minus1(address()); }
+    public @NativeType("uint16_t[STD_VIDEO_H265_CHROMA_QP_OFFSET_TILE_ROWS_LIST_SIZE]") ShortBuffer row_height_minus1() { return nrow_height_minus1(address()); }
     /** @return the value at the specified index of the {@code row_height_minus1} field. */
-    @NativeType("uint16_t")
-    public short row_height_minus1(int index) { return nrow_height_minus1(address(), index); }
+    public @NativeType("uint16_t") short row_height_minus1(int index) { return nrow_height_minus1(address(), index); }
     /** @return a {@link StdVideoH265ScalingLists} view of the struct pointed to by the {@code pScalingLists} field. */
-    @NativeType("StdVideoH265ScalingLists const *")
-    public StdVideoH265ScalingLists pScalingLists() { return npScalingLists(address()); }
+    public @NativeType("StdVideoH265ScalingLists const *") StdVideoH265ScalingLists pScalingLists() { return npScalingLists(address()); }
     /** @return a {@link StdVideoH265PredictorPaletteEntries} view of the struct pointed to by the {@code pPredictorPaletteEntries} field. */
-    @NativeType("StdVideoH265PredictorPaletteEntries const *")
-    public StdVideoH265PredictorPaletteEntries pPredictorPaletteEntries() { return npPredictorPaletteEntries(address()); }
+    public @NativeType("StdVideoH265PredictorPaletteEntries const *") StdVideoH265PredictorPaletteEntries pPredictorPaletteEntries() { return npPredictorPaletteEntries(address()); }
 
     /** Copies the specified {@link StdVideoH265PpsFlags} to the {@code flags} field. */
     public StdVideoH265PictureParameterSet flags(StdVideoH265PpsFlags value) { nflags(address(), value); return this; }
@@ -468,7 +431,6 @@ public class StdVideoH265PictureParameterSet extends Struct<StdVideoH265PictureP
         row_height_minus1(row_height_minus1);
         pScalingLists(pScalingLists);
         pPredictorPaletteEntries(pPredictorPaletteEntries);
-
         return this;
     }
 
@@ -498,7 +460,7 @@ public class StdVideoH265PictureParameterSet extends Struct<StdVideoH265PictureP
 
     /** Returns a new {@code StdVideoH265PictureParameterSet} instance allocated with {@link BufferUtils}. */
     public static StdVideoH265PictureParameterSet create() {
-        ByteBuffer container = BufferUtils.createByteBuffer(SIZEOF);
+        var container = BufferUtils.createByteBuffer(SIZEOF);
         return new StdVideoH265PictureParameterSet(memAddress(container), container);
     }
 
@@ -536,7 +498,7 @@ public class StdVideoH265PictureParameterSet extends Struct<StdVideoH265PictureP
      * @param capacity the buffer capacity
      */
     public static StdVideoH265PictureParameterSet.Buffer create(int capacity) {
-        ByteBuffer container = __create(capacity, SIZEOF);
+        var container = __create(capacity, SIZEOF);
         return new Buffer(memAddress(container), container, -1, 0, capacity, capacity);
     }
 
@@ -595,90 +557,82 @@ public class StdVideoH265PictureParameterSet extends Struct<StdVideoH265PictureP
 
     // -----------------------------------
 
-    /** Unsafe version of {@link #flags}. */
+    /** Unsafe version of {@link #flags() flags}. */
     public static StdVideoH265PpsFlags nflags(long struct) { return StdVideoH265PpsFlags.create(struct + StdVideoH265PictureParameterSet.FLAGS); }
-    /** Unsafe version of {@link #pps_pic_parameter_set_id}. */
+    /** Unsafe version of {@link #pps_pic_parameter_set_id() pps_pic_parameter_set_id}. */
     public static byte npps_pic_parameter_set_id(long struct) { return memGetByte(struct + StdVideoH265PictureParameterSet.PPS_PIC_PARAMETER_SET_ID); }
-    /** Unsafe version of {@link #pps_seq_parameter_set_id}. */
+    /** Unsafe version of {@link #pps_seq_parameter_set_id() pps_seq_parameter_set_id}. */
     public static byte npps_seq_parameter_set_id(long struct) { return memGetByte(struct + StdVideoH265PictureParameterSet.PPS_SEQ_PARAMETER_SET_ID); }
-    /** Unsafe version of {@link #sps_video_parameter_set_id}. */
+    /** Unsafe version of {@link #sps_video_parameter_set_id() sps_video_parameter_set_id}. */
     public static byte nsps_video_parameter_set_id(long struct) { return memGetByte(struct + StdVideoH265PictureParameterSet.SPS_VIDEO_PARAMETER_SET_ID); }
-    /** Unsafe version of {@link #num_extra_slice_header_bits}. */
+    /** Unsafe version of {@link #num_extra_slice_header_bits() num_extra_slice_header_bits}. */
     public static byte nnum_extra_slice_header_bits(long struct) { return memGetByte(struct + StdVideoH265PictureParameterSet.NUM_EXTRA_SLICE_HEADER_BITS); }
-    /** Unsafe version of {@link #num_ref_idx_l0_default_active_minus1}. */
+    /** Unsafe version of {@link #num_ref_idx_l0_default_active_minus1() num_ref_idx_l0_default_active_minus1}. */
     public static byte nnum_ref_idx_l0_default_active_minus1(long struct) { return memGetByte(struct + StdVideoH265PictureParameterSet.NUM_REF_IDX_L0_DEFAULT_ACTIVE_MINUS1); }
-    /** Unsafe version of {@link #num_ref_idx_l1_default_active_minus1}. */
+    /** Unsafe version of {@link #num_ref_idx_l1_default_active_minus1() num_ref_idx_l1_default_active_minus1}. */
     public static byte nnum_ref_idx_l1_default_active_minus1(long struct) { return memGetByte(struct + StdVideoH265PictureParameterSet.NUM_REF_IDX_L1_DEFAULT_ACTIVE_MINUS1); }
-    /** Unsafe version of {@link #init_qp_minus26}. */
+    /** Unsafe version of {@link #init_qp_minus26() init_qp_minus26}. */
     public static byte ninit_qp_minus26(long struct) { return memGetByte(struct + StdVideoH265PictureParameterSet.INIT_QP_MINUS26); }
-    /** Unsafe version of {@link #diff_cu_qp_delta_depth}. */
+    /** Unsafe version of {@link #diff_cu_qp_delta_depth() diff_cu_qp_delta_depth}. */
     public static byte ndiff_cu_qp_delta_depth(long struct) { return memGetByte(struct + StdVideoH265PictureParameterSet.DIFF_CU_QP_DELTA_DEPTH); }
-    /** Unsafe version of {@link #pps_cb_qp_offset}. */
+    /** Unsafe version of {@link #pps_cb_qp_offset() pps_cb_qp_offset}. */
     public static byte npps_cb_qp_offset(long struct) { return memGetByte(struct + StdVideoH265PictureParameterSet.PPS_CB_QP_OFFSET); }
-    /** Unsafe version of {@link #pps_cr_qp_offset}. */
+    /** Unsafe version of {@link #pps_cr_qp_offset() pps_cr_qp_offset}. */
     public static byte npps_cr_qp_offset(long struct) { return memGetByte(struct + StdVideoH265PictureParameterSet.PPS_CR_QP_OFFSET); }
-    /** Unsafe version of {@link #pps_beta_offset_div2}. */
+    /** Unsafe version of {@link #pps_beta_offset_div2() pps_beta_offset_div2}. */
     public static byte npps_beta_offset_div2(long struct) { return memGetByte(struct + StdVideoH265PictureParameterSet.PPS_BETA_OFFSET_DIV2); }
-    /** Unsafe version of {@link #pps_tc_offset_div2}. */
+    /** Unsafe version of {@link #pps_tc_offset_div2() pps_tc_offset_div2}. */
     public static byte npps_tc_offset_div2(long struct) { return memGetByte(struct + StdVideoH265PictureParameterSet.PPS_TC_OFFSET_DIV2); }
-    /** Unsafe version of {@link #log2_parallel_merge_level_minus2}. */
+    /** Unsafe version of {@link #log2_parallel_merge_level_minus2() log2_parallel_merge_level_minus2}. */
     public static byte nlog2_parallel_merge_level_minus2(long struct) { return memGetByte(struct + StdVideoH265PictureParameterSet.LOG2_PARALLEL_MERGE_LEVEL_MINUS2); }
-    /** Unsafe version of {@link #log2_max_transform_skip_block_size_minus2}. */
+    /** Unsafe version of {@link #log2_max_transform_skip_block_size_minus2() log2_max_transform_skip_block_size_minus2}. */
     public static byte nlog2_max_transform_skip_block_size_minus2(long struct) { return memGetByte(struct + StdVideoH265PictureParameterSet.LOG2_MAX_TRANSFORM_SKIP_BLOCK_SIZE_MINUS2); }
-    /** Unsafe version of {@link #diff_cu_chroma_qp_offset_depth}. */
+    /** Unsafe version of {@link #diff_cu_chroma_qp_offset_depth() diff_cu_chroma_qp_offset_depth}. */
     public static byte ndiff_cu_chroma_qp_offset_depth(long struct) { return memGetByte(struct + StdVideoH265PictureParameterSet.DIFF_CU_CHROMA_QP_OFFSET_DEPTH); }
-    /** Unsafe version of {@link #chroma_qp_offset_list_len_minus1}. */
+    /** Unsafe version of {@link #chroma_qp_offset_list_len_minus1() chroma_qp_offset_list_len_minus1}. */
     public static byte nchroma_qp_offset_list_len_minus1(long struct) { return memGetByte(struct + StdVideoH265PictureParameterSet.CHROMA_QP_OFFSET_LIST_LEN_MINUS1); }
-    /** Unsafe version of {@link #cb_qp_offset_list}. */
+    /** Unsafe version of {@link #cb_qp_offset_list() cb_qp_offset_list}. */
     public static ByteBuffer ncb_qp_offset_list(long struct) { return memByteBuffer(struct + StdVideoH265PictureParameterSet.CB_QP_OFFSET_LIST, STD_VIDEO_H265_CHROMA_QP_OFFSET_LIST_SIZE); }
     /** Unsafe version of {@link #cb_qp_offset_list(int) cb_qp_offset_list}. */
-    public static byte ncb_qp_offset_list(long struct, int index) {
-        return memGetByte(struct + StdVideoH265PictureParameterSet.CB_QP_OFFSET_LIST + check(index, STD_VIDEO_H265_CHROMA_QP_OFFSET_LIST_SIZE) * 1);
-    }
-    /** Unsafe version of {@link #cr_qp_offset_list}. */
+    public static byte ncb_qp_offset_list(long struct, int index) { return memGetByte(struct + StdVideoH265PictureParameterSet.CB_QP_OFFSET_LIST + check(index, STD_VIDEO_H265_CHROMA_QP_OFFSET_LIST_SIZE) * 1); }
+    /** Unsafe version of {@link #cr_qp_offset_list() cr_qp_offset_list}. */
     public static ByteBuffer ncr_qp_offset_list(long struct) { return memByteBuffer(struct + StdVideoH265PictureParameterSet.CR_QP_OFFSET_LIST, STD_VIDEO_H265_CHROMA_QP_OFFSET_LIST_SIZE); }
     /** Unsafe version of {@link #cr_qp_offset_list(int) cr_qp_offset_list}. */
-    public static byte ncr_qp_offset_list(long struct, int index) {
-        return memGetByte(struct + StdVideoH265PictureParameterSet.CR_QP_OFFSET_LIST + check(index, STD_VIDEO_H265_CHROMA_QP_OFFSET_LIST_SIZE) * 1);
-    }
-    /** Unsafe version of {@link #log2_sao_offset_scale_luma}. */
+    public static byte ncr_qp_offset_list(long struct, int index) { return memGetByte(struct + StdVideoH265PictureParameterSet.CR_QP_OFFSET_LIST + check(index, STD_VIDEO_H265_CHROMA_QP_OFFSET_LIST_SIZE) * 1); }
+    /** Unsafe version of {@link #log2_sao_offset_scale_luma() log2_sao_offset_scale_luma}. */
     public static byte nlog2_sao_offset_scale_luma(long struct) { return memGetByte(struct + StdVideoH265PictureParameterSet.LOG2_SAO_OFFSET_SCALE_LUMA); }
-    /** Unsafe version of {@link #log2_sao_offset_scale_chroma}. */
+    /** Unsafe version of {@link #log2_sao_offset_scale_chroma() log2_sao_offset_scale_chroma}. */
     public static byte nlog2_sao_offset_scale_chroma(long struct) { return memGetByte(struct + StdVideoH265PictureParameterSet.LOG2_SAO_OFFSET_SCALE_CHROMA); }
-    /** Unsafe version of {@link #pps_act_y_qp_offset_plus5}. */
+    /** Unsafe version of {@link #pps_act_y_qp_offset_plus5() pps_act_y_qp_offset_plus5}. */
     public static byte npps_act_y_qp_offset_plus5(long struct) { return memGetByte(struct + StdVideoH265PictureParameterSet.PPS_ACT_Y_QP_OFFSET_PLUS5); }
-    /** Unsafe version of {@link #pps_act_cb_qp_offset_plus5}. */
+    /** Unsafe version of {@link #pps_act_cb_qp_offset_plus5() pps_act_cb_qp_offset_plus5}. */
     public static byte npps_act_cb_qp_offset_plus5(long struct) { return memGetByte(struct + StdVideoH265PictureParameterSet.PPS_ACT_CB_QP_OFFSET_PLUS5); }
-    /** Unsafe version of {@link #pps_act_cr_qp_offset_plus3}. */
+    /** Unsafe version of {@link #pps_act_cr_qp_offset_plus3() pps_act_cr_qp_offset_plus3}. */
     public static byte npps_act_cr_qp_offset_plus3(long struct) { return memGetByte(struct + StdVideoH265PictureParameterSet.PPS_ACT_CR_QP_OFFSET_PLUS3); }
-    /** Unsafe version of {@link #pps_num_palette_predictor_initializers}. */
+    /** Unsafe version of {@link #pps_num_palette_predictor_initializers() pps_num_palette_predictor_initializers}. */
     public static byte npps_num_palette_predictor_initializers(long struct) { return memGetByte(struct + StdVideoH265PictureParameterSet.PPS_NUM_PALETTE_PREDICTOR_INITIALIZERS); }
-    /** Unsafe version of {@link #luma_bit_depth_entry_minus8}. */
+    /** Unsafe version of {@link #luma_bit_depth_entry_minus8() luma_bit_depth_entry_minus8}. */
     public static byte nluma_bit_depth_entry_minus8(long struct) { return memGetByte(struct + StdVideoH265PictureParameterSet.LUMA_BIT_DEPTH_ENTRY_MINUS8); }
-    /** Unsafe version of {@link #chroma_bit_depth_entry_minus8}. */
+    /** Unsafe version of {@link #chroma_bit_depth_entry_minus8() chroma_bit_depth_entry_minus8}. */
     public static byte nchroma_bit_depth_entry_minus8(long struct) { return memGetByte(struct + StdVideoH265PictureParameterSet.CHROMA_BIT_DEPTH_ENTRY_MINUS8); }
-    /** Unsafe version of {@link #num_tile_columns_minus1}. */
+    /** Unsafe version of {@link #num_tile_columns_minus1() num_tile_columns_minus1}. */
     public static byte nnum_tile_columns_minus1(long struct) { return memGetByte(struct + StdVideoH265PictureParameterSet.NUM_TILE_COLUMNS_MINUS1); }
-    /** Unsafe version of {@link #num_tile_rows_minus1}. */
+    /** Unsafe version of {@link #num_tile_rows_minus1() num_tile_rows_minus1}. */
     public static byte nnum_tile_rows_minus1(long struct) { return memGetByte(struct + StdVideoH265PictureParameterSet.NUM_TILE_ROWS_MINUS1); }
     static byte nreserved1(long struct) { return memGetByte(struct + StdVideoH265PictureParameterSet.RESERVED1); }
     static byte nreserved2(long struct) { return memGetByte(struct + StdVideoH265PictureParameterSet.RESERVED2); }
-    /** Unsafe version of {@link #column_width_minus1}. */
+    /** Unsafe version of {@link #column_width_minus1() column_width_minus1}. */
     public static ShortBuffer ncolumn_width_minus1(long struct) { return memShortBuffer(struct + StdVideoH265PictureParameterSet.COLUMN_WIDTH_MINUS1, STD_VIDEO_H265_CHROMA_QP_OFFSET_TILE_COLS_LIST_SIZE); }
     /** Unsafe version of {@link #column_width_minus1(int) column_width_minus1}. */
-    public static short ncolumn_width_minus1(long struct, int index) {
-        return memGetShort(struct + StdVideoH265PictureParameterSet.COLUMN_WIDTH_MINUS1 + check(index, STD_VIDEO_H265_CHROMA_QP_OFFSET_TILE_COLS_LIST_SIZE) * 2);
-    }
-    /** Unsafe version of {@link #row_height_minus1}. */
+    public static short ncolumn_width_minus1(long struct, int index) { return memGetShort(struct + StdVideoH265PictureParameterSet.COLUMN_WIDTH_MINUS1 + check(index, STD_VIDEO_H265_CHROMA_QP_OFFSET_TILE_COLS_LIST_SIZE) * 2); }
+    /** Unsafe version of {@link #row_height_minus1() row_height_minus1}. */
     public static ShortBuffer nrow_height_minus1(long struct) { return memShortBuffer(struct + StdVideoH265PictureParameterSet.ROW_HEIGHT_MINUS1, STD_VIDEO_H265_CHROMA_QP_OFFSET_TILE_ROWS_LIST_SIZE); }
     /** Unsafe version of {@link #row_height_minus1(int) row_height_minus1}. */
-    public static short nrow_height_minus1(long struct, int index) {
-        return memGetShort(struct + StdVideoH265PictureParameterSet.ROW_HEIGHT_MINUS1 + check(index, STD_VIDEO_H265_CHROMA_QP_OFFSET_TILE_ROWS_LIST_SIZE) * 2);
-    }
+    public static short nrow_height_minus1(long struct, int index) { return memGetShort(struct + StdVideoH265PictureParameterSet.ROW_HEIGHT_MINUS1 + check(index, STD_VIDEO_H265_CHROMA_QP_OFFSET_TILE_ROWS_LIST_SIZE) * 2); }
     static int nreserved3(long struct) { return memGetInt(struct + StdVideoH265PictureParameterSet.RESERVED3); }
-    /** Unsafe version of {@link #pScalingLists}. */
+    /** Unsafe version of {@link #pScalingLists() pScalingLists}. */
     public static StdVideoH265ScalingLists npScalingLists(long struct) { return StdVideoH265ScalingLists.create(memGetAddress(struct + StdVideoH265PictureParameterSet.PSCALINGLISTS)); }
-    /** Unsafe version of {@link #pPredictorPaletteEntries}. */
+    /** Unsafe version of {@link #pPredictorPaletteEntries() pPredictorPaletteEntries}. */
     public static StdVideoH265PredictorPaletteEntries npPredictorPaletteEntries(long struct) { return StdVideoH265PredictorPaletteEntries.create(memGetAddress(struct + StdVideoH265PictureParameterSet.PPREDICTORPALETTEENTRIES)); }
 
     /** Unsafe version of {@link #flags(StdVideoH265PpsFlags) flags}. */
@@ -717,22 +671,22 @@ public class StdVideoH265PictureParameterSet extends Struct<StdVideoH265PictureP
     public static void nchroma_qp_offset_list_len_minus1(long struct, byte value) { memPutByte(struct + StdVideoH265PictureParameterSet.CHROMA_QP_OFFSET_LIST_LEN_MINUS1, value); }
     /** Unsafe version of {@link #cb_qp_offset_list(ByteBuffer) cb_qp_offset_list}. */
     public static void ncb_qp_offset_list(long struct, ByteBuffer value) {
-        if (CHECKS) { checkGT(value, STD_VIDEO_H265_CHROMA_QP_OFFSET_LIST_SIZE); }
+        if (CHECKS) {
+            checkGT(value, STD_VIDEO_H265_CHROMA_QP_OFFSET_LIST_SIZE);
+        }
         memCopy(memAddress(value), struct + StdVideoH265PictureParameterSet.CB_QP_OFFSET_LIST, value.remaining() * 1);
     }
     /** Unsafe version of {@link #cb_qp_offset_list(int, byte) cb_qp_offset_list}. */
-    public static void ncb_qp_offset_list(long struct, int index, byte value) {
-        memPutByte(struct + StdVideoH265PictureParameterSet.CB_QP_OFFSET_LIST + check(index, STD_VIDEO_H265_CHROMA_QP_OFFSET_LIST_SIZE) * 1, value);
-    }
+    public static void ncb_qp_offset_list(long struct, int index, byte value) { memPutByte(struct + StdVideoH265PictureParameterSet.CB_QP_OFFSET_LIST + check(index, STD_VIDEO_H265_CHROMA_QP_OFFSET_LIST_SIZE) * 1, value); }
     /** Unsafe version of {@link #cr_qp_offset_list(ByteBuffer) cr_qp_offset_list}. */
     public static void ncr_qp_offset_list(long struct, ByteBuffer value) {
-        if (CHECKS) { checkGT(value, STD_VIDEO_H265_CHROMA_QP_OFFSET_LIST_SIZE); }
+        if (CHECKS) {
+            checkGT(value, STD_VIDEO_H265_CHROMA_QP_OFFSET_LIST_SIZE);
+        }
         memCopy(memAddress(value), struct + StdVideoH265PictureParameterSet.CR_QP_OFFSET_LIST, value.remaining() * 1);
     }
     /** Unsafe version of {@link #cr_qp_offset_list(int, byte) cr_qp_offset_list}. */
-    public static void ncr_qp_offset_list(long struct, int index, byte value) {
-        memPutByte(struct + StdVideoH265PictureParameterSet.CR_QP_OFFSET_LIST + check(index, STD_VIDEO_H265_CHROMA_QP_OFFSET_LIST_SIZE) * 1, value);
-    }
+    public static void ncr_qp_offset_list(long struct, int index, byte value) { memPutByte(struct + StdVideoH265PictureParameterSet.CR_QP_OFFSET_LIST + check(index, STD_VIDEO_H265_CHROMA_QP_OFFSET_LIST_SIZE) * 1, value); }
     /** Unsafe version of {@link #log2_sao_offset_scale_luma(byte) log2_sao_offset_scale_luma}. */
     public static void nlog2_sao_offset_scale_luma(long struct, byte value) { memPutByte(struct + StdVideoH265PictureParameterSet.LOG2_SAO_OFFSET_SCALE_LUMA, value); }
     /** Unsafe version of {@link #log2_sao_offset_scale_chroma(byte) log2_sao_offset_scale_chroma}. */
@@ -757,22 +711,22 @@ public class StdVideoH265PictureParameterSet extends Struct<StdVideoH265PictureP
     static void nreserved2(long struct, byte value) { memPutByte(struct + StdVideoH265PictureParameterSet.RESERVED2, value); }
     /** Unsafe version of {@link #column_width_minus1(ShortBuffer) column_width_minus1}. */
     public static void ncolumn_width_minus1(long struct, ShortBuffer value) {
-        if (CHECKS) { checkGT(value, STD_VIDEO_H265_CHROMA_QP_OFFSET_TILE_COLS_LIST_SIZE); }
+        if (CHECKS) {
+            checkGT(value, STD_VIDEO_H265_CHROMA_QP_OFFSET_TILE_COLS_LIST_SIZE);
+        }
         memCopy(memAddress(value), struct + StdVideoH265PictureParameterSet.COLUMN_WIDTH_MINUS1, value.remaining() * 2);
     }
     /** Unsafe version of {@link #column_width_minus1(int, short) column_width_minus1}. */
-    public static void ncolumn_width_minus1(long struct, int index, short value) {
-        memPutShort(struct + StdVideoH265PictureParameterSet.COLUMN_WIDTH_MINUS1 + check(index, STD_VIDEO_H265_CHROMA_QP_OFFSET_TILE_COLS_LIST_SIZE) * 2, value);
-    }
+    public static void ncolumn_width_minus1(long struct, int index, short value) { memPutShort(struct + StdVideoH265PictureParameterSet.COLUMN_WIDTH_MINUS1 + check(index, STD_VIDEO_H265_CHROMA_QP_OFFSET_TILE_COLS_LIST_SIZE) * 2, value); }
     /** Unsafe version of {@link #row_height_minus1(ShortBuffer) row_height_minus1}. */
     public static void nrow_height_minus1(long struct, ShortBuffer value) {
-        if (CHECKS) { checkGT(value, STD_VIDEO_H265_CHROMA_QP_OFFSET_TILE_ROWS_LIST_SIZE); }
+        if (CHECKS) {
+            checkGT(value, STD_VIDEO_H265_CHROMA_QP_OFFSET_TILE_ROWS_LIST_SIZE);
+        }
         memCopy(memAddress(value), struct + StdVideoH265PictureParameterSet.ROW_HEIGHT_MINUS1, value.remaining() * 2);
     }
     /** Unsafe version of {@link #row_height_minus1(int, short) row_height_minus1}. */
-    public static void nrow_height_minus1(long struct, int index, short value) {
-        memPutShort(struct + StdVideoH265PictureParameterSet.ROW_HEIGHT_MINUS1 + check(index, STD_VIDEO_H265_CHROMA_QP_OFFSET_TILE_ROWS_LIST_SIZE) * 2, value);
-    }
+    public static void nrow_height_minus1(long struct, int index, short value) { memPutShort(struct + StdVideoH265PictureParameterSet.ROW_HEIGHT_MINUS1 + check(index, STD_VIDEO_H265_CHROMA_QP_OFFSET_TILE_ROWS_LIST_SIZE) * 2, value); }
     static void nreserved3(long struct, int value) { memPutInt(struct + StdVideoH265PictureParameterSet.RESERVED3, value); }
     /** Unsafe version of {@link #pScalingLists(StdVideoH265ScalingLists) pScalingLists}. */
     public static void npScalingLists(long struct, StdVideoH265ScalingLists value) { memPutAddress(struct + StdVideoH265PictureParameterSet.PSCALINGLISTS, value.address()); }
@@ -835,113 +789,77 @@ public class StdVideoH265PictureParameterSet extends Struct<StdVideoH265PictureP
         /** @return a {@link StdVideoH265PpsFlags} view of the {@code flags} field. */
         public StdVideoH265PpsFlags flags() { return StdVideoH265PictureParameterSet.nflags(address()); }
         /** @return the value of the {@code pps_pic_parameter_set_id} field. */
-        @NativeType("uint8_t")
-        public byte pps_pic_parameter_set_id() { return StdVideoH265PictureParameterSet.npps_pic_parameter_set_id(address()); }
+        public @NativeType("uint8_t") byte pps_pic_parameter_set_id() { return StdVideoH265PictureParameterSet.npps_pic_parameter_set_id(address()); }
         /** @return the value of the {@code pps_seq_parameter_set_id} field. */
-        @NativeType("uint8_t")
-        public byte pps_seq_parameter_set_id() { return StdVideoH265PictureParameterSet.npps_seq_parameter_set_id(address()); }
+        public @NativeType("uint8_t") byte pps_seq_parameter_set_id() { return StdVideoH265PictureParameterSet.npps_seq_parameter_set_id(address()); }
         /** @return the value of the {@code sps_video_parameter_set_id} field. */
-        @NativeType("uint8_t")
-        public byte sps_video_parameter_set_id() { return StdVideoH265PictureParameterSet.nsps_video_parameter_set_id(address()); }
+        public @NativeType("uint8_t") byte sps_video_parameter_set_id() { return StdVideoH265PictureParameterSet.nsps_video_parameter_set_id(address()); }
         /** @return the value of the {@code num_extra_slice_header_bits} field. */
-        @NativeType("uint8_t")
-        public byte num_extra_slice_header_bits() { return StdVideoH265PictureParameterSet.nnum_extra_slice_header_bits(address()); }
+        public @NativeType("uint8_t") byte num_extra_slice_header_bits() { return StdVideoH265PictureParameterSet.nnum_extra_slice_header_bits(address()); }
         /** @return the value of the {@code num_ref_idx_l0_default_active_minus1} field. */
-        @NativeType("uint8_t")
-        public byte num_ref_idx_l0_default_active_minus1() { return StdVideoH265PictureParameterSet.nnum_ref_idx_l0_default_active_minus1(address()); }
+        public @NativeType("uint8_t") byte num_ref_idx_l0_default_active_minus1() { return StdVideoH265PictureParameterSet.nnum_ref_idx_l0_default_active_minus1(address()); }
         /** @return the value of the {@code num_ref_idx_l1_default_active_minus1} field. */
-        @NativeType("uint8_t")
-        public byte num_ref_idx_l1_default_active_minus1() { return StdVideoH265PictureParameterSet.nnum_ref_idx_l1_default_active_minus1(address()); }
+        public @NativeType("uint8_t") byte num_ref_idx_l1_default_active_minus1() { return StdVideoH265PictureParameterSet.nnum_ref_idx_l1_default_active_minus1(address()); }
         /** @return the value of the {@code init_qp_minus26} field. */
-        @NativeType("int8_t")
-        public byte init_qp_minus26() { return StdVideoH265PictureParameterSet.ninit_qp_minus26(address()); }
+        public @NativeType("int8_t") byte init_qp_minus26() { return StdVideoH265PictureParameterSet.ninit_qp_minus26(address()); }
         /** @return the value of the {@code diff_cu_qp_delta_depth} field. */
-        @NativeType("uint8_t")
-        public byte diff_cu_qp_delta_depth() { return StdVideoH265PictureParameterSet.ndiff_cu_qp_delta_depth(address()); }
+        public @NativeType("uint8_t") byte diff_cu_qp_delta_depth() { return StdVideoH265PictureParameterSet.ndiff_cu_qp_delta_depth(address()); }
         /** @return the value of the {@code pps_cb_qp_offset} field. */
-        @NativeType("int8_t")
-        public byte pps_cb_qp_offset() { return StdVideoH265PictureParameterSet.npps_cb_qp_offset(address()); }
+        public @NativeType("int8_t") byte pps_cb_qp_offset() { return StdVideoH265PictureParameterSet.npps_cb_qp_offset(address()); }
         /** @return the value of the {@code pps_cr_qp_offset} field. */
-        @NativeType("int8_t")
-        public byte pps_cr_qp_offset() { return StdVideoH265PictureParameterSet.npps_cr_qp_offset(address()); }
+        public @NativeType("int8_t") byte pps_cr_qp_offset() { return StdVideoH265PictureParameterSet.npps_cr_qp_offset(address()); }
         /** @return the value of the {@code pps_beta_offset_div2} field. */
-        @NativeType("int8_t")
-        public byte pps_beta_offset_div2() { return StdVideoH265PictureParameterSet.npps_beta_offset_div2(address()); }
+        public @NativeType("int8_t") byte pps_beta_offset_div2() { return StdVideoH265PictureParameterSet.npps_beta_offset_div2(address()); }
         /** @return the value of the {@code pps_tc_offset_div2} field. */
-        @NativeType("int8_t")
-        public byte pps_tc_offset_div2() { return StdVideoH265PictureParameterSet.npps_tc_offset_div2(address()); }
+        public @NativeType("int8_t") byte pps_tc_offset_div2() { return StdVideoH265PictureParameterSet.npps_tc_offset_div2(address()); }
         /** @return the value of the {@code log2_parallel_merge_level_minus2} field. */
-        @NativeType("uint8_t")
-        public byte log2_parallel_merge_level_minus2() { return StdVideoH265PictureParameterSet.nlog2_parallel_merge_level_minus2(address()); }
+        public @NativeType("uint8_t") byte log2_parallel_merge_level_minus2() { return StdVideoH265PictureParameterSet.nlog2_parallel_merge_level_minus2(address()); }
         /** @return the value of the {@code log2_max_transform_skip_block_size_minus2} field. */
-        @NativeType("uint8_t")
-        public byte log2_max_transform_skip_block_size_minus2() { return StdVideoH265PictureParameterSet.nlog2_max_transform_skip_block_size_minus2(address()); }
+        public @NativeType("uint8_t") byte log2_max_transform_skip_block_size_minus2() { return StdVideoH265PictureParameterSet.nlog2_max_transform_skip_block_size_minus2(address()); }
         /** @return the value of the {@code diff_cu_chroma_qp_offset_depth} field. */
-        @NativeType("uint8_t")
-        public byte diff_cu_chroma_qp_offset_depth() { return StdVideoH265PictureParameterSet.ndiff_cu_chroma_qp_offset_depth(address()); }
+        public @NativeType("uint8_t") byte diff_cu_chroma_qp_offset_depth() { return StdVideoH265PictureParameterSet.ndiff_cu_chroma_qp_offset_depth(address()); }
         /** @return the value of the {@code chroma_qp_offset_list_len_minus1} field. */
-        @NativeType("uint8_t")
-        public byte chroma_qp_offset_list_len_minus1() { return StdVideoH265PictureParameterSet.nchroma_qp_offset_list_len_minus1(address()); }
+        public @NativeType("uint8_t") byte chroma_qp_offset_list_len_minus1() { return StdVideoH265PictureParameterSet.nchroma_qp_offset_list_len_minus1(address()); }
         /** @return a {@link ByteBuffer} view of the {@code cb_qp_offset_list} field. */
-        @NativeType("int8_t[STD_VIDEO_H265_CHROMA_QP_OFFSET_LIST_SIZE]")
-        public ByteBuffer cb_qp_offset_list() { return StdVideoH265PictureParameterSet.ncb_qp_offset_list(address()); }
+        public @NativeType("int8_t[STD_VIDEO_H265_CHROMA_QP_OFFSET_LIST_SIZE]") ByteBuffer cb_qp_offset_list() { return StdVideoH265PictureParameterSet.ncb_qp_offset_list(address()); }
         /** @return the value at the specified index of the {@code cb_qp_offset_list} field. */
-        @NativeType("int8_t")
-        public byte cb_qp_offset_list(int index) { return StdVideoH265PictureParameterSet.ncb_qp_offset_list(address(), index); }
+        public @NativeType("int8_t") byte cb_qp_offset_list(int index) { return StdVideoH265PictureParameterSet.ncb_qp_offset_list(address(), index); }
         /** @return a {@link ByteBuffer} view of the {@code cr_qp_offset_list} field. */
-        @NativeType("int8_t[STD_VIDEO_H265_CHROMA_QP_OFFSET_LIST_SIZE]")
-        public ByteBuffer cr_qp_offset_list() { return StdVideoH265PictureParameterSet.ncr_qp_offset_list(address()); }
+        public @NativeType("int8_t[STD_VIDEO_H265_CHROMA_QP_OFFSET_LIST_SIZE]") ByteBuffer cr_qp_offset_list() { return StdVideoH265PictureParameterSet.ncr_qp_offset_list(address()); }
         /** @return the value at the specified index of the {@code cr_qp_offset_list} field. */
-        @NativeType("int8_t")
-        public byte cr_qp_offset_list(int index) { return StdVideoH265PictureParameterSet.ncr_qp_offset_list(address(), index); }
+        public @NativeType("int8_t") byte cr_qp_offset_list(int index) { return StdVideoH265PictureParameterSet.ncr_qp_offset_list(address(), index); }
         /** @return the value of the {@code log2_sao_offset_scale_luma} field. */
-        @NativeType("uint8_t")
-        public byte log2_sao_offset_scale_luma() { return StdVideoH265PictureParameterSet.nlog2_sao_offset_scale_luma(address()); }
+        public @NativeType("uint8_t") byte log2_sao_offset_scale_luma() { return StdVideoH265PictureParameterSet.nlog2_sao_offset_scale_luma(address()); }
         /** @return the value of the {@code log2_sao_offset_scale_chroma} field. */
-        @NativeType("uint8_t")
-        public byte log2_sao_offset_scale_chroma() { return StdVideoH265PictureParameterSet.nlog2_sao_offset_scale_chroma(address()); }
+        public @NativeType("uint8_t") byte log2_sao_offset_scale_chroma() { return StdVideoH265PictureParameterSet.nlog2_sao_offset_scale_chroma(address()); }
         /** @return the value of the {@code pps_act_y_qp_offset_plus5} field. */
-        @NativeType("int8_t")
-        public byte pps_act_y_qp_offset_plus5() { return StdVideoH265PictureParameterSet.npps_act_y_qp_offset_plus5(address()); }
+        public @NativeType("int8_t") byte pps_act_y_qp_offset_plus5() { return StdVideoH265PictureParameterSet.npps_act_y_qp_offset_plus5(address()); }
         /** @return the value of the {@code pps_act_cb_qp_offset_plus5} field. */
-        @NativeType("int8_t")
-        public byte pps_act_cb_qp_offset_plus5() { return StdVideoH265PictureParameterSet.npps_act_cb_qp_offset_plus5(address()); }
+        public @NativeType("int8_t") byte pps_act_cb_qp_offset_plus5() { return StdVideoH265PictureParameterSet.npps_act_cb_qp_offset_plus5(address()); }
         /** @return the value of the {@code pps_act_cr_qp_offset_plus3} field. */
-        @NativeType("int8_t")
-        public byte pps_act_cr_qp_offset_plus3() { return StdVideoH265PictureParameterSet.npps_act_cr_qp_offset_plus3(address()); }
+        public @NativeType("int8_t") byte pps_act_cr_qp_offset_plus3() { return StdVideoH265PictureParameterSet.npps_act_cr_qp_offset_plus3(address()); }
         /** @return the value of the {@code pps_num_palette_predictor_initializers} field. */
-        @NativeType("uint8_t")
-        public byte pps_num_palette_predictor_initializers() { return StdVideoH265PictureParameterSet.npps_num_palette_predictor_initializers(address()); }
+        public @NativeType("uint8_t") byte pps_num_palette_predictor_initializers() { return StdVideoH265PictureParameterSet.npps_num_palette_predictor_initializers(address()); }
         /** @return the value of the {@code luma_bit_depth_entry_minus8} field. */
-        @NativeType("uint8_t")
-        public byte luma_bit_depth_entry_minus8() { return StdVideoH265PictureParameterSet.nluma_bit_depth_entry_minus8(address()); }
+        public @NativeType("uint8_t") byte luma_bit_depth_entry_minus8() { return StdVideoH265PictureParameterSet.nluma_bit_depth_entry_minus8(address()); }
         /** @return the value of the {@code chroma_bit_depth_entry_minus8} field. */
-        @NativeType("uint8_t")
-        public byte chroma_bit_depth_entry_minus8() { return StdVideoH265PictureParameterSet.nchroma_bit_depth_entry_minus8(address()); }
+        public @NativeType("uint8_t") byte chroma_bit_depth_entry_minus8() { return StdVideoH265PictureParameterSet.nchroma_bit_depth_entry_minus8(address()); }
         /** @return the value of the {@code num_tile_columns_minus1} field. */
-        @NativeType("uint8_t")
-        public byte num_tile_columns_minus1() { return StdVideoH265PictureParameterSet.nnum_tile_columns_minus1(address()); }
+        public @NativeType("uint8_t") byte num_tile_columns_minus1() { return StdVideoH265PictureParameterSet.nnum_tile_columns_minus1(address()); }
         /** @return the value of the {@code num_tile_rows_minus1} field. */
-        @NativeType("uint8_t")
-        public byte num_tile_rows_minus1() { return StdVideoH265PictureParameterSet.nnum_tile_rows_minus1(address()); }
+        public @NativeType("uint8_t") byte num_tile_rows_minus1() { return StdVideoH265PictureParameterSet.nnum_tile_rows_minus1(address()); }
         /** @return a {@link ShortBuffer} view of the {@code column_width_minus1} field. */
-        @NativeType("uint16_t[STD_VIDEO_H265_CHROMA_QP_OFFSET_TILE_COLS_LIST_SIZE]")
-        public ShortBuffer column_width_minus1() { return StdVideoH265PictureParameterSet.ncolumn_width_minus1(address()); }
+        public @NativeType("uint16_t[STD_VIDEO_H265_CHROMA_QP_OFFSET_TILE_COLS_LIST_SIZE]") ShortBuffer column_width_minus1() { return StdVideoH265PictureParameterSet.ncolumn_width_minus1(address()); }
         /** @return the value at the specified index of the {@code column_width_minus1} field. */
-        @NativeType("uint16_t")
-        public short column_width_minus1(int index) { return StdVideoH265PictureParameterSet.ncolumn_width_minus1(address(), index); }
+        public @NativeType("uint16_t") short column_width_minus1(int index) { return StdVideoH265PictureParameterSet.ncolumn_width_minus1(address(), index); }
         /** @return a {@link ShortBuffer} view of the {@code row_height_minus1} field. */
-        @NativeType("uint16_t[STD_VIDEO_H265_CHROMA_QP_OFFSET_TILE_ROWS_LIST_SIZE]")
-        public ShortBuffer row_height_minus1() { return StdVideoH265PictureParameterSet.nrow_height_minus1(address()); }
+        public @NativeType("uint16_t[STD_VIDEO_H265_CHROMA_QP_OFFSET_TILE_ROWS_LIST_SIZE]") ShortBuffer row_height_minus1() { return StdVideoH265PictureParameterSet.nrow_height_minus1(address()); }
         /** @return the value at the specified index of the {@code row_height_minus1} field. */
-        @NativeType("uint16_t")
-        public short row_height_minus1(int index) { return StdVideoH265PictureParameterSet.nrow_height_minus1(address(), index); }
+        public @NativeType("uint16_t") short row_height_minus1(int index) { return StdVideoH265PictureParameterSet.nrow_height_minus1(address(), index); }
         /** @return a {@link StdVideoH265ScalingLists} view of the struct pointed to by the {@code pScalingLists} field. */
-        @NativeType("StdVideoH265ScalingLists const *")
-        public StdVideoH265ScalingLists pScalingLists() { return StdVideoH265PictureParameterSet.npScalingLists(address()); }
+        public @NativeType("StdVideoH265ScalingLists const *") StdVideoH265ScalingLists pScalingLists() { return StdVideoH265PictureParameterSet.npScalingLists(address()); }
         /** @return a {@link StdVideoH265PredictorPaletteEntries} view of the struct pointed to by the {@code pPredictorPaletteEntries} field. */
-        @NativeType("StdVideoH265PredictorPaletteEntries const *")
-        public StdVideoH265PredictorPaletteEntries pPredictorPaletteEntries() { return StdVideoH265PictureParameterSet.npPredictorPaletteEntries(address()); }
+        public @NativeType("StdVideoH265PredictorPaletteEntries const *") StdVideoH265PredictorPaletteEntries pPredictorPaletteEntries() { return StdVideoH265PictureParameterSet.npPredictorPaletteEntries(address()); }
 
         /** Copies the specified {@link StdVideoH265PpsFlags} to the {@code flags} field. */
         public StdVideoH265PictureParameterSet.Buffer flags(StdVideoH265PpsFlags value) { StdVideoH265PictureParameterSet.nflags(address(), value); return this; }

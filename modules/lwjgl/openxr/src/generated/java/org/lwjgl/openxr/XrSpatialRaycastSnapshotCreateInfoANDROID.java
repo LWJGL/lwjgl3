@@ -14,7 +14,6 @@ import org.lwjgl.system.*;
 
 import static org.lwjgl.system.Checks.*;
 import static org.lwjgl.system.MemoryUtil.*;
-import static org.lwjgl.system.MemoryStack.*;
 
 /**
  * <pre><code>
@@ -43,7 +42,7 @@ public class XrSpatialRaycastSnapshotCreateInfoANDROID extends Struct<XrSpatialR
         RAYCASTINFO;
 
     static {
-        Layout layout = __struct(
+        var layout = __struct(
             __member(4),
             __member(POINTER_SIZE),
             __member(4),
@@ -77,27 +76,23 @@ public class XrSpatialRaycastSnapshotCreateInfoANDROID extends Struct<XrSpatialR
      * <p>The created instance holds a strong reference to the container object.</p>
      */
     public XrSpatialRaycastSnapshotCreateInfoANDROID(ByteBuffer container) {
-        super(memAddress(container), __checkContainer(container, SIZEOF));
+        __checkContainer(container, SIZEOF);
+        super(memAddress(container), container);
     }
 
     @Override
     public int sizeof() { return SIZEOF; }
 
     /** @return the value of the {@code type} field. */
-    @NativeType("XrStructureType")
-    public int type() { return ntype(address()); }
+    public @NativeType("XrStructureType") int type() { return ntype(address()); }
     /** @return the value of the {@code next} field. */
-    @NativeType("void const *")
-    public long next() { return nnext(address()); }
+    public @NativeType("void const *") long next() { return nnext(address()); }
     /** @return the value of the {@code componentTypeCount} field. */
-    @NativeType("uint32_t")
-    public int componentTypeCount() { return ncomponentTypeCount(address()); }
+    public @NativeType("uint32_t") int componentTypeCount() { return ncomponentTypeCount(address()); }
     /** @return a {@link IntBuffer} view of the data pointed to by the {@code componentTypes} field. */
-    @NativeType("XrSpatialComponentTypeEXT const *")
-    public @Nullable IntBuffer componentTypes() { return ncomponentTypes(address()); }
+    public @Nullable @NativeType("XrSpatialComponentTypeEXT const *") IntBuffer componentTypes() { return ncomponentTypes(address()); }
     /** @return a {@link XrSpatialRaycastInfoANDROID} view of the struct pointed to by the {@code raycastInfo} field. */
-    @NativeType("XrSpatialRaycastInfoANDROID const *")
-    public XrSpatialRaycastInfoANDROID raycastInfo() { return nraycastInfo(address()); }
+    public @NativeType("XrSpatialRaycastInfoANDROID const *") XrSpatialRaycastInfoANDROID raycastInfo() { return nraycastInfo(address()); }
 
     /** Sets the specified value to the {@code type} field. */
     public XrSpatialRaycastSnapshotCreateInfoANDROID type(@NativeType("XrStructureType") int value) { ntype(address(), value); return this; }
@@ -125,7 +120,6 @@ public class XrSpatialRaycastSnapshotCreateInfoANDROID extends Struct<XrSpatialR
         componentTypeCount(componentTypeCount);
         componentTypes(componentTypes);
         raycastInfo(raycastInfo);
-
         return this;
     }
 
@@ -155,7 +149,7 @@ public class XrSpatialRaycastSnapshotCreateInfoANDROID extends Struct<XrSpatialR
 
     /** Returns a new {@code XrSpatialRaycastSnapshotCreateInfoANDROID} instance allocated with {@link BufferUtils}. */
     public static XrSpatialRaycastSnapshotCreateInfoANDROID create() {
-        ByteBuffer container = BufferUtils.createByteBuffer(SIZEOF);
+        var container = BufferUtils.createByteBuffer(SIZEOF);
         return new XrSpatialRaycastSnapshotCreateInfoANDROID(memAddress(container), container);
     }
 
@@ -193,7 +187,7 @@ public class XrSpatialRaycastSnapshotCreateInfoANDROID extends Struct<XrSpatialR
      * @param capacity the buffer capacity
      */
     public static XrSpatialRaycastSnapshotCreateInfoANDROID.Buffer create(int capacity) {
-        ByteBuffer container = __create(capacity, SIZEOF);
+        var container = __create(capacity, SIZEOF);
         return new Buffer(memAddress(container), container, -1, 0, capacity, capacity);
     }
 
@@ -252,15 +246,15 @@ public class XrSpatialRaycastSnapshotCreateInfoANDROID extends Struct<XrSpatialR
 
     // -----------------------------------
 
-    /** Unsafe version of {@link #type}. */
+    /** Unsafe version of {@link #type() type}. */
     public static int ntype(long struct) { return memGetInt(struct + XrSpatialRaycastSnapshotCreateInfoANDROID.TYPE); }
-    /** Unsafe version of {@link #next}. */
+    /** Unsafe version of {@link #next() next}. */
     public static long nnext(long struct) { return memGetAddress(struct + XrSpatialRaycastSnapshotCreateInfoANDROID.NEXT); }
-    /** Unsafe version of {@link #componentTypeCount}. */
+    /** Unsafe version of {@link #componentTypeCount() componentTypeCount}. */
     public static int ncomponentTypeCount(long struct) { return memGetInt(struct + XrSpatialRaycastSnapshotCreateInfoANDROID.COMPONENTTYPECOUNT); }
     /** Unsafe version of {@link #componentTypes() componentTypes}. */
     public static @Nullable IntBuffer ncomponentTypes(long struct) { return memIntBufferSafe(memGetAddress(struct + XrSpatialRaycastSnapshotCreateInfoANDROID.COMPONENTTYPES), ncomponentTypeCount(struct)); }
-    /** Unsafe version of {@link #raycastInfo}. */
+    /** Unsafe version of {@link #raycastInfo() raycastInfo}. */
     public static XrSpatialRaycastInfoANDROID nraycastInfo(long struct) { return XrSpatialRaycastInfoANDROID.create(memGetAddress(struct + XrSpatialRaycastSnapshotCreateInfoANDROID.RAYCASTINFO)); }
 
     /** Unsafe version of {@link #type(int) type}. */
@@ -270,7 +264,12 @@ public class XrSpatialRaycastSnapshotCreateInfoANDROID extends Struct<XrSpatialR
     /** Sets the specified value to the {@code componentTypeCount} field of the specified {@code struct}. */
     public static void ncomponentTypeCount(long struct, int value) { memPutInt(struct + XrSpatialRaycastSnapshotCreateInfoANDROID.COMPONENTTYPECOUNT, value); }
     /** Unsafe version of {@link #componentTypes(IntBuffer) componentTypes}. */
-    public static void ncomponentTypes(long struct, @Nullable IntBuffer value) { memPutAddress(struct + XrSpatialRaycastSnapshotCreateInfoANDROID.COMPONENTTYPES, memAddressSafe(value)); if (value != null) { ncomponentTypeCount(struct, value.remaining()); } }
+    public static void ncomponentTypes(long struct, @Nullable IntBuffer value) {
+        memPutAddress(struct + XrSpatialRaycastSnapshotCreateInfoANDROID.COMPONENTTYPES, memAddressSafe(value));
+        if (value != null) {
+            ncomponentTypeCount(struct, value.remaining());
+        }
+    }
     /** Unsafe version of {@link #raycastInfo(XrSpatialRaycastInfoANDROID) raycastInfo}. */
     public static void nraycastInfo(long struct, XrSpatialRaycastInfoANDROID value) { memPutAddress(struct + XrSpatialRaycastSnapshotCreateInfoANDROID.RAYCASTINFO, value.address()); }
 
@@ -280,7 +279,7 @@ public class XrSpatialRaycastSnapshotCreateInfoANDROID extends Struct<XrSpatialR
      * @param struct the struct to validate
      */
     public static void validate(long struct) {
-        long raycastInfo = memGetAddress(struct + XrSpatialRaycastSnapshotCreateInfoANDROID.RAYCASTINFO);
+        var raycastInfo = memGetAddress(struct + XrSpatialRaycastSnapshotCreateInfoANDROID.RAYCASTINFO);
         check(raycastInfo);
         XrSpatialRaycastInfoANDROID.validate(raycastInfo);
     }
@@ -329,20 +328,15 @@ public class XrSpatialRaycastSnapshotCreateInfoANDROID extends Struct<XrSpatialR
         }
 
         /** @return the value of the {@code type} field. */
-        @NativeType("XrStructureType")
-        public int type() { return XrSpatialRaycastSnapshotCreateInfoANDROID.ntype(address()); }
+        public @NativeType("XrStructureType") int type() { return XrSpatialRaycastSnapshotCreateInfoANDROID.ntype(address()); }
         /** @return the value of the {@code next} field. */
-        @NativeType("void const *")
-        public long next() { return XrSpatialRaycastSnapshotCreateInfoANDROID.nnext(address()); }
+        public @NativeType("void const *") long next() { return XrSpatialRaycastSnapshotCreateInfoANDROID.nnext(address()); }
         /** @return the value of the {@code componentTypeCount} field. */
-        @NativeType("uint32_t")
-        public int componentTypeCount() { return XrSpatialRaycastSnapshotCreateInfoANDROID.ncomponentTypeCount(address()); }
+        public @NativeType("uint32_t") int componentTypeCount() { return XrSpatialRaycastSnapshotCreateInfoANDROID.ncomponentTypeCount(address()); }
         /** @return a {@link IntBuffer} view of the data pointed to by the {@code componentTypes} field. */
-        @NativeType("XrSpatialComponentTypeEXT const *")
-        public @Nullable IntBuffer componentTypes() { return XrSpatialRaycastSnapshotCreateInfoANDROID.ncomponentTypes(address()); }
+        public @Nullable @NativeType("XrSpatialComponentTypeEXT const *") IntBuffer componentTypes() { return XrSpatialRaycastSnapshotCreateInfoANDROID.ncomponentTypes(address()); }
         /** @return a {@link XrSpatialRaycastInfoANDROID} view of the struct pointed to by the {@code raycastInfo} field. */
-        @NativeType("XrSpatialRaycastInfoANDROID const *")
-        public XrSpatialRaycastInfoANDROID raycastInfo() { return XrSpatialRaycastSnapshotCreateInfoANDROID.nraycastInfo(address()); }
+        public @NativeType("XrSpatialRaycastInfoANDROID const *") XrSpatialRaycastInfoANDROID raycastInfo() { return XrSpatialRaycastSnapshotCreateInfoANDROID.nraycastInfo(address()); }
 
         /** Sets the specified value to the {@code type} field. */
         public XrSpatialRaycastSnapshotCreateInfoANDROID.Buffer type(@NativeType("XrStructureType") int value) { XrSpatialRaycastSnapshotCreateInfoANDROID.ntype(address(), value); return this; }

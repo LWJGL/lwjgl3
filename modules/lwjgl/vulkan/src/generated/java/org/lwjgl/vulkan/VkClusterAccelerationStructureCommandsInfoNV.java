@@ -13,7 +13,6 @@ import org.lwjgl.*;
 import org.lwjgl.system.*;
 
 import static org.lwjgl.system.MemoryUtil.*;
-import static org.lwjgl.system.MemoryStack.*;
 
 /**
  * <pre><code>
@@ -55,7 +54,7 @@ public class VkClusterAccelerationStructureCommandsInfoNV extends Struct<VkClust
         VkClusterAccelerationStructureInputInfoNV.createSafe(NULL);
         VkStridedDeviceAddressRegionKHR.createSafe(NULL);
 
-        Layout layout = __struct(
+        var layout = __struct(
             __member(4),
             __member(POINTER_SIZE),
             __member(VkClusterAccelerationStructureInputInfoNV.SIZEOF, VkClusterAccelerationStructureInputInfoNV.ALIGNOF),
@@ -99,26 +98,23 @@ public class VkClusterAccelerationStructureCommandsInfoNV extends Struct<VkClust
      * <p>The created instance holds a strong reference to the container object.</p>
      */
     public VkClusterAccelerationStructureCommandsInfoNV(ByteBuffer container) {
-        super(memAddress(container), __checkContainer(container, SIZEOF));
+        __checkContainer(container, SIZEOF);
+        super(memAddress(container), container);
     }
 
     @Override
     public int sizeof() { return SIZEOF; }
 
     /** @return the value of the {@code sType} field. */
-    @NativeType("VkStructureType")
-    public int sType() { return nsType(address()); }
+    public @NativeType("VkStructureType") int sType() { return nsType(address()); }
     /** @return the value of the {@code pNext} field. */
-    @NativeType("void *")
-    public long pNext() { return npNext(address()); }
+    public @NativeType("void *") long pNext() { return npNext(address()); }
     /** @return a {@link VkClusterAccelerationStructureInputInfoNV} view of the {@code input} field. */
     public VkClusterAccelerationStructureInputInfoNV input() { return ninput(address()); }
     /** @return the value of the {@code dstImplicitData} field. */
-    @NativeType("VkDeviceAddress")
-    public long dstImplicitData() { return ndstImplicitData(address()); }
+    public @NativeType("VkDeviceAddress") long dstImplicitData() { return ndstImplicitData(address()); }
     /** @return the value of the {@code scratchData} field. */
-    @NativeType("VkDeviceAddress")
-    public long scratchData() { return nscratchData(address()); }
+    public @NativeType("VkDeviceAddress") long scratchData() { return nscratchData(address()); }
     /** @return a {@link VkStridedDeviceAddressRegionKHR} view of the {@code dstAddressesArray} field. */
     public VkStridedDeviceAddressRegionKHR dstAddressesArray() { return ndstAddressesArray(address()); }
     /** @return a {@link VkStridedDeviceAddressRegionKHR} view of the {@code dstSizesArray} field. */
@@ -126,11 +122,9 @@ public class VkClusterAccelerationStructureCommandsInfoNV extends Struct<VkClust
     /** @return a {@link VkStridedDeviceAddressRegionKHR} view of the {@code srcInfosArray} field. */
     public VkStridedDeviceAddressRegionKHR srcInfosArray() { return nsrcInfosArray(address()); }
     /** @return the value of the {@code srcInfosCount} field. */
-    @NativeType("VkDeviceAddress")
-    public long srcInfosCount() { return nsrcInfosCount(address()); }
+    public @NativeType("VkDeviceAddress") long srcInfosCount() { return nsrcInfosCount(address()); }
     /** @return the value of the {@code addressResolutionFlags} field. */
-    @NativeType("VkClusterAccelerationStructureAddressResolutionFlagsNV")
-    public int addressResolutionFlags() { return naddressResolutionFlags(address()); }
+    public @NativeType("VkClusterAccelerationStructureAddressResolutionFlagsNV") int addressResolutionFlags() { return naddressResolutionFlags(address()); }
 
     /** Sets the specified value to the {@code sType} field. */
     public VkClusterAccelerationStructureCommandsInfoNV sType(@NativeType("VkStructureType") int value) { nsType(address(), value); return this; }
@@ -186,7 +180,6 @@ public class VkClusterAccelerationStructureCommandsInfoNV extends Struct<VkClust
         srcInfosArray(srcInfosArray);
         srcInfosCount(srcInfosCount);
         addressResolutionFlags(addressResolutionFlags);
-
         return this;
     }
 
@@ -216,7 +209,7 @@ public class VkClusterAccelerationStructureCommandsInfoNV extends Struct<VkClust
 
     /** Returns a new {@code VkClusterAccelerationStructureCommandsInfoNV} instance allocated with {@link BufferUtils}. */
     public static VkClusterAccelerationStructureCommandsInfoNV create() {
-        ByteBuffer container = BufferUtils.createByteBuffer(SIZEOF);
+        var container = BufferUtils.createByteBuffer(SIZEOF);
         return new VkClusterAccelerationStructureCommandsInfoNV(memAddress(container), container);
     }
 
@@ -254,7 +247,7 @@ public class VkClusterAccelerationStructureCommandsInfoNV extends Struct<VkClust
      * @param capacity the buffer capacity
      */
     public static VkClusterAccelerationStructureCommandsInfoNV.Buffer create(int capacity) {
-        ByteBuffer container = __create(capacity, SIZEOF);
+        var container = __create(capacity, SIZEOF);
         return new Buffer(memAddress(container), container, -1, 0, capacity, capacity);
     }
 
@@ -313,25 +306,25 @@ public class VkClusterAccelerationStructureCommandsInfoNV extends Struct<VkClust
 
     // -----------------------------------
 
-    /** Unsafe version of {@link #sType}. */
+    /** Unsafe version of {@link #sType() sType}. */
     public static int nsType(long struct) { return memGetInt(struct + VkClusterAccelerationStructureCommandsInfoNV.STYPE); }
-    /** Unsafe version of {@link #pNext}. */
+    /** Unsafe version of {@link #pNext() pNext}. */
     public static long npNext(long struct) { return memGetAddress(struct + VkClusterAccelerationStructureCommandsInfoNV.PNEXT); }
-    /** Unsafe version of {@link #input}. */
+    /** Unsafe version of {@link #input() input}. */
     public static VkClusterAccelerationStructureInputInfoNV ninput(long struct) { return VkClusterAccelerationStructureInputInfoNV.create(struct + VkClusterAccelerationStructureCommandsInfoNV.INPUT); }
-    /** Unsafe version of {@link #dstImplicitData}. */
+    /** Unsafe version of {@link #dstImplicitData() dstImplicitData}. */
     public static long ndstImplicitData(long struct) { return memGetLong(struct + VkClusterAccelerationStructureCommandsInfoNV.DSTIMPLICITDATA); }
-    /** Unsafe version of {@link #scratchData}. */
+    /** Unsafe version of {@link #scratchData() scratchData}. */
     public static long nscratchData(long struct) { return memGetLong(struct + VkClusterAccelerationStructureCommandsInfoNV.SCRATCHDATA); }
-    /** Unsafe version of {@link #dstAddressesArray}. */
+    /** Unsafe version of {@link #dstAddressesArray() dstAddressesArray}. */
     public static VkStridedDeviceAddressRegionKHR ndstAddressesArray(long struct) { return VkStridedDeviceAddressRegionKHR.create(struct + VkClusterAccelerationStructureCommandsInfoNV.DSTADDRESSESARRAY); }
-    /** Unsafe version of {@link #dstSizesArray}. */
+    /** Unsafe version of {@link #dstSizesArray() dstSizesArray}. */
     public static VkStridedDeviceAddressRegionKHR ndstSizesArray(long struct) { return VkStridedDeviceAddressRegionKHR.create(struct + VkClusterAccelerationStructureCommandsInfoNV.DSTSIZESARRAY); }
-    /** Unsafe version of {@link #srcInfosArray}. */
+    /** Unsafe version of {@link #srcInfosArray() srcInfosArray}. */
     public static VkStridedDeviceAddressRegionKHR nsrcInfosArray(long struct) { return VkStridedDeviceAddressRegionKHR.create(struct + VkClusterAccelerationStructureCommandsInfoNV.SRCINFOSARRAY); }
-    /** Unsafe version of {@link #srcInfosCount}. */
+    /** Unsafe version of {@link #srcInfosCount() srcInfosCount}. */
     public static long nsrcInfosCount(long struct) { return memGetLong(struct + VkClusterAccelerationStructureCommandsInfoNV.SRCINFOSCOUNT); }
-    /** Unsafe version of {@link #addressResolutionFlags}. */
+    /** Unsafe version of {@link #addressResolutionFlags() addressResolutionFlags}. */
     public static int naddressResolutionFlags(long struct) { return memGetInt(struct + VkClusterAccelerationStructureCommandsInfoNV.ADDRESSRESOLUTIONFLAGS); }
 
     /** Unsafe version of {@link #sType(int) sType}. */
@@ -399,19 +392,15 @@ public class VkClusterAccelerationStructureCommandsInfoNV extends Struct<VkClust
         }
 
         /** @return the value of the {@code sType} field. */
-        @NativeType("VkStructureType")
-        public int sType() { return VkClusterAccelerationStructureCommandsInfoNV.nsType(address()); }
+        public @NativeType("VkStructureType") int sType() { return VkClusterAccelerationStructureCommandsInfoNV.nsType(address()); }
         /** @return the value of the {@code pNext} field. */
-        @NativeType("void *")
-        public long pNext() { return VkClusterAccelerationStructureCommandsInfoNV.npNext(address()); }
+        public @NativeType("void *") long pNext() { return VkClusterAccelerationStructureCommandsInfoNV.npNext(address()); }
         /** @return a {@link VkClusterAccelerationStructureInputInfoNV} view of the {@code input} field. */
         public VkClusterAccelerationStructureInputInfoNV input() { return VkClusterAccelerationStructureCommandsInfoNV.ninput(address()); }
         /** @return the value of the {@code dstImplicitData} field. */
-        @NativeType("VkDeviceAddress")
-        public long dstImplicitData() { return VkClusterAccelerationStructureCommandsInfoNV.ndstImplicitData(address()); }
+        public @NativeType("VkDeviceAddress") long dstImplicitData() { return VkClusterAccelerationStructureCommandsInfoNV.ndstImplicitData(address()); }
         /** @return the value of the {@code scratchData} field. */
-        @NativeType("VkDeviceAddress")
-        public long scratchData() { return VkClusterAccelerationStructureCommandsInfoNV.nscratchData(address()); }
+        public @NativeType("VkDeviceAddress") long scratchData() { return VkClusterAccelerationStructureCommandsInfoNV.nscratchData(address()); }
         /** @return a {@link VkStridedDeviceAddressRegionKHR} view of the {@code dstAddressesArray} field. */
         public VkStridedDeviceAddressRegionKHR dstAddressesArray() { return VkClusterAccelerationStructureCommandsInfoNV.ndstAddressesArray(address()); }
         /** @return a {@link VkStridedDeviceAddressRegionKHR} view of the {@code dstSizesArray} field. */
@@ -419,11 +408,9 @@ public class VkClusterAccelerationStructureCommandsInfoNV extends Struct<VkClust
         /** @return a {@link VkStridedDeviceAddressRegionKHR} view of the {@code srcInfosArray} field. */
         public VkStridedDeviceAddressRegionKHR srcInfosArray() { return VkClusterAccelerationStructureCommandsInfoNV.nsrcInfosArray(address()); }
         /** @return the value of the {@code srcInfosCount} field. */
-        @NativeType("VkDeviceAddress")
-        public long srcInfosCount() { return VkClusterAccelerationStructureCommandsInfoNV.nsrcInfosCount(address()); }
+        public @NativeType("VkDeviceAddress") long srcInfosCount() { return VkClusterAccelerationStructureCommandsInfoNV.nsrcInfosCount(address()); }
         /** @return the value of the {@code addressResolutionFlags} field. */
-        @NativeType("VkClusterAccelerationStructureAddressResolutionFlagsNV")
-        public int addressResolutionFlags() { return VkClusterAccelerationStructureCommandsInfoNV.naddressResolutionFlags(address()); }
+        public @NativeType("VkClusterAccelerationStructureAddressResolutionFlagsNV") int addressResolutionFlags() { return VkClusterAccelerationStructureCommandsInfoNV.naddressResolutionFlags(address()); }
 
         /** Sets the specified value to the {@code sType} field. */
         public VkClusterAccelerationStructureCommandsInfoNV.Buffer sType(@NativeType("VkStructureType") int value) { VkClusterAccelerationStructureCommandsInfoNV.nsType(address(), value); return this; }

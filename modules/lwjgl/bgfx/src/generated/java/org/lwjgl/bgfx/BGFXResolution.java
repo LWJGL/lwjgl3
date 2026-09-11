@@ -13,7 +13,6 @@ import org.lwjgl.*;
 import org.lwjgl.system.*;
 
 import static org.lwjgl.system.MemoryUtil.*;
-import static org.lwjgl.system.MemoryStack.*;
 
 /**
  * <pre>{@code
@@ -49,7 +48,7 @@ public class BGFXResolution extends Struct<BGFXResolution> implements NativeReso
         DEBUGTEXTSCALE;
 
     static {
-        Layout layout = __struct(
+        var layout = __struct(
             __member(4),
             __member(4),
             __member(4),
@@ -89,36 +88,29 @@ public class BGFXResolution extends Struct<BGFXResolution> implements NativeReso
      * <p>The created instance holds a strong reference to the container object.</p>
      */
     public BGFXResolution(ByteBuffer container) {
-        super(memAddress(container), __checkContainer(container, SIZEOF));
+        __checkContainer(container, SIZEOF);
+        super(memAddress(container), container);
     }
 
     @Override
     public int sizeof() { return SIZEOF; }
 
     /** @return the value of the {@code formatColor} field. */
-    @NativeType("bgfx_texture_format_t")
-    public int formatColor() { return nformatColor(address()); }
+    public @NativeType("bgfx_texture_format_t") int formatColor() { return nformatColor(address()); }
     /** @return the value of the {@code formatDepthStencil} field. */
-    @NativeType("bgfx_texture_format_t")
-    public int formatDepthStencil() { return nformatDepthStencil(address()); }
+    public @NativeType("bgfx_texture_format_t") int formatDepthStencil() { return nformatDepthStencil(address()); }
     /** @return the value of the {@code width} field. */
-    @NativeType("uint32_t")
-    public int width() { return nwidth(address()); }
+    public @NativeType("uint32_t") int width() { return nwidth(address()); }
     /** @return the value of the {@code height} field. */
-    @NativeType("uint32_t")
-    public int height() { return nheight(address()); }
+    public @NativeType("uint32_t") int height() { return nheight(address()); }
     /** @return the value of the {@code reset} field. */
-    @NativeType("uint32_t")
-    public int reset() { return nreset(address()); }
+    public @NativeType("uint32_t") int reset() { return nreset(address()); }
     /** @return the value of the {@code numBackBuffers} field. */
-    @NativeType("uint8_t")
-    public byte numBackBuffers() { return nnumBackBuffers(address()); }
+    public @NativeType("uint8_t") byte numBackBuffers() { return nnumBackBuffers(address()); }
     /** @return the value of the {@code maxFrameLatency} field. */
-    @NativeType("uint8_t")
-    public byte maxFrameLatency() { return nmaxFrameLatency(address()); }
+    public @NativeType("uint8_t") byte maxFrameLatency() { return nmaxFrameLatency(address()); }
     /** @return the value of the {@code debugTextScale} field. */
-    @NativeType("uint8_t")
-    public byte debugTextScale() { return ndebugTextScale(address()); }
+    public @NativeType("uint8_t") byte debugTextScale() { return ndebugTextScale(address()); }
 
     /** Sets the specified value to the {@code formatColor} field. */
     public BGFXResolution formatColor(@NativeType("bgfx_texture_format_t") int value) { nformatColor(address(), value); return this; }
@@ -156,7 +148,6 @@ public class BGFXResolution extends Struct<BGFXResolution> implements NativeReso
         numBackBuffers(numBackBuffers);
         maxFrameLatency(maxFrameLatency);
         debugTextScale(debugTextScale);
-
         return this;
     }
 
@@ -186,7 +177,7 @@ public class BGFXResolution extends Struct<BGFXResolution> implements NativeReso
 
     /** Returns a new {@code BGFXResolution} instance allocated with {@link BufferUtils}. */
     public static BGFXResolution create() {
-        ByteBuffer container = BufferUtils.createByteBuffer(SIZEOF);
+        var container = BufferUtils.createByteBuffer(SIZEOF);
         return new BGFXResolution(memAddress(container), container);
     }
 
@@ -220,21 +211,21 @@ public class BGFXResolution extends Struct<BGFXResolution> implements NativeReso
 
     // -----------------------------------
 
-    /** Unsafe version of {@link #formatColor}. */
+    /** Unsafe version of {@link #formatColor() formatColor}. */
     public static int nformatColor(long struct) { return memGetInt(struct + BGFXResolution.FORMATCOLOR); }
-    /** Unsafe version of {@link #formatDepthStencil}. */
+    /** Unsafe version of {@link #formatDepthStencil() formatDepthStencil}. */
     public static int nformatDepthStencil(long struct) { return memGetInt(struct + BGFXResolution.FORMATDEPTHSTENCIL); }
-    /** Unsafe version of {@link #width}. */
+    /** Unsafe version of {@link #width() width}. */
     public static int nwidth(long struct) { return memGetInt(struct + BGFXResolution.WIDTH); }
-    /** Unsafe version of {@link #height}. */
+    /** Unsafe version of {@link #height() height}. */
     public static int nheight(long struct) { return memGetInt(struct + BGFXResolution.HEIGHT); }
-    /** Unsafe version of {@link #reset}. */
+    /** Unsafe version of {@link #reset() reset}. */
     public static int nreset(long struct) { return memGetInt(struct + BGFXResolution.RESET); }
-    /** Unsafe version of {@link #numBackBuffers}. */
+    /** Unsafe version of {@link #numBackBuffers() numBackBuffers}. */
     public static byte nnumBackBuffers(long struct) { return memGetByte(struct + BGFXResolution.NUMBACKBUFFERS); }
-    /** Unsafe version of {@link #maxFrameLatency}. */
+    /** Unsafe version of {@link #maxFrameLatency() maxFrameLatency}. */
     public static byte nmaxFrameLatency(long struct) { return memGetByte(struct + BGFXResolution.MAXFRAMELATENCY); }
-    /** Unsafe version of {@link #debugTextScale}. */
+    /** Unsafe version of {@link #debugTextScale() debugTextScale}. */
     public static byte ndebugTextScale(long struct) { return memGetByte(struct + BGFXResolution.DEBUGTEXTSCALE); }
 
     /** Unsafe version of {@link #formatColor(int) formatColor}. */

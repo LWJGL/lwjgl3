@@ -13,7 +13,6 @@ import org.lwjgl.*;
 import org.lwjgl.system.*;
 
 import static org.lwjgl.system.MemoryUtil.*;
-import static org.lwjgl.system.MemoryStack.*;
 
 /**
  * <pre>{@code
@@ -58,7 +57,7 @@ public class ktxVulkanTexture extends Struct<ktxVulkanTexture> implements Native
         ALLOCATIONID;
 
     static {
-        Layout layout = __struct(
+        var layout = __struct(
             __member(POINTER_SIZE),
             __member(POINTER_SIZE),
             __member(8),
@@ -108,51 +107,39 @@ public class ktxVulkanTexture extends Struct<ktxVulkanTexture> implements Native
      * <p>The created instance holds a strong reference to the container object.</p>
      */
     public ktxVulkanTexture(ByteBuffer container) {
-        super(memAddress(container), __checkContainer(container, SIZEOF));
+        __checkContainer(container, SIZEOF);
+        super(memAddress(container), container);
     }
 
     @Override
     public int sizeof() { return SIZEOF; }
 
     /** @return the value of the {@code vkDestroyImage} field. */
-    @NativeType("PFN_vkDestroyImage")
-    public long vkDestroyImage() { return nvkDestroyImage(address()); }
+    public @NativeType("PFN_vkDestroyImage") long vkDestroyImage() { return nvkDestroyImage(address()); }
     /** @return the value of the {@code vkFreeMemory} field. */
-    @NativeType("PFN_vkFreeMemory")
-    public long vkFreeMemory() { return nvkFreeMemory(address()); }
+    public @NativeType("PFN_vkFreeMemory") long vkFreeMemory() { return nvkFreeMemory(address()); }
     /** @return the value of the {@code image} field. */
-    @NativeType("VkImage")
-    public long image() { return nimage(address()); }
+    public @NativeType("VkImage") long image() { return nimage(address()); }
     /** @return the value of the {@code imageFormat} field. */
-    @NativeType("VkFormat")
-    public int imageFormat() { return nimageFormat(address()); }
+    public @NativeType("VkFormat") int imageFormat() { return nimageFormat(address()); }
     /** @return the value of the {@code imageLayout} field. */
-    @NativeType("VkImageLayout")
-    public int imageLayout() { return nimageLayout(address()); }
+    public @NativeType("VkImageLayout") int imageLayout() { return nimageLayout(address()); }
     /** @return the value of the {@code deviceMemory} field. */
-    @NativeType("VkDeviceMemory")
-    public long deviceMemory() { return ndeviceMemory(address()); }
+    public @NativeType("VkDeviceMemory") long deviceMemory() { return ndeviceMemory(address()); }
     /** @return the value of the {@code viewType} field. */
-    @NativeType("VkImageViewType")
-    public int viewType() { return nviewType(address()); }
+    public @NativeType("VkImageViewType") int viewType() { return nviewType(address()); }
     /** @return the value of the {@code width} field. */
-    @NativeType("uint32_t")
-    public int width() { return nwidth(address()); }
+    public @NativeType("uint32_t") int width() { return nwidth(address()); }
     /** @return the value of the {@code height} field. */
-    @NativeType("uint32_t")
-    public int height() { return nheight(address()); }
+    public @NativeType("uint32_t") int height() { return nheight(address()); }
     /** @return the value of the {@code depth} field. */
-    @NativeType("uint32_t")
-    public int depth() { return ndepth(address()); }
+    public @NativeType("uint32_t") int depth() { return ndepth(address()); }
     /** @return the value of the {@code levelCount} field. */
-    @NativeType("uint32_t")
-    public int levelCount() { return nlevelCount(address()); }
+    public @NativeType("uint32_t") int levelCount() { return nlevelCount(address()); }
     /** @return the value of the {@code layerCount} field. */
-    @NativeType("uint32_t")
-    public int layerCount() { return nlayerCount(address()); }
+    public @NativeType("uint32_t") int layerCount() { return nlayerCount(address()); }
     /** @return the value of the {@code allocationId} field. */
-    @NativeType("uint64_t")
-    public long allocationId() { return nallocationId(address()); }
+    public @NativeType("uint64_t") long allocationId() { return nallocationId(address()); }
 
     // -----------------------------------
 
@@ -168,7 +155,7 @@ public class ktxVulkanTexture extends Struct<ktxVulkanTexture> implements Native
 
     /** Returns a new {@code ktxVulkanTexture} instance allocated with {@link BufferUtils}. */
     public static ktxVulkanTexture create() {
-        ByteBuffer container = BufferUtils.createByteBuffer(SIZEOF);
+        var container = BufferUtils.createByteBuffer(SIZEOF);
         return new ktxVulkanTexture(memAddress(container), container);
     }
 
@@ -206,7 +193,7 @@ public class ktxVulkanTexture extends Struct<ktxVulkanTexture> implements Native
      * @param capacity the buffer capacity
      */
     public static ktxVulkanTexture.Buffer create(int capacity) {
-        ByteBuffer container = __create(capacity, SIZEOF);
+        var container = __create(capacity, SIZEOF);
         return new Buffer(memAddress(container), container, -1, 0, capacity, capacity);
     }
 
@@ -265,31 +252,31 @@ public class ktxVulkanTexture extends Struct<ktxVulkanTexture> implements Native
 
     // -----------------------------------
 
-    /** Unsafe version of {@link #vkDestroyImage}. */
+    /** Unsafe version of {@link #vkDestroyImage() vkDestroyImage}. */
     public static long nvkDestroyImage(long struct) { return memGetAddress(struct + ktxVulkanTexture.VKDESTROYIMAGE); }
-    /** Unsafe version of {@link #vkFreeMemory}. */
+    /** Unsafe version of {@link #vkFreeMemory() vkFreeMemory}. */
     public static long nvkFreeMemory(long struct) { return memGetAddress(struct + ktxVulkanTexture.VKFREEMEMORY); }
-    /** Unsafe version of {@link #image}. */
+    /** Unsafe version of {@link #image() image}. */
     public static long nimage(long struct) { return memGetLong(struct + ktxVulkanTexture.IMAGE); }
-    /** Unsafe version of {@link #imageFormat}. */
+    /** Unsafe version of {@link #imageFormat() imageFormat}. */
     public static int nimageFormat(long struct) { return memGetInt(struct + ktxVulkanTexture.IMAGEFORMAT); }
-    /** Unsafe version of {@link #imageLayout}. */
+    /** Unsafe version of {@link #imageLayout() imageLayout}. */
     public static int nimageLayout(long struct) { return memGetInt(struct + ktxVulkanTexture.IMAGELAYOUT); }
-    /** Unsafe version of {@link #deviceMemory}. */
+    /** Unsafe version of {@link #deviceMemory() deviceMemory}. */
     public static long ndeviceMemory(long struct) { return memGetLong(struct + ktxVulkanTexture.DEVICEMEMORY); }
-    /** Unsafe version of {@link #viewType}. */
+    /** Unsafe version of {@link #viewType() viewType}. */
     public static int nviewType(long struct) { return memGetInt(struct + ktxVulkanTexture.VIEWTYPE); }
-    /** Unsafe version of {@link #width}. */
+    /** Unsafe version of {@link #width() width}. */
     public static int nwidth(long struct) { return memGetInt(struct + ktxVulkanTexture.WIDTH); }
-    /** Unsafe version of {@link #height}. */
+    /** Unsafe version of {@link #height() height}. */
     public static int nheight(long struct) { return memGetInt(struct + ktxVulkanTexture.HEIGHT); }
-    /** Unsafe version of {@link #depth}. */
+    /** Unsafe version of {@link #depth() depth}. */
     public static int ndepth(long struct) { return memGetInt(struct + ktxVulkanTexture.DEPTH); }
-    /** Unsafe version of {@link #levelCount}. */
+    /** Unsafe version of {@link #levelCount() levelCount}. */
     public static int nlevelCount(long struct) { return memGetInt(struct + ktxVulkanTexture.LEVELCOUNT); }
-    /** Unsafe version of {@link #layerCount}. */
+    /** Unsafe version of {@link #layerCount() layerCount}. */
     public static int nlayerCount(long struct) { return memGetInt(struct + ktxVulkanTexture.LAYERCOUNT); }
-    /** Unsafe version of {@link #allocationId}. */
+    /** Unsafe version of {@link #allocationId() allocationId}. */
     public static long nallocationId(long struct) { return memGetLong(struct + ktxVulkanTexture.ALLOCATIONID); }
 
     // -----------------------------------
@@ -336,44 +323,31 @@ public class ktxVulkanTexture extends Struct<ktxVulkanTexture> implements Native
         }
 
         /** @return the value of the {@code vkDestroyImage} field. */
-        @NativeType("PFN_vkDestroyImage")
-        public long vkDestroyImage() { return ktxVulkanTexture.nvkDestroyImage(address()); }
+        public @NativeType("PFN_vkDestroyImage") long vkDestroyImage() { return ktxVulkanTexture.nvkDestroyImage(address()); }
         /** @return the value of the {@code vkFreeMemory} field. */
-        @NativeType("PFN_vkFreeMemory")
-        public long vkFreeMemory() { return ktxVulkanTexture.nvkFreeMemory(address()); }
+        public @NativeType("PFN_vkFreeMemory") long vkFreeMemory() { return ktxVulkanTexture.nvkFreeMemory(address()); }
         /** @return the value of the {@code image} field. */
-        @NativeType("VkImage")
-        public long image() { return ktxVulkanTexture.nimage(address()); }
+        public @NativeType("VkImage") long image() { return ktxVulkanTexture.nimage(address()); }
         /** @return the value of the {@code imageFormat} field. */
-        @NativeType("VkFormat")
-        public int imageFormat() { return ktxVulkanTexture.nimageFormat(address()); }
+        public @NativeType("VkFormat") int imageFormat() { return ktxVulkanTexture.nimageFormat(address()); }
         /** @return the value of the {@code imageLayout} field. */
-        @NativeType("VkImageLayout")
-        public int imageLayout() { return ktxVulkanTexture.nimageLayout(address()); }
+        public @NativeType("VkImageLayout") int imageLayout() { return ktxVulkanTexture.nimageLayout(address()); }
         /** @return the value of the {@code deviceMemory} field. */
-        @NativeType("VkDeviceMemory")
-        public long deviceMemory() { return ktxVulkanTexture.ndeviceMemory(address()); }
+        public @NativeType("VkDeviceMemory") long deviceMemory() { return ktxVulkanTexture.ndeviceMemory(address()); }
         /** @return the value of the {@code viewType} field. */
-        @NativeType("VkImageViewType")
-        public int viewType() { return ktxVulkanTexture.nviewType(address()); }
+        public @NativeType("VkImageViewType") int viewType() { return ktxVulkanTexture.nviewType(address()); }
         /** @return the value of the {@code width} field. */
-        @NativeType("uint32_t")
-        public int width() { return ktxVulkanTexture.nwidth(address()); }
+        public @NativeType("uint32_t") int width() { return ktxVulkanTexture.nwidth(address()); }
         /** @return the value of the {@code height} field. */
-        @NativeType("uint32_t")
-        public int height() { return ktxVulkanTexture.nheight(address()); }
+        public @NativeType("uint32_t") int height() { return ktxVulkanTexture.nheight(address()); }
         /** @return the value of the {@code depth} field. */
-        @NativeType("uint32_t")
-        public int depth() { return ktxVulkanTexture.ndepth(address()); }
+        public @NativeType("uint32_t") int depth() { return ktxVulkanTexture.ndepth(address()); }
         /** @return the value of the {@code levelCount} field. */
-        @NativeType("uint32_t")
-        public int levelCount() { return ktxVulkanTexture.nlevelCount(address()); }
+        public @NativeType("uint32_t") int levelCount() { return ktxVulkanTexture.nlevelCount(address()); }
         /** @return the value of the {@code layerCount} field. */
-        @NativeType("uint32_t")
-        public int layerCount() { return ktxVulkanTexture.nlayerCount(address()); }
+        public @NativeType("uint32_t") int layerCount() { return ktxVulkanTexture.nlayerCount(address()); }
         /** @return the value of the {@code allocationId} field. */
-        @NativeType("uint64_t")
-        public long allocationId() { return ktxVulkanTexture.nallocationId(address()); }
+        public @NativeType("uint64_t") long allocationId() { return ktxVulkanTexture.nallocationId(address()); }
 
     }
 

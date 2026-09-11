@@ -11,9 +11,11 @@ import java.nio.*;
 
 import org.lwjgl.*;
 import org.lwjgl.system.*;
+import org.lwjgl.system.Struct;
+import org.lwjgl.system.ffm.*;
 
 import static org.lwjgl.system.MemoryUtil.*;
-import static org.lwjgl.system.MemoryStack.*;
+import static org.lwjgl.system.ffm.FFM.*;
 
 /**
  * <pre>{@code
@@ -37,7 +39,7 @@ public class MeshoptVertexFetchStatistics extends Struct<MeshoptVertexFetchStati
         OVERFETCH;
 
     static {
-        Layout layout = __struct(
+        var layout = __struct(
             __member(4),
             __member(4)
         );
@@ -48,6 +50,15 @@ public class MeshoptVertexFetchStatistics extends Struct<MeshoptVertexFetchStati
         BYTES_FETCHED = layout.offsetof(0);
         OVERFETCH = layout.offsetof(1);
     }
+
+    /** Native layout model for by-value calls. */
+    public interface FFM {}
+
+    /** The FFM binder for this struct. */
+    public static final StructBinder<FFM> $ = ffmStruct(FFM.class, MeshOptimizer.LazyInit.BINDER_CONFIG)
+        .m("bytes_fetched", uint32_t)
+        .m("overfetch", float32)
+        .build();
 
     protected MeshoptVertexFetchStatistics(long address, @Nullable ByteBuffer container) {
         super(address, container);
@@ -65,15 +76,15 @@ public class MeshoptVertexFetchStatistics extends Struct<MeshoptVertexFetchStati
      * <p>The created instance holds a strong reference to the container object.</p>
      */
     public MeshoptVertexFetchStatistics(ByteBuffer container) {
-        super(memAddress(container), __checkContainer(container, SIZEOF));
+        __checkContainer(container, SIZEOF);
+        super(memAddress(container), container);
     }
 
     @Override
     public int sizeof() { return SIZEOF; }
 
     /** @return the value of the {@code bytes_fetched} field. */
-    @NativeType("unsigned int")
-    public int bytes_fetched() { return nbytes_fetched(address()); }
+    public @NativeType("unsigned int") int bytes_fetched() { return nbytes_fetched(address()); }
     /** @return the value of the {@code overfetch} field. */
     public float overfetch() { return noverfetch(address()); }
 
@@ -91,7 +102,7 @@ public class MeshoptVertexFetchStatistics extends Struct<MeshoptVertexFetchStati
 
     /** Returns a new {@code MeshoptVertexFetchStatistics} instance allocated with {@link BufferUtils}. */
     public static MeshoptVertexFetchStatistics create() {
-        ByteBuffer container = BufferUtils.createByteBuffer(SIZEOF);
+        var container = BufferUtils.createByteBuffer(SIZEOF);
         return new MeshoptVertexFetchStatistics(memAddress(container), container);
     }
 
@@ -129,7 +140,7 @@ public class MeshoptVertexFetchStatistics extends Struct<MeshoptVertexFetchStati
      * @param capacity the buffer capacity
      */
     public static MeshoptVertexFetchStatistics.Buffer create(int capacity) {
-        ByteBuffer container = __create(capacity, SIZEOF);
+        var container = __create(capacity, SIZEOF);
         return new Buffer(memAddress(container), container, -1, 0, capacity, capacity);
     }
 
@@ -188,9 +199,9 @@ public class MeshoptVertexFetchStatistics extends Struct<MeshoptVertexFetchStati
 
     // -----------------------------------
 
-    /** Unsafe version of {@link #bytes_fetched}. */
+    /** Unsafe version of {@link #bytes_fetched() bytes_fetched}. */
     public static int nbytes_fetched(long struct) { return memGetInt(struct + MeshoptVertexFetchStatistics.BYTES_FETCHED); }
-    /** Unsafe version of {@link #overfetch}. */
+    /** Unsafe version of {@link #overfetch() overfetch}. */
     public static float noverfetch(long struct) { return memGetFloat(struct + MeshoptVertexFetchStatistics.OVERFETCH); }
 
     // -----------------------------------
@@ -237,8 +248,7 @@ public class MeshoptVertexFetchStatistics extends Struct<MeshoptVertexFetchStati
         }
 
         /** @return the value of the {@code bytes_fetched} field. */
-        @NativeType("unsigned int")
-        public int bytes_fetched() { return MeshoptVertexFetchStatistics.nbytes_fetched(address()); }
+        public @NativeType("unsigned int") int bytes_fetched() { return MeshoptVertexFetchStatistics.nbytes_fetched(address()); }
         /** @return the value of the {@code overfetch} field. */
         public float overfetch() { return MeshoptVertexFetchStatistics.noverfetch(address()); }
 

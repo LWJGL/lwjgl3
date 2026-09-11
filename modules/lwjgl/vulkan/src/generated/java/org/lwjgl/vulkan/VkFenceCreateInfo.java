@@ -13,7 +13,6 @@ import org.lwjgl.*;
 import org.lwjgl.system.*;
 
 import static org.lwjgl.system.MemoryUtil.*;
-import static org.lwjgl.system.MemoryStack.*;
 
 /**
  * <pre>{@code
@@ -38,7 +37,7 @@ public class VkFenceCreateInfo extends Struct<VkFenceCreateInfo> implements Nati
         FLAGS;
 
     static {
-        Layout layout = __struct(
+        var layout = __struct(
             __member(4),
             __member(POINTER_SIZE),
             __member(4)
@@ -68,21 +67,19 @@ public class VkFenceCreateInfo extends Struct<VkFenceCreateInfo> implements Nati
      * <p>The created instance holds a strong reference to the container object.</p>
      */
     public VkFenceCreateInfo(ByteBuffer container) {
-        super(memAddress(container), __checkContainer(container, SIZEOF));
+        __checkContainer(container, SIZEOF);
+        super(memAddress(container), container);
     }
 
     @Override
     public int sizeof() { return SIZEOF; }
 
     /** @return the value of the {@code sType} field. */
-    @NativeType("VkStructureType")
-    public int sType() { return nsType(address()); }
+    public @NativeType("VkStructureType") int sType() { return nsType(address()); }
     /** @return the value of the {@code pNext} field. */
-    @NativeType("void const *")
-    public long pNext() { return npNext(address()); }
+    public @NativeType("void const *") long pNext() { return npNext(address()); }
     /** @return the value of the {@code flags} field. */
-    @NativeType("VkFenceCreateFlags")
-    public int flags() { return nflags(address()); }
+    public @NativeType("VkFenceCreateFlags") int flags() { return nflags(address()); }
 
     /** Sets the specified value to the {@code sType} field. */
     public VkFenceCreateInfo sType(@NativeType("VkStructureType") int value) { nsType(address(), value); return this; }
@@ -108,7 +105,6 @@ public class VkFenceCreateInfo extends Struct<VkFenceCreateInfo> implements Nati
         sType(sType);
         pNext(pNext);
         flags(flags);
-
         return this;
     }
 
@@ -138,7 +134,7 @@ public class VkFenceCreateInfo extends Struct<VkFenceCreateInfo> implements Nati
 
     /** Returns a new {@code VkFenceCreateInfo} instance allocated with {@link BufferUtils}. */
     public static VkFenceCreateInfo create() {
-        ByteBuffer container = BufferUtils.createByteBuffer(SIZEOF);
+        var container = BufferUtils.createByteBuffer(SIZEOF);
         return new VkFenceCreateInfo(memAddress(container), container);
     }
 
@@ -176,7 +172,7 @@ public class VkFenceCreateInfo extends Struct<VkFenceCreateInfo> implements Nati
      * @param capacity the buffer capacity
      */
     public static VkFenceCreateInfo.Buffer create(int capacity) {
-        ByteBuffer container = __create(capacity, SIZEOF);
+        var container = __create(capacity, SIZEOF);
         return new Buffer(memAddress(container), container, -1, 0, capacity, capacity);
     }
 
@@ -235,11 +231,11 @@ public class VkFenceCreateInfo extends Struct<VkFenceCreateInfo> implements Nati
 
     // -----------------------------------
 
-    /** Unsafe version of {@link #sType}. */
+    /** Unsafe version of {@link #sType() sType}. */
     public static int nsType(long struct) { return memGetInt(struct + VkFenceCreateInfo.STYPE); }
-    /** Unsafe version of {@link #pNext}. */
+    /** Unsafe version of {@link #pNext() pNext}. */
     public static long npNext(long struct) { return memGetAddress(struct + VkFenceCreateInfo.PNEXT); }
-    /** Unsafe version of {@link #flags}. */
+    /** Unsafe version of {@link #flags() flags}. */
     public static int nflags(long struct) { return memGetInt(struct + VkFenceCreateInfo.FLAGS); }
 
     /** Unsafe version of {@link #sType(int) sType}. */
@@ -293,14 +289,11 @@ public class VkFenceCreateInfo extends Struct<VkFenceCreateInfo> implements Nati
         }
 
         /** @return the value of the {@code sType} field. */
-        @NativeType("VkStructureType")
-        public int sType() { return VkFenceCreateInfo.nsType(address()); }
+        public @NativeType("VkStructureType") int sType() { return VkFenceCreateInfo.nsType(address()); }
         /** @return the value of the {@code pNext} field. */
-        @NativeType("void const *")
-        public long pNext() { return VkFenceCreateInfo.npNext(address()); }
+        public @NativeType("void const *") long pNext() { return VkFenceCreateInfo.npNext(address()); }
         /** @return the value of the {@code flags} field. */
-        @NativeType("VkFenceCreateFlags")
-        public int flags() { return VkFenceCreateInfo.nflags(address()); }
+        public @NativeType("VkFenceCreateFlags") int flags() { return VkFenceCreateInfo.nflags(address()); }
 
         /** Sets the specified value to the {@code sType} field. */
         public VkFenceCreateInfo.Buffer sType(@NativeType("VkStructureType") int value) { VkFenceCreateInfo.nsType(address(), value); return this; }

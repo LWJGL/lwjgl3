@@ -5,25 +5,20 @@
  */
 package org.lwjgl.openxr;
 
-/** Wraps an {@code XrEyeTrackerANDROID} handle. */
-public class XrEyeTrackerANDROID extends DispatchableHandle {
+/**
+ * Wraps an {@code XrEyeTrackerANDROID} handle.
+ *
+ * @param address the native {@code XrEyeTrackerANDROID} handle
+ * @param session the {@code XrSession} from which {@code address} was created
+ */
+public record XrEyeTrackerANDROID(
+    long address,
+    XrSession session
+) implements DispatchableHandle {
 
-    private final XrSession session;
-
-    /**
-     * Creates an {@code XrEyeTrackerANDROID} using the specified native handle and {@code XrSession}.
-     *
-     * @param handle  the native {@code XrEyeTrackerANDROID} handle
-     * @param session the {@code XrSession} from which {@code handle} was created
-     */
-    public XrEyeTrackerANDROID(long handle, XrSession session) {
-        super(handle, session.getCapabilities());
-        this.session = session;
-    }
-
-    /** Returns the {@code XrSession} from which this handle was created. */
-    public XrSession getSession() {
-        return session;
+    @Override
+    public XRCapabilities capabilities() {
+        return session.capabilities();
     }
 
 }

@@ -10,45 +10,41 @@ import org.jspecify.annotations.*;
 import java.nio.*;
 
 import org.lwjgl.system.*;
+import org.lwjgl.system.ffm.*;
 
-import static org.lwjgl.system.APIUtil.*;
 import static org.lwjgl.system.Checks.*;
-import static org.lwjgl.system.JNI.*;
 import static org.lwjgl.system.MemoryStack.*;
 import static org.lwjgl.system.MemoryUtil.*;
+import static org.lwjgl.system.ffm.FFM.*;
 
 public class LLVMTarget {
 
-    /** Contains the function pointers loaded from {@code LLVMCore.getLibrary()}. */
-    public static final class Functions {
+    public static final Binding $ = ffmGenerate(Binding.class, LLVMCore.LIBRARY_CONFIG);
 
-        private Functions() {}
-
-        /** Function address. */
-        public static final long
-            GetModuleDataLayout        = apiGetFunctionAddress(LLVMCore.getLibrary(), "LLVMGetModuleDataLayout"),
-            SetModuleDataLayout        = apiGetFunctionAddress(LLVMCore.getLibrary(), "LLVMSetModuleDataLayout"),
-            CreateTargetData           = apiGetFunctionAddress(LLVMCore.getLibrary(), "LLVMCreateTargetData"),
-            DisposeTargetData          = apiGetFunctionAddress(LLVMCore.getLibrary(), "LLVMDisposeTargetData"),
-            AddTargetLibraryInfo       = apiGetFunctionAddress(LLVMCore.getLibrary(), "LLVMAddTargetLibraryInfo"),
-            CopyStringRepOfTargetData  = apiGetFunctionAddress(LLVMCore.getLibrary(), "LLVMCopyStringRepOfTargetData"),
-            ByteOrder                  = apiGetFunctionAddress(LLVMCore.getLibrary(), "LLVMByteOrder"),
-            PointerSize                = apiGetFunctionAddress(LLVMCore.getLibrary(), "LLVMPointerSize"),
-            PointerSizeForAS           = apiGetFunctionAddress(LLVMCore.getLibrary(), "LLVMPointerSizeForAS"),
-            IntPtrType                 = apiGetFunctionAddress(LLVMCore.getLibrary(), "LLVMIntPtrType"),
-            IntPtrTypeForAS            = apiGetFunctionAddress(LLVMCore.getLibrary(), "LLVMIntPtrTypeForAS"),
-            IntPtrTypeInContext        = apiGetFunctionAddress(LLVMCore.getLibrary(), "LLVMIntPtrTypeInContext"),
-            IntPtrTypeForASInContext   = apiGetFunctionAddress(LLVMCore.getLibrary(), "LLVMIntPtrTypeForASInContext"),
-            SizeOfTypeInBits           = apiGetFunctionAddress(LLVMCore.getLibrary(), "LLVMSizeOfTypeInBits"),
-            StoreSizeOfType            = apiGetFunctionAddress(LLVMCore.getLibrary(), "LLVMStoreSizeOfType"),
-            ABISizeOfType              = apiGetFunctionAddress(LLVMCore.getLibrary(), "LLVMABISizeOfType"),
-            ABIAlignmentOfType         = apiGetFunctionAddress(LLVMCore.getLibrary(), "LLVMABIAlignmentOfType"),
-            CallFrameAlignmentOfType   = apiGetFunctionAddress(LLVMCore.getLibrary(), "LLVMCallFrameAlignmentOfType"),
-            PreferredAlignmentOfType   = apiGetFunctionAddress(LLVMCore.getLibrary(), "LLVMPreferredAlignmentOfType"),
-            PreferredAlignmentOfGlobal = apiGetFunctionAddress(LLVMCore.getLibrary(), "LLVMPreferredAlignmentOfGlobal"),
-            ElementAtOffset            = apiGetFunctionAddress(LLVMCore.getLibrary(), "LLVMElementAtOffset"),
-            OffsetOfElement            = apiGetFunctionAddress(LLVMCore.getLibrary(), "LLVMOffsetOfElement");
-
+    @FFMPrefix("LLVM")
+    public interface Binding {
+        @FFMPointer long GetModuleDataLayout(@FFMPointer long M);
+        void SetModuleDataLayout(@FFMPointer long M, @FFMPointer long DL);
+        @FFMPointer long CreateTargetData(@FFMPointer long StringRep);
+        void DisposeTargetData(@FFMPointer long TD);
+        void AddTargetLibraryInfo(@FFMPointer long TLI, @FFMPointer long PM);
+        @FFMPointer long CopyStringRepOfTargetData(@FFMPointer long TD);
+        int ByteOrder(@FFMPointer long TD);
+        int PointerSize(@FFMPointer long TD);
+        int PointerSizeForAS(@FFMPointer long TD, @FFMUnsigned int AS);
+        @FFMPointer long IntPtrType(@FFMPointer long TD);
+        @FFMPointer long IntPtrTypeForAS(@FFMPointer long TD, @FFMUnsigned int AS);
+        @FFMPointer long IntPtrTypeInContext(@FFMPointer long C, @FFMPointer long TD);
+        @FFMPointer long IntPtrTypeForASInContext(@FFMPointer long C, @FFMPointer long TD, @FFMUnsigned int AS);
+        long SizeOfTypeInBits(@FFMPointer long TD, @FFMPointer long Ty);
+        long StoreSizeOfType(@FFMPointer long TD, @FFMPointer long Ty);
+        long ABISizeOfType(@FFMPointer long TD, @FFMPointer long Ty);
+        int ABIAlignmentOfType(@FFMPointer long TD, @FFMPointer long Ty);
+        int CallFrameAlignmentOfType(@FFMPointer long TD, @FFMPointer long Ty);
+        int PreferredAlignmentOfType(@FFMPointer long TD, @FFMPointer long Ty);
+        int PreferredAlignmentOfGlobal(@FFMPointer long TD, @FFMPointer long GlobalVar);
+        int ElementAtOffset(@FFMPointer long TD, @FFMPointer long StructTy, long Offset);
+        long OffsetOfElement(@FFMPointer long TD, @FFMPointer long StructTy, @FFMUnsigned int Element);
     }
 
     public static final int
@@ -62,52 +58,35 @@ public class LLVMTarget {
     // --- [ LLVMGetModuleDataLayout ] ---
 
     /** {@code LLVMTargetDataRef LLVMGetModuleDataLayout(LLVMModuleRef M)} */
-    @NativeType("LLVMTargetDataRef")
-    public static long LLVMGetModuleDataLayout(@NativeType("LLVMModuleRef") long M) {
-        long __functionAddress = Functions.GetModuleDataLayout;
-        if (CHECKS) {
-            check(M);
-        }
-        return invokePP(M, __functionAddress);
+    public static @NativeType("LLVMTargetDataRef") long LLVMGetModuleDataLayout(@NativeType("LLVMModuleRef") long M) {
+        return $.GetModuleDataLayout(M);
     }
 
     // --- [ LLVMSetModuleDataLayout ] ---
 
     /** {@code void LLVMSetModuleDataLayout(LLVMModuleRef M, LLVMTargetDataRef DL)} */
     public static void LLVMSetModuleDataLayout(@NativeType("LLVMModuleRef") long M, @NativeType("LLVMTargetDataRef") long DL) {
-        long __functionAddress = Functions.SetModuleDataLayout;
-        if (CHECKS) {
-            check(M);
-            check(DL);
-        }
-        invokePPV(M, DL, __functionAddress);
+        $.SetModuleDataLayout(M, DL);
     }
 
     // --- [ LLVMCreateTargetData ] ---
 
     /** {@code LLVMTargetDataRef LLVMCreateTargetData(char const * StringRep)} */
-    public static long nLLVMCreateTargetData(long StringRep) {
-        long __functionAddress = Functions.CreateTargetData;
-        return invokePP(StringRep, __functionAddress);
-    }
-
-    /** {@code LLVMTargetDataRef LLVMCreateTargetData(char const * StringRep)} */
-    @NativeType("LLVMTargetDataRef")
-    public static long LLVMCreateTargetData(@NativeType("char const *") ByteBuffer StringRep) {
+    public static @NativeType("LLVMTargetDataRef") long LLVMCreateTargetData(@NativeType("char const *") ByteBuffer StringRep) {
         if (CHECKS) {
             checkNT1(StringRep);
         }
-        return nLLVMCreateTargetData(memAddress(StringRep));
+        return $.CreateTargetData(memAddress(StringRep));
     }
 
     /** {@code LLVMTargetDataRef LLVMCreateTargetData(char const * StringRep)} */
-    @NativeType("LLVMTargetDataRef")
-    public static long LLVMCreateTargetData(@NativeType("char const *") CharSequence StringRep) {
-        MemoryStack stack = stackGet(); int stackPointer = stack.getPointer();
+    public static @NativeType("LLVMTargetDataRef") long LLVMCreateTargetData(@NativeType("char const *") CharSequence StringRep) {
+        var stack = stackGet();
+        var stackPointer = stack.getPointer();
         try {
             stack.nUTF8(StringRep, true);
-            long StringRepEncoded = stack.getPointerAddress();
-            return nLLVMCreateTargetData(StringRepEncoded);
+            var StringRepEncoded = stack.getPointerAddress();
+            return $.CreateTargetData(StringRepEncoded);
         } finally {
             stack.setPointer(stackPointer);
         }
@@ -117,244 +96,134 @@ public class LLVMTarget {
 
     /** {@code void LLVMDisposeTargetData(LLVMTargetDataRef TD)} */
     public static void LLVMDisposeTargetData(@NativeType("LLVMTargetDataRef") long TD) {
-        long __functionAddress = Functions.DisposeTargetData;
-        if (CHECKS) {
-            check(TD);
-        }
-        invokePV(TD, __functionAddress);
+        $.DisposeTargetData(TD);
     }
 
     // --- [ LLVMAddTargetLibraryInfo ] ---
 
     /** {@code void LLVMAddTargetLibraryInfo(LLVMTargetLibraryInfoRef TLI, LLVMPassManagerRef PM)} */
     public static void LLVMAddTargetLibraryInfo(@NativeType("LLVMTargetLibraryInfoRef") long TLI, @NativeType("LLVMPassManagerRef") long PM) {
-        long __functionAddress = Functions.AddTargetLibraryInfo;
-        if (CHECKS) {
-            check(TLI);
-            check(PM);
-        }
-        invokePPV(TLI, PM, __functionAddress);
+        $.AddTargetLibraryInfo(TLI, PM);
     }
 
     // --- [ LLVMCopyStringRepOfTargetData ] ---
 
     /** {@code char * LLVMCopyStringRepOfTargetData(LLVMTargetDataRef TD)} */
-    public static long nLLVMCopyStringRepOfTargetData(long TD) {
-        long __functionAddress = Functions.CopyStringRepOfTargetData;
-        if (CHECKS) {
-            check(TD);
-        }
-        return invokePP(TD, __functionAddress);
-    }
-
-    /** {@code char * LLVMCopyStringRepOfTargetData(LLVMTargetDataRef TD)} */
-    @NativeType("char *")
-    public static @Nullable String LLVMCopyStringRepOfTargetData(@NativeType("LLVMTargetDataRef") long TD) {
-        long __result = nLLVMCopyStringRepOfTargetData(TD);
+    public static @Nullable @NativeType("char *") String LLVMCopyStringRepOfTargetData(@NativeType("LLVMTargetDataRef") long TD) {
+        var __result = $.CopyStringRepOfTargetData(TD);
         return memUTF8Safe(__result);
     }
 
     // --- [ LLVMByteOrder ] ---
 
     /** {@code enum LLVMByteOrdering LLVMByteOrder(LLVMTargetDataRef TD)} */
-    @NativeType("enum LLVMByteOrdering")
-    public static int LLVMByteOrder(@NativeType("LLVMTargetDataRef") long TD) {
-        long __functionAddress = Functions.ByteOrder;
-        if (CHECKS) {
-            check(TD);
-        }
-        return invokePI(TD, __functionAddress);
+    public static @NativeType("enum LLVMByteOrdering") int LLVMByteOrder(@NativeType("LLVMTargetDataRef") long TD) {
+        return $.ByteOrder(TD);
     }
 
     // --- [ LLVMPointerSize ] ---
 
     /** {@code unsigned int LLVMPointerSize(LLVMTargetDataRef TD)} */
-    @NativeType("unsigned int")
-    public static int LLVMPointerSize(@NativeType("LLVMTargetDataRef") long TD) {
-        long __functionAddress = Functions.PointerSize;
-        if (CHECKS) {
-            check(TD);
-        }
-        return invokePI(TD, __functionAddress);
+    public static @NativeType("unsigned int") int LLVMPointerSize(@NativeType("LLVMTargetDataRef") long TD) {
+        return $.PointerSize(TD);
     }
 
     // --- [ LLVMPointerSizeForAS ] ---
 
     /** {@code unsigned int LLVMPointerSizeForAS(LLVMTargetDataRef TD, unsigned int AS)} */
-    @NativeType("unsigned int")
-    public static int LLVMPointerSizeForAS(@NativeType("LLVMTargetDataRef") long TD, @NativeType("unsigned int") int AS) {
-        long __functionAddress = Functions.PointerSizeForAS;
-        if (CHECKS) {
-            check(TD);
-        }
-        return invokePI(TD, AS, __functionAddress);
+    public static @NativeType("unsigned int") int LLVMPointerSizeForAS(@NativeType("LLVMTargetDataRef") long TD, @NativeType("unsigned int") int AS) {
+        return $.PointerSizeForAS(TD, AS);
     }
 
     // --- [ LLVMIntPtrType ] ---
 
     /** {@code LLVMTypeRef LLVMIntPtrType(LLVMTargetDataRef TD)} */
-    @NativeType("LLVMTypeRef")
-    public static long LLVMIntPtrType(@NativeType("LLVMTargetDataRef") long TD) {
-        long __functionAddress = Functions.IntPtrType;
-        if (CHECKS) {
-            check(TD);
-        }
-        return invokePP(TD, __functionAddress);
+    public static @NativeType("LLVMTypeRef") long LLVMIntPtrType(@NativeType("LLVMTargetDataRef") long TD) {
+        return $.IntPtrType(TD);
     }
 
     // --- [ LLVMIntPtrTypeForAS ] ---
 
     /** {@code LLVMTypeRef LLVMIntPtrTypeForAS(LLVMTargetDataRef TD, unsigned int AS)} */
-    @NativeType("LLVMTypeRef")
-    public static long LLVMIntPtrTypeForAS(@NativeType("LLVMTargetDataRef") long TD, @NativeType("unsigned int") int AS) {
-        long __functionAddress = Functions.IntPtrTypeForAS;
-        if (CHECKS) {
-            check(TD);
-        }
-        return invokePP(TD, AS, __functionAddress);
+    public static @NativeType("LLVMTypeRef") long LLVMIntPtrTypeForAS(@NativeType("LLVMTargetDataRef") long TD, @NativeType("unsigned int") int AS) {
+        return $.IntPtrTypeForAS(TD, AS);
     }
 
     // --- [ LLVMIntPtrTypeInContext ] ---
 
     /** {@code LLVMTypeRef LLVMIntPtrTypeInContext(LLVMContextRef C, LLVMTargetDataRef TD)} */
-    @NativeType("LLVMTypeRef")
-    public static long LLVMIntPtrTypeInContext(@NativeType("LLVMContextRef") long C, @NativeType("LLVMTargetDataRef") long TD) {
-        long __functionAddress = Functions.IntPtrTypeInContext;
-        if (CHECKS) {
-            check(C);
-            check(TD);
-        }
-        return invokePPP(C, TD, __functionAddress);
+    public static @NativeType("LLVMTypeRef") long LLVMIntPtrTypeInContext(@NativeType("LLVMContextRef") long C, @NativeType("LLVMTargetDataRef") long TD) {
+        return $.IntPtrTypeInContext(C, TD);
     }
 
     // --- [ LLVMIntPtrTypeForASInContext ] ---
 
     /** {@code LLVMTypeRef LLVMIntPtrTypeForASInContext(LLVMContextRef C, LLVMTargetDataRef TD, unsigned int AS)} */
-    @NativeType("LLVMTypeRef")
-    public static long LLVMIntPtrTypeForASInContext(@NativeType("LLVMContextRef") long C, @NativeType("LLVMTargetDataRef") long TD, @NativeType("unsigned int") int AS) {
-        long __functionAddress = Functions.IntPtrTypeForASInContext;
-        if (CHECKS) {
-            check(C);
-            check(TD);
-        }
-        return invokePPP(C, TD, AS, __functionAddress);
+    public static @NativeType("LLVMTypeRef") long LLVMIntPtrTypeForASInContext(@NativeType("LLVMContextRef") long C, @NativeType("LLVMTargetDataRef") long TD, @NativeType("unsigned int") int AS) {
+        return $.IntPtrTypeForASInContext(C, TD, AS);
     }
 
     // --- [ LLVMSizeOfTypeInBits ] ---
 
     /** {@code unsigned long long LLVMSizeOfTypeInBits(LLVMTargetDataRef TD, LLVMTypeRef Ty)} */
-    @NativeType("unsigned long long")
-    public static long LLVMSizeOfTypeInBits(@NativeType("LLVMTargetDataRef") long TD, @NativeType("LLVMTypeRef") long Ty) {
-        long __functionAddress = Functions.SizeOfTypeInBits;
-        if (CHECKS) {
-            check(TD);
-            check(Ty);
-        }
-        return invokePPJ(TD, Ty, __functionAddress);
+    public static @NativeType("unsigned long long") long LLVMSizeOfTypeInBits(@NativeType("LLVMTargetDataRef") long TD, @NativeType("LLVMTypeRef") long Ty) {
+        return $.SizeOfTypeInBits(TD, Ty);
     }
 
     // --- [ LLVMStoreSizeOfType ] ---
 
     /** {@code unsigned long long LLVMStoreSizeOfType(LLVMTargetDataRef TD, LLVMTypeRef Ty)} */
-    @NativeType("unsigned long long")
-    public static long LLVMStoreSizeOfType(@NativeType("LLVMTargetDataRef") long TD, @NativeType("LLVMTypeRef") long Ty) {
-        long __functionAddress = Functions.StoreSizeOfType;
-        if (CHECKS) {
-            check(TD);
-            check(Ty);
-        }
-        return invokePPJ(TD, Ty, __functionAddress);
+    public static @NativeType("unsigned long long") long LLVMStoreSizeOfType(@NativeType("LLVMTargetDataRef") long TD, @NativeType("LLVMTypeRef") long Ty) {
+        return $.StoreSizeOfType(TD, Ty);
     }
 
     // --- [ LLVMABISizeOfType ] ---
 
     /** {@code unsigned long long LLVMABISizeOfType(LLVMTargetDataRef TD, LLVMTypeRef Ty)} */
-    @NativeType("unsigned long long")
-    public static long LLVMABISizeOfType(@NativeType("LLVMTargetDataRef") long TD, @NativeType("LLVMTypeRef") long Ty) {
-        long __functionAddress = Functions.ABISizeOfType;
-        if (CHECKS) {
-            check(TD);
-            check(Ty);
-        }
-        return invokePPJ(TD, Ty, __functionAddress);
+    public static @NativeType("unsigned long long") long LLVMABISizeOfType(@NativeType("LLVMTargetDataRef") long TD, @NativeType("LLVMTypeRef") long Ty) {
+        return $.ABISizeOfType(TD, Ty);
     }
 
     // --- [ LLVMABIAlignmentOfType ] ---
 
     /** {@code unsigned int LLVMABIAlignmentOfType(LLVMTargetDataRef TD, LLVMTypeRef Ty)} */
-    @NativeType("unsigned int")
-    public static int LLVMABIAlignmentOfType(@NativeType("LLVMTargetDataRef") long TD, @NativeType("LLVMTypeRef") long Ty) {
-        long __functionAddress = Functions.ABIAlignmentOfType;
-        if (CHECKS) {
-            check(TD);
-            check(Ty);
-        }
-        return invokePPI(TD, Ty, __functionAddress);
+    public static @NativeType("unsigned int") int LLVMABIAlignmentOfType(@NativeType("LLVMTargetDataRef") long TD, @NativeType("LLVMTypeRef") long Ty) {
+        return $.ABIAlignmentOfType(TD, Ty);
     }
 
     // --- [ LLVMCallFrameAlignmentOfType ] ---
 
     /** {@code unsigned int LLVMCallFrameAlignmentOfType(LLVMTargetDataRef TD, LLVMTypeRef Ty)} */
-    @NativeType("unsigned int")
-    public static int LLVMCallFrameAlignmentOfType(@NativeType("LLVMTargetDataRef") long TD, @NativeType("LLVMTypeRef") long Ty) {
-        long __functionAddress = Functions.CallFrameAlignmentOfType;
-        if (CHECKS) {
-            check(TD);
-            check(Ty);
-        }
-        return invokePPI(TD, Ty, __functionAddress);
+    public static @NativeType("unsigned int") int LLVMCallFrameAlignmentOfType(@NativeType("LLVMTargetDataRef") long TD, @NativeType("LLVMTypeRef") long Ty) {
+        return $.CallFrameAlignmentOfType(TD, Ty);
     }
 
     // --- [ LLVMPreferredAlignmentOfType ] ---
 
     /** {@code unsigned int LLVMPreferredAlignmentOfType(LLVMTargetDataRef TD, LLVMTypeRef Ty)} */
-    @NativeType("unsigned int")
-    public static int LLVMPreferredAlignmentOfType(@NativeType("LLVMTargetDataRef") long TD, @NativeType("LLVMTypeRef") long Ty) {
-        long __functionAddress = Functions.PreferredAlignmentOfType;
-        if (CHECKS) {
-            check(TD);
-            check(Ty);
-        }
-        return invokePPI(TD, Ty, __functionAddress);
+    public static @NativeType("unsigned int") int LLVMPreferredAlignmentOfType(@NativeType("LLVMTargetDataRef") long TD, @NativeType("LLVMTypeRef") long Ty) {
+        return $.PreferredAlignmentOfType(TD, Ty);
     }
 
     // --- [ LLVMPreferredAlignmentOfGlobal ] ---
 
     /** {@code unsigned int LLVMPreferredAlignmentOfGlobal(LLVMTargetDataRef TD, LLVMValueRef GlobalVar)} */
-    @NativeType("unsigned int")
-    public static int LLVMPreferredAlignmentOfGlobal(@NativeType("LLVMTargetDataRef") long TD, @NativeType("LLVMValueRef") long GlobalVar) {
-        long __functionAddress = Functions.PreferredAlignmentOfGlobal;
-        if (CHECKS) {
-            check(TD);
-            check(GlobalVar);
-        }
-        return invokePPI(TD, GlobalVar, __functionAddress);
+    public static @NativeType("unsigned int") int LLVMPreferredAlignmentOfGlobal(@NativeType("LLVMTargetDataRef") long TD, @NativeType("LLVMValueRef") long GlobalVar) {
+        return $.PreferredAlignmentOfGlobal(TD, GlobalVar);
     }
 
     // --- [ LLVMElementAtOffset ] ---
 
     /** {@code unsigned int LLVMElementAtOffset(LLVMTargetDataRef TD, LLVMTypeRef StructTy, unsigned long long Offset)} */
-    @NativeType("unsigned int")
-    public static int LLVMElementAtOffset(@NativeType("LLVMTargetDataRef") long TD, @NativeType("LLVMTypeRef") long StructTy, @NativeType("unsigned long long") long Offset) {
-        long __functionAddress = Functions.ElementAtOffset;
-        if (CHECKS) {
-            check(TD);
-            check(StructTy);
-        }
-        return invokePPJI(TD, StructTy, Offset, __functionAddress);
+    public static @NativeType("unsigned int") int LLVMElementAtOffset(@NativeType("LLVMTargetDataRef") long TD, @NativeType("LLVMTypeRef") long StructTy, @NativeType("unsigned long long") long Offset) {
+        return $.ElementAtOffset(TD, StructTy, Offset);
     }
 
     // --- [ LLVMOffsetOfElement ] ---
 
     /** {@code unsigned long long LLVMOffsetOfElement(LLVMTargetDataRef TD, LLVMTypeRef StructTy, unsigned int Element)} */
-    @NativeType("unsigned long long")
-    public static long LLVMOffsetOfElement(@NativeType("LLVMTargetDataRef") long TD, @NativeType("LLVMTypeRef") long StructTy, @NativeType("unsigned int") int Element) {
-        long __functionAddress = Functions.OffsetOfElement;
-        if (CHECKS) {
-            check(TD);
-            check(StructTy);
-        }
-        return invokePPJ(TD, StructTy, Element, __functionAddress);
+    public static @NativeType("unsigned long long") long LLVMOffsetOfElement(@NativeType("LLVMTargetDataRef") long TD, @NativeType("LLVMTypeRef") long StructTy, @NativeType("unsigned int") int Element) {
+        return $.OffsetOfElement(TD, StructTy, Element);
     }
 
 }

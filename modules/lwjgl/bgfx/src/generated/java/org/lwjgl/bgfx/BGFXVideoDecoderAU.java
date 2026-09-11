@@ -13,7 +13,6 @@ import org.lwjgl.*;
 import org.lwjgl.system.*;
 
 import static org.lwjgl.system.MemoryUtil.*;
-import static org.lwjgl.system.MemoryStack.*;
 
 /**
  * <pre>{@code
@@ -37,7 +36,7 @@ public class BGFXVideoDecoderAU extends Struct<BGFXVideoDecoderAU> implements Na
         PTSUS;
 
     static {
-        Layout layout = __struct(
+        var layout = __struct(
             __member(4),
             __member(8)
         );
@@ -65,18 +64,17 @@ public class BGFXVideoDecoderAU extends Struct<BGFXVideoDecoderAU> implements Na
      * <p>The created instance holds a strong reference to the container object.</p>
      */
     public BGFXVideoDecoderAU(ByteBuffer container) {
-        super(memAddress(container), __checkContainer(container, SIZEOF));
+        __checkContainer(container, SIZEOF);
+        super(memAddress(container), container);
     }
 
     @Override
     public int sizeof() { return SIZEOF; }
 
     /** @return the value of the {@code size} field. */
-    @NativeType("uint32_t")
-    public int size() { return nsize(address()); }
+    public @NativeType("uint32_t") int size() { return nsize(address()); }
     /** @return the value of the {@code ptsUs} field. */
-    @NativeType("int64_t")
-    public long ptsUs() { return nptsUs(address()); }
+    public @NativeType("int64_t") long ptsUs() { return nptsUs(address()); }
 
     /** Sets the specified value to the {@code size} field. */
     public BGFXVideoDecoderAU size(@NativeType("uint32_t") int value) { nsize(address(), value); return this; }
@@ -90,7 +88,6 @@ public class BGFXVideoDecoderAU extends Struct<BGFXVideoDecoderAU> implements Na
     ) {
         size(size);
         ptsUs(ptsUs);
-
         return this;
     }
 
@@ -120,7 +117,7 @@ public class BGFXVideoDecoderAU extends Struct<BGFXVideoDecoderAU> implements Na
 
     /** Returns a new {@code BGFXVideoDecoderAU} instance allocated with {@link BufferUtils}. */
     public static BGFXVideoDecoderAU create() {
-        ByteBuffer container = BufferUtils.createByteBuffer(SIZEOF);
+        var container = BufferUtils.createByteBuffer(SIZEOF);
         return new BGFXVideoDecoderAU(memAddress(container), container);
     }
 
@@ -158,7 +155,7 @@ public class BGFXVideoDecoderAU extends Struct<BGFXVideoDecoderAU> implements Na
      * @param capacity the buffer capacity
      */
     public static BGFXVideoDecoderAU.Buffer create(int capacity) {
-        ByteBuffer container = __create(capacity, SIZEOF);
+        var container = __create(capacity, SIZEOF);
         return new Buffer(memAddress(container), container, -1, 0, capacity, capacity);
     }
 
@@ -217,9 +214,9 @@ public class BGFXVideoDecoderAU extends Struct<BGFXVideoDecoderAU> implements Na
 
     // -----------------------------------
 
-    /** Unsafe version of {@link #size}. */
+    /** Unsafe version of {@link #size() size}. */
     public static int nsize(long struct) { return memGetInt(struct + BGFXVideoDecoderAU.SIZE); }
-    /** Unsafe version of {@link #ptsUs}. */
+    /** Unsafe version of {@link #ptsUs() ptsUs}. */
     public static long nptsUs(long struct) { return memGetLong(struct + BGFXVideoDecoderAU.PTSUS); }
 
     /** Unsafe version of {@link #size(int) size}. */
@@ -271,11 +268,9 @@ public class BGFXVideoDecoderAU extends Struct<BGFXVideoDecoderAU> implements Na
         }
 
         /** @return the value of the {@code size} field. */
-        @NativeType("uint32_t")
-        public int size() { return BGFXVideoDecoderAU.nsize(address()); }
+        public @NativeType("uint32_t") int size() { return BGFXVideoDecoderAU.nsize(address()); }
         /** @return the value of the {@code ptsUs} field. */
-        @NativeType("int64_t")
-        public long ptsUs() { return BGFXVideoDecoderAU.nptsUs(address()); }
+        public @NativeType("int64_t") long ptsUs() { return BGFXVideoDecoderAU.nptsUs(address()); }
 
         /** Sets the specified value to the {@code size} field. */
         public BGFXVideoDecoderAU.Buffer size(@NativeType("uint32_t") int value) { BGFXVideoDecoderAU.nsize(address(), value); return this; }

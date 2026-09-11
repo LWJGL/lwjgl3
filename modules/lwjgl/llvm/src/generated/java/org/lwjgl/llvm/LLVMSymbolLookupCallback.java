@@ -8,41 +8,31 @@ package org.lwjgl.llvm;
 import org.jspecify.annotations.*;
 
 import org.lwjgl.system.*;
+import org.lwjgl.system.ffm.*;
 
 import static org.lwjgl.system.MemoryUtil.*;
+import static org.lwjgl.system.ffm.FFM.*;
 
 /** Callback function: {@link #invoke (* anonymous)} */
-public abstract class LLVMSymbolLookupCallback extends Callback implements LLVMSymbolLookupCallbackI {
+@FunctionalInterface
+@NativeType("char const * (*) (void *, uint64_t, uint64_t *, uint64_t, char const **)")
+public interface LLVMSymbolLookupCallback extends Callback {
 
-    /**
-     * Creates a {@code LLVMSymbolLookupCallback} instance from the specified function pointer.
-     *
-     * @return the new {@code LLVMSymbolLookupCallback}
-     */
-    public static LLVMSymbolLookupCallback create(long functionPointer) { return create(Callback.get(functionPointer), functionPointer); }
+    UpcallBinder<LLVMSymbolLookupCallback> $ = ffmUpcall(LLVMSymbolLookupCallback.class, LLVMCore.LazyInit.BINDER_CONFIG);
+
+    @Override
+    default UpcallBinder<LLVMSymbolLookupCallback> binder() { return $; }
+
+    /** Creates a {@code LLVMSymbolLookupCallback} instance from the specified function pointer. */
+    static LLVMSymbolLookupCallback create(long functionPointer) { return $.container(Upcalls.get(functionPointer), functionPointer); }
 
     /** Like {@link #create(long) create}, but returns {@code null} if {@code functionPointer} is {@code NULL}. */
-    public static @Nullable LLVMSymbolLookupCallback createSafe(long functionPointer) { return functionPointer == NULL ? null : create(functionPointer); }
+    static @Nullable LLVMSymbolLookupCallback createSafe(long functionPointer) { return functionPointer == NULL ? null : create(functionPointer); }
 
-    /** Creates a {@code LLVMSymbolLookupCallback} instance that delegates to the specified {@code LLVMSymbolLookupCallbackI} instance. */
-    public static LLVMSymbolLookupCallback create(LLVMSymbolLookupCallbackI instance) { return create(instance, instance.address()); }
+    /** Creates a {@code LLVMSymbolLookupCallback} instance that delegates to the specified callback. */
+    static LLVMSymbolLookupCallback create(LLVMSymbolLookupCallback instance) { return $.container(instance, instance.address()); }
 
-    private static LLVMSymbolLookupCallback create(LLVMSymbolLookupCallbackI instance, long functionPointer) {
-        return instance instanceof LLVMSymbolLookupCallback
-            ? (LLVMSymbolLookupCallback)instance
-            : new LLVMSymbolLookupCallback(functionPointer) {
-                @Override public long invoke(long DisInfo, long ReferenceValue, long ReferenceType, long ReferencePC, long ReferenceName) {
-                    return instance.invoke(DisInfo, ReferenceValue, ReferenceType, ReferencePC, ReferenceName);
-                }
-            };
-    }
-
-    protected LLVMSymbolLookupCallback() {
-        super(DESCRIPTOR);
-    }
-
-    LLVMSymbolLookupCallback(long functionPointer) {
-        super(functionPointer);
-    }
+    /** {@code char const * (*) (void * DisInfo, uint64_t ReferenceValue, uint64_t * ReferenceType, uint64_t ReferencePC, char const ** ReferenceName)} */
+    @FFMPointer @NativeType("char const *") long invoke(@FFMPointer @NativeType("void *") long DisInfo, @NativeType("uint64_t") long ReferenceValue, @FFMPointer @NativeType("uint64_t *") long ReferenceType, @NativeType("uint64_t") long ReferencePC, @FFMPointer @NativeType("char const **") long ReferenceName);
 
 }

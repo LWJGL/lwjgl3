@@ -7,13 +7,23 @@ package org.lwjgl.vulkan;
 
 import org.jspecify.annotations.*;
 
-import org.lwjgl.system.*;
+import java.lang.foreign.*;
 
-import static org.lwjgl.system.Checks.*;
-import static org.lwjgl.system.JNI.*;
+import org.lwjgl.system.*;
+import org.lwjgl.system.ffm.*;
+
 import static org.lwjgl.system.MemoryUtil.*;
+import static org.lwjgl.system.ffm.FFM.*;
 
 public class KHRMaintenance10 {
+
+    public static final Binding $ = ffmGenerate(Binding.class, VK.LIBRARY_CONFIG);
+
+    @FFMFunctionAddress
+    @FFMPrefix("vk")
+    public interface Binding {
+        void CmdEndRendering2KHR(MemorySegment __functionAddress, @FFMPointer long commandBuffer, @FFMNullable @FFMPointer long pRenderingEndInfo);
+    }
 
     public static final int VK_KHR_MAINTENANCE_10_SPEC_VERSION = 1;
 
@@ -55,15 +65,12 @@ public class KHRMaintenance10 {
 
     /** {@code void vkCmdEndRendering2KHR(VkCommandBuffer commandBuffer, VkRenderingEndInfoKHR const * pRenderingEndInfo)} */
     public static void nvkCmdEndRendering2KHR(VkCommandBuffer commandBuffer, long pRenderingEndInfo) {
-        long __functionAddress = commandBuffer.getCapabilities().vkCmdEndRendering2KHR;
-        if (CHECKS) {
-            check(__functionAddress);
-        }
-        callPPV(commandBuffer.address(), pRenderingEndInfo, __functionAddress);
+        var __functionAddress = commandBuffer.capabilities().vkCmdEndRendering2KHR;
+        $.CmdEndRendering2KHR(__functionAddress, commandBuffer.address(), pRenderingEndInfo);
     }
 
     /** {@code void vkCmdEndRendering2KHR(VkCommandBuffer commandBuffer, VkRenderingEndInfoKHR const * pRenderingEndInfo)} */
-    public static void vkCmdEndRendering2KHR(VkCommandBuffer commandBuffer, @NativeType("VkRenderingEndInfoKHR const *") @Nullable VkRenderingEndInfoKHR pRenderingEndInfo) {
+    public static void vkCmdEndRendering2KHR(VkCommandBuffer commandBuffer, @Nullable @NativeType("VkRenderingEndInfoKHR const *") VkRenderingEndInfoKHR pRenderingEndInfo) {
         nvkCmdEndRendering2KHR(commandBuffer, memAddressSafe(pRenderingEndInfo));
     }
 

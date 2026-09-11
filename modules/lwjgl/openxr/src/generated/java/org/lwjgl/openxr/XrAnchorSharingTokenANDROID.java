@@ -13,7 +13,6 @@ import org.lwjgl.*;
 import org.lwjgl.system.*;
 
 import static org.lwjgl.system.MemoryUtil.*;
-import static org.lwjgl.system.MemoryStack.*;
 
 /**
  * <pre>{@code
@@ -38,7 +37,7 @@ public class XrAnchorSharingTokenANDROID extends Struct<XrAnchorSharingTokenANDR
         TOKEN;
 
     static {
-        Layout layout = __struct(
+        var layout = __struct(
             __member(4),
             __member(POINTER_SIZE),
             __member(POINTER_SIZE)
@@ -68,21 +67,19 @@ public class XrAnchorSharingTokenANDROID extends Struct<XrAnchorSharingTokenANDR
      * <p>The created instance holds a strong reference to the container object.</p>
      */
     public XrAnchorSharingTokenANDROID(ByteBuffer container) {
-        super(memAddress(container), __checkContainer(container, SIZEOF));
+        __checkContainer(container, SIZEOF);
+        super(memAddress(container), container);
     }
 
     @Override
     public int sizeof() { return SIZEOF; }
 
     /** @return the value of the {@code type} field. */
-    @NativeType("XrStructureType")
-    public int type() { return ntype(address()); }
+    public @NativeType("XrStructureType") int type() { return ntype(address()); }
     /** @return the value of the {@code next} field. */
-    @NativeType("void *")
-    public long next() { return nnext(address()); }
+    public @NativeType("void *") long next() { return nnext(address()); }
     /** @return the value of the {@code token} field. */
-    @NativeType("AIBinder *")
-    public long token() { return ntoken(address()); }
+    public @NativeType("AIBinder *") long token() { return ntoken(address()); }
 
     /** Sets the specified value to the {@code type} field. */
     public XrAnchorSharingTokenANDROID type(@NativeType("XrStructureType") int value) { ntype(address(), value); return this; }
@@ -98,7 +95,6 @@ public class XrAnchorSharingTokenANDROID extends Struct<XrAnchorSharingTokenANDR
     ) {
         type(type);
         next(next);
-
         return this;
     }
 
@@ -128,7 +124,7 @@ public class XrAnchorSharingTokenANDROID extends Struct<XrAnchorSharingTokenANDR
 
     /** Returns a new {@code XrAnchorSharingTokenANDROID} instance allocated with {@link BufferUtils}. */
     public static XrAnchorSharingTokenANDROID create() {
-        ByteBuffer container = BufferUtils.createByteBuffer(SIZEOF);
+        var container = BufferUtils.createByteBuffer(SIZEOF);
         return new XrAnchorSharingTokenANDROID(memAddress(container), container);
     }
 
@@ -166,7 +162,7 @@ public class XrAnchorSharingTokenANDROID extends Struct<XrAnchorSharingTokenANDR
      * @param capacity the buffer capacity
      */
     public static XrAnchorSharingTokenANDROID.Buffer create(int capacity) {
-        ByteBuffer container = __create(capacity, SIZEOF);
+        var container = __create(capacity, SIZEOF);
         return new Buffer(memAddress(container), container, -1, 0, capacity, capacity);
     }
 
@@ -225,11 +221,11 @@ public class XrAnchorSharingTokenANDROID extends Struct<XrAnchorSharingTokenANDR
 
     // -----------------------------------
 
-    /** Unsafe version of {@link #type}. */
+    /** Unsafe version of {@link #type() type}. */
     public static int ntype(long struct) { return memGetInt(struct + XrAnchorSharingTokenANDROID.TYPE); }
-    /** Unsafe version of {@link #next}. */
+    /** Unsafe version of {@link #next() next}. */
     public static long nnext(long struct) { return memGetAddress(struct + XrAnchorSharingTokenANDROID.NEXT); }
-    /** Unsafe version of {@link #token}. */
+    /** Unsafe version of {@link #token() token}. */
     public static long ntoken(long struct) { return memGetAddress(struct + XrAnchorSharingTokenANDROID.TOKEN); }
 
     /** Unsafe version of {@link #type(int) type}. */
@@ -281,14 +277,11 @@ public class XrAnchorSharingTokenANDROID extends Struct<XrAnchorSharingTokenANDR
         }
 
         /** @return the value of the {@code type} field. */
-        @NativeType("XrStructureType")
-        public int type() { return XrAnchorSharingTokenANDROID.ntype(address()); }
+        public @NativeType("XrStructureType") int type() { return XrAnchorSharingTokenANDROID.ntype(address()); }
         /** @return the value of the {@code next} field. */
-        @NativeType("void *")
-        public long next() { return XrAnchorSharingTokenANDROID.nnext(address()); }
+        public @NativeType("void *") long next() { return XrAnchorSharingTokenANDROID.nnext(address()); }
         /** @return the value of the {@code token} field. */
-        @NativeType("AIBinder *")
-        public long token() { return XrAnchorSharingTokenANDROID.ntoken(address()); }
+        public @NativeType("AIBinder *") long token() { return XrAnchorSharingTokenANDROID.ntoken(address()); }
 
         /** Sets the specified value to the {@code type} field. */
         public XrAnchorSharingTokenANDROID.Buffer type(@NativeType("XrStructureType") int value) { XrAnchorSharingTokenANDROID.ntype(address(), value); return this; }

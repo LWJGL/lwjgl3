@@ -53,7 +53,6 @@ public class OESDrawBuffersIndexed {
     // --- [ glIsEnablediOES ] ---
 
     /** {@code GLboolean glIsEnablediOES(GLenum target, GLuint index)} */
-    @NativeType("GLboolean")
-    public static native boolean glIsEnablediOES(@NativeType("GLenum") int target, @NativeType("GLuint") int index);
+    public static native @NativeType("GLboolean") boolean glIsEnablediOES(@NativeType("GLenum") int target, @NativeType("GLuint") int index);
 
 }

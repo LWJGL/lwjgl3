@@ -13,7 +13,6 @@ import org.lwjgl.*;
 import org.lwjgl.system.*;
 
 import static org.lwjgl.system.MemoryUtil.*;
-import static org.lwjgl.system.MemoryStack.*;
 
 /**
  * <pre><code>
@@ -64,7 +63,7 @@ public class VkImageCreateInfo extends Struct<VkImageCreateInfo> implements Nati
     static {
         VkExtent3D.createSafe(NULL);
 
-        Layout layout = __struct(
+        var layout = __struct(
             __member(4),
             __member(POINTER_SIZE),
             __member(4),
@@ -118,56 +117,43 @@ public class VkImageCreateInfo extends Struct<VkImageCreateInfo> implements Nati
      * <p>The created instance holds a strong reference to the container object.</p>
      */
     public VkImageCreateInfo(ByteBuffer container) {
-        super(memAddress(container), __checkContainer(container, SIZEOF));
+        __checkContainer(container, SIZEOF);
+        super(memAddress(container), container);
     }
 
     @Override
     public int sizeof() { return SIZEOF; }
 
     /** @return the value of the {@code sType} field. */
-    @NativeType("VkStructureType")
-    public int sType() { return nsType(address()); }
+    public @NativeType("VkStructureType") int sType() { return nsType(address()); }
     /** @return the value of the {@code pNext} field. */
-    @NativeType("void const *")
-    public long pNext() { return npNext(address()); }
+    public @NativeType("void const *") long pNext() { return npNext(address()); }
     /** @return the value of the {@code flags} field. */
-    @NativeType("VkImageCreateFlags")
-    public int flags() { return nflags(address()); }
+    public @NativeType("VkImageCreateFlags") int flags() { return nflags(address()); }
     /** @return the value of the {@code imageType} field. */
-    @NativeType("VkImageType")
-    public int imageType() { return nimageType(address()); }
+    public @NativeType("VkImageType") int imageType() { return nimageType(address()); }
     /** @return the value of the {@code format} field. */
-    @NativeType("VkFormat")
-    public int format() { return nformat(address()); }
+    public @NativeType("VkFormat") int format() { return nformat(address()); }
     /** @return a {@link VkExtent3D} view of the {@code extent} field. */
     public VkExtent3D extent() { return nextent(address()); }
     /** @return the value of the {@code mipLevels} field. */
-    @NativeType("uint32_t")
-    public int mipLevels() { return nmipLevels(address()); }
+    public @NativeType("uint32_t") int mipLevels() { return nmipLevels(address()); }
     /** @return the value of the {@code arrayLayers} field. */
-    @NativeType("uint32_t")
-    public int arrayLayers() { return narrayLayers(address()); }
+    public @NativeType("uint32_t") int arrayLayers() { return narrayLayers(address()); }
     /** @return the value of the {@code samples} field. */
-    @NativeType("VkSampleCountFlagBits")
-    public int samples() { return nsamples(address()); }
+    public @NativeType("VkSampleCountFlagBits") int samples() { return nsamples(address()); }
     /** @return the value of the {@code tiling} field. */
-    @NativeType("VkImageTiling")
-    public int tiling() { return ntiling(address()); }
+    public @NativeType("VkImageTiling") int tiling() { return ntiling(address()); }
     /** @return the value of the {@code usage} field. */
-    @NativeType("VkImageUsageFlags")
-    public int usage() { return nusage(address()); }
+    public @NativeType("VkImageUsageFlags") int usage() { return nusage(address()); }
     /** @return the value of the {@code sharingMode} field. */
-    @NativeType("VkSharingMode")
-    public int sharingMode() { return nsharingMode(address()); }
+    public @NativeType("VkSharingMode") int sharingMode() { return nsharingMode(address()); }
     /** @return the value of the {@code queueFamilyIndexCount} field. */
-    @NativeType("uint32_t")
-    public int queueFamilyIndexCount() { return nqueueFamilyIndexCount(address()); }
+    public @NativeType("uint32_t") int queueFamilyIndexCount() { return nqueueFamilyIndexCount(address()); }
     /** @return a {@link IntBuffer} view of the data pointed to by the {@code pQueueFamilyIndices} field. */
-    @NativeType("uint32_t const *")
-    public @Nullable IntBuffer pQueueFamilyIndices() { return npQueueFamilyIndices(address()); }
+    public @Nullable @NativeType("uint32_t const *") IntBuffer pQueueFamilyIndices() { return npQueueFamilyIndices(address()); }
     /** @return the value of the {@code initialLayout} field. */
-    @NativeType("VkImageLayout")
-    public int initialLayout() { return ninitialLayout(address()); }
+    public @NativeType("VkImageLayout") int initialLayout() { return ninitialLayout(address()); }
 
     /** Sets the specified value to the {@code sType} field. */
     public VkImageCreateInfo sType(@NativeType("VkStructureType") int value) { nsType(address(), value); return this; }
@@ -289,7 +275,6 @@ public class VkImageCreateInfo extends Struct<VkImageCreateInfo> implements Nati
         queueFamilyIndexCount(queueFamilyIndexCount);
         pQueueFamilyIndices(pQueueFamilyIndices);
         initialLayout(initialLayout);
-
         return this;
     }
 
@@ -319,7 +304,7 @@ public class VkImageCreateInfo extends Struct<VkImageCreateInfo> implements Nati
 
     /** Returns a new {@code VkImageCreateInfo} instance allocated with {@link BufferUtils}. */
     public static VkImageCreateInfo create() {
-        ByteBuffer container = BufferUtils.createByteBuffer(SIZEOF);
+        var container = BufferUtils.createByteBuffer(SIZEOF);
         return new VkImageCreateInfo(memAddress(container), container);
     }
 
@@ -357,7 +342,7 @@ public class VkImageCreateInfo extends Struct<VkImageCreateInfo> implements Nati
      * @param capacity the buffer capacity
      */
     public static VkImageCreateInfo.Buffer create(int capacity) {
-        ByteBuffer container = __create(capacity, SIZEOF);
+        var container = __create(capacity, SIZEOF);
         return new Buffer(memAddress(container), container, -1, 0, capacity, capacity);
     }
 
@@ -416,35 +401,35 @@ public class VkImageCreateInfo extends Struct<VkImageCreateInfo> implements Nati
 
     // -----------------------------------
 
-    /** Unsafe version of {@link #sType}. */
+    /** Unsafe version of {@link #sType() sType}. */
     public static int nsType(long struct) { return memGetInt(struct + VkImageCreateInfo.STYPE); }
-    /** Unsafe version of {@link #pNext}. */
+    /** Unsafe version of {@link #pNext() pNext}. */
     public static long npNext(long struct) { return memGetAddress(struct + VkImageCreateInfo.PNEXT); }
-    /** Unsafe version of {@link #flags}. */
+    /** Unsafe version of {@link #flags() flags}. */
     public static int nflags(long struct) { return memGetInt(struct + VkImageCreateInfo.FLAGS); }
-    /** Unsafe version of {@link #imageType}. */
+    /** Unsafe version of {@link #imageType() imageType}. */
     public static int nimageType(long struct) { return memGetInt(struct + VkImageCreateInfo.IMAGETYPE); }
-    /** Unsafe version of {@link #format}. */
+    /** Unsafe version of {@link #format() format}. */
     public static int nformat(long struct) { return memGetInt(struct + VkImageCreateInfo.FORMAT); }
-    /** Unsafe version of {@link #extent}. */
+    /** Unsafe version of {@link #extent() extent}. */
     public static VkExtent3D nextent(long struct) { return VkExtent3D.create(struct + VkImageCreateInfo.EXTENT); }
-    /** Unsafe version of {@link #mipLevels}. */
+    /** Unsafe version of {@link #mipLevels() mipLevels}. */
     public static int nmipLevels(long struct) { return memGetInt(struct + VkImageCreateInfo.MIPLEVELS); }
-    /** Unsafe version of {@link #arrayLayers}. */
+    /** Unsafe version of {@link #arrayLayers() arrayLayers}. */
     public static int narrayLayers(long struct) { return memGetInt(struct + VkImageCreateInfo.ARRAYLAYERS); }
-    /** Unsafe version of {@link #samples}. */
+    /** Unsafe version of {@link #samples() samples}. */
     public static int nsamples(long struct) { return memGetInt(struct + VkImageCreateInfo.SAMPLES); }
-    /** Unsafe version of {@link #tiling}. */
+    /** Unsafe version of {@link #tiling() tiling}. */
     public static int ntiling(long struct) { return memGetInt(struct + VkImageCreateInfo.TILING); }
-    /** Unsafe version of {@link #usage}. */
+    /** Unsafe version of {@link #usage() usage}. */
     public static int nusage(long struct) { return memGetInt(struct + VkImageCreateInfo.USAGE); }
-    /** Unsafe version of {@link #sharingMode}. */
+    /** Unsafe version of {@link #sharingMode() sharingMode}. */
     public static int nsharingMode(long struct) { return memGetInt(struct + VkImageCreateInfo.SHARINGMODE); }
-    /** Unsafe version of {@link #queueFamilyIndexCount}. */
+    /** Unsafe version of {@link #queueFamilyIndexCount() queueFamilyIndexCount}. */
     public static int nqueueFamilyIndexCount(long struct) { return memGetInt(struct + VkImageCreateInfo.QUEUEFAMILYINDEXCOUNT); }
     /** Unsafe version of {@link #pQueueFamilyIndices() pQueueFamilyIndices}. */
     public static @Nullable IntBuffer npQueueFamilyIndices(long struct) { return memIntBufferSafe(memGetAddress(struct + VkImageCreateInfo.PQUEUEFAMILYINDICES), nqueueFamilyIndexCount(struct)); }
-    /** Unsafe version of {@link #initialLayout}. */
+    /** Unsafe version of {@link #initialLayout() initialLayout}. */
     public static int ninitialLayout(long struct) { return memGetInt(struct + VkImageCreateInfo.INITIALLAYOUT); }
 
     /** Unsafe version of {@link #sType(int) sType}. */
@@ -474,7 +459,12 @@ public class VkImageCreateInfo extends Struct<VkImageCreateInfo> implements Nati
     /** Sets the specified value to the {@code queueFamilyIndexCount} field of the specified {@code struct}. */
     public static void nqueueFamilyIndexCount(long struct, int value) { memPutInt(struct + VkImageCreateInfo.QUEUEFAMILYINDEXCOUNT, value); }
     /** Unsafe version of {@link #pQueueFamilyIndices(IntBuffer) pQueueFamilyIndices}. */
-    public static void npQueueFamilyIndices(long struct, @Nullable IntBuffer value) { memPutAddress(struct + VkImageCreateInfo.PQUEUEFAMILYINDICES, memAddressSafe(value)); if (value != null) { nqueueFamilyIndexCount(struct, value.remaining()); } }
+    public static void npQueueFamilyIndices(long struct, @Nullable IntBuffer value) {
+        memPutAddress(struct + VkImageCreateInfo.PQUEUEFAMILYINDICES, memAddressSafe(value));
+        if (value != null) {
+            nqueueFamilyIndexCount(struct, value.remaining());
+        }
+    }
     /** Unsafe version of {@link #initialLayout(int) initialLayout}. */
     public static void ninitialLayout(long struct, int value) { memPutInt(struct + VkImageCreateInfo.INITIALLAYOUT, value); }
 
@@ -522,49 +512,35 @@ public class VkImageCreateInfo extends Struct<VkImageCreateInfo> implements Nati
         }
 
         /** @return the value of the {@code sType} field. */
-        @NativeType("VkStructureType")
-        public int sType() { return VkImageCreateInfo.nsType(address()); }
+        public @NativeType("VkStructureType") int sType() { return VkImageCreateInfo.nsType(address()); }
         /** @return the value of the {@code pNext} field. */
-        @NativeType("void const *")
-        public long pNext() { return VkImageCreateInfo.npNext(address()); }
+        public @NativeType("void const *") long pNext() { return VkImageCreateInfo.npNext(address()); }
         /** @return the value of the {@code flags} field. */
-        @NativeType("VkImageCreateFlags")
-        public int flags() { return VkImageCreateInfo.nflags(address()); }
+        public @NativeType("VkImageCreateFlags") int flags() { return VkImageCreateInfo.nflags(address()); }
         /** @return the value of the {@code imageType} field. */
-        @NativeType("VkImageType")
-        public int imageType() { return VkImageCreateInfo.nimageType(address()); }
+        public @NativeType("VkImageType") int imageType() { return VkImageCreateInfo.nimageType(address()); }
         /** @return the value of the {@code format} field. */
-        @NativeType("VkFormat")
-        public int format() { return VkImageCreateInfo.nformat(address()); }
+        public @NativeType("VkFormat") int format() { return VkImageCreateInfo.nformat(address()); }
         /** @return a {@link VkExtent3D} view of the {@code extent} field. */
         public VkExtent3D extent() { return VkImageCreateInfo.nextent(address()); }
         /** @return the value of the {@code mipLevels} field. */
-        @NativeType("uint32_t")
-        public int mipLevels() { return VkImageCreateInfo.nmipLevels(address()); }
+        public @NativeType("uint32_t") int mipLevels() { return VkImageCreateInfo.nmipLevels(address()); }
         /** @return the value of the {@code arrayLayers} field. */
-        @NativeType("uint32_t")
-        public int arrayLayers() { return VkImageCreateInfo.narrayLayers(address()); }
+        public @NativeType("uint32_t") int arrayLayers() { return VkImageCreateInfo.narrayLayers(address()); }
         /** @return the value of the {@code samples} field. */
-        @NativeType("VkSampleCountFlagBits")
-        public int samples() { return VkImageCreateInfo.nsamples(address()); }
+        public @NativeType("VkSampleCountFlagBits") int samples() { return VkImageCreateInfo.nsamples(address()); }
         /** @return the value of the {@code tiling} field. */
-        @NativeType("VkImageTiling")
-        public int tiling() { return VkImageCreateInfo.ntiling(address()); }
+        public @NativeType("VkImageTiling") int tiling() { return VkImageCreateInfo.ntiling(address()); }
         /** @return the value of the {@code usage} field. */
-        @NativeType("VkImageUsageFlags")
-        public int usage() { return VkImageCreateInfo.nusage(address()); }
+        public @NativeType("VkImageUsageFlags") int usage() { return VkImageCreateInfo.nusage(address()); }
         /** @return the value of the {@code sharingMode} field. */
-        @NativeType("VkSharingMode")
-        public int sharingMode() { return VkImageCreateInfo.nsharingMode(address()); }
+        public @NativeType("VkSharingMode") int sharingMode() { return VkImageCreateInfo.nsharingMode(address()); }
         /** @return the value of the {@code queueFamilyIndexCount} field. */
-        @NativeType("uint32_t")
-        public int queueFamilyIndexCount() { return VkImageCreateInfo.nqueueFamilyIndexCount(address()); }
+        public @NativeType("uint32_t") int queueFamilyIndexCount() { return VkImageCreateInfo.nqueueFamilyIndexCount(address()); }
         /** @return a {@link IntBuffer} view of the data pointed to by the {@code pQueueFamilyIndices} field. */
-        @NativeType("uint32_t const *")
-        public @Nullable IntBuffer pQueueFamilyIndices() { return VkImageCreateInfo.npQueueFamilyIndices(address()); }
+        public @Nullable @NativeType("uint32_t const *") IntBuffer pQueueFamilyIndices() { return VkImageCreateInfo.npQueueFamilyIndices(address()); }
         /** @return the value of the {@code initialLayout} field. */
-        @NativeType("VkImageLayout")
-        public int initialLayout() { return VkImageCreateInfo.ninitialLayout(address()); }
+        public @NativeType("VkImageLayout") int initialLayout() { return VkImageCreateInfo.ninitialLayout(address()); }
 
         /** Sets the specified value to the {@code sType} field. */
         public VkImageCreateInfo.Buffer sType(@NativeType("VkStructureType") int value) { VkImageCreateInfo.nsType(address(), value); return this; }

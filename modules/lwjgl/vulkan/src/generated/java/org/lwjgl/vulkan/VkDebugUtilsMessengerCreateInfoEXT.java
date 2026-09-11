@@ -14,7 +14,6 @@ import org.lwjgl.system.*;
 
 import static org.lwjgl.system.Checks.*;
 import static org.lwjgl.system.MemoryUtil.*;
-import static org.lwjgl.system.MemoryStack.*;
 
 /**
  * <pre><code>
@@ -24,7 +23,7 @@ import static org.lwjgl.system.MemoryStack.*;
  *     VkDebugUtilsMessengerCreateFlagsEXT flags;
  *     VkDebugUtilsMessageSeverityFlagsEXT messageSeverity;
  *     VkDebugUtilsMessageTypeFlagsEXT messageType;
- *     {@link VkDebugUtilsMessengerCallbackEXTI PFN_vkDebugUtilsMessengerCallbackEXT} pfnUserCallback;
+ *     {@link VkDebugUtilsMessengerCallbackEXT PFN_vkDebugUtilsMessengerCallbackEXT} pfnUserCallback;
  *     void * pUserData;
  * }</code></pre>
  */
@@ -47,9 +46,9 @@ public class VkDebugUtilsMessengerCreateInfoEXT extends Struct<VkDebugUtilsMesse
         PUSERDATA;
 
     static {
-        java.util.Objects.requireNonNull(VkDebugUtilsMessengerCallbackEXTI.DESCRIPTOR);
+        java.util.Objects.requireNonNull(VkDebugUtilsMessengerCallbackEXT.$);
 
-        Layout layout = __struct(
+        var layout = __struct(
             __member(4),
             __member(POINTER_SIZE),
             __member(4),
@@ -87,33 +86,27 @@ public class VkDebugUtilsMessengerCreateInfoEXT extends Struct<VkDebugUtilsMesse
      * <p>The created instance holds a strong reference to the container object.</p>
      */
     public VkDebugUtilsMessengerCreateInfoEXT(ByteBuffer container) {
-        super(memAddress(container), __checkContainer(container, SIZEOF));
+        __checkContainer(container, SIZEOF);
+        super(memAddress(container), container);
     }
 
     @Override
     public int sizeof() { return SIZEOF; }
 
     /** @return the value of the {@code sType} field. */
-    @NativeType("VkStructureType")
-    public int sType() { return nsType(address()); }
+    public @NativeType("VkStructureType") int sType() { return nsType(address()); }
     /** @return the value of the {@code pNext} field. */
-    @NativeType("void const *")
-    public long pNext() { return npNext(address()); }
+    public @NativeType("void const *") long pNext() { return npNext(address()); }
     /** @return the value of the {@code flags} field. */
-    @NativeType("VkDebugUtilsMessengerCreateFlagsEXT")
-    public int flags() { return nflags(address()); }
+    public @NativeType("VkDebugUtilsMessengerCreateFlagsEXT") int flags() { return nflags(address()); }
     /** @return the value of the {@code messageSeverity} field. */
-    @NativeType("VkDebugUtilsMessageSeverityFlagsEXT")
-    public int messageSeverity() { return nmessageSeverity(address()); }
+    public @NativeType("VkDebugUtilsMessageSeverityFlagsEXT") int messageSeverity() { return nmessageSeverity(address()); }
     /** @return the value of the {@code messageType} field. */
-    @NativeType("VkDebugUtilsMessageTypeFlagsEXT")
-    public int messageType() { return nmessageType(address()); }
+    public @NativeType("VkDebugUtilsMessageTypeFlagsEXT") int messageType() { return nmessageType(address()); }
     /** @return the value of the {@code pfnUserCallback} field. */
-    @NativeType("PFN_vkDebugUtilsMessengerCallbackEXT")
-    public VkDebugUtilsMessengerCallbackEXT pfnUserCallback() { return npfnUserCallback(address()); }
+    public @NativeType("PFN_vkDebugUtilsMessengerCallbackEXT") VkDebugUtilsMessengerCallbackEXT pfnUserCallback() { return npfnUserCallback(address()); }
     /** @return the value of the {@code pUserData} field. */
-    @NativeType("void *")
-    public long pUserData() { return npUserData(address()); }
+    public @NativeType("void *") long pUserData() { return npUserData(address()); }
 
     /** Sets the specified value to the {@code sType} field. */
     public VkDebugUtilsMessengerCreateInfoEXT sType(@NativeType("VkStructureType") int value) { nsType(address(), value); return this; }
@@ -128,7 +121,7 @@ public class VkDebugUtilsMessengerCreateInfoEXT extends Struct<VkDebugUtilsMesse
     /** Sets the specified value to the {@code messageType} field. */
     public VkDebugUtilsMessengerCreateInfoEXT messageType(@NativeType("VkDebugUtilsMessageTypeFlagsEXT") int value) { nmessageType(address(), value); return this; }
     /** Sets the specified value to the {@code pfnUserCallback} field. */
-    public VkDebugUtilsMessengerCreateInfoEXT pfnUserCallback(@NativeType("PFN_vkDebugUtilsMessengerCallbackEXT") VkDebugUtilsMessengerCallbackEXTI value) { npfnUserCallback(address(), value); return this; }
+    public VkDebugUtilsMessengerCreateInfoEXT pfnUserCallback(@NativeType("PFN_vkDebugUtilsMessengerCallbackEXT") VkDebugUtilsMessengerCallbackEXT value) { npfnUserCallback(address(), value); return this; }
     /** Sets the specified value to the {@code pUserData} field. */
     public VkDebugUtilsMessengerCreateInfoEXT pUserData(@NativeType("void *") long value) { npUserData(address(), value); return this; }
 
@@ -139,7 +132,7 @@ public class VkDebugUtilsMessengerCreateInfoEXT extends Struct<VkDebugUtilsMesse
         int flags,
         int messageSeverity,
         int messageType,
-        VkDebugUtilsMessengerCallbackEXTI pfnUserCallback,
+        VkDebugUtilsMessengerCallbackEXT pfnUserCallback,
         long pUserData
     ) {
         sType(sType);
@@ -149,7 +142,6 @@ public class VkDebugUtilsMessengerCreateInfoEXT extends Struct<VkDebugUtilsMesse
         messageType(messageType);
         pfnUserCallback(pfnUserCallback);
         pUserData(pUserData);
-
         return this;
     }
 
@@ -179,7 +171,7 @@ public class VkDebugUtilsMessengerCreateInfoEXT extends Struct<VkDebugUtilsMesse
 
     /** Returns a new {@code VkDebugUtilsMessengerCreateInfoEXT} instance allocated with {@link BufferUtils}. */
     public static VkDebugUtilsMessengerCreateInfoEXT create() {
-        ByteBuffer container = BufferUtils.createByteBuffer(SIZEOF);
+        var container = BufferUtils.createByteBuffer(SIZEOF);
         return new VkDebugUtilsMessengerCreateInfoEXT(memAddress(container), container);
     }
 
@@ -217,7 +209,7 @@ public class VkDebugUtilsMessengerCreateInfoEXT extends Struct<VkDebugUtilsMesse
      * @param capacity the buffer capacity
      */
     public static VkDebugUtilsMessengerCreateInfoEXT.Buffer create(int capacity) {
-        ByteBuffer container = __create(capacity, SIZEOF);
+        var container = __create(capacity, SIZEOF);
         return new Buffer(memAddress(container), container, -1, 0, capacity, capacity);
     }
 
@@ -276,19 +268,19 @@ public class VkDebugUtilsMessengerCreateInfoEXT extends Struct<VkDebugUtilsMesse
 
     // -----------------------------------
 
-    /** Unsafe version of {@link #sType}. */
+    /** Unsafe version of {@link #sType() sType}. */
     public static int nsType(long struct) { return memGetInt(struct + VkDebugUtilsMessengerCreateInfoEXT.STYPE); }
-    /** Unsafe version of {@link #pNext}. */
+    /** Unsafe version of {@link #pNext() pNext}. */
     public static long npNext(long struct) { return memGetAddress(struct + VkDebugUtilsMessengerCreateInfoEXT.PNEXT); }
-    /** Unsafe version of {@link #flags}. */
+    /** Unsafe version of {@link #flags() flags}. */
     public static int nflags(long struct) { return memGetInt(struct + VkDebugUtilsMessengerCreateInfoEXT.FLAGS); }
-    /** Unsafe version of {@link #messageSeverity}. */
+    /** Unsafe version of {@link #messageSeverity() messageSeverity}. */
     public static int nmessageSeverity(long struct) { return memGetInt(struct + VkDebugUtilsMessengerCreateInfoEXT.MESSAGESEVERITY); }
-    /** Unsafe version of {@link #messageType}. */
+    /** Unsafe version of {@link #messageType() messageType}. */
     public static int nmessageType(long struct) { return memGetInt(struct + VkDebugUtilsMessengerCreateInfoEXT.MESSAGETYPE); }
-    /** Unsafe version of {@link #pfnUserCallback}. */
+    /** Unsafe version of {@link #pfnUserCallback() pfnUserCallback}. */
     public static VkDebugUtilsMessengerCallbackEXT npfnUserCallback(long struct) { return VkDebugUtilsMessengerCallbackEXT.create(memGetAddress(struct + VkDebugUtilsMessengerCreateInfoEXT.PFNUSERCALLBACK)); }
-    /** Unsafe version of {@link #pUserData}. */
+    /** Unsafe version of {@link #pUserData() pUserData}. */
     public static long npUserData(long struct) { return memGetAddress(struct + VkDebugUtilsMessengerCreateInfoEXT.PUSERDATA); }
 
     /** Unsafe version of {@link #sType(int) sType}. */
@@ -301,8 +293,8 @@ public class VkDebugUtilsMessengerCreateInfoEXT extends Struct<VkDebugUtilsMesse
     public static void nmessageSeverity(long struct, int value) { memPutInt(struct + VkDebugUtilsMessengerCreateInfoEXT.MESSAGESEVERITY, value); }
     /** Unsafe version of {@link #messageType(int) messageType}. */
     public static void nmessageType(long struct, int value) { memPutInt(struct + VkDebugUtilsMessengerCreateInfoEXT.MESSAGETYPE, value); }
-    /** Unsafe version of {@link #pfnUserCallback(VkDebugUtilsMessengerCallbackEXTI) pfnUserCallback}. */
-    public static void npfnUserCallback(long struct, VkDebugUtilsMessengerCallbackEXTI value) { memPutAddress(struct + VkDebugUtilsMessengerCreateInfoEXT.PFNUSERCALLBACK, value.address()); }
+    /** Unsafe version of {@link #pfnUserCallback(VkDebugUtilsMessengerCallbackEXT) pfnUserCallback}. */
+    public static void npfnUserCallback(long struct, VkDebugUtilsMessengerCallbackEXT value) { memPutAddress(struct + VkDebugUtilsMessengerCreateInfoEXT.PFNUSERCALLBACK, value.address()); }
     /** Unsafe version of {@link #pUserData(long) pUserData}. */
     public static void npUserData(long struct, long value) { memPutAddress(struct + VkDebugUtilsMessengerCreateInfoEXT.PUSERDATA, value); }
 
@@ -359,26 +351,19 @@ public class VkDebugUtilsMessengerCreateInfoEXT extends Struct<VkDebugUtilsMesse
         }
 
         /** @return the value of the {@code sType} field. */
-        @NativeType("VkStructureType")
-        public int sType() { return VkDebugUtilsMessengerCreateInfoEXT.nsType(address()); }
+        public @NativeType("VkStructureType") int sType() { return VkDebugUtilsMessengerCreateInfoEXT.nsType(address()); }
         /** @return the value of the {@code pNext} field. */
-        @NativeType("void const *")
-        public long pNext() { return VkDebugUtilsMessengerCreateInfoEXT.npNext(address()); }
+        public @NativeType("void const *") long pNext() { return VkDebugUtilsMessengerCreateInfoEXT.npNext(address()); }
         /** @return the value of the {@code flags} field. */
-        @NativeType("VkDebugUtilsMessengerCreateFlagsEXT")
-        public int flags() { return VkDebugUtilsMessengerCreateInfoEXT.nflags(address()); }
+        public @NativeType("VkDebugUtilsMessengerCreateFlagsEXT") int flags() { return VkDebugUtilsMessengerCreateInfoEXT.nflags(address()); }
         /** @return the value of the {@code messageSeverity} field. */
-        @NativeType("VkDebugUtilsMessageSeverityFlagsEXT")
-        public int messageSeverity() { return VkDebugUtilsMessengerCreateInfoEXT.nmessageSeverity(address()); }
+        public @NativeType("VkDebugUtilsMessageSeverityFlagsEXT") int messageSeverity() { return VkDebugUtilsMessengerCreateInfoEXT.nmessageSeverity(address()); }
         /** @return the value of the {@code messageType} field. */
-        @NativeType("VkDebugUtilsMessageTypeFlagsEXT")
-        public int messageType() { return VkDebugUtilsMessengerCreateInfoEXT.nmessageType(address()); }
+        public @NativeType("VkDebugUtilsMessageTypeFlagsEXT") int messageType() { return VkDebugUtilsMessengerCreateInfoEXT.nmessageType(address()); }
         /** @return the value of the {@code pfnUserCallback} field. */
-        @NativeType("PFN_vkDebugUtilsMessengerCallbackEXT")
-        public VkDebugUtilsMessengerCallbackEXT pfnUserCallback() { return VkDebugUtilsMessengerCreateInfoEXT.npfnUserCallback(address()); }
+        public @NativeType("PFN_vkDebugUtilsMessengerCallbackEXT") VkDebugUtilsMessengerCallbackEXT pfnUserCallback() { return VkDebugUtilsMessengerCreateInfoEXT.npfnUserCallback(address()); }
         /** @return the value of the {@code pUserData} field. */
-        @NativeType("void *")
-        public long pUserData() { return VkDebugUtilsMessengerCreateInfoEXT.npUserData(address()); }
+        public @NativeType("void *") long pUserData() { return VkDebugUtilsMessengerCreateInfoEXT.npUserData(address()); }
 
         /** Sets the specified value to the {@code sType} field. */
         public VkDebugUtilsMessengerCreateInfoEXT.Buffer sType(@NativeType("VkStructureType") int value) { VkDebugUtilsMessengerCreateInfoEXT.nsType(address(), value); return this; }
@@ -393,7 +378,7 @@ public class VkDebugUtilsMessengerCreateInfoEXT extends Struct<VkDebugUtilsMesse
         /** Sets the specified value to the {@code messageType} field. */
         public VkDebugUtilsMessengerCreateInfoEXT.Buffer messageType(@NativeType("VkDebugUtilsMessageTypeFlagsEXT") int value) { VkDebugUtilsMessengerCreateInfoEXT.nmessageType(address(), value); return this; }
         /** Sets the specified value to the {@code pfnUserCallback} field. */
-        public VkDebugUtilsMessengerCreateInfoEXT.Buffer pfnUserCallback(@NativeType("PFN_vkDebugUtilsMessengerCallbackEXT") VkDebugUtilsMessengerCallbackEXTI value) { VkDebugUtilsMessengerCreateInfoEXT.npfnUserCallback(address(), value); return this; }
+        public VkDebugUtilsMessengerCreateInfoEXT.Buffer pfnUserCallback(@NativeType("PFN_vkDebugUtilsMessengerCallbackEXT") VkDebugUtilsMessengerCallbackEXT value) { VkDebugUtilsMessengerCreateInfoEXT.npfnUserCallback(address(), value); return this; }
         /** Sets the specified value to the {@code pUserData} field. */
         public VkDebugUtilsMessengerCreateInfoEXT.Buffer pUserData(@NativeType("void *") long value) { VkDebugUtilsMessengerCreateInfoEXT.npUserData(address(), value); return this; }
 

@@ -5,12 +5,22 @@
  */
 package org.lwjgl.vulkan;
 
-import org.lwjgl.system.*;
+import java.lang.foreign.*;
 
-import static org.lwjgl.system.Checks.*;
-import static org.lwjgl.system.JNI.*;
+import org.lwjgl.system.*;
+import org.lwjgl.system.ffm.*;
+
+import static org.lwjgl.system.ffm.FFM.*;
 
 public class QCOMQueuePerfHint {
+
+    public static final Binding $ = ffmGenerate(Binding.class, VK.LIBRARY_CONFIG);
+
+    @FFMFunctionAddress
+    @FFMPrefix("vk")
+    public interface Binding {
+        int QueueSetPerfHintQCOM(MemorySegment __functionAddress, @FFMPointer long queue, @FFMPointer long pPerfHintInfo);
+    }
 
     public static final int VK_QCOM_QUEUE_PERF_HINT_SPEC_VERSION = 1;
 
@@ -35,16 +45,12 @@ public class QCOMQueuePerfHint {
 
     /** {@code VkResult vkQueueSetPerfHintQCOM(VkQueue queue, VkPerfHintInfoQCOM const * pPerfHintInfo)} */
     public static int nvkQueueSetPerfHintQCOM(VkQueue queue, long pPerfHintInfo) {
-        long __functionAddress = queue.getCapabilities().vkQueueSetPerfHintQCOM;
-        if (CHECKS) {
-            check(__functionAddress);
-        }
-        return callPPI(queue.address(), pPerfHintInfo, __functionAddress);
+        var __functionAddress = queue.capabilities().vkQueueSetPerfHintQCOM;
+        return $.QueueSetPerfHintQCOM(__functionAddress, queue.address(), pPerfHintInfo);
     }
 
     /** {@code VkResult vkQueueSetPerfHintQCOM(VkQueue queue, VkPerfHintInfoQCOM const * pPerfHintInfo)} */
-    @NativeType("VkResult")
-    public static int vkQueueSetPerfHintQCOM(VkQueue queue, @NativeType("VkPerfHintInfoQCOM const *") VkPerfHintInfoQCOM pPerfHintInfo) {
+    public static @NativeType("VkResult") int vkQueueSetPerfHintQCOM(VkQueue queue, @NativeType("VkPerfHintInfoQCOM const *") VkPerfHintInfoQCOM pPerfHintInfo) {
         return nvkQueueSetPerfHintQCOM(queue, pPerfHintInfo.address());
     }
 

@@ -5,15 +5,25 @@
  */
 package org.lwjgl.openxr;
 
+import java.lang.foreign.*;
 import java.nio.*;
 
 import org.lwjgl.system.*;
+import org.lwjgl.system.ffm.*;
 
 import static org.lwjgl.system.Checks.*;
-import static org.lwjgl.system.JNI.*;
 import static org.lwjgl.system.MemoryUtil.*;
+import static org.lwjgl.system.ffm.FFM.*;
 
 public class METASpatialEntitySharing {
+
+    public static final Binding $ = ffmGenerate(Binding.class, XR.LIBRARY_CONFIG);
+
+    @FFMFunctionAddress
+    @FFMPrefix("xr")
+    public interface Binding {
+        int ShareSpacesMETA(MemorySegment __functionAddress, @FFMPointer long session, @FFMPointer long info, @FFMPointer long requestId);
+    }
 
     public static final int XR_META_spatial_entity_sharing_SPEC_VERSION = 1;
 
@@ -34,17 +44,15 @@ public class METASpatialEntitySharing {
 
     /** {@code XrResult xrShareSpacesMETA(XrSession session, XrShareSpacesInfoMETA const * info, XrAsyncRequestIdFB * requestId)} */
     public static int nxrShareSpacesMETA(XrSession session, long info, long requestId) {
-        long __functionAddress = session.getCapabilities().xrShareSpacesMETA;
+        var __functionAddress = session.capabilities().xrShareSpacesMETA;
         if (CHECKS) {
-            check(__functionAddress);
             XrShareSpacesInfoMETA.validate(info);
         }
-        return callPPPI(session.address(), info, requestId, __functionAddress);
+        return $.ShareSpacesMETA(__functionAddress, session.address(), info, requestId);
     }
 
     /** {@code XrResult xrShareSpacesMETA(XrSession session, XrShareSpacesInfoMETA const * info, XrAsyncRequestIdFB * requestId)} */
-    @NativeType("XrResult")
-    public static int xrShareSpacesMETA(XrSession session, @NativeType("XrShareSpacesInfoMETA const *") XrShareSpacesInfoMETA info, @NativeType("XrAsyncRequestIdFB *") LongBuffer requestId) {
+    public static @NativeType("XrResult") int xrShareSpacesMETA(XrSession session, @NativeType("XrShareSpacesInfoMETA const *") XrShareSpacesInfoMETA info, @NativeType("XrAsyncRequestIdFB *") LongBuffer requestId) {
         if (CHECKS) {
             check(requestId, 1);
         }

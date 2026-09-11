@@ -13,7 +13,6 @@ import org.lwjgl.*;
 import org.lwjgl.system.*;
 
 import static org.lwjgl.system.MemoryUtil.*;
-import static org.lwjgl.system.MemoryStack.*;
 
 /**
  * <pre>{@code
@@ -52,7 +51,7 @@ public class VkQueueFamilyDataGraphOpticalFlowPropertiesARM extends Struct<VkQue
         MAXHEIGHT;
 
     static {
-        Layout layout = __struct(
+        var layout = __struct(
             __member(4),
             __member(POINTER_SIZE),
             __member(4),
@@ -96,42 +95,33 @@ public class VkQueueFamilyDataGraphOpticalFlowPropertiesARM extends Struct<VkQue
      * <p>The created instance holds a strong reference to the container object.</p>
      */
     public VkQueueFamilyDataGraphOpticalFlowPropertiesARM(ByteBuffer container) {
-        super(memAddress(container), __checkContainer(container, SIZEOF));
+        __checkContainer(container, SIZEOF);
+        super(memAddress(container), container);
     }
 
     @Override
     public int sizeof() { return SIZEOF; }
 
     /** @return the value of the {@code sType} field. */
-    @NativeType("VkStructureType")
-    public int sType() { return nsType(address()); }
+    public @NativeType("VkStructureType") int sType() { return nsType(address()); }
     /** @return the value of the {@code pNext} field. */
-    @NativeType("void *")
-    public long pNext() { return npNext(address()); }
+    public @NativeType("void *") long pNext() { return npNext(address()); }
     /** @return the value of the {@code supportedOutputGridSizes} field. */
-    @NativeType("VkDataGraphOpticalFlowGridSizeFlagsARM")
-    public int supportedOutputGridSizes() { return nsupportedOutputGridSizes(address()); }
+    public @NativeType("VkDataGraphOpticalFlowGridSizeFlagsARM") int supportedOutputGridSizes() { return nsupportedOutputGridSizes(address()); }
     /** @return the value of the {@code supportedHintGridSizes} field. */
-    @NativeType("VkDataGraphOpticalFlowGridSizeFlagsARM")
-    public int supportedHintGridSizes() { return nsupportedHintGridSizes(address()); }
+    public @NativeType("VkDataGraphOpticalFlowGridSizeFlagsARM") int supportedHintGridSizes() { return nsupportedHintGridSizes(address()); }
     /** @return the value of the {@code hintSupported} field. */
-    @NativeType("VkBool32")
-    public boolean hintSupported() { return nhintSupported(address()) != 0; }
+    public @NativeType("VkBool32") boolean hintSupported() { return nhintSupported(address()) != 0; }
     /** @return the value of the {@code costSupported} field. */
-    @NativeType("VkBool32")
-    public boolean costSupported() { return ncostSupported(address()) != 0; }
+    public @NativeType("VkBool32") boolean costSupported() { return ncostSupported(address()) != 0; }
     /** @return the value of the {@code minWidth} field. */
-    @NativeType("uint32_t")
-    public int minWidth() { return nminWidth(address()); }
+    public @NativeType("uint32_t") int minWidth() { return nminWidth(address()); }
     /** @return the value of the {@code minHeight} field. */
-    @NativeType("uint32_t")
-    public int minHeight() { return nminHeight(address()); }
+    public @NativeType("uint32_t") int minHeight() { return nminHeight(address()); }
     /** @return the value of the {@code maxWidth} field. */
-    @NativeType("uint32_t")
-    public int maxWidth() { return nmaxWidth(address()); }
+    public @NativeType("uint32_t") int maxWidth() { return nmaxWidth(address()); }
     /** @return the value of the {@code maxHeight} field. */
-    @NativeType("uint32_t")
-    public int maxHeight() { return nmaxHeight(address()); }
+    public @NativeType("uint32_t") int maxHeight() { return nmaxHeight(address()); }
 
     /** Sets the specified value to the {@code sType} field. */
     public VkQueueFamilyDataGraphOpticalFlowPropertiesARM sType(@NativeType("VkStructureType") int value) { nsType(address(), value); return this; }
@@ -147,7 +137,6 @@ public class VkQueueFamilyDataGraphOpticalFlowPropertiesARM extends Struct<VkQue
     ) {
         sType(sType);
         pNext(pNext);
-
         return this;
     }
 
@@ -177,7 +166,7 @@ public class VkQueueFamilyDataGraphOpticalFlowPropertiesARM extends Struct<VkQue
 
     /** Returns a new {@code VkQueueFamilyDataGraphOpticalFlowPropertiesARM} instance allocated with {@link BufferUtils}. */
     public static VkQueueFamilyDataGraphOpticalFlowPropertiesARM create() {
-        ByteBuffer container = BufferUtils.createByteBuffer(SIZEOF);
+        var container = BufferUtils.createByteBuffer(SIZEOF);
         return new VkQueueFamilyDataGraphOpticalFlowPropertiesARM(memAddress(container), container);
     }
 
@@ -215,7 +204,7 @@ public class VkQueueFamilyDataGraphOpticalFlowPropertiesARM extends Struct<VkQue
      * @param capacity the buffer capacity
      */
     public static VkQueueFamilyDataGraphOpticalFlowPropertiesARM.Buffer create(int capacity) {
-        ByteBuffer container = __create(capacity, SIZEOF);
+        var container = __create(capacity, SIZEOF);
         return new Buffer(memAddress(container), container, -1, 0, capacity, capacity);
     }
 
@@ -274,25 +263,25 @@ public class VkQueueFamilyDataGraphOpticalFlowPropertiesARM extends Struct<VkQue
 
     // -----------------------------------
 
-    /** Unsafe version of {@link #sType}. */
+    /** Unsafe version of {@link #sType() sType}. */
     public static int nsType(long struct) { return memGetInt(struct + VkQueueFamilyDataGraphOpticalFlowPropertiesARM.STYPE); }
-    /** Unsafe version of {@link #pNext}. */
+    /** Unsafe version of {@link #pNext() pNext}. */
     public static long npNext(long struct) { return memGetAddress(struct + VkQueueFamilyDataGraphOpticalFlowPropertiesARM.PNEXT); }
-    /** Unsafe version of {@link #supportedOutputGridSizes}. */
+    /** Unsafe version of {@link #supportedOutputGridSizes() supportedOutputGridSizes}. */
     public static int nsupportedOutputGridSizes(long struct) { return memGetInt(struct + VkQueueFamilyDataGraphOpticalFlowPropertiesARM.SUPPORTEDOUTPUTGRIDSIZES); }
-    /** Unsafe version of {@link #supportedHintGridSizes}. */
+    /** Unsafe version of {@link #supportedHintGridSizes() supportedHintGridSizes}. */
     public static int nsupportedHintGridSizes(long struct) { return memGetInt(struct + VkQueueFamilyDataGraphOpticalFlowPropertiesARM.SUPPORTEDHINTGRIDSIZES); }
-    /** Unsafe version of {@link #hintSupported}. */
+    /** Unsafe version of {@link #hintSupported() hintSupported}. */
     public static int nhintSupported(long struct) { return memGetInt(struct + VkQueueFamilyDataGraphOpticalFlowPropertiesARM.HINTSUPPORTED); }
-    /** Unsafe version of {@link #costSupported}. */
+    /** Unsafe version of {@link #costSupported() costSupported}. */
     public static int ncostSupported(long struct) { return memGetInt(struct + VkQueueFamilyDataGraphOpticalFlowPropertiesARM.COSTSUPPORTED); }
-    /** Unsafe version of {@link #minWidth}. */
+    /** Unsafe version of {@link #minWidth() minWidth}. */
     public static int nminWidth(long struct) { return memGetInt(struct + VkQueueFamilyDataGraphOpticalFlowPropertiesARM.MINWIDTH); }
-    /** Unsafe version of {@link #minHeight}. */
+    /** Unsafe version of {@link #minHeight() minHeight}. */
     public static int nminHeight(long struct) { return memGetInt(struct + VkQueueFamilyDataGraphOpticalFlowPropertiesARM.MINHEIGHT); }
-    /** Unsafe version of {@link #maxWidth}. */
+    /** Unsafe version of {@link #maxWidth() maxWidth}. */
     public static int nmaxWidth(long struct) { return memGetInt(struct + VkQueueFamilyDataGraphOpticalFlowPropertiesARM.MAXWIDTH); }
-    /** Unsafe version of {@link #maxHeight}. */
+    /** Unsafe version of {@link #maxHeight() maxHeight}. */
     public static int nmaxHeight(long struct) { return memGetInt(struct + VkQueueFamilyDataGraphOpticalFlowPropertiesARM.MAXHEIGHT); }
 
     /** Unsafe version of {@link #sType(int) sType}. */
@@ -344,35 +333,25 @@ public class VkQueueFamilyDataGraphOpticalFlowPropertiesARM extends Struct<VkQue
         }
 
         /** @return the value of the {@code sType} field. */
-        @NativeType("VkStructureType")
-        public int sType() { return VkQueueFamilyDataGraphOpticalFlowPropertiesARM.nsType(address()); }
+        public @NativeType("VkStructureType") int sType() { return VkQueueFamilyDataGraphOpticalFlowPropertiesARM.nsType(address()); }
         /** @return the value of the {@code pNext} field. */
-        @NativeType("void *")
-        public long pNext() { return VkQueueFamilyDataGraphOpticalFlowPropertiesARM.npNext(address()); }
+        public @NativeType("void *") long pNext() { return VkQueueFamilyDataGraphOpticalFlowPropertiesARM.npNext(address()); }
         /** @return the value of the {@code supportedOutputGridSizes} field. */
-        @NativeType("VkDataGraphOpticalFlowGridSizeFlagsARM")
-        public int supportedOutputGridSizes() { return VkQueueFamilyDataGraphOpticalFlowPropertiesARM.nsupportedOutputGridSizes(address()); }
+        public @NativeType("VkDataGraphOpticalFlowGridSizeFlagsARM") int supportedOutputGridSizes() { return VkQueueFamilyDataGraphOpticalFlowPropertiesARM.nsupportedOutputGridSizes(address()); }
         /** @return the value of the {@code supportedHintGridSizes} field. */
-        @NativeType("VkDataGraphOpticalFlowGridSizeFlagsARM")
-        public int supportedHintGridSizes() { return VkQueueFamilyDataGraphOpticalFlowPropertiesARM.nsupportedHintGridSizes(address()); }
+        public @NativeType("VkDataGraphOpticalFlowGridSizeFlagsARM") int supportedHintGridSizes() { return VkQueueFamilyDataGraphOpticalFlowPropertiesARM.nsupportedHintGridSizes(address()); }
         /** @return the value of the {@code hintSupported} field. */
-        @NativeType("VkBool32")
-        public boolean hintSupported() { return VkQueueFamilyDataGraphOpticalFlowPropertiesARM.nhintSupported(address()) != 0; }
+        public @NativeType("VkBool32") boolean hintSupported() { return VkQueueFamilyDataGraphOpticalFlowPropertiesARM.nhintSupported(address()) != 0; }
         /** @return the value of the {@code costSupported} field. */
-        @NativeType("VkBool32")
-        public boolean costSupported() { return VkQueueFamilyDataGraphOpticalFlowPropertiesARM.ncostSupported(address()) != 0; }
+        public @NativeType("VkBool32") boolean costSupported() { return VkQueueFamilyDataGraphOpticalFlowPropertiesARM.ncostSupported(address()) != 0; }
         /** @return the value of the {@code minWidth} field. */
-        @NativeType("uint32_t")
-        public int minWidth() { return VkQueueFamilyDataGraphOpticalFlowPropertiesARM.nminWidth(address()); }
+        public @NativeType("uint32_t") int minWidth() { return VkQueueFamilyDataGraphOpticalFlowPropertiesARM.nminWidth(address()); }
         /** @return the value of the {@code minHeight} field. */
-        @NativeType("uint32_t")
-        public int minHeight() { return VkQueueFamilyDataGraphOpticalFlowPropertiesARM.nminHeight(address()); }
+        public @NativeType("uint32_t") int minHeight() { return VkQueueFamilyDataGraphOpticalFlowPropertiesARM.nminHeight(address()); }
         /** @return the value of the {@code maxWidth} field. */
-        @NativeType("uint32_t")
-        public int maxWidth() { return VkQueueFamilyDataGraphOpticalFlowPropertiesARM.nmaxWidth(address()); }
+        public @NativeType("uint32_t") int maxWidth() { return VkQueueFamilyDataGraphOpticalFlowPropertiesARM.nmaxWidth(address()); }
         /** @return the value of the {@code maxHeight} field. */
-        @NativeType("uint32_t")
-        public int maxHeight() { return VkQueueFamilyDataGraphOpticalFlowPropertiesARM.nmaxHeight(address()); }
+        public @NativeType("uint32_t") int maxHeight() { return VkQueueFamilyDataGraphOpticalFlowPropertiesARM.nmaxHeight(address()); }
 
         /** Sets the specified value to the {@code sType} field. */
         public VkQueueFamilyDataGraphOpticalFlowPropertiesARM.Buffer sType(@NativeType("VkStructureType") int value) { VkQueueFamilyDataGraphOpticalFlowPropertiesARM.nsType(address(), value); return this; }

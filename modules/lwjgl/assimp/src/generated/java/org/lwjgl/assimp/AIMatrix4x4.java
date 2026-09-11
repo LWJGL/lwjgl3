@@ -13,7 +13,6 @@ import org.lwjgl.*;
 import org.lwjgl.system.*;
 
 import static org.lwjgl.system.MemoryUtil.*;
-import static org.lwjgl.system.MemoryStack.*;
 
 /**
  * <pre>{@code
@@ -65,7 +64,7 @@ public class AIMatrix4x4 extends Struct<AIMatrix4x4> implements NativeResource {
         D4;
 
     static {
-        Layout layout = __struct(
+        var layout = __struct(
             __member(4),
             __member(4),
             __member(4),
@@ -121,7 +120,8 @@ public class AIMatrix4x4 extends Struct<AIMatrix4x4> implements NativeResource {
      * <p>The created instance holds a strong reference to the container object.</p>
      */
     public AIMatrix4x4(ByteBuffer container) {
-        super(memAddress(container), __checkContainer(container, SIZEOF));
+        __checkContainer(container, SIZEOF);
+        super(memAddress(container), container);
     }
 
     @Override
@@ -228,7 +228,6 @@ public class AIMatrix4x4 extends Struct<AIMatrix4x4> implements NativeResource {
         d2(d2);
         d3(d3);
         d4(d4);
-
         return this;
     }
 
@@ -258,7 +257,7 @@ public class AIMatrix4x4 extends Struct<AIMatrix4x4> implements NativeResource {
 
     /** Returns a new {@code AIMatrix4x4} instance allocated with {@link BufferUtils}. */
     public static AIMatrix4x4 create() {
-        ByteBuffer container = BufferUtils.createByteBuffer(SIZEOF);
+        var container = BufferUtils.createByteBuffer(SIZEOF);
         return new AIMatrix4x4(memAddress(container), container);
     }
 
@@ -296,7 +295,7 @@ public class AIMatrix4x4 extends Struct<AIMatrix4x4> implements NativeResource {
      * @param capacity the buffer capacity
      */
     public static AIMatrix4x4.Buffer create(int capacity) {
-        ByteBuffer container = __create(capacity, SIZEOF);
+        var container = __create(capacity, SIZEOF);
         return new Buffer(memAddress(container), container, -1, 0, capacity, capacity);
     }
 
@@ -355,37 +354,37 @@ public class AIMatrix4x4 extends Struct<AIMatrix4x4> implements NativeResource {
 
     // -----------------------------------
 
-    /** Unsafe version of {@link #a1}. */
+    /** Unsafe version of {@link #a1() a1}. */
     public static float na1(long struct) { return memGetFloat(struct + AIMatrix4x4.A1); }
-    /** Unsafe version of {@link #a2}. */
+    /** Unsafe version of {@link #a2() a2}. */
     public static float na2(long struct) { return memGetFloat(struct + AIMatrix4x4.A2); }
-    /** Unsafe version of {@link #a3}. */
+    /** Unsafe version of {@link #a3() a3}. */
     public static float na3(long struct) { return memGetFloat(struct + AIMatrix4x4.A3); }
-    /** Unsafe version of {@link #a4}. */
+    /** Unsafe version of {@link #a4() a4}. */
     public static float na4(long struct) { return memGetFloat(struct + AIMatrix4x4.A4); }
-    /** Unsafe version of {@link #b1}. */
+    /** Unsafe version of {@link #b1() b1}. */
     public static float nb1(long struct) { return memGetFloat(struct + AIMatrix4x4.B1); }
-    /** Unsafe version of {@link #b2}. */
+    /** Unsafe version of {@link #b2() b2}. */
     public static float nb2(long struct) { return memGetFloat(struct + AIMatrix4x4.B2); }
-    /** Unsafe version of {@link #b3}. */
+    /** Unsafe version of {@link #b3() b3}. */
     public static float nb3(long struct) { return memGetFloat(struct + AIMatrix4x4.B3); }
-    /** Unsafe version of {@link #b4}. */
+    /** Unsafe version of {@link #b4() b4}. */
     public static float nb4(long struct) { return memGetFloat(struct + AIMatrix4x4.B4); }
-    /** Unsafe version of {@link #c1}. */
+    /** Unsafe version of {@link #c1() c1}. */
     public static float nc1(long struct) { return memGetFloat(struct + AIMatrix4x4.C1); }
-    /** Unsafe version of {@link #c2}. */
+    /** Unsafe version of {@link #c2() c2}. */
     public static float nc2(long struct) { return memGetFloat(struct + AIMatrix4x4.C2); }
-    /** Unsafe version of {@link #c3}. */
+    /** Unsafe version of {@link #c3() c3}. */
     public static float nc3(long struct) { return memGetFloat(struct + AIMatrix4x4.C3); }
-    /** Unsafe version of {@link #c4}. */
+    /** Unsafe version of {@link #c4() c4}. */
     public static float nc4(long struct) { return memGetFloat(struct + AIMatrix4x4.C4); }
-    /** Unsafe version of {@link #d1}. */
+    /** Unsafe version of {@link #d1() d1}. */
     public static float nd1(long struct) { return memGetFloat(struct + AIMatrix4x4.D1); }
-    /** Unsafe version of {@link #d2}. */
+    /** Unsafe version of {@link #d2() d2}. */
     public static float nd2(long struct) { return memGetFloat(struct + AIMatrix4x4.D2); }
-    /** Unsafe version of {@link #d3}. */
+    /** Unsafe version of {@link #d3() d3}. */
     public static float nd3(long struct) { return memGetFloat(struct + AIMatrix4x4.D3); }
-    /** Unsafe version of {@link #d4}. */
+    /** Unsafe version of {@link #d4() d4}. */
     public static float nd4(long struct) { return memGetFloat(struct + AIMatrix4x4.D4); }
 
     /** Unsafe version of {@link #a1(float) a1}. */

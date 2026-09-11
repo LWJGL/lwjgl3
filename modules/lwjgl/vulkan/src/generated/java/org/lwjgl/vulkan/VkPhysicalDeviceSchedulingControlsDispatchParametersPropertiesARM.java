@@ -13,7 +13,6 @@ import org.lwjgl.*;
 import org.lwjgl.system.*;
 
 import static org.lwjgl.system.MemoryUtil.*;
-import static org.lwjgl.system.MemoryStack.*;
 
 /**
  * <pre>{@code
@@ -42,7 +41,7 @@ public class VkPhysicalDeviceSchedulingControlsDispatchParametersPropertiesARM e
         SCHEDULINGCONTROLSMAXWORKGROUPBATCHSIZE;
 
     static {
-        Layout layout = __struct(
+        var layout = __struct(
             __member(4),
             __member(POINTER_SIZE),
             __member(4),
@@ -76,27 +75,23 @@ public class VkPhysicalDeviceSchedulingControlsDispatchParametersPropertiesARM e
      * <p>The created instance holds a strong reference to the container object.</p>
      */
     public VkPhysicalDeviceSchedulingControlsDispatchParametersPropertiesARM(ByteBuffer container) {
-        super(memAddress(container), __checkContainer(container, SIZEOF));
+        __checkContainer(container, SIZEOF);
+        super(memAddress(container), container);
     }
 
     @Override
     public int sizeof() { return SIZEOF; }
 
     /** @return the value of the {@code sType} field. */
-    @NativeType("VkStructureType")
-    public int sType() { return nsType(address()); }
+    public @NativeType("VkStructureType") int sType() { return nsType(address()); }
     /** @return the value of the {@code pNext} field. */
-    @NativeType("void *")
-    public long pNext() { return npNext(address()); }
+    public @NativeType("void *") long pNext() { return npNext(address()); }
     /** @return the value of the {@code schedulingControlsMaxWarpsCount} field. */
-    @NativeType("uint32_t")
-    public int schedulingControlsMaxWarpsCount() { return nschedulingControlsMaxWarpsCount(address()); }
+    public @NativeType("uint32_t") int schedulingControlsMaxWarpsCount() { return nschedulingControlsMaxWarpsCount(address()); }
     /** @return the value of the {@code schedulingControlsMaxQueuedBatchesCount} field. */
-    @NativeType("uint32_t")
-    public int schedulingControlsMaxQueuedBatchesCount() { return nschedulingControlsMaxQueuedBatchesCount(address()); }
+    public @NativeType("uint32_t") int schedulingControlsMaxQueuedBatchesCount() { return nschedulingControlsMaxQueuedBatchesCount(address()); }
     /** @return the value of the {@code schedulingControlsMaxWorkGroupBatchSize} field. */
-    @NativeType("uint32_t")
-    public int schedulingControlsMaxWorkGroupBatchSize() { return nschedulingControlsMaxWorkGroupBatchSize(address()); }
+    public @NativeType("uint32_t") int schedulingControlsMaxWorkGroupBatchSize() { return nschedulingControlsMaxWorkGroupBatchSize(address()); }
 
     /** Sets the specified value to the {@code sType} field. */
     public VkPhysicalDeviceSchedulingControlsDispatchParametersPropertiesARM sType(@NativeType("VkStructureType") int value) { nsType(address(), value); return this; }
@@ -112,7 +107,6 @@ public class VkPhysicalDeviceSchedulingControlsDispatchParametersPropertiesARM e
     ) {
         sType(sType);
         pNext(pNext);
-
         return this;
     }
 
@@ -142,7 +136,7 @@ public class VkPhysicalDeviceSchedulingControlsDispatchParametersPropertiesARM e
 
     /** Returns a new {@code VkPhysicalDeviceSchedulingControlsDispatchParametersPropertiesARM} instance allocated with {@link BufferUtils}. */
     public static VkPhysicalDeviceSchedulingControlsDispatchParametersPropertiesARM create() {
-        ByteBuffer container = BufferUtils.createByteBuffer(SIZEOF);
+        var container = BufferUtils.createByteBuffer(SIZEOF);
         return new VkPhysicalDeviceSchedulingControlsDispatchParametersPropertiesARM(memAddress(container), container);
     }
 
@@ -180,7 +174,7 @@ public class VkPhysicalDeviceSchedulingControlsDispatchParametersPropertiesARM e
      * @param capacity the buffer capacity
      */
     public static VkPhysicalDeviceSchedulingControlsDispatchParametersPropertiesARM.Buffer create(int capacity) {
-        ByteBuffer container = __create(capacity, SIZEOF);
+        var container = __create(capacity, SIZEOF);
         return new Buffer(memAddress(container), container, -1, 0, capacity, capacity);
     }
 
@@ -239,15 +233,15 @@ public class VkPhysicalDeviceSchedulingControlsDispatchParametersPropertiesARM e
 
     // -----------------------------------
 
-    /** Unsafe version of {@link #sType}. */
+    /** Unsafe version of {@link #sType() sType}. */
     public static int nsType(long struct) { return memGetInt(struct + VkPhysicalDeviceSchedulingControlsDispatchParametersPropertiesARM.STYPE); }
-    /** Unsafe version of {@link #pNext}. */
+    /** Unsafe version of {@link #pNext() pNext}. */
     public static long npNext(long struct) { return memGetAddress(struct + VkPhysicalDeviceSchedulingControlsDispatchParametersPropertiesARM.PNEXT); }
-    /** Unsafe version of {@link #schedulingControlsMaxWarpsCount}. */
+    /** Unsafe version of {@link #schedulingControlsMaxWarpsCount() schedulingControlsMaxWarpsCount}. */
     public static int nschedulingControlsMaxWarpsCount(long struct) { return memGetInt(struct + VkPhysicalDeviceSchedulingControlsDispatchParametersPropertiesARM.SCHEDULINGCONTROLSMAXWARPSCOUNT); }
-    /** Unsafe version of {@link #schedulingControlsMaxQueuedBatchesCount}. */
+    /** Unsafe version of {@link #schedulingControlsMaxQueuedBatchesCount() schedulingControlsMaxQueuedBatchesCount}. */
     public static int nschedulingControlsMaxQueuedBatchesCount(long struct) { return memGetInt(struct + VkPhysicalDeviceSchedulingControlsDispatchParametersPropertiesARM.SCHEDULINGCONTROLSMAXQUEUEDBATCHESCOUNT); }
-    /** Unsafe version of {@link #schedulingControlsMaxWorkGroupBatchSize}. */
+    /** Unsafe version of {@link #schedulingControlsMaxWorkGroupBatchSize() schedulingControlsMaxWorkGroupBatchSize}. */
     public static int nschedulingControlsMaxWorkGroupBatchSize(long struct) { return memGetInt(struct + VkPhysicalDeviceSchedulingControlsDispatchParametersPropertiesARM.SCHEDULINGCONTROLSMAXWORKGROUPBATCHSIZE); }
 
     /** Unsafe version of {@link #sType(int) sType}. */
@@ -299,20 +293,15 @@ public class VkPhysicalDeviceSchedulingControlsDispatchParametersPropertiesARM e
         }
 
         /** @return the value of the {@code sType} field. */
-        @NativeType("VkStructureType")
-        public int sType() { return VkPhysicalDeviceSchedulingControlsDispatchParametersPropertiesARM.nsType(address()); }
+        public @NativeType("VkStructureType") int sType() { return VkPhysicalDeviceSchedulingControlsDispatchParametersPropertiesARM.nsType(address()); }
         /** @return the value of the {@code pNext} field. */
-        @NativeType("void *")
-        public long pNext() { return VkPhysicalDeviceSchedulingControlsDispatchParametersPropertiesARM.npNext(address()); }
+        public @NativeType("void *") long pNext() { return VkPhysicalDeviceSchedulingControlsDispatchParametersPropertiesARM.npNext(address()); }
         /** @return the value of the {@code schedulingControlsMaxWarpsCount} field. */
-        @NativeType("uint32_t")
-        public int schedulingControlsMaxWarpsCount() { return VkPhysicalDeviceSchedulingControlsDispatchParametersPropertiesARM.nschedulingControlsMaxWarpsCount(address()); }
+        public @NativeType("uint32_t") int schedulingControlsMaxWarpsCount() { return VkPhysicalDeviceSchedulingControlsDispatchParametersPropertiesARM.nschedulingControlsMaxWarpsCount(address()); }
         /** @return the value of the {@code schedulingControlsMaxQueuedBatchesCount} field. */
-        @NativeType("uint32_t")
-        public int schedulingControlsMaxQueuedBatchesCount() { return VkPhysicalDeviceSchedulingControlsDispatchParametersPropertiesARM.nschedulingControlsMaxQueuedBatchesCount(address()); }
+        public @NativeType("uint32_t") int schedulingControlsMaxQueuedBatchesCount() { return VkPhysicalDeviceSchedulingControlsDispatchParametersPropertiesARM.nschedulingControlsMaxQueuedBatchesCount(address()); }
         /** @return the value of the {@code schedulingControlsMaxWorkGroupBatchSize} field. */
-        @NativeType("uint32_t")
-        public int schedulingControlsMaxWorkGroupBatchSize() { return VkPhysicalDeviceSchedulingControlsDispatchParametersPropertiesARM.nschedulingControlsMaxWorkGroupBatchSize(address()); }
+        public @NativeType("uint32_t") int schedulingControlsMaxWorkGroupBatchSize() { return VkPhysicalDeviceSchedulingControlsDispatchParametersPropertiesARM.nschedulingControlsMaxWorkGroupBatchSize(address()); }
 
         /** Sets the specified value to the {@code sType} field. */
         public VkPhysicalDeviceSchedulingControlsDispatchParametersPropertiesARM.Buffer sType(@NativeType("VkStructureType") int value) { VkPhysicalDeviceSchedulingControlsDispatchParametersPropertiesARM.nsType(address(), value); return this; }

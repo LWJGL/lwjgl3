@@ -48,7 +48,7 @@ public class TT_Postscript extends Struct<TT_Postscript> {
         MAXMEMTYPE1;
 
     static {
-        Layout layout = __struct(
+        var layout = __struct(
             __member(CLONG_SIZE),
             __member(CLONG_SIZE),
             __member(2),
@@ -90,39 +90,31 @@ public class TT_Postscript extends Struct<TT_Postscript> {
      * <p>The created instance holds a strong reference to the container object.</p>
      */
     public TT_Postscript(ByteBuffer container) {
-        super(memAddress(container), __checkContainer(container, SIZEOF));
+        __checkContainer(container, SIZEOF);
+        super(memAddress(container), container);
     }
 
     @Override
     public int sizeof() { return SIZEOF; }
 
     /** @return the value of the {@code FormatType} field. */
-    @NativeType("FT_Fixed")
-    public long FormatType() { return nFormatType(address()); }
+    public @NativeType("FT_Fixed") long FormatType() { return nFormatType(address()); }
     /** @return the value of the {@code italicAngle} field. */
-    @NativeType("FT_Fixed")
-    public long italicAngle() { return nitalicAngle(address()); }
+    public @NativeType("FT_Fixed") long italicAngle() { return nitalicAngle(address()); }
     /** @return the value of the {@code underlinePosition} field. */
-    @NativeType("FT_Short")
-    public short underlinePosition() { return nunderlinePosition(address()); }
+    public @NativeType("FT_Short") short underlinePosition() { return nunderlinePosition(address()); }
     /** @return the value of the {@code underlineThickness} field. */
-    @NativeType("FT_Short")
-    public short underlineThickness() { return nunderlineThickness(address()); }
+    public @NativeType("FT_Short") short underlineThickness() { return nunderlineThickness(address()); }
     /** @return the value of the {@code isFixedPitch} field. */
-    @NativeType("FT_ULong")
-    public long isFixedPitch() { return nisFixedPitch(address()); }
+    public @NativeType("FT_ULong") long isFixedPitch() { return nisFixedPitch(address()); }
     /** @return the value of the {@code minMemType42} field. */
-    @NativeType("FT_ULong")
-    public long minMemType42() { return nminMemType42(address()); }
+    public @NativeType("FT_ULong") long minMemType42() { return nminMemType42(address()); }
     /** @return the value of the {@code maxMemType42} field. */
-    @NativeType("FT_ULong")
-    public long maxMemType42() { return nmaxMemType42(address()); }
+    public @NativeType("FT_ULong") long maxMemType42() { return nmaxMemType42(address()); }
     /** @return the value of the {@code minMemType1} field. */
-    @NativeType("FT_ULong")
-    public long minMemType1() { return nminMemType1(address()); }
+    public @NativeType("FT_ULong") long minMemType1() { return nminMemType1(address()); }
     /** @return the value of the {@code maxMemType1} field. */
-    @NativeType("FT_ULong")
-    public long maxMemType1() { return nmaxMemType1(address()); }
+    public @NativeType("FT_ULong") long maxMemType1() { return nmaxMemType1(address()); }
 
     // -----------------------------------
 
@@ -153,24 +145,24 @@ public class TT_Postscript extends Struct<TT_Postscript> {
 
     // -----------------------------------
 
-    /** Unsafe version of {@link #FormatType}. */
+    /** Unsafe version of {@link #FormatType() FormatType}. */
     public static long nFormatType(long struct) { return memGetCLong(struct + TT_Postscript.FORMATTYPE); }
-    /** Unsafe version of {@link #italicAngle}. */
+    /** Unsafe version of {@link #italicAngle() italicAngle}. */
     public static long nitalicAngle(long struct) { return memGetCLong(struct + TT_Postscript.ITALICANGLE); }
-    /** Unsafe version of {@link #underlinePosition}. */
+    /** Unsafe version of {@link #underlinePosition() underlinePosition}. */
     public static short nunderlinePosition(long struct) { return memGetShort(struct + TT_Postscript.UNDERLINEPOSITION); }
-    /** Unsafe version of {@link #underlineThickness}. */
+    /** Unsafe version of {@link #underlineThickness() underlineThickness}. */
     public static short nunderlineThickness(long struct) { return memGetShort(struct + TT_Postscript.UNDERLINETHICKNESS); }
-    /** Unsafe version of {@link #isFixedPitch}. */
-    public static long nisFixedPitch(long struct) { return memGetCLong(struct + TT_Postscript.ISFIXEDPITCH); }
-    /** Unsafe version of {@link #minMemType42}. */
-    public static long nminMemType42(long struct) { return memGetCLong(struct + TT_Postscript.MINMEMTYPE42); }
-    /** Unsafe version of {@link #maxMemType42}. */
-    public static long nmaxMemType42(long struct) { return memGetCLong(struct + TT_Postscript.MAXMEMTYPE42); }
-    /** Unsafe version of {@link #minMemType1}. */
-    public static long nminMemType1(long struct) { return memGetCLong(struct + TT_Postscript.MINMEMTYPE1); }
-    /** Unsafe version of {@link #maxMemType1}. */
-    public static long nmaxMemType1(long struct) { return memGetCLong(struct + TT_Postscript.MAXMEMTYPE1); }
+    /** Unsafe version of {@link #isFixedPitch() isFixedPitch}. */
+    public static long nisFixedPitch(long struct) { return memGetCULong(struct + TT_Postscript.ISFIXEDPITCH); }
+    /** Unsafe version of {@link #minMemType42() minMemType42}. */
+    public static long nminMemType42(long struct) { return memGetCULong(struct + TT_Postscript.MINMEMTYPE42); }
+    /** Unsafe version of {@link #maxMemType42() maxMemType42}. */
+    public static long nmaxMemType42(long struct) { return memGetCULong(struct + TT_Postscript.MAXMEMTYPE42); }
+    /** Unsafe version of {@link #minMemType1() minMemType1}. */
+    public static long nminMemType1(long struct) { return memGetCULong(struct + TT_Postscript.MINMEMTYPE1); }
+    /** Unsafe version of {@link #maxMemType1() maxMemType1}. */
+    public static long nmaxMemType1(long struct) { return memGetCULong(struct + TT_Postscript.MAXMEMTYPE1); }
 
     // -----------------------------------
 
@@ -216,32 +208,23 @@ public class TT_Postscript extends Struct<TT_Postscript> {
         }
 
         /** @return the value of the {@code FormatType} field. */
-        @NativeType("FT_Fixed")
-        public long FormatType() { return TT_Postscript.nFormatType(address()); }
+        public @NativeType("FT_Fixed") long FormatType() { return TT_Postscript.nFormatType(address()); }
         /** @return the value of the {@code italicAngle} field. */
-        @NativeType("FT_Fixed")
-        public long italicAngle() { return TT_Postscript.nitalicAngle(address()); }
+        public @NativeType("FT_Fixed") long italicAngle() { return TT_Postscript.nitalicAngle(address()); }
         /** @return the value of the {@code underlinePosition} field. */
-        @NativeType("FT_Short")
-        public short underlinePosition() { return TT_Postscript.nunderlinePosition(address()); }
+        public @NativeType("FT_Short") short underlinePosition() { return TT_Postscript.nunderlinePosition(address()); }
         /** @return the value of the {@code underlineThickness} field. */
-        @NativeType("FT_Short")
-        public short underlineThickness() { return TT_Postscript.nunderlineThickness(address()); }
+        public @NativeType("FT_Short") short underlineThickness() { return TT_Postscript.nunderlineThickness(address()); }
         /** @return the value of the {@code isFixedPitch} field. */
-        @NativeType("FT_ULong")
-        public long isFixedPitch() { return TT_Postscript.nisFixedPitch(address()); }
+        public @NativeType("FT_ULong") long isFixedPitch() { return TT_Postscript.nisFixedPitch(address()); }
         /** @return the value of the {@code minMemType42} field. */
-        @NativeType("FT_ULong")
-        public long minMemType42() { return TT_Postscript.nminMemType42(address()); }
+        public @NativeType("FT_ULong") long minMemType42() { return TT_Postscript.nminMemType42(address()); }
         /** @return the value of the {@code maxMemType42} field. */
-        @NativeType("FT_ULong")
-        public long maxMemType42() { return TT_Postscript.nmaxMemType42(address()); }
+        public @NativeType("FT_ULong") long maxMemType42() { return TT_Postscript.nmaxMemType42(address()); }
         /** @return the value of the {@code minMemType1} field. */
-        @NativeType("FT_ULong")
-        public long minMemType1() { return TT_Postscript.nminMemType1(address()); }
+        public @NativeType("FT_ULong") long minMemType1() { return TT_Postscript.nminMemType1(address()); }
         /** @return the value of the {@code maxMemType1} field. */
-        @NativeType("FT_ULong")
-        public long maxMemType1() { return TT_Postscript.nmaxMemType1(address()); }
+        public @NativeType("FT_ULong") long maxMemType1() { return TT_Postscript.nmaxMemType1(address()); }
 
     }
 

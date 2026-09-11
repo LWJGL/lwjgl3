@@ -13,7 +13,6 @@ import org.lwjgl.*;
 import org.lwjgl.system.*;
 
 import static org.lwjgl.system.MemoryUtil.*;
-import static org.lwjgl.system.MemoryStack.*;
 
 /**
  * <pre><code>
@@ -45,7 +44,7 @@ public class XrExternalCameraIntrinsicsOCULUS extends Struct<XrExternalCameraInt
         XrFovf.createSafe(NULL);
         XrExtent2Di.createSafe(NULL);
 
-        Layout layout = __struct(
+        var layout = __struct(
             __member(8),
             __member(XrFovf.SIZEOF, XrFovf.ALIGNOF),
             __member(4),
@@ -79,15 +78,15 @@ public class XrExternalCameraIntrinsicsOCULUS extends Struct<XrExternalCameraInt
      * <p>The created instance holds a strong reference to the container object.</p>
      */
     public XrExternalCameraIntrinsicsOCULUS(ByteBuffer container) {
-        super(memAddress(container), __checkContainer(container, SIZEOF));
+        __checkContainer(container, SIZEOF);
+        super(memAddress(container), container);
     }
 
     @Override
     public int sizeof() { return SIZEOF; }
 
     /** @return the value of the {@code lastChangeTime} field. */
-    @NativeType("XrTime")
-    public long lastChangeTime() { return nlastChangeTime(address()); }
+    public @NativeType("XrTime") long lastChangeTime() { return nlastChangeTime(address()); }
     /** @return a {@link XrFovf} view of the {@code fov} field. */
     public XrFovf fov() { return nfov(address()); }
     /** @return the value of the {@code virtualNearPlaneDistance} field. */
@@ -125,7 +124,6 @@ public class XrExternalCameraIntrinsicsOCULUS extends Struct<XrExternalCameraInt
         virtualNearPlaneDistance(virtualNearPlaneDistance);
         virtualFarPlaneDistance(virtualFarPlaneDistance);
         imageSensorPixelResolution(imageSensorPixelResolution);
-
         return this;
     }
 
@@ -155,7 +153,7 @@ public class XrExternalCameraIntrinsicsOCULUS extends Struct<XrExternalCameraInt
 
     /** Returns a new {@code XrExternalCameraIntrinsicsOCULUS} instance allocated with {@link BufferUtils}. */
     public static XrExternalCameraIntrinsicsOCULUS create() {
-        ByteBuffer container = BufferUtils.createByteBuffer(SIZEOF);
+        var container = BufferUtils.createByteBuffer(SIZEOF);
         return new XrExternalCameraIntrinsicsOCULUS(memAddress(container), container);
     }
 
@@ -193,7 +191,7 @@ public class XrExternalCameraIntrinsicsOCULUS extends Struct<XrExternalCameraInt
      * @param capacity the buffer capacity
      */
     public static XrExternalCameraIntrinsicsOCULUS.Buffer create(int capacity) {
-        ByteBuffer container = __create(capacity, SIZEOF);
+        var container = __create(capacity, SIZEOF);
         return new Buffer(memAddress(container), container, -1, 0, capacity, capacity);
     }
 
@@ -252,15 +250,15 @@ public class XrExternalCameraIntrinsicsOCULUS extends Struct<XrExternalCameraInt
 
     // -----------------------------------
 
-    /** Unsafe version of {@link #lastChangeTime}. */
+    /** Unsafe version of {@link #lastChangeTime() lastChangeTime}. */
     public static long nlastChangeTime(long struct) { return memGetLong(struct + XrExternalCameraIntrinsicsOCULUS.LASTCHANGETIME); }
-    /** Unsafe version of {@link #fov}. */
+    /** Unsafe version of {@link #fov() fov}. */
     public static XrFovf nfov(long struct) { return XrFovf.create(struct + XrExternalCameraIntrinsicsOCULUS.FOV); }
-    /** Unsafe version of {@link #virtualNearPlaneDistance}. */
+    /** Unsafe version of {@link #virtualNearPlaneDistance() virtualNearPlaneDistance}. */
     public static float nvirtualNearPlaneDistance(long struct) { return memGetFloat(struct + XrExternalCameraIntrinsicsOCULUS.VIRTUALNEARPLANEDISTANCE); }
-    /** Unsafe version of {@link #virtualFarPlaneDistance}. */
+    /** Unsafe version of {@link #virtualFarPlaneDistance() virtualFarPlaneDistance}. */
     public static float nvirtualFarPlaneDistance(long struct) { return memGetFloat(struct + XrExternalCameraIntrinsicsOCULUS.VIRTUALFARPLANEDISTANCE); }
-    /** Unsafe version of {@link #imageSensorPixelResolution}. */
+    /** Unsafe version of {@link #imageSensorPixelResolution() imageSensorPixelResolution}. */
     public static XrExtent2Di nimageSensorPixelResolution(long struct) { return XrExtent2Di.create(struct + XrExternalCameraIntrinsicsOCULUS.IMAGESENSORPIXELRESOLUTION); }
 
     /** Unsafe version of {@link #lastChangeTime(long) lastChangeTime}. */
@@ -318,8 +316,7 @@ public class XrExternalCameraIntrinsicsOCULUS extends Struct<XrExternalCameraInt
         }
 
         /** @return the value of the {@code lastChangeTime} field. */
-        @NativeType("XrTime")
-        public long lastChangeTime() { return XrExternalCameraIntrinsicsOCULUS.nlastChangeTime(address()); }
+        public @NativeType("XrTime") long lastChangeTime() { return XrExternalCameraIntrinsicsOCULUS.nlastChangeTime(address()); }
         /** @return a {@link XrFovf} view of the {@code fov} field. */
         public XrFovf fov() { return XrExternalCameraIntrinsicsOCULUS.nfov(address()); }
         /** @return the value of the {@code virtualNearPlaneDistance} field. */

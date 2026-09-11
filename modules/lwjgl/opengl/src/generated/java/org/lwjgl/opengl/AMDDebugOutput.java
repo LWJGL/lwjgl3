@@ -12,7 +12,6 @@ import java.nio.*;
 import org.lwjgl.system.*;
 
 import static org.lwjgl.system.Checks.*;
-import static org.lwjgl.system.JNI.*;
 import static org.lwjgl.system.MemoryStack.*;
 import static org.lwjgl.system.MemoryUtil.*;
 
@@ -50,15 +49,16 @@ public class AMDDebugOutput {
     public static native void nglDebugMessageEnableAMD(int category, int severity, int count, long ids, boolean enabled);
 
     /** {@code void glDebugMessageEnableAMD(GLenum category, GLenum severity, GLsizei count, GLuint const * ids, GLboolean enabled)} */
-    public static void glDebugMessageEnableAMD(@NativeType("GLenum") int category, @NativeType("GLenum") int severity, @NativeType("GLuint const *") @Nullable IntBuffer ids, @NativeType("GLboolean") boolean enabled) {
+    public static void glDebugMessageEnableAMD(@NativeType("GLenum") int category, @NativeType("GLenum") int severity, @Nullable @NativeType("GLuint const *") IntBuffer ids, @NativeType("GLboolean") boolean enabled) {
         nglDebugMessageEnableAMD(category, severity, remainingSafe(ids), memAddressSafe(ids), enabled);
     }
 
     /** {@code void glDebugMessageEnableAMD(GLenum category, GLenum severity, GLsizei count, GLuint const * ids, GLboolean enabled)} */
     public static void glDebugMessageEnableAMD(@NativeType("GLenum") int category, @NativeType("GLenum") int severity, @NativeType("GLuint const *") int id, @NativeType("GLboolean") boolean enabled) {
-        MemoryStack stack = stackGet(); int stackPointer = stack.getPointer();
+        var stack = stackGet();
+        var stackPointer = stack.getPointer();
         try {
-            IntBuffer ids = stack.ints(id);
+            var ids = stack.ints(id);
             nglDebugMessageEnableAMD(category, severity, 1, memAddress(ids), enabled);
         } finally {
             stack.setPointer(stackPointer);
@@ -77,10 +77,11 @@ public class AMDDebugOutput {
 
     /** {@code void glDebugMessageInsertAMD(GLenum category, GLenum severity, GLuint id, GLsizei length, GLchar const * buf)} */
     public static void glDebugMessageInsertAMD(@NativeType("GLenum") int category, @NativeType("GLenum") int severity, @NativeType("GLuint") int id, @NativeType("GLchar const *") CharSequence buf) {
-        MemoryStack stack = stackGet(); int stackPointer = stack.getPointer();
+        var stack = stackGet();
+        var stackPointer = stack.getPointer();
         try {
-            int bufEncodedLength = stack.nUTF8(buf, false);
-            long bufEncoded = stack.getPointerAddress();
+            var bufEncodedLength = stack.nUTF8(buf, false);
+            var bufEncoded = stack.getPointerAddress();
             nglDebugMessageInsertAMD(category, severity, id, bufEncodedLength, bufEncoded);
         } finally {
             stack.setPointer(stackPointer);
@@ -93,7 +94,7 @@ public class AMDDebugOutput {
     public static native void nglDebugMessageCallbackAMD(long callback, long userParam);
 
     /** {@code void glDebugMessageCallbackAMD(GLDEBUGPROCAMD callback, void * userParam)} */
-    public static void glDebugMessageCallbackAMD(@NativeType("GLDEBUGPROCAMD") @Nullable GLDebugMessageAMDCallbackI callback, @NativeType("void *") long userParam) {
+    public static void glDebugMessageCallbackAMD(@Nullable @NativeType("GLDEBUGPROCAMD") GLDebugMessageAMDCallback callback, @NativeType("void *") long userParam) {
         nglDebugMessageCallbackAMD(memAddressSafe(callback), userParam);
     }
 
@@ -103,8 +104,7 @@ public class AMDDebugOutput {
     public static native int nglGetDebugMessageLogAMD(int count, int bufsize, long categories, long severities, long ids, long lengths, long messageLog);
 
     /** {@code GLuint glGetDebugMessageLogAMD(GLuint count, GLsizei bufsize, GLenum * categories, GLenum * severities, GLuint * ids, GLsizei * lengths, GLchar * messageLog)} */
-    @NativeType("GLuint")
-    public static int glGetDebugMessageLogAMD(@NativeType("GLuint") int count, @NativeType("GLenum *") @Nullable IntBuffer categories, @NativeType("GLenum *") @Nullable IntBuffer severities, @NativeType("GLuint *") @Nullable IntBuffer ids, @NativeType("GLsizei *") @Nullable IntBuffer lengths, @NativeType("GLchar *") @Nullable ByteBuffer messageLog) {
+    public static @NativeType("GLuint") int glGetDebugMessageLogAMD(@NativeType("GLuint") int count, @Nullable @NativeType("GLenum *") IntBuffer categories, @Nullable @NativeType("GLenum *") IntBuffer severities, @Nullable @NativeType("GLuint *") IntBuffer ids, @Nullable @NativeType("GLsizei *") IntBuffer lengths, @Nullable @NativeType("GLchar *") ByteBuffer messageLog) {
         if (CHECKS) {
             checkSafe(categories, count);
             checkSafe(severities, count);
@@ -112,29 +112,6 @@ public class AMDDebugOutput {
             checkSafe(lengths, count);
         }
         return nglGetDebugMessageLogAMD(count, remainingSafe(messageLog), memAddressSafe(categories), memAddressSafe(severities), memAddressSafe(ids), memAddressSafe(lengths), memAddressSafe(messageLog));
-    }
-
-    /** {@code void glDebugMessageEnableAMD(GLenum category, GLenum severity, GLsizei count, GLuint const * ids, GLboolean enabled)} */
-    public static void glDebugMessageEnableAMD(@NativeType("GLenum") int category, @NativeType("GLenum") int severity, @NativeType("GLuint const *") int @Nullable [] ids, @NativeType("GLboolean") boolean enabled) {
-        long __functionAddress = GL.getICD().glDebugMessageEnableAMD;
-        if (CHECKS) {
-            check(__functionAddress);
-        }
-        callPV(category, severity, lengthSafe(ids), ids, enabled, __functionAddress);
-    }
-
-    /** {@code GLuint glGetDebugMessageLogAMD(GLuint count, GLsizei bufsize, GLenum * categories, GLenum * severities, GLuint * ids, GLsizei * lengths, GLchar * messageLog)} */
-    @NativeType("GLuint")
-    public static int glGetDebugMessageLogAMD(@NativeType("GLuint") int count, @NativeType("GLenum *") int @Nullable [] categories, @NativeType("GLenum *") int @Nullable [] severities, @NativeType("GLuint *") int @Nullable [] ids, @NativeType("GLsizei *") int @Nullable [] lengths, @NativeType("GLchar *") @Nullable ByteBuffer messageLog) {
-        long __functionAddress = GL.getICD().glGetDebugMessageLogAMD;
-        if (CHECKS) {
-            check(__functionAddress);
-            checkSafe(categories, count);
-            checkSafe(severities, count);
-            checkSafe(ids, count);
-            checkSafe(lengths, count);
-        }
-        return callPPPPPI(count, remainingSafe(messageLog), categories, severities, ids, lengths, memAddressSafe(messageLog), __functionAddress);
     }
 
 }

@@ -8,41 +8,31 @@ package org.lwjgl.util.remotery;
 import org.jspecify.annotations.*;
 
 import org.lwjgl.system.*;
+import org.lwjgl.system.ffm.*;
 
 import static org.lwjgl.system.MemoryUtil.*;
+import static org.lwjgl.system.ffm.FFM.*;
 
 /** Callback function: {@link #invoke rmtSampleTreeHandlerPtr} */
-public abstract class RMTSampleTreeHandler extends Callback implements RMTSampleTreeHandlerI {
+@FunctionalInterface
+@NativeType("rmtSampleTreeHandlerPtr")
+public interface RMTSampleTreeHandler extends Callback {
 
-    /**
-     * Creates a {@code RMTSampleTreeHandler} instance from the specified function pointer.
-     *
-     * @return the new {@code RMTSampleTreeHandler}
-     */
-    public static RMTSampleTreeHandler create(long functionPointer) { return create(Callback.get(functionPointer), functionPointer); }
+    UpcallBinder<RMTSampleTreeHandler> $ = ffmUpcall(RMTSampleTreeHandler.class, Remotery.LazyInit.BINDER_CONFIG);
+
+    @Override
+    default UpcallBinder<RMTSampleTreeHandler> binder() { return $; }
+
+    /** Creates a {@code RMTSampleTreeHandler} instance from the specified function pointer. */
+    static RMTSampleTreeHandler create(long functionPointer) { return $.container(Upcalls.get(functionPointer), functionPointer); }
 
     /** Like {@link #create(long) create}, but returns {@code null} if {@code functionPointer} is {@code NULL}. */
-    public static @Nullable RMTSampleTreeHandler createSafe(long functionPointer) { return functionPointer == NULL ? null : create(functionPointer); }
+    static @Nullable RMTSampleTreeHandler createSafe(long functionPointer) { return functionPointer == NULL ? null : create(functionPointer); }
 
-    /** Creates a {@code RMTSampleTreeHandler} instance that delegates to the specified {@code RMTSampleTreeHandlerI} instance. */
-    public static RMTSampleTreeHandler create(RMTSampleTreeHandlerI instance) { return create(instance, instance.address()); }
+    /** Creates a {@code RMTSampleTreeHandler} instance that delegates to the specified callback. */
+    static RMTSampleTreeHandler create(RMTSampleTreeHandler instance) { return $.container(instance, instance.address()); }
 
-    private static RMTSampleTreeHandler create(RMTSampleTreeHandlerI instance, long functionPointer) {
-        return instance instanceof RMTSampleTreeHandler
-            ? (RMTSampleTreeHandler)instance
-            : new RMTSampleTreeHandler(functionPointer) {
-                @Override public void invoke(long cbk_context, long sample_tree) {
-                    instance.invoke(cbk_context, sample_tree);
-                }
-            };
-    }
-
-    protected RMTSampleTreeHandler() {
-        super(DESCRIPTOR);
-    }
-
-    RMTSampleTreeHandler(long functionPointer) {
-        super(functionPointer);
-    }
+    /** {@code void (* rmtSampleTreeHandlerPtr) (void * cbk_context, rmtSampleTree * sample_tree)} */
+    void invoke(@FFMPointer @NativeType("void *") long cbk_context, @FFMPointer @NativeType("rmtSampleTree *") long sample_tree);
 
 }

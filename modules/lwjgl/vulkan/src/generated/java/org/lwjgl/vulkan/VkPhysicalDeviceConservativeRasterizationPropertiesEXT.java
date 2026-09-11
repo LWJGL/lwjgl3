@@ -13,7 +13,6 @@ import org.lwjgl.*;
 import org.lwjgl.system.*;
 
 import static org.lwjgl.system.MemoryUtil.*;
-import static org.lwjgl.system.MemoryStack.*;
 
 /**
  * <pre>{@code
@@ -54,7 +53,7 @@ public class VkPhysicalDeviceConservativeRasterizationPropertiesEXT extends Stru
         CONSERVATIVERASTERIZATIONPOSTDEPTHCOVERAGE;
 
     static {
-        Layout layout = __struct(
+        var layout = __struct(
             __member(4),
             __member(POINTER_SIZE),
             __member(4),
@@ -100,18 +99,17 @@ public class VkPhysicalDeviceConservativeRasterizationPropertiesEXT extends Stru
      * <p>The created instance holds a strong reference to the container object.</p>
      */
     public VkPhysicalDeviceConservativeRasterizationPropertiesEXT(ByteBuffer container) {
-        super(memAddress(container), __checkContainer(container, SIZEOF));
+        __checkContainer(container, SIZEOF);
+        super(memAddress(container), container);
     }
 
     @Override
     public int sizeof() { return SIZEOF; }
 
     /** @return the value of the {@code sType} field. */
-    @NativeType("VkStructureType")
-    public int sType() { return nsType(address()); }
+    public @NativeType("VkStructureType") int sType() { return nsType(address()); }
     /** @return the value of the {@code pNext} field. */
-    @NativeType("void *")
-    public long pNext() { return npNext(address()); }
+    public @NativeType("void *") long pNext() { return npNext(address()); }
     /** @return the value of the {@code primitiveOverestimationSize} field. */
     public float primitiveOverestimationSize() { return nprimitiveOverestimationSize(address()); }
     /** @return the value of the {@code maxExtraPrimitiveOverestimationSize} field. */
@@ -119,23 +117,17 @@ public class VkPhysicalDeviceConservativeRasterizationPropertiesEXT extends Stru
     /** @return the value of the {@code extraPrimitiveOverestimationSizeGranularity} field. */
     public float extraPrimitiveOverestimationSizeGranularity() { return nextraPrimitiveOverestimationSizeGranularity(address()); }
     /** @return the value of the {@code primitiveUnderestimation} field. */
-    @NativeType("VkBool32")
-    public boolean primitiveUnderestimation() { return nprimitiveUnderestimation(address()) != 0; }
+    public @NativeType("VkBool32") boolean primitiveUnderestimation() { return nprimitiveUnderestimation(address()) != 0; }
     /** @return the value of the {@code conservativePointAndLineRasterization} field. */
-    @NativeType("VkBool32")
-    public boolean conservativePointAndLineRasterization() { return nconservativePointAndLineRasterization(address()) != 0; }
+    public @NativeType("VkBool32") boolean conservativePointAndLineRasterization() { return nconservativePointAndLineRasterization(address()) != 0; }
     /** @return the value of the {@code degenerateTrianglesRasterized} field. */
-    @NativeType("VkBool32")
-    public boolean degenerateTrianglesRasterized() { return ndegenerateTrianglesRasterized(address()) != 0; }
+    public @NativeType("VkBool32") boolean degenerateTrianglesRasterized() { return ndegenerateTrianglesRasterized(address()) != 0; }
     /** @return the value of the {@code degenerateLinesRasterized} field. */
-    @NativeType("VkBool32")
-    public boolean degenerateLinesRasterized() { return ndegenerateLinesRasterized(address()) != 0; }
+    public @NativeType("VkBool32") boolean degenerateLinesRasterized() { return ndegenerateLinesRasterized(address()) != 0; }
     /** @return the value of the {@code fullyCoveredFragmentShaderInputVariable} field. */
-    @NativeType("VkBool32")
-    public boolean fullyCoveredFragmentShaderInputVariable() { return nfullyCoveredFragmentShaderInputVariable(address()) != 0; }
+    public @NativeType("VkBool32") boolean fullyCoveredFragmentShaderInputVariable() { return nfullyCoveredFragmentShaderInputVariable(address()) != 0; }
     /** @return the value of the {@code conservativeRasterizationPostDepthCoverage} field. */
-    @NativeType("VkBool32")
-    public boolean conservativeRasterizationPostDepthCoverage() { return nconservativeRasterizationPostDepthCoverage(address()) != 0; }
+    public @NativeType("VkBool32") boolean conservativeRasterizationPostDepthCoverage() { return nconservativeRasterizationPostDepthCoverage(address()) != 0; }
 
     /** Sets the specified value to the {@code sType} field. */
     public VkPhysicalDeviceConservativeRasterizationPropertiesEXT sType(@NativeType("VkStructureType") int value) { nsType(address(), value); return this; }
@@ -151,7 +143,6 @@ public class VkPhysicalDeviceConservativeRasterizationPropertiesEXT extends Stru
     ) {
         sType(sType);
         pNext(pNext);
-
         return this;
     }
 
@@ -181,7 +172,7 @@ public class VkPhysicalDeviceConservativeRasterizationPropertiesEXT extends Stru
 
     /** Returns a new {@code VkPhysicalDeviceConservativeRasterizationPropertiesEXT} instance allocated with {@link BufferUtils}. */
     public static VkPhysicalDeviceConservativeRasterizationPropertiesEXT create() {
-        ByteBuffer container = BufferUtils.createByteBuffer(SIZEOF);
+        var container = BufferUtils.createByteBuffer(SIZEOF);
         return new VkPhysicalDeviceConservativeRasterizationPropertiesEXT(memAddress(container), container);
     }
 
@@ -219,7 +210,7 @@ public class VkPhysicalDeviceConservativeRasterizationPropertiesEXT extends Stru
      * @param capacity the buffer capacity
      */
     public static VkPhysicalDeviceConservativeRasterizationPropertiesEXT.Buffer create(int capacity) {
-        ByteBuffer container = __create(capacity, SIZEOF);
+        var container = __create(capacity, SIZEOF);
         return new Buffer(memAddress(container), container, -1, 0, capacity, capacity);
     }
 
@@ -278,27 +269,27 @@ public class VkPhysicalDeviceConservativeRasterizationPropertiesEXT extends Stru
 
     // -----------------------------------
 
-    /** Unsafe version of {@link #sType}. */
+    /** Unsafe version of {@link #sType() sType}. */
     public static int nsType(long struct) { return memGetInt(struct + VkPhysicalDeviceConservativeRasterizationPropertiesEXT.STYPE); }
-    /** Unsafe version of {@link #pNext}. */
+    /** Unsafe version of {@link #pNext() pNext}. */
     public static long npNext(long struct) { return memGetAddress(struct + VkPhysicalDeviceConservativeRasterizationPropertiesEXT.PNEXT); }
-    /** Unsafe version of {@link #primitiveOverestimationSize}. */
+    /** Unsafe version of {@link #primitiveOverestimationSize() primitiveOverestimationSize}. */
     public static float nprimitiveOverestimationSize(long struct) { return memGetFloat(struct + VkPhysicalDeviceConservativeRasterizationPropertiesEXT.PRIMITIVEOVERESTIMATIONSIZE); }
-    /** Unsafe version of {@link #maxExtraPrimitiveOverestimationSize}. */
+    /** Unsafe version of {@link #maxExtraPrimitiveOverestimationSize() maxExtraPrimitiveOverestimationSize}. */
     public static float nmaxExtraPrimitiveOverestimationSize(long struct) { return memGetFloat(struct + VkPhysicalDeviceConservativeRasterizationPropertiesEXT.MAXEXTRAPRIMITIVEOVERESTIMATIONSIZE); }
-    /** Unsafe version of {@link #extraPrimitiveOverestimationSizeGranularity}. */
+    /** Unsafe version of {@link #extraPrimitiveOverestimationSizeGranularity() extraPrimitiveOverestimationSizeGranularity}. */
     public static float nextraPrimitiveOverestimationSizeGranularity(long struct) { return memGetFloat(struct + VkPhysicalDeviceConservativeRasterizationPropertiesEXT.EXTRAPRIMITIVEOVERESTIMATIONSIZEGRANULARITY); }
-    /** Unsafe version of {@link #primitiveUnderestimation}. */
+    /** Unsafe version of {@link #primitiveUnderestimation() primitiveUnderestimation}. */
     public static int nprimitiveUnderestimation(long struct) { return memGetInt(struct + VkPhysicalDeviceConservativeRasterizationPropertiesEXT.PRIMITIVEUNDERESTIMATION); }
-    /** Unsafe version of {@link #conservativePointAndLineRasterization}. */
+    /** Unsafe version of {@link #conservativePointAndLineRasterization() conservativePointAndLineRasterization}. */
     public static int nconservativePointAndLineRasterization(long struct) { return memGetInt(struct + VkPhysicalDeviceConservativeRasterizationPropertiesEXT.CONSERVATIVEPOINTANDLINERASTERIZATION); }
-    /** Unsafe version of {@link #degenerateTrianglesRasterized}. */
+    /** Unsafe version of {@link #degenerateTrianglesRasterized() degenerateTrianglesRasterized}. */
     public static int ndegenerateTrianglesRasterized(long struct) { return memGetInt(struct + VkPhysicalDeviceConservativeRasterizationPropertiesEXT.DEGENERATETRIANGLESRASTERIZED); }
-    /** Unsafe version of {@link #degenerateLinesRasterized}. */
+    /** Unsafe version of {@link #degenerateLinesRasterized() degenerateLinesRasterized}. */
     public static int ndegenerateLinesRasterized(long struct) { return memGetInt(struct + VkPhysicalDeviceConservativeRasterizationPropertiesEXT.DEGENERATELINESRASTERIZED); }
-    /** Unsafe version of {@link #fullyCoveredFragmentShaderInputVariable}. */
+    /** Unsafe version of {@link #fullyCoveredFragmentShaderInputVariable() fullyCoveredFragmentShaderInputVariable}. */
     public static int nfullyCoveredFragmentShaderInputVariable(long struct) { return memGetInt(struct + VkPhysicalDeviceConservativeRasterizationPropertiesEXT.FULLYCOVEREDFRAGMENTSHADERINPUTVARIABLE); }
-    /** Unsafe version of {@link #conservativeRasterizationPostDepthCoverage}. */
+    /** Unsafe version of {@link #conservativeRasterizationPostDepthCoverage() conservativeRasterizationPostDepthCoverage}. */
     public static int nconservativeRasterizationPostDepthCoverage(long struct) { return memGetInt(struct + VkPhysicalDeviceConservativeRasterizationPropertiesEXT.CONSERVATIVERASTERIZATIONPOSTDEPTHCOVERAGE); }
 
     /** Unsafe version of {@link #sType(int) sType}. */
@@ -350,11 +341,9 @@ public class VkPhysicalDeviceConservativeRasterizationPropertiesEXT extends Stru
         }
 
         /** @return the value of the {@code sType} field. */
-        @NativeType("VkStructureType")
-        public int sType() { return VkPhysicalDeviceConservativeRasterizationPropertiesEXT.nsType(address()); }
+        public @NativeType("VkStructureType") int sType() { return VkPhysicalDeviceConservativeRasterizationPropertiesEXT.nsType(address()); }
         /** @return the value of the {@code pNext} field. */
-        @NativeType("void *")
-        public long pNext() { return VkPhysicalDeviceConservativeRasterizationPropertiesEXT.npNext(address()); }
+        public @NativeType("void *") long pNext() { return VkPhysicalDeviceConservativeRasterizationPropertiesEXT.npNext(address()); }
         /** @return the value of the {@code primitiveOverestimationSize} field. */
         public float primitiveOverestimationSize() { return VkPhysicalDeviceConservativeRasterizationPropertiesEXT.nprimitiveOverestimationSize(address()); }
         /** @return the value of the {@code maxExtraPrimitiveOverestimationSize} field. */
@@ -362,23 +351,17 @@ public class VkPhysicalDeviceConservativeRasterizationPropertiesEXT extends Stru
         /** @return the value of the {@code extraPrimitiveOverestimationSizeGranularity} field. */
         public float extraPrimitiveOverestimationSizeGranularity() { return VkPhysicalDeviceConservativeRasterizationPropertiesEXT.nextraPrimitiveOverestimationSizeGranularity(address()); }
         /** @return the value of the {@code primitiveUnderestimation} field. */
-        @NativeType("VkBool32")
-        public boolean primitiveUnderestimation() { return VkPhysicalDeviceConservativeRasterizationPropertiesEXT.nprimitiveUnderestimation(address()) != 0; }
+        public @NativeType("VkBool32") boolean primitiveUnderestimation() { return VkPhysicalDeviceConservativeRasterizationPropertiesEXT.nprimitiveUnderestimation(address()) != 0; }
         /** @return the value of the {@code conservativePointAndLineRasterization} field. */
-        @NativeType("VkBool32")
-        public boolean conservativePointAndLineRasterization() { return VkPhysicalDeviceConservativeRasterizationPropertiesEXT.nconservativePointAndLineRasterization(address()) != 0; }
+        public @NativeType("VkBool32") boolean conservativePointAndLineRasterization() { return VkPhysicalDeviceConservativeRasterizationPropertiesEXT.nconservativePointAndLineRasterization(address()) != 0; }
         /** @return the value of the {@code degenerateTrianglesRasterized} field. */
-        @NativeType("VkBool32")
-        public boolean degenerateTrianglesRasterized() { return VkPhysicalDeviceConservativeRasterizationPropertiesEXT.ndegenerateTrianglesRasterized(address()) != 0; }
+        public @NativeType("VkBool32") boolean degenerateTrianglesRasterized() { return VkPhysicalDeviceConservativeRasterizationPropertiesEXT.ndegenerateTrianglesRasterized(address()) != 0; }
         /** @return the value of the {@code degenerateLinesRasterized} field. */
-        @NativeType("VkBool32")
-        public boolean degenerateLinesRasterized() { return VkPhysicalDeviceConservativeRasterizationPropertiesEXT.ndegenerateLinesRasterized(address()) != 0; }
+        public @NativeType("VkBool32") boolean degenerateLinesRasterized() { return VkPhysicalDeviceConservativeRasterizationPropertiesEXT.ndegenerateLinesRasterized(address()) != 0; }
         /** @return the value of the {@code fullyCoveredFragmentShaderInputVariable} field. */
-        @NativeType("VkBool32")
-        public boolean fullyCoveredFragmentShaderInputVariable() { return VkPhysicalDeviceConservativeRasterizationPropertiesEXT.nfullyCoveredFragmentShaderInputVariable(address()) != 0; }
+        public @NativeType("VkBool32") boolean fullyCoveredFragmentShaderInputVariable() { return VkPhysicalDeviceConservativeRasterizationPropertiesEXT.nfullyCoveredFragmentShaderInputVariable(address()) != 0; }
         /** @return the value of the {@code conservativeRasterizationPostDepthCoverage} field. */
-        @NativeType("VkBool32")
-        public boolean conservativeRasterizationPostDepthCoverage() { return VkPhysicalDeviceConservativeRasterizationPropertiesEXT.nconservativeRasterizationPostDepthCoverage(address()) != 0; }
+        public @NativeType("VkBool32") boolean conservativeRasterizationPostDepthCoverage() { return VkPhysicalDeviceConservativeRasterizationPropertiesEXT.nconservativeRasterizationPostDepthCoverage(address()) != 0; }
 
         /** Sets the specified value to the {@code sType} field. */
         public VkPhysicalDeviceConservativeRasterizationPropertiesEXT.Buffer sType(@NativeType("VkStructureType") int value) { VkPhysicalDeviceConservativeRasterizationPropertiesEXT.nsType(address(), value); return this; }

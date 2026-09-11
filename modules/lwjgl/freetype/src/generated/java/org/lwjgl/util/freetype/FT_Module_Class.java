@@ -14,7 +14,6 @@ import org.lwjgl.system.*;
 
 import static org.lwjgl.system.Checks.*;
 import static org.lwjgl.system.MemoryUtil.*;
-import static org.lwjgl.system.MemoryStack.*;
 
 /**
  * <pre><code>
@@ -25,9 +24,9 @@ import static org.lwjgl.system.MemoryStack.*;
  *     FT_Fixed module_version;
  *     FT_Fixed module_requires;
  *     void const * module_interface;
- *     {@link FT_Module_ConstructorI FT_Module_Constructor} module_init;
- *     {@link FT_Module_DestructorI FT_Module_Destructor} module_done;
- *     {@link FT_Module_RequesterI FT_Module_Requester} get_interface;
+ *     {@link FT_Module_Constructor FT_Module_Constructor} module_init;
+ *     {@link FT_Module_Destructor FT_Module_Destructor} module_done;
+ *     {@link FT_Module_Requester FT_Module_Requester} get_interface;
  * }</code></pre>
  */
 public class FT_Module_Class extends Struct<FT_Module_Class> implements NativeResource {
@@ -51,11 +50,11 @@ public class FT_Module_Class extends Struct<FT_Module_Class> implements NativeRe
         GET_INTERFACE;
 
     static {
-        java.util.Objects.requireNonNull(FT_Module_ConstructorI.DESCRIPTOR);
-        java.util.Objects.requireNonNull(FT_Module_DestructorI.DESCRIPTOR);
-        java.util.Objects.requireNonNull(FT_Module_RequesterI.DESCRIPTOR);
+        java.util.Objects.requireNonNull(FT_Module_Constructor.$);
+        java.util.Objects.requireNonNull(FT_Module_Destructor.$);
+        java.util.Objects.requireNonNull(FT_Module_Requester.$);
 
-        Layout layout = __struct(
+        var layout = __struct(
             __member(CLONG_SIZE),
             __member(CLONG_SIZE),
             __member(POINTER_SIZE),
@@ -97,33 +96,27 @@ public class FT_Module_Class extends Struct<FT_Module_Class> implements NativeRe
      * <p>The created instance holds a strong reference to the container object.</p>
      */
     public FT_Module_Class(ByteBuffer container) {
-        super(memAddress(container), __checkContainer(container, SIZEOF));
+        __checkContainer(container, SIZEOF);
+        super(memAddress(container), container);
     }
 
     @Override
     public int sizeof() { return SIZEOF; }
 
     /** @return the value of the {@code module_flags} field. */
-    @NativeType("FT_ULong")
-    public long module_flags() { return nmodule_flags(address()); }
+    public @NativeType("FT_ULong") long module_flags() { return nmodule_flags(address()); }
     /** @return the value of the {@code module_size} field. */
-    @NativeType("FT_Long")
-    public long module_size() { return nmodule_size(address()); }
+    public @NativeType("FT_Long") long module_size() { return nmodule_size(address()); }
     /** @return a {@link ByteBuffer} view of the null-terminated string pointed to by the {@code module_name} field. */
-    @NativeType("FT_String const *")
-    public ByteBuffer module_name() { return nmodule_name(address()); }
+    public @NativeType("FT_String const *") ByteBuffer module_name() { return nmodule_name(address()); }
     /** @return the null-terminated string pointed to by the {@code module_name} field. */
-    @NativeType("FT_String const *")
-    public String module_nameString() { return nmodule_nameString(address()); }
+    public @NativeType("FT_String const *") String module_nameString() { return nmodule_nameString(address()); }
     /** @return the value of the {@code module_version} field. */
-    @NativeType("FT_Fixed")
-    public long module_version() { return nmodule_version(address()); }
+    public @NativeType("FT_Fixed") long module_version() { return nmodule_version(address()); }
     /** @return the value of the {@code module_requires} field. */
-    @NativeType("FT_Fixed")
-    public long module_requires() { return nmodule_requires(address()); }
+    public @NativeType("FT_Fixed") long module_requires() { return nmodule_requires(address()); }
     /** @return a {@link ByteBuffer} view of the data pointed to by the {@code module_interface} field. */
-    @NativeType("void const *")
-    public @Nullable ByteBuffer module_interface(int capacity) { return nmodule_interface(address(), capacity); }
+    public @Nullable @NativeType("void const *") ByteBuffer module_interface(int capacity) { return nmodule_interface(address(), capacity); }
     /** @return the value of the {@code module_init} field. */
     public @Nullable FT_Module_Constructor module_init() { return nmodule_init(address()); }
     /** @return the value of the {@code module_done} field. */
@@ -144,11 +137,11 @@ public class FT_Module_Class extends Struct<FT_Module_Class> implements NativeRe
     /** Sets the address of the specified {@link ByteBuffer} to the {@code module_interface} field. */
     public FT_Module_Class module_interface(@Nullable @NativeType("void const *") ByteBuffer value) { nmodule_interface(address(), value); return this; }
     /** Sets the specified value to the {@code module_init} field. */
-    public FT_Module_Class module_init(@Nullable @NativeType("FT_Module_Constructor") FT_Module_ConstructorI value) { nmodule_init(address(), value); return this; }
+    public FT_Module_Class module_init(@Nullable FT_Module_Constructor value) { nmodule_init(address(), value); return this; }
     /** Sets the specified value to the {@code module_done} field. */
-    public FT_Module_Class module_done(@Nullable @NativeType("FT_Module_Destructor") FT_Module_DestructorI value) { nmodule_done(address(), value); return this; }
+    public FT_Module_Class module_done(@Nullable FT_Module_Destructor value) { nmodule_done(address(), value); return this; }
     /** Sets the specified value to the {@code get_interface} field. */
-    public FT_Module_Class get_interface(@Nullable @NativeType("FT_Module_Requester") FT_Module_RequesterI value) { nget_interface(address(), value); return this; }
+    public FT_Module_Class get_interface(@Nullable FT_Module_Requester value) { nget_interface(address(), value); return this; }
 
     /** Initializes this struct with the specified values. */
     public FT_Module_Class set(
@@ -158,9 +151,9 @@ public class FT_Module_Class extends Struct<FT_Module_Class> implements NativeRe
         long module_version,
         long module_requires,
         @Nullable ByteBuffer module_interface,
-        @Nullable FT_Module_ConstructorI module_init,
-        @Nullable FT_Module_DestructorI module_done,
-        @Nullable FT_Module_RequesterI get_interface
+        @Nullable FT_Module_Constructor module_init,
+        @Nullable FT_Module_Destructor module_done,
+        @Nullable FT_Module_Requester get_interface
     ) {
         module_flags(module_flags);
         module_size(module_size);
@@ -171,7 +164,6 @@ public class FT_Module_Class extends Struct<FT_Module_Class> implements NativeRe
         module_init(module_init);
         module_done(module_done);
         get_interface(get_interface);
-
         return this;
     }
 
@@ -201,7 +193,7 @@ public class FT_Module_Class extends Struct<FT_Module_Class> implements NativeRe
 
     /** Returns a new {@code FT_Module_Class} instance allocated with {@link BufferUtils}. */
     public static FT_Module_Class create() {
-        ByteBuffer container = BufferUtils.createByteBuffer(SIZEOF);
+        var container = BufferUtils.createByteBuffer(SIZEOF);
         return new FT_Module_Class(memAddress(container), container);
     }
 
@@ -239,7 +231,7 @@ public class FT_Module_Class extends Struct<FT_Module_Class> implements NativeRe
      * @param capacity the buffer capacity
      */
     public static FT_Module_Class.Buffer create(int capacity) {
-        ByteBuffer container = __create(capacity, SIZEOF);
+        var container = __create(capacity, SIZEOF);
         return new Buffer(memAddress(container), container, -1, 0, capacity, capacity);
     }
 
@@ -298,25 +290,25 @@ public class FT_Module_Class extends Struct<FT_Module_Class> implements NativeRe
 
     // -----------------------------------
 
-    /** Unsafe version of {@link #module_flags}. */
-    public static long nmodule_flags(long struct) { return memGetCLong(struct + FT_Module_Class.MODULE_FLAGS); }
-    /** Unsafe version of {@link #module_size}. */
+    /** Unsafe version of {@link #module_flags() module_flags}. */
+    public static long nmodule_flags(long struct) { return memGetCULong(struct + FT_Module_Class.MODULE_FLAGS); }
+    /** Unsafe version of {@link #module_size() module_size}. */
     public static long nmodule_size(long struct) { return memGetCLong(struct + FT_Module_Class.MODULE_SIZE); }
-    /** Unsafe version of {@link #module_name}. */
+    /** Unsafe version of {@link #module_name() module_name}. */
     public static ByteBuffer nmodule_name(long struct) { return memByteBufferNT1(memGetAddress(struct + FT_Module_Class.MODULE_NAME)); }
-    /** Unsafe version of {@link #module_nameString}. */
+    /** Unsafe version of {@link #module_nameString() module_nameString}. */
     public static String nmodule_nameString(long struct) { return memUTF8(memGetAddress(struct + FT_Module_Class.MODULE_NAME)); }
-    /** Unsafe version of {@link #module_version}. */
+    /** Unsafe version of {@link #module_version() module_version}. */
     public static long nmodule_version(long struct) { return memGetCLong(struct + FT_Module_Class.MODULE_VERSION); }
-    /** Unsafe version of {@link #module_requires}. */
+    /** Unsafe version of {@link #module_requires() module_requires}. */
     public static long nmodule_requires(long struct) { return memGetCLong(struct + FT_Module_Class.MODULE_REQUIRES); }
     /** Unsafe version of {@link #module_interface(int) module_interface}. */
     public static @Nullable ByteBuffer nmodule_interface(long struct, int capacity) { return memByteBufferSafe(memGetAddress(struct + FT_Module_Class.MODULE_INTERFACE), capacity); }
-    /** Unsafe version of {@link #module_init}. */
+    /** Unsafe version of {@link #module_init() module_init}. */
     public static @Nullable FT_Module_Constructor nmodule_init(long struct) { return FT_Module_Constructor.createSafe(memGetAddress(struct + FT_Module_Class.MODULE_INIT)); }
-    /** Unsafe version of {@link #module_done}. */
+    /** Unsafe version of {@link #module_done() module_done}. */
     public static @Nullable FT_Module_Destructor nmodule_done(long struct) { return FT_Module_Destructor.createSafe(memGetAddress(struct + FT_Module_Class.MODULE_DONE)); }
-    /** Unsafe version of {@link #get_interface}. */
+    /** Unsafe version of {@link #get_interface() get_interface}. */
     public static @Nullable FT_Module_Requester nget_interface(long struct) { return FT_Module_Requester.createSafe(memGetAddress(struct + FT_Module_Class.GET_INTERFACE)); }
 
     /** Unsafe version of {@link #module_flags(long) module_flags}. */
@@ -325,7 +317,9 @@ public class FT_Module_Class extends Struct<FT_Module_Class> implements NativeRe
     public static void nmodule_size(long struct, long value) { memPutCLong(struct + FT_Module_Class.MODULE_SIZE, value); }
     /** Unsafe version of {@link #module_name(ByteBuffer) module_name}. */
     public static void nmodule_name(long struct, ByteBuffer value) {
-        if (CHECKS) { checkNT1(value); }
+        if (CHECKS) {
+            checkNT1(value);
+        }
         memPutAddress(struct + FT_Module_Class.MODULE_NAME, memAddress(value));
     }
     /** Unsafe version of {@link #module_version(long) module_version}. */
@@ -334,12 +328,12 @@ public class FT_Module_Class extends Struct<FT_Module_Class> implements NativeRe
     public static void nmodule_requires(long struct, long value) { memPutCLong(struct + FT_Module_Class.MODULE_REQUIRES, value); }
     /** Unsafe version of {@link #module_interface(ByteBuffer) module_interface}. */
     public static void nmodule_interface(long struct, @Nullable ByteBuffer value) { memPutAddress(struct + FT_Module_Class.MODULE_INTERFACE, memAddressSafe(value)); }
-    /** Unsafe version of {@link #module_init(FT_Module_ConstructorI) module_init}. */
-    public static void nmodule_init(long struct, @Nullable FT_Module_ConstructorI value) { memPutAddress(struct + FT_Module_Class.MODULE_INIT, memAddressSafe(value)); }
-    /** Unsafe version of {@link #module_done(FT_Module_DestructorI) module_done}. */
-    public static void nmodule_done(long struct, @Nullable FT_Module_DestructorI value) { memPutAddress(struct + FT_Module_Class.MODULE_DONE, memAddressSafe(value)); }
-    /** Unsafe version of {@link #get_interface(FT_Module_RequesterI) get_interface}. */
-    public static void nget_interface(long struct, @Nullable FT_Module_RequesterI value) { memPutAddress(struct + FT_Module_Class.GET_INTERFACE, memAddressSafe(value)); }
+    /** Unsafe version of {@link #module_init(FT_Module_Constructor) module_init}. */
+    public static void nmodule_init(long struct, @Nullable FT_Module_Constructor value) { memPutAddress(struct + FT_Module_Class.MODULE_INIT, memAddressSafe(value)); }
+    /** Unsafe version of {@link #module_done(FT_Module_Destructor) module_done}. */
+    public static void nmodule_done(long struct, @Nullable FT_Module_Destructor value) { memPutAddress(struct + FT_Module_Class.MODULE_DONE, memAddressSafe(value)); }
+    /** Unsafe version of {@link #get_interface(FT_Module_Requester) get_interface}. */
+    public static void nget_interface(long struct, @Nullable FT_Module_Requester value) { memPutAddress(struct + FT_Module_Class.GET_INTERFACE, memAddressSafe(value)); }
 
     /**
      * Validates pointer members that should not be {@code NULL}.
@@ -394,26 +388,19 @@ public class FT_Module_Class extends Struct<FT_Module_Class> implements NativeRe
         }
 
         /** @return the value of the {@code module_flags} field. */
-        @NativeType("FT_ULong")
-        public long module_flags() { return FT_Module_Class.nmodule_flags(address()); }
+        public @NativeType("FT_ULong") long module_flags() { return FT_Module_Class.nmodule_flags(address()); }
         /** @return the value of the {@code module_size} field. */
-        @NativeType("FT_Long")
-        public long module_size() { return FT_Module_Class.nmodule_size(address()); }
+        public @NativeType("FT_Long") long module_size() { return FT_Module_Class.nmodule_size(address()); }
         /** @return a {@link ByteBuffer} view of the null-terminated string pointed to by the {@code module_name} field. */
-        @NativeType("FT_String const *")
-        public ByteBuffer module_name() { return FT_Module_Class.nmodule_name(address()); }
+        public @NativeType("FT_String const *") ByteBuffer module_name() { return FT_Module_Class.nmodule_name(address()); }
         /** @return the null-terminated string pointed to by the {@code module_name} field. */
-        @NativeType("FT_String const *")
-        public String module_nameString() { return FT_Module_Class.nmodule_nameString(address()); }
+        public @NativeType("FT_String const *") String module_nameString() { return FT_Module_Class.nmodule_nameString(address()); }
         /** @return the value of the {@code module_version} field. */
-        @NativeType("FT_Fixed")
-        public long module_version() { return FT_Module_Class.nmodule_version(address()); }
+        public @NativeType("FT_Fixed") long module_version() { return FT_Module_Class.nmodule_version(address()); }
         /** @return the value of the {@code module_requires} field. */
-        @NativeType("FT_Fixed")
-        public long module_requires() { return FT_Module_Class.nmodule_requires(address()); }
+        public @NativeType("FT_Fixed") long module_requires() { return FT_Module_Class.nmodule_requires(address()); }
         /** @return a {@link ByteBuffer} view of the data pointed to by the {@code module_interface} field. */
-        @NativeType("void const *")
-        public @Nullable ByteBuffer module_interface(int capacity) { return FT_Module_Class.nmodule_interface(address(), capacity); }
+        public @Nullable @NativeType("void const *") ByteBuffer module_interface(int capacity) { return FT_Module_Class.nmodule_interface(address(), capacity); }
         /** @return the value of the {@code module_init} field. */
         public @Nullable FT_Module_Constructor module_init() { return FT_Module_Class.nmodule_init(address()); }
         /** @return the value of the {@code module_done} field. */
@@ -434,11 +421,11 @@ public class FT_Module_Class extends Struct<FT_Module_Class> implements NativeRe
         /** Sets the address of the specified {@link ByteBuffer} to the {@code module_interface} field. */
         public FT_Module_Class.Buffer module_interface(@Nullable @NativeType("void const *") ByteBuffer value) { FT_Module_Class.nmodule_interface(address(), value); return this; }
         /** Sets the specified value to the {@code module_init} field. */
-        public FT_Module_Class.Buffer module_init(@Nullable @NativeType("FT_Module_Constructor") FT_Module_ConstructorI value) { FT_Module_Class.nmodule_init(address(), value); return this; }
+        public FT_Module_Class.Buffer module_init(@Nullable FT_Module_Constructor value) { FT_Module_Class.nmodule_init(address(), value); return this; }
         /** Sets the specified value to the {@code module_done} field. */
-        public FT_Module_Class.Buffer module_done(@Nullable @NativeType("FT_Module_Destructor") FT_Module_DestructorI value) { FT_Module_Class.nmodule_done(address(), value); return this; }
+        public FT_Module_Class.Buffer module_done(@Nullable FT_Module_Destructor value) { FT_Module_Class.nmodule_done(address(), value); return this; }
         /** Sets the specified value to the {@code get_interface} field. */
-        public FT_Module_Class.Buffer get_interface(@Nullable @NativeType("FT_Module_Requester") FT_Module_RequesterI value) { FT_Module_Class.nget_interface(address(), value); return this; }
+        public FT_Module_Class.Buffer get_interface(@Nullable FT_Module_Requester value) { FT_Module_Class.nget_interface(address(), value); return this; }
 
     }
 

@@ -7,15 +7,27 @@ package org.lwjgl.openxr;
 
 import org.jspecify.annotations.*;
 
+import java.lang.foreign.*;
 import java.nio.*;
 
 import org.lwjgl.system.*;
+import org.lwjgl.system.ffm.*;
 
 import static org.lwjgl.system.Checks.*;
-import static org.lwjgl.system.JNI.*;
 import static org.lwjgl.system.MemoryUtil.*;
+import static org.lwjgl.system.ffm.FFM.*;
 
 public class BDSpatialLightEstimation {
+
+    public static final Binding $ = ffmGenerate(Binding.class, XR.LIBRARY_CONFIG);
+
+    @FFMFunctionAddress
+    @FFMPrefix("xr")
+    public interface Binding {
+        int EnumerateEnvironmentTextureResolutionsBD(MemorySegment __functionAddress, @FFMPointer long session, @FFMUnsigned int resolutionCapacityInput, @FFMPointer long resolutionCountOutput, @FFMNullable @FFMPointer long resolutions);
+        int EnumerateEnvironmentTexturePixelFormatsBD(MemorySegment __functionAddress, @FFMPointer long session, @FFMUnsigned int pixelFormatCapacityInput, @FFMPointer long pixelFormatCountOutput, @FFMNullable @FFMPointer long pixelFormats);
+        int EnumerateEnvironmentTextureTransferTypesBD(MemorySegment __functionAddress, @FFMPointer long session, @FFMUnsigned int transferTypeCapacityInput, @FFMPointer long transferTypeCountOutput, @FFMNullable @FFMPointer long transferTypes);
+    }
 
     public static final int XR_BD_spatial_light_estimation_SPEC_VERSION = 1;
 
@@ -33,9 +45,9 @@ public class BDSpatialLightEstimation {
 
     public static final int XR_SENSE_DATA_PROVIDER_TYPE_LIGHT_ESTIMATION_BD = 1000397000;
 
-    public static final int
-        XR_LIGHT_ESTIMATION_CREATE_SPHERICAL_HARMONICS_BIT_BD = 0x1,
-        XR_LIGHT_ESTIMATION_CREATE_ENVIRONMENT_TEXTURE_BIT_BD = 0x2;
+    public static final long
+        XR_LIGHT_ESTIMATION_CREATE_SPHERICAL_HARMONICS_BIT_BD = 0x1L,
+        XR_LIGHT_ESTIMATION_CREATE_ENVIRONMENT_TEXTURE_BIT_BD = 0x2L;
 
     public static final int
         XR_ENVIRONMENT_TEXTURE_PIXEL_FORMAT_RGB_16FLOAT_BD  = 0,
@@ -60,16 +72,12 @@ public class BDSpatialLightEstimation {
 
     /** {@code XrResult xrEnumerateEnvironmentTextureResolutionsBD(XrSession session, uint32_t resolutionCapacityInput, uint32_t * resolutionCountOutput, XrEnvironmentTextureResolutionBD * resolutions)} */
     public static int nxrEnumerateEnvironmentTextureResolutionsBD(XrSession session, int resolutionCapacityInput, long resolutionCountOutput, long resolutions) {
-        long __functionAddress = session.getCapabilities().xrEnumerateEnvironmentTextureResolutionsBD;
-        if (CHECKS) {
-            check(__functionAddress);
-        }
-        return callPPPI(session.address(), resolutionCapacityInput, resolutionCountOutput, resolutions, __functionAddress);
+        var __functionAddress = session.capabilities().xrEnumerateEnvironmentTextureResolutionsBD;
+        return $.EnumerateEnvironmentTextureResolutionsBD(__functionAddress, session.address(), resolutionCapacityInput, resolutionCountOutput, resolutions);
     }
 
     /** {@code XrResult xrEnumerateEnvironmentTextureResolutionsBD(XrSession session, uint32_t resolutionCapacityInput, uint32_t * resolutionCountOutput, XrEnvironmentTextureResolutionBD * resolutions)} */
-    @NativeType("XrResult")
-    public static int xrEnumerateEnvironmentTextureResolutionsBD(XrSession session, @NativeType("uint32_t *") IntBuffer resolutionCountOutput, @NativeType("XrEnvironmentTextureResolutionBD *") @Nullable IntBuffer resolutions) {
+    public static @NativeType("XrResult") int xrEnumerateEnvironmentTextureResolutionsBD(XrSession session, @NativeType("uint32_t *") IntBuffer resolutionCountOutput, @Nullable @NativeType("XrEnvironmentTextureResolutionBD *") IntBuffer resolutions) {
         if (CHECKS) {
             check(resolutionCountOutput, 1);
         }
@@ -80,16 +88,12 @@ public class BDSpatialLightEstimation {
 
     /** {@code XrResult xrEnumerateEnvironmentTexturePixelFormatsBD(XrSession session, uint32_t pixelFormatCapacityInput, uint32_t * pixelFormatCountOutput, XrEnvironmentTexturePixelFormatBD * pixelFormats)} */
     public static int nxrEnumerateEnvironmentTexturePixelFormatsBD(XrSession session, int pixelFormatCapacityInput, long pixelFormatCountOutput, long pixelFormats) {
-        long __functionAddress = session.getCapabilities().xrEnumerateEnvironmentTexturePixelFormatsBD;
-        if (CHECKS) {
-            check(__functionAddress);
-        }
-        return callPPPI(session.address(), pixelFormatCapacityInput, pixelFormatCountOutput, pixelFormats, __functionAddress);
+        var __functionAddress = session.capabilities().xrEnumerateEnvironmentTexturePixelFormatsBD;
+        return $.EnumerateEnvironmentTexturePixelFormatsBD(__functionAddress, session.address(), pixelFormatCapacityInput, pixelFormatCountOutput, pixelFormats);
     }
 
     /** {@code XrResult xrEnumerateEnvironmentTexturePixelFormatsBD(XrSession session, uint32_t pixelFormatCapacityInput, uint32_t * pixelFormatCountOutput, XrEnvironmentTexturePixelFormatBD * pixelFormats)} */
-    @NativeType("XrResult")
-    public static int xrEnumerateEnvironmentTexturePixelFormatsBD(XrSession session, @NativeType("uint32_t *") IntBuffer pixelFormatCountOutput, @NativeType("XrEnvironmentTexturePixelFormatBD *") @Nullable IntBuffer pixelFormats) {
+    public static @NativeType("XrResult") int xrEnumerateEnvironmentTexturePixelFormatsBD(XrSession session, @NativeType("uint32_t *") IntBuffer pixelFormatCountOutput, @Nullable @NativeType("XrEnvironmentTexturePixelFormatBD *") IntBuffer pixelFormats) {
         if (CHECKS) {
             check(pixelFormatCountOutput, 1);
         }
@@ -100,16 +104,12 @@ public class BDSpatialLightEstimation {
 
     /** {@code XrResult xrEnumerateEnvironmentTextureTransferTypesBD(XrSession session, uint32_t transferTypeCapacityInput, uint32_t * transferTypeCountOutput, XrEnvironmentTextureTransferTypeBD * transferTypes)} */
     public static int nxrEnumerateEnvironmentTextureTransferTypesBD(XrSession session, int transferTypeCapacityInput, long transferTypeCountOutput, long transferTypes) {
-        long __functionAddress = session.getCapabilities().xrEnumerateEnvironmentTextureTransferTypesBD;
-        if (CHECKS) {
-            check(__functionAddress);
-        }
-        return callPPPI(session.address(), transferTypeCapacityInput, transferTypeCountOutput, transferTypes, __functionAddress);
+        var __functionAddress = session.capabilities().xrEnumerateEnvironmentTextureTransferTypesBD;
+        return $.EnumerateEnvironmentTextureTransferTypesBD(__functionAddress, session.address(), transferTypeCapacityInput, transferTypeCountOutput, transferTypes);
     }
 
     /** {@code XrResult xrEnumerateEnvironmentTextureTransferTypesBD(XrSession session, uint32_t transferTypeCapacityInput, uint32_t * transferTypeCountOutput, XrEnvironmentTextureTransferTypeBD * transferTypes)} */
-    @NativeType("XrResult")
-    public static int xrEnumerateEnvironmentTextureTransferTypesBD(XrSession session, @NativeType("uint32_t *") IntBuffer transferTypeCountOutput, @NativeType("XrEnvironmentTextureTransferTypeBD *") @Nullable IntBuffer transferTypes) {
+    public static @NativeType("XrResult") int xrEnumerateEnvironmentTextureTransferTypesBD(XrSession session, @NativeType("uint32_t *") IntBuffer transferTypeCountOutput, @Nullable @NativeType("XrEnvironmentTextureTransferTypeBD *") IntBuffer transferTypes) {
         if (CHECKS) {
             check(transferTypeCountOutput, 1);
         }

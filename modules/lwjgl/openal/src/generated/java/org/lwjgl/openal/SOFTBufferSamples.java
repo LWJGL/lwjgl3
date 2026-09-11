@@ -5,15 +5,27 @@
  */
 package org.lwjgl.openal;
 
+import java.lang.foreign.*;
 import java.nio.*;
 
 import org.lwjgl.system.*;
+import org.lwjgl.system.ffm.*;
 
-import static org.lwjgl.system.Checks.*;
-import static org.lwjgl.system.JNI.*;
 import static org.lwjgl.system.MemoryUtil.*;
+import static org.lwjgl.system.ffm.FFM.*;
 
 public class SOFTBufferSamples {
+
+    public static final Binding $ = ffmGenerate(Binding.class, ALC.LIBRARY_CONFIG);
+
+    @FFMFunctionAddress
+    @FFMPrefix("al")
+    public interface Binding {
+        void BufferSamplesSOFT(MemorySegment __functionAddress, @FFMUnsigned int buffer, @FFMUnsigned int samplerate, int internalformat, int samples, int channels, int type, @FFMPointer long data);
+        void BufferSubSamplesSOFT(MemorySegment __functionAddress, @FFMUnsigned int buffer, int offset, int samples, int channels, int type, @FFMPointer long data);
+        void GetBufferSamplesSOFT(MemorySegment __functionAddress, @FFMUnsigned int buffer, int offset, int samples, int channels, int type, @FFMPointer long data);
+        boolean IsBufferFormatSupportedSOFT(MemorySegment __functionAddress, int format);
+    }
 
     public static final int
         AL_MONO8_SOFT       = 0x1100,
@@ -78,11 +90,8 @@ public class SOFTBufferSamples {
 
     /** {@code void alBufferSamplesSOFT(ALuint buffer, ALuint samplerate, ALenum internalformat, ALsizei samples, ALenum channels, ALenum type, ALvoid const * data)} */
     public static void nalBufferSamplesSOFT(int buffer, int samplerate, int internalformat, int samples, int channels, int type, long data) {
-        long __functionAddress = AL.getICD().alBufferSamplesSOFT;
-        if (CHECKS) {
-            check(__functionAddress);
-        }
-        invokePV(buffer, samplerate, internalformat, samples, channels, type, data, __functionAddress);
+        var __functionAddress = AL.getICD().alBufferSamplesSOFT;
+        $.BufferSamplesSOFT(__functionAddress, buffer, samplerate, internalformat, samples, channels, type, data);
     }
 
     /** {@code void alBufferSamplesSOFT(ALuint buffer, ALuint samplerate, ALenum internalformat, ALsizei samples, ALenum channels, ALenum type, ALvoid const * data)} */
@@ -114,11 +123,8 @@ public class SOFTBufferSamples {
 
     /** {@code void alBufferSubSamplesSOFT(ALuint buffer, ALsizei offset, ALsizei samples, ALenum channels, ALenum type, ALvoid const * data)} */
     public static void nalBufferSubSamplesSOFT(int buffer, int offset, int samples, int channels, int type, long data) {
-        long __functionAddress = AL.getICD().alBufferSubSamplesSOFT;
-        if (CHECKS) {
-            check(__functionAddress);
-        }
-        invokePV(buffer, offset, samples, channels, type, data, __functionAddress);
+        var __functionAddress = AL.getICD().alBufferSubSamplesSOFT;
+        $.BufferSubSamplesSOFT(__functionAddress, buffer, offset, samples, channels, type, data);
     }
 
     /** {@code void alBufferSubSamplesSOFT(ALuint buffer, ALsizei offset, ALsizei samples, ALenum channels, ALenum type, ALvoid const * data)} */
@@ -150,11 +156,8 @@ public class SOFTBufferSamples {
 
     /** {@code void alGetBufferSamplesSOFT(ALuint buffer, ALsizei offset, ALsizei samples, ALenum channels, ALenum type, ALvoid * data)} */
     public static void nalGetBufferSamplesSOFT(int buffer, int offset, int samples, int channels, int type, long data) {
-        long __functionAddress = AL.getICD().alGetBufferSamplesSOFT;
-        if (CHECKS) {
-            check(__functionAddress);
-        }
-        invokePV(buffer, offset, samples, channels, type, data, __functionAddress);
+        var __functionAddress = AL.getICD().alGetBufferSamplesSOFT;
+        $.GetBufferSamplesSOFT(__functionAddress, buffer, offset, samples, channels, type, data);
     }
 
     /** {@code void alGetBufferSamplesSOFT(ALuint buffer, ALsizei offset, ALsizei samples, ALenum channels, ALenum type, ALvoid * data)} */
@@ -185,121 +188,9 @@ public class SOFTBufferSamples {
     // --- [ alIsBufferFormatSupportedSOFT ] ---
 
     /** {@code ALboolean alIsBufferFormatSupportedSOFT(ALenum format)} */
-    @NativeType("ALboolean")
-    public static boolean alIsBufferFormatSupportedSOFT(@NativeType("ALenum") int format) {
-        long __functionAddress = AL.getICD().alIsBufferFormatSupportedSOFT;
-        if (CHECKS) {
-            check(__functionAddress);
-        }
-        return invokeZ(format, __functionAddress);
-    }
-
-    /** {@code void alBufferSamplesSOFT(ALuint buffer, ALuint samplerate, ALenum internalformat, ALsizei samples, ALenum channels, ALenum type, ALvoid const * data)} */
-    public static void alBufferSamplesSOFT(@NativeType("ALuint") int buffer, @NativeType("ALuint") int samplerate, @NativeType("ALenum") int internalformat, @NativeType("ALsizei") int samples, @NativeType("ALenum") int channels, @NativeType("ALenum") int type, @NativeType("ALvoid const *") short[] data) {
-        long __functionAddress = AL.getICD().alBufferSamplesSOFT;
-        if (CHECKS) {
-            check(__functionAddress);
-        }
-        invokePV(buffer, samplerate, internalformat, samples, channels, type, data, __functionAddress);
-    }
-
-    /** {@code void alBufferSamplesSOFT(ALuint buffer, ALuint samplerate, ALenum internalformat, ALsizei samples, ALenum channels, ALenum type, ALvoid const * data)} */
-    public static void alBufferSamplesSOFT(@NativeType("ALuint") int buffer, @NativeType("ALuint") int samplerate, @NativeType("ALenum") int internalformat, @NativeType("ALsizei") int samples, @NativeType("ALenum") int channels, @NativeType("ALenum") int type, @NativeType("ALvoid const *") int[] data) {
-        long __functionAddress = AL.getICD().alBufferSamplesSOFT;
-        if (CHECKS) {
-            check(__functionAddress);
-        }
-        invokePV(buffer, samplerate, internalformat, samples, channels, type, data, __functionAddress);
-    }
-
-    /** {@code void alBufferSamplesSOFT(ALuint buffer, ALuint samplerate, ALenum internalformat, ALsizei samples, ALenum channels, ALenum type, ALvoid const * data)} */
-    public static void alBufferSamplesSOFT(@NativeType("ALuint") int buffer, @NativeType("ALuint") int samplerate, @NativeType("ALenum") int internalformat, @NativeType("ALsizei") int samples, @NativeType("ALenum") int channels, @NativeType("ALenum") int type, @NativeType("ALvoid const *") float[] data) {
-        long __functionAddress = AL.getICD().alBufferSamplesSOFT;
-        if (CHECKS) {
-            check(__functionAddress);
-        }
-        invokePV(buffer, samplerate, internalformat, samples, channels, type, data, __functionAddress);
-    }
-
-    /** {@code void alBufferSamplesSOFT(ALuint buffer, ALuint samplerate, ALenum internalformat, ALsizei samples, ALenum channels, ALenum type, ALvoid const * data)} */
-    public static void alBufferSamplesSOFT(@NativeType("ALuint") int buffer, @NativeType("ALuint") int samplerate, @NativeType("ALenum") int internalformat, @NativeType("ALsizei") int samples, @NativeType("ALenum") int channels, @NativeType("ALenum") int type, @NativeType("ALvoid const *") double[] data) {
-        long __functionAddress = AL.getICD().alBufferSamplesSOFT;
-        if (CHECKS) {
-            check(__functionAddress);
-        }
-        invokePV(buffer, samplerate, internalformat, samples, channels, type, data, __functionAddress);
-    }
-
-    /** {@code void alBufferSubSamplesSOFT(ALuint buffer, ALsizei offset, ALsizei samples, ALenum channels, ALenum type, ALvoid const * data)} */
-    public static void alBufferSubSamplesSOFT(@NativeType("ALuint") int buffer, @NativeType("ALsizei") int offset, @NativeType("ALsizei") int samples, @NativeType("ALenum") int channels, @NativeType("ALenum") int type, @NativeType("ALvoid const *") short[] data) {
-        long __functionAddress = AL.getICD().alBufferSubSamplesSOFT;
-        if (CHECKS) {
-            check(__functionAddress);
-        }
-        invokePV(buffer, offset, samples, channels, type, data, __functionAddress);
-    }
-
-    /** {@code void alBufferSubSamplesSOFT(ALuint buffer, ALsizei offset, ALsizei samples, ALenum channels, ALenum type, ALvoid const * data)} */
-    public static void alBufferSubSamplesSOFT(@NativeType("ALuint") int buffer, @NativeType("ALsizei") int offset, @NativeType("ALsizei") int samples, @NativeType("ALenum") int channels, @NativeType("ALenum") int type, @NativeType("ALvoid const *") int[] data) {
-        long __functionAddress = AL.getICD().alBufferSubSamplesSOFT;
-        if (CHECKS) {
-            check(__functionAddress);
-        }
-        invokePV(buffer, offset, samples, channels, type, data, __functionAddress);
-    }
-
-    /** {@code void alBufferSubSamplesSOFT(ALuint buffer, ALsizei offset, ALsizei samples, ALenum channels, ALenum type, ALvoid const * data)} */
-    public static void alBufferSubSamplesSOFT(@NativeType("ALuint") int buffer, @NativeType("ALsizei") int offset, @NativeType("ALsizei") int samples, @NativeType("ALenum") int channels, @NativeType("ALenum") int type, @NativeType("ALvoid const *") float[] data) {
-        long __functionAddress = AL.getICD().alBufferSubSamplesSOFT;
-        if (CHECKS) {
-            check(__functionAddress);
-        }
-        invokePV(buffer, offset, samples, channels, type, data, __functionAddress);
-    }
-
-    /** {@code void alBufferSubSamplesSOFT(ALuint buffer, ALsizei offset, ALsizei samples, ALenum channels, ALenum type, ALvoid const * data)} */
-    public static void alBufferSubSamplesSOFT(@NativeType("ALuint") int buffer, @NativeType("ALsizei") int offset, @NativeType("ALsizei") int samples, @NativeType("ALenum") int channels, @NativeType("ALenum") int type, @NativeType("ALvoid const *") double[] data) {
-        long __functionAddress = AL.getICD().alBufferSubSamplesSOFT;
-        if (CHECKS) {
-            check(__functionAddress);
-        }
-        invokePV(buffer, offset, samples, channels, type, data, __functionAddress);
-    }
-
-    /** {@code void alGetBufferSamplesSOFT(ALuint buffer, ALsizei offset, ALsizei samples, ALenum channels, ALenum type, ALvoid * data)} */
-    public static void alGetBufferSamplesSOFT(@NativeType("ALuint") int buffer, @NativeType("ALsizei") int offset, @NativeType("ALsizei") int samples, @NativeType("ALenum") int channels, @NativeType("ALenum") int type, @NativeType("ALvoid *") short[] data) {
-        long __functionAddress = AL.getICD().alGetBufferSamplesSOFT;
-        if (CHECKS) {
-            check(__functionAddress);
-        }
-        invokePV(buffer, offset, samples, channels, type, data, __functionAddress);
-    }
-
-    /** {@code void alGetBufferSamplesSOFT(ALuint buffer, ALsizei offset, ALsizei samples, ALenum channels, ALenum type, ALvoid * data)} */
-    public static void alGetBufferSamplesSOFT(@NativeType("ALuint") int buffer, @NativeType("ALsizei") int offset, @NativeType("ALsizei") int samples, @NativeType("ALenum") int channels, @NativeType("ALenum") int type, @NativeType("ALvoid *") int[] data) {
-        long __functionAddress = AL.getICD().alGetBufferSamplesSOFT;
-        if (CHECKS) {
-            check(__functionAddress);
-        }
-        invokePV(buffer, offset, samples, channels, type, data, __functionAddress);
-    }
-
-    /** {@code void alGetBufferSamplesSOFT(ALuint buffer, ALsizei offset, ALsizei samples, ALenum channels, ALenum type, ALvoid * data)} */
-    public static void alGetBufferSamplesSOFT(@NativeType("ALuint") int buffer, @NativeType("ALsizei") int offset, @NativeType("ALsizei") int samples, @NativeType("ALenum") int channels, @NativeType("ALenum") int type, @NativeType("ALvoid *") float[] data) {
-        long __functionAddress = AL.getICD().alGetBufferSamplesSOFT;
-        if (CHECKS) {
-            check(__functionAddress);
-        }
-        invokePV(buffer, offset, samples, channels, type, data, __functionAddress);
-    }
-
-    /** {@code void alGetBufferSamplesSOFT(ALuint buffer, ALsizei offset, ALsizei samples, ALenum channels, ALenum type, ALvoid * data)} */
-    public static void alGetBufferSamplesSOFT(@NativeType("ALuint") int buffer, @NativeType("ALsizei") int offset, @NativeType("ALsizei") int samples, @NativeType("ALenum") int channels, @NativeType("ALenum") int type, @NativeType("ALvoid *") double[] data) {
-        long __functionAddress = AL.getICD().alGetBufferSamplesSOFT;
-        if (CHECKS) {
-            check(__functionAddress);
-        }
-        invokePV(buffer, offset, samples, channels, type, data, __functionAddress);
+    public static @NativeType("ALboolean") boolean alIsBufferFormatSupportedSOFT(@NativeType("ALenum") int format) {
+        var __functionAddress = AL.getICD().alIsBufferFormatSupportedSOFT;
+        return $.IsBufferFormatSupportedSOFT(__functionAddress, format);
     }
 
 }

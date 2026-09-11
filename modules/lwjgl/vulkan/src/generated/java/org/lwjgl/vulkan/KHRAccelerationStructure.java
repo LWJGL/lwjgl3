@@ -7,17 +7,41 @@ package org.lwjgl.vulkan;
 
 import org.jspecify.annotations.*;
 
+import java.lang.foreign.*;
 import java.nio.*;
 
 import org.lwjgl.*;
-
 import org.lwjgl.system.*;
+import org.lwjgl.system.ffm.*;
 
 import static org.lwjgl.system.Checks.*;
-import static org.lwjgl.system.JNI.*;
 import static org.lwjgl.system.MemoryUtil.*;
+import static org.lwjgl.system.ffm.FFM.*;
 
 public class KHRAccelerationStructure {
+
+    public static final Binding $ = ffmGenerate(Binding.class, VK.LIBRARY_CONFIG);
+
+    @FFMFunctionAddress
+    @FFMPrefix("vk")
+    public interface Binding {
+        int CreateAccelerationStructureKHR(MemorySegment __functionAddress, @FFMPointer long device, @FFMPointer long pCreateInfo, @FFMNullable @FFMPointer long pAllocator, @FFMPointer long pAccelerationStructure);
+        void DestroyAccelerationStructureKHR(MemorySegment __functionAddress, @FFMPointer long device, long accelerationStructure, @FFMNullable @FFMPointer long pAllocator);
+        void CmdBuildAccelerationStructuresKHR(MemorySegment __functionAddress, @FFMPointer long commandBuffer, @FFMUnsigned int infoCount, @FFMPointer long pInfos, @FFMPointer long ppBuildRangeInfos);
+        void CmdBuildAccelerationStructuresIndirectKHR(MemorySegment __functionAddress, @FFMPointer long commandBuffer, @FFMUnsigned int infoCount, @FFMPointer long pInfos, @FFMPointer long pIndirectDeviceAddresses, @FFMPointer long pIndirectStrides, @FFMPointer long ppMaxPrimitiveCounts);
+        int BuildAccelerationStructuresKHR(MemorySegment __functionAddress, @FFMPointer long device, long deferredOperation, @FFMUnsigned int infoCount, @FFMPointer long pInfos, @FFMPointer long ppBuildRangeInfos);
+        int CopyAccelerationStructureKHR(MemorySegment __functionAddress, @FFMPointer long device, long deferredOperation, @FFMPointer long pInfo);
+        int CopyAccelerationStructureToMemoryKHR(MemorySegment __functionAddress, @FFMPointer long device, long deferredOperation, @FFMPointer long pInfo);
+        int CopyMemoryToAccelerationStructureKHR(MemorySegment __functionAddress, @FFMPointer long device, long deferredOperation, @FFMPointer long pInfo);
+        int WriteAccelerationStructuresPropertiesKHR(MemorySegment __functionAddress, @FFMPointer long device, @FFMUnsigned int accelerationStructureCount, @FFMPointer long pAccelerationStructures, @FFMUnsigned int queryType, long dataSize, @FFMPointer long pData, long stride);
+        void CmdCopyAccelerationStructureKHR(MemorySegment __functionAddress, @FFMPointer long commandBuffer, @FFMPointer long pInfo);
+        void CmdCopyAccelerationStructureToMemoryKHR(MemorySegment __functionAddress, @FFMPointer long commandBuffer, @FFMPointer long pInfo);
+        void CmdCopyMemoryToAccelerationStructureKHR(MemorySegment __functionAddress, @FFMPointer long commandBuffer, @FFMPointer long pInfo);
+        long GetAccelerationStructureDeviceAddressKHR(MemorySegment __functionAddress, @FFMPointer long device, @FFMPointer long pInfo);
+        void CmdWriteAccelerationStructuresPropertiesKHR(MemorySegment __functionAddress, @FFMPointer long commandBuffer, @FFMUnsigned int accelerationStructureCount, @FFMPointer long pAccelerationStructures, @FFMUnsigned int queryType, long queryPool, @FFMUnsigned int firstQuery);
+        void GetDeviceAccelerationStructureCompatibilityKHR(MemorySegment __functionAddress, @FFMPointer long device, @FFMPointer long pVersionInfo, @FFMPointer long pCompatibility);
+        void GetAccelerationStructureBuildSizesKHR(MemorySegment __functionAddress, @FFMPointer long device, @FFMUnsigned int buildType, @FFMPointer long pBuildInfo, @FFMNullable @FFMPointer long pMaxPrimitiveCounts, @FFMPointer long pSizeInfo);
+    }
 
     public static final int VK_KHR_ACCELERATION_STRUCTURE_SPEC_VERSION = 13;
 
@@ -123,16 +147,12 @@ public class KHRAccelerationStructure {
 
     /** {@code VkResult vkCreateAccelerationStructureKHR(VkDevice device, VkAccelerationStructureCreateInfoKHR const * pCreateInfo, VkAllocationCallbacks const * pAllocator, VkAccelerationStructureKHR * pAccelerationStructure)} */
     public static int nvkCreateAccelerationStructureKHR(VkDevice device, long pCreateInfo, long pAllocator, long pAccelerationStructure) {
-        long __functionAddress = device.getCapabilities().vkCreateAccelerationStructureKHR;
-        if (CHECKS) {
-            check(__functionAddress);
-        }
-        return callPPPPI(device.address(), pCreateInfo, pAllocator, pAccelerationStructure, __functionAddress);
+        var __functionAddress = device.capabilities().vkCreateAccelerationStructureKHR;
+        return $.CreateAccelerationStructureKHR(__functionAddress, device.address(), pCreateInfo, pAllocator, pAccelerationStructure);
     }
 
     /** {@code VkResult vkCreateAccelerationStructureKHR(VkDevice device, VkAccelerationStructureCreateInfoKHR const * pCreateInfo, VkAllocationCallbacks const * pAllocator, VkAccelerationStructureKHR * pAccelerationStructure)} */
-    @NativeType("VkResult")
-    public static int vkCreateAccelerationStructureKHR(VkDevice device, @NativeType("VkAccelerationStructureCreateInfoKHR const *") VkAccelerationStructureCreateInfoKHR pCreateInfo, @NativeType("VkAllocationCallbacks const *") @Nullable VkAllocationCallbacks pAllocator, @NativeType("VkAccelerationStructureKHR *") LongBuffer pAccelerationStructure) {
+    public static @NativeType("VkResult") int vkCreateAccelerationStructureKHR(VkDevice device, @NativeType("VkAccelerationStructureCreateInfoKHR const *") VkAccelerationStructureCreateInfoKHR pCreateInfo, @Nullable @NativeType("VkAllocationCallbacks const *") VkAllocationCallbacks pAllocator, @NativeType("VkAccelerationStructureKHR *") LongBuffer pAccelerationStructure) {
         if (CHECKS) {
             check(pAccelerationStructure, 1);
         }
@@ -143,15 +163,12 @@ public class KHRAccelerationStructure {
 
     /** {@code void vkDestroyAccelerationStructureKHR(VkDevice device, VkAccelerationStructureKHR accelerationStructure, VkAllocationCallbacks const * pAllocator)} */
     public static void nvkDestroyAccelerationStructureKHR(VkDevice device, long accelerationStructure, long pAllocator) {
-        long __functionAddress = device.getCapabilities().vkDestroyAccelerationStructureKHR;
-        if (CHECKS) {
-            check(__functionAddress);
-        }
-        callPJPV(device.address(), accelerationStructure, pAllocator, __functionAddress);
+        var __functionAddress = device.capabilities().vkDestroyAccelerationStructureKHR;
+        $.DestroyAccelerationStructureKHR(__functionAddress, device.address(), accelerationStructure, pAllocator);
     }
 
     /** {@code void vkDestroyAccelerationStructureKHR(VkDevice device, VkAccelerationStructureKHR accelerationStructure, VkAllocationCallbacks const * pAllocator)} */
-    public static void vkDestroyAccelerationStructureKHR(VkDevice device, @NativeType("VkAccelerationStructureKHR") long accelerationStructure, @NativeType("VkAllocationCallbacks const *") @Nullable VkAllocationCallbacks pAllocator) {
+    public static void vkDestroyAccelerationStructureKHR(VkDevice device, @NativeType("VkAccelerationStructureKHR") long accelerationStructure, @Nullable @NativeType("VkAllocationCallbacks const *") VkAllocationCallbacks pAllocator) {
         nvkDestroyAccelerationStructureKHR(device, accelerationStructure, memAddressSafe(pAllocator));
     }
 
@@ -159,11 +176,8 @@ public class KHRAccelerationStructure {
 
     /** {@code void vkCmdBuildAccelerationStructuresKHR(VkCommandBuffer commandBuffer, uint32_t infoCount, VkAccelerationStructureBuildGeometryInfoKHR const * pInfos, VkAccelerationStructureBuildRangeInfoKHR const * const * ppBuildRangeInfos)} */
     public static void nvkCmdBuildAccelerationStructuresKHR(VkCommandBuffer commandBuffer, int infoCount, long pInfos, long ppBuildRangeInfos) {
-        long __functionAddress = commandBuffer.getCapabilities().vkCmdBuildAccelerationStructuresKHR;
-        if (CHECKS) {
-            check(__functionAddress);
-        }
-        callPPPV(commandBuffer.address(), infoCount, pInfos, ppBuildRangeInfos, __functionAddress);
+        var __functionAddress = commandBuffer.capabilities().vkCmdBuildAccelerationStructuresKHR;
+        $.CmdBuildAccelerationStructuresKHR(__functionAddress, commandBuffer.address(), infoCount, pInfos, ppBuildRangeInfos);
     }
 
     /** {@code void vkCmdBuildAccelerationStructuresKHR(VkCommandBuffer commandBuffer, uint32_t infoCount, VkAccelerationStructureBuildGeometryInfoKHR const * pInfos, VkAccelerationStructureBuildRangeInfoKHR const * const * ppBuildRangeInfos)} */
@@ -178,11 +192,8 @@ public class KHRAccelerationStructure {
 
     /** {@code void vkCmdBuildAccelerationStructuresIndirectKHR(VkCommandBuffer commandBuffer, uint32_t infoCount, VkAccelerationStructureBuildGeometryInfoKHR const * pInfos, VkDeviceAddress const * pIndirectDeviceAddresses, uint32_t const * pIndirectStrides, uint32_t const * const * ppMaxPrimitiveCounts)} */
     public static void nvkCmdBuildAccelerationStructuresIndirectKHR(VkCommandBuffer commandBuffer, int infoCount, long pInfos, long pIndirectDeviceAddresses, long pIndirectStrides, long ppMaxPrimitiveCounts) {
-        long __functionAddress = commandBuffer.getCapabilities().vkCmdBuildAccelerationStructuresIndirectKHR;
-        if (CHECKS) {
-            check(__functionAddress);
-        }
-        callPPPPPV(commandBuffer.address(), infoCount, pInfos, pIndirectDeviceAddresses, pIndirectStrides, ppMaxPrimitiveCounts, __functionAddress);
+        var __functionAddress = commandBuffer.capabilities().vkCmdBuildAccelerationStructuresIndirectKHR;
+        $.CmdBuildAccelerationStructuresIndirectKHR(__functionAddress, commandBuffer.address(), infoCount, pInfos, pIndirectDeviceAddresses, pIndirectStrides, ppMaxPrimitiveCounts);
     }
 
     /** {@code void vkCmdBuildAccelerationStructuresIndirectKHR(VkCommandBuffer commandBuffer, uint32_t infoCount, VkAccelerationStructureBuildGeometryInfoKHR const * pInfos, VkDeviceAddress const * pIndirectDeviceAddresses, uint32_t const * pIndirectStrides, uint32_t const * const * ppMaxPrimitiveCounts)} */
@@ -199,16 +210,12 @@ public class KHRAccelerationStructure {
 
     /** {@code VkResult vkBuildAccelerationStructuresKHR(VkDevice device, VkDeferredOperationKHR deferredOperation, uint32_t infoCount, VkAccelerationStructureBuildGeometryInfoKHR const * pInfos, VkAccelerationStructureBuildRangeInfoKHR const * const * ppBuildRangeInfos)} */
     public static int nvkBuildAccelerationStructuresKHR(VkDevice device, long deferredOperation, int infoCount, long pInfos, long ppBuildRangeInfos) {
-        long __functionAddress = device.getCapabilities().vkBuildAccelerationStructuresKHR;
-        if (CHECKS) {
-            check(__functionAddress);
-        }
-        return callPJPPI(device.address(), deferredOperation, infoCount, pInfos, ppBuildRangeInfos, __functionAddress);
+        var __functionAddress = device.capabilities().vkBuildAccelerationStructuresKHR;
+        return $.BuildAccelerationStructuresKHR(__functionAddress, device.address(), deferredOperation, infoCount, pInfos, ppBuildRangeInfos);
     }
 
     /** {@code VkResult vkBuildAccelerationStructuresKHR(VkDevice device, VkDeferredOperationKHR deferredOperation, uint32_t infoCount, VkAccelerationStructureBuildGeometryInfoKHR const * pInfos, VkAccelerationStructureBuildRangeInfoKHR const * const * ppBuildRangeInfos)} */
-    @NativeType("VkResult")
-    public static int vkBuildAccelerationStructuresKHR(VkDevice device, @NativeType("VkDeferredOperationKHR") long deferredOperation, @NativeType("VkAccelerationStructureBuildGeometryInfoKHR const *") VkAccelerationStructureBuildGeometryInfoKHR.Buffer pInfos, @NativeType("VkAccelerationStructureBuildRangeInfoKHR const * const *") PointerBuffer ppBuildRangeInfos) {
+    public static @NativeType("VkResult") int vkBuildAccelerationStructuresKHR(VkDevice device, @NativeType("VkDeferredOperationKHR") long deferredOperation, @NativeType("VkAccelerationStructureBuildGeometryInfoKHR const *") VkAccelerationStructureBuildGeometryInfoKHR.Buffer pInfos, @NativeType("VkAccelerationStructureBuildRangeInfoKHR const * const *") PointerBuffer ppBuildRangeInfos) {
         if (CHECKS) {
             check(ppBuildRangeInfos, pInfos.remaining());
         }
@@ -219,16 +226,12 @@ public class KHRAccelerationStructure {
 
     /** {@code VkResult vkCopyAccelerationStructureKHR(VkDevice device, VkDeferredOperationKHR deferredOperation, VkCopyAccelerationStructureInfoKHR const * pInfo)} */
     public static int nvkCopyAccelerationStructureKHR(VkDevice device, long deferredOperation, long pInfo) {
-        long __functionAddress = device.getCapabilities().vkCopyAccelerationStructureKHR;
-        if (CHECKS) {
-            check(__functionAddress);
-        }
-        return callPJPI(device.address(), deferredOperation, pInfo, __functionAddress);
+        var __functionAddress = device.capabilities().vkCopyAccelerationStructureKHR;
+        return $.CopyAccelerationStructureKHR(__functionAddress, device.address(), deferredOperation, pInfo);
     }
 
     /** {@code VkResult vkCopyAccelerationStructureKHR(VkDevice device, VkDeferredOperationKHR deferredOperation, VkCopyAccelerationStructureInfoKHR const * pInfo)} */
-    @NativeType("VkResult")
-    public static int vkCopyAccelerationStructureKHR(VkDevice device, @NativeType("VkDeferredOperationKHR") long deferredOperation, @NativeType("VkCopyAccelerationStructureInfoKHR const *") VkCopyAccelerationStructureInfoKHR pInfo) {
+    public static @NativeType("VkResult") int vkCopyAccelerationStructureKHR(VkDevice device, @NativeType("VkDeferredOperationKHR") long deferredOperation, @NativeType("VkCopyAccelerationStructureInfoKHR const *") VkCopyAccelerationStructureInfoKHR pInfo) {
         return nvkCopyAccelerationStructureKHR(device, deferredOperation, pInfo.address());
     }
 
@@ -236,16 +239,12 @@ public class KHRAccelerationStructure {
 
     /** {@code VkResult vkCopyAccelerationStructureToMemoryKHR(VkDevice device, VkDeferredOperationKHR deferredOperation, VkCopyAccelerationStructureToMemoryInfoKHR const * pInfo)} */
     public static int nvkCopyAccelerationStructureToMemoryKHR(VkDevice device, long deferredOperation, long pInfo) {
-        long __functionAddress = device.getCapabilities().vkCopyAccelerationStructureToMemoryKHR;
-        if (CHECKS) {
-            check(__functionAddress);
-        }
-        return callPJPI(device.address(), deferredOperation, pInfo, __functionAddress);
+        var __functionAddress = device.capabilities().vkCopyAccelerationStructureToMemoryKHR;
+        return $.CopyAccelerationStructureToMemoryKHR(__functionAddress, device.address(), deferredOperation, pInfo);
     }
 
     /** {@code VkResult vkCopyAccelerationStructureToMemoryKHR(VkDevice device, VkDeferredOperationKHR deferredOperation, VkCopyAccelerationStructureToMemoryInfoKHR const * pInfo)} */
-    @NativeType("VkResult")
-    public static int vkCopyAccelerationStructureToMemoryKHR(VkDevice device, @NativeType("VkDeferredOperationKHR") long deferredOperation, @NativeType("VkCopyAccelerationStructureToMemoryInfoKHR const *") VkCopyAccelerationStructureToMemoryInfoKHR pInfo) {
+    public static @NativeType("VkResult") int vkCopyAccelerationStructureToMemoryKHR(VkDevice device, @NativeType("VkDeferredOperationKHR") long deferredOperation, @NativeType("VkCopyAccelerationStructureToMemoryInfoKHR const *") VkCopyAccelerationStructureToMemoryInfoKHR pInfo) {
         return nvkCopyAccelerationStructureToMemoryKHR(device, deferredOperation, pInfo.address());
     }
 
@@ -253,16 +252,12 @@ public class KHRAccelerationStructure {
 
     /** {@code VkResult vkCopyMemoryToAccelerationStructureKHR(VkDevice device, VkDeferredOperationKHR deferredOperation, VkCopyMemoryToAccelerationStructureInfoKHR const * pInfo)} */
     public static int nvkCopyMemoryToAccelerationStructureKHR(VkDevice device, long deferredOperation, long pInfo) {
-        long __functionAddress = device.getCapabilities().vkCopyMemoryToAccelerationStructureKHR;
-        if (CHECKS) {
-            check(__functionAddress);
-        }
-        return callPJPI(device.address(), deferredOperation, pInfo, __functionAddress);
+        var __functionAddress = device.capabilities().vkCopyMemoryToAccelerationStructureKHR;
+        return $.CopyMemoryToAccelerationStructureKHR(__functionAddress, device.address(), deferredOperation, pInfo);
     }
 
     /** {@code VkResult vkCopyMemoryToAccelerationStructureKHR(VkDevice device, VkDeferredOperationKHR deferredOperation, VkCopyMemoryToAccelerationStructureInfoKHR const * pInfo)} */
-    @NativeType("VkResult")
-    public static int vkCopyMemoryToAccelerationStructureKHR(VkDevice device, @NativeType("VkDeferredOperationKHR") long deferredOperation, @NativeType("VkCopyMemoryToAccelerationStructureInfoKHR const *") VkCopyMemoryToAccelerationStructureInfoKHR pInfo) {
+    public static @NativeType("VkResult") int vkCopyMemoryToAccelerationStructureKHR(VkDevice device, @NativeType("VkDeferredOperationKHR") long deferredOperation, @NativeType("VkCopyMemoryToAccelerationStructureInfoKHR const *") VkCopyMemoryToAccelerationStructureInfoKHR pInfo) {
         return nvkCopyMemoryToAccelerationStructureKHR(device, deferredOperation, pInfo.address());
     }
 
@@ -270,16 +265,12 @@ public class KHRAccelerationStructure {
 
     /** {@code VkResult vkWriteAccelerationStructuresPropertiesKHR(VkDevice device, uint32_t accelerationStructureCount, VkAccelerationStructureKHR const * pAccelerationStructures, VkQueryType queryType, size_t dataSize, void * pData, size_t stride)} */
     public static int nvkWriteAccelerationStructuresPropertiesKHR(VkDevice device, int accelerationStructureCount, long pAccelerationStructures, int queryType, long dataSize, long pData, long stride) {
-        long __functionAddress = device.getCapabilities().vkWriteAccelerationStructuresPropertiesKHR;
-        if (CHECKS) {
-            check(__functionAddress);
-        }
-        return callPPPPPI(device.address(), accelerationStructureCount, pAccelerationStructures, queryType, dataSize, pData, stride, __functionAddress);
+        var __functionAddress = device.capabilities().vkWriteAccelerationStructuresPropertiesKHR;
+        return $.WriteAccelerationStructuresPropertiesKHR(__functionAddress, device.address(), accelerationStructureCount, pAccelerationStructures, queryType, dataSize, pData, stride);
     }
 
     /** {@code VkResult vkWriteAccelerationStructuresPropertiesKHR(VkDevice device, uint32_t accelerationStructureCount, VkAccelerationStructureKHR const * pAccelerationStructures, VkQueryType queryType, size_t dataSize, void * pData, size_t stride)} */
-    @NativeType("VkResult")
-    public static int vkWriteAccelerationStructuresPropertiesKHR(VkDevice device, @NativeType("VkAccelerationStructureKHR const *") LongBuffer pAccelerationStructures, @NativeType("VkQueryType") int queryType, @NativeType("void *") ByteBuffer pData, @NativeType("size_t") long stride) {
+    public static @NativeType("VkResult") int vkWriteAccelerationStructuresPropertiesKHR(VkDevice device, @NativeType("VkAccelerationStructureKHR const *") LongBuffer pAccelerationStructures, @NativeType("VkQueryType") int queryType, @NativeType("void *") ByteBuffer pData, @NativeType("size_t") long stride) {
         return nvkWriteAccelerationStructuresPropertiesKHR(device, pAccelerationStructures.remaining(), memAddress(pAccelerationStructures), queryType, pData.remaining(), memAddress(pData), stride);
     }
 
@@ -287,11 +278,8 @@ public class KHRAccelerationStructure {
 
     /** {@code void vkCmdCopyAccelerationStructureKHR(VkCommandBuffer commandBuffer, VkCopyAccelerationStructureInfoKHR const * pInfo)} */
     public static void nvkCmdCopyAccelerationStructureKHR(VkCommandBuffer commandBuffer, long pInfo) {
-        long __functionAddress = commandBuffer.getCapabilities().vkCmdCopyAccelerationStructureKHR;
-        if (CHECKS) {
-            check(__functionAddress);
-        }
-        callPPV(commandBuffer.address(), pInfo, __functionAddress);
+        var __functionAddress = commandBuffer.capabilities().vkCmdCopyAccelerationStructureKHR;
+        $.CmdCopyAccelerationStructureKHR(__functionAddress, commandBuffer.address(), pInfo);
     }
 
     /** {@code void vkCmdCopyAccelerationStructureKHR(VkCommandBuffer commandBuffer, VkCopyAccelerationStructureInfoKHR const * pInfo)} */
@@ -303,11 +291,8 @@ public class KHRAccelerationStructure {
 
     /** {@code void vkCmdCopyAccelerationStructureToMemoryKHR(VkCommandBuffer commandBuffer, VkCopyAccelerationStructureToMemoryInfoKHR const * pInfo)} */
     public static void nvkCmdCopyAccelerationStructureToMemoryKHR(VkCommandBuffer commandBuffer, long pInfo) {
-        long __functionAddress = commandBuffer.getCapabilities().vkCmdCopyAccelerationStructureToMemoryKHR;
-        if (CHECKS) {
-            check(__functionAddress);
-        }
-        callPPV(commandBuffer.address(), pInfo, __functionAddress);
+        var __functionAddress = commandBuffer.capabilities().vkCmdCopyAccelerationStructureToMemoryKHR;
+        $.CmdCopyAccelerationStructureToMemoryKHR(__functionAddress, commandBuffer.address(), pInfo);
     }
 
     /** {@code void vkCmdCopyAccelerationStructureToMemoryKHR(VkCommandBuffer commandBuffer, VkCopyAccelerationStructureToMemoryInfoKHR const * pInfo)} */
@@ -319,11 +304,8 @@ public class KHRAccelerationStructure {
 
     /** {@code void vkCmdCopyMemoryToAccelerationStructureKHR(VkCommandBuffer commandBuffer, VkCopyMemoryToAccelerationStructureInfoKHR const * pInfo)} */
     public static void nvkCmdCopyMemoryToAccelerationStructureKHR(VkCommandBuffer commandBuffer, long pInfo) {
-        long __functionAddress = commandBuffer.getCapabilities().vkCmdCopyMemoryToAccelerationStructureKHR;
-        if (CHECKS) {
-            check(__functionAddress);
-        }
-        callPPV(commandBuffer.address(), pInfo, __functionAddress);
+        var __functionAddress = commandBuffer.capabilities().vkCmdCopyMemoryToAccelerationStructureKHR;
+        $.CmdCopyMemoryToAccelerationStructureKHR(__functionAddress, commandBuffer.address(), pInfo);
     }
 
     /** {@code void vkCmdCopyMemoryToAccelerationStructureKHR(VkCommandBuffer commandBuffer, VkCopyMemoryToAccelerationStructureInfoKHR const * pInfo)} */
@@ -335,16 +317,12 @@ public class KHRAccelerationStructure {
 
     /** {@code VkDeviceAddress vkGetAccelerationStructureDeviceAddressKHR(VkDevice device, VkAccelerationStructureDeviceAddressInfoKHR const * pInfo)} */
     public static long nvkGetAccelerationStructureDeviceAddressKHR(VkDevice device, long pInfo) {
-        long __functionAddress = device.getCapabilities().vkGetAccelerationStructureDeviceAddressKHR;
-        if (CHECKS) {
-            check(__functionAddress);
-        }
-        return callPPJ(device.address(), pInfo, __functionAddress);
+        var __functionAddress = device.capabilities().vkGetAccelerationStructureDeviceAddressKHR;
+        return $.GetAccelerationStructureDeviceAddressKHR(__functionAddress, device.address(), pInfo);
     }
 
     /** {@code VkDeviceAddress vkGetAccelerationStructureDeviceAddressKHR(VkDevice device, VkAccelerationStructureDeviceAddressInfoKHR const * pInfo)} */
-    @NativeType("VkDeviceAddress")
-    public static long vkGetAccelerationStructureDeviceAddressKHR(VkDevice device, @NativeType("VkAccelerationStructureDeviceAddressInfoKHR const *") VkAccelerationStructureDeviceAddressInfoKHR pInfo) {
+    public static @NativeType("VkDeviceAddress") long vkGetAccelerationStructureDeviceAddressKHR(VkDevice device, @NativeType("VkAccelerationStructureDeviceAddressInfoKHR const *") VkAccelerationStructureDeviceAddressInfoKHR pInfo) {
         return nvkGetAccelerationStructureDeviceAddressKHR(device, pInfo.address());
     }
 
@@ -352,11 +330,8 @@ public class KHRAccelerationStructure {
 
     /** {@code void vkCmdWriteAccelerationStructuresPropertiesKHR(VkCommandBuffer commandBuffer, uint32_t accelerationStructureCount, VkAccelerationStructureKHR const * pAccelerationStructures, VkQueryType queryType, VkQueryPool queryPool, uint32_t firstQuery)} */
     public static void nvkCmdWriteAccelerationStructuresPropertiesKHR(VkCommandBuffer commandBuffer, int accelerationStructureCount, long pAccelerationStructures, int queryType, long queryPool, int firstQuery) {
-        long __functionAddress = commandBuffer.getCapabilities().vkCmdWriteAccelerationStructuresPropertiesKHR;
-        if (CHECKS) {
-            check(__functionAddress);
-        }
-        callPPJV(commandBuffer.address(), accelerationStructureCount, pAccelerationStructures, queryType, queryPool, firstQuery, __functionAddress);
+        var __functionAddress = commandBuffer.capabilities().vkCmdWriteAccelerationStructuresPropertiesKHR;
+        $.CmdWriteAccelerationStructuresPropertiesKHR(__functionAddress, commandBuffer.address(), accelerationStructureCount, pAccelerationStructures, queryType, queryPool, firstQuery);
     }
 
     /** {@code void vkCmdWriteAccelerationStructuresPropertiesKHR(VkCommandBuffer commandBuffer, uint32_t accelerationStructureCount, VkAccelerationStructureKHR const * pAccelerationStructures, VkQueryType queryType, VkQueryPool queryPool, uint32_t firstQuery)} */
@@ -368,12 +343,11 @@ public class KHRAccelerationStructure {
 
     /** {@code void vkGetDeviceAccelerationStructureCompatibilityKHR(VkDevice device, VkAccelerationStructureVersionInfoKHR const * pVersionInfo, VkAccelerationStructureCompatibilityKHR * pCompatibility)} */
     public static void nvkGetDeviceAccelerationStructureCompatibilityKHR(VkDevice device, long pVersionInfo, long pCompatibility) {
-        long __functionAddress = device.getCapabilities().vkGetDeviceAccelerationStructureCompatibilityKHR;
+        var __functionAddress = device.capabilities().vkGetDeviceAccelerationStructureCompatibilityKHR;
         if (CHECKS) {
-            check(__functionAddress);
             VkAccelerationStructureVersionInfoKHR.validate(pVersionInfo);
         }
-        callPPPV(device.address(), pVersionInfo, pCompatibility, __functionAddress);
+        $.GetDeviceAccelerationStructureCompatibilityKHR(__functionAddress, device.address(), pVersionInfo, pCompatibility);
     }
 
     /** {@code void vkGetDeviceAccelerationStructureCompatibilityKHR(VkDevice device, VkAccelerationStructureVersionInfoKHR const * pVersionInfo, VkAccelerationStructureCompatibilityKHR * pCompatibility)} */
@@ -388,82 +362,16 @@ public class KHRAccelerationStructure {
 
     /** {@code void vkGetAccelerationStructureBuildSizesKHR(VkDevice device, VkAccelerationStructureBuildTypeKHR buildType, VkAccelerationStructureBuildGeometryInfoKHR const * pBuildInfo, uint32_t const * pMaxPrimitiveCounts, VkAccelerationStructureBuildSizesInfoKHR * pSizeInfo)} */
     public static void nvkGetAccelerationStructureBuildSizesKHR(VkDevice device, int buildType, long pBuildInfo, long pMaxPrimitiveCounts, long pSizeInfo) {
-        long __functionAddress = device.getCapabilities().vkGetAccelerationStructureBuildSizesKHR;
-        if (CHECKS) {
-            check(__functionAddress);
-        }
-        callPPPPV(device.address(), buildType, pBuildInfo, pMaxPrimitiveCounts, pSizeInfo, __functionAddress);
+        var __functionAddress = device.capabilities().vkGetAccelerationStructureBuildSizesKHR;
+        $.GetAccelerationStructureBuildSizesKHR(__functionAddress, device.address(), buildType, pBuildInfo, pMaxPrimitiveCounts, pSizeInfo);
     }
 
     /** {@code void vkGetAccelerationStructureBuildSizesKHR(VkDevice device, VkAccelerationStructureBuildTypeKHR buildType, VkAccelerationStructureBuildGeometryInfoKHR const * pBuildInfo, uint32_t const * pMaxPrimitiveCounts, VkAccelerationStructureBuildSizesInfoKHR * pSizeInfo)} */
-    public static void vkGetAccelerationStructureBuildSizesKHR(VkDevice device, @NativeType("VkAccelerationStructureBuildTypeKHR") int buildType, @NativeType("VkAccelerationStructureBuildGeometryInfoKHR const *") VkAccelerationStructureBuildGeometryInfoKHR pBuildInfo, @NativeType("uint32_t const *") @Nullable IntBuffer pMaxPrimitiveCounts, @NativeType("VkAccelerationStructureBuildSizesInfoKHR *") VkAccelerationStructureBuildSizesInfoKHR pSizeInfo) {
+    public static void vkGetAccelerationStructureBuildSizesKHR(VkDevice device, @NativeType("VkAccelerationStructureBuildTypeKHR") int buildType, @NativeType("VkAccelerationStructureBuildGeometryInfoKHR const *") VkAccelerationStructureBuildGeometryInfoKHR pBuildInfo, @Nullable @NativeType("uint32_t const *") IntBuffer pMaxPrimitiveCounts, @NativeType("VkAccelerationStructureBuildSizesInfoKHR *") VkAccelerationStructureBuildSizesInfoKHR pSizeInfo) {
         if (CHECKS) {
             checkSafe(pMaxPrimitiveCounts, pBuildInfo.geometryCount());
         }
         nvkGetAccelerationStructureBuildSizesKHR(device, buildType, pBuildInfo.address(), memAddressSafe(pMaxPrimitiveCounts), pSizeInfo.address());
-    }
-
-    /** {@code VkResult vkCreateAccelerationStructureKHR(VkDevice device, VkAccelerationStructureCreateInfoKHR const * pCreateInfo, VkAllocationCallbacks const * pAllocator, VkAccelerationStructureKHR * pAccelerationStructure)} */
-    @NativeType("VkResult")
-    public static int vkCreateAccelerationStructureKHR(VkDevice device, @NativeType("VkAccelerationStructureCreateInfoKHR const *") VkAccelerationStructureCreateInfoKHR pCreateInfo, @NativeType("VkAllocationCallbacks const *") @Nullable VkAllocationCallbacks pAllocator, @NativeType("VkAccelerationStructureKHR *") long[] pAccelerationStructure) {
-        long __functionAddress = device.getCapabilities().vkCreateAccelerationStructureKHR;
-        if (CHECKS) {
-            check(__functionAddress);
-            check(pAccelerationStructure, 1);
-        }
-        return callPPPPI(device.address(), pCreateInfo.address(), memAddressSafe(pAllocator), pAccelerationStructure, __functionAddress);
-    }
-
-    /** {@code void vkCmdBuildAccelerationStructuresIndirectKHR(VkCommandBuffer commandBuffer, uint32_t infoCount, VkAccelerationStructureBuildGeometryInfoKHR const * pInfos, VkDeviceAddress const * pIndirectDeviceAddresses, uint32_t const * pIndirectStrides, uint32_t const * const * ppMaxPrimitiveCounts)} */
-    public static void vkCmdBuildAccelerationStructuresIndirectKHR(VkCommandBuffer commandBuffer, @NativeType("VkAccelerationStructureBuildGeometryInfoKHR const *") VkAccelerationStructureBuildGeometryInfoKHR.Buffer pInfos, @NativeType("VkDeviceAddress const *") long[] pIndirectDeviceAddresses, @NativeType("uint32_t const *") int[] pIndirectStrides, @NativeType("uint32_t const * const *") PointerBuffer ppMaxPrimitiveCounts) {
-        long __functionAddress = commandBuffer.getCapabilities().vkCmdBuildAccelerationStructuresIndirectKHR;
-        if (CHECKS) {
-            check(__functionAddress);
-            check(pIndirectDeviceAddresses, pInfos.remaining());
-            check(pIndirectStrides, pInfos.remaining());
-            check(ppMaxPrimitiveCounts, pInfos.remaining());
-        }
-        callPPPPPV(commandBuffer.address(), pInfos.remaining(), pInfos.address(), pIndirectDeviceAddresses, pIndirectStrides, memAddress(ppMaxPrimitiveCounts), __functionAddress);
-    }
-
-    /** {@code VkResult vkWriteAccelerationStructuresPropertiesKHR(VkDevice device, uint32_t accelerationStructureCount, VkAccelerationStructureKHR const * pAccelerationStructures, VkQueryType queryType, size_t dataSize, void * pData, size_t stride)} */
-    @NativeType("VkResult")
-    public static int vkWriteAccelerationStructuresPropertiesKHR(VkDevice device, @NativeType("VkAccelerationStructureKHR const *") long[] pAccelerationStructures, @NativeType("VkQueryType") int queryType, @NativeType("void *") ByteBuffer pData, @NativeType("size_t") long stride) {
-        long __functionAddress = device.getCapabilities().vkWriteAccelerationStructuresPropertiesKHR;
-        if (CHECKS) {
-            check(__functionAddress);
-        }
-        return callPPPPPI(device.address(), pAccelerationStructures.length, pAccelerationStructures, queryType, (long)pData.remaining(), memAddress(pData), stride, __functionAddress);
-    }
-
-    /** {@code void vkCmdWriteAccelerationStructuresPropertiesKHR(VkCommandBuffer commandBuffer, uint32_t accelerationStructureCount, VkAccelerationStructureKHR const * pAccelerationStructures, VkQueryType queryType, VkQueryPool queryPool, uint32_t firstQuery)} */
-    public static void vkCmdWriteAccelerationStructuresPropertiesKHR(VkCommandBuffer commandBuffer, @NativeType("VkAccelerationStructureKHR const *") long[] pAccelerationStructures, @NativeType("VkQueryType") int queryType, @NativeType("VkQueryPool") long queryPool, @NativeType("uint32_t") int firstQuery) {
-        long __functionAddress = commandBuffer.getCapabilities().vkCmdWriteAccelerationStructuresPropertiesKHR;
-        if (CHECKS) {
-            check(__functionAddress);
-        }
-        callPPJV(commandBuffer.address(), pAccelerationStructures.length, pAccelerationStructures, queryType, queryPool, firstQuery, __functionAddress);
-    }
-
-    /** {@code void vkGetDeviceAccelerationStructureCompatibilityKHR(VkDevice device, VkAccelerationStructureVersionInfoKHR const * pVersionInfo, VkAccelerationStructureCompatibilityKHR * pCompatibility)} */
-    public static void vkGetDeviceAccelerationStructureCompatibilityKHR(VkDevice device, @NativeType("VkAccelerationStructureVersionInfoKHR const *") VkAccelerationStructureVersionInfoKHR pVersionInfo, @NativeType("VkAccelerationStructureCompatibilityKHR *") int[] pCompatibility) {
-        long __functionAddress = device.getCapabilities().vkGetDeviceAccelerationStructureCompatibilityKHR;
-        if (CHECKS) {
-            check(__functionAddress);
-            check(pCompatibility, 1);
-            VkAccelerationStructureVersionInfoKHR.validate(pVersionInfo.address());
-        }
-        callPPPV(device.address(), pVersionInfo.address(), pCompatibility, __functionAddress);
-    }
-
-    /** {@code void vkGetAccelerationStructureBuildSizesKHR(VkDevice device, VkAccelerationStructureBuildTypeKHR buildType, VkAccelerationStructureBuildGeometryInfoKHR const * pBuildInfo, uint32_t const * pMaxPrimitiveCounts, VkAccelerationStructureBuildSizesInfoKHR * pSizeInfo)} */
-    public static void vkGetAccelerationStructureBuildSizesKHR(VkDevice device, @NativeType("VkAccelerationStructureBuildTypeKHR") int buildType, @NativeType("VkAccelerationStructureBuildGeometryInfoKHR const *") VkAccelerationStructureBuildGeometryInfoKHR pBuildInfo, @NativeType("uint32_t const *") int @Nullable [] pMaxPrimitiveCounts, @NativeType("VkAccelerationStructureBuildSizesInfoKHR *") VkAccelerationStructureBuildSizesInfoKHR pSizeInfo) {
-        long __functionAddress = device.getCapabilities().vkGetAccelerationStructureBuildSizesKHR;
-        if (CHECKS) {
-            check(__functionAddress);
-            checkSafe(pMaxPrimitiveCounts, pBuildInfo.geometryCount());
-        }
-        callPPPPV(device.address(), buildType, pBuildInfo.address(), pMaxPrimitiveCounts, pSizeInfo.address(), __functionAddress);
     }
 
 }

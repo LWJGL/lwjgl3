@@ -13,7 +13,6 @@ import org.lwjgl.*;
 import org.lwjgl.system.*;
 
 import static org.lwjgl.system.MemoryUtil.*;
-import static org.lwjgl.system.MemoryStack.*;
 
 /**
  * <pre>{@code
@@ -44,7 +43,7 @@ public class VkPhysicalDevicePipelineRobustnessProperties extends Struct<VkPhysi
         DEFAULTROBUSTNESSIMAGES;
 
     static {
-        Layout layout = __struct(
+        var layout = __struct(
             __member(4),
             __member(POINTER_SIZE),
             __member(4),
@@ -80,30 +79,25 @@ public class VkPhysicalDevicePipelineRobustnessProperties extends Struct<VkPhysi
      * <p>The created instance holds a strong reference to the container object.</p>
      */
     public VkPhysicalDevicePipelineRobustnessProperties(ByteBuffer container) {
-        super(memAddress(container), __checkContainer(container, SIZEOF));
+        __checkContainer(container, SIZEOF);
+        super(memAddress(container), container);
     }
 
     @Override
     public int sizeof() { return SIZEOF; }
 
     /** @return the value of the {@code sType} field. */
-    @NativeType("VkStructureType")
-    public int sType() { return nsType(address()); }
+    public @NativeType("VkStructureType") int sType() { return nsType(address()); }
     /** @return the value of the {@code pNext} field. */
-    @NativeType("void *")
-    public long pNext() { return npNext(address()); }
+    public @NativeType("void *") long pNext() { return npNext(address()); }
     /** @return the value of the {@code defaultRobustnessStorageBuffers} field. */
-    @NativeType("VkPipelineRobustnessBufferBehavior")
-    public int defaultRobustnessStorageBuffers() { return ndefaultRobustnessStorageBuffers(address()); }
+    public @NativeType("VkPipelineRobustnessBufferBehavior") int defaultRobustnessStorageBuffers() { return ndefaultRobustnessStorageBuffers(address()); }
     /** @return the value of the {@code defaultRobustnessUniformBuffers} field. */
-    @NativeType("VkPipelineRobustnessBufferBehavior")
-    public int defaultRobustnessUniformBuffers() { return ndefaultRobustnessUniformBuffers(address()); }
+    public @NativeType("VkPipelineRobustnessBufferBehavior") int defaultRobustnessUniformBuffers() { return ndefaultRobustnessUniformBuffers(address()); }
     /** @return the value of the {@code defaultRobustnessVertexInputs} field. */
-    @NativeType("VkPipelineRobustnessBufferBehavior")
-    public int defaultRobustnessVertexInputs() { return ndefaultRobustnessVertexInputs(address()); }
+    public @NativeType("VkPipelineRobustnessBufferBehavior") int defaultRobustnessVertexInputs() { return ndefaultRobustnessVertexInputs(address()); }
     /** @return the value of the {@code defaultRobustnessImages} field. */
-    @NativeType("VkPipelineRobustnessImageBehavior")
-    public int defaultRobustnessImages() { return ndefaultRobustnessImages(address()); }
+    public @NativeType("VkPipelineRobustnessImageBehavior") int defaultRobustnessImages() { return ndefaultRobustnessImages(address()); }
 
     /** Sets the specified value to the {@code sType} field. */
     public VkPhysicalDevicePipelineRobustnessProperties sType(@NativeType("VkStructureType") int value) { nsType(address(), value); return this; }
@@ -119,7 +113,6 @@ public class VkPhysicalDevicePipelineRobustnessProperties extends Struct<VkPhysi
     ) {
         sType(sType);
         pNext(pNext);
-
         return this;
     }
 
@@ -149,7 +142,7 @@ public class VkPhysicalDevicePipelineRobustnessProperties extends Struct<VkPhysi
 
     /** Returns a new {@code VkPhysicalDevicePipelineRobustnessProperties} instance allocated with {@link BufferUtils}. */
     public static VkPhysicalDevicePipelineRobustnessProperties create() {
-        ByteBuffer container = BufferUtils.createByteBuffer(SIZEOF);
+        var container = BufferUtils.createByteBuffer(SIZEOF);
         return new VkPhysicalDevicePipelineRobustnessProperties(memAddress(container), container);
     }
 
@@ -187,7 +180,7 @@ public class VkPhysicalDevicePipelineRobustnessProperties extends Struct<VkPhysi
      * @param capacity the buffer capacity
      */
     public static VkPhysicalDevicePipelineRobustnessProperties.Buffer create(int capacity) {
-        ByteBuffer container = __create(capacity, SIZEOF);
+        var container = __create(capacity, SIZEOF);
         return new Buffer(memAddress(container), container, -1, 0, capacity, capacity);
     }
 
@@ -246,17 +239,17 @@ public class VkPhysicalDevicePipelineRobustnessProperties extends Struct<VkPhysi
 
     // -----------------------------------
 
-    /** Unsafe version of {@link #sType}. */
+    /** Unsafe version of {@link #sType() sType}. */
     public static int nsType(long struct) { return memGetInt(struct + VkPhysicalDevicePipelineRobustnessProperties.STYPE); }
-    /** Unsafe version of {@link #pNext}. */
+    /** Unsafe version of {@link #pNext() pNext}. */
     public static long npNext(long struct) { return memGetAddress(struct + VkPhysicalDevicePipelineRobustnessProperties.PNEXT); }
-    /** Unsafe version of {@link #defaultRobustnessStorageBuffers}. */
+    /** Unsafe version of {@link #defaultRobustnessStorageBuffers() defaultRobustnessStorageBuffers}. */
     public static int ndefaultRobustnessStorageBuffers(long struct) { return memGetInt(struct + VkPhysicalDevicePipelineRobustnessProperties.DEFAULTROBUSTNESSSTORAGEBUFFERS); }
-    /** Unsafe version of {@link #defaultRobustnessUniformBuffers}. */
+    /** Unsafe version of {@link #defaultRobustnessUniformBuffers() defaultRobustnessUniformBuffers}. */
     public static int ndefaultRobustnessUniformBuffers(long struct) { return memGetInt(struct + VkPhysicalDevicePipelineRobustnessProperties.DEFAULTROBUSTNESSUNIFORMBUFFERS); }
-    /** Unsafe version of {@link #defaultRobustnessVertexInputs}. */
+    /** Unsafe version of {@link #defaultRobustnessVertexInputs() defaultRobustnessVertexInputs}. */
     public static int ndefaultRobustnessVertexInputs(long struct) { return memGetInt(struct + VkPhysicalDevicePipelineRobustnessProperties.DEFAULTROBUSTNESSVERTEXINPUTS); }
-    /** Unsafe version of {@link #defaultRobustnessImages}. */
+    /** Unsafe version of {@link #defaultRobustnessImages() defaultRobustnessImages}. */
     public static int ndefaultRobustnessImages(long struct) { return memGetInt(struct + VkPhysicalDevicePipelineRobustnessProperties.DEFAULTROBUSTNESSIMAGES); }
 
     /** Unsafe version of {@link #sType(int) sType}. */
@@ -308,23 +301,17 @@ public class VkPhysicalDevicePipelineRobustnessProperties extends Struct<VkPhysi
         }
 
         /** @return the value of the {@code sType} field. */
-        @NativeType("VkStructureType")
-        public int sType() { return VkPhysicalDevicePipelineRobustnessProperties.nsType(address()); }
+        public @NativeType("VkStructureType") int sType() { return VkPhysicalDevicePipelineRobustnessProperties.nsType(address()); }
         /** @return the value of the {@code pNext} field. */
-        @NativeType("void *")
-        public long pNext() { return VkPhysicalDevicePipelineRobustnessProperties.npNext(address()); }
+        public @NativeType("void *") long pNext() { return VkPhysicalDevicePipelineRobustnessProperties.npNext(address()); }
         /** @return the value of the {@code defaultRobustnessStorageBuffers} field. */
-        @NativeType("VkPipelineRobustnessBufferBehavior")
-        public int defaultRobustnessStorageBuffers() { return VkPhysicalDevicePipelineRobustnessProperties.ndefaultRobustnessStorageBuffers(address()); }
+        public @NativeType("VkPipelineRobustnessBufferBehavior") int defaultRobustnessStorageBuffers() { return VkPhysicalDevicePipelineRobustnessProperties.ndefaultRobustnessStorageBuffers(address()); }
         /** @return the value of the {@code defaultRobustnessUniformBuffers} field. */
-        @NativeType("VkPipelineRobustnessBufferBehavior")
-        public int defaultRobustnessUniformBuffers() { return VkPhysicalDevicePipelineRobustnessProperties.ndefaultRobustnessUniformBuffers(address()); }
+        public @NativeType("VkPipelineRobustnessBufferBehavior") int defaultRobustnessUniformBuffers() { return VkPhysicalDevicePipelineRobustnessProperties.ndefaultRobustnessUniformBuffers(address()); }
         /** @return the value of the {@code defaultRobustnessVertexInputs} field. */
-        @NativeType("VkPipelineRobustnessBufferBehavior")
-        public int defaultRobustnessVertexInputs() { return VkPhysicalDevicePipelineRobustnessProperties.ndefaultRobustnessVertexInputs(address()); }
+        public @NativeType("VkPipelineRobustnessBufferBehavior") int defaultRobustnessVertexInputs() { return VkPhysicalDevicePipelineRobustnessProperties.ndefaultRobustnessVertexInputs(address()); }
         /** @return the value of the {@code defaultRobustnessImages} field. */
-        @NativeType("VkPipelineRobustnessImageBehavior")
-        public int defaultRobustnessImages() { return VkPhysicalDevicePipelineRobustnessProperties.ndefaultRobustnessImages(address()); }
+        public @NativeType("VkPipelineRobustnessImageBehavior") int defaultRobustnessImages() { return VkPhysicalDevicePipelineRobustnessProperties.ndefaultRobustnessImages(address()); }
 
         /** Sets the specified value to the {@code sType} field. */
         public VkPhysicalDevicePipelineRobustnessProperties.Buffer sType(@NativeType("VkStructureType") int value) { VkPhysicalDevicePipelineRobustnessProperties.nsType(address(), value); return this; }

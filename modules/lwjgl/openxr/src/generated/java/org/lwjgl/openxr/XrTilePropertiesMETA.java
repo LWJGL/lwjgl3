@@ -13,7 +13,6 @@ import org.lwjgl.*;
 import org.lwjgl.system.*;
 
 import static org.lwjgl.system.MemoryUtil.*;
-import static org.lwjgl.system.MemoryStack.*;
 
 /**
  * <pre><code>
@@ -46,7 +45,7 @@ public class XrTilePropertiesMETA extends Struct<XrTilePropertiesMETA> implement
         XrExtent2Di.createSafe(NULL);
         XrOffset2Di.createSafe(NULL);
 
-        Layout layout = __struct(
+        var layout = __struct(
             __member(4),
             __member(POINTER_SIZE),
             __member(XrExtent3DiMETA.SIZEOF, XrExtent3DiMETA.ALIGNOF),
@@ -80,18 +79,17 @@ public class XrTilePropertiesMETA extends Struct<XrTilePropertiesMETA> implement
      * <p>The created instance holds a strong reference to the container object.</p>
      */
     public XrTilePropertiesMETA(ByteBuffer container) {
-        super(memAddress(container), __checkContainer(container, SIZEOF));
+        __checkContainer(container, SIZEOF);
+        super(memAddress(container), container);
     }
 
     @Override
     public int sizeof() { return SIZEOF; }
 
     /** @return the value of the {@code type} field. */
-    @NativeType("XrStructureType")
-    public int type() { return ntype(address()); }
+    public @NativeType("XrStructureType") int type() { return ntype(address()); }
     /** @return the value of the {@code next} field. */
-    @NativeType("void *")
-    public long next() { return nnext(address()); }
+    public @NativeType("void *") long next() { return nnext(address()); }
     /** @return a {@link XrExtent3DiMETA} view of the {@code tileDimensions} field. */
     public XrExtent3DiMETA tileDimensions() { return ntileDimensions(address()); }
     /** @return a {@link XrExtent2Di} view of the {@code apronDimensions} field. */
@@ -131,7 +129,6 @@ public class XrTilePropertiesMETA extends Struct<XrTilePropertiesMETA> implement
         tileDimensions(tileDimensions);
         apronDimensions(apronDimensions);
         origin(origin);
-
         return this;
     }
 
@@ -161,7 +158,7 @@ public class XrTilePropertiesMETA extends Struct<XrTilePropertiesMETA> implement
 
     /** Returns a new {@code XrTilePropertiesMETA} instance allocated with {@link BufferUtils}. */
     public static XrTilePropertiesMETA create() {
-        ByteBuffer container = BufferUtils.createByteBuffer(SIZEOF);
+        var container = BufferUtils.createByteBuffer(SIZEOF);
         return new XrTilePropertiesMETA(memAddress(container), container);
     }
 
@@ -199,7 +196,7 @@ public class XrTilePropertiesMETA extends Struct<XrTilePropertiesMETA> implement
      * @param capacity the buffer capacity
      */
     public static XrTilePropertiesMETA.Buffer create(int capacity) {
-        ByteBuffer container = __create(capacity, SIZEOF);
+        var container = __create(capacity, SIZEOF);
         return new Buffer(memAddress(container), container, -1, 0, capacity, capacity);
     }
 
@@ -258,15 +255,15 @@ public class XrTilePropertiesMETA extends Struct<XrTilePropertiesMETA> implement
 
     // -----------------------------------
 
-    /** Unsafe version of {@link #type}. */
+    /** Unsafe version of {@link #type() type}. */
     public static int ntype(long struct) { return memGetInt(struct + XrTilePropertiesMETA.TYPE); }
-    /** Unsafe version of {@link #next}. */
+    /** Unsafe version of {@link #next() next}. */
     public static long nnext(long struct) { return memGetAddress(struct + XrTilePropertiesMETA.NEXT); }
-    /** Unsafe version of {@link #tileDimensions}. */
+    /** Unsafe version of {@link #tileDimensions() tileDimensions}. */
     public static XrExtent3DiMETA ntileDimensions(long struct) { return XrExtent3DiMETA.create(struct + XrTilePropertiesMETA.TILEDIMENSIONS); }
-    /** Unsafe version of {@link #apronDimensions}. */
+    /** Unsafe version of {@link #apronDimensions() apronDimensions}. */
     public static XrExtent2Di napronDimensions(long struct) { return XrExtent2Di.create(struct + XrTilePropertiesMETA.APRONDIMENSIONS); }
-    /** Unsafe version of {@link #origin}. */
+    /** Unsafe version of {@link #origin() origin}. */
     public static XrOffset2Di norigin(long struct) { return XrOffset2Di.create(struct + XrTilePropertiesMETA.ORIGIN); }
 
     /** Unsafe version of {@link #type(int) type}. */
@@ -324,11 +321,9 @@ public class XrTilePropertiesMETA extends Struct<XrTilePropertiesMETA> implement
         }
 
         /** @return the value of the {@code type} field. */
-        @NativeType("XrStructureType")
-        public int type() { return XrTilePropertiesMETA.ntype(address()); }
+        public @NativeType("XrStructureType") int type() { return XrTilePropertiesMETA.ntype(address()); }
         /** @return the value of the {@code next} field. */
-        @NativeType("void *")
-        public long next() { return XrTilePropertiesMETA.nnext(address()); }
+        public @NativeType("void *") long next() { return XrTilePropertiesMETA.nnext(address()); }
         /** @return a {@link XrExtent3DiMETA} view of the {@code tileDimensions} field. */
         public XrExtent3DiMETA tileDimensions() { return XrTilePropertiesMETA.ntileDimensions(address()); }
         /** @return a {@link XrExtent2Di} view of the {@code apronDimensions} field. */

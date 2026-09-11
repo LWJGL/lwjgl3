@@ -10,11 +10,8 @@ import org.jspecify.annotations.*;
 import java.nio.*;
 
 import org.lwjgl.*;
-
 import org.lwjgl.system.*;
 
-import static org.lwjgl.system.Checks.*;
-import static org.lwjgl.system.JNI.*;
 import static org.lwjgl.system.MemoryStack.*;
 import static org.lwjgl.system.MemoryUtil.*;
 
@@ -87,8 +84,7 @@ public class GL45 extends GL44 {
     }
 
     /** {@code void glCreateTransformFeedbacks(GLsizei n, GLuint * ids)} */
-    @NativeType("void")
-    public static int glCreateTransformFeedbacks() {
+    public static @NativeType("void") int glCreateTransformFeedbacks() {
         return GL45C.glCreateTransformFeedbacks();
     }
 
@@ -119,8 +115,7 @@ public class GL45 extends GL44 {
     }
 
     /** {@code void glGetTransformFeedbackiv(GLuint xfb, GLenum pname, GLint * param)} */
-    @NativeType("void")
-    public static int glGetTransformFeedbacki(@NativeType("GLuint") int xfb, @NativeType("GLenum") int pname) {
+    public static @NativeType("void") int glGetTransformFeedbacki(@NativeType("GLuint") int xfb, @NativeType("GLenum") int pname) {
         return GL45C.glGetTransformFeedbacki(xfb, pname);
     }
 
@@ -137,8 +132,7 @@ public class GL45 extends GL44 {
     }
 
     /** {@code void glGetTransformFeedbacki_v(GLuint xfb, GLenum pname, GLuint index, GLint * param)} */
-    @NativeType("void")
-    public static int glGetTransformFeedbacki(@NativeType("GLuint") int xfb, @NativeType("GLenum") int pname, @NativeType("GLuint") int index) {
+    public static @NativeType("void") int glGetTransformFeedbacki(@NativeType("GLuint") int xfb, @NativeType("GLenum") int pname, @NativeType("GLuint") int index) {
         return GL45C.glGetTransformFeedbacki(xfb, pname, index);
     }
 
@@ -155,8 +149,7 @@ public class GL45 extends GL44 {
     }
 
     /** {@code void glGetTransformFeedbacki64_v(GLuint xfb, GLenum pname, GLuint index, GLint64 * param)} */
-    @NativeType("void")
-    public static long glGetTransformFeedbacki64(@NativeType("GLuint") int xfb, @NativeType("GLenum") int pname, @NativeType("GLuint") int index) {
+    public static @NativeType("void") long glGetTransformFeedbacki64(@NativeType("GLuint") int xfb, @NativeType("GLenum") int pname, @NativeType("GLuint") int index) {
         return GL45C.glGetTransformFeedbacki64(xfb, pname, index);
     }
 
@@ -173,8 +166,7 @@ public class GL45 extends GL44 {
     }
 
     /** {@code void glCreateBuffers(GLsizei n, GLuint * buffers)} */
-    @NativeType("void")
-    public static int glCreateBuffers() {
+    public static @NativeType("void") int glCreateBuffers() {
         return GL45C.glCreateBuffers();
     }
 
@@ -309,22 +301,22 @@ public class GL45 extends GL44 {
     }
 
     /** {@code void glClearNamedBufferData(GLuint buffer, GLenum internalformat, GLenum format, GLenum type, void const * data)} */
-    public static void glClearNamedBufferData(@NativeType("GLuint") int buffer, @NativeType("GLenum") int internalformat, @NativeType("GLenum") int format, @NativeType("GLenum") int type, @NativeType("void const *") @Nullable ByteBuffer data) {
+    public static void glClearNamedBufferData(@NativeType("GLuint") int buffer, @NativeType("GLenum") int internalformat, @NativeType("GLenum") int format, @NativeType("GLenum") int type, @Nullable @NativeType("void const *") ByteBuffer data) {
         GL45C.glClearNamedBufferData(buffer, internalformat, format, type, data);
     }
 
     /** {@code void glClearNamedBufferData(GLuint buffer, GLenum internalformat, GLenum format, GLenum type, void const * data)} */
-    public static void glClearNamedBufferData(@NativeType("GLuint") int buffer, @NativeType("GLenum") int internalformat, @NativeType("GLenum") int format, @NativeType("GLenum") int type, @NativeType("void const *") @Nullable ShortBuffer data) {
+    public static void glClearNamedBufferData(@NativeType("GLuint") int buffer, @NativeType("GLenum") int internalformat, @NativeType("GLenum") int format, @NativeType("GLenum") int type, @Nullable @NativeType("void const *") ShortBuffer data) {
         GL45C.glClearNamedBufferData(buffer, internalformat, format, type, data);
     }
 
     /** {@code void glClearNamedBufferData(GLuint buffer, GLenum internalformat, GLenum format, GLenum type, void const * data)} */
-    public static void glClearNamedBufferData(@NativeType("GLuint") int buffer, @NativeType("GLenum") int internalformat, @NativeType("GLenum") int format, @NativeType("GLenum") int type, @NativeType("void const *") @Nullable IntBuffer data) {
+    public static void glClearNamedBufferData(@NativeType("GLuint") int buffer, @NativeType("GLenum") int internalformat, @NativeType("GLenum") int format, @NativeType("GLenum") int type, @Nullable @NativeType("void const *") IntBuffer data) {
         GL45C.glClearNamedBufferData(buffer, internalformat, format, type, data);
     }
 
     /** {@code void glClearNamedBufferData(GLuint buffer, GLenum internalformat, GLenum format, GLenum type, void const * data)} */
-    public static void glClearNamedBufferData(@NativeType("GLuint") int buffer, @NativeType("GLenum") int internalformat, @NativeType("GLenum") int format, @NativeType("GLenum") int type, @NativeType("void const *") @Nullable FloatBuffer data) {
+    public static void glClearNamedBufferData(@NativeType("GLuint") int buffer, @NativeType("GLenum") int internalformat, @NativeType("GLenum") int format, @NativeType("GLenum") int type, @Nullable @NativeType("void const *") FloatBuffer data) {
         GL45C.glClearNamedBufferData(buffer, internalformat, format, type, data);
     }
 
@@ -336,22 +328,22 @@ public class GL45 extends GL44 {
     }
 
     /** {@code void glClearNamedBufferSubData(GLuint buffer, GLenum internalformat, GLintptr offset, GLsizeiptr size, GLenum format, GLenum type, void const * data)} */
-    public static void glClearNamedBufferSubData(@NativeType("GLuint") int buffer, @NativeType("GLenum") int internalformat, @NativeType("GLintptr") long offset, @NativeType("GLsizeiptr") long size, @NativeType("GLenum") int format, @NativeType("GLenum") int type, @NativeType("void const *") @Nullable ByteBuffer data) {
+    public static void glClearNamedBufferSubData(@NativeType("GLuint") int buffer, @NativeType("GLenum") int internalformat, @NativeType("GLintptr") long offset, @NativeType("GLsizeiptr") long size, @NativeType("GLenum") int format, @NativeType("GLenum") int type, @Nullable @NativeType("void const *") ByteBuffer data) {
         GL45C.glClearNamedBufferSubData(buffer, internalformat, offset, size, format, type, data);
     }
 
     /** {@code void glClearNamedBufferSubData(GLuint buffer, GLenum internalformat, GLintptr offset, GLsizeiptr size, GLenum format, GLenum type, void const * data)} */
-    public static void glClearNamedBufferSubData(@NativeType("GLuint") int buffer, @NativeType("GLenum") int internalformat, @NativeType("GLintptr") long offset, @NativeType("GLsizeiptr") long size, @NativeType("GLenum") int format, @NativeType("GLenum") int type, @NativeType("void const *") @Nullable ShortBuffer data) {
+    public static void glClearNamedBufferSubData(@NativeType("GLuint") int buffer, @NativeType("GLenum") int internalformat, @NativeType("GLintptr") long offset, @NativeType("GLsizeiptr") long size, @NativeType("GLenum") int format, @NativeType("GLenum") int type, @Nullable @NativeType("void const *") ShortBuffer data) {
         GL45C.glClearNamedBufferSubData(buffer, internalformat, offset, size, format, type, data);
     }
 
     /** {@code void glClearNamedBufferSubData(GLuint buffer, GLenum internalformat, GLintptr offset, GLsizeiptr size, GLenum format, GLenum type, void const * data)} */
-    public static void glClearNamedBufferSubData(@NativeType("GLuint") int buffer, @NativeType("GLenum") int internalformat, @NativeType("GLintptr") long offset, @NativeType("GLsizeiptr") long size, @NativeType("GLenum") int format, @NativeType("GLenum") int type, @NativeType("void const *") @Nullable IntBuffer data) {
+    public static void glClearNamedBufferSubData(@NativeType("GLuint") int buffer, @NativeType("GLenum") int internalformat, @NativeType("GLintptr") long offset, @NativeType("GLsizeiptr") long size, @NativeType("GLenum") int format, @NativeType("GLenum") int type, @Nullable @NativeType("void const *") IntBuffer data) {
         GL45C.glClearNamedBufferSubData(buffer, internalformat, offset, size, format, type, data);
     }
 
     /** {@code void glClearNamedBufferSubData(GLuint buffer, GLenum internalformat, GLintptr offset, GLsizeiptr size, GLenum format, GLenum type, void const * data)} */
-    public static void glClearNamedBufferSubData(@NativeType("GLuint") int buffer, @NativeType("GLenum") int internalformat, @NativeType("GLintptr") long offset, @NativeType("GLsizeiptr") long size, @NativeType("GLenum") int format, @NativeType("GLenum") int type, @NativeType("void const *") @Nullable FloatBuffer data) {
+    public static void glClearNamedBufferSubData(@NativeType("GLuint") int buffer, @NativeType("GLenum") int internalformat, @NativeType("GLintptr") long offset, @NativeType("GLsizeiptr") long size, @NativeType("GLenum") int format, @NativeType("GLenum") int type, @Nullable @NativeType("void const *") FloatBuffer data) {
         GL45C.glClearNamedBufferSubData(buffer, internalformat, offset, size, format, type, data);
     }
 
@@ -363,20 +355,17 @@ public class GL45 extends GL44 {
     }
 
     /** {@code void * glMapNamedBuffer(GLuint buffer, GLenum access)} */
-    @NativeType("void *")
-    public static @Nullable ByteBuffer glMapNamedBuffer(@NativeType("GLuint") int buffer, @NativeType("GLenum") int access) {
+    public static @Nullable @NativeType("void *") ByteBuffer glMapNamedBuffer(@NativeType("GLuint") int buffer, @NativeType("GLenum") int access) {
         return GL45C.glMapNamedBuffer(buffer, access);
     }
 
     /** {@code void * glMapNamedBuffer(GLuint buffer, GLenum access)} */
-    @NativeType("void *")
-    public static @Nullable ByteBuffer glMapNamedBuffer(@NativeType("GLuint") int buffer, @NativeType("GLenum") int access, @Nullable ByteBuffer old_buffer) {
+    public static @Nullable @NativeType("void *") ByteBuffer glMapNamedBuffer(@NativeType("GLuint") int buffer, @NativeType("GLenum") int access, @Nullable ByteBuffer old_buffer) {
         return GL45C.glMapNamedBuffer(buffer, access, old_buffer);
     }
 
     /** {@code void * glMapNamedBuffer(GLuint buffer, GLenum access)} */
-    @NativeType("void *")
-    public static @Nullable ByteBuffer glMapNamedBuffer(@NativeType("GLuint") int buffer, @NativeType("GLenum") int access, long length, @Nullable ByteBuffer old_buffer) {
+    public static @Nullable @NativeType("void *") ByteBuffer glMapNamedBuffer(@NativeType("GLuint") int buffer, @NativeType("GLenum") int access, long length, @Nullable ByteBuffer old_buffer) {
         return GL45C.glMapNamedBuffer(buffer, access, length, old_buffer);
     }
 
@@ -388,22 +377,19 @@ public class GL45 extends GL44 {
     }
 
     /** {@code void * glMapNamedBufferRange(GLuint buffer, GLintptr offset, GLsizeiptr length, GLbitfield access)} */
-    @NativeType("void *")
-    public static @Nullable ByteBuffer glMapNamedBufferRange(@NativeType("GLuint") int buffer, @NativeType("GLintptr") long offset, @NativeType("GLsizeiptr") long length, @NativeType("GLbitfield") int access) {
+    public static @Nullable @NativeType("void *") ByteBuffer glMapNamedBufferRange(@NativeType("GLuint") int buffer, @NativeType("GLintptr") long offset, @NativeType("GLsizeiptr") long length, @NativeType("GLbitfield") int access) {
         return GL45C.glMapNamedBufferRange(buffer, offset, length, access);
     }
 
     /** {@code void * glMapNamedBufferRange(GLuint buffer, GLintptr offset, GLsizeiptr length, GLbitfield access)} */
-    @NativeType("void *")
-    public static @Nullable ByteBuffer glMapNamedBufferRange(@NativeType("GLuint") int buffer, @NativeType("GLintptr") long offset, @NativeType("GLsizeiptr") long length, @NativeType("GLbitfield") int access, @Nullable ByteBuffer old_buffer) {
+    public static @Nullable @NativeType("void *") ByteBuffer glMapNamedBufferRange(@NativeType("GLuint") int buffer, @NativeType("GLintptr") long offset, @NativeType("GLsizeiptr") long length, @NativeType("GLbitfield") int access, @Nullable ByteBuffer old_buffer) {
         return GL45C.glMapNamedBufferRange(buffer, offset, length, access, old_buffer);
     }
 
     // --- [ glUnmapNamedBuffer ] ---
 
     /** {@code GLboolean glUnmapNamedBuffer(GLuint buffer)} */
-    @NativeType("GLboolean")
-    public static boolean glUnmapNamedBuffer(@NativeType("GLuint") int buffer) {
+    public static @NativeType("GLboolean") boolean glUnmapNamedBuffer(@NativeType("GLuint") int buffer) {
         return GL45C.glUnmapNamedBuffer(buffer);
     }
 
@@ -427,8 +413,7 @@ public class GL45 extends GL44 {
     }
 
     /** {@code void glGetNamedBufferParameteriv(GLuint buffer, GLenum pname, GLint * params)} */
-    @NativeType("void")
-    public static int glGetNamedBufferParameteri(@NativeType("GLuint") int buffer, @NativeType("GLenum") int pname) {
+    public static @NativeType("void") int glGetNamedBufferParameteri(@NativeType("GLuint") int buffer, @NativeType("GLenum") int pname) {
         return GL45C.glGetNamedBufferParameteri(buffer, pname);
     }
 
@@ -445,8 +430,7 @@ public class GL45 extends GL44 {
     }
 
     /** {@code void glGetNamedBufferParameteri64v(GLuint buffer, GLenum pname, GLint64 * params)} */
-    @NativeType("void")
-    public static long glGetNamedBufferParameteri64(@NativeType("GLuint") int buffer, @NativeType("GLenum") int pname) {
+    public static @NativeType("void") long glGetNamedBufferParameteri64(@NativeType("GLuint") int buffer, @NativeType("GLenum") int pname) {
         return GL45C.glGetNamedBufferParameteri64(buffer, pname);
     }
 
@@ -463,8 +447,7 @@ public class GL45 extends GL44 {
     }
 
     /** {@code void glGetNamedBufferPointerv(GLuint buffer, GLenum pname, void ** params)} */
-    @NativeType("void")
-    public static long glGetNamedBufferPointer(@NativeType("GLuint") int buffer, @NativeType("GLenum") int pname) {
+    public static @NativeType("void") long glGetNamedBufferPointer(@NativeType("GLuint") int buffer, @NativeType("GLenum") int pname) {
         return GL45C.glGetNamedBufferPointer(buffer, pname);
     }
 
@@ -518,8 +501,7 @@ public class GL45 extends GL44 {
     }
 
     /** {@code void glCreateFramebuffers(GLsizei n, GLuint * framebuffers)} */
-    @NativeType("void")
-    public static int glCreateFramebuffers() {
+    public static @NativeType("void") int glCreateFramebuffers() {
         return GL45C.glCreateFramebuffers();
     }
 
@@ -669,8 +651,7 @@ public class GL45 extends GL44 {
     // --- [ glCheckNamedFramebufferStatus ] ---
 
     /** {@code GLenum glCheckNamedFramebufferStatus(GLuint framebuffer, GLenum target)} */
-    @NativeType("GLenum")
-    public static int glCheckNamedFramebufferStatus(@NativeType("GLuint") int framebuffer, @NativeType("GLenum") int target) {
+    public static @NativeType("GLenum") int glCheckNamedFramebufferStatus(@NativeType("GLuint") int framebuffer, @NativeType("GLenum") int target) {
         return GL45C.glCheckNamedFramebufferStatus(framebuffer, target);
     }
 
@@ -687,8 +668,7 @@ public class GL45 extends GL44 {
     }
 
     /** {@code void glGetNamedFramebufferParameteriv(GLuint framebuffer, GLenum pname, GLint * params)} */
-    @NativeType("void")
-    public static int glGetNamedFramebufferParameteri(@NativeType("GLuint") int framebuffer, @NativeType("GLenum") int pname) {
+    public static @NativeType("void") int glGetNamedFramebufferParameteri(@NativeType("GLuint") int framebuffer, @NativeType("GLenum") int pname) {
         return GL45C.glGetNamedFramebufferParameteri(framebuffer, pname);
     }
 
@@ -705,8 +685,7 @@ public class GL45 extends GL44 {
     }
 
     /** {@code void glGetNamedFramebufferAttachmentParameteriv(GLuint framebuffer, GLenum attachment, GLenum pname, GLint * params)} */
-    @NativeType("void")
-    public static int glGetNamedFramebufferAttachmentParameteri(@NativeType("GLuint") int framebuffer, @NativeType("GLenum") int attachment, @NativeType("GLenum") int pname) {
+    public static @NativeType("void") int glGetNamedFramebufferAttachmentParameteri(@NativeType("GLuint") int framebuffer, @NativeType("GLenum") int attachment, @NativeType("GLenum") int pname) {
         return GL45C.glGetNamedFramebufferAttachmentParameteri(framebuffer, attachment, pname);
     }
 
@@ -723,8 +702,7 @@ public class GL45 extends GL44 {
     }
 
     /** {@code void glCreateRenderbuffers(GLsizei n, GLuint * renderbuffers)} */
-    @NativeType("void")
-    public static int glCreateRenderbuffers() {
+    public static @NativeType("void") int glCreateRenderbuffers() {
         return GL45C.glCreateRenderbuffers();
     }
 
@@ -755,8 +733,7 @@ public class GL45 extends GL44 {
     }
 
     /** {@code void glGetNamedRenderbufferParameteriv(GLuint renderbuffer, GLenum pname, GLint * params)} */
-    @NativeType("void")
-    public static int glGetNamedRenderbufferParameteri(@NativeType("GLuint") int renderbuffer, @NativeType("GLenum") int pname) {
+    public static @NativeType("void") int glGetNamedRenderbufferParameteri(@NativeType("GLuint") int renderbuffer, @NativeType("GLenum") int pname) {
         return GL45C.glGetNamedRenderbufferParameteri(renderbuffer, pname);
     }
 
@@ -773,8 +750,7 @@ public class GL45 extends GL44 {
     }
 
     /** {@code void glCreateTextures(GLenum target, GLsizei n, GLuint * textures)} */
-    @NativeType("void")
-    public static int glCreateTextures(@NativeType("GLenum") int target) {
+    public static @NativeType("void") int glCreateTextures(@NativeType("GLenum") int target) {
         return GL45C.glCreateTextures(target);
     }
 
@@ -1163,8 +1139,7 @@ public class GL45 extends GL44 {
     }
 
     /** {@code void glGetTextureLevelParameterfv(GLuint texture, GLint level, GLenum pname, GLfloat * params)} */
-    @NativeType("void")
-    public static float glGetTextureLevelParameterf(@NativeType("GLuint") int texture, @NativeType("GLint") int level, @NativeType("GLenum") int pname) {
+    public static @NativeType("void") float glGetTextureLevelParameterf(@NativeType("GLuint") int texture, @NativeType("GLint") int level, @NativeType("GLenum") int pname) {
         return GL45C.glGetTextureLevelParameterf(texture, level, pname);
     }
 
@@ -1181,8 +1156,7 @@ public class GL45 extends GL44 {
     }
 
     /** {@code void glGetTextureLevelParameteriv(GLuint texture, GLint level, GLenum pname, GLint * params)} */
-    @NativeType("void")
-    public static int glGetTextureLevelParameteri(@NativeType("GLuint") int texture, @NativeType("GLint") int level, @NativeType("GLenum") int pname) {
+    public static @NativeType("void") int glGetTextureLevelParameteri(@NativeType("GLuint") int texture, @NativeType("GLint") int level, @NativeType("GLenum") int pname) {
         return GL45C.glGetTextureLevelParameteri(texture, level, pname);
     }
 
@@ -1199,8 +1173,7 @@ public class GL45 extends GL44 {
     }
 
     /** {@code void glGetTextureParameterfv(GLuint texture, GLenum pname, GLfloat * params)} */
-    @NativeType("void")
-    public static float glGetTextureParameterf(@NativeType("GLuint") int texture, @NativeType("GLenum") int pname) {
+    public static @NativeType("void") float glGetTextureParameterf(@NativeType("GLuint") int texture, @NativeType("GLenum") int pname) {
         return GL45C.glGetTextureParameterf(texture, pname);
     }
 
@@ -1217,8 +1190,7 @@ public class GL45 extends GL44 {
     }
 
     /** {@code void glGetTextureParameterIiv(GLuint texture, GLenum pname, GLint * params)} */
-    @NativeType("void")
-    public static int glGetTextureParameterIi(@NativeType("GLuint") int texture, @NativeType("GLenum") int pname) {
+    public static @NativeType("void") int glGetTextureParameterIi(@NativeType("GLuint") int texture, @NativeType("GLenum") int pname) {
         return GL45C.glGetTextureParameterIi(texture, pname);
     }
 
@@ -1235,8 +1207,7 @@ public class GL45 extends GL44 {
     }
 
     /** {@code void glGetTextureParameterIuiv(GLuint texture, GLenum pname, GLuint * params)} */
-    @NativeType("void")
-    public static int glGetTextureParameterIui(@NativeType("GLuint") int texture, @NativeType("GLenum") int pname) {
+    public static @NativeType("void") int glGetTextureParameterIui(@NativeType("GLuint") int texture, @NativeType("GLenum") int pname) {
         return GL45C.glGetTextureParameterIui(texture, pname);
     }
 
@@ -1253,8 +1224,7 @@ public class GL45 extends GL44 {
     }
 
     /** {@code void glGetTextureParameteriv(GLuint texture, GLenum pname, GLint * params)} */
-    @NativeType("void")
-    public static int glGetTextureParameteri(@NativeType("GLuint") int texture, @NativeType("GLenum") int pname) {
+    public static @NativeType("void") int glGetTextureParameteri(@NativeType("GLuint") int texture, @NativeType("GLenum") int pname) {
         return GL45C.glGetTextureParameteri(texture, pname);
     }
 
@@ -1271,8 +1241,7 @@ public class GL45 extends GL44 {
     }
 
     /** {@code void glCreateVertexArrays(GLsizei n, GLuint * arrays)} */
-    @NativeType("void")
-    public static int glCreateVertexArrays() {
+    public static @NativeType("void") int glCreateVertexArrays() {
         return GL45C.glCreateVertexArrays();
     }
 
@@ -1312,7 +1281,7 @@ public class GL45 extends GL44 {
     }
 
     /** {@code void glVertexArrayVertexBuffers(GLuint vaobj, GLuint first, GLsizei count, GLuint const * buffers, GLintptr const * offsets, GLsizei const * strides)} */
-    public static void glVertexArrayVertexBuffers(@NativeType("GLuint") int vaobj, @NativeType("GLuint") int first, @NativeType("GLuint const *") @Nullable IntBuffer buffers, @NativeType("GLintptr const *") @Nullable PointerBuffer offsets, @NativeType("GLsizei const *") @Nullable IntBuffer strides) {
+    public static void glVertexArrayVertexBuffers(@NativeType("GLuint") int vaobj, @NativeType("GLuint") int first, @Nullable @NativeType("GLuint const *") IntBuffer buffers, @Nullable @NativeType("GLintptr const *") PointerBuffer offsets, @Nullable @NativeType("GLsizei const *") IntBuffer strides) {
         GL45C.glVertexArrayVertexBuffers(vaobj, first, buffers, offsets, strides);
     }
 
@@ -1364,8 +1333,7 @@ public class GL45 extends GL44 {
     }
 
     /** {@code void glGetVertexArrayiv(GLuint vaobj, GLenum pname, GLint * param)} */
-    @NativeType("void")
-    public static int glGetVertexArrayi(@NativeType("GLuint") int vaobj, @NativeType("GLenum") int pname) {
+    public static @NativeType("void") int glGetVertexArrayi(@NativeType("GLuint") int vaobj, @NativeType("GLenum") int pname) {
         return GL45C.glGetVertexArrayi(vaobj, pname);
     }
 
@@ -1382,8 +1350,7 @@ public class GL45 extends GL44 {
     }
 
     /** {@code void glGetVertexArrayIndexediv(GLuint vaobj, GLuint index, GLenum pname, GLint * param)} */
-    @NativeType("void")
-    public static int glGetVertexArrayIndexedi(@NativeType("GLuint") int vaobj, @NativeType("GLuint") int index, @NativeType("GLenum") int pname) {
+    public static @NativeType("void") int glGetVertexArrayIndexedi(@NativeType("GLuint") int vaobj, @NativeType("GLuint") int index, @NativeType("GLenum") int pname) {
         return GL45C.glGetVertexArrayIndexedi(vaobj, index, pname);
     }
 
@@ -1400,8 +1367,7 @@ public class GL45 extends GL44 {
     }
 
     /** {@code void glGetVertexArrayIndexed64iv(GLuint vaobj, GLuint index, GLenum pname, GLint64 * param)} */
-    @NativeType("void")
-    public static long glGetVertexArrayIndexed64i(@NativeType("GLuint") int vaobj, @NativeType("GLuint") int index, @NativeType("GLenum") int pname) {
+    public static @NativeType("void") long glGetVertexArrayIndexed64i(@NativeType("GLuint") int vaobj, @NativeType("GLuint") int index, @NativeType("GLenum") int pname) {
         return GL45C.glGetVertexArrayIndexed64i(vaobj, index, pname);
     }
 
@@ -1418,8 +1384,7 @@ public class GL45 extends GL44 {
     }
 
     /** {@code void glCreateSamplers(GLsizei n, GLuint * samplers)} */
-    @NativeType("void")
-    public static int glCreateSamplers() {
+    public static @NativeType("void") int glCreateSamplers() {
         return GL45C.glCreateSamplers();
     }
 
@@ -1436,8 +1401,7 @@ public class GL45 extends GL44 {
     }
 
     /** {@code void glCreateProgramPipelines(GLsizei n, GLuint * pipelines)} */
-    @NativeType("void")
-    public static int glCreateProgramPipelines() {
+    public static @NativeType("void") int glCreateProgramPipelines() {
         return GL45C.glCreateProgramPipelines();
     }
 
@@ -1454,8 +1418,7 @@ public class GL45 extends GL44 {
     }
 
     /** {@code void glCreateQueries(GLenum target, GLsizei n, GLuint * ids)} */
-    @NativeType("void")
-    public static int glCreateQueries(@NativeType("GLenum") int target) {
+    public static @NativeType("void") int glCreateQueries(@NativeType("GLenum") int target) {
         return GL45C.glCreateQueries(target);
     }
 
@@ -1578,8 +1541,7 @@ public class GL45 extends GL44 {
     // --- [ glGetGraphicsResetStatus ] ---
 
     /** {@code GLenum glGetGraphicsResetStatus(void)} */
-    @NativeType("GLenum")
-    public static int glGetGraphicsResetStatus() {
+    public static @NativeType("GLenum") int glGetGraphicsResetStatus() {
         return GL45C.glGetGraphicsResetStatus();
     }
 
@@ -1594,11 +1556,11 @@ public class GL45 extends GL44 {
     }
 
     /** {@code void glGetnMapdv(GLenum target, GLenum query, GLsizei bufSize, GLdouble * data)} */
-    @NativeType("void")
-    public static double glGetnMapd(@NativeType("GLenum") int target, @NativeType("GLenum") int query) {
-        MemoryStack stack = stackGet(); int stackPointer = stack.getPointer();
+    public static @NativeType("void") double glGetnMapd(@NativeType("GLenum") int target, @NativeType("GLenum") int query) {
+        var stack = stackGet();
+        var stackPointer = stack.getPointer();
         try {
-            DoubleBuffer data = stack.callocDouble(1);
+            var data = stack.callocDouble(1);
             nglGetnMapdv(target, query, 1, memAddress(data));
             return data.get(0);
         } finally {
@@ -1617,11 +1579,11 @@ public class GL45 extends GL44 {
     }
 
     /** {@code void glGetnMapfv(GLenum target, GLenum query, GLsizei bufSize, GLfloat * data)} */
-    @NativeType("void")
-    public static float glGetnMapf(@NativeType("GLenum") int target, @NativeType("GLenum") int query) {
-        MemoryStack stack = stackGet(); int stackPointer = stack.getPointer();
+    public static @NativeType("void") float glGetnMapf(@NativeType("GLenum") int target, @NativeType("GLenum") int query) {
+        var stack = stackGet();
+        var stackPointer = stack.getPointer();
         try {
-            FloatBuffer data = stack.callocFloat(1);
+            var data = stack.callocFloat(1);
             nglGetnMapfv(target, query, 1, memAddress(data));
             return data.get(0);
         } finally {
@@ -1640,11 +1602,11 @@ public class GL45 extends GL44 {
     }
 
     /** {@code void glGetnMapiv(GLenum target, GLenum query, GLsizei bufSize, GLint * data)} */
-    @NativeType("void")
-    public static int glGetnMapi(@NativeType("GLenum") int target, @NativeType("GLenum") int query) {
-        MemoryStack stack = stackGet(); int stackPointer = stack.getPointer();
+    public static @NativeType("void") int glGetnMapi(@NativeType("GLenum") int target, @NativeType("GLenum") int query) {
+        var stack = stackGet();
+        var stackPointer = stack.getPointer();
         try {
-            IntBuffer data = stack.callocInt(1);
+            var data = stack.callocInt(1);
             nglGetnMapiv(target, query, 1, memAddress(data));
             return data.get(0);
         } finally {
@@ -1817,12 +1779,12 @@ public class GL45 extends GL44 {
     public static native void nglGetnSeparableFilter(int target, int format, int type, int rowBufSize, long row, int columnBufSize, long column, long span);
 
     /** {@code void glGetnSeparableFilter(GLenum target, GLenum format, GLenum type, GLsizei rowBufSize, void * row, GLsizei columnBufSize, void * column, void * span)} */
-    public static void glGetnSeparableFilter(@NativeType("GLenum") int target, @NativeType("GLenum") int format, @NativeType("GLenum") int type, @NativeType("GLsizei") int rowBufSize, @NativeType("void *") long row, @NativeType("GLsizei") int columnBufSize, @NativeType("void *") long column, @NativeType("void *") @Nullable ByteBuffer span) {
+    public static void glGetnSeparableFilter(@NativeType("GLenum") int target, @NativeType("GLenum") int format, @NativeType("GLenum") int type, @NativeType("GLsizei") int rowBufSize, @NativeType("void *") long row, @NativeType("GLsizei") int columnBufSize, @NativeType("void *") long column, @Nullable @NativeType("void *") ByteBuffer span) {
         nglGetnSeparableFilter(target, format, type, rowBufSize, row, columnBufSize, column, memAddressSafe(span));
     }
 
     /** {@code void glGetnSeparableFilter(GLenum target, GLenum format, GLenum type, GLsizei rowBufSize, void * row, GLsizei columnBufSize, void * column, void * span)} */
-    public static void glGetnSeparableFilter(@NativeType("GLenum") int target, @NativeType("GLenum") int format, @NativeType("GLenum") int type, @NativeType("void *") ByteBuffer row, @NativeType("void *") ByteBuffer column, @NativeType("void *") @Nullable ByteBuffer span) {
+    public static void glGetnSeparableFilter(@NativeType("GLenum") int target, @NativeType("GLenum") int format, @NativeType("GLenum") int type, @NativeType("void *") ByteBuffer row, @NativeType("void *") ByteBuffer column, @Nullable @NativeType("void *") ByteBuffer span) {
         nglGetnSeparableFilter(target, format, type, row.remaining(), memAddress(row), column.remaining(), memAddress(column), memAddressSafe(span));
     }
 
@@ -1886,8 +1848,7 @@ public class GL45 extends GL44 {
     }
 
     /** {@code void glGetnUniformfv(GLuint program, GLint location, GLsizei bufSize, GLfloat * params)} */
-    @NativeType("void")
-    public static float glGetnUniformf(@NativeType("GLuint") int program, @NativeType("GLint") int location) {
+    public static @NativeType("void") float glGetnUniformf(@NativeType("GLuint") int program, @NativeType("GLint") int location) {
         return GL45C.glGetnUniformf(program, location);
     }
 
@@ -1904,8 +1865,7 @@ public class GL45 extends GL44 {
     }
 
     /** {@code void glGetnUniformdv(GLuint program, GLint location, GLsizei bufSize, GLdouble * params)} */
-    @NativeType("void")
-    public static double glGetnUniformd(@NativeType("GLuint") int program, @NativeType("GLint") int location) {
+    public static @NativeType("void") double glGetnUniformd(@NativeType("GLuint") int program, @NativeType("GLint") int location) {
         return GL45C.glGetnUniformd(program, location);
     }
 
@@ -1922,8 +1882,7 @@ public class GL45 extends GL44 {
     }
 
     /** {@code void glGetnUniformiv(GLuint program, GLint location, GLsizei bufSize, GLint * params)} */
-    @NativeType("void")
-    public static int glGetnUniformi(@NativeType("GLuint") int program, @NativeType("GLint") int location) {
+    public static @NativeType("void") int glGetnUniformi(@NativeType("GLuint") int program, @NativeType("GLint") int location) {
         return GL45C.glGetnUniformi(program, location);
     }
 
@@ -1940,575 +1899,8 @@ public class GL45 extends GL44 {
     }
 
     /** {@code void glGetnUniformuiv(GLuint program, GLint location, GLsizei bufSize, GLuint * params)} */
-    @NativeType("void")
-    public static int glGetnUniformui(@NativeType("GLuint") int program, @NativeType("GLint") int location) {
+    public static @NativeType("void") int glGetnUniformui(@NativeType("GLuint") int program, @NativeType("GLint") int location) {
         return GL45C.glGetnUniformui(program, location);
-    }
-
-    /** {@code void glCreateTransformFeedbacks(GLsizei n, GLuint * ids)} */
-    public static void glCreateTransformFeedbacks(@NativeType("GLuint *") int[] ids) {
-        GL45C.glCreateTransformFeedbacks(ids);
-    }
-
-    /** {@code void glGetTransformFeedbackiv(GLuint xfb, GLenum pname, GLint * param)} */
-    public static void glGetTransformFeedbackiv(@NativeType("GLuint") int xfb, @NativeType("GLenum") int pname, @NativeType("GLint *") int[] param) {
-        GL45C.glGetTransformFeedbackiv(xfb, pname, param);
-    }
-
-    /** {@code void glGetTransformFeedbacki_v(GLuint xfb, GLenum pname, GLuint index, GLint * param)} */
-    public static void glGetTransformFeedbacki_v(@NativeType("GLuint") int xfb, @NativeType("GLenum") int pname, @NativeType("GLuint") int index, @NativeType("GLint *") int[] param) {
-        GL45C.glGetTransformFeedbacki_v(xfb, pname, index, param);
-    }
-
-    /** {@code void glGetTransformFeedbacki64_v(GLuint xfb, GLenum pname, GLuint index, GLint64 * param)} */
-    public static void glGetTransformFeedbacki64_v(@NativeType("GLuint") int xfb, @NativeType("GLenum") int pname, @NativeType("GLuint") int index, @NativeType("GLint64 *") long[] param) {
-        GL45C.glGetTransformFeedbacki64_v(xfb, pname, index, param);
-    }
-
-    /** {@code void glCreateBuffers(GLsizei n, GLuint * buffers)} */
-    public static void glCreateBuffers(@NativeType("GLuint *") int[] buffers) {
-        GL45C.glCreateBuffers(buffers);
-    }
-
-    /** {@code void glNamedBufferStorage(GLuint buffer, GLsizeiptr size, void const * data, GLbitfield flags)} */
-    public static void glNamedBufferStorage(@NativeType("GLuint") int buffer, @NativeType("void const *") short[] data, @NativeType("GLbitfield") int flags) {
-        GL45C.glNamedBufferStorage(buffer, data, flags);
-    }
-
-    /** {@code void glNamedBufferStorage(GLuint buffer, GLsizeiptr size, void const * data, GLbitfield flags)} */
-    public static void glNamedBufferStorage(@NativeType("GLuint") int buffer, @NativeType("void const *") int[] data, @NativeType("GLbitfield") int flags) {
-        GL45C.glNamedBufferStorage(buffer, data, flags);
-    }
-
-    /** {@code void glNamedBufferStorage(GLuint buffer, GLsizeiptr size, void const * data, GLbitfield flags)} */
-    public static void glNamedBufferStorage(@NativeType("GLuint") int buffer, @NativeType("void const *") float[] data, @NativeType("GLbitfield") int flags) {
-        GL45C.glNamedBufferStorage(buffer, data, flags);
-    }
-
-    /** {@code void glNamedBufferStorage(GLuint buffer, GLsizeiptr size, void const * data, GLbitfield flags)} */
-    public static void glNamedBufferStorage(@NativeType("GLuint") int buffer, @NativeType("void const *") double[] data, @NativeType("GLbitfield") int flags) {
-        GL45C.glNamedBufferStorage(buffer, data, flags);
-    }
-
-    /** {@code void glNamedBufferData(GLuint buffer, GLsizeiptr size, void const * data, GLenum usage)} */
-    public static void glNamedBufferData(@NativeType("GLuint") int buffer, @NativeType("void const *") short[] data, @NativeType("GLenum") int usage) {
-        GL45C.glNamedBufferData(buffer, data, usage);
-    }
-
-    /** {@code void glNamedBufferData(GLuint buffer, GLsizeiptr size, void const * data, GLenum usage)} */
-    public static void glNamedBufferData(@NativeType("GLuint") int buffer, @NativeType("void const *") int[] data, @NativeType("GLenum") int usage) {
-        GL45C.glNamedBufferData(buffer, data, usage);
-    }
-
-    /** {@code void glNamedBufferData(GLuint buffer, GLsizeiptr size, void const * data, GLenum usage)} */
-    public static void glNamedBufferData(@NativeType("GLuint") int buffer, @NativeType("void const *") long[] data, @NativeType("GLenum") int usage) {
-        GL45C.glNamedBufferData(buffer, data, usage);
-    }
-
-    /** {@code void glNamedBufferData(GLuint buffer, GLsizeiptr size, void const * data, GLenum usage)} */
-    public static void glNamedBufferData(@NativeType("GLuint") int buffer, @NativeType("void const *") float[] data, @NativeType("GLenum") int usage) {
-        GL45C.glNamedBufferData(buffer, data, usage);
-    }
-
-    /** {@code void glNamedBufferData(GLuint buffer, GLsizeiptr size, void const * data, GLenum usage)} */
-    public static void glNamedBufferData(@NativeType("GLuint") int buffer, @NativeType("void const *") double[] data, @NativeType("GLenum") int usage) {
-        GL45C.glNamedBufferData(buffer, data, usage);
-    }
-
-    /** {@code void glNamedBufferSubData(GLuint buffer, GLintptr offset, GLsizeiptr size, void const * data)} */
-    public static void glNamedBufferSubData(@NativeType("GLuint") int buffer, @NativeType("GLintptr") long offset, @NativeType("void const *") short[] data) {
-        GL45C.glNamedBufferSubData(buffer, offset, data);
-    }
-
-    /** {@code void glNamedBufferSubData(GLuint buffer, GLintptr offset, GLsizeiptr size, void const * data)} */
-    public static void glNamedBufferSubData(@NativeType("GLuint") int buffer, @NativeType("GLintptr") long offset, @NativeType("void const *") int[] data) {
-        GL45C.glNamedBufferSubData(buffer, offset, data);
-    }
-
-    /** {@code void glNamedBufferSubData(GLuint buffer, GLintptr offset, GLsizeiptr size, void const * data)} */
-    public static void glNamedBufferSubData(@NativeType("GLuint") int buffer, @NativeType("GLintptr") long offset, @NativeType("void const *") long[] data) {
-        GL45C.glNamedBufferSubData(buffer, offset, data);
-    }
-
-    /** {@code void glNamedBufferSubData(GLuint buffer, GLintptr offset, GLsizeiptr size, void const * data)} */
-    public static void glNamedBufferSubData(@NativeType("GLuint") int buffer, @NativeType("GLintptr") long offset, @NativeType("void const *") float[] data) {
-        GL45C.glNamedBufferSubData(buffer, offset, data);
-    }
-
-    /** {@code void glNamedBufferSubData(GLuint buffer, GLintptr offset, GLsizeiptr size, void const * data)} */
-    public static void glNamedBufferSubData(@NativeType("GLuint") int buffer, @NativeType("GLintptr") long offset, @NativeType("void const *") double[] data) {
-        GL45C.glNamedBufferSubData(buffer, offset, data);
-    }
-
-    /** {@code void glClearNamedBufferData(GLuint buffer, GLenum internalformat, GLenum format, GLenum type, void const * data)} */
-    public static void glClearNamedBufferData(@NativeType("GLuint") int buffer, @NativeType("GLenum") int internalformat, @NativeType("GLenum") int format, @NativeType("GLenum") int type, @NativeType("void const *") short @Nullable [] data) {
-        GL45C.glClearNamedBufferData(buffer, internalformat, format, type, data);
-    }
-
-    /** {@code void glClearNamedBufferData(GLuint buffer, GLenum internalformat, GLenum format, GLenum type, void const * data)} */
-    public static void glClearNamedBufferData(@NativeType("GLuint") int buffer, @NativeType("GLenum") int internalformat, @NativeType("GLenum") int format, @NativeType("GLenum") int type, @NativeType("void const *") int @Nullable [] data) {
-        GL45C.glClearNamedBufferData(buffer, internalformat, format, type, data);
-    }
-
-    /** {@code void glClearNamedBufferData(GLuint buffer, GLenum internalformat, GLenum format, GLenum type, void const * data)} */
-    public static void glClearNamedBufferData(@NativeType("GLuint") int buffer, @NativeType("GLenum") int internalformat, @NativeType("GLenum") int format, @NativeType("GLenum") int type, @NativeType("void const *") float @Nullable [] data) {
-        GL45C.glClearNamedBufferData(buffer, internalformat, format, type, data);
-    }
-
-    /** {@code void glClearNamedBufferSubData(GLuint buffer, GLenum internalformat, GLintptr offset, GLsizeiptr size, GLenum format, GLenum type, void const * data)} */
-    public static void glClearNamedBufferSubData(@NativeType("GLuint") int buffer, @NativeType("GLenum") int internalformat, @NativeType("GLintptr") long offset, @NativeType("GLsizeiptr") long size, @NativeType("GLenum") int format, @NativeType("GLenum") int type, @NativeType("void const *") short @Nullable [] data) {
-        GL45C.glClearNamedBufferSubData(buffer, internalformat, offset, size, format, type, data);
-    }
-
-    /** {@code void glClearNamedBufferSubData(GLuint buffer, GLenum internalformat, GLintptr offset, GLsizeiptr size, GLenum format, GLenum type, void const * data)} */
-    public static void glClearNamedBufferSubData(@NativeType("GLuint") int buffer, @NativeType("GLenum") int internalformat, @NativeType("GLintptr") long offset, @NativeType("GLsizeiptr") long size, @NativeType("GLenum") int format, @NativeType("GLenum") int type, @NativeType("void const *") int @Nullable [] data) {
-        GL45C.glClearNamedBufferSubData(buffer, internalformat, offset, size, format, type, data);
-    }
-
-    /** {@code void glClearNamedBufferSubData(GLuint buffer, GLenum internalformat, GLintptr offset, GLsizeiptr size, GLenum format, GLenum type, void const * data)} */
-    public static void glClearNamedBufferSubData(@NativeType("GLuint") int buffer, @NativeType("GLenum") int internalformat, @NativeType("GLintptr") long offset, @NativeType("GLsizeiptr") long size, @NativeType("GLenum") int format, @NativeType("GLenum") int type, @NativeType("void const *") float @Nullable [] data) {
-        GL45C.glClearNamedBufferSubData(buffer, internalformat, offset, size, format, type, data);
-    }
-
-    /** {@code void glGetNamedBufferParameteriv(GLuint buffer, GLenum pname, GLint * params)} */
-    public static void glGetNamedBufferParameteriv(@NativeType("GLuint") int buffer, @NativeType("GLenum") int pname, @NativeType("GLint *") int[] params) {
-        GL45C.glGetNamedBufferParameteriv(buffer, pname, params);
-    }
-
-    /** {@code void glGetNamedBufferParameteri64v(GLuint buffer, GLenum pname, GLint64 * params)} */
-    public static void glGetNamedBufferParameteri64v(@NativeType("GLuint") int buffer, @NativeType("GLenum") int pname, @NativeType("GLint64 *") long[] params) {
-        GL45C.glGetNamedBufferParameteri64v(buffer, pname, params);
-    }
-
-    /** {@code void glGetNamedBufferSubData(GLuint buffer, GLintptr offset, GLsizeiptr size, void * data)} */
-    public static void glGetNamedBufferSubData(@NativeType("GLuint") int buffer, @NativeType("GLintptr") long offset, @NativeType("void *") short[] data) {
-        GL45C.glGetNamedBufferSubData(buffer, offset, data);
-    }
-
-    /** {@code void glGetNamedBufferSubData(GLuint buffer, GLintptr offset, GLsizeiptr size, void * data)} */
-    public static void glGetNamedBufferSubData(@NativeType("GLuint") int buffer, @NativeType("GLintptr") long offset, @NativeType("void *") int[] data) {
-        GL45C.glGetNamedBufferSubData(buffer, offset, data);
-    }
-
-    /** {@code void glGetNamedBufferSubData(GLuint buffer, GLintptr offset, GLsizeiptr size, void * data)} */
-    public static void glGetNamedBufferSubData(@NativeType("GLuint") int buffer, @NativeType("GLintptr") long offset, @NativeType("void *") long[] data) {
-        GL45C.glGetNamedBufferSubData(buffer, offset, data);
-    }
-
-    /** {@code void glGetNamedBufferSubData(GLuint buffer, GLintptr offset, GLsizeiptr size, void * data)} */
-    public static void glGetNamedBufferSubData(@NativeType("GLuint") int buffer, @NativeType("GLintptr") long offset, @NativeType("void *") float[] data) {
-        GL45C.glGetNamedBufferSubData(buffer, offset, data);
-    }
-
-    /** {@code void glGetNamedBufferSubData(GLuint buffer, GLintptr offset, GLsizeiptr size, void * data)} */
-    public static void glGetNamedBufferSubData(@NativeType("GLuint") int buffer, @NativeType("GLintptr") long offset, @NativeType("void *") double[] data) {
-        GL45C.glGetNamedBufferSubData(buffer, offset, data);
-    }
-
-    /** {@code void glCreateFramebuffers(GLsizei n, GLuint * framebuffers)} */
-    public static void glCreateFramebuffers(@NativeType("GLuint *") int[] framebuffers) {
-        GL45C.glCreateFramebuffers(framebuffers);
-    }
-
-    /** {@code void glNamedFramebufferDrawBuffers(GLuint framebuffer, GLsizei n, GLenum const * bufs)} */
-    public static void glNamedFramebufferDrawBuffers(@NativeType("GLuint") int framebuffer, @NativeType("GLenum const *") int[] bufs) {
-        GL45C.glNamedFramebufferDrawBuffers(framebuffer, bufs);
-    }
-
-    /** {@code void glInvalidateNamedFramebufferData(GLuint framebuffer, GLsizei numAttachments, GLenum const * attachments)} */
-    public static void glInvalidateNamedFramebufferData(@NativeType("GLuint") int framebuffer, @NativeType("GLenum const *") int[] attachments) {
-        GL45C.glInvalidateNamedFramebufferData(framebuffer, attachments);
-    }
-
-    /** {@code void glInvalidateNamedFramebufferSubData(GLuint framebuffer, GLsizei numAttachments, GLenum const * attachments, GLint x, GLint y, GLsizei width, GLsizei height)} */
-    public static void glInvalidateNamedFramebufferSubData(@NativeType("GLuint") int framebuffer, @NativeType("GLenum const *") int[] attachments, @NativeType("GLint") int x, @NativeType("GLint") int y, @NativeType("GLsizei") int width, @NativeType("GLsizei") int height) {
-        GL45C.glInvalidateNamedFramebufferSubData(framebuffer, attachments, x, y, width, height);
-    }
-
-    /** {@code void glClearNamedFramebufferiv(GLuint framebuffer, GLenum buffer, GLint drawbuffer, GLint const * value)} */
-    public static void glClearNamedFramebufferiv(@NativeType("GLuint") int framebuffer, @NativeType("GLenum") int buffer, @NativeType("GLint") int drawbuffer, @NativeType("GLint const *") int[] value) {
-        GL45C.glClearNamedFramebufferiv(framebuffer, buffer, drawbuffer, value);
-    }
-
-    /** {@code void glClearNamedFramebufferuiv(GLuint framebuffer, GLenum buffer, GLint drawbuffer, GLint const * value)} */
-    public static void glClearNamedFramebufferuiv(@NativeType("GLuint") int framebuffer, @NativeType("GLenum") int buffer, @NativeType("GLint") int drawbuffer, @NativeType("GLint const *") int[] value) {
-        GL45C.glClearNamedFramebufferuiv(framebuffer, buffer, drawbuffer, value);
-    }
-
-    /** {@code void glClearNamedFramebufferfv(GLuint framebuffer, GLenum buffer, GLint drawbuffer, GLfloat const * value)} */
-    public static void glClearNamedFramebufferfv(@NativeType("GLuint") int framebuffer, @NativeType("GLenum") int buffer, @NativeType("GLint") int drawbuffer, @NativeType("GLfloat const *") float[] value) {
-        GL45C.glClearNamedFramebufferfv(framebuffer, buffer, drawbuffer, value);
-    }
-
-    /** {@code void glGetNamedFramebufferParameteriv(GLuint framebuffer, GLenum pname, GLint * params)} */
-    public static void glGetNamedFramebufferParameteriv(@NativeType("GLuint") int framebuffer, @NativeType("GLenum") int pname, @NativeType("GLint *") int[] params) {
-        GL45C.glGetNamedFramebufferParameteriv(framebuffer, pname, params);
-    }
-
-    /** {@code void glGetNamedFramebufferAttachmentParameteriv(GLuint framebuffer, GLenum attachment, GLenum pname, GLint * params)} */
-    public static void glGetNamedFramebufferAttachmentParameteriv(@NativeType("GLuint") int framebuffer, @NativeType("GLenum") int attachment, @NativeType("GLenum") int pname, @NativeType("GLint *") int[] params) {
-        GL45C.glGetNamedFramebufferAttachmentParameteriv(framebuffer, attachment, pname, params);
-    }
-
-    /** {@code void glCreateRenderbuffers(GLsizei n, GLuint * renderbuffers)} */
-    public static void glCreateRenderbuffers(@NativeType("GLuint *") int[] renderbuffers) {
-        GL45C.glCreateRenderbuffers(renderbuffers);
-    }
-
-    /** {@code void glGetNamedRenderbufferParameteriv(GLuint renderbuffer, GLenum pname, GLint * params)} */
-    public static void glGetNamedRenderbufferParameteriv(@NativeType("GLuint") int renderbuffer, @NativeType("GLenum") int pname, @NativeType("GLint *") int[] params) {
-        GL45C.glGetNamedRenderbufferParameteriv(renderbuffer, pname, params);
-    }
-
-    /** {@code void glCreateTextures(GLenum target, GLsizei n, GLuint * textures)} */
-    public static void glCreateTextures(@NativeType("GLenum") int target, @NativeType("GLuint *") int[] textures) {
-        GL45C.glCreateTextures(target, textures);
-    }
-
-    /** {@code void glTextureSubImage1D(GLuint texture, GLint level, GLint xoffset, GLsizei width, GLenum format, GLenum type, void const * pixels)} */
-    public static void glTextureSubImage1D(@NativeType("GLuint") int texture, @NativeType("GLint") int level, @NativeType("GLint") int xoffset, @NativeType("GLsizei") int width, @NativeType("GLenum") int format, @NativeType("GLenum") int type, @NativeType("void const *") short[] pixels) {
-        GL45C.glTextureSubImage1D(texture, level, xoffset, width, format, type, pixels);
-    }
-
-    /** {@code void glTextureSubImage1D(GLuint texture, GLint level, GLint xoffset, GLsizei width, GLenum format, GLenum type, void const * pixels)} */
-    public static void glTextureSubImage1D(@NativeType("GLuint") int texture, @NativeType("GLint") int level, @NativeType("GLint") int xoffset, @NativeType("GLsizei") int width, @NativeType("GLenum") int format, @NativeType("GLenum") int type, @NativeType("void const *") int[] pixels) {
-        GL45C.glTextureSubImage1D(texture, level, xoffset, width, format, type, pixels);
-    }
-
-    /** {@code void glTextureSubImage1D(GLuint texture, GLint level, GLint xoffset, GLsizei width, GLenum format, GLenum type, void const * pixels)} */
-    public static void glTextureSubImage1D(@NativeType("GLuint") int texture, @NativeType("GLint") int level, @NativeType("GLint") int xoffset, @NativeType("GLsizei") int width, @NativeType("GLenum") int format, @NativeType("GLenum") int type, @NativeType("void const *") float[] pixels) {
-        GL45C.glTextureSubImage1D(texture, level, xoffset, width, format, type, pixels);
-    }
-
-    /** {@code void glTextureSubImage1D(GLuint texture, GLint level, GLint xoffset, GLsizei width, GLenum format, GLenum type, void const * pixels)} */
-    public static void glTextureSubImage1D(@NativeType("GLuint") int texture, @NativeType("GLint") int level, @NativeType("GLint") int xoffset, @NativeType("GLsizei") int width, @NativeType("GLenum") int format, @NativeType("GLenum") int type, @NativeType("void const *") double[] pixels) {
-        GL45C.glTextureSubImage1D(texture, level, xoffset, width, format, type, pixels);
-    }
-
-    /** {@code void glTextureSubImage2D(GLuint texture, GLint level, GLint xoffset, GLint yoffset, GLsizei width, GLsizei height, GLenum format, GLenum type, void const * pixels)} */
-    public static void glTextureSubImage2D(@NativeType("GLuint") int texture, @NativeType("GLint") int level, @NativeType("GLint") int xoffset, @NativeType("GLint") int yoffset, @NativeType("GLsizei") int width, @NativeType("GLsizei") int height, @NativeType("GLenum") int format, @NativeType("GLenum") int type, @NativeType("void const *") short[] pixels) {
-        GL45C.glTextureSubImage2D(texture, level, xoffset, yoffset, width, height, format, type, pixels);
-    }
-
-    /** {@code void glTextureSubImage2D(GLuint texture, GLint level, GLint xoffset, GLint yoffset, GLsizei width, GLsizei height, GLenum format, GLenum type, void const * pixels)} */
-    public static void glTextureSubImage2D(@NativeType("GLuint") int texture, @NativeType("GLint") int level, @NativeType("GLint") int xoffset, @NativeType("GLint") int yoffset, @NativeType("GLsizei") int width, @NativeType("GLsizei") int height, @NativeType("GLenum") int format, @NativeType("GLenum") int type, @NativeType("void const *") int[] pixels) {
-        GL45C.glTextureSubImage2D(texture, level, xoffset, yoffset, width, height, format, type, pixels);
-    }
-
-    /** {@code void glTextureSubImage2D(GLuint texture, GLint level, GLint xoffset, GLint yoffset, GLsizei width, GLsizei height, GLenum format, GLenum type, void const * pixels)} */
-    public static void glTextureSubImage2D(@NativeType("GLuint") int texture, @NativeType("GLint") int level, @NativeType("GLint") int xoffset, @NativeType("GLint") int yoffset, @NativeType("GLsizei") int width, @NativeType("GLsizei") int height, @NativeType("GLenum") int format, @NativeType("GLenum") int type, @NativeType("void const *") float[] pixels) {
-        GL45C.glTextureSubImage2D(texture, level, xoffset, yoffset, width, height, format, type, pixels);
-    }
-
-    /** {@code void glTextureSubImage2D(GLuint texture, GLint level, GLint xoffset, GLint yoffset, GLsizei width, GLsizei height, GLenum format, GLenum type, void const * pixels)} */
-    public static void glTextureSubImage2D(@NativeType("GLuint") int texture, @NativeType("GLint") int level, @NativeType("GLint") int xoffset, @NativeType("GLint") int yoffset, @NativeType("GLsizei") int width, @NativeType("GLsizei") int height, @NativeType("GLenum") int format, @NativeType("GLenum") int type, @NativeType("void const *") double[] pixels) {
-        GL45C.glTextureSubImage2D(texture, level, xoffset, yoffset, width, height, format, type, pixels);
-    }
-
-    /** {@code void glTextureSubImage3D(GLuint texture, GLint level, GLint xoffset, GLint yoffset, GLint zoffset, GLsizei width, GLsizei height, GLsizei depth, GLenum format, GLenum type, void const * pixels)} */
-    public static void glTextureSubImage3D(@NativeType("GLuint") int texture, @NativeType("GLint") int level, @NativeType("GLint") int xoffset, @NativeType("GLint") int yoffset, @NativeType("GLint") int zoffset, @NativeType("GLsizei") int width, @NativeType("GLsizei") int height, @NativeType("GLsizei") int depth, @NativeType("GLenum") int format, @NativeType("GLenum") int type, @NativeType("void const *") short[] pixels) {
-        GL45C.glTextureSubImage3D(texture, level, xoffset, yoffset, zoffset, width, height, depth, format, type, pixels);
-    }
-
-    /** {@code void glTextureSubImage3D(GLuint texture, GLint level, GLint xoffset, GLint yoffset, GLint zoffset, GLsizei width, GLsizei height, GLsizei depth, GLenum format, GLenum type, void const * pixels)} */
-    public static void glTextureSubImage3D(@NativeType("GLuint") int texture, @NativeType("GLint") int level, @NativeType("GLint") int xoffset, @NativeType("GLint") int yoffset, @NativeType("GLint") int zoffset, @NativeType("GLsizei") int width, @NativeType("GLsizei") int height, @NativeType("GLsizei") int depth, @NativeType("GLenum") int format, @NativeType("GLenum") int type, @NativeType("void const *") int[] pixels) {
-        GL45C.glTextureSubImage3D(texture, level, xoffset, yoffset, zoffset, width, height, depth, format, type, pixels);
-    }
-
-    /** {@code void glTextureSubImage3D(GLuint texture, GLint level, GLint xoffset, GLint yoffset, GLint zoffset, GLsizei width, GLsizei height, GLsizei depth, GLenum format, GLenum type, void const * pixels)} */
-    public static void glTextureSubImage3D(@NativeType("GLuint") int texture, @NativeType("GLint") int level, @NativeType("GLint") int xoffset, @NativeType("GLint") int yoffset, @NativeType("GLint") int zoffset, @NativeType("GLsizei") int width, @NativeType("GLsizei") int height, @NativeType("GLsizei") int depth, @NativeType("GLenum") int format, @NativeType("GLenum") int type, @NativeType("void const *") float[] pixels) {
-        GL45C.glTextureSubImage3D(texture, level, xoffset, yoffset, zoffset, width, height, depth, format, type, pixels);
-    }
-
-    /** {@code void glTextureSubImage3D(GLuint texture, GLint level, GLint xoffset, GLint yoffset, GLint zoffset, GLsizei width, GLsizei height, GLsizei depth, GLenum format, GLenum type, void const * pixels)} */
-    public static void glTextureSubImage3D(@NativeType("GLuint") int texture, @NativeType("GLint") int level, @NativeType("GLint") int xoffset, @NativeType("GLint") int yoffset, @NativeType("GLint") int zoffset, @NativeType("GLsizei") int width, @NativeType("GLsizei") int height, @NativeType("GLsizei") int depth, @NativeType("GLenum") int format, @NativeType("GLenum") int type, @NativeType("void const *") double[] pixels) {
-        GL45C.glTextureSubImage3D(texture, level, xoffset, yoffset, zoffset, width, height, depth, format, type, pixels);
-    }
-
-    /** {@code void glTextureParameterfv(GLuint texture, GLenum pname, GLfloat const * params)} */
-    public static void glTextureParameterfv(@NativeType("GLuint") int texture, @NativeType("GLenum") int pname, @NativeType("GLfloat const *") float[] params) {
-        GL45C.glTextureParameterfv(texture, pname, params);
-    }
-
-    /** {@code void glTextureParameterIiv(GLuint texture, GLenum pname, GLint const * params)} */
-    public static void glTextureParameterIiv(@NativeType("GLuint") int texture, @NativeType("GLenum") int pname, @NativeType("GLint const *") int[] params) {
-        GL45C.glTextureParameterIiv(texture, pname, params);
-    }
-
-    /** {@code void glTextureParameterIuiv(GLuint texture, GLenum pname, GLuint const * params)} */
-    public static void glTextureParameterIuiv(@NativeType("GLuint") int texture, @NativeType("GLenum") int pname, @NativeType("GLuint const *") int[] params) {
-        GL45C.glTextureParameterIuiv(texture, pname, params);
-    }
-
-    /** {@code void glTextureParameteriv(GLuint texture, GLenum pname, GLint const * params)} */
-    public static void glTextureParameteriv(@NativeType("GLuint") int texture, @NativeType("GLenum") int pname, @NativeType("GLint const *") int[] params) {
-        GL45C.glTextureParameteriv(texture, pname, params);
-    }
-
-    /** {@code void glGetTextureImage(GLuint texture, GLint level, GLenum format, GLenum type, GLsizei bufSize, void * pixels)} */
-    public static void glGetTextureImage(@NativeType("GLuint") int texture, @NativeType("GLint") int level, @NativeType("GLenum") int format, @NativeType("GLenum") int type, @NativeType("void *") short[] pixels) {
-        GL45C.glGetTextureImage(texture, level, format, type, pixels);
-    }
-
-    /** {@code void glGetTextureImage(GLuint texture, GLint level, GLenum format, GLenum type, GLsizei bufSize, void * pixels)} */
-    public static void glGetTextureImage(@NativeType("GLuint") int texture, @NativeType("GLint") int level, @NativeType("GLenum") int format, @NativeType("GLenum") int type, @NativeType("void *") int[] pixels) {
-        GL45C.glGetTextureImage(texture, level, format, type, pixels);
-    }
-
-    /** {@code void glGetTextureImage(GLuint texture, GLint level, GLenum format, GLenum type, GLsizei bufSize, void * pixels)} */
-    public static void glGetTextureImage(@NativeType("GLuint") int texture, @NativeType("GLint") int level, @NativeType("GLenum") int format, @NativeType("GLenum") int type, @NativeType("void *") float[] pixels) {
-        GL45C.glGetTextureImage(texture, level, format, type, pixels);
-    }
-
-    /** {@code void glGetTextureImage(GLuint texture, GLint level, GLenum format, GLenum type, GLsizei bufSize, void * pixels)} */
-    public static void glGetTextureImage(@NativeType("GLuint") int texture, @NativeType("GLint") int level, @NativeType("GLenum") int format, @NativeType("GLenum") int type, @NativeType("void *") double[] pixels) {
-        GL45C.glGetTextureImage(texture, level, format, type, pixels);
-    }
-
-    /** {@code void glGetTextureLevelParameterfv(GLuint texture, GLint level, GLenum pname, GLfloat * params)} */
-    public static void glGetTextureLevelParameterfv(@NativeType("GLuint") int texture, @NativeType("GLint") int level, @NativeType("GLenum") int pname, @NativeType("GLfloat *") float[] params) {
-        GL45C.glGetTextureLevelParameterfv(texture, level, pname, params);
-    }
-
-    /** {@code void glGetTextureLevelParameteriv(GLuint texture, GLint level, GLenum pname, GLint * params)} */
-    public static void glGetTextureLevelParameteriv(@NativeType("GLuint") int texture, @NativeType("GLint") int level, @NativeType("GLenum") int pname, @NativeType("GLint *") int[] params) {
-        GL45C.glGetTextureLevelParameteriv(texture, level, pname, params);
-    }
-
-    /** {@code void glGetTextureParameterfv(GLuint texture, GLenum pname, GLfloat * params)} */
-    public static void glGetTextureParameterfv(@NativeType("GLuint") int texture, @NativeType("GLenum") int pname, @NativeType("GLfloat *") float[] params) {
-        GL45C.glGetTextureParameterfv(texture, pname, params);
-    }
-
-    /** {@code void glGetTextureParameterIiv(GLuint texture, GLenum pname, GLint * params)} */
-    public static void glGetTextureParameterIiv(@NativeType("GLuint") int texture, @NativeType("GLenum") int pname, @NativeType("GLint *") int[] params) {
-        GL45C.glGetTextureParameterIiv(texture, pname, params);
-    }
-
-    /** {@code void glGetTextureParameterIuiv(GLuint texture, GLenum pname, GLuint * params)} */
-    public static void glGetTextureParameterIuiv(@NativeType("GLuint") int texture, @NativeType("GLenum") int pname, @NativeType("GLuint *") int[] params) {
-        GL45C.glGetTextureParameterIuiv(texture, pname, params);
-    }
-
-    /** {@code void glGetTextureParameteriv(GLuint texture, GLenum pname, GLint * params)} */
-    public static void glGetTextureParameteriv(@NativeType("GLuint") int texture, @NativeType("GLenum") int pname, @NativeType("GLint *") int[] params) {
-        GL45C.glGetTextureParameteriv(texture, pname, params);
-    }
-
-    /** {@code void glCreateVertexArrays(GLsizei n, GLuint * arrays)} */
-    public static void glCreateVertexArrays(@NativeType("GLuint *") int[] arrays) {
-        GL45C.glCreateVertexArrays(arrays);
-    }
-
-    /** {@code void glVertexArrayVertexBuffers(GLuint vaobj, GLuint first, GLsizei count, GLuint const * buffers, GLintptr const * offsets, GLsizei const * strides)} */
-    public static void glVertexArrayVertexBuffers(@NativeType("GLuint") int vaobj, @NativeType("GLuint") int first, @NativeType("GLuint const *") int @Nullable [] buffers, @NativeType("GLintptr const *") @Nullable PointerBuffer offsets, @NativeType("GLsizei const *") int @Nullable [] strides) {
-        GL45C.glVertexArrayVertexBuffers(vaobj, first, buffers, offsets, strides);
-    }
-
-    /** {@code void glGetVertexArrayiv(GLuint vaobj, GLenum pname, GLint * param)} */
-    public static void glGetVertexArrayiv(@NativeType("GLuint") int vaobj, @NativeType("GLenum") int pname, @NativeType("GLint *") int[] param) {
-        GL45C.glGetVertexArrayiv(vaobj, pname, param);
-    }
-
-    /** {@code void glGetVertexArrayIndexediv(GLuint vaobj, GLuint index, GLenum pname, GLint * param)} */
-    public static void glGetVertexArrayIndexediv(@NativeType("GLuint") int vaobj, @NativeType("GLuint") int index, @NativeType("GLenum") int pname, @NativeType("GLint *") int[] param) {
-        GL45C.glGetVertexArrayIndexediv(vaobj, index, pname, param);
-    }
-
-    /** {@code void glGetVertexArrayIndexed64iv(GLuint vaobj, GLuint index, GLenum pname, GLint64 * param)} */
-    public static void glGetVertexArrayIndexed64iv(@NativeType("GLuint") int vaobj, @NativeType("GLuint") int index, @NativeType("GLenum") int pname, @NativeType("GLint64 *") long[] param) {
-        GL45C.glGetVertexArrayIndexed64iv(vaobj, index, pname, param);
-    }
-
-    /** {@code void glCreateSamplers(GLsizei n, GLuint * samplers)} */
-    public static void glCreateSamplers(@NativeType("GLuint *") int[] samplers) {
-        GL45C.glCreateSamplers(samplers);
-    }
-
-    /** {@code void glCreateProgramPipelines(GLsizei n, GLuint * pipelines)} */
-    public static void glCreateProgramPipelines(@NativeType("GLuint *") int[] pipelines) {
-        GL45C.glCreateProgramPipelines(pipelines);
-    }
-
-    /** {@code void glCreateQueries(GLenum target, GLsizei n, GLuint * ids)} */
-    public static void glCreateQueries(@NativeType("GLenum") int target, @NativeType("GLuint *") int[] ids) {
-        GL45C.glCreateQueries(target, ids);
-    }
-
-    /** {@code void glGetTextureSubImage(GLuint texture, GLint level, GLint xoffset, GLint yoffset, GLint zoffset, GLsizei width, GLsizei height, GLsizei depth, GLenum format, GLenum type, GLsizei bufSize, void * pixels)} */
-    public static void glGetTextureSubImage(@NativeType("GLuint") int texture, @NativeType("GLint") int level, @NativeType("GLint") int xoffset, @NativeType("GLint") int yoffset, @NativeType("GLint") int zoffset, @NativeType("GLsizei") int width, @NativeType("GLsizei") int height, @NativeType("GLsizei") int depth, @NativeType("GLenum") int format, @NativeType("GLenum") int type, @NativeType("void *") short[] pixels) {
-        GL45C.glGetTextureSubImage(texture, level, xoffset, yoffset, zoffset, width, height, depth, format, type, pixels);
-    }
-
-    /** {@code void glGetTextureSubImage(GLuint texture, GLint level, GLint xoffset, GLint yoffset, GLint zoffset, GLsizei width, GLsizei height, GLsizei depth, GLenum format, GLenum type, GLsizei bufSize, void * pixels)} */
-    public static void glGetTextureSubImage(@NativeType("GLuint") int texture, @NativeType("GLint") int level, @NativeType("GLint") int xoffset, @NativeType("GLint") int yoffset, @NativeType("GLint") int zoffset, @NativeType("GLsizei") int width, @NativeType("GLsizei") int height, @NativeType("GLsizei") int depth, @NativeType("GLenum") int format, @NativeType("GLenum") int type, @NativeType("void *") int[] pixels) {
-        GL45C.glGetTextureSubImage(texture, level, xoffset, yoffset, zoffset, width, height, depth, format, type, pixels);
-    }
-
-    /** {@code void glGetTextureSubImage(GLuint texture, GLint level, GLint xoffset, GLint yoffset, GLint zoffset, GLsizei width, GLsizei height, GLsizei depth, GLenum format, GLenum type, GLsizei bufSize, void * pixels)} */
-    public static void glGetTextureSubImage(@NativeType("GLuint") int texture, @NativeType("GLint") int level, @NativeType("GLint") int xoffset, @NativeType("GLint") int yoffset, @NativeType("GLint") int zoffset, @NativeType("GLsizei") int width, @NativeType("GLsizei") int height, @NativeType("GLsizei") int depth, @NativeType("GLenum") int format, @NativeType("GLenum") int type, @NativeType("void *") float[] pixels) {
-        GL45C.glGetTextureSubImage(texture, level, xoffset, yoffset, zoffset, width, height, depth, format, type, pixels);
-    }
-
-    /** {@code void glGetTextureSubImage(GLuint texture, GLint level, GLint xoffset, GLint yoffset, GLint zoffset, GLsizei width, GLsizei height, GLsizei depth, GLenum format, GLenum type, GLsizei bufSize, void * pixels)} */
-    public static void glGetTextureSubImage(@NativeType("GLuint") int texture, @NativeType("GLint") int level, @NativeType("GLint") int xoffset, @NativeType("GLint") int yoffset, @NativeType("GLint") int zoffset, @NativeType("GLsizei") int width, @NativeType("GLsizei") int height, @NativeType("GLsizei") int depth, @NativeType("GLenum") int format, @NativeType("GLenum") int type, @NativeType("void *") double[] pixels) {
-        GL45C.glGetTextureSubImage(texture, level, xoffset, yoffset, zoffset, width, height, depth, format, type, pixels);
-    }
-
-    /** {@code void glGetCompressedTextureSubImage(GLuint texture, GLint level, GLint xoffset, GLint yoffset, GLint zoffset, GLsizei width, GLsizei height, GLsizei depth, GLsizei bufSize, void * pixels)} */
-    public static void glGetCompressedTextureSubImage(@NativeType("GLuint") int texture, @NativeType("GLint") int level, @NativeType("GLint") int xoffset, @NativeType("GLint") int yoffset, @NativeType("GLint") int zoffset, @NativeType("GLsizei") int width, @NativeType("GLsizei") int height, @NativeType("GLsizei") int depth, @NativeType("void *") short[] pixels) {
-        GL45C.glGetCompressedTextureSubImage(texture, level, xoffset, yoffset, zoffset, width, height, depth, pixels);
-    }
-
-    /** {@code void glGetCompressedTextureSubImage(GLuint texture, GLint level, GLint xoffset, GLint yoffset, GLint zoffset, GLsizei width, GLsizei height, GLsizei depth, GLsizei bufSize, void * pixels)} */
-    public static void glGetCompressedTextureSubImage(@NativeType("GLuint") int texture, @NativeType("GLint") int level, @NativeType("GLint") int xoffset, @NativeType("GLint") int yoffset, @NativeType("GLint") int zoffset, @NativeType("GLsizei") int width, @NativeType("GLsizei") int height, @NativeType("GLsizei") int depth, @NativeType("void *") int[] pixels) {
-        GL45C.glGetCompressedTextureSubImage(texture, level, xoffset, yoffset, zoffset, width, height, depth, pixels);
-    }
-
-    /** {@code void glGetCompressedTextureSubImage(GLuint texture, GLint level, GLint xoffset, GLint yoffset, GLint zoffset, GLsizei width, GLsizei height, GLsizei depth, GLsizei bufSize, void * pixels)} */
-    public static void glGetCompressedTextureSubImage(@NativeType("GLuint") int texture, @NativeType("GLint") int level, @NativeType("GLint") int xoffset, @NativeType("GLint") int yoffset, @NativeType("GLint") int zoffset, @NativeType("GLsizei") int width, @NativeType("GLsizei") int height, @NativeType("GLsizei") int depth, @NativeType("void *") float[] pixels) {
-        GL45C.glGetCompressedTextureSubImage(texture, level, xoffset, yoffset, zoffset, width, height, depth, pixels);
-    }
-
-    /** {@code void glGetCompressedTextureSubImage(GLuint texture, GLint level, GLint xoffset, GLint yoffset, GLint zoffset, GLsizei width, GLsizei height, GLsizei depth, GLsizei bufSize, void * pixels)} */
-    public static void glGetCompressedTextureSubImage(@NativeType("GLuint") int texture, @NativeType("GLint") int level, @NativeType("GLint") int xoffset, @NativeType("GLint") int yoffset, @NativeType("GLint") int zoffset, @NativeType("GLsizei") int width, @NativeType("GLsizei") int height, @NativeType("GLsizei") int depth, @NativeType("void *") double[] pixels) {
-        GL45C.glGetCompressedTextureSubImage(texture, level, xoffset, yoffset, zoffset, width, height, depth, pixels);
-    }
-
-    /** {@code void glGetnMapdv(GLenum target, GLenum query, GLsizei bufSize, GLdouble * data)} */
-    public static void glGetnMapdv(@NativeType("GLenum") int target, @NativeType("GLenum") int query, @NativeType("GLdouble *") double[] data) {
-        long __functionAddress = GL.getICD().glGetnMapdv;
-        if (CHECKS) {
-            check(__functionAddress);
-        }
-        callPV(target, query, data.length, data, __functionAddress);
-    }
-
-    /** {@code void glGetnMapfv(GLenum target, GLenum query, GLsizei bufSize, GLfloat * data)} */
-    public static void glGetnMapfv(@NativeType("GLenum") int target, @NativeType("GLenum") int query, @NativeType("GLfloat *") float[] data) {
-        long __functionAddress = GL.getICD().glGetnMapfv;
-        if (CHECKS) {
-            check(__functionAddress);
-        }
-        callPV(target, query, data.length, data, __functionAddress);
-    }
-
-    /** {@code void glGetnMapiv(GLenum target, GLenum query, GLsizei bufSize, GLint * data)} */
-    public static void glGetnMapiv(@NativeType("GLenum") int target, @NativeType("GLenum") int query, @NativeType("GLint *") int[] data) {
-        long __functionAddress = GL.getICD().glGetnMapiv;
-        if (CHECKS) {
-            check(__functionAddress);
-        }
-        callPV(target, query, data.length, data, __functionAddress);
-    }
-
-    /** {@code void glGetnPixelMapfv(GLenum map, GLsizei bufSize, GLfloat * data)} */
-    public static void glGetnPixelMapfv(@NativeType("GLenum") int map, @NativeType("GLfloat *") float[] data) {
-        long __functionAddress = GL.getICD().glGetnPixelMapfv;
-        if (CHECKS) {
-            check(__functionAddress);
-        }
-        callPV(map, data.length, data, __functionAddress);
-    }
-
-    /** {@code void glGetnPixelMapuiv(GLenum map, GLsizei bufSize, GLuint * data)} */
-    public static void glGetnPixelMapuiv(@NativeType("GLenum") int map, @NativeType("GLuint *") int[] data) {
-        long __functionAddress = GL.getICD().glGetnPixelMapuiv;
-        if (CHECKS) {
-            check(__functionAddress);
-        }
-        callPV(map, data.length, data, __functionAddress);
-    }
-
-    /** {@code void glGetnPixelMapusv(GLenum map, GLsizei bufSize, GLushort * data)} */
-    public static void glGetnPixelMapusv(@NativeType("GLenum") int map, @NativeType("GLushort *") short[] data) {
-        long __functionAddress = GL.getICD().glGetnPixelMapusv;
-        if (CHECKS) {
-            check(__functionAddress);
-        }
-        callPV(map, data.length, data, __functionAddress);
-    }
-
-    /** {@code void glGetnTexImage(GLenum tex, GLint level, GLenum format, GLenum type, GLsizei bufSize, void * img)} */
-    public static void glGetnTexImage(@NativeType("GLenum") int tex, @NativeType("GLint") int level, @NativeType("GLenum") int format, @NativeType("GLenum") int type, @NativeType("void *") short[] img) {
-        GL45C.glGetnTexImage(tex, level, format, type, img);
-    }
-
-    /** {@code void glGetnTexImage(GLenum tex, GLint level, GLenum format, GLenum type, GLsizei bufSize, void * img)} */
-    public static void glGetnTexImage(@NativeType("GLenum") int tex, @NativeType("GLint") int level, @NativeType("GLenum") int format, @NativeType("GLenum") int type, @NativeType("void *") int[] img) {
-        GL45C.glGetnTexImage(tex, level, format, type, img);
-    }
-
-    /** {@code void glGetnTexImage(GLenum tex, GLint level, GLenum format, GLenum type, GLsizei bufSize, void * img)} */
-    public static void glGetnTexImage(@NativeType("GLenum") int tex, @NativeType("GLint") int level, @NativeType("GLenum") int format, @NativeType("GLenum") int type, @NativeType("void *") float[] img) {
-        GL45C.glGetnTexImage(tex, level, format, type, img);
-    }
-
-    /** {@code void glGetnTexImage(GLenum tex, GLint level, GLenum format, GLenum type, GLsizei bufSize, void * img)} */
-    public static void glGetnTexImage(@NativeType("GLenum") int tex, @NativeType("GLint") int level, @NativeType("GLenum") int format, @NativeType("GLenum") int type, @NativeType("void *") double[] img) {
-        GL45C.glGetnTexImage(tex, level, format, type, img);
-    }
-
-    /** {@code void glReadnPixels(GLint x, GLint y, GLsizei width, GLsizei height, GLenum format, GLenum type, GLsizei bufSize, void * pixels)} */
-    public static void glReadnPixels(@NativeType("GLint") int x, @NativeType("GLint") int y, @NativeType("GLsizei") int width, @NativeType("GLsizei") int height, @NativeType("GLenum") int format, @NativeType("GLenum") int type, @NativeType("void *") short[] pixels) {
-        GL45C.glReadnPixels(x, y, width, height, format, type, pixels);
-    }
-
-    /** {@code void glReadnPixels(GLint x, GLint y, GLsizei width, GLsizei height, GLenum format, GLenum type, GLsizei bufSize, void * pixels)} */
-    public static void glReadnPixels(@NativeType("GLint") int x, @NativeType("GLint") int y, @NativeType("GLsizei") int width, @NativeType("GLsizei") int height, @NativeType("GLenum") int format, @NativeType("GLenum") int type, @NativeType("void *") int[] pixels) {
-        GL45C.glReadnPixels(x, y, width, height, format, type, pixels);
-    }
-
-    /** {@code void glReadnPixels(GLint x, GLint y, GLsizei width, GLsizei height, GLenum format, GLenum type, GLsizei bufSize, void * pixels)} */
-    public static void glReadnPixels(@NativeType("GLint") int x, @NativeType("GLint") int y, @NativeType("GLsizei") int width, @NativeType("GLsizei") int height, @NativeType("GLenum") int format, @NativeType("GLenum") int type, @NativeType("void *") float[] pixels) {
-        GL45C.glReadnPixels(x, y, width, height, format, type, pixels);
-    }
-
-    /** {@code void glGetnColorTable(GLenum target, GLenum format, GLenum type, GLsizei bufSize, void * table)} */
-    public static void glGetnColorTable(@NativeType("GLenum") int target, @NativeType("GLenum") int format, @NativeType("GLenum") int type, @NativeType("void *") short[] table) {
-        long __functionAddress = GL.getICD().glGetnColorTable;
-        if (CHECKS) {
-            check(__functionAddress);
-        }
-        callPV(target, format, type, table.length << 1, table, __functionAddress);
-    }
-
-    /** {@code void glGetnColorTable(GLenum target, GLenum format, GLenum type, GLsizei bufSize, void * table)} */
-    public static void glGetnColorTable(@NativeType("GLenum") int target, @NativeType("GLenum") int format, @NativeType("GLenum") int type, @NativeType("void *") int[] table) {
-        long __functionAddress = GL.getICD().glGetnColorTable;
-        if (CHECKS) {
-            check(__functionAddress);
-        }
-        callPV(target, format, type, table.length << 2, table, __functionAddress);
-    }
-
-    /** {@code void glGetnColorTable(GLenum target, GLenum format, GLenum type, GLsizei bufSize, void * table)} */
-    public static void glGetnColorTable(@NativeType("GLenum") int target, @NativeType("GLenum") int format, @NativeType("GLenum") int type, @NativeType("void *") float[] table) {
-        long __functionAddress = GL.getICD().glGetnColorTable;
-        if (CHECKS) {
-            check(__functionAddress);
-        }
-        callPV(target, format, type, table.length << 2, table, __functionAddress);
-    }
-
-    /** {@code void glGetnUniformfv(GLuint program, GLint location, GLsizei bufSize, GLfloat * params)} */
-    public static void glGetnUniformfv(@NativeType("GLuint") int program, @NativeType("GLint") int location, @NativeType("GLfloat *") float[] params) {
-        GL45C.glGetnUniformfv(program, location, params);
-    }
-
-    /** {@code void glGetnUniformdv(GLuint program, GLint location, GLsizei bufSize, GLdouble * params)} */
-    public static void glGetnUniformdv(@NativeType("GLuint") int program, @NativeType("GLint") int location, @NativeType("GLdouble *") double[] params) {
-        GL45C.glGetnUniformdv(program, location, params);
-    }
-
-    /** {@code void glGetnUniformiv(GLuint program, GLint location, GLsizei bufSize, GLint * params)} */
-    public static void glGetnUniformiv(@NativeType("GLuint") int program, @NativeType("GLint") int location, @NativeType("GLint *") int[] params) {
-        GL45C.glGetnUniformiv(program, location, params);
-    }
-
-    /** {@code void glGetnUniformuiv(GLuint program, GLint location, GLsizei bufSize, GLuint * params)} */
-    public static void glGetnUniformuiv(@NativeType("GLuint") int program, @NativeType("GLint") int location, @NativeType("GLuint *") int[] params) {
-        GL45C.glGetnUniformuiv(program, location, params);
     }
 
 }

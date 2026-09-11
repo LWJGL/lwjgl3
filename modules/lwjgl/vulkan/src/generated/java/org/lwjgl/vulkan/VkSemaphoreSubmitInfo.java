@@ -13,7 +13,6 @@ import org.lwjgl.*;
 import org.lwjgl.system.*;
 
 import static org.lwjgl.system.MemoryUtil.*;
-import static org.lwjgl.system.MemoryStack.*;
 
 /**
  * <pre>{@code
@@ -44,7 +43,7 @@ public class VkSemaphoreSubmitInfo extends Struct<VkSemaphoreSubmitInfo> impleme
         DEVICEINDEX;
 
     static {
-        Layout layout = __struct(
+        var layout = __struct(
             __member(4),
             __member(POINTER_SIZE),
             __member(8),
@@ -80,30 +79,25 @@ public class VkSemaphoreSubmitInfo extends Struct<VkSemaphoreSubmitInfo> impleme
      * <p>The created instance holds a strong reference to the container object.</p>
      */
     public VkSemaphoreSubmitInfo(ByteBuffer container) {
-        super(memAddress(container), __checkContainer(container, SIZEOF));
+        __checkContainer(container, SIZEOF);
+        super(memAddress(container), container);
     }
 
     @Override
     public int sizeof() { return SIZEOF; }
 
     /** @return the value of the {@code sType} field. */
-    @NativeType("VkStructureType")
-    public int sType() { return nsType(address()); }
+    public @NativeType("VkStructureType") int sType() { return nsType(address()); }
     /** @return the value of the {@code pNext} field. */
-    @NativeType("void const *")
-    public long pNext() { return npNext(address()); }
+    public @NativeType("void const *") long pNext() { return npNext(address()); }
     /** @return the value of the {@code semaphore} field. */
-    @NativeType("VkSemaphore")
-    public long semaphore() { return nsemaphore(address()); }
+    public @NativeType("VkSemaphore") long semaphore() { return nsemaphore(address()); }
     /** @return the value of the {@code value} field. */
-    @NativeType("uint64_t")
-    public long value() { return nvalue(address()); }
+    public @NativeType("uint64_t") long value() { return nvalue(address()); }
     /** @return the value of the {@code stageMask} field. */
-    @NativeType("VkPipelineStageFlags2")
-    public long stageMask() { return nstageMask(address()); }
+    public @NativeType("VkPipelineStageFlags2") long stageMask() { return nstageMask(address()); }
     /** @return the value of the {@code deviceIndex} field. */
-    @NativeType("uint32_t")
-    public int deviceIndex() { return ndeviceIndex(address()); }
+    public @NativeType("uint32_t") int deviceIndex() { return ndeviceIndex(address()); }
 
     /** Sets the specified value to the {@code sType} field. */
     public VkSemaphoreSubmitInfo sType(@NativeType("VkStructureType") int value) { nsType(address(), value); return this; }
@@ -135,7 +129,6 @@ public class VkSemaphoreSubmitInfo extends Struct<VkSemaphoreSubmitInfo> impleme
         value(value);
         stageMask(stageMask);
         deviceIndex(deviceIndex);
-
         return this;
     }
 
@@ -165,7 +158,7 @@ public class VkSemaphoreSubmitInfo extends Struct<VkSemaphoreSubmitInfo> impleme
 
     /** Returns a new {@code VkSemaphoreSubmitInfo} instance allocated with {@link BufferUtils}. */
     public static VkSemaphoreSubmitInfo create() {
-        ByteBuffer container = BufferUtils.createByteBuffer(SIZEOF);
+        var container = BufferUtils.createByteBuffer(SIZEOF);
         return new VkSemaphoreSubmitInfo(memAddress(container), container);
     }
 
@@ -203,7 +196,7 @@ public class VkSemaphoreSubmitInfo extends Struct<VkSemaphoreSubmitInfo> impleme
      * @param capacity the buffer capacity
      */
     public static VkSemaphoreSubmitInfo.Buffer create(int capacity) {
-        ByteBuffer container = __create(capacity, SIZEOF);
+        var container = __create(capacity, SIZEOF);
         return new Buffer(memAddress(container), container, -1, 0, capacity, capacity);
     }
 
@@ -262,17 +255,17 @@ public class VkSemaphoreSubmitInfo extends Struct<VkSemaphoreSubmitInfo> impleme
 
     // -----------------------------------
 
-    /** Unsafe version of {@link #sType}. */
+    /** Unsafe version of {@link #sType() sType}. */
     public static int nsType(long struct) { return memGetInt(struct + VkSemaphoreSubmitInfo.STYPE); }
-    /** Unsafe version of {@link #pNext}. */
+    /** Unsafe version of {@link #pNext() pNext}. */
     public static long npNext(long struct) { return memGetAddress(struct + VkSemaphoreSubmitInfo.PNEXT); }
-    /** Unsafe version of {@link #semaphore}. */
+    /** Unsafe version of {@link #semaphore() semaphore}. */
     public static long nsemaphore(long struct) { return memGetLong(struct + VkSemaphoreSubmitInfo.SEMAPHORE); }
-    /** Unsafe version of {@link #value}. */
+    /** Unsafe version of {@link #value() value}. */
     public static long nvalue(long struct) { return memGetLong(struct + VkSemaphoreSubmitInfo.VALUE); }
-    /** Unsafe version of {@link #stageMask}. */
+    /** Unsafe version of {@link #stageMask() stageMask}. */
     public static long nstageMask(long struct) { return memGetLong(struct + VkSemaphoreSubmitInfo.STAGEMASK); }
-    /** Unsafe version of {@link #deviceIndex}. */
+    /** Unsafe version of {@link #deviceIndex() deviceIndex}. */
     public static int ndeviceIndex(long struct) { return memGetInt(struct + VkSemaphoreSubmitInfo.DEVICEINDEX); }
 
     /** Unsafe version of {@link #sType(int) sType}. */
@@ -332,23 +325,17 @@ public class VkSemaphoreSubmitInfo extends Struct<VkSemaphoreSubmitInfo> impleme
         }
 
         /** @return the value of the {@code sType} field. */
-        @NativeType("VkStructureType")
-        public int sType() { return VkSemaphoreSubmitInfo.nsType(address()); }
+        public @NativeType("VkStructureType") int sType() { return VkSemaphoreSubmitInfo.nsType(address()); }
         /** @return the value of the {@code pNext} field. */
-        @NativeType("void const *")
-        public long pNext() { return VkSemaphoreSubmitInfo.npNext(address()); }
+        public @NativeType("void const *") long pNext() { return VkSemaphoreSubmitInfo.npNext(address()); }
         /** @return the value of the {@code semaphore} field. */
-        @NativeType("VkSemaphore")
-        public long semaphore() { return VkSemaphoreSubmitInfo.nsemaphore(address()); }
+        public @NativeType("VkSemaphore") long semaphore() { return VkSemaphoreSubmitInfo.nsemaphore(address()); }
         /** @return the value of the {@code value} field. */
-        @NativeType("uint64_t")
-        public long value() { return VkSemaphoreSubmitInfo.nvalue(address()); }
+        public @NativeType("uint64_t") long value() { return VkSemaphoreSubmitInfo.nvalue(address()); }
         /** @return the value of the {@code stageMask} field. */
-        @NativeType("VkPipelineStageFlags2")
-        public long stageMask() { return VkSemaphoreSubmitInfo.nstageMask(address()); }
+        public @NativeType("VkPipelineStageFlags2") long stageMask() { return VkSemaphoreSubmitInfo.nstageMask(address()); }
         /** @return the value of the {@code deviceIndex} field. */
-        @NativeType("uint32_t")
-        public int deviceIndex() { return VkSemaphoreSubmitInfo.ndeviceIndex(address()); }
+        public @NativeType("uint32_t") int deviceIndex() { return VkSemaphoreSubmitInfo.ndeviceIndex(address()); }
 
         /** Sets the specified value to the {@code sType} field. */
         public VkSemaphoreSubmitInfo.Buffer sType(@NativeType("VkStructureType") int value) { VkSemaphoreSubmitInfo.nsType(address(), value); return this; }

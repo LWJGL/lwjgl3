@@ -14,8 +14,6 @@ import org.lwjgl.system.*;
 
 import static org.lwjgl.system.Checks.*;
 import static org.lwjgl.system.MemoryUtil.*;
-import static org.lwjgl.system.MemoryStack.*;
-
 import static org.lwjgl.vulkan.video.STDVulkanVideoCodecH264.*;
 
 /**
@@ -43,7 +41,7 @@ public class StdVideoH264ScalingLists extends Struct<StdVideoH264ScalingLists> i
         SCALINGLIST8X8;
 
     static {
-        Layout layout = __struct(
+        var layout = __struct(
             __member(2),
             __member(2),
             __array(1, STD_VIDEO_H264_SCALING_LIST_4X4_NUM_ELEMENTS),
@@ -75,30 +73,25 @@ public class StdVideoH264ScalingLists extends Struct<StdVideoH264ScalingLists> i
      * <p>The created instance holds a strong reference to the container object.</p>
      */
     public StdVideoH264ScalingLists(ByteBuffer container) {
-        super(memAddress(container), __checkContainer(container, SIZEOF));
+        __checkContainer(container, SIZEOF);
+        super(memAddress(container), container);
     }
 
     @Override
     public int sizeof() { return SIZEOF; }
 
     /** @return the value of the {@code scaling_list_present_mask} field. */
-    @NativeType("uint16_t")
-    public short scaling_list_present_mask() { return nscaling_list_present_mask(address()); }
+    public @NativeType("uint16_t") short scaling_list_present_mask() { return nscaling_list_present_mask(address()); }
     /** @return the value of the {@code use_default_scaling_matrix_mask} field. */
-    @NativeType("uint16_t")
-    public short use_default_scaling_matrix_mask() { return nuse_default_scaling_matrix_mask(address()); }
+    public @NativeType("uint16_t") short use_default_scaling_matrix_mask() { return nuse_default_scaling_matrix_mask(address()); }
     /** @return a {@link ByteBuffer} view of the {@code ScalingList4x4} field. */
-    @NativeType("uint8_t[STD_VIDEO_H264_SCALING_LIST_4X4_NUM_ELEMENTS]")
-    public ByteBuffer ScalingList4x4() { return nScalingList4x4(address()); }
+    public @NativeType("uint8_t[STD_VIDEO_H264_SCALING_LIST_4X4_NUM_ELEMENTS]") ByteBuffer ScalingList4x4() { return nScalingList4x4(address()); }
     /** @return the value at the specified index of the {@code ScalingList4x4} field. */
-    @NativeType("uint8_t")
-    public byte ScalingList4x4(int index) { return nScalingList4x4(address(), index); }
+    public @NativeType("uint8_t") byte ScalingList4x4(int index) { return nScalingList4x4(address(), index); }
     /** @return a {@link ByteBuffer} view of the {@code ScalingList8x8} field. */
-    @NativeType("uint8_t[STD_VIDEO_H264_SCALING_LIST_8X8_NUM_ELEMENTS]")
-    public ByteBuffer ScalingList8x8() { return nScalingList8x8(address()); }
+    public @NativeType("uint8_t[STD_VIDEO_H264_SCALING_LIST_8X8_NUM_ELEMENTS]") ByteBuffer ScalingList8x8() { return nScalingList8x8(address()); }
     /** @return the value at the specified index of the {@code ScalingList8x8} field. */
-    @NativeType("uint8_t")
-    public byte ScalingList8x8(int index) { return nScalingList8x8(address(), index); }
+    public @NativeType("uint8_t") byte ScalingList8x8(int index) { return nScalingList8x8(address(), index); }
 
     /** Sets the specified value to the {@code scaling_list_present_mask} field. */
     public StdVideoH264ScalingLists scaling_list_present_mask(@NativeType("uint16_t") short value) { nscaling_list_present_mask(address(), value); return this; }
@@ -124,7 +117,6 @@ public class StdVideoH264ScalingLists extends Struct<StdVideoH264ScalingLists> i
         use_default_scaling_matrix_mask(use_default_scaling_matrix_mask);
         ScalingList4x4(ScalingList4x4);
         ScalingList8x8(ScalingList8x8);
-
         return this;
     }
 
@@ -154,7 +146,7 @@ public class StdVideoH264ScalingLists extends Struct<StdVideoH264ScalingLists> i
 
     /** Returns a new {@code StdVideoH264ScalingLists} instance allocated with {@link BufferUtils}. */
     public static StdVideoH264ScalingLists create() {
-        ByteBuffer container = BufferUtils.createByteBuffer(SIZEOF);
+        var container = BufferUtils.createByteBuffer(SIZEOF);
         return new StdVideoH264ScalingLists(memAddress(container), container);
     }
 
@@ -192,7 +184,7 @@ public class StdVideoH264ScalingLists extends Struct<StdVideoH264ScalingLists> i
      * @param capacity the buffer capacity
      */
     public static StdVideoH264ScalingLists.Buffer create(int capacity) {
-        ByteBuffer container = __create(capacity, SIZEOF);
+        var container = __create(capacity, SIZEOF);
         return new Buffer(memAddress(container), container, -1, 0, capacity, capacity);
     }
 
@@ -251,22 +243,18 @@ public class StdVideoH264ScalingLists extends Struct<StdVideoH264ScalingLists> i
 
     // -----------------------------------
 
-    /** Unsafe version of {@link #scaling_list_present_mask}. */
+    /** Unsafe version of {@link #scaling_list_present_mask() scaling_list_present_mask}. */
     public static short nscaling_list_present_mask(long struct) { return memGetShort(struct + StdVideoH264ScalingLists.SCALING_LIST_PRESENT_MASK); }
-    /** Unsafe version of {@link #use_default_scaling_matrix_mask}. */
+    /** Unsafe version of {@link #use_default_scaling_matrix_mask() use_default_scaling_matrix_mask}. */
     public static short nuse_default_scaling_matrix_mask(long struct) { return memGetShort(struct + StdVideoH264ScalingLists.USE_DEFAULT_SCALING_MATRIX_MASK); }
-    /** Unsafe version of {@link #ScalingList4x4}. */
+    /** Unsafe version of {@link #ScalingList4x4() ScalingList4x4}. */
     public static ByteBuffer nScalingList4x4(long struct) { return memByteBuffer(struct + StdVideoH264ScalingLists.SCALINGLIST4X4, STD_VIDEO_H264_SCALING_LIST_4X4_NUM_ELEMENTS); }
     /** Unsafe version of {@link #ScalingList4x4(int) ScalingList4x4}. */
-    public static byte nScalingList4x4(long struct, int index) {
-        return memGetByte(struct + StdVideoH264ScalingLists.SCALINGLIST4X4 + check(index, STD_VIDEO_H264_SCALING_LIST_4X4_NUM_ELEMENTS) * 1);
-    }
-    /** Unsafe version of {@link #ScalingList8x8}. */
+    public static byte nScalingList4x4(long struct, int index) { return memGetByte(struct + StdVideoH264ScalingLists.SCALINGLIST4X4 + check(index, STD_VIDEO_H264_SCALING_LIST_4X4_NUM_ELEMENTS) * 1); }
+    /** Unsafe version of {@link #ScalingList8x8() ScalingList8x8}. */
     public static ByteBuffer nScalingList8x8(long struct) { return memByteBuffer(struct + StdVideoH264ScalingLists.SCALINGLIST8X8, STD_VIDEO_H264_SCALING_LIST_8X8_NUM_ELEMENTS); }
     /** Unsafe version of {@link #ScalingList8x8(int) ScalingList8x8}. */
-    public static byte nScalingList8x8(long struct, int index) {
-        return memGetByte(struct + StdVideoH264ScalingLists.SCALINGLIST8X8 + check(index, STD_VIDEO_H264_SCALING_LIST_8X8_NUM_ELEMENTS) * 1);
-    }
+    public static byte nScalingList8x8(long struct, int index) { return memGetByte(struct + StdVideoH264ScalingLists.SCALINGLIST8X8 + check(index, STD_VIDEO_H264_SCALING_LIST_8X8_NUM_ELEMENTS) * 1); }
 
     /** Unsafe version of {@link #scaling_list_present_mask(short) scaling_list_present_mask}. */
     public static void nscaling_list_present_mask(long struct, short value) { memPutShort(struct + StdVideoH264ScalingLists.SCALING_LIST_PRESENT_MASK, value); }
@@ -274,22 +262,22 @@ public class StdVideoH264ScalingLists extends Struct<StdVideoH264ScalingLists> i
     public static void nuse_default_scaling_matrix_mask(long struct, short value) { memPutShort(struct + StdVideoH264ScalingLists.USE_DEFAULT_SCALING_MATRIX_MASK, value); }
     /** Unsafe version of {@link #ScalingList4x4(ByteBuffer) ScalingList4x4}. */
     public static void nScalingList4x4(long struct, ByteBuffer value) {
-        if (CHECKS) { checkGT(value, STD_VIDEO_H264_SCALING_LIST_4X4_NUM_ELEMENTS); }
+        if (CHECKS) {
+            checkGT(value, STD_VIDEO_H264_SCALING_LIST_4X4_NUM_ELEMENTS);
+        }
         memCopy(memAddress(value), struct + StdVideoH264ScalingLists.SCALINGLIST4X4, value.remaining() * 1);
     }
     /** Unsafe version of {@link #ScalingList4x4(int, byte) ScalingList4x4}. */
-    public static void nScalingList4x4(long struct, int index, byte value) {
-        memPutByte(struct + StdVideoH264ScalingLists.SCALINGLIST4X4 + check(index, STD_VIDEO_H264_SCALING_LIST_4X4_NUM_ELEMENTS) * 1, value);
-    }
+    public static void nScalingList4x4(long struct, int index, byte value) { memPutByte(struct + StdVideoH264ScalingLists.SCALINGLIST4X4 + check(index, STD_VIDEO_H264_SCALING_LIST_4X4_NUM_ELEMENTS) * 1, value); }
     /** Unsafe version of {@link #ScalingList8x8(ByteBuffer) ScalingList8x8}. */
     public static void nScalingList8x8(long struct, ByteBuffer value) {
-        if (CHECKS) { checkGT(value, STD_VIDEO_H264_SCALING_LIST_8X8_NUM_ELEMENTS); }
+        if (CHECKS) {
+            checkGT(value, STD_VIDEO_H264_SCALING_LIST_8X8_NUM_ELEMENTS);
+        }
         memCopy(memAddress(value), struct + StdVideoH264ScalingLists.SCALINGLIST8X8, value.remaining() * 1);
     }
     /** Unsafe version of {@link #ScalingList8x8(int, byte) ScalingList8x8}. */
-    public static void nScalingList8x8(long struct, int index, byte value) {
-        memPutByte(struct + StdVideoH264ScalingLists.SCALINGLIST8X8 + check(index, STD_VIDEO_H264_SCALING_LIST_8X8_NUM_ELEMENTS) * 1, value);
-    }
+    public static void nScalingList8x8(long struct, int index, byte value) { memPutByte(struct + StdVideoH264ScalingLists.SCALINGLIST8X8 + check(index, STD_VIDEO_H264_SCALING_LIST_8X8_NUM_ELEMENTS) * 1, value); }
 
     // -----------------------------------
 
@@ -335,23 +323,17 @@ public class StdVideoH264ScalingLists extends Struct<StdVideoH264ScalingLists> i
         }
 
         /** @return the value of the {@code scaling_list_present_mask} field. */
-        @NativeType("uint16_t")
-        public short scaling_list_present_mask() { return StdVideoH264ScalingLists.nscaling_list_present_mask(address()); }
+        public @NativeType("uint16_t") short scaling_list_present_mask() { return StdVideoH264ScalingLists.nscaling_list_present_mask(address()); }
         /** @return the value of the {@code use_default_scaling_matrix_mask} field. */
-        @NativeType("uint16_t")
-        public short use_default_scaling_matrix_mask() { return StdVideoH264ScalingLists.nuse_default_scaling_matrix_mask(address()); }
+        public @NativeType("uint16_t") short use_default_scaling_matrix_mask() { return StdVideoH264ScalingLists.nuse_default_scaling_matrix_mask(address()); }
         /** @return a {@link ByteBuffer} view of the {@code ScalingList4x4} field. */
-        @NativeType("uint8_t[STD_VIDEO_H264_SCALING_LIST_4X4_NUM_ELEMENTS]")
-        public ByteBuffer ScalingList4x4() { return StdVideoH264ScalingLists.nScalingList4x4(address()); }
+        public @NativeType("uint8_t[STD_VIDEO_H264_SCALING_LIST_4X4_NUM_ELEMENTS]") ByteBuffer ScalingList4x4() { return StdVideoH264ScalingLists.nScalingList4x4(address()); }
         /** @return the value at the specified index of the {@code ScalingList4x4} field. */
-        @NativeType("uint8_t")
-        public byte ScalingList4x4(int index) { return StdVideoH264ScalingLists.nScalingList4x4(address(), index); }
+        public @NativeType("uint8_t") byte ScalingList4x4(int index) { return StdVideoH264ScalingLists.nScalingList4x4(address(), index); }
         /** @return a {@link ByteBuffer} view of the {@code ScalingList8x8} field. */
-        @NativeType("uint8_t[STD_VIDEO_H264_SCALING_LIST_8X8_NUM_ELEMENTS]")
-        public ByteBuffer ScalingList8x8() { return StdVideoH264ScalingLists.nScalingList8x8(address()); }
+        public @NativeType("uint8_t[STD_VIDEO_H264_SCALING_LIST_8X8_NUM_ELEMENTS]") ByteBuffer ScalingList8x8() { return StdVideoH264ScalingLists.nScalingList8x8(address()); }
         /** @return the value at the specified index of the {@code ScalingList8x8} field. */
-        @NativeType("uint8_t")
-        public byte ScalingList8x8(int index) { return StdVideoH264ScalingLists.nScalingList8x8(address(), index); }
+        public @NativeType("uint8_t") byte ScalingList8x8(int index) { return StdVideoH264ScalingLists.nScalingList8x8(address(), index); }
 
         /** Sets the specified value to the {@code scaling_list_present_mask} field. */
         public StdVideoH264ScalingLists.Buffer scaling_list_present_mask(@NativeType("uint16_t") short value) { StdVideoH264ScalingLists.nscaling_list_present_mask(address(), value); return this; }

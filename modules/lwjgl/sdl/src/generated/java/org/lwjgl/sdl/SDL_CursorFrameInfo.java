@@ -14,7 +14,6 @@ import org.lwjgl.system.*;
 
 import static org.lwjgl.system.Checks.*;
 import static org.lwjgl.system.MemoryUtil.*;
-import static org.lwjgl.system.MemoryStack.*;
 
 /**
  * <pre><code>
@@ -37,7 +36,7 @@ public class SDL_CursorFrameInfo extends Struct<SDL_CursorFrameInfo> implements 
         DURATION;
 
     static {
-        Layout layout = __struct(
+        var layout = __struct(
             __member(POINTER_SIZE),
             __member(4)
         );
@@ -65,18 +64,17 @@ public class SDL_CursorFrameInfo extends Struct<SDL_CursorFrameInfo> implements 
      * <p>The created instance holds a strong reference to the container object.</p>
      */
     public SDL_CursorFrameInfo(ByteBuffer container) {
-        super(memAddress(container), __checkContainer(container, SIZEOF));
+        __checkContainer(container, SIZEOF);
+        super(memAddress(container), container);
     }
 
     @Override
     public int sizeof() { return SIZEOF; }
 
     /** @return a {@link SDL_Surface} view of the struct pointed to by the {@code surface} field. */
-    @NativeType("SDL_Surface *")
-    public SDL_Surface surface() { return nsurface(address()); }
+    public @NativeType("SDL_Surface *") SDL_Surface surface() { return nsurface(address()); }
     /** @return the value of the {@code duration} field. */
-    @NativeType("Uint32")
-    public int duration() { return nduration(address()); }
+    public @NativeType("Uint32") int duration() { return nduration(address()); }
 
     /** Sets the address of the specified {@link SDL_Surface} to the {@code surface} field. */
     public SDL_CursorFrameInfo surface(@NativeType("SDL_Surface *") SDL_Surface value) { nsurface(address(), value); return this; }
@@ -90,7 +88,6 @@ public class SDL_CursorFrameInfo extends Struct<SDL_CursorFrameInfo> implements 
     ) {
         surface(surface);
         duration(duration);
-
         return this;
     }
 
@@ -120,7 +117,7 @@ public class SDL_CursorFrameInfo extends Struct<SDL_CursorFrameInfo> implements 
 
     /** Returns a new {@code SDL_CursorFrameInfo} instance allocated with {@link BufferUtils}. */
     public static SDL_CursorFrameInfo create() {
-        ByteBuffer container = BufferUtils.createByteBuffer(SIZEOF);
+        var container = BufferUtils.createByteBuffer(SIZEOF);
         return new SDL_CursorFrameInfo(memAddress(container), container);
     }
 
@@ -158,7 +155,7 @@ public class SDL_CursorFrameInfo extends Struct<SDL_CursorFrameInfo> implements 
      * @param capacity the buffer capacity
      */
     public static SDL_CursorFrameInfo.Buffer create(int capacity) {
-        ByteBuffer container = __create(capacity, SIZEOF);
+        var container = __create(capacity, SIZEOF);
         return new Buffer(memAddress(container), container, -1, 0, capacity, capacity);
     }
 
@@ -217,9 +214,9 @@ public class SDL_CursorFrameInfo extends Struct<SDL_CursorFrameInfo> implements 
 
     // -----------------------------------
 
-    /** Unsafe version of {@link #surface}. */
+    /** Unsafe version of {@link #surface() surface}. */
     public static SDL_Surface nsurface(long struct) { return SDL_Surface.create(memGetAddress(struct + SDL_CursorFrameInfo.SURFACE)); }
-    /** Unsafe version of {@link #duration}. */
+    /** Unsafe version of {@link #duration() duration}. */
     public static int nduration(long struct) { return memGetInt(struct + SDL_CursorFrameInfo.DURATION); }
 
     /** Unsafe version of {@link #surface(SDL_Surface) surface}. */
@@ -280,11 +277,9 @@ public class SDL_CursorFrameInfo extends Struct<SDL_CursorFrameInfo> implements 
         }
 
         /** @return a {@link SDL_Surface} view of the struct pointed to by the {@code surface} field. */
-        @NativeType("SDL_Surface *")
-        public SDL_Surface surface() { return SDL_CursorFrameInfo.nsurface(address()); }
+        public @NativeType("SDL_Surface *") SDL_Surface surface() { return SDL_CursorFrameInfo.nsurface(address()); }
         /** @return the value of the {@code duration} field. */
-        @NativeType("Uint32")
-        public int duration() { return SDL_CursorFrameInfo.nduration(address()); }
+        public @NativeType("Uint32") int duration() { return SDL_CursorFrameInfo.nduration(address()); }
 
         /** Sets the address of the specified {@link SDL_Surface} to the {@code surface} field. */
         public SDL_CursorFrameInfo.Buffer surface(@NativeType("SDL_Surface *") SDL_Surface value) { SDL_CursorFrameInfo.nsurface(address(), value); return this; }

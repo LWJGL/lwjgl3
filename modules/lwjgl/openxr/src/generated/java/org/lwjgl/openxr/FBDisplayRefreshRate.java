@@ -7,15 +7,27 @@ package org.lwjgl.openxr;
 
 import org.jspecify.annotations.*;
 
+import java.lang.foreign.*;
 import java.nio.*;
 
 import org.lwjgl.system.*;
+import org.lwjgl.system.ffm.*;
 
 import static org.lwjgl.system.Checks.*;
-import static org.lwjgl.system.JNI.*;
 import static org.lwjgl.system.MemoryUtil.*;
+import static org.lwjgl.system.ffm.FFM.*;
 
 public class FBDisplayRefreshRate {
+
+    public static final Binding $ = ffmGenerate(Binding.class, XR.LIBRARY_CONFIG);
+
+    @FFMFunctionAddress
+    @FFMPrefix("xr")
+    public interface Binding {
+        int EnumerateDisplayRefreshRatesFB(MemorySegment __functionAddress, @FFMPointer long session, @FFMUnsigned int displayRefreshRateCapacityInput, @FFMPointer long displayRefreshRateCountOutput, @FFMNullable @FFMPointer long displayRefreshRates);
+        int GetDisplayRefreshRateFB(MemorySegment __functionAddress, @FFMPointer long session, @FFMPointer long displayRefreshRate);
+        int RequestDisplayRefreshRateFB(MemorySegment __functionAddress, @FFMPointer long session, float displayRefreshRate);
+    }
 
     public static final int XR_FB_display_refresh_rate_SPEC_VERSION = 1;
 
@@ -33,16 +45,12 @@ public class FBDisplayRefreshRate {
 
     /** {@code XrResult xrEnumerateDisplayRefreshRatesFB(XrSession session, uint32_t displayRefreshRateCapacityInput, uint32_t * displayRefreshRateCountOutput, float * displayRefreshRates)} */
     public static int nxrEnumerateDisplayRefreshRatesFB(XrSession session, int displayRefreshRateCapacityInput, long displayRefreshRateCountOutput, long displayRefreshRates) {
-        long __functionAddress = session.getCapabilities().xrEnumerateDisplayRefreshRatesFB;
-        if (CHECKS) {
-            check(__functionAddress);
-        }
-        return callPPPI(session.address(), displayRefreshRateCapacityInput, displayRefreshRateCountOutput, displayRefreshRates, __functionAddress);
+        var __functionAddress = session.capabilities().xrEnumerateDisplayRefreshRatesFB;
+        return $.EnumerateDisplayRefreshRatesFB(__functionAddress, session.address(), displayRefreshRateCapacityInput, displayRefreshRateCountOutput, displayRefreshRates);
     }
 
     /** {@code XrResult xrEnumerateDisplayRefreshRatesFB(XrSession session, uint32_t displayRefreshRateCapacityInput, uint32_t * displayRefreshRateCountOutput, float * displayRefreshRates)} */
-    @NativeType("XrResult")
-    public static int xrEnumerateDisplayRefreshRatesFB(XrSession session, @NativeType("uint32_t *") IntBuffer displayRefreshRateCountOutput, @NativeType("float *") @Nullable FloatBuffer displayRefreshRates) {
+    public static @NativeType("XrResult") int xrEnumerateDisplayRefreshRatesFB(XrSession session, @NativeType("uint32_t *") IntBuffer displayRefreshRateCountOutput, @Nullable @NativeType("float *") FloatBuffer displayRefreshRates) {
         if (CHECKS) {
             check(displayRefreshRateCountOutput, 1);
         }
@@ -53,16 +61,12 @@ public class FBDisplayRefreshRate {
 
     /** {@code XrResult xrGetDisplayRefreshRateFB(XrSession session, float * displayRefreshRate)} */
     public static int nxrGetDisplayRefreshRateFB(XrSession session, long displayRefreshRate) {
-        long __functionAddress = session.getCapabilities().xrGetDisplayRefreshRateFB;
-        if (CHECKS) {
-            check(__functionAddress);
-        }
-        return callPPI(session.address(), displayRefreshRate, __functionAddress);
+        var __functionAddress = session.capabilities().xrGetDisplayRefreshRateFB;
+        return $.GetDisplayRefreshRateFB(__functionAddress, session.address(), displayRefreshRate);
     }
 
     /** {@code XrResult xrGetDisplayRefreshRateFB(XrSession session, float * displayRefreshRate)} */
-    @NativeType("XrResult")
-    public static int xrGetDisplayRefreshRateFB(XrSession session, @NativeType("float *") FloatBuffer displayRefreshRate) {
+    public static @NativeType("XrResult") int xrGetDisplayRefreshRateFB(XrSession session, @NativeType("float *") FloatBuffer displayRefreshRate) {
         if (CHECKS) {
             check(displayRefreshRate, 1);
         }
@@ -72,13 +76,9 @@ public class FBDisplayRefreshRate {
     // --- [ xrRequestDisplayRefreshRateFB ] ---
 
     /** {@code XrResult xrRequestDisplayRefreshRateFB(XrSession session, float displayRefreshRate)} */
-    @NativeType("XrResult")
-    public static int xrRequestDisplayRefreshRateFB(XrSession session, float displayRefreshRate) {
-        long __functionAddress = session.getCapabilities().xrRequestDisplayRefreshRateFB;
-        if (CHECKS) {
-            check(__functionAddress);
-        }
-        return callPI(session.address(), displayRefreshRate, __functionAddress);
+    public static @NativeType("XrResult") int xrRequestDisplayRefreshRateFB(XrSession session, float displayRefreshRate) {
+        var __functionAddress = session.capabilities().xrRequestDisplayRefreshRateFB;
+        return $.RequestDisplayRefreshRateFB(__functionAddress, session.address(), displayRefreshRate);
     }
 
 }

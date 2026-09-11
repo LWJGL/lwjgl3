@@ -13,7 +13,6 @@ import org.lwjgl.*;
 import org.lwjgl.system.*;
 
 import static org.lwjgl.system.MemoryUtil.*;
-import static org.lwjgl.system.MemoryStack.*;
 
 /**
  * <pre>{@code
@@ -40,7 +39,7 @@ public class XrFuturePollResultProgressBD extends Struct<XrFuturePollResultProgr
         PROGRESSPERCENTAGE;
 
     static {
-        Layout layout = __struct(
+        var layout = __struct(
             __member(4),
             __member(POINTER_SIZE),
             __member(4),
@@ -72,24 +71,21 @@ public class XrFuturePollResultProgressBD extends Struct<XrFuturePollResultProgr
      * <p>The created instance holds a strong reference to the container object.</p>
      */
     public XrFuturePollResultProgressBD(ByteBuffer container) {
-        super(memAddress(container), __checkContainer(container, SIZEOF));
+        __checkContainer(container, SIZEOF);
+        super(memAddress(container), container);
     }
 
     @Override
     public int sizeof() { return SIZEOF; }
 
     /** @return the value of the {@code type} field. */
-    @NativeType("XrStructureType")
-    public int type() { return ntype(address()); }
+    public @NativeType("XrStructureType") int type() { return ntype(address()); }
     /** @return the value of the {@code next} field. */
-    @NativeType("void *")
-    public long next() { return nnext(address()); }
+    public @NativeType("void *") long next() { return nnext(address()); }
     /** @return the value of the {@code isSupported} field. */
-    @NativeType("XrBool32")
-    public boolean isSupported() { return nisSupported(address()) != 0; }
+    public @NativeType("XrBool32") boolean isSupported() { return nisSupported(address()) != 0; }
     /** @return the value of the {@code progressPercentage} field. */
-    @NativeType("uint32_t")
-    public int progressPercentage() { return nprogressPercentage(address()); }
+    public @NativeType("uint32_t") int progressPercentage() { return nprogressPercentage(address()); }
 
     /** Sets the specified value to the {@code type} field. */
     public XrFuturePollResultProgressBD type(@NativeType("XrStructureType") int value) { ntype(address(), value); return this; }
@@ -105,7 +101,6 @@ public class XrFuturePollResultProgressBD extends Struct<XrFuturePollResultProgr
     ) {
         type(type);
         next(next);
-
         return this;
     }
 
@@ -135,7 +130,7 @@ public class XrFuturePollResultProgressBD extends Struct<XrFuturePollResultProgr
 
     /** Returns a new {@code XrFuturePollResultProgressBD} instance allocated with {@link BufferUtils}. */
     public static XrFuturePollResultProgressBD create() {
-        ByteBuffer container = BufferUtils.createByteBuffer(SIZEOF);
+        var container = BufferUtils.createByteBuffer(SIZEOF);
         return new XrFuturePollResultProgressBD(memAddress(container), container);
     }
 
@@ -173,7 +168,7 @@ public class XrFuturePollResultProgressBD extends Struct<XrFuturePollResultProgr
      * @param capacity the buffer capacity
      */
     public static XrFuturePollResultProgressBD.Buffer create(int capacity) {
-        ByteBuffer container = __create(capacity, SIZEOF);
+        var container = __create(capacity, SIZEOF);
         return new Buffer(memAddress(container), container, -1, 0, capacity, capacity);
     }
 
@@ -232,13 +227,13 @@ public class XrFuturePollResultProgressBD extends Struct<XrFuturePollResultProgr
 
     // -----------------------------------
 
-    /** Unsafe version of {@link #type}. */
+    /** Unsafe version of {@link #type() type}. */
     public static int ntype(long struct) { return memGetInt(struct + XrFuturePollResultProgressBD.TYPE); }
-    /** Unsafe version of {@link #next}. */
+    /** Unsafe version of {@link #next() next}. */
     public static long nnext(long struct) { return memGetAddress(struct + XrFuturePollResultProgressBD.NEXT); }
-    /** Unsafe version of {@link #isSupported}. */
+    /** Unsafe version of {@link #isSupported() isSupported}. */
     public static int nisSupported(long struct) { return memGetInt(struct + XrFuturePollResultProgressBD.ISSUPPORTED); }
-    /** Unsafe version of {@link #progressPercentage}. */
+    /** Unsafe version of {@link #progressPercentage() progressPercentage}. */
     public static int nprogressPercentage(long struct) { return memGetInt(struct + XrFuturePollResultProgressBD.PROGRESSPERCENTAGE); }
 
     /** Unsafe version of {@link #type(int) type}. */
@@ -290,17 +285,13 @@ public class XrFuturePollResultProgressBD extends Struct<XrFuturePollResultProgr
         }
 
         /** @return the value of the {@code type} field. */
-        @NativeType("XrStructureType")
-        public int type() { return XrFuturePollResultProgressBD.ntype(address()); }
+        public @NativeType("XrStructureType") int type() { return XrFuturePollResultProgressBD.ntype(address()); }
         /** @return the value of the {@code next} field. */
-        @NativeType("void *")
-        public long next() { return XrFuturePollResultProgressBD.nnext(address()); }
+        public @NativeType("void *") long next() { return XrFuturePollResultProgressBD.nnext(address()); }
         /** @return the value of the {@code isSupported} field. */
-        @NativeType("XrBool32")
-        public boolean isSupported() { return XrFuturePollResultProgressBD.nisSupported(address()) != 0; }
+        public @NativeType("XrBool32") boolean isSupported() { return XrFuturePollResultProgressBD.nisSupported(address()) != 0; }
         /** @return the value of the {@code progressPercentage} field. */
-        @NativeType("uint32_t")
-        public int progressPercentage() { return XrFuturePollResultProgressBD.nprogressPercentage(address()); }
+        public @NativeType("uint32_t") int progressPercentage() { return XrFuturePollResultProgressBD.nprogressPercentage(address()); }
 
         /** Sets the specified value to the {@code type} field. */
         public XrFuturePollResultProgressBD.Buffer type(@NativeType("XrStructureType") int value) { XrFuturePollResultProgressBD.ntype(address(), value); return this; }

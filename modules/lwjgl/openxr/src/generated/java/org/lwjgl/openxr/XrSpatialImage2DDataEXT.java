@@ -14,7 +14,6 @@ import org.lwjgl.system.*;
 
 import static org.lwjgl.system.Checks.*;
 import static org.lwjgl.system.MemoryUtil.*;
-import static org.lwjgl.system.MemoryStack.*;
 
 /**
  * <pre>{@code
@@ -37,7 +36,7 @@ public class XrSpatialImage2DDataEXT extends Struct<XrSpatialImage2DDataEXT> imp
         REFERENCEIMAGEINDEX;
 
     static {
-        Layout layout = __struct(
+        var layout = __struct(
             __member(POINTER_SIZE),
             __member(4)
         );
@@ -65,18 +64,17 @@ public class XrSpatialImage2DDataEXT extends Struct<XrSpatialImage2DDataEXT> imp
      * <p>The created instance holds a strong reference to the container object.</p>
      */
     public XrSpatialImage2DDataEXT(ByteBuffer container) {
-        super(memAddress(container), __checkContainer(container, SIZEOF));
+        __checkContainer(container, SIZEOF);
+        super(memAddress(container), container);
     }
 
     @Override
     public int sizeof() { return SIZEOF; }
 
     /** @return the value of the {@code imageTrackingDatabase} field. */
-    @NativeType("XrSpatialImageTrackingDatabaseEXT")
-    public long imageTrackingDatabase() { return nimageTrackingDatabase(address()); }
+    public @NativeType("XrSpatialImageTrackingDatabaseEXT") long imageTrackingDatabase() { return nimageTrackingDatabase(address()); }
     /** @return the value of the {@code referenceImageIndex} field. */
-    @NativeType("uint32_t")
-    public int referenceImageIndex() { return nreferenceImageIndex(address()); }
+    public @NativeType("uint32_t") int referenceImageIndex() { return nreferenceImageIndex(address()); }
 
     /** Sets the specified value to the {@code imageTrackingDatabase} field. */
     public XrSpatialImage2DDataEXT imageTrackingDatabase(XrSpatialImageTrackingDatabaseEXT value) { nimageTrackingDatabase(address(), value); return this; }
@@ -90,7 +88,6 @@ public class XrSpatialImage2DDataEXT extends Struct<XrSpatialImage2DDataEXT> imp
     ) {
         imageTrackingDatabase(imageTrackingDatabase);
         referenceImageIndex(referenceImageIndex);
-
         return this;
     }
 
@@ -120,7 +117,7 @@ public class XrSpatialImage2DDataEXT extends Struct<XrSpatialImage2DDataEXT> imp
 
     /** Returns a new {@code XrSpatialImage2DDataEXT} instance allocated with {@link BufferUtils}. */
     public static XrSpatialImage2DDataEXT create() {
-        ByteBuffer container = BufferUtils.createByteBuffer(SIZEOF);
+        var container = BufferUtils.createByteBuffer(SIZEOF);
         return new XrSpatialImage2DDataEXT(memAddress(container), container);
     }
 
@@ -158,7 +155,7 @@ public class XrSpatialImage2DDataEXT extends Struct<XrSpatialImage2DDataEXT> imp
      * @param capacity the buffer capacity
      */
     public static XrSpatialImage2DDataEXT.Buffer create(int capacity) {
-        ByteBuffer container = __create(capacity, SIZEOF);
+        var container = __create(capacity, SIZEOF);
         return new Buffer(memAddress(container), container, -1, 0, capacity, capacity);
     }
 
@@ -217,9 +214,9 @@ public class XrSpatialImage2DDataEXT extends Struct<XrSpatialImage2DDataEXT> imp
 
     // -----------------------------------
 
-    /** Unsafe version of {@link #imageTrackingDatabase}. */
+    /** Unsafe version of {@link #imageTrackingDatabase() imageTrackingDatabase}. */
     public static long nimageTrackingDatabase(long struct) { return memGetAddress(struct + XrSpatialImage2DDataEXT.IMAGETRACKINGDATABASE); }
-    /** Unsafe version of {@link #referenceImageIndex}. */
+    /** Unsafe version of {@link #referenceImageIndex() referenceImageIndex}. */
     public static int nreferenceImageIndex(long struct) { return memGetInt(struct + XrSpatialImage2DDataEXT.REFERENCEIMAGEINDEX); }
 
     /** Unsafe version of {@link #imageTrackingDatabase(XrSpatialImageTrackingDatabaseEXT) imageTrackingDatabase}. */
@@ -280,11 +277,9 @@ public class XrSpatialImage2DDataEXT extends Struct<XrSpatialImage2DDataEXT> imp
         }
 
         /** @return the value of the {@code imageTrackingDatabase} field. */
-        @NativeType("XrSpatialImageTrackingDatabaseEXT")
-        public long imageTrackingDatabase() { return XrSpatialImage2DDataEXT.nimageTrackingDatabase(address()); }
+        public @NativeType("XrSpatialImageTrackingDatabaseEXT") long imageTrackingDatabase() { return XrSpatialImage2DDataEXT.nimageTrackingDatabase(address()); }
         /** @return the value of the {@code referenceImageIndex} field. */
-        @NativeType("uint32_t")
-        public int referenceImageIndex() { return XrSpatialImage2DDataEXT.nreferenceImageIndex(address()); }
+        public @NativeType("uint32_t") int referenceImageIndex() { return XrSpatialImage2DDataEXT.nreferenceImageIndex(address()); }
 
         /** Sets the specified value to the {@code imageTrackingDatabase} field. */
         public XrSpatialImage2DDataEXT.Buffer imageTrackingDatabase(XrSpatialImageTrackingDatabaseEXT value) { XrSpatialImage2DDataEXT.nimageTrackingDatabase(address(), value); return this; }

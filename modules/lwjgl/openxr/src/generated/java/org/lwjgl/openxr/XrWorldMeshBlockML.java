@@ -14,7 +14,6 @@ import org.lwjgl.system.*;
 
 import static org.lwjgl.system.Checks.*;
 import static org.lwjgl.system.MemoryUtil.*;
-import static org.lwjgl.system.MemoryStack.*;
 
 /**
  * <pre><code>
@@ -63,7 +62,7 @@ public class XrWorldMeshBlockML extends Struct<XrWorldMeshBlockML> implements Na
     static {
         XrUuidEXT.createSafe(NULL);
 
-        Layout layout = __struct(
+        var layout = __struct(
             __member(4),
             __member(POINTER_SIZE),
             __member(XrUuidEXT.SIZEOF, XrUuidEXT.ALIGNOF),
@@ -115,53 +114,41 @@ public class XrWorldMeshBlockML extends Struct<XrWorldMeshBlockML> implements Na
      * <p>The created instance holds a strong reference to the container object.</p>
      */
     public XrWorldMeshBlockML(ByteBuffer container) {
-        super(memAddress(container), __checkContainer(container, SIZEOF));
+        __checkContainer(container, SIZEOF);
+        super(memAddress(container), container);
     }
 
     @Override
     public int sizeof() { return SIZEOF; }
 
     /** @return the value of the {@code type} field. */
-    @NativeType("XrStructureType")
-    public int type() { return ntype(address()); }
+    public @NativeType("XrStructureType") int type() { return ntype(address()); }
     /** @return the value of the {@code next} field. */
-    @NativeType("void *")
-    public long next() { return nnext(address()); }
+    public @NativeType("void *") long next() { return nnext(address()); }
     /** @return a {@link XrUuidEXT} view of the {@code uuid} field. */
     public XrUuidEXT uuid() { return nuuid(address()); }
     /** @return the value of the {@code blockResult} field. */
-    @NativeType("XrWorldMeshBlockResultML")
-    public int blockResult() { return nblockResult(address()); }
+    public @NativeType("XrWorldMeshBlockResultML") int blockResult() { return nblockResult(address()); }
     /** @return the value of the {@code lod} field. */
-    @NativeType("XrWorldMeshDetectorLodML")
-    public int lod() { return nlod(address()); }
+    public @NativeType("XrWorldMeshDetectorLodML") int lod() { return nlod(address()); }
     /** @return the value of the {@code flags} field. */
-    @NativeType("XrWorldMeshDetectorFlagsML")
-    public long flags() { return nflags(address()); }
+    public @NativeType("XrWorldMeshDetectorFlagsML") long flags() { return nflags(address()); }
     /** @return the value of the {@code indexCount} field. */
-    @NativeType("uint32_t")
-    public int indexCount() { return nindexCount(address()); }
+    public @NativeType("uint32_t") int indexCount() { return nindexCount(address()); }
     /** @return a {@link ShortBuffer} view of the data pointed to by the {@code indexBuffer} field. */
-    @NativeType("uint16_t *")
-    public ShortBuffer indexBuffer() { return nindexBuffer(address()); }
+    public @NativeType("uint16_t *") ShortBuffer indexBuffer() { return nindexBuffer(address()); }
     /** @return the value of the {@code vertexCount} field. */
-    @NativeType("uint32_t")
-    public int vertexCount() { return nvertexCount(address()); }
+    public @NativeType("uint32_t") int vertexCount() { return nvertexCount(address()); }
     /** @return a {@link XrVector3f.Buffer} view of the struct array pointed to by the {@code vertexBuffer} field. */
-    @NativeType("XrVector3f *")
-    public XrVector3f.Buffer vertexBuffer() { return nvertexBuffer(address()); }
+    public @NativeType("XrVector3f *") XrVector3f.Buffer vertexBuffer() { return nvertexBuffer(address()); }
     /** @return the value of the {@code normalCount} field. */
-    @NativeType("uint32_t")
-    public int normalCount() { return nnormalCount(address()); }
+    public @NativeType("uint32_t") int normalCount() { return nnormalCount(address()); }
     /** @return a {@link XrVector3f.Buffer} view of the struct array pointed to by the {@code normalBuffer} field. */
-    @NativeType("XrVector3f *")
-    public XrVector3f.Buffer normalBuffer() { return nnormalBuffer(address()); }
+    public @NativeType("XrVector3f *") XrVector3f.Buffer normalBuffer() { return nnormalBuffer(address()); }
     /** @return the value of the {@code confidenceCount} field. */
-    @NativeType("uint32_t")
-    public int confidenceCount() { return nconfidenceCount(address()); }
+    public @NativeType("uint32_t") int confidenceCount() { return nconfidenceCount(address()); }
     /** @return a {@link FloatBuffer} view of the data pointed to by the {@code confidenceBuffer} field. */
-    @NativeType("float *")
-    public FloatBuffer confidenceBuffer() { return nconfidenceBuffer(address()); }
+    public @NativeType("float *") FloatBuffer confidenceBuffer() { return nconfidenceBuffer(address()); }
 
     /** Sets the specified value to the {@code type} field. */
     public XrWorldMeshBlockML type(@NativeType("XrStructureType") int value) { ntype(address(), value); return this; }
@@ -211,7 +198,6 @@ public class XrWorldMeshBlockML extends Struct<XrWorldMeshBlockML> implements Na
         vertexBuffer(vertexBuffer);
         normalBuffer(normalBuffer);
         confidenceBuffer(confidenceBuffer);
-
         return this;
     }
 
@@ -241,7 +227,7 @@ public class XrWorldMeshBlockML extends Struct<XrWorldMeshBlockML> implements Na
 
     /** Returns a new {@code XrWorldMeshBlockML} instance allocated with {@link BufferUtils}. */
     public static XrWorldMeshBlockML create() {
-        ByteBuffer container = BufferUtils.createByteBuffer(SIZEOF);
+        var container = BufferUtils.createByteBuffer(SIZEOF);
         return new XrWorldMeshBlockML(memAddress(container), container);
     }
 
@@ -279,7 +265,7 @@ public class XrWorldMeshBlockML extends Struct<XrWorldMeshBlockML> implements Na
      * @param capacity the buffer capacity
      */
     public static XrWorldMeshBlockML.Buffer create(int capacity) {
-        ByteBuffer container = __create(capacity, SIZEOF);
+        var container = __create(capacity, SIZEOF);
         return new Buffer(memAddress(container), container, -1, 0, capacity, capacity);
     }
 
@@ -338,31 +324,31 @@ public class XrWorldMeshBlockML extends Struct<XrWorldMeshBlockML> implements Na
 
     // -----------------------------------
 
-    /** Unsafe version of {@link #type}. */
+    /** Unsafe version of {@link #type() type}. */
     public static int ntype(long struct) { return memGetInt(struct + XrWorldMeshBlockML.TYPE); }
-    /** Unsafe version of {@link #next}. */
+    /** Unsafe version of {@link #next() next}. */
     public static long nnext(long struct) { return memGetAddress(struct + XrWorldMeshBlockML.NEXT); }
-    /** Unsafe version of {@link #uuid}. */
+    /** Unsafe version of {@link #uuid() uuid}. */
     public static XrUuidEXT nuuid(long struct) { return XrUuidEXT.create(struct + XrWorldMeshBlockML.UUID); }
-    /** Unsafe version of {@link #blockResult}. */
+    /** Unsafe version of {@link #blockResult() blockResult}. */
     public static int nblockResult(long struct) { return memGetInt(struct + XrWorldMeshBlockML.BLOCKRESULT); }
-    /** Unsafe version of {@link #lod}. */
+    /** Unsafe version of {@link #lod() lod}. */
     public static int nlod(long struct) { return memGetInt(struct + XrWorldMeshBlockML.LOD); }
-    /** Unsafe version of {@link #flags}. */
+    /** Unsafe version of {@link #flags() flags}. */
     public static long nflags(long struct) { return memGetLong(struct + XrWorldMeshBlockML.FLAGS); }
-    /** Unsafe version of {@link #indexCount}. */
+    /** Unsafe version of {@link #indexCount() indexCount}. */
     public static int nindexCount(long struct) { return memGetInt(struct + XrWorldMeshBlockML.INDEXCOUNT); }
     /** Unsafe version of {@link #indexBuffer() indexBuffer}. */
     public static ShortBuffer nindexBuffer(long struct) { return memShortBuffer(memGetAddress(struct + XrWorldMeshBlockML.INDEXBUFFER), nindexCount(struct)); }
-    /** Unsafe version of {@link #vertexCount}. */
+    /** Unsafe version of {@link #vertexCount() vertexCount}. */
     public static int nvertexCount(long struct) { return memGetInt(struct + XrWorldMeshBlockML.VERTEXCOUNT); }
-    /** Unsafe version of {@link #vertexBuffer}. */
+    /** Unsafe version of {@link #vertexBuffer() vertexBuffer}. */
     public static XrVector3f.Buffer nvertexBuffer(long struct) { return XrVector3f.create(memGetAddress(struct + XrWorldMeshBlockML.VERTEXBUFFER), nvertexCount(struct)); }
-    /** Unsafe version of {@link #normalCount}. */
+    /** Unsafe version of {@link #normalCount() normalCount}. */
     public static int nnormalCount(long struct) { return memGetInt(struct + XrWorldMeshBlockML.NORMALCOUNT); }
-    /** Unsafe version of {@link #normalBuffer}. */
+    /** Unsafe version of {@link #normalBuffer() normalBuffer}. */
     public static XrVector3f.Buffer nnormalBuffer(long struct) { return XrVector3f.create(memGetAddress(struct + XrWorldMeshBlockML.NORMALBUFFER), nnormalCount(struct)); }
-    /** Unsafe version of {@link #confidenceCount}. */
+    /** Unsafe version of {@link #confidenceCount() confidenceCount}. */
     public static int nconfidenceCount(long struct) { return memGetInt(struct + XrWorldMeshBlockML.CONFIDENCECOUNT); }
     /** Unsafe version of {@link #confidenceBuffer() confidenceBuffer}. */
     public static FloatBuffer nconfidenceBuffer(long struct) { return memFloatBuffer(memGetAddress(struct + XrWorldMeshBlockML.CONFIDENCEBUFFER), nconfidenceCount(struct)); }
@@ -382,19 +368,31 @@ public class XrWorldMeshBlockML extends Struct<XrWorldMeshBlockML> implements Na
     /** Sets the specified value to the {@code indexCount} field of the specified {@code struct}. */
     public static void nindexCount(long struct, int value) { memPutInt(struct + XrWorldMeshBlockML.INDEXCOUNT, value); }
     /** Unsafe version of {@link #indexBuffer(ShortBuffer) indexBuffer}. */
-    public static void nindexBuffer(long struct, ShortBuffer value) { memPutAddress(struct + XrWorldMeshBlockML.INDEXBUFFER, memAddress(value)); nindexCount(struct, value.remaining()); }
+    public static void nindexBuffer(long struct, ShortBuffer value) {
+        memPutAddress(struct + XrWorldMeshBlockML.INDEXBUFFER, memAddress(value));
+        nindexCount(struct, value.remaining());
+    }
     /** Sets the specified value to the {@code vertexCount} field of the specified {@code struct}. */
     public static void nvertexCount(long struct, int value) { memPutInt(struct + XrWorldMeshBlockML.VERTEXCOUNT, value); }
     /** Unsafe version of {@link #vertexBuffer(XrVector3f.Buffer) vertexBuffer}. */
-    public static void nvertexBuffer(long struct, XrVector3f.Buffer value) { memPutAddress(struct + XrWorldMeshBlockML.VERTEXBUFFER, value.address()); nvertexCount(struct, value.remaining()); }
+    public static void nvertexBuffer(long struct, XrVector3f.Buffer value) {
+        memPutAddress(struct + XrWorldMeshBlockML.VERTEXBUFFER, value.address());
+        nvertexCount(struct, value.remaining());
+    }
     /** Sets the specified value to the {@code normalCount} field of the specified {@code struct}. */
     public static void nnormalCount(long struct, int value) { memPutInt(struct + XrWorldMeshBlockML.NORMALCOUNT, value); }
     /** Unsafe version of {@link #normalBuffer(XrVector3f.Buffer) normalBuffer}. */
-    public static void nnormalBuffer(long struct, XrVector3f.Buffer value) { memPutAddress(struct + XrWorldMeshBlockML.NORMALBUFFER, value.address()); nnormalCount(struct, value.remaining()); }
+    public static void nnormalBuffer(long struct, XrVector3f.Buffer value) {
+        memPutAddress(struct + XrWorldMeshBlockML.NORMALBUFFER, value.address());
+        nnormalCount(struct, value.remaining());
+    }
     /** Sets the specified value to the {@code confidenceCount} field of the specified {@code struct}. */
     public static void nconfidenceCount(long struct, int value) { memPutInt(struct + XrWorldMeshBlockML.CONFIDENCECOUNT, value); }
     /** Unsafe version of {@link #confidenceBuffer(FloatBuffer) confidenceBuffer}. */
-    public static void nconfidenceBuffer(long struct, FloatBuffer value) { memPutAddress(struct + XrWorldMeshBlockML.CONFIDENCEBUFFER, memAddress(value)); nconfidenceCount(struct, value.remaining()); }
+    public static void nconfidenceBuffer(long struct, FloatBuffer value) {
+        memPutAddress(struct + XrWorldMeshBlockML.CONFIDENCEBUFFER, memAddress(value));
+        nconfidenceCount(struct, value.remaining());
+    }
 
     /**
      * Validates pointer members that should not be {@code NULL}.
@@ -452,46 +450,33 @@ public class XrWorldMeshBlockML extends Struct<XrWorldMeshBlockML> implements Na
         }
 
         /** @return the value of the {@code type} field. */
-        @NativeType("XrStructureType")
-        public int type() { return XrWorldMeshBlockML.ntype(address()); }
+        public @NativeType("XrStructureType") int type() { return XrWorldMeshBlockML.ntype(address()); }
         /** @return the value of the {@code next} field. */
-        @NativeType("void *")
-        public long next() { return XrWorldMeshBlockML.nnext(address()); }
+        public @NativeType("void *") long next() { return XrWorldMeshBlockML.nnext(address()); }
         /** @return a {@link XrUuidEXT} view of the {@code uuid} field. */
         public XrUuidEXT uuid() { return XrWorldMeshBlockML.nuuid(address()); }
         /** @return the value of the {@code blockResult} field. */
-        @NativeType("XrWorldMeshBlockResultML")
-        public int blockResult() { return XrWorldMeshBlockML.nblockResult(address()); }
+        public @NativeType("XrWorldMeshBlockResultML") int blockResult() { return XrWorldMeshBlockML.nblockResult(address()); }
         /** @return the value of the {@code lod} field. */
-        @NativeType("XrWorldMeshDetectorLodML")
-        public int lod() { return XrWorldMeshBlockML.nlod(address()); }
+        public @NativeType("XrWorldMeshDetectorLodML") int lod() { return XrWorldMeshBlockML.nlod(address()); }
         /** @return the value of the {@code flags} field. */
-        @NativeType("XrWorldMeshDetectorFlagsML")
-        public long flags() { return XrWorldMeshBlockML.nflags(address()); }
+        public @NativeType("XrWorldMeshDetectorFlagsML") long flags() { return XrWorldMeshBlockML.nflags(address()); }
         /** @return the value of the {@code indexCount} field. */
-        @NativeType("uint32_t")
-        public int indexCount() { return XrWorldMeshBlockML.nindexCount(address()); }
+        public @NativeType("uint32_t") int indexCount() { return XrWorldMeshBlockML.nindexCount(address()); }
         /** @return a {@link ShortBuffer} view of the data pointed to by the {@code indexBuffer} field. */
-        @NativeType("uint16_t *")
-        public ShortBuffer indexBuffer() { return XrWorldMeshBlockML.nindexBuffer(address()); }
+        public @NativeType("uint16_t *") ShortBuffer indexBuffer() { return XrWorldMeshBlockML.nindexBuffer(address()); }
         /** @return the value of the {@code vertexCount} field. */
-        @NativeType("uint32_t")
-        public int vertexCount() { return XrWorldMeshBlockML.nvertexCount(address()); }
+        public @NativeType("uint32_t") int vertexCount() { return XrWorldMeshBlockML.nvertexCount(address()); }
         /** @return a {@link XrVector3f.Buffer} view of the struct array pointed to by the {@code vertexBuffer} field. */
-        @NativeType("XrVector3f *")
-        public XrVector3f.Buffer vertexBuffer() { return XrWorldMeshBlockML.nvertexBuffer(address()); }
+        public @NativeType("XrVector3f *") XrVector3f.Buffer vertexBuffer() { return XrWorldMeshBlockML.nvertexBuffer(address()); }
         /** @return the value of the {@code normalCount} field. */
-        @NativeType("uint32_t")
-        public int normalCount() { return XrWorldMeshBlockML.nnormalCount(address()); }
+        public @NativeType("uint32_t") int normalCount() { return XrWorldMeshBlockML.nnormalCount(address()); }
         /** @return a {@link XrVector3f.Buffer} view of the struct array pointed to by the {@code normalBuffer} field. */
-        @NativeType("XrVector3f *")
-        public XrVector3f.Buffer normalBuffer() { return XrWorldMeshBlockML.nnormalBuffer(address()); }
+        public @NativeType("XrVector3f *") XrVector3f.Buffer normalBuffer() { return XrWorldMeshBlockML.nnormalBuffer(address()); }
         /** @return the value of the {@code confidenceCount} field. */
-        @NativeType("uint32_t")
-        public int confidenceCount() { return XrWorldMeshBlockML.nconfidenceCount(address()); }
+        public @NativeType("uint32_t") int confidenceCount() { return XrWorldMeshBlockML.nconfidenceCount(address()); }
         /** @return a {@link FloatBuffer} view of the data pointed to by the {@code confidenceBuffer} field. */
-        @NativeType("float *")
-        public FloatBuffer confidenceBuffer() { return XrWorldMeshBlockML.nconfidenceBuffer(address()); }
+        public @NativeType("float *") FloatBuffer confidenceBuffer() { return XrWorldMeshBlockML.nconfidenceBuffer(address()); }
 
         /** Sets the specified value to the {@code type} field. */
         public XrWorldMeshBlockML.Buffer type(@NativeType("XrStructureType") int value) { XrWorldMeshBlockML.ntype(address(), value); return this; }

@@ -13,7 +13,6 @@ import org.lwjgl.*;
 import org.lwjgl.system.*;
 
 import static org.lwjgl.system.MemoryUtil.*;
-import static org.lwjgl.system.MemoryStack.*;
 
 /**
  * <pre>{@code
@@ -37,7 +36,7 @@ public class MDBVal extends Struct<MDBVal> implements NativeResource {
         MV_DATA;
 
     static {
-        Layout layout = __struct(
+        var layout = __struct(
             __member(POINTER_SIZE),
             __member(POINTER_SIZE)
         );
@@ -65,18 +64,17 @@ public class MDBVal extends Struct<MDBVal> implements NativeResource {
      * <p>The created instance holds a strong reference to the container object.</p>
      */
     public MDBVal(ByteBuffer container) {
-        super(memAddress(container), __checkContainer(container, SIZEOF));
+        __checkContainer(container, SIZEOF);
+        super(memAddress(container), container);
     }
 
     @Override
     public int sizeof() { return SIZEOF; }
 
     /** @return the value of the {@code mv_size} field. */
-    @NativeType("size_t")
-    public long mv_size() { return nmv_size(address()); }
+    public @NativeType("size_t") long mv_size() { return nmv_size(address()); }
     /** @return a {@link ByteBuffer} view of the data pointed to by the {@code mv_data} field. */
-    @NativeType("void *")
-    public @Nullable ByteBuffer mv_data() { return nmv_data(address()); }
+    public @Nullable @NativeType("void *") ByteBuffer mv_data() { return nmv_data(address()); }
 
     /** Sets the specified value to the {@code mv_size} field. */
     public MDBVal mv_size(@NativeType("size_t") long value) { nmv_size(address(), value); return this; }
@@ -90,7 +88,6 @@ public class MDBVal extends Struct<MDBVal> implements NativeResource {
     ) {
         mv_size(mv_size);
         mv_data(mv_data);
-
         return this;
     }
 
@@ -120,7 +117,7 @@ public class MDBVal extends Struct<MDBVal> implements NativeResource {
 
     /** Returns a new {@code MDBVal} instance allocated with {@link BufferUtils}. */
     public static MDBVal create() {
-        ByteBuffer container = BufferUtils.createByteBuffer(SIZEOF);
+        var container = BufferUtils.createByteBuffer(SIZEOF);
         return new MDBVal(memAddress(container), container);
     }
 
@@ -158,7 +155,7 @@ public class MDBVal extends Struct<MDBVal> implements NativeResource {
      * @param capacity the buffer capacity
      */
     public static MDBVal.Buffer create(int capacity) {
-        ByteBuffer container = __create(capacity, SIZEOF);
+        var container = __create(capacity, SIZEOF);
         return new Buffer(memAddress(container), container, -1, 0, capacity, capacity);
     }
 
@@ -217,7 +214,7 @@ public class MDBVal extends Struct<MDBVal> implements NativeResource {
 
     // -----------------------------------
 
-    /** Unsafe version of {@link #mv_size}. */
+    /** Unsafe version of {@link #mv_size() mv_size}. */
     public static long nmv_size(long struct) { return memGetAddress(struct + MDBVal.MV_SIZE); }
     /** Unsafe version of {@link #mv_data() mv_data}. */
     public static @Nullable ByteBuffer nmv_data(long struct) { return memByteBufferSafe(memGetAddress(struct + MDBVal.MV_DATA), (int)nmv_size(struct)); }
@@ -225,7 +222,12 @@ public class MDBVal extends Struct<MDBVal> implements NativeResource {
     /** Sets the specified value to the {@code mv_size} field of the specified {@code struct}. */
     public static void nmv_size(long struct, long value) { memPutAddress(struct + MDBVal.MV_SIZE, value); }
     /** Unsafe version of {@link #mv_data(ByteBuffer) mv_data}. */
-    public static void nmv_data(long struct, @Nullable ByteBuffer value) { memPutAddress(struct + MDBVal.MV_DATA, memAddressSafe(value)); if (value != null) { nmv_size(struct, value.remaining()); } }
+    public static void nmv_data(long struct, @Nullable ByteBuffer value) {
+        memPutAddress(struct + MDBVal.MV_DATA, memAddressSafe(value));
+        if (value != null) {
+            nmv_size(struct, value.remaining());
+        }
+    }
 
     // -----------------------------------
 
@@ -271,11 +273,9 @@ public class MDBVal extends Struct<MDBVal> implements NativeResource {
         }
 
         /** @return the value of the {@code mv_size} field. */
-        @NativeType("size_t")
-        public long mv_size() { return MDBVal.nmv_size(address()); }
+        public @NativeType("size_t") long mv_size() { return MDBVal.nmv_size(address()); }
         /** @return a {@link ByteBuffer} view of the data pointed to by the {@code mv_data} field. */
-        @NativeType("void *")
-        public @Nullable ByteBuffer mv_data() { return MDBVal.nmv_data(address()); }
+        public @Nullable @NativeType("void *") ByteBuffer mv_data() { return MDBVal.nmv_data(address()); }
 
         /** Sets the specified value to the {@code mv_size} field. */
         public MDBVal.Buffer mv_size(@NativeType("size_t") long value) { MDBVal.nmv_size(address(), value); return this; }

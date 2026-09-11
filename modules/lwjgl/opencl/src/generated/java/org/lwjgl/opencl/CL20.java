@@ -7,18 +7,39 @@ package org.lwjgl.opencl;
 
 import org.jspecify.annotations.*;
 
+import java.lang.foreign.*;
 import java.nio.*;
 
 import org.lwjgl.*;
-
 import org.lwjgl.system.*;
+import org.lwjgl.system.ffm.*;
 
 import static org.lwjgl.system.Checks.*;
-import static org.lwjgl.system.JNI.*;
 import static org.lwjgl.system.MemoryUtil.*;
 import static org.lwjgl.system.Pointer.*;
+import static org.lwjgl.system.ffm.FFM.*;
 
 public class CL20 extends CL12 {
+
+    public static final Binding $ = ffmGenerate(Binding.class, CL.LIBRARY_CONFIG);
+
+    @FFMFunctionAddress
+    @FFMPrefix("cl")
+    public interface Binding {
+        @FFMPointer long CreateCommandQueueWithProperties(MemorySegment __functionAddress, @FFMPointer long context, @FFMPointer long device, @FFMNullable @FFMPointer long properties, @FFMNullable @FFMPointer long errcode_ret);
+        @FFMPointer long CreatePipe(MemorySegment __functionAddress, @FFMPointer long context, long flags, @FFMUnsigned int pipe_packet_size, @FFMUnsigned int pipe_max_packets, @FFMNullable @FFMPointer long properties, @FFMNullable @FFMPointer long errcode_ret);
+        int GetPipeInfo(MemorySegment __functionAddress, @FFMPointer long pipe, @FFMUnsigned int param_name, long param_value_size, @FFMNullable @FFMPointer long param_value, @FFMNullable @FFMPointer long param_value_size_ret);
+        @FFMPointer long SVMAlloc(MemorySegment __functionAddress, @FFMPointer long context, long flags, long size, @FFMUnsigned int alignment);
+        void SVMFree(MemorySegment __functionAddress, @FFMPointer long context, @FFMPointer long svm_pointer);
+        int EnqueueSVMFree(MemorySegment __functionAddress, @FFMPointer long command_queue, @FFMUnsigned int num_svm_pointers, @FFMPointer long svm_pointers, @FFMNullable @FFMPointer long pfn_free_func, @FFMNullable @FFMPointer long user_data, @FFMUnsigned int num_events_in_wait_list, @FFMNullable @FFMPointer long event_wait_list, @FFMNullable @FFMPointer long event);
+        int EnqueueSVMMemcpy(MemorySegment __functionAddress, @FFMPointer long command_queue, @FFMBooleanInt boolean blocking_copy, @FFMPointer long dst_ptr, @FFMPointer long src_ptr, long size, @FFMUnsigned int num_events_in_wait_list, @FFMNullable @FFMPointer long event_wait_list, @FFMNullable @FFMPointer long event);
+        int EnqueueSVMMemFill(MemorySegment __functionAddress, @FFMPointer long command_queue, @FFMPointer long svm_ptr, @FFMPointer long pattern, long pattern_size, long size, @FFMUnsigned int num_events_in_wait_list, @FFMNullable @FFMPointer long event_wait_list, @FFMNullable @FFMPointer long event);
+        int EnqueueSVMMap(MemorySegment __functionAddress, @FFMPointer long command_queue, @FFMBooleanInt boolean blocking_map, long map_flags, @FFMPointer long svm_ptr, long size, @FFMUnsigned int num_events_in_wait_list, @FFMNullable @FFMPointer long event_wait_list, @FFMNullable @FFMPointer long event);
+        int EnqueueSVMUnmap(MemorySegment __functionAddress, @FFMPointer long command_queue, @FFMPointer long svm_ptr, @FFMUnsigned int num_events_in_wait_list, @FFMNullable @FFMPointer long event_wait_list, @FFMNullable @FFMPointer long event);
+        int SetKernelArgSVMPointer(MemorySegment __functionAddress, @FFMPointer long kernel, @FFMUnsigned int arg_index, @FFMPointer long arg_value);
+        int SetKernelExecInfo(MemorySegment __functionAddress, @FFMPointer long kernel, @FFMUnsigned int param_name, long param_value_size, @FFMPointer long param_value);
+        @FFMPointer long CreateSamplerWithProperties(MemorySegment __functionAddress, @FFMPointer long context, @FFMNullable @FFMPointer long sampler_properties, @FFMNullable @FFMPointer long errcode_ret);
+    }
 
     public static final int CL_VERSION_2_0 = 1;
 
@@ -121,18 +142,12 @@ public class CL20 extends CL12 {
 
     /** {@code cl_command_queue clCreateCommandQueueWithProperties(cl_context context, cl_device_id device, cl_queue_properties const * properties, cl_int * errcode_ret)} */
     public static long nclCreateCommandQueueWithProperties(long context, long device, long properties, long errcode_ret) {
-        long __functionAddress = CL.getICD().clCreateCommandQueueWithProperties;
-        if (CHECKS) {
-            check(__functionAddress);
-            check(context);
-            check(device);
-        }
-        return callPPPPP(context, device, properties, errcode_ret, __functionAddress);
+        var __functionAddress = CL.getICD().clCreateCommandQueueWithProperties;
+        return $.CreateCommandQueueWithProperties(__functionAddress, context, device, properties, errcode_ret);
     }
 
     /** {@code cl_command_queue clCreateCommandQueueWithProperties(cl_context context, cl_device_id device, cl_queue_properties const * properties, cl_int * errcode_ret)} */
-    @NativeType("cl_command_queue")
-    public static long clCreateCommandQueueWithProperties(@NativeType("cl_context") long context, @NativeType("cl_device_id") long device, @NativeType("cl_queue_properties const *") @Nullable LongBuffer properties, @NativeType("cl_int *") @Nullable IntBuffer errcode_ret) {
+    public static @NativeType("cl_command_queue") long clCreateCommandQueueWithProperties(@NativeType("cl_context") long context, @NativeType("cl_device_id") long device, @Nullable @NativeType("cl_queue_properties const *") LongBuffer properties, @Nullable @NativeType("cl_int *") IntBuffer errcode_ret) {
         if (CHECKS) {
             checkNTSafe(properties);
             checkSafe(errcode_ret, 1);
@@ -144,17 +159,12 @@ public class CL20 extends CL12 {
 
     /** {@code cl_mem clCreatePipe(cl_context context, cl_mem_flags flags, cl_uint pipe_packet_size, cl_uint pipe_max_packets, cl_pipe_properties const * properties, cl_int * errcode_ret)} */
     public static long nclCreatePipe(long context, long flags, int pipe_packet_size, int pipe_max_packets, long properties, long errcode_ret) {
-        long __functionAddress = CL.getICD().clCreatePipe;
-        if (CHECKS) {
-            check(__functionAddress);
-            check(context);
-        }
-        return callPJPPP(context, flags, pipe_packet_size, pipe_max_packets, properties, errcode_ret, __functionAddress);
+        var __functionAddress = CL.getICD().clCreatePipe;
+        return $.CreatePipe(__functionAddress, context, flags, pipe_packet_size, pipe_max_packets, properties, errcode_ret);
     }
 
     /** {@code cl_mem clCreatePipe(cl_context context, cl_mem_flags flags, cl_uint pipe_packet_size, cl_uint pipe_max_packets, cl_pipe_properties const * properties, cl_int * errcode_ret)} */
-    @NativeType("cl_mem")
-    public static long clCreatePipe(@NativeType("cl_context") long context, @NativeType("cl_mem_flags") long flags, @NativeType("cl_uint") int pipe_packet_size, @NativeType("cl_uint") int pipe_max_packets, @NativeType("cl_pipe_properties const *") @Nullable PointerBuffer properties, @NativeType("cl_int *") @Nullable IntBuffer errcode_ret) {
+    public static @NativeType("cl_mem") long clCreatePipe(@NativeType("cl_context") long context, @NativeType("cl_mem_flags") long flags, @NativeType("cl_uint") int pipe_packet_size, @NativeType("cl_uint") int pipe_max_packets, @Nullable @NativeType("cl_pipe_properties const *") PointerBuffer properties, @Nullable @NativeType("cl_int *") IntBuffer errcode_ret) {
         if (CHECKS) {
             checkNTSafe(properties);
             checkSafe(errcode_ret, 1);
@@ -166,17 +176,12 @@ public class CL20 extends CL12 {
 
     /** {@code cl_int clGetPipeInfo(cl_mem pipe, cl_pipe_info param_name, size_t param_value_size, void * param_value, size_t * param_value_size_ret)} */
     public static int nclGetPipeInfo(long pipe, int param_name, long param_value_size, long param_value, long param_value_size_ret) {
-        long __functionAddress = CL.getICD().clGetPipeInfo;
-        if (CHECKS) {
-            check(__functionAddress);
-            check(pipe);
-        }
-        return callPPPPI(pipe, param_name, param_value_size, param_value, param_value_size_ret, __functionAddress);
+        var __functionAddress = CL.getICD().clGetPipeInfo;
+        return $.GetPipeInfo(__functionAddress, pipe, param_name, param_value_size, param_value, param_value_size_ret);
     }
 
     /** {@code cl_int clGetPipeInfo(cl_mem pipe, cl_pipe_info param_name, size_t param_value_size, void * param_value, size_t * param_value_size_ret)} */
-    @NativeType("cl_int")
-    public static int clGetPipeInfo(@NativeType("cl_mem") long pipe, @NativeType("cl_pipe_info") int param_name, @NativeType("void *") @Nullable ByteBuffer param_value, @NativeType("size_t *") @Nullable PointerBuffer param_value_size_ret) {
+    public static @NativeType("cl_int") int clGetPipeInfo(@NativeType("cl_mem") long pipe, @NativeType("cl_pipe_info") int param_name, @Nullable @NativeType("void *") ByteBuffer param_value, @Nullable @NativeType("size_t *") PointerBuffer param_value_size_ret) {
         if (CHECKS) {
             checkSafe(param_value_size_ret, 1);
         }
@@ -184,8 +189,7 @@ public class CL20 extends CL12 {
     }
 
     /** {@code cl_int clGetPipeInfo(cl_mem pipe, cl_pipe_info param_name, size_t param_value_size, void * param_value, size_t * param_value_size_ret)} */
-    @NativeType("cl_int")
-    public static int clGetPipeInfo(@NativeType("cl_mem") long pipe, @NativeType("cl_pipe_info") int param_name, @NativeType("void *") @Nullable IntBuffer param_value, @NativeType("size_t *") @Nullable PointerBuffer param_value_size_ret) {
+    public static @NativeType("cl_int") int clGetPipeInfo(@NativeType("cl_mem") long pipe, @NativeType("cl_pipe_info") int param_name, @Nullable @NativeType("void *") IntBuffer param_value, @Nullable @NativeType("size_t *") PointerBuffer param_value_size_ret) {
         if (CHECKS) {
             checkSafe(param_value_size_ret, 1);
         }
@@ -196,18 +200,13 @@ public class CL20 extends CL12 {
 
     /** {@code void * clSVMAlloc(cl_context context, cl_svm_mem_flags flags, size_t size, unsigned int alignment)} */
     public static long nclSVMAlloc(long context, long flags, long size, int alignment) {
-        long __functionAddress = CL.getICD().clSVMAlloc;
-        if (CHECKS) {
-            check(__functionAddress);
-            check(context);
-        }
-        return callPJPP(context, flags, size, alignment, __functionAddress);
+        var __functionAddress = CL.getICD().clSVMAlloc;
+        return $.SVMAlloc(__functionAddress, context, flags, size, alignment);
     }
 
     /** {@code void * clSVMAlloc(cl_context context, cl_svm_mem_flags flags, size_t size, unsigned int alignment)} */
-    @NativeType("void *")
-    public static @Nullable ByteBuffer clSVMAlloc(@NativeType("cl_context") long context, @NativeType("cl_svm_mem_flags") long flags, @NativeType("size_t") long size, @NativeType("unsigned int") int alignment) {
-        long __result = nclSVMAlloc(context, flags, size, alignment);
+    public static @Nullable @NativeType("void *") ByteBuffer clSVMAlloc(@NativeType("cl_context") long context, @NativeType("cl_svm_mem_flags") long flags, @NativeType("size_t") long size, @NativeType("unsigned int") int alignment) {
+        var __result = nclSVMAlloc(context, flags, size, alignment);
         return memByteBufferSafe(__result, (int)size);
     }
 
@@ -215,12 +214,8 @@ public class CL20 extends CL12 {
 
     /** {@code void clSVMFree(cl_context context, void * svm_pointer)} */
     public static void nclSVMFree(long context, long svm_pointer) {
-        long __functionAddress = CL.getICD().clSVMFree;
-        if (CHECKS) {
-            check(__functionAddress);
-            check(context);
-        }
-        callPPV(context, svm_pointer, __functionAddress);
+        var __functionAddress = CL.getICD().clSVMFree;
+        $.SVMFree(__functionAddress, context, svm_pointer);
     }
 
     /** {@code void clSVMFree(cl_context context, void * svm_pointer)} */
@@ -232,17 +227,12 @@ public class CL20 extends CL12 {
 
     /** {@code cl_int clEnqueueSVMFree(cl_command_queue command_queue, cl_uint num_svm_pointers, void ** svm_pointers, void (*) (cl_command_queue, cl_uint, void **, void *) pfn_free_func, void * user_data, cl_uint num_events_in_wait_list, cl_event const * event_wait_list, cl_event * event)} */
     public static int nclEnqueueSVMFree(long command_queue, int num_svm_pointers, long svm_pointers, long pfn_free_func, long user_data, int num_events_in_wait_list, long event_wait_list, long event) {
-        long __functionAddress = CL.getICD().clEnqueueSVMFree;
-        if (CHECKS) {
-            check(__functionAddress);
-            check(command_queue);
-        }
-        return callPPPPPPI(command_queue, num_svm_pointers, svm_pointers, pfn_free_func, user_data, num_events_in_wait_list, event_wait_list, event, __functionAddress);
+        var __functionAddress = CL.getICD().clEnqueueSVMFree;
+        return $.EnqueueSVMFree(__functionAddress, command_queue, num_svm_pointers, svm_pointers, pfn_free_func, user_data, num_events_in_wait_list, event_wait_list, event);
     }
 
     /** {@code cl_int clEnqueueSVMFree(cl_command_queue command_queue, cl_uint num_svm_pointers, void ** svm_pointers, void (*) (cl_command_queue, cl_uint, void **, void *) pfn_free_func, void * user_data, cl_uint num_events_in_wait_list, cl_event const * event_wait_list, cl_event * event)} */
-    @NativeType("cl_int")
-    public static int clEnqueueSVMFree(@NativeType("cl_command_queue") long command_queue, @NativeType("void **") PointerBuffer svm_pointers, @NativeType("void (*) (cl_command_queue, cl_uint, void **, void *)") @Nullable CLSVMFreeCallbackI pfn_free_func, @NativeType("void *") long user_data, @NativeType("cl_event const *") @Nullable PointerBuffer event_wait_list, @NativeType("cl_event *") @Nullable PointerBuffer event) {
+    public static @NativeType("cl_int") int clEnqueueSVMFree(@NativeType("cl_command_queue") long command_queue, @NativeType("void **") PointerBuffer svm_pointers, @Nullable @NativeType("void (*) (cl_command_queue, cl_uint, void **, void *)") CLSVMFreeCallback pfn_free_func, @NativeType("void *") long user_data, @Nullable @NativeType("cl_event const *") PointerBuffer event_wait_list, @Nullable @NativeType("cl_event *") PointerBuffer event) {
         if (CHECKS) {
             checkSafe(event, 1);
         }
@@ -253,17 +243,12 @@ public class CL20 extends CL12 {
 
     /** {@code cl_int clEnqueueSVMMemcpy(cl_command_queue command_queue, cl_bool blocking_copy, void * dst_ptr, void const * src_ptr, size_t size, cl_uint num_events_in_wait_list, cl_event const * event_wait_list, cl_event * event)} */
     public static int nclEnqueueSVMMemcpy(long command_queue, int blocking_copy, long dst_ptr, long src_ptr, long size, int num_events_in_wait_list, long event_wait_list, long event) {
-        long __functionAddress = CL.getICD().clEnqueueSVMMemcpy;
-        if (CHECKS) {
-            check(__functionAddress);
-            check(command_queue);
-        }
-        return callPPPPPPI(command_queue, blocking_copy, dst_ptr, src_ptr, size, num_events_in_wait_list, event_wait_list, event, __functionAddress);
+        var __functionAddress = CL.getICD().clEnqueueSVMMemcpy;
+        return $.EnqueueSVMMemcpy(__functionAddress, command_queue, blocking_copy != 0, dst_ptr, src_ptr, size, num_events_in_wait_list, event_wait_list, event);
     }
 
     /** {@code cl_int clEnqueueSVMMemcpy(cl_command_queue command_queue, cl_bool blocking_copy, void * dst_ptr, void const * src_ptr, size_t size, cl_uint num_events_in_wait_list, cl_event const * event_wait_list, cl_event * event)} */
-    @NativeType("cl_int")
-    public static int clEnqueueSVMMemcpy(@NativeType("cl_command_queue") long command_queue, @NativeType("cl_bool") boolean blocking_copy, @NativeType("void *") ByteBuffer dst_ptr, @NativeType("void const *") ByteBuffer src_ptr, @NativeType("cl_event const *") @Nullable PointerBuffer event_wait_list, @NativeType("cl_event *") @Nullable PointerBuffer event) {
+    public static @NativeType("cl_int") int clEnqueueSVMMemcpy(@NativeType("cl_command_queue") long command_queue, @NativeType("cl_bool") boolean blocking_copy, @NativeType("void *") ByteBuffer dst_ptr, @NativeType("void const *") ByteBuffer src_ptr, @Nullable @NativeType("cl_event const *") PointerBuffer event_wait_list, @Nullable @NativeType("cl_event *") PointerBuffer event) {
         if (CHECKS) {
             check(dst_ptr, src_ptr.remaining());
             checkSafe(event, 1);
@@ -275,17 +260,12 @@ public class CL20 extends CL12 {
 
     /** {@code cl_int clEnqueueSVMMemFill(cl_command_queue command_queue, void * svm_ptr, void const * pattern, size_t pattern_size, size_t size, cl_uint num_events_in_wait_list, cl_event const * event_wait_list, cl_event * event)} */
     public static int nclEnqueueSVMMemFill(long command_queue, long svm_ptr, long pattern, long pattern_size, long size, int num_events_in_wait_list, long event_wait_list, long event) {
-        long __functionAddress = CL.getICD().clEnqueueSVMMemFill;
-        if (CHECKS) {
-            check(__functionAddress);
-            check(command_queue);
-        }
-        return callPPPPPPPI(command_queue, svm_ptr, pattern, pattern_size, size, num_events_in_wait_list, event_wait_list, event, __functionAddress);
+        var __functionAddress = CL.getICD().clEnqueueSVMMemFill;
+        return $.EnqueueSVMMemFill(__functionAddress, command_queue, svm_ptr, pattern, pattern_size, size, num_events_in_wait_list, event_wait_list, event);
     }
 
     /** {@code cl_int clEnqueueSVMMemFill(cl_command_queue command_queue, void * svm_ptr, void const * pattern, size_t pattern_size, size_t size, cl_uint num_events_in_wait_list, cl_event const * event_wait_list, cl_event * event)} */
-    @NativeType("cl_int")
-    public static int clEnqueueSVMMemFill(@NativeType("cl_command_queue") long command_queue, @NativeType("void *") ByteBuffer svm_ptr, @NativeType("void const *") ByteBuffer pattern, @NativeType("cl_event const *") @Nullable PointerBuffer event_wait_list, @NativeType("cl_event *") @Nullable PointerBuffer event) {
+    public static @NativeType("cl_int") int clEnqueueSVMMemFill(@NativeType("cl_command_queue") long command_queue, @NativeType("void *") ByteBuffer svm_ptr, @NativeType("void const *") ByteBuffer pattern, @Nullable @NativeType("cl_event const *") PointerBuffer event_wait_list, @Nullable @NativeType("cl_event *") PointerBuffer event) {
         if (CHECKS) {
             checkSafe(event, 1);
         }
@@ -296,17 +276,12 @@ public class CL20 extends CL12 {
 
     /** {@code cl_int clEnqueueSVMMap(cl_command_queue command_queue, cl_bool blocking_map, cl_map_flags map_flags, void * svm_ptr, size_t size, cl_uint num_events_in_wait_list, cl_event const * event_wait_list, cl_event * event)} */
     public static int nclEnqueueSVMMap(long command_queue, int blocking_map, long map_flags, long svm_ptr, long size, int num_events_in_wait_list, long event_wait_list, long event) {
-        long __functionAddress = CL.getICD().clEnqueueSVMMap;
-        if (CHECKS) {
-            check(__functionAddress);
-            check(command_queue);
-        }
-        return callPJPPPPI(command_queue, blocking_map, map_flags, svm_ptr, size, num_events_in_wait_list, event_wait_list, event, __functionAddress);
+        var __functionAddress = CL.getICD().clEnqueueSVMMap;
+        return $.EnqueueSVMMap(__functionAddress, command_queue, blocking_map != 0, map_flags, svm_ptr, size, num_events_in_wait_list, event_wait_list, event);
     }
 
     /** {@code cl_int clEnqueueSVMMap(cl_command_queue command_queue, cl_bool blocking_map, cl_map_flags map_flags, void * svm_ptr, size_t size, cl_uint num_events_in_wait_list, cl_event const * event_wait_list, cl_event * event)} */
-    @NativeType("cl_int")
-    public static int clEnqueueSVMMap(@NativeType("cl_command_queue") long command_queue, @NativeType("cl_bool") boolean blocking_map, @NativeType("cl_map_flags") long map_flags, @NativeType("void *") ByteBuffer svm_ptr, @NativeType("cl_event const *") @Nullable PointerBuffer event_wait_list, @NativeType("cl_event *") @Nullable PointerBuffer event) {
+    public static @NativeType("cl_int") int clEnqueueSVMMap(@NativeType("cl_command_queue") long command_queue, @NativeType("cl_bool") boolean blocking_map, @NativeType("cl_map_flags") long map_flags, @NativeType("void *") ByteBuffer svm_ptr, @Nullable @NativeType("cl_event const *") PointerBuffer event_wait_list, @Nullable @NativeType("cl_event *") PointerBuffer event) {
         if (CHECKS) {
             checkSafe(event, 1);
         }
@@ -317,17 +292,12 @@ public class CL20 extends CL12 {
 
     /** {@code cl_int clEnqueueSVMUnmap(cl_command_queue command_queue, void * svm_ptr, cl_uint num_events_in_wait_list, cl_event const * event_wait_list, cl_event * event)} */
     public static int nclEnqueueSVMUnmap(long command_queue, long svm_ptr, int num_events_in_wait_list, long event_wait_list, long event) {
-        long __functionAddress = CL.getICD().clEnqueueSVMUnmap;
-        if (CHECKS) {
-            check(__functionAddress);
-            check(command_queue);
-        }
-        return callPPPPI(command_queue, svm_ptr, num_events_in_wait_list, event_wait_list, event, __functionAddress);
+        var __functionAddress = CL.getICD().clEnqueueSVMUnmap;
+        return $.EnqueueSVMUnmap(__functionAddress, command_queue, svm_ptr, num_events_in_wait_list, event_wait_list, event);
     }
 
     /** {@code cl_int clEnqueueSVMUnmap(cl_command_queue command_queue, void * svm_ptr, cl_uint num_events_in_wait_list, cl_event const * event_wait_list, cl_event * event)} */
-    @NativeType("cl_int")
-    public static int clEnqueueSVMUnmap(@NativeType("cl_command_queue") long command_queue, @NativeType("void *") ByteBuffer svm_ptr, @NativeType("cl_event const *") @Nullable PointerBuffer event_wait_list, @NativeType("cl_event *") @Nullable PointerBuffer event) {
+    public static @NativeType("cl_int") int clEnqueueSVMUnmap(@NativeType("cl_command_queue") long command_queue, @NativeType("void *") ByteBuffer svm_ptr, @Nullable @NativeType("cl_event const *") PointerBuffer event_wait_list, @Nullable @NativeType("cl_event *") PointerBuffer event) {
         if (CHECKS) {
             checkSafe(event, 1);
         }
@@ -338,17 +308,12 @@ public class CL20 extends CL12 {
 
     /** {@code cl_int clSetKernelArgSVMPointer(cl_kernel kernel, cl_uint arg_index, void const * arg_value)} */
     public static int nclSetKernelArgSVMPointer(long kernel, int arg_index, long arg_value) {
-        long __functionAddress = CL.getICD().clSetKernelArgSVMPointer;
-        if (CHECKS) {
-            check(__functionAddress);
-            check(kernel);
-        }
-        return callPPI(kernel, arg_index, arg_value, __functionAddress);
+        var __functionAddress = CL.getICD().clSetKernelArgSVMPointer;
+        return $.SetKernelArgSVMPointer(__functionAddress, kernel, arg_index, arg_value);
     }
 
     /** {@code cl_int clSetKernelArgSVMPointer(cl_kernel kernel, cl_uint arg_index, void const * arg_value)} */
-    @NativeType("cl_int")
-    public static int clSetKernelArgSVMPointer(@NativeType("cl_kernel") long kernel, @NativeType("cl_uint") int arg_index, @NativeType("void const *") ByteBuffer arg_value) {
+    public static @NativeType("cl_int") int clSetKernelArgSVMPointer(@NativeType("cl_kernel") long kernel, @NativeType("cl_uint") int arg_index, @NativeType("void const *") ByteBuffer arg_value) {
         return nclSetKernelArgSVMPointer(kernel, arg_index, memAddress(arg_value));
     }
 
@@ -356,29 +321,22 @@ public class CL20 extends CL12 {
 
     /** {@code cl_int clSetKernelExecInfo(cl_kernel kernel, cl_kernel_exec_info param_name, size_t param_value_size, void const * param_value)} */
     public static int nclSetKernelExecInfo(long kernel, int param_name, long param_value_size, long param_value) {
-        long __functionAddress = CL.getICD().clSetKernelExecInfo;
-        if (CHECKS) {
-            check(__functionAddress);
-            check(kernel);
-        }
-        return callPPPI(kernel, param_name, param_value_size, param_value, __functionAddress);
+        var __functionAddress = CL.getICD().clSetKernelExecInfo;
+        return $.SetKernelExecInfo(__functionAddress, kernel, param_name, param_value_size, param_value);
     }
 
     /** {@code cl_int clSetKernelExecInfo(cl_kernel kernel, cl_kernel_exec_info param_name, size_t param_value_size, void const * param_value)} */
-    @NativeType("cl_int")
-    public static int clSetKernelExecInfo(@NativeType("cl_kernel") long kernel, @NativeType("cl_kernel_exec_info") int param_name, @NativeType("void const *") ByteBuffer param_value) {
+    public static @NativeType("cl_int") int clSetKernelExecInfo(@NativeType("cl_kernel") long kernel, @NativeType("cl_kernel_exec_info") int param_name, @NativeType("void const *") ByteBuffer param_value) {
         return nclSetKernelExecInfo(kernel, param_name, param_value.remaining(), memAddress(param_value));
     }
 
     /** {@code cl_int clSetKernelExecInfo(cl_kernel kernel, cl_kernel_exec_info param_name, size_t param_value_size, void const * param_value)} */
-    @NativeType("cl_int")
-    public static int clSetKernelExecInfo(@NativeType("cl_kernel") long kernel, @NativeType("cl_kernel_exec_info") int param_name, @NativeType("void const *") PointerBuffer param_value) {
+    public static @NativeType("cl_int") int clSetKernelExecInfo(@NativeType("cl_kernel") long kernel, @NativeType("cl_kernel_exec_info") int param_name, @NativeType("void const *") PointerBuffer param_value) {
         return nclSetKernelExecInfo(kernel, param_name, Integer.toUnsignedLong(param_value.remaining()) << POINTER_SHIFT, memAddress(param_value));
     }
 
     /** {@code cl_int clSetKernelExecInfo(cl_kernel kernel, cl_kernel_exec_info param_name, size_t param_value_size, void const * param_value)} */
-    @NativeType("cl_int")
-    public static int clSetKernelExecInfo(@NativeType("cl_kernel") long kernel, @NativeType("cl_kernel_exec_info") int param_name, @NativeType("void const *") IntBuffer param_value) {
+    public static @NativeType("cl_int") int clSetKernelExecInfo(@NativeType("cl_kernel") long kernel, @NativeType("cl_kernel_exec_info") int param_name, @NativeType("void const *") IntBuffer param_value) {
         return nclSetKernelExecInfo(kernel, param_name, Integer.toUnsignedLong(param_value.remaining()) << 2, memAddress(param_value));
     }
 
@@ -386,85 +344,17 @@ public class CL20 extends CL12 {
 
     /** {@code cl_sampler clCreateSamplerWithProperties(cl_context context, cl_sampler_properties const * sampler_properties, cl_int * errcode_ret)} */
     public static long nclCreateSamplerWithProperties(long context, long sampler_properties, long errcode_ret) {
-        long __functionAddress = CL.getICD().clCreateSamplerWithProperties;
-        if (CHECKS) {
-            check(__functionAddress);
-            check(context);
-        }
-        return callPPPP(context, sampler_properties, errcode_ret, __functionAddress);
+        var __functionAddress = CL.getICD().clCreateSamplerWithProperties;
+        return $.CreateSamplerWithProperties(__functionAddress, context, sampler_properties, errcode_ret);
     }
 
     /** {@code cl_sampler clCreateSamplerWithProperties(cl_context context, cl_sampler_properties const * sampler_properties, cl_int * errcode_ret)} */
-    @NativeType("cl_sampler")
-    public static long clCreateSamplerWithProperties(@NativeType("cl_context") long context, @NativeType("cl_sampler_properties const *") @Nullable LongBuffer sampler_properties, @NativeType("cl_int *") @Nullable IntBuffer errcode_ret) {
+    public static @NativeType("cl_sampler") long clCreateSamplerWithProperties(@NativeType("cl_context") long context, @Nullable @NativeType("cl_sampler_properties const *") LongBuffer sampler_properties, @Nullable @NativeType("cl_int *") IntBuffer errcode_ret) {
         if (CHECKS) {
             checkNTSafe(sampler_properties);
             checkSafe(errcode_ret, 1);
         }
         return nclCreateSamplerWithProperties(context, memAddressSafe(sampler_properties), memAddressSafe(errcode_ret));
-    }
-
-    /** {@code cl_command_queue clCreateCommandQueueWithProperties(cl_context context, cl_device_id device, cl_queue_properties const * properties, cl_int * errcode_ret)} */
-    @NativeType("cl_command_queue")
-    public static long clCreateCommandQueueWithProperties(@NativeType("cl_context") long context, @NativeType("cl_device_id") long device, @NativeType("cl_queue_properties const *") long @Nullable [] properties, @NativeType("cl_int *") int @Nullable [] errcode_ret) {
-        long __functionAddress = CL.getICD().clCreateCommandQueueWithProperties;
-        if (CHECKS) {
-            check(__functionAddress);
-            check(context);
-            check(device);
-            checkNTSafe(properties);
-            checkSafe(errcode_ret, 1);
-        }
-        return callPPPPP(context, device, properties, errcode_ret, __functionAddress);
-    }
-
-    /** {@code cl_mem clCreatePipe(cl_context context, cl_mem_flags flags, cl_uint pipe_packet_size, cl_uint pipe_max_packets, cl_pipe_properties const * properties, cl_int * errcode_ret)} */
-    @NativeType("cl_mem")
-    public static long clCreatePipe(@NativeType("cl_context") long context, @NativeType("cl_mem_flags") long flags, @NativeType("cl_uint") int pipe_packet_size, @NativeType("cl_uint") int pipe_max_packets, @NativeType("cl_pipe_properties const *") @Nullable PointerBuffer properties, @NativeType("cl_int *") int @Nullable [] errcode_ret) {
-        long __functionAddress = CL.getICD().clCreatePipe;
-        if (CHECKS) {
-            check(__functionAddress);
-            check(context);
-            checkNTSafe(properties);
-            checkSafe(errcode_ret, 1);
-        }
-        return callPJPPP(context, flags, pipe_packet_size, pipe_max_packets, memAddressSafe(properties), errcode_ret, __functionAddress);
-    }
-
-    /** {@code cl_int clGetPipeInfo(cl_mem pipe, cl_pipe_info param_name, size_t param_value_size, void * param_value, size_t * param_value_size_ret)} */
-    @NativeType("cl_int")
-    public static int clGetPipeInfo(@NativeType("cl_mem") long pipe, @NativeType("cl_pipe_info") int param_name, @NativeType("void *") int @Nullable [] param_value, @NativeType("size_t *") @Nullable PointerBuffer param_value_size_ret) {
-        long __functionAddress = CL.getICD().clGetPipeInfo;
-        if (CHECKS) {
-            check(__functionAddress);
-            check(pipe);
-            checkSafe(param_value_size_ret, 1);
-        }
-        return callPPPPI(pipe, param_name, Integer.toUnsignedLong(lengthSafe(param_value)) << 2, param_value, memAddressSafe(param_value_size_ret), __functionAddress);
-    }
-
-    /** {@code cl_int clSetKernelExecInfo(cl_kernel kernel, cl_kernel_exec_info param_name, size_t param_value_size, void const * param_value)} */
-    @NativeType("cl_int")
-    public static int clSetKernelExecInfo(@NativeType("cl_kernel") long kernel, @NativeType("cl_kernel_exec_info") int param_name, @NativeType("void const *") int[] param_value) {
-        long __functionAddress = CL.getICD().clSetKernelExecInfo;
-        if (CHECKS) {
-            check(__functionAddress);
-            check(kernel);
-        }
-        return callPPPI(kernel, param_name, Integer.toUnsignedLong(param_value.length) << 2, param_value, __functionAddress);
-    }
-
-    /** {@code cl_sampler clCreateSamplerWithProperties(cl_context context, cl_sampler_properties const * sampler_properties, cl_int * errcode_ret)} */
-    @NativeType("cl_sampler")
-    public static long clCreateSamplerWithProperties(@NativeType("cl_context") long context, @NativeType("cl_sampler_properties const *") long @Nullable [] sampler_properties, @NativeType("cl_int *") int @Nullable [] errcode_ret) {
-        long __functionAddress = CL.getICD().clCreateSamplerWithProperties;
-        if (CHECKS) {
-            check(__functionAddress);
-            check(context);
-            checkNTSafe(sampler_properties);
-            checkSafe(errcode_ret, 1);
-        }
-        return callPPPP(context, sampler_properties, errcode_ret, __functionAddress);
     }
 
 }

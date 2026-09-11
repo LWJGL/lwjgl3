@@ -13,7 +13,6 @@ import org.lwjgl.*;
 import org.lwjgl.system.*;
 
 import static org.lwjgl.system.MemoryUtil.*;
-import static org.lwjgl.system.MemoryStack.*;
 
 /**
  * <pre>{@code
@@ -40,7 +39,7 @@ public class XrEventDataUserPresenceChangedEXT extends Struct<XrEventDataUserPre
         ISUSERPRESENT;
 
     static {
-        Layout layout = __struct(
+        var layout = __struct(
             __member(4),
             __member(POINTER_SIZE),
             __member(POINTER_SIZE),
@@ -72,24 +71,21 @@ public class XrEventDataUserPresenceChangedEXT extends Struct<XrEventDataUserPre
      * <p>The created instance holds a strong reference to the container object.</p>
      */
     public XrEventDataUserPresenceChangedEXT(ByteBuffer container) {
-        super(memAddress(container), __checkContainer(container, SIZEOF));
+        __checkContainer(container, SIZEOF);
+        super(memAddress(container), container);
     }
 
     @Override
     public int sizeof() { return SIZEOF; }
 
     /** @return the value of the {@code type} field. */
-    @NativeType("XrStructureType")
-    public int type() { return ntype(address()); }
+    public @NativeType("XrStructureType") int type() { return ntype(address()); }
     /** @return the value of the {@code next} field. */
-    @NativeType("void const *")
-    public long next() { return nnext(address()); }
+    public @NativeType("void const *") long next() { return nnext(address()); }
     /** @return the value of the {@code session} field. */
-    @NativeType("XrSession")
-    public long session() { return nsession(address()); }
+    public @NativeType("XrSession") long session() { return nsession(address()); }
     /** @return the value of the {@code isUserPresent} field. */
-    @NativeType("XrBool32")
-    public boolean isUserPresent() { return nisUserPresent(address()) != 0; }
+    public @NativeType("XrBool32") boolean isUserPresent() { return nisUserPresent(address()) != 0; }
 
     /** Sets the specified value to the {@code type} field. */
     public XrEventDataUserPresenceChangedEXT type(@NativeType("XrStructureType") int value) { ntype(address(), value); return this; }
@@ -105,7 +101,6 @@ public class XrEventDataUserPresenceChangedEXT extends Struct<XrEventDataUserPre
     ) {
         type(type);
         next(next);
-
         return this;
     }
 
@@ -135,7 +130,7 @@ public class XrEventDataUserPresenceChangedEXT extends Struct<XrEventDataUserPre
 
     /** Returns a new {@code XrEventDataUserPresenceChangedEXT} instance allocated with {@link BufferUtils}. */
     public static XrEventDataUserPresenceChangedEXT create() {
-        ByteBuffer container = BufferUtils.createByteBuffer(SIZEOF);
+        var container = BufferUtils.createByteBuffer(SIZEOF);
         return new XrEventDataUserPresenceChangedEXT(memAddress(container), container);
     }
 
@@ -178,7 +173,7 @@ public class XrEventDataUserPresenceChangedEXT extends Struct<XrEventDataUserPre
      * @param capacity the buffer capacity
      */
     public static XrEventDataUserPresenceChangedEXT.Buffer create(int capacity) {
-        ByteBuffer container = __create(capacity, SIZEOF);
+        var container = __create(capacity, SIZEOF);
         return new Buffer(memAddress(container), container, -1, 0, capacity, capacity);
     }
 
@@ -242,13 +237,13 @@ public class XrEventDataUserPresenceChangedEXT extends Struct<XrEventDataUserPre
 
     // -----------------------------------
 
-    /** Unsafe version of {@link #type}. */
+    /** Unsafe version of {@link #type() type}. */
     public static int ntype(long struct) { return memGetInt(struct + XrEventDataUserPresenceChangedEXT.TYPE); }
-    /** Unsafe version of {@link #next}. */
+    /** Unsafe version of {@link #next() next}. */
     public static long nnext(long struct) { return memGetAddress(struct + XrEventDataUserPresenceChangedEXT.NEXT); }
-    /** Unsafe version of {@link #session}. */
+    /** Unsafe version of {@link #session() session}. */
     public static long nsession(long struct) { return memGetAddress(struct + XrEventDataUserPresenceChangedEXT.SESSION); }
-    /** Unsafe version of {@link #isUserPresent}. */
+    /** Unsafe version of {@link #isUserPresent() isUserPresent}. */
     public static int nisUserPresent(long struct) { return memGetInt(struct + XrEventDataUserPresenceChangedEXT.ISUSERPRESENT); }
 
     /** Unsafe version of {@link #type(int) type}. */
@@ -300,17 +295,13 @@ public class XrEventDataUserPresenceChangedEXT extends Struct<XrEventDataUserPre
         }
 
         /** @return the value of the {@code type} field. */
-        @NativeType("XrStructureType")
-        public int type() { return XrEventDataUserPresenceChangedEXT.ntype(address()); }
+        public @NativeType("XrStructureType") int type() { return XrEventDataUserPresenceChangedEXT.ntype(address()); }
         /** @return the value of the {@code next} field. */
-        @NativeType("void const *")
-        public long next() { return XrEventDataUserPresenceChangedEXT.nnext(address()); }
+        public @NativeType("void const *") long next() { return XrEventDataUserPresenceChangedEXT.nnext(address()); }
         /** @return the value of the {@code session} field. */
-        @NativeType("XrSession")
-        public long session() { return XrEventDataUserPresenceChangedEXT.nsession(address()); }
+        public @NativeType("XrSession") long session() { return XrEventDataUserPresenceChangedEXT.nsession(address()); }
         /** @return the value of the {@code isUserPresent} field. */
-        @NativeType("XrBool32")
-        public boolean isUserPresent() { return XrEventDataUserPresenceChangedEXT.nisUserPresent(address()) != 0; }
+        public @NativeType("XrBool32") boolean isUserPresent() { return XrEventDataUserPresenceChangedEXT.nisUserPresent(address()) != 0; }
 
         /** Sets the specified value to the {@code type} field. */
         public XrEventDataUserPresenceChangedEXT.Buffer type(@NativeType("XrStructureType") int value) { XrEventDataUserPresenceChangedEXT.ntype(address(), value); return this; }

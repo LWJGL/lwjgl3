@@ -13,7 +13,6 @@ import org.lwjgl.*;
 import org.lwjgl.system.*;
 
 import static org.lwjgl.system.MemoryUtil.*;
-import static org.lwjgl.system.MemoryStack.*;
 
 /**
  * <pre><code>
@@ -42,7 +41,7 @@ public class VkDispatchGraphInfoAMDX extends Struct<VkDispatchGraphInfoAMDX> imp
     static {
         VkDeviceOrHostAddressConstAMDX.createSafe(NULL);
 
-        Layout layout = __struct(
+        var layout = __struct(
             __member(4),
             __member(4),
             __member(VkDeviceOrHostAddressConstAMDX.SIZEOF, VkDeviceOrHostAddressConstAMDX.ALIGNOF),
@@ -74,23 +73,21 @@ public class VkDispatchGraphInfoAMDX extends Struct<VkDispatchGraphInfoAMDX> imp
      * <p>The created instance holds a strong reference to the container object.</p>
      */
     public VkDispatchGraphInfoAMDX(ByteBuffer container) {
-        super(memAddress(container), __checkContainer(container, SIZEOF));
+        __checkContainer(container, SIZEOF);
+        super(memAddress(container), container);
     }
 
     @Override
     public int sizeof() { return SIZEOF; }
 
     /** @return the value of the {@code nodeIndex} field. */
-    @NativeType("uint32_t")
-    public int nodeIndex() { return nnodeIndex(address()); }
+    public @NativeType("uint32_t") int nodeIndex() { return nnodeIndex(address()); }
     /** @return the value of the {@code payloadCount} field. */
-    @NativeType("uint32_t")
-    public int payloadCount() { return npayloadCount(address()); }
+    public @NativeType("uint32_t") int payloadCount() { return npayloadCount(address()); }
     /** @return a {@link VkDeviceOrHostAddressConstAMDX} view of the {@code payloads} field. */
     public VkDeviceOrHostAddressConstAMDX payloads() { return npayloads(address()); }
     /** @return the value of the {@code payloadStride} field. */
-    @NativeType("uint64_t")
-    public long payloadStride() { return npayloadStride(address()); }
+    public @NativeType("uint64_t") long payloadStride() { return npayloadStride(address()); }
 
     /** Sets the specified value to the {@code nodeIndex} field. */
     public VkDispatchGraphInfoAMDX nodeIndex(@NativeType("uint32_t") int value) { nnodeIndex(address(), value); return this; }
@@ -114,7 +111,6 @@ public class VkDispatchGraphInfoAMDX extends Struct<VkDispatchGraphInfoAMDX> imp
         payloadCount(payloadCount);
         payloads(payloads);
         payloadStride(payloadStride);
-
         return this;
     }
 
@@ -144,7 +140,7 @@ public class VkDispatchGraphInfoAMDX extends Struct<VkDispatchGraphInfoAMDX> imp
 
     /** Returns a new {@code VkDispatchGraphInfoAMDX} instance allocated with {@link BufferUtils}. */
     public static VkDispatchGraphInfoAMDX create() {
-        ByteBuffer container = BufferUtils.createByteBuffer(SIZEOF);
+        var container = BufferUtils.createByteBuffer(SIZEOF);
         return new VkDispatchGraphInfoAMDX(memAddress(container), container);
     }
 
@@ -182,7 +178,7 @@ public class VkDispatchGraphInfoAMDX extends Struct<VkDispatchGraphInfoAMDX> imp
      * @param capacity the buffer capacity
      */
     public static VkDispatchGraphInfoAMDX.Buffer create(int capacity) {
-        ByteBuffer container = __create(capacity, SIZEOF);
+        var container = __create(capacity, SIZEOF);
         return new Buffer(memAddress(container), container, -1, 0, capacity, capacity);
     }
 
@@ -241,13 +237,13 @@ public class VkDispatchGraphInfoAMDX extends Struct<VkDispatchGraphInfoAMDX> imp
 
     // -----------------------------------
 
-    /** Unsafe version of {@link #nodeIndex}. */
+    /** Unsafe version of {@link #nodeIndex() nodeIndex}. */
     public static int nnodeIndex(long struct) { return memGetInt(struct + VkDispatchGraphInfoAMDX.NODEINDEX); }
-    /** Unsafe version of {@link #payloadCount}. */
+    /** Unsafe version of {@link #payloadCount() payloadCount}. */
     public static int npayloadCount(long struct) { return memGetInt(struct + VkDispatchGraphInfoAMDX.PAYLOADCOUNT); }
-    /** Unsafe version of {@link #payloads}. */
+    /** Unsafe version of {@link #payloads() payloads}. */
     public static VkDeviceOrHostAddressConstAMDX npayloads(long struct) { return VkDeviceOrHostAddressConstAMDX.create(struct + VkDispatchGraphInfoAMDX.PAYLOADS); }
-    /** Unsafe version of {@link #payloadStride}. */
+    /** Unsafe version of {@link #payloadStride() payloadStride}. */
     public static long npayloadStride(long struct) { return memGetLong(struct + VkDispatchGraphInfoAMDX.PAYLOADSTRIDE); }
 
     /** Unsafe version of {@link #nodeIndex(int) nodeIndex}. */
@@ -303,16 +299,13 @@ public class VkDispatchGraphInfoAMDX extends Struct<VkDispatchGraphInfoAMDX> imp
         }
 
         /** @return the value of the {@code nodeIndex} field. */
-        @NativeType("uint32_t")
-        public int nodeIndex() { return VkDispatchGraphInfoAMDX.nnodeIndex(address()); }
+        public @NativeType("uint32_t") int nodeIndex() { return VkDispatchGraphInfoAMDX.nnodeIndex(address()); }
         /** @return the value of the {@code payloadCount} field. */
-        @NativeType("uint32_t")
-        public int payloadCount() { return VkDispatchGraphInfoAMDX.npayloadCount(address()); }
+        public @NativeType("uint32_t") int payloadCount() { return VkDispatchGraphInfoAMDX.npayloadCount(address()); }
         /** @return a {@link VkDeviceOrHostAddressConstAMDX} view of the {@code payloads} field. */
         public VkDeviceOrHostAddressConstAMDX payloads() { return VkDispatchGraphInfoAMDX.npayloads(address()); }
         /** @return the value of the {@code payloadStride} field. */
-        @NativeType("uint64_t")
-        public long payloadStride() { return VkDispatchGraphInfoAMDX.npayloadStride(address()); }
+        public @NativeType("uint64_t") long payloadStride() { return VkDispatchGraphInfoAMDX.npayloadStride(address()); }
 
         /** Sets the specified value to the {@code nodeIndex} field. */
         public VkDispatchGraphInfoAMDX.Buffer nodeIndex(@NativeType("uint32_t") int value) { VkDispatchGraphInfoAMDX.nnodeIndex(address(), value); return this; }

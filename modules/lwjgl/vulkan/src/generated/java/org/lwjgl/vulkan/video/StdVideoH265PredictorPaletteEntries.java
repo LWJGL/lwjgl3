@@ -14,8 +14,6 @@ import org.lwjgl.system.*;
 
 import static org.lwjgl.system.Checks.*;
 import static org.lwjgl.system.MemoryUtil.*;
-import static org.lwjgl.system.MemoryStack.*;
-
 import static org.lwjgl.vulkan.video.STDVulkanVideoCodecH265.*;
 
 /**
@@ -37,7 +35,7 @@ public class StdVideoH265PredictorPaletteEntries extends Struct<StdVideoH265Pred
         PREDICTORPALETTEENTRIES;
 
     static {
-        Layout layout = __struct(
+        var layout = __struct(
             __array(2, STD_VIDEO_H265_PREDICTOR_PALETTE_COMP_ENTRIES_LIST_SIZE)
         );
 
@@ -63,18 +61,17 @@ public class StdVideoH265PredictorPaletteEntries extends Struct<StdVideoH265Pred
      * <p>The created instance holds a strong reference to the container object.</p>
      */
     public StdVideoH265PredictorPaletteEntries(ByteBuffer container) {
-        super(memAddress(container), __checkContainer(container, SIZEOF));
+        __checkContainer(container, SIZEOF);
+        super(memAddress(container), container);
     }
 
     @Override
     public int sizeof() { return SIZEOF; }
 
     /** @return a {@link ShortBuffer} view of the {@code PredictorPaletteEntries} field. */
-    @NativeType("uint16_t[STD_VIDEO_H265_PREDICTOR_PALETTE_COMP_ENTRIES_LIST_SIZE]")
-    public ShortBuffer PredictorPaletteEntries() { return nPredictorPaletteEntries(address()); }
+    public @NativeType("uint16_t[STD_VIDEO_H265_PREDICTOR_PALETTE_COMP_ENTRIES_LIST_SIZE]") ShortBuffer PredictorPaletteEntries() { return nPredictorPaletteEntries(address()); }
     /** @return the value at the specified index of the {@code PredictorPaletteEntries} field. */
-    @NativeType("uint16_t")
-    public short PredictorPaletteEntries(int index) { return nPredictorPaletteEntries(address(), index); }
+    public @NativeType("uint16_t") short PredictorPaletteEntries(int index) { return nPredictorPaletteEntries(address(), index); }
 
     /** Copies the specified {@link ShortBuffer} to the {@code PredictorPaletteEntries} field. */
     public StdVideoH265PredictorPaletteEntries PredictorPaletteEntries(@NativeType("uint16_t[STD_VIDEO_H265_PREDICTOR_PALETTE_COMP_ENTRIES_LIST_SIZE]") ShortBuffer value) { nPredictorPaletteEntries(address(), value); return this; }
@@ -107,7 +104,7 @@ public class StdVideoH265PredictorPaletteEntries extends Struct<StdVideoH265Pred
 
     /** Returns a new {@code StdVideoH265PredictorPaletteEntries} instance allocated with {@link BufferUtils}. */
     public static StdVideoH265PredictorPaletteEntries create() {
-        ByteBuffer container = BufferUtils.createByteBuffer(SIZEOF);
+        var container = BufferUtils.createByteBuffer(SIZEOF);
         return new StdVideoH265PredictorPaletteEntries(memAddress(container), container);
     }
 
@@ -145,7 +142,7 @@ public class StdVideoH265PredictorPaletteEntries extends Struct<StdVideoH265Pred
      * @param capacity the buffer capacity
      */
     public static StdVideoH265PredictorPaletteEntries.Buffer create(int capacity) {
-        ByteBuffer container = __create(capacity, SIZEOF);
+        var container = __create(capacity, SIZEOF);
         return new Buffer(memAddress(container), container, -1, 0, capacity, capacity);
     }
 
@@ -204,22 +201,20 @@ public class StdVideoH265PredictorPaletteEntries extends Struct<StdVideoH265Pred
 
     // -----------------------------------
 
-    /** Unsafe version of {@link #PredictorPaletteEntries}. */
+    /** Unsafe version of {@link #PredictorPaletteEntries() PredictorPaletteEntries}. */
     public static ShortBuffer nPredictorPaletteEntries(long struct) { return memShortBuffer(struct + StdVideoH265PredictorPaletteEntries.PREDICTORPALETTEENTRIES, STD_VIDEO_H265_PREDICTOR_PALETTE_COMP_ENTRIES_LIST_SIZE); }
     /** Unsafe version of {@link #PredictorPaletteEntries(int) PredictorPaletteEntries}. */
-    public static short nPredictorPaletteEntries(long struct, int index) {
-        return memGetShort(struct + StdVideoH265PredictorPaletteEntries.PREDICTORPALETTEENTRIES + check(index, STD_VIDEO_H265_PREDICTOR_PALETTE_COMP_ENTRIES_LIST_SIZE) * 2);
-    }
+    public static short nPredictorPaletteEntries(long struct, int index) { return memGetShort(struct + StdVideoH265PredictorPaletteEntries.PREDICTORPALETTEENTRIES + check(index, STD_VIDEO_H265_PREDICTOR_PALETTE_COMP_ENTRIES_LIST_SIZE) * 2); }
 
     /** Unsafe version of {@link #PredictorPaletteEntries(ShortBuffer) PredictorPaletteEntries}. */
     public static void nPredictorPaletteEntries(long struct, ShortBuffer value) {
-        if (CHECKS) { checkGT(value, STD_VIDEO_H265_PREDICTOR_PALETTE_COMP_ENTRIES_LIST_SIZE); }
+        if (CHECKS) {
+            checkGT(value, STD_VIDEO_H265_PREDICTOR_PALETTE_COMP_ENTRIES_LIST_SIZE);
+        }
         memCopy(memAddress(value), struct + StdVideoH265PredictorPaletteEntries.PREDICTORPALETTEENTRIES, value.remaining() * 2);
     }
     /** Unsafe version of {@link #PredictorPaletteEntries(int, short) PredictorPaletteEntries}. */
-    public static void nPredictorPaletteEntries(long struct, int index, short value) {
-        memPutShort(struct + StdVideoH265PredictorPaletteEntries.PREDICTORPALETTEENTRIES + check(index, STD_VIDEO_H265_PREDICTOR_PALETTE_COMP_ENTRIES_LIST_SIZE) * 2, value);
-    }
+    public static void nPredictorPaletteEntries(long struct, int index, short value) { memPutShort(struct + StdVideoH265PredictorPaletteEntries.PREDICTORPALETTEENTRIES + check(index, STD_VIDEO_H265_PREDICTOR_PALETTE_COMP_ENTRIES_LIST_SIZE) * 2, value); }
 
     // -----------------------------------
 
@@ -265,11 +260,9 @@ public class StdVideoH265PredictorPaletteEntries extends Struct<StdVideoH265Pred
         }
 
         /** @return a {@link ShortBuffer} view of the {@code PredictorPaletteEntries} field. */
-        @NativeType("uint16_t[STD_VIDEO_H265_PREDICTOR_PALETTE_COMP_ENTRIES_LIST_SIZE]")
-        public ShortBuffer PredictorPaletteEntries() { return StdVideoH265PredictorPaletteEntries.nPredictorPaletteEntries(address()); }
+        public @NativeType("uint16_t[STD_VIDEO_H265_PREDICTOR_PALETTE_COMP_ENTRIES_LIST_SIZE]") ShortBuffer PredictorPaletteEntries() { return StdVideoH265PredictorPaletteEntries.nPredictorPaletteEntries(address()); }
         /** @return the value at the specified index of the {@code PredictorPaletteEntries} field. */
-        @NativeType("uint16_t")
-        public short PredictorPaletteEntries(int index) { return StdVideoH265PredictorPaletteEntries.nPredictorPaletteEntries(address(), index); }
+        public @NativeType("uint16_t") short PredictorPaletteEntries(int index) { return StdVideoH265PredictorPaletteEntries.nPredictorPaletteEntries(address(), index); }
 
         /** Copies the specified {@link ShortBuffer} to the {@code PredictorPaletteEntries} field. */
         public StdVideoH265PredictorPaletteEntries.Buffer PredictorPaletteEntries(@NativeType("uint16_t[STD_VIDEO_H265_PREDICTOR_PALETTE_COMP_ENTRIES_LIST_SIZE]") ShortBuffer value) { StdVideoH265PredictorPaletteEntries.nPredictorPaletteEntries(address(), value); return this; }

@@ -13,7 +13,6 @@ import org.lwjgl.*;
 import org.lwjgl.system.*;
 
 import static org.lwjgl.system.MemoryUtil.*;
-import static org.lwjgl.system.MemoryStack.*;
 
 /**
  * <pre>{@code
@@ -44,7 +43,7 @@ public class VkPhysicalDeviceFragmentDensityMap2PropertiesEXT extends Struct<VkP
         MAXDESCRIPTORSETSUBSAMPLEDSAMPLERS;
 
     static {
-        Layout layout = __struct(
+        var layout = __struct(
             __member(4),
             __member(POINTER_SIZE),
             __member(4),
@@ -80,30 +79,25 @@ public class VkPhysicalDeviceFragmentDensityMap2PropertiesEXT extends Struct<VkP
      * <p>The created instance holds a strong reference to the container object.</p>
      */
     public VkPhysicalDeviceFragmentDensityMap2PropertiesEXT(ByteBuffer container) {
-        super(memAddress(container), __checkContainer(container, SIZEOF));
+        __checkContainer(container, SIZEOF);
+        super(memAddress(container), container);
     }
 
     @Override
     public int sizeof() { return SIZEOF; }
 
     /** @return the value of the {@code sType} field. */
-    @NativeType("VkStructureType")
-    public int sType() { return nsType(address()); }
+    public @NativeType("VkStructureType") int sType() { return nsType(address()); }
     /** @return the value of the {@code pNext} field. */
-    @NativeType("void *")
-    public long pNext() { return npNext(address()); }
+    public @NativeType("void *") long pNext() { return npNext(address()); }
     /** @return the value of the {@code subsampledLoads} field. */
-    @NativeType("VkBool32")
-    public boolean subsampledLoads() { return nsubsampledLoads(address()) != 0; }
+    public @NativeType("VkBool32") boolean subsampledLoads() { return nsubsampledLoads(address()) != 0; }
     /** @return the value of the {@code subsampledCoarseReconstructionEarlyAccess} field. */
-    @NativeType("VkBool32")
-    public boolean subsampledCoarseReconstructionEarlyAccess() { return nsubsampledCoarseReconstructionEarlyAccess(address()) != 0; }
+    public @NativeType("VkBool32") boolean subsampledCoarseReconstructionEarlyAccess() { return nsubsampledCoarseReconstructionEarlyAccess(address()) != 0; }
     /** @return the value of the {@code maxSubsampledArrayLayers} field. */
-    @NativeType("uint32_t")
-    public int maxSubsampledArrayLayers() { return nmaxSubsampledArrayLayers(address()); }
+    public @NativeType("uint32_t") int maxSubsampledArrayLayers() { return nmaxSubsampledArrayLayers(address()); }
     /** @return the value of the {@code maxDescriptorSetSubsampledSamplers} field. */
-    @NativeType("uint32_t")
-    public int maxDescriptorSetSubsampledSamplers() { return nmaxDescriptorSetSubsampledSamplers(address()); }
+    public @NativeType("uint32_t") int maxDescriptorSetSubsampledSamplers() { return nmaxDescriptorSetSubsampledSamplers(address()); }
 
     /** Sets the specified value to the {@code sType} field. */
     public VkPhysicalDeviceFragmentDensityMap2PropertiesEXT sType(@NativeType("VkStructureType") int value) { nsType(address(), value); return this; }
@@ -119,7 +113,6 @@ public class VkPhysicalDeviceFragmentDensityMap2PropertiesEXT extends Struct<VkP
     ) {
         sType(sType);
         pNext(pNext);
-
         return this;
     }
 
@@ -149,7 +142,7 @@ public class VkPhysicalDeviceFragmentDensityMap2PropertiesEXT extends Struct<VkP
 
     /** Returns a new {@code VkPhysicalDeviceFragmentDensityMap2PropertiesEXT} instance allocated with {@link BufferUtils}. */
     public static VkPhysicalDeviceFragmentDensityMap2PropertiesEXT create() {
-        ByteBuffer container = BufferUtils.createByteBuffer(SIZEOF);
+        var container = BufferUtils.createByteBuffer(SIZEOF);
         return new VkPhysicalDeviceFragmentDensityMap2PropertiesEXT(memAddress(container), container);
     }
 
@@ -187,7 +180,7 @@ public class VkPhysicalDeviceFragmentDensityMap2PropertiesEXT extends Struct<VkP
      * @param capacity the buffer capacity
      */
     public static VkPhysicalDeviceFragmentDensityMap2PropertiesEXT.Buffer create(int capacity) {
-        ByteBuffer container = __create(capacity, SIZEOF);
+        var container = __create(capacity, SIZEOF);
         return new Buffer(memAddress(container), container, -1, 0, capacity, capacity);
     }
 
@@ -246,17 +239,17 @@ public class VkPhysicalDeviceFragmentDensityMap2PropertiesEXT extends Struct<VkP
 
     // -----------------------------------
 
-    /** Unsafe version of {@link #sType}. */
+    /** Unsafe version of {@link #sType() sType}. */
     public static int nsType(long struct) { return memGetInt(struct + VkPhysicalDeviceFragmentDensityMap2PropertiesEXT.STYPE); }
-    /** Unsafe version of {@link #pNext}. */
+    /** Unsafe version of {@link #pNext() pNext}. */
     public static long npNext(long struct) { return memGetAddress(struct + VkPhysicalDeviceFragmentDensityMap2PropertiesEXT.PNEXT); }
-    /** Unsafe version of {@link #subsampledLoads}. */
+    /** Unsafe version of {@link #subsampledLoads() subsampledLoads}. */
     public static int nsubsampledLoads(long struct) { return memGetInt(struct + VkPhysicalDeviceFragmentDensityMap2PropertiesEXT.SUBSAMPLEDLOADS); }
-    /** Unsafe version of {@link #subsampledCoarseReconstructionEarlyAccess}. */
+    /** Unsafe version of {@link #subsampledCoarseReconstructionEarlyAccess() subsampledCoarseReconstructionEarlyAccess}. */
     public static int nsubsampledCoarseReconstructionEarlyAccess(long struct) { return memGetInt(struct + VkPhysicalDeviceFragmentDensityMap2PropertiesEXT.SUBSAMPLEDCOARSERECONSTRUCTIONEARLYACCESS); }
-    /** Unsafe version of {@link #maxSubsampledArrayLayers}. */
+    /** Unsafe version of {@link #maxSubsampledArrayLayers() maxSubsampledArrayLayers}. */
     public static int nmaxSubsampledArrayLayers(long struct) { return memGetInt(struct + VkPhysicalDeviceFragmentDensityMap2PropertiesEXT.MAXSUBSAMPLEDARRAYLAYERS); }
-    /** Unsafe version of {@link #maxDescriptorSetSubsampledSamplers}. */
+    /** Unsafe version of {@link #maxDescriptorSetSubsampledSamplers() maxDescriptorSetSubsampledSamplers}. */
     public static int nmaxDescriptorSetSubsampledSamplers(long struct) { return memGetInt(struct + VkPhysicalDeviceFragmentDensityMap2PropertiesEXT.MAXDESCRIPTORSETSUBSAMPLEDSAMPLERS); }
 
     /** Unsafe version of {@link #sType(int) sType}. */
@@ -308,23 +301,17 @@ public class VkPhysicalDeviceFragmentDensityMap2PropertiesEXT extends Struct<VkP
         }
 
         /** @return the value of the {@code sType} field. */
-        @NativeType("VkStructureType")
-        public int sType() { return VkPhysicalDeviceFragmentDensityMap2PropertiesEXT.nsType(address()); }
+        public @NativeType("VkStructureType") int sType() { return VkPhysicalDeviceFragmentDensityMap2PropertiesEXT.nsType(address()); }
         /** @return the value of the {@code pNext} field. */
-        @NativeType("void *")
-        public long pNext() { return VkPhysicalDeviceFragmentDensityMap2PropertiesEXT.npNext(address()); }
+        public @NativeType("void *") long pNext() { return VkPhysicalDeviceFragmentDensityMap2PropertiesEXT.npNext(address()); }
         /** @return the value of the {@code subsampledLoads} field. */
-        @NativeType("VkBool32")
-        public boolean subsampledLoads() { return VkPhysicalDeviceFragmentDensityMap2PropertiesEXT.nsubsampledLoads(address()) != 0; }
+        public @NativeType("VkBool32") boolean subsampledLoads() { return VkPhysicalDeviceFragmentDensityMap2PropertiesEXT.nsubsampledLoads(address()) != 0; }
         /** @return the value of the {@code subsampledCoarseReconstructionEarlyAccess} field. */
-        @NativeType("VkBool32")
-        public boolean subsampledCoarseReconstructionEarlyAccess() { return VkPhysicalDeviceFragmentDensityMap2PropertiesEXT.nsubsampledCoarseReconstructionEarlyAccess(address()) != 0; }
+        public @NativeType("VkBool32") boolean subsampledCoarseReconstructionEarlyAccess() { return VkPhysicalDeviceFragmentDensityMap2PropertiesEXT.nsubsampledCoarseReconstructionEarlyAccess(address()) != 0; }
         /** @return the value of the {@code maxSubsampledArrayLayers} field. */
-        @NativeType("uint32_t")
-        public int maxSubsampledArrayLayers() { return VkPhysicalDeviceFragmentDensityMap2PropertiesEXT.nmaxSubsampledArrayLayers(address()); }
+        public @NativeType("uint32_t") int maxSubsampledArrayLayers() { return VkPhysicalDeviceFragmentDensityMap2PropertiesEXT.nmaxSubsampledArrayLayers(address()); }
         /** @return the value of the {@code maxDescriptorSetSubsampledSamplers} field. */
-        @NativeType("uint32_t")
-        public int maxDescriptorSetSubsampledSamplers() { return VkPhysicalDeviceFragmentDensityMap2PropertiesEXT.nmaxDescriptorSetSubsampledSamplers(address()); }
+        public @NativeType("uint32_t") int maxDescriptorSetSubsampledSamplers() { return VkPhysicalDeviceFragmentDensityMap2PropertiesEXT.nmaxDescriptorSetSubsampledSamplers(address()); }
 
         /** Sets the specified value to the {@code sType} field. */
         public VkPhysicalDeviceFragmentDensityMap2PropertiesEXT.Buffer sType(@NativeType("VkStructureType") int value) { VkPhysicalDeviceFragmentDensityMap2PropertiesEXT.nsType(address(), value); return this; }

@@ -13,7 +13,6 @@ import org.lwjgl.*;
 import org.lwjgl.system.*;
 
 import static org.lwjgl.system.MemoryUtil.*;
-import static org.lwjgl.system.MemoryStack.*;
 
 /**
  * <pre>{@code
@@ -42,7 +41,7 @@ public class VkPhysicalDeviceShaderCorePropertiesARM extends Struct<VkPhysicalDe
         FMARATE;
 
     static {
-        Layout layout = __struct(
+        var layout = __struct(
             __member(4),
             __member(POINTER_SIZE),
             __member(4),
@@ -76,27 +75,23 @@ public class VkPhysicalDeviceShaderCorePropertiesARM extends Struct<VkPhysicalDe
      * <p>The created instance holds a strong reference to the container object.</p>
      */
     public VkPhysicalDeviceShaderCorePropertiesARM(ByteBuffer container) {
-        super(memAddress(container), __checkContainer(container, SIZEOF));
+        __checkContainer(container, SIZEOF);
+        super(memAddress(container), container);
     }
 
     @Override
     public int sizeof() { return SIZEOF; }
 
     /** @return the value of the {@code sType} field. */
-    @NativeType("VkStructureType")
-    public int sType() { return nsType(address()); }
+    public @NativeType("VkStructureType") int sType() { return nsType(address()); }
     /** @return the value of the {@code pNext} field. */
-    @NativeType("void *")
-    public long pNext() { return npNext(address()); }
+    public @NativeType("void *") long pNext() { return npNext(address()); }
     /** @return the value of the {@code pixelRate} field. */
-    @NativeType("uint32_t")
-    public int pixelRate() { return npixelRate(address()); }
+    public @NativeType("uint32_t") int pixelRate() { return npixelRate(address()); }
     /** @return the value of the {@code texelRate} field. */
-    @NativeType("uint32_t")
-    public int texelRate() { return ntexelRate(address()); }
+    public @NativeType("uint32_t") int texelRate() { return ntexelRate(address()); }
     /** @return the value of the {@code fmaRate} field. */
-    @NativeType("uint32_t")
-    public int fmaRate() { return nfmaRate(address()); }
+    public @NativeType("uint32_t") int fmaRate() { return nfmaRate(address()); }
 
     /** Sets the specified value to the {@code sType} field. */
     public VkPhysicalDeviceShaderCorePropertiesARM sType(@NativeType("VkStructureType") int value) { nsType(address(), value); return this; }
@@ -112,7 +107,6 @@ public class VkPhysicalDeviceShaderCorePropertiesARM extends Struct<VkPhysicalDe
     ) {
         sType(sType);
         pNext(pNext);
-
         return this;
     }
 
@@ -142,7 +136,7 @@ public class VkPhysicalDeviceShaderCorePropertiesARM extends Struct<VkPhysicalDe
 
     /** Returns a new {@code VkPhysicalDeviceShaderCorePropertiesARM} instance allocated with {@link BufferUtils}. */
     public static VkPhysicalDeviceShaderCorePropertiesARM create() {
-        ByteBuffer container = BufferUtils.createByteBuffer(SIZEOF);
+        var container = BufferUtils.createByteBuffer(SIZEOF);
         return new VkPhysicalDeviceShaderCorePropertiesARM(memAddress(container), container);
     }
 
@@ -180,7 +174,7 @@ public class VkPhysicalDeviceShaderCorePropertiesARM extends Struct<VkPhysicalDe
      * @param capacity the buffer capacity
      */
     public static VkPhysicalDeviceShaderCorePropertiesARM.Buffer create(int capacity) {
-        ByteBuffer container = __create(capacity, SIZEOF);
+        var container = __create(capacity, SIZEOF);
         return new Buffer(memAddress(container), container, -1, 0, capacity, capacity);
     }
 
@@ -239,15 +233,15 @@ public class VkPhysicalDeviceShaderCorePropertiesARM extends Struct<VkPhysicalDe
 
     // -----------------------------------
 
-    /** Unsafe version of {@link #sType}. */
+    /** Unsafe version of {@link #sType() sType}. */
     public static int nsType(long struct) { return memGetInt(struct + VkPhysicalDeviceShaderCorePropertiesARM.STYPE); }
-    /** Unsafe version of {@link #pNext}. */
+    /** Unsafe version of {@link #pNext() pNext}. */
     public static long npNext(long struct) { return memGetAddress(struct + VkPhysicalDeviceShaderCorePropertiesARM.PNEXT); }
-    /** Unsafe version of {@link #pixelRate}. */
+    /** Unsafe version of {@link #pixelRate() pixelRate}. */
     public static int npixelRate(long struct) { return memGetInt(struct + VkPhysicalDeviceShaderCorePropertiesARM.PIXELRATE); }
-    /** Unsafe version of {@link #texelRate}. */
+    /** Unsafe version of {@link #texelRate() texelRate}. */
     public static int ntexelRate(long struct) { return memGetInt(struct + VkPhysicalDeviceShaderCorePropertiesARM.TEXELRATE); }
-    /** Unsafe version of {@link #fmaRate}. */
+    /** Unsafe version of {@link #fmaRate() fmaRate}. */
     public static int nfmaRate(long struct) { return memGetInt(struct + VkPhysicalDeviceShaderCorePropertiesARM.FMARATE); }
 
     /** Unsafe version of {@link #sType(int) sType}. */
@@ -299,20 +293,15 @@ public class VkPhysicalDeviceShaderCorePropertiesARM extends Struct<VkPhysicalDe
         }
 
         /** @return the value of the {@code sType} field. */
-        @NativeType("VkStructureType")
-        public int sType() { return VkPhysicalDeviceShaderCorePropertiesARM.nsType(address()); }
+        public @NativeType("VkStructureType") int sType() { return VkPhysicalDeviceShaderCorePropertiesARM.nsType(address()); }
         /** @return the value of the {@code pNext} field. */
-        @NativeType("void *")
-        public long pNext() { return VkPhysicalDeviceShaderCorePropertiesARM.npNext(address()); }
+        public @NativeType("void *") long pNext() { return VkPhysicalDeviceShaderCorePropertiesARM.npNext(address()); }
         /** @return the value of the {@code pixelRate} field. */
-        @NativeType("uint32_t")
-        public int pixelRate() { return VkPhysicalDeviceShaderCorePropertiesARM.npixelRate(address()); }
+        public @NativeType("uint32_t") int pixelRate() { return VkPhysicalDeviceShaderCorePropertiesARM.npixelRate(address()); }
         /** @return the value of the {@code texelRate} field. */
-        @NativeType("uint32_t")
-        public int texelRate() { return VkPhysicalDeviceShaderCorePropertiesARM.ntexelRate(address()); }
+        public @NativeType("uint32_t") int texelRate() { return VkPhysicalDeviceShaderCorePropertiesARM.ntexelRate(address()); }
         /** @return the value of the {@code fmaRate} field. */
-        @NativeType("uint32_t")
-        public int fmaRate() { return VkPhysicalDeviceShaderCorePropertiesARM.nfmaRate(address()); }
+        public @NativeType("uint32_t") int fmaRate() { return VkPhysicalDeviceShaderCorePropertiesARM.nfmaRate(address()); }
 
         /** Sets the specified value to the {@code sType} field. */
         public VkPhysicalDeviceShaderCorePropertiesARM.Buffer sType(@NativeType("VkStructureType") int value) { VkPhysicalDeviceShaderCorePropertiesARM.nsType(address(), value); return this; }

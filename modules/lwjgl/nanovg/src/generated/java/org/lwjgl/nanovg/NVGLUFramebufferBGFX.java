@@ -39,7 +39,7 @@ public class NVGLUFramebufferBGFX extends Struct<NVGLUFramebufferBGFX> {
         VIEWID;
 
     static {
-        Layout layout = __struct(
+        var layout = __struct(
             __member(POINTER_SIZE),
             __member(2),
             __member(4),
@@ -71,23 +71,21 @@ public class NVGLUFramebufferBGFX extends Struct<NVGLUFramebufferBGFX> {
      * <p>The created instance holds a strong reference to the container object.</p>
      */
     public NVGLUFramebufferBGFX(ByteBuffer container) {
-        super(memAddress(container), __checkContainer(container, SIZEOF));
+        __checkContainer(container, SIZEOF);
+        super(memAddress(container), container);
     }
 
     @Override
     public int sizeof() { return SIZEOF; }
 
     /** @return the value of the {@code ctx} field. */
-    @NativeType("NVGcontext *")
-    public long ctx() { return nctx(address()); }
+    public @NativeType("NVGcontext *") long ctx() { return nctx(address()); }
     /** @return the value of the {@code handle} field. */
-    @NativeType("bgfx_frame_buffer_handle_t")
-    public short handle() { return nhandle(address()); }
+    public @NativeType("bgfx_frame_buffer_handle_t") short handle() { return nhandle(address()); }
     /** @return the value of the {@code image} field. */
     public int image() { return nimage(address()); }
     /** @return the value of the {@code viewId} field. */
-    @NativeType("bgfx_view_id_t")
-    public short viewId() { return nviewId(address()); }
+    public @NativeType("bgfx_view_id_t") short viewId() { return nviewId(address()); }
 
     // -----------------------------------
 
@@ -118,13 +116,13 @@ public class NVGLUFramebufferBGFX extends Struct<NVGLUFramebufferBGFX> {
 
     // -----------------------------------
 
-    /** Unsafe version of {@link #ctx}. */
+    /** Unsafe version of {@link #ctx() ctx}. */
     public static long nctx(long struct) { return memGetAddress(struct + NVGLUFramebufferBGFX.CTX); }
-    /** Unsafe version of {@link #handle}. */
+    /** Unsafe version of {@link #handle() handle}. */
     public static short nhandle(long struct) { return memGetShort(struct + NVGLUFramebufferBGFX.HANDLE); }
-    /** Unsafe version of {@link #image}. */
+    /** Unsafe version of {@link #image() image}. */
     public static int nimage(long struct) { return memGetInt(struct + NVGLUFramebufferBGFX.IMAGE); }
-    /** Unsafe version of {@link #viewId}. */
+    /** Unsafe version of {@link #viewId() viewId}. */
     public static short nviewId(long struct) { return memGetShort(struct + NVGLUFramebufferBGFX.VIEWID); }
 
     // -----------------------------------
@@ -171,16 +169,13 @@ public class NVGLUFramebufferBGFX extends Struct<NVGLUFramebufferBGFX> {
         }
 
         /** @return the value of the {@code ctx} field. */
-        @NativeType("NVGcontext *")
-        public long ctx() { return NVGLUFramebufferBGFX.nctx(address()); }
+        public @NativeType("NVGcontext *") long ctx() { return NVGLUFramebufferBGFX.nctx(address()); }
         /** @return the value of the {@code handle} field. */
-        @NativeType("bgfx_frame_buffer_handle_t")
-        public short handle() { return NVGLUFramebufferBGFX.nhandle(address()); }
+        public @NativeType("bgfx_frame_buffer_handle_t") short handle() { return NVGLUFramebufferBGFX.nhandle(address()); }
         /** @return the value of the {@code image} field. */
         public int image() { return NVGLUFramebufferBGFX.nimage(address()); }
         /** @return the value of the {@code viewId} field. */
-        @NativeType("bgfx_view_id_t")
-        public short viewId() { return NVGLUFramebufferBGFX.nviewId(address()); }
+        public @NativeType("bgfx_view_id_t") short viewId() { return NVGLUFramebufferBGFX.nviewId(address()); }
 
     }
 

@@ -13,7 +13,6 @@ import org.lwjgl.*;
 import org.lwjgl.system.*;
 
 import static org.lwjgl.system.MemoryUtil.*;
-import static org.lwjgl.system.MemoryStack.*;
 
 /**
  * <pre>{@code
@@ -38,7 +37,7 @@ public class VkQueueFamilyQueryResultStatusPropertiesKHR extends Struct<VkQueueF
         QUERYRESULTSTATUSSUPPORT;
 
     static {
-        Layout layout = __struct(
+        var layout = __struct(
             __member(4),
             __member(POINTER_SIZE),
             __member(4)
@@ -68,21 +67,19 @@ public class VkQueueFamilyQueryResultStatusPropertiesKHR extends Struct<VkQueueF
      * <p>The created instance holds a strong reference to the container object.</p>
      */
     public VkQueueFamilyQueryResultStatusPropertiesKHR(ByteBuffer container) {
-        super(memAddress(container), __checkContainer(container, SIZEOF));
+        __checkContainer(container, SIZEOF);
+        super(memAddress(container), container);
     }
 
     @Override
     public int sizeof() { return SIZEOF; }
 
     /** @return the value of the {@code sType} field. */
-    @NativeType("VkStructureType")
-    public int sType() { return nsType(address()); }
+    public @NativeType("VkStructureType") int sType() { return nsType(address()); }
     /** @return the value of the {@code pNext} field. */
-    @NativeType("void *")
-    public long pNext() { return npNext(address()); }
+    public @NativeType("void *") long pNext() { return npNext(address()); }
     /** @return the value of the {@code queryResultStatusSupport} field. */
-    @NativeType("VkBool32")
-    public boolean queryResultStatusSupport() { return nqueryResultStatusSupport(address()) != 0; }
+    public @NativeType("VkBool32") boolean queryResultStatusSupport() { return nqueryResultStatusSupport(address()) != 0; }
 
     /** Sets the specified value to the {@code sType} field. */
     public VkQueueFamilyQueryResultStatusPropertiesKHR sType(@NativeType("VkStructureType") int value) { nsType(address(), value); return this; }
@@ -98,7 +95,6 @@ public class VkQueueFamilyQueryResultStatusPropertiesKHR extends Struct<VkQueueF
     ) {
         sType(sType);
         pNext(pNext);
-
         return this;
     }
 
@@ -128,7 +124,7 @@ public class VkQueueFamilyQueryResultStatusPropertiesKHR extends Struct<VkQueueF
 
     /** Returns a new {@code VkQueueFamilyQueryResultStatusPropertiesKHR} instance allocated with {@link BufferUtils}. */
     public static VkQueueFamilyQueryResultStatusPropertiesKHR create() {
-        ByteBuffer container = BufferUtils.createByteBuffer(SIZEOF);
+        var container = BufferUtils.createByteBuffer(SIZEOF);
         return new VkQueueFamilyQueryResultStatusPropertiesKHR(memAddress(container), container);
     }
 
@@ -166,7 +162,7 @@ public class VkQueueFamilyQueryResultStatusPropertiesKHR extends Struct<VkQueueF
      * @param capacity the buffer capacity
      */
     public static VkQueueFamilyQueryResultStatusPropertiesKHR.Buffer create(int capacity) {
-        ByteBuffer container = __create(capacity, SIZEOF);
+        var container = __create(capacity, SIZEOF);
         return new Buffer(memAddress(container), container, -1, 0, capacity, capacity);
     }
 
@@ -225,11 +221,11 @@ public class VkQueueFamilyQueryResultStatusPropertiesKHR extends Struct<VkQueueF
 
     // -----------------------------------
 
-    /** Unsafe version of {@link #sType}. */
+    /** Unsafe version of {@link #sType() sType}. */
     public static int nsType(long struct) { return memGetInt(struct + VkQueueFamilyQueryResultStatusPropertiesKHR.STYPE); }
-    /** Unsafe version of {@link #pNext}. */
+    /** Unsafe version of {@link #pNext() pNext}. */
     public static long npNext(long struct) { return memGetAddress(struct + VkQueueFamilyQueryResultStatusPropertiesKHR.PNEXT); }
-    /** Unsafe version of {@link #queryResultStatusSupport}. */
+    /** Unsafe version of {@link #queryResultStatusSupport() queryResultStatusSupport}. */
     public static int nqueryResultStatusSupport(long struct) { return memGetInt(struct + VkQueueFamilyQueryResultStatusPropertiesKHR.QUERYRESULTSTATUSSUPPORT); }
 
     /** Unsafe version of {@link #sType(int) sType}. */
@@ -281,14 +277,11 @@ public class VkQueueFamilyQueryResultStatusPropertiesKHR extends Struct<VkQueueF
         }
 
         /** @return the value of the {@code sType} field. */
-        @NativeType("VkStructureType")
-        public int sType() { return VkQueueFamilyQueryResultStatusPropertiesKHR.nsType(address()); }
+        public @NativeType("VkStructureType") int sType() { return VkQueueFamilyQueryResultStatusPropertiesKHR.nsType(address()); }
         /** @return the value of the {@code pNext} field. */
-        @NativeType("void *")
-        public long pNext() { return VkQueueFamilyQueryResultStatusPropertiesKHR.npNext(address()); }
+        public @NativeType("void *") long pNext() { return VkQueueFamilyQueryResultStatusPropertiesKHR.npNext(address()); }
         /** @return the value of the {@code queryResultStatusSupport} field. */
-        @NativeType("VkBool32")
-        public boolean queryResultStatusSupport() { return VkQueueFamilyQueryResultStatusPropertiesKHR.nqueryResultStatusSupport(address()) != 0; }
+        public @NativeType("VkBool32") boolean queryResultStatusSupport() { return VkQueueFamilyQueryResultStatusPropertiesKHR.nqueryResultStatusSupport(address()) != 0; }
 
         /** Sets the specified value to the {@code sType} field. */
         public VkQueueFamilyQueryResultStatusPropertiesKHR.Buffer sType(@NativeType("VkStructureType") int value) { VkQueueFamilyQueryResultStatusPropertiesKHR.nsType(address(), value); return this; }

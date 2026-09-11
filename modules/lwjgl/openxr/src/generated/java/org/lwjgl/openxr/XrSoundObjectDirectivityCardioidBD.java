@@ -13,7 +13,6 @@ import org.lwjgl.*;
 import org.lwjgl.system.*;
 
 import static org.lwjgl.system.MemoryUtil.*;
-import static org.lwjgl.system.MemoryStack.*;
 
 /**
  * <pre>{@code
@@ -40,7 +39,7 @@ public class XrSoundObjectDirectivityCardioidBD extends Struct<XrSoundObjectDire
         ORDER;
 
     static {
-        Layout layout = __struct(
+        var layout = __struct(
             __member(4),
             __member(POINTER_SIZE),
             __member(4),
@@ -72,18 +71,17 @@ public class XrSoundObjectDirectivityCardioidBD extends Struct<XrSoundObjectDire
      * <p>The created instance holds a strong reference to the container object.</p>
      */
     public XrSoundObjectDirectivityCardioidBD(ByteBuffer container) {
-        super(memAddress(container), __checkContainer(container, SIZEOF));
+        __checkContainer(container, SIZEOF);
+        super(memAddress(container), container);
     }
 
     @Override
     public int sizeof() { return SIZEOF; }
 
     /** @return the value of the {@code type} field. */
-    @NativeType("XrStructureType")
-    public int type() { return ntype(address()); }
+    public @NativeType("XrStructureType") int type() { return ntype(address()); }
     /** @return the value of the {@code next} field. */
-    @NativeType("void const *")
-    public long next() { return nnext(address()); }
+    public @NativeType("void const *") long next() { return nnext(address()); }
     /** @return the value of the {@code alpha} field. */
     public float alpha() { return nalpha(address()); }
     /** @return the value of the {@code order} field. */
@@ -111,7 +109,6 @@ public class XrSoundObjectDirectivityCardioidBD extends Struct<XrSoundObjectDire
         next(next);
         alpha(alpha);
         order(order);
-
         return this;
     }
 
@@ -141,7 +138,7 @@ public class XrSoundObjectDirectivityCardioidBD extends Struct<XrSoundObjectDire
 
     /** Returns a new {@code XrSoundObjectDirectivityCardioidBD} instance allocated with {@link BufferUtils}. */
     public static XrSoundObjectDirectivityCardioidBD create() {
-        ByteBuffer container = BufferUtils.createByteBuffer(SIZEOF);
+        var container = BufferUtils.createByteBuffer(SIZEOF);
         return new XrSoundObjectDirectivityCardioidBD(memAddress(container), container);
     }
 
@@ -179,7 +176,7 @@ public class XrSoundObjectDirectivityCardioidBD extends Struct<XrSoundObjectDire
      * @param capacity the buffer capacity
      */
     public static XrSoundObjectDirectivityCardioidBD.Buffer create(int capacity) {
-        ByteBuffer container = __create(capacity, SIZEOF);
+        var container = __create(capacity, SIZEOF);
         return new Buffer(memAddress(container), container, -1, 0, capacity, capacity);
     }
 
@@ -238,13 +235,13 @@ public class XrSoundObjectDirectivityCardioidBD extends Struct<XrSoundObjectDire
 
     // -----------------------------------
 
-    /** Unsafe version of {@link #type}. */
+    /** Unsafe version of {@link #type() type}. */
     public static int ntype(long struct) { return memGetInt(struct + XrSoundObjectDirectivityCardioidBD.TYPE); }
-    /** Unsafe version of {@link #next}. */
+    /** Unsafe version of {@link #next() next}. */
     public static long nnext(long struct) { return memGetAddress(struct + XrSoundObjectDirectivityCardioidBD.NEXT); }
-    /** Unsafe version of {@link #alpha}. */
+    /** Unsafe version of {@link #alpha() alpha}. */
     public static float nalpha(long struct) { return memGetFloat(struct + XrSoundObjectDirectivityCardioidBD.ALPHA); }
-    /** Unsafe version of {@link #order}. */
+    /** Unsafe version of {@link #order() order}. */
     public static float norder(long struct) { return memGetFloat(struct + XrSoundObjectDirectivityCardioidBD.ORDER); }
 
     /** Unsafe version of {@link #type(int) type}. */
@@ -300,11 +297,9 @@ public class XrSoundObjectDirectivityCardioidBD extends Struct<XrSoundObjectDire
         }
 
         /** @return the value of the {@code type} field. */
-        @NativeType("XrStructureType")
-        public int type() { return XrSoundObjectDirectivityCardioidBD.ntype(address()); }
+        public @NativeType("XrStructureType") int type() { return XrSoundObjectDirectivityCardioidBD.ntype(address()); }
         /** @return the value of the {@code next} field. */
-        @NativeType("void const *")
-        public long next() { return XrSoundObjectDirectivityCardioidBD.nnext(address()); }
+        public @NativeType("void const *") long next() { return XrSoundObjectDirectivityCardioidBD.nnext(address()); }
         /** @return the value of the {@code alpha} field. */
         public float alpha() { return XrSoundObjectDirectivityCardioidBD.nalpha(address()); }
         /** @return the value of the {@code order} field. */

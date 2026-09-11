@@ -14,7 +14,6 @@ import org.lwjgl.system.*;
 
 import static org.lwjgl.system.Checks.*;
 import static org.lwjgl.system.MemoryUtil.*;
-import static org.lwjgl.system.MemoryStack.*;
 
 /**
  * <pre>{@code
@@ -41,7 +40,7 @@ public class XrSpatialEntityAnchorCreateInfoBD extends Struct<XrSpatialEntityAnc
         ENTITYID;
 
     static {
-        Layout layout = __struct(
+        var layout = __struct(
             __member(4),
             __member(POINTER_SIZE),
             __member(POINTER_SIZE),
@@ -73,24 +72,21 @@ public class XrSpatialEntityAnchorCreateInfoBD extends Struct<XrSpatialEntityAnc
      * <p>The created instance holds a strong reference to the container object.</p>
      */
     public XrSpatialEntityAnchorCreateInfoBD(ByteBuffer container) {
-        super(memAddress(container), __checkContainer(container, SIZEOF));
+        __checkContainer(container, SIZEOF);
+        super(memAddress(container), container);
     }
 
     @Override
     public int sizeof() { return SIZEOF; }
 
     /** @return the value of the {@code type} field. */
-    @NativeType("XrStructureType")
-    public int type() { return ntype(address()); }
+    public @NativeType("XrStructureType") int type() { return ntype(address()); }
     /** @return the value of the {@code next} field. */
-    @NativeType("void const *")
-    public long next() { return nnext(address()); }
+    public @NativeType("void const *") long next() { return nnext(address()); }
     /** @return the value of the {@code snapshot} field. */
-    @NativeType("XrSenseDataSnapshotBD")
-    public long snapshot() { return nsnapshot(address()); }
+    public @NativeType("XrSenseDataSnapshotBD") long snapshot() { return nsnapshot(address()); }
     /** @return the value of the {@code entityId} field. */
-    @NativeType("XrSpatialEntityIdBD")
-    public long entityId() { return nentityId(address()); }
+    public @NativeType("XrSpatialEntityIdBD") long entityId() { return nentityId(address()); }
 
     /** Sets the specified value to the {@code type} field. */
     public XrSpatialEntityAnchorCreateInfoBD type(@NativeType("XrStructureType") int value) { ntype(address(), value); return this; }
@@ -114,7 +110,6 @@ public class XrSpatialEntityAnchorCreateInfoBD extends Struct<XrSpatialEntityAnc
         next(next);
         snapshot(snapshot);
         entityId(entityId);
-
         return this;
     }
 
@@ -144,7 +139,7 @@ public class XrSpatialEntityAnchorCreateInfoBD extends Struct<XrSpatialEntityAnc
 
     /** Returns a new {@code XrSpatialEntityAnchorCreateInfoBD} instance allocated with {@link BufferUtils}. */
     public static XrSpatialEntityAnchorCreateInfoBD create() {
-        ByteBuffer container = BufferUtils.createByteBuffer(SIZEOF);
+        var container = BufferUtils.createByteBuffer(SIZEOF);
         return new XrSpatialEntityAnchorCreateInfoBD(memAddress(container), container);
     }
 
@@ -182,7 +177,7 @@ public class XrSpatialEntityAnchorCreateInfoBD extends Struct<XrSpatialEntityAnc
      * @param capacity the buffer capacity
      */
     public static XrSpatialEntityAnchorCreateInfoBD.Buffer create(int capacity) {
-        ByteBuffer container = __create(capacity, SIZEOF);
+        var container = __create(capacity, SIZEOF);
         return new Buffer(memAddress(container), container, -1, 0, capacity, capacity);
     }
 
@@ -241,13 +236,13 @@ public class XrSpatialEntityAnchorCreateInfoBD extends Struct<XrSpatialEntityAnc
 
     // -----------------------------------
 
-    /** Unsafe version of {@link #type}. */
+    /** Unsafe version of {@link #type() type}. */
     public static int ntype(long struct) { return memGetInt(struct + XrSpatialEntityAnchorCreateInfoBD.TYPE); }
-    /** Unsafe version of {@link #next}. */
+    /** Unsafe version of {@link #next() next}. */
     public static long nnext(long struct) { return memGetAddress(struct + XrSpatialEntityAnchorCreateInfoBD.NEXT); }
-    /** Unsafe version of {@link #snapshot}. */
+    /** Unsafe version of {@link #snapshot() snapshot}. */
     public static long nsnapshot(long struct) { return memGetAddress(struct + XrSpatialEntityAnchorCreateInfoBD.SNAPSHOT); }
-    /** Unsafe version of {@link #entityId}. */
+    /** Unsafe version of {@link #entityId() entityId}. */
     public static long nentityId(long struct) { return memGetLong(struct + XrSpatialEntityAnchorCreateInfoBD.ENTITYID); }
 
     /** Unsafe version of {@link #type(int) type}. */
@@ -312,17 +307,13 @@ public class XrSpatialEntityAnchorCreateInfoBD extends Struct<XrSpatialEntityAnc
         }
 
         /** @return the value of the {@code type} field. */
-        @NativeType("XrStructureType")
-        public int type() { return XrSpatialEntityAnchorCreateInfoBD.ntype(address()); }
+        public @NativeType("XrStructureType") int type() { return XrSpatialEntityAnchorCreateInfoBD.ntype(address()); }
         /** @return the value of the {@code next} field. */
-        @NativeType("void const *")
-        public long next() { return XrSpatialEntityAnchorCreateInfoBD.nnext(address()); }
+        public @NativeType("void const *") long next() { return XrSpatialEntityAnchorCreateInfoBD.nnext(address()); }
         /** @return the value of the {@code snapshot} field. */
-        @NativeType("XrSenseDataSnapshotBD")
-        public long snapshot() { return XrSpatialEntityAnchorCreateInfoBD.nsnapshot(address()); }
+        public @NativeType("XrSenseDataSnapshotBD") long snapshot() { return XrSpatialEntityAnchorCreateInfoBD.nsnapshot(address()); }
         /** @return the value of the {@code entityId} field. */
-        @NativeType("XrSpatialEntityIdBD")
-        public long entityId() { return XrSpatialEntityAnchorCreateInfoBD.nentityId(address()); }
+        public @NativeType("XrSpatialEntityIdBD") long entityId() { return XrSpatialEntityAnchorCreateInfoBD.nentityId(address()); }
 
         /** Sets the specified value to the {@code type} field. */
         public XrSpatialEntityAnchorCreateInfoBD.Buffer type(@NativeType("XrStructureType") int value) { XrSpatialEntityAnchorCreateInfoBD.ntype(address(), value); return this; }

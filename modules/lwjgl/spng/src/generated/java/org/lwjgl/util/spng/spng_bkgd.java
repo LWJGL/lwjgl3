@@ -13,7 +13,6 @@ import org.lwjgl.*;
 import org.lwjgl.system.*;
 
 import static org.lwjgl.system.MemoryUtil.*;
-import static org.lwjgl.system.MemoryStack.*;
 
 /**
  * <pre>{@code
@@ -43,7 +42,7 @@ public class spng_bkgd extends Struct<spng_bkgd> implements NativeResource {
         PLTE_INDEX;
 
     static {
-        Layout layout = __struct(
+        var layout = __struct(
             __member(2),
             __member(2),
             __member(2),
@@ -77,27 +76,23 @@ public class spng_bkgd extends Struct<spng_bkgd> implements NativeResource {
      * <p>The created instance holds a strong reference to the container object.</p>
      */
     public spng_bkgd(ByteBuffer container) {
-        super(memAddress(container), __checkContainer(container, SIZEOF));
+        __checkContainer(container, SIZEOF);
+        super(memAddress(container), container);
     }
 
     @Override
     public int sizeof() { return SIZEOF; }
 
     /** @return the value of the {@code gray} field. */
-    @NativeType("uint16_t")
-    public short gray() { return ngray(address()); }
+    public @NativeType("uint16_t") short gray() { return ngray(address()); }
     /** @return the value of the {@code red} field. */
-    @NativeType("uint16_t")
-    public short red() { return nred(address()); }
+    public @NativeType("uint16_t") short red() { return nred(address()); }
     /** @return the value of the {@code green} field. */
-    @NativeType("uint16_t")
-    public short green() { return ngreen(address()); }
+    public @NativeType("uint16_t") short green() { return ngreen(address()); }
     /** @return the value of the {@code blue} field. */
-    @NativeType("uint16_t")
-    public short blue() { return nblue(address()); }
+    public @NativeType("uint16_t") short blue() { return nblue(address()); }
     /** @return the value of the {@code plte_index} field. */
-    @NativeType("uint16_t")
-    public short plte_index() { return nplte_index(address()); }
+    public @NativeType("uint16_t") short plte_index() { return nplte_index(address()); }
 
     /** Sets the specified value to the {@code gray} field. */
     public spng_bkgd gray(@NativeType("uint16_t") short value) { ngray(address(), value); return this; }
@@ -123,7 +118,6 @@ public class spng_bkgd extends Struct<spng_bkgd> implements NativeResource {
         green(green);
         blue(blue);
         plte_index(plte_index);
-
         return this;
     }
 
@@ -153,7 +147,7 @@ public class spng_bkgd extends Struct<spng_bkgd> implements NativeResource {
 
     /** Returns a new {@code spng_bkgd} instance allocated with {@link BufferUtils}. */
     public static spng_bkgd create() {
-        ByteBuffer container = BufferUtils.createByteBuffer(SIZEOF);
+        var container = BufferUtils.createByteBuffer(SIZEOF);
         return new spng_bkgd(memAddress(container), container);
     }
 
@@ -191,7 +185,7 @@ public class spng_bkgd extends Struct<spng_bkgd> implements NativeResource {
      * @param capacity the buffer capacity
      */
     public static spng_bkgd.Buffer create(int capacity) {
-        ByteBuffer container = __create(capacity, SIZEOF);
+        var container = __create(capacity, SIZEOF);
         return new Buffer(memAddress(container), container, -1, 0, capacity, capacity);
     }
 
@@ -250,15 +244,15 @@ public class spng_bkgd extends Struct<spng_bkgd> implements NativeResource {
 
     // -----------------------------------
 
-    /** Unsafe version of {@link #gray}. */
+    /** Unsafe version of {@link #gray() gray}. */
     public static short ngray(long struct) { return memGetShort(struct + spng_bkgd.GRAY); }
-    /** Unsafe version of {@link #red}. */
+    /** Unsafe version of {@link #red() red}. */
     public static short nred(long struct) { return memGetShort(struct + spng_bkgd.RED); }
-    /** Unsafe version of {@link #green}. */
+    /** Unsafe version of {@link #green() green}. */
     public static short ngreen(long struct) { return memGetShort(struct + spng_bkgd.GREEN); }
-    /** Unsafe version of {@link #blue}. */
+    /** Unsafe version of {@link #blue() blue}. */
     public static short nblue(long struct) { return memGetShort(struct + spng_bkgd.BLUE); }
-    /** Unsafe version of {@link #plte_index}. */
+    /** Unsafe version of {@link #plte_index() plte_index}. */
     public static short nplte_index(long struct) { return memGetShort(struct + spng_bkgd.PLTE_INDEX); }
 
     /** Unsafe version of {@link #gray(short) gray}. */
@@ -316,20 +310,15 @@ public class spng_bkgd extends Struct<spng_bkgd> implements NativeResource {
         }
 
         /** @return the value of the {@code gray} field. */
-        @NativeType("uint16_t")
-        public short gray() { return spng_bkgd.ngray(address()); }
+        public @NativeType("uint16_t") short gray() { return spng_bkgd.ngray(address()); }
         /** @return the value of the {@code red} field. */
-        @NativeType("uint16_t")
-        public short red() { return spng_bkgd.nred(address()); }
+        public @NativeType("uint16_t") short red() { return spng_bkgd.nred(address()); }
         /** @return the value of the {@code green} field. */
-        @NativeType("uint16_t")
-        public short green() { return spng_bkgd.ngreen(address()); }
+        public @NativeType("uint16_t") short green() { return spng_bkgd.ngreen(address()); }
         /** @return the value of the {@code blue} field. */
-        @NativeType("uint16_t")
-        public short blue() { return spng_bkgd.nblue(address()); }
+        public @NativeType("uint16_t") short blue() { return spng_bkgd.nblue(address()); }
         /** @return the value of the {@code plte_index} field. */
-        @NativeType("uint16_t")
-        public short plte_index() { return spng_bkgd.nplte_index(address()); }
+        public @NativeType("uint16_t") short plte_index() { return spng_bkgd.nplte_index(address()); }
 
         /** Sets the specified value to the {@code gray} field. */
         public spng_bkgd.Buffer gray(@NativeType("uint16_t") short value) { spng_bkgd.ngray(address(), value); return this; }

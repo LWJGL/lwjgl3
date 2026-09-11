@@ -13,7 +13,6 @@ import org.lwjgl.*;
 import org.lwjgl.system.*;
 
 import static org.lwjgl.system.MemoryUtil.*;
-import static org.lwjgl.system.MemoryStack.*;
 
 /**
  * <pre>{@code
@@ -54,7 +53,7 @@ public class VkBufferMemoryBarrier2 extends Struct<VkBufferMemoryBarrier2> imple
         SIZE;
 
     static {
-        Layout layout = __struct(
+        var layout = __struct(
             __member(4),
             __member(POINTER_SIZE),
             __member(8),
@@ -100,45 +99,35 @@ public class VkBufferMemoryBarrier2 extends Struct<VkBufferMemoryBarrier2> imple
      * <p>The created instance holds a strong reference to the container object.</p>
      */
     public VkBufferMemoryBarrier2(ByteBuffer container) {
-        super(memAddress(container), __checkContainer(container, SIZEOF));
+        __checkContainer(container, SIZEOF);
+        super(memAddress(container), container);
     }
 
     @Override
     public int sizeof() { return SIZEOF; }
 
     /** @return the value of the {@code sType} field. */
-    @NativeType("VkStructureType")
-    public int sType() { return nsType(address()); }
+    public @NativeType("VkStructureType") int sType() { return nsType(address()); }
     /** @return the value of the {@code pNext} field. */
-    @NativeType("void const *")
-    public long pNext() { return npNext(address()); }
+    public @NativeType("void const *") long pNext() { return npNext(address()); }
     /** @return the value of the {@code srcStageMask} field. */
-    @NativeType("VkPipelineStageFlags2")
-    public long srcStageMask() { return nsrcStageMask(address()); }
+    public @NativeType("VkPipelineStageFlags2") long srcStageMask() { return nsrcStageMask(address()); }
     /** @return the value of the {@code srcAccessMask} field. */
-    @NativeType("VkAccessFlags2")
-    public long srcAccessMask() { return nsrcAccessMask(address()); }
+    public @NativeType("VkAccessFlags2") long srcAccessMask() { return nsrcAccessMask(address()); }
     /** @return the value of the {@code dstStageMask} field. */
-    @NativeType("VkPipelineStageFlags2")
-    public long dstStageMask() { return ndstStageMask(address()); }
+    public @NativeType("VkPipelineStageFlags2") long dstStageMask() { return ndstStageMask(address()); }
     /** @return the value of the {@code dstAccessMask} field. */
-    @NativeType("VkAccessFlags2")
-    public long dstAccessMask() { return ndstAccessMask(address()); }
+    public @NativeType("VkAccessFlags2") long dstAccessMask() { return ndstAccessMask(address()); }
     /** @return the value of the {@code srcQueueFamilyIndex} field. */
-    @NativeType("uint32_t")
-    public int srcQueueFamilyIndex() { return nsrcQueueFamilyIndex(address()); }
+    public @NativeType("uint32_t") int srcQueueFamilyIndex() { return nsrcQueueFamilyIndex(address()); }
     /** @return the value of the {@code dstQueueFamilyIndex} field. */
-    @NativeType("uint32_t")
-    public int dstQueueFamilyIndex() { return ndstQueueFamilyIndex(address()); }
+    public @NativeType("uint32_t") int dstQueueFamilyIndex() { return ndstQueueFamilyIndex(address()); }
     /** @return the value of the {@code buffer} field. */
-    @NativeType("VkBuffer")
-    public long buffer() { return nbuffer(address()); }
+    public @NativeType("VkBuffer") long buffer() { return nbuffer(address()); }
     /** @return the value of the {@code offset} field. */
-    @NativeType("VkDeviceSize")
-    public long offset() { return noffset(address()); }
+    public @NativeType("VkDeviceSize") long offset() { return noffset(address()); }
     /** @return the value of the {@code size} field. */
-    @NativeType("VkDeviceSize")
-    public long size() { return nsize(address()); }
+    public @NativeType("VkDeviceSize") long size() { return nsize(address()); }
 
     /** Sets the specified value to the {@code sType} field. */
     public VkBufferMemoryBarrier2 sType(@NativeType("VkStructureType") int value) { nsType(address(), value); return this; }
@@ -194,7 +183,6 @@ public class VkBufferMemoryBarrier2 extends Struct<VkBufferMemoryBarrier2> imple
         buffer(buffer);
         offset(offset);
         size(size);
-
         return this;
     }
 
@@ -224,7 +212,7 @@ public class VkBufferMemoryBarrier2 extends Struct<VkBufferMemoryBarrier2> imple
 
     /** Returns a new {@code VkBufferMemoryBarrier2} instance allocated with {@link BufferUtils}. */
     public static VkBufferMemoryBarrier2 create() {
-        ByteBuffer container = BufferUtils.createByteBuffer(SIZEOF);
+        var container = BufferUtils.createByteBuffer(SIZEOF);
         return new VkBufferMemoryBarrier2(memAddress(container), container);
     }
 
@@ -262,7 +250,7 @@ public class VkBufferMemoryBarrier2 extends Struct<VkBufferMemoryBarrier2> imple
      * @param capacity the buffer capacity
      */
     public static VkBufferMemoryBarrier2.Buffer create(int capacity) {
-        ByteBuffer container = __create(capacity, SIZEOF);
+        var container = __create(capacity, SIZEOF);
         return new Buffer(memAddress(container), container, -1, 0, capacity, capacity);
     }
 
@@ -321,27 +309,27 @@ public class VkBufferMemoryBarrier2 extends Struct<VkBufferMemoryBarrier2> imple
 
     // -----------------------------------
 
-    /** Unsafe version of {@link #sType}. */
+    /** Unsafe version of {@link #sType() sType}. */
     public static int nsType(long struct) { return memGetInt(struct + VkBufferMemoryBarrier2.STYPE); }
-    /** Unsafe version of {@link #pNext}. */
+    /** Unsafe version of {@link #pNext() pNext}. */
     public static long npNext(long struct) { return memGetAddress(struct + VkBufferMemoryBarrier2.PNEXT); }
-    /** Unsafe version of {@link #srcStageMask}. */
+    /** Unsafe version of {@link #srcStageMask() srcStageMask}. */
     public static long nsrcStageMask(long struct) { return memGetLong(struct + VkBufferMemoryBarrier2.SRCSTAGEMASK); }
-    /** Unsafe version of {@link #srcAccessMask}. */
+    /** Unsafe version of {@link #srcAccessMask() srcAccessMask}. */
     public static long nsrcAccessMask(long struct) { return memGetLong(struct + VkBufferMemoryBarrier2.SRCACCESSMASK); }
-    /** Unsafe version of {@link #dstStageMask}. */
+    /** Unsafe version of {@link #dstStageMask() dstStageMask}. */
     public static long ndstStageMask(long struct) { return memGetLong(struct + VkBufferMemoryBarrier2.DSTSTAGEMASK); }
-    /** Unsafe version of {@link #dstAccessMask}. */
+    /** Unsafe version of {@link #dstAccessMask() dstAccessMask}. */
     public static long ndstAccessMask(long struct) { return memGetLong(struct + VkBufferMemoryBarrier2.DSTACCESSMASK); }
-    /** Unsafe version of {@link #srcQueueFamilyIndex}. */
+    /** Unsafe version of {@link #srcQueueFamilyIndex() srcQueueFamilyIndex}. */
     public static int nsrcQueueFamilyIndex(long struct) { return memGetInt(struct + VkBufferMemoryBarrier2.SRCQUEUEFAMILYINDEX); }
-    /** Unsafe version of {@link #dstQueueFamilyIndex}. */
+    /** Unsafe version of {@link #dstQueueFamilyIndex() dstQueueFamilyIndex}. */
     public static int ndstQueueFamilyIndex(long struct) { return memGetInt(struct + VkBufferMemoryBarrier2.DSTQUEUEFAMILYINDEX); }
-    /** Unsafe version of {@link #buffer}. */
+    /** Unsafe version of {@link #buffer() buffer}. */
     public static long nbuffer(long struct) { return memGetLong(struct + VkBufferMemoryBarrier2.BUFFER); }
-    /** Unsafe version of {@link #offset}. */
+    /** Unsafe version of {@link #offset() offset}. */
     public static long noffset(long struct) { return memGetLong(struct + VkBufferMemoryBarrier2.OFFSET); }
-    /** Unsafe version of {@link #size}. */
+    /** Unsafe version of {@link #size() size}. */
     public static long nsize(long struct) { return memGetLong(struct + VkBufferMemoryBarrier2.SIZE); }
 
     /** Unsafe version of {@link #sType(int) sType}. */
@@ -411,38 +399,27 @@ public class VkBufferMemoryBarrier2 extends Struct<VkBufferMemoryBarrier2> imple
         }
 
         /** @return the value of the {@code sType} field. */
-        @NativeType("VkStructureType")
-        public int sType() { return VkBufferMemoryBarrier2.nsType(address()); }
+        public @NativeType("VkStructureType") int sType() { return VkBufferMemoryBarrier2.nsType(address()); }
         /** @return the value of the {@code pNext} field. */
-        @NativeType("void const *")
-        public long pNext() { return VkBufferMemoryBarrier2.npNext(address()); }
+        public @NativeType("void const *") long pNext() { return VkBufferMemoryBarrier2.npNext(address()); }
         /** @return the value of the {@code srcStageMask} field. */
-        @NativeType("VkPipelineStageFlags2")
-        public long srcStageMask() { return VkBufferMemoryBarrier2.nsrcStageMask(address()); }
+        public @NativeType("VkPipelineStageFlags2") long srcStageMask() { return VkBufferMemoryBarrier2.nsrcStageMask(address()); }
         /** @return the value of the {@code srcAccessMask} field. */
-        @NativeType("VkAccessFlags2")
-        public long srcAccessMask() { return VkBufferMemoryBarrier2.nsrcAccessMask(address()); }
+        public @NativeType("VkAccessFlags2") long srcAccessMask() { return VkBufferMemoryBarrier2.nsrcAccessMask(address()); }
         /** @return the value of the {@code dstStageMask} field. */
-        @NativeType("VkPipelineStageFlags2")
-        public long dstStageMask() { return VkBufferMemoryBarrier2.ndstStageMask(address()); }
+        public @NativeType("VkPipelineStageFlags2") long dstStageMask() { return VkBufferMemoryBarrier2.ndstStageMask(address()); }
         /** @return the value of the {@code dstAccessMask} field. */
-        @NativeType("VkAccessFlags2")
-        public long dstAccessMask() { return VkBufferMemoryBarrier2.ndstAccessMask(address()); }
+        public @NativeType("VkAccessFlags2") long dstAccessMask() { return VkBufferMemoryBarrier2.ndstAccessMask(address()); }
         /** @return the value of the {@code srcQueueFamilyIndex} field. */
-        @NativeType("uint32_t")
-        public int srcQueueFamilyIndex() { return VkBufferMemoryBarrier2.nsrcQueueFamilyIndex(address()); }
+        public @NativeType("uint32_t") int srcQueueFamilyIndex() { return VkBufferMemoryBarrier2.nsrcQueueFamilyIndex(address()); }
         /** @return the value of the {@code dstQueueFamilyIndex} field. */
-        @NativeType("uint32_t")
-        public int dstQueueFamilyIndex() { return VkBufferMemoryBarrier2.ndstQueueFamilyIndex(address()); }
+        public @NativeType("uint32_t") int dstQueueFamilyIndex() { return VkBufferMemoryBarrier2.ndstQueueFamilyIndex(address()); }
         /** @return the value of the {@code buffer} field. */
-        @NativeType("VkBuffer")
-        public long buffer() { return VkBufferMemoryBarrier2.nbuffer(address()); }
+        public @NativeType("VkBuffer") long buffer() { return VkBufferMemoryBarrier2.nbuffer(address()); }
         /** @return the value of the {@code offset} field. */
-        @NativeType("VkDeviceSize")
-        public long offset() { return VkBufferMemoryBarrier2.noffset(address()); }
+        public @NativeType("VkDeviceSize") long offset() { return VkBufferMemoryBarrier2.noffset(address()); }
         /** @return the value of the {@code size} field. */
-        @NativeType("VkDeviceSize")
-        public long size() { return VkBufferMemoryBarrier2.nsize(address()); }
+        public @NativeType("VkDeviceSize") long size() { return VkBufferMemoryBarrier2.nsize(address()); }
 
         /** Sets the specified value to the {@code sType} field. */
         public VkBufferMemoryBarrier2.Buffer sType(@NativeType("VkStructureType") int value) { VkBufferMemoryBarrier2.nsType(address(), value); return this; }

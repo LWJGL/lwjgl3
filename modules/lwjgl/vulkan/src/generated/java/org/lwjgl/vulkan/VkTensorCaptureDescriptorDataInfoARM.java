@@ -13,7 +13,6 @@ import org.lwjgl.*;
 import org.lwjgl.system.*;
 
 import static org.lwjgl.system.MemoryUtil.*;
-import static org.lwjgl.system.MemoryStack.*;
 
 /**
  * <pre>{@code
@@ -38,7 +37,7 @@ public class VkTensorCaptureDescriptorDataInfoARM extends Struct<VkTensorCapture
         TENSOR;
 
     static {
-        Layout layout = __struct(
+        var layout = __struct(
             __member(4),
             __member(POINTER_SIZE),
             __member(8)
@@ -68,21 +67,19 @@ public class VkTensorCaptureDescriptorDataInfoARM extends Struct<VkTensorCapture
      * <p>The created instance holds a strong reference to the container object.</p>
      */
     public VkTensorCaptureDescriptorDataInfoARM(ByteBuffer container) {
-        super(memAddress(container), __checkContainer(container, SIZEOF));
+        __checkContainer(container, SIZEOF);
+        super(memAddress(container), container);
     }
 
     @Override
     public int sizeof() { return SIZEOF; }
 
     /** @return the value of the {@code sType} field. */
-    @NativeType("VkStructureType")
-    public int sType() { return nsType(address()); }
+    public @NativeType("VkStructureType") int sType() { return nsType(address()); }
     /** @return the value of the {@code pNext} field. */
-    @NativeType("void const *")
-    public long pNext() { return npNext(address()); }
+    public @NativeType("void const *") long pNext() { return npNext(address()); }
     /** @return the value of the {@code tensor} field. */
-    @NativeType("VkTensorARM")
-    public long tensor() { return ntensor(address()); }
+    public @NativeType("VkTensorARM") long tensor() { return ntensor(address()); }
 
     /** Sets the specified value to the {@code sType} field. */
     public VkTensorCaptureDescriptorDataInfoARM sType(@NativeType("VkStructureType") int value) { nsType(address(), value); return this; }
@@ -102,7 +99,6 @@ public class VkTensorCaptureDescriptorDataInfoARM extends Struct<VkTensorCapture
         sType(sType);
         pNext(pNext);
         tensor(tensor);
-
         return this;
     }
 
@@ -132,7 +128,7 @@ public class VkTensorCaptureDescriptorDataInfoARM extends Struct<VkTensorCapture
 
     /** Returns a new {@code VkTensorCaptureDescriptorDataInfoARM} instance allocated with {@link BufferUtils}. */
     public static VkTensorCaptureDescriptorDataInfoARM create() {
-        ByteBuffer container = BufferUtils.createByteBuffer(SIZEOF);
+        var container = BufferUtils.createByteBuffer(SIZEOF);
         return new VkTensorCaptureDescriptorDataInfoARM(memAddress(container), container);
     }
 
@@ -170,7 +166,7 @@ public class VkTensorCaptureDescriptorDataInfoARM extends Struct<VkTensorCapture
      * @param capacity the buffer capacity
      */
     public static VkTensorCaptureDescriptorDataInfoARM.Buffer create(int capacity) {
-        ByteBuffer container = __create(capacity, SIZEOF);
+        var container = __create(capacity, SIZEOF);
         return new Buffer(memAddress(container), container, -1, 0, capacity, capacity);
     }
 
@@ -229,11 +225,11 @@ public class VkTensorCaptureDescriptorDataInfoARM extends Struct<VkTensorCapture
 
     // -----------------------------------
 
-    /** Unsafe version of {@link #sType}. */
+    /** Unsafe version of {@link #sType() sType}. */
     public static int nsType(long struct) { return memGetInt(struct + VkTensorCaptureDescriptorDataInfoARM.STYPE); }
-    /** Unsafe version of {@link #pNext}. */
+    /** Unsafe version of {@link #pNext() pNext}. */
     public static long npNext(long struct) { return memGetAddress(struct + VkTensorCaptureDescriptorDataInfoARM.PNEXT); }
-    /** Unsafe version of {@link #tensor}. */
+    /** Unsafe version of {@link #tensor() tensor}. */
     public static long ntensor(long struct) { return memGetLong(struct + VkTensorCaptureDescriptorDataInfoARM.TENSOR); }
 
     /** Unsafe version of {@link #sType(int) sType}. */
@@ -287,14 +283,11 @@ public class VkTensorCaptureDescriptorDataInfoARM extends Struct<VkTensorCapture
         }
 
         /** @return the value of the {@code sType} field. */
-        @NativeType("VkStructureType")
-        public int sType() { return VkTensorCaptureDescriptorDataInfoARM.nsType(address()); }
+        public @NativeType("VkStructureType") int sType() { return VkTensorCaptureDescriptorDataInfoARM.nsType(address()); }
         /** @return the value of the {@code pNext} field. */
-        @NativeType("void const *")
-        public long pNext() { return VkTensorCaptureDescriptorDataInfoARM.npNext(address()); }
+        public @NativeType("void const *") long pNext() { return VkTensorCaptureDescriptorDataInfoARM.npNext(address()); }
         /** @return the value of the {@code tensor} field. */
-        @NativeType("VkTensorARM")
-        public long tensor() { return VkTensorCaptureDescriptorDataInfoARM.ntensor(address()); }
+        public @NativeType("VkTensorARM") long tensor() { return VkTensorCaptureDescriptorDataInfoARM.ntensor(address()); }
 
         /** Sets the specified value to the {@code sType} field. */
         public VkTensorCaptureDescriptorDataInfoARM.Buffer sType(@NativeType("VkStructureType") int value) { VkTensorCaptureDescriptorDataInfoARM.nsType(address(), value); return this; }

@@ -6,68 +6,68 @@
 #include "common_tools.h"
 #include "opengl.h"
 
-typedef void (APIENTRY *glEnablePROC) (jint);
-typedef void (APIENTRY *glDisablePROC) (jint);
-typedef void (APIENTRY *glBindTexturePROC) (jint, jint);
-typedef void (APIENTRY *glBlendFuncPROC) (jint, jint);
-typedef void (APIENTRY *glClearPROC) (jint);
-typedef void (APIENTRY *glClearColorPROC) (jfloat, jfloat, jfloat, jfloat);
-typedef void (APIENTRY *glClearDepthPROC) (jdouble);
-typedef void (APIENTRY *glClearStencilPROC) (jint);
-typedef void (APIENTRY *glColorMaskPROC) (jboolean, jboolean, jboolean, jboolean);
-typedef void (APIENTRY *glCullFacePROC) (jint);
-typedef void (APIENTRY *glDepthFuncPROC) (jint);
-typedef void (APIENTRY *glDepthMaskPROC) (jboolean);
-typedef void (APIENTRY *glDepthRangePROC) (jdouble, jdouble);
-typedef void (APIENTRY *glDrawArraysPROC) (jint, jint, jint);
-typedef void (APIENTRY *glDrawBufferPROC) (jint);
-typedef void (APIENTRY *glDrawElementsPROC) (jint, jint, jint, uintptr_t);
-typedef void (APIENTRY *glFinishPROC) (void);
-typedef void (APIENTRY *glFlushPROC) (void);
-typedef void (APIENTRY *glFrontFacePROC) (jint);
-typedef void (APIENTRY *glGenTexturesPROC) (jint, uintptr_t);
-typedef void (APIENTRY *glDeleteTexturesPROC) (jint, uintptr_t);
-typedef void (APIENTRY *glGetBooleanvPROC) (jint, uintptr_t);
-typedef void (APIENTRY *glGetFloatvPROC) (jint, uintptr_t);
-typedef void (APIENTRY *glGetIntegervPROC) (jint, uintptr_t);
-typedef void (APIENTRY *glGetDoublevPROC) (jint, uintptr_t);
-typedef jint (APIENTRY *glGetErrorPROC) (void);
-typedef void (APIENTRY *glGetPointervPROC) (jint, uintptr_t);
-typedef uintptr_t (APIENTRY *glGetStringPROC) (jint);
-typedef void (APIENTRY *glGetTexImagePROC) (jint, jint, jint, jint, uintptr_t);
-typedef void (APIENTRY *glGetTexLevelParameterivPROC) (jint, jint, jint, uintptr_t);
-typedef void (APIENTRY *glGetTexLevelParameterfvPROC) (jint, jint, jint, uintptr_t);
-typedef void (APIENTRY *glGetTexParameterivPROC) (jint, jint, uintptr_t);
-typedef void (APIENTRY *glGetTexParameterfvPROC) (jint, jint, uintptr_t);
-typedef void (APIENTRY *glHintPROC) (jint, jint);
-typedef jboolean (APIENTRY *glIsEnabledPROC) (jint);
-typedef jboolean (APIENTRY *glIsTexturePROC) (jint);
-typedef void (APIENTRY *glLineWidthPROC) (jfloat);
-typedef void (APIENTRY *glLogicOpPROC) (jint);
-typedef void (APIENTRY *glPixelStoreiPROC) (jint, jint);
-typedef void (APIENTRY *glPixelStorefPROC) (jint, jfloat);
-typedef void (APIENTRY *glPointSizePROC) (jfloat);
-typedef void (APIENTRY *glPolygonModePROC) (jint, jint);
-typedef void (APIENTRY *glPolygonOffsetPROC) (jfloat, jfloat);
-typedef void (APIENTRY *glReadBufferPROC) (jint);
-typedef void (APIENTRY *glReadPixelsPROC) (jint, jint, jint, jint, jint, jint, uintptr_t);
-typedef void (APIENTRY *glScissorPROC) (jint, jint, jint, jint);
-typedef void (APIENTRY *glStencilFuncPROC) (jint, jint, jint);
-typedef void (APIENTRY *glStencilMaskPROC) (jint);
-typedef void (APIENTRY *glStencilOpPROC) (jint, jint, jint);
-typedef void (APIENTRY *glTexImage1DPROC) (jint, jint, jint, jint, jint, jint, jint, uintptr_t);
-typedef void (APIENTRY *glTexImage2DPROC) (jint, jint, jint, jint, jint, jint, jint, jint, uintptr_t);
-typedef void (APIENTRY *glCopyTexImage1DPROC) (jint, jint, jint, jint, jint, jint, jint);
-typedef void (APIENTRY *glCopyTexImage2DPROC) (jint, jint, jint, jint, jint, jint, jint, jint);
-typedef void (APIENTRY *glCopyTexSubImage1DPROC) (jint, jint, jint, jint, jint, jint);
-typedef void (APIENTRY *glCopyTexSubImage2DPROC) (jint, jint, jint, jint, jint, jint, jint, jint);
-typedef void (APIENTRY *glTexParameteriPROC) (jint, jint, jint);
-typedef void (APIENTRY *glTexParameterivPROC) (jint, jint, uintptr_t);
-typedef void (APIENTRY *glTexParameterfPROC) (jint, jint, jfloat);
-typedef void (APIENTRY *glTexParameterfvPROC) (jint, jint, uintptr_t);
-typedef void (APIENTRY *glTexSubImage1DPROC) (jint, jint, jint, jint, jint, jint, uintptr_t);
-typedef void (APIENTRY *glTexSubImage2DPROC) (jint, jint, jint, jint, jint, jint, jint, jint, uintptr_t);
-typedef void (APIENTRY *glViewportPROC) (jint, jint, jint, jint);
+typedef void (*glEnablePROC) (jint);
+typedef void (*glDisablePROC) (jint);
+typedef void (*glBindTexturePROC) (jint, jint);
+typedef void (*glBlendFuncPROC) (jint, jint);
+typedef void (*glClearPROC) (jint);
+typedef void (*glClearColorPROC) (jfloat, jfloat, jfloat, jfloat);
+typedef void (*glClearDepthPROC) (jdouble);
+typedef void (*glClearStencilPROC) (jint);
+typedef void (*glColorMaskPROC) (jboolean, jboolean, jboolean, jboolean);
+typedef void (*glCullFacePROC) (jint);
+typedef void (*glDepthFuncPROC) (jint);
+typedef void (*glDepthMaskPROC) (jboolean);
+typedef void (*glDepthRangePROC) (jdouble, jdouble);
+typedef void (*glDrawArraysPROC) (jint, jint, jint);
+typedef void (*glDrawBufferPROC) (jint);
+typedef void (*glDrawElementsPROC) (jint, jint, jint, uintptr_t);
+typedef void (*glFinishPROC) (void);
+typedef void (*glFlushPROC) (void);
+typedef void (*glFrontFacePROC) (jint);
+typedef void (*glGenTexturesPROC) (jint, uintptr_t);
+typedef void (*glDeleteTexturesPROC) (jint, uintptr_t);
+typedef void (*glGetBooleanvPROC) (jint, uintptr_t);
+typedef void (*glGetFloatvPROC) (jint, uintptr_t);
+typedef void (*glGetIntegervPROC) (jint, uintptr_t);
+typedef void (*glGetDoublevPROC) (jint, uintptr_t);
+typedef jint (*glGetErrorPROC) (void);
+typedef void (*glGetPointervPROC) (jint, uintptr_t);
+typedef uintptr_t (*glGetStringPROC) (jint);
+typedef void (*glGetTexImagePROC) (jint, jint, jint, jint, uintptr_t);
+typedef void (*glGetTexLevelParameterivPROC) (jint, jint, jint, uintptr_t);
+typedef void (*glGetTexLevelParameterfvPROC) (jint, jint, jint, uintptr_t);
+typedef void (*glGetTexParameterivPROC) (jint, jint, uintptr_t);
+typedef void (*glGetTexParameterfvPROC) (jint, jint, uintptr_t);
+typedef void (*glHintPROC) (jint, jint);
+typedef jboolean (*glIsEnabledPROC) (jint);
+typedef jboolean (*glIsTexturePROC) (jint);
+typedef void (*glLineWidthPROC) (jfloat);
+typedef void (*glLogicOpPROC) (jint);
+typedef void (*glPixelStoreiPROC) (jint, jint);
+typedef void (*glPixelStorefPROC) (jint, jfloat);
+typedef void (*glPointSizePROC) (jfloat);
+typedef void (*glPolygonModePROC) (jint, jint);
+typedef void (*glPolygonOffsetPROC) (jfloat, jfloat);
+typedef void (*glReadBufferPROC) (jint);
+typedef void (*glReadPixelsPROC) (jint, jint, jint, jint, jint, jint, uintptr_t);
+typedef void (*glScissorPROC) (jint, jint, jint, jint);
+typedef void (*glStencilFuncPROC) (jint, jint, jint);
+typedef void (*glStencilMaskPROC) (jint);
+typedef void (*glStencilOpPROC) (jint, jint, jint);
+typedef void (*glTexImage1DPROC) (jint, jint, jint, jint, jint, jint, jint, uintptr_t);
+typedef void (*glTexImage2DPROC) (jint, jint, jint, jint, jint, jint, jint, jint, uintptr_t);
+typedef void (*glCopyTexImage1DPROC) (jint, jint, jint, jint, jint, jint, jint);
+typedef void (*glCopyTexImage2DPROC) (jint, jint, jint, jint, jint, jint, jint, jint);
+typedef void (*glCopyTexSubImage1DPROC) (jint, jint, jint, jint, jint, jint);
+typedef void (*glCopyTexSubImage2DPROC) (jint, jint, jint, jint, jint, jint, jint, jint);
+typedef void (*glTexParameteriPROC) (jint, jint, jint);
+typedef void (*glTexParameterivPROC) (jint, jint, uintptr_t);
+typedef void (*glTexParameterfPROC) (jint, jint, jfloat);
+typedef void (*glTexParameterfvPROC) (jint, jint, uintptr_t);
+typedef void (*glTexSubImage1DPROC) (jint, jint, jint, jint, jint, jint, uintptr_t);
+typedef void (*glTexSubImage2DPROC) (jint, jint, jint, jint, jint, jint, jint, jint, uintptr_t);
+typedef void (*glViewportPROC) (jint, jint, jint, jint);
 
 EXTERN_C_ENTER
 
@@ -186,14 +186,14 @@ JNIEXPORT void JNICALL Java_org_lwjgl_opengl_GL11C_glFrontFace(JNIEnv *__env, jc
     glFrontFace(dir);
 }
 
-JNIEXPORT void JNICALL Java_org_lwjgl_opengl_GL11C_nglGenTextures__IJ(JNIEnv *__env, jclass clazz, jint n, jlong texturesAddress) {
+JNIEXPORT void JNICALL Java_org_lwjgl_opengl_GL11C_nglGenTextures(JNIEnv *__env, jclass clazz, jint n, jlong texturesAddress) {
     glGenTexturesPROC glGenTextures = (glGenTexturesPROC)tlsGetFunction(91);
     uintptr_t textures = (uintptr_t)texturesAddress;
     UNUSED_PARAM(clazz)
     glGenTextures(n, textures);
 }
 
-JNIEXPORT void JNICALL Java_org_lwjgl_opengl_GL11C_nglDeleteTextures__IJ(JNIEnv *__env, jclass clazz, jint n, jlong texturesAddress) {
+JNIEXPORT void JNICALL Java_org_lwjgl_opengl_GL11C_nglDeleteTextures(JNIEnv *__env, jclass clazz, jint n, jlong texturesAddress) {
     glDeleteTexturesPROC glDeleteTextures = (glDeleteTexturesPROC)tlsGetFunction(92);
     uintptr_t textures = (uintptr_t)texturesAddress;
     UNUSED_PARAM(clazz)
@@ -207,21 +207,21 @@ JNIEXPORT void JNICALL Java_org_lwjgl_opengl_GL11C_nglGetBooleanv(JNIEnv *__env,
     glGetBooleanv(pname, params);
 }
 
-JNIEXPORT void JNICALL Java_org_lwjgl_opengl_GL11C_nglGetFloatv__IJ(JNIEnv *__env, jclass clazz, jint pname, jlong paramsAddress) {
+JNIEXPORT void JNICALL Java_org_lwjgl_opengl_GL11C_nglGetFloatv(JNIEnv *__env, jclass clazz, jint pname, jlong paramsAddress) {
     glGetFloatvPROC glGetFloatv = (glGetFloatvPROC)tlsGetFunction(95);
     uintptr_t params = (uintptr_t)paramsAddress;
     UNUSED_PARAM(clazz)
     glGetFloatv(pname, params);
 }
 
-JNIEXPORT void JNICALL Java_org_lwjgl_opengl_GL11C_nglGetIntegerv__IJ(JNIEnv *__env, jclass clazz, jint pname, jlong paramsAddress) {
+JNIEXPORT void JNICALL Java_org_lwjgl_opengl_GL11C_nglGetIntegerv(JNIEnv *__env, jclass clazz, jint pname, jlong paramsAddress) {
     glGetIntegervPROC glGetIntegerv = (glGetIntegervPROC)tlsGetFunction(96);
     uintptr_t params = (uintptr_t)paramsAddress;
     UNUSED_PARAM(clazz)
     glGetIntegerv(pname, params);
 }
 
-JNIEXPORT void JNICALL Java_org_lwjgl_opengl_GL11C_nglGetDoublev__IJ(JNIEnv *__env, jclass clazz, jint pname, jlong paramsAddress) {
+JNIEXPORT void JNICALL Java_org_lwjgl_opengl_GL11C_nglGetDoublev(JNIEnv *__env, jclass clazz, jint pname, jlong paramsAddress) {
     glGetDoublevPROC glGetDoublev = (glGetDoublevPROC)tlsGetFunction(97);
     uintptr_t params = (uintptr_t)paramsAddress;
     UNUSED_PARAM(clazz)
@@ -247,35 +247,35 @@ JNIEXPORT jlong JNICALL Java_org_lwjgl_opengl_GL11C_nglGetString(JNIEnv *__env, 
     return (jlong)glGetString(name);
 }
 
-JNIEXPORT void JNICALL Java_org_lwjgl_opengl_GL11C_nglGetTexImage__IIIIJ(JNIEnv *__env, jclass clazz, jint tex, jint level, jint format, jint type, jlong pixelsAddress) {
+JNIEXPORT void JNICALL Java_org_lwjgl_opengl_GL11C_nglGetTexImage(JNIEnv *__env, jclass clazz, jint tex, jint level, jint format, jint type, jlong pixelsAddress) {
     glGetTexImagePROC glGetTexImage = (glGetTexImagePROC)tlsGetFunction(117);
     uintptr_t pixels = (uintptr_t)pixelsAddress;
     UNUSED_PARAM(clazz)
     glGetTexImage(tex, level, format, type, pixels);
 }
 
-JNIEXPORT void JNICALL Java_org_lwjgl_opengl_GL11C_nglGetTexLevelParameteriv__IIIJ(JNIEnv *__env, jclass clazz, jint target, jint level, jint pname, jlong paramsAddress) {
+JNIEXPORT void JNICALL Java_org_lwjgl_opengl_GL11C_nglGetTexLevelParameteriv(JNIEnv *__env, jclass clazz, jint target, jint level, jint pname, jlong paramsAddress) {
     glGetTexLevelParameterivPROC glGetTexLevelParameteriv = (glGetTexLevelParameterivPROC)tlsGetFunction(118);
     uintptr_t params = (uintptr_t)paramsAddress;
     UNUSED_PARAM(clazz)
     glGetTexLevelParameteriv(target, level, pname, params);
 }
 
-JNIEXPORT void JNICALL Java_org_lwjgl_opengl_GL11C_nglGetTexLevelParameterfv__IIIJ(JNIEnv *__env, jclass clazz, jint target, jint level, jint pname, jlong paramsAddress) {
+JNIEXPORT void JNICALL Java_org_lwjgl_opengl_GL11C_nglGetTexLevelParameterfv(JNIEnv *__env, jclass clazz, jint target, jint level, jint pname, jlong paramsAddress) {
     glGetTexLevelParameterfvPROC glGetTexLevelParameterfv = (glGetTexLevelParameterfvPROC)tlsGetFunction(119);
     uintptr_t params = (uintptr_t)paramsAddress;
     UNUSED_PARAM(clazz)
     glGetTexLevelParameterfv(target, level, pname, params);
 }
 
-JNIEXPORT void JNICALL Java_org_lwjgl_opengl_GL11C_nglGetTexParameteriv__IIJ(JNIEnv *__env, jclass clazz, jint target, jint pname, jlong paramsAddress) {
+JNIEXPORT void JNICALL Java_org_lwjgl_opengl_GL11C_nglGetTexParameteriv(JNIEnv *__env, jclass clazz, jint target, jint pname, jlong paramsAddress) {
     glGetTexParameterivPROC glGetTexParameteriv = (glGetTexParameterivPROC)tlsGetFunction(120);
     uintptr_t params = (uintptr_t)paramsAddress;
     UNUSED_PARAM(clazz)
     glGetTexParameteriv(target, pname, params);
 }
 
-JNIEXPORT void JNICALL Java_org_lwjgl_opengl_GL11C_nglGetTexParameterfv__IIJ(JNIEnv *__env, jclass clazz, jint target, jint pname, jlong paramsAddress) {
+JNIEXPORT void JNICALL Java_org_lwjgl_opengl_GL11C_nglGetTexParameterfv(JNIEnv *__env, jclass clazz, jint target, jint pname, jlong paramsAddress) {
     glGetTexParameterfvPROC glGetTexParameterfv = (glGetTexParameterfvPROC)tlsGetFunction(121);
     uintptr_t params = (uintptr_t)paramsAddress;
     UNUSED_PARAM(clazz)
@@ -348,7 +348,7 @@ JNIEXPORT void JNICALL Java_org_lwjgl_opengl_GL11C_glReadBuffer(JNIEnv *__env, j
     glReadBuffer(src);
 }
 
-JNIEXPORT void JNICALL Java_org_lwjgl_opengl_GL11C_nglReadPixels__IIIIIIJ(JNIEnv *__env, jclass clazz, jint x, jint y, jint width, jint height, jint format, jint type, jlong pixelsAddress) {
+JNIEXPORT void JNICALL Java_org_lwjgl_opengl_GL11C_nglReadPixels(JNIEnv *__env, jclass clazz, jint x, jint y, jint width, jint height, jint format, jint type, jlong pixelsAddress) {
     glReadPixelsPROC glReadPixels = (glReadPixelsPROC)tlsGetFunction(233);
     uintptr_t pixels = (uintptr_t)pixelsAddress;
     UNUSED_PARAM(clazz)
@@ -379,14 +379,14 @@ JNIEXPORT void JNICALL Java_org_lwjgl_opengl_GL11C_glStencilOp(JNIEnv *__env, jc
     glStencilOp(sfail, dpfail, dppass);
 }
 
-JNIEXPORT void JNICALL Java_org_lwjgl_opengl_GL11C_nglTexImage1D__IIIIIIIJ(JNIEnv *__env, jclass clazz, jint target, jint level, jint internalformat, jint width, jint border, jint format, jint type, jlong pixelsAddress) {
+JNIEXPORT void JNICALL Java_org_lwjgl_opengl_GL11C_nglTexImage1D(JNIEnv *__env, jclass clazz, jint target, jint level, jint internalformat, jint width, jint border, jint format, jint type, jlong pixelsAddress) {
     glTexImage1DPROC glTexImage1D = (glTexImage1DPROC)tlsGetFunction(296);
     uintptr_t pixels = (uintptr_t)pixelsAddress;
     UNUSED_PARAM(clazz)
     glTexImage1D(target, level, internalformat, width, border, format, type, pixels);
 }
 
-JNIEXPORT void JNICALL Java_org_lwjgl_opengl_GL11C_nglTexImage2D__IIIIIIIIJ(JNIEnv *__env, jclass clazz, jint target, jint level, jint internalformat, jint width, jint height, jint border, jint format, jint type, jlong pixelsAddress) {
+JNIEXPORT void JNICALL Java_org_lwjgl_opengl_GL11C_nglTexImage2D(JNIEnv *__env, jclass clazz, jint target, jint level, jint internalformat, jint width, jint height, jint border, jint format, jint type, jlong pixelsAddress) {
     glTexImage2DPROC glTexImage2D = (glTexImage2DPROC)tlsGetFunction(297);
     uintptr_t pixels = (uintptr_t)pixelsAddress;
     UNUSED_PARAM(clazz)
@@ -423,7 +423,7 @@ JNIEXPORT void JNICALL Java_org_lwjgl_opengl_GL11C_glTexParameteri(JNIEnv *__env
     glTexParameteri(target, pname, param);
 }
 
-JNIEXPORT void JNICALL Java_org_lwjgl_opengl_GL11C_nglTexParameteriv__IIJ(JNIEnv *__env, jclass clazz, jint target, jint pname, jlong paramsAddress) {
+JNIEXPORT void JNICALL Java_org_lwjgl_opengl_GL11C_nglTexParameteriv(JNIEnv *__env, jclass clazz, jint target, jint pname, jlong paramsAddress) {
     glTexParameterivPROC glTexParameteriv = (glTexParameterivPROC)tlsGetFunction(303);
     uintptr_t params = (uintptr_t)paramsAddress;
     UNUSED_PARAM(clazz)
@@ -436,21 +436,21 @@ JNIEXPORT void JNICALL Java_org_lwjgl_opengl_GL11C_glTexParameterf(JNIEnv *__env
     glTexParameterf(target, pname, param);
 }
 
-JNIEXPORT void JNICALL Java_org_lwjgl_opengl_GL11C_nglTexParameterfv__IIJ(JNIEnv *__env, jclass clazz, jint target, jint pname, jlong paramsAddress) {
+JNIEXPORT void JNICALL Java_org_lwjgl_opengl_GL11C_nglTexParameterfv(JNIEnv *__env, jclass clazz, jint target, jint pname, jlong paramsAddress) {
     glTexParameterfvPROC glTexParameterfv = (glTexParameterfvPROC)tlsGetFunction(305);
     uintptr_t params = (uintptr_t)paramsAddress;
     UNUSED_PARAM(clazz)
     glTexParameterfv(target, pname, params);
 }
 
-JNIEXPORT void JNICALL Java_org_lwjgl_opengl_GL11C_nglTexSubImage1D__IIIIIIJ(JNIEnv *__env, jclass clazz, jint target, jint level, jint xoffset, jint width, jint format, jint type, jlong pixelsAddress) {
+JNIEXPORT void JNICALL Java_org_lwjgl_opengl_GL11C_nglTexSubImage1D(JNIEnv *__env, jclass clazz, jint target, jint level, jint xoffset, jint width, jint format, jint type, jlong pixelsAddress) {
     glTexSubImage1DPROC glTexSubImage1D = (glTexSubImage1DPROC)tlsGetFunction(306);
     uintptr_t pixels = (uintptr_t)pixelsAddress;
     UNUSED_PARAM(clazz)
     glTexSubImage1D(target, level, xoffset, width, format, type, pixels);
 }
 
-JNIEXPORT void JNICALL Java_org_lwjgl_opengl_GL11C_nglTexSubImage2D__IIIIIIIIJ(JNIEnv *__env, jclass clazz, jint target, jint level, jint xoffset, jint yoffset, jint width, jint height, jint format, jint type, jlong pixelsAddress) {
+JNIEXPORT void JNICALL Java_org_lwjgl_opengl_GL11C_nglTexSubImage2D(JNIEnv *__env, jclass clazz, jint target, jint level, jint xoffset, jint yoffset, jint width, jint height, jint format, jint type, jlong pixelsAddress) {
     glTexSubImage2DPROC glTexSubImage2D = (glTexSubImage2DPROC)tlsGetFunction(307);
     uintptr_t pixels = (uintptr_t)pixelsAddress;
     UNUSED_PARAM(clazz)

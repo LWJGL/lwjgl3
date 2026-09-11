@@ -14,7 +14,6 @@ import org.lwjgl.system.*;
 
 import static org.lwjgl.system.Checks.*;
 import static org.lwjgl.system.MemoryUtil.*;
-import static org.lwjgl.system.MemoryStack.*;
 
 /**
  * <pre>{@code
@@ -47,7 +46,7 @@ public class XNoExposeEvent extends Struct<XNoExposeEvent> implements NativeReso
         MINOR_CODE;
 
     static {
-        Layout layout = __struct(
+        var layout = __struct(
             __member(4),
             __member(CLONG_SIZE),
             __member(4),
@@ -85,7 +84,8 @@ public class XNoExposeEvent extends Struct<XNoExposeEvent> implements NativeReso
      * <p>The created instance holds a strong reference to the container object.</p>
      */
     public XNoExposeEvent(ByteBuffer container) {
-        super(memAddress(container), __checkContainer(container, SIZEOF));
+        __checkContainer(container, SIZEOF);
+        super(memAddress(container), container);
     }
 
     @Override
@@ -94,17 +94,13 @@ public class XNoExposeEvent extends Struct<XNoExposeEvent> implements NativeReso
     /** @return the value of the {@code type} field. */
     public int type() { return ntype(address()); }
     /** @return the value of the {@code serial} field. */
-    @NativeType("unsigned long")
-    public long serial() { return nserial(address()); }
+    public @NativeType("unsigned long") long serial() { return nserial(address()); }
     /** @return the value of the {@code send_event} field. */
-    @NativeType("Bool")
-    public boolean send_event() { return nsend_event(address()) != 0; }
+    public @NativeType("Bool") boolean send_event() { return nsend_event(address()) != 0; }
     /** @return the value of the {@code display} field. */
-    @NativeType("Display *")
-    public long display() { return ndisplay(address()); }
+    public @NativeType("Display *") long display() { return ndisplay(address()); }
     /** @return the value of the {@code drawable} field. */
-    @NativeType("Drawable")
-    public long drawable() { return ndrawable(address()); }
+    public @NativeType("Drawable") long drawable() { return ndrawable(address()); }
     /** @return the value of the {@code major_code} field. */
     public int major_code() { return nmajor_code(address()); }
     /** @return the value of the {@code minor_code} field. */
@@ -142,7 +138,6 @@ public class XNoExposeEvent extends Struct<XNoExposeEvent> implements NativeReso
         drawable(drawable);
         major_code(major_code);
         minor_code(minor_code);
-
         return this;
     }
 
@@ -172,7 +167,7 @@ public class XNoExposeEvent extends Struct<XNoExposeEvent> implements NativeReso
 
     /** Returns a new {@code XNoExposeEvent} instance allocated with {@link BufferUtils}. */
     public static XNoExposeEvent create() {
-        ByteBuffer container = BufferUtils.createByteBuffer(SIZEOF);
+        var container = BufferUtils.createByteBuffer(SIZEOF);
         return new XNoExposeEvent(memAddress(container), container);
     }
 
@@ -210,7 +205,7 @@ public class XNoExposeEvent extends Struct<XNoExposeEvent> implements NativeReso
      * @param capacity the buffer capacity
      */
     public static XNoExposeEvent.Buffer create(int capacity) {
-        ByteBuffer container = __create(capacity, SIZEOF);
+        var container = __create(capacity, SIZEOF);
         return new Buffer(memAddress(container), container, -1, 0, capacity, capacity);
     }
 
@@ -269,19 +264,19 @@ public class XNoExposeEvent extends Struct<XNoExposeEvent> implements NativeReso
 
     // -----------------------------------
 
-    /** Unsafe version of {@link #type}. */
+    /** Unsafe version of {@link #type() type}. */
     public static int ntype(long struct) { return memGetInt(struct + XNoExposeEvent.TYPE); }
-    /** Unsafe version of {@link #serial}. */
-    public static long nserial(long struct) { return memGetCLong(struct + XNoExposeEvent.SERIAL); }
-    /** Unsafe version of {@link #send_event}. */
+    /** Unsafe version of {@link #serial() serial}. */
+    public static long nserial(long struct) { return memGetCULong(struct + XNoExposeEvent.SERIAL); }
+    /** Unsafe version of {@link #send_event() send_event}. */
     public static int nsend_event(long struct) { return memGetInt(struct + XNoExposeEvent.SEND_EVENT); }
-    /** Unsafe version of {@link #display}. */
+    /** Unsafe version of {@link #display() display}. */
     public static long ndisplay(long struct) { return memGetAddress(struct + XNoExposeEvent.DISPLAY); }
-    /** Unsafe version of {@link #drawable}. */
-    public static long ndrawable(long struct) { return memGetCLong(struct + XNoExposeEvent.DRAWABLE); }
-    /** Unsafe version of {@link #major_code}. */
+    /** Unsafe version of {@link #drawable() drawable}. */
+    public static long ndrawable(long struct) { return memGetCULong(struct + XNoExposeEvent.DRAWABLE); }
+    /** Unsafe version of {@link #major_code() major_code}. */
     public static int nmajor_code(long struct) { return memGetInt(struct + XNoExposeEvent.MAJOR_CODE); }
-    /** Unsafe version of {@link #minor_code}. */
+    /** Unsafe version of {@link #minor_code() minor_code}. */
     public static int nminor_code(long struct) { return memGetInt(struct + XNoExposeEvent.MINOR_CODE); }
 
     /** Unsafe version of {@link #type(int) type}. */
@@ -354,17 +349,13 @@ public class XNoExposeEvent extends Struct<XNoExposeEvent> implements NativeReso
         /** @return the value of the {@code type} field. */
         public int type() { return XNoExposeEvent.ntype(address()); }
         /** @return the value of the {@code serial} field. */
-        @NativeType("unsigned long")
-        public long serial() { return XNoExposeEvent.nserial(address()); }
+        public @NativeType("unsigned long") long serial() { return XNoExposeEvent.nserial(address()); }
         /** @return the value of the {@code send_event} field. */
-        @NativeType("Bool")
-        public boolean send_event() { return XNoExposeEvent.nsend_event(address()) != 0; }
+        public @NativeType("Bool") boolean send_event() { return XNoExposeEvent.nsend_event(address()) != 0; }
         /** @return the value of the {@code display} field. */
-        @NativeType("Display *")
-        public long display() { return XNoExposeEvent.ndisplay(address()); }
+        public @NativeType("Display *") long display() { return XNoExposeEvent.ndisplay(address()); }
         /** @return the value of the {@code drawable} field. */
-        @NativeType("Drawable")
-        public long drawable() { return XNoExposeEvent.ndrawable(address()); }
+        public @NativeType("Drawable") long drawable() { return XNoExposeEvent.ndrawable(address()); }
         /** @return the value of the {@code major_code} field. */
         public int major_code() { return XNoExposeEvent.nmajor_code(address()); }
         /** @return the value of the {@code minor_code} field. */

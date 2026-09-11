@@ -32,13 +32,11 @@ public class EXTBindableUniform {
     // --- [ glGetUniformBufferSizeEXT ] ---
 
     /** {@code GLint glGetUniformBufferSizeEXT(GLuint program, GLint location)} */
-    @NativeType("GLint")
-    public static native int glGetUniformBufferSizeEXT(@NativeType("GLuint") int program, @NativeType("GLint") int location);
+    public static native @NativeType("GLint") int glGetUniformBufferSizeEXT(@NativeType("GLuint") int program, @NativeType("GLint") int location);
 
     // --- [ glGetUniformOffsetEXT ] ---
 
     /** {@code GLintptr glGetUniformOffsetEXT(GLuint program, GLint location)} */
-    @NativeType("GLintptr")
-    public static native long glGetUniformOffsetEXT(@NativeType("GLuint") int program, @NativeType("GLint") int location);
+    public static native @NativeType("GLintptr") long glGetUniformOffsetEXT(@NativeType("GLuint") int program, @NativeType("GLint") int location);
 
 }

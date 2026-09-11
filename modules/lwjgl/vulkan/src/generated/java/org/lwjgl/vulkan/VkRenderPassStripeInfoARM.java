@@ -13,7 +13,6 @@ import org.lwjgl.*;
 import org.lwjgl.system.*;
 
 import static org.lwjgl.system.MemoryUtil.*;
-import static org.lwjgl.system.MemoryStack.*;
 
 /**
  * <pre><code>
@@ -40,7 +39,7 @@ public class VkRenderPassStripeInfoARM extends Struct<VkRenderPassStripeInfoARM>
     static {
         VkRect2D.createSafe(NULL);
 
-        Layout layout = __struct(
+        var layout = __struct(
             __member(4),
             __member(POINTER_SIZE),
             __member(VkRect2D.SIZEOF, VkRect2D.ALIGNOF)
@@ -70,18 +69,17 @@ public class VkRenderPassStripeInfoARM extends Struct<VkRenderPassStripeInfoARM>
      * <p>The created instance holds a strong reference to the container object.</p>
      */
     public VkRenderPassStripeInfoARM(ByteBuffer container) {
-        super(memAddress(container), __checkContainer(container, SIZEOF));
+        __checkContainer(container, SIZEOF);
+        super(memAddress(container), container);
     }
 
     @Override
     public int sizeof() { return SIZEOF; }
 
     /** @return the value of the {@code sType} field. */
-    @NativeType("VkStructureType")
-    public int sType() { return nsType(address()); }
+    public @NativeType("VkStructureType") int sType() { return nsType(address()); }
     /** @return the value of the {@code pNext} field. */
-    @NativeType("void const *")
-    public long pNext() { return npNext(address()); }
+    public @NativeType("void const *") long pNext() { return npNext(address()); }
     /** @return a {@link VkRect2D} view of the {@code stripeArea} field. */
     public VkRect2D stripeArea() { return nstripeArea(address()); }
 
@@ -105,7 +103,6 @@ public class VkRenderPassStripeInfoARM extends Struct<VkRenderPassStripeInfoARM>
         sType(sType);
         pNext(pNext);
         stripeArea(stripeArea);
-
         return this;
     }
 
@@ -135,7 +132,7 @@ public class VkRenderPassStripeInfoARM extends Struct<VkRenderPassStripeInfoARM>
 
     /** Returns a new {@code VkRenderPassStripeInfoARM} instance allocated with {@link BufferUtils}. */
     public static VkRenderPassStripeInfoARM create() {
-        ByteBuffer container = BufferUtils.createByteBuffer(SIZEOF);
+        var container = BufferUtils.createByteBuffer(SIZEOF);
         return new VkRenderPassStripeInfoARM(memAddress(container), container);
     }
 
@@ -173,7 +170,7 @@ public class VkRenderPassStripeInfoARM extends Struct<VkRenderPassStripeInfoARM>
      * @param capacity the buffer capacity
      */
     public static VkRenderPassStripeInfoARM.Buffer create(int capacity) {
-        ByteBuffer container = __create(capacity, SIZEOF);
+        var container = __create(capacity, SIZEOF);
         return new Buffer(memAddress(container), container, -1, 0, capacity, capacity);
     }
 
@@ -232,11 +229,11 @@ public class VkRenderPassStripeInfoARM extends Struct<VkRenderPassStripeInfoARM>
 
     // -----------------------------------
 
-    /** Unsafe version of {@link #sType}. */
+    /** Unsafe version of {@link #sType() sType}. */
     public static int nsType(long struct) { return memGetInt(struct + VkRenderPassStripeInfoARM.STYPE); }
-    /** Unsafe version of {@link #pNext}. */
+    /** Unsafe version of {@link #pNext() pNext}. */
     public static long npNext(long struct) { return memGetAddress(struct + VkRenderPassStripeInfoARM.PNEXT); }
-    /** Unsafe version of {@link #stripeArea}. */
+    /** Unsafe version of {@link #stripeArea() stripeArea}. */
     public static VkRect2D nstripeArea(long struct) { return VkRect2D.create(struct + VkRenderPassStripeInfoARM.STRIPEAREA); }
 
     /** Unsafe version of {@link #sType(int) sType}. */
@@ -290,11 +287,9 @@ public class VkRenderPassStripeInfoARM extends Struct<VkRenderPassStripeInfoARM>
         }
 
         /** @return the value of the {@code sType} field. */
-        @NativeType("VkStructureType")
-        public int sType() { return VkRenderPassStripeInfoARM.nsType(address()); }
+        public @NativeType("VkStructureType") int sType() { return VkRenderPassStripeInfoARM.nsType(address()); }
         /** @return the value of the {@code pNext} field. */
-        @NativeType("void const *")
-        public long pNext() { return VkRenderPassStripeInfoARM.npNext(address()); }
+        public @NativeType("void const *") long pNext() { return VkRenderPassStripeInfoARM.npNext(address()); }
         /** @return a {@link VkRect2D} view of the {@code stripeArea} field. */
         public VkRect2D stripeArea() { return VkRenderPassStripeInfoARM.nstripeArea(address()); }
 

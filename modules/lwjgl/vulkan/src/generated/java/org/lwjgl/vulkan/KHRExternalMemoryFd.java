@@ -5,15 +5,26 @@
  */
 package org.lwjgl.vulkan;
 
+import java.lang.foreign.*;
 import java.nio.*;
 
 import org.lwjgl.system.*;
+import org.lwjgl.system.ffm.*;
 
 import static org.lwjgl.system.Checks.*;
-import static org.lwjgl.system.JNI.*;
 import static org.lwjgl.system.MemoryUtil.*;
+import static org.lwjgl.system.ffm.FFM.*;
 
 public class KHRExternalMemoryFd {
+
+    public static final Binding $ = ffmGenerate(Binding.class, VK.LIBRARY_CONFIG);
+
+    @FFMFunctionAddress
+    @FFMPrefix("vk")
+    public interface Binding {
+        int GetMemoryFdKHR(MemorySegment __functionAddress, @FFMPointer long device, @FFMPointer long pGetFdInfo, @FFMPointer long pFd);
+        int GetMemoryFdPropertiesKHR(MemorySegment __functionAddress, @FFMPointer long device, @FFMUnsigned int handleType, int fd, @FFMPointer long pMemoryFdProperties);
+    }
 
     public static final int VK_KHR_EXTERNAL_MEMORY_FD_SPEC_VERSION = 1;
 
@@ -32,16 +43,12 @@ public class KHRExternalMemoryFd {
 
     /** {@code VkResult vkGetMemoryFdKHR(VkDevice device, VkMemoryGetFdInfoKHR const * pGetFdInfo, int * pFd)} */
     public static int nvkGetMemoryFdKHR(VkDevice device, long pGetFdInfo, long pFd) {
-        long __functionAddress = device.getCapabilities().vkGetMemoryFdKHR;
-        if (CHECKS) {
-            check(__functionAddress);
-        }
-        return callPPPI(device.address(), pGetFdInfo, pFd, __functionAddress);
+        var __functionAddress = device.capabilities().vkGetMemoryFdKHR;
+        return $.GetMemoryFdKHR(__functionAddress, device.address(), pGetFdInfo, pFd);
     }
 
     /** {@code VkResult vkGetMemoryFdKHR(VkDevice device, VkMemoryGetFdInfoKHR const * pGetFdInfo, int * pFd)} */
-    @NativeType("VkResult")
-    public static int vkGetMemoryFdKHR(VkDevice device, @NativeType("VkMemoryGetFdInfoKHR const *") VkMemoryGetFdInfoKHR pGetFdInfo, @NativeType("int *") IntBuffer pFd) {
+    public static @NativeType("VkResult") int vkGetMemoryFdKHR(VkDevice device, @NativeType("VkMemoryGetFdInfoKHR const *") VkMemoryGetFdInfoKHR pGetFdInfo, @NativeType("int *") IntBuffer pFd) {
         if (CHECKS) {
             check(pFd, 1);
         }
@@ -52,28 +59,13 @@ public class KHRExternalMemoryFd {
 
     /** {@code VkResult vkGetMemoryFdPropertiesKHR(VkDevice device, VkExternalMemoryHandleTypeFlagBits handleType, int fd, VkMemoryFdPropertiesKHR * pMemoryFdProperties)} */
     public static int nvkGetMemoryFdPropertiesKHR(VkDevice device, int handleType, int fd, long pMemoryFdProperties) {
-        long __functionAddress = device.getCapabilities().vkGetMemoryFdPropertiesKHR;
-        if (CHECKS) {
-            check(__functionAddress);
-        }
-        return callPPI(device.address(), handleType, fd, pMemoryFdProperties, __functionAddress);
+        var __functionAddress = device.capabilities().vkGetMemoryFdPropertiesKHR;
+        return $.GetMemoryFdPropertiesKHR(__functionAddress, device.address(), handleType, fd, pMemoryFdProperties);
     }
 
     /** {@code VkResult vkGetMemoryFdPropertiesKHR(VkDevice device, VkExternalMemoryHandleTypeFlagBits handleType, int fd, VkMemoryFdPropertiesKHR * pMemoryFdProperties)} */
-    @NativeType("VkResult")
-    public static int vkGetMemoryFdPropertiesKHR(VkDevice device, @NativeType("VkExternalMemoryHandleTypeFlagBits") int handleType, int fd, @NativeType("VkMemoryFdPropertiesKHR *") VkMemoryFdPropertiesKHR pMemoryFdProperties) {
+    public static @NativeType("VkResult") int vkGetMemoryFdPropertiesKHR(VkDevice device, @NativeType("VkExternalMemoryHandleTypeFlagBits") int handleType, int fd, @NativeType("VkMemoryFdPropertiesKHR *") VkMemoryFdPropertiesKHR pMemoryFdProperties) {
         return nvkGetMemoryFdPropertiesKHR(device, handleType, fd, pMemoryFdProperties.address());
-    }
-
-    /** {@code VkResult vkGetMemoryFdKHR(VkDevice device, VkMemoryGetFdInfoKHR const * pGetFdInfo, int * pFd)} */
-    @NativeType("VkResult")
-    public static int vkGetMemoryFdKHR(VkDevice device, @NativeType("VkMemoryGetFdInfoKHR const *") VkMemoryGetFdInfoKHR pGetFdInfo, @NativeType("int *") int[] pFd) {
-        long __functionAddress = device.getCapabilities().vkGetMemoryFdKHR;
-        if (CHECKS) {
-            check(__functionAddress);
-            check(pFd, 1);
-        }
-        return callPPPI(device.address(), pGetFdInfo.address(), pFd, __functionAddress);
     }
 
 }

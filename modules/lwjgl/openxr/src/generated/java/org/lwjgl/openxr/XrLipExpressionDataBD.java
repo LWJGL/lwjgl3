@@ -14,7 +14,6 @@ import org.lwjgl.system.*;
 
 import static org.lwjgl.system.Checks.*;
 import static org.lwjgl.system.MemoryUtil.*;
-import static org.lwjgl.system.MemoryStack.*;
 
 /**
  * <pre>{@code
@@ -41,7 +40,7 @@ public class XrLipExpressionDataBD extends Struct<XrLipExpressionDataBD> impleme
         LIPSYNCEXPRESSIONWEIGHTS;
 
     static {
-        Layout layout = __struct(
+        var layout = __struct(
             __member(4),
             __member(POINTER_SIZE),
             __member(4),
@@ -73,24 +72,21 @@ public class XrLipExpressionDataBD extends Struct<XrLipExpressionDataBD> impleme
      * <p>The created instance holds a strong reference to the container object.</p>
      */
     public XrLipExpressionDataBD(ByteBuffer container) {
-        super(memAddress(container), __checkContainer(container, SIZEOF));
+        __checkContainer(container, SIZEOF);
+        super(memAddress(container), container);
     }
 
     @Override
     public int sizeof() { return SIZEOF; }
 
     /** @return the value of the {@code type} field. */
-    @NativeType("XrStructureType")
-    public int type() { return ntype(address()); }
+    public @NativeType("XrStructureType") int type() { return ntype(address()); }
     /** @return the value of the {@code next} field. */
-    @NativeType("void *")
-    public long next() { return nnext(address()); }
+    public @NativeType("void *") long next() { return nnext(address()); }
     /** @return the value of the {@code lipsyncExpressionWeightCount} field. */
-    @NativeType("uint32_t")
-    public int lipsyncExpressionWeightCount() { return nlipsyncExpressionWeightCount(address()); }
+    public @NativeType("uint32_t") int lipsyncExpressionWeightCount() { return nlipsyncExpressionWeightCount(address()); }
     /** @return a {@link FloatBuffer} view of the data pointed to by the {@code lipsyncExpressionWeights} field. */
-    @NativeType("float *")
-    public FloatBuffer lipsyncExpressionWeights() { return nlipsyncExpressionWeights(address()); }
+    public @NativeType("float *") FloatBuffer lipsyncExpressionWeights() { return nlipsyncExpressionWeights(address()); }
 
     /** Sets the specified value to the {@code type} field. */
     public XrLipExpressionDataBD type(@NativeType("XrStructureType") int value) { ntype(address(), value); return this; }
@@ -110,7 +106,6 @@ public class XrLipExpressionDataBD extends Struct<XrLipExpressionDataBD> impleme
         type(type);
         next(next);
         lipsyncExpressionWeights(lipsyncExpressionWeights);
-
         return this;
     }
 
@@ -140,7 +135,7 @@ public class XrLipExpressionDataBD extends Struct<XrLipExpressionDataBD> impleme
 
     /** Returns a new {@code XrLipExpressionDataBD} instance allocated with {@link BufferUtils}. */
     public static XrLipExpressionDataBD create() {
-        ByteBuffer container = BufferUtils.createByteBuffer(SIZEOF);
+        var container = BufferUtils.createByteBuffer(SIZEOF);
         return new XrLipExpressionDataBD(memAddress(container), container);
     }
 
@@ -178,7 +173,7 @@ public class XrLipExpressionDataBD extends Struct<XrLipExpressionDataBD> impleme
      * @param capacity the buffer capacity
      */
     public static XrLipExpressionDataBD.Buffer create(int capacity) {
-        ByteBuffer container = __create(capacity, SIZEOF);
+        var container = __create(capacity, SIZEOF);
         return new Buffer(memAddress(container), container, -1, 0, capacity, capacity);
     }
 
@@ -237,11 +232,11 @@ public class XrLipExpressionDataBD extends Struct<XrLipExpressionDataBD> impleme
 
     // -----------------------------------
 
-    /** Unsafe version of {@link #type}. */
+    /** Unsafe version of {@link #type() type}. */
     public static int ntype(long struct) { return memGetInt(struct + XrLipExpressionDataBD.TYPE); }
-    /** Unsafe version of {@link #next}. */
+    /** Unsafe version of {@link #next() next}. */
     public static long nnext(long struct) { return memGetAddress(struct + XrLipExpressionDataBD.NEXT); }
-    /** Unsafe version of {@link #lipsyncExpressionWeightCount}. */
+    /** Unsafe version of {@link #lipsyncExpressionWeightCount() lipsyncExpressionWeightCount}. */
     public static int nlipsyncExpressionWeightCount(long struct) { return memGetInt(struct + XrLipExpressionDataBD.LIPSYNCEXPRESSIONWEIGHTCOUNT); }
     /** Unsafe version of {@link #lipsyncExpressionWeights() lipsyncExpressionWeights}. */
     public static FloatBuffer nlipsyncExpressionWeights(long struct) { return memFloatBuffer(memGetAddress(struct + XrLipExpressionDataBD.LIPSYNCEXPRESSIONWEIGHTS), nlipsyncExpressionWeightCount(struct)); }
@@ -253,7 +248,10 @@ public class XrLipExpressionDataBD extends Struct<XrLipExpressionDataBD> impleme
     /** Sets the specified value to the {@code lipsyncExpressionWeightCount} field of the specified {@code struct}. */
     public static void nlipsyncExpressionWeightCount(long struct, int value) { memPutInt(struct + XrLipExpressionDataBD.LIPSYNCEXPRESSIONWEIGHTCOUNT, value); }
     /** Unsafe version of {@link #lipsyncExpressionWeights(FloatBuffer) lipsyncExpressionWeights}. */
-    public static void nlipsyncExpressionWeights(long struct, FloatBuffer value) { memPutAddress(struct + XrLipExpressionDataBD.LIPSYNCEXPRESSIONWEIGHTS, memAddress(value)); nlipsyncExpressionWeightCount(struct, value.remaining()); }
+    public static void nlipsyncExpressionWeights(long struct, FloatBuffer value) {
+        memPutAddress(struct + XrLipExpressionDataBD.LIPSYNCEXPRESSIONWEIGHTS, memAddress(value));
+        nlipsyncExpressionWeightCount(struct, value.remaining());
+    }
 
     /**
      * Validates pointer members that should not be {@code NULL}.
@@ -308,17 +306,13 @@ public class XrLipExpressionDataBD extends Struct<XrLipExpressionDataBD> impleme
         }
 
         /** @return the value of the {@code type} field. */
-        @NativeType("XrStructureType")
-        public int type() { return XrLipExpressionDataBD.ntype(address()); }
+        public @NativeType("XrStructureType") int type() { return XrLipExpressionDataBD.ntype(address()); }
         /** @return the value of the {@code next} field. */
-        @NativeType("void *")
-        public long next() { return XrLipExpressionDataBD.nnext(address()); }
+        public @NativeType("void *") long next() { return XrLipExpressionDataBD.nnext(address()); }
         /** @return the value of the {@code lipsyncExpressionWeightCount} field. */
-        @NativeType("uint32_t")
-        public int lipsyncExpressionWeightCount() { return XrLipExpressionDataBD.nlipsyncExpressionWeightCount(address()); }
+        public @NativeType("uint32_t") int lipsyncExpressionWeightCount() { return XrLipExpressionDataBD.nlipsyncExpressionWeightCount(address()); }
         /** @return a {@link FloatBuffer} view of the data pointed to by the {@code lipsyncExpressionWeights} field. */
-        @NativeType("float *")
-        public FloatBuffer lipsyncExpressionWeights() { return XrLipExpressionDataBD.nlipsyncExpressionWeights(address()); }
+        public @NativeType("float *") FloatBuffer lipsyncExpressionWeights() { return XrLipExpressionDataBD.nlipsyncExpressionWeights(address()); }
 
         /** Sets the specified value to the {@code type} field. */
         public XrLipExpressionDataBD.Buffer type(@NativeType("XrStructureType") int value) { XrLipExpressionDataBD.ntype(address(), value); return this; }

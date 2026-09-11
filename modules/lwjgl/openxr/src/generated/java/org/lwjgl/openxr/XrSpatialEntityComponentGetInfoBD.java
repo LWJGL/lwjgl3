@@ -13,7 +13,6 @@ import org.lwjgl.*;
 import org.lwjgl.system.*;
 
 import static org.lwjgl.system.MemoryUtil.*;
-import static org.lwjgl.system.MemoryStack.*;
 
 /**
  * <pre>{@code
@@ -40,7 +39,7 @@ public class XrSpatialEntityComponentGetInfoBD extends Struct<XrSpatialEntityCom
         COMPONENTTYPE;
 
     static {
-        Layout layout = __struct(
+        var layout = __struct(
             __member(4),
             __member(POINTER_SIZE),
             __member(8),
@@ -72,24 +71,21 @@ public class XrSpatialEntityComponentGetInfoBD extends Struct<XrSpatialEntityCom
      * <p>The created instance holds a strong reference to the container object.</p>
      */
     public XrSpatialEntityComponentGetInfoBD(ByteBuffer container) {
-        super(memAddress(container), __checkContainer(container, SIZEOF));
+        __checkContainer(container, SIZEOF);
+        super(memAddress(container), container);
     }
 
     @Override
     public int sizeof() { return SIZEOF; }
 
     /** @return the value of the {@code type} field. */
-    @NativeType("XrStructureType")
-    public int type() { return ntype(address()); }
+    public @NativeType("XrStructureType") int type() { return ntype(address()); }
     /** @return the value of the {@code next} field. */
-    @NativeType("void const *")
-    public long next() { return nnext(address()); }
+    public @NativeType("void const *") long next() { return nnext(address()); }
     /** @return the value of the {@code entityId} field. */
-    @NativeType("XrSpatialEntityIdBD")
-    public long entityId() { return nentityId(address()); }
+    public @NativeType("XrSpatialEntityIdBD") long entityId() { return nentityId(address()); }
     /** @return the value of the {@code componentType} field. */
-    @NativeType("XrSpatialEntityComponentTypeBD")
-    public int componentType() { return ncomponentType(address()); }
+    public @NativeType("XrSpatialEntityComponentTypeBD") int componentType() { return ncomponentType(address()); }
 
     /** Sets the specified value to the {@code type} field. */
     public XrSpatialEntityComponentGetInfoBD type(@NativeType("XrStructureType") int value) { ntype(address(), value); return this; }
@@ -115,7 +111,6 @@ public class XrSpatialEntityComponentGetInfoBD extends Struct<XrSpatialEntityCom
         next(next);
         entityId(entityId);
         componentType(componentType);
-
         return this;
     }
 
@@ -145,7 +140,7 @@ public class XrSpatialEntityComponentGetInfoBD extends Struct<XrSpatialEntityCom
 
     /** Returns a new {@code XrSpatialEntityComponentGetInfoBD} instance allocated with {@link BufferUtils}. */
     public static XrSpatialEntityComponentGetInfoBD create() {
-        ByteBuffer container = BufferUtils.createByteBuffer(SIZEOF);
+        var container = BufferUtils.createByteBuffer(SIZEOF);
         return new XrSpatialEntityComponentGetInfoBD(memAddress(container), container);
     }
 
@@ -183,7 +178,7 @@ public class XrSpatialEntityComponentGetInfoBD extends Struct<XrSpatialEntityCom
      * @param capacity the buffer capacity
      */
     public static XrSpatialEntityComponentGetInfoBD.Buffer create(int capacity) {
-        ByteBuffer container = __create(capacity, SIZEOF);
+        var container = __create(capacity, SIZEOF);
         return new Buffer(memAddress(container), container, -1, 0, capacity, capacity);
     }
 
@@ -242,13 +237,13 @@ public class XrSpatialEntityComponentGetInfoBD extends Struct<XrSpatialEntityCom
 
     // -----------------------------------
 
-    /** Unsafe version of {@link #type}. */
+    /** Unsafe version of {@link #type() type}. */
     public static int ntype(long struct) { return memGetInt(struct + XrSpatialEntityComponentGetInfoBD.TYPE); }
-    /** Unsafe version of {@link #next}. */
+    /** Unsafe version of {@link #next() next}. */
     public static long nnext(long struct) { return memGetAddress(struct + XrSpatialEntityComponentGetInfoBD.NEXT); }
-    /** Unsafe version of {@link #entityId}. */
+    /** Unsafe version of {@link #entityId() entityId}. */
     public static long nentityId(long struct) { return memGetLong(struct + XrSpatialEntityComponentGetInfoBD.ENTITYID); }
-    /** Unsafe version of {@link #componentType}. */
+    /** Unsafe version of {@link #componentType() componentType}. */
     public static int ncomponentType(long struct) { return memGetInt(struct + XrSpatialEntityComponentGetInfoBD.COMPONENTTYPE); }
 
     /** Unsafe version of {@link #type(int) type}. */
@@ -304,17 +299,13 @@ public class XrSpatialEntityComponentGetInfoBD extends Struct<XrSpatialEntityCom
         }
 
         /** @return the value of the {@code type} field. */
-        @NativeType("XrStructureType")
-        public int type() { return XrSpatialEntityComponentGetInfoBD.ntype(address()); }
+        public @NativeType("XrStructureType") int type() { return XrSpatialEntityComponentGetInfoBD.ntype(address()); }
         /** @return the value of the {@code next} field. */
-        @NativeType("void const *")
-        public long next() { return XrSpatialEntityComponentGetInfoBD.nnext(address()); }
+        public @NativeType("void const *") long next() { return XrSpatialEntityComponentGetInfoBD.nnext(address()); }
         /** @return the value of the {@code entityId} field. */
-        @NativeType("XrSpatialEntityIdBD")
-        public long entityId() { return XrSpatialEntityComponentGetInfoBD.nentityId(address()); }
+        public @NativeType("XrSpatialEntityIdBD") long entityId() { return XrSpatialEntityComponentGetInfoBD.nentityId(address()); }
         /** @return the value of the {@code componentType} field. */
-        @NativeType("XrSpatialEntityComponentTypeBD")
-        public int componentType() { return XrSpatialEntityComponentGetInfoBD.ncomponentType(address()); }
+        public @NativeType("XrSpatialEntityComponentTypeBD") int componentType() { return XrSpatialEntityComponentGetInfoBD.ncomponentType(address()); }
 
         /** Sets the specified value to the {@code type} field. */
         public XrSpatialEntityComponentGetInfoBD.Buffer type(@NativeType("XrStructureType") int value) { XrSpatialEntityComponentGetInfoBD.ntype(address(), value); return this; }

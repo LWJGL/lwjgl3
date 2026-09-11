@@ -13,7 +13,6 @@ import org.lwjgl.*;
 import org.lwjgl.system.*;
 
 import static org.lwjgl.system.MemoryUtil.*;
-import static org.lwjgl.system.MemoryStack.*;
 
 /**
  * <pre>{@code
@@ -38,7 +37,7 @@ public class VkPhysicalDeviceDenseGeometryFormatFeaturesAMDX extends Struct<VkPh
         DENSEGEOMETRYFORMAT;
 
     static {
-        Layout layout = __struct(
+        var layout = __struct(
             __member(4),
             __member(POINTER_SIZE),
             __member(4)
@@ -68,21 +67,19 @@ public class VkPhysicalDeviceDenseGeometryFormatFeaturesAMDX extends Struct<VkPh
      * <p>The created instance holds a strong reference to the container object.</p>
      */
     public VkPhysicalDeviceDenseGeometryFormatFeaturesAMDX(ByteBuffer container) {
-        super(memAddress(container), __checkContainer(container, SIZEOF));
+        __checkContainer(container, SIZEOF);
+        super(memAddress(container), container);
     }
 
     @Override
     public int sizeof() { return SIZEOF; }
 
     /** @return the value of the {@code sType} field. */
-    @NativeType("VkStructureType")
-    public int sType() { return nsType(address()); }
+    public @NativeType("VkStructureType") int sType() { return nsType(address()); }
     /** @return the value of the {@code pNext} field. */
-    @NativeType("void *")
-    public long pNext() { return npNext(address()); }
+    public @NativeType("void *") long pNext() { return npNext(address()); }
     /** @return the value of the {@code denseGeometryFormat} field. */
-    @NativeType("VkBool32")
-    public boolean denseGeometryFormat() { return ndenseGeometryFormat(address()) != 0; }
+    public @NativeType("VkBool32") boolean denseGeometryFormat() { return ndenseGeometryFormat(address()) != 0; }
 
     /** Sets the specified value to the {@code sType} field. */
     public VkPhysicalDeviceDenseGeometryFormatFeaturesAMDX sType(@NativeType("VkStructureType") int value) { nsType(address(), value); return this; }
@@ -102,7 +99,6 @@ public class VkPhysicalDeviceDenseGeometryFormatFeaturesAMDX extends Struct<VkPh
         sType(sType);
         pNext(pNext);
         denseGeometryFormat(denseGeometryFormat);
-
         return this;
     }
 
@@ -132,7 +128,7 @@ public class VkPhysicalDeviceDenseGeometryFormatFeaturesAMDX extends Struct<VkPh
 
     /** Returns a new {@code VkPhysicalDeviceDenseGeometryFormatFeaturesAMDX} instance allocated with {@link BufferUtils}. */
     public static VkPhysicalDeviceDenseGeometryFormatFeaturesAMDX create() {
-        ByteBuffer container = BufferUtils.createByteBuffer(SIZEOF);
+        var container = BufferUtils.createByteBuffer(SIZEOF);
         return new VkPhysicalDeviceDenseGeometryFormatFeaturesAMDX(memAddress(container), container);
     }
 
@@ -170,7 +166,7 @@ public class VkPhysicalDeviceDenseGeometryFormatFeaturesAMDX extends Struct<VkPh
      * @param capacity the buffer capacity
      */
     public static VkPhysicalDeviceDenseGeometryFormatFeaturesAMDX.Buffer create(int capacity) {
-        ByteBuffer container = __create(capacity, SIZEOF);
+        var container = __create(capacity, SIZEOF);
         return new Buffer(memAddress(container), container, -1, 0, capacity, capacity);
     }
 
@@ -229,11 +225,11 @@ public class VkPhysicalDeviceDenseGeometryFormatFeaturesAMDX extends Struct<VkPh
 
     // -----------------------------------
 
-    /** Unsafe version of {@link #sType}. */
+    /** Unsafe version of {@link #sType() sType}. */
     public static int nsType(long struct) { return memGetInt(struct + VkPhysicalDeviceDenseGeometryFormatFeaturesAMDX.STYPE); }
-    /** Unsafe version of {@link #pNext}. */
+    /** Unsafe version of {@link #pNext() pNext}. */
     public static long npNext(long struct) { return memGetAddress(struct + VkPhysicalDeviceDenseGeometryFormatFeaturesAMDX.PNEXT); }
-    /** Unsafe version of {@link #denseGeometryFormat}. */
+    /** Unsafe version of {@link #denseGeometryFormat() denseGeometryFormat}. */
     public static int ndenseGeometryFormat(long struct) { return memGetInt(struct + VkPhysicalDeviceDenseGeometryFormatFeaturesAMDX.DENSEGEOMETRYFORMAT); }
 
     /** Unsafe version of {@link #sType(int) sType}. */
@@ -287,14 +283,11 @@ public class VkPhysicalDeviceDenseGeometryFormatFeaturesAMDX extends Struct<VkPh
         }
 
         /** @return the value of the {@code sType} field. */
-        @NativeType("VkStructureType")
-        public int sType() { return VkPhysicalDeviceDenseGeometryFormatFeaturesAMDX.nsType(address()); }
+        public @NativeType("VkStructureType") int sType() { return VkPhysicalDeviceDenseGeometryFormatFeaturesAMDX.nsType(address()); }
         /** @return the value of the {@code pNext} field. */
-        @NativeType("void *")
-        public long pNext() { return VkPhysicalDeviceDenseGeometryFormatFeaturesAMDX.npNext(address()); }
+        public @NativeType("void *") long pNext() { return VkPhysicalDeviceDenseGeometryFormatFeaturesAMDX.npNext(address()); }
         /** @return the value of the {@code denseGeometryFormat} field. */
-        @NativeType("VkBool32")
-        public boolean denseGeometryFormat() { return VkPhysicalDeviceDenseGeometryFormatFeaturesAMDX.ndenseGeometryFormat(address()) != 0; }
+        public @NativeType("VkBool32") boolean denseGeometryFormat() { return VkPhysicalDeviceDenseGeometryFormatFeaturesAMDX.ndenseGeometryFormat(address()) != 0; }
 
         /** Sets the specified value to the {@code sType} field. */
         public VkPhysicalDeviceDenseGeometryFormatFeaturesAMDX.Buffer sType(@NativeType("VkStructureType") int value) { VkPhysicalDeviceDenseGeometryFormatFeaturesAMDX.nsType(address(), value); return this; }

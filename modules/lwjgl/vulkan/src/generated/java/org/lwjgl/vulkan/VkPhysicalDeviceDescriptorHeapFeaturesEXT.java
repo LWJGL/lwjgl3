@@ -13,7 +13,6 @@ import org.lwjgl.*;
 import org.lwjgl.system.*;
 
 import static org.lwjgl.system.MemoryUtil.*;
-import static org.lwjgl.system.MemoryStack.*;
 
 /**
  * <pre>{@code
@@ -40,7 +39,7 @@ public class VkPhysicalDeviceDescriptorHeapFeaturesEXT extends Struct<VkPhysical
         DESCRIPTORHEAPCAPTUREREPLAY;
 
     static {
-        Layout layout = __struct(
+        var layout = __struct(
             __member(4),
             __member(POINTER_SIZE),
             __member(4),
@@ -72,24 +71,21 @@ public class VkPhysicalDeviceDescriptorHeapFeaturesEXT extends Struct<VkPhysical
      * <p>The created instance holds a strong reference to the container object.</p>
      */
     public VkPhysicalDeviceDescriptorHeapFeaturesEXT(ByteBuffer container) {
-        super(memAddress(container), __checkContainer(container, SIZEOF));
+        __checkContainer(container, SIZEOF);
+        super(memAddress(container), container);
     }
 
     @Override
     public int sizeof() { return SIZEOF; }
 
     /** @return the value of the {@code sType} field. */
-    @NativeType("VkStructureType")
-    public int sType() { return nsType(address()); }
+    public @NativeType("VkStructureType") int sType() { return nsType(address()); }
     /** @return the value of the {@code pNext} field. */
-    @NativeType("void *")
-    public long pNext() { return npNext(address()); }
+    public @NativeType("void *") long pNext() { return npNext(address()); }
     /** @return the value of the {@code descriptorHeap} field. */
-    @NativeType("VkBool32")
-    public boolean descriptorHeap() { return ndescriptorHeap(address()) != 0; }
+    public @NativeType("VkBool32") boolean descriptorHeap() { return ndescriptorHeap(address()) != 0; }
     /** @return the value of the {@code descriptorHeapCaptureReplay} field. */
-    @NativeType("VkBool32")
-    public boolean descriptorHeapCaptureReplay() { return ndescriptorHeapCaptureReplay(address()) != 0; }
+    public @NativeType("VkBool32") boolean descriptorHeapCaptureReplay() { return ndescriptorHeapCaptureReplay(address()) != 0; }
 
     /** Sets the specified value to the {@code sType} field. */
     public VkPhysicalDeviceDescriptorHeapFeaturesEXT sType(@NativeType("VkStructureType") int value) { nsType(address(), value); return this; }
@@ -113,7 +109,6 @@ public class VkPhysicalDeviceDescriptorHeapFeaturesEXT extends Struct<VkPhysical
         pNext(pNext);
         descriptorHeap(descriptorHeap);
         descriptorHeapCaptureReplay(descriptorHeapCaptureReplay);
-
         return this;
     }
 
@@ -143,7 +138,7 @@ public class VkPhysicalDeviceDescriptorHeapFeaturesEXT extends Struct<VkPhysical
 
     /** Returns a new {@code VkPhysicalDeviceDescriptorHeapFeaturesEXT} instance allocated with {@link BufferUtils}. */
     public static VkPhysicalDeviceDescriptorHeapFeaturesEXT create() {
-        ByteBuffer container = BufferUtils.createByteBuffer(SIZEOF);
+        var container = BufferUtils.createByteBuffer(SIZEOF);
         return new VkPhysicalDeviceDescriptorHeapFeaturesEXT(memAddress(container), container);
     }
 
@@ -181,7 +176,7 @@ public class VkPhysicalDeviceDescriptorHeapFeaturesEXT extends Struct<VkPhysical
      * @param capacity the buffer capacity
      */
     public static VkPhysicalDeviceDescriptorHeapFeaturesEXT.Buffer create(int capacity) {
-        ByteBuffer container = __create(capacity, SIZEOF);
+        var container = __create(capacity, SIZEOF);
         return new Buffer(memAddress(container), container, -1, 0, capacity, capacity);
     }
 
@@ -240,13 +235,13 @@ public class VkPhysicalDeviceDescriptorHeapFeaturesEXT extends Struct<VkPhysical
 
     // -----------------------------------
 
-    /** Unsafe version of {@link #sType}. */
+    /** Unsafe version of {@link #sType() sType}. */
     public static int nsType(long struct) { return memGetInt(struct + VkPhysicalDeviceDescriptorHeapFeaturesEXT.STYPE); }
-    /** Unsafe version of {@link #pNext}. */
+    /** Unsafe version of {@link #pNext() pNext}. */
     public static long npNext(long struct) { return memGetAddress(struct + VkPhysicalDeviceDescriptorHeapFeaturesEXT.PNEXT); }
-    /** Unsafe version of {@link #descriptorHeap}. */
+    /** Unsafe version of {@link #descriptorHeap() descriptorHeap}. */
     public static int ndescriptorHeap(long struct) { return memGetInt(struct + VkPhysicalDeviceDescriptorHeapFeaturesEXT.DESCRIPTORHEAP); }
-    /** Unsafe version of {@link #descriptorHeapCaptureReplay}. */
+    /** Unsafe version of {@link #descriptorHeapCaptureReplay() descriptorHeapCaptureReplay}. */
     public static int ndescriptorHeapCaptureReplay(long struct) { return memGetInt(struct + VkPhysicalDeviceDescriptorHeapFeaturesEXT.DESCRIPTORHEAPCAPTUREREPLAY); }
 
     /** Unsafe version of {@link #sType(int) sType}. */
@@ -302,17 +297,13 @@ public class VkPhysicalDeviceDescriptorHeapFeaturesEXT extends Struct<VkPhysical
         }
 
         /** @return the value of the {@code sType} field. */
-        @NativeType("VkStructureType")
-        public int sType() { return VkPhysicalDeviceDescriptorHeapFeaturesEXT.nsType(address()); }
+        public @NativeType("VkStructureType") int sType() { return VkPhysicalDeviceDescriptorHeapFeaturesEXT.nsType(address()); }
         /** @return the value of the {@code pNext} field. */
-        @NativeType("void *")
-        public long pNext() { return VkPhysicalDeviceDescriptorHeapFeaturesEXT.npNext(address()); }
+        public @NativeType("void *") long pNext() { return VkPhysicalDeviceDescriptorHeapFeaturesEXT.npNext(address()); }
         /** @return the value of the {@code descriptorHeap} field. */
-        @NativeType("VkBool32")
-        public boolean descriptorHeap() { return VkPhysicalDeviceDescriptorHeapFeaturesEXT.ndescriptorHeap(address()) != 0; }
+        public @NativeType("VkBool32") boolean descriptorHeap() { return VkPhysicalDeviceDescriptorHeapFeaturesEXT.ndescriptorHeap(address()) != 0; }
         /** @return the value of the {@code descriptorHeapCaptureReplay} field. */
-        @NativeType("VkBool32")
-        public boolean descriptorHeapCaptureReplay() { return VkPhysicalDeviceDescriptorHeapFeaturesEXT.ndescriptorHeapCaptureReplay(address()) != 0; }
+        public @NativeType("VkBool32") boolean descriptorHeapCaptureReplay() { return VkPhysicalDeviceDescriptorHeapFeaturesEXT.ndescriptorHeapCaptureReplay(address()) != 0; }
 
         /** Sets the specified value to the {@code sType} field. */
         public VkPhysicalDeviceDescriptorHeapFeaturesEXT.Buffer sType(@NativeType("VkStructureType") int value) { VkPhysicalDeviceDescriptorHeapFeaturesEXT.nsType(address(), value); return this; }

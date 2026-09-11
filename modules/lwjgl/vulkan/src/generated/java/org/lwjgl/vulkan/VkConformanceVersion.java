@@ -13,7 +13,6 @@ import org.lwjgl.*;
 import org.lwjgl.system.*;
 
 import static org.lwjgl.system.MemoryUtil.*;
-import static org.lwjgl.system.MemoryStack.*;
 
 /**
  * <pre>{@code
@@ -40,7 +39,7 @@ public class VkConformanceVersion extends Struct<VkConformanceVersion> implement
         PATCH;
 
     static {
-        Layout layout = __struct(
+        var layout = __struct(
             __member(1),
             __member(1),
             __member(1),
@@ -72,24 +71,21 @@ public class VkConformanceVersion extends Struct<VkConformanceVersion> implement
      * <p>The created instance holds a strong reference to the container object.</p>
      */
     public VkConformanceVersion(ByteBuffer container) {
-        super(memAddress(container), __checkContainer(container, SIZEOF));
+        __checkContainer(container, SIZEOF);
+        super(memAddress(container), container);
     }
 
     @Override
     public int sizeof() { return SIZEOF; }
 
     /** @return the value of the {@code major} field. */
-    @NativeType("uint8_t")
-    public byte major() { return nmajor(address()); }
+    public @NativeType("uint8_t") byte major() { return nmajor(address()); }
     /** @return the value of the {@code minor} field. */
-    @NativeType("uint8_t")
-    public byte minor() { return nminor(address()); }
+    public @NativeType("uint8_t") byte minor() { return nminor(address()); }
     /** @return the value of the {@code subminor} field. */
-    @NativeType("uint8_t")
-    public byte subminor() { return nsubminor(address()); }
+    public @NativeType("uint8_t") byte subminor() { return nsubminor(address()); }
     /** @return the value of the {@code patch} field. */
-    @NativeType("uint8_t")
-    public byte patch() { return npatch(address()); }
+    public @NativeType("uint8_t") byte patch() { return npatch(address()); }
 
     /** Sets the specified value to the {@code major} field. */
     public VkConformanceVersion major(@NativeType("uint8_t") byte value) { nmajor(address(), value); return this; }
@@ -111,7 +107,6 @@ public class VkConformanceVersion extends Struct<VkConformanceVersion> implement
         minor(minor);
         subminor(subminor);
         patch(patch);
-
         return this;
     }
 
@@ -141,7 +136,7 @@ public class VkConformanceVersion extends Struct<VkConformanceVersion> implement
 
     /** Returns a new {@code VkConformanceVersion} instance allocated with {@link BufferUtils}. */
     public static VkConformanceVersion create() {
-        ByteBuffer container = BufferUtils.createByteBuffer(SIZEOF);
+        var container = BufferUtils.createByteBuffer(SIZEOF);
         return new VkConformanceVersion(memAddress(container), container);
     }
 
@@ -179,7 +174,7 @@ public class VkConformanceVersion extends Struct<VkConformanceVersion> implement
      * @param capacity the buffer capacity
      */
     public static VkConformanceVersion.Buffer create(int capacity) {
-        ByteBuffer container = __create(capacity, SIZEOF);
+        var container = __create(capacity, SIZEOF);
         return new Buffer(memAddress(container), container, -1, 0, capacity, capacity);
     }
 
@@ -238,13 +233,13 @@ public class VkConformanceVersion extends Struct<VkConformanceVersion> implement
 
     // -----------------------------------
 
-    /** Unsafe version of {@link #major}. */
+    /** Unsafe version of {@link #major() major}. */
     public static byte nmajor(long struct) { return memGetByte(struct + VkConformanceVersion.MAJOR); }
-    /** Unsafe version of {@link #minor}. */
+    /** Unsafe version of {@link #minor() minor}. */
     public static byte nminor(long struct) { return memGetByte(struct + VkConformanceVersion.MINOR); }
-    /** Unsafe version of {@link #subminor}. */
+    /** Unsafe version of {@link #subminor() subminor}. */
     public static byte nsubminor(long struct) { return memGetByte(struct + VkConformanceVersion.SUBMINOR); }
-    /** Unsafe version of {@link #patch}. */
+    /** Unsafe version of {@link #patch() patch}. */
     public static byte npatch(long struct) { return memGetByte(struct + VkConformanceVersion.PATCH); }
 
     /** Unsafe version of {@link #major(byte) major}. */
@@ -300,17 +295,13 @@ public class VkConformanceVersion extends Struct<VkConformanceVersion> implement
         }
 
         /** @return the value of the {@code major} field. */
-        @NativeType("uint8_t")
-        public byte major() { return VkConformanceVersion.nmajor(address()); }
+        public @NativeType("uint8_t") byte major() { return VkConformanceVersion.nmajor(address()); }
         /** @return the value of the {@code minor} field. */
-        @NativeType("uint8_t")
-        public byte minor() { return VkConformanceVersion.nminor(address()); }
+        public @NativeType("uint8_t") byte minor() { return VkConformanceVersion.nminor(address()); }
         /** @return the value of the {@code subminor} field. */
-        @NativeType("uint8_t")
-        public byte subminor() { return VkConformanceVersion.nsubminor(address()); }
+        public @NativeType("uint8_t") byte subminor() { return VkConformanceVersion.nsubminor(address()); }
         /** @return the value of the {@code patch} field. */
-        @NativeType("uint8_t")
-        public byte patch() { return VkConformanceVersion.npatch(address()); }
+        public @NativeType("uint8_t") byte patch() { return VkConformanceVersion.npatch(address()); }
 
         /** Sets the specified value to the {@code major} field. */
         public VkConformanceVersion.Buffer major(@NativeType("uint8_t") byte value) { VkConformanceVersion.nmajor(address(), value); return this; }

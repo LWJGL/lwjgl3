@@ -13,7 +13,6 @@ import org.lwjgl.*;
 import org.lwjgl.system.*;
 
 import static org.lwjgl.system.MemoryUtil.*;
-import static org.lwjgl.system.MemoryStack.*;
 
 /**
  * <pre><code>
@@ -40,7 +39,7 @@ public class XrHandMeshVertexBufferMSFT extends Struct<XrHandMeshVertexBufferMSF
         VERTICES;
 
     static {
-        Layout layout = __struct(
+        var layout = __struct(
             __member(8),
             __member(4),
             __member(4),
@@ -72,24 +71,21 @@ public class XrHandMeshVertexBufferMSFT extends Struct<XrHandMeshVertexBufferMSF
      * <p>The created instance holds a strong reference to the container object.</p>
      */
     public XrHandMeshVertexBufferMSFT(ByteBuffer container) {
-        super(memAddress(container), __checkContainer(container, SIZEOF));
+        __checkContainer(container, SIZEOF);
+        super(memAddress(container), container);
     }
 
     @Override
     public int sizeof() { return SIZEOF; }
 
     /** @return the value of the {@code vertexUpdateTime} field. */
-    @NativeType("XrTime")
-    public long vertexUpdateTime() { return nvertexUpdateTime(address()); }
+    public @NativeType("XrTime") long vertexUpdateTime() { return nvertexUpdateTime(address()); }
     /** @return the value of the {@code vertexCapacityInput} field. */
-    @NativeType("uint32_t")
-    public int vertexCapacityInput() { return nvertexCapacityInput(address()); }
+    public @NativeType("uint32_t") int vertexCapacityInput() { return nvertexCapacityInput(address()); }
     /** @return the value of the {@code vertexCountOutput} field. */
-    @NativeType("uint32_t")
-    public int vertexCountOutput() { return nvertexCountOutput(address()); }
+    public @NativeType("uint32_t") int vertexCountOutput() { return nvertexCountOutput(address()); }
     /** @return a {@link XrHandMeshVertexMSFT.Buffer} view of the struct array pointed to by the {@code vertices} field. */
-    @NativeType("XrHandMeshVertexMSFT *")
-    public XrHandMeshVertexMSFT.@Nullable Buffer vertices() { return nvertices(address()); }
+    public @NativeType("XrHandMeshVertexMSFT *") XrHandMeshVertexMSFT.@Nullable Buffer vertices() { return nvertices(address()); }
 
     /** Sets the specified value to the {@code vertexUpdateTime} field. */
     public XrHandMeshVertexBufferMSFT vertexUpdateTime(@NativeType("XrTime") long value) { nvertexUpdateTime(address(), value); return this; }
@@ -111,7 +107,6 @@ public class XrHandMeshVertexBufferMSFT extends Struct<XrHandMeshVertexBufferMSF
         vertexCapacityInput(vertexCapacityInput);
         vertexCountOutput(vertexCountOutput);
         vertices(vertices);
-
         return this;
     }
 
@@ -141,7 +136,7 @@ public class XrHandMeshVertexBufferMSFT extends Struct<XrHandMeshVertexBufferMSF
 
     /** Returns a new {@code XrHandMeshVertexBufferMSFT} instance allocated with {@link BufferUtils}. */
     public static XrHandMeshVertexBufferMSFT create() {
-        ByteBuffer container = BufferUtils.createByteBuffer(SIZEOF);
+        var container = BufferUtils.createByteBuffer(SIZEOF);
         return new XrHandMeshVertexBufferMSFT(memAddress(container), container);
     }
 
@@ -179,7 +174,7 @@ public class XrHandMeshVertexBufferMSFT extends Struct<XrHandMeshVertexBufferMSF
      * @param capacity the buffer capacity
      */
     public static XrHandMeshVertexBufferMSFT.Buffer create(int capacity) {
-        ByteBuffer container = __create(capacity, SIZEOF);
+        var container = __create(capacity, SIZEOF);
         return new Buffer(memAddress(container), container, -1, 0, capacity, capacity);
     }
 
@@ -238,13 +233,13 @@ public class XrHandMeshVertexBufferMSFT extends Struct<XrHandMeshVertexBufferMSF
 
     // -----------------------------------
 
-    /** Unsafe version of {@link #vertexUpdateTime}. */
+    /** Unsafe version of {@link #vertexUpdateTime() vertexUpdateTime}. */
     public static long nvertexUpdateTime(long struct) { return memGetLong(struct + XrHandMeshVertexBufferMSFT.VERTEXUPDATETIME); }
-    /** Unsafe version of {@link #vertexCapacityInput}. */
+    /** Unsafe version of {@link #vertexCapacityInput() vertexCapacityInput}. */
     public static int nvertexCapacityInput(long struct) { return memGetInt(struct + XrHandMeshVertexBufferMSFT.VERTEXCAPACITYINPUT); }
-    /** Unsafe version of {@link #vertexCountOutput}. */
+    /** Unsafe version of {@link #vertexCountOutput() vertexCountOutput}. */
     public static int nvertexCountOutput(long struct) { return memGetInt(struct + XrHandMeshVertexBufferMSFT.VERTEXCOUNTOUTPUT); }
-    /** Unsafe version of {@link #vertices}. */
+    /** Unsafe version of {@link #vertices() vertices}. */
     public static XrHandMeshVertexMSFT.@Nullable Buffer nvertices(long struct) { return XrHandMeshVertexMSFT.createSafe(memGetAddress(struct + XrHandMeshVertexBufferMSFT.VERTICES), nvertexCapacityInput(struct)); }
 
     /** Unsafe version of {@link #vertexUpdateTime(long) vertexUpdateTime}. */
@@ -254,7 +249,12 @@ public class XrHandMeshVertexBufferMSFT extends Struct<XrHandMeshVertexBufferMSF
     /** Unsafe version of {@link #vertexCountOutput(int) vertexCountOutput}. */
     public static void nvertexCountOutput(long struct, int value) { memPutInt(struct + XrHandMeshVertexBufferMSFT.VERTEXCOUNTOUTPUT, value); }
     /** Unsafe version of {@link #vertices(XrHandMeshVertexMSFT.Buffer) vertices}. */
-    public static void nvertices(long struct, XrHandMeshVertexMSFT.@Nullable Buffer value) { memPutAddress(struct + XrHandMeshVertexBufferMSFT.VERTICES, memAddressSafe(value)); if (value != null) { nvertexCapacityInput(struct, value.remaining()); } }
+    public static void nvertices(long struct, XrHandMeshVertexMSFT.@Nullable Buffer value) {
+        memPutAddress(struct + XrHandMeshVertexBufferMSFT.VERTICES, memAddressSafe(value));
+        if (value != null) {
+            nvertexCapacityInput(struct, value.remaining());
+        }
+    }
 
     // -----------------------------------
 
@@ -300,17 +300,13 @@ public class XrHandMeshVertexBufferMSFT extends Struct<XrHandMeshVertexBufferMSF
         }
 
         /** @return the value of the {@code vertexUpdateTime} field. */
-        @NativeType("XrTime")
-        public long vertexUpdateTime() { return XrHandMeshVertexBufferMSFT.nvertexUpdateTime(address()); }
+        public @NativeType("XrTime") long vertexUpdateTime() { return XrHandMeshVertexBufferMSFT.nvertexUpdateTime(address()); }
         /** @return the value of the {@code vertexCapacityInput} field. */
-        @NativeType("uint32_t")
-        public int vertexCapacityInput() { return XrHandMeshVertexBufferMSFT.nvertexCapacityInput(address()); }
+        public @NativeType("uint32_t") int vertexCapacityInput() { return XrHandMeshVertexBufferMSFT.nvertexCapacityInput(address()); }
         /** @return the value of the {@code vertexCountOutput} field. */
-        @NativeType("uint32_t")
-        public int vertexCountOutput() { return XrHandMeshVertexBufferMSFT.nvertexCountOutput(address()); }
+        public @NativeType("uint32_t") int vertexCountOutput() { return XrHandMeshVertexBufferMSFT.nvertexCountOutput(address()); }
         /** @return a {@link XrHandMeshVertexMSFT.Buffer} view of the struct array pointed to by the {@code vertices} field. */
-        @NativeType("XrHandMeshVertexMSFT *")
-        public XrHandMeshVertexMSFT.@Nullable Buffer vertices() { return XrHandMeshVertexBufferMSFT.nvertices(address()); }
+        public @NativeType("XrHandMeshVertexMSFT *") XrHandMeshVertexMSFT.@Nullable Buffer vertices() { return XrHandMeshVertexBufferMSFT.nvertices(address()); }
 
         /** Sets the specified value to the {@code vertexUpdateTime} field. */
         public XrHandMeshVertexBufferMSFT.Buffer vertexUpdateTime(@NativeType("XrTime") long value) { XrHandMeshVertexBufferMSFT.nvertexUpdateTime(address(), value); return this; }

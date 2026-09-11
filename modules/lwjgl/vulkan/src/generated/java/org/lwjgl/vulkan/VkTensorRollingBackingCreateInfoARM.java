@@ -14,8 +14,6 @@ import org.lwjgl.system.*;
 
 import static org.lwjgl.system.Checks.*;
 import static org.lwjgl.system.MemoryUtil.*;
-import static org.lwjgl.system.MemoryStack.*;
-
 import static org.lwjgl.vulkan.ARMTensorControls.*;
 
 /**
@@ -41,7 +39,7 @@ public class VkTensorRollingBackingCreateInfoARM extends Struct<VkTensorRollingB
         WRAPS;
 
     static {
-        Layout layout = __struct(
+        var layout = __struct(
             __member(4),
             __member(POINTER_SIZE),
             __array(4, VK_MAX_TENSOR_CREATE_INFO_ROLLING_BACKING_WRAP_COUNT_ARM)
@@ -71,24 +69,21 @@ public class VkTensorRollingBackingCreateInfoARM extends Struct<VkTensorRollingB
      * <p>The created instance holds a strong reference to the container object.</p>
      */
     public VkTensorRollingBackingCreateInfoARM(ByteBuffer container) {
-        super(memAddress(container), __checkContainer(container, SIZEOF));
+        __checkContainer(container, SIZEOF);
+        super(memAddress(container), container);
     }
 
     @Override
     public int sizeof() { return SIZEOF; }
 
     /** @return the value of the {@code sType} field. */
-    @NativeType("VkStructureType")
-    public int sType() { return nsType(address()); }
+    public @NativeType("VkStructureType") int sType() { return nsType(address()); }
     /** @return the value of the {@code pNext} field. */
-    @NativeType("void const *")
-    public long pNext() { return npNext(address()); }
+    public @NativeType("void const *") long pNext() { return npNext(address()); }
     /** @return a {@link IntBuffer} view of the {@code wraps} field. */
-    @NativeType("uint32_t[VK_MAX_TENSOR_CREATE_INFO_ROLLING_BACKING_WRAP_COUNT_ARM]")
-    public IntBuffer wraps() { return nwraps(address()); }
+    public @NativeType("uint32_t[VK_MAX_TENSOR_CREATE_INFO_ROLLING_BACKING_WRAP_COUNT_ARM]") IntBuffer wraps() { return nwraps(address()); }
     /** @return the value at the specified index of the {@code wraps} field. */
-    @NativeType("uint32_t")
-    public int wraps(int index) { return nwraps(address(), index); }
+    public @NativeType("uint32_t") int wraps(int index) { return nwraps(address(), index); }
 
     /** Sets the specified value to the {@code sType} field. */
     public VkTensorRollingBackingCreateInfoARM sType(@NativeType("VkStructureType") int value) { nsType(address(), value); return this; }
@@ -110,7 +105,6 @@ public class VkTensorRollingBackingCreateInfoARM extends Struct<VkTensorRollingB
         sType(sType);
         pNext(pNext);
         wraps(wraps);
-
         return this;
     }
 
@@ -140,7 +134,7 @@ public class VkTensorRollingBackingCreateInfoARM extends Struct<VkTensorRollingB
 
     /** Returns a new {@code VkTensorRollingBackingCreateInfoARM} instance allocated with {@link BufferUtils}. */
     public static VkTensorRollingBackingCreateInfoARM create() {
-        ByteBuffer container = BufferUtils.createByteBuffer(SIZEOF);
+        var container = BufferUtils.createByteBuffer(SIZEOF);
         return new VkTensorRollingBackingCreateInfoARM(memAddress(container), container);
     }
 
@@ -178,7 +172,7 @@ public class VkTensorRollingBackingCreateInfoARM extends Struct<VkTensorRollingB
      * @param capacity the buffer capacity
      */
     public static VkTensorRollingBackingCreateInfoARM.Buffer create(int capacity) {
-        ByteBuffer container = __create(capacity, SIZEOF);
+        var container = __create(capacity, SIZEOF);
         return new Buffer(memAddress(container), container, -1, 0, capacity, capacity);
     }
 
@@ -237,16 +231,14 @@ public class VkTensorRollingBackingCreateInfoARM extends Struct<VkTensorRollingB
 
     // -----------------------------------
 
-    /** Unsafe version of {@link #sType}. */
+    /** Unsafe version of {@link #sType() sType}. */
     public static int nsType(long struct) { return memGetInt(struct + VkTensorRollingBackingCreateInfoARM.STYPE); }
-    /** Unsafe version of {@link #pNext}. */
+    /** Unsafe version of {@link #pNext() pNext}. */
     public static long npNext(long struct) { return memGetAddress(struct + VkTensorRollingBackingCreateInfoARM.PNEXT); }
-    /** Unsafe version of {@link #wraps}. */
+    /** Unsafe version of {@link #wraps() wraps}. */
     public static IntBuffer nwraps(long struct) { return memIntBuffer(struct + VkTensorRollingBackingCreateInfoARM.WRAPS, VK_MAX_TENSOR_CREATE_INFO_ROLLING_BACKING_WRAP_COUNT_ARM); }
     /** Unsafe version of {@link #wraps(int) wraps}. */
-    public static int nwraps(long struct, int index) {
-        return memGetInt(struct + VkTensorRollingBackingCreateInfoARM.WRAPS + check(index, VK_MAX_TENSOR_CREATE_INFO_ROLLING_BACKING_WRAP_COUNT_ARM) * 4);
-    }
+    public static int nwraps(long struct, int index) { return memGetInt(struct + VkTensorRollingBackingCreateInfoARM.WRAPS + check(index, VK_MAX_TENSOR_CREATE_INFO_ROLLING_BACKING_WRAP_COUNT_ARM) * 4); }
 
     /** Unsafe version of {@link #sType(int) sType}. */
     public static void nsType(long struct, int value) { memPutInt(struct + VkTensorRollingBackingCreateInfoARM.STYPE, value); }
@@ -254,13 +246,13 @@ public class VkTensorRollingBackingCreateInfoARM extends Struct<VkTensorRollingB
     public static void npNext(long struct, long value) { memPutAddress(struct + VkTensorRollingBackingCreateInfoARM.PNEXT, value); }
     /** Unsafe version of {@link #wraps(IntBuffer) wraps}. */
     public static void nwraps(long struct, IntBuffer value) {
-        if (CHECKS) { checkGT(value, VK_MAX_TENSOR_CREATE_INFO_ROLLING_BACKING_WRAP_COUNT_ARM); }
+        if (CHECKS) {
+            checkGT(value, VK_MAX_TENSOR_CREATE_INFO_ROLLING_BACKING_WRAP_COUNT_ARM);
+        }
         memCopy(memAddress(value), struct + VkTensorRollingBackingCreateInfoARM.WRAPS, value.remaining() * 4);
     }
     /** Unsafe version of {@link #wraps(int, int) wraps}. */
-    public static void nwraps(long struct, int index, int value) {
-        memPutInt(struct + VkTensorRollingBackingCreateInfoARM.WRAPS + check(index, VK_MAX_TENSOR_CREATE_INFO_ROLLING_BACKING_WRAP_COUNT_ARM) * 4, value);
-    }
+    public static void nwraps(long struct, int index, int value) { memPutInt(struct + VkTensorRollingBackingCreateInfoARM.WRAPS + check(index, VK_MAX_TENSOR_CREATE_INFO_ROLLING_BACKING_WRAP_COUNT_ARM) * 4, value); }
 
     // -----------------------------------
 
@@ -306,17 +298,13 @@ public class VkTensorRollingBackingCreateInfoARM extends Struct<VkTensorRollingB
         }
 
         /** @return the value of the {@code sType} field. */
-        @NativeType("VkStructureType")
-        public int sType() { return VkTensorRollingBackingCreateInfoARM.nsType(address()); }
+        public @NativeType("VkStructureType") int sType() { return VkTensorRollingBackingCreateInfoARM.nsType(address()); }
         /** @return the value of the {@code pNext} field. */
-        @NativeType("void const *")
-        public long pNext() { return VkTensorRollingBackingCreateInfoARM.npNext(address()); }
+        public @NativeType("void const *") long pNext() { return VkTensorRollingBackingCreateInfoARM.npNext(address()); }
         /** @return a {@link IntBuffer} view of the {@code wraps} field. */
-        @NativeType("uint32_t[VK_MAX_TENSOR_CREATE_INFO_ROLLING_BACKING_WRAP_COUNT_ARM]")
-        public IntBuffer wraps() { return VkTensorRollingBackingCreateInfoARM.nwraps(address()); }
+        public @NativeType("uint32_t[VK_MAX_TENSOR_CREATE_INFO_ROLLING_BACKING_WRAP_COUNT_ARM]") IntBuffer wraps() { return VkTensorRollingBackingCreateInfoARM.nwraps(address()); }
         /** @return the value at the specified index of the {@code wraps} field. */
-        @NativeType("uint32_t")
-        public int wraps(int index) { return VkTensorRollingBackingCreateInfoARM.nwraps(address(), index); }
+        public @NativeType("uint32_t") int wraps(int index) { return VkTensorRollingBackingCreateInfoARM.nwraps(address(), index); }
 
         /** Sets the specified value to the {@code sType} field. */
         public VkTensorRollingBackingCreateInfoARM.Buffer sType(@NativeType("VkStructureType") int value) { VkTensorRollingBackingCreateInfoARM.nsType(address(), value); return this; }

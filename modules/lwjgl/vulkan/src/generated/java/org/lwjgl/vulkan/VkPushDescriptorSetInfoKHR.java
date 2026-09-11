@@ -12,9 +12,7 @@ import java.nio.*;
 import org.lwjgl.*;
 import org.lwjgl.system.*;
 
-import static org.lwjgl.system.Checks.*;
 import static org.lwjgl.system.MemoryUtil.*;
-import static org.lwjgl.system.MemoryStack.*;
 
 /**
  * <pre><code>
@@ -87,7 +85,6 @@ public class VkPushDescriptorSetInfoKHR extends VkPushDescriptorSetInfo {
         layout(layout);
         set(set);
         pDescriptorWrites(pDescriptorWrites);
-
         return this;
     }
 
@@ -117,7 +114,7 @@ public class VkPushDescriptorSetInfoKHR extends VkPushDescriptorSetInfo {
 
     /** Returns a new {@code VkPushDescriptorSetInfoKHR} instance allocated with {@link BufferUtils}. */
     public static VkPushDescriptorSetInfoKHR create() {
-        ByteBuffer container = BufferUtils.createByteBuffer(SIZEOF);
+        var container = BufferUtils.createByteBuffer(SIZEOF);
         return new VkPushDescriptorSetInfoKHR(memAddress(container), container);
     }
 
@@ -155,7 +152,7 @@ public class VkPushDescriptorSetInfoKHR extends VkPushDescriptorSetInfo {
      * @param capacity the buffer capacity
      */
     public static VkPushDescriptorSetInfoKHR.Buffer create(int capacity) {
-        ByteBuffer container = __create(capacity, SIZEOF);
+        var container = __create(capacity, SIZEOF);
         return new Buffer(memAddress(container), container, -1, 0, capacity, capacity);
     }
 

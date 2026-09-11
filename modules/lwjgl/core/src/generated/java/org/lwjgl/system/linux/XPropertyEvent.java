@@ -14,7 +14,6 @@ import org.lwjgl.system.*;
 
 import static org.lwjgl.system.Checks.*;
 import static org.lwjgl.system.MemoryUtil.*;
-import static org.lwjgl.system.MemoryStack.*;
 
 /**
  * <pre>{@code
@@ -49,7 +48,7 @@ public class XPropertyEvent extends Struct<XPropertyEvent> implements NativeReso
         STATE;
 
     static {
-        Layout layout = __struct(
+        var layout = __struct(
             __member(4),
             __member(CLONG_SIZE),
             __member(4),
@@ -89,7 +88,8 @@ public class XPropertyEvent extends Struct<XPropertyEvent> implements NativeReso
      * <p>The created instance holds a strong reference to the container object.</p>
      */
     public XPropertyEvent(ByteBuffer container) {
-        super(memAddress(container), __checkContainer(container, SIZEOF));
+        __checkContainer(container, SIZEOF);
+        super(memAddress(container), container);
     }
 
     @Override
@@ -98,23 +98,17 @@ public class XPropertyEvent extends Struct<XPropertyEvent> implements NativeReso
     /** @return the value of the {@code type} field. */
     public int type() { return ntype(address()); }
     /** @return the value of the {@code serial} field. */
-    @NativeType("unsigned long")
-    public long serial() { return nserial(address()); }
+    public @NativeType("unsigned long") long serial() { return nserial(address()); }
     /** @return the value of the {@code send_event} field. */
-    @NativeType("Bool")
-    public boolean send_event() { return nsend_event(address()) != 0; }
+    public @NativeType("Bool") boolean send_event() { return nsend_event(address()) != 0; }
     /** @return the value of the {@code display} field. */
-    @NativeType("Display *")
-    public long display() { return ndisplay(address()); }
+    public @NativeType("Display *") long display() { return ndisplay(address()); }
     /** @return the value of the {@code window} field. */
-    @NativeType("Window")
-    public long window() { return nwindow(address()); }
+    public @NativeType("Window") long window() { return nwindow(address()); }
     /** @return the value of the {@code atom} field. */
-    @NativeType("Atom")
-    public long atom() { return natom(address()); }
+    public @NativeType("Atom") long atom() { return natom(address()); }
     /** @return the value of the {@code time} field. */
-    @NativeType("Time")
-    public long time() { return ntime(address()); }
+    public @NativeType("Time") long time() { return ntime(address()); }
     /** @return the value of the {@code state} field. */
     public int state() { return nstate(address()); }
 
@@ -154,7 +148,6 @@ public class XPropertyEvent extends Struct<XPropertyEvent> implements NativeReso
         atom(atom);
         time(time);
         state(state);
-
         return this;
     }
 
@@ -184,7 +177,7 @@ public class XPropertyEvent extends Struct<XPropertyEvent> implements NativeReso
 
     /** Returns a new {@code XPropertyEvent} instance allocated with {@link BufferUtils}. */
     public static XPropertyEvent create() {
-        ByteBuffer container = BufferUtils.createByteBuffer(SIZEOF);
+        var container = BufferUtils.createByteBuffer(SIZEOF);
         return new XPropertyEvent(memAddress(container), container);
     }
 
@@ -222,7 +215,7 @@ public class XPropertyEvent extends Struct<XPropertyEvent> implements NativeReso
      * @param capacity the buffer capacity
      */
     public static XPropertyEvent.Buffer create(int capacity) {
-        ByteBuffer container = __create(capacity, SIZEOF);
+        var container = __create(capacity, SIZEOF);
         return new Buffer(memAddress(container), container, -1, 0, capacity, capacity);
     }
 
@@ -281,21 +274,21 @@ public class XPropertyEvent extends Struct<XPropertyEvent> implements NativeReso
 
     // -----------------------------------
 
-    /** Unsafe version of {@link #type}. */
+    /** Unsafe version of {@link #type() type}. */
     public static int ntype(long struct) { return memGetInt(struct + XPropertyEvent.TYPE); }
-    /** Unsafe version of {@link #serial}. */
-    public static long nserial(long struct) { return memGetCLong(struct + XPropertyEvent.SERIAL); }
-    /** Unsafe version of {@link #send_event}. */
+    /** Unsafe version of {@link #serial() serial}. */
+    public static long nserial(long struct) { return memGetCULong(struct + XPropertyEvent.SERIAL); }
+    /** Unsafe version of {@link #send_event() send_event}. */
     public static int nsend_event(long struct) { return memGetInt(struct + XPropertyEvent.SEND_EVENT); }
-    /** Unsafe version of {@link #display}. */
+    /** Unsafe version of {@link #display() display}. */
     public static long ndisplay(long struct) { return memGetAddress(struct + XPropertyEvent.DISPLAY); }
-    /** Unsafe version of {@link #window}. */
-    public static long nwindow(long struct) { return memGetCLong(struct + XPropertyEvent.WINDOW); }
-    /** Unsafe version of {@link #atom}. */
-    public static long natom(long struct) { return memGetCLong(struct + XPropertyEvent.ATOM); }
-    /** Unsafe version of {@link #time}. */
-    public static long ntime(long struct) { return memGetCLong(struct + XPropertyEvent.TIME); }
-    /** Unsafe version of {@link #state}. */
+    /** Unsafe version of {@link #window() window}. */
+    public static long nwindow(long struct) { return memGetCULong(struct + XPropertyEvent.WINDOW); }
+    /** Unsafe version of {@link #atom() atom}. */
+    public static long natom(long struct) { return memGetCULong(struct + XPropertyEvent.ATOM); }
+    /** Unsafe version of {@link #time() time}. */
+    public static long ntime(long struct) { return memGetCULong(struct + XPropertyEvent.TIME); }
+    /** Unsafe version of {@link #state() state}. */
     public static int nstate(long struct) { return memGetInt(struct + XPropertyEvent.STATE); }
 
     /** Unsafe version of {@link #type(int) type}. */
@@ -370,23 +363,17 @@ public class XPropertyEvent extends Struct<XPropertyEvent> implements NativeReso
         /** @return the value of the {@code type} field. */
         public int type() { return XPropertyEvent.ntype(address()); }
         /** @return the value of the {@code serial} field. */
-        @NativeType("unsigned long")
-        public long serial() { return XPropertyEvent.nserial(address()); }
+        public @NativeType("unsigned long") long serial() { return XPropertyEvent.nserial(address()); }
         /** @return the value of the {@code send_event} field. */
-        @NativeType("Bool")
-        public boolean send_event() { return XPropertyEvent.nsend_event(address()) != 0; }
+        public @NativeType("Bool") boolean send_event() { return XPropertyEvent.nsend_event(address()) != 0; }
         /** @return the value of the {@code display} field. */
-        @NativeType("Display *")
-        public long display() { return XPropertyEvent.ndisplay(address()); }
+        public @NativeType("Display *") long display() { return XPropertyEvent.ndisplay(address()); }
         /** @return the value of the {@code window} field. */
-        @NativeType("Window")
-        public long window() { return XPropertyEvent.nwindow(address()); }
+        public @NativeType("Window") long window() { return XPropertyEvent.nwindow(address()); }
         /** @return the value of the {@code atom} field. */
-        @NativeType("Atom")
-        public long atom() { return XPropertyEvent.natom(address()); }
+        public @NativeType("Atom") long atom() { return XPropertyEvent.natom(address()); }
         /** @return the value of the {@code time} field. */
-        @NativeType("Time")
-        public long time() { return XPropertyEvent.ntime(address()); }
+        public @NativeType("Time") long time() { return XPropertyEvent.ntime(address()); }
         /** @return the value of the {@code state} field. */
         public int state() { return XPropertyEvent.nstate(address()); }
 

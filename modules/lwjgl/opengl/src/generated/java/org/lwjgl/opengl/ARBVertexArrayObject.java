@@ -56,27 +56,15 @@ public class ARBVertexArrayObject {
     }
 
     /** {@code void glGenVertexArrays(GLsizei n, GLuint * arrays)} */
-    @NativeType("void")
-    public static int glGenVertexArrays() {
+    public static @NativeType("void") int glGenVertexArrays() {
         return GL30C.glGenVertexArrays();
     }
 
     // --- [ glIsVertexArray ] ---
 
     /** {@code GLboolean glIsVertexArray(GLuint array)} */
-    @NativeType("GLboolean")
-    public static boolean glIsVertexArray(@NativeType("GLuint") int array) {
+    public static @NativeType("GLboolean") boolean glIsVertexArray(@NativeType("GLuint") int array) {
         return GL30C.glIsVertexArray(array);
-    }
-
-    /** {@code void glDeleteVertexArrays(GLsizei n, GLuint const * arrays)} */
-    public static void glDeleteVertexArrays(@NativeType("GLuint const *") int[] arrays) {
-        GL30C.glDeleteVertexArrays(arrays);
-    }
-
-    /** {@code void glGenVertexArrays(GLsizei n, GLuint * arrays)} */
-    public static void glGenVertexArrays(@NativeType("GLuint *") int[] arrays) {
-        GL30C.glGenVertexArrays(arrays);
     }
 
 }

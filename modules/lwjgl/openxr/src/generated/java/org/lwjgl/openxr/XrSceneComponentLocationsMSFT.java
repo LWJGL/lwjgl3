@@ -13,7 +13,6 @@ import org.lwjgl.*;
 import org.lwjgl.system.*;
 
 import static org.lwjgl.system.MemoryUtil.*;
-import static org.lwjgl.system.MemoryStack.*;
 
 /**
  * <pre><code>
@@ -40,7 +39,7 @@ public class XrSceneComponentLocationsMSFT extends Struct<XrSceneComponentLocati
         LOCATIONS;
 
     static {
-        Layout layout = __struct(
+        var layout = __struct(
             __member(4),
             __member(POINTER_SIZE),
             __member(4),
@@ -72,24 +71,21 @@ public class XrSceneComponentLocationsMSFT extends Struct<XrSceneComponentLocati
      * <p>The created instance holds a strong reference to the container object.</p>
      */
     public XrSceneComponentLocationsMSFT(ByteBuffer container) {
-        super(memAddress(container), __checkContainer(container, SIZEOF));
+        __checkContainer(container, SIZEOF);
+        super(memAddress(container), container);
     }
 
     @Override
     public int sizeof() { return SIZEOF; }
 
     /** @return the value of the {@code type} field. */
-    @NativeType("XrStructureType")
-    public int type() { return ntype(address()); }
+    public @NativeType("XrStructureType") int type() { return ntype(address()); }
     /** @return the value of the {@code next} field. */
-    @NativeType("void *")
-    public long next() { return nnext(address()); }
+    public @NativeType("void *") long next() { return nnext(address()); }
     /** @return the value of the {@code locationCount} field. */
-    @NativeType("uint32_t")
-    public int locationCount() { return nlocationCount(address()); }
+    public @NativeType("uint32_t") int locationCount() { return nlocationCount(address()); }
     /** @return a {@link XrSceneComponentLocationMSFT.Buffer} view of the struct array pointed to by the {@code locations} field. */
-    @NativeType("XrSceneComponentLocationMSFT *")
-    public XrSceneComponentLocationMSFT.@Nullable Buffer locations() { return nlocations(address()); }
+    public @NativeType("XrSceneComponentLocationMSFT *") XrSceneComponentLocationMSFT.@Nullable Buffer locations() { return nlocations(address()); }
 
     /** Sets the specified value to the {@code type} field. */
     public XrSceneComponentLocationsMSFT type(@NativeType("XrStructureType") int value) { ntype(address(), value); return this; }
@@ -113,7 +109,6 @@ public class XrSceneComponentLocationsMSFT extends Struct<XrSceneComponentLocati
         next(next);
         locationCount(locationCount);
         locations(locations);
-
         return this;
     }
 
@@ -143,7 +138,7 @@ public class XrSceneComponentLocationsMSFT extends Struct<XrSceneComponentLocati
 
     /** Returns a new {@code XrSceneComponentLocationsMSFT} instance allocated with {@link BufferUtils}. */
     public static XrSceneComponentLocationsMSFT create() {
-        ByteBuffer container = BufferUtils.createByteBuffer(SIZEOF);
+        var container = BufferUtils.createByteBuffer(SIZEOF);
         return new XrSceneComponentLocationsMSFT(memAddress(container), container);
     }
 
@@ -181,7 +176,7 @@ public class XrSceneComponentLocationsMSFT extends Struct<XrSceneComponentLocati
      * @param capacity the buffer capacity
      */
     public static XrSceneComponentLocationsMSFT.Buffer create(int capacity) {
-        ByteBuffer container = __create(capacity, SIZEOF);
+        var container = __create(capacity, SIZEOF);
         return new Buffer(memAddress(container), container, -1, 0, capacity, capacity);
     }
 
@@ -240,13 +235,13 @@ public class XrSceneComponentLocationsMSFT extends Struct<XrSceneComponentLocati
 
     // -----------------------------------
 
-    /** Unsafe version of {@link #type}. */
+    /** Unsafe version of {@link #type() type}. */
     public static int ntype(long struct) { return memGetInt(struct + XrSceneComponentLocationsMSFT.TYPE); }
-    /** Unsafe version of {@link #next}. */
+    /** Unsafe version of {@link #next() next}. */
     public static long nnext(long struct) { return memGetAddress(struct + XrSceneComponentLocationsMSFT.NEXT); }
-    /** Unsafe version of {@link #locationCount}. */
+    /** Unsafe version of {@link #locationCount() locationCount}. */
     public static int nlocationCount(long struct) { return memGetInt(struct + XrSceneComponentLocationsMSFT.LOCATIONCOUNT); }
-    /** Unsafe version of {@link #locations}. */
+    /** Unsafe version of {@link #locations() locations}. */
     public static XrSceneComponentLocationMSFT.@Nullable Buffer nlocations(long struct) { return XrSceneComponentLocationMSFT.createSafe(memGetAddress(struct + XrSceneComponentLocationsMSFT.LOCATIONS), nlocationCount(struct)); }
 
     /** Unsafe version of {@link #type(int) type}. */
@@ -256,7 +251,12 @@ public class XrSceneComponentLocationsMSFT extends Struct<XrSceneComponentLocati
     /** Sets the specified value to the {@code locationCount} field of the specified {@code struct}. */
     public static void nlocationCount(long struct, int value) { memPutInt(struct + XrSceneComponentLocationsMSFT.LOCATIONCOUNT, value); }
     /** Unsafe version of {@link #locations(XrSceneComponentLocationMSFT.Buffer) locations}. */
-    public static void nlocations(long struct, XrSceneComponentLocationMSFT.@Nullable Buffer value) { memPutAddress(struct + XrSceneComponentLocationsMSFT.LOCATIONS, memAddressSafe(value)); if (value != null) { nlocationCount(struct, value.remaining()); } }
+    public static void nlocations(long struct, XrSceneComponentLocationMSFT.@Nullable Buffer value) {
+        memPutAddress(struct + XrSceneComponentLocationsMSFT.LOCATIONS, memAddressSafe(value));
+        if (value != null) {
+            nlocationCount(struct, value.remaining());
+        }
+    }
 
     // -----------------------------------
 
@@ -302,17 +302,13 @@ public class XrSceneComponentLocationsMSFT extends Struct<XrSceneComponentLocati
         }
 
         /** @return the value of the {@code type} field. */
-        @NativeType("XrStructureType")
-        public int type() { return XrSceneComponentLocationsMSFT.ntype(address()); }
+        public @NativeType("XrStructureType") int type() { return XrSceneComponentLocationsMSFT.ntype(address()); }
         /** @return the value of the {@code next} field. */
-        @NativeType("void *")
-        public long next() { return XrSceneComponentLocationsMSFT.nnext(address()); }
+        public @NativeType("void *") long next() { return XrSceneComponentLocationsMSFT.nnext(address()); }
         /** @return the value of the {@code locationCount} field. */
-        @NativeType("uint32_t")
-        public int locationCount() { return XrSceneComponentLocationsMSFT.nlocationCount(address()); }
+        public @NativeType("uint32_t") int locationCount() { return XrSceneComponentLocationsMSFT.nlocationCount(address()); }
         /** @return a {@link XrSceneComponentLocationMSFT.Buffer} view of the struct array pointed to by the {@code locations} field. */
-        @NativeType("XrSceneComponentLocationMSFT *")
-        public XrSceneComponentLocationMSFT.@Nullable Buffer locations() { return XrSceneComponentLocationsMSFT.nlocations(address()); }
+        public @NativeType("XrSceneComponentLocationMSFT *") XrSceneComponentLocationMSFT.@Nullable Buffer locations() { return XrSceneComponentLocationsMSFT.nlocations(address()); }
 
         /** Sets the specified value to the {@code type} field. */
         public XrSceneComponentLocationsMSFT.Buffer type(@NativeType("XrStructureType") int value) { XrSceneComponentLocationsMSFT.ntype(address(), value); return this; }

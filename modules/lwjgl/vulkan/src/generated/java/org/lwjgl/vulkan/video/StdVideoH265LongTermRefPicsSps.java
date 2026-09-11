@@ -14,8 +14,6 @@ import org.lwjgl.system.*;
 
 import static org.lwjgl.system.Checks.*;
 import static org.lwjgl.system.MemoryUtil.*;
-import static org.lwjgl.system.MemoryStack.*;
-
 import static org.lwjgl.vulkan.video.STDVulkanVideoCodecH265.*;
 
 /**
@@ -39,7 +37,7 @@ public class StdVideoH265LongTermRefPicsSps extends Struct<StdVideoH265LongTermR
         LT_REF_PIC_POC_LSB_SPS;
 
     static {
-        Layout layout = __struct(
+        var layout = __struct(
             __member(4),
             __array(4, STD_VIDEO_H265_MAX_LONG_TERM_REF_PICS_SPS)
         );
@@ -67,21 +65,19 @@ public class StdVideoH265LongTermRefPicsSps extends Struct<StdVideoH265LongTermR
      * <p>The created instance holds a strong reference to the container object.</p>
      */
     public StdVideoH265LongTermRefPicsSps(ByteBuffer container) {
-        super(memAddress(container), __checkContainer(container, SIZEOF));
+        __checkContainer(container, SIZEOF);
+        super(memAddress(container), container);
     }
 
     @Override
     public int sizeof() { return SIZEOF; }
 
     /** @return the value of the {@code used_by_curr_pic_lt_sps_flag} field. */
-    @NativeType("uint32_t")
-    public int used_by_curr_pic_lt_sps_flag() { return nused_by_curr_pic_lt_sps_flag(address()); }
+    public @NativeType("uint32_t") int used_by_curr_pic_lt_sps_flag() { return nused_by_curr_pic_lt_sps_flag(address()); }
     /** @return a {@link IntBuffer} view of the {@code lt_ref_pic_poc_lsb_sps} field. */
-    @NativeType("uint32_t[STD_VIDEO_H265_MAX_LONG_TERM_REF_PICS_SPS]")
-    public IntBuffer lt_ref_pic_poc_lsb_sps() { return nlt_ref_pic_poc_lsb_sps(address()); }
+    public @NativeType("uint32_t[STD_VIDEO_H265_MAX_LONG_TERM_REF_PICS_SPS]") IntBuffer lt_ref_pic_poc_lsb_sps() { return nlt_ref_pic_poc_lsb_sps(address()); }
     /** @return the value at the specified index of the {@code lt_ref_pic_poc_lsb_sps} field. */
-    @NativeType("uint32_t")
-    public int lt_ref_pic_poc_lsb_sps(int index) { return nlt_ref_pic_poc_lsb_sps(address(), index); }
+    public @NativeType("uint32_t") int lt_ref_pic_poc_lsb_sps(int index) { return nlt_ref_pic_poc_lsb_sps(address(), index); }
 
     /** Sets the specified value to the {@code used_by_curr_pic_lt_sps_flag} field. */
     public StdVideoH265LongTermRefPicsSps used_by_curr_pic_lt_sps_flag(@NativeType("uint32_t") int value) { nused_by_curr_pic_lt_sps_flag(address(), value); return this; }
@@ -97,7 +93,6 @@ public class StdVideoH265LongTermRefPicsSps extends Struct<StdVideoH265LongTermR
     ) {
         used_by_curr_pic_lt_sps_flag(used_by_curr_pic_lt_sps_flag);
         lt_ref_pic_poc_lsb_sps(lt_ref_pic_poc_lsb_sps);
-
         return this;
     }
 
@@ -127,7 +122,7 @@ public class StdVideoH265LongTermRefPicsSps extends Struct<StdVideoH265LongTermR
 
     /** Returns a new {@code StdVideoH265LongTermRefPicsSps} instance allocated with {@link BufferUtils}. */
     public static StdVideoH265LongTermRefPicsSps create() {
-        ByteBuffer container = BufferUtils.createByteBuffer(SIZEOF);
+        var container = BufferUtils.createByteBuffer(SIZEOF);
         return new StdVideoH265LongTermRefPicsSps(memAddress(container), container);
     }
 
@@ -165,7 +160,7 @@ public class StdVideoH265LongTermRefPicsSps extends Struct<StdVideoH265LongTermR
      * @param capacity the buffer capacity
      */
     public static StdVideoH265LongTermRefPicsSps.Buffer create(int capacity) {
-        ByteBuffer container = __create(capacity, SIZEOF);
+        var container = __create(capacity, SIZEOF);
         return new Buffer(memAddress(container), container, -1, 0, capacity, capacity);
     }
 
@@ -224,26 +219,24 @@ public class StdVideoH265LongTermRefPicsSps extends Struct<StdVideoH265LongTermR
 
     // -----------------------------------
 
-    /** Unsafe version of {@link #used_by_curr_pic_lt_sps_flag}. */
+    /** Unsafe version of {@link #used_by_curr_pic_lt_sps_flag() used_by_curr_pic_lt_sps_flag}. */
     public static int nused_by_curr_pic_lt_sps_flag(long struct) { return memGetInt(struct + StdVideoH265LongTermRefPicsSps.USED_BY_CURR_PIC_LT_SPS_FLAG); }
-    /** Unsafe version of {@link #lt_ref_pic_poc_lsb_sps}. */
+    /** Unsafe version of {@link #lt_ref_pic_poc_lsb_sps() lt_ref_pic_poc_lsb_sps}. */
     public static IntBuffer nlt_ref_pic_poc_lsb_sps(long struct) { return memIntBuffer(struct + StdVideoH265LongTermRefPicsSps.LT_REF_PIC_POC_LSB_SPS, STD_VIDEO_H265_MAX_LONG_TERM_REF_PICS_SPS); }
     /** Unsafe version of {@link #lt_ref_pic_poc_lsb_sps(int) lt_ref_pic_poc_lsb_sps}. */
-    public static int nlt_ref_pic_poc_lsb_sps(long struct, int index) {
-        return memGetInt(struct + StdVideoH265LongTermRefPicsSps.LT_REF_PIC_POC_LSB_SPS + check(index, STD_VIDEO_H265_MAX_LONG_TERM_REF_PICS_SPS) * 4);
-    }
+    public static int nlt_ref_pic_poc_lsb_sps(long struct, int index) { return memGetInt(struct + StdVideoH265LongTermRefPicsSps.LT_REF_PIC_POC_LSB_SPS + check(index, STD_VIDEO_H265_MAX_LONG_TERM_REF_PICS_SPS) * 4); }
 
     /** Unsafe version of {@link #used_by_curr_pic_lt_sps_flag(int) used_by_curr_pic_lt_sps_flag}. */
     public static void nused_by_curr_pic_lt_sps_flag(long struct, int value) { memPutInt(struct + StdVideoH265LongTermRefPicsSps.USED_BY_CURR_PIC_LT_SPS_FLAG, value); }
     /** Unsafe version of {@link #lt_ref_pic_poc_lsb_sps(IntBuffer) lt_ref_pic_poc_lsb_sps}. */
     public static void nlt_ref_pic_poc_lsb_sps(long struct, IntBuffer value) {
-        if (CHECKS) { checkGT(value, STD_VIDEO_H265_MAX_LONG_TERM_REF_PICS_SPS); }
+        if (CHECKS) {
+            checkGT(value, STD_VIDEO_H265_MAX_LONG_TERM_REF_PICS_SPS);
+        }
         memCopy(memAddress(value), struct + StdVideoH265LongTermRefPicsSps.LT_REF_PIC_POC_LSB_SPS, value.remaining() * 4);
     }
     /** Unsafe version of {@link #lt_ref_pic_poc_lsb_sps(int, int) lt_ref_pic_poc_lsb_sps}. */
-    public static void nlt_ref_pic_poc_lsb_sps(long struct, int index, int value) {
-        memPutInt(struct + StdVideoH265LongTermRefPicsSps.LT_REF_PIC_POC_LSB_SPS + check(index, STD_VIDEO_H265_MAX_LONG_TERM_REF_PICS_SPS) * 4, value);
-    }
+    public static void nlt_ref_pic_poc_lsb_sps(long struct, int index, int value) { memPutInt(struct + StdVideoH265LongTermRefPicsSps.LT_REF_PIC_POC_LSB_SPS + check(index, STD_VIDEO_H265_MAX_LONG_TERM_REF_PICS_SPS) * 4, value); }
 
     // -----------------------------------
 
@@ -289,14 +282,11 @@ public class StdVideoH265LongTermRefPicsSps extends Struct<StdVideoH265LongTermR
         }
 
         /** @return the value of the {@code used_by_curr_pic_lt_sps_flag} field. */
-        @NativeType("uint32_t")
-        public int used_by_curr_pic_lt_sps_flag() { return StdVideoH265LongTermRefPicsSps.nused_by_curr_pic_lt_sps_flag(address()); }
+        public @NativeType("uint32_t") int used_by_curr_pic_lt_sps_flag() { return StdVideoH265LongTermRefPicsSps.nused_by_curr_pic_lt_sps_flag(address()); }
         /** @return a {@link IntBuffer} view of the {@code lt_ref_pic_poc_lsb_sps} field. */
-        @NativeType("uint32_t[STD_VIDEO_H265_MAX_LONG_TERM_REF_PICS_SPS]")
-        public IntBuffer lt_ref_pic_poc_lsb_sps() { return StdVideoH265LongTermRefPicsSps.nlt_ref_pic_poc_lsb_sps(address()); }
+        public @NativeType("uint32_t[STD_VIDEO_H265_MAX_LONG_TERM_REF_PICS_SPS]") IntBuffer lt_ref_pic_poc_lsb_sps() { return StdVideoH265LongTermRefPicsSps.nlt_ref_pic_poc_lsb_sps(address()); }
         /** @return the value at the specified index of the {@code lt_ref_pic_poc_lsb_sps} field. */
-        @NativeType("uint32_t")
-        public int lt_ref_pic_poc_lsb_sps(int index) { return StdVideoH265LongTermRefPicsSps.nlt_ref_pic_poc_lsb_sps(address(), index); }
+        public @NativeType("uint32_t") int lt_ref_pic_poc_lsb_sps(int index) { return StdVideoH265LongTermRefPicsSps.nlt_ref_pic_poc_lsb_sps(address(), index); }
 
         /** Sets the specified value to the {@code used_by_curr_pic_lt_sps_flag} field. */
         public StdVideoH265LongTermRefPicsSps.Buffer used_by_curr_pic_lt_sps_flag(@NativeType("uint32_t") int value) { StdVideoH265LongTermRefPicsSps.nused_by_curr_pic_lt_sps_flag(address(), value); return this; }

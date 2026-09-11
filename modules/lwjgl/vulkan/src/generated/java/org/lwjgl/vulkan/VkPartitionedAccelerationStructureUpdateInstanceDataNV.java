@@ -13,7 +13,6 @@ import org.lwjgl.*;
 import org.lwjgl.system.*;
 
 import static org.lwjgl.system.MemoryUtil.*;
-import static org.lwjgl.system.MemoryStack.*;
 
 /**
  * <pre>{@code
@@ -38,7 +37,7 @@ public class VkPartitionedAccelerationStructureUpdateInstanceDataNV extends Stru
         ACCELERATIONSTRUCTURE;
 
     static {
-        Layout layout = __struct(
+        var layout = __struct(
             __member(4),
             __member(4),
             __member(8)
@@ -68,21 +67,19 @@ public class VkPartitionedAccelerationStructureUpdateInstanceDataNV extends Stru
      * <p>The created instance holds a strong reference to the container object.</p>
      */
     public VkPartitionedAccelerationStructureUpdateInstanceDataNV(ByteBuffer container) {
-        super(memAddress(container), __checkContainer(container, SIZEOF));
+        __checkContainer(container, SIZEOF);
+        super(memAddress(container), container);
     }
 
     @Override
     public int sizeof() { return SIZEOF; }
 
     /** @return the value of the {@code instanceIndex} field. */
-    @NativeType("uint32_t")
-    public int instanceIndex() { return ninstanceIndex(address()); }
+    public @NativeType("uint32_t") int instanceIndex() { return ninstanceIndex(address()); }
     /** @return the value of the {@code instanceContributionToHitGroupIndex} field. */
-    @NativeType("uint32_t")
-    public int instanceContributionToHitGroupIndex() { return ninstanceContributionToHitGroupIndex(address()); }
+    public @NativeType("uint32_t") int instanceContributionToHitGroupIndex() { return ninstanceContributionToHitGroupIndex(address()); }
     /** @return the value of the {@code accelerationStructure} field. */
-    @NativeType("VkDeviceAddress")
-    public long accelerationStructure() { return naccelerationStructure(address()); }
+    public @NativeType("VkDeviceAddress") long accelerationStructure() { return naccelerationStructure(address()); }
 
     /** Sets the specified value to the {@code instanceIndex} field. */
     public VkPartitionedAccelerationStructureUpdateInstanceDataNV instanceIndex(@NativeType("uint32_t") int value) { ninstanceIndex(address(), value); return this; }
@@ -100,7 +97,6 @@ public class VkPartitionedAccelerationStructureUpdateInstanceDataNV extends Stru
         instanceIndex(instanceIndex);
         instanceContributionToHitGroupIndex(instanceContributionToHitGroupIndex);
         accelerationStructure(accelerationStructure);
-
         return this;
     }
 
@@ -130,7 +126,7 @@ public class VkPartitionedAccelerationStructureUpdateInstanceDataNV extends Stru
 
     /** Returns a new {@code VkPartitionedAccelerationStructureUpdateInstanceDataNV} instance allocated with {@link BufferUtils}. */
     public static VkPartitionedAccelerationStructureUpdateInstanceDataNV create() {
-        ByteBuffer container = BufferUtils.createByteBuffer(SIZEOF);
+        var container = BufferUtils.createByteBuffer(SIZEOF);
         return new VkPartitionedAccelerationStructureUpdateInstanceDataNV(memAddress(container), container);
     }
 
@@ -168,7 +164,7 @@ public class VkPartitionedAccelerationStructureUpdateInstanceDataNV extends Stru
      * @param capacity the buffer capacity
      */
     public static VkPartitionedAccelerationStructureUpdateInstanceDataNV.Buffer create(int capacity) {
-        ByteBuffer container = __create(capacity, SIZEOF);
+        var container = __create(capacity, SIZEOF);
         return new Buffer(memAddress(container), container, -1, 0, capacity, capacity);
     }
 
@@ -227,11 +223,11 @@ public class VkPartitionedAccelerationStructureUpdateInstanceDataNV extends Stru
 
     // -----------------------------------
 
-    /** Unsafe version of {@link #instanceIndex}. */
+    /** Unsafe version of {@link #instanceIndex() instanceIndex}. */
     public static int ninstanceIndex(long struct) { return memGetInt(struct + VkPartitionedAccelerationStructureUpdateInstanceDataNV.INSTANCEINDEX); }
-    /** Unsafe version of {@link #instanceContributionToHitGroupIndex}. */
+    /** Unsafe version of {@link #instanceContributionToHitGroupIndex() instanceContributionToHitGroupIndex}. */
     public static int ninstanceContributionToHitGroupIndex(long struct) { return memGetInt(struct + VkPartitionedAccelerationStructureUpdateInstanceDataNV.INSTANCECONTRIBUTIONTOHITGROUPINDEX); }
-    /** Unsafe version of {@link #accelerationStructure}. */
+    /** Unsafe version of {@link #accelerationStructure() accelerationStructure}. */
     public static long naccelerationStructure(long struct) { return memGetLong(struct + VkPartitionedAccelerationStructureUpdateInstanceDataNV.ACCELERATIONSTRUCTURE); }
 
     /** Unsafe version of {@link #instanceIndex(int) instanceIndex}. */
@@ -285,14 +281,11 @@ public class VkPartitionedAccelerationStructureUpdateInstanceDataNV extends Stru
         }
 
         /** @return the value of the {@code instanceIndex} field. */
-        @NativeType("uint32_t")
-        public int instanceIndex() { return VkPartitionedAccelerationStructureUpdateInstanceDataNV.ninstanceIndex(address()); }
+        public @NativeType("uint32_t") int instanceIndex() { return VkPartitionedAccelerationStructureUpdateInstanceDataNV.ninstanceIndex(address()); }
         /** @return the value of the {@code instanceContributionToHitGroupIndex} field. */
-        @NativeType("uint32_t")
-        public int instanceContributionToHitGroupIndex() { return VkPartitionedAccelerationStructureUpdateInstanceDataNV.ninstanceContributionToHitGroupIndex(address()); }
+        public @NativeType("uint32_t") int instanceContributionToHitGroupIndex() { return VkPartitionedAccelerationStructureUpdateInstanceDataNV.ninstanceContributionToHitGroupIndex(address()); }
         /** @return the value of the {@code accelerationStructure} field. */
-        @NativeType("VkDeviceAddress")
-        public long accelerationStructure() { return VkPartitionedAccelerationStructureUpdateInstanceDataNV.naccelerationStructure(address()); }
+        public @NativeType("VkDeviceAddress") long accelerationStructure() { return VkPartitionedAccelerationStructureUpdateInstanceDataNV.naccelerationStructure(address()); }
 
         /** Sets the specified value to the {@code instanceIndex} field. */
         public VkPartitionedAccelerationStructureUpdateInstanceDataNV.Buffer instanceIndex(@NativeType("uint32_t") int value) { VkPartitionedAccelerationStructureUpdateInstanceDataNV.ninstanceIndex(address(), value); return this; }

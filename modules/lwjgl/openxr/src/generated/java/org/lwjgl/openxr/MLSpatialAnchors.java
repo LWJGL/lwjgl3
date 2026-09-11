@@ -5,15 +5,27 @@
  */
 package org.lwjgl.openxr;
 
+import java.lang.foreign.*;
 import java.nio.*;
 
 import org.lwjgl.system.*;
+import org.lwjgl.system.ffm.*;
 
 import static org.lwjgl.system.Checks.*;
-import static org.lwjgl.system.JNI.*;
 import static org.lwjgl.system.MemoryUtil.*;
+import static org.lwjgl.system.ffm.FFM.*;
 
 public class MLSpatialAnchors {
+
+    public static final Binding $ = ffmGenerate(Binding.class, XR.LIBRARY_CONFIG);
+
+    @FFMFunctionAddress
+    @FFMPrefix("xr")
+    public interface Binding {
+        int CreateSpatialAnchorsAsyncML(MemorySegment __functionAddress, @FFMPointer long session, @FFMPointer long createInfo, @FFMPointer long future);
+        int CreateSpatialAnchorsCompleteML(MemorySegment __functionAddress, @FFMPointer long session, long future, @FFMPointer long completion);
+        int GetSpatialAnchorStateML(MemorySegment __functionAddress, @FFMPointer long anchor, @FFMPointer long state);
+    }
 
     public static final int XR_ML_spatial_anchors_SPEC_VERSION = 1;
 
@@ -43,16 +55,12 @@ public class MLSpatialAnchors {
 
     /** {@code XrResult xrCreateSpatialAnchorsAsyncML(XrSession session, XrSpatialAnchorsCreateInfoBaseHeaderML const * createInfo, XrFutureEXT * future)} */
     public static int nxrCreateSpatialAnchorsAsyncML(XrSession session, long createInfo, long future) {
-        long __functionAddress = session.getCapabilities().xrCreateSpatialAnchorsAsyncML;
-        if (CHECKS) {
-            check(__functionAddress);
-        }
-        return callPPPI(session.address(), createInfo, future, __functionAddress);
+        var __functionAddress = session.capabilities().xrCreateSpatialAnchorsAsyncML;
+        return $.CreateSpatialAnchorsAsyncML(__functionAddress, session.address(), createInfo, future);
     }
 
     /** {@code XrResult xrCreateSpatialAnchorsAsyncML(XrSession session, XrSpatialAnchorsCreateInfoBaseHeaderML const * createInfo, XrFutureEXT * future)} */
-    @NativeType("XrResult")
-    public static int xrCreateSpatialAnchorsAsyncML(XrSession session, @NativeType("XrSpatialAnchorsCreateInfoBaseHeaderML const *") XrSpatialAnchorsCreateInfoBaseHeaderML createInfo, @NativeType("XrFutureEXT *") LongBuffer future) {
+    public static @NativeType("XrResult") int xrCreateSpatialAnchorsAsyncML(XrSession session, @NativeType("XrSpatialAnchorsCreateInfoBaseHeaderML const *") XrSpatialAnchorsCreateInfoBaseHeaderML createInfo, @NativeType("XrFutureEXT *") LongBuffer future) {
         if (CHECKS) {
             check(future, 1);
         }
@@ -63,16 +71,12 @@ public class MLSpatialAnchors {
 
     /** {@code XrResult xrCreateSpatialAnchorsCompleteML(XrSession session, XrFutureEXT future, XrCreateSpatialAnchorsCompletionML * completion)} */
     public static int nxrCreateSpatialAnchorsCompleteML(XrSession session, long future, long completion) {
-        long __functionAddress = session.getCapabilities().xrCreateSpatialAnchorsCompleteML;
-        if (CHECKS) {
-            check(__functionAddress);
-        }
-        return callPJPI(session.address(), future, completion, __functionAddress);
+        var __functionAddress = session.capabilities().xrCreateSpatialAnchorsCompleteML;
+        return $.CreateSpatialAnchorsCompleteML(__functionAddress, session.address(), future, completion);
     }
 
     /** {@code XrResult xrCreateSpatialAnchorsCompleteML(XrSession session, XrFutureEXT future, XrCreateSpatialAnchorsCompletionML * completion)} */
-    @NativeType("XrResult")
-    public static int xrCreateSpatialAnchorsCompleteML(XrSession session, @NativeType("XrFutureEXT") long future, @NativeType("XrCreateSpatialAnchorsCompletionML *") XrCreateSpatialAnchorsCompletionML completion) {
+    public static @NativeType("XrResult") int xrCreateSpatialAnchorsCompleteML(XrSession session, @NativeType("XrFutureEXT") long future, @NativeType("XrCreateSpatialAnchorsCompletionML *") XrCreateSpatialAnchorsCompletionML completion) {
         return nxrCreateSpatialAnchorsCompleteML(session, future, completion.address());
     }
 
@@ -80,16 +84,12 @@ public class MLSpatialAnchors {
 
     /** {@code XrResult xrGetSpatialAnchorStateML(XrSpace anchor, XrSpatialAnchorStateML * state)} */
     public static int nxrGetSpatialAnchorStateML(XrSpace anchor, long state) {
-        long __functionAddress = anchor.getCapabilities().xrGetSpatialAnchorStateML;
-        if (CHECKS) {
-            check(__functionAddress);
-        }
-        return callPPI(anchor.address(), state, __functionAddress);
+        var __functionAddress = anchor.capabilities().xrGetSpatialAnchorStateML;
+        return $.GetSpatialAnchorStateML(__functionAddress, anchor.address(), state);
     }
 
     /** {@code XrResult xrGetSpatialAnchorStateML(XrSpace anchor, XrSpatialAnchorStateML * state)} */
-    @NativeType("XrResult")
-    public static int xrGetSpatialAnchorStateML(XrSpace anchor, @NativeType("XrSpatialAnchorStateML *") XrSpatialAnchorStateML state) {
+    public static @NativeType("XrResult") int xrGetSpatialAnchorStateML(XrSpace anchor, @NativeType("XrSpatialAnchorStateML *") XrSpatialAnchorStateML state) {
         return nxrGetSpatialAnchorStateML(anchor, state.address());
     }
 

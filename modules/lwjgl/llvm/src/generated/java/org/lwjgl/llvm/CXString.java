@@ -11,9 +11,11 @@ import java.nio.*;
 
 import org.lwjgl.*;
 import org.lwjgl.system.*;
+import org.lwjgl.system.Struct;
+import org.lwjgl.system.ffm.*;
 
 import static org.lwjgl.system.MemoryUtil.*;
-import static org.lwjgl.system.MemoryStack.*;
+import static org.lwjgl.system.ffm.FFM.*;
 
 /**
  * <pre>{@code
@@ -36,7 +38,7 @@ public class CXString extends Struct<CXString> implements NativeResource {
         PRIVATE_FLAGS;
 
     static {
-        Layout layout = __struct(
+        var layout = __struct(
             __member(POINTER_SIZE),
             __member(4)
         );
@@ -47,6 +49,15 @@ public class CXString extends Struct<CXString> implements NativeResource {
         DATA = layout.offsetof(0);
         PRIVATE_FLAGS = layout.offsetof(1);
     }
+
+    /** Native layout model for by-value calls. */
+    public interface FFM {}
+
+    /** The FFM binder for this struct. */
+    public static final StructBinder<FFM> $ = ffmStruct(FFM.class, LLVMCore.LazyInit.BINDER_CONFIG)
+        .m("data", opaque.p())
+        .m("private_flags", uint32_t)
+        .build();
 
     protected CXString(long address, @Nullable ByteBuffer container) {
         super(address, container);
@@ -64,18 +75,17 @@ public class CXString extends Struct<CXString> implements NativeResource {
      * <p>The created instance holds a strong reference to the container object.</p>
      */
     public CXString(ByteBuffer container) {
-        super(memAddress(container), __checkContainer(container, SIZEOF));
+        __checkContainer(container, SIZEOF);
+        super(memAddress(container), container);
     }
 
     @Override
     public int sizeof() { return SIZEOF; }
 
     /** @return a {@link ByteBuffer} view of the data pointed to by the {@code data} field. */
-    @NativeType("void const *")
-    public ByteBuffer data(int capacity) { return ndata(address(), capacity); }
+    public @NativeType("void const *") ByteBuffer data(int capacity) { return ndata(address(), capacity); }
     /** @return the value of the {@code private_flags} field. */
-    @NativeType("unsigned")
-    public int private_flags() { return nprivate_flags(address()); }
+    public @NativeType("unsigned") int private_flags() { return nprivate_flags(address()); }
 
     // -----------------------------------
 
@@ -91,7 +101,7 @@ public class CXString extends Struct<CXString> implements NativeResource {
 
     /** Returns a new {@code CXString} instance allocated with {@link BufferUtils}. */
     public static CXString create() {
-        ByteBuffer container = BufferUtils.createByteBuffer(SIZEOF);
+        var container = BufferUtils.createByteBuffer(SIZEOF);
         return new CXString(memAddress(container), container);
     }
 
@@ -129,7 +139,7 @@ public class CXString extends Struct<CXString> implements NativeResource {
      * @param capacity the buffer capacity
      */
     public static CXString.Buffer create(int capacity) {
-        ByteBuffer container = __create(capacity, SIZEOF);
+        var container = __create(capacity, SIZEOF);
         return new Buffer(memAddress(container), container, -1, 0, capacity, capacity);
     }
 
@@ -190,7 +200,7 @@ public class CXString extends Struct<CXString> implements NativeResource {
 
     /** Unsafe version of {@link #data(int) data}. */
     public static ByteBuffer ndata(long struct, int capacity) { return memByteBuffer(memGetAddress(struct + CXString.DATA), capacity); }
-    /** Unsafe version of {@link #private_flags}. */
+    /** Unsafe version of {@link #private_flags() private_flags}. */
     public static int nprivate_flags(long struct) { return memGetInt(struct + CXString.PRIVATE_FLAGS); }
 
     // -----------------------------------
@@ -237,11 +247,9 @@ public class CXString extends Struct<CXString> implements NativeResource {
         }
 
         /** @return a {@link ByteBuffer} view of the data pointed to by the {@code data} field. */
-        @NativeType("void const *")
-        public ByteBuffer data(int capacity) { return CXString.ndata(address(), capacity); }
+        public @NativeType("void const *") ByteBuffer data(int capacity) { return CXString.ndata(address(), capacity); }
         /** @return the value of the {@code private_flags} field. */
-        @NativeType("unsigned")
-        public int private_flags() { return CXString.nprivate_flags(address()); }
+        public @NativeType("unsigned") int private_flags() { return CXString.nprivate_flags(address()); }
 
     }
 

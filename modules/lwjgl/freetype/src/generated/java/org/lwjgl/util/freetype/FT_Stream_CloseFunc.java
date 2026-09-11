@@ -8,41 +8,31 @@ package org.lwjgl.util.freetype;
 import org.jspecify.annotations.*;
 
 import org.lwjgl.system.*;
+import org.lwjgl.system.ffm.*;
 
 import static org.lwjgl.system.MemoryUtil.*;
+import static org.lwjgl.system.ffm.FFM.*;
 
 /** Callback function: {@link #invoke FT_Stream_CloseFunc} */
-public abstract class FT_Stream_CloseFunc extends Callback implements FT_Stream_CloseFuncI {
+@FunctionalInterface
+@NativeType("FT_Stream_CloseFunc")
+public interface FT_Stream_CloseFunc extends Callback {
 
-    /**
-     * Creates a {@code FT_Stream_CloseFunc} instance from the specified function pointer.
-     *
-     * @return the new {@code FT_Stream_CloseFunc}
-     */
-    public static FT_Stream_CloseFunc create(long functionPointer) { return create(Callback.get(functionPointer), functionPointer); }
+    UpcallBinder<FT_Stream_CloseFunc> $ = ffmUpcall(FT_Stream_CloseFunc.class, FreeType.LazyInit.BINDER_CONFIG);
+
+    @Override
+    default UpcallBinder<FT_Stream_CloseFunc> binder() { return $; }
+
+    /** Creates a {@code FT_Stream_CloseFunc} instance from the specified function pointer. */
+    static FT_Stream_CloseFunc create(long functionPointer) { return $.container(Upcalls.get(functionPointer), functionPointer); }
 
     /** Like {@link #create(long) create}, but returns {@code null} if {@code functionPointer} is {@code NULL}. */
-    public static @Nullable FT_Stream_CloseFunc createSafe(long functionPointer) { return functionPointer == NULL ? null : create(functionPointer); }
+    static @Nullable FT_Stream_CloseFunc createSafe(long functionPointer) { return functionPointer == NULL ? null : create(functionPointer); }
 
-    /** Creates a {@code FT_Stream_CloseFunc} instance that delegates to the specified {@code FT_Stream_CloseFuncI} instance. */
-    public static FT_Stream_CloseFunc create(FT_Stream_CloseFuncI instance) { return create(instance, instance.address()); }
+    /** Creates a {@code FT_Stream_CloseFunc} instance that delegates to the specified callback. */
+    static FT_Stream_CloseFunc create(FT_Stream_CloseFunc instance) { return $.container(instance, instance.address()); }
 
-    private static FT_Stream_CloseFunc create(FT_Stream_CloseFuncI instance, long functionPointer) {
-        return instance instanceof FT_Stream_CloseFunc
-            ? (FT_Stream_CloseFunc)instance
-            : new FT_Stream_CloseFunc(functionPointer) {
-                @Override public void invoke(long stream) {
-                    instance.invoke(stream);
-                }
-            };
-    }
-
-    protected FT_Stream_CloseFunc() {
-        super(DESCRIPTOR);
-    }
-
-    FT_Stream_CloseFunc(long functionPointer) {
-        super(functionPointer);
-    }
+    /** {@code void (* FT_Stream_CloseFunc) (FT_Stream stream)} */
+    void invoke(@FFMPointer @NativeType("FT_Stream") long stream);
 
 }

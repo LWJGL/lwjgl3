@@ -13,7 +13,6 @@ import org.lwjgl.*;
 import org.lwjgl.system.*;
 
 import static org.lwjgl.system.MemoryUtil.*;
-import static org.lwjgl.system.MemoryStack.*;
 
 /**
  * <pre>{@code
@@ -36,7 +35,7 @@ public class VkPhysicalDeviceDataGraphProcessingEngineARM extends Struct<VkPhysi
         ISFOREIGN;
 
     static {
-        Layout layout = __struct(
+        var layout = __struct(
             __member(4),
             __member(4)
         );
@@ -64,18 +63,17 @@ public class VkPhysicalDeviceDataGraphProcessingEngineARM extends Struct<VkPhysi
      * <p>The created instance holds a strong reference to the container object.</p>
      */
     public VkPhysicalDeviceDataGraphProcessingEngineARM(ByteBuffer container) {
-        super(memAddress(container), __checkContainer(container, SIZEOF));
+        __checkContainer(container, SIZEOF);
+        super(memAddress(container), container);
     }
 
     @Override
     public int sizeof() { return SIZEOF; }
 
     /** @return the value of the {@code type} field. */
-    @NativeType("VkPhysicalDeviceDataGraphProcessingEngineTypeARM")
-    public int type() { return ntype(address()); }
+    public @NativeType("VkPhysicalDeviceDataGraphProcessingEngineTypeARM") int type() { return ntype(address()); }
     /** @return the value of the {@code isForeign} field. */
-    @NativeType("VkBool32")
-    public boolean isForeign() { return nisForeign(address()) != 0; }
+    public @NativeType("VkBool32") boolean isForeign() { return nisForeign(address()) != 0; }
 
     /** Sets the specified value to the {@code type} field. */
     public VkPhysicalDeviceDataGraphProcessingEngineARM type(@NativeType("VkPhysicalDeviceDataGraphProcessingEngineTypeARM") int value) { ntype(address(), value); return this; }
@@ -89,7 +87,6 @@ public class VkPhysicalDeviceDataGraphProcessingEngineARM extends Struct<VkPhysi
     ) {
         type(type);
         isForeign(isForeign);
-
         return this;
     }
 
@@ -119,7 +116,7 @@ public class VkPhysicalDeviceDataGraphProcessingEngineARM extends Struct<VkPhysi
 
     /** Returns a new {@code VkPhysicalDeviceDataGraphProcessingEngineARM} instance allocated with {@link BufferUtils}. */
     public static VkPhysicalDeviceDataGraphProcessingEngineARM create() {
-        ByteBuffer container = BufferUtils.createByteBuffer(SIZEOF);
+        var container = BufferUtils.createByteBuffer(SIZEOF);
         return new VkPhysicalDeviceDataGraphProcessingEngineARM(memAddress(container), container);
     }
 
@@ -157,7 +154,7 @@ public class VkPhysicalDeviceDataGraphProcessingEngineARM extends Struct<VkPhysi
      * @param capacity the buffer capacity
      */
     public static VkPhysicalDeviceDataGraphProcessingEngineARM.Buffer create(int capacity) {
-        ByteBuffer container = __create(capacity, SIZEOF);
+        var container = __create(capacity, SIZEOF);
         return new Buffer(memAddress(container), container, -1, 0, capacity, capacity);
     }
 
@@ -216,9 +213,9 @@ public class VkPhysicalDeviceDataGraphProcessingEngineARM extends Struct<VkPhysi
 
     // -----------------------------------
 
-    /** Unsafe version of {@link #type}. */
+    /** Unsafe version of {@link #type() type}. */
     public static int ntype(long struct) { return memGetInt(struct + VkPhysicalDeviceDataGraphProcessingEngineARM.TYPE); }
-    /** Unsafe version of {@link #isForeign}. */
+    /** Unsafe version of {@link #isForeign() isForeign}. */
     public static int nisForeign(long struct) { return memGetInt(struct + VkPhysicalDeviceDataGraphProcessingEngineARM.ISFOREIGN); }
 
     /** Unsafe version of {@link #type(int) type}. */
@@ -270,11 +267,9 @@ public class VkPhysicalDeviceDataGraphProcessingEngineARM extends Struct<VkPhysi
         }
 
         /** @return the value of the {@code type} field. */
-        @NativeType("VkPhysicalDeviceDataGraphProcessingEngineTypeARM")
-        public int type() { return VkPhysicalDeviceDataGraphProcessingEngineARM.ntype(address()); }
+        public @NativeType("VkPhysicalDeviceDataGraphProcessingEngineTypeARM") int type() { return VkPhysicalDeviceDataGraphProcessingEngineARM.ntype(address()); }
         /** @return the value of the {@code isForeign} field. */
-        @NativeType("VkBool32")
-        public boolean isForeign() { return VkPhysicalDeviceDataGraphProcessingEngineARM.nisForeign(address()) != 0; }
+        public @NativeType("VkBool32") boolean isForeign() { return VkPhysicalDeviceDataGraphProcessingEngineARM.nisForeign(address()) != 0; }
 
         /** Sets the specified value to the {@code type} field. */
         public VkPhysicalDeviceDataGraphProcessingEngineARM.Buffer type(@NativeType("VkPhysicalDeviceDataGraphProcessingEngineTypeARM") int value) { VkPhysicalDeviceDataGraphProcessingEngineARM.ntype(address(), value); return this; }

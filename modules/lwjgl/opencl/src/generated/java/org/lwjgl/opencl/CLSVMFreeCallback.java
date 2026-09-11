@@ -8,41 +8,31 @@ package org.lwjgl.opencl;
 import org.jspecify.annotations.*;
 
 import org.lwjgl.system.*;
+import org.lwjgl.system.ffm.*;
 
 import static org.lwjgl.system.MemoryUtil.*;
+import static org.lwjgl.system.ffm.FFM.*;
 
 /** Callback function: {@link #invoke (* anonymous)} */
-public abstract class CLSVMFreeCallback extends Callback implements CLSVMFreeCallbackI {
+@FunctionalInterface
+@NativeType("void (*) (cl_command_queue, cl_uint, void **, void *)")
+public interface CLSVMFreeCallback extends Callback {
 
-    /**
-     * Creates a {@code CLSVMFreeCallback} instance from the specified function pointer.
-     *
-     * @return the new {@code CLSVMFreeCallback}
-     */
-    public static CLSVMFreeCallback create(long functionPointer) { return create(Callback.get(functionPointer), functionPointer); }
+    UpcallBinder<CLSVMFreeCallback> $ = ffmUpcall(CLSVMFreeCallback.class, CL.LazyInit.BINDER_CONFIG);
+
+    @Override
+    default UpcallBinder<CLSVMFreeCallback> binder() { return $; }
+
+    /** Creates a {@code CLSVMFreeCallback} instance from the specified function pointer. */
+    static CLSVMFreeCallback create(long functionPointer) { return $.container(Upcalls.get(functionPointer), functionPointer); }
 
     /** Like {@link #create(long) create}, but returns {@code null} if {@code functionPointer} is {@code NULL}. */
-    public static @Nullable CLSVMFreeCallback createSafe(long functionPointer) { return functionPointer == NULL ? null : create(functionPointer); }
+    static @Nullable CLSVMFreeCallback createSafe(long functionPointer) { return functionPointer == NULL ? null : create(functionPointer); }
 
-    /** Creates a {@code CLSVMFreeCallback} instance that delegates to the specified {@code CLSVMFreeCallbackI} instance. */
-    public static CLSVMFreeCallback create(CLSVMFreeCallbackI instance) { return create(instance, instance.address()); }
+    /** Creates a {@code CLSVMFreeCallback} instance that delegates to the specified callback. */
+    static CLSVMFreeCallback create(CLSVMFreeCallback instance) { return $.container(instance, instance.address()); }
 
-    private static CLSVMFreeCallback create(CLSVMFreeCallbackI instance, long functionPointer) {
-        return instance instanceof CLSVMFreeCallback
-            ? (CLSVMFreeCallback)instance
-            : new CLSVMFreeCallback(functionPointer) {
-                @Override public void invoke(long queue, int num_svm_pointers, long svm_pointers, long user_data) {
-                    instance.invoke(queue, num_svm_pointers, svm_pointers, user_data);
-                }
-            };
-    }
-
-    protected CLSVMFreeCallback() {
-        super(DESCRIPTOR);
-    }
-
-    CLSVMFreeCallback(long functionPointer) {
-        super(functionPointer);
-    }
+    /** {@code void (*) (cl_command_queue queue, cl_uint num_svm_pointers, void ** svm_pointers, void * user_data)} */
+    void invoke(@FFMPointer @NativeType("cl_command_queue") long queue, @NativeType("cl_uint") int num_svm_pointers, @FFMPointer @NativeType("void **") long svm_pointers, @FFMPointer @NativeType("void *") long user_data);
 
 }

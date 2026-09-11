@@ -14,7 +14,6 @@ import org.lwjgl.system.*;
 
 import static org.lwjgl.system.Checks.*;
 import static org.lwjgl.system.MemoryUtil.*;
-import static org.lwjgl.system.MemoryStack.*;
 
 /**
  * <pre>{@code
@@ -40,7 +39,7 @@ public class AIExportFormatDesc extends Struct<AIExportFormatDesc> implements Na
         FILEEXTENSION;
 
     static {
-        Layout layout = __struct(
+        var layout = __struct(
             __member(POINTER_SIZE),
             __member(POINTER_SIZE),
             __member(POINTER_SIZE)
@@ -70,30 +69,25 @@ public class AIExportFormatDesc extends Struct<AIExportFormatDesc> implements Na
      * <p>The created instance holds a strong reference to the container object.</p>
      */
     public AIExportFormatDesc(ByteBuffer container) {
-        super(memAddress(container), __checkContainer(container, SIZEOF));
+        __checkContainer(container, SIZEOF);
+        super(memAddress(container), container);
     }
 
     @Override
     public int sizeof() { return SIZEOF; }
 
     /** @return a {@link ByteBuffer} view of the null-terminated string pointed to by the {@code id} field. */
-    @NativeType("char const *")
-    public ByteBuffer id() { return nid(address()); }
+    public @NativeType("char const *") ByteBuffer id() { return nid(address()); }
     /** @return the null-terminated string pointed to by the {@code id} field. */
-    @NativeType("char const *")
-    public String idString() { return nidString(address()); }
+    public @NativeType("char const *") String idString() { return nidString(address()); }
     /** @return a {@link ByteBuffer} view of the null-terminated string pointed to by the {@code description} field. */
-    @NativeType("char const *")
-    public ByteBuffer description() { return ndescription(address()); }
+    public @NativeType("char const *") ByteBuffer description() { return ndescription(address()); }
     /** @return the null-terminated string pointed to by the {@code description} field. */
-    @NativeType("char const *")
-    public String descriptionString() { return ndescriptionString(address()); }
+    public @NativeType("char const *") String descriptionString() { return ndescriptionString(address()); }
     /** @return a {@link ByteBuffer} view of the null-terminated string pointed to by the {@code fileExtension} field. */
-    @NativeType("char const *")
-    public ByteBuffer fileExtension() { return nfileExtension(address()); }
+    public @NativeType("char const *") ByteBuffer fileExtension() { return nfileExtension(address()); }
     /** @return the null-terminated string pointed to by the {@code fileExtension} field. */
-    @NativeType("char const *")
-    public String fileExtensionString() { return nfileExtensionString(address()); }
+    public @NativeType("char const *") String fileExtensionString() { return nfileExtensionString(address()); }
 
     /** Sets the address of the specified encoded string to the {@code id} field. */
     public AIExportFormatDesc id(@NativeType("char const *") ByteBuffer value) { nid(address(), value); return this; }
@@ -111,7 +105,6 @@ public class AIExportFormatDesc extends Struct<AIExportFormatDesc> implements Na
         id(id);
         description(description);
         fileExtension(fileExtension);
-
         return this;
     }
 
@@ -141,7 +134,7 @@ public class AIExportFormatDesc extends Struct<AIExportFormatDesc> implements Na
 
     /** Returns a new {@code AIExportFormatDesc} instance allocated with {@link BufferUtils}. */
     public static AIExportFormatDesc create() {
-        ByteBuffer container = BufferUtils.createByteBuffer(SIZEOF);
+        var container = BufferUtils.createByteBuffer(SIZEOF);
         return new AIExportFormatDesc(memAddress(container), container);
     }
 
@@ -179,7 +172,7 @@ public class AIExportFormatDesc extends Struct<AIExportFormatDesc> implements Na
      * @param capacity the buffer capacity
      */
     public static AIExportFormatDesc.Buffer create(int capacity) {
-        ByteBuffer container = __create(capacity, SIZEOF);
+        var container = __create(capacity, SIZEOF);
         return new Buffer(memAddress(container), container, -1, 0, capacity, capacity);
     }
 
@@ -238,32 +231,38 @@ public class AIExportFormatDesc extends Struct<AIExportFormatDesc> implements Na
 
     // -----------------------------------
 
-    /** Unsafe version of {@link #id}. */
+    /** Unsafe version of {@link #id() id}. */
     public static ByteBuffer nid(long struct) { return memByteBufferNT1(memGetAddress(struct + AIExportFormatDesc.ID)); }
-    /** Unsafe version of {@link #idString}. */
+    /** Unsafe version of {@link #idString() idString}. */
     public static String nidString(long struct) { return memUTF8(memGetAddress(struct + AIExportFormatDesc.ID)); }
-    /** Unsafe version of {@link #description}. */
+    /** Unsafe version of {@link #description() description}. */
     public static ByteBuffer ndescription(long struct) { return memByteBufferNT1(memGetAddress(struct + AIExportFormatDesc.DESCRIPTION)); }
-    /** Unsafe version of {@link #descriptionString}. */
+    /** Unsafe version of {@link #descriptionString() descriptionString}. */
     public static String ndescriptionString(long struct) { return memUTF8(memGetAddress(struct + AIExportFormatDesc.DESCRIPTION)); }
-    /** Unsafe version of {@link #fileExtension}. */
+    /** Unsafe version of {@link #fileExtension() fileExtension}. */
     public static ByteBuffer nfileExtension(long struct) { return memByteBufferNT1(memGetAddress(struct + AIExportFormatDesc.FILEEXTENSION)); }
-    /** Unsafe version of {@link #fileExtensionString}. */
+    /** Unsafe version of {@link #fileExtensionString() fileExtensionString}. */
     public static String nfileExtensionString(long struct) { return memUTF8(memGetAddress(struct + AIExportFormatDesc.FILEEXTENSION)); }
 
     /** Unsafe version of {@link #id(ByteBuffer) id}. */
     public static void nid(long struct, ByteBuffer value) {
-        if (CHECKS) { checkNT1(value); }
+        if (CHECKS) {
+            checkNT1(value);
+        }
         memPutAddress(struct + AIExportFormatDesc.ID, memAddress(value));
     }
     /** Unsafe version of {@link #description(ByteBuffer) description}. */
     public static void ndescription(long struct, ByteBuffer value) {
-        if (CHECKS) { checkNT1(value); }
+        if (CHECKS) {
+            checkNT1(value);
+        }
         memPutAddress(struct + AIExportFormatDesc.DESCRIPTION, memAddress(value));
     }
     /** Unsafe version of {@link #fileExtension(ByteBuffer) fileExtension}. */
     public static void nfileExtension(long struct, ByteBuffer value) {
-        if (CHECKS) { checkNT1(value); }
+        if (CHECKS) {
+            checkNT1(value);
+        }
         memPutAddress(struct + AIExportFormatDesc.FILEEXTENSION, memAddress(value));
     }
 
@@ -322,23 +321,17 @@ public class AIExportFormatDesc extends Struct<AIExportFormatDesc> implements Na
         }
 
         /** @return a {@link ByteBuffer} view of the null-terminated string pointed to by the {@code id} field. */
-        @NativeType("char const *")
-        public ByteBuffer id() { return AIExportFormatDesc.nid(address()); }
+        public @NativeType("char const *") ByteBuffer id() { return AIExportFormatDesc.nid(address()); }
         /** @return the null-terminated string pointed to by the {@code id} field. */
-        @NativeType("char const *")
-        public String idString() { return AIExportFormatDesc.nidString(address()); }
+        public @NativeType("char const *") String idString() { return AIExportFormatDesc.nidString(address()); }
         /** @return a {@link ByteBuffer} view of the null-terminated string pointed to by the {@code description} field. */
-        @NativeType("char const *")
-        public ByteBuffer description() { return AIExportFormatDesc.ndescription(address()); }
+        public @NativeType("char const *") ByteBuffer description() { return AIExportFormatDesc.ndescription(address()); }
         /** @return the null-terminated string pointed to by the {@code description} field. */
-        @NativeType("char const *")
-        public String descriptionString() { return AIExportFormatDesc.ndescriptionString(address()); }
+        public @NativeType("char const *") String descriptionString() { return AIExportFormatDesc.ndescriptionString(address()); }
         /** @return a {@link ByteBuffer} view of the null-terminated string pointed to by the {@code fileExtension} field. */
-        @NativeType("char const *")
-        public ByteBuffer fileExtension() { return AIExportFormatDesc.nfileExtension(address()); }
+        public @NativeType("char const *") ByteBuffer fileExtension() { return AIExportFormatDesc.nfileExtension(address()); }
         /** @return the null-terminated string pointed to by the {@code fileExtension} field. */
-        @NativeType("char const *")
-        public String fileExtensionString() { return AIExportFormatDesc.nfileExtensionString(address()); }
+        public @NativeType("char const *") String fileExtensionString() { return AIExportFormatDesc.nfileExtensionString(address()); }
 
         /** Sets the address of the specified encoded string to the {@code id} field. */
         public AIExportFormatDesc.Buffer id(@NativeType("char const *") ByteBuffer value) { AIExportFormatDesc.nid(address(), value); return this; }

@@ -13,7 +13,6 @@ import org.lwjgl.*;
 import org.lwjgl.system.*;
 
 import static org.lwjgl.system.MemoryUtil.*;
-import static org.lwjgl.system.MemoryStack.*;
 
 /**
  * <pre>{@code
@@ -51,7 +50,7 @@ public class GLSLangLimits extends Struct<GLSLangLimits> implements NativeResour
         GENERAL_CONSTANT_MATRIX_VECTOR_INDEXING;
 
     static {
-        Layout layout = __struct(
+        var layout = __struct(
             __member(1),
             __member(1),
             __member(1),
@@ -93,39 +92,31 @@ public class GLSLangLimits extends Struct<GLSLangLimits> implements NativeResour
      * <p>The created instance holds a strong reference to the container object.</p>
      */
     public GLSLangLimits(ByteBuffer container) {
-        super(memAddress(container), __checkContainer(container, SIZEOF));
+        __checkContainer(container, SIZEOF);
+        super(memAddress(container), container);
     }
 
     @Override
     public int sizeof() { return SIZEOF; }
 
     /** @return the value of the {@code non_inductive_for_loops} field. */
-    @NativeType("bool")
-    public boolean non_inductive_for_loops() { return nnon_inductive_for_loops(address()); }
+    public @NativeType("bool") boolean non_inductive_for_loops() { return nnon_inductive_for_loops(address()); }
     /** @return the value of the {@code while_loops} field. */
-    @NativeType("bool")
-    public boolean while_loops() { return nwhile_loops(address()); }
+    public @NativeType("bool") boolean while_loops() { return nwhile_loops(address()); }
     /** @return the value of the {@code do_while_loops} field. */
-    @NativeType("bool")
-    public boolean do_while_loops() { return ndo_while_loops(address()); }
+    public @NativeType("bool") boolean do_while_loops() { return ndo_while_loops(address()); }
     /** @return the value of the {@code general_uniform_indexing} field. */
-    @NativeType("bool")
-    public boolean general_uniform_indexing() { return ngeneral_uniform_indexing(address()); }
+    public @NativeType("bool") boolean general_uniform_indexing() { return ngeneral_uniform_indexing(address()); }
     /** @return the value of the {@code general_attribute_matrix_vector_indexing} field. */
-    @NativeType("bool")
-    public boolean general_attribute_matrix_vector_indexing() { return ngeneral_attribute_matrix_vector_indexing(address()); }
+    public @NativeType("bool") boolean general_attribute_matrix_vector_indexing() { return ngeneral_attribute_matrix_vector_indexing(address()); }
     /** @return the value of the {@code general_varying_indexing} field. */
-    @NativeType("bool")
-    public boolean general_varying_indexing() { return ngeneral_varying_indexing(address()); }
+    public @NativeType("bool") boolean general_varying_indexing() { return ngeneral_varying_indexing(address()); }
     /** @return the value of the {@code general_sampler_indexing} field. */
-    @NativeType("bool")
-    public boolean general_sampler_indexing() { return ngeneral_sampler_indexing(address()); }
+    public @NativeType("bool") boolean general_sampler_indexing() { return ngeneral_sampler_indexing(address()); }
     /** @return the value of the {@code general_variable_indexing} field. */
-    @NativeType("bool")
-    public boolean general_variable_indexing() { return ngeneral_variable_indexing(address()); }
+    public @NativeType("bool") boolean general_variable_indexing() { return ngeneral_variable_indexing(address()); }
     /** @return the value of the {@code general_constant_matrix_vector_indexing} field. */
-    @NativeType("bool")
-    public boolean general_constant_matrix_vector_indexing() { return ngeneral_constant_matrix_vector_indexing(address()); }
+    public @NativeType("bool") boolean general_constant_matrix_vector_indexing() { return ngeneral_constant_matrix_vector_indexing(address()); }
 
     /** Sets the specified value to the {@code non_inductive_for_loops} field. */
     public GLSLangLimits non_inductive_for_loops(@NativeType("bool") boolean value) { nnon_inductive_for_loops(address(), value); return this; }
@@ -167,7 +158,6 @@ public class GLSLangLimits extends Struct<GLSLangLimits> implements NativeResour
         general_sampler_indexing(general_sampler_indexing);
         general_variable_indexing(general_variable_indexing);
         general_constant_matrix_vector_indexing(general_constant_matrix_vector_indexing);
-
         return this;
     }
 
@@ -197,7 +187,7 @@ public class GLSLangLimits extends Struct<GLSLangLimits> implements NativeResour
 
     /** Returns a new {@code GLSLangLimits} instance allocated with {@link BufferUtils}. */
     public static GLSLangLimits create() {
-        ByteBuffer container = BufferUtils.createByteBuffer(SIZEOF);
+        var container = BufferUtils.createByteBuffer(SIZEOF);
         return new GLSLangLimits(memAddress(container), container);
     }
 
@@ -235,7 +225,7 @@ public class GLSLangLimits extends Struct<GLSLangLimits> implements NativeResour
      * @param capacity the buffer capacity
      */
     public static GLSLangLimits.Buffer create(int capacity) {
-        ByteBuffer container = __create(capacity, SIZEOF);
+        var container = __create(capacity, SIZEOF);
         return new Buffer(memAddress(container), container, -1, 0, capacity, capacity);
     }
 
@@ -294,23 +284,23 @@ public class GLSLangLimits extends Struct<GLSLangLimits> implements NativeResour
 
     // -----------------------------------
 
-    /** Unsafe version of {@link #non_inductive_for_loops}. */
+    /** Unsafe version of {@link #non_inductive_for_loops() non_inductive_for_loops}. */
     public static boolean nnon_inductive_for_loops(long struct) { return memGetByte(struct + GLSLangLimits.NON_INDUCTIVE_FOR_LOOPS) != 0; }
-    /** Unsafe version of {@link #while_loops}. */
+    /** Unsafe version of {@link #while_loops() while_loops}. */
     public static boolean nwhile_loops(long struct) { return memGetByte(struct + GLSLangLimits.WHILE_LOOPS) != 0; }
-    /** Unsafe version of {@link #do_while_loops}. */
+    /** Unsafe version of {@link #do_while_loops() do_while_loops}. */
     public static boolean ndo_while_loops(long struct) { return memGetByte(struct + GLSLangLimits.DO_WHILE_LOOPS) != 0; }
-    /** Unsafe version of {@link #general_uniform_indexing}. */
+    /** Unsafe version of {@link #general_uniform_indexing() general_uniform_indexing}. */
     public static boolean ngeneral_uniform_indexing(long struct) { return memGetByte(struct + GLSLangLimits.GENERAL_UNIFORM_INDEXING) != 0; }
-    /** Unsafe version of {@link #general_attribute_matrix_vector_indexing}. */
+    /** Unsafe version of {@link #general_attribute_matrix_vector_indexing() general_attribute_matrix_vector_indexing}. */
     public static boolean ngeneral_attribute_matrix_vector_indexing(long struct) { return memGetByte(struct + GLSLangLimits.GENERAL_ATTRIBUTE_MATRIX_VECTOR_INDEXING) != 0; }
-    /** Unsafe version of {@link #general_varying_indexing}. */
+    /** Unsafe version of {@link #general_varying_indexing() general_varying_indexing}. */
     public static boolean ngeneral_varying_indexing(long struct) { return memGetByte(struct + GLSLangLimits.GENERAL_VARYING_INDEXING) != 0; }
-    /** Unsafe version of {@link #general_sampler_indexing}. */
+    /** Unsafe version of {@link #general_sampler_indexing() general_sampler_indexing}. */
     public static boolean ngeneral_sampler_indexing(long struct) { return memGetByte(struct + GLSLangLimits.GENERAL_SAMPLER_INDEXING) != 0; }
-    /** Unsafe version of {@link #general_variable_indexing}. */
+    /** Unsafe version of {@link #general_variable_indexing() general_variable_indexing}. */
     public static boolean ngeneral_variable_indexing(long struct) { return memGetByte(struct + GLSLangLimits.GENERAL_VARIABLE_INDEXING) != 0; }
-    /** Unsafe version of {@link #general_constant_matrix_vector_indexing}. */
+    /** Unsafe version of {@link #general_constant_matrix_vector_indexing() general_constant_matrix_vector_indexing}. */
     public static boolean ngeneral_constant_matrix_vector_indexing(long struct) { return memGetByte(struct + GLSLangLimits.GENERAL_CONSTANT_MATRIX_VECTOR_INDEXING) != 0; }
 
     /** Unsafe version of {@link #non_inductive_for_loops(boolean) non_inductive_for_loops}. */
@@ -376,32 +366,23 @@ public class GLSLangLimits extends Struct<GLSLangLimits> implements NativeResour
         }
 
         /** @return the value of the {@code non_inductive_for_loops} field. */
-        @NativeType("bool")
-        public boolean non_inductive_for_loops() { return GLSLangLimits.nnon_inductive_for_loops(address()); }
+        public @NativeType("bool") boolean non_inductive_for_loops() { return GLSLangLimits.nnon_inductive_for_loops(address()); }
         /** @return the value of the {@code while_loops} field. */
-        @NativeType("bool")
-        public boolean while_loops() { return GLSLangLimits.nwhile_loops(address()); }
+        public @NativeType("bool") boolean while_loops() { return GLSLangLimits.nwhile_loops(address()); }
         /** @return the value of the {@code do_while_loops} field. */
-        @NativeType("bool")
-        public boolean do_while_loops() { return GLSLangLimits.ndo_while_loops(address()); }
+        public @NativeType("bool") boolean do_while_loops() { return GLSLangLimits.ndo_while_loops(address()); }
         /** @return the value of the {@code general_uniform_indexing} field. */
-        @NativeType("bool")
-        public boolean general_uniform_indexing() { return GLSLangLimits.ngeneral_uniform_indexing(address()); }
+        public @NativeType("bool") boolean general_uniform_indexing() { return GLSLangLimits.ngeneral_uniform_indexing(address()); }
         /** @return the value of the {@code general_attribute_matrix_vector_indexing} field. */
-        @NativeType("bool")
-        public boolean general_attribute_matrix_vector_indexing() { return GLSLangLimits.ngeneral_attribute_matrix_vector_indexing(address()); }
+        public @NativeType("bool") boolean general_attribute_matrix_vector_indexing() { return GLSLangLimits.ngeneral_attribute_matrix_vector_indexing(address()); }
         /** @return the value of the {@code general_varying_indexing} field. */
-        @NativeType("bool")
-        public boolean general_varying_indexing() { return GLSLangLimits.ngeneral_varying_indexing(address()); }
+        public @NativeType("bool") boolean general_varying_indexing() { return GLSLangLimits.ngeneral_varying_indexing(address()); }
         /** @return the value of the {@code general_sampler_indexing} field. */
-        @NativeType("bool")
-        public boolean general_sampler_indexing() { return GLSLangLimits.ngeneral_sampler_indexing(address()); }
+        public @NativeType("bool") boolean general_sampler_indexing() { return GLSLangLimits.ngeneral_sampler_indexing(address()); }
         /** @return the value of the {@code general_variable_indexing} field. */
-        @NativeType("bool")
-        public boolean general_variable_indexing() { return GLSLangLimits.ngeneral_variable_indexing(address()); }
+        public @NativeType("bool") boolean general_variable_indexing() { return GLSLangLimits.ngeneral_variable_indexing(address()); }
         /** @return the value of the {@code general_constant_matrix_vector_indexing} field. */
-        @NativeType("bool")
-        public boolean general_constant_matrix_vector_indexing() { return GLSLangLimits.ngeneral_constant_matrix_vector_indexing(address()); }
+        public @NativeType("bool") boolean general_constant_matrix_vector_indexing() { return GLSLangLimits.ngeneral_constant_matrix_vector_indexing(address()); }
 
         /** Sets the specified value to the {@code non_inductive_for_loops} field. */
         public GLSLangLimits.Buffer non_inductive_for_loops(@NativeType("bool") boolean value) { GLSLangLimits.nnon_inductive_for_loops(address(), value); return this; }

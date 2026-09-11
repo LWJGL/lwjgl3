@@ -13,7 +13,6 @@ import org.lwjgl.*;
 import org.lwjgl.system.*;
 
 import static org.lwjgl.system.MemoryUtil.*;
-import static org.lwjgl.system.MemoryStack.*;
 
 /**
  * <pre>{@code
@@ -40,7 +39,7 @@ public class VkMultiviewPerViewAttributesInfoNVX extends Struct<VkMultiviewPerVi
         PERVIEWATTRIBUTESPOSITIONXONLY;
 
     static {
-        Layout layout = __struct(
+        var layout = __struct(
             __member(4),
             __member(POINTER_SIZE),
             __member(4),
@@ -72,24 +71,21 @@ public class VkMultiviewPerViewAttributesInfoNVX extends Struct<VkMultiviewPerVi
      * <p>The created instance holds a strong reference to the container object.</p>
      */
     public VkMultiviewPerViewAttributesInfoNVX(ByteBuffer container) {
-        super(memAddress(container), __checkContainer(container, SIZEOF));
+        __checkContainer(container, SIZEOF);
+        super(memAddress(container), container);
     }
 
     @Override
     public int sizeof() { return SIZEOF; }
 
     /** @return the value of the {@code sType} field. */
-    @NativeType("VkStructureType")
-    public int sType() { return nsType(address()); }
+    public @NativeType("VkStructureType") int sType() { return nsType(address()); }
     /** @return the value of the {@code pNext} field. */
-    @NativeType("void const *")
-    public long pNext() { return npNext(address()); }
+    public @NativeType("void const *") long pNext() { return npNext(address()); }
     /** @return the value of the {@code perViewAttributes} field. */
-    @NativeType("VkBool32")
-    public boolean perViewAttributes() { return nperViewAttributes(address()) != 0; }
+    public @NativeType("VkBool32") boolean perViewAttributes() { return nperViewAttributes(address()) != 0; }
     /** @return the value of the {@code perViewAttributesPositionXOnly} field. */
-    @NativeType("VkBool32")
-    public boolean perViewAttributesPositionXOnly() { return nperViewAttributesPositionXOnly(address()) != 0; }
+    public @NativeType("VkBool32") boolean perViewAttributesPositionXOnly() { return nperViewAttributesPositionXOnly(address()) != 0; }
 
     /** Sets the specified value to the {@code sType} field. */
     public VkMultiviewPerViewAttributesInfoNVX sType(@NativeType("VkStructureType") int value) { nsType(address(), value); return this; }
@@ -113,7 +109,6 @@ public class VkMultiviewPerViewAttributesInfoNVX extends Struct<VkMultiviewPerVi
         pNext(pNext);
         perViewAttributes(perViewAttributes);
         perViewAttributesPositionXOnly(perViewAttributesPositionXOnly);
-
         return this;
     }
 
@@ -143,7 +138,7 @@ public class VkMultiviewPerViewAttributesInfoNVX extends Struct<VkMultiviewPerVi
 
     /** Returns a new {@code VkMultiviewPerViewAttributesInfoNVX} instance allocated with {@link BufferUtils}. */
     public static VkMultiviewPerViewAttributesInfoNVX create() {
-        ByteBuffer container = BufferUtils.createByteBuffer(SIZEOF);
+        var container = BufferUtils.createByteBuffer(SIZEOF);
         return new VkMultiviewPerViewAttributesInfoNVX(memAddress(container), container);
     }
 
@@ -181,7 +176,7 @@ public class VkMultiviewPerViewAttributesInfoNVX extends Struct<VkMultiviewPerVi
      * @param capacity the buffer capacity
      */
     public static VkMultiviewPerViewAttributesInfoNVX.Buffer create(int capacity) {
-        ByteBuffer container = __create(capacity, SIZEOF);
+        var container = __create(capacity, SIZEOF);
         return new Buffer(memAddress(container), container, -1, 0, capacity, capacity);
     }
 
@@ -240,13 +235,13 @@ public class VkMultiviewPerViewAttributesInfoNVX extends Struct<VkMultiviewPerVi
 
     // -----------------------------------
 
-    /** Unsafe version of {@link #sType}. */
+    /** Unsafe version of {@link #sType() sType}. */
     public static int nsType(long struct) { return memGetInt(struct + VkMultiviewPerViewAttributesInfoNVX.STYPE); }
-    /** Unsafe version of {@link #pNext}. */
+    /** Unsafe version of {@link #pNext() pNext}. */
     public static long npNext(long struct) { return memGetAddress(struct + VkMultiviewPerViewAttributesInfoNVX.PNEXT); }
-    /** Unsafe version of {@link #perViewAttributes}. */
+    /** Unsafe version of {@link #perViewAttributes() perViewAttributes}. */
     public static int nperViewAttributes(long struct) { return memGetInt(struct + VkMultiviewPerViewAttributesInfoNVX.PERVIEWATTRIBUTES); }
-    /** Unsafe version of {@link #perViewAttributesPositionXOnly}. */
+    /** Unsafe version of {@link #perViewAttributesPositionXOnly() perViewAttributesPositionXOnly}. */
     public static int nperViewAttributesPositionXOnly(long struct) { return memGetInt(struct + VkMultiviewPerViewAttributesInfoNVX.PERVIEWATTRIBUTESPOSITIONXONLY); }
 
     /** Unsafe version of {@link #sType(int) sType}. */
@@ -302,17 +297,13 @@ public class VkMultiviewPerViewAttributesInfoNVX extends Struct<VkMultiviewPerVi
         }
 
         /** @return the value of the {@code sType} field. */
-        @NativeType("VkStructureType")
-        public int sType() { return VkMultiviewPerViewAttributesInfoNVX.nsType(address()); }
+        public @NativeType("VkStructureType") int sType() { return VkMultiviewPerViewAttributesInfoNVX.nsType(address()); }
         /** @return the value of the {@code pNext} field. */
-        @NativeType("void const *")
-        public long pNext() { return VkMultiviewPerViewAttributesInfoNVX.npNext(address()); }
+        public @NativeType("void const *") long pNext() { return VkMultiviewPerViewAttributesInfoNVX.npNext(address()); }
         /** @return the value of the {@code perViewAttributes} field. */
-        @NativeType("VkBool32")
-        public boolean perViewAttributes() { return VkMultiviewPerViewAttributesInfoNVX.nperViewAttributes(address()) != 0; }
+        public @NativeType("VkBool32") boolean perViewAttributes() { return VkMultiviewPerViewAttributesInfoNVX.nperViewAttributes(address()) != 0; }
         /** @return the value of the {@code perViewAttributesPositionXOnly} field. */
-        @NativeType("VkBool32")
-        public boolean perViewAttributesPositionXOnly() { return VkMultiviewPerViewAttributesInfoNVX.nperViewAttributesPositionXOnly(address()) != 0; }
+        public @NativeType("VkBool32") boolean perViewAttributesPositionXOnly() { return VkMultiviewPerViewAttributesInfoNVX.nperViewAttributesPositionXOnly(address()) != 0; }
 
         /** Sets the specified value to the {@code sType} field. */
         public VkMultiviewPerViewAttributesInfoNVX.Buffer sType(@NativeType("VkStructureType") int value) { VkMultiviewPerViewAttributesInfoNVX.nsType(address(), value); return this; }

@@ -13,7 +13,6 @@ import org.lwjgl.*;
 import org.lwjgl.system.*;
 
 import static org.lwjgl.system.MemoryUtil.*;
-import static org.lwjgl.system.MemoryStack.*;
 
 /**
  * <pre>{@code
@@ -62,7 +61,7 @@ public class VkPhysicalDeviceTensorPropertiesARM extends Struct<VkPhysicalDevice
         SHADERTENSORSUPPORTEDSTAGES;
 
     static {
-        Layout layout = __struct(
+        var layout = __struct(
             __member(4),
             __member(POINTER_SIZE),
             __member(4),
@@ -116,57 +115,43 @@ public class VkPhysicalDeviceTensorPropertiesARM extends Struct<VkPhysicalDevice
      * <p>The created instance holds a strong reference to the container object.</p>
      */
     public VkPhysicalDeviceTensorPropertiesARM(ByteBuffer container) {
-        super(memAddress(container), __checkContainer(container, SIZEOF));
+        __checkContainer(container, SIZEOF);
+        super(memAddress(container), container);
     }
 
     @Override
     public int sizeof() { return SIZEOF; }
 
     /** @return the value of the {@code sType} field. */
-    @NativeType("VkStructureType")
-    public int sType() { return nsType(address()); }
+    public @NativeType("VkStructureType") int sType() { return nsType(address()); }
     /** @return the value of the {@code pNext} field. */
-    @NativeType("void *")
-    public long pNext() { return npNext(address()); }
+    public @NativeType("void *") long pNext() { return npNext(address()); }
     /** @return the value of the {@code maxTensorDimensionCount} field. */
-    @NativeType("uint32_t")
-    public int maxTensorDimensionCount() { return nmaxTensorDimensionCount(address()); }
+    public @NativeType("uint32_t") int maxTensorDimensionCount() { return nmaxTensorDimensionCount(address()); }
     /** @return the value of the {@code maxTensorElements} field. */
-    @NativeType("uint64_t")
-    public long maxTensorElements() { return nmaxTensorElements(address()); }
+    public @NativeType("uint64_t") long maxTensorElements() { return nmaxTensorElements(address()); }
     /** @return the value of the {@code maxPerDimensionTensorElements} field. */
-    @NativeType("uint64_t")
-    public long maxPerDimensionTensorElements() { return nmaxPerDimensionTensorElements(address()); }
+    public @NativeType("uint64_t") long maxPerDimensionTensorElements() { return nmaxPerDimensionTensorElements(address()); }
     /** @return the value of the {@code maxTensorStride} field. */
-    @NativeType("int64_t")
-    public long maxTensorStride() { return nmaxTensorStride(address()); }
+    public @NativeType("int64_t") long maxTensorStride() { return nmaxTensorStride(address()); }
     /** @return the value of the {@code maxTensorSize} field. */
-    @NativeType("uint64_t")
-    public long maxTensorSize() { return nmaxTensorSize(address()); }
+    public @NativeType("uint64_t") long maxTensorSize() { return nmaxTensorSize(address()); }
     /** @return the value of the {@code maxTensorShaderAccessArrayLength} field. */
-    @NativeType("uint32_t")
-    public int maxTensorShaderAccessArrayLength() { return nmaxTensorShaderAccessArrayLength(address()); }
+    public @NativeType("uint32_t") int maxTensorShaderAccessArrayLength() { return nmaxTensorShaderAccessArrayLength(address()); }
     /** @return the value of the {@code maxTensorShaderAccessSize} field. */
-    @NativeType("uint32_t")
-    public int maxTensorShaderAccessSize() { return nmaxTensorShaderAccessSize(address()); }
+    public @NativeType("uint32_t") int maxTensorShaderAccessSize() { return nmaxTensorShaderAccessSize(address()); }
     /** @return the value of the {@code maxDescriptorSetStorageTensors} field. */
-    @NativeType("uint32_t")
-    public int maxDescriptorSetStorageTensors() { return nmaxDescriptorSetStorageTensors(address()); }
+    public @NativeType("uint32_t") int maxDescriptorSetStorageTensors() { return nmaxDescriptorSetStorageTensors(address()); }
     /** @return the value of the {@code maxPerStageDescriptorSetStorageTensors} field. */
-    @NativeType("uint32_t")
-    public int maxPerStageDescriptorSetStorageTensors() { return nmaxPerStageDescriptorSetStorageTensors(address()); }
+    public @NativeType("uint32_t") int maxPerStageDescriptorSetStorageTensors() { return nmaxPerStageDescriptorSetStorageTensors(address()); }
     /** @return the value of the {@code maxDescriptorSetUpdateAfterBindStorageTensors} field. */
-    @NativeType("uint32_t")
-    public int maxDescriptorSetUpdateAfterBindStorageTensors() { return nmaxDescriptorSetUpdateAfterBindStorageTensors(address()); }
+    public @NativeType("uint32_t") int maxDescriptorSetUpdateAfterBindStorageTensors() { return nmaxDescriptorSetUpdateAfterBindStorageTensors(address()); }
     /** @return the value of the {@code maxPerStageDescriptorUpdateAfterBindStorageTensors} field. */
-    @NativeType("uint32_t")
-    public int maxPerStageDescriptorUpdateAfterBindStorageTensors() { return nmaxPerStageDescriptorUpdateAfterBindStorageTensors(address()); }
+    public @NativeType("uint32_t") int maxPerStageDescriptorUpdateAfterBindStorageTensors() { return nmaxPerStageDescriptorUpdateAfterBindStorageTensors(address()); }
     /** @return the value of the {@code shaderStorageTensorArrayNonUniformIndexingNative} field. */
-    @NativeType("VkBool32")
-    public boolean shaderStorageTensorArrayNonUniformIndexingNative() { return nshaderStorageTensorArrayNonUniformIndexingNative(address()) != 0; }
+    public @NativeType("VkBool32") boolean shaderStorageTensorArrayNonUniformIndexingNative() { return nshaderStorageTensorArrayNonUniformIndexingNative(address()) != 0; }
     /** @return the value of the {@code shaderTensorSupportedStages} field. */
-    @NativeType("VkShaderStageFlags")
-    public int shaderTensorSupportedStages() { return nshaderTensorSupportedStages(address()); }
+    public @NativeType("VkShaderStageFlags") int shaderTensorSupportedStages() { return nshaderTensorSupportedStages(address()); }
 
     /** Sets the specified value to the {@code sType} field. */
     public VkPhysicalDeviceTensorPropertiesARM sType(@NativeType("VkStructureType") int value) { nsType(address(), value); return this; }
@@ -182,7 +167,6 @@ public class VkPhysicalDeviceTensorPropertiesARM extends Struct<VkPhysicalDevice
     ) {
         sType(sType);
         pNext(pNext);
-
         return this;
     }
 
@@ -212,7 +196,7 @@ public class VkPhysicalDeviceTensorPropertiesARM extends Struct<VkPhysicalDevice
 
     /** Returns a new {@code VkPhysicalDeviceTensorPropertiesARM} instance allocated with {@link BufferUtils}. */
     public static VkPhysicalDeviceTensorPropertiesARM create() {
-        ByteBuffer container = BufferUtils.createByteBuffer(SIZEOF);
+        var container = BufferUtils.createByteBuffer(SIZEOF);
         return new VkPhysicalDeviceTensorPropertiesARM(memAddress(container), container);
     }
 
@@ -250,7 +234,7 @@ public class VkPhysicalDeviceTensorPropertiesARM extends Struct<VkPhysicalDevice
      * @param capacity the buffer capacity
      */
     public static VkPhysicalDeviceTensorPropertiesARM.Buffer create(int capacity) {
-        ByteBuffer container = __create(capacity, SIZEOF);
+        var container = __create(capacity, SIZEOF);
         return new Buffer(memAddress(container), container, -1, 0, capacity, capacity);
     }
 
@@ -309,35 +293,35 @@ public class VkPhysicalDeviceTensorPropertiesARM extends Struct<VkPhysicalDevice
 
     // -----------------------------------
 
-    /** Unsafe version of {@link #sType}. */
+    /** Unsafe version of {@link #sType() sType}. */
     public static int nsType(long struct) { return memGetInt(struct + VkPhysicalDeviceTensorPropertiesARM.STYPE); }
-    /** Unsafe version of {@link #pNext}. */
+    /** Unsafe version of {@link #pNext() pNext}. */
     public static long npNext(long struct) { return memGetAddress(struct + VkPhysicalDeviceTensorPropertiesARM.PNEXT); }
-    /** Unsafe version of {@link #maxTensorDimensionCount}. */
+    /** Unsafe version of {@link #maxTensorDimensionCount() maxTensorDimensionCount}. */
     public static int nmaxTensorDimensionCount(long struct) { return memGetInt(struct + VkPhysicalDeviceTensorPropertiesARM.MAXTENSORDIMENSIONCOUNT); }
-    /** Unsafe version of {@link #maxTensorElements}. */
+    /** Unsafe version of {@link #maxTensorElements() maxTensorElements}. */
     public static long nmaxTensorElements(long struct) { return memGetLong(struct + VkPhysicalDeviceTensorPropertiesARM.MAXTENSORELEMENTS); }
-    /** Unsafe version of {@link #maxPerDimensionTensorElements}. */
+    /** Unsafe version of {@link #maxPerDimensionTensorElements() maxPerDimensionTensorElements}. */
     public static long nmaxPerDimensionTensorElements(long struct) { return memGetLong(struct + VkPhysicalDeviceTensorPropertiesARM.MAXPERDIMENSIONTENSORELEMENTS); }
-    /** Unsafe version of {@link #maxTensorStride}. */
+    /** Unsafe version of {@link #maxTensorStride() maxTensorStride}. */
     public static long nmaxTensorStride(long struct) { return memGetLong(struct + VkPhysicalDeviceTensorPropertiesARM.MAXTENSORSTRIDE); }
-    /** Unsafe version of {@link #maxTensorSize}. */
+    /** Unsafe version of {@link #maxTensorSize() maxTensorSize}. */
     public static long nmaxTensorSize(long struct) { return memGetLong(struct + VkPhysicalDeviceTensorPropertiesARM.MAXTENSORSIZE); }
-    /** Unsafe version of {@link #maxTensorShaderAccessArrayLength}. */
+    /** Unsafe version of {@link #maxTensorShaderAccessArrayLength() maxTensorShaderAccessArrayLength}. */
     public static int nmaxTensorShaderAccessArrayLength(long struct) { return memGetInt(struct + VkPhysicalDeviceTensorPropertiesARM.MAXTENSORSHADERACCESSARRAYLENGTH); }
-    /** Unsafe version of {@link #maxTensorShaderAccessSize}. */
+    /** Unsafe version of {@link #maxTensorShaderAccessSize() maxTensorShaderAccessSize}. */
     public static int nmaxTensorShaderAccessSize(long struct) { return memGetInt(struct + VkPhysicalDeviceTensorPropertiesARM.MAXTENSORSHADERACCESSSIZE); }
-    /** Unsafe version of {@link #maxDescriptorSetStorageTensors}. */
+    /** Unsafe version of {@link #maxDescriptorSetStorageTensors() maxDescriptorSetStorageTensors}. */
     public static int nmaxDescriptorSetStorageTensors(long struct) { return memGetInt(struct + VkPhysicalDeviceTensorPropertiesARM.MAXDESCRIPTORSETSTORAGETENSORS); }
-    /** Unsafe version of {@link #maxPerStageDescriptorSetStorageTensors}. */
+    /** Unsafe version of {@link #maxPerStageDescriptorSetStorageTensors() maxPerStageDescriptorSetStorageTensors}. */
     public static int nmaxPerStageDescriptorSetStorageTensors(long struct) { return memGetInt(struct + VkPhysicalDeviceTensorPropertiesARM.MAXPERSTAGEDESCRIPTORSETSTORAGETENSORS); }
-    /** Unsafe version of {@link #maxDescriptorSetUpdateAfterBindStorageTensors}. */
+    /** Unsafe version of {@link #maxDescriptorSetUpdateAfterBindStorageTensors() maxDescriptorSetUpdateAfterBindStorageTensors}. */
     public static int nmaxDescriptorSetUpdateAfterBindStorageTensors(long struct) { return memGetInt(struct + VkPhysicalDeviceTensorPropertiesARM.MAXDESCRIPTORSETUPDATEAFTERBINDSTORAGETENSORS); }
-    /** Unsafe version of {@link #maxPerStageDescriptorUpdateAfterBindStorageTensors}. */
+    /** Unsafe version of {@link #maxPerStageDescriptorUpdateAfterBindStorageTensors() maxPerStageDescriptorUpdateAfterBindStorageTensors}. */
     public static int nmaxPerStageDescriptorUpdateAfterBindStorageTensors(long struct) { return memGetInt(struct + VkPhysicalDeviceTensorPropertiesARM.MAXPERSTAGEDESCRIPTORUPDATEAFTERBINDSTORAGETENSORS); }
-    /** Unsafe version of {@link #shaderStorageTensorArrayNonUniformIndexingNative}. */
+    /** Unsafe version of {@link #shaderStorageTensorArrayNonUniformIndexingNative() shaderStorageTensorArrayNonUniformIndexingNative}. */
     public static int nshaderStorageTensorArrayNonUniformIndexingNative(long struct) { return memGetInt(struct + VkPhysicalDeviceTensorPropertiesARM.SHADERSTORAGETENSORARRAYNONUNIFORMINDEXINGNATIVE); }
-    /** Unsafe version of {@link #shaderTensorSupportedStages}. */
+    /** Unsafe version of {@link #shaderTensorSupportedStages() shaderTensorSupportedStages}. */
     public static int nshaderTensorSupportedStages(long struct) { return memGetInt(struct + VkPhysicalDeviceTensorPropertiesARM.SHADERTENSORSUPPORTEDSTAGES); }
 
     /** Unsafe version of {@link #sType(int) sType}. */
@@ -389,50 +373,35 @@ public class VkPhysicalDeviceTensorPropertiesARM extends Struct<VkPhysicalDevice
         }
 
         /** @return the value of the {@code sType} field. */
-        @NativeType("VkStructureType")
-        public int sType() { return VkPhysicalDeviceTensorPropertiesARM.nsType(address()); }
+        public @NativeType("VkStructureType") int sType() { return VkPhysicalDeviceTensorPropertiesARM.nsType(address()); }
         /** @return the value of the {@code pNext} field. */
-        @NativeType("void *")
-        public long pNext() { return VkPhysicalDeviceTensorPropertiesARM.npNext(address()); }
+        public @NativeType("void *") long pNext() { return VkPhysicalDeviceTensorPropertiesARM.npNext(address()); }
         /** @return the value of the {@code maxTensorDimensionCount} field. */
-        @NativeType("uint32_t")
-        public int maxTensorDimensionCount() { return VkPhysicalDeviceTensorPropertiesARM.nmaxTensorDimensionCount(address()); }
+        public @NativeType("uint32_t") int maxTensorDimensionCount() { return VkPhysicalDeviceTensorPropertiesARM.nmaxTensorDimensionCount(address()); }
         /** @return the value of the {@code maxTensorElements} field. */
-        @NativeType("uint64_t")
-        public long maxTensorElements() { return VkPhysicalDeviceTensorPropertiesARM.nmaxTensorElements(address()); }
+        public @NativeType("uint64_t") long maxTensorElements() { return VkPhysicalDeviceTensorPropertiesARM.nmaxTensorElements(address()); }
         /** @return the value of the {@code maxPerDimensionTensorElements} field. */
-        @NativeType("uint64_t")
-        public long maxPerDimensionTensorElements() { return VkPhysicalDeviceTensorPropertiesARM.nmaxPerDimensionTensorElements(address()); }
+        public @NativeType("uint64_t") long maxPerDimensionTensorElements() { return VkPhysicalDeviceTensorPropertiesARM.nmaxPerDimensionTensorElements(address()); }
         /** @return the value of the {@code maxTensorStride} field. */
-        @NativeType("int64_t")
-        public long maxTensorStride() { return VkPhysicalDeviceTensorPropertiesARM.nmaxTensorStride(address()); }
+        public @NativeType("int64_t") long maxTensorStride() { return VkPhysicalDeviceTensorPropertiesARM.nmaxTensorStride(address()); }
         /** @return the value of the {@code maxTensorSize} field. */
-        @NativeType("uint64_t")
-        public long maxTensorSize() { return VkPhysicalDeviceTensorPropertiesARM.nmaxTensorSize(address()); }
+        public @NativeType("uint64_t") long maxTensorSize() { return VkPhysicalDeviceTensorPropertiesARM.nmaxTensorSize(address()); }
         /** @return the value of the {@code maxTensorShaderAccessArrayLength} field. */
-        @NativeType("uint32_t")
-        public int maxTensorShaderAccessArrayLength() { return VkPhysicalDeviceTensorPropertiesARM.nmaxTensorShaderAccessArrayLength(address()); }
+        public @NativeType("uint32_t") int maxTensorShaderAccessArrayLength() { return VkPhysicalDeviceTensorPropertiesARM.nmaxTensorShaderAccessArrayLength(address()); }
         /** @return the value of the {@code maxTensorShaderAccessSize} field. */
-        @NativeType("uint32_t")
-        public int maxTensorShaderAccessSize() { return VkPhysicalDeviceTensorPropertiesARM.nmaxTensorShaderAccessSize(address()); }
+        public @NativeType("uint32_t") int maxTensorShaderAccessSize() { return VkPhysicalDeviceTensorPropertiesARM.nmaxTensorShaderAccessSize(address()); }
         /** @return the value of the {@code maxDescriptorSetStorageTensors} field. */
-        @NativeType("uint32_t")
-        public int maxDescriptorSetStorageTensors() { return VkPhysicalDeviceTensorPropertiesARM.nmaxDescriptorSetStorageTensors(address()); }
+        public @NativeType("uint32_t") int maxDescriptorSetStorageTensors() { return VkPhysicalDeviceTensorPropertiesARM.nmaxDescriptorSetStorageTensors(address()); }
         /** @return the value of the {@code maxPerStageDescriptorSetStorageTensors} field. */
-        @NativeType("uint32_t")
-        public int maxPerStageDescriptorSetStorageTensors() { return VkPhysicalDeviceTensorPropertiesARM.nmaxPerStageDescriptorSetStorageTensors(address()); }
+        public @NativeType("uint32_t") int maxPerStageDescriptorSetStorageTensors() { return VkPhysicalDeviceTensorPropertiesARM.nmaxPerStageDescriptorSetStorageTensors(address()); }
         /** @return the value of the {@code maxDescriptorSetUpdateAfterBindStorageTensors} field. */
-        @NativeType("uint32_t")
-        public int maxDescriptorSetUpdateAfterBindStorageTensors() { return VkPhysicalDeviceTensorPropertiesARM.nmaxDescriptorSetUpdateAfterBindStorageTensors(address()); }
+        public @NativeType("uint32_t") int maxDescriptorSetUpdateAfterBindStorageTensors() { return VkPhysicalDeviceTensorPropertiesARM.nmaxDescriptorSetUpdateAfterBindStorageTensors(address()); }
         /** @return the value of the {@code maxPerStageDescriptorUpdateAfterBindStorageTensors} field. */
-        @NativeType("uint32_t")
-        public int maxPerStageDescriptorUpdateAfterBindStorageTensors() { return VkPhysicalDeviceTensorPropertiesARM.nmaxPerStageDescriptorUpdateAfterBindStorageTensors(address()); }
+        public @NativeType("uint32_t") int maxPerStageDescriptorUpdateAfterBindStorageTensors() { return VkPhysicalDeviceTensorPropertiesARM.nmaxPerStageDescriptorUpdateAfterBindStorageTensors(address()); }
         /** @return the value of the {@code shaderStorageTensorArrayNonUniformIndexingNative} field. */
-        @NativeType("VkBool32")
-        public boolean shaderStorageTensorArrayNonUniformIndexingNative() { return VkPhysicalDeviceTensorPropertiesARM.nshaderStorageTensorArrayNonUniformIndexingNative(address()) != 0; }
+        public @NativeType("VkBool32") boolean shaderStorageTensorArrayNonUniformIndexingNative() { return VkPhysicalDeviceTensorPropertiesARM.nshaderStorageTensorArrayNonUniformIndexingNative(address()) != 0; }
         /** @return the value of the {@code shaderTensorSupportedStages} field. */
-        @NativeType("VkShaderStageFlags")
-        public int shaderTensorSupportedStages() { return VkPhysicalDeviceTensorPropertiesARM.nshaderTensorSupportedStages(address()); }
+        public @NativeType("VkShaderStageFlags") int shaderTensorSupportedStages() { return VkPhysicalDeviceTensorPropertiesARM.nshaderTensorSupportedStages(address()); }
 
         /** Sets the specified value to the {@code sType} field. */
         public VkPhysicalDeviceTensorPropertiesARM.Buffer sType(@NativeType("VkStructureType") int value) { VkPhysicalDeviceTensorPropertiesARM.nsType(address(), value); return this; }

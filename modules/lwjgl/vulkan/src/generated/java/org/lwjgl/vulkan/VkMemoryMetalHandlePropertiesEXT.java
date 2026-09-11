@@ -13,7 +13,6 @@ import org.lwjgl.*;
 import org.lwjgl.system.*;
 
 import static org.lwjgl.system.MemoryUtil.*;
-import static org.lwjgl.system.MemoryStack.*;
 
 /**
  * <pre>{@code
@@ -38,7 +37,7 @@ public class VkMemoryMetalHandlePropertiesEXT extends Struct<VkMemoryMetalHandle
         MEMORYTYPEBITS;
 
     static {
-        Layout layout = __struct(
+        var layout = __struct(
             __member(4),
             __member(POINTER_SIZE),
             __member(4)
@@ -68,21 +67,19 @@ public class VkMemoryMetalHandlePropertiesEXT extends Struct<VkMemoryMetalHandle
      * <p>The created instance holds a strong reference to the container object.</p>
      */
     public VkMemoryMetalHandlePropertiesEXT(ByteBuffer container) {
-        super(memAddress(container), __checkContainer(container, SIZEOF));
+        __checkContainer(container, SIZEOF);
+        super(memAddress(container), container);
     }
 
     @Override
     public int sizeof() { return SIZEOF; }
 
     /** @return the value of the {@code sType} field. */
-    @NativeType("VkStructureType")
-    public int sType() { return nsType(address()); }
+    public @NativeType("VkStructureType") int sType() { return nsType(address()); }
     /** @return the value of the {@code pNext} field. */
-    @NativeType("void *")
-    public long pNext() { return npNext(address()); }
+    public @NativeType("void *") long pNext() { return npNext(address()); }
     /** @return the value of the {@code memoryTypeBits} field. */
-    @NativeType("uint32_t")
-    public int memoryTypeBits() { return nmemoryTypeBits(address()); }
+    public @NativeType("uint32_t") int memoryTypeBits() { return nmemoryTypeBits(address()); }
 
     /** Sets the specified value to the {@code sType} field. */
     public VkMemoryMetalHandlePropertiesEXT sType(@NativeType("VkStructureType") int value) { nsType(address(), value); return this; }
@@ -98,7 +95,6 @@ public class VkMemoryMetalHandlePropertiesEXT extends Struct<VkMemoryMetalHandle
     ) {
         sType(sType);
         pNext(pNext);
-
         return this;
     }
 
@@ -128,7 +124,7 @@ public class VkMemoryMetalHandlePropertiesEXT extends Struct<VkMemoryMetalHandle
 
     /** Returns a new {@code VkMemoryMetalHandlePropertiesEXT} instance allocated with {@link BufferUtils}. */
     public static VkMemoryMetalHandlePropertiesEXT create() {
-        ByteBuffer container = BufferUtils.createByteBuffer(SIZEOF);
+        var container = BufferUtils.createByteBuffer(SIZEOF);
         return new VkMemoryMetalHandlePropertiesEXT(memAddress(container), container);
     }
 
@@ -166,7 +162,7 @@ public class VkMemoryMetalHandlePropertiesEXT extends Struct<VkMemoryMetalHandle
      * @param capacity the buffer capacity
      */
     public static VkMemoryMetalHandlePropertiesEXT.Buffer create(int capacity) {
-        ByteBuffer container = __create(capacity, SIZEOF);
+        var container = __create(capacity, SIZEOF);
         return new Buffer(memAddress(container), container, -1, 0, capacity, capacity);
     }
 
@@ -225,11 +221,11 @@ public class VkMemoryMetalHandlePropertiesEXT extends Struct<VkMemoryMetalHandle
 
     // -----------------------------------
 
-    /** Unsafe version of {@link #sType}. */
+    /** Unsafe version of {@link #sType() sType}. */
     public static int nsType(long struct) { return memGetInt(struct + VkMemoryMetalHandlePropertiesEXT.STYPE); }
-    /** Unsafe version of {@link #pNext}. */
+    /** Unsafe version of {@link #pNext() pNext}. */
     public static long npNext(long struct) { return memGetAddress(struct + VkMemoryMetalHandlePropertiesEXT.PNEXT); }
-    /** Unsafe version of {@link #memoryTypeBits}. */
+    /** Unsafe version of {@link #memoryTypeBits() memoryTypeBits}. */
     public static int nmemoryTypeBits(long struct) { return memGetInt(struct + VkMemoryMetalHandlePropertiesEXT.MEMORYTYPEBITS); }
 
     /** Unsafe version of {@link #sType(int) sType}. */
@@ -281,14 +277,11 @@ public class VkMemoryMetalHandlePropertiesEXT extends Struct<VkMemoryMetalHandle
         }
 
         /** @return the value of the {@code sType} field. */
-        @NativeType("VkStructureType")
-        public int sType() { return VkMemoryMetalHandlePropertiesEXT.nsType(address()); }
+        public @NativeType("VkStructureType") int sType() { return VkMemoryMetalHandlePropertiesEXT.nsType(address()); }
         /** @return the value of the {@code pNext} field. */
-        @NativeType("void *")
-        public long pNext() { return VkMemoryMetalHandlePropertiesEXT.npNext(address()); }
+        public @NativeType("void *") long pNext() { return VkMemoryMetalHandlePropertiesEXT.npNext(address()); }
         /** @return the value of the {@code memoryTypeBits} field. */
-        @NativeType("uint32_t")
-        public int memoryTypeBits() { return VkMemoryMetalHandlePropertiesEXT.nmemoryTypeBits(address()); }
+        public @NativeType("uint32_t") int memoryTypeBits() { return VkMemoryMetalHandlePropertiesEXT.nmemoryTypeBits(address()); }
 
         /** Sets the specified value to the {@code sType} field. */
         public VkMemoryMetalHandlePropertiesEXT.Buffer sType(@NativeType("VkStructureType") int value) { VkMemoryMetalHandlePropertiesEXT.nsType(address(), value); return this; }

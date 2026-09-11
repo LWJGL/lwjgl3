@@ -42,7 +42,7 @@ public class NkDrawCommand extends Struct<NkDrawCommand> {
         NkRect.createSafe(NULL);
         NkHandle.createSafe(NULL);
 
-        Layout layout = __struct(
+        var layout = __struct(
             __member(4),
             __member(NkRect.SIZEOF, NkRect.ALIGNOF),
             __member(NkHandle.SIZEOF, NkHandle.ALIGNOF),
@@ -74,24 +74,21 @@ public class NkDrawCommand extends Struct<NkDrawCommand> {
      * <p>The created instance holds a strong reference to the container object.</p>
      */
     public NkDrawCommand(ByteBuffer container) {
-        super(memAddress(container), __checkContainer(container, SIZEOF));
+        __checkContainer(container, SIZEOF);
+        super(memAddress(container), container);
     }
 
     @Override
     public int sizeof() { return SIZEOF; }
 
     /** @return the value of the {@code elem_count} field. */
-    @NativeType("unsigned int")
-    public int elem_count() { return nelem_count(address()); }
+    public @NativeType("unsigned int") int elem_count() { return nelem_count(address()); }
     /** @return a {@link NkRect} view of the {@code clip_rect} field. */
-    @NativeType("struct nk_rect")
-    public NkRect clip_rect() { return nclip_rect(address()); }
+    public @NativeType("struct nk_rect") NkRect clip_rect() { return nclip_rect(address()); }
     /** @return a {@link NkHandle} view of the {@code texture} field. */
-    @NativeType("nk_handle")
-    public NkHandle texture() { return ntexture(address()); }
+    public @NativeType("nk_handle") NkHandle texture() { return ntexture(address()); }
     /** @return a {@link NkHandle} view of the {@code userdata} field. */
-    @NativeType("nk_handle")
-    public NkHandle userdata() { return nuserdata(address()); }
+    public @NativeType("nk_handle") NkHandle userdata() { return nuserdata(address()); }
 
     // -----------------------------------
 
@@ -122,13 +119,13 @@ public class NkDrawCommand extends Struct<NkDrawCommand> {
 
     // -----------------------------------
 
-    /** Unsafe version of {@link #elem_count}. */
+    /** Unsafe version of {@link #elem_count() elem_count}. */
     public static int nelem_count(long struct) { return memGetInt(struct + NkDrawCommand.ELEM_COUNT); }
-    /** Unsafe version of {@link #clip_rect}. */
+    /** Unsafe version of {@link #clip_rect() clip_rect}. */
     public static NkRect nclip_rect(long struct) { return NkRect.create(struct + NkDrawCommand.CLIP_RECT); }
-    /** Unsafe version of {@link #texture}. */
+    /** Unsafe version of {@link #texture() texture}. */
     public static NkHandle ntexture(long struct) { return NkHandle.create(struct + NkDrawCommand.TEXTURE); }
-    /** Unsafe version of {@link #userdata}. */
+    /** Unsafe version of {@link #userdata() userdata}. */
     public static NkHandle nuserdata(long struct) { return NkHandle.create(struct + NkDrawCommand.USERDATA); }
 
     // -----------------------------------
@@ -175,17 +172,13 @@ public class NkDrawCommand extends Struct<NkDrawCommand> {
         }
 
         /** @return the value of the {@code elem_count} field. */
-        @NativeType("unsigned int")
-        public int elem_count() { return NkDrawCommand.nelem_count(address()); }
+        public @NativeType("unsigned int") int elem_count() { return NkDrawCommand.nelem_count(address()); }
         /** @return a {@link NkRect} view of the {@code clip_rect} field. */
-        @NativeType("struct nk_rect")
-        public NkRect clip_rect() { return NkDrawCommand.nclip_rect(address()); }
+        public @NativeType("struct nk_rect") NkRect clip_rect() { return NkDrawCommand.nclip_rect(address()); }
         /** @return a {@link NkHandle} view of the {@code texture} field. */
-        @NativeType("nk_handle")
-        public NkHandle texture() { return NkDrawCommand.ntexture(address()); }
+        public @NativeType("nk_handle") NkHandle texture() { return NkDrawCommand.ntexture(address()); }
         /** @return a {@link NkHandle} view of the {@code userdata} field. */
-        @NativeType("nk_handle")
-        public NkHandle userdata() { return NkDrawCommand.nuserdata(address()); }
+        public @NativeType("nk_handle") NkHandle userdata() { return NkDrawCommand.nuserdata(address()); }
 
     }
 

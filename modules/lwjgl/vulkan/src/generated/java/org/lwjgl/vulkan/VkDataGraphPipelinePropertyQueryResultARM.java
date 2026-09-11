@@ -13,7 +13,6 @@ import org.lwjgl.*;
 import org.lwjgl.system.*;
 
 import static org.lwjgl.system.MemoryUtil.*;
-import static org.lwjgl.system.MemoryStack.*;
 
 /**
  * <pre>{@code
@@ -44,7 +43,7 @@ public class VkDataGraphPipelinePropertyQueryResultARM extends Struct<VkDataGrap
         PDATA;
 
     static {
-        Layout layout = __struct(
+        var layout = __struct(
             __member(4),
             __member(POINTER_SIZE),
             __member(4),
@@ -80,30 +79,25 @@ public class VkDataGraphPipelinePropertyQueryResultARM extends Struct<VkDataGrap
      * <p>The created instance holds a strong reference to the container object.</p>
      */
     public VkDataGraphPipelinePropertyQueryResultARM(ByteBuffer container) {
-        super(memAddress(container), __checkContainer(container, SIZEOF));
+        __checkContainer(container, SIZEOF);
+        super(memAddress(container), container);
     }
 
     @Override
     public int sizeof() { return SIZEOF; }
 
     /** @return the value of the {@code sType} field. */
-    @NativeType("VkStructureType")
-    public int sType() { return nsType(address()); }
+    public @NativeType("VkStructureType") int sType() { return nsType(address()); }
     /** @return the value of the {@code pNext} field. */
-    @NativeType("void *")
-    public long pNext() { return npNext(address()); }
+    public @NativeType("void *") long pNext() { return npNext(address()); }
     /** @return the value of the {@code property} field. */
-    @NativeType("VkDataGraphPipelinePropertyARM")
-    public int property() { return nproperty(address()); }
+    public @NativeType("VkDataGraphPipelinePropertyARM") int property() { return nproperty(address()); }
     /** @return the value of the {@code isText} field. */
-    @NativeType("VkBool32")
-    public boolean isText() { return nisText(address()) != 0; }
+    public @NativeType("VkBool32") boolean isText() { return nisText(address()) != 0; }
     /** @return the value of the {@code dataSize} field. */
-    @NativeType("size_t")
-    public long dataSize() { return ndataSize(address()); }
+    public @NativeType("size_t") long dataSize() { return ndataSize(address()); }
     /** @return a {@link ByteBuffer} view of the data pointed to by the {@code pData} field. */
-    @NativeType("void *")
-    public @Nullable ByteBuffer pData() { return npData(address()); }
+    public @Nullable @NativeType("void *") ByteBuffer pData() { return npData(address()); }
 
     /** Sets the specified value to the {@code sType} field. */
     public VkDataGraphPipelinePropertyQueryResultARM sType(@NativeType("VkStructureType") int value) { nsType(address(), value); return this; }
@@ -135,7 +129,6 @@ public class VkDataGraphPipelinePropertyQueryResultARM extends Struct<VkDataGrap
         isText(isText);
         dataSize(dataSize);
         pData(pData);
-
         return this;
     }
 
@@ -165,7 +158,7 @@ public class VkDataGraphPipelinePropertyQueryResultARM extends Struct<VkDataGrap
 
     /** Returns a new {@code VkDataGraphPipelinePropertyQueryResultARM} instance allocated with {@link BufferUtils}. */
     public static VkDataGraphPipelinePropertyQueryResultARM create() {
-        ByteBuffer container = BufferUtils.createByteBuffer(SIZEOF);
+        var container = BufferUtils.createByteBuffer(SIZEOF);
         return new VkDataGraphPipelinePropertyQueryResultARM(memAddress(container), container);
     }
 
@@ -203,7 +196,7 @@ public class VkDataGraphPipelinePropertyQueryResultARM extends Struct<VkDataGrap
      * @param capacity the buffer capacity
      */
     public static VkDataGraphPipelinePropertyQueryResultARM.Buffer create(int capacity) {
-        ByteBuffer container = __create(capacity, SIZEOF);
+        var container = __create(capacity, SIZEOF);
         return new Buffer(memAddress(container), container, -1, 0, capacity, capacity);
     }
 
@@ -262,15 +255,15 @@ public class VkDataGraphPipelinePropertyQueryResultARM extends Struct<VkDataGrap
 
     // -----------------------------------
 
-    /** Unsafe version of {@link #sType}. */
+    /** Unsafe version of {@link #sType() sType}. */
     public static int nsType(long struct) { return memGetInt(struct + VkDataGraphPipelinePropertyQueryResultARM.STYPE); }
-    /** Unsafe version of {@link #pNext}. */
+    /** Unsafe version of {@link #pNext() pNext}. */
     public static long npNext(long struct) { return memGetAddress(struct + VkDataGraphPipelinePropertyQueryResultARM.PNEXT); }
-    /** Unsafe version of {@link #property}. */
+    /** Unsafe version of {@link #property() property}. */
     public static int nproperty(long struct) { return memGetInt(struct + VkDataGraphPipelinePropertyQueryResultARM.PROPERTY); }
-    /** Unsafe version of {@link #isText}. */
+    /** Unsafe version of {@link #isText() isText}. */
     public static int nisText(long struct) { return memGetInt(struct + VkDataGraphPipelinePropertyQueryResultARM.ISTEXT); }
-    /** Unsafe version of {@link #dataSize}. */
+    /** Unsafe version of {@link #dataSize() dataSize}. */
     public static long ndataSize(long struct) { return memGetAddress(struct + VkDataGraphPipelinePropertyQueryResultARM.DATASIZE); }
     /** Unsafe version of {@link #pData() pData}. */
     public static @Nullable ByteBuffer npData(long struct) { return memByteBufferSafe(memGetAddress(struct + VkDataGraphPipelinePropertyQueryResultARM.PDATA), (int)ndataSize(struct)); }
@@ -286,7 +279,12 @@ public class VkDataGraphPipelinePropertyQueryResultARM extends Struct<VkDataGrap
     /** Sets the specified value to the {@code dataSize} field of the specified {@code struct}. */
     public static void ndataSize(long struct, long value) { memPutAddress(struct + VkDataGraphPipelinePropertyQueryResultARM.DATASIZE, value); }
     /** Unsafe version of {@link #pData(ByteBuffer) pData}. */
-    public static void npData(long struct, @Nullable ByteBuffer value) { memPutAddress(struct + VkDataGraphPipelinePropertyQueryResultARM.PDATA, memAddressSafe(value)); if (value != null) { ndataSize(struct, value.remaining()); } }
+    public static void npData(long struct, @Nullable ByteBuffer value) {
+        memPutAddress(struct + VkDataGraphPipelinePropertyQueryResultARM.PDATA, memAddressSafe(value));
+        if (value != null) {
+            ndataSize(struct, value.remaining());
+        }
+    }
 
     // -----------------------------------
 
@@ -332,23 +330,17 @@ public class VkDataGraphPipelinePropertyQueryResultARM extends Struct<VkDataGrap
         }
 
         /** @return the value of the {@code sType} field. */
-        @NativeType("VkStructureType")
-        public int sType() { return VkDataGraphPipelinePropertyQueryResultARM.nsType(address()); }
+        public @NativeType("VkStructureType") int sType() { return VkDataGraphPipelinePropertyQueryResultARM.nsType(address()); }
         /** @return the value of the {@code pNext} field. */
-        @NativeType("void *")
-        public long pNext() { return VkDataGraphPipelinePropertyQueryResultARM.npNext(address()); }
+        public @NativeType("void *") long pNext() { return VkDataGraphPipelinePropertyQueryResultARM.npNext(address()); }
         /** @return the value of the {@code property} field. */
-        @NativeType("VkDataGraphPipelinePropertyARM")
-        public int property() { return VkDataGraphPipelinePropertyQueryResultARM.nproperty(address()); }
+        public @NativeType("VkDataGraphPipelinePropertyARM") int property() { return VkDataGraphPipelinePropertyQueryResultARM.nproperty(address()); }
         /** @return the value of the {@code isText} field. */
-        @NativeType("VkBool32")
-        public boolean isText() { return VkDataGraphPipelinePropertyQueryResultARM.nisText(address()) != 0; }
+        public @NativeType("VkBool32") boolean isText() { return VkDataGraphPipelinePropertyQueryResultARM.nisText(address()) != 0; }
         /** @return the value of the {@code dataSize} field. */
-        @NativeType("size_t")
-        public long dataSize() { return VkDataGraphPipelinePropertyQueryResultARM.ndataSize(address()); }
+        public @NativeType("size_t") long dataSize() { return VkDataGraphPipelinePropertyQueryResultARM.ndataSize(address()); }
         /** @return a {@link ByteBuffer} view of the data pointed to by the {@code pData} field. */
-        @NativeType("void *")
-        public @Nullable ByteBuffer pData() { return VkDataGraphPipelinePropertyQueryResultARM.npData(address()); }
+        public @Nullable @NativeType("void *") ByteBuffer pData() { return VkDataGraphPipelinePropertyQueryResultARM.npData(address()); }
 
         /** Sets the specified value to the {@code sType} field. */
         public VkDataGraphPipelinePropertyQueryResultARM.Buffer sType(@NativeType("VkStructureType") int value) { VkDataGraphPipelinePropertyQueryResultARM.nsType(address(), value); return this; }

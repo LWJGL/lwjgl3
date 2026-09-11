@@ -13,7 +13,6 @@ import org.lwjgl.*;
 import org.lwjgl.system.*;
 
 import static org.lwjgl.system.MemoryUtil.*;
-import static org.lwjgl.system.MemoryStack.*;
 
 /**
  * <pre><code>
@@ -40,7 +39,7 @@ public class XrRenderModelStateEXT extends Struct<XrRenderModelStateEXT> impleme
         NODESTATES;
 
     static {
-        Layout layout = __struct(
+        var layout = __struct(
             __member(4),
             __member(POINTER_SIZE),
             __member(4),
@@ -72,24 +71,21 @@ public class XrRenderModelStateEXT extends Struct<XrRenderModelStateEXT> impleme
      * <p>The created instance holds a strong reference to the container object.</p>
      */
     public XrRenderModelStateEXT(ByteBuffer container) {
-        super(memAddress(container), __checkContainer(container, SIZEOF));
+        __checkContainer(container, SIZEOF);
+        super(memAddress(container), container);
     }
 
     @Override
     public int sizeof() { return SIZEOF; }
 
     /** @return the value of the {@code type} field. */
-    @NativeType("XrStructureType")
-    public int type() { return ntype(address()); }
+    public @NativeType("XrStructureType") int type() { return ntype(address()); }
     /** @return the value of the {@code next} field. */
-    @NativeType("void *")
-    public long next() { return nnext(address()); }
+    public @NativeType("void *") long next() { return nnext(address()); }
     /** @return the value of the {@code nodeStateCount} field. */
-    @NativeType("uint32_t")
-    public int nodeStateCount() { return nnodeStateCount(address()); }
+    public @NativeType("uint32_t") int nodeStateCount() { return nnodeStateCount(address()); }
     /** @return a {@link XrRenderModelNodeStateEXT.Buffer} view of the struct array pointed to by the {@code nodeStates} field. */
-    @NativeType("XrRenderModelNodeStateEXT *")
-    public XrRenderModelNodeStateEXT.@Nullable Buffer nodeStates() { return nnodeStates(address()); }
+    public @NativeType("XrRenderModelNodeStateEXT *") XrRenderModelNodeStateEXT.@Nullable Buffer nodeStates() { return nnodeStates(address()); }
 
     /** Sets the specified value to the {@code type} field. */
     public XrRenderModelStateEXT type(@NativeType("XrStructureType") int value) { ntype(address(), value); return this; }
@@ -113,7 +109,6 @@ public class XrRenderModelStateEXT extends Struct<XrRenderModelStateEXT> impleme
         next(next);
         nodeStateCount(nodeStateCount);
         nodeStates(nodeStates);
-
         return this;
     }
 
@@ -143,7 +138,7 @@ public class XrRenderModelStateEXT extends Struct<XrRenderModelStateEXT> impleme
 
     /** Returns a new {@code XrRenderModelStateEXT} instance allocated with {@link BufferUtils}. */
     public static XrRenderModelStateEXT create() {
-        ByteBuffer container = BufferUtils.createByteBuffer(SIZEOF);
+        var container = BufferUtils.createByteBuffer(SIZEOF);
         return new XrRenderModelStateEXT(memAddress(container), container);
     }
 
@@ -181,7 +176,7 @@ public class XrRenderModelStateEXT extends Struct<XrRenderModelStateEXT> impleme
      * @param capacity the buffer capacity
      */
     public static XrRenderModelStateEXT.Buffer create(int capacity) {
-        ByteBuffer container = __create(capacity, SIZEOF);
+        var container = __create(capacity, SIZEOF);
         return new Buffer(memAddress(container), container, -1, 0, capacity, capacity);
     }
 
@@ -240,13 +235,13 @@ public class XrRenderModelStateEXT extends Struct<XrRenderModelStateEXT> impleme
 
     // -----------------------------------
 
-    /** Unsafe version of {@link #type}. */
+    /** Unsafe version of {@link #type() type}. */
     public static int ntype(long struct) { return memGetInt(struct + XrRenderModelStateEXT.TYPE); }
-    /** Unsafe version of {@link #next}. */
+    /** Unsafe version of {@link #next() next}. */
     public static long nnext(long struct) { return memGetAddress(struct + XrRenderModelStateEXT.NEXT); }
-    /** Unsafe version of {@link #nodeStateCount}. */
+    /** Unsafe version of {@link #nodeStateCount() nodeStateCount}. */
     public static int nnodeStateCount(long struct) { return memGetInt(struct + XrRenderModelStateEXT.NODESTATECOUNT); }
-    /** Unsafe version of {@link #nodeStates}. */
+    /** Unsafe version of {@link #nodeStates() nodeStates}. */
     public static XrRenderModelNodeStateEXT.@Nullable Buffer nnodeStates(long struct) { return XrRenderModelNodeStateEXT.createSafe(memGetAddress(struct + XrRenderModelStateEXT.NODESTATES), nnodeStateCount(struct)); }
 
     /** Unsafe version of {@link #type(int) type}. */
@@ -256,7 +251,12 @@ public class XrRenderModelStateEXT extends Struct<XrRenderModelStateEXT> impleme
     /** Sets the specified value to the {@code nodeStateCount} field of the specified {@code struct}. */
     public static void nnodeStateCount(long struct, int value) { memPutInt(struct + XrRenderModelStateEXT.NODESTATECOUNT, value); }
     /** Unsafe version of {@link #nodeStates(XrRenderModelNodeStateEXT.Buffer) nodeStates}. */
-    public static void nnodeStates(long struct, XrRenderModelNodeStateEXT.@Nullable Buffer value) { memPutAddress(struct + XrRenderModelStateEXT.NODESTATES, memAddressSafe(value)); if (value != null) { nnodeStateCount(struct, value.remaining()); } }
+    public static void nnodeStates(long struct, XrRenderModelNodeStateEXT.@Nullable Buffer value) {
+        memPutAddress(struct + XrRenderModelStateEXT.NODESTATES, memAddressSafe(value));
+        if (value != null) {
+            nnodeStateCount(struct, value.remaining());
+        }
+    }
 
     // -----------------------------------
 
@@ -302,17 +302,13 @@ public class XrRenderModelStateEXT extends Struct<XrRenderModelStateEXT> impleme
         }
 
         /** @return the value of the {@code type} field. */
-        @NativeType("XrStructureType")
-        public int type() { return XrRenderModelStateEXT.ntype(address()); }
+        public @NativeType("XrStructureType") int type() { return XrRenderModelStateEXT.ntype(address()); }
         /** @return the value of the {@code next} field. */
-        @NativeType("void *")
-        public long next() { return XrRenderModelStateEXT.nnext(address()); }
+        public @NativeType("void *") long next() { return XrRenderModelStateEXT.nnext(address()); }
         /** @return the value of the {@code nodeStateCount} field. */
-        @NativeType("uint32_t")
-        public int nodeStateCount() { return XrRenderModelStateEXT.nnodeStateCount(address()); }
+        public @NativeType("uint32_t") int nodeStateCount() { return XrRenderModelStateEXT.nnodeStateCount(address()); }
         /** @return a {@link XrRenderModelNodeStateEXT.Buffer} view of the struct array pointed to by the {@code nodeStates} field. */
-        @NativeType("XrRenderModelNodeStateEXT *")
-        public XrRenderModelNodeStateEXT.@Nullable Buffer nodeStates() { return XrRenderModelStateEXT.nnodeStates(address()); }
+        public @NativeType("XrRenderModelNodeStateEXT *") XrRenderModelNodeStateEXT.@Nullable Buffer nodeStates() { return XrRenderModelStateEXT.nnodeStates(address()); }
 
         /** Sets the specified value to the {@code type} field. */
         public XrRenderModelStateEXT.Buffer type(@NativeType("XrStructureType") int value) { XrRenderModelStateEXT.ntype(address(), value); return this; }

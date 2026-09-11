@@ -13,7 +13,6 @@ import org.lwjgl.*;
 import org.lwjgl.system.*;
 
 import static org.lwjgl.system.MemoryUtil.*;
-import static org.lwjgl.system.MemoryStack.*;
 
 /**
  * <pre>{@code
@@ -34,7 +33,7 @@ public class VkSetStateFlagsIndirectCommandNV extends Struct<VkSetStateFlagsIndi
         DATA;
 
     static {
-        Layout layout = __struct(
+        var layout = __struct(
             __member(4)
         );
 
@@ -60,15 +59,15 @@ public class VkSetStateFlagsIndirectCommandNV extends Struct<VkSetStateFlagsIndi
      * <p>The created instance holds a strong reference to the container object.</p>
      */
     public VkSetStateFlagsIndirectCommandNV(ByteBuffer container) {
-        super(memAddress(container), __checkContainer(container, SIZEOF));
+        __checkContainer(container, SIZEOF);
+        super(memAddress(container), container);
     }
 
     @Override
     public int sizeof() { return SIZEOF; }
 
     /** @return the value of the {@code data} field. */
-    @NativeType("uint32_t")
-    public int data() { return ndata(address()); }
+    public @NativeType("uint32_t") int data() { return ndata(address()); }
 
     /** Sets the specified value to the {@code data} field. */
     public VkSetStateFlagsIndirectCommandNV data(@NativeType("uint32_t") int value) { ndata(address(), value); return this; }
@@ -99,7 +98,7 @@ public class VkSetStateFlagsIndirectCommandNV extends Struct<VkSetStateFlagsIndi
 
     /** Returns a new {@code VkSetStateFlagsIndirectCommandNV} instance allocated with {@link BufferUtils}. */
     public static VkSetStateFlagsIndirectCommandNV create() {
-        ByteBuffer container = BufferUtils.createByteBuffer(SIZEOF);
+        var container = BufferUtils.createByteBuffer(SIZEOF);
         return new VkSetStateFlagsIndirectCommandNV(memAddress(container), container);
     }
 
@@ -137,7 +136,7 @@ public class VkSetStateFlagsIndirectCommandNV extends Struct<VkSetStateFlagsIndi
      * @param capacity the buffer capacity
      */
     public static VkSetStateFlagsIndirectCommandNV.Buffer create(int capacity) {
-        ByteBuffer container = __create(capacity, SIZEOF);
+        var container = __create(capacity, SIZEOF);
         return new Buffer(memAddress(container), container, -1, 0, capacity, capacity);
     }
 
@@ -196,7 +195,7 @@ public class VkSetStateFlagsIndirectCommandNV extends Struct<VkSetStateFlagsIndi
 
     // -----------------------------------
 
-    /** Unsafe version of {@link #data}. */
+    /** Unsafe version of {@link #data() data}. */
     public static int ndata(long struct) { return memGetInt(struct + VkSetStateFlagsIndirectCommandNV.DATA); }
 
     /** Unsafe version of {@link #data(int) data}. */
@@ -246,8 +245,7 @@ public class VkSetStateFlagsIndirectCommandNV extends Struct<VkSetStateFlagsIndi
         }
 
         /** @return the value of the {@code data} field. */
-        @NativeType("uint32_t")
-        public int data() { return VkSetStateFlagsIndirectCommandNV.ndata(address()); }
+        public @NativeType("uint32_t") int data() { return VkSetStateFlagsIndirectCommandNV.ndata(address()); }
 
         /** Sets the specified value to the {@code data} field. */
         public VkSetStateFlagsIndirectCommandNV.Buffer data(@NativeType("uint32_t") int value) { VkSetStateFlagsIndirectCommandNV.ndata(address(), value); return this; }

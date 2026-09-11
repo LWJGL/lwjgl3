@@ -11,8 +11,6 @@ import java.nio.*;
 
 import org.lwjgl.system.*;
 
-import static org.lwjgl.system.Checks.*;
-
 public class EXTCapture {
 
     public static final int
@@ -33,38 +31,33 @@ public class EXTCapture {
     }
 
     /** {@code ALCdevice * alcCaptureOpenDevice(ALCchar const * deviceName, ALCuint frequency, ALCenum format, ALCsizei samples)} */
-    @NativeType("ALCdevice *")
-    public static long alcCaptureOpenDevice(@NativeType("ALCchar const *") @Nullable ByteBuffer deviceName, @NativeType("ALCuint") int frequency, @NativeType("ALCenum") int format, @NativeType("ALCsizei") int samples) {
+    public static @NativeType("ALCdevice *") long alcCaptureOpenDevice(@Nullable @NativeType("ALCchar const *") ByteBuffer deviceName, @NativeType("ALCuint") int frequency, @NativeType("ALCenum") int format, @NativeType("ALCsizei") int samples) {
         return ALC11.alcCaptureOpenDevice(deviceName, frequency, format, samples);
     }
 
     /** {@code ALCdevice * alcCaptureOpenDevice(ALCchar const * deviceName, ALCuint frequency, ALCenum format, ALCsizei samples)} */
-    @NativeType("ALCdevice *")
-    public static long alcCaptureOpenDevice(@NativeType("ALCchar const *") @Nullable CharSequence deviceName, @NativeType("ALCuint") int frequency, @NativeType("ALCenum") int format, @NativeType("ALCsizei") int samples) {
+    public static @NativeType("ALCdevice *") long alcCaptureOpenDevice(@Nullable @NativeType("ALCchar const *") CharSequence deviceName, @NativeType("ALCuint") int frequency, @NativeType("ALCenum") int format, @NativeType("ALCsizei") int samples) {
         return ALC11.alcCaptureOpenDevice(deviceName, frequency, format, samples);
     }
 
     // --- [ alcCaptureCloseDevice ] ---
 
     /** {@code ALCboolean alcCaptureCloseDevice(ALCdevice * device)} */
-    @NativeType("ALCboolean")
-    public static boolean alcCaptureCloseDevice(@NativeType("ALCdevice *") long device) {
+    public static @NativeType("ALCboolean") boolean alcCaptureCloseDevice(@NativeType("ALCdevice *") long device) {
         return ALC11.alcCaptureCloseDevice(device);
     }
 
     // --- [ alcCaptureStart ] ---
 
     /** {@code ALCvoid alcCaptureStart(ALCdevice * device)} */
-    @NativeType("ALCvoid")
-    public static void alcCaptureStart(@NativeType("ALCdevice *") long device) {
+    public static @NativeType("ALCvoid") void alcCaptureStart(@NativeType("ALCdevice *") long device) {
         ALC11.alcCaptureStart(device);
     }
 
     // --- [ alcCaptureStop ] ---
 
     /** {@code ALCvoid alcCaptureStop(ALCdevice * device)} */
-    @NativeType("ALCvoid")
-    public static void alcCaptureStop(@NativeType("ALCdevice *") long device) {
+    public static @NativeType("ALCvoid") void alcCaptureStop(@NativeType("ALCdevice *") long device) {
         ALC11.alcCaptureStop(device);
     }
 
@@ -76,44 +69,22 @@ public class EXTCapture {
     }
 
     /** {@code ALCvoid alcCaptureSamples(ALCdevice * device, ALCvoid * buffer, ALCsizei samples)} */
-    @NativeType("ALCvoid")
-    public static void alcCaptureSamples(@NativeType("ALCdevice *") long device, @NativeType("ALCvoid *") ByteBuffer buffer, @NativeType("ALCsizei") int samples) {
+    public static @NativeType("ALCvoid") void alcCaptureSamples(@NativeType("ALCdevice *") long device, @NativeType("ALCvoid *") ByteBuffer buffer, @NativeType("ALCsizei") int samples) {
         ALC11.alcCaptureSamples(device, buffer, samples);
     }
 
     /** {@code ALCvoid alcCaptureSamples(ALCdevice * device, ALCvoid * buffer, ALCsizei samples)} */
-    @NativeType("ALCvoid")
-    public static void alcCaptureSamples(@NativeType("ALCdevice *") long device, @NativeType("ALCvoid *") ShortBuffer buffer, @NativeType("ALCsizei") int samples) {
+    public static @NativeType("ALCvoid") void alcCaptureSamples(@NativeType("ALCdevice *") long device, @NativeType("ALCvoid *") ShortBuffer buffer, @NativeType("ALCsizei") int samples) {
         ALC11.alcCaptureSamples(device, buffer, samples);
     }
 
     /** {@code ALCvoid alcCaptureSamples(ALCdevice * device, ALCvoid * buffer, ALCsizei samples)} */
-    @NativeType("ALCvoid")
-    public static void alcCaptureSamples(@NativeType("ALCdevice *") long device, @NativeType("ALCvoid *") IntBuffer buffer, @NativeType("ALCsizei") int samples) {
+    public static @NativeType("ALCvoid") void alcCaptureSamples(@NativeType("ALCdevice *") long device, @NativeType("ALCvoid *") IntBuffer buffer, @NativeType("ALCsizei") int samples) {
         ALC11.alcCaptureSamples(device, buffer, samples);
     }
 
     /** {@code ALCvoid alcCaptureSamples(ALCdevice * device, ALCvoid * buffer, ALCsizei samples)} */
-    @NativeType("ALCvoid")
-    public static void alcCaptureSamples(@NativeType("ALCdevice *") long device, @NativeType("ALCvoid *") FloatBuffer buffer, @NativeType("ALCsizei") int samples) {
-        ALC11.alcCaptureSamples(device, buffer, samples);
-    }
-
-    /** {@code ALCvoid alcCaptureSamples(ALCdevice * device, ALCvoid * buffer, ALCsizei samples)} */
-    @NativeType("ALCvoid")
-    public static void alcCaptureSamples(@NativeType("ALCdevice *") long device, @NativeType("ALCvoid *") short[] buffer, @NativeType("ALCsizei") int samples) {
-        ALC11.alcCaptureSamples(device, buffer, samples);
-    }
-
-    /** {@code ALCvoid alcCaptureSamples(ALCdevice * device, ALCvoid * buffer, ALCsizei samples)} */
-    @NativeType("ALCvoid")
-    public static void alcCaptureSamples(@NativeType("ALCdevice *") long device, @NativeType("ALCvoid *") int[] buffer, @NativeType("ALCsizei") int samples) {
-        ALC11.alcCaptureSamples(device, buffer, samples);
-    }
-
-    /** {@code ALCvoid alcCaptureSamples(ALCdevice * device, ALCvoid * buffer, ALCsizei samples)} */
-    @NativeType("ALCvoid")
-    public static void alcCaptureSamples(@NativeType("ALCdevice *") long device, @NativeType("ALCvoid *") float[] buffer, @NativeType("ALCsizei") int samples) {
+    public static @NativeType("ALCvoid") void alcCaptureSamples(@NativeType("ALCdevice *") long device, @NativeType("ALCvoid *") FloatBuffer buffer, @NativeType("ALCsizei") int samples) {
         ALC11.alcCaptureSamples(device, buffer, samples);
     }
 

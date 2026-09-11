@@ -34,7 +34,7 @@ public class FT_ColorIndex extends Struct<FT_ColorIndex> {
         ALPHA;
 
     static {
-        Layout layout = __struct(
+        var layout = __struct(
             __member(2),
             __member(2)
         );
@@ -62,18 +62,17 @@ public class FT_ColorIndex extends Struct<FT_ColorIndex> {
      * <p>The created instance holds a strong reference to the container object.</p>
      */
     public FT_ColorIndex(ByteBuffer container) {
-        super(memAddress(container), __checkContainer(container, SIZEOF));
+        __checkContainer(container, SIZEOF);
+        super(memAddress(container), container);
     }
 
     @Override
     public int sizeof() { return SIZEOF; }
 
     /** @return the value of the {@code palette_index} field. */
-    @NativeType("FT_UInt16")
-    public short palette_index() { return npalette_index(address()); }
+    public @NativeType("FT_UInt16") short palette_index() { return npalette_index(address()); }
     /** @return the value of the {@code alpha} field. */
-    @NativeType("FT_F2Dot14")
-    public short alpha() { return nalpha(address()); }
+    public @NativeType("FT_F2Dot14") short alpha() { return nalpha(address()); }
 
     // -----------------------------------
 
@@ -104,9 +103,9 @@ public class FT_ColorIndex extends Struct<FT_ColorIndex> {
 
     // -----------------------------------
 
-    /** Unsafe version of {@link #palette_index}. */
+    /** Unsafe version of {@link #palette_index() palette_index}. */
     public static short npalette_index(long struct) { return memGetShort(struct + FT_ColorIndex.PALETTE_INDEX); }
-    /** Unsafe version of {@link #alpha}. */
+    /** Unsafe version of {@link #alpha() alpha}. */
     public static short nalpha(long struct) { return memGetShort(struct + FT_ColorIndex.ALPHA); }
 
     // -----------------------------------
@@ -153,11 +152,9 @@ public class FT_ColorIndex extends Struct<FT_ColorIndex> {
         }
 
         /** @return the value of the {@code palette_index} field. */
-        @NativeType("FT_UInt16")
-        public short palette_index() { return FT_ColorIndex.npalette_index(address()); }
+        public @NativeType("FT_UInt16") short palette_index() { return FT_ColorIndex.npalette_index(address()); }
         /** @return the value of the {@code alpha} field. */
-        @NativeType("FT_F2Dot14")
-        public short alpha() { return FT_ColorIndex.nalpha(address()); }
+        public @NativeType("FT_F2Dot14") short alpha() { return FT_ColorIndex.nalpha(address()); }
 
     }
 

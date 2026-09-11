@@ -10,7 +10,6 @@ import java.nio.*;
 import org.lwjgl.system.*;
 
 import static org.lwjgl.system.Checks.*;
-import static org.lwjgl.system.JNI.*;
 import static org.lwjgl.system.MemoryUtil.*;
 
 public class EXTVertexAttrib64bit {
@@ -145,56 +144,6 @@ public class EXTVertexAttrib64bit {
     /** {@code void glVertexArrayVertexAttribLOffsetEXT(GLuint vaobj, GLuint buffer, GLuint index, GLint size, GLenum type, GLsizei stride, GLintptr offset)} */
     public static void glVertexArrayVertexAttribLOffsetEXT(@NativeType("GLuint") int vaobj, @NativeType("GLuint") int buffer, @NativeType("GLuint") int index, @NativeType("GLint") int size, @NativeType("GLenum") int type, @NativeType("GLsizei") int stride, @NativeType("GLintptr") long offset) {
         ARBVertexAttrib64Bit.glVertexArrayVertexAttribLOffsetEXT(vaobj, buffer, index, size, type, stride, offset);
-    }
-
-    /** {@code void glVertexAttribL1dvEXT(GLuint index, GLdouble const * v)} */
-    public static void glVertexAttribL1dvEXT(@NativeType("GLuint") int index, @NativeType("GLdouble const *") double[] v) {
-        long __functionAddress = GL.getICD().glVertexAttribL1dvEXT;
-        if (CHECKS) {
-            check(__functionAddress);
-            check(v, 1);
-        }
-        callPV(index, v, __functionAddress);
-    }
-
-    /** {@code void glVertexAttribL2dvEXT(GLuint index, GLdouble const * v)} */
-    public static void glVertexAttribL2dvEXT(@NativeType("GLuint") int index, @NativeType("GLdouble const *") double[] v) {
-        long __functionAddress = GL.getICD().glVertexAttribL2dvEXT;
-        if (CHECKS) {
-            check(__functionAddress);
-            check(v, 2);
-        }
-        callPV(index, v, __functionAddress);
-    }
-
-    /** {@code void glVertexAttribL3dvEXT(GLuint index, GLdouble const * v)} */
-    public static void glVertexAttribL3dvEXT(@NativeType("GLuint") int index, @NativeType("GLdouble const *") double[] v) {
-        long __functionAddress = GL.getICD().glVertexAttribL3dvEXT;
-        if (CHECKS) {
-            check(__functionAddress);
-            check(v, 3);
-        }
-        callPV(index, v, __functionAddress);
-    }
-
-    /** {@code void glVertexAttribL4dvEXT(GLuint index, GLdouble const * v)} */
-    public static void glVertexAttribL4dvEXT(@NativeType("GLuint") int index, @NativeType("GLdouble const *") double[] v) {
-        long __functionAddress = GL.getICD().glVertexAttribL4dvEXT;
-        if (CHECKS) {
-            check(__functionAddress);
-            check(v, 4);
-        }
-        callPV(index, v, __functionAddress);
-    }
-
-    /** {@code void glGetVertexAttribLdvEXT(GLuint index, GLenum pname, GLdouble * params)} */
-    public static void glGetVertexAttribLdvEXT(@NativeType("GLuint") int index, @NativeType("GLenum") int pname, @NativeType("GLdouble *") double[] params) {
-        long __functionAddress = GL.getICD().glGetVertexAttribLdvEXT;
-        if (CHECKS) {
-            check(__functionAddress);
-            check(params, 4);
-        }
-        callPV(index, pname, params, __functionAddress);
     }
 
 }

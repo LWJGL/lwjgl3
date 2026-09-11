@@ -32,8 +32,7 @@ public class NVDrawVulkanImage {
     public static native long nglGetVkProcAddrNV(long name);
 
     /** {@code VULKANPROCNV glGetVkProcAddrNV(GLchar const * name)} */
-    @NativeType("VULKANPROCNV")
-    public static long glGetVkProcAddrNV(@NativeType("GLchar const *") ByteBuffer name) {
+    public static @NativeType("VULKANPROCNV") long glGetVkProcAddrNV(@NativeType("GLchar const *") ByteBuffer name) {
         if (CHECKS) {
             checkNT1(name);
         }
@@ -41,12 +40,12 @@ public class NVDrawVulkanImage {
     }
 
     /** {@code VULKANPROCNV glGetVkProcAddrNV(GLchar const * name)} */
-    @NativeType("VULKANPROCNV")
-    public static long glGetVkProcAddrNV(@NativeType("GLchar const *") CharSequence name) {
-        MemoryStack stack = stackGet(); int stackPointer = stack.getPointer();
+    public static @NativeType("VULKANPROCNV") long glGetVkProcAddrNV(@NativeType("GLchar const *") CharSequence name) {
+        var stack = stackGet();
+        var stackPointer = stack.getPointer();
         try {
             stack.nASCII(name, true);
-            long nameEncoded = stack.getPointerAddress();
+            var nameEncoded = stack.getPointerAddress();
             return nglGetVkProcAddrNV(nameEncoded);
         } finally {
             stack.setPointer(stackPointer);

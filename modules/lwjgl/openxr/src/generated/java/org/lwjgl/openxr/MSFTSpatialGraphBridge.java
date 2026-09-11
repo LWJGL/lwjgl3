@@ -7,15 +7,28 @@ package org.lwjgl.openxr;
 
 import org.jspecify.annotations.*;
 
-import org.lwjgl.*;
+import java.lang.foreign.*;
 
+import org.lwjgl.*;
 import org.lwjgl.system.*;
+import org.lwjgl.system.ffm.*;
 
 import static org.lwjgl.system.Checks.*;
-import static org.lwjgl.system.JNI.*;
 import static org.lwjgl.system.MemoryUtil.*;
+import static org.lwjgl.system.ffm.FFM.*;
 
 public class MSFTSpatialGraphBridge {
+
+    public static final Binding $ = ffmGenerate(Binding.class, XR.LIBRARY_CONFIG);
+
+    @FFMFunctionAddress
+    @FFMPrefix("xr")
+    public interface Binding {
+        int CreateSpatialGraphNodeSpaceMSFT(MemorySegment __functionAddress, @FFMPointer long session, @FFMPointer long createInfo, @FFMPointer long space);
+        int TryCreateSpatialGraphStaticNodeBindingMSFT(MemorySegment __functionAddress, @FFMPointer long session, @FFMPointer long createInfo, @FFMPointer long nodeBinding);
+        int DestroySpatialGraphNodeBindingMSFT(MemorySegment __functionAddress, @FFMPointer long nodeBinding);
+        int GetSpatialGraphNodeBindingPropertiesMSFT(MemorySegment __functionAddress, @FFMPointer long nodeBinding, @FFMNullable @FFMPointer long getInfo, @FFMPointer long properties);
+    }
 
     public static final int XR_MSFT_spatial_graph_bridge_SPEC_VERSION = 2;
 
@@ -43,16 +56,12 @@ public class MSFTSpatialGraphBridge {
 
     /** {@code XrResult xrCreateSpatialGraphNodeSpaceMSFT(XrSession session, XrSpatialGraphNodeSpaceCreateInfoMSFT const * createInfo, XrSpace * space)} */
     public static int nxrCreateSpatialGraphNodeSpaceMSFT(XrSession session, long createInfo, long space) {
-        long __functionAddress = session.getCapabilities().xrCreateSpatialGraphNodeSpaceMSFT;
-        if (CHECKS) {
-            check(__functionAddress);
-        }
-        return callPPPI(session.address(), createInfo, space, __functionAddress);
+        var __functionAddress = session.capabilities().xrCreateSpatialGraphNodeSpaceMSFT;
+        return $.CreateSpatialGraphNodeSpaceMSFT(__functionAddress, session.address(), createInfo, space);
     }
 
     /** {@code XrResult xrCreateSpatialGraphNodeSpaceMSFT(XrSession session, XrSpatialGraphNodeSpaceCreateInfoMSFT const * createInfo, XrSpace * space)} */
-    @NativeType("XrResult")
-    public static int xrCreateSpatialGraphNodeSpaceMSFT(XrSession session, @NativeType("XrSpatialGraphNodeSpaceCreateInfoMSFT const *") XrSpatialGraphNodeSpaceCreateInfoMSFT createInfo, @NativeType("XrSpace *") PointerBuffer space) {
+    public static @NativeType("XrResult") int xrCreateSpatialGraphNodeSpaceMSFT(XrSession session, @NativeType("XrSpatialGraphNodeSpaceCreateInfoMSFT const *") XrSpatialGraphNodeSpaceCreateInfoMSFT createInfo, @NativeType("XrSpace *") PointerBuffer space) {
         if (CHECKS) {
             check(space, 1);
         }
@@ -63,17 +72,15 @@ public class MSFTSpatialGraphBridge {
 
     /** {@code XrResult xrTryCreateSpatialGraphStaticNodeBindingMSFT(XrSession session, XrSpatialGraphStaticNodeBindingCreateInfoMSFT const * createInfo, XrSpatialGraphNodeBindingMSFT * nodeBinding)} */
     public static int nxrTryCreateSpatialGraphStaticNodeBindingMSFT(XrSession session, long createInfo, long nodeBinding) {
-        long __functionAddress = session.getCapabilities().xrTryCreateSpatialGraphStaticNodeBindingMSFT;
+        var __functionAddress = session.capabilities().xrTryCreateSpatialGraphStaticNodeBindingMSFT;
         if (CHECKS) {
-            check(__functionAddress);
             XrSpatialGraphStaticNodeBindingCreateInfoMSFT.validate(createInfo);
         }
-        return callPPPI(session.address(), createInfo, nodeBinding, __functionAddress);
+        return $.TryCreateSpatialGraphStaticNodeBindingMSFT(__functionAddress, session.address(), createInfo, nodeBinding);
     }
 
     /** {@code XrResult xrTryCreateSpatialGraphStaticNodeBindingMSFT(XrSession session, XrSpatialGraphStaticNodeBindingCreateInfoMSFT const * createInfo, XrSpatialGraphNodeBindingMSFT * nodeBinding)} */
-    @NativeType("XrResult")
-    public static int xrTryCreateSpatialGraphStaticNodeBindingMSFT(XrSession session, @NativeType("XrSpatialGraphStaticNodeBindingCreateInfoMSFT const *") XrSpatialGraphStaticNodeBindingCreateInfoMSFT createInfo, @NativeType("XrSpatialGraphNodeBindingMSFT *") PointerBuffer nodeBinding) {
+    public static @NativeType("XrResult") int xrTryCreateSpatialGraphStaticNodeBindingMSFT(XrSession session, @NativeType("XrSpatialGraphStaticNodeBindingCreateInfoMSFT const *") XrSpatialGraphStaticNodeBindingCreateInfoMSFT createInfo, @NativeType("XrSpatialGraphNodeBindingMSFT *") PointerBuffer nodeBinding) {
         if (CHECKS) {
             check(nodeBinding, 1);
         }
@@ -83,29 +90,21 @@ public class MSFTSpatialGraphBridge {
     // --- [ xrDestroySpatialGraphNodeBindingMSFT ] ---
 
     /** {@code XrResult xrDestroySpatialGraphNodeBindingMSFT(XrSpatialGraphNodeBindingMSFT nodeBinding)} */
-    @NativeType("XrResult")
-    public static int xrDestroySpatialGraphNodeBindingMSFT(XrSpatialGraphNodeBindingMSFT nodeBinding) {
-        long __functionAddress = nodeBinding.getCapabilities().xrDestroySpatialGraphNodeBindingMSFT;
-        if (CHECKS) {
-            check(__functionAddress);
-        }
-        return callPI(nodeBinding.address(), __functionAddress);
+    public static @NativeType("XrResult") int xrDestroySpatialGraphNodeBindingMSFT(XrSpatialGraphNodeBindingMSFT nodeBinding) {
+        var __functionAddress = nodeBinding.capabilities().xrDestroySpatialGraphNodeBindingMSFT;
+        return $.DestroySpatialGraphNodeBindingMSFT(__functionAddress, nodeBinding.address());
     }
 
     // --- [ xrGetSpatialGraphNodeBindingPropertiesMSFT ] ---
 
     /** {@code XrResult xrGetSpatialGraphNodeBindingPropertiesMSFT(XrSpatialGraphNodeBindingMSFT nodeBinding, XrSpatialGraphNodeBindingPropertiesGetInfoMSFT const * getInfo, XrSpatialGraphNodeBindingPropertiesMSFT * properties)} */
     public static int nxrGetSpatialGraphNodeBindingPropertiesMSFT(XrSpatialGraphNodeBindingMSFT nodeBinding, long getInfo, long properties) {
-        long __functionAddress = nodeBinding.getCapabilities().xrGetSpatialGraphNodeBindingPropertiesMSFT;
-        if (CHECKS) {
-            check(__functionAddress);
-        }
-        return callPPPI(nodeBinding.address(), getInfo, properties, __functionAddress);
+        var __functionAddress = nodeBinding.capabilities().xrGetSpatialGraphNodeBindingPropertiesMSFT;
+        return $.GetSpatialGraphNodeBindingPropertiesMSFT(__functionAddress, nodeBinding.address(), getInfo, properties);
     }
 
     /** {@code XrResult xrGetSpatialGraphNodeBindingPropertiesMSFT(XrSpatialGraphNodeBindingMSFT nodeBinding, XrSpatialGraphNodeBindingPropertiesGetInfoMSFT const * getInfo, XrSpatialGraphNodeBindingPropertiesMSFT * properties)} */
-    @NativeType("XrResult")
-    public static int xrGetSpatialGraphNodeBindingPropertiesMSFT(XrSpatialGraphNodeBindingMSFT nodeBinding, @NativeType("XrSpatialGraphNodeBindingPropertiesGetInfoMSFT const *") @Nullable XrSpatialGraphNodeBindingPropertiesGetInfoMSFT getInfo, @NativeType("XrSpatialGraphNodeBindingPropertiesMSFT *") XrSpatialGraphNodeBindingPropertiesMSFT properties) {
+    public static @NativeType("XrResult") int xrGetSpatialGraphNodeBindingPropertiesMSFT(XrSpatialGraphNodeBindingMSFT nodeBinding, @Nullable @NativeType("XrSpatialGraphNodeBindingPropertiesGetInfoMSFT const *") XrSpatialGraphNodeBindingPropertiesGetInfoMSFT getInfo, @NativeType("XrSpatialGraphNodeBindingPropertiesMSFT *") XrSpatialGraphNodeBindingPropertiesMSFT properties) {
         return nxrGetSpatialGraphNodeBindingPropertiesMSFT(nodeBinding, memAddressSafe(getInfo), properties.address());
     }
 

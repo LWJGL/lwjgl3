@@ -13,7 +13,6 @@ import org.lwjgl.*;
 import org.lwjgl.system.*;
 
 import static org.lwjgl.system.MemoryUtil.*;
-import static org.lwjgl.system.MemoryStack.*;
 
 /**
  * <pre>{@code
@@ -52,7 +51,7 @@ public class SDL_GPURasterizerState extends Struct<SDL_GPURasterizerState> imple
         PADDING2;
 
     static {
-        Layout layout = __struct(
+        var layout = __struct(
             __member(4),
             __member(4),
             __member(4),
@@ -96,21 +95,19 @@ public class SDL_GPURasterizerState extends Struct<SDL_GPURasterizerState> imple
      * <p>The created instance holds a strong reference to the container object.</p>
      */
     public SDL_GPURasterizerState(ByteBuffer container) {
-        super(memAddress(container), __checkContainer(container, SIZEOF));
+        __checkContainer(container, SIZEOF);
+        super(memAddress(container), container);
     }
 
     @Override
     public int sizeof() { return SIZEOF; }
 
     /** @return the value of the {@code fill_mode} field. */
-    @NativeType("SDL_GPUFillMode")
-    public int fill_mode() { return nfill_mode(address()); }
+    public @NativeType("SDL_GPUFillMode") int fill_mode() { return nfill_mode(address()); }
     /** @return the value of the {@code cull_mode} field. */
-    @NativeType("SDL_GPUCullMode")
-    public int cull_mode() { return ncull_mode(address()); }
+    public @NativeType("SDL_GPUCullMode") int cull_mode() { return ncull_mode(address()); }
     /** @return the value of the {@code front_face} field. */
-    @NativeType("SDL_GPUFrontFace")
-    public int front_face() { return nfront_face(address()); }
+    public @NativeType("SDL_GPUFrontFace") int front_face() { return nfront_face(address()); }
     /** @return the value of the {@code depth_bias_constant_factor} field. */
     public float depth_bias_constant_factor() { return ndepth_bias_constant_factor(address()); }
     /** @return the value of the {@code depth_bias_clamp} field. */
@@ -118,11 +115,9 @@ public class SDL_GPURasterizerState extends Struct<SDL_GPURasterizerState> imple
     /** @return the value of the {@code depth_bias_slope_factor} field. */
     public float depth_bias_slope_factor() { return ndepth_bias_slope_factor(address()); }
     /** @return the value of the {@code enable_depth_bias} field. */
-    @NativeType("bool")
-    public boolean enable_depth_bias() { return nenable_depth_bias(address()); }
+    public @NativeType("bool") boolean enable_depth_bias() { return nenable_depth_bias(address()); }
     /** @return the value of the {@code enable_depth_clip} field. */
-    @NativeType("bool")
-    public boolean enable_depth_clip() { return nenable_depth_clip(address()); }
+    public @NativeType("bool") boolean enable_depth_clip() { return nenable_depth_clip(address()); }
 
     /** Sets the specified value to the {@code fill_mode} field. */
     public SDL_GPURasterizerState fill_mode(@NativeType("SDL_GPUFillMode") int value) { nfill_mode(address(), value); return this; }
@@ -160,7 +155,6 @@ public class SDL_GPURasterizerState extends Struct<SDL_GPURasterizerState> imple
         depth_bias_slope_factor(depth_bias_slope_factor);
         enable_depth_bias(enable_depth_bias);
         enable_depth_clip(enable_depth_clip);
-
         return this;
     }
 
@@ -190,7 +184,7 @@ public class SDL_GPURasterizerState extends Struct<SDL_GPURasterizerState> imple
 
     /** Returns a new {@code SDL_GPURasterizerState} instance allocated with {@link BufferUtils}. */
     public static SDL_GPURasterizerState create() {
-        ByteBuffer container = BufferUtils.createByteBuffer(SIZEOF);
+        var container = BufferUtils.createByteBuffer(SIZEOF);
         return new SDL_GPURasterizerState(memAddress(container), container);
     }
 
@@ -228,7 +222,7 @@ public class SDL_GPURasterizerState extends Struct<SDL_GPURasterizerState> imple
      * @param capacity the buffer capacity
      */
     public static SDL_GPURasterizerState.Buffer create(int capacity) {
-        ByteBuffer container = __create(capacity, SIZEOF);
+        var container = __create(capacity, SIZEOF);
         return new Buffer(memAddress(container), container, -1, 0, capacity, capacity);
     }
 
@@ -287,21 +281,21 @@ public class SDL_GPURasterizerState extends Struct<SDL_GPURasterizerState> imple
 
     // -----------------------------------
 
-    /** Unsafe version of {@link #fill_mode}. */
+    /** Unsafe version of {@link #fill_mode() fill_mode}. */
     public static int nfill_mode(long struct) { return memGetInt(struct + SDL_GPURasterizerState.FILL_MODE); }
-    /** Unsafe version of {@link #cull_mode}. */
+    /** Unsafe version of {@link #cull_mode() cull_mode}. */
     public static int ncull_mode(long struct) { return memGetInt(struct + SDL_GPURasterizerState.CULL_MODE); }
-    /** Unsafe version of {@link #front_face}. */
+    /** Unsafe version of {@link #front_face() front_face}. */
     public static int nfront_face(long struct) { return memGetInt(struct + SDL_GPURasterizerState.FRONT_FACE); }
-    /** Unsafe version of {@link #depth_bias_constant_factor}. */
+    /** Unsafe version of {@link #depth_bias_constant_factor() depth_bias_constant_factor}. */
     public static float ndepth_bias_constant_factor(long struct) { return memGetFloat(struct + SDL_GPURasterizerState.DEPTH_BIAS_CONSTANT_FACTOR); }
-    /** Unsafe version of {@link #depth_bias_clamp}. */
+    /** Unsafe version of {@link #depth_bias_clamp() depth_bias_clamp}. */
     public static float ndepth_bias_clamp(long struct) { return memGetFloat(struct + SDL_GPURasterizerState.DEPTH_BIAS_CLAMP); }
-    /** Unsafe version of {@link #depth_bias_slope_factor}. */
+    /** Unsafe version of {@link #depth_bias_slope_factor() depth_bias_slope_factor}. */
     public static float ndepth_bias_slope_factor(long struct) { return memGetFloat(struct + SDL_GPURasterizerState.DEPTH_BIAS_SLOPE_FACTOR); }
-    /** Unsafe version of {@link #enable_depth_bias}. */
+    /** Unsafe version of {@link #enable_depth_bias() enable_depth_bias}. */
     public static boolean nenable_depth_bias(long struct) { return memGetByte(struct + SDL_GPURasterizerState.ENABLE_DEPTH_BIAS) != 0; }
-    /** Unsafe version of {@link #enable_depth_clip}. */
+    /** Unsafe version of {@link #enable_depth_clip() enable_depth_clip}. */
     public static boolean nenable_depth_clip(long struct) { return memGetByte(struct + SDL_GPURasterizerState.ENABLE_DEPTH_CLIP) != 0; }
     static byte npadding1(long struct) { return memGetByte(struct + SDL_GPURasterizerState.PADDING1); }
     static byte npadding2(long struct) { return memGetByte(struct + SDL_GPURasterizerState.PADDING2); }
@@ -369,14 +363,11 @@ public class SDL_GPURasterizerState extends Struct<SDL_GPURasterizerState> imple
         }
 
         /** @return the value of the {@code fill_mode} field. */
-        @NativeType("SDL_GPUFillMode")
-        public int fill_mode() { return SDL_GPURasterizerState.nfill_mode(address()); }
+        public @NativeType("SDL_GPUFillMode") int fill_mode() { return SDL_GPURasterizerState.nfill_mode(address()); }
         /** @return the value of the {@code cull_mode} field. */
-        @NativeType("SDL_GPUCullMode")
-        public int cull_mode() { return SDL_GPURasterizerState.ncull_mode(address()); }
+        public @NativeType("SDL_GPUCullMode") int cull_mode() { return SDL_GPURasterizerState.ncull_mode(address()); }
         /** @return the value of the {@code front_face} field. */
-        @NativeType("SDL_GPUFrontFace")
-        public int front_face() { return SDL_GPURasterizerState.nfront_face(address()); }
+        public @NativeType("SDL_GPUFrontFace") int front_face() { return SDL_GPURasterizerState.nfront_face(address()); }
         /** @return the value of the {@code depth_bias_constant_factor} field. */
         public float depth_bias_constant_factor() { return SDL_GPURasterizerState.ndepth_bias_constant_factor(address()); }
         /** @return the value of the {@code depth_bias_clamp} field. */
@@ -384,11 +375,9 @@ public class SDL_GPURasterizerState extends Struct<SDL_GPURasterizerState> imple
         /** @return the value of the {@code depth_bias_slope_factor} field. */
         public float depth_bias_slope_factor() { return SDL_GPURasterizerState.ndepth_bias_slope_factor(address()); }
         /** @return the value of the {@code enable_depth_bias} field. */
-        @NativeType("bool")
-        public boolean enable_depth_bias() { return SDL_GPURasterizerState.nenable_depth_bias(address()); }
+        public @NativeType("bool") boolean enable_depth_bias() { return SDL_GPURasterizerState.nenable_depth_bias(address()); }
         /** @return the value of the {@code enable_depth_clip} field. */
-        @NativeType("bool")
-        public boolean enable_depth_clip() { return SDL_GPURasterizerState.nenable_depth_clip(address()); }
+        public @NativeType("bool") boolean enable_depth_clip() { return SDL_GPURasterizerState.nenable_depth_clip(address()); }
 
         /** Sets the specified value to the {@code fill_mode} field. */
         public SDL_GPURasterizerState.Buffer fill_mode(@NativeType("SDL_GPUFillMode") int value) { SDL_GPURasterizerState.nfill_mode(address(), value); return this; }

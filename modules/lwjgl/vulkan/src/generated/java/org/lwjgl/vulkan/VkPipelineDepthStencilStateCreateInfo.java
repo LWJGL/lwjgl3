@@ -13,7 +13,6 @@ import org.lwjgl.*;
 import org.lwjgl.system.*;
 
 import static org.lwjgl.system.MemoryUtil.*;
-import static org.lwjgl.system.MemoryStack.*;
 
 /**
  * <pre><code>
@@ -58,7 +57,7 @@ public class VkPipelineDepthStencilStateCreateInfo extends Struct<VkPipelineDept
     static {
         VkStencilOpState.createSafe(NULL);
 
-        Layout layout = __struct(
+        var layout = __struct(
             __member(4),
             __member(POINTER_SIZE),
             __member(4),
@@ -106,36 +105,29 @@ public class VkPipelineDepthStencilStateCreateInfo extends Struct<VkPipelineDept
      * <p>The created instance holds a strong reference to the container object.</p>
      */
     public VkPipelineDepthStencilStateCreateInfo(ByteBuffer container) {
-        super(memAddress(container), __checkContainer(container, SIZEOF));
+        __checkContainer(container, SIZEOF);
+        super(memAddress(container), container);
     }
 
     @Override
     public int sizeof() { return SIZEOF; }
 
     /** @return the value of the {@code sType} field. */
-    @NativeType("VkStructureType")
-    public int sType() { return nsType(address()); }
+    public @NativeType("VkStructureType") int sType() { return nsType(address()); }
     /** @return the value of the {@code pNext} field. */
-    @NativeType("void const *")
-    public long pNext() { return npNext(address()); }
+    public @NativeType("void const *") long pNext() { return npNext(address()); }
     /** @return the value of the {@code flags} field. */
-    @NativeType("VkPipelineDepthStencilStateCreateFlags")
-    public int flags() { return nflags(address()); }
+    public @NativeType("VkPipelineDepthStencilStateCreateFlags") int flags() { return nflags(address()); }
     /** @return the value of the {@code depthTestEnable} field. */
-    @NativeType("VkBool32")
-    public boolean depthTestEnable() { return ndepthTestEnable(address()) != 0; }
+    public @NativeType("VkBool32") boolean depthTestEnable() { return ndepthTestEnable(address()) != 0; }
     /** @return the value of the {@code depthWriteEnable} field. */
-    @NativeType("VkBool32")
-    public boolean depthWriteEnable() { return ndepthWriteEnable(address()) != 0; }
+    public @NativeType("VkBool32") boolean depthWriteEnable() { return ndepthWriteEnable(address()) != 0; }
     /** @return the value of the {@code depthCompareOp} field. */
-    @NativeType("VkCompareOp")
-    public int depthCompareOp() { return ndepthCompareOp(address()); }
+    public @NativeType("VkCompareOp") int depthCompareOp() { return ndepthCompareOp(address()); }
     /** @return the value of the {@code depthBoundsTestEnable} field. */
-    @NativeType("VkBool32")
-    public boolean depthBoundsTestEnable() { return ndepthBoundsTestEnable(address()) != 0; }
+    public @NativeType("VkBool32") boolean depthBoundsTestEnable() { return ndepthBoundsTestEnable(address()) != 0; }
     /** @return the value of the {@code stencilTestEnable} field. */
-    @NativeType("VkBool32")
-    public boolean stencilTestEnable() { return nstencilTestEnable(address()) != 0; }
+    public @NativeType("VkBool32") boolean stencilTestEnable() { return nstencilTestEnable(address()) != 0; }
     /** @return a {@link VkStencilOpState} view of the {@code front} field. */
     public VkStencilOpState front() { return nfront(address()); }
     /** @return a {@link VkStencilOpState} view of the {@code back} field. */
@@ -203,7 +195,6 @@ public class VkPipelineDepthStencilStateCreateInfo extends Struct<VkPipelineDept
         back(back);
         minDepthBounds(minDepthBounds);
         maxDepthBounds(maxDepthBounds);
-
         return this;
     }
 
@@ -233,7 +224,7 @@ public class VkPipelineDepthStencilStateCreateInfo extends Struct<VkPipelineDept
 
     /** Returns a new {@code VkPipelineDepthStencilStateCreateInfo} instance allocated with {@link BufferUtils}. */
     public static VkPipelineDepthStencilStateCreateInfo create() {
-        ByteBuffer container = BufferUtils.createByteBuffer(SIZEOF);
+        var container = BufferUtils.createByteBuffer(SIZEOF);
         return new VkPipelineDepthStencilStateCreateInfo(memAddress(container), container);
     }
 
@@ -271,7 +262,7 @@ public class VkPipelineDepthStencilStateCreateInfo extends Struct<VkPipelineDept
      * @param capacity the buffer capacity
      */
     public static VkPipelineDepthStencilStateCreateInfo.Buffer create(int capacity) {
-        ByteBuffer container = __create(capacity, SIZEOF);
+        var container = __create(capacity, SIZEOF);
         return new Buffer(memAddress(container), container, -1, 0, capacity, capacity);
     }
 
@@ -330,29 +321,29 @@ public class VkPipelineDepthStencilStateCreateInfo extends Struct<VkPipelineDept
 
     // -----------------------------------
 
-    /** Unsafe version of {@link #sType}. */
+    /** Unsafe version of {@link #sType() sType}. */
     public static int nsType(long struct) { return memGetInt(struct + VkPipelineDepthStencilStateCreateInfo.STYPE); }
-    /** Unsafe version of {@link #pNext}. */
+    /** Unsafe version of {@link #pNext() pNext}. */
     public static long npNext(long struct) { return memGetAddress(struct + VkPipelineDepthStencilStateCreateInfo.PNEXT); }
-    /** Unsafe version of {@link #flags}. */
+    /** Unsafe version of {@link #flags() flags}. */
     public static int nflags(long struct) { return memGetInt(struct + VkPipelineDepthStencilStateCreateInfo.FLAGS); }
-    /** Unsafe version of {@link #depthTestEnable}. */
+    /** Unsafe version of {@link #depthTestEnable() depthTestEnable}. */
     public static int ndepthTestEnable(long struct) { return memGetInt(struct + VkPipelineDepthStencilStateCreateInfo.DEPTHTESTENABLE); }
-    /** Unsafe version of {@link #depthWriteEnable}. */
+    /** Unsafe version of {@link #depthWriteEnable() depthWriteEnable}. */
     public static int ndepthWriteEnable(long struct) { return memGetInt(struct + VkPipelineDepthStencilStateCreateInfo.DEPTHWRITEENABLE); }
-    /** Unsafe version of {@link #depthCompareOp}. */
+    /** Unsafe version of {@link #depthCompareOp() depthCompareOp}. */
     public static int ndepthCompareOp(long struct) { return memGetInt(struct + VkPipelineDepthStencilStateCreateInfo.DEPTHCOMPAREOP); }
-    /** Unsafe version of {@link #depthBoundsTestEnable}. */
+    /** Unsafe version of {@link #depthBoundsTestEnable() depthBoundsTestEnable}. */
     public static int ndepthBoundsTestEnable(long struct) { return memGetInt(struct + VkPipelineDepthStencilStateCreateInfo.DEPTHBOUNDSTESTENABLE); }
-    /** Unsafe version of {@link #stencilTestEnable}. */
+    /** Unsafe version of {@link #stencilTestEnable() stencilTestEnable}. */
     public static int nstencilTestEnable(long struct) { return memGetInt(struct + VkPipelineDepthStencilStateCreateInfo.STENCILTESTENABLE); }
-    /** Unsafe version of {@link #front}. */
+    /** Unsafe version of {@link #front() front}. */
     public static VkStencilOpState nfront(long struct) { return VkStencilOpState.create(struct + VkPipelineDepthStencilStateCreateInfo.FRONT); }
-    /** Unsafe version of {@link #back}. */
+    /** Unsafe version of {@link #back() back}. */
     public static VkStencilOpState nback(long struct) { return VkStencilOpState.create(struct + VkPipelineDepthStencilStateCreateInfo.BACK); }
-    /** Unsafe version of {@link #minDepthBounds}. */
+    /** Unsafe version of {@link #minDepthBounds() minDepthBounds}. */
     public static float nminDepthBounds(long struct) { return memGetFloat(struct + VkPipelineDepthStencilStateCreateInfo.MINDEPTHBOUNDS); }
-    /** Unsafe version of {@link #maxDepthBounds}. */
+    /** Unsafe version of {@link #maxDepthBounds() maxDepthBounds}. */
     public static float nmaxDepthBounds(long struct) { return memGetFloat(struct + VkPipelineDepthStencilStateCreateInfo.MAXDEPTHBOUNDS); }
 
     /** Unsafe version of {@link #sType(int) sType}. */
@@ -424,29 +415,21 @@ public class VkPipelineDepthStencilStateCreateInfo extends Struct<VkPipelineDept
         }
 
         /** @return the value of the {@code sType} field. */
-        @NativeType("VkStructureType")
-        public int sType() { return VkPipelineDepthStencilStateCreateInfo.nsType(address()); }
+        public @NativeType("VkStructureType") int sType() { return VkPipelineDepthStencilStateCreateInfo.nsType(address()); }
         /** @return the value of the {@code pNext} field. */
-        @NativeType("void const *")
-        public long pNext() { return VkPipelineDepthStencilStateCreateInfo.npNext(address()); }
+        public @NativeType("void const *") long pNext() { return VkPipelineDepthStencilStateCreateInfo.npNext(address()); }
         /** @return the value of the {@code flags} field. */
-        @NativeType("VkPipelineDepthStencilStateCreateFlags")
-        public int flags() { return VkPipelineDepthStencilStateCreateInfo.nflags(address()); }
+        public @NativeType("VkPipelineDepthStencilStateCreateFlags") int flags() { return VkPipelineDepthStencilStateCreateInfo.nflags(address()); }
         /** @return the value of the {@code depthTestEnable} field. */
-        @NativeType("VkBool32")
-        public boolean depthTestEnable() { return VkPipelineDepthStencilStateCreateInfo.ndepthTestEnable(address()) != 0; }
+        public @NativeType("VkBool32") boolean depthTestEnable() { return VkPipelineDepthStencilStateCreateInfo.ndepthTestEnable(address()) != 0; }
         /** @return the value of the {@code depthWriteEnable} field. */
-        @NativeType("VkBool32")
-        public boolean depthWriteEnable() { return VkPipelineDepthStencilStateCreateInfo.ndepthWriteEnable(address()) != 0; }
+        public @NativeType("VkBool32") boolean depthWriteEnable() { return VkPipelineDepthStencilStateCreateInfo.ndepthWriteEnable(address()) != 0; }
         /** @return the value of the {@code depthCompareOp} field. */
-        @NativeType("VkCompareOp")
-        public int depthCompareOp() { return VkPipelineDepthStencilStateCreateInfo.ndepthCompareOp(address()); }
+        public @NativeType("VkCompareOp") int depthCompareOp() { return VkPipelineDepthStencilStateCreateInfo.ndepthCompareOp(address()); }
         /** @return the value of the {@code depthBoundsTestEnable} field. */
-        @NativeType("VkBool32")
-        public boolean depthBoundsTestEnable() { return VkPipelineDepthStencilStateCreateInfo.ndepthBoundsTestEnable(address()) != 0; }
+        public @NativeType("VkBool32") boolean depthBoundsTestEnable() { return VkPipelineDepthStencilStateCreateInfo.ndepthBoundsTestEnable(address()) != 0; }
         /** @return the value of the {@code stencilTestEnable} field. */
-        @NativeType("VkBool32")
-        public boolean stencilTestEnable() { return VkPipelineDepthStencilStateCreateInfo.nstencilTestEnable(address()) != 0; }
+        public @NativeType("VkBool32") boolean stencilTestEnable() { return VkPipelineDepthStencilStateCreateInfo.nstencilTestEnable(address()) != 0; }
         /** @return a {@link VkStencilOpState} view of the {@code front} field. */
         public VkStencilOpState front() { return VkPipelineDepthStencilStateCreateInfo.nfront(address()); }
         /** @return a {@link VkStencilOpState} view of the {@code back} field. */

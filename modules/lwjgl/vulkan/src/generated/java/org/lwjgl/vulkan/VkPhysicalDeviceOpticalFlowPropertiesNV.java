@@ -13,7 +13,6 @@ import org.lwjgl.*;
 import org.lwjgl.system.*;
 
 import static org.lwjgl.system.MemoryUtil.*;
-import static org.lwjgl.system.MemoryStack.*;
 
 /**
  * <pre>{@code
@@ -58,7 +57,7 @@ public class VkPhysicalDeviceOpticalFlowPropertiesNV extends Struct<VkPhysicalDe
         MAXNUMREGIONSOFINTEREST;
 
     static {
-        Layout layout = __struct(
+        var layout = __struct(
             __member(4),
             __member(POINTER_SIZE),
             __member(4),
@@ -108,51 +107,39 @@ public class VkPhysicalDeviceOpticalFlowPropertiesNV extends Struct<VkPhysicalDe
      * <p>The created instance holds a strong reference to the container object.</p>
      */
     public VkPhysicalDeviceOpticalFlowPropertiesNV(ByteBuffer container) {
-        super(memAddress(container), __checkContainer(container, SIZEOF));
+        __checkContainer(container, SIZEOF);
+        super(memAddress(container), container);
     }
 
     @Override
     public int sizeof() { return SIZEOF; }
 
     /** @return the value of the {@code sType} field. */
-    @NativeType("VkStructureType")
-    public int sType() { return nsType(address()); }
+    public @NativeType("VkStructureType") int sType() { return nsType(address()); }
     /** @return the value of the {@code pNext} field. */
-    @NativeType("void *")
-    public long pNext() { return npNext(address()); }
+    public @NativeType("void *") long pNext() { return npNext(address()); }
     /** @return the value of the {@code supportedOutputGridSizes} field. */
-    @NativeType("VkOpticalFlowGridSizeFlagsNV")
-    public int supportedOutputGridSizes() { return nsupportedOutputGridSizes(address()); }
+    public @NativeType("VkOpticalFlowGridSizeFlagsNV") int supportedOutputGridSizes() { return nsupportedOutputGridSizes(address()); }
     /** @return the value of the {@code supportedHintGridSizes} field. */
-    @NativeType("VkOpticalFlowGridSizeFlagsNV")
-    public int supportedHintGridSizes() { return nsupportedHintGridSizes(address()); }
+    public @NativeType("VkOpticalFlowGridSizeFlagsNV") int supportedHintGridSizes() { return nsupportedHintGridSizes(address()); }
     /** @return the value of the {@code hintSupported} field. */
-    @NativeType("VkBool32")
-    public boolean hintSupported() { return nhintSupported(address()) != 0; }
+    public @NativeType("VkBool32") boolean hintSupported() { return nhintSupported(address()) != 0; }
     /** @return the value of the {@code costSupported} field. */
-    @NativeType("VkBool32")
-    public boolean costSupported() { return ncostSupported(address()) != 0; }
+    public @NativeType("VkBool32") boolean costSupported() { return ncostSupported(address()) != 0; }
     /** @return the value of the {@code bidirectionalFlowSupported} field. */
-    @NativeType("VkBool32")
-    public boolean bidirectionalFlowSupported() { return nbidirectionalFlowSupported(address()) != 0; }
+    public @NativeType("VkBool32") boolean bidirectionalFlowSupported() { return nbidirectionalFlowSupported(address()) != 0; }
     /** @return the value of the {@code globalFlowSupported} field. */
-    @NativeType("VkBool32")
-    public boolean globalFlowSupported() { return nglobalFlowSupported(address()) != 0; }
+    public @NativeType("VkBool32") boolean globalFlowSupported() { return nglobalFlowSupported(address()) != 0; }
     /** @return the value of the {@code minWidth} field. */
-    @NativeType("uint32_t")
-    public int minWidth() { return nminWidth(address()); }
+    public @NativeType("uint32_t") int minWidth() { return nminWidth(address()); }
     /** @return the value of the {@code minHeight} field. */
-    @NativeType("uint32_t")
-    public int minHeight() { return nminHeight(address()); }
+    public @NativeType("uint32_t") int minHeight() { return nminHeight(address()); }
     /** @return the value of the {@code maxWidth} field. */
-    @NativeType("uint32_t")
-    public int maxWidth() { return nmaxWidth(address()); }
+    public @NativeType("uint32_t") int maxWidth() { return nmaxWidth(address()); }
     /** @return the value of the {@code maxHeight} field. */
-    @NativeType("uint32_t")
-    public int maxHeight() { return nmaxHeight(address()); }
+    public @NativeType("uint32_t") int maxHeight() { return nmaxHeight(address()); }
     /** @return the value of the {@code maxNumRegionsOfInterest} field. */
-    @NativeType("uint32_t")
-    public int maxNumRegionsOfInterest() { return nmaxNumRegionsOfInterest(address()); }
+    public @NativeType("uint32_t") int maxNumRegionsOfInterest() { return nmaxNumRegionsOfInterest(address()); }
 
     /** Sets the specified value to the {@code sType} field. */
     public VkPhysicalDeviceOpticalFlowPropertiesNV sType(@NativeType("VkStructureType") int value) { nsType(address(), value); return this; }
@@ -168,7 +155,6 @@ public class VkPhysicalDeviceOpticalFlowPropertiesNV extends Struct<VkPhysicalDe
     ) {
         sType(sType);
         pNext(pNext);
-
         return this;
     }
 
@@ -198,7 +184,7 @@ public class VkPhysicalDeviceOpticalFlowPropertiesNV extends Struct<VkPhysicalDe
 
     /** Returns a new {@code VkPhysicalDeviceOpticalFlowPropertiesNV} instance allocated with {@link BufferUtils}. */
     public static VkPhysicalDeviceOpticalFlowPropertiesNV create() {
-        ByteBuffer container = BufferUtils.createByteBuffer(SIZEOF);
+        var container = BufferUtils.createByteBuffer(SIZEOF);
         return new VkPhysicalDeviceOpticalFlowPropertiesNV(memAddress(container), container);
     }
 
@@ -236,7 +222,7 @@ public class VkPhysicalDeviceOpticalFlowPropertiesNV extends Struct<VkPhysicalDe
      * @param capacity the buffer capacity
      */
     public static VkPhysicalDeviceOpticalFlowPropertiesNV.Buffer create(int capacity) {
-        ByteBuffer container = __create(capacity, SIZEOF);
+        var container = __create(capacity, SIZEOF);
         return new Buffer(memAddress(container), container, -1, 0, capacity, capacity);
     }
 
@@ -295,31 +281,31 @@ public class VkPhysicalDeviceOpticalFlowPropertiesNV extends Struct<VkPhysicalDe
 
     // -----------------------------------
 
-    /** Unsafe version of {@link #sType}. */
+    /** Unsafe version of {@link #sType() sType}. */
     public static int nsType(long struct) { return memGetInt(struct + VkPhysicalDeviceOpticalFlowPropertiesNV.STYPE); }
-    /** Unsafe version of {@link #pNext}. */
+    /** Unsafe version of {@link #pNext() pNext}. */
     public static long npNext(long struct) { return memGetAddress(struct + VkPhysicalDeviceOpticalFlowPropertiesNV.PNEXT); }
-    /** Unsafe version of {@link #supportedOutputGridSizes}. */
+    /** Unsafe version of {@link #supportedOutputGridSizes() supportedOutputGridSizes}. */
     public static int nsupportedOutputGridSizes(long struct) { return memGetInt(struct + VkPhysicalDeviceOpticalFlowPropertiesNV.SUPPORTEDOUTPUTGRIDSIZES); }
-    /** Unsafe version of {@link #supportedHintGridSizes}. */
+    /** Unsafe version of {@link #supportedHintGridSizes() supportedHintGridSizes}. */
     public static int nsupportedHintGridSizes(long struct) { return memGetInt(struct + VkPhysicalDeviceOpticalFlowPropertiesNV.SUPPORTEDHINTGRIDSIZES); }
-    /** Unsafe version of {@link #hintSupported}. */
+    /** Unsafe version of {@link #hintSupported() hintSupported}. */
     public static int nhintSupported(long struct) { return memGetInt(struct + VkPhysicalDeviceOpticalFlowPropertiesNV.HINTSUPPORTED); }
-    /** Unsafe version of {@link #costSupported}. */
+    /** Unsafe version of {@link #costSupported() costSupported}. */
     public static int ncostSupported(long struct) { return memGetInt(struct + VkPhysicalDeviceOpticalFlowPropertiesNV.COSTSUPPORTED); }
-    /** Unsafe version of {@link #bidirectionalFlowSupported}. */
+    /** Unsafe version of {@link #bidirectionalFlowSupported() bidirectionalFlowSupported}. */
     public static int nbidirectionalFlowSupported(long struct) { return memGetInt(struct + VkPhysicalDeviceOpticalFlowPropertiesNV.BIDIRECTIONALFLOWSUPPORTED); }
-    /** Unsafe version of {@link #globalFlowSupported}. */
+    /** Unsafe version of {@link #globalFlowSupported() globalFlowSupported}. */
     public static int nglobalFlowSupported(long struct) { return memGetInt(struct + VkPhysicalDeviceOpticalFlowPropertiesNV.GLOBALFLOWSUPPORTED); }
-    /** Unsafe version of {@link #minWidth}. */
+    /** Unsafe version of {@link #minWidth() minWidth}. */
     public static int nminWidth(long struct) { return memGetInt(struct + VkPhysicalDeviceOpticalFlowPropertiesNV.MINWIDTH); }
-    /** Unsafe version of {@link #minHeight}. */
+    /** Unsafe version of {@link #minHeight() minHeight}. */
     public static int nminHeight(long struct) { return memGetInt(struct + VkPhysicalDeviceOpticalFlowPropertiesNV.MINHEIGHT); }
-    /** Unsafe version of {@link #maxWidth}. */
+    /** Unsafe version of {@link #maxWidth() maxWidth}. */
     public static int nmaxWidth(long struct) { return memGetInt(struct + VkPhysicalDeviceOpticalFlowPropertiesNV.MAXWIDTH); }
-    /** Unsafe version of {@link #maxHeight}. */
+    /** Unsafe version of {@link #maxHeight() maxHeight}. */
     public static int nmaxHeight(long struct) { return memGetInt(struct + VkPhysicalDeviceOpticalFlowPropertiesNV.MAXHEIGHT); }
-    /** Unsafe version of {@link #maxNumRegionsOfInterest}. */
+    /** Unsafe version of {@link #maxNumRegionsOfInterest() maxNumRegionsOfInterest}. */
     public static int nmaxNumRegionsOfInterest(long struct) { return memGetInt(struct + VkPhysicalDeviceOpticalFlowPropertiesNV.MAXNUMREGIONSOFINTEREST); }
 
     /** Unsafe version of {@link #sType(int) sType}. */
@@ -371,44 +357,31 @@ public class VkPhysicalDeviceOpticalFlowPropertiesNV extends Struct<VkPhysicalDe
         }
 
         /** @return the value of the {@code sType} field. */
-        @NativeType("VkStructureType")
-        public int sType() { return VkPhysicalDeviceOpticalFlowPropertiesNV.nsType(address()); }
+        public @NativeType("VkStructureType") int sType() { return VkPhysicalDeviceOpticalFlowPropertiesNV.nsType(address()); }
         /** @return the value of the {@code pNext} field. */
-        @NativeType("void *")
-        public long pNext() { return VkPhysicalDeviceOpticalFlowPropertiesNV.npNext(address()); }
+        public @NativeType("void *") long pNext() { return VkPhysicalDeviceOpticalFlowPropertiesNV.npNext(address()); }
         /** @return the value of the {@code supportedOutputGridSizes} field. */
-        @NativeType("VkOpticalFlowGridSizeFlagsNV")
-        public int supportedOutputGridSizes() { return VkPhysicalDeviceOpticalFlowPropertiesNV.nsupportedOutputGridSizes(address()); }
+        public @NativeType("VkOpticalFlowGridSizeFlagsNV") int supportedOutputGridSizes() { return VkPhysicalDeviceOpticalFlowPropertiesNV.nsupportedOutputGridSizes(address()); }
         /** @return the value of the {@code supportedHintGridSizes} field. */
-        @NativeType("VkOpticalFlowGridSizeFlagsNV")
-        public int supportedHintGridSizes() { return VkPhysicalDeviceOpticalFlowPropertiesNV.nsupportedHintGridSizes(address()); }
+        public @NativeType("VkOpticalFlowGridSizeFlagsNV") int supportedHintGridSizes() { return VkPhysicalDeviceOpticalFlowPropertiesNV.nsupportedHintGridSizes(address()); }
         /** @return the value of the {@code hintSupported} field. */
-        @NativeType("VkBool32")
-        public boolean hintSupported() { return VkPhysicalDeviceOpticalFlowPropertiesNV.nhintSupported(address()) != 0; }
+        public @NativeType("VkBool32") boolean hintSupported() { return VkPhysicalDeviceOpticalFlowPropertiesNV.nhintSupported(address()) != 0; }
         /** @return the value of the {@code costSupported} field. */
-        @NativeType("VkBool32")
-        public boolean costSupported() { return VkPhysicalDeviceOpticalFlowPropertiesNV.ncostSupported(address()) != 0; }
+        public @NativeType("VkBool32") boolean costSupported() { return VkPhysicalDeviceOpticalFlowPropertiesNV.ncostSupported(address()) != 0; }
         /** @return the value of the {@code bidirectionalFlowSupported} field. */
-        @NativeType("VkBool32")
-        public boolean bidirectionalFlowSupported() { return VkPhysicalDeviceOpticalFlowPropertiesNV.nbidirectionalFlowSupported(address()) != 0; }
+        public @NativeType("VkBool32") boolean bidirectionalFlowSupported() { return VkPhysicalDeviceOpticalFlowPropertiesNV.nbidirectionalFlowSupported(address()) != 0; }
         /** @return the value of the {@code globalFlowSupported} field. */
-        @NativeType("VkBool32")
-        public boolean globalFlowSupported() { return VkPhysicalDeviceOpticalFlowPropertiesNV.nglobalFlowSupported(address()) != 0; }
+        public @NativeType("VkBool32") boolean globalFlowSupported() { return VkPhysicalDeviceOpticalFlowPropertiesNV.nglobalFlowSupported(address()) != 0; }
         /** @return the value of the {@code minWidth} field. */
-        @NativeType("uint32_t")
-        public int minWidth() { return VkPhysicalDeviceOpticalFlowPropertiesNV.nminWidth(address()); }
+        public @NativeType("uint32_t") int minWidth() { return VkPhysicalDeviceOpticalFlowPropertiesNV.nminWidth(address()); }
         /** @return the value of the {@code minHeight} field. */
-        @NativeType("uint32_t")
-        public int minHeight() { return VkPhysicalDeviceOpticalFlowPropertiesNV.nminHeight(address()); }
+        public @NativeType("uint32_t") int minHeight() { return VkPhysicalDeviceOpticalFlowPropertiesNV.nminHeight(address()); }
         /** @return the value of the {@code maxWidth} field. */
-        @NativeType("uint32_t")
-        public int maxWidth() { return VkPhysicalDeviceOpticalFlowPropertiesNV.nmaxWidth(address()); }
+        public @NativeType("uint32_t") int maxWidth() { return VkPhysicalDeviceOpticalFlowPropertiesNV.nmaxWidth(address()); }
         /** @return the value of the {@code maxHeight} field. */
-        @NativeType("uint32_t")
-        public int maxHeight() { return VkPhysicalDeviceOpticalFlowPropertiesNV.nmaxHeight(address()); }
+        public @NativeType("uint32_t") int maxHeight() { return VkPhysicalDeviceOpticalFlowPropertiesNV.nmaxHeight(address()); }
         /** @return the value of the {@code maxNumRegionsOfInterest} field. */
-        @NativeType("uint32_t")
-        public int maxNumRegionsOfInterest() { return VkPhysicalDeviceOpticalFlowPropertiesNV.nmaxNumRegionsOfInterest(address()); }
+        public @NativeType("uint32_t") int maxNumRegionsOfInterest() { return VkPhysicalDeviceOpticalFlowPropertiesNV.nmaxNumRegionsOfInterest(address()); }
 
         /** Sets the specified value to the {@code sType} field. */
         public VkPhysicalDeviceOpticalFlowPropertiesNV.Buffer sType(@NativeType("VkStructureType") int value) { VkPhysicalDeviceOpticalFlowPropertiesNV.nsType(address(), value); return this; }

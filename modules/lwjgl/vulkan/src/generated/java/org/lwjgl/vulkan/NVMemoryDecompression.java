@@ -5,12 +5,23 @@
  */
 package org.lwjgl.vulkan;
 
-import org.lwjgl.system.*;
+import java.lang.foreign.*;
 
-import static org.lwjgl.system.Checks.*;
-import static org.lwjgl.system.JNI.*;
+import org.lwjgl.system.*;
+import org.lwjgl.system.ffm.*;
+
+import static org.lwjgl.system.ffm.FFM.*;
 
 public class NVMemoryDecompression {
+
+    public static final Binding $ = ffmGenerate(Binding.class, VK.LIBRARY_CONFIG);
+
+    @FFMFunctionAddress
+    @FFMPrefix("vk")
+    public interface Binding {
+        void CmdDecompressMemoryNV(MemorySegment __functionAddress, @FFMPointer long commandBuffer, @FFMUnsigned int decompressRegionCount, @FFMPointer long pDecompressMemoryRegions);
+        void CmdDecompressMemoryIndirectCountNV(MemorySegment __functionAddress, @FFMPointer long commandBuffer, long indirectCommandsAddress, long indirectCommandsCountAddress, @FFMUnsigned int stride);
+    }
 
     public static final int VK_NV_MEMORY_DECOMPRESSION_SPEC_VERSION = 1;
 
@@ -30,11 +41,8 @@ public class NVMemoryDecompression {
 
     /** {@code void vkCmdDecompressMemoryNV(VkCommandBuffer commandBuffer, uint32_t decompressRegionCount, VkDecompressMemoryRegionNV const * pDecompressMemoryRegions)} */
     public static void nvkCmdDecompressMemoryNV(VkCommandBuffer commandBuffer, int decompressRegionCount, long pDecompressMemoryRegions) {
-        long __functionAddress = commandBuffer.getCapabilities().vkCmdDecompressMemoryNV;
-        if (CHECKS) {
-            check(__functionAddress);
-        }
-        callPPV(commandBuffer.address(), decompressRegionCount, pDecompressMemoryRegions, __functionAddress);
+        var __functionAddress = commandBuffer.capabilities().vkCmdDecompressMemoryNV;
+        $.CmdDecompressMemoryNV(__functionAddress, commandBuffer.address(), decompressRegionCount, pDecompressMemoryRegions);
     }
 
     /** {@code void vkCmdDecompressMemoryNV(VkCommandBuffer commandBuffer, uint32_t decompressRegionCount, VkDecompressMemoryRegionNV const * pDecompressMemoryRegions)} */
@@ -46,11 +54,8 @@ public class NVMemoryDecompression {
 
     /** {@code void vkCmdDecompressMemoryIndirectCountNV(VkCommandBuffer commandBuffer, VkDeviceAddress indirectCommandsAddress, VkDeviceAddress indirectCommandsCountAddress, uint32_t stride)} */
     public static void vkCmdDecompressMemoryIndirectCountNV(VkCommandBuffer commandBuffer, @NativeType("VkDeviceAddress") long indirectCommandsAddress, @NativeType("VkDeviceAddress") long indirectCommandsCountAddress, @NativeType("uint32_t") int stride) {
-        long __functionAddress = commandBuffer.getCapabilities().vkCmdDecompressMemoryIndirectCountNV;
-        if (CHECKS) {
-            check(__functionAddress);
-        }
-        callPJJV(commandBuffer.address(), indirectCommandsAddress, indirectCommandsCountAddress, stride, __functionAddress);
+        var __functionAddress = commandBuffer.capabilities().vkCmdDecompressMemoryIndirectCountNV;
+        $.CmdDecompressMemoryIndirectCountNV(__functionAddress, commandBuffer.address(), indirectCommandsAddress, indirectCommandsCountAddress, stride);
     }
 
 }

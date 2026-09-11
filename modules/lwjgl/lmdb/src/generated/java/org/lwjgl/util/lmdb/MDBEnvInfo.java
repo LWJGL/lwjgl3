@@ -13,7 +13,6 @@ import org.lwjgl.*;
 import org.lwjgl.system.*;
 
 import static org.lwjgl.system.MemoryUtil.*;
-import static org.lwjgl.system.MemoryStack.*;
 
 /**
  * <pre>{@code
@@ -45,7 +44,7 @@ public class MDBEnvInfo extends Struct<MDBEnvInfo> implements NativeResource {
         ME_NUMREADERS;
 
     static {
-        Layout layout = __struct(
+        var layout = __struct(
             __member(POINTER_SIZE),
             __member(POINTER_SIZE),
             __member(POINTER_SIZE),
@@ -81,30 +80,25 @@ public class MDBEnvInfo extends Struct<MDBEnvInfo> implements NativeResource {
      * <p>The created instance holds a strong reference to the container object.</p>
      */
     public MDBEnvInfo(ByteBuffer container) {
-        super(memAddress(container), __checkContainer(container, SIZEOF));
+        __checkContainer(container, SIZEOF);
+        super(memAddress(container), container);
     }
 
     @Override
     public int sizeof() { return SIZEOF; }
 
     /** @return the value of the {@code me_mapaddr} field. */
-    @NativeType("void *")
-    public long me_mapaddr() { return nme_mapaddr(address()); }
+    public @NativeType("void *") long me_mapaddr() { return nme_mapaddr(address()); }
     /** @return the value of the {@code me_mapsize} field. */
-    @NativeType("mdb_size_t")
-    public long me_mapsize() { return nme_mapsize(address()); }
+    public @NativeType("mdb_size_t") long me_mapsize() { return nme_mapsize(address()); }
     /** @return the value of the {@code me_last_pgno} field. */
-    @NativeType("mdb_size_t")
-    public long me_last_pgno() { return nme_last_pgno(address()); }
+    public @NativeType("mdb_size_t") long me_last_pgno() { return nme_last_pgno(address()); }
     /** @return the value of the {@code me_last_txnid} field. */
-    @NativeType("mdb_size_t")
-    public long me_last_txnid() { return nme_last_txnid(address()); }
+    public @NativeType("mdb_size_t") long me_last_txnid() { return nme_last_txnid(address()); }
     /** @return the value of the {@code me_maxreaders} field. */
-    @NativeType("unsigned int")
-    public int me_maxreaders() { return nme_maxreaders(address()); }
+    public @NativeType("unsigned int") int me_maxreaders() { return nme_maxreaders(address()); }
     /** @return the value of the {@code me_numreaders} field. */
-    @NativeType("unsigned int")
-    public int me_numreaders() { return nme_numreaders(address()); }
+    public @NativeType("unsigned int") int me_numreaders() { return nme_numreaders(address()); }
 
     // -----------------------------------
 
@@ -120,7 +114,7 @@ public class MDBEnvInfo extends Struct<MDBEnvInfo> implements NativeResource {
 
     /** Returns a new {@code MDBEnvInfo} instance allocated with {@link BufferUtils}. */
     public static MDBEnvInfo create() {
-        ByteBuffer container = BufferUtils.createByteBuffer(SIZEOF);
+        var container = BufferUtils.createByteBuffer(SIZEOF);
         return new MDBEnvInfo(memAddress(container), container);
     }
 
@@ -158,7 +152,7 @@ public class MDBEnvInfo extends Struct<MDBEnvInfo> implements NativeResource {
      * @param capacity the buffer capacity
      */
     public static MDBEnvInfo.Buffer create(int capacity) {
-        ByteBuffer container = __create(capacity, SIZEOF);
+        var container = __create(capacity, SIZEOF);
         return new Buffer(memAddress(container), container, -1, 0, capacity, capacity);
     }
 
@@ -217,17 +211,17 @@ public class MDBEnvInfo extends Struct<MDBEnvInfo> implements NativeResource {
 
     // -----------------------------------
 
-    /** Unsafe version of {@link #me_mapaddr}. */
+    /** Unsafe version of {@link #me_mapaddr() me_mapaddr}. */
     public static long nme_mapaddr(long struct) { return memGetAddress(struct + MDBEnvInfo.ME_MAPADDR); }
-    /** Unsafe version of {@link #me_mapsize}. */
+    /** Unsafe version of {@link #me_mapsize() me_mapsize}. */
     public static long nme_mapsize(long struct) { return memGetAddress(struct + MDBEnvInfo.ME_MAPSIZE); }
-    /** Unsafe version of {@link #me_last_pgno}. */
+    /** Unsafe version of {@link #me_last_pgno() me_last_pgno}. */
     public static long nme_last_pgno(long struct) { return memGetAddress(struct + MDBEnvInfo.ME_LAST_PGNO); }
-    /** Unsafe version of {@link #me_last_txnid}. */
+    /** Unsafe version of {@link #me_last_txnid() me_last_txnid}. */
     public static long nme_last_txnid(long struct) { return memGetAddress(struct + MDBEnvInfo.ME_LAST_TXNID); }
-    /** Unsafe version of {@link #me_maxreaders}. */
+    /** Unsafe version of {@link #me_maxreaders() me_maxreaders}. */
     public static int nme_maxreaders(long struct) { return memGetInt(struct + MDBEnvInfo.ME_MAXREADERS); }
-    /** Unsafe version of {@link #me_numreaders}. */
+    /** Unsafe version of {@link #me_numreaders() me_numreaders}. */
     public static int nme_numreaders(long struct) { return memGetInt(struct + MDBEnvInfo.ME_NUMREADERS); }
 
     // -----------------------------------
@@ -274,23 +268,17 @@ public class MDBEnvInfo extends Struct<MDBEnvInfo> implements NativeResource {
         }
 
         /** @return the value of the {@code me_mapaddr} field. */
-        @NativeType("void *")
-        public long me_mapaddr() { return MDBEnvInfo.nme_mapaddr(address()); }
+        public @NativeType("void *") long me_mapaddr() { return MDBEnvInfo.nme_mapaddr(address()); }
         /** @return the value of the {@code me_mapsize} field. */
-        @NativeType("mdb_size_t")
-        public long me_mapsize() { return MDBEnvInfo.nme_mapsize(address()); }
+        public @NativeType("mdb_size_t") long me_mapsize() { return MDBEnvInfo.nme_mapsize(address()); }
         /** @return the value of the {@code me_last_pgno} field. */
-        @NativeType("mdb_size_t")
-        public long me_last_pgno() { return MDBEnvInfo.nme_last_pgno(address()); }
+        public @NativeType("mdb_size_t") long me_last_pgno() { return MDBEnvInfo.nme_last_pgno(address()); }
         /** @return the value of the {@code me_last_txnid} field. */
-        @NativeType("mdb_size_t")
-        public long me_last_txnid() { return MDBEnvInfo.nme_last_txnid(address()); }
+        public @NativeType("mdb_size_t") long me_last_txnid() { return MDBEnvInfo.nme_last_txnid(address()); }
         /** @return the value of the {@code me_maxreaders} field. */
-        @NativeType("unsigned int")
-        public int me_maxreaders() { return MDBEnvInfo.nme_maxreaders(address()); }
+        public @NativeType("unsigned int") int me_maxreaders() { return MDBEnvInfo.nme_maxreaders(address()); }
         /** @return the value of the {@code me_numreaders} field. */
-        @NativeType("unsigned int")
-        public int me_numreaders() { return MDBEnvInfo.nme_numreaders(address()); }
+        public @NativeType("unsigned int") int me_numreaders() { return MDBEnvInfo.nme_numreaders(address()); }
 
     }
 

@@ -14,7 +14,6 @@ import org.lwjgl.system.*;
 
 import static org.lwjgl.system.Checks.*;
 import static org.lwjgl.system.MemoryUtil.*;
-import static org.lwjgl.system.MemoryStack.*;
 
 /**
  * <pre><code>
@@ -41,7 +40,7 @@ public class XrFoveationCustomModeInfoHTC extends Struct<XrFoveationCustomModeIn
         CONFIGS;
 
     static {
-        Layout layout = __struct(
+        var layout = __struct(
             __member(4),
             __member(POINTER_SIZE),
             __member(4),
@@ -73,24 +72,21 @@ public class XrFoveationCustomModeInfoHTC extends Struct<XrFoveationCustomModeIn
      * <p>The created instance holds a strong reference to the container object.</p>
      */
     public XrFoveationCustomModeInfoHTC(ByteBuffer container) {
-        super(memAddress(container), __checkContainer(container, SIZEOF));
+        __checkContainer(container, SIZEOF);
+        super(memAddress(container), container);
     }
 
     @Override
     public int sizeof() { return SIZEOF; }
 
     /** @return the value of the {@code type} field. */
-    @NativeType("XrStructureType")
-    public int type() { return ntype(address()); }
+    public @NativeType("XrStructureType") int type() { return ntype(address()); }
     /** @return the value of the {@code next} field. */
-    @NativeType("void const *")
-    public long next() { return nnext(address()); }
+    public @NativeType("void const *") long next() { return nnext(address()); }
     /** @return the value of the {@code configCount} field. */
-    @NativeType("uint32_t")
-    public int configCount() { return nconfigCount(address()); }
+    public @NativeType("uint32_t") int configCount() { return nconfigCount(address()); }
     /** @return a {@link XrFoveationConfigurationHTC.Buffer} view of the struct array pointed to by the {@code configs} field. */
-    @NativeType("XrFoveationConfigurationHTC const *")
-    public XrFoveationConfigurationHTC.Buffer configs() { return nconfigs(address()); }
+    public @NativeType("XrFoveationConfigurationHTC const *") XrFoveationConfigurationHTC.Buffer configs() { return nconfigs(address()); }
 
     /** Sets the specified value to the {@code type} field. */
     public XrFoveationCustomModeInfoHTC type(@NativeType("XrStructureType") int value) { ntype(address(), value); return this; }
@@ -110,7 +106,6 @@ public class XrFoveationCustomModeInfoHTC extends Struct<XrFoveationCustomModeIn
         type(type);
         next(next);
         configs(configs);
-
         return this;
     }
 
@@ -140,7 +135,7 @@ public class XrFoveationCustomModeInfoHTC extends Struct<XrFoveationCustomModeIn
 
     /** Returns a new {@code XrFoveationCustomModeInfoHTC} instance allocated with {@link BufferUtils}. */
     public static XrFoveationCustomModeInfoHTC create() {
-        ByteBuffer container = BufferUtils.createByteBuffer(SIZEOF);
+        var container = BufferUtils.createByteBuffer(SIZEOF);
         return new XrFoveationCustomModeInfoHTC(memAddress(container), container);
     }
 
@@ -178,7 +173,7 @@ public class XrFoveationCustomModeInfoHTC extends Struct<XrFoveationCustomModeIn
      * @param capacity the buffer capacity
      */
     public static XrFoveationCustomModeInfoHTC.Buffer create(int capacity) {
-        ByteBuffer container = __create(capacity, SIZEOF);
+        var container = __create(capacity, SIZEOF);
         return new Buffer(memAddress(container), container, -1, 0, capacity, capacity);
     }
 
@@ -237,13 +232,13 @@ public class XrFoveationCustomModeInfoHTC extends Struct<XrFoveationCustomModeIn
 
     // -----------------------------------
 
-    /** Unsafe version of {@link #type}. */
+    /** Unsafe version of {@link #type() type}. */
     public static int ntype(long struct) { return memGetInt(struct + XrFoveationCustomModeInfoHTC.TYPE); }
-    /** Unsafe version of {@link #next}. */
+    /** Unsafe version of {@link #next() next}. */
     public static long nnext(long struct) { return memGetAddress(struct + XrFoveationCustomModeInfoHTC.NEXT); }
-    /** Unsafe version of {@link #configCount}. */
+    /** Unsafe version of {@link #configCount() configCount}. */
     public static int nconfigCount(long struct) { return memGetInt(struct + XrFoveationCustomModeInfoHTC.CONFIGCOUNT); }
-    /** Unsafe version of {@link #configs}. */
+    /** Unsafe version of {@link #configs() configs}. */
     public static XrFoveationConfigurationHTC.Buffer nconfigs(long struct) { return XrFoveationConfigurationHTC.create(memGetAddress(struct + XrFoveationCustomModeInfoHTC.CONFIGS), nconfigCount(struct)); }
 
     /** Unsafe version of {@link #type(int) type}. */
@@ -253,7 +248,10 @@ public class XrFoveationCustomModeInfoHTC extends Struct<XrFoveationCustomModeIn
     /** Sets the specified value to the {@code configCount} field of the specified {@code struct}. */
     public static void nconfigCount(long struct, int value) { memPutInt(struct + XrFoveationCustomModeInfoHTC.CONFIGCOUNT, value); }
     /** Unsafe version of {@link #configs(XrFoveationConfigurationHTC.Buffer) configs}. */
-    public static void nconfigs(long struct, XrFoveationConfigurationHTC.Buffer value) { memPutAddress(struct + XrFoveationCustomModeInfoHTC.CONFIGS, value.address()); nconfigCount(struct, value.remaining()); }
+    public static void nconfigs(long struct, XrFoveationConfigurationHTC.Buffer value) {
+        memPutAddress(struct + XrFoveationCustomModeInfoHTC.CONFIGS, value.address());
+        nconfigCount(struct, value.remaining());
+    }
 
     /**
      * Validates pointer members that should not be {@code NULL}.
@@ -308,17 +306,13 @@ public class XrFoveationCustomModeInfoHTC extends Struct<XrFoveationCustomModeIn
         }
 
         /** @return the value of the {@code type} field. */
-        @NativeType("XrStructureType")
-        public int type() { return XrFoveationCustomModeInfoHTC.ntype(address()); }
+        public @NativeType("XrStructureType") int type() { return XrFoveationCustomModeInfoHTC.ntype(address()); }
         /** @return the value of the {@code next} field. */
-        @NativeType("void const *")
-        public long next() { return XrFoveationCustomModeInfoHTC.nnext(address()); }
+        public @NativeType("void const *") long next() { return XrFoveationCustomModeInfoHTC.nnext(address()); }
         /** @return the value of the {@code configCount} field. */
-        @NativeType("uint32_t")
-        public int configCount() { return XrFoveationCustomModeInfoHTC.nconfigCount(address()); }
+        public @NativeType("uint32_t") int configCount() { return XrFoveationCustomModeInfoHTC.nconfigCount(address()); }
         /** @return a {@link XrFoveationConfigurationHTC.Buffer} view of the struct array pointed to by the {@code configs} field. */
-        @NativeType("XrFoveationConfigurationHTC const *")
-        public XrFoveationConfigurationHTC.Buffer configs() { return XrFoveationCustomModeInfoHTC.nconfigs(address()); }
+        public @NativeType("XrFoveationConfigurationHTC const *") XrFoveationConfigurationHTC.Buffer configs() { return XrFoveationCustomModeInfoHTC.nconfigs(address()); }
 
         /** Sets the specified value to the {@code type} field. */
         public XrFoveationCustomModeInfoHTC.Buffer type(@NativeType("XrStructureType") int value) { XrFoveationCustomModeInfoHTC.ntype(address(), value); return this; }

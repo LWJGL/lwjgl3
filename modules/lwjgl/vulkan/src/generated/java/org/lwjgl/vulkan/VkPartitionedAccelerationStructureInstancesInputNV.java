@@ -13,7 +13,6 @@ import org.lwjgl.*;
 import org.lwjgl.system.*;
 
 import static org.lwjgl.system.MemoryUtil.*;
-import static org.lwjgl.system.MemoryStack.*;
 
 /**
  * <pre>{@code
@@ -46,7 +45,7 @@ public class VkPartitionedAccelerationStructureInstancesInputNV extends Struct<V
         MAXINSTANCEINGLOBALPARTITIONCOUNT;
 
     static {
-        Layout layout = __struct(
+        var layout = __struct(
             __member(4),
             __member(POINTER_SIZE),
             __member(4),
@@ -84,33 +83,27 @@ public class VkPartitionedAccelerationStructureInstancesInputNV extends Struct<V
      * <p>The created instance holds a strong reference to the container object.</p>
      */
     public VkPartitionedAccelerationStructureInstancesInputNV(ByteBuffer container) {
-        super(memAddress(container), __checkContainer(container, SIZEOF));
+        __checkContainer(container, SIZEOF);
+        super(memAddress(container), container);
     }
 
     @Override
     public int sizeof() { return SIZEOF; }
 
     /** @return the value of the {@code sType} field. */
-    @NativeType("VkStructureType")
-    public int sType() { return nsType(address()); }
+    public @NativeType("VkStructureType") int sType() { return nsType(address()); }
     /** @return the value of the {@code pNext} field. */
-    @NativeType("void *")
-    public long pNext() { return npNext(address()); }
+    public @NativeType("void *") long pNext() { return npNext(address()); }
     /** @return the value of the {@code flags} field. */
-    @NativeType("VkBuildAccelerationStructureFlagsKHR")
-    public int flags() { return nflags(address()); }
+    public @NativeType("VkBuildAccelerationStructureFlagsKHR") int flags() { return nflags(address()); }
     /** @return the value of the {@code instanceCount} field. */
-    @NativeType("uint32_t")
-    public int instanceCount() { return ninstanceCount(address()); }
+    public @NativeType("uint32_t") int instanceCount() { return ninstanceCount(address()); }
     /** @return the value of the {@code maxInstancePerPartitionCount} field. */
-    @NativeType("uint32_t")
-    public int maxInstancePerPartitionCount() { return nmaxInstancePerPartitionCount(address()); }
+    public @NativeType("uint32_t") int maxInstancePerPartitionCount() { return nmaxInstancePerPartitionCount(address()); }
     /** @return the value of the {@code partitionCount} field. */
-    @NativeType("uint32_t")
-    public int partitionCount() { return npartitionCount(address()); }
+    public @NativeType("uint32_t") int partitionCount() { return npartitionCount(address()); }
     /** @return the value of the {@code maxInstanceInGlobalPartitionCount} field. */
-    @NativeType("uint32_t")
-    public int maxInstanceInGlobalPartitionCount() { return nmaxInstanceInGlobalPartitionCount(address()); }
+    public @NativeType("uint32_t") int maxInstanceInGlobalPartitionCount() { return nmaxInstanceInGlobalPartitionCount(address()); }
 
     /** Sets the specified value to the {@code sType} field. */
     public VkPartitionedAccelerationStructureInstancesInputNV sType(@NativeType("VkStructureType") int value) { nsType(address(), value); return this; }
@@ -148,7 +141,6 @@ public class VkPartitionedAccelerationStructureInstancesInputNV extends Struct<V
         maxInstancePerPartitionCount(maxInstancePerPartitionCount);
         partitionCount(partitionCount);
         maxInstanceInGlobalPartitionCount(maxInstanceInGlobalPartitionCount);
-
         return this;
     }
 
@@ -178,7 +170,7 @@ public class VkPartitionedAccelerationStructureInstancesInputNV extends Struct<V
 
     /** Returns a new {@code VkPartitionedAccelerationStructureInstancesInputNV} instance allocated with {@link BufferUtils}. */
     public static VkPartitionedAccelerationStructureInstancesInputNV create() {
-        ByteBuffer container = BufferUtils.createByteBuffer(SIZEOF);
+        var container = BufferUtils.createByteBuffer(SIZEOF);
         return new VkPartitionedAccelerationStructureInstancesInputNV(memAddress(container), container);
     }
 
@@ -216,7 +208,7 @@ public class VkPartitionedAccelerationStructureInstancesInputNV extends Struct<V
      * @param capacity the buffer capacity
      */
     public static VkPartitionedAccelerationStructureInstancesInputNV.Buffer create(int capacity) {
-        ByteBuffer container = __create(capacity, SIZEOF);
+        var container = __create(capacity, SIZEOF);
         return new Buffer(memAddress(container), container, -1, 0, capacity, capacity);
     }
 
@@ -275,19 +267,19 @@ public class VkPartitionedAccelerationStructureInstancesInputNV extends Struct<V
 
     // -----------------------------------
 
-    /** Unsafe version of {@link #sType}. */
+    /** Unsafe version of {@link #sType() sType}. */
     public static int nsType(long struct) { return memGetInt(struct + VkPartitionedAccelerationStructureInstancesInputNV.STYPE); }
-    /** Unsafe version of {@link #pNext}. */
+    /** Unsafe version of {@link #pNext() pNext}. */
     public static long npNext(long struct) { return memGetAddress(struct + VkPartitionedAccelerationStructureInstancesInputNV.PNEXT); }
-    /** Unsafe version of {@link #flags}. */
+    /** Unsafe version of {@link #flags() flags}. */
     public static int nflags(long struct) { return memGetInt(struct + VkPartitionedAccelerationStructureInstancesInputNV.FLAGS); }
-    /** Unsafe version of {@link #instanceCount}. */
+    /** Unsafe version of {@link #instanceCount() instanceCount}. */
     public static int ninstanceCount(long struct) { return memGetInt(struct + VkPartitionedAccelerationStructureInstancesInputNV.INSTANCECOUNT); }
-    /** Unsafe version of {@link #maxInstancePerPartitionCount}. */
+    /** Unsafe version of {@link #maxInstancePerPartitionCount() maxInstancePerPartitionCount}. */
     public static int nmaxInstancePerPartitionCount(long struct) { return memGetInt(struct + VkPartitionedAccelerationStructureInstancesInputNV.MAXINSTANCEPERPARTITIONCOUNT); }
-    /** Unsafe version of {@link #partitionCount}. */
+    /** Unsafe version of {@link #partitionCount() partitionCount}. */
     public static int npartitionCount(long struct) { return memGetInt(struct + VkPartitionedAccelerationStructureInstancesInputNV.PARTITIONCOUNT); }
-    /** Unsafe version of {@link #maxInstanceInGlobalPartitionCount}. */
+    /** Unsafe version of {@link #maxInstanceInGlobalPartitionCount() maxInstanceInGlobalPartitionCount}. */
     public static int nmaxInstanceInGlobalPartitionCount(long struct) { return memGetInt(struct + VkPartitionedAccelerationStructureInstancesInputNV.MAXINSTANCEINGLOBALPARTITIONCOUNT); }
 
     /** Unsafe version of {@link #sType(int) sType}. */
@@ -349,26 +341,19 @@ public class VkPartitionedAccelerationStructureInstancesInputNV extends Struct<V
         }
 
         /** @return the value of the {@code sType} field. */
-        @NativeType("VkStructureType")
-        public int sType() { return VkPartitionedAccelerationStructureInstancesInputNV.nsType(address()); }
+        public @NativeType("VkStructureType") int sType() { return VkPartitionedAccelerationStructureInstancesInputNV.nsType(address()); }
         /** @return the value of the {@code pNext} field. */
-        @NativeType("void *")
-        public long pNext() { return VkPartitionedAccelerationStructureInstancesInputNV.npNext(address()); }
+        public @NativeType("void *") long pNext() { return VkPartitionedAccelerationStructureInstancesInputNV.npNext(address()); }
         /** @return the value of the {@code flags} field. */
-        @NativeType("VkBuildAccelerationStructureFlagsKHR")
-        public int flags() { return VkPartitionedAccelerationStructureInstancesInputNV.nflags(address()); }
+        public @NativeType("VkBuildAccelerationStructureFlagsKHR") int flags() { return VkPartitionedAccelerationStructureInstancesInputNV.nflags(address()); }
         /** @return the value of the {@code instanceCount} field. */
-        @NativeType("uint32_t")
-        public int instanceCount() { return VkPartitionedAccelerationStructureInstancesInputNV.ninstanceCount(address()); }
+        public @NativeType("uint32_t") int instanceCount() { return VkPartitionedAccelerationStructureInstancesInputNV.ninstanceCount(address()); }
         /** @return the value of the {@code maxInstancePerPartitionCount} field. */
-        @NativeType("uint32_t")
-        public int maxInstancePerPartitionCount() { return VkPartitionedAccelerationStructureInstancesInputNV.nmaxInstancePerPartitionCount(address()); }
+        public @NativeType("uint32_t") int maxInstancePerPartitionCount() { return VkPartitionedAccelerationStructureInstancesInputNV.nmaxInstancePerPartitionCount(address()); }
         /** @return the value of the {@code partitionCount} field. */
-        @NativeType("uint32_t")
-        public int partitionCount() { return VkPartitionedAccelerationStructureInstancesInputNV.npartitionCount(address()); }
+        public @NativeType("uint32_t") int partitionCount() { return VkPartitionedAccelerationStructureInstancesInputNV.npartitionCount(address()); }
         /** @return the value of the {@code maxInstanceInGlobalPartitionCount} field. */
-        @NativeType("uint32_t")
-        public int maxInstanceInGlobalPartitionCount() { return VkPartitionedAccelerationStructureInstancesInputNV.nmaxInstanceInGlobalPartitionCount(address()); }
+        public @NativeType("uint32_t") int maxInstanceInGlobalPartitionCount() { return VkPartitionedAccelerationStructureInstancesInputNV.nmaxInstanceInGlobalPartitionCount(address()); }
 
         /** Sets the specified value to the {@code sType} field. */
         public VkPartitionedAccelerationStructureInstancesInputNV.Buffer sType(@NativeType("VkStructureType") int value) { VkPartitionedAccelerationStructureInstancesInputNV.nsType(address(), value); return this; }

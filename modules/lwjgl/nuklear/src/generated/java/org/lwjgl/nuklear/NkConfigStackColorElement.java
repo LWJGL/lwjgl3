@@ -21,7 +21,7 @@ import static org.lwjgl.system.MemoryUtil.*;
  * }</code></pre>
  */
 @NativeType("struct nk_config_stack_color_element")
-class NkConfigStackColorElement extends Struct<NkConfigStackColorElement> {
+public class NkConfigStackColorElement extends Struct<NkConfigStackColorElement> {
 
     /** The struct size in bytes. */
     public static final int SIZEOF;
@@ -37,7 +37,7 @@ class NkConfigStackColorElement extends Struct<NkConfigStackColorElement> {
     static {
         NkColor.createSafe(NULL);
 
-        Layout layout = __struct(
+        var layout = __struct(
             __member(POINTER_SIZE),
             __member(NkColor.SIZEOF, NkColor.ALIGNOF)
         );
@@ -64,19 +64,18 @@ class NkConfigStackColorElement extends Struct<NkConfigStackColorElement> {
      *
      * <p>The created instance holds a strong reference to the container object.</p>
      */
-    NkConfigStackColorElement(ByteBuffer container) {
-        super(memAddress(container), __checkContainer(container, SIZEOF));
+    public NkConfigStackColorElement(ByteBuffer container) {
+        __checkContainer(container, SIZEOF);
+        super(memAddress(container), container);
     }
 
     @Override
     public int sizeof() { return SIZEOF; }
 
     /** @return a {@link NkColor} view of the struct pointed to by the {@code pValues} field. */
-    @NativeType("struct nk_color *")
-    public NkColor pValues() { return npValues(address()); }
+    public @NativeType("struct nk_color *") NkColor pValues() { return npValues(address()); }
     /** @return a {@link NkColor} view of the {@code old_value} field. */
-    @NativeType("struct nk_color")
-    public NkColor old_value() { return nold_value(address()); }
+    public @NativeType("struct nk_color") NkColor old_value() { return nold_value(address()); }
 
     // -----------------------------------
 
@@ -107,9 +106,9 @@ class NkConfigStackColorElement extends Struct<NkConfigStackColorElement> {
 
     // -----------------------------------
 
-    /** Unsafe version of {@link #pValues}. */
+    /** Unsafe version of {@link #pValues() pValues}. */
     public static NkColor npValues(long struct) { return NkColor.create(memGetAddress(struct + NkConfigStackColorElement.PVALUES)); }
-    /** Unsafe version of {@link #old_value}. */
+    /** Unsafe version of {@link #old_value() old_value}. */
     public static NkColor nold_value(long struct) { return NkColor.create(struct + NkConfigStackColorElement.OLD_VALUE); }
 
     // -----------------------------------
@@ -156,11 +155,9 @@ class NkConfigStackColorElement extends Struct<NkConfigStackColorElement> {
         }
 
         /** @return a {@link NkColor} view of the struct pointed to by the {@code pValues} field. */
-        @NativeType("struct nk_color *")
-        public NkColor pValues() { return NkConfigStackColorElement.npValues(address()); }
+        public @NativeType("struct nk_color *") NkColor pValues() { return NkConfigStackColorElement.npValues(address()); }
         /** @return a {@link NkColor} view of the {@code old_value} field. */
-        @NativeType("struct nk_color")
-        public NkColor old_value() { return NkConfigStackColorElement.nold_value(address()); }
+        public @NativeType("struct nk_color") NkColor old_value() { return NkConfigStackColorElement.nold_value(address()); }
 
     }
 

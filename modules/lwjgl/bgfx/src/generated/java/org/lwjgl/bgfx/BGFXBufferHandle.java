@@ -11,9 +11,11 @@ import java.nio.*;
 
 import org.lwjgl.*;
 import org.lwjgl.system.*;
+import org.lwjgl.system.Struct;
+import org.lwjgl.system.ffm.*;
 
 import static org.lwjgl.system.MemoryUtil.*;
-import static org.lwjgl.system.MemoryStack.*;
+import static org.lwjgl.system.ffm.FFM.*;
 
 /**
  * <pre>{@code
@@ -37,7 +39,7 @@ public class BGFXBufferHandle extends Struct<BGFXBufferHandle> implements Native
         TYPE;
 
     static {
-        Layout layout = __struct(
+        var layout = __struct(
             __member(2),
             __member(2)
         );
@@ -48,6 +50,15 @@ public class BGFXBufferHandle extends Struct<BGFXBufferHandle> implements Native
         IDX = layout.offsetof(0);
         TYPE = layout.offsetof(1);
     }
+
+    /** Native layout model for by-value calls. */
+    public interface FFM {}
+
+    /** The FFM binder for this struct. */
+    public static final StructBinder<FFM> $ = ffmStruct(FFM.class, BGFX.LazyInit.BINDER_CONFIG)
+        .m("idx", uint16_t)
+        .m("type", uint16_t)
+        .build();
 
     protected BGFXBufferHandle(long address, @Nullable ByteBuffer container) {
         super(address, container);
@@ -65,18 +76,17 @@ public class BGFXBufferHandle extends Struct<BGFXBufferHandle> implements Native
      * <p>The created instance holds a strong reference to the container object.</p>
      */
     public BGFXBufferHandle(ByteBuffer container) {
-        super(memAddress(container), __checkContainer(container, SIZEOF));
+        __checkContainer(container, SIZEOF);
+        super(memAddress(container), container);
     }
 
     @Override
     public int sizeof() { return SIZEOF; }
 
     /** @return the value of the {@code idx} field. */
-    @NativeType("uint16_t")
-    public short idx() { return nidx(address()); }
+    public @NativeType("uint16_t") short idx() { return nidx(address()); }
     /** @return the value of the {@code type} field. */
-    @NativeType("uint16_t")
-    public short type() { return ntype(address()); }
+    public @NativeType("uint16_t") short type() { return ntype(address()); }
 
     /** Sets the specified value to the {@code idx} field. */
     public BGFXBufferHandle idx(@NativeType("uint16_t") short value) { nidx(address(), value); return this; }
@@ -90,7 +100,6 @@ public class BGFXBufferHandle extends Struct<BGFXBufferHandle> implements Native
     ) {
         idx(idx);
         type(type);
-
         return this;
     }
 
@@ -120,7 +129,7 @@ public class BGFXBufferHandle extends Struct<BGFXBufferHandle> implements Native
 
     /** Returns a new {@code BGFXBufferHandle} instance allocated with {@link BufferUtils}. */
     public static BGFXBufferHandle create() {
-        ByteBuffer container = BufferUtils.createByteBuffer(SIZEOF);
+        var container = BufferUtils.createByteBuffer(SIZEOF);
         return new BGFXBufferHandle(memAddress(container), container);
     }
 
@@ -158,7 +167,7 @@ public class BGFXBufferHandle extends Struct<BGFXBufferHandle> implements Native
      * @param capacity the buffer capacity
      */
     public static BGFXBufferHandle.Buffer create(int capacity) {
-        ByteBuffer container = __create(capacity, SIZEOF);
+        var container = __create(capacity, SIZEOF);
         return new Buffer(memAddress(container), container, -1, 0, capacity, capacity);
     }
 
@@ -217,9 +226,9 @@ public class BGFXBufferHandle extends Struct<BGFXBufferHandle> implements Native
 
     // -----------------------------------
 
-    /** Unsafe version of {@link #idx}. */
+    /** Unsafe version of {@link #idx() idx}. */
     public static short nidx(long struct) { return memGetShort(struct + BGFXBufferHandle.IDX); }
-    /** Unsafe version of {@link #type}. */
+    /** Unsafe version of {@link #type() type}. */
     public static short ntype(long struct) { return memGetShort(struct + BGFXBufferHandle.TYPE); }
 
     /** Unsafe version of {@link #idx(short) idx}. */
@@ -271,11 +280,9 @@ public class BGFXBufferHandle extends Struct<BGFXBufferHandle> implements Native
         }
 
         /** @return the value of the {@code idx} field. */
-        @NativeType("uint16_t")
-        public short idx() { return BGFXBufferHandle.nidx(address()); }
+        public @NativeType("uint16_t") short idx() { return BGFXBufferHandle.nidx(address()); }
         /** @return the value of the {@code type} field. */
-        @NativeType("uint16_t")
-        public short type() { return BGFXBufferHandle.ntype(address()); }
+        public @NativeType("uint16_t") short type() { return BGFXBufferHandle.ntype(address()); }
 
         /** Sets the specified value to the {@code idx} field. */
         public BGFXBufferHandle.Buffer idx(@NativeType("uint16_t") short value) { BGFXBufferHandle.nidx(address(), value); return this; }

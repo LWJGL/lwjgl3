@@ -13,7 +13,6 @@ import org.lwjgl.*;
 import org.lwjgl.system.*;
 
 import static org.lwjgl.system.MemoryUtil.*;
-import static org.lwjgl.system.MemoryStack.*;
 
 /**
  * <pre><code>
@@ -40,7 +39,7 @@ public class XrBodyJointVelocityBD extends Struct<XrBodyJointVelocityBD> impleme
     static {
         XrVector3f.createSafe(NULL);
 
-        Layout layout = __struct(
+        var layout = __struct(
             __member(8),
             __member(XrVector3f.SIZEOF, XrVector3f.ALIGNOF),
             __member(XrVector3f.SIZEOF, XrVector3f.ALIGNOF)
@@ -70,15 +69,15 @@ public class XrBodyJointVelocityBD extends Struct<XrBodyJointVelocityBD> impleme
      * <p>The created instance holds a strong reference to the container object.</p>
      */
     public XrBodyJointVelocityBD(ByteBuffer container) {
-        super(memAddress(container), __checkContainer(container, SIZEOF));
+        __checkContainer(container, SIZEOF);
+        super(memAddress(container), container);
     }
 
     @Override
     public int sizeof() { return SIZEOF; }
 
     /** @return the value of the {@code velocityFlags} field. */
-    @NativeType("XrSpaceVelocityFlags")
-    public long velocityFlags() { return nvelocityFlags(address()); }
+    public @NativeType("XrSpaceVelocityFlags") long velocityFlags() { return nvelocityFlags(address()); }
     /** @return a {@link XrVector3f} view of the {@code linearVelocity} field. */
     public XrVector3f linearVelocity() { return nlinearVelocity(address()); }
     /** @return a {@link XrVector3f} view of the {@code angularVelocity} field. */
@@ -104,7 +103,6 @@ public class XrBodyJointVelocityBD extends Struct<XrBodyJointVelocityBD> impleme
         velocityFlags(velocityFlags);
         linearVelocity(linearVelocity);
         angularVelocity(angularVelocity);
-
         return this;
     }
 
@@ -134,7 +132,7 @@ public class XrBodyJointVelocityBD extends Struct<XrBodyJointVelocityBD> impleme
 
     /** Returns a new {@code XrBodyJointVelocityBD} instance allocated with {@link BufferUtils}. */
     public static XrBodyJointVelocityBD create() {
-        ByteBuffer container = BufferUtils.createByteBuffer(SIZEOF);
+        var container = BufferUtils.createByteBuffer(SIZEOF);
         return new XrBodyJointVelocityBD(memAddress(container), container);
     }
 
@@ -172,7 +170,7 @@ public class XrBodyJointVelocityBD extends Struct<XrBodyJointVelocityBD> impleme
      * @param capacity the buffer capacity
      */
     public static XrBodyJointVelocityBD.Buffer create(int capacity) {
-        ByteBuffer container = __create(capacity, SIZEOF);
+        var container = __create(capacity, SIZEOF);
         return new Buffer(memAddress(container), container, -1, 0, capacity, capacity);
     }
 
@@ -231,11 +229,11 @@ public class XrBodyJointVelocityBD extends Struct<XrBodyJointVelocityBD> impleme
 
     // -----------------------------------
 
-    /** Unsafe version of {@link #velocityFlags}. */
+    /** Unsafe version of {@link #velocityFlags() velocityFlags}. */
     public static long nvelocityFlags(long struct) { return memGetLong(struct + XrBodyJointVelocityBD.VELOCITYFLAGS); }
-    /** Unsafe version of {@link #linearVelocity}. */
+    /** Unsafe version of {@link #linearVelocity() linearVelocity}. */
     public static XrVector3f nlinearVelocity(long struct) { return XrVector3f.create(struct + XrBodyJointVelocityBD.LINEARVELOCITY); }
-    /** Unsafe version of {@link #angularVelocity}. */
+    /** Unsafe version of {@link #angularVelocity() angularVelocity}. */
     public static XrVector3f nangularVelocity(long struct) { return XrVector3f.create(struct + XrBodyJointVelocityBD.ANGULARVELOCITY); }
 
     /** Unsafe version of {@link #velocityFlags(long) velocityFlags}. */
@@ -289,8 +287,7 @@ public class XrBodyJointVelocityBD extends Struct<XrBodyJointVelocityBD> impleme
         }
 
         /** @return the value of the {@code velocityFlags} field. */
-        @NativeType("XrSpaceVelocityFlags")
-        public long velocityFlags() { return XrBodyJointVelocityBD.nvelocityFlags(address()); }
+        public @NativeType("XrSpaceVelocityFlags") long velocityFlags() { return XrBodyJointVelocityBD.nvelocityFlags(address()); }
         /** @return a {@link XrVector3f} view of the {@code linearVelocity} field. */
         public XrVector3f linearVelocity() { return XrBodyJointVelocityBD.nlinearVelocity(address()); }
         /** @return a {@link XrVector3f} view of the {@code angularVelocity} field. */

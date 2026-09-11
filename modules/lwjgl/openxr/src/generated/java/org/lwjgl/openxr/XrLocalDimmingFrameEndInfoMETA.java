@@ -13,7 +13,6 @@ import org.lwjgl.*;
 import org.lwjgl.system.*;
 
 import static org.lwjgl.system.MemoryUtil.*;
-import static org.lwjgl.system.MemoryStack.*;
 
 /**
  * <pre>{@code
@@ -38,7 +37,7 @@ public class XrLocalDimmingFrameEndInfoMETA extends Struct<XrLocalDimmingFrameEn
         LOCALDIMMINGMODE;
 
     static {
-        Layout layout = __struct(
+        var layout = __struct(
             __member(4),
             __member(POINTER_SIZE),
             __member(4)
@@ -68,21 +67,19 @@ public class XrLocalDimmingFrameEndInfoMETA extends Struct<XrLocalDimmingFrameEn
      * <p>The created instance holds a strong reference to the container object.</p>
      */
     public XrLocalDimmingFrameEndInfoMETA(ByteBuffer container) {
-        super(memAddress(container), __checkContainer(container, SIZEOF));
+        __checkContainer(container, SIZEOF);
+        super(memAddress(container), container);
     }
 
     @Override
     public int sizeof() { return SIZEOF; }
 
     /** @return the value of the {@code type} field. */
-    @NativeType("XrStructureType")
-    public int type() { return ntype(address()); }
+    public @NativeType("XrStructureType") int type() { return ntype(address()); }
     /** @return the value of the {@code next} field. */
-    @NativeType("void const *")
-    public long next() { return nnext(address()); }
+    public @NativeType("void const *") long next() { return nnext(address()); }
     /** @return the value of the {@code localDimmingMode} field. */
-    @NativeType("XrLocalDimmingModeMETA")
-    public int localDimmingMode() { return nlocalDimmingMode(address()); }
+    public @NativeType("XrLocalDimmingModeMETA") int localDimmingMode() { return nlocalDimmingMode(address()); }
 
     /** Sets the specified value to the {@code type} field. */
     public XrLocalDimmingFrameEndInfoMETA type(@NativeType("XrStructureType") int value) { ntype(address(), value); return this; }
@@ -102,7 +99,6 @@ public class XrLocalDimmingFrameEndInfoMETA extends Struct<XrLocalDimmingFrameEn
         type(type);
         next(next);
         localDimmingMode(localDimmingMode);
-
         return this;
     }
 
@@ -132,7 +128,7 @@ public class XrLocalDimmingFrameEndInfoMETA extends Struct<XrLocalDimmingFrameEn
 
     /** Returns a new {@code XrLocalDimmingFrameEndInfoMETA} instance allocated with {@link BufferUtils}. */
     public static XrLocalDimmingFrameEndInfoMETA create() {
-        ByteBuffer container = BufferUtils.createByteBuffer(SIZEOF);
+        var container = BufferUtils.createByteBuffer(SIZEOF);
         return new XrLocalDimmingFrameEndInfoMETA(memAddress(container), container);
     }
 
@@ -170,7 +166,7 @@ public class XrLocalDimmingFrameEndInfoMETA extends Struct<XrLocalDimmingFrameEn
      * @param capacity the buffer capacity
      */
     public static XrLocalDimmingFrameEndInfoMETA.Buffer create(int capacity) {
-        ByteBuffer container = __create(capacity, SIZEOF);
+        var container = __create(capacity, SIZEOF);
         return new Buffer(memAddress(container), container, -1, 0, capacity, capacity);
     }
 
@@ -229,11 +225,11 @@ public class XrLocalDimmingFrameEndInfoMETA extends Struct<XrLocalDimmingFrameEn
 
     // -----------------------------------
 
-    /** Unsafe version of {@link #type}. */
+    /** Unsafe version of {@link #type() type}. */
     public static int ntype(long struct) { return memGetInt(struct + XrLocalDimmingFrameEndInfoMETA.TYPE); }
-    /** Unsafe version of {@link #next}. */
+    /** Unsafe version of {@link #next() next}. */
     public static long nnext(long struct) { return memGetAddress(struct + XrLocalDimmingFrameEndInfoMETA.NEXT); }
-    /** Unsafe version of {@link #localDimmingMode}. */
+    /** Unsafe version of {@link #localDimmingMode() localDimmingMode}. */
     public static int nlocalDimmingMode(long struct) { return memGetInt(struct + XrLocalDimmingFrameEndInfoMETA.LOCALDIMMINGMODE); }
 
     /** Unsafe version of {@link #type(int) type}. */
@@ -287,14 +283,11 @@ public class XrLocalDimmingFrameEndInfoMETA extends Struct<XrLocalDimmingFrameEn
         }
 
         /** @return the value of the {@code type} field. */
-        @NativeType("XrStructureType")
-        public int type() { return XrLocalDimmingFrameEndInfoMETA.ntype(address()); }
+        public @NativeType("XrStructureType") int type() { return XrLocalDimmingFrameEndInfoMETA.ntype(address()); }
         /** @return the value of the {@code next} field. */
-        @NativeType("void const *")
-        public long next() { return XrLocalDimmingFrameEndInfoMETA.nnext(address()); }
+        public @NativeType("void const *") long next() { return XrLocalDimmingFrameEndInfoMETA.nnext(address()); }
         /** @return the value of the {@code localDimmingMode} field. */
-        @NativeType("XrLocalDimmingModeMETA")
-        public int localDimmingMode() { return XrLocalDimmingFrameEndInfoMETA.nlocalDimmingMode(address()); }
+        public @NativeType("XrLocalDimmingModeMETA") int localDimmingMode() { return XrLocalDimmingFrameEndInfoMETA.nlocalDimmingMode(address()); }
 
         /** Sets the specified value to the {@code type} field. */
         public XrLocalDimmingFrameEndInfoMETA.Buffer type(@NativeType("XrStructureType") int value) { XrLocalDimmingFrameEndInfoMETA.ntype(address(), value); return this; }

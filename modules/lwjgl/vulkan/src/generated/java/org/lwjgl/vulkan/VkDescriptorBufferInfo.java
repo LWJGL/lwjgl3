@@ -13,7 +13,6 @@ import org.lwjgl.*;
 import org.lwjgl.system.*;
 
 import static org.lwjgl.system.MemoryUtil.*;
-import static org.lwjgl.system.MemoryStack.*;
 
 /**
  * <pre>{@code
@@ -38,7 +37,7 @@ public class VkDescriptorBufferInfo extends Struct<VkDescriptorBufferInfo> imple
         RANGE;
 
     static {
-        Layout layout = __struct(
+        var layout = __struct(
             __member(8),
             __member(8),
             __member(8)
@@ -68,21 +67,19 @@ public class VkDescriptorBufferInfo extends Struct<VkDescriptorBufferInfo> imple
      * <p>The created instance holds a strong reference to the container object.</p>
      */
     public VkDescriptorBufferInfo(ByteBuffer container) {
-        super(memAddress(container), __checkContainer(container, SIZEOF));
+        __checkContainer(container, SIZEOF);
+        super(memAddress(container), container);
     }
 
     @Override
     public int sizeof() { return SIZEOF; }
 
     /** @return the value of the {@code buffer} field. */
-    @NativeType("VkBuffer")
-    public long buffer() { return nbuffer(address()); }
+    public @NativeType("VkBuffer") long buffer() { return nbuffer(address()); }
     /** @return the value of the {@code offset} field. */
-    @NativeType("VkDeviceSize")
-    public long offset() { return noffset(address()); }
+    public @NativeType("VkDeviceSize") long offset() { return noffset(address()); }
     /** @return the value of the {@code range} field. */
-    @NativeType("VkDeviceSize")
-    public long range() { return nrange(address()); }
+    public @NativeType("VkDeviceSize") long range() { return nrange(address()); }
 
     /** Sets the specified value to the {@code buffer} field. */
     public VkDescriptorBufferInfo buffer(@NativeType("VkBuffer") long value) { nbuffer(address(), value); return this; }
@@ -100,7 +97,6 @@ public class VkDescriptorBufferInfo extends Struct<VkDescriptorBufferInfo> imple
         buffer(buffer);
         offset(offset);
         range(range);
-
         return this;
     }
 
@@ -130,7 +126,7 @@ public class VkDescriptorBufferInfo extends Struct<VkDescriptorBufferInfo> imple
 
     /** Returns a new {@code VkDescriptorBufferInfo} instance allocated with {@link BufferUtils}. */
     public static VkDescriptorBufferInfo create() {
-        ByteBuffer container = BufferUtils.createByteBuffer(SIZEOF);
+        var container = BufferUtils.createByteBuffer(SIZEOF);
         return new VkDescriptorBufferInfo(memAddress(container), container);
     }
 
@@ -168,7 +164,7 @@ public class VkDescriptorBufferInfo extends Struct<VkDescriptorBufferInfo> imple
      * @param capacity the buffer capacity
      */
     public static VkDescriptorBufferInfo.Buffer create(int capacity) {
-        ByteBuffer container = __create(capacity, SIZEOF);
+        var container = __create(capacity, SIZEOF);
         return new Buffer(memAddress(container), container, -1, 0, capacity, capacity);
     }
 
@@ -227,11 +223,11 @@ public class VkDescriptorBufferInfo extends Struct<VkDescriptorBufferInfo> imple
 
     // -----------------------------------
 
-    /** Unsafe version of {@link #buffer}. */
+    /** Unsafe version of {@link #buffer() buffer}. */
     public static long nbuffer(long struct) { return memGetLong(struct + VkDescriptorBufferInfo.BUFFER); }
-    /** Unsafe version of {@link #offset}. */
+    /** Unsafe version of {@link #offset() offset}. */
     public static long noffset(long struct) { return memGetLong(struct + VkDescriptorBufferInfo.OFFSET); }
-    /** Unsafe version of {@link #range}. */
+    /** Unsafe version of {@link #range() range}. */
     public static long nrange(long struct) { return memGetLong(struct + VkDescriptorBufferInfo.RANGE); }
 
     /** Unsafe version of {@link #buffer(long) buffer}. */
@@ -285,14 +281,11 @@ public class VkDescriptorBufferInfo extends Struct<VkDescriptorBufferInfo> imple
         }
 
         /** @return the value of the {@code buffer} field. */
-        @NativeType("VkBuffer")
-        public long buffer() { return VkDescriptorBufferInfo.nbuffer(address()); }
+        public @NativeType("VkBuffer") long buffer() { return VkDescriptorBufferInfo.nbuffer(address()); }
         /** @return the value of the {@code offset} field. */
-        @NativeType("VkDeviceSize")
-        public long offset() { return VkDescriptorBufferInfo.noffset(address()); }
+        public @NativeType("VkDeviceSize") long offset() { return VkDescriptorBufferInfo.noffset(address()); }
         /** @return the value of the {@code range} field. */
-        @NativeType("VkDeviceSize")
-        public long range() { return VkDescriptorBufferInfo.nrange(address()); }
+        public @NativeType("VkDeviceSize") long range() { return VkDescriptorBufferInfo.nrange(address()); }
 
         /** Sets the specified value to the {@code buffer} field. */
         public VkDescriptorBufferInfo.Buffer buffer(@NativeType("VkBuffer") long value) { VkDescriptorBufferInfo.nbuffer(address(), value); return this; }

@@ -8,41 +8,31 @@ package org.lwjgl.sdl;
 import org.jspecify.annotations.*;
 
 import org.lwjgl.system.*;
+import org.lwjgl.system.ffm.*;
 
 import static org.lwjgl.system.MemoryUtil.*;
+import static org.lwjgl.system.ffm.FFM.*;
 
 /** Callback function: {@link #invoke SDL_AppInit_func} */
-public abstract class SDL_AppInit_func extends Callback implements SDL_AppInit_funcI {
+@FunctionalInterface
+@NativeType("SDL_AppInit_func")
+public interface SDL_AppInit_func extends Callback {
 
-    /**
-     * Creates a {@code SDL_AppInit_func} instance from the specified function pointer.
-     *
-     * @return the new {@code SDL_AppInit_func}
-     */
-    public static SDL_AppInit_func create(long functionPointer) { return create(Callback.get(functionPointer), functionPointer); }
+    UpcallBinder<SDL_AppInit_func> $ = ffmUpcall(SDL_AppInit_func.class, SDL.LazyInit.BINDER_CONFIG);
+
+    @Override
+    default UpcallBinder<SDL_AppInit_func> binder() { return $; }
+
+    /** Creates a {@code SDL_AppInit_func} instance from the specified function pointer. */
+    static SDL_AppInit_func create(long functionPointer) { return $.container(Upcalls.get(functionPointer), functionPointer); }
 
     /** Like {@link #create(long) create}, but returns {@code null} if {@code functionPointer} is {@code NULL}. */
-    public static @Nullable SDL_AppInit_func createSafe(long functionPointer) { return functionPointer == NULL ? null : create(functionPointer); }
+    static @Nullable SDL_AppInit_func createSafe(long functionPointer) { return functionPointer == NULL ? null : create(functionPointer); }
 
-    /** Creates a {@code SDL_AppInit_func} instance that delegates to the specified {@code SDL_AppInit_funcI} instance. */
-    public static SDL_AppInit_func create(SDL_AppInit_funcI instance) { return create(instance, instance.address()); }
+    /** Creates a {@code SDL_AppInit_func} instance that delegates to the specified callback. */
+    static SDL_AppInit_func create(SDL_AppInit_func instance) { return $.container(instance, instance.address()); }
 
-    private static SDL_AppInit_func create(SDL_AppInit_funcI instance, long functionPointer) {
-        return instance instanceof SDL_AppInit_func
-            ? (SDL_AppInit_func)instance
-            : new SDL_AppInit_func(functionPointer) {
-                @Override public int invoke(long appstate, int argc, long argv) {
-                    return instance.invoke(appstate, argc, argv);
-                }
-            };
-    }
-
-    protected SDL_AppInit_func() {
-        super(DESCRIPTOR);
-    }
-
-    SDL_AppInit_func(long functionPointer) {
-        super(functionPointer);
-    }
+    /** {@code SDL_AppResult (* SDL_AppInit_func) (void ** appstate, int argc, char ** argv)} */
+    @FFMUnsigned @NativeType("SDL_AppResult") int invoke(@FFMPointer @NativeType("void **") long appstate, int argc, @FFMPointer @NativeType("char **") long argv);
 
 }

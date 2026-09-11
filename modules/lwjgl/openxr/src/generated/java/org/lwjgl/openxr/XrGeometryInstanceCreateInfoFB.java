@@ -14,7 +14,6 @@ import org.lwjgl.system.*;
 
 import static org.lwjgl.system.Checks.*;
 import static org.lwjgl.system.MemoryUtil.*;
-import static org.lwjgl.system.MemoryStack.*;
 
 /**
  * <pre><code>
@@ -50,7 +49,7 @@ public class XrGeometryInstanceCreateInfoFB extends Struct<XrGeometryInstanceCre
         XrPosef.createSafe(NULL);
         XrVector3f.createSafe(NULL);
 
-        Layout layout = __struct(
+        var layout = __struct(
             __member(4),
             __member(POINTER_SIZE),
             __member(POINTER_SIZE),
@@ -88,27 +87,23 @@ public class XrGeometryInstanceCreateInfoFB extends Struct<XrGeometryInstanceCre
      * <p>The created instance holds a strong reference to the container object.</p>
      */
     public XrGeometryInstanceCreateInfoFB(ByteBuffer container) {
-        super(memAddress(container), __checkContainer(container, SIZEOF));
+        __checkContainer(container, SIZEOF);
+        super(memAddress(container), container);
     }
 
     @Override
     public int sizeof() { return SIZEOF; }
 
     /** @return the value of the {@code type} field. */
-    @NativeType("XrStructureType")
-    public int type() { return ntype(address()); }
+    public @NativeType("XrStructureType") int type() { return ntype(address()); }
     /** @return the value of the {@code next} field. */
-    @NativeType("void const *")
-    public long next() { return nnext(address()); }
+    public @NativeType("void const *") long next() { return nnext(address()); }
     /** @return the value of the {@code layer} field. */
-    @NativeType("XrPassthroughLayerFB")
-    public long layer() { return nlayer(address()); }
+    public @NativeType("XrPassthroughLayerFB") long layer() { return nlayer(address()); }
     /** @return the value of the {@code mesh} field. */
-    @NativeType("XrTriangleMeshFB")
-    public long mesh() { return nmesh(address()); }
+    public @NativeType("XrTriangleMeshFB") long mesh() { return nmesh(address()); }
     /** @return the value of the {@code baseSpace} field. */
-    @NativeType("XrSpace")
-    public long baseSpace() { return nbaseSpace(address()); }
+    public @NativeType("XrSpace") long baseSpace() { return nbaseSpace(address()); }
     /** @return a {@link XrPosef} view of the {@code pose} field. */
     public XrPosef pose() { return npose(address()); }
     /** @return a {@link XrVector3f} view of the {@code scale} field. */
@@ -152,7 +147,6 @@ public class XrGeometryInstanceCreateInfoFB extends Struct<XrGeometryInstanceCre
         baseSpace(baseSpace);
         pose(pose);
         scale(scale);
-
         return this;
     }
 
@@ -182,7 +176,7 @@ public class XrGeometryInstanceCreateInfoFB extends Struct<XrGeometryInstanceCre
 
     /** Returns a new {@code XrGeometryInstanceCreateInfoFB} instance allocated with {@link BufferUtils}. */
     public static XrGeometryInstanceCreateInfoFB create() {
-        ByteBuffer container = BufferUtils.createByteBuffer(SIZEOF);
+        var container = BufferUtils.createByteBuffer(SIZEOF);
         return new XrGeometryInstanceCreateInfoFB(memAddress(container), container);
     }
 
@@ -220,7 +214,7 @@ public class XrGeometryInstanceCreateInfoFB extends Struct<XrGeometryInstanceCre
      * @param capacity the buffer capacity
      */
     public static XrGeometryInstanceCreateInfoFB.Buffer create(int capacity) {
-        ByteBuffer container = __create(capacity, SIZEOF);
+        var container = __create(capacity, SIZEOF);
         return new Buffer(memAddress(container), container, -1, 0, capacity, capacity);
     }
 
@@ -279,19 +273,19 @@ public class XrGeometryInstanceCreateInfoFB extends Struct<XrGeometryInstanceCre
 
     // -----------------------------------
 
-    /** Unsafe version of {@link #type}. */
+    /** Unsafe version of {@link #type() type}. */
     public static int ntype(long struct) { return memGetInt(struct + XrGeometryInstanceCreateInfoFB.TYPE); }
-    /** Unsafe version of {@link #next}. */
+    /** Unsafe version of {@link #next() next}. */
     public static long nnext(long struct) { return memGetAddress(struct + XrGeometryInstanceCreateInfoFB.NEXT); }
-    /** Unsafe version of {@link #layer}. */
+    /** Unsafe version of {@link #layer() layer}. */
     public static long nlayer(long struct) { return memGetAddress(struct + XrGeometryInstanceCreateInfoFB.LAYER); }
-    /** Unsafe version of {@link #mesh}. */
+    /** Unsafe version of {@link #mesh() mesh}. */
     public static long nmesh(long struct) { return memGetAddress(struct + XrGeometryInstanceCreateInfoFB.MESH); }
-    /** Unsafe version of {@link #baseSpace}. */
+    /** Unsafe version of {@link #baseSpace() baseSpace}. */
     public static long nbaseSpace(long struct) { return memGetAddress(struct + XrGeometryInstanceCreateInfoFB.BASESPACE); }
-    /** Unsafe version of {@link #pose}. */
+    /** Unsafe version of {@link #pose() pose}. */
     public static XrPosef npose(long struct) { return XrPosef.create(struct + XrGeometryInstanceCreateInfoFB.POSE); }
-    /** Unsafe version of {@link #scale}. */
+    /** Unsafe version of {@link #scale() scale}. */
     public static XrVector3f nscale(long struct) { return XrVector3f.create(struct + XrGeometryInstanceCreateInfoFB.SCALE); }
 
     /** Unsafe version of {@link #type(int) type}. */
@@ -364,20 +358,15 @@ public class XrGeometryInstanceCreateInfoFB extends Struct<XrGeometryInstanceCre
         }
 
         /** @return the value of the {@code type} field. */
-        @NativeType("XrStructureType")
-        public int type() { return XrGeometryInstanceCreateInfoFB.ntype(address()); }
+        public @NativeType("XrStructureType") int type() { return XrGeometryInstanceCreateInfoFB.ntype(address()); }
         /** @return the value of the {@code next} field. */
-        @NativeType("void const *")
-        public long next() { return XrGeometryInstanceCreateInfoFB.nnext(address()); }
+        public @NativeType("void const *") long next() { return XrGeometryInstanceCreateInfoFB.nnext(address()); }
         /** @return the value of the {@code layer} field. */
-        @NativeType("XrPassthroughLayerFB")
-        public long layer() { return XrGeometryInstanceCreateInfoFB.nlayer(address()); }
+        public @NativeType("XrPassthroughLayerFB") long layer() { return XrGeometryInstanceCreateInfoFB.nlayer(address()); }
         /** @return the value of the {@code mesh} field. */
-        @NativeType("XrTriangleMeshFB")
-        public long mesh() { return XrGeometryInstanceCreateInfoFB.nmesh(address()); }
+        public @NativeType("XrTriangleMeshFB") long mesh() { return XrGeometryInstanceCreateInfoFB.nmesh(address()); }
         /** @return the value of the {@code baseSpace} field. */
-        @NativeType("XrSpace")
-        public long baseSpace() { return XrGeometryInstanceCreateInfoFB.nbaseSpace(address()); }
+        public @NativeType("XrSpace") long baseSpace() { return XrGeometryInstanceCreateInfoFB.nbaseSpace(address()); }
         /** @return a {@link XrPosef} view of the {@code pose} field. */
         public XrPosef pose() { return XrGeometryInstanceCreateInfoFB.npose(address()); }
         /** @return a {@link XrVector3f} view of the {@code scale} field. */

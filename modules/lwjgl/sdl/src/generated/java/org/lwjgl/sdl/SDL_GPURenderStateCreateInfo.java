@@ -14,7 +14,6 @@ import org.lwjgl.system.*;
 
 import static org.lwjgl.system.Checks.*;
 import static org.lwjgl.system.MemoryUtil.*;
-import static org.lwjgl.system.MemoryStack.*;
 
 /**
  * <pre><code>
@@ -49,7 +48,7 @@ public class SDL_GPURenderStateCreateInfo extends Struct<SDL_GPURenderStateCreat
         PROPS;
 
     static {
-        Layout layout = __struct(
+        var layout = __struct(
             __member(POINTER_SIZE),
             __member(4),
             __member(POINTER_SIZE),
@@ -89,36 +88,29 @@ public class SDL_GPURenderStateCreateInfo extends Struct<SDL_GPURenderStateCreat
      * <p>The created instance holds a strong reference to the container object.</p>
      */
     public SDL_GPURenderStateCreateInfo(ByteBuffer container) {
-        super(memAddress(container), __checkContainer(container, SIZEOF));
+        __checkContainer(container, SIZEOF);
+        super(memAddress(container), container);
     }
 
     @Override
     public int sizeof() { return SIZEOF; }
 
     /** @return the value of the {@code fragment_shader} field. */
-    @NativeType("SDL_GPUShader *")
-    public long fragment_shader() { return nfragment_shader(address()); }
+    public @NativeType("SDL_GPUShader *") long fragment_shader() { return nfragment_shader(address()); }
     /** @return the value of the {@code num_sampler_bindings} field. */
-    @NativeType("Sint32")
-    public int num_sampler_bindings() { return nnum_sampler_bindings(address()); }
+    public @NativeType("Sint32") int num_sampler_bindings() { return nnum_sampler_bindings(address()); }
     /** @return a {@link SDL_GPUTextureSamplerBinding.Buffer} view of the struct array pointed to by the {@code sampler_bindings} field. */
-    @NativeType("SDL_GPUTextureSamplerBinding const *")
-    public SDL_GPUTextureSamplerBinding.@Nullable Buffer sampler_bindings() { return nsampler_bindings(address()); }
+    public @NativeType("SDL_GPUTextureSamplerBinding const *") SDL_GPUTextureSamplerBinding.@Nullable Buffer sampler_bindings() { return nsampler_bindings(address()); }
     /** @return the value of the {@code num_storage_textures} field. */
-    @NativeType("Sint32")
-    public int num_storage_textures() { return nnum_storage_textures(address()); }
+    public @NativeType("Sint32") int num_storage_textures() { return nnum_storage_textures(address()); }
     /** @return a {@link PointerBuffer} view of the data pointed to by the {@code storage_textures} field. */
-    @NativeType("SDL_GPUTexture const **")
-    public @Nullable PointerBuffer storage_textures() { return nstorage_textures(address()); }
+    public @Nullable @NativeType("SDL_GPUTexture const **") PointerBuffer storage_textures() { return nstorage_textures(address()); }
     /** @return the value of the {@code num_storage_buffers} field. */
-    @NativeType("Sint32")
-    public int num_storage_buffers() { return nnum_storage_buffers(address()); }
+    public @NativeType("Sint32") int num_storage_buffers() { return nnum_storage_buffers(address()); }
     /** @return a {@link PointerBuffer} view of the data pointed to by the {@code storage_buffers} field. */
-    @NativeType("SDL_GPUBuffer const **")
-    public @Nullable PointerBuffer storage_buffers() { return nstorage_buffers(address()); }
+    public @Nullable @NativeType("SDL_GPUBuffer const **") PointerBuffer storage_buffers() { return nstorage_buffers(address()); }
     /** @return the value of the {@code props} field. */
-    @NativeType("SDL_PropertiesID")
-    public int props() { return nprops(address()); }
+    public @NativeType("SDL_PropertiesID") int props() { return nprops(address()); }
 
     /** Sets the specified value to the {@code fragment_shader} field. */
     public SDL_GPURenderStateCreateInfo fragment_shader(@NativeType("SDL_GPUShader *") long value) { nfragment_shader(address(), value); return this; }
@@ -156,7 +148,6 @@ public class SDL_GPURenderStateCreateInfo extends Struct<SDL_GPURenderStateCreat
         num_storage_buffers(num_storage_buffers);
         storage_buffers(storage_buffers);
         props(props);
-
         return this;
     }
 
@@ -186,7 +177,7 @@ public class SDL_GPURenderStateCreateInfo extends Struct<SDL_GPURenderStateCreat
 
     /** Returns a new {@code SDL_GPURenderStateCreateInfo} instance allocated with {@link BufferUtils}. */
     public static SDL_GPURenderStateCreateInfo create() {
-        ByteBuffer container = BufferUtils.createByteBuffer(SIZEOF);
+        var container = BufferUtils.createByteBuffer(SIZEOF);
         return new SDL_GPURenderStateCreateInfo(memAddress(container), container);
     }
 
@@ -224,7 +215,7 @@ public class SDL_GPURenderStateCreateInfo extends Struct<SDL_GPURenderStateCreat
      * @param capacity the buffer capacity
      */
     public static SDL_GPURenderStateCreateInfo.Buffer create(int capacity) {
-        ByteBuffer container = __create(capacity, SIZEOF);
+        var container = __create(capacity, SIZEOF);
         return new Buffer(memAddress(container), container, -1, 0, capacity, capacity);
     }
 
@@ -283,21 +274,21 @@ public class SDL_GPURenderStateCreateInfo extends Struct<SDL_GPURenderStateCreat
 
     // -----------------------------------
 
-    /** Unsafe version of {@link #fragment_shader}. */
+    /** Unsafe version of {@link #fragment_shader() fragment_shader}. */
     public static long nfragment_shader(long struct) { return memGetAddress(struct + SDL_GPURenderStateCreateInfo.FRAGMENT_SHADER); }
-    /** Unsafe version of {@link #num_sampler_bindings}. */
+    /** Unsafe version of {@link #num_sampler_bindings() num_sampler_bindings}. */
     public static int nnum_sampler_bindings(long struct) { return memGetInt(struct + SDL_GPURenderStateCreateInfo.NUM_SAMPLER_BINDINGS); }
-    /** Unsafe version of {@link #sampler_bindings}. */
+    /** Unsafe version of {@link #sampler_bindings() sampler_bindings}. */
     public static SDL_GPUTextureSamplerBinding.@Nullable Buffer nsampler_bindings(long struct) { return SDL_GPUTextureSamplerBinding.createSafe(memGetAddress(struct + SDL_GPURenderStateCreateInfo.SAMPLER_BINDINGS), nnum_sampler_bindings(struct)); }
-    /** Unsafe version of {@link #num_storage_textures}. */
+    /** Unsafe version of {@link #num_storage_textures() num_storage_textures}. */
     public static int nnum_storage_textures(long struct) { return memGetInt(struct + SDL_GPURenderStateCreateInfo.NUM_STORAGE_TEXTURES); }
     /** Unsafe version of {@link #storage_textures() storage_textures}. */
     public static @Nullable PointerBuffer nstorage_textures(long struct) { return memPointerBufferSafe(memGetAddress(struct + SDL_GPURenderStateCreateInfo.STORAGE_TEXTURES), nnum_storage_textures(struct)); }
-    /** Unsafe version of {@link #num_storage_buffers}. */
+    /** Unsafe version of {@link #num_storage_buffers() num_storage_buffers}. */
     public static int nnum_storage_buffers(long struct) { return memGetInt(struct + SDL_GPURenderStateCreateInfo.NUM_STORAGE_BUFFERS); }
     /** Unsafe version of {@link #storage_buffers() storage_buffers}. */
     public static @Nullable PointerBuffer nstorage_buffers(long struct) { return memPointerBufferSafe(memGetAddress(struct + SDL_GPURenderStateCreateInfo.STORAGE_BUFFERS), nnum_storage_buffers(struct)); }
-    /** Unsafe version of {@link #props}. */
+    /** Unsafe version of {@link #props() props}. */
     public static int nprops(long struct) { return memGetInt(struct + SDL_GPURenderStateCreateInfo.PROPS); }
 
     /** Unsafe version of {@link #fragment_shader(long) fragment_shader}. */
@@ -305,15 +296,24 @@ public class SDL_GPURenderStateCreateInfo extends Struct<SDL_GPURenderStateCreat
     /** Sets the specified value to the {@code num_sampler_bindings} field of the specified {@code struct}. */
     public static void nnum_sampler_bindings(long struct, int value) { memPutInt(struct + SDL_GPURenderStateCreateInfo.NUM_SAMPLER_BINDINGS, value); }
     /** Unsafe version of {@link #sampler_bindings(SDL_GPUTextureSamplerBinding.Buffer) sampler_bindings}. */
-    public static void nsampler_bindings(long struct, SDL_GPUTextureSamplerBinding.@Nullable Buffer value) { memPutAddress(struct + SDL_GPURenderStateCreateInfo.SAMPLER_BINDINGS, memAddressSafe(value)); nnum_sampler_bindings(struct, value == null ? 0 : value.remaining()); }
+    public static void nsampler_bindings(long struct, SDL_GPUTextureSamplerBinding.@Nullable Buffer value) {
+        memPutAddress(struct + SDL_GPURenderStateCreateInfo.SAMPLER_BINDINGS, memAddressSafe(value));
+        nnum_sampler_bindings(struct, value == null ? 0 : value.remaining());
+    }
     /** Sets the specified value to the {@code num_storage_textures} field of the specified {@code struct}. */
     public static void nnum_storage_textures(long struct, int value) { memPutInt(struct + SDL_GPURenderStateCreateInfo.NUM_STORAGE_TEXTURES, value); }
     /** Unsafe version of {@link #storage_textures(PointerBuffer) storage_textures}. */
-    public static void nstorage_textures(long struct, @Nullable PointerBuffer value) { memPutAddress(struct + SDL_GPURenderStateCreateInfo.STORAGE_TEXTURES, memAddressSafe(value)); nnum_storage_textures(struct, value == null ? 0 : value.remaining()); }
+    public static void nstorage_textures(long struct, @Nullable PointerBuffer value) {
+        memPutAddress(struct + SDL_GPURenderStateCreateInfo.STORAGE_TEXTURES, memAddressSafe(value));
+        nnum_storage_textures(struct, value == null ? 0 : value.remaining());
+    }
     /** Sets the specified value to the {@code num_storage_buffers} field of the specified {@code struct}. */
     public static void nnum_storage_buffers(long struct, int value) { memPutInt(struct + SDL_GPURenderStateCreateInfo.NUM_STORAGE_BUFFERS, value); }
     /** Unsafe version of {@link #storage_buffers(PointerBuffer) storage_buffers}. */
-    public static void nstorage_buffers(long struct, @Nullable PointerBuffer value) { memPutAddress(struct + SDL_GPURenderStateCreateInfo.STORAGE_BUFFERS, memAddressSafe(value)); nnum_storage_buffers(struct, value == null ? 0 : value.remaining()); }
+    public static void nstorage_buffers(long struct, @Nullable PointerBuffer value) {
+        memPutAddress(struct + SDL_GPURenderStateCreateInfo.STORAGE_BUFFERS, memAddressSafe(value));
+        nnum_storage_buffers(struct, value == null ? 0 : value.remaining());
+    }
     /** Unsafe version of {@link #props(int) props}. */
     public static void nprops(long struct, int value) { memPutInt(struct + SDL_GPURenderStateCreateInfo.PROPS, value); }
 
@@ -325,7 +325,7 @@ public class SDL_GPURenderStateCreateInfo extends Struct<SDL_GPURenderStateCreat
     public static void validate(long struct) {
         check(memGetAddress(struct + SDL_GPURenderStateCreateInfo.FRAGMENT_SHADER));
         int num_sampler_bindings = nnum_sampler_bindings(struct);
-        long sampler_bindings = memGetAddress(struct + SDL_GPURenderStateCreateInfo.SAMPLER_BINDINGS);
+        var sampler_bindings = memGetAddress(struct + SDL_GPURenderStateCreateInfo.SAMPLER_BINDINGS);
         if (sampler_bindings != NULL) {
             validate(sampler_bindings, num_sampler_bindings, SDL_GPUTextureSamplerBinding.SIZEOF, SDL_GPUTextureSamplerBinding::validate);
         }
@@ -375,29 +375,21 @@ public class SDL_GPURenderStateCreateInfo extends Struct<SDL_GPURenderStateCreat
         }
 
         /** @return the value of the {@code fragment_shader} field. */
-        @NativeType("SDL_GPUShader *")
-        public long fragment_shader() { return SDL_GPURenderStateCreateInfo.nfragment_shader(address()); }
+        public @NativeType("SDL_GPUShader *") long fragment_shader() { return SDL_GPURenderStateCreateInfo.nfragment_shader(address()); }
         /** @return the value of the {@code num_sampler_bindings} field. */
-        @NativeType("Sint32")
-        public int num_sampler_bindings() { return SDL_GPURenderStateCreateInfo.nnum_sampler_bindings(address()); }
+        public @NativeType("Sint32") int num_sampler_bindings() { return SDL_GPURenderStateCreateInfo.nnum_sampler_bindings(address()); }
         /** @return a {@link SDL_GPUTextureSamplerBinding.Buffer} view of the struct array pointed to by the {@code sampler_bindings} field. */
-        @NativeType("SDL_GPUTextureSamplerBinding const *")
-        public SDL_GPUTextureSamplerBinding.@Nullable Buffer sampler_bindings() { return SDL_GPURenderStateCreateInfo.nsampler_bindings(address()); }
+        public @NativeType("SDL_GPUTextureSamplerBinding const *") SDL_GPUTextureSamplerBinding.@Nullable Buffer sampler_bindings() { return SDL_GPURenderStateCreateInfo.nsampler_bindings(address()); }
         /** @return the value of the {@code num_storage_textures} field. */
-        @NativeType("Sint32")
-        public int num_storage_textures() { return SDL_GPURenderStateCreateInfo.nnum_storage_textures(address()); }
+        public @NativeType("Sint32") int num_storage_textures() { return SDL_GPURenderStateCreateInfo.nnum_storage_textures(address()); }
         /** @return a {@link PointerBuffer} view of the data pointed to by the {@code storage_textures} field. */
-        @NativeType("SDL_GPUTexture const **")
-        public @Nullable PointerBuffer storage_textures() { return SDL_GPURenderStateCreateInfo.nstorage_textures(address()); }
+        public @Nullable @NativeType("SDL_GPUTexture const **") PointerBuffer storage_textures() { return SDL_GPURenderStateCreateInfo.nstorage_textures(address()); }
         /** @return the value of the {@code num_storage_buffers} field. */
-        @NativeType("Sint32")
-        public int num_storage_buffers() { return SDL_GPURenderStateCreateInfo.nnum_storage_buffers(address()); }
+        public @NativeType("Sint32") int num_storage_buffers() { return SDL_GPURenderStateCreateInfo.nnum_storage_buffers(address()); }
         /** @return a {@link PointerBuffer} view of the data pointed to by the {@code storage_buffers} field. */
-        @NativeType("SDL_GPUBuffer const **")
-        public @Nullable PointerBuffer storage_buffers() { return SDL_GPURenderStateCreateInfo.nstorage_buffers(address()); }
+        public @Nullable @NativeType("SDL_GPUBuffer const **") PointerBuffer storage_buffers() { return SDL_GPURenderStateCreateInfo.nstorage_buffers(address()); }
         /** @return the value of the {@code props} field. */
-        @NativeType("SDL_PropertiesID")
-        public int props() { return SDL_GPURenderStateCreateInfo.nprops(address()); }
+        public @NativeType("SDL_PropertiesID") int props() { return SDL_GPURenderStateCreateInfo.nprops(address()); }
 
         /** Sets the specified value to the {@code fragment_shader} field. */
         public SDL_GPURenderStateCreateInfo.Buffer fragment_shader(@NativeType("SDL_GPUShader *") long value) { SDL_GPURenderStateCreateInfo.nfragment_shader(address(), value); return this; }

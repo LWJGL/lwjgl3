@@ -9,8 +9,6 @@ import org.jspecify.annotations.*;
 
 import java.nio.*;
 
-import org.lwjgl.system.*;
-
 import static org.lwjgl.system.MemoryUtil.*;
 
 /**

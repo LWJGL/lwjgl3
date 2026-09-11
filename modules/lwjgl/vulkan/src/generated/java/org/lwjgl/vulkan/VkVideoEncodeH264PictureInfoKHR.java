@@ -11,12 +11,10 @@ import java.nio.*;
 
 import org.lwjgl.*;
 import org.lwjgl.system.*;
+import org.lwjgl.vulkan.video.*;
 
 import static org.lwjgl.system.Checks.*;
 import static org.lwjgl.system.MemoryUtil.*;
-import static org.lwjgl.system.MemoryStack.*;
-
-import org.lwjgl.vulkan.video.*;
 
 /**
  * <pre><code>
@@ -47,7 +45,7 @@ public class VkVideoEncodeH264PictureInfoKHR extends Struct<VkVideoEncodeH264Pic
         GENERATEPREFIXNALU;
 
     static {
-        Layout layout = __struct(
+        var layout = __struct(
             __member(4),
             __member(POINTER_SIZE),
             __member(4),
@@ -83,30 +81,25 @@ public class VkVideoEncodeH264PictureInfoKHR extends Struct<VkVideoEncodeH264Pic
      * <p>The created instance holds a strong reference to the container object.</p>
      */
     public VkVideoEncodeH264PictureInfoKHR(ByteBuffer container) {
-        super(memAddress(container), __checkContainer(container, SIZEOF));
+        __checkContainer(container, SIZEOF);
+        super(memAddress(container), container);
     }
 
     @Override
     public int sizeof() { return SIZEOF; }
 
     /** @return the value of the {@code sType} field. */
-    @NativeType("VkStructureType")
-    public int sType() { return nsType(address()); }
+    public @NativeType("VkStructureType") int sType() { return nsType(address()); }
     /** @return the value of the {@code pNext} field. */
-    @NativeType("void const *")
-    public long pNext() { return npNext(address()); }
+    public @NativeType("void const *") long pNext() { return npNext(address()); }
     /** @return the value of the {@code naluSliceEntryCount} field. */
-    @NativeType("uint32_t")
-    public int naluSliceEntryCount() { return nnaluSliceEntryCount(address()); }
+    public @NativeType("uint32_t") int naluSliceEntryCount() { return nnaluSliceEntryCount(address()); }
     /** @return a {@link VkVideoEncodeH264NaluSliceInfoKHR.Buffer} view of the struct array pointed to by the {@code pNaluSliceEntries} field. */
-    @NativeType("VkVideoEncodeH264NaluSliceInfoKHR const *")
-    public VkVideoEncodeH264NaluSliceInfoKHR.Buffer pNaluSliceEntries() { return npNaluSliceEntries(address()); }
+    public @NativeType("VkVideoEncodeH264NaluSliceInfoKHR const *") VkVideoEncodeH264NaluSliceInfoKHR.Buffer pNaluSliceEntries() { return npNaluSliceEntries(address()); }
     /** @return a {@link StdVideoEncodeH264PictureInfo} view of the struct pointed to by the {@code pStdPictureInfo} field. */
-    @NativeType("StdVideoEncodeH264PictureInfo const *")
-    public StdVideoEncodeH264PictureInfo pStdPictureInfo() { return npStdPictureInfo(address()); }
+    public @NativeType("StdVideoEncodeH264PictureInfo const *") StdVideoEncodeH264PictureInfo pStdPictureInfo() { return npStdPictureInfo(address()); }
     /** @return the value of the {@code generatePrefixNalu} field. */
-    @NativeType("VkBool32")
-    public boolean generatePrefixNalu() { return ngeneratePrefixNalu(address()) != 0; }
+    public @NativeType("VkBool32") boolean generatePrefixNalu() { return ngeneratePrefixNalu(address()) != 0; }
 
     /** Sets the specified value to the {@code sType} field. */
     public VkVideoEncodeH264PictureInfoKHR sType(@NativeType("VkStructureType") int value) { nsType(address(), value); return this; }
@@ -134,7 +127,6 @@ public class VkVideoEncodeH264PictureInfoKHR extends Struct<VkVideoEncodeH264Pic
         pNaluSliceEntries(pNaluSliceEntries);
         pStdPictureInfo(pStdPictureInfo);
         generatePrefixNalu(generatePrefixNalu);
-
         return this;
     }
 
@@ -164,7 +156,7 @@ public class VkVideoEncodeH264PictureInfoKHR extends Struct<VkVideoEncodeH264Pic
 
     /** Returns a new {@code VkVideoEncodeH264PictureInfoKHR} instance allocated with {@link BufferUtils}. */
     public static VkVideoEncodeH264PictureInfoKHR create() {
-        ByteBuffer container = BufferUtils.createByteBuffer(SIZEOF);
+        var container = BufferUtils.createByteBuffer(SIZEOF);
         return new VkVideoEncodeH264PictureInfoKHR(memAddress(container), container);
     }
 
@@ -202,7 +194,7 @@ public class VkVideoEncodeH264PictureInfoKHR extends Struct<VkVideoEncodeH264Pic
      * @param capacity the buffer capacity
      */
     public static VkVideoEncodeH264PictureInfoKHR.Buffer create(int capacity) {
-        ByteBuffer container = __create(capacity, SIZEOF);
+        var container = __create(capacity, SIZEOF);
         return new Buffer(memAddress(container), container, -1, 0, capacity, capacity);
     }
 
@@ -261,17 +253,17 @@ public class VkVideoEncodeH264PictureInfoKHR extends Struct<VkVideoEncodeH264Pic
 
     // -----------------------------------
 
-    /** Unsafe version of {@link #sType}. */
+    /** Unsafe version of {@link #sType() sType}. */
     public static int nsType(long struct) { return memGetInt(struct + VkVideoEncodeH264PictureInfoKHR.STYPE); }
-    /** Unsafe version of {@link #pNext}. */
+    /** Unsafe version of {@link #pNext() pNext}. */
     public static long npNext(long struct) { return memGetAddress(struct + VkVideoEncodeH264PictureInfoKHR.PNEXT); }
-    /** Unsafe version of {@link #naluSliceEntryCount}. */
+    /** Unsafe version of {@link #naluSliceEntryCount() naluSliceEntryCount}. */
     public static int nnaluSliceEntryCount(long struct) { return memGetInt(struct + VkVideoEncodeH264PictureInfoKHR.NALUSLICEENTRYCOUNT); }
-    /** Unsafe version of {@link #pNaluSliceEntries}. */
+    /** Unsafe version of {@link #pNaluSliceEntries() pNaluSliceEntries}. */
     public static VkVideoEncodeH264NaluSliceInfoKHR.Buffer npNaluSliceEntries(long struct) { return VkVideoEncodeH264NaluSliceInfoKHR.create(memGetAddress(struct + VkVideoEncodeH264PictureInfoKHR.PNALUSLICEENTRIES), nnaluSliceEntryCount(struct)); }
-    /** Unsafe version of {@link #pStdPictureInfo}. */
+    /** Unsafe version of {@link #pStdPictureInfo() pStdPictureInfo}. */
     public static StdVideoEncodeH264PictureInfo npStdPictureInfo(long struct) { return StdVideoEncodeH264PictureInfo.create(memGetAddress(struct + VkVideoEncodeH264PictureInfoKHR.PSTDPICTUREINFO)); }
-    /** Unsafe version of {@link #generatePrefixNalu}. */
+    /** Unsafe version of {@link #generatePrefixNalu() generatePrefixNalu}. */
     public static int ngeneratePrefixNalu(long struct) { return memGetInt(struct + VkVideoEncodeH264PictureInfoKHR.GENERATEPREFIXNALU); }
 
     /** Unsafe version of {@link #sType(int) sType}. */
@@ -281,7 +273,10 @@ public class VkVideoEncodeH264PictureInfoKHR extends Struct<VkVideoEncodeH264Pic
     /** Sets the specified value to the {@code naluSliceEntryCount} field of the specified {@code struct}. */
     public static void nnaluSliceEntryCount(long struct, int value) { memPutInt(struct + VkVideoEncodeH264PictureInfoKHR.NALUSLICEENTRYCOUNT, value); }
     /** Unsafe version of {@link #pNaluSliceEntries(VkVideoEncodeH264NaluSliceInfoKHR.Buffer) pNaluSliceEntries}. */
-    public static void npNaluSliceEntries(long struct, VkVideoEncodeH264NaluSliceInfoKHR.Buffer value) { memPutAddress(struct + VkVideoEncodeH264PictureInfoKHR.PNALUSLICEENTRIES, value.address()); nnaluSliceEntryCount(struct, value.remaining()); }
+    public static void npNaluSliceEntries(long struct, VkVideoEncodeH264NaluSliceInfoKHR.Buffer value) {
+        memPutAddress(struct + VkVideoEncodeH264PictureInfoKHR.PNALUSLICEENTRIES, value.address());
+        nnaluSliceEntryCount(struct, value.remaining());
+    }
     /** Unsafe version of {@link #pStdPictureInfo(StdVideoEncodeH264PictureInfo) pStdPictureInfo}. */
     public static void npStdPictureInfo(long struct, StdVideoEncodeH264PictureInfo value) { memPutAddress(struct + VkVideoEncodeH264PictureInfoKHR.PSTDPICTUREINFO, value.address()); }
     /** Unsafe version of {@link #generatePrefixNalu(boolean) generatePrefixNalu}. */
@@ -294,10 +289,10 @@ public class VkVideoEncodeH264PictureInfoKHR extends Struct<VkVideoEncodeH264Pic
      */
     public static void validate(long struct) {
         int naluSliceEntryCount = nnaluSliceEntryCount(struct);
-        long pNaluSliceEntries = memGetAddress(struct + VkVideoEncodeH264PictureInfoKHR.PNALUSLICEENTRIES);
+        var pNaluSliceEntries = memGetAddress(struct + VkVideoEncodeH264PictureInfoKHR.PNALUSLICEENTRIES);
         check(pNaluSliceEntries);
         validate(pNaluSliceEntries, naluSliceEntryCount, VkVideoEncodeH264NaluSliceInfoKHR.SIZEOF, VkVideoEncodeH264NaluSliceInfoKHR::validate);
-        long pStdPictureInfo = memGetAddress(struct + VkVideoEncodeH264PictureInfoKHR.PSTDPICTUREINFO);
+        var pStdPictureInfo = memGetAddress(struct + VkVideoEncodeH264PictureInfoKHR.PSTDPICTUREINFO);
         check(pStdPictureInfo);
         StdVideoEncodeH264PictureInfo.validate(pStdPictureInfo);
     }
@@ -346,23 +341,17 @@ public class VkVideoEncodeH264PictureInfoKHR extends Struct<VkVideoEncodeH264Pic
         }
 
         /** @return the value of the {@code sType} field. */
-        @NativeType("VkStructureType")
-        public int sType() { return VkVideoEncodeH264PictureInfoKHR.nsType(address()); }
+        public @NativeType("VkStructureType") int sType() { return VkVideoEncodeH264PictureInfoKHR.nsType(address()); }
         /** @return the value of the {@code pNext} field. */
-        @NativeType("void const *")
-        public long pNext() { return VkVideoEncodeH264PictureInfoKHR.npNext(address()); }
+        public @NativeType("void const *") long pNext() { return VkVideoEncodeH264PictureInfoKHR.npNext(address()); }
         /** @return the value of the {@code naluSliceEntryCount} field. */
-        @NativeType("uint32_t")
-        public int naluSliceEntryCount() { return VkVideoEncodeH264PictureInfoKHR.nnaluSliceEntryCount(address()); }
+        public @NativeType("uint32_t") int naluSliceEntryCount() { return VkVideoEncodeH264PictureInfoKHR.nnaluSliceEntryCount(address()); }
         /** @return a {@link VkVideoEncodeH264NaluSliceInfoKHR.Buffer} view of the struct array pointed to by the {@code pNaluSliceEntries} field. */
-        @NativeType("VkVideoEncodeH264NaluSliceInfoKHR const *")
-        public VkVideoEncodeH264NaluSliceInfoKHR.Buffer pNaluSliceEntries() { return VkVideoEncodeH264PictureInfoKHR.npNaluSliceEntries(address()); }
+        public @NativeType("VkVideoEncodeH264NaluSliceInfoKHR const *") VkVideoEncodeH264NaluSliceInfoKHR.Buffer pNaluSliceEntries() { return VkVideoEncodeH264PictureInfoKHR.npNaluSliceEntries(address()); }
         /** @return a {@link StdVideoEncodeH264PictureInfo} view of the struct pointed to by the {@code pStdPictureInfo} field. */
-        @NativeType("StdVideoEncodeH264PictureInfo const *")
-        public StdVideoEncodeH264PictureInfo pStdPictureInfo() { return VkVideoEncodeH264PictureInfoKHR.npStdPictureInfo(address()); }
+        public @NativeType("StdVideoEncodeH264PictureInfo const *") StdVideoEncodeH264PictureInfo pStdPictureInfo() { return VkVideoEncodeH264PictureInfoKHR.npStdPictureInfo(address()); }
         /** @return the value of the {@code generatePrefixNalu} field. */
-        @NativeType("VkBool32")
-        public boolean generatePrefixNalu() { return VkVideoEncodeH264PictureInfoKHR.ngeneratePrefixNalu(address()) != 0; }
+        public @NativeType("VkBool32") boolean generatePrefixNalu() { return VkVideoEncodeH264PictureInfoKHR.ngeneratePrefixNalu(address()) != 0; }
 
         /** Sets the specified value to the {@code sType} field. */
         public VkVideoEncodeH264PictureInfoKHR.Buffer sType(@NativeType("VkStructureType") int value) { VkVideoEncodeH264PictureInfoKHR.nsType(address(), value); return this; }

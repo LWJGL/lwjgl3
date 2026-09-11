@@ -13,7 +13,6 @@ import org.lwjgl.*;
 import org.lwjgl.system.*;
 
 import static org.lwjgl.system.MemoryUtil.*;
-import static org.lwjgl.system.MemoryStack.*;
 
 /**
  * <pre>{@code
@@ -39,7 +38,7 @@ public class IOURingRSRCUpdate extends Struct<IOURingRSRCUpdate> implements Nati
         DATA;
 
     static {
-        Layout layout = __struct(
+        var layout = __struct(
             __member(4),
             __member(4),
             __member(8)
@@ -69,18 +68,17 @@ public class IOURingRSRCUpdate extends Struct<IOURingRSRCUpdate> implements Nati
      * <p>The created instance holds a strong reference to the container object.</p>
      */
     public IOURingRSRCUpdate(ByteBuffer container) {
-        super(memAddress(container), __checkContainer(container, SIZEOF));
+        __checkContainer(container, SIZEOF);
+        super(memAddress(container), container);
     }
 
     @Override
     public int sizeof() { return SIZEOF; }
 
     /** @return the value of the {@code offset} field. */
-    @NativeType("__u32")
-    public int offset() { return noffset(address()); }
+    public @NativeType("__u32") int offset() { return noffset(address()); }
     /** @return the value of the {@code data} field. */
-    @NativeType("__u64")
-    public long data() { return ndata(address()); }
+    public @NativeType("__u64") long data() { return ndata(address()); }
 
     /** Sets the specified value to the {@code offset} field. */
     public IOURingRSRCUpdate offset(@NativeType("__u32") int value) { noffset(address(), value); return this; }
@@ -94,7 +92,6 @@ public class IOURingRSRCUpdate extends Struct<IOURingRSRCUpdate> implements Nati
     ) {
         offset(offset);
         data(data);
-
         return this;
     }
 
@@ -124,7 +121,7 @@ public class IOURingRSRCUpdate extends Struct<IOURingRSRCUpdate> implements Nati
 
     /** Returns a new {@code IOURingRSRCUpdate} instance allocated with {@link BufferUtils}. */
     public static IOURingRSRCUpdate create() {
-        ByteBuffer container = BufferUtils.createByteBuffer(SIZEOF);
+        var container = BufferUtils.createByteBuffer(SIZEOF);
         return new IOURingRSRCUpdate(memAddress(container), container);
     }
 
@@ -162,7 +159,7 @@ public class IOURingRSRCUpdate extends Struct<IOURingRSRCUpdate> implements Nati
      * @param capacity the buffer capacity
      */
     public static IOURingRSRCUpdate.Buffer create(int capacity) {
-        ByteBuffer container = __create(capacity, SIZEOF);
+        var container = __create(capacity, SIZEOF);
         return new Buffer(memAddress(container), container, -1, 0, capacity, capacity);
     }
 
@@ -221,10 +218,10 @@ public class IOURingRSRCUpdate extends Struct<IOURingRSRCUpdate> implements Nati
 
     // -----------------------------------
 
-    /** Unsafe version of {@link #offset}. */
+    /** Unsafe version of {@link #offset() offset}. */
     public static int noffset(long struct) { return memGetInt(struct + IOURingRSRCUpdate.OFFSET); }
     static int nresv(long struct) { return memGetInt(struct + IOURingRSRCUpdate.RESV); }
-    /** Unsafe version of {@link #data}. */
+    /** Unsafe version of {@link #data() data}. */
     public static long ndata(long struct) { return memGetLong(struct + IOURingRSRCUpdate.DATA); }
 
     /** Unsafe version of {@link #offset(int) offset}. */
@@ -277,11 +274,9 @@ public class IOURingRSRCUpdate extends Struct<IOURingRSRCUpdate> implements Nati
         }
 
         /** @return the value of the {@code offset} field. */
-        @NativeType("__u32")
-        public int offset() { return IOURingRSRCUpdate.noffset(address()); }
+        public @NativeType("__u32") int offset() { return IOURingRSRCUpdate.noffset(address()); }
         /** @return the value of the {@code data} field. */
-        @NativeType("__u64")
-        public long data() { return IOURingRSRCUpdate.ndata(address()); }
+        public @NativeType("__u64") long data() { return IOURingRSRCUpdate.ndata(address()); }
 
         /** Sets the specified value to the {@code offset} field. */
         public IOURingRSRCUpdate.Buffer offset(@NativeType("__u32") int value) { IOURingRSRCUpdate.noffset(address(), value); return this; }

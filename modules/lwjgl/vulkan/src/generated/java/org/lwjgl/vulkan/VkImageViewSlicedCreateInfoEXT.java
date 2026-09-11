@@ -13,7 +13,6 @@ import org.lwjgl.*;
 import org.lwjgl.system.*;
 
 import static org.lwjgl.system.MemoryUtil.*;
-import static org.lwjgl.system.MemoryStack.*;
 
 /**
  * <pre>{@code
@@ -40,7 +39,7 @@ public class VkImageViewSlicedCreateInfoEXT extends Struct<VkImageViewSlicedCrea
         SLICECOUNT;
 
     static {
-        Layout layout = __struct(
+        var layout = __struct(
             __member(4),
             __member(POINTER_SIZE),
             __member(4),
@@ -72,24 +71,21 @@ public class VkImageViewSlicedCreateInfoEXT extends Struct<VkImageViewSlicedCrea
      * <p>The created instance holds a strong reference to the container object.</p>
      */
     public VkImageViewSlicedCreateInfoEXT(ByteBuffer container) {
-        super(memAddress(container), __checkContainer(container, SIZEOF));
+        __checkContainer(container, SIZEOF);
+        super(memAddress(container), container);
     }
 
     @Override
     public int sizeof() { return SIZEOF; }
 
     /** @return the value of the {@code sType} field. */
-    @NativeType("VkStructureType")
-    public int sType() { return nsType(address()); }
+    public @NativeType("VkStructureType") int sType() { return nsType(address()); }
     /** @return the value of the {@code pNext} field. */
-    @NativeType("void const *")
-    public long pNext() { return npNext(address()); }
+    public @NativeType("void const *") long pNext() { return npNext(address()); }
     /** @return the value of the {@code sliceOffset} field. */
-    @NativeType("uint32_t")
-    public int sliceOffset() { return nsliceOffset(address()); }
+    public @NativeType("uint32_t") int sliceOffset() { return nsliceOffset(address()); }
     /** @return the value of the {@code sliceCount} field. */
-    @NativeType("uint32_t")
-    public int sliceCount() { return nsliceCount(address()); }
+    public @NativeType("uint32_t") int sliceCount() { return nsliceCount(address()); }
 
     /** Sets the specified value to the {@code sType} field. */
     public VkImageViewSlicedCreateInfoEXT sType(@NativeType("VkStructureType") int value) { nsType(address(), value); return this; }
@@ -113,7 +109,6 @@ public class VkImageViewSlicedCreateInfoEXT extends Struct<VkImageViewSlicedCrea
         pNext(pNext);
         sliceOffset(sliceOffset);
         sliceCount(sliceCount);
-
         return this;
     }
 
@@ -143,7 +138,7 @@ public class VkImageViewSlicedCreateInfoEXT extends Struct<VkImageViewSlicedCrea
 
     /** Returns a new {@code VkImageViewSlicedCreateInfoEXT} instance allocated with {@link BufferUtils}. */
     public static VkImageViewSlicedCreateInfoEXT create() {
-        ByteBuffer container = BufferUtils.createByteBuffer(SIZEOF);
+        var container = BufferUtils.createByteBuffer(SIZEOF);
         return new VkImageViewSlicedCreateInfoEXT(memAddress(container), container);
     }
 
@@ -181,7 +176,7 @@ public class VkImageViewSlicedCreateInfoEXT extends Struct<VkImageViewSlicedCrea
      * @param capacity the buffer capacity
      */
     public static VkImageViewSlicedCreateInfoEXT.Buffer create(int capacity) {
-        ByteBuffer container = __create(capacity, SIZEOF);
+        var container = __create(capacity, SIZEOF);
         return new Buffer(memAddress(container), container, -1, 0, capacity, capacity);
     }
 
@@ -240,13 +235,13 @@ public class VkImageViewSlicedCreateInfoEXT extends Struct<VkImageViewSlicedCrea
 
     // -----------------------------------
 
-    /** Unsafe version of {@link #sType}. */
+    /** Unsafe version of {@link #sType() sType}. */
     public static int nsType(long struct) { return memGetInt(struct + VkImageViewSlicedCreateInfoEXT.STYPE); }
-    /** Unsafe version of {@link #pNext}. */
+    /** Unsafe version of {@link #pNext() pNext}. */
     public static long npNext(long struct) { return memGetAddress(struct + VkImageViewSlicedCreateInfoEXT.PNEXT); }
-    /** Unsafe version of {@link #sliceOffset}. */
+    /** Unsafe version of {@link #sliceOffset() sliceOffset}. */
     public static int nsliceOffset(long struct) { return memGetInt(struct + VkImageViewSlicedCreateInfoEXT.SLICEOFFSET); }
-    /** Unsafe version of {@link #sliceCount}. */
+    /** Unsafe version of {@link #sliceCount() sliceCount}. */
     public static int nsliceCount(long struct) { return memGetInt(struct + VkImageViewSlicedCreateInfoEXT.SLICECOUNT); }
 
     /** Unsafe version of {@link #sType(int) sType}. */
@@ -302,17 +297,13 @@ public class VkImageViewSlicedCreateInfoEXT extends Struct<VkImageViewSlicedCrea
         }
 
         /** @return the value of the {@code sType} field. */
-        @NativeType("VkStructureType")
-        public int sType() { return VkImageViewSlicedCreateInfoEXT.nsType(address()); }
+        public @NativeType("VkStructureType") int sType() { return VkImageViewSlicedCreateInfoEXT.nsType(address()); }
         /** @return the value of the {@code pNext} field. */
-        @NativeType("void const *")
-        public long pNext() { return VkImageViewSlicedCreateInfoEXT.npNext(address()); }
+        public @NativeType("void const *") long pNext() { return VkImageViewSlicedCreateInfoEXT.npNext(address()); }
         /** @return the value of the {@code sliceOffset} field. */
-        @NativeType("uint32_t")
-        public int sliceOffset() { return VkImageViewSlicedCreateInfoEXT.nsliceOffset(address()); }
+        public @NativeType("uint32_t") int sliceOffset() { return VkImageViewSlicedCreateInfoEXT.nsliceOffset(address()); }
         /** @return the value of the {@code sliceCount} field. */
-        @NativeType("uint32_t")
-        public int sliceCount() { return VkImageViewSlicedCreateInfoEXT.nsliceCount(address()); }
+        public @NativeType("uint32_t") int sliceCount() { return VkImageViewSlicedCreateInfoEXT.nsliceCount(address()); }
 
         /** Sets the specified value to the {@code sType} field. */
         public VkImageViewSlicedCreateInfoEXT.Buffer sType(@NativeType("VkStructureType") int value) { VkImageViewSlicedCreateInfoEXT.nsType(address(), value); return this; }

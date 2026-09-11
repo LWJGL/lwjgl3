@@ -11,9 +11,11 @@ import java.nio.*;
 
 import org.lwjgl.*;
 import org.lwjgl.system.*;
+import org.lwjgl.system.Struct;
+import org.lwjgl.system.ffm.*;
 
 import static org.lwjgl.system.MemoryUtil.*;
-import static org.lwjgl.system.MemoryStack.*;
+import static org.lwjgl.system.ffm.FFM.*;
 
 /**
  * <pre><code>
@@ -45,7 +47,7 @@ public class NkNineSlice extends Struct<NkNineSlice> implements NativeResource {
     static {
         NkImage.createSafe(NULL);
 
-        Layout layout = __struct(
+        var layout = __struct(
             __member(NkImage.SIZEOF, NkImage.ALIGNOF),
             __member(2),
             __member(2),
@@ -63,6 +65,18 @@ public class NkNineSlice extends Struct<NkNineSlice> implements NativeResource {
         B = layout.offsetof(4);
     }
 
+    /** Native layout model for by-value calls. */
+    public interface FFM {}
+
+    /** The FFM binder for this struct. */
+    public static final StructBinder<FFM> $ = ffmStruct(FFM.class, Nuklear.LazyInit.BINDER_CONFIG)
+        .m("img", NkImage.$)
+        .m("l", uint16_t)
+        .m("t", uint16_t)
+        .m("r", uint16_t)
+        .m("b", uint16_t)
+        .build();
+
     protected NkNineSlice(long address, @Nullable ByteBuffer container) {
         super(address, container);
     }
@@ -79,27 +93,23 @@ public class NkNineSlice extends Struct<NkNineSlice> implements NativeResource {
      * <p>The created instance holds a strong reference to the container object.</p>
      */
     public NkNineSlice(ByteBuffer container) {
-        super(memAddress(container), __checkContainer(container, SIZEOF));
+        __checkContainer(container, SIZEOF);
+        super(memAddress(container), container);
     }
 
     @Override
     public int sizeof() { return SIZEOF; }
 
     /** @return a {@link NkImage} view of the {@code img} field. */
-    @NativeType("struct nk_image")
-    public NkImage img() { return nimg(address()); }
+    public @NativeType("struct nk_image") NkImage img() { return nimg(address()); }
     /** @return the value of the {@code l} field. */
-    @NativeType("nk_ushort")
-    public short l() { return nl(address()); }
+    public @NativeType("nk_ushort") short l() { return nl(address()); }
     /** @return the value of the {@code t} field. */
-    @NativeType("nk_ushort")
-    public short t() { return nt(address()); }
+    public @NativeType("nk_ushort") short t() { return nt(address()); }
     /** @return the value of the {@code r} field. */
-    @NativeType("nk_ushort")
-    public short r() { return nr(address()); }
+    public @NativeType("nk_ushort") short r() { return nr(address()); }
     /** @return the value of the {@code b} field. */
-    @NativeType("nk_ushort")
-    public short b() { return nb(address()); }
+    public @NativeType("nk_ushort") short b() { return nb(address()); }
 
     /** Copies the specified {@link NkImage} to the {@code img} field. */
     public NkNineSlice img(@NativeType("struct nk_image") NkImage value) { nimg(address(), value); return this; }
@@ -127,7 +137,6 @@ public class NkNineSlice extends Struct<NkNineSlice> implements NativeResource {
         t(t);
         r(r);
         b(b);
-
         return this;
     }
 
@@ -157,7 +166,7 @@ public class NkNineSlice extends Struct<NkNineSlice> implements NativeResource {
 
     /** Returns a new {@code NkNineSlice} instance allocated with {@link BufferUtils}. */
     public static NkNineSlice create() {
-        ByteBuffer container = BufferUtils.createByteBuffer(SIZEOF);
+        var container = BufferUtils.createByteBuffer(SIZEOF);
         return new NkNineSlice(memAddress(container), container);
     }
 
@@ -195,7 +204,7 @@ public class NkNineSlice extends Struct<NkNineSlice> implements NativeResource {
      * @param capacity the buffer capacity
      */
     public static NkNineSlice.Buffer create(int capacity) {
-        ByteBuffer container = __create(capacity, SIZEOF);
+        var container = __create(capacity, SIZEOF);
         return new Buffer(memAddress(container), container, -1, 0, capacity, capacity);
     }
 
@@ -254,15 +263,15 @@ public class NkNineSlice extends Struct<NkNineSlice> implements NativeResource {
 
     // -----------------------------------
 
-    /** Unsafe version of {@link #img}. */
+    /** Unsafe version of {@link #img() img}. */
     public static NkImage nimg(long struct) { return NkImage.create(struct + NkNineSlice.IMG); }
-    /** Unsafe version of {@link #l}. */
+    /** Unsafe version of {@link #l() l}. */
     public static short nl(long struct) { return memGetShort(struct + NkNineSlice.L); }
-    /** Unsafe version of {@link #t}. */
+    /** Unsafe version of {@link #t() t}. */
     public static short nt(long struct) { return memGetShort(struct + NkNineSlice.T); }
-    /** Unsafe version of {@link #r}. */
+    /** Unsafe version of {@link #r() r}. */
     public static short nr(long struct) { return memGetShort(struct + NkNineSlice.R); }
-    /** Unsafe version of {@link #b}. */
+    /** Unsafe version of {@link #b() b}. */
     public static short nb(long struct) { return memGetShort(struct + NkNineSlice.B); }
 
     /** Unsafe version of {@link #img(NkImage) img}. */
@@ -320,20 +329,15 @@ public class NkNineSlice extends Struct<NkNineSlice> implements NativeResource {
         }
 
         /** @return a {@link NkImage} view of the {@code img} field. */
-        @NativeType("struct nk_image")
-        public NkImage img() { return NkNineSlice.nimg(address()); }
+        public @NativeType("struct nk_image") NkImage img() { return NkNineSlice.nimg(address()); }
         /** @return the value of the {@code l} field. */
-        @NativeType("nk_ushort")
-        public short l() { return NkNineSlice.nl(address()); }
+        public @NativeType("nk_ushort") short l() { return NkNineSlice.nl(address()); }
         /** @return the value of the {@code t} field. */
-        @NativeType("nk_ushort")
-        public short t() { return NkNineSlice.nt(address()); }
+        public @NativeType("nk_ushort") short t() { return NkNineSlice.nt(address()); }
         /** @return the value of the {@code r} field. */
-        @NativeType("nk_ushort")
-        public short r() { return NkNineSlice.nr(address()); }
+        public @NativeType("nk_ushort") short r() { return NkNineSlice.nr(address()); }
         /** @return the value of the {@code b} field. */
-        @NativeType("nk_ushort")
-        public short b() { return NkNineSlice.nb(address()); }
+        public @NativeType("nk_ushort") short b() { return NkNineSlice.nb(address()); }
 
         /** Copies the specified {@link NkImage} to the {@code img} field. */
         public NkNineSlice.Buffer img(@NativeType("struct nk_image") NkImage value) { NkNineSlice.nimg(address(), value); return this; }

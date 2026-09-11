@@ -5,12 +5,23 @@
  */
 package org.lwjgl.egl;
 
+import java.lang.foreign.*;
+
 import org.lwjgl.system.*;
+import org.lwjgl.system.ffm.*;
 
 import static org.lwjgl.system.Checks.*;
-import static org.lwjgl.system.JNI.*;
+import static org.lwjgl.system.ffm.FFM.*;
 
 public class HIClientpixmap {
+
+    public static final Binding $ = ffmGenerate(Binding.class, EGL.LIBRARY_CONFIG);
+
+    @FFMFunctionAddress
+    @FFMPrefix("egl")
+    public interface Binding {
+        @FFMPointer long CreatePixmapSurfaceHI(MemorySegment __functionAddress, @FFMPointer long dpy, @FFMPointer long config, @FFMPointer long pixmap);
+    }
 
     public static final int EGL_CLIENT_PIXMAP_POINTER_HI = 0x8F74;
 
@@ -22,19 +33,15 @@ public class HIClientpixmap {
 
     /** {@code EGLSurface eglCreatePixmapSurfaceHI(EGLDisplay dpy, EGLConfig config, struct EGLClientPixmapHI * pixmap)} */
     public static long neglCreatePixmapSurfaceHI(long dpy, long config, long pixmap) {
-        long __functionAddress = EGL.getCapabilities().eglCreatePixmapSurfaceHI;
+        var __functionAddress = EGL.getCapabilities().eglCreatePixmapSurfaceHI;
         if (CHECKS) {
-            check(__functionAddress);
-            check(dpy);
-            check(config);
             EGLClientPixmapHI.validate(pixmap);
         }
-        return callPPPP(dpy, config, pixmap, __functionAddress);
+        return $.CreatePixmapSurfaceHI(__functionAddress, dpy, config, pixmap);
     }
 
     /** {@code EGLSurface eglCreatePixmapSurfaceHI(EGLDisplay dpy, EGLConfig config, struct EGLClientPixmapHI * pixmap)} */
-    @NativeType("EGLSurface")
-    public static long eglCreatePixmapSurfaceHI(@NativeType("EGLDisplay") long dpy, @NativeType("EGLConfig") long config, @NativeType("struct EGLClientPixmapHI *") EGLClientPixmapHI pixmap) {
+    public static @NativeType("EGLSurface") long eglCreatePixmapSurfaceHI(@NativeType("EGLDisplay") long dpy, @NativeType("EGLConfig") long config, @NativeType("struct EGLClientPixmapHI *") EGLClientPixmapHI pixmap) {
         return neglCreatePixmapSurfaceHI(dpy, config, pixmap.address());
     }
 

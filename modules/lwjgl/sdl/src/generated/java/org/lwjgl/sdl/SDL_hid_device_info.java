@@ -14,7 +14,6 @@ import org.lwjgl.system.*;
 
 import static org.lwjgl.system.Checks.*;
 import static org.lwjgl.system.MemoryUtil.*;
-import static org.lwjgl.system.MemoryStack.*;
 
 /**
  * <pre><code>
@@ -63,7 +62,7 @@ public class SDL_hid_device_info extends Struct<SDL_hid_device_info> implements 
         NEXT;
 
     static {
-        Layout layout = __struct(
+        var layout = __struct(
             __member(POINTER_SIZE),
             __member(2),
             __member(2),
@@ -117,51 +116,39 @@ public class SDL_hid_device_info extends Struct<SDL_hid_device_info> implements 
      * <p>The created instance holds a strong reference to the container object.</p>
      */
     public SDL_hid_device_info(ByteBuffer container) {
-        super(memAddress(container), __checkContainer(container, SIZEOF));
+        __checkContainer(container, SIZEOF);
+        super(memAddress(container), container);
     }
 
     @Override
     public int sizeof() { return SIZEOF; }
 
     /** @return a {@link ByteBuffer} view of the null-terminated string pointed to by the {@code path} field. */
-    @NativeType("char *")
-    public ByteBuffer path() { return npath(address()); }
+    public @NativeType("char *") ByteBuffer path() { return npath(address()); }
     /** @return the null-terminated string pointed to by the {@code path} field. */
-    @NativeType("char *")
-    public String pathString() { return npathString(address()); }
+    public @NativeType("char *") String pathString() { return npathString(address()); }
     /** @return the value of the {@code vendor_id} field. */
-    @NativeType("unsigned short")
-    public short vendor_id() { return nvendor_id(address()); }
+    public @NativeType("unsigned short") short vendor_id() { return nvendor_id(address()); }
     /** @return the value of the {@code product_id} field. */
-    @NativeType("unsigned short")
-    public short product_id() { return nproduct_id(address()); }
+    public @NativeType("unsigned short") short product_id() { return nproduct_id(address()); }
     /** @return a {@link ByteBuffer} view of the null-terminated string pointed to by the {@code serial_number} field. */
-    @NativeType("wchar_t *")
-    public ByteBuffer serial_number() { return nserial_number(address()); }
+    public @NativeType("wchar_t *") ByteBuffer serial_number() { return nserial_number(address()); }
     /** @return the null-terminated string pointed to by the {@code serial_number} field. */
-    @NativeType("wchar_t *")
-    public String serial_numberString() { return nserial_numberString(address()); }
+    public @NativeType("wchar_t *") String serial_numberString() { return nserial_numberString(address()); }
     /** @return the value of the {@code release_number} field. */
-    @NativeType("unsigned short")
-    public short release_number() { return nrelease_number(address()); }
+    public @NativeType("unsigned short") short release_number() { return nrelease_number(address()); }
     /** @return a {@link ByteBuffer} view of the null-terminated string pointed to by the {@code manufacturer_string} field. */
-    @NativeType("wchar_t *")
-    public ByteBuffer manufacturer_string() { return nmanufacturer_string(address()); }
+    public @NativeType("wchar_t *") ByteBuffer manufacturer_string() { return nmanufacturer_string(address()); }
     /** @return the null-terminated string pointed to by the {@code manufacturer_string} field. */
-    @NativeType("wchar_t *")
-    public String manufacturer_stringString() { return nmanufacturer_stringString(address()); }
+    public @NativeType("wchar_t *") String manufacturer_stringString() { return nmanufacturer_stringString(address()); }
     /** @return a {@link ByteBuffer} view of the null-terminated string pointed to by the {@code product_string} field. */
-    @NativeType("wchar_t *")
-    public ByteBuffer product_string() { return nproduct_string(address()); }
+    public @NativeType("wchar_t *") ByteBuffer product_string() { return nproduct_string(address()); }
     /** @return the null-terminated string pointed to by the {@code product_string} field. */
-    @NativeType("wchar_t *")
-    public String product_stringString() { return nproduct_stringString(address()); }
+    public @NativeType("wchar_t *") String product_stringString() { return nproduct_stringString(address()); }
     /** @return the value of the {@code usage_page} field. */
-    @NativeType("unsigned short")
-    public short usage_page() { return nusage_page(address()); }
+    public @NativeType("unsigned short") short usage_page() { return nusage_page(address()); }
     /** @return the value of the {@code usage} field. */
-    @NativeType("unsigned short")
-    public short usage() { return nusage(address()); }
+    public @NativeType("unsigned short") short usage() { return nusage(address()); }
     /** @return the value of the {@code interface_number} field. */
     public int interface_number() { return ninterface_number(address()); }
     /** @return the value of the {@code interface_class} field. */
@@ -171,11 +158,9 @@ public class SDL_hid_device_info extends Struct<SDL_hid_device_info> implements 
     /** @return the value of the {@code interface_protocol} field. */
     public int interface_protocol() { return ninterface_protocol(address()); }
     /** @return the value of the {@code bus_type} field. */
-    @NativeType("SDL_hid_bus_type")
-    public int bus_type() { return nbus_type(address()); }
+    public @NativeType("SDL_hid_bus_type") int bus_type() { return nbus_type(address()); }
     /** @return a {@link SDL_hid_device_info} view of the struct pointed to by the {@code next} field. */
-    @NativeType("SDL_hid_device_info *")
-    public SDL_hid_device_info next() { return nnext(address()); }
+    public @NativeType("SDL_hid_device_info *") SDL_hid_device_info next() { return nnext(address()); }
 
     /** Sets the address of the specified encoded string to the {@code path} field. */
     public SDL_hid_device_info path(@NativeType("char *") ByteBuffer value) { npath(address(), value); return this; }
@@ -241,7 +226,6 @@ public class SDL_hid_device_info extends Struct<SDL_hid_device_info> implements 
         interface_protocol(interface_protocol);
         bus_type(bus_type);
         next(next);
-
         return this;
     }
 
@@ -271,7 +255,7 @@ public class SDL_hid_device_info extends Struct<SDL_hid_device_info> implements 
 
     /** Returns a new {@code SDL_hid_device_info} instance allocated with {@link BufferUtils}. */
     public static SDL_hid_device_info create() {
-        ByteBuffer container = BufferUtils.createByteBuffer(SIZEOF);
+        var container = BufferUtils.createByteBuffer(SIZEOF);
         return new SDL_hid_device_info(memAddress(container), container);
     }
 
@@ -309,7 +293,7 @@ public class SDL_hid_device_info extends Struct<SDL_hid_device_info> implements 
      * @param capacity the buffer capacity
      */
     public static SDL_hid_device_info.Buffer create(int capacity) {
-        ByteBuffer container = __create(capacity, SIZEOF);
+        var container = __create(capacity, SIZEOF);
         return new Buffer(memAddress(container), container, -1, 0, capacity, capacity);
     }
 
@@ -368,48 +352,50 @@ public class SDL_hid_device_info extends Struct<SDL_hid_device_info> implements 
 
     // -----------------------------------
 
-    /** Unsafe version of {@link #path}. */
+    /** Unsafe version of {@link #path() path}. */
     public static ByteBuffer npath(long struct) { return memByteBufferNT1(memGetAddress(struct + SDL_hid_device_info.PATH)); }
-    /** Unsafe version of {@link #pathString}. */
+    /** Unsafe version of {@link #pathString() pathString}. */
     public static String npathString(long struct) { return memUTF8(memGetAddress(struct + SDL_hid_device_info.PATH)); }
-    /** Unsafe version of {@link #vendor_id}. */
+    /** Unsafe version of {@link #vendor_id() vendor_id}. */
     public static short nvendor_id(long struct) { return memGetShort(struct + SDL_hid_device_info.VENDOR_ID); }
-    /** Unsafe version of {@link #product_id}. */
+    /** Unsafe version of {@link #product_id() product_id}. */
     public static short nproduct_id(long struct) { return memGetShort(struct + SDL_hid_device_info.PRODUCT_ID); }
-    /** Unsafe version of {@link #serial_number}. */
+    /** Unsafe version of {@link #serial_number() serial_number}. */
     public static ByteBuffer nserial_number(long struct) { return memByteBufferNT2(memGetAddress(struct + SDL_hid_device_info.SERIAL_NUMBER)); }
-    /** Unsafe version of {@link #serial_numberString}. */
+    /** Unsafe version of {@link #serial_numberString() serial_numberString}. */
     public static String nserial_numberString(long struct) { return memUTF16(memGetAddress(struct + SDL_hid_device_info.SERIAL_NUMBER)); }
-    /** Unsafe version of {@link #release_number}. */
+    /** Unsafe version of {@link #release_number() release_number}. */
     public static short nrelease_number(long struct) { return memGetShort(struct + SDL_hid_device_info.RELEASE_NUMBER); }
-    /** Unsafe version of {@link #manufacturer_string}. */
+    /** Unsafe version of {@link #manufacturer_string() manufacturer_string}. */
     public static ByteBuffer nmanufacturer_string(long struct) { return memByteBufferNT2(memGetAddress(struct + SDL_hid_device_info.MANUFACTURER_STRING)); }
-    /** Unsafe version of {@link #manufacturer_stringString}. */
+    /** Unsafe version of {@link #manufacturer_stringString() manufacturer_stringString}. */
     public static String nmanufacturer_stringString(long struct) { return memUTF16(memGetAddress(struct + SDL_hid_device_info.MANUFACTURER_STRING)); }
-    /** Unsafe version of {@link #product_string}. */
+    /** Unsafe version of {@link #product_string() product_string}. */
     public static ByteBuffer nproduct_string(long struct) { return memByteBufferNT2(memGetAddress(struct + SDL_hid_device_info.PRODUCT_STRING)); }
-    /** Unsafe version of {@link #product_stringString}. */
+    /** Unsafe version of {@link #product_stringString() product_stringString}. */
     public static String nproduct_stringString(long struct) { return memUTF16(memGetAddress(struct + SDL_hid_device_info.PRODUCT_STRING)); }
-    /** Unsafe version of {@link #usage_page}. */
+    /** Unsafe version of {@link #usage_page() usage_page}. */
     public static short nusage_page(long struct) { return memGetShort(struct + SDL_hid_device_info.USAGE_PAGE); }
-    /** Unsafe version of {@link #usage}. */
+    /** Unsafe version of {@link #usage() usage}. */
     public static short nusage(long struct) { return memGetShort(struct + SDL_hid_device_info.USAGE); }
-    /** Unsafe version of {@link #interface_number}. */
+    /** Unsafe version of {@link #interface_number() interface_number}. */
     public static int ninterface_number(long struct) { return memGetInt(struct + SDL_hid_device_info.INTERFACE_NUMBER); }
-    /** Unsafe version of {@link #interface_class}. */
+    /** Unsafe version of {@link #interface_class() interface_class}. */
     public static int ninterface_class(long struct) { return memGetInt(struct + SDL_hid_device_info.INTERFACE_CLASS); }
-    /** Unsafe version of {@link #interface_subclass}. */
+    /** Unsafe version of {@link #interface_subclass() interface_subclass}. */
     public static int ninterface_subclass(long struct) { return memGetInt(struct + SDL_hid_device_info.INTERFACE_SUBCLASS); }
-    /** Unsafe version of {@link #interface_protocol}. */
+    /** Unsafe version of {@link #interface_protocol() interface_protocol}. */
     public static int ninterface_protocol(long struct) { return memGetInt(struct + SDL_hid_device_info.INTERFACE_PROTOCOL); }
-    /** Unsafe version of {@link #bus_type}. */
+    /** Unsafe version of {@link #bus_type() bus_type}. */
     public static int nbus_type(long struct) { return memGetInt(struct + SDL_hid_device_info.BUS_TYPE); }
-    /** Unsafe version of {@link #next}. */
+    /** Unsafe version of {@link #next() next}. */
     public static SDL_hid_device_info nnext(long struct) { return SDL_hid_device_info.create(memGetAddress(struct + SDL_hid_device_info.NEXT)); }
 
     /** Unsafe version of {@link #path(ByteBuffer) path}. */
     public static void npath(long struct, ByteBuffer value) {
-        if (CHECKS) { checkNT1(value); }
+        if (CHECKS) {
+            checkNT1(value);
+        }
         memPutAddress(struct + SDL_hid_device_info.PATH, memAddress(value));
     }
     /** Unsafe version of {@link #vendor_id(short) vendor_id}. */
@@ -418,19 +404,25 @@ public class SDL_hid_device_info extends Struct<SDL_hid_device_info> implements 
     public static void nproduct_id(long struct, short value) { memPutShort(struct + SDL_hid_device_info.PRODUCT_ID, value); }
     /** Unsafe version of {@link #serial_number(ByteBuffer) serial_number}. */
     public static void nserial_number(long struct, ByteBuffer value) {
-        if (CHECKS) { checkNT2(value); }
+        if (CHECKS) {
+            checkNT2(value);
+        }
         memPutAddress(struct + SDL_hid_device_info.SERIAL_NUMBER, memAddress(value));
     }
     /** Unsafe version of {@link #release_number(short) release_number}. */
     public static void nrelease_number(long struct, short value) { memPutShort(struct + SDL_hid_device_info.RELEASE_NUMBER, value); }
     /** Unsafe version of {@link #manufacturer_string(ByteBuffer) manufacturer_string}. */
     public static void nmanufacturer_string(long struct, ByteBuffer value) {
-        if (CHECKS) { checkNT2(value); }
+        if (CHECKS) {
+            checkNT2(value);
+        }
         memPutAddress(struct + SDL_hid_device_info.MANUFACTURER_STRING, memAddress(value));
     }
     /** Unsafe version of {@link #product_string(ByteBuffer) product_string}. */
     public static void nproduct_string(long struct, ByteBuffer value) {
-        if (CHECKS) { checkNT2(value); }
+        if (CHECKS) {
+            checkNT2(value);
+        }
         memPutAddress(struct + SDL_hid_device_info.PRODUCT_STRING, memAddress(value));
     }
     /** Unsafe version of {@link #usage_page(short) usage_page}. */
@@ -507,44 +499,31 @@ public class SDL_hid_device_info extends Struct<SDL_hid_device_info> implements 
         }
 
         /** @return a {@link ByteBuffer} view of the null-terminated string pointed to by the {@code path} field. */
-        @NativeType("char *")
-        public ByteBuffer path() { return SDL_hid_device_info.npath(address()); }
+        public @NativeType("char *") ByteBuffer path() { return SDL_hid_device_info.npath(address()); }
         /** @return the null-terminated string pointed to by the {@code path} field. */
-        @NativeType("char *")
-        public String pathString() { return SDL_hid_device_info.npathString(address()); }
+        public @NativeType("char *") String pathString() { return SDL_hid_device_info.npathString(address()); }
         /** @return the value of the {@code vendor_id} field. */
-        @NativeType("unsigned short")
-        public short vendor_id() { return SDL_hid_device_info.nvendor_id(address()); }
+        public @NativeType("unsigned short") short vendor_id() { return SDL_hid_device_info.nvendor_id(address()); }
         /** @return the value of the {@code product_id} field. */
-        @NativeType("unsigned short")
-        public short product_id() { return SDL_hid_device_info.nproduct_id(address()); }
+        public @NativeType("unsigned short") short product_id() { return SDL_hid_device_info.nproduct_id(address()); }
         /** @return a {@link ByteBuffer} view of the null-terminated string pointed to by the {@code serial_number} field. */
-        @NativeType("wchar_t *")
-        public ByteBuffer serial_number() { return SDL_hid_device_info.nserial_number(address()); }
+        public @NativeType("wchar_t *") ByteBuffer serial_number() { return SDL_hid_device_info.nserial_number(address()); }
         /** @return the null-terminated string pointed to by the {@code serial_number} field. */
-        @NativeType("wchar_t *")
-        public String serial_numberString() { return SDL_hid_device_info.nserial_numberString(address()); }
+        public @NativeType("wchar_t *") String serial_numberString() { return SDL_hid_device_info.nserial_numberString(address()); }
         /** @return the value of the {@code release_number} field. */
-        @NativeType("unsigned short")
-        public short release_number() { return SDL_hid_device_info.nrelease_number(address()); }
+        public @NativeType("unsigned short") short release_number() { return SDL_hid_device_info.nrelease_number(address()); }
         /** @return a {@link ByteBuffer} view of the null-terminated string pointed to by the {@code manufacturer_string} field. */
-        @NativeType("wchar_t *")
-        public ByteBuffer manufacturer_string() { return SDL_hid_device_info.nmanufacturer_string(address()); }
+        public @NativeType("wchar_t *") ByteBuffer manufacturer_string() { return SDL_hid_device_info.nmanufacturer_string(address()); }
         /** @return the null-terminated string pointed to by the {@code manufacturer_string} field. */
-        @NativeType("wchar_t *")
-        public String manufacturer_stringString() { return SDL_hid_device_info.nmanufacturer_stringString(address()); }
+        public @NativeType("wchar_t *") String manufacturer_stringString() { return SDL_hid_device_info.nmanufacturer_stringString(address()); }
         /** @return a {@link ByteBuffer} view of the null-terminated string pointed to by the {@code product_string} field. */
-        @NativeType("wchar_t *")
-        public ByteBuffer product_string() { return SDL_hid_device_info.nproduct_string(address()); }
+        public @NativeType("wchar_t *") ByteBuffer product_string() { return SDL_hid_device_info.nproduct_string(address()); }
         /** @return the null-terminated string pointed to by the {@code product_string} field. */
-        @NativeType("wchar_t *")
-        public String product_stringString() { return SDL_hid_device_info.nproduct_stringString(address()); }
+        public @NativeType("wchar_t *") String product_stringString() { return SDL_hid_device_info.nproduct_stringString(address()); }
         /** @return the value of the {@code usage_page} field. */
-        @NativeType("unsigned short")
-        public short usage_page() { return SDL_hid_device_info.nusage_page(address()); }
+        public @NativeType("unsigned short") short usage_page() { return SDL_hid_device_info.nusage_page(address()); }
         /** @return the value of the {@code usage} field. */
-        @NativeType("unsigned short")
-        public short usage() { return SDL_hid_device_info.nusage(address()); }
+        public @NativeType("unsigned short") short usage() { return SDL_hid_device_info.nusage(address()); }
         /** @return the value of the {@code interface_number} field. */
         public int interface_number() { return SDL_hid_device_info.ninterface_number(address()); }
         /** @return the value of the {@code interface_class} field. */
@@ -554,11 +533,9 @@ public class SDL_hid_device_info extends Struct<SDL_hid_device_info> implements 
         /** @return the value of the {@code interface_protocol} field. */
         public int interface_protocol() { return SDL_hid_device_info.ninterface_protocol(address()); }
         /** @return the value of the {@code bus_type} field. */
-        @NativeType("SDL_hid_bus_type")
-        public int bus_type() { return SDL_hid_device_info.nbus_type(address()); }
+        public @NativeType("SDL_hid_bus_type") int bus_type() { return SDL_hid_device_info.nbus_type(address()); }
         /** @return a {@link SDL_hid_device_info} view of the struct pointed to by the {@code next} field. */
-        @NativeType("SDL_hid_device_info *")
-        public SDL_hid_device_info next() { return SDL_hid_device_info.nnext(address()); }
+        public @NativeType("SDL_hid_device_info *") SDL_hid_device_info next() { return SDL_hid_device_info.nnext(address()); }
 
         /** Sets the address of the specified encoded string to the {@code path} field. */
         public SDL_hid_device_info.Buffer path(@NativeType("char *") ByteBuffer value) { SDL_hid_device_info.npath(address(), value); return this; }

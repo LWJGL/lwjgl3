@@ -14,7 +14,6 @@ import org.lwjgl.system.*;
 
 import static org.lwjgl.system.Checks.*;
 import static org.lwjgl.system.MemoryUtil.*;
-import static org.lwjgl.system.MemoryStack.*;
 
 /**
  * <pre>{@code
@@ -49,7 +48,7 @@ public class VkDeviceGroupSubmitInfo extends Struct<VkDeviceGroupSubmitInfo> imp
         PSIGNALSEMAPHOREDEVICEINDICES;
 
     static {
-        Layout layout = __struct(
+        var layout = __struct(
             __member(4),
             __member(POINTER_SIZE),
             __member(4),
@@ -89,36 +88,29 @@ public class VkDeviceGroupSubmitInfo extends Struct<VkDeviceGroupSubmitInfo> imp
      * <p>The created instance holds a strong reference to the container object.</p>
      */
     public VkDeviceGroupSubmitInfo(ByteBuffer container) {
-        super(memAddress(container), __checkContainer(container, SIZEOF));
+        __checkContainer(container, SIZEOF);
+        super(memAddress(container), container);
     }
 
     @Override
     public int sizeof() { return SIZEOF; }
 
     /** @return the value of the {@code sType} field. */
-    @NativeType("VkStructureType")
-    public int sType() { return nsType(address()); }
+    public @NativeType("VkStructureType") int sType() { return nsType(address()); }
     /** @return the value of the {@code pNext} field. */
-    @NativeType("void const *")
-    public long pNext() { return npNext(address()); }
+    public @NativeType("void const *") long pNext() { return npNext(address()); }
     /** @return the value of the {@code waitSemaphoreCount} field. */
-    @NativeType("uint32_t")
-    public int waitSemaphoreCount() { return nwaitSemaphoreCount(address()); }
+    public @NativeType("uint32_t") int waitSemaphoreCount() { return nwaitSemaphoreCount(address()); }
     /** @return a {@link IntBuffer} view of the data pointed to by the {@code pWaitSemaphoreDeviceIndices} field. */
-    @NativeType("uint32_t const *")
-    public @Nullable IntBuffer pWaitSemaphoreDeviceIndices() { return npWaitSemaphoreDeviceIndices(address()); }
+    public @Nullable @NativeType("uint32_t const *") IntBuffer pWaitSemaphoreDeviceIndices() { return npWaitSemaphoreDeviceIndices(address()); }
     /** @return the value of the {@code commandBufferCount} field. */
-    @NativeType("uint32_t")
-    public int commandBufferCount() { return ncommandBufferCount(address()); }
+    public @NativeType("uint32_t") int commandBufferCount() { return ncommandBufferCount(address()); }
     /** @return a {@link IntBuffer} view of the data pointed to by the {@code pCommandBufferDeviceMasks} field. */
-    @NativeType("uint32_t const *")
-    public @Nullable IntBuffer pCommandBufferDeviceMasks() { return npCommandBufferDeviceMasks(address()); }
+    public @Nullable @NativeType("uint32_t const *") IntBuffer pCommandBufferDeviceMasks() { return npCommandBufferDeviceMasks(address()); }
     /** @return the value of the {@code signalSemaphoreCount} field. */
-    @NativeType("uint32_t")
-    public int signalSemaphoreCount() { return nsignalSemaphoreCount(address()); }
+    public @NativeType("uint32_t") int signalSemaphoreCount() { return nsignalSemaphoreCount(address()); }
     /** @return a {@link IntBuffer} view of the data pointed to by the {@code pSignalSemaphoreDeviceIndices} field. */
-    @NativeType("uint32_t const *")
-    public @Nullable IntBuffer pSignalSemaphoreDeviceIndices() { return npSignalSemaphoreDeviceIndices(address()); }
+    public @Nullable @NativeType("uint32_t const *") IntBuffer pSignalSemaphoreDeviceIndices() { return npSignalSemaphoreDeviceIndices(address()); }
 
     /** Sets the specified value to the {@code sType} field. */
     public VkDeviceGroupSubmitInfo sType(@NativeType("VkStructureType") int value) { nsType(address(), value); return this; }
@@ -146,7 +138,6 @@ public class VkDeviceGroupSubmitInfo extends Struct<VkDeviceGroupSubmitInfo> imp
         pWaitSemaphoreDeviceIndices(pWaitSemaphoreDeviceIndices);
         pCommandBufferDeviceMasks(pCommandBufferDeviceMasks);
         pSignalSemaphoreDeviceIndices(pSignalSemaphoreDeviceIndices);
-
         return this;
     }
 
@@ -176,7 +167,7 @@ public class VkDeviceGroupSubmitInfo extends Struct<VkDeviceGroupSubmitInfo> imp
 
     /** Returns a new {@code VkDeviceGroupSubmitInfo} instance allocated with {@link BufferUtils}. */
     public static VkDeviceGroupSubmitInfo create() {
-        ByteBuffer container = BufferUtils.createByteBuffer(SIZEOF);
+        var container = BufferUtils.createByteBuffer(SIZEOF);
         return new VkDeviceGroupSubmitInfo(memAddress(container), container);
     }
 
@@ -214,7 +205,7 @@ public class VkDeviceGroupSubmitInfo extends Struct<VkDeviceGroupSubmitInfo> imp
      * @param capacity the buffer capacity
      */
     public static VkDeviceGroupSubmitInfo.Buffer create(int capacity) {
-        ByteBuffer container = __create(capacity, SIZEOF);
+        var container = __create(capacity, SIZEOF);
         return new Buffer(memAddress(container), container, -1, 0, capacity, capacity);
     }
 
@@ -273,19 +264,19 @@ public class VkDeviceGroupSubmitInfo extends Struct<VkDeviceGroupSubmitInfo> imp
 
     // -----------------------------------
 
-    /** Unsafe version of {@link #sType}. */
+    /** Unsafe version of {@link #sType() sType}. */
     public static int nsType(long struct) { return memGetInt(struct + VkDeviceGroupSubmitInfo.STYPE); }
-    /** Unsafe version of {@link #pNext}. */
+    /** Unsafe version of {@link #pNext() pNext}. */
     public static long npNext(long struct) { return memGetAddress(struct + VkDeviceGroupSubmitInfo.PNEXT); }
-    /** Unsafe version of {@link #waitSemaphoreCount}. */
+    /** Unsafe version of {@link #waitSemaphoreCount() waitSemaphoreCount}. */
     public static int nwaitSemaphoreCount(long struct) { return memGetInt(struct + VkDeviceGroupSubmitInfo.WAITSEMAPHORECOUNT); }
     /** Unsafe version of {@link #pWaitSemaphoreDeviceIndices() pWaitSemaphoreDeviceIndices}. */
     public static @Nullable IntBuffer npWaitSemaphoreDeviceIndices(long struct) { return memIntBufferSafe(memGetAddress(struct + VkDeviceGroupSubmitInfo.PWAITSEMAPHOREDEVICEINDICES), nwaitSemaphoreCount(struct)); }
-    /** Unsafe version of {@link #commandBufferCount}. */
+    /** Unsafe version of {@link #commandBufferCount() commandBufferCount}. */
     public static int ncommandBufferCount(long struct) { return memGetInt(struct + VkDeviceGroupSubmitInfo.COMMANDBUFFERCOUNT); }
     /** Unsafe version of {@link #pCommandBufferDeviceMasks() pCommandBufferDeviceMasks}. */
     public static @Nullable IntBuffer npCommandBufferDeviceMasks(long struct) { return memIntBufferSafe(memGetAddress(struct + VkDeviceGroupSubmitInfo.PCOMMANDBUFFERDEVICEMASKS), ncommandBufferCount(struct)); }
-    /** Unsafe version of {@link #signalSemaphoreCount}. */
+    /** Unsafe version of {@link #signalSemaphoreCount() signalSemaphoreCount}. */
     public static int nsignalSemaphoreCount(long struct) { return memGetInt(struct + VkDeviceGroupSubmitInfo.SIGNALSEMAPHORECOUNT); }
     /** Unsafe version of {@link #pSignalSemaphoreDeviceIndices() pSignalSemaphoreDeviceIndices}. */
     public static @Nullable IntBuffer npSignalSemaphoreDeviceIndices(long struct) { return memIntBufferSafe(memGetAddress(struct + VkDeviceGroupSubmitInfo.PSIGNALSEMAPHOREDEVICEINDICES), nsignalSemaphoreCount(struct)); }
@@ -297,15 +288,24 @@ public class VkDeviceGroupSubmitInfo extends Struct<VkDeviceGroupSubmitInfo> imp
     /** Sets the specified value to the {@code waitSemaphoreCount} field of the specified {@code struct}. */
     public static void nwaitSemaphoreCount(long struct, int value) { memPutInt(struct + VkDeviceGroupSubmitInfo.WAITSEMAPHORECOUNT, value); }
     /** Unsafe version of {@link #pWaitSemaphoreDeviceIndices(IntBuffer) pWaitSemaphoreDeviceIndices}. */
-    public static void npWaitSemaphoreDeviceIndices(long struct, @Nullable IntBuffer value) { memPutAddress(struct + VkDeviceGroupSubmitInfo.PWAITSEMAPHOREDEVICEINDICES, memAddressSafe(value)); nwaitSemaphoreCount(struct, value == null ? 0 : value.remaining()); }
+    public static void npWaitSemaphoreDeviceIndices(long struct, @Nullable IntBuffer value) {
+        memPutAddress(struct + VkDeviceGroupSubmitInfo.PWAITSEMAPHOREDEVICEINDICES, memAddressSafe(value));
+        nwaitSemaphoreCount(struct, value == null ? 0 : value.remaining());
+    }
     /** Sets the specified value to the {@code commandBufferCount} field of the specified {@code struct}. */
     public static void ncommandBufferCount(long struct, int value) { memPutInt(struct + VkDeviceGroupSubmitInfo.COMMANDBUFFERCOUNT, value); }
     /** Unsafe version of {@link #pCommandBufferDeviceMasks(IntBuffer) pCommandBufferDeviceMasks}. */
-    public static void npCommandBufferDeviceMasks(long struct, @Nullable IntBuffer value) { memPutAddress(struct + VkDeviceGroupSubmitInfo.PCOMMANDBUFFERDEVICEMASKS, memAddressSafe(value)); ncommandBufferCount(struct, value == null ? 0 : value.remaining()); }
+    public static void npCommandBufferDeviceMasks(long struct, @Nullable IntBuffer value) {
+        memPutAddress(struct + VkDeviceGroupSubmitInfo.PCOMMANDBUFFERDEVICEMASKS, memAddressSafe(value));
+        ncommandBufferCount(struct, value == null ? 0 : value.remaining());
+    }
     /** Sets the specified value to the {@code signalSemaphoreCount} field of the specified {@code struct}. */
     public static void nsignalSemaphoreCount(long struct, int value) { memPutInt(struct + VkDeviceGroupSubmitInfo.SIGNALSEMAPHORECOUNT, value); }
     /** Unsafe version of {@link #pSignalSemaphoreDeviceIndices(IntBuffer) pSignalSemaphoreDeviceIndices}. */
-    public static void npSignalSemaphoreDeviceIndices(long struct, @Nullable IntBuffer value) { memPutAddress(struct + VkDeviceGroupSubmitInfo.PSIGNALSEMAPHOREDEVICEINDICES, memAddressSafe(value)); nsignalSemaphoreCount(struct, value == null ? 0 : value.remaining()); }
+    public static void npSignalSemaphoreDeviceIndices(long struct, @Nullable IntBuffer value) {
+        memPutAddress(struct + VkDeviceGroupSubmitInfo.PSIGNALSEMAPHOREDEVICEINDICES, memAddressSafe(value));
+        nsignalSemaphoreCount(struct, value == null ? 0 : value.remaining());
+    }
 
     /**
      * Validates pointer members that should not be {@code NULL}.
@@ -368,29 +368,21 @@ public class VkDeviceGroupSubmitInfo extends Struct<VkDeviceGroupSubmitInfo> imp
         }
 
         /** @return the value of the {@code sType} field. */
-        @NativeType("VkStructureType")
-        public int sType() { return VkDeviceGroupSubmitInfo.nsType(address()); }
+        public @NativeType("VkStructureType") int sType() { return VkDeviceGroupSubmitInfo.nsType(address()); }
         /** @return the value of the {@code pNext} field. */
-        @NativeType("void const *")
-        public long pNext() { return VkDeviceGroupSubmitInfo.npNext(address()); }
+        public @NativeType("void const *") long pNext() { return VkDeviceGroupSubmitInfo.npNext(address()); }
         /** @return the value of the {@code waitSemaphoreCount} field. */
-        @NativeType("uint32_t")
-        public int waitSemaphoreCount() { return VkDeviceGroupSubmitInfo.nwaitSemaphoreCount(address()); }
+        public @NativeType("uint32_t") int waitSemaphoreCount() { return VkDeviceGroupSubmitInfo.nwaitSemaphoreCount(address()); }
         /** @return a {@link IntBuffer} view of the data pointed to by the {@code pWaitSemaphoreDeviceIndices} field. */
-        @NativeType("uint32_t const *")
-        public @Nullable IntBuffer pWaitSemaphoreDeviceIndices() { return VkDeviceGroupSubmitInfo.npWaitSemaphoreDeviceIndices(address()); }
+        public @Nullable @NativeType("uint32_t const *") IntBuffer pWaitSemaphoreDeviceIndices() { return VkDeviceGroupSubmitInfo.npWaitSemaphoreDeviceIndices(address()); }
         /** @return the value of the {@code commandBufferCount} field. */
-        @NativeType("uint32_t")
-        public int commandBufferCount() { return VkDeviceGroupSubmitInfo.ncommandBufferCount(address()); }
+        public @NativeType("uint32_t") int commandBufferCount() { return VkDeviceGroupSubmitInfo.ncommandBufferCount(address()); }
         /** @return a {@link IntBuffer} view of the data pointed to by the {@code pCommandBufferDeviceMasks} field. */
-        @NativeType("uint32_t const *")
-        public @Nullable IntBuffer pCommandBufferDeviceMasks() { return VkDeviceGroupSubmitInfo.npCommandBufferDeviceMasks(address()); }
+        public @Nullable @NativeType("uint32_t const *") IntBuffer pCommandBufferDeviceMasks() { return VkDeviceGroupSubmitInfo.npCommandBufferDeviceMasks(address()); }
         /** @return the value of the {@code signalSemaphoreCount} field. */
-        @NativeType("uint32_t")
-        public int signalSemaphoreCount() { return VkDeviceGroupSubmitInfo.nsignalSemaphoreCount(address()); }
+        public @NativeType("uint32_t") int signalSemaphoreCount() { return VkDeviceGroupSubmitInfo.nsignalSemaphoreCount(address()); }
         /** @return a {@link IntBuffer} view of the data pointed to by the {@code pSignalSemaphoreDeviceIndices} field. */
-        @NativeType("uint32_t const *")
-        public @Nullable IntBuffer pSignalSemaphoreDeviceIndices() { return VkDeviceGroupSubmitInfo.npSignalSemaphoreDeviceIndices(address()); }
+        public @Nullable @NativeType("uint32_t const *") IntBuffer pSignalSemaphoreDeviceIndices() { return VkDeviceGroupSubmitInfo.npSignalSemaphoreDeviceIndices(address()); }
 
         /** Sets the specified value to the {@code sType} field. */
         public VkDeviceGroupSubmitInfo.Buffer sType(@NativeType("VkStructureType") int value) { VkDeviceGroupSubmitInfo.nsType(address(), value); return this; }

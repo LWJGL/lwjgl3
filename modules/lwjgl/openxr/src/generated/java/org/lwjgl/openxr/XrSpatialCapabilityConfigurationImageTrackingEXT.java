@@ -14,7 +14,6 @@ import org.lwjgl.system.*;
 
 import static org.lwjgl.system.Checks.*;
 import static org.lwjgl.system.MemoryUtil.*;
-import static org.lwjgl.system.MemoryStack.*;
 
 /**
  * <pre>{@code
@@ -47,7 +46,7 @@ public class XrSpatialCapabilityConfigurationImageTrackingEXT extends Struct<XrS
         IMAGETRACKINGDATABASES;
 
     static {
-        Layout layout = __struct(
+        var layout = __struct(
             __member(4),
             __member(POINTER_SIZE),
             __member(4),
@@ -85,33 +84,27 @@ public class XrSpatialCapabilityConfigurationImageTrackingEXT extends Struct<XrS
      * <p>The created instance holds a strong reference to the container object.</p>
      */
     public XrSpatialCapabilityConfigurationImageTrackingEXT(ByteBuffer container) {
-        super(memAddress(container), __checkContainer(container, SIZEOF));
+        __checkContainer(container, SIZEOF);
+        super(memAddress(container), container);
     }
 
     @Override
     public int sizeof() { return SIZEOF; }
 
     /** @return the value of the {@code type} field. */
-    @NativeType("XrStructureType")
-    public int type() { return ntype(address()); }
+    public @NativeType("XrStructureType") int type() { return ntype(address()); }
     /** @return the value of the {@code next} field. */
-    @NativeType("void const *")
-    public long next() { return nnext(address()); }
+    public @NativeType("void const *") long next() { return nnext(address()); }
     /** @return the value of the {@code capability} field. */
-    @NativeType("XrSpatialCapabilityEXT")
-    public int capability() { return ncapability(address()); }
+    public @NativeType("XrSpatialCapabilityEXT") int capability() { return ncapability(address()); }
     /** @return the value of the {@code enabledComponentCount} field. */
-    @NativeType("uint32_t")
-    public int enabledComponentCount() { return nenabledComponentCount(address()); }
+    public @NativeType("uint32_t") int enabledComponentCount() { return nenabledComponentCount(address()); }
     /** @return a {@link IntBuffer} view of the data pointed to by the {@code enabledComponents} field. */
-    @NativeType("XrSpatialComponentTypeEXT const *")
-    public IntBuffer enabledComponents() { return nenabledComponents(address()); }
+    public @NativeType("XrSpatialComponentTypeEXT const *") IntBuffer enabledComponents() { return nenabledComponents(address()); }
     /** @return the value of the {@code imageTrackingDatabaseCount} field. */
-    @NativeType("uint32_t")
-    public int imageTrackingDatabaseCount() { return nimageTrackingDatabaseCount(address()); }
+    public @NativeType("uint32_t") int imageTrackingDatabaseCount() { return nimageTrackingDatabaseCount(address()); }
     /** @return a {@link PointerBuffer} view of the data pointed to by the {@code imageTrackingDatabases} field. */
-    @NativeType("XrSpatialImageTrackingDatabaseEXT const *")
-    public PointerBuffer imageTrackingDatabases() { return nimageTrackingDatabases(address()); }
+    public @NativeType("XrSpatialImageTrackingDatabaseEXT const *") PointerBuffer imageTrackingDatabases() { return nimageTrackingDatabases(address()); }
 
     /** Sets the specified value to the {@code type} field. */
     public XrSpatialCapabilityConfigurationImageTrackingEXT type(@NativeType("XrStructureType") int value) { ntype(address(), value); return this; }
@@ -139,7 +132,6 @@ public class XrSpatialCapabilityConfigurationImageTrackingEXT extends Struct<XrS
         capability(capability);
         enabledComponents(enabledComponents);
         imageTrackingDatabases(imageTrackingDatabases);
-
         return this;
     }
 
@@ -169,7 +161,7 @@ public class XrSpatialCapabilityConfigurationImageTrackingEXT extends Struct<XrS
 
     /** Returns a new {@code XrSpatialCapabilityConfigurationImageTrackingEXT} instance allocated with {@link BufferUtils}. */
     public static XrSpatialCapabilityConfigurationImageTrackingEXT create() {
-        ByteBuffer container = BufferUtils.createByteBuffer(SIZEOF);
+        var container = BufferUtils.createByteBuffer(SIZEOF);
         return new XrSpatialCapabilityConfigurationImageTrackingEXT(memAddress(container), container);
     }
 
@@ -212,7 +204,7 @@ public class XrSpatialCapabilityConfigurationImageTrackingEXT extends Struct<XrS
      * @param capacity the buffer capacity
      */
     public static XrSpatialCapabilityConfigurationImageTrackingEXT.Buffer create(int capacity) {
-        ByteBuffer container = __create(capacity, SIZEOF);
+        var container = __create(capacity, SIZEOF);
         return new Buffer(memAddress(container), container, -1, 0, capacity, capacity);
     }
 
@@ -276,17 +268,17 @@ public class XrSpatialCapabilityConfigurationImageTrackingEXT extends Struct<XrS
 
     // -----------------------------------
 
-    /** Unsafe version of {@link #type}. */
+    /** Unsafe version of {@link #type() type}. */
     public static int ntype(long struct) { return memGetInt(struct + XrSpatialCapabilityConfigurationImageTrackingEXT.TYPE); }
-    /** Unsafe version of {@link #next}. */
+    /** Unsafe version of {@link #next() next}. */
     public static long nnext(long struct) { return memGetAddress(struct + XrSpatialCapabilityConfigurationImageTrackingEXT.NEXT); }
-    /** Unsafe version of {@link #capability}. */
+    /** Unsafe version of {@link #capability() capability}. */
     public static int ncapability(long struct) { return memGetInt(struct + XrSpatialCapabilityConfigurationImageTrackingEXT.CAPABILITY); }
-    /** Unsafe version of {@link #enabledComponentCount}. */
+    /** Unsafe version of {@link #enabledComponentCount() enabledComponentCount}. */
     public static int nenabledComponentCount(long struct) { return memGetInt(struct + XrSpatialCapabilityConfigurationImageTrackingEXT.ENABLEDCOMPONENTCOUNT); }
     /** Unsafe version of {@link #enabledComponents() enabledComponents}. */
     public static IntBuffer nenabledComponents(long struct) { return memIntBuffer(memGetAddress(struct + XrSpatialCapabilityConfigurationImageTrackingEXT.ENABLEDCOMPONENTS), nenabledComponentCount(struct)); }
-    /** Unsafe version of {@link #imageTrackingDatabaseCount}. */
+    /** Unsafe version of {@link #imageTrackingDatabaseCount() imageTrackingDatabaseCount}. */
     public static int nimageTrackingDatabaseCount(long struct) { return memGetInt(struct + XrSpatialCapabilityConfigurationImageTrackingEXT.IMAGETRACKINGDATABASECOUNT); }
     /** Unsafe version of {@link #imageTrackingDatabases() imageTrackingDatabases}. */
     public static PointerBuffer nimageTrackingDatabases(long struct) { return memPointerBuffer(memGetAddress(struct + XrSpatialCapabilityConfigurationImageTrackingEXT.IMAGETRACKINGDATABASES), nimageTrackingDatabaseCount(struct)); }
@@ -300,11 +292,17 @@ public class XrSpatialCapabilityConfigurationImageTrackingEXT extends Struct<XrS
     /** Sets the specified value to the {@code enabledComponentCount} field of the specified {@code struct}. */
     public static void nenabledComponentCount(long struct, int value) { memPutInt(struct + XrSpatialCapabilityConfigurationImageTrackingEXT.ENABLEDCOMPONENTCOUNT, value); }
     /** Unsafe version of {@link #enabledComponents(IntBuffer) enabledComponents}. */
-    public static void nenabledComponents(long struct, IntBuffer value) { memPutAddress(struct + XrSpatialCapabilityConfigurationImageTrackingEXT.ENABLEDCOMPONENTS, memAddress(value)); nenabledComponentCount(struct, value.remaining()); }
+    public static void nenabledComponents(long struct, IntBuffer value) {
+        memPutAddress(struct + XrSpatialCapabilityConfigurationImageTrackingEXT.ENABLEDCOMPONENTS, memAddress(value));
+        nenabledComponentCount(struct, value.remaining());
+    }
     /** Sets the specified value to the {@code imageTrackingDatabaseCount} field of the specified {@code struct}. */
     public static void nimageTrackingDatabaseCount(long struct, int value) { memPutInt(struct + XrSpatialCapabilityConfigurationImageTrackingEXT.IMAGETRACKINGDATABASECOUNT, value); }
     /** Unsafe version of {@link #imageTrackingDatabases(PointerBuffer) imageTrackingDatabases}. */
-    public static void nimageTrackingDatabases(long struct, PointerBuffer value) { memPutAddress(struct + XrSpatialCapabilityConfigurationImageTrackingEXT.IMAGETRACKINGDATABASES, memAddress(value)); nimageTrackingDatabaseCount(struct, value.remaining()); }
+    public static void nimageTrackingDatabases(long struct, PointerBuffer value) {
+        memPutAddress(struct + XrSpatialCapabilityConfigurationImageTrackingEXT.IMAGETRACKINGDATABASES, memAddress(value));
+        nimageTrackingDatabaseCount(struct, value.remaining());
+    }
 
     /**
      * Validates pointer members that should not be {@code NULL}.
@@ -360,26 +358,19 @@ public class XrSpatialCapabilityConfigurationImageTrackingEXT extends Struct<XrS
         }
 
         /** @return the value of the {@code type} field. */
-        @NativeType("XrStructureType")
-        public int type() { return XrSpatialCapabilityConfigurationImageTrackingEXT.ntype(address()); }
+        public @NativeType("XrStructureType") int type() { return XrSpatialCapabilityConfigurationImageTrackingEXT.ntype(address()); }
         /** @return the value of the {@code next} field. */
-        @NativeType("void const *")
-        public long next() { return XrSpatialCapabilityConfigurationImageTrackingEXT.nnext(address()); }
+        public @NativeType("void const *") long next() { return XrSpatialCapabilityConfigurationImageTrackingEXT.nnext(address()); }
         /** @return the value of the {@code capability} field. */
-        @NativeType("XrSpatialCapabilityEXT")
-        public int capability() { return XrSpatialCapabilityConfigurationImageTrackingEXT.ncapability(address()); }
+        public @NativeType("XrSpatialCapabilityEXT") int capability() { return XrSpatialCapabilityConfigurationImageTrackingEXT.ncapability(address()); }
         /** @return the value of the {@code enabledComponentCount} field. */
-        @NativeType("uint32_t")
-        public int enabledComponentCount() { return XrSpatialCapabilityConfigurationImageTrackingEXT.nenabledComponentCount(address()); }
+        public @NativeType("uint32_t") int enabledComponentCount() { return XrSpatialCapabilityConfigurationImageTrackingEXT.nenabledComponentCount(address()); }
         /** @return a {@link IntBuffer} view of the data pointed to by the {@code enabledComponents} field. */
-        @NativeType("XrSpatialComponentTypeEXT const *")
-        public IntBuffer enabledComponents() { return XrSpatialCapabilityConfigurationImageTrackingEXT.nenabledComponents(address()); }
+        public @NativeType("XrSpatialComponentTypeEXT const *") IntBuffer enabledComponents() { return XrSpatialCapabilityConfigurationImageTrackingEXT.nenabledComponents(address()); }
         /** @return the value of the {@code imageTrackingDatabaseCount} field. */
-        @NativeType("uint32_t")
-        public int imageTrackingDatabaseCount() { return XrSpatialCapabilityConfigurationImageTrackingEXT.nimageTrackingDatabaseCount(address()); }
+        public @NativeType("uint32_t") int imageTrackingDatabaseCount() { return XrSpatialCapabilityConfigurationImageTrackingEXT.nimageTrackingDatabaseCount(address()); }
         /** @return a {@link PointerBuffer} view of the data pointed to by the {@code imageTrackingDatabases} field. */
-        @NativeType("XrSpatialImageTrackingDatabaseEXT const *")
-        public PointerBuffer imageTrackingDatabases() { return XrSpatialCapabilityConfigurationImageTrackingEXT.nimageTrackingDatabases(address()); }
+        public @NativeType("XrSpatialImageTrackingDatabaseEXT const *") PointerBuffer imageTrackingDatabases() { return XrSpatialCapabilityConfigurationImageTrackingEXT.nimageTrackingDatabases(address()); }
 
         /** Sets the specified value to the {@code type} field. */
         public XrSpatialCapabilityConfigurationImageTrackingEXT.Buffer type(@NativeType("XrStructureType") int value) { XrSpatialCapabilityConfigurationImageTrackingEXT.ntype(address(), value); return this; }

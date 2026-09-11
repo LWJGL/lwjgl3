@@ -10,7 +10,6 @@ import java.nio.*;
 import org.lwjgl.system.*;
 
 import static org.lwjgl.system.Checks.*;
-import static org.lwjgl.system.JNI.*;
 import static org.lwjgl.system.MemoryStack.*;
 import static org.lwjgl.system.MemoryUtil.*;
 
@@ -186,11 +185,11 @@ public class NVGPUShader5 {
     }
 
     /** {@code void glGetUniformi64vNV(GLuint program, GLint location, GLint64 * params)} */
-    @NativeType("void")
-    public static long glGetUniformi64NV(@NativeType("GLuint") int program, @NativeType("GLint") int location) {
-        MemoryStack stack = stackGet(); int stackPointer = stack.getPointer();
+    public static @NativeType("void") long glGetUniformi64NV(@NativeType("GLuint") int program, @NativeType("GLint") int location) {
+        var stack = stackGet();
+        var stackPointer = stack.getPointer();
         try {
-            LongBuffer params = stack.callocLong(1);
+            var params = stack.callocLong(1);
             nglGetUniformi64vNV(program, location, memAddress(params));
             return params.get(0);
         } finally {
@@ -212,11 +211,11 @@ public class NVGPUShader5 {
     }
 
     /** {@code void glGetUniformui64vNV(GLuint program, GLint location, GLint64 * params)} */
-    @NativeType("void")
-    public static long glGetUniformui64NV(@NativeType("GLuint") int program, @NativeType("GLint") int location) {
-        MemoryStack stack = stackGet(); int stackPointer = stack.getPointer();
+    public static @NativeType("void") long glGetUniformui64NV(@NativeType("GLuint") int program, @NativeType("GLint") int location) {
+        var stack = stackGet();
+        var stackPointer = stack.getPointer();
         try {
-            LongBuffer params = stack.callocLong(1);
+            var params = stack.callocLong(1);
             nglGetUniformui64vNV(program, location, memAddress(params));
             return params.get(0);
         } finally {
@@ -342,170 +341,6 @@ public class NVGPUShader5 {
     /** {@code void glProgramUniform4ui64vNV(GLuint program, GLint location, GLsizei count, GLuint64 const * value)} */
     public static void glProgramUniform4ui64vNV(@NativeType("GLuint") int program, @NativeType("GLint") int location, @NativeType("GLuint64 const *") LongBuffer value) {
         nglProgramUniform4ui64vNV(program, location, value.remaining() >> 2, memAddress(value));
-    }
-
-    /** {@code void glUniform1i64vNV(GLint location, GLsizei count, GLint64 const * value)} */
-    public static void glUniform1i64vNV(@NativeType("GLint") int location, @NativeType("GLint64 const *") long[] value) {
-        long __functionAddress = GLES.getICD().glUniform1i64vNV;
-        if (CHECKS) {
-            check(__functionAddress);
-        }
-        callPV(location, value.length, value, __functionAddress);
-    }
-
-    /** {@code void glUniform2i64vNV(GLint location, GLsizei count, GLint64 const * value)} */
-    public static void glUniform2i64vNV(@NativeType("GLint") int location, @NativeType("GLint64 const *") long[] value) {
-        long __functionAddress = GLES.getICD().glUniform2i64vNV;
-        if (CHECKS) {
-            check(__functionAddress);
-        }
-        callPV(location, value.length >> 1, value, __functionAddress);
-    }
-
-    /** {@code void glUniform3i64vNV(GLint location, GLsizei count, GLint64 const * value)} */
-    public static void glUniform3i64vNV(@NativeType("GLint") int location, @NativeType("GLint64 const *") long[] value) {
-        long __functionAddress = GLES.getICD().glUniform3i64vNV;
-        if (CHECKS) {
-            check(__functionAddress);
-        }
-        callPV(location, value.length / 3, value, __functionAddress);
-    }
-
-    /** {@code void glUniform4i64vNV(GLint location, GLsizei count, GLint64 const * value)} */
-    public static void glUniform4i64vNV(@NativeType("GLint") int location, @NativeType("GLint64 const *") long[] value) {
-        long __functionAddress = GLES.getICD().glUniform4i64vNV;
-        if (CHECKS) {
-            check(__functionAddress);
-        }
-        callPV(location, value.length >> 2, value, __functionAddress);
-    }
-
-    /** {@code void glUniform1ui64vNV(GLint location, GLsizei count, GLuint64 const * value)} */
-    public static void glUniform1ui64vNV(@NativeType("GLint") int location, @NativeType("GLuint64 const *") long[] value) {
-        long __functionAddress = GLES.getICD().glUniform1ui64vNV;
-        if (CHECKS) {
-            check(__functionAddress);
-        }
-        callPV(location, value.length, value, __functionAddress);
-    }
-
-    /** {@code void glUniform2ui64vNV(GLint location, GLsizei count, GLuint64 * value)} */
-    public static void glUniform2ui64vNV(@NativeType("GLint") int location, @NativeType("GLuint64 *") long[] value) {
-        long __functionAddress = GLES.getICD().glUniform2ui64vNV;
-        if (CHECKS) {
-            check(__functionAddress);
-        }
-        callPV(location, value.length >> 1, value, __functionAddress);
-    }
-
-    /** {@code void glUniform3ui64vNV(GLint location, GLsizei count, GLuint64 const * value)} */
-    public static void glUniform3ui64vNV(@NativeType("GLint") int location, @NativeType("GLuint64 const *") long[] value) {
-        long __functionAddress = GLES.getICD().glUniform3ui64vNV;
-        if (CHECKS) {
-            check(__functionAddress);
-        }
-        callPV(location, value.length / 3, value, __functionAddress);
-    }
-
-    /** {@code void glUniform4ui64vNV(GLint location, GLsizei count, GLuint64 const * value)} */
-    public static void glUniform4ui64vNV(@NativeType("GLint") int location, @NativeType("GLuint64 const *") long[] value) {
-        long __functionAddress = GLES.getICD().glUniform4ui64vNV;
-        if (CHECKS) {
-            check(__functionAddress);
-        }
-        callPV(location, value.length >> 2, value, __functionAddress);
-    }
-
-    /** {@code void glGetUniformi64vNV(GLuint program, GLint location, GLint64 * params)} */
-    public static void glGetUniformi64vNV(@NativeType("GLuint") int program, @NativeType("GLint") int location, @NativeType("GLint64 *") long[] params) {
-        long __functionAddress = GLES.getICD().glGetUniformi64vNV;
-        if (CHECKS) {
-            check(__functionAddress);
-            check(params, 1);
-        }
-        callPV(program, location, params, __functionAddress);
-    }
-
-    /** {@code void glGetUniformui64vNV(GLuint program, GLint location, GLint64 * params)} */
-    public static void glGetUniformui64vNV(@NativeType("GLuint") int program, @NativeType("GLint") int location, @NativeType("GLint64 *") long[] params) {
-        long __functionAddress = GLES.getICD().glGetUniformui64vNV;
-        if (CHECKS) {
-            check(__functionAddress);
-            check(params, 1);
-        }
-        callPV(program, location, params, __functionAddress);
-    }
-
-    /** {@code void glProgramUniform1i64vNV(GLuint program, GLint location, GLsizei count, GLint64 const * value)} */
-    public static void glProgramUniform1i64vNV(@NativeType("GLuint") int program, @NativeType("GLint") int location, @NativeType("GLint64 const *") long[] value) {
-        long __functionAddress = GLES.getICD().glProgramUniform1i64vNV;
-        if (CHECKS) {
-            check(__functionAddress);
-        }
-        callPV(program, location, value.length, value, __functionAddress);
-    }
-
-    /** {@code void glProgramUniform2i64vNV(GLuint program, GLint location, GLsizei count, GLint64 const * value)} */
-    public static void glProgramUniform2i64vNV(@NativeType("GLuint") int program, @NativeType("GLint") int location, @NativeType("GLint64 const *") long[] value) {
-        long __functionAddress = GLES.getICD().glProgramUniform2i64vNV;
-        if (CHECKS) {
-            check(__functionAddress);
-        }
-        callPV(program, location, value.length >> 1, value, __functionAddress);
-    }
-
-    /** {@code void glProgramUniform3i64vNV(GLuint program, GLint location, GLsizei count, GLint64 const * value)} */
-    public static void glProgramUniform3i64vNV(@NativeType("GLuint") int program, @NativeType("GLint") int location, @NativeType("GLint64 const *") long[] value) {
-        long __functionAddress = GLES.getICD().glProgramUniform3i64vNV;
-        if (CHECKS) {
-            check(__functionAddress);
-        }
-        callPV(program, location, value.length / 3, value, __functionAddress);
-    }
-
-    /** {@code void glProgramUniform4i64vNV(GLuint program, GLint location, GLsizei count, GLint64 const * value)} */
-    public static void glProgramUniform4i64vNV(@NativeType("GLuint") int program, @NativeType("GLint") int location, @NativeType("GLint64 const *") long[] value) {
-        long __functionAddress = GLES.getICD().glProgramUniform4i64vNV;
-        if (CHECKS) {
-            check(__functionAddress);
-        }
-        callPV(program, location, value.length >> 2, value, __functionAddress);
-    }
-
-    /** {@code void glProgramUniform1ui64vNV(GLuint program, GLint location, GLsizei count, GLuint64 const * value)} */
-    public static void glProgramUniform1ui64vNV(@NativeType("GLuint") int program, @NativeType("GLint") int location, @NativeType("GLuint64 const *") long[] value) {
-        long __functionAddress = GLES.getICD().glProgramUniform1ui64vNV;
-        if (CHECKS) {
-            check(__functionAddress);
-        }
-        callPV(program, location, value.length, value, __functionAddress);
-    }
-
-    /** {@code void glProgramUniform2ui64vNV(GLuint program, GLint location, GLsizei count, GLuint64 const * value)} */
-    public static void glProgramUniform2ui64vNV(@NativeType("GLuint") int program, @NativeType("GLint") int location, @NativeType("GLuint64 const *") long[] value) {
-        long __functionAddress = GLES.getICD().glProgramUniform2ui64vNV;
-        if (CHECKS) {
-            check(__functionAddress);
-        }
-        callPV(program, location, value.length >> 1, value, __functionAddress);
-    }
-
-    /** {@code void glProgramUniform3ui64vNV(GLuint program, GLint location, GLsizei count, GLuint64 const * value)} */
-    public static void glProgramUniform3ui64vNV(@NativeType("GLuint") int program, @NativeType("GLint") int location, @NativeType("GLuint64 const *") long[] value) {
-        long __functionAddress = GLES.getICD().glProgramUniform3ui64vNV;
-        if (CHECKS) {
-            check(__functionAddress);
-        }
-        callPV(program, location, value.length / 3, value, __functionAddress);
-    }
-
-    /** {@code void glProgramUniform4ui64vNV(GLuint program, GLint location, GLsizei count, GLuint64 const * value)} */
-    public static void glProgramUniform4ui64vNV(@NativeType("GLuint") int program, @NativeType("GLint") int location, @NativeType("GLuint64 const *") long[] value) {
-        long __functionAddress = GLES.getICD().glProgramUniform4ui64vNV;
-        if (CHECKS) {
-            check(__functionAddress);
-        }
-        callPV(program, location, value.length >> 2, value, __functionAddress);
     }
 
 }

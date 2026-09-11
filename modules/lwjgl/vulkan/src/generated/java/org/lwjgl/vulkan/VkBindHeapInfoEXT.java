@@ -13,7 +13,6 @@ import org.lwjgl.*;
 import org.lwjgl.system.*;
 
 import static org.lwjgl.system.MemoryUtil.*;
-import static org.lwjgl.system.MemoryStack.*;
 
 /**
  * <pre><code>
@@ -44,7 +43,7 @@ public class VkBindHeapInfoEXT extends Struct<VkBindHeapInfoEXT> implements Nati
     static {
         VkDeviceAddressRangeEXT.createSafe(NULL);
 
-        Layout layout = __struct(
+        var layout = __struct(
             __member(4),
             __member(POINTER_SIZE),
             __member(VkDeviceAddressRangeEXT.SIZEOF, VkDeviceAddressRangeEXT.ALIGNOF),
@@ -78,26 +77,23 @@ public class VkBindHeapInfoEXT extends Struct<VkBindHeapInfoEXT> implements Nati
      * <p>The created instance holds a strong reference to the container object.</p>
      */
     public VkBindHeapInfoEXT(ByteBuffer container) {
-        super(memAddress(container), __checkContainer(container, SIZEOF));
+        __checkContainer(container, SIZEOF);
+        super(memAddress(container), container);
     }
 
     @Override
     public int sizeof() { return SIZEOF; }
 
     /** @return the value of the {@code sType} field. */
-    @NativeType("VkStructureType")
-    public int sType() { return nsType(address()); }
+    public @NativeType("VkStructureType") int sType() { return nsType(address()); }
     /** @return the value of the {@code pNext} field. */
-    @NativeType("void const *")
-    public long pNext() { return npNext(address()); }
+    public @NativeType("void const *") long pNext() { return npNext(address()); }
     /** @return a {@link VkDeviceAddressRangeEXT} view of the {@code heapRange} field. */
     public VkDeviceAddressRangeEXT heapRange() { return nheapRange(address()); }
     /** @return the value of the {@code reservedRangeOffset} field. */
-    @NativeType("VkDeviceSize")
-    public long reservedRangeOffset() { return nreservedRangeOffset(address()); }
+    public @NativeType("VkDeviceSize") long reservedRangeOffset() { return nreservedRangeOffset(address()); }
     /** @return the value of the {@code reservedRangeSize} field. */
-    @NativeType("VkDeviceSize")
-    public long reservedRangeSize() { return nreservedRangeSize(address()); }
+    public @NativeType("VkDeviceSize") long reservedRangeSize() { return nreservedRangeSize(address()); }
 
     /** Sets the specified value to the {@code sType} field. */
     public VkBindHeapInfoEXT sType(@NativeType("VkStructureType") int value) { nsType(address(), value); return this; }
@@ -127,7 +123,6 @@ public class VkBindHeapInfoEXT extends Struct<VkBindHeapInfoEXT> implements Nati
         heapRange(heapRange);
         reservedRangeOffset(reservedRangeOffset);
         reservedRangeSize(reservedRangeSize);
-
         return this;
     }
 
@@ -157,7 +152,7 @@ public class VkBindHeapInfoEXT extends Struct<VkBindHeapInfoEXT> implements Nati
 
     /** Returns a new {@code VkBindHeapInfoEXT} instance allocated with {@link BufferUtils}. */
     public static VkBindHeapInfoEXT create() {
-        ByteBuffer container = BufferUtils.createByteBuffer(SIZEOF);
+        var container = BufferUtils.createByteBuffer(SIZEOF);
         return new VkBindHeapInfoEXT(memAddress(container), container);
     }
 
@@ -195,7 +190,7 @@ public class VkBindHeapInfoEXT extends Struct<VkBindHeapInfoEXT> implements Nati
      * @param capacity the buffer capacity
      */
     public static VkBindHeapInfoEXT.Buffer create(int capacity) {
-        ByteBuffer container = __create(capacity, SIZEOF);
+        var container = __create(capacity, SIZEOF);
         return new Buffer(memAddress(container), container, -1, 0, capacity, capacity);
     }
 
@@ -254,15 +249,15 @@ public class VkBindHeapInfoEXT extends Struct<VkBindHeapInfoEXT> implements Nati
 
     // -----------------------------------
 
-    /** Unsafe version of {@link #sType}. */
+    /** Unsafe version of {@link #sType() sType}. */
     public static int nsType(long struct) { return memGetInt(struct + VkBindHeapInfoEXT.STYPE); }
-    /** Unsafe version of {@link #pNext}. */
+    /** Unsafe version of {@link #pNext() pNext}. */
     public static long npNext(long struct) { return memGetAddress(struct + VkBindHeapInfoEXT.PNEXT); }
-    /** Unsafe version of {@link #heapRange}. */
+    /** Unsafe version of {@link #heapRange() heapRange}. */
     public static VkDeviceAddressRangeEXT nheapRange(long struct) { return VkDeviceAddressRangeEXT.create(struct + VkBindHeapInfoEXT.HEAPRANGE); }
-    /** Unsafe version of {@link #reservedRangeOffset}. */
+    /** Unsafe version of {@link #reservedRangeOffset() reservedRangeOffset}. */
     public static long nreservedRangeOffset(long struct) { return memGetLong(struct + VkBindHeapInfoEXT.RESERVEDRANGEOFFSET); }
-    /** Unsafe version of {@link #reservedRangeSize}. */
+    /** Unsafe version of {@link #reservedRangeSize() reservedRangeSize}. */
     public static long nreservedRangeSize(long struct) { return memGetLong(struct + VkBindHeapInfoEXT.RESERVEDRANGESIZE); }
 
     /** Unsafe version of {@link #sType(int) sType}. */
@@ -320,19 +315,15 @@ public class VkBindHeapInfoEXT extends Struct<VkBindHeapInfoEXT> implements Nati
         }
 
         /** @return the value of the {@code sType} field. */
-        @NativeType("VkStructureType")
-        public int sType() { return VkBindHeapInfoEXT.nsType(address()); }
+        public @NativeType("VkStructureType") int sType() { return VkBindHeapInfoEXT.nsType(address()); }
         /** @return the value of the {@code pNext} field. */
-        @NativeType("void const *")
-        public long pNext() { return VkBindHeapInfoEXT.npNext(address()); }
+        public @NativeType("void const *") long pNext() { return VkBindHeapInfoEXT.npNext(address()); }
         /** @return a {@link VkDeviceAddressRangeEXT} view of the {@code heapRange} field. */
         public VkDeviceAddressRangeEXT heapRange() { return VkBindHeapInfoEXT.nheapRange(address()); }
         /** @return the value of the {@code reservedRangeOffset} field. */
-        @NativeType("VkDeviceSize")
-        public long reservedRangeOffset() { return VkBindHeapInfoEXT.nreservedRangeOffset(address()); }
+        public @NativeType("VkDeviceSize") long reservedRangeOffset() { return VkBindHeapInfoEXT.nreservedRangeOffset(address()); }
         /** @return the value of the {@code reservedRangeSize} field. */
-        @NativeType("VkDeviceSize")
-        public long reservedRangeSize() { return VkBindHeapInfoEXT.nreservedRangeSize(address()); }
+        public @NativeType("VkDeviceSize") long reservedRangeSize() { return VkBindHeapInfoEXT.nreservedRangeSize(address()); }
 
         /** Sets the specified value to the {@code sType} field. */
         public VkBindHeapInfoEXT.Buffer sType(@NativeType("VkStructureType") int value) { VkBindHeapInfoEXT.nsType(address(), value); return this; }

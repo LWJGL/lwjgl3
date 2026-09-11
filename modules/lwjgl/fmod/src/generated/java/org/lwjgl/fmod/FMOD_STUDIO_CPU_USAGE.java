@@ -13,7 +13,6 @@ import org.lwjgl.*;
 import org.lwjgl.system.*;
 
 import static org.lwjgl.system.MemoryUtil.*;
-import static org.lwjgl.system.MemoryStack.*;
 
 /**
  * <pre>{@code
@@ -34,7 +33,7 @@ public class FMOD_STUDIO_CPU_USAGE extends Struct<FMOD_STUDIO_CPU_USAGE> impleme
         UPDATE;
 
     static {
-        Layout layout = __struct(
+        var layout = __struct(
             __member(4)
         );
 
@@ -60,7 +59,8 @@ public class FMOD_STUDIO_CPU_USAGE extends Struct<FMOD_STUDIO_CPU_USAGE> impleme
      * <p>The created instance holds a strong reference to the container object.</p>
      */
     public FMOD_STUDIO_CPU_USAGE(ByteBuffer container) {
-        super(memAddress(container), __checkContainer(container, SIZEOF));
+        __checkContainer(container, SIZEOF);
+        super(memAddress(container), container);
     }
 
     @Override
@@ -98,7 +98,7 @@ public class FMOD_STUDIO_CPU_USAGE extends Struct<FMOD_STUDIO_CPU_USAGE> impleme
 
     /** Returns a new {@code FMOD_STUDIO_CPU_USAGE} instance allocated with {@link BufferUtils}. */
     public static FMOD_STUDIO_CPU_USAGE create() {
-        ByteBuffer container = BufferUtils.createByteBuffer(SIZEOF);
+        var container = BufferUtils.createByteBuffer(SIZEOF);
         return new FMOD_STUDIO_CPU_USAGE(memAddress(container), container);
     }
 
@@ -136,7 +136,7 @@ public class FMOD_STUDIO_CPU_USAGE extends Struct<FMOD_STUDIO_CPU_USAGE> impleme
      * @param capacity the buffer capacity
      */
     public static FMOD_STUDIO_CPU_USAGE.Buffer create(int capacity) {
-        ByteBuffer container = __create(capacity, SIZEOF);
+        var container = __create(capacity, SIZEOF);
         return new Buffer(memAddress(container), container, -1, 0, capacity, capacity);
     }
 
@@ -195,7 +195,7 @@ public class FMOD_STUDIO_CPU_USAGE extends Struct<FMOD_STUDIO_CPU_USAGE> impleme
 
     // -----------------------------------
 
-    /** Unsafe version of {@link #update}. */
+    /** Unsafe version of {@link #update() update}. */
     public static float nupdate(long struct) { return memGetFloat(struct + FMOD_STUDIO_CPU_USAGE.UPDATE); }
 
     /** Unsafe version of {@link #update(float) update}. */

@@ -8,41 +8,31 @@ package org.lwjgl.vulkan;
 import org.jspecify.annotations.*;
 
 import org.lwjgl.system.*;
+import org.lwjgl.system.ffm.*;
 
 import static org.lwjgl.system.MemoryUtil.*;
+import static org.lwjgl.system.ffm.FFM.*;
 
 /** Callback function: {@link #invoke PFN_vkInternalFreeNotification} */
-public abstract class VkInternalFreeNotification extends Callback implements VkInternalFreeNotificationI {
+@FunctionalInterface
+@NativeType("PFN_vkInternalFreeNotification")
+public interface VkInternalFreeNotification extends Callback {
 
-    /**
-     * Creates a {@code VkInternalFreeNotification} instance from the specified function pointer.
-     *
-     * @return the new {@code VkInternalFreeNotification}
-     */
-    public static VkInternalFreeNotification create(long functionPointer) { return create(Callback.get(functionPointer), functionPointer); }
+    UpcallBinder<VkInternalFreeNotification> $ = ffmUpcall(VkInternalFreeNotification.class, VK.LazyInit.BINDER_CONFIG);
+
+    @Override
+    default UpcallBinder<VkInternalFreeNotification> binder() { return $; }
+
+    /** Creates a {@code VkInternalFreeNotification} instance from the specified function pointer. */
+    static VkInternalFreeNotification create(long functionPointer) { return $.container(Upcalls.get(functionPointer), functionPointer); }
 
     /** Like {@link #create(long) create}, but returns {@code null} if {@code functionPointer} is {@code NULL}. */
-    public static @Nullable VkInternalFreeNotification createSafe(long functionPointer) { return functionPointer == NULL ? null : create(functionPointer); }
+    static @Nullable VkInternalFreeNotification createSafe(long functionPointer) { return functionPointer == NULL ? null : create(functionPointer); }
 
-    /** Creates a {@code VkInternalFreeNotification} instance that delegates to the specified {@code VkInternalFreeNotificationI} instance. */
-    public static VkInternalFreeNotification create(VkInternalFreeNotificationI instance) { return create(instance, instance.address()); }
+    /** Creates a {@code VkInternalFreeNotification} instance that delegates to the specified callback. */
+    static VkInternalFreeNotification create(VkInternalFreeNotification instance) { return $.container(instance, instance.address()); }
 
-    private static VkInternalFreeNotification create(VkInternalFreeNotificationI instance, long functionPointer) {
-        return instance instanceof VkInternalFreeNotification
-            ? (VkInternalFreeNotification)instance
-            : new VkInternalFreeNotification(functionPointer) {
-                @Override public void invoke(long pUserData, long size, int allocationType, int allocationScope) {
-                    instance.invoke(pUserData, size, allocationType, allocationScope);
-                }
-            };
-    }
-
-    protected VkInternalFreeNotification() {
-        super(DESCRIPTOR);
-    }
-
-    VkInternalFreeNotification(long functionPointer) {
-        super(functionPointer);
-    }
+    /** {@code void (* PFN_vkInternalFreeNotification) (void * pUserData, size_t size, VkInternalAllocationType allocationType, VkSystemAllocationScope allocationScope)} */
+    void invoke(@FFMPointer @NativeType("void *") long pUserData, @FFMPointer @NativeType("size_t") long size, @NativeType("VkInternalAllocationType") int allocationType, @NativeType("VkSystemAllocationScope") int allocationScope);
 
 }

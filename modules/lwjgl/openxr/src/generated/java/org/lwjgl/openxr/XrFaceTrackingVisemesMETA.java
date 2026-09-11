@@ -12,11 +12,9 @@ import java.nio.*;
 import org.lwjgl.*;
 import org.lwjgl.system.*;
 
+import static org.lwjgl.openxr.METAFaceTrackingVisemes.*;
 import static org.lwjgl.system.Checks.*;
 import static org.lwjgl.system.MemoryUtil.*;
-import static org.lwjgl.system.MemoryStack.*;
-
-import static org.lwjgl.openxr.METAFaceTrackingVisemes.*;
 
 /**
  * <pre>{@code
@@ -43,7 +41,7 @@ public class XrFaceTrackingVisemesMETA extends Struct<XrFaceTrackingVisemesMETA>
         VISEMES;
 
     static {
-        Layout layout = __struct(
+        var layout = __struct(
             __member(4),
             __member(POINTER_SIZE),
             __member(4),
@@ -75,24 +73,21 @@ public class XrFaceTrackingVisemesMETA extends Struct<XrFaceTrackingVisemesMETA>
      * <p>The created instance holds a strong reference to the container object.</p>
      */
     public XrFaceTrackingVisemesMETA(ByteBuffer container) {
-        super(memAddress(container), __checkContainer(container, SIZEOF));
+        __checkContainer(container, SIZEOF);
+        super(memAddress(container), container);
     }
 
     @Override
     public int sizeof() { return SIZEOF; }
 
     /** @return the value of the {@code type} field. */
-    @NativeType("XrStructureType")
-    public int type() { return ntype(address()); }
+    public @NativeType("XrStructureType") int type() { return ntype(address()); }
     /** @return the value of the {@code next} field. */
-    @NativeType("void const *")
-    public long next() { return nnext(address()); }
+    public @NativeType("void const *") long next() { return nnext(address()); }
     /** @return the value of the {@code isValid} field. */
-    @NativeType("XrBool32")
-    public boolean isValid() { return nisValid(address()) != 0; }
+    public @NativeType("XrBool32") boolean isValid() { return nisValid(address()) != 0; }
     /** @return a {@link FloatBuffer} view of the {@code visemes} field. */
-    @NativeType("float[XR_FACE_TRACKING_VISEME_COUNT_META]")
-    public FloatBuffer visemes() { return nvisemes(address()); }
+    public @NativeType("float[XR_FACE_TRACKING_VISEME_COUNT_META]") FloatBuffer visemes() { return nvisemes(address()); }
     /** @return the value at the specified index of the {@code visemes} field. */
     public float visemes(int index) { return nvisemes(address(), index); }
 
@@ -120,7 +115,6 @@ public class XrFaceTrackingVisemesMETA extends Struct<XrFaceTrackingVisemesMETA>
         next(next);
         isValid(isValid);
         visemes(visemes);
-
         return this;
     }
 
@@ -150,7 +144,7 @@ public class XrFaceTrackingVisemesMETA extends Struct<XrFaceTrackingVisemesMETA>
 
     /** Returns a new {@code XrFaceTrackingVisemesMETA} instance allocated with {@link BufferUtils}. */
     public static XrFaceTrackingVisemesMETA create() {
-        ByteBuffer container = BufferUtils.createByteBuffer(SIZEOF);
+        var container = BufferUtils.createByteBuffer(SIZEOF);
         return new XrFaceTrackingVisemesMETA(memAddress(container), container);
     }
 
@@ -188,7 +182,7 @@ public class XrFaceTrackingVisemesMETA extends Struct<XrFaceTrackingVisemesMETA>
      * @param capacity the buffer capacity
      */
     public static XrFaceTrackingVisemesMETA.Buffer create(int capacity) {
-        ByteBuffer container = __create(capacity, SIZEOF);
+        var container = __create(capacity, SIZEOF);
         return new Buffer(memAddress(container), container, -1, 0, capacity, capacity);
     }
 
@@ -247,18 +241,16 @@ public class XrFaceTrackingVisemesMETA extends Struct<XrFaceTrackingVisemesMETA>
 
     // -----------------------------------
 
-    /** Unsafe version of {@link #type}. */
+    /** Unsafe version of {@link #type() type}. */
     public static int ntype(long struct) { return memGetInt(struct + XrFaceTrackingVisemesMETA.TYPE); }
-    /** Unsafe version of {@link #next}. */
+    /** Unsafe version of {@link #next() next}. */
     public static long nnext(long struct) { return memGetAddress(struct + XrFaceTrackingVisemesMETA.NEXT); }
-    /** Unsafe version of {@link #isValid}. */
+    /** Unsafe version of {@link #isValid() isValid}. */
     public static int nisValid(long struct) { return memGetInt(struct + XrFaceTrackingVisemesMETA.ISVALID); }
-    /** Unsafe version of {@link #visemes}. */
+    /** Unsafe version of {@link #visemes() visemes}. */
     public static FloatBuffer nvisemes(long struct) { return memFloatBuffer(struct + XrFaceTrackingVisemesMETA.VISEMES, XR_FACE_TRACKING_VISEME_COUNT_META); }
     /** Unsafe version of {@link #visemes(int) visemes}. */
-    public static float nvisemes(long struct, int index) {
-        return memGetFloat(struct + XrFaceTrackingVisemesMETA.VISEMES + check(index, XR_FACE_TRACKING_VISEME_COUNT_META) * 4);
-    }
+    public static float nvisemes(long struct, int index) { return memGetFloat(struct + XrFaceTrackingVisemesMETA.VISEMES + check(index, XR_FACE_TRACKING_VISEME_COUNT_META) * 4); }
 
     /** Unsafe version of {@link #type(int) type}. */
     public static void ntype(long struct, int value) { memPutInt(struct + XrFaceTrackingVisemesMETA.TYPE, value); }
@@ -268,13 +260,13 @@ public class XrFaceTrackingVisemesMETA extends Struct<XrFaceTrackingVisemesMETA>
     public static void nisValid(long struct, int value) { memPutInt(struct + XrFaceTrackingVisemesMETA.ISVALID, value); }
     /** Unsafe version of {@link #visemes(FloatBuffer) visemes}. */
     public static void nvisemes(long struct, FloatBuffer value) {
-        if (CHECKS) { checkGT(value, XR_FACE_TRACKING_VISEME_COUNT_META); }
+        if (CHECKS) {
+            checkGT(value, XR_FACE_TRACKING_VISEME_COUNT_META);
+        }
         memCopy(memAddress(value), struct + XrFaceTrackingVisemesMETA.VISEMES, value.remaining() * 4);
     }
     /** Unsafe version of {@link #visemes(int, float) visemes}. */
-    public static void nvisemes(long struct, int index, float value) {
-        memPutFloat(struct + XrFaceTrackingVisemesMETA.VISEMES + check(index, XR_FACE_TRACKING_VISEME_COUNT_META) * 4, value);
-    }
+    public static void nvisemes(long struct, int index, float value) { memPutFloat(struct + XrFaceTrackingVisemesMETA.VISEMES + check(index, XR_FACE_TRACKING_VISEME_COUNT_META) * 4, value); }
 
     // -----------------------------------
 
@@ -320,17 +312,13 @@ public class XrFaceTrackingVisemesMETA extends Struct<XrFaceTrackingVisemesMETA>
         }
 
         /** @return the value of the {@code type} field. */
-        @NativeType("XrStructureType")
-        public int type() { return XrFaceTrackingVisemesMETA.ntype(address()); }
+        public @NativeType("XrStructureType") int type() { return XrFaceTrackingVisemesMETA.ntype(address()); }
         /** @return the value of the {@code next} field. */
-        @NativeType("void const *")
-        public long next() { return XrFaceTrackingVisemesMETA.nnext(address()); }
+        public @NativeType("void const *") long next() { return XrFaceTrackingVisemesMETA.nnext(address()); }
         /** @return the value of the {@code isValid} field. */
-        @NativeType("XrBool32")
-        public boolean isValid() { return XrFaceTrackingVisemesMETA.nisValid(address()) != 0; }
+        public @NativeType("XrBool32") boolean isValid() { return XrFaceTrackingVisemesMETA.nisValid(address()) != 0; }
         /** @return a {@link FloatBuffer} view of the {@code visemes} field. */
-        @NativeType("float[XR_FACE_TRACKING_VISEME_COUNT_META]")
-        public FloatBuffer visemes() { return XrFaceTrackingVisemesMETA.nvisemes(address()); }
+        public @NativeType("float[XR_FACE_TRACKING_VISEME_COUNT_META]") FloatBuffer visemes() { return XrFaceTrackingVisemesMETA.nvisemes(address()); }
         /** @return the value at the specified index of the {@code visemes} field. */
         public float visemes(int index) { return XrFaceTrackingVisemesMETA.nvisemes(address(), index); }
 

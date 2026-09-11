@@ -14,7 +14,6 @@ import org.lwjgl.system.*;
 
 import static org.lwjgl.system.Checks.*;
 import static org.lwjgl.system.MemoryUtil.*;
-import static org.lwjgl.system.MemoryStack.*;
 
 /**
  * <pre>{@code
@@ -41,7 +40,7 @@ public class VkFrameBoundaryTensorsARM extends Struct<VkFrameBoundaryTensorsARM>
         PTENSORS;
 
     static {
-        Layout layout = __struct(
+        var layout = __struct(
             __member(4),
             __member(POINTER_SIZE),
             __member(4),
@@ -73,24 +72,21 @@ public class VkFrameBoundaryTensorsARM extends Struct<VkFrameBoundaryTensorsARM>
      * <p>The created instance holds a strong reference to the container object.</p>
      */
     public VkFrameBoundaryTensorsARM(ByteBuffer container) {
-        super(memAddress(container), __checkContainer(container, SIZEOF));
+        __checkContainer(container, SIZEOF);
+        super(memAddress(container), container);
     }
 
     @Override
     public int sizeof() { return SIZEOF; }
 
     /** @return the value of the {@code sType} field. */
-    @NativeType("VkStructureType")
-    public int sType() { return nsType(address()); }
+    public @NativeType("VkStructureType") int sType() { return nsType(address()); }
     /** @return the value of the {@code pNext} field. */
-    @NativeType("void const *")
-    public long pNext() { return npNext(address()); }
+    public @NativeType("void const *") long pNext() { return npNext(address()); }
     /** @return the value of the {@code tensorCount} field. */
-    @NativeType("uint32_t")
-    public int tensorCount() { return ntensorCount(address()); }
+    public @NativeType("uint32_t") int tensorCount() { return ntensorCount(address()); }
     /** @return a {@link LongBuffer} view of the data pointed to by the {@code pTensors} field. */
-    @NativeType("VkTensorARM const *")
-    public LongBuffer pTensors() { return npTensors(address()); }
+    public @NativeType("VkTensorARM const *") LongBuffer pTensors() { return npTensors(address()); }
 
     /** Sets the specified value to the {@code sType} field. */
     public VkFrameBoundaryTensorsARM sType(@NativeType("VkStructureType") int value) { nsType(address(), value); return this; }
@@ -110,7 +106,6 @@ public class VkFrameBoundaryTensorsARM extends Struct<VkFrameBoundaryTensorsARM>
         sType(sType);
         pNext(pNext);
         pTensors(pTensors);
-
         return this;
     }
 
@@ -140,7 +135,7 @@ public class VkFrameBoundaryTensorsARM extends Struct<VkFrameBoundaryTensorsARM>
 
     /** Returns a new {@code VkFrameBoundaryTensorsARM} instance allocated with {@link BufferUtils}. */
     public static VkFrameBoundaryTensorsARM create() {
-        ByteBuffer container = BufferUtils.createByteBuffer(SIZEOF);
+        var container = BufferUtils.createByteBuffer(SIZEOF);
         return new VkFrameBoundaryTensorsARM(memAddress(container), container);
     }
 
@@ -178,7 +173,7 @@ public class VkFrameBoundaryTensorsARM extends Struct<VkFrameBoundaryTensorsARM>
      * @param capacity the buffer capacity
      */
     public static VkFrameBoundaryTensorsARM.Buffer create(int capacity) {
-        ByteBuffer container = __create(capacity, SIZEOF);
+        var container = __create(capacity, SIZEOF);
         return new Buffer(memAddress(container), container, -1, 0, capacity, capacity);
     }
 
@@ -237,11 +232,11 @@ public class VkFrameBoundaryTensorsARM extends Struct<VkFrameBoundaryTensorsARM>
 
     // -----------------------------------
 
-    /** Unsafe version of {@link #sType}. */
+    /** Unsafe version of {@link #sType() sType}. */
     public static int nsType(long struct) { return memGetInt(struct + VkFrameBoundaryTensorsARM.STYPE); }
-    /** Unsafe version of {@link #pNext}. */
+    /** Unsafe version of {@link #pNext() pNext}. */
     public static long npNext(long struct) { return memGetAddress(struct + VkFrameBoundaryTensorsARM.PNEXT); }
-    /** Unsafe version of {@link #tensorCount}. */
+    /** Unsafe version of {@link #tensorCount() tensorCount}. */
     public static int ntensorCount(long struct) { return memGetInt(struct + VkFrameBoundaryTensorsARM.TENSORCOUNT); }
     /** Unsafe version of {@link #pTensors() pTensors}. */
     public static LongBuffer npTensors(long struct) { return memLongBuffer(memGetAddress(struct + VkFrameBoundaryTensorsARM.PTENSORS), ntensorCount(struct)); }
@@ -253,7 +248,10 @@ public class VkFrameBoundaryTensorsARM extends Struct<VkFrameBoundaryTensorsARM>
     /** Sets the specified value to the {@code tensorCount} field of the specified {@code struct}. */
     public static void ntensorCount(long struct, int value) { memPutInt(struct + VkFrameBoundaryTensorsARM.TENSORCOUNT, value); }
     /** Unsafe version of {@link #pTensors(LongBuffer) pTensors}. */
-    public static void npTensors(long struct, LongBuffer value) { memPutAddress(struct + VkFrameBoundaryTensorsARM.PTENSORS, memAddress(value)); ntensorCount(struct, value.remaining()); }
+    public static void npTensors(long struct, LongBuffer value) {
+        memPutAddress(struct + VkFrameBoundaryTensorsARM.PTENSORS, memAddress(value));
+        ntensorCount(struct, value.remaining());
+    }
 
     /**
      * Validates pointer members that should not be {@code NULL}.
@@ -308,17 +306,13 @@ public class VkFrameBoundaryTensorsARM extends Struct<VkFrameBoundaryTensorsARM>
         }
 
         /** @return the value of the {@code sType} field. */
-        @NativeType("VkStructureType")
-        public int sType() { return VkFrameBoundaryTensorsARM.nsType(address()); }
+        public @NativeType("VkStructureType") int sType() { return VkFrameBoundaryTensorsARM.nsType(address()); }
         /** @return the value of the {@code pNext} field. */
-        @NativeType("void const *")
-        public long pNext() { return VkFrameBoundaryTensorsARM.npNext(address()); }
+        public @NativeType("void const *") long pNext() { return VkFrameBoundaryTensorsARM.npNext(address()); }
         /** @return the value of the {@code tensorCount} field. */
-        @NativeType("uint32_t")
-        public int tensorCount() { return VkFrameBoundaryTensorsARM.ntensorCount(address()); }
+        public @NativeType("uint32_t") int tensorCount() { return VkFrameBoundaryTensorsARM.ntensorCount(address()); }
         /** @return a {@link LongBuffer} view of the data pointed to by the {@code pTensors} field. */
-        @NativeType("VkTensorARM const *")
-        public LongBuffer pTensors() { return VkFrameBoundaryTensorsARM.npTensors(address()); }
+        public @NativeType("VkTensorARM const *") LongBuffer pTensors() { return VkFrameBoundaryTensorsARM.npTensors(address()); }
 
         /** Sets the specified value to the {@code sType} field. */
         public VkFrameBoundaryTensorsARM.Buffer sType(@NativeType("VkStructureType") int value) { VkFrameBoundaryTensorsARM.nsType(address(), value); return this; }

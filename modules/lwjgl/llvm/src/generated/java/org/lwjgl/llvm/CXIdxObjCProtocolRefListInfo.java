@@ -35,7 +35,7 @@ public class CXIdxObjCProtocolRefListInfo extends Struct<CXIdxObjCProtocolRefLis
         NUMPROTOCOLS;
 
     static {
-        Layout layout = __struct(
+        var layout = __struct(
             __member(POINTER_SIZE),
             __member(4)
         );
@@ -63,18 +63,17 @@ public class CXIdxObjCProtocolRefListInfo extends Struct<CXIdxObjCProtocolRefLis
      * <p>The created instance holds a strong reference to the container object.</p>
      */
     public CXIdxObjCProtocolRefListInfo(ByteBuffer container) {
-        super(memAddress(container), __checkContainer(container, SIZEOF));
+        __checkContainer(container, SIZEOF);
+        super(memAddress(container), container);
     }
 
     @Override
     public int sizeof() { return SIZEOF; }
 
     /** @return a {@link PointerBuffer} view of the data pointed to by the {@code protocols} field. */
-    @NativeType("CXIdxObjCProtocolRefInfo const * const *")
-    public PointerBuffer protocols() { return nprotocols(address()); }
+    public @NativeType("CXIdxObjCProtocolRefInfo const * const *") PointerBuffer protocols() { return nprotocols(address()); }
     /** @return the value of the {@code numProtocols} field. */
-    @NativeType("unsigned")
-    public int numProtocols() { return nnumProtocols(address()); }
+    public @NativeType("unsigned") int numProtocols() { return nnumProtocols(address()); }
 
     // -----------------------------------
 
@@ -107,7 +106,7 @@ public class CXIdxObjCProtocolRefListInfo extends Struct<CXIdxObjCProtocolRefLis
 
     /** Unsafe version of {@link #protocols() protocols}. */
     public static PointerBuffer nprotocols(long struct) { return memPointerBuffer(memGetAddress(struct + CXIdxObjCProtocolRefListInfo.PROTOCOLS), nnumProtocols(struct)); }
-    /** Unsafe version of {@link #numProtocols}. */
+    /** Unsafe version of {@link #numProtocols() numProtocols}. */
     public static int nnumProtocols(long struct) { return memGetInt(struct + CXIdxObjCProtocolRefListInfo.NUMPROTOCOLS); }
 
     // -----------------------------------
@@ -154,11 +153,9 @@ public class CXIdxObjCProtocolRefListInfo extends Struct<CXIdxObjCProtocolRefLis
         }
 
         /** @return a {@link PointerBuffer} view of the data pointed to by the {@code protocols} field. */
-        @NativeType("CXIdxObjCProtocolRefInfo const * const *")
-        public PointerBuffer protocols() { return CXIdxObjCProtocolRefListInfo.nprotocols(address()); }
+        public @NativeType("CXIdxObjCProtocolRefInfo const * const *") PointerBuffer protocols() { return CXIdxObjCProtocolRefListInfo.nprotocols(address()); }
         /** @return the value of the {@code numProtocols} field. */
-        @NativeType("unsigned")
-        public int numProtocols() { return CXIdxObjCProtocolRefListInfo.nnumProtocols(address()); }
+        public @NativeType("unsigned") int numProtocols() { return CXIdxObjCProtocolRefListInfo.nnumProtocols(address()); }
 
     }
 

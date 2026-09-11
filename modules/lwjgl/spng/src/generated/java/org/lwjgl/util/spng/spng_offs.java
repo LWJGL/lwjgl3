@@ -13,7 +13,6 @@ import org.lwjgl.*;
 import org.lwjgl.system.*;
 
 import static org.lwjgl.system.MemoryUtil.*;
-import static org.lwjgl.system.MemoryStack.*;
 
 /**
  * <pre>{@code
@@ -39,7 +38,7 @@ public class spng_offs extends Struct<spng_offs> implements NativeResource {
         UNIT_SPECIFIER;
 
     static {
-        Layout layout = __struct(
+        var layout = __struct(
             __member(4),
             __member(4),
             __member(1)
@@ -69,21 +68,19 @@ public class spng_offs extends Struct<spng_offs> implements NativeResource {
      * <p>The created instance holds a strong reference to the container object.</p>
      */
     public spng_offs(ByteBuffer container) {
-        super(memAddress(container), __checkContainer(container, SIZEOF));
+        __checkContainer(container, SIZEOF);
+        super(memAddress(container), container);
     }
 
     @Override
     public int sizeof() { return SIZEOF; }
 
     /** @return the value of the {@code x} field. */
-    @NativeType("int32_t")
-    public int x() { return nx(address()); }
+    public @NativeType("int32_t") int x() { return nx(address()); }
     /** @return the value of the {@code y} field. */
-    @NativeType("int32_t")
-    public int y() { return ny(address()); }
+    public @NativeType("int32_t") int y() { return ny(address()); }
     /** @return the value of the {@code unit_specifier} field. */
-    @NativeType("uint8_t")
-    public byte unit_specifier() { return nunit_specifier(address()); }
+    public @NativeType("uint8_t") byte unit_specifier() { return nunit_specifier(address()); }
 
     /** Sets the specified value to the {@code x} field. */
     public spng_offs x(@NativeType("int32_t") int value) { nx(address(), value); return this; }
@@ -101,7 +98,6 @@ public class spng_offs extends Struct<spng_offs> implements NativeResource {
         x(x);
         y(y);
         unit_specifier(unit_specifier);
-
         return this;
     }
 
@@ -131,7 +127,7 @@ public class spng_offs extends Struct<spng_offs> implements NativeResource {
 
     /** Returns a new {@code spng_offs} instance allocated with {@link BufferUtils}. */
     public static spng_offs create() {
-        ByteBuffer container = BufferUtils.createByteBuffer(SIZEOF);
+        var container = BufferUtils.createByteBuffer(SIZEOF);
         return new spng_offs(memAddress(container), container);
     }
 
@@ -169,7 +165,7 @@ public class spng_offs extends Struct<spng_offs> implements NativeResource {
      * @param capacity the buffer capacity
      */
     public static spng_offs.Buffer create(int capacity) {
-        ByteBuffer container = __create(capacity, SIZEOF);
+        var container = __create(capacity, SIZEOF);
         return new Buffer(memAddress(container), container, -1, 0, capacity, capacity);
     }
 
@@ -228,11 +224,11 @@ public class spng_offs extends Struct<spng_offs> implements NativeResource {
 
     // -----------------------------------
 
-    /** Unsafe version of {@link #x}. */
+    /** Unsafe version of {@link #x() x}. */
     public static int nx(long struct) { return memGetInt(struct + spng_offs.X); }
-    /** Unsafe version of {@link #y}. */
+    /** Unsafe version of {@link #y() y}. */
     public static int ny(long struct) { return memGetInt(struct + spng_offs.Y); }
-    /** Unsafe version of {@link #unit_specifier}. */
+    /** Unsafe version of {@link #unit_specifier() unit_specifier}. */
     public static byte nunit_specifier(long struct) { return memGetByte(struct + spng_offs.UNIT_SPECIFIER); }
 
     /** Unsafe version of {@link #x(int) x}. */
@@ -286,14 +282,11 @@ public class spng_offs extends Struct<spng_offs> implements NativeResource {
         }
 
         /** @return the value of the {@code x} field. */
-        @NativeType("int32_t")
-        public int x() { return spng_offs.nx(address()); }
+        public @NativeType("int32_t") int x() { return spng_offs.nx(address()); }
         /** @return the value of the {@code y} field. */
-        @NativeType("int32_t")
-        public int y() { return spng_offs.ny(address()); }
+        public @NativeType("int32_t") int y() { return spng_offs.ny(address()); }
         /** @return the value of the {@code unit_specifier} field. */
-        @NativeType("uint8_t")
-        public byte unit_specifier() { return spng_offs.nunit_specifier(address()); }
+        public @NativeType("uint8_t") byte unit_specifier() { return spng_offs.nunit_specifier(address()); }
 
         /** Sets the specified value to the {@code x} field. */
         public spng_offs.Buffer x(@NativeType("int32_t") int value) { spng_offs.nx(address(), value); return this; }

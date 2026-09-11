@@ -14,7 +14,6 @@ import org.lwjgl.system.*;
 
 import static org.lwjgl.system.Checks.*;
 import static org.lwjgl.system.MemoryUtil.*;
-import static org.lwjgl.system.MemoryStack.*;
 
 /**
  * <pre><code>
@@ -55,7 +54,7 @@ public class VkRayTracingPipelineCreateInfoNV extends Struct<VkRayTracingPipelin
         BASEPIPELINEINDEX;
 
     static {
-        Layout layout = __struct(
+        var layout = __struct(
             __member(4),
             __member(POINTER_SIZE),
             __member(4),
@@ -101,45 +100,35 @@ public class VkRayTracingPipelineCreateInfoNV extends Struct<VkRayTracingPipelin
      * <p>The created instance holds a strong reference to the container object.</p>
      */
     public VkRayTracingPipelineCreateInfoNV(ByteBuffer container) {
-        super(memAddress(container), __checkContainer(container, SIZEOF));
+        __checkContainer(container, SIZEOF);
+        super(memAddress(container), container);
     }
 
     @Override
     public int sizeof() { return SIZEOF; }
 
     /** @return the value of the {@code sType} field. */
-    @NativeType("VkStructureType")
-    public int sType() { return nsType(address()); }
+    public @NativeType("VkStructureType") int sType() { return nsType(address()); }
     /** @return the value of the {@code pNext} field. */
-    @NativeType("void const *")
-    public long pNext() { return npNext(address()); }
+    public @NativeType("void const *") long pNext() { return npNext(address()); }
     /** @return the value of the {@code flags} field. */
-    @NativeType("VkPipelineCreateFlags")
-    public int flags() { return nflags(address()); }
+    public @NativeType("VkPipelineCreateFlags") int flags() { return nflags(address()); }
     /** @return the value of the {@code stageCount} field. */
-    @NativeType("uint32_t")
-    public int stageCount() { return nstageCount(address()); }
+    public @NativeType("uint32_t") int stageCount() { return nstageCount(address()); }
     /** @return a {@link VkPipelineShaderStageCreateInfo.Buffer} view of the struct array pointed to by the {@code pStages} field. */
-    @NativeType("VkPipelineShaderStageCreateInfo const *")
-    public VkPipelineShaderStageCreateInfo.Buffer pStages() { return npStages(address()); }
+    public @NativeType("VkPipelineShaderStageCreateInfo const *") VkPipelineShaderStageCreateInfo.Buffer pStages() { return npStages(address()); }
     /** @return the value of the {@code groupCount} field. */
-    @NativeType("uint32_t")
-    public int groupCount() { return ngroupCount(address()); }
+    public @NativeType("uint32_t") int groupCount() { return ngroupCount(address()); }
     /** @return a {@link VkRayTracingShaderGroupCreateInfoNV.Buffer} view of the struct array pointed to by the {@code pGroups} field. */
-    @NativeType("VkRayTracingShaderGroupCreateInfoNV const *")
-    public VkRayTracingShaderGroupCreateInfoNV.Buffer pGroups() { return npGroups(address()); }
+    public @NativeType("VkRayTracingShaderGroupCreateInfoNV const *") VkRayTracingShaderGroupCreateInfoNV.Buffer pGroups() { return npGroups(address()); }
     /** @return the value of the {@code maxRecursionDepth} field. */
-    @NativeType("uint32_t")
-    public int maxRecursionDepth() { return nmaxRecursionDepth(address()); }
+    public @NativeType("uint32_t") int maxRecursionDepth() { return nmaxRecursionDepth(address()); }
     /** @return the value of the {@code layout} field. */
-    @NativeType("VkPipelineLayout")
-    public long layout() { return nlayout(address()); }
+    public @NativeType("VkPipelineLayout") long layout() { return nlayout(address()); }
     /** @return the value of the {@code basePipelineHandle} field. */
-    @NativeType("VkPipeline")
-    public long basePipelineHandle() { return nbasePipelineHandle(address()); }
+    public @NativeType("VkPipeline") long basePipelineHandle() { return nbasePipelineHandle(address()); }
     /** @return the value of the {@code basePipelineIndex} field. */
-    @NativeType("int32_t")
-    public int basePipelineIndex() { return nbasePipelineIndex(address()); }
+    public @NativeType("int32_t") int basePipelineIndex() { return nbasePipelineIndex(address()); }
 
     /** Sets the specified value to the {@code sType} field. */
     public VkRayTracingPipelineCreateInfoNV sType(@NativeType("VkStructureType") int value) { nsType(address(), value); return this; }
@@ -191,7 +180,6 @@ public class VkRayTracingPipelineCreateInfoNV extends Struct<VkRayTracingPipelin
         layout(layout);
         basePipelineHandle(basePipelineHandle);
         basePipelineIndex(basePipelineIndex);
-
         return this;
     }
 
@@ -221,7 +209,7 @@ public class VkRayTracingPipelineCreateInfoNV extends Struct<VkRayTracingPipelin
 
     /** Returns a new {@code VkRayTracingPipelineCreateInfoNV} instance allocated with {@link BufferUtils}. */
     public static VkRayTracingPipelineCreateInfoNV create() {
-        ByteBuffer container = BufferUtils.createByteBuffer(SIZEOF);
+        var container = BufferUtils.createByteBuffer(SIZEOF);
         return new VkRayTracingPipelineCreateInfoNV(memAddress(container), container);
     }
 
@@ -259,7 +247,7 @@ public class VkRayTracingPipelineCreateInfoNV extends Struct<VkRayTracingPipelin
      * @param capacity the buffer capacity
      */
     public static VkRayTracingPipelineCreateInfoNV.Buffer create(int capacity) {
-        ByteBuffer container = __create(capacity, SIZEOF);
+        var container = __create(capacity, SIZEOF);
         return new Buffer(memAddress(container), container, -1, 0, capacity, capacity);
     }
 
@@ -318,27 +306,27 @@ public class VkRayTracingPipelineCreateInfoNV extends Struct<VkRayTracingPipelin
 
     // -----------------------------------
 
-    /** Unsafe version of {@link #sType}. */
+    /** Unsafe version of {@link #sType() sType}. */
     public static int nsType(long struct) { return memGetInt(struct + VkRayTracingPipelineCreateInfoNV.STYPE); }
-    /** Unsafe version of {@link #pNext}. */
+    /** Unsafe version of {@link #pNext() pNext}. */
     public static long npNext(long struct) { return memGetAddress(struct + VkRayTracingPipelineCreateInfoNV.PNEXT); }
-    /** Unsafe version of {@link #flags}. */
+    /** Unsafe version of {@link #flags() flags}. */
     public static int nflags(long struct) { return memGetInt(struct + VkRayTracingPipelineCreateInfoNV.FLAGS); }
-    /** Unsafe version of {@link #stageCount}. */
+    /** Unsafe version of {@link #stageCount() stageCount}. */
     public static int nstageCount(long struct) { return memGetInt(struct + VkRayTracingPipelineCreateInfoNV.STAGECOUNT); }
-    /** Unsafe version of {@link #pStages}. */
+    /** Unsafe version of {@link #pStages() pStages}. */
     public static VkPipelineShaderStageCreateInfo.Buffer npStages(long struct) { return VkPipelineShaderStageCreateInfo.create(memGetAddress(struct + VkRayTracingPipelineCreateInfoNV.PSTAGES), nstageCount(struct)); }
-    /** Unsafe version of {@link #groupCount}. */
+    /** Unsafe version of {@link #groupCount() groupCount}. */
     public static int ngroupCount(long struct) { return memGetInt(struct + VkRayTracingPipelineCreateInfoNV.GROUPCOUNT); }
-    /** Unsafe version of {@link #pGroups}. */
+    /** Unsafe version of {@link #pGroups() pGroups}. */
     public static VkRayTracingShaderGroupCreateInfoNV.Buffer npGroups(long struct) { return VkRayTracingShaderGroupCreateInfoNV.create(memGetAddress(struct + VkRayTracingPipelineCreateInfoNV.PGROUPS), ngroupCount(struct)); }
-    /** Unsafe version of {@link #maxRecursionDepth}. */
+    /** Unsafe version of {@link #maxRecursionDepth() maxRecursionDepth}. */
     public static int nmaxRecursionDepth(long struct) { return memGetInt(struct + VkRayTracingPipelineCreateInfoNV.MAXRECURSIONDEPTH); }
-    /** Unsafe version of {@link #layout}. */
+    /** Unsafe version of {@link #layout() layout}. */
     public static long nlayout(long struct) { return memGetLong(struct + VkRayTracingPipelineCreateInfoNV.LAYOUT); }
-    /** Unsafe version of {@link #basePipelineHandle}. */
+    /** Unsafe version of {@link #basePipelineHandle() basePipelineHandle}. */
     public static long nbasePipelineHandle(long struct) { return memGetLong(struct + VkRayTracingPipelineCreateInfoNV.BASEPIPELINEHANDLE); }
-    /** Unsafe version of {@link #basePipelineIndex}. */
+    /** Unsafe version of {@link #basePipelineIndex() basePipelineIndex}. */
     public static int nbasePipelineIndex(long struct) { return memGetInt(struct + VkRayTracingPipelineCreateInfoNV.BASEPIPELINEINDEX); }
 
     /** Unsafe version of {@link #sType(int) sType}. */
@@ -350,11 +338,17 @@ public class VkRayTracingPipelineCreateInfoNV extends Struct<VkRayTracingPipelin
     /** Sets the specified value to the {@code stageCount} field of the specified {@code struct}. */
     public static void nstageCount(long struct, int value) { memPutInt(struct + VkRayTracingPipelineCreateInfoNV.STAGECOUNT, value); }
     /** Unsafe version of {@link #pStages(VkPipelineShaderStageCreateInfo.Buffer) pStages}. */
-    public static void npStages(long struct, VkPipelineShaderStageCreateInfo.Buffer value) { memPutAddress(struct + VkRayTracingPipelineCreateInfoNV.PSTAGES, value.address()); nstageCount(struct, value.remaining()); }
+    public static void npStages(long struct, VkPipelineShaderStageCreateInfo.Buffer value) {
+        memPutAddress(struct + VkRayTracingPipelineCreateInfoNV.PSTAGES, value.address());
+        nstageCount(struct, value.remaining());
+    }
     /** Sets the specified value to the {@code groupCount} field of the specified {@code struct}. */
     public static void ngroupCount(long struct, int value) { memPutInt(struct + VkRayTracingPipelineCreateInfoNV.GROUPCOUNT, value); }
     /** Unsafe version of {@link #pGroups(VkRayTracingShaderGroupCreateInfoNV.Buffer) pGroups}. */
-    public static void npGroups(long struct, VkRayTracingShaderGroupCreateInfoNV.Buffer value) { memPutAddress(struct + VkRayTracingPipelineCreateInfoNV.PGROUPS, value.address()); ngroupCount(struct, value.remaining()); }
+    public static void npGroups(long struct, VkRayTracingShaderGroupCreateInfoNV.Buffer value) {
+        memPutAddress(struct + VkRayTracingPipelineCreateInfoNV.PGROUPS, value.address());
+        ngroupCount(struct, value.remaining());
+    }
     /** Unsafe version of {@link #maxRecursionDepth(int) maxRecursionDepth}. */
     public static void nmaxRecursionDepth(long struct, int value) { memPutInt(struct + VkRayTracingPipelineCreateInfoNV.MAXRECURSIONDEPTH, value); }
     /** Unsafe version of {@link #layout(long) layout}. */
@@ -371,7 +365,7 @@ public class VkRayTracingPipelineCreateInfoNV extends Struct<VkRayTracingPipelin
      */
     public static void validate(long struct) {
         int stageCount = nstageCount(struct);
-        long pStages = memGetAddress(struct + VkRayTracingPipelineCreateInfoNV.PSTAGES);
+        var pStages = memGetAddress(struct + VkRayTracingPipelineCreateInfoNV.PSTAGES);
         check(pStages);
         validate(pStages, stageCount, VkPipelineShaderStageCreateInfo.SIZEOF, VkPipelineShaderStageCreateInfo::validate);
         check(memGetAddress(struct + VkRayTracingPipelineCreateInfoNV.PGROUPS));
@@ -421,38 +415,27 @@ public class VkRayTracingPipelineCreateInfoNV extends Struct<VkRayTracingPipelin
         }
 
         /** @return the value of the {@code sType} field. */
-        @NativeType("VkStructureType")
-        public int sType() { return VkRayTracingPipelineCreateInfoNV.nsType(address()); }
+        public @NativeType("VkStructureType") int sType() { return VkRayTracingPipelineCreateInfoNV.nsType(address()); }
         /** @return the value of the {@code pNext} field. */
-        @NativeType("void const *")
-        public long pNext() { return VkRayTracingPipelineCreateInfoNV.npNext(address()); }
+        public @NativeType("void const *") long pNext() { return VkRayTracingPipelineCreateInfoNV.npNext(address()); }
         /** @return the value of the {@code flags} field. */
-        @NativeType("VkPipelineCreateFlags")
-        public int flags() { return VkRayTracingPipelineCreateInfoNV.nflags(address()); }
+        public @NativeType("VkPipelineCreateFlags") int flags() { return VkRayTracingPipelineCreateInfoNV.nflags(address()); }
         /** @return the value of the {@code stageCount} field. */
-        @NativeType("uint32_t")
-        public int stageCount() { return VkRayTracingPipelineCreateInfoNV.nstageCount(address()); }
+        public @NativeType("uint32_t") int stageCount() { return VkRayTracingPipelineCreateInfoNV.nstageCount(address()); }
         /** @return a {@link VkPipelineShaderStageCreateInfo.Buffer} view of the struct array pointed to by the {@code pStages} field. */
-        @NativeType("VkPipelineShaderStageCreateInfo const *")
-        public VkPipelineShaderStageCreateInfo.Buffer pStages() { return VkRayTracingPipelineCreateInfoNV.npStages(address()); }
+        public @NativeType("VkPipelineShaderStageCreateInfo const *") VkPipelineShaderStageCreateInfo.Buffer pStages() { return VkRayTracingPipelineCreateInfoNV.npStages(address()); }
         /** @return the value of the {@code groupCount} field. */
-        @NativeType("uint32_t")
-        public int groupCount() { return VkRayTracingPipelineCreateInfoNV.ngroupCount(address()); }
+        public @NativeType("uint32_t") int groupCount() { return VkRayTracingPipelineCreateInfoNV.ngroupCount(address()); }
         /** @return a {@link VkRayTracingShaderGroupCreateInfoNV.Buffer} view of the struct array pointed to by the {@code pGroups} field. */
-        @NativeType("VkRayTracingShaderGroupCreateInfoNV const *")
-        public VkRayTracingShaderGroupCreateInfoNV.Buffer pGroups() { return VkRayTracingPipelineCreateInfoNV.npGroups(address()); }
+        public @NativeType("VkRayTracingShaderGroupCreateInfoNV const *") VkRayTracingShaderGroupCreateInfoNV.Buffer pGroups() { return VkRayTracingPipelineCreateInfoNV.npGroups(address()); }
         /** @return the value of the {@code maxRecursionDepth} field. */
-        @NativeType("uint32_t")
-        public int maxRecursionDepth() { return VkRayTracingPipelineCreateInfoNV.nmaxRecursionDepth(address()); }
+        public @NativeType("uint32_t") int maxRecursionDepth() { return VkRayTracingPipelineCreateInfoNV.nmaxRecursionDepth(address()); }
         /** @return the value of the {@code layout} field. */
-        @NativeType("VkPipelineLayout")
-        public long layout() { return VkRayTracingPipelineCreateInfoNV.nlayout(address()); }
+        public @NativeType("VkPipelineLayout") long layout() { return VkRayTracingPipelineCreateInfoNV.nlayout(address()); }
         /** @return the value of the {@code basePipelineHandle} field. */
-        @NativeType("VkPipeline")
-        public long basePipelineHandle() { return VkRayTracingPipelineCreateInfoNV.nbasePipelineHandle(address()); }
+        public @NativeType("VkPipeline") long basePipelineHandle() { return VkRayTracingPipelineCreateInfoNV.nbasePipelineHandle(address()); }
         /** @return the value of the {@code basePipelineIndex} field. */
-        @NativeType("int32_t")
-        public int basePipelineIndex() { return VkRayTracingPipelineCreateInfoNV.nbasePipelineIndex(address()); }
+        public @NativeType("int32_t") int basePipelineIndex() { return VkRayTracingPipelineCreateInfoNV.nbasePipelineIndex(address()); }
 
         /** Sets the specified value to the {@code sType} field. */
         public VkRayTracingPipelineCreateInfoNV.Buffer sType(@NativeType("VkStructureType") int value) { VkRayTracingPipelineCreateInfoNV.nsType(address(), value); return this; }

@@ -13,7 +13,6 @@ import org.lwjgl.*;
 import org.lwjgl.system.*;
 
 import static org.lwjgl.system.MemoryUtil.*;
-import static org.lwjgl.system.MemoryStack.*;
 
 /**
  * <pre>{@code
@@ -40,7 +39,7 @@ public class VkDeviceFaultShaderAbortMessageInfoKHR extends Struct<VkDeviceFault
         PMESSAGEDATA;
 
     static {
-        Layout layout = __struct(
+        var layout = __struct(
             __member(4),
             __member(POINTER_SIZE),
             __member(8),
@@ -72,24 +71,21 @@ public class VkDeviceFaultShaderAbortMessageInfoKHR extends Struct<VkDeviceFault
      * <p>The created instance holds a strong reference to the container object.</p>
      */
     public VkDeviceFaultShaderAbortMessageInfoKHR(ByteBuffer container) {
-        super(memAddress(container), __checkContainer(container, SIZEOF));
+        __checkContainer(container, SIZEOF);
+        super(memAddress(container), container);
     }
 
     @Override
     public int sizeof() { return SIZEOF; }
 
     /** @return the value of the {@code sType} field. */
-    @NativeType("VkStructureType")
-    public int sType() { return nsType(address()); }
+    public @NativeType("VkStructureType") int sType() { return nsType(address()); }
     /** @return the value of the {@code pNext} field. */
-    @NativeType("void *")
-    public long pNext() { return npNext(address()); }
+    public @NativeType("void *") long pNext() { return npNext(address()); }
     /** @return the value of the {@code messageDataSize} field. */
-    @NativeType("uint64_t")
-    public long messageDataSize() { return nmessageDataSize(address()); }
+    public @NativeType("uint64_t") long messageDataSize() { return nmessageDataSize(address()); }
     /** @return a {@link ByteBuffer} view of the data pointed to by the {@code pMessageData} field. */
-    @NativeType("void *")
-    public @Nullable ByteBuffer pMessageData() { return npMessageData(address()); }
+    public @Nullable @NativeType("void *") ByteBuffer pMessageData() { return npMessageData(address()); }
 
     /** Sets the specified value to the {@code sType} field. */
     public VkDeviceFaultShaderAbortMessageInfoKHR sType(@NativeType("VkStructureType") int value) { nsType(address(), value); return this; }
@@ -105,7 +101,6 @@ public class VkDeviceFaultShaderAbortMessageInfoKHR extends Struct<VkDeviceFault
     ) {
         sType(sType);
         pNext(pNext);
-
         return this;
     }
 
@@ -135,7 +130,7 @@ public class VkDeviceFaultShaderAbortMessageInfoKHR extends Struct<VkDeviceFault
 
     /** Returns a new {@code VkDeviceFaultShaderAbortMessageInfoKHR} instance allocated with {@link BufferUtils}. */
     public static VkDeviceFaultShaderAbortMessageInfoKHR create() {
-        ByteBuffer container = BufferUtils.createByteBuffer(SIZEOF);
+        var container = BufferUtils.createByteBuffer(SIZEOF);
         return new VkDeviceFaultShaderAbortMessageInfoKHR(memAddress(container), container);
     }
 
@@ -173,7 +168,7 @@ public class VkDeviceFaultShaderAbortMessageInfoKHR extends Struct<VkDeviceFault
      * @param capacity the buffer capacity
      */
     public static VkDeviceFaultShaderAbortMessageInfoKHR.Buffer create(int capacity) {
-        ByteBuffer container = __create(capacity, SIZEOF);
+        var container = __create(capacity, SIZEOF);
         return new Buffer(memAddress(container), container, -1, 0, capacity, capacity);
     }
 
@@ -232,11 +227,11 @@ public class VkDeviceFaultShaderAbortMessageInfoKHR extends Struct<VkDeviceFault
 
     // -----------------------------------
 
-    /** Unsafe version of {@link #sType}. */
+    /** Unsafe version of {@link #sType() sType}. */
     public static int nsType(long struct) { return memGetInt(struct + VkDeviceFaultShaderAbortMessageInfoKHR.STYPE); }
-    /** Unsafe version of {@link #pNext}. */
+    /** Unsafe version of {@link #pNext() pNext}. */
     public static long npNext(long struct) { return memGetAddress(struct + VkDeviceFaultShaderAbortMessageInfoKHR.PNEXT); }
-    /** Unsafe version of {@link #messageDataSize}. */
+    /** Unsafe version of {@link #messageDataSize() messageDataSize}. */
     public static long nmessageDataSize(long struct) { return memGetLong(struct + VkDeviceFaultShaderAbortMessageInfoKHR.MESSAGEDATASIZE); }
     /** Unsafe version of {@link #pMessageData() pMessageData}. */
     public static @Nullable ByteBuffer npMessageData(long struct) { return memByteBufferSafe(memGetAddress(struct + VkDeviceFaultShaderAbortMessageInfoKHR.PMESSAGEDATA), (int)nmessageDataSize(struct)); }
@@ -290,17 +285,13 @@ public class VkDeviceFaultShaderAbortMessageInfoKHR extends Struct<VkDeviceFault
         }
 
         /** @return the value of the {@code sType} field. */
-        @NativeType("VkStructureType")
-        public int sType() { return VkDeviceFaultShaderAbortMessageInfoKHR.nsType(address()); }
+        public @NativeType("VkStructureType") int sType() { return VkDeviceFaultShaderAbortMessageInfoKHR.nsType(address()); }
         /** @return the value of the {@code pNext} field. */
-        @NativeType("void *")
-        public long pNext() { return VkDeviceFaultShaderAbortMessageInfoKHR.npNext(address()); }
+        public @NativeType("void *") long pNext() { return VkDeviceFaultShaderAbortMessageInfoKHR.npNext(address()); }
         /** @return the value of the {@code messageDataSize} field. */
-        @NativeType("uint64_t")
-        public long messageDataSize() { return VkDeviceFaultShaderAbortMessageInfoKHR.nmessageDataSize(address()); }
+        public @NativeType("uint64_t") long messageDataSize() { return VkDeviceFaultShaderAbortMessageInfoKHR.nmessageDataSize(address()); }
         /** @return a {@link ByteBuffer} view of the data pointed to by the {@code pMessageData} field. */
-        @NativeType("void *")
-        public @Nullable ByteBuffer pMessageData() { return VkDeviceFaultShaderAbortMessageInfoKHR.npMessageData(address()); }
+        public @Nullable @NativeType("void *") ByteBuffer pMessageData() { return VkDeviceFaultShaderAbortMessageInfoKHR.npMessageData(address()); }
 
         /** Sets the specified value to the {@code sType} field. */
         public VkDeviceFaultShaderAbortMessageInfoKHR.Buffer sType(@NativeType("VkStructureType") int value) { VkDeviceFaultShaderAbortMessageInfoKHR.nsType(address(), value); return this; }

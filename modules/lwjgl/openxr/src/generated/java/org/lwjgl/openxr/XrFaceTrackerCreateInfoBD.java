@@ -13,7 +13,6 @@ import org.lwjgl.*;
 import org.lwjgl.system.*;
 
 import static org.lwjgl.system.MemoryUtil.*;
-import static org.lwjgl.system.MemoryStack.*;
 
 /**
  * <pre>{@code
@@ -38,7 +37,7 @@ public class XrFaceTrackerCreateInfoBD extends Struct<XrFaceTrackerCreateInfoBD>
         MODE;
 
     static {
-        Layout layout = __struct(
+        var layout = __struct(
             __member(4),
             __member(POINTER_SIZE),
             __member(4)
@@ -68,21 +67,19 @@ public class XrFaceTrackerCreateInfoBD extends Struct<XrFaceTrackerCreateInfoBD>
      * <p>The created instance holds a strong reference to the container object.</p>
      */
     public XrFaceTrackerCreateInfoBD(ByteBuffer container) {
-        super(memAddress(container), __checkContainer(container, SIZEOF));
+        __checkContainer(container, SIZEOF);
+        super(memAddress(container), container);
     }
 
     @Override
     public int sizeof() { return SIZEOF; }
 
     /** @return the value of the {@code type} field. */
-    @NativeType("XrStructureType")
-    public int type() { return ntype(address()); }
+    public @NativeType("XrStructureType") int type() { return ntype(address()); }
     /** @return the value of the {@code next} field. */
-    @NativeType("void const *")
-    public long next() { return nnext(address()); }
+    public @NativeType("void const *") long next() { return nnext(address()); }
     /** @return the value of the {@code mode} field. */
-    @NativeType("XrFacialSimulationModeBD")
-    public int mode() { return nmode(address()); }
+    public @NativeType("XrFacialSimulationModeBD") int mode() { return nmode(address()); }
 
     /** Sets the specified value to the {@code type} field. */
     public XrFaceTrackerCreateInfoBD type(@NativeType("XrStructureType") int value) { ntype(address(), value); return this; }
@@ -102,7 +99,6 @@ public class XrFaceTrackerCreateInfoBD extends Struct<XrFaceTrackerCreateInfoBD>
         type(type);
         next(next);
         mode(mode);
-
         return this;
     }
 
@@ -132,7 +128,7 @@ public class XrFaceTrackerCreateInfoBD extends Struct<XrFaceTrackerCreateInfoBD>
 
     /** Returns a new {@code XrFaceTrackerCreateInfoBD} instance allocated with {@link BufferUtils}. */
     public static XrFaceTrackerCreateInfoBD create() {
-        ByteBuffer container = BufferUtils.createByteBuffer(SIZEOF);
+        var container = BufferUtils.createByteBuffer(SIZEOF);
         return new XrFaceTrackerCreateInfoBD(memAddress(container), container);
     }
 
@@ -170,7 +166,7 @@ public class XrFaceTrackerCreateInfoBD extends Struct<XrFaceTrackerCreateInfoBD>
      * @param capacity the buffer capacity
      */
     public static XrFaceTrackerCreateInfoBD.Buffer create(int capacity) {
-        ByteBuffer container = __create(capacity, SIZEOF);
+        var container = __create(capacity, SIZEOF);
         return new Buffer(memAddress(container), container, -1, 0, capacity, capacity);
     }
 
@@ -229,11 +225,11 @@ public class XrFaceTrackerCreateInfoBD extends Struct<XrFaceTrackerCreateInfoBD>
 
     // -----------------------------------
 
-    /** Unsafe version of {@link #type}. */
+    /** Unsafe version of {@link #type() type}. */
     public static int ntype(long struct) { return memGetInt(struct + XrFaceTrackerCreateInfoBD.TYPE); }
-    /** Unsafe version of {@link #next}. */
+    /** Unsafe version of {@link #next() next}. */
     public static long nnext(long struct) { return memGetAddress(struct + XrFaceTrackerCreateInfoBD.NEXT); }
-    /** Unsafe version of {@link #mode}. */
+    /** Unsafe version of {@link #mode() mode}. */
     public static int nmode(long struct) { return memGetInt(struct + XrFaceTrackerCreateInfoBD.MODE); }
 
     /** Unsafe version of {@link #type(int) type}. */
@@ -287,14 +283,11 @@ public class XrFaceTrackerCreateInfoBD extends Struct<XrFaceTrackerCreateInfoBD>
         }
 
         /** @return the value of the {@code type} field. */
-        @NativeType("XrStructureType")
-        public int type() { return XrFaceTrackerCreateInfoBD.ntype(address()); }
+        public @NativeType("XrStructureType") int type() { return XrFaceTrackerCreateInfoBD.ntype(address()); }
         /** @return the value of the {@code next} field. */
-        @NativeType("void const *")
-        public long next() { return XrFaceTrackerCreateInfoBD.nnext(address()); }
+        public @NativeType("void const *") long next() { return XrFaceTrackerCreateInfoBD.nnext(address()); }
         /** @return the value of the {@code mode} field. */
-        @NativeType("XrFacialSimulationModeBD")
-        public int mode() { return XrFaceTrackerCreateInfoBD.nmode(address()); }
+        public @NativeType("XrFacialSimulationModeBD") int mode() { return XrFaceTrackerCreateInfoBD.nmode(address()); }
 
         /** Sets the specified value to the {@code type} field. */
         public XrFaceTrackerCreateInfoBD.Buffer type(@NativeType("XrStructureType") int value) { XrFaceTrackerCreateInfoBD.ntype(address(), value); return this; }

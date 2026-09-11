@@ -14,7 +14,6 @@ import org.lwjgl.system.*;
 
 import static org.lwjgl.system.Checks.*;
 import static org.lwjgl.system.MemoryUtil.*;
-import static org.lwjgl.system.MemoryStack.*;
 
 /**
  * <pre>{@code
@@ -44,7 +43,7 @@ public class FMOD_DSP_BUFFER_ARRAY extends Struct<FMOD_DSP_BUFFER_ARRAY> impleme
         SPEAKERMODE;
 
     static {
-        Layout layout = __struct(
+        var layout = __struct(
             __member(4),
             __member(POINTER_SIZE),
             __member(POINTER_SIZE),
@@ -78,7 +77,8 @@ public class FMOD_DSP_BUFFER_ARRAY extends Struct<FMOD_DSP_BUFFER_ARRAY> impleme
      * <p>The created instance holds a strong reference to the container object.</p>
      */
     public FMOD_DSP_BUFFER_ARRAY(ByteBuffer container) {
-        super(memAddress(container), __checkContainer(container, SIZEOF));
+        __checkContainer(container, SIZEOF);
+        super(memAddress(container), container);
     }
 
     @Override
@@ -87,17 +87,13 @@ public class FMOD_DSP_BUFFER_ARRAY extends Struct<FMOD_DSP_BUFFER_ARRAY> impleme
     /** @return the value of the {@code numbuffers} field. */
     public int numbuffers() { return nnumbuffers(address()); }
     /** @return a {@link IntBuffer} view of the data pointed to by the {@code buffernumchannels} field. */
-    @NativeType("int *")
-    public IntBuffer buffernumchannels() { return nbuffernumchannels(address()); }
+    public @NativeType("int *") IntBuffer buffernumchannels() { return nbuffernumchannels(address()); }
     /** @return a {@link IntBuffer} view of the data pointed to by the {@code bufferchannelmask} field. */
-    @NativeType("FMOD_CHANNELMASK *")
-    public IntBuffer bufferchannelmask() { return nbufferchannelmask(address()); }
+    public @NativeType("FMOD_CHANNELMASK *") IntBuffer bufferchannelmask() { return nbufferchannelmask(address()); }
     /** @return a {@link PointerBuffer} view of the data pointed to by the {@code buffers} field. */
-    @NativeType("float **")
-    public PointerBuffer buffers() { return nbuffers(address()); }
+    public @NativeType("float **") PointerBuffer buffers() { return nbuffers(address()); }
     /** @return the value of the {@code speakermode} field. */
-    @NativeType("FMOD_SPEAKERMODE")
-    public int speakermode() { return nspeakermode(address()); }
+    public @NativeType("FMOD_SPEAKERMODE") int speakermode() { return nspeakermode(address()); }
 
     /** Sets the specified value to the {@code numbuffers} field. */
     public FMOD_DSP_BUFFER_ARRAY numbuffers(int value) { nnumbuffers(address(), value); return this; }
@@ -123,7 +119,6 @@ public class FMOD_DSP_BUFFER_ARRAY extends Struct<FMOD_DSP_BUFFER_ARRAY> impleme
         bufferchannelmask(bufferchannelmask);
         buffers(buffers);
         speakermode(speakermode);
-
         return this;
     }
 
@@ -153,7 +148,7 @@ public class FMOD_DSP_BUFFER_ARRAY extends Struct<FMOD_DSP_BUFFER_ARRAY> impleme
 
     /** Returns a new {@code FMOD_DSP_BUFFER_ARRAY} instance allocated with {@link BufferUtils}. */
     public static FMOD_DSP_BUFFER_ARRAY create() {
-        ByteBuffer container = BufferUtils.createByteBuffer(SIZEOF);
+        var container = BufferUtils.createByteBuffer(SIZEOF);
         return new FMOD_DSP_BUFFER_ARRAY(memAddress(container), container);
     }
 
@@ -191,7 +186,7 @@ public class FMOD_DSP_BUFFER_ARRAY extends Struct<FMOD_DSP_BUFFER_ARRAY> impleme
      * @param capacity the buffer capacity
      */
     public static FMOD_DSP_BUFFER_ARRAY.Buffer create(int capacity) {
-        ByteBuffer container = __create(capacity, SIZEOF);
+        var container = __create(capacity, SIZEOF);
         return new Buffer(memAddress(container), container, -1, 0, capacity, capacity);
     }
 
@@ -250,7 +245,7 @@ public class FMOD_DSP_BUFFER_ARRAY extends Struct<FMOD_DSP_BUFFER_ARRAY> impleme
 
     // -----------------------------------
 
-    /** Unsafe version of {@link #numbuffers}. */
+    /** Unsafe version of {@link #numbuffers() numbuffers}. */
     public static int nnumbuffers(long struct) { return memGetInt(struct + FMOD_DSP_BUFFER_ARRAY.NUMBUFFERS); }
     /** Unsafe version of {@link #buffernumchannels() buffernumchannels}. */
     public static IntBuffer nbuffernumchannels(long struct) { return memIntBuffer(memGetAddress(struct + FMOD_DSP_BUFFER_ARRAY.BUFFERNUMCHANNELS), nnumbuffers(struct)); }
@@ -258,7 +253,7 @@ public class FMOD_DSP_BUFFER_ARRAY extends Struct<FMOD_DSP_BUFFER_ARRAY> impleme
     public static IntBuffer nbufferchannelmask(long struct) { return memIntBuffer(memGetAddress(struct + FMOD_DSP_BUFFER_ARRAY.BUFFERCHANNELMASK), nnumbuffers(struct)); }
     /** Unsafe version of {@link #buffers() buffers}. */
     public static PointerBuffer nbuffers(long struct) { return memPointerBuffer(memGetAddress(struct + FMOD_DSP_BUFFER_ARRAY.BUFFERS), nnumbuffers(struct)); }
-    /** Unsafe version of {@link #speakermode}. */
+    /** Unsafe version of {@link #speakermode() speakermode}. */
     public static int nspeakermode(long struct) { return memGetInt(struct + FMOD_DSP_BUFFER_ARRAY.SPEAKERMODE); }
 
     /** Sets the specified value to the {@code numbuffers} field of the specified {@code struct}. */
@@ -329,17 +324,13 @@ public class FMOD_DSP_BUFFER_ARRAY extends Struct<FMOD_DSP_BUFFER_ARRAY> impleme
         /** @return the value of the {@code numbuffers} field. */
         public int numbuffers() { return FMOD_DSP_BUFFER_ARRAY.nnumbuffers(address()); }
         /** @return a {@link IntBuffer} view of the data pointed to by the {@code buffernumchannels} field. */
-        @NativeType("int *")
-        public IntBuffer buffernumchannels() { return FMOD_DSP_BUFFER_ARRAY.nbuffernumchannels(address()); }
+        public @NativeType("int *") IntBuffer buffernumchannels() { return FMOD_DSP_BUFFER_ARRAY.nbuffernumchannels(address()); }
         /** @return a {@link IntBuffer} view of the data pointed to by the {@code bufferchannelmask} field. */
-        @NativeType("FMOD_CHANNELMASK *")
-        public IntBuffer bufferchannelmask() { return FMOD_DSP_BUFFER_ARRAY.nbufferchannelmask(address()); }
+        public @NativeType("FMOD_CHANNELMASK *") IntBuffer bufferchannelmask() { return FMOD_DSP_BUFFER_ARRAY.nbufferchannelmask(address()); }
         /** @return a {@link PointerBuffer} view of the data pointed to by the {@code buffers} field. */
-        @NativeType("float **")
-        public PointerBuffer buffers() { return FMOD_DSP_BUFFER_ARRAY.nbuffers(address()); }
+        public @NativeType("float **") PointerBuffer buffers() { return FMOD_DSP_BUFFER_ARRAY.nbuffers(address()); }
         /** @return the value of the {@code speakermode} field. */
-        @NativeType("FMOD_SPEAKERMODE")
-        public int speakermode() { return FMOD_DSP_BUFFER_ARRAY.nspeakermode(address()); }
+        public @NativeType("FMOD_SPEAKERMODE") int speakermode() { return FMOD_DSP_BUFFER_ARRAY.nspeakermode(address()); }
 
         /** Sets the specified value to the {@code numbuffers} field. */
         public FMOD_DSP_BUFFER_ARRAY.Buffer numbuffers(int value) { FMOD_DSP_BUFFER_ARRAY.nnumbuffers(address(), value); return this; }

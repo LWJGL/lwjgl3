@@ -5,15 +5,28 @@
  */
 package org.lwjgl.openxr;
 
-import org.lwjgl.*;
+import java.lang.foreign.*;
 
+import org.lwjgl.*;
 import org.lwjgl.system.*;
+import org.lwjgl.system.ffm.*;
 
 import static org.lwjgl.system.Checks.*;
-import static org.lwjgl.system.JNI.*;
 import static org.lwjgl.system.MemoryUtil.*;
+import static org.lwjgl.system.ffm.FFM.*;
 
 public class ANDROIDEyeTracking {
+
+    public static final Binding $ = ffmGenerate(Binding.class, XR.LIBRARY_CONFIG);
+
+    @FFMFunctionAddress
+    @FFMPrefix("xr")
+    public interface Binding {
+        int CreateEyeTrackerANDROID(MemorySegment __functionAddress, @FFMPointer long session, @FFMPointer long createInfo, @FFMPointer long eyeTracker);
+        int DestroyEyeTrackerANDROID(MemorySegment __functionAddress, @FFMPointer long eyeTracker);
+        int GetFineTrackingEyesInfoANDROID(MemorySegment __functionAddress, @FFMPointer long eyeTracker, @FFMPointer long getInfo, @FFMPointer long eyesOutput);
+        int GetCoarseTrackingEyesInfoANDROID(MemorySegment __functionAddress, @FFMPointer long eyeTracker, @FFMPointer long getInfo, @FFMPointer long eyesOutput);
+    }
 
     public static final int XR_ANDROID_eye_tracking_SPEC_VERSION = 1;
 
@@ -52,16 +65,12 @@ public class ANDROIDEyeTracking {
 
     /** {@code XrResult xrCreateEyeTrackerANDROID(XrSession session, XrEyeTrackerCreateInfoANDROID const * createInfo, XrEyeTrackerANDROID * eyeTracker)} */
     public static int nxrCreateEyeTrackerANDROID(XrSession session, long createInfo, long eyeTracker) {
-        long __functionAddress = session.getCapabilities().xrCreateEyeTrackerANDROID;
-        if (CHECKS) {
-            check(__functionAddress);
-        }
-        return callPPPI(session.address(), createInfo, eyeTracker, __functionAddress);
+        var __functionAddress = session.capabilities().xrCreateEyeTrackerANDROID;
+        return $.CreateEyeTrackerANDROID(__functionAddress, session.address(), createInfo, eyeTracker);
     }
 
     /** {@code XrResult xrCreateEyeTrackerANDROID(XrSession session, XrEyeTrackerCreateInfoANDROID const * createInfo, XrEyeTrackerANDROID * eyeTracker)} */
-    @NativeType("XrResult")
-    public static int xrCreateEyeTrackerANDROID(XrSession session, @NativeType("XrEyeTrackerCreateInfoANDROID const *") XrEyeTrackerCreateInfoANDROID createInfo, @NativeType("XrEyeTrackerANDROID *") PointerBuffer eyeTracker) {
+    public static @NativeType("XrResult") int xrCreateEyeTrackerANDROID(XrSession session, @NativeType("XrEyeTrackerCreateInfoANDROID const *") XrEyeTrackerCreateInfoANDROID createInfo, @NativeType("XrEyeTrackerANDROID *") PointerBuffer eyeTracker) {
         if (CHECKS) {
             check(eyeTracker, 1);
         }
@@ -71,30 +80,24 @@ public class ANDROIDEyeTracking {
     // --- [ xrDestroyEyeTrackerANDROID ] ---
 
     /** {@code XrResult xrDestroyEyeTrackerANDROID(XrEyeTrackerANDROID eyeTracker)} */
-    @NativeType("XrResult")
-    public static int xrDestroyEyeTrackerANDROID(XrEyeTrackerANDROID eyeTracker) {
-        long __functionAddress = eyeTracker.getCapabilities().xrDestroyEyeTrackerANDROID;
-        if (CHECKS) {
-            check(__functionAddress);
-        }
-        return callPI(eyeTracker.address(), __functionAddress);
+    public static @NativeType("XrResult") int xrDestroyEyeTrackerANDROID(XrEyeTrackerANDROID eyeTracker) {
+        var __functionAddress = eyeTracker.capabilities().xrDestroyEyeTrackerANDROID;
+        return $.DestroyEyeTrackerANDROID(__functionAddress, eyeTracker.address());
     }
 
     // --- [ xrGetFineTrackingEyesInfoANDROID ] ---
 
     /** {@code XrResult xrGetFineTrackingEyesInfoANDROID(XrEyeTrackerANDROID eyeTracker, XrEyesGetInfoANDROID const * getInfo, XrEyesANDROID * eyesOutput)} */
     public static int nxrGetFineTrackingEyesInfoANDROID(XrEyeTrackerANDROID eyeTracker, long getInfo, long eyesOutput) {
-        long __functionAddress = eyeTracker.getCapabilities().xrGetFineTrackingEyesInfoANDROID;
+        var __functionAddress = eyeTracker.capabilities().xrGetFineTrackingEyesInfoANDROID;
         if (CHECKS) {
-            check(__functionAddress);
             XrEyesGetInfoANDROID.validate(getInfo);
         }
-        return callPPPI(eyeTracker.address(), getInfo, eyesOutput, __functionAddress);
+        return $.GetFineTrackingEyesInfoANDROID(__functionAddress, eyeTracker.address(), getInfo, eyesOutput);
     }
 
     /** {@code XrResult xrGetFineTrackingEyesInfoANDROID(XrEyeTrackerANDROID eyeTracker, XrEyesGetInfoANDROID const * getInfo, XrEyesANDROID * eyesOutput)} */
-    @NativeType("XrResult")
-    public static int xrGetFineTrackingEyesInfoANDROID(XrEyeTrackerANDROID eyeTracker, @NativeType("XrEyesGetInfoANDROID const *") XrEyesGetInfoANDROID getInfo, @NativeType("XrEyesANDROID *") XrEyesANDROID eyesOutput) {
+    public static @NativeType("XrResult") int xrGetFineTrackingEyesInfoANDROID(XrEyeTrackerANDROID eyeTracker, @NativeType("XrEyesGetInfoANDROID const *") XrEyesGetInfoANDROID getInfo, @NativeType("XrEyesANDROID *") XrEyesANDROID eyesOutput) {
         return nxrGetFineTrackingEyesInfoANDROID(eyeTracker, getInfo.address(), eyesOutput.address());
     }
 
@@ -102,17 +105,15 @@ public class ANDROIDEyeTracking {
 
     /** {@code XrResult xrGetCoarseTrackingEyesInfoANDROID(XrEyeTrackerANDROID eyeTracker, XrEyesGetInfoANDROID const * getInfo, XrEyesANDROID * eyesOutput)} */
     public static int nxrGetCoarseTrackingEyesInfoANDROID(XrEyeTrackerANDROID eyeTracker, long getInfo, long eyesOutput) {
-        long __functionAddress = eyeTracker.getCapabilities().xrGetCoarseTrackingEyesInfoANDROID;
+        var __functionAddress = eyeTracker.capabilities().xrGetCoarseTrackingEyesInfoANDROID;
         if (CHECKS) {
-            check(__functionAddress);
             XrEyesGetInfoANDROID.validate(getInfo);
         }
-        return callPPPI(eyeTracker.address(), getInfo, eyesOutput, __functionAddress);
+        return $.GetCoarseTrackingEyesInfoANDROID(__functionAddress, eyeTracker.address(), getInfo, eyesOutput);
     }
 
     /** {@code XrResult xrGetCoarseTrackingEyesInfoANDROID(XrEyeTrackerANDROID eyeTracker, XrEyesGetInfoANDROID const * getInfo, XrEyesANDROID * eyesOutput)} */
-    @NativeType("XrResult")
-    public static int xrGetCoarseTrackingEyesInfoANDROID(XrEyeTrackerANDROID eyeTracker, @NativeType("XrEyesGetInfoANDROID const *") XrEyesGetInfoANDROID getInfo, @NativeType("XrEyesANDROID *") XrEyesANDROID eyesOutput) {
+    public static @NativeType("XrResult") int xrGetCoarseTrackingEyesInfoANDROID(XrEyeTrackerANDROID eyeTracker, @NativeType("XrEyesGetInfoANDROID const *") XrEyesGetInfoANDROID getInfo, @NativeType("XrEyesANDROID *") XrEyesANDROID eyesOutput) {
         return nxrGetCoarseTrackingEyesInfoANDROID(eyeTracker, getInfo.address(), eyesOutput.address());
     }
 

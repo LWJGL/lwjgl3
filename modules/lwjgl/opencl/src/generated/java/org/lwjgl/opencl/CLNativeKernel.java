@@ -8,41 +8,31 @@ package org.lwjgl.opencl;
 import org.jspecify.annotations.*;
 
 import org.lwjgl.system.*;
+import org.lwjgl.system.ffm.*;
 
 import static org.lwjgl.system.MemoryUtil.*;
+import static org.lwjgl.system.ffm.FFM.*;
 
 /** Callback function: {@link #invoke (* anonymous)} */
-public abstract class CLNativeKernel extends Callback implements CLNativeKernelI {
+@FunctionalInterface
+@NativeType("void (*) (void *)")
+public interface CLNativeKernel extends Callback {
 
-    /**
-     * Creates a {@code CLNativeKernel} instance from the specified function pointer.
-     *
-     * @return the new {@code CLNativeKernel}
-     */
-    public static CLNativeKernel create(long functionPointer) { return create(Callback.get(functionPointer), functionPointer); }
+    UpcallBinder<CLNativeKernel> $ = ffmUpcall(CLNativeKernel.class, CL.LazyInit.BINDER_CONFIG);
+
+    @Override
+    default UpcallBinder<CLNativeKernel> binder() { return $; }
+
+    /** Creates a {@code CLNativeKernel} instance from the specified function pointer. */
+    static CLNativeKernel create(long functionPointer) { return $.container(Upcalls.get(functionPointer), functionPointer); }
 
     /** Like {@link #create(long) create}, but returns {@code null} if {@code functionPointer} is {@code NULL}. */
-    public static @Nullable CLNativeKernel createSafe(long functionPointer) { return functionPointer == NULL ? null : create(functionPointer); }
+    static @Nullable CLNativeKernel createSafe(long functionPointer) { return functionPointer == NULL ? null : create(functionPointer); }
 
-    /** Creates a {@code CLNativeKernel} instance that delegates to the specified {@code CLNativeKernelI} instance. */
-    public static CLNativeKernel create(CLNativeKernelI instance) { return create(instance, instance.address()); }
+    /** Creates a {@code CLNativeKernel} instance that delegates to the specified callback. */
+    static CLNativeKernel create(CLNativeKernel instance) { return $.container(instance, instance.address()); }
 
-    private static CLNativeKernel create(CLNativeKernelI instance, long functionPointer) {
-        return instance instanceof CLNativeKernel
-            ? (CLNativeKernel)instance
-            : new CLNativeKernel(functionPointer) {
-                @Override public void invoke(long args) {
-                    instance.invoke(args);
-                }
-            };
-    }
-
-    protected CLNativeKernel() {
-        super(DESCRIPTOR);
-    }
-
-    CLNativeKernel(long functionPointer) {
-        super(functionPointer);
-    }
+    /** {@code void (*) (void * args)} */
+    void invoke(@FFMPointer @NativeType("void *") long args);
 
 }

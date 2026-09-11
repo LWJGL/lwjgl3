@@ -14,7 +14,6 @@ import org.lwjgl.system.*;
 
 import static org.lwjgl.system.Checks.*;
 import static org.lwjgl.system.MemoryUtil.*;
-import static org.lwjgl.system.MemoryStack.*;
 
 /**
  * <pre>{@code
@@ -42,7 +41,7 @@ public class MSDFGenBitmap extends Struct<MSDFGenBitmap> implements NativeResour
         HANDLE;
 
     static {
-        Layout layout = __struct(
+        var layout = __struct(
             __member(4),
             __member(4),
             __member(4),
@@ -74,7 +73,8 @@ public class MSDFGenBitmap extends Struct<MSDFGenBitmap> implements NativeResour
      * <p>The created instance holds a strong reference to the container object.</p>
      */
     public MSDFGenBitmap(ByteBuffer container) {
-        super(memAddress(container), __checkContainer(container, SIZEOF));
+        __checkContainer(container, SIZEOF);
+        super(memAddress(container), container);
     }
 
     @Override
@@ -87,8 +87,7 @@ public class MSDFGenBitmap extends Struct<MSDFGenBitmap> implements NativeResour
     /** @return the value of the {@code height} field. */
     public int height() { return nheight(address()); }
     /** @return the value of the {@code handle} field. */
-    @NativeType("void *")
-    public long handle() { return nhandle(address()); }
+    public @NativeType("void *") long handle() { return nhandle(address()); }
 
     /** Sets the specified value to the {@code type} field. */
     public MSDFGenBitmap type(int value) { ntype(address(), value); return this; }
@@ -110,7 +109,6 @@ public class MSDFGenBitmap extends Struct<MSDFGenBitmap> implements NativeResour
         width(width);
         height(height);
         handle(handle);
-
         return this;
     }
 
@@ -140,7 +138,7 @@ public class MSDFGenBitmap extends Struct<MSDFGenBitmap> implements NativeResour
 
     /** Returns a new {@code MSDFGenBitmap} instance allocated with {@link BufferUtils}. */
     public static MSDFGenBitmap create() {
-        ByteBuffer container = BufferUtils.createByteBuffer(SIZEOF);
+        var container = BufferUtils.createByteBuffer(SIZEOF);
         return new MSDFGenBitmap(memAddress(container), container);
     }
 
@@ -178,7 +176,7 @@ public class MSDFGenBitmap extends Struct<MSDFGenBitmap> implements NativeResour
      * @param capacity the buffer capacity
      */
     public static MSDFGenBitmap.Buffer create(int capacity) {
-        ByteBuffer container = __create(capacity, SIZEOF);
+        var container = __create(capacity, SIZEOF);
         return new Buffer(memAddress(container), container, -1, 0, capacity, capacity);
     }
 
@@ -237,13 +235,13 @@ public class MSDFGenBitmap extends Struct<MSDFGenBitmap> implements NativeResour
 
     // -----------------------------------
 
-    /** Unsafe version of {@link #type}. */
+    /** Unsafe version of {@link #type() type}. */
     public static int ntype(long struct) { return memGetInt(struct + MSDFGenBitmap.TYPE); }
-    /** Unsafe version of {@link #width}. */
+    /** Unsafe version of {@link #width() width}. */
     public static int nwidth(long struct) { return memGetInt(struct + MSDFGenBitmap.WIDTH); }
-    /** Unsafe version of {@link #height}. */
+    /** Unsafe version of {@link #height() height}. */
     public static int nheight(long struct) { return memGetInt(struct + MSDFGenBitmap.HEIGHT); }
-    /** Unsafe version of {@link #handle}. */
+    /** Unsafe version of {@link #handle() handle}. */
     public static long nhandle(long struct) { return memGetAddress(struct + MSDFGenBitmap.HANDLE); }
 
     /** Unsafe version of {@link #type(int) type}. */
@@ -314,8 +312,7 @@ public class MSDFGenBitmap extends Struct<MSDFGenBitmap> implements NativeResour
         /** @return the value of the {@code height} field. */
         public int height() { return MSDFGenBitmap.nheight(address()); }
         /** @return the value of the {@code handle} field. */
-        @NativeType("void *")
-        public long handle() { return MSDFGenBitmap.nhandle(address()); }
+        public @NativeType("void *") long handle() { return MSDFGenBitmap.nhandle(address()); }
 
         /** Sets the specified value to the {@code type} field. */
         public MSDFGenBitmap.Buffer type(int value) { MSDFGenBitmap.ntype(address(), value); return this; }

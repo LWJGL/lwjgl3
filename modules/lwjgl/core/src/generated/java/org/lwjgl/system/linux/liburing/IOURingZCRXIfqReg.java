@@ -14,7 +14,6 @@ import org.lwjgl.system.*;
 
 import static org.lwjgl.system.Checks.*;
 import static org.lwjgl.system.MemoryUtil.*;
-import static org.lwjgl.system.MemoryStack.*;
 
 /**
  * <pre><code>
@@ -56,7 +55,7 @@ public class IOURingZCRXIfqReg extends Struct<IOURingZCRXIfqReg> implements Nati
     static {
         IOURingZCRXOffsets.createSafe(NULL);
 
-        Layout layout = __struct(
+        var layout = __struct(
             __member(4),
             __member(4),
             __member(4),
@@ -100,39 +99,31 @@ public class IOURingZCRXIfqReg extends Struct<IOURingZCRXIfqReg> implements Nati
      * <p>The created instance holds a strong reference to the container object.</p>
      */
     public IOURingZCRXIfqReg(ByteBuffer container) {
-        super(memAddress(container), __checkContainer(container, SIZEOF));
+        __checkContainer(container, SIZEOF);
+        super(memAddress(container), container);
     }
 
     @Override
     public int sizeof() { return SIZEOF; }
 
     /** @return the value of the {@code if_idx} field. */
-    @NativeType("__u32")
-    public int if_idx() { return nif_idx(address()); }
+    public @NativeType("__u32") int if_idx() { return nif_idx(address()); }
     /** @return the value of the {@code if_rxq} field. */
-    @NativeType("__u32")
-    public int if_rxq() { return nif_rxq(address()); }
+    public @NativeType("__u32") int if_rxq() { return nif_rxq(address()); }
     /** @return the value of the {@code rq_entries} field. */
-    @NativeType("__u32")
-    public int rq_entries() { return nrq_entries(address()); }
+    public @NativeType("__u32") int rq_entries() { return nrq_entries(address()); }
     /** @return the value of the {@code flags} field. */
-    @NativeType("__u32")
-    public int flags() { return nflags(address()); }
+    public @NativeType("__u32") int flags() { return nflags(address()); }
     /** @return the value of the {@code area_ptr} field. */
-    @NativeType("__u64")
-    public long area_ptr() { return narea_ptr(address()); }
+    public @NativeType("__u64") long area_ptr() { return narea_ptr(address()); }
     /** @return the value of the {@code region_ptr} field. */
-    @NativeType("__u64")
-    public long region_ptr() { return nregion_ptr(address()); }
+    public @NativeType("__u64") long region_ptr() { return nregion_ptr(address()); }
     /** @return a {@link IOURingZCRXOffsets} view of the {@code offsets} field. */
-    @NativeType("struct io_uring_zcrx_offsets")
-    public IOURingZCRXOffsets offsets() { return noffsets(address()); }
+    public @NativeType("struct io_uring_zcrx_offsets") IOURingZCRXOffsets offsets() { return noffsets(address()); }
     /** @return the value of the {@code zcrx_id} field. */
-    @NativeType("__u32")
-    public int zcrx_id() { return nzcrx_id(address()); }
+    public @NativeType("__u32") int zcrx_id() { return nzcrx_id(address()); }
     /** @return the value of the {@code rx_buf_len} field. */
-    @NativeType("__u32")
-    public int rx_buf_len() { return nrx_buf_len(address()); }
+    public @NativeType("__u32") int rx_buf_len() { return nrx_buf_len(address()); }
 
     /** Sets the specified value to the {@code if_idx} field. */
     public IOURingZCRXIfqReg if_idx(@NativeType("__u32") int value) { nif_idx(address(), value); return this; }
@@ -176,7 +167,6 @@ public class IOURingZCRXIfqReg extends Struct<IOURingZCRXIfqReg> implements Nati
         offsets(offsets);
         zcrx_id(zcrx_id);
         rx_buf_len(rx_buf_len);
-
         return this;
     }
 
@@ -206,7 +196,7 @@ public class IOURingZCRXIfqReg extends Struct<IOURingZCRXIfqReg> implements Nati
 
     /** Returns a new {@code IOURingZCRXIfqReg} instance allocated with {@link BufferUtils}. */
     public static IOURingZCRXIfqReg create() {
-        ByteBuffer container = BufferUtils.createByteBuffer(SIZEOF);
+        var container = BufferUtils.createByteBuffer(SIZEOF);
         return new IOURingZCRXIfqReg(memAddress(container), container);
     }
 
@@ -244,7 +234,7 @@ public class IOURingZCRXIfqReg extends Struct<IOURingZCRXIfqReg> implements Nati
      * @param capacity the buffer capacity
      */
     public static IOURingZCRXIfqReg.Buffer create(int capacity) {
-        ByteBuffer container = __create(capacity, SIZEOF);
+        var container = __create(capacity, SIZEOF);
         return new Buffer(memAddress(container), container, -1, 0, capacity, capacity);
     }
 
@@ -303,28 +293,26 @@ public class IOURingZCRXIfqReg extends Struct<IOURingZCRXIfqReg> implements Nati
 
     // -----------------------------------
 
-    /** Unsafe version of {@link #if_idx}. */
+    /** Unsafe version of {@link #if_idx() if_idx}. */
     public static int nif_idx(long struct) { return memGetInt(struct + IOURingZCRXIfqReg.IF_IDX); }
-    /** Unsafe version of {@link #if_rxq}. */
+    /** Unsafe version of {@link #if_rxq() if_rxq}. */
     public static int nif_rxq(long struct) { return memGetInt(struct + IOURingZCRXIfqReg.IF_RXQ); }
-    /** Unsafe version of {@link #rq_entries}. */
+    /** Unsafe version of {@link #rq_entries() rq_entries}. */
     public static int nrq_entries(long struct) { return memGetInt(struct + IOURingZCRXIfqReg.RQ_ENTRIES); }
-    /** Unsafe version of {@link #flags}. */
+    /** Unsafe version of {@link #flags() flags}. */
     public static int nflags(long struct) { return memGetInt(struct + IOURingZCRXIfqReg.FLAGS); }
-    /** Unsafe version of {@link #area_ptr}. */
+    /** Unsafe version of {@link #area_ptr() area_ptr}. */
     public static long narea_ptr(long struct) { return memGetLong(struct + IOURingZCRXIfqReg.AREA_PTR); }
-    /** Unsafe version of {@link #region_ptr}. */
+    /** Unsafe version of {@link #region_ptr() region_ptr}. */
     public static long nregion_ptr(long struct) { return memGetLong(struct + IOURingZCRXIfqReg.REGION_PTR); }
-    /** Unsafe version of {@link #offsets}. */
+    /** Unsafe version of {@link #offsets() offsets}. */
     public static IOURingZCRXOffsets noffsets(long struct) { return IOURingZCRXOffsets.create(struct + IOURingZCRXIfqReg.OFFSETS); }
-    /** Unsafe version of {@link #zcrx_id}. */
+    /** Unsafe version of {@link #zcrx_id() zcrx_id}. */
     public static int nzcrx_id(long struct) { return memGetInt(struct + IOURingZCRXIfqReg.ZCRX_ID); }
-    /** Unsafe version of {@link #rx_buf_len}. */
+    /** Unsafe version of {@link #rx_buf_len() rx_buf_len}. */
     public static int nrx_buf_len(long struct) { return memGetInt(struct + IOURingZCRXIfqReg.RX_BUF_LEN); }
     static LongBuffer n__resv(long struct) { return memLongBuffer(struct + IOURingZCRXIfqReg.__RESV, 3); }
-    static long n__resv(long struct, int index) {
-        return memGetLong(struct + IOURingZCRXIfqReg.__RESV + check(index, 3) * 8);
-    }
+    static long n__resv(long struct, int index) { return memGetLong(struct + IOURingZCRXIfqReg.__RESV + check(index, 3) * 8); }
 
     /** Unsafe version of {@link #if_idx(int) if_idx}. */
     public static void nif_idx(long struct, int value) { memPutInt(struct + IOURingZCRXIfqReg.IF_IDX, value); }
@@ -345,12 +333,12 @@ public class IOURingZCRXIfqReg extends Struct<IOURingZCRXIfqReg> implements Nati
     /** Unsafe version of {@link #rx_buf_len(int) rx_buf_len}. */
     public static void nrx_buf_len(long struct, int value) { memPutInt(struct + IOURingZCRXIfqReg.RX_BUF_LEN, value); }
     static void n__resv(long struct, LongBuffer value) {
-        if (CHECKS) { checkGT(value, 3); }
+        if (CHECKS) {
+            checkGT(value, 3);
+        }
         memCopy(memAddress(value), struct + IOURingZCRXIfqReg.__RESV, value.remaining() * 8);
     }
-    static void n__resv(long struct, int index, long value) {
-        memPutLong(struct + IOURingZCRXIfqReg.__RESV + check(index, 3) * 8, value);
-    }
+    static void n__resv(long struct, int index, long value) { memPutLong(struct + IOURingZCRXIfqReg.__RESV + check(index, 3) * 8, value); }
 
     // -----------------------------------
 
@@ -396,32 +384,23 @@ public class IOURingZCRXIfqReg extends Struct<IOURingZCRXIfqReg> implements Nati
         }
 
         /** @return the value of the {@code if_idx} field. */
-        @NativeType("__u32")
-        public int if_idx() { return IOURingZCRXIfqReg.nif_idx(address()); }
+        public @NativeType("__u32") int if_idx() { return IOURingZCRXIfqReg.nif_idx(address()); }
         /** @return the value of the {@code if_rxq} field. */
-        @NativeType("__u32")
-        public int if_rxq() { return IOURingZCRXIfqReg.nif_rxq(address()); }
+        public @NativeType("__u32") int if_rxq() { return IOURingZCRXIfqReg.nif_rxq(address()); }
         /** @return the value of the {@code rq_entries} field. */
-        @NativeType("__u32")
-        public int rq_entries() { return IOURingZCRXIfqReg.nrq_entries(address()); }
+        public @NativeType("__u32") int rq_entries() { return IOURingZCRXIfqReg.nrq_entries(address()); }
         /** @return the value of the {@code flags} field. */
-        @NativeType("__u32")
-        public int flags() { return IOURingZCRXIfqReg.nflags(address()); }
+        public @NativeType("__u32") int flags() { return IOURingZCRXIfqReg.nflags(address()); }
         /** @return the value of the {@code area_ptr} field. */
-        @NativeType("__u64")
-        public long area_ptr() { return IOURingZCRXIfqReg.narea_ptr(address()); }
+        public @NativeType("__u64") long area_ptr() { return IOURingZCRXIfqReg.narea_ptr(address()); }
         /** @return the value of the {@code region_ptr} field. */
-        @NativeType("__u64")
-        public long region_ptr() { return IOURingZCRXIfqReg.nregion_ptr(address()); }
+        public @NativeType("__u64") long region_ptr() { return IOURingZCRXIfqReg.nregion_ptr(address()); }
         /** @return a {@link IOURingZCRXOffsets} view of the {@code offsets} field. */
-        @NativeType("struct io_uring_zcrx_offsets")
-        public IOURingZCRXOffsets offsets() { return IOURingZCRXIfqReg.noffsets(address()); }
+        public @NativeType("struct io_uring_zcrx_offsets") IOURingZCRXOffsets offsets() { return IOURingZCRXIfqReg.noffsets(address()); }
         /** @return the value of the {@code zcrx_id} field. */
-        @NativeType("__u32")
-        public int zcrx_id() { return IOURingZCRXIfqReg.nzcrx_id(address()); }
+        public @NativeType("__u32") int zcrx_id() { return IOURingZCRXIfqReg.nzcrx_id(address()); }
         /** @return the value of the {@code rx_buf_len} field. */
-        @NativeType("__u32")
-        public int rx_buf_len() { return IOURingZCRXIfqReg.nrx_buf_len(address()); }
+        public @NativeType("__u32") int rx_buf_len() { return IOURingZCRXIfqReg.nrx_buf_len(address()); }
 
         /** Sets the specified value to the {@code if_idx} field. */
         public IOURingZCRXIfqReg.Buffer if_idx(@NativeType("__u32") int value) { IOURingZCRXIfqReg.nif_idx(address(), value); return this; }

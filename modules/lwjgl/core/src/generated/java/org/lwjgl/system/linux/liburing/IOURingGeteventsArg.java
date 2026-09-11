@@ -13,7 +13,6 @@ import org.lwjgl.*;
 import org.lwjgl.system.*;
 
 import static org.lwjgl.system.MemoryUtil.*;
-import static org.lwjgl.system.MemoryStack.*;
 
 /**
  * <pre>{@code
@@ -41,7 +40,7 @@ public class IOURingGeteventsArg extends Struct<IOURingGeteventsArg> implements 
         TS;
 
     static {
-        Layout layout = __struct(
+        var layout = __struct(
             __member(8),
             __member(4),
             __member(4),
@@ -73,24 +72,21 @@ public class IOURingGeteventsArg extends Struct<IOURingGeteventsArg> implements 
      * <p>The created instance holds a strong reference to the container object.</p>
      */
     public IOURingGeteventsArg(ByteBuffer container) {
-        super(memAddress(container), __checkContainer(container, SIZEOF));
+        __checkContainer(container, SIZEOF);
+        super(memAddress(container), container);
     }
 
     @Override
     public int sizeof() { return SIZEOF; }
 
     /** @return the value of the {@code sigmask} field. */
-    @NativeType("__u64")
-    public long sigmask() { return nsigmask(address()); }
+    public @NativeType("__u64") long sigmask() { return nsigmask(address()); }
     /** @return the value of the {@code sigmask_sz} field. */
-    @NativeType("__u32")
-    public int sigmask_sz() { return nsigmask_sz(address()); }
+    public @NativeType("__u32") int sigmask_sz() { return nsigmask_sz(address()); }
     /** @return the value of the {@code min_wait_usec} field. */
-    @NativeType("__u32")
-    public int min_wait_usec() { return nmin_wait_usec(address()); }
+    public @NativeType("__u32") int min_wait_usec() { return nmin_wait_usec(address()); }
     /** @return the value of the {@code ts} field. */
-    @NativeType("__u64")
-    public long ts() { return nts(address()); }
+    public @NativeType("__u64") long ts() { return nts(address()); }
 
     /** Sets the specified value to the {@code sigmask} field. */
     public IOURingGeteventsArg sigmask(@NativeType("__u64") long value) { nsigmask(address(), value); return this; }
@@ -112,7 +108,6 @@ public class IOURingGeteventsArg extends Struct<IOURingGeteventsArg> implements 
         sigmask_sz(sigmask_sz);
         min_wait_usec(min_wait_usec);
         ts(ts);
-
         return this;
     }
 
@@ -142,7 +137,7 @@ public class IOURingGeteventsArg extends Struct<IOURingGeteventsArg> implements 
 
     /** Returns a new {@code IOURingGeteventsArg} instance allocated with {@link BufferUtils}. */
     public static IOURingGeteventsArg create() {
-        ByteBuffer container = BufferUtils.createByteBuffer(SIZEOF);
+        var container = BufferUtils.createByteBuffer(SIZEOF);
         return new IOURingGeteventsArg(memAddress(container), container);
     }
 
@@ -180,7 +175,7 @@ public class IOURingGeteventsArg extends Struct<IOURingGeteventsArg> implements 
      * @param capacity the buffer capacity
      */
     public static IOURingGeteventsArg.Buffer create(int capacity) {
-        ByteBuffer container = __create(capacity, SIZEOF);
+        var container = __create(capacity, SIZEOF);
         return new Buffer(memAddress(container), container, -1, 0, capacity, capacity);
     }
 
@@ -239,13 +234,13 @@ public class IOURingGeteventsArg extends Struct<IOURingGeteventsArg> implements 
 
     // -----------------------------------
 
-    /** Unsafe version of {@link #sigmask}. */
+    /** Unsafe version of {@link #sigmask() sigmask}. */
     public static long nsigmask(long struct) { return memGetLong(struct + IOURingGeteventsArg.SIGMASK); }
-    /** Unsafe version of {@link #sigmask_sz}. */
+    /** Unsafe version of {@link #sigmask_sz() sigmask_sz}. */
     public static int nsigmask_sz(long struct) { return memGetInt(struct + IOURingGeteventsArg.SIGMASK_SZ); }
-    /** Unsafe version of {@link #min_wait_usec}. */
+    /** Unsafe version of {@link #min_wait_usec() min_wait_usec}. */
     public static int nmin_wait_usec(long struct) { return memGetInt(struct + IOURingGeteventsArg.MIN_WAIT_USEC); }
-    /** Unsafe version of {@link #ts}. */
+    /** Unsafe version of {@link #ts() ts}. */
     public static long nts(long struct) { return memGetLong(struct + IOURingGeteventsArg.TS); }
 
     /** Unsafe version of {@link #sigmask(long) sigmask}. */
@@ -301,17 +296,13 @@ public class IOURingGeteventsArg extends Struct<IOURingGeteventsArg> implements 
         }
 
         /** @return the value of the {@code sigmask} field. */
-        @NativeType("__u64")
-        public long sigmask() { return IOURingGeteventsArg.nsigmask(address()); }
+        public @NativeType("__u64") long sigmask() { return IOURingGeteventsArg.nsigmask(address()); }
         /** @return the value of the {@code sigmask_sz} field. */
-        @NativeType("__u32")
-        public int sigmask_sz() { return IOURingGeteventsArg.nsigmask_sz(address()); }
+        public @NativeType("__u32") int sigmask_sz() { return IOURingGeteventsArg.nsigmask_sz(address()); }
         /** @return the value of the {@code min_wait_usec} field. */
-        @NativeType("__u32")
-        public int min_wait_usec() { return IOURingGeteventsArg.nmin_wait_usec(address()); }
+        public @NativeType("__u32") int min_wait_usec() { return IOURingGeteventsArg.nmin_wait_usec(address()); }
         /** @return the value of the {@code ts} field. */
-        @NativeType("__u64")
-        public long ts() { return IOURingGeteventsArg.nts(address()); }
+        public @NativeType("__u64") long ts() { return IOURingGeteventsArg.nts(address()); }
 
         /** Sets the specified value to the {@code sigmask} field. */
         public IOURingGeteventsArg.Buffer sigmask(@NativeType("__u64") long value) { IOURingGeteventsArg.nsigmask(address(), value); return this; }

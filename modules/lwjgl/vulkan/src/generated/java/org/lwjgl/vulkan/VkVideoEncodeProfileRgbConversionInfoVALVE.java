@@ -13,7 +13,6 @@ import org.lwjgl.*;
 import org.lwjgl.system.*;
 
 import static org.lwjgl.system.MemoryUtil.*;
-import static org.lwjgl.system.MemoryStack.*;
 
 /**
  * <pre>{@code
@@ -38,7 +37,7 @@ public class VkVideoEncodeProfileRgbConversionInfoVALVE extends Struct<VkVideoEn
         PERFORMENCODERGBCONVERSION;
 
     static {
-        Layout layout = __struct(
+        var layout = __struct(
             __member(4),
             __member(POINTER_SIZE),
             __member(4)
@@ -68,21 +67,19 @@ public class VkVideoEncodeProfileRgbConversionInfoVALVE extends Struct<VkVideoEn
      * <p>The created instance holds a strong reference to the container object.</p>
      */
     public VkVideoEncodeProfileRgbConversionInfoVALVE(ByteBuffer container) {
-        super(memAddress(container), __checkContainer(container, SIZEOF));
+        __checkContainer(container, SIZEOF);
+        super(memAddress(container), container);
     }
 
     @Override
     public int sizeof() { return SIZEOF; }
 
     /** @return the value of the {@code sType} field. */
-    @NativeType("VkStructureType")
-    public int sType() { return nsType(address()); }
+    public @NativeType("VkStructureType") int sType() { return nsType(address()); }
     /** @return the value of the {@code pNext} field. */
-    @NativeType("void const *")
-    public long pNext() { return npNext(address()); }
+    public @NativeType("void const *") long pNext() { return npNext(address()); }
     /** @return the value of the {@code performEncodeRgbConversion} field. */
-    @NativeType("VkBool32")
-    public boolean performEncodeRgbConversion() { return nperformEncodeRgbConversion(address()) != 0; }
+    public @NativeType("VkBool32") boolean performEncodeRgbConversion() { return nperformEncodeRgbConversion(address()) != 0; }
 
     /** Sets the specified value to the {@code sType} field. */
     public VkVideoEncodeProfileRgbConversionInfoVALVE sType(@NativeType("VkStructureType") int value) { nsType(address(), value); return this; }
@@ -102,7 +99,6 @@ public class VkVideoEncodeProfileRgbConversionInfoVALVE extends Struct<VkVideoEn
         sType(sType);
         pNext(pNext);
         performEncodeRgbConversion(performEncodeRgbConversion);
-
         return this;
     }
 
@@ -132,7 +128,7 @@ public class VkVideoEncodeProfileRgbConversionInfoVALVE extends Struct<VkVideoEn
 
     /** Returns a new {@code VkVideoEncodeProfileRgbConversionInfoVALVE} instance allocated with {@link BufferUtils}. */
     public static VkVideoEncodeProfileRgbConversionInfoVALVE create() {
-        ByteBuffer container = BufferUtils.createByteBuffer(SIZEOF);
+        var container = BufferUtils.createByteBuffer(SIZEOF);
         return new VkVideoEncodeProfileRgbConversionInfoVALVE(memAddress(container), container);
     }
 
@@ -170,7 +166,7 @@ public class VkVideoEncodeProfileRgbConversionInfoVALVE extends Struct<VkVideoEn
      * @param capacity the buffer capacity
      */
     public static VkVideoEncodeProfileRgbConversionInfoVALVE.Buffer create(int capacity) {
-        ByteBuffer container = __create(capacity, SIZEOF);
+        var container = __create(capacity, SIZEOF);
         return new Buffer(memAddress(container), container, -1, 0, capacity, capacity);
     }
 
@@ -229,11 +225,11 @@ public class VkVideoEncodeProfileRgbConversionInfoVALVE extends Struct<VkVideoEn
 
     // -----------------------------------
 
-    /** Unsafe version of {@link #sType}. */
+    /** Unsafe version of {@link #sType() sType}. */
     public static int nsType(long struct) { return memGetInt(struct + VkVideoEncodeProfileRgbConversionInfoVALVE.STYPE); }
-    /** Unsafe version of {@link #pNext}. */
+    /** Unsafe version of {@link #pNext() pNext}. */
     public static long npNext(long struct) { return memGetAddress(struct + VkVideoEncodeProfileRgbConversionInfoVALVE.PNEXT); }
-    /** Unsafe version of {@link #performEncodeRgbConversion}. */
+    /** Unsafe version of {@link #performEncodeRgbConversion() performEncodeRgbConversion}. */
     public static int nperformEncodeRgbConversion(long struct) { return memGetInt(struct + VkVideoEncodeProfileRgbConversionInfoVALVE.PERFORMENCODERGBCONVERSION); }
 
     /** Unsafe version of {@link #sType(int) sType}. */
@@ -287,14 +283,11 @@ public class VkVideoEncodeProfileRgbConversionInfoVALVE extends Struct<VkVideoEn
         }
 
         /** @return the value of the {@code sType} field. */
-        @NativeType("VkStructureType")
-        public int sType() { return VkVideoEncodeProfileRgbConversionInfoVALVE.nsType(address()); }
+        public @NativeType("VkStructureType") int sType() { return VkVideoEncodeProfileRgbConversionInfoVALVE.nsType(address()); }
         /** @return the value of the {@code pNext} field. */
-        @NativeType("void const *")
-        public long pNext() { return VkVideoEncodeProfileRgbConversionInfoVALVE.npNext(address()); }
+        public @NativeType("void const *") long pNext() { return VkVideoEncodeProfileRgbConversionInfoVALVE.npNext(address()); }
         /** @return the value of the {@code performEncodeRgbConversion} field. */
-        @NativeType("VkBool32")
-        public boolean performEncodeRgbConversion() { return VkVideoEncodeProfileRgbConversionInfoVALVE.nperformEncodeRgbConversion(address()) != 0; }
+        public @NativeType("VkBool32") boolean performEncodeRgbConversion() { return VkVideoEncodeProfileRgbConversionInfoVALVE.nperformEncodeRgbConversion(address()) != 0; }
 
         /** Sets the specified value to the {@code sType} field. */
         public VkVideoEncodeProfileRgbConversionInfoVALVE.Buffer sType(@NativeType("VkStructureType") int value) { VkVideoEncodeProfileRgbConversionInfoVALVE.nsType(address(), value); return this; }

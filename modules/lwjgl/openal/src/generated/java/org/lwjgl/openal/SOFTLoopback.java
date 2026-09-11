@@ -7,16 +7,28 @@ package org.lwjgl.openal;
 
 import org.jspecify.annotations.*;
 
+import java.lang.foreign.*;
 import java.nio.*;
 
 import org.lwjgl.system.*;
+import org.lwjgl.system.ffm.*;
 
 import static org.lwjgl.system.Checks.*;
-import static org.lwjgl.system.JNI.*;
 import static org.lwjgl.system.MemoryStack.*;
 import static org.lwjgl.system.MemoryUtil.*;
+import static org.lwjgl.system.ffm.FFM.*;
 
 public class SOFTLoopback {
+
+    public static final Binding $ = ffmGenerate(Binding.class, ALC.LIBRARY_CONFIG);
+
+    @FFMFunctionAddress
+    @FFMPrefix("alc")
+    public interface Binding {
+        @FFMPointer long LoopbackOpenDeviceSOFT(MemorySegment __functionAddress, @FFMNullable @FFMPointer long deviceName);
+        boolean IsRenderFormatSupportedSOFT(MemorySegment __functionAddress, @FFMPointer long device, int frequency, int channels, int type);
+        void RenderSamplesSOFT(MemorySegment __functionAddress, @FFMPointer long device, @FFMPointer long buffer, int samples);
+    }
 
     public static final int
         ALC_BYTE_SOFT           = 0x1400,
@@ -47,16 +59,12 @@ public class SOFTLoopback {
 
     /** {@code ALCdevice * alcLoopbackOpenDeviceSOFT(ALCchar const * deviceName)} */
     public static long nalcLoopbackOpenDeviceSOFT(long deviceName) {
-		long __functionAddress = ALC.getICD().alcLoopbackOpenDeviceSOFT;
-        if (CHECKS) {
-            check(__functionAddress);
-        }
-        return invokePP(deviceName, __functionAddress);
+        var __functionAddress = ALC.getICD().alcLoopbackOpenDeviceSOFT;
+        return $.LoopbackOpenDeviceSOFT(__functionAddress, deviceName);
     }
 
     /** {@code ALCdevice * alcLoopbackOpenDeviceSOFT(ALCchar const * deviceName)} */
-    @NativeType("ALCdevice *")
-    public static long alcLoopbackOpenDeviceSOFT(@NativeType("ALCchar const *") @Nullable ByteBuffer deviceName) {
+    public static @NativeType("ALCdevice *") long alcLoopbackOpenDeviceSOFT(@Nullable @NativeType("ALCchar const *") ByteBuffer deviceName) {
         if (CHECKS) {
             checkNT1Safe(deviceName);
         }
@@ -64,12 +72,12 @@ public class SOFTLoopback {
     }
 
     /** {@code ALCdevice * alcLoopbackOpenDeviceSOFT(ALCchar const * deviceName)} */
-    @NativeType("ALCdevice *")
-    public static long alcLoopbackOpenDeviceSOFT(@NativeType("ALCchar const *") @Nullable CharSequence deviceName) {
-        MemoryStack stack = stackGet(); int stackPointer = stack.getPointer();
+    public static @NativeType("ALCdevice *") long alcLoopbackOpenDeviceSOFT(@Nullable @NativeType("ALCchar const *") CharSequence deviceName) {
+        var stack = stackGet();
+        var stackPointer = stack.getPointer();
         try {
             stack.nUTF8Safe(deviceName, true);
-            long deviceNameEncoded = deviceName == null ? NULL : stack.getPointerAddress();
+            var deviceNameEncoded = deviceName == null ? NULL : stack.getPointerAddress();
             return nalcLoopbackOpenDeviceSOFT(deviceNameEncoded);
         } finally {
             stack.setPointer(stackPointer);
@@ -79,83 +87,37 @@ public class SOFTLoopback {
     // --- [ alcIsRenderFormatSupportedSOFT ] ---
 
     /** {@code ALCboolean alcIsRenderFormatSupportedSOFT(ALCdevice * device, ALCsizei frequency, ALCenum channels, ALCenum type)} */
-    @NativeType("ALCboolean")
-    public static boolean alcIsRenderFormatSupportedSOFT(@NativeType("ALCdevice *") long device, @NativeType("ALCsizei") int frequency, @NativeType("ALCenum") int channels, @NativeType("ALCenum") int type) {
-		long __functionAddress = ALC.getICD().alcIsRenderFormatSupportedSOFT;
-        if (CHECKS) {
-            check(__functionAddress);
-            check(device);
-        }
-        return invokePZ(device, frequency, channels, type, __functionAddress);
+    public static @NativeType("ALCboolean") boolean alcIsRenderFormatSupportedSOFT(@NativeType("ALCdevice *") long device, @NativeType("ALCsizei") int frequency, @NativeType("ALCenum") int channels, @NativeType("ALCenum") int type) {
+        var __functionAddress = ALC.getICD().alcIsRenderFormatSupportedSOFT;
+        return $.IsRenderFormatSupportedSOFT(__functionAddress, device, frequency, channels, type);
     }
 
     // --- [ alcRenderSamplesSOFT ] ---
 
     /** {@code ALCvoid alcRenderSamplesSOFT(ALCdevice * device, ALCvoid * buffer, ALCsizei samples)} */
     public static void nalcRenderSamplesSOFT(long device, long buffer, int samples) {
-		long __functionAddress = ALC.getICD().alcRenderSamplesSOFT;
-        if (CHECKS) {
-            check(__functionAddress);
-            check(device);
-        }
-        invokePPV(device, buffer, samples, __functionAddress);
+        var __functionAddress = ALC.getICD().alcRenderSamplesSOFT;
+        $.RenderSamplesSOFT(__functionAddress, device, buffer, samples);
     }
 
     /** {@code ALCvoid alcRenderSamplesSOFT(ALCdevice * device, ALCvoid * buffer, ALCsizei samples)} */
-    @NativeType("ALCvoid")
-    public static void alcRenderSamplesSOFT(@NativeType("ALCdevice *") long device, @NativeType("ALCvoid *") ByteBuffer buffer, @NativeType("ALCsizei") int samples) {
+    public static @NativeType("ALCvoid") void alcRenderSamplesSOFT(@NativeType("ALCdevice *") long device, @NativeType("ALCvoid *") ByteBuffer buffer, @NativeType("ALCsizei") int samples) {
         nalcRenderSamplesSOFT(device, memAddress(buffer), samples);
     }
 
     /** {@code ALCvoid alcRenderSamplesSOFT(ALCdevice * device, ALCvoid * buffer, ALCsizei samples)} */
-    @NativeType("ALCvoid")
-    public static void alcRenderSamplesSOFT(@NativeType("ALCdevice *") long device, @NativeType("ALCvoid *") ShortBuffer buffer, @NativeType("ALCsizei") int samples) {
+    public static @NativeType("ALCvoid") void alcRenderSamplesSOFT(@NativeType("ALCdevice *") long device, @NativeType("ALCvoid *") ShortBuffer buffer, @NativeType("ALCsizei") int samples) {
         nalcRenderSamplesSOFT(device, memAddress(buffer), samples);
     }
 
     /** {@code ALCvoid alcRenderSamplesSOFT(ALCdevice * device, ALCvoid * buffer, ALCsizei samples)} */
-    @NativeType("ALCvoid")
-    public static void alcRenderSamplesSOFT(@NativeType("ALCdevice *") long device, @NativeType("ALCvoid *") IntBuffer buffer, @NativeType("ALCsizei") int samples) {
+    public static @NativeType("ALCvoid") void alcRenderSamplesSOFT(@NativeType("ALCdevice *") long device, @NativeType("ALCvoid *") IntBuffer buffer, @NativeType("ALCsizei") int samples) {
         nalcRenderSamplesSOFT(device, memAddress(buffer), samples);
     }
 
     /** {@code ALCvoid alcRenderSamplesSOFT(ALCdevice * device, ALCvoid * buffer, ALCsizei samples)} */
-    @NativeType("ALCvoid")
-    public static void alcRenderSamplesSOFT(@NativeType("ALCdevice *") long device, @NativeType("ALCvoid *") FloatBuffer buffer, @NativeType("ALCsizei") int samples) {
+    public static @NativeType("ALCvoid") void alcRenderSamplesSOFT(@NativeType("ALCdevice *") long device, @NativeType("ALCvoid *") FloatBuffer buffer, @NativeType("ALCsizei") int samples) {
         nalcRenderSamplesSOFT(device, memAddress(buffer), samples);
-    }
-
-    /** {@code ALCvoid alcRenderSamplesSOFT(ALCdevice * device, ALCvoid * buffer, ALCsizei samples)} */
-    @NativeType("ALCvoid")
-    public static void alcRenderSamplesSOFT(@NativeType("ALCdevice *") long device, @NativeType("ALCvoid *") short[] buffer, @NativeType("ALCsizei") int samples) {
-		long __functionAddress = ALC.getICD().alcRenderSamplesSOFT;
-        if (CHECKS) {
-            check(__functionAddress);
-            check(device);
-        }
-        invokePPV(device, buffer, samples, __functionAddress);
-    }
-
-    /** {@code ALCvoid alcRenderSamplesSOFT(ALCdevice * device, ALCvoid * buffer, ALCsizei samples)} */
-    @NativeType("ALCvoid")
-    public static void alcRenderSamplesSOFT(@NativeType("ALCdevice *") long device, @NativeType("ALCvoid *") int[] buffer, @NativeType("ALCsizei") int samples) {
-		long __functionAddress = ALC.getICD().alcRenderSamplesSOFT;
-        if (CHECKS) {
-            check(__functionAddress);
-            check(device);
-        }
-        invokePPV(device, buffer, samples, __functionAddress);
-    }
-
-    /** {@code ALCvoid alcRenderSamplesSOFT(ALCdevice * device, ALCvoid * buffer, ALCsizei samples)} */
-    @NativeType("ALCvoid")
-    public static void alcRenderSamplesSOFT(@NativeType("ALCdevice *") long device, @NativeType("ALCvoid *") float[] buffer, @NativeType("ALCsizei") int samples) {
-		long __functionAddress = ALC.getICD().alcRenderSamplesSOFT;
-        if (CHECKS) {
-            check(__functionAddress);
-            check(device);
-        }
-        invokePPV(device, buffer, samples, __functionAddress);
     }
 
 }

@@ -12,10 +12,8 @@ import java.nio.*;
 import org.lwjgl.*;
 import org.lwjgl.system.*;
 
-import static org.lwjgl.system.MemoryUtil.*;
-import static org.lwjgl.system.MemoryStack.*;
-
 import static org.lwjgl.openxr.OCULUSExternalCamera.*;
+import static org.lwjgl.system.MemoryUtil.*;
 
 /**
  * <pre><code>
@@ -47,7 +45,7 @@ public class XrExternalCameraOCULUS extends Struct<XrExternalCameraOCULUS> imple
         XrExternalCameraIntrinsicsOCULUS.createSafe(NULL);
         XrExternalCameraExtrinsicsOCULUS.createSafe(NULL);
 
-        Layout layout = __struct(
+        var layout = __struct(
             __member(4),
             __member(POINTER_SIZE),
             __array(1, XR_MAX_EXTERNAL_CAMERA_NAME_SIZE_OCULUS),
@@ -81,24 +79,21 @@ public class XrExternalCameraOCULUS extends Struct<XrExternalCameraOCULUS> imple
      * <p>The created instance holds a strong reference to the container object.</p>
      */
     public XrExternalCameraOCULUS(ByteBuffer container) {
-        super(memAddress(container), __checkContainer(container, SIZEOF));
+        __checkContainer(container, SIZEOF);
+        super(memAddress(container), container);
     }
 
     @Override
     public int sizeof() { return SIZEOF; }
 
     /** @return the value of the {@code type} field. */
-    @NativeType("XrStructureType")
-    public int type() { return ntype(address()); }
+    public @NativeType("XrStructureType") int type() { return ntype(address()); }
     /** @return the value of the {@code next} field. */
-    @NativeType("void const *")
-    public long next() { return nnext(address()); }
+    public @NativeType("void const *") long next() { return nnext(address()); }
     /** @return a {@link ByteBuffer} view of the {@code name} field. */
-    @NativeType("char[XR_MAX_EXTERNAL_CAMERA_NAME_SIZE_OCULUS]")
-    public ByteBuffer name() { return nname(address()); }
+    public @NativeType("char[XR_MAX_EXTERNAL_CAMERA_NAME_SIZE_OCULUS]") ByteBuffer name() { return nname(address()); }
     /** @return the null-terminated string stored in the {@code name} field. */
-    @NativeType("char[XR_MAX_EXTERNAL_CAMERA_NAME_SIZE_OCULUS]")
-    public String nameString() { return nnameString(address()); }
+    public @NativeType("char[XR_MAX_EXTERNAL_CAMERA_NAME_SIZE_OCULUS]") String nameString() { return nnameString(address()); }
     /** @return a {@link XrExternalCameraIntrinsicsOCULUS} view of the {@code intrinsics} field. */
     public XrExternalCameraIntrinsicsOCULUS intrinsics() { return nintrinsics(address()); }
     /** @return a {@link XrExternalCameraExtrinsicsOCULUS} view of the {@code extrinsics} field. */
@@ -118,7 +113,6 @@ public class XrExternalCameraOCULUS extends Struct<XrExternalCameraOCULUS> imple
     ) {
         type(type);
         next(next);
-
         return this;
     }
 
@@ -148,7 +142,7 @@ public class XrExternalCameraOCULUS extends Struct<XrExternalCameraOCULUS> imple
 
     /** Returns a new {@code XrExternalCameraOCULUS} instance allocated with {@link BufferUtils}. */
     public static XrExternalCameraOCULUS create() {
-        ByteBuffer container = BufferUtils.createByteBuffer(SIZEOF);
+        var container = BufferUtils.createByteBuffer(SIZEOF);
         return new XrExternalCameraOCULUS(memAddress(container), container);
     }
 
@@ -186,7 +180,7 @@ public class XrExternalCameraOCULUS extends Struct<XrExternalCameraOCULUS> imple
      * @param capacity the buffer capacity
      */
     public static XrExternalCameraOCULUS.Buffer create(int capacity) {
-        ByteBuffer container = __create(capacity, SIZEOF);
+        var container = __create(capacity, SIZEOF);
         return new Buffer(memAddress(container), container, -1, 0, capacity, capacity);
     }
 
@@ -245,17 +239,17 @@ public class XrExternalCameraOCULUS extends Struct<XrExternalCameraOCULUS> imple
 
     // -----------------------------------
 
-    /** Unsafe version of {@link #type}. */
+    /** Unsafe version of {@link #type() type}. */
     public static int ntype(long struct) { return memGetInt(struct + XrExternalCameraOCULUS.TYPE); }
-    /** Unsafe version of {@link #next}. */
+    /** Unsafe version of {@link #next() next}. */
     public static long nnext(long struct) { return memGetAddress(struct + XrExternalCameraOCULUS.NEXT); }
-    /** Unsafe version of {@link #name}. */
+    /** Unsafe version of {@link #name() name}. */
     public static ByteBuffer nname(long struct) { return memByteBuffer(struct + XrExternalCameraOCULUS.NAME, XR_MAX_EXTERNAL_CAMERA_NAME_SIZE_OCULUS); }
-    /** Unsafe version of {@link #nameString}. */
+    /** Unsafe version of {@link #nameString() nameString}. */
     public static String nnameString(long struct) { return memUTF8(struct + XrExternalCameraOCULUS.NAME); }
-    /** Unsafe version of {@link #intrinsics}. */
+    /** Unsafe version of {@link #intrinsics() intrinsics}. */
     public static XrExternalCameraIntrinsicsOCULUS nintrinsics(long struct) { return XrExternalCameraIntrinsicsOCULUS.create(struct + XrExternalCameraOCULUS.INTRINSICS); }
-    /** Unsafe version of {@link #extrinsics}. */
+    /** Unsafe version of {@link #extrinsics() extrinsics}. */
     public static XrExternalCameraExtrinsicsOCULUS nextrinsics(long struct) { return XrExternalCameraExtrinsicsOCULUS.create(struct + XrExternalCameraOCULUS.EXTRINSICS); }
 
     /** Unsafe version of {@link #type(int) type}. */
@@ -307,17 +301,13 @@ public class XrExternalCameraOCULUS extends Struct<XrExternalCameraOCULUS> imple
         }
 
         /** @return the value of the {@code type} field. */
-        @NativeType("XrStructureType")
-        public int type() { return XrExternalCameraOCULUS.ntype(address()); }
+        public @NativeType("XrStructureType") int type() { return XrExternalCameraOCULUS.ntype(address()); }
         /** @return the value of the {@code next} field. */
-        @NativeType("void const *")
-        public long next() { return XrExternalCameraOCULUS.nnext(address()); }
+        public @NativeType("void const *") long next() { return XrExternalCameraOCULUS.nnext(address()); }
         /** @return a {@link ByteBuffer} view of the {@code name} field. */
-        @NativeType("char[XR_MAX_EXTERNAL_CAMERA_NAME_SIZE_OCULUS]")
-        public ByteBuffer name() { return XrExternalCameraOCULUS.nname(address()); }
+        public @NativeType("char[XR_MAX_EXTERNAL_CAMERA_NAME_SIZE_OCULUS]") ByteBuffer name() { return XrExternalCameraOCULUS.nname(address()); }
         /** @return the null-terminated string stored in the {@code name} field. */
-        @NativeType("char[XR_MAX_EXTERNAL_CAMERA_NAME_SIZE_OCULUS]")
-        public String nameString() { return XrExternalCameraOCULUS.nnameString(address()); }
+        public @NativeType("char[XR_MAX_EXTERNAL_CAMERA_NAME_SIZE_OCULUS]") String nameString() { return XrExternalCameraOCULUS.nnameString(address()); }
         /** @return a {@link XrExternalCameraIntrinsicsOCULUS} view of the {@code intrinsics} field. */
         public XrExternalCameraIntrinsicsOCULUS intrinsics() { return XrExternalCameraOCULUS.nintrinsics(address()); }
         /** @return a {@link XrExternalCameraExtrinsicsOCULUS} view of the {@code extrinsics} field. */

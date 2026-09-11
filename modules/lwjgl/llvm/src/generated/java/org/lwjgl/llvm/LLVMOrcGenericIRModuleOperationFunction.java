@@ -8,41 +8,31 @@ package org.lwjgl.llvm;
 import org.jspecify.annotations.*;
 
 import org.lwjgl.system.*;
+import org.lwjgl.system.ffm.*;
 
 import static org.lwjgl.system.MemoryUtil.*;
+import static org.lwjgl.system.ffm.FFM.*;
 
 /** Callback function: {@link #invoke LLVMOrcGenericIRModuleOperationFunction} */
-public abstract class LLVMOrcGenericIRModuleOperationFunction extends Callback implements LLVMOrcGenericIRModuleOperationFunctionI {
+@FunctionalInterface
+@NativeType("LLVMOrcGenericIRModuleOperationFunction")
+public interface LLVMOrcGenericIRModuleOperationFunction extends Callback {
 
-    /**
-     * Creates a {@code LLVMOrcGenericIRModuleOperationFunction} instance from the specified function pointer.
-     *
-     * @return the new {@code LLVMOrcGenericIRModuleOperationFunction}
-     */
-    public static LLVMOrcGenericIRModuleOperationFunction create(long functionPointer) { return create(Callback.get(functionPointer), functionPointer); }
+    UpcallBinder<LLVMOrcGenericIRModuleOperationFunction> $ = ffmUpcall(LLVMOrcGenericIRModuleOperationFunction.class, LLVMCore.LazyInit.BINDER_CONFIG);
+
+    @Override
+    default UpcallBinder<LLVMOrcGenericIRModuleOperationFunction> binder() { return $; }
+
+    /** Creates a {@code LLVMOrcGenericIRModuleOperationFunction} instance from the specified function pointer. */
+    static LLVMOrcGenericIRModuleOperationFunction create(long functionPointer) { return $.container(Upcalls.get(functionPointer), functionPointer); }
 
     /** Like {@link #create(long) create}, but returns {@code null} if {@code functionPointer} is {@code NULL}. */
-    public static @Nullable LLVMOrcGenericIRModuleOperationFunction createSafe(long functionPointer) { return functionPointer == NULL ? null : create(functionPointer); }
+    static @Nullable LLVMOrcGenericIRModuleOperationFunction createSafe(long functionPointer) { return functionPointer == NULL ? null : create(functionPointer); }
 
-    /** Creates a {@code LLVMOrcGenericIRModuleOperationFunction} instance that delegates to the specified {@code LLVMOrcGenericIRModuleOperationFunctionI} instance. */
-    public static LLVMOrcGenericIRModuleOperationFunction create(LLVMOrcGenericIRModuleOperationFunctionI instance) { return create(instance, instance.address()); }
+    /** Creates a {@code LLVMOrcGenericIRModuleOperationFunction} instance that delegates to the specified callback. */
+    static LLVMOrcGenericIRModuleOperationFunction create(LLVMOrcGenericIRModuleOperationFunction instance) { return $.container(instance, instance.address()); }
 
-    private static LLVMOrcGenericIRModuleOperationFunction create(LLVMOrcGenericIRModuleOperationFunctionI instance, long functionPointer) {
-        return instance instanceof LLVMOrcGenericIRModuleOperationFunction
-            ? (LLVMOrcGenericIRModuleOperationFunction)instance
-            : new LLVMOrcGenericIRModuleOperationFunction(functionPointer) {
-                @Override public long invoke(long Ctx, long M) {
-                    return instance.invoke(Ctx, M);
-                }
-            };
-    }
-
-    protected LLVMOrcGenericIRModuleOperationFunction() {
-        super(DESCRIPTOR);
-    }
-
-    LLVMOrcGenericIRModuleOperationFunction(long functionPointer) {
-        super(functionPointer);
-    }
+    /** {@code LLVMErrorRef (* LLVMOrcGenericIRModuleOperationFunction) (void * Ctx, LLVMModuleRef M)} */
+    @FFMPointer @NativeType("LLVMErrorRef") long invoke(@FFMPointer @NativeType("void *") long Ctx, @FFMPointer @NativeType("LLVMModuleRef") long M);
 
 }

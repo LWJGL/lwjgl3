@@ -13,7 +13,6 @@ import org.lwjgl.*;
 import org.lwjgl.system.*;
 
 import static org.lwjgl.system.MemoryUtil.*;
-import static org.lwjgl.system.MemoryStack.*;
 
 /**
  * <pre>{@code
@@ -48,7 +47,7 @@ public class SDL_AsyncIOOutcome extends Struct<SDL_AsyncIOOutcome> implements Na
         USERDATA;
 
     static {
-        Layout layout = __struct(
+        var layout = __struct(
             __member(POINTER_SIZE),
             __member(4),
             __member(4),
@@ -88,36 +87,29 @@ public class SDL_AsyncIOOutcome extends Struct<SDL_AsyncIOOutcome> implements Na
      * <p>The created instance holds a strong reference to the container object.</p>
      */
     public SDL_AsyncIOOutcome(ByteBuffer container) {
-        super(memAddress(container), __checkContainer(container, SIZEOF));
+        __checkContainer(container, SIZEOF);
+        super(memAddress(container), container);
     }
 
     @Override
     public int sizeof() { return SIZEOF; }
 
     /** @return the value of the {@code asyncio} field. */
-    @NativeType("SDL_AsyncIO *")
-    public long asyncio() { return nasyncio(address()); }
+    public @NativeType("SDL_AsyncIO *") long asyncio() { return nasyncio(address()); }
     /** @return the value of the {@code type} field. */
-    @NativeType("SDL_AsyncIOTaskType")
-    public int type() { return ntype(address()); }
+    public @NativeType("SDL_AsyncIOTaskType") int type() { return ntype(address()); }
     /** @return the value of the {@code result} field. */
-    @NativeType("SDL_AsyncIOResult")
-    public int result() { return nresult(address()); }
+    public @NativeType("SDL_AsyncIOResult") int result() { return nresult(address()); }
     /** @return a {@link ByteBuffer} view of the data pointed to by the {@code buffer} field. */
-    @NativeType("void *")
-    public ByteBuffer buffer(int capacity) { return nbuffer(address(), capacity); }
+    public @NativeType("void *") ByteBuffer buffer(int capacity) { return nbuffer(address(), capacity); }
     /** @return the value of the {@code offset} field. */
-    @NativeType("Uint64")
-    public long offset() { return noffset(address()); }
+    public @NativeType("Uint64") long offset() { return noffset(address()); }
     /** @return the value of the {@code bytes_requested} field. */
-    @NativeType("Uint64")
-    public long bytes_requested() { return nbytes_requested(address()); }
+    public @NativeType("Uint64") long bytes_requested() { return nbytes_requested(address()); }
     /** @return the value of the {@code bytes_transferred} field. */
-    @NativeType("Uint64")
-    public long bytes_transferred() { return nbytes_transferred(address()); }
+    public @NativeType("Uint64") long bytes_transferred() { return nbytes_transferred(address()); }
     /** @return the value of the {@code userdata} field. */
-    @NativeType("void *")
-    public long userdata() { return nuserdata(address()); }
+    public @NativeType("void *") long userdata() { return nuserdata(address()); }
 
     // -----------------------------------
 
@@ -133,7 +125,7 @@ public class SDL_AsyncIOOutcome extends Struct<SDL_AsyncIOOutcome> implements Na
 
     /** Returns a new {@code SDL_AsyncIOOutcome} instance allocated with {@link BufferUtils}. */
     public static SDL_AsyncIOOutcome create() {
-        ByteBuffer container = BufferUtils.createByteBuffer(SIZEOF);
+        var container = BufferUtils.createByteBuffer(SIZEOF);
         return new SDL_AsyncIOOutcome(memAddress(container), container);
     }
 
@@ -171,7 +163,7 @@ public class SDL_AsyncIOOutcome extends Struct<SDL_AsyncIOOutcome> implements Na
      * @param capacity the buffer capacity
      */
     public static SDL_AsyncIOOutcome.Buffer create(int capacity) {
-        ByteBuffer container = __create(capacity, SIZEOF);
+        var container = __create(capacity, SIZEOF);
         return new Buffer(memAddress(container), container, -1, 0, capacity, capacity);
     }
 
@@ -230,21 +222,21 @@ public class SDL_AsyncIOOutcome extends Struct<SDL_AsyncIOOutcome> implements Na
 
     // -----------------------------------
 
-    /** Unsafe version of {@link #asyncio}. */
+    /** Unsafe version of {@link #asyncio() asyncio}. */
     public static long nasyncio(long struct) { return memGetAddress(struct + SDL_AsyncIOOutcome.ASYNCIO); }
-    /** Unsafe version of {@link #type}. */
+    /** Unsafe version of {@link #type() type}. */
     public static int ntype(long struct) { return memGetInt(struct + SDL_AsyncIOOutcome.TYPE); }
-    /** Unsafe version of {@link #result}. */
+    /** Unsafe version of {@link #result() result}. */
     public static int nresult(long struct) { return memGetInt(struct + SDL_AsyncIOOutcome.RESULT); }
     /** Unsafe version of {@link #buffer(int) buffer}. */
     public static ByteBuffer nbuffer(long struct, int capacity) { return memByteBuffer(memGetAddress(struct + SDL_AsyncIOOutcome.BUFFER), capacity); }
-    /** Unsafe version of {@link #offset}. */
+    /** Unsafe version of {@link #offset() offset}. */
     public static long noffset(long struct) { return memGetLong(struct + SDL_AsyncIOOutcome.OFFSET); }
-    /** Unsafe version of {@link #bytes_requested}. */
+    /** Unsafe version of {@link #bytes_requested() bytes_requested}. */
     public static long nbytes_requested(long struct) { return memGetLong(struct + SDL_AsyncIOOutcome.BYTES_REQUESTED); }
-    /** Unsafe version of {@link #bytes_transferred}. */
+    /** Unsafe version of {@link #bytes_transferred() bytes_transferred}. */
     public static long nbytes_transferred(long struct) { return memGetLong(struct + SDL_AsyncIOOutcome.BYTES_TRANSFERRED); }
-    /** Unsafe version of {@link #userdata}. */
+    /** Unsafe version of {@link #userdata() userdata}. */
     public static long nuserdata(long struct) { return memGetAddress(struct + SDL_AsyncIOOutcome.USERDATA); }
 
     // -----------------------------------
@@ -291,29 +283,21 @@ public class SDL_AsyncIOOutcome extends Struct<SDL_AsyncIOOutcome> implements Na
         }
 
         /** @return the value of the {@code asyncio} field. */
-        @NativeType("SDL_AsyncIO *")
-        public long asyncio() { return SDL_AsyncIOOutcome.nasyncio(address()); }
+        public @NativeType("SDL_AsyncIO *") long asyncio() { return SDL_AsyncIOOutcome.nasyncio(address()); }
         /** @return the value of the {@code type} field. */
-        @NativeType("SDL_AsyncIOTaskType")
-        public int type() { return SDL_AsyncIOOutcome.ntype(address()); }
+        public @NativeType("SDL_AsyncIOTaskType") int type() { return SDL_AsyncIOOutcome.ntype(address()); }
         /** @return the value of the {@code result} field. */
-        @NativeType("SDL_AsyncIOResult")
-        public int result() { return SDL_AsyncIOOutcome.nresult(address()); }
+        public @NativeType("SDL_AsyncIOResult") int result() { return SDL_AsyncIOOutcome.nresult(address()); }
         /** @return a {@link ByteBuffer} view of the data pointed to by the {@code buffer} field. */
-        @NativeType("void *")
-        public ByteBuffer buffer(int capacity) { return SDL_AsyncIOOutcome.nbuffer(address(), capacity); }
+        public @NativeType("void *") ByteBuffer buffer(int capacity) { return SDL_AsyncIOOutcome.nbuffer(address(), capacity); }
         /** @return the value of the {@code offset} field. */
-        @NativeType("Uint64")
-        public long offset() { return SDL_AsyncIOOutcome.noffset(address()); }
+        public @NativeType("Uint64") long offset() { return SDL_AsyncIOOutcome.noffset(address()); }
         /** @return the value of the {@code bytes_requested} field. */
-        @NativeType("Uint64")
-        public long bytes_requested() { return SDL_AsyncIOOutcome.nbytes_requested(address()); }
+        public @NativeType("Uint64") long bytes_requested() { return SDL_AsyncIOOutcome.nbytes_requested(address()); }
         /** @return the value of the {@code bytes_transferred} field. */
-        @NativeType("Uint64")
-        public long bytes_transferred() { return SDL_AsyncIOOutcome.nbytes_transferred(address()); }
+        public @NativeType("Uint64") long bytes_transferred() { return SDL_AsyncIOOutcome.nbytes_transferred(address()); }
         /** @return the value of the {@code userdata} field. */
-        @NativeType("void *")
-        public long userdata() { return SDL_AsyncIOOutcome.nuserdata(address()); }
+        public @NativeType("void *") long userdata() { return SDL_AsyncIOOutcome.nuserdata(address()); }
 
     }
 

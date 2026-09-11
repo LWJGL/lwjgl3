@@ -13,7 +13,6 @@ import org.lwjgl.*;
 import org.lwjgl.system.*;
 
 import static org.lwjgl.system.MemoryUtil.*;
-import static org.lwjgl.system.MemoryStack.*;
 
 /**
  * <pre>{@code
@@ -41,7 +40,7 @@ public class MeshoptMeshlet extends Struct<MeshoptMeshlet> implements NativeReso
         TRIANGLE_COUNT;
 
     static {
-        Layout layout = __struct(
+        var layout = __struct(
             __member(4),
             __member(4),
             __member(4),
@@ -73,24 +72,21 @@ public class MeshoptMeshlet extends Struct<MeshoptMeshlet> implements NativeReso
      * <p>The created instance holds a strong reference to the container object.</p>
      */
     public MeshoptMeshlet(ByteBuffer container) {
-        super(memAddress(container), __checkContainer(container, SIZEOF));
+        __checkContainer(container, SIZEOF);
+        super(memAddress(container), container);
     }
 
     @Override
     public int sizeof() { return SIZEOF; }
 
     /** @return the value of the {@code vertex_offset} field. */
-    @NativeType("unsigned int")
-    public int vertex_offset() { return nvertex_offset(address()); }
+    public @NativeType("unsigned int") int vertex_offset() { return nvertex_offset(address()); }
     /** @return the value of the {@code triangle_offset} field. */
-    @NativeType("unsigned int")
-    public int triangle_offset() { return ntriangle_offset(address()); }
+    public @NativeType("unsigned int") int triangle_offset() { return ntriangle_offset(address()); }
     /** @return the value of the {@code vertex_count} field. */
-    @NativeType("unsigned int")
-    public int vertex_count() { return nvertex_count(address()); }
+    public @NativeType("unsigned int") int vertex_count() { return nvertex_count(address()); }
     /** @return the value of the {@code triangle_count} field. */
-    @NativeType("unsigned int")
-    public int triangle_count() { return ntriangle_count(address()); }
+    public @NativeType("unsigned int") int triangle_count() { return ntriangle_count(address()); }
 
     // -----------------------------------
 
@@ -106,7 +102,7 @@ public class MeshoptMeshlet extends Struct<MeshoptMeshlet> implements NativeReso
 
     /** Returns a new {@code MeshoptMeshlet} instance allocated with {@link BufferUtils}. */
     public static MeshoptMeshlet create() {
-        ByteBuffer container = BufferUtils.createByteBuffer(SIZEOF);
+        var container = BufferUtils.createByteBuffer(SIZEOF);
         return new MeshoptMeshlet(memAddress(container), container);
     }
 
@@ -144,7 +140,7 @@ public class MeshoptMeshlet extends Struct<MeshoptMeshlet> implements NativeReso
      * @param capacity the buffer capacity
      */
     public static MeshoptMeshlet.Buffer create(int capacity) {
-        ByteBuffer container = __create(capacity, SIZEOF);
+        var container = __create(capacity, SIZEOF);
         return new Buffer(memAddress(container), container, -1, 0, capacity, capacity);
     }
 
@@ -203,13 +199,13 @@ public class MeshoptMeshlet extends Struct<MeshoptMeshlet> implements NativeReso
 
     // -----------------------------------
 
-    /** Unsafe version of {@link #vertex_offset}. */
+    /** Unsafe version of {@link #vertex_offset() vertex_offset}. */
     public static int nvertex_offset(long struct) { return memGetInt(struct + MeshoptMeshlet.VERTEX_OFFSET); }
-    /** Unsafe version of {@link #triangle_offset}. */
+    /** Unsafe version of {@link #triangle_offset() triangle_offset}. */
     public static int ntriangle_offset(long struct) { return memGetInt(struct + MeshoptMeshlet.TRIANGLE_OFFSET); }
-    /** Unsafe version of {@link #vertex_count}. */
+    /** Unsafe version of {@link #vertex_count() vertex_count}. */
     public static int nvertex_count(long struct) { return memGetInt(struct + MeshoptMeshlet.VERTEX_COUNT); }
-    /** Unsafe version of {@link #triangle_count}. */
+    /** Unsafe version of {@link #triangle_count() triangle_count}. */
     public static int ntriangle_count(long struct) { return memGetInt(struct + MeshoptMeshlet.TRIANGLE_COUNT); }
 
     // -----------------------------------
@@ -256,17 +252,13 @@ public class MeshoptMeshlet extends Struct<MeshoptMeshlet> implements NativeReso
         }
 
         /** @return the value of the {@code vertex_offset} field. */
-        @NativeType("unsigned int")
-        public int vertex_offset() { return MeshoptMeshlet.nvertex_offset(address()); }
+        public @NativeType("unsigned int") int vertex_offset() { return MeshoptMeshlet.nvertex_offset(address()); }
         /** @return the value of the {@code triangle_offset} field. */
-        @NativeType("unsigned int")
-        public int triangle_offset() { return MeshoptMeshlet.ntriangle_offset(address()); }
+        public @NativeType("unsigned int") int triangle_offset() { return MeshoptMeshlet.ntriangle_offset(address()); }
         /** @return the value of the {@code vertex_count} field. */
-        @NativeType("unsigned int")
-        public int vertex_count() { return MeshoptMeshlet.nvertex_count(address()); }
+        public @NativeType("unsigned int") int vertex_count() { return MeshoptMeshlet.nvertex_count(address()); }
         /** @return the value of the {@code triangle_count} field. */
-        @NativeType("unsigned int")
-        public int triangle_count() { return MeshoptMeshlet.ntriangle_count(address()); }
+        public @NativeType("unsigned int") int triangle_count() { return MeshoptMeshlet.ntriangle_count(address()); }
 
     }
 

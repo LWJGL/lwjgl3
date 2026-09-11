@@ -14,7 +14,6 @@ import org.lwjgl.system.*;
 
 import static org.lwjgl.system.Checks.*;
 import static org.lwjgl.system.MemoryUtil.*;
-import static org.lwjgl.system.MemoryStack.*;
 
 /**
  * <pre><code>
@@ -45,7 +44,7 @@ public class VkGraphicsShaderGroupCreateInfoNV extends Struct<VkGraphicsShaderGr
         PTESSELLATIONSTATE;
 
     static {
-        Layout layout = __struct(
+        var layout = __struct(
             __member(4),
             __member(POINTER_SIZE),
             __member(4),
@@ -81,30 +80,25 @@ public class VkGraphicsShaderGroupCreateInfoNV extends Struct<VkGraphicsShaderGr
      * <p>The created instance holds a strong reference to the container object.</p>
      */
     public VkGraphicsShaderGroupCreateInfoNV(ByteBuffer container) {
-        super(memAddress(container), __checkContainer(container, SIZEOF));
+        __checkContainer(container, SIZEOF);
+        super(memAddress(container), container);
     }
 
     @Override
     public int sizeof() { return SIZEOF; }
 
     /** @return the value of the {@code sType} field. */
-    @NativeType("VkStructureType")
-    public int sType() { return nsType(address()); }
+    public @NativeType("VkStructureType") int sType() { return nsType(address()); }
     /** @return the value of the {@code pNext} field. */
-    @NativeType("void const *")
-    public long pNext() { return npNext(address()); }
+    public @NativeType("void const *") long pNext() { return npNext(address()); }
     /** @return the value of the {@code stageCount} field. */
-    @NativeType("uint32_t")
-    public int stageCount() { return nstageCount(address()); }
+    public @NativeType("uint32_t") int stageCount() { return nstageCount(address()); }
     /** @return a {@link VkPipelineShaderStageCreateInfo.Buffer} view of the struct array pointed to by the {@code pStages} field. */
-    @NativeType("VkPipelineShaderStageCreateInfo const *")
-    public VkPipelineShaderStageCreateInfo.Buffer pStages() { return npStages(address()); }
+    public @NativeType("VkPipelineShaderStageCreateInfo const *") VkPipelineShaderStageCreateInfo.Buffer pStages() { return npStages(address()); }
     /** @return a {@link VkPipelineVertexInputStateCreateInfo} view of the struct pointed to by the {@code pVertexInputState} field. */
-    @NativeType("VkPipelineVertexInputStateCreateInfo const *")
-    public @Nullable VkPipelineVertexInputStateCreateInfo pVertexInputState() { return npVertexInputState(address()); }
+    public @Nullable @NativeType("VkPipelineVertexInputStateCreateInfo const *") VkPipelineVertexInputStateCreateInfo pVertexInputState() { return npVertexInputState(address()); }
     /** @return a {@link VkPipelineTessellationStateCreateInfo} view of the struct pointed to by the {@code pTessellationState} field. */
-    @NativeType("VkPipelineTessellationStateCreateInfo const *")
-    public @Nullable VkPipelineTessellationStateCreateInfo pTessellationState() { return npTessellationState(address()); }
+    public @Nullable @NativeType("VkPipelineTessellationStateCreateInfo const *") VkPipelineTessellationStateCreateInfo pTessellationState() { return npTessellationState(address()); }
 
     /** Sets the specified value to the {@code sType} field. */
     public VkGraphicsShaderGroupCreateInfoNV sType(@NativeType("VkStructureType") int value) { nsType(address(), value); return this; }
@@ -132,7 +126,6 @@ public class VkGraphicsShaderGroupCreateInfoNV extends Struct<VkGraphicsShaderGr
         pStages(pStages);
         pVertexInputState(pVertexInputState);
         pTessellationState(pTessellationState);
-
         return this;
     }
 
@@ -162,7 +155,7 @@ public class VkGraphicsShaderGroupCreateInfoNV extends Struct<VkGraphicsShaderGr
 
     /** Returns a new {@code VkGraphicsShaderGroupCreateInfoNV} instance allocated with {@link BufferUtils}. */
     public static VkGraphicsShaderGroupCreateInfoNV create() {
-        ByteBuffer container = BufferUtils.createByteBuffer(SIZEOF);
+        var container = BufferUtils.createByteBuffer(SIZEOF);
         return new VkGraphicsShaderGroupCreateInfoNV(memAddress(container), container);
     }
 
@@ -200,7 +193,7 @@ public class VkGraphicsShaderGroupCreateInfoNV extends Struct<VkGraphicsShaderGr
      * @param capacity the buffer capacity
      */
     public static VkGraphicsShaderGroupCreateInfoNV.Buffer create(int capacity) {
-        ByteBuffer container = __create(capacity, SIZEOF);
+        var container = __create(capacity, SIZEOF);
         return new Buffer(memAddress(container), container, -1, 0, capacity, capacity);
     }
 
@@ -259,17 +252,17 @@ public class VkGraphicsShaderGroupCreateInfoNV extends Struct<VkGraphicsShaderGr
 
     // -----------------------------------
 
-    /** Unsafe version of {@link #sType}. */
+    /** Unsafe version of {@link #sType() sType}. */
     public static int nsType(long struct) { return memGetInt(struct + VkGraphicsShaderGroupCreateInfoNV.STYPE); }
-    /** Unsafe version of {@link #pNext}. */
+    /** Unsafe version of {@link #pNext() pNext}. */
     public static long npNext(long struct) { return memGetAddress(struct + VkGraphicsShaderGroupCreateInfoNV.PNEXT); }
-    /** Unsafe version of {@link #stageCount}. */
+    /** Unsafe version of {@link #stageCount() stageCount}. */
     public static int nstageCount(long struct) { return memGetInt(struct + VkGraphicsShaderGroupCreateInfoNV.STAGECOUNT); }
-    /** Unsafe version of {@link #pStages}. */
+    /** Unsafe version of {@link #pStages() pStages}. */
     public static VkPipelineShaderStageCreateInfo.Buffer npStages(long struct) { return VkPipelineShaderStageCreateInfo.create(memGetAddress(struct + VkGraphicsShaderGroupCreateInfoNV.PSTAGES), nstageCount(struct)); }
-    /** Unsafe version of {@link #pVertexInputState}. */
+    /** Unsafe version of {@link #pVertexInputState() pVertexInputState}. */
     public static @Nullable VkPipelineVertexInputStateCreateInfo npVertexInputState(long struct) { return VkPipelineVertexInputStateCreateInfo.createSafe(memGetAddress(struct + VkGraphicsShaderGroupCreateInfoNV.PVERTEXINPUTSTATE)); }
-    /** Unsafe version of {@link #pTessellationState}. */
+    /** Unsafe version of {@link #pTessellationState() pTessellationState}. */
     public static @Nullable VkPipelineTessellationStateCreateInfo npTessellationState(long struct) { return VkPipelineTessellationStateCreateInfo.createSafe(memGetAddress(struct + VkGraphicsShaderGroupCreateInfoNV.PTESSELLATIONSTATE)); }
 
     /** Unsafe version of {@link #sType(int) sType}. */
@@ -279,7 +272,10 @@ public class VkGraphicsShaderGroupCreateInfoNV extends Struct<VkGraphicsShaderGr
     /** Sets the specified value to the {@code stageCount} field of the specified {@code struct}. */
     public static void nstageCount(long struct, int value) { memPutInt(struct + VkGraphicsShaderGroupCreateInfoNV.STAGECOUNT, value); }
     /** Unsafe version of {@link #pStages(VkPipelineShaderStageCreateInfo.Buffer) pStages}. */
-    public static void npStages(long struct, VkPipelineShaderStageCreateInfo.Buffer value) { memPutAddress(struct + VkGraphicsShaderGroupCreateInfoNV.PSTAGES, value.address()); nstageCount(struct, value.remaining()); }
+    public static void npStages(long struct, VkPipelineShaderStageCreateInfo.Buffer value) {
+        memPutAddress(struct + VkGraphicsShaderGroupCreateInfoNV.PSTAGES, value.address());
+        nstageCount(struct, value.remaining());
+    }
     /** Unsafe version of {@link #pVertexInputState(VkPipelineVertexInputStateCreateInfo) pVertexInputState}. */
     public static void npVertexInputState(long struct, @Nullable VkPipelineVertexInputStateCreateInfo value) { memPutAddress(struct + VkGraphicsShaderGroupCreateInfoNV.PVERTEXINPUTSTATE, memAddressSafe(value)); }
     /** Unsafe version of {@link #pTessellationState(VkPipelineTessellationStateCreateInfo) pTessellationState}. */
@@ -292,10 +288,10 @@ public class VkGraphicsShaderGroupCreateInfoNV extends Struct<VkGraphicsShaderGr
      */
     public static void validate(long struct) {
         int stageCount = nstageCount(struct);
-        long pStages = memGetAddress(struct + VkGraphicsShaderGroupCreateInfoNV.PSTAGES);
+        var pStages = memGetAddress(struct + VkGraphicsShaderGroupCreateInfoNV.PSTAGES);
         check(pStages);
         validate(pStages, stageCount, VkPipelineShaderStageCreateInfo.SIZEOF, VkPipelineShaderStageCreateInfo::validate);
-        long pVertexInputState = memGetAddress(struct + VkGraphicsShaderGroupCreateInfoNV.PVERTEXINPUTSTATE);
+        var pVertexInputState = memGetAddress(struct + VkGraphicsShaderGroupCreateInfoNV.PVERTEXINPUTSTATE);
         if (pVertexInputState != NULL) {
             VkPipelineVertexInputStateCreateInfo.validate(pVertexInputState);
         }
@@ -345,23 +341,17 @@ public class VkGraphicsShaderGroupCreateInfoNV extends Struct<VkGraphicsShaderGr
         }
 
         /** @return the value of the {@code sType} field. */
-        @NativeType("VkStructureType")
-        public int sType() { return VkGraphicsShaderGroupCreateInfoNV.nsType(address()); }
+        public @NativeType("VkStructureType") int sType() { return VkGraphicsShaderGroupCreateInfoNV.nsType(address()); }
         /** @return the value of the {@code pNext} field. */
-        @NativeType("void const *")
-        public long pNext() { return VkGraphicsShaderGroupCreateInfoNV.npNext(address()); }
+        public @NativeType("void const *") long pNext() { return VkGraphicsShaderGroupCreateInfoNV.npNext(address()); }
         /** @return the value of the {@code stageCount} field. */
-        @NativeType("uint32_t")
-        public int stageCount() { return VkGraphicsShaderGroupCreateInfoNV.nstageCount(address()); }
+        public @NativeType("uint32_t") int stageCount() { return VkGraphicsShaderGroupCreateInfoNV.nstageCount(address()); }
         /** @return a {@link VkPipelineShaderStageCreateInfo.Buffer} view of the struct array pointed to by the {@code pStages} field. */
-        @NativeType("VkPipelineShaderStageCreateInfo const *")
-        public VkPipelineShaderStageCreateInfo.Buffer pStages() { return VkGraphicsShaderGroupCreateInfoNV.npStages(address()); }
+        public @NativeType("VkPipelineShaderStageCreateInfo const *") VkPipelineShaderStageCreateInfo.Buffer pStages() { return VkGraphicsShaderGroupCreateInfoNV.npStages(address()); }
         /** @return a {@link VkPipelineVertexInputStateCreateInfo} view of the struct pointed to by the {@code pVertexInputState} field. */
-        @NativeType("VkPipelineVertexInputStateCreateInfo const *")
-        public @Nullable VkPipelineVertexInputStateCreateInfo pVertexInputState() { return VkGraphicsShaderGroupCreateInfoNV.npVertexInputState(address()); }
+        public @Nullable @NativeType("VkPipelineVertexInputStateCreateInfo const *") VkPipelineVertexInputStateCreateInfo pVertexInputState() { return VkGraphicsShaderGroupCreateInfoNV.npVertexInputState(address()); }
         /** @return a {@link VkPipelineTessellationStateCreateInfo} view of the struct pointed to by the {@code pTessellationState} field. */
-        @NativeType("VkPipelineTessellationStateCreateInfo const *")
-        public @Nullable VkPipelineTessellationStateCreateInfo pTessellationState() { return VkGraphicsShaderGroupCreateInfoNV.npTessellationState(address()); }
+        public @Nullable @NativeType("VkPipelineTessellationStateCreateInfo const *") VkPipelineTessellationStateCreateInfo pTessellationState() { return VkGraphicsShaderGroupCreateInfoNV.npTessellationState(address()); }
 
         /** Sets the specified value to the {@code sType} field. */
         public VkGraphicsShaderGroupCreateInfoNV.Buffer sType(@NativeType("VkStructureType") int value) { VkGraphicsShaderGroupCreateInfoNV.nsType(address(), value); return this; }

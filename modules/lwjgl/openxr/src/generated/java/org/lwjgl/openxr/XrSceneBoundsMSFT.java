@@ -14,7 +14,6 @@ import org.lwjgl.system.*;
 
 import static org.lwjgl.system.Checks.*;
 import static org.lwjgl.system.MemoryUtil.*;
-import static org.lwjgl.system.MemoryStack.*;
 
 /**
  * <pre><code>
@@ -49,7 +48,7 @@ public class XrSceneBoundsMSFT extends Struct<XrSceneBoundsMSFT> implements Nati
         FRUSTUMS;
 
     static {
-        Layout layout = __struct(
+        var layout = __struct(
             __member(POINTER_SIZE),
             __member(8),
             __member(4),
@@ -89,36 +88,29 @@ public class XrSceneBoundsMSFT extends Struct<XrSceneBoundsMSFT> implements Nati
      * <p>The created instance holds a strong reference to the container object.</p>
      */
     public XrSceneBoundsMSFT(ByteBuffer container) {
-        super(memAddress(container), __checkContainer(container, SIZEOF));
+        __checkContainer(container, SIZEOF);
+        super(memAddress(container), container);
     }
 
     @Override
     public int sizeof() { return SIZEOF; }
 
     /** @return the value of the {@code space} field. */
-    @NativeType("XrSpace")
-    public long space() { return nspace(address()); }
+    public @NativeType("XrSpace") long space() { return nspace(address()); }
     /** @return the value of the {@code time} field. */
-    @NativeType("XrTime")
-    public long time() { return ntime(address()); }
+    public @NativeType("XrTime") long time() { return ntime(address()); }
     /** @return the value of the {@code sphereCount} field. */
-    @NativeType("uint32_t")
-    public int sphereCount() { return nsphereCount(address()); }
+    public @NativeType("uint32_t") int sphereCount() { return nsphereCount(address()); }
     /** @return a {@link XrSceneSphereBoundMSFT.Buffer} view of the struct array pointed to by the {@code spheres} field. */
-    @NativeType("XrSceneSphereBoundMSFT const *")
-    public XrSceneSphereBoundMSFT.@Nullable Buffer spheres() { return nspheres(address()); }
+    public @NativeType("XrSceneSphereBoundMSFT const *") XrSceneSphereBoundMSFT.@Nullable Buffer spheres() { return nspheres(address()); }
     /** @return the value of the {@code boxCount} field. */
-    @NativeType("uint32_t")
-    public int boxCount() { return nboxCount(address()); }
+    public @NativeType("uint32_t") int boxCount() { return nboxCount(address()); }
     /** @return a {@link XrSceneOrientedBoxBoundMSFT.Buffer} view of the struct array pointed to by the {@code boxes} field. */
-    @NativeType("XrSceneOrientedBoxBoundMSFT const *")
-    public XrSceneOrientedBoxBoundMSFT.@Nullable Buffer boxes() { return nboxes(address()); }
+    public @NativeType("XrSceneOrientedBoxBoundMSFT const *") XrSceneOrientedBoxBoundMSFT.@Nullable Buffer boxes() { return nboxes(address()); }
     /** @return the value of the {@code frustumCount} field. */
-    @NativeType("uint32_t")
-    public int frustumCount() { return nfrustumCount(address()); }
+    public @NativeType("uint32_t") int frustumCount() { return nfrustumCount(address()); }
     /** @return a {@link XrSceneFrustumBoundMSFT.Buffer} view of the struct array pointed to by the {@code frustums} field. */
-    @NativeType("XrSceneFrustumBoundMSFT const *")
-    public XrSceneFrustumBoundMSFT.@Nullable Buffer frustums() { return nfrustums(address()); }
+    public @NativeType("XrSceneFrustumBoundMSFT const *") XrSceneFrustumBoundMSFT.@Nullable Buffer frustums() { return nfrustums(address()); }
 
     /** Sets the specified value to the {@code space} field. */
     public XrSceneBoundsMSFT space(XrSpace value) { nspace(address(), value); return this; }
@@ -156,7 +148,6 @@ public class XrSceneBoundsMSFT extends Struct<XrSceneBoundsMSFT> implements Nati
         boxes(boxes);
         frustumCount(frustumCount);
         frustums(frustums);
-
         return this;
     }
 
@@ -186,7 +177,7 @@ public class XrSceneBoundsMSFT extends Struct<XrSceneBoundsMSFT> implements Nati
 
     /** Returns a new {@code XrSceneBoundsMSFT} instance allocated with {@link BufferUtils}. */
     public static XrSceneBoundsMSFT create() {
-        ByteBuffer container = BufferUtils.createByteBuffer(SIZEOF);
+        var container = BufferUtils.createByteBuffer(SIZEOF);
         return new XrSceneBoundsMSFT(memAddress(container), container);
     }
 
@@ -224,7 +215,7 @@ public class XrSceneBoundsMSFT extends Struct<XrSceneBoundsMSFT> implements Nati
      * @param capacity the buffer capacity
      */
     public static XrSceneBoundsMSFT.Buffer create(int capacity) {
-        ByteBuffer container = __create(capacity, SIZEOF);
+        var container = __create(capacity, SIZEOF);
         return new Buffer(memAddress(container), container, -1, 0, capacity, capacity);
     }
 
@@ -283,21 +274,21 @@ public class XrSceneBoundsMSFT extends Struct<XrSceneBoundsMSFT> implements Nati
 
     // -----------------------------------
 
-    /** Unsafe version of {@link #space}. */
+    /** Unsafe version of {@link #space() space}. */
     public static long nspace(long struct) { return memGetAddress(struct + XrSceneBoundsMSFT.SPACE); }
-    /** Unsafe version of {@link #time}. */
+    /** Unsafe version of {@link #time() time}. */
     public static long ntime(long struct) { return memGetLong(struct + XrSceneBoundsMSFT.TIME); }
-    /** Unsafe version of {@link #sphereCount}. */
+    /** Unsafe version of {@link #sphereCount() sphereCount}. */
     public static int nsphereCount(long struct) { return memGetInt(struct + XrSceneBoundsMSFT.SPHERECOUNT); }
-    /** Unsafe version of {@link #spheres}. */
+    /** Unsafe version of {@link #spheres() spheres}. */
     public static XrSceneSphereBoundMSFT.@Nullable Buffer nspheres(long struct) { return XrSceneSphereBoundMSFT.createSafe(memGetAddress(struct + XrSceneBoundsMSFT.SPHERES), nsphereCount(struct)); }
-    /** Unsafe version of {@link #boxCount}. */
+    /** Unsafe version of {@link #boxCount() boxCount}. */
     public static int nboxCount(long struct) { return memGetInt(struct + XrSceneBoundsMSFT.BOXCOUNT); }
-    /** Unsafe version of {@link #boxes}. */
+    /** Unsafe version of {@link #boxes() boxes}. */
     public static XrSceneOrientedBoxBoundMSFT.@Nullable Buffer nboxes(long struct) { return XrSceneOrientedBoxBoundMSFT.createSafe(memGetAddress(struct + XrSceneBoundsMSFT.BOXES), nboxCount(struct)); }
-    /** Unsafe version of {@link #frustumCount}. */
+    /** Unsafe version of {@link #frustumCount() frustumCount}. */
     public static int nfrustumCount(long struct) { return memGetInt(struct + XrSceneBoundsMSFT.FRUSTUMCOUNT); }
-    /** Unsafe version of {@link #frustums}. */
+    /** Unsafe version of {@link #frustums() frustums}. */
     public static XrSceneFrustumBoundMSFT.@Nullable Buffer nfrustums(long struct) { return XrSceneFrustumBoundMSFT.createSafe(memGetAddress(struct + XrSceneBoundsMSFT.FRUSTUMS), nfrustumCount(struct)); }
 
     /** Unsafe version of {@link #space(XrSpace) space}. */
@@ -307,15 +298,30 @@ public class XrSceneBoundsMSFT extends Struct<XrSceneBoundsMSFT> implements Nati
     /** Sets the specified value to the {@code sphereCount} field of the specified {@code struct}. */
     public static void nsphereCount(long struct, int value) { memPutInt(struct + XrSceneBoundsMSFT.SPHERECOUNT, value); }
     /** Unsafe version of {@link #spheres(XrSceneSphereBoundMSFT.Buffer) spheres}. */
-    public static void nspheres(long struct, XrSceneSphereBoundMSFT.@Nullable Buffer value) { memPutAddress(struct + XrSceneBoundsMSFT.SPHERES, memAddressSafe(value)); if (value != null) { nsphereCount(struct, value.remaining()); } }
+    public static void nspheres(long struct, XrSceneSphereBoundMSFT.@Nullable Buffer value) {
+        memPutAddress(struct + XrSceneBoundsMSFT.SPHERES, memAddressSafe(value));
+        if (value != null) {
+            nsphereCount(struct, value.remaining());
+        }
+    }
     /** Sets the specified value to the {@code boxCount} field of the specified {@code struct}. */
     public static void nboxCount(long struct, int value) { memPutInt(struct + XrSceneBoundsMSFT.BOXCOUNT, value); }
     /** Unsafe version of {@link #boxes(XrSceneOrientedBoxBoundMSFT.Buffer) boxes}. */
-    public static void nboxes(long struct, XrSceneOrientedBoxBoundMSFT.@Nullable Buffer value) { memPutAddress(struct + XrSceneBoundsMSFT.BOXES, memAddressSafe(value)); if (value != null) { nboxCount(struct, value.remaining()); } }
+    public static void nboxes(long struct, XrSceneOrientedBoxBoundMSFT.@Nullable Buffer value) {
+        memPutAddress(struct + XrSceneBoundsMSFT.BOXES, memAddressSafe(value));
+        if (value != null) {
+            nboxCount(struct, value.remaining());
+        }
+    }
     /** Sets the specified value to the {@code frustumCount} field of the specified {@code struct}. */
     public static void nfrustumCount(long struct, int value) { memPutInt(struct + XrSceneBoundsMSFT.FRUSTUMCOUNT, value); }
     /** Unsafe version of {@link #frustums(XrSceneFrustumBoundMSFT.Buffer) frustums}. */
-    public static void nfrustums(long struct, XrSceneFrustumBoundMSFT.@Nullable Buffer value) { memPutAddress(struct + XrSceneBoundsMSFT.FRUSTUMS, memAddressSafe(value)); if (value != null) { nfrustumCount(struct, value.remaining()); } }
+    public static void nfrustums(long struct, XrSceneFrustumBoundMSFT.@Nullable Buffer value) {
+        memPutAddress(struct + XrSceneBoundsMSFT.FRUSTUMS, memAddressSafe(value));
+        if (value != null) {
+            nfrustumCount(struct, value.remaining());
+        }
+    }
 
     /**
      * Validates pointer members that should not be {@code NULL}.
@@ -370,29 +376,21 @@ public class XrSceneBoundsMSFT extends Struct<XrSceneBoundsMSFT> implements Nati
         }
 
         /** @return the value of the {@code space} field. */
-        @NativeType("XrSpace")
-        public long space() { return XrSceneBoundsMSFT.nspace(address()); }
+        public @NativeType("XrSpace") long space() { return XrSceneBoundsMSFT.nspace(address()); }
         /** @return the value of the {@code time} field. */
-        @NativeType("XrTime")
-        public long time() { return XrSceneBoundsMSFT.ntime(address()); }
+        public @NativeType("XrTime") long time() { return XrSceneBoundsMSFT.ntime(address()); }
         /** @return the value of the {@code sphereCount} field. */
-        @NativeType("uint32_t")
-        public int sphereCount() { return XrSceneBoundsMSFT.nsphereCount(address()); }
+        public @NativeType("uint32_t") int sphereCount() { return XrSceneBoundsMSFT.nsphereCount(address()); }
         /** @return a {@link XrSceneSphereBoundMSFT.Buffer} view of the struct array pointed to by the {@code spheres} field. */
-        @NativeType("XrSceneSphereBoundMSFT const *")
-        public XrSceneSphereBoundMSFT.@Nullable Buffer spheres() { return XrSceneBoundsMSFT.nspheres(address()); }
+        public @NativeType("XrSceneSphereBoundMSFT const *") XrSceneSphereBoundMSFT.@Nullable Buffer spheres() { return XrSceneBoundsMSFT.nspheres(address()); }
         /** @return the value of the {@code boxCount} field. */
-        @NativeType("uint32_t")
-        public int boxCount() { return XrSceneBoundsMSFT.nboxCount(address()); }
+        public @NativeType("uint32_t") int boxCount() { return XrSceneBoundsMSFT.nboxCount(address()); }
         /** @return a {@link XrSceneOrientedBoxBoundMSFT.Buffer} view of the struct array pointed to by the {@code boxes} field. */
-        @NativeType("XrSceneOrientedBoxBoundMSFT const *")
-        public XrSceneOrientedBoxBoundMSFT.@Nullable Buffer boxes() { return XrSceneBoundsMSFT.nboxes(address()); }
+        public @NativeType("XrSceneOrientedBoxBoundMSFT const *") XrSceneOrientedBoxBoundMSFT.@Nullable Buffer boxes() { return XrSceneBoundsMSFT.nboxes(address()); }
         /** @return the value of the {@code frustumCount} field. */
-        @NativeType("uint32_t")
-        public int frustumCount() { return XrSceneBoundsMSFT.nfrustumCount(address()); }
+        public @NativeType("uint32_t") int frustumCount() { return XrSceneBoundsMSFT.nfrustumCount(address()); }
         /** @return a {@link XrSceneFrustumBoundMSFT.Buffer} view of the struct array pointed to by the {@code frustums} field. */
-        @NativeType("XrSceneFrustumBoundMSFT const *")
-        public XrSceneFrustumBoundMSFT.@Nullable Buffer frustums() { return XrSceneBoundsMSFT.nfrustums(address()); }
+        public @NativeType("XrSceneFrustumBoundMSFT const *") XrSceneFrustumBoundMSFT.@Nullable Buffer frustums() { return XrSceneBoundsMSFT.nfrustums(address()); }
 
         /** Sets the specified value to the {@code space} field. */
         public XrSceneBoundsMSFT.Buffer space(XrSpace value) { XrSceneBoundsMSFT.nspace(address(), value); return this; }

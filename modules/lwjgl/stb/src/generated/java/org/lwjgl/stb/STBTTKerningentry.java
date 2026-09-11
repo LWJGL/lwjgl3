@@ -13,7 +13,6 @@ import org.lwjgl.*;
 import org.lwjgl.system.*;
 
 import static org.lwjgl.system.MemoryUtil.*;
-import static org.lwjgl.system.MemoryStack.*;
 
 /**
  * <pre>{@code
@@ -39,7 +38,7 @@ public class STBTTKerningentry extends Struct<STBTTKerningentry> implements Nati
         ADVANCE;
 
     static {
-        Layout layout = __struct(
+        var layout = __struct(
             __member(4),
             __member(4),
             __member(4)
@@ -69,7 +68,8 @@ public class STBTTKerningentry extends Struct<STBTTKerningentry> implements Nati
      * <p>The created instance holds a strong reference to the container object.</p>
      */
     public STBTTKerningentry(ByteBuffer container) {
-        super(memAddress(container), __checkContainer(container, SIZEOF));
+        __checkContainer(container, SIZEOF);
+        super(memAddress(container), container);
     }
 
     @Override
@@ -96,7 +96,7 @@ public class STBTTKerningentry extends Struct<STBTTKerningentry> implements Nati
 
     /** Returns a new {@code STBTTKerningentry} instance allocated with {@link BufferUtils}. */
     public static STBTTKerningentry create() {
-        ByteBuffer container = BufferUtils.createByteBuffer(SIZEOF);
+        var container = BufferUtils.createByteBuffer(SIZEOF);
         return new STBTTKerningentry(memAddress(container), container);
     }
 
@@ -134,7 +134,7 @@ public class STBTTKerningentry extends Struct<STBTTKerningentry> implements Nati
      * @param capacity the buffer capacity
      */
     public static STBTTKerningentry.Buffer create(int capacity) {
-        ByteBuffer container = __create(capacity, SIZEOF);
+        var container = __create(capacity, SIZEOF);
         return new Buffer(memAddress(container), container, -1, 0, capacity, capacity);
     }
 
@@ -193,11 +193,11 @@ public class STBTTKerningentry extends Struct<STBTTKerningentry> implements Nati
 
     // -----------------------------------
 
-    /** Unsafe version of {@link #glyph1}. */
+    /** Unsafe version of {@link #glyph1() glyph1}. */
     public static int nglyph1(long struct) { return memGetInt(struct + STBTTKerningentry.GLYPH1); }
-    /** Unsafe version of {@link #glyph2}. */
+    /** Unsafe version of {@link #glyph2() glyph2}. */
     public static int nglyph2(long struct) { return memGetInt(struct + STBTTKerningentry.GLYPH2); }
-    /** Unsafe version of {@link #advance}. */
+    /** Unsafe version of {@link #advance() advance}. */
     public static int nadvance(long struct) { return memGetInt(struct + STBTTKerningentry.ADVANCE); }
 
     // -----------------------------------

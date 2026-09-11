@@ -10,7 +10,6 @@ import java.nio.*;
 import org.lwjgl.system.*;
 
 import static org.lwjgl.system.Checks.*;
-import static org.lwjgl.system.JNI.*;
 import static org.lwjgl.system.MemoryStack.*;
 import static org.lwjgl.system.MemoryUtil.*;
 
@@ -37,14 +36,12 @@ public class APPLEObjectPurgeable {
     // --- [ glObjectPurgeableAPPLE ] ---
 
     /** {@code GLenum glObjectPurgeableAPPLE(GLenum objectType, GLuint name, GLenum option)} */
-    @NativeType("GLenum")
-    public static native int glObjectPurgeableAPPLE(@NativeType("GLenum") int objectType, @NativeType("GLuint") int name, @NativeType("GLenum") int option);
+    public static native @NativeType("GLenum") int glObjectPurgeableAPPLE(@NativeType("GLenum") int objectType, @NativeType("GLuint") int name, @NativeType("GLenum") int option);
 
     // --- [ glObjectUnpurgeableAPPLE ] ---
 
     /** {@code GLenum glObjectUnpurgeableAPPLE(GLenum objectType, GLuint name, GLenum option)} */
-    @NativeType("GLenum")
-    public static native int glObjectUnpurgeableAPPLE(@NativeType("GLenum") int objectType, @NativeType("GLuint") int name, @NativeType("GLenum") int option);
+    public static native @NativeType("GLenum") int glObjectUnpurgeableAPPLE(@NativeType("GLenum") int objectType, @NativeType("GLuint") int name, @NativeType("GLenum") int option);
 
     // --- [ glGetObjectParameterivAPPLE ] ---
 
@@ -60,26 +57,16 @@ public class APPLEObjectPurgeable {
     }
 
     /** {@code void glGetObjectParameterivAPPLE(GLenum objectType, GLuint name, GLenum pname, GLint * params)} */
-    @NativeType("void")
-    public static int glGetObjectParameterivAPPLE(@NativeType("GLenum") int objectType, @NativeType("GLuint") int name, @NativeType("GLenum") int pname) {
-        MemoryStack stack = stackGet(); int stackPointer = stack.getPointer();
+    public static @NativeType("void") int glGetObjectParameterivAPPLE(@NativeType("GLenum") int objectType, @NativeType("GLuint") int name, @NativeType("GLenum") int pname) {
+        var stack = stackGet();
+        var stackPointer = stack.getPointer();
         try {
-            IntBuffer params = stack.callocInt(1);
+            var params = stack.callocInt(1);
             nglGetObjectParameterivAPPLE(objectType, name, pname, memAddress(params));
             return params.get(0);
         } finally {
             stack.setPointer(stackPointer);
         }
-    }
-
-    /** {@code void glGetObjectParameterivAPPLE(GLenum objectType, GLuint name, GLenum pname, GLint * params)} */
-    public static void glGetObjectParameterivAPPLE(@NativeType("GLenum") int objectType, @NativeType("GLuint") int name, @NativeType("GLenum") int pname, @NativeType("GLint *") int[] params) {
-        long __functionAddress = GL.getICD().glGetObjectParameterivAPPLE;
-        if (CHECKS) {
-            check(__functionAddress);
-            check(params, 1);
-        }
-        callPV(objectType, name, pname, params, __functionAddress);
     }
 
 }

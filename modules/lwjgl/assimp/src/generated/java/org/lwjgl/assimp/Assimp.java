@@ -7,162 +7,164 @@ package org.lwjgl.assimp;
 
 import org.jspecify.annotations.*;
 
+import java.lang.foreign.*;
+import java.lang.invoke.*;
 import java.nio.*;
 
 import org.lwjgl.*;
-
 import org.lwjgl.system.*;
-import org.lwjgl.system.libffi.*;
+import org.lwjgl.system.ffm.*;
 
 import static org.lwjgl.system.APIUtil.*;
 import static org.lwjgl.system.Checks.*;
-import static org.lwjgl.system.JNI.*;
-import static org.lwjgl.system.libffi.LibFFI.*;
 import static org.lwjgl.system.MemoryStack.*;
 import static org.lwjgl.system.MemoryUtil.*;
+import static org.lwjgl.system.ffm.FFM.*;
 
 public class Assimp {
+
+    static final class LazyInit {
+        static final FFMConfig BINDER_CONFIG = ffmConfigBuilder(MethodHandles.lookup()).build();
+    }
 
     private static final SharedLibrary DRACO = Library.loadNative(Assimp.class, "org.lwjgl.assimp", Configuration.ASSIMP_DRACO_LIBRARY_NAME.get(Platform.mapLibraryNameBundled("draco")), true);
     private static final SharedLibrary ASSIMP = Library.loadNative(Assimp.class, "org.lwjgl.assimp", Configuration.ASSIMP_LIBRARY_NAME.get(Platform.mapLibraryNameBundled("assimp")), true);
 
-    /** Contains the function pointers loaded from the assimp {@link SharedLibrary}. */
-    public static final class Functions {
+    static final FFMConfig LIBRARY_CONFIG = apiGetFFMConfig(ASSIMP, LazyInit.BINDER_CONFIG);
 
-        private Functions() {}
+    public static final Binding $ = ffmGenerate(Binding.class, LIBRARY_CONFIG);
 
-        /** Function address. */
-        public static final long
-            GetExportFormatCount                           = apiGetFunctionAddress(ASSIMP, "aiGetExportFormatCount"),
-            GetExportFormatDescription                     = apiGetFunctionAddress(ASSIMP, "aiGetExportFormatDescription"),
-            ReleaseExportFormatDescription                 = apiGetFunctionAddress(ASSIMP, "aiReleaseExportFormatDescription"),
-            CopyScene                                      = apiGetFunctionAddress(ASSIMP, "aiCopyScene"),
-            FreeScene                                      = apiGetFunctionAddress(ASSIMP, "aiFreeScene"),
-            ExportScene                                    = apiGetFunctionAddress(ASSIMP, "aiExportScene"),
-            ExportSceneEx                                  = apiGetFunctionAddress(ASSIMP, "aiExportSceneEx"),
-            ExportSceneToBlob                              = apiGetFunctionAddress(ASSIMP, "aiExportSceneToBlob"),
-            ReleaseExportBlob                              = apiGetFunctionAddress(ASSIMP, "aiReleaseExportBlob"),
-            ImportFile                                     = apiGetFunctionAddress(ASSIMP, "aiImportFile"),
-            ImportFileEx                                   = apiGetFunctionAddress(ASSIMP, "aiImportFileEx"),
-            ImportFileExWithProperties                     = apiGetFunctionAddress(ASSIMP, "aiImportFileExWithProperties"),
-            ImportFileFromMemory                           = apiGetFunctionAddress(ASSIMP, "aiImportFileFromMemory"),
-            ImportFileFromMemoryWithProperties             = apiGetFunctionAddress(ASSIMP, "aiImportFileFromMemoryWithProperties"),
-            ApplyPostProcessing                            = apiGetFunctionAddress(ASSIMP, "aiApplyPostProcessing"),
-            GetPredefinedLogStream                         = apiGetFunctionAddress(ASSIMP, "aiGetPredefinedLogStream"),
-            AttachLogStream                                = apiGetFunctionAddress(ASSIMP, "aiAttachLogStream"),
-            EnableVerboseLogging                           = apiGetFunctionAddress(ASSIMP, "aiEnableVerboseLogging"),
-            DetachLogStream                                = apiGetFunctionAddress(ASSIMP, "aiDetachLogStream"),
-            DetachAllLogStreams                            = apiGetFunctionAddress(ASSIMP, "aiDetachAllLogStreams"),
-            ReleaseImport                                  = apiGetFunctionAddress(ASSIMP, "aiReleaseImport"),
-            GetErrorString                                 = apiGetFunctionAddress(ASSIMP, "aiGetErrorString"),
-            IsExtensionSupported                           = apiGetFunctionAddress(ASSIMP, "aiIsExtensionSupported"),
-            GetExtensionList                               = apiGetFunctionAddress(ASSIMP, "aiGetExtensionList"),
-            GetMemoryRequirements                          = apiGetFunctionAddress(ASSIMP, "aiGetMemoryRequirements"),
-            GetEmbeddedTexture                             = apiGetFunctionAddress(ASSIMP, "aiGetEmbeddedTexture"),
-            CreatePropertyStore                            = apiGetFunctionAddress(ASSIMP, "aiCreatePropertyStore"),
-            ReleasePropertyStore                           = apiGetFunctionAddress(ASSIMP, "aiReleasePropertyStore"),
-            SetImportPropertyInteger                       = apiGetFunctionAddress(ASSIMP, "aiSetImportPropertyInteger"),
-            SetImportPropertyFloat                         = apiGetFunctionAddress(ASSIMP, "aiSetImportPropertyFloat"),
-            SetImportPropertyString                        = apiGetFunctionAddress(ASSIMP, "aiSetImportPropertyString"),
-            SetImportPropertyMatrix                        = apiGetFunctionAddress(ASSIMP, "aiSetImportPropertyMatrix"),
-            CreateQuaternionFromMatrix                     = apiGetFunctionAddress(ASSIMP, "aiCreateQuaternionFromMatrix"),
-            DecomposeMatrix                                = apiGetFunctionAddress(ASSIMP, "aiDecomposeMatrix"),
-            TransposeMatrix4                               = apiGetFunctionAddress(ASSIMP, "aiTransposeMatrix4"),
-            TransposeMatrix3                               = apiGetFunctionAddress(ASSIMP, "aiTransposeMatrix3"),
-            TransformVecByMatrix3                          = apiGetFunctionAddress(ASSIMP, "aiTransformVecByMatrix3"),
-            TransformVecByMatrix4                          = apiGetFunctionAddress(ASSIMP, "aiTransformVecByMatrix4"),
-            MultiplyMatrix4                                = apiGetFunctionAddress(ASSIMP, "aiMultiplyMatrix4"),
-            MultiplyMatrix3                                = apiGetFunctionAddress(ASSIMP, "aiMultiplyMatrix3"),
-            IdentityMatrix3                                = apiGetFunctionAddress(ASSIMP, "aiIdentityMatrix3"),
-            IdentityMatrix4                                = apiGetFunctionAddress(ASSIMP, "aiIdentityMatrix4"),
-            GetImportFormatCount                           = apiGetFunctionAddress(ASSIMP, "aiGetImportFormatCount"),
-            GetImportFormatDescription                     = apiGetFunctionAddress(ASSIMP, "aiGetImportFormatDescription"),
-            Vector2AreEqual                                = apiGetFunctionAddress(ASSIMP, "aiVector2AreEqual"),
-            Vector2AreEqualEpsilon                         = apiGetFunctionAddress(ASSIMP, "aiVector2AreEqualEpsilon"),
-            Vector2Add                                     = apiGetFunctionAddress(ASSIMP, "aiVector2Add"),
-            Vector2Subtract                                = apiGetFunctionAddress(ASSIMP, "aiVector2Subtract"),
-            Vector2Scale                                   = apiGetFunctionAddress(ASSIMP, "aiVector2Scale"),
-            Vector2SymMul                                  = apiGetFunctionAddress(ASSIMP, "aiVector2SymMul"),
-            Vector2DivideByScalar                          = apiGetFunctionAddress(ASSIMP, "aiVector2DivideByScalar"),
-            Vector2DivideByVector                          = apiGetFunctionAddress(ASSIMP, "aiVector2DivideByVector"),
-            Vector2Length                                  = apiGetFunctionAddress(ASSIMP, "aiVector2Length"),
-            Vector2SquareLength                            = apiGetFunctionAddress(ASSIMP, "aiVector2SquareLength"),
-            Vector2Negate                                  = apiGetFunctionAddress(ASSIMP, "aiVector2Negate"),
-            Vector2DotProduct                              = apiGetFunctionAddress(ASSIMP, "aiVector2DotProduct"),
-            Vector2Normalize                               = apiGetFunctionAddress(ASSIMP, "aiVector2Normalize"),
-            Vector3AreEqual                                = apiGetFunctionAddress(ASSIMP, "aiVector3AreEqual"),
-            Vector3AreEqualEpsilon                         = apiGetFunctionAddress(ASSIMP, "aiVector3AreEqualEpsilon"),
-            Vector3LessThan                                = apiGetFunctionAddress(ASSIMP, "aiVector3LessThan"),
-            Vector3Add                                     = apiGetFunctionAddress(ASSIMP, "aiVector3Add"),
-            Vector3Subtract                                = apiGetFunctionAddress(ASSIMP, "aiVector3Subtract"),
-            Vector3Scale                                   = apiGetFunctionAddress(ASSIMP, "aiVector3Scale"),
-            Vector3SymMul                                  = apiGetFunctionAddress(ASSIMP, "aiVector3SymMul"),
-            Vector3DivideByScalar                          = apiGetFunctionAddress(ASSIMP, "aiVector3DivideByScalar"),
-            Vector3DivideByVector                          = apiGetFunctionAddress(ASSIMP, "aiVector3DivideByVector"),
-            Vector3Length                                  = apiGetFunctionAddress(ASSIMP, "aiVector3Length"),
-            Vector3SquareLength                            = apiGetFunctionAddress(ASSIMP, "aiVector3SquareLength"),
-            Vector3Negate                                  = apiGetFunctionAddress(ASSIMP, "aiVector3Negate"),
-            Vector3DotProduct                              = apiGetFunctionAddress(ASSIMP, "aiVector3DotProduct"),
-            Vector3CrossProduct                            = apiGetFunctionAddress(ASSIMP, "aiVector3CrossProduct"),
-            Vector3Normalize                               = apiGetFunctionAddress(ASSIMP, "aiVector3Normalize"),
-            Vector3NormalizeSafe                           = apiGetFunctionAddress(ASSIMP, "aiVector3NormalizeSafe"),
-            Vector3RotateByQuaternion                      = apiGetFunctionAddress(ASSIMP, "aiVector3RotateByQuaternion"),
-            Matrix3FromMatrix4                             = apiGetFunctionAddress(ASSIMP, "aiMatrix3FromMatrix4"),
-            Matrix3FromQuaternion                          = apiGetFunctionAddress(ASSIMP, "aiMatrix3FromQuaternion"),
-            Matrix3AreEqual                                = apiGetFunctionAddress(ASSIMP, "aiMatrix3AreEqual"),
-            Matrix3AreEqualEpsilon                         = apiGetFunctionAddress(ASSIMP, "aiMatrix3AreEqualEpsilon"),
-            Matrix3Inverse                                 = apiGetFunctionAddress(ASSIMP, "aiMatrix3Inverse"),
-            Matrix3Determinant                             = apiGetFunctionAddress(ASSIMP, "aiMatrix3Determinant"),
-            Matrix3RotationZ                               = apiGetFunctionAddress(ASSIMP, "aiMatrix3RotationZ"),
-            Matrix3FromRotationAroundAxis                  = apiGetFunctionAddress(ASSIMP, "aiMatrix3FromRotationAroundAxis"),
-            Matrix3Translation                             = apiGetFunctionAddress(ASSIMP, "aiMatrix3Translation"),
-            Matrix3FromTo                                  = apiGetFunctionAddress(ASSIMP, "aiMatrix3FromTo"),
-            Matrix4FromMatrix3                             = apiGetFunctionAddress(ASSIMP, "aiMatrix4FromMatrix3"),
-            Matrix4FromScalingQuaternionPosition           = apiGetFunctionAddress(ASSIMP, "aiMatrix4FromScalingQuaternionPosition"),
-            Matrix4Add                                     = apiGetFunctionAddress(ASSIMP, "aiMatrix4Add"),
-            Matrix4AreEqual                                = apiGetFunctionAddress(ASSIMP, "aiMatrix4AreEqual"),
-            Matrix4AreEqualEpsilon                         = apiGetFunctionAddress(ASSIMP, "aiMatrix4AreEqualEpsilon"),
-            Matrix4Inverse                                 = apiGetFunctionAddress(ASSIMP, "aiMatrix4Inverse"),
-            Matrix4Determinant                             = apiGetFunctionAddress(ASSIMP, "aiMatrix4Determinant"),
-            Matrix4IsIdentity                              = apiGetFunctionAddress(ASSIMP, "aiMatrix4IsIdentity"),
-            Matrix4DecomposeIntoScalingEulerAnglesPosition = apiGetFunctionAddress(ASSIMP, "aiMatrix4DecomposeIntoScalingEulerAnglesPosition"),
-            Matrix4DecomposeIntoScalingAxisAnglePosition   = apiGetFunctionAddress(ASSIMP, "aiMatrix4DecomposeIntoScalingAxisAnglePosition"),
-            Matrix4DecomposeNoScaling                      = apiGetFunctionAddress(ASSIMP, "aiMatrix4DecomposeNoScaling"),
-            Matrix4FromEulerAngles                         = apiGetFunctionAddress(ASSIMP, "aiMatrix4FromEulerAngles"),
-            Matrix4RotationX                               = apiGetFunctionAddress(ASSIMP, "aiMatrix4RotationX"),
-            Matrix4RotationY                               = apiGetFunctionAddress(ASSIMP, "aiMatrix4RotationY"),
-            Matrix4RotationZ                               = apiGetFunctionAddress(ASSIMP, "aiMatrix4RotationZ"),
-            Matrix4FromRotationAroundAxis                  = apiGetFunctionAddress(ASSIMP, "aiMatrix4FromRotationAroundAxis"),
-            Matrix4Translation                             = apiGetFunctionAddress(ASSIMP, "aiMatrix4Translation"),
-            Matrix4Scaling                                 = apiGetFunctionAddress(ASSIMP, "aiMatrix4Scaling"),
-            Matrix4FromTo                                  = apiGetFunctionAddress(ASSIMP, "aiMatrix4FromTo"),
-            QuaternionFromEulerAngles                      = apiGetFunctionAddress(ASSIMP, "aiQuaternionFromEulerAngles"),
-            QuaternionFromAxisAngle                        = apiGetFunctionAddress(ASSIMP, "aiQuaternionFromAxisAngle"),
-            QuaternionFromNormalizedQuaternion             = apiGetFunctionAddress(ASSIMP, "aiQuaternionFromNormalizedQuaternion"),
-            QuaternionAreEqual                             = apiGetFunctionAddress(ASSIMP, "aiQuaternionAreEqual"),
-            QuaternionAreEqualEpsilon                      = apiGetFunctionAddress(ASSIMP, "aiQuaternionAreEqualEpsilon"),
-            QuaternionNormalize                            = apiGetFunctionAddress(ASSIMP, "aiQuaternionNormalize"),
-            QuaternionConjugate                            = apiGetFunctionAddress(ASSIMP, "aiQuaternionConjugate"),
-            QuaternionMultiply                             = apiGetFunctionAddress(ASSIMP, "aiQuaternionMultiply"),
-            QuaternionInterpolate                          = apiGetFunctionAddress(ASSIMP, "aiQuaternionInterpolate"),
-            GetImporterDesc                                = apiGetFunctionAddress(ASSIMP, "aiGetImporterDesc"),
-            TextureTypeToString                            = apiGetFunctionAddress(ASSIMP, "aiTextureTypeToString"),
-            GetMaterialProperty                            = apiGetFunctionAddress(ASSIMP, "aiGetMaterialProperty"),
-            GetMaterialFloatArray                          = apiGetFunctionAddress(ASSIMP, "aiGetMaterialFloatArray"),
-            GetMaterialIntegerArray                        = apiGetFunctionAddress(ASSIMP, "aiGetMaterialIntegerArray"),
-            GetMaterialColor                               = apiGetFunctionAddress(ASSIMP, "aiGetMaterialColor"),
-            GetMaterialUVTransform                         = apiGetFunctionAddress(ASSIMP, "aiGetMaterialUVTransform"),
-            GetMaterialString                              = apiGetFunctionAddress(ASSIMP, "aiGetMaterialString"),
-            GetMaterialTextureCount                        = apiGetFunctionAddress(ASSIMP, "aiGetMaterialTextureCount"),
-            GetMaterialTexture                             = apiGetFunctionAddress(ASSIMP, "aiGetMaterialTexture"),
-            GetLegalString                                 = apiGetFunctionAddress(ASSIMP, "aiGetLegalString"),
-            GetVersionPatch                                = apiGetFunctionAddress(ASSIMP, "aiGetVersionPatch"),
-            GetVersionMinor                                = apiGetFunctionAddress(ASSIMP, "aiGetVersionMinor"),
-            GetVersionMajor                                = apiGetFunctionAddress(ASSIMP, "aiGetVersionMajor"),
-            GetVersionRevision                             = apiGetFunctionAddress(ASSIMP, "aiGetVersionRevision"),
-            GetBranchName                                  = apiGetFunctionAddress(ASSIMP, "aiGetBranchName"),
-            GetCompileFlags                                = apiGetFunctionAddress(ASSIMP, "aiGetCompileFlags");
-
+    @FFMPrefix("ai")
+    public interface Binding {
+        long GetExportFormatCount();
+        @FFMPointer long GetExportFormatDescription(long pIndex);
+        void ReleaseExportFormatDescription(@FFMPointer long desc);
+        void CopyScene(@FFMPointer long pIn, @FFMPointer long pOut);
+        void FreeScene(@FFMPointer long pIn);
+        int ExportScene(@FFMPointer long pScene, @FFMPointer long pFormatId, @FFMPointer long pFileName, @FFMUnsigned int pPreProcessing);
+        int ExportSceneEx(@FFMPointer long pScene, @FFMPointer long pFormatId, @FFMPointer long pFileName, @FFMNullable @FFMPointer long pIO, @FFMUnsigned int pPreProcessing);
+        @FFMPointer long ExportSceneToBlob(@FFMPointer long pScene, @FFMPointer long pFormatId, @FFMUnsigned int pPreProcessing);
+        void ReleaseExportBlob(@FFMPointer long pData);
+        @FFMPointer long ImportFile(@FFMPointer long pFile, @FFMUnsigned int pFlags);
+        @FFMPointer long ImportFileEx(@FFMPointer long pFile, @FFMUnsigned int pFlags, @FFMNullable @FFMPointer long pFS);
+        @FFMPointer long ImportFileExWithProperties(@FFMPointer long pFile, @FFMUnsigned int pFlags, @FFMNullable @FFMPointer long pFS, @FFMPointer long pProps);
+        @FFMPointer long ImportFileFromMemory(@FFMPointer long pBuffer, @FFMUnsigned int pLength, @FFMUnsigned int pFlags, @FFMNullable @FFMPointer long pHint);
+        @FFMPointer long ImportFileFromMemoryWithProperties(@FFMPointer long pBuffer, @FFMUnsigned int pLength, @FFMUnsigned int pFlags, @FFMNullable @FFMPointer long pHint, @FFMPointer long pProps);
+        @FFMPointer long ApplyPostProcessing(@FFMPointer long pScene, @FFMUnsigned int pFlags);
+        @FFMByValue AILogStream.FFM GetPredefinedLogStream(SegmentAllocator __allocator, @FFMUnsigned int pStreams, @FFMNullable @FFMPointer long file);
+        void AttachLogStream(@FFMPointer long stream);
+        void EnableVerboseLogging(@FFMBooleanInt boolean d);
+        int DetachLogStream(@FFMPointer long stream);
+        void DetachAllLogStreams();
+        void ReleaseImport(@FFMNullable @FFMPointer long pScene);
+        @FFMPointer long GetErrorString();
+        @FFMBooleanInt boolean IsExtensionSupported(@FFMPointer long szExtension);
+        void GetExtensionList(@FFMPointer long szOut);
+        void GetMemoryRequirements(@FFMPointer long pIn, @FFMPointer long in);
+        @FFMPointer long GetEmbeddedTexture(@FFMPointer long pIn, @FFMPointer long filename);
+        @FFMPointer long CreatePropertyStore();
+        void ReleasePropertyStore(@FFMPointer long p);
+        void SetImportPropertyInteger(@FFMPointer long store, @FFMPointer long szName, int value);
+        void SetImportPropertyFloat(@FFMPointer long store, @FFMPointer long szName, float value);
+        void SetImportPropertyString(@FFMPointer long store, @FFMPointer long szName, @FFMPointer long value);
+        void SetImportPropertyMatrix(@FFMPointer long store, @FFMPointer long szName, @FFMPointer long value);
+        void CreateQuaternionFromMatrix(@FFMPointer long quat, @FFMPointer long mat);
+        void DecomposeMatrix(@FFMPointer long mat, @FFMPointer long scaling, @FFMPointer long rotation, @FFMPointer long position);
+        void TransposeMatrix4(@FFMPointer long mat);
+        void TransposeMatrix3(@FFMPointer long mat);
+        void TransformVecByMatrix3(@FFMPointer long vec, @FFMPointer long mat);
+        void TransformVecByMatrix4(@FFMPointer long vec, @FFMPointer long mat);
+        void MultiplyMatrix4(@FFMPointer long dst, @FFMPointer long src);
+        void MultiplyMatrix3(@FFMPointer long dst, @FFMPointer long src);
+        void IdentityMatrix3(@FFMPointer long mat);
+        void IdentityMatrix4(@FFMPointer long mat);
+        long GetImportFormatCount();
+        @FFMPointer long GetImportFormatDescription(long pIndex);
+        @FFMBooleanInt boolean Vector2AreEqual(@FFMPointer long a, @FFMPointer long b);
+        @FFMBooleanInt boolean Vector2AreEqualEpsilon(@FFMPointer long a, @FFMPointer long b, float epsilon);
+        void Vector2Add(@FFMPointer long dst, @FFMPointer long src);
+        void Vector2Subtract(@FFMPointer long dst, @FFMPointer long src);
+        void Vector2Scale(@FFMPointer long dst, float s);
+        void Vector2SymMul(@FFMPointer long dst, @FFMPointer long other);
+        void Vector2DivideByScalar(@FFMPointer long dst, float s);
+        void Vector2DivideByVector(@FFMPointer long dst, @FFMPointer long v);
+        float Vector2Length(@FFMPointer long v);
+        float Vector2SquareLength(@FFMPointer long v);
+        void Vector2Negate(@FFMPointer long dst);
+        float Vector2DotProduct(@FFMPointer long a, @FFMPointer long b);
+        void Vector2Normalize(@FFMPointer long v);
+        @FFMBooleanInt boolean Vector3AreEqual(@FFMPointer long a, @FFMPointer long b);
+        @FFMBooleanInt boolean Vector3AreEqualEpsilon(@FFMPointer long a, @FFMPointer long b, float epsilon);
+        @FFMBooleanInt boolean Vector3LessThan(@FFMPointer long a, @FFMPointer long b);
+        void Vector3Add(@FFMPointer long dst, @FFMPointer long src);
+        void Vector3Subtract(@FFMPointer long dst, @FFMPointer long src);
+        void Vector3Scale(@FFMPointer long dst, float s);
+        void Vector3SymMul(@FFMPointer long dst, @FFMPointer long other);
+        void Vector3DivideByScalar(@FFMPointer long dst, float s);
+        void Vector3DivideByVector(@FFMPointer long dst, @FFMPointer long v);
+        float Vector3Length(@FFMPointer long v);
+        float Vector3SquareLength(@FFMPointer long v);
+        void Vector3Negate(@FFMPointer long dst);
+        float Vector3DotProduct(@FFMPointer long a, @FFMPointer long b);
+        void Vector3CrossProduct(@FFMPointer long dst, @FFMPointer long a, @FFMPointer long b);
+        void Vector3Normalize(@FFMPointer long v);
+        void Vector3NormalizeSafe(@FFMPointer long v);
+        void Vector3RotateByQuaternion(@FFMPointer long v, @FFMPointer long q);
+        void Matrix3FromMatrix4(@FFMPointer long dst, @FFMPointer long mat);
+        void Matrix3FromQuaternion(@FFMPointer long mat, @FFMPointer long q);
+        @FFMBooleanInt boolean Matrix3AreEqual(@FFMPointer long a, @FFMPointer long b);
+        @FFMBooleanInt boolean Matrix3AreEqualEpsilon(@FFMPointer long a, @FFMPointer long b, float epsilon);
+        void Matrix3Inverse(@FFMPointer long mat);
+        float Matrix3Determinant(@FFMPointer long mat);
+        void Matrix3RotationZ(@FFMPointer long mat, float angle);
+        void Matrix3FromRotationAroundAxis(@FFMPointer long mat, @FFMPointer long axis, float angle);
+        void Matrix3Translation(@FFMPointer long mat, @FFMPointer long translation);
+        void Matrix3FromTo(@FFMPointer long mat, @FFMPointer long from, @FFMPointer long to);
+        void Matrix4FromMatrix3(@FFMPointer long dst, @FFMPointer long mat);
+        void Matrix4FromScalingQuaternionPosition(@FFMPointer long mat, @FFMPointer long scaling, @FFMPointer long rotation, @FFMPointer long position);
+        void Matrix4Add(@FFMPointer long dst, @FFMPointer long src);
+        @FFMBooleanInt boolean Matrix4AreEqual(@FFMPointer long a, @FFMPointer long b);
+        @FFMBooleanInt boolean Matrix4AreEqualEpsilon(@FFMPointer long a, @FFMPointer long b, float epsilon);
+        void Matrix4Inverse(@FFMPointer long mat);
+        float Matrix4Determinant(@FFMPointer long mat);
+        @FFMBooleanInt boolean Matrix4IsIdentity(@FFMPointer long mat);
+        void Matrix4DecomposeIntoScalingEulerAnglesPosition(@FFMPointer long mat, @FFMPointer long scaling, @FFMPointer long rotation, @FFMPointer long position);
+        void Matrix4DecomposeIntoScalingAxisAnglePosition(@FFMPointer long mat, @FFMPointer long scaling, @FFMPointer long axis, @FFMPointer long angle, @FFMPointer long position);
+        void Matrix4DecomposeNoScaling(@FFMPointer long mat, @FFMPointer long rotation, @FFMPointer long position);
+        void Matrix4FromEulerAngles(@FFMPointer long mat, float x, float y, float z);
+        void Matrix4RotationX(@FFMPointer long mat, float angle);
+        void Matrix4RotationY(@FFMPointer long mat, float angle);
+        void Matrix4RotationZ(@FFMPointer long mat, float angle);
+        void Matrix4FromRotationAroundAxis(@FFMPointer long mat, @FFMPointer long axis, float angle);
+        void Matrix4Translation(@FFMPointer long mat, @FFMPointer long translation);
+        void Matrix4Scaling(@FFMPointer long mat, @FFMPointer long scaling);
+        void Matrix4FromTo(@FFMPointer long mat, @FFMPointer long from, @FFMPointer long to);
+        void QuaternionFromEulerAngles(@FFMPointer long q, float x, float y, float z);
+        void QuaternionFromAxisAngle(@FFMPointer long q, @FFMPointer long axis, float angle);
+        void QuaternionFromNormalizedQuaternion(@FFMPointer long q, @FFMPointer long normalized);
+        @FFMBooleanInt boolean QuaternionAreEqual(@FFMPointer long a, @FFMPointer long b);
+        @FFMBooleanInt boolean QuaternionAreEqualEpsilon(@FFMPointer long a, @FFMPointer long b, float epsilon);
+        void QuaternionNormalize(@FFMPointer long q);
+        void QuaternionConjugate(@FFMPointer long q);
+        void QuaternionMultiply(@FFMPointer long dst, @FFMPointer long q);
+        void QuaternionInterpolate(@FFMPointer long dst, @FFMPointer long start, @FFMPointer long end, float factor);
+        @FFMPointer long GetImporterDesc(@FFMPointer long extension);
+        @FFMPointer long TextureTypeToString(@FFMUnsigned int in);
+        int GetMaterialProperty(@FFMPointer long pMat, @FFMPointer long pKey, @FFMUnsigned int type, @FFMUnsigned int index, @FFMPointer long mPropOut);
+        int GetMaterialFloatArray(@FFMPointer long pMat, @FFMPointer long pKey, @FFMUnsigned int type, @FFMUnsigned int index, @FFMPointer long pOut, @FFMNullable @FFMPointer long pMax);
+        int GetMaterialIntegerArray(@FFMPointer long pMat, @FFMPointer long pKey, @FFMUnsigned int type, @FFMUnsigned int index, @FFMPointer long pOut, @FFMNullable @FFMPointer long pMax);
+        int GetMaterialColor(@FFMPointer long pMat, @FFMPointer long pKey, @FFMUnsigned int type, @FFMUnsigned int index, @FFMPointer long pOut);
+        int GetMaterialUVTransform(@FFMPointer long pMat, @FFMPointer long pKey, @FFMUnsigned int type, @FFMUnsigned int index, @FFMPointer long pOut);
+        int GetMaterialString(@FFMPointer long pMat, @FFMPointer long pKey, @FFMUnsigned int type, @FFMUnsigned int index, @FFMPointer long pOut);
+        int GetMaterialTextureCount(@FFMPointer long pMat, @FFMUnsigned int type);
+        int GetMaterialTexture(@FFMPointer long pMat, @FFMUnsigned int type, @FFMUnsigned int index, @FFMPointer long path, @FFMNullable @FFMPointer long mapping, @FFMNullable @FFMPointer long uvindex, @FFMNullable @FFMPointer long blend, @FFMNullable @FFMPointer long op, @FFMNullable @FFMPointer long mapmode, @FFMNullable @FFMPointer long flags);
+        @FFMPointer long GetLegalString();
+        int GetVersionPatch();
+        int GetVersionMinor();
+        int GetVersionMajor();
+        int GetVersionRevision();
+        @FFMPointer long GetBranchName();
+        int GetCompileFlags();
     }
 
     /** Returns the assimp {@link SharedLibrary}. */
@@ -354,8 +356,8 @@ public class Assimp {
         aiAnimBehaviour_REPEAT   = 0x3;
 
     public static final int
-        AI_TRUE  = 0x1,
-        AI_FALSE = 0x0;
+        AI_TRUE  = 1,
+        AI_FALSE = 0;
 
     public static final int
         aiImporterFlags_SupportTextFlavour       = 0x1,
@@ -572,53 +574,49 @@ public class Assimp {
         AI_METADATA_SOURCE_COPYRIGHT      = "SourceAsset_Copyright";
 
     public static final int
-        aiProcess_CalcTangentSpace         = 0x1,
-        aiProcess_JoinIdenticalVertices    = 0x2,
-        aiProcess_MakeLeftHanded           = 0x4,
-        aiProcess_Triangulate              = 0x8,
-        aiProcess_RemoveComponent          = 0x10,
-        aiProcess_GenNormals               = 0x20,
-        aiProcess_GenSmoothNormals         = 0x40,
-        aiProcess_SplitLargeMeshes         = 0x80,
-        aiProcess_PreTransformVertices     = 0x100,
-        aiProcess_LimitBoneWeights         = 0x200,
-        aiProcess_ValidateDataStructure    = 0x400,
-        aiProcess_ImproveCacheLocality     = 0x800,
-        aiProcess_RemoveRedundantMaterials = 0x1000,
-        aiProcess_FixInfacingNormals       = 0x2000,
-        aiProcess_PopulateArmatureData     = 0x4000,
-        aiProcess_SortByPType              = 0x8000,
-        aiProcess_FindDegenerates          = 0x10000,
-        aiProcess_FindInvalidData          = 0x20000,
-        aiProcess_GenUVCoords              = 0x40000,
-        aiProcess_TransformUVCoords        = 0x80000,
-        aiProcess_FindInstances            = 0x100000,
-        aiProcess_OptimizeMeshes           = 0x200000,
-        aiProcess_OptimizeGraph            = 0x400000,
-        aiProcess_FlipUVs                  = 0x800000,
-        aiProcess_FlipWindingOrder         = 0x1000000,
-        aiProcess_SplitByBoneCount         = 0x2000000,
-        aiProcess_Debone                   = 0x4000000,
-        aiProcess_GlobalScale              = 0x8000000,
-        aiProcess_EmbedTextures            = 0x10000000,
-        aiProcess_ForceGenNormals          = 0x20000000,
-        aiProcess_DropNormals              = 0x40000000,
-        aiProcess_GenBoundingBoxes         = 0x80000000;
-
-    public static final int
+        aiProcess_CalcTangentSpace                = 0x1,
+        aiProcess_JoinIdenticalVertices           = 0x2,
+        aiProcess_MakeLeftHanded                  = 0x4,
+        aiProcess_Triangulate                     = 0x8,
+        aiProcess_RemoveComponent                 = 0x10,
+        aiProcess_GenNormals                      = 0x20,
+        aiProcess_GenSmoothNormals                = 0x40,
+        aiProcess_SplitLargeMeshes                = 0x80,
+        aiProcess_PreTransformVertices            = 0x100,
+        aiProcess_LimitBoneWeights                = 0x200,
+        aiProcess_ValidateDataStructure           = 0x400,
+        aiProcess_ImproveCacheLocality            = 0x800,
+        aiProcess_RemoveRedundantMaterials        = 0x1000,
+        aiProcess_FixInfacingNormals              = 0x2000,
+        aiProcess_PopulateArmatureData            = 0x4000,
+        aiProcess_SortByPType                     = 0x8000,
+        aiProcess_FindDegenerates                 = 0x10000,
+        aiProcess_FindInvalidData                 = 0x20000,
+        aiProcess_GenUVCoords                     = 0x40000,
+        aiProcess_TransformUVCoords               = 0x80000,
+        aiProcess_FindInstances                   = 0x100000,
+        aiProcess_OptimizeMeshes                  = 0x200000,
+        aiProcess_OptimizeGraph                   = 0x400000,
+        aiProcess_FlipUVs                         = 0x800000,
+        aiProcess_FlipWindingOrder                = 0x1000000,
+        aiProcess_SplitByBoneCount                = 0x2000000,
+        aiProcess_Debone                          = 0x4000000,
+        aiProcess_GlobalScale                     = 0x8000000,
+        aiProcess_EmbedTextures                   = 0x10000000,
+        aiProcess_ForceGenNormals                 = 0x20000000,
+        aiProcess_DropNormals                     = 0x40000000,
+        aiProcess_GenBoundingBoxes                = 0x80000000,
         aiProcess_ConvertToLeftHanded             = 
             aiProcess_MakeLeftHanded   |
             aiProcess_FlipUVs          |
-            aiProcess_FlipWindingOrder |
-            0,
+            aiProcess_FlipWindingOrder,
         aiProcessPreset_TargetRealtime_Fast       = 
             aiProcess_CalcTangentSpace      |
             aiProcess_GenNormals            |
             aiProcess_JoinIdenticalVertices |
             aiProcess_Triangulate           |
             aiProcess_GenUVCoords           |
-            aiProcess_SortByPType           |
-            0,
+            aiProcess_SortByPType,
         aiProcessPreset_TargetRealtime_Quality    = 
             aiProcess_CalcTangentSpace         |
             aiProcess_GenSmoothNormals         |
@@ -631,14 +629,12 @@ public class Assimp {
             aiProcess_GenUVCoords              |
             aiProcess_SortByPType              |
             aiProcess_FindDegenerates          |
-            aiProcess_FindInvalidData          |
-            0,
+            aiProcess_FindInvalidData,
         aiProcessPreset_TargetRealtime_MaxQuality = 
             aiProcessPreset_TargetRealtime_Quality |
             aiProcess_FindInstances                |
             aiProcess_FindInvalidData              |
-            aiProcess_OptimizeMeshes               |
-            0;
+            aiProcess_OptimizeMeshes;
 
     public static final int
         AI_SCENE_FLAGS_INCOMPLETE         = 0x1,
@@ -690,24 +686,15 @@ public class Assimp {
     // --- [ aiGetExportFormatCount ] ---
 
     /** {@code size_t aiGetExportFormatCount(void)} */
-    @NativeType("size_t")
-    public static long aiGetExportFormatCount() {
-        long __functionAddress = Functions.GetExportFormatCount;
-        return invokeP(__functionAddress);
+    public static @NativeType("size_t") long aiGetExportFormatCount() {
+        return $.GetExportFormatCount();
     }
 
     // --- [ aiGetExportFormatDescription ] ---
 
     /** {@code struct aiExportFormatDesc * aiGetExportFormatDescription(size_t pIndex)} */
-    public static long naiGetExportFormatDescription(long pIndex) {
-        long __functionAddress = Functions.GetExportFormatDescription;
-        return invokePP(pIndex, __functionAddress);
-    }
-
-    /** {@code struct aiExportFormatDesc * aiGetExportFormatDescription(size_t pIndex)} */
-    @NativeType("struct aiExportFormatDesc *")
-    public static @Nullable AIExportFormatDesc aiGetExportFormatDescription(@NativeType("size_t") long pIndex) {
-        long __result = naiGetExportFormatDescription(pIndex);
+    public static @Nullable @NativeType("struct aiExportFormatDesc *") AIExportFormatDesc aiGetExportFormatDescription(@NativeType("size_t") long pIndex) {
+        var __result = $.GetExportFormatDescription(pIndex);
         return AIExportFormatDesc.createSafe(__result);
     }
 
@@ -715,11 +702,10 @@ public class Assimp {
 
     /** {@code void aiReleaseExportFormatDescription(struct aiExportFormatDesc const * desc)} */
     public static void naiReleaseExportFormatDescription(long desc) {
-        long __functionAddress = Functions.ReleaseExportFormatDescription;
         if (CHECKS) {
             AIExportFormatDesc.validate(desc);
         }
-        invokePV(desc, __functionAddress);
+        $.ReleaseExportFormatDescription(desc);
     }
 
     /** {@code void aiReleaseExportFormatDescription(struct aiExportFormatDesc const * desc)} */
@@ -731,11 +717,10 @@ public class Assimp {
 
     /** {@code void aiCopyScene(struct aiScene const * pIn, struct aiScene ** pOut)} */
     public static void naiCopyScene(long pIn, long pOut) {
-        long __functionAddress = Functions.CopyScene;
         if (CHECKS) {
             AIScene.validate(pIn);
         }
-        invokePPV(pIn, pOut, __functionAddress);
+        $.CopyScene(pIn, pOut);
     }
 
     /** {@code void aiCopyScene(struct aiScene const * pIn, struct aiScene ** pOut)} */
@@ -747,11 +732,11 @@ public class Assimp {
     }
 
     /** {@code void aiCopyScene(struct aiScene const * pIn, struct aiScene ** pOut)} */
-    @NativeType("void")
-    public static @Nullable AIScene aiCopyScene(@NativeType("struct aiScene const *") AIScene pIn) {
-        MemoryStack stack = stackGet(); int stackPointer = stack.getPointer();
+    public static @Nullable @NativeType("void") AIScene aiCopyScene(@NativeType("struct aiScene const *") AIScene pIn) {
+        var stack = stackGet();
+        var stackPointer = stack.getPointer();
         try {
-            PointerBuffer pOut = stack.callocPointer(1);
+            var pOut = stack.callocPointer(1);
             naiCopyScene(pIn.address(), memAddress(pOut));
             return AIScene.createSafe(pOut.get(0));
         } finally {
@@ -763,11 +748,10 @@ public class Assimp {
 
     /** {@code void aiFreeScene(struct aiScene const * pIn)} */
     public static void naiFreeScene(long pIn) {
-        long __functionAddress = Functions.FreeScene;
         if (CHECKS) {
             AIScene.validate(pIn);
         }
-        invokePV(pIn, __functionAddress);
+        $.FreeScene(pIn);
     }
 
     /** {@code void aiFreeScene(struct aiScene const * pIn)} */
@@ -779,16 +763,14 @@ public class Assimp {
 
     /** {@code aiReturn aiExportScene(struct aiScene const * pScene, char const * pFormatId, char const * pFileName, unsigned int pPreProcessing)} */
     public static int naiExportScene(long pScene, long pFormatId, long pFileName, int pPreProcessing) {
-        long __functionAddress = Functions.ExportScene;
         if (CHECKS) {
             AIScene.validate(pScene);
         }
-        return invokePPPI(pScene, pFormatId, pFileName, pPreProcessing, __functionAddress);
+        return $.ExportScene(pScene, pFormatId, pFileName, pPreProcessing);
     }
 
     /** {@code aiReturn aiExportScene(struct aiScene const * pScene, char const * pFormatId, char const * pFileName, unsigned int pPreProcessing)} */
-    @NativeType("aiReturn")
-    public static int aiExportScene(@NativeType("struct aiScene const *") AIScene pScene, @NativeType("char const *") ByteBuffer pFormatId, @NativeType("char const *") ByteBuffer pFileName, @NativeType("unsigned int") int pPreProcessing) {
+    public static @NativeType("aiReturn") int aiExportScene(@NativeType("struct aiScene const *") AIScene pScene, @NativeType("char const *") ByteBuffer pFormatId, @NativeType("char const *") ByteBuffer pFileName, @NativeType("unsigned int") int pPreProcessing) {
         if (CHECKS) {
             checkNT1(pFormatId);
             checkNT1(pFileName);
@@ -797,14 +779,14 @@ public class Assimp {
     }
 
     /** {@code aiReturn aiExportScene(struct aiScene const * pScene, char const * pFormatId, char const * pFileName, unsigned int pPreProcessing)} */
-    @NativeType("aiReturn")
-    public static int aiExportScene(@NativeType("struct aiScene const *") AIScene pScene, @NativeType("char const *") CharSequence pFormatId, @NativeType("char const *") CharSequence pFileName, @NativeType("unsigned int") int pPreProcessing) {
-        MemoryStack stack = stackGet(); int stackPointer = stack.getPointer();
+    public static @NativeType("aiReturn") int aiExportScene(@NativeType("struct aiScene const *") AIScene pScene, @NativeType("char const *") CharSequence pFormatId, @NativeType("char const *") CharSequence pFileName, @NativeType("unsigned int") int pPreProcessing) {
+        var stack = stackGet();
+        var stackPointer = stack.getPointer();
         try {
             stack.nUTF8(pFormatId, true);
-            long pFormatIdEncoded = stack.getPointerAddress();
+            var pFormatIdEncoded = stack.getPointerAddress();
             stack.nUTF8(pFileName, true);
-            long pFileNameEncoded = stack.getPointerAddress();
+            var pFileNameEncoded = stack.getPointerAddress();
             return naiExportScene(pScene.address(), pFormatIdEncoded, pFileNameEncoded, pPreProcessing);
         } finally {
             stack.setPointer(stackPointer);
@@ -815,17 +797,17 @@ public class Assimp {
 
     /** {@code aiReturn aiExportSceneEx(struct aiScene const * pScene, char const * pFormatId, char const * pFileName, struct aiFileIO const * pIO, unsigned int pPreProcessing)} */
     public static int naiExportSceneEx(long pScene, long pFormatId, long pFileName, long pIO, int pPreProcessing) {
-        long __functionAddress = Functions.ExportSceneEx;
         if (CHECKS) {
             AIScene.validate(pScene);
-            if (pIO != NULL) { AIFileIO.validate(pIO); }
+            if (pIO != NULL) {
+                AIFileIO.validate(pIO);
+            }
         }
-        return invokePPPPI(pScene, pFormatId, pFileName, pIO, pPreProcessing, __functionAddress);
+        return $.ExportSceneEx(pScene, pFormatId, pFileName, pIO, pPreProcessing);
     }
 
     /** {@code aiReturn aiExportSceneEx(struct aiScene const * pScene, char const * pFormatId, char const * pFileName, struct aiFileIO const * pIO, unsigned int pPreProcessing)} */
-    @NativeType("aiReturn")
-    public static int aiExportSceneEx(@NativeType("struct aiScene const *") AIScene pScene, @NativeType("char const *") ByteBuffer pFormatId, @NativeType("char const *") ByteBuffer pFileName, @NativeType("struct aiFileIO const *") @Nullable AIFileIO pIO, @NativeType("unsigned int") int pPreProcessing) {
+    public static @NativeType("aiReturn") int aiExportSceneEx(@NativeType("struct aiScene const *") AIScene pScene, @NativeType("char const *") ByteBuffer pFormatId, @NativeType("char const *") ByteBuffer pFileName, @Nullable @NativeType("struct aiFileIO const *") AIFileIO pIO, @NativeType("unsigned int") int pPreProcessing) {
         if (CHECKS) {
             checkNT1(pFormatId);
             checkNT1(pFileName);
@@ -834,14 +816,14 @@ public class Assimp {
     }
 
     /** {@code aiReturn aiExportSceneEx(struct aiScene const * pScene, char const * pFormatId, char const * pFileName, struct aiFileIO const * pIO, unsigned int pPreProcessing)} */
-    @NativeType("aiReturn")
-    public static int aiExportSceneEx(@NativeType("struct aiScene const *") AIScene pScene, @NativeType("char const *") CharSequence pFormatId, @NativeType("char const *") CharSequence pFileName, @NativeType("struct aiFileIO const *") @Nullable AIFileIO pIO, @NativeType("unsigned int") int pPreProcessing) {
-        MemoryStack stack = stackGet(); int stackPointer = stack.getPointer();
+    public static @NativeType("aiReturn") int aiExportSceneEx(@NativeType("struct aiScene const *") AIScene pScene, @NativeType("char const *") CharSequence pFormatId, @NativeType("char const *") CharSequence pFileName, @Nullable @NativeType("struct aiFileIO const *") AIFileIO pIO, @NativeType("unsigned int") int pPreProcessing) {
+        var stack = stackGet();
+        var stackPointer = stack.getPointer();
         try {
             stack.nUTF8(pFormatId, true);
-            long pFormatIdEncoded = stack.getPointerAddress();
+            var pFormatIdEncoded = stack.getPointerAddress();
             stack.nUTF8(pFileName, true);
-            long pFileNameEncoded = stack.getPointerAddress();
+            var pFileNameEncoded = stack.getPointerAddress();
             return naiExportSceneEx(pScene.address(), pFormatIdEncoded, pFileNameEncoded, memAddressSafe(pIO), pPreProcessing);
         } finally {
             stack.setPointer(stackPointer);
@@ -852,31 +834,29 @@ public class Assimp {
 
     /** {@code struct aiExportDataBlob * aiExportSceneToBlob(struct aiScene const * pScene, char const * pFormatId, unsigned int pPreProcessing)} */
     public static long naiExportSceneToBlob(long pScene, long pFormatId, int pPreProcessing) {
-        long __functionAddress = Functions.ExportSceneToBlob;
         if (CHECKS) {
             AIScene.validate(pScene);
         }
-        return invokePPP(pScene, pFormatId, pPreProcessing, __functionAddress);
+        return $.ExportSceneToBlob(pScene, pFormatId, pPreProcessing);
     }
 
     /** {@code struct aiExportDataBlob * aiExportSceneToBlob(struct aiScene const * pScene, char const * pFormatId, unsigned int pPreProcessing)} */
-    @NativeType("struct aiExportDataBlob *")
-    public static @Nullable AIExportDataBlob aiExportSceneToBlob(@NativeType("struct aiScene const *") AIScene pScene, @NativeType("char const *") ByteBuffer pFormatId, @NativeType("unsigned int") int pPreProcessing) {
+    public static @Nullable @NativeType("struct aiExportDataBlob *") AIExportDataBlob aiExportSceneToBlob(@NativeType("struct aiScene const *") AIScene pScene, @NativeType("char const *") ByteBuffer pFormatId, @NativeType("unsigned int") int pPreProcessing) {
         if (CHECKS) {
             checkNT1(pFormatId);
         }
-        long __result = naiExportSceneToBlob(pScene.address(), memAddress(pFormatId), pPreProcessing);
+        var __result = naiExportSceneToBlob(pScene.address(), memAddress(pFormatId), pPreProcessing);
         return AIExportDataBlob.createSafe(__result);
     }
 
     /** {@code struct aiExportDataBlob * aiExportSceneToBlob(struct aiScene const * pScene, char const * pFormatId, unsigned int pPreProcessing)} */
-    @NativeType("struct aiExportDataBlob *")
-    public static @Nullable AIExportDataBlob aiExportSceneToBlob(@NativeType("struct aiScene const *") AIScene pScene, @NativeType("char const *") CharSequence pFormatId, @NativeType("unsigned int") int pPreProcessing) {
-        MemoryStack stack = stackGet(); int stackPointer = stack.getPointer();
+    public static @Nullable @NativeType("struct aiExportDataBlob *") AIExportDataBlob aiExportSceneToBlob(@NativeType("struct aiScene const *") AIScene pScene, @NativeType("char const *") CharSequence pFormatId, @NativeType("unsigned int") int pPreProcessing) {
+        var stack = stackGet();
+        var stackPointer = stack.getPointer();
         try {
             stack.nUTF8(pFormatId, true);
-            long pFormatIdEncoded = stack.getPointerAddress();
-            long __result = naiExportSceneToBlob(pScene.address(), pFormatIdEncoded, pPreProcessing);
+            var pFormatIdEncoded = stack.getPointerAddress();
+            var __result = naiExportSceneToBlob(pScene.address(), pFormatIdEncoded, pPreProcessing);
             return AIExportDataBlob.createSafe(__result);
         } finally {
             stack.setPointer(stackPointer);
@@ -887,11 +867,10 @@ public class Assimp {
 
     /** {@code void aiReleaseExportBlob(struct aiExportDataBlob const * pData)} */
     public static void naiReleaseExportBlob(long pData) {
-        long __functionAddress = Functions.ReleaseExportBlob;
         if (CHECKS) {
             AIExportDataBlob.validate(pData);
         }
-        invokePV(pData, __functionAddress);
+        $.ReleaseExportBlob(pData);
     }
 
     /** {@code void aiReleaseExportBlob(struct aiExportDataBlob const * pData)} */
@@ -902,29 +881,22 @@ public class Assimp {
     // --- [ aiImportFile ] ---
 
     /** {@code struct aiScene * aiImportFile(char const * pFile, unsigned int pFlags)} */
-    public static long naiImportFile(long pFile, int pFlags) {
-        long __functionAddress = Functions.ImportFile;
-        return invokePP(pFile, pFlags, __functionAddress);
-    }
-
-    /** {@code struct aiScene * aiImportFile(char const * pFile, unsigned int pFlags)} */
-    @NativeType("struct aiScene *")
-    public static @Nullable AIScene aiImportFile(@NativeType("char const *") ByteBuffer pFile, @NativeType("unsigned int") int pFlags) {
+    public static @Nullable @NativeType("struct aiScene *") AIScene aiImportFile(@NativeType("char const *") ByteBuffer pFile, @NativeType("unsigned int") int pFlags) {
         if (CHECKS) {
             checkNT1(pFile);
         }
-        long __result = naiImportFile(memAddress(pFile), pFlags);
+        var __result = $.ImportFile(memAddress(pFile), pFlags);
         return AIScene.createSafe(__result);
     }
 
     /** {@code struct aiScene * aiImportFile(char const * pFile, unsigned int pFlags)} */
-    @NativeType("struct aiScene *")
-    public static @Nullable AIScene aiImportFile(@NativeType("char const *") CharSequence pFile, @NativeType("unsigned int") int pFlags) {
-        MemoryStack stack = stackGet(); int stackPointer = stack.getPointer();
+    public static @Nullable @NativeType("struct aiScene *") AIScene aiImportFile(@NativeType("char const *") CharSequence pFile, @NativeType("unsigned int") int pFlags) {
+        var stack = stackGet();
+        var stackPointer = stack.getPointer();
         try {
             stack.nUTF8(pFile, true);
-            long pFileEncoded = stack.getPointerAddress();
-            long __result = naiImportFile(pFileEncoded, pFlags);
+            var pFileEncoded = stack.getPointerAddress();
+            var __result = $.ImportFile(pFileEncoded, pFlags);
             return AIScene.createSafe(__result);
         } finally {
             stack.setPointer(stackPointer);
@@ -935,31 +907,31 @@ public class Assimp {
 
     /** {@code struct aiScene * aiImportFileEx(char const * pFile, unsigned int pFlags, struct aiFileIO * pFS)} */
     public static long naiImportFileEx(long pFile, int pFlags, long pFS) {
-        long __functionAddress = Functions.ImportFileEx;
         if (CHECKS) {
-            if (pFS != NULL) { AIFileIO.validate(pFS); }
+            if (pFS != NULL) {
+                AIFileIO.validate(pFS);
+            }
         }
-        return invokePPP(pFile, pFlags, pFS, __functionAddress);
+        return $.ImportFileEx(pFile, pFlags, pFS);
     }
 
     /** {@code struct aiScene * aiImportFileEx(char const * pFile, unsigned int pFlags, struct aiFileIO * pFS)} */
-    @NativeType("struct aiScene *")
-    public static @Nullable AIScene aiImportFileEx(@NativeType("char const *") ByteBuffer pFile, @NativeType("unsigned int") int pFlags, @NativeType("struct aiFileIO *") @Nullable AIFileIO pFS) {
+    public static @Nullable @NativeType("struct aiScene *") AIScene aiImportFileEx(@NativeType("char const *") ByteBuffer pFile, @NativeType("unsigned int") int pFlags, @Nullable @NativeType("struct aiFileIO *") AIFileIO pFS) {
         if (CHECKS) {
             checkNT1(pFile);
         }
-        long __result = naiImportFileEx(memAddress(pFile), pFlags, memAddressSafe(pFS));
+        var __result = naiImportFileEx(memAddress(pFile), pFlags, memAddressSafe(pFS));
         return AIScene.createSafe(__result);
     }
 
     /** {@code struct aiScene * aiImportFileEx(char const * pFile, unsigned int pFlags, struct aiFileIO * pFS)} */
-    @NativeType("struct aiScene *")
-    public static @Nullable AIScene aiImportFileEx(@NativeType("char const *") CharSequence pFile, @NativeType("unsigned int") int pFlags, @NativeType("struct aiFileIO *") @Nullable AIFileIO pFS) {
-        MemoryStack stack = stackGet(); int stackPointer = stack.getPointer();
+    public static @Nullable @NativeType("struct aiScene *") AIScene aiImportFileEx(@NativeType("char const *") CharSequence pFile, @NativeType("unsigned int") int pFlags, @Nullable @NativeType("struct aiFileIO *") AIFileIO pFS) {
+        var stack = stackGet();
+        var stackPointer = stack.getPointer();
         try {
             stack.nUTF8(pFile, true);
-            long pFileEncoded = stack.getPointerAddress();
-            long __result = naiImportFileEx(pFileEncoded, pFlags, memAddressSafe(pFS));
+            var pFileEncoded = stack.getPointerAddress();
+            var __result = naiImportFileEx(pFileEncoded, pFlags, memAddressSafe(pFS));
             return AIScene.createSafe(__result);
         } finally {
             stack.setPointer(stackPointer);
@@ -970,31 +942,31 @@ public class Assimp {
 
     /** {@code struct aiScene * aiImportFileExWithProperties(char const * pFile, unsigned int pFlags, struct aiFileIO * pFS, struct aiPropertyStore const * pProps)} */
     public static long naiImportFileExWithProperties(long pFile, int pFlags, long pFS, long pProps) {
-        long __functionAddress = Functions.ImportFileExWithProperties;
         if (CHECKS) {
-            if (pFS != NULL) { AIFileIO.validate(pFS); }
+            if (pFS != NULL) {
+                AIFileIO.validate(pFS);
+            }
         }
-        return invokePPPP(pFile, pFlags, pFS, pProps, __functionAddress);
+        return $.ImportFileExWithProperties(pFile, pFlags, pFS, pProps);
     }
 
     /** {@code struct aiScene * aiImportFileExWithProperties(char const * pFile, unsigned int pFlags, struct aiFileIO * pFS, struct aiPropertyStore const * pProps)} */
-    @NativeType("struct aiScene *")
-    public static @Nullable AIScene aiImportFileExWithProperties(@NativeType("char const *") ByteBuffer pFile, @NativeType("unsigned int") int pFlags, @NativeType("struct aiFileIO *") @Nullable AIFileIO pFS, @NativeType("struct aiPropertyStore const *") AIPropertyStore pProps) {
+    public static @Nullable @NativeType("struct aiScene *") AIScene aiImportFileExWithProperties(@NativeType("char const *") ByteBuffer pFile, @NativeType("unsigned int") int pFlags, @Nullable @NativeType("struct aiFileIO *") AIFileIO pFS, @NativeType("struct aiPropertyStore const *") AIPropertyStore pProps) {
         if (CHECKS) {
             checkNT1(pFile);
         }
-        long __result = naiImportFileExWithProperties(memAddress(pFile), pFlags, memAddressSafe(pFS), pProps.address());
+        var __result = naiImportFileExWithProperties(memAddress(pFile), pFlags, memAddressSafe(pFS), pProps.address());
         return AIScene.createSafe(__result);
     }
 
     /** {@code struct aiScene * aiImportFileExWithProperties(char const * pFile, unsigned int pFlags, struct aiFileIO * pFS, struct aiPropertyStore const * pProps)} */
-    @NativeType("struct aiScene *")
-    public static @Nullable AIScene aiImportFileExWithProperties(@NativeType("char const *") CharSequence pFile, @NativeType("unsigned int") int pFlags, @NativeType("struct aiFileIO *") @Nullable AIFileIO pFS, @NativeType("struct aiPropertyStore const *") AIPropertyStore pProps) {
-        MemoryStack stack = stackGet(); int stackPointer = stack.getPointer();
+    public static @Nullable @NativeType("struct aiScene *") AIScene aiImportFileExWithProperties(@NativeType("char const *") CharSequence pFile, @NativeType("unsigned int") int pFlags, @Nullable @NativeType("struct aiFileIO *") AIFileIO pFS, @NativeType("struct aiPropertyStore const *") AIPropertyStore pProps) {
+        var stack = stackGet();
+        var stackPointer = stack.getPointer();
         try {
             stack.nUTF8(pFile, true);
-            long pFileEncoded = stack.getPointerAddress();
-            long __result = naiImportFileExWithProperties(pFileEncoded, pFlags, memAddressSafe(pFS), pProps.address());
+            var pFileEncoded = stack.getPointerAddress();
+            var __result = naiImportFileExWithProperties(pFileEncoded, pFlags, memAddressSafe(pFS), pProps.address());
             return AIScene.createSafe(__result);
         } finally {
             stack.setPointer(stackPointer);
@@ -1004,29 +976,22 @@ public class Assimp {
     // --- [ aiImportFileFromMemory ] ---
 
     /** {@code struct aiScene * aiImportFileFromMemory(char const * pBuffer, unsigned int pLength, unsigned int pFlags, char const * pHint)} */
-    public static long naiImportFileFromMemory(long pBuffer, int pLength, int pFlags, long pHint) {
-        long __functionAddress = Functions.ImportFileFromMemory;
-        return invokePPP(pBuffer, pLength, pFlags, pHint, __functionAddress);
-    }
-
-    /** {@code struct aiScene * aiImportFileFromMemory(char const * pBuffer, unsigned int pLength, unsigned int pFlags, char const * pHint)} */
-    @NativeType("struct aiScene *")
-    public static @Nullable AIScene aiImportFileFromMemory(@NativeType("char const *") ByteBuffer pBuffer, @NativeType("unsigned int") int pFlags, @NativeType("char const *") @Nullable ByteBuffer pHint) {
+    public static @Nullable @NativeType("struct aiScene *") AIScene aiImportFileFromMemory(@NativeType("char const *") ByteBuffer pBuffer, @NativeType("unsigned int") int pFlags, @Nullable @NativeType("char const *") ByteBuffer pHint) {
         if (CHECKS) {
             checkNT1Safe(pHint);
         }
-        long __result = naiImportFileFromMemory(memAddress(pBuffer), pBuffer.remaining(), pFlags, memAddressSafe(pHint));
+        var __result = $.ImportFileFromMemory(memAddress(pBuffer), pBuffer.remaining(), pFlags, memAddressSafe(pHint));
         return AIScene.createSafe(__result);
     }
 
     /** {@code struct aiScene * aiImportFileFromMemory(char const * pBuffer, unsigned int pLength, unsigned int pFlags, char const * pHint)} */
-    @NativeType("struct aiScene *")
-    public static @Nullable AIScene aiImportFileFromMemory(@NativeType("char const *") ByteBuffer pBuffer, @NativeType("unsigned int") int pFlags, @NativeType("char const *") @Nullable CharSequence pHint) {
-        MemoryStack stack = stackGet(); int stackPointer = stack.getPointer();
+    public static @Nullable @NativeType("struct aiScene *") AIScene aiImportFileFromMemory(@NativeType("char const *") ByteBuffer pBuffer, @NativeType("unsigned int") int pFlags, @Nullable @NativeType("char const *") CharSequence pHint) {
+        var stack = stackGet();
+        var stackPointer = stack.getPointer();
         try {
             stack.nUTF8Safe(pHint, true);
-            long pHintEncoded = pHint == null ? NULL : stack.getPointerAddress();
-            long __result = naiImportFileFromMemory(memAddress(pBuffer), pBuffer.remaining(), pFlags, pHintEncoded);
+            var pHintEncoded = pHint == null ? NULL : stack.getPointerAddress();
+            var __result = $.ImportFileFromMemory(memAddress(pBuffer), pBuffer.remaining(), pFlags, pHintEncoded);
             return AIScene.createSafe(__result);
         } finally {
             stack.setPointer(stackPointer);
@@ -1036,29 +1001,22 @@ public class Assimp {
     // --- [ aiImportFileFromMemoryWithProperties ] ---
 
     /** {@code struct aiScene * aiImportFileFromMemoryWithProperties(char const * pBuffer, unsigned int pLength, unsigned int pFlags, char const * pHint, struct aiPropertyStore const * pProps)} */
-    public static long naiImportFileFromMemoryWithProperties(long pBuffer, int pLength, int pFlags, long pHint, long pProps) {
-        long __functionAddress = Functions.ImportFileFromMemoryWithProperties;
-        return invokePPPP(pBuffer, pLength, pFlags, pHint, pProps, __functionAddress);
-    }
-
-    /** {@code struct aiScene * aiImportFileFromMemoryWithProperties(char const * pBuffer, unsigned int pLength, unsigned int pFlags, char const * pHint, struct aiPropertyStore const * pProps)} */
-    @NativeType("struct aiScene *")
-    public static @Nullable AIScene aiImportFileFromMemoryWithProperties(@NativeType("char const *") ByteBuffer pBuffer, @NativeType("unsigned int") int pFlags, @NativeType("char const *") @Nullable ByteBuffer pHint, @NativeType("struct aiPropertyStore const *") AIPropertyStore pProps) {
+    public static @Nullable @NativeType("struct aiScene *") AIScene aiImportFileFromMemoryWithProperties(@NativeType("char const *") ByteBuffer pBuffer, @NativeType("unsigned int") int pFlags, @Nullable @NativeType("char const *") ByteBuffer pHint, @NativeType("struct aiPropertyStore const *") AIPropertyStore pProps) {
         if (CHECKS) {
             checkNT1Safe(pHint);
         }
-        long __result = naiImportFileFromMemoryWithProperties(memAddress(pBuffer), pBuffer.remaining(), pFlags, memAddressSafe(pHint), pProps.address());
+        var __result = $.ImportFileFromMemoryWithProperties(memAddress(pBuffer), pBuffer.remaining(), pFlags, memAddressSafe(pHint), pProps.address());
         return AIScene.createSafe(__result);
     }
 
     /** {@code struct aiScene * aiImportFileFromMemoryWithProperties(char const * pBuffer, unsigned int pLength, unsigned int pFlags, char const * pHint, struct aiPropertyStore const * pProps)} */
-    @NativeType("struct aiScene *")
-    public static @Nullable AIScene aiImportFileFromMemoryWithProperties(@NativeType("char const *") ByteBuffer pBuffer, @NativeType("unsigned int") int pFlags, @NativeType("char const *") @Nullable CharSequence pHint, @NativeType("struct aiPropertyStore const *") AIPropertyStore pProps) {
-        MemoryStack stack = stackGet(); int stackPointer = stack.getPointer();
+    public static @Nullable @NativeType("struct aiScene *") AIScene aiImportFileFromMemoryWithProperties(@NativeType("char const *") ByteBuffer pBuffer, @NativeType("unsigned int") int pFlags, @Nullable @NativeType("char const *") CharSequence pHint, @NativeType("struct aiPropertyStore const *") AIPropertyStore pProps) {
+        var stack = stackGet();
+        var stackPointer = stack.getPointer();
         try {
             stack.nUTF8Safe(pHint, true);
-            long pHintEncoded = pHint == null ? NULL : stack.getPointerAddress();
-            long __result = naiImportFileFromMemoryWithProperties(memAddress(pBuffer), pBuffer.remaining(), pFlags, pHintEncoded, pProps.address());
+            var pHintEncoded = pHint == null ? NULL : stack.getPointerAddress();
+            var __result = $.ImportFileFromMemoryWithProperties(memAddress(pBuffer), pBuffer.remaining(), pFlags, pHintEncoded, pProps.address());
             return AIScene.createSafe(__result);
         } finally {
             stack.setPointer(stackPointer);
@@ -1069,47 +1027,27 @@ public class Assimp {
 
     /** {@code struct aiScene * aiApplyPostProcessing(struct aiScene const * pScene, unsigned int pFlags)} */
     public static long naiApplyPostProcessing(long pScene, int pFlags) {
-        long __functionAddress = Functions.ApplyPostProcessing;
         if (CHECKS) {
             AIScene.validate(pScene);
         }
-        return invokePP(pScene, pFlags, __functionAddress);
+        return $.ApplyPostProcessing(pScene, pFlags);
     }
 
     /** {@code struct aiScene * aiApplyPostProcessing(struct aiScene const * pScene, unsigned int pFlags)} */
-    @NativeType("struct aiScene *")
-    public static @Nullable AIScene aiApplyPostProcessing(@NativeType("struct aiScene const *") AIScene pScene, @NativeType("unsigned int") int pFlags) {
-        long __result = naiApplyPostProcessing(pScene.address(), pFlags);
+    public static @Nullable @NativeType("struct aiScene *") AIScene aiApplyPostProcessing(@NativeType("struct aiScene const *") AIScene pScene, @NativeType("unsigned int") int pFlags) {
+        var __result = naiApplyPostProcessing(pScene.address(), pFlags);
         return AIScene.createSafe(__result);
     }
 
     // --- [ aiGetPredefinedLogStream ] ---
 
-    private static final class aiGetPredefinedLogStream {
-        static final FFICIF CIF = apiCreateCIF(
-            apiCreateStruct(ffi_type_pointer, ffi_type_pointer),
-            ffi_type_uint32, ffi_type_pointer
-        );
-    }
-
-    /** {@code struct aiLogStream aiGetPredefinedLogStream(aiDefaultLogStream pStreams, char const * file)} */
+    /** {@code struct aiLogStream aiGetPredefinedLogStream(enum aiDefaultLogStream pStreams, char const * file)} */
     public static void naiGetPredefinedLogStream(int pStreams, long file, long __result) {
-        long __functionAddress = Functions.GetPredefinedLogStream;
-        MemoryStack stack = stackGet(); int stackPointer = stack.getPointer();
-        try {
-            long arguments = stack.nmalloc(POINTER_SIZE, POINTER_SIZE * 2);
-            memPutAddress(arguments, stack.nint(pStreams));
-            memPutAddress(arguments + POINTER_SIZE, stack.npointer(file));
-
-            nffi_call(aiGetPredefinedLogStream.CIF.address(), __functionAddress, __result, arguments);
-        } finally {
-            stack.setPointer(stackPointer);
-        }
+        $.GetPredefinedLogStream((__size, _) -> MemorySegment.ofAddress(__result).reinterpret(__size), pStreams, file);
     }
 
-    /** {@code struct aiLogStream aiGetPredefinedLogStream(aiDefaultLogStream pStreams, char const * file)} */
-    @NativeType("struct aiLogStream")
-    public static AILogStream aiGetPredefinedLogStream(@NativeType("aiDefaultLogStream") int pStreams, @NativeType("char const *") @Nullable ByteBuffer file, @NativeType("struct aiLogStream") AILogStream __result) {
+    /** {@code struct aiLogStream aiGetPredefinedLogStream(enum aiDefaultLogStream pStreams, char const * file)} */
+    public static @NativeType("struct aiLogStream") AILogStream aiGetPredefinedLogStream(@NativeType("enum aiDefaultLogStream") int pStreams, @Nullable @NativeType("char const *") ByteBuffer file, @NativeType("struct aiLogStream") AILogStream __result) {
         if (CHECKS) {
             checkNT1Safe(file);
         }
@@ -1117,13 +1055,13 @@ public class Assimp {
         return __result;
     }
 
-    /** {@code struct aiLogStream aiGetPredefinedLogStream(aiDefaultLogStream pStreams, char const * file)} */
-    @NativeType("struct aiLogStream")
-    public static AILogStream aiGetPredefinedLogStream(@NativeType("aiDefaultLogStream") int pStreams, @NativeType("char const *") @Nullable CharSequence file, @NativeType("struct aiLogStream") AILogStream __result) {
-        MemoryStack stack = stackGet(); int stackPointer = stack.getPointer();
+    /** {@code struct aiLogStream aiGetPredefinedLogStream(enum aiDefaultLogStream pStreams, char const * file)} */
+    public static @NativeType("struct aiLogStream") AILogStream aiGetPredefinedLogStream(@NativeType("enum aiDefaultLogStream") int pStreams, @Nullable @NativeType("char const *") CharSequence file, @NativeType("struct aiLogStream") AILogStream __result) {
+        var stack = stackGet();
+        var stackPointer = stack.getPointer();
         try {
             stack.nUTF8Safe(file, true);
-            long fileEncoded = file == null ? NULL : stack.getPointerAddress();
+            var fileEncoded = file == null ? NULL : stack.getPointerAddress();
             naiGetPredefinedLogStream(pStreams, fileEncoded, __result.address());
             return __result;
         } finally {
@@ -1135,11 +1073,10 @@ public class Assimp {
 
     /** {@code void aiAttachLogStream(struct aiLogStream const * stream)} */
     public static void naiAttachLogStream(long stream) {
-        long __functionAddress = Functions.AttachLogStream;
         if (CHECKS) {
             AILogStream.validate(stream);
         }
-        invokePV(stream, __functionAddress);
+        $.AttachLogStream(stream);
     }
 
     /** {@code void aiAttachLogStream(struct aiLogStream const * stream)} */
@@ -1151,24 +1088,21 @@ public class Assimp {
 
     /** {@code void aiEnableVerboseLogging(aiBool d)} */
     public static void aiEnableVerboseLogging(@NativeType("aiBool") boolean d) {
-        long __functionAddress = Functions.EnableVerboseLogging;
-        invokeV(d ? 1 : 0, __functionAddress);
+        $.EnableVerboseLogging(d);
     }
 
     // --- [ aiDetachLogStream ] ---
 
     /** {@code aiReturn aiDetachLogStream(struct aiLogStream const * stream)} */
     public static int naiDetachLogStream(long stream) {
-        long __functionAddress = Functions.DetachLogStream;
         if (CHECKS) {
             AILogStream.validate(stream);
         }
-        return invokePI(stream, __functionAddress);
+        return $.DetachLogStream(stream);
     }
 
     /** {@code aiReturn aiDetachLogStream(struct aiLogStream const * stream)} */
-    @NativeType("aiReturn")
-    public static int aiDetachLogStream(@NativeType("struct aiLogStream const *") AILogStream stream) {
+    public static @NativeType("aiReturn") int aiDetachLogStream(@NativeType("struct aiLogStream const *") AILogStream stream) {
         return naiDetachLogStream(stream.address());
     }
 
@@ -1176,66 +1110,52 @@ public class Assimp {
 
     /** {@code void aiDetachAllLogStreams(void)} */
     public static void aiDetachAllLogStreams() {
-        long __functionAddress = Functions.DetachAllLogStreams;
-        invokeV(__functionAddress);
+        $.DetachAllLogStreams();
     }
 
     // --- [ aiReleaseImport ] ---
 
     /** {@code void aiReleaseImport(struct aiScene const * pScene)} */
     public static void naiReleaseImport(long pScene) {
-        long __functionAddress = Functions.ReleaseImport;
         if (CHECKS) {
-            if (pScene != NULL) { AIScene.validate(pScene); }
+            if (pScene != NULL) {
+                AIScene.validate(pScene);
+            }
         }
-        invokePV(pScene, __functionAddress);
+        $.ReleaseImport(pScene);
     }
 
     /** {@code void aiReleaseImport(struct aiScene const * pScene)} */
-    public static void aiReleaseImport(@NativeType("struct aiScene const *") @Nullable AIScene pScene) {
+    public static void aiReleaseImport(@Nullable @NativeType("struct aiScene const *") AIScene pScene) {
         naiReleaseImport(memAddressSafe(pScene));
     }
 
     // --- [ aiGetErrorString ] ---
 
     /** {@code char * aiGetErrorString(void)} */
-    public static long naiGetErrorString() {
-        long __functionAddress = Functions.GetErrorString;
-        return invokeP(__functionAddress);
-    }
-
-    /** {@code char * aiGetErrorString(void)} */
-    @NativeType("char *")
-    public static @Nullable String aiGetErrorString() {
-        long __result = naiGetErrorString();
+    public static @Nullable @NativeType("char *") String aiGetErrorString() {
+        var __result = $.GetErrorString();
         return memUTF8Safe(__result);
     }
 
     // --- [ aiIsExtensionSupported ] ---
 
     /** {@code aiBool aiIsExtensionSupported(char const * szExtension)} */
-    public static int naiIsExtensionSupported(long szExtension) {
-        long __functionAddress = Functions.IsExtensionSupported;
-        return invokePI(szExtension, __functionAddress);
-    }
-
-    /** {@code aiBool aiIsExtensionSupported(char const * szExtension)} */
-    @NativeType("aiBool")
-    public static boolean aiIsExtensionSupported(@NativeType("char const *") ByteBuffer szExtension) {
+    public static @NativeType("aiBool") boolean aiIsExtensionSupported(@NativeType("char const *") ByteBuffer szExtension) {
         if (CHECKS) {
             checkNT1(szExtension);
         }
-        return naiIsExtensionSupported(memAddress(szExtension)) != 0;
+        return $.IsExtensionSupported(memAddress(szExtension));
     }
 
     /** {@code aiBool aiIsExtensionSupported(char const * szExtension)} */
-    @NativeType("aiBool")
-    public static boolean aiIsExtensionSupported(@NativeType("char const *") CharSequence szExtension) {
-        MemoryStack stack = stackGet(); int stackPointer = stack.getPointer();
+    public static @NativeType("aiBool") boolean aiIsExtensionSupported(@NativeType("char const *") CharSequence szExtension) {
+        var stack = stackGet();
+        var stackPointer = stack.getPointer();
         try {
             stack.nUTF8(szExtension, true);
-            long szExtensionEncoded = stack.getPointerAddress();
-            return naiIsExtensionSupported(szExtensionEncoded) != 0;
+            var szExtensionEncoded = stack.getPointerAddress();
+            return $.IsExtensionSupported(szExtensionEncoded);
         } finally {
             stack.setPointer(stackPointer);
         }
@@ -1244,25 +1164,18 @@ public class Assimp {
     // --- [ aiGetExtensionList ] ---
 
     /** {@code void aiGetExtensionList(struct aiString * szOut)} */
-    public static void naiGetExtensionList(long szOut) {
-        long __functionAddress = Functions.GetExtensionList;
-        invokePV(szOut, __functionAddress);
-    }
-
-    /** {@code void aiGetExtensionList(struct aiString * szOut)} */
     public static void aiGetExtensionList(@NativeType("struct aiString *") AIString szOut) {
-        naiGetExtensionList(szOut.address());
+        $.GetExtensionList(szOut.address());
     }
 
     // --- [ aiGetMemoryRequirements ] ---
 
     /** {@code void aiGetMemoryRequirements(struct aiScene const * pIn, struct aiMemoryInfo * in)} */
     public static void naiGetMemoryRequirements(long pIn, long in) {
-        long __functionAddress = Functions.GetMemoryRequirements;
         if (CHECKS) {
             AIScene.validate(pIn);
         }
-        invokePPV(pIn, in, __functionAddress);
+        $.GetMemoryRequirements(pIn, in);
     }
 
     /** {@code void aiGetMemoryRequirements(struct aiScene const * pIn, struct aiMemoryInfo * in)} */
@@ -1274,31 +1187,29 @@ public class Assimp {
 
     /** {@code struct aiTexture * aiGetEmbeddedTexture(struct aiScene const * pIn, char const * filename)} */
     public static long naiGetEmbeddedTexture(long pIn, long filename) {
-        long __functionAddress = Functions.GetEmbeddedTexture;
         if (CHECKS) {
             AIScene.validate(pIn);
         }
-        return invokePPP(pIn, filename, __functionAddress);
+        return $.GetEmbeddedTexture(pIn, filename);
     }
 
     /** {@code struct aiTexture * aiGetEmbeddedTexture(struct aiScene const * pIn, char const * filename)} */
-    @NativeType("struct aiTexture *")
-    public static @Nullable AITexture aiGetEmbeddedTexture(@NativeType("struct aiScene const *") AIScene pIn, @NativeType("char const *") ByteBuffer filename) {
+    public static @Nullable @NativeType("struct aiTexture *") AITexture aiGetEmbeddedTexture(@NativeType("struct aiScene const *") AIScene pIn, @NativeType("char const *") ByteBuffer filename) {
         if (CHECKS) {
             checkNT1(filename);
         }
-        long __result = naiGetEmbeddedTexture(pIn.address(), memAddress(filename));
+        var __result = naiGetEmbeddedTexture(pIn.address(), memAddress(filename));
         return AITexture.createSafe(__result);
     }
 
     /** {@code struct aiTexture * aiGetEmbeddedTexture(struct aiScene const * pIn, char const * filename)} */
-    @NativeType("struct aiTexture *")
-    public static @Nullable AITexture aiGetEmbeddedTexture(@NativeType("struct aiScene const *") AIScene pIn, @NativeType("char const *") CharSequence filename) {
-        MemoryStack stack = stackGet(); int stackPointer = stack.getPointer();
+    public static @Nullable @NativeType("struct aiTexture *") AITexture aiGetEmbeddedTexture(@NativeType("struct aiScene const *") AIScene pIn, @NativeType("char const *") CharSequence filename) {
+        var stack = stackGet();
+        var stackPointer = stack.getPointer();
         try {
             stack.nUTF8(filename, true);
-            long filenameEncoded = stack.getPointerAddress();
-            long __result = naiGetEmbeddedTexture(pIn.address(), filenameEncoded);
+            var filenameEncoded = stack.getPointerAddress();
+            var __result = naiGetEmbeddedTexture(pIn.address(), filenameEncoded);
             return AITexture.createSafe(__result);
         } finally {
             stack.setPointer(stackPointer);
@@ -1308,54 +1219,36 @@ public class Assimp {
     // --- [ aiCreatePropertyStore ] ---
 
     /** {@code struct aiPropertyStore * aiCreatePropertyStore(void)} */
-    public static long naiCreatePropertyStore() {
-        long __functionAddress = Functions.CreatePropertyStore;
-        return invokeP(__functionAddress);
-    }
-
-    /** {@code struct aiPropertyStore * aiCreatePropertyStore(void)} */
-    @NativeType("struct aiPropertyStore *")
-    public static @Nullable AIPropertyStore aiCreatePropertyStore() {
-        long __result = naiCreatePropertyStore();
+    public static @Nullable @NativeType("struct aiPropertyStore *") AIPropertyStore aiCreatePropertyStore() {
+        var __result = $.CreatePropertyStore();
         return AIPropertyStore.createSafe(__result);
     }
 
     // --- [ aiReleasePropertyStore ] ---
 
     /** {@code void aiReleasePropertyStore(struct aiPropertyStore * p)} */
-    public static void naiReleasePropertyStore(long p) {
-        long __functionAddress = Functions.ReleasePropertyStore;
-        invokePV(p, __functionAddress);
-    }
-
-    /** {@code void aiReleasePropertyStore(struct aiPropertyStore * p)} */
     public static void aiReleasePropertyStore(@NativeType("struct aiPropertyStore *") AIPropertyStore p) {
-        naiReleasePropertyStore(p.address());
+        $.ReleasePropertyStore(p.address());
     }
 
     // --- [ aiSetImportPropertyInteger ] ---
-
-    /** {@code void aiSetImportPropertyInteger(struct aiPropertyStore * store, char const * szName, int value)} */
-    public static void naiSetImportPropertyInteger(long store, long szName, int value) {
-        long __functionAddress = Functions.SetImportPropertyInteger;
-        invokePPV(store, szName, value, __functionAddress);
-    }
 
     /** {@code void aiSetImportPropertyInteger(struct aiPropertyStore * store, char const * szName, int value)} */
     public static void aiSetImportPropertyInteger(@NativeType("struct aiPropertyStore *") AIPropertyStore store, @NativeType("char const *") ByteBuffer szName, int value) {
         if (CHECKS) {
             checkNT1(szName);
         }
-        naiSetImportPropertyInteger(store.address(), memAddress(szName), value);
+        $.SetImportPropertyInteger(store.address(), memAddress(szName), value);
     }
 
     /** {@code void aiSetImportPropertyInteger(struct aiPropertyStore * store, char const * szName, int value)} */
     public static void aiSetImportPropertyInteger(@NativeType("struct aiPropertyStore *") AIPropertyStore store, @NativeType("char const *") CharSequence szName, int value) {
-        MemoryStack stack = stackGet(); int stackPointer = stack.getPointer();
+        var stack = stackGet();
+        var stackPointer = stack.getPointer();
         try {
             stack.nASCII(szName, true);
-            long szNameEncoded = stack.getPointerAddress();
-            naiSetImportPropertyInteger(store.address(), szNameEncoded, value);
+            var szNameEncoded = stack.getPointerAddress();
+            $.SetImportPropertyInteger(store.address(), szNameEncoded, value);
         } finally {
             stack.setPointer(stackPointer);
         }
@@ -1364,26 +1257,21 @@ public class Assimp {
     // --- [ aiSetImportPropertyFloat ] ---
 
     /** {@code void aiSetImportPropertyFloat(struct aiPropertyStore * store, char const * szName, float value)} */
-    public static void naiSetImportPropertyFloat(long store, long szName, float value) {
-        long __functionAddress = Functions.SetImportPropertyFloat;
-        invokePPV(store, szName, value, __functionAddress);
-    }
-
-    /** {@code void aiSetImportPropertyFloat(struct aiPropertyStore * store, char const * szName, float value)} */
     public static void aiSetImportPropertyFloat(@NativeType("struct aiPropertyStore *") AIPropertyStore store, @NativeType("char const *") ByteBuffer szName, float value) {
         if (CHECKS) {
             checkNT1(szName);
         }
-        naiSetImportPropertyFloat(store.address(), memAddress(szName), value);
+        $.SetImportPropertyFloat(store.address(), memAddress(szName), value);
     }
 
     /** {@code void aiSetImportPropertyFloat(struct aiPropertyStore * store, char const * szName, float value)} */
     public static void aiSetImportPropertyFloat(@NativeType("struct aiPropertyStore *") AIPropertyStore store, @NativeType("char const *") CharSequence szName, float value) {
-        MemoryStack stack = stackGet(); int stackPointer = stack.getPointer();
+        var stack = stackGet();
+        var stackPointer = stack.getPointer();
         try {
             stack.nASCII(szName, true);
-            long szNameEncoded = stack.getPointerAddress();
-            naiSetImportPropertyFloat(store.address(), szNameEncoded, value);
+            var szNameEncoded = stack.getPointerAddress();
+            $.SetImportPropertyFloat(store.address(), szNameEncoded, value);
         } finally {
             stack.setPointer(stackPointer);
         }
@@ -1392,26 +1280,21 @@ public class Assimp {
     // --- [ aiSetImportPropertyString ] ---
 
     /** {@code void aiSetImportPropertyString(struct aiPropertyStore * store, char const * szName, struct aiString const * value)} */
-    public static void naiSetImportPropertyString(long store, long szName, long value) {
-        long __functionAddress = Functions.SetImportPropertyString;
-        invokePPPV(store, szName, value, __functionAddress);
-    }
-
-    /** {@code void aiSetImportPropertyString(struct aiPropertyStore * store, char const * szName, struct aiString const * value)} */
     public static void aiSetImportPropertyString(@NativeType("struct aiPropertyStore *") AIPropertyStore store, @NativeType("char const *") ByteBuffer szName, @NativeType("struct aiString const *") AIString value) {
         if (CHECKS) {
             checkNT1(szName);
         }
-        naiSetImportPropertyString(store.address(), memAddress(szName), value.address());
+        $.SetImportPropertyString(store.address(), memAddress(szName), value.address());
     }
 
     /** {@code void aiSetImportPropertyString(struct aiPropertyStore * store, char const * szName, struct aiString const * value)} */
     public static void aiSetImportPropertyString(@NativeType("struct aiPropertyStore *") AIPropertyStore store, @NativeType("char const *") CharSequence szName, @NativeType("struct aiString const *") AIString value) {
-        MemoryStack stack = stackGet(); int stackPointer = stack.getPointer();
+        var stack = stackGet();
+        var stackPointer = stack.getPointer();
         try {
             stack.nASCII(szName, true);
-            long szNameEncoded = stack.getPointerAddress();
-            naiSetImportPropertyString(store.address(), szNameEncoded, value.address());
+            var szNameEncoded = stack.getPointerAddress();
+            $.SetImportPropertyString(store.address(), szNameEncoded, value.address());
         } finally {
             stack.setPointer(stackPointer);
         }
@@ -1420,26 +1303,21 @@ public class Assimp {
     // --- [ aiSetImportPropertyMatrix ] ---
 
     /** {@code void aiSetImportPropertyMatrix(struct aiPropertyStore * store, char const * szName, struct aiMatrix4x4 const * value)} */
-    public static void naiSetImportPropertyMatrix(long store, long szName, long value) {
-        long __functionAddress = Functions.SetImportPropertyMatrix;
-        invokePPPV(store, szName, value, __functionAddress);
-    }
-
-    /** {@code void aiSetImportPropertyMatrix(struct aiPropertyStore * store, char const * szName, struct aiMatrix4x4 const * value)} */
     public static void aiSetImportPropertyMatrix(@NativeType("struct aiPropertyStore *") AIPropertyStore store, @NativeType("char const *") ByteBuffer szName, @NativeType("struct aiMatrix4x4 const *") AIMatrix4x4 value) {
         if (CHECKS) {
             checkNT1(szName);
         }
-        naiSetImportPropertyMatrix(store.address(), memAddress(szName), value.address());
+        $.SetImportPropertyMatrix(store.address(), memAddress(szName), value.address());
     }
 
     /** {@code void aiSetImportPropertyMatrix(struct aiPropertyStore * store, char const * szName, struct aiMatrix4x4 const * value)} */
     public static void aiSetImportPropertyMatrix(@NativeType("struct aiPropertyStore *") AIPropertyStore store, @NativeType("char const *") CharSequence szName, @NativeType("struct aiMatrix4x4 const *") AIMatrix4x4 value) {
-        MemoryStack stack = stackGet(); int stackPointer = stack.getPointer();
+        var stack = stackGet();
+        var stackPointer = stack.getPointer();
         try {
             stack.nASCII(szName, true);
-            long szNameEncoded = stack.getPointerAddress();
-            naiSetImportPropertyMatrix(store.address(), szNameEncoded, value.address());
+            var szNameEncoded = stack.getPointerAddress();
+            $.SetImportPropertyMatrix(store.address(), szNameEncoded, value.address());
         } finally {
             stack.setPointer(stackPointer);
         }
@@ -1448,1082 +1326,586 @@ public class Assimp {
     // --- [ aiCreateQuaternionFromMatrix ] ---
 
     /** {@code void aiCreateQuaternionFromMatrix(struct aiQuaternion * quat, struct aiMatrix3x3 const * mat)} */
-    public static void naiCreateQuaternionFromMatrix(long quat, long mat) {
-        long __functionAddress = Functions.CreateQuaternionFromMatrix;
-        invokePPV(quat, mat, __functionAddress);
-    }
-
-    /** {@code void aiCreateQuaternionFromMatrix(struct aiQuaternion * quat, struct aiMatrix3x3 const * mat)} */
     public static void aiCreateQuaternionFromMatrix(@NativeType("struct aiQuaternion *") AIQuaternion quat, @NativeType("struct aiMatrix3x3 const *") AIMatrix3x3 mat) {
-        naiCreateQuaternionFromMatrix(quat.address(), mat.address());
+        $.CreateQuaternionFromMatrix(quat.address(), mat.address());
     }
 
     // --- [ aiDecomposeMatrix ] ---
 
     /** {@code void aiDecomposeMatrix(struct aiMatrix4x4 const * mat, struct aiVector3D * scaling, struct aiQuaternion * rotation, struct aiVector3D * position)} */
-    public static void naiDecomposeMatrix(long mat, long scaling, long rotation, long position) {
-        long __functionAddress = Functions.DecomposeMatrix;
-        invokePPPPV(mat, scaling, rotation, position, __functionAddress);
-    }
-
-    /** {@code void aiDecomposeMatrix(struct aiMatrix4x4 const * mat, struct aiVector3D * scaling, struct aiQuaternion * rotation, struct aiVector3D * position)} */
     public static void aiDecomposeMatrix(@NativeType("struct aiMatrix4x4 const *") AIMatrix4x4 mat, @NativeType("struct aiVector3D *") AIVector3D scaling, @NativeType("struct aiQuaternion *") AIQuaternion rotation, @NativeType("struct aiVector3D *") AIVector3D position) {
-        naiDecomposeMatrix(mat.address(), scaling.address(), rotation.address(), position.address());
+        $.DecomposeMatrix(mat.address(), scaling.address(), rotation.address(), position.address());
     }
 
     // --- [ aiTransposeMatrix4 ] ---
 
     /** {@code void aiTransposeMatrix4(struct aiMatrix4x4 * mat)} */
-    public static void naiTransposeMatrix4(long mat) {
-        long __functionAddress = Functions.TransposeMatrix4;
-        invokePV(mat, __functionAddress);
-    }
-
-    /** {@code void aiTransposeMatrix4(struct aiMatrix4x4 * mat)} */
     public static void aiTransposeMatrix4(@NativeType("struct aiMatrix4x4 *") AIMatrix4x4 mat) {
-        naiTransposeMatrix4(mat.address());
+        $.TransposeMatrix4(mat.address());
     }
 
     // --- [ aiTransposeMatrix3 ] ---
 
     /** {@code void aiTransposeMatrix3(struct aiMatrix3x3 * mat)} */
-    public static void naiTransposeMatrix3(long mat) {
-        long __functionAddress = Functions.TransposeMatrix3;
-        invokePV(mat, __functionAddress);
-    }
-
-    /** {@code void aiTransposeMatrix3(struct aiMatrix3x3 * mat)} */
     public static void aiTransposeMatrix3(@NativeType("struct aiMatrix3x3 *") AIMatrix3x3 mat) {
-        naiTransposeMatrix3(mat.address());
+        $.TransposeMatrix3(mat.address());
     }
 
     // --- [ aiTransformVecByMatrix3 ] ---
 
     /** {@code void aiTransformVecByMatrix3(struct aiVector3D * vec, struct aiMatrix3x3 const * mat)} */
-    public static void naiTransformVecByMatrix3(long vec, long mat) {
-        long __functionAddress = Functions.TransformVecByMatrix3;
-        invokePPV(vec, mat, __functionAddress);
-    }
-
-    /** {@code void aiTransformVecByMatrix3(struct aiVector3D * vec, struct aiMatrix3x3 const * mat)} */
     public static void aiTransformVecByMatrix3(@NativeType("struct aiVector3D *") AIVector3D vec, @NativeType("struct aiMatrix3x3 const *") AIMatrix3x3 mat) {
-        naiTransformVecByMatrix3(vec.address(), mat.address());
+        $.TransformVecByMatrix3(vec.address(), mat.address());
     }
 
     // --- [ aiTransformVecByMatrix4 ] ---
 
     /** {@code void aiTransformVecByMatrix4(struct aiVector3D * vec, struct aiMatrix4x4 const * mat)} */
-    public static void naiTransformVecByMatrix4(long vec, long mat) {
-        long __functionAddress = Functions.TransformVecByMatrix4;
-        invokePPV(vec, mat, __functionAddress);
-    }
-
-    /** {@code void aiTransformVecByMatrix4(struct aiVector3D * vec, struct aiMatrix4x4 const * mat)} */
     public static void aiTransformVecByMatrix4(@NativeType("struct aiVector3D *") AIVector3D vec, @NativeType("struct aiMatrix4x4 const *") AIMatrix4x4 mat) {
-        naiTransformVecByMatrix4(vec.address(), mat.address());
+        $.TransformVecByMatrix4(vec.address(), mat.address());
     }
 
     // --- [ aiMultiplyMatrix4 ] ---
 
     /** {@code void aiMultiplyMatrix4(struct aiMatrix4x4 * dst, struct aiMatrix4x4 const * src)} */
-    public static void naiMultiplyMatrix4(long dst, long src) {
-        long __functionAddress = Functions.MultiplyMatrix4;
-        invokePPV(dst, src, __functionAddress);
-    }
-
-    /** {@code void aiMultiplyMatrix4(struct aiMatrix4x4 * dst, struct aiMatrix4x4 const * src)} */
     public static void aiMultiplyMatrix4(@NativeType("struct aiMatrix4x4 *") AIMatrix4x4 dst, @NativeType("struct aiMatrix4x4 const *") AIMatrix4x4 src) {
-        naiMultiplyMatrix4(dst.address(), src.address());
+        $.MultiplyMatrix4(dst.address(), src.address());
     }
 
     // --- [ aiMultiplyMatrix3 ] ---
 
     /** {@code void aiMultiplyMatrix3(struct aiMatrix3x3 * dst, struct aiMatrix3x3 const * src)} */
-    public static void naiMultiplyMatrix3(long dst, long src) {
-        long __functionAddress = Functions.MultiplyMatrix3;
-        invokePPV(dst, src, __functionAddress);
-    }
-
-    /** {@code void aiMultiplyMatrix3(struct aiMatrix3x3 * dst, struct aiMatrix3x3 const * src)} */
     public static void aiMultiplyMatrix3(@NativeType("struct aiMatrix3x3 *") AIMatrix3x3 dst, @NativeType("struct aiMatrix3x3 const *") AIMatrix3x3 src) {
-        naiMultiplyMatrix3(dst.address(), src.address());
+        $.MultiplyMatrix3(dst.address(), src.address());
     }
 
     // --- [ aiIdentityMatrix3 ] ---
 
     /** {@code void aiIdentityMatrix3(struct aiMatrix3x3 * mat)} */
-    public static void naiIdentityMatrix3(long mat) {
-        long __functionAddress = Functions.IdentityMatrix3;
-        invokePV(mat, __functionAddress);
-    }
-
-    /** {@code void aiIdentityMatrix3(struct aiMatrix3x3 * mat)} */
     public static void aiIdentityMatrix3(@NativeType("struct aiMatrix3x3 *") AIMatrix3x3 mat) {
-        naiIdentityMatrix3(mat.address());
+        $.IdentityMatrix3(mat.address());
     }
 
     // --- [ aiIdentityMatrix4 ] ---
 
     /** {@code void aiIdentityMatrix4(struct aiMatrix4x4 * mat)} */
-    public static void naiIdentityMatrix4(long mat) {
-        long __functionAddress = Functions.IdentityMatrix4;
-        invokePV(mat, __functionAddress);
-    }
-
-    /** {@code void aiIdentityMatrix4(struct aiMatrix4x4 * mat)} */
     public static void aiIdentityMatrix4(@NativeType("struct aiMatrix4x4 *") AIMatrix4x4 mat) {
-        naiIdentityMatrix4(mat.address());
+        $.IdentityMatrix4(mat.address());
     }
 
     // --- [ aiGetImportFormatCount ] ---
 
     /** {@code size_t aiGetImportFormatCount(void)} */
-    @NativeType("size_t")
-    public static long aiGetImportFormatCount() {
-        long __functionAddress = Functions.GetImportFormatCount;
-        return invokeP(__functionAddress);
+    public static @NativeType("size_t") long aiGetImportFormatCount() {
+        return $.GetImportFormatCount();
     }
 
     // --- [ aiGetImportFormatDescription ] ---
 
     /** {@code struct aiImporterDesc * aiGetImportFormatDescription(size_t pIndex)} */
-    public static long naiGetImportFormatDescription(long pIndex) {
-        long __functionAddress = Functions.GetImportFormatDescription;
-        return invokePP(pIndex, __functionAddress);
-    }
-
-    /** {@code struct aiImporterDesc * aiGetImportFormatDescription(size_t pIndex)} */
-    @NativeType("struct aiImporterDesc *")
-    public static @Nullable AIImporterDesc aiGetImportFormatDescription(@NativeType("size_t") long pIndex) {
-        long __result = naiGetImportFormatDescription(pIndex);
+    public static @Nullable @NativeType("struct aiImporterDesc *") AIImporterDesc aiGetImportFormatDescription(@NativeType("size_t") long pIndex) {
+        var __result = $.GetImportFormatDescription(pIndex);
         return AIImporterDesc.createSafe(__result);
     }
 
     // --- [ aiVector2AreEqual ] ---
 
     /** {@code int aiVector2AreEqual(struct aiVector2D const * a, struct aiVector2D const * b)} */
-    public static int naiVector2AreEqual(long a, long b) {
-        long __functionAddress = Functions.Vector2AreEqual;
-        return invokePPI(a, b, __functionAddress);
-    }
-
-    /** {@code int aiVector2AreEqual(struct aiVector2D const * a, struct aiVector2D const * b)} */
-    @NativeType("int")
-    public static boolean aiVector2AreEqual(@NativeType("struct aiVector2D const *") AIVector2D a, @NativeType("struct aiVector2D const *") AIVector2D b) {
-        return naiVector2AreEqual(a.address(), b.address()) != 0;
+    public static @NativeType("int") boolean aiVector2AreEqual(@NativeType("struct aiVector2D const *") AIVector2D a, @NativeType("struct aiVector2D const *") AIVector2D b) {
+        return $.Vector2AreEqual(a.address(), b.address());
     }
 
     // --- [ aiVector2AreEqualEpsilon ] ---
 
     /** {@code int aiVector2AreEqualEpsilon(struct aiVector2D const * a, struct aiVector2D const * b, float epsilon)} */
-    public static int naiVector2AreEqualEpsilon(long a, long b, float epsilon) {
-        long __functionAddress = Functions.Vector2AreEqualEpsilon;
-        return invokePPI(a, b, epsilon, __functionAddress);
-    }
-
-    /** {@code int aiVector2AreEqualEpsilon(struct aiVector2D const * a, struct aiVector2D const * b, float epsilon)} */
-    @NativeType("int")
-    public static boolean aiVector2AreEqualEpsilon(@NativeType("struct aiVector2D const *") AIVector2D a, @NativeType("struct aiVector2D const *") AIVector2D b, float epsilon) {
-        return naiVector2AreEqualEpsilon(a.address(), b.address(), epsilon) != 0;
+    public static @NativeType("int") boolean aiVector2AreEqualEpsilon(@NativeType("struct aiVector2D const *") AIVector2D a, @NativeType("struct aiVector2D const *") AIVector2D b, float epsilon) {
+        return $.Vector2AreEqualEpsilon(a.address(), b.address(), epsilon);
     }
 
     // --- [ aiVector2Add ] ---
 
     /** {@code void aiVector2Add(struct aiVector2D * dst, struct aiVector2D const * src)} */
-    public static void naiVector2Add(long dst, long src) {
-        long __functionAddress = Functions.Vector2Add;
-        invokePPV(dst, src, __functionAddress);
-    }
-
-    /** {@code void aiVector2Add(struct aiVector2D * dst, struct aiVector2D const * src)} */
     public static void aiVector2Add(@NativeType("struct aiVector2D *") AIVector2D dst, @NativeType("struct aiVector2D const *") AIVector2D src) {
-        naiVector2Add(dst.address(), src.address());
+        $.Vector2Add(dst.address(), src.address());
     }
 
     // --- [ aiVector2Subtract ] ---
 
     /** {@code void aiVector2Subtract(struct aiVector2D * dst, struct aiVector2D const * src)} */
-    public static void naiVector2Subtract(long dst, long src) {
-        long __functionAddress = Functions.Vector2Subtract;
-        invokePPV(dst, src, __functionAddress);
-    }
-
-    /** {@code void aiVector2Subtract(struct aiVector2D * dst, struct aiVector2D const * src)} */
     public static void aiVector2Subtract(@NativeType("struct aiVector2D *") AIVector2D dst, @NativeType("struct aiVector2D const *") AIVector2D src) {
-        naiVector2Subtract(dst.address(), src.address());
+        $.Vector2Subtract(dst.address(), src.address());
     }
 
     // --- [ aiVector2Scale ] ---
 
     /** {@code void aiVector2Scale(struct aiVector2D * dst, float s)} */
-    public static void naiVector2Scale(long dst, float s) {
-        long __functionAddress = Functions.Vector2Scale;
-        invokePV(dst, s, __functionAddress);
-    }
-
-    /** {@code void aiVector2Scale(struct aiVector2D * dst, float s)} */
     public static void aiVector2Scale(@NativeType("struct aiVector2D *") AIVector2D dst, float s) {
-        naiVector2Scale(dst.address(), s);
+        $.Vector2Scale(dst.address(), s);
     }
 
     // --- [ aiVector2SymMul ] ---
 
     /** {@code void aiVector2SymMul(struct aiVector2D * dst, struct aiVector2D const * other)} */
-    public static void naiVector2SymMul(long dst, long other) {
-        long __functionAddress = Functions.Vector2SymMul;
-        invokePPV(dst, other, __functionAddress);
-    }
-
-    /** {@code void aiVector2SymMul(struct aiVector2D * dst, struct aiVector2D const * other)} */
     public static void aiVector2SymMul(@NativeType("struct aiVector2D *") AIVector2D dst, @NativeType("struct aiVector2D const *") AIVector2D other) {
-        naiVector2SymMul(dst.address(), other.address());
+        $.Vector2SymMul(dst.address(), other.address());
     }
 
     // --- [ aiVector2DivideByScalar ] ---
 
     /** {@code void aiVector2DivideByScalar(struct aiVector2D * dst, float s)} */
-    public static void naiVector2DivideByScalar(long dst, float s) {
-        long __functionAddress = Functions.Vector2DivideByScalar;
-        invokePV(dst, s, __functionAddress);
-    }
-
-    /** {@code void aiVector2DivideByScalar(struct aiVector2D * dst, float s)} */
     public static void aiVector2DivideByScalar(@NativeType("struct aiVector2D *") AIVector2D dst, float s) {
-        naiVector2DivideByScalar(dst.address(), s);
+        $.Vector2DivideByScalar(dst.address(), s);
     }
 
     // --- [ aiVector2DivideByVector ] ---
 
     /** {@code void aiVector2DivideByVector(struct aiVector2D * dst, struct aiVector2D * v)} */
-    public static void naiVector2DivideByVector(long dst, long v) {
-        long __functionAddress = Functions.Vector2DivideByVector;
-        invokePPV(dst, v, __functionAddress);
-    }
-
-    /** {@code void aiVector2DivideByVector(struct aiVector2D * dst, struct aiVector2D * v)} */
     public static void aiVector2DivideByVector(@NativeType("struct aiVector2D *") AIVector2D dst, @NativeType("struct aiVector2D *") AIVector2D v) {
-        naiVector2DivideByVector(dst.address(), v.address());
+        $.Vector2DivideByVector(dst.address(), v.address());
     }
 
     // --- [ aiVector2Length ] ---
 
     /** {@code float aiVector2Length(struct aiVector2D const * v)} */
-    public static float naiVector2Length(long v) {
-        long __functionAddress = Functions.Vector2Length;
-        return invokePF(v, __functionAddress);
-    }
-
-    /** {@code float aiVector2Length(struct aiVector2D const * v)} */
     public static float aiVector2Length(@NativeType("struct aiVector2D const *") AIVector2D v) {
-        return naiVector2Length(v.address());
+        return $.Vector2Length(v.address());
     }
 
     // --- [ aiVector2SquareLength ] ---
 
     /** {@code float aiVector2SquareLength(struct aiVector2D const * v)} */
-    public static float naiVector2SquareLength(long v) {
-        long __functionAddress = Functions.Vector2SquareLength;
-        return invokePF(v, __functionAddress);
-    }
-
-    /** {@code float aiVector2SquareLength(struct aiVector2D const * v)} */
     public static float aiVector2SquareLength(@NativeType("struct aiVector2D const *") AIVector2D v) {
-        return naiVector2SquareLength(v.address());
+        return $.Vector2SquareLength(v.address());
     }
 
     // --- [ aiVector2Negate ] ---
 
     /** {@code void aiVector2Negate(struct aiVector2D * dst)} */
-    public static void naiVector2Negate(long dst) {
-        long __functionAddress = Functions.Vector2Negate;
-        invokePV(dst, __functionAddress);
-    }
-
-    /** {@code void aiVector2Negate(struct aiVector2D * dst)} */
     public static void aiVector2Negate(@NativeType("struct aiVector2D *") AIVector2D dst) {
-        naiVector2Negate(dst.address());
+        $.Vector2Negate(dst.address());
     }
 
     // --- [ aiVector2DotProduct ] ---
 
     /** {@code float aiVector2DotProduct(struct aiVector2D const * a, struct aiVector2D const * b)} */
-    public static float naiVector2DotProduct(long a, long b) {
-        long __functionAddress = Functions.Vector2DotProduct;
-        return invokePPF(a, b, __functionAddress);
-    }
-
-    /** {@code float aiVector2DotProduct(struct aiVector2D const * a, struct aiVector2D const * b)} */
     public static float aiVector2DotProduct(@NativeType("struct aiVector2D const *") AIVector2D a, @NativeType("struct aiVector2D const *") AIVector2D b) {
-        return naiVector2DotProduct(a.address(), b.address());
+        return $.Vector2DotProduct(a.address(), b.address());
     }
 
     // --- [ aiVector2Normalize ] ---
 
     /** {@code void aiVector2Normalize(struct aiVector2D * v)} */
-    public static void naiVector2Normalize(long v) {
-        long __functionAddress = Functions.Vector2Normalize;
-        invokePV(v, __functionAddress);
-    }
-
-    /** {@code void aiVector2Normalize(struct aiVector2D * v)} */
     public static void aiVector2Normalize(@NativeType("struct aiVector2D *") AIVector2D v) {
-        naiVector2Normalize(v.address());
+        $.Vector2Normalize(v.address());
     }
 
     // --- [ aiVector3AreEqual ] ---
 
     /** {@code int aiVector3AreEqual(struct aiVector3D const * a, struct aiVector3D const * b)} */
-    public static int naiVector3AreEqual(long a, long b) {
-        long __functionAddress = Functions.Vector3AreEqual;
-        return invokePPI(a, b, __functionAddress);
-    }
-
-    /** {@code int aiVector3AreEqual(struct aiVector3D const * a, struct aiVector3D const * b)} */
-    @NativeType("int")
-    public static boolean aiVector3AreEqual(@NativeType("struct aiVector3D const *") AIVector3D a, @NativeType("struct aiVector3D const *") AIVector3D b) {
-        return naiVector3AreEqual(a.address(), b.address()) != 0;
+    public static @NativeType("int") boolean aiVector3AreEqual(@NativeType("struct aiVector3D const *") AIVector3D a, @NativeType("struct aiVector3D const *") AIVector3D b) {
+        return $.Vector3AreEqual(a.address(), b.address());
     }
 
     // --- [ aiVector3AreEqualEpsilon ] ---
 
     /** {@code int aiVector3AreEqualEpsilon(struct aiVector3D const * a, struct aiVector3D const * b, float const epsilon)} */
-    public static int naiVector3AreEqualEpsilon(long a, long b, float epsilon) {
-        long __functionAddress = Functions.Vector3AreEqualEpsilon;
-        return invokePPI(a, b, epsilon, __functionAddress);
-    }
-
-    /** {@code int aiVector3AreEqualEpsilon(struct aiVector3D const * a, struct aiVector3D const * b, float const epsilon)} */
-    @NativeType("int")
-    public static boolean aiVector3AreEqualEpsilon(@NativeType("struct aiVector3D const *") AIVector3D a, @NativeType("struct aiVector3D const *") AIVector3D b, @NativeType("float const") float epsilon) {
-        return naiVector3AreEqualEpsilon(a.address(), b.address(), epsilon) != 0;
+    public static @NativeType("int") boolean aiVector3AreEqualEpsilon(@NativeType("struct aiVector3D const *") AIVector3D a, @NativeType("struct aiVector3D const *") AIVector3D b, @NativeType("float const") float epsilon) {
+        return $.Vector3AreEqualEpsilon(a.address(), b.address(), epsilon);
     }
 
     // --- [ aiVector3LessThan ] ---
 
     /** {@code int aiVector3LessThan(struct aiVector3D const * a, struct aiVector3D const * b)} */
-    public static int naiVector3LessThan(long a, long b) {
-        long __functionAddress = Functions.Vector3LessThan;
-        return invokePPI(a, b, __functionAddress);
-    }
-
-    /** {@code int aiVector3LessThan(struct aiVector3D const * a, struct aiVector3D const * b)} */
-    @NativeType("int")
-    public static boolean aiVector3LessThan(@NativeType("struct aiVector3D const *") AIVector3D a, @NativeType("struct aiVector3D const *") AIVector3D b) {
-        return naiVector3LessThan(a.address(), b.address()) != 0;
+    public static @NativeType("int") boolean aiVector3LessThan(@NativeType("struct aiVector3D const *") AIVector3D a, @NativeType("struct aiVector3D const *") AIVector3D b) {
+        return $.Vector3LessThan(a.address(), b.address());
     }
 
     // --- [ aiVector3Add ] ---
 
     /** {@code void aiVector3Add(struct aiVector3D * dst, struct aiVector3D const * src)} */
-    public static void naiVector3Add(long dst, long src) {
-        long __functionAddress = Functions.Vector3Add;
-        invokePPV(dst, src, __functionAddress);
-    }
-
-    /** {@code void aiVector3Add(struct aiVector3D * dst, struct aiVector3D const * src)} */
     public static void aiVector3Add(@NativeType("struct aiVector3D *") AIVector3D dst, @NativeType("struct aiVector3D const *") AIVector3D src) {
-        naiVector3Add(dst.address(), src.address());
+        $.Vector3Add(dst.address(), src.address());
     }
 
     // --- [ aiVector3Subtract ] ---
 
     /** {@code void aiVector3Subtract(struct aiVector3D * dst, struct aiVector3D const * src)} */
-    public static void naiVector3Subtract(long dst, long src) {
-        long __functionAddress = Functions.Vector3Subtract;
-        invokePPV(dst, src, __functionAddress);
-    }
-
-    /** {@code void aiVector3Subtract(struct aiVector3D * dst, struct aiVector3D const * src)} */
     public static void aiVector3Subtract(@NativeType("struct aiVector3D *") AIVector3D dst, @NativeType("struct aiVector3D const *") AIVector3D src) {
-        naiVector3Subtract(dst.address(), src.address());
+        $.Vector3Subtract(dst.address(), src.address());
     }
 
     // --- [ aiVector3Scale ] ---
 
     /** {@code void aiVector3Scale(struct aiVector3D * dst, float const s)} */
-    public static void naiVector3Scale(long dst, float s) {
-        long __functionAddress = Functions.Vector3Scale;
-        invokePV(dst, s, __functionAddress);
-    }
-
-    /** {@code void aiVector3Scale(struct aiVector3D * dst, float const s)} */
     public static void aiVector3Scale(@NativeType("struct aiVector3D *") AIVector3D dst, @NativeType("float const") float s) {
-        naiVector3Scale(dst.address(), s);
+        $.Vector3Scale(dst.address(), s);
     }
 
     // --- [ aiVector3SymMul ] ---
 
     /** {@code void aiVector3SymMul(struct aiVector3D * dst, struct aiVector3D const * other)} */
-    public static void naiVector3SymMul(long dst, long other) {
-        long __functionAddress = Functions.Vector3SymMul;
-        invokePPV(dst, other, __functionAddress);
-    }
-
-    /** {@code void aiVector3SymMul(struct aiVector3D * dst, struct aiVector3D const * other)} */
     public static void aiVector3SymMul(@NativeType("struct aiVector3D *") AIVector3D dst, @NativeType("struct aiVector3D const *") AIVector3D other) {
-        naiVector3SymMul(dst.address(), other.address());
+        $.Vector3SymMul(dst.address(), other.address());
     }
 
     // --- [ aiVector3DivideByScalar ] ---
 
     /** {@code void aiVector3DivideByScalar(struct aiVector3D * dst, float const s)} */
-    public static void naiVector3DivideByScalar(long dst, float s) {
-        long __functionAddress = Functions.Vector3DivideByScalar;
-        invokePV(dst, s, __functionAddress);
-    }
-
-    /** {@code void aiVector3DivideByScalar(struct aiVector3D * dst, float const s)} */
     public static void aiVector3DivideByScalar(@NativeType("struct aiVector3D *") AIVector3D dst, @NativeType("float const") float s) {
-        naiVector3DivideByScalar(dst.address(), s);
+        $.Vector3DivideByScalar(dst.address(), s);
     }
 
     // --- [ aiVector3DivideByVector ] ---
 
     /** {@code void aiVector3DivideByVector(struct aiVector3D * dst, struct aiVector3D * v)} */
-    public static void naiVector3DivideByVector(long dst, long v) {
-        long __functionAddress = Functions.Vector3DivideByVector;
-        invokePPV(dst, v, __functionAddress);
-    }
-
-    /** {@code void aiVector3DivideByVector(struct aiVector3D * dst, struct aiVector3D * v)} */
     public static void aiVector3DivideByVector(@NativeType("struct aiVector3D *") AIVector3D dst, @NativeType("struct aiVector3D *") AIVector3D v) {
-        naiVector3DivideByVector(dst.address(), v.address());
+        $.Vector3DivideByVector(dst.address(), v.address());
     }
 
     // --- [ aiVector3Length ] ---
 
     /** {@code float aiVector3Length(struct aiVector3D const * v)} */
-    public static float naiVector3Length(long v) {
-        long __functionAddress = Functions.Vector3Length;
-        return invokePF(v, __functionAddress);
-    }
-
-    /** {@code float aiVector3Length(struct aiVector3D const * v)} */
     public static float aiVector3Length(@NativeType("struct aiVector3D const *") AIVector3D v) {
-        return naiVector3Length(v.address());
+        return $.Vector3Length(v.address());
     }
 
     // --- [ aiVector3SquareLength ] ---
 
     /** {@code float aiVector3SquareLength(struct aiVector3D const * v)} */
-    public static float naiVector3SquareLength(long v) {
-        long __functionAddress = Functions.Vector3SquareLength;
-        return invokePF(v, __functionAddress);
-    }
-
-    /** {@code float aiVector3SquareLength(struct aiVector3D const * v)} */
     public static float aiVector3SquareLength(@NativeType("struct aiVector3D const *") AIVector3D v) {
-        return naiVector3SquareLength(v.address());
+        return $.Vector3SquareLength(v.address());
     }
 
     // --- [ aiVector3Negate ] ---
 
     /** {@code void aiVector3Negate(struct aiVector3D * dst)} */
-    public static void naiVector3Negate(long dst) {
-        long __functionAddress = Functions.Vector3Negate;
-        invokePV(dst, __functionAddress);
-    }
-
-    /** {@code void aiVector3Negate(struct aiVector3D * dst)} */
     public static void aiVector3Negate(@NativeType("struct aiVector3D *") AIVector3D dst) {
-        naiVector3Negate(dst.address());
+        $.Vector3Negate(dst.address());
     }
 
     // --- [ aiVector3DotProduct ] ---
 
     /** {@code float aiVector3DotProduct(struct aiVector3D const * a, struct aiVector3D const * b)} */
-    public static float naiVector3DotProduct(long a, long b) {
-        long __functionAddress = Functions.Vector3DotProduct;
-        return invokePPF(a, b, __functionAddress);
-    }
-
-    /** {@code float aiVector3DotProduct(struct aiVector3D const * a, struct aiVector3D const * b)} */
     public static float aiVector3DotProduct(@NativeType("struct aiVector3D const *") AIVector3D a, @NativeType("struct aiVector3D const *") AIVector3D b) {
-        return naiVector3DotProduct(a.address(), b.address());
+        return $.Vector3DotProduct(a.address(), b.address());
     }
 
     // --- [ aiVector3CrossProduct ] ---
 
     /** {@code void aiVector3CrossProduct(struct aiVector3D * dst, struct aiVector3D const * a, struct aiVector3D const * b)} */
-    public static void naiVector3CrossProduct(long dst, long a, long b) {
-        long __functionAddress = Functions.Vector3CrossProduct;
-        invokePPPV(dst, a, b, __functionAddress);
-    }
-
-    /** {@code void aiVector3CrossProduct(struct aiVector3D * dst, struct aiVector3D const * a, struct aiVector3D const * b)} */
     public static void aiVector3CrossProduct(@NativeType("struct aiVector3D *") AIVector3D dst, @NativeType("struct aiVector3D const *") AIVector3D a, @NativeType("struct aiVector3D const *") AIVector3D b) {
-        naiVector3CrossProduct(dst.address(), a.address(), b.address());
+        $.Vector3CrossProduct(dst.address(), a.address(), b.address());
     }
 
     // --- [ aiVector3Normalize ] ---
 
     /** {@code void aiVector3Normalize(struct aiVector3D * v)} */
-    public static void naiVector3Normalize(long v) {
-        long __functionAddress = Functions.Vector3Normalize;
-        invokePV(v, __functionAddress);
-    }
-
-    /** {@code void aiVector3Normalize(struct aiVector3D * v)} */
     public static void aiVector3Normalize(@NativeType("struct aiVector3D *") AIVector3D v) {
-        naiVector3Normalize(v.address());
+        $.Vector3Normalize(v.address());
     }
 
     // --- [ aiVector3NormalizeSafe ] ---
 
     /** {@code void aiVector3NormalizeSafe(struct aiVector3D * v)} */
-    public static void naiVector3NormalizeSafe(long v) {
-        long __functionAddress = Functions.Vector3NormalizeSafe;
-        invokePV(v, __functionAddress);
-    }
-
-    /** {@code void aiVector3NormalizeSafe(struct aiVector3D * v)} */
     public static void aiVector3NormalizeSafe(@NativeType("struct aiVector3D *") AIVector3D v) {
-        naiVector3NormalizeSafe(v.address());
+        $.Vector3NormalizeSafe(v.address());
     }
 
     // --- [ aiVector3RotateByQuaternion ] ---
 
     /** {@code void aiVector3RotateByQuaternion(struct aiVector3D * v, struct aiQuaternion const * q)} */
-    public static void naiVector3RotateByQuaternion(long v, long q) {
-        long __functionAddress = Functions.Vector3RotateByQuaternion;
-        invokePPV(v, q, __functionAddress);
-    }
-
-    /** {@code void aiVector3RotateByQuaternion(struct aiVector3D * v, struct aiQuaternion const * q)} */
     public static void aiVector3RotateByQuaternion(@NativeType("struct aiVector3D *") AIVector3D v, @NativeType("struct aiQuaternion const *") AIQuaternion q) {
-        naiVector3RotateByQuaternion(v.address(), q.address());
+        $.Vector3RotateByQuaternion(v.address(), q.address());
     }
 
     // --- [ aiMatrix3FromMatrix4 ] ---
 
     /** {@code void aiMatrix3FromMatrix4(struct aiMatrix3x3 * dst, struct aiMatrix4x4 const * mat)} */
-    public static void naiMatrix3FromMatrix4(long dst, long mat) {
-        long __functionAddress = Functions.Matrix3FromMatrix4;
-        invokePPV(dst, mat, __functionAddress);
-    }
-
-    /** {@code void aiMatrix3FromMatrix4(struct aiMatrix3x3 * dst, struct aiMatrix4x4 const * mat)} */
     public static void aiMatrix3FromMatrix4(@NativeType("struct aiMatrix3x3 *") AIMatrix3x3 dst, @NativeType("struct aiMatrix4x4 const *") AIMatrix4x4 mat) {
-        naiMatrix3FromMatrix4(dst.address(), mat.address());
+        $.Matrix3FromMatrix4(dst.address(), mat.address());
     }
 
     // --- [ aiMatrix3FromQuaternion ] ---
 
     /** {@code void aiMatrix3FromQuaternion(struct aiMatrix3x3 * mat, struct aiQuaternion const * q)} */
-    public static void naiMatrix3FromQuaternion(long mat, long q) {
-        long __functionAddress = Functions.Matrix3FromQuaternion;
-        invokePPV(mat, q, __functionAddress);
-    }
-
-    /** {@code void aiMatrix3FromQuaternion(struct aiMatrix3x3 * mat, struct aiQuaternion const * q)} */
     public static void aiMatrix3FromQuaternion(@NativeType("struct aiMatrix3x3 *") AIMatrix3x3 mat, @NativeType("struct aiQuaternion const *") AIQuaternion q) {
-        naiMatrix3FromQuaternion(mat.address(), q.address());
+        $.Matrix3FromQuaternion(mat.address(), q.address());
     }
 
     // --- [ aiMatrix3AreEqual ] ---
 
     /** {@code int aiMatrix3AreEqual(struct aiMatrix3x3 const * a, struct aiMatrix3x3 const * b)} */
-    public static int naiMatrix3AreEqual(long a, long b) {
-        long __functionAddress = Functions.Matrix3AreEqual;
-        return invokePPI(a, b, __functionAddress);
-    }
-
-    /** {@code int aiMatrix3AreEqual(struct aiMatrix3x3 const * a, struct aiMatrix3x3 const * b)} */
-    @NativeType("int")
-    public static boolean aiMatrix3AreEqual(@NativeType("struct aiMatrix3x3 const *") AIMatrix3x3 a, @NativeType("struct aiMatrix3x3 const *") AIMatrix3x3 b) {
-        return naiMatrix3AreEqual(a.address(), b.address()) != 0;
+    public static @NativeType("int") boolean aiMatrix3AreEqual(@NativeType("struct aiMatrix3x3 const *") AIMatrix3x3 a, @NativeType("struct aiMatrix3x3 const *") AIMatrix3x3 b) {
+        return $.Matrix3AreEqual(a.address(), b.address());
     }
 
     // --- [ aiMatrix3AreEqualEpsilon ] ---
 
     /** {@code int aiMatrix3AreEqualEpsilon(struct aiMatrix3x3 const * a, struct aiMatrix3x3 const * b, float const epsilon)} */
-    public static int naiMatrix3AreEqualEpsilon(long a, long b, float epsilon) {
-        long __functionAddress = Functions.Matrix3AreEqualEpsilon;
-        return invokePPI(a, b, epsilon, __functionAddress);
-    }
-
-    /** {@code int aiMatrix3AreEqualEpsilon(struct aiMatrix3x3 const * a, struct aiMatrix3x3 const * b, float const epsilon)} */
-    @NativeType("int")
-    public static boolean aiMatrix3AreEqualEpsilon(@NativeType("struct aiMatrix3x3 const *") AIMatrix3x3 a, @NativeType("struct aiMatrix3x3 const *") AIMatrix3x3 b, @NativeType("float const") float epsilon) {
-        return naiMatrix3AreEqualEpsilon(a.address(), b.address(), epsilon) != 0;
+    public static @NativeType("int") boolean aiMatrix3AreEqualEpsilon(@NativeType("struct aiMatrix3x3 const *") AIMatrix3x3 a, @NativeType("struct aiMatrix3x3 const *") AIMatrix3x3 b, @NativeType("float const") float epsilon) {
+        return $.Matrix3AreEqualEpsilon(a.address(), b.address(), epsilon);
     }
 
     // --- [ aiMatrix3Inverse ] ---
 
     /** {@code void aiMatrix3Inverse(struct aiMatrix3x3 * mat)} */
-    public static void naiMatrix3Inverse(long mat) {
-        long __functionAddress = Functions.Matrix3Inverse;
-        invokePV(mat, __functionAddress);
-    }
-
-    /** {@code void aiMatrix3Inverse(struct aiMatrix3x3 * mat)} */
     public static void aiMatrix3Inverse(@NativeType("struct aiMatrix3x3 *") AIMatrix3x3 mat) {
-        naiMatrix3Inverse(mat.address());
+        $.Matrix3Inverse(mat.address());
     }
 
     // --- [ aiMatrix3Determinant ] ---
 
     /** {@code float aiMatrix3Determinant(struct aiMatrix3x3 const * mat)} */
-    public static float naiMatrix3Determinant(long mat) {
-        long __functionAddress = Functions.Matrix3Determinant;
-        return invokePF(mat, __functionAddress);
-    }
-
-    /** {@code float aiMatrix3Determinant(struct aiMatrix3x3 const * mat)} */
     public static float aiMatrix3Determinant(@NativeType("struct aiMatrix3x3 const *") AIMatrix3x3 mat) {
-        return naiMatrix3Determinant(mat.address());
+        return $.Matrix3Determinant(mat.address());
     }
 
     // --- [ aiMatrix3RotationZ ] ---
 
     /** {@code void aiMatrix3RotationZ(struct aiMatrix3x3 * mat, float angle)} */
-    public static void naiMatrix3RotationZ(long mat, float angle) {
-        long __functionAddress = Functions.Matrix3RotationZ;
-        invokePV(mat, angle, __functionAddress);
-    }
-
-    /** {@code void aiMatrix3RotationZ(struct aiMatrix3x3 * mat, float angle)} */
     public static void aiMatrix3RotationZ(@NativeType("struct aiMatrix3x3 *") AIMatrix3x3 mat, float angle) {
-        naiMatrix3RotationZ(mat.address(), angle);
+        $.Matrix3RotationZ(mat.address(), angle);
     }
 
     // --- [ aiMatrix3FromRotationAroundAxis ] ---
 
     /** {@code void aiMatrix3FromRotationAroundAxis(struct aiMatrix3x3 * mat, struct aiVector3D const * axis, float angle)} */
-    public static void naiMatrix3FromRotationAroundAxis(long mat, long axis, float angle) {
-        long __functionAddress = Functions.Matrix3FromRotationAroundAxis;
-        invokePPV(mat, axis, angle, __functionAddress);
-    }
-
-    /** {@code void aiMatrix3FromRotationAroundAxis(struct aiMatrix3x3 * mat, struct aiVector3D const * axis, float angle)} */
     public static void aiMatrix3FromRotationAroundAxis(@NativeType("struct aiMatrix3x3 *") AIMatrix3x3 mat, @NativeType("struct aiVector3D const *") AIVector3D axis, float angle) {
-        naiMatrix3FromRotationAroundAxis(mat.address(), axis.address(), angle);
+        $.Matrix3FromRotationAroundAxis(mat.address(), axis.address(), angle);
     }
 
     // --- [ aiMatrix3Translation ] ---
 
     /** {@code void aiMatrix3Translation(struct aiMatrix3x3 * mat, struct aiVector2D const * translation)} */
-    public static void naiMatrix3Translation(long mat, long translation) {
-        long __functionAddress = Functions.Matrix3Translation;
-        invokePPV(mat, translation, __functionAddress);
-    }
-
-    /** {@code void aiMatrix3Translation(struct aiMatrix3x3 * mat, struct aiVector2D const * translation)} */
     public static void aiMatrix3Translation(@NativeType("struct aiMatrix3x3 *") AIMatrix3x3 mat, @NativeType("struct aiVector2D const *") AIVector2D translation) {
-        naiMatrix3Translation(mat.address(), translation.address());
+        $.Matrix3Translation(mat.address(), translation.address());
     }
 
     // --- [ aiMatrix3FromTo ] ---
 
     /** {@code void aiMatrix3FromTo(struct aiMatrix3x3 * mat, struct aiVector3D const * from, struct aiVector3D const * to)} */
-    public static void naiMatrix3FromTo(long mat, long from, long to) {
-        long __functionAddress = Functions.Matrix3FromTo;
-        invokePPPV(mat, from, to, __functionAddress);
-    }
-
-    /** {@code void aiMatrix3FromTo(struct aiMatrix3x3 * mat, struct aiVector3D const * from, struct aiVector3D const * to)} */
     public static void aiMatrix3FromTo(@NativeType("struct aiMatrix3x3 *") AIMatrix3x3 mat, @NativeType("struct aiVector3D const *") AIVector3D from, @NativeType("struct aiVector3D const *") AIVector3D to) {
-        naiMatrix3FromTo(mat.address(), from.address(), to.address());
+        $.Matrix3FromTo(mat.address(), from.address(), to.address());
     }
 
     // --- [ aiMatrix4FromMatrix3 ] ---
 
     /** {@code void aiMatrix4FromMatrix3(struct aiMatrix4x4 * dst, struct aiMatrix3x3 const * mat)} */
-    public static void naiMatrix4FromMatrix3(long dst, long mat) {
-        long __functionAddress = Functions.Matrix4FromMatrix3;
-        invokePPV(dst, mat, __functionAddress);
-    }
-
-    /** {@code void aiMatrix4FromMatrix3(struct aiMatrix4x4 * dst, struct aiMatrix3x3 const * mat)} */
     public static void aiMatrix4FromMatrix3(@NativeType("struct aiMatrix4x4 *") AIMatrix4x4 dst, @NativeType("struct aiMatrix3x3 const *") AIMatrix3x3 mat) {
-        naiMatrix4FromMatrix3(dst.address(), mat.address());
+        $.Matrix4FromMatrix3(dst.address(), mat.address());
     }
 
     // --- [ aiMatrix4FromScalingQuaternionPosition ] ---
 
     /** {@code void aiMatrix4FromScalingQuaternionPosition(struct aiMatrix4x4 * mat, struct aiVector3D const * scaling, struct aiQuaternion const * rotation, struct aiVector3D const * position)} */
-    public static void naiMatrix4FromScalingQuaternionPosition(long mat, long scaling, long rotation, long position) {
-        long __functionAddress = Functions.Matrix4FromScalingQuaternionPosition;
-        invokePPPPV(mat, scaling, rotation, position, __functionAddress);
-    }
-
-    /** {@code void aiMatrix4FromScalingQuaternionPosition(struct aiMatrix4x4 * mat, struct aiVector3D const * scaling, struct aiQuaternion const * rotation, struct aiVector3D const * position)} */
     public static void aiMatrix4FromScalingQuaternionPosition(@NativeType("struct aiMatrix4x4 *") AIMatrix4x4 mat, @NativeType("struct aiVector3D const *") AIVector3D scaling, @NativeType("struct aiQuaternion const *") AIQuaternion rotation, @NativeType("struct aiVector3D const *") AIVector3D position) {
-        naiMatrix4FromScalingQuaternionPosition(mat.address(), scaling.address(), rotation.address(), position.address());
+        $.Matrix4FromScalingQuaternionPosition(mat.address(), scaling.address(), rotation.address(), position.address());
     }
 
     // --- [ aiMatrix4Add ] ---
 
     /** {@code void aiMatrix4Add(struct aiMatrix4x4 * dst, struct aiMatrix4x4 const * src)} */
-    public static void naiMatrix4Add(long dst, long src) {
-        long __functionAddress = Functions.Matrix4Add;
-        invokePPV(dst, src, __functionAddress);
-    }
-
-    /** {@code void aiMatrix4Add(struct aiMatrix4x4 * dst, struct aiMatrix4x4 const * src)} */
     public static void aiMatrix4Add(@NativeType("struct aiMatrix4x4 *") AIMatrix4x4 dst, @NativeType("struct aiMatrix4x4 const *") AIMatrix4x4 src) {
-        naiMatrix4Add(dst.address(), src.address());
+        $.Matrix4Add(dst.address(), src.address());
     }
 
     // --- [ aiMatrix4AreEqual ] ---
 
     /** {@code int aiMatrix4AreEqual(struct aiMatrix4x4 const * a, struct aiMatrix4x4 const * b)} */
-    public static int naiMatrix4AreEqual(long a, long b) {
-        long __functionAddress = Functions.Matrix4AreEqual;
-        return invokePPI(a, b, __functionAddress);
-    }
-
-    /** {@code int aiMatrix4AreEqual(struct aiMatrix4x4 const * a, struct aiMatrix4x4 const * b)} */
-    @NativeType("int")
-    public static boolean aiMatrix4AreEqual(@NativeType("struct aiMatrix4x4 const *") AIMatrix4x4 a, @NativeType("struct aiMatrix4x4 const *") AIMatrix4x4 b) {
-        return naiMatrix4AreEqual(a.address(), b.address()) != 0;
+    public static @NativeType("int") boolean aiMatrix4AreEqual(@NativeType("struct aiMatrix4x4 const *") AIMatrix4x4 a, @NativeType("struct aiMatrix4x4 const *") AIMatrix4x4 b) {
+        return $.Matrix4AreEqual(a.address(), b.address());
     }
 
     // --- [ aiMatrix4AreEqualEpsilon ] ---
 
     /** {@code int aiMatrix4AreEqualEpsilon(struct aiMatrix4x4 const * a, struct aiMatrix4x4 const * b, float const epsilon)} */
-    public static int naiMatrix4AreEqualEpsilon(long a, long b, float epsilon) {
-        long __functionAddress = Functions.Matrix4AreEqualEpsilon;
-        return invokePPI(a, b, epsilon, __functionAddress);
-    }
-
-    /** {@code int aiMatrix4AreEqualEpsilon(struct aiMatrix4x4 const * a, struct aiMatrix4x4 const * b, float const epsilon)} */
-    @NativeType("int")
-    public static boolean aiMatrix4AreEqualEpsilon(@NativeType("struct aiMatrix4x4 const *") AIMatrix4x4 a, @NativeType("struct aiMatrix4x4 const *") AIMatrix4x4 b, @NativeType("float const") float epsilon) {
-        return naiMatrix4AreEqualEpsilon(a.address(), b.address(), epsilon) != 0;
+    public static @NativeType("int") boolean aiMatrix4AreEqualEpsilon(@NativeType("struct aiMatrix4x4 const *") AIMatrix4x4 a, @NativeType("struct aiMatrix4x4 const *") AIMatrix4x4 b, @NativeType("float const") float epsilon) {
+        return $.Matrix4AreEqualEpsilon(a.address(), b.address(), epsilon);
     }
 
     // --- [ aiMatrix4Inverse ] ---
 
     /** {@code void aiMatrix4Inverse(struct aiMatrix4x4 * mat)} */
-    public static void naiMatrix4Inverse(long mat) {
-        long __functionAddress = Functions.Matrix4Inverse;
-        invokePV(mat, __functionAddress);
-    }
-
-    /** {@code void aiMatrix4Inverse(struct aiMatrix4x4 * mat)} */
     public static void aiMatrix4Inverse(@NativeType("struct aiMatrix4x4 *") AIMatrix4x4 mat) {
-        naiMatrix4Inverse(mat.address());
+        $.Matrix4Inverse(mat.address());
     }
 
     // --- [ aiMatrix4Determinant ] ---
 
     /** {@code float aiMatrix4Determinant(struct aiMatrix4x4 const * mat)} */
-    public static float naiMatrix4Determinant(long mat) {
-        long __functionAddress = Functions.Matrix4Determinant;
-        return invokePF(mat, __functionAddress);
-    }
-
-    /** {@code float aiMatrix4Determinant(struct aiMatrix4x4 const * mat)} */
     public static float aiMatrix4Determinant(@NativeType("struct aiMatrix4x4 const *") AIMatrix4x4 mat) {
-        return naiMatrix4Determinant(mat.address());
+        return $.Matrix4Determinant(mat.address());
     }
 
     // --- [ aiMatrix4IsIdentity ] ---
 
     /** {@code int aiMatrix4IsIdentity(struct aiMatrix4x4 const * mat)} */
-    public static int naiMatrix4IsIdentity(long mat) {
-        long __functionAddress = Functions.Matrix4IsIdentity;
-        return invokePI(mat, __functionAddress);
-    }
-
-    /** {@code int aiMatrix4IsIdentity(struct aiMatrix4x4 const * mat)} */
-    @NativeType("int")
-    public static boolean aiMatrix4IsIdentity(@NativeType("struct aiMatrix4x4 const *") AIMatrix4x4 mat) {
-        return naiMatrix4IsIdentity(mat.address()) != 0;
+    public static @NativeType("int") boolean aiMatrix4IsIdentity(@NativeType("struct aiMatrix4x4 const *") AIMatrix4x4 mat) {
+        return $.Matrix4IsIdentity(mat.address());
     }
 
     // --- [ aiMatrix4DecomposeIntoScalingEulerAnglesPosition ] ---
 
     /** {@code void aiMatrix4DecomposeIntoScalingEulerAnglesPosition(struct aiMatrix4x4 const * mat, struct aiVector3D * scaling, struct aiVector3D * rotation, struct aiVector3D * position)} */
-    public static void naiMatrix4DecomposeIntoScalingEulerAnglesPosition(long mat, long scaling, long rotation, long position) {
-        long __functionAddress = Functions.Matrix4DecomposeIntoScalingEulerAnglesPosition;
-        invokePPPPV(mat, scaling, rotation, position, __functionAddress);
-    }
-
-    /** {@code void aiMatrix4DecomposeIntoScalingEulerAnglesPosition(struct aiMatrix4x4 const * mat, struct aiVector3D * scaling, struct aiVector3D * rotation, struct aiVector3D * position)} */
     public static void aiMatrix4DecomposeIntoScalingEulerAnglesPosition(@NativeType("struct aiMatrix4x4 const *") AIMatrix4x4 mat, @NativeType("struct aiVector3D *") AIVector3D scaling, @NativeType("struct aiVector3D *") AIVector3D rotation, @NativeType("struct aiVector3D *") AIVector3D position) {
-        naiMatrix4DecomposeIntoScalingEulerAnglesPosition(mat.address(), scaling.address(), rotation.address(), position.address());
+        $.Matrix4DecomposeIntoScalingEulerAnglesPosition(mat.address(), scaling.address(), rotation.address(), position.address());
     }
 
     // --- [ aiMatrix4DecomposeIntoScalingAxisAnglePosition ] ---
-
-    /** {@code void aiMatrix4DecomposeIntoScalingAxisAnglePosition(struct aiMatrix4x4 const * mat, struct aiVector3D * scaling, struct aiVector3D * axis, ai_real * angle, struct aiVector3D * position)} */
-    public static void naiMatrix4DecomposeIntoScalingAxisAnglePosition(long mat, long scaling, long axis, long angle, long position) {
-        long __functionAddress = Functions.Matrix4DecomposeIntoScalingAxisAnglePosition;
-        invokePPPPPV(mat, scaling, axis, angle, position, __functionAddress);
-    }
 
     /** {@code void aiMatrix4DecomposeIntoScalingAxisAnglePosition(struct aiMatrix4x4 const * mat, struct aiVector3D * scaling, struct aiVector3D * axis, ai_real * angle, struct aiVector3D * position)} */
     public static void aiMatrix4DecomposeIntoScalingAxisAnglePosition(@NativeType("struct aiMatrix4x4 const *") AIMatrix4x4 mat, @NativeType("struct aiVector3D *") AIVector3D scaling, @NativeType("struct aiVector3D *") AIVector3D axis, @NativeType("ai_real *") FloatBuffer angle, @NativeType("struct aiVector3D *") AIVector3D position) {
         if (CHECKS) {
             check(angle, 1);
         }
-        naiMatrix4DecomposeIntoScalingAxisAnglePosition(mat.address(), scaling.address(), axis.address(), memAddress(angle), position.address());
+        $.Matrix4DecomposeIntoScalingAxisAnglePosition(mat.address(), scaling.address(), axis.address(), memAddress(angle), position.address());
     }
 
     // --- [ aiMatrix4DecomposeNoScaling ] ---
 
     /** {@code void aiMatrix4DecomposeNoScaling(struct aiMatrix4x4 const * mat, struct aiQuaternion * rotation, struct aiVector3D * position)} */
-    public static void naiMatrix4DecomposeNoScaling(long mat, long rotation, long position) {
-        long __functionAddress = Functions.Matrix4DecomposeNoScaling;
-        invokePPPV(mat, rotation, position, __functionAddress);
-    }
-
-    /** {@code void aiMatrix4DecomposeNoScaling(struct aiMatrix4x4 const * mat, struct aiQuaternion * rotation, struct aiVector3D * position)} */
     public static void aiMatrix4DecomposeNoScaling(@NativeType("struct aiMatrix4x4 const *") AIMatrix4x4 mat, @NativeType("struct aiQuaternion *") AIQuaternion rotation, @NativeType("struct aiVector3D *") AIVector3D position) {
-        naiMatrix4DecomposeNoScaling(mat.address(), rotation.address(), position.address());
+        $.Matrix4DecomposeNoScaling(mat.address(), rotation.address(), position.address());
     }
 
     // --- [ aiMatrix4FromEulerAngles ] ---
 
     /** {@code void aiMatrix4FromEulerAngles(struct aiMatrix4x4 * mat, float x, float y, float z)} */
-    public static void naiMatrix4FromEulerAngles(long mat, float x, float y, float z) {
-        long __functionAddress = Functions.Matrix4FromEulerAngles;
-        invokePV(mat, x, y, z, __functionAddress);
-    }
-
-    /** {@code void aiMatrix4FromEulerAngles(struct aiMatrix4x4 * mat, float x, float y, float z)} */
     public static void aiMatrix4FromEulerAngles(@NativeType("struct aiMatrix4x4 *") AIMatrix4x4 mat, float x, float y, float z) {
-        naiMatrix4FromEulerAngles(mat.address(), x, y, z);
+        $.Matrix4FromEulerAngles(mat.address(), x, y, z);
     }
 
     // --- [ aiMatrix4RotationX ] ---
 
     /** {@code void aiMatrix4RotationX(struct aiMatrix4x4 * mat, float angle)} */
-    public static void naiMatrix4RotationX(long mat, float angle) {
-        long __functionAddress = Functions.Matrix4RotationX;
-        invokePV(mat, angle, __functionAddress);
-    }
-
-    /** {@code void aiMatrix4RotationX(struct aiMatrix4x4 * mat, float angle)} */
     public static void aiMatrix4RotationX(@NativeType("struct aiMatrix4x4 *") AIMatrix4x4 mat, float angle) {
-        naiMatrix4RotationX(mat.address(), angle);
+        $.Matrix4RotationX(mat.address(), angle);
     }
 
     // --- [ aiMatrix4RotationY ] ---
 
     /** {@code void aiMatrix4RotationY(struct aiMatrix4x4 * mat, float angle)} */
-    public static void naiMatrix4RotationY(long mat, float angle) {
-        long __functionAddress = Functions.Matrix4RotationY;
-        invokePV(mat, angle, __functionAddress);
-    }
-
-    /** {@code void aiMatrix4RotationY(struct aiMatrix4x4 * mat, float angle)} */
     public static void aiMatrix4RotationY(@NativeType("struct aiMatrix4x4 *") AIMatrix4x4 mat, float angle) {
-        naiMatrix4RotationY(mat.address(), angle);
+        $.Matrix4RotationY(mat.address(), angle);
     }
 
     // --- [ aiMatrix4RotationZ ] ---
 
     /** {@code void aiMatrix4RotationZ(struct aiMatrix4x4 * mat, float angle)} */
-    public static void naiMatrix4RotationZ(long mat, float angle) {
-        long __functionAddress = Functions.Matrix4RotationZ;
-        invokePV(mat, angle, __functionAddress);
-    }
-
-    /** {@code void aiMatrix4RotationZ(struct aiMatrix4x4 * mat, float angle)} */
     public static void aiMatrix4RotationZ(@NativeType("struct aiMatrix4x4 *") AIMatrix4x4 mat, float angle) {
-        naiMatrix4RotationZ(mat.address(), angle);
+        $.Matrix4RotationZ(mat.address(), angle);
     }
 
     // --- [ aiMatrix4FromRotationAroundAxis ] ---
 
     /** {@code void aiMatrix4FromRotationAroundAxis(struct aiMatrix4x4 * mat, struct aiVector3D const * axis, float angle)} */
-    public static void naiMatrix4FromRotationAroundAxis(long mat, long axis, float angle) {
-        long __functionAddress = Functions.Matrix4FromRotationAroundAxis;
-        invokePPV(mat, axis, angle, __functionAddress);
-    }
-
-    /** {@code void aiMatrix4FromRotationAroundAxis(struct aiMatrix4x4 * mat, struct aiVector3D const * axis, float angle)} */
     public static void aiMatrix4FromRotationAroundAxis(@NativeType("struct aiMatrix4x4 *") AIMatrix4x4 mat, @NativeType("struct aiVector3D const *") AIVector3D axis, float angle) {
-        naiMatrix4FromRotationAroundAxis(mat.address(), axis.address(), angle);
+        $.Matrix4FromRotationAroundAxis(mat.address(), axis.address(), angle);
     }
 
     // --- [ aiMatrix4Translation ] ---
 
     /** {@code void aiMatrix4Translation(struct aiMatrix4x4 * mat, struct aiVector3D const * translation)} */
-    public static void naiMatrix4Translation(long mat, long translation) {
-        long __functionAddress = Functions.Matrix4Translation;
-        invokePPV(mat, translation, __functionAddress);
-    }
-
-    /** {@code void aiMatrix4Translation(struct aiMatrix4x4 * mat, struct aiVector3D const * translation)} */
     public static void aiMatrix4Translation(@NativeType("struct aiMatrix4x4 *") AIMatrix4x4 mat, @NativeType("struct aiVector3D const *") AIVector3D translation) {
-        naiMatrix4Translation(mat.address(), translation.address());
+        $.Matrix4Translation(mat.address(), translation.address());
     }
 
     // --- [ aiMatrix4Scaling ] ---
 
     /** {@code void aiMatrix4Scaling(struct aiMatrix4x4 * mat, struct aiVector3D const * scaling)} */
-    public static void naiMatrix4Scaling(long mat, long scaling) {
-        long __functionAddress = Functions.Matrix4Scaling;
-        invokePPV(mat, scaling, __functionAddress);
-    }
-
-    /** {@code void aiMatrix4Scaling(struct aiMatrix4x4 * mat, struct aiVector3D const * scaling)} */
     public static void aiMatrix4Scaling(@NativeType("struct aiMatrix4x4 *") AIMatrix4x4 mat, @NativeType("struct aiVector3D const *") AIVector3D scaling) {
-        naiMatrix4Scaling(mat.address(), scaling.address());
+        $.Matrix4Scaling(mat.address(), scaling.address());
     }
 
     // --- [ aiMatrix4FromTo ] ---
 
     /** {@code void aiMatrix4FromTo(struct aiMatrix4x4 * mat, struct aiVector3D const * from, struct aiVector3D const * to)} */
-    public static void naiMatrix4FromTo(long mat, long from, long to) {
-        long __functionAddress = Functions.Matrix4FromTo;
-        invokePPPV(mat, from, to, __functionAddress);
-    }
-
-    /** {@code void aiMatrix4FromTo(struct aiMatrix4x4 * mat, struct aiVector3D const * from, struct aiVector3D const * to)} */
     public static void aiMatrix4FromTo(@NativeType("struct aiMatrix4x4 *") AIMatrix4x4 mat, @NativeType("struct aiVector3D const *") AIVector3D from, @NativeType("struct aiVector3D const *") AIVector3D to) {
-        naiMatrix4FromTo(mat.address(), from.address(), to.address());
+        $.Matrix4FromTo(mat.address(), from.address(), to.address());
     }
 
     // --- [ aiQuaternionFromEulerAngles ] ---
 
     /** {@code void aiQuaternionFromEulerAngles(struct aiQuaternion * q, float x, float y, float z)} */
-    public static void naiQuaternionFromEulerAngles(long q, float x, float y, float z) {
-        long __functionAddress = Functions.QuaternionFromEulerAngles;
-        invokePV(q, x, y, z, __functionAddress);
-    }
-
-    /** {@code void aiQuaternionFromEulerAngles(struct aiQuaternion * q, float x, float y, float z)} */
     public static void aiQuaternionFromEulerAngles(@NativeType("struct aiQuaternion *") AIQuaternion q, float x, float y, float z) {
-        naiQuaternionFromEulerAngles(q.address(), x, y, z);
+        $.QuaternionFromEulerAngles(q.address(), x, y, z);
     }
 
     // --- [ aiQuaternionFromAxisAngle ] ---
 
     /** {@code void aiQuaternionFromAxisAngle(struct aiQuaternion * q, struct aiVector3D const * axis, float angle)} */
-    public static void naiQuaternionFromAxisAngle(long q, long axis, float angle) {
-        long __functionAddress = Functions.QuaternionFromAxisAngle;
-        invokePPV(q, axis, angle, __functionAddress);
-    }
-
-    /** {@code void aiQuaternionFromAxisAngle(struct aiQuaternion * q, struct aiVector3D const * axis, float angle)} */
     public static void aiQuaternionFromAxisAngle(@NativeType("struct aiQuaternion *") AIQuaternion q, @NativeType("struct aiVector3D const *") AIVector3D axis, float angle) {
-        naiQuaternionFromAxisAngle(q.address(), axis.address(), angle);
+        $.QuaternionFromAxisAngle(q.address(), axis.address(), angle);
     }
 
     // --- [ aiQuaternionFromNormalizedQuaternion ] ---
 
     /** {@code void aiQuaternionFromNormalizedQuaternion(struct aiQuaternion * q, struct aiVector3D const * normalized)} */
-    public static void naiQuaternionFromNormalizedQuaternion(long q, long normalized) {
-        long __functionAddress = Functions.QuaternionFromNormalizedQuaternion;
-        invokePPV(q, normalized, __functionAddress);
-    }
-
-    /** {@code void aiQuaternionFromNormalizedQuaternion(struct aiQuaternion * q, struct aiVector3D const * normalized)} */
     public static void aiQuaternionFromNormalizedQuaternion(@NativeType("struct aiQuaternion *") AIQuaternion q, @NativeType("struct aiVector3D const *") AIVector3D normalized) {
-        naiQuaternionFromNormalizedQuaternion(q.address(), normalized.address());
+        $.QuaternionFromNormalizedQuaternion(q.address(), normalized.address());
     }
 
     // --- [ aiQuaternionAreEqual ] ---
 
     /** {@code int aiQuaternionAreEqual(struct aiQuaternion const * a, struct aiQuaternion const * b)} */
-    public static int naiQuaternionAreEqual(long a, long b) {
-        long __functionAddress = Functions.QuaternionAreEqual;
-        return invokePPI(a, b, __functionAddress);
-    }
-
-    /** {@code int aiQuaternionAreEqual(struct aiQuaternion const * a, struct aiQuaternion const * b)} */
-    @NativeType("int")
-    public static boolean aiQuaternionAreEqual(@NativeType("struct aiQuaternion const *") AIQuaternion a, @NativeType("struct aiQuaternion const *") AIQuaternion b) {
-        return naiQuaternionAreEqual(a.address(), b.address()) != 0;
+    public static @NativeType("int") boolean aiQuaternionAreEqual(@NativeType("struct aiQuaternion const *") AIQuaternion a, @NativeType("struct aiQuaternion const *") AIQuaternion b) {
+        return $.QuaternionAreEqual(a.address(), b.address());
     }
 
     // --- [ aiQuaternionAreEqualEpsilon ] ---
 
     /** {@code int aiQuaternionAreEqualEpsilon(struct aiQuaternion const * a, struct aiQuaternion const * b, float const epsilon)} */
-    public static int naiQuaternionAreEqualEpsilon(long a, long b, float epsilon) {
-        long __functionAddress = Functions.QuaternionAreEqualEpsilon;
-        return invokePPI(a, b, epsilon, __functionAddress);
-    }
-
-    /** {@code int aiQuaternionAreEqualEpsilon(struct aiQuaternion const * a, struct aiQuaternion const * b, float const epsilon)} */
-    @NativeType("int")
-    public static boolean aiQuaternionAreEqualEpsilon(@NativeType("struct aiQuaternion const *") AIQuaternion a, @NativeType("struct aiQuaternion const *") AIQuaternion b, @NativeType("float const") float epsilon) {
-        return naiQuaternionAreEqualEpsilon(a.address(), b.address(), epsilon) != 0;
+    public static @NativeType("int") boolean aiQuaternionAreEqualEpsilon(@NativeType("struct aiQuaternion const *") AIQuaternion a, @NativeType("struct aiQuaternion const *") AIQuaternion b, @NativeType("float const") float epsilon) {
+        return $.QuaternionAreEqualEpsilon(a.address(), b.address(), epsilon);
     }
 
     // --- [ aiQuaternionNormalize ] ---
 
     /** {@code void aiQuaternionNormalize(struct aiQuaternion * q)} */
-    public static void naiQuaternionNormalize(long q) {
-        long __functionAddress = Functions.QuaternionNormalize;
-        invokePV(q, __functionAddress);
-    }
-
-    /** {@code void aiQuaternionNormalize(struct aiQuaternion * q)} */
     public static void aiQuaternionNormalize(@NativeType("struct aiQuaternion *") AIQuaternion q) {
-        naiQuaternionNormalize(q.address());
+        $.QuaternionNormalize(q.address());
     }
 
     // --- [ aiQuaternionConjugate ] ---
 
     /** {@code void aiQuaternionConjugate(struct aiQuaternion * q)} */
-    public static void naiQuaternionConjugate(long q) {
-        long __functionAddress = Functions.QuaternionConjugate;
-        invokePV(q, __functionAddress);
-    }
-
-    /** {@code void aiQuaternionConjugate(struct aiQuaternion * q)} */
     public static void aiQuaternionConjugate(@NativeType("struct aiQuaternion *") AIQuaternion q) {
-        naiQuaternionConjugate(q.address());
+        $.QuaternionConjugate(q.address());
     }
 
     // --- [ aiQuaternionMultiply ] ---
 
     /** {@code void aiQuaternionMultiply(struct aiQuaternion * dst, struct aiQuaternion const * q)} */
-    public static void naiQuaternionMultiply(long dst, long q) {
-        long __functionAddress = Functions.QuaternionMultiply;
-        invokePPV(dst, q, __functionAddress);
-    }
-
-    /** {@code void aiQuaternionMultiply(struct aiQuaternion * dst, struct aiQuaternion const * q)} */
     public static void aiQuaternionMultiply(@NativeType("struct aiQuaternion *") AIQuaternion dst, @NativeType("struct aiQuaternion const *") AIQuaternion q) {
-        naiQuaternionMultiply(dst.address(), q.address());
+        $.QuaternionMultiply(dst.address(), q.address());
     }
 
     // --- [ aiQuaternionInterpolate ] ---
 
     /** {@code void aiQuaternionInterpolate(struct aiQuaternion * dst, struct aiQuaternion const * start, struct aiQuaternion const * end, float factor)} */
-    public static void naiQuaternionInterpolate(long dst, long start, long end, float factor) {
-        long __functionAddress = Functions.QuaternionInterpolate;
-        invokePPPV(dst, start, end, factor, __functionAddress);
-    }
-
-    /** {@code void aiQuaternionInterpolate(struct aiQuaternion * dst, struct aiQuaternion const * start, struct aiQuaternion const * end, float factor)} */
     public static void aiQuaternionInterpolate(@NativeType("struct aiQuaternion *") AIQuaternion dst, @NativeType("struct aiQuaternion const *") AIQuaternion start, @NativeType("struct aiQuaternion const *") AIQuaternion end, float factor) {
-        naiQuaternionInterpolate(dst.address(), start.address(), end.address(), factor);
+        $.QuaternionInterpolate(dst.address(), start.address(), end.address(), factor);
     }
 
     // --- [ aiGetImporterDesc ] ---
 
     /** {@code struct aiImporterDesc * aiGetImporterDesc(char const * extension)} */
-    public static long naiGetImporterDesc(long extension) {
-        long __functionAddress = Functions.GetImporterDesc;
-        return invokePP(extension, __functionAddress);
-    }
-
-    /** {@code struct aiImporterDesc * aiGetImporterDesc(char const * extension)} */
-    @NativeType("struct aiImporterDesc *")
-    public static @Nullable AIImporterDesc aiGetImporterDesc(@NativeType("char const *") ByteBuffer extension) {
+    public static @Nullable @NativeType("struct aiImporterDesc *") AIImporterDesc aiGetImporterDesc(@NativeType("char const *") ByteBuffer extension) {
         if (CHECKS) {
             checkNT1(extension);
         }
-        long __result = naiGetImporterDesc(memAddress(extension));
+        var __result = $.GetImporterDesc(memAddress(extension));
         return AIImporterDesc.createSafe(__result);
     }
 
     /** {@code struct aiImporterDesc * aiGetImporterDesc(char const * extension)} */
-    @NativeType("struct aiImporterDesc *")
-    public static @Nullable AIImporterDesc aiGetImporterDesc(@NativeType("char const *") CharSequence extension) {
-        MemoryStack stack = stackGet(); int stackPointer = stack.getPointer();
+    public static @Nullable @NativeType("struct aiImporterDesc *") AIImporterDesc aiGetImporterDesc(@NativeType("char const *") CharSequence extension) {
+        var stack = stackGet();
+        var stackPointer = stack.getPointer();
         try {
             stack.nASCII(extension, true);
-            long extensionEncoded = stack.getPointerAddress();
-            long __result = naiGetImporterDesc(extensionEncoded);
+            var extensionEncoded = stack.getPointerAddress();
+            var __result = $.GetImporterDesc(extensionEncoded);
             return AIImporterDesc.createSafe(__result);
         } finally {
             stack.setPointer(stackPointer);
@@ -2532,16 +1914,9 @@ public class Assimp {
 
     // --- [ aiTextureTypeToString ] ---
 
-    /** {@code char const * aiTextureTypeToString(aiTextureType in)} */
-    public static long naiTextureTypeToString(int in) {
-        long __functionAddress = Functions.TextureTypeToString;
-        return invokeP(in, __functionAddress);
-    }
-
-    /** {@code char const * aiTextureTypeToString(aiTextureType in)} */
-    @NativeType("char const *")
-    public static @Nullable String aiTextureTypeToString(@NativeType("aiTextureType") int in) {
-        long __result = naiTextureTypeToString(in);
+    /** {@code char const * aiTextureTypeToString(enum aiTextureType in)} */
+    public static @Nullable @NativeType("char const *") String aiTextureTypeToString(@NativeType("enum aiTextureType") int in) {
+        var __result = $.TextureTypeToString(in);
         return memASCIISafe(__result);
     }
 
@@ -2549,16 +1924,14 @@ public class Assimp {
 
     /** {@code aiReturn aiGetMaterialProperty(struct aiMaterial const * pMat, char const * pKey, unsigned int type, unsigned int index, struct aiMaterialProperty const ** mPropOut)} */
     public static int naiGetMaterialProperty(long pMat, long pKey, int type, int index, long mPropOut) {
-        long __functionAddress = Functions.GetMaterialProperty;
         if (CHECKS) {
             AIMaterial.validate(pMat);
         }
-        return invokePPPI(pMat, pKey, type, index, mPropOut, __functionAddress);
+        return $.GetMaterialProperty(pMat, pKey, type, index, mPropOut);
     }
 
     /** {@code aiReturn aiGetMaterialProperty(struct aiMaterial const * pMat, char const * pKey, unsigned int type, unsigned int index, struct aiMaterialProperty const ** mPropOut)} */
-    @NativeType("aiReturn")
-    public static int aiGetMaterialProperty(@NativeType("struct aiMaterial const *") AIMaterial pMat, @NativeType("char const *") ByteBuffer pKey, @NativeType("unsigned int") int type, @NativeType("unsigned int") int index, @NativeType("struct aiMaterialProperty const **") PointerBuffer mPropOut) {
+    public static @NativeType("aiReturn") int aiGetMaterialProperty(@NativeType("struct aiMaterial const *") AIMaterial pMat, @NativeType("char const *") ByteBuffer pKey, @NativeType("unsigned int") int type, @NativeType("unsigned int") int index, @NativeType("struct aiMaterialProperty const **") PointerBuffer mPropOut) {
         if (CHECKS) {
             checkNT1(pKey);
             check(mPropOut, 1);
@@ -2567,15 +1940,15 @@ public class Assimp {
     }
 
     /** {@code aiReturn aiGetMaterialProperty(struct aiMaterial const * pMat, char const * pKey, unsigned int type, unsigned int index, struct aiMaterialProperty const ** mPropOut)} */
-    @NativeType("aiReturn")
-    public static int aiGetMaterialProperty(@NativeType("struct aiMaterial const *") AIMaterial pMat, @NativeType("char const *") CharSequence pKey, @NativeType("unsigned int") int type, @NativeType("unsigned int") int index, @NativeType("struct aiMaterialProperty const **") PointerBuffer mPropOut) {
+    public static @NativeType("aiReturn") int aiGetMaterialProperty(@NativeType("struct aiMaterial const *") AIMaterial pMat, @NativeType("char const *") CharSequence pKey, @NativeType("unsigned int") int type, @NativeType("unsigned int") int index, @NativeType("struct aiMaterialProperty const **") PointerBuffer mPropOut) {
         if (CHECKS) {
             check(mPropOut, 1);
         }
-        MemoryStack stack = stackGet(); int stackPointer = stack.getPointer();
+        var stack = stackGet();
+        var stackPointer = stack.getPointer();
         try {
             stack.nASCII(pKey, true);
-            long pKeyEncoded = stack.getPointerAddress();
+            var pKeyEncoded = stack.getPointerAddress();
             return naiGetMaterialProperty(pMat.address(), pKeyEncoded, type, index, memAddress(mPropOut));
         } finally {
             stack.setPointer(stackPointer);
@@ -2585,14 +1958,12 @@ public class Assimp {
     // --- [ aiGetMaterialProperty ] ---
 
     /** {@code aiReturn aiGetMaterialProperty(struct aiMaterial const * pMat, char const * pKey, struct aiMaterialProperty const ** mPropOut)} */
-    @NativeType("aiReturn")
-    public static int aiGetMaterialProperty(@NativeType("struct aiMaterial const *") AIMaterial pMat, @NativeType("char const *") ByteBuffer pKey, @NativeType("struct aiMaterialProperty const **") PointerBuffer mPropOut) {
+    public static @NativeType("aiReturn") int aiGetMaterialProperty(@NativeType("struct aiMaterial const *") AIMaterial pMat, @NativeType("char const *") ByteBuffer pKey, @NativeType("struct aiMaterialProperty const **") PointerBuffer mPropOut) {
         return aiGetMaterialProperty(pMat, pKey, 0, 0, mPropOut);
     }
 
     /** {@code aiReturn aiGetMaterialProperty(struct aiMaterial const * pMat, char const * pKey, struct aiMaterialProperty const ** mPropOut)} */
-    @NativeType("aiReturn")
-    public static int aiGetMaterialProperty(@NativeType("struct aiMaterial const *") AIMaterial pMat, @NativeType("char const *") CharSequence pKey, @NativeType("struct aiMaterialProperty const **") PointerBuffer mPropOut) {
+    public static @NativeType("aiReturn") int aiGetMaterialProperty(@NativeType("struct aiMaterial const *") AIMaterial pMat, @NativeType("char const *") CharSequence pKey, @NativeType("struct aiMaterialProperty const **") PointerBuffer mPropOut) {
         return aiGetMaterialProperty(pMat, pKey, 0, 0, mPropOut);
     }
 
@@ -2600,35 +1971,37 @@ public class Assimp {
 
     /** {@code aiReturn aiGetMaterialFloatArray(struct aiMaterial const * pMat, char const * pKey, unsigned int type, unsigned int index, ai_real * pOut, unsigned int * pMax)} */
     public static int naiGetMaterialFloatArray(long pMat, long pKey, int type, int index, long pOut, long pMax) {
-        long __functionAddress = Functions.GetMaterialFloatArray;
         if (CHECKS) {
             AIMaterial.validate(pMat);
         }
-        return invokePPPPI(pMat, pKey, type, index, pOut, pMax, __functionAddress);
+        return $.GetMaterialFloatArray(pMat, pKey, type, index, pOut, pMax);
     }
 
     /** {@code aiReturn aiGetMaterialFloatArray(struct aiMaterial const * pMat, char const * pKey, unsigned int type, unsigned int index, ai_real * pOut, unsigned int * pMax)} */
-    @NativeType("aiReturn")
-    public static int aiGetMaterialFloatArray(@NativeType("struct aiMaterial const *") AIMaterial pMat, @NativeType("char const *") ByteBuffer pKey, @NativeType("unsigned int") int type, @NativeType("unsigned int") int index, @NativeType("ai_real *") FloatBuffer pOut, @NativeType("unsigned int *") @Nullable IntBuffer pMax) {
+    public static @NativeType("aiReturn") int aiGetMaterialFloatArray(@NativeType("struct aiMaterial const *") AIMaterial pMat, @NativeType("char const *") ByteBuffer pKey, @NativeType("unsigned int") int type, @NativeType("unsigned int") int index, @NativeType("ai_real *") FloatBuffer pOut, @Nullable @NativeType("unsigned int *") IntBuffer pMax) {
         if (CHECKS) {
             checkNT1(pKey);
             checkSafe(pMax, 1);
-            if (pMax != null) { check(pOut, pMax.get(pMax.position())); }
+            if (pMax != null) {
+                check(pOut, pMax.get(pMax.position()));
+            }
         }
         return naiGetMaterialFloatArray(pMat.address(), memAddress(pKey), type, index, memAddress(pOut), memAddressSafe(pMax));
     }
 
     /** {@code aiReturn aiGetMaterialFloatArray(struct aiMaterial const * pMat, char const * pKey, unsigned int type, unsigned int index, ai_real * pOut, unsigned int * pMax)} */
-    @NativeType("aiReturn")
-    public static int aiGetMaterialFloatArray(@NativeType("struct aiMaterial const *") AIMaterial pMat, @NativeType("char const *") CharSequence pKey, @NativeType("unsigned int") int type, @NativeType("unsigned int") int index, @NativeType("ai_real *") FloatBuffer pOut, @NativeType("unsigned int *") @Nullable IntBuffer pMax) {
+    public static @NativeType("aiReturn") int aiGetMaterialFloatArray(@NativeType("struct aiMaterial const *") AIMaterial pMat, @NativeType("char const *") CharSequence pKey, @NativeType("unsigned int") int type, @NativeType("unsigned int") int index, @NativeType("ai_real *") FloatBuffer pOut, @Nullable @NativeType("unsigned int *") IntBuffer pMax) {
         if (CHECKS) {
             checkSafe(pMax, 1);
-            if (pMax != null) { check(pOut, pMax.get(pMax.position())); }
+            if (pMax != null) {
+                check(pOut, pMax.get(pMax.position()));
+            }
         }
-        MemoryStack stack = stackGet(); int stackPointer = stack.getPointer();
+        var stack = stackGet();
+        var stackPointer = stack.getPointer();
         try {
             stack.nASCII(pKey, true);
-            long pKeyEncoded = stack.getPointerAddress();
+            var pKeyEncoded = stack.getPointerAddress();
             return naiGetMaterialFloatArray(pMat.address(), pKeyEncoded, type, index, memAddress(pOut), memAddressSafe(pMax));
         } finally {
             stack.setPointer(stackPointer);
@@ -2639,35 +2012,37 @@ public class Assimp {
 
     /** {@code aiReturn aiGetMaterialIntegerArray(struct aiMaterial const * pMat, char const * pKey, unsigned int type, unsigned int index, int * pOut, unsigned int * pMax)} */
     public static int naiGetMaterialIntegerArray(long pMat, long pKey, int type, int index, long pOut, long pMax) {
-        long __functionAddress = Functions.GetMaterialIntegerArray;
         if (CHECKS) {
             AIMaterial.validate(pMat);
         }
-        return invokePPPPI(pMat, pKey, type, index, pOut, pMax, __functionAddress);
+        return $.GetMaterialIntegerArray(pMat, pKey, type, index, pOut, pMax);
     }
 
     /** {@code aiReturn aiGetMaterialIntegerArray(struct aiMaterial const * pMat, char const * pKey, unsigned int type, unsigned int index, int * pOut, unsigned int * pMax)} */
-    @NativeType("aiReturn")
-    public static int aiGetMaterialIntegerArray(@NativeType("struct aiMaterial const *") AIMaterial pMat, @NativeType("char const *") ByteBuffer pKey, @NativeType("unsigned int") int type, @NativeType("unsigned int") int index, @NativeType("int *") IntBuffer pOut, @NativeType("unsigned int *") @Nullable IntBuffer pMax) {
+    public static @NativeType("aiReturn") int aiGetMaterialIntegerArray(@NativeType("struct aiMaterial const *") AIMaterial pMat, @NativeType("char const *") ByteBuffer pKey, @NativeType("unsigned int") int type, @NativeType("unsigned int") int index, @NativeType("int *") IntBuffer pOut, @Nullable @NativeType("unsigned int *") IntBuffer pMax) {
         if (CHECKS) {
             checkNT1(pKey);
             checkSafe(pMax, 1);
-            if (pMax != null) { check(pOut, pMax.get(pMax.position())); }
+            if (pMax != null) {
+                check(pOut, pMax.get(pMax.position()));
+            }
         }
         return naiGetMaterialIntegerArray(pMat.address(), memAddress(pKey), type, index, memAddress(pOut), memAddressSafe(pMax));
     }
 
     /** {@code aiReturn aiGetMaterialIntegerArray(struct aiMaterial const * pMat, char const * pKey, unsigned int type, unsigned int index, int * pOut, unsigned int * pMax)} */
-    @NativeType("aiReturn")
-    public static int aiGetMaterialIntegerArray(@NativeType("struct aiMaterial const *") AIMaterial pMat, @NativeType("char const *") CharSequence pKey, @NativeType("unsigned int") int type, @NativeType("unsigned int") int index, @NativeType("int *") IntBuffer pOut, @NativeType("unsigned int *") @Nullable IntBuffer pMax) {
+    public static @NativeType("aiReturn") int aiGetMaterialIntegerArray(@NativeType("struct aiMaterial const *") AIMaterial pMat, @NativeType("char const *") CharSequence pKey, @NativeType("unsigned int") int type, @NativeType("unsigned int") int index, @NativeType("int *") IntBuffer pOut, @Nullable @NativeType("unsigned int *") IntBuffer pMax) {
         if (CHECKS) {
             checkSafe(pMax, 1);
-            if (pMax != null) { check(pOut, pMax.get(pMax.position())); }
+            if (pMax != null) {
+                check(pOut, pMax.get(pMax.position()));
+            }
         }
-        MemoryStack stack = stackGet(); int stackPointer = stack.getPointer();
+        var stack = stackGet();
+        var stackPointer = stack.getPointer();
         try {
             stack.nASCII(pKey, true);
-            long pKeyEncoded = stack.getPointerAddress();
+            var pKeyEncoded = stack.getPointerAddress();
             return naiGetMaterialIntegerArray(pMat.address(), pKeyEncoded, type, index, memAddress(pOut), memAddressSafe(pMax));
         } finally {
             stack.setPointer(stackPointer);
@@ -2678,16 +2053,14 @@ public class Assimp {
 
     /** {@code aiReturn aiGetMaterialColor(struct aiMaterial const * pMat, char const * pKey, unsigned int type, unsigned int index, struct aiColor4D * pOut)} */
     public static int naiGetMaterialColor(long pMat, long pKey, int type, int index, long pOut) {
-        long __functionAddress = Functions.GetMaterialColor;
         if (CHECKS) {
             AIMaterial.validate(pMat);
         }
-        return invokePPPI(pMat, pKey, type, index, pOut, __functionAddress);
+        return $.GetMaterialColor(pMat, pKey, type, index, pOut);
     }
 
     /** {@code aiReturn aiGetMaterialColor(struct aiMaterial const * pMat, char const * pKey, unsigned int type, unsigned int index, struct aiColor4D * pOut)} */
-    @NativeType("aiReturn")
-    public static int aiGetMaterialColor(@NativeType("struct aiMaterial const *") AIMaterial pMat, @NativeType("char const *") ByteBuffer pKey, @NativeType("unsigned int") int type, @NativeType("unsigned int") int index, @NativeType("struct aiColor4D *") AIColor4D pOut) {
+    public static @NativeType("aiReturn") int aiGetMaterialColor(@NativeType("struct aiMaterial const *") AIMaterial pMat, @NativeType("char const *") ByteBuffer pKey, @NativeType("unsigned int") int type, @NativeType("unsigned int") int index, @NativeType("struct aiColor4D *") AIColor4D pOut) {
         if (CHECKS) {
             checkNT1(pKey);
         }
@@ -2695,12 +2068,12 @@ public class Assimp {
     }
 
     /** {@code aiReturn aiGetMaterialColor(struct aiMaterial const * pMat, char const * pKey, unsigned int type, unsigned int index, struct aiColor4D * pOut)} */
-    @NativeType("aiReturn")
-    public static int aiGetMaterialColor(@NativeType("struct aiMaterial const *") AIMaterial pMat, @NativeType("char const *") CharSequence pKey, @NativeType("unsigned int") int type, @NativeType("unsigned int") int index, @NativeType("struct aiColor4D *") AIColor4D pOut) {
-        MemoryStack stack = stackGet(); int stackPointer = stack.getPointer();
+    public static @NativeType("aiReturn") int aiGetMaterialColor(@NativeType("struct aiMaterial const *") AIMaterial pMat, @NativeType("char const *") CharSequence pKey, @NativeType("unsigned int") int type, @NativeType("unsigned int") int index, @NativeType("struct aiColor4D *") AIColor4D pOut) {
+        var stack = stackGet();
+        var stackPointer = stack.getPointer();
         try {
             stack.nASCII(pKey, true);
-            long pKeyEncoded = stack.getPointerAddress();
+            var pKeyEncoded = stack.getPointerAddress();
             return naiGetMaterialColor(pMat.address(), pKeyEncoded, type, index, pOut.address());
         } finally {
             stack.setPointer(stackPointer);
@@ -2711,16 +2084,14 @@ public class Assimp {
 
     /** {@code aiReturn aiGetMaterialUVTransform(struct aiMaterial const * pMat, char const * pKey, unsigned int type, unsigned int index, struct aiUVTransform * pOut)} */
     public static int naiGetMaterialUVTransform(long pMat, long pKey, int type, int index, long pOut) {
-        long __functionAddress = Functions.GetMaterialUVTransform;
         if (CHECKS) {
             AIMaterial.validate(pMat);
         }
-        return invokePPPI(pMat, pKey, type, index, pOut, __functionAddress);
+        return $.GetMaterialUVTransform(pMat, pKey, type, index, pOut);
     }
 
     /** {@code aiReturn aiGetMaterialUVTransform(struct aiMaterial const * pMat, char const * pKey, unsigned int type, unsigned int index, struct aiUVTransform * pOut)} */
-    @NativeType("aiReturn")
-    public static int aiGetMaterialUVTransform(@NativeType("struct aiMaterial const *") AIMaterial pMat, @NativeType("char const *") ByteBuffer pKey, @NativeType("unsigned int") int type, @NativeType("unsigned int") int index, @NativeType("struct aiUVTransform *") AIUVTransform pOut) {
+    public static @NativeType("aiReturn") int aiGetMaterialUVTransform(@NativeType("struct aiMaterial const *") AIMaterial pMat, @NativeType("char const *") ByteBuffer pKey, @NativeType("unsigned int") int type, @NativeType("unsigned int") int index, @NativeType("struct aiUVTransform *") AIUVTransform pOut) {
         if (CHECKS) {
             checkNT1(pKey);
         }
@@ -2728,12 +2099,12 @@ public class Assimp {
     }
 
     /** {@code aiReturn aiGetMaterialUVTransform(struct aiMaterial const * pMat, char const * pKey, unsigned int type, unsigned int index, struct aiUVTransform * pOut)} */
-    @NativeType("aiReturn")
-    public static int aiGetMaterialUVTransform(@NativeType("struct aiMaterial const *") AIMaterial pMat, @NativeType("char const *") CharSequence pKey, @NativeType("unsigned int") int type, @NativeType("unsigned int") int index, @NativeType("struct aiUVTransform *") AIUVTransform pOut) {
-        MemoryStack stack = stackGet(); int stackPointer = stack.getPointer();
+    public static @NativeType("aiReturn") int aiGetMaterialUVTransform(@NativeType("struct aiMaterial const *") AIMaterial pMat, @NativeType("char const *") CharSequence pKey, @NativeType("unsigned int") int type, @NativeType("unsigned int") int index, @NativeType("struct aiUVTransform *") AIUVTransform pOut) {
+        var stack = stackGet();
+        var stackPointer = stack.getPointer();
         try {
             stack.nASCII(pKey, true);
-            long pKeyEncoded = stack.getPointerAddress();
+            var pKeyEncoded = stack.getPointerAddress();
             return naiGetMaterialUVTransform(pMat.address(), pKeyEncoded, type, index, pOut.address());
         } finally {
             stack.setPointer(stackPointer);
@@ -2744,16 +2115,14 @@ public class Assimp {
 
     /** {@code aiReturn aiGetMaterialString(struct aiMaterial const * pMat, char const * pKey, unsigned int type, unsigned int index, struct aiString * pOut)} */
     public static int naiGetMaterialString(long pMat, long pKey, int type, int index, long pOut) {
-        long __functionAddress = Functions.GetMaterialString;
         if (CHECKS) {
             AIMaterial.validate(pMat);
         }
-        return invokePPPI(pMat, pKey, type, index, pOut, __functionAddress);
+        return $.GetMaterialString(pMat, pKey, type, index, pOut);
     }
 
     /** {@code aiReturn aiGetMaterialString(struct aiMaterial const * pMat, char const * pKey, unsigned int type, unsigned int index, struct aiString * pOut)} */
-    @NativeType("aiReturn")
-    public static int aiGetMaterialString(@NativeType("struct aiMaterial const *") AIMaterial pMat, @NativeType("char const *") ByteBuffer pKey, @NativeType("unsigned int") int type, @NativeType("unsigned int") int index, @NativeType("struct aiString *") AIString pOut) {
+    public static @NativeType("aiReturn") int aiGetMaterialString(@NativeType("struct aiMaterial const *") AIMaterial pMat, @NativeType("char const *") ByteBuffer pKey, @NativeType("unsigned int") int type, @NativeType("unsigned int") int index, @NativeType("struct aiString *") AIString pOut) {
         if (CHECKS) {
             checkNT1(pKey);
         }
@@ -2761,12 +2130,12 @@ public class Assimp {
     }
 
     /** {@code aiReturn aiGetMaterialString(struct aiMaterial const * pMat, char const * pKey, unsigned int type, unsigned int index, struct aiString * pOut)} */
-    @NativeType("aiReturn")
-    public static int aiGetMaterialString(@NativeType("struct aiMaterial const *") AIMaterial pMat, @NativeType("char const *") CharSequence pKey, @NativeType("unsigned int") int type, @NativeType("unsigned int") int index, @NativeType("struct aiString *") AIString pOut) {
-        MemoryStack stack = stackGet(); int stackPointer = stack.getPointer();
+    public static @NativeType("aiReturn") int aiGetMaterialString(@NativeType("struct aiMaterial const *") AIMaterial pMat, @NativeType("char const *") CharSequence pKey, @NativeType("unsigned int") int type, @NativeType("unsigned int") int index, @NativeType("struct aiString *") AIString pOut) {
+        var stack = stackGet();
+        var stackPointer = stack.getPointer();
         try {
             stack.nASCII(pKey, true);
-            long pKeyEncoded = stack.getPointerAddress();
+            var pKeyEncoded = stack.getPointerAddress();
             return naiGetMaterialString(pMat.address(), pKeyEncoded, type, index, pOut.address());
         } finally {
             stack.setPointer(stackPointer);
@@ -2775,35 +2144,31 @@ public class Assimp {
 
     // --- [ aiGetMaterialTextureCount ] ---
 
-    /** {@code unsigned int aiGetMaterialTextureCount(struct aiMaterial const * pMat, aiTextureType type)} */
+    /** {@code unsigned int aiGetMaterialTextureCount(struct aiMaterial const * pMat, enum aiTextureType type)} */
     public static int naiGetMaterialTextureCount(long pMat, int type) {
-        long __functionAddress = Functions.GetMaterialTextureCount;
         if (CHECKS) {
             AIMaterial.validate(pMat);
         }
-        return invokePI(pMat, type, __functionAddress);
+        return $.GetMaterialTextureCount(pMat, type);
     }
 
-    /** {@code unsigned int aiGetMaterialTextureCount(struct aiMaterial const * pMat, aiTextureType type)} */
-    @NativeType("unsigned int")
-    public static int aiGetMaterialTextureCount(@NativeType("struct aiMaterial const *") AIMaterial pMat, @NativeType("aiTextureType") int type) {
+    /** {@code unsigned int aiGetMaterialTextureCount(struct aiMaterial const * pMat, enum aiTextureType type)} */
+    public static @NativeType("unsigned int") int aiGetMaterialTextureCount(@NativeType("struct aiMaterial const *") AIMaterial pMat, @NativeType("enum aiTextureType") int type) {
         return naiGetMaterialTextureCount(pMat.address(), type);
     }
 
     // --- [ aiGetMaterialTexture ] ---
 
-    /** {@code aiReturn aiGetMaterialTexture(struct aiMaterial const * pMat, aiTextureType type, unsigned int index, struct aiString * path, aiTextureMapping * mapping, unsigned int * uvindex, float * blend, aiTextureOp * op, aiTextureMapMode * mapmode, unsigned int * flags)} */
+    /** {@code aiReturn aiGetMaterialTexture(struct aiMaterial const * pMat, enum aiTextureType type, unsigned int index, struct aiString * path, enum aiTextureMapping * mapping, unsigned int * uvindex, float * blend, enum aiTextureOp * op, enum aiTextureMapMode * mapmode, unsigned int * flags)} */
     public static int naiGetMaterialTexture(long pMat, int type, int index, long path, long mapping, long uvindex, long blend, long op, long mapmode, long flags) {
-        long __functionAddress = Functions.GetMaterialTexture;
         if (CHECKS) {
             AIMaterial.validate(pMat);
         }
-        return invokePPPPPPPPI(pMat, type, index, path, mapping, uvindex, blend, op, mapmode, flags, __functionAddress);
+        return $.GetMaterialTexture(pMat, type, index, path, mapping, uvindex, blend, op, mapmode, flags);
     }
 
-    /** {@code aiReturn aiGetMaterialTexture(struct aiMaterial const * pMat, aiTextureType type, unsigned int index, struct aiString * path, aiTextureMapping * mapping, unsigned int * uvindex, float * blend, aiTextureOp * op, aiTextureMapMode * mapmode, unsigned int * flags)} */
-    @NativeType("aiReturn")
-    public static int aiGetMaterialTexture(@NativeType("struct aiMaterial const *") AIMaterial pMat, @NativeType("aiTextureType") int type, @NativeType("unsigned int") int index, @NativeType("struct aiString *") AIString path, @NativeType("aiTextureMapping *") @Nullable IntBuffer mapping, @NativeType("unsigned int *") @Nullable IntBuffer uvindex, @NativeType("float *") @Nullable FloatBuffer blend, @NativeType("aiTextureOp *") @Nullable IntBuffer op, @NativeType("aiTextureMapMode *") @Nullable IntBuffer mapmode, @NativeType("unsigned int *") @Nullable IntBuffer flags) {
+    /** {@code aiReturn aiGetMaterialTexture(struct aiMaterial const * pMat, enum aiTextureType type, unsigned int index, struct aiString * path, enum aiTextureMapping * mapping, unsigned int * uvindex, float * blend, enum aiTextureOp * op, enum aiTextureMapMode * mapmode, unsigned int * flags)} */
+    public static @NativeType("aiReturn") int aiGetMaterialTexture(@NativeType("struct aiMaterial const *") AIMaterial pMat, @NativeType("enum aiTextureType") int type, @NativeType("unsigned int") int index, @NativeType("struct aiString *") AIString path, @Nullable @NativeType("enum aiTextureMapping *") IntBuffer mapping, @Nullable @NativeType("unsigned int *") IntBuffer uvindex, @Nullable @NativeType("float *") FloatBuffer blend, @Nullable @NativeType("enum aiTextureOp *") IntBuffer op, @Nullable @NativeType("enum aiTextureMapMode *") IntBuffer mapmode, @Nullable @NativeType("unsigned int *") IntBuffer flags) {
         if (CHECKS) {
             checkSafe(mapping, 1);
             checkSafe(uvindex, 1);
@@ -2818,165 +2183,52 @@ public class Assimp {
     // --- [ aiGetLegalString ] ---
 
     /** {@code char const * aiGetLegalString(void)} */
-    public static long naiGetLegalString() {
-        long __functionAddress = Functions.GetLegalString;
-        return invokeP(__functionAddress);
-    }
-
-    /** {@code char const * aiGetLegalString(void)} */
-    @NativeType("char const *")
-    public static String aiGetLegalString() {
-        long __result = naiGetLegalString();
+    public static @NativeType("char const *") String aiGetLegalString() {
+        var __result = $.GetLegalString();
         return memASCII(__result);
     }
 
     // --- [ aiGetVersionPatch ] ---
 
     /** {@code unsigned int aiGetVersionPatch(void)} */
-    @NativeType("unsigned int")
-    public static int aiGetVersionPatch() {
-        long __functionAddress = Functions.GetVersionPatch;
-        return invokeI(__functionAddress);
+    public static @NativeType("unsigned int") int aiGetVersionPatch() {
+        return $.GetVersionPatch();
     }
 
     // --- [ aiGetVersionMinor ] ---
 
     /** {@code unsigned int aiGetVersionMinor(void)} */
-    @NativeType("unsigned int")
-    public static int aiGetVersionMinor() {
-        long __functionAddress = Functions.GetVersionMinor;
-        return invokeI(__functionAddress);
+    public static @NativeType("unsigned int") int aiGetVersionMinor() {
+        return $.GetVersionMinor();
     }
 
     // --- [ aiGetVersionMajor ] ---
 
     /** {@code unsigned int aiGetVersionMajor(void)} */
-    @NativeType("unsigned int")
-    public static int aiGetVersionMajor() {
-        long __functionAddress = Functions.GetVersionMajor;
-        return invokeI(__functionAddress);
+    public static @NativeType("unsigned int") int aiGetVersionMajor() {
+        return $.GetVersionMajor();
     }
 
     // --- [ aiGetVersionRevision ] ---
 
     /** {@code unsigned int aiGetVersionRevision(void)} */
-    @NativeType("unsigned int")
-    public static int aiGetVersionRevision() {
-        long __functionAddress = Functions.GetVersionRevision;
-        return invokeI(__functionAddress);
+    public static @NativeType("unsigned int") int aiGetVersionRevision() {
+        return $.GetVersionRevision();
     }
 
     // --- [ aiGetBranchName ] ---
 
     /** {@code char const * aiGetBranchName(void)} */
-    public static long naiGetBranchName() {
-        long __functionAddress = Functions.GetBranchName;
-        return invokeP(__functionAddress);
-    }
-
-    /** {@code char const * aiGetBranchName(void)} */
-    @NativeType("char const *")
-    public static @Nullable String aiGetBranchName() {
-        long __result = naiGetBranchName();
+    public static @Nullable @NativeType("char const *") String aiGetBranchName() {
+        var __result = $.GetBranchName();
         return memUTF8Safe(__result);
     }
 
     // --- [ aiGetCompileFlags ] ---
 
     /** {@code unsigned int aiGetCompileFlags(void)} */
-    @NativeType("unsigned int")
-    public static int aiGetCompileFlags() {
-        long __functionAddress = Functions.GetCompileFlags;
-        return invokeI(__functionAddress);
-    }
-
-    /** {@code void aiMatrix4DecomposeIntoScalingAxisAnglePosition(struct aiMatrix4x4 const * mat, struct aiVector3D * scaling, struct aiVector3D * axis, ai_real * angle, struct aiVector3D * position)} */
-    public static void aiMatrix4DecomposeIntoScalingAxisAnglePosition(@NativeType("struct aiMatrix4x4 const *") AIMatrix4x4 mat, @NativeType("struct aiVector3D *") AIVector3D scaling, @NativeType("struct aiVector3D *") AIVector3D axis, @NativeType("ai_real *") float[] angle, @NativeType("struct aiVector3D *") AIVector3D position) {
-        long __functionAddress = Functions.Matrix4DecomposeIntoScalingAxisAnglePosition;
-        if (CHECKS) {
-            check(angle, 1);
-        }
-        invokePPPPPV(mat.address(), scaling.address(), axis.address(), angle, position.address(), __functionAddress);
-    }
-
-    /** {@code aiReturn aiGetMaterialFloatArray(struct aiMaterial const * pMat, char const * pKey, unsigned int type, unsigned int index, ai_real * pOut, unsigned int * pMax)} */
-    @NativeType("aiReturn")
-    public static int aiGetMaterialFloatArray(@NativeType("struct aiMaterial const *") AIMaterial pMat, @NativeType("char const *") ByteBuffer pKey, @NativeType("unsigned int") int type, @NativeType("unsigned int") int index, @NativeType("ai_real *") float[] pOut, @NativeType("unsigned int *") int @Nullable [] pMax) {
-        long __functionAddress = Functions.GetMaterialFloatArray;
-        if (CHECKS) {
-            checkNT1(pKey);
-            checkSafe(pMax, 1);
-            if (pMax != null) { check(pOut, pMax[0]); }
-            AIMaterial.validate(pMat.address());
-        }
-        return invokePPPPI(pMat.address(), memAddress(pKey), type, index, pOut, pMax, __functionAddress);
-    }
-
-    /** {@code aiReturn aiGetMaterialFloatArray(struct aiMaterial const * pMat, char const * pKey, unsigned int type, unsigned int index, ai_real * pOut, unsigned int * pMax)} */
-    @NativeType("aiReturn")
-    public static int aiGetMaterialFloatArray(@NativeType("struct aiMaterial const *") AIMaterial pMat, @NativeType("char const *") CharSequence pKey, @NativeType("unsigned int") int type, @NativeType("unsigned int") int index, @NativeType("ai_real *") float[] pOut, @NativeType("unsigned int *") int @Nullable [] pMax) {
-        long __functionAddress = Functions.GetMaterialFloatArray;
-        if (CHECKS) {
-            checkSafe(pMax, 1);
-            if (pMax != null) { check(pOut, pMax[0]); }
-            AIMaterial.validate(pMat.address());
-        }
-        MemoryStack stack = stackGet(); int stackPointer = stack.getPointer();
-        try {
-            stack.nASCII(pKey, true);
-            long pKeyEncoded = stack.getPointerAddress();
-            return invokePPPPI(pMat.address(), pKeyEncoded, type, index, pOut, pMax, __functionAddress);
-        } finally {
-            stack.setPointer(stackPointer);
-        }
-    }
-
-    /** {@code aiReturn aiGetMaterialIntegerArray(struct aiMaterial const * pMat, char const * pKey, unsigned int type, unsigned int index, int * pOut, unsigned int * pMax)} */
-    @NativeType("aiReturn")
-    public static int aiGetMaterialIntegerArray(@NativeType("struct aiMaterial const *") AIMaterial pMat, @NativeType("char const *") ByteBuffer pKey, @NativeType("unsigned int") int type, @NativeType("unsigned int") int index, @NativeType("int *") int[] pOut, @NativeType("unsigned int *") int @Nullable [] pMax) {
-        long __functionAddress = Functions.GetMaterialIntegerArray;
-        if (CHECKS) {
-            checkNT1(pKey);
-            checkSafe(pMax, 1);
-            if (pMax != null) { check(pOut, pMax[0]); }
-            AIMaterial.validate(pMat.address());
-        }
-        return invokePPPPI(pMat.address(), memAddress(pKey), type, index, pOut, pMax, __functionAddress);
-    }
-
-    /** {@code aiReturn aiGetMaterialIntegerArray(struct aiMaterial const * pMat, char const * pKey, unsigned int type, unsigned int index, int * pOut, unsigned int * pMax)} */
-    @NativeType("aiReturn")
-    public static int aiGetMaterialIntegerArray(@NativeType("struct aiMaterial const *") AIMaterial pMat, @NativeType("char const *") CharSequence pKey, @NativeType("unsigned int") int type, @NativeType("unsigned int") int index, @NativeType("int *") int[] pOut, @NativeType("unsigned int *") int @Nullable [] pMax) {
-        long __functionAddress = Functions.GetMaterialIntegerArray;
-        if (CHECKS) {
-            checkSafe(pMax, 1);
-            if (pMax != null) { check(pOut, pMax[0]); }
-            AIMaterial.validate(pMat.address());
-        }
-        MemoryStack stack = stackGet(); int stackPointer = stack.getPointer();
-        try {
-            stack.nASCII(pKey, true);
-            long pKeyEncoded = stack.getPointerAddress();
-            return invokePPPPI(pMat.address(), pKeyEncoded, type, index, pOut, pMax, __functionAddress);
-        } finally {
-            stack.setPointer(stackPointer);
-        }
-    }
-
-    /** {@code aiReturn aiGetMaterialTexture(struct aiMaterial const * pMat, aiTextureType type, unsigned int index, struct aiString * path, aiTextureMapping * mapping, unsigned int * uvindex, float * blend, aiTextureOp * op, aiTextureMapMode * mapmode, unsigned int * flags)} */
-    @NativeType("aiReturn")
-    public static int aiGetMaterialTexture(@NativeType("struct aiMaterial const *") AIMaterial pMat, @NativeType("aiTextureType") int type, @NativeType("unsigned int") int index, @NativeType("struct aiString *") AIString path, @NativeType("aiTextureMapping *") int @Nullable [] mapping, @NativeType("unsigned int *") int @Nullable [] uvindex, @NativeType("float *") float @Nullable [] blend, @NativeType("aiTextureOp *") int @Nullable [] op, @NativeType("aiTextureMapMode *") int @Nullable [] mapmode, @NativeType("unsigned int *") int @Nullable [] flags) {
-        long __functionAddress = Functions.GetMaterialTexture;
-        if (CHECKS) {
-            checkSafe(mapping, 1);
-            checkSafe(uvindex, 1);
-            checkSafe(blend, 1);
-            checkSafe(op, 1);
-            checkSafe(mapmode, 1);
-            checkSafe(flags, 1);
-            AIMaterial.validate(pMat.address());
-        }
-        return invokePPPPPPPPI(pMat.address(), type, index, path.address(), mapping, uvindex, blend, op, mapmode, flags, __functionAddress);
+    public static @NativeType("unsigned int") int aiGetCompileFlags() {
+        return $.GetCompileFlags();
     }
 
 }

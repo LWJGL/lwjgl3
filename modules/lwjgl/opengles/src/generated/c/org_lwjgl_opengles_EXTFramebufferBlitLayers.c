@@ -6,8 +6,8 @@
 #include "common_tools.h"
 #include "opengles.h"
 
-typedef void (APIENTRY *glBlitFramebufferLayersEXTPROC) (jint, jint, jint, jint, jint, jint, jint, jint, jint, jint);
-typedef void (APIENTRY *glBlitFramebufferLayerEXTPROC) (jint, jint, jint, jint, jint, jint, jint, jint, jint, jint, jint, jint);
+typedef void (*glBlitFramebufferLayersEXTPROC) (jint, jint, jint, jint, jint, jint, jint, jint, jint, jint);
+typedef void (*glBlitFramebufferLayerEXTPROC) (jint, jint, jint, jint, jint, jint, jint, jint, jint, jint, jint, jint);
 
 EXTERN_C_ENTER
 

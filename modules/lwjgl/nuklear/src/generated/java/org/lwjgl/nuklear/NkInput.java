@@ -13,7 +13,6 @@ import org.lwjgl.*;
 import org.lwjgl.system.*;
 
 import static org.lwjgl.system.MemoryUtil.*;
-import static org.lwjgl.system.MemoryStack.*;
 
 /**
  * <pre><code>
@@ -40,7 +39,7 @@ public class NkInput extends Struct<NkInput> implements NativeResource {
         NkKeyboard.createSafe(NULL);
         NkMouse.createSafe(NULL);
 
-        Layout layout = __struct(
+        var layout = __struct(
             __member(NkKeyboard.SIZEOF, NkKeyboard.ALIGNOF),
             __member(NkMouse.SIZEOF, NkMouse.ALIGNOF)
         );
@@ -68,18 +67,17 @@ public class NkInput extends Struct<NkInput> implements NativeResource {
      * <p>The created instance holds a strong reference to the container object.</p>
      */
     public NkInput(ByteBuffer container) {
-        super(memAddress(container), __checkContainer(container, SIZEOF));
+        __checkContainer(container, SIZEOF);
+        super(memAddress(container), container);
     }
 
     @Override
     public int sizeof() { return SIZEOF; }
 
     /** @return a {@link NkKeyboard} view of the {@code keyboard} field. */
-    @NativeType("struct nk_keyboard")
-    public NkKeyboard keyboard() { return nkeyboard(address()); }
+    public @NativeType("struct nk_keyboard") NkKeyboard keyboard() { return nkeyboard(address()); }
     /** @return a {@link NkMouse} view of the {@code mouse} field. */
-    @NativeType("struct nk_mouse")
-    public NkMouse mouse() { return nmouse(address()); }
+    public @NativeType("struct nk_mouse") NkMouse mouse() { return nmouse(address()); }
 
     // -----------------------------------
 
@@ -95,7 +93,7 @@ public class NkInput extends Struct<NkInput> implements NativeResource {
 
     /** Returns a new {@code NkInput} instance allocated with {@link BufferUtils}. */
     public static NkInput create() {
-        ByteBuffer container = BufferUtils.createByteBuffer(SIZEOF);
+        var container = BufferUtils.createByteBuffer(SIZEOF);
         return new NkInput(memAddress(container), container);
     }
 
@@ -133,7 +131,7 @@ public class NkInput extends Struct<NkInput> implements NativeResource {
      * @param capacity the buffer capacity
      */
     public static NkInput.Buffer create(int capacity) {
-        ByteBuffer container = __create(capacity, SIZEOF);
+        var container = __create(capacity, SIZEOF);
         return new Buffer(memAddress(container), container, -1, 0, capacity, capacity);
     }
 
@@ -192,9 +190,9 @@ public class NkInput extends Struct<NkInput> implements NativeResource {
 
     // -----------------------------------
 
-    /** Unsafe version of {@link #keyboard}. */
+    /** Unsafe version of {@link #keyboard() keyboard}. */
     public static NkKeyboard nkeyboard(long struct) { return NkKeyboard.create(struct + NkInput.KEYBOARD); }
-    /** Unsafe version of {@link #mouse}. */
+    /** Unsafe version of {@link #mouse() mouse}. */
     public static NkMouse nmouse(long struct) { return NkMouse.create(struct + NkInput.MOUSE); }
 
     // -----------------------------------
@@ -241,11 +239,9 @@ public class NkInput extends Struct<NkInput> implements NativeResource {
         }
 
         /** @return a {@link NkKeyboard} view of the {@code keyboard} field. */
-        @NativeType("struct nk_keyboard")
-        public NkKeyboard keyboard() { return NkInput.nkeyboard(address()); }
+        public @NativeType("struct nk_keyboard") NkKeyboard keyboard() { return NkInput.nkeyboard(address()); }
         /** @return a {@link NkMouse} view of the {@code mouse} field. */
-        @NativeType("struct nk_mouse")
-        public NkMouse mouse() { return NkInput.nmouse(address()); }
+        public @NativeType("struct nk_mouse") NkMouse mouse() { return NkInput.nmouse(address()); }
 
     }
 

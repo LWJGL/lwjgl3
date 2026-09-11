@@ -13,7 +13,6 @@ import org.lwjgl.*;
 import org.lwjgl.system.*;
 
 import static org.lwjgl.system.MemoryUtil.*;
-import static org.lwjgl.system.MemoryStack.*;
 
 /**
  * <pre>{@code
@@ -44,7 +43,7 @@ public class VkVideoEncodeAV1GopRemainingFrameInfoKHR extends Struct<VkVideoEnco
         GOPREMAININGBIPREDICTIVE;
 
     static {
-        Layout layout = __struct(
+        var layout = __struct(
             __member(4),
             __member(POINTER_SIZE),
             __member(4),
@@ -80,30 +79,25 @@ public class VkVideoEncodeAV1GopRemainingFrameInfoKHR extends Struct<VkVideoEnco
      * <p>The created instance holds a strong reference to the container object.</p>
      */
     public VkVideoEncodeAV1GopRemainingFrameInfoKHR(ByteBuffer container) {
-        super(memAddress(container), __checkContainer(container, SIZEOF));
+        __checkContainer(container, SIZEOF);
+        super(memAddress(container), container);
     }
 
     @Override
     public int sizeof() { return SIZEOF; }
 
     /** @return the value of the {@code sType} field. */
-    @NativeType("VkStructureType")
-    public int sType() { return nsType(address()); }
+    public @NativeType("VkStructureType") int sType() { return nsType(address()); }
     /** @return the value of the {@code pNext} field. */
-    @NativeType("void const *")
-    public long pNext() { return npNext(address()); }
+    public @NativeType("void const *") long pNext() { return npNext(address()); }
     /** @return the value of the {@code useGopRemainingFrames} field. */
-    @NativeType("VkBool32")
-    public boolean useGopRemainingFrames() { return nuseGopRemainingFrames(address()) != 0; }
+    public @NativeType("VkBool32") boolean useGopRemainingFrames() { return nuseGopRemainingFrames(address()) != 0; }
     /** @return the value of the {@code gopRemainingIntra} field. */
-    @NativeType("uint32_t")
-    public int gopRemainingIntra() { return ngopRemainingIntra(address()); }
+    public @NativeType("uint32_t") int gopRemainingIntra() { return ngopRemainingIntra(address()); }
     /** @return the value of the {@code gopRemainingPredictive} field. */
-    @NativeType("uint32_t")
-    public int gopRemainingPredictive() { return ngopRemainingPredictive(address()); }
+    public @NativeType("uint32_t") int gopRemainingPredictive() { return ngopRemainingPredictive(address()); }
     /** @return the value of the {@code gopRemainingBipredictive} field. */
-    @NativeType("uint32_t")
-    public int gopRemainingBipredictive() { return ngopRemainingBipredictive(address()); }
+    public @NativeType("uint32_t") int gopRemainingBipredictive() { return ngopRemainingBipredictive(address()); }
 
     /** Sets the specified value to the {@code sType} field. */
     public VkVideoEncodeAV1GopRemainingFrameInfoKHR sType(@NativeType("VkStructureType") int value) { nsType(address(), value); return this; }
@@ -135,7 +129,6 @@ public class VkVideoEncodeAV1GopRemainingFrameInfoKHR extends Struct<VkVideoEnco
         gopRemainingIntra(gopRemainingIntra);
         gopRemainingPredictive(gopRemainingPredictive);
         gopRemainingBipredictive(gopRemainingBipredictive);
-
         return this;
     }
 
@@ -165,7 +158,7 @@ public class VkVideoEncodeAV1GopRemainingFrameInfoKHR extends Struct<VkVideoEnco
 
     /** Returns a new {@code VkVideoEncodeAV1GopRemainingFrameInfoKHR} instance allocated with {@link BufferUtils}. */
     public static VkVideoEncodeAV1GopRemainingFrameInfoKHR create() {
-        ByteBuffer container = BufferUtils.createByteBuffer(SIZEOF);
+        var container = BufferUtils.createByteBuffer(SIZEOF);
         return new VkVideoEncodeAV1GopRemainingFrameInfoKHR(memAddress(container), container);
     }
 
@@ -203,7 +196,7 @@ public class VkVideoEncodeAV1GopRemainingFrameInfoKHR extends Struct<VkVideoEnco
      * @param capacity the buffer capacity
      */
     public static VkVideoEncodeAV1GopRemainingFrameInfoKHR.Buffer create(int capacity) {
-        ByteBuffer container = __create(capacity, SIZEOF);
+        var container = __create(capacity, SIZEOF);
         return new Buffer(memAddress(container), container, -1, 0, capacity, capacity);
     }
 
@@ -262,17 +255,17 @@ public class VkVideoEncodeAV1GopRemainingFrameInfoKHR extends Struct<VkVideoEnco
 
     // -----------------------------------
 
-    /** Unsafe version of {@link #sType}. */
+    /** Unsafe version of {@link #sType() sType}. */
     public static int nsType(long struct) { return memGetInt(struct + VkVideoEncodeAV1GopRemainingFrameInfoKHR.STYPE); }
-    /** Unsafe version of {@link #pNext}. */
+    /** Unsafe version of {@link #pNext() pNext}. */
     public static long npNext(long struct) { return memGetAddress(struct + VkVideoEncodeAV1GopRemainingFrameInfoKHR.PNEXT); }
-    /** Unsafe version of {@link #useGopRemainingFrames}. */
+    /** Unsafe version of {@link #useGopRemainingFrames() useGopRemainingFrames}. */
     public static int nuseGopRemainingFrames(long struct) { return memGetInt(struct + VkVideoEncodeAV1GopRemainingFrameInfoKHR.USEGOPREMAININGFRAMES); }
-    /** Unsafe version of {@link #gopRemainingIntra}. */
+    /** Unsafe version of {@link #gopRemainingIntra() gopRemainingIntra}. */
     public static int ngopRemainingIntra(long struct) { return memGetInt(struct + VkVideoEncodeAV1GopRemainingFrameInfoKHR.GOPREMAININGINTRA); }
-    /** Unsafe version of {@link #gopRemainingPredictive}. */
+    /** Unsafe version of {@link #gopRemainingPredictive() gopRemainingPredictive}. */
     public static int ngopRemainingPredictive(long struct) { return memGetInt(struct + VkVideoEncodeAV1GopRemainingFrameInfoKHR.GOPREMAININGPREDICTIVE); }
-    /** Unsafe version of {@link #gopRemainingBipredictive}. */
+    /** Unsafe version of {@link #gopRemainingBipredictive() gopRemainingBipredictive}. */
     public static int ngopRemainingBipredictive(long struct) { return memGetInt(struct + VkVideoEncodeAV1GopRemainingFrameInfoKHR.GOPREMAININGBIPREDICTIVE); }
 
     /** Unsafe version of {@link #sType(int) sType}. */
@@ -332,23 +325,17 @@ public class VkVideoEncodeAV1GopRemainingFrameInfoKHR extends Struct<VkVideoEnco
         }
 
         /** @return the value of the {@code sType} field. */
-        @NativeType("VkStructureType")
-        public int sType() { return VkVideoEncodeAV1GopRemainingFrameInfoKHR.nsType(address()); }
+        public @NativeType("VkStructureType") int sType() { return VkVideoEncodeAV1GopRemainingFrameInfoKHR.nsType(address()); }
         /** @return the value of the {@code pNext} field. */
-        @NativeType("void const *")
-        public long pNext() { return VkVideoEncodeAV1GopRemainingFrameInfoKHR.npNext(address()); }
+        public @NativeType("void const *") long pNext() { return VkVideoEncodeAV1GopRemainingFrameInfoKHR.npNext(address()); }
         /** @return the value of the {@code useGopRemainingFrames} field. */
-        @NativeType("VkBool32")
-        public boolean useGopRemainingFrames() { return VkVideoEncodeAV1GopRemainingFrameInfoKHR.nuseGopRemainingFrames(address()) != 0; }
+        public @NativeType("VkBool32") boolean useGopRemainingFrames() { return VkVideoEncodeAV1GopRemainingFrameInfoKHR.nuseGopRemainingFrames(address()) != 0; }
         /** @return the value of the {@code gopRemainingIntra} field. */
-        @NativeType("uint32_t")
-        public int gopRemainingIntra() { return VkVideoEncodeAV1GopRemainingFrameInfoKHR.ngopRemainingIntra(address()); }
+        public @NativeType("uint32_t") int gopRemainingIntra() { return VkVideoEncodeAV1GopRemainingFrameInfoKHR.ngopRemainingIntra(address()); }
         /** @return the value of the {@code gopRemainingPredictive} field. */
-        @NativeType("uint32_t")
-        public int gopRemainingPredictive() { return VkVideoEncodeAV1GopRemainingFrameInfoKHR.ngopRemainingPredictive(address()); }
+        public @NativeType("uint32_t") int gopRemainingPredictive() { return VkVideoEncodeAV1GopRemainingFrameInfoKHR.ngopRemainingPredictive(address()); }
         /** @return the value of the {@code gopRemainingBipredictive} field. */
-        @NativeType("uint32_t")
-        public int gopRemainingBipredictive() { return VkVideoEncodeAV1GopRemainingFrameInfoKHR.ngopRemainingBipredictive(address()); }
+        public @NativeType("uint32_t") int gopRemainingBipredictive() { return VkVideoEncodeAV1GopRemainingFrameInfoKHR.ngopRemainingBipredictive(address()); }
 
         /** Sets the specified value to the {@code sType} field. */
         public VkVideoEncodeAV1GopRemainingFrameInfoKHR.Buffer sType(@NativeType("VkStructureType") int value) { VkVideoEncodeAV1GopRemainingFrameInfoKHR.nsType(address(), value); return this; }

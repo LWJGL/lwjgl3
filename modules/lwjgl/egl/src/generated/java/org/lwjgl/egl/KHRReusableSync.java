@@ -7,15 +7,29 @@ package org.lwjgl.egl;
 
 import org.jspecify.annotations.*;
 
+import java.lang.foreign.*;
 import java.nio.*;
 
 import org.lwjgl.system.*;
+import org.lwjgl.system.ffm.*;
 
 import static org.lwjgl.system.Checks.*;
-import static org.lwjgl.system.JNI.*;
 import static org.lwjgl.system.MemoryUtil.*;
+import static org.lwjgl.system.ffm.FFM.*;
 
 public class KHRReusableSync {
+
+    public static final Binding $ = ffmGenerate(Binding.class, EGL.LIBRARY_CONFIG);
+
+    @FFMFunctionAddress
+    @FFMPrefix("egl")
+    public interface Binding {
+        @FFMPointer long CreateSyncKHR(MemorySegment __functionAddress, @FFMPointer long dpy, @FFMUnsigned int type, @FFMNullable @FFMPointer long attrib_list);
+        @FFMBooleanInt boolean DestroySyncKHR(MemorySegment __functionAddress, @FFMPointer long dpy, @FFMPointer long sync);
+        int ClientWaitSyncKHR(MemorySegment __functionAddress, @FFMPointer long dpy, @FFMPointer long sync, int flags, long timeout);
+        @FFMBooleanInt boolean SignalSyncKHR(MemorySegment __functionAddress, @FFMPointer long dpy, @FFMPointer long sync, @FFMUnsigned int mode);
+        @FFMBooleanInt boolean GetSyncAttribKHR(MemorySegment __functionAddress, @FFMPointer long dpy, @FFMPointer long sync, int attribute, @FFMPointer long value);
+    }
 
     public static final int
         EGL_SYNC_STATUS_KHR             = 0x30F1,
@@ -39,17 +53,12 @@ public class KHRReusableSync {
 
     /** {@code EGLSyncKHR eglCreateSyncKHR(EGLDisplay dpy, EGLenum type, EGLint const * attrib_list)} */
     public static long neglCreateSyncKHR(long dpy, int type, long attrib_list) {
-        long __functionAddress = EGL.getCapabilities().eglCreateSyncKHR;
-        if (CHECKS) {
-            check(__functionAddress);
-            check(dpy);
-        }
-        return callPPP(dpy, type, attrib_list, __functionAddress);
+        var __functionAddress = EGL.getCapabilities().eglCreateSyncKHR;
+        return $.CreateSyncKHR(__functionAddress, dpy, type, attrib_list);
     }
 
     /** {@code EGLSyncKHR eglCreateSyncKHR(EGLDisplay dpy, EGLenum type, EGLint const * attrib_list)} */
-    @NativeType("EGLSyncKHR")
-    public static long eglCreateSyncKHR(@NativeType("EGLDisplay") long dpy, @NativeType("EGLenum") int type, @NativeType("EGLint const *") @Nullable IntBuffer attrib_list) {
+    public static @NativeType("EGLSyncKHR") long eglCreateSyncKHR(@NativeType("EGLDisplay") long dpy, @NativeType("EGLenum") int type, @Nullable @NativeType("EGLint const *") IntBuffer attrib_list) {
         if (CHECKS) {
             checkNTSafe(attrib_list, EGL10.EGL_NONE);
         }
@@ -59,90 +68,41 @@ public class KHRReusableSync {
     // --- [ eglDestroySyncKHR ] ---
 
     /** {@code EGLBoolean eglDestroySyncKHR(EGLDisplay dpy, EGLSyncKHR sync)} */
-    @NativeType("EGLBoolean")
-    public static boolean eglDestroySyncKHR(@NativeType("EGLDisplay") long dpy, @NativeType("EGLSyncKHR") long sync) {
-        long __functionAddress = EGL.getCapabilities().eglDestroySyncKHR;
-        if (CHECKS) {
-            check(__functionAddress);
-            check(dpy);
-            check(sync);
-        }
-        return callPPI(dpy, sync, __functionAddress) != 0;
+    public static @NativeType("EGLBoolean") boolean eglDestroySyncKHR(@NativeType("EGLDisplay") long dpy, @NativeType("EGLSyncKHR") long sync) {
+        var __functionAddress = EGL.getCapabilities().eglDestroySyncKHR;
+        return $.DestroySyncKHR(__functionAddress, dpy, sync);
     }
 
     // --- [ eglClientWaitSyncKHR ] ---
 
     /** {@code EGLint eglClientWaitSyncKHR(EGLDisplay dpy, EGLSyncKHR sync, EGLint flags, EGLTimeKHR timeout)} */
-    @NativeType("EGLint")
-    public static int eglClientWaitSyncKHR(@NativeType("EGLDisplay") long dpy, @NativeType("EGLSyncKHR") long sync, @NativeType("EGLint") int flags, @NativeType("EGLTimeKHR") long timeout) {
-        long __functionAddress = EGL.getCapabilities().eglClientWaitSyncKHR;
-        if (CHECKS) {
-            check(__functionAddress);
-            check(dpy);
-            check(sync);
-        }
-        return callPPJI(dpy, sync, flags, timeout, __functionAddress);
+    public static @NativeType("EGLint") int eglClientWaitSyncKHR(@NativeType("EGLDisplay") long dpy, @NativeType("EGLSyncKHR") long sync, @NativeType("EGLint") int flags, @NativeType("EGLTimeKHR") long timeout) {
+        var __functionAddress = EGL.getCapabilities().eglClientWaitSyncKHR;
+        return $.ClientWaitSyncKHR(__functionAddress, dpy, sync, flags, timeout);
     }
 
     // --- [ eglSignalSyncKHR ] ---
 
     /** {@code EGLBoolean eglSignalSyncKHR(EGLDisplay dpy, EGLSyncKHR sync, EGLenum mode)} */
-    @NativeType("EGLBoolean")
-    public static boolean eglSignalSyncKHR(@NativeType("EGLDisplay") long dpy, @NativeType("EGLSyncKHR") long sync, @NativeType("EGLenum") int mode) {
-        long __functionAddress = EGL.getCapabilities().eglSignalSyncKHR;
-        if (CHECKS) {
-            check(__functionAddress);
-            check(dpy);
-            check(sync);
-        }
-        return callPPI(dpy, sync, mode, __functionAddress) != 0;
+    public static @NativeType("EGLBoolean") boolean eglSignalSyncKHR(@NativeType("EGLDisplay") long dpy, @NativeType("EGLSyncKHR") long sync, @NativeType("EGLenum") int mode) {
+        var __functionAddress = EGL.getCapabilities().eglSignalSyncKHR;
+        return $.SignalSyncKHR(__functionAddress, dpy, sync, mode);
     }
 
     // --- [ eglGetSyncAttribKHR ] ---
 
     /** {@code EGLBoolean eglGetSyncAttribKHR(EGLDisplay dpy, EGLSyncKHR sync, EGLint attribute, EGLint * value)} */
     public static int neglGetSyncAttribKHR(long dpy, long sync, int attribute, long value) {
-        long __functionAddress = EGL.getCapabilities().eglGetSyncAttribKHR;
-        if (CHECKS) {
-            check(__functionAddress);
-            check(dpy);
-            check(sync);
-        }
-        return callPPPI(dpy, sync, attribute, value, __functionAddress);
+        var __functionAddress = EGL.getCapabilities().eglGetSyncAttribKHR;
+        return $.GetSyncAttribKHR(__functionAddress, dpy, sync, attribute, value) ? 1 : 0;
     }
 
     /** {@code EGLBoolean eglGetSyncAttribKHR(EGLDisplay dpy, EGLSyncKHR sync, EGLint attribute, EGLint * value)} */
-    @NativeType("EGLBoolean")
-    public static boolean eglGetSyncAttribKHR(@NativeType("EGLDisplay") long dpy, @NativeType("EGLSyncKHR") long sync, @NativeType("EGLint") int attribute, @NativeType("EGLint *") IntBuffer value) {
+    public static @NativeType("EGLBoolean") boolean eglGetSyncAttribKHR(@NativeType("EGLDisplay") long dpy, @NativeType("EGLSyncKHR") long sync, @NativeType("EGLint") int attribute, @NativeType("EGLint *") IntBuffer value) {
         if (CHECKS) {
             check(value, 1);
         }
         return neglGetSyncAttribKHR(dpy, sync, attribute, memAddress(value)) != 0;
-    }
-
-    /** {@code EGLSyncKHR eglCreateSyncKHR(EGLDisplay dpy, EGLenum type, EGLint const * attrib_list)} */
-    @NativeType("EGLSyncKHR")
-    public static long eglCreateSyncKHR(@NativeType("EGLDisplay") long dpy, @NativeType("EGLenum") int type, @NativeType("EGLint const *") int @Nullable [] attrib_list) {
-        long __functionAddress = EGL.getCapabilities().eglCreateSyncKHR;
-        if (CHECKS) {
-            check(__functionAddress);
-            check(dpy);
-            checkNTSafe(attrib_list, EGL10.EGL_NONE);
-        }
-        return callPPP(dpy, type, attrib_list, __functionAddress);
-    }
-
-    /** {@code EGLBoolean eglGetSyncAttribKHR(EGLDisplay dpy, EGLSyncKHR sync, EGLint attribute, EGLint * value)} */
-    @NativeType("EGLBoolean")
-    public static boolean eglGetSyncAttribKHR(@NativeType("EGLDisplay") long dpy, @NativeType("EGLSyncKHR") long sync, @NativeType("EGLint") int attribute, @NativeType("EGLint *") int[] value) {
-        long __functionAddress = EGL.getCapabilities().eglGetSyncAttribKHR;
-        if (CHECKS) {
-            check(__functionAddress);
-            check(dpy);
-            check(sync);
-            check(value, 1);
-        }
-        return callPPPI(dpy, sync, attribute, value, __functionAddress) != 0;
     }
 
 }

@@ -13,7 +13,6 @@ import org.lwjgl.*;
 import org.lwjgl.system.*;
 
 import static org.lwjgl.system.MemoryUtil.*;
-import static org.lwjgl.system.MemoryStack.*;
 
 /**
  * <pre>{@code
@@ -37,7 +36,7 @@ public class StdVideoVP9LoopFilterFlags extends Struct<StdVideoVP9LoopFilterFlag
         BITFIELD1;
 
     static {
-        Layout layout = __struct(
+        var layout = __struct(
             __member(4),
             __member(4)
         );
@@ -65,18 +64,17 @@ public class StdVideoVP9LoopFilterFlags extends Struct<StdVideoVP9LoopFilterFlag
      * <p>The created instance holds a strong reference to the container object.</p>
      */
     public StdVideoVP9LoopFilterFlags(ByteBuffer container) {
-        super(memAddress(container), __checkContainer(container, SIZEOF));
+        __checkContainer(container, SIZEOF);
+        super(memAddress(container), container);
     }
 
     @Override
     public int sizeof() { return SIZEOF; }
 
     /** @return the value of the {@code loop_filter_delta_enabled} field. */
-    @NativeType("uint32_t")
-    public boolean loop_filter_delta_enabled() { return nloop_filter_delta_enabled(address()) != 0; }
+    public @NativeType("uint32_t") boolean loop_filter_delta_enabled() { return nloop_filter_delta_enabled(address()) != 0; }
     /** @return the value of the {@code loop_filter_delta_update} field. */
-    @NativeType("uint32_t")
-    public boolean loop_filter_delta_update() { return nloop_filter_delta_update(address()) != 0; }
+    public @NativeType("uint32_t") boolean loop_filter_delta_update() { return nloop_filter_delta_update(address()) != 0; }
 
     /** Sets the specified value to the {@code loop_filter_delta_enabled} field. */
     public StdVideoVP9LoopFilterFlags loop_filter_delta_enabled(@NativeType("uint32_t") boolean value) { nloop_filter_delta_enabled(address(), value ? 1 : 0); return this; }
@@ -90,7 +88,6 @@ public class StdVideoVP9LoopFilterFlags extends Struct<StdVideoVP9LoopFilterFlag
     ) {
         loop_filter_delta_enabled(loop_filter_delta_enabled);
         loop_filter_delta_update(loop_filter_delta_update);
-
         return this;
     }
 
@@ -120,7 +117,7 @@ public class StdVideoVP9LoopFilterFlags extends Struct<StdVideoVP9LoopFilterFlag
 
     /** Returns a new {@code StdVideoVP9LoopFilterFlags} instance allocated with {@link BufferUtils}. */
     public static StdVideoVP9LoopFilterFlags create() {
-        ByteBuffer container = BufferUtils.createByteBuffer(SIZEOF);
+        var container = BufferUtils.createByteBuffer(SIZEOF);
         return new StdVideoVP9LoopFilterFlags(memAddress(container), container);
     }
 
@@ -158,7 +155,7 @@ public class StdVideoVP9LoopFilterFlags extends Struct<StdVideoVP9LoopFilterFlag
      * @param capacity the buffer capacity
      */
     public static StdVideoVP9LoopFilterFlags.Buffer create(int capacity) {
-        ByteBuffer container = __create(capacity, SIZEOF);
+        var container = __create(capacity, SIZEOF);
         return new Buffer(memAddress(container), container, -1, 0, capacity, capacity);
     }
 
@@ -218,9 +215,9 @@ public class StdVideoVP9LoopFilterFlags extends Struct<StdVideoVP9LoopFilterFlag
     // -----------------------------------
 
     static int nbitfield0(long struct) { return memGetInt(struct + StdVideoVP9LoopFilterFlags.BITFIELD0); }
-    /** Unsafe version of {@link #loop_filter_delta_enabled}. */
+    /** Unsafe version of {@link #loop_filter_delta_enabled() loop_filter_delta_enabled}. */
     public static int nloop_filter_delta_enabled(long struct) { return nbitfield0(struct) & 0x00_00_00_01; }
-    /** Unsafe version of {@link #loop_filter_delta_update}. */
+    /** Unsafe version of {@link #loop_filter_delta_update() loop_filter_delta_update}. */
     public static int nloop_filter_delta_update(long struct) { return (nbitfield0(struct) & 0x00_00_00_02) >>> 1; }
     static int nbitfield1(long struct) { return memGetInt(struct + StdVideoVP9LoopFilterFlags.BITFIELD1); }
     static int nreserved(long struct) { return nbitfield1(struct) & 0x3F_FF_FF_FF; }
@@ -277,11 +274,9 @@ public class StdVideoVP9LoopFilterFlags extends Struct<StdVideoVP9LoopFilterFlag
         }
 
         /** @return the value of the {@code loop_filter_delta_enabled} field. */
-        @NativeType("uint32_t")
-        public boolean loop_filter_delta_enabled() { return StdVideoVP9LoopFilterFlags.nloop_filter_delta_enabled(address()) != 0; }
+        public @NativeType("uint32_t") boolean loop_filter_delta_enabled() { return StdVideoVP9LoopFilterFlags.nloop_filter_delta_enabled(address()) != 0; }
         /** @return the value of the {@code loop_filter_delta_update} field. */
-        @NativeType("uint32_t")
-        public boolean loop_filter_delta_update() { return StdVideoVP9LoopFilterFlags.nloop_filter_delta_update(address()) != 0; }
+        public @NativeType("uint32_t") boolean loop_filter_delta_update() { return StdVideoVP9LoopFilterFlags.nloop_filter_delta_update(address()) != 0; }
 
         /** Sets the specified value to the {@code loop_filter_delta_enabled} field. */
         public StdVideoVP9LoopFilterFlags.Buffer loop_filter_delta_enabled(@NativeType("uint32_t") boolean value) { StdVideoVP9LoopFilterFlags.nloop_filter_delta_enabled(address(), value ? 1 : 0); return this; }

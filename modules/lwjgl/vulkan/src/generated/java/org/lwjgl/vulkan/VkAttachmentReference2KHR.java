@@ -13,7 +13,6 @@ import org.lwjgl.*;
 import org.lwjgl.system.*;
 
 import static org.lwjgl.system.MemoryUtil.*;
-import static org.lwjgl.system.MemoryStack.*;
 
 /**
  * <pre>{@code
@@ -79,7 +78,6 @@ public class VkAttachmentReference2KHR extends VkAttachmentReference2 {
         attachment(attachment);
         layout(layout);
         aspectMask(aspectMask);
-
         return this;
     }
 
@@ -109,7 +107,7 @@ public class VkAttachmentReference2KHR extends VkAttachmentReference2 {
 
     /** Returns a new {@code VkAttachmentReference2KHR} instance allocated with {@link BufferUtils}. */
     public static VkAttachmentReference2KHR create() {
-        ByteBuffer container = BufferUtils.createByteBuffer(SIZEOF);
+        var container = BufferUtils.createByteBuffer(SIZEOF);
         return new VkAttachmentReference2KHR(memAddress(container), container);
     }
 
@@ -147,7 +145,7 @@ public class VkAttachmentReference2KHR extends VkAttachmentReference2 {
      * @param capacity the buffer capacity
      */
     public static VkAttachmentReference2KHR.Buffer create(int capacity) {
-        ByteBuffer container = __create(capacity, SIZEOF);
+        var container = __create(capacity, SIZEOF);
         return new Buffer(memAddress(container), container, -1, 0, capacity, capacity);
     }
 

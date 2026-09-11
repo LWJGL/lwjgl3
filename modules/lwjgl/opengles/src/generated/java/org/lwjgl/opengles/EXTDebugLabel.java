@@ -10,7 +10,6 @@ import java.nio.*;
 import org.lwjgl.system.*;
 
 import static org.lwjgl.system.Checks.*;
-import static org.lwjgl.system.JNI.*;
 import static org.lwjgl.system.MemoryStack.*;
 import static org.lwjgl.system.MemoryUtil.*;
 
@@ -42,10 +41,11 @@ public class EXTDebugLabel {
 
     /** {@code void glLabelObjectEXT(GLenum type, GLuint object, GLsizei length, GLchar const * label)} */
     public static void glLabelObjectEXT(@NativeType("GLenum") int type, @NativeType("GLuint") int object, @NativeType("GLchar const *") CharSequence label) {
-        MemoryStack stack = stackGet(); int stackPointer = stack.getPointer();
+        var stack = stackGet();
+        var stackPointer = stack.getPointer();
         try {
-            int labelEncodedLength = stack.nUTF8(label, false);
-            long labelEncoded = stack.getPointerAddress();
+            var labelEncodedLength = stack.nUTF8(label, false);
+            var labelEncoded = stack.getPointerAddress();
             nglLabelObjectEXT(type, object, labelEncodedLength, labelEncoded);
         } finally {
             stack.setPointer(stackPointer);
@@ -66,27 +66,17 @@ public class EXTDebugLabel {
     }
 
     /** {@code void glGetObjectLabelEXT(GLenum type, GLuint object, GLsizei bufSize, GLsizei * length, GLchar * label)} */
-    @NativeType("void")
-    public static String glGetObjectLabelEXT(@NativeType("GLenum") int type, @NativeType("GLuint") int object, @NativeType("GLsizei") int bufSize) {
-        MemoryStack stack = stackGet(); int stackPointer = stack.getPointer();
+    public static @NativeType("void") String glGetObjectLabelEXT(@NativeType("GLenum") int type, @NativeType("GLuint") int object, @NativeType("GLsizei") int bufSize) {
+        var stack = stackGet();
+        var stackPointer = stack.getPointer();
         try {
-            IntBuffer length = stack.ints(0);
-            ByteBuffer label = stack.malloc(bufSize);
+            var length = stack.ints(0);
+            var label = stack.malloc(bufSize);
             nglGetObjectLabelEXT(type, object, bufSize, memAddress(length), memAddress(label));
             return memUTF8(label, length.get(0));
         } finally {
             stack.setPointer(stackPointer);
         }
-    }
-
-    /** {@code void glGetObjectLabelEXT(GLenum type, GLuint object, GLsizei bufSize, GLsizei * length, GLchar * label)} */
-    public static void glGetObjectLabelEXT(@NativeType("GLenum") int type, @NativeType("GLuint") int object, @NativeType("GLsizei *") int[] length, @NativeType("GLchar *") ByteBuffer label) {
-        long __functionAddress = GLES.getICD().glGetObjectLabelEXT;
-        if (CHECKS) {
-            check(__functionAddress);
-            check(length, 1);
-        }
-        callPPV(type, object, label.remaining(), length, memAddress(label), __functionAddress);
     }
 
 }

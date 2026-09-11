@@ -13,7 +13,6 @@ import org.lwjgl.*;
 import org.lwjgl.system.*;
 
 import static org.lwjgl.system.MemoryUtil.*;
-import static org.lwjgl.system.MemoryStack.*;
 
 /**
  * <pre>{@code
@@ -38,7 +37,7 @@ public class VkQueueFamilyCheckpointProperties2NV extends Struct<VkQueueFamilyCh
         CHECKPOINTEXECUTIONSTAGEMASK;
 
     static {
-        Layout layout = __struct(
+        var layout = __struct(
             __member(4),
             __member(POINTER_SIZE),
             __member(8)
@@ -68,21 +67,19 @@ public class VkQueueFamilyCheckpointProperties2NV extends Struct<VkQueueFamilyCh
      * <p>The created instance holds a strong reference to the container object.</p>
      */
     public VkQueueFamilyCheckpointProperties2NV(ByteBuffer container) {
-        super(memAddress(container), __checkContainer(container, SIZEOF));
+        __checkContainer(container, SIZEOF);
+        super(memAddress(container), container);
     }
 
     @Override
     public int sizeof() { return SIZEOF; }
 
     /** @return the value of the {@code sType} field. */
-    @NativeType("VkStructureType")
-    public int sType() { return nsType(address()); }
+    public @NativeType("VkStructureType") int sType() { return nsType(address()); }
     /** @return the value of the {@code pNext} field. */
-    @NativeType("void *")
-    public long pNext() { return npNext(address()); }
+    public @NativeType("void *") long pNext() { return npNext(address()); }
     /** @return the value of the {@code checkpointExecutionStageMask} field. */
-    @NativeType("VkPipelineStageFlags2")
-    public long checkpointExecutionStageMask() { return ncheckpointExecutionStageMask(address()); }
+    public @NativeType("VkPipelineStageFlags2") long checkpointExecutionStageMask() { return ncheckpointExecutionStageMask(address()); }
 
     /** Sets the specified value to the {@code sType} field. */
     public VkQueueFamilyCheckpointProperties2NV sType(@NativeType("VkStructureType") int value) { nsType(address(), value); return this; }
@@ -98,7 +95,6 @@ public class VkQueueFamilyCheckpointProperties2NV extends Struct<VkQueueFamilyCh
     ) {
         sType(sType);
         pNext(pNext);
-
         return this;
     }
 
@@ -128,7 +124,7 @@ public class VkQueueFamilyCheckpointProperties2NV extends Struct<VkQueueFamilyCh
 
     /** Returns a new {@code VkQueueFamilyCheckpointProperties2NV} instance allocated with {@link BufferUtils}. */
     public static VkQueueFamilyCheckpointProperties2NV create() {
-        ByteBuffer container = BufferUtils.createByteBuffer(SIZEOF);
+        var container = BufferUtils.createByteBuffer(SIZEOF);
         return new VkQueueFamilyCheckpointProperties2NV(memAddress(container), container);
     }
 
@@ -166,7 +162,7 @@ public class VkQueueFamilyCheckpointProperties2NV extends Struct<VkQueueFamilyCh
      * @param capacity the buffer capacity
      */
     public static VkQueueFamilyCheckpointProperties2NV.Buffer create(int capacity) {
-        ByteBuffer container = __create(capacity, SIZEOF);
+        var container = __create(capacity, SIZEOF);
         return new Buffer(memAddress(container), container, -1, 0, capacity, capacity);
     }
 
@@ -225,11 +221,11 @@ public class VkQueueFamilyCheckpointProperties2NV extends Struct<VkQueueFamilyCh
 
     // -----------------------------------
 
-    /** Unsafe version of {@link #sType}. */
+    /** Unsafe version of {@link #sType() sType}. */
     public static int nsType(long struct) { return memGetInt(struct + VkQueueFamilyCheckpointProperties2NV.STYPE); }
-    /** Unsafe version of {@link #pNext}. */
+    /** Unsafe version of {@link #pNext() pNext}. */
     public static long npNext(long struct) { return memGetAddress(struct + VkQueueFamilyCheckpointProperties2NV.PNEXT); }
-    /** Unsafe version of {@link #checkpointExecutionStageMask}. */
+    /** Unsafe version of {@link #checkpointExecutionStageMask() checkpointExecutionStageMask}. */
     public static long ncheckpointExecutionStageMask(long struct) { return memGetLong(struct + VkQueueFamilyCheckpointProperties2NV.CHECKPOINTEXECUTIONSTAGEMASK); }
 
     /** Unsafe version of {@link #sType(int) sType}. */
@@ -281,14 +277,11 @@ public class VkQueueFamilyCheckpointProperties2NV extends Struct<VkQueueFamilyCh
         }
 
         /** @return the value of the {@code sType} field. */
-        @NativeType("VkStructureType")
-        public int sType() { return VkQueueFamilyCheckpointProperties2NV.nsType(address()); }
+        public @NativeType("VkStructureType") int sType() { return VkQueueFamilyCheckpointProperties2NV.nsType(address()); }
         /** @return the value of the {@code pNext} field. */
-        @NativeType("void *")
-        public long pNext() { return VkQueueFamilyCheckpointProperties2NV.npNext(address()); }
+        public @NativeType("void *") long pNext() { return VkQueueFamilyCheckpointProperties2NV.npNext(address()); }
         /** @return the value of the {@code checkpointExecutionStageMask} field. */
-        @NativeType("VkPipelineStageFlags2")
-        public long checkpointExecutionStageMask() { return VkQueueFamilyCheckpointProperties2NV.ncheckpointExecutionStageMask(address()); }
+        public @NativeType("VkPipelineStageFlags2") long checkpointExecutionStageMask() { return VkQueueFamilyCheckpointProperties2NV.ncheckpointExecutionStageMask(address()); }
 
         /** Sets the specified value to the {@code sType} field. */
         public VkQueueFamilyCheckpointProperties2NV.Buffer sType(@NativeType("VkStructureType") int value) { VkQueueFamilyCheckpointProperties2NV.nsType(address(), value); return this; }

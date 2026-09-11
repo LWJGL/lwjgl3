@@ -36,16 +36,14 @@ public class EXTMapBufferRange {
     public static native long nglMapBufferRangeEXT(int target, long offset, long length, int access);
 
     /** {@code void * glMapBufferRangeEXT(GLenum target, GLintptr offset, GLsizeiptr length, GLbitfield access)} */
-    @NativeType("void *")
-    public static @Nullable ByteBuffer glMapBufferRangeEXT(@NativeType("GLenum") int target, @NativeType("GLintptr") long offset, @NativeType("GLsizeiptr") long length, @NativeType("GLbitfield") int access) {
-        long __result = nglMapBufferRangeEXT(target, offset, length, access);
+    public static @Nullable @NativeType("void *") ByteBuffer glMapBufferRangeEXT(@NativeType("GLenum") int target, @NativeType("GLintptr") long offset, @NativeType("GLsizeiptr") long length, @NativeType("GLbitfield") int access) {
+        var __result = nglMapBufferRangeEXT(target, offset, length, access);
         return memByteBufferSafe(__result, (int)length);
     }
 
     /** {@code void * glMapBufferRangeEXT(GLenum target, GLintptr offset, GLsizeiptr length, GLbitfield access)} */
-    @NativeType("void *")
-    public static @Nullable ByteBuffer glMapBufferRangeEXT(@NativeType("GLenum") int target, @NativeType("GLintptr") long offset, @NativeType("GLsizeiptr") long length, @NativeType("GLbitfield") int access, @Nullable ByteBuffer old_buffer) {
-        long __result = nglMapBufferRangeEXT(target, offset, length, access);
+    public static @Nullable @NativeType("void *") ByteBuffer glMapBufferRangeEXT(@NativeType("GLenum") int target, @NativeType("GLintptr") long offset, @NativeType("GLsizeiptr") long length, @NativeType("GLbitfield") int access, @Nullable ByteBuffer old_buffer) {
+        var __result = nglMapBufferRangeEXT(target, offset, length, access);
         return apiGetMappedBuffer(old_buffer, __result, (int)length);
     }
 

@@ -13,7 +13,6 @@ import org.lwjgl.*;
 import org.lwjgl.system.*;
 
 import static org.lwjgl.system.MemoryUtil.*;
-import static org.lwjgl.system.MemoryStack.*;
 
 /**
  * <pre><code>
@@ -40,7 +39,7 @@ public class StdVideoH265ProfileTierLevel extends Struct<StdVideoH265ProfileTier
     static {
         StdVideoH265ProfileTierLevelFlags.createSafe(NULL);
 
-        Layout layout = __struct(
+        var layout = __struct(
             __member(StdVideoH265ProfileTierLevelFlags.SIZEOF, StdVideoH265ProfileTierLevelFlags.ALIGNOF),
             __member(4),
             __member(4)
@@ -70,7 +69,8 @@ public class StdVideoH265ProfileTierLevel extends Struct<StdVideoH265ProfileTier
      * <p>The created instance holds a strong reference to the container object.</p>
      */
     public StdVideoH265ProfileTierLevel(ByteBuffer container) {
-        super(memAddress(container), __checkContainer(container, SIZEOF));
+        __checkContainer(container, SIZEOF);
+        super(memAddress(container), container);
     }
 
     @Override
@@ -79,11 +79,9 @@ public class StdVideoH265ProfileTierLevel extends Struct<StdVideoH265ProfileTier
     /** @return a {@link StdVideoH265ProfileTierLevelFlags} view of the {@code flags} field. */
     public StdVideoH265ProfileTierLevelFlags flags() { return nflags(address()); }
     /** @return the value of the {@code general_profile_idc} field. */
-    @NativeType("StdVideoH265ProfileIdc")
-    public int general_profile_idc() { return ngeneral_profile_idc(address()); }
+    public @NativeType("StdVideoH265ProfileIdc") int general_profile_idc() { return ngeneral_profile_idc(address()); }
     /** @return the value of the {@code general_level_idc} field. */
-    @NativeType("StdVideoH265LevelIdc")
-    public int general_level_idc() { return ngeneral_level_idc(address()); }
+    public @NativeType("StdVideoH265LevelIdc") int general_level_idc() { return ngeneral_level_idc(address()); }
 
     /** Copies the specified {@link StdVideoH265ProfileTierLevelFlags} to the {@code flags} field. */
     public StdVideoH265ProfileTierLevel flags(StdVideoH265ProfileTierLevelFlags value) { nflags(address(), value); return this; }
@@ -103,7 +101,6 @@ public class StdVideoH265ProfileTierLevel extends Struct<StdVideoH265ProfileTier
         flags(flags);
         general_profile_idc(general_profile_idc);
         general_level_idc(general_level_idc);
-
         return this;
     }
 
@@ -133,7 +130,7 @@ public class StdVideoH265ProfileTierLevel extends Struct<StdVideoH265ProfileTier
 
     /** Returns a new {@code StdVideoH265ProfileTierLevel} instance allocated with {@link BufferUtils}. */
     public static StdVideoH265ProfileTierLevel create() {
-        ByteBuffer container = BufferUtils.createByteBuffer(SIZEOF);
+        var container = BufferUtils.createByteBuffer(SIZEOF);
         return new StdVideoH265ProfileTierLevel(memAddress(container), container);
     }
 
@@ -171,7 +168,7 @@ public class StdVideoH265ProfileTierLevel extends Struct<StdVideoH265ProfileTier
      * @param capacity the buffer capacity
      */
     public static StdVideoH265ProfileTierLevel.Buffer create(int capacity) {
-        ByteBuffer container = __create(capacity, SIZEOF);
+        var container = __create(capacity, SIZEOF);
         return new Buffer(memAddress(container), container, -1, 0, capacity, capacity);
     }
 
@@ -230,11 +227,11 @@ public class StdVideoH265ProfileTierLevel extends Struct<StdVideoH265ProfileTier
 
     // -----------------------------------
 
-    /** Unsafe version of {@link #flags}. */
+    /** Unsafe version of {@link #flags() flags}. */
     public static StdVideoH265ProfileTierLevelFlags nflags(long struct) { return StdVideoH265ProfileTierLevelFlags.create(struct + StdVideoH265ProfileTierLevel.FLAGS); }
-    /** Unsafe version of {@link #general_profile_idc}. */
+    /** Unsafe version of {@link #general_profile_idc() general_profile_idc}. */
     public static int ngeneral_profile_idc(long struct) { return memGetInt(struct + StdVideoH265ProfileTierLevel.GENERAL_PROFILE_IDC); }
-    /** Unsafe version of {@link #general_level_idc}. */
+    /** Unsafe version of {@link #general_level_idc() general_level_idc}. */
     public static int ngeneral_level_idc(long struct) { return memGetInt(struct + StdVideoH265ProfileTierLevel.GENERAL_LEVEL_IDC); }
 
     /** Unsafe version of {@link #flags(StdVideoH265ProfileTierLevelFlags) flags}. */
@@ -290,11 +287,9 @@ public class StdVideoH265ProfileTierLevel extends Struct<StdVideoH265ProfileTier
         /** @return a {@link StdVideoH265ProfileTierLevelFlags} view of the {@code flags} field. */
         public StdVideoH265ProfileTierLevelFlags flags() { return StdVideoH265ProfileTierLevel.nflags(address()); }
         /** @return the value of the {@code general_profile_idc} field. */
-        @NativeType("StdVideoH265ProfileIdc")
-        public int general_profile_idc() { return StdVideoH265ProfileTierLevel.ngeneral_profile_idc(address()); }
+        public @NativeType("StdVideoH265ProfileIdc") int general_profile_idc() { return StdVideoH265ProfileTierLevel.ngeneral_profile_idc(address()); }
         /** @return the value of the {@code general_level_idc} field. */
-        @NativeType("StdVideoH265LevelIdc")
-        public int general_level_idc() { return StdVideoH265ProfileTierLevel.ngeneral_level_idc(address()); }
+        public @NativeType("StdVideoH265LevelIdc") int general_level_idc() { return StdVideoH265ProfileTierLevel.ngeneral_level_idc(address()); }
 
         /** Copies the specified {@link StdVideoH265ProfileTierLevelFlags} to the {@code flags} field. */
         public StdVideoH265ProfileTierLevel.Buffer flags(StdVideoH265ProfileTierLevelFlags value) { StdVideoH265ProfileTierLevel.nflags(address(), value); return this; }

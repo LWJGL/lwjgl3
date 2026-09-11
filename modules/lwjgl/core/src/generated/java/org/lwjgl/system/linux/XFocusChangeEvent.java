@@ -14,7 +14,6 @@ import org.lwjgl.system.*;
 
 import static org.lwjgl.system.Checks.*;
 import static org.lwjgl.system.MemoryUtil.*;
-import static org.lwjgl.system.MemoryStack.*;
 
 /**
  * <pre>{@code
@@ -47,7 +46,7 @@ public class XFocusChangeEvent extends Struct<XFocusChangeEvent> implements Nati
         DETAIL;
 
     static {
-        Layout layout = __struct(
+        var layout = __struct(
             __member(4),
             __member(CLONG_SIZE),
             __member(4),
@@ -85,7 +84,8 @@ public class XFocusChangeEvent extends Struct<XFocusChangeEvent> implements Nati
      * <p>The created instance holds a strong reference to the container object.</p>
      */
     public XFocusChangeEvent(ByteBuffer container) {
-        super(memAddress(container), __checkContainer(container, SIZEOF));
+        __checkContainer(container, SIZEOF);
+        super(memAddress(container), container);
     }
 
     @Override
@@ -94,17 +94,13 @@ public class XFocusChangeEvent extends Struct<XFocusChangeEvent> implements Nati
     /** @return the value of the {@code type} field. */
     public int type() { return ntype(address()); }
     /** @return the value of the {@code serial} field. */
-    @NativeType("unsigned long")
-    public long serial() { return nserial(address()); }
+    public @NativeType("unsigned long") long serial() { return nserial(address()); }
     /** @return the value of the {@code send_event} field. */
-    @NativeType("Bool")
-    public boolean send_event() { return nsend_event(address()) != 0; }
+    public @NativeType("Bool") boolean send_event() { return nsend_event(address()) != 0; }
     /** @return the value of the {@code display} field. */
-    @NativeType("Display *")
-    public long display() { return ndisplay(address()); }
+    public @NativeType("Display *") long display() { return ndisplay(address()); }
     /** @return the value of the {@code window} field. */
-    @NativeType("Window")
-    public long window() { return nwindow(address()); }
+    public @NativeType("Window") long window() { return nwindow(address()); }
     /** @return the value of the {@code mode} field. */
     public int mode() { return nmode(address()); }
     /** @return the value of the {@code detail} field. */
@@ -142,7 +138,6 @@ public class XFocusChangeEvent extends Struct<XFocusChangeEvent> implements Nati
         window(window);
         mode(mode);
         detail(detail);
-
         return this;
     }
 
@@ -172,7 +167,7 @@ public class XFocusChangeEvent extends Struct<XFocusChangeEvent> implements Nati
 
     /** Returns a new {@code XFocusChangeEvent} instance allocated with {@link BufferUtils}. */
     public static XFocusChangeEvent create() {
-        ByteBuffer container = BufferUtils.createByteBuffer(SIZEOF);
+        var container = BufferUtils.createByteBuffer(SIZEOF);
         return new XFocusChangeEvent(memAddress(container), container);
     }
 
@@ -210,7 +205,7 @@ public class XFocusChangeEvent extends Struct<XFocusChangeEvent> implements Nati
      * @param capacity the buffer capacity
      */
     public static XFocusChangeEvent.Buffer create(int capacity) {
-        ByteBuffer container = __create(capacity, SIZEOF);
+        var container = __create(capacity, SIZEOF);
         return new Buffer(memAddress(container), container, -1, 0, capacity, capacity);
     }
 
@@ -269,19 +264,19 @@ public class XFocusChangeEvent extends Struct<XFocusChangeEvent> implements Nati
 
     // -----------------------------------
 
-    /** Unsafe version of {@link #type}. */
+    /** Unsafe version of {@link #type() type}. */
     public static int ntype(long struct) { return memGetInt(struct + XFocusChangeEvent.TYPE); }
-    /** Unsafe version of {@link #serial}. */
-    public static long nserial(long struct) { return memGetCLong(struct + XFocusChangeEvent.SERIAL); }
-    /** Unsafe version of {@link #send_event}. */
+    /** Unsafe version of {@link #serial() serial}. */
+    public static long nserial(long struct) { return memGetCULong(struct + XFocusChangeEvent.SERIAL); }
+    /** Unsafe version of {@link #send_event() send_event}. */
     public static int nsend_event(long struct) { return memGetInt(struct + XFocusChangeEvent.SEND_EVENT); }
-    /** Unsafe version of {@link #display}. */
+    /** Unsafe version of {@link #display() display}. */
     public static long ndisplay(long struct) { return memGetAddress(struct + XFocusChangeEvent.DISPLAY); }
-    /** Unsafe version of {@link #window}. */
-    public static long nwindow(long struct) { return memGetCLong(struct + XFocusChangeEvent.WINDOW); }
-    /** Unsafe version of {@link #mode}. */
+    /** Unsafe version of {@link #window() window}. */
+    public static long nwindow(long struct) { return memGetCULong(struct + XFocusChangeEvent.WINDOW); }
+    /** Unsafe version of {@link #mode() mode}. */
     public static int nmode(long struct) { return memGetInt(struct + XFocusChangeEvent.MODE); }
-    /** Unsafe version of {@link #detail}. */
+    /** Unsafe version of {@link #detail() detail}. */
     public static int ndetail(long struct) { return memGetInt(struct + XFocusChangeEvent.DETAIL); }
 
     /** Unsafe version of {@link #type(int) type}. */
@@ -354,17 +349,13 @@ public class XFocusChangeEvent extends Struct<XFocusChangeEvent> implements Nati
         /** @return the value of the {@code type} field. */
         public int type() { return XFocusChangeEvent.ntype(address()); }
         /** @return the value of the {@code serial} field. */
-        @NativeType("unsigned long")
-        public long serial() { return XFocusChangeEvent.nserial(address()); }
+        public @NativeType("unsigned long") long serial() { return XFocusChangeEvent.nserial(address()); }
         /** @return the value of the {@code send_event} field. */
-        @NativeType("Bool")
-        public boolean send_event() { return XFocusChangeEvent.nsend_event(address()) != 0; }
+        public @NativeType("Bool") boolean send_event() { return XFocusChangeEvent.nsend_event(address()) != 0; }
         /** @return the value of the {@code display} field. */
-        @NativeType("Display *")
-        public long display() { return XFocusChangeEvent.ndisplay(address()); }
+        public @NativeType("Display *") long display() { return XFocusChangeEvent.ndisplay(address()); }
         /** @return the value of the {@code window} field. */
-        @NativeType("Window")
-        public long window() { return XFocusChangeEvent.nwindow(address()); }
+        public @NativeType("Window") long window() { return XFocusChangeEvent.nwindow(address()); }
         /** @return the value of the {@code mode} field. */
         public int mode() { return XFocusChangeEvent.nmode(address()); }
         /** @return the value of the {@code detail} field. */

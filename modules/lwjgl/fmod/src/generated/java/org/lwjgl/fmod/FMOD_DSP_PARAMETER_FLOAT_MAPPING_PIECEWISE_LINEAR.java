@@ -14,7 +14,6 @@ import org.lwjgl.system.*;
 
 import static org.lwjgl.system.Checks.*;
 import static org.lwjgl.system.MemoryUtil.*;
-import static org.lwjgl.system.MemoryStack.*;
 
 /**
  * <pre>{@code
@@ -39,7 +38,7 @@ public class FMOD_DSP_PARAMETER_FLOAT_MAPPING_PIECEWISE_LINEAR extends Struct<FM
         POINTPOSITIONS;
 
     static {
-        Layout layout = __struct(
+        var layout = __struct(
             __member(4),
             __member(POINTER_SIZE),
             __member(POINTER_SIZE)
@@ -69,7 +68,8 @@ public class FMOD_DSP_PARAMETER_FLOAT_MAPPING_PIECEWISE_LINEAR extends Struct<FM
      * <p>The created instance holds a strong reference to the container object.</p>
      */
     public FMOD_DSP_PARAMETER_FLOAT_MAPPING_PIECEWISE_LINEAR(ByteBuffer container) {
-        super(memAddress(container), __checkContainer(container, SIZEOF));
+        __checkContainer(container, SIZEOF);
+        super(memAddress(container), container);
     }
 
     @Override
@@ -78,11 +78,9 @@ public class FMOD_DSP_PARAMETER_FLOAT_MAPPING_PIECEWISE_LINEAR extends Struct<FM
     /** @return the value of the {@code numpoints} field. */
     public int numpoints() { return nnumpoints(address()); }
     /** @return a {@link FloatBuffer} view of the data pointed to by the {@code pointparamvalues} field. */
-    @NativeType("float *")
-    public FloatBuffer pointparamvalues() { return npointparamvalues(address()); }
+    public @NativeType("float *") FloatBuffer pointparamvalues() { return npointparamvalues(address()); }
     /** @return a {@link FloatBuffer} view of the data pointed to by the {@code pointpositions} field. */
-    @NativeType("float *")
-    public @Nullable FloatBuffer pointpositions() { return npointpositions(address()); }
+    public @Nullable @NativeType("float *") FloatBuffer pointpositions() { return npointpositions(address()); }
 
     /** Sets the specified value to the {@code numpoints} field. */
     public FMOD_DSP_PARAMETER_FLOAT_MAPPING_PIECEWISE_LINEAR numpoints(int value) { nnumpoints(address(), value); return this; }
@@ -100,7 +98,6 @@ public class FMOD_DSP_PARAMETER_FLOAT_MAPPING_PIECEWISE_LINEAR extends Struct<FM
         numpoints(numpoints);
         pointparamvalues(pointparamvalues);
         pointpositions(pointpositions);
-
         return this;
     }
 
@@ -130,7 +127,7 @@ public class FMOD_DSP_PARAMETER_FLOAT_MAPPING_PIECEWISE_LINEAR extends Struct<FM
 
     /** Returns a new {@code FMOD_DSP_PARAMETER_FLOAT_MAPPING_PIECEWISE_LINEAR} instance allocated with {@link BufferUtils}. */
     public static FMOD_DSP_PARAMETER_FLOAT_MAPPING_PIECEWISE_LINEAR create() {
-        ByteBuffer container = BufferUtils.createByteBuffer(SIZEOF);
+        var container = BufferUtils.createByteBuffer(SIZEOF);
         return new FMOD_DSP_PARAMETER_FLOAT_MAPPING_PIECEWISE_LINEAR(memAddress(container), container);
     }
 
@@ -168,7 +165,7 @@ public class FMOD_DSP_PARAMETER_FLOAT_MAPPING_PIECEWISE_LINEAR extends Struct<FM
      * @param capacity the buffer capacity
      */
     public static FMOD_DSP_PARAMETER_FLOAT_MAPPING_PIECEWISE_LINEAR.Buffer create(int capacity) {
-        ByteBuffer container = __create(capacity, SIZEOF);
+        var container = __create(capacity, SIZEOF);
         return new Buffer(memAddress(container), container, -1, 0, capacity, capacity);
     }
 
@@ -227,7 +224,7 @@ public class FMOD_DSP_PARAMETER_FLOAT_MAPPING_PIECEWISE_LINEAR extends Struct<FM
 
     // -----------------------------------
 
-    /** Unsafe version of {@link #numpoints}. */
+    /** Unsafe version of {@link #numpoints() numpoints}. */
     public static int nnumpoints(long struct) { return memGetInt(struct + FMOD_DSP_PARAMETER_FLOAT_MAPPING_PIECEWISE_LINEAR.NUMPOINTS); }
     /** Unsafe version of {@link #pointparamvalues() pointparamvalues}. */
     public static FloatBuffer npointparamvalues(long struct) { return memFloatBuffer(memGetAddress(struct + FMOD_DSP_PARAMETER_FLOAT_MAPPING_PIECEWISE_LINEAR.POINTPARAMVALUES), nnumpoints(struct)); }
@@ -296,11 +293,9 @@ public class FMOD_DSP_PARAMETER_FLOAT_MAPPING_PIECEWISE_LINEAR extends Struct<FM
         /** @return the value of the {@code numpoints} field. */
         public int numpoints() { return FMOD_DSP_PARAMETER_FLOAT_MAPPING_PIECEWISE_LINEAR.nnumpoints(address()); }
         /** @return a {@link FloatBuffer} view of the data pointed to by the {@code pointparamvalues} field. */
-        @NativeType("float *")
-        public FloatBuffer pointparamvalues() { return FMOD_DSP_PARAMETER_FLOAT_MAPPING_PIECEWISE_LINEAR.npointparamvalues(address()); }
+        public @NativeType("float *") FloatBuffer pointparamvalues() { return FMOD_DSP_PARAMETER_FLOAT_MAPPING_PIECEWISE_LINEAR.npointparamvalues(address()); }
         /** @return a {@link FloatBuffer} view of the data pointed to by the {@code pointpositions} field. */
-        @NativeType("float *")
-        public @Nullable FloatBuffer pointpositions() { return FMOD_DSP_PARAMETER_FLOAT_MAPPING_PIECEWISE_LINEAR.npointpositions(address()); }
+        public @Nullable @NativeType("float *") FloatBuffer pointpositions() { return FMOD_DSP_PARAMETER_FLOAT_MAPPING_PIECEWISE_LINEAR.npointpositions(address()); }
 
         /** Sets the specified value to the {@code numpoints} field. */
         public FMOD_DSP_PARAMETER_FLOAT_MAPPING_PIECEWISE_LINEAR.Buffer numpoints(int value) { FMOD_DSP_PARAMETER_FLOAT_MAPPING_PIECEWISE_LINEAR.nnumpoints(address(), value); return this; }

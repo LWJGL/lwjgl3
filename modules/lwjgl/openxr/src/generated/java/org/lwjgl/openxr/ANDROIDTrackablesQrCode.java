@@ -5,12 +5,23 @@
  */
 package org.lwjgl.openxr;
 
+import java.lang.foreign.*;
+
 import org.lwjgl.system.*;
+import org.lwjgl.system.ffm.*;
 
 import static org.lwjgl.system.Checks.*;
-import static org.lwjgl.system.JNI.*;
+import static org.lwjgl.system.ffm.FFM.*;
 
 public class ANDROIDTrackablesQrCode {
+
+    public static final Binding $ = ffmGenerate(Binding.class, XR.LIBRARY_CONFIG);
+
+    @FFMFunctionAddress
+    @FFMPrefix("xr")
+    public interface Binding {
+        int GetTrackableQrCodeANDROID(MemorySegment __functionAddress, @FFMPointer long tracker, @FFMPointer long getInfo, @FFMPointer long qrCodeOutput);
+    }
 
     public static final int XR_ANDROID_trackables_qr_code_SPEC_VERSION = 1;
 
@@ -35,17 +46,15 @@ public class ANDROIDTrackablesQrCode {
 
     /** {@code XrResult xrGetTrackableQrCodeANDROID(XrTrackableTrackerANDROID tracker, XrTrackableGetInfoANDROID const * getInfo, XrTrackableQrCodeANDROID * qrCodeOutput)} */
     public static int nxrGetTrackableQrCodeANDROID(XrTrackableTrackerANDROID tracker, long getInfo, long qrCodeOutput) {
-        long __functionAddress = tracker.getCapabilities().xrGetTrackableQrCodeANDROID;
+        var __functionAddress = tracker.capabilities().xrGetTrackableQrCodeANDROID;
         if (CHECKS) {
-            check(__functionAddress);
             XrTrackableGetInfoANDROID.validate(getInfo);
         }
-        return callPPPI(tracker.address(), getInfo, qrCodeOutput, __functionAddress);
+        return $.GetTrackableQrCodeANDROID(__functionAddress, tracker.address(), getInfo, qrCodeOutput);
     }
 
     /** {@code XrResult xrGetTrackableQrCodeANDROID(XrTrackableTrackerANDROID tracker, XrTrackableGetInfoANDROID const * getInfo, XrTrackableQrCodeANDROID * qrCodeOutput)} */
-    @NativeType("XrResult")
-    public static int xrGetTrackableQrCodeANDROID(XrTrackableTrackerANDROID tracker, @NativeType("XrTrackableGetInfoANDROID const *") XrTrackableGetInfoANDROID getInfo, @NativeType("XrTrackableQrCodeANDROID *") XrTrackableQrCodeANDROID qrCodeOutput) {
+    public static @NativeType("XrResult") int xrGetTrackableQrCodeANDROID(XrTrackableTrackerANDROID tracker, @NativeType("XrTrackableGetInfoANDROID const *") XrTrackableGetInfoANDROID getInfo, @NativeType("XrTrackableQrCodeANDROID *") XrTrackableQrCodeANDROID qrCodeOutput) {
         return nxrGetTrackableQrCodeANDROID(tracker, getInfo.address(), qrCodeOutput.address());
     }
 

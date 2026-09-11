@@ -13,7 +13,6 @@ import org.lwjgl.*;
 import org.lwjgl.system.*;
 
 import static org.lwjgl.system.MemoryUtil.*;
-import static org.lwjgl.system.MemoryStack.*;
 
 /**
  * <pre>{@code
@@ -54,7 +53,7 @@ public class VkPhysicalDeviceDeviceGeneratedCommandsPropertiesNV extends Struct<
         MININDIRECTCOMMANDSBUFFEROFFSETALIGNMENT;
 
     static {
-        Layout layout = __struct(
+        var layout = __struct(
             __member(4),
             __member(POINTER_SIZE),
             __member(4),
@@ -100,45 +99,35 @@ public class VkPhysicalDeviceDeviceGeneratedCommandsPropertiesNV extends Struct<
      * <p>The created instance holds a strong reference to the container object.</p>
      */
     public VkPhysicalDeviceDeviceGeneratedCommandsPropertiesNV(ByteBuffer container) {
-        super(memAddress(container), __checkContainer(container, SIZEOF));
+        __checkContainer(container, SIZEOF);
+        super(memAddress(container), container);
     }
 
     @Override
     public int sizeof() { return SIZEOF; }
 
     /** @return the value of the {@code sType} field. */
-    @NativeType("VkStructureType")
-    public int sType() { return nsType(address()); }
+    public @NativeType("VkStructureType") int sType() { return nsType(address()); }
     /** @return the value of the {@code pNext} field. */
-    @NativeType("void *")
-    public long pNext() { return npNext(address()); }
+    public @NativeType("void *") long pNext() { return npNext(address()); }
     /** @return the value of the {@code maxGraphicsShaderGroupCount} field. */
-    @NativeType("uint32_t")
-    public int maxGraphicsShaderGroupCount() { return nmaxGraphicsShaderGroupCount(address()); }
+    public @NativeType("uint32_t") int maxGraphicsShaderGroupCount() { return nmaxGraphicsShaderGroupCount(address()); }
     /** @return the value of the {@code maxIndirectSequenceCount} field. */
-    @NativeType("uint32_t")
-    public int maxIndirectSequenceCount() { return nmaxIndirectSequenceCount(address()); }
+    public @NativeType("uint32_t") int maxIndirectSequenceCount() { return nmaxIndirectSequenceCount(address()); }
     /** @return the value of the {@code maxIndirectCommandsTokenCount} field. */
-    @NativeType("uint32_t")
-    public int maxIndirectCommandsTokenCount() { return nmaxIndirectCommandsTokenCount(address()); }
+    public @NativeType("uint32_t") int maxIndirectCommandsTokenCount() { return nmaxIndirectCommandsTokenCount(address()); }
     /** @return the value of the {@code maxIndirectCommandsStreamCount} field. */
-    @NativeType("uint32_t")
-    public int maxIndirectCommandsStreamCount() { return nmaxIndirectCommandsStreamCount(address()); }
+    public @NativeType("uint32_t") int maxIndirectCommandsStreamCount() { return nmaxIndirectCommandsStreamCount(address()); }
     /** @return the value of the {@code maxIndirectCommandsTokenOffset} field. */
-    @NativeType("uint32_t")
-    public int maxIndirectCommandsTokenOffset() { return nmaxIndirectCommandsTokenOffset(address()); }
+    public @NativeType("uint32_t") int maxIndirectCommandsTokenOffset() { return nmaxIndirectCommandsTokenOffset(address()); }
     /** @return the value of the {@code maxIndirectCommandsStreamStride} field. */
-    @NativeType("uint32_t")
-    public int maxIndirectCommandsStreamStride() { return nmaxIndirectCommandsStreamStride(address()); }
+    public @NativeType("uint32_t") int maxIndirectCommandsStreamStride() { return nmaxIndirectCommandsStreamStride(address()); }
     /** @return the value of the {@code minSequencesCountBufferOffsetAlignment} field. */
-    @NativeType("uint32_t")
-    public int minSequencesCountBufferOffsetAlignment() { return nminSequencesCountBufferOffsetAlignment(address()); }
+    public @NativeType("uint32_t") int minSequencesCountBufferOffsetAlignment() { return nminSequencesCountBufferOffsetAlignment(address()); }
     /** @return the value of the {@code minSequencesIndexBufferOffsetAlignment} field. */
-    @NativeType("uint32_t")
-    public int minSequencesIndexBufferOffsetAlignment() { return nminSequencesIndexBufferOffsetAlignment(address()); }
+    public @NativeType("uint32_t") int minSequencesIndexBufferOffsetAlignment() { return nminSequencesIndexBufferOffsetAlignment(address()); }
     /** @return the value of the {@code minIndirectCommandsBufferOffsetAlignment} field. */
-    @NativeType("uint32_t")
-    public int minIndirectCommandsBufferOffsetAlignment() { return nminIndirectCommandsBufferOffsetAlignment(address()); }
+    public @NativeType("uint32_t") int minIndirectCommandsBufferOffsetAlignment() { return nminIndirectCommandsBufferOffsetAlignment(address()); }
 
     /** Sets the specified value to the {@code sType} field. */
     public VkPhysicalDeviceDeviceGeneratedCommandsPropertiesNV sType(@NativeType("VkStructureType") int value) { nsType(address(), value); return this; }
@@ -154,7 +143,6 @@ public class VkPhysicalDeviceDeviceGeneratedCommandsPropertiesNV extends Struct<
     ) {
         sType(sType);
         pNext(pNext);
-
         return this;
     }
 
@@ -184,7 +172,7 @@ public class VkPhysicalDeviceDeviceGeneratedCommandsPropertiesNV extends Struct<
 
     /** Returns a new {@code VkPhysicalDeviceDeviceGeneratedCommandsPropertiesNV} instance allocated with {@link BufferUtils}. */
     public static VkPhysicalDeviceDeviceGeneratedCommandsPropertiesNV create() {
-        ByteBuffer container = BufferUtils.createByteBuffer(SIZEOF);
+        var container = BufferUtils.createByteBuffer(SIZEOF);
         return new VkPhysicalDeviceDeviceGeneratedCommandsPropertiesNV(memAddress(container), container);
     }
 
@@ -222,7 +210,7 @@ public class VkPhysicalDeviceDeviceGeneratedCommandsPropertiesNV extends Struct<
      * @param capacity the buffer capacity
      */
     public static VkPhysicalDeviceDeviceGeneratedCommandsPropertiesNV.Buffer create(int capacity) {
-        ByteBuffer container = __create(capacity, SIZEOF);
+        var container = __create(capacity, SIZEOF);
         return new Buffer(memAddress(container), container, -1, 0, capacity, capacity);
     }
 
@@ -281,27 +269,27 @@ public class VkPhysicalDeviceDeviceGeneratedCommandsPropertiesNV extends Struct<
 
     // -----------------------------------
 
-    /** Unsafe version of {@link #sType}. */
+    /** Unsafe version of {@link #sType() sType}. */
     public static int nsType(long struct) { return memGetInt(struct + VkPhysicalDeviceDeviceGeneratedCommandsPropertiesNV.STYPE); }
-    /** Unsafe version of {@link #pNext}. */
+    /** Unsafe version of {@link #pNext() pNext}. */
     public static long npNext(long struct) { return memGetAddress(struct + VkPhysicalDeviceDeviceGeneratedCommandsPropertiesNV.PNEXT); }
-    /** Unsafe version of {@link #maxGraphicsShaderGroupCount}. */
+    /** Unsafe version of {@link #maxGraphicsShaderGroupCount() maxGraphicsShaderGroupCount}. */
     public static int nmaxGraphicsShaderGroupCount(long struct) { return memGetInt(struct + VkPhysicalDeviceDeviceGeneratedCommandsPropertiesNV.MAXGRAPHICSSHADERGROUPCOUNT); }
-    /** Unsafe version of {@link #maxIndirectSequenceCount}. */
+    /** Unsafe version of {@link #maxIndirectSequenceCount() maxIndirectSequenceCount}. */
     public static int nmaxIndirectSequenceCount(long struct) { return memGetInt(struct + VkPhysicalDeviceDeviceGeneratedCommandsPropertiesNV.MAXINDIRECTSEQUENCECOUNT); }
-    /** Unsafe version of {@link #maxIndirectCommandsTokenCount}. */
+    /** Unsafe version of {@link #maxIndirectCommandsTokenCount() maxIndirectCommandsTokenCount}. */
     public static int nmaxIndirectCommandsTokenCount(long struct) { return memGetInt(struct + VkPhysicalDeviceDeviceGeneratedCommandsPropertiesNV.MAXINDIRECTCOMMANDSTOKENCOUNT); }
-    /** Unsafe version of {@link #maxIndirectCommandsStreamCount}. */
+    /** Unsafe version of {@link #maxIndirectCommandsStreamCount() maxIndirectCommandsStreamCount}. */
     public static int nmaxIndirectCommandsStreamCount(long struct) { return memGetInt(struct + VkPhysicalDeviceDeviceGeneratedCommandsPropertiesNV.MAXINDIRECTCOMMANDSSTREAMCOUNT); }
-    /** Unsafe version of {@link #maxIndirectCommandsTokenOffset}. */
+    /** Unsafe version of {@link #maxIndirectCommandsTokenOffset() maxIndirectCommandsTokenOffset}. */
     public static int nmaxIndirectCommandsTokenOffset(long struct) { return memGetInt(struct + VkPhysicalDeviceDeviceGeneratedCommandsPropertiesNV.MAXINDIRECTCOMMANDSTOKENOFFSET); }
-    /** Unsafe version of {@link #maxIndirectCommandsStreamStride}. */
+    /** Unsafe version of {@link #maxIndirectCommandsStreamStride() maxIndirectCommandsStreamStride}. */
     public static int nmaxIndirectCommandsStreamStride(long struct) { return memGetInt(struct + VkPhysicalDeviceDeviceGeneratedCommandsPropertiesNV.MAXINDIRECTCOMMANDSSTREAMSTRIDE); }
-    /** Unsafe version of {@link #minSequencesCountBufferOffsetAlignment}. */
+    /** Unsafe version of {@link #minSequencesCountBufferOffsetAlignment() minSequencesCountBufferOffsetAlignment}. */
     public static int nminSequencesCountBufferOffsetAlignment(long struct) { return memGetInt(struct + VkPhysicalDeviceDeviceGeneratedCommandsPropertiesNV.MINSEQUENCESCOUNTBUFFEROFFSETALIGNMENT); }
-    /** Unsafe version of {@link #minSequencesIndexBufferOffsetAlignment}. */
+    /** Unsafe version of {@link #minSequencesIndexBufferOffsetAlignment() minSequencesIndexBufferOffsetAlignment}. */
     public static int nminSequencesIndexBufferOffsetAlignment(long struct) { return memGetInt(struct + VkPhysicalDeviceDeviceGeneratedCommandsPropertiesNV.MINSEQUENCESINDEXBUFFEROFFSETALIGNMENT); }
-    /** Unsafe version of {@link #minIndirectCommandsBufferOffsetAlignment}. */
+    /** Unsafe version of {@link #minIndirectCommandsBufferOffsetAlignment() minIndirectCommandsBufferOffsetAlignment}. */
     public static int nminIndirectCommandsBufferOffsetAlignment(long struct) { return memGetInt(struct + VkPhysicalDeviceDeviceGeneratedCommandsPropertiesNV.MININDIRECTCOMMANDSBUFFEROFFSETALIGNMENT); }
 
     /** Unsafe version of {@link #sType(int) sType}. */
@@ -353,38 +341,27 @@ public class VkPhysicalDeviceDeviceGeneratedCommandsPropertiesNV extends Struct<
         }
 
         /** @return the value of the {@code sType} field. */
-        @NativeType("VkStructureType")
-        public int sType() { return VkPhysicalDeviceDeviceGeneratedCommandsPropertiesNV.nsType(address()); }
+        public @NativeType("VkStructureType") int sType() { return VkPhysicalDeviceDeviceGeneratedCommandsPropertiesNV.nsType(address()); }
         /** @return the value of the {@code pNext} field. */
-        @NativeType("void *")
-        public long pNext() { return VkPhysicalDeviceDeviceGeneratedCommandsPropertiesNV.npNext(address()); }
+        public @NativeType("void *") long pNext() { return VkPhysicalDeviceDeviceGeneratedCommandsPropertiesNV.npNext(address()); }
         /** @return the value of the {@code maxGraphicsShaderGroupCount} field. */
-        @NativeType("uint32_t")
-        public int maxGraphicsShaderGroupCount() { return VkPhysicalDeviceDeviceGeneratedCommandsPropertiesNV.nmaxGraphicsShaderGroupCount(address()); }
+        public @NativeType("uint32_t") int maxGraphicsShaderGroupCount() { return VkPhysicalDeviceDeviceGeneratedCommandsPropertiesNV.nmaxGraphicsShaderGroupCount(address()); }
         /** @return the value of the {@code maxIndirectSequenceCount} field. */
-        @NativeType("uint32_t")
-        public int maxIndirectSequenceCount() { return VkPhysicalDeviceDeviceGeneratedCommandsPropertiesNV.nmaxIndirectSequenceCount(address()); }
+        public @NativeType("uint32_t") int maxIndirectSequenceCount() { return VkPhysicalDeviceDeviceGeneratedCommandsPropertiesNV.nmaxIndirectSequenceCount(address()); }
         /** @return the value of the {@code maxIndirectCommandsTokenCount} field. */
-        @NativeType("uint32_t")
-        public int maxIndirectCommandsTokenCount() { return VkPhysicalDeviceDeviceGeneratedCommandsPropertiesNV.nmaxIndirectCommandsTokenCount(address()); }
+        public @NativeType("uint32_t") int maxIndirectCommandsTokenCount() { return VkPhysicalDeviceDeviceGeneratedCommandsPropertiesNV.nmaxIndirectCommandsTokenCount(address()); }
         /** @return the value of the {@code maxIndirectCommandsStreamCount} field. */
-        @NativeType("uint32_t")
-        public int maxIndirectCommandsStreamCount() { return VkPhysicalDeviceDeviceGeneratedCommandsPropertiesNV.nmaxIndirectCommandsStreamCount(address()); }
+        public @NativeType("uint32_t") int maxIndirectCommandsStreamCount() { return VkPhysicalDeviceDeviceGeneratedCommandsPropertiesNV.nmaxIndirectCommandsStreamCount(address()); }
         /** @return the value of the {@code maxIndirectCommandsTokenOffset} field. */
-        @NativeType("uint32_t")
-        public int maxIndirectCommandsTokenOffset() { return VkPhysicalDeviceDeviceGeneratedCommandsPropertiesNV.nmaxIndirectCommandsTokenOffset(address()); }
+        public @NativeType("uint32_t") int maxIndirectCommandsTokenOffset() { return VkPhysicalDeviceDeviceGeneratedCommandsPropertiesNV.nmaxIndirectCommandsTokenOffset(address()); }
         /** @return the value of the {@code maxIndirectCommandsStreamStride} field. */
-        @NativeType("uint32_t")
-        public int maxIndirectCommandsStreamStride() { return VkPhysicalDeviceDeviceGeneratedCommandsPropertiesNV.nmaxIndirectCommandsStreamStride(address()); }
+        public @NativeType("uint32_t") int maxIndirectCommandsStreamStride() { return VkPhysicalDeviceDeviceGeneratedCommandsPropertiesNV.nmaxIndirectCommandsStreamStride(address()); }
         /** @return the value of the {@code minSequencesCountBufferOffsetAlignment} field. */
-        @NativeType("uint32_t")
-        public int minSequencesCountBufferOffsetAlignment() { return VkPhysicalDeviceDeviceGeneratedCommandsPropertiesNV.nminSequencesCountBufferOffsetAlignment(address()); }
+        public @NativeType("uint32_t") int minSequencesCountBufferOffsetAlignment() { return VkPhysicalDeviceDeviceGeneratedCommandsPropertiesNV.nminSequencesCountBufferOffsetAlignment(address()); }
         /** @return the value of the {@code minSequencesIndexBufferOffsetAlignment} field. */
-        @NativeType("uint32_t")
-        public int minSequencesIndexBufferOffsetAlignment() { return VkPhysicalDeviceDeviceGeneratedCommandsPropertiesNV.nminSequencesIndexBufferOffsetAlignment(address()); }
+        public @NativeType("uint32_t") int minSequencesIndexBufferOffsetAlignment() { return VkPhysicalDeviceDeviceGeneratedCommandsPropertiesNV.nminSequencesIndexBufferOffsetAlignment(address()); }
         /** @return the value of the {@code minIndirectCommandsBufferOffsetAlignment} field. */
-        @NativeType("uint32_t")
-        public int minIndirectCommandsBufferOffsetAlignment() { return VkPhysicalDeviceDeviceGeneratedCommandsPropertiesNV.nminIndirectCommandsBufferOffsetAlignment(address()); }
+        public @NativeType("uint32_t") int minIndirectCommandsBufferOffsetAlignment() { return VkPhysicalDeviceDeviceGeneratedCommandsPropertiesNV.nminIndirectCommandsBufferOffsetAlignment(address()); }
 
         /** Sets the specified value to the {@code sType} field. */
         public VkPhysicalDeviceDeviceGeneratedCommandsPropertiesNV.Buffer sType(@NativeType("VkStructureType") int value) { VkPhysicalDeviceDeviceGeneratedCommandsPropertiesNV.nsType(address(), value); return this; }

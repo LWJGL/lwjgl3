@@ -14,7 +14,6 @@ import org.lwjgl.system.*;
 
 import static org.lwjgl.system.Checks.*;
 import static org.lwjgl.system.MemoryUtil.*;
-import static org.lwjgl.system.MemoryStack.*;
 
 /**
  * <pre><code>
@@ -45,7 +44,7 @@ public class VkCopyTensorInfoARM extends Struct<VkCopyTensorInfoARM> implements 
         PREGIONS;
 
     static {
-        Layout layout = __struct(
+        var layout = __struct(
             __member(4),
             __member(POINTER_SIZE),
             __member(8),
@@ -81,30 +80,25 @@ public class VkCopyTensorInfoARM extends Struct<VkCopyTensorInfoARM> implements 
      * <p>The created instance holds a strong reference to the container object.</p>
      */
     public VkCopyTensorInfoARM(ByteBuffer container) {
-        super(memAddress(container), __checkContainer(container, SIZEOF));
+        __checkContainer(container, SIZEOF);
+        super(memAddress(container), container);
     }
 
     @Override
     public int sizeof() { return SIZEOF; }
 
     /** @return the value of the {@code sType} field. */
-    @NativeType("VkStructureType")
-    public int sType() { return nsType(address()); }
+    public @NativeType("VkStructureType") int sType() { return nsType(address()); }
     /** @return the value of the {@code pNext} field. */
-    @NativeType("void const *")
-    public long pNext() { return npNext(address()); }
+    public @NativeType("void const *") long pNext() { return npNext(address()); }
     /** @return the value of the {@code srcTensor} field. */
-    @NativeType("VkTensorARM")
-    public long srcTensor() { return nsrcTensor(address()); }
+    public @NativeType("VkTensorARM") long srcTensor() { return nsrcTensor(address()); }
     /** @return the value of the {@code dstTensor} field. */
-    @NativeType("VkTensorARM")
-    public long dstTensor() { return ndstTensor(address()); }
+    public @NativeType("VkTensorARM") long dstTensor() { return ndstTensor(address()); }
     /** @return the value of the {@code regionCount} field. */
-    @NativeType("uint32_t")
-    public int regionCount() { return nregionCount(address()); }
+    public @NativeType("uint32_t") int regionCount() { return nregionCount(address()); }
     /** @return a {@link VkTensorCopyARM.Buffer} view of the struct array pointed to by the {@code pRegions} field. */
-    @NativeType("VkTensorCopyARM const *")
-    public VkTensorCopyARM.Buffer pRegions() { return npRegions(address()); }
+    public @NativeType("VkTensorCopyARM const *") VkTensorCopyARM.Buffer pRegions() { return npRegions(address()); }
 
     /** Sets the specified value to the {@code sType} field. */
     public VkCopyTensorInfoARM sType(@NativeType("VkStructureType") int value) { nsType(address(), value); return this; }
@@ -132,7 +126,6 @@ public class VkCopyTensorInfoARM extends Struct<VkCopyTensorInfoARM> implements 
         srcTensor(srcTensor);
         dstTensor(dstTensor);
         pRegions(pRegions);
-
         return this;
     }
 
@@ -162,7 +155,7 @@ public class VkCopyTensorInfoARM extends Struct<VkCopyTensorInfoARM> implements 
 
     /** Returns a new {@code VkCopyTensorInfoARM} instance allocated with {@link BufferUtils}. */
     public static VkCopyTensorInfoARM create() {
-        ByteBuffer container = BufferUtils.createByteBuffer(SIZEOF);
+        var container = BufferUtils.createByteBuffer(SIZEOF);
         return new VkCopyTensorInfoARM(memAddress(container), container);
     }
 
@@ -200,7 +193,7 @@ public class VkCopyTensorInfoARM extends Struct<VkCopyTensorInfoARM> implements 
      * @param capacity the buffer capacity
      */
     public static VkCopyTensorInfoARM.Buffer create(int capacity) {
-        ByteBuffer container = __create(capacity, SIZEOF);
+        var container = __create(capacity, SIZEOF);
         return new Buffer(memAddress(container), container, -1, 0, capacity, capacity);
     }
 
@@ -259,17 +252,17 @@ public class VkCopyTensorInfoARM extends Struct<VkCopyTensorInfoARM> implements 
 
     // -----------------------------------
 
-    /** Unsafe version of {@link #sType}. */
+    /** Unsafe version of {@link #sType() sType}. */
     public static int nsType(long struct) { return memGetInt(struct + VkCopyTensorInfoARM.STYPE); }
-    /** Unsafe version of {@link #pNext}. */
+    /** Unsafe version of {@link #pNext() pNext}. */
     public static long npNext(long struct) { return memGetAddress(struct + VkCopyTensorInfoARM.PNEXT); }
-    /** Unsafe version of {@link #srcTensor}. */
+    /** Unsafe version of {@link #srcTensor() srcTensor}. */
     public static long nsrcTensor(long struct) { return memGetLong(struct + VkCopyTensorInfoARM.SRCTENSOR); }
-    /** Unsafe version of {@link #dstTensor}. */
+    /** Unsafe version of {@link #dstTensor() dstTensor}. */
     public static long ndstTensor(long struct) { return memGetLong(struct + VkCopyTensorInfoARM.DSTTENSOR); }
-    /** Unsafe version of {@link #regionCount}. */
+    /** Unsafe version of {@link #regionCount() regionCount}. */
     public static int nregionCount(long struct) { return memGetInt(struct + VkCopyTensorInfoARM.REGIONCOUNT); }
-    /** Unsafe version of {@link #pRegions}. */
+    /** Unsafe version of {@link #pRegions() pRegions}. */
     public static VkTensorCopyARM.Buffer npRegions(long struct) { return VkTensorCopyARM.create(memGetAddress(struct + VkCopyTensorInfoARM.PREGIONS), nregionCount(struct)); }
 
     /** Unsafe version of {@link #sType(int) sType}. */
@@ -283,7 +276,10 @@ public class VkCopyTensorInfoARM extends Struct<VkCopyTensorInfoARM> implements 
     /** Sets the specified value to the {@code regionCount} field of the specified {@code struct}. */
     public static void nregionCount(long struct, int value) { memPutInt(struct + VkCopyTensorInfoARM.REGIONCOUNT, value); }
     /** Unsafe version of {@link #pRegions(VkTensorCopyARM.Buffer) pRegions}. */
-    public static void npRegions(long struct, VkTensorCopyARM.Buffer value) { memPutAddress(struct + VkCopyTensorInfoARM.PREGIONS, value.address()); nregionCount(struct, value.remaining()); }
+    public static void npRegions(long struct, VkTensorCopyARM.Buffer value) {
+        memPutAddress(struct + VkCopyTensorInfoARM.PREGIONS, value.address());
+        nregionCount(struct, value.remaining());
+    }
 
     /**
      * Validates pointer members that should not be {@code NULL}.
@@ -338,23 +334,17 @@ public class VkCopyTensorInfoARM extends Struct<VkCopyTensorInfoARM> implements 
         }
 
         /** @return the value of the {@code sType} field. */
-        @NativeType("VkStructureType")
-        public int sType() { return VkCopyTensorInfoARM.nsType(address()); }
+        public @NativeType("VkStructureType") int sType() { return VkCopyTensorInfoARM.nsType(address()); }
         /** @return the value of the {@code pNext} field. */
-        @NativeType("void const *")
-        public long pNext() { return VkCopyTensorInfoARM.npNext(address()); }
+        public @NativeType("void const *") long pNext() { return VkCopyTensorInfoARM.npNext(address()); }
         /** @return the value of the {@code srcTensor} field. */
-        @NativeType("VkTensorARM")
-        public long srcTensor() { return VkCopyTensorInfoARM.nsrcTensor(address()); }
+        public @NativeType("VkTensorARM") long srcTensor() { return VkCopyTensorInfoARM.nsrcTensor(address()); }
         /** @return the value of the {@code dstTensor} field. */
-        @NativeType("VkTensorARM")
-        public long dstTensor() { return VkCopyTensorInfoARM.ndstTensor(address()); }
+        public @NativeType("VkTensorARM") long dstTensor() { return VkCopyTensorInfoARM.ndstTensor(address()); }
         /** @return the value of the {@code regionCount} field. */
-        @NativeType("uint32_t")
-        public int regionCount() { return VkCopyTensorInfoARM.nregionCount(address()); }
+        public @NativeType("uint32_t") int regionCount() { return VkCopyTensorInfoARM.nregionCount(address()); }
         /** @return a {@link VkTensorCopyARM.Buffer} view of the struct array pointed to by the {@code pRegions} field. */
-        @NativeType("VkTensorCopyARM const *")
-        public VkTensorCopyARM.Buffer pRegions() { return VkCopyTensorInfoARM.npRegions(address()); }
+        public @NativeType("VkTensorCopyARM const *") VkTensorCopyARM.Buffer pRegions() { return VkCopyTensorInfoARM.npRegions(address()); }
 
         /** Sets the specified value to the {@code sType} field. */
         public VkCopyTensorInfoARM.Buffer sType(@NativeType("VkStructureType") int value) { VkCopyTensorInfoARM.nsType(address(), value); return this; }

@@ -13,7 +13,6 @@ import org.lwjgl.*;
 import org.lwjgl.system.*;
 
 import static org.lwjgl.system.MemoryUtil.*;
-import static org.lwjgl.system.MemoryStack.*;
 
 /**
  * <pre>{@code
@@ -38,7 +37,7 @@ public class VkDeviceEventInfoEXT extends Struct<VkDeviceEventInfoEXT> implement
         DEVICEEVENT;
 
     static {
-        Layout layout = __struct(
+        var layout = __struct(
             __member(4),
             __member(POINTER_SIZE),
             __member(4)
@@ -68,21 +67,19 @@ public class VkDeviceEventInfoEXT extends Struct<VkDeviceEventInfoEXT> implement
      * <p>The created instance holds a strong reference to the container object.</p>
      */
     public VkDeviceEventInfoEXT(ByteBuffer container) {
-        super(memAddress(container), __checkContainer(container, SIZEOF));
+        __checkContainer(container, SIZEOF);
+        super(memAddress(container), container);
     }
 
     @Override
     public int sizeof() { return SIZEOF; }
 
     /** @return the value of the {@code sType} field. */
-    @NativeType("VkStructureType")
-    public int sType() { return nsType(address()); }
+    public @NativeType("VkStructureType") int sType() { return nsType(address()); }
     /** @return the value of the {@code pNext} field. */
-    @NativeType("void const *")
-    public long pNext() { return npNext(address()); }
+    public @NativeType("void const *") long pNext() { return npNext(address()); }
     /** @return the value of the {@code deviceEvent} field. */
-    @NativeType("VkDeviceEventTypeEXT")
-    public int deviceEvent() { return ndeviceEvent(address()); }
+    public @NativeType("VkDeviceEventTypeEXT") int deviceEvent() { return ndeviceEvent(address()); }
 
     /** Sets the specified value to the {@code sType} field. */
     public VkDeviceEventInfoEXT sType(@NativeType("VkStructureType") int value) { nsType(address(), value); return this; }
@@ -102,7 +99,6 @@ public class VkDeviceEventInfoEXT extends Struct<VkDeviceEventInfoEXT> implement
         sType(sType);
         pNext(pNext);
         deviceEvent(deviceEvent);
-
         return this;
     }
 
@@ -132,7 +128,7 @@ public class VkDeviceEventInfoEXT extends Struct<VkDeviceEventInfoEXT> implement
 
     /** Returns a new {@code VkDeviceEventInfoEXT} instance allocated with {@link BufferUtils}. */
     public static VkDeviceEventInfoEXT create() {
-        ByteBuffer container = BufferUtils.createByteBuffer(SIZEOF);
+        var container = BufferUtils.createByteBuffer(SIZEOF);
         return new VkDeviceEventInfoEXT(memAddress(container), container);
     }
 
@@ -170,7 +166,7 @@ public class VkDeviceEventInfoEXT extends Struct<VkDeviceEventInfoEXT> implement
      * @param capacity the buffer capacity
      */
     public static VkDeviceEventInfoEXT.Buffer create(int capacity) {
-        ByteBuffer container = __create(capacity, SIZEOF);
+        var container = __create(capacity, SIZEOF);
         return new Buffer(memAddress(container), container, -1, 0, capacity, capacity);
     }
 
@@ -229,11 +225,11 @@ public class VkDeviceEventInfoEXT extends Struct<VkDeviceEventInfoEXT> implement
 
     // -----------------------------------
 
-    /** Unsafe version of {@link #sType}. */
+    /** Unsafe version of {@link #sType() sType}. */
     public static int nsType(long struct) { return memGetInt(struct + VkDeviceEventInfoEXT.STYPE); }
-    /** Unsafe version of {@link #pNext}. */
+    /** Unsafe version of {@link #pNext() pNext}. */
     public static long npNext(long struct) { return memGetAddress(struct + VkDeviceEventInfoEXT.PNEXT); }
-    /** Unsafe version of {@link #deviceEvent}. */
+    /** Unsafe version of {@link #deviceEvent() deviceEvent}. */
     public static int ndeviceEvent(long struct) { return memGetInt(struct + VkDeviceEventInfoEXT.DEVICEEVENT); }
 
     /** Unsafe version of {@link #sType(int) sType}. */
@@ -287,14 +283,11 @@ public class VkDeviceEventInfoEXT extends Struct<VkDeviceEventInfoEXT> implement
         }
 
         /** @return the value of the {@code sType} field. */
-        @NativeType("VkStructureType")
-        public int sType() { return VkDeviceEventInfoEXT.nsType(address()); }
+        public @NativeType("VkStructureType") int sType() { return VkDeviceEventInfoEXT.nsType(address()); }
         /** @return the value of the {@code pNext} field. */
-        @NativeType("void const *")
-        public long pNext() { return VkDeviceEventInfoEXT.npNext(address()); }
+        public @NativeType("void const *") long pNext() { return VkDeviceEventInfoEXT.npNext(address()); }
         /** @return the value of the {@code deviceEvent} field. */
-        @NativeType("VkDeviceEventTypeEXT")
-        public int deviceEvent() { return VkDeviceEventInfoEXT.ndeviceEvent(address()); }
+        public @NativeType("VkDeviceEventTypeEXT") int deviceEvent() { return VkDeviceEventInfoEXT.ndeviceEvent(address()); }
 
         /** Sets the specified value to the {@code sType} field. */
         public VkDeviceEventInfoEXT.Buffer sType(@NativeType("VkStructureType") int value) { VkDeviceEventInfoEXT.nsType(address(), value); return this; }

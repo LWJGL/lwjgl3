@@ -14,8 +14,6 @@ import org.lwjgl.system.*;
 
 import static org.lwjgl.system.Checks.*;
 import static org.lwjgl.system.MemoryUtil.*;
-import static org.lwjgl.system.MemoryStack.*;
-
 import static org.lwjgl.vulkan.video.STDVulkanVideoCodecH265.*;
 
 /**
@@ -67,7 +65,7 @@ public class StdVideoH265HrdParameters extends Struct<StdVideoH265HrdParameters>
     static {
         StdVideoH265HrdFlags.createSafe(NULL);
 
-        Layout layout = __struct(
+        var layout = __struct(
             __member(StdVideoH265HrdFlags.SIZEOF, StdVideoH265HrdFlags.ALIGNOF),
             __member(1),
             __member(1),
@@ -121,7 +119,8 @@ public class StdVideoH265HrdParameters extends Struct<StdVideoH265HrdParameters>
      * <p>The created instance holds a strong reference to the container object.</p>
      */
     public StdVideoH265HrdParameters(ByteBuffer container) {
-        super(memAddress(container), __checkContainer(container, SIZEOF));
+        __checkContainer(container, SIZEOF);
+        super(memAddress(container), container);
     }
 
     @Override
@@ -130,50 +129,35 @@ public class StdVideoH265HrdParameters extends Struct<StdVideoH265HrdParameters>
     /** @return a {@link StdVideoH265HrdFlags} view of the {@code flags} field. */
     public StdVideoH265HrdFlags flags() { return nflags(address()); }
     /** @return the value of the {@code tick_divisor_minus2} field. */
-    @NativeType("uint8_t")
-    public byte tick_divisor_minus2() { return ntick_divisor_minus2(address()); }
+    public @NativeType("uint8_t") byte tick_divisor_minus2() { return ntick_divisor_minus2(address()); }
     /** @return the value of the {@code du_cpb_removal_delay_increment_length_minus1} field. */
-    @NativeType("uint8_t")
-    public byte du_cpb_removal_delay_increment_length_minus1() { return ndu_cpb_removal_delay_increment_length_minus1(address()); }
+    public @NativeType("uint8_t") byte du_cpb_removal_delay_increment_length_minus1() { return ndu_cpb_removal_delay_increment_length_minus1(address()); }
     /** @return the value of the {@code dpb_output_delay_du_length_minus1} field. */
-    @NativeType("uint8_t")
-    public byte dpb_output_delay_du_length_minus1() { return ndpb_output_delay_du_length_minus1(address()); }
+    public @NativeType("uint8_t") byte dpb_output_delay_du_length_minus1() { return ndpb_output_delay_du_length_minus1(address()); }
     /** @return the value of the {@code bit_rate_scale} field. */
-    @NativeType("uint8_t")
-    public byte bit_rate_scale() { return nbit_rate_scale(address()); }
+    public @NativeType("uint8_t") byte bit_rate_scale() { return nbit_rate_scale(address()); }
     /** @return the value of the {@code cpb_size_scale} field. */
-    @NativeType("uint8_t")
-    public byte cpb_size_scale() { return ncpb_size_scale(address()); }
+    public @NativeType("uint8_t") byte cpb_size_scale() { return ncpb_size_scale(address()); }
     /** @return the value of the {@code cpb_size_du_scale} field. */
-    @NativeType("uint8_t")
-    public byte cpb_size_du_scale() { return ncpb_size_du_scale(address()); }
+    public @NativeType("uint8_t") byte cpb_size_du_scale() { return ncpb_size_du_scale(address()); }
     /** @return the value of the {@code initial_cpb_removal_delay_length_minus1} field. */
-    @NativeType("uint8_t")
-    public byte initial_cpb_removal_delay_length_minus1() { return ninitial_cpb_removal_delay_length_minus1(address()); }
+    public @NativeType("uint8_t") byte initial_cpb_removal_delay_length_minus1() { return ninitial_cpb_removal_delay_length_minus1(address()); }
     /** @return the value of the {@code au_cpb_removal_delay_length_minus1} field. */
-    @NativeType("uint8_t")
-    public byte au_cpb_removal_delay_length_minus1() { return nau_cpb_removal_delay_length_minus1(address()); }
+    public @NativeType("uint8_t") byte au_cpb_removal_delay_length_minus1() { return nau_cpb_removal_delay_length_minus1(address()); }
     /** @return the value of the {@code dpb_output_delay_length_minus1} field. */
-    @NativeType("uint8_t")
-    public byte dpb_output_delay_length_minus1() { return ndpb_output_delay_length_minus1(address()); }
+    public @NativeType("uint8_t") byte dpb_output_delay_length_minus1() { return ndpb_output_delay_length_minus1(address()); }
     /** @return a {@link ByteBuffer} view of the {@code cpb_cnt_minus1} field. */
-    @NativeType("uint8_t[STD_VIDEO_H265_SUBLAYERS_LIST_SIZE]")
-    public ByteBuffer cpb_cnt_minus1() { return ncpb_cnt_minus1(address()); }
+    public @NativeType("uint8_t[STD_VIDEO_H265_SUBLAYERS_LIST_SIZE]") ByteBuffer cpb_cnt_minus1() { return ncpb_cnt_minus1(address()); }
     /** @return the value at the specified index of the {@code cpb_cnt_minus1} field. */
-    @NativeType("uint8_t")
-    public byte cpb_cnt_minus1(int index) { return ncpb_cnt_minus1(address(), index); }
+    public @NativeType("uint8_t") byte cpb_cnt_minus1(int index) { return ncpb_cnt_minus1(address(), index); }
     /** @return a {@link ShortBuffer} view of the {@code elemental_duration_in_tc_minus1} field. */
-    @NativeType("uint16_t[STD_VIDEO_H265_SUBLAYERS_LIST_SIZE]")
-    public ShortBuffer elemental_duration_in_tc_minus1() { return nelemental_duration_in_tc_minus1(address()); }
+    public @NativeType("uint16_t[STD_VIDEO_H265_SUBLAYERS_LIST_SIZE]") ShortBuffer elemental_duration_in_tc_minus1() { return nelemental_duration_in_tc_minus1(address()); }
     /** @return the value at the specified index of the {@code elemental_duration_in_tc_minus1} field. */
-    @NativeType("uint16_t")
-    public short elemental_duration_in_tc_minus1(int index) { return nelemental_duration_in_tc_minus1(address(), index); }
+    public @NativeType("uint16_t") short elemental_duration_in_tc_minus1(int index) { return nelemental_duration_in_tc_minus1(address(), index); }
     /** @return a {@link StdVideoH265SubLayerHrdParameters} view of the struct pointed to by the {@code pSubLayerHrdParametersNal} field. */
-    @NativeType("StdVideoH265SubLayerHrdParameters const *")
-    public StdVideoH265SubLayerHrdParameters pSubLayerHrdParametersNal() { return npSubLayerHrdParametersNal(address()); }
+    public @NativeType("StdVideoH265SubLayerHrdParameters const *") StdVideoH265SubLayerHrdParameters pSubLayerHrdParametersNal() { return npSubLayerHrdParametersNal(address()); }
     /** @return a {@link StdVideoH265SubLayerHrdParameters} view of the struct pointed to by the {@code pSubLayerHrdParametersVcl} field. */
-    @NativeType("StdVideoH265SubLayerHrdParameters const *")
-    public StdVideoH265SubLayerHrdParameters pSubLayerHrdParametersVcl() { return npSubLayerHrdParametersVcl(address()); }
+    public @NativeType("StdVideoH265SubLayerHrdParameters const *") StdVideoH265SubLayerHrdParameters pSubLayerHrdParametersVcl() { return npSubLayerHrdParametersVcl(address()); }
 
     /** Copies the specified {@link StdVideoH265HrdFlags} to the {@code flags} field. */
     public StdVideoH265HrdParameters flags(StdVideoH265HrdFlags value) { nflags(address(), value); return this; }
@@ -241,7 +225,6 @@ public class StdVideoH265HrdParameters extends Struct<StdVideoH265HrdParameters>
         elemental_duration_in_tc_minus1(elemental_duration_in_tc_minus1);
         pSubLayerHrdParametersNal(pSubLayerHrdParametersNal);
         pSubLayerHrdParametersVcl(pSubLayerHrdParametersVcl);
-
         return this;
     }
 
@@ -271,7 +254,7 @@ public class StdVideoH265HrdParameters extends Struct<StdVideoH265HrdParameters>
 
     /** Returns a new {@code StdVideoH265HrdParameters} instance allocated with {@link BufferUtils}. */
     public static StdVideoH265HrdParameters create() {
-        ByteBuffer container = BufferUtils.createByteBuffer(SIZEOF);
+        var container = BufferUtils.createByteBuffer(SIZEOF);
         return new StdVideoH265HrdParameters(memAddress(container), container);
     }
 
@@ -309,7 +292,7 @@ public class StdVideoH265HrdParameters extends Struct<StdVideoH265HrdParameters>
      * @param capacity the buffer capacity
      */
     public static StdVideoH265HrdParameters.Buffer create(int capacity) {
-        ByteBuffer container = __create(capacity, SIZEOF);
+        var container = __create(capacity, SIZEOF);
         return new Buffer(memAddress(container), container, -1, 0, capacity, capacity);
     }
 
@@ -368,45 +351,39 @@ public class StdVideoH265HrdParameters extends Struct<StdVideoH265HrdParameters>
 
     // -----------------------------------
 
-    /** Unsafe version of {@link #flags}. */
+    /** Unsafe version of {@link #flags() flags}. */
     public static StdVideoH265HrdFlags nflags(long struct) { return StdVideoH265HrdFlags.create(struct + StdVideoH265HrdParameters.FLAGS); }
-    /** Unsafe version of {@link #tick_divisor_minus2}. */
+    /** Unsafe version of {@link #tick_divisor_minus2() tick_divisor_minus2}. */
     public static byte ntick_divisor_minus2(long struct) { return memGetByte(struct + StdVideoH265HrdParameters.TICK_DIVISOR_MINUS2); }
-    /** Unsafe version of {@link #du_cpb_removal_delay_increment_length_minus1}. */
+    /** Unsafe version of {@link #du_cpb_removal_delay_increment_length_minus1() du_cpb_removal_delay_increment_length_minus1}. */
     public static byte ndu_cpb_removal_delay_increment_length_minus1(long struct) { return memGetByte(struct + StdVideoH265HrdParameters.DU_CPB_REMOVAL_DELAY_INCREMENT_LENGTH_MINUS1); }
-    /** Unsafe version of {@link #dpb_output_delay_du_length_minus1}. */
+    /** Unsafe version of {@link #dpb_output_delay_du_length_minus1() dpb_output_delay_du_length_minus1}. */
     public static byte ndpb_output_delay_du_length_minus1(long struct) { return memGetByte(struct + StdVideoH265HrdParameters.DPB_OUTPUT_DELAY_DU_LENGTH_MINUS1); }
-    /** Unsafe version of {@link #bit_rate_scale}. */
+    /** Unsafe version of {@link #bit_rate_scale() bit_rate_scale}. */
     public static byte nbit_rate_scale(long struct) { return memGetByte(struct + StdVideoH265HrdParameters.BIT_RATE_SCALE); }
-    /** Unsafe version of {@link #cpb_size_scale}. */
+    /** Unsafe version of {@link #cpb_size_scale() cpb_size_scale}. */
     public static byte ncpb_size_scale(long struct) { return memGetByte(struct + StdVideoH265HrdParameters.CPB_SIZE_SCALE); }
-    /** Unsafe version of {@link #cpb_size_du_scale}. */
+    /** Unsafe version of {@link #cpb_size_du_scale() cpb_size_du_scale}. */
     public static byte ncpb_size_du_scale(long struct) { return memGetByte(struct + StdVideoH265HrdParameters.CPB_SIZE_DU_SCALE); }
-    /** Unsafe version of {@link #initial_cpb_removal_delay_length_minus1}. */
+    /** Unsafe version of {@link #initial_cpb_removal_delay_length_minus1() initial_cpb_removal_delay_length_minus1}. */
     public static byte ninitial_cpb_removal_delay_length_minus1(long struct) { return memGetByte(struct + StdVideoH265HrdParameters.INITIAL_CPB_REMOVAL_DELAY_LENGTH_MINUS1); }
-    /** Unsafe version of {@link #au_cpb_removal_delay_length_minus1}. */
+    /** Unsafe version of {@link #au_cpb_removal_delay_length_minus1() au_cpb_removal_delay_length_minus1}. */
     public static byte nau_cpb_removal_delay_length_minus1(long struct) { return memGetByte(struct + StdVideoH265HrdParameters.AU_CPB_REMOVAL_DELAY_LENGTH_MINUS1); }
-    /** Unsafe version of {@link #dpb_output_delay_length_minus1}. */
+    /** Unsafe version of {@link #dpb_output_delay_length_minus1() dpb_output_delay_length_minus1}. */
     public static byte ndpb_output_delay_length_minus1(long struct) { return memGetByte(struct + StdVideoH265HrdParameters.DPB_OUTPUT_DELAY_LENGTH_MINUS1); }
-    /** Unsafe version of {@link #cpb_cnt_minus1}. */
+    /** Unsafe version of {@link #cpb_cnt_minus1() cpb_cnt_minus1}. */
     public static ByteBuffer ncpb_cnt_minus1(long struct) { return memByteBuffer(struct + StdVideoH265HrdParameters.CPB_CNT_MINUS1, STD_VIDEO_H265_SUBLAYERS_LIST_SIZE); }
     /** Unsafe version of {@link #cpb_cnt_minus1(int) cpb_cnt_minus1}. */
-    public static byte ncpb_cnt_minus1(long struct, int index) {
-        return memGetByte(struct + StdVideoH265HrdParameters.CPB_CNT_MINUS1 + check(index, STD_VIDEO_H265_SUBLAYERS_LIST_SIZE) * 1);
-    }
-    /** Unsafe version of {@link #elemental_duration_in_tc_minus1}. */
+    public static byte ncpb_cnt_minus1(long struct, int index) { return memGetByte(struct + StdVideoH265HrdParameters.CPB_CNT_MINUS1 + check(index, STD_VIDEO_H265_SUBLAYERS_LIST_SIZE) * 1); }
+    /** Unsafe version of {@link #elemental_duration_in_tc_minus1() elemental_duration_in_tc_minus1}. */
     public static ShortBuffer nelemental_duration_in_tc_minus1(long struct) { return memShortBuffer(struct + StdVideoH265HrdParameters.ELEMENTAL_DURATION_IN_TC_MINUS1, STD_VIDEO_H265_SUBLAYERS_LIST_SIZE); }
     /** Unsafe version of {@link #elemental_duration_in_tc_minus1(int) elemental_duration_in_tc_minus1}. */
-    public static short nelemental_duration_in_tc_minus1(long struct, int index) {
-        return memGetShort(struct + StdVideoH265HrdParameters.ELEMENTAL_DURATION_IN_TC_MINUS1 + check(index, STD_VIDEO_H265_SUBLAYERS_LIST_SIZE) * 2);
-    }
+    public static short nelemental_duration_in_tc_minus1(long struct, int index) { return memGetShort(struct + StdVideoH265HrdParameters.ELEMENTAL_DURATION_IN_TC_MINUS1 + check(index, STD_VIDEO_H265_SUBLAYERS_LIST_SIZE) * 2); }
     static ShortBuffer nreserved(long struct) { return memShortBuffer(struct + StdVideoH265HrdParameters.RESERVED, 3); }
-    static short nreserved(long struct, int index) {
-        return memGetShort(struct + StdVideoH265HrdParameters.RESERVED + check(index, 3) * 2);
-    }
-    /** Unsafe version of {@link #pSubLayerHrdParametersNal}. */
+    static short nreserved(long struct, int index) { return memGetShort(struct + StdVideoH265HrdParameters.RESERVED + check(index, 3) * 2); }
+    /** Unsafe version of {@link #pSubLayerHrdParametersNal() pSubLayerHrdParametersNal}. */
     public static StdVideoH265SubLayerHrdParameters npSubLayerHrdParametersNal(long struct) { return StdVideoH265SubLayerHrdParameters.create(memGetAddress(struct + StdVideoH265HrdParameters.PSUBLAYERHRDPARAMETERSNAL)); }
-    /** Unsafe version of {@link #pSubLayerHrdParametersVcl}. */
+    /** Unsafe version of {@link #pSubLayerHrdParametersVcl() pSubLayerHrdParametersVcl}. */
     public static StdVideoH265SubLayerHrdParameters npSubLayerHrdParametersVcl(long struct) { return StdVideoH265SubLayerHrdParameters.create(memGetAddress(struct + StdVideoH265HrdParameters.PSUBLAYERHRDPARAMETERSVCL)); }
 
     /** Unsafe version of {@link #flags(StdVideoH265HrdFlags) flags}. */
@@ -431,29 +408,29 @@ public class StdVideoH265HrdParameters extends Struct<StdVideoH265HrdParameters>
     public static void ndpb_output_delay_length_minus1(long struct, byte value) { memPutByte(struct + StdVideoH265HrdParameters.DPB_OUTPUT_DELAY_LENGTH_MINUS1, value); }
     /** Unsafe version of {@link #cpb_cnt_minus1(ByteBuffer) cpb_cnt_minus1}. */
     public static void ncpb_cnt_minus1(long struct, ByteBuffer value) {
-        if (CHECKS) { checkGT(value, STD_VIDEO_H265_SUBLAYERS_LIST_SIZE); }
+        if (CHECKS) {
+            checkGT(value, STD_VIDEO_H265_SUBLAYERS_LIST_SIZE);
+        }
         memCopy(memAddress(value), struct + StdVideoH265HrdParameters.CPB_CNT_MINUS1, value.remaining() * 1);
     }
     /** Unsafe version of {@link #cpb_cnt_minus1(int, byte) cpb_cnt_minus1}. */
-    public static void ncpb_cnt_minus1(long struct, int index, byte value) {
-        memPutByte(struct + StdVideoH265HrdParameters.CPB_CNT_MINUS1 + check(index, STD_VIDEO_H265_SUBLAYERS_LIST_SIZE) * 1, value);
-    }
+    public static void ncpb_cnt_minus1(long struct, int index, byte value) { memPutByte(struct + StdVideoH265HrdParameters.CPB_CNT_MINUS1 + check(index, STD_VIDEO_H265_SUBLAYERS_LIST_SIZE) * 1, value); }
     /** Unsafe version of {@link #elemental_duration_in_tc_minus1(ShortBuffer) elemental_duration_in_tc_minus1}. */
     public static void nelemental_duration_in_tc_minus1(long struct, ShortBuffer value) {
-        if (CHECKS) { checkGT(value, STD_VIDEO_H265_SUBLAYERS_LIST_SIZE); }
+        if (CHECKS) {
+            checkGT(value, STD_VIDEO_H265_SUBLAYERS_LIST_SIZE);
+        }
         memCopy(memAddress(value), struct + StdVideoH265HrdParameters.ELEMENTAL_DURATION_IN_TC_MINUS1, value.remaining() * 2);
     }
     /** Unsafe version of {@link #elemental_duration_in_tc_minus1(int, short) elemental_duration_in_tc_minus1}. */
-    public static void nelemental_duration_in_tc_minus1(long struct, int index, short value) {
-        memPutShort(struct + StdVideoH265HrdParameters.ELEMENTAL_DURATION_IN_TC_MINUS1 + check(index, STD_VIDEO_H265_SUBLAYERS_LIST_SIZE) * 2, value);
-    }
+    public static void nelemental_duration_in_tc_minus1(long struct, int index, short value) { memPutShort(struct + StdVideoH265HrdParameters.ELEMENTAL_DURATION_IN_TC_MINUS1 + check(index, STD_VIDEO_H265_SUBLAYERS_LIST_SIZE) * 2, value); }
     static void nreserved(long struct, ShortBuffer value) {
-        if (CHECKS) { checkGT(value, 3); }
+        if (CHECKS) {
+            checkGT(value, 3);
+        }
         memCopy(memAddress(value), struct + StdVideoH265HrdParameters.RESERVED, value.remaining() * 2);
     }
-    static void nreserved(long struct, int index, short value) {
-        memPutShort(struct + StdVideoH265HrdParameters.RESERVED + check(index, 3) * 2, value);
-    }
+    static void nreserved(long struct, int index, short value) { memPutShort(struct + StdVideoH265HrdParameters.RESERVED + check(index, 3) * 2, value); }
     /** Unsafe version of {@link #pSubLayerHrdParametersNal(StdVideoH265SubLayerHrdParameters) pSubLayerHrdParametersNal}. */
     public static void npSubLayerHrdParametersNal(long struct, StdVideoH265SubLayerHrdParameters value) { memPutAddress(struct + StdVideoH265HrdParameters.PSUBLAYERHRDPARAMETERSNAL, value.address()); }
     /** Unsafe version of {@link #pSubLayerHrdParametersVcl(StdVideoH265SubLayerHrdParameters) pSubLayerHrdParametersVcl}. */
@@ -515,50 +492,35 @@ public class StdVideoH265HrdParameters extends Struct<StdVideoH265HrdParameters>
         /** @return a {@link StdVideoH265HrdFlags} view of the {@code flags} field. */
         public StdVideoH265HrdFlags flags() { return StdVideoH265HrdParameters.nflags(address()); }
         /** @return the value of the {@code tick_divisor_minus2} field. */
-        @NativeType("uint8_t")
-        public byte tick_divisor_minus2() { return StdVideoH265HrdParameters.ntick_divisor_minus2(address()); }
+        public @NativeType("uint8_t") byte tick_divisor_minus2() { return StdVideoH265HrdParameters.ntick_divisor_minus2(address()); }
         /** @return the value of the {@code du_cpb_removal_delay_increment_length_minus1} field. */
-        @NativeType("uint8_t")
-        public byte du_cpb_removal_delay_increment_length_minus1() { return StdVideoH265HrdParameters.ndu_cpb_removal_delay_increment_length_minus1(address()); }
+        public @NativeType("uint8_t") byte du_cpb_removal_delay_increment_length_minus1() { return StdVideoH265HrdParameters.ndu_cpb_removal_delay_increment_length_minus1(address()); }
         /** @return the value of the {@code dpb_output_delay_du_length_minus1} field. */
-        @NativeType("uint8_t")
-        public byte dpb_output_delay_du_length_minus1() { return StdVideoH265HrdParameters.ndpb_output_delay_du_length_minus1(address()); }
+        public @NativeType("uint8_t") byte dpb_output_delay_du_length_minus1() { return StdVideoH265HrdParameters.ndpb_output_delay_du_length_minus1(address()); }
         /** @return the value of the {@code bit_rate_scale} field. */
-        @NativeType("uint8_t")
-        public byte bit_rate_scale() { return StdVideoH265HrdParameters.nbit_rate_scale(address()); }
+        public @NativeType("uint8_t") byte bit_rate_scale() { return StdVideoH265HrdParameters.nbit_rate_scale(address()); }
         /** @return the value of the {@code cpb_size_scale} field. */
-        @NativeType("uint8_t")
-        public byte cpb_size_scale() { return StdVideoH265HrdParameters.ncpb_size_scale(address()); }
+        public @NativeType("uint8_t") byte cpb_size_scale() { return StdVideoH265HrdParameters.ncpb_size_scale(address()); }
         /** @return the value of the {@code cpb_size_du_scale} field. */
-        @NativeType("uint8_t")
-        public byte cpb_size_du_scale() { return StdVideoH265HrdParameters.ncpb_size_du_scale(address()); }
+        public @NativeType("uint8_t") byte cpb_size_du_scale() { return StdVideoH265HrdParameters.ncpb_size_du_scale(address()); }
         /** @return the value of the {@code initial_cpb_removal_delay_length_minus1} field. */
-        @NativeType("uint8_t")
-        public byte initial_cpb_removal_delay_length_minus1() { return StdVideoH265HrdParameters.ninitial_cpb_removal_delay_length_minus1(address()); }
+        public @NativeType("uint8_t") byte initial_cpb_removal_delay_length_minus1() { return StdVideoH265HrdParameters.ninitial_cpb_removal_delay_length_minus1(address()); }
         /** @return the value of the {@code au_cpb_removal_delay_length_minus1} field. */
-        @NativeType("uint8_t")
-        public byte au_cpb_removal_delay_length_minus1() { return StdVideoH265HrdParameters.nau_cpb_removal_delay_length_minus1(address()); }
+        public @NativeType("uint8_t") byte au_cpb_removal_delay_length_minus1() { return StdVideoH265HrdParameters.nau_cpb_removal_delay_length_minus1(address()); }
         /** @return the value of the {@code dpb_output_delay_length_minus1} field. */
-        @NativeType("uint8_t")
-        public byte dpb_output_delay_length_minus1() { return StdVideoH265HrdParameters.ndpb_output_delay_length_minus1(address()); }
+        public @NativeType("uint8_t") byte dpb_output_delay_length_minus1() { return StdVideoH265HrdParameters.ndpb_output_delay_length_minus1(address()); }
         /** @return a {@link ByteBuffer} view of the {@code cpb_cnt_minus1} field. */
-        @NativeType("uint8_t[STD_VIDEO_H265_SUBLAYERS_LIST_SIZE]")
-        public ByteBuffer cpb_cnt_minus1() { return StdVideoH265HrdParameters.ncpb_cnt_minus1(address()); }
+        public @NativeType("uint8_t[STD_VIDEO_H265_SUBLAYERS_LIST_SIZE]") ByteBuffer cpb_cnt_minus1() { return StdVideoH265HrdParameters.ncpb_cnt_minus1(address()); }
         /** @return the value at the specified index of the {@code cpb_cnt_minus1} field. */
-        @NativeType("uint8_t")
-        public byte cpb_cnt_minus1(int index) { return StdVideoH265HrdParameters.ncpb_cnt_minus1(address(), index); }
+        public @NativeType("uint8_t") byte cpb_cnt_minus1(int index) { return StdVideoH265HrdParameters.ncpb_cnt_minus1(address(), index); }
         /** @return a {@link ShortBuffer} view of the {@code elemental_duration_in_tc_minus1} field. */
-        @NativeType("uint16_t[STD_VIDEO_H265_SUBLAYERS_LIST_SIZE]")
-        public ShortBuffer elemental_duration_in_tc_minus1() { return StdVideoH265HrdParameters.nelemental_duration_in_tc_minus1(address()); }
+        public @NativeType("uint16_t[STD_VIDEO_H265_SUBLAYERS_LIST_SIZE]") ShortBuffer elemental_duration_in_tc_minus1() { return StdVideoH265HrdParameters.nelemental_duration_in_tc_minus1(address()); }
         /** @return the value at the specified index of the {@code elemental_duration_in_tc_minus1} field. */
-        @NativeType("uint16_t")
-        public short elemental_duration_in_tc_minus1(int index) { return StdVideoH265HrdParameters.nelemental_duration_in_tc_minus1(address(), index); }
+        public @NativeType("uint16_t") short elemental_duration_in_tc_minus1(int index) { return StdVideoH265HrdParameters.nelemental_duration_in_tc_minus1(address(), index); }
         /** @return a {@link StdVideoH265SubLayerHrdParameters} view of the struct pointed to by the {@code pSubLayerHrdParametersNal} field. */
-        @NativeType("StdVideoH265SubLayerHrdParameters const *")
-        public StdVideoH265SubLayerHrdParameters pSubLayerHrdParametersNal() { return StdVideoH265HrdParameters.npSubLayerHrdParametersNal(address()); }
+        public @NativeType("StdVideoH265SubLayerHrdParameters const *") StdVideoH265SubLayerHrdParameters pSubLayerHrdParametersNal() { return StdVideoH265HrdParameters.npSubLayerHrdParametersNal(address()); }
         /** @return a {@link StdVideoH265SubLayerHrdParameters} view of the struct pointed to by the {@code pSubLayerHrdParametersVcl} field. */
-        @NativeType("StdVideoH265SubLayerHrdParameters const *")
-        public StdVideoH265SubLayerHrdParameters pSubLayerHrdParametersVcl() { return StdVideoH265HrdParameters.npSubLayerHrdParametersVcl(address()); }
+        public @NativeType("StdVideoH265SubLayerHrdParameters const *") StdVideoH265SubLayerHrdParameters pSubLayerHrdParametersVcl() { return StdVideoH265HrdParameters.npSubLayerHrdParametersVcl(address()); }
 
         /** Copies the specified {@link StdVideoH265HrdFlags} to the {@code flags} field. */
         public StdVideoH265HrdParameters.Buffer flags(StdVideoH265HrdFlags value) { StdVideoH265HrdParameters.nflags(address(), value); return this; }

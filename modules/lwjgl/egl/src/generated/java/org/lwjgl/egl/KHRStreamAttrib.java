@@ -7,15 +7,29 @@ package org.lwjgl.egl;
 
 import org.jspecify.annotations.*;
 
-import org.lwjgl.*;
+import java.lang.foreign.*;
 
+import org.lwjgl.*;
 import org.lwjgl.system.*;
+import org.lwjgl.system.ffm.*;
 
 import static org.lwjgl.system.Checks.*;
-import static org.lwjgl.system.JNI.*;
 import static org.lwjgl.system.MemoryUtil.*;
+import static org.lwjgl.system.ffm.FFM.*;
 
 public class KHRStreamAttrib {
+
+    public static final Binding $ = ffmGenerate(Binding.class, EGL.LIBRARY_CONFIG);
+
+    @FFMFunctionAddress
+    @FFMPrefix("egl")
+    public interface Binding {
+        @FFMPointer long CreateStreamAttribKHR(MemorySegment __functionAddress, @FFMPointer long dpy, @FFMNullable @FFMPointer long attrib_list);
+        @FFMBooleanInt boolean SetStreamAttribKHR(MemorySegment __functionAddress, @FFMPointer long dpy, @FFMPointer long stream, @FFMUnsigned int attribute, long value);
+        @FFMBooleanInt boolean QueryStreamAttribKHR(MemorySegment __functionAddress, @FFMPointer long dpy, @FFMPointer long stream, @FFMUnsigned int attribute, @FFMPointer long value);
+        @FFMBooleanInt boolean StreamConsumerAcquireAttribKHR(MemorySegment __functionAddress, @FFMPointer long dpy, @FFMPointer long stream, @FFMNullable @FFMPointer long attrib_list);
+        @FFMBooleanInt boolean StreamConsumerReleaseAttribKHR(MemorySegment __functionAddress, @FFMPointer long dpy, @FFMPointer long stream, @FFMNullable @FFMPointer long attrib_list);
+    }
 
     protected KHRStreamAttrib() {
         throw new UnsupportedOperationException();
@@ -25,17 +39,12 @@ public class KHRStreamAttrib {
 
     /** {@code EGLStreamKHR eglCreateStreamAttribKHR(EGLDisplay dpy, EGLAttrib const * attrib_list)} */
     public static long neglCreateStreamAttribKHR(long dpy, long attrib_list) {
-        long __functionAddress = EGL.getCapabilities().eglCreateStreamAttribKHR;
-        if (CHECKS) {
-            check(__functionAddress);
-            check(dpy);
-        }
-        return callPPP(dpy, attrib_list, __functionAddress);
+        var __functionAddress = EGL.getCapabilities().eglCreateStreamAttribKHR;
+        return $.CreateStreamAttribKHR(__functionAddress, dpy, attrib_list);
     }
 
     /** {@code EGLStreamKHR eglCreateStreamAttribKHR(EGLDisplay dpy, EGLAttrib const * attrib_list)} */
-    @NativeType("EGLStreamKHR")
-    public static long eglCreateStreamAttribKHR(@NativeType("EGLDisplay") long dpy, @NativeType("EGLAttrib const *") @Nullable PointerBuffer attrib_list) {
+    public static @NativeType("EGLStreamKHR") long eglCreateStreamAttribKHR(@NativeType("EGLDisplay") long dpy, @Nullable @NativeType("EGLAttrib const *") PointerBuffer attrib_list) {
         if (CHECKS) {
             checkNTSafe(attrib_list, EGL10.EGL_NONE);
         }
@@ -45,33 +54,21 @@ public class KHRStreamAttrib {
     // --- [ eglSetStreamAttribKHR ] ---
 
     /** {@code EGLBoolean eglSetStreamAttribKHR(EGLDisplay dpy, EGLStreamKHR stream, EGLenum attribute, EGLAttrib value)} */
-    @NativeType("EGLBoolean")
-    public static boolean eglSetStreamAttribKHR(@NativeType("EGLDisplay") long dpy, @NativeType("EGLStreamKHR") long stream, @NativeType("EGLenum") int attribute, @NativeType("EGLAttrib") long value) {
-        long __functionAddress = EGL.getCapabilities().eglSetStreamAttribKHR;
-        if (CHECKS) {
-            check(__functionAddress);
-            check(dpy);
-            check(stream);
-        }
-        return callPPPI(dpy, stream, attribute, value, __functionAddress) != 0;
+    public static @NativeType("EGLBoolean") boolean eglSetStreamAttribKHR(@NativeType("EGLDisplay") long dpy, @NativeType("EGLStreamKHR") long stream, @NativeType("EGLenum") int attribute, @NativeType("EGLAttrib") long value) {
+        var __functionAddress = EGL.getCapabilities().eglSetStreamAttribKHR;
+        return $.SetStreamAttribKHR(__functionAddress, dpy, stream, attribute, value);
     }
 
     // --- [ eglQueryStreamAttribKHR ] ---
 
     /** {@code EGLBoolean eglQueryStreamAttribKHR(EGLDisplay dpy, EGLStreamKHR stream, EGLenum attribute, EGLAttrib * value)} */
     public static int neglQueryStreamAttribKHR(long dpy, long stream, int attribute, long value) {
-        long __functionAddress = EGL.getCapabilities().eglQueryStreamAttribKHR;
-        if (CHECKS) {
-            check(__functionAddress);
-            check(dpy);
-            check(stream);
-        }
-        return callPPPI(dpy, stream, attribute, value, __functionAddress);
+        var __functionAddress = EGL.getCapabilities().eglQueryStreamAttribKHR;
+        return $.QueryStreamAttribKHR(__functionAddress, dpy, stream, attribute, value) ? 1 : 0;
     }
 
     /** {@code EGLBoolean eglQueryStreamAttribKHR(EGLDisplay dpy, EGLStreamKHR stream, EGLenum attribute, EGLAttrib * value)} */
-    @NativeType("EGLBoolean")
-    public static boolean eglQueryStreamAttribKHR(@NativeType("EGLDisplay") long dpy, @NativeType("EGLStreamKHR") long stream, @NativeType("EGLenum") int attribute, @NativeType("EGLAttrib *") PointerBuffer value) {
+    public static @NativeType("EGLBoolean") boolean eglQueryStreamAttribKHR(@NativeType("EGLDisplay") long dpy, @NativeType("EGLStreamKHR") long stream, @NativeType("EGLenum") int attribute, @NativeType("EGLAttrib *") PointerBuffer value) {
         if (CHECKS) {
             check(value, 1);
         }
@@ -82,18 +79,12 @@ public class KHRStreamAttrib {
 
     /** {@code EGLBoolean eglStreamConsumerAcquireAttribKHR(EGLDisplay dpy, EGLStreamKHR stream, EGLAttrib const * attrib_list)} */
     public static int neglStreamConsumerAcquireAttribKHR(long dpy, long stream, long attrib_list) {
-        long __functionAddress = EGL.getCapabilities().eglStreamConsumerAcquireAttribKHR;
-        if (CHECKS) {
-            check(__functionAddress);
-            check(dpy);
-            check(stream);
-        }
-        return callPPPI(dpy, stream, attrib_list, __functionAddress);
+        var __functionAddress = EGL.getCapabilities().eglStreamConsumerAcquireAttribKHR;
+        return $.StreamConsumerAcquireAttribKHR(__functionAddress, dpy, stream, attrib_list) ? 1 : 0;
     }
 
     /** {@code EGLBoolean eglStreamConsumerAcquireAttribKHR(EGLDisplay dpy, EGLStreamKHR stream, EGLAttrib const * attrib_list)} */
-    @NativeType("EGLBoolean")
-    public static boolean eglStreamConsumerAcquireAttribKHR(@NativeType("EGLDisplay") long dpy, @NativeType("EGLStreamKHR") long stream, @NativeType("EGLAttrib const *") @Nullable PointerBuffer attrib_list) {
+    public static @NativeType("EGLBoolean") boolean eglStreamConsumerAcquireAttribKHR(@NativeType("EGLDisplay") long dpy, @NativeType("EGLStreamKHR") long stream, @Nullable @NativeType("EGLAttrib const *") PointerBuffer attrib_list) {
         if (CHECKS) {
             checkNTSafe(attrib_list, EGL10.EGL_NONE);
         }
@@ -104,18 +95,12 @@ public class KHRStreamAttrib {
 
     /** {@code EGLBoolean eglStreamConsumerReleaseAttribKHR(EGLDisplay dpy, EGLStreamKHR stream, EGLAttrib const * attrib_list)} */
     public static int neglStreamConsumerReleaseAttribKHR(long dpy, long stream, long attrib_list) {
-        long __functionAddress = EGL.getCapabilities().eglStreamConsumerReleaseAttribKHR;
-        if (CHECKS) {
-            check(__functionAddress);
-            check(dpy);
-            check(stream);
-        }
-        return callPPPI(dpy, stream, attrib_list, __functionAddress);
+        var __functionAddress = EGL.getCapabilities().eglStreamConsumerReleaseAttribKHR;
+        return $.StreamConsumerReleaseAttribKHR(__functionAddress, dpy, stream, attrib_list) ? 1 : 0;
     }
 
     /** {@code EGLBoolean eglStreamConsumerReleaseAttribKHR(EGLDisplay dpy, EGLStreamKHR stream, EGLAttrib const * attrib_list)} */
-    @NativeType("EGLBoolean")
-    public static boolean eglStreamConsumerReleaseAttribKHR(@NativeType("EGLDisplay") long dpy, @NativeType("EGLStreamKHR") long stream, @NativeType("EGLAttrib const *") @Nullable PointerBuffer attrib_list) {
+    public static @NativeType("EGLBoolean") boolean eglStreamConsumerReleaseAttribKHR(@NativeType("EGLDisplay") long dpy, @NativeType("EGLStreamKHR") long stream, @Nullable @NativeType("EGLAttrib const *") PointerBuffer attrib_list) {
         if (CHECKS) {
             checkNTSafe(attrib_list, EGL10.EGL_NONE);
         }

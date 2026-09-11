@@ -13,7 +13,6 @@ import org.lwjgl.*;
 import org.lwjgl.system.*;
 
 import static org.lwjgl.system.MemoryUtil.*;
-import static org.lwjgl.system.MemoryStack.*;
 
 /**
  * <pre>{@code
@@ -36,7 +35,7 @@ public class VkClearDepthStencilValue extends Struct<VkClearDepthStencilValue> i
         STENCIL;
 
     static {
-        Layout layout = __struct(
+        var layout = __struct(
             __member(4),
             __member(4)
         );
@@ -64,7 +63,8 @@ public class VkClearDepthStencilValue extends Struct<VkClearDepthStencilValue> i
      * <p>The created instance holds a strong reference to the container object.</p>
      */
     public VkClearDepthStencilValue(ByteBuffer container) {
-        super(memAddress(container), __checkContainer(container, SIZEOF));
+        __checkContainer(container, SIZEOF);
+        super(memAddress(container), container);
     }
 
     @Override
@@ -73,8 +73,7 @@ public class VkClearDepthStencilValue extends Struct<VkClearDepthStencilValue> i
     /** @return the value of the {@code depth} field. */
     public float depth() { return ndepth(address()); }
     /** @return the value of the {@code stencil} field. */
-    @NativeType("uint32_t")
-    public int stencil() { return nstencil(address()); }
+    public @NativeType("uint32_t") int stencil() { return nstencil(address()); }
 
     /** Sets the specified value to the {@code depth} field. */
     public VkClearDepthStencilValue depth(float value) { ndepth(address(), value); return this; }
@@ -88,7 +87,6 @@ public class VkClearDepthStencilValue extends Struct<VkClearDepthStencilValue> i
     ) {
         depth(depth);
         stencil(stencil);
-
         return this;
     }
 
@@ -118,7 +116,7 @@ public class VkClearDepthStencilValue extends Struct<VkClearDepthStencilValue> i
 
     /** Returns a new {@code VkClearDepthStencilValue} instance allocated with {@link BufferUtils}. */
     public static VkClearDepthStencilValue create() {
-        ByteBuffer container = BufferUtils.createByteBuffer(SIZEOF);
+        var container = BufferUtils.createByteBuffer(SIZEOF);
         return new VkClearDepthStencilValue(memAddress(container), container);
     }
 
@@ -156,7 +154,7 @@ public class VkClearDepthStencilValue extends Struct<VkClearDepthStencilValue> i
      * @param capacity the buffer capacity
      */
     public static VkClearDepthStencilValue.Buffer create(int capacity) {
-        ByteBuffer container = __create(capacity, SIZEOF);
+        var container = __create(capacity, SIZEOF);
         return new Buffer(memAddress(container), container, -1, 0, capacity, capacity);
     }
 
@@ -215,9 +213,9 @@ public class VkClearDepthStencilValue extends Struct<VkClearDepthStencilValue> i
 
     // -----------------------------------
 
-    /** Unsafe version of {@link #depth}. */
+    /** Unsafe version of {@link #depth() depth}. */
     public static float ndepth(long struct) { return memGetFloat(struct + VkClearDepthStencilValue.DEPTH); }
-    /** Unsafe version of {@link #stencil}. */
+    /** Unsafe version of {@link #stencil() stencil}. */
     public static int nstencil(long struct) { return memGetInt(struct + VkClearDepthStencilValue.STENCIL); }
 
     /** Unsafe version of {@link #depth(float) depth}. */
@@ -271,8 +269,7 @@ public class VkClearDepthStencilValue extends Struct<VkClearDepthStencilValue> i
         /** @return the value of the {@code depth} field. */
         public float depth() { return VkClearDepthStencilValue.ndepth(address()); }
         /** @return the value of the {@code stencil} field. */
-        @NativeType("uint32_t")
-        public int stencil() { return VkClearDepthStencilValue.nstencil(address()); }
+        public @NativeType("uint32_t") int stencil() { return VkClearDepthStencilValue.nstencil(address()); }
 
         /** Sets the specified value to the {@code depth} field. */
         public VkClearDepthStencilValue.Buffer depth(float value) { VkClearDepthStencilValue.ndepth(address(), value); return this; }

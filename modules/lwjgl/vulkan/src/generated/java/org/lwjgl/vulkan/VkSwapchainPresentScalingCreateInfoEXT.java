@@ -13,7 +13,6 @@ import org.lwjgl.*;
 import org.lwjgl.system.*;
 
 import static org.lwjgl.system.MemoryUtil.*;
-import static org.lwjgl.system.MemoryStack.*;
 
 /**
  * <pre>{@code
@@ -79,7 +78,6 @@ public class VkSwapchainPresentScalingCreateInfoEXT extends VkSwapchainPresentSc
         scalingBehavior(scalingBehavior);
         presentGravityX(presentGravityX);
         presentGravityY(presentGravityY);
-
         return this;
     }
 
@@ -109,7 +107,7 @@ public class VkSwapchainPresentScalingCreateInfoEXT extends VkSwapchainPresentSc
 
     /** Returns a new {@code VkSwapchainPresentScalingCreateInfoEXT} instance allocated with {@link BufferUtils}. */
     public static VkSwapchainPresentScalingCreateInfoEXT create() {
-        ByteBuffer container = BufferUtils.createByteBuffer(SIZEOF);
+        var container = BufferUtils.createByteBuffer(SIZEOF);
         return new VkSwapchainPresentScalingCreateInfoEXT(memAddress(container), container);
     }
 
@@ -147,7 +145,7 @@ public class VkSwapchainPresentScalingCreateInfoEXT extends VkSwapchainPresentSc
      * @param capacity the buffer capacity
      */
     public static VkSwapchainPresentScalingCreateInfoEXT.Buffer create(int capacity) {
-        ByteBuffer container = __create(capacity, SIZEOF);
+        var container = __create(capacity, SIZEOF);
         return new Buffer(memAddress(container), container, -1, 0, capacity, capacity);
     }
 

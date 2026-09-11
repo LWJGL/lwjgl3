@@ -13,7 +13,6 @@ import org.lwjgl.*;
 import org.lwjgl.system.*;
 
 import static org.lwjgl.system.MemoryUtil.*;
-import static org.lwjgl.system.MemoryStack.*;
 
 /**
  * <pre>{@code
@@ -38,7 +37,7 @@ public class XrEventDataEyeCalibrationChangedML extends Struct<XrEventDataEyeCal
         STATUS;
 
     static {
-        Layout layout = __struct(
+        var layout = __struct(
             __member(4),
             __member(POINTER_SIZE),
             __member(4)
@@ -68,21 +67,19 @@ public class XrEventDataEyeCalibrationChangedML extends Struct<XrEventDataEyeCal
      * <p>The created instance holds a strong reference to the container object.</p>
      */
     public XrEventDataEyeCalibrationChangedML(ByteBuffer container) {
-        super(memAddress(container), __checkContainer(container, SIZEOF));
+        __checkContainer(container, SIZEOF);
+        super(memAddress(container), container);
     }
 
     @Override
     public int sizeof() { return SIZEOF; }
 
     /** @return the value of the {@code type} field. */
-    @NativeType("XrStructureType")
-    public int type() { return ntype(address()); }
+    public @NativeType("XrStructureType") int type() { return ntype(address()); }
     /** @return the value of the {@code next} field. */
-    @NativeType("void const *")
-    public long next() { return nnext(address()); }
+    public @NativeType("void const *") long next() { return nnext(address()); }
     /** @return the value of the {@code status} field. */
-    @NativeType("XrEyeCalibrationStatusML")
-    public int status() { return nstatus(address()); }
+    public @NativeType("XrEyeCalibrationStatusML") int status() { return nstatus(address()); }
 
     /** Sets the specified value to the {@code type} field. */
     public XrEventDataEyeCalibrationChangedML type(@NativeType("XrStructureType") int value) { ntype(address(), value); return this; }
@@ -98,7 +95,6 @@ public class XrEventDataEyeCalibrationChangedML extends Struct<XrEventDataEyeCal
     ) {
         type(type);
         next(next);
-
         return this;
     }
 
@@ -128,7 +124,7 @@ public class XrEventDataEyeCalibrationChangedML extends Struct<XrEventDataEyeCal
 
     /** Returns a new {@code XrEventDataEyeCalibrationChangedML} instance allocated with {@link BufferUtils}. */
     public static XrEventDataEyeCalibrationChangedML create() {
-        ByteBuffer container = BufferUtils.createByteBuffer(SIZEOF);
+        var container = BufferUtils.createByteBuffer(SIZEOF);
         return new XrEventDataEyeCalibrationChangedML(memAddress(container), container);
     }
 
@@ -171,7 +167,7 @@ public class XrEventDataEyeCalibrationChangedML extends Struct<XrEventDataEyeCal
      * @param capacity the buffer capacity
      */
     public static XrEventDataEyeCalibrationChangedML.Buffer create(int capacity) {
-        ByteBuffer container = __create(capacity, SIZEOF);
+        var container = __create(capacity, SIZEOF);
         return new Buffer(memAddress(container), container, -1, 0, capacity, capacity);
     }
 
@@ -235,11 +231,11 @@ public class XrEventDataEyeCalibrationChangedML extends Struct<XrEventDataEyeCal
 
     // -----------------------------------
 
-    /** Unsafe version of {@link #type}. */
+    /** Unsafe version of {@link #type() type}. */
     public static int ntype(long struct) { return memGetInt(struct + XrEventDataEyeCalibrationChangedML.TYPE); }
-    /** Unsafe version of {@link #next}. */
+    /** Unsafe version of {@link #next() next}. */
     public static long nnext(long struct) { return memGetAddress(struct + XrEventDataEyeCalibrationChangedML.NEXT); }
-    /** Unsafe version of {@link #status}. */
+    /** Unsafe version of {@link #status() status}. */
     public static int nstatus(long struct) { return memGetInt(struct + XrEventDataEyeCalibrationChangedML.STATUS); }
 
     /** Unsafe version of {@link #type(int) type}. */
@@ -291,14 +287,11 @@ public class XrEventDataEyeCalibrationChangedML extends Struct<XrEventDataEyeCal
         }
 
         /** @return the value of the {@code type} field. */
-        @NativeType("XrStructureType")
-        public int type() { return XrEventDataEyeCalibrationChangedML.ntype(address()); }
+        public @NativeType("XrStructureType") int type() { return XrEventDataEyeCalibrationChangedML.ntype(address()); }
         /** @return the value of the {@code next} field. */
-        @NativeType("void const *")
-        public long next() { return XrEventDataEyeCalibrationChangedML.nnext(address()); }
+        public @NativeType("void const *") long next() { return XrEventDataEyeCalibrationChangedML.nnext(address()); }
         /** @return the value of the {@code status} field. */
-        @NativeType("XrEyeCalibrationStatusML")
-        public int status() { return XrEventDataEyeCalibrationChangedML.nstatus(address()); }
+        public @NativeType("XrEyeCalibrationStatusML") int status() { return XrEventDataEyeCalibrationChangedML.nstatus(address()); }
 
         /** Sets the specified value to the {@code type} field. */
         public XrEventDataEyeCalibrationChangedML.Buffer type(@NativeType("XrStructureType") int value) { XrEventDataEyeCalibrationChangedML.ntype(address(), value); return this; }

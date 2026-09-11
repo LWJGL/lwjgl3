@@ -8,11 +8,9 @@ package org.lwjgl.opengl;
 import java.nio.*;
 
 import org.lwjgl.*;
-
 import org.lwjgl.system.*;
 
 import static org.lwjgl.system.Checks.*;
-import static org.lwjgl.system.JNI.*;
 import static org.lwjgl.system.MemoryUtil.*;
 
 public class GL14C extends GL13C {
@@ -147,45 +145,5 @@ public class GL14C extends GL13C {
 
     /** {@code void glBlendFuncSeparate(GLenum sfactorRGB, GLenum dfactorRGB, GLenum sfactorAlpha, GLenum dfactorAlpha)} */
     public static native void glBlendFuncSeparate(@NativeType("GLenum") int sfactorRGB, @NativeType("GLenum") int dfactorRGB, @NativeType("GLenum") int sfactorAlpha, @NativeType("GLenum") int dfactorAlpha);
-
-    /** {@code void glMultiDrawArrays(GLenum mode, GLint const * first, GLsizei const * count, GLsizei drawcount)} */
-    public static void glMultiDrawArrays(@NativeType("GLenum") int mode, @NativeType("GLint const *") int[] first, @NativeType("GLsizei const *") int[] count) {
-        long __functionAddress = GL.getICD().glMultiDrawArrays;
-        if (CHECKS) {
-            check(__functionAddress);
-            check(count, first.length);
-        }
-        callPPV(mode, first, count, first.length, __functionAddress);
-    }
-
-    /** {@code void glMultiDrawElements(GLenum mode, GLsizei * count, GLenum type, void const ** indices, GLsizei drawcount)} */
-    public static void glMultiDrawElements(@NativeType("GLenum") int mode, @NativeType("GLsizei *") int[] count, @NativeType("GLenum") int type, @NativeType("void const **") PointerBuffer indices) {
-        long __functionAddress = GL.getICD().glMultiDrawElements;
-        if (CHECKS) {
-            check(__functionAddress);
-            check(indices, count.length);
-        }
-        callPPV(mode, count, type, memAddress(indices), count.length, __functionAddress);
-    }
-
-    /** {@code void glPointParameterfv(GLenum pname, GLfloat const * params)} */
-    public static void glPointParameterfv(@NativeType("GLenum") int pname, @NativeType("GLfloat const *") float[] params) {
-        long __functionAddress = GL.getICD().glPointParameterfv;
-        if (CHECKS) {
-            check(__functionAddress);
-            check(params, 3);
-        }
-        callPV(pname, params, __functionAddress);
-    }
-
-    /** {@code void glPointParameteriv(GLenum pname, GLint const * params)} */
-    public static void glPointParameteriv(@NativeType("GLenum") int pname, @NativeType("GLint const *") int[] params) {
-        long __functionAddress = GL.getICD().glPointParameteriv;
-        if (CHECKS) {
-            check(__functionAddress);
-            check(params, 3);
-        }
-        callPV(pname, params, __functionAddress);
-    }
 
 }

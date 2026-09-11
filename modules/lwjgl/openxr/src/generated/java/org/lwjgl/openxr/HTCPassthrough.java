@@ -5,15 +5,26 @@
  */
 package org.lwjgl.openxr;
 
-import org.lwjgl.*;
+import java.lang.foreign.*;
 
+import org.lwjgl.*;
 import org.lwjgl.system.*;
+import org.lwjgl.system.ffm.*;
 
 import static org.lwjgl.system.Checks.*;
-import static org.lwjgl.system.JNI.*;
 import static org.lwjgl.system.MemoryUtil.*;
+import static org.lwjgl.system.ffm.FFM.*;
 
 public class HTCPassthrough {
+
+    public static final Binding $ = ffmGenerate(Binding.class, XR.LIBRARY_CONFIG);
+
+    @FFMFunctionAddress
+    @FFMPrefix("xr")
+    public interface Binding {
+        int CreatePassthroughHTC(MemorySegment __functionAddress, @FFMPointer long session, @FFMPointer long createInfo, @FFMPointer long passthrough);
+        int DestroyPassthroughHTC(MemorySegment __functionAddress, @FFMPointer long passthrough);
+    }
 
     public static final int XR_HTC_passthrough_SPEC_VERSION = 1;
 
@@ -39,16 +50,12 @@ public class HTCPassthrough {
 
     /** {@code XrResult xrCreatePassthroughHTC(XrSession session, XrPassthroughCreateInfoHTC const * createInfo, XrPassthroughHTC * passthrough)} */
     public static int nxrCreatePassthroughHTC(XrSession session, long createInfo, long passthrough) {
-        long __functionAddress = session.getCapabilities().xrCreatePassthroughHTC;
-        if (CHECKS) {
-            check(__functionAddress);
-        }
-        return callPPPI(session.address(), createInfo, passthrough, __functionAddress);
+        var __functionAddress = session.capabilities().xrCreatePassthroughHTC;
+        return $.CreatePassthroughHTC(__functionAddress, session.address(), createInfo, passthrough);
     }
 
     /** {@code XrResult xrCreatePassthroughHTC(XrSession session, XrPassthroughCreateInfoHTC const * createInfo, XrPassthroughHTC * passthrough)} */
-    @NativeType("XrResult")
-    public static int xrCreatePassthroughHTC(XrSession session, @NativeType("XrPassthroughCreateInfoHTC const *") XrPassthroughCreateInfoHTC createInfo, @NativeType("XrPassthroughHTC *") PointerBuffer passthrough) {
+    public static @NativeType("XrResult") int xrCreatePassthroughHTC(XrSession session, @NativeType("XrPassthroughCreateInfoHTC const *") XrPassthroughCreateInfoHTC createInfo, @NativeType("XrPassthroughHTC *") PointerBuffer passthrough) {
         if (CHECKS) {
             check(passthrough, 1);
         }
@@ -58,13 +65,9 @@ public class HTCPassthrough {
     // --- [ xrDestroyPassthroughHTC ] ---
 
     /** {@code XrResult xrDestroyPassthroughHTC(XrPassthroughHTC passthrough)} */
-    @NativeType("XrResult")
-    public static int xrDestroyPassthroughHTC(XrPassthroughHTC passthrough) {
-        long __functionAddress = passthrough.getCapabilities().xrDestroyPassthroughHTC;
-        if (CHECKS) {
-            check(__functionAddress);
-        }
-        return callPI(passthrough.address(), __functionAddress);
+    public static @NativeType("XrResult") int xrDestroyPassthroughHTC(XrPassthroughHTC passthrough) {
+        var __functionAddress = passthrough.capabilities().xrDestroyPassthroughHTC;
+        return $.DestroyPassthroughHTC(__functionAddress, passthrough.address());
     }
 
 }

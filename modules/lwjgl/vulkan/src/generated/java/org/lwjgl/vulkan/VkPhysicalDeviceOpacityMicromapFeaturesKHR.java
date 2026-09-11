@@ -13,7 +13,6 @@ import org.lwjgl.*;
 import org.lwjgl.system.*;
 
 import static org.lwjgl.system.MemoryUtil.*;
-import static org.lwjgl.system.MemoryStack.*;
 
 /**
  * <pre>{@code
@@ -38,7 +37,7 @@ public class VkPhysicalDeviceOpacityMicromapFeaturesKHR extends Struct<VkPhysica
         MICROMAP;
 
     static {
-        Layout layout = __struct(
+        var layout = __struct(
             __member(4),
             __member(POINTER_SIZE),
             __member(4)
@@ -68,21 +67,19 @@ public class VkPhysicalDeviceOpacityMicromapFeaturesKHR extends Struct<VkPhysica
      * <p>The created instance holds a strong reference to the container object.</p>
      */
     public VkPhysicalDeviceOpacityMicromapFeaturesKHR(ByteBuffer container) {
-        super(memAddress(container), __checkContainer(container, SIZEOF));
+        __checkContainer(container, SIZEOF);
+        super(memAddress(container), container);
     }
 
     @Override
     public int sizeof() { return SIZEOF; }
 
     /** @return the value of the {@code sType} field. */
-    @NativeType("VkStructureType")
-    public int sType() { return nsType(address()); }
+    public @NativeType("VkStructureType") int sType() { return nsType(address()); }
     /** @return the value of the {@code pNext} field. */
-    @NativeType("void *")
-    public long pNext() { return npNext(address()); }
+    public @NativeType("void *") long pNext() { return npNext(address()); }
     /** @return the value of the {@code micromap} field. */
-    @NativeType("VkBool32")
-    public boolean micromap() { return nmicromap(address()) != 0; }
+    public @NativeType("VkBool32") boolean micromap() { return nmicromap(address()) != 0; }
 
     /** Sets the specified value to the {@code sType} field. */
     public VkPhysicalDeviceOpacityMicromapFeaturesKHR sType(@NativeType("VkStructureType") int value) { nsType(address(), value); return this; }
@@ -102,7 +99,6 @@ public class VkPhysicalDeviceOpacityMicromapFeaturesKHR extends Struct<VkPhysica
         sType(sType);
         pNext(pNext);
         micromap(micromap);
-
         return this;
     }
 
@@ -132,7 +128,7 @@ public class VkPhysicalDeviceOpacityMicromapFeaturesKHR extends Struct<VkPhysica
 
     /** Returns a new {@code VkPhysicalDeviceOpacityMicromapFeaturesKHR} instance allocated with {@link BufferUtils}. */
     public static VkPhysicalDeviceOpacityMicromapFeaturesKHR create() {
-        ByteBuffer container = BufferUtils.createByteBuffer(SIZEOF);
+        var container = BufferUtils.createByteBuffer(SIZEOF);
         return new VkPhysicalDeviceOpacityMicromapFeaturesKHR(memAddress(container), container);
     }
 
@@ -170,7 +166,7 @@ public class VkPhysicalDeviceOpacityMicromapFeaturesKHR extends Struct<VkPhysica
      * @param capacity the buffer capacity
      */
     public static VkPhysicalDeviceOpacityMicromapFeaturesKHR.Buffer create(int capacity) {
-        ByteBuffer container = __create(capacity, SIZEOF);
+        var container = __create(capacity, SIZEOF);
         return new Buffer(memAddress(container), container, -1, 0, capacity, capacity);
     }
 
@@ -229,11 +225,11 @@ public class VkPhysicalDeviceOpacityMicromapFeaturesKHR extends Struct<VkPhysica
 
     // -----------------------------------
 
-    /** Unsafe version of {@link #sType}. */
+    /** Unsafe version of {@link #sType() sType}. */
     public static int nsType(long struct) { return memGetInt(struct + VkPhysicalDeviceOpacityMicromapFeaturesKHR.STYPE); }
-    /** Unsafe version of {@link #pNext}. */
+    /** Unsafe version of {@link #pNext() pNext}. */
     public static long npNext(long struct) { return memGetAddress(struct + VkPhysicalDeviceOpacityMicromapFeaturesKHR.PNEXT); }
-    /** Unsafe version of {@link #micromap}. */
+    /** Unsafe version of {@link #micromap() micromap}. */
     public static int nmicromap(long struct) { return memGetInt(struct + VkPhysicalDeviceOpacityMicromapFeaturesKHR.MICROMAP); }
 
     /** Unsafe version of {@link #sType(int) sType}. */
@@ -287,14 +283,11 @@ public class VkPhysicalDeviceOpacityMicromapFeaturesKHR extends Struct<VkPhysica
         }
 
         /** @return the value of the {@code sType} field. */
-        @NativeType("VkStructureType")
-        public int sType() { return VkPhysicalDeviceOpacityMicromapFeaturesKHR.nsType(address()); }
+        public @NativeType("VkStructureType") int sType() { return VkPhysicalDeviceOpacityMicromapFeaturesKHR.nsType(address()); }
         /** @return the value of the {@code pNext} field. */
-        @NativeType("void *")
-        public long pNext() { return VkPhysicalDeviceOpacityMicromapFeaturesKHR.npNext(address()); }
+        public @NativeType("void *") long pNext() { return VkPhysicalDeviceOpacityMicromapFeaturesKHR.npNext(address()); }
         /** @return the value of the {@code micromap} field. */
-        @NativeType("VkBool32")
-        public boolean micromap() { return VkPhysicalDeviceOpacityMicromapFeaturesKHR.nmicromap(address()) != 0; }
+        public @NativeType("VkBool32") boolean micromap() { return VkPhysicalDeviceOpacityMicromapFeaturesKHR.nmicromap(address()) != 0; }
 
         /** Sets the specified value to the {@code sType} field. */
         public VkPhysicalDeviceOpacityMicromapFeaturesKHR.Buffer sType(@NativeType("VkStructureType") int value) { VkPhysicalDeviceOpacityMicromapFeaturesKHR.nsType(address(), value); return this; }

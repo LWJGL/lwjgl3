@@ -13,7 +13,6 @@ import org.lwjgl.*;
 import org.lwjgl.system.*;
 
 import static org.lwjgl.system.MemoryUtil.*;
-import static org.lwjgl.system.MemoryStack.*;
 
 /**
  * <pre><code>
@@ -39,7 +38,7 @@ public class FMOD_STUDIO_TIMELINE_NESTED_BEAT_PROPERTIES extends Struct<FMOD_STU
         FMOD_GUID.createSafe(NULL);
         FMOD_STUDIO_TIMELINE_BEAT_PROPERTIES.createSafe(NULL);
 
-        Layout layout = __struct(
+        var layout = __struct(
             __member(FMOD_GUID.SIZEOF, FMOD_GUID.ALIGNOF),
             __member(FMOD_STUDIO_TIMELINE_BEAT_PROPERTIES.SIZEOF, FMOD_STUDIO_TIMELINE_BEAT_PROPERTIES.ALIGNOF)
         );
@@ -67,7 +66,8 @@ public class FMOD_STUDIO_TIMELINE_NESTED_BEAT_PROPERTIES extends Struct<FMOD_STU
      * <p>The created instance holds a strong reference to the container object.</p>
      */
     public FMOD_STUDIO_TIMELINE_NESTED_BEAT_PROPERTIES(ByteBuffer container) {
-        super(memAddress(container), __checkContainer(container, SIZEOF));
+        __checkContainer(container, SIZEOF);
+        super(memAddress(container), container);
     }
 
     @Override
@@ -94,7 +94,6 @@ public class FMOD_STUDIO_TIMELINE_NESTED_BEAT_PROPERTIES extends Struct<FMOD_STU
     ) {
         eventid(eventid);
         properties(properties);
-
         return this;
     }
 
@@ -124,7 +123,7 @@ public class FMOD_STUDIO_TIMELINE_NESTED_BEAT_PROPERTIES extends Struct<FMOD_STU
 
     /** Returns a new {@code FMOD_STUDIO_TIMELINE_NESTED_BEAT_PROPERTIES} instance allocated with {@link BufferUtils}. */
     public static FMOD_STUDIO_TIMELINE_NESTED_BEAT_PROPERTIES create() {
-        ByteBuffer container = BufferUtils.createByteBuffer(SIZEOF);
+        var container = BufferUtils.createByteBuffer(SIZEOF);
         return new FMOD_STUDIO_TIMELINE_NESTED_BEAT_PROPERTIES(memAddress(container), container);
     }
 
@@ -162,7 +161,7 @@ public class FMOD_STUDIO_TIMELINE_NESTED_BEAT_PROPERTIES extends Struct<FMOD_STU
      * @param capacity the buffer capacity
      */
     public static FMOD_STUDIO_TIMELINE_NESTED_BEAT_PROPERTIES.Buffer create(int capacity) {
-        ByteBuffer container = __create(capacity, SIZEOF);
+        var container = __create(capacity, SIZEOF);
         return new Buffer(memAddress(container), container, -1, 0, capacity, capacity);
     }
 
@@ -221,9 +220,9 @@ public class FMOD_STUDIO_TIMELINE_NESTED_BEAT_PROPERTIES extends Struct<FMOD_STU
 
     // -----------------------------------
 
-    /** Unsafe version of {@link #eventid}. */
+    /** Unsafe version of {@link #eventid() eventid}. */
     public static FMOD_GUID neventid(long struct) { return FMOD_GUID.create(struct + FMOD_STUDIO_TIMELINE_NESTED_BEAT_PROPERTIES.EVENTID); }
-    /** Unsafe version of {@link #properties}. */
+    /** Unsafe version of {@link #properties() properties}. */
     public static FMOD_STUDIO_TIMELINE_BEAT_PROPERTIES nproperties(long struct) { return FMOD_STUDIO_TIMELINE_BEAT_PROPERTIES.create(struct + FMOD_STUDIO_TIMELINE_NESTED_BEAT_PROPERTIES.PROPERTIES); }
 
     /** Unsafe version of {@link #eventid(FMOD_GUID) eventid}. */

@@ -13,8 +13,6 @@ import org.lwjgl.*;
 import org.lwjgl.system.*;
 
 import static org.lwjgl.system.MemoryUtil.*;
-import static org.lwjgl.system.MemoryStack.*;
-
 import static org.lwjgl.vulkan.VK10.*;
 
 /**
@@ -46,7 +44,7 @@ public class VkPipelineExecutablePropertiesKHR extends Struct<VkPipelineExecutab
         SUBGROUPSIZE;
 
     static {
-        Layout layout = __struct(
+        var layout = __struct(
             __member(4),
             __member(POINTER_SIZE),
             __member(4),
@@ -82,36 +80,29 @@ public class VkPipelineExecutablePropertiesKHR extends Struct<VkPipelineExecutab
      * <p>The created instance holds a strong reference to the container object.</p>
      */
     public VkPipelineExecutablePropertiesKHR(ByteBuffer container) {
-        super(memAddress(container), __checkContainer(container, SIZEOF));
+        __checkContainer(container, SIZEOF);
+        super(memAddress(container), container);
     }
 
     @Override
     public int sizeof() { return SIZEOF; }
 
     /** @return the value of the {@code sType} field. */
-    @NativeType("VkStructureType")
-    public int sType() { return nsType(address()); }
+    public @NativeType("VkStructureType") int sType() { return nsType(address()); }
     /** @return the value of the {@code pNext} field. */
-    @NativeType("void *")
-    public long pNext() { return npNext(address()); }
+    public @NativeType("void *") long pNext() { return npNext(address()); }
     /** @return the value of the {@code stages} field. */
-    @NativeType("VkShaderStageFlags")
-    public int stages() { return nstages(address()); }
+    public @NativeType("VkShaderStageFlags") int stages() { return nstages(address()); }
     /** @return a {@link ByteBuffer} view of the {@code name} field. */
-    @NativeType("char[VK_MAX_DESCRIPTION_SIZE]")
-    public ByteBuffer name() { return nname(address()); }
+    public @NativeType("char[VK_MAX_DESCRIPTION_SIZE]") ByteBuffer name() { return nname(address()); }
     /** @return the null-terminated string stored in the {@code name} field. */
-    @NativeType("char[VK_MAX_DESCRIPTION_SIZE]")
-    public String nameString() { return nnameString(address()); }
+    public @NativeType("char[VK_MAX_DESCRIPTION_SIZE]") String nameString() { return nnameString(address()); }
     /** @return a {@link ByteBuffer} view of the {@code description} field. */
-    @NativeType("char[VK_MAX_DESCRIPTION_SIZE]")
-    public ByteBuffer description() { return ndescription(address()); }
+    public @NativeType("char[VK_MAX_DESCRIPTION_SIZE]") ByteBuffer description() { return ndescription(address()); }
     /** @return the null-terminated string stored in the {@code description} field. */
-    @NativeType("char[VK_MAX_DESCRIPTION_SIZE]")
-    public String descriptionString() { return ndescriptionString(address()); }
+    public @NativeType("char[VK_MAX_DESCRIPTION_SIZE]") String descriptionString() { return ndescriptionString(address()); }
     /** @return the value of the {@code subgroupSize} field. */
-    @NativeType("uint32_t")
-    public int subgroupSize() { return nsubgroupSize(address()); }
+    public @NativeType("uint32_t") int subgroupSize() { return nsubgroupSize(address()); }
 
     /** Sets the specified value to the {@code sType} field. */
     public VkPipelineExecutablePropertiesKHR sType(@NativeType("VkStructureType") int value) { nsType(address(), value); return this; }
@@ -127,7 +118,6 @@ public class VkPipelineExecutablePropertiesKHR extends Struct<VkPipelineExecutab
     ) {
         sType(sType);
         pNext(pNext);
-
         return this;
     }
 
@@ -157,7 +147,7 @@ public class VkPipelineExecutablePropertiesKHR extends Struct<VkPipelineExecutab
 
     /** Returns a new {@code VkPipelineExecutablePropertiesKHR} instance allocated with {@link BufferUtils}. */
     public static VkPipelineExecutablePropertiesKHR create() {
-        ByteBuffer container = BufferUtils.createByteBuffer(SIZEOF);
+        var container = BufferUtils.createByteBuffer(SIZEOF);
         return new VkPipelineExecutablePropertiesKHR(memAddress(container), container);
     }
 
@@ -195,7 +185,7 @@ public class VkPipelineExecutablePropertiesKHR extends Struct<VkPipelineExecutab
      * @param capacity the buffer capacity
      */
     public static VkPipelineExecutablePropertiesKHR.Buffer create(int capacity) {
-        ByteBuffer container = __create(capacity, SIZEOF);
+        var container = __create(capacity, SIZEOF);
         return new Buffer(memAddress(container), container, -1, 0, capacity, capacity);
     }
 
@@ -254,21 +244,21 @@ public class VkPipelineExecutablePropertiesKHR extends Struct<VkPipelineExecutab
 
     // -----------------------------------
 
-    /** Unsafe version of {@link #sType}. */
+    /** Unsafe version of {@link #sType() sType}. */
     public static int nsType(long struct) { return memGetInt(struct + VkPipelineExecutablePropertiesKHR.STYPE); }
-    /** Unsafe version of {@link #pNext}. */
+    /** Unsafe version of {@link #pNext() pNext}. */
     public static long npNext(long struct) { return memGetAddress(struct + VkPipelineExecutablePropertiesKHR.PNEXT); }
-    /** Unsafe version of {@link #stages}. */
+    /** Unsafe version of {@link #stages() stages}. */
     public static int nstages(long struct) { return memGetInt(struct + VkPipelineExecutablePropertiesKHR.STAGES); }
-    /** Unsafe version of {@link #name}. */
+    /** Unsafe version of {@link #name() name}. */
     public static ByteBuffer nname(long struct) { return memByteBuffer(struct + VkPipelineExecutablePropertiesKHR.NAME, VK_MAX_DESCRIPTION_SIZE); }
-    /** Unsafe version of {@link #nameString}. */
+    /** Unsafe version of {@link #nameString() nameString}. */
     public static String nnameString(long struct) { return memUTF8(struct + VkPipelineExecutablePropertiesKHR.NAME); }
-    /** Unsafe version of {@link #description}. */
+    /** Unsafe version of {@link #description() description}. */
     public static ByteBuffer ndescription(long struct) { return memByteBuffer(struct + VkPipelineExecutablePropertiesKHR.DESCRIPTION, VK_MAX_DESCRIPTION_SIZE); }
-    /** Unsafe version of {@link #descriptionString}. */
+    /** Unsafe version of {@link #descriptionString() descriptionString}. */
     public static String ndescriptionString(long struct) { return memUTF8(struct + VkPipelineExecutablePropertiesKHR.DESCRIPTION); }
-    /** Unsafe version of {@link #subgroupSize}. */
+    /** Unsafe version of {@link #subgroupSize() subgroupSize}. */
     public static int nsubgroupSize(long struct) { return memGetInt(struct + VkPipelineExecutablePropertiesKHR.SUBGROUPSIZE); }
 
     /** Unsafe version of {@link #sType(int) sType}. */
@@ -320,29 +310,21 @@ public class VkPipelineExecutablePropertiesKHR extends Struct<VkPipelineExecutab
         }
 
         /** @return the value of the {@code sType} field. */
-        @NativeType("VkStructureType")
-        public int sType() { return VkPipelineExecutablePropertiesKHR.nsType(address()); }
+        public @NativeType("VkStructureType") int sType() { return VkPipelineExecutablePropertiesKHR.nsType(address()); }
         /** @return the value of the {@code pNext} field. */
-        @NativeType("void *")
-        public long pNext() { return VkPipelineExecutablePropertiesKHR.npNext(address()); }
+        public @NativeType("void *") long pNext() { return VkPipelineExecutablePropertiesKHR.npNext(address()); }
         /** @return the value of the {@code stages} field. */
-        @NativeType("VkShaderStageFlags")
-        public int stages() { return VkPipelineExecutablePropertiesKHR.nstages(address()); }
+        public @NativeType("VkShaderStageFlags") int stages() { return VkPipelineExecutablePropertiesKHR.nstages(address()); }
         /** @return a {@link ByteBuffer} view of the {@code name} field. */
-        @NativeType("char[VK_MAX_DESCRIPTION_SIZE]")
-        public ByteBuffer name() { return VkPipelineExecutablePropertiesKHR.nname(address()); }
+        public @NativeType("char[VK_MAX_DESCRIPTION_SIZE]") ByteBuffer name() { return VkPipelineExecutablePropertiesKHR.nname(address()); }
         /** @return the null-terminated string stored in the {@code name} field. */
-        @NativeType("char[VK_MAX_DESCRIPTION_SIZE]")
-        public String nameString() { return VkPipelineExecutablePropertiesKHR.nnameString(address()); }
+        public @NativeType("char[VK_MAX_DESCRIPTION_SIZE]") String nameString() { return VkPipelineExecutablePropertiesKHR.nnameString(address()); }
         /** @return a {@link ByteBuffer} view of the {@code description} field. */
-        @NativeType("char[VK_MAX_DESCRIPTION_SIZE]")
-        public ByteBuffer description() { return VkPipelineExecutablePropertiesKHR.ndescription(address()); }
+        public @NativeType("char[VK_MAX_DESCRIPTION_SIZE]") ByteBuffer description() { return VkPipelineExecutablePropertiesKHR.ndescription(address()); }
         /** @return the null-terminated string stored in the {@code description} field. */
-        @NativeType("char[VK_MAX_DESCRIPTION_SIZE]")
-        public String descriptionString() { return VkPipelineExecutablePropertiesKHR.ndescriptionString(address()); }
+        public @NativeType("char[VK_MAX_DESCRIPTION_SIZE]") String descriptionString() { return VkPipelineExecutablePropertiesKHR.ndescriptionString(address()); }
         /** @return the value of the {@code subgroupSize} field. */
-        @NativeType("uint32_t")
-        public int subgroupSize() { return VkPipelineExecutablePropertiesKHR.nsubgroupSize(address()); }
+        public @NativeType("uint32_t") int subgroupSize() { return VkPipelineExecutablePropertiesKHR.nsubgroupSize(address()); }
 
         /** Sets the specified value to the {@code sType} field. */
         public VkPipelineExecutablePropertiesKHR.Buffer sType(@NativeType("VkStructureType") int value) { VkPipelineExecutablePropertiesKHR.nsType(address(), value); return this; }

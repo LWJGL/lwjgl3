@@ -39,7 +39,7 @@ public class LZ4StreamDecodeInternal extends Struct<LZ4StreamDecodeInternal> {
         PREFIXSIZE;
 
     static {
-        Layout layout = __struct(
+        var layout = __struct(
             __member(POINTER_SIZE),
             __member(POINTER_SIZE),
             __member(POINTER_SIZE),
@@ -71,24 +71,21 @@ public class LZ4StreamDecodeInternal extends Struct<LZ4StreamDecodeInternal> {
      * <p>The created instance holds a strong reference to the container object.</p>
      */
     public LZ4StreamDecodeInternal(ByteBuffer container) {
-        super(memAddress(container), __checkContainer(container, SIZEOF));
+        __checkContainer(container, SIZEOF);
+        super(memAddress(container), container);
     }
 
     @Override
     public int sizeof() { return SIZEOF; }
 
     /** @return a {@link ByteBuffer} view of the data pointed to by the {@code externalDict} field. */
-    @NativeType("LZ4_byte const *")
-    public ByteBuffer externalDict(int capacity) { return nexternalDict(address(), capacity); }
+    public @NativeType("LZ4_byte const *") ByteBuffer externalDict(int capacity) { return nexternalDict(address(), capacity); }
     /** @return a {@link ByteBuffer} view of the data pointed to by the {@code prefixEnd} field. */
-    @NativeType("LZ4_byte const *")
-    public ByteBuffer prefixEnd(int capacity) { return nprefixEnd(address(), capacity); }
+    public @NativeType("LZ4_byte const *") ByteBuffer prefixEnd(int capacity) { return nprefixEnd(address(), capacity); }
     /** @return the value of the {@code extDictSize} field. */
-    @NativeType("size_t")
-    public long extDictSize() { return nextDictSize(address()); }
+    public @NativeType("size_t") long extDictSize() { return nextDictSize(address()); }
     /** @return the value of the {@code prefixSize} field. */
-    @NativeType("size_t")
-    public long prefixSize() { return nprefixSize(address()); }
+    public @NativeType("size_t") long prefixSize() { return nprefixSize(address()); }
 
     // -----------------------------------
 
@@ -123,9 +120,9 @@ public class LZ4StreamDecodeInternal extends Struct<LZ4StreamDecodeInternal> {
     public static ByteBuffer nexternalDict(long struct, int capacity) { return memByteBuffer(memGetAddress(struct + LZ4StreamDecodeInternal.EXTERNALDICT), capacity); }
     /** Unsafe version of {@link #prefixEnd(int) prefixEnd}. */
     public static ByteBuffer nprefixEnd(long struct, int capacity) { return memByteBuffer(memGetAddress(struct + LZ4StreamDecodeInternal.PREFIXEND), capacity); }
-    /** Unsafe version of {@link #extDictSize}. */
+    /** Unsafe version of {@link #extDictSize() extDictSize}. */
     public static long nextDictSize(long struct) { return memGetAddress(struct + LZ4StreamDecodeInternal.EXTDICTSIZE); }
-    /** Unsafe version of {@link #prefixSize}. */
+    /** Unsafe version of {@link #prefixSize() prefixSize}. */
     public static long nprefixSize(long struct) { return memGetAddress(struct + LZ4StreamDecodeInternal.PREFIXSIZE); }
 
     // -----------------------------------
@@ -172,17 +169,13 @@ public class LZ4StreamDecodeInternal extends Struct<LZ4StreamDecodeInternal> {
         }
 
         /** @return a {@link ByteBuffer} view of the data pointed to by the {@code externalDict} field. */
-        @NativeType("LZ4_byte const *")
-        public ByteBuffer externalDict(int capacity) { return LZ4StreamDecodeInternal.nexternalDict(address(), capacity); }
+        public @NativeType("LZ4_byte const *") ByteBuffer externalDict(int capacity) { return LZ4StreamDecodeInternal.nexternalDict(address(), capacity); }
         /** @return a {@link ByteBuffer} view of the data pointed to by the {@code prefixEnd} field. */
-        @NativeType("LZ4_byte const *")
-        public ByteBuffer prefixEnd(int capacity) { return LZ4StreamDecodeInternal.nprefixEnd(address(), capacity); }
+        public @NativeType("LZ4_byte const *") ByteBuffer prefixEnd(int capacity) { return LZ4StreamDecodeInternal.nprefixEnd(address(), capacity); }
         /** @return the value of the {@code extDictSize} field. */
-        @NativeType("size_t")
-        public long extDictSize() { return LZ4StreamDecodeInternal.nextDictSize(address()); }
+        public @NativeType("size_t") long extDictSize() { return LZ4StreamDecodeInternal.nextDictSize(address()); }
         /** @return the value of the {@code prefixSize} field. */
-        @NativeType("size_t")
-        public long prefixSize() { return LZ4StreamDecodeInternal.nprefixSize(address()); }
+        public @NativeType("size_t") long prefixSize() { return LZ4StreamDecodeInternal.nprefixSize(address()); }
 
     }
 

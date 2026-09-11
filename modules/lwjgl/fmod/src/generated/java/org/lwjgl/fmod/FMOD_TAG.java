@@ -14,7 +14,6 @@ import org.lwjgl.system.*;
 
 import static org.lwjgl.system.Checks.*;
 import static org.lwjgl.system.MemoryUtil.*;
-import static org.lwjgl.system.MemoryStack.*;
 
 /**
  * <pre>{@code
@@ -45,7 +44,7 @@ public class FMOD_TAG extends Struct<FMOD_TAG> implements NativeResource {
         UPDATED;
 
     static {
-        Layout layout = __struct(
+        var layout = __struct(
             __member(4),
             __member(4),
             __member(POINTER_SIZE),
@@ -81,33 +80,27 @@ public class FMOD_TAG extends Struct<FMOD_TAG> implements NativeResource {
      * <p>The created instance holds a strong reference to the container object.</p>
      */
     public FMOD_TAG(ByteBuffer container) {
-        super(memAddress(container), __checkContainer(container, SIZEOF));
+        __checkContainer(container, SIZEOF);
+        super(memAddress(container), container);
     }
 
     @Override
     public int sizeof() { return SIZEOF; }
 
     /** @return the value of the {@code type} field. */
-    @NativeType("FMOD_TAGTYPE")
-    public int type() { return ntype(address()); }
+    public @NativeType("FMOD_TAGTYPE") int type() { return ntype(address()); }
     /** @return the value of the {@code datatype} field. */
-    @NativeType("FMOD_TAGDATATYPE")
-    public int datatype() { return ndatatype(address()); }
+    public @NativeType("FMOD_TAGDATATYPE") int datatype() { return ndatatype(address()); }
     /** @return a {@link ByteBuffer} view of the null-terminated string pointed to by the {@code name} field. */
-    @NativeType("char *")
-    public ByteBuffer name() { return nname(address()); }
+    public @NativeType("char *") ByteBuffer name() { return nname(address()); }
     /** @return the null-terminated string pointed to by the {@code name} field. */
-    @NativeType("char *")
-    public String nameString() { return nnameString(address()); }
+    public @NativeType("char *") String nameString() { return nnameString(address()); }
     /** @return a {@link ByteBuffer} view of the data pointed to by the {@code data} field. */
-    @NativeType("void *")
-    public ByteBuffer data() { return ndata(address()); }
+    public @NativeType("void *") ByteBuffer data() { return ndata(address()); }
     /** @return the value of the {@code datalen} field. */
-    @NativeType("unsigned int")
-    public int datalen() { return ndatalen(address()); }
+    public @NativeType("unsigned int") int datalen() { return ndatalen(address()); }
     /** @return the value of the {@code updated} field. */
-    @NativeType("FMOD_BOOL")
-    public int updated() { return nupdated(address()); }
+    public @NativeType("FMOD_BOOL") int updated() { return nupdated(address()); }
 
     /** Sets the specified value to the {@code type} field. */
     public FMOD_TAG type(@NativeType("FMOD_TAGTYPE") int value) { ntype(address(), value); return this; }
@@ -133,7 +126,6 @@ public class FMOD_TAG extends Struct<FMOD_TAG> implements NativeResource {
         name(name);
         data(data);
         updated(updated);
-
         return this;
     }
 
@@ -163,7 +155,7 @@ public class FMOD_TAG extends Struct<FMOD_TAG> implements NativeResource {
 
     /** Returns a new {@code FMOD_TAG} instance allocated with {@link BufferUtils}. */
     public static FMOD_TAG create() {
-        ByteBuffer container = BufferUtils.createByteBuffer(SIZEOF);
+        var container = BufferUtils.createByteBuffer(SIZEOF);
         return new FMOD_TAG(memAddress(container), container);
     }
 
@@ -201,7 +193,7 @@ public class FMOD_TAG extends Struct<FMOD_TAG> implements NativeResource {
      * @param capacity the buffer capacity
      */
     public static FMOD_TAG.Buffer create(int capacity) {
-        ByteBuffer container = __create(capacity, SIZEOF);
+        var container = __create(capacity, SIZEOF);
         return new Buffer(memAddress(container), container, -1, 0, capacity, capacity);
     }
 
@@ -260,19 +252,19 @@ public class FMOD_TAG extends Struct<FMOD_TAG> implements NativeResource {
 
     // -----------------------------------
 
-    /** Unsafe version of {@link #type}. */
+    /** Unsafe version of {@link #type() type}. */
     public static int ntype(long struct) { return memGetInt(struct + FMOD_TAG.TYPE); }
-    /** Unsafe version of {@link #datatype}. */
+    /** Unsafe version of {@link #datatype() datatype}. */
     public static int ndatatype(long struct) { return memGetInt(struct + FMOD_TAG.DATATYPE); }
-    /** Unsafe version of {@link #name}. */
+    /** Unsafe version of {@link #name() name}. */
     public static ByteBuffer nname(long struct) { return memByteBufferNT1(memGetAddress(struct + FMOD_TAG.NAME)); }
-    /** Unsafe version of {@link #nameString}. */
+    /** Unsafe version of {@link #nameString() nameString}. */
     public static String nnameString(long struct) { return memUTF8(memGetAddress(struct + FMOD_TAG.NAME)); }
     /** Unsafe version of {@link #data() data}. */
     public static ByteBuffer ndata(long struct) { return memByteBuffer(memGetAddress(struct + FMOD_TAG.DATA), ndatalen(struct)); }
-    /** Unsafe version of {@link #datalen}. */
+    /** Unsafe version of {@link #datalen() datalen}. */
     public static int ndatalen(long struct) { return memGetInt(struct + FMOD_TAG.DATALEN); }
-    /** Unsafe version of {@link #updated}. */
+    /** Unsafe version of {@link #updated() updated}. */
     public static int nupdated(long struct) { return memGetInt(struct + FMOD_TAG.UPDATED); }
 
     /** Unsafe version of {@link #type(int) type}. */
@@ -281,11 +273,16 @@ public class FMOD_TAG extends Struct<FMOD_TAG> implements NativeResource {
     public static void ndatatype(long struct, int value) { memPutInt(struct + FMOD_TAG.DATATYPE, value); }
     /** Unsafe version of {@link #name(ByteBuffer) name}. */
     public static void nname(long struct, ByteBuffer value) {
-        if (CHECKS) { checkNT1(value); }
+        if (CHECKS) {
+            checkNT1(value);
+        }
         memPutAddress(struct + FMOD_TAG.NAME, memAddress(value));
     }
     /** Unsafe version of {@link #data(ByteBuffer) data}. */
-    public static void ndata(long struct, ByteBuffer value) { memPutAddress(struct + FMOD_TAG.DATA, memAddress(value)); ndatalen(struct, value.remaining()); }
+    public static void ndata(long struct, ByteBuffer value) {
+        memPutAddress(struct + FMOD_TAG.DATA, memAddress(value));
+        ndatalen(struct, value.remaining());
+    }
     /** Sets the specified value to the {@code datalen} field of the specified {@code struct}. */
     public static void ndatalen(long struct, int value) { memPutInt(struct + FMOD_TAG.DATALEN, value); }
     /** Unsafe version of {@link #updated(int) updated}. */
@@ -345,26 +342,19 @@ public class FMOD_TAG extends Struct<FMOD_TAG> implements NativeResource {
         }
 
         /** @return the value of the {@code type} field. */
-        @NativeType("FMOD_TAGTYPE")
-        public int type() { return FMOD_TAG.ntype(address()); }
+        public @NativeType("FMOD_TAGTYPE") int type() { return FMOD_TAG.ntype(address()); }
         /** @return the value of the {@code datatype} field. */
-        @NativeType("FMOD_TAGDATATYPE")
-        public int datatype() { return FMOD_TAG.ndatatype(address()); }
+        public @NativeType("FMOD_TAGDATATYPE") int datatype() { return FMOD_TAG.ndatatype(address()); }
         /** @return a {@link ByteBuffer} view of the null-terminated string pointed to by the {@code name} field. */
-        @NativeType("char *")
-        public ByteBuffer name() { return FMOD_TAG.nname(address()); }
+        public @NativeType("char *") ByteBuffer name() { return FMOD_TAG.nname(address()); }
         /** @return the null-terminated string pointed to by the {@code name} field. */
-        @NativeType("char *")
-        public String nameString() { return FMOD_TAG.nnameString(address()); }
+        public @NativeType("char *") String nameString() { return FMOD_TAG.nnameString(address()); }
         /** @return a {@link ByteBuffer} view of the data pointed to by the {@code data} field. */
-        @NativeType("void *")
-        public ByteBuffer data() { return FMOD_TAG.ndata(address()); }
+        public @NativeType("void *") ByteBuffer data() { return FMOD_TAG.ndata(address()); }
         /** @return the value of the {@code datalen} field. */
-        @NativeType("unsigned int")
-        public int datalen() { return FMOD_TAG.ndatalen(address()); }
+        public @NativeType("unsigned int") int datalen() { return FMOD_TAG.ndatalen(address()); }
         /** @return the value of the {@code updated} field. */
-        @NativeType("FMOD_BOOL")
-        public int updated() { return FMOD_TAG.nupdated(address()); }
+        public @NativeType("FMOD_BOOL") int updated() { return FMOD_TAG.nupdated(address()); }
 
         /** Sets the specified value to the {@code type} field. */
         public FMOD_TAG.Buffer type(@NativeType("FMOD_TAGTYPE") int value) { FMOD_TAG.ntype(address(), value); return this; }

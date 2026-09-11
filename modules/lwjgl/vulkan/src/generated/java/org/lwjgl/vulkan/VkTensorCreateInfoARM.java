@@ -14,7 +14,6 @@ import org.lwjgl.system.*;
 
 import static org.lwjgl.system.Checks.*;
 import static org.lwjgl.system.MemoryUtil.*;
-import static org.lwjgl.system.MemoryStack.*;
 
 /**
  * <pre><code>
@@ -47,7 +46,7 @@ public class VkTensorCreateInfoARM extends Struct<VkTensorCreateInfoARM> impleme
         PQUEUEFAMILYINDICES;
 
     static {
-        Layout layout = __struct(
+        var layout = __struct(
             __member(4),
             __member(POINTER_SIZE),
             __member(8),
@@ -85,33 +84,27 @@ public class VkTensorCreateInfoARM extends Struct<VkTensorCreateInfoARM> impleme
      * <p>The created instance holds a strong reference to the container object.</p>
      */
     public VkTensorCreateInfoARM(ByteBuffer container) {
-        super(memAddress(container), __checkContainer(container, SIZEOF));
+        __checkContainer(container, SIZEOF);
+        super(memAddress(container), container);
     }
 
     @Override
     public int sizeof() { return SIZEOF; }
 
     /** @return the value of the {@code sType} field. */
-    @NativeType("VkStructureType")
-    public int sType() { return nsType(address()); }
+    public @NativeType("VkStructureType") int sType() { return nsType(address()); }
     /** @return the value of the {@code pNext} field. */
-    @NativeType("void const *")
-    public long pNext() { return npNext(address()); }
+    public @NativeType("void const *") long pNext() { return npNext(address()); }
     /** @return the value of the {@code flags} field. */
-    @NativeType("VkTensorCreateFlagsARM")
-    public long flags() { return nflags(address()); }
+    public @NativeType("VkTensorCreateFlagsARM") long flags() { return nflags(address()); }
     /** @return a {@link VkTensorDescriptionARM} view of the struct pointed to by the {@code pDescription} field. */
-    @NativeType("VkTensorDescriptionARM const *")
-    public VkTensorDescriptionARM pDescription() { return npDescription(address()); }
+    public @NativeType("VkTensorDescriptionARM const *") VkTensorDescriptionARM pDescription() { return npDescription(address()); }
     /** @return the value of the {@code sharingMode} field. */
-    @NativeType("VkSharingMode")
-    public int sharingMode() { return nsharingMode(address()); }
+    public @NativeType("VkSharingMode") int sharingMode() { return nsharingMode(address()); }
     /** @return the value of the {@code queueFamilyIndexCount} field. */
-    @NativeType("uint32_t")
-    public int queueFamilyIndexCount() { return nqueueFamilyIndexCount(address()); }
+    public @NativeType("uint32_t") int queueFamilyIndexCount() { return nqueueFamilyIndexCount(address()); }
     /** @return a {@link IntBuffer} view of the data pointed to by the {@code pQueueFamilyIndices} field. */
-    @NativeType("uint32_t const *")
-    public @Nullable IntBuffer pQueueFamilyIndices() { return npQueueFamilyIndices(address()); }
+    public @Nullable @NativeType("uint32_t const *") IntBuffer pQueueFamilyIndices() { return npQueueFamilyIndices(address()); }
 
     /** Sets the specified value to the {@code sType} field. */
     public VkTensorCreateInfoARM sType(@NativeType("VkStructureType") int value) { nsType(address(), value); return this; }
@@ -155,7 +148,6 @@ public class VkTensorCreateInfoARM extends Struct<VkTensorCreateInfoARM> impleme
         sharingMode(sharingMode);
         queueFamilyIndexCount(queueFamilyIndexCount);
         pQueueFamilyIndices(pQueueFamilyIndices);
-
         return this;
     }
 
@@ -185,7 +177,7 @@ public class VkTensorCreateInfoARM extends Struct<VkTensorCreateInfoARM> impleme
 
     /** Returns a new {@code VkTensorCreateInfoARM} instance allocated with {@link BufferUtils}. */
     public static VkTensorCreateInfoARM create() {
-        ByteBuffer container = BufferUtils.createByteBuffer(SIZEOF);
+        var container = BufferUtils.createByteBuffer(SIZEOF);
         return new VkTensorCreateInfoARM(memAddress(container), container);
     }
 
@@ -223,7 +215,7 @@ public class VkTensorCreateInfoARM extends Struct<VkTensorCreateInfoARM> impleme
      * @param capacity the buffer capacity
      */
     public static VkTensorCreateInfoARM.Buffer create(int capacity) {
-        ByteBuffer container = __create(capacity, SIZEOF);
+        var container = __create(capacity, SIZEOF);
         return new Buffer(memAddress(container), container, -1, 0, capacity, capacity);
     }
 
@@ -282,17 +274,17 @@ public class VkTensorCreateInfoARM extends Struct<VkTensorCreateInfoARM> impleme
 
     // -----------------------------------
 
-    /** Unsafe version of {@link #sType}. */
+    /** Unsafe version of {@link #sType() sType}. */
     public static int nsType(long struct) { return memGetInt(struct + VkTensorCreateInfoARM.STYPE); }
-    /** Unsafe version of {@link #pNext}. */
+    /** Unsafe version of {@link #pNext() pNext}. */
     public static long npNext(long struct) { return memGetAddress(struct + VkTensorCreateInfoARM.PNEXT); }
-    /** Unsafe version of {@link #flags}. */
+    /** Unsafe version of {@link #flags() flags}. */
     public static long nflags(long struct) { return memGetLong(struct + VkTensorCreateInfoARM.FLAGS); }
-    /** Unsafe version of {@link #pDescription}. */
+    /** Unsafe version of {@link #pDescription() pDescription}. */
     public static VkTensorDescriptionARM npDescription(long struct) { return VkTensorDescriptionARM.create(memGetAddress(struct + VkTensorCreateInfoARM.PDESCRIPTION)); }
-    /** Unsafe version of {@link #sharingMode}. */
+    /** Unsafe version of {@link #sharingMode() sharingMode}. */
     public static int nsharingMode(long struct) { return memGetInt(struct + VkTensorCreateInfoARM.SHARINGMODE); }
-    /** Unsafe version of {@link #queueFamilyIndexCount}. */
+    /** Unsafe version of {@link #queueFamilyIndexCount() queueFamilyIndexCount}. */
     public static int nqueueFamilyIndexCount(long struct) { return memGetInt(struct + VkTensorCreateInfoARM.QUEUEFAMILYINDEXCOUNT); }
     /** Unsafe version of {@link #pQueueFamilyIndices() pQueueFamilyIndices}. */
     public static @Nullable IntBuffer npQueueFamilyIndices(long struct) { return memIntBufferSafe(memGetAddress(struct + VkTensorCreateInfoARM.PQUEUEFAMILYINDICES), nqueueFamilyIndexCount(struct)); }
@@ -310,7 +302,12 @@ public class VkTensorCreateInfoARM extends Struct<VkTensorCreateInfoARM> impleme
     /** Sets the specified value to the {@code queueFamilyIndexCount} field of the specified {@code struct}. */
     public static void nqueueFamilyIndexCount(long struct, int value) { memPutInt(struct + VkTensorCreateInfoARM.QUEUEFAMILYINDEXCOUNT, value); }
     /** Unsafe version of {@link #pQueueFamilyIndices(IntBuffer) pQueueFamilyIndices}. */
-    public static void npQueueFamilyIndices(long struct, @Nullable IntBuffer value) { memPutAddress(struct + VkTensorCreateInfoARM.PQUEUEFAMILYINDICES, memAddressSafe(value)); if (value != null) { nqueueFamilyIndexCount(struct, value.remaining()); } }
+    public static void npQueueFamilyIndices(long struct, @Nullable IntBuffer value) {
+        memPutAddress(struct + VkTensorCreateInfoARM.PQUEUEFAMILYINDICES, memAddressSafe(value));
+        if (value != null) {
+            nqueueFamilyIndexCount(struct, value.remaining());
+        }
+    }
 
     /**
      * Validates pointer members that should not be {@code NULL}.
@@ -318,7 +315,7 @@ public class VkTensorCreateInfoARM extends Struct<VkTensorCreateInfoARM> impleme
      * @param struct the struct to validate
      */
     public static void validate(long struct) {
-        long pDescription = memGetAddress(struct + VkTensorCreateInfoARM.PDESCRIPTION);
+        var pDescription = memGetAddress(struct + VkTensorCreateInfoARM.PDESCRIPTION);
         check(pDescription);
         VkTensorDescriptionARM.validate(pDescription);
     }
@@ -367,26 +364,19 @@ public class VkTensorCreateInfoARM extends Struct<VkTensorCreateInfoARM> impleme
         }
 
         /** @return the value of the {@code sType} field. */
-        @NativeType("VkStructureType")
-        public int sType() { return VkTensorCreateInfoARM.nsType(address()); }
+        public @NativeType("VkStructureType") int sType() { return VkTensorCreateInfoARM.nsType(address()); }
         /** @return the value of the {@code pNext} field. */
-        @NativeType("void const *")
-        public long pNext() { return VkTensorCreateInfoARM.npNext(address()); }
+        public @NativeType("void const *") long pNext() { return VkTensorCreateInfoARM.npNext(address()); }
         /** @return the value of the {@code flags} field. */
-        @NativeType("VkTensorCreateFlagsARM")
-        public long flags() { return VkTensorCreateInfoARM.nflags(address()); }
+        public @NativeType("VkTensorCreateFlagsARM") long flags() { return VkTensorCreateInfoARM.nflags(address()); }
         /** @return a {@link VkTensorDescriptionARM} view of the struct pointed to by the {@code pDescription} field. */
-        @NativeType("VkTensorDescriptionARM const *")
-        public VkTensorDescriptionARM pDescription() { return VkTensorCreateInfoARM.npDescription(address()); }
+        public @NativeType("VkTensorDescriptionARM const *") VkTensorDescriptionARM pDescription() { return VkTensorCreateInfoARM.npDescription(address()); }
         /** @return the value of the {@code sharingMode} field. */
-        @NativeType("VkSharingMode")
-        public int sharingMode() { return VkTensorCreateInfoARM.nsharingMode(address()); }
+        public @NativeType("VkSharingMode") int sharingMode() { return VkTensorCreateInfoARM.nsharingMode(address()); }
         /** @return the value of the {@code queueFamilyIndexCount} field. */
-        @NativeType("uint32_t")
-        public int queueFamilyIndexCount() { return VkTensorCreateInfoARM.nqueueFamilyIndexCount(address()); }
+        public @NativeType("uint32_t") int queueFamilyIndexCount() { return VkTensorCreateInfoARM.nqueueFamilyIndexCount(address()); }
         /** @return a {@link IntBuffer} view of the data pointed to by the {@code pQueueFamilyIndices} field. */
-        @NativeType("uint32_t const *")
-        public @Nullable IntBuffer pQueueFamilyIndices() { return VkTensorCreateInfoARM.npQueueFamilyIndices(address()); }
+        public @Nullable @NativeType("uint32_t const *") IntBuffer pQueueFamilyIndices() { return VkTensorCreateInfoARM.npQueueFamilyIndices(address()); }
 
         /** Sets the specified value to the {@code sType} field. */
         public VkTensorCreateInfoARM.Buffer sType(@NativeType("VkStructureType") int value) { VkTensorCreateInfoARM.nsType(address(), value); return this; }

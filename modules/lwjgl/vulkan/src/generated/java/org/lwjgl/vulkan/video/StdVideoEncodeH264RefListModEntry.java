@@ -13,7 +13,6 @@ import org.lwjgl.*;
 import org.lwjgl.system.*;
 
 import static org.lwjgl.system.MemoryUtil.*;
-import static org.lwjgl.system.MemoryStack.*;
 
 /**
  * <pre>{@code
@@ -38,7 +37,7 @@ public class StdVideoEncodeH264RefListModEntry extends Struct<StdVideoEncodeH264
         LONG_TERM_PIC_NUM;
 
     static {
-        Layout layout = __struct(
+        var layout = __struct(
             __member(4),
             __member(2),
             __member(2)
@@ -68,21 +67,19 @@ public class StdVideoEncodeH264RefListModEntry extends Struct<StdVideoEncodeH264
      * <p>The created instance holds a strong reference to the container object.</p>
      */
     public StdVideoEncodeH264RefListModEntry(ByteBuffer container) {
-        super(memAddress(container), __checkContainer(container, SIZEOF));
+        __checkContainer(container, SIZEOF);
+        super(memAddress(container), container);
     }
 
     @Override
     public int sizeof() { return SIZEOF; }
 
     /** @return the value of the {@code modification_of_pic_nums_idc} field. */
-    @NativeType("StdVideoH264ModificationOfPicNumsIdc")
-    public int modification_of_pic_nums_idc() { return nmodification_of_pic_nums_idc(address()); }
+    public @NativeType("StdVideoH264ModificationOfPicNumsIdc") int modification_of_pic_nums_idc() { return nmodification_of_pic_nums_idc(address()); }
     /** @return the value of the {@code abs_diff_pic_num_minus1} field. */
-    @NativeType("uint16_t")
-    public short abs_diff_pic_num_minus1() { return nabs_diff_pic_num_minus1(address()); }
+    public @NativeType("uint16_t") short abs_diff_pic_num_minus1() { return nabs_diff_pic_num_minus1(address()); }
     /** @return the value of the {@code long_term_pic_num} field. */
-    @NativeType("uint16_t")
-    public short long_term_pic_num() { return nlong_term_pic_num(address()); }
+    public @NativeType("uint16_t") short long_term_pic_num() { return nlong_term_pic_num(address()); }
 
     /** Sets the specified value to the {@code modification_of_pic_nums_idc} field. */
     public StdVideoEncodeH264RefListModEntry modification_of_pic_nums_idc(@NativeType("StdVideoH264ModificationOfPicNumsIdc") int value) { nmodification_of_pic_nums_idc(address(), value); return this; }
@@ -100,7 +97,6 @@ public class StdVideoEncodeH264RefListModEntry extends Struct<StdVideoEncodeH264
         modification_of_pic_nums_idc(modification_of_pic_nums_idc);
         abs_diff_pic_num_minus1(abs_diff_pic_num_minus1);
         long_term_pic_num(long_term_pic_num);
-
         return this;
     }
 
@@ -130,7 +126,7 @@ public class StdVideoEncodeH264RefListModEntry extends Struct<StdVideoEncodeH264
 
     /** Returns a new {@code StdVideoEncodeH264RefListModEntry} instance allocated with {@link BufferUtils}. */
     public static StdVideoEncodeH264RefListModEntry create() {
-        ByteBuffer container = BufferUtils.createByteBuffer(SIZEOF);
+        var container = BufferUtils.createByteBuffer(SIZEOF);
         return new StdVideoEncodeH264RefListModEntry(memAddress(container), container);
     }
 
@@ -168,7 +164,7 @@ public class StdVideoEncodeH264RefListModEntry extends Struct<StdVideoEncodeH264
      * @param capacity the buffer capacity
      */
     public static StdVideoEncodeH264RefListModEntry.Buffer create(int capacity) {
-        ByteBuffer container = __create(capacity, SIZEOF);
+        var container = __create(capacity, SIZEOF);
         return new Buffer(memAddress(container), container, -1, 0, capacity, capacity);
     }
 
@@ -227,11 +223,11 @@ public class StdVideoEncodeH264RefListModEntry extends Struct<StdVideoEncodeH264
 
     // -----------------------------------
 
-    /** Unsafe version of {@link #modification_of_pic_nums_idc}. */
+    /** Unsafe version of {@link #modification_of_pic_nums_idc() modification_of_pic_nums_idc}. */
     public static int nmodification_of_pic_nums_idc(long struct) { return memGetInt(struct + StdVideoEncodeH264RefListModEntry.MODIFICATION_OF_PIC_NUMS_IDC); }
-    /** Unsafe version of {@link #abs_diff_pic_num_minus1}. */
+    /** Unsafe version of {@link #abs_diff_pic_num_minus1() abs_diff_pic_num_minus1}. */
     public static short nabs_diff_pic_num_minus1(long struct) { return memGetShort(struct + StdVideoEncodeH264RefListModEntry.ABS_DIFF_PIC_NUM_MINUS1); }
-    /** Unsafe version of {@link #long_term_pic_num}. */
+    /** Unsafe version of {@link #long_term_pic_num() long_term_pic_num}. */
     public static short nlong_term_pic_num(long struct) { return memGetShort(struct + StdVideoEncodeH264RefListModEntry.LONG_TERM_PIC_NUM); }
 
     /** Unsafe version of {@link #modification_of_pic_nums_idc(int) modification_of_pic_nums_idc}. */
@@ -285,14 +281,11 @@ public class StdVideoEncodeH264RefListModEntry extends Struct<StdVideoEncodeH264
         }
 
         /** @return the value of the {@code modification_of_pic_nums_idc} field. */
-        @NativeType("StdVideoH264ModificationOfPicNumsIdc")
-        public int modification_of_pic_nums_idc() { return StdVideoEncodeH264RefListModEntry.nmodification_of_pic_nums_idc(address()); }
+        public @NativeType("StdVideoH264ModificationOfPicNumsIdc") int modification_of_pic_nums_idc() { return StdVideoEncodeH264RefListModEntry.nmodification_of_pic_nums_idc(address()); }
         /** @return the value of the {@code abs_diff_pic_num_minus1} field. */
-        @NativeType("uint16_t")
-        public short abs_diff_pic_num_minus1() { return StdVideoEncodeH264RefListModEntry.nabs_diff_pic_num_minus1(address()); }
+        public @NativeType("uint16_t") short abs_diff_pic_num_minus1() { return StdVideoEncodeH264RefListModEntry.nabs_diff_pic_num_minus1(address()); }
         /** @return the value of the {@code long_term_pic_num} field. */
-        @NativeType("uint16_t")
-        public short long_term_pic_num() { return StdVideoEncodeH264RefListModEntry.nlong_term_pic_num(address()); }
+        public @NativeType("uint16_t") short long_term_pic_num() { return StdVideoEncodeH264RefListModEntry.nlong_term_pic_num(address()); }
 
         /** Sets the specified value to the {@code modification_of_pic_nums_idc} field. */
         public StdVideoEncodeH264RefListModEntry.Buffer modification_of_pic_nums_idc(@NativeType("StdVideoH264ModificationOfPicNumsIdc") int value) { StdVideoEncodeH264RefListModEntry.nmodification_of_pic_nums_idc(address(), value); return this; }

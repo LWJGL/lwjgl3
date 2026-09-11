@@ -13,7 +13,6 @@ import org.lwjgl.*;
 import org.lwjgl.system.*;
 
 import static org.lwjgl.system.MemoryUtil.*;
-import static org.lwjgl.system.MemoryStack.*;
 
 /**
  * <pre><code>
@@ -40,7 +39,7 @@ public class VkFormatProperties2 extends Struct<VkFormatProperties2> implements 
     static {
         VkFormatProperties.createSafe(NULL);
 
-        Layout layout = __struct(
+        var layout = __struct(
             __member(4),
             __member(POINTER_SIZE),
             __member(VkFormatProperties.SIZEOF, VkFormatProperties.ALIGNOF)
@@ -70,18 +69,17 @@ public class VkFormatProperties2 extends Struct<VkFormatProperties2> implements 
      * <p>The created instance holds a strong reference to the container object.</p>
      */
     public VkFormatProperties2(ByteBuffer container) {
-        super(memAddress(container), __checkContainer(container, SIZEOF));
+        __checkContainer(container, SIZEOF);
+        super(memAddress(container), container);
     }
 
     @Override
     public int sizeof() { return SIZEOF; }
 
     /** @return the value of the {@code sType} field. */
-    @NativeType("VkStructureType")
-    public int sType() { return nsType(address()); }
+    public @NativeType("VkStructureType") int sType() { return nsType(address()); }
     /** @return the value of the {@code pNext} field. */
-    @NativeType("void *")
-    public long pNext() { return npNext(address()); }
+    public @NativeType("void *") long pNext() { return npNext(address()); }
     /** @return a {@link VkFormatProperties} view of the {@code formatProperties} field. */
     public VkFormatProperties formatProperties() { return nformatProperties(address()); }
 
@@ -115,7 +113,6 @@ public class VkFormatProperties2 extends Struct<VkFormatProperties2> implements 
     ) {
         sType(sType);
         pNext(pNext);
-
         return this;
     }
 
@@ -145,7 +142,7 @@ public class VkFormatProperties2 extends Struct<VkFormatProperties2> implements 
 
     /** Returns a new {@code VkFormatProperties2} instance allocated with {@link BufferUtils}. */
     public static VkFormatProperties2 create() {
-        ByteBuffer container = BufferUtils.createByteBuffer(SIZEOF);
+        var container = BufferUtils.createByteBuffer(SIZEOF);
         return new VkFormatProperties2(memAddress(container), container);
     }
 
@@ -183,7 +180,7 @@ public class VkFormatProperties2 extends Struct<VkFormatProperties2> implements 
      * @param capacity the buffer capacity
      */
     public static VkFormatProperties2.Buffer create(int capacity) {
-        ByteBuffer container = __create(capacity, SIZEOF);
+        var container = __create(capacity, SIZEOF);
         return new Buffer(memAddress(container), container, -1, 0, capacity, capacity);
     }
 
@@ -242,11 +239,11 @@ public class VkFormatProperties2 extends Struct<VkFormatProperties2> implements 
 
     // -----------------------------------
 
-    /** Unsafe version of {@link #sType}. */
+    /** Unsafe version of {@link #sType() sType}. */
     public static int nsType(long struct) { return memGetInt(struct + VkFormatProperties2.STYPE); }
-    /** Unsafe version of {@link #pNext}. */
+    /** Unsafe version of {@link #pNext() pNext}. */
     public static long npNext(long struct) { return memGetAddress(struct + VkFormatProperties2.PNEXT); }
-    /** Unsafe version of {@link #formatProperties}. */
+    /** Unsafe version of {@link #formatProperties() formatProperties}. */
     public static VkFormatProperties nformatProperties(long struct) { return VkFormatProperties.create(struct + VkFormatProperties2.FORMATPROPERTIES); }
 
     /** Unsafe version of {@link #sType(int) sType}. */
@@ -298,11 +295,9 @@ public class VkFormatProperties2 extends Struct<VkFormatProperties2> implements 
         }
 
         /** @return the value of the {@code sType} field. */
-        @NativeType("VkStructureType")
-        public int sType() { return VkFormatProperties2.nsType(address()); }
+        public @NativeType("VkStructureType") int sType() { return VkFormatProperties2.nsType(address()); }
         /** @return the value of the {@code pNext} field. */
-        @NativeType("void *")
-        public long pNext() { return VkFormatProperties2.npNext(address()); }
+        public @NativeType("void *") long pNext() { return VkFormatProperties2.npNext(address()); }
         /** @return a {@link VkFormatProperties} view of the {@code formatProperties} field. */
         public VkFormatProperties formatProperties() { return VkFormatProperties2.nformatProperties(address()); }
 

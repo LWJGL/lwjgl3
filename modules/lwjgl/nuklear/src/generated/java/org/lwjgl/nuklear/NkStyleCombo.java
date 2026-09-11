@@ -13,7 +13,6 @@ import org.lwjgl.*;
 import org.lwjgl.system.*;
 
 import static org.lwjgl.system.MemoryUtil.*;
-import static org.lwjgl.system.MemoryStack.*;
 
 /**
  * <pre><code>
@@ -80,7 +79,7 @@ public class NkStyleCombo extends Struct<NkStyleCombo> implements NativeResource
         NkStyleButton.createSafe(NULL);
         NkVec2.createSafe(NULL);
 
-        Layout layout = __struct(
+        var layout = __struct(
             __member(NkStyleItem.SIZEOF, NkStyleItem.ALIGNOF),
             __member(NkStyleItem.SIZEOF, NkStyleItem.ALIGNOF),
             __member(NkStyleItem.SIZEOF, NkStyleItem.ALIGNOF),
@@ -146,67 +145,51 @@ public class NkStyleCombo extends Struct<NkStyleCombo> implements NativeResource
      * <p>The created instance holds a strong reference to the container object.</p>
      */
     public NkStyleCombo(ByteBuffer container) {
-        super(memAddress(container), __checkContainer(container, SIZEOF));
+        __checkContainer(container, SIZEOF);
+        super(memAddress(container), container);
     }
 
     @Override
     public int sizeof() { return SIZEOF; }
 
     /** @return a {@link NkStyleItem} view of the {@code normal} field. */
-    @NativeType("struct nk_style_item")
-    public NkStyleItem normal() { return nnormal(address()); }
+    public @NativeType("struct nk_style_item") NkStyleItem normal() { return nnormal(address()); }
     /** @return a {@link NkStyleItem} view of the {@code hover} field. */
-    @NativeType("struct nk_style_item")
-    public NkStyleItem hover() { return nhover(address()); }
+    public @NativeType("struct nk_style_item") NkStyleItem hover() { return nhover(address()); }
     /** @return a {@link NkStyleItem} view of the {@code active} field. */
-    @NativeType("struct nk_style_item")
-    public NkStyleItem active() { return nactive(address()); }
+    public @NativeType("struct nk_style_item") NkStyleItem active() { return nactive(address()); }
     /** @return a {@link NkColor} view of the {@code border_color} field. */
-    @NativeType("struct nk_color")
-    public NkColor border_color() { return nborder_color(address()); }
+    public @NativeType("struct nk_color") NkColor border_color() { return nborder_color(address()); }
     /** @return a {@link NkColor} view of the {@code label_normal} field. */
-    @NativeType("struct nk_color")
-    public NkColor label_normal() { return nlabel_normal(address()); }
+    public @NativeType("struct nk_color") NkColor label_normal() { return nlabel_normal(address()); }
     /** @return a {@link NkColor} view of the {@code label_hover} field. */
-    @NativeType("struct nk_color")
-    public NkColor label_hover() { return nlabel_hover(address()); }
+    public @NativeType("struct nk_color") NkColor label_hover() { return nlabel_hover(address()); }
     /** @return a {@link NkColor} view of the {@code label_active} field. */
-    @NativeType("struct nk_color")
-    public NkColor label_active() { return nlabel_active(address()); }
+    public @NativeType("struct nk_color") NkColor label_active() { return nlabel_active(address()); }
     /** @return a {@link NkColor} view of the {@code symbol_normal} field. */
-    @NativeType("struct nk_color")
-    public NkColor symbol_normal() { return nsymbol_normal(address()); }
+    public @NativeType("struct nk_color") NkColor symbol_normal() { return nsymbol_normal(address()); }
     /** @return a {@link NkColor} view of the {@code symbol_hover} field. */
-    @NativeType("struct nk_color")
-    public NkColor symbol_hover() { return nsymbol_hover(address()); }
+    public @NativeType("struct nk_color") NkColor symbol_hover() { return nsymbol_hover(address()); }
     /** @return a {@link NkColor} view of the {@code symbol_active} field. */
-    @NativeType("struct nk_color")
-    public NkColor symbol_active() { return nsymbol_active(address()); }
+    public @NativeType("struct nk_color") NkColor symbol_active() { return nsymbol_active(address()); }
     /** @return a {@link NkStyleButton} view of the {@code button} field. */
-    @NativeType("struct nk_style_button")
-    public NkStyleButton button() { return nbutton(address()); }
+    public @NativeType("struct nk_style_button") NkStyleButton button() { return nbutton(address()); }
     /** @return the value of the {@code sym_normal} field. */
-    @NativeType("enum nk_symbol_type")
-    public int sym_normal() { return nsym_normal(address()); }
+    public @NativeType("enum nk_symbol_type") int sym_normal() { return nsym_normal(address()); }
     /** @return the value of the {@code sym_hover} field. */
-    @NativeType("enum nk_symbol_type")
-    public int sym_hover() { return nsym_hover(address()); }
+    public @NativeType("enum nk_symbol_type") int sym_hover() { return nsym_hover(address()); }
     /** @return the value of the {@code sym_active} field. */
-    @NativeType("enum nk_symbol_type")
-    public int sym_active() { return nsym_active(address()); }
+    public @NativeType("enum nk_symbol_type") int sym_active() { return nsym_active(address()); }
     /** @return the value of the {@code border} field. */
     public float border() { return nborder(address()); }
     /** @return the value of the {@code rounding} field. */
     public float rounding() { return nrounding(address()); }
     /** @return a {@link NkVec2} view of the {@code content_padding} field. */
-    @NativeType("struct nk_vec2")
-    public NkVec2 content_padding() { return ncontent_padding(address()); }
+    public @NativeType("struct nk_vec2") NkVec2 content_padding() { return ncontent_padding(address()); }
     /** @return a {@link NkVec2} view of the {@code button_padding} field. */
-    @NativeType("struct nk_vec2")
-    public NkVec2 button_padding() { return nbutton_padding(address()); }
+    public @NativeType("struct nk_vec2") NkVec2 button_padding() { return nbutton_padding(address()); }
     /** @return a {@link NkVec2} view of the {@code spacing} field. */
-    @NativeType("struct nk_vec2")
-    public NkVec2 spacing() { return nspacing(address()); }
+    public @NativeType("struct nk_vec2") NkVec2 spacing() { return nspacing(address()); }
     /** @return the value of the {@code color_factor} field. */
     public float color_factor() { return ncolor_factor(address()); }
     /** @return the value of the {@code disabled_factor} field. */
@@ -328,7 +311,6 @@ public class NkStyleCombo extends Struct<NkStyleCombo> implements NativeResource
         spacing(spacing);
         color_factor(color_factor);
         disabled_factor(disabled_factor);
-
         return this;
     }
 
@@ -358,7 +340,7 @@ public class NkStyleCombo extends Struct<NkStyleCombo> implements NativeResource
 
     /** Returns a new {@code NkStyleCombo} instance allocated with {@link BufferUtils}. */
     public static NkStyleCombo create() {
-        ByteBuffer container = BufferUtils.createByteBuffer(SIZEOF);
+        var container = BufferUtils.createByteBuffer(SIZEOF);
         return new NkStyleCombo(memAddress(container), container);
     }
 
@@ -396,7 +378,7 @@ public class NkStyleCombo extends Struct<NkStyleCombo> implements NativeResource
      * @param capacity the buffer capacity
      */
     public static NkStyleCombo.Buffer create(int capacity) {
-        ByteBuffer container = __create(capacity, SIZEOF);
+        var container = __create(capacity, SIZEOF);
         return new Buffer(memAddress(container), container, -1, 0, capacity, capacity);
     }
 
@@ -455,47 +437,47 @@ public class NkStyleCombo extends Struct<NkStyleCombo> implements NativeResource
 
     // -----------------------------------
 
-    /** Unsafe version of {@link #normal}. */
+    /** Unsafe version of {@link #normal() normal}. */
     public static NkStyleItem nnormal(long struct) { return NkStyleItem.create(struct + NkStyleCombo.NORMAL); }
-    /** Unsafe version of {@link #hover}. */
+    /** Unsafe version of {@link #hover() hover}. */
     public static NkStyleItem nhover(long struct) { return NkStyleItem.create(struct + NkStyleCombo.HOVER); }
-    /** Unsafe version of {@link #active}. */
+    /** Unsafe version of {@link #active() active}. */
     public static NkStyleItem nactive(long struct) { return NkStyleItem.create(struct + NkStyleCombo.ACTIVE); }
-    /** Unsafe version of {@link #border_color}. */
+    /** Unsafe version of {@link #border_color() border_color}. */
     public static NkColor nborder_color(long struct) { return NkColor.create(struct + NkStyleCombo.BORDER_COLOR); }
-    /** Unsafe version of {@link #label_normal}. */
+    /** Unsafe version of {@link #label_normal() label_normal}. */
     public static NkColor nlabel_normal(long struct) { return NkColor.create(struct + NkStyleCombo.LABEL_NORMAL); }
-    /** Unsafe version of {@link #label_hover}. */
+    /** Unsafe version of {@link #label_hover() label_hover}. */
     public static NkColor nlabel_hover(long struct) { return NkColor.create(struct + NkStyleCombo.LABEL_HOVER); }
-    /** Unsafe version of {@link #label_active}. */
+    /** Unsafe version of {@link #label_active() label_active}. */
     public static NkColor nlabel_active(long struct) { return NkColor.create(struct + NkStyleCombo.LABEL_ACTIVE); }
-    /** Unsafe version of {@link #symbol_normal}. */
+    /** Unsafe version of {@link #symbol_normal() symbol_normal}. */
     public static NkColor nsymbol_normal(long struct) { return NkColor.create(struct + NkStyleCombo.SYMBOL_NORMAL); }
-    /** Unsafe version of {@link #symbol_hover}. */
+    /** Unsafe version of {@link #symbol_hover() symbol_hover}. */
     public static NkColor nsymbol_hover(long struct) { return NkColor.create(struct + NkStyleCombo.SYMBOL_HOVER); }
-    /** Unsafe version of {@link #symbol_active}. */
+    /** Unsafe version of {@link #symbol_active() symbol_active}. */
     public static NkColor nsymbol_active(long struct) { return NkColor.create(struct + NkStyleCombo.SYMBOL_ACTIVE); }
-    /** Unsafe version of {@link #button}. */
+    /** Unsafe version of {@link #button() button}. */
     public static NkStyleButton nbutton(long struct) { return NkStyleButton.create(struct + NkStyleCombo.BUTTON); }
-    /** Unsafe version of {@link #sym_normal}. */
+    /** Unsafe version of {@link #sym_normal() sym_normal}. */
     public static int nsym_normal(long struct) { return memGetInt(struct + NkStyleCombo.SYM_NORMAL); }
-    /** Unsafe version of {@link #sym_hover}. */
+    /** Unsafe version of {@link #sym_hover() sym_hover}. */
     public static int nsym_hover(long struct) { return memGetInt(struct + NkStyleCombo.SYM_HOVER); }
-    /** Unsafe version of {@link #sym_active}. */
+    /** Unsafe version of {@link #sym_active() sym_active}. */
     public static int nsym_active(long struct) { return memGetInt(struct + NkStyleCombo.SYM_ACTIVE); }
-    /** Unsafe version of {@link #border}. */
+    /** Unsafe version of {@link #border() border}. */
     public static float nborder(long struct) { return memGetFloat(struct + NkStyleCombo.BORDER); }
-    /** Unsafe version of {@link #rounding}. */
+    /** Unsafe version of {@link #rounding() rounding}. */
     public static float nrounding(long struct) { return memGetFloat(struct + NkStyleCombo.ROUNDING); }
-    /** Unsafe version of {@link #content_padding}. */
+    /** Unsafe version of {@link #content_padding() content_padding}. */
     public static NkVec2 ncontent_padding(long struct) { return NkVec2.create(struct + NkStyleCombo.CONTENT_PADDING); }
-    /** Unsafe version of {@link #button_padding}. */
+    /** Unsafe version of {@link #button_padding() button_padding}. */
     public static NkVec2 nbutton_padding(long struct) { return NkVec2.create(struct + NkStyleCombo.BUTTON_PADDING); }
-    /** Unsafe version of {@link #spacing}. */
+    /** Unsafe version of {@link #spacing() spacing}. */
     public static NkVec2 nspacing(long struct) { return NkVec2.create(struct + NkStyleCombo.SPACING); }
-    /** Unsafe version of {@link #color_factor}. */
+    /** Unsafe version of {@link #color_factor() color_factor}. */
     public static float ncolor_factor(long struct) { return memGetFloat(struct + NkStyleCombo.COLOR_FACTOR); }
-    /** Unsafe version of {@link #disabled_factor}. */
+    /** Unsafe version of {@link #disabled_factor() disabled_factor}. */
     public static float ndisabled_factor(long struct) { return memGetFloat(struct + NkStyleCombo.DISABLED_FACTOR); }
 
     /** Unsafe version of {@link #normal(NkStyleItem) normal}. */
@@ -585,60 +567,43 @@ public class NkStyleCombo extends Struct<NkStyleCombo> implements NativeResource
         }
 
         /** @return a {@link NkStyleItem} view of the {@code normal} field. */
-        @NativeType("struct nk_style_item")
-        public NkStyleItem normal() { return NkStyleCombo.nnormal(address()); }
+        public @NativeType("struct nk_style_item") NkStyleItem normal() { return NkStyleCombo.nnormal(address()); }
         /** @return a {@link NkStyleItem} view of the {@code hover} field. */
-        @NativeType("struct nk_style_item")
-        public NkStyleItem hover() { return NkStyleCombo.nhover(address()); }
+        public @NativeType("struct nk_style_item") NkStyleItem hover() { return NkStyleCombo.nhover(address()); }
         /** @return a {@link NkStyleItem} view of the {@code active} field. */
-        @NativeType("struct nk_style_item")
-        public NkStyleItem active() { return NkStyleCombo.nactive(address()); }
+        public @NativeType("struct nk_style_item") NkStyleItem active() { return NkStyleCombo.nactive(address()); }
         /** @return a {@link NkColor} view of the {@code border_color} field. */
-        @NativeType("struct nk_color")
-        public NkColor border_color() { return NkStyleCombo.nborder_color(address()); }
+        public @NativeType("struct nk_color") NkColor border_color() { return NkStyleCombo.nborder_color(address()); }
         /** @return a {@link NkColor} view of the {@code label_normal} field. */
-        @NativeType("struct nk_color")
-        public NkColor label_normal() { return NkStyleCombo.nlabel_normal(address()); }
+        public @NativeType("struct nk_color") NkColor label_normal() { return NkStyleCombo.nlabel_normal(address()); }
         /** @return a {@link NkColor} view of the {@code label_hover} field. */
-        @NativeType("struct nk_color")
-        public NkColor label_hover() { return NkStyleCombo.nlabel_hover(address()); }
+        public @NativeType("struct nk_color") NkColor label_hover() { return NkStyleCombo.nlabel_hover(address()); }
         /** @return a {@link NkColor} view of the {@code label_active} field. */
-        @NativeType("struct nk_color")
-        public NkColor label_active() { return NkStyleCombo.nlabel_active(address()); }
+        public @NativeType("struct nk_color") NkColor label_active() { return NkStyleCombo.nlabel_active(address()); }
         /** @return a {@link NkColor} view of the {@code symbol_normal} field. */
-        @NativeType("struct nk_color")
-        public NkColor symbol_normal() { return NkStyleCombo.nsymbol_normal(address()); }
+        public @NativeType("struct nk_color") NkColor symbol_normal() { return NkStyleCombo.nsymbol_normal(address()); }
         /** @return a {@link NkColor} view of the {@code symbol_hover} field. */
-        @NativeType("struct nk_color")
-        public NkColor symbol_hover() { return NkStyleCombo.nsymbol_hover(address()); }
+        public @NativeType("struct nk_color") NkColor symbol_hover() { return NkStyleCombo.nsymbol_hover(address()); }
         /** @return a {@link NkColor} view of the {@code symbol_active} field. */
-        @NativeType("struct nk_color")
-        public NkColor symbol_active() { return NkStyleCombo.nsymbol_active(address()); }
+        public @NativeType("struct nk_color") NkColor symbol_active() { return NkStyleCombo.nsymbol_active(address()); }
         /** @return a {@link NkStyleButton} view of the {@code button} field. */
-        @NativeType("struct nk_style_button")
-        public NkStyleButton button() { return NkStyleCombo.nbutton(address()); }
+        public @NativeType("struct nk_style_button") NkStyleButton button() { return NkStyleCombo.nbutton(address()); }
         /** @return the value of the {@code sym_normal} field. */
-        @NativeType("enum nk_symbol_type")
-        public int sym_normal() { return NkStyleCombo.nsym_normal(address()); }
+        public @NativeType("enum nk_symbol_type") int sym_normal() { return NkStyleCombo.nsym_normal(address()); }
         /** @return the value of the {@code sym_hover} field. */
-        @NativeType("enum nk_symbol_type")
-        public int sym_hover() { return NkStyleCombo.nsym_hover(address()); }
+        public @NativeType("enum nk_symbol_type") int sym_hover() { return NkStyleCombo.nsym_hover(address()); }
         /** @return the value of the {@code sym_active} field. */
-        @NativeType("enum nk_symbol_type")
-        public int sym_active() { return NkStyleCombo.nsym_active(address()); }
+        public @NativeType("enum nk_symbol_type") int sym_active() { return NkStyleCombo.nsym_active(address()); }
         /** @return the value of the {@code border} field. */
         public float border() { return NkStyleCombo.nborder(address()); }
         /** @return the value of the {@code rounding} field. */
         public float rounding() { return NkStyleCombo.nrounding(address()); }
         /** @return a {@link NkVec2} view of the {@code content_padding} field. */
-        @NativeType("struct nk_vec2")
-        public NkVec2 content_padding() { return NkStyleCombo.ncontent_padding(address()); }
+        public @NativeType("struct nk_vec2") NkVec2 content_padding() { return NkStyleCombo.ncontent_padding(address()); }
         /** @return a {@link NkVec2} view of the {@code button_padding} field. */
-        @NativeType("struct nk_vec2")
-        public NkVec2 button_padding() { return NkStyleCombo.nbutton_padding(address()); }
+        public @NativeType("struct nk_vec2") NkVec2 button_padding() { return NkStyleCombo.nbutton_padding(address()); }
         /** @return a {@link NkVec2} view of the {@code spacing} field. */
-        @NativeType("struct nk_vec2")
-        public NkVec2 spacing() { return NkStyleCombo.nspacing(address()); }
+        public @NativeType("struct nk_vec2") NkVec2 spacing() { return NkStyleCombo.nspacing(address()); }
         /** @return the value of the {@code color_factor} field. */
         public float color_factor() { return NkStyleCombo.ncolor_factor(address()); }
         /** @return the value of the {@code disabled_factor} field. */

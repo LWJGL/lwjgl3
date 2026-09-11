@@ -14,7 +14,6 @@ import org.lwjgl.system.*;
 
 import static org.lwjgl.system.Checks.*;
 import static org.lwjgl.system.MemoryUtil.*;
-import static org.lwjgl.system.MemoryStack.*;
 
 /**
  * <pre><code>
@@ -39,7 +38,7 @@ public class VkDeviceTensorMemoryRequirementsARM extends Struct<VkDeviceTensorMe
         PCREATEINFO;
 
     static {
-        Layout layout = __struct(
+        var layout = __struct(
             __member(4),
             __member(POINTER_SIZE),
             __member(POINTER_SIZE)
@@ -69,21 +68,19 @@ public class VkDeviceTensorMemoryRequirementsARM extends Struct<VkDeviceTensorMe
      * <p>The created instance holds a strong reference to the container object.</p>
      */
     public VkDeviceTensorMemoryRequirementsARM(ByteBuffer container) {
-        super(memAddress(container), __checkContainer(container, SIZEOF));
+        __checkContainer(container, SIZEOF);
+        super(memAddress(container), container);
     }
 
     @Override
     public int sizeof() { return SIZEOF; }
 
     /** @return the value of the {@code sType} field. */
-    @NativeType("VkStructureType")
-    public int sType() { return nsType(address()); }
+    public @NativeType("VkStructureType") int sType() { return nsType(address()); }
     /** @return the value of the {@code pNext} field. */
-    @NativeType("void const *")
-    public long pNext() { return npNext(address()); }
+    public @NativeType("void const *") long pNext() { return npNext(address()); }
     /** @return a {@link VkTensorCreateInfoARM} view of the struct pointed to by the {@code pCreateInfo} field. */
-    @NativeType("VkTensorCreateInfoARM const *")
-    public VkTensorCreateInfoARM pCreateInfo() { return npCreateInfo(address()); }
+    public @NativeType("VkTensorCreateInfoARM const *") VkTensorCreateInfoARM pCreateInfo() { return npCreateInfo(address()); }
 
     /** Sets the specified value to the {@code sType} field. */
     public VkDeviceTensorMemoryRequirementsARM sType(@NativeType("VkStructureType") int value) { nsType(address(), value); return this; }
@@ -103,7 +100,6 @@ public class VkDeviceTensorMemoryRequirementsARM extends Struct<VkDeviceTensorMe
         sType(sType);
         pNext(pNext);
         pCreateInfo(pCreateInfo);
-
         return this;
     }
 
@@ -133,7 +129,7 @@ public class VkDeviceTensorMemoryRequirementsARM extends Struct<VkDeviceTensorMe
 
     /** Returns a new {@code VkDeviceTensorMemoryRequirementsARM} instance allocated with {@link BufferUtils}. */
     public static VkDeviceTensorMemoryRequirementsARM create() {
-        ByteBuffer container = BufferUtils.createByteBuffer(SIZEOF);
+        var container = BufferUtils.createByteBuffer(SIZEOF);
         return new VkDeviceTensorMemoryRequirementsARM(memAddress(container), container);
     }
 
@@ -171,7 +167,7 @@ public class VkDeviceTensorMemoryRequirementsARM extends Struct<VkDeviceTensorMe
      * @param capacity the buffer capacity
      */
     public static VkDeviceTensorMemoryRequirementsARM.Buffer create(int capacity) {
-        ByteBuffer container = __create(capacity, SIZEOF);
+        var container = __create(capacity, SIZEOF);
         return new Buffer(memAddress(container), container, -1, 0, capacity, capacity);
     }
 
@@ -230,11 +226,11 @@ public class VkDeviceTensorMemoryRequirementsARM extends Struct<VkDeviceTensorMe
 
     // -----------------------------------
 
-    /** Unsafe version of {@link #sType}. */
+    /** Unsafe version of {@link #sType() sType}. */
     public static int nsType(long struct) { return memGetInt(struct + VkDeviceTensorMemoryRequirementsARM.STYPE); }
-    /** Unsafe version of {@link #pNext}. */
+    /** Unsafe version of {@link #pNext() pNext}. */
     public static long npNext(long struct) { return memGetAddress(struct + VkDeviceTensorMemoryRequirementsARM.PNEXT); }
-    /** Unsafe version of {@link #pCreateInfo}. */
+    /** Unsafe version of {@link #pCreateInfo() pCreateInfo}. */
     public static VkTensorCreateInfoARM npCreateInfo(long struct) { return VkTensorCreateInfoARM.create(memGetAddress(struct + VkDeviceTensorMemoryRequirementsARM.PCREATEINFO)); }
 
     /** Unsafe version of {@link #sType(int) sType}. */
@@ -250,7 +246,7 @@ public class VkDeviceTensorMemoryRequirementsARM extends Struct<VkDeviceTensorMe
      * @param struct the struct to validate
      */
     public static void validate(long struct) {
-        long pCreateInfo = memGetAddress(struct + VkDeviceTensorMemoryRequirementsARM.PCREATEINFO);
+        var pCreateInfo = memGetAddress(struct + VkDeviceTensorMemoryRequirementsARM.PCREATEINFO);
         check(pCreateInfo);
         VkTensorCreateInfoARM.validate(pCreateInfo);
     }
@@ -299,14 +295,11 @@ public class VkDeviceTensorMemoryRequirementsARM extends Struct<VkDeviceTensorMe
         }
 
         /** @return the value of the {@code sType} field. */
-        @NativeType("VkStructureType")
-        public int sType() { return VkDeviceTensorMemoryRequirementsARM.nsType(address()); }
+        public @NativeType("VkStructureType") int sType() { return VkDeviceTensorMemoryRequirementsARM.nsType(address()); }
         /** @return the value of the {@code pNext} field. */
-        @NativeType("void const *")
-        public long pNext() { return VkDeviceTensorMemoryRequirementsARM.npNext(address()); }
+        public @NativeType("void const *") long pNext() { return VkDeviceTensorMemoryRequirementsARM.npNext(address()); }
         /** @return a {@link VkTensorCreateInfoARM} view of the struct pointed to by the {@code pCreateInfo} field. */
-        @NativeType("VkTensorCreateInfoARM const *")
-        public VkTensorCreateInfoARM pCreateInfo() { return VkDeviceTensorMemoryRequirementsARM.npCreateInfo(address()); }
+        public @NativeType("VkTensorCreateInfoARM const *") VkTensorCreateInfoARM pCreateInfo() { return VkDeviceTensorMemoryRequirementsARM.npCreateInfo(address()); }
 
         /** Sets the specified value to the {@code sType} field. */
         public VkDeviceTensorMemoryRequirementsARM.Buffer sType(@NativeType("VkStructureType") int value) { VkDeviceTensorMemoryRequirementsARM.nsType(address(), value); return this; }

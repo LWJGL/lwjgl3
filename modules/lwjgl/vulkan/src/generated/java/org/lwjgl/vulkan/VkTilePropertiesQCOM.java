@@ -13,7 +13,6 @@ import org.lwjgl.*;
 import org.lwjgl.system.*;
 
 import static org.lwjgl.system.MemoryUtil.*;
-import static org.lwjgl.system.MemoryStack.*;
 
 /**
  * <pre><code>
@@ -46,7 +45,7 @@ public class VkTilePropertiesQCOM extends Struct<VkTilePropertiesQCOM> implement
         VkExtent2D.createSafe(NULL);
         VkOffset2D.createSafe(NULL);
 
-        Layout layout = __struct(
+        var layout = __struct(
             __member(4),
             __member(POINTER_SIZE),
             __member(VkExtent3D.SIZEOF, VkExtent3D.ALIGNOF),
@@ -80,18 +79,17 @@ public class VkTilePropertiesQCOM extends Struct<VkTilePropertiesQCOM> implement
      * <p>The created instance holds a strong reference to the container object.</p>
      */
     public VkTilePropertiesQCOM(ByteBuffer container) {
-        super(memAddress(container), __checkContainer(container, SIZEOF));
+        __checkContainer(container, SIZEOF);
+        super(memAddress(container), container);
     }
 
     @Override
     public int sizeof() { return SIZEOF; }
 
     /** @return the value of the {@code sType} field. */
-    @NativeType("VkStructureType")
-    public int sType() { return nsType(address()); }
+    public @NativeType("VkStructureType") int sType() { return nsType(address()); }
     /** @return the value of the {@code pNext} field. */
-    @NativeType("void *")
-    public long pNext() { return npNext(address()); }
+    public @NativeType("void *") long pNext() { return npNext(address()); }
     /** @return a {@link VkExtent3D} view of the {@code tileSize} field. */
     public VkExtent3D tileSize() { return ntileSize(address()); }
     /** @return a {@link VkExtent2D} view of the {@code apronSize} field. */
@@ -131,7 +129,6 @@ public class VkTilePropertiesQCOM extends Struct<VkTilePropertiesQCOM> implement
         tileSize(tileSize);
         apronSize(apronSize);
         origin(origin);
-
         return this;
     }
 
@@ -161,7 +158,7 @@ public class VkTilePropertiesQCOM extends Struct<VkTilePropertiesQCOM> implement
 
     /** Returns a new {@code VkTilePropertiesQCOM} instance allocated with {@link BufferUtils}. */
     public static VkTilePropertiesQCOM create() {
-        ByteBuffer container = BufferUtils.createByteBuffer(SIZEOF);
+        var container = BufferUtils.createByteBuffer(SIZEOF);
         return new VkTilePropertiesQCOM(memAddress(container), container);
     }
 
@@ -199,7 +196,7 @@ public class VkTilePropertiesQCOM extends Struct<VkTilePropertiesQCOM> implement
      * @param capacity the buffer capacity
      */
     public static VkTilePropertiesQCOM.Buffer create(int capacity) {
-        ByteBuffer container = __create(capacity, SIZEOF);
+        var container = __create(capacity, SIZEOF);
         return new Buffer(memAddress(container), container, -1, 0, capacity, capacity);
     }
 
@@ -258,15 +255,15 @@ public class VkTilePropertiesQCOM extends Struct<VkTilePropertiesQCOM> implement
 
     // -----------------------------------
 
-    /** Unsafe version of {@link #sType}. */
+    /** Unsafe version of {@link #sType() sType}. */
     public static int nsType(long struct) { return memGetInt(struct + VkTilePropertiesQCOM.STYPE); }
-    /** Unsafe version of {@link #pNext}. */
+    /** Unsafe version of {@link #pNext() pNext}. */
     public static long npNext(long struct) { return memGetAddress(struct + VkTilePropertiesQCOM.PNEXT); }
-    /** Unsafe version of {@link #tileSize}. */
+    /** Unsafe version of {@link #tileSize() tileSize}. */
     public static VkExtent3D ntileSize(long struct) { return VkExtent3D.create(struct + VkTilePropertiesQCOM.TILESIZE); }
-    /** Unsafe version of {@link #apronSize}. */
+    /** Unsafe version of {@link #apronSize() apronSize}. */
     public static VkExtent2D napronSize(long struct) { return VkExtent2D.create(struct + VkTilePropertiesQCOM.APRONSIZE); }
-    /** Unsafe version of {@link #origin}. */
+    /** Unsafe version of {@link #origin() origin}. */
     public static VkOffset2D norigin(long struct) { return VkOffset2D.create(struct + VkTilePropertiesQCOM.ORIGIN); }
 
     /** Unsafe version of {@link #sType(int) sType}. */
@@ -324,11 +321,9 @@ public class VkTilePropertiesQCOM extends Struct<VkTilePropertiesQCOM> implement
         }
 
         /** @return the value of the {@code sType} field. */
-        @NativeType("VkStructureType")
-        public int sType() { return VkTilePropertiesQCOM.nsType(address()); }
+        public @NativeType("VkStructureType") int sType() { return VkTilePropertiesQCOM.nsType(address()); }
         /** @return the value of the {@code pNext} field. */
-        @NativeType("void *")
-        public long pNext() { return VkTilePropertiesQCOM.npNext(address()); }
+        public @NativeType("void *") long pNext() { return VkTilePropertiesQCOM.npNext(address()); }
         /** @return a {@link VkExtent3D} view of the {@code tileSize} field. */
         public VkExtent3D tileSize() { return VkTilePropertiesQCOM.ntileSize(address()); }
         /** @return a {@link VkExtent2D} view of the {@code apronSize} field. */

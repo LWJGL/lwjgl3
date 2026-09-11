@@ -13,7 +13,6 @@ import org.lwjgl.*;
 import org.lwjgl.system.*;
 
 import static org.lwjgl.system.MemoryUtil.*;
-import static org.lwjgl.system.MemoryStack.*;
 
 /**
  * <pre>{@code
@@ -42,7 +41,7 @@ public class VkClusterAccelerationStructureMoveObjectsInputNV extends Struct<VkC
         MAXMOVEDBYTES;
 
     static {
-        Layout layout = __struct(
+        var layout = __struct(
             __member(4),
             __member(POINTER_SIZE),
             __member(4),
@@ -76,27 +75,23 @@ public class VkClusterAccelerationStructureMoveObjectsInputNV extends Struct<VkC
      * <p>The created instance holds a strong reference to the container object.</p>
      */
     public VkClusterAccelerationStructureMoveObjectsInputNV(ByteBuffer container) {
-        super(memAddress(container), __checkContainer(container, SIZEOF));
+        __checkContainer(container, SIZEOF);
+        super(memAddress(container), container);
     }
 
     @Override
     public int sizeof() { return SIZEOF; }
 
     /** @return the value of the {@code sType} field. */
-    @NativeType("VkStructureType")
-    public int sType() { return nsType(address()); }
+    public @NativeType("VkStructureType") int sType() { return nsType(address()); }
     /** @return the value of the {@code pNext} field. */
-    @NativeType("void *")
-    public long pNext() { return npNext(address()); }
+    public @NativeType("void *") long pNext() { return npNext(address()); }
     /** @return the value of the {@code type} field. */
-    @NativeType("VkClusterAccelerationStructureTypeNV")
-    public int type() { return ntype(address()); }
+    public @NativeType("VkClusterAccelerationStructureTypeNV") int type() { return ntype(address()); }
     /** @return the value of the {@code noMoveOverlap} field. */
-    @NativeType("VkBool32")
-    public boolean noMoveOverlap() { return nnoMoveOverlap(address()) != 0; }
+    public @NativeType("VkBool32") boolean noMoveOverlap() { return nnoMoveOverlap(address()) != 0; }
     /** @return the value of the {@code maxMovedBytes} field. */
-    @NativeType("VkDeviceSize")
-    public long maxMovedBytes() { return nmaxMovedBytes(address()); }
+    public @NativeType("VkDeviceSize") long maxMovedBytes() { return nmaxMovedBytes(address()); }
 
     /** Sets the specified value to the {@code sType} field. */
     public VkClusterAccelerationStructureMoveObjectsInputNV sType(@NativeType("VkStructureType") int value) { nsType(address(), value); return this; }
@@ -124,7 +119,6 @@ public class VkClusterAccelerationStructureMoveObjectsInputNV extends Struct<VkC
         type(type);
         noMoveOverlap(noMoveOverlap);
         maxMovedBytes(maxMovedBytes);
-
         return this;
     }
 
@@ -154,7 +148,7 @@ public class VkClusterAccelerationStructureMoveObjectsInputNV extends Struct<VkC
 
     /** Returns a new {@code VkClusterAccelerationStructureMoveObjectsInputNV} instance allocated with {@link BufferUtils}. */
     public static VkClusterAccelerationStructureMoveObjectsInputNV create() {
-        ByteBuffer container = BufferUtils.createByteBuffer(SIZEOF);
+        var container = BufferUtils.createByteBuffer(SIZEOF);
         return new VkClusterAccelerationStructureMoveObjectsInputNV(memAddress(container), container);
     }
 
@@ -192,7 +186,7 @@ public class VkClusterAccelerationStructureMoveObjectsInputNV extends Struct<VkC
      * @param capacity the buffer capacity
      */
     public static VkClusterAccelerationStructureMoveObjectsInputNV.Buffer create(int capacity) {
-        ByteBuffer container = __create(capacity, SIZEOF);
+        var container = __create(capacity, SIZEOF);
         return new Buffer(memAddress(container), container, -1, 0, capacity, capacity);
     }
 
@@ -251,15 +245,15 @@ public class VkClusterAccelerationStructureMoveObjectsInputNV extends Struct<VkC
 
     // -----------------------------------
 
-    /** Unsafe version of {@link #sType}. */
+    /** Unsafe version of {@link #sType() sType}. */
     public static int nsType(long struct) { return memGetInt(struct + VkClusterAccelerationStructureMoveObjectsInputNV.STYPE); }
-    /** Unsafe version of {@link #pNext}. */
+    /** Unsafe version of {@link #pNext() pNext}. */
     public static long npNext(long struct) { return memGetAddress(struct + VkClusterAccelerationStructureMoveObjectsInputNV.PNEXT); }
-    /** Unsafe version of {@link #type}. */
+    /** Unsafe version of {@link #type() type}. */
     public static int ntype(long struct) { return memGetInt(struct + VkClusterAccelerationStructureMoveObjectsInputNV.TYPE); }
-    /** Unsafe version of {@link #noMoveOverlap}. */
+    /** Unsafe version of {@link #noMoveOverlap() noMoveOverlap}. */
     public static int nnoMoveOverlap(long struct) { return memGetInt(struct + VkClusterAccelerationStructureMoveObjectsInputNV.NOMOVEOVERLAP); }
-    /** Unsafe version of {@link #maxMovedBytes}. */
+    /** Unsafe version of {@link #maxMovedBytes() maxMovedBytes}. */
     public static long nmaxMovedBytes(long struct) { return memGetLong(struct + VkClusterAccelerationStructureMoveObjectsInputNV.MAXMOVEDBYTES); }
 
     /** Unsafe version of {@link #sType(int) sType}. */
@@ -317,20 +311,15 @@ public class VkClusterAccelerationStructureMoveObjectsInputNV extends Struct<VkC
         }
 
         /** @return the value of the {@code sType} field. */
-        @NativeType("VkStructureType")
-        public int sType() { return VkClusterAccelerationStructureMoveObjectsInputNV.nsType(address()); }
+        public @NativeType("VkStructureType") int sType() { return VkClusterAccelerationStructureMoveObjectsInputNV.nsType(address()); }
         /** @return the value of the {@code pNext} field. */
-        @NativeType("void *")
-        public long pNext() { return VkClusterAccelerationStructureMoveObjectsInputNV.npNext(address()); }
+        public @NativeType("void *") long pNext() { return VkClusterAccelerationStructureMoveObjectsInputNV.npNext(address()); }
         /** @return the value of the {@code type} field. */
-        @NativeType("VkClusterAccelerationStructureTypeNV")
-        public int type() { return VkClusterAccelerationStructureMoveObjectsInputNV.ntype(address()); }
+        public @NativeType("VkClusterAccelerationStructureTypeNV") int type() { return VkClusterAccelerationStructureMoveObjectsInputNV.ntype(address()); }
         /** @return the value of the {@code noMoveOverlap} field. */
-        @NativeType("VkBool32")
-        public boolean noMoveOverlap() { return VkClusterAccelerationStructureMoveObjectsInputNV.nnoMoveOverlap(address()) != 0; }
+        public @NativeType("VkBool32") boolean noMoveOverlap() { return VkClusterAccelerationStructureMoveObjectsInputNV.nnoMoveOverlap(address()) != 0; }
         /** @return the value of the {@code maxMovedBytes} field. */
-        @NativeType("VkDeviceSize")
-        public long maxMovedBytes() { return VkClusterAccelerationStructureMoveObjectsInputNV.nmaxMovedBytes(address()); }
+        public @NativeType("VkDeviceSize") long maxMovedBytes() { return VkClusterAccelerationStructureMoveObjectsInputNV.nmaxMovedBytes(address()); }
 
         /** Sets the specified value to the {@code sType} field. */
         public VkClusterAccelerationStructureMoveObjectsInputNV.Buffer sType(@NativeType("VkStructureType") int value) { VkClusterAccelerationStructureMoveObjectsInputNV.nsType(address(), value); return this; }

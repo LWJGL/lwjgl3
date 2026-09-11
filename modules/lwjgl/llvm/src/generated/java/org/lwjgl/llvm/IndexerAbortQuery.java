@@ -8,41 +8,31 @@ package org.lwjgl.llvm;
 import org.jspecify.annotations.*;
 
 import org.lwjgl.system.*;
+import org.lwjgl.system.ffm.*;
 
 import static org.lwjgl.system.MemoryUtil.*;
+import static org.lwjgl.system.ffm.FFM.*;
 
 /** Callback function: {@link #invoke (* anonymous)} */
-public abstract class IndexerAbortQuery extends Callback implements IndexerAbortQueryI {
+@FunctionalInterface
+@NativeType("int (*) (CXClientData, void *)")
+public interface IndexerAbortQuery extends Callback {
 
-    /**
-     * Creates a {@code IndexerAbortQuery} instance from the specified function pointer.
-     *
-     * @return the new {@code IndexerAbortQuery}
-     */
-    public static IndexerAbortQuery create(long functionPointer) { return create(Callback.get(functionPointer), functionPointer); }
+    UpcallBinder<IndexerAbortQuery> $ = ffmUpcall(IndexerAbortQuery.class, LLVMCore.LazyInit.BINDER_CONFIG);
+
+    @Override
+    default UpcallBinder<IndexerAbortQuery> binder() { return $; }
+
+    /** Creates a {@code IndexerAbortQuery} instance from the specified function pointer. */
+    static IndexerAbortQuery create(long functionPointer) { return $.container(Upcalls.get(functionPointer), functionPointer); }
 
     /** Like {@link #create(long) create}, but returns {@code null} if {@code functionPointer} is {@code NULL}. */
-    public static @Nullable IndexerAbortQuery createSafe(long functionPointer) { return functionPointer == NULL ? null : create(functionPointer); }
+    static @Nullable IndexerAbortQuery createSafe(long functionPointer) { return functionPointer == NULL ? null : create(functionPointer); }
 
-    /** Creates a {@code IndexerAbortQuery} instance that delegates to the specified {@code IndexerAbortQueryI} instance. */
-    public static IndexerAbortQuery create(IndexerAbortQueryI instance) { return create(instance, instance.address()); }
+    /** Creates a {@code IndexerAbortQuery} instance that delegates to the specified callback. */
+    static IndexerAbortQuery create(IndexerAbortQuery instance) { return $.container(instance, instance.address()); }
 
-    private static IndexerAbortQuery create(IndexerAbortQueryI instance, long functionPointer) {
-        return instance instanceof IndexerAbortQuery
-            ? (IndexerAbortQuery)instance
-            : new IndexerAbortQuery(functionPointer) {
-                @Override public int invoke(long client_data, long reserved) {
-                    return instance.invoke(client_data, reserved);
-                }
-            };
-    }
-
-    protected IndexerAbortQuery() {
-        super(DESCRIPTOR);
-    }
-
-    IndexerAbortQuery(long functionPointer) {
-        super(functionPointer);
-    }
+    /** {@code int (*) (CXClientData client_data, void * reserved)} */
+    int invoke(@FFMPointer @NativeType("CXClientData") long client_data, @FFMPointer @NativeType("void *") long reserved);
 
 }

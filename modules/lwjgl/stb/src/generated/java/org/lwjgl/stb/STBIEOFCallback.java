@@ -8,41 +8,31 @@ package org.lwjgl.stb;
 import org.jspecify.annotations.*;
 
 import org.lwjgl.system.*;
+import org.lwjgl.system.ffm.*;
 
 import static org.lwjgl.system.MemoryUtil.*;
+import static org.lwjgl.system.ffm.FFM.*;
 
 /** Callback function: {@link #invoke (* anonymous)} */
-public abstract class STBIEOFCallback extends Callback implements STBIEOFCallbackI {
+@FunctionalInterface
+@NativeType("int (*) (void *)")
+public interface STBIEOFCallback extends Callback {
 
-    /**
-     * Creates a {@code STBIEOFCallback} instance from the specified function pointer.
-     *
-     * @return the new {@code STBIEOFCallback}
-     */
-    public static STBIEOFCallback create(long functionPointer) { return create(Callback.get(functionPointer), functionPointer); }
+    UpcallBinder<STBIEOFCallback> $ = ffmUpcall(STBIEOFCallback.class, STB.LazyInit.BINDER_CONFIG);
+
+    @Override
+    default UpcallBinder<STBIEOFCallback> binder() { return $; }
+
+    /** Creates a {@code STBIEOFCallback} instance from the specified function pointer. */
+    static STBIEOFCallback create(long functionPointer) { return $.container(Upcalls.get(functionPointer), functionPointer); }
 
     /** Like {@link #create(long) create}, but returns {@code null} if {@code functionPointer} is {@code NULL}. */
-    public static @Nullable STBIEOFCallback createSafe(long functionPointer) { return functionPointer == NULL ? null : create(functionPointer); }
+    static @Nullable STBIEOFCallback createSafe(long functionPointer) { return functionPointer == NULL ? null : create(functionPointer); }
 
-    /** Creates a {@code STBIEOFCallback} instance that delegates to the specified {@code STBIEOFCallbackI} instance. */
-    public static STBIEOFCallback create(STBIEOFCallbackI instance) { return create(instance, instance.address()); }
+    /** Creates a {@code STBIEOFCallback} instance that delegates to the specified callback. */
+    static STBIEOFCallback create(STBIEOFCallback instance) { return $.container(instance, instance.address()); }
 
-    private static STBIEOFCallback create(STBIEOFCallbackI instance, long functionPointer) {
-        return instance instanceof STBIEOFCallback
-            ? (STBIEOFCallback)instance
-            : new STBIEOFCallback(functionPointer) {
-                @Override public int invoke(long user) {
-                    return instance.invoke(user);
-                }
-            };
-    }
-
-    protected STBIEOFCallback() {
-        super(DESCRIPTOR);
-    }
-
-    STBIEOFCallback(long functionPointer) {
-        super(functionPointer);
-    }
+    /** {@code int (*) (void * user)} */
+    int invoke(@FFMPointer @NativeType("void *") long user);
 
 }

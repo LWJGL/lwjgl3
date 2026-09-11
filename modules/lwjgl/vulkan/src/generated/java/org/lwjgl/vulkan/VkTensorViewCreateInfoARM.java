@@ -13,7 +13,6 @@ import org.lwjgl.*;
 import org.lwjgl.system.*;
 
 import static org.lwjgl.system.MemoryUtil.*;
-import static org.lwjgl.system.MemoryStack.*;
 
 /**
  * <pre>{@code
@@ -42,7 +41,7 @@ public class VkTensorViewCreateInfoARM extends Struct<VkTensorViewCreateInfoARM>
         FORMAT;
 
     static {
-        Layout layout = __struct(
+        var layout = __struct(
             __member(4),
             __member(POINTER_SIZE),
             __member(8),
@@ -76,27 +75,23 @@ public class VkTensorViewCreateInfoARM extends Struct<VkTensorViewCreateInfoARM>
      * <p>The created instance holds a strong reference to the container object.</p>
      */
     public VkTensorViewCreateInfoARM(ByteBuffer container) {
-        super(memAddress(container), __checkContainer(container, SIZEOF));
+        __checkContainer(container, SIZEOF);
+        super(memAddress(container), container);
     }
 
     @Override
     public int sizeof() { return SIZEOF; }
 
     /** @return the value of the {@code sType} field. */
-    @NativeType("VkStructureType")
-    public int sType() { return nsType(address()); }
+    public @NativeType("VkStructureType") int sType() { return nsType(address()); }
     /** @return the value of the {@code pNext} field. */
-    @NativeType("void const *")
-    public long pNext() { return npNext(address()); }
+    public @NativeType("void const *") long pNext() { return npNext(address()); }
     /** @return the value of the {@code flags} field. */
-    @NativeType("VkTensorViewCreateFlagsARM")
-    public long flags() { return nflags(address()); }
+    public @NativeType("VkTensorViewCreateFlagsARM") long flags() { return nflags(address()); }
     /** @return the value of the {@code tensor} field. */
-    @NativeType("VkTensorARM")
-    public long tensor() { return ntensor(address()); }
+    public @NativeType("VkTensorARM") long tensor() { return ntensor(address()); }
     /** @return the value of the {@code format} field. */
-    @NativeType("VkFormat")
-    public int format() { return nformat(address()); }
+    public @NativeType("VkFormat") int format() { return nformat(address()); }
 
     /** Sets the specified value to the {@code sType} field. */
     public VkTensorViewCreateInfoARM sType(@NativeType("VkStructureType") int value) { nsType(address(), value); return this; }
@@ -126,7 +121,6 @@ public class VkTensorViewCreateInfoARM extends Struct<VkTensorViewCreateInfoARM>
         flags(flags);
         tensor(tensor);
         format(format);
-
         return this;
     }
 
@@ -156,7 +150,7 @@ public class VkTensorViewCreateInfoARM extends Struct<VkTensorViewCreateInfoARM>
 
     /** Returns a new {@code VkTensorViewCreateInfoARM} instance allocated with {@link BufferUtils}. */
     public static VkTensorViewCreateInfoARM create() {
-        ByteBuffer container = BufferUtils.createByteBuffer(SIZEOF);
+        var container = BufferUtils.createByteBuffer(SIZEOF);
         return new VkTensorViewCreateInfoARM(memAddress(container), container);
     }
 
@@ -194,7 +188,7 @@ public class VkTensorViewCreateInfoARM extends Struct<VkTensorViewCreateInfoARM>
      * @param capacity the buffer capacity
      */
     public static VkTensorViewCreateInfoARM.Buffer create(int capacity) {
-        ByteBuffer container = __create(capacity, SIZEOF);
+        var container = __create(capacity, SIZEOF);
         return new Buffer(memAddress(container), container, -1, 0, capacity, capacity);
     }
 
@@ -253,15 +247,15 @@ public class VkTensorViewCreateInfoARM extends Struct<VkTensorViewCreateInfoARM>
 
     // -----------------------------------
 
-    /** Unsafe version of {@link #sType}. */
+    /** Unsafe version of {@link #sType() sType}. */
     public static int nsType(long struct) { return memGetInt(struct + VkTensorViewCreateInfoARM.STYPE); }
-    /** Unsafe version of {@link #pNext}. */
+    /** Unsafe version of {@link #pNext() pNext}. */
     public static long npNext(long struct) { return memGetAddress(struct + VkTensorViewCreateInfoARM.PNEXT); }
-    /** Unsafe version of {@link #flags}. */
+    /** Unsafe version of {@link #flags() flags}. */
     public static long nflags(long struct) { return memGetLong(struct + VkTensorViewCreateInfoARM.FLAGS); }
-    /** Unsafe version of {@link #tensor}. */
+    /** Unsafe version of {@link #tensor() tensor}. */
     public static long ntensor(long struct) { return memGetLong(struct + VkTensorViewCreateInfoARM.TENSOR); }
-    /** Unsafe version of {@link #format}. */
+    /** Unsafe version of {@link #format() format}. */
     public static int nformat(long struct) { return memGetInt(struct + VkTensorViewCreateInfoARM.FORMAT); }
 
     /** Unsafe version of {@link #sType(int) sType}. */
@@ -319,20 +313,15 @@ public class VkTensorViewCreateInfoARM extends Struct<VkTensorViewCreateInfoARM>
         }
 
         /** @return the value of the {@code sType} field. */
-        @NativeType("VkStructureType")
-        public int sType() { return VkTensorViewCreateInfoARM.nsType(address()); }
+        public @NativeType("VkStructureType") int sType() { return VkTensorViewCreateInfoARM.nsType(address()); }
         /** @return the value of the {@code pNext} field. */
-        @NativeType("void const *")
-        public long pNext() { return VkTensorViewCreateInfoARM.npNext(address()); }
+        public @NativeType("void const *") long pNext() { return VkTensorViewCreateInfoARM.npNext(address()); }
         /** @return the value of the {@code flags} field. */
-        @NativeType("VkTensorViewCreateFlagsARM")
-        public long flags() { return VkTensorViewCreateInfoARM.nflags(address()); }
+        public @NativeType("VkTensorViewCreateFlagsARM") long flags() { return VkTensorViewCreateInfoARM.nflags(address()); }
         /** @return the value of the {@code tensor} field. */
-        @NativeType("VkTensorARM")
-        public long tensor() { return VkTensorViewCreateInfoARM.ntensor(address()); }
+        public @NativeType("VkTensorARM") long tensor() { return VkTensorViewCreateInfoARM.ntensor(address()); }
         /** @return the value of the {@code format} field. */
-        @NativeType("VkFormat")
-        public int format() { return VkTensorViewCreateInfoARM.nformat(address()); }
+        public @NativeType("VkFormat") int format() { return VkTensorViewCreateInfoARM.nformat(address()); }
 
         /** Sets the specified value to the {@code sType} field. */
         public VkTensorViewCreateInfoARM.Buffer sType(@NativeType("VkStructureType") int value) { VkTensorViewCreateInfoARM.nsType(address(), value); return this; }

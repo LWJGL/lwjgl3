@@ -13,7 +13,6 @@ import org.lwjgl.*;
 import org.lwjgl.system.*;
 
 import static org.lwjgl.system.MemoryUtil.*;
-import static org.lwjgl.system.MemoryStack.*;
 
 /**
  * <pre>{@code
@@ -46,7 +45,7 @@ public class VkRayTracingShaderGroupCreateInfoNV extends Struct<VkRayTracingShad
         INTERSECTIONSHADER;
 
     static {
-        Layout layout = __struct(
+        var layout = __struct(
             __member(4),
             __member(POINTER_SIZE),
             __member(4),
@@ -84,33 +83,27 @@ public class VkRayTracingShaderGroupCreateInfoNV extends Struct<VkRayTracingShad
      * <p>The created instance holds a strong reference to the container object.</p>
      */
     public VkRayTracingShaderGroupCreateInfoNV(ByteBuffer container) {
-        super(memAddress(container), __checkContainer(container, SIZEOF));
+        __checkContainer(container, SIZEOF);
+        super(memAddress(container), container);
     }
 
     @Override
     public int sizeof() { return SIZEOF; }
 
     /** @return the value of the {@code sType} field. */
-    @NativeType("VkStructureType")
-    public int sType() { return nsType(address()); }
+    public @NativeType("VkStructureType") int sType() { return nsType(address()); }
     /** @return the value of the {@code pNext} field. */
-    @NativeType("void const *")
-    public long pNext() { return npNext(address()); }
+    public @NativeType("void const *") long pNext() { return npNext(address()); }
     /** @return the value of the {@code type} field. */
-    @NativeType("VkRayTracingShaderGroupTypeKHR")
-    public int type() { return ntype(address()); }
+    public @NativeType("VkRayTracingShaderGroupTypeKHR") int type() { return ntype(address()); }
     /** @return the value of the {@code generalShader} field. */
-    @NativeType("uint32_t")
-    public int generalShader() { return ngeneralShader(address()); }
+    public @NativeType("uint32_t") int generalShader() { return ngeneralShader(address()); }
     /** @return the value of the {@code closestHitShader} field. */
-    @NativeType("uint32_t")
-    public int closestHitShader() { return nclosestHitShader(address()); }
+    public @NativeType("uint32_t") int closestHitShader() { return nclosestHitShader(address()); }
     /** @return the value of the {@code anyHitShader} field. */
-    @NativeType("uint32_t")
-    public int anyHitShader() { return nanyHitShader(address()); }
+    public @NativeType("uint32_t") int anyHitShader() { return nanyHitShader(address()); }
     /** @return the value of the {@code intersectionShader} field. */
-    @NativeType("uint32_t")
-    public int intersectionShader() { return nintersectionShader(address()); }
+    public @NativeType("uint32_t") int intersectionShader() { return nintersectionShader(address()); }
 
     /** Sets the specified value to the {@code sType} field. */
     public VkRayTracingShaderGroupCreateInfoNV sType(@NativeType("VkStructureType") int value) { nsType(address(), value); return this; }
@@ -146,7 +139,6 @@ public class VkRayTracingShaderGroupCreateInfoNV extends Struct<VkRayTracingShad
         closestHitShader(closestHitShader);
         anyHitShader(anyHitShader);
         intersectionShader(intersectionShader);
-
         return this;
     }
 
@@ -176,7 +168,7 @@ public class VkRayTracingShaderGroupCreateInfoNV extends Struct<VkRayTracingShad
 
     /** Returns a new {@code VkRayTracingShaderGroupCreateInfoNV} instance allocated with {@link BufferUtils}. */
     public static VkRayTracingShaderGroupCreateInfoNV create() {
-        ByteBuffer container = BufferUtils.createByteBuffer(SIZEOF);
+        var container = BufferUtils.createByteBuffer(SIZEOF);
         return new VkRayTracingShaderGroupCreateInfoNV(memAddress(container), container);
     }
 
@@ -214,7 +206,7 @@ public class VkRayTracingShaderGroupCreateInfoNV extends Struct<VkRayTracingShad
      * @param capacity the buffer capacity
      */
     public static VkRayTracingShaderGroupCreateInfoNV.Buffer create(int capacity) {
-        ByteBuffer container = __create(capacity, SIZEOF);
+        var container = __create(capacity, SIZEOF);
         return new Buffer(memAddress(container), container, -1, 0, capacity, capacity);
     }
 
@@ -273,19 +265,19 @@ public class VkRayTracingShaderGroupCreateInfoNV extends Struct<VkRayTracingShad
 
     // -----------------------------------
 
-    /** Unsafe version of {@link #sType}. */
+    /** Unsafe version of {@link #sType() sType}. */
     public static int nsType(long struct) { return memGetInt(struct + VkRayTracingShaderGroupCreateInfoNV.STYPE); }
-    /** Unsafe version of {@link #pNext}. */
+    /** Unsafe version of {@link #pNext() pNext}. */
     public static long npNext(long struct) { return memGetAddress(struct + VkRayTracingShaderGroupCreateInfoNV.PNEXT); }
-    /** Unsafe version of {@link #type}. */
+    /** Unsafe version of {@link #type() type}. */
     public static int ntype(long struct) { return memGetInt(struct + VkRayTracingShaderGroupCreateInfoNV.TYPE); }
-    /** Unsafe version of {@link #generalShader}. */
+    /** Unsafe version of {@link #generalShader() generalShader}. */
     public static int ngeneralShader(long struct) { return memGetInt(struct + VkRayTracingShaderGroupCreateInfoNV.GENERALSHADER); }
-    /** Unsafe version of {@link #closestHitShader}. */
+    /** Unsafe version of {@link #closestHitShader() closestHitShader}. */
     public static int nclosestHitShader(long struct) { return memGetInt(struct + VkRayTracingShaderGroupCreateInfoNV.CLOSESTHITSHADER); }
-    /** Unsafe version of {@link #anyHitShader}. */
+    /** Unsafe version of {@link #anyHitShader() anyHitShader}. */
     public static int nanyHitShader(long struct) { return memGetInt(struct + VkRayTracingShaderGroupCreateInfoNV.ANYHITSHADER); }
-    /** Unsafe version of {@link #intersectionShader}. */
+    /** Unsafe version of {@link #intersectionShader() intersectionShader}. */
     public static int nintersectionShader(long struct) { return memGetInt(struct + VkRayTracingShaderGroupCreateInfoNV.INTERSECTIONSHADER); }
 
     /** Unsafe version of {@link #sType(int) sType}. */
@@ -347,26 +339,19 @@ public class VkRayTracingShaderGroupCreateInfoNV extends Struct<VkRayTracingShad
         }
 
         /** @return the value of the {@code sType} field. */
-        @NativeType("VkStructureType")
-        public int sType() { return VkRayTracingShaderGroupCreateInfoNV.nsType(address()); }
+        public @NativeType("VkStructureType") int sType() { return VkRayTracingShaderGroupCreateInfoNV.nsType(address()); }
         /** @return the value of the {@code pNext} field. */
-        @NativeType("void const *")
-        public long pNext() { return VkRayTracingShaderGroupCreateInfoNV.npNext(address()); }
+        public @NativeType("void const *") long pNext() { return VkRayTracingShaderGroupCreateInfoNV.npNext(address()); }
         /** @return the value of the {@code type} field. */
-        @NativeType("VkRayTracingShaderGroupTypeKHR")
-        public int type() { return VkRayTracingShaderGroupCreateInfoNV.ntype(address()); }
+        public @NativeType("VkRayTracingShaderGroupTypeKHR") int type() { return VkRayTracingShaderGroupCreateInfoNV.ntype(address()); }
         /** @return the value of the {@code generalShader} field. */
-        @NativeType("uint32_t")
-        public int generalShader() { return VkRayTracingShaderGroupCreateInfoNV.ngeneralShader(address()); }
+        public @NativeType("uint32_t") int generalShader() { return VkRayTracingShaderGroupCreateInfoNV.ngeneralShader(address()); }
         /** @return the value of the {@code closestHitShader} field. */
-        @NativeType("uint32_t")
-        public int closestHitShader() { return VkRayTracingShaderGroupCreateInfoNV.nclosestHitShader(address()); }
+        public @NativeType("uint32_t") int closestHitShader() { return VkRayTracingShaderGroupCreateInfoNV.nclosestHitShader(address()); }
         /** @return the value of the {@code anyHitShader} field. */
-        @NativeType("uint32_t")
-        public int anyHitShader() { return VkRayTracingShaderGroupCreateInfoNV.nanyHitShader(address()); }
+        public @NativeType("uint32_t") int anyHitShader() { return VkRayTracingShaderGroupCreateInfoNV.nanyHitShader(address()); }
         /** @return the value of the {@code intersectionShader} field. */
-        @NativeType("uint32_t")
-        public int intersectionShader() { return VkRayTracingShaderGroupCreateInfoNV.nintersectionShader(address()); }
+        public @NativeType("uint32_t") int intersectionShader() { return VkRayTracingShaderGroupCreateInfoNV.nintersectionShader(address()); }
 
         /** Sets the specified value to the {@code sType} field. */
         public VkRayTracingShaderGroupCreateInfoNV.Buffer sType(@NativeType("VkStructureType") int value) { VkRayTracingShaderGroupCreateInfoNV.nsType(address(), value); return this; }

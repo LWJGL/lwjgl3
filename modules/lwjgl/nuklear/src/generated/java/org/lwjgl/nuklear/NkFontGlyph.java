@@ -13,7 +13,6 @@ import org.lwjgl.*;
 import org.lwjgl.system.*;
 
 import static org.lwjgl.system.MemoryUtil.*;
-import static org.lwjgl.system.MemoryStack.*;
 
 /**
  * <pre>{@code
@@ -57,7 +56,7 @@ public class NkFontGlyph extends Struct<NkFontGlyph> implements NativeResource {
         V1;
 
     static {
-        Layout layout = __struct(
+        var layout = __struct(
             __member(4),
             __member(4),
             __member(4),
@@ -105,15 +104,15 @@ public class NkFontGlyph extends Struct<NkFontGlyph> implements NativeResource {
      * <p>The created instance holds a strong reference to the container object.</p>
      */
     public NkFontGlyph(ByteBuffer container) {
-        super(memAddress(container), __checkContainer(container, SIZEOF));
+        __checkContainer(container, SIZEOF);
+        super(memAddress(container), container);
     }
 
     @Override
     public int sizeof() { return SIZEOF; }
 
     /** @return the value of the {@code codepoint} field. */
-    @NativeType("nk_rune")
-    public int codepoint() { return ncodepoint(address()); }
+    public @NativeType("nk_rune") int codepoint() { return ncodepoint(address()); }
     /** @return the value of the {@code xadvance} field. */
     public float xadvance() { return nxadvance(address()); }
     /** @return the value of the {@code x0} field. */
@@ -189,7 +188,6 @@ public class NkFontGlyph extends Struct<NkFontGlyph> implements NativeResource {
         v0(v0);
         u1(u1);
         v1(v1);
-
         return this;
     }
 
@@ -219,7 +217,7 @@ public class NkFontGlyph extends Struct<NkFontGlyph> implements NativeResource {
 
     /** Returns a new {@code NkFontGlyph} instance allocated with {@link BufferUtils}. */
     public static NkFontGlyph create() {
-        ByteBuffer container = BufferUtils.createByteBuffer(SIZEOF);
+        var container = BufferUtils.createByteBuffer(SIZEOF);
         return new NkFontGlyph(memAddress(container), container);
     }
 
@@ -257,7 +255,7 @@ public class NkFontGlyph extends Struct<NkFontGlyph> implements NativeResource {
      * @param capacity the buffer capacity
      */
     public static NkFontGlyph.Buffer create(int capacity) {
-        ByteBuffer container = __create(capacity, SIZEOF);
+        var container = __create(capacity, SIZEOF);
         return new Buffer(memAddress(container), container, -1, 0, capacity, capacity);
     }
 
@@ -316,29 +314,29 @@ public class NkFontGlyph extends Struct<NkFontGlyph> implements NativeResource {
 
     // -----------------------------------
 
-    /** Unsafe version of {@link #codepoint}. */
+    /** Unsafe version of {@link #codepoint() codepoint}. */
     public static int ncodepoint(long struct) { return memGetInt(struct + NkFontGlyph.CODEPOINT); }
-    /** Unsafe version of {@link #xadvance}. */
+    /** Unsafe version of {@link #xadvance() xadvance}. */
     public static float nxadvance(long struct) { return memGetFloat(struct + NkFontGlyph.XADVANCE); }
-    /** Unsafe version of {@link #x0}. */
+    /** Unsafe version of {@link #x0() x0}. */
     public static float nx0(long struct) { return memGetFloat(struct + NkFontGlyph.X0); }
-    /** Unsafe version of {@link #y0}. */
+    /** Unsafe version of {@link #y0() y0}. */
     public static float ny0(long struct) { return memGetFloat(struct + NkFontGlyph.Y0); }
-    /** Unsafe version of {@link #x1}. */
+    /** Unsafe version of {@link #x1() x1}. */
     public static float nx1(long struct) { return memGetFloat(struct + NkFontGlyph.X1); }
-    /** Unsafe version of {@link #y1}. */
+    /** Unsafe version of {@link #y1() y1}. */
     public static float ny1(long struct) { return memGetFloat(struct + NkFontGlyph.Y1); }
-    /** Unsafe version of {@link #w}. */
+    /** Unsafe version of {@link #w() w}. */
     public static float nw(long struct) { return memGetFloat(struct + NkFontGlyph.W); }
-    /** Unsafe version of {@link #h}. */
+    /** Unsafe version of {@link #h() h}. */
     public static float nh(long struct) { return memGetFloat(struct + NkFontGlyph.H); }
-    /** Unsafe version of {@link #u0}. */
+    /** Unsafe version of {@link #u0() u0}. */
     public static float nu0(long struct) { return memGetFloat(struct + NkFontGlyph.U0); }
-    /** Unsafe version of {@link #v0}. */
+    /** Unsafe version of {@link #v0() v0}. */
     public static float nv0(long struct) { return memGetFloat(struct + NkFontGlyph.V0); }
-    /** Unsafe version of {@link #u1}. */
+    /** Unsafe version of {@link #u1() u1}. */
     public static float nu1(long struct) { return memGetFloat(struct + NkFontGlyph.U1); }
-    /** Unsafe version of {@link #v1}. */
+    /** Unsafe version of {@link #v1() v1}. */
     public static float nv1(long struct) { return memGetFloat(struct + NkFontGlyph.V1); }
 
     /** Unsafe version of {@link #codepoint(int) codepoint}. */
@@ -410,8 +408,7 @@ public class NkFontGlyph extends Struct<NkFontGlyph> implements NativeResource {
         }
 
         /** @return the value of the {@code codepoint} field. */
-        @NativeType("nk_rune")
-        public int codepoint() { return NkFontGlyph.ncodepoint(address()); }
+        public @NativeType("nk_rune") int codepoint() { return NkFontGlyph.ncodepoint(address()); }
         /** @return the value of the {@code xadvance} field. */
         public float xadvance() { return NkFontGlyph.nxadvance(address()); }
         /** @return the value of the {@code x0} field. */

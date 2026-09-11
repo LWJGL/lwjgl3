@@ -47,10 +47,11 @@ public class EXTBlendFuncExtended {
 
     /** {@code void glBindFragDataLocationIndexedEXT(GLuint program, GLuint colorNumber, GLuint index, GLchar const * name)} */
     public static void glBindFragDataLocationIndexedEXT(@NativeType("GLuint") int program, @NativeType("GLuint") int colorNumber, @NativeType("GLuint") int index, @NativeType("GLchar const *") CharSequence name) {
-        MemoryStack stack = stackGet(); int stackPointer = stack.getPointer();
+        var stack = stackGet();
+        var stackPointer = stack.getPointer();
         try {
             stack.nASCII(name, true);
-            long nameEncoded = stack.getPointerAddress();
+            var nameEncoded = stack.getPointerAddress();
             nglBindFragDataLocationIndexedEXT(program, colorNumber, index, nameEncoded);
         } finally {
             stack.setPointer(stackPointer);
@@ -63,8 +64,7 @@ public class EXTBlendFuncExtended {
     public static native int nglGetFragDataIndexEXT(int program, long name);
 
     /** {@code GLint glGetFragDataIndexEXT(GLuint program, GLchar const * name)} */
-    @NativeType("GLint")
-    public static int glGetFragDataIndexEXT(@NativeType("GLuint") int program, @NativeType("GLchar const *") ByteBuffer name) {
+    public static @NativeType("GLint") int glGetFragDataIndexEXT(@NativeType("GLuint") int program, @NativeType("GLchar const *") ByteBuffer name) {
         if (CHECKS) {
             checkNT1(name);
         }
@@ -72,12 +72,12 @@ public class EXTBlendFuncExtended {
     }
 
     /** {@code GLint glGetFragDataIndexEXT(GLuint program, GLchar const * name)} */
-    @NativeType("GLint")
-    public static int glGetFragDataIndexEXT(@NativeType("GLuint") int program, @NativeType("GLchar const *") CharSequence name) {
-        MemoryStack stack = stackGet(); int stackPointer = stack.getPointer();
+    public static @NativeType("GLint") int glGetFragDataIndexEXT(@NativeType("GLuint") int program, @NativeType("GLchar const *") CharSequence name) {
+        var stack = stackGet();
+        var stackPointer = stack.getPointer();
         try {
             stack.nASCII(name, true);
-            long nameEncoded = stack.getPointerAddress();
+            var nameEncoded = stack.getPointerAddress();
             return nglGetFragDataIndexEXT(program, nameEncoded);
         } finally {
             stack.setPointer(stackPointer);
@@ -99,10 +99,11 @@ public class EXTBlendFuncExtended {
 
     /** {@code void glBindFragDataLocationEXT(GLuint program, GLuint colorNumber, GLchar const * name)} */
     public static void glBindFragDataLocationEXT(@NativeType("GLuint") int program, @NativeType("GLuint") int colorNumber, @NativeType("GLchar const *") CharSequence name) {
-        MemoryStack stack = stackGet(); int stackPointer = stack.getPointer();
+        var stack = stackGet();
+        var stackPointer = stack.getPointer();
         try {
             stack.nASCII(name, true);
-            long nameEncoded = stack.getPointerAddress();
+            var nameEncoded = stack.getPointerAddress();
             nglBindFragDataLocationEXT(program, colorNumber, nameEncoded);
         } finally {
             stack.setPointer(stackPointer);
@@ -115,8 +116,7 @@ public class EXTBlendFuncExtended {
     public static native int nglGetProgramResourceLocationIndexEXT(int program, int programInterface, long name);
 
     /** {@code GLint glGetProgramResourceLocationIndexEXT(GLuint program, GLenum programInterface, GLchar const * name)} */
-    @NativeType("GLint")
-    public static int glGetProgramResourceLocationIndexEXT(@NativeType("GLuint") int program, @NativeType("GLenum") int programInterface, @NativeType("GLchar const *") ByteBuffer name) {
+    public static @NativeType("GLint") int glGetProgramResourceLocationIndexEXT(@NativeType("GLuint") int program, @NativeType("GLenum") int programInterface, @NativeType("GLchar const *") ByteBuffer name) {
         if (CHECKS) {
             checkNT1(name);
         }
@@ -124,12 +124,12 @@ public class EXTBlendFuncExtended {
     }
 
     /** {@code GLint glGetProgramResourceLocationIndexEXT(GLuint program, GLenum programInterface, GLchar const * name)} */
-    @NativeType("GLint")
-    public static int glGetProgramResourceLocationIndexEXT(@NativeType("GLuint") int program, @NativeType("GLenum") int programInterface, @NativeType("GLchar const *") CharSequence name) {
-        MemoryStack stack = stackGet(); int stackPointer = stack.getPointer();
+    public static @NativeType("GLint") int glGetProgramResourceLocationIndexEXT(@NativeType("GLuint") int program, @NativeType("GLenum") int programInterface, @NativeType("GLchar const *") CharSequence name) {
+        var stack = stackGet();
+        var stackPointer = stack.getPointer();
         try {
             stack.nASCII(name, true);
-            long nameEncoded = stack.getPointerAddress();
+            var nameEncoded = stack.getPointerAddress();
             return nglGetProgramResourceLocationIndexEXT(program, programInterface, nameEncoded);
         } finally {
             stack.setPointer(stackPointer);

@@ -6,8 +6,8 @@
 #include "common_tools.h"
 #include "opengles.h"
 
-typedef void (APIENTRY *glFramebufferParameteriMESAPROC) (jint, jint, jint);
-typedef void (APIENTRY *glGetFramebufferParameterivMESAPROC) (jint, jint, uintptr_t);
+typedef void (*glFramebufferParameteriMESAPROC) (jint, jint, jint);
+typedef void (*glGetFramebufferParameterivMESAPROC) (jint, jint, uintptr_t);
 
 EXTERN_C_ENTER
 
@@ -17,7 +17,7 @@ JNIEXPORT void JNICALL Java_org_lwjgl_opengles_MESAFramebufferFlipY_glFramebuffe
     glFramebufferParameteriMESA(target, pname, param);
 }
 
-JNIEXPORT void JNICALL Java_org_lwjgl_opengles_MESAFramebufferFlipY_nglGetFramebufferParameterivMESA__IIJ(JNIEnv *__env, jclass clazz, jint target, jint pname, jlong paramsAddress) {
+JNIEXPORT void JNICALL Java_org_lwjgl_opengles_MESAFramebufferFlipY_nglGetFramebufferParameterivMESA(JNIEnv *__env, jclass clazz, jint target, jint pname, jlong paramsAddress) {
     glGetFramebufferParameterivMESAPROC glGetFramebufferParameterivMESA = (glGetFramebufferParameterivMESAPROC)tlsGetFunction(605);
     uintptr_t params = (uintptr_t)paramsAddress;
     UNUSED_PARAM(clazz)

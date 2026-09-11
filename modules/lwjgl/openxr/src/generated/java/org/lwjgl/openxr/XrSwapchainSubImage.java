@@ -14,7 +14,6 @@ import org.lwjgl.system.*;
 
 import static org.lwjgl.system.Checks.*;
 import static org.lwjgl.system.MemoryUtil.*;
-import static org.lwjgl.system.MemoryStack.*;
 
 /**
  * <pre><code>
@@ -41,7 +40,7 @@ public class XrSwapchainSubImage extends Struct<XrSwapchainSubImage> implements 
     static {
         XrRect2Di.createSafe(NULL);
 
-        Layout layout = __struct(
+        var layout = __struct(
             __member(POINTER_SIZE),
             __member(XrRect2Di.SIZEOF, XrRect2Di.ALIGNOF),
             __member(4)
@@ -71,20 +70,19 @@ public class XrSwapchainSubImage extends Struct<XrSwapchainSubImage> implements 
      * <p>The created instance holds a strong reference to the container object.</p>
      */
     public XrSwapchainSubImage(ByteBuffer container) {
-        super(memAddress(container), __checkContainer(container, SIZEOF));
+        __checkContainer(container, SIZEOF);
+        super(memAddress(container), container);
     }
 
     @Override
     public int sizeof() { return SIZEOF; }
 
     /** @return the value of the {@code swapchain} field. */
-    @NativeType("XrSwapchain")
-    public long swapchain() { return nswapchain(address()); }
+    public @NativeType("XrSwapchain") long swapchain() { return nswapchain(address()); }
     /** @return a {@link XrRect2Di} view of the {@code imageRect} field. */
     public XrRect2Di imageRect() { return nimageRect(address()); }
     /** @return the value of the {@code imageArrayIndex} field. */
-    @NativeType("uint32_t")
-    public int imageArrayIndex() { return nimageArrayIndex(address()); }
+    public @NativeType("uint32_t") int imageArrayIndex() { return nimageArrayIndex(address()); }
 
     /** Sets the specified value to the {@code swapchain} field. */
     public XrSwapchainSubImage swapchain(XrSwapchain value) { nswapchain(address(), value); return this; }
@@ -104,7 +102,6 @@ public class XrSwapchainSubImage extends Struct<XrSwapchainSubImage> implements 
         swapchain(swapchain);
         imageRect(imageRect);
         imageArrayIndex(imageArrayIndex);
-
         return this;
     }
 
@@ -134,7 +131,7 @@ public class XrSwapchainSubImage extends Struct<XrSwapchainSubImage> implements 
 
     /** Returns a new {@code XrSwapchainSubImage} instance allocated with {@link BufferUtils}. */
     public static XrSwapchainSubImage create() {
-        ByteBuffer container = BufferUtils.createByteBuffer(SIZEOF);
+        var container = BufferUtils.createByteBuffer(SIZEOF);
         return new XrSwapchainSubImage(memAddress(container), container);
     }
 
@@ -172,7 +169,7 @@ public class XrSwapchainSubImage extends Struct<XrSwapchainSubImage> implements 
      * @param capacity the buffer capacity
      */
     public static XrSwapchainSubImage.Buffer create(int capacity) {
-        ByteBuffer container = __create(capacity, SIZEOF);
+        var container = __create(capacity, SIZEOF);
         return new Buffer(memAddress(container), container, -1, 0, capacity, capacity);
     }
 
@@ -231,11 +228,11 @@ public class XrSwapchainSubImage extends Struct<XrSwapchainSubImage> implements 
 
     // -----------------------------------
 
-    /** Unsafe version of {@link #swapchain}. */
+    /** Unsafe version of {@link #swapchain() swapchain}. */
     public static long nswapchain(long struct) { return memGetAddress(struct + XrSwapchainSubImage.SWAPCHAIN); }
-    /** Unsafe version of {@link #imageRect}. */
+    /** Unsafe version of {@link #imageRect() imageRect}. */
     public static XrRect2Di nimageRect(long struct) { return XrRect2Di.create(struct + XrSwapchainSubImage.IMAGERECT); }
-    /** Unsafe version of {@link #imageArrayIndex}. */
+    /** Unsafe version of {@link #imageArrayIndex() imageArrayIndex}. */
     public static int nimageArrayIndex(long struct) { return memGetInt(struct + XrSwapchainSubImage.IMAGEARRAYINDEX); }
 
     /** Unsafe version of {@link #swapchain(XrSwapchain) swapchain}. */
@@ -298,13 +295,11 @@ public class XrSwapchainSubImage extends Struct<XrSwapchainSubImage> implements 
         }
 
         /** @return the value of the {@code swapchain} field. */
-        @NativeType("XrSwapchain")
-        public long swapchain() { return XrSwapchainSubImage.nswapchain(address()); }
+        public @NativeType("XrSwapchain") long swapchain() { return XrSwapchainSubImage.nswapchain(address()); }
         /** @return a {@link XrRect2Di} view of the {@code imageRect} field. */
         public XrRect2Di imageRect() { return XrSwapchainSubImage.nimageRect(address()); }
         /** @return the value of the {@code imageArrayIndex} field. */
-        @NativeType("uint32_t")
-        public int imageArrayIndex() { return XrSwapchainSubImage.nimageArrayIndex(address()); }
+        public @NativeType("uint32_t") int imageArrayIndex() { return XrSwapchainSubImage.nimageArrayIndex(address()); }
 
         /** Sets the specified value to the {@code swapchain} field. */
         public XrSwapchainSubImage.Buffer swapchain(XrSwapchain value) { XrSwapchainSubImage.nswapchain(address(), value); return this; }

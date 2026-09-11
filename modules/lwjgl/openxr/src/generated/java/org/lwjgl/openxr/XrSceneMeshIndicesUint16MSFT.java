@@ -13,7 +13,6 @@ import org.lwjgl.*;
 import org.lwjgl.system.*;
 
 import static org.lwjgl.system.MemoryUtil.*;
-import static org.lwjgl.system.MemoryStack.*;
 
 /**
  * <pre>{@code
@@ -42,7 +41,7 @@ public class XrSceneMeshIndicesUint16MSFT extends Struct<XrSceneMeshIndicesUint1
         INDICES;
 
     static {
-        Layout layout = __struct(
+        var layout = __struct(
             __member(4),
             __member(POINTER_SIZE),
             __member(4),
@@ -76,27 +75,23 @@ public class XrSceneMeshIndicesUint16MSFT extends Struct<XrSceneMeshIndicesUint1
      * <p>The created instance holds a strong reference to the container object.</p>
      */
     public XrSceneMeshIndicesUint16MSFT(ByteBuffer container) {
-        super(memAddress(container), __checkContainer(container, SIZEOF));
+        __checkContainer(container, SIZEOF);
+        super(memAddress(container), container);
     }
 
     @Override
     public int sizeof() { return SIZEOF; }
 
     /** @return the value of the {@code type} field. */
-    @NativeType("XrStructureType")
-    public int type() { return ntype(address()); }
+    public @NativeType("XrStructureType") int type() { return ntype(address()); }
     /** @return the value of the {@code next} field. */
-    @NativeType("void *")
-    public long next() { return nnext(address()); }
+    public @NativeType("void *") long next() { return nnext(address()); }
     /** @return the value of the {@code indexCapacityInput} field. */
-    @NativeType("uint32_t")
-    public int indexCapacityInput() { return nindexCapacityInput(address()); }
+    public @NativeType("uint32_t") int indexCapacityInput() { return nindexCapacityInput(address()); }
     /** @return the value of the {@code indexCountOutput} field. */
-    @NativeType("uint32_t")
-    public int indexCountOutput() { return nindexCountOutput(address()); }
+    public @NativeType("uint32_t") int indexCountOutput() { return nindexCountOutput(address()); }
     /** @return a {@link ShortBuffer} view of the data pointed to by the {@code indices} field. */
-    @NativeType("uint16_t *")
-    public @Nullable ShortBuffer indices() { return nindices(address()); }
+    public @Nullable @NativeType("uint16_t *") ShortBuffer indices() { return nindices(address()); }
 
     /** Sets the specified value to the {@code type} field. */
     public XrSceneMeshIndicesUint16MSFT type(@NativeType("XrStructureType") int value) { ntype(address(), value); return this; }
@@ -124,7 +119,6 @@ public class XrSceneMeshIndicesUint16MSFT extends Struct<XrSceneMeshIndicesUint1
         indexCapacityInput(indexCapacityInput);
         indexCountOutput(indexCountOutput);
         indices(indices);
-
         return this;
     }
 
@@ -154,7 +148,7 @@ public class XrSceneMeshIndicesUint16MSFT extends Struct<XrSceneMeshIndicesUint1
 
     /** Returns a new {@code XrSceneMeshIndicesUint16MSFT} instance allocated with {@link BufferUtils}. */
     public static XrSceneMeshIndicesUint16MSFT create() {
-        ByteBuffer container = BufferUtils.createByteBuffer(SIZEOF);
+        var container = BufferUtils.createByteBuffer(SIZEOF);
         return new XrSceneMeshIndicesUint16MSFT(memAddress(container), container);
     }
 
@@ -192,7 +186,7 @@ public class XrSceneMeshIndicesUint16MSFT extends Struct<XrSceneMeshIndicesUint1
      * @param capacity the buffer capacity
      */
     public static XrSceneMeshIndicesUint16MSFT.Buffer create(int capacity) {
-        ByteBuffer container = __create(capacity, SIZEOF);
+        var container = __create(capacity, SIZEOF);
         return new Buffer(memAddress(container), container, -1, 0, capacity, capacity);
     }
 
@@ -251,13 +245,13 @@ public class XrSceneMeshIndicesUint16MSFT extends Struct<XrSceneMeshIndicesUint1
 
     // -----------------------------------
 
-    /** Unsafe version of {@link #type}. */
+    /** Unsafe version of {@link #type() type}. */
     public static int ntype(long struct) { return memGetInt(struct + XrSceneMeshIndicesUint16MSFT.TYPE); }
-    /** Unsafe version of {@link #next}. */
+    /** Unsafe version of {@link #next() next}. */
     public static long nnext(long struct) { return memGetAddress(struct + XrSceneMeshIndicesUint16MSFT.NEXT); }
-    /** Unsafe version of {@link #indexCapacityInput}. */
+    /** Unsafe version of {@link #indexCapacityInput() indexCapacityInput}. */
     public static int nindexCapacityInput(long struct) { return memGetInt(struct + XrSceneMeshIndicesUint16MSFT.INDEXCAPACITYINPUT); }
-    /** Unsafe version of {@link #indexCountOutput}. */
+    /** Unsafe version of {@link #indexCountOutput() indexCountOutput}. */
     public static int nindexCountOutput(long struct) { return memGetInt(struct + XrSceneMeshIndicesUint16MSFT.INDEXCOUNTOUTPUT); }
     /** Unsafe version of {@link #indices() indices}. */
     public static @Nullable ShortBuffer nindices(long struct) { return memShortBufferSafe(memGetAddress(struct + XrSceneMeshIndicesUint16MSFT.INDICES), nindexCapacityInput(struct)); }
@@ -271,7 +265,12 @@ public class XrSceneMeshIndicesUint16MSFT extends Struct<XrSceneMeshIndicesUint1
     /** Unsafe version of {@link #indexCountOutput(int) indexCountOutput}. */
     public static void nindexCountOutput(long struct, int value) { memPutInt(struct + XrSceneMeshIndicesUint16MSFT.INDEXCOUNTOUTPUT, value); }
     /** Unsafe version of {@link #indices(ShortBuffer) indices}. */
-    public static void nindices(long struct, @Nullable ShortBuffer value) { memPutAddress(struct + XrSceneMeshIndicesUint16MSFT.INDICES, memAddressSafe(value)); if (value != null) { nindexCapacityInput(struct, value.remaining()); } }
+    public static void nindices(long struct, @Nullable ShortBuffer value) {
+        memPutAddress(struct + XrSceneMeshIndicesUint16MSFT.INDICES, memAddressSafe(value));
+        if (value != null) {
+            nindexCapacityInput(struct, value.remaining());
+        }
+    }
 
     // -----------------------------------
 
@@ -317,20 +316,15 @@ public class XrSceneMeshIndicesUint16MSFT extends Struct<XrSceneMeshIndicesUint1
         }
 
         /** @return the value of the {@code type} field. */
-        @NativeType("XrStructureType")
-        public int type() { return XrSceneMeshIndicesUint16MSFT.ntype(address()); }
+        public @NativeType("XrStructureType") int type() { return XrSceneMeshIndicesUint16MSFT.ntype(address()); }
         /** @return the value of the {@code next} field. */
-        @NativeType("void *")
-        public long next() { return XrSceneMeshIndicesUint16MSFT.nnext(address()); }
+        public @NativeType("void *") long next() { return XrSceneMeshIndicesUint16MSFT.nnext(address()); }
         /** @return the value of the {@code indexCapacityInput} field. */
-        @NativeType("uint32_t")
-        public int indexCapacityInput() { return XrSceneMeshIndicesUint16MSFT.nindexCapacityInput(address()); }
+        public @NativeType("uint32_t") int indexCapacityInput() { return XrSceneMeshIndicesUint16MSFT.nindexCapacityInput(address()); }
         /** @return the value of the {@code indexCountOutput} field. */
-        @NativeType("uint32_t")
-        public int indexCountOutput() { return XrSceneMeshIndicesUint16MSFT.nindexCountOutput(address()); }
+        public @NativeType("uint32_t") int indexCountOutput() { return XrSceneMeshIndicesUint16MSFT.nindexCountOutput(address()); }
         /** @return a {@link ShortBuffer} view of the data pointed to by the {@code indices} field. */
-        @NativeType("uint16_t *")
-        public @Nullable ShortBuffer indices() { return XrSceneMeshIndicesUint16MSFT.nindices(address()); }
+        public @Nullable @NativeType("uint16_t *") ShortBuffer indices() { return XrSceneMeshIndicesUint16MSFT.nindices(address()); }
 
         /** Sets the specified value to the {@code type} field. */
         public XrSceneMeshIndicesUint16MSFT.Buffer type(@NativeType("XrStructureType") int value) { XrSceneMeshIndicesUint16MSFT.ntype(address(), value); return this; }

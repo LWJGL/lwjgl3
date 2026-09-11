@@ -11,9 +11,11 @@ import java.nio.*;
 
 import org.lwjgl.*;
 import org.lwjgl.system.*;
+import org.lwjgl.system.Struct;
+import org.lwjgl.system.ffm.*;
 
 import static org.lwjgl.system.MemoryUtil.*;
-import static org.lwjgl.system.MemoryStack.*;
+import static org.lwjgl.system.ffm.FFM.*;
 
 /**
  * <pre>{@code
@@ -40,7 +42,7 @@ public class FT_Color extends Struct<FT_Color> implements NativeResource {
         ALPHA;
 
     static {
-        Layout layout = __struct(
+        var layout = __struct(
             __member(1),
             __member(1),
             __member(1),
@@ -55,6 +57,17 @@ public class FT_Color extends Struct<FT_Color> implements NativeResource {
         RED = layout.offsetof(2);
         ALPHA = layout.offsetof(3);
     }
+
+    /** Native layout model for by-value calls. */
+    public interface FFM {}
+
+    /** The FFM binder for this struct. */
+    public static final StructBinder<FFM> $ = ffmStruct(FFM.class, FreeType.LazyInit.BINDER_CONFIG)
+        .m("blue", uint8_t)
+        .m("green", uint8_t)
+        .m("red", uint8_t)
+        .m("alpha", uint8_t)
+        .build();
 
     protected FT_Color(long address, @Nullable ByteBuffer container) {
         super(address, container);
@@ -72,24 +85,21 @@ public class FT_Color extends Struct<FT_Color> implements NativeResource {
      * <p>The created instance holds a strong reference to the container object.</p>
      */
     public FT_Color(ByteBuffer container) {
-        super(memAddress(container), __checkContainer(container, SIZEOF));
+        __checkContainer(container, SIZEOF);
+        super(memAddress(container), container);
     }
 
     @Override
     public int sizeof() { return SIZEOF; }
 
     /** @return the value of the {@code blue} field. */
-    @NativeType("FT_Byte")
-    public byte blue() { return nblue(address()); }
+    public @NativeType("FT_Byte") byte blue() { return nblue(address()); }
     /** @return the value of the {@code green} field. */
-    @NativeType("FT_Byte")
-    public byte green() { return ngreen(address()); }
+    public @NativeType("FT_Byte") byte green() { return ngreen(address()); }
     /** @return the value of the {@code red} field. */
-    @NativeType("FT_Byte")
-    public byte red() { return nred(address()); }
+    public @NativeType("FT_Byte") byte red() { return nred(address()); }
     /** @return the value of the {@code alpha} field. */
-    @NativeType("FT_Byte")
-    public byte alpha() { return nalpha(address()); }
+    public @NativeType("FT_Byte") byte alpha() { return nalpha(address()); }
 
     /** Sets the specified value to the {@code blue} field. */
     public FT_Color blue(@NativeType("FT_Byte") byte value) { nblue(address(), value); return this; }
@@ -111,7 +121,6 @@ public class FT_Color extends Struct<FT_Color> implements NativeResource {
         green(green);
         red(red);
         alpha(alpha);
-
         return this;
     }
 
@@ -141,7 +150,7 @@ public class FT_Color extends Struct<FT_Color> implements NativeResource {
 
     /** Returns a new {@code FT_Color} instance allocated with {@link BufferUtils}. */
     public static FT_Color create() {
-        ByteBuffer container = BufferUtils.createByteBuffer(SIZEOF);
+        var container = BufferUtils.createByteBuffer(SIZEOF);
         return new FT_Color(memAddress(container), container);
     }
 
@@ -179,7 +188,7 @@ public class FT_Color extends Struct<FT_Color> implements NativeResource {
      * @param capacity the buffer capacity
      */
     public static FT_Color.Buffer create(int capacity) {
-        ByteBuffer container = __create(capacity, SIZEOF);
+        var container = __create(capacity, SIZEOF);
         return new Buffer(memAddress(container), container, -1, 0, capacity, capacity);
     }
 
@@ -238,13 +247,13 @@ public class FT_Color extends Struct<FT_Color> implements NativeResource {
 
     // -----------------------------------
 
-    /** Unsafe version of {@link #blue}. */
+    /** Unsafe version of {@link #blue() blue}. */
     public static byte nblue(long struct) { return memGetByte(struct + FT_Color.BLUE); }
-    /** Unsafe version of {@link #green}. */
+    /** Unsafe version of {@link #green() green}. */
     public static byte ngreen(long struct) { return memGetByte(struct + FT_Color.GREEN); }
-    /** Unsafe version of {@link #red}. */
+    /** Unsafe version of {@link #red() red}. */
     public static byte nred(long struct) { return memGetByte(struct + FT_Color.RED); }
-    /** Unsafe version of {@link #alpha}. */
+    /** Unsafe version of {@link #alpha() alpha}. */
     public static byte nalpha(long struct) { return memGetByte(struct + FT_Color.ALPHA); }
 
     /** Unsafe version of {@link #blue(byte) blue}. */
@@ -300,17 +309,13 @@ public class FT_Color extends Struct<FT_Color> implements NativeResource {
         }
 
         /** @return the value of the {@code blue} field. */
-        @NativeType("FT_Byte")
-        public byte blue() { return FT_Color.nblue(address()); }
+        public @NativeType("FT_Byte") byte blue() { return FT_Color.nblue(address()); }
         /** @return the value of the {@code green} field. */
-        @NativeType("FT_Byte")
-        public byte green() { return FT_Color.ngreen(address()); }
+        public @NativeType("FT_Byte") byte green() { return FT_Color.ngreen(address()); }
         /** @return the value of the {@code red} field. */
-        @NativeType("FT_Byte")
-        public byte red() { return FT_Color.nred(address()); }
+        public @NativeType("FT_Byte") byte red() { return FT_Color.nred(address()); }
         /** @return the value of the {@code alpha} field. */
-        @NativeType("FT_Byte")
-        public byte alpha() { return FT_Color.nalpha(address()); }
+        public @NativeType("FT_Byte") byte alpha() { return FT_Color.nalpha(address()); }
 
         /** Sets the specified value to the {@code blue} field. */
         public FT_Color.Buffer blue(@NativeType("FT_Byte") byte value) { FT_Color.nblue(address(), value); return this; }

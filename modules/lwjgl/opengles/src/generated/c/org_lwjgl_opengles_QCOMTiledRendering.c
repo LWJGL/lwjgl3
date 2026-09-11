@@ -6,19 +6,19 @@
 #include "common_tools.h"
 #include "opengles.h"
 
-typedef void (APIENTRY *glStartTilingQCOMPROC) (jint, jint, jint, jint, jint);
-typedef void (APIENTRY *glEndTilingQCOMPROC) (jint);
+typedef void (*glStartTilingQCOMPROC) (jint, jint, jint, jint, jint);
+typedef void (*glEndTilingQCOMPROC) (jint);
 
 EXTERN_C_ENTER
 
 JNIEXPORT void JNICALL Java_org_lwjgl_opengles_QCOMTiledRendering_glStartTilingQCOM(JNIEnv *__env, jclass clazz, jint x, jint y, jint width, jint height, jint preserveMask) {
-    glStartTilingQCOMPROC glStartTilingQCOM = (glStartTilingQCOMPROC)tlsGetFunction(875);
+    glStartTilingQCOMPROC glStartTilingQCOM = (glStartTilingQCOMPROC)tlsGetFunction(876);
     UNUSED_PARAM(clazz)
     glStartTilingQCOM(x, y, width, height, preserveMask);
 }
 
 JNIEXPORT void JNICALL Java_org_lwjgl_opengles_QCOMTiledRendering_glEndTilingQCOM(JNIEnv *__env, jclass clazz, jint preserveMask) {
-    glEndTilingQCOMPROC glEndTilingQCOM = (glEndTilingQCOMPROC)tlsGetFunction(876);
+    glEndTilingQCOMPROC glEndTilingQCOM = (glEndTilingQCOMPROC)tlsGetFunction(877);
     UNUSED_PARAM(clazz)
     glEndTilingQCOM(preserveMask);
 }

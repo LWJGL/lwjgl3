@@ -14,7 +14,6 @@ import org.lwjgl.system.*;
 
 import static org.lwjgl.system.Checks.*;
 import static org.lwjgl.system.MemoryUtil.*;
-import static org.lwjgl.system.MemoryStack.*;
 
 /**
  * <pre>{@code
@@ -44,7 +43,7 @@ public class ShadercIncludeResult extends Struct<ShadercIncludeResult> implement
         USER_DATA;
 
     static {
-        Layout layout = __struct(
+        var layout = __struct(
             __member(POINTER_SIZE),
             __member(POINTER_SIZE),
             __member(POINTER_SIZE),
@@ -78,33 +77,27 @@ public class ShadercIncludeResult extends Struct<ShadercIncludeResult> implement
      * <p>The created instance holds a strong reference to the container object.</p>
      */
     public ShadercIncludeResult(ByteBuffer container) {
-        super(memAddress(container), __checkContainer(container, SIZEOF));
+        __checkContainer(container, SIZEOF);
+        super(memAddress(container), container);
     }
 
     @Override
     public int sizeof() { return SIZEOF; }
 
     /** @return a {@link ByteBuffer} view of the null-terminated string pointed to by the {@code source_name} field. */
-    @NativeType("char const *")
-    public ByteBuffer source_name() { return nsource_name(address()); }
+    public @NativeType("char const *") ByteBuffer source_name() { return nsource_name(address()); }
     /** @return the null-terminated string pointed to by the {@code source_name} field. */
-    @NativeType("char const *")
-    public String source_nameString() { return nsource_nameString(address()); }
+    public @NativeType("char const *") String source_nameString() { return nsource_nameString(address()); }
     /** @return the value of the {@code source_name_length} field. */
-    @NativeType("size_t")
-    public long source_name_length() { return nsource_name_length(address()); }
+    public @NativeType("size_t") long source_name_length() { return nsource_name_length(address()); }
     /** @return a {@link ByteBuffer} view of the null-terminated string pointed to by the {@code content} field. */
-    @NativeType("char const *")
-    public ByteBuffer content() { return ncontent(address()); }
+    public @NativeType("char const *") ByteBuffer content() { return ncontent(address()); }
     /** @return the null-terminated string pointed to by the {@code content} field. */
-    @NativeType("char const *")
-    public String contentString() { return ncontentString(address()); }
+    public @NativeType("char const *") String contentString() { return ncontentString(address()); }
     /** @return the value of the {@code content_length} field. */
-    @NativeType("size_t")
-    public long content_length() { return ncontent_length(address()); }
+    public @NativeType("size_t") long content_length() { return ncontent_length(address()); }
     /** @return the value of the {@code user_data} field. */
-    @NativeType("void *")
-    public long user_data() { return nuser_data(address()); }
+    public @NativeType("void *") long user_data() { return nuser_data(address()); }
 
     /** Sets the address of the specified encoded string to the {@code source_name} field. */
     public ShadercIncludeResult source_name(@NativeType("char const *") ByteBuffer value) { nsource_name(address(), value); return this; }
@@ -122,7 +115,6 @@ public class ShadercIncludeResult extends Struct<ShadercIncludeResult> implement
         source_name(source_name);
         content(content);
         user_data(user_data);
-
         return this;
     }
 
@@ -152,7 +144,7 @@ public class ShadercIncludeResult extends Struct<ShadercIncludeResult> implement
 
     /** Returns a new {@code ShadercIncludeResult} instance allocated with {@link BufferUtils}. */
     public static ShadercIncludeResult create() {
-        ByteBuffer container = BufferUtils.createByteBuffer(SIZEOF);
+        var container = BufferUtils.createByteBuffer(SIZEOF);
         return new ShadercIncludeResult(memAddress(container), container);
     }
 
@@ -190,7 +182,7 @@ public class ShadercIncludeResult extends Struct<ShadercIncludeResult> implement
      * @param capacity the buffer capacity
      */
     public static ShadercIncludeResult.Buffer create(int capacity) {
-        ByteBuffer container = __create(capacity, SIZEOF);
+        var container = __create(capacity, SIZEOF);
         return new Buffer(memAddress(container), container, -1, 0, capacity, capacity);
     }
 
@@ -249,19 +241,19 @@ public class ShadercIncludeResult extends Struct<ShadercIncludeResult> implement
 
     // -----------------------------------
 
-    /** Unsafe version of {@link #source_name}. */
-    public static ByteBuffer nsource_name(long struct) { return memByteBufferNT1(memGetAddress(struct + ShadercIncludeResult.SOURCE_NAME)); }
-    /** Unsafe version of {@link #source_nameString}. */
-    public static String nsource_nameString(long struct) { return memUTF8(memGetAddress(struct + ShadercIncludeResult.SOURCE_NAME)); }
-    /** Unsafe version of {@link #source_name_length}. */
+    /** Unsafe version of {@link #source_name() source_name}. */
+    public static ByteBuffer nsource_name(long struct) { return memByteBuffer(memGetAddress(struct + ShadercIncludeResult.SOURCE_NAME), (int)nsource_name_length(struct)); }
+    /** Unsafe version of {@link #source_nameString() source_nameString}. */
+    public static String nsource_nameString(long struct) { return memUTF8(memGetAddress(struct + ShadercIncludeResult.SOURCE_NAME), (int)nsource_name_length(struct)); }
+    /** Unsafe version of {@link #source_name_length() source_name_length}. */
     public static long nsource_name_length(long struct) { return memGetAddress(struct + ShadercIncludeResult.SOURCE_NAME_LENGTH); }
-    /** Unsafe version of {@link #content}. */
-    public static ByteBuffer ncontent(long struct) { return memByteBufferNT1(memGetAddress(struct + ShadercIncludeResult.CONTENT)); }
-    /** Unsafe version of {@link #contentString}. */
-    public static String ncontentString(long struct) { return memUTF8(memGetAddress(struct + ShadercIncludeResult.CONTENT)); }
-    /** Unsafe version of {@link #content_length}. */
+    /** Unsafe version of {@link #content() content}. */
+    public static ByteBuffer ncontent(long struct) { return memByteBuffer(memGetAddress(struct + ShadercIncludeResult.CONTENT), (int)ncontent_length(struct)); }
+    /** Unsafe version of {@link #contentString() contentString}. */
+    public static String ncontentString(long struct) { return memUTF8(memGetAddress(struct + ShadercIncludeResult.CONTENT), (int)ncontent_length(struct)); }
+    /** Unsafe version of {@link #content_length() content_length}. */
     public static long ncontent_length(long struct) { return memGetAddress(struct + ShadercIncludeResult.CONTENT_LENGTH); }
-    /** Unsafe version of {@link #user_data}. */
+    /** Unsafe version of {@link #user_data() user_data}. */
     public static long nuser_data(long struct) { return memGetAddress(struct + ShadercIncludeResult.USER_DATA); }
 
     /** Unsafe version of {@link #source_name(ByteBuffer) source_name}. */
@@ -335,26 +327,19 @@ public class ShadercIncludeResult extends Struct<ShadercIncludeResult> implement
         }
 
         /** @return a {@link ByteBuffer} view of the null-terminated string pointed to by the {@code source_name} field. */
-        @NativeType("char const *")
-        public ByteBuffer source_name() { return ShadercIncludeResult.nsource_name(address()); }
+        public @NativeType("char const *") ByteBuffer source_name() { return ShadercIncludeResult.nsource_name(address()); }
         /** @return the null-terminated string pointed to by the {@code source_name} field. */
-        @NativeType("char const *")
-        public String source_nameString() { return ShadercIncludeResult.nsource_nameString(address()); }
+        public @NativeType("char const *") String source_nameString() { return ShadercIncludeResult.nsource_nameString(address()); }
         /** @return the value of the {@code source_name_length} field. */
-        @NativeType("size_t")
-        public long source_name_length() { return ShadercIncludeResult.nsource_name_length(address()); }
+        public @NativeType("size_t") long source_name_length() { return ShadercIncludeResult.nsource_name_length(address()); }
         /** @return a {@link ByteBuffer} view of the null-terminated string pointed to by the {@code content} field. */
-        @NativeType("char const *")
-        public ByteBuffer content() { return ShadercIncludeResult.ncontent(address()); }
+        public @NativeType("char const *") ByteBuffer content() { return ShadercIncludeResult.ncontent(address()); }
         /** @return the null-terminated string pointed to by the {@code content} field. */
-        @NativeType("char const *")
-        public String contentString() { return ShadercIncludeResult.ncontentString(address()); }
+        public @NativeType("char const *") String contentString() { return ShadercIncludeResult.ncontentString(address()); }
         /** @return the value of the {@code content_length} field. */
-        @NativeType("size_t")
-        public long content_length() { return ShadercIncludeResult.ncontent_length(address()); }
+        public @NativeType("size_t") long content_length() { return ShadercIncludeResult.ncontent_length(address()); }
         /** @return the value of the {@code user_data} field. */
-        @NativeType("void *")
-        public long user_data() { return ShadercIncludeResult.nuser_data(address()); }
+        public @NativeType("void *") long user_data() { return ShadercIncludeResult.nuser_data(address()); }
 
         /** Sets the address of the specified encoded string to the {@code source_name} field. */
         public ShadercIncludeResult.Buffer source_name(@NativeType("char const *") ByteBuffer value) { ShadercIncludeResult.nsource_name(address(), value); return this; }

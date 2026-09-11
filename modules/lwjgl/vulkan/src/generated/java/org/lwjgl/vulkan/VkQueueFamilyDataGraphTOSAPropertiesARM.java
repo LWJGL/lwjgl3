@@ -13,7 +13,6 @@ import org.lwjgl.*;
 import org.lwjgl.system.*;
 
 import static org.lwjgl.system.MemoryUtil.*;
-import static org.lwjgl.system.MemoryStack.*;
 
 /**
  * <pre><code>
@@ -46,7 +45,7 @@ public class VkQueueFamilyDataGraphTOSAPropertiesARM extends Struct<VkQueueFamil
         LEVEL;
 
     static {
-        Layout layout = __struct(
+        var layout = __struct(
             __member(4),
             __member(POINTER_SIZE),
             __member(4),
@@ -84,33 +83,27 @@ public class VkQueueFamilyDataGraphTOSAPropertiesARM extends Struct<VkQueueFamil
      * <p>The created instance holds a strong reference to the container object.</p>
      */
     public VkQueueFamilyDataGraphTOSAPropertiesARM(ByteBuffer container) {
-        super(memAddress(container), __checkContainer(container, SIZEOF));
+        __checkContainer(container, SIZEOF);
+        super(memAddress(container), container);
     }
 
     @Override
     public int sizeof() { return SIZEOF; }
 
     /** @return the value of the {@code sType} field. */
-    @NativeType("VkStructureType")
-    public int sType() { return nsType(address()); }
+    public @NativeType("VkStructureType") int sType() { return nsType(address()); }
     /** @return the value of the {@code pNext} field. */
-    @NativeType("void *")
-    public long pNext() { return npNext(address()); }
+    public @NativeType("void *") long pNext() { return npNext(address()); }
     /** @return the value of the {@code profileCount} field. */
-    @NativeType("uint32_t")
-    public int profileCount() { return nprofileCount(address()); }
+    public @NativeType("uint32_t") int profileCount() { return nprofileCount(address()); }
     /** @return a {@link VkDataGraphTOSANameQualityARM.Buffer} view of the struct array pointed to by the {@code pProfiles} field. */
-    @NativeType("VkDataGraphTOSANameQualityARM const *")
-    public VkDataGraphTOSANameQualityARM.Buffer pProfiles() { return npProfiles(address()); }
+    public @NativeType("VkDataGraphTOSANameQualityARM const *") VkDataGraphTOSANameQualityARM.Buffer pProfiles() { return npProfiles(address()); }
     /** @return the value of the {@code extensionCount} field. */
-    @NativeType("uint32_t")
-    public int extensionCount() { return nextensionCount(address()); }
+    public @NativeType("uint32_t") int extensionCount() { return nextensionCount(address()); }
     /** @return a {@link VkDataGraphTOSANameQualityARM.Buffer} view of the struct array pointed to by the {@code pExtensions} field. */
-    @NativeType("VkDataGraphTOSANameQualityARM const *")
-    public VkDataGraphTOSANameQualityARM.Buffer pExtensions() { return npExtensions(address()); }
+    public @NativeType("VkDataGraphTOSANameQualityARM const *") VkDataGraphTOSANameQualityARM.Buffer pExtensions() { return npExtensions(address()); }
     /** @return the value of the {@code level} field. */
-    @NativeType("VkDataGraphTOSALevelARM")
-    public int level() { return nlevel(address()); }
+    public @NativeType("VkDataGraphTOSALevelARM") int level() { return nlevel(address()); }
 
     /** Sets the specified value to the {@code sType} field. */
     public VkQueueFamilyDataGraphTOSAPropertiesARM sType(@NativeType("VkStructureType") int value) { nsType(address(), value); return this; }
@@ -126,7 +119,6 @@ public class VkQueueFamilyDataGraphTOSAPropertiesARM extends Struct<VkQueueFamil
     ) {
         sType(sType);
         pNext(pNext);
-
         return this;
     }
 
@@ -156,7 +148,7 @@ public class VkQueueFamilyDataGraphTOSAPropertiesARM extends Struct<VkQueueFamil
 
     /** Returns a new {@code VkQueueFamilyDataGraphTOSAPropertiesARM} instance allocated with {@link BufferUtils}. */
     public static VkQueueFamilyDataGraphTOSAPropertiesARM create() {
-        ByteBuffer container = BufferUtils.createByteBuffer(SIZEOF);
+        var container = BufferUtils.createByteBuffer(SIZEOF);
         return new VkQueueFamilyDataGraphTOSAPropertiesARM(memAddress(container), container);
     }
 
@@ -194,7 +186,7 @@ public class VkQueueFamilyDataGraphTOSAPropertiesARM extends Struct<VkQueueFamil
      * @param capacity the buffer capacity
      */
     public static VkQueueFamilyDataGraphTOSAPropertiesARM.Buffer create(int capacity) {
-        ByteBuffer container = __create(capacity, SIZEOF);
+        var container = __create(capacity, SIZEOF);
         return new Buffer(memAddress(container), container, -1, 0, capacity, capacity);
     }
 
@@ -253,19 +245,19 @@ public class VkQueueFamilyDataGraphTOSAPropertiesARM extends Struct<VkQueueFamil
 
     // -----------------------------------
 
-    /** Unsafe version of {@link #sType}. */
+    /** Unsafe version of {@link #sType() sType}. */
     public static int nsType(long struct) { return memGetInt(struct + VkQueueFamilyDataGraphTOSAPropertiesARM.STYPE); }
-    /** Unsafe version of {@link #pNext}. */
+    /** Unsafe version of {@link #pNext() pNext}. */
     public static long npNext(long struct) { return memGetAddress(struct + VkQueueFamilyDataGraphTOSAPropertiesARM.PNEXT); }
-    /** Unsafe version of {@link #profileCount}. */
+    /** Unsafe version of {@link #profileCount() profileCount}. */
     public static int nprofileCount(long struct) { return memGetInt(struct + VkQueueFamilyDataGraphTOSAPropertiesARM.PROFILECOUNT); }
-    /** Unsafe version of {@link #pProfiles}. */
+    /** Unsafe version of {@link #pProfiles() pProfiles}. */
     public static VkDataGraphTOSANameQualityARM.Buffer npProfiles(long struct) { return VkDataGraphTOSANameQualityARM.create(memGetAddress(struct + VkQueueFamilyDataGraphTOSAPropertiesARM.PPROFILES), nprofileCount(struct)); }
-    /** Unsafe version of {@link #extensionCount}. */
+    /** Unsafe version of {@link #extensionCount() extensionCount}. */
     public static int nextensionCount(long struct) { return memGetInt(struct + VkQueueFamilyDataGraphTOSAPropertiesARM.EXTENSIONCOUNT); }
-    /** Unsafe version of {@link #pExtensions}. */
+    /** Unsafe version of {@link #pExtensions() pExtensions}. */
     public static VkDataGraphTOSANameQualityARM.Buffer npExtensions(long struct) { return VkDataGraphTOSANameQualityARM.create(memGetAddress(struct + VkQueueFamilyDataGraphTOSAPropertiesARM.PEXTENSIONS), nextensionCount(struct)); }
-    /** Unsafe version of {@link #level}. */
+    /** Unsafe version of {@link #level() level}. */
     public static int nlevel(long struct) { return memGetInt(struct + VkQueueFamilyDataGraphTOSAPropertiesARM.LEVEL); }
 
     /** Unsafe version of {@link #sType(int) sType}. */
@@ -317,26 +309,19 @@ public class VkQueueFamilyDataGraphTOSAPropertiesARM extends Struct<VkQueueFamil
         }
 
         /** @return the value of the {@code sType} field. */
-        @NativeType("VkStructureType")
-        public int sType() { return VkQueueFamilyDataGraphTOSAPropertiesARM.nsType(address()); }
+        public @NativeType("VkStructureType") int sType() { return VkQueueFamilyDataGraphTOSAPropertiesARM.nsType(address()); }
         /** @return the value of the {@code pNext} field. */
-        @NativeType("void *")
-        public long pNext() { return VkQueueFamilyDataGraphTOSAPropertiesARM.npNext(address()); }
+        public @NativeType("void *") long pNext() { return VkQueueFamilyDataGraphTOSAPropertiesARM.npNext(address()); }
         /** @return the value of the {@code profileCount} field. */
-        @NativeType("uint32_t")
-        public int profileCount() { return VkQueueFamilyDataGraphTOSAPropertiesARM.nprofileCount(address()); }
+        public @NativeType("uint32_t") int profileCount() { return VkQueueFamilyDataGraphTOSAPropertiesARM.nprofileCount(address()); }
         /** @return a {@link VkDataGraphTOSANameQualityARM.Buffer} view of the struct array pointed to by the {@code pProfiles} field. */
-        @NativeType("VkDataGraphTOSANameQualityARM const *")
-        public VkDataGraphTOSANameQualityARM.Buffer pProfiles() { return VkQueueFamilyDataGraphTOSAPropertiesARM.npProfiles(address()); }
+        public @NativeType("VkDataGraphTOSANameQualityARM const *") VkDataGraphTOSANameQualityARM.Buffer pProfiles() { return VkQueueFamilyDataGraphTOSAPropertiesARM.npProfiles(address()); }
         /** @return the value of the {@code extensionCount} field. */
-        @NativeType("uint32_t")
-        public int extensionCount() { return VkQueueFamilyDataGraphTOSAPropertiesARM.nextensionCount(address()); }
+        public @NativeType("uint32_t") int extensionCount() { return VkQueueFamilyDataGraphTOSAPropertiesARM.nextensionCount(address()); }
         /** @return a {@link VkDataGraphTOSANameQualityARM.Buffer} view of the struct array pointed to by the {@code pExtensions} field. */
-        @NativeType("VkDataGraphTOSANameQualityARM const *")
-        public VkDataGraphTOSANameQualityARM.Buffer pExtensions() { return VkQueueFamilyDataGraphTOSAPropertiesARM.npExtensions(address()); }
+        public @NativeType("VkDataGraphTOSANameQualityARM const *") VkDataGraphTOSANameQualityARM.Buffer pExtensions() { return VkQueueFamilyDataGraphTOSAPropertiesARM.npExtensions(address()); }
         /** @return the value of the {@code level} field. */
-        @NativeType("VkDataGraphTOSALevelARM")
-        public int level() { return VkQueueFamilyDataGraphTOSAPropertiesARM.nlevel(address()); }
+        public @NativeType("VkDataGraphTOSALevelARM") int level() { return VkQueueFamilyDataGraphTOSAPropertiesARM.nlevel(address()); }
 
         /** Sets the specified value to the {@code sType} field. */
         public VkQueueFamilyDataGraphTOSAPropertiesARM.Buffer sType(@NativeType("VkStructureType") int value) { VkQueueFamilyDataGraphTOSAPropertiesARM.nsType(address(), value); return this; }

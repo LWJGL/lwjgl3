@@ -5,12 +5,22 @@
  */
 package org.lwjgl.vulkan;
 
-import org.lwjgl.system.*;
+import java.lang.foreign.*;
 
-import static org.lwjgl.system.Checks.*;
-import static org.lwjgl.system.JNI.*;
+import org.lwjgl.system.*;
+import org.lwjgl.system.ffm.*;
+
+import static org.lwjgl.system.ffm.FFM.*;
 
 public class ARMSchedulingControls {
+
+    public static final Binding $ = ffmGenerate(Binding.class, VK.LIBRARY_CONFIG);
+
+    @FFMFunctionAddress
+    @FFMPrefix("vk")
+    public interface Binding {
+        void CmdSetDispatchParametersARM(MemorySegment __functionAddress, @FFMPointer long commandBuffer, @FFMPointer long pDispatchParameters);
+    }
 
     public static final int VK_ARM_SCHEDULING_CONTROLS_SPEC_VERSION = 2;
 
@@ -35,11 +45,8 @@ public class ARMSchedulingControls {
 
     /** {@code void vkCmdSetDispatchParametersARM(VkCommandBuffer commandBuffer, VkDispatchParametersARM const * pDispatchParameters)} */
     public static void nvkCmdSetDispatchParametersARM(VkCommandBuffer commandBuffer, long pDispatchParameters) {
-        long __functionAddress = commandBuffer.getCapabilities().vkCmdSetDispatchParametersARM;
-        if (CHECKS) {
-            check(__functionAddress);
-        }
-        callPPV(commandBuffer.address(), pDispatchParameters, __functionAddress);
+        var __functionAddress = commandBuffer.capabilities().vkCmdSetDispatchParametersARM;
+        $.CmdSetDispatchParametersARM(__functionAddress, commandBuffer.address(), pDispatchParameters);
     }
 
     /** {@code void vkCmdSetDispatchParametersARM(VkCommandBuffer commandBuffer, VkDispatchParametersARM const * pDispatchParameters)} */

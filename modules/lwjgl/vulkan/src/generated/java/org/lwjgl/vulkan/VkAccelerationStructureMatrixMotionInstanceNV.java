@@ -13,7 +13,6 @@ import org.lwjgl.*;
 import org.lwjgl.system.*;
 
 import static org.lwjgl.system.MemoryUtil.*;
-import static org.lwjgl.system.MemoryStack.*;
 
 /**
  * <pre><code>
@@ -46,7 +45,7 @@ public class VkAccelerationStructureMatrixMotionInstanceNV extends Struct<VkAcce
     static {
         VkTransformMatrixKHR.createSafe(NULL);
 
-        Layout layout = __struct(
+        var layout = __struct(
             __member(VkTransformMatrixKHR.SIZEOF, VkTransformMatrixKHR.ALIGNOF),
             __member(VkTransformMatrixKHR.SIZEOF, VkTransformMatrixKHR.ALIGNOF),
             __member(4),
@@ -80,7 +79,8 @@ public class VkAccelerationStructureMatrixMotionInstanceNV extends Struct<VkAcce
      * <p>The created instance holds a strong reference to the container object.</p>
      */
     public VkAccelerationStructureMatrixMotionInstanceNV(ByteBuffer container) {
-        super(memAddress(container), __checkContainer(container, SIZEOF));
+        __checkContainer(container, SIZEOF);
+        super(memAddress(container), container);
     }
 
     @Override
@@ -91,20 +91,15 @@ public class VkAccelerationStructureMatrixMotionInstanceNV extends Struct<VkAcce
     /** @return a {@link VkTransformMatrixKHR} view of the {@code transformT1} field. */
     public VkTransformMatrixKHR transformT1() { return ntransformT1(address()); }
     /** @return the value of the {@code instanceCustomIndex} field. */
-    @NativeType("uint32_t")
-    public int instanceCustomIndex() { return ninstanceCustomIndex(address()); }
+    public @NativeType("uint32_t") int instanceCustomIndex() { return ninstanceCustomIndex(address()); }
     /** @return the value of the {@code mask} field. */
-    @NativeType("uint32_t")
-    public int mask() { return nmask(address()); }
+    public @NativeType("uint32_t") int mask() { return nmask(address()); }
     /** @return the value of the {@code instanceShaderBindingTableRecordOffset} field. */
-    @NativeType("uint32_t")
-    public int instanceShaderBindingTableRecordOffset() { return ninstanceShaderBindingTableRecordOffset(address()); }
+    public @NativeType("uint32_t") int instanceShaderBindingTableRecordOffset() { return ninstanceShaderBindingTableRecordOffset(address()); }
     /** @return the value of the {@code flags} field. */
-    @NativeType("VkGeometryInstanceFlagsKHR")
-    public int flags() { return nflags(address()); }
+    public @NativeType("VkGeometryInstanceFlagsKHR") int flags() { return nflags(address()); }
     /** @return the value of the {@code accelerationStructureReference} field. */
-    @NativeType("uint64_t")
-    public long accelerationStructureReference() { return naccelerationStructureReference(address()); }
+    public @NativeType("uint64_t") long accelerationStructureReference() { return naccelerationStructureReference(address()); }
 
     /** Copies the specified {@link VkTransformMatrixKHR} to the {@code transformT0} field. */
     public VkAccelerationStructureMatrixMotionInstanceNV transformT0(VkTransformMatrixKHR value) { ntransformT0(address(), value); return this; }
@@ -142,7 +137,6 @@ public class VkAccelerationStructureMatrixMotionInstanceNV extends Struct<VkAcce
         instanceShaderBindingTableRecordOffset(instanceShaderBindingTableRecordOffset);
         flags(flags);
         accelerationStructureReference(accelerationStructureReference);
-
         return this;
     }
 
@@ -172,7 +166,7 @@ public class VkAccelerationStructureMatrixMotionInstanceNV extends Struct<VkAcce
 
     /** Returns a new {@code VkAccelerationStructureMatrixMotionInstanceNV} instance allocated with {@link BufferUtils}. */
     public static VkAccelerationStructureMatrixMotionInstanceNV create() {
-        ByteBuffer container = BufferUtils.createByteBuffer(SIZEOF);
+        var container = BufferUtils.createByteBuffer(SIZEOF);
         return new VkAccelerationStructureMatrixMotionInstanceNV(memAddress(container), container);
     }
 
@@ -210,7 +204,7 @@ public class VkAccelerationStructureMatrixMotionInstanceNV extends Struct<VkAcce
      * @param capacity the buffer capacity
      */
     public static VkAccelerationStructureMatrixMotionInstanceNV.Buffer create(int capacity) {
-        ByteBuffer container = __create(capacity, SIZEOF);
+        var container = __create(capacity, SIZEOF);
         return new Buffer(memAddress(container), container, -1, 0, capacity, capacity);
     }
 
@@ -269,21 +263,21 @@ public class VkAccelerationStructureMatrixMotionInstanceNV extends Struct<VkAcce
 
     // -----------------------------------
 
-    /** Unsafe version of {@link #transformT0}. */
+    /** Unsafe version of {@link #transformT0() transformT0}. */
     public static VkTransformMatrixKHR ntransformT0(long struct) { return VkTransformMatrixKHR.create(struct + VkAccelerationStructureMatrixMotionInstanceNV.TRANSFORMT0); }
-    /** Unsafe version of {@link #transformT1}. */
+    /** Unsafe version of {@link #transformT1() transformT1}. */
     public static VkTransformMatrixKHR ntransformT1(long struct) { return VkTransformMatrixKHR.create(struct + VkAccelerationStructureMatrixMotionInstanceNV.TRANSFORMT1); }
     static int nbitfield0(long struct) { return memGetInt(struct + VkAccelerationStructureMatrixMotionInstanceNV.BITFIELD0); }
-    /** Unsafe version of {@link #instanceCustomIndex}. */
+    /** Unsafe version of {@link #instanceCustomIndex() instanceCustomIndex}. */
     public static int ninstanceCustomIndex(long struct) { return nbitfield0(struct) & 0x00_FF_FF_FF; }
-    /** Unsafe version of {@link #mask}. */
+    /** Unsafe version of {@link #mask() mask}. */
     public static int nmask(long struct) { return nbitfield0(struct) >>> 24; }
     static int nbitfield1(long struct) { return memGetInt(struct + VkAccelerationStructureMatrixMotionInstanceNV.BITFIELD1); }
-    /** Unsafe version of {@link #instanceShaderBindingTableRecordOffset}. */
+    /** Unsafe version of {@link #instanceShaderBindingTableRecordOffset() instanceShaderBindingTableRecordOffset}. */
     public static int ninstanceShaderBindingTableRecordOffset(long struct) { return nbitfield1(struct) & 0x00_FF_FF_FF; }
-    /** Unsafe version of {@link #flags}. */
+    /** Unsafe version of {@link #flags() flags}. */
     public static int nflags(long struct) { return nbitfield1(struct) >>> 24; }
-    /** Unsafe version of {@link #accelerationStructureReference}. */
+    /** Unsafe version of {@link #accelerationStructureReference() accelerationStructureReference}. */
     public static long naccelerationStructureReference(long struct) { return memGetLong(struct + VkAccelerationStructureMatrixMotionInstanceNV.ACCELERATIONSTRUCTUREREFERENCE); }
 
     /** Unsafe version of {@link #transformT0(VkTransformMatrixKHR) transformT0}. */
@@ -351,20 +345,15 @@ public class VkAccelerationStructureMatrixMotionInstanceNV extends Struct<VkAcce
         /** @return a {@link VkTransformMatrixKHR} view of the {@code transformT1} field. */
         public VkTransformMatrixKHR transformT1() { return VkAccelerationStructureMatrixMotionInstanceNV.ntransformT1(address()); }
         /** @return the value of the {@code instanceCustomIndex} field. */
-        @NativeType("uint32_t")
-        public int instanceCustomIndex() { return VkAccelerationStructureMatrixMotionInstanceNV.ninstanceCustomIndex(address()); }
+        public @NativeType("uint32_t") int instanceCustomIndex() { return VkAccelerationStructureMatrixMotionInstanceNV.ninstanceCustomIndex(address()); }
         /** @return the value of the {@code mask} field. */
-        @NativeType("uint32_t")
-        public int mask() { return VkAccelerationStructureMatrixMotionInstanceNV.nmask(address()); }
+        public @NativeType("uint32_t") int mask() { return VkAccelerationStructureMatrixMotionInstanceNV.nmask(address()); }
         /** @return the value of the {@code instanceShaderBindingTableRecordOffset} field. */
-        @NativeType("uint32_t")
-        public int instanceShaderBindingTableRecordOffset() { return VkAccelerationStructureMatrixMotionInstanceNV.ninstanceShaderBindingTableRecordOffset(address()); }
+        public @NativeType("uint32_t") int instanceShaderBindingTableRecordOffset() { return VkAccelerationStructureMatrixMotionInstanceNV.ninstanceShaderBindingTableRecordOffset(address()); }
         /** @return the value of the {@code flags} field. */
-        @NativeType("VkGeometryInstanceFlagsKHR")
-        public int flags() { return VkAccelerationStructureMatrixMotionInstanceNV.nflags(address()); }
+        public @NativeType("VkGeometryInstanceFlagsKHR") int flags() { return VkAccelerationStructureMatrixMotionInstanceNV.nflags(address()); }
         /** @return the value of the {@code accelerationStructureReference} field. */
-        @NativeType("uint64_t")
-        public long accelerationStructureReference() { return VkAccelerationStructureMatrixMotionInstanceNV.naccelerationStructureReference(address()); }
+        public @NativeType("uint64_t") long accelerationStructureReference() { return VkAccelerationStructureMatrixMotionInstanceNV.naccelerationStructureReference(address()); }
 
         /** Copies the specified {@link VkTransformMatrixKHR} to the {@code transformT0} field. */
         public VkAccelerationStructureMatrixMotionInstanceNV.Buffer transformT0(VkTransformMatrixKHR value) { VkAccelerationStructureMatrixMotionInstanceNV.ntransformT0(address(), value); return this; }

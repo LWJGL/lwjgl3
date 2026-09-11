@@ -43,7 +43,7 @@ public class GLFWVidMode extends Struct<GLFWVidMode> {
         REFRESHRATE;
 
     static {
-        Layout layout = __struct(
+        var layout = __struct(
             __member(4),
             __member(4),
             __member(4),
@@ -79,7 +79,8 @@ public class GLFWVidMode extends Struct<GLFWVidMode> {
      * <p>The created instance holds a strong reference to the container object.</p>
      */
     public GLFWVidMode(ByteBuffer container) {
-        super(memAddress(container), __checkContainer(container, SIZEOF));
+        __checkContainer(container, SIZEOF);
+        super(memAddress(container), container);
     }
 
     @Override
@@ -127,17 +128,17 @@ public class GLFWVidMode extends Struct<GLFWVidMode> {
 
     // -----------------------------------
 
-    /** Unsafe version of {@link #width}. */
+    /** Unsafe version of {@link #width() width}. */
     public static int nwidth(long struct) { return memGetInt(struct + GLFWVidMode.WIDTH); }
-    /** Unsafe version of {@link #height}. */
+    /** Unsafe version of {@link #height() height}. */
     public static int nheight(long struct) { return memGetInt(struct + GLFWVidMode.HEIGHT); }
-    /** Unsafe version of {@link #redBits}. */
+    /** Unsafe version of {@link #redBits() redBits}. */
     public static int nredBits(long struct) { return memGetInt(struct + GLFWVidMode.REDBITS); }
-    /** Unsafe version of {@link #greenBits}. */
+    /** Unsafe version of {@link #greenBits() greenBits}. */
     public static int ngreenBits(long struct) { return memGetInt(struct + GLFWVidMode.GREENBITS); }
-    /** Unsafe version of {@link #blueBits}. */
+    /** Unsafe version of {@link #blueBits() blueBits}. */
     public static int nblueBits(long struct) { return memGetInt(struct + GLFWVidMode.BLUEBITS); }
-    /** Unsafe version of {@link #refreshRate}. */
+    /** Unsafe version of {@link #refreshRate() refreshRate}. */
     public static int nrefreshRate(long struct) { return memGetInt(struct + GLFWVidMode.REFRESHRATE); }
 
     // -----------------------------------

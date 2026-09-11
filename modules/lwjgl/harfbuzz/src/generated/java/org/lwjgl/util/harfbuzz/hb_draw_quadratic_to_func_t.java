@@ -8,41 +8,31 @@ package org.lwjgl.util.harfbuzz;
 import org.jspecify.annotations.*;
 
 import org.lwjgl.system.*;
+import org.lwjgl.system.ffm.*;
 
 import static org.lwjgl.system.MemoryUtil.*;
+import static org.lwjgl.system.ffm.FFM.*;
 
 /** Callback function: {@link #invoke hb_draw_quadratic_to_func_t} */
-public abstract class hb_draw_quadratic_to_func_t extends Callback implements hb_draw_quadratic_to_func_tI {
+@FunctionalInterface
+@NativeType("hb_draw_quadratic_to_func_t")
+public interface hb_draw_quadratic_to_func_t extends Callback {
 
-    /**
-     * Creates a {@code hb_draw_quadratic_to_func_t} instance from the specified function pointer.
-     *
-     * @return the new {@code hb_draw_quadratic_to_func_t}
-     */
-    public static hb_draw_quadratic_to_func_t create(long functionPointer) { return create(Callback.get(functionPointer), functionPointer); }
+    UpcallBinder<hb_draw_quadratic_to_func_t> $ = ffmUpcall(hb_draw_quadratic_to_func_t.class, HarfBuzz.LazyInit.BINDER_CONFIG);
+
+    @Override
+    default UpcallBinder<hb_draw_quadratic_to_func_t> binder() { return $; }
+
+    /** Creates a {@code hb_draw_quadratic_to_func_t} instance from the specified function pointer. */
+    static hb_draw_quadratic_to_func_t create(long functionPointer) { return $.container(Upcalls.get(functionPointer), functionPointer); }
 
     /** Like {@link #create(long) create}, but returns {@code null} if {@code functionPointer} is {@code NULL}. */
-    public static @Nullable hb_draw_quadratic_to_func_t createSafe(long functionPointer) { return functionPointer == NULL ? null : create(functionPointer); }
+    static @Nullable hb_draw_quadratic_to_func_t createSafe(long functionPointer) { return functionPointer == NULL ? null : create(functionPointer); }
 
-    /** Creates a {@code hb_draw_quadratic_to_func_t} instance that delegates to the specified {@code hb_draw_quadratic_to_func_tI} instance. */
-    public static hb_draw_quadratic_to_func_t create(hb_draw_quadratic_to_func_tI instance) { return create(instance, instance.address()); }
+    /** Creates a {@code hb_draw_quadratic_to_func_t} instance that delegates to the specified callback. */
+    static hb_draw_quadratic_to_func_t create(hb_draw_quadratic_to_func_t instance) { return $.container(instance, instance.address()); }
 
-    private static hb_draw_quadratic_to_func_t create(hb_draw_quadratic_to_func_tI instance, long functionPointer) {
-        return instance instanceof hb_draw_quadratic_to_func_t
-            ? (hb_draw_quadratic_to_func_t)instance
-            : new hb_draw_quadratic_to_func_t(functionPointer) {
-                @Override public void invoke(long dfuncs, long draw_data, long st, float control_x, float control_y, float to_x, float to_y, long user_data) {
-                    instance.invoke(dfuncs, draw_data, st, control_x, control_y, to_x, to_y, user_data);
-                }
-            };
-    }
-
-    protected hb_draw_quadratic_to_func_t() {
-        super(DESCRIPTOR);
-    }
-
-    hb_draw_quadratic_to_func_t(long functionPointer) {
-        super(functionPointer);
-    }
+    /** {@code void (* hb_draw_quadratic_to_func_t) (hb_draw_funcs_t * dfuncs, void * draw_data, hb_draw_state_t * st, float control_x, float control_y, float to_x, float to_y, void * user_data)} */
+    void invoke(@FFMPointer @NativeType("hb_draw_funcs_t *") long dfuncs, @FFMPointer @NativeType("void *") long draw_data, @FFMPointer @NativeType("hb_draw_state_t *") long st, float control_x, float control_y, float to_x, float to_y, @FFMPointer @NativeType("void *") long user_data);
 
 }

@@ -13,7 +13,6 @@ import org.lwjgl.*;
 import org.lwjgl.system.*;
 
 import static org.lwjgl.system.MemoryUtil.*;
-import static org.lwjgl.system.MemoryStack.*;
 
 /**
  * <pre>{@code
@@ -38,7 +37,7 @@ public class VkInputAttachmentAspectReference extends Struct<VkInputAttachmentAs
         ASPECTMASK;
 
     static {
-        Layout layout = __struct(
+        var layout = __struct(
             __member(4),
             __member(4),
             __member(4)
@@ -68,21 +67,19 @@ public class VkInputAttachmentAspectReference extends Struct<VkInputAttachmentAs
      * <p>The created instance holds a strong reference to the container object.</p>
      */
     public VkInputAttachmentAspectReference(ByteBuffer container) {
-        super(memAddress(container), __checkContainer(container, SIZEOF));
+        __checkContainer(container, SIZEOF);
+        super(memAddress(container), container);
     }
 
     @Override
     public int sizeof() { return SIZEOF; }
 
     /** @return the value of the {@code subpass} field. */
-    @NativeType("uint32_t")
-    public int subpass() { return nsubpass(address()); }
+    public @NativeType("uint32_t") int subpass() { return nsubpass(address()); }
     /** @return the value of the {@code inputAttachmentIndex} field. */
-    @NativeType("uint32_t")
-    public int inputAttachmentIndex() { return ninputAttachmentIndex(address()); }
+    public @NativeType("uint32_t") int inputAttachmentIndex() { return ninputAttachmentIndex(address()); }
     /** @return the value of the {@code aspectMask} field. */
-    @NativeType("VkImageAspectFlags")
-    public int aspectMask() { return naspectMask(address()); }
+    public @NativeType("VkImageAspectFlags") int aspectMask() { return naspectMask(address()); }
 
     /** Sets the specified value to the {@code subpass} field. */
     public VkInputAttachmentAspectReference subpass(@NativeType("uint32_t") int value) { nsubpass(address(), value); return this; }
@@ -100,7 +97,6 @@ public class VkInputAttachmentAspectReference extends Struct<VkInputAttachmentAs
         subpass(subpass);
         inputAttachmentIndex(inputAttachmentIndex);
         aspectMask(aspectMask);
-
         return this;
     }
 
@@ -130,7 +126,7 @@ public class VkInputAttachmentAspectReference extends Struct<VkInputAttachmentAs
 
     /** Returns a new {@code VkInputAttachmentAspectReference} instance allocated with {@link BufferUtils}. */
     public static VkInputAttachmentAspectReference create() {
-        ByteBuffer container = BufferUtils.createByteBuffer(SIZEOF);
+        var container = BufferUtils.createByteBuffer(SIZEOF);
         return new VkInputAttachmentAspectReference(memAddress(container), container);
     }
 
@@ -168,7 +164,7 @@ public class VkInputAttachmentAspectReference extends Struct<VkInputAttachmentAs
      * @param capacity the buffer capacity
      */
     public static VkInputAttachmentAspectReference.Buffer create(int capacity) {
-        ByteBuffer container = __create(capacity, SIZEOF);
+        var container = __create(capacity, SIZEOF);
         return new Buffer(memAddress(container), container, -1, 0, capacity, capacity);
     }
 
@@ -227,11 +223,11 @@ public class VkInputAttachmentAspectReference extends Struct<VkInputAttachmentAs
 
     // -----------------------------------
 
-    /** Unsafe version of {@link #subpass}. */
+    /** Unsafe version of {@link #subpass() subpass}. */
     public static int nsubpass(long struct) { return memGetInt(struct + VkInputAttachmentAspectReference.SUBPASS); }
-    /** Unsafe version of {@link #inputAttachmentIndex}. */
+    /** Unsafe version of {@link #inputAttachmentIndex() inputAttachmentIndex}. */
     public static int ninputAttachmentIndex(long struct) { return memGetInt(struct + VkInputAttachmentAspectReference.INPUTATTACHMENTINDEX); }
-    /** Unsafe version of {@link #aspectMask}. */
+    /** Unsafe version of {@link #aspectMask() aspectMask}. */
     public static int naspectMask(long struct) { return memGetInt(struct + VkInputAttachmentAspectReference.ASPECTMASK); }
 
     /** Unsafe version of {@link #subpass(int) subpass}. */
@@ -285,14 +281,11 @@ public class VkInputAttachmentAspectReference extends Struct<VkInputAttachmentAs
         }
 
         /** @return the value of the {@code subpass} field. */
-        @NativeType("uint32_t")
-        public int subpass() { return VkInputAttachmentAspectReference.nsubpass(address()); }
+        public @NativeType("uint32_t") int subpass() { return VkInputAttachmentAspectReference.nsubpass(address()); }
         /** @return the value of the {@code inputAttachmentIndex} field. */
-        @NativeType("uint32_t")
-        public int inputAttachmentIndex() { return VkInputAttachmentAspectReference.ninputAttachmentIndex(address()); }
+        public @NativeType("uint32_t") int inputAttachmentIndex() { return VkInputAttachmentAspectReference.ninputAttachmentIndex(address()); }
         /** @return the value of the {@code aspectMask} field. */
-        @NativeType("VkImageAspectFlags")
-        public int aspectMask() { return VkInputAttachmentAspectReference.naspectMask(address()); }
+        public @NativeType("VkImageAspectFlags") int aspectMask() { return VkInputAttachmentAspectReference.naspectMask(address()); }
 
         /** Sets the specified value to the {@code subpass} field. */
         public VkInputAttachmentAspectReference.Buffer subpass(@NativeType("uint32_t") int value) { VkInputAttachmentAspectReference.nsubpass(address(), value); return this; }

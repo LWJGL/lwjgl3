@@ -13,7 +13,6 @@ import org.lwjgl.*;
 import org.lwjgl.system.*;
 
 import static org.lwjgl.system.MemoryUtil.*;
-import static org.lwjgl.system.MemoryStack.*;
 
 /**
  * <pre>{@code
@@ -38,7 +37,7 @@ public class StdVideoEncodeAV1OperatingPointInfoFlags extends Struct<StdVideoEnc
         BITFIELD1;
 
     static {
-        Layout layout = __struct(
+        var layout = __struct(
             __member(4),
             __member(4)
         );
@@ -66,21 +65,19 @@ public class StdVideoEncodeAV1OperatingPointInfoFlags extends Struct<StdVideoEnc
      * <p>The created instance holds a strong reference to the container object.</p>
      */
     public StdVideoEncodeAV1OperatingPointInfoFlags(ByteBuffer container) {
-        super(memAddress(container), __checkContainer(container, SIZEOF));
+        __checkContainer(container, SIZEOF);
+        super(memAddress(container), container);
     }
 
     @Override
     public int sizeof() { return SIZEOF; }
 
     /** @return the value of the {@code decoder_model_present_for_this_op} field. */
-    @NativeType("uint32_t")
-    public boolean decoder_model_present_for_this_op() { return ndecoder_model_present_for_this_op(address()) != 0; }
+    public @NativeType("uint32_t") boolean decoder_model_present_for_this_op() { return ndecoder_model_present_for_this_op(address()) != 0; }
     /** @return the value of the {@code low_delay_mode_flag} field. */
-    @NativeType("uint32_t")
-    public boolean low_delay_mode_flag() { return nlow_delay_mode_flag(address()) != 0; }
+    public @NativeType("uint32_t") boolean low_delay_mode_flag() { return nlow_delay_mode_flag(address()) != 0; }
     /** @return the value of the {@code initial_display_delay_present_for_this_op} field. */
-    @NativeType("uint32_t")
-    public boolean initial_display_delay_present_for_this_op() { return ninitial_display_delay_present_for_this_op(address()) != 0; }
+    public @NativeType("uint32_t") boolean initial_display_delay_present_for_this_op() { return ninitial_display_delay_present_for_this_op(address()) != 0; }
 
     /** Sets the specified value to the {@code decoder_model_present_for_this_op} field. */
     public StdVideoEncodeAV1OperatingPointInfoFlags decoder_model_present_for_this_op(@NativeType("uint32_t") boolean value) { ndecoder_model_present_for_this_op(address(), value ? 1 : 0); return this; }
@@ -98,7 +95,6 @@ public class StdVideoEncodeAV1OperatingPointInfoFlags extends Struct<StdVideoEnc
         decoder_model_present_for_this_op(decoder_model_present_for_this_op);
         low_delay_mode_flag(low_delay_mode_flag);
         initial_display_delay_present_for_this_op(initial_display_delay_present_for_this_op);
-
         return this;
     }
 
@@ -128,7 +124,7 @@ public class StdVideoEncodeAV1OperatingPointInfoFlags extends Struct<StdVideoEnc
 
     /** Returns a new {@code StdVideoEncodeAV1OperatingPointInfoFlags} instance allocated with {@link BufferUtils}. */
     public static StdVideoEncodeAV1OperatingPointInfoFlags create() {
-        ByteBuffer container = BufferUtils.createByteBuffer(SIZEOF);
+        var container = BufferUtils.createByteBuffer(SIZEOF);
         return new StdVideoEncodeAV1OperatingPointInfoFlags(memAddress(container), container);
     }
 
@@ -166,7 +162,7 @@ public class StdVideoEncodeAV1OperatingPointInfoFlags extends Struct<StdVideoEnc
      * @param capacity the buffer capacity
      */
     public static StdVideoEncodeAV1OperatingPointInfoFlags.Buffer create(int capacity) {
-        ByteBuffer container = __create(capacity, SIZEOF);
+        var container = __create(capacity, SIZEOF);
         return new Buffer(memAddress(container), container, -1, 0, capacity, capacity);
     }
 
@@ -226,11 +222,11 @@ public class StdVideoEncodeAV1OperatingPointInfoFlags extends Struct<StdVideoEnc
     // -----------------------------------
 
     static int nbitfield0(long struct) { return memGetInt(struct + StdVideoEncodeAV1OperatingPointInfoFlags.BITFIELD0); }
-    /** Unsafe version of {@link #decoder_model_present_for_this_op}. */
+    /** Unsafe version of {@link #decoder_model_present_for_this_op() decoder_model_present_for_this_op}. */
     public static int ndecoder_model_present_for_this_op(long struct) { return nbitfield0(struct) & 0x00_00_00_01; }
-    /** Unsafe version of {@link #low_delay_mode_flag}. */
+    /** Unsafe version of {@link #low_delay_mode_flag() low_delay_mode_flag}. */
     public static int nlow_delay_mode_flag(long struct) { return (nbitfield0(struct) & 0x00_00_00_02) >>> 1; }
-    /** Unsafe version of {@link #initial_display_delay_present_for_this_op}. */
+    /** Unsafe version of {@link #initial_display_delay_present_for_this_op() initial_display_delay_present_for_this_op}. */
     public static int ninitial_display_delay_present_for_this_op(long struct) { return (nbitfield0(struct) & 0x00_00_00_04) >>> 2; }
     static int nbitfield1(long struct) { return memGetInt(struct + StdVideoEncodeAV1OperatingPointInfoFlags.BITFIELD1); }
     static int nreserved(long struct) { return nbitfield1(struct) & 0x1F_FF_FF_FF; }
@@ -289,14 +285,11 @@ public class StdVideoEncodeAV1OperatingPointInfoFlags extends Struct<StdVideoEnc
         }
 
         /** @return the value of the {@code decoder_model_present_for_this_op} field. */
-        @NativeType("uint32_t")
-        public boolean decoder_model_present_for_this_op() { return StdVideoEncodeAV1OperatingPointInfoFlags.ndecoder_model_present_for_this_op(address()) != 0; }
+        public @NativeType("uint32_t") boolean decoder_model_present_for_this_op() { return StdVideoEncodeAV1OperatingPointInfoFlags.ndecoder_model_present_for_this_op(address()) != 0; }
         /** @return the value of the {@code low_delay_mode_flag} field. */
-        @NativeType("uint32_t")
-        public boolean low_delay_mode_flag() { return StdVideoEncodeAV1OperatingPointInfoFlags.nlow_delay_mode_flag(address()) != 0; }
+        public @NativeType("uint32_t") boolean low_delay_mode_flag() { return StdVideoEncodeAV1OperatingPointInfoFlags.nlow_delay_mode_flag(address()) != 0; }
         /** @return the value of the {@code initial_display_delay_present_for_this_op} field. */
-        @NativeType("uint32_t")
-        public boolean initial_display_delay_present_for_this_op() { return StdVideoEncodeAV1OperatingPointInfoFlags.ninitial_display_delay_present_for_this_op(address()) != 0; }
+        public @NativeType("uint32_t") boolean initial_display_delay_present_for_this_op() { return StdVideoEncodeAV1OperatingPointInfoFlags.ninitial_display_delay_present_for_this_op(address()) != 0; }
 
         /** Sets the specified value to the {@code decoder_model_present_for_this_op} field. */
         public StdVideoEncodeAV1OperatingPointInfoFlags.Buffer decoder_model_present_for_this_op(@NativeType("uint32_t") boolean value) { StdVideoEncodeAV1OperatingPointInfoFlags.ndecoder_model_present_for_this_op(address(), value ? 1 : 0); return this; }

@@ -5,12 +5,23 @@
  */
 package org.lwjgl.vulkan;
 
+import java.lang.foreign.*;
+
 import org.lwjgl.system.*;
+import org.lwjgl.system.ffm.*;
 
 import static org.lwjgl.system.Checks.*;
-import static org.lwjgl.system.JNI.*;
+import static org.lwjgl.system.ffm.FFM.*;
 
 public class KHRMaintenance3 {
+
+    public static final Binding $ = ffmGenerate(Binding.class, VK.LIBRARY_CONFIG);
+
+    @FFMFunctionAddress
+    @FFMPrefix("vk")
+    public interface Binding {
+        void GetDescriptorSetLayoutSupportKHR(MemorySegment __functionAddress, @FFMPointer long device, @FFMPointer long pCreateInfo, @FFMPointer long pSupport);
+    }
 
     public static final int VK_KHR_MAINTENANCE_3_SPEC_VERSION = 1;
 
@@ -32,12 +43,11 @@ public class KHRMaintenance3 {
 
     /** {@code void vkGetDescriptorSetLayoutSupportKHR(VkDevice device, VkDescriptorSetLayoutCreateInfo const * pCreateInfo, VkDescriptorSetLayoutSupport * pSupport)} */
     public static void nvkGetDescriptorSetLayoutSupportKHR(VkDevice device, long pCreateInfo, long pSupport) {
-        long __functionAddress = device.getCapabilities().vkGetDescriptorSetLayoutSupportKHR;
+        var __functionAddress = device.capabilities().vkGetDescriptorSetLayoutSupportKHR;
         if (CHECKS) {
-            check(__functionAddress);
             VkDescriptorSetLayoutCreateInfo.validate(pCreateInfo);
         }
-        callPPPV(device.address(), pCreateInfo, pSupport, __functionAddress);
+        $.GetDescriptorSetLayoutSupportKHR(__functionAddress, device.address(), pCreateInfo, pSupport);
     }
 
     /** {@code void vkGetDescriptorSetLayoutSupportKHR(VkDevice device, VkDescriptorSetLayoutCreateInfo const * pCreateInfo, VkDescriptorSetLayoutSupport * pSupport)} */

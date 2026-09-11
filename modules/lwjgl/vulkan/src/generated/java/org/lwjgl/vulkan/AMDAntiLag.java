@@ -5,12 +5,22 @@
  */
 package org.lwjgl.vulkan;
 
-import org.lwjgl.system.*;
+import java.lang.foreign.*;
 
-import static org.lwjgl.system.Checks.*;
-import static org.lwjgl.system.JNI.*;
+import org.lwjgl.system.*;
+import org.lwjgl.system.ffm.*;
+
+import static org.lwjgl.system.ffm.FFM.*;
 
 public class AMDAntiLag {
+
+    public static final Binding $ = ffmGenerate(Binding.class, VK.LIBRARY_CONFIG);
+
+    @FFMFunctionAddress
+    @FFMPrefix("vk")
+    public interface Binding {
+        void AntiLagUpdateAMD(MemorySegment __functionAddress, @FFMPointer long device, @FFMPointer long pData);
+    }
 
     public static final int VK_AMD_ANTI_LAG_SPEC_VERSION = 1;
 
@@ -38,11 +48,8 @@ public class AMDAntiLag {
 
     /** {@code void vkAntiLagUpdateAMD(VkDevice device, VkAntiLagDataAMD const * pData)} */
     public static void nvkAntiLagUpdateAMD(VkDevice device, long pData) {
-        long __functionAddress = device.getCapabilities().vkAntiLagUpdateAMD;
-        if (CHECKS) {
-            check(__functionAddress);
-        }
-        callPPV(device.address(), pData, __functionAddress);
+        var __functionAddress = device.capabilities().vkAntiLagUpdateAMD;
+        $.AntiLagUpdateAMD(__functionAddress, device.address(), pData);
     }
 
     /** {@code void vkAntiLagUpdateAMD(VkDevice device, VkAntiLagDataAMD const * pData)} */

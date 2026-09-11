@@ -14,7 +14,6 @@ import org.lwjgl.system.*;
 
 import static org.lwjgl.system.Checks.*;
 import static org.lwjgl.system.MemoryUtil.*;
-import static org.lwjgl.system.MemoryStack.*;
 
 /**
  * <pre>{@code
@@ -43,7 +42,7 @@ public class SDL_TextInputEvent extends Struct<SDL_TextInputEvent> implements Na
         TEXT;
 
     static {
-        Layout layout = __struct(
+        var layout = __struct(
             __member(4),
             __member(4),
             __member(8),
@@ -77,27 +76,23 @@ public class SDL_TextInputEvent extends Struct<SDL_TextInputEvent> implements Na
      * <p>The created instance holds a strong reference to the container object.</p>
      */
     public SDL_TextInputEvent(ByteBuffer container) {
-        super(memAddress(container), __checkContainer(container, SIZEOF));
+        __checkContainer(container, SIZEOF);
+        super(memAddress(container), container);
     }
 
     @Override
     public int sizeof() { return SIZEOF; }
 
     /** @return the value of the {@code type} field. */
-    @NativeType("SDL_EventType")
-    public int type() { return ntype(address()); }
+    public @NativeType("SDL_EventType") int type() { return ntype(address()); }
     /** @return the value of the {@code timestamp} field. */
-    @NativeType("Uint64")
-    public long timestamp() { return ntimestamp(address()); }
+    public @NativeType("Uint64") long timestamp() { return ntimestamp(address()); }
     /** @return the value of the {@code windowID} field. */
-    @NativeType("SDL_WindowID")
-    public int windowID() { return nwindowID(address()); }
+    public @NativeType("SDL_WindowID") int windowID() { return nwindowID(address()); }
     /** @return a {@link ByteBuffer} view of the null-terminated string pointed to by the {@code text} field. */
-    @NativeType("char const *")
-    public @Nullable ByteBuffer text() { return ntext(address()); }
+    public @Nullable @NativeType("char const *") ByteBuffer text() { return ntext(address()); }
     /** @return the null-terminated string pointed to by the {@code text} field. */
-    @NativeType("char const *")
-    public @Nullable String textString() { return ntextString(address()); }
+    public @Nullable @NativeType("char const *") String textString() { return ntextString(address()); }
 
     /** Sets the specified value to the {@code type} field. */
     public SDL_TextInputEvent type(@NativeType("SDL_EventType") int value) { ntype(address(), value); return this; }
@@ -119,7 +114,6 @@ public class SDL_TextInputEvent extends Struct<SDL_TextInputEvent> implements Na
         timestamp(timestamp);
         windowID(windowID);
         text(text);
-
         return this;
     }
 
@@ -149,7 +143,7 @@ public class SDL_TextInputEvent extends Struct<SDL_TextInputEvent> implements Na
 
     /** Returns a new {@code SDL_TextInputEvent} instance allocated with {@link BufferUtils}. */
     public static SDL_TextInputEvent create() {
-        ByteBuffer container = BufferUtils.createByteBuffer(SIZEOF);
+        var container = BufferUtils.createByteBuffer(SIZEOF);
         return new SDL_TextInputEvent(memAddress(container), container);
     }
 
@@ -187,7 +181,7 @@ public class SDL_TextInputEvent extends Struct<SDL_TextInputEvent> implements Na
      * @param capacity the buffer capacity
      */
     public static SDL_TextInputEvent.Buffer create(int capacity) {
-        ByteBuffer container = __create(capacity, SIZEOF);
+        var container = __create(capacity, SIZEOF);
         return new Buffer(memAddress(container), container, -1, 0, capacity, capacity);
     }
 
@@ -246,16 +240,16 @@ public class SDL_TextInputEvent extends Struct<SDL_TextInputEvent> implements Na
 
     // -----------------------------------
 
-    /** Unsafe version of {@link #type}. */
+    /** Unsafe version of {@link #type() type}. */
     public static int ntype(long struct) { return memGetInt(struct + SDL_TextInputEvent.TYPE); }
     static int nreserved(long struct) { return memGetInt(struct + SDL_TextInputEvent.RESERVED); }
-    /** Unsafe version of {@link #timestamp}. */
+    /** Unsafe version of {@link #timestamp() timestamp}. */
     public static long ntimestamp(long struct) { return memGetLong(struct + SDL_TextInputEvent.TIMESTAMP); }
-    /** Unsafe version of {@link #windowID}. */
+    /** Unsafe version of {@link #windowID() windowID}. */
     public static int nwindowID(long struct) { return memGetInt(struct + SDL_TextInputEvent.WINDOWID); }
-    /** Unsafe version of {@link #text}. */
+    /** Unsafe version of {@link #text() text}. */
     public static @Nullable ByteBuffer ntext(long struct) { return memByteBufferNT1Safe(memGetAddress(struct + SDL_TextInputEvent.TEXT)); }
-    /** Unsafe version of {@link #textString}. */
+    /** Unsafe version of {@link #textString() textString}. */
     public static @Nullable String ntextString(long struct) { return memUTF8Safe(memGetAddress(struct + SDL_TextInputEvent.TEXT)); }
 
     /** Unsafe version of {@link #type(int) type}. */
@@ -267,7 +261,9 @@ public class SDL_TextInputEvent extends Struct<SDL_TextInputEvent> implements Na
     public static void nwindowID(long struct, int value) { memPutInt(struct + SDL_TextInputEvent.WINDOWID, value); }
     /** Unsafe version of {@link #text(ByteBuffer) text}. */
     public static void ntext(long struct, @Nullable ByteBuffer value) {
-        if (CHECKS) { checkNT1Safe(value); }
+        if (CHECKS) {
+            checkNT1Safe(value);
+        }
         memPutAddress(struct + SDL_TextInputEvent.TEXT, memAddressSafe(value));
     }
 
@@ -315,20 +311,15 @@ public class SDL_TextInputEvent extends Struct<SDL_TextInputEvent> implements Na
         }
 
         /** @return the value of the {@code type} field. */
-        @NativeType("SDL_EventType")
-        public int type() { return SDL_TextInputEvent.ntype(address()); }
+        public @NativeType("SDL_EventType") int type() { return SDL_TextInputEvent.ntype(address()); }
         /** @return the value of the {@code timestamp} field. */
-        @NativeType("Uint64")
-        public long timestamp() { return SDL_TextInputEvent.ntimestamp(address()); }
+        public @NativeType("Uint64") long timestamp() { return SDL_TextInputEvent.ntimestamp(address()); }
         /** @return the value of the {@code windowID} field. */
-        @NativeType("SDL_WindowID")
-        public int windowID() { return SDL_TextInputEvent.nwindowID(address()); }
+        public @NativeType("SDL_WindowID") int windowID() { return SDL_TextInputEvent.nwindowID(address()); }
         /** @return a {@link ByteBuffer} view of the null-terminated string pointed to by the {@code text} field. */
-        @NativeType("char const *")
-        public @Nullable ByteBuffer text() { return SDL_TextInputEvent.ntext(address()); }
+        public @Nullable @NativeType("char const *") ByteBuffer text() { return SDL_TextInputEvent.ntext(address()); }
         /** @return the null-terminated string pointed to by the {@code text} field. */
-        @NativeType("char const *")
-        public @Nullable String textString() { return SDL_TextInputEvent.ntextString(address()); }
+        public @Nullable @NativeType("char const *") String textString() { return SDL_TextInputEvent.ntextString(address()); }
 
         /** Sets the specified value to the {@code type} field. */
         public SDL_TextInputEvent.Buffer type(@NativeType("SDL_EventType") int value) { SDL_TextInputEvent.ntype(address(), value); return this; }

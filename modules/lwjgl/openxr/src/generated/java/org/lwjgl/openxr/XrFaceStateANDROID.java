@@ -13,7 +13,6 @@ import org.lwjgl.*;
 import org.lwjgl.system.*;
 
 import static org.lwjgl.system.MemoryUtil.*;
-import static org.lwjgl.system.MemoryStack.*;
 
 /**
  * <pre>{@code
@@ -54,7 +53,7 @@ public class XrFaceStateANDROID extends Struct<XrFaceStateANDROID> implements Na
         REGIONCONFIDENCES;
 
     static {
-        Layout layout = __struct(
+        var layout = __struct(
             __member(4),
             __member(POINTER_SIZE),
             __member(4),
@@ -100,45 +99,35 @@ public class XrFaceStateANDROID extends Struct<XrFaceStateANDROID> implements Na
      * <p>The created instance holds a strong reference to the container object.</p>
      */
     public XrFaceStateANDROID(ByteBuffer container) {
-        super(memAddress(container), __checkContainer(container, SIZEOF));
+        __checkContainer(container, SIZEOF);
+        super(memAddress(container), container);
     }
 
     @Override
     public int sizeof() { return SIZEOF; }
 
     /** @return the value of the {@code type} field. */
-    @NativeType("XrStructureType")
-    public int type() { return ntype(address()); }
+    public @NativeType("XrStructureType") int type() { return ntype(address()); }
     /** @return the value of the {@code next} field. */
-    @NativeType("void *")
-    public long next() { return nnext(address()); }
+    public @NativeType("void *") long next() { return nnext(address()); }
     /** @return the value of the {@code parametersCapacityInput} field. */
-    @NativeType("uint32_t")
-    public int parametersCapacityInput() { return nparametersCapacityInput(address()); }
+    public @NativeType("uint32_t") int parametersCapacityInput() { return nparametersCapacityInput(address()); }
     /** @return the value of the {@code parametersCountOutput} field. */
-    @NativeType("uint32_t")
-    public int parametersCountOutput() { return nparametersCountOutput(address()); }
+    public @NativeType("uint32_t") int parametersCountOutput() { return nparametersCountOutput(address()); }
     /** @return a {@link FloatBuffer} view of the data pointed to by the {@code parameters} field. */
-    @NativeType("float *")
-    public @Nullable FloatBuffer parameters() { return nparameters(address()); }
+    public @Nullable @NativeType("float *") FloatBuffer parameters() { return nparameters(address()); }
     /** @return the value of the {@code faceTrackingState} field. */
-    @NativeType("XrFaceTrackingStateANDROID")
-    public int faceTrackingState() { return nfaceTrackingState(address()); }
+    public @NativeType("XrFaceTrackingStateANDROID") int faceTrackingState() { return nfaceTrackingState(address()); }
     /** @return the value of the {@code sampleTime} field. */
-    @NativeType("XrTime")
-    public long sampleTime() { return nsampleTime(address()); }
+    public @NativeType("XrTime") long sampleTime() { return nsampleTime(address()); }
     /** @return the value of the {@code isValid} field. */
-    @NativeType("XrBool32")
-    public boolean isValid() { return nisValid(address()) != 0; }
+    public @NativeType("XrBool32") boolean isValid() { return nisValid(address()) != 0; }
     /** @return the value of the {@code regionConfidencesCapacityInput} field. */
-    @NativeType("uint32_t")
-    public int regionConfidencesCapacityInput() { return nregionConfidencesCapacityInput(address()); }
+    public @NativeType("uint32_t") int regionConfidencesCapacityInput() { return nregionConfidencesCapacityInput(address()); }
     /** @return the value of the {@code regionConfidencesCountOutput} field. */
-    @NativeType("uint32_t")
-    public int regionConfidencesCountOutput() { return nregionConfidencesCountOutput(address()); }
+    public @NativeType("uint32_t") int regionConfidencesCountOutput() { return nregionConfidencesCountOutput(address()); }
     /** @return a {@link FloatBuffer} view of the data pointed to by the {@code regionConfidences} field. */
-    @NativeType("float *")
-    public @Nullable FloatBuffer regionConfidences() { return nregionConfidences(address()); }
+    public @Nullable @NativeType("float *") FloatBuffer regionConfidences() { return nregionConfidences(address()); }
 
     /** Sets the specified value to the {@code type} field. */
     public XrFaceStateANDROID type(@NativeType("XrStructureType") int value) { ntype(address(), value); return this; }
@@ -190,7 +179,6 @@ public class XrFaceStateANDROID extends Struct<XrFaceStateANDROID> implements Na
         regionConfidencesCapacityInput(regionConfidencesCapacityInput);
         regionConfidencesCountOutput(regionConfidencesCountOutput);
         regionConfidences(regionConfidences);
-
         return this;
     }
 
@@ -220,7 +208,7 @@ public class XrFaceStateANDROID extends Struct<XrFaceStateANDROID> implements Na
 
     /** Returns a new {@code XrFaceStateANDROID} instance allocated with {@link BufferUtils}. */
     public static XrFaceStateANDROID create() {
-        ByteBuffer container = BufferUtils.createByteBuffer(SIZEOF);
+        var container = BufferUtils.createByteBuffer(SIZEOF);
         return new XrFaceStateANDROID(memAddress(container), container);
     }
 
@@ -258,7 +246,7 @@ public class XrFaceStateANDROID extends Struct<XrFaceStateANDROID> implements Na
      * @param capacity the buffer capacity
      */
     public static XrFaceStateANDROID.Buffer create(int capacity) {
-        ByteBuffer container = __create(capacity, SIZEOF);
+        var container = __create(capacity, SIZEOF);
         return new Buffer(memAddress(container), container, -1, 0, capacity, capacity);
     }
 
@@ -317,25 +305,25 @@ public class XrFaceStateANDROID extends Struct<XrFaceStateANDROID> implements Na
 
     // -----------------------------------
 
-    /** Unsafe version of {@link #type}. */
+    /** Unsafe version of {@link #type() type}. */
     public static int ntype(long struct) { return memGetInt(struct + XrFaceStateANDROID.TYPE); }
-    /** Unsafe version of {@link #next}. */
+    /** Unsafe version of {@link #next() next}. */
     public static long nnext(long struct) { return memGetAddress(struct + XrFaceStateANDROID.NEXT); }
-    /** Unsafe version of {@link #parametersCapacityInput}. */
+    /** Unsafe version of {@link #parametersCapacityInput() parametersCapacityInput}. */
     public static int nparametersCapacityInput(long struct) { return memGetInt(struct + XrFaceStateANDROID.PARAMETERSCAPACITYINPUT); }
-    /** Unsafe version of {@link #parametersCountOutput}. */
+    /** Unsafe version of {@link #parametersCountOutput() parametersCountOutput}. */
     public static int nparametersCountOutput(long struct) { return memGetInt(struct + XrFaceStateANDROID.PARAMETERSCOUNTOUTPUT); }
     /** Unsafe version of {@link #parameters() parameters}. */
     public static @Nullable FloatBuffer nparameters(long struct) { return memFloatBufferSafe(memGetAddress(struct + XrFaceStateANDROID.PARAMETERS), nparametersCapacityInput(struct)); }
-    /** Unsafe version of {@link #faceTrackingState}. */
+    /** Unsafe version of {@link #faceTrackingState() faceTrackingState}. */
     public static int nfaceTrackingState(long struct) { return memGetInt(struct + XrFaceStateANDROID.FACETRACKINGSTATE); }
-    /** Unsafe version of {@link #sampleTime}. */
+    /** Unsafe version of {@link #sampleTime() sampleTime}. */
     public static long nsampleTime(long struct) { return memGetLong(struct + XrFaceStateANDROID.SAMPLETIME); }
-    /** Unsafe version of {@link #isValid}. */
+    /** Unsafe version of {@link #isValid() isValid}. */
     public static int nisValid(long struct) { return memGetInt(struct + XrFaceStateANDROID.ISVALID); }
-    /** Unsafe version of {@link #regionConfidencesCapacityInput}. */
+    /** Unsafe version of {@link #regionConfidencesCapacityInput() regionConfidencesCapacityInput}. */
     public static int nregionConfidencesCapacityInput(long struct) { return memGetInt(struct + XrFaceStateANDROID.REGIONCONFIDENCESCAPACITYINPUT); }
-    /** Unsafe version of {@link #regionConfidencesCountOutput}. */
+    /** Unsafe version of {@link #regionConfidencesCountOutput() regionConfidencesCountOutput}. */
     public static int nregionConfidencesCountOutput(long struct) { return memGetInt(struct + XrFaceStateANDROID.REGIONCONFIDENCESCOUNTOUTPUT); }
     /** Unsafe version of {@link #regionConfidences() regionConfidences}. */
     public static @Nullable FloatBuffer nregionConfidences(long struct) { return memFloatBufferSafe(memGetAddress(struct + XrFaceStateANDROID.REGIONCONFIDENCES), nregionConfidencesCapacityInput(struct)); }
@@ -349,7 +337,12 @@ public class XrFaceStateANDROID extends Struct<XrFaceStateANDROID> implements Na
     /** Unsafe version of {@link #parametersCountOutput(int) parametersCountOutput}. */
     public static void nparametersCountOutput(long struct, int value) { memPutInt(struct + XrFaceStateANDROID.PARAMETERSCOUNTOUTPUT, value); }
     /** Unsafe version of {@link #parameters(FloatBuffer) parameters}. */
-    public static void nparameters(long struct, @Nullable FloatBuffer value) { memPutAddress(struct + XrFaceStateANDROID.PARAMETERS, memAddressSafe(value)); if (value != null) { nparametersCapacityInput(struct, value.remaining()); } }
+    public static void nparameters(long struct, @Nullable FloatBuffer value) {
+        memPutAddress(struct + XrFaceStateANDROID.PARAMETERS, memAddressSafe(value));
+        if (value != null) {
+            nparametersCapacityInput(struct, value.remaining());
+        }
+    }
     /** Unsafe version of {@link #faceTrackingState(int) faceTrackingState}. */
     public static void nfaceTrackingState(long struct, int value) { memPutInt(struct + XrFaceStateANDROID.FACETRACKINGSTATE, value); }
     /** Unsafe version of {@link #sampleTime(long) sampleTime}. */
@@ -361,7 +354,12 @@ public class XrFaceStateANDROID extends Struct<XrFaceStateANDROID> implements Na
     /** Unsafe version of {@link #regionConfidencesCountOutput(int) regionConfidencesCountOutput}. */
     public static void nregionConfidencesCountOutput(long struct, int value) { memPutInt(struct + XrFaceStateANDROID.REGIONCONFIDENCESCOUNTOUTPUT, value); }
     /** Unsafe version of {@link #regionConfidences(FloatBuffer) regionConfidences}. */
-    public static void nregionConfidences(long struct, @Nullable FloatBuffer value) { memPutAddress(struct + XrFaceStateANDROID.REGIONCONFIDENCES, memAddressSafe(value)); if (value != null) { nregionConfidencesCapacityInput(struct, value.remaining()); } }
+    public static void nregionConfidences(long struct, @Nullable FloatBuffer value) {
+        memPutAddress(struct + XrFaceStateANDROID.REGIONCONFIDENCES, memAddressSafe(value));
+        if (value != null) {
+            nregionConfidencesCapacityInput(struct, value.remaining());
+        }
+    }
 
     // -----------------------------------
 
@@ -407,38 +405,27 @@ public class XrFaceStateANDROID extends Struct<XrFaceStateANDROID> implements Na
         }
 
         /** @return the value of the {@code type} field. */
-        @NativeType("XrStructureType")
-        public int type() { return XrFaceStateANDROID.ntype(address()); }
+        public @NativeType("XrStructureType") int type() { return XrFaceStateANDROID.ntype(address()); }
         /** @return the value of the {@code next} field. */
-        @NativeType("void *")
-        public long next() { return XrFaceStateANDROID.nnext(address()); }
+        public @NativeType("void *") long next() { return XrFaceStateANDROID.nnext(address()); }
         /** @return the value of the {@code parametersCapacityInput} field. */
-        @NativeType("uint32_t")
-        public int parametersCapacityInput() { return XrFaceStateANDROID.nparametersCapacityInput(address()); }
+        public @NativeType("uint32_t") int parametersCapacityInput() { return XrFaceStateANDROID.nparametersCapacityInput(address()); }
         /** @return the value of the {@code parametersCountOutput} field. */
-        @NativeType("uint32_t")
-        public int parametersCountOutput() { return XrFaceStateANDROID.nparametersCountOutput(address()); }
+        public @NativeType("uint32_t") int parametersCountOutput() { return XrFaceStateANDROID.nparametersCountOutput(address()); }
         /** @return a {@link FloatBuffer} view of the data pointed to by the {@code parameters} field. */
-        @NativeType("float *")
-        public @Nullable FloatBuffer parameters() { return XrFaceStateANDROID.nparameters(address()); }
+        public @Nullable @NativeType("float *") FloatBuffer parameters() { return XrFaceStateANDROID.nparameters(address()); }
         /** @return the value of the {@code faceTrackingState} field. */
-        @NativeType("XrFaceTrackingStateANDROID")
-        public int faceTrackingState() { return XrFaceStateANDROID.nfaceTrackingState(address()); }
+        public @NativeType("XrFaceTrackingStateANDROID") int faceTrackingState() { return XrFaceStateANDROID.nfaceTrackingState(address()); }
         /** @return the value of the {@code sampleTime} field. */
-        @NativeType("XrTime")
-        public long sampleTime() { return XrFaceStateANDROID.nsampleTime(address()); }
+        public @NativeType("XrTime") long sampleTime() { return XrFaceStateANDROID.nsampleTime(address()); }
         /** @return the value of the {@code isValid} field. */
-        @NativeType("XrBool32")
-        public boolean isValid() { return XrFaceStateANDROID.nisValid(address()) != 0; }
+        public @NativeType("XrBool32") boolean isValid() { return XrFaceStateANDROID.nisValid(address()) != 0; }
         /** @return the value of the {@code regionConfidencesCapacityInput} field. */
-        @NativeType("uint32_t")
-        public int regionConfidencesCapacityInput() { return XrFaceStateANDROID.nregionConfidencesCapacityInput(address()); }
+        public @NativeType("uint32_t") int regionConfidencesCapacityInput() { return XrFaceStateANDROID.nregionConfidencesCapacityInput(address()); }
         /** @return the value of the {@code regionConfidencesCountOutput} field. */
-        @NativeType("uint32_t")
-        public int regionConfidencesCountOutput() { return XrFaceStateANDROID.nregionConfidencesCountOutput(address()); }
+        public @NativeType("uint32_t") int regionConfidencesCountOutput() { return XrFaceStateANDROID.nregionConfidencesCountOutput(address()); }
         /** @return a {@link FloatBuffer} view of the data pointed to by the {@code regionConfidences} field. */
-        @NativeType("float *")
-        public @Nullable FloatBuffer regionConfidences() { return XrFaceStateANDROID.nregionConfidences(address()); }
+        public @Nullable @NativeType("float *") FloatBuffer regionConfidences() { return XrFaceStateANDROID.nregionConfidences(address()); }
 
         /** Sets the specified value to the {@code type} field. */
         public XrFaceStateANDROID.Buffer type(@NativeType("XrStructureType") int value) { XrFaceStateANDROID.ntype(address(), value); return this; }

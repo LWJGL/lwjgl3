@@ -7,15 +7,26 @@ package org.lwjgl.vulkan;
 
 import org.jspecify.annotations.*;
 
+import java.lang.foreign.*;
 import java.nio.*;
 
 import org.lwjgl.system.*;
+import org.lwjgl.system.ffm.*;
 
 import static org.lwjgl.system.Checks.*;
-import static org.lwjgl.system.JNI.*;
 import static org.lwjgl.system.MemoryUtil.*;
+import static org.lwjgl.system.ffm.FFM.*;
 
 public class EXTMultiDraw {
+
+    public static final Binding $ = ffmGenerate(Binding.class, VK.LIBRARY_CONFIG);
+
+    @FFMFunctionAddress
+    @FFMPrefix("vk")
+    public interface Binding {
+        void CmdDrawMultiEXT(MemorySegment __functionAddress, @FFMPointer long commandBuffer, @FFMUnsigned int drawCount, @FFMNullable @FFMPointer long pVertexInfo, @FFMUnsigned int instanceCount, @FFMUnsigned int firstInstance, @FFMUnsigned int stride);
+        void CmdDrawMultiIndexedEXT(MemorySegment __functionAddress, @FFMPointer long commandBuffer, @FFMUnsigned int drawCount, @FFMNullable @FFMPointer long pIndexInfo, @FFMUnsigned int instanceCount, @FFMUnsigned int firstInstance, @FFMUnsigned int stride, @FFMNullable @FFMPointer long pVertexOffset);
+    }
 
     public static final int VK_EXT_MULTI_DRAW_SPEC_VERSION = 1;
 
@@ -33,11 +44,8 @@ public class EXTMultiDraw {
 
     /** {@code void vkCmdDrawMultiEXT(VkCommandBuffer commandBuffer, uint32_t drawCount, VkMultiDrawInfoEXT const * pVertexInfo, uint32_t instanceCount, uint32_t firstInstance, uint32_t stride)} */
     public static void nvkCmdDrawMultiEXT(VkCommandBuffer commandBuffer, int drawCount, long pVertexInfo, int instanceCount, int firstInstance, int stride) {
-        long __functionAddress = commandBuffer.getCapabilities().vkCmdDrawMultiEXT;
-        if (CHECKS) {
-            check(__functionAddress);
-        }
-        callPPV(commandBuffer.address(), drawCount, pVertexInfo, instanceCount, firstInstance, stride, __functionAddress);
+        var __functionAddress = commandBuffer.capabilities().vkCmdDrawMultiEXT;
+        $.CmdDrawMultiEXT(__functionAddress, commandBuffer.address(), drawCount, pVertexInfo, instanceCount, firstInstance, stride);
     }
 
     /** {@code void vkCmdDrawMultiEXT(VkCommandBuffer commandBuffer, uint32_t drawCount, VkMultiDrawInfoEXT const * pVertexInfo, uint32_t instanceCount, uint32_t firstInstance, uint32_t stride)} */
@@ -49,25 +57,13 @@ public class EXTMultiDraw {
 
     /** {@code void vkCmdDrawMultiIndexedEXT(VkCommandBuffer commandBuffer, uint32_t drawCount, VkMultiDrawIndexedInfoEXT const * pIndexInfo, uint32_t instanceCount, uint32_t firstInstance, uint32_t stride, int32_t const * pVertexOffset)} */
     public static void nvkCmdDrawMultiIndexedEXT(VkCommandBuffer commandBuffer, int drawCount, long pIndexInfo, int instanceCount, int firstInstance, int stride, long pVertexOffset) {
-        long __functionAddress = commandBuffer.getCapabilities().vkCmdDrawMultiIndexedEXT;
-        if (CHECKS) {
-            check(__functionAddress);
-        }
-        callPPPV(commandBuffer.address(), drawCount, pIndexInfo, instanceCount, firstInstance, stride, pVertexOffset, __functionAddress);
+        var __functionAddress = commandBuffer.capabilities().vkCmdDrawMultiIndexedEXT;
+        $.CmdDrawMultiIndexedEXT(__functionAddress, commandBuffer.address(), drawCount, pIndexInfo, instanceCount, firstInstance, stride, pVertexOffset);
     }
 
     /** {@code void vkCmdDrawMultiIndexedEXT(VkCommandBuffer commandBuffer, uint32_t drawCount, VkMultiDrawIndexedInfoEXT const * pIndexInfo, uint32_t instanceCount, uint32_t firstInstance, uint32_t stride, int32_t const * pVertexOffset)} */
-    public static void vkCmdDrawMultiIndexedEXT(VkCommandBuffer commandBuffer, @NativeType("VkMultiDrawIndexedInfoEXT const *") VkMultiDrawIndexedInfoEXT.@Nullable Buffer pIndexInfo, @NativeType("uint32_t") int instanceCount, @NativeType("uint32_t") int firstInstance, @NativeType("uint32_t") int stride, @NativeType("int32_t const *") @Nullable IntBuffer pVertexOffset) {
+    public static void vkCmdDrawMultiIndexedEXT(VkCommandBuffer commandBuffer, @NativeType("VkMultiDrawIndexedInfoEXT const *") VkMultiDrawIndexedInfoEXT.@Nullable Buffer pIndexInfo, @NativeType("uint32_t") int instanceCount, @NativeType("uint32_t") int firstInstance, @NativeType("uint32_t") int stride, @Nullable @NativeType("int32_t const *") IntBuffer pVertexOffset) {
         nvkCmdDrawMultiIndexedEXT(commandBuffer, remainingSafe(pIndexInfo), memAddressSafe(pIndexInfo), instanceCount, firstInstance, stride, memAddressSafe(pVertexOffset));
-    }
-
-    /** {@code void vkCmdDrawMultiIndexedEXT(VkCommandBuffer commandBuffer, uint32_t drawCount, VkMultiDrawIndexedInfoEXT const * pIndexInfo, uint32_t instanceCount, uint32_t firstInstance, uint32_t stride, int32_t const * pVertexOffset)} */
-    public static void vkCmdDrawMultiIndexedEXT(VkCommandBuffer commandBuffer, @NativeType("VkMultiDrawIndexedInfoEXT const *") VkMultiDrawIndexedInfoEXT.@Nullable Buffer pIndexInfo, @NativeType("uint32_t") int instanceCount, @NativeType("uint32_t") int firstInstance, @NativeType("uint32_t") int stride, @NativeType("int32_t const *") int @Nullable [] pVertexOffset) {
-        long __functionAddress = commandBuffer.getCapabilities().vkCmdDrawMultiIndexedEXT;
-        if (CHECKS) {
-            check(__functionAddress);
-        }
-        callPPPV(commandBuffer.address(), remainingSafe(pIndexInfo), memAddressSafe(pIndexInfo), instanceCount, firstInstance, stride, pVertexOffset, __functionAddress);
     }
 
 }

@@ -13,7 +13,6 @@ import org.lwjgl.*;
 import org.lwjgl.system.*;
 
 import static org.lwjgl.system.MemoryUtil.*;
-import static org.lwjgl.system.MemoryStack.*;
 
 /**
  * <pre><code>
@@ -40,7 +39,7 @@ public class VkPresentTimesInfoGOOGLE extends Struct<VkPresentTimesInfoGOOGLE> i
         PTIMES;
 
     static {
-        Layout layout = __struct(
+        var layout = __struct(
             __member(4),
             __member(POINTER_SIZE),
             __member(4),
@@ -72,24 +71,21 @@ public class VkPresentTimesInfoGOOGLE extends Struct<VkPresentTimesInfoGOOGLE> i
      * <p>The created instance holds a strong reference to the container object.</p>
      */
     public VkPresentTimesInfoGOOGLE(ByteBuffer container) {
-        super(memAddress(container), __checkContainer(container, SIZEOF));
+        __checkContainer(container, SIZEOF);
+        super(memAddress(container), container);
     }
 
     @Override
     public int sizeof() { return SIZEOF; }
 
     /** @return the value of the {@code sType} field. */
-    @NativeType("VkStructureType")
-    public int sType() { return nsType(address()); }
+    public @NativeType("VkStructureType") int sType() { return nsType(address()); }
     /** @return the value of the {@code pNext} field. */
-    @NativeType("void const *")
-    public long pNext() { return npNext(address()); }
+    public @NativeType("void const *") long pNext() { return npNext(address()); }
     /** @return the value of the {@code swapchainCount} field. */
-    @NativeType("uint32_t")
-    public int swapchainCount() { return nswapchainCount(address()); }
+    public @NativeType("uint32_t") int swapchainCount() { return nswapchainCount(address()); }
     /** @return a {@link VkPresentTimeGOOGLE.Buffer} view of the struct array pointed to by the {@code pTimes} field. */
-    @NativeType("VkPresentTimeGOOGLE const *")
-    public VkPresentTimeGOOGLE.@Nullable Buffer pTimes() { return npTimes(address()); }
+    public @NativeType("VkPresentTimeGOOGLE const *") VkPresentTimeGOOGLE.@Nullable Buffer pTimes() { return npTimes(address()); }
 
     /** Sets the specified value to the {@code sType} field. */
     public VkPresentTimesInfoGOOGLE sType(@NativeType("VkStructureType") int value) { nsType(address(), value); return this; }
@@ -113,7 +109,6 @@ public class VkPresentTimesInfoGOOGLE extends Struct<VkPresentTimesInfoGOOGLE> i
         pNext(pNext);
         swapchainCount(swapchainCount);
         pTimes(pTimes);
-
         return this;
     }
 
@@ -143,7 +138,7 @@ public class VkPresentTimesInfoGOOGLE extends Struct<VkPresentTimesInfoGOOGLE> i
 
     /** Returns a new {@code VkPresentTimesInfoGOOGLE} instance allocated with {@link BufferUtils}. */
     public static VkPresentTimesInfoGOOGLE create() {
-        ByteBuffer container = BufferUtils.createByteBuffer(SIZEOF);
+        var container = BufferUtils.createByteBuffer(SIZEOF);
         return new VkPresentTimesInfoGOOGLE(memAddress(container), container);
     }
 
@@ -181,7 +176,7 @@ public class VkPresentTimesInfoGOOGLE extends Struct<VkPresentTimesInfoGOOGLE> i
      * @param capacity the buffer capacity
      */
     public static VkPresentTimesInfoGOOGLE.Buffer create(int capacity) {
-        ByteBuffer container = __create(capacity, SIZEOF);
+        var container = __create(capacity, SIZEOF);
         return new Buffer(memAddress(container), container, -1, 0, capacity, capacity);
     }
 
@@ -240,13 +235,13 @@ public class VkPresentTimesInfoGOOGLE extends Struct<VkPresentTimesInfoGOOGLE> i
 
     // -----------------------------------
 
-    /** Unsafe version of {@link #sType}. */
+    /** Unsafe version of {@link #sType() sType}. */
     public static int nsType(long struct) { return memGetInt(struct + VkPresentTimesInfoGOOGLE.STYPE); }
-    /** Unsafe version of {@link #pNext}. */
+    /** Unsafe version of {@link #pNext() pNext}. */
     public static long npNext(long struct) { return memGetAddress(struct + VkPresentTimesInfoGOOGLE.PNEXT); }
-    /** Unsafe version of {@link #swapchainCount}. */
+    /** Unsafe version of {@link #swapchainCount() swapchainCount}. */
     public static int nswapchainCount(long struct) { return memGetInt(struct + VkPresentTimesInfoGOOGLE.SWAPCHAINCOUNT); }
-    /** Unsafe version of {@link #pTimes}. */
+    /** Unsafe version of {@link #pTimes() pTimes}. */
     public static VkPresentTimeGOOGLE.@Nullable Buffer npTimes(long struct) { return VkPresentTimeGOOGLE.createSafe(memGetAddress(struct + VkPresentTimesInfoGOOGLE.PTIMES), nswapchainCount(struct)); }
 
     /** Unsafe version of {@link #sType(int) sType}. */
@@ -256,7 +251,12 @@ public class VkPresentTimesInfoGOOGLE extends Struct<VkPresentTimesInfoGOOGLE> i
     /** Sets the specified value to the {@code swapchainCount} field of the specified {@code struct}. */
     public static void nswapchainCount(long struct, int value) { memPutInt(struct + VkPresentTimesInfoGOOGLE.SWAPCHAINCOUNT, value); }
     /** Unsafe version of {@link #pTimes(VkPresentTimeGOOGLE.Buffer) pTimes}. */
-    public static void npTimes(long struct, VkPresentTimeGOOGLE.@Nullable Buffer value) { memPutAddress(struct + VkPresentTimesInfoGOOGLE.PTIMES, memAddressSafe(value)); if (value != null) { nswapchainCount(struct, value.remaining()); } }
+    public static void npTimes(long struct, VkPresentTimeGOOGLE.@Nullable Buffer value) {
+        memPutAddress(struct + VkPresentTimesInfoGOOGLE.PTIMES, memAddressSafe(value));
+        if (value != null) {
+            nswapchainCount(struct, value.remaining());
+        }
+    }
 
     // -----------------------------------
 
@@ -302,17 +302,13 @@ public class VkPresentTimesInfoGOOGLE extends Struct<VkPresentTimesInfoGOOGLE> i
         }
 
         /** @return the value of the {@code sType} field. */
-        @NativeType("VkStructureType")
-        public int sType() { return VkPresentTimesInfoGOOGLE.nsType(address()); }
+        public @NativeType("VkStructureType") int sType() { return VkPresentTimesInfoGOOGLE.nsType(address()); }
         /** @return the value of the {@code pNext} field. */
-        @NativeType("void const *")
-        public long pNext() { return VkPresentTimesInfoGOOGLE.npNext(address()); }
+        public @NativeType("void const *") long pNext() { return VkPresentTimesInfoGOOGLE.npNext(address()); }
         /** @return the value of the {@code swapchainCount} field. */
-        @NativeType("uint32_t")
-        public int swapchainCount() { return VkPresentTimesInfoGOOGLE.nswapchainCount(address()); }
+        public @NativeType("uint32_t") int swapchainCount() { return VkPresentTimesInfoGOOGLE.nswapchainCount(address()); }
         /** @return a {@link VkPresentTimeGOOGLE.Buffer} view of the struct array pointed to by the {@code pTimes} field. */
-        @NativeType("VkPresentTimeGOOGLE const *")
-        public VkPresentTimeGOOGLE.@Nullable Buffer pTimes() { return VkPresentTimesInfoGOOGLE.npTimes(address()); }
+        public @NativeType("VkPresentTimeGOOGLE const *") VkPresentTimeGOOGLE.@Nullable Buffer pTimes() { return VkPresentTimesInfoGOOGLE.npTimes(address()); }
 
         /** Sets the specified value to the {@code sType} field. */
         public VkPresentTimesInfoGOOGLE.Buffer sType(@NativeType("VkStructureType") int value) { VkPresentTimesInfoGOOGLE.nsType(address(), value); return this; }

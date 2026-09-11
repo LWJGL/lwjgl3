@@ -13,7 +13,6 @@ import org.lwjgl.*;
 import org.lwjgl.system.*;
 
 import static org.lwjgl.system.MemoryUtil.*;
-import static org.lwjgl.system.MemoryStack.*;
 
 /**
  * <pre><code>
@@ -42,7 +41,7 @@ public class XrSpaceQueryResultsFB extends Struct<XrSpaceQueryResultsFB> impleme
         RESULTS;
 
     static {
-        Layout layout = __struct(
+        var layout = __struct(
             __member(4),
             __member(POINTER_SIZE),
             __member(4),
@@ -76,27 +75,23 @@ public class XrSpaceQueryResultsFB extends Struct<XrSpaceQueryResultsFB> impleme
      * <p>The created instance holds a strong reference to the container object.</p>
      */
     public XrSpaceQueryResultsFB(ByteBuffer container) {
-        super(memAddress(container), __checkContainer(container, SIZEOF));
+        __checkContainer(container, SIZEOF);
+        super(memAddress(container), container);
     }
 
     @Override
     public int sizeof() { return SIZEOF; }
 
     /** @return the value of the {@code type} field. */
-    @NativeType("XrStructureType")
-    public int type() { return ntype(address()); }
+    public @NativeType("XrStructureType") int type() { return ntype(address()); }
     /** @return the value of the {@code next} field. */
-    @NativeType("void *")
-    public long next() { return nnext(address()); }
+    public @NativeType("void *") long next() { return nnext(address()); }
     /** @return the value of the {@code resultCapacityInput} field. */
-    @NativeType("uint32_t")
-    public int resultCapacityInput() { return nresultCapacityInput(address()); }
+    public @NativeType("uint32_t") int resultCapacityInput() { return nresultCapacityInput(address()); }
     /** @return the value of the {@code resultCountOutput} field. */
-    @NativeType("uint32_t")
-    public int resultCountOutput() { return nresultCountOutput(address()); }
+    public @NativeType("uint32_t") int resultCountOutput() { return nresultCountOutput(address()); }
     /** @return a {@link XrSpaceQueryResultFB.Buffer} view of the struct array pointed to by the {@code results} field. */
-    @NativeType("XrSpaceQueryResultFB *")
-    public XrSpaceQueryResultFB.@Nullable Buffer results() { return nresults(address()); }
+    public @NativeType("XrSpaceQueryResultFB *") XrSpaceQueryResultFB.@Nullable Buffer results() { return nresults(address()); }
 
     /** Sets the specified value to the {@code type} field. */
     public XrSpaceQueryResultsFB type(@NativeType("XrStructureType") int value) { ntype(address(), value); return this; }
@@ -124,7 +119,6 @@ public class XrSpaceQueryResultsFB extends Struct<XrSpaceQueryResultsFB> impleme
         resultCapacityInput(resultCapacityInput);
         resultCountOutput(resultCountOutput);
         results(results);
-
         return this;
     }
 
@@ -154,7 +148,7 @@ public class XrSpaceQueryResultsFB extends Struct<XrSpaceQueryResultsFB> impleme
 
     /** Returns a new {@code XrSpaceQueryResultsFB} instance allocated with {@link BufferUtils}. */
     public static XrSpaceQueryResultsFB create() {
-        ByteBuffer container = BufferUtils.createByteBuffer(SIZEOF);
+        var container = BufferUtils.createByteBuffer(SIZEOF);
         return new XrSpaceQueryResultsFB(memAddress(container), container);
     }
 
@@ -192,7 +186,7 @@ public class XrSpaceQueryResultsFB extends Struct<XrSpaceQueryResultsFB> impleme
      * @param capacity the buffer capacity
      */
     public static XrSpaceQueryResultsFB.Buffer create(int capacity) {
-        ByteBuffer container = __create(capacity, SIZEOF);
+        var container = __create(capacity, SIZEOF);
         return new Buffer(memAddress(container), container, -1, 0, capacity, capacity);
     }
 
@@ -251,15 +245,15 @@ public class XrSpaceQueryResultsFB extends Struct<XrSpaceQueryResultsFB> impleme
 
     // -----------------------------------
 
-    /** Unsafe version of {@link #type}. */
+    /** Unsafe version of {@link #type() type}. */
     public static int ntype(long struct) { return memGetInt(struct + XrSpaceQueryResultsFB.TYPE); }
-    /** Unsafe version of {@link #next}. */
+    /** Unsafe version of {@link #next() next}. */
     public static long nnext(long struct) { return memGetAddress(struct + XrSpaceQueryResultsFB.NEXT); }
-    /** Unsafe version of {@link #resultCapacityInput}. */
+    /** Unsafe version of {@link #resultCapacityInput() resultCapacityInput}. */
     public static int nresultCapacityInput(long struct) { return memGetInt(struct + XrSpaceQueryResultsFB.RESULTCAPACITYINPUT); }
-    /** Unsafe version of {@link #resultCountOutput}. */
+    /** Unsafe version of {@link #resultCountOutput() resultCountOutput}. */
     public static int nresultCountOutput(long struct) { return memGetInt(struct + XrSpaceQueryResultsFB.RESULTCOUNTOUTPUT); }
-    /** Unsafe version of {@link #results}. */
+    /** Unsafe version of {@link #results() results}. */
     public static XrSpaceQueryResultFB.@Nullable Buffer nresults(long struct) { return XrSpaceQueryResultFB.createSafe(memGetAddress(struct + XrSpaceQueryResultsFB.RESULTS), nresultCapacityInput(struct)); }
 
     /** Unsafe version of {@link #type(int) type}. */
@@ -271,7 +265,12 @@ public class XrSpaceQueryResultsFB extends Struct<XrSpaceQueryResultsFB> impleme
     /** Unsafe version of {@link #resultCountOutput(int) resultCountOutput}. */
     public static void nresultCountOutput(long struct, int value) { memPutInt(struct + XrSpaceQueryResultsFB.RESULTCOUNTOUTPUT, value); }
     /** Unsafe version of {@link #results(XrSpaceQueryResultFB.Buffer) results}. */
-    public static void nresults(long struct, XrSpaceQueryResultFB.@Nullable Buffer value) { memPutAddress(struct + XrSpaceQueryResultsFB.RESULTS, memAddressSafe(value)); if (value != null) { nresultCapacityInput(struct, value.remaining()); } }
+    public static void nresults(long struct, XrSpaceQueryResultFB.@Nullable Buffer value) {
+        memPutAddress(struct + XrSpaceQueryResultsFB.RESULTS, memAddressSafe(value));
+        if (value != null) {
+            nresultCapacityInput(struct, value.remaining());
+        }
+    }
 
     // -----------------------------------
 
@@ -317,20 +316,15 @@ public class XrSpaceQueryResultsFB extends Struct<XrSpaceQueryResultsFB> impleme
         }
 
         /** @return the value of the {@code type} field. */
-        @NativeType("XrStructureType")
-        public int type() { return XrSpaceQueryResultsFB.ntype(address()); }
+        public @NativeType("XrStructureType") int type() { return XrSpaceQueryResultsFB.ntype(address()); }
         /** @return the value of the {@code next} field. */
-        @NativeType("void *")
-        public long next() { return XrSpaceQueryResultsFB.nnext(address()); }
+        public @NativeType("void *") long next() { return XrSpaceQueryResultsFB.nnext(address()); }
         /** @return the value of the {@code resultCapacityInput} field. */
-        @NativeType("uint32_t")
-        public int resultCapacityInput() { return XrSpaceQueryResultsFB.nresultCapacityInput(address()); }
+        public @NativeType("uint32_t") int resultCapacityInput() { return XrSpaceQueryResultsFB.nresultCapacityInput(address()); }
         /** @return the value of the {@code resultCountOutput} field. */
-        @NativeType("uint32_t")
-        public int resultCountOutput() { return XrSpaceQueryResultsFB.nresultCountOutput(address()); }
+        public @NativeType("uint32_t") int resultCountOutput() { return XrSpaceQueryResultsFB.nresultCountOutput(address()); }
         /** @return a {@link XrSpaceQueryResultFB.Buffer} view of the struct array pointed to by the {@code results} field. */
-        @NativeType("XrSpaceQueryResultFB *")
-        public XrSpaceQueryResultFB.@Nullable Buffer results() { return XrSpaceQueryResultsFB.nresults(address()); }
+        public @NativeType("XrSpaceQueryResultFB *") XrSpaceQueryResultFB.@Nullable Buffer results() { return XrSpaceQueryResultsFB.nresults(address()); }
 
         /** Sets the specified value to the {@code type} field. */
         public XrSpaceQueryResultsFB.Buffer type(@NativeType("XrStructureType") int value) { XrSpaceQueryResultsFB.ntype(address(), value); return this; }

@@ -36,7 +36,7 @@ public class VkDrmFormatModifierProperties2EXT extends Struct<VkDrmFormatModifie
         DRMFORMATMODIFIERTILINGFEATURES;
 
     static {
-        Layout layout = __struct(
+        var layout = __struct(
             __member(8),
             __member(4),
             __member(8)
@@ -66,21 +66,19 @@ public class VkDrmFormatModifierProperties2EXT extends Struct<VkDrmFormatModifie
      * <p>The created instance holds a strong reference to the container object.</p>
      */
     public VkDrmFormatModifierProperties2EXT(ByteBuffer container) {
-        super(memAddress(container), __checkContainer(container, SIZEOF));
+        __checkContainer(container, SIZEOF);
+        super(memAddress(container), container);
     }
 
     @Override
     public int sizeof() { return SIZEOF; }
 
     /** @return the value of the {@code drmFormatModifier} field. */
-    @NativeType("uint64_t")
-    public long drmFormatModifier() { return ndrmFormatModifier(address()); }
+    public @NativeType("uint64_t") long drmFormatModifier() { return ndrmFormatModifier(address()); }
     /** @return the value of the {@code drmFormatModifierPlaneCount} field. */
-    @NativeType("uint32_t")
-    public int drmFormatModifierPlaneCount() { return ndrmFormatModifierPlaneCount(address()); }
+    public @NativeType("uint32_t") int drmFormatModifierPlaneCount() { return ndrmFormatModifierPlaneCount(address()); }
     /** @return the value of the {@code drmFormatModifierTilingFeatures} field. */
-    @NativeType("VkFormatFeatureFlags2")
-    public long drmFormatModifierTilingFeatures() { return ndrmFormatModifierTilingFeatures(address()); }
+    public @NativeType("VkFormatFeatureFlags2") long drmFormatModifierTilingFeatures() { return ndrmFormatModifierTilingFeatures(address()); }
 
     // -----------------------------------
 
@@ -111,11 +109,11 @@ public class VkDrmFormatModifierProperties2EXT extends Struct<VkDrmFormatModifie
 
     // -----------------------------------
 
-    /** Unsafe version of {@link #drmFormatModifier}. */
+    /** Unsafe version of {@link #drmFormatModifier() drmFormatModifier}. */
     public static long ndrmFormatModifier(long struct) { return memGetLong(struct + VkDrmFormatModifierProperties2EXT.DRMFORMATMODIFIER); }
-    /** Unsafe version of {@link #drmFormatModifierPlaneCount}. */
+    /** Unsafe version of {@link #drmFormatModifierPlaneCount() drmFormatModifierPlaneCount}. */
     public static int ndrmFormatModifierPlaneCount(long struct) { return memGetInt(struct + VkDrmFormatModifierProperties2EXT.DRMFORMATMODIFIERPLANECOUNT); }
-    /** Unsafe version of {@link #drmFormatModifierTilingFeatures}. */
+    /** Unsafe version of {@link #drmFormatModifierTilingFeatures() drmFormatModifierTilingFeatures}. */
     public static long ndrmFormatModifierTilingFeatures(long struct) { return memGetLong(struct + VkDrmFormatModifierProperties2EXT.DRMFORMATMODIFIERTILINGFEATURES); }
 
     // -----------------------------------
@@ -162,14 +160,11 @@ public class VkDrmFormatModifierProperties2EXT extends Struct<VkDrmFormatModifie
         }
 
         /** @return the value of the {@code drmFormatModifier} field. */
-        @NativeType("uint64_t")
-        public long drmFormatModifier() { return VkDrmFormatModifierProperties2EXT.ndrmFormatModifier(address()); }
+        public @NativeType("uint64_t") long drmFormatModifier() { return VkDrmFormatModifierProperties2EXT.ndrmFormatModifier(address()); }
         /** @return the value of the {@code drmFormatModifierPlaneCount} field. */
-        @NativeType("uint32_t")
-        public int drmFormatModifierPlaneCount() { return VkDrmFormatModifierProperties2EXT.ndrmFormatModifierPlaneCount(address()); }
+        public @NativeType("uint32_t") int drmFormatModifierPlaneCount() { return VkDrmFormatModifierProperties2EXT.ndrmFormatModifierPlaneCount(address()); }
         /** @return the value of the {@code drmFormatModifierTilingFeatures} field. */
-        @NativeType("VkFormatFeatureFlags2")
-        public long drmFormatModifierTilingFeatures() { return VkDrmFormatModifierProperties2EXT.ndrmFormatModifierTilingFeatures(address()); }
+        public @NativeType("VkFormatFeatureFlags2") long drmFormatModifierTilingFeatures() { return VkDrmFormatModifierProperties2EXT.ndrmFormatModifierTilingFeatures(address()); }
 
     }
 

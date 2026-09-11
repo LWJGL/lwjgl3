@@ -14,7 +14,6 @@ import org.lwjgl.system.*;
 
 import static org.lwjgl.system.Checks.*;
 import static org.lwjgl.system.MemoryUtil.*;
-import static org.lwjgl.system.MemoryStack.*;
 
 /**
  * <pre><code>
@@ -52,7 +51,7 @@ public class FMOD_STUDIO_PARAMETER_DESCRIPTION extends Struct<FMOD_STUDIO_PARAME
         FMOD_STUDIO_PARAMETER_ID.createSafe(NULL);
         FMOD_GUID.createSafe(NULL);
 
-        Layout layout = __struct(
+        var layout = __struct(
             __member(POINTER_SIZE),
             __member(FMOD_STUDIO_PARAMETER_ID.SIZEOF, FMOD_STUDIO_PARAMETER_ID.ALIGNOF),
             __member(4),
@@ -92,18 +91,17 @@ public class FMOD_STUDIO_PARAMETER_DESCRIPTION extends Struct<FMOD_STUDIO_PARAME
      * <p>The created instance holds a strong reference to the container object.</p>
      */
     public FMOD_STUDIO_PARAMETER_DESCRIPTION(ByteBuffer container) {
-        super(memAddress(container), __checkContainer(container, SIZEOF));
+        __checkContainer(container, SIZEOF);
+        super(memAddress(container), container);
     }
 
     @Override
     public int sizeof() { return SIZEOF; }
 
     /** @return a {@link ByteBuffer} view of the null-terminated string pointed to by the {@code name} field. */
-    @NativeType("char const *")
-    public ByteBuffer name() { return nname(address()); }
+    public @NativeType("char const *") ByteBuffer name() { return nname(address()); }
     /** @return the null-terminated string pointed to by the {@code name} field. */
-    @NativeType("char const *")
-    public String nameString() { return nnameString(address()); }
+    public @NativeType("char const *") String nameString() { return nnameString(address()); }
     /** @return a {@link FMOD_STUDIO_PARAMETER_ID} view of the {@code id} field. */
     public FMOD_STUDIO_PARAMETER_ID id() { return nid(address()); }
     /** @return the value of the {@code minimum} field. */
@@ -113,11 +111,9 @@ public class FMOD_STUDIO_PARAMETER_DESCRIPTION extends Struct<FMOD_STUDIO_PARAME
     /** @return the value of the {@code defaultvalue} field. */
     public float defaultvalue() { return ndefaultvalue(address()); }
     /** @return the value of the {@code type} field. */
-    @NativeType("FMOD_STUDIO_PARAMETER_TYPE")
-    public int type() { return ntype(address()); }
+    public @NativeType("FMOD_STUDIO_PARAMETER_TYPE") int type() { return ntype(address()); }
     /** @return the value of the {@code flags} field. */
-    @NativeType("FMOD_STUDIO_PARAMETER_FLAGS")
-    public int flags() { return nflags(address()); }
+    public @NativeType("FMOD_STUDIO_PARAMETER_FLAGS") int flags() { return nflags(address()); }
     /** @return a {@link FMOD_GUID} view of the {@code guid} field. */
     public FMOD_GUID guid() { return nguid(address()); }
 
@@ -161,7 +157,6 @@ public class FMOD_STUDIO_PARAMETER_DESCRIPTION extends Struct<FMOD_STUDIO_PARAME
         type(type);
         flags(flags);
         guid(guid);
-
         return this;
     }
 
@@ -191,7 +186,7 @@ public class FMOD_STUDIO_PARAMETER_DESCRIPTION extends Struct<FMOD_STUDIO_PARAME
 
     /** Returns a new {@code FMOD_STUDIO_PARAMETER_DESCRIPTION} instance allocated with {@link BufferUtils}. */
     public static FMOD_STUDIO_PARAMETER_DESCRIPTION create() {
-        ByteBuffer container = BufferUtils.createByteBuffer(SIZEOF);
+        var container = BufferUtils.createByteBuffer(SIZEOF);
         return new FMOD_STUDIO_PARAMETER_DESCRIPTION(memAddress(container), container);
     }
 
@@ -229,7 +224,7 @@ public class FMOD_STUDIO_PARAMETER_DESCRIPTION extends Struct<FMOD_STUDIO_PARAME
      * @param capacity the buffer capacity
      */
     public static FMOD_STUDIO_PARAMETER_DESCRIPTION.Buffer create(int capacity) {
-        ByteBuffer container = __create(capacity, SIZEOF);
+        var container = __create(capacity, SIZEOF);
         return new Buffer(memAddress(container), container, -1, 0, capacity, capacity);
     }
 
@@ -288,28 +283,30 @@ public class FMOD_STUDIO_PARAMETER_DESCRIPTION extends Struct<FMOD_STUDIO_PARAME
 
     // -----------------------------------
 
-    /** Unsafe version of {@link #name}. */
+    /** Unsafe version of {@link #name() name}. */
     public static ByteBuffer nname(long struct) { return memByteBufferNT1(memGetAddress(struct + FMOD_STUDIO_PARAMETER_DESCRIPTION.NAME)); }
-    /** Unsafe version of {@link #nameString}. */
+    /** Unsafe version of {@link #nameString() nameString}. */
     public static String nnameString(long struct) { return memUTF8(memGetAddress(struct + FMOD_STUDIO_PARAMETER_DESCRIPTION.NAME)); }
-    /** Unsafe version of {@link #id}. */
+    /** Unsafe version of {@link #id() id}. */
     public static FMOD_STUDIO_PARAMETER_ID nid(long struct) { return FMOD_STUDIO_PARAMETER_ID.create(struct + FMOD_STUDIO_PARAMETER_DESCRIPTION.ID); }
-    /** Unsafe version of {@link #minimum}. */
+    /** Unsafe version of {@link #minimum() minimum}. */
     public static float nminimum(long struct) { return memGetFloat(struct + FMOD_STUDIO_PARAMETER_DESCRIPTION.MINIMUM); }
-    /** Unsafe version of {@link #maximum}. */
+    /** Unsafe version of {@link #maximum() maximum}. */
     public static float nmaximum(long struct) { return memGetFloat(struct + FMOD_STUDIO_PARAMETER_DESCRIPTION.MAXIMUM); }
-    /** Unsafe version of {@link #defaultvalue}. */
+    /** Unsafe version of {@link #defaultvalue() defaultvalue}. */
     public static float ndefaultvalue(long struct) { return memGetFloat(struct + FMOD_STUDIO_PARAMETER_DESCRIPTION.DEFAULTVALUE); }
-    /** Unsafe version of {@link #type}. */
+    /** Unsafe version of {@link #type() type}. */
     public static int ntype(long struct) { return memGetInt(struct + FMOD_STUDIO_PARAMETER_DESCRIPTION.TYPE); }
-    /** Unsafe version of {@link #flags}. */
+    /** Unsafe version of {@link #flags() flags}. */
     public static int nflags(long struct) { return memGetInt(struct + FMOD_STUDIO_PARAMETER_DESCRIPTION.FLAGS); }
-    /** Unsafe version of {@link #guid}. */
+    /** Unsafe version of {@link #guid() guid}. */
     public static FMOD_GUID nguid(long struct) { return FMOD_GUID.create(struct + FMOD_STUDIO_PARAMETER_DESCRIPTION.GUID); }
 
     /** Unsafe version of {@link #name(ByteBuffer) name}. */
     public static void nname(long struct, ByteBuffer value) {
-        if (CHECKS) { checkNT1(value); }
+        if (CHECKS) {
+            checkNT1(value);
+        }
         memPutAddress(struct + FMOD_STUDIO_PARAMETER_DESCRIPTION.NAME, memAddress(value));
     }
     /** Unsafe version of {@link #id(FMOD_STUDIO_PARAMETER_ID) id}. */
@@ -380,11 +377,9 @@ public class FMOD_STUDIO_PARAMETER_DESCRIPTION extends Struct<FMOD_STUDIO_PARAME
         }
 
         /** @return a {@link ByteBuffer} view of the null-terminated string pointed to by the {@code name} field. */
-        @NativeType("char const *")
-        public ByteBuffer name() { return FMOD_STUDIO_PARAMETER_DESCRIPTION.nname(address()); }
+        public @NativeType("char const *") ByteBuffer name() { return FMOD_STUDIO_PARAMETER_DESCRIPTION.nname(address()); }
         /** @return the null-terminated string pointed to by the {@code name} field. */
-        @NativeType("char const *")
-        public String nameString() { return FMOD_STUDIO_PARAMETER_DESCRIPTION.nnameString(address()); }
+        public @NativeType("char const *") String nameString() { return FMOD_STUDIO_PARAMETER_DESCRIPTION.nnameString(address()); }
         /** @return a {@link FMOD_STUDIO_PARAMETER_ID} view of the {@code id} field. */
         public FMOD_STUDIO_PARAMETER_ID id() { return FMOD_STUDIO_PARAMETER_DESCRIPTION.nid(address()); }
         /** @return the value of the {@code minimum} field. */
@@ -394,11 +389,9 @@ public class FMOD_STUDIO_PARAMETER_DESCRIPTION extends Struct<FMOD_STUDIO_PARAME
         /** @return the value of the {@code defaultvalue} field. */
         public float defaultvalue() { return FMOD_STUDIO_PARAMETER_DESCRIPTION.ndefaultvalue(address()); }
         /** @return the value of the {@code type} field. */
-        @NativeType("FMOD_STUDIO_PARAMETER_TYPE")
-        public int type() { return FMOD_STUDIO_PARAMETER_DESCRIPTION.ntype(address()); }
+        public @NativeType("FMOD_STUDIO_PARAMETER_TYPE") int type() { return FMOD_STUDIO_PARAMETER_DESCRIPTION.ntype(address()); }
         /** @return the value of the {@code flags} field. */
-        @NativeType("FMOD_STUDIO_PARAMETER_FLAGS")
-        public int flags() { return FMOD_STUDIO_PARAMETER_DESCRIPTION.nflags(address()); }
+        public @NativeType("FMOD_STUDIO_PARAMETER_FLAGS") int flags() { return FMOD_STUDIO_PARAMETER_DESCRIPTION.nflags(address()); }
         /** @return a {@link FMOD_GUID} view of the {@code guid} field. */
         public FMOD_GUID guid() { return FMOD_STUDIO_PARAMETER_DESCRIPTION.nguid(address()); }
 

@@ -38,7 +38,7 @@ public class hwloc_group_attr_s extends Struct<hwloc_group_attr_s> {
         DONT_MERGE;
 
     static {
-        Layout layout = __struct(
+        var layout = __struct(
             __member(4),
             __member(4),
             __member(4),
@@ -70,24 +70,21 @@ public class hwloc_group_attr_s extends Struct<hwloc_group_attr_s> {
      * <p>The created instance holds a strong reference to the container object.</p>
      */
     public hwloc_group_attr_s(ByteBuffer container) {
-        super(memAddress(container), __checkContainer(container, SIZEOF));
+        __checkContainer(container, SIZEOF);
+        super(memAddress(container), container);
     }
 
     @Override
     public int sizeof() { return SIZEOF; }
 
     /** @return the value of the {@code depth} field. */
-    @NativeType("unsigned")
-    public int depth() { return ndepth(address()); }
+    public @NativeType("unsigned") int depth() { return ndepth(address()); }
     /** @return the value of the {@code kind} field. */
-    @NativeType("unsigned")
-    public int kind() { return nkind(address()); }
+    public @NativeType("unsigned") int kind() { return nkind(address()); }
     /** @return the value of the {@code subkind} field. */
-    @NativeType("unsigned")
-    public int subkind() { return nsubkind(address()); }
+    public @NativeType("unsigned") int subkind() { return nsubkind(address()); }
     /** @return the value of the {@code dont_merge} field. */
-    @NativeType("unsigned char")
-    public boolean dont_merge() { return ndont_merge(address()); }
+    public @NativeType("unsigned char") boolean dont_merge() { return ndont_merge(address()); }
 
     // -----------------------------------
 
@@ -118,13 +115,13 @@ public class hwloc_group_attr_s extends Struct<hwloc_group_attr_s> {
 
     // -----------------------------------
 
-    /** Unsafe version of {@link #depth}. */
+    /** Unsafe version of {@link #depth() depth}. */
     public static int ndepth(long struct) { return memGetInt(struct + hwloc_group_attr_s.DEPTH); }
-    /** Unsafe version of {@link #kind}. */
+    /** Unsafe version of {@link #kind() kind}. */
     public static int nkind(long struct) { return memGetInt(struct + hwloc_group_attr_s.KIND); }
-    /** Unsafe version of {@link #subkind}. */
+    /** Unsafe version of {@link #subkind() subkind}. */
     public static int nsubkind(long struct) { return memGetInt(struct + hwloc_group_attr_s.SUBKIND); }
-    /** Unsafe version of {@link #dont_merge}. */
+    /** Unsafe version of {@link #dont_merge() dont_merge}. */
     public static boolean ndont_merge(long struct) { return memGetByte(struct + hwloc_group_attr_s.DONT_MERGE) != 0; }
 
     // -----------------------------------
@@ -171,17 +168,13 @@ public class hwloc_group_attr_s extends Struct<hwloc_group_attr_s> {
         }
 
         /** @return the value of the {@code depth} field. */
-        @NativeType("unsigned")
-        public int depth() { return hwloc_group_attr_s.ndepth(address()); }
+        public @NativeType("unsigned") int depth() { return hwloc_group_attr_s.ndepth(address()); }
         /** @return the value of the {@code kind} field. */
-        @NativeType("unsigned")
-        public int kind() { return hwloc_group_attr_s.nkind(address()); }
+        public @NativeType("unsigned") int kind() { return hwloc_group_attr_s.nkind(address()); }
         /** @return the value of the {@code subkind} field. */
-        @NativeType("unsigned")
-        public int subkind() { return hwloc_group_attr_s.nsubkind(address()); }
+        public @NativeType("unsigned") int subkind() { return hwloc_group_attr_s.nsubkind(address()); }
         /** @return the value of the {@code dont_merge} field. */
-        @NativeType("unsigned char")
-        public boolean dont_merge() { return hwloc_group_attr_s.ndont_merge(address()); }
+        public @NativeType("unsigned char") boolean dont_merge() { return hwloc_group_attr_s.ndont_merge(address()); }
 
     }
 

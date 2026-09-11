@@ -13,7 +13,6 @@ import org.lwjgl.*;
 import org.lwjgl.system.*;
 
 import static org.lwjgl.system.MemoryUtil.*;
-import static org.lwjgl.system.MemoryStack.*;
 
 /**
  * <pre>{@code
@@ -44,7 +43,7 @@ public class VkVideoEncodeRgbConversionCapabilitiesVALVE extends Struct<VkVideoE
         YCHROMAOFFSETS;
 
     static {
-        Layout layout = __struct(
+        var layout = __struct(
             __member(4),
             __member(POINTER_SIZE),
             __member(4),
@@ -80,30 +79,25 @@ public class VkVideoEncodeRgbConversionCapabilitiesVALVE extends Struct<VkVideoE
      * <p>The created instance holds a strong reference to the container object.</p>
      */
     public VkVideoEncodeRgbConversionCapabilitiesVALVE(ByteBuffer container) {
-        super(memAddress(container), __checkContainer(container, SIZEOF));
+        __checkContainer(container, SIZEOF);
+        super(memAddress(container), container);
     }
 
     @Override
     public int sizeof() { return SIZEOF; }
 
     /** @return the value of the {@code sType} field. */
-    @NativeType("VkStructureType")
-    public int sType() { return nsType(address()); }
+    public @NativeType("VkStructureType") int sType() { return nsType(address()); }
     /** @return the value of the {@code pNext} field. */
-    @NativeType("void *")
-    public long pNext() { return npNext(address()); }
+    public @NativeType("void *") long pNext() { return npNext(address()); }
     /** @return the value of the {@code rgbModels} field. */
-    @NativeType("VkVideoEncodeRgbModelConversionFlagsVALVE")
-    public int rgbModels() { return nrgbModels(address()); }
+    public @NativeType("VkVideoEncodeRgbModelConversionFlagsVALVE") int rgbModels() { return nrgbModels(address()); }
     /** @return the value of the {@code rgbRanges} field. */
-    @NativeType("VkVideoEncodeRgbRangeCompressionFlagsVALVE")
-    public int rgbRanges() { return nrgbRanges(address()); }
+    public @NativeType("VkVideoEncodeRgbRangeCompressionFlagsVALVE") int rgbRanges() { return nrgbRanges(address()); }
     /** @return the value of the {@code xChromaOffsets} field. */
-    @NativeType("VkVideoEncodeRgbChromaOffsetFlagsVALVE")
-    public int xChromaOffsets() { return nxChromaOffsets(address()); }
+    public @NativeType("VkVideoEncodeRgbChromaOffsetFlagsVALVE") int xChromaOffsets() { return nxChromaOffsets(address()); }
     /** @return the value of the {@code yChromaOffsets} field. */
-    @NativeType("VkVideoEncodeRgbChromaOffsetFlagsVALVE")
-    public int yChromaOffsets() { return nyChromaOffsets(address()); }
+    public @NativeType("VkVideoEncodeRgbChromaOffsetFlagsVALVE") int yChromaOffsets() { return nyChromaOffsets(address()); }
 
     /** Sets the specified value to the {@code sType} field. */
     public VkVideoEncodeRgbConversionCapabilitiesVALVE sType(@NativeType("VkStructureType") int value) { nsType(address(), value); return this; }
@@ -119,7 +113,6 @@ public class VkVideoEncodeRgbConversionCapabilitiesVALVE extends Struct<VkVideoE
     ) {
         sType(sType);
         pNext(pNext);
-
         return this;
     }
 
@@ -149,7 +142,7 @@ public class VkVideoEncodeRgbConversionCapabilitiesVALVE extends Struct<VkVideoE
 
     /** Returns a new {@code VkVideoEncodeRgbConversionCapabilitiesVALVE} instance allocated with {@link BufferUtils}. */
     public static VkVideoEncodeRgbConversionCapabilitiesVALVE create() {
-        ByteBuffer container = BufferUtils.createByteBuffer(SIZEOF);
+        var container = BufferUtils.createByteBuffer(SIZEOF);
         return new VkVideoEncodeRgbConversionCapabilitiesVALVE(memAddress(container), container);
     }
 
@@ -187,7 +180,7 @@ public class VkVideoEncodeRgbConversionCapabilitiesVALVE extends Struct<VkVideoE
      * @param capacity the buffer capacity
      */
     public static VkVideoEncodeRgbConversionCapabilitiesVALVE.Buffer create(int capacity) {
-        ByteBuffer container = __create(capacity, SIZEOF);
+        var container = __create(capacity, SIZEOF);
         return new Buffer(memAddress(container), container, -1, 0, capacity, capacity);
     }
 
@@ -246,17 +239,17 @@ public class VkVideoEncodeRgbConversionCapabilitiesVALVE extends Struct<VkVideoE
 
     // -----------------------------------
 
-    /** Unsafe version of {@link #sType}. */
+    /** Unsafe version of {@link #sType() sType}. */
     public static int nsType(long struct) { return memGetInt(struct + VkVideoEncodeRgbConversionCapabilitiesVALVE.STYPE); }
-    /** Unsafe version of {@link #pNext}. */
+    /** Unsafe version of {@link #pNext() pNext}. */
     public static long npNext(long struct) { return memGetAddress(struct + VkVideoEncodeRgbConversionCapabilitiesVALVE.PNEXT); }
-    /** Unsafe version of {@link #rgbModels}. */
+    /** Unsafe version of {@link #rgbModels() rgbModels}. */
     public static int nrgbModels(long struct) { return memGetInt(struct + VkVideoEncodeRgbConversionCapabilitiesVALVE.RGBMODELS); }
-    /** Unsafe version of {@link #rgbRanges}. */
+    /** Unsafe version of {@link #rgbRanges() rgbRanges}. */
     public static int nrgbRanges(long struct) { return memGetInt(struct + VkVideoEncodeRgbConversionCapabilitiesVALVE.RGBRANGES); }
-    /** Unsafe version of {@link #xChromaOffsets}. */
+    /** Unsafe version of {@link #xChromaOffsets() xChromaOffsets}. */
     public static int nxChromaOffsets(long struct) { return memGetInt(struct + VkVideoEncodeRgbConversionCapabilitiesVALVE.XCHROMAOFFSETS); }
-    /** Unsafe version of {@link #yChromaOffsets}. */
+    /** Unsafe version of {@link #yChromaOffsets() yChromaOffsets}. */
     public static int nyChromaOffsets(long struct) { return memGetInt(struct + VkVideoEncodeRgbConversionCapabilitiesVALVE.YCHROMAOFFSETS); }
 
     /** Unsafe version of {@link #sType(int) sType}. */
@@ -308,23 +301,17 @@ public class VkVideoEncodeRgbConversionCapabilitiesVALVE extends Struct<VkVideoE
         }
 
         /** @return the value of the {@code sType} field. */
-        @NativeType("VkStructureType")
-        public int sType() { return VkVideoEncodeRgbConversionCapabilitiesVALVE.nsType(address()); }
+        public @NativeType("VkStructureType") int sType() { return VkVideoEncodeRgbConversionCapabilitiesVALVE.nsType(address()); }
         /** @return the value of the {@code pNext} field. */
-        @NativeType("void *")
-        public long pNext() { return VkVideoEncodeRgbConversionCapabilitiesVALVE.npNext(address()); }
+        public @NativeType("void *") long pNext() { return VkVideoEncodeRgbConversionCapabilitiesVALVE.npNext(address()); }
         /** @return the value of the {@code rgbModels} field. */
-        @NativeType("VkVideoEncodeRgbModelConversionFlagsVALVE")
-        public int rgbModels() { return VkVideoEncodeRgbConversionCapabilitiesVALVE.nrgbModels(address()); }
+        public @NativeType("VkVideoEncodeRgbModelConversionFlagsVALVE") int rgbModels() { return VkVideoEncodeRgbConversionCapabilitiesVALVE.nrgbModels(address()); }
         /** @return the value of the {@code rgbRanges} field. */
-        @NativeType("VkVideoEncodeRgbRangeCompressionFlagsVALVE")
-        public int rgbRanges() { return VkVideoEncodeRgbConversionCapabilitiesVALVE.nrgbRanges(address()); }
+        public @NativeType("VkVideoEncodeRgbRangeCompressionFlagsVALVE") int rgbRanges() { return VkVideoEncodeRgbConversionCapabilitiesVALVE.nrgbRanges(address()); }
         /** @return the value of the {@code xChromaOffsets} field. */
-        @NativeType("VkVideoEncodeRgbChromaOffsetFlagsVALVE")
-        public int xChromaOffsets() { return VkVideoEncodeRgbConversionCapabilitiesVALVE.nxChromaOffsets(address()); }
+        public @NativeType("VkVideoEncodeRgbChromaOffsetFlagsVALVE") int xChromaOffsets() { return VkVideoEncodeRgbConversionCapabilitiesVALVE.nxChromaOffsets(address()); }
         /** @return the value of the {@code yChromaOffsets} field. */
-        @NativeType("VkVideoEncodeRgbChromaOffsetFlagsVALVE")
-        public int yChromaOffsets() { return VkVideoEncodeRgbConversionCapabilitiesVALVE.nyChromaOffsets(address()); }
+        public @NativeType("VkVideoEncodeRgbChromaOffsetFlagsVALVE") int yChromaOffsets() { return VkVideoEncodeRgbConversionCapabilitiesVALVE.nyChromaOffsets(address()); }
 
         /** Sets the specified value to the {@code sType} field. */
         public VkVideoEncodeRgbConversionCapabilitiesVALVE.Buffer sType(@NativeType("VkStructureType") int value) { VkVideoEncodeRgbConversionCapabilitiesVALVE.nsType(address(), value); return this; }

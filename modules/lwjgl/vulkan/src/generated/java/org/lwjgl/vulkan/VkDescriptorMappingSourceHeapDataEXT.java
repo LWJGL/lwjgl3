@@ -13,7 +13,6 @@ import org.lwjgl.*;
 import org.lwjgl.system.*;
 
 import static org.lwjgl.system.MemoryUtil.*;
-import static org.lwjgl.system.MemoryStack.*;
 
 /**
  * <pre>{@code
@@ -36,7 +35,7 @@ public class VkDescriptorMappingSourceHeapDataEXT extends Struct<VkDescriptorMap
         PUSHOFFSET;
 
     static {
-        Layout layout = __struct(
+        var layout = __struct(
             __member(4),
             __member(4)
         );
@@ -64,18 +63,17 @@ public class VkDescriptorMappingSourceHeapDataEXT extends Struct<VkDescriptorMap
      * <p>The created instance holds a strong reference to the container object.</p>
      */
     public VkDescriptorMappingSourceHeapDataEXT(ByteBuffer container) {
-        super(memAddress(container), __checkContainer(container, SIZEOF));
+        __checkContainer(container, SIZEOF);
+        super(memAddress(container), container);
     }
 
     @Override
     public int sizeof() { return SIZEOF; }
 
     /** @return the value of the {@code heapOffset} field. */
-    @NativeType("uint32_t")
-    public int heapOffset() { return nheapOffset(address()); }
+    public @NativeType("uint32_t") int heapOffset() { return nheapOffset(address()); }
     /** @return the value of the {@code pushOffset} field. */
-    @NativeType("uint32_t")
-    public int pushOffset() { return npushOffset(address()); }
+    public @NativeType("uint32_t") int pushOffset() { return npushOffset(address()); }
 
     /** Sets the specified value to the {@code heapOffset} field. */
     public VkDescriptorMappingSourceHeapDataEXT heapOffset(@NativeType("uint32_t") int value) { nheapOffset(address(), value); return this; }
@@ -89,7 +87,6 @@ public class VkDescriptorMappingSourceHeapDataEXT extends Struct<VkDescriptorMap
     ) {
         heapOffset(heapOffset);
         pushOffset(pushOffset);
-
         return this;
     }
 
@@ -119,7 +116,7 @@ public class VkDescriptorMappingSourceHeapDataEXT extends Struct<VkDescriptorMap
 
     /** Returns a new {@code VkDescriptorMappingSourceHeapDataEXT} instance allocated with {@link BufferUtils}. */
     public static VkDescriptorMappingSourceHeapDataEXT create() {
-        ByteBuffer container = BufferUtils.createByteBuffer(SIZEOF);
+        var container = BufferUtils.createByteBuffer(SIZEOF);
         return new VkDescriptorMappingSourceHeapDataEXT(memAddress(container), container);
     }
 
@@ -157,7 +154,7 @@ public class VkDescriptorMappingSourceHeapDataEXT extends Struct<VkDescriptorMap
      * @param capacity the buffer capacity
      */
     public static VkDescriptorMappingSourceHeapDataEXT.Buffer create(int capacity) {
-        ByteBuffer container = __create(capacity, SIZEOF);
+        var container = __create(capacity, SIZEOF);
         return new Buffer(memAddress(container), container, -1, 0, capacity, capacity);
     }
 
@@ -216,9 +213,9 @@ public class VkDescriptorMappingSourceHeapDataEXT extends Struct<VkDescriptorMap
 
     // -----------------------------------
 
-    /** Unsafe version of {@link #heapOffset}. */
+    /** Unsafe version of {@link #heapOffset() heapOffset}. */
     public static int nheapOffset(long struct) { return memGetInt(struct + VkDescriptorMappingSourceHeapDataEXT.HEAPOFFSET); }
-    /** Unsafe version of {@link #pushOffset}. */
+    /** Unsafe version of {@link #pushOffset() pushOffset}. */
     public static int npushOffset(long struct) { return memGetInt(struct + VkDescriptorMappingSourceHeapDataEXT.PUSHOFFSET); }
 
     /** Unsafe version of {@link #heapOffset(int) heapOffset}. */
@@ -270,11 +267,9 @@ public class VkDescriptorMappingSourceHeapDataEXT extends Struct<VkDescriptorMap
         }
 
         /** @return the value of the {@code heapOffset} field. */
-        @NativeType("uint32_t")
-        public int heapOffset() { return VkDescriptorMappingSourceHeapDataEXT.nheapOffset(address()); }
+        public @NativeType("uint32_t") int heapOffset() { return VkDescriptorMappingSourceHeapDataEXT.nheapOffset(address()); }
         /** @return the value of the {@code pushOffset} field. */
-        @NativeType("uint32_t")
-        public int pushOffset() { return VkDescriptorMappingSourceHeapDataEXT.npushOffset(address()); }
+        public @NativeType("uint32_t") int pushOffset() { return VkDescriptorMappingSourceHeapDataEXT.npushOffset(address()); }
 
         /** Sets the specified value to the {@code heapOffset} field. */
         public VkDescriptorMappingSourceHeapDataEXT.Buffer heapOffset(@NativeType("uint32_t") int value) { VkDescriptorMappingSourceHeapDataEXT.nheapOffset(address(), value); return this; }

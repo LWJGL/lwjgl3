@@ -14,7 +14,6 @@ import org.lwjgl.system.*;
 
 import static org.lwjgl.system.Checks.*;
 import static org.lwjgl.system.MemoryUtil.*;
-import static org.lwjgl.system.MemoryStack.*;
 
 /**
  * <pre>{@code
@@ -41,7 +40,7 @@ public class VkGeneratedCommandsShaderInfoEXT extends Struct<VkGeneratedCommands
         PSHADERS;
 
     static {
-        Layout layout = __struct(
+        var layout = __struct(
             __member(4),
             __member(POINTER_SIZE),
             __member(4),
@@ -73,24 +72,21 @@ public class VkGeneratedCommandsShaderInfoEXT extends Struct<VkGeneratedCommands
      * <p>The created instance holds a strong reference to the container object.</p>
      */
     public VkGeneratedCommandsShaderInfoEXT(ByteBuffer container) {
-        super(memAddress(container), __checkContainer(container, SIZEOF));
+        __checkContainer(container, SIZEOF);
+        super(memAddress(container), container);
     }
 
     @Override
     public int sizeof() { return SIZEOF; }
 
     /** @return the value of the {@code sType} field. */
-    @NativeType("VkStructureType")
-    public int sType() { return nsType(address()); }
+    public @NativeType("VkStructureType") int sType() { return nsType(address()); }
     /** @return the value of the {@code pNext} field. */
-    @NativeType("void *")
-    public long pNext() { return npNext(address()); }
+    public @NativeType("void *") long pNext() { return npNext(address()); }
     /** @return the value of the {@code shaderCount} field. */
-    @NativeType("uint32_t")
-    public int shaderCount() { return nshaderCount(address()); }
+    public @NativeType("uint32_t") int shaderCount() { return nshaderCount(address()); }
     /** @return a {@link LongBuffer} view of the data pointed to by the {@code pShaders} field. */
-    @NativeType("VkShaderEXT const *")
-    public LongBuffer pShaders() { return npShaders(address()); }
+    public @NativeType("VkShaderEXT const *") LongBuffer pShaders() { return npShaders(address()); }
 
     /** Sets the specified value to the {@code sType} field. */
     public VkGeneratedCommandsShaderInfoEXT sType(@NativeType("VkStructureType") int value) { nsType(address(), value); return this; }
@@ -110,7 +106,6 @@ public class VkGeneratedCommandsShaderInfoEXT extends Struct<VkGeneratedCommands
         sType(sType);
         pNext(pNext);
         pShaders(pShaders);
-
         return this;
     }
 
@@ -140,7 +135,7 @@ public class VkGeneratedCommandsShaderInfoEXT extends Struct<VkGeneratedCommands
 
     /** Returns a new {@code VkGeneratedCommandsShaderInfoEXT} instance allocated with {@link BufferUtils}. */
     public static VkGeneratedCommandsShaderInfoEXT create() {
-        ByteBuffer container = BufferUtils.createByteBuffer(SIZEOF);
+        var container = BufferUtils.createByteBuffer(SIZEOF);
         return new VkGeneratedCommandsShaderInfoEXT(memAddress(container), container);
     }
 
@@ -178,7 +173,7 @@ public class VkGeneratedCommandsShaderInfoEXT extends Struct<VkGeneratedCommands
      * @param capacity the buffer capacity
      */
     public static VkGeneratedCommandsShaderInfoEXT.Buffer create(int capacity) {
-        ByteBuffer container = __create(capacity, SIZEOF);
+        var container = __create(capacity, SIZEOF);
         return new Buffer(memAddress(container), container, -1, 0, capacity, capacity);
     }
 
@@ -237,11 +232,11 @@ public class VkGeneratedCommandsShaderInfoEXT extends Struct<VkGeneratedCommands
 
     // -----------------------------------
 
-    /** Unsafe version of {@link #sType}. */
+    /** Unsafe version of {@link #sType() sType}. */
     public static int nsType(long struct) { return memGetInt(struct + VkGeneratedCommandsShaderInfoEXT.STYPE); }
-    /** Unsafe version of {@link #pNext}. */
+    /** Unsafe version of {@link #pNext() pNext}. */
     public static long npNext(long struct) { return memGetAddress(struct + VkGeneratedCommandsShaderInfoEXT.PNEXT); }
-    /** Unsafe version of {@link #shaderCount}. */
+    /** Unsafe version of {@link #shaderCount() shaderCount}. */
     public static int nshaderCount(long struct) { return memGetInt(struct + VkGeneratedCommandsShaderInfoEXT.SHADERCOUNT); }
     /** Unsafe version of {@link #pShaders() pShaders}. */
     public static LongBuffer npShaders(long struct) { return memLongBuffer(memGetAddress(struct + VkGeneratedCommandsShaderInfoEXT.PSHADERS), nshaderCount(struct)); }
@@ -253,7 +248,10 @@ public class VkGeneratedCommandsShaderInfoEXT extends Struct<VkGeneratedCommands
     /** Sets the specified value to the {@code shaderCount} field of the specified {@code struct}. */
     public static void nshaderCount(long struct, int value) { memPutInt(struct + VkGeneratedCommandsShaderInfoEXT.SHADERCOUNT, value); }
     /** Unsafe version of {@link #pShaders(LongBuffer) pShaders}. */
-    public static void npShaders(long struct, LongBuffer value) { memPutAddress(struct + VkGeneratedCommandsShaderInfoEXT.PSHADERS, memAddress(value)); nshaderCount(struct, value.remaining()); }
+    public static void npShaders(long struct, LongBuffer value) {
+        memPutAddress(struct + VkGeneratedCommandsShaderInfoEXT.PSHADERS, memAddress(value));
+        nshaderCount(struct, value.remaining());
+    }
 
     /**
      * Validates pointer members that should not be {@code NULL}.
@@ -308,17 +306,13 @@ public class VkGeneratedCommandsShaderInfoEXT extends Struct<VkGeneratedCommands
         }
 
         /** @return the value of the {@code sType} field. */
-        @NativeType("VkStructureType")
-        public int sType() { return VkGeneratedCommandsShaderInfoEXT.nsType(address()); }
+        public @NativeType("VkStructureType") int sType() { return VkGeneratedCommandsShaderInfoEXT.nsType(address()); }
         /** @return the value of the {@code pNext} field. */
-        @NativeType("void *")
-        public long pNext() { return VkGeneratedCommandsShaderInfoEXT.npNext(address()); }
+        public @NativeType("void *") long pNext() { return VkGeneratedCommandsShaderInfoEXT.npNext(address()); }
         /** @return the value of the {@code shaderCount} field. */
-        @NativeType("uint32_t")
-        public int shaderCount() { return VkGeneratedCommandsShaderInfoEXT.nshaderCount(address()); }
+        public @NativeType("uint32_t") int shaderCount() { return VkGeneratedCommandsShaderInfoEXT.nshaderCount(address()); }
         /** @return a {@link LongBuffer} view of the data pointed to by the {@code pShaders} field. */
-        @NativeType("VkShaderEXT const *")
-        public LongBuffer pShaders() { return VkGeneratedCommandsShaderInfoEXT.npShaders(address()); }
+        public @NativeType("VkShaderEXT const *") LongBuffer pShaders() { return VkGeneratedCommandsShaderInfoEXT.npShaders(address()); }
 
         /** Sets the specified value to the {@code sType} field. */
         public VkGeneratedCommandsShaderInfoEXT.Buffer sType(@NativeType("VkStructureType") int value) { VkGeneratedCommandsShaderInfoEXT.nsType(address(), value); return this; }

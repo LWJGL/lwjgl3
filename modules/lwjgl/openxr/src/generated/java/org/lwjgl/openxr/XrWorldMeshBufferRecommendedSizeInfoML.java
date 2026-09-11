@@ -13,7 +13,6 @@ import org.lwjgl.*;
 import org.lwjgl.system.*;
 
 import static org.lwjgl.system.MemoryUtil.*;
-import static org.lwjgl.system.MemoryStack.*;
 
 /**
  * <pre>{@code
@@ -38,7 +37,7 @@ public class XrWorldMeshBufferRecommendedSizeInfoML extends Struct<XrWorldMeshBu
         MAXBLOCKCOUNT;
 
     static {
-        Layout layout = __struct(
+        var layout = __struct(
             __member(4),
             __member(POINTER_SIZE),
             __member(4)
@@ -68,21 +67,19 @@ public class XrWorldMeshBufferRecommendedSizeInfoML extends Struct<XrWorldMeshBu
      * <p>The created instance holds a strong reference to the container object.</p>
      */
     public XrWorldMeshBufferRecommendedSizeInfoML(ByteBuffer container) {
-        super(memAddress(container), __checkContainer(container, SIZEOF));
+        __checkContainer(container, SIZEOF);
+        super(memAddress(container), container);
     }
 
     @Override
     public int sizeof() { return SIZEOF; }
 
     /** @return the value of the {@code type} field. */
-    @NativeType("XrStructureType")
-    public int type() { return ntype(address()); }
+    public @NativeType("XrStructureType") int type() { return ntype(address()); }
     /** @return the value of the {@code next} field. */
-    @NativeType("void const *")
-    public long next() { return nnext(address()); }
+    public @NativeType("void const *") long next() { return nnext(address()); }
     /** @return the value of the {@code maxBlockCount} field. */
-    @NativeType("uint32_t")
-    public int maxBlockCount() { return nmaxBlockCount(address()); }
+    public @NativeType("uint32_t") int maxBlockCount() { return nmaxBlockCount(address()); }
 
     /** Sets the specified value to the {@code type} field. */
     public XrWorldMeshBufferRecommendedSizeInfoML type(@NativeType("XrStructureType") int value) { ntype(address(), value); return this; }
@@ -102,7 +99,6 @@ public class XrWorldMeshBufferRecommendedSizeInfoML extends Struct<XrWorldMeshBu
         type(type);
         next(next);
         maxBlockCount(maxBlockCount);
-
         return this;
     }
 
@@ -132,7 +128,7 @@ public class XrWorldMeshBufferRecommendedSizeInfoML extends Struct<XrWorldMeshBu
 
     /** Returns a new {@code XrWorldMeshBufferRecommendedSizeInfoML} instance allocated with {@link BufferUtils}. */
     public static XrWorldMeshBufferRecommendedSizeInfoML create() {
-        ByteBuffer container = BufferUtils.createByteBuffer(SIZEOF);
+        var container = BufferUtils.createByteBuffer(SIZEOF);
         return new XrWorldMeshBufferRecommendedSizeInfoML(memAddress(container), container);
     }
 
@@ -170,7 +166,7 @@ public class XrWorldMeshBufferRecommendedSizeInfoML extends Struct<XrWorldMeshBu
      * @param capacity the buffer capacity
      */
     public static XrWorldMeshBufferRecommendedSizeInfoML.Buffer create(int capacity) {
-        ByteBuffer container = __create(capacity, SIZEOF);
+        var container = __create(capacity, SIZEOF);
         return new Buffer(memAddress(container), container, -1, 0, capacity, capacity);
     }
 
@@ -229,11 +225,11 @@ public class XrWorldMeshBufferRecommendedSizeInfoML extends Struct<XrWorldMeshBu
 
     // -----------------------------------
 
-    /** Unsafe version of {@link #type}. */
+    /** Unsafe version of {@link #type() type}. */
     public static int ntype(long struct) { return memGetInt(struct + XrWorldMeshBufferRecommendedSizeInfoML.TYPE); }
-    /** Unsafe version of {@link #next}. */
+    /** Unsafe version of {@link #next() next}. */
     public static long nnext(long struct) { return memGetAddress(struct + XrWorldMeshBufferRecommendedSizeInfoML.NEXT); }
-    /** Unsafe version of {@link #maxBlockCount}. */
+    /** Unsafe version of {@link #maxBlockCount() maxBlockCount}. */
     public static int nmaxBlockCount(long struct) { return memGetInt(struct + XrWorldMeshBufferRecommendedSizeInfoML.MAXBLOCKCOUNT); }
 
     /** Unsafe version of {@link #type(int) type}. */
@@ -287,14 +283,11 @@ public class XrWorldMeshBufferRecommendedSizeInfoML extends Struct<XrWorldMeshBu
         }
 
         /** @return the value of the {@code type} field. */
-        @NativeType("XrStructureType")
-        public int type() { return XrWorldMeshBufferRecommendedSizeInfoML.ntype(address()); }
+        public @NativeType("XrStructureType") int type() { return XrWorldMeshBufferRecommendedSizeInfoML.ntype(address()); }
         /** @return the value of the {@code next} field. */
-        @NativeType("void const *")
-        public long next() { return XrWorldMeshBufferRecommendedSizeInfoML.nnext(address()); }
+        public @NativeType("void const *") long next() { return XrWorldMeshBufferRecommendedSizeInfoML.nnext(address()); }
         /** @return the value of the {@code maxBlockCount} field. */
-        @NativeType("uint32_t")
-        public int maxBlockCount() { return XrWorldMeshBufferRecommendedSizeInfoML.nmaxBlockCount(address()); }
+        public @NativeType("uint32_t") int maxBlockCount() { return XrWorldMeshBufferRecommendedSizeInfoML.nmaxBlockCount(address()); }
 
         /** Sets the specified value to the {@code type} field. */
         public XrWorldMeshBufferRecommendedSizeInfoML.Buffer type(@NativeType("XrStructureType") int value) { XrWorldMeshBufferRecommendedSizeInfoML.ntype(address(), value); return this; }

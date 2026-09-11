@@ -13,7 +13,6 @@ import org.lwjgl.*;
 import org.lwjgl.system.*;
 
 import static org.lwjgl.system.MemoryUtil.*;
-import static org.lwjgl.system.MemoryStack.*;
 
 /**
  * <pre><code>
@@ -99,7 +98,7 @@ public class hwloc_obj extends Struct<hwloc_obj> implements NativeResource {
     static {
         hwloc_infos_s.createSafe(NULL);
 
-        Layout layout = __struct(
+        var layout = __struct(
             __member(4),
             __member(POINTER_SIZE),
             __member(4),
@@ -187,113 +186,81 @@ public class hwloc_obj extends Struct<hwloc_obj> implements NativeResource {
      * <p>The created instance holds a strong reference to the container object.</p>
      */
     public hwloc_obj(ByteBuffer container) {
-        super(memAddress(container), __checkContainer(container, SIZEOF));
+        __checkContainer(container, SIZEOF);
+        super(memAddress(container), container);
     }
 
     @Override
     public int sizeof() { return SIZEOF; }
 
     /** @return the value of the {@code type} field. */
-    @NativeType("hwloc_obj_type_t")
-    public int type() { return ntype(address()); }
+    public @NativeType("hwloc_obj_type_t") int type() { return ntype(address()); }
     /** @return a {@link ByteBuffer} view of the null-terminated string pointed to by the {@code subtype} field. */
-    @NativeType("char *")
-    public ByteBuffer subtype() { return nsubtype(address()); }
+    public @NativeType("char *") ByteBuffer subtype() { return nsubtype(address()); }
     /** @return the null-terminated string pointed to by the {@code subtype} field. */
-    @NativeType("char *")
-    public String subtypeString() { return nsubtypeString(address()); }
+    public @NativeType("char *") String subtypeString() { return nsubtypeString(address()); }
     /** @return the value of the {@code os_index} field. */
-    @NativeType("unsigned")
-    public int os_index() { return nos_index(address()); }
+    public @NativeType("unsigned") int os_index() { return nos_index(address()); }
     /** @return a {@link ByteBuffer} view of the null-terminated string pointed to by the {@code name} field. */
-    @NativeType("char *")
-    public @Nullable ByteBuffer name() { return nname(address()); }
+    public @Nullable @NativeType("char *") ByteBuffer name() { return nname(address()); }
     /** @return the null-terminated string pointed to by the {@code name} field. */
-    @NativeType("char *")
-    public @Nullable String nameString() { return nnameString(address()); }
+    public @Nullable @NativeType("char *") String nameString() { return nnameString(address()); }
     /** @return the value of the {@code total_memory} field. */
-    @NativeType("hwloc_uint64_t")
-    public long total_memory() { return ntotal_memory(address()); }
+    public @NativeType("hwloc_uint64_t") long total_memory() { return ntotal_memory(address()); }
     /** @return a {@link hwloc_obj_attr_u} view of the struct pointed to by the {@code attr} field. */
-    @NativeType("struct hwloc_obj_attr_u *")
-    public hwloc_obj_attr_u attr() { return nattr(address()); }
+    public @NativeType("struct hwloc_obj_attr_u *") hwloc_obj_attr_u attr() { return nattr(address()); }
     /** @return the value of the {@code depth} field. */
     public int depth() { return ndepth(address()); }
     /** @return the value of the {@code logical_index} field. */
-    @NativeType("unsigned")
-    public int logical_index() { return nlogical_index(address()); }
+    public @NativeType("unsigned") int logical_index() { return nlogical_index(address()); }
     /** @return a {@link hwloc_obj} view of the struct pointed to by the {@code next_cousin} field. */
-    @NativeType("struct hwloc_obj *")
-    public @Nullable hwloc_obj next_cousin() { return nnext_cousin(address()); }
+    public @Nullable @NativeType("struct hwloc_obj *") hwloc_obj next_cousin() { return nnext_cousin(address()); }
     /** @return a {@link hwloc_obj} view of the struct pointed to by the {@code prev_cousin} field. */
-    @NativeType("struct hwloc_obj *")
-    public @Nullable hwloc_obj prev_cousin() { return nprev_cousin(address()); }
+    public @Nullable @NativeType("struct hwloc_obj *") hwloc_obj prev_cousin() { return nprev_cousin(address()); }
     /** @return a {@link hwloc_obj} view of the struct pointed to by the {@code parent} field. */
-    @NativeType("struct hwloc_obj *")
-    public @Nullable hwloc_obj parent() { return nparent(address()); }
+    public @Nullable @NativeType("struct hwloc_obj *") hwloc_obj parent() { return nparent(address()); }
     /** @return the value of the {@code sibling_rank} field. */
-    @NativeType("unsigned")
-    public int sibling_rank() { return nsibling_rank(address()); }
+    public @NativeType("unsigned") int sibling_rank() { return nsibling_rank(address()); }
     /** @return a {@link hwloc_obj} view of the struct pointed to by the {@code next_sibling} field. */
-    @NativeType("struct hwloc_obj *")
-    public @Nullable hwloc_obj next_sibling() { return nnext_sibling(address()); }
+    public @Nullable @NativeType("struct hwloc_obj *") hwloc_obj next_sibling() { return nnext_sibling(address()); }
     /** @return a {@link hwloc_obj} view of the struct pointed to by the {@code prev_sibling} field. */
-    @NativeType("struct hwloc_obj *")
-    public @Nullable hwloc_obj prev_sibling() { return nprev_sibling(address()); }
+    public @Nullable @NativeType("struct hwloc_obj *") hwloc_obj prev_sibling() { return nprev_sibling(address()); }
     /** @return the value of the {@code arity} field. */
-    @NativeType("unsigned")
-    public int arity() { return narity(address()); }
+    public @NativeType("unsigned") int arity() { return narity(address()); }
     /** @return a {@link PointerBuffer} view of the data pointed to by the {@code children} field. */
-    @NativeType("struct hwloc_obj **")
-    public @Nullable PointerBuffer children() { return nchildren(address()); }
+    public @Nullable @NativeType("struct hwloc_obj **") PointerBuffer children() { return nchildren(address()); }
     /** @return a {@link hwloc_obj} view of the struct pointed to by the {@code first_child} field. */
-    @NativeType("struct hwloc_obj *")
-    public @Nullable hwloc_obj first_child() { return nfirst_child(address()); }
+    public @Nullable @NativeType("struct hwloc_obj *") hwloc_obj first_child() { return nfirst_child(address()); }
     /** @return a {@link hwloc_obj} view of the struct pointed to by the {@code last_child} field. */
-    @NativeType("struct hwloc_obj *")
-    public @Nullable hwloc_obj last_child() { return nlast_child(address()); }
+    public @Nullable @NativeType("struct hwloc_obj *") hwloc_obj last_child() { return nlast_child(address()); }
     /** @return the value of the {@code symmetric_subtree} field. */
-    @NativeType("int")
-    public boolean symmetric_subtree() { return nsymmetric_subtree(address()) != 0; }
+    public @NativeType("int") boolean symmetric_subtree() { return nsymmetric_subtree(address()) != 0; }
     /** @return the value of the {@code memory_arity} field. */
-    @NativeType("unsigned")
-    public int memory_arity() { return nmemory_arity(address()); }
+    public @NativeType("unsigned") int memory_arity() { return nmemory_arity(address()); }
     /** @return a {@link hwloc_obj} view of the struct pointed to by the {@code memory_first_child} field. */
-    @NativeType("struct hwloc_obj *")
-    public @Nullable hwloc_obj memory_first_child() { return nmemory_first_child(address()); }
+    public @Nullable @NativeType("struct hwloc_obj *") hwloc_obj memory_first_child() { return nmemory_first_child(address()); }
     /** @return the value of the {@code io_arity} field. */
-    @NativeType("unsigned")
-    public int io_arity() { return nio_arity(address()); }
+    public @NativeType("unsigned") int io_arity() { return nio_arity(address()); }
     /** @return a {@link hwloc_obj} view of the struct pointed to by the {@code io_first_child} field. */
-    @NativeType("struct hwloc_obj *")
-    public @Nullable hwloc_obj io_first_child() { return nio_first_child(address()); }
+    public @Nullable @NativeType("struct hwloc_obj *") hwloc_obj io_first_child() { return nio_first_child(address()); }
     /** @return the value of the {@code misc_arity} field. */
-    @NativeType("unsigned")
-    public int misc_arity() { return nmisc_arity(address()); }
+    public @NativeType("unsigned") int misc_arity() { return nmisc_arity(address()); }
     /** @return a {@link hwloc_obj} view of the struct pointed to by the {@code misc_first_child} field. */
-    @NativeType("struct hwloc_obj *")
-    public @Nullable hwloc_obj misc_first_child() { return nmisc_first_child(address()); }
+    public @Nullable @NativeType("struct hwloc_obj *") hwloc_obj misc_first_child() { return nmisc_first_child(address()); }
     /** @return the value of the {@code cpuset} field. */
-    @NativeType("hwloc_cpuset_t")
-    public long cpuset() { return ncpuset(address()); }
+    public @NativeType("hwloc_cpuset_t") long cpuset() { return ncpuset(address()); }
     /** @return the value of the {@code complete_cpuset} field. */
-    @NativeType("hwloc_cpuset_t")
-    public long complete_cpuset() { return ncomplete_cpuset(address()); }
+    public @NativeType("hwloc_cpuset_t") long complete_cpuset() { return ncomplete_cpuset(address()); }
     /** @return the value of the {@code nodeset} field. */
-    @NativeType("hwloc_nodeset_t")
-    public long nodeset() { return nnodeset(address()); }
+    public @NativeType("hwloc_nodeset_t") long nodeset() { return nnodeset(address()); }
     /** @return the value of the {@code complete_nodeset} field. */
-    @NativeType("hwloc_nodeset_t")
-    public long complete_nodeset() { return ncomplete_nodeset(address()); }
+    public @NativeType("hwloc_nodeset_t") long complete_nodeset() { return ncomplete_nodeset(address()); }
     /** @return a {@link hwloc_infos_s} view of the {@code infos} field. */
-    @NativeType("struct hwloc_infos_s")
-    public hwloc_infos_s infos() { return ninfos(address()); }
+    public @NativeType("struct hwloc_infos_s") hwloc_infos_s infos() { return ninfos(address()); }
     /** @return the value of the {@code userdata} field. */
-    @NativeType("void *")
-    public long userdata() { return nuserdata(address()); }
+    public @NativeType("void *") long userdata() { return nuserdata(address()); }
     /** @return the value of the {@code gp_index} field. */
-    @NativeType("hwloc_uint64_t")
-    public long gp_index() { return ngp_index(address()); }
+    public @NativeType("hwloc_uint64_t") long gp_index() { return ngp_index(address()); }
 
     /** Sets the specified value to the {@code userdata} field. */
     public hwloc_obj userdata(@NativeType("void *") long value) { nuserdata(address(), value); return this; }
@@ -324,7 +291,7 @@ public class hwloc_obj extends Struct<hwloc_obj> implements NativeResource {
 
     /** Returns a new {@code hwloc_obj} instance allocated with {@link BufferUtils}. */
     public static hwloc_obj create() {
-        ByteBuffer container = BufferUtils.createByteBuffer(SIZEOF);
+        var container = BufferUtils.createByteBuffer(SIZEOF);
         return new hwloc_obj(memAddress(container), container);
     }
 
@@ -362,7 +329,7 @@ public class hwloc_obj extends Struct<hwloc_obj> implements NativeResource {
      * @param capacity the buffer capacity
      */
     public static hwloc_obj.Buffer create(int capacity) {
-        ByteBuffer container = __create(capacity, SIZEOF);
+        var container = __create(capacity, SIZEOF);
         return new Buffer(memAddress(container), container, -1, 0, capacity, capacity);
     }
 
@@ -421,73 +388,73 @@ public class hwloc_obj extends Struct<hwloc_obj> implements NativeResource {
 
     // -----------------------------------
 
-    /** Unsafe version of {@link #type}. */
+    /** Unsafe version of {@link #type() type}. */
     public static int ntype(long struct) { return memGetInt(struct + hwloc_obj.TYPE); }
-    /** Unsafe version of {@link #subtype}. */
+    /** Unsafe version of {@link #subtype() subtype}. */
     public static ByteBuffer nsubtype(long struct) { return memByteBufferNT1(memGetAddress(struct + hwloc_obj.SUBTYPE)); }
-    /** Unsafe version of {@link #subtypeString}. */
+    /** Unsafe version of {@link #subtypeString() subtypeString}. */
     public static String nsubtypeString(long struct) { return memASCII(memGetAddress(struct + hwloc_obj.SUBTYPE)); }
-    /** Unsafe version of {@link #os_index}. */
+    /** Unsafe version of {@link #os_index() os_index}. */
     public static int nos_index(long struct) { return memGetInt(struct + hwloc_obj.OS_INDEX); }
-    /** Unsafe version of {@link #name}. */
+    /** Unsafe version of {@link #name() name}. */
     public static @Nullable ByteBuffer nname(long struct) { return memByteBufferNT1Safe(memGetAddress(struct + hwloc_obj.NAME)); }
-    /** Unsafe version of {@link #nameString}. */
+    /** Unsafe version of {@link #nameString() nameString}. */
     public static @Nullable String nnameString(long struct) { return memASCIISafe(memGetAddress(struct + hwloc_obj.NAME)); }
-    /** Unsafe version of {@link #total_memory}. */
+    /** Unsafe version of {@link #total_memory() total_memory}. */
     public static long ntotal_memory(long struct) { return memGetLong(struct + hwloc_obj.TOTAL_MEMORY); }
-    /** Unsafe version of {@link #attr}. */
+    /** Unsafe version of {@link #attr() attr}. */
     public static hwloc_obj_attr_u nattr(long struct) { return hwloc_obj_attr_u.create(memGetAddress(struct + hwloc_obj.ATTR)); }
-    /** Unsafe version of {@link #depth}. */
+    /** Unsafe version of {@link #depth() depth}. */
     public static int ndepth(long struct) { return memGetInt(struct + hwloc_obj.DEPTH); }
-    /** Unsafe version of {@link #logical_index}. */
+    /** Unsafe version of {@link #logical_index() logical_index}. */
     public static int nlogical_index(long struct) { return memGetInt(struct + hwloc_obj.LOGICAL_INDEX); }
-    /** Unsafe version of {@link #next_cousin}. */
+    /** Unsafe version of {@link #next_cousin() next_cousin}. */
     public static @Nullable hwloc_obj nnext_cousin(long struct) { return hwloc_obj.createSafe(memGetAddress(struct + hwloc_obj.NEXT_COUSIN)); }
-    /** Unsafe version of {@link #prev_cousin}. */
+    /** Unsafe version of {@link #prev_cousin() prev_cousin}. */
     public static @Nullable hwloc_obj nprev_cousin(long struct) { return hwloc_obj.createSafe(memGetAddress(struct + hwloc_obj.PREV_COUSIN)); }
-    /** Unsafe version of {@link #parent}. */
+    /** Unsafe version of {@link #parent() parent}. */
     public static @Nullable hwloc_obj nparent(long struct) { return hwloc_obj.createSafe(memGetAddress(struct + hwloc_obj.PARENT)); }
-    /** Unsafe version of {@link #sibling_rank}. */
+    /** Unsafe version of {@link #sibling_rank() sibling_rank}. */
     public static int nsibling_rank(long struct) { return memGetInt(struct + hwloc_obj.SIBLING_RANK); }
-    /** Unsafe version of {@link #next_sibling}. */
+    /** Unsafe version of {@link #next_sibling() next_sibling}. */
     public static @Nullable hwloc_obj nnext_sibling(long struct) { return hwloc_obj.createSafe(memGetAddress(struct + hwloc_obj.NEXT_SIBLING)); }
-    /** Unsafe version of {@link #prev_sibling}. */
+    /** Unsafe version of {@link #prev_sibling() prev_sibling}. */
     public static @Nullable hwloc_obj nprev_sibling(long struct) { return hwloc_obj.createSafe(memGetAddress(struct + hwloc_obj.PREV_SIBLING)); }
-    /** Unsafe version of {@link #arity}. */
+    /** Unsafe version of {@link #arity() arity}. */
     public static int narity(long struct) { return memGetInt(struct + hwloc_obj.ARITY); }
     /** Unsafe version of {@link #children() children}. */
     public static @Nullable PointerBuffer nchildren(long struct) { return memPointerBufferSafe(memGetAddress(struct + hwloc_obj.CHILDREN), narity(struct)); }
-    /** Unsafe version of {@link #first_child}. */
+    /** Unsafe version of {@link #first_child() first_child}. */
     public static @Nullable hwloc_obj nfirst_child(long struct) { return hwloc_obj.createSafe(memGetAddress(struct + hwloc_obj.FIRST_CHILD)); }
-    /** Unsafe version of {@link #last_child}. */
+    /** Unsafe version of {@link #last_child() last_child}. */
     public static @Nullable hwloc_obj nlast_child(long struct) { return hwloc_obj.createSafe(memGetAddress(struct + hwloc_obj.LAST_CHILD)); }
-    /** Unsafe version of {@link #symmetric_subtree}. */
+    /** Unsafe version of {@link #symmetric_subtree() symmetric_subtree}. */
     public static int nsymmetric_subtree(long struct) { return memGetInt(struct + hwloc_obj.SYMMETRIC_SUBTREE); }
-    /** Unsafe version of {@link #memory_arity}. */
+    /** Unsafe version of {@link #memory_arity() memory_arity}. */
     public static int nmemory_arity(long struct) { return memGetInt(struct + hwloc_obj.MEMORY_ARITY); }
-    /** Unsafe version of {@link #memory_first_child}. */
+    /** Unsafe version of {@link #memory_first_child() memory_first_child}. */
     public static @Nullable hwloc_obj nmemory_first_child(long struct) { return hwloc_obj.createSafe(memGetAddress(struct + hwloc_obj.MEMORY_FIRST_CHILD)); }
-    /** Unsafe version of {@link #io_arity}. */
+    /** Unsafe version of {@link #io_arity() io_arity}. */
     public static int nio_arity(long struct) { return memGetInt(struct + hwloc_obj.IO_ARITY); }
-    /** Unsafe version of {@link #io_first_child}. */
+    /** Unsafe version of {@link #io_first_child() io_first_child}. */
     public static @Nullable hwloc_obj nio_first_child(long struct) { return hwloc_obj.createSafe(memGetAddress(struct + hwloc_obj.IO_FIRST_CHILD)); }
-    /** Unsafe version of {@link #misc_arity}. */
+    /** Unsafe version of {@link #misc_arity() misc_arity}. */
     public static int nmisc_arity(long struct) { return memGetInt(struct + hwloc_obj.MISC_ARITY); }
-    /** Unsafe version of {@link #misc_first_child}. */
+    /** Unsafe version of {@link #misc_first_child() misc_first_child}. */
     public static @Nullable hwloc_obj nmisc_first_child(long struct) { return hwloc_obj.createSafe(memGetAddress(struct + hwloc_obj.MISC_FIRST_CHILD)); }
-    /** Unsafe version of {@link #cpuset}. */
+    /** Unsafe version of {@link #cpuset() cpuset}. */
     public static long ncpuset(long struct) { return memGetAddress(struct + hwloc_obj.CPUSET); }
-    /** Unsafe version of {@link #complete_cpuset}. */
+    /** Unsafe version of {@link #complete_cpuset() complete_cpuset}. */
     public static long ncomplete_cpuset(long struct) { return memGetAddress(struct + hwloc_obj.COMPLETE_CPUSET); }
-    /** Unsafe version of {@link #nodeset}. */
+    /** Unsafe version of {@link #nodeset() nodeset}. */
     public static long nnodeset(long struct) { return memGetAddress(struct + hwloc_obj.NODESET); }
-    /** Unsafe version of {@link #complete_nodeset}. */
+    /** Unsafe version of {@link #complete_nodeset() complete_nodeset}. */
     public static long ncomplete_nodeset(long struct) { return memGetAddress(struct + hwloc_obj.COMPLETE_NODESET); }
-    /** Unsafe version of {@link #infos}. */
+    /** Unsafe version of {@link #infos() infos}. */
     public static hwloc_infos_s ninfos(long struct) { return hwloc_infos_s.create(struct + hwloc_obj.INFOS); }
-    /** Unsafe version of {@link #userdata}. */
+    /** Unsafe version of {@link #userdata() userdata}. */
     public static long nuserdata(long struct) { return memGetAddress(struct + hwloc_obj.USERDATA); }
-    /** Unsafe version of {@link #gp_index}. */
+    /** Unsafe version of {@link #gp_index() gp_index}. */
     public static long ngp_index(long struct) { return memGetLong(struct + hwloc_obj.GP_INDEX); }
 
     /** Unsafe version of {@link #userdata(long) userdata}. */
@@ -537,106 +504,73 @@ public class hwloc_obj extends Struct<hwloc_obj> implements NativeResource {
         }
 
         /** @return the value of the {@code type} field. */
-        @NativeType("hwloc_obj_type_t")
-        public int type() { return hwloc_obj.ntype(address()); }
+        public @NativeType("hwloc_obj_type_t") int type() { return hwloc_obj.ntype(address()); }
         /** @return a {@link ByteBuffer} view of the null-terminated string pointed to by the {@code subtype} field. */
-        @NativeType("char *")
-        public ByteBuffer subtype() { return hwloc_obj.nsubtype(address()); }
+        public @NativeType("char *") ByteBuffer subtype() { return hwloc_obj.nsubtype(address()); }
         /** @return the null-terminated string pointed to by the {@code subtype} field. */
-        @NativeType("char *")
-        public String subtypeString() { return hwloc_obj.nsubtypeString(address()); }
+        public @NativeType("char *") String subtypeString() { return hwloc_obj.nsubtypeString(address()); }
         /** @return the value of the {@code os_index} field. */
-        @NativeType("unsigned")
-        public int os_index() { return hwloc_obj.nos_index(address()); }
+        public @NativeType("unsigned") int os_index() { return hwloc_obj.nos_index(address()); }
         /** @return a {@link ByteBuffer} view of the null-terminated string pointed to by the {@code name} field. */
-        @NativeType("char *")
-        public @Nullable ByteBuffer name() { return hwloc_obj.nname(address()); }
+        public @Nullable @NativeType("char *") ByteBuffer name() { return hwloc_obj.nname(address()); }
         /** @return the null-terminated string pointed to by the {@code name} field. */
-        @NativeType("char *")
-        public @Nullable String nameString() { return hwloc_obj.nnameString(address()); }
+        public @Nullable @NativeType("char *") String nameString() { return hwloc_obj.nnameString(address()); }
         /** @return the value of the {@code total_memory} field. */
-        @NativeType("hwloc_uint64_t")
-        public long total_memory() { return hwloc_obj.ntotal_memory(address()); }
+        public @NativeType("hwloc_uint64_t") long total_memory() { return hwloc_obj.ntotal_memory(address()); }
         /** @return a {@link hwloc_obj_attr_u} view of the struct pointed to by the {@code attr} field. */
-        @NativeType("struct hwloc_obj_attr_u *")
-        public hwloc_obj_attr_u attr() { return hwloc_obj.nattr(address()); }
+        public @NativeType("struct hwloc_obj_attr_u *") hwloc_obj_attr_u attr() { return hwloc_obj.nattr(address()); }
         /** @return the value of the {@code depth} field. */
         public int depth() { return hwloc_obj.ndepth(address()); }
         /** @return the value of the {@code logical_index} field. */
-        @NativeType("unsigned")
-        public int logical_index() { return hwloc_obj.nlogical_index(address()); }
+        public @NativeType("unsigned") int logical_index() { return hwloc_obj.nlogical_index(address()); }
         /** @return a {@link hwloc_obj} view of the struct pointed to by the {@code next_cousin} field. */
-        @NativeType("struct hwloc_obj *")
-        public @Nullable hwloc_obj next_cousin() { return hwloc_obj.nnext_cousin(address()); }
+        public @Nullable @NativeType("struct hwloc_obj *") hwloc_obj next_cousin() { return hwloc_obj.nnext_cousin(address()); }
         /** @return a {@link hwloc_obj} view of the struct pointed to by the {@code prev_cousin} field. */
-        @NativeType("struct hwloc_obj *")
-        public @Nullable hwloc_obj prev_cousin() { return hwloc_obj.nprev_cousin(address()); }
+        public @Nullable @NativeType("struct hwloc_obj *") hwloc_obj prev_cousin() { return hwloc_obj.nprev_cousin(address()); }
         /** @return a {@link hwloc_obj} view of the struct pointed to by the {@code parent} field. */
-        @NativeType("struct hwloc_obj *")
-        public @Nullable hwloc_obj parent() { return hwloc_obj.nparent(address()); }
+        public @Nullable @NativeType("struct hwloc_obj *") hwloc_obj parent() { return hwloc_obj.nparent(address()); }
         /** @return the value of the {@code sibling_rank} field. */
-        @NativeType("unsigned")
-        public int sibling_rank() { return hwloc_obj.nsibling_rank(address()); }
+        public @NativeType("unsigned") int sibling_rank() { return hwloc_obj.nsibling_rank(address()); }
         /** @return a {@link hwloc_obj} view of the struct pointed to by the {@code next_sibling} field. */
-        @NativeType("struct hwloc_obj *")
-        public @Nullable hwloc_obj next_sibling() { return hwloc_obj.nnext_sibling(address()); }
+        public @Nullable @NativeType("struct hwloc_obj *") hwloc_obj next_sibling() { return hwloc_obj.nnext_sibling(address()); }
         /** @return a {@link hwloc_obj} view of the struct pointed to by the {@code prev_sibling} field. */
-        @NativeType("struct hwloc_obj *")
-        public @Nullable hwloc_obj prev_sibling() { return hwloc_obj.nprev_sibling(address()); }
+        public @Nullable @NativeType("struct hwloc_obj *") hwloc_obj prev_sibling() { return hwloc_obj.nprev_sibling(address()); }
         /** @return the value of the {@code arity} field. */
-        @NativeType("unsigned")
-        public int arity() { return hwloc_obj.narity(address()); }
+        public @NativeType("unsigned") int arity() { return hwloc_obj.narity(address()); }
         /** @return a {@link PointerBuffer} view of the data pointed to by the {@code children} field. */
-        @NativeType("struct hwloc_obj **")
-        public @Nullable PointerBuffer children() { return hwloc_obj.nchildren(address()); }
+        public @Nullable @NativeType("struct hwloc_obj **") PointerBuffer children() { return hwloc_obj.nchildren(address()); }
         /** @return a {@link hwloc_obj} view of the struct pointed to by the {@code first_child} field. */
-        @NativeType("struct hwloc_obj *")
-        public @Nullable hwloc_obj first_child() { return hwloc_obj.nfirst_child(address()); }
+        public @Nullable @NativeType("struct hwloc_obj *") hwloc_obj first_child() { return hwloc_obj.nfirst_child(address()); }
         /** @return a {@link hwloc_obj} view of the struct pointed to by the {@code last_child} field. */
-        @NativeType("struct hwloc_obj *")
-        public @Nullable hwloc_obj last_child() { return hwloc_obj.nlast_child(address()); }
+        public @Nullable @NativeType("struct hwloc_obj *") hwloc_obj last_child() { return hwloc_obj.nlast_child(address()); }
         /** @return the value of the {@code symmetric_subtree} field. */
-        @NativeType("int")
-        public boolean symmetric_subtree() { return hwloc_obj.nsymmetric_subtree(address()) != 0; }
+        public @NativeType("int") boolean symmetric_subtree() { return hwloc_obj.nsymmetric_subtree(address()) != 0; }
         /** @return the value of the {@code memory_arity} field. */
-        @NativeType("unsigned")
-        public int memory_arity() { return hwloc_obj.nmemory_arity(address()); }
+        public @NativeType("unsigned") int memory_arity() { return hwloc_obj.nmemory_arity(address()); }
         /** @return a {@link hwloc_obj} view of the struct pointed to by the {@code memory_first_child} field. */
-        @NativeType("struct hwloc_obj *")
-        public @Nullable hwloc_obj memory_first_child() { return hwloc_obj.nmemory_first_child(address()); }
+        public @Nullable @NativeType("struct hwloc_obj *") hwloc_obj memory_first_child() { return hwloc_obj.nmemory_first_child(address()); }
         /** @return the value of the {@code io_arity} field. */
-        @NativeType("unsigned")
-        public int io_arity() { return hwloc_obj.nio_arity(address()); }
+        public @NativeType("unsigned") int io_arity() { return hwloc_obj.nio_arity(address()); }
         /** @return a {@link hwloc_obj} view of the struct pointed to by the {@code io_first_child} field. */
-        @NativeType("struct hwloc_obj *")
-        public @Nullable hwloc_obj io_first_child() { return hwloc_obj.nio_first_child(address()); }
+        public @Nullable @NativeType("struct hwloc_obj *") hwloc_obj io_first_child() { return hwloc_obj.nio_first_child(address()); }
         /** @return the value of the {@code misc_arity} field. */
-        @NativeType("unsigned")
-        public int misc_arity() { return hwloc_obj.nmisc_arity(address()); }
+        public @NativeType("unsigned") int misc_arity() { return hwloc_obj.nmisc_arity(address()); }
         /** @return a {@link hwloc_obj} view of the struct pointed to by the {@code misc_first_child} field. */
-        @NativeType("struct hwloc_obj *")
-        public @Nullable hwloc_obj misc_first_child() { return hwloc_obj.nmisc_first_child(address()); }
+        public @Nullable @NativeType("struct hwloc_obj *") hwloc_obj misc_first_child() { return hwloc_obj.nmisc_first_child(address()); }
         /** @return the value of the {@code cpuset} field. */
-        @NativeType("hwloc_cpuset_t")
-        public long cpuset() { return hwloc_obj.ncpuset(address()); }
+        public @NativeType("hwloc_cpuset_t") long cpuset() { return hwloc_obj.ncpuset(address()); }
         /** @return the value of the {@code complete_cpuset} field. */
-        @NativeType("hwloc_cpuset_t")
-        public long complete_cpuset() { return hwloc_obj.ncomplete_cpuset(address()); }
+        public @NativeType("hwloc_cpuset_t") long complete_cpuset() { return hwloc_obj.ncomplete_cpuset(address()); }
         /** @return the value of the {@code nodeset} field. */
-        @NativeType("hwloc_nodeset_t")
-        public long nodeset() { return hwloc_obj.nnodeset(address()); }
+        public @NativeType("hwloc_nodeset_t") long nodeset() { return hwloc_obj.nnodeset(address()); }
         /** @return the value of the {@code complete_nodeset} field. */
-        @NativeType("hwloc_nodeset_t")
-        public long complete_nodeset() { return hwloc_obj.ncomplete_nodeset(address()); }
+        public @NativeType("hwloc_nodeset_t") long complete_nodeset() { return hwloc_obj.ncomplete_nodeset(address()); }
         /** @return a {@link hwloc_infos_s} view of the {@code infos} field. */
-        @NativeType("struct hwloc_infos_s")
-        public hwloc_infos_s infos() { return hwloc_obj.ninfos(address()); }
+        public @NativeType("struct hwloc_infos_s") hwloc_infos_s infos() { return hwloc_obj.ninfos(address()); }
         /** @return the value of the {@code userdata} field. */
-        @NativeType("void *")
-        public long userdata() { return hwloc_obj.nuserdata(address()); }
+        public @NativeType("void *") long userdata() { return hwloc_obj.nuserdata(address()); }
         /** @return the value of the {@code gp_index} field. */
-        @NativeType("hwloc_uint64_t")
-        public long gp_index() { return hwloc_obj.ngp_index(address()); }
+        public @NativeType("hwloc_uint64_t") long gp_index() { return hwloc_obj.ngp_index(address()); }
 
         /** Sets the specified value to the {@code userdata} field. */
         public hwloc_obj.Buffer userdata(@NativeType("void *") long value) { hwloc_obj.nuserdata(address(), value); return this; }

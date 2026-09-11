@@ -13,7 +13,6 @@ import org.lwjgl.*;
 import org.lwjgl.system.*;
 
 import static org.lwjgl.system.MemoryUtil.*;
-import static org.lwjgl.system.MemoryStack.*;
 
 /**
  * <pre>{@code
@@ -38,7 +37,7 @@ public class VkBufferDeviceAddressInfo extends Struct<VkBufferDeviceAddressInfo>
         BUFFER;
 
     static {
-        Layout layout = __struct(
+        var layout = __struct(
             __member(4),
             __member(POINTER_SIZE),
             __member(8)
@@ -68,21 +67,19 @@ public class VkBufferDeviceAddressInfo extends Struct<VkBufferDeviceAddressInfo>
      * <p>The created instance holds a strong reference to the container object.</p>
      */
     public VkBufferDeviceAddressInfo(ByteBuffer container) {
-        super(memAddress(container), __checkContainer(container, SIZEOF));
+        __checkContainer(container, SIZEOF);
+        super(memAddress(container), container);
     }
 
     @Override
     public int sizeof() { return SIZEOF; }
 
     /** @return the value of the {@code sType} field. */
-    @NativeType("VkStructureType")
-    public int sType() { return nsType(address()); }
+    public @NativeType("VkStructureType") int sType() { return nsType(address()); }
     /** @return the value of the {@code pNext} field. */
-    @NativeType("void const *")
-    public long pNext() { return npNext(address()); }
+    public @NativeType("void const *") long pNext() { return npNext(address()); }
     /** @return the value of the {@code buffer} field. */
-    @NativeType("VkBuffer")
-    public long buffer() { return nbuffer(address()); }
+    public @NativeType("VkBuffer") long buffer() { return nbuffer(address()); }
 
     /** Sets the specified value to the {@code sType} field. */
     public VkBufferDeviceAddressInfo sType(@NativeType("VkStructureType") int value) { nsType(address(), value); return this; }
@@ -102,7 +99,6 @@ public class VkBufferDeviceAddressInfo extends Struct<VkBufferDeviceAddressInfo>
         sType(sType);
         pNext(pNext);
         buffer(buffer);
-
         return this;
     }
 
@@ -132,7 +128,7 @@ public class VkBufferDeviceAddressInfo extends Struct<VkBufferDeviceAddressInfo>
 
     /** Returns a new {@code VkBufferDeviceAddressInfo} instance allocated with {@link BufferUtils}. */
     public static VkBufferDeviceAddressInfo create() {
-        ByteBuffer container = BufferUtils.createByteBuffer(SIZEOF);
+        var container = BufferUtils.createByteBuffer(SIZEOF);
         return new VkBufferDeviceAddressInfo(memAddress(container), container);
     }
 
@@ -170,7 +166,7 @@ public class VkBufferDeviceAddressInfo extends Struct<VkBufferDeviceAddressInfo>
      * @param capacity the buffer capacity
      */
     public static VkBufferDeviceAddressInfo.Buffer create(int capacity) {
-        ByteBuffer container = __create(capacity, SIZEOF);
+        var container = __create(capacity, SIZEOF);
         return new Buffer(memAddress(container), container, -1, 0, capacity, capacity);
     }
 
@@ -229,11 +225,11 @@ public class VkBufferDeviceAddressInfo extends Struct<VkBufferDeviceAddressInfo>
 
     // -----------------------------------
 
-    /** Unsafe version of {@link #sType}. */
+    /** Unsafe version of {@link #sType() sType}. */
     public static int nsType(long struct) { return memGetInt(struct + VkBufferDeviceAddressInfo.STYPE); }
-    /** Unsafe version of {@link #pNext}. */
+    /** Unsafe version of {@link #pNext() pNext}. */
     public static long npNext(long struct) { return memGetAddress(struct + VkBufferDeviceAddressInfo.PNEXT); }
-    /** Unsafe version of {@link #buffer}. */
+    /** Unsafe version of {@link #buffer() buffer}. */
     public static long nbuffer(long struct) { return memGetLong(struct + VkBufferDeviceAddressInfo.BUFFER); }
 
     /** Unsafe version of {@link #sType(int) sType}. */
@@ -287,14 +283,11 @@ public class VkBufferDeviceAddressInfo extends Struct<VkBufferDeviceAddressInfo>
         }
 
         /** @return the value of the {@code sType} field. */
-        @NativeType("VkStructureType")
-        public int sType() { return VkBufferDeviceAddressInfo.nsType(address()); }
+        public @NativeType("VkStructureType") int sType() { return VkBufferDeviceAddressInfo.nsType(address()); }
         /** @return the value of the {@code pNext} field. */
-        @NativeType("void const *")
-        public long pNext() { return VkBufferDeviceAddressInfo.npNext(address()); }
+        public @NativeType("void const *") long pNext() { return VkBufferDeviceAddressInfo.npNext(address()); }
         /** @return the value of the {@code buffer} field. */
-        @NativeType("VkBuffer")
-        public long buffer() { return VkBufferDeviceAddressInfo.nbuffer(address()); }
+        public @NativeType("VkBuffer") long buffer() { return VkBufferDeviceAddressInfo.nbuffer(address()); }
 
         /** Sets the specified value to the {@code sType} field. */
         public VkBufferDeviceAddressInfo.Buffer sType(@NativeType("VkStructureType") int value) { VkBufferDeviceAddressInfo.nsType(address(), value); return this; }

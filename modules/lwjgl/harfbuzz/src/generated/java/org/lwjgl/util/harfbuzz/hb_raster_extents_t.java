@@ -13,7 +13,6 @@ import org.lwjgl.*;
 import org.lwjgl.system.*;
 
 import static org.lwjgl.system.MemoryUtil.*;
-import static org.lwjgl.system.MemoryStack.*;
 
 /**
  * <pre>{@code
@@ -42,7 +41,7 @@ public class hb_raster_extents_t extends Struct<hb_raster_extents_t> implements 
         STRIDE;
 
     static {
-        Layout layout = __struct(
+        var layout = __struct(
             __member(4),
             __member(4),
             __member(4),
@@ -76,7 +75,8 @@ public class hb_raster_extents_t extends Struct<hb_raster_extents_t> implements 
      * <p>The created instance holds a strong reference to the container object.</p>
      */
     public hb_raster_extents_t(ByteBuffer container) {
-        super(memAddress(container), __checkContainer(container, SIZEOF));
+        __checkContainer(container, SIZEOF);
+        super(memAddress(container), container);
     }
 
     @Override
@@ -87,14 +87,11 @@ public class hb_raster_extents_t extends Struct<hb_raster_extents_t> implements 
     /** @return the value of the {@code y_origin} field. */
     public int y_origin() { return ny_origin(address()); }
     /** @return the value of the {@code width} field. */
-    @NativeType("unsigned int")
-    public int width() { return nwidth(address()); }
+    public @NativeType("unsigned int") int width() { return nwidth(address()); }
     /** @return the value of the {@code height} field. */
-    @NativeType("unsigned int")
-    public int height() { return nheight(address()); }
+    public @NativeType("unsigned int") int height() { return nheight(address()); }
     /** @return the value of the {@code stride} field. */
-    @NativeType("unsigned int")
-    public int stride() { return nstride(address()); }
+    public @NativeType("unsigned int") int stride() { return nstride(address()); }
 
     /** Sets the specified value to the {@code x_origin} field. */
     public hb_raster_extents_t x_origin(int value) { nx_origin(address(), value); return this; }
@@ -120,7 +117,6 @@ public class hb_raster_extents_t extends Struct<hb_raster_extents_t> implements 
         width(width);
         height(height);
         stride(stride);
-
         return this;
     }
 
@@ -150,7 +146,7 @@ public class hb_raster_extents_t extends Struct<hb_raster_extents_t> implements 
 
     /** Returns a new {@code hb_raster_extents_t} instance allocated with {@link BufferUtils}. */
     public static hb_raster_extents_t create() {
-        ByteBuffer container = BufferUtils.createByteBuffer(SIZEOF);
+        var container = BufferUtils.createByteBuffer(SIZEOF);
         return new hb_raster_extents_t(memAddress(container), container);
     }
 
@@ -188,7 +184,7 @@ public class hb_raster_extents_t extends Struct<hb_raster_extents_t> implements 
      * @param capacity the buffer capacity
      */
     public static hb_raster_extents_t.Buffer create(int capacity) {
-        ByteBuffer container = __create(capacity, SIZEOF);
+        var container = __create(capacity, SIZEOF);
         return new Buffer(memAddress(container), container, -1, 0, capacity, capacity);
     }
 
@@ -247,15 +243,15 @@ public class hb_raster_extents_t extends Struct<hb_raster_extents_t> implements 
 
     // -----------------------------------
 
-    /** Unsafe version of {@link #x_origin}. */
+    /** Unsafe version of {@link #x_origin() x_origin}. */
     public static int nx_origin(long struct) { return memGetInt(struct + hb_raster_extents_t.X_ORIGIN); }
-    /** Unsafe version of {@link #y_origin}. */
+    /** Unsafe version of {@link #y_origin() y_origin}. */
     public static int ny_origin(long struct) { return memGetInt(struct + hb_raster_extents_t.Y_ORIGIN); }
-    /** Unsafe version of {@link #width}. */
+    /** Unsafe version of {@link #width() width}. */
     public static int nwidth(long struct) { return memGetInt(struct + hb_raster_extents_t.WIDTH); }
-    /** Unsafe version of {@link #height}. */
+    /** Unsafe version of {@link #height() height}. */
     public static int nheight(long struct) { return memGetInt(struct + hb_raster_extents_t.HEIGHT); }
-    /** Unsafe version of {@link #stride}. */
+    /** Unsafe version of {@link #stride() stride}. */
     public static int nstride(long struct) { return memGetInt(struct + hb_raster_extents_t.STRIDE); }
 
     /** Unsafe version of {@link #x_origin(int) x_origin}. */
@@ -317,14 +313,11 @@ public class hb_raster_extents_t extends Struct<hb_raster_extents_t> implements 
         /** @return the value of the {@code y_origin} field. */
         public int y_origin() { return hb_raster_extents_t.ny_origin(address()); }
         /** @return the value of the {@code width} field. */
-        @NativeType("unsigned int")
-        public int width() { return hb_raster_extents_t.nwidth(address()); }
+        public @NativeType("unsigned int") int width() { return hb_raster_extents_t.nwidth(address()); }
         /** @return the value of the {@code height} field. */
-        @NativeType("unsigned int")
-        public int height() { return hb_raster_extents_t.nheight(address()); }
+        public @NativeType("unsigned int") int height() { return hb_raster_extents_t.nheight(address()); }
         /** @return the value of the {@code stride} field. */
-        @NativeType("unsigned int")
-        public int stride() { return hb_raster_extents_t.nstride(address()); }
+        public @NativeType("unsigned int") int stride() { return hb_raster_extents_t.nstride(address()); }
 
         /** Sets the specified value to the {@code x_origin} field. */
         public hb_raster_extents_t.Buffer x_origin(int value) { hb_raster_extents_t.nx_origin(address(), value); return this; }

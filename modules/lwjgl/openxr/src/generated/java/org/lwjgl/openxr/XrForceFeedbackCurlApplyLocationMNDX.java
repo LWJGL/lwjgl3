@@ -13,7 +13,6 @@ import org.lwjgl.*;
 import org.lwjgl.system.*;
 
 import static org.lwjgl.system.MemoryUtil.*;
-import static org.lwjgl.system.MemoryStack.*;
 
 /**
  * <pre>{@code
@@ -36,7 +35,7 @@ public class XrForceFeedbackCurlApplyLocationMNDX extends Struct<XrForceFeedback
         VALUE;
 
     static {
-        Layout layout = __struct(
+        var layout = __struct(
             __member(4),
             __member(4)
         );
@@ -64,15 +63,15 @@ public class XrForceFeedbackCurlApplyLocationMNDX extends Struct<XrForceFeedback
      * <p>The created instance holds a strong reference to the container object.</p>
      */
     public XrForceFeedbackCurlApplyLocationMNDX(ByteBuffer container) {
-        super(memAddress(container), __checkContainer(container, SIZEOF));
+        __checkContainer(container, SIZEOF);
+        super(memAddress(container), container);
     }
 
     @Override
     public int sizeof() { return SIZEOF; }
 
     /** @return the value of the {@code location} field. */
-    @NativeType("XrForceFeedbackCurlLocationMNDX")
-    public int location() { return nlocation(address()); }
+    public @NativeType("XrForceFeedbackCurlLocationMNDX") int location() { return nlocation(address()); }
     /** @return the value of the {@code value} field. */
     public float value() { return nvalue(address()); }
 
@@ -88,7 +87,6 @@ public class XrForceFeedbackCurlApplyLocationMNDX extends Struct<XrForceFeedback
     ) {
         location(location);
         value(value);
-
         return this;
     }
 
@@ -118,7 +116,7 @@ public class XrForceFeedbackCurlApplyLocationMNDX extends Struct<XrForceFeedback
 
     /** Returns a new {@code XrForceFeedbackCurlApplyLocationMNDX} instance allocated with {@link BufferUtils}. */
     public static XrForceFeedbackCurlApplyLocationMNDX create() {
-        ByteBuffer container = BufferUtils.createByteBuffer(SIZEOF);
+        var container = BufferUtils.createByteBuffer(SIZEOF);
         return new XrForceFeedbackCurlApplyLocationMNDX(memAddress(container), container);
     }
 
@@ -156,7 +154,7 @@ public class XrForceFeedbackCurlApplyLocationMNDX extends Struct<XrForceFeedback
      * @param capacity the buffer capacity
      */
     public static XrForceFeedbackCurlApplyLocationMNDX.Buffer create(int capacity) {
-        ByteBuffer container = __create(capacity, SIZEOF);
+        var container = __create(capacity, SIZEOF);
         return new Buffer(memAddress(container), container, -1, 0, capacity, capacity);
     }
 
@@ -215,9 +213,9 @@ public class XrForceFeedbackCurlApplyLocationMNDX extends Struct<XrForceFeedback
 
     // -----------------------------------
 
-    /** Unsafe version of {@link #location}. */
+    /** Unsafe version of {@link #location() location}. */
     public static int nlocation(long struct) { return memGetInt(struct + XrForceFeedbackCurlApplyLocationMNDX.LOCATION); }
-    /** Unsafe version of {@link #value}. */
+    /** Unsafe version of {@link #value() value}. */
     public static float nvalue(long struct) { return memGetFloat(struct + XrForceFeedbackCurlApplyLocationMNDX.VALUE); }
 
     /** Unsafe version of {@link #location(int) location}. */
@@ -269,8 +267,7 @@ public class XrForceFeedbackCurlApplyLocationMNDX extends Struct<XrForceFeedback
         }
 
         /** @return the value of the {@code location} field. */
-        @NativeType("XrForceFeedbackCurlLocationMNDX")
-        public int location() { return XrForceFeedbackCurlApplyLocationMNDX.nlocation(address()); }
+        public @NativeType("XrForceFeedbackCurlLocationMNDX") int location() { return XrForceFeedbackCurlApplyLocationMNDX.nlocation(address()); }
         /** @return the value of the {@code value} field. */
         public float value() { return XrForceFeedbackCurlApplyLocationMNDX.nvalue(address()); }
 

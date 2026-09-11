@@ -13,7 +13,6 @@ import org.lwjgl.*;
 import org.lwjgl.system.*;
 
 import static org.lwjgl.system.MemoryUtil.*;
-import static org.lwjgl.system.MemoryStack.*;
 
 /**
  * <pre>{@code
@@ -38,7 +37,7 @@ public class VkMemoryDedicatedAllocateInfoTensorARM extends Struct<VkMemoryDedic
         TENSOR;
 
     static {
-        Layout layout = __struct(
+        var layout = __struct(
             __member(4),
             __member(POINTER_SIZE),
             __member(8)
@@ -68,21 +67,19 @@ public class VkMemoryDedicatedAllocateInfoTensorARM extends Struct<VkMemoryDedic
      * <p>The created instance holds a strong reference to the container object.</p>
      */
     public VkMemoryDedicatedAllocateInfoTensorARM(ByteBuffer container) {
-        super(memAddress(container), __checkContainer(container, SIZEOF));
+        __checkContainer(container, SIZEOF);
+        super(memAddress(container), container);
     }
 
     @Override
     public int sizeof() { return SIZEOF; }
 
     /** @return the value of the {@code sType} field. */
-    @NativeType("VkStructureType")
-    public int sType() { return nsType(address()); }
+    public @NativeType("VkStructureType") int sType() { return nsType(address()); }
     /** @return the value of the {@code pNext} field. */
-    @NativeType("void const *")
-    public long pNext() { return npNext(address()); }
+    public @NativeType("void const *") long pNext() { return npNext(address()); }
     /** @return the value of the {@code tensor} field. */
-    @NativeType("VkTensorARM")
-    public long tensor() { return ntensor(address()); }
+    public @NativeType("VkTensorARM") long tensor() { return ntensor(address()); }
 
     /** Sets the specified value to the {@code sType} field. */
     public VkMemoryDedicatedAllocateInfoTensorARM sType(@NativeType("VkStructureType") int value) { nsType(address(), value); return this; }
@@ -102,7 +99,6 @@ public class VkMemoryDedicatedAllocateInfoTensorARM extends Struct<VkMemoryDedic
         sType(sType);
         pNext(pNext);
         tensor(tensor);
-
         return this;
     }
 
@@ -132,7 +128,7 @@ public class VkMemoryDedicatedAllocateInfoTensorARM extends Struct<VkMemoryDedic
 
     /** Returns a new {@code VkMemoryDedicatedAllocateInfoTensorARM} instance allocated with {@link BufferUtils}. */
     public static VkMemoryDedicatedAllocateInfoTensorARM create() {
-        ByteBuffer container = BufferUtils.createByteBuffer(SIZEOF);
+        var container = BufferUtils.createByteBuffer(SIZEOF);
         return new VkMemoryDedicatedAllocateInfoTensorARM(memAddress(container), container);
     }
 
@@ -170,7 +166,7 @@ public class VkMemoryDedicatedAllocateInfoTensorARM extends Struct<VkMemoryDedic
      * @param capacity the buffer capacity
      */
     public static VkMemoryDedicatedAllocateInfoTensorARM.Buffer create(int capacity) {
-        ByteBuffer container = __create(capacity, SIZEOF);
+        var container = __create(capacity, SIZEOF);
         return new Buffer(memAddress(container), container, -1, 0, capacity, capacity);
     }
 
@@ -229,11 +225,11 @@ public class VkMemoryDedicatedAllocateInfoTensorARM extends Struct<VkMemoryDedic
 
     // -----------------------------------
 
-    /** Unsafe version of {@link #sType}. */
+    /** Unsafe version of {@link #sType() sType}. */
     public static int nsType(long struct) { return memGetInt(struct + VkMemoryDedicatedAllocateInfoTensorARM.STYPE); }
-    /** Unsafe version of {@link #pNext}. */
+    /** Unsafe version of {@link #pNext() pNext}. */
     public static long npNext(long struct) { return memGetAddress(struct + VkMemoryDedicatedAllocateInfoTensorARM.PNEXT); }
-    /** Unsafe version of {@link #tensor}. */
+    /** Unsafe version of {@link #tensor() tensor}. */
     public static long ntensor(long struct) { return memGetLong(struct + VkMemoryDedicatedAllocateInfoTensorARM.TENSOR); }
 
     /** Unsafe version of {@link #sType(int) sType}. */
@@ -287,14 +283,11 @@ public class VkMemoryDedicatedAllocateInfoTensorARM extends Struct<VkMemoryDedic
         }
 
         /** @return the value of the {@code sType} field. */
-        @NativeType("VkStructureType")
-        public int sType() { return VkMemoryDedicatedAllocateInfoTensorARM.nsType(address()); }
+        public @NativeType("VkStructureType") int sType() { return VkMemoryDedicatedAllocateInfoTensorARM.nsType(address()); }
         /** @return the value of the {@code pNext} field. */
-        @NativeType("void const *")
-        public long pNext() { return VkMemoryDedicatedAllocateInfoTensorARM.npNext(address()); }
+        public @NativeType("void const *") long pNext() { return VkMemoryDedicatedAllocateInfoTensorARM.npNext(address()); }
         /** @return the value of the {@code tensor} field. */
-        @NativeType("VkTensorARM")
-        public long tensor() { return VkMemoryDedicatedAllocateInfoTensorARM.ntensor(address()); }
+        public @NativeType("VkTensorARM") long tensor() { return VkMemoryDedicatedAllocateInfoTensorARM.ntensor(address()); }
 
         /** Sets the specified value to the {@code sType} field. */
         public VkMemoryDedicatedAllocateInfoTensorARM.Buffer sType(@NativeType("VkStructureType") int value) { VkMemoryDedicatedAllocateInfoTensorARM.nsType(address(), value); return this; }

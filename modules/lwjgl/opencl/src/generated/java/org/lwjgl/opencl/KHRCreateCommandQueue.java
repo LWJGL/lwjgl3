@@ -7,15 +7,25 @@ package org.lwjgl.opencl;
 
 import org.jspecify.annotations.*;
 
+import java.lang.foreign.*;
 import java.nio.*;
 
 import org.lwjgl.system.*;
+import org.lwjgl.system.ffm.*;
 
 import static org.lwjgl.system.Checks.*;
-import static org.lwjgl.system.JNI.*;
 import static org.lwjgl.system.MemoryUtil.*;
+import static org.lwjgl.system.ffm.FFM.*;
 
 public class KHRCreateCommandQueue {
+
+    public static final Binding $ = ffmGenerate(Binding.class, CL.LIBRARY_CONFIG);
+
+    @FFMFunctionAddress
+    @FFMPrefix("cl")
+    public interface Binding {
+        @FFMPointer long CreateCommandQueueWithPropertiesKHR(MemorySegment __functionAddress, @FFMPointer long context, @FFMPointer long device, @FFMNullable @FFMPointer long properties, @FFMNullable @FFMPointer long errcode_ret);
+    }
 
     protected KHRCreateCommandQueue() {
         throw new UnsupportedOperationException();
@@ -25,37 +35,17 @@ public class KHRCreateCommandQueue {
 
     /** {@code cl_command_queue clCreateCommandQueueWithPropertiesKHR(cl_context context, cl_device_id device, cl_queue_properties_khr const * properties, cl_int * errcode_ret)} */
     public static long nclCreateCommandQueueWithPropertiesKHR(long context, long device, long properties, long errcode_ret) {
-        long __functionAddress = CL.getICD().clCreateCommandQueueWithPropertiesKHR;
-        if (CHECKS) {
-            check(__functionAddress);
-            check(context);
-            check(device);
-        }
-        return callPPPPP(context, device, properties, errcode_ret, __functionAddress);
+        var __functionAddress = CL.getICD().clCreateCommandQueueWithPropertiesKHR;
+        return $.CreateCommandQueueWithPropertiesKHR(__functionAddress, context, device, properties, errcode_ret);
     }
 
     /** {@code cl_command_queue clCreateCommandQueueWithPropertiesKHR(cl_context context, cl_device_id device, cl_queue_properties_khr const * properties, cl_int * errcode_ret)} */
-    @NativeType("cl_command_queue")
-    public static long clCreateCommandQueueWithPropertiesKHR(@NativeType("cl_context") long context, @NativeType("cl_device_id") long device, @NativeType("cl_queue_properties_khr const *") @Nullable LongBuffer properties, @NativeType("cl_int *") @Nullable IntBuffer errcode_ret) {
+    public static @NativeType("cl_command_queue") long clCreateCommandQueueWithPropertiesKHR(@NativeType("cl_context") long context, @NativeType("cl_device_id") long device, @Nullable @NativeType("cl_queue_properties_khr const *") LongBuffer properties, @Nullable @NativeType("cl_int *") IntBuffer errcode_ret) {
         if (CHECKS) {
             checkNTSafe(properties);
             checkSafe(errcode_ret, 1);
         }
         return nclCreateCommandQueueWithPropertiesKHR(context, device, memAddressSafe(properties), memAddressSafe(errcode_ret));
-    }
-
-    /** {@code cl_command_queue clCreateCommandQueueWithPropertiesKHR(cl_context context, cl_device_id device, cl_queue_properties_khr const * properties, cl_int * errcode_ret)} */
-    @NativeType("cl_command_queue")
-    public static long clCreateCommandQueueWithPropertiesKHR(@NativeType("cl_context") long context, @NativeType("cl_device_id") long device, @NativeType("cl_queue_properties_khr const *") long @Nullable [] properties, @NativeType("cl_int *") int @Nullable [] errcode_ret) {
-        long __functionAddress = CL.getICD().clCreateCommandQueueWithPropertiesKHR;
-        if (CHECKS) {
-            check(__functionAddress);
-            check(context);
-            check(device);
-            checkNTSafe(properties);
-            checkSafe(errcode_ret, 1);
-        }
-        return callPPPPP(context, device, properties, errcode_ret, __functionAddress);
     }
 
 }

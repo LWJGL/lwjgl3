@@ -5,12 +5,22 @@
  */
 package org.lwjgl.openxr;
 
-import org.lwjgl.system.*;
+import java.lang.foreign.*;
 
-import static org.lwjgl.system.Checks.*;
-import static org.lwjgl.system.JNI.*;
+import org.lwjgl.system.*;
+import org.lwjgl.system.ffm.*;
+
+import static org.lwjgl.system.ffm.FFM.*;
 
 public class METABoundaryVisibility {
+
+    public static final Binding $ = ffmGenerate(Binding.class, XR.LIBRARY_CONFIG);
+
+    @FFMFunctionAddress
+    @FFMPrefix("xr")
+    public interface Binding {
+        int RequestBoundaryVisibilityMETA(MemorySegment __functionAddress, @FFMPointer long session, @FFMUnsigned int boundaryVisibility);
+    }
 
     public static final int XR_META_boundary_visibility_SPEC_VERSION = 1;
 
@@ -33,13 +43,9 @@ public class METABoundaryVisibility {
     // --- [ xrRequestBoundaryVisibilityMETA ] ---
 
     /** {@code XrResult xrRequestBoundaryVisibilityMETA(XrSession session, XrBoundaryVisibilityMETA boundaryVisibility)} */
-    @NativeType("XrResult")
-    public static int xrRequestBoundaryVisibilityMETA(XrSession session, @NativeType("XrBoundaryVisibilityMETA") int boundaryVisibility) {
-        long __functionAddress = session.getCapabilities().xrRequestBoundaryVisibilityMETA;
-        if (CHECKS) {
-            check(__functionAddress);
-        }
-        return callPI(session.address(), boundaryVisibility, __functionAddress);
+    public static @NativeType("XrResult") int xrRequestBoundaryVisibilityMETA(XrSession session, @NativeType("XrBoundaryVisibilityMETA") int boundaryVisibility) {
+        var __functionAddress = session.capabilities().xrRequestBoundaryVisibilityMETA;
+        return $.RequestBoundaryVisibilityMETA(__functionAddress, session.address(), boundaryVisibility);
     }
 
 }

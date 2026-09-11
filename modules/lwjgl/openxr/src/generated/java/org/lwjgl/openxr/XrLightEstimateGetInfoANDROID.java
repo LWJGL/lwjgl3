@@ -14,7 +14,6 @@ import org.lwjgl.system.*;
 
 import static org.lwjgl.system.Checks.*;
 import static org.lwjgl.system.MemoryUtil.*;
-import static org.lwjgl.system.MemoryStack.*;
 
 /**
  * <pre>{@code
@@ -41,7 +40,7 @@ public class XrLightEstimateGetInfoANDROID extends Struct<XrLightEstimateGetInfo
         TIME;
 
     static {
-        Layout layout = __struct(
+        var layout = __struct(
             __member(4),
             __member(POINTER_SIZE),
             __member(POINTER_SIZE),
@@ -73,24 +72,21 @@ public class XrLightEstimateGetInfoANDROID extends Struct<XrLightEstimateGetInfo
      * <p>The created instance holds a strong reference to the container object.</p>
      */
     public XrLightEstimateGetInfoANDROID(ByteBuffer container) {
-        super(memAddress(container), __checkContainer(container, SIZEOF));
+        __checkContainer(container, SIZEOF);
+        super(memAddress(container), container);
     }
 
     @Override
     public int sizeof() { return SIZEOF; }
 
     /** @return the value of the {@code type} field. */
-    @NativeType("XrStructureType")
-    public int type() { return ntype(address()); }
+    public @NativeType("XrStructureType") int type() { return ntype(address()); }
     /** @return the value of the {@code next} field. */
-    @NativeType("void const *")
-    public long next() { return nnext(address()); }
+    public @NativeType("void const *") long next() { return nnext(address()); }
     /** @return the value of the {@code space} field. */
-    @NativeType("XrSpace")
-    public long space() { return nspace(address()); }
+    public @NativeType("XrSpace") long space() { return nspace(address()); }
     /** @return the value of the {@code time} field. */
-    @NativeType("XrTime")
-    public long time() { return ntime(address()); }
+    public @NativeType("XrTime") long time() { return ntime(address()); }
 
     /** Sets the specified value to the {@code type} field. */
     public XrLightEstimateGetInfoANDROID type(@NativeType("XrStructureType") int value) { ntype(address(), value); return this; }
@@ -114,7 +110,6 @@ public class XrLightEstimateGetInfoANDROID extends Struct<XrLightEstimateGetInfo
         next(next);
         space(space);
         time(time);
-
         return this;
     }
 
@@ -144,7 +139,7 @@ public class XrLightEstimateGetInfoANDROID extends Struct<XrLightEstimateGetInfo
 
     /** Returns a new {@code XrLightEstimateGetInfoANDROID} instance allocated with {@link BufferUtils}. */
     public static XrLightEstimateGetInfoANDROID create() {
-        ByteBuffer container = BufferUtils.createByteBuffer(SIZEOF);
+        var container = BufferUtils.createByteBuffer(SIZEOF);
         return new XrLightEstimateGetInfoANDROID(memAddress(container), container);
     }
 
@@ -182,7 +177,7 @@ public class XrLightEstimateGetInfoANDROID extends Struct<XrLightEstimateGetInfo
      * @param capacity the buffer capacity
      */
     public static XrLightEstimateGetInfoANDROID.Buffer create(int capacity) {
-        ByteBuffer container = __create(capacity, SIZEOF);
+        var container = __create(capacity, SIZEOF);
         return new Buffer(memAddress(container), container, -1, 0, capacity, capacity);
     }
 
@@ -241,13 +236,13 @@ public class XrLightEstimateGetInfoANDROID extends Struct<XrLightEstimateGetInfo
 
     // -----------------------------------
 
-    /** Unsafe version of {@link #type}. */
+    /** Unsafe version of {@link #type() type}. */
     public static int ntype(long struct) { return memGetInt(struct + XrLightEstimateGetInfoANDROID.TYPE); }
-    /** Unsafe version of {@link #next}. */
+    /** Unsafe version of {@link #next() next}. */
     public static long nnext(long struct) { return memGetAddress(struct + XrLightEstimateGetInfoANDROID.NEXT); }
-    /** Unsafe version of {@link #space}. */
+    /** Unsafe version of {@link #space() space}. */
     public static long nspace(long struct) { return memGetAddress(struct + XrLightEstimateGetInfoANDROID.SPACE); }
-    /** Unsafe version of {@link #time}. */
+    /** Unsafe version of {@link #time() time}. */
     public static long ntime(long struct) { return memGetLong(struct + XrLightEstimateGetInfoANDROID.TIME); }
 
     /** Unsafe version of {@link #type(int) type}. */
@@ -312,17 +307,13 @@ public class XrLightEstimateGetInfoANDROID extends Struct<XrLightEstimateGetInfo
         }
 
         /** @return the value of the {@code type} field. */
-        @NativeType("XrStructureType")
-        public int type() { return XrLightEstimateGetInfoANDROID.ntype(address()); }
+        public @NativeType("XrStructureType") int type() { return XrLightEstimateGetInfoANDROID.ntype(address()); }
         /** @return the value of the {@code next} field. */
-        @NativeType("void const *")
-        public long next() { return XrLightEstimateGetInfoANDROID.nnext(address()); }
+        public @NativeType("void const *") long next() { return XrLightEstimateGetInfoANDROID.nnext(address()); }
         /** @return the value of the {@code space} field. */
-        @NativeType("XrSpace")
-        public long space() { return XrLightEstimateGetInfoANDROID.nspace(address()); }
+        public @NativeType("XrSpace") long space() { return XrLightEstimateGetInfoANDROID.nspace(address()); }
         /** @return the value of the {@code time} field. */
-        @NativeType("XrTime")
-        public long time() { return XrLightEstimateGetInfoANDROID.ntime(address()); }
+        public @NativeType("XrTime") long time() { return XrLightEstimateGetInfoANDROID.ntime(address()); }
 
         /** Sets the specified value to the {@code type} field. */
         public XrLightEstimateGetInfoANDROID.Buffer type(@NativeType("XrStructureType") int value) { XrLightEstimateGetInfoANDROID.ntype(address(), value); return this; }

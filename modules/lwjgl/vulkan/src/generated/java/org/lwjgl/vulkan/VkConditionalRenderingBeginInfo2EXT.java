@@ -13,7 +13,6 @@ import org.lwjgl.*;
 import org.lwjgl.system.*;
 
 import static org.lwjgl.system.MemoryUtil.*;
-import static org.lwjgl.system.MemoryStack.*;
 
 /**
  * <pre><code>
@@ -44,7 +43,7 @@ public class VkConditionalRenderingBeginInfo2EXT extends Struct<VkConditionalRen
     static {
         VkDeviceAddressRangeKHR.createSafe(NULL);
 
-        Layout layout = __struct(
+        var layout = __struct(
             __member(4),
             __member(POINTER_SIZE),
             __member(VkDeviceAddressRangeKHR.SIZEOF, VkDeviceAddressRangeKHR.ALIGNOF),
@@ -78,26 +77,23 @@ public class VkConditionalRenderingBeginInfo2EXT extends Struct<VkConditionalRen
      * <p>The created instance holds a strong reference to the container object.</p>
      */
     public VkConditionalRenderingBeginInfo2EXT(ByteBuffer container) {
-        super(memAddress(container), __checkContainer(container, SIZEOF));
+        __checkContainer(container, SIZEOF);
+        super(memAddress(container), container);
     }
 
     @Override
     public int sizeof() { return SIZEOF; }
 
     /** @return the value of the {@code sType} field. */
-    @NativeType("VkStructureType")
-    public int sType() { return nsType(address()); }
+    public @NativeType("VkStructureType") int sType() { return nsType(address()); }
     /** @return the value of the {@code pNext} field. */
-    @NativeType("void const *")
-    public long pNext() { return npNext(address()); }
+    public @NativeType("void const *") long pNext() { return npNext(address()); }
     /** @return a {@link VkDeviceAddressRangeKHR} view of the {@code addressRange} field. */
     public VkDeviceAddressRangeKHR addressRange() { return naddressRange(address()); }
     /** @return the value of the {@code addressFlags} field. */
-    @NativeType("VkAddressCommandFlagsKHR")
-    public int addressFlags() { return naddressFlags(address()); }
+    public @NativeType("VkAddressCommandFlagsKHR") int addressFlags() { return naddressFlags(address()); }
     /** @return the value of the {@code flags} field. */
-    @NativeType("VkConditionalRenderingFlagsEXT")
-    public int flags() { return nflags(address()); }
+    public @NativeType("VkConditionalRenderingFlagsEXT") int flags() { return nflags(address()); }
 
     /** Sets the specified value to the {@code sType} field. */
     public VkConditionalRenderingBeginInfo2EXT sType(@NativeType("VkStructureType") int value) { nsType(address(), value); return this; }
@@ -127,7 +123,6 @@ public class VkConditionalRenderingBeginInfo2EXT extends Struct<VkConditionalRen
         addressRange(addressRange);
         addressFlags(addressFlags);
         flags(flags);
-
         return this;
     }
 
@@ -157,7 +152,7 @@ public class VkConditionalRenderingBeginInfo2EXT extends Struct<VkConditionalRen
 
     /** Returns a new {@code VkConditionalRenderingBeginInfo2EXT} instance allocated with {@link BufferUtils}. */
     public static VkConditionalRenderingBeginInfo2EXT create() {
-        ByteBuffer container = BufferUtils.createByteBuffer(SIZEOF);
+        var container = BufferUtils.createByteBuffer(SIZEOF);
         return new VkConditionalRenderingBeginInfo2EXT(memAddress(container), container);
     }
 
@@ -195,7 +190,7 @@ public class VkConditionalRenderingBeginInfo2EXT extends Struct<VkConditionalRen
      * @param capacity the buffer capacity
      */
     public static VkConditionalRenderingBeginInfo2EXT.Buffer create(int capacity) {
-        ByteBuffer container = __create(capacity, SIZEOF);
+        var container = __create(capacity, SIZEOF);
         return new Buffer(memAddress(container), container, -1, 0, capacity, capacity);
     }
 
@@ -254,15 +249,15 @@ public class VkConditionalRenderingBeginInfo2EXT extends Struct<VkConditionalRen
 
     // -----------------------------------
 
-    /** Unsafe version of {@link #sType}. */
+    /** Unsafe version of {@link #sType() sType}. */
     public static int nsType(long struct) { return memGetInt(struct + VkConditionalRenderingBeginInfo2EXT.STYPE); }
-    /** Unsafe version of {@link #pNext}. */
+    /** Unsafe version of {@link #pNext() pNext}. */
     public static long npNext(long struct) { return memGetAddress(struct + VkConditionalRenderingBeginInfo2EXT.PNEXT); }
-    /** Unsafe version of {@link #addressRange}. */
+    /** Unsafe version of {@link #addressRange() addressRange}. */
     public static VkDeviceAddressRangeKHR naddressRange(long struct) { return VkDeviceAddressRangeKHR.create(struct + VkConditionalRenderingBeginInfo2EXT.ADDRESSRANGE); }
-    /** Unsafe version of {@link #addressFlags}. */
+    /** Unsafe version of {@link #addressFlags() addressFlags}. */
     public static int naddressFlags(long struct) { return memGetInt(struct + VkConditionalRenderingBeginInfo2EXT.ADDRESSFLAGS); }
-    /** Unsafe version of {@link #flags}. */
+    /** Unsafe version of {@link #flags() flags}. */
     public static int nflags(long struct) { return memGetInt(struct + VkConditionalRenderingBeginInfo2EXT.FLAGS); }
 
     /** Unsafe version of {@link #sType(int) sType}. */
@@ -320,19 +315,15 @@ public class VkConditionalRenderingBeginInfo2EXT extends Struct<VkConditionalRen
         }
 
         /** @return the value of the {@code sType} field. */
-        @NativeType("VkStructureType")
-        public int sType() { return VkConditionalRenderingBeginInfo2EXT.nsType(address()); }
+        public @NativeType("VkStructureType") int sType() { return VkConditionalRenderingBeginInfo2EXT.nsType(address()); }
         /** @return the value of the {@code pNext} field. */
-        @NativeType("void const *")
-        public long pNext() { return VkConditionalRenderingBeginInfo2EXT.npNext(address()); }
+        public @NativeType("void const *") long pNext() { return VkConditionalRenderingBeginInfo2EXT.npNext(address()); }
         /** @return a {@link VkDeviceAddressRangeKHR} view of the {@code addressRange} field. */
         public VkDeviceAddressRangeKHR addressRange() { return VkConditionalRenderingBeginInfo2EXT.naddressRange(address()); }
         /** @return the value of the {@code addressFlags} field. */
-        @NativeType("VkAddressCommandFlagsKHR")
-        public int addressFlags() { return VkConditionalRenderingBeginInfo2EXT.naddressFlags(address()); }
+        public @NativeType("VkAddressCommandFlagsKHR") int addressFlags() { return VkConditionalRenderingBeginInfo2EXT.naddressFlags(address()); }
         /** @return the value of the {@code flags} field. */
-        @NativeType("VkConditionalRenderingFlagsEXT")
-        public int flags() { return VkConditionalRenderingBeginInfo2EXT.nflags(address()); }
+        public @NativeType("VkConditionalRenderingFlagsEXT") int flags() { return VkConditionalRenderingBeginInfo2EXT.nflags(address()); }
 
         /** Sets the specified value to the {@code sType} field. */
         public VkConditionalRenderingBeginInfo2EXT.Buffer sType(@NativeType("VkStructureType") int value) { VkConditionalRenderingBeginInfo2EXT.nsType(address(), value); return this; }

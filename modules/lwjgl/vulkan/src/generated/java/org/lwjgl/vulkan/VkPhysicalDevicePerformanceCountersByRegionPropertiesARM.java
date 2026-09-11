@@ -13,7 +13,6 @@ import org.lwjgl.*;
 import org.lwjgl.system.*;
 
 import static org.lwjgl.system.MemoryUtil.*;
-import static org.lwjgl.system.MemoryStack.*;
 
 /**
  * <pre><code>
@@ -48,7 +47,7 @@ public class VkPhysicalDevicePerformanceCountersByRegionPropertiesARM extends St
     static {
         VkExtent2D.createSafe(NULL);
 
-        Layout layout = __struct(
+        var layout = __struct(
             __member(4),
             __member(POINTER_SIZE),
             __member(4),
@@ -86,32 +85,27 @@ public class VkPhysicalDevicePerformanceCountersByRegionPropertiesARM extends St
      * <p>The created instance holds a strong reference to the container object.</p>
      */
     public VkPhysicalDevicePerformanceCountersByRegionPropertiesARM(ByteBuffer container) {
-        super(memAddress(container), __checkContainer(container, SIZEOF));
+        __checkContainer(container, SIZEOF);
+        super(memAddress(container), container);
     }
 
     @Override
     public int sizeof() { return SIZEOF; }
 
     /** @return the value of the {@code sType} field. */
-    @NativeType("VkStructureType")
-    public int sType() { return nsType(address()); }
+    public @NativeType("VkStructureType") int sType() { return nsType(address()); }
     /** @return the value of the {@code pNext} field. */
-    @NativeType("void *")
-    public long pNext() { return npNext(address()); }
+    public @NativeType("void *") long pNext() { return npNext(address()); }
     /** @return the value of the {@code maxPerRegionPerformanceCounters} field. */
-    @NativeType("uint32_t")
-    public int maxPerRegionPerformanceCounters() { return nmaxPerRegionPerformanceCounters(address()); }
+    public @NativeType("uint32_t") int maxPerRegionPerformanceCounters() { return nmaxPerRegionPerformanceCounters(address()); }
     /** @return a {@link VkExtent2D} view of the {@code performanceCounterRegionSize} field. */
     public VkExtent2D performanceCounterRegionSize() { return nperformanceCounterRegionSize(address()); }
     /** @return the value of the {@code rowStrideAlignment} field. */
-    @NativeType("uint32_t")
-    public int rowStrideAlignment() { return nrowStrideAlignment(address()); }
+    public @NativeType("uint32_t") int rowStrideAlignment() { return nrowStrideAlignment(address()); }
     /** @return the value of the {@code regionAlignment} field. */
-    @NativeType("uint32_t")
-    public int regionAlignment() { return nregionAlignment(address()); }
+    public @NativeType("uint32_t") int regionAlignment() { return nregionAlignment(address()); }
     /** @return the value of the {@code identityTransformOrder} field. */
-    @NativeType("VkBool32")
-    public boolean identityTransformOrder() { return nidentityTransformOrder(address()) != 0; }
+    public @NativeType("VkBool32") boolean identityTransformOrder() { return nidentityTransformOrder(address()) != 0; }
 
     /** Sets the specified value to the {@code sType} field. */
     public VkPhysicalDevicePerformanceCountersByRegionPropertiesARM sType(@NativeType("VkStructureType") int value) { nsType(address(), value); return this; }
@@ -127,7 +121,6 @@ public class VkPhysicalDevicePerformanceCountersByRegionPropertiesARM extends St
     ) {
         sType(sType);
         pNext(pNext);
-
         return this;
     }
 
@@ -157,7 +150,7 @@ public class VkPhysicalDevicePerformanceCountersByRegionPropertiesARM extends St
 
     /** Returns a new {@code VkPhysicalDevicePerformanceCountersByRegionPropertiesARM} instance allocated with {@link BufferUtils}. */
     public static VkPhysicalDevicePerformanceCountersByRegionPropertiesARM create() {
-        ByteBuffer container = BufferUtils.createByteBuffer(SIZEOF);
+        var container = BufferUtils.createByteBuffer(SIZEOF);
         return new VkPhysicalDevicePerformanceCountersByRegionPropertiesARM(memAddress(container), container);
     }
 
@@ -195,7 +188,7 @@ public class VkPhysicalDevicePerformanceCountersByRegionPropertiesARM extends St
      * @param capacity the buffer capacity
      */
     public static VkPhysicalDevicePerformanceCountersByRegionPropertiesARM.Buffer create(int capacity) {
-        ByteBuffer container = __create(capacity, SIZEOF);
+        var container = __create(capacity, SIZEOF);
         return new Buffer(memAddress(container), container, -1, 0, capacity, capacity);
     }
 
@@ -254,19 +247,19 @@ public class VkPhysicalDevicePerformanceCountersByRegionPropertiesARM extends St
 
     // -----------------------------------
 
-    /** Unsafe version of {@link #sType}. */
+    /** Unsafe version of {@link #sType() sType}. */
     public static int nsType(long struct) { return memGetInt(struct + VkPhysicalDevicePerformanceCountersByRegionPropertiesARM.STYPE); }
-    /** Unsafe version of {@link #pNext}. */
+    /** Unsafe version of {@link #pNext() pNext}. */
     public static long npNext(long struct) { return memGetAddress(struct + VkPhysicalDevicePerformanceCountersByRegionPropertiesARM.PNEXT); }
-    /** Unsafe version of {@link #maxPerRegionPerformanceCounters}. */
+    /** Unsafe version of {@link #maxPerRegionPerformanceCounters() maxPerRegionPerformanceCounters}. */
     public static int nmaxPerRegionPerformanceCounters(long struct) { return memGetInt(struct + VkPhysicalDevicePerformanceCountersByRegionPropertiesARM.MAXPERREGIONPERFORMANCECOUNTERS); }
-    /** Unsafe version of {@link #performanceCounterRegionSize}. */
+    /** Unsafe version of {@link #performanceCounterRegionSize() performanceCounterRegionSize}. */
     public static VkExtent2D nperformanceCounterRegionSize(long struct) { return VkExtent2D.create(struct + VkPhysicalDevicePerformanceCountersByRegionPropertiesARM.PERFORMANCECOUNTERREGIONSIZE); }
-    /** Unsafe version of {@link #rowStrideAlignment}. */
+    /** Unsafe version of {@link #rowStrideAlignment() rowStrideAlignment}. */
     public static int nrowStrideAlignment(long struct) { return memGetInt(struct + VkPhysicalDevicePerformanceCountersByRegionPropertiesARM.ROWSTRIDEALIGNMENT); }
-    /** Unsafe version of {@link #regionAlignment}. */
+    /** Unsafe version of {@link #regionAlignment() regionAlignment}. */
     public static int nregionAlignment(long struct) { return memGetInt(struct + VkPhysicalDevicePerformanceCountersByRegionPropertiesARM.REGIONALIGNMENT); }
-    /** Unsafe version of {@link #identityTransformOrder}. */
+    /** Unsafe version of {@link #identityTransformOrder() identityTransformOrder}. */
     public static int nidentityTransformOrder(long struct) { return memGetInt(struct + VkPhysicalDevicePerformanceCountersByRegionPropertiesARM.IDENTITYTRANSFORMORDER); }
 
     /** Unsafe version of {@link #sType(int) sType}. */
@@ -318,25 +311,19 @@ public class VkPhysicalDevicePerformanceCountersByRegionPropertiesARM extends St
         }
 
         /** @return the value of the {@code sType} field. */
-        @NativeType("VkStructureType")
-        public int sType() { return VkPhysicalDevicePerformanceCountersByRegionPropertiesARM.nsType(address()); }
+        public @NativeType("VkStructureType") int sType() { return VkPhysicalDevicePerformanceCountersByRegionPropertiesARM.nsType(address()); }
         /** @return the value of the {@code pNext} field. */
-        @NativeType("void *")
-        public long pNext() { return VkPhysicalDevicePerformanceCountersByRegionPropertiesARM.npNext(address()); }
+        public @NativeType("void *") long pNext() { return VkPhysicalDevicePerformanceCountersByRegionPropertiesARM.npNext(address()); }
         /** @return the value of the {@code maxPerRegionPerformanceCounters} field. */
-        @NativeType("uint32_t")
-        public int maxPerRegionPerformanceCounters() { return VkPhysicalDevicePerformanceCountersByRegionPropertiesARM.nmaxPerRegionPerformanceCounters(address()); }
+        public @NativeType("uint32_t") int maxPerRegionPerformanceCounters() { return VkPhysicalDevicePerformanceCountersByRegionPropertiesARM.nmaxPerRegionPerformanceCounters(address()); }
         /** @return a {@link VkExtent2D} view of the {@code performanceCounterRegionSize} field. */
         public VkExtent2D performanceCounterRegionSize() { return VkPhysicalDevicePerformanceCountersByRegionPropertiesARM.nperformanceCounterRegionSize(address()); }
         /** @return the value of the {@code rowStrideAlignment} field. */
-        @NativeType("uint32_t")
-        public int rowStrideAlignment() { return VkPhysicalDevicePerformanceCountersByRegionPropertiesARM.nrowStrideAlignment(address()); }
+        public @NativeType("uint32_t") int rowStrideAlignment() { return VkPhysicalDevicePerformanceCountersByRegionPropertiesARM.nrowStrideAlignment(address()); }
         /** @return the value of the {@code regionAlignment} field. */
-        @NativeType("uint32_t")
-        public int regionAlignment() { return VkPhysicalDevicePerformanceCountersByRegionPropertiesARM.nregionAlignment(address()); }
+        public @NativeType("uint32_t") int regionAlignment() { return VkPhysicalDevicePerformanceCountersByRegionPropertiesARM.nregionAlignment(address()); }
         /** @return the value of the {@code identityTransformOrder} field. */
-        @NativeType("VkBool32")
-        public boolean identityTransformOrder() { return VkPhysicalDevicePerformanceCountersByRegionPropertiesARM.nidentityTransformOrder(address()) != 0; }
+        public @NativeType("VkBool32") boolean identityTransformOrder() { return VkPhysicalDevicePerformanceCountersByRegionPropertiesARM.nidentityTransformOrder(address()) != 0; }
 
         /** Sets the specified value to the {@code sType} field. */
         public VkPhysicalDevicePerformanceCountersByRegionPropertiesARM.Buffer sType(@NativeType("VkStructureType") int value) { VkPhysicalDevicePerformanceCountersByRegionPropertiesARM.nsType(address(), value); return this; }

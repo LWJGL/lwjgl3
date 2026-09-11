@@ -14,7 +14,6 @@ import org.lwjgl.system.*;
 
 import static org.lwjgl.system.Checks.*;
 import static org.lwjgl.system.MemoryUtil.*;
-import static org.lwjgl.system.MemoryStack.*;
 
 /**
  * <pre>{@code
@@ -47,7 +46,7 @@ public class VkBindAccelerationStructureMemoryInfoNV extends Struct<VkBindAccele
         PDEVICEINDICES;
 
     static {
-        Layout layout = __struct(
+        var layout = __struct(
             __member(4),
             __member(POINTER_SIZE),
             __member(8),
@@ -85,33 +84,27 @@ public class VkBindAccelerationStructureMemoryInfoNV extends Struct<VkBindAccele
      * <p>The created instance holds a strong reference to the container object.</p>
      */
     public VkBindAccelerationStructureMemoryInfoNV(ByteBuffer container) {
-        super(memAddress(container), __checkContainer(container, SIZEOF));
+        __checkContainer(container, SIZEOF);
+        super(memAddress(container), container);
     }
 
     @Override
     public int sizeof() { return SIZEOF; }
 
     /** @return the value of the {@code sType} field. */
-    @NativeType("VkStructureType")
-    public int sType() { return nsType(address()); }
+    public @NativeType("VkStructureType") int sType() { return nsType(address()); }
     /** @return the value of the {@code pNext} field. */
-    @NativeType("void const *")
-    public long pNext() { return npNext(address()); }
+    public @NativeType("void const *") long pNext() { return npNext(address()); }
     /** @return the value of the {@code accelerationStructure} field. */
-    @NativeType("VkAccelerationStructureNV")
-    public long accelerationStructure() { return naccelerationStructure(address()); }
+    public @NativeType("VkAccelerationStructureNV") long accelerationStructure() { return naccelerationStructure(address()); }
     /** @return the value of the {@code memory} field. */
-    @NativeType("VkDeviceMemory")
-    public long memory() { return nmemory(address()); }
+    public @NativeType("VkDeviceMemory") long memory() { return nmemory(address()); }
     /** @return the value of the {@code memoryOffset} field. */
-    @NativeType("VkDeviceSize")
-    public long memoryOffset() { return nmemoryOffset(address()); }
+    public @NativeType("VkDeviceSize") long memoryOffset() { return nmemoryOffset(address()); }
     /** @return the value of the {@code deviceIndexCount} field. */
-    @NativeType("uint32_t")
-    public int deviceIndexCount() { return ndeviceIndexCount(address()); }
+    public @NativeType("uint32_t") int deviceIndexCount() { return ndeviceIndexCount(address()); }
     /** @return a {@link IntBuffer} view of the data pointed to by the {@code pDeviceIndices} field. */
-    @NativeType("uint32_t const *")
-    public @Nullable IntBuffer pDeviceIndices() { return npDeviceIndices(address()); }
+    public @Nullable @NativeType("uint32_t const *") IntBuffer pDeviceIndices() { return npDeviceIndices(address()); }
 
     /** Sets the specified value to the {@code sType} field. */
     public VkBindAccelerationStructureMemoryInfoNV sType(@NativeType("VkStructureType") int value) { nsType(address(), value); return this; }
@@ -143,7 +136,6 @@ public class VkBindAccelerationStructureMemoryInfoNV extends Struct<VkBindAccele
         memory(memory);
         memoryOffset(memoryOffset);
         pDeviceIndices(pDeviceIndices);
-
         return this;
     }
 
@@ -173,7 +165,7 @@ public class VkBindAccelerationStructureMemoryInfoNV extends Struct<VkBindAccele
 
     /** Returns a new {@code VkBindAccelerationStructureMemoryInfoNV} instance allocated with {@link BufferUtils}. */
     public static VkBindAccelerationStructureMemoryInfoNV create() {
-        ByteBuffer container = BufferUtils.createByteBuffer(SIZEOF);
+        var container = BufferUtils.createByteBuffer(SIZEOF);
         return new VkBindAccelerationStructureMemoryInfoNV(memAddress(container), container);
     }
 
@@ -211,7 +203,7 @@ public class VkBindAccelerationStructureMemoryInfoNV extends Struct<VkBindAccele
      * @param capacity the buffer capacity
      */
     public static VkBindAccelerationStructureMemoryInfoNV.Buffer create(int capacity) {
-        ByteBuffer container = __create(capacity, SIZEOF);
+        var container = __create(capacity, SIZEOF);
         return new Buffer(memAddress(container), container, -1, 0, capacity, capacity);
     }
 
@@ -270,17 +262,17 @@ public class VkBindAccelerationStructureMemoryInfoNV extends Struct<VkBindAccele
 
     // -----------------------------------
 
-    /** Unsafe version of {@link #sType}. */
+    /** Unsafe version of {@link #sType() sType}. */
     public static int nsType(long struct) { return memGetInt(struct + VkBindAccelerationStructureMemoryInfoNV.STYPE); }
-    /** Unsafe version of {@link #pNext}. */
+    /** Unsafe version of {@link #pNext() pNext}. */
     public static long npNext(long struct) { return memGetAddress(struct + VkBindAccelerationStructureMemoryInfoNV.PNEXT); }
-    /** Unsafe version of {@link #accelerationStructure}. */
+    /** Unsafe version of {@link #accelerationStructure() accelerationStructure}. */
     public static long naccelerationStructure(long struct) { return memGetLong(struct + VkBindAccelerationStructureMemoryInfoNV.ACCELERATIONSTRUCTURE); }
-    /** Unsafe version of {@link #memory}. */
+    /** Unsafe version of {@link #memory() memory}. */
     public static long nmemory(long struct) { return memGetLong(struct + VkBindAccelerationStructureMemoryInfoNV.MEMORY); }
-    /** Unsafe version of {@link #memoryOffset}. */
+    /** Unsafe version of {@link #memoryOffset() memoryOffset}. */
     public static long nmemoryOffset(long struct) { return memGetLong(struct + VkBindAccelerationStructureMemoryInfoNV.MEMORYOFFSET); }
-    /** Unsafe version of {@link #deviceIndexCount}. */
+    /** Unsafe version of {@link #deviceIndexCount() deviceIndexCount}. */
     public static int ndeviceIndexCount(long struct) { return memGetInt(struct + VkBindAccelerationStructureMemoryInfoNV.DEVICEINDEXCOUNT); }
     /** Unsafe version of {@link #pDeviceIndices() pDeviceIndices}. */
     public static @Nullable IntBuffer npDeviceIndices(long struct) { return memIntBufferSafe(memGetAddress(struct + VkBindAccelerationStructureMemoryInfoNV.PDEVICEINDICES), ndeviceIndexCount(struct)); }
@@ -298,7 +290,10 @@ public class VkBindAccelerationStructureMemoryInfoNV extends Struct<VkBindAccele
     /** Sets the specified value to the {@code deviceIndexCount} field of the specified {@code struct}. */
     public static void ndeviceIndexCount(long struct, int value) { memPutInt(struct + VkBindAccelerationStructureMemoryInfoNV.DEVICEINDEXCOUNT, value); }
     /** Unsafe version of {@link #pDeviceIndices(IntBuffer) pDeviceIndices}. */
-    public static void npDeviceIndices(long struct, @Nullable IntBuffer value) { memPutAddress(struct + VkBindAccelerationStructureMemoryInfoNV.PDEVICEINDICES, memAddressSafe(value)); ndeviceIndexCount(struct, value == null ? 0 : value.remaining()); }
+    public static void npDeviceIndices(long struct, @Nullable IntBuffer value) {
+        memPutAddress(struct + VkBindAccelerationStructureMemoryInfoNV.PDEVICEINDICES, memAddressSafe(value));
+        ndeviceIndexCount(struct, value == null ? 0 : value.remaining());
+    }
 
     /**
      * Validates pointer members that should not be {@code NULL}.
@@ -355,26 +350,19 @@ public class VkBindAccelerationStructureMemoryInfoNV extends Struct<VkBindAccele
         }
 
         /** @return the value of the {@code sType} field. */
-        @NativeType("VkStructureType")
-        public int sType() { return VkBindAccelerationStructureMemoryInfoNV.nsType(address()); }
+        public @NativeType("VkStructureType") int sType() { return VkBindAccelerationStructureMemoryInfoNV.nsType(address()); }
         /** @return the value of the {@code pNext} field. */
-        @NativeType("void const *")
-        public long pNext() { return VkBindAccelerationStructureMemoryInfoNV.npNext(address()); }
+        public @NativeType("void const *") long pNext() { return VkBindAccelerationStructureMemoryInfoNV.npNext(address()); }
         /** @return the value of the {@code accelerationStructure} field. */
-        @NativeType("VkAccelerationStructureNV")
-        public long accelerationStructure() { return VkBindAccelerationStructureMemoryInfoNV.naccelerationStructure(address()); }
+        public @NativeType("VkAccelerationStructureNV") long accelerationStructure() { return VkBindAccelerationStructureMemoryInfoNV.naccelerationStructure(address()); }
         /** @return the value of the {@code memory} field. */
-        @NativeType("VkDeviceMemory")
-        public long memory() { return VkBindAccelerationStructureMemoryInfoNV.nmemory(address()); }
+        public @NativeType("VkDeviceMemory") long memory() { return VkBindAccelerationStructureMemoryInfoNV.nmemory(address()); }
         /** @return the value of the {@code memoryOffset} field. */
-        @NativeType("VkDeviceSize")
-        public long memoryOffset() { return VkBindAccelerationStructureMemoryInfoNV.nmemoryOffset(address()); }
+        public @NativeType("VkDeviceSize") long memoryOffset() { return VkBindAccelerationStructureMemoryInfoNV.nmemoryOffset(address()); }
         /** @return the value of the {@code deviceIndexCount} field. */
-        @NativeType("uint32_t")
-        public int deviceIndexCount() { return VkBindAccelerationStructureMemoryInfoNV.ndeviceIndexCount(address()); }
+        public @NativeType("uint32_t") int deviceIndexCount() { return VkBindAccelerationStructureMemoryInfoNV.ndeviceIndexCount(address()); }
         /** @return a {@link IntBuffer} view of the data pointed to by the {@code pDeviceIndices} field. */
-        @NativeType("uint32_t const *")
-        public @Nullable IntBuffer pDeviceIndices() { return VkBindAccelerationStructureMemoryInfoNV.npDeviceIndices(address()); }
+        public @Nullable @NativeType("uint32_t const *") IntBuffer pDeviceIndices() { return VkBindAccelerationStructureMemoryInfoNV.npDeviceIndices(address()); }
 
         /** Sets the specified value to the {@code sType} field. */
         public VkBindAccelerationStructureMemoryInfoNV.Buffer sType(@NativeType("VkStructureType") int value) { VkBindAccelerationStructureMemoryInfoNV.nsType(address(), value); return this; }

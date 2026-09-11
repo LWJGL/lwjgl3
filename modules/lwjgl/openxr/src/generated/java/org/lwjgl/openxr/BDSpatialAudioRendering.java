@@ -7,17 +7,45 @@ package org.lwjgl.openxr;
 
 import org.jspecify.annotations.*;
 
+import java.lang.foreign.*;
 import java.nio.*;
 
 import org.lwjgl.*;
-
 import org.lwjgl.system.*;
+import org.lwjgl.system.ffm.*;
 
 import static org.lwjgl.system.Checks.*;
-import static org.lwjgl.system.JNI.*;
 import static org.lwjgl.system.MemoryUtil.*;
+import static org.lwjgl.system.ffm.FFM.*;
 
 public class BDSpatialAudioRendering {
+
+    public static final Binding $ = ffmGenerate(Binding.class, XR.LIBRARY_CONFIG);
+
+    @FFMFunctionAddress
+    @FFMPrefix("xr")
+    public interface Binding {
+        int EnumerateSupportedAudioSampleRateBD(MemorySegment __functionAddress, @FFMPointer long session, @FFMUnsigned int sampleRateCapacityInput, @FFMPointer long sampleRateCountOutput, @FFMNullable @FFMPointer long sampleRates);
+        int QueryFramesPerBufferRangeBD(MemorySegment __functionAddress, @FFMPointer long session, @FFMUnsigned int sampleRate, @FFMPointer long min, @FFMPointer long max);
+        int CreateSpatialAudioRendererBD(MemorySegment __functionAddress, @FFMPointer long session, @FFMPointer long createInfo, @FFMPointer long renderer);
+        int DestroySpatialAudioRendererBD(MemorySegment __functionAddress, @FFMPointer long renderer);
+        int CreateSoundObstacleMaterialBD(MemorySegment __functionAddress, @FFMPointer long renderer, @FFMPointer long config, @FFMPointer long material);
+        int UpdateSoundObstacleMaterialConfigBD(MemorySegment __functionAddress, @FFMPointer long material, @FFMPointer long config);
+        int DestroySoundObstacleMaterialBD(MemorySegment __functionAddress, @FFMPointer long material);
+        int CreateSoundObstacleBD(MemorySegment __functionAddress, @FFMPointer long renderer, @FFMPointer long config, @FFMPointer long mesh, @FFMPointer long soundObstacle);
+        int UpdateSoundObstacleConfigBD(MemorySegment __functionAddress, @FFMPointer long soundObstacle, @FFMNullable @FFMPointer long config, @FFMNullable @FFMPointer long mesh, long flags);
+        int DestroySoundObstacleBD(MemorySegment __functionAddress, @FFMPointer long soundObstacle);
+        int CreateSoundObjectBD(MemorySegment __functionAddress, @FFMPointer long renderer, @FFMPointer long config, @FFMPointer long soundObject);
+        int UpdateSoundObjectConfigBD(MemorySegment __functionAddress, @FFMPointer long soundObject, @FFMPointer long config, long flags);
+        int SubmitSoundObjectBufferBD(MemorySegment __functionAddress, @FFMPointer long soundObject, @FFMPointer long buffer);
+        int DestroySoundObjectBD(MemorySegment __functionAddress, @FFMPointer long soundObject);
+        int CreateSoundFieldBD(MemorySegment __functionAddress, @FFMPointer long renderer, @FFMPointer long config, @FFMPointer long soundField);
+        int UpdateSoundFieldConfigBD(MemorySegment __functionAddress, @FFMPointer long soundField, @FFMNullable @FFMPointer long config, long flags);
+        int SubmitSoundFieldBufferBD(MemorySegment __functionAddress, @FFMPointer long soundField, @FFMPointer long buffer);
+        int DestroySoundFieldBD(MemorySegment __functionAddress, @FFMPointer long soundField);
+        int WaitAudioPeriodBD(MemorySegment __functionAddress, @FFMPointer long renderer, long timeout);
+        int EndAudioPeriodBD(MemorySegment __functionAddress, @FFMPointer long renderer);
+    }
 
     public static final int XR_BD_spatial_audio_rendering_SPEC_VERSION = 1;
 
@@ -147,28 +175,28 @@ public class BDSpatialAudioRendering {
         XR_SOUND_OBSTACLE_MATERIAL_TYPE_WOOD_ON_CONCRETE_BD          = 28,
         XR_SOUND_OBSTACLE_MATERIAL_TYPE_CUSTOM_BD                    = 29;
 
-    public static final int
-        XR_SOUND_OBSTACLE_ENABLED_BIT_BD   = 0x1,
-        XR_SOUND_OBSTACLE_POSE_BIT_BD      = 0x2,
-        XR_SOUND_OBSTACLE_MESH_BIT_BD      = 0x4,
-        XR_SOUND_OBSTACLE_MATERIALS_BIT_BD = 0x8;
+    public static final long
+        XR_SOUND_OBSTACLE_ENABLED_BIT_BD   = 0x1L,
+        XR_SOUND_OBSTACLE_POSE_BIT_BD      = 0x2L,
+        XR_SOUND_OBSTACLE_MESH_BIT_BD      = 0x4L,
+        XR_SOUND_OBSTACLE_MATERIALS_BIT_BD = 0x8L;
 
-    public static final int
-        XR_SOUND_OBJECT_ENABLED_BIT_BD                    = 0x1,
-        XR_SOUND_OBJECT_POSE_BIT_BD                       = 0x2,
-        XR_SOUND_OBJECT_DIRECTIVITY_BIT_BD                = 0x4,
-        XR_SOUND_OBJECT_SHAPE_BIT_BD                      = 0x8,
-        XR_SOUND_OBJECT_MAIN_VOLUME_BIT_BD                = 0x10,
-        XR_SOUND_OBJECT_REFLECTION_GAIN_BIT_BD            = 0x20,
-        XR_SOUND_OBJECT_ENABLE_DOPPLER_BIT_BD             = 0x40,
-        XR_SOUND_OBJECT_DIRECT_SOUND_ATTENUATION_BIT_BD   = 0x80,
-        XR_SOUND_OBJECT_INDIRECT_SOUND_ATTENUATION_BIT_BD = 0x100;
+    public static final long
+        XR_SOUND_OBJECT_ENABLED_BIT_BD                    = 0x1L,
+        XR_SOUND_OBJECT_POSE_BIT_BD                       = 0x2L,
+        XR_SOUND_OBJECT_DIRECTIVITY_BIT_BD                = 0x4L,
+        XR_SOUND_OBJECT_SHAPE_BIT_BD                      = 0x8L,
+        XR_SOUND_OBJECT_MAIN_VOLUME_BIT_BD                = 0x10L,
+        XR_SOUND_OBJECT_REFLECTION_GAIN_BIT_BD            = 0x20L,
+        XR_SOUND_OBJECT_ENABLE_DOPPLER_BIT_BD             = 0x40L,
+        XR_SOUND_OBJECT_DIRECT_SOUND_ATTENUATION_BIT_BD   = 0x80L,
+        XR_SOUND_OBJECT_INDIRECT_SOUND_ATTENUATION_BIT_BD = 0x100L;
 
-    public static final int
-        XR_SOUND_FIELD_ENABLED_BIT_BD     = 0x1,
-        XR_SOUND_FIELD_ORIENTATION_BIT_BD = 0x2,
-        XR_SOUND_FIELD_MAIN_VOLUME_BIT_BD = 0x4,
-        XR_SOUND_FIELD_LFE_GAIN_BIT_BD    = 0x8;
+    public static final long
+        XR_SOUND_FIELD_ENABLED_BIT_BD     = 0x1L,
+        XR_SOUND_FIELD_ORIENTATION_BIT_BD = 0x2L,
+        XR_SOUND_FIELD_MAIN_VOLUME_BIT_BD = 0x4L,
+        XR_SOUND_FIELD_LFE_GAIN_BIT_BD    = 0x8L;
 
     protected BDSpatialAudioRendering() {
         throw new UnsupportedOperationException();
@@ -178,16 +206,12 @@ public class BDSpatialAudioRendering {
 
     /** {@code XrResult xrEnumerateSupportedAudioSampleRateBD(XrSession session, uint32_t sampleRateCapacityInput, uint32_t * sampleRateCountOutput, XrAudioSampleRateBD * sampleRates)} */
     public static int nxrEnumerateSupportedAudioSampleRateBD(XrSession session, int sampleRateCapacityInput, long sampleRateCountOutput, long sampleRates) {
-        long __functionAddress = session.getCapabilities().xrEnumerateSupportedAudioSampleRateBD;
-        if (CHECKS) {
-            check(__functionAddress);
-        }
-        return callPPPI(session.address(), sampleRateCapacityInput, sampleRateCountOutput, sampleRates, __functionAddress);
+        var __functionAddress = session.capabilities().xrEnumerateSupportedAudioSampleRateBD;
+        return $.EnumerateSupportedAudioSampleRateBD(__functionAddress, session.address(), sampleRateCapacityInput, sampleRateCountOutput, sampleRates);
     }
 
     /** {@code XrResult xrEnumerateSupportedAudioSampleRateBD(XrSession session, uint32_t sampleRateCapacityInput, uint32_t * sampleRateCountOutput, XrAudioSampleRateBD * sampleRates)} */
-    @NativeType("XrResult")
-    public static int xrEnumerateSupportedAudioSampleRateBD(XrSession session, @NativeType("uint32_t *") IntBuffer sampleRateCountOutput, @NativeType("XrAudioSampleRateBD *") @Nullable IntBuffer sampleRates) {
+    public static @NativeType("XrResult") int xrEnumerateSupportedAudioSampleRateBD(XrSession session, @NativeType("uint32_t *") IntBuffer sampleRateCountOutput, @Nullable @NativeType("XrAudioSampleRateBD *") IntBuffer sampleRates) {
         if (CHECKS) {
             check(sampleRateCountOutput, 1);
         }
@@ -198,16 +222,12 @@ public class BDSpatialAudioRendering {
 
     /** {@code XrResult xrQueryFramesPerBufferRangeBD(XrSession session, XrAudioSampleRateBD sampleRate, uint32_t * min, uint32_t * max)} */
     public static int nxrQueryFramesPerBufferRangeBD(XrSession session, int sampleRate, long min, long max) {
-        long __functionAddress = session.getCapabilities().xrQueryFramesPerBufferRangeBD;
-        if (CHECKS) {
-            check(__functionAddress);
-        }
-        return callPPPI(session.address(), sampleRate, min, max, __functionAddress);
+        var __functionAddress = session.capabilities().xrQueryFramesPerBufferRangeBD;
+        return $.QueryFramesPerBufferRangeBD(__functionAddress, session.address(), sampleRate, min, max);
     }
 
     /** {@code XrResult xrQueryFramesPerBufferRangeBD(XrSession session, XrAudioSampleRateBD sampleRate, uint32_t * min, uint32_t * max)} */
-    @NativeType("XrResult")
-    public static int xrQueryFramesPerBufferRangeBD(XrSession session, @NativeType("XrAudioSampleRateBD") int sampleRate, @NativeType("uint32_t *") IntBuffer min, @NativeType("uint32_t *") IntBuffer max) {
+    public static @NativeType("XrResult") int xrQueryFramesPerBufferRangeBD(XrSession session, @NativeType("XrAudioSampleRateBD") int sampleRate, @NativeType("uint32_t *") IntBuffer min, @NativeType("uint32_t *") IntBuffer max) {
         if (CHECKS) {
             check(min, 1);
             check(max, 1);
@@ -219,16 +239,12 @@ public class BDSpatialAudioRendering {
 
     /** {@code XrResult xrCreateSpatialAudioRendererBD(XrSession session, XrSpatialAudioRendererCreateInfoBD const * createInfo, XrSpatialAudioRendererBD * renderer)} */
     public static int nxrCreateSpatialAudioRendererBD(XrSession session, long createInfo, long renderer) {
-        long __functionAddress = session.getCapabilities().xrCreateSpatialAudioRendererBD;
-        if (CHECKS) {
-            check(__functionAddress);
-        }
-        return callPPPI(session.address(), createInfo, renderer, __functionAddress);
+        var __functionAddress = session.capabilities().xrCreateSpatialAudioRendererBD;
+        return $.CreateSpatialAudioRendererBD(__functionAddress, session.address(), createInfo, renderer);
     }
 
     /** {@code XrResult xrCreateSpatialAudioRendererBD(XrSession session, XrSpatialAudioRendererCreateInfoBD const * createInfo, XrSpatialAudioRendererBD * renderer)} */
-    @NativeType("XrResult")
-    public static int xrCreateSpatialAudioRendererBD(XrSession session, @NativeType("XrSpatialAudioRendererCreateInfoBD const *") XrSpatialAudioRendererCreateInfoBD createInfo, @NativeType("XrSpatialAudioRendererBD *") PointerBuffer renderer) {
+    public static @NativeType("XrResult") int xrCreateSpatialAudioRendererBD(XrSession session, @NativeType("XrSpatialAudioRendererCreateInfoBD const *") XrSpatialAudioRendererCreateInfoBD createInfo, @NativeType("XrSpatialAudioRendererBD *") PointerBuffer renderer) {
         if (CHECKS) {
             check(renderer, 1);
         }
@@ -238,30 +254,24 @@ public class BDSpatialAudioRendering {
     // --- [ xrDestroySpatialAudioRendererBD ] ---
 
     /** {@code XrResult xrDestroySpatialAudioRendererBD(XrSpatialAudioRendererBD renderer)} */
-    @NativeType("XrResult")
-    public static int xrDestroySpatialAudioRendererBD(XrSpatialAudioRendererBD renderer) {
-        long __functionAddress = renderer.getCapabilities().xrDestroySpatialAudioRendererBD;
-        if (CHECKS) {
-            check(__functionAddress);
-        }
-        return callPI(renderer.address(), __functionAddress);
+    public static @NativeType("XrResult") int xrDestroySpatialAudioRendererBD(XrSpatialAudioRendererBD renderer) {
+        var __functionAddress = renderer.capabilities().xrDestroySpatialAudioRendererBD;
+        return $.DestroySpatialAudioRendererBD(__functionAddress, renderer.address());
     }
 
     // --- [ xrCreateSoundObstacleMaterialBD ] ---
 
     /** {@code XrResult xrCreateSoundObstacleMaterialBD(XrSpatialAudioRendererBD renderer, XrSoundObstacleMaterialConfigBD const * config, XrSoundObstacleMaterialBD * material)} */
     public static int nxrCreateSoundObstacleMaterialBD(XrSpatialAudioRendererBD renderer, long config, long material) {
-        long __functionAddress = renderer.getCapabilities().xrCreateSoundObstacleMaterialBD;
+        var __functionAddress = renderer.capabilities().xrCreateSoundObstacleMaterialBD;
         if (CHECKS) {
-            check(__functionAddress);
             XrSoundObstacleMaterialConfigBD.validate(config);
         }
-        return callPPPI(renderer.address(), config, material, __functionAddress);
+        return $.CreateSoundObstacleMaterialBD(__functionAddress, renderer.address(), config, material);
     }
 
     /** {@code XrResult xrCreateSoundObstacleMaterialBD(XrSpatialAudioRendererBD renderer, XrSoundObstacleMaterialConfigBD const * config, XrSoundObstacleMaterialBD * material)} */
-    @NativeType("XrResult")
-    public static int xrCreateSoundObstacleMaterialBD(XrSpatialAudioRendererBD renderer, @NativeType("XrSoundObstacleMaterialConfigBD const *") XrSoundObstacleMaterialConfigBD config, @NativeType("XrSoundObstacleMaterialBD *") PointerBuffer material) {
+    public static @NativeType("XrResult") int xrCreateSoundObstacleMaterialBD(XrSpatialAudioRendererBD renderer, @NativeType("XrSoundObstacleMaterialConfigBD const *") XrSoundObstacleMaterialConfigBD config, @NativeType("XrSoundObstacleMaterialBD *") PointerBuffer material) {
         if (CHECKS) {
             check(material, 1);
         }
@@ -272,48 +282,40 @@ public class BDSpatialAudioRendering {
 
     /** {@code XrResult xrUpdateSoundObstacleMaterialConfigBD(XrSoundObstacleMaterialBD material, XrSoundObstacleMaterialConfigBD const * config)} */
     public static int nxrUpdateSoundObstacleMaterialConfigBD(XrSoundObstacleMaterialBD material, long config) {
-        long __functionAddress = material.getCapabilities().xrUpdateSoundObstacleMaterialConfigBD;
+        var __functionAddress = material.capabilities().xrUpdateSoundObstacleMaterialConfigBD;
         if (CHECKS) {
-            check(__functionAddress);
             XrSoundObstacleMaterialConfigBD.validate(config);
         }
-        return callPPI(material.address(), config, __functionAddress);
+        return $.UpdateSoundObstacleMaterialConfigBD(__functionAddress, material.address(), config);
     }
 
     /** {@code XrResult xrUpdateSoundObstacleMaterialConfigBD(XrSoundObstacleMaterialBD material, XrSoundObstacleMaterialConfigBD const * config)} */
-    @NativeType("XrResult")
-    public static int xrUpdateSoundObstacleMaterialConfigBD(XrSoundObstacleMaterialBD material, @NativeType("XrSoundObstacleMaterialConfigBD const *") XrSoundObstacleMaterialConfigBD config) {
+    public static @NativeType("XrResult") int xrUpdateSoundObstacleMaterialConfigBD(XrSoundObstacleMaterialBD material, @NativeType("XrSoundObstacleMaterialConfigBD const *") XrSoundObstacleMaterialConfigBD config) {
         return nxrUpdateSoundObstacleMaterialConfigBD(material, config.address());
     }
 
     // --- [ xrDestroySoundObstacleMaterialBD ] ---
 
     /** {@code XrResult xrDestroySoundObstacleMaterialBD(XrSoundObstacleMaterialBD material)} */
-    @NativeType("XrResult")
-    public static int xrDestroySoundObstacleMaterialBD(XrSoundObstacleMaterialBD material) {
-        long __functionAddress = material.getCapabilities().xrDestroySoundObstacleMaterialBD;
-        if (CHECKS) {
-            check(__functionAddress);
-        }
-        return callPI(material.address(), __functionAddress);
+    public static @NativeType("XrResult") int xrDestroySoundObstacleMaterialBD(XrSoundObstacleMaterialBD material) {
+        var __functionAddress = material.capabilities().xrDestroySoundObstacleMaterialBD;
+        return $.DestroySoundObstacleMaterialBD(__functionAddress, material.address());
     }
 
     // --- [ xrCreateSoundObstacleBD ] ---
 
     /** {@code XrResult xrCreateSoundObstacleBD(XrSpatialAudioRendererBD renderer, XrSoundObstacleConfigBD const * config, XrSoundTriangleMeshBD const * mesh, XrSoundObstacleBD * soundObstacle)} */
     public static int nxrCreateSoundObstacleBD(XrSpatialAudioRendererBD renderer, long config, long mesh, long soundObstacle) {
-        long __functionAddress = renderer.getCapabilities().xrCreateSoundObstacleBD;
+        var __functionAddress = renderer.capabilities().xrCreateSoundObstacleBD;
         if (CHECKS) {
-            check(__functionAddress);
             XrSoundObstacleConfigBD.validate(config);
             XrSoundTriangleMeshBD.validate(mesh);
         }
-        return callPPPPI(renderer.address(), config, mesh, soundObstacle, __functionAddress);
+        return $.CreateSoundObstacleBD(__functionAddress, renderer.address(), config, mesh, soundObstacle);
     }
 
     /** {@code XrResult xrCreateSoundObstacleBD(XrSpatialAudioRendererBD renderer, XrSoundObstacleConfigBD const * config, XrSoundTriangleMeshBD const * mesh, XrSoundObstacleBD * soundObstacle)} */
-    @NativeType("XrResult")
-    public static int xrCreateSoundObstacleBD(XrSpatialAudioRendererBD renderer, @NativeType("XrSoundObstacleConfigBD const *") XrSoundObstacleConfigBD config, @NativeType("XrSoundTriangleMeshBD const *") XrSoundTriangleMeshBD mesh, @NativeType("XrSoundObstacleBD *") PointerBuffer soundObstacle) {
+    public static @NativeType("XrResult") int xrCreateSoundObstacleBD(XrSpatialAudioRendererBD renderer, @NativeType("XrSoundObstacleConfigBD const *") XrSoundObstacleConfigBD config, @NativeType("XrSoundTriangleMeshBD const *") XrSoundTriangleMeshBD mesh, @NativeType("XrSoundObstacleBD *") PointerBuffer soundObstacle) {
         if (CHECKS) {
             check(soundObstacle, 1);
         }
@@ -324,48 +326,44 @@ public class BDSpatialAudioRendering {
 
     /** {@code XrResult xrUpdateSoundObstacleConfigBD(XrSoundObstacleBD soundObstacle, XrSoundObstacleConfigBD const * config, XrSoundTriangleMeshBD const * mesh, XrSoundObstacleFlagsBD flags)} */
     public static int nxrUpdateSoundObstacleConfigBD(XrSoundObstacleBD soundObstacle, long config, long mesh, long flags) {
-        long __functionAddress = soundObstacle.getCapabilities().xrUpdateSoundObstacleConfigBD;
+        var __functionAddress = soundObstacle.capabilities().xrUpdateSoundObstacleConfigBD;
         if (CHECKS) {
-            check(__functionAddress);
-            if (config != NULL) { XrSoundObstacleConfigBD.validate(config); }
-            if (mesh != NULL) { XrSoundTriangleMeshBD.validate(mesh); }
+            if (config != NULL) {
+                XrSoundObstacleConfigBD.validate(config);
+            }
+            if (mesh != NULL) {
+                XrSoundTriangleMeshBD.validate(mesh);
+            }
         }
-        return callPPPJI(soundObstacle.address(), config, mesh, flags, __functionAddress);
+        return $.UpdateSoundObstacleConfigBD(__functionAddress, soundObstacle.address(), config, mesh, flags);
     }
 
     /** {@code XrResult xrUpdateSoundObstacleConfigBD(XrSoundObstacleBD soundObstacle, XrSoundObstacleConfigBD const * config, XrSoundTriangleMeshBD const * mesh, XrSoundObstacleFlagsBD flags)} */
-    @NativeType("XrResult")
-    public static int xrUpdateSoundObstacleConfigBD(XrSoundObstacleBD soundObstacle, @NativeType("XrSoundObstacleConfigBD const *") @Nullable XrSoundObstacleConfigBD config, @NativeType("XrSoundTriangleMeshBD const *") @Nullable XrSoundTriangleMeshBD mesh, @NativeType("XrSoundObstacleFlagsBD") long flags) {
+    public static @NativeType("XrResult") int xrUpdateSoundObstacleConfigBD(XrSoundObstacleBD soundObstacle, @Nullable @NativeType("XrSoundObstacleConfigBD const *") XrSoundObstacleConfigBD config, @Nullable @NativeType("XrSoundTriangleMeshBD const *") XrSoundTriangleMeshBD mesh, @NativeType("XrSoundObstacleFlagsBD") long flags) {
         return nxrUpdateSoundObstacleConfigBD(soundObstacle, memAddressSafe(config), memAddressSafe(mesh), flags);
     }
 
     // --- [ xrDestroySoundObstacleBD ] ---
 
     /** {@code XrResult xrDestroySoundObstacleBD(XrSoundObstacleBD soundObstacle)} */
-    @NativeType("XrResult")
-    public static int xrDestroySoundObstacleBD(XrSoundObstacleBD soundObstacle) {
-        long __functionAddress = soundObstacle.getCapabilities().xrDestroySoundObstacleBD;
-        if (CHECKS) {
-            check(__functionAddress);
-        }
-        return callPI(soundObstacle.address(), __functionAddress);
+    public static @NativeType("XrResult") int xrDestroySoundObstacleBD(XrSoundObstacleBD soundObstacle) {
+        var __functionAddress = soundObstacle.capabilities().xrDestroySoundObstacleBD;
+        return $.DestroySoundObstacleBD(__functionAddress, soundObstacle.address());
     }
 
     // --- [ xrCreateSoundObjectBD ] ---
 
     /** {@code XrResult xrCreateSoundObjectBD(XrSpatialAudioRendererBD renderer, XrSoundObjectConfigBD const * config, XrSoundObjectBD * soundObject)} */
     public static int nxrCreateSoundObjectBD(XrSpatialAudioRendererBD renderer, long config, long soundObject) {
-        long __functionAddress = renderer.getCapabilities().xrCreateSoundObjectBD;
+        var __functionAddress = renderer.capabilities().xrCreateSoundObjectBD;
         if (CHECKS) {
-            check(__functionAddress);
             XrSoundObjectConfigBD.validate(config);
         }
-        return callPPPI(renderer.address(), config, soundObject, __functionAddress);
+        return $.CreateSoundObjectBD(__functionAddress, renderer.address(), config, soundObject);
     }
 
     /** {@code XrResult xrCreateSoundObjectBD(XrSpatialAudioRendererBD renderer, XrSoundObjectConfigBD const * config, XrSoundObjectBD * soundObject)} */
-    @NativeType("XrResult")
-    public static int xrCreateSoundObjectBD(XrSpatialAudioRendererBD renderer, @NativeType("XrSoundObjectConfigBD const *") XrSoundObjectConfigBD config, @NativeType("XrSoundObjectBD *") PointerBuffer soundObject) {
+    public static @NativeType("XrResult") int xrCreateSoundObjectBD(XrSpatialAudioRendererBD renderer, @NativeType("XrSoundObjectConfigBD const *") XrSoundObjectConfigBD config, @NativeType("XrSoundObjectBD *") PointerBuffer soundObject) {
         if (CHECKS) {
             check(soundObject, 1);
         }
@@ -376,17 +374,15 @@ public class BDSpatialAudioRendering {
 
     /** {@code XrResult xrUpdateSoundObjectConfigBD(XrSoundObjectBD soundObject, XrSoundObjectConfigBD const * config, XrSoundObjectFlagsBD flags)} */
     public static int nxrUpdateSoundObjectConfigBD(XrSoundObjectBD soundObject, long config, long flags) {
-        long __functionAddress = soundObject.getCapabilities().xrUpdateSoundObjectConfigBD;
+        var __functionAddress = soundObject.capabilities().xrUpdateSoundObjectConfigBD;
         if (CHECKS) {
-            check(__functionAddress);
             XrSoundObjectConfigBD.validate(config);
         }
-        return callPPJI(soundObject.address(), config, flags, __functionAddress);
+        return $.UpdateSoundObjectConfigBD(__functionAddress, soundObject.address(), config, flags);
     }
 
     /** {@code XrResult xrUpdateSoundObjectConfigBD(XrSoundObjectBD soundObject, XrSoundObjectConfigBD const * config, XrSoundObjectFlagsBD flags)} */
-    @NativeType("XrResult")
-    public static int xrUpdateSoundObjectConfigBD(XrSoundObjectBD soundObject, @NativeType("XrSoundObjectConfigBD const *") XrSoundObjectConfigBD config, @NativeType("XrSoundObjectFlagsBD") long flags) {
+    public static @NativeType("XrResult") int xrUpdateSoundObjectConfigBD(XrSoundObjectBD soundObject, @NativeType("XrSoundObjectConfigBD const *") XrSoundObjectConfigBD config, @NativeType("XrSoundObjectFlagsBD") long flags) {
         return nxrUpdateSoundObjectConfigBD(soundObject, config.address(), flags);
     }
 
@@ -394,47 +390,39 @@ public class BDSpatialAudioRendering {
 
     /** {@code XrResult xrSubmitSoundObjectBufferBD(XrSoundObjectBD soundObject, XrAudioBufferBD const * buffer)} */
     public static int nxrSubmitSoundObjectBufferBD(XrSoundObjectBD soundObject, long buffer) {
-        long __functionAddress = soundObject.getCapabilities().xrSubmitSoundObjectBufferBD;
+        var __functionAddress = soundObject.capabilities().xrSubmitSoundObjectBufferBD;
         if (CHECKS) {
-            check(__functionAddress);
             XrAudioBufferBD.validate(buffer);
         }
-        return callPPI(soundObject.address(), buffer, __functionAddress);
+        return $.SubmitSoundObjectBufferBD(__functionAddress, soundObject.address(), buffer);
     }
 
     /** {@code XrResult xrSubmitSoundObjectBufferBD(XrSoundObjectBD soundObject, XrAudioBufferBD const * buffer)} */
-    @NativeType("XrResult")
-    public static int xrSubmitSoundObjectBufferBD(XrSoundObjectBD soundObject, @NativeType("XrAudioBufferBD const *") XrAudioBufferBD buffer) {
+    public static @NativeType("XrResult") int xrSubmitSoundObjectBufferBD(XrSoundObjectBD soundObject, @NativeType("XrAudioBufferBD const *") XrAudioBufferBD buffer) {
         return nxrSubmitSoundObjectBufferBD(soundObject, buffer.address());
     }
 
     // --- [ xrDestroySoundObjectBD ] ---
 
     /** {@code XrResult xrDestroySoundObjectBD(XrSoundObjectBD soundObject)} */
-    @NativeType("XrResult")
-    public static int xrDestroySoundObjectBD(XrSoundObjectBD soundObject) {
-        long __functionAddress = soundObject.getCapabilities().xrDestroySoundObjectBD;
-        if (CHECKS) {
-            check(__functionAddress);
-        }
-        return callPI(soundObject.address(), __functionAddress);
+    public static @NativeType("XrResult") int xrDestroySoundObjectBD(XrSoundObjectBD soundObject) {
+        var __functionAddress = soundObject.capabilities().xrDestroySoundObjectBD;
+        return $.DestroySoundObjectBD(__functionAddress, soundObject.address());
     }
 
     // --- [ xrCreateSoundFieldBD ] ---
 
     /** {@code XrResult xrCreateSoundFieldBD(XrSpatialAudioRendererBD renderer, XrSoundFieldConfigBD const * config, XrSoundFieldBD * soundField)} */
     public static int nxrCreateSoundFieldBD(XrSpatialAudioRendererBD renderer, long config, long soundField) {
-        long __functionAddress = renderer.getCapabilities().xrCreateSoundFieldBD;
+        var __functionAddress = renderer.capabilities().xrCreateSoundFieldBD;
         if (CHECKS) {
-            check(__functionAddress);
             XrSoundFieldConfigBD.validate(config);
         }
-        return callPPPI(renderer.address(), config, soundField, __functionAddress);
+        return $.CreateSoundFieldBD(__functionAddress, renderer.address(), config, soundField);
     }
 
     /** {@code XrResult xrCreateSoundFieldBD(XrSpatialAudioRendererBD renderer, XrSoundFieldConfigBD const * config, XrSoundFieldBD * soundField)} */
-    @NativeType("XrResult")
-    public static int xrCreateSoundFieldBD(XrSpatialAudioRendererBD renderer, @NativeType("XrSoundFieldConfigBD const *") XrSoundFieldConfigBD config, @NativeType("XrSoundFieldBD *") PointerBuffer soundField) {
+    public static @NativeType("XrResult") int xrCreateSoundFieldBD(XrSpatialAudioRendererBD renderer, @NativeType("XrSoundFieldConfigBD const *") XrSoundFieldConfigBD config, @NativeType("XrSoundFieldBD *") PointerBuffer soundField) {
         if (CHECKS) {
             check(soundField, 1);
         }
@@ -445,17 +433,17 @@ public class BDSpatialAudioRendering {
 
     /** {@code XrResult xrUpdateSoundFieldConfigBD(XrSoundFieldBD soundField, XrSoundFieldConfigBD const * config, XrSoundFieldFlagsBD flags)} */
     public static int nxrUpdateSoundFieldConfigBD(XrSoundFieldBD soundField, long config, long flags) {
-        long __functionAddress = soundField.getCapabilities().xrUpdateSoundFieldConfigBD;
+        var __functionAddress = soundField.capabilities().xrUpdateSoundFieldConfigBD;
         if (CHECKS) {
-            check(__functionAddress);
-            if (config != NULL) { XrSoundFieldConfigBD.validate(config); }
+            if (config != NULL) {
+                XrSoundFieldConfigBD.validate(config);
+            }
         }
-        return callPPJI(soundField.address(), config, flags, __functionAddress);
+        return $.UpdateSoundFieldConfigBD(__functionAddress, soundField.address(), config, flags);
     }
 
     /** {@code XrResult xrUpdateSoundFieldConfigBD(XrSoundFieldBD soundField, XrSoundFieldConfigBD const * config, XrSoundFieldFlagsBD flags)} */
-    @NativeType("XrResult")
-    public static int xrUpdateSoundFieldConfigBD(XrSoundFieldBD soundField, @NativeType("XrSoundFieldConfigBD const *") @Nullable XrSoundFieldConfigBD config, @NativeType("XrSoundFieldFlagsBD") long flags) {
+    public static @NativeType("XrResult") int xrUpdateSoundFieldConfigBD(XrSoundFieldBD soundField, @Nullable @NativeType("XrSoundFieldConfigBD const *") XrSoundFieldConfigBD config, @NativeType("XrSoundFieldFlagsBD") long flags) {
         return nxrUpdateSoundFieldConfigBD(soundField, memAddressSafe(config), flags);
     }
 
@@ -463,54 +451,40 @@ public class BDSpatialAudioRendering {
 
     /** {@code XrResult xrSubmitSoundFieldBufferBD(XrSoundFieldBD soundField, XrAudioBufferBD const * buffer)} */
     public static int nxrSubmitSoundFieldBufferBD(XrSoundFieldBD soundField, long buffer) {
-        long __functionAddress = soundField.getCapabilities().xrSubmitSoundFieldBufferBD;
+        var __functionAddress = soundField.capabilities().xrSubmitSoundFieldBufferBD;
         if (CHECKS) {
-            check(__functionAddress);
             XrAudioBufferBD.validate(buffer);
         }
-        return callPPI(soundField.address(), buffer, __functionAddress);
+        return $.SubmitSoundFieldBufferBD(__functionAddress, soundField.address(), buffer);
     }
 
     /** {@code XrResult xrSubmitSoundFieldBufferBD(XrSoundFieldBD soundField, XrAudioBufferBD const * buffer)} */
-    @NativeType("XrResult")
-    public static int xrSubmitSoundFieldBufferBD(XrSoundFieldBD soundField, @NativeType("XrAudioBufferBD const *") XrAudioBufferBD buffer) {
+    public static @NativeType("XrResult") int xrSubmitSoundFieldBufferBD(XrSoundFieldBD soundField, @NativeType("XrAudioBufferBD const *") XrAudioBufferBD buffer) {
         return nxrSubmitSoundFieldBufferBD(soundField, buffer.address());
     }
 
     // --- [ xrDestroySoundFieldBD ] ---
 
     /** {@code XrResult xrDestroySoundFieldBD(XrSoundFieldBD soundField)} */
-    @NativeType("XrResult")
-    public static int xrDestroySoundFieldBD(XrSoundFieldBD soundField) {
-        long __functionAddress = soundField.getCapabilities().xrDestroySoundFieldBD;
-        if (CHECKS) {
-            check(__functionAddress);
-        }
-        return callPI(soundField.address(), __functionAddress);
+    public static @NativeType("XrResult") int xrDestroySoundFieldBD(XrSoundFieldBD soundField) {
+        var __functionAddress = soundField.capabilities().xrDestroySoundFieldBD;
+        return $.DestroySoundFieldBD(__functionAddress, soundField.address());
     }
 
     // --- [ xrWaitAudioPeriodBD ] ---
 
     /** {@code XrResult xrWaitAudioPeriodBD(XrSpatialAudioRendererBD renderer, XrDuration timeout)} */
-    @NativeType("XrResult")
-    public static int xrWaitAudioPeriodBD(XrSpatialAudioRendererBD renderer, @NativeType("XrDuration") long timeout) {
-        long __functionAddress = renderer.getCapabilities().xrWaitAudioPeriodBD;
-        if (CHECKS) {
-            check(__functionAddress);
-        }
-        return callPJI(renderer.address(), timeout, __functionAddress);
+    public static @NativeType("XrResult") int xrWaitAudioPeriodBD(XrSpatialAudioRendererBD renderer, @NativeType("XrDuration") long timeout) {
+        var __functionAddress = renderer.capabilities().xrWaitAudioPeriodBD;
+        return $.WaitAudioPeriodBD(__functionAddress, renderer.address(), timeout);
     }
 
     // --- [ xrEndAudioPeriodBD ] ---
 
     /** {@code XrResult xrEndAudioPeriodBD(XrSpatialAudioRendererBD renderer)} */
-    @NativeType("XrResult")
-    public static int xrEndAudioPeriodBD(XrSpatialAudioRendererBD renderer) {
-        long __functionAddress = renderer.getCapabilities().xrEndAudioPeriodBD;
-        if (CHECKS) {
-            check(__functionAddress);
-        }
-        return callPI(renderer.address(), __functionAddress);
+    public static @NativeType("XrResult") int xrEndAudioPeriodBD(XrSpatialAudioRendererBD renderer) {
+        var __functionAddress = renderer.capabilities().xrEndAudioPeriodBD;
+        return $.EndAudioPeriodBD(__functionAddress, renderer.address());
     }
 
 }

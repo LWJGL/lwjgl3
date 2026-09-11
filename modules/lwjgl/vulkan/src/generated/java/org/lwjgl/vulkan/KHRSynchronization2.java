@@ -7,15 +7,31 @@ package org.lwjgl.vulkan;
 
 import org.jspecify.annotations.*;
 
+import java.lang.foreign.*;
 import java.nio.*;
 
 import org.lwjgl.system.*;
+import org.lwjgl.system.Struct;
+import org.lwjgl.system.ffm.*;
 
 import static org.lwjgl.system.Checks.*;
-import static org.lwjgl.system.JNI.*;
 import static org.lwjgl.system.MemoryUtil.*;
+import static org.lwjgl.system.ffm.FFM.*;
 
 public class KHRSynchronization2 {
+
+    public static final Binding $ = ffmGenerate(Binding.class, VK.LIBRARY_CONFIG);
+
+    @FFMFunctionAddress
+    @FFMPrefix("vk")
+    public interface Binding {
+        void CmdSetEvent2KHR(MemorySegment __functionAddress, @FFMPointer long commandBuffer, long event, @FFMPointer long pDependencyInfo);
+        void CmdResetEvent2KHR(MemorySegment __functionAddress, @FFMPointer long commandBuffer, long event, long stageMask);
+        void CmdWaitEvents2KHR(MemorySegment __functionAddress, @FFMPointer long commandBuffer, @FFMUnsigned int eventCount, @FFMPointer long pEvents, @FFMPointer long pDependencyInfos);
+        void CmdPipelineBarrier2KHR(MemorySegment __functionAddress, @FFMPointer long commandBuffer, @FFMPointer long pDependencyInfo);
+        void CmdWriteTimestamp2KHR(MemorySegment __functionAddress, @FFMPointer long commandBuffer, long stage, long queryPool, @FFMUnsigned int query);
+        int QueueSubmit2KHR(MemorySegment __functionAddress, @FFMPointer long queue, @FFMUnsigned int submitCount, @FFMNullable @FFMPointer long pSubmits, long fence);
+    }
 
     public static final int VK_KHR_SYNCHRONIZATION_2_SPEC_VERSION = 1;
 
@@ -133,12 +149,11 @@ public class KHRSynchronization2 {
 
     /** {@code void vkCmdSetEvent2KHR(VkCommandBuffer commandBuffer, VkEvent event, VkDependencyInfo const * pDependencyInfo)} */
     public static void nvkCmdSetEvent2KHR(VkCommandBuffer commandBuffer, long event, long pDependencyInfo) {
-        long __functionAddress = commandBuffer.getCapabilities().vkCmdSetEvent2KHR;
+        var __functionAddress = commandBuffer.capabilities().vkCmdSetEvent2KHR;
         if (CHECKS) {
-            check(__functionAddress);
             VkDependencyInfo.validate(pDependencyInfo);
         }
-        callPJPV(commandBuffer.address(), event, pDependencyInfo, __functionAddress);
+        $.CmdSetEvent2KHR(__functionAddress, commandBuffer.address(), event, pDependencyInfo);
     }
 
     /** {@code void vkCmdSetEvent2KHR(VkCommandBuffer commandBuffer, VkEvent event, VkDependencyInfo const * pDependencyInfo)} */
@@ -150,23 +165,19 @@ public class KHRSynchronization2 {
 
     /** {@code void vkCmdResetEvent2KHR(VkCommandBuffer commandBuffer, VkEvent event, VkPipelineStageFlags2 stageMask)} */
     public static void vkCmdResetEvent2KHR(VkCommandBuffer commandBuffer, @NativeType("VkEvent") long event, @NativeType("VkPipelineStageFlags2") long stageMask) {
-        long __functionAddress = commandBuffer.getCapabilities().vkCmdResetEvent2KHR;
-        if (CHECKS) {
-            check(__functionAddress);
-        }
-        callPJJV(commandBuffer.address(), event, stageMask, __functionAddress);
+        var __functionAddress = commandBuffer.capabilities().vkCmdResetEvent2KHR;
+        $.CmdResetEvent2KHR(__functionAddress, commandBuffer.address(), event, stageMask);
     }
 
     // --- [ vkCmdWaitEvents2KHR ] ---
 
     /** {@code void vkCmdWaitEvents2KHR(VkCommandBuffer commandBuffer, uint32_t eventCount, VkEvent const * pEvents, VkDependencyInfo const * pDependencyInfos)} */
     public static void nvkCmdWaitEvents2KHR(VkCommandBuffer commandBuffer, int eventCount, long pEvents, long pDependencyInfos) {
-        long __functionAddress = commandBuffer.getCapabilities().vkCmdWaitEvents2KHR;
+        var __functionAddress = commandBuffer.capabilities().vkCmdWaitEvents2KHR;
         if (CHECKS) {
-            check(__functionAddress);
             Struct.validate(pDependencyInfos, eventCount, VkDependencyInfo.SIZEOF, VkDependencyInfo::validate);
         }
-        callPPPV(commandBuffer.address(), eventCount, pEvents, pDependencyInfos, __functionAddress);
+        $.CmdWaitEvents2KHR(__functionAddress, commandBuffer.address(), eventCount, pEvents, pDependencyInfos);
     }
 
     /** {@code void vkCmdWaitEvents2KHR(VkCommandBuffer commandBuffer, uint32_t eventCount, VkEvent const * pEvents, VkDependencyInfo const * pDependencyInfos)} */
@@ -181,12 +192,11 @@ public class KHRSynchronization2 {
 
     /** {@code void vkCmdPipelineBarrier2KHR(VkCommandBuffer commandBuffer, VkDependencyInfo const * pDependencyInfo)} */
     public static void nvkCmdPipelineBarrier2KHR(VkCommandBuffer commandBuffer, long pDependencyInfo) {
-        long __functionAddress = commandBuffer.getCapabilities().vkCmdPipelineBarrier2KHR;
+        var __functionAddress = commandBuffer.capabilities().vkCmdPipelineBarrier2KHR;
         if (CHECKS) {
-            check(__functionAddress);
             VkDependencyInfo.validate(pDependencyInfo);
         }
-        callPPV(commandBuffer.address(), pDependencyInfo, __functionAddress);
+        $.CmdPipelineBarrier2KHR(__functionAddress, commandBuffer.address(), pDependencyInfo);
     }
 
     /** {@code void vkCmdPipelineBarrier2KHR(VkCommandBuffer commandBuffer, VkDependencyInfo const * pDependencyInfo)} */
@@ -198,40 +208,26 @@ public class KHRSynchronization2 {
 
     /** {@code void vkCmdWriteTimestamp2KHR(VkCommandBuffer commandBuffer, VkPipelineStageFlags2 stage, VkQueryPool queryPool, uint32_t query)} */
     public static void vkCmdWriteTimestamp2KHR(VkCommandBuffer commandBuffer, @NativeType("VkPipelineStageFlags2") long stage, @NativeType("VkQueryPool") long queryPool, @NativeType("uint32_t") int query) {
-        long __functionAddress = commandBuffer.getCapabilities().vkCmdWriteTimestamp2KHR;
-        if (CHECKS) {
-            check(__functionAddress);
-        }
-        callPJJV(commandBuffer.address(), stage, queryPool, query, __functionAddress);
+        var __functionAddress = commandBuffer.capabilities().vkCmdWriteTimestamp2KHR;
+        $.CmdWriteTimestamp2KHR(__functionAddress, commandBuffer.address(), stage, queryPool, query);
     }
 
     // --- [ vkQueueSubmit2KHR ] ---
 
     /** {@code VkResult vkQueueSubmit2KHR(VkQueue queue, uint32_t submitCount, VkSubmitInfo2 const * pSubmits, VkFence fence)} */
     public static int nvkQueueSubmit2KHR(VkQueue queue, int submitCount, long pSubmits, long fence) {
-        long __functionAddress = queue.getCapabilities().vkQueueSubmit2KHR;
+        var __functionAddress = queue.capabilities().vkQueueSubmit2KHR;
         if (CHECKS) {
-            check(__functionAddress);
-            if (pSubmits != NULL) { Struct.validate(pSubmits, submitCount, VkSubmitInfo2.SIZEOF, VkSubmitInfo2::validate); }
+            if (pSubmits != NULL) {
+                Struct.validate(pSubmits, submitCount, VkSubmitInfo2.SIZEOF, VkSubmitInfo2::validate);
+            }
         }
-        return callPPJI(queue.address(), submitCount, pSubmits, fence, __functionAddress);
+        return $.QueueSubmit2KHR(__functionAddress, queue.address(), submitCount, pSubmits, fence);
     }
 
     /** {@code VkResult vkQueueSubmit2KHR(VkQueue queue, uint32_t submitCount, VkSubmitInfo2 const * pSubmits, VkFence fence)} */
-    @NativeType("VkResult")
-    public static int vkQueueSubmit2KHR(VkQueue queue, @NativeType("VkSubmitInfo2 const *") VkSubmitInfo2.@Nullable Buffer pSubmits, @NativeType("VkFence") long fence) {
+    public static @NativeType("VkResult") int vkQueueSubmit2KHR(VkQueue queue, @NativeType("VkSubmitInfo2 const *") VkSubmitInfo2.@Nullable Buffer pSubmits, @NativeType("VkFence") long fence) {
         return nvkQueueSubmit2KHR(queue, remainingSafe(pSubmits), memAddressSafe(pSubmits), fence);
-    }
-
-    /** {@code void vkCmdWaitEvents2KHR(VkCommandBuffer commandBuffer, uint32_t eventCount, VkEvent const * pEvents, VkDependencyInfo const * pDependencyInfos)} */
-    public static void vkCmdWaitEvents2KHR(VkCommandBuffer commandBuffer, @NativeType("VkEvent const *") long[] pEvents, @NativeType("VkDependencyInfo const *") VkDependencyInfo.Buffer pDependencyInfos) {
-        long __functionAddress = commandBuffer.getCapabilities().vkCmdWaitEvents2KHR;
-        if (CHECKS) {
-            check(__functionAddress);
-            check(pDependencyInfos, pEvents.length);
-            Struct.validate(pDependencyInfos.address(), pEvents.length, VkDependencyInfo.SIZEOF, VkDependencyInfo::validate);
-        }
-        callPPPV(commandBuffer.address(), pEvents.length, pEvents, pDependencyInfos.address(), __functionAddress);
     }
 
 }

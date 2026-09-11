@@ -13,7 +13,6 @@ import org.lwjgl.*;
 import org.lwjgl.system.*;
 
 import static org.lwjgl.system.MemoryUtil.*;
-import static org.lwjgl.system.MemoryStack.*;
 
 /**
  * <pre>{@code
@@ -42,7 +41,7 @@ public class VkImageCompressionControlEXT extends Struct<VkImageCompressionContr
         PFIXEDRATEFLAGS;
 
     static {
-        Layout layout = __struct(
+        var layout = __struct(
             __member(4),
             __member(POINTER_SIZE),
             __member(4),
@@ -76,27 +75,23 @@ public class VkImageCompressionControlEXT extends Struct<VkImageCompressionContr
      * <p>The created instance holds a strong reference to the container object.</p>
      */
     public VkImageCompressionControlEXT(ByteBuffer container) {
-        super(memAddress(container), __checkContainer(container, SIZEOF));
+        __checkContainer(container, SIZEOF);
+        super(memAddress(container), container);
     }
 
     @Override
     public int sizeof() { return SIZEOF; }
 
     /** @return the value of the {@code sType} field. */
-    @NativeType("VkStructureType")
-    public int sType() { return nsType(address()); }
+    public @NativeType("VkStructureType") int sType() { return nsType(address()); }
     /** @return the value of the {@code pNext} field. */
-    @NativeType("void const *")
-    public long pNext() { return npNext(address()); }
+    public @NativeType("void const *") long pNext() { return npNext(address()); }
     /** @return the value of the {@code flags} field. */
-    @NativeType("VkImageCompressionFlagsEXT")
-    public int flags() { return nflags(address()); }
+    public @NativeType("VkImageCompressionFlagsEXT") int flags() { return nflags(address()); }
     /** @return the value of the {@code compressionControlPlaneCount} field. */
-    @NativeType("uint32_t")
-    public int compressionControlPlaneCount() { return ncompressionControlPlaneCount(address()); }
+    public @NativeType("uint32_t") int compressionControlPlaneCount() { return ncompressionControlPlaneCount(address()); }
     /** @return a {@link IntBuffer} view of the data pointed to by the {@code pFixedRateFlags} field. */
-    @NativeType("VkImageCompressionFixedRateFlagsEXT *")
-    public @Nullable IntBuffer pFixedRateFlags() { return npFixedRateFlags(address()); }
+    public @Nullable @NativeType("VkImageCompressionFixedRateFlagsEXT *") IntBuffer pFixedRateFlags() { return npFixedRateFlags(address()); }
 
     /** Sets the specified value to the {@code sType} field. */
     public VkImageCompressionControlEXT sType(@NativeType("VkStructureType") int value) { nsType(address(), value); return this; }
@@ -124,7 +119,6 @@ public class VkImageCompressionControlEXT extends Struct<VkImageCompressionContr
         flags(flags);
         compressionControlPlaneCount(compressionControlPlaneCount);
         pFixedRateFlags(pFixedRateFlags);
-
         return this;
     }
 
@@ -154,7 +148,7 @@ public class VkImageCompressionControlEXT extends Struct<VkImageCompressionContr
 
     /** Returns a new {@code VkImageCompressionControlEXT} instance allocated with {@link BufferUtils}. */
     public static VkImageCompressionControlEXT create() {
-        ByteBuffer container = BufferUtils.createByteBuffer(SIZEOF);
+        var container = BufferUtils.createByteBuffer(SIZEOF);
         return new VkImageCompressionControlEXT(memAddress(container), container);
     }
 
@@ -192,7 +186,7 @@ public class VkImageCompressionControlEXT extends Struct<VkImageCompressionContr
      * @param capacity the buffer capacity
      */
     public static VkImageCompressionControlEXT.Buffer create(int capacity) {
-        ByteBuffer container = __create(capacity, SIZEOF);
+        var container = __create(capacity, SIZEOF);
         return new Buffer(memAddress(container), container, -1, 0, capacity, capacity);
     }
 
@@ -251,13 +245,13 @@ public class VkImageCompressionControlEXT extends Struct<VkImageCompressionContr
 
     // -----------------------------------
 
-    /** Unsafe version of {@link #sType}. */
+    /** Unsafe version of {@link #sType() sType}. */
     public static int nsType(long struct) { return memGetInt(struct + VkImageCompressionControlEXT.STYPE); }
-    /** Unsafe version of {@link #pNext}. */
+    /** Unsafe version of {@link #pNext() pNext}. */
     public static long npNext(long struct) { return memGetAddress(struct + VkImageCompressionControlEXT.PNEXT); }
-    /** Unsafe version of {@link #flags}. */
+    /** Unsafe version of {@link #flags() flags}. */
     public static int nflags(long struct) { return memGetInt(struct + VkImageCompressionControlEXT.FLAGS); }
-    /** Unsafe version of {@link #compressionControlPlaneCount}. */
+    /** Unsafe version of {@link #compressionControlPlaneCount() compressionControlPlaneCount}. */
     public static int ncompressionControlPlaneCount(long struct) { return memGetInt(struct + VkImageCompressionControlEXT.COMPRESSIONCONTROLPLANECOUNT); }
     /** Unsafe version of {@link #pFixedRateFlags() pFixedRateFlags}. */
     public static @Nullable IntBuffer npFixedRateFlags(long struct) { return memIntBufferSafe(memGetAddress(struct + VkImageCompressionControlEXT.PFIXEDRATEFLAGS), ncompressionControlPlaneCount(struct)); }
@@ -271,7 +265,12 @@ public class VkImageCompressionControlEXT extends Struct<VkImageCompressionContr
     /** Sets the specified value to the {@code compressionControlPlaneCount} field of the specified {@code struct}. */
     public static void ncompressionControlPlaneCount(long struct, int value) { memPutInt(struct + VkImageCompressionControlEXT.COMPRESSIONCONTROLPLANECOUNT, value); }
     /** Unsafe version of {@link #pFixedRateFlags(IntBuffer) pFixedRateFlags}. */
-    public static void npFixedRateFlags(long struct, @Nullable IntBuffer value) { memPutAddress(struct + VkImageCompressionControlEXT.PFIXEDRATEFLAGS, memAddressSafe(value)); if (value != null) { ncompressionControlPlaneCount(struct, value.remaining()); } }
+    public static void npFixedRateFlags(long struct, @Nullable IntBuffer value) {
+        memPutAddress(struct + VkImageCompressionControlEXT.PFIXEDRATEFLAGS, memAddressSafe(value));
+        if (value != null) {
+            ncompressionControlPlaneCount(struct, value.remaining());
+        }
+    }
 
     // -----------------------------------
 
@@ -317,20 +316,15 @@ public class VkImageCompressionControlEXT extends Struct<VkImageCompressionContr
         }
 
         /** @return the value of the {@code sType} field. */
-        @NativeType("VkStructureType")
-        public int sType() { return VkImageCompressionControlEXT.nsType(address()); }
+        public @NativeType("VkStructureType") int sType() { return VkImageCompressionControlEXT.nsType(address()); }
         /** @return the value of the {@code pNext} field. */
-        @NativeType("void const *")
-        public long pNext() { return VkImageCompressionControlEXT.npNext(address()); }
+        public @NativeType("void const *") long pNext() { return VkImageCompressionControlEXT.npNext(address()); }
         /** @return the value of the {@code flags} field. */
-        @NativeType("VkImageCompressionFlagsEXT")
-        public int flags() { return VkImageCompressionControlEXT.nflags(address()); }
+        public @NativeType("VkImageCompressionFlagsEXT") int flags() { return VkImageCompressionControlEXT.nflags(address()); }
         /** @return the value of the {@code compressionControlPlaneCount} field. */
-        @NativeType("uint32_t")
-        public int compressionControlPlaneCount() { return VkImageCompressionControlEXT.ncompressionControlPlaneCount(address()); }
+        public @NativeType("uint32_t") int compressionControlPlaneCount() { return VkImageCompressionControlEXT.ncompressionControlPlaneCount(address()); }
         /** @return a {@link IntBuffer} view of the data pointed to by the {@code pFixedRateFlags} field. */
-        @NativeType("VkImageCompressionFixedRateFlagsEXT *")
-        public @Nullable IntBuffer pFixedRateFlags() { return VkImageCompressionControlEXT.npFixedRateFlags(address()); }
+        public @Nullable @NativeType("VkImageCompressionFixedRateFlagsEXT *") IntBuffer pFixedRateFlags() { return VkImageCompressionControlEXT.npFixedRateFlags(address()); }
 
         /** Sets the specified value to the {@code sType} field. */
         public VkImageCompressionControlEXT.Buffer sType(@NativeType("VkStructureType") int value) { VkImageCompressionControlEXT.nsType(address(), value); return this; }

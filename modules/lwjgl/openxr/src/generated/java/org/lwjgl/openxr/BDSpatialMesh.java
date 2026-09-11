@@ -17,9 +17,9 @@ public final class BDSpatialMesh {
 
     public static final int XR_SENSE_DATA_PROVIDER_TYPE_MESH_BD = 1000393000;
 
-    public static final int
-        XR_SPATIAL_MESH_CONFIG_SEMANTIC_BIT_BD                   = 0x1,
-        XR_SPATIAL_MESH_CONFIG_ALIGN_SEMANTIC_WITH_VERTEX_BIT_BD = 0x2;
+    public static final long
+        XR_SPATIAL_MESH_CONFIG_SEMANTIC_BIT_BD                   = 0x1L,
+        XR_SPATIAL_MESH_CONFIG_ALIGN_SEMANTIC_WITH_VERTEX_BIT_BD = 0x2L;
 
     public static final int
         XR_SPATIAL_MESH_LOD_COARSE_BD = 0,

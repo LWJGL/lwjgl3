@@ -14,7 +14,6 @@ import org.lwjgl.system.*;
 
 import static org.lwjgl.system.Checks.*;
 import static org.lwjgl.system.MemoryUtil.*;
-import static org.lwjgl.system.MemoryStack.*;
 
 /**
  * <pre><code>
@@ -46,7 +45,7 @@ public class IOURingZCRXRQ extends Struct<IOURingZCRXRQ> implements NativeResour
         RING_PTR;
 
     static {
-        Layout layout = __struct(
+        var layout = __struct(
             __member(POINTER_SIZE),
             __member(POINTER_SIZE),
             __member(4),
@@ -82,30 +81,25 @@ public class IOURingZCRXRQ extends Struct<IOURingZCRXRQ> implements NativeResour
      * <p>The created instance holds a strong reference to the container object.</p>
      */
     public IOURingZCRXRQ(ByteBuffer container) {
-        super(memAddress(container), __checkContainer(container, SIZEOF));
+        __checkContainer(container, SIZEOF);
+        super(memAddress(container), container);
     }
 
     @Override
     public int sizeof() { return SIZEOF; }
 
     /** @return a {@link IntBuffer} view of the data pointed to by the {@code khead} field. */
-    @NativeType("__u32 *")
-    public IntBuffer khead(int capacity) { return nkhead(address(), capacity); }
+    public @NativeType("__u32 *") IntBuffer khead(int capacity) { return nkhead(address(), capacity); }
     /** @return a {@link IntBuffer} view of the data pointed to by the {@code ktail} field. */
-    @NativeType("__u32 *")
-    public IntBuffer ktail(int capacity) { return nktail(address(), capacity); }
+    public @NativeType("__u32 *") IntBuffer ktail(int capacity) { return nktail(address(), capacity); }
     /** @return the value of the {@code rq_tail} field. */
-    @NativeType("__u32")
-    public int rq_tail() { return nrq_tail(address()); }
+    public @NativeType("__u32") int rq_tail() { return nrq_tail(address()); }
     /** @return the value of the {@code ring_entries} field. */
-    @NativeType("unsigned")
-    public int ring_entries() { return nring_entries(address()); }
+    public @NativeType("unsigned") int ring_entries() { return nring_entries(address()); }
     /** @return a {@link IOURingZCRXRQE} view of the struct pointed to by the {@code rqes} field. */
-    @NativeType("struct io_uring_zcrx_rqe *")
-    public IOURingZCRXRQE rqes() { return nrqes(address()); }
+    public @NativeType("struct io_uring_zcrx_rqe *") IOURingZCRXRQE rqes() { return nrqes(address()); }
     /** @return the value of the {@code ring_ptr} field. */
-    @NativeType("void *")
-    public long ring_ptr() { return nring_ptr(address()); }
+    public @NativeType("void *") long ring_ptr() { return nring_ptr(address()); }
 
     /** Sets the address of the specified {@link IntBuffer} to the {@code khead} field. */
     public IOURingZCRXRQ khead(@NativeType("__u32 *") IntBuffer value) { nkhead(address(), value); return this; }
@@ -135,7 +129,6 @@ public class IOURingZCRXRQ extends Struct<IOURingZCRXRQ> implements NativeResour
         ring_entries(ring_entries);
         rqes(rqes);
         ring_ptr(ring_ptr);
-
         return this;
     }
 
@@ -165,7 +158,7 @@ public class IOURingZCRXRQ extends Struct<IOURingZCRXRQ> implements NativeResour
 
     /** Returns a new {@code IOURingZCRXRQ} instance allocated with {@link BufferUtils}. */
     public static IOURingZCRXRQ create() {
-        ByteBuffer container = BufferUtils.createByteBuffer(SIZEOF);
+        var container = BufferUtils.createByteBuffer(SIZEOF);
         return new IOURingZCRXRQ(memAddress(container), container);
     }
 
@@ -203,7 +196,7 @@ public class IOURingZCRXRQ extends Struct<IOURingZCRXRQ> implements NativeResour
      * @param capacity the buffer capacity
      */
     public static IOURingZCRXRQ.Buffer create(int capacity) {
-        ByteBuffer container = __create(capacity, SIZEOF);
+        var container = __create(capacity, SIZEOF);
         return new Buffer(memAddress(container), container, -1, 0, capacity, capacity);
     }
 
@@ -266,13 +259,13 @@ public class IOURingZCRXRQ extends Struct<IOURingZCRXRQ> implements NativeResour
     public static IntBuffer nkhead(long struct, int capacity) { return memIntBuffer(memGetAddress(struct + IOURingZCRXRQ.KHEAD), capacity); }
     /** Unsafe version of {@link #ktail(int) ktail}. */
     public static IntBuffer nktail(long struct, int capacity) { return memIntBuffer(memGetAddress(struct + IOURingZCRXRQ.KTAIL), capacity); }
-    /** Unsafe version of {@link #rq_tail}. */
+    /** Unsafe version of {@link #rq_tail() rq_tail}. */
     public static int nrq_tail(long struct) { return memGetInt(struct + IOURingZCRXRQ.RQ_TAIL); }
-    /** Unsafe version of {@link #ring_entries}. */
+    /** Unsafe version of {@link #ring_entries() ring_entries}. */
     public static int nring_entries(long struct) { return memGetInt(struct + IOURingZCRXRQ.RING_ENTRIES); }
-    /** Unsafe version of {@link #rqes}. */
+    /** Unsafe version of {@link #rqes() rqes}. */
     public static IOURingZCRXRQE nrqes(long struct) { return IOURingZCRXRQE.create(memGetAddress(struct + IOURingZCRXRQ.RQES)); }
-    /** Unsafe version of {@link #ring_ptr}. */
+    /** Unsafe version of {@link #ring_ptr() ring_ptr}. */
     public static long nring_ptr(long struct) { return memGetAddress(struct + IOURingZCRXRQ.RING_PTR); }
 
     /** Unsafe version of {@link #khead(IntBuffer) khead}. */
@@ -344,23 +337,17 @@ public class IOURingZCRXRQ extends Struct<IOURingZCRXRQ> implements NativeResour
         }
 
         /** @return a {@link IntBuffer} view of the data pointed to by the {@code khead} field. */
-        @NativeType("__u32 *")
-        public IntBuffer khead(int capacity) { return IOURingZCRXRQ.nkhead(address(), capacity); }
+        public @NativeType("__u32 *") IntBuffer khead(int capacity) { return IOURingZCRXRQ.nkhead(address(), capacity); }
         /** @return a {@link IntBuffer} view of the data pointed to by the {@code ktail} field. */
-        @NativeType("__u32 *")
-        public IntBuffer ktail(int capacity) { return IOURingZCRXRQ.nktail(address(), capacity); }
+        public @NativeType("__u32 *") IntBuffer ktail(int capacity) { return IOURingZCRXRQ.nktail(address(), capacity); }
         /** @return the value of the {@code rq_tail} field. */
-        @NativeType("__u32")
-        public int rq_tail() { return IOURingZCRXRQ.nrq_tail(address()); }
+        public @NativeType("__u32") int rq_tail() { return IOURingZCRXRQ.nrq_tail(address()); }
         /** @return the value of the {@code ring_entries} field. */
-        @NativeType("unsigned")
-        public int ring_entries() { return IOURingZCRXRQ.nring_entries(address()); }
+        public @NativeType("unsigned") int ring_entries() { return IOURingZCRXRQ.nring_entries(address()); }
         /** @return a {@link IOURingZCRXRQE} view of the struct pointed to by the {@code rqes} field. */
-        @NativeType("struct io_uring_zcrx_rqe *")
-        public IOURingZCRXRQE rqes() { return IOURingZCRXRQ.nrqes(address()); }
+        public @NativeType("struct io_uring_zcrx_rqe *") IOURingZCRXRQE rqes() { return IOURingZCRXRQ.nrqes(address()); }
         /** @return the value of the {@code ring_ptr} field. */
-        @NativeType("void *")
-        public long ring_ptr() { return IOURingZCRXRQ.nring_ptr(address()); }
+        public @NativeType("void *") long ring_ptr() { return IOURingZCRXRQ.nring_ptr(address()); }
 
         /** Sets the address of the specified {@link IntBuffer} to the {@code khead} field. */
         public IOURingZCRXRQ.Buffer khead(@NativeType("__u32 *") IntBuffer value) { IOURingZCRXRQ.nkhead(address(), value); return this; }

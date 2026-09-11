@@ -11,10 +11,9 @@ import java.nio.*;
 
 import org.lwjgl.system.*;
 
+import static org.lwjgl.nuklear.Nuklear.NK_MAX_NUMBER_BUFFER;
 import static org.lwjgl.system.Checks.*;
 import static org.lwjgl.system.MemoryUtil.*;
-
-import static org.lwjgl.nuklear.Nuklear.NK_MAX_NUMBER_BUFFER;
 
 /**
  * <pre>{@code
@@ -64,7 +63,7 @@ public class NkPropertyState extends Struct<NkPropertyState> {
         PREV_LENGTH;
 
     static {
-        Layout layout = __struct(
+        var layout = __struct(
             __member(4),
             __member(4),
             __array(1, NK_MAX_NUMBER_BUFFER),
@@ -118,7 +117,8 @@ public class NkPropertyState extends Struct<NkPropertyState> {
      * <p>The created instance holds a strong reference to the container object.</p>
      */
     public NkPropertyState(ByteBuffer container) {
-        super(memAddress(container), __checkContainer(container, SIZEOF));
+        __checkContainer(container, SIZEOF);
+        super(memAddress(container), container);
     }
 
     @Override
@@ -129,11 +129,9 @@ public class NkPropertyState extends Struct<NkPropertyState> {
     /** @return the value of the {@code prev} field. */
     public int prev() { return nprev(address()); }
     /** @return a {@link ByteBuffer} view of the {@code buffer} field. */
-    @NativeType("char[NK_MAX_NUMBER_BUFFER]")
-    public ByteBuffer buffer() { return nbuffer(address()); }
+    public @NativeType("char[NK_MAX_NUMBER_BUFFER]") ByteBuffer buffer() { return nbuffer(address()); }
     /** @return the value at the specified index of the {@code buffer} field. */
-    @NativeType("char")
-    public byte buffer(int index) { return nbuffer(address(), index); }
+    public @NativeType("char") byte buffer(int index) { return nbuffer(address(), index); }
     /** @return the value of the {@code length} field. */
     public int length() { return nlength(address()); }
     /** @return the value of the {@code cursor} field. */
@@ -143,27 +141,21 @@ public class NkPropertyState extends Struct<NkPropertyState> {
     /** @return the value of the {@code select_end} field. */
     public int select_end() { return nselect_end(address()); }
     /** @return the value of the {@code name} field. */
-    @NativeType("nk_hash")
-    public int name() { return nname(address()); }
+    public @NativeType("nk_hash") int name() { return nname(address()); }
     /** @return the value of the {@code seq} field. */
-    @NativeType("unsigned int")
-    public int seq() { return nseq(address()); }
+    public @NativeType("unsigned int") int seq() { return nseq(address()); }
     /** @return the value of the {@code old} field. */
-    @NativeType("unsigned int")
-    public int old() { return nold(address()); }
+    public @NativeType("unsigned int") int old() { return nold(address()); }
     /** @return the value of the {@code state} field. */
     public int state() { return nstate(address()); }
     /** @return the value of the {@code prev_state} field. */
     public int prev_state() { return nprev_state(address()); }
     /** @return the value of the {@code prev_name} field. */
-    @NativeType("nk_hash")
-    public int prev_name() { return nprev_name(address()); }
+    public @NativeType("nk_hash") int prev_name() { return nprev_name(address()); }
     /** @return a {@link ByteBuffer} view of the {@code prev_buffer} field. */
-    @NativeType("char[NK_MAX_NUMBER_BUFFER]")
-    public ByteBuffer prev_buffer() { return nprev_buffer(address()); }
+    public @NativeType("char[NK_MAX_NUMBER_BUFFER]") ByteBuffer prev_buffer() { return nprev_buffer(address()); }
     /** @return the value at the specified index of the {@code prev_buffer} field. */
-    @NativeType("char")
-    public byte prev_buffer(int index) { return nprev_buffer(address(), index); }
+    public @NativeType("char") byte prev_buffer(int index) { return nprev_buffer(address(), index); }
     /** @return the value of the {@code prev_length} field. */
     public int prev_length() { return nprev_length(address()); }
 
@@ -196,43 +188,39 @@ public class NkPropertyState extends Struct<NkPropertyState> {
 
     // -----------------------------------
 
-    /** Unsafe version of {@link #active}. */
+    /** Unsafe version of {@link #active() active}. */
     public static int nactive(long struct) { return memGetInt(struct + NkPropertyState.ACTIVE); }
-    /** Unsafe version of {@link #prev}. */
+    /** Unsafe version of {@link #prev() prev}. */
     public static int nprev(long struct) { return memGetInt(struct + NkPropertyState.PREV); }
-    /** Unsafe version of {@link #buffer}. */
+    /** Unsafe version of {@link #buffer() buffer}. */
     public static ByteBuffer nbuffer(long struct) { return memByteBuffer(struct + NkPropertyState.BUFFER, NK_MAX_NUMBER_BUFFER); }
     /** Unsafe version of {@link #buffer(int) buffer}. */
-    public static byte nbuffer(long struct, int index) {
-        return memGetByte(struct + NkPropertyState.BUFFER + check(index, NK_MAX_NUMBER_BUFFER) * 1);
-    }
-    /** Unsafe version of {@link #length}. */
+    public static byte nbuffer(long struct, int index) { return memGetByte(struct + NkPropertyState.BUFFER + check(index, NK_MAX_NUMBER_BUFFER) * 1); }
+    /** Unsafe version of {@link #length() length}. */
     public static int nlength(long struct) { return memGetInt(struct + NkPropertyState.LENGTH); }
-    /** Unsafe version of {@link #cursor}. */
+    /** Unsafe version of {@link #cursor() cursor}. */
     public static int ncursor(long struct) { return memGetInt(struct + NkPropertyState.CURSOR); }
-    /** Unsafe version of {@link #select_start}. */
+    /** Unsafe version of {@link #select_start() select_start}. */
     public static int nselect_start(long struct) { return memGetInt(struct + NkPropertyState.SELECT_START); }
-    /** Unsafe version of {@link #select_end}. */
+    /** Unsafe version of {@link #select_end() select_end}. */
     public static int nselect_end(long struct) { return memGetInt(struct + NkPropertyState.SELECT_END); }
-    /** Unsafe version of {@link #name}. */
+    /** Unsafe version of {@link #name() name}. */
     public static int nname(long struct) { return memGetInt(struct + NkPropertyState.NAME); }
-    /** Unsafe version of {@link #seq}. */
+    /** Unsafe version of {@link #seq() seq}. */
     public static int nseq(long struct) { return memGetInt(struct + NkPropertyState.SEQ); }
-    /** Unsafe version of {@link #old}. */
+    /** Unsafe version of {@link #old() old}. */
     public static int nold(long struct) { return memGetInt(struct + NkPropertyState.OLD); }
-    /** Unsafe version of {@link #state}. */
+    /** Unsafe version of {@link #state() state}. */
     public static int nstate(long struct) { return memGetInt(struct + NkPropertyState.STATE); }
-    /** Unsafe version of {@link #prev_state}. */
+    /** Unsafe version of {@link #prev_state() prev_state}. */
     public static int nprev_state(long struct) { return memGetInt(struct + NkPropertyState.PREV_STATE); }
-    /** Unsafe version of {@link #prev_name}. */
+    /** Unsafe version of {@link #prev_name() prev_name}. */
     public static int nprev_name(long struct) { return memGetInt(struct + NkPropertyState.PREV_NAME); }
-    /** Unsafe version of {@link #prev_buffer}. */
+    /** Unsafe version of {@link #prev_buffer() prev_buffer}. */
     public static ByteBuffer nprev_buffer(long struct) { return memByteBuffer(struct + NkPropertyState.PREV_BUFFER, NK_MAX_NUMBER_BUFFER); }
     /** Unsafe version of {@link #prev_buffer(int) prev_buffer}. */
-    public static byte nprev_buffer(long struct, int index) {
-        return memGetByte(struct + NkPropertyState.PREV_BUFFER + check(index, NK_MAX_NUMBER_BUFFER) * 1);
-    }
-    /** Unsafe version of {@link #prev_length}. */
+    public static byte nprev_buffer(long struct, int index) { return memGetByte(struct + NkPropertyState.PREV_BUFFER + check(index, NK_MAX_NUMBER_BUFFER) * 1); }
+    /** Unsafe version of {@link #prev_length() prev_length}. */
     public static int nprev_length(long struct) { return memGetInt(struct + NkPropertyState.PREV_LENGTH); }
 
     // -----------------------------------
@@ -283,11 +271,9 @@ public class NkPropertyState extends Struct<NkPropertyState> {
         /** @return the value of the {@code prev} field. */
         public int prev() { return NkPropertyState.nprev(address()); }
         /** @return a {@link ByteBuffer} view of the {@code buffer} field. */
-        @NativeType("char[NK_MAX_NUMBER_BUFFER]")
-        public ByteBuffer buffer() { return NkPropertyState.nbuffer(address()); }
+        public @NativeType("char[NK_MAX_NUMBER_BUFFER]") ByteBuffer buffer() { return NkPropertyState.nbuffer(address()); }
         /** @return the value at the specified index of the {@code buffer} field. */
-        @NativeType("char")
-        public byte buffer(int index) { return NkPropertyState.nbuffer(address(), index); }
+        public @NativeType("char") byte buffer(int index) { return NkPropertyState.nbuffer(address(), index); }
         /** @return the value of the {@code length} field. */
         public int length() { return NkPropertyState.nlength(address()); }
         /** @return the value of the {@code cursor} field. */
@@ -297,27 +283,21 @@ public class NkPropertyState extends Struct<NkPropertyState> {
         /** @return the value of the {@code select_end} field. */
         public int select_end() { return NkPropertyState.nselect_end(address()); }
         /** @return the value of the {@code name} field. */
-        @NativeType("nk_hash")
-        public int name() { return NkPropertyState.nname(address()); }
+        public @NativeType("nk_hash") int name() { return NkPropertyState.nname(address()); }
         /** @return the value of the {@code seq} field. */
-        @NativeType("unsigned int")
-        public int seq() { return NkPropertyState.nseq(address()); }
+        public @NativeType("unsigned int") int seq() { return NkPropertyState.nseq(address()); }
         /** @return the value of the {@code old} field. */
-        @NativeType("unsigned int")
-        public int old() { return NkPropertyState.nold(address()); }
+        public @NativeType("unsigned int") int old() { return NkPropertyState.nold(address()); }
         /** @return the value of the {@code state} field. */
         public int state() { return NkPropertyState.nstate(address()); }
         /** @return the value of the {@code prev_state} field. */
         public int prev_state() { return NkPropertyState.nprev_state(address()); }
         /** @return the value of the {@code prev_name} field. */
-        @NativeType("nk_hash")
-        public int prev_name() { return NkPropertyState.nprev_name(address()); }
+        public @NativeType("nk_hash") int prev_name() { return NkPropertyState.nprev_name(address()); }
         /** @return a {@link ByteBuffer} view of the {@code prev_buffer} field. */
-        @NativeType("char[NK_MAX_NUMBER_BUFFER]")
-        public ByteBuffer prev_buffer() { return NkPropertyState.nprev_buffer(address()); }
+        public @NativeType("char[NK_MAX_NUMBER_BUFFER]") ByteBuffer prev_buffer() { return NkPropertyState.nprev_buffer(address()); }
         /** @return the value at the specified index of the {@code prev_buffer} field. */
-        @NativeType("char")
-        public byte prev_buffer(int index) { return NkPropertyState.nprev_buffer(address(), index); }
+        public @NativeType("char") byte prev_buffer(int index) { return NkPropertyState.nprev_buffer(address(), index); }
         /** @return the value of the {@code prev_length} field. */
         public int prev_length() { return NkPropertyState.nprev_length(address()); }
 

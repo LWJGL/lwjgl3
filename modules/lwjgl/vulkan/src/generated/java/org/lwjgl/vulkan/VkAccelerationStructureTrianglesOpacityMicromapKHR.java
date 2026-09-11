@@ -13,7 +13,6 @@ import org.lwjgl.*;
 import org.lwjgl.system.*;
 
 import static org.lwjgl.system.MemoryUtil.*;
-import static org.lwjgl.system.MemoryStack.*;
 
 /**
  * <pre>{@code
@@ -46,7 +45,7 @@ public class VkAccelerationStructureTrianglesOpacityMicromapKHR extends Struct<V
         MICROMAP;
 
     static {
-        Layout layout = __struct(
+        var layout = __struct(
             __member(4),
             __member(POINTER_SIZE),
             __member(4),
@@ -84,33 +83,27 @@ public class VkAccelerationStructureTrianglesOpacityMicromapKHR extends Struct<V
      * <p>The created instance holds a strong reference to the container object.</p>
      */
     public VkAccelerationStructureTrianglesOpacityMicromapKHR(ByteBuffer container) {
-        super(memAddress(container), __checkContainer(container, SIZEOF));
+        __checkContainer(container, SIZEOF);
+        super(memAddress(container), container);
     }
 
     @Override
     public int sizeof() { return SIZEOF; }
 
     /** @return the value of the {@code sType} field. */
-    @NativeType("VkStructureType")
-    public int sType() { return nsType(address()); }
+    public @NativeType("VkStructureType") int sType() { return nsType(address()); }
     /** @return the value of the {@code pNext} field. */
-    @NativeType("void *")
-    public long pNext() { return npNext(address()); }
+    public @NativeType("void *") long pNext() { return npNext(address()); }
     /** @return the value of the {@code indexType} field. */
-    @NativeType("VkIndexType")
-    public int indexType() { return nindexType(address()); }
+    public @NativeType("VkIndexType") int indexType() { return nindexType(address()); }
     /** @return the value of the {@code indexBuffer} field. */
-    @NativeType("VkDeviceAddress")
-    public long indexBuffer() { return nindexBuffer(address()); }
+    public @NativeType("VkDeviceAddress") long indexBuffer() { return nindexBuffer(address()); }
     /** @return the value of the {@code indexStride} field. */
-    @NativeType("VkDeviceSize")
-    public long indexStride() { return nindexStride(address()); }
+    public @NativeType("VkDeviceSize") long indexStride() { return nindexStride(address()); }
     /** @return the value of the {@code baseTriangle} field. */
-    @NativeType("uint32_t")
-    public int baseTriangle() { return nbaseTriangle(address()); }
+    public @NativeType("uint32_t") int baseTriangle() { return nbaseTriangle(address()); }
     /** @return the value of the {@code micromap} field. */
-    @NativeType("VkAccelerationStructureKHR")
-    public long micromap() { return nmicromap(address()); }
+    public @NativeType("VkAccelerationStructureKHR") long micromap() { return nmicromap(address()); }
 
     /** Sets the specified value to the {@code sType} field. */
     public VkAccelerationStructureTrianglesOpacityMicromapKHR sType(@NativeType("VkStructureType") int value) { nsType(address(), value); return this; }
@@ -146,7 +139,6 @@ public class VkAccelerationStructureTrianglesOpacityMicromapKHR extends Struct<V
         indexStride(indexStride);
         baseTriangle(baseTriangle);
         micromap(micromap);
-
         return this;
     }
 
@@ -176,7 +168,7 @@ public class VkAccelerationStructureTrianglesOpacityMicromapKHR extends Struct<V
 
     /** Returns a new {@code VkAccelerationStructureTrianglesOpacityMicromapKHR} instance allocated with {@link BufferUtils}. */
     public static VkAccelerationStructureTrianglesOpacityMicromapKHR create() {
-        ByteBuffer container = BufferUtils.createByteBuffer(SIZEOF);
+        var container = BufferUtils.createByteBuffer(SIZEOF);
         return new VkAccelerationStructureTrianglesOpacityMicromapKHR(memAddress(container), container);
     }
 
@@ -214,7 +206,7 @@ public class VkAccelerationStructureTrianglesOpacityMicromapKHR extends Struct<V
      * @param capacity the buffer capacity
      */
     public static VkAccelerationStructureTrianglesOpacityMicromapKHR.Buffer create(int capacity) {
-        ByteBuffer container = __create(capacity, SIZEOF);
+        var container = __create(capacity, SIZEOF);
         return new Buffer(memAddress(container), container, -1, 0, capacity, capacity);
     }
 
@@ -273,19 +265,19 @@ public class VkAccelerationStructureTrianglesOpacityMicromapKHR extends Struct<V
 
     // -----------------------------------
 
-    /** Unsafe version of {@link #sType}. */
+    /** Unsafe version of {@link #sType() sType}. */
     public static int nsType(long struct) { return memGetInt(struct + VkAccelerationStructureTrianglesOpacityMicromapKHR.STYPE); }
-    /** Unsafe version of {@link #pNext}. */
+    /** Unsafe version of {@link #pNext() pNext}. */
     public static long npNext(long struct) { return memGetAddress(struct + VkAccelerationStructureTrianglesOpacityMicromapKHR.PNEXT); }
-    /** Unsafe version of {@link #indexType}. */
+    /** Unsafe version of {@link #indexType() indexType}. */
     public static int nindexType(long struct) { return memGetInt(struct + VkAccelerationStructureTrianglesOpacityMicromapKHR.INDEXTYPE); }
-    /** Unsafe version of {@link #indexBuffer}. */
+    /** Unsafe version of {@link #indexBuffer() indexBuffer}. */
     public static long nindexBuffer(long struct) { return memGetLong(struct + VkAccelerationStructureTrianglesOpacityMicromapKHR.INDEXBUFFER); }
-    /** Unsafe version of {@link #indexStride}. */
+    /** Unsafe version of {@link #indexStride() indexStride}. */
     public static long nindexStride(long struct) { return memGetLong(struct + VkAccelerationStructureTrianglesOpacityMicromapKHR.INDEXSTRIDE); }
-    /** Unsafe version of {@link #baseTriangle}. */
+    /** Unsafe version of {@link #baseTriangle() baseTriangle}. */
     public static int nbaseTriangle(long struct) { return memGetInt(struct + VkAccelerationStructureTrianglesOpacityMicromapKHR.BASETRIANGLE); }
-    /** Unsafe version of {@link #micromap}. */
+    /** Unsafe version of {@link #micromap() micromap}. */
     public static long nmicromap(long struct) { return memGetLong(struct + VkAccelerationStructureTrianglesOpacityMicromapKHR.MICROMAP); }
 
     /** Unsafe version of {@link #sType(int) sType}. */
@@ -347,26 +339,19 @@ public class VkAccelerationStructureTrianglesOpacityMicromapKHR extends Struct<V
         }
 
         /** @return the value of the {@code sType} field. */
-        @NativeType("VkStructureType")
-        public int sType() { return VkAccelerationStructureTrianglesOpacityMicromapKHR.nsType(address()); }
+        public @NativeType("VkStructureType") int sType() { return VkAccelerationStructureTrianglesOpacityMicromapKHR.nsType(address()); }
         /** @return the value of the {@code pNext} field. */
-        @NativeType("void *")
-        public long pNext() { return VkAccelerationStructureTrianglesOpacityMicromapKHR.npNext(address()); }
+        public @NativeType("void *") long pNext() { return VkAccelerationStructureTrianglesOpacityMicromapKHR.npNext(address()); }
         /** @return the value of the {@code indexType} field. */
-        @NativeType("VkIndexType")
-        public int indexType() { return VkAccelerationStructureTrianglesOpacityMicromapKHR.nindexType(address()); }
+        public @NativeType("VkIndexType") int indexType() { return VkAccelerationStructureTrianglesOpacityMicromapKHR.nindexType(address()); }
         /** @return the value of the {@code indexBuffer} field. */
-        @NativeType("VkDeviceAddress")
-        public long indexBuffer() { return VkAccelerationStructureTrianglesOpacityMicromapKHR.nindexBuffer(address()); }
+        public @NativeType("VkDeviceAddress") long indexBuffer() { return VkAccelerationStructureTrianglesOpacityMicromapKHR.nindexBuffer(address()); }
         /** @return the value of the {@code indexStride} field. */
-        @NativeType("VkDeviceSize")
-        public long indexStride() { return VkAccelerationStructureTrianglesOpacityMicromapKHR.nindexStride(address()); }
+        public @NativeType("VkDeviceSize") long indexStride() { return VkAccelerationStructureTrianglesOpacityMicromapKHR.nindexStride(address()); }
         /** @return the value of the {@code baseTriangle} field. */
-        @NativeType("uint32_t")
-        public int baseTriangle() { return VkAccelerationStructureTrianglesOpacityMicromapKHR.nbaseTriangle(address()); }
+        public @NativeType("uint32_t") int baseTriangle() { return VkAccelerationStructureTrianglesOpacityMicromapKHR.nbaseTriangle(address()); }
         /** @return the value of the {@code micromap} field. */
-        @NativeType("VkAccelerationStructureKHR")
-        public long micromap() { return VkAccelerationStructureTrianglesOpacityMicromapKHR.nmicromap(address()); }
+        public @NativeType("VkAccelerationStructureKHR") long micromap() { return VkAccelerationStructureTrianglesOpacityMicromapKHR.nmicromap(address()); }
 
         /** Sets the specified value to the {@code sType} field. */
         public VkAccelerationStructureTrianglesOpacityMicromapKHR.Buffer sType(@NativeType("VkStructureType") int value) { VkAccelerationStructureTrianglesOpacityMicromapKHR.nsType(address(), value); return this; }

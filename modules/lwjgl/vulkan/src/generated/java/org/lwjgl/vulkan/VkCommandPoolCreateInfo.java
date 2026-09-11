@@ -13,7 +13,6 @@ import org.lwjgl.*;
 import org.lwjgl.system.*;
 
 import static org.lwjgl.system.MemoryUtil.*;
-import static org.lwjgl.system.MemoryStack.*;
 
 /**
  * <pre>{@code
@@ -40,7 +39,7 @@ public class VkCommandPoolCreateInfo extends Struct<VkCommandPoolCreateInfo> imp
         QUEUEFAMILYINDEX;
 
     static {
-        Layout layout = __struct(
+        var layout = __struct(
             __member(4),
             __member(POINTER_SIZE),
             __member(4),
@@ -72,24 +71,21 @@ public class VkCommandPoolCreateInfo extends Struct<VkCommandPoolCreateInfo> imp
      * <p>The created instance holds a strong reference to the container object.</p>
      */
     public VkCommandPoolCreateInfo(ByteBuffer container) {
-        super(memAddress(container), __checkContainer(container, SIZEOF));
+        __checkContainer(container, SIZEOF);
+        super(memAddress(container), container);
     }
 
     @Override
     public int sizeof() { return SIZEOF; }
 
     /** @return the value of the {@code sType} field. */
-    @NativeType("VkStructureType")
-    public int sType() { return nsType(address()); }
+    public @NativeType("VkStructureType") int sType() { return nsType(address()); }
     /** @return the value of the {@code pNext} field. */
-    @NativeType("void const *")
-    public long pNext() { return npNext(address()); }
+    public @NativeType("void const *") long pNext() { return npNext(address()); }
     /** @return the value of the {@code flags} field. */
-    @NativeType("VkCommandPoolCreateFlags")
-    public int flags() { return nflags(address()); }
+    public @NativeType("VkCommandPoolCreateFlags") int flags() { return nflags(address()); }
     /** @return the value of the {@code queueFamilyIndex} field. */
-    @NativeType("uint32_t")
-    public int queueFamilyIndex() { return nqueueFamilyIndex(address()); }
+    public @NativeType("uint32_t") int queueFamilyIndex() { return nqueueFamilyIndex(address()); }
 
     /** Sets the specified value to the {@code sType} field. */
     public VkCommandPoolCreateInfo sType(@NativeType("VkStructureType") int value) { nsType(address(), value); return this; }
@@ -115,7 +111,6 @@ public class VkCommandPoolCreateInfo extends Struct<VkCommandPoolCreateInfo> imp
         pNext(pNext);
         flags(flags);
         queueFamilyIndex(queueFamilyIndex);
-
         return this;
     }
 
@@ -145,7 +140,7 @@ public class VkCommandPoolCreateInfo extends Struct<VkCommandPoolCreateInfo> imp
 
     /** Returns a new {@code VkCommandPoolCreateInfo} instance allocated with {@link BufferUtils}. */
     public static VkCommandPoolCreateInfo create() {
-        ByteBuffer container = BufferUtils.createByteBuffer(SIZEOF);
+        var container = BufferUtils.createByteBuffer(SIZEOF);
         return new VkCommandPoolCreateInfo(memAddress(container), container);
     }
 
@@ -183,7 +178,7 @@ public class VkCommandPoolCreateInfo extends Struct<VkCommandPoolCreateInfo> imp
      * @param capacity the buffer capacity
      */
     public static VkCommandPoolCreateInfo.Buffer create(int capacity) {
-        ByteBuffer container = __create(capacity, SIZEOF);
+        var container = __create(capacity, SIZEOF);
         return new Buffer(memAddress(container), container, -1, 0, capacity, capacity);
     }
 
@@ -242,13 +237,13 @@ public class VkCommandPoolCreateInfo extends Struct<VkCommandPoolCreateInfo> imp
 
     // -----------------------------------
 
-    /** Unsafe version of {@link #sType}. */
+    /** Unsafe version of {@link #sType() sType}. */
     public static int nsType(long struct) { return memGetInt(struct + VkCommandPoolCreateInfo.STYPE); }
-    /** Unsafe version of {@link #pNext}. */
+    /** Unsafe version of {@link #pNext() pNext}. */
     public static long npNext(long struct) { return memGetAddress(struct + VkCommandPoolCreateInfo.PNEXT); }
-    /** Unsafe version of {@link #flags}. */
+    /** Unsafe version of {@link #flags() flags}. */
     public static int nflags(long struct) { return memGetInt(struct + VkCommandPoolCreateInfo.FLAGS); }
-    /** Unsafe version of {@link #queueFamilyIndex}. */
+    /** Unsafe version of {@link #queueFamilyIndex() queueFamilyIndex}. */
     public static int nqueueFamilyIndex(long struct) { return memGetInt(struct + VkCommandPoolCreateInfo.QUEUEFAMILYINDEX); }
 
     /** Unsafe version of {@link #sType(int) sType}. */
@@ -304,17 +299,13 @@ public class VkCommandPoolCreateInfo extends Struct<VkCommandPoolCreateInfo> imp
         }
 
         /** @return the value of the {@code sType} field. */
-        @NativeType("VkStructureType")
-        public int sType() { return VkCommandPoolCreateInfo.nsType(address()); }
+        public @NativeType("VkStructureType") int sType() { return VkCommandPoolCreateInfo.nsType(address()); }
         /** @return the value of the {@code pNext} field. */
-        @NativeType("void const *")
-        public long pNext() { return VkCommandPoolCreateInfo.npNext(address()); }
+        public @NativeType("void const *") long pNext() { return VkCommandPoolCreateInfo.npNext(address()); }
         /** @return the value of the {@code flags} field. */
-        @NativeType("VkCommandPoolCreateFlags")
-        public int flags() { return VkCommandPoolCreateInfo.nflags(address()); }
+        public @NativeType("VkCommandPoolCreateFlags") int flags() { return VkCommandPoolCreateInfo.nflags(address()); }
         /** @return the value of the {@code queueFamilyIndex} field. */
-        @NativeType("uint32_t")
-        public int queueFamilyIndex() { return VkCommandPoolCreateInfo.nqueueFamilyIndex(address()); }
+        public @NativeType("uint32_t") int queueFamilyIndex() { return VkCommandPoolCreateInfo.nqueueFamilyIndex(address()); }
 
         /** Sets the specified value to the {@code sType} field. */
         public VkCommandPoolCreateInfo.Buffer sType(@NativeType("VkStructureType") int value) { VkCommandPoolCreateInfo.nsType(address(), value); return this; }

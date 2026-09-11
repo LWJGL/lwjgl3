@@ -14,7 +14,6 @@ import org.lwjgl.system.*;
 
 import static org.lwjgl.system.Checks.*;
 import static org.lwjgl.system.MemoryUtil.*;
-import static org.lwjgl.system.MemoryStack.*;
 
 /**
  * <pre>{@code
@@ -37,7 +36,7 @@ public class SDL_VirtualJoystickTouchpadDesc extends Struct<SDL_VirtualJoystickT
         PADDING;
 
     static {
-        Layout layout = __struct(
+        var layout = __struct(
             __member(2),
             __array(2, 3)
         );
@@ -65,15 +64,15 @@ public class SDL_VirtualJoystickTouchpadDesc extends Struct<SDL_VirtualJoystickT
      * <p>The created instance holds a strong reference to the container object.</p>
      */
     public SDL_VirtualJoystickTouchpadDesc(ByteBuffer container) {
-        super(memAddress(container), __checkContainer(container, SIZEOF));
+        __checkContainer(container, SIZEOF);
+        super(memAddress(container), container);
     }
 
     @Override
     public int sizeof() { return SIZEOF; }
 
     /** @return the value of the {@code nfingers} field. */
-    @NativeType("Uint16")
-    public short nfingers() { return nnfingers(address()); }
+    public @NativeType("Uint16") short nfingers() { return nnfingers(address()); }
 
     /** Sets the specified value to the {@code nfingers} field. */
     public SDL_VirtualJoystickTouchpadDesc nfingers(@NativeType("Uint16") short value) { nnfingers(address(), value); return this; }
@@ -104,7 +103,7 @@ public class SDL_VirtualJoystickTouchpadDesc extends Struct<SDL_VirtualJoystickT
 
     /** Returns a new {@code SDL_VirtualJoystickTouchpadDesc} instance allocated with {@link BufferUtils}. */
     public static SDL_VirtualJoystickTouchpadDesc create() {
-        ByteBuffer container = BufferUtils.createByteBuffer(SIZEOF);
+        var container = BufferUtils.createByteBuffer(SIZEOF);
         return new SDL_VirtualJoystickTouchpadDesc(memAddress(container), container);
     }
 
@@ -142,7 +141,7 @@ public class SDL_VirtualJoystickTouchpadDesc extends Struct<SDL_VirtualJoystickT
      * @param capacity the buffer capacity
      */
     public static SDL_VirtualJoystickTouchpadDesc.Buffer create(int capacity) {
-        ByteBuffer container = __create(capacity, SIZEOF);
+        var container = __create(capacity, SIZEOF);
         return new Buffer(memAddress(container), container, -1, 0, capacity, capacity);
     }
 
@@ -201,22 +200,20 @@ public class SDL_VirtualJoystickTouchpadDesc extends Struct<SDL_VirtualJoystickT
 
     // -----------------------------------
 
-    /** Unsafe version of {@link #nfingers}. */
+    /** Unsafe version of {@link #nfingers() nfingers}. */
     public static short nnfingers(long struct) { return memGetShort(struct + SDL_VirtualJoystickTouchpadDesc.NFINGERS); }
     static ShortBuffer npadding(long struct) { return memShortBuffer(struct + SDL_VirtualJoystickTouchpadDesc.PADDING, 3); }
-    static short npadding(long struct, int index) {
-        return memGetShort(struct + SDL_VirtualJoystickTouchpadDesc.PADDING + check(index, 3) * 2);
-    }
+    static short npadding(long struct, int index) { return memGetShort(struct + SDL_VirtualJoystickTouchpadDesc.PADDING + check(index, 3) * 2); }
 
     /** Unsafe version of {@link #nfingers(short) nfingers}. */
     public static void nnfingers(long struct, short value) { memPutShort(struct + SDL_VirtualJoystickTouchpadDesc.NFINGERS, value); }
     static void npadding(long struct, ShortBuffer value) {
-        if (CHECKS) { checkGT(value, 3); }
+        if (CHECKS) {
+            checkGT(value, 3);
+        }
         memCopy(memAddress(value), struct + SDL_VirtualJoystickTouchpadDesc.PADDING, value.remaining() * 2);
     }
-    static void npadding(long struct, int index, short value) {
-        memPutShort(struct + SDL_VirtualJoystickTouchpadDesc.PADDING + check(index, 3) * 2, value);
-    }
+    static void npadding(long struct, int index, short value) { memPutShort(struct + SDL_VirtualJoystickTouchpadDesc.PADDING + check(index, 3) * 2, value); }
 
     // -----------------------------------
 
@@ -262,8 +259,7 @@ public class SDL_VirtualJoystickTouchpadDesc extends Struct<SDL_VirtualJoystickT
         }
 
         /** @return the value of the {@code nfingers} field. */
-        @NativeType("Uint16")
-        public short nfingers() { return SDL_VirtualJoystickTouchpadDesc.nnfingers(address()); }
+        public @NativeType("Uint16") short nfingers() { return SDL_VirtualJoystickTouchpadDesc.nnfingers(address()); }
 
         /** Sets the specified value to the {@code nfingers} field. */
         public SDL_VirtualJoystickTouchpadDesc.Buffer nfingers(@NativeType("Uint16") short value) { SDL_VirtualJoystickTouchpadDesc.nnfingers(address(), value); return this; }

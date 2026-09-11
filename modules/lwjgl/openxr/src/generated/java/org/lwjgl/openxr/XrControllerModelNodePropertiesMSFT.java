@@ -12,11 +12,9 @@ import java.nio.*;
 import org.lwjgl.*;
 import org.lwjgl.system.*;
 
+import static org.lwjgl.openxr.MSFTControllerModel.*;
 import static org.lwjgl.system.Checks.*;
 import static org.lwjgl.system.MemoryUtil.*;
-import static org.lwjgl.system.MemoryStack.*;
-
-import static org.lwjgl.openxr.MSFTControllerModel.*;
 
 /**
  * <pre>{@code
@@ -43,7 +41,7 @@ public class XrControllerModelNodePropertiesMSFT extends Struct<XrControllerMode
         NODENAME;
 
     static {
-        Layout layout = __struct(
+        var layout = __struct(
             __member(4),
             __member(POINTER_SIZE),
             __array(1, XR_MAX_CONTROLLER_MODEL_NODE_NAME_SIZE_MSFT),
@@ -75,30 +73,25 @@ public class XrControllerModelNodePropertiesMSFT extends Struct<XrControllerMode
      * <p>The created instance holds a strong reference to the container object.</p>
      */
     public XrControllerModelNodePropertiesMSFT(ByteBuffer container) {
-        super(memAddress(container), __checkContainer(container, SIZEOF));
+        __checkContainer(container, SIZEOF);
+        super(memAddress(container), container);
     }
 
     @Override
     public int sizeof() { return SIZEOF; }
 
     /** @return the value of the {@code type} field. */
-    @NativeType("XrStructureType")
-    public int type() { return ntype(address()); }
+    public @NativeType("XrStructureType") int type() { return ntype(address()); }
     /** @return the value of the {@code next} field. */
-    @NativeType("void *")
-    public long next() { return nnext(address()); }
+    public @NativeType("void *") long next() { return nnext(address()); }
     /** @return a {@link ByteBuffer} view of the {@code parentNodeName} field. */
-    @NativeType("char[XR_MAX_CONTROLLER_MODEL_NODE_NAME_SIZE_MSFT]")
-    public ByteBuffer parentNodeName() { return nparentNodeName(address()); }
+    public @NativeType("char[XR_MAX_CONTROLLER_MODEL_NODE_NAME_SIZE_MSFT]") ByteBuffer parentNodeName() { return nparentNodeName(address()); }
     /** @return the null-terminated string stored in the {@code parentNodeName} field. */
-    @NativeType("char[XR_MAX_CONTROLLER_MODEL_NODE_NAME_SIZE_MSFT]")
-    public String parentNodeNameString() { return nparentNodeNameString(address()); }
+    public @NativeType("char[XR_MAX_CONTROLLER_MODEL_NODE_NAME_SIZE_MSFT]") String parentNodeNameString() { return nparentNodeNameString(address()); }
     /** @return a {@link ByteBuffer} view of the {@code nodeName} field. */
-    @NativeType("char[XR_MAX_CONTROLLER_MODEL_NODE_NAME_SIZE_MSFT]")
-    public ByteBuffer nodeName() { return nnodeName(address()); }
+    public @NativeType("char[XR_MAX_CONTROLLER_MODEL_NODE_NAME_SIZE_MSFT]") ByteBuffer nodeName() { return nnodeName(address()); }
     /** @return the null-terminated string stored in the {@code nodeName} field. */
-    @NativeType("char[XR_MAX_CONTROLLER_MODEL_NODE_NAME_SIZE_MSFT]")
-    public String nodeNameString() { return nnodeNameString(address()); }
+    public @NativeType("char[XR_MAX_CONTROLLER_MODEL_NODE_NAME_SIZE_MSFT]") String nodeNameString() { return nnodeNameString(address()); }
 
     /** Sets the specified value to the {@code type} field. */
     public XrControllerModelNodePropertiesMSFT type(@NativeType("XrStructureType") int value) { ntype(address(), value); return this; }
@@ -122,7 +115,6 @@ public class XrControllerModelNodePropertiesMSFT extends Struct<XrControllerMode
         next(next);
         parentNodeName(parentNodeName);
         nodeName(nodeName);
-
         return this;
     }
 
@@ -152,7 +144,7 @@ public class XrControllerModelNodePropertiesMSFT extends Struct<XrControllerMode
 
     /** Returns a new {@code XrControllerModelNodePropertiesMSFT} instance allocated with {@link BufferUtils}. */
     public static XrControllerModelNodePropertiesMSFT create() {
-        ByteBuffer container = BufferUtils.createByteBuffer(SIZEOF);
+        var container = BufferUtils.createByteBuffer(SIZEOF);
         return new XrControllerModelNodePropertiesMSFT(memAddress(container), container);
     }
 
@@ -190,7 +182,7 @@ public class XrControllerModelNodePropertiesMSFT extends Struct<XrControllerMode
      * @param capacity the buffer capacity
      */
     public static XrControllerModelNodePropertiesMSFT.Buffer create(int capacity) {
-        ByteBuffer container = __create(capacity, SIZEOF);
+        var container = __create(capacity, SIZEOF);
         return new Buffer(memAddress(container), container, -1, 0, capacity, capacity);
     }
 
@@ -249,17 +241,17 @@ public class XrControllerModelNodePropertiesMSFT extends Struct<XrControllerMode
 
     // -----------------------------------
 
-    /** Unsafe version of {@link #type}. */
+    /** Unsafe version of {@link #type() type}. */
     public static int ntype(long struct) { return memGetInt(struct + XrControllerModelNodePropertiesMSFT.TYPE); }
-    /** Unsafe version of {@link #next}. */
+    /** Unsafe version of {@link #next() next}. */
     public static long nnext(long struct) { return memGetAddress(struct + XrControllerModelNodePropertiesMSFT.NEXT); }
-    /** Unsafe version of {@link #parentNodeName}. */
+    /** Unsafe version of {@link #parentNodeName() parentNodeName}. */
     public static ByteBuffer nparentNodeName(long struct) { return memByteBuffer(struct + XrControllerModelNodePropertiesMSFT.PARENTNODENAME, XR_MAX_CONTROLLER_MODEL_NODE_NAME_SIZE_MSFT); }
-    /** Unsafe version of {@link #parentNodeNameString}. */
+    /** Unsafe version of {@link #parentNodeNameString() parentNodeNameString}. */
     public static String nparentNodeNameString(long struct) { return memUTF8(struct + XrControllerModelNodePropertiesMSFT.PARENTNODENAME); }
-    /** Unsafe version of {@link #nodeName}. */
+    /** Unsafe version of {@link #nodeName() nodeName}. */
     public static ByteBuffer nnodeName(long struct) { return memByteBuffer(struct + XrControllerModelNodePropertiesMSFT.NODENAME, XR_MAX_CONTROLLER_MODEL_NODE_NAME_SIZE_MSFT); }
-    /** Unsafe version of {@link #nodeNameString}. */
+    /** Unsafe version of {@link #nodeNameString() nodeNameString}. */
     public static String nnodeNameString(long struct) { return memUTF8(struct + XrControllerModelNodePropertiesMSFT.NODENAME); }
 
     /** Unsafe version of {@link #type(int) type}. */
@@ -327,23 +319,17 @@ public class XrControllerModelNodePropertiesMSFT extends Struct<XrControllerMode
         }
 
         /** @return the value of the {@code type} field. */
-        @NativeType("XrStructureType")
-        public int type() { return XrControllerModelNodePropertiesMSFT.ntype(address()); }
+        public @NativeType("XrStructureType") int type() { return XrControllerModelNodePropertiesMSFT.ntype(address()); }
         /** @return the value of the {@code next} field. */
-        @NativeType("void *")
-        public long next() { return XrControllerModelNodePropertiesMSFT.nnext(address()); }
+        public @NativeType("void *") long next() { return XrControllerModelNodePropertiesMSFT.nnext(address()); }
         /** @return a {@link ByteBuffer} view of the {@code parentNodeName} field. */
-        @NativeType("char[XR_MAX_CONTROLLER_MODEL_NODE_NAME_SIZE_MSFT]")
-        public ByteBuffer parentNodeName() { return XrControllerModelNodePropertiesMSFT.nparentNodeName(address()); }
+        public @NativeType("char[XR_MAX_CONTROLLER_MODEL_NODE_NAME_SIZE_MSFT]") ByteBuffer parentNodeName() { return XrControllerModelNodePropertiesMSFT.nparentNodeName(address()); }
         /** @return the null-terminated string stored in the {@code parentNodeName} field. */
-        @NativeType("char[XR_MAX_CONTROLLER_MODEL_NODE_NAME_SIZE_MSFT]")
-        public String parentNodeNameString() { return XrControllerModelNodePropertiesMSFT.nparentNodeNameString(address()); }
+        public @NativeType("char[XR_MAX_CONTROLLER_MODEL_NODE_NAME_SIZE_MSFT]") String parentNodeNameString() { return XrControllerModelNodePropertiesMSFT.nparentNodeNameString(address()); }
         /** @return a {@link ByteBuffer} view of the {@code nodeName} field. */
-        @NativeType("char[XR_MAX_CONTROLLER_MODEL_NODE_NAME_SIZE_MSFT]")
-        public ByteBuffer nodeName() { return XrControllerModelNodePropertiesMSFT.nnodeName(address()); }
+        public @NativeType("char[XR_MAX_CONTROLLER_MODEL_NODE_NAME_SIZE_MSFT]") ByteBuffer nodeName() { return XrControllerModelNodePropertiesMSFT.nnodeName(address()); }
         /** @return the null-terminated string stored in the {@code nodeName} field. */
-        @NativeType("char[XR_MAX_CONTROLLER_MODEL_NODE_NAME_SIZE_MSFT]")
-        public String nodeNameString() { return XrControllerModelNodePropertiesMSFT.nnodeNameString(address()); }
+        public @NativeType("char[XR_MAX_CONTROLLER_MODEL_NODE_NAME_SIZE_MSFT]") String nodeNameString() { return XrControllerModelNodePropertiesMSFT.nnodeNameString(address()); }
 
         /** Sets the specified value to the {@code type} field. */
         public XrControllerModelNodePropertiesMSFT.Buffer type(@NativeType("XrStructureType") int value) { XrControllerModelNodePropertiesMSFT.ntype(address(), value); return this; }

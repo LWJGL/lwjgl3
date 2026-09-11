@@ -13,7 +13,6 @@ import org.lwjgl.*;
 import org.lwjgl.system.*;
 
 import static org.lwjgl.system.MemoryUtil.*;
-import static org.lwjgl.system.MemoryStack.*;
 
 /**
  * <pre>{@code
@@ -42,7 +41,7 @@ public class VkImageViewHandleInfoNVX extends Struct<VkImageViewHandleInfoNVX> i
         SAMPLER;
 
     static {
-        Layout layout = __struct(
+        var layout = __struct(
             __member(4),
             __member(POINTER_SIZE),
             __member(8),
@@ -76,27 +75,23 @@ public class VkImageViewHandleInfoNVX extends Struct<VkImageViewHandleInfoNVX> i
      * <p>The created instance holds a strong reference to the container object.</p>
      */
     public VkImageViewHandleInfoNVX(ByteBuffer container) {
-        super(memAddress(container), __checkContainer(container, SIZEOF));
+        __checkContainer(container, SIZEOF);
+        super(memAddress(container), container);
     }
 
     @Override
     public int sizeof() { return SIZEOF; }
 
     /** @return the value of the {@code sType} field. */
-    @NativeType("VkStructureType")
-    public int sType() { return nsType(address()); }
+    public @NativeType("VkStructureType") int sType() { return nsType(address()); }
     /** @return the value of the {@code pNext} field. */
-    @NativeType("void const *")
-    public long pNext() { return npNext(address()); }
+    public @NativeType("void const *") long pNext() { return npNext(address()); }
     /** @return the value of the {@code imageView} field. */
-    @NativeType("VkImageView")
-    public long imageView() { return nimageView(address()); }
+    public @NativeType("VkImageView") long imageView() { return nimageView(address()); }
     /** @return the value of the {@code descriptorType} field. */
-    @NativeType("VkDescriptorType")
-    public int descriptorType() { return ndescriptorType(address()); }
+    public @NativeType("VkDescriptorType") int descriptorType() { return ndescriptorType(address()); }
     /** @return the value of the {@code sampler} field. */
-    @NativeType("VkSampler")
-    public long sampler() { return nsampler(address()); }
+    public @NativeType("VkSampler") long sampler() { return nsampler(address()); }
 
     /** Sets the specified value to the {@code sType} field. */
     public VkImageViewHandleInfoNVX sType(@NativeType("VkStructureType") int value) { nsType(address(), value); return this; }
@@ -124,7 +119,6 @@ public class VkImageViewHandleInfoNVX extends Struct<VkImageViewHandleInfoNVX> i
         imageView(imageView);
         descriptorType(descriptorType);
         sampler(sampler);
-
         return this;
     }
 
@@ -154,7 +148,7 @@ public class VkImageViewHandleInfoNVX extends Struct<VkImageViewHandleInfoNVX> i
 
     /** Returns a new {@code VkImageViewHandleInfoNVX} instance allocated with {@link BufferUtils}. */
     public static VkImageViewHandleInfoNVX create() {
-        ByteBuffer container = BufferUtils.createByteBuffer(SIZEOF);
+        var container = BufferUtils.createByteBuffer(SIZEOF);
         return new VkImageViewHandleInfoNVX(memAddress(container), container);
     }
 
@@ -192,7 +186,7 @@ public class VkImageViewHandleInfoNVX extends Struct<VkImageViewHandleInfoNVX> i
      * @param capacity the buffer capacity
      */
     public static VkImageViewHandleInfoNVX.Buffer create(int capacity) {
-        ByteBuffer container = __create(capacity, SIZEOF);
+        var container = __create(capacity, SIZEOF);
         return new Buffer(memAddress(container), container, -1, 0, capacity, capacity);
     }
 
@@ -251,15 +245,15 @@ public class VkImageViewHandleInfoNVX extends Struct<VkImageViewHandleInfoNVX> i
 
     // -----------------------------------
 
-    /** Unsafe version of {@link #sType}. */
+    /** Unsafe version of {@link #sType() sType}. */
     public static int nsType(long struct) { return memGetInt(struct + VkImageViewHandleInfoNVX.STYPE); }
-    /** Unsafe version of {@link #pNext}. */
+    /** Unsafe version of {@link #pNext() pNext}. */
     public static long npNext(long struct) { return memGetAddress(struct + VkImageViewHandleInfoNVX.PNEXT); }
-    /** Unsafe version of {@link #imageView}. */
+    /** Unsafe version of {@link #imageView() imageView}. */
     public static long nimageView(long struct) { return memGetLong(struct + VkImageViewHandleInfoNVX.IMAGEVIEW); }
-    /** Unsafe version of {@link #descriptorType}. */
+    /** Unsafe version of {@link #descriptorType() descriptorType}. */
     public static int ndescriptorType(long struct) { return memGetInt(struct + VkImageViewHandleInfoNVX.DESCRIPTORTYPE); }
-    /** Unsafe version of {@link #sampler}. */
+    /** Unsafe version of {@link #sampler() sampler}. */
     public static long nsampler(long struct) { return memGetLong(struct + VkImageViewHandleInfoNVX.SAMPLER); }
 
     /** Unsafe version of {@link #sType(int) sType}. */
@@ -317,20 +311,15 @@ public class VkImageViewHandleInfoNVX extends Struct<VkImageViewHandleInfoNVX> i
         }
 
         /** @return the value of the {@code sType} field. */
-        @NativeType("VkStructureType")
-        public int sType() { return VkImageViewHandleInfoNVX.nsType(address()); }
+        public @NativeType("VkStructureType") int sType() { return VkImageViewHandleInfoNVX.nsType(address()); }
         /** @return the value of the {@code pNext} field. */
-        @NativeType("void const *")
-        public long pNext() { return VkImageViewHandleInfoNVX.npNext(address()); }
+        public @NativeType("void const *") long pNext() { return VkImageViewHandleInfoNVX.npNext(address()); }
         /** @return the value of the {@code imageView} field. */
-        @NativeType("VkImageView")
-        public long imageView() { return VkImageViewHandleInfoNVX.nimageView(address()); }
+        public @NativeType("VkImageView") long imageView() { return VkImageViewHandleInfoNVX.nimageView(address()); }
         /** @return the value of the {@code descriptorType} field. */
-        @NativeType("VkDescriptorType")
-        public int descriptorType() { return VkImageViewHandleInfoNVX.ndescriptorType(address()); }
+        public @NativeType("VkDescriptorType") int descriptorType() { return VkImageViewHandleInfoNVX.ndescriptorType(address()); }
         /** @return the value of the {@code sampler} field. */
-        @NativeType("VkSampler")
-        public long sampler() { return VkImageViewHandleInfoNVX.nsampler(address()); }
+        public @NativeType("VkSampler") long sampler() { return VkImageViewHandleInfoNVX.nsampler(address()); }
 
         /** Sets the specified value to the {@code sType} field. */
         public VkImageViewHandleInfoNVX.Buffer sType(@NativeType("VkStructureType") int value) { VkImageViewHandleInfoNVX.nsType(address(), value); return this; }

@@ -14,7 +14,6 @@ import org.lwjgl.system.*;
 
 import static org.lwjgl.system.Checks.*;
 import static org.lwjgl.system.MemoryUtil.*;
-import static org.lwjgl.system.MemoryStack.*;
 
 /**
  * <pre><code>
@@ -22,10 +21,10 @@ import static org.lwjgl.system.MemoryStack.*;
  *     int size;
  *     void * userdata;
  *     int userdatalength;
- *     {@link FMOD_FILE_OPEN_CALLBACKI FMOD_FILE_OPEN_CALLBACK} opencallback;
- *     {@link FMOD_FILE_CLOSE_CALLBACKI FMOD_FILE_CLOSE_CALLBACK} closecallback;
- *     {@link FMOD_FILE_READ_CALLBACKI FMOD_FILE_READ_CALLBACK} readcallback;
- *     {@link FMOD_FILE_SEEK_CALLBACKI FMOD_FILE_SEEK_CALLBACK} seekcallback;
+ *     {@link FMOD_FILE_OPEN_CALLBACK FMOD_FILE_OPEN_CALLBACK} opencallback;
+ *     {@link FMOD_FILE_CLOSE_CALLBACK FMOD_FILE_CLOSE_CALLBACK} closecallback;
+ *     {@link FMOD_FILE_READ_CALLBACK FMOD_FILE_READ_CALLBACK} readcallback;
+ *     {@link FMOD_FILE_SEEK_CALLBACK FMOD_FILE_SEEK_CALLBACK} seekcallback;
  * }</code></pre>
  */
 public class FMOD_STUDIO_BANK_INFO extends Struct<FMOD_STUDIO_BANK_INFO> implements NativeResource {
@@ -47,12 +46,12 @@ public class FMOD_STUDIO_BANK_INFO extends Struct<FMOD_STUDIO_BANK_INFO> impleme
         SEEKCALLBACK;
 
     static {
-        java.util.Objects.requireNonNull(FMOD_FILE_OPEN_CALLBACKI.DESCRIPTOR);
-        java.util.Objects.requireNonNull(FMOD_FILE_CLOSE_CALLBACKI.DESCRIPTOR);
-        java.util.Objects.requireNonNull(FMOD_FILE_READ_CALLBACKI.DESCRIPTOR);
-        java.util.Objects.requireNonNull(FMOD_FILE_SEEK_CALLBACKI.DESCRIPTOR);
+        java.util.Objects.requireNonNull(FMOD_FILE_OPEN_CALLBACK.$);
+        java.util.Objects.requireNonNull(FMOD_FILE_CLOSE_CALLBACK.$);
+        java.util.Objects.requireNonNull(FMOD_FILE_READ_CALLBACK.$);
+        java.util.Objects.requireNonNull(FMOD_FILE_SEEK_CALLBACK.$);
 
-        Layout layout = __struct(
+        var layout = __struct(
             __member(4),
             __member(POINTER_SIZE),
             __member(4),
@@ -90,7 +89,8 @@ public class FMOD_STUDIO_BANK_INFO extends Struct<FMOD_STUDIO_BANK_INFO> impleme
      * <p>The created instance holds a strong reference to the container object.</p>
      */
     public FMOD_STUDIO_BANK_INFO(ByteBuffer container) {
-        super(memAddress(container), __checkContainer(container, SIZEOF));
+        __checkContainer(container, SIZEOF);
+        super(memAddress(container), container);
     }
 
     @Override
@@ -99,8 +99,7 @@ public class FMOD_STUDIO_BANK_INFO extends Struct<FMOD_STUDIO_BANK_INFO> impleme
     /** @return the value of the {@code size} field. */
     public int size() { return nsize(address()); }
     /** @return a {@link ByteBuffer} view of the data pointed to by the {@code userdata} field. */
-    @NativeType("void *")
-    public @Nullable ByteBuffer userdata() { return nuserdata(address()); }
+    public @Nullable @NativeType("void *") ByteBuffer userdata() { return nuserdata(address()); }
     /** @return the value of the {@code userdatalength} field. */
     public int userdatalength() { return nuserdatalength(address()); }
     /** @return the value of the {@code opencallback} field. */
@@ -119,23 +118,23 @@ public class FMOD_STUDIO_BANK_INFO extends Struct<FMOD_STUDIO_BANK_INFO> impleme
     /** Sets the specified value to the {@code userdatalength} field. */
     public FMOD_STUDIO_BANK_INFO userdatalength(int value) { nuserdatalength(address(), value); return this; }
     /** Sets the specified value to the {@code opencallback} field. */
-    public FMOD_STUDIO_BANK_INFO opencallback(@NativeType("FMOD_FILE_OPEN_CALLBACK") FMOD_FILE_OPEN_CALLBACKI value) { nopencallback(address(), value); return this; }
+    public FMOD_STUDIO_BANK_INFO opencallback(FMOD_FILE_OPEN_CALLBACK value) { nopencallback(address(), value); return this; }
     /** Sets the specified value to the {@code closecallback} field. */
-    public FMOD_STUDIO_BANK_INFO closecallback(@NativeType("FMOD_FILE_CLOSE_CALLBACK") FMOD_FILE_CLOSE_CALLBACKI value) { nclosecallback(address(), value); return this; }
+    public FMOD_STUDIO_BANK_INFO closecallback(FMOD_FILE_CLOSE_CALLBACK value) { nclosecallback(address(), value); return this; }
     /** Sets the specified value to the {@code readcallback} field. */
-    public FMOD_STUDIO_BANK_INFO readcallback(@NativeType("FMOD_FILE_READ_CALLBACK") FMOD_FILE_READ_CALLBACKI value) { nreadcallback(address(), value); return this; }
+    public FMOD_STUDIO_BANK_INFO readcallback(FMOD_FILE_READ_CALLBACK value) { nreadcallback(address(), value); return this; }
     /** Sets the specified value to the {@code seekcallback} field. */
-    public FMOD_STUDIO_BANK_INFO seekcallback(@NativeType("FMOD_FILE_SEEK_CALLBACK") FMOD_FILE_SEEK_CALLBACKI value) { nseekcallback(address(), value); return this; }
+    public FMOD_STUDIO_BANK_INFO seekcallback(FMOD_FILE_SEEK_CALLBACK value) { nseekcallback(address(), value); return this; }
 
     /** Initializes this struct with the specified values. */
     public FMOD_STUDIO_BANK_INFO set(
         int size,
         @Nullable ByteBuffer userdata,
         int userdatalength,
-        FMOD_FILE_OPEN_CALLBACKI opencallback,
-        FMOD_FILE_CLOSE_CALLBACKI closecallback,
-        FMOD_FILE_READ_CALLBACKI readcallback,
-        FMOD_FILE_SEEK_CALLBACKI seekcallback
+        FMOD_FILE_OPEN_CALLBACK opencallback,
+        FMOD_FILE_CLOSE_CALLBACK closecallback,
+        FMOD_FILE_READ_CALLBACK readcallback,
+        FMOD_FILE_SEEK_CALLBACK seekcallback
     ) {
         size(size);
         userdata(userdata);
@@ -144,7 +143,6 @@ public class FMOD_STUDIO_BANK_INFO extends Struct<FMOD_STUDIO_BANK_INFO> impleme
         closecallback(closecallback);
         readcallback(readcallback);
         seekcallback(seekcallback);
-
         return this;
     }
 
@@ -174,7 +172,7 @@ public class FMOD_STUDIO_BANK_INFO extends Struct<FMOD_STUDIO_BANK_INFO> impleme
 
     /** Returns a new {@code FMOD_STUDIO_BANK_INFO} instance allocated with {@link BufferUtils}. */
     public static FMOD_STUDIO_BANK_INFO create() {
-        ByteBuffer container = BufferUtils.createByteBuffer(SIZEOF);
+        var container = BufferUtils.createByteBuffer(SIZEOF);
         return new FMOD_STUDIO_BANK_INFO(memAddress(container), container);
     }
 
@@ -212,7 +210,7 @@ public class FMOD_STUDIO_BANK_INFO extends Struct<FMOD_STUDIO_BANK_INFO> impleme
      * @param capacity the buffer capacity
      */
     public static FMOD_STUDIO_BANK_INFO.Buffer create(int capacity) {
-        ByteBuffer container = __create(capacity, SIZEOF);
+        var container = __create(capacity, SIZEOF);
         return new Buffer(memAddress(container), container, -1, 0, capacity, capacity);
     }
 
@@ -271,35 +269,38 @@ public class FMOD_STUDIO_BANK_INFO extends Struct<FMOD_STUDIO_BANK_INFO> impleme
 
     // -----------------------------------
 
-    /** Unsafe version of {@link #size}. */
+    /** Unsafe version of {@link #size() size}. */
     public static int nsize(long struct) { return memGetInt(struct + FMOD_STUDIO_BANK_INFO.SIZE); }
     /** Unsafe version of {@link #userdata() userdata}. */
     public static @Nullable ByteBuffer nuserdata(long struct) { return memByteBufferSafe(memGetAddress(struct + FMOD_STUDIO_BANK_INFO.USERDATA), nuserdatalength(struct)); }
-    /** Unsafe version of {@link #userdatalength}. */
+    /** Unsafe version of {@link #userdatalength() userdatalength}. */
     public static int nuserdatalength(long struct) { return memGetInt(struct + FMOD_STUDIO_BANK_INFO.USERDATALENGTH); }
-    /** Unsafe version of {@link #opencallback}. */
+    /** Unsafe version of {@link #opencallback() opencallback}. */
     public static FMOD_FILE_OPEN_CALLBACK nopencallback(long struct) { return FMOD_FILE_OPEN_CALLBACK.create(memGetAddress(struct + FMOD_STUDIO_BANK_INFO.OPENCALLBACK)); }
-    /** Unsafe version of {@link #closecallback}. */
+    /** Unsafe version of {@link #closecallback() closecallback}. */
     public static FMOD_FILE_CLOSE_CALLBACK nclosecallback(long struct) { return FMOD_FILE_CLOSE_CALLBACK.create(memGetAddress(struct + FMOD_STUDIO_BANK_INFO.CLOSECALLBACK)); }
-    /** Unsafe version of {@link #readcallback}. */
+    /** Unsafe version of {@link #readcallback() readcallback}. */
     public static FMOD_FILE_READ_CALLBACK nreadcallback(long struct) { return FMOD_FILE_READ_CALLBACK.create(memGetAddress(struct + FMOD_STUDIO_BANK_INFO.READCALLBACK)); }
-    /** Unsafe version of {@link #seekcallback}. */
+    /** Unsafe version of {@link #seekcallback() seekcallback}. */
     public static FMOD_FILE_SEEK_CALLBACK nseekcallback(long struct) { return FMOD_FILE_SEEK_CALLBACK.create(memGetAddress(struct + FMOD_STUDIO_BANK_INFO.SEEKCALLBACK)); }
 
     /** Unsafe version of {@link #size(int) size}. */
     public static void nsize(long struct, int value) { memPutInt(struct + FMOD_STUDIO_BANK_INFO.SIZE, value); }
     /** Unsafe version of {@link #userdata(ByteBuffer) userdata}. */
-    public static void nuserdata(long struct, @Nullable ByteBuffer value) { memPutAddress(struct + FMOD_STUDIO_BANK_INFO.USERDATA, memAddressSafe(value)); nuserdatalength(struct, value == null ? 0 : value.remaining()); }
+    public static void nuserdata(long struct, @Nullable ByteBuffer value) {
+        memPutAddress(struct + FMOD_STUDIO_BANK_INFO.USERDATA, memAddressSafe(value));
+        nuserdatalength(struct, value == null ? 0 : value.remaining());
+    }
     /** Sets the specified value to the {@code userdatalength} field of the specified {@code struct}. */
     public static void nuserdatalength(long struct, int value) { memPutInt(struct + FMOD_STUDIO_BANK_INFO.USERDATALENGTH, value); }
-    /** Unsafe version of {@link #opencallback(FMOD_FILE_OPEN_CALLBACKI) opencallback}. */
-    public static void nopencallback(long struct, FMOD_FILE_OPEN_CALLBACKI value) { memPutAddress(struct + FMOD_STUDIO_BANK_INFO.OPENCALLBACK, value.address()); }
-    /** Unsafe version of {@link #closecallback(FMOD_FILE_CLOSE_CALLBACKI) closecallback}. */
-    public static void nclosecallback(long struct, FMOD_FILE_CLOSE_CALLBACKI value) { memPutAddress(struct + FMOD_STUDIO_BANK_INFO.CLOSECALLBACK, value.address()); }
-    /** Unsafe version of {@link #readcallback(FMOD_FILE_READ_CALLBACKI) readcallback}. */
-    public static void nreadcallback(long struct, FMOD_FILE_READ_CALLBACKI value) { memPutAddress(struct + FMOD_STUDIO_BANK_INFO.READCALLBACK, value.address()); }
-    /** Unsafe version of {@link #seekcallback(FMOD_FILE_SEEK_CALLBACKI) seekcallback}. */
-    public static void nseekcallback(long struct, FMOD_FILE_SEEK_CALLBACKI value) { memPutAddress(struct + FMOD_STUDIO_BANK_INFO.SEEKCALLBACK, value.address()); }
+    /** Unsafe version of {@link #opencallback(FMOD_FILE_OPEN_CALLBACK) opencallback}. */
+    public static void nopencallback(long struct, FMOD_FILE_OPEN_CALLBACK value) { memPutAddress(struct + FMOD_STUDIO_BANK_INFO.OPENCALLBACK, value.address()); }
+    /** Unsafe version of {@link #closecallback(FMOD_FILE_CLOSE_CALLBACK) closecallback}. */
+    public static void nclosecallback(long struct, FMOD_FILE_CLOSE_CALLBACK value) { memPutAddress(struct + FMOD_STUDIO_BANK_INFO.CLOSECALLBACK, value.address()); }
+    /** Unsafe version of {@link #readcallback(FMOD_FILE_READ_CALLBACK) readcallback}. */
+    public static void nreadcallback(long struct, FMOD_FILE_READ_CALLBACK value) { memPutAddress(struct + FMOD_STUDIO_BANK_INFO.READCALLBACK, value.address()); }
+    /** Unsafe version of {@link #seekcallback(FMOD_FILE_SEEK_CALLBACK) seekcallback}. */
+    public static void nseekcallback(long struct, FMOD_FILE_SEEK_CALLBACK value) { memPutAddress(struct + FMOD_STUDIO_BANK_INFO.SEEKCALLBACK, value.address()); }
 
     /**
      * Validates pointer members that should not be {@code NULL}.
@@ -359,8 +360,7 @@ public class FMOD_STUDIO_BANK_INFO extends Struct<FMOD_STUDIO_BANK_INFO> impleme
         /** @return the value of the {@code size} field. */
         public int size() { return FMOD_STUDIO_BANK_INFO.nsize(address()); }
         /** @return a {@link ByteBuffer} view of the data pointed to by the {@code userdata} field. */
-        @NativeType("void *")
-        public @Nullable ByteBuffer userdata() { return FMOD_STUDIO_BANK_INFO.nuserdata(address()); }
+        public @Nullable @NativeType("void *") ByteBuffer userdata() { return FMOD_STUDIO_BANK_INFO.nuserdata(address()); }
         /** @return the value of the {@code userdatalength} field. */
         public int userdatalength() { return FMOD_STUDIO_BANK_INFO.nuserdatalength(address()); }
         /** @return the value of the {@code opencallback} field. */
@@ -379,13 +379,13 @@ public class FMOD_STUDIO_BANK_INFO extends Struct<FMOD_STUDIO_BANK_INFO> impleme
         /** Sets the specified value to the {@code userdatalength} field. */
         public FMOD_STUDIO_BANK_INFO.Buffer userdatalength(int value) { FMOD_STUDIO_BANK_INFO.nuserdatalength(address(), value); return this; }
         /** Sets the specified value to the {@code opencallback} field. */
-        public FMOD_STUDIO_BANK_INFO.Buffer opencallback(@NativeType("FMOD_FILE_OPEN_CALLBACK") FMOD_FILE_OPEN_CALLBACKI value) { FMOD_STUDIO_BANK_INFO.nopencallback(address(), value); return this; }
+        public FMOD_STUDIO_BANK_INFO.Buffer opencallback(FMOD_FILE_OPEN_CALLBACK value) { FMOD_STUDIO_BANK_INFO.nopencallback(address(), value); return this; }
         /** Sets the specified value to the {@code closecallback} field. */
-        public FMOD_STUDIO_BANK_INFO.Buffer closecallback(@NativeType("FMOD_FILE_CLOSE_CALLBACK") FMOD_FILE_CLOSE_CALLBACKI value) { FMOD_STUDIO_BANK_INFO.nclosecallback(address(), value); return this; }
+        public FMOD_STUDIO_BANK_INFO.Buffer closecallback(FMOD_FILE_CLOSE_CALLBACK value) { FMOD_STUDIO_BANK_INFO.nclosecallback(address(), value); return this; }
         /** Sets the specified value to the {@code readcallback} field. */
-        public FMOD_STUDIO_BANK_INFO.Buffer readcallback(@NativeType("FMOD_FILE_READ_CALLBACK") FMOD_FILE_READ_CALLBACKI value) { FMOD_STUDIO_BANK_INFO.nreadcallback(address(), value); return this; }
+        public FMOD_STUDIO_BANK_INFO.Buffer readcallback(FMOD_FILE_READ_CALLBACK value) { FMOD_STUDIO_BANK_INFO.nreadcallback(address(), value); return this; }
         /** Sets the specified value to the {@code seekcallback} field. */
-        public FMOD_STUDIO_BANK_INFO.Buffer seekcallback(@NativeType("FMOD_FILE_SEEK_CALLBACK") FMOD_FILE_SEEK_CALLBACKI value) { FMOD_STUDIO_BANK_INFO.nseekcallback(address(), value); return this; }
+        public FMOD_STUDIO_BANK_INFO.Buffer seekcallback(FMOD_FILE_SEEK_CALLBACK value) { FMOD_STUDIO_BANK_INFO.nseekcallback(address(), value); return this; }
 
     }
 

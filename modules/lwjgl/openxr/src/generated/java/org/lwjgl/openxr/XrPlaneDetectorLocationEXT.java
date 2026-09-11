@@ -13,7 +13,6 @@ import org.lwjgl.*;
 import org.lwjgl.system.*;
 
 import static org.lwjgl.system.MemoryUtil.*;
-import static org.lwjgl.system.MemoryStack.*;
 
 /**
  * <pre><code>
@@ -53,7 +52,7 @@ public class XrPlaneDetectorLocationEXT extends Struct<XrPlaneDetectorLocationEX
         XrPosef.createSafe(NULL);
         XrExtent2Df.createSafe(NULL);
 
-        Layout layout = __struct(
+        var layout = __struct(
             __member(4),
             __member(POINTER_SIZE),
             __member(8),
@@ -95,37 +94,31 @@ public class XrPlaneDetectorLocationEXT extends Struct<XrPlaneDetectorLocationEX
      * <p>The created instance holds a strong reference to the container object.</p>
      */
     public XrPlaneDetectorLocationEXT(ByteBuffer container) {
-        super(memAddress(container), __checkContainer(container, SIZEOF));
+        __checkContainer(container, SIZEOF);
+        super(memAddress(container), container);
     }
 
     @Override
     public int sizeof() { return SIZEOF; }
 
     /** @return the value of the {@code type} field. */
-    @NativeType("XrStructureType")
-    public int type() { return ntype(address()); }
+    public @NativeType("XrStructureType") int type() { return ntype(address()); }
     /** @return the value of the {@code next} field. */
-    @NativeType("void *")
-    public long next() { return nnext(address()); }
+    public @NativeType("void *") long next() { return nnext(address()); }
     /** @return the value of the {@code planeId} field. */
-    @NativeType("uint64_t")
-    public long planeId() { return nplaneId(address()); }
+    public @NativeType("uint64_t") long planeId() { return nplaneId(address()); }
     /** @return the value of the {@code locationFlags} field. */
-    @NativeType("XrSpaceLocationFlags")
-    public long locationFlags() { return nlocationFlags(address()); }
+    public @NativeType("XrSpaceLocationFlags") long locationFlags() { return nlocationFlags(address()); }
     /** @return a {@link XrPosef} view of the {@code pose} field. */
     public XrPosef pose() { return npose(address()); }
     /** @return a {@link XrExtent2Df} view of the {@code extents} field. */
     public XrExtent2Df extents() { return nextents(address()); }
     /** @return the value of the {@code orientation} field. */
-    @NativeType("XrPlaneDetectorOrientationEXT")
-    public int orientation() { return norientation(address()); }
+    public @NativeType("XrPlaneDetectorOrientationEXT") int orientation() { return norientation(address()); }
     /** @return the value of the {@code semanticType} field. */
-    @NativeType("XrPlaneDetectorSemanticTypeEXT")
-    public int semanticType() { return nsemanticType(address()); }
+    public @NativeType("XrPlaneDetectorSemanticTypeEXT") int semanticType() { return nsemanticType(address()); }
     /** @return the value of the {@code polygonBufferCount} field. */
-    @NativeType("uint32_t")
-    public int polygonBufferCount() { return npolygonBufferCount(address()); }
+    public @NativeType("uint32_t") int polygonBufferCount() { return npolygonBufferCount(address()); }
 
     /** Sets the specified value to the {@code type} field. */
     public XrPlaneDetectorLocationEXT type(@NativeType("XrStructureType") int value) { ntype(address(), value); return this; }
@@ -173,7 +166,6 @@ public class XrPlaneDetectorLocationEXT extends Struct<XrPlaneDetectorLocationEX
         orientation(orientation);
         semanticType(semanticType);
         polygonBufferCount(polygonBufferCount);
-
         return this;
     }
 
@@ -203,7 +195,7 @@ public class XrPlaneDetectorLocationEXT extends Struct<XrPlaneDetectorLocationEX
 
     /** Returns a new {@code XrPlaneDetectorLocationEXT} instance allocated with {@link BufferUtils}. */
     public static XrPlaneDetectorLocationEXT create() {
-        ByteBuffer container = BufferUtils.createByteBuffer(SIZEOF);
+        var container = BufferUtils.createByteBuffer(SIZEOF);
         return new XrPlaneDetectorLocationEXT(memAddress(container), container);
     }
 
@@ -241,7 +233,7 @@ public class XrPlaneDetectorLocationEXT extends Struct<XrPlaneDetectorLocationEX
      * @param capacity the buffer capacity
      */
     public static XrPlaneDetectorLocationEXT.Buffer create(int capacity) {
-        ByteBuffer container = __create(capacity, SIZEOF);
+        var container = __create(capacity, SIZEOF);
         return new Buffer(memAddress(container), container, -1, 0, capacity, capacity);
     }
 
@@ -300,23 +292,23 @@ public class XrPlaneDetectorLocationEXT extends Struct<XrPlaneDetectorLocationEX
 
     // -----------------------------------
 
-    /** Unsafe version of {@link #type}. */
+    /** Unsafe version of {@link #type() type}. */
     public static int ntype(long struct) { return memGetInt(struct + XrPlaneDetectorLocationEXT.TYPE); }
-    /** Unsafe version of {@link #next}. */
+    /** Unsafe version of {@link #next() next}. */
     public static long nnext(long struct) { return memGetAddress(struct + XrPlaneDetectorLocationEXT.NEXT); }
-    /** Unsafe version of {@link #planeId}. */
+    /** Unsafe version of {@link #planeId() planeId}. */
     public static long nplaneId(long struct) { return memGetLong(struct + XrPlaneDetectorLocationEXT.PLANEID); }
-    /** Unsafe version of {@link #locationFlags}. */
+    /** Unsafe version of {@link #locationFlags() locationFlags}. */
     public static long nlocationFlags(long struct) { return memGetLong(struct + XrPlaneDetectorLocationEXT.LOCATIONFLAGS); }
-    /** Unsafe version of {@link #pose}. */
+    /** Unsafe version of {@link #pose() pose}. */
     public static XrPosef npose(long struct) { return XrPosef.create(struct + XrPlaneDetectorLocationEXT.POSE); }
-    /** Unsafe version of {@link #extents}. */
+    /** Unsafe version of {@link #extents() extents}. */
     public static XrExtent2Df nextents(long struct) { return XrExtent2Df.create(struct + XrPlaneDetectorLocationEXT.EXTENTS); }
-    /** Unsafe version of {@link #orientation}. */
+    /** Unsafe version of {@link #orientation() orientation}. */
     public static int norientation(long struct) { return memGetInt(struct + XrPlaneDetectorLocationEXT.ORIENTATION); }
-    /** Unsafe version of {@link #semanticType}. */
+    /** Unsafe version of {@link #semanticType() semanticType}. */
     public static int nsemanticType(long struct) { return memGetInt(struct + XrPlaneDetectorLocationEXT.SEMANTICTYPE); }
-    /** Unsafe version of {@link #polygonBufferCount}. */
+    /** Unsafe version of {@link #polygonBufferCount() polygonBufferCount}. */
     public static int npolygonBufferCount(long struct) { return memGetInt(struct + XrPlaneDetectorLocationEXT.POLYGONBUFFERCOUNT); }
 
     /** Unsafe version of {@link #type(int) type}. */
@@ -382,30 +374,23 @@ public class XrPlaneDetectorLocationEXT extends Struct<XrPlaneDetectorLocationEX
         }
 
         /** @return the value of the {@code type} field. */
-        @NativeType("XrStructureType")
-        public int type() { return XrPlaneDetectorLocationEXT.ntype(address()); }
+        public @NativeType("XrStructureType") int type() { return XrPlaneDetectorLocationEXT.ntype(address()); }
         /** @return the value of the {@code next} field. */
-        @NativeType("void *")
-        public long next() { return XrPlaneDetectorLocationEXT.nnext(address()); }
+        public @NativeType("void *") long next() { return XrPlaneDetectorLocationEXT.nnext(address()); }
         /** @return the value of the {@code planeId} field. */
-        @NativeType("uint64_t")
-        public long planeId() { return XrPlaneDetectorLocationEXT.nplaneId(address()); }
+        public @NativeType("uint64_t") long planeId() { return XrPlaneDetectorLocationEXT.nplaneId(address()); }
         /** @return the value of the {@code locationFlags} field. */
-        @NativeType("XrSpaceLocationFlags")
-        public long locationFlags() { return XrPlaneDetectorLocationEXT.nlocationFlags(address()); }
+        public @NativeType("XrSpaceLocationFlags") long locationFlags() { return XrPlaneDetectorLocationEXT.nlocationFlags(address()); }
         /** @return a {@link XrPosef} view of the {@code pose} field. */
         public XrPosef pose() { return XrPlaneDetectorLocationEXT.npose(address()); }
         /** @return a {@link XrExtent2Df} view of the {@code extents} field. */
         public XrExtent2Df extents() { return XrPlaneDetectorLocationEXT.nextents(address()); }
         /** @return the value of the {@code orientation} field. */
-        @NativeType("XrPlaneDetectorOrientationEXT")
-        public int orientation() { return XrPlaneDetectorLocationEXT.norientation(address()); }
+        public @NativeType("XrPlaneDetectorOrientationEXT") int orientation() { return XrPlaneDetectorLocationEXT.norientation(address()); }
         /** @return the value of the {@code semanticType} field. */
-        @NativeType("XrPlaneDetectorSemanticTypeEXT")
-        public int semanticType() { return XrPlaneDetectorLocationEXT.nsemanticType(address()); }
+        public @NativeType("XrPlaneDetectorSemanticTypeEXT") int semanticType() { return XrPlaneDetectorLocationEXT.nsemanticType(address()); }
         /** @return the value of the {@code polygonBufferCount} field. */
-        @NativeType("uint32_t")
-        public int polygonBufferCount() { return XrPlaneDetectorLocationEXT.npolygonBufferCount(address()); }
+        public @NativeType("uint32_t") int polygonBufferCount() { return XrPlaneDetectorLocationEXT.npolygonBufferCount(address()); }
 
         /** Sets the specified value to the {@code type} field. */
         public XrPlaneDetectorLocationEXT.Buffer type(@NativeType("XrStructureType") int value) { XrPlaneDetectorLocationEXT.ntype(address(), value); return this; }

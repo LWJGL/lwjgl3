@@ -13,7 +13,6 @@ import org.lwjgl.*;
 import org.lwjgl.system.*;
 
 import static org.lwjgl.system.MemoryUtil.*;
-import static org.lwjgl.system.MemoryStack.*;
 
 /**
  * <pre>{@code
@@ -36,7 +35,7 @@ public class VkDepthClampRangeEXT extends Struct<VkDepthClampRangeEXT> implement
         MAXDEPTHCLAMP;
 
     static {
-        Layout layout = __struct(
+        var layout = __struct(
             __member(4),
             __member(4)
         );
@@ -64,7 +63,8 @@ public class VkDepthClampRangeEXT extends Struct<VkDepthClampRangeEXT> implement
      * <p>The created instance holds a strong reference to the container object.</p>
      */
     public VkDepthClampRangeEXT(ByteBuffer container) {
-        super(memAddress(container), __checkContainer(container, SIZEOF));
+        __checkContainer(container, SIZEOF);
+        super(memAddress(container), container);
     }
 
     @Override
@@ -87,7 +87,6 @@ public class VkDepthClampRangeEXT extends Struct<VkDepthClampRangeEXT> implement
     ) {
         minDepthClamp(minDepthClamp);
         maxDepthClamp(maxDepthClamp);
-
         return this;
     }
 
@@ -117,7 +116,7 @@ public class VkDepthClampRangeEXT extends Struct<VkDepthClampRangeEXT> implement
 
     /** Returns a new {@code VkDepthClampRangeEXT} instance allocated with {@link BufferUtils}. */
     public static VkDepthClampRangeEXT create() {
-        ByteBuffer container = BufferUtils.createByteBuffer(SIZEOF);
+        var container = BufferUtils.createByteBuffer(SIZEOF);
         return new VkDepthClampRangeEXT(memAddress(container), container);
     }
 
@@ -155,7 +154,7 @@ public class VkDepthClampRangeEXT extends Struct<VkDepthClampRangeEXT> implement
      * @param capacity the buffer capacity
      */
     public static VkDepthClampRangeEXT.Buffer create(int capacity) {
-        ByteBuffer container = __create(capacity, SIZEOF);
+        var container = __create(capacity, SIZEOF);
         return new Buffer(memAddress(container), container, -1, 0, capacity, capacity);
     }
 
@@ -214,9 +213,9 @@ public class VkDepthClampRangeEXT extends Struct<VkDepthClampRangeEXT> implement
 
     // -----------------------------------
 
-    /** Unsafe version of {@link #minDepthClamp}. */
+    /** Unsafe version of {@link #minDepthClamp() minDepthClamp}. */
     public static float nminDepthClamp(long struct) { return memGetFloat(struct + VkDepthClampRangeEXT.MINDEPTHCLAMP); }
-    /** Unsafe version of {@link #maxDepthClamp}. */
+    /** Unsafe version of {@link #maxDepthClamp() maxDepthClamp}. */
     public static float nmaxDepthClamp(long struct) { return memGetFloat(struct + VkDepthClampRangeEXT.MAXDEPTHCLAMP); }
 
     /** Unsafe version of {@link #minDepthClamp(float) minDepthClamp}. */

@@ -7,129 +7,143 @@ package org.lwjgl.system.macosx;
 
 import org.jspecify.annotations.*;
 
+import java.lang.foreign.*;
+import java.lang.invoke.*;
 import java.nio.*;
 
 import org.lwjgl.*;
-
 import org.lwjgl.system.*;
+import org.lwjgl.system.Struct;
+import org.lwjgl.system.ffm.*;
 
 import static org.lwjgl.system.APIUtil.*;
 import static org.lwjgl.system.Checks.*;
-import static org.lwjgl.system.JNI.*;
 import static org.lwjgl.system.MemoryStack.*;
 import static org.lwjgl.system.MemoryUtil.*;
+import static org.lwjgl.system.ffm.FFM.*;
 
 public class ObjCRuntime {
 
+    static final class LazyInit {
+        static final FFMConfig BINDER_CONFIG = ffmConfigBuilder(MethodHandles.lookup()).build();
+    }
+
     private static final SharedLibrary OBJC = Library.loadNative(ObjCRuntime.class, "org.lwjgl", "objc");
 
-    /** Contains the function pointers loaded from the objc {@link SharedLibrary}. */
-    public static final class Functions {
+    static final FFMConfig LIBRARY_CONFIG = apiGetFFMConfig(OBJC, LazyInit.BINDER_CONFIG);
 
-        private Functions() {}
+    public static final Binding $ = ffmGenerate(Binding.class, LIBRARY_CONFIG);
 
-        /** Function address. */
-        public static final long
-            object_copy                        = apiGetFunctionAddress(OBJC, "object_copy"),
-            object_dispose                     = apiGetFunctionAddress(OBJC, "object_dispose"),
-            object_getClass                    = apiGetFunctionAddress(OBJC, "object_getClass"),
-            object_setClass                    = apiGetFunctionAddress(OBJC, "object_setClass"),
-            object_getClassName                = apiGetFunctionAddress(OBJC, "object_getClassName"),
-            object_getIndexedIvars             = apiGetFunctionAddress(OBJC, "object_getIndexedIvars"),
-            object_getIvar                     = apiGetFunctionAddress(OBJC, "object_getIvar"),
-            object_setIvar                     = apiGetFunctionAddress(OBJC, "object_setIvar"),
-            object_setInstanceVariable         = apiGetFunctionAddress(OBJC, "object_setInstanceVariable"),
-            object_getInstanceVariable         = apiGetFunctionAddress(OBJC, "object_getInstanceVariable"),
-            objc_getClass                      = apiGetFunctionAddress(OBJC, "objc_getClass"),
-            objc_getMetaClass                  = apiGetFunctionAddress(OBJC, "objc_getMetaClass"),
-            objc_lookUpClass                   = apiGetFunctionAddress(OBJC, "objc_lookUpClass"),
-            objc_getRequiredClass              = apiGetFunctionAddress(OBJC, "objc_getRequiredClass"),
-            objc_getClassList                  = apiGetFunctionAddress(OBJC, "objc_getClassList"),
-            objc_copyClassList                 = apiGetFunctionAddress(OBJC, "objc_copyClassList"),
-            class_getName                      = apiGetFunctionAddress(OBJC, "class_getName"),
-            class_isMetaClass                  = apiGetFunctionAddress(OBJC, "class_isMetaClass"),
-            class_getSuperclass                = apiGetFunctionAddress(OBJC, "class_getSuperclass"),
-            class_getVersion                   = apiGetFunctionAddress(OBJC, "class_getVersion"),
-            class_setVersion                   = apiGetFunctionAddress(OBJC, "class_setVersion"),
-            class_getInstanceSize              = apiGetFunctionAddress(OBJC, "class_getInstanceSize"),
-            class_getInstanceVariable          = apiGetFunctionAddress(OBJC, "class_getInstanceVariable"),
-            class_getClassVariable             = apiGetFunctionAddress(OBJC, "class_getClassVariable"),
-            class_copyIvarList                 = apiGetFunctionAddress(OBJC, "class_copyIvarList"),
-            class_getInstanceMethod            = apiGetFunctionAddress(OBJC, "class_getInstanceMethod"),
-            class_getClassMethod               = apiGetFunctionAddress(OBJC, "class_getClassMethod"),
-            class_getMethodImplementation      = apiGetFunctionAddress(OBJC, "class_getMethodImplementation"),
-            class_respondsToSelector           = apiGetFunctionAddress(OBJC, "class_respondsToSelector"),
-            class_copyMethodList               = apiGetFunctionAddress(OBJC, "class_copyMethodList"),
-            class_conformsToProtocol           = apiGetFunctionAddress(OBJC, "class_conformsToProtocol"),
-            class_copyProtocolList             = apiGetFunctionAddress(OBJC, "class_copyProtocolList"),
-            class_getProperty                  = apiGetFunctionAddress(OBJC, "class_getProperty"),
-            class_copyPropertyList             = apiGetFunctionAddress(OBJC, "class_copyPropertyList"),
-            class_getIvarLayout                = apiGetFunctionAddress(OBJC, "class_getIvarLayout"),
-            class_getWeakIvarLayout            = apiGetFunctionAddress(OBJC, "class_getWeakIvarLayout"),
-            class_addMethod                    = apiGetFunctionAddress(OBJC, "class_addMethod"),
-            class_replaceMethod                = apiGetFunctionAddress(OBJC, "class_replaceMethod"),
-            class_addIvar                      = apiGetFunctionAddress(OBJC, "class_addIvar"),
-            class_addProtocol                  = apiGetFunctionAddress(OBJC, "class_addProtocol"),
-            class_addProperty                  = apiGetFunctionAddress(OBJC, "class_addProperty"),
-            class_replaceProperty              = apiGetFunctionAddress(OBJC, "class_replaceProperty"),
-            class_setIvarLayout                = apiGetFunctionAddress(OBJC, "class_setIvarLayout"),
-            class_setWeakIvarLayout            = apiGetFunctionAddress(OBJC, "class_setWeakIvarLayout"),
-            class_createInstance               = apiGetFunctionAddress(OBJC, "class_createInstance"),
-            objc_constructInstance             = apiGetFunctionAddress(OBJC, "objc_constructInstance"),
-            objc_destructInstance              = apiGetFunctionAddress(OBJC, "objc_destructInstance"),
-            objc_allocateClassPair             = apiGetFunctionAddress(OBJC, "objc_allocateClassPair"),
-            objc_registerClassPair             = apiGetFunctionAddress(OBJC, "objc_registerClassPair"),
-            objc_disposeClassPair              = apiGetFunctionAddress(OBJC, "objc_disposeClassPair"),
-            method_getName                     = apiGetFunctionAddress(OBJC, "method_getName"),
-            method_getImplementation           = apiGetFunctionAddress(OBJC, "method_getImplementation"),
-            method_getTypeEncoding             = apiGetFunctionAddress(OBJC, "method_getTypeEncoding"),
-            method_getNumberOfArguments        = apiGetFunctionAddress(OBJC, "method_getNumberOfArguments"),
-            method_copyReturnType              = apiGetFunctionAddress(OBJC, "method_copyReturnType"),
-            method_copyArgumentType            = apiGetFunctionAddress(OBJC, "method_copyArgumentType"),
-            method_getReturnType               = apiGetFunctionAddress(OBJC, "method_getReturnType"),
-            method_getArgumentType             = apiGetFunctionAddress(OBJC, "method_getArgumentType"),
-            method_setImplementation           = apiGetFunctionAddress(OBJC, "method_setImplementation"),
-            method_exchangeImplementations     = apiGetFunctionAddress(OBJC, "method_exchangeImplementations"),
-            ivar_getName                       = apiGetFunctionAddress(OBJC, "ivar_getName"),
-            ivar_getTypeEncoding               = apiGetFunctionAddress(OBJC, "ivar_getTypeEncoding"),
-            ivar_getOffset                     = apiGetFunctionAddress(OBJC, "ivar_getOffset"),
-            property_getName                   = apiGetFunctionAddress(OBJC, "property_getName"),
-            property_getAttributes             = apiGetFunctionAddress(OBJC, "property_getAttributes"),
-            property_copyAttributeList         = apiGetFunctionAddress(OBJC, "property_copyAttributeList"),
-            property_copyAttributeValue        = apiGetFunctionAddress(OBJC, "property_copyAttributeValue"),
-            objc_getProtocol                   = apiGetFunctionAddress(OBJC, "objc_getProtocol"),
-            objc_copyProtocolList              = apiGetFunctionAddress(OBJC, "objc_copyProtocolList"),
-            protocol_conformsToProtocol        = apiGetFunctionAddress(OBJC, "protocol_conformsToProtocol"),
-            protocol_isEqual                   = apiGetFunctionAddress(OBJC, "protocol_isEqual"),
-            protocol_getName                   = apiGetFunctionAddress(OBJC, "protocol_getName"),
-            protocol_getMethodDescription      = apiGetFunctionAddress(OBJC, "protocol_getMethodDescription"),
-            protocol_copyMethodDescriptionList = apiGetFunctionAddress(OBJC, "protocol_copyMethodDescriptionList"),
-            protocol_getProperty               = apiGetFunctionAddress(OBJC, "protocol_getProperty"),
-            protocol_copyPropertyList          = apiGetFunctionAddress(OBJC, "protocol_copyPropertyList"),
-            protocol_copyProtocolList          = apiGetFunctionAddress(OBJC, "protocol_copyProtocolList"),
-            objc_allocateProtocol              = apiGetFunctionAddress(OBJC, "objc_allocateProtocol"),
-            objc_registerProtocol              = apiGetFunctionAddress(OBJC, "objc_registerProtocol"),
-            protocol_addMethodDescription      = apiGetFunctionAddress(OBJC, "protocol_addMethodDescription"),
-            protocol_addProtocol               = apiGetFunctionAddress(OBJC, "protocol_addProtocol"),
-            protocol_addProperty               = apiGetFunctionAddress(OBJC, "protocol_addProperty"),
-            objc_copyImageNames                = apiGetFunctionAddress(OBJC, "objc_copyImageNames"),
-            class_getImageName                 = apiGetFunctionAddress(OBJC, "class_getImageName"),
-            objc_copyClassNamesForImage        = apiGetFunctionAddress(OBJC, "objc_copyClassNamesForImage"),
-            sel_getName                        = apiGetFunctionAddress(OBJC, "sel_getName"),
-            sel_getUid                         = apiGetFunctionAddress(OBJC, "sel_getUid"),
-            sel_registerName                   = apiGetFunctionAddress(OBJC, "sel_registerName"),
-            sel_isEqual                        = apiGetFunctionAddress(OBJC, "sel_isEqual"),
-            objc_enumerationMutation           = apiGetFunctionAddress(OBJC, "objc_enumerationMutation"),
-            objc_setEnumerationMutationHandler = apiGetFunctionAddress(OBJC, "objc_setEnumerationMutationHandler"),
-            imp_implementationWithBlock        = apiGetFunctionAddress(OBJC, "imp_implementationWithBlock"),
-            imp_getBlock                       = apiGetFunctionAddress(OBJC, "imp_getBlock"),
-            imp_removeBlock                    = apiGetFunctionAddress(OBJC, "imp_removeBlock"),
-            objc_loadWeak                      = apiGetFunctionAddress(OBJC, "objc_loadWeak"),
-            objc_storeWeak                     = apiGetFunctionAddress(OBJC, "objc_storeWeak"),
-            objc_setAssociatedObject           = apiGetFunctionAddress(OBJC, "objc_setAssociatedObject"),
-            objc_getAssociatedObject           = apiGetFunctionAddress(OBJC, "objc_getAssociatedObject"),
-            objc_removeAssociatedObjects       = apiGetFunctionAddress(OBJC, "objc_removeAssociatedObjects");
-
+    public interface Binding {
+        @FFMPointer long object_copy(@FFMNullable @FFMPointer long obj, long size);
+        @FFMPointer long object_dispose(@FFMNullable @FFMPointer long obj);
+        @FFMPointer long object_getClass(@FFMNullable @FFMPointer long obj);
+        @FFMPointer long object_setClass(@FFMNullable @FFMPointer long obj, @FFMPointer long cls);
+        boolean object_isClass(@FFMNullable @FFMPointer long obj);
+        @FFMPointer long object_getClassName(@FFMNullable @FFMPointer long obj);
+        @FFMPointer long object_getIndexedIvars(@FFMPointer long obj);
+        @FFMPointer long object_getIvar(@FFMNullable @FFMPointer long obj, @FFMPointer long ivar);
+        void object_setIvar(@FFMNullable @FFMPointer long obj, @FFMPointer long ivar, @FFMNullable @FFMPointer long value);
+        void object_setIvarWithStrongDefault(@FFMNullable @FFMPointer long obj, @FFMPointer long ivar, @FFMNullable @FFMPointer long value);
+        @FFMPointer long object_setInstanceVariable(@FFMNullable @FFMPointer long obj, @FFMPointer long name, @FFMNullable @FFMPointer long value);
+        @FFMPointer long object_setInstanceVariableWithStrongDefault(@FFMNullable @FFMPointer long obj, @FFMPointer long name, @FFMNullable @FFMPointer long value);
+        @FFMPointer long object_getInstanceVariable(@FFMNullable @FFMPointer long obj, @FFMPointer long name, @FFMNullable @FFMPointer long outValue);
+        @FFMPointer long objc_getClass(@FFMPointer long name);
+        @FFMPointer long objc_getMetaClass(@FFMPointer long name);
+        @FFMPointer long objc_lookUpClass(@FFMPointer long name);
+        @FFMPointer long objc_getRequiredClass(@FFMPointer long name);
+        int objc_getClassList(@FFMNullable @FFMPointer long buffer, int bufferCount);
+        @FFMPointer long objc_copyClassList(@FFMNullable @FFMPointer long outCount);
+        @FFMPointer long class_getName(@FFMNullable @FFMPointer long cls);
+        boolean class_isMetaClass(@FFMNullable @FFMPointer long cls);
+        @FFMPointer long class_getSuperclass(@FFMNullable @FFMPointer long cls);
+        int class_getVersion(@FFMNullable @FFMPointer long cls);
+        void class_setVersion(@FFMNullable @FFMPointer long cls, int version);
+        long class_getInstanceSize(@FFMNullable @FFMPointer long cls);
+        @FFMPointer long class_getInstanceVariable(@FFMNullable @FFMPointer long cls, @FFMPointer long name);
+        @FFMPointer long class_getClassVariable(@FFMNullable @FFMPointer long cls, @FFMPointer long name);
+        @FFMPointer long class_copyIvarList(@FFMNullable @FFMPointer long cls, @FFMNullable @FFMPointer long outCount);
+        @FFMPointer long class_getInstanceMethod(@FFMNullable @FFMPointer long cls, @FFMPointer long name);
+        @FFMPointer long class_getClassMethod(@FFMNullable @FFMPointer long cls, @FFMPointer long name);
+        @FFMPointer long class_getMethodImplementation(@FFMNullable @FFMPointer long cls, @FFMPointer long name);
+        boolean class_respondsToSelector(@FFMNullable @FFMPointer long cls, @FFMPointer long name);
+        @FFMPointer long class_copyMethodList(@FFMNullable @FFMPointer long cls, @FFMNullable @FFMPointer long outCount);
+        boolean class_conformsToProtocol(@FFMNullable @FFMPointer long cls, @FFMNullable @FFMPointer long protocol);
+        @FFMPointer long class_copyProtocolList(@FFMNullable @FFMPointer long cls, @FFMNullable @FFMPointer long outCount);
+        @FFMPointer long class_getProperty(@FFMNullable @FFMPointer long cls, @FFMPointer long name);
+        @FFMPointer long class_copyPropertyList(@FFMNullable @FFMPointer long cls, @FFMNullable @FFMPointer long outCount);
+        @FFMPointer long class_getIvarLayout(@FFMNullable @FFMPointer long cls);
+        @FFMPointer long class_getWeakIvarLayout(@FFMNullable @FFMPointer long cls);
+        boolean class_addMethod(@FFMNullable @FFMPointer long cls, @FFMPointer long name, @FFMPointer long imp, @FFMNullable @FFMPointer long types);
+        @FFMPointer long class_replaceMethod(@FFMNullable @FFMPointer long cls, @FFMPointer long name, @FFMPointer long imp, @FFMNullable @FFMPointer long types);
+        boolean class_addIvar(@FFMNullable @FFMPointer long cls, @FFMPointer long name, long size, @FFMUnsigned byte alignment, @FFMNullable @FFMPointer long types);
+        boolean class_addProtocol(@FFMNullable @FFMPointer long cls, @FFMPointer long protocol);
+        boolean class_addProperty(@FFMNullable @FFMPointer long cls, @FFMPointer long name, @FFMNullable @FFMPointer long attributes, @FFMUnsigned int attributeCount);
+        void class_replaceProperty(@FFMNullable @FFMPointer long cls, @FFMPointer long name, @FFMNullable @FFMPointer long attributes, @FFMUnsigned int attributeCount);
+        void class_setIvarLayout(@FFMNullable @FFMPointer long cls, @FFMNullable @FFMPointer long layout);
+        void class_setWeakIvarLayout(@FFMNullable @FFMPointer long cls, @FFMNullable @FFMPointer long layout);
+        @FFMPointer long class_createInstance(@FFMNullable @FFMPointer long cls, long extraBytes);
+        @FFMPointer long objc_constructInstance(@FFMNullable @FFMPointer long cls, @FFMNullable @FFMPointer long bytes);
+        @FFMPointer long objc_destructInstance(@FFMNullable @FFMPointer long obj);
+        @FFMPointer long objc_allocateClassPair(@FFMNullable @FFMPointer long superclass, @FFMPointer long name, long extraBytes);
+        void objc_registerClassPair(@FFMPointer long cls);
+        void objc_disposeClassPair(@FFMPointer long cls);
+        @FFMPointer long method_getName(@FFMPointer long m);
+        @FFMPointer long method_getImplementation(@FFMPointer long m);
+        @FFMPointer long method_getTypeEncoding(@FFMPointer long m);
+        int method_getNumberOfArguments(@FFMPointer long m);
+        @FFMPointer long method_copyReturnType(@FFMPointer long m);
+        @FFMPointer long method_copyArgumentType(@FFMPointer long m, @FFMUnsigned int index);
+        void method_getReturnType(@FFMPointer long m, @FFMPointer long dst, long dst_len);
+        void method_getArgumentType(@FFMPointer long m, @FFMUnsigned int index, @FFMNullable @FFMPointer long dst, long dst_len);
+        @FFMPointer long method_getDescription(@FFMPointer long m);
+        @FFMPointer long method_setImplementation(@FFMPointer long m, @FFMPointer long imp);
+        void method_exchangeImplementations(@FFMPointer long m1, @FFMPointer long m2);
+        @FFMPointer long ivar_getName(@FFMPointer long v);
+        @FFMPointer long ivar_getTypeEncoding(@FFMPointer long v);
+        long ivar_getOffset(@FFMPointer long v);
+        @FFMPointer long property_getName(@FFMPointer long property);
+        @FFMPointer long property_getAttributes(@FFMPointer long property);
+        @FFMPointer long property_copyAttributeList(@FFMPointer long property, @FFMNullable @FFMPointer long outCount);
+        @FFMPointer long property_copyAttributeValue(@FFMPointer long property, @FFMPointer long attributeName);
+        @FFMPointer long objc_getProtocol(@FFMPointer long name);
+        @FFMPointer long objc_copyProtocolList(@FFMNullable @FFMPointer long outCount);
+        boolean protocol_conformsToProtocol(@FFMNullable @FFMPointer long proto, @FFMNullable @FFMPointer long other);
+        boolean protocol_isEqual(@FFMNullable @FFMPointer long proto, @FFMNullable @FFMPointer long other);
+        @FFMPointer long protocol_getName(@FFMPointer long p);
+        @FFMByValue ObjCMethodDescription.FFM protocol_getMethodDescription(SegmentAllocator __allocator, @FFMPointer long p, @FFMPointer long aSel, boolean isRequiredMethod, boolean isInstanceMethod);
+        @FFMPointer long protocol_copyMethodDescriptionList(@FFMPointer long p, boolean isRequiredMethod, boolean isInstanceMethod, @FFMNullable @FFMPointer long outCount);
+        @FFMPointer long protocol_getProperty(@FFMPointer long proto, @FFMPointer long name, boolean isRequiredProperty, boolean isInstanceProperty);
+        @FFMPointer long protocol_copyPropertyList(@FFMPointer long proto, @FFMNullable @FFMPointer long outCount);
+        @FFMPointer long protocol_copyPropertyList2(@FFMPointer long proto, @FFMNullable @FFMPointer long outCount, boolean isRequiredProperty, boolean isInstanceProperty);
+        @FFMPointer long protocol_copyProtocolList(@FFMPointer long proto, @FFMNullable @FFMPointer long outCount);
+        @FFMPointer long objc_allocateProtocol(@FFMPointer long name);
+        void objc_registerProtocol(@FFMPointer long proto);
+        void protocol_addMethodDescription(@FFMPointer long proto, @FFMPointer long name, @FFMNullable @FFMPointer long types, boolean isRequiredMethod, boolean isInstanceMethod);
+        void protocol_addProtocol(@FFMPointer long proto, @FFMPointer long addition);
+        void protocol_addProperty(@FFMPointer long proto, @FFMPointer long name, @FFMNullable @FFMPointer long attributes, @FFMUnsigned int attributeCount, boolean isRequiredProperty, boolean isInstanceProperty);
+        @FFMPointer long objc_copyImageNames(@FFMNullable @FFMPointer long outCount);
+        @FFMPointer long class_getImageName(@FFMNullable @FFMPointer long cls);
+        @FFMPointer long objc_copyClassNamesForImage(@FFMPointer long image, @FFMNullable @FFMPointer long outCount);
+        @FFMPointer long sel_getName(@FFMPointer long sel);
+        @FFMPointer long sel_getUid(@FFMPointer long str);
+        @FFMPointer long sel_registerName(@FFMPointer long str);
+        boolean sel_isEqual(@FFMPointer long lhs, @FFMPointer long rhs);
+        void objc_enumerationMutation(@FFMPointer long obj);
+        void objc_setEnumerationMutationHandler(@FFMNullable @FFMPointer long handler);
+        void objc_setForwardHandler(@FFMPointer long fwd, @FFMPointer long fwd_stret);
+        @FFMPointer long imp_implementationWithBlock(@FFMPointer long block);
+        @FFMPointer long imp_getBlock(@FFMPointer long anImp);
+        boolean imp_removeBlock(@FFMPointer long anImp);
+        @FFMPointer long objc_loadWeak(@FFMPointer long location);
+        @FFMPointer long objc_storeWeak(@FFMPointer long location, @FFMNullable @FFMPointer long obj);
+        void objc_setAssociatedObject(@FFMPointer long object, @FFMPointer long key, @FFMNullable @FFMPointer long value, long policy);
+        @FFMPointer long objc_getAssociatedObject(@FFMPointer long object, @FFMPointer long key);
+        void objc_removeAssociatedObjects(@FFMPointer long object);
+        void objc_setHook_getImageName(@FFMPointer long newValue, @FFMPointer long outOldValue);
+        void objc_setHook_getClass(@FFMPointer long newValue, @FFMPointer long outOldValue);
+        void objc_addLoadImageFunc(@FFMPointer long func);
+        void objc_setHook_lazyClassNamer(@FFMPointer long newValue, @FFMPointer long oldOutValue);
     }
 
     /** Returns the objc {@link SharedLibrary}. */
@@ -179,8 +193,8 @@ public class ObjCRuntime {
         OBJC_ASSOCIATION_ASSIGN           = 0,
         OBJC_ASSOCIATION_RETAIN_NONATOMIC = 1,
         OBJC_ASSOCIATION_COPY_NONATOMIC   = 3,
-        OBJC_ASSOCIATION_RETAIN           = 1401,
-        OBJC_ASSOCIATION_COPY             = 1403;
+        OBJC_ASSOCIATION_RETAIN           = 01401,
+        OBJC_ASSOCIATION_COPY             = 01403;
 
     protected ObjCRuntime() {
         throw new UnsupportedOperationException();
@@ -189,128 +203,115 @@ public class ObjCRuntime {
     // --- [ object_copy ] ---
 
     /** {@code id object_copy(id obj, size_t size)} */
-    @NativeType("id")
-    public static long object_copy(@NativeType("id") long obj, @NativeType("size_t") long size) {
-        long __functionAddress = Functions.object_copy;
-        if (CHECKS) {
-            check(obj);
-        }
-        return invokePPP(obj, size, __functionAddress);
+    public static @NativeType("id") long object_copy(@NativeType("id") long obj, @NativeType("size_t") long size) {
+        return $.object_copy(obj, size);
     }
 
     // --- [ object_dispose ] ---
 
     /** {@code id object_dispose(id obj)} */
-    @NativeType("id")
-    public static long object_dispose(@NativeType("id") long obj) {
-        long __functionAddress = Functions.object_dispose;
-        if (CHECKS) {
-            check(obj);
-        }
-        return invokePP(obj, __functionAddress);
+    public static @NativeType("id") long object_dispose(@NativeType("id") long obj) {
+        return $.object_dispose(obj);
     }
 
     // --- [ object_getClass ] ---
 
     /** {@code Class object_getClass(id obj)} */
-    @NativeType("Class")
-    public static long object_getClass(@NativeType("id") long obj) {
-        long __functionAddress = Functions.object_getClass;
-        return invokePP(obj, __functionAddress);
+    public static @NativeType("Class") long object_getClass(@NativeType("id") long obj) {
+        return $.object_getClass(obj);
     }
 
     // --- [ object_setClass ] ---
 
     /** {@code Class object_setClass(id obj, Class cls)} */
-    @NativeType("Class")
-    public static long object_setClass(@NativeType("id") long obj, @NativeType("Class") long cls) {
-        long __functionAddress = Functions.object_setClass;
-        if (CHECKS) {
-            check(cls);
-        }
-        return invokePPP(obj, cls, __functionAddress);
+    public static @NativeType("Class") long object_setClass(@NativeType("id") long obj, @NativeType("Class") long cls) {
+        return $.object_setClass(obj, cls);
+    }
+
+    // --- [ object_isClass ] ---
+
+    /** {@code BOOL object_isClass(id obj)} */
+    public static @NativeType("BOOL") boolean object_isClass(@NativeType("id") long obj) {
+        return $.object_isClass(obj);
     }
 
     // --- [ object_getClassName ] ---
 
     /** {@code char const * object_getClassName(id obj)} */
-    public static long nobject_getClassName(long obj) {
-        long __functionAddress = Functions.object_getClassName;
-        return invokePP(obj, __functionAddress);
-    }
-
-    /** {@code char const * object_getClassName(id obj)} */
-    @NativeType("char const *")
-    public static @Nullable String object_getClassName(@NativeType("id") long obj) {
-        long __result = nobject_getClassName(obj);
+    public static @Nullable @NativeType("char const *") String object_getClassName(@NativeType("id") long obj) {
+        var __result = $.object_getClassName(obj);
         return memUTF8Safe(__result);
     }
 
     // --- [ object_getIndexedIvars ] ---
 
     /** {@code void * object_getIndexedIvars(id obj)} */
-    @NativeType("void *")
-    public static long object_getIndexedIvars(@NativeType("id") long obj) {
-        long __functionAddress = Functions.object_getIndexedIvars;
-        if (CHECKS) {
-            check(obj);
-        }
-        return invokePP(obj, __functionAddress);
+    public static @NativeType("void *") long object_getIndexedIvars(@NativeType("id") long obj) {
+        return $.object_getIndexedIvars(obj);
     }
 
     // --- [ object_getIvar ] ---
 
     /** {@code id object_getIvar(id obj, Ivar ivar)} */
-    @NativeType("id")
-    public static long object_getIvar(@NativeType("id") long obj, @NativeType("Ivar") long ivar) {
-        long __functionAddress = Functions.object_getIvar;
-        if (CHECKS) {
-            check(ivar);
-        }
-        return invokePPP(obj, ivar, __functionAddress);
+    public static @NativeType("id") long object_getIvar(@NativeType("id") long obj, @NativeType("Ivar") long ivar) {
+        return $.object_getIvar(obj, ivar);
     }
 
     // --- [ object_setIvar ] ---
 
     /** {@code void object_setIvar(id obj, Ivar ivar, id value)} */
     public static void object_setIvar(@NativeType("id") long obj, @NativeType("Ivar") long ivar, @NativeType("id") long value) {
-        long __functionAddress = Functions.object_setIvar;
-        if (CHECKS) {
-            check(obj);
-            check(ivar);
-            check(value);
-        }
-        invokePPPV(obj, ivar, value, __functionAddress);
+        $.object_setIvar(obj, ivar, value);
+    }
+
+    // --- [ object_setIvarWithStrongDefault ] ---
+
+    /** {@code void object_setIvarWithStrongDefault(id obj, Ivar ivar, id value)} */
+    public static void object_setIvarWithStrongDefault(@NativeType("id") long obj, @NativeType("Ivar") long ivar, @NativeType("id") long value) {
+        $.object_setIvarWithStrongDefault(obj, ivar, value);
     }
 
     // --- [ object_setInstanceVariable ] ---
 
     /** {@code Ivar object_setInstanceVariable(id obj, char const * name, void * value)} */
-    public static long nobject_setInstanceVariable(long obj, long name, long value) {
-        long __functionAddress = Functions.object_setInstanceVariable;
-        if (CHECKS) {
-            check(obj);
-        }
-        return invokePPPP(obj, name, value, __functionAddress);
-    }
-
-    /** {@code Ivar object_setInstanceVariable(id obj, char const * name, void * value)} */
-    @NativeType("Ivar")
-    public static long object_setInstanceVariable(@NativeType("id") long obj, @NativeType("char const *") ByteBuffer name, @NativeType("void *") ByteBuffer value) {
+    public static @NativeType("Ivar") long object_setInstanceVariable(@NativeType("id") long obj, @NativeType("char const *") ByteBuffer name, @Nullable @NativeType("void *") ByteBuffer value) {
         if (CHECKS) {
             checkNT1(name);
         }
-        return nobject_setInstanceVariable(obj, memAddress(name), memAddress(value));
+        return $.object_setInstanceVariable(obj, memAddress(name), memAddressSafe(value));
     }
 
     /** {@code Ivar object_setInstanceVariable(id obj, char const * name, void * value)} */
-    @NativeType("Ivar")
-    public static long object_setInstanceVariable(@NativeType("id") long obj, @NativeType("char const *") CharSequence name, @NativeType("void *") ByteBuffer value) {
-        MemoryStack stack = stackGet(); int stackPointer = stack.getPointer();
+    public static @NativeType("Ivar") long object_setInstanceVariable(@NativeType("id") long obj, @NativeType("char const *") CharSequence name, @Nullable @NativeType("void *") ByteBuffer value) {
+        var stack = stackGet();
+        var stackPointer = stack.getPointer();
         try {
             stack.nUTF8(name, true);
-            long nameEncoded = stack.getPointerAddress();
-            return nobject_setInstanceVariable(obj, nameEncoded, memAddress(value));
+            var nameEncoded = stack.getPointerAddress();
+            return $.object_setInstanceVariable(obj, nameEncoded, memAddressSafe(value));
+        } finally {
+            stack.setPointer(stackPointer);
+        }
+    }
+
+    // --- [ object_setInstanceVariableWithStrongDefault ] ---
+
+    /** {@code Ivar object_setInstanceVariableWithStrongDefault(id obj, char const * name, void * value)} */
+    public static @NativeType("Ivar") long object_setInstanceVariableWithStrongDefault(@NativeType("id") long obj, @NativeType("char const *") ByteBuffer name, @Nullable @NativeType("void *") ByteBuffer value) {
+        if (CHECKS) {
+            checkNT1(name);
+        }
+        return $.object_setInstanceVariableWithStrongDefault(obj, memAddress(name), memAddressSafe(value));
+    }
+
+    /** {@code Ivar object_setInstanceVariableWithStrongDefault(id obj, char const * name, void * value)} */
+    public static @NativeType("Ivar") long object_setInstanceVariableWithStrongDefault(@NativeType("id") long obj, @NativeType("char const *") CharSequence name, @Nullable @NativeType("void *") ByteBuffer value) {
+        var stack = stackGet();
+        var stackPointer = stack.getPointer();
+        try {
+            stack.nUTF8(name, true);
+            var nameEncoded = stack.getPointerAddress();
+            return $.object_setInstanceVariableWithStrongDefault(obj, nameEncoded, memAddressSafe(value));
         } finally {
             stack.setPointer(stackPointer);
         }
@@ -319,35 +320,25 @@ public class ObjCRuntime {
     // --- [ object_getInstanceVariable ] ---
 
     /** {@code Ivar object_getInstanceVariable(id obj, char const * name, void ** outValue)} */
-    public static long nobject_getInstanceVariable(long obj, long name, long outValue) {
-        long __functionAddress = Functions.object_getInstanceVariable;
-        if (CHECKS) {
-            check(obj);
-        }
-        return invokePPPP(obj, name, outValue, __functionAddress);
-    }
-
-    /** {@code Ivar object_getInstanceVariable(id obj, char const * name, void ** outValue)} */
-    @NativeType("Ivar")
-    public static long object_getInstanceVariable(@NativeType("id") long obj, @NativeType("char const *") ByteBuffer name, @NativeType("void **") PointerBuffer outValue) {
+    public static @NativeType("Ivar") long object_getInstanceVariable(@NativeType("id") long obj, @NativeType("char const *") ByteBuffer name, @Nullable @NativeType("void **") PointerBuffer outValue) {
         if (CHECKS) {
             checkNT1(name);
-            check(outValue, 1);
+            checkSafe(outValue, 1);
         }
-        return nobject_getInstanceVariable(obj, memAddress(name), memAddress(outValue));
+        return $.object_getInstanceVariable(obj, memAddress(name), memAddressSafe(outValue));
     }
 
     /** {@code Ivar object_getInstanceVariable(id obj, char const * name, void ** outValue)} */
-    @NativeType("Ivar")
-    public static long object_getInstanceVariable(@NativeType("id") long obj, @NativeType("char const *") CharSequence name, @NativeType("void **") PointerBuffer outValue) {
+    public static @NativeType("Ivar") long object_getInstanceVariable(@NativeType("id") long obj, @NativeType("char const *") CharSequence name, @Nullable @NativeType("void **") PointerBuffer outValue) {
         if (CHECKS) {
-            check(outValue, 1);
+            checkSafe(outValue, 1);
         }
-        MemoryStack stack = stackGet(); int stackPointer = stack.getPointer();
+        var stack = stackGet();
+        var stackPointer = stack.getPointer();
         try {
             stack.nUTF8(name, true);
-            long nameEncoded = stack.getPointerAddress();
-            return nobject_getInstanceVariable(obj, nameEncoded, memAddress(outValue));
+            var nameEncoded = stack.getPointerAddress();
+            return $.object_getInstanceVariable(obj, nameEncoded, memAddressSafe(outValue));
         } finally {
             stack.setPointer(stackPointer);
         }
@@ -356,28 +347,21 @@ public class ObjCRuntime {
     // --- [ objc_getClass ] ---
 
     /** {@code Class objc_getClass(char const * name)} */
-    public static long nobjc_getClass(long name) {
-        long __functionAddress = Functions.objc_getClass;
-        return invokePP(name, __functionAddress);
-    }
-
-    /** {@code Class objc_getClass(char const * name)} */
-    @NativeType("Class")
-    public static long objc_getClass(@NativeType("char const *") ByteBuffer name) {
+    public static @NativeType("Class") long objc_getClass(@NativeType("char const *") ByteBuffer name) {
         if (CHECKS) {
             checkNT1(name);
         }
-        return nobjc_getClass(memAddress(name));
+        return $.objc_getClass(memAddress(name));
     }
 
     /** {@code Class objc_getClass(char const * name)} */
-    @NativeType("Class")
-    public static long objc_getClass(@NativeType("char const *") CharSequence name) {
-        MemoryStack stack = stackGet(); int stackPointer = stack.getPointer();
+    public static @NativeType("Class") long objc_getClass(@NativeType("char const *") CharSequence name) {
+        var stack = stackGet();
+        var stackPointer = stack.getPointer();
         try {
             stack.nUTF8(name, true);
-            long nameEncoded = stack.getPointerAddress();
-            return nobjc_getClass(nameEncoded);
+            var nameEncoded = stack.getPointerAddress();
+            return $.objc_getClass(nameEncoded);
         } finally {
             stack.setPointer(stackPointer);
         }
@@ -386,28 +370,21 @@ public class ObjCRuntime {
     // --- [ objc_getMetaClass ] ---
 
     /** {@code Class objc_getMetaClass(char const * name)} */
-    public static long nobjc_getMetaClass(long name) {
-        long __functionAddress = Functions.objc_getMetaClass;
-        return invokePP(name, __functionAddress);
-    }
-
-    /** {@code Class objc_getMetaClass(char const * name)} */
-    @NativeType("Class")
-    public static long objc_getMetaClass(@NativeType("char const *") ByteBuffer name) {
+    public static @NativeType("Class") long objc_getMetaClass(@NativeType("char const *") ByteBuffer name) {
         if (CHECKS) {
             checkNT1(name);
         }
-        return nobjc_getMetaClass(memAddress(name));
+        return $.objc_getMetaClass(memAddress(name));
     }
 
     /** {@code Class objc_getMetaClass(char const * name)} */
-    @NativeType("Class")
-    public static long objc_getMetaClass(@NativeType("char const *") CharSequence name) {
-        MemoryStack stack = stackGet(); int stackPointer = stack.getPointer();
+    public static @NativeType("Class") long objc_getMetaClass(@NativeType("char const *") CharSequence name) {
+        var stack = stackGet();
+        var stackPointer = stack.getPointer();
         try {
             stack.nUTF8(name, true);
-            long nameEncoded = stack.getPointerAddress();
-            return nobjc_getMetaClass(nameEncoded);
+            var nameEncoded = stack.getPointerAddress();
+            return $.objc_getMetaClass(nameEncoded);
         } finally {
             stack.setPointer(stackPointer);
         }
@@ -416,28 +393,21 @@ public class ObjCRuntime {
     // --- [ objc_lookUpClass ] ---
 
     /** {@code Class objc_lookUpClass(char const * name)} */
-    public static long nobjc_lookUpClass(long name) {
-        long __functionAddress = Functions.objc_lookUpClass;
-        return invokePP(name, __functionAddress);
-    }
-
-    /** {@code Class objc_lookUpClass(char const * name)} */
-    @NativeType("Class")
-    public static long objc_lookUpClass(@NativeType("char const *") ByteBuffer name) {
+    public static @NativeType("Class") long objc_lookUpClass(@NativeType("char const *") ByteBuffer name) {
         if (CHECKS) {
             checkNT1(name);
         }
-        return nobjc_lookUpClass(memAddress(name));
+        return $.objc_lookUpClass(memAddress(name));
     }
 
     /** {@code Class objc_lookUpClass(char const * name)} */
-    @NativeType("Class")
-    public static long objc_lookUpClass(@NativeType("char const *") CharSequence name) {
-        MemoryStack stack = stackGet(); int stackPointer = stack.getPointer();
+    public static @NativeType("Class") long objc_lookUpClass(@NativeType("char const *") CharSequence name) {
+        var stack = stackGet();
+        var stackPointer = stack.getPointer();
         try {
             stack.nUTF8(name, true);
-            long nameEncoded = stack.getPointerAddress();
-            return nobjc_lookUpClass(nameEncoded);
+            var nameEncoded = stack.getPointerAddress();
+            return $.objc_lookUpClass(nameEncoded);
         } finally {
             stack.setPointer(stackPointer);
         }
@@ -446,28 +416,21 @@ public class ObjCRuntime {
     // --- [ objc_getRequiredClass ] ---
 
     /** {@code Class objc_getRequiredClass(char const * name)} */
-    public static long nobjc_getRequiredClass(long name) {
-        long __functionAddress = Functions.objc_getRequiredClass;
-        return invokePP(name, __functionAddress);
-    }
-
-    /** {@code Class objc_getRequiredClass(char const * name)} */
-    @NativeType("Class")
-    public static long objc_getRequiredClass(@NativeType("char const *") ByteBuffer name) {
+    public static @NativeType("Class") long objc_getRequiredClass(@NativeType("char const *") ByteBuffer name) {
         if (CHECKS) {
             checkNT1(name);
         }
-        return nobjc_getRequiredClass(memAddress(name));
+        return $.objc_getRequiredClass(memAddress(name));
     }
 
     /** {@code Class objc_getRequiredClass(char const * name)} */
-    @NativeType("Class")
-    public static long objc_getRequiredClass(@NativeType("char const *") CharSequence name) {
-        MemoryStack stack = stackGet(); int stackPointer = stack.getPointer();
+    public static @NativeType("Class") long objc_getRequiredClass(@NativeType("char const *") CharSequence name) {
+        var stack = stackGet();
+        var stackPointer = stack.getPointer();
         try {
             stack.nUTF8(name, true);
-            long nameEncoded = stack.getPointerAddress();
-            return nobjc_getRequiredClass(nameEncoded);
+            var nameEncoded = stack.getPointerAddress();
+            return $.objc_getRequiredClass(nameEncoded);
         } finally {
             stack.setPointer(stackPointer);
         }
@@ -476,31 +439,19 @@ public class ObjCRuntime {
     // --- [ objc_getClassList ] ---
 
     /** {@code int objc_getClassList(Class * buffer, int bufferCount)} */
-    public static int nobjc_getClassList(long buffer, int bufferCount) {
-        long __functionAddress = Functions.objc_getClassList;
-        return invokePI(buffer, bufferCount, __functionAddress);
-    }
-
-    /** {@code int objc_getClassList(Class * buffer, int bufferCount)} */
-    public static int objc_getClassList(@NativeType("Class *") @Nullable PointerBuffer buffer) {
-        return nobjc_getClassList(memAddressSafe(buffer), remainingSafe(buffer));
+    public static int objc_getClassList(@Nullable @NativeType("Class *") PointerBuffer buffer) {
+        return $.objc_getClassList(memAddressSafe(buffer), remainingSafe(buffer));
     }
 
     // --- [ objc_copyClassList ] ---
 
     /** {@code Class * objc_copyClassList(unsigned int * outCount)} */
-    public static long nobjc_copyClassList(long outCount) {
-        long __functionAddress = Functions.objc_copyClassList;
-        return invokePP(outCount, __functionAddress);
-    }
-
-    /** {@code Class * objc_copyClassList(unsigned int * outCount)} */
-    @NativeType("Class *")
-    public static @Nullable PointerBuffer objc_copyClassList() {
-        MemoryStack stack = stackGet(); int stackPointer = stack.getPointer();
-        IntBuffer outCount = stack.callocInt(1);
+    public static @Nullable @NativeType("Class *") PointerBuffer objc_copyClassList() {
+        var stack = stackGet();
+        var stackPointer = stack.getPointer();
+        var outCount = stack.callocInt(1);
         try {
-            long __result = nobjc_copyClassList(memAddress(outCount));
+            var __result = $.objc_copyClassList(memAddress(outCount));
             return memPointerBufferSafe(__result, outCount.get(0));
         } finally {
             stack.setPointer(stackPointer);
@@ -510,95 +461,64 @@ public class ObjCRuntime {
     // --- [ class_getName ] ---
 
     /** {@code char const * class_getName(Class cls)} */
-    public static long nclass_getName(long cls) {
-        long __functionAddress = Functions.class_getName;
-        return invokePP(cls, __functionAddress);
-    }
-
-    /** {@code char const * class_getName(Class cls)} */
-    @NativeType("char const *")
-    public static @Nullable String class_getName(@NativeType("Class") long cls) {
-        long __result = nclass_getName(cls);
-        return memUTF8Safe(__result);
+    public static @NativeType("char const *") String class_getName(@NativeType("Class") long cls) {
+        var __result = $.class_getName(cls);
+        return memUTF8(__result);
     }
 
     // --- [ class_isMetaClass ] ---
 
     /** {@code BOOL class_isMetaClass(Class cls)} */
-    @NativeType("BOOL")
-    public static boolean class_isMetaClass(@NativeType("Class") long cls) {
-        long __functionAddress = Functions.class_isMetaClass;
-        return invokePZ(cls, __functionAddress);
+    public static @NativeType("BOOL") boolean class_isMetaClass(@NativeType("Class") long cls) {
+        return $.class_isMetaClass(cls);
     }
 
     // --- [ class_getSuperclass ] ---
 
     /** {@code Class class_getSuperclass(Class cls)} */
-    @NativeType("Class")
-    public static long class_getSuperclass(@NativeType("Class") long cls) {
-        long __functionAddress = Functions.class_getSuperclass;
-        return invokePP(cls, __functionAddress);
+    public static @NativeType("Class") long class_getSuperclass(@NativeType("Class") long cls) {
+        return $.class_getSuperclass(cls);
     }
 
     // --- [ class_getVersion ] ---
 
     /** {@code int class_getVersion(Class cls)} */
     public static int class_getVersion(@NativeType("Class") long cls) {
-        long __functionAddress = Functions.class_getVersion;
-        if (CHECKS) {
-            check(cls);
-        }
-        return invokePI(cls, __functionAddress);
+        return $.class_getVersion(cls);
     }
 
     // --- [ class_setVersion ] ---
 
     /** {@code void class_setVersion(Class cls, int version)} */
     public static void class_setVersion(@NativeType("Class") long cls, int version) {
-        long __functionAddress = Functions.class_setVersion;
-        if (CHECKS) {
-            check(cls);
-        }
-        invokePV(cls, version, __functionAddress);
+        $.class_setVersion(cls, version);
     }
 
     // --- [ class_getInstanceSize ] ---
 
     /** {@code size_t class_getInstanceSize(Class cls)} */
-    @NativeType("size_t")
-    public static long class_getInstanceSize(@NativeType("Class") long cls) {
-        long __functionAddress = Functions.class_getInstanceSize;
-        return invokePP(cls, __functionAddress);
+    public static @NativeType("size_t") long class_getInstanceSize(@NativeType("Class") long cls) {
+        return $.class_getInstanceSize(cls);
     }
 
     // --- [ class_getInstanceVariable ] ---
 
     /** {@code Ivar class_getInstanceVariable(Class cls, char const * name)} */
-    public static long nclass_getInstanceVariable(long cls, long name) {
-        long __functionAddress = Functions.class_getInstanceVariable;
-        if (CHECKS) {
-            check(cls);
-        }
-        return invokePPP(cls, name, __functionAddress);
-    }
-
-    /** {@code Ivar class_getInstanceVariable(Class cls, char const * name)} */
-    @NativeType("Ivar")
-    public static long class_getInstanceVariable(@NativeType("Class") long cls, @NativeType("char const *") ByteBuffer name) {
+    public static @NativeType("Ivar") long class_getInstanceVariable(@NativeType("Class") long cls, @NativeType("char const *") ByteBuffer name) {
         if (CHECKS) {
             checkNT1(name);
         }
-        return nclass_getInstanceVariable(cls, memAddress(name));
+        return $.class_getInstanceVariable(cls, memAddress(name));
     }
 
     /** {@code Ivar class_getInstanceVariable(Class cls, char const * name)} */
-    @NativeType("Ivar")
-    public static long class_getInstanceVariable(@NativeType("Class") long cls, @NativeType("char const *") CharSequence name) {
-        MemoryStack stack = stackGet(); int stackPointer = stack.getPointer();
+    public static @NativeType("Ivar") long class_getInstanceVariable(@NativeType("Class") long cls, @NativeType("char const *") CharSequence name) {
+        var stack = stackGet();
+        var stackPointer = stack.getPointer();
         try {
             stack.nUTF8(name, true);
-            long nameEncoded = stack.getPointerAddress();
-            return nclass_getInstanceVariable(cls, nameEncoded);
+            var nameEncoded = stack.getPointerAddress();
+            return $.class_getInstanceVariable(cls, nameEncoded);
         } finally {
             stack.setPointer(stackPointer);
         }
@@ -607,31 +527,21 @@ public class ObjCRuntime {
     // --- [ class_getClassVariable ] ---
 
     /** {@code Ivar class_getClassVariable(Class cls, char const * name)} */
-    public static long nclass_getClassVariable(long cls, long name) {
-        long __functionAddress = Functions.class_getClassVariable;
-        if (CHECKS) {
-            check(cls);
-        }
-        return invokePPP(cls, name, __functionAddress);
-    }
-
-    /** {@code Ivar class_getClassVariable(Class cls, char const * name)} */
-    @NativeType("Ivar")
-    public static long class_getClassVariable(@NativeType("Class") long cls, @NativeType("char const *") ByteBuffer name) {
+    public static @NativeType("Ivar") long class_getClassVariable(@NativeType("Class") long cls, @NativeType("char const *") ByteBuffer name) {
         if (CHECKS) {
             checkNT1(name);
         }
-        return nclass_getClassVariable(cls, memAddress(name));
+        return $.class_getClassVariable(cls, memAddress(name));
     }
 
     /** {@code Ivar class_getClassVariable(Class cls, char const * name)} */
-    @NativeType("Ivar")
-    public static long class_getClassVariable(@NativeType("Class") long cls, @NativeType("char const *") CharSequence name) {
-        MemoryStack stack = stackGet(); int stackPointer = stack.getPointer();
+    public static @NativeType("Ivar") long class_getClassVariable(@NativeType("Class") long cls, @NativeType("char const *") CharSequence name) {
+        var stack = stackGet();
+        var stackPointer = stack.getPointer();
         try {
             stack.nUTF8(name, true);
-            long nameEncoded = stack.getPointerAddress();
-            return nclass_getClassVariable(cls, nameEncoded);
+            var nameEncoded = stack.getPointerAddress();
+            return $.class_getClassVariable(cls, nameEncoded);
         } finally {
             stack.setPointer(stackPointer);
         }
@@ -640,18 +550,12 @@ public class ObjCRuntime {
     // --- [ class_copyIvarList ] ---
 
     /** {@code Ivar * class_copyIvarList(Class cls, unsigned int * outCount)} */
-    public static long nclass_copyIvarList(long cls, long outCount) {
-        long __functionAddress = Functions.class_copyIvarList;
-        return invokePPP(cls, outCount, __functionAddress);
-    }
-
-    /** {@code Ivar * class_copyIvarList(Class cls, unsigned int * outCount)} */
-    @NativeType("Ivar *")
-    public static @Nullable PointerBuffer class_copyIvarList(@NativeType("Class") long cls) {
-        MemoryStack stack = stackGet(); int stackPointer = stack.getPointer();
-        IntBuffer outCount = stack.callocInt(1);
+    public static @Nullable @NativeType("Ivar *") PointerBuffer class_copyIvarList(@NativeType("Class") long cls) {
+        var stack = stackGet();
+        var stackPointer = stack.getPointer();
+        var outCount = stack.callocInt(1);
         try {
-            long __result = nclass_copyIvarList(cls, memAddress(outCount));
+            var __result = $.class_copyIvarList(cls, memAddress(outCount));
             return memPointerBufferSafe(__result, outCount.get(0));
         } finally {
             stack.setPointer(stackPointer);
@@ -661,69 +565,40 @@ public class ObjCRuntime {
     // --- [ class_getInstanceMethod ] ---
 
     /** {@code Method class_getInstanceMethod(Class cls, SEL name)} */
-    @NativeType("Method")
-    public static long class_getInstanceMethod(@NativeType("Class") long cls, @NativeType("SEL") long name) {
-        long __functionAddress = Functions.class_getInstanceMethod;
-        if (CHECKS) {
-            check(cls);
-            check(name);
-        }
-        return invokePPP(cls, name, __functionAddress);
+    public static @NativeType("Method") long class_getInstanceMethod(@NativeType("Class") long cls, @NativeType("SEL") long name) {
+        return $.class_getInstanceMethod(cls, name);
     }
 
     // --- [ class_getClassMethod ] ---
 
     /** {@code Method class_getClassMethod(Class cls, SEL name)} */
-    @NativeType("Method")
-    public static long class_getClassMethod(@NativeType("Class") long cls, @NativeType("SEL") long name) {
-        long __functionAddress = Functions.class_getClassMethod;
-        if (CHECKS) {
-            check(cls);
-            check(name);
-        }
-        return invokePPP(cls, name, __functionAddress);
+    public static @NativeType("Method") long class_getClassMethod(@NativeType("Class") long cls, @NativeType("SEL") long name) {
+        return $.class_getClassMethod(cls, name);
     }
 
     // --- [ class_getMethodImplementation ] ---
 
     /** {@code IMP class_getMethodImplementation(Class cls, SEL name)} */
-    @NativeType("IMP")
-    public static long class_getMethodImplementation(@NativeType("Class") long cls, @NativeType("SEL") long name) {
-        long __functionAddress = Functions.class_getMethodImplementation;
-        if (CHECKS) {
-            check(name);
-        }
-        return invokePPP(cls, name, __functionAddress);
+    public static @NativeType("IMP") long class_getMethodImplementation(@NativeType("Class") long cls, @NativeType("SEL") long name) {
+        return $.class_getMethodImplementation(cls, name);
     }
 
     // --- [ class_respondsToSelector ] ---
 
     /** {@code BOOL class_respondsToSelector(Class cls, SEL name)} */
-    @NativeType("BOOL")
-    public static boolean class_respondsToSelector(@NativeType("Class") long cls, @NativeType("SEL") long name) {
-        long __functionAddress = Functions.class_respondsToSelector;
-        if (CHECKS) {
-            check(cls);
-            check(name);
-        }
-        return invokePPZ(cls, name, __functionAddress);
+    public static @NativeType("BOOL") boolean class_respondsToSelector(@NativeType("Class") long cls, @NativeType("SEL") long name) {
+        return $.class_respondsToSelector(cls, name);
     }
 
     // --- [ class_copyMethodList ] ---
 
     /** {@code Method * class_copyMethodList(Class cls, unsigned int * outCount)} */
-    public static long nclass_copyMethodList(long cls, long outCount) {
-        long __functionAddress = Functions.class_copyMethodList;
-        return invokePPP(cls, outCount, __functionAddress);
-    }
-
-    /** {@code Method * class_copyMethodList(Class cls, unsigned int * outCount)} */
-    @NativeType("Method *")
-    public static @Nullable PointerBuffer class_copyMethodList(@NativeType("Class") long cls) {
-        MemoryStack stack = stackGet(); int stackPointer = stack.getPointer();
-        IntBuffer outCount = stack.callocInt(1);
+    public static @Nullable @NativeType("Method *") PointerBuffer class_copyMethodList(@NativeType("Class") long cls) {
+        var stack = stackGet();
+        var stackPointer = stack.getPointer();
+        var outCount = stack.callocInt(1);
         try {
-            long __result = nclass_copyMethodList(cls, memAddress(outCount));
+            var __result = $.class_copyMethodList(cls, memAddress(outCount));
             return memPointerBufferSafe(__result, outCount.get(0));
         } finally {
             stack.setPointer(stackPointer);
@@ -733,31 +608,19 @@ public class ObjCRuntime {
     // --- [ class_conformsToProtocol ] ---
 
     /** {@code BOOL class_conformsToProtocol(Class cls, Protocol * protocol)} */
-    @NativeType("BOOL")
-    public static boolean class_conformsToProtocol(@NativeType("Class") long cls, @NativeType("Protocol *") long protocol) {
-        long __functionAddress = Functions.class_conformsToProtocol;
-        if (CHECKS) {
-            check(cls);
-            check(protocol);
-        }
-        return invokePPZ(cls, protocol, __functionAddress);
+    public static @NativeType("BOOL") boolean class_conformsToProtocol(@NativeType("Class") long cls, @NativeType("Protocol *") long protocol) {
+        return $.class_conformsToProtocol(cls, protocol);
     }
 
     // --- [ class_copyProtocolList ] ---
 
     /** {@code Protocol ** class_copyProtocolList(Class cls, unsigned int * outCount)} */
-    public static long nclass_copyProtocolList(long cls, long outCount) {
-        long __functionAddress = Functions.class_copyProtocolList;
-        return invokePPP(cls, outCount, __functionAddress);
-    }
-
-    /** {@code Protocol ** class_copyProtocolList(Class cls, unsigned int * outCount)} */
-    @NativeType("Protocol **")
-    public static @Nullable PointerBuffer class_copyProtocolList(@NativeType("Class") long cls) {
-        MemoryStack stack = stackGet(); int stackPointer = stack.getPointer();
-        IntBuffer outCount = stack.callocInt(1);
+    public static @Nullable @NativeType("Protocol **") PointerBuffer class_copyProtocolList(@NativeType("Class") long cls) {
+        var stack = stackGet();
+        var stackPointer = stack.getPointer();
+        var outCount = stack.callocInt(1);
         try {
-            long __result = nclass_copyProtocolList(cls, memAddress(outCount));
+            var __result = $.class_copyProtocolList(cls, memAddress(outCount));
             return memPointerBufferSafe(__result, outCount.get(0));
         } finally {
             stack.setPointer(stackPointer);
@@ -767,28 +630,21 @@ public class ObjCRuntime {
     // --- [ class_getProperty ] ---
 
     /** {@code objc_property_t class_getProperty(Class cls, char const * name)} */
-    public static long nclass_getProperty(long cls, long name) {
-        long __functionAddress = Functions.class_getProperty;
-        return invokePPP(cls, name, __functionAddress);
-    }
-
-    /** {@code objc_property_t class_getProperty(Class cls, char const * name)} */
-    @NativeType("objc_property_t")
-    public static long class_getProperty(@NativeType("Class") long cls, @NativeType("char const *") ByteBuffer name) {
+    public static @NativeType("objc_property_t") long class_getProperty(@NativeType("Class") long cls, @NativeType("char const *") ByteBuffer name) {
         if (CHECKS) {
             checkNT1(name);
         }
-        return nclass_getProperty(cls, memAddress(name));
+        return $.class_getProperty(cls, memAddress(name));
     }
 
     /** {@code objc_property_t class_getProperty(Class cls, char const * name)} */
-    @NativeType("objc_property_t")
-    public static long class_getProperty(@NativeType("Class") long cls, @NativeType("char const *") CharSequence name) {
-        MemoryStack stack = stackGet(); int stackPointer = stack.getPointer();
+    public static @NativeType("objc_property_t") long class_getProperty(@NativeType("Class") long cls, @NativeType("char const *") CharSequence name) {
+        var stack = stackGet();
+        var stackPointer = stack.getPointer();
         try {
             stack.nUTF8(name, true);
-            long nameEncoded = stack.getPointerAddress();
-            return nclass_getProperty(cls, nameEncoded);
+            var nameEncoded = stack.getPointerAddress();
+            return $.class_getProperty(cls, nameEncoded);
         } finally {
             stack.setPointer(stackPointer);
         }
@@ -797,18 +653,12 @@ public class ObjCRuntime {
     // --- [ class_copyPropertyList ] ---
 
     /** {@code objc_property_t * class_copyPropertyList(Class cls, unsigned int * outCount)} */
-    public static long nclass_copyPropertyList(long cls, long outCount) {
-        long __functionAddress = Functions.class_copyPropertyList;
-        return invokePPP(cls, outCount, __functionAddress);
-    }
-
-    /** {@code objc_property_t * class_copyPropertyList(Class cls, unsigned int * outCount)} */
-    @NativeType("objc_property_t *")
-    public static @Nullable PointerBuffer class_copyPropertyList(@NativeType("Class") long cls) {
-        MemoryStack stack = stackGet(); int stackPointer = stack.getPointer();
-        IntBuffer outCount = stack.callocInt(1);
+    public static @Nullable @NativeType("objc_property_t *") PointerBuffer class_copyPropertyList(@NativeType("Class") long cls) {
+        var stack = stackGet();
+        var stackPointer = stack.getPointer();
+        var outCount = stack.callocInt(1);
         try {
-            long __result = nclass_copyPropertyList(cls, memAddress(outCount));
+            var __result = $.class_copyPropertyList(cls, memAddress(outCount));
             return memPointerBufferSafe(__result, outCount.get(0));
         } finally {
             stack.setPointer(stackPointer);
@@ -818,69 +668,37 @@ public class ObjCRuntime {
     // --- [ class_getIvarLayout ] ---
 
     /** {@code uint8_t const * class_getIvarLayout(Class cls)} */
-    public static long nclass_getIvarLayout(long cls) {
-        long __functionAddress = Functions.class_getIvarLayout;
-        if (CHECKS) {
-            check(cls);
-        }
-        return invokePP(cls, __functionAddress);
-    }
-
-    /** {@code uint8_t const * class_getIvarLayout(Class cls)} */
-    @NativeType("uint8_t const *")
-    public static @Nullable String class_getIvarLayout(@NativeType("Class") long cls) {
-        long __result = nclass_getIvarLayout(cls);
+    public static @Nullable @NativeType("uint8_t const *") String class_getIvarLayout(@NativeType("Class") long cls) {
+        var __result = $.class_getIvarLayout(cls);
         return memASCIISafe(__result);
     }
 
     // --- [ class_getWeakIvarLayout ] ---
 
     /** {@code uint8_t const * class_getWeakIvarLayout(Class cls)} */
-    public static long nclass_getWeakIvarLayout(long cls) {
-        long __functionAddress = Functions.class_getWeakIvarLayout;
-        if (CHECKS) {
-            check(cls);
-        }
-        return invokePP(cls, __functionAddress);
-    }
-
-    /** {@code uint8_t const * class_getWeakIvarLayout(Class cls)} */
-    @NativeType("uint8_t const *")
-    public static @Nullable String class_getWeakIvarLayout(@NativeType("Class") long cls) {
-        long __result = nclass_getWeakIvarLayout(cls);
+    public static @Nullable @NativeType("uint8_t const *") String class_getWeakIvarLayout(@NativeType("Class") long cls) {
+        var __result = $.class_getWeakIvarLayout(cls);
         return memASCIISafe(__result);
     }
 
     // --- [ class_addMethod ] ---
 
     /** {@code BOOL class_addMethod(Class cls, SEL name, IMP imp, char const * types)} */
-    public static boolean nclass_addMethod(long cls, long name, long imp, long types) {
-        long __functionAddress = Functions.class_addMethod;
+    public static @NativeType("BOOL") boolean class_addMethod(@NativeType("Class") long cls, @NativeType("SEL") long name, @NativeType("IMP") long imp, @Nullable @NativeType("char const *") ByteBuffer types) {
         if (CHECKS) {
-            check(cls);
-            check(name);
-            check(imp);
+            checkNT1Safe(types);
         }
-        return invokePPPPZ(cls, name, imp, types, __functionAddress);
+        return $.class_addMethod(cls, name, imp, memAddressSafe(types));
     }
 
     /** {@code BOOL class_addMethod(Class cls, SEL name, IMP imp, char const * types)} */
-    @NativeType("BOOL")
-    public static boolean class_addMethod(@NativeType("Class") long cls, @NativeType("SEL") long name, @NativeType("IMP") long imp, @NativeType("char const *") ByteBuffer types) {
-        if (CHECKS) {
-            checkNT1(types);
-        }
-        return nclass_addMethod(cls, name, imp, memAddress(types));
-    }
-
-    /** {@code BOOL class_addMethod(Class cls, SEL name, IMP imp, char const * types)} */
-    @NativeType("BOOL")
-    public static boolean class_addMethod(@NativeType("Class") long cls, @NativeType("SEL") long name, @NativeType("IMP") long imp, @NativeType("char const *") CharSequence types) {
-        MemoryStack stack = stackGet(); int stackPointer = stack.getPointer();
+    public static @NativeType("BOOL") boolean class_addMethod(@NativeType("Class") long cls, @NativeType("SEL") long name, @NativeType("IMP") long imp, @Nullable @NativeType("char const *") CharSequence types) {
+        var stack = stackGet();
+        var stackPointer = stack.getPointer();
         try {
-            stack.nUTF8(types, true);
-            long typesEncoded = stack.getPointerAddress();
-            return nclass_addMethod(cls, name, imp, typesEncoded);
+            stack.nUTF8Safe(types, true);
+            var typesEncoded = types == null ? NULL : stack.getPointerAddress();
+            return $.class_addMethod(cls, name, imp, typesEncoded);
         } finally {
             stack.setPointer(stackPointer);
         }
@@ -889,33 +707,21 @@ public class ObjCRuntime {
     // --- [ class_replaceMethod ] ---
 
     /** {@code IMP class_replaceMethod(Class cls, SEL name, IMP imp, char const * types)} */
-    public static long nclass_replaceMethod(long cls, long name, long imp, long types) {
-        long __functionAddress = Functions.class_replaceMethod;
+    public static @NativeType("IMP") long class_replaceMethod(@NativeType("Class") long cls, @NativeType("SEL") long name, @NativeType("IMP") long imp, @Nullable @NativeType("char const *") ByteBuffer types) {
         if (CHECKS) {
-            check(cls);
-            check(name);
-            check(imp);
+            checkNT1Safe(types);
         }
-        return invokePPPPP(cls, name, imp, types, __functionAddress);
+        return $.class_replaceMethod(cls, name, imp, memAddressSafe(types));
     }
 
     /** {@code IMP class_replaceMethod(Class cls, SEL name, IMP imp, char const * types)} */
-    @NativeType("IMP")
-    public static long class_replaceMethod(@NativeType("Class") long cls, @NativeType("SEL") long name, @NativeType("IMP") long imp, @NativeType("char const *") ByteBuffer types) {
-        if (CHECKS) {
-            checkNT1(types);
-        }
-        return nclass_replaceMethod(cls, name, imp, memAddress(types));
-    }
-
-    /** {@code IMP class_replaceMethod(Class cls, SEL name, IMP imp, char const * types)} */
-    @NativeType("IMP")
-    public static long class_replaceMethod(@NativeType("Class") long cls, @NativeType("SEL") long name, @NativeType("IMP") long imp, @NativeType("char const *") CharSequence types) {
-        MemoryStack stack = stackGet(); int stackPointer = stack.getPointer();
+    public static @NativeType("IMP") long class_replaceMethod(@NativeType("Class") long cls, @NativeType("SEL") long name, @NativeType("IMP") long imp, @Nullable @NativeType("char const *") CharSequence types) {
+        var stack = stackGet();
+        var stackPointer = stack.getPointer();
         try {
-            stack.nUTF8(types, true);
-            long typesEncoded = stack.getPointerAddress();
-            return nclass_replaceMethod(cls, name, imp, typesEncoded);
+            stack.nUTF8Safe(types, true);
+            var typesEncoded = types == null ? NULL : stack.getPointerAddress();
+            return $.class_replaceMethod(cls, name, imp, typesEncoded);
         } finally {
             stack.setPointer(stackPointer);
         }
@@ -924,34 +730,24 @@ public class ObjCRuntime {
     // --- [ class_addIvar ] ---
 
     /** {@code BOOL class_addIvar(Class cls, char const * name, size_t size, uint8_t alignment, char const * types)} */
-    public static boolean nclass_addIvar(long cls, long name, long size, byte alignment, long types) {
-        long __functionAddress = Functions.class_addIvar;
-        if (CHECKS) {
-            check(cls);
-        }
-        return invokePPPUPZ(cls, name, size, alignment, types, __functionAddress);
-    }
-
-    /** {@code BOOL class_addIvar(Class cls, char const * name, size_t size, uint8_t alignment, char const * types)} */
-    @NativeType("BOOL")
-    public static boolean class_addIvar(@NativeType("Class") long cls, @NativeType("char const *") ByteBuffer name, @NativeType("size_t") long size, @NativeType("uint8_t") byte alignment, @NativeType("char const *") ByteBuffer types) {
+    public static @NativeType("BOOL") boolean class_addIvar(@NativeType("Class") long cls, @NativeType("char const *") ByteBuffer name, @NativeType("size_t") long size, @NativeType("uint8_t") byte alignment, @Nullable @NativeType("char const *") ByteBuffer types) {
         if (CHECKS) {
             checkNT1(name);
-            checkNT1(types);
+            checkNT1Safe(types);
         }
-        return nclass_addIvar(cls, memAddress(name), size, alignment, memAddress(types));
+        return $.class_addIvar(cls, memAddress(name), size, alignment, memAddressSafe(types));
     }
 
     /** {@code BOOL class_addIvar(Class cls, char const * name, size_t size, uint8_t alignment, char const * types)} */
-    @NativeType("BOOL")
-    public static boolean class_addIvar(@NativeType("Class") long cls, @NativeType("char const *") CharSequence name, @NativeType("size_t") long size, @NativeType("uint8_t") byte alignment, @NativeType("char const *") CharSequence types) {
-        MemoryStack stack = stackGet(); int stackPointer = stack.getPointer();
+    public static @NativeType("BOOL") boolean class_addIvar(@NativeType("Class") long cls, @NativeType("char const *") CharSequence name, @NativeType("size_t") long size, @NativeType("uint8_t") byte alignment, @Nullable @NativeType("char const *") CharSequence types) {
+        var stack = stackGet();
+        var stackPointer = stack.getPointer();
         try {
             stack.nUTF8(name, true);
-            long nameEncoded = stack.getPointerAddress();
-            stack.nUTF8(types, true);
-            long typesEncoded = stack.getPointerAddress();
-            return nclass_addIvar(cls, nameEncoded, size, alignment, typesEncoded);
+            var nameEncoded = stack.getPointerAddress();
+            stack.nUTF8Safe(types, true);
+            var typesEncoded = types == null ? NULL : stack.getPointerAddress();
+            return $.class_addIvar(cls, nameEncoded, size, alignment, typesEncoded);
         } finally {
             stack.setPointer(stackPointer);
         }
@@ -960,45 +756,38 @@ public class ObjCRuntime {
     // --- [ class_addProtocol ] ---
 
     /** {@code BOOL class_addProtocol(Class cls, Protocol * protocol)} */
-    @NativeType("BOOL")
-    public static boolean class_addProtocol(@NativeType("Class") long cls, @NativeType("Protocol *") long protocol) {
-        long __functionAddress = Functions.class_addProtocol;
-        if (CHECKS) {
-            check(cls);
-            check(protocol);
-        }
-        return invokePPZ(cls, protocol, __functionAddress);
+    public static @NativeType("BOOL") boolean class_addProtocol(@NativeType("Class") long cls, @NativeType("Protocol *") long protocol) {
+        return $.class_addProtocol(cls, protocol);
     }
 
     // --- [ class_addProperty ] ---
 
     /** {@code BOOL class_addProperty(Class cls, char const * name, objc_property_attribute_t const * attributes, unsigned int attributeCount)} */
     public static boolean nclass_addProperty(long cls, long name, long attributes, int attributeCount) {
-        long __functionAddress = Functions.class_addProperty;
         if (CHECKS) {
-            check(cls);
-            Struct.validate(attributes, attributeCount, ObjCPropertyAttribute.SIZEOF, ObjCPropertyAttribute::validate);
+            if (attributes != NULL) {
+                Struct.validate(attributes, attributeCount, ObjCPropertyAttribute.SIZEOF, ObjCPropertyAttribute::validate);
+            }
         }
-        return invokePPPZ(cls, name, attributes, attributeCount, __functionAddress);
+        return $.class_addProperty(cls, name, attributes, attributeCount);
     }
 
     /** {@code BOOL class_addProperty(Class cls, char const * name, objc_property_attribute_t const * attributes, unsigned int attributeCount)} */
-    @NativeType("BOOL")
-    public static boolean class_addProperty(@NativeType("Class") long cls, @NativeType("char const *") ByteBuffer name, @NativeType("objc_property_attribute_t const *") ObjCPropertyAttribute.Buffer attributes) {
+    public static @NativeType("BOOL") boolean class_addProperty(@NativeType("Class") long cls, @NativeType("char const *") ByteBuffer name, @NativeType("objc_property_attribute_t const *") ObjCPropertyAttribute.@Nullable Buffer attributes) {
         if (CHECKS) {
             checkNT1(name);
         }
-        return nclass_addProperty(cls, memAddress(name), attributes.address(), attributes.remaining());
+        return nclass_addProperty(cls, memAddress(name), memAddressSafe(attributes), remainingSafe(attributes));
     }
 
     /** {@code BOOL class_addProperty(Class cls, char const * name, objc_property_attribute_t const * attributes, unsigned int attributeCount)} */
-    @NativeType("BOOL")
-    public static boolean class_addProperty(@NativeType("Class") long cls, @NativeType("char const *") CharSequence name, @NativeType("objc_property_attribute_t const *") ObjCPropertyAttribute.Buffer attributes) {
-        MemoryStack stack = stackGet(); int stackPointer = stack.getPointer();
+    public static @NativeType("BOOL") boolean class_addProperty(@NativeType("Class") long cls, @NativeType("char const *") CharSequence name, @NativeType("objc_property_attribute_t const *") ObjCPropertyAttribute.@Nullable Buffer attributes) {
+        var stack = stackGet();
+        var stackPointer = stack.getPointer();
         try {
             stack.nUTF8(name, true);
-            long nameEncoded = stack.getPointerAddress();
-            return nclass_addProperty(cls, nameEncoded, attributes.address(), attributes.remaining());
+            var nameEncoded = stack.getPointerAddress();
+            return nclass_addProperty(cls, nameEncoded, memAddressSafe(attributes), remainingSafe(attributes));
         } finally {
             stack.setPointer(stackPointer);
         }
@@ -1008,29 +797,30 @@ public class ObjCRuntime {
 
     /** {@code void class_replaceProperty(Class cls, char const * name, objc_property_attribute_t const * attributes, unsigned int attributeCount)} */
     public static void nclass_replaceProperty(long cls, long name, long attributes, int attributeCount) {
-        long __functionAddress = Functions.class_replaceProperty;
         if (CHECKS) {
-            check(cls);
-            Struct.validate(attributes, attributeCount, ObjCPropertyAttribute.SIZEOF, ObjCPropertyAttribute::validate);
+            if (attributes != NULL) {
+                Struct.validate(attributes, attributeCount, ObjCPropertyAttribute.SIZEOF, ObjCPropertyAttribute::validate);
+            }
         }
-        invokePPPV(cls, name, attributes, attributeCount, __functionAddress);
+        $.class_replaceProperty(cls, name, attributes, attributeCount);
     }
 
     /** {@code void class_replaceProperty(Class cls, char const * name, objc_property_attribute_t const * attributes, unsigned int attributeCount)} */
-    public static void class_replaceProperty(@NativeType("Class") long cls, @NativeType("char const *") ByteBuffer name, @NativeType("objc_property_attribute_t const *") ObjCPropertyAttribute.Buffer attributes) {
+    public static void class_replaceProperty(@NativeType("Class") long cls, @NativeType("char const *") ByteBuffer name, @NativeType("objc_property_attribute_t const *") ObjCPropertyAttribute.@Nullable Buffer attributes) {
         if (CHECKS) {
             checkNT1(name);
         }
-        nclass_replaceProperty(cls, memAddress(name), attributes.address(), attributes.remaining());
+        nclass_replaceProperty(cls, memAddress(name), memAddressSafe(attributes), remainingSafe(attributes));
     }
 
     /** {@code void class_replaceProperty(Class cls, char const * name, objc_property_attribute_t const * attributes, unsigned int attributeCount)} */
-    public static void class_replaceProperty(@NativeType("Class") long cls, @NativeType("char const *") CharSequence name, @NativeType("objc_property_attribute_t const *") ObjCPropertyAttribute.Buffer attributes) {
-        MemoryStack stack = stackGet(); int stackPointer = stack.getPointer();
+    public static void class_replaceProperty(@NativeType("Class") long cls, @NativeType("char const *") CharSequence name, @NativeType("objc_property_attribute_t const *") ObjCPropertyAttribute.@Nullable Buffer attributes) {
+        var stack = stackGet();
+        var stackPointer = stack.getPointer();
         try {
             stack.nUTF8(name, true);
-            long nameEncoded = stack.getPointerAddress();
-            nclass_replaceProperty(cls, nameEncoded, attributes.address(), attributes.remaining());
+            var nameEncoded = stack.getPointerAddress();
+            nclass_replaceProperty(cls, nameEncoded, memAddressSafe(attributes), remainingSafe(attributes));
         } finally {
             stack.setPointer(stackPointer);
         }
@@ -1039,29 +829,21 @@ public class ObjCRuntime {
     // --- [ class_setIvarLayout ] ---
 
     /** {@code void class_setIvarLayout(Class cls, uint8_t const * layout)} */
-    public static void nclass_setIvarLayout(long cls, long layout) {
-        long __functionAddress = Functions.class_setIvarLayout;
+    public static void class_setIvarLayout(@NativeType("Class") long cls, @Nullable @NativeType("uint8_t const *") ByteBuffer layout) {
         if (CHECKS) {
-            check(cls);
+            checkNT1Safe(layout);
         }
-        invokePPV(cls, layout, __functionAddress);
+        $.class_setIvarLayout(cls, memAddressSafe(layout));
     }
 
     /** {@code void class_setIvarLayout(Class cls, uint8_t const * layout)} */
-    public static void class_setIvarLayout(@NativeType("Class") long cls, @NativeType("uint8_t const *") ByteBuffer layout) {
-        if (CHECKS) {
-            checkNT1(layout);
-        }
-        nclass_setIvarLayout(cls, memAddress(layout));
-    }
-
-    /** {@code void class_setIvarLayout(Class cls, uint8_t const * layout)} */
-    public static void class_setIvarLayout(@NativeType("Class") long cls, @NativeType("uint8_t const *") CharSequence layout) {
-        MemoryStack stack = stackGet(); int stackPointer = stack.getPointer();
+    public static void class_setIvarLayout(@NativeType("Class") long cls, @Nullable @NativeType("uint8_t const *") CharSequence layout) {
+        var stack = stackGet();
+        var stackPointer = stack.getPointer();
         try {
-            stack.nASCII(layout, true);
-            long layoutEncoded = stack.getPointerAddress();
-            nclass_setIvarLayout(cls, layoutEncoded);
+            stack.nASCIISafe(layout, true);
+            var layoutEncoded = layout == null ? NULL : stack.getPointerAddress();
+            $.class_setIvarLayout(cls, layoutEncoded);
         } finally {
             stack.setPointer(stackPointer);
         }
@@ -1070,29 +852,21 @@ public class ObjCRuntime {
     // --- [ class_setWeakIvarLayout ] ---
 
     /** {@code void class_setWeakIvarLayout(Class cls, uint8_t const * layout)} */
-    public static void nclass_setWeakIvarLayout(long cls, long layout) {
-        long __functionAddress = Functions.class_setWeakIvarLayout;
+    public static void class_setWeakIvarLayout(@NativeType("Class") long cls, @Nullable @NativeType("uint8_t const *") ByteBuffer layout) {
         if (CHECKS) {
-            check(cls);
+            checkNT1Safe(layout);
         }
-        invokePPV(cls, layout, __functionAddress);
+        $.class_setWeakIvarLayout(cls, memAddressSafe(layout));
     }
 
     /** {@code void class_setWeakIvarLayout(Class cls, uint8_t const * layout)} */
-    public static void class_setWeakIvarLayout(@NativeType("Class") long cls, @NativeType("uint8_t const *") ByteBuffer layout) {
-        if (CHECKS) {
-            checkNT1(layout);
-        }
-        nclass_setWeakIvarLayout(cls, memAddress(layout));
-    }
-
-    /** {@code void class_setWeakIvarLayout(Class cls, uint8_t const * layout)} */
-    public static void class_setWeakIvarLayout(@NativeType("Class") long cls, @NativeType("uint8_t const *") CharSequence layout) {
-        MemoryStack stack = stackGet(); int stackPointer = stack.getPointer();
+    public static void class_setWeakIvarLayout(@NativeType("Class") long cls, @Nullable @NativeType("uint8_t const *") CharSequence layout) {
+        var stack = stackGet();
+        var stackPointer = stack.getPointer();
         try {
-            stack.nASCII(layout, true);
-            long layoutEncoded = stack.getPointerAddress();
-            nclass_setWeakIvarLayout(cls, layoutEncoded);
+            stack.nASCIISafe(layout, true);
+            var layoutEncoded = layout == null ? NULL : stack.getPointerAddress();
+            $.class_setWeakIvarLayout(cls, layoutEncoded);
         } finally {
             stack.setPointer(stackPointer);
         }
@@ -1101,71 +875,47 @@ public class ObjCRuntime {
     // --- [ class_createInstance ] ---
 
     /** {@code id class_createInstance(Class cls, size_t extraBytes)} */
-    @NativeType("id")
-    public static long class_createInstance(@NativeType("Class") long cls, @NativeType("size_t") long extraBytes) {
-        long __functionAddress = Functions.class_createInstance;
-        if (CHECKS) {
-            check(cls);
-        }
-        return invokePPP(cls, extraBytes, __functionAddress);
+    public static @NativeType("id") long class_createInstance(@NativeType("Class") long cls, @NativeType("size_t") long extraBytes) {
+        return $.class_createInstance(cls, extraBytes);
     }
 
     // --- [ objc_constructInstance ] ---
 
     /** {@code id objc_constructInstance(Class cls, void * bytes)} */
-    public static long nobjc_constructInstance(long cls, long bytes) {
-        long __functionAddress = Functions.objc_constructInstance;
-        return invokePPP(cls, bytes, __functionAddress);
-    }
-
-    /** {@code id objc_constructInstance(Class cls, void * bytes)} */
-    @NativeType("id")
-    public static long objc_constructInstance(@NativeType("Class") long cls, @NativeType("void *") @Nullable ByteBuffer bytes) {
+    public static @NativeType("id") long objc_constructInstance(@NativeType("Class") long cls, @Nullable @NativeType("void *") ByteBuffer bytes) {
         if (CHECKS) {
             if (DEBUG) {
                 checkSafe(bytes, class_getInstanceSize(cls));
             }
         }
-        return nobjc_constructInstance(cls, memAddressSafe(bytes));
+        return $.objc_constructInstance(cls, memAddressSafe(bytes));
     }
 
     // --- [ objc_destructInstance ] ---
 
     /** {@code void * objc_destructInstance(id obj)} */
-    @NativeType("void *")
-    public static long objc_destructInstance(@NativeType("id") long obj) {
-        long __functionAddress = Functions.objc_destructInstance;
-        if (CHECKS) {
-            check(obj);
-        }
-        return invokePP(obj, __functionAddress);
+    public static @NativeType("void *") long objc_destructInstance(@NativeType("id") long obj) {
+        return $.objc_destructInstance(obj);
     }
 
     // --- [ objc_allocateClassPair ] ---
 
     /** {@code Class objc_allocateClassPair(Class superclass, char const * name, size_t extraBytes)} */
-    public static long nobjc_allocateClassPair(long superclass, long name, long extraBytes) {
-        long __functionAddress = Functions.objc_allocateClassPair;
-        return invokePPPP(superclass, name, extraBytes, __functionAddress);
-    }
-
-    /** {@code Class objc_allocateClassPair(Class superclass, char const * name, size_t extraBytes)} */
-    @NativeType("Class")
-    public static long objc_allocateClassPair(@NativeType("Class") long superclass, @NativeType("char const *") ByteBuffer name, @NativeType("size_t") long extraBytes) {
+    public static @NativeType("Class") long objc_allocateClassPair(@NativeType("Class") long superclass, @NativeType("char const *") ByteBuffer name, @NativeType("size_t") long extraBytes) {
         if (CHECKS) {
             checkNT1(name);
         }
-        return nobjc_allocateClassPair(superclass, memAddress(name), extraBytes);
+        return $.objc_allocateClassPair(superclass, memAddress(name), extraBytes);
     }
 
     /** {@code Class objc_allocateClassPair(Class superclass, char const * name, size_t extraBytes)} */
-    @NativeType("Class")
-    public static long objc_allocateClassPair(@NativeType("Class") long superclass, @NativeType("char const *") CharSequence name, @NativeType("size_t") long extraBytes) {
-        MemoryStack stack = stackGet(); int stackPointer = stack.getPointer();
+    public static @NativeType("Class") long objc_allocateClassPair(@NativeType("Class") long superclass, @NativeType("char const *") CharSequence name, @NativeType("size_t") long extraBytes) {
+        var stack = stackGet();
+        var stackPointer = stack.getPointer();
         try {
             stack.nUTF8(name, true);
-            long nameEncoded = stack.getPointerAddress();
-            return nobjc_allocateClassPair(superclass, nameEncoded, extraBytes);
+            var nameEncoded = stack.getPointerAddress();
+            return $.objc_allocateClassPair(superclass, nameEncoded, extraBytes);
         } finally {
             stack.setPointer(stackPointer);
         }
@@ -1175,142 +925,80 @@ public class ObjCRuntime {
 
     /** {@code void objc_registerClassPair(Class cls)} */
     public static void objc_registerClassPair(@NativeType("Class") long cls) {
-        long __functionAddress = Functions.objc_registerClassPair;
-        if (CHECKS) {
-            check(cls);
-        }
-        invokePV(cls, __functionAddress);
+        $.objc_registerClassPair(cls);
     }
 
     // --- [ objc_disposeClassPair ] ---
 
     /** {@code void objc_disposeClassPair(Class cls)} */
     public static void objc_disposeClassPair(@NativeType("Class") long cls) {
-        long __functionAddress = Functions.objc_disposeClassPair;
-        if (CHECKS) {
-            check(cls);
-        }
-        invokePV(cls, __functionAddress);
+        $.objc_disposeClassPair(cls);
     }
 
     // --- [ method_getName ] ---
 
     /** {@code SEL method_getName(Method m)} */
-    @NativeType("SEL")
-    public static long method_getName(@NativeType("Method") long m) {
-        long __functionAddress = Functions.method_getName;
-        if (CHECKS) {
-            check(m);
-        }
-        return invokePP(m, __functionAddress);
+    public static @NativeType("SEL") long method_getName(@NativeType("Method") long m) {
+        return $.method_getName(m);
     }
 
     // --- [ method_getImplementation ] ---
 
     /** {@code IMP method_getImplementation(Method m)} */
-    @NativeType("IMP")
-    public static long method_getImplementation(@NativeType("Method") long m) {
-        long __functionAddress = Functions.method_getImplementation;
-        if (CHECKS) {
-            check(m);
-        }
-        return invokePP(m, __functionAddress);
+    public static @NativeType("IMP") long method_getImplementation(@NativeType("Method") long m) {
+        return $.method_getImplementation(m);
     }
 
     // --- [ method_getTypeEncoding ] ---
 
     /** {@code char const * method_getTypeEncoding(Method m)} */
-    public static long nmethod_getTypeEncoding(long m) {
-        long __functionAddress = Functions.method_getTypeEncoding;
-        if (CHECKS) {
-            check(m);
-        }
-        return invokePP(m, __functionAddress);
-    }
-
-    /** {@code char const * method_getTypeEncoding(Method m)} */
-    @NativeType("char const *")
-    public static @Nullable String method_getTypeEncoding(@NativeType("Method") long m) {
-        long __result = nmethod_getTypeEncoding(m);
+    public static @Nullable @NativeType("char const *") String method_getTypeEncoding(@NativeType("Method") long m) {
+        var __result = $.method_getTypeEncoding(m);
         return memUTF8Safe(__result);
     }
 
     // --- [ method_getNumberOfArguments ] ---
 
     /** {@code unsigned int method_getNumberOfArguments(Method m)} */
-    @NativeType("unsigned int")
-    public static int method_getNumberOfArguments(@NativeType("Method") long m) {
-        long __functionAddress = Functions.method_getNumberOfArguments;
-        if (CHECKS) {
-            check(m);
-        }
-        return invokePI(m, __functionAddress);
+    public static @NativeType("unsigned int") int method_getNumberOfArguments(@NativeType("Method") long m) {
+        return $.method_getNumberOfArguments(m);
     }
 
     // --- [ method_copyReturnType ] ---
 
     /** {@code char * method_copyReturnType(Method m)} */
-    public static long nmethod_copyReturnType(long m) {
-        long __functionAddress = Functions.method_copyReturnType;
-        if (CHECKS) {
-            check(m);
-        }
-        return invokePP(m, __functionAddress);
-    }
-
-    /** {@code char * method_copyReturnType(Method m)} */
-    @NativeType("char *")
-    public static @Nullable String method_copyReturnType(@NativeType("Method") long m) {
-        long __result = nmethod_copyReturnType(m);
-        return memUTF8Safe(__result);
+    public static @NativeType("char *") String method_copyReturnType(@NativeType("Method") long m) {
+        var __result = $.method_copyReturnType(m);
+        return memUTF8(__result);
     }
 
     // --- [ method_copyArgumentType ] ---
 
     /** {@code char * method_copyArgumentType(Method m, unsigned int index)} */
-    public static long nmethod_copyArgumentType(long m, int index) {
-        long __functionAddress = Functions.method_copyArgumentType;
-        if (CHECKS) {
-            check(m);
-        }
-        return invokePP(m, index, __functionAddress);
-    }
-
-    /** {@code char * method_copyArgumentType(Method m, unsigned int index)} */
-    @NativeType("char *")
-    public static @Nullable String method_copyArgumentType(@NativeType("Method") long m, @NativeType("unsigned int") int index) {
-        long __result = NULL;
+    public static @Nullable @NativeType("char *") String method_copyArgumentType(@NativeType("Method") long m, @NativeType("unsigned int") int index) {
+        var __result = NULL;
         try {
-            __result = nmethod_copyArgumentType(m, index);
+            __result = $.method_copyArgumentType(m, index);
             return memUTF8Safe(__result);
         } finally {
-            if (__result != NULL) org.lwjgl.system.libc.LibCStdlib.nfree(__result);
+            if (__result != NULL) LibSystem.$.free(__result);
         }
     }
 
     // --- [ method_getReturnType ] ---
 
     /** {@code void method_getReturnType(Method m, char * dst, size_t dst_len)} */
-    public static void nmethod_getReturnType(long m, long dst, long dst_len) {
-        long __functionAddress = Functions.method_getReturnType;
-        if (CHECKS) {
-            check(m);
-        }
-        invokePPPV(m, dst, dst_len, __functionAddress);
-    }
-
-    /** {@code void method_getReturnType(Method m, char * dst, size_t dst_len)} */
     public static void method_getReturnType(@NativeType("Method") long m, @NativeType("char *") ByteBuffer dst) {
-        nmethod_getReturnType(m, memAddress(dst), dst.remaining());
+        $.method_getReturnType(m, memAddress(dst), (long)dst.remaining());
     }
 
     /** {@code void method_getReturnType(Method m, char * dst, size_t dst_len)} */
-    @NativeType("void")
-    public static String method_getReturnType(@NativeType("Method") long m, @NativeType("size_t") long dst_len) {
-        MemoryStack stack = stackGet(); int stackPointer = stack.getPointer();
+    public static @NativeType("void") String method_getReturnType(@NativeType("Method") long m, @NativeType("size_t") long dst_len) {
+        var stack = stackGet();
+        var stackPointer = stack.getPointer();
         try {
-            ByteBuffer dst = stack.malloc((int)dst_len);
-            nmethod_getReturnType(m, memAddress(dst), dst_len);
+            var dst = stack.malloc((int)dst_len);
+            $.method_getReturnType(m, memAddress(dst), dst_len);
             return memUTF8(memByteBufferNT1(memAddress(dst), (int)dst_len));
         } finally {
             stack.setPointer(stackPointer);
@@ -1320,159 +1008,93 @@ public class ObjCRuntime {
     // --- [ method_getArgumentType ] ---
 
     /** {@code void method_getArgumentType(Method m, unsigned int index, char * dst, size_t dst_len)} */
-    public static void nmethod_getArgumentType(long m, int index, long dst, long dst_len) {
-        long __functionAddress = Functions.method_getArgumentType;
-        if (CHECKS) {
-            check(m);
-        }
-        invokePPPV(m, index, dst, dst_len, __functionAddress);
+    public static void method_getArgumentType(@NativeType("Method") long m, @NativeType("unsigned int") int index, @Nullable @NativeType("char *") ByteBuffer dst) {
+        $.method_getArgumentType(m, index, memAddressSafe(dst), (long)remainingSafe(dst));
     }
 
     /** {@code void method_getArgumentType(Method m, unsigned int index, char * dst, size_t dst_len)} */
-    public static void method_getArgumentType(@NativeType("Method") long m, @NativeType("unsigned int") int index, @NativeType("char *") ByteBuffer dst) {
-        nmethod_getArgumentType(m, index, memAddress(dst), dst.remaining());
-    }
-
-    /** {@code void method_getArgumentType(Method m, unsigned int index, char * dst, size_t dst_len)} */
-    @NativeType("void")
-    public static String method_getArgumentType(@NativeType("Method") long m, @NativeType("unsigned int") int index, @NativeType("size_t") long dst_len) {
-        MemoryStack stack = stackGet(); int stackPointer = stack.getPointer();
+    public static @NativeType("void") String method_getArgumentType(@NativeType("Method") long m, @NativeType("unsigned int") int index, @NativeType("size_t") long dst_len) {
+        var stack = stackGet();
+        var stackPointer = stack.getPointer();
         try {
-            ByteBuffer dst = stack.malloc((int)dst_len);
-            nmethod_getArgumentType(m, index, memAddress(dst), dst_len);
+            var dst = stack.malloc((int)dst_len);
+            $.method_getArgumentType(m, index, memAddress(dst), dst_len);
             return memUTF8(memByteBufferNT1(memAddress(dst), (int)dst_len));
         } finally {
             stack.setPointer(stackPointer);
         }
     }
 
+    // --- [ method_getDescription ] ---
+
+    /** {@code struct objc_method_description * method_getDescription(Method m)} */
+    public static @NativeType("struct objc_method_description *") ObjCMethodDescription method_getDescription(@NativeType("Method") long m) {
+        var __result = $.method_getDescription(m);
+        return ObjCMethodDescription.create(__result);
+    }
+
     // --- [ method_setImplementation ] ---
 
     /** {@code IMP method_setImplementation(Method m, IMP imp)} */
-    @NativeType("IMP")
-    public static long method_setImplementation(@NativeType("Method") long m, @NativeType("IMP") long imp) {
-        long __functionAddress = Functions.method_setImplementation;
-        if (CHECKS) {
-            check(m);
-            check(imp);
-        }
-        return invokePPP(m, imp, __functionAddress);
+    public static @NativeType("IMP") long method_setImplementation(@NativeType("Method") long m, @NativeType("IMP") long imp) {
+        return $.method_setImplementation(m, imp);
     }
 
     // --- [ method_exchangeImplementations ] ---
 
     /** {@code void method_exchangeImplementations(Method m1, Method m2)} */
     public static void method_exchangeImplementations(@NativeType("Method") long m1, @NativeType("Method") long m2) {
-        long __functionAddress = Functions.method_exchangeImplementations;
-        if (CHECKS) {
-            check(m1);
-            check(m2);
-        }
-        invokePPV(m1, m2, __functionAddress);
+        $.method_exchangeImplementations(m1, m2);
     }
 
     // --- [ ivar_getName ] ---
 
     /** {@code char const * ivar_getName(Ivar v)} */
-    public static long nivar_getName(long v) {
-        long __functionAddress = Functions.ivar_getName;
-        if (CHECKS) {
-            check(v);
-        }
-        return invokePP(v, __functionAddress);
-    }
-
-    /** {@code char const * ivar_getName(Ivar v)} */
-    @NativeType("char const *")
-    public static @Nullable String ivar_getName(@NativeType("Ivar") long v) {
-        long __result = nivar_getName(v);
+    public static @Nullable @NativeType("char const *") String ivar_getName(@NativeType("Ivar") long v) {
+        var __result = $.ivar_getName(v);
         return memUTF8Safe(__result);
     }
 
     // --- [ ivar_getTypeEncoding ] ---
 
     /** {@code char const * ivar_getTypeEncoding(Ivar v)} */
-    public static long nivar_getTypeEncoding(long v) {
-        long __functionAddress = Functions.ivar_getTypeEncoding;
-        if (CHECKS) {
-            check(v);
-        }
-        return invokePP(v, __functionAddress);
-    }
-
-    /** {@code char const * ivar_getTypeEncoding(Ivar v)} */
-    @NativeType("char const *")
-    public static @Nullable String ivar_getTypeEncoding(@NativeType("Ivar") long v) {
-        long __result = nivar_getTypeEncoding(v);
+    public static @Nullable @NativeType("char const *") String ivar_getTypeEncoding(@NativeType("Ivar") long v) {
+        var __result = $.ivar_getTypeEncoding(v);
         return memUTF8Safe(__result);
     }
 
     // --- [ ivar_getOffset ] ---
 
     /** {@code ptrdiff_t ivar_getOffset(Ivar v)} */
-    @NativeType("ptrdiff_t")
-    public static long ivar_getOffset(@NativeType("Ivar") long v) {
-        long __functionAddress = Functions.ivar_getOffset;
-        if (CHECKS) {
-            check(v);
-        }
-        return invokePP(v, __functionAddress);
+    public static @NativeType("ptrdiff_t") long ivar_getOffset(@NativeType("Ivar") long v) {
+        return $.ivar_getOffset(v);
     }
 
     // --- [ property_getName ] ---
 
     /** {@code char const * property_getName(objc_property_t property)} */
-    public static long nproperty_getName(long property) {
-        long __functionAddress = Functions.property_getName;
-        if (CHECKS) {
-            check(property);
-        }
-        return invokePP(property, __functionAddress);
-    }
-
-    /** {@code char const * property_getName(objc_property_t property)} */
-    @NativeType("char const *")
-    public static @Nullable String property_getName(@NativeType("objc_property_t") long property) {
-        long __result = nproperty_getName(property);
-        return memUTF8Safe(__result);
+    public static @NativeType("char const *") String property_getName(@NativeType("objc_property_t") long property) {
+        var __result = $.property_getName(property);
+        return memUTF8(__result);
     }
 
     // --- [ property_getAttributes ] ---
 
     /** {@code char const * property_getAttributes(objc_property_t property)} */
-    public static long nproperty_getAttributes(long property) {
-        long __functionAddress = Functions.property_getAttributes;
-        if (CHECKS) {
-            check(property);
-        }
-        return invokePP(property, __functionAddress);
-    }
-
-    /** {@code char const * property_getAttributes(objc_property_t property)} */
-    @NativeType("char const *")
-    public static @Nullable String property_getAttributes(@NativeType("objc_property_t") long property) {
-        long __result = nproperty_getAttributes(property);
+    public static @Nullable @NativeType("char const *") String property_getAttributes(@NativeType("objc_property_t") long property) {
+        var __result = $.property_getAttributes(property);
         return memUTF8Safe(__result);
     }
 
     // --- [ property_copyAttributeList ] ---
 
     /** {@code objc_property_attribute_t * property_copyAttributeList(objc_property_t property, unsigned int * outCount)} */
-    public static long nproperty_copyAttributeList(long property, long outCount) {
-        long __functionAddress = Functions.property_copyAttributeList;
-        if (CHECKS) {
-            check(property);
-        }
-        return invokePPP(property, outCount, __functionAddress);
-    }
-
-    /** {@code objc_property_attribute_t * property_copyAttributeList(objc_property_t property, unsigned int * outCount)} */
-    @NativeType("objc_property_attribute_t *")
-    public static ObjCPropertyAttribute.@Nullable Buffer property_copyAttributeList(@NativeType("objc_property_t") long property) {
-        MemoryStack stack = stackGet(); int stackPointer = stack.getPointer();
-        IntBuffer outCount = stack.callocInt(1);
+    public static @NativeType("objc_property_attribute_t *") ObjCPropertyAttribute.@Nullable Buffer property_copyAttributeList(@NativeType("objc_property_t") long property) {
+        var stack = stackGet();
+        var stackPointer = stack.getPointer();
+        var outCount = stack.callocInt(1);
         try {
-            long __result = nproperty_copyAttributeList(property, memAddress(outCount));
+            var __result = $.property_copyAttributeList(property, memAddress(outCount));
             return ObjCPropertyAttribute.createSafe(__result, outCount.get(0));
         } finally {
             stack.setPointer(stackPointer);
@@ -1482,41 +1104,31 @@ public class ObjCRuntime {
     // --- [ property_copyAttributeValue ] ---
 
     /** {@code char * property_copyAttributeValue(objc_property_t property, char const * attributeName)} */
-    public static long nproperty_copyAttributeValue(long property, long attributeName) {
-        long __functionAddress = Functions.property_copyAttributeValue;
-        if (CHECKS) {
-            check(property);
-        }
-        return invokePPP(property, attributeName, __functionAddress);
-    }
-
-    /** {@code char * property_copyAttributeValue(objc_property_t property, char const * attributeName)} */
-    @NativeType("char *")
-    public static @Nullable String property_copyAttributeValue(@NativeType("objc_property_t") long property, @NativeType("char const *") ByteBuffer attributeName) {
+    public static @Nullable @NativeType("char *") String property_copyAttributeValue(@NativeType("objc_property_t") long property, @NativeType("char const *") ByteBuffer attributeName) {
         if (CHECKS) {
             checkNT1(attributeName);
         }
-        long __result = NULL;
+        var __result = NULL;
         try {
-            __result = nproperty_copyAttributeValue(property, memAddress(attributeName));
+            __result = $.property_copyAttributeValue(property, memAddress(attributeName));
             return memUTF8Safe(__result);
         } finally {
-            if (__result != NULL) org.lwjgl.system.libc.LibCStdlib.nfree(__result);
+            if (__result != NULL) LibSystem.$.free(__result);
         }
     }
 
     /** {@code char * property_copyAttributeValue(objc_property_t property, char const * attributeName)} */
-    @NativeType("char *")
-    public static @Nullable String property_copyAttributeValue(@NativeType("objc_property_t") long property, @NativeType("char const *") CharSequence attributeName) {
-        MemoryStack stack = stackGet(); int stackPointer = stack.getPointer();
-        long __result = NULL;
+    public static @Nullable @NativeType("char *") String property_copyAttributeValue(@NativeType("objc_property_t") long property, @NativeType("char const *") CharSequence attributeName) {
+        var stack = stackGet();
+        var stackPointer = stack.getPointer();
+        var __result = NULL;
         try {
             stack.nUTF8(attributeName, true);
-            long attributeNameEncoded = stack.getPointerAddress();
-            __result = nproperty_copyAttributeValue(property, attributeNameEncoded);
+            var attributeNameEncoded = stack.getPointerAddress();
+            __result = $.property_copyAttributeValue(property, attributeNameEncoded);
             return memUTF8Safe(__result);
         } finally {
-            if (__result != NULL) org.lwjgl.system.libc.LibCStdlib.nfree(__result);
+            if (__result != NULL) LibSystem.$.free(__result);
             stack.setPointer(stackPointer);
         }
     }
@@ -1524,28 +1136,21 @@ public class ObjCRuntime {
     // --- [ objc_getProtocol ] ---
 
     /** {@code Protocol * objc_getProtocol(char const * name)} */
-    public static long nobjc_getProtocol(long name) {
-        long __functionAddress = Functions.objc_getProtocol;
-        return invokePP(name, __functionAddress);
-    }
-
-    /** {@code Protocol * objc_getProtocol(char const * name)} */
-    @NativeType("Protocol *")
-    public static long objc_getProtocol(@NativeType("char const *") ByteBuffer name) {
+    public static @NativeType("Protocol *") long objc_getProtocol(@NativeType("char const *") ByteBuffer name) {
         if (CHECKS) {
             checkNT1(name);
         }
-        return nobjc_getProtocol(memAddress(name));
+        return $.objc_getProtocol(memAddress(name));
     }
 
     /** {@code Protocol * objc_getProtocol(char const * name)} */
-    @NativeType("Protocol *")
-    public static long objc_getProtocol(@NativeType("char const *") CharSequence name) {
-        MemoryStack stack = stackGet(); int stackPointer = stack.getPointer();
+    public static @NativeType("Protocol *") long objc_getProtocol(@NativeType("char const *") CharSequence name) {
+        var stack = stackGet();
+        var stackPointer = stack.getPointer();
         try {
             stack.nUTF8(name, true);
-            long nameEncoded = stack.getPointerAddress();
-            return nobjc_getProtocol(nameEncoded);
+            var nameEncoded = stack.getPointerAddress();
+            return $.objc_getProtocol(nameEncoded);
         } finally {
             stack.setPointer(stackPointer);
         }
@@ -1554,18 +1159,12 @@ public class ObjCRuntime {
     // --- [ objc_copyProtocolList ] ---
 
     /** {@code Protocol ** objc_copyProtocolList(unsigned int * outCount)} */
-    public static long nobjc_copyProtocolList(long outCount) {
-        long __functionAddress = Functions.objc_copyProtocolList;
-        return invokePP(outCount, __functionAddress);
-    }
-
-    /** {@code Protocol ** objc_copyProtocolList(unsigned int * outCount)} */
-    @NativeType("Protocol **")
-    public static @Nullable PointerBuffer objc_copyProtocolList() {
-        MemoryStack stack = stackGet(); int stackPointer = stack.getPointer();
-        IntBuffer outCount = stack.callocInt(1);
+    public static @Nullable @NativeType("Protocol **") PointerBuffer objc_copyProtocolList() {
+        var stack = stackGet();
+        var stackPointer = stack.getPointer();
+        var outCount = stack.callocInt(1);
         try {
-            long __result = nobjc_copyProtocolList(memAddress(outCount));
+            var __result = $.objc_copyProtocolList(memAddress(outCount));
             return memPointerBufferSafe(__result, outCount.get(0));
         } finally {
             stack.setPointer(stackPointer);
@@ -1575,65 +1174,34 @@ public class ObjCRuntime {
     // --- [ protocol_conformsToProtocol ] ---
 
     /** {@code BOOL protocol_conformsToProtocol(Protocol * proto, Protocol * other)} */
-    @NativeType("BOOL")
-    public static boolean protocol_conformsToProtocol(@NativeType("Protocol *") long proto, @NativeType("Protocol *") long other) {
-        long __functionAddress = Functions.protocol_conformsToProtocol;
-        if (CHECKS) {
-            check(proto);
-            check(other);
-        }
-        return invokePPZ(proto, other, __functionAddress);
+    public static @NativeType("BOOL") boolean protocol_conformsToProtocol(@NativeType("Protocol *") long proto, @NativeType("Protocol *") long other) {
+        return $.protocol_conformsToProtocol(proto, other);
     }
 
     // --- [ protocol_isEqual ] ---
 
     /** {@code BOOL protocol_isEqual(Protocol * proto, Protocol * other)} */
-    @NativeType("BOOL")
-    public static boolean protocol_isEqual(@NativeType("Protocol *") long proto, @NativeType("Protocol *") long other) {
-        long __functionAddress = Functions.protocol_isEqual;
-        if (CHECKS) {
-            check(proto);
-            check(other);
-        }
-        return invokePPZ(proto, other, __functionAddress);
+    public static @NativeType("BOOL") boolean protocol_isEqual(@NativeType("Protocol *") long proto, @NativeType("Protocol *") long other) {
+        return $.protocol_isEqual(proto, other);
     }
 
     // --- [ protocol_getName ] ---
 
     /** {@code char const * protocol_getName(Protocol * p)} */
-    public static long nprotocol_getName(long p) {
-        long __functionAddress = Functions.protocol_getName;
-        if (CHECKS) {
-            check(p);
-        }
-        return invokePP(p, __functionAddress);
-    }
-
-    /** {@code char const * protocol_getName(Protocol * p)} */
-    @NativeType("char const *")
-    public static @Nullable String protocol_getName(@NativeType("Protocol *") long p) {
-        long __result = nprotocol_getName(p);
-        return memUTF8Safe(__result);
+    public static @NativeType("char const *") String protocol_getName(@NativeType("Protocol *") long p) {
+        var __result = $.protocol_getName(p);
+        return memUTF8(__result);
     }
 
     // --- [ protocol_getMethodDescription ] ---
 
     /** {@code struct objc_method_description protocol_getMethodDescription(Protocol * p, SEL aSel, BOOL isRequiredMethod, BOOL isInstanceMethod)} */
-    public static native void nprotocol_getMethodDescription(long p, long aSel, boolean isRequiredMethod, boolean isInstanceMethod, long __functionAddress, long __result);
-
-    /** {@code struct objc_method_description protocol_getMethodDescription(Protocol * p, SEL aSel, BOOL isRequiredMethod, BOOL isInstanceMethod)} */
     public static void nprotocol_getMethodDescription(long p, long aSel, boolean isRequiredMethod, boolean isInstanceMethod, long __result) {
-        long __functionAddress = Functions.protocol_getMethodDescription;
-        if (CHECKS) {
-            check(p);
-            check(aSel);
-        }
-        nprotocol_getMethodDescription(p, aSel, isRequiredMethod, isInstanceMethod, __functionAddress, __result);
+        $.protocol_getMethodDescription((__size, _) -> MemorySegment.ofAddress(__result).reinterpret(__size), p, aSel, isRequiredMethod, isInstanceMethod);
     }
 
     /** {@code struct objc_method_description protocol_getMethodDescription(Protocol * p, SEL aSel, BOOL isRequiredMethod, BOOL isInstanceMethod)} */
-    @NativeType("struct objc_method_description")
-    public static ObjCMethodDescription protocol_getMethodDescription(@NativeType("Protocol *") long p, @NativeType("SEL") long aSel, @NativeType("BOOL") boolean isRequiredMethod, @NativeType("BOOL") boolean isInstanceMethod, @NativeType("struct objc_method_description") ObjCMethodDescription __result) {
+    public static @NativeType("struct objc_method_description") ObjCMethodDescription protocol_getMethodDescription(@NativeType("Protocol *") long p, @NativeType("SEL") long aSel, @NativeType("BOOL") boolean isRequiredMethod, @NativeType("BOOL") boolean isInstanceMethod, @NativeType("struct objc_method_description") ObjCMethodDescription __result) {
         nprotocol_getMethodDescription(p, aSel, isRequiredMethod, isInstanceMethod, __result.address());
         return __result;
     }
@@ -1641,21 +1209,12 @@ public class ObjCRuntime {
     // --- [ protocol_copyMethodDescriptionList ] ---
 
     /** {@code struct objc_method_description * protocol_copyMethodDescriptionList(Protocol * p, BOOL isRequiredMethod, BOOL isInstanceMethod, unsigned int * outCount)} */
-    public static long nprotocol_copyMethodDescriptionList(long p, boolean isRequiredMethod, boolean isInstanceMethod, long outCount) {
-        long __functionAddress = Functions.protocol_copyMethodDescriptionList;
-        if (CHECKS) {
-            check(p);
-        }
-        return invokePPP(p, isRequiredMethod, isInstanceMethod, outCount, __functionAddress);
-    }
-
-    /** {@code struct objc_method_description * protocol_copyMethodDescriptionList(Protocol * p, BOOL isRequiredMethod, BOOL isInstanceMethod, unsigned int * outCount)} */
-    @NativeType("struct objc_method_description *")
-    public static ObjCMethodDescription.@Nullable Buffer protocol_copyMethodDescriptionList(@NativeType("Protocol *") long p, @NativeType("BOOL") boolean isRequiredMethod, @NativeType("BOOL") boolean isInstanceMethod) {
-        MemoryStack stack = stackGet(); int stackPointer = stack.getPointer();
-        IntBuffer outCount = stack.callocInt(1);
+    public static @NativeType("struct objc_method_description *") ObjCMethodDescription.@Nullable Buffer protocol_copyMethodDescriptionList(@NativeType("Protocol *") long p, @NativeType("BOOL") boolean isRequiredMethod, @NativeType("BOOL") boolean isInstanceMethod) {
+        var stack = stackGet();
+        var stackPointer = stack.getPointer();
+        var outCount = stack.callocInt(1);
         try {
-            long __result = nprotocol_copyMethodDescriptionList(p, isRequiredMethod, isInstanceMethod, memAddress(outCount));
+            var __result = $.protocol_copyMethodDescriptionList(p, isRequiredMethod, isInstanceMethod, memAddress(outCount));
             return ObjCMethodDescription.createSafe(__result, outCount.get(0));
         } finally {
             stack.setPointer(stackPointer);
@@ -1665,31 +1224,21 @@ public class ObjCRuntime {
     // --- [ protocol_getProperty ] ---
 
     /** {@code objc_property_t protocol_getProperty(Protocol * proto, char const * name, BOOL isRequiredProperty, BOOL isInstanceProperty)} */
-    public static long nprotocol_getProperty(long proto, long name, boolean isRequiredProperty, boolean isInstanceProperty) {
-        long __functionAddress = Functions.protocol_getProperty;
-        if (CHECKS) {
-            check(proto);
-        }
-        return invokePPP(proto, name, isRequiredProperty, isInstanceProperty, __functionAddress);
-    }
-
-    /** {@code objc_property_t protocol_getProperty(Protocol * proto, char const * name, BOOL isRequiredProperty, BOOL isInstanceProperty)} */
-    @NativeType("objc_property_t")
-    public static long protocol_getProperty(@NativeType("Protocol *") long proto, @NativeType("char const *") ByteBuffer name, @NativeType("BOOL") boolean isRequiredProperty, @NativeType("BOOL") boolean isInstanceProperty) {
+    public static @NativeType("objc_property_t") long protocol_getProperty(@NativeType("Protocol *") long proto, @NativeType("char const *") ByteBuffer name, @NativeType("BOOL") boolean isRequiredProperty, @NativeType("BOOL") boolean isInstanceProperty) {
         if (CHECKS) {
             checkNT1(name);
         }
-        return nprotocol_getProperty(proto, memAddress(name), isRequiredProperty, isInstanceProperty);
+        return $.protocol_getProperty(proto, memAddress(name), isRequiredProperty, isInstanceProperty);
     }
 
     /** {@code objc_property_t protocol_getProperty(Protocol * proto, char const * name, BOOL isRequiredProperty, BOOL isInstanceProperty)} */
-    @NativeType("objc_property_t")
-    public static long protocol_getProperty(@NativeType("Protocol *") long proto, @NativeType("char const *") CharSequence name, @NativeType("BOOL") boolean isRequiredProperty, @NativeType("BOOL") boolean isInstanceProperty) {
-        MemoryStack stack = stackGet(); int stackPointer = stack.getPointer();
+    public static @NativeType("objc_property_t") long protocol_getProperty(@NativeType("Protocol *") long proto, @NativeType("char const *") CharSequence name, @NativeType("BOOL") boolean isRequiredProperty, @NativeType("BOOL") boolean isInstanceProperty) {
+        var stack = stackGet();
+        var stackPointer = stack.getPointer();
         try {
             stack.nUTF8(name, true);
-            long nameEncoded = stack.getPointerAddress();
-            return nprotocol_getProperty(proto, nameEncoded, isRequiredProperty, isInstanceProperty);
+            var nameEncoded = stack.getPointerAddress();
+            return $.protocol_getProperty(proto, nameEncoded, isRequiredProperty, isInstanceProperty);
         } finally {
             stack.setPointer(stackPointer);
         }
@@ -1698,21 +1247,27 @@ public class ObjCRuntime {
     // --- [ protocol_copyPropertyList ] ---
 
     /** {@code objc_property_t * protocol_copyPropertyList(Protocol * proto, unsigned int * outCount)} */
-    public static long nprotocol_copyPropertyList(long proto, long outCount) {
-        long __functionAddress = Functions.protocol_copyPropertyList;
-        if (CHECKS) {
-            check(proto);
+    public static @Nullable @NativeType("objc_property_t *") PointerBuffer protocol_copyPropertyList(@NativeType("Protocol *") long proto) {
+        var stack = stackGet();
+        var stackPointer = stack.getPointer();
+        var outCount = stack.callocInt(1);
+        try {
+            var __result = $.protocol_copyPropertyList(proto, memAddress(outCount));
+            return memPointerBufferSafe(__result, outCount.get(0));
+        } finally {
+            stack.setPointer(stackPointer);
         }
-        return invokePPP(proto, outCount, __functionAddress);
     }
 
-    /** {@code objc_property_t * protocol_copyPropertyList(Protocol * proto, unsigned int * outCount)} */
-    @NativeType("objc_property_t *")
-    public static @Nullable PointerBuffer protocol_copyPropertyList(@NativeType("Protocol *") long proto) {
-        MemoryStack stack = stackGet(); int stackPointer = stack.getPointer();
-        IntBuffer outCount = stack.callocInt(1);
+    // --- [ protocol_copyPropertyList2 ] ---
+
+    /** {@code objc_property_t * protocol_copyPropertyList2(Protocol * proto, unsigned int * outCount, BOOL isRequiredProperty, BOOL isInstanceProperty)} */
+    public static @Nullable @NativeType("objc_property_t *") PointerBuffer protocol_copyPropertyList2(@NativeType("Protocol *") long proto, @NativeType("BOOL") boolean isRequiredProperty, @NativeType("BOOL") boolean isInstanceProperty) {
+        var stack = stackGet();
+        var stackPointer = stack.getPointer();
+        var outCount = stack.callocInt(1);
         try {
-            long __result = nprotocol_copyPropertyList(proto, memAddress(outCount));
+            var __result = $.protocol_copyPropertyList2(proto, memAddress(outCount), isRequiredProperty, isInstanceProperty);
             return memPointerBufferSafe(__result, outCount.get(0));
         } finally {
             stack.setPointer(stackPointer);
@@ -1722,21 +1277,12 @@ public class ObjCRuntime {
     // --- [ protocol_copyProtocolList ] ---
 
     /** {@code Protocol ** protocol_copyProtocolList(Protocol * proto, unsigned int * outCount)} */
-    public static long nprotocol_copyProtocolList(long proto, long outCount) {
-        long __functionAddress = Functions.protocol_copyProtocolList;
-        if (CHECKS) {
-            check(proto);
-        }
-        return invokePPP(proto, outCount, __functionAddress);
-    }
-
-    /** {@code Protocol ** protocol_copyProtocolList(Protocol * proto, unsigned int * outCount)} */
-    @NativeType("Protocol **")
-    public static @Nullable PointerBuffer protocol_copyProtocolList(@NativeType("Protocol *") long proto) {
-        MemoryStack stack = stackGet(); int stackPointer = stack.getPointer();
-        IntBuffer outCount = stack.callocInt(1);
+    public static @Nullable @NativeType("Protocol **") PointerBuffer protocol_copyProtocolList(@NativeType("Protocol *") long proto) {
+        var stack = stackGet();
+        var stackPointer = stack.getPointer();
+        var outCount = stack.callocInt(1);
         try {
-            long __result = nprotocol_copyProtocolList(proto, memAddress(outCount));
+            var __result = $.protocol_copyProtocolList(proto, memAddress(outCount));
             return memPointerBufferSafe(__result, outCount.get(0));
         } finally {
             stack.setPointer(stackPointer);
@@ -1746,28 +1292,21 @@ public class ObjCRuntime {
     // --- [ objc_allocateProtocol ] ---
 
     /** {@code Protocol * objc_allocateProtocol(char const * name)} */
-    public static long nobjc_allocateProtocol(long name) {
-        long __functionAddress = Functions.objc_allocateProtocol;
-        return invokePP(name, __functionAddress);
-    }
-
-    /** {@code Protocol * objc_allocateProtocol(char const * name)} */
-    @NativeType("Protocol *")
-    public static long objc_allocateProtocol(@NativeType("char const *") ByteBuffer name) {
+    public static @NativeType("Protocol *") long objc_allocateProtocol(@NativeType("char const *") ByteBuffer name) {
         if (CHECKS) {
             checkNT1(name);
         }
-        return nobjc_allocateProtocol(memAddress(name));
+        return $.objc_allocateProtocol(memAddress(name));
     }
 
     /** {@code Protocol * objc_allocateProtocol(char const * name)} */
-    @NativeType("Protocol *")
-    public static long objc_allocateProtocol(@NativeType("char const *") CharSequence name) {
-        MemoryStack stack = stackGet(); int stackPointer = stack.getPointer();
+    public static @NativeType("Protocol *") long objc_allocateProtocol(@NativeType("char const *") CharSequence name) {
+        var stack = stackGet();
+        var stackPointer = stack.getPointer();
         try {
             stack.nUTF8(name, true);
-            long nameEncoded = stack.getPointerAddress();
-            return nobjc_allocateProtocol(nameEncoded);
+            var nameEncoded = stack.getPointerAddress();
+            return $.objc_allocateProtocol(nameEncoded);
         } finally {
             stack.setPointer(stackPointer);
         }
@@ -1777,40 +1316,27 @@ public class ObjCRuntime {
 
     /** {@code void objc_registerProtocol(Protocol * proto)} */
     public static void objc_registerProtocol(@NativeType("Protocol *") long proto) {
-        long __functionAddress = Functions.objc_registerProtocol;
-        if (CHECKS) {
-            check(proto);
-        }
-        invokePV(proto, __functionAddress);
+        $.objc_registerProtocol(proto);
     }
 
     // --- [ protocol_addMethodDescription ] ---
 
     /** {@code void protocol_addMethodDescription(Protocol * proto, SEL name, char const * types, BOOL isRequiredMethod, BOOL isInstanceMethod)} */
-    public static void nprotocol_addMethodDescription(long proto, long name, long types, boolean isRequiredMethod, boolean isInstanceMethod) {
-        long __functionAddress = Functions.protocol_addMethodDescription;
+    public static void protocol_addMethodDescription(@NativeType("Protocol *") long proto, @NativeType("SEL") long name, @Nullable @NativeType("char const *") ByteBuffer types, @NativeType("BOOL") boolean isRequiredMethod, @NativeType("BOOL") boolean isInstanceMethod) {
         if (CHECKS) {
-            check(proto);
-            check(name);
+            checkNT1Safe(types);
         }
-        invokePPPV(proto, name, types, isRequiredMethod, isInstanceMethod, __functionAddress);
+        $.protocol_addMethodDescription(proto, name, memAddressSafe(types), isRequiredMethod, isInstanceMethod);
     }
 
     /** {@code void protocol_addMethodDescription(Protocol * proto, SEL name, char const * types, BOOL isRequiredMethod, BOOL isInstanceMethod)} */
-    public static void protocol_addMethodDescription(@NativeType("Protocol *") long proto, @NativeType("SEL") long name, @NativeType("char const *") ByteBuffer types, @NativeType("BOOL") boolean isRequiredMethod, @NativeType("BOOL") boolean isInstanceMethod) {
-        if (CHECKS) {
-            checkNT1(types);
-        }
-        nprotocol_addMethodDescription(proto, name, memAddress(types), isRequiredMethod, isInstanceMethod);
-    }
-
-    /** {@code void protocol_addMethodDescription(Protocol * proto, SEL name, char const * types, BOOL isRequiredMethod, BOOL isInstanceMethod)} */
-    public static void protocol_addMethodDescription(@NativeType("Protocol *") long proto, @NativeType("SEL") long name, @NativeType("char const *") CharSequence types, @NativeType("BOOL") boolean isRequiredMethod, @NativeType("BOOL") boolean isInstanceMethod) {
-        MemoryStack stack = stackGet(); int stackPointer = stack.getPointer();
+    public static void protocol_addMethodDescription(@NativeType("Protocol *") long proto, @NativeType("SEL") long name, @Nullable @NativeType("char const *") CharSequence types, @NativeType("BOOL") boolean isRequiredMethod, @NativeType("BOOL") boolean isInstanceMethod) {
+        var stack = stackGet();
+        var stackPointer = stack.getPointer();
         try {
-            stack.nUTF8(types, true);
-            long typesEncoded = stack.getPointerAddress();
-            nprotocol_addMethodDescription(proto, name, typesEncoded, isRequiredMethod, isInstanceMethod);
+            stack.nUTF8Safe(types, true);
+            var typesEncoded = types == null ? NULL : stack.getPointerAddress();
+            $.protocol_addMethodDescription(proto, name, typesEncoded, isRequiredMethod, isInstanceMethod);
         } finally {
             stack.setPointer(stackPointer);
         }
@@ -1820,41 +1346,37 @@ public class ObjCRuntime {
 
     /** {@code void protocol_addProtocol(Protocol * proto, Protocol * addition)} */
     public static void protocol_addProtocol(@NativeType("Protocol *") long proto, @NativeType("Protocol *") long addition) {
-        long __functionAddress = Functions.protocol_addProtocol;
-        if (CHECKS) {
-            check(proto);
-            check(addition);
-        }
-        invokePPV(proto, addition, __functionAddress);
+        $.protocol_addProtocol(proto, addition);
     }
 
     // --- [ protocol_addProperty ] ---
 
     /** {@code void protocol_addProperty(Protocol * proto, char const * name, objc_property_attribute_t const * attributes, unsigned int attributeCount, BOOL isRequiredProperty, BOOL isInstanceProperty)} */
     public static void nprotocol_addProperty(long proto, long name, long attributes, int attributeCount, boolean isRequiredProperty, boolean isInstanceProperty) {
-        long __functionAddress = Functions.protocol_addProperty;
         if (CHECKS) {
-            check(proto);
-            Struct.validate(attributes, attributeCount, ObjCPropertyAttribute.SIZEOF, ObjCPropertyAttribute::validate);
+            if (attributes != NULL) {
+                Struct.validate(attributes, attributeCount, ObjCPropertyAttribute.SIZEOF, ObjCPropertyAttribute::validate);
+            }
         }
-        invokePPPV(proto, name, attributes, attributeCount, isRequiredProperty, isInstanceProperty, __functionAddress);
+        $.protocol_addProperty(proto, name, attributes, attributeCount, isRequiredProperty, isInstanceProperty);
     }
 
     /** {@code void protocol_addProperty(Protocol * proto, char const * name, objc_property_attribute_t const * attributes, unsigned int attributeCount, BOOL isRequiredProperty, BOOL isInstanceProperty)} */
-    public static void protocol_addProperty(@NativeType("Protocol *") long proto, @NativeType("char const *") ByteBuffer name, @NativeType("objc_property_attribute_t const *") ObjCPropertyAttribute.Buffer attributes, @NativeType("BOOL") boolean isRequiredProperty, @NativeType("BOOL") boolean isInstanceProperty) {
+    public static void protocol_addProperty(@NativeType("Protocol *") long proto, @NativeType("char const *") ByteBuffer name, @NativeType("objc_property_attribute_t const *") ObjCPropertyAttribute.@Nullable Buffer attributes, @NativeType("BOOL") boolean isRequiredProperty, @NativeType("BOOL") boolean isInstanceProperty) {
         if (CHECKS) {
             checkNT1(name);
         }
-        nprotocol_addProperty(proto, memAddress(name), attributes.address(), attributes.remaining(), isRequiredProperty, isInstanceProperty);
+        nprotocol_addProperty(proto, memAddress(name), memAddressSafe(attributes), remainingSafe(attributes), isRequiredProperty, isInstanceProperty);
     }
 
     /** {@code void protocol_addProperty(Protocol * proto, char const * name, objc_property_attribute_t const * attributes, unsigned int attributeCount, BOOL isRequiredProperty, BOOL isInstanceProperty)} */
-    public static void protocol_addProperty(@NativeType("Protocol *") long proto, @NativeType("char const *") CharSequence name, @NativeType("objc_property_attribute_t const *") ObjCPropertyAttribute.Buffer attributes, @NativeType("BOOL") boolean isRequiredProperty, @NativeType("BOOL") boolean isInstanceProperty) {
-        MemoryStack stack = stackGet(); int stackPointer = stack.getPointer();
+    public static void protocol_addProperty(@NativeType("Protocol *") long proto, @NativeType("char const *") CharSequence name, @NativeType("objc_property_attribute_t const *") ObjCPropertyAttribute.@Nullable Buffer attributes, @NativeType("BOOL") boolean isRequiredProperty, @NativeType("BOOL") boolean isInstanceProperty) {
+        var stack = stackGet();
+        var stackPointer = stack.getPointer();
         try {
             stack.nUTF8(name, true);
-            long nameEncoded = stack.getPointerAddress();
-            nprotocol_addProperty(proto, nameEncoded, attributes.address(), attributes.remaining(), isRequiredProperty, isInstanceProperty);
+            var nameEncoded = stack.getPointerAddress();
+            nprotocol_addProperty(proto, nameEncoded, memAddressSafe(attributes), remainingSafe(attributes), isRequiredProperty, isInstanceProperty);
         } finally {
             stack.setPointer(stackPointer);
         }
@@ -1863,19 +1385,13 @@ public class ObjCRuntime {
     // --- [ objc_copyImageNames ] ---
 
     /** {@code char const ** objc_copyImageNames(unsigned int * outCount)} */
-    public static long nobjc_copyImageNames(long outCount) {
-        long __functionAddress = Functions.objc_copyImageNames;
-        return invokePP(outCount, __functionAddress);
-    }
-
-    /** {@code char const ** objc_copyImageNames(unsigned int * outCount)} */
-    @NativeType("char const **")
-    public static @Nullable PointerBuffer objc_copyImageNames() {
-        MemoryStack stack = stackGet(); int stackPointer = stack.getPointer();
-        IntBuffer outCount = stack.callocInt(1);
+    public static @NativeType("char const **") PointerBuffer objc_copyImageNames() {
+        var stack = stackGet();
+        var stackPointer = stack.getPointer();
+        var outCount = stack.callocInt(1);
         try {
-            long __result = nobjc_copyImageNames(memAddress(outCount));
-            return memPointerBufferSafe(__result, outCount.get(0));
+            var __result = $.objc_copyImageNames(memAddress(outCount));
+            return memPointerBuffer(__result, outCount.get(0));
         } finally {
             stack.setPointer(stackPointer);
         }
@@ -1884,39 +1400,23 @@ public class ObjCRuntime {
     // --- [ class_getImageName ] ---
 
     /** {@code char const * class_getImageName(Class cls)} */
-    public static long nclass_getImageName(long cls) {
-        long __functionAddress = Functions.class_getImageName;
-        if (CHECKS) {
-            check(cls);
-        }
-        return invokePP(cls, __functionAddress);
-    }
-
-    /** {@code char const * class_getImageName(Class cls)} */
-    @NativeType("char const *")
-    public static @Nullable String class_getImageName(@NativeType("Class") long cls) {
-        long __result = nclass_getImageName(cls);
+    public static @Nullable @NativeType("char const *") String class_getImageName(@NativeType("Class") long cls) {
+        var __result = $.class_getImageName(cls);
         return memUTF8Safe(__result);
     }
 
     // --- [ objc_copyClassNamesForImage ] ---
 
     /** {@code char const ** objc_copyClassNamesForImage(char const * image, unsigned int * outCount)} */
-    public static long nobjc_copyClassNamesForImage(long image, long outCount) {
-        long __functionAddress = Functions.objc_copyClassNamesForImage;
-        return invokePPP(image, outCount, __functionAddress);
-    }
-
-    /** {@code char const ** objc_copyClassNamesForImage(char const * image, unsigned int * outCount)} */
-    @NativeType("char const **")
-    public static @Nullable PointerBuffer objc_copyClassNamesForImage(@NativeType("char const *") ByteBuffer image) {
+    public static @Nullable @NativeType("char const **") PointerBuffer objc_copyClassNamesForImage(@NativeType("char const *") ByteBuffer image) {
         if (CHECKS) {
             checkNT1(image);
         }
-        MemoryStack stack = stackGet(); int stackPointer = stack.getPointer();
-        IntBuffer outCount = stack.callocInt(1);
+        var stack = stackGet();
+        var stackPointer = stack.getPointer();
+        var outCount = stack.callocInt(1);
         try {
-            long __result = nobjc_copyClassNamesForImage(memAddress(image), memAddress(outCount));
+            var __result = $.objc_copyClassNamesForImage(memAddress(image), memAddress(outCount));
             return memPointerBufferSafe(__result, outCount.get(0));
         } finally {
             stack.setPointer(stackPointer);
@@ -1924,14 +1424,14 @@ public class ObjCRuntime {
     }
 
     /** {@code char const ** objc_copyClassNamesForImage(char const * image, unsigned int * outCount)} */
-    @NativeType("char const **")
-    public static @Nullable PointerBuffer objc_copyClassNamesForImage(@NativeType("char const *") CharSequence image) {
-        MemoryStack stack = stackGet(); int stackPointer = stack.getPointer();
+    public static @Nullable @NativeType("char const **") PointerBuffer objc_copyClassNamesForImage(@NativeType("char const *") CharSequence image) {
+        var stack = stackGet();
+        var stackPointer = stack.getPointer();
         try {
-            IntBuffer outCount = stack.callocInt(1);
+            var outCount = stack.callocInt(1);
             stack.nUTF8(image, true);
-            long imageEncoded = stack.getPointerAddress();
-            long __result = nobjc_copyClassNamesForImage(imageEncoded, memAddress(outCount));
+            var imageEncoded = stack.getPointerAddress();
+            var __result = $.objc_copyClassNamesForImage(imageEncoded, memAddress(outCount));
             return memPointerBufferSafe(__result, outCount.get(0));
         } finally {
             stack.setPointer(stackPointer);
@@ -1941,46 +1441,29 @@ public class ObjCRuntime {
     // --- [ sel_getName ] ---
 
     /** {@code char const * sel_getName(SEL sel)} */
-    public static long nsel_getName(long sel) {
-        long __functionAddress = Functions.sel_getName;
-        if (CHECKS) {
-            check(sel);
-        }
-        return invokePP(sel, __functionAddress);
-    }
-
-    /** {@code char const * sel_getName(SEL sel)} */
-    @NativeType("char const *")
-    public static @Nullable String sel_getName(@NativeType("SEL") long sel) {
-        long __result = nsel_getName(sel);
+    public static @Nullable @NativeType("char const *") String sel_getName(@NativeType("SEL") long sel) {
+        var __result = $.sel_getName(sel);
         return memUTF8Safe(__result);
     }
 
     // --- [ sel_getUid ] ---
 
     /** {@code SEL sel_getUid(char const * str)} */
-    public static long nsel_getUid(long str) {
-        long __functionAddress = Functions.sel_getUid;
-        return invokePP(str, __functionAddress);
-    }
-
-    /** {@code SEL sel_getUid(char const * str)} */
-    @NativeType("SEL")
-    public static long sel_getUid(@NativeType("char const *") ByteBuffer str) {
+    public static @NativeType("SEL") long sel_getUid(@NativeType("char const *") ByteBuffer str) {
         if (CHECKS) {
             checkNT1(str);
         }
-        return nsel_getUid(memAddress(str));
+        return $.sel_getUid(memAddress(str));
     }
 
     /** {@code SEL sel_getUid(char const * str)} */
-    @NativeType("SEL")
-    public static long sel_getUid(@NativeType("char const *") CharSequence str) {
-        MemoryStack stack = stackGet(); int stackPointer = stack.getPointer();
+    public static @NativeType("SEL") long sel_getUid(@NativeType("char const *") CharSequence str) {
+        var stack = stackGet();
+        var stackPointer = stack.getPointer();
         try {
             stack.nUTF8(str, true);
-            long strEncoded = stack.getPointerAddress();
-            return nsel_getUid(strEncoded);
+            var strEncoded = stack.getPointerAddress();
+            return $.sel_getUid(strEncoded);
         } finally {
             stack.setPointer(stackPointer);
         }
@@ -1989,28 +1472,21 @@ public class ObjCRuntime {
     // --- [ sel_registerName ] ---
 
     /** {@code SEL sel_registerName(char const * str)} */
-    public static long nsel_registerName(long str) {
-        long __functionAddress = Functions.sel_registerName;
-        return invokePP(str, __functionAddress);
-    }
-
-    /** {@code SEL sel_registerName(char const * str)} */
-    @NativeType("SEL")
-    public static long sel_registerName(@NativeType("char const *") ByteBuffer str) {
+    public static @NativeType("SEL") long sel_registerName(@NativeType("char const *") ByteBuffer str) {
         if (CHECKS) {
             checkNT1(str);
         }
-        return nsel_registerName(memAddress(str));
+        return $.sel_registerName(memAddress(str));
     }
 
     /** {@code SEL sel_registerName(char const * str)} */
-    @NativeType("SEL")
-    public static long sel_registerName(@NativeType("char const *") CharSequence str) {
-        MemoryStack stack = stackGet(); int stackPointer = stack.getPointer();
+    public static @NativeType("SEL") long sel_registerName(@NativeType("char const *") CharSequence str) {
+        var stack = stackGet();
+        var stackPointer = stack.getPointer();
         try {
             stack.nUTF8(str, true);
-            long strEncoded = stack.getPointerAddress();
-            return nsel_registerName(strEncoded);
+            var strEncoded = stack.getPointerAddress();
+            return $.sel_registerName(strEncoded);
         } finally {
             stack.setPointer(stackPointer);
         }
@@ -2019,148 +1495,138 @@ public class ObjCRuntime {
     // --- [ sel_isEqual ] ---
 
     /** {@code BOOL sel_isEqual(SEL lhs, SEL rhs)} */
-    @NativeType("BOOL")
-    public static boolean sel_isEqual(@NativeType("SEL") long lhs, @NativeType("SEL") long rhs) {
-        long __functionAddress = Functions.sel_isEqual;
-        if (CHECKS) {
-            check(lhs);
-            check(rhs);
-        }
-        return invokePPZ(lhs, rhs, __functionAddress);
+    public static @NativeType("BOOL") boolean sel_isEqual(@NativeType("SEL") long lhs, @NativeType("SEL") long rhs) {
+        return $.sel_isEqual(lhs, rhs);
     }
 
     // --- [ objc_enumerationMutation ] ---
 
     /** {@code void objc_enumerationMutation(id obj)} */
     public static void objc_enumerationMutation(@NativeType("id") long obj) {
-        long __functionAddress = Functions.objc_enumerationMutation;
-        if (CHECKS) {
-            check(obj);
-        }
-        invokePV(obj, __functionAddress);
+        $.objc_enumerationMutation(obj);
     }
 
     // --- [ objc_setEnumerationMutationHandler ] ---
 
     /** {@code void objc_setEnumerationMutationHandler(EnumerationMutationHandler handler)} */
-    public static void nobjc_setEnumerationMutationHandler(long handler) {
-        long __functionAddress = Functions.objc_setEnumerationMutationHandler;
-        invokePV(handler, __functionAddress);
+    public static void objc_setEnumerationMutationHandler(@Nullable EnumerationMutationHandler handler) {
+        $.objc_setEnumerationMutationHandler(memAddressSafe(handler));
     }
 
-    /** {@code void objc_setEnumerationMutationHandler(EnumerationMutationHandler handler)} */
-    public static void objc_setEnumerationMutationHandler(@NativeType("EnumerationMutationHandler") EnumerationMutationHandlerI handler) {
-        nobjc_setEnumerationMutationHandler(handler.address());
+    // --- [ objc_setForwardHandler ] ---
+
+    /** {@code void objc_setForwardHandler(void * fwd, void * fwd_stret)} */
+    public static void objc_setForwardHandler(@NativeType("void *") long fwd, @NativeType("void *") long fwd_stret) {
+        $.objc_setForwardHandler(fwd, fwd_stret);
     }
 
     // --- [ imp_implementationWithBlock ] ---
 
     /** {@code IMP imp_implementationWithBlock(id block)} */
-    @NativeType("IMP")
-    public static long imp_implementationWithBlock(@NativeType("id") long block) {
-        long __functionAddress = Functions.imp_implementationWithBlock;
-        if (CHECKS) {
-            check(block);
-        }
-        return invokePP(block, __functionAddress);
+    public static @NativeType("IMP") long imp_implementationWithBlock(@NativeType("id") long block) {
+        return $.imp_implementationWithBlock(block);
     }
 
     // --- [ imp_getBlock ] ---
 
     /** {@code id imp_getBlock(IMP anImp)} */
-    @NativeType("id")
-    public static long imp_getBlock(@NativeType("IMP") long anImp) {
-        long __functionAddress = Functions.imp_getBlock;
-        if (CHECKS) {
-            check(anImp);
-        }
-        return invokePP(anImp, __functionAddress);
+    public static @NativeType("id") long imp_getBlock(@NativeType("IMP") long anImp) {
+        return $.imp_getBlock(anImp);
     }
 
     // --- [ imp_removeBlock ] ---
 
     /** {@code BOOL imp_removeBlock(IMP anImp)} */
-    @NativeType("BOOL")
-    public static boolean imp_removeBlock(@NativeType("IMP") long anImp) {
-        long __functionAddress = Functions.imp_removeBlock;
-        if (CHECKS) {
-            check(anImp);
-        }
-        return invokePZ(anImp, __functionAddress);
+    public static @NativeType("BOOL") boolean imp_removeBlock(@NativeType("IMP") long anImp) {
+        return $.imp_removeBlock(anImp);
     }
 
     // --- [ objc_loadWeak ] ---
 
     /** {@code id objc_loadWeak(id * location)} */
-    public static long nobjc_loadWeak(long location) {
-        long __functionAddress = Functions.objc_loadWeak;
-        return invokePP(location, __functionAddress);
-    }
-
-    /** {@code id objc_loadWeak(id * location)} */
-    @NativeType("id")
-    public static long objc_loadWeak(@NativeType("id *") @Nullable PointerBuffer location) {
+    public static @NativeType("id") long objc_loadWeak(@NativeType("id *") PointerBuffer location) {
         if (CHECKS) {
-            checkSafe(location, 1);
+            check(location, 1);
         }
-        return nobjc_loadWeak(memAddressSafe(location));
+        return $.objc_loadWeak(memAddress(location));
     }
 
     // --- [ objc_storeWeak ] ---
 
     /** {@code id objc_storeWeak(id * location, id obj)} */
-    public static long nobjc_storeWeak(long location, long obj) {
-        long __functionAddress = Functions.objc_storeWeak;
-        if (CHECKS) {
-            check(obj);
-        }
-        return invokePPP(location, obj, __functionAddress);
-    }
-
-    /** {@code id objc_storeWeak(id * location, id obj)} */
-    @NativeType("id")
-    public static long objc_storeWeak(@NativeType("id *") PointerBuffer location, @NativeType("id") long obj) {
+    public static @NativeType("id") long objc_storeWeak(@NativeType("id *") PointerBuffer location, @NativeType("id") long obj) {
         if (CHECKS) {
             check(location, 1);
         }
-        return nobjc_storeWeak(memAddress(location), obj);
+        return $.objc_storeWeak(memAddress(location), obj);
     }
 
     // --- [ objc_setAssociatedObject ] ---
 
     /** {@code void objc_setAssociatedObject(id object, void const * key, id value, objc_AssociationPolicy policy)} */
     public static void objc_setAssociatedObject(@NativeType("id") long object, @NativeType("void const *") long key, @NativeType("id") long value, @NativeType("objc_AssociationPolicy") long policy) {
-        long __functionAddress = Functions.objc_setAssociatedObject;
-        if (CHECKS) {
-            check(object);
-            check(key);
-            check(value);
-        }
-        invokePPPPV(object, key, value, policy, __functionAddress);
+        $.objc_setAssociatedObject(object, key, value, policy);
     }
 
     // --- [ objc_getAssociatedObject ] ---
 
     /** {@code id objc_getAssociatedObject(id object, void const * key)} */
-    @NativeType("id")
-    public static long objc_getAssociatedObject(@NativeType("id") long object, @NativeType("void const *") long key) {
-        long __functionAddress = Functions.objc_getAssociatedObject;
-        if (CHECKS) {
-            check(object);
-            check(key);
-        }
-        return invokePPP(object, key, __functionAddress);
+    public static @NativeType("id") long objc_getAssociatedObject(@NativeType("id") long object, @NativeType("void const *") long key) {
+        return $.objc_getAssociatedObject(object, key);
     }
 
     // --- [ objc_removeAssociatedObjects ] ---
 
     /** {@code void objc_removeAssociatedObjects(id object)} */
     public static void objc_removeAssociatedObjects(@NativeType("id") long object) {
-        long __functionAddress = Functions.objc_removeAssociatedObjects;
+        $.objc_removeAssociatedObjects(object);
+    }
+
+    // --- [ objc_setHook_getImageName ] ---
+
+    /** {@code void objc_setHook_getImageName(objc_hook_getImageName newValue, objc_hook_getImageName * outOldValue)} */
+    public static void objc_setHook_getImageName(@NativeType("objc_hook_getImageName") ObjCGetImageNameHook newValue, @NativeType("objc_hook_getImageName *") PointerBuffer outOldValue) {
         if (CHECKS) {
-            check(object);
+            check(outOldValue, 1);
         }
-        invokePV(object, __functionAddress);
+        $.objc_setHook_getImageName(newValue.address(), memAddress(outOldValue));
+    }
+
+    // --- [ objc_setHook_getClass ] ---
+
+    /** {@code void objc_setHook_getClass(objc_hook_getClass newValue, objc_hook_getClass * outOldValue)} */
+    public static void objc_setHook_getClass(@NativeType("objc_hook_getClass") ObjCGetClassHook newValue, @NativeType("objc_hook_getClass *") PointerBuffer outOldValue) {
+        if (CHECKS) {
+            check(outOldValue, 1);
+        }
+        $.objc_setHook_getClass(newValue.address(), memAddress(outOldValue));
+    }
+
+    // --- [ objc_addLoadImageFunc ] ---
+
+    /** {@code void objc_addLoadImageFunc(objc_func_loadImage func)} */
+    public static void objc_addLoadImageFunc(@NativeType("objc_func_loadImage") ObjCLoadImageFunc func) {
+        $.objc_addLoadImageFunc(func.address());
+    }
+
+    // --- [ objc_setHook_lazyClassNamer ] ---
+
+    /** {@code void objc_setHook_lazyClassNamer(objc_hook_lazyClassNamer newValue, objc_hook_lazyClassNamer * oldOutValue)} */
+    public static void objc_setHook_lazyClassNamer(@NativeType("objc_hook_lazyClassNamer") ObjCLazyClassNamer newValue, @NativeType("objc_hook_lazyClassNamer *") PointerBuffer oldOutValue) {
+        if (CHECKS) {
+            check(oldOutValue, 1);
+        }
+        $.objc_setHook_lazyClassNamer(newValue.address(), memAddress(oldOutValue));
+    }
+
+    /** Frees the strings that the Objective-C runtime allocates with {@code malloc}. */
+    private interface LibSystem {
+        LibSystem $ = ffmGenerate(
+            LibSystem.class,
+            LazyInit.BINDER_CONFIG.withSymbolLookup(Linker.nativeLinker().defaultLookup())
+        );
+
+        void free(@FFMPointer long ptr);
     }
 
 }

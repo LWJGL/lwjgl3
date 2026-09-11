@@ -8,41 +8,31 @@ package org.lwjgl.util.remotery;
 import org.jspecify.annotations.*;
 
 import org.lwjgl.system.*;
+import org.lwjgl.system.ffm.*;
 
 import static org.lwjgl.system.MemoryUtil.*;
+import static org.lwjgl.system.ffm.FFM.*;
 
 /** Callback function: {@link #invoke rmtMallocPtr} */
-public abstract class RMTMalloc extends Callback implements RMTMallocI {
+@FunctionalInterface
+@NativeType("rmtMallocPtr")
+public interface RMTMalloc extends Callback {
 
-    /**
-     * Creates a {@code RMTMalloc} instance from the specified function pointer.
-     *
-     * @return the new {@code RMTMalloc}
-     */
-    public static RMTMalloc create(long functionPointer) { return create(Callback.get(functionPointer), functionPointer); }
+    UpcallBinder<RMTMalloc> $ = ffmUpcall(RMTMalloc.class, Remotery.LazyInit.BINDER_CONFIG);
+
+    @Override
+    default UpcallBinder<RMTMalloc> binder() { return $; }
+
+    /** Creates a {@code RMTMalloc} instance from the specified function pointer. */
+    static RMTMalloc create(long functionPointer) { return $.container(Upcalls.get(functionPointer), functionPointer); }
 
     /** Like {@link #create(long) create}, but returns {@code null} if {@code functionPointer} is {@code NULL}. */
-    public static @Nullable RMTMalloc createSafe(long functionPointer) { return functionPointer == NULL ? null : create(functionPointer); }
+    static @Nullable RMTMalloc createSafe(long functionPointer) { return functionPointer == NULL ? null : create(functionPointer); }
 
-    /** Creates a {@code RMTMalloc} instance that delegates to the specified {@code RMTMallocI} instance. */
-    public static RMTMalloc create(RMTMallocI instance) { return create(instance, instance.address()); }
+    /** Creates a {@code RMTMalloc} instance that delegates to the specified callback. */
+    static RMTMalloc create(RMTMalloc instance) { return $.container(instance, instance.address()); }
 
-    private static RMTMalloc create(RMTMallocI instance, long functionPointer) {
-        return instance instanceof RMTMalloc
-            ? (RMTMalloc)instance
-            : new RMTMalloc(functionPointer) {
-                @Override public long invoke(long mm_context, int size) {
-                    return instance.invoke(mm_context, size);
-                }
-            };
-    }
-
-    protected RMTMalloc() {
-        super(DESCRIPTOR);
-    }
-
-    RMTMalloc(long functionPointer) {
-        super(functionPointer);
-    }
+    /** {@code void * (* rmtMallocPtr) (void * mm_context, rmtU32 size)} */
+    @FFMPointer @NativeType("void *") long invoke(@FFMPointer @NativeType("void *") long mm_context, @NativeType("rmtU32") int size);
 
 }

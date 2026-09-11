@@ -13,7 +13,6 @@ import org.lwjgl.*;
 import org.lwjgl.system.*;
 
 import static org.lwjgl.system.MemoryUtil.*;
-import static org.lwjgl.system.MemoryStack.*;
 
 /**
  * <pre><code>
@@ -42,7 +41,7 @@ public class XrSpaceLocation extends Struct<XrSpaceLocation> implements NativeRe
     static {
         XrPosef.createSafe(NULL);
 
-        Layout layout = __struct(
+        var layout = __struct(
             __member(4),
             __member(POINTER_SIZE),
             __member(8),
@@ -74,21 +73,19 @@ public class XrSpaceLocation extends Struct<XrSpaceLocation> implements NativeRe
      * <p>The created instance holds a strong reference to the container object.</p>
      */
     public XrSpaceLocation(ByteBuffer container) {
-        super(memAddress(container), __checkContainer(container, SIZEOF));
+        __checkContainer(container, SIZEOF);
+        super(memAddress(container), container);
     }
 
     @Override
     public int sizeof() { return SIZEOF; }
 
     /** @return the value of the {@code type} field. */
-    @NativeType("XrStructureType")
-    public int type() { return ntype(address()); }
+    public @NativeType("XrStructureType") int type() { return ntype(address()); }
     /** @return the value of the {@code next} field. */
-    @NativeType("void *")
-    public long next() { return nnext(address()); }
+    public @NativeType("void *") long next() { return nnext(address()); }
     /** @return the value of the {@code locationFlags} field. */
-    @NativeType("XrSpaceLocationFlags")
-    public long locationFlags() { return nlocationFlags(address()); }
+    public @NativeType("XrSpaceLocationFlags") long locationFlags() { return nlocationFlags(address()); }
     /** @return a {@link XrPosef} view of the {@code pose} field. */
     public XrPosef pose() { return npose(address()); }
 
@@ -120,7 +117,6 @@ public class XrSpaceLocation extends Struct<XrSpaceLocation> implements NativeRe
         next(next);
         locationFlags(locationFlags);
         pose(pose);
-
         return this;
     }
 
@@ -150,7 +146,7 @@ public class XrSpaceLocation extends Struct<XrSpaceLocation> implements NativeRe
 
     /** Returns a new {@code XrSpaceLocation} instance allocated with {@link BufferUtils}. */
     public static XrSpaceLocation create() {
-        ByteBuffer container = BufferUtils.createByteBuffer(SIZEOF);
+        var container = BufferUtils.createByteBuffer(SIZEOF);
         return new XrSpaceLocation(memAddress(container), container);
     }
 
@@ -188,7 +184,7 @@ public class XrSpaceLocation extends Struct<XrSpaceLocation> implements NativeRe
      * @param capacity the buffer capacity
      */
     public static XrSpaceLocation.Buffer create(int capacity) {
-        ByteBuffer container = __create(capacity, SIZEOF);
+        var container = __create(capacity, SIZEOF);
         return new Buffer(memAddress(container), container, -1, 0, capacity, capacity);
     }
 
@@ -247,13 +243,13 @@ public class XrSpaceLocation extends Struct<XrSpaceLocation> implements NativeRe
 
     // -----------------------------------
 
-    /** Unsafe version of {@link #type}. */
+    /** Unsafe version of {@link #type() type}. */
     public static int ntype(long struct) { return memGetInt(struct + XrSpaceLocation.TYPE); }
-    /** Unsafe version of {@link #next}. */
+    /** Unsafe version of {@link #next() next}. */
     public static long nnext(long struct) { return memGetAddress(struct + XrSpaceLocation.NEXT); }
-    /** Unsafe version of {@link #locationFlags}. */
+    /** Unsafe version of {@link #locationFlags() locationFlags}. */
     public static long nlocationFlags(long struct) { return memGetLong(struct + XrSpaceLocation.LOCATIONFLAGS); }
-    /** Unsafe version of {@link #pose}. */
+    /** Unsafe version of {@link #pose() pose}. */
     public static XrPosef npose(long struct) { return XrPosef.create(struct + XrSpaceLocation.POSE); }
 
     /** Unsafe version of {@link #type(int) type}. */
@@ -309,14 +305,11 @@ public class XrSpaceLocation extends Struct<XrSpaceLocation> implements NativeRe
         }
 
         /** @return the value of the {@code type} field. */
-        @NativeType("XrStructureType")
-        public int type() { return XrSpaceLocation.ntype(address()); }
+        public @NativeType("XrStructureType") int type() { return XrSpaceLocation.ntype(address()); }
         /** @return the value of the {@code next} field. */
-        @NativeType("void *")
-        public long next() { return XrSpaceLocation.nnext(address()); }
+        public @NativeType("void *") long next() { return XrSpaceLocation.nnext(address()); }
         /** @return the value of the {@code locationFlags} field. */
-        @NativeType("XrSpaceLocationFlags")
-        public long locationFlags() { return XrSpaceLocation.nlocationFlags(address()); }
+        public @NativeType("XrSpaceLocationFlags") long locationFlags() { return XrSpaceLocation.nlocationFlags(address()); }
         /** @return a {@link XrPosef} view of the {@code pose} field. */
         public XrPosef pose() { return XrSpaceLocation.npose(address()); }
 

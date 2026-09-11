@@ -13,7 +13,6 @@ import org.lwjgl.*;
 import org.lwjgl.system.*;
 
 import static org.lwjgl.system.MemoryUtil.*;
-import static org.lwjgl.system.MemoryStack.*;
 
 /**
  * <pre>{@code
@@ -42,7 +41,7 @@ public class VkDescriptorSetLayoutBinding extends Struct<VkDescriptorSetLayoutBi
         PIMMUTABLESAMPLERS;
 
     static {
-        Layout layout = __struct(
+        var layout = __struct(
             __member(4),
             __member(4),
             __member(4),
@@ -76,27 +75,23 @@ public class VkDescriptorSetLayoutBinding extends Struct<VkDescriptorSetLayoutBi
      * <p>The created instance holds a strong reference to the container object.</p>
      */
     public VkDescriptorSetLayoutBinding(ByteBuffer container) {
-        super(memAddress(container), __checkContainer(container, SIZEOF));
+        __checkContainer(container, SIZEOF);
+        super(memAddress(container), container);
     }
 
     @Override
     public int sizeof() { return SIZEOF; }
 
     /** @return the value of the {@code binding} field. */
-    @NativeType("uint32_t")
-    public int binding() { return nbinding(address()); }
+    public @NativeType("uint32_t") int binding() { return nbinding(address()); }
     /** @return the value of the {@code descriptorType} field. */
-    @NativeType("VkDescriptorType")
-    public int descriptorType() { return ndescriptorType(address()); }
+    public @NativeType("VkDescriptorType") int descriptorType() { return ndescriptorType(address()); }
     /** @return the value of the {@code descriptorCount} field. */
-    @NativeType("uint32_t")
-    public int descriptorCount() { return ndescriptorCount(address()); }
+    public @NativeType("uint32_t") int descriptorCount() { return ndescriptorCount(address()); }
     /** @return the value of the {@code stageFlags} field. */
-    @NativeType("VkShaderStageFlags")
-    public int stageFlags() { return nstageFlags(address()); }
+    public @NativeType("VkShaderStageFlags") int stageFlags() { return nstageFlags(address()); }
     /** @return a {@link LongBuffer} view of the data pointed to by the {@code pImmutableSamplers} field. */
-    @NativeType("VkSampler const *")
-    public @Nullable LongBuffer pImmutableSamplers() { return npImmutableSamplers(address()); }
+    public @Nullable @NativeType("VkSampler const *") LongBuffer pImmutableSamplers() { return npImmutableSamplers(address()); }
 
     /** Sets the specified value to the {@code binding} field. */
     public VkDescriptorSetLayoutBinding binding(@NativeType("uint32_t") int value) { nbinding(address(), value); return this; }
@@ -122,7 +117,6 @@ public class VkDescriptorSetLayoutBinding extends Struct<VkDescriptorSetLayoutBi
         descriptorCount(descriptorCount);
         stageFlags(stageFlags);
         pImmutableSamplers(pImmutableSamplers);
-
         return this;
     }
 
@@ -152,7 +146,7 @@ public class VkDescriptorSetLayoutBinding extends Struct<VkDescriptorSetLayoutBi
 
     /** Returns a new {@code VkDescriptorSetLayoutBinding} instance allocated with {@link BufferUtils}. */
     public static VkDescriptorSetLayoutBinding create() {
-        ByteBuffer container = BufferUtils.createByteBuffer(SIZEOF);
+        var container = BufferUtils.createByteBuffer(SIZEOF);
         return new VkDescriptorSetLayoutBinding(memAddress(container), container);
     }
 
@@ -190,7 +184,7 @@ public class VkDescriptorSetLayoutBinding extends Struct<VkDescriptorSetLayoutBi
      * @param capacity the buffer capacity
      */
     public static VkDescriptorSetLayoutBinding.Buffer create(int capacity) {
-        ByteBuffer container = __create(capacity, SIZEOF);
+        var container = __create(capacity, SIZEOF);
         return new Buffer(memAddress(container), container, -1, 0, capacity, capacity);
     }
 
@@ -249,13 +243,13 @@ public class VkDescriptorSetLayoutBinding extends Struct<VkDescriptorSetLayoutBi
 
     // -----------------------------------
 
-    /** Unsafe version of {@link #binding}. */
+    /** Unsafe version of {@link #binding() binding}. */
     public static int nbinding(long struct) { return memGetInt(struct + VkDescriptorSetLayoutBinding.BINDING); }
-    /** Unsafe version of {@link #descriptorType}. */
+    /** Unsafe version of {@link #descriptorType() descriptorType}. */
     public static int ndescriptorType(long struct) { return memGetInt(struct + VkDescriptorSetLayoutBinding.DESCRIPTORTYPE); }
-    /** Unsafe version of {@link #descriptorCount}. */
+    /** Unsafe version of {@link #descriptorCount() descriptorCount}. */
     public static int ndescriptorCount(long struct) { return memGetInt(struct + VkDescriptorSetLayoutBinding.DESCRIPTORCOUNT); }
-    /** Unsafe version of {@link #stageFlags}. */
+    /** Unsafe version of {@link #stageFlags() stageFlags}. */
     public static int nstageFlags(long struct) { return memGetInt(struct + VkDescriptorSetLayoutBinding.STAGEFLAGS); }
     /** Unsafe version of {@link #pImmutableSamplers() pImmutableSamplers}. */
     public static @Nullable LongBuffer npImmutableSamplers(long struct) { return memLongBufferSafe(memGetAddress(struct + VkDescriptorSetLayoutBinding.PIMMUTABLESAMPLERS), ndescriptorCount(struct)); }
@@ -269,7 +263,12 @@ public class VkDescriptorSetLayoutBinding extends Struct<VkDescriptorSetLayoutBi
     /** Unsafe version of {@link #stageFlags(int) stageFlags}. */
     public static void nstageFlags(long struct, int value) { memPutInt(struct + VkDescriptorSetLayoutBinding.STAGEFLAGS, value); }
     /** Unsafe version of {@link #pImmutableSamplers(LongBuffer) pImmutableSamplers}. */
-    public static void npImmutableSamplers(long struct, @Nullable LongBuffer value) { memPutAddress(struct + VkDescriptorSetLayoutBinding.PIMMUTABLESAMPLERS, memAddressSafe(value)); if (value != null) { ndescriptorCount(struct, value.remaining()); } }
+    public static void npImmutableSamplers(long struct, @Nullable LongBuffer value) {
+        memPutAddress(struct + VkDescriptorSetLayoutBinding.PIMMUTABLESAMPLERS, memAddressSafe(value));
+        if (value != null) {
+            ndescriptorCount(struct, value.remaining());
+        }
+    }
 
     // -----------------------------------
 
@@ -315,20 +314,15 @@ public class VkDescriptorSetLayoutBinding extends Struct<VkDescriptorSetLayoutBi
         }
 
         /** @return the value of the {@code binding} field. */
-        @NativeType("uint32_t")
-        public int binding() { return VkDescriptorSetLayoutBinding.nbinding(address()); }
+        public @NativeType("uint32_t") int binding() { return VkDescriptorSetLayoutBinding.nbinding(address()); }
         /** @return the value of the {@code descriptorType} field. */
-        @NativeType("VkDescriptorType")
-        public int descriptorType() { return VkDescriptorSetLayoutBinding.ndescriptorType(address()); }
+        public @NativeType("VkDescriptorType") int descriptorType() { return VkDescriptorSetLayoutBinding.ndescriptorType(address()); }
         /** @return the value of the {@code descriptorCount} field. */
-        @NativeType("uint32_t")
-        public int descriptorCount() { return VkDescriptorSetLayoutBinding.ndescriptorCount(address()); }
+        public @NativeType("uint32_t") int descriptorCount() { return VkDescriptorSetLayoutBinding.ndescriptorCount(address()); }
         /** @return the value of the {@code stageFlags} field. */
-        @NativeType("VkShaderStageFlags")
-        public int stageFlags() { return VkDescriptorSetLayoutBinding.nstageFlags(address()); }
+        public @NativeType("VkShaderStageFlags") int stageFlags() { return VkDescriptorSetLayoutBinding.nstageFlags(address()); }
         /** @return a {@link LongBuffer} view of the data pointed to by the {@code pImmutableSamplers} field. */
-        @NativeType("VkSampler const *")
-        public @Nullable LongBuffer pImmutableSamplers() { return VkDescriptorSetLayoutBinding.npImmutableSamplers(address()); }
+        public @Nullable @NativeType("VkSampler const *") LongBuffer pImmutableSamplers() { return VkDescriptorSetLayoutBinding.npImmutableSamplers(address()); }
 
         /** Sets the specified value to the {@code binding} field. */
         public VkDescriptorSetLayoutBinding.Buffer binding(@NativeType("uint32_t") int value) { VkDescriptorSetLayoutBinding.nbinding(address(), value); return this; }

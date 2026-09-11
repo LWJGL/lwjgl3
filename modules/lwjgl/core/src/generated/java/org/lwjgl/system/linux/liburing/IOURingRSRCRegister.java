@@ -13,7 +13,6 @@ import org.lwjgl.*;
 import org.lwjgl.system.*;
 
 import static org.lwjgl.system.MemoryUtil.*;
-import static org.lwjgl.system.MemoryStack.*;
 
 /**
  * <pre>{@code
@@ -43,7 +42,7 @@ public class IOURingRSRCRegister extends Struct<IOURingRSRCRegister> implements 
         TAGS;
 
     static {
-        Layout layout = __struct(
+        var layout = __struct(
             __member(4),
             __member(4),
             __member(8),
@@ -77,24 +76,21 @@ public class IOURingRSRCRegister extends Struct<IOURingRSRCRegister> implements 
      * <p>The created instance holds a strong reference to the container object.</p>
      */
     public IOURingRSRCRegister(ByteBuffer container) {
-        super(memAddress(container), __checkContainer(container, SIZEOF));
+        __checkContainer(container, SIZEOF);
+        super(memAddress(container), container);
     }
 
     @Override
     public int sizeof() { return SIZEOF; }
 
     /** @return the value of the {@code nr} field. */
-    @NativeType("__u32")
-    public int nr() { return nnr(address()); }
+    public @NativeType("__u32") int nr() { return nnr(address()); }
     /** @return the value of the {@code flags} field. */
-    @NativeType("__u32")
-    public int flags() { return nflags(address()); }
+    public @NativeType("__u32") int flags() { return nflags(address()); }
     /** @return the value of the {@code data} field. */
-    @NativeType("__u64")
-    public long data() { return ndata(address()); }
+    public @NativeType("__u64") long data() { return ndata(address()); }
     /** @return the value of the {@code tags} field. */
-    @NativeType("__u64")
-    public long tags() { return ntags(address()); }
+    public @NativeType("__u64") long tags() { return ntags(address()); }
 
     /** Sets the specified value to the {@code nr} field. */
     public IOURingRSRCRegister nr(@NativeType("__u32") int value) { nnr(address(), value); return this; }
@@ -116,7 +112,6 @@ public class IOURingRSRCRegister extends Struct<IOURingRSRCRegister> implements 
         flags(flags);
         data(data);
         tags(tags);
-
         return this;
     }
 
@@ -146,7 +141,7 @@ public class IOURingRSRCRegister extends Struct<IOURingRSRCRegister> implements 
 
     /** Returns a new {@code IOURingRSRCRegister} instance allocated with {@link BufferUtils}. */
     public static IOURingRSRCRegister create() {
-        ByteBuffer container = BufferUtils.createByteBuffer(SIZEOF);
+        var container = BufferUtils.createByteBuffer(SIZEOF);
         return new IOURingRSRCRegister(memAddress(container), container);
     }
 
@@ -184,7 +179,7 @@ public class IOURingRSRCRegister extends Struct<IOURingRSRCRegister> implements 
      * @param capacity the buffer capacity
      */
     public static IOURingRSRCRegister.Buffer create(int capacity) {
-        ByteBuffer container = __create(capacity, SIZEOF);
+        var container = __create(capacity, SIZEOF);
         return new Buffer(memAddress(container), container, -1, 0, capacity, capacity);
     }
 
@@ -243,14 +238,14 @@ public class IOURingRSRCRegister extends Struct<IOURingRSRCRegister> implements 
 
     // -----------------------------------
 
-    /** Unsafe version of {@link #nr}. */
+    /** Unsafe version of {@link #nr() nr}. */
     public static int nnr(long struct) { return memGetInt(struct + IOURingRSRCRegister.NR); }
-    /** Unsafe version of {@link #flags}. */
+    /** Unsafe version of {@link #flags() flags}. */
     public static int nflags(long struct) { return memGetInt(struct + IOURingRSRCRegister.FLAGS); }
     static long nresv2(long struct) { return memGetLong(struct + IOURingRSRCRegister.RESV2); }
-    /** Unsafe version of {@link #data}. */
+    /** Unsafe version of {@link #data() data}. */
     public static long ndata(long struct) { return memGetLong(struct + IOURingRSRCRegister.DATA); }
-    /** Unsafe version of {@link #tags}. */
+    /** Unsafe version of {@link #tags() tags}. */
     public static long ntags(long struct) { return memGetLong(struct + IOURingRSRCRegister.TAGS); }
 
     /** Unsafe version of {@link #nr(int) nr}. */
@@ -307,17 +302,13 @@ public class IOURingRSRCRegister extends Struct<IOURingRSRCRegister> implements 
         }
 
         /** @return the value of the {@code nr} field. */
-        @NativeType("__u32")
-        public int nr() { return IOURingRSRCRegister.nnr(address()); }
+        public @NativeType("__u32") int nr() { return IOURingRSRCRegister.nnr(address()); }
         /** @return the value of the {@code flags} field. */
-        @NativeType("__u32")
-        public int flags() { return IOURingRSRCRegister.nflags(address()); }
+        public @NativeType("__u32") int flags() { return IOURingRSRCRegister.nflags(address()); }
         /** @return the value of the {@code data} field. */
-        @NativeType("__u64")
-        public long data() { return IOURingRSRCRegister.ndata(address()); }
+        public @NativeType("__u64") long data() { return IOURingRSRCRegister.ndata(address()); }
         /** @return the value of the {@code tags} field. */
-        @NativeType("__u64")
-        public long tags() { return IOURingRSRCRegister.ntags(address()); }
+        public @NativeType("__u64") long tags() { return IOURingRSRCRegister.ntags(address()); }
 
         /** Sets the specified value to the {@code nr} field. */
         public IOURingRSRCRegister.Buffer nr(@NativeType("__u32") int value) { IOURingRSRCRegister.nnr(address(), value); return this; }

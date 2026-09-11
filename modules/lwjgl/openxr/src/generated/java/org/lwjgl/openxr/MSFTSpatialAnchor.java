@@ -5,15 +5,27 @@
  */
 package org.lwjgl.openxr;
 
-import org.lwjgl.*;
+import java.lang.foreign.*;
 
+import org.lwjgl.*;
 import org.lwjgl.system.*;
+import org.lwjgl.system.ffm.*;
 
 import static org.lwjgl.system.Checks.*;
-import static org.lwjgl.system.JNI.*;
 import static org.lwjgl.system.MemoryUtil.*;
+import static org.lwjgl.system.ffm.FFM.*;
 
 public class MSFTSpatialAnchor {
+
+    public static final Binding $ = ffmGenerate(Binding.class, XR.LIBRARY_CONFIG);
+
+    @FFMFunctionAddress
+    @FFMPrefix("xr")
+    public interface Binding {
+        int CreateSpatialAnchorMSFT(MemorySegment __functionAddress, @FFMPointer long session, @FFMPointer long createInfo, @FFMPointer long anchor);
+        int CreateSpatialAnchorSpaceMSFT(MemorySegment __functionAddress, @FFMPointer long session, @FFMPointer long createInfo, @FFMPointer long space);
+        int DestroySpatialAnchorMSFT(MemorySegment __functionAddress, @FFMPointer long anchor);
+    }
 
     public static final int XR_MSFT_spatial_anchor_SPEC_VERSION = 2;
 
@@ -35,17 +47,15 @@ public class MSFTSpatialAnchor {
 
     /** {@code XrResult xrCreateSpatialAnchorMSFT(XrSession session, XrSpatialAnchorCreateInfoMSFT const * createInfo, XrSpatialAnchorMSFT * anchor)} */
     public static int nxrCreateSpatialAnchorMSFT(XrSession session, long createInfo, long anchor) {
-        long __functionAddress = session.getCapabilities().xrCreateSpatialAnchorMSFT;
+        var __functionAddress = session.capabilities().xrCreateSpatialAnchorMSFT;
         if (CHECKS) {
-            check(__functionAddress);
             XrSpatialAnchorCreateInfoMSFT.validate(createInfo);
         }
-        return callPPPI(session.address(), createInfo, anchor, __functionAddress);
+        return $.CreateSpatialAnchorMSFT(__functionAddress, session.address(), createInfo, anchor);
     }
 
     /** {@code XrResult xrCreateSpatialAnchorMSFT(XrSession session, XrSpatialAnchorCreateInfoMSFT const * createInfo, XrSpatialAnchorMSFT * anchor)} */
-    @NativeType("XrResult")
-    public static int xrCreateSpatialAnchorMSFT(XrSession session, @NativeType("XrSpatialAnchorCreateInfoMSFT const *") XrSpatialAnchorCreateInfoMSFT createInfo, @NativeType("XrSpatialAnchorMSFT *") PointerBuffer anchor) {
+    public static @NativeType("XrResult") int xrCreateSpatialAnchorMSFT(XrSession session, @NativeType("XrSpatialAnchorCreateInfoMSFT const *") XrSpatialAnchorCreateInfoMSFT createInfo, @NativeType("XrSpatialAnchorMSFT *") PointerBuffer anchor) {
         if (CHECKS) {
             check(anchor, 1);
         }
@@ -56,17 +66,15 @@ public class MSFTSpatialAnchor {
 
     /** {@code XrResult xrCreateSpatialAnchorSpaceMSFT(XrSession session, XrSpatialAnchorSpaceCreateInfoMSFT const * createInfo, XrSpace * space)} */
     public static int nxrCreateSpatialAnchorSpaceMSFT(XrSession session, long createInfo, long space) {
-        long __functionAddress = session.getCapabilities().xrCreateSpatialAnchorSpaceMSFT;
+        var __functionAddress = session.capabilities().xrCreateSpatialAnchorSpaceMSFT;
         if (CHECKS) {
-            check(__functionAddress);
             XrSpatialAnchorSpaceCreateInfoMSFT.validate(createInfo);
         }
-        return callPPPI(session.address(), createInfo, space, __functionAddress);
+        return $.CreateSpatialAnchorSpaceMSFT(__functionAddress, session.address(), createInfo, space);
     }
 
     /** {@code XrResult xrCreateSpatialAnchorSpaceMSFT(XrSession session, XrSpatialAnchorSpaceCreateInfoMSFT const * createInfo, XrSpace * space)} */
-    @NativeType("XrResult")
-    public static int xrCreateSpatialAnchorSpaceMSFT(XrSession session, @NativeType("XrSpatialAnchorSpaceCreateInfoMSFT const *") XrSpatialAnchorSpaceCreateInfoMSFT createInfo, @NativeType("XrSpace *") PointerBuffer space) {
+    public static @NativeType("XrResult") int xrCreateSpatialAnchorSpaceMSFT(XrSession session, @NativeType("XrSpatialAnchorSpaceCreateInfoMSFT const *") XrSpatialAnchorSpaceCreateInfoMSFT createInfo, @NativeType("XrSpace *") PointerBuffer space) {
         if (CHECKS) {
             check(space, 1);
         }
@@ -76,13 +84,9 @@ public class MSFTSpatialAnchor {
     // --- [ xrDestroySpatialAnchorMSFT ] ---
 
     /** {@code XrResult xrDestroySpatialAnchorMSFT(XrSpatialAnchorMSFT anchor)} */
-    @NativeType("XrResult")
-    public static int xrDestroySpatialAnchorMSFT(XrSpatialAnchorMSFT anchor) {
-        long __functionAddress = anchor.getCapabilities().xrDestroySpatialAnchorMSFT;
-        if (CHECKS) {
-            check(__functionAddress);
-        }
-        return callPI(anchor.address(), __functionAddress);
+    public static @NativeType("XrResult") int xrDestroySpatialAnchorMSFT(XrSpatialAnchorMSFT anchor) {
+        var __functionAddress = anchor.capabilities().xrDestroySpatialAnchorMSFT;
+        return $.DestroySpatialAnchorMSFT(__functionAddress, anchor.address());
     }
 
 }

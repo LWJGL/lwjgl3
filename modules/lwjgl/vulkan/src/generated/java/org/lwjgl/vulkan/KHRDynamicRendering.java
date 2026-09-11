@@ -5,12 +5,24 @@
  */
 package org.lwjgl.vulkan;
 
+import java.lang.foreign.*;
+
 import org.lwjgl.system.*;
+import org.lwjgl.system.ffm.*;
 
 import static org.lwjgl.system.Checks.*;
-import static org.lwjgl.system.JNI.*;
+import static org.lwjgl.system.ffm.FFM.*;
 
 public class KHRDynamicRendering {
+
+    public static final Binding $ = ffmGenerate(Binding.class, VK.LIBRARY_CONFIG);
+
+    @FFMFunctionAddress
+    @FFMPrefix("vk")
+    public interface Binding {
+        void CmdBeginRenderingKHR(MemorySegment __functionAddress, @FFMPointer long commandBuffer, @FFMPointer long pRenderingInfo);
+        void CmdEndRenderingKHR(MemorySegment __functionAddress, @FFMPointer long commandBuffer);
+    }
 
     public static final int VK_KHR_DYNAMIC_RENDERING_SPEC_VERSION = 1;
 
@@ -38,12 +50,11 @@ public class KHRDynamicRendering {
 
     /** {@code void vkCmdBeginRenderingKHR(VkCommandBuffer commandBuffer, VkRenderingInfo const * pRenderingInfo)} */
     public static void nvkCmdBeginRenderingKHR(VkCommandBuffer commandBuffer, long pRenderingInfo) {
-        long __functionAddress = commandBuffer.getCapabilities().vkCmdBeginRenderingKHR;
+        var __functionAddress = commandBuffer.capabilities().vkCmdBeginRenderingKHR;
         if (CHECKS) {
-            check(__functionAddress);
             VkRenderingInfo.validate(pRenderingInfo);
         }
-        callPPV(commandBuffer.address(), pRenderingInfo, __functionAddress);
+        $.CmdBeginRenderingKHR(__functionAddress, commandBuffer.address(), pRenderingInfo);
     }
 
     /** {@code void vkCmdBeginRenderingKHR(VkCommandBuffer commandBuffer, VkRenderingInfo const * pRenderingInfo)} */
@@ -55,11 +66,8 @@ public class KHRDynamicRendering {
 
     /** {@code void vkCmdEndRenderingKHR(VkCommandBuffer commandBuffer)} */
     public static void vkCmdEndRenderingKHR(VkCommandBuffer commandBuffer) {
-        long __functionAddress = commandBuffer.getCapabilities().vkCmdEndRenderingKHR;
-        if (CHECKS) {
-            check(__functionAddress);
-        }
-        callPV(commandBuffer.address(), __functionAddress);
+        var __functionAddress = commandBuffer.capabilities().vkCmdEndRenderingKHR;
+        $.CmdEndRenderingKHR(__functionAddress, commandBuffer.address());
     }
 
 }

@@ -13,7 +13,6 @@ import org.lwjgl.*;
 import org.lwjgl.system.*;
 
 import static org.lwjgl.system.MemoryUtil.*;
-import static org.lwjgl.system.MemoryStack.*;
 
 /**
  * <pre><code>
@@ -48,7 +47,7 @@ public class XrCompositionLayerDepthInfoKHR extends Struct<XrCompositionLayerDep
     static {
         XrSwapchainSubImage.createSafe(NULL);
 
-        Layout layout = __struct(
+        var layout = __struct(
             __member(4),
             __member(POINTER_SIZE),
             __member(XrSwapchainSubImage.SIZEOF, XrSwapchainSubImage.ALIGNOF),
@@ -86,18 +85,17 @@ public class XrCompositionLayerDepthInfoKHR extends Struct<XrCompositionLayerDep
      * <p>The created instance holds a strong reference to the container object.</p>
      */
     public XrCompositionLayerDepthInfoKHR(ByteBuffer container) {
-        super(memAddress(container), __checkContainer(container, SIZEOF));
+        __checkContainer(container, SIZEOF);
+        super(memAddress(container), container);
     }
 
     @Override
     public int sizeof() { return SIZEOF; }
 
     /** @return the value of the {@code type} field. */
-    @NativeType("XrStructureType")
-    public int type() { return ntype(address()); }
+    public @NativeType("XrStructureType") int type() { return ntype(address()); }
     /** @return the value of the {@code next} field. */
-    @NativeType("void const *")
-    public long next() { return nnext(address()); }
+    public @NativeType("void const *") long next() { return nnext(address()); }
     /** @return a {@link XrSwapchainSubImage} view of the {@code subImage} field. */
     public XrSwapchainSubImage subImage() { return nsubImage(address()); }
     /** @return the value of the {@code minDepth} field. */
@@ -145,7 +143,6 @@ public class XrCompositionLayerDepthInfoKHR extends Struct<XrCompositionLayerDep
         maxDepth(maxDepth);
         nearZ(nearZ);
         farZ(farZ);
-
         return this;
     }
 
@@ -175,7 +172,7 @@ public class XrCompositionLayerDepthInfoKHR extends Struct<XrCompositionLayerDep
 
     /** Returns a new {@code XrCompositionLayerDepthInfoKHR} instance allocated with {@link BufferUtils}. */
     public static XrCompositionLayerDepthInfoKHR create() {
-        ByteBuffer container = BufferUtils.createByteBuffer(SIZEOF);
+        var container = BufferUtils.createByteBuffer(SIZEOF);
         return new XrCompositionLayerDepthInfoKHR(memAddress(container), container);
     }
 
@@ -213,7 +210,7 @@ public class XrCompositionLayerDepthInfoKHR extends Struct<XrCompositionLayerDep
      * @param capacity the buffer capacity
      */
     public static XrCompositionLayerDepthInfoKHR.Buffer create(int capacity) {
-        ByteBuffer container = __create(capacity, SIZEOF);
+        var container = __create(capacity, SIZEOF);
         return new Buffer(memAddress(container), container, -1, 0, capacity, capacity);
     }
 
@@ -272,19 +269,19 @@ public class XrCompositionLayerDepthInfoKHR extends Struct<XrCompositionLayerDep
 
     // -----------------------------------
 
-    /** Unsafe version of {@link #type}. */
+    /** Unsafe version of {@link #type() type}. */
     public static int ntype(long struct) { return memGetInt(struct + XrCompositionLayerDepthInfoKHR.TYPE); }
-    /** Unsafe version of {@link #next}. */
+    /** Unsafe version of {@link #next() next}. */
     public static long nnext(long struct) { return memGetAddress(struct + XrCompositionLayerDepthInfoKHR.NEXT); }
-    /** Unsafe version of {@link #subImage}. */
+    /** Unsafe version of {@link #subImage() subImage}. */
     public static XrSwapchainSubImage nsubImage(long struct) { return XrSwapchainSubImage.create(struct + XrCompositionLayerDepthInfoKHR.SUBIMAGE); }
-    /** Unsafe version of {@link #minDepth}. */
+    /** Unsafe version of {@link #minDepth() minDepth}. */
     public static float nminDepth(long struct) { return memGetFloat(struct + XrCompositionLayerDepthInfoKHR.MINDEPTH); }
-    /** Unsafe version of {@link #maxDepth}. */
+    /** Unsafe version of {@link #maxDepth() maxDepth}. */
     public static float nmaxDepth(long struct) { return memGetFloat(struct + XrCompositionLayerDepthInfoKHR.MAXDEPTH); }
-    /** Unsafe version of {@link #nearZ}. */
+    /** Unsafe version of {@link #nearZ() nearZ}. */
     public static float nnearZ(long struct) { return memGetFloat(struct + XrCompositionLayerDepthInfoKHR.NEARZ); }
-    /** Unsafe version of {@link #farZ}. */
+    /** Unsafe version of {@link #farZ() farZ}. */
     public static float nfarZ(long struct) { return memGetFloat(struct + XrCompositionLayerDepthInfoKHR.FARZ); }
 
     /** Unsafe version of {@link #type(int) type}. */
@@ -355,11 +352,9 @@ public class XrCompositionLayerDepthInfoKHR extends Struct<XrCompositionLayerDep
         }
 
         /** @return the value of the {@code type} field. */
-        @NativeType("XrStructureType")
-        public int type() { return XrCompositionLayerDepthInfoKHR.ntype(address()); }
+        public @NativeType("XrStructureType") int type() { return XrCompositionLayerDepthInfoKHR.ntype(address()); }
         /** @return the value of the {@code next} field. */
-        @NativeType("void const *")
-        public long next() { return XrCompositionLayerDepthInfoKHR.nnext(address()); }
+        public @NativeType("void const *") long next() { return XrCompositionLayerDepthInfoKHR.nnext(address()); }
         /** @return a {@link XrSwapchainSubImage} view of the {@code subImage} field. */
         public XrSwapchainSubImage subImage() { return XrCompositionLayerDepthInfoKHR.nsubImage(address()); }
         /** @return the value of the {@code minDepth} field. */

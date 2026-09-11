@@ -13,7 +13,6 @@ import org.lwjgl.*;
 import org.lwjgl.system.*;
 
 import static org.lwjgl.system.MemoryUtil.*;
-import static org.lwjgl.system.MemoryStack.*;
 
 /**
  * <pre><code>
@@ -39,7 +38,7 @@ public class STBRPNode extends Struct<STBRPNode> implements NativeResource {
         NEXT;
 
     static {
-        Layout layout = __struct(
+        var layout = __struct(
             __member(4),
             __member(4),
             __member(POINTER_SIZE)
@@ -69,21 +68,19 @@ public class STBRPNode extends Struct<STBRPNode> implements NativeResource {
      * <p>The created instance holds a strong reference to the container object.</p>
      */
     public STBRPNode(ByteBuffer container) {
-        super(memAddress(container), __checkContainer(container, SIZEOF));
+        __checkContainer(container, SIZEOF);
+        super(memAddress(container), container);
     }
 
     @Override
     public int sizeof() { return SIZEOF; }
 
     /** @return the value of the {@code x} field. */
-    @NativeType("stbrp_coord")
-    public int x() { return nx(address()); }
+    public @NativeType("stbrp_coord") int x() { return nx(address()); }
     /** @return the value of the {@code y} field. */
-    @NativeType("stbrp_coord")
-    public int y() { return ny(address()); }
+    public @NativeType("stbrp_coord") int y() { return ny(address()); }
     /** @return a {@link STBRPNode} view of the struct pointed to by the {@code next} field. */
-    @NativeType("stbrp_node *")
-    public @Nullable STBRPNode next() { return nnext(address()); }
+    public @Nullable @NativeType("stbrp_node *") STBRPNode next() { return nnext(address()); }
 
     // -----------------------------------
 
@@ -99,7 +96,7 @@ public class STBRPNode extends Struct<STBRPNode> implements NativeResource {
 
     /** Returns a new {@code STBRPNode} instance allocated with {@link BufferUtils}. */
     public static STBRPNode create() {
-        ByteBuffer container = BufferUtils.createByteBuffer(SIZEOF);
+        var container = BufferUtils.createByteBuffer(SIZEOF);
         return new STBRPNode(memAddress(container), container);
     }
 
@@ -137,7 +134,7 @@ public class STBRPNode extends Struct<STBRPNode> implements NativeResource {
      * @param capacity the buffer capacity
      */
     public static STBRPNode.Buffer create(int capacity) {
-        ByteBuffer container = __create(capacity, SIZEOF);
+        var container = __create(capacity, SIZEOF);
         return new Buffer(memAddress(container), container, -1, 0, capacity, capacity);
     }
 
@@ -196,11 +193,11 @@ public class STBRPNode extends Struct<STBRPNode> implements NativeResource {
 
     // -----------------------------------
 
-    /** Unsafe version of {@link #x}. */
+    /** Unsafe version of {@link #x() x}. */
     public static int nx(long struct) { return memGetInt(struct + STBRPNode.X); }
-    /** Unsafe version of {@link #y}. */
+    /** Unsafe version of {@link #y() y}. */
     public static int ny(long struct) { return memGetInt(struct + STBRPNode.Y); }
-    /** Unsafe version of {@link #next}. */
+    /** Unsafe version of {@link #next() next}. */
     public static @Nullable STBRPNode nnext(long struct) { return STBRPNode.createSafe(memGetAddress(struct + STBRPNode.NEXT)); }
 
     // -----------------------------------
@@ -247,14 +244,11 @@ public class STBRPNode extends Struct<STBRPNode> implements NativeResource {
         }
 
         /** @return the value of the {@code x} field. */
-        @NativeType("stbrp_coord")
-        public int x() { return STBRPNode.nx(address()); }
+        public @NativeType("stbrp_coord") int x() { return STBRPNode.nx(address()); }
         /** @return the value of the {@code y} field. */
-        @NativeType("stbrp_coord")
-        public int y() { return STBRPNode.ny(address()); }
+        public @NativeType("stbrp_coord") int y() { return STBRPNode.ny(address()); }
         /** @return a {@link STBRPNode} view of the struct pointed to by the {@code next} field. */
-        @NativeType("stbrp_node *")
-        public @Nullable STBRPNode next() { return STBRPNode.nnext(address()); }
+        public @Nullable @NativeType("stbrp_node *") STBRPNode next() { return STBRPNode.nnext(address()); }
 
     }
 

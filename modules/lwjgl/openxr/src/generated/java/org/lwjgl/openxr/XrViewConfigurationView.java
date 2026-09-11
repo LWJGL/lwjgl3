@@ -13,7 +13,6 @@ import org.lwjgl.*;
 import org.lwjgl.system.*;
 
 import static org.lwjgl.system.MemoryUtil.*;
-import static org.lwjgl.system.MemoryStack.*;
 
 /**
  * <pre>{@code
@@ -48,7 +47,7 @@ public class XrViewConfigurationView extends Struct<XrViewConfigurationView> imp
         MAXSWAPCHAINSAMPLECOUNT;
 
     static {
-        Layout layout = __struct(
+        var layout = __struct(
             __member(4),
             __member(POINTER_SIZE),
             __member(4),
@@ -88,36 +87,29 @@ public class XrViewConfigurationView extends Struct<XrViewConfigurationView> imp
      * <p>The created instance holds a strong reference to the container object.</p>
      */
     public XrViewConfigurationView(ByteBuffer container) {
-        super(memAddress(container), __checkContainer(container, SIZEOF));
+        __checkContainer(container, SIZEOF);
+        super(memAddress(container), container);
     }
 
     @Override
     public int sizeof() { return SIZEOF; }
 
     /** @return the value of the {@code type} field. */
-    @NativeType("XrStructureType")
-    public int type() { return ntype(address()); }
+    public @NativeType("XrStructureType") int type() { return ntype(address()); }
     /** @return the value of the {@code next} field. */
-    @NativeType("void *")
-    public long next() { return nnext(address()); }
+    public @NativeType("void *") long next() { return nnext(address()); }
     /** @return the value of the {@code recommendedImageRectWidth} field. */
-    @NativeType("uint32_t")
-    public int recommendedImageRectWidth() { return nrecommendedImageRectWidth(address()); }
+    public @NativeType("uint32_t") int recommendedImageRectWidth() { return nrecommendedImageRectWidth(address()); }
     /** @return the value of the {@code maxImageRectWidth} field. */
-    @NativeType("uint32_t")
-    public int maxImageRectWidth() { return nmaxImageRectWidth(address()); }
+    public @NativeType("uint32_t") int maxImageRectWidth() { return nmaxImageRectWidth(address()); }
     /** @return the value of the {@code recommendedImageRectHeight} field. */
-    @NativeType("uint32_t")
-    public int recommendedImageRectHeight() { return nrecommendedImageRectHeight(address()); }
+    public @NativeType("uint32_t") int recommendedImageRectHeight() { return nrecommendedImageRectHeight(address()); }
     /** @return the value of the {@code maxImageRectHeight} field. */
-    @NativeType("uint32_t")
-    public int maxImageRectHeight() { return nmaxImageRectHeight(address()); }
+    public @NativeType("uint32_t") int maxImageRectHeight() { return nmaxImageRectHeight(address()); }
     /** @return the value of the {@code recommendedSwapchainSampleCount} field. */
-    @NativeType("uint32_t")
-    public int recommendedSwapchainSampleCount() { return nrecommendedSwapchainSampleCount(address()); }
+    public @NativeType("uint32_t") int recommendedSwapchainSampleCount() { return nrecommendedSwapchainSampleCount(address()); }
     /** @return the value of the {@code maxSwapchainSampleCount} field. */
-    @NativeType("uint32_t")
-    public int maxSwapchainSampleCount() { return nmaxSwapchainSampleCount(address()); }
+    public @NativeType("uint32_t") int maxSwapchainSampleCount() { return nmaxSwapchainSampleCount(address()); }
 
     /** Sets the specified value to the {@code type} field. */
     public XrViewConfigurationView type(@NativeType("XrStructureType") int value) { ntype(address(), value); return this; }
@@ -165,7 +157,6 @@ public class XrViewConfigurationView extends Struct<XrViewConfigurationView> imp
         maxImageRectHeight(maxImageRectHeight);
         recommendedSwapchainSampleCount(recommendedSwapchainSampleCount);
         maxSwapchainSampleCount(maxSwapchainSampleCount);
-
         return this;
     }
 
@@ -195,7 +186,7 @@ public class XrViewConfigurationView extends Struct<XrViewConfigurationView> imp
 
     /** Returns a new {@code XrViewConfigurationView} instance allocated with {@link BufferUtils}. */
     public static XrViewConfigurationView create() {
-        ByteBuffer container = BufferUtils.createByteBuffer(SIZEOF);
+        var container = BufferUtils.createByteBuffer(SIZEOF);
         return new XrViewConfigurationView(memAddress(container), container);
     }
 
@@ -233,7 +224,7 @@ public class XrViewConfigurationView extends Struct<XrViewConfigurationView> imp
      * @param capacity the buffer capacity
      */
     public static XrViewConfigurationView.Buffer create(int capacity) {
-        ByteBuffer container = __create(capacity, SIZEOF);
+        var container = __create(capacity, SIZEOF);
         return new Buffer(memAddress(container), container, -1, 0, capacity, capacity);
     }
 
@@ -292,21 +283,21 @@ public class XrViewConfigurationView extends Struct<XrViewConfigurationView> imp
 
     // -----------------------------------
 
-    /** Unsafe version of {@link #type}. */
+    /** Unsafe version of {@link #type() type}. */
     public static int ntype(long struct) { return memGetInt(struct + XrViewConfigurationView.TYPE); }
-    /** Unsafe version of {@link #next}. */
+    /** Unsafe version of {@link #next() next}. */
     public static long nnext(long struct) { return memGetAddress(struct + XrViewConfigurationView.NEXT); }
-    /** Unsafe version of {@link #recommendedImageRectWidth}. */
+    /** Unsafe version of {@link #recommendedImageRectWidth() recommendedImageRectWidth}. */
     public static int nrecommendedImageRectWidth(long struct) { return memGetInt(struct + XrViewConfigurationView.RECOMMENDEDIMAGERECTWIDTH); }
-    /** Unsafe version of {@link #maxImageRectWidth}. */
+    /** Unsafe version of {@link #maxImageRectWidth() maxImageRectWidth}. */
     public static int nmaxImageRectWidth(long struct) { return memGetInt(struct + XrViewConfigurationView.MAXIMAGERECTWIDTH); }
-    /** Unsafe version of {@link #recommendedImageRectHeight}. */
+    /** Unsafe version of {@link #recommendedImageRectHeight() recommendedImageRectHeight}. */
     public static int nrecommendedImageRectHeight(long struct) { return memGetInt(struct + XrViewConfigurationView.RECOMMENDEDIMAGERECTHEIGHT); }
-    /** Unsafe version of {@link #maxImageRectHeight}. */
+    /** Unsafe version of {@link #maxImageRectHeight() maxImageRectHeight}. */
     public static int nmaxImageRectHeight(long struct) { return memGetInt(struct + XrViewConfigurationView.MAXIMAGERECTHEIGHT); }
-    /** Unsafe version of {@link #recommendedSwapchainSampleCount}. */
+    /** Unsafe version of {@link #recommendedSwapchainSampleCount() recommendedSwapchainSampleCount}. */
     public static int nrecommendedSwapchainSampleCount(long struct) { return memGetInt(struct + XrViewConfigurationView.RECOMMENDEDSWAPCHAINSAMPLECOUNT); }
-    /** Unsafe version of {@link #maxSwapchainSampleCount}. */
+    /** Unsafe version of {@link #maxSwapchainSampleCount() maxSwapchainSampleCount}. */
     public static int nmaxSwapchainSampleCount(long struct) { return memGetInt(struct + XrViewConfigurationView.MAXSWAPCHAINSAMPLECOUNT); }
 
     /** Unsafe version of {@link #type(int) type}. */
@@ -370,29 +361,21 @@ public class XrViewConfigurationView extends Struct<XrViewConfigurationView> imp
         }
 
         /** @return the value of the {@code type} field. */
-        @NativeType("XrStructureType")
-        public int type() { return XrViewConfigurationView.ntype(address()); }
+        public @NativeType("XrStructureType") int type() { return XrViewConfigurationView.ntype(address()); }
         /** @return the value of the {@code next} field. */
-        @NativeType("void *")
-        public long next() { return XrViewConfigurationView.nnext(address()); }
+        public @NativeType("void *") long next() { return XrViewConfigurationView.nnext(address()); }
         /** @return the value of the {@code recommendedImageRectWidth} field. */
-        @NativeType("uint32_t")
-        public int recommendedImageRectWidth() { return XrViewConfigurationView.nrecommendedImageRectWidth(address()); }
+        public @NativeType("uint32_t") int recommendedImageRectWidth() { return XrViewConfigurationView.nrecommendedImageRectWidth(address()); }
         /** @return the value of the {@code maxImageRectWidth} field. */
-        @NativeType("uint32_t")
-        public int maxImageRectWidth() { return XrViewConfigurationView.nmaxImageRectWidth(address()); }
+        public @NativeType("uint32_t") int maxImageRectWidth() { return XrViewConfigurationView.nmaxImageRectWidth(address()); }
         /** @return the value of the {@code recommendedImageRectHeight} field. */
-        @NativeType("uint32_t")
-        public int recommendedImageRectHeight() { return XrViewConfigurationView.nrecommendedImageRectHeight(address()); }
+        public @NativeType("uint32_t") int recommendedImageRectHeight() { return XrViewConfigurationView.nrecommendedImageRectHeight(address()); }
         /** @return the value of the {@code maxImageRectHeight} field. */
-        @NativeType("uint32_t")
-        public int maxImageRectHeight() { return XrViewConfigurationView.nmaxImageRectHeight(address()); }
+        public @NativeType("uint32_t") int maxImageRectHeight() { return XrViewConfigurationView.nmaxImageRectHeight(address()); }
         /** @return the value of the {@code recommendedSwapchainSampleCount} field. */
-        @NativeType("uint32_t")
-        public int recommendedSwapchainSampleCount() { return XrViewConfigurationView.nrecommendedSwapchainSampleCount(address()); }
+        public @NativeType("uint32_t") int recommendedSwapchainSampleCount() { return XrViewConfigurationView.nrecommendedSwapchainSampleCount(address()); }
         /** @return the value of the {@code maxSwapchainSampleCount} field. */
-        @NativeType("uint32_t")
-        public int maxSwapchainSampleCount() { return XrViewConfigurationView.nmaxSwapchainSampleCount(address()); }
+        public @NativeType("uint32_t") int maxSwapchainSampleCount() { return XrViewConfigurationView.nmaxSwapchainSampleCount(address()); }
 
         /** Sets the specified value to the {@code type} field. */
         public XrViewConfigurationView.Buffer type(@NativeType("XrStructureType") int value) { XrViewConfigurationView.ntype(address(), value); return this; }

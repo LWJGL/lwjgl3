@@ -13,7 +13,6 @@ import org.lwjgl.*;
 import org.lwjgl.system.*;
 
 import static org.lwjgl.system.MemoryUtil.*;
-import static org.lwjgl.system.MemoryStack.*;
 
 /**
  * <pre><code>
@@ -36,8 +35,8 @@ import static org.lwjgl.system.MemoryStack.*;
  *     float color_factor;
  *     float disabled_factor;
  *     {@link NkHandle nk_handle} userdata;
- *     {@link NkDrawBeginCallbackI nk_draw_begin} draw_begin;
- *     {@link NkDrawEndCallbackI nk_draw_end} draw_end;
+ *     {@link NkDrawBeginCallback nk_draw_begin} draw_begin;
+ *     {@link NkDrawEndCallback nk_draw_end} draw_end;
  * }</code></pre>
  */
 @NativeType("struct nk_style_toggle")
@@ -77,10 +76,10 @@ public class NkStyleToggle extends Struct<NkStyleToggle> implements NativeResour
         NkColor.createSafe(NULL);
         NkVec2.createSafe(NULL);
         NkHandle.createSafe(NULL);
-        java.util.Objects.requireNonNull(NkDrawBeginCallbackI.DESCRIPTOR);
-        java.util.Objects.requireNonNull(NkDrawEndCallbackI.DESCRIPTOR);
+        java.util.Objects.requireNonNull(NkDrawBeginCallback.$);
+        java.util.Objects.requireNonNull(NkDrawEndCallback.$);
 
-        Layout layout = __struct(
+        var layout = __struct(
             __member(NkStyleItem.SIZEOF, NkStyleItem.ALIGNOF),
             __member(NkStyleItem.SIZEOF, NkStyleItem.ALIGNOF),
             __member(NkStyleItem.SIZEOF, NkStyleItem.ALIGNOF),
@@ -144,51 +143,39 @@ public class NkStyleToggle extends Struct<NkStyleToggle> implements NativeResour
      * <p>The created instance holds a strong reference to the container object.</p>
      */
     public NkStyleToggle(ByteBuffer container) {
-        super(memAddress(container), __checkContainer(container, SIZEOF));
+        __checkContainer(container, SIZEOF);
+        super(memAddress(container), container);
     }
 
     @Override
     public int sizeof() { return SIZEOF; }
 
     /** @return a {@link NkStyleItem} view of the {@code normal} field. */
-    @NativeType("struct nk_style_item")
-    public NkStyleItem normal() { return nnormal(address()); }
+    public @NativeType("struct nk_style_item") NkStyleItem normal() { return nnormal(address()); }
     /** @return a {@link NkStyleItem} view of the {@code hover} field. */
-    @NativeType("struct nk_style_item")
-    public NkStyleItem hover() { return nhover(address()); }
+    public @NativeType("struct nk_style_item") NkStyleItem hover() { return nhover(address()); }
     /** @return a {@link NkStyleItem} view of the {@code active} field. */
-    @NativeType("struct nk_style_item")
-    public NkStyleItem active() { return nactive(address()); }
+    public @NativeType("struct nk_style_item") NkStyleItem active() { return nactive(address()); }
     /** @return a {@link NkColor} view of the {@code border_color} field. */
-    @NativeType("struct nk_color")
-    public NkColor border_color() { return nborder_color(address()); }
+    public @NativeType("struct nk_color") NkColor border_color() { return nborder_color(address()); }
     /** @return a {@link NkStyleItem} view of the {@code cursor_normal} field. */
-    @NativeType("struct nk_style_item")
-    public NkStyleItem cursor_normal() { return ncursor_normal(address()); }
+    public @NativeType("struct nk_style_item") NkStyleItem cursor_normal() { return ncursor_normal(address()); }
     /** @return a {@link NkStyleItem} view of the {@code cursor_hover} field. */
-    @NativeType("struct nk_style_item")
-    public NkStyleItem cursor_hover() { return ncursor_hover(address()); }
+    public @NativeType("struct nk_style_item") NkStyleItem cursor_hover() { return ncursor_hover(address()); }
     /** @return a {@link NkColor} view of the {@code text_normal} field. */
-    @NativeType("struct nk_color")
-    public NkColor text_normal() { return ntext_normal(address()); }
+    public @NativeType("struct nk_color") NkColor text_normal() { return ntext_normal(address()); }
     /** @return a {@link NkColor} view of the {@code text_hover} field. */
-    @NativeType("struct nk_color")
-    public NkColor text_hover() { return ntext_hover(address()); }
+    public @NativeType("struct nk_color") NkColor text_hover() { return ntext_hover(address()); }
     /** @return a {@link NkColor} view of the {@code text_active} field. */
-    @NativeType("struct nk_color")
-    public NkColor text_active() { return ntext_active(address()); }
+    public @NativeType("struct nk_color") NkColor text_active() { return ntext_active(address()); }
     /** @return a {@link NkColor} view of the {@code text_background} field. */
-    @NativeType("struct nk_color")
-    public NkColor text_background() { return ntext_background(address()); }
+    public @NativeType("struct nk_color") NkColor text_background() { return ntext_background(address()); }
     /** @return the value of the {@code text_alignment} field. */
-    @NativeType("nk_flags")
-    public int text_alignment() { return ntext_alignment(address()); }
+    public @NativeType("nk_flags") int text_alignment() { return ntext_alignment(address()); }
     /** @return a {@link NkVec2} view of the {@code padding} field. */
-    @NativeType("struct nk_vec2")
-    public NkVec2 padding() { return npadding(address()); }
+    public @NativeType("struct nk_vec2") NkVec2 padding() { return npadding(address()); }
     /** @return a {@link NkVec2} view of the {@code touch_padding} field. */
-    @NativeType("struct nk_vec2")
-    public NkVec2 touch_padding() { return ntouch_padding(address()); }
+    public @NativeType("struct nk_vec2") NkVec2 touch_padding() { return ntouch_padding(address()); }
     /** @return the value of the {@code spacing} field. */
     public float spacing() { return nspacing(address()); }
     /** @return the value of the {@code border} field. */
@@ -198,14 +185,11 @@ public class NkStyleToggle extends Struct<NkStyleToggle> implements NativeResour
     /** @return the value of the {@code disabled_factor} field. */
     public float disabled_factor() { return ndisabled_factor(address()); }
     /** @return a {@link NkHandle} view of the {@code userdata} field. */
-    @NativeType("nk_handle")
-    public NkHandle userdata() { return nuserdata(address()); }
+    public @NativeType("nk_handle") NkHandle userdata() { return nuserdata(address()); }
     /** @return the value of the {@code draw_begin} field. */
-    @NativeType("nk_draw_begin")
-    public @Nullable NkDrawBeginCallback draw_begin() { return ndraw_begin(address()); }
+    public @Nullable @NativeType("nk_draw_begin") NkDrawBeginCallback draw_begin() { return ndraw_begin(address()); }
     /** @return the value of the {@code draw_end} field. */
-    @NativeType("nk_draw_end")
-    public @Nullable NkDrawEndCallback draw_end() { return ndraw_end(address()); }
+    public @Nullable @NativeType("nk_draw_end") NkDrawEndCallback draw_end() { return ndraw_end(address()); }
 
     /** Copies the specified {@link NkStyleItem} to the {@code normal} field. */
     public NkStyleToggle normal(@NativeType("struct nk_style_item") NkStyleItem value) { nnormal(address(), value); return this; }
@@ -270,9 +254,9 @@ public class NkStyleToggle extends Struct<NkStyleToggle> implements NativeResour
     /** Passes the {@code userdata} field to the specified {@link java.util.function.Consumer Consumer}. */
     public NkStyleToggle userdata(java.util.function.Consumer<NkHandle> consumer) { consumer.accept(userdata()); return this; }
     /** Sets the specified value to the {@code draw_begin} field. */
-    public NkStyleToggle draw_begin(@Nullable @NativeType("nk_draw_begin") NkDrawBeginCallbackI value) { ndraw_begin(address(), value); return this; }
+    public NkStyleToggle draw_begin(@Nullable @NativeType("nk_draw_begin") NkDrawBeginCallback value) { ndraw_begin(address(), value); return this; }
     /** Sets the specified value to the {@code draw_end} field. */
-    public NkStyleToggle draw_end(@Nullable @NativeType("nk_draw_end") NkDrawEndCallbackI value) { ndraw_end(address(), value); return this; }
+    public NkStyleToggle draw_end(@Nullable @NativeType("nk_draw_end") NkDrawEndCallback value) { ndraw_end(address(), value); return this; }
 
     /** Initializes this struct with the specified values. */
     public NkStyleToggle set(
@@ -294,8 +278,8 @@ public class NkStyleToggle extends Struct<NkStyleToggle> implements NativeResour
         float color_factor,
         float disabled_factor,
         NkHandle userdata,
-        NkDrawBeginCallbackI draw_begin,
-        NkDrawEndCallbackI draw_end
+        @Nullable NkDrawBeginCallback draw_begin,
+        @Nullable NkDrawEndCallback draw_end
     ) {
         normal(normal);
         hover(hover);
@@ -317,7 +301,6 @@ public class NkStyleToggle extends Struct<NkStyleToggle> implements NativeResour
         userdata(userdata);
         draw_begin(draw_begin);
         draw_end(draw_end);
-
         return this;
     }
 
@@ -347,7 +330,7 @@ public class NkStyleToggle extends Struct<NkStyleToggle> implements NativeResour
 
     /** Returns a new {@code NkStyleToggle} instance allocated with {@link BufferUtils}. */
     public static NkStyleToggle create() {
-        ByteBuffer container = BufferUtils.createByteBuffer(SIZEOF);
+        var container = BufferUtils.createByteBuffer(SIZEOF);
         return new NkStyleToggle(memAddress(container), container);
     }
 
@@ -385,7 +368,7 @@ public class NkStyleToggle extends Struct<NkStyleToggle> implements NativeResour
      * @param capacity the buffer capacity
      */
     public static NkStyleToggle.Buffer create(int capacity) {
-        ByteBuffer container = __create(capacity, SIZEOF);
+        var container = __create(capacity, SIZEOF);
         return new Buffer(memAddress(container), container, -1, 0, capacity, capacity);
     }
 
@@ -444,45 +427,45 @@ public class NkStyleToggle extends Struct<NkStyleToggle> implements NativeResour
 
     // -----------------------------------
 
-    /** Unsafe version of {@link #normal}. */
+    /** Unsafe version of {@link #normal() normal}. */
     public static NkStyleItem nnormal(long struct) { return NkStyleItem.create(struct + NkStyleToggle.NORMAL); }
-    /** Unsafe version of {@link #hover}. */
+    /** Unsafe version of {@link #hover() hover}. */
     public static NkStyleItem nhover(long struct) { return NkStyleItem.create(struct + NkStyleToggle.HOVER); }
-    /** Unsafe version of {@link #active}. */
+    /** Unsafe version of {@link #active() active}. */
     public static NkStyleItem nactive(long struct) { return NkStyleItem.create(struct + NkStyleToggle.ACTIVE); }
-    /** Unsafe version of {@link #border_color}. */
+    /** Unsafe version of {@link #border_color() border_color}. */
     public static NkColor nborder_color(long struct) { return NkColor.create(struct + NkStyleToggle.BORDER_COLOR); }
-    /** Unsafe version of {@link #cursor_normal}. */
+    /** Unsafe version of {@link #cursor_normal() cursor_normal}. */
     public static NkStyleItem ncursor_normal(long struct) { return NkStyleItem.create(struct + NkStyleToggle.CURSOR_NORMAL); }
-    /** Unsafe version of {@link #cursor_hover}. */
+    /** Unsafe version of {@link #cursor_hover() cursor_hover}. */
     public static NkStyleItem ncursor_hover(long struct) { return NkStyleItem.create(struct + NkStyleToggle.CURSOR_HOVER); }
-    /** Unsafe version of {@link #text_normal}. */
+    /** Unsafe version of {@link #text_normal() text_normal}. */
     public static NkColor ntext_normal(long struct) { return NkColor.create(struct + NkStyleToggle.TEXT_NORMAL); }
-    /** Unsafe version of {@link #text_hover}. */
+    /** Unsafe version of {@link #text_hover() text_hover}. */
     public static NkColor ntext_hover(long struct) { return NkColor.create(struct + NkStyleToggle.TEXT_HOVER); }
-    /** Unsafe version of {@link #text_active}. */
+    /** Unsafe version of {@link #text_active() text_active}. */
     public static NkColor ntext_active(long struct) { return NkColor.create(struct + NkStyleToggle.TEXT_ACTIVE); }
-    /** Unsafe version of {@link #text_background}. */
+    /** Unsafe version of {@link #text_background() text_background}. */
     public static NkColor ntext_background(long struct) { return NkColor.create(struct + NkStyleToggle.TEXT_BACKGROUND); }
-    /** Unsafe version of {@link #text_alignment}. */
+    /** Unsafe version of {@link #text_alignment() text_alignment}. */
     public static int ntext_alignment(long struct) { return memGetInt(struct + NkStyleToggle.TEXT_ALIGNMENT); }
-    /** Unsafe version of {@link #padding}. */
+    /** Unsafe version of {@link #padding() padding}. */
     public static NkVec2 npadding(long struct) { return NkVec2.create(struct + NkStyleToggle.PADDING); }
-    /** Unsafe version of {@link #touch_padding}. */
+    /** Unsafe version of {@link #touch_padding() touch_padding}. */
     public static NkVec2 ntouch_padding(long struct) { return NkVec2.create(struct + NkStyleToggle.TOUCH_PADDING); }
-    /** Unsafe version of {@link #spacing}. */
+    /** Unsafe version of {@link #spacing() spacing}. */
     public static float nspacing(long struct) { return memGetFloat(struct + NkStyleToggle.SPACING); }
-    /** Unsafe version of {@link #border}. */
+    /** Unsafe version of {@link #border() border}. */
     public static float nborder(long struct) { return memGetFloat(struct + NkStyleToggle.BORDER); }
-    /** Unsafe version of {@link #color_factor}. */
+    /** Unsafe version of {@link #color_factor() color_factor}. */
     public static float ncolor_factor(long struct) { return memGetFloat(struct + NkStyleToggle.COLOR_FACTOR); }
-    /** Unsafe version of {@link #disabled_factor}. */
+    /** Unsafe version of {@link #disabled_factor() disabled_factor}. */
     public static float ndisabled_factor(long struct) { return memGetFloat(struct + NkStyleToggle.DISABLED_FACTOR); }
-    /** Unsafe version of {@link #userdata}. */
+    /** Unsafe version of {@link #userdata() userdata}. */
     public static NkHandle nuserdata(long struct) { return NkHandle.create(struct + NkStyleToggle.USERDATA); }
-    /** Unsafe version of {@link #draw_begin}. */
+    /** Unsafe version of {@link #draw_begin() draw_begin}. */
     public static @Nullable NkDrawBeginCallback ndraw_begin(long struct) { return NkDrawBeginCallback.createSafe(memGetAddress(struct + NkStyleToggle.DRAW_BEGIN)); }
-    /** Unsafe version of {@link #draw_end}. */
+    /** Unsafe version of {@link #draw_end() draw_end}. */
     public static @Nullable NkDrawEndCallback ndraw_end(long struct) { return NkDrawEndCallback.createSafe(memGetAddress(struct + NkStyleToggle.DRAW_END)); }
 
     /** Unsafe version of {@link #normal(NkStyleItem) normal}. */
@@ -521,10 +504,10 @@ public class NkStyleToggle extends Struct<NkStyleToggle> implements NativeResour
     public static void ndisabled_factor(long struct, float value) { memPutFloat(struct + NkStyleToggle.DISABLED_FACTOR, value); }
     /** Unsafe version of {@link #userdata(NkHandle) userdata}. */
     public static void nuserdata(long struct, NkHandle value) { memCopy(value.address(), struct + NkStyleToggle.USERDATA, NkHandle.SIZEOF); }
-    /** Unsafe version of {@link #draw_begin(NkDrawBeginCallbackI) draw_begin}. */
-    public static void ndraw_begin(long struct, @Nullable NkDrawBeginCallbackI value) { memPutAddress(struct + NkStyleToggle.DRAW_BEGIN, memAddressSafe(value)); }
-    /** Unsafe version of {@link #draw_end(NkDrawEndCallbackI) draw_end}. */
-    public static void ndraw_end(long struct, @Nullable NkDrawEndCallbackI value) { memPutAddress(struct + NkStyleToggle.DRAW_END, memAddressSafe(value)); }
+    /** Unsafe version of {@link #draw_begin(NkDrawBeginCallback) draw_begin}. */
+    public static void ndraw_begin(long struct, @Nullable NkDrawBeginCallback value) { memPutAddress(struct + NkStyleToggle.DRAW_BEGIN, memAddressSafe(value)); }
+    /** Unsafe version of {@link #draw_end(NkDrawEndCallback) draw_end}. */
+    public static void ndraw_end(long struct, @Nullable NkDrawEndCallback value) { memPutAddress(struct + NkStyleToggle.DRAW_END, memAddressSafe(value)); }
 
     // -----------------------------------
 
@@ -570,44 +553,31 @@ public class NkStyleToggle extends Struct<NkStyleToggle> implements NativeResour
         }
 
         /** @return a {@link NkStyleItem} view of the {@code normal} field. */
-        @NativeType("struct nk_style_item")
-        public NkStyleItem normal() { return NkStyleToggle.nnormal(address()); }
+        public @NativeType("struct nk_style_item") NkStyleItem normal() { return NkStyleToggle.nnormal(address()); }
         /** @return a {@link NkStyleItem} view of the {@code hover} field. */
-        @NativeType("struct nk_style_item")
-        public NkStyleItem hover() { return NkStyleToggle.nhover(address()); }
+        public @NativeType("struct nk_style_item") NkStyleItem hover() { return NkStyleToggle.nhover(address()); }
         /** @return a {@link NkStyleItem} view of the {@code active} field. */
-        @NativeType("struct nk_style_item")
-        public NkStyleItem active() { return NkStyleToggle.nactive(address()); }
+        public @NativeType("struct nk_style_item") NkStyleItem active() { return NkStyleToggle.nactive(address()); }
         /** @return a {@link NkColor} view of the {@code border_color} field. */
-        @NativeType("struct nk_color")
-        public NkColor border_color() { return NkStyleToggle.nborder_color(address()); }
+        public @NativeType("struct nk_color") NkColor border_color() { return NkStyleToggle.nborder_color(address()); }
         /** @return a {@link NkStyleItem} view of the {@code cursor_normal} field. */
-        @NativeType("struct nk_style_item")
-        public NkStyleItem cursor_normal() { return NkStyleToggle.ncursor_normal(address()); }
+        public @NativeType("struct nk_style_item") NkStyleItem cursor_normal() { return NkStyleToggle.ncursor_normal(address()); }
         /** @return a {@link NkStyleItem} view of the {@code cursor_hover} field. */
-        @NativeType("struct nk_style_item")
-        public NkStyleItem cursor_hover() { return NkStyleToggle.ncursor_hover(address()); }
+        public @NativeType("struct nk_style_item") NkStyleItem cursor_hover() { return NkStyleToggle.ncursor_hover(address()); }
         /** @return a {@link NkColor} view of the {@code text_normal} field. */
-        @NativeType("struct nk_color")
-        public NkColor text_normal() { return NkStyleToggle.ntext_normal(address()); }
+        public @NativeType("struct nk_color") NkColor text_normal() { return NkStyleToggle.ntext_normal(address()); }
         /** @return a {@link NkColor} view of the {@code text_hover} field. */
-        @NativeType("struct nk_color")
-        public NkColor text_hover() { return NkStyleToggle.ntext_hover(address()); }
+        public @NativeType("struct nk_color") NkColor text_hover() { return NkStyleToggle.ntext_hover(address()); }
         /** @return a {@link NkColor} view of the {@code text_active} field. */
-        @NativeType("struct nk_color")
-        public NkColor text_active() { return NkStyleToggle.ntext_active(address()); }
+        public @NativeType("struct nk_color") NkColor text_active() { return NkStyleToggle.ntext_active(address()); }
         /** @return a {@link NkColor} view of the {@code text_background} field. */
-        @NativeType("struct nk_color")
-        public NkColor text_background() { return NkStyleToggle.ntext_background(address()); }
+        public @NativeType("struct nk_color") NkColor text_background() { return NkStyleToggle.ntext_background(address()); }
         /** @return the value of the {@code text_alignment} field. */
-        @NativeType("nk_flags")
-        public int text_alignment() { return NkStyleToggle.ntext_alignment(address()); }
+        public @NativeType("nk_flags") int text_alignment() { return NkStyleToggle.ntext_alignment(address()); }
         /** @return a {@link NkVec2} view of the {@code padding} field. */
-        @NativeType("struct nk_vec2")
-        public NkVec2 padding() { return NkStyleToggle.npadding(address()); }
+        public @NativeType("struct nk_vec2") NkVec2 padding() { return NkStyleToggle.npadding(address()); }
         /** @return a {@link NkVec2} view of the {@code touch_padding} field. */
-        @NativeType("struct nk_vec2")
-        public NkVec2 touch_padding() { return NkStyleToggle.ntouch_padding(address()); }
+        public @NativeType("struct nk_vec2") NkVec2 touch_padding() { return NkStyleToggle.ntouch_padding(address()); }
         /** @return the value of the {@code spacing} field. */
         public float spacing() { return NkStyleToggle.nspacing(address()); }
         /** @return the value of the {@code border} field. */
@@ -617,14 +587,11 @@ public class NkStyleToggle extends Struct<NkStyleToggle> implements NativeResour
         /** @return the value of the {@code disabled_factor} field. */
         public float disabled_factor() { return NkStyleToggle.ndisabled_factor(address()); }
         /** @return a {@link NkHandle} view of the {@code userdata} field. */
-        @NativeType("nk_handle")
-        public NkHandle userdata() { return NkStyleToggle.nuserdata(address()); }
+        public @NativeType("nk_handle") NkHandle userdata() { return NkStyleToggle.nuserdata(address()); }
         /** @return the value of the {@code draw_begin} field. */
-        @NativeType("nk_draw_begin")
-        public @Nullable NkDrawBeginCallback draw_begin() { return NkStyleToggle.ndraw_begin(address()); }
+        public @Nullable @NativeType("nk_draw_begin") NkDrawBeginCallback draw_begin() { return NkStyleToggle.ndraw_begin(address()); }
         /** @return the value of the {@code draw_end} field. */
-        @NativeType("nk_draw_end")
-        public @Nullable NkDrawEndCallback draw_end() { return NkStyleToggle.ndraw_end(address()); }
+        public @Nullable @NativeType("nk_draw_end") NkDrawEndCallback draw_end() { return NkStyleToggle.ndraw_end(address()); }
 
         /** Copies the specified {@link NkStyleItem} to the {@code normal} field. */
         public NkStyleToggle.Buffer normal(@NativeType("struct nk_style_item") NkStyleItem value) { NkStyleToggle.nnormal(address(), value); return this; }
@@ -689,9 +656,9 @@ public class NkStyleToggle extends Struct<NkStyleToggle> implements NativeResour
         /** Passes the {@code userdata} field to the specified {@link java.util.function.Consumer Consumer}. */
         public NkStyleToggle.Buffer userdata(java.util.function.Consumer<NkHandle> consumer) { consumer.accept(userdata()); return this; }
         /** Sets the specified value to the {@code draw_begin} field. */
-        public NkStyleToggle.Buffer draw_begin(@Nullable @NativeType("nk_draw_begin") NkDrawBeginCallbackI value) { NkStyleToggle.ndraw_begin(address(), value); return this; }
+        public NkStyleToggle.Buffer draw_begin(@Nullable @NativeType("nk_draw_begin") NkDrawBeginCallback value) { NkStyleToggle.ndraw_begin(address(), value); return this; }
         /** Sets the specified value to the {@code draw_end} field. */
-        public NkStyleToggle.Buffer draw_end(@Nullable @NativeType("nk_draw_end") NkDrawEndCallbackI value) { NkStyleToggle.ndraw_end(address(), value); return this; }
+        public NkStyleToggle.Buffer draw_end(@Nullable @NativeType("nk_draw_end") NkDrawEndCallback value) { NkStyleToggle.ndraw_end(address(), value); return this; }
 
     }
 

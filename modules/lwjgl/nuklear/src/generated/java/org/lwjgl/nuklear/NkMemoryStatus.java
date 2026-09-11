@@ -13,7 +13,6 @@ import org.lwjgl.*;
 import org.lwjgl.system.*;
 
 import static org.lwjgl.system.MemoryUtil.*;
-import static org.lwjgl.system.MemoryStack.*;
 
 /**
  * <pre>{@code
@@ -45,7 +44,7 @@ public class NkMemoryStatus extends Struct<NkMemoryStatus> implements NativeReso
         CALLS;
 
     static {
-        Layout layout = __struct(
+        var layout = __struct(
             __member(POINTER_SIZE),
             __member(4),
             __member(POINTER_SIZE),
@@ -81,30 +80,25 @@ public class NkMemoryStatus extends Struct<NkMemoryStatus> implements NativeReso
      * <p>The created instance holds a strong reference to the container object.</p>
      */
     public NkMemoryStatus(ByteBuffer container) {
-        super(memAddress(container), __checkContainer(container, SIZEOF));
+        __checkContainer(container, SIZEOF);
+        super(memAddress(container), container);
     }
 
     @Override
     public int sizeof() { return SIZEOF; }
 
     /** @return a {@link ByteBuffer} view of the data pointed to by the {@code memory} field. */
-    @NativeType("void *")
-    public ByteBuffer memory() { return nmemory(address()); }
+    public @NativeType("void *") ByteBuffer memory() { return nmemory(address()); }
     /** @return the value of the {@code type} field. */
-    @NativeType("unsigned int")
-    public int type() { return ntype(address()); }
+    public @NativeType("unsigned int") int type() { return ntype(address()); }
     /** @return the value of the {@code size} field. */
-    @NativeType("nk_size")
-    public long size() { return nsize(address()); }
+    public @NativeType("nk_size") long size() { return nsize(address()); }
     /** @return the value of the {@code allocated} field. */
-    @NativeType("nk_size")
-    public long allocated() { return nallocated(address()); }
+    public @NativeType("nk_size") long allocated() { return nallocated(address()); }
     /** @return the value of the {@code needed} field. */
-    @NativeType("nk_size")
-    public long needed() { return nneeded(address()); }
+    public @NativeType("nk_size") long needed() { return nneeded(address()); }
     /** @return the value of the {@code calls} field. */
-    @NativeType("nk_size")
-    public long calls() { return ncalls(address()); }
+    public @NativeType("nk_size") long calls() { return ncalls(address()); }
 
     // -----------------------------------
 
@@ -120,7 +114,7 @@ public class NkMemoryStatus extends Struct<NkMemoryStatus> implements NativeReso
 
     /** Returns a new {@code NkMemoryStatus} instance allocated with {@link BufferUtils}. */
     public static NkMemoryStatus create() {
-        ByteBuffer container = BufferUtils.createByteBuffer(SIZEOF);
+        var container = BufferUtils.createByteBuffer(SIZEOF);
         return new NkMemoryStatus(memAddress(container), container);
     }
 
@@ -158,7 +152,7 @@ public class NkMemoryStatus extends Struct<NkMemoryStatus> implements NativeReso
      * @param capacity the buffer capacity
      */
     public static NkMemoryStatus.Buffer create(int capacity) {
-        ByteBuffer container = __create(capacity, SIZEOF);
+        var container = __create(capacity, SIZEOF);
         return new Buffer(memAddress(container), container, -1, 0, capacity, capacity);
     }
 
@@ -219,15 +213,15 @@ public class NkMemoryStatus extends Struct<NkMemoryStatus> implements NativeReso
 
     /** Unsafe version of {@link #memory() memory}. */
     public static ByteBuffer nmemory(long struct) { return memByteBuffer(memGetAddress(struct + NkMemoryStatus.MEMORY), (int)nsize(struct)); }
-    /** Unsafe version of {@link #type}. */
+    /** Unsafe version of {@link #type() type}. */
     public static int ntype(long struct) { return memGetInt(struct + NkMemoryStatus.TYPE); }
-    /** Unsafe version of {@link #size}. */
+    /** Unsafe version of {@link #size() size}. */
     public static long nsize(long struct) { return memGetAddress(struct + NkMemoryStatus.SIZE); }
-    /** Unsafe version of {@link #allocated}. */
+    /** Unsafe version of {@link #allocated() allocated}. */
     public static long nallocated(long struct) { return memGetAddress(struct + NkMemoryStatus.ALLOCATED); }
-    /** Unsafe version of {@link #needed}. */
+    /** Unsafe version of {@link #needed() needed}. */
     public static long nneeded(long struct) { return memGetAddress(struct + NkMemoryStatus.NEEDED); }
-    /** Unsafe version of {@link #calls}. */
+    /** Unsafe version of {@link #calls() calls}. */
     public static long ncalls(long struct) { return memGetAddress(struct + NkMemoryStatus.CALLS); }
 
     // -----------------------------------
@@ -274,23 +268,17 @@ public class NkMemoryStatus extends Struct<NkMemoryStatus> implements NativeReso
         }
 
         /** @return a {@link ByteBuffer} view of the data pointed to by the {@code memory} field. */
-        @NativeType("void *")
-        public ByteBuffer memory() { return NkMemoryStatus.nmemory(address()); }
+        public @NativeType("void *") ByteBuffer memory() { return NkMemoryStatus.nmemory(address()); }
         /** @return the value of the {@code type} field. */
-        @NativeType("unsigned int")
-        public int type() { return NkMemoryStatus.ntype(address()); }
+        public @NativeType("unsigned int") int type() { return NkMemoryStatus.ntype(address()); }
         /** @return the value of the {@code size} field. */
-        @NativeType("nk_size")
-        public long size() { return NkMemoryStatus.nsize(address()); }
+        public @NativeType("nk_size") long size() { return NkMemoryStatus.nsize(address()); }
         /** @return the value of the {@code allocated} field. */
-        @NativeType("nk_size")
-        public long allocated() { return NkMemoryStatus.nallocated(address()); }
+        public @NativeType("nk_size") long allocated() { return NkMemoryStatus.nallocated(address()); }
         /** @return the value of the {@code needed} field. */
-        @NativeType("nk_size")
-        public long needed() { return NkMemoryStatus.nneeded(address()); }
+        public @NativeType("nk_size") long needed() { return NkMemoryStatus.nneeded(address()); }
         /** @return the value of the {@code calls} field. */
-        @NativeType("nk_size")
-        public long calls() { return NkMemoryStatus.ncalls(address()); }
+        public @NativeType("nk_size") long calls() { return NkMemoryStatus.ncalls(address()); }
 
     }
 

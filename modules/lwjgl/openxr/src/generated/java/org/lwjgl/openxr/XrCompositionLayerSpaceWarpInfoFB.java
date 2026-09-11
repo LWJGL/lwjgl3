@@ -13,7 +13,6 @@ import org.lwjgl.*;
 import org.lwjgl.system.*;
 
 import static org.lwjgl.system.MemoryUtil.*;
-import static org.lwjgl.system.MemoryStack.*;
 
 /**
  * <pre><code>
@@ -55,7 +54,7 @@ public class XrCompositionLayerSpaceWarpInfoFB extends Struct<XrCompositionLayer
         XrSwapchainSubImage.createSafe(NULL);
         XrPosef.createSafe(NULL);
 
-        Layout layout = __struct(
+        var layout = __struct(
             __member(4),
             __member(POINTER_SIZE),
             __member(8),
@@ -99,21 +98,19 @@ public class XrCompositionLayerSpaceWarpInfoFB extends Struct<XrCompositionLayer
      * <p>The created instance holds a strong reference to the container object.</p>
      */
     public XrCompositionLayerSpaceWarpInfoFB(ByteBuffer container) {
-        super(memAddress(container), __checkContainer(container, SIZEOF));
+        __checkContainer(container, SIZEOF);
+        super(memAddress(container), container);
     }
 
     @Override
     public int sizeof() { return SIZEOF; }
 
     /** @return the value of the {@code type} field. */
-    @NativeType("XrStructureType")
-    public int type() { return ntype(address()); }
+    public @NativeType("XrStructureType") int type() { return ntype(address()); }
     /** @return the value of the {@code next} field. */
-    @NativeType("void const *")
-    public long next() { return nnext(address()); }
+    public @NativeType("void const *") long next() { return nnext(address()); }
     /** @return the value of the {@code layerFlags} field. */
-    @NativeType("XrCompositionLayerSpaceWarpInfoFlagsFB")
-    public long layerFlags() { return nlayerFlags(address()); }
+    public @NativeType("XrCompositionLayerSpaceWarpInfoFlagsFB") long layerFlags() { return nlayerFlags(address()); }
     /** @return a {@link XrSwapchainSubImage} view of the {@code motionVectorSubImage} field. */
     public XrSwapchainSubImage motionVectorSubImage() { return nmotionVectorSubImage(address()); }
     /** @return a {@link XrPosef} view of the {@code appSpaceDeltaPose} field. */
@@ -181,7 +178,6 @@ public class XrCompositionLayerSpaceWarpInfoFB extends Struct<XrCompositionLayer
         maxDepth(maxDepth);
         nearZ(nearZ);
         farZ(farZ);
-
         return this;
     }
 
@@ -211,7 +207,7 @@ public class XrCompositionLayerSpaceWarpInfoFB extends Struct<XrCompositionLayer
 
     /** Returns a new {@code XrCompositionLayerSpaceWarpInfoFB} instance allocated with {@link BufferUtils}. */
     public static XrCompositionLayerSpaceWarpInfoFB create() {
-        ByteBuffer container = BufferUtils.createByteBuffer(SIZEOF);
+        var container = BufferUtils.createByteBuffer(SIZEOF);
         return new XrCompositionLayerSpaceWarpInfoFB(memAddress(container), container);
     }
 
@@ -249,7 +245,7 @@ public class XrCompositionLayerSpaceWarpInfoFB extends Struct<XrCompositionLayer
      * @param capacity the buffer capacity
      */
     public static XrCompositionLayerSpaceWarpInfoFB.Buffer create(int capacity) {
-        ByteBuffer container = __create(capacity, SIZEOF);
+        var container = __create(capacity, SIZEOF);
         return new Buffer(memAddress(container), container, -1, 0, capacity, capacity);
     }
 
@@ -308,25 +304,25 @@ public class XrCompositionLayerSpaceWarpInfoFB extends Struct<XrCompositionLayer
 
     // -----------------------------------
 
-    /** Unsafe version of {@link #type}. */
+    /** Unsafe version of {@link #type() type}. */
     public static int ntype(long struct) { return memGetInt(struct + XrCompositionLayerSpaceWarpInfoFB.TYPE); }
-    /** Unsafe version of {@link #next}. */
+    /** Unsafe version of {@link #next() next}. */
     public static long nnext(long struct) { return memGetAddress(struct + XrCompositionLayerSpaceWarpInfoFB.NEXT); }
-    /** Unsafe version of {@link #layerFlags}. */
+    /** Unsafe version of {@link #layerFlags() layerFlags}. */
     public static long nlayerFlags(long struct) { return memGetLong(struct + XrCompositionLayerSpaceWarpInfoFB.LAYERFLAGS); }
-    /** Unsafe version of {@link #motionVectorSubImage}. */
+    /** Unsafe version of {@link #motionVectorSubImage() motionVectorSubImage}. */
     public static XrSwapchainSubImage nmotionVectorSubImage(long struct) { return XrSwapchainSubImage.create(struct + XrCompositionLayerSpaceWarpInfoFB.MOTIONVECTORSUBIMAGE); }
-    /** Unsafe version of {@link #appSpaceDeltaPose}. */
+    /** Unsafe version of {@link #appSpaceDeltaPose() appSpaceDeltaPose}. */
     public static XrPosef nappSpaceDeltaPose(long struct) { return XrPosef.create(struct + XrCompositionLayerSpaceWarpInfoFB.APPSPACEDELTAPOSE); }
-    /** Unsafe version of {@link #depthSubImage}. */
+    /** Unsafe version of {@link #depthSubImage() depthSubImage}. */
     public static XrSwapchainSubImage ndepthSubImage(long struct) { return XrSwapchainSubImage.create(struct + XrCompositionLayerSpaceWarpInfoFB.DEPTHSUBIMAGE); }
-    /** Unsafe version of {@link #minDepth}. */
+    /** Unsafe version of {@link #minDepth() minDepth}. */
     public static float nminDepth(long struct) { return memGetFloat(struct + XrCompositionLayerSpaceWarpInfoFB.MINDEPTH); }
-    /** Unsafe version of {@link #maxDepth}. */
+    /** Unsafe version of {@link #maxDepth() maxDepth}. */
     public static float nmaxDepth(long struct) { return memGetFloat(struct + XrCompositionLayerSpaceWarpInfoFB.MAXDEPTH); }
-    /** Unsafe version of {@link #nearZ}. */
+    /** Unsafe version of {@link #nearZ() nearZ}. */
     public static float nnearZ(long struct) { return memGetFloat(struct + XrCompositionLayerSpaceWarpInfoFB.NEARZ); }
-    /** Unsafe version of {@link #farZ}. */
+    /** Unsafe version of {@link #farZ() farZ}. */
     public static float nfarZ(long struct) { return memGetFloat(struct + XrCompositionLayerSpaceWarpInfoFB.FARZ); }
 
     /** Unsafe version of {@link #type(int) type}. */
@@ -404,14 +400,11 @@ public class XrCompositionLayerSpaceWarpInfoFB extends Struct<XrCompositionLayer
         }
 
         /** @return the value of the {@code type} field. */
-        @NativeType("XrStructureType")
-        public int type() { return XrCompositionLayerSpaceWarpInfoFB.ntype(address()); }
+        public @NativeType("XrStructureType") int type() { return XrCompositionLayerSpaceWarpInfoFB.ntype(address()); }
         /** @return the value of the {@code next} field. */
-        @NativeType("void const *")
-        public long next() { return XrCompositionLayerSpaceWarpInfoFB.nnext(address()); }
+        public @NativeType("void const *") long next() { return XrCompositionLayerSpaceWarpInfoFB.nnext(address()); }
         /** @return the value of the {@code layerFlags} field. */
-        @NativeType("XrCompositionLayerSpaceWarpInfoFlagsFB")
-        public long layerFlags() { return XrCompositionLayerSpaceWarpInfoFB.nlayerFlags(address()); }
+        public @NativeType("XrCompositionLayerSpaceWarpInfoFlagsFB") long layerFlags() { return XrCompositionLayerSpaceWarpInfoFB.nlayerFlags(address()); }
         /** @return a {@link XrSwapchainSubImage} view of the {@code motionVectorSubImage} field. */
         public XrSwapchainSubImage motionVectorSubImage() { return XrCompositionLayerSpaceWarpInfoFB.nmotionVectorSubImage(address()); }
         /** @return a {@link XrPosef} view of the {@code appSpaceDeltaPose} field. */

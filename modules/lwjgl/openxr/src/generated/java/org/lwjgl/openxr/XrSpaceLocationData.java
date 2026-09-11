@@ -13,7 +13,6 @@ import org.lwjgl.*;
 import org.lwjgl.system.*;
 
 import static org.lwjgl.system.MemoryUtil.*;
-import static org.lwjgl.system.MemoryStack.*;
 
 /**
  * <pre><code>
@@ -38,7 +37,7 @@ public class XrSpaceLocationData extends Struct<XrSpaceLocationData> implements 
     static {
         XrPosef.createSafe(NULL);
 
-        Layout layout = __struct(
+        var layout = __struct(
             __member(8),
             __member(XrPosef.SIZEOF, XrPosef.ALIGNOF)
         );
@@ -66,15 +65,15 @@ public class XrSpaceLocationData extends Struct<XrSpaceLocationData> implements 
      * <p>The created instance holds a strong reference to the container object.</p>
      */
     public XrSpaceLocationData(ByteBuffer container) {
-        super(memAddress(container), __checkContainer(container, SIZEOF));
+        __checkContainer(container, SIZEOF);
+        super(memAddress(container), container);
     }
 
     @Override
     public int sizeof() { return SIZEOF; }
 
     /** @return the value of the {@code locationFlags} field. */
-    @NativeType("XrSpaceLocationFlags")
-    public long locationFlags() { return nlocationFlags(address()); }
+    public @NativeType("XrSpaceLocationFlags") long locationFlags() { return nlocationFlags(address()); }
     /** @return a {@link XrPosef} view of the {@code pose} field. */
     public XrPosef pose() { return npose(address()); }
 
@@ -92,7 +91,7 @@ public class XrSpaceLocationData extends Struct<XrSpaceLocationData> implements 
 
     /** Returns a new {@code XrSpaceLocationData} instance allocated with {@link BufferUtils}. */
     public static XrSpaceLocationData create() {
-        ByteBuffer container = BufferUtils.createByteBuffer(SIZEOF);
+        var container = BufferUtils.createByteBuffer(SIZEOF);
         return new XrSpaceLocationData(memAddress(container), container);
     }
 
@@ -130,7 +129,7 @@ public class XrSpaceLocationData extends Struct<XrSpaceLocationData> implements 
      * @param capacity the buffer capacity
      */
     public static XrSpaceLocationData.Buffer create(int capacity) {
-        ByteBuffer container = __create(capacity, SIZEOF);
+        var container = __create(capacity, SIZEOF);
         return new Buffer(memAddress(container), container, -1, 0, capacity, capacity);
     }
 
@@ -189,9 +188,9 @@ public class XrSpaceLocationData extends Struct<XrSpaceLocationData> implements 
 
     // -----------------------------------
 
-    /** Unsafe version of {@link #locationFlags}. */
+    /** Unsafe version of {@link #locationFlags() locationFlags}. */
     public static long nlocationFlags(long struct) { return memGetLong(struct + XrSpaceLocationData.LOCATIONFLAGS); }
-    /** Unsafe version of {@link #pose}. */
+    /** Unsafe version of {@link #pose() pose}. */
     public static XrPosef npose(long struct) { return XrPosef.create(struct + XrSpaceLocationData.POSE); }
 
     // -----------------------------------
@@ -238,8 +237,7 @@ public class XrSpaceLocationData extends Struct<XrSpaceLocationData> implements 
         }
 
         /** @return the value of the {@code locationFlags} field. */
-        @NativeType("XrSpaceLocationFlags")
-        public long locationFlags() { return XrSpaceLocationData.nlocationFlags(address()); }
+        public @NativeType("XrSpaceLocationFlags") long locationFlags() { return XrSpaceLocationData.nlocationFlags(address()); }
         /** @return a {@link XrPosef} view of the {@code pose} field. */
         public XrPosef pose() { return XrSpaceLocationData.npose(address()); }
 

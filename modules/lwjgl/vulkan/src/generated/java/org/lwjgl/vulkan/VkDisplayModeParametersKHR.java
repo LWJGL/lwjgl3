@@ -13,7 +13,6 @@ import org.lwjgl.*;
 import org.lwjgl.system.*;
 
 import static org.lwjgl.system.MemoryUtil.*;
-import static org.lwjgl.system.MemoryStack.*;
 
 /**
  * <pre><code>
@@ -38,7 +37,7 @@ public class VkDisplayModeParametersKHR extends Struct<VkDisplayModeParametersKH
     static {
         VkExtent2D.createSafe(NULL);
 
-        Layout layout = __struct(
+        var layout = __struct(
             __member(VkExtent2D.SIZEOF, VkExtent2D.ALIGNOF),
             __member(4)
         );
@@ -66,7 +65,8 @@ public class VkDisplayModeParametersKHR extends Struct<VkDisplayModeParametersKH
      * <p>The created instance holds a strong reference to the container object.</p>
      */
     public VkDisplayModeParametersKHR(ByteBuffer container) {
-        super(memAddress(container), __checkContainer(container, SIZEOF));
+        __checkContainer(container, SIZEOF);
+        super(memAddress(container), container);
     }
 
     @Override
@@ -75,8 +75,7 @@ public class VkDisplayModeParametersKHR extends Struct<VkDisplayModeParametersKH
     /** @return a {@link VkExtent2D} view of the {@code visibleRegion} field. */
     public VkExtent2D visibleRegion() { return nvisibleRegion(address()); }
     /** @return the value of the {@code refreshRate} field. */
-    @NativeType("uint32_t")
-    public int refreshRate() { return nrefreshRate(address()); }
+    public @NativeType("uint32_t") int refreshRate() { return nrefreshRate(address()); }
 
     /** Copies the specified {@link VkExtent2D} to the {@code visibleRegion} field. */
     public VkDisplayModeParametersKHR visibleRegion(VkExtent2D value) { nvisibleRegion(address(), value); return this; }
@@ -92,7 +91,6 @@ public class VkDisplayModeParametersKHR extends Struct<VkDisplayModeParametersKH
     ) {
         visibleRegion(visibleRegion);
         refreshRate(refreshRate);
-
         return this;
     }
 
@@ -122,7 +120,7 @@ public class VkDisplayModeParametersKHR extends Struct<VkDisplayModeParametersKH
 
     /** Returns a new {@code VkDisplayModeParametersKHR} instance allocated with {@link BufferUtils}. */
     public static VkDisplayModeParametersKHR create() {
-        ByteBuffer container = BufferUtils.createByteBuffer(SIZEOF);
+        var container = BufferUtils.createByteBuffer(SIZEOF);
         return new VkDisplayModeParametersKHR(memAddress(container), container);
     }
 
@@ -160,7 +158,7 @@ public class VkDisplayModeParametersKHR extends Struct<VkDisplayModeParametersKH
      * @param capacity the buffer capacity
      */
     public static VkDisplayModeParametersKHR.Buffer create(int capacity) {
-        ByteBuffer container = __create(capacity, SIZEOF);
+        var container = __create(capacity, SIZEOF);
         return new Buffer(memAddress(container), container, -1, 0, capacity, capacity);
     }
 
@@ -219,9 +217,9 @@ public class VkDisplayModeParametersKHR extends Struct<VkDisplayModeParametersKH
 
     // -----------------------------------
 
-    /** Unsafe version of {@link #visibleRegion}. */
+    /** Unsafe version of {@link #visibleRegion() visibleRegion}. */
     public static VkExtent2D nvisibleRegion(long struct) { return VkExtent2D.create(struct + VkDisplayModeParametersKHR.VISIBLEREGION); }
-    /** Unsafe version of {@link #refreshRate}. */
+    /** Unsafe version of {@link #refreshRate() refreshRate}. */
     public static int nrefreshRate(long struct) { return memGetInt(struct + VkDisplayModeParametersKHR.REFRESHRATE); }
 
     /** Unsafe version of {@link #visibleRegion(VkExtent2D) visibleRegion}. */
@@ -275,8 +273,7 @@ public class VkDisplayModeParametersKHR extends Struct<VkDisplayModeParametersKH
         /** @return a {@link VkExtent2D} view of the {@code visibleRegion} field. */
         public VkExtent2D visibleRegion() { return VkDisplayModeParametersKHR.nvisibleRegion(address()); }
         /** @return the value of the {@code refreshRate} field. */
-        @NativeType("uint32_t")
-        public int refreshRate() { return VkDisplayModeParametersKHR.nrefreshRate(address()); }
+        public @NativeType("uint32_t") int refreshRate() { return VkDisplayModeParametersKHR.nrefreshRate(address()); }
 
         /** Copies the specified {@link VkExtent2D} to the {@code visibleRegion} field. */
         public VkDisplayModeParametersKHR.Buffer visibleRegion(VkExtent2D value) { VkDisplayModeParametersKHR.nvisibleRegion(address(), value); return this; }

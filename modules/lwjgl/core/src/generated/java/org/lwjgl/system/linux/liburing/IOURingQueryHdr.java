@@ -14,7 +14,6 @@ import org.lwjgl.system.*;
 
 import static org.lwjgl.system.Checks.*;
 import static org.lwjgl.system.MemoryUtil.*;
-import static org.lwjgl.system.MemoryStack.*;
 
 /**
  * <pre>{@code
@@ -46,7 +45,7 @@ public class IOURingQueryHdr extends Struct<IOURingQueryHdr> implements NativeRe
         __RESV;
 
     static {
-        Layout layout = __struct(
+        var layout = __struct(
             __member(8),
             __member(8),
             __member(4),
@@ -82,27 +81,23 @@ public class IOURingQueryHdr extends Struct<IOURingQueryHdr> implements NativeRe
      * <p>The created instance holds a strong reference to the container object.</p>
      */
     public IOURingQueryHdr(ByteBuffer container) {
-        super(memAddress(container), __checkContainer(container, SIZEOF));
+        __checkContainer(container, SIZEOF);
+        super(memAddress(container), container);
     }
 
     @Override
     public int sizeof() { return SIZEOF; }
 
     /** @return the value of the {@code next_entry} field. */
-    @NativeType("__u64")
-    public long next_entry() { return nnext_entry(address()); }
+    public @NativeType("__u64") long next_entry() { return nnext_entry(address()); }
     /** @return the value of the {@code query_data} field. */
-    @NativeType("__u64")
-    public long query_data() { return nquery_data(address()); }
+    public @NativeType("__u64") long query_data() { return nquery_data(address()); }
     /** @return the value of the {@code query_op} field. */
-    @NativeType("__u32")
-    public int query_op() { return nquery_op(address()); }
+    public @NativeType("__u32") int query_op() { return nquery_op(address()); }
     /** @return the value of the {@code size} field. */
-    @NativeType("__u32")
-    public int size() { return nsize(address()); }
+    public @NativeType("__u32") int size() { return nsize(address()); }
     /** @return the value of the {@code result} field. */
-    @NativeType("__s32")
-    public int result() { return nresult(address()); }
+    public @NativeType("__s32") int result() { return nresult(address()); }
 
     /** Sets the specified value to the {@code next_entry} field. */
     public IOURingQueryHdr next_entry(@NativeType("__u64") long value) { nnext_entry(address(), value); return this; }
@@ -128,7 +123,6 @@ public class IOURingQueryHdr extends Struct<IOURingQueryHdr> implements NativeRe
         query_op(query_op);
         size(size);
         result(result);
-
         return this;
     }
 
@@ -158,7 +152,7 @@ public class IOURingQueryHdr extends Struct<IOURingQueryHdr> implements NativeRe
 
     /** Returns a new {@code IOURingQueryHdr} instance allocated with {@link BufferUtils}. */
     public static IOURingQueryHdr create() {
-        ByteBuffer container = BufferUtils.createByteBuffer(SIZEOF);
+        var container = BufferUtils.createByteBuffer(SIZEOF);
         return new IOURingQueryHdr(memAddress(container), container);
     }
 
@@ -196,7 +190,7 @@ public class IOURingQueryHdr extends Struct<IOURingQueryHdr> implements NativeRe
      * @param capacity the buffer capacity
      */
     public static IOURingQueryHdr.Buffer create(int capacity) {
-        ByteBuffer container = __create(capacity, SIZEOF);
+        var container = __create(capacity, SIZEOF);
         return new Buffer(memAddress(container), container, -1, 0, capacity, capacity);
     }
 
@@ -255,20 +249,18 @@ public class IOURingQueryHdr extends Struct<IOURingQueryHdr> implements NativeRe
 
     // -----------------------------------
 
-    /** Unsafe version of {@link #next_entry}. */
+    /** Unsafe version of {@link #next_entry() next_entry}. */
     public static long nnext_entry(long struct) { return memGetLong(struct + IOURingQueryHdr.NEXT_ENTRY); }
-    /** Unsafe version of {@link #query_data}. */
+    /** Unsafe version of {@link #query_data() query_data}. */
     public static long nquery_data(long struct) { return memGetLong(struct + IOURingQueryHdr.QUERY_DATA); }
-    /** Unsafe version of {@link #query_op}. */
+    /** Unsafe version of {@link #query_op() query_op}. */
     public static int nquery_op(long struct) { return memGetInt(struct + IOURingQueryHdr.QUERY_OP); }
-    /** Unsafe version of {@link #size}. */
+    /** Unsafe version of {@link #size() size}. */
     public static int nsize(long struct) { return memGetInt(struct + IOURingQueryHdr.SIZE); }
-    /** Unsafe version of {@link #result}. */
+    /** Unsafe version of {@link #result() result}. */
     public static int nresult(long struct) { return memGetInt(struct + IOURingQueryHdr.RESULT); }
     static IntBuffer n__resv(long struct) { return memIntBuffer(struct + IOURingQueryHdr.__RESV, 3); }
-    static int n__resv(long struct, int index) {
-        return memGetInt(struct + IOURingQueryHdr.__RESV + check(index, 3) * 4);
-    }
+    static int n__resv(long struct, int index) { return memGetInt(struct + IOURingQueryHdr.__RESV + check(index, 3) * 4); }
 
     /** Unsafe version of {@link #next_entry(long) next_entry}. */
     public static void nnext_entry(long struct, long value) { memPutLong(struct + IOURingQueryHdr.NEXT_ENTRY, value); }
@@ -281,12 +273,12 @@ public class IOURingQueryHdr extends Struct<IOURingQueryHdr> implements NativeRe
     /** Unsafe version of {@link #result(int) result}. */
     public static void nresult(long struct, int value) { memPutInt(struct + IOURingQueryHdr.RESULT, value); }
     static void n__resv(long struct, IntBuffer value) {
-        if (CHECKS) { checkGT(value, 3); }
+        if (CHECKS) {
+            checkGT(value, 3);
+        }
         memCopy(memAddress(value), struct + IOURingQueryHdr.__RESV, value.remaining() * 4);
     }
-    static void n__resv(long struct, int index, int value) {
-        memPutInt(struct + IOURingQueryHdr.__RESV + check(index, 3) * 4, value);
-    }
+    static void n__resv(long struct, int index, int value) { memPutInt(struct + IOURingQueryHdr.__RESV + check(index, 3) * 4, value); }
 
     // -----------------------------------
 
@@ -332,20 +324,15 @@ public class IOURingQueryHdr extends Struct<IOURingQueryHdr> implements NativeRe
         }
 
         /** @return the value of the {@code next_entry} field. */
-        @NativeType("__u64")
-        public long next_entry() { return IOURingQueryHdr.nnext_entry(address()); }
+        public @NativeType("__u64") long next_entry() { return IOURingQueryHdr.nnext_entry(address()); }
         /** @return the value of the {@code query_data} field. */
-        @NativeType("__u64")
-        public long query_data() { return IOURingQueryHdr.nquery_data(address()); }
+        public @NativeType("__u64") long query_data() { return IOURingQueryHdr.nquery_data(address()); }
         /** @return the value of the {@code query_op} field. */
-        @NativeType("__u32")
-        public int query_op() { return IOURingQueryHdr.nquery_op(address()); }
+        public @NativeType("__u32") int query_op() { return IOURingQueryHdr.nquery_op(address()); }
         /** @return the value of the {@code size} field. */
-        @NativeType("__u32")
-        public int size() { return IOURingQueryHdr.nsize(address()); }
+        public @NativeType("__u32") int size() { return IOURingQueryHdr.nsize(address()); }
         /** @return the value of the {@code result} field. */
-        @NativeType("__s32")
-        public int result() { return IOURingQueryHdr.nresult(address()); }
+        public @NativeType("__s32") int result() { return IOURingQueryHdr.nresult(address()); }
 
         /** Sets the specified value to the {@code next_entry} field. */
         public IOURingQueryHdr.Buffer next_entry(@NativeType("__u64") long value) { IOURingQueryHdr.nnext_entry(address(), value); return this; }

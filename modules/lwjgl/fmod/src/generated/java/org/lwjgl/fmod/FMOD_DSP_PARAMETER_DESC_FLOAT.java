@@ -13,7 +13,6 @@ import org.lwjgl.*;
 import org.lwjgl.system.*;
 
 import static org.lwjgl.system.MemoryUtil.*;
-import static org.lwjgl.system.MemoryStack.*;
 
 /**
  * <pre><code>
@@ -42,7 +41,7 @@ public class FMOD_DSP_PARAMETER_DESC_FLOAT extends Struct<FMOD_DSP_PARAMETER_DES
     static {
         FMOD_DSP_PARAMETER_FLOAT_MAPPING.createSafe(NULL);
 
-        Layout layout = __struct(
+        var layout = __struct(
             __member(4),
             __member(4),
             __member(4),
@@ -74,7 +73,8 @@ public class FMOD_DSP_PARAMETER_DESC_FLOAT extends Struct<FMOD_DSP_PARAMETER_DES
      * <p>The created instance holds a strong reference to the container object.</p>
      */
     public FMOD_DSP_PARAMETER_DESC_FLOAT(ByteBuffer container) {
-        super(memAddress(container), __checkContainer(container, SIZEOF));
+        __checkContainer(container, SIZEOF);
+        super(memAddress(container), container);
     }
 
     @Override
@@ -111,7 +111,6 @@ public class FMOD_DSP_PARAMETER_DESC_FLOAT extends Struct<FMOD_DSP_PARAMETER_DES
         max(max);
         defaultval(defaultval);
         mapping(mapping);
-
         return this;
     }
 
@@ -141,7 +140,7 @@ public class FMOD_DSP_PARAMETER_DESC_FLOAT extends Struct<FMOD_DSP_PARAMETER_DES
 
     /** Returns a new {@code FMOD_DSP_PARAMETER_DESC_FLOAT} instance allocated with {@link BufferUtils}. */
     public static FMOD_DSP_PARAMETER_DESC_FLOAT create() {
-        ByteBuffer container = BufferUtils.createByteBuffer(SIZEOF);
+        var container = BufferUtils.createByteBuffer(SIZEOF);
         return new FMOD_DSP_PARAMETER_DESC_FLOAT(memAddress(container), container);
     }
 
@@ -179,7 +178,7 @@ public class FMOD_DSP_PARAMETER_DESC_FLOAT extends Struct<FMOD_DSP_PARAMETER_DES
      * @param capacity the buffer capacity
      */
     public static FMOD_DSP_PARAMETER_DESC_FLOAT.Buffer create(int capacity) {
-        ByteBuffer container = __create(capacity, SIZEOF);
+        var container = __create(capacity, SIZEOF);
         return new Buffer(memAddress(container), container, -1, 0, capacity, capacity);
     }
 
@@ -238,13 +237,13 @@ public class FMOD_DSP_PARAMETER_DESC_FLOAT extends Struct<FMOD_DSP_PARAMETER_DES
 
     // -----------------------------------
 
-    /** Unsafe version of {@link #min}. */
+    /** Unsafe version of {@link #min() min}. */
     public static float nmin(long struct) { return memGetFloat(struct + FMOD_DSP_PARAMETER_DESC_FLOAT.MIN); }
-    /** Unsafe version of {@link #max}. */
+    /** Unsafe version of {@link #max() max}. */
     public static float nmax(long struct) { return memGetFloat(struct + FMOD_DSP_PARAMETER_DESC_FLOAT.MAX); }
-    /** Unsafe version of {@link #defaultval}. */
+    /** Unsafe version of {@link #defaultval() defaultval}. */
     public static float ndefaultval(long struct) { return memGetFloat(struct + FMOD_DSP_PARAMETER_DESC_FLOAT.DEFAULTVAL); }
-    /** Unsafe version of {@link #mapping}. */
+    /** Unsafe version of {@link #mapping() mapping}. */
     public static FMOD_DSP_PARAMETER_FLOAT_MAPPING nmapping(long struct) { return FMOD_DSP_PARAMETER_FLOAT_MAPPING.create(struct + FMOD_DSP_PARAMETER_DESC_FLOAT.MAPPING); }
 
     /** Unsafe version of {@link #min(float) min}. */

@@ -7,13 +7,23 @@ package org.lwjgl.vulkan;
 
 import org.jspecify.annotations.*;
 
-import org.lwjgl.system.*;
+import java.lang.foreign.*;
 
-import static org.lwjgl.system.Checks.*;
-import static org.lwjgl.system.JNI.*;
+import org.lwjgl.system.*;
+import org.lwjgl.system.ffm.*;
+
 import static org.lwjgl.system.MemoryUtil.*;
+import static org.lwjgl.system.ffm.FFM.*;
 
 public class EXTCustomResolve {
+
+    public static final Binding $ = ffmGenerate(Binding.class, VK.LIBRARY_CONFIG);
+
+    @FFMFunctionAddress
+    @FFMPrefix("vk")
+    public interface Binding {
+        void CmdBeginCustomResolveEXT(MemorySegment __functionAddress, @FFMPointer long commandBuffer, @FFMNullable @FFMPointer long pBeginCustomResolveInfo);
+    }
 
     public static final int VK_EXT_CUSTOM_RESOLVE_SPEC_VERSION = 1;
 
@@ -42,15 +52,12 @@ public class EXTCustomResolve {
 
     /** {@code void vkCmdBeginCustomResolveEXT(VkCommandBuffer commandBuffer, VkBeginCustomResolveInfoEXT const * pBeginCustomResolveInfo)} */
     public static void nvkCmdBeginCustomResolveEXT(VkCommandBuffer commandBuffer, long pBeginCustomResolveInfo) {
-        long __functionAddress = commandBuffer.getCapabilities().vkCmdBeginCustomResolveEXT;
-        if (CHECKS) {
-            check(__functionAddress);
-        }
-        callPPV(commandBuffer.address(), pBeginCustomResolveInfo, __functionAddress);
+        var __functionAddress = commandBuffer.capabilities().vkCmdBeginCustomResolveEXT;
+        $.CmdBeginCustomResolveEXT(__functionAddress, commandBuffer.address(), pBeginCustomResolveInfo);
     }
 
     /** {@code void vkCmdBeginCustomResolveEXT(VkCommandBuffer commandBuffer, VkBeginCustomResolveInfoEXT const * pBeginCustomResolveInfo)} */
-    public static void vkCmdBeginCustomResolveEXT(VkCommandBuffer commandBuffer, @NativeType("VkBeginCustomResolveInfoEXT const *") @Nullable VkBeginCustomResolveInfoEXT pBeginCustomResolveInfo) {
+    public static void vkCmdBeginCustomResolveEXT(VkCommandBuffer commandBuffer, @Nullable @NativeType("VkBeginCustomResolveInfoEXT const *") VkBeginCustomResolveInfoEXT pBeginCustomResolveInfo) {
         nvkCmdBeginCustomResolveEXT(commandBuffer, memAddressSafe(pBeginCustomResolveInfo));
     }
 

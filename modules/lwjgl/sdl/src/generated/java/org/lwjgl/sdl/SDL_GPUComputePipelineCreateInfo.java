@@ -14,7 +14,6 @@ import org.lwjgl.system.*;
 
 import static org.lwjgl.system.Checks.*;
 import static org.lwjgl.system.MemoryUtil.*;
-import static org.lwjgl.system.MemoryStack.*;
 
 /**
  * <pre>{@code
@@ -61,7 +60,7 @@ public class SDL_GPUComputePipelineCreateInfo extends Struct<SDL_GPUComputePipel
         PROPS;
 
     static {
-        Layout layout = __struct(
+        var layout = __struct(
             __member(POINTER_SIZE),
             __member(POINTER_SIZE),
             __member(POINTER_SIZE),
@@ -113,57 +112,43 @@ public class SDL_GPUComputePipelineCreateInfo extends Struct<SDL_GPUComputePipel
      * <p>The created instance holds a strong reference to the container object.</p>
      */
     public SDL_GPUComputePipelineCreateInfo(ByteBuffer container) {
-        super(memAddress(container), __checkContainer(container, SIZEOF));
+        __checkContainer(container, SIZEOF);
+        super(memAddress(container), container);
     }
 
     @Override
     public int sizeof() { return SIZEOF; }
 
     /** @return the value of the {@code code_size} field. */
-    @NativeType("size_t")
-    public long code_size() { return ncode_size(address()); }
+    public @NativeType("size_t") long code_size() { return ncode_size(address()); }
     /** @return a {@link ByteBuffer} view of the data pointed to by the {@code code} field. */
-    @NativeType("Uint8 const *")
-    public ByteBuffer code() { return ncode(address()); }
+    public @NativeType("Uint8 const *") ByteBuffer code() { return ncode(address()); }
     /** @return a {@link ByteBuffer} view of the null-terminated string pointed to by the {@code entrypoint} field. */
-    @NativeType("char const *")
-    public ByteBuffer entrypoint() { return nentrypoint(address()); }
+    public @NativeType("char const *") ByteBuffer entrypoint() { return nentrypoint(address()); }
     /** @return the null-terminated string pointed to by the {@code entrypoint} field. */
-    @NativeType("char const *")
-    public String entrypointString() { return nentrypointString(address()); }
+    public @NativeType("char const *") String entrypointString() { return nentrypointString(address()); }
     /** @return the value of the {@code format} field. */
-    @NativeType("SDL_GPUShaderFormat")
-    public int format() { return nformat(address()); }
+    public @NativeType("SDL_GPUShaderFormat") int format() { return nformat(address()); }
     /** @return the value of the {@code num_samplers} field. */
-    @NativeType("Uint32")
-    public int num_samplers() { return nnum_samplers(address()); }
+    public @NativeType("Uint32") int num_samplers() { return nnum_samplers(address()); }
     /** @return the value of the {@code num_readonly_storage_textures} field. */
-    @NativeType("Uint32")
-    public int num_readonly_storage_textures() { return nnum_readonly_storage_textures(address()); }
+    public @NativeType("Uint32") int num_readonly_storage_textures() { return nnum_readonly_storage_textures(address()); }
     /** @return the value of the {@code num_readonly_storage_buffers} field. */
-    @NativeType("Uint32")
-    public int num_readonly_storage_buffers() { return nnum_readonly_storage_buffers(address()); }
+    public @NativeType("Uint32") int num_readonly_storage_buffers() { return nnum_readonly_storage_buffers(address()); }
     /** @return the value of the {@code num_readwrite_storage_textures} field. */
-    @NativeType("Uint32")
-    public int num_readwrite_storage_textures() { return nnum_readwrite_storage_textures(address()); }
+    public @NativeType("Uint32") int num_readwrite_storage_textures() { return nnum_readwrite_storage_textures(address()); }
     /** @return the value of the {@code num_readwrite_storage_buffers} field. */
-    @NativeType("Uint32")
-    public int num_readwrite_storage_buffers() { return nnum_readwrite_storage_buffers(address()); }
+    public @NativeType("Uint32") int num_readwrite_storage_buffers() { return nnum_readwrite_storage_buffers(address()); }
     /** @return the value of the {@code num_uniform_buffers} field. */
-    @NativeType("Uint32")
-    public int num_uniform_buffers() { return nnum_uniform_buffers(address()); }
+    public @NativeType("Uint32") int num_uniform_buffers() { return nnum_uniform_buffers(address()); }
     /** @return the value of the {@code threadcount_x} field. */
-    @NativeType("Uint32")
-    public int threadcount_x() { return nthreadcount_x(address()); }
+    public @NativeType("Uint32") int threadcount_x() { return nthreadcount_x(address()); }
     /** @return the value of the {@code threadcount_y} field. */
-    @NativeType("Uint32")
-    public int threadcount_y() { return nthreadcount_y(address()); }
+    public @NativeType("Uint32") int threadcount_y() { return nthreadcount_y(address()); }
     /** @return the value of the {@code threadcount_z} field. */
-    @NativeType("Uint32")
-    public int threadcount_z() { return nthreadcount_z(address()); }
+    public @NativeType("Uint32") int threadcount_z() { return nthreadcount_z(address()); }
     /** @return the value of the {@code props} field. */
-    @NativeType("SDL_PropertiesID")
-    public int props() { return nprops(address()); }
+    public @NativeType("SDL_PropertiesID") int props() { return nprops(address()); }
 
     /** Sets the address of the specified {@link ByteBuffer} to the {@code code} field. */
     public SDL_GPUComputePipelineCreateInfo code(@NativeType("Uint8 const *") ByteBuffer value) { ncode(address(), value); return this; }
@@ -221,7 +206,6 @@ public class SDL_GPUComputePipelineCreateInfo extends Struct<SDL_GPUComputePipel
         threadcount_y(threadcount_y);
         threadcount_z(threadcount_z);
         props(props);
-
         return this;
     }
 
@@ -251,7 +235,7 @@ public class SDL_GPUComputePipelineCreateInfo extends Struct<SDL_GPUComputePipel
 
     /** Returns a new {@code SDL_GPUComputePipelineCreateInfo} instance allocated with {@link BufferUtils}. */
     public static SDL_GPUComputePipelineCreateInfo create() {
-        ByteBuffer container = BufferUtils.createByteBuffer(SIZEOF);
+        var container = BufferUtils.createByteBuffer(SIZEOF);
         return new SDL_GPUComputePipelineCreateInfo(memAddress(container), container);
     }
 
@@ -289,7 +273,7 @@ public class SDL_GPUComputePipelineCreateInfo extends Struct<SDL_GPUComputePipel
      * @param capacity the buffer capacity
      */
     public static SDL_GPUComputePipelineCreateInfo.Buffer create(int capacity) {
-        ByteBuffer container = __create(capacity, SIZEOF);
+        var container = __create(capacity, SIZEOF);
         return new Buffer(memAddress(container), container, -1, 0, capacity, capacity);
     }
 
@@ -348,44 +332,49 @@ public class SDL_GPUComputePipelineCreateInfo extends Struct<SDL_GPUComputePipel
 
     // -----------------------------------
 
-    /** Unsafe version of {@link #code_size}. */
+    /** Unsafe version of {@link #code_size() code_size}. */
     public static long ncode_size(long struct) { return memGetAddress(struct + SDL_GPUComputePipelineCreateInfo.CODE_SIZE); }
     /** Unsafe version of {@link #code() code}. */
     public static ByteBuffer ncode(long struct) { return memByteBuffer(memGetAddress(struct + SDL_GPUComputePipelineCreateInfo.CODE), (int)ncode_size(struct)); }
-    /** Unsafe version of {@link #entrypoint}. */
+    /** Unsafe version of {@link #entrypoint() entrypoint}. */
     public static ByteBuffer nentrypoint(long struct) { return memByteBufferNT1(memGetAddress(struct + SDL_GPUComputePipelineCreateInfo.ENTRYPOINT)); }
-    /** Unsafe version of {@link #entrypointString}. */
+    /** Unsafe version of {@link #entrypointString() entrypointString}. */
     public static String nentrypointString(long struct) { return memUTF8(memGetAddress(struct + SDL_GPUComputePipelineCreateInfo.ENTRYPOINT)); }
-    /** Unsafe version of {@link #format}. */
+    /** Unsafe version of {@link #format() format}. */
     public static int nformat(long struct) { return memGetInt(struct + SDL_GPUComputePipelineCreateInfo.FORMAT); }
-    /** Unsafe version of {@link #num_samplers}. */
+    /** Unsafe version of {@link #num_samplers() num_samplers}. */
     public static int nnum_samplers(long struct) { return memGetInt(struct + SDL_GPUComputePipelineCreateInfo.NUM_SAMPLERS); }
-    /** Unsafe version of {@link #num_readonly_storage_textures}. */
+    /** Unsafe version of {@link #num_readonly_storage_textures() num_readonly_storage_textures}. */
     public static int nnum_readonly_storage_textures(long struct) { return memGetInt(struct + SDL_GPUComputePipelineCreateInfo.NUM_READONLY_STORAGE_TEXTURES); }
-    /** Unsafe version of {@link #num_readonly_storage_buffers}. */
+    /** Unsafe version of {@link #num_readonly_storage_buffers() num_readonly_storage_buffers}. */
     public static int nnum_readonly_storage_buffers(long struct) { return memGetInt(struct + SDL_GPUComputePipelineCreateInfo.NUM_READONLY_STORAGE_BUFFERS); }
-    /** Unsafe version of {@link #num_readwrite_storage_textures}. */
+    /** Unsafe version of {@link #num_readwrite_storage_textures() num_readwrite_storage_textures}. */
     public static int nnum_readwrite_storage_textures(long struct) { return memGetInt(struct + SDL_GPUComputePipelineCreateInfo.NUM_READWRITE_STORAGE_TEXTURES); }
-    /** Unsafe version of {@link #num_readwrite_storage_buffers}. */
+    /** Unsafe version of {@link #num_readwrite_storage_buffers() num_readwrite_storage_buffers}. */
     public static int nnum_readwrite_storage_buffers(long struct) { return memGetInt(struct + SDL_GPUComputePipelineCreateInfo.NUM_READWRITE_STORAGE_BUFFERS); }
-    /** Unsafe version of {@link #num_uniform_buffers}. */
+    /** Unsafe version of {@link #num_uniform_buffers() num_uniform_buffers}. */
     public static int nnum_uniform_buffers(long struct) { return memGetInt(struct + SDL_GPUComputePipelineCreateInfo.NUM_UNIFORM_BUFFERS); }
-    /** Unsafe version of {@link #threadcount_x}. */
+    /** Unsafe version of {@link #threadcount_x() threadcount_x}. */
     public static int nthreadcount_x(long struct) { return memGetInt(struct + SDL_GPUComputePipelineCreateInfo.THREADCOUNT_X); }
-    /** Unsafe version of {@link #threadcount_y}. */
+    /** Unsafe version of {@link #threadcount_y() threadcount_y}. */
     public static int nthreadcount_y(long struct) { return memGetInt(struct + SDL_GPUComputePipelineCreateInfo.THREADCOUNT_Y); }
-    /** Unsafe version of {@link #threadcount_z}. */
+    /** Unsafe version of {@link #threadcount_z() threadcount_z}. */
     public static int nthreadcount_z(long struct) { return memGetInt(struct + SDL_GPUComputePipelineCreateInfo.THREADCOUNT_Z); }
-    /** Unsafe version of {@link #props}. */
+    /** Unsafe version of {@link #props() props}. */
     public static int nprops(long struct) { return memGetInt(struct + SDL_GPUComputePipelineCreateInfo.PROPS); }
 
     /** Sets the specified value to the {@code code_size} field of the specified {@code struct}. */
     public static void ncode_size(long struct, long value) { memPutAddress(struct + SDL_GPUComputePipelineCreateInfo.CODE_SIZE, value); }
     /** Unsafe version of {@link #code(ByteBuffer) code}. */
-    public static void ncode(long struct, ByteBuffer value) { memPutAddress(struct + SDL_GPUComputePipelineCreateInfo.CODE, memAddress(value)); ncode_size(struct, value.remaining()); }
+    public static void ncode(long struct, ByteBuffer value) {
+        memPutAddress(struct + SDL_GPUComputePipelineCreateInfo.CODE, memAddress(value));
+        ncode_size(struct, value.remaining());
+    }
     /** Unsafe version of {@link #entrypoint(ByteBuffer) entrypoint}. */
     public static void nentrypoint(long struct, ByteBuffer value) {
-        if (CHECKS) { checkNT1(value); }
+        if (CHECKS) {
+            checkNT1(value);
+        }
         memPutAddress(struct + SDL_GPUComputePipelineCreateInfo.ENTRYPOINT, memAddress(value));
     }
     /** Unsafe version of {@link #format(int) format}. */
@@ -465,50 +454,35 @@ public class SDL_GPUComputePipelineCreateInfo extends Struct<SDL_GPUComputePipel
         }
 
         /** @return the value of the {@code code_size} field. */
-        @NativeType("size_t")
-        public long code_size() { return SDL_GPUComputePipelineCreateInfo.ncode_size(address()); }
+        public @NativeType("size_t") long code_size() { return SDL_GPUComputePipelineCreateInfo.ncode_size(address()); }
         /** @return a {@link ByteBuffer} view of the data pointed to by the {@code code} field. */
-        @NativeType("Uint8 const *")
-        public ByteBuffer code() { return SDL_GPUComputePipelineCreateInfo.ncode(address()); }
+        public @NativeType("Uint8 const *") ByteBuffer code() { return SDL_GPUComputePipelineCreateInfo.ncode(address()); }
         /** @return a {@link ByteBuffer} view of the null-terminated string pointed to by the {@code entrypoint} field. */
-        @NativeType("char const *")
-        public ByteBuffer entrypoint() { return SDL_GPUComputePipelineCreateInfo.nentrypoint(address()); }
+        public @NativeType("char const *") ByteBuffer entrypoint() { return SDL_GPUComputePipelineCreateInfo.nentrypoint(address()); }
         /** @return the null-terminated string pointed to by the {@code entrypoint} field. */
-        @NativeType("char const *")
-        public String entrypointString() { return SDL_GPUComputePipelineCreateInfo.nentrypointString(address()); }
+        public @NativeType("char const *") String entrypointString() { return SDL_GPUComputePipelineCreateInfo.nentrypointString(address()); }
         /** @return the value of the {@code format} field. */
-        @NativeType("SDL_GPUShaderFormat")
-        public int format() { return SDL_GPUComputePipelineCreateInfo.nformat(address()); }
+        public @NativeType("SDL_GPUShaderFormat") int format() { return SDL_GPUComputePipelineCreateInfo.nformat(address()); }
         /** @return the value of the {@code num_samplers} field. */
-        @NativeType("Uint32")
-        public int num_samplers() { return SDL_GPUComputePipelineCreateInfo.nnum_samplers(address()); }
+        public @NativeType("Uint32") int num_samplers() { return SDL_GPUComputePipelineCreateInfo.nnum_samplers(address()); }
         /** @return the value of the {@code num_readonly_storage_textures} field. */
-        @NativeType("Uint32")
-        public int num_readonly_storage_textures() { return SDL_GPUComputePipelineCreateInfo.nnum_readonly_storage_textures(address()); }
+        public @NativeType("Uint32") int num_readonly_storage_textures() { return SDL_GPUComputePipelineCreateInfo.nnum_readonly_storage_textures(address()); }
         /** @return the value of the {@code num_readonly_storage_buffers} field. */
-        @NativeType("Uint32")
-        public int num_readonly_storage_buffers() { return SDL_GPUComputePipelineCreateInfo.nnum_readonly_storage_buffers(address()); }
+        public @NativeType("Uint32") int num_readonly_storage_buffers() { return SDL_GPUComputePipelineCreateInfo.nnum_readonly_storage_buffers(address()); }
         /** @return the value of the {@code num_readwrite_storage_textures} field. */
-        @NativeType("Uint32")
-        public int num_readwrite_storage_textures() { return SDL_GPUComputePipelineCreateInfo.nnum_readwrite_storage_textures(address()); }
+        public @NativeType("Uint32") int num_readwrite_storage_textures() { return SDL_GPUComputePipelineCreateInfo.nnum_readwrite_storage_textures(address()); }
         /** @return the value of the {@code num_readwrite_storage_buffers} field. */
-        @NativeType("Uint32")
-        public int num_readwrite_storage_buffers() { return SDL_GPUComputePipelineCreateInfo.nnum_readwrite_storage_buffers(address()); }
+        public @NativeType("Uint32") int num_readwrite_storage_buffers() { return SDL_GPUComputePipelineCreateInfo.nnum_readwrite_storage_buffers(address()); }
         /** @return the value of the {@code num_uniform_buffers} field. */
-        @NativeType("Uint32")
-        public int num_uniform_buffers() { return SDL_GPUComputePipelineCreateInfo.nnum_uniform_buffers(address()); }
+        public @NativeType("Uint32") int num_uniform_buffers() { return SDL_GPUComputePipelineCreateInfo.nnum_uniform_buffers(address()); }
         /** @return the value of the {@code threadcount_x} field. */
-        @NativeType("Uint32")
-        public int threadcount_x() { return SDL_GPUComputePipelineCreateInfo.nthreadcount_x(address()); }
+        public @NativeType("Uint32") int threadcount_x() { return SDL_GPUComputePipelineCreateInfo.nthreadcount_x(address()); }
         /** @return the value of the {@code threadcount_y} field. */
-        @NativeType("Uint32")
-        public int threadcount_y() { return SDL_GPUComputePipelineCreateInfo.nthreadcount_y(address()); }
+        public @NativeType("Uint32") int threadcount_y() { return SDL_GPUComputePipelineCreateInfo.nthreadcount_y(address()); }
         /** @return the value of the {@code threadcount_z} field. */
-        @NativeType("Uint32")
-        public int threadcount_z() { return SDL_GPUComputePipelineCreateInfo.nthreadcount_z(address()); }
+        public @NativeType("Uint32") int threadcount_z() { return SDL_GPUComputePipelineCreateInfo.nthreadcount_z(address()); }
         /** @return the value of the {@code props} field. */
-        @NativeType("SDL_PropertiesID")
-        public int props() { return SDL_GPUComputePipelineCreateInfo.nprops(address()); }
+        public @NativeType("SDL_PropertiesID") int props() { return SDL_GPUComputePipelineCreateInfo.nprops(address()); }
 
         /** Sets the address of the specified {@link ByteBuffer} to the {@code code} field. */
         public SDL_GPUComputePipelineCreateInfo.Buffer code(@NativeType("Uint8 const *") ByteBuffer value) { SDL_GPUComputePipelineCreateInfo.ncode(address(), value); return this; }

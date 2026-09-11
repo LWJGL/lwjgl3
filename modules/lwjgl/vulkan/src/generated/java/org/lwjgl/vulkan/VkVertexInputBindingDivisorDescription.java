@@ -13,7 +13,6 @@ import org.lwjgl.*;
 import org.lwjgl.system.*;
 
 import static org.lwjgl.system.MemoryUtil.*;
-import static org.lwjgl.system.MemoryStack.*;
 
 /**
  * <pre>{@code
@@ -36,7 +35,7 @@ public class VkVertexInputBindingDivisorDescription extends Struct<VkVertexInput
         DIVISOR;
 
     static {
-        Layout layout = __struct(
+        var layout = __struct(
             __member(4),
             __member(4)
         );
@@ -64,18 +63,17 @@ public class VkVertexInputBindingDivisorDescription extends Struct<VkVertexInput
      * <p>The created instance holds a strong reference to the container object.</p>
      */
     public VkVertexInputBindingDivisorDescription(ByteBuffer container) {
-        super(memAddress(container), __checkContainer(container, SIZEOF));
+        __checkContainer(container, SIZEOF);
+        super(memAddress(container), container);
     }
 
     @Override
     public int sizeof() { return SIZEOF; }
 
     /** @return the value of the {@code binding} field. */
-    @NativeType("uint32_t")
-    public int binding() { return nbinding(address()); }
+    public @NativeType("uint32_t") int binding() { return nbinding(address()); }
     /** @return the value of the {@code divisor} field. */
-    @NativeType("uint32_t")
-    public int divisor() { return ndivisor(address()); }
+    public @NativeType("uint32_t") int divisor() { return ndivisor(address()); }
 
     /** Sets the specified value to the {@code binding} field. */
     public VkVertexInputBindingDivisorDescription binding(@NativeType("uint32_t") int value) { nbinding(address(), value); return this; }
@@ -89,7 +87,6 @@ public class VkVertexInputBindingDivisorDescription extends Struct<VkVertexInput
     ) {
         binding(binding);
         divisor(divisor);
-
         return this;
     }
 
@@ -119,7 +116,7 @@ public class VkVertexInputBindingDivisorDescription extends Struct<VkVertexInput
 
     /** Returns a new {@code VkVertexInputBindingDivisorDescription} instance allocated with {@link BufferUtils}. */
     public static VkVertexInputBindingDivisorDescription create() {
-        ByteBuffer container = BufferUtils.createByteBuffer(SIZEOF);
+        var container = BufferUtils.createByteBuffer(SIZEOF);
         return new VkVertexInputBindingDivisorDescription(memAddress(container), container);
     }
 
@@ -157,7 +154,7 @@ public class VkVertexInputBindingDivisorDescription extends Struct<VkVertexInput
      * @param capacity the buffer capacity
      */
     public static VkVertexInputBindingDivisorDescription.Buffer create(int capacity) {
-        ByteBuffer container = __create(capacity, SIZEOF);
+        var container = __create(capacity, SIZEOF);
         return new Buffer(memAddress(container), container, -1, 0, capacity, capacity);
     }
 
@@ -216,9 +213,9 @@ public class VkVertexInputBindingDivisorDescription extends Struct<VkVertexInput
 
     // -----------------------------------
 
-    /** Unsafe version of {@link #binding}. */
+    /** Unsafe version of {@link #binding() binding}. */
     public static int nbinding(long struct) { return memGetInt(struct + VkVertexInputBindingDivisorDescription.BINDING); }
-    /** Unsafe version of {@link #divisor}. */
+    /** Unsafe version of {@link #divisor() divisor}. */
     public static int ndivisor(long struct) { return memGetInt(struct + VkVertexInputBindingDivisorDescription.DIVISOR); }
 
     /** Unsafe version of {@link #binding(int) binding}. */
@@ -270,11 +267,9 @@ public class VkVertexInputBindingDivisorDescription extends Struct<VkVertexInput
         }
 
         /** @return the value of the {@code binding} field. */
-        @NativeType("uint32_t")
-        public int binding() { return VkVertexInputBindingDivisorDescription.nbinding(address()); }
+        public @NativeType("uint32_t") int binding() { return VkVertexInputBindingDivisorDescription.nbinding(address()); }
         /** @return the value of the {@code divisor} field. */
-        @NativeType("uint32_t")
-        public int divisor() { return VkVertexInputBindingDivisorDescription.ndivisor(address()); }
+        public @NativeType("uint32_t") int divisor() { return VkVertexInputBindingDivisorDescription.ndivisor(address()); }
 
         /** Sets the specified value to the {@code binding} field. */
         public VkVertexInputBindingDivisorDescription.Buffer binding(@NativeType("uint32_t") int value) { VkVertexInputBindingDivisorDescription.nbinding(address(), value); return this; }

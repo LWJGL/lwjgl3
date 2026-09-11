@@ -13,7 +13,6 @@ import org.lwjgl.*;
 import org.lwjgl.system.*;
 
 import static org.lwjgl.system.MemoryUtil.*;
-import static org.lwjgl.system.MemoryStack.*;
 
 /**
  * <pre><code>
@@ -40,7 +39,7 @@ public class XrRoomMeshFaceMETA extends Struct<XrRoomMeshFaceMETA> implements Na
     static {
         XrUuid.createSafe(NULL);
 
-        Layout layout = __struct(
+        var layout = __struct(
             __member(XrUuid.SIZEOF, XrUuid.ALIGNOF),
             __member(XrUuid.SIZEOF, XrUuid.ALIGNOF),
             __member(4)
@@ -70,7 +69,8 @@ public class XrRoomMeshFaceMETA extends Struct<XrRoomMeshFaceMETA> implements Na
      * <p>The created instance holds a strong reference to the container object.</p>
      */
     public XrRoomMeshFaceMETA(ByteBuffer container) {
-        super(memAddress(container), __checkContainer(container, SIZEOF));
+        __checkContainer(container, SIZEOF);
+        super(memAddress(container), container);
     }
 
     @Override
@@ -81,8 +81,7 @@ public class XrRoomMeshFaceMETA extends Struct<XrRoomMeshFaceMETA> implements Na
     /** @return a {@link XrUuid} view of the {@code parentUuid} field. */
     public XrUuid parentUuid() { return nparentUuid(address()); }
     /** @return the value of the {@code semanticLabel} field. */
-    @NativeType("XrSemanticLabelMETA")
-    public int semanticLabel() { return nsemanticLabel(address()); }
+    public @NativeType("XrSemanticLabelMETA") int semanticLabel() { return nsemanticLabel(address()); }
 
     /** Copies the specified {@link XrUuid} to the {@code uuid} field. */
     public XrRoomMeshFaceMETA uuid(XrUuid value) { nuuid(address(), value); return this; }
@@ -104,7 +103,6 @@ public class XrRoomMeshFaceMETA extends Struct<XrRoomMeshFaceMETA> implements Na
         uuid(uuid);
         parentUuid(parentUuid);
         semanticLabel(semanticLabel);
-
         return this;
     }
 
@@ -134,7 +132,7 @@ public class XrRoomMeshFaceMETA extends Struct<XrRoomMeshFaceMETA> implements Na
 
     /** Returns a new {@code XrRoomMeshFaceMETA} instance allocated with {@link BufferUtils}. */
     public static XrRoomMeshFaceMETA create() {
-        ByteBuffer container = BufferUtils.createByteBuffer(SIZEOF);
+        var container = BufferUtils.createByteBuffer(SIZEOF);
         return new XrRoomMeshFaceMETA(memAddress(container), container);
     }
 
@@ -172,7 +170,7 @@ public class XrRoomMeshFaceMETA extends Struct<XrRoomMeshFaceMETA> implements Na
      * @param capacity the buffer capacity
      */
     public static XrRoomMeshFaceMETA.Buffer create(int capacity) {
-        ByteBuffer container = __create(capacity, SIZEOF);
+        var container = __create(capacity, SIZEOF);
         return new Buffer(memAddress(container), container, -1, 0, capacity, capacity);
     }
 
@@ -231,11 +229,11 @@ public class XrRoomMeshFaceMETA extends Struct<XrRoomMeshFaceMETA> implements Na
 
     // -----------------------------------
 
-    /** Unsafe version of {@link #uuid}. */
+    /** Unsafe version of {@link #uuid() uuid}. */
     public static XrUuid nuuid(long struct) { return XrUuid.create(struct + XrRoomMeshFaceMETA.UUID); }
-    /** Unsafe version of {@link #parentUuid}. */
+    /** Unsafe version of {@link #parentUuid() parentUuid}. */
     public static XrUuid nparentUuid(long struct) { return XrUuid.create(struct + XrRoomMeshFaceMETA.PARENTUUID); }
-    /** Unsafe version of {@link #semanticLabel}. */
+    /** Unsafe version of {@link #semanticLabel() semanticLabel}. */
     public static int nsemanticLabel(long struct) { return memGetInt(struct + XrRoomMeshFaceMETA.SEMANTICLABEL); }
 
     /** Unsafe version of {@link #uuid(XrUuid) uuid}. */
@@ -293,8 +291,7 @@ public class XrRoomMeshFaceMETA extends Struct<XrRoomMeshFaceMETA> implements Na
         /** @return a {@link XrUuid} view of the {@code parentUuid} field. */
         public XrUuid parentUuid() { return XrRoomMeshFaceMETA.nparentUuid(address()); }
         /** @return the value of the {@code semanticLabel} field. */
-        @NativeType("XrSemanticLabelMETA")
-        public int semanticLabel() { return XrRoomMeshFaceMETA.nsemanticLabel(address()); }
+        public @NativeType("XrSemanticLabelMETA") int semanticLabel() { return XrRoomMeshFaceMETA.nsemanticLabel(address()); }
 
         /** Copies the specified {@link XrUuid} to the {@code uuid} field. */
         public XrRoomMeshFaceMETA.Buffer uuid(XrUuid value) { XrRoomMeshFaceMETA.nuuid(address(), value); return this; }

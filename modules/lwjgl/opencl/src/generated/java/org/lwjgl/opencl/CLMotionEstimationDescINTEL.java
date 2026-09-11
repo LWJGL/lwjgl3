@@ -13,7 +13,6 @@ import org.lwjgl.*;
 import org.lwjgl.system.*;
 
 import static org.lwjgl.system.MemoryUtil.*;
-import static org.lwjgl.system.MemoryStack.*;
 
 /**
  * <pre>{@code
@@ -41,7 +40,7 @@ public class CLMotionEstimationDescINTEL extends Struct<CLMotionEstimationDescIN
         SEARCH_PATH_TYPE;
 
     static {
-        Layout layout = __struct(
+        var layout = __struct(
             __member(4),
             __member(4),
             __member(4),
@@ -73,24 +72,21 @@ public class CLMotionEstimationDescINTEL extends Struct<CLMotionEstimationDescIN
      * <p>The created instance holds a strong reference to the container object.</p>
      */
     public CLMotionEstimationDescINTEL(ByteBuffer container) {
-        super(memAddress(container), __checkContainer(container, SIZEOF));
+        __checkContainer(container, SIZEOF);
+        super(memAddress(container), container);
     }
 
     @Override
     public int sizeof() { return SIZEOF; }
 
     /** @return the value of the {@code mb_block_type} field. */
-    @NativeType("cl_uint")
-    public int mb_block_type() { return nmb_block_type(address()); }
+    public @NativeType("cl_uint") int mb_block_type() { return nmb_block_type(address()); }
     /** @return the value of the {@code subpixel_mode} field. */
-    @NativeType("cl_uint")
-    public int subpixel_mode() { return nsubpixel_mode(address()); }
+    public @NativeType("cl_uint") int subpixel_mode() { return nsubpixel_mode(address()); }
     /** @return the value of the {@code sad_adjust_mode} field. */
-    @NativeType("cl_uint")
-    public int sad_adjust_mode() { return nsad_adjust_mode(address()); }
+    public @NativeType("cl_uint") int sad_adjust_mode() { return nsad_adjust_mode(address()); }
     /** @return the value of the {@code search_path_type} field. */
-    @NativeType("cl_uint")
-    public int search_path_type() { return nsearch_path_type(address()); }
+    public @NativeType("cl_uint") int search_path_type() { return nsearch_path_type(address()); }
 
     /** Sets the specified value to the {@code mb_block_type} field. */
     public CLMotionEstimationDescINTEL mb_block_type(@NativeType("cl_uint") int value) { nmb_block_type(address(), value); return this; }
@@ -112,7 +108,6 @@ public class CLMotionEstimationDescINTEL extends Struct<CLMotionEstimationDescIN
         subpixel_mode(subpixel_mode);
         sad_adjust_mode(sad_adjust_mode);
         search_path_type(search_path_type);
-
         return this;
     }
 
@@ -142,7 +137,7 @@ public class CLMotionEstimationDescINTEL extends Struct<CLMotionEstimationDescIN
 
     /** Returns a new {@code CLMotionEstimationDescINTEL} instance allocated with {@link BufferUtils}. */
     public static CLMotionEstimationDescINTEL create() {
-        ByteBuffer container = BufferUtils.createByteBuffer(SIZEOF);
+        var container = BufferUtils.createByteBuffer(SIZEOF);
         return new CLMotionEstimationDescINTEL(memAddress(container), container);
     }
 
@@ -180,7 +175,7 @@ public class CLMotionEstimationDescINTEL extends Struct<CLMotionEstimationDescIN
      * @param capacity the buffer capacity
      */
     public static CLMotionEstimationDescINTEL.Buffer create(int capacity) {
-        ByteBuffer container = __create(capacity, SIZEOF);
+        var container = __create(capacity, SIZEOF);
         return new Buffer(memAddress(container), container, -1, 0, capacity, capacity);
     }
 
@@ -239,13 +234,13 @@ public class CLMotionEstimationDescINTEL extends Struct<CLMotionEstimationDescIN
 
     // -----------------------------------
 
-    /** Unsafe version of {@link #mb_block_type}. */
+    /** Unsafe version of {@link #mb_block_type() mb_block_type}. */
     public static int nmb_block_type(long struct) { return memGetInt(struct + CLMotionEstimationDescINTEL.MB_BLOCK_TYPE); }
-    /** Unsafe version of {@link #subpixel_mode}. */
+    /** Unsafe version of {@link #subpixel_mode() subpixel_mode}. */
     public static int nsubpixel_mode(long struct) { return memGetInt(struct + CLMotionEstimationDescINTEL.SUBPIXEL_MODE); }
-    /** Unsafe version of {@link #sad_adjust_mode}. */
+    /** Unsafe version of {@link #sad_adjust_mode() sad_adjust_mode}. */
     public static int nsad_adjust_mode(long struct) { return memGetInt(struct + CLMotionEstimationDescINTEL.SAD_ADJUST_MODE); }
-    /** Unsafe version of {@link #search_path_type}. */
+    /** Unsafe version of {@link #search_path_type() search_path_type}. */
     public static int nsearch_path_type(long struct) { return memGetInt(struct + CLMotionEstimationDescINTEL.SEARCH_PATH_TYPE); }
 
     /** Unsafe version of {@link #mb_block_type(int) mb_block_type}. */
@@ -301,17 +296,13 @@ public class CLMotionEstimationDescINTEL extends Struct<CLMotionEstimationDescIN
         }
 
         /** @return the value of the {@code mb_block_type} field. */
-        @NativeType("cl_uint")
-        public int mb_block_type() { return CLMotionEstimationDescINTEL.nmb_block_type(address()); }
+        public @NativeType("cl_uint") int mb_block_type() { return CLMotionEstimationDescINTEL.nmb_block_type(address()); }
         /** @return the value of the {@code subpixel_mode} field. */
-        @NativeType("cl_uint")
-        public int subpixel_mode() { return CLMotionEstimationDescINTEL.nsubpixel_mode(address()); }
+        public @NativeType("cl_uint") int subpixel_mode() { return CLMotionEstimationDescINTEL.nsubpixel_mode(address()); }
         /** @return the value of the {@code sad_adjust_mode} field. */
-        @NativeType("cl_uint")
-        public int sad_adjust_mode() { return CLMotionEstimationDescINTEL.nsad_adjust_mode(address()); }
+        public @NativeType("cl_uint") int sad_adjust_mode() { return CLMotionEstimationDescINTEL.nsad_adjust_mode(address()); }
         /** @return the value of the {@code search_path_type} field. */
-        @NativeType("cl_uint")
-        public int search_path_type() { return CLMotionEstimationDescINTEL.nsearch_path_type(address()); }
+        public @NativeType("cl_uint") int search_path_type() { return CLMotionEstimationDescINTEL.nsearch_path_type(address()); }
 
         /** Sets the specified value to the {@code mb_block_type} field. */
         public CLMotionEstimationDescINTEL.Buffer mb_block_type(@NativeType("cl_uint") int value) { CLMotionEstimationDescINTEL.nmb_block_type(address(), value); return this; }

@@ -22,7 +22,7 @@ import static org.lwjgl.system.MemoryUtil.*;
  * }</code></pre>
  */
 @NativeType("struct nk_config_stack_flags")
-class NkConfigStackFlags extends Struct<NkConfigStackFlags> {
+public class NkConfigStackFlags extends Struct<NkConfigStackFlags> {
 
     /** The struct size in bytes. */
     public static final int SIZEOF;
@@ -38,7 +38,7 @@ class NkConfigStackFlags extends Struct<NkConfigStackFlags> {
     static {
         NkConfigStackFlagsElement.createSafe(NULL);
 
-        Layout layout = __struct(
+        var layout = __struct(
             __member(4),
             __array(NkConfigStackFlagsElement.SIZEOF, NkConfigStackFlagsElement.ALIGNOF, 32)
         );
@@ -65,8 +65,9 @@ class NkConfigStackFlags extends Struct<NkConfigStackFlags> {
      *
      * <p>The created instance holds a strong reference to the container object.</p>
      */
-    NkConfigStackFlags(ByteBuffer container) {
-        super(memAddress(container), __checkContainer(container, SIZEOF));
+    public NkConfigStackFlags(ByteBuffer container) {
+        __checkContainer(container, SIZEOF);
+        super(memAddress(container), container);
     }
 
     @Override
@@ -75,11 +76,9 @@ class NkConfigStackFlags extends Struct<NkConfigStackFlags> {
     /** @return the value of the {@code head} field. */
     public int head() { return nhead(address()); }
     /** @return a {@link NkConfigStackFlagsElement}.Buffer view of the {@code elements} field. */
-    @NativeType("struct nk_config_stack_flags_element[32]")
-    public NkConfigStackFlagsElement.Buffer elements() { return nelements(address()); }
+    public @NativeType("struct nk_config_stack_flags_element[32]") NkConfigStackFlagsElement.Buffer elements() { return nelements(address()); }
     /** @return a {@link NkConfigStackFlagsElement} view of the struct at the specified index of the {@code elements} field. */
-    @NativeType("struct nk_config_stack_flags_element")
-    public NkConfigStackFlagsElement elements(int index) { return nelements(address(), index); }
+    public @NativeType("struct nk_config_stack_flags_element") NkConfigStackFlagsElement elements(int index) { return nelements(address(), index); }
 
     // -----------------------------------
 
@@ -110,14 +109,12 @@ class NkConfigStackFlags extends Struct<NkConfigStackFlags> {
 
     // -----------------------------------
 
-    /** Unsafe version of {@link #head}. */
+    /** Unsafe version of {@link #head() head}. */
     public static int nhead(long struct) { return memGetInt(struct + NkConfigStackFlags.HEAD); }
-    /** Unsafe version of {@link #elements}. */
+    /** Unsafe version of {@link #elements() elements}. */
     public static NkConfigStackFlagsElement.Buffer nelements(long struct) { return NkConfigStackFlagsElement.create(struct + NkConfigStackFlags.ELEMENTS, 32); }
     /** Unsafe version of {@link #elements(int) elements}. */
-    public static NkConfigStackFlagsElement nelements(long struct, int index) {
-        return NkConfigStackFlagsElement.create(struct + NkConfigStackFlags.ELEMENTS + check(index, 32) * NkConfigStackFlagsElement.SIZEOF);
-    }
+    public static NkConfigStackFlagsElement nelements(long struct, int index) { return NkConfigStackFlagsElement.create(struct + NkConfigStackFlags.ELEMENTS + check(index, 32) * NkConfigStackFlagsElement.SIZEOF); }
 
     // -----------------------------------
 
@@ -165,11 +162,9 @@ class NkConfigStackFlags extends Struct<NkConfigStackFlags> {
         /** @return the value of the {@code head} field. */
         public int head() { return NkConfigStackFlags.nhead(address()); }
         /** @return a {@link NkConfigStackFlagsElement}.Buffer view of the {@code elements} field. */
-        @NativeType("struct nk_config_stack_flags_element[32]")
-        public NkConfigStackFlagsElement.Buffer elements() { return NkConfigStackFlags.nelements(address()); }
+        public @NativeType("struct nk_config_stack_flags_element[32]") NkConfigStackFlagsElement.Buffer elements() { return NkConfigStackFlags.nelements(address()); }
         /** @return a {@link NkConfigStackFlagsElement} view of the struct at the specified index of the {@code elements} field. */
-        @NativeType("struct nk_config_stack_flags_element")
-        public NkConfigStackFlagsElement elements(int index) { return NkConfigStackFlags.nelements(address(), index); }
+        public @NativeType("struct nk_config_stack_flags_element") NkConfigStackFlagsElement elements(int index) { return NkConfigStackFlags.nelements(address(), index); }
 
     }
 

@@ -8,41 +8,31 @@ package org.lwjgl.llvm;
 import org.jspecify.annotations.*;
 
 import org.lwjgl.system.*;
+import org.lwjgl.system.ffm.*;
 
 import static org.lwjgl.system.MemoryUtil.*;
+import static org.lwjgl.system.ffm.FFM.*;
 
 /** Callback function: {@link #invoke (* anonymous)} */
-public abstract class LLVMFatalErrorHandler extends Callback implements LLVMFatalErrorHandlerI {
+@FunctionalInterface
+@NativeType("void (*) (char const *)")
+public interface LLVMFatalErrorHandler extends Callback {
 
-    /**
-     * Creates a {@code LLVMFatalErrorHandler} instance from the specified function pointer.
-     *
-     * @return the new {@code LLVMFatalErrorHandler}
-     */
-    public static LLVMFatalErrorHandler create(long functionPointer) { return create(Callback.get(functionPointer), functionPointer); }
+    UpcallBinder<LLVMFatalErrorHandler> $ = ffmUpcall(LLVMFatalErrorHandler.class, LLVMCore.LazyInit.BINDER_CONFIG);
+
+    @Override
+    default UpcallBinder<LLVMFatalErrorHandler> binder() { return $; }
+
+    /** Creates a {@code LLVMFatalErrorHandler} instance from the specified function pointer. */
+    static LLVMFatalErrorHandler create(long functionPointer) { return $.container(Upcalls.get(functionPointer), functionPointer); }
 
     /** Like {@link #create(long) create}, but returns {@code null} if {@code functionPointer} is {@code NULL}. */
-    public static @Nullable LLVMFatalErrorHandler createSafe(long functionPointer) { return functionPointer == NULL ? null : create(functionPointer); }
+    static @Nullable LLVMFatalErrorHandler createSafe(long functionPointer) { return functionPointer == NULL ? null : create(functionPointer); }
 
-    /** Creates a {@code LLVMFatalErrorHandler} instance that delegates to the specified {@code LLVMFatalErrorHandlerI} instance. */
-    public static LLVMFatalErrorHandler create(LLVMFatalErrorHandlerI instance) { return create(instance, instance.address()); }
+    /** Creates a {@code LLVMFatalErrorHandler} instance that delegates to the specified callback. */
+    static LLVMFatalErrorHandler create(LLVMFatalErrorHandler instance) { return $.container(instance, instance.address()); }
 
-    private static LLVMFatalErrorHandler create(LLVMFatalErrorHandlerI instance, long functionPointer) {
-        return instance instanceof LLVMFatalErrorHandler
-            ? (LLVMFatalErrorHandler)instance
-            : new LLVMFatalErrorHandler(functionPointer) {
-                @Override public void invoke(long Reason) {
-                    instance.invoke(Reason);
-                }
-            };
-    }
-
-    protected LLVMFatalErrorHandler() {
-        super(DESCRIPTOR);
-    }
-
-    LLVMFatalErrorHandler(long functionPointer) {
-        super(functionPointer);
-    }
+    /** {@code void (*) (char const * Reason)} */
+    void invoke(@FFMPointer @NativeType("char const *") long Reason);
 
 }

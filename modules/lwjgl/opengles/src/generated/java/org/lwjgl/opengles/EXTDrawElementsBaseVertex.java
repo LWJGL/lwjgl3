@@ -8,11 +8,9 @@ package org.lwjgl.opengles;
 import java.nio.*;
 
 import org.lwjgl.*;
-
 import org.lwjgl.system.*;
 
 import static org.lwjgl.system.Checks.*;
-import static org.lwjgl.system.JNI.*;
 import static org.lwjgl.system.MemoryUtil.*;
 
 public class EXTDrawElementsBaseVertex {
@@ -125,17 +123,6 @@ public class EXTDrawElementsBaseVertex {
             check(basevertex, count.remaining());
         }
         nglMultiDrawElementsBaseVertexEXT(mode, memAddress(count), type, memAddress(indices), count.remaining(), memAddress(basevertex));
-    }
-
-    /** {@code void glMultiDrawElementsBaseVertexEXT(GLenum mode, GLsizei const * count, GLenum type, void const * const * indices, GLsizei drawcount, GLint const * basevertex)} */
-    public static void glMultiDrawElementsBaseVertexEXT(@NativeType("GLenum") int mode, @NativeType("GLsizei const *") int[] count, @NativeType("GLenum") int type, @NativeType("void const * const *") PointerBuffer indices, @NativeType("GLint const *") int[] basevertex) {
-        long __functionAddress = GLES.getICD().glMultiDrawElementsBaseVertexEXT;
-        if (CHECKS) {
-            check(__functionAddress);
-            check(indices, count.length);
-            check(basevertex, count.length);
-        }
-        callPPPV(mode, count, type, memAddress(indices), count.length, basevertex, __functionAddress);
     }
 
 }

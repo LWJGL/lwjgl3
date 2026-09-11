@@ -8,41 +8,31 @@ package org.lwjgl.util.vma;
 import org.jspecify.annotations.*;
 
 import org.lwjgl.system.*;
+import org.lwjgl.system.ffm.*;
 
 import static org.lwjgl.system.MemoryUtil.*;
+import static org.lwjgl.system.ffm.FFM.*;
 
 /** Callback function: {@link #invoke PFN_vmaAllocateDeviceMemoryFunction} */
-public abstract class VmaAllocateDeviceMemoryFunction extends Callback implements VmaAllocateDeviceMemoryFunctionI {
+@FunctionalInterface
+@NativeType("PFN_vmaAllocateDeviceMemoryFunction")
+public interface VmaAllocateDeviceMemoryFunction extends Callback {
 
-    /**
-     * Creates a {@code VmaAllocateDeviceMemoryFunction} instance from the specified function pointer.
-     *
-     * @return the new {@code VmaAllocateDeviceMemoryFunction}
-     */
-    public static VmaAllocateDeviceMemoryFunction create(long functionPointer) { return create(Callback.get(functionPointer), functionPointer); }
+    UpcallBinder<VmaAllocateDeviceMemoryFunction> $ = ffmUpcall(VmaAllocateDeviceMemoryFunction.class, Vma.LazyInit.BINDER_CONFIG);
+
+    @Override
+    default UpcallBinder<VmaAllocateDeviceMemoryFunction> binder() { return $; }
+
+    /** Creates a {@code VmaAllocateDeviceMemoryFunction} instance from the specified function pointer. */
+    static VmaAllocateDeviceMemoryFunction create(long functionPointer) { return $.container(Upcalls.get(functionPointer), functionPointer); }
 
     /** Like {@link #create(long) create}, but returns {@code null} if {@code functionPointer} is {@code NULL}. */
-    public static @Nullable VmaAllocateDeviceMemoryFunction createSafe(long functionPointer) { return functionPointer == NULL ? null : create(functionPointer); }
+    static @Nullable VmaAllocateDeviceMemoryFunction createSafe(long functionPointer) { return functionPointer == NULL ? null : create(functionPointer); }
 
-    /** Creates a {@code VmaAllocateDeviceMemoryFunction} instance that delegates to the specified {@code VmaAllocateDeviceMemoryFunctionI} instance. */
-    public static VmaAllocateDeviceMemoryFunction create(VmaAllocateDeviceMemoryFunctionI instance) { return create(instance, instance.address()); }
+    /** Creates a {@code VmaAllocateDeviceMemoryFunction} instance that delegates to the specified callback. */
+    static VmaAllocateDeviceMemoryFunction create(VmaAllocateDeviceMemoryFunction instance) { return $.container(instance, instance.address()); }
 
-    private static VmaAllocateDeviceMemoryFunction create(VmaAllocateDeviceMemoryFunctionI instance, long functionPointer) {
-        return instance instanceof VmaAllocateDeviceMemoryFunction
-            ? (VmaAllocateDeviceMemoryFunction)instance
-            : new VmaAllocateDeviceMemoryFunction(functionPointer) {
-                @Override public void invoke(long allocator, int memoryType, long memory, long size, long pUserData) {
-                    instance.invoke(allocator, memoryType, memory, size, pUserData);
-                }
-            };
-    }
-
-    protected VmaAllocateDeviceMemoryFunction() {
-        super(DESCRIPTOR);
-    }
-
-    VmaAllocateDeviceMemoryFunction(long functionPointer) {
-        super(functionPointer);
-    }
+    /** {@code void (* PFN_vmaAllocateDeviceMemoryFunction) (VmaAllocator allocator, uint32_t memoryType, VkDeviceMemory memory, VkDeviceSize size, void * pUserData)} */
+    void invoke(@FFMPointer @NativeType("VmaAllocator") long allocator, @NativeType("uint32_t") int memoryType, @NativeType("VkDeviceMemory") long memory, @NativeType("VkDeviceSize") long size, @FFMPointer @NativeType("void *") long pUserData);
 
 }

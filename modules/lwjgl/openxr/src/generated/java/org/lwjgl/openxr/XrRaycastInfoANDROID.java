@@ -14,7 +14,6 @@ import org.lwjgl.system.*;
 
 import static org.lwjgl.system.Checks.*;
 import static org.lwjgl.system.MemoryUtil.*;
-import static org.lwjgl.system.MemoryStack.*;
 
 /**
  * <pre><code>
@@ -53,7 +52,7 @@ public class XrRaycastInfoANDROID extends Struct<XrRaycastInfoANDROID> implement
     static {
         XrVector3f.createSafe(NULL);
 
-        Layout layout = __struct(
+        var layout = __struct(
             __member(4),
             __member(POINTER_SIZE),
             __member(4),
@@ -95,37 +94,31 @@ public class XrRaycastInfoANDROID extends Struct<XrRaycastInfoANDROID> implement
      * <p>The created instance holds a strong reference to the container object.</p>
      */
     public XrRaycastInfoANDROID(ByteBuffer container) {
-        super(memAddress(container), __checkContainer(container, SIZEOF));
+        __checkContainer(container, SIZEOF);
+        super(memAddress(container), container);
     }
 
     @Override
     public int sizeof() { return SIZEOF; }
 
     /** @return the value of the {@code type} field. */
-    @NativeType("XrStructureType")
-    public int type() { return ntype(address()); }
+    public @NativeType("XrStructureType") int type() { return ntype(address()); }
     /** @return the value of the {@code next} field. */
-    @NativeType("void const *")
-    public long next() { return nnext(address()); }
+    public @NativeType("void const *") long next() { return nnext(address()); }
     /** @return the value of the {@code maxResults} field. */
-    @NativeType("uint32_t")
-    public int maxResults() { return nmaxResults(address()); }
+    public @NativeType("uint32_t") int maxResults() { return nmaxResults(address()); }
     /** @return the value of the {@code trackerCount} field. */
-    @NativeType("uint32_t")
-    public int trackerCount() { return ntrackerCount(address()); }
+    public @NativeType("uint32_t") int trackerCount() { return ntrackerCount(address()); }
     /** @return a {@link PointerBuffer} view of the data pointed to by the {@code trackers} field. */
-    @NativeType("XrTrackableTrackerANDROID const *")
-    public PointerBuffer trackers() { return ntrackers(address()); }
+    public @NativeType("XrTrackableTrackerANDROID const *") PointerBuffer trackers() { return ntrackers(address()); }
     /** @return a {@link XrVector3f} view of the {@code origin} field. */
     public XrVector3f origin() { return norigin(address()); }
     /** @return a {@link XrVector3f} view of the {@code trajectory} field. */
     public XrVector3f trajectory() { return ntrajectory(address()); }
     /** @return the value of the {@code space} field. */
-    @NativeType("XrSpace")
-    public long space() { return nspace(address()); }
+    public @NativeType("XrSpace") long space() { return nspace(address()); }
     /** @return the value of the {@code time} field. */
-    @NativeType("XrTime")
-    public long time() { return ntime(address()); }
+    public @NativeType("XrTime") long time() { return ntime(address()); }
 
     /** Sets the specified value to the {@code type} field. */
     public XrRaycastInfoANDROID type(@NativeType("XrStructureType") int value) { ntype(address(), value); return this; }
@@ -169,7 +162,6 @@ public class XrRaycastInfoANDROID extends Struct<XrRaycastInfoANDROID> implement
         trajectory(trajectory);
         space(space);
         time(time);
-
         return this;
     }
 
@@ -199,7 +191,7 @@ public class XrRaycastInfoANDROID extends Struct<XrRaycastInfoANDROID> implement
 
     /** Returns a new {@code XrRaycastInfoANDROID} instance allocated with {@link BufferUtils}. */
     public static XrRaycastInfoANDROID create() {
-        ByteBuffer container = BufferUtils.createByteBuffer(SIZEOF);
+        var container = BufferUtils.createByteBuffer(SIZEOF);
         return new XrRaycastInfoANDROID(memAddress(container), container);
     }
 
@@ -237,7 +229,7 @@ public class XrRaycastInfoANDROID extends Struct<XrRaycastInfoANDROID> implement
      * @param capacity the buffer capacity
      */
     public static XrRaycastInfoANDROID.Buffer create(int capacity) {
-        ByteBuffer container = __create(capacity, SIZEOF);
+        var container = __create(capacity, SIZEOF);
         return new Buffer(memAddress(container), container, -1, 0, capacity, capacity);
     }
 
@@ -296,23 +288,23 @@ public class XrRaycastInfoANDROID extends Struct<XrRaycastInfoANDROID> implement
 
     // -----------------------------------
 
-    /** Unsafe version of {@link #type}. */
+    /** Unsafe version of {@link #type() type}. */
     public static int ntype(long struct) { return memGetInt(struct + XrRaycastInfoANDROID.TYPE); }
-    /** Unsafe version of {@link #next}. */
+    /** Unsafe version of {@link #next() next}. */
     public static long nnext(long struct) { return memGetAddress(struct + XrRaycastInfoANDROID.NEXT); }
-    /** Unsafe version of {@link #maxResults}. */
+    /** Unsafe version of {@link #maxResults() maxResults}. */
     public static int nmaxResults(long struct) { return memGetInt(struct + XrRaycastInfoANDROID.MAXRESULTS); }
-    /** Unsafe version of {@link #trackerCount}. */
+    /** Unsafe version of {@link #trackerCount() trackerCount}. */
     public static int ntrackerCount(long struct) { return memGetInt(struct + XrRaycastInfoANDROID.TRACKERCOUNT); }
     /** Unsafe version of {@link #trackers() trackers}. */
     public static PointerBuffer ntrackers(long struct) { return memPointerBuffer(memGetAddress(struct + XrRaycastInfoANDROID.TRACKERS), ntrackerCount(struct)); }
-    /** Unsafe version of {@link #origin}. */
+    /** Unsafe version of {@link #origin() origin}. */
     public static XrVector3f norigin(long struct) { return XrVector3f.create(struct + XrRaycastInfoANDROID.ORIGIN); }
-    /** Unsafe version of {@link #trajectory}. */
+    /** Unsafe version of {@link #trajectory() trajectory}. */
     public static XrVector3f ntrajectory(long struct) { return XrVector3f.create(struct + XrRaycastInfoANDROID.TRAJECTORY); }
-    /** Unsafe version of {@link #space}. */
+    /** Unsafe version of {@link #space() space}. */
     public static long nspace(long struct) { return memGetAddress(struct + XrRaycastInfoANDROID.SPACE); }
-    /** Unsafe version of {@link #time}. */
+    /** Unsafe version of {@link #time() time}. */
     public static long ntime(long struct) { return memGetLong(struct + XrRaycastInfoANDROID.TIME); }
 
     /** Unsafe version of {@link #type(int) type}. */
@@ -324,7 +316,10 @@ public class XrRaycastInfoANDROID extends Struct<XrRaycastInfoANDROID> implement
     /** Sets the specified value to the {@code trackerCount} field of the specified {@code struct}. */
     public static void ntrackerCount(long struct, int value) { memPutInt(struct + XrRaycastInfoANDROID.TRACKERCOUNT, value); }
     /** Unsafe version of {@link #trackers(PointerBuffer) trackers}. */
-    public static void ntrackers(long struct, PointerBuffer value) { memPutAddress(struct + XrRaycastInfoANDROID.TRACKERS, memAddress(value)); ntrackerCount(struct, value.remaining()); }
+    public static void ntrackers(long struct, PointerBuffer value) {
+        memPutAddress(struct + XrRaycastInfoANDROID.TRACKERS, memAddress(value));
+        ntrackerCount(struct, value.remaining());
+    }
     /** Unsafe version of {@link #origin(XrVector3f) origin}. */
     public static void norigin(long struct, XrVector3f value) { memCopy(value.address(), struct + XrRaycastInfoANDROID.ORIGIN, XrVector3f.SIZEOF); }
     /** Unsafe version of {@link #trajectory(XrVector3f) trajectory}. */
@@ -388,30 +383,23 @@ public class XrRaycastInfoANDROID extends Struct<XrRaycastInfoANDROID> implement
         }
 
         /** @return the value of the {@code type} field. */
-        @NativeType("XrStructureType")
-        public int type() { return XrRaycastInfoANDROID.ntype(address()); }
+        public @NativeType("XrStructureType") int type() { return XrRaycastInfoANDROID.ntype(address()); }
         /** @return the value of the {@code next} field. */
-        @NativeType("void const *")
-        public long next() { return XrRaycastInfoANDROID.nnext(address()); }
+        public @NativeType("void const *") long next() { return XrRaycastInfoANDROID.nnext(address()); }
         /** @return the value of the {@code maxResults} field. */
-        @NativeType("uint32_t")
-        public int maxResults() { return XrRaycastInfoANDROID.nmaxResults(address()); }
+        public @NativeType("uint32_t") int maxResults() { return XrRaycastInfoANDROID.nmaxResults(address()); }
         /** @return the value of the {@code trackerCount} field. */
-        @NativeType("uint32_t")
-        public int trackerCount() { return XrRaycastInfoANDROID.ntrackerCount(address()); }
+        public @NativeType("uint32_t") int trackerCount() { return XrRaycastInfoANDROID.ntrackerCount(address()); }
         /** @return a {@link PointerBuffer} view of the data pointed to by the {@code trackers} field. */
-        @NativeType("XrTrackableTrackerANDROID const *")
-        public PointerBuffer trackers() { return XrRaycastInfoANDROID.ntrackers(address()); }
+        public @NativeType("XrTrackableTrackerANDROID const *") PointerBuffer trackers() { return XrRaycastInfoANDROID.ntrackers(address()); }
         /** @return a {@link XrVector3f} view of the {@code origin} field. */
         public XrVector3f origin() { return XrRaycastInfoANDROID.norigin(address()); }
         /** @return a {@link XrVector3f} view of the {@code trajectory} field. */
         public XrVector3f trajectory() { return XrRaycastInfoANDROID.ntrajectory(address()); }
         /** @return the value of the {@code space} field. */
-        @NativeType("XrSpace")
-        public long space() { return XrRaycastInfoANDROID.nspace(address()); }
+        public @NativeType("XrSpace") long space() { return XrRaycastInfoANDROID.nspace(address()); }
         /** @return the value of the {@code time} field. */
-        @NativeType("XrTime")
-        public long time() { return XrRaycastInfoANDROID.ntime(address()); }
+        public @NativeType("XrTime") long time() { return XrRaycastInfoANDROID.ntime(address()); }
 
         /** Sets the specified value to the {@code type} field. */
         public XrRaycastInfoANDROID.Buffer type(@NativeType("XrStructureType") int value) { XrRaycastInfoANDROID.ntype(address(), value); return this; }

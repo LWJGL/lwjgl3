@@ -13,15 +13,14 @@ import org.lwjgl.*;
 import org.lwjgl.system.*;
 
 import static org.lwjgl.system.MemoryUtil.*;
-import static org.lwjgl.system.MemoryStack.*;
 
 /**
  * <pre><code>
  * struct nk_user_font {
  *     {@link NkHandle nk_handle} userdata;
  *     float height;
- *     {@link NkTextWidthCallbackI nk_text_width_f} width;
- *     {@link NkQueryFontGlyphCallbackI nk_query_font_glyph_f} query;
+ *     {@link NkTextWidthCallback nk_text_width_f} width;
+ *     {@link NkQueryFontGlyphCallback nk_query_font_glyph_f} query;
  *     {@link NkHandle nk_handle} texture;
  * }</code></pre>
  */
@@ -44,10 +43,10 @@ public class NkUserFont extends Struct<NkUserFont> implements NativeResource {
 
     static {
         NkHandle.createSafe(NULL);
-        java.util.Objects.requireNonNull(NkTextWidthCallbackI.DESCRIPTOR);
-        java.util.Objects.requireNonNull(NkQueryFontGlyphCallbackI.DESCRIPTOR);
+        java.util.Objects.requireNonNull(NkTextWidthCallback.$);
+        java.util.Objects.requireNonNull(NkQueryFontGlyphCallback.$);
 
-        Layout layout = __struct(
+        var layout = __struct(
             __member(NkHandle.SIZEOF, NkHandle.ALIGNOF),
             __member(4),
             __member(POINTER_SIZE),
@@ -81,26 +80,23 @@ public class NkUserFont extends Struct<NkUserFont> implements NativeResource {
      * <p>The created instance holds a strong reference to the container object.</p>
      */
     public NkUserFont(ByteBuffer container) {
-        super(memAddress(container), __checkContainer(container, SIZEOF));
+        __checkContainer(container, SIZEOF);
+        super(memAddress(container), container);
     }
 
     @Override
     public int sizeof() { return SIZEOF; }
 
     /** @return a {@link NkHandle} view of the {@code userdata} field. */
-    @NativeType("nk_handle")
-    public NkHandle userdata() { return nuserdata(address()); }
+    public @NativeType("nk_handle") NkHandle userdata() { return nuserdata(address()); }
     /** @return the value of the {@code height} field. */
     public float height() { return nheight(address()); }
     /** @return the value of the {@code width} field. */
-    @NativeType("nk_text_width_f")
-    public @Nullable NkTextWidthCallback width() { return nwidth(address()); }
+    public @Nullable @NativeType("nk_text_width_f") NkTextWidthCallback width() { return nwidth(address()); }
     /** @return the value of the {@code query} field. */
-    @NativeType("nk_query_font_glyph_f")
-    public @Nullable NkQueryFontGlyphCallback query() { return nquery(address()); }
+    public @Nullable @NativeType("nk_query_font_glyph_f") NkQueryFontGlyphCallback query() { return nquery(address()); }
     /** @return a {@link NkHandle} view of the {@code texture} field. */
-    @NativeType("nk_handle")
-    public NkHandle texture() { return ntexture(address()); }
+    public @NativeType("nk_handle") NkHandle texture() { return ntexture(address()); }
 
     /** Copies the specified {@link NkHandle} to the {@code userdata} field. */
     public NkUserFont userdata(@NativeType("nk_handle") NkHandle value) { nuserdata(address(), value); return this; }
@@ -109,9 +105,9 @@ public class NkUserFont extends Struct<NkUserFont> implements NativeResource {
     /** Sets the specified value to the {@code height} field. */
     public NkUserFont height(float value) { nheight(address(), value); return this; }
     /** Sets the specified value to the {@code width} field. */
-    public NkUserFont width(@Nullable @NativeType("nk_text_width_f") NkTextWidthCallbackI value) { nwidth(address(), value); return this; }
+    public NkUserFont width(@Nullable @NativeType("nk_text_width_f") NkTextWidthCallback value) { nwidth(address(), value); return this; }
     /** Sets the specified value to the {@code query} field. */
-    public NkUserFont query(@Nullable @NativeType("nk_query_font_glyph_f") NkQueryFontGlyphCallbackI value) { nquery(address(), value); return this; }
+    public NkUserFont query(@Nullable @NativeType("nk_query_font_glyph_f") NkQueryFontGlyphCallback value) { nquery(address(), value); return this; }
     /** Copies the specified {@link NkHandle} to the {@code texture} field. */
     public NkUserFont texture(@NativeType("nk_handle") NkHandle value) { ntexture(address(), value); return this; }
     /** Passes the {@code texture} field to the specified {@link java.util.function.Consumer Consumer}. */
@@ -121,8 +117,8 @@ public class NkUserFont extends Struct<NkUserFont> implements NativeResource {
     public NkUserFont set(
         NkHandle userdata,
         float height,
-        NkTextWidthCallbackI width,
-        NkQueryFontGlyphCallbackI query,
+        @Nullable NkTextWidthCallback width,
+        @Nullable NkQueryFontGlyphCallback query,
         NkHandle texture
     ) {
         userdata(userdata);
@@ -130,7 +126,6 @@ public class NkUserFont extends Struct<NkUserFont> implements NativeResource {
         width(width);
         query(query);
         texture(texture);
-
         return this;
     }
 
@@ -160,7 +155,7 @@ public class NkUserFont extends Struct<NkUserFont> implements NativeResource {
 
     /** Returns a new {@code NkUserFont} instance allocated with {@link BufferUtils}. */
     public static NkUserFont create() {
-        ByteBuffer container = BufferUtils.createByteBuffer(SIZEOF);
+        var container = BufferUtils.createByteBuffer(SIZEOF);
         return new NkUserFont(memAddress(container), container);
     }
 
@@ -198,7 +193,7 @@ public class NkUserFont extends Struct<NkUserFont> implements NativeResource {
      * @param capacity the buffer capacity
      */
     public static NkUserFont.Buffer create(int capacity) {
-        ByteBuffer container = __create(capacity, SIZEOF);
+        var container = __create(capacity, SIZEOF);
         return new Buffer(memAddress(container), container, -1, 0, capacity, capacity);
     }
 
@@ -257,25 +252,25 @@ public class NkUserFont extends Struct<NkUserFont> implements NativeResource {
 
     // -----------------------------------
 
-    /** Unsafe version of {@link #userdata}. */
+    /** Unsafe version of {@link #userdata() userdata}. */
     public static NkHandle nuserdata(long struct) { return NkHandle.create(struct + NkUserFont.USERDATA); }
-    /** Unsafe version of {@link #height}. */
+    /** Unsafe version of {@link #height() height}. */
     public static float nheight(long struct) { return memGetFloat(struct + NkUserFont.HEIGHT); }
-    /** Unsafe version of {@link #width}. */
+    /** Unsafe version of {@link #width() width}. */
     public static @Nullable NkTextWidthCallback nwidth(long struct) { return NkTextWidthCallback.createSafe(memGetAddress(struct + NkUserFont.WIDTH)); }
-    /** Unsafe version of {@link #query}. */
+    /** Unsafe version of {@link #query() query}. */
     public static @Nullable NkQueryFontGlyphCallback nquery(long struct) { return NkQueryFontGlyphCallback.createSafe(memGetAddress(struct + NkUserFont.QUERY)); }
-    /** Unsafe version of {@link #texture}. */
+    /** Unsafe version of {@link #texture() texture}. */
     public static NkHandle ntexture(long struct) { return NkHandle.create(struct + NkUserFont.TEXTURE); }
 
     /** Unsafe version of {@link #userdata(NkHandle) userdata}. */
     public static void nuserdata(long struct, NkHandle value) { memCopy(value.address(), struct + NkUserFont.USERDATA, NkHandle.SIZEOF); }
     /** Unsafe version of {@link #height(float) height}. */
     public static void nheight(long struct, float value) { memPutFloat(struct + NkUserFont.HEIGHT, value); }
-    /** Unsafe version of {@link #width(NkTextWidthCallbackI) width}. */
-    public static void nwidth(long struct, @Nullable NkTextWidthCallbackI value) { memPutAddress(struct + NkUserFont.WIDTH, memAddressSafe(value)); }
-    /** Unsafe version of {@link #query(NkQueryFontGlyphCallbackI) query}. */
-    public static void nquery(long struct, @Nullable NkQueryFontGlyphCallbackI value) { memPutAddress(struct + NkUserFont.QUERY, memAddressSafe(value)); }
+    /** Unsafe version of {@link #width(NkTextWidthCallback) width}. */
+    public static void nwidth(long struct, @Nullable NkTextWidthCallback value) { memPutAddress(struct + NkUserFont.WIDTH, memAddressSafe(value)); }
+    /** Unsafe version of {@link #query(NkQueryFontGlyphCallback) query}. */
+    public static void nquery(long struct, @Nullable NkQueryFontGlyphCallback value) { memPutAddress(struct + NkUserFont.QUERY, memAddressSafe(value)); }
     /** Unsafe version of {@link #texture(NkHandle) texture}. */
     public static void ntexture(long struct, NkHandle value) { memCopy(value.address(), struct + NkUserFont.TEXTURE, NkHandle.SIZEOF); }
 
@@ -323,19 +318,15 @@ public class NkUserFont extends Struct<NkUserFont> implements NativeResource {
         }
 
         /** @return a {@link NkHandle} view of the {@code userdata} field. */
-        @NativeType("nk_handle")
-        public NkHandle userdata() { return NkUserFont.nuserdata(address()); }
+        public @NativeType("nk_handle") NkHandle userdata() { return NkUserFont.nuserdata(address()); }
         /** @return the value of the {@code height} field. */
         public float height() { return NkUserFont.nheight(address()); }
         /** @return the value of the {@code width} field. */
-        @NativeType("nk_text_width_f")
-        public @Nullable NkTextWidthCallback width() { return NkUserFont.nwidth(address()); }
+        public @Nullable @NativeType("nk_text_width_f") NkTextWidthCallback width() { return NkUserFont.nwidth(address()); }
         /** @return the value of the {@code query} field. */
-        @NativeType("nk_query_font_glyph_f")
-        public @Nullable NkQueryFontGlyphCallback query() { return NkUserFont.nquery(address()); }
+        public @Nullable @NativeType("nk_query_font_glyph_f") NkQueryFontGlyphCallback query() { return NkUserFont.nquery(address()); }
         /** @return a {@link NkHandle} view of the {@code texture} field. */
-        @NativeType("nk_handle")
-        public NkHandle texture() { return NkUserFont.ntexture(address()); }
+        public @NativeType("nk_handle") NkHandle texture() { return NkUserFont.ntexture(address()); }
 
         /** Copies the specified {@link NkHandle} to the {@code userdata} field. */
         public NkUserFont.Buffer userdata(@NativeType("nk_handle") NkHandle value) { NkUserFont.nuserdata(address(), value); return this; }
@@ -344,9 +335,9 @@ public class NkUserFont extends Struct<NkUserFont> implements NativeResource {
         /** Sets the specified value to the {@code height} field. */
         public NkUserFont.Buffer height(float value) { NkUserFont.nheight(address(), value); return this; }
         /** Sets the specified value to the {@code width} field. */
-        public NkUserFont.Buffer width(@Nullable @NativeType("nk_text_width_f") NkTextWidthCallbackI value) { NkUserFont.nwidth(address(), value); return this; }
+        public NkUserFont.Buffer width(@Nullable @NativeType("nk_text_width_f") NkTextWidthCallback value) { NkUserFont.nwidth(address(), value); return this; }
         /** Sets the specified value to the {@code query} field. */
-        public NkUserFont.Buffer query(@Nullable @NativeType("nk_query_font_glyph_f") NkQueryFontGlyphCallbackI value) { NkUserFont.nquery(address(), value); return this; }
+        public NkUserFont.Buffer query(@Nullable @NativeType("nk_query_font_glyph_f") NkQueryFontGlyphCallback value) { NkUserFont.nquery(address(), value); return this; }
         /** Copies the specified {@link NkHandle} to the {@code texture} field. */
         public NkUserFont.Buffer texture(@NativeType("nk_handle") NkHandle value) { NkUserFont.ntexture(address(), value); return this; }
         /** Passes the {@code texture} field to the specified {@link java.util.function.Consumer Consumer}. */

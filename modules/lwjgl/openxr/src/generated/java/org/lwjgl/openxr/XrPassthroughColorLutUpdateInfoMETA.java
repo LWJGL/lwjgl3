@@ -13,7 +13,6 @@ import org.lwjgl.*;
 import org.lwjgl.system.*;
 
 import static org.lwjgl.system.MemoryUtil.*;
-import static org.lwjgl.system.MemoryStack.*;
 
 /**
  * <pre><code>
@@ -40,7 +39,7 @@ public class XrPassthroughColorLutUpdateInfoMETA extends Struct<XrPassthroughCol
     static {
         XrPassthroughColorLutDataMETA.createSafe(NULL);
 
-        Layout layout = __struct(
+        var layout = __struct(
             __member(4),
             __member(POINTER_SIZE),
             __member(XrPassthroughColorLutDataMETA.SIZEOF, XrPassthroughColorLutDataMETA.ALIGNOF)
@@ -70,18 +69,17 @@ public class XrPassthroughColorLutUpdateInfoMETA extends Struct<XrPassthroughCol
      * <p>The created instance holds a strong reference to the container object.</p>
      */
     public XrPassthroughColorLutUpdateInfoMETA(ByteBuffer container) {
-        super(memAddress(container), __checkContainer(container, SIZEOF));
+        __checkContainer(container, SIZEOF);
+        super(memAddress(container), container);
     }
 
     @Override
     public int sizeof() { return SIZEOF; }
 
     /** @return the value of the {@code type} field. */
-    @NativeType("XrStructureType")
-    public int type() { return ntype(address()); }
+    public @NativeType("XrStructureType") int type() { return ntype(address()); }
     /** @return the value of the {@code next} field. */
-    @NativeType("void const *")
-    public long next() { return nnext(address()); }
+    public @NativeType("void const *") long next() { return nnext(address()); }
     /** @return a {@link XrPassthroughColorLutDataMETA} view of the {@code data} field. */
     public XrPassthroughColorLutDataMETA data() { return ndata(address()); }
 
@@ -105,7 +103,6 @@ public class XrPassthroughColorLutUpdateInfoMETA extends Struct<XrPassthroughCol
         type(type);
         next(next);
         data(data);
-
         return this;
     }
 
@@ -135,7 +132,7 @@ public class XrPassthroughColorLutUpdateInfoMETA extends Struct<XrPassthroughCol
 
     /** Returns a new {@code XrPassthroughColorLutUpdateInfoMETA} instance allocated with {@link BufferUtils}. */
     public static XrPassthroughColorLutUpdateInfoMETA create() {
-        ByteBuffer container = BufferUtils.createByteBuffer(SIZEOF);
+        var container = BufferUtils.createByteBuffer(SIZEOF);
         return new XrPassthroughColorLutUpdateInfoMETA(memAddress(container), container);
     }
 
@@ -173,7 +170,7 @@ public class XrPassthroughColorLutUpdateInfoMETA extends Struct<XrPassthroughCol
      * @param capacity the buffer capacity
      */
     public static XrPassthroughColorLutUpdateInfoMETA.Buffer create(int capacity) {
-        ByteBuffer container = __create(capacity, SIZEOF);
+        var container = __create(capacity, SIZEOF);
         return new Buffer(memAddress(container), container, -1, 0, capacity, capacity);
     }
 
@@ -232,11 +229,11 @@ public class XrPassthroughColorLutUpdateInfoMETA extends Struct<XrPassthroughCol
 
     // -----------------------------------
 
-    /** Unsafe version of {@link #type}. */
+    /** Unsafe version of {@link #type() type}. */
     public static int ntype(long struct) { return memGetInt(struct + XrPassthroughColorLutUpdateInfoMETA.TYPE); }
-    /** Unsafe version of {@link #next}. */
+    /** Unsafe version of {@link #next() next}. */
     public static long nnext(long struct) { return memGetAddress(struct + XrPassthroughColorLutUpdateInfoMETA.NEXT); }
-    /** Unsafe version of {@link #data}. */
+    /** Unsafe version of {@link #data() data}. */
     public static XrPassthroughColorLutDataMETA ndata(long struct) { return XrPassthroughColorLutDataMETA.create(struct + XrPassthroughColorLutUpdateInfoMETA.DATA); }
 
     /** Unsafe version of {@link #type(int) type}. */
@@ -299,11 +296,9 @@ public class XrPassthroughColorLutUpdateInfoMETA extends Struct<XrPassthroughCol
         }
 
         /** @return the value of the {@code type} field. */
-        @NativeType("XrStructureType")
-        public int type() { return XrPassthroughColorLutUpdateInfoMETA.ntype(address()); }
+        public @NativeType("XrStructureType") int type() { return XrPassthroughColorLutUpdateInfoMETA.ntype(address()); }
         /** @return the value of the {@code next} field. */
-        @NativeType("void const *")
-        public long next() { return XrPassthroughColorLutUpdateInfoMETA.nnext(address()); }
+        public @NativeType("void const *") long next() { return XrPassthroughColorLutUpdateInfoMETA.nnext(address()); }
         /** @return a {@link XrPassthroughColorLutDataMETA} view of the {@code data} field. */
         public XrPassthroughColorLutDataMETA data() { return XrPassthroughColorLutUpdateInfoMETA.ndata(address()); }
 

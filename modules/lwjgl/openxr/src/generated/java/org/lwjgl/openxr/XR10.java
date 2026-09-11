@@ -7,18 +7,81 @@ package org.lwjgl.openxr;
 
 import org.jspecify.annotations.*;
 
+import java.lang.foreign.*;
 import java.nio.*;
 
 import org.lwjgl.*;
-
 import org.lwjgl.system.*;
+import org.lwjgl.system.ffm.*;
 
 import static org.lwjgl.system.Checks.*;
-import static org.lwjgl.system.JNI.*;
 import static org.lwjgl.system.MemoryStack.*;
 import static org.lwjgl.system.MemoryUtil.*;
+import static org.lwjgl.system.ffm.FFM.*;
 
 public class XR10 {
+
+    public static final Binding $ = ffmGenerate(Binding.class, XR.LIBRARY_CONFIG);
+
+    @FFMFunctionAddress
+    @FFMPrefix("xr")
+    public interface Binding {
+        int GetInstanceProcAddr(MemorySegment __functionAddress, @FFMNullable @FFMPointer long instance, @FFMPointer long name, @FFMPointer long function);
+        int EnumerateApiLayerProperties(MemorySegment __functionAddress, @FFMUnsigned int propertyCapacityInput, @FFMPointer long propertyCountOutput, @FFMNullable @FFMPointer long properties);
+        int EnumerateInstanceExtensionProperties(MemorySegment __functionAddress, @FFMNullable @FFMPointer long layerName, @FFMUnsigned int propertyCapacityInput, @FFMPointer long propertyCountOutput, @FFMNullable @FFMPointer long properties);
+        int CreateInstance(MemorySegment __functionAddress, @FFMPointer long createInfo, @FFMPointer long instance);
+        int DestroyInstance(MemorySegment __functionAddress, @FFMPointer long instance);
+        int GetInstanceProperties(MemorySegment __functionAddress, @FFMPointer long instance, @FFMPointer long instanceProperties);
+        int PollEvent(MemorySegment __functionAddress, @FFMPointer long instance, @FFMPointer long eventData);
+        int ResultToString(MemorySegment __functionAddress, @FFMPointer long instance, int value, @FFMPointer long buffer);
+        int StructureTypeToString(MemorySegment __functionAddress, @FFMPointer long instance, @FFMUnsigned int value, @FFMPointer long buffer);
+        int GetSystem(MemorySegment __functionAddress, @FFMPointer long instance, @FFMPointer long getInfo, @FFMPointer long systemId);
+        int GetSystemProperties(MemorySegment __functionAddress, @FFMPointer long instance, long systemId, @FFMPointer long properties);
+        int EnumerateEnvironmentBlendModes(MemorySegment __functionAddress, @FFMPointer long instance, long systemId, @FFMUnsigned int viewConfigurationType, @FFMUnsigned int environmentBlendModeCapacityInput, @FFMPointer long environmentBlendModeCountOutput, @FFMNullable @FFMPointer long environmentBlendModes);
+        int CreateSession(MemorySegment __functionAddress, @FFMPointer long instance, @FFMPointer long createInfo, @FFMPointer long session);
+        int DestroySession(MemorySegment __functionAddress, @FFMPointer long session);
+        int EnumerateReferenceSpaces(MemorySegment __functionAddress, @FFMPointer long session, @FFMUnsigned int spaceCapacityInput, @FFMPointer long spaceCountOutput, @FFMNullable @FFMPointer long spaces);
+        int CreateReferenceSpace(MemorySegment __functionAddress, @FFMPointer long session, @FFMPointer long createInfo, @FFMPointer long space);
+        int GetReferenceSpaceBoundsRect(MemorySegment __functionAddress, @FFMPointer long session, @FFMUnsigned int referenceSpaceType, @FFMPointer long bounds);
+        int CreateActionSpace(MemorySegment __functionAddress, @FFMPointer long session, @FFMPointer long createInfo, @FFMPointer long space);
+        int LocateSpace(MemorySegment __functionAddress, @FFMPointer long space, @FFMPointer long baseSpace, long time, @FFMPointer long location);
+        int DestroySpace(MemorySegment __functionAddress, @FFMPointer long space);
+        int EnumerateViewConfigurations(MemorySegment __functionAddress, @FFMPointer long instance, long systemId, @FFMUnsigned int viewConfigurationTypeCapacityInput, @FFMPointer long viewConfigurationTypeCountOutput, @FFMNullable @FFMPointer long viewConfigurationTypes);
+        int GetViewConfigurationProperties(MemorySegment __functionAddress, @FFMPointer long instance, long systemId, @FFMUnsigned int viewConfigurationType, @FFMPointer long configurationProperties);
+        int EnumerateViewConfigurationViews(MemorySegment __functionAddress, @FFMPointer long instance, long systemId, @FFMUnsigned int viewConfigurationType, @FFMUnsigned int viewCapacityInput, @FFMPointer long viewCountOutput, @FFMNullable @FFMPointer long views);
+        int EnumerateSwapchainFormats(MemorySegment __functionAddress, @FFMPointer long session, @FFMUnsigned int formatCapacityInput, @FFMPointer long formatCountOutput, @FFMNullable @FFMPointer long formats);
+        int CreateSwapchain(MemorySegment __functionAddress, @FFMPointer long session, @FFMPointer long createInfo, @FFMPointer long swapchain);
+        int DestroySwapchain(MemorySegment __functionAddress, @FFMPointer long swapchain);
+        int EnumerateSwapchainImages(MemorySegment __functionAddress, @FFMPointer long swapchain, @FFMUnsigned int imageCapacityInput, @FFMPointer long imageCountOutput, @FFMNullable @FFMPointer long images);
+        int AcquireSwapchainImage(MemorySegment __functionAddress, @FFMPointer long swapchain, @FFMNullable @FFMPointer long acquireInfo, @FFMPointer long index);
+        int WaitSwapchainImage(MemorySegment __functionAddress, @FFMPointer long swapchain, @FFMPointer long waitInfo);
+        int ReleaseSwapchainImage(MemorySegment __functionAddress, @FFMPointer long swapchain, @FFMNullable @FFMPointer long releaseInfo);
+        int BeginSession(MemorySegment __functionAddress, @FFMPointer long session, @FFMPointer long beginInfo);
+        int EndSession(MemorySegment __functionAddress, @FFMPointer long session);
+        int RequestExitSession(MemorySegment __functionAddress, @FFMPointer long session);
+        int WaitFrame(MemorySegment __functionAddress, @FFMPointer long session, @FFMNullable @FFMPointer long frameWaitInfo, @FFMPointer long frameState);
+        int BeginFrame(MemorySegment __functionAddress, @FFMPointer long session, @FFMNullable @FFMPointer long frameBeginInfo);
+        int EndFrame(MemorySegment __functionAddress, @FFMPointer long session, @FFMPointer long frameEndInfo);
+        int LocateViews(MemorySegment __functionAddress, @FFMPointer long session, @FFMPointer long viewLocateInfo, @FFMPointer long viewState, @FFMUnsigned int viewCapacityInput, @FFMPointer long viewCountOutput, @FFMNullable @FFMPointer long views);
+        int StringToPath(MemorySegment __functionAddress, @FFMPointer long instance, @FFMPointer long pathString, @FFMPointer long path);
+        int PathToString(MemorySegment __functionAddress, @FFMPointer long instance, long path, @FFMUnsigned int bufferCapacityInput, @FFMPointer long bufferCountOutput, @FFMNullable @FFMPointer long buffer);
+        int CreateActionSet(MemorySegment __functionAddress, @FFMPointer long instance, @FFMPointer long createInfo, @FFMPointer long actionSet);
+        int DestroyActionSet(MemorySegment __functionAddress, @FFMPointer long actionSet);
+        int CreateAction(MemorySegment __functionAddress, @FFMPointer long actionSet, @FFMPointer long createInfo, @FFMPointer long action);
+        int DestroyAction(MemorySegment __functionAddress, @FFMPointer long action);
+        int SuggestInteractionProfileBindings(MemorySegment __functionAddress, @FFMPointer long instance, @FFMPointer long suggestedBindings);
+        int AttachSessionActionSets(MemorySegment __functionAddress, @FFMPointer long session, @FFMPointer long attachInfo);
+        int GetCurrentInteractionProfile(MemorySegment __functionAddress, @FFMPointer long session, long topLevelUserPath, @FFMPointer long interactionProfile);
+        int GetActionStateBoolean(MemorySegment __functionAddress, @FFMPointer long session, @FFMPointer long getInfo, @FFMPointer long state);
+        int GetActionStateFloat(MemorySegment __functionAddress, @FFMPointer long session, @FFMPointer long getInfo, @FFMPointer long state);
+        int GetActionStateVector2f(MemorySegment __functionAddress, @FFMPointer long session, @FFMPointer long getInfo, @FFMPointer long state);
+        int GetActionStatePose(MemorySegment __functionAddress, @FFMPointer long session, @FFMPointer long getInfo, @FFMPointer long state);
+        int SyncActions(MemorySegment __functionAddress, @FFMPointer long session, @FFMPointer long syncInfo);
+        int EnumerateBoundSourcesForAction(MemorySegment __functionAddress, @FFMPointer long session, @FFMPointer long enumerateInfo, @FFMUnsigned int sourceCapacityInput, @FFMPointer long sourceCountOutput, @FFMNullable @FFMPointer long sources);
+        int GetInputSourceLocalizedName(MemorySegment __functionAddress, @FFMPointer long session, @FFMPointer long getInfo, @FFMUnsigned int bufferCapacityInput, @FFMPointer long bufferCountOutput, @FFMNullable @FFMPointer long buffer);
+        int ApplyHapticFeedback(MemorySegment __functionAddress, @FFMPointer long session, @FFMPointer long hapticActionInfo, @FFMPointer long hapticFeedback);
+        int StopHapticFeedback(MemorySegment __functionAddress, @FFMPointer long session, @FFMPointer long hapticActionInfo);
+    }
 
     public static final int
         XR_SUCCESS                                   = 0,
@@ -147,44 +210,44 @@ public class XR10 {
         XR_REFERENCE_SPACE_TYPE_LOCAL = 2,
         XR_REFERENCE_SPACE_TYPE_STAGE = 3;
 
-    public static final int
-        XR_SPACE_LOCATION_ORIENTATION_VALID_BIT   = 0x1,
-        XR_SPACE_LOCATION_POSITION_VALID_BIT      = 0x2,
-        XR_SPACE_LOCATION_ORIENTATION_TRACKED_BIT = 0x4,
-        XR_SPACE_LOCATION_POSITION_TRACKED_BIT    = 0x8;
+    public static final long
+        XR_SPACE_LOCATION_ORIENTATION_VALID_BIT   = 0x1L,
+        XR_SPACE_LOCATION_POSITION_VALID_BIT      = 0x2L,
+        XR_SPACE_LOCATION_ORIENTATION_TRACKED_BIT = 0x4L,
+        XR_SPACE_LOCATION_POSITION_TRACKED_BIT    = 0x8L;
 
-    public static final int
-        XR_SPACE_VELOCITY_LINEAR_VALID_BIT  = 0x1,
-        XR_SPACE_VELOCITY_ANGULAR_VALID_BIT = 0x2;
+    public static final long
+        XR_SPACE_VELOCITY_LINEAR_VALID_BIT  = 0x1L,
+        XR_SPACE_VELOCITY_ANGULAR_VALID_BIT = 0x2L;
 
-    public static final int
-        XR_SWAPCHAIN_CREATE_PROTECTED_CONTENT_BIT = 0x1,
-        XR_SWAPCHAIN_CREATE_STATIC_IMAGE_BIT      = 0x2;
+    public static final long
+        XR_SWAPCHAIN_CREATE_PROTECTED_CONTENT_BIT = 0x1L,
+        XR_SWAPCHAIN_CREATE_STATIC_IMAGE_BIT      = 0x2L;
 
-    public static final int
-        XR_SWAPCHAIN_USAGE_COLOR_ATTACHMENT_BIT         = 0x1,
-        XR_SWAPCHAIN_USAGE_DEPTH_STENCIL_ATTACHMENT_BIT = 0x2,
-        XR_SWAPCHAIN_USAGE_UNORDERED_ACCESS_BIT         = 0x4,
-        XR_SWAPCHAIN_USAGE_TRANSFER_SRC_BIT             = 0x8,
-        XR_SWAPCHAIN_USAGE_TRANSFER_DST_BIT             = 0x10,
-        XR_SWAPCHAIN_USAGE_SAMPLED_BIT                  = 0x20,
-        XR_SWAPCHAIN_USAGE_MUTABLE_FORMAT_BIT           = 0x40;
+    public static final long
+        XR_SWAPCHAIN_USAGE_COLOR_ATTACHMENT_BIT         = 0x1L,
+        XR_SWAPCHAIN_USAGE_DEPTH_STENCIL_ATTACHMENT_BIT = 0x2L,
+        XR_SWAPCHAIN_USAGE_UNORDERED_ACCESS_BIT         = 0x4L,
+        XR_SWAPCHAIN_USAGE_TRANSFER_SRC_BIT             = 0x8L,
+        XR_SWAPCHAIN_USAGE_TRANSFER_DST_BIT             = 0x10L,
+        XR_SWAPCHAIN_USAGE_SAMPLED_BIT                  = 0x20L,
+        XR_SWAPCHAIN_USAGE_MUTABLE_FORMAT_BIT           = 0x40L;
 
-    public static final int
-        XR_COMPOSITION_LAYER_CORRECT_CHROMATIC_ABERRATION_BIT = 0x1,
-        XR_COMPOSITION_LAYER_BLEND_TEXTURE_SOURCE_ALPHA_BIT   = 0x2,
-        XR_COMPOSITION_LAYER_UNPREMULTIPLIED_ALPHA_BIT        = 0x4;
+    public static final long
+        XR_COMPOSITION_LAYER_CORRECT_CHROMATIC_ABERRATION_BIT = 0x1L,
+        XR_COMPOSITION_LAYER_BLEND_TEXTURE_SOURCE_ALPHA_BIT   = 0x2L,
+        XR_COMPOSITION_LAYER_UNPREMULTIPLIED_ALPHA_BIT        = 0x4L;
 
     public static final int
         XR_EYE_VISIBILITY_BOTH  = 0,
         XR_EYE_VISIBILITY_LEFT  = 1,
         XR_EYE_VISIBILITY_RIGHT = 2;
 
-    public static final int
-        XR_VIEW_STATE_ORIENTATION_VALID_BIT   = 0x1,
-        XR_VIEW_STATE_POSITION_VALID_BIT      = 0x2,
-        XR_VIEW_STATE_ORIENTATION_TRACKED_BIT = 0x4,
-        XR_VIEW_STATE_POSITION_TRACKED_BIT    = 0x8;
+    public static final long
+        XR_VIEW_STATE_ORIENTATION_VALID_BIT   = 0x1L,
+        XR_VIEW_STATE_POSITION_VALID_BIT      = 0x2L,
+        XR_VIEW_STATE_ORIENTATION_TRACKED_BIT = 0x4L,
+        XR_VIEW_STATE_POSITION_TRACKED_BIT    = 0x8L;
 
     public static final int
         XR_ACTION_TYPE_BOOLEAN_INPUT    = 1,
@@ -193,10 +256,10 @@ public class XR10 {
         XR_ACTION_TYPE_POSE_INPUT       = 4,
         XR_ACTION_TYPE_VIBRATION_OUTPUT = 100;
 
-    public static final int
-        XR_INPUT_SOURCE_LOCALIZED_NAME_USER_PATH_BIT           = 0x1,
-        XR_INPUT_SOURCE_LOCALIZED_NAME_INTERACTION_PROFILE_BIT = 0x2,
-        XR_INPUT_SOURCE_LOCALIZED_NAME_COMPONENT_BIT           = 0x4;
+    public static final long
+        XR_INPUT_SOURCE_LOCALIZED_NAME_USER_PATH_BIT           = 0x1L,
+        XR_INPUT_SOURCE_LOCALIZED_NAME_INTERACTION_PROFILE_BIT = 0x2L,
+        XR_INPUT_SOURCE_LOCALIZED_NAME_COMPONENT_BIT           = 0x4L;
 
     public static final int
         XR_SESSION_STATE_UNKNOWN      = 0,
@@ -271,13 +334,12 @@ public class XR10 {
 
     /** {@code XrResult xrGetInstanceProcAddr(XrInstance instance, char const * name, PFN_xrVoidFunction * function)} */
     public static int nxrGetInstanceProcAddr(long instance, long name, long function) {
-        long __functionAddress = XR.getGlobalCommands().xrGetInstanceProcAddr;
-        return callPPPI(instance, name, function, __functionAddress);
+        var __functionAddress = XR.getGlobalCommands().xrGetInstanceProcAddr;
+        return $.GetInstanceProcAddr(__functionAddress, instance, name, function);
     }
 
     /** {@code XrResult xrGetInstanceProcAddr(XrInstance instance, char const * name, PFN_xrVoidFunction * function)} */
-    @NativeType("XrResult")
-    public static int xrGetInstanceProcAddr(@NativeType("XrInstance") @Nullable XrInstance instance, @NativeType("char const *") ByteBuffer name, @NativeType("PFN_xrVoidFunction *") PointerBuffer function) {
+    public static @NativeType("XrResult") int xrGetInstanceProcAddr(@Nullable XrInstance instance, @NativeType("char const *") ByteBuffer name, @NativeType("PFN_xrVoidFunction *") PointerBuffer function) {
         if (CHECKS) {
             checkNT1(name);
             check(function, 1);
@@ -286,15 +348,15 @@ public class XR10 {
     }
 
     /** {@code XrResult xrGetInstanceProcAddr(XrInstance instance, char const * name, PFN_xrVoidFunction * function)} */
-    @NativeType("XrResult")
-    public static int xrGetInstanceProcAddr(@NativeType("XrInstance") @Nullable XrInstance instance, @NativeType("char const *") CharSequence name, @NativeType("PFN_xrVoidFunction *") PointerBuffer function) {
+    public static @NativeType("XrResult") int xrGetInstanceProcAddr(@Nullable XrInstance instance, @NativeType("char const *") CharSequence name, @NativeType("PFN_xrVoidFunction *") PointerBuffer function) {
         if (CHECKS) {
             check(function, 1);
         }
-        MemoryStack stack = stackGet(); int stackPointer = stack.getPointer();
+        var stack = stackGet();
+        var stackPointer = stack.getPointer();
         try {
             stack.nUTF8(name, true);
-            long nameEncoded = stack.getPointerAddress();
+            var nameEncoded = stack.getPointerAddress();
             return nxrGetInstanceProcAddr(memAddressSafe(instance), nameEncoded, memAddress(function));
         } finally {
             stack.setPointer(stackPointer);
@@ -305,13 +367,12 @@ public class XR10 {
 
     /** {@code XrResult xrEnumerateApiLayerProperties(uint32_t propertyCapacityInput, uint32_t * propertyCountOutput, XrApiLayerProperties * properties)} */
     public static int nxrEnumerateApiLayerProperties(int propertyCapacityInput, long propertyCountOutput, long properties) {
-        long __functionAddress = XR.getGlobalCommands().xrEnumerateApiLayerProperties;
-        return callPPI(propertyCapacityInput, propertyCountOutput, properties, __functionAddress);
+        var __functionAddress = XR.getGlobalCommands().xrEnumerateApiLayerProperties;
+        return $.EnumerateApiLayerProperties(__functionAddress, propertyCapacityInput, propertyCountOutput, properties);
     }
 
     /** {@code XrResult xrEnumerateApiLayerProperties(uint32_t propertyCapacityInput, uint32_t * propertyCountOutput, XrApiLayerProperties * properties)} */
-    @NativeType("XrResult")
-    public static int xrEnumerateApiLayerProperties(@NativeType("uint32_t *") IntBuffer propertyCountOutput, @NativeType("XrApiLayerProperties *") XrApiLayerProperties.@Nullable Buffer properties) {
+    public static @NativeType("XrResult") int xrEnumerateApiLayerProperties(@NativeType("uint32_t *") IntBuffer propertyCountOutput, @NativeType("XrApiLayerProperties *") XrApiLayerProperties.@Nullable Buffer properties) {
         if (CHECKS) {
             check(propertyCountOutput, 1);
         }
@@ -322,13 +383,12 @@ public class XR10 {
 
     /** {@code XrResult xrEnumerateInstanceExtensionProperties(char const * layerName, uint32_t propertyCapacityInput, uint32_t * propertyCountOutput, XrExtensionProperties * properties)} */
     public static int nxrEnumerateInstanceExtensionProperties(long layerName, int propertyCapacityInput, long propertyCountOutput, long properties) {
-        long __functionAddress = XR.getGlobalCommands().xrEnumerateInstanceExtensionProperties;
-        return callPPPI(layerName, propertyCapacityInput, propertyCountOutput, properties, __functionAddress);
+        var __functionAddress = XR.getGlobalCommands().xrEnumerateInstanceExtensionProperties;
+        return $.EnumerateInstanceExtensionProperties(__functionAddress, layerName, propertyCapacityInput, propertyCountOutput, properties);
     }
 
     /** {@code XrResult xrEnumerateInstanceExtensionProperties(char const * layerName, uint32_t propertyCapacityInput, uint32_t * propertyCountOutput, XrExtensionProperties * properties)} */
-    @NativeType("XrResult")
-    public static int xrEnumerateInstanceExtensionProperties(@NativeType("char const *") @Nullable ByteBuffer layerName, @NativeType("uint32_t *") IntBuffer propertyCountOutput, @NativeType("XrExtensionProperties *") XrExtensionProperties.@Nullable Buffer properties) {
+    public static @NativeType("XrResult") int xrEnumerateInstanceExtensionProperties(@Nullable @NativeType("char const *") ByteBuffer layerName, @NativeType("uint32_t *") IntBuffer propertyCountOutput, @NativeType("XrExtensionProperties *") XrExtensionProperties.@Nullable Buffer properties) {
         if (CHECKS) {
             checkNT1Safe(layerName);
             check(propertyCountOutput, 1);
@@ -337,15 +397,15 @@ public class XR10 {
     }
 
     /** {@code XrResult xrEnumerateInstanceExtensionProperties(char const * layerName, uint32_t propertyCapacityInput, uint32_t * propertyCountOutput, XrExtensionProperties * properties)} */
-    @NativeType("XrResult")
-    public static int xrEnumerateInstanceExtensionProperties(@NativeType("char const *") @Nullable CharSequence layerName, @NativeType("uint32_t *") IntBuffer propertyCountOutput, @NativeType("XrExtensionProperties *") XrExtensionProperties.@Nullable Buffer properties) {
+    public static @NativeType("XrResult") int xrEnumerateInstanceExtensionProperties(@Nullable @NativeType("char const *") CharSequence layerName, @NativeType("uint32_t *") IntBuffer propertyCountOutput, @NativeType("XrExtensionProperties *") XrExtensionProperties.@Nullable Buffer properties) {
         if (CHECKS) {
             check(propertyCountOutput, 1);
         }
-        MemoryStack stack = stackGet(); int stackPointer = stack.getPointer();
+        var stack = stackGet();
+        var stackPointer = stack.getPointer();
         try {
             stack.nUTF8Safe(layerName, true);
-            long layerNameEncoded = layerName == null ? NULL : stack.getPointerAddress();
+            var layerNameEncoded = layerName == null ? NULL : stack.getPointerAddress();
             return nxrEnumerateInstanceExtensionProperties(layerNameEncoded, remainingSafe(properties), memAddress(propertyCountOutput), memAddressSafe(properties));
         } finally {
             stack.setPointer(stackPointer);
@@ -356,16 +416,15 @@ public class XR10 {
 
     /** {@code XrResult xrCreateInstance(XrInstanceCreateInfo const * createInfo, XrInstance * instance)} */
     public static int nxrCreateInstance(long createInfo, long instance) {
-        long __functionAddress = XR.getGlobalCommands().xrCreateInstance;
+        var __functionAddress = XR.getGlobalCommands().xrCreateInstance;
         if (CHECKS) {
             XrInstanceCreateInfo.validate(createInfo);
         }
-        return callPPI(createInfo, instance, __functionAddress);
+        return $.CreateInstance(__functionAddress, createInfo, instance);
     }
 
     /** {@code XrResult xrCreateInstance(XrInstanceCreateInfo const * createInfo, XrInstance * instance)} */
-    @NativeType("XrResult")
-    public static int xrCreateInstance(@NativeType("XrInstanceCreateInfo const *") XrInstanceCreateInfo createInfo, @NativeType("XrInstance *") PointerBuffer instance) {
+    public static @NativeType("XrResult") int xrCreateInstance(@NativeType("XrInstanceCreateInfo const *") XrInstanceCreateInfo createInfo, @NativeType("XrInstance *") PointerBuffer instance) {
         if (CHECKS) {
             check(instance, 1);
         }
@@ -375,23 +434,21 @@ public class XR10 {
     // --- [ xrDestroyInstance ] ---
 
     /** {@code XrResult xrDestroyInstance(XrInstance instance)} */
-    @NativeType("XrResult")
-    public static int xrDestroyInstance(XrInstance instance) {
-        long __functionAddress = instance.getCapabilities().xrDestroyInstance;
-        return callPI(instance.address(), __functionAddress);
+    public static @NativeType("XrResult") int xrDestroyInstance(XrInstance instance) {
+        var __functionAddress = instance.capabilities().xrDestroyInstance;
+        return $.DestroyInstance(__functionAddress, instance.address());
     }
 
     // --- [ xrGetInstanceProperties ] ---
 
     /** {@code XrResult xrGetInstanceProperties(XrInstance instance, XrInstanceProperties * instanceProperties)} */
     public static int nxrGetInstanceProperties(XrInstance instance, long instanceProperties) {
-        long __functionAddress = instance.getCapabilities().xrGetInstanceProperties;
-        return callPPI(instance.address(), instanceProperties, __functionAddress);
+        var __functionAddress = instance.capabilities().xrGetInstanceProperties;
+        return $.GetInstanceProperties(__functionAddress, instance.address(), instanceProperties);
     }
 
     /** {@code XrResult xrGetInstanceProperties(XrInstance instance, XrInstanceProperties * instanceProperties)} */
-    @NativeType("XrResult")
-    public static int xrGetInstanceProperties(XrInstance instance, @NativeType("XrInstanceProperties *") XrInstanceProperties instanceProperties) {
+    public static @NativeType("XrResult") int xrGetInstanceProperties(XrInstance instance, @NativeType("XrInstanceProperties *") XrInstanceProperties instanceProperties) {
         return nxrGetInstanceProperties(instance, instanceProperties.address());
     }
 
@@ -399,13 +456,12 @@ public class XR10 {
 
     /** {@code XrResult xrPollEvent(XrInstance instance, XrEventDataBuffer * eventData)} */
     public static int nxrPollEvent(XrInstance instance, long eventData) {
-        long __functionAddress = instance.getCapabilities().xrPollEvent;
-        return callPPI(instance.address(), eventData, __functionAddress);
+        var __functionAddress = instance.capabilities().xrPollEvent;
+        return $.PollEvent(__functionAddress, instance.address(), eventData);
     }
 
     /** {@code XrResult xrPollEvent(XrInstance instance, XrEventDataBuffer * eventData)} */
-    @NativeType("XrResult")
-    public static int xrPollEvent(XrInstance instance, @NativeType("XrEventDataBuffer *") XrEventDataBuffer eventData) {
+    public static @NativeType("XrResult") int xrPollEvent(XrInstance instance, @NativeType("XrEventDataBuffer *") XrEventDataBuffer eventData) {
         return nxrPollEvent(instance, eventData.address());
     }
 
@@ -413,13 +469,12 @@ public class XR10 {
 
     /** {@code XrResult xrResultToString(XrInstance instance, XrResult value, char * buffer)} */
     public static int nxrResultToString(XrInstance instance, int value, long buffer) {
-        long __functionAddress = instance.getCapabilities().xrResultToString;
-        return callPPI(instance.address(), value, buffer, __functionAddress);
+        var __functionAddress = instance.capabilities().xrResultToString;
+        return $.ResultToString(__functionAddress, instance.address(), value, buffer);
     }
 
     /** {@code XrResult xrResultToString(XrInstance instance, XrResult value, char * buffer)} */
-    @NativeType("XrResult")
-    public static int xrResultToString(XrInstance instance, @NativeType("XrResult") int value, @NativeType("char *") ByteBuffer buffer) {
+    public static @NativeType("XrResult") int xrResultToString(XrInstance instance, @NativeType("XrResult") int value, @NativeType("char *") ByteBuffer buffer) {
         if (CHECKS) {
             check(buffer, XR_MAX_RESULT_STRING_SIZE);
         }
@@ -430,13 +485,12 @@ public class XR10 {
 
     /** {@code XrResult xrStructureTypeToString(XrInstance instance, XrStructureType value, char * buffer)} */
     public static int nxrStructureTypeToString(XrInstance instance, int value, long buffer) {
-        long __functionAddress = instance.getCapabilities().xrStructureTypeToString;
-        return callPPI(instance.address(), value, buffer, __functionAddress);
+        var __functionAddress = instance.capabilities().xrStructureTypeToString;
+        return $.StructureTypeToString(__functionAddress, instance.address(), value, buffer);
     }
 
     /** {@code XrResult xrStructureTypeToString(XrInstance instance, XrStructureType value, char * buffer)} */
-    @NativeType("XrResult")
-    public static int xrStructureTypeToString(XrInstance instance, @NativeType("XrStructureType") int value, @NativeType("char *") ByteBuffer buffer) {
+    public static @NativeType("XrResult") int xrStructureTypeToString(XrInstance instance, @NativeType("XrStructureType") int value, @NativeType("char *") ByteBuffer buffer) {
         if (CHECKS) {
             check(buffer, XR_MAX_STRUCTURE_NAME_SIZE);
         }
@@ -447,13 +501,12 @@ public class XR10 {
 
     /** {@code XrResult xrGetSystem(XrInstance instance, XrSystemGetInfo const * getInfo, XrSystemId * systemId)} */
     public static int nxrGetSystem(XrInstance instance, long getInfo, long systemId) {
-        long __functionAddress = instance.getCapabilities().xrGetSystem;
-        return callPPPI(instance.address(), getInfo, systemId, __functionAddress);
+        var __functionAddress = instance.capabilities().xrGetSystem;
+        return $.GetSystem(__functionAddress, instance.address(), getInfo, systemId);
     }
 
     /** {@code XrResult xrGetSystem(XrInstance instance, XrSystemGetInfo const * getInfo, XrSystemId * systemId)} */
-    @NativeType("XrResult")
-    public static int xrGetSystem(XrInstance instance, @NativeType("XrSystemGetInfo const *") XrSystemGetInfo getInfo, @NativeType("XrSystemId *") LongBuffer systemId) {
+    public static @NativeType("XrResult") int xrGetSystem(XrInstance instance, @NativeType("XrSystemGetInfo const *") XrSystemGetInfo getInfo, @NativeType("XrSystemId *") LongBuffer systemId) {
         if (CHECKS) {
             check(systemId, 1);
         }
@@ -464,13 +517,12 @@ public class XR10 {
 
     /** {@code XrResult xrGetSystemProperties(XrInstance instance, XrSystemId systemId, XrSystemProperties * properties)} */
     public static int nxrGetSystemProperties(XrInstance instance, long systemId, long properties) {
-        long __functionAddress = instance.getCapabilities().xrGetSystemProperties;
-        return callPJPI(instance.address(), systemId, properties, __functionAddress);
+        var __functionAddress = instance.capabilities().xrGetSystemProperties;
+        return $.GetSystemProperties(__functionAddress, instance.address(), systemId, properties);
     }
 
     /** {@code XrResult xrGetSystemProperties(XrInstance instance, XrSystemId systemId, XrSystemProperties * properties)} */
-    @NativeType("XrResult")
-    public static int xrGetSystemProperties(XrInstance instance, @NativeType("XrSystemId") long systemId, @NativeType("XrSystemProperties *") XrSystemProperties properties) {
+    public static @NativeType("XrResult") int xrGetSystemProperties(XrInstance instance, @NativeType("XrSystemId") long systemId, @NativeType("XrSystemProperties *") XrSystemProperties properties) {
         return nxrGetSystemProperties(instance, systemId, properties.address());
     }
 
@@ -478,13 +530,12 @@ public class XR10 {
 
     /** {@code XrResult xrEnumerateEnvironmentBlendModes(XrInstance instance, XrSystemId systemId, XrViewConfigurationType viewConfigurationType, uint32_t environmentBlendModeCapacityInput, uint32_t * environmentBlendModeCountOutput, XrEnvironmentBlendMode * environmentBlendModes)} */
     public static int nxrEnumerateEnvironmentBlendModes(XrInstance instance, long systemId, int viewConfigurationType, int environmentBlendModeCapacityInput, long environmentBlendModeCountOutput, long environmentBlendModes) {
-        long __functionAddress = instance.getCapabilities().xrEnumerateEnvironmentBlendModes;
-        return callPJPPI(instance.address(), systemId, viewConfigurationType, environmentBlendModeCapacityInput, environmentBlendModeCountOutput, environmentBlendModes, __functionAddress);
+        var __functionAddress = instance.capabilities().xrEnumerateEnvironmentBlendModes;
+        return $.EnumerateEnvironmentBlendModes(__functionAddress, instance.address(), systemId, viewConfigurationType, environmentBlendModeCapacityInput, environmentBlendModeCountOutput, environmentBlendModes);
     }
 
     /** {@code XrResult xrEnumerateEnvironmentBlendModes(XrInstance instance, XrSystemId systemId, XrViewConfigurationType viewConfigurationType, uint32_t environmentBlendModeCapacityInput, uint32_t * environmentBlendModeCountOutput, XrEnvironmentBlendMode * environmentBlendModes)} */
-    @NativeType("XrResult")
-    public static int xrEnumerateEnvironmentBlendModes(XrInstance instance, @NativeType("XrSystemId") long systemId, @NativeType("XrViewConfigurationType") int viewConfigurationType, @NativeType("uint32_t *") IntBuffer environmentBlendModeCountOutput, @NativeType("XrEnvironmentBlendMode *") @Nullable IntBuffer environmentBlendModes) {
+    public static @NativeType("XrResult") int xrEnumerateEnvironmentBlendModes(XrInstance instance, @NativeType("XrSystemId") long systemId, @NativeType("XrViewConfigurationType") int viewConfigurationType, @NativeType("uint32_t *") IntBuffer environmentBlendModeCountOutput, @Nullable @NativeType("XrEnvironmentBlendMode *") IntBuffer environmentBlendModes) {
         if (CHECKS) {
             check(environmentBlendModeCountOutput, 1);
         }
@@ -495,13 +546,12 @@ public class XR10 {
 
     /** {@code XrResult xrCreateSession(XrInstance instance, XrSessionCreateInfo const * createInfo, XrSession * session)} */
     public static int nxrCreateSession(XrInstance instance, long createInfo, long session) {
-        long __functionAddress = instance.getCapabilities().xrCreateSession;
-        return callPPPI(instance.address(), createInfo, session, __functionAddress);
+        var __functionAddress = instance.capabilities().xrCreateSession;
+        return $.CreateSession(__functionAddress, instance.address(), createInfo, session);
     }
 
     /** {@code XrResult xrCreateSession(XrInstance instance, XrSessionCreateInfo const * createInfo, XrSession * session)} */
-    @NativeType("XrResult")
-    public static int xrCreateSession(XrInstance instance, @NativeType("XrSessionCreateInfo const *") XrSessionCreateInfo createInfo, @NativeType("XrSession *") PointerBuffer session) {
+    public static @NativeType("XrResult") int xrCreateSession(XrInstance instance, @NativeType("XrSessionCreateInfo const *") XrSessionCreateInfo createInfo, @NativeType("XrSession *") PointerBuffer session) {
         if (CHECKS) {
             check(session, 1);
         }
@@ -511,23 +561,21 @@ public class XR10 {
     // --- [ xrDestroySession ] ---
 
     /** {@code XrResult xrDestroySession(XrSession session)} */
-    @NativeType("XrResult")
-    public static int xrDestroySession(XrSession session) {
-        long __functionAddress = session.getCapabilities().xrDestroySession;
-        return callPI(session.address(), __functionAddress);
+    public static @NativeType("XrResult") int xrDestroySession(XrSession session) {
+        var __functionAddress = session.capabilities().xrDestroySession;
+        return $.DestroySession(__functionAddress, session.address());
     }
 
     // --- [ xrEnumerateReferenceSpaces ] ---
 
     /** {@code XrResult xrEnumerateReferenceSpaces(XrSession session, uint32_t spaceCapacityInput, uint32_t * spaceCountOutput, XrReferenceSpaceType * spaces)} */
     public static int nxrEnumerateReferenceSpaces(XrSession session, int spaceCapacityInput, long spaceCountOutput, long spaces) {
-        long __functionAddress = session.getCapabilities().xrEnumerateReferenceSpaces;
-        return callPPPI(session.address(), spaceCapacityInput, spaceCountOutput, spaces, __functionAddress);
+        var __functionAddress = session.capabilities().xrEnumerateReferenceSpaces;
+        return $.EnumerateReferenceSpaces(__functionAddress, session.address(), spaceCapacityInput, spaceCountOutput, spaces);
     }
 
     /** {@code XrResult xrEnumerateReferenceSpaces(XrSession session, uint32_t spaceCapacityInput, uint32_t * spaceCountOutput, XrReferenceSpaceType * spaces)} */
-    @NativeType("XrResult")
-    public static int xrEnumerateReferenceSpaces(XrSession session, @NativeType("uint32_t *") IntBuffer spaceCountOutput, @NativeType("XrReferenceSpaceType *") @Nullable IntBuffer spaces) {
+    public static @NativeType("XrResult") int xrEnumerateReferenceSpaces(XrSession session, @NativeType("uint32_t *") IntBuffer spaceCountOutput, @Nullable @NativeType("XrReferenceSpaceType *") IntBuffer spaces) {
         if (CHECKS) {
             check(spaceCountOutput, 1);
         }
@@ -538,13 +586,12 @@ public class XR10 {
 
     /** {@code XrResult xrCreateReferenceSpace(XrSession session, XrReferenceSpaceCreateInfo const * createInfo, XrSpace * space)} */
     public static int nxrCreateReferenceSpace(XrSession session, long createInfo, long space) {
-        long __functionAddress = session.getCapabilities().xrCreateReferenceSpace;
-        return callPPPI(session.address(), createInfo, space, __functionAddress);
+        var __functionAddress = session.capabilities().xrCreateReferenceSpace;
+        return $.CreateReferenceSpace(__functionAddress, session.address(), createInfo, space);
     }
 
     /** {@code XrResult xrCreateReferenceSpace(XrSession session, XrReferenceSpaceCreateInfo const * createInfo, XrSpace * space)} */
-    @NativeType("XrResult")
-    public static int xrCreateReferenceSpace(XrSession session, @NativeType("XrReferenceSpaceCreateInfo const *") XrReferenceSpaceCreateInfo createInfo, @NativeType("XrSpace *") PointerBuffer space) {
+    public static @NativeType("XrResult") int xrCreateReferenceSpace(XrSession session, @NativeType("XrReferenceSpaceCreateInfo const *") XrReferenceSpaceCreateInfo createInfo, @NativeType("XrSpace *") PointerBuffer space) {
         if (CHECKS) {
             check(space, 1);
         }
@@ -555,13 +602,12 @@ public class XR10 {
 
     /** {@code XrResult xrGetReferenceSpaceBoundsRect(XrSession session, XrReferenceSpaceType referenceSpaceType, XrExtent2Df * bounds)} */
     public static int nxrGetReferenceSpaceBoundsRect(XrSession session, int referenceSpaceType, long bounds) {
-        long __functionAddress = session.getCapabilities().xrGetReferenceSpaceBoundsRect;
-        return callPPI(session.address(), referenceSpaceType, bounds, __functionAddress);
+        var __functionAddress = session.capabilities().xrGetReferenceSpaceBoundsRect;
+        return $.GetReferenceSpaceBoundsRect(__functionAddress, session.address(), referenceSpaceType, bounds);
     }
 
     /** {@code XrResult xrGetReferenceSpaceBoundsRect(XrSession session, XrReferenceSpaceType referenceSpaceType, XrExtent2Df * bounds)} */
-    @NativeType("XrResult")
-    public static int xrGetReferenceSpaceBoundsRect(XrSession session, @NativeType("XrReferenceSpaceType") int referenceSpaceType, @NativeType("XrExtent2Df *") XrExtent2Df bounds) {
+    public static @NativeType("XrResult") int xrGetReferenceSpaceBoundsRect(XrSession session, @NativeType("XrReferenceSpaceType") int referenceSpaceType, @NativeType("XrExtent2Df *") XrExtent2Df bounds) {
         return nxrGetReferenceSpaceBoundsRect(session, referenceSpaceType, bounds.address());
     }
 
@@ -569,16 +615,15 @@ public class XR10 {
 
     /** {@code XrResult xrCreateActionSpace(XrSession session, XrActionSpaceCreateInfo const * createInfo, XrSpace * space)} */
     public static int nxrCreateActionSpace(XrSession session, long createInfo, long space) {
-        long __functionAddress = session.getCapabilities().xrCreateActionSpace;
+        var __functionAddress = session.capabilities().xrCreateActionSpace;
         if (CHECKS) {
             XrActionSpaceCreateInfo.validate(createInfo);
         }
-        return callPPPI(session.address(), createInfo, space, __functionAddress);
+        return $.CreateActionSpace(__functionAddress, session.address(), createInfo, space);
     }
 
     /** {@code XrResult xrCreateActionSpace(XrSession session, XrActionSpaceCreateInfo const * createInfo, XrSpace * space)} */
-    @NativeType("XrResult")
-    public static int xrCreateActionSpace(XrSession session, @NativeType("XrActionSpaceCreateInfo const *") XrActionSpaceCreateInfo createInfo, @NativeType("XrSpace *") PointerBuffer space) {
+    public static @NativeType("XrResult") int xrCreateActionSpace(XrSession session, @NativeType("XrActionSpaceCreateInfo const *") XrActionSpaceCreateInfo createInfo, @NativeType("XrSpace *") PointerBuffer space) {
         if (CHECKS) {
             check(space, 1);
         }
@@ -589,36 +634,33 @@ public class XR10 {
 
     /** {@code XrResult xrLocateSpace(XrSpace space, XrSpace baseSpace, XrTime time, XrSpaceLocation * location)} */
     public static int nxrLocateSpace(XrSpace space, XrSpace baseSpace, long time, long location) {
-        long __functionAddress = space.getCapabilities().xrLocateSpace;
-        return callPPJPI(space.address(), baseSpace.address(), time, location, __functionAddress);
+        var __functionAddress = space.capabilities().xrLocateSpace;
+        return $.LocateSpace(__functionAddress, space.address(), baseSpace.address(), time, location);
     }
 
     /** {@code XrResult xrLocateSpace(XrSpace space, XrSpace baseSpace, XrTime time, XrSpaceLocation * location)} */
-    @NativeType("XrResult")
-    public static int xrLocateSpace(XrSpace space, XrSpace baseSpace, @NativeType("XrTime") long time, @NativeType("XrSpaceLocation *") XrSpaceLocation location) {
+    public static @NativeType("XrResult") int xrLocateSpace(XrSpace space, XrSpace baseSpace, @NativeType("XrTime") long time, @NativeType("XrSpaceLocation *") XrSpaceLocation location) {
         return nxrLocateSpace(space, baseSpace, time, location.address());
     }
 
     // --- [ xrDestroySpace ] ---
 
     /** {@code XrResult xrDestroySpace(XrSpace space)} */
-    @NativeType("XrResult")
-    public static int xrDestroySpace(XrSpace space) {
-        long __functionAddress = space.getCapabilities().xrDestroySpace;
-        return callPI(space.address(), __functionAddress);
+    public static @NativeType("XrResult") int xrDestroySpace(XrSpace space) {
+        var __functionAddress = space.capabilities().xrDestroySpace;
+        return $.DestroySpace(__functionAddress, space.address());
     }
 
     // --- [ xrEnumerateViewConfigurations ] ---
 
     /** {@code XrResult xrEnumerateViewConfigurations(XrInstance instance, XrSystemId systemId, uint32_t viewConfigurationTypeCapacityInput, uint32_t * viewConfigurationTypeCountOutput, XrViewConfigurationType * viewConfigurationTypes)} */
     public static int nxrEnumerateViewConfigurations(XrInstance instance, long systemId, int viewConfigurationTypeCapacityInput, long viewConfigurationTypeCountOutput, long viewConfigurationTypes) {
-        long __functionAddress = instance.getCapabilities().xrEnumerateViewConfigurations;
-        return callPJPPI(instance.address(), systemId, viewConfigurationTypeCapacityInput, viewConfigurationTypeCountOutput, viewConfigurationTypes, __functionAddress);
+        var __functionAddress = instance.capabilities().xrEnumerateViewConfigurations;
+        return $.EnumerateViewConfigurations(__functionAddress, instance.address(), systemId, viewConfigurationTypeCapacityInput, viewConfigurationTypeCountOutput, viewConfigurationTypes);
     }
 
     /** {@code XrResult xrEnumerateViewConfigurations(XrInstance instance, XrSystemId systemId, uint32_t viewConfigurationTypeCapacityInput, uint32_t * viewConfigurationTypeCountOutput, XrViewConfigurationType * viewConfigurationTypes)} */
-    @NativeType("XrResult")
-    public static int xrEnumerateViewConfigurations(XrInstance instance, @NativeType("XrSystemId") long systemId, @NativeType("uint32_t *") IntBuffer viewConfigurationTypeCountOutput, @NativeType("XrViewConfigurationType *") @Nullable IntBuffer viewConfigurationTypes) {
+    public static @NativeType("XrResult") int xrEnumerateViewConfigurations(XrInstance instance, @NativeType("XrSystemId") long systemId, @NativeType("uint32_t *") IntBuffer viewConfigurationTypeCountOutput, @Nullable @NativeType("XrViewConfigurationType *") IntBuffer viewConfigurationTypes) {
         if (CHECKS) {
             check(viewConfigurationTypeCountOutput, 1);
         }
@@ -629,13 +671,12 @@ public class XR10 {
 
     /** {@code XrResult xrGetViewConfigurationProperties(XrInstance instance, XrSystemId systemId, XrViewConfigurationType viewConfigurationType, XrViewConfigurationProperties * configurationProperties)} */
     public static int nxrGetViewConfigurationProperties(XrInstance instance, long systemId, int viewConfigurationType, long configurationProperties) {
-        long __functionAddress = instance.getCapabilities().xrGetViewConfigurationProperties;
-        return callPJPI(instance.address(), systemId, viewConfigurationType, configurationProperties, __functionAddress);
+        var __functionAddress = instance.capabilities().xrGetViewConfigurationProperties;
+        return $.GetViewConfigurationProperties(__functionAddress, instance.address(), systemId, viewConfigurationType, configurationProperties);
     }
 
     /** {@code XrResult xrGetViewConfigurationProperties(XrInstance instance, XrSystemId systemId, XrViewConfigurationType viewConfigurationType, XrViewConfigurationProperties * configurationProperties)} */
-    @NativeType("XrResult")
-    public static int xrGetViewConfigurationProperties(XrInstance instance, @NativeType("XrSystemId") long systemId, @NativeType("XrViewConfigurationType") int viewConfigurationType, @NativeType("XrViewConfigurationProperties *") XrViewConfigurationProperties configurationProperties) {
+    public static @NativeType("XrResult") int xrGetViewConfigurationProperties(XrInstance instance, @NativeType("XrSystemId") long systemId, @NativeType("XrViewConfigurationType") int viewConfigurationType, @NativeType("XrViewConfigurationProperties *") XrViewConfigurationProperties configurationProperties) {
         return nxrGetViewConfigurationProperties(instance, systemId, viewConfigurationType, configurationProperties.address());
     }
 
@@ -643,13 +684,12 @@ public class XR10 {
 
     /** {@code XrResult xrEnumerateViewConfigurationViews(XrInstance instance, XrSystemId systemId, XrViewConfigurationType viewConfigurationType, uint32_t viewCapacityInput, uint32_t * viewCountOutput, XrViewConfigurationView * views)} */
     public static int nxrEnumerateViewConfigurationViews(XrInstance instance, long systemId, int viewConfigurationType, int viewCapacityInput, long viewCountOutput, long views) {
-        long __functionAddress = instance.getCapabilities().xrEnumerateViewConfigurationViews;
-        return callPJPPI(instance.address(), systemId, viewConfigurationType, viewCapacityInput, viewCountOutput, views, __functionAddress);
+        var __functionAddress = instance.capabilities().xrEnumerateViewConfigurationViews;
+        return $.EnumerateViewConfigurationViews(__functionAddress, instance.address(), systemId, viewConfigurationType, viewCapacityInput, viewCountOutput, views);
     }
 
     /** {@code XrResult xrEnumerateViewConfigurationViews(XrInstance instance, XrSystemId systemId, XrViewConfigurationType viewConfigurationType, uint32_t viewCapacityInput, uint32_t * viewCountOutput, XrViewConfigurationView * views)} */
-    @NativeType("XrResult")
-    public static int xrEnumerateViewConfigurationViews(XrInstance instance, @NativeType("XrSystemId") long systemId, @NativeType("XrViewConfigurationType") int viewConfigurationType, @NativeType("uint32_t *") IntBuffer viewCountOutput, @NativeType("XrViewConfigurationView *") XrViewConfigurationView.@Nullable Buffer views) {
+    public static @NativeType("XrResult") int xrEnumerateViewConfigurationViews(XrInstance instance, @NativeType("XrSystemId") long systemId, @NativeType("XrViewConfigurationType") int viewConfigurationType, @NativeType("uint32_t *") IntBuffer viewCountOutput, @NativeType("XrViewConfigurationView *") XrViewConfigurationView.@Nullable Buffer views) {
         if (CHECKS) {
             check(viewCountOutput, 1);
         }
@@ -660,13 +700,12 @@ public class XR10 {
 
     /** {@code XrResult xrEnumerateSwapchainFormats(XrSession session, uint32_t formatCapacityInput, uint32_t * formatCountOutput, int64_t * formats)} */
     public static int nxrEnumerateSwapchainFormats(XrSession session, int formatCapacityInput, long formatCountOutput, long formats) {
-        long __functionAddress = session.getCapabilities().xrEnumerateSwapchainFormats;
-        return callPPPI(session.address(), formatCapacityInput, formatCountOutput, formats, __functionAddress);
+        var __functionAddress = session.capabilities().xrEnumerateSwapchainFormats;
+        return $.EnumerateSwapchainFormats(__functionAddress, session.address(), formatCapacityInput, formatCountOutput, formats);
     }
 
     /** {@code XrResult xrEnumerateSwapchainFormats(XrSession session, uint32_t formatCapacityInput, uint32_t * formatCountOutput, int64_t * formats)} */
-    @NativeType("XrResult")
-    public static int xrEnumerateSwapchainFormats(XrSession session, @NativeType("uint32_t *") IntBuffer formatCountOutput, @NativeType("int64_t *") @Nullable LongBuffer formats) {
+    public static @NativeType("XrResult") int xrEnumerateSwapchainFormats(XrSession session, @NativeType("uint32_t *") IntBuffer formatCountOutput, @Nullable @NativeType("int64_t *") LongBuffer formats) {
         if (CHECKS) {
             check(formatCountOutput, 1);
         }
@@ -677,13 +716,12 @@ public class XR10 {
 
     /** {@code XrResult xrCreateSwapchain(XrSession session, XrSwapchainCreateInfo const * createInfo, XrSwapchain * swapchain)} */
     public static int nxrCreateSwapchain(XrSession session, long createInfo, long swapchain) {
-        long __functionAddress = session.getCapabilities().xrCreateSwapchain;
-        return callPPPI(session.address(), createInfo, swapchain, __functionAddress);
+        var __functionAddress = session.capabilities().xrCreateSwapchain;
+        return $.CreateSwapchain(__functionAddress, session.address(), createInfo, swapchain);
     }
 
     /** {@code XrResult xrCreateSwapchain(XrSession session, XrSwapchainCreateInfo const * createInfo, XrSwapchain * swapchain)} */
-    @NativeType("XrResult")
-    public static int xrCreateSwapchain(XrSession session, @NativeType("XrSwapchainCreateInfo const *") XrSwapchainCreateInfo createInfo, @NativeType("XrSwapchain *") PointerBuffer swapchain) {
+    public static @NativeType("XrResult") int xrCreateSwapchain(XrSession session, @NativeType("XrSwapchainCreateInfo const *") XrSwapchainCreateInfo createInfo, @NativeType("XrSwapchain *") PointerBuffer swapchain) {
         if (CHECKS) {
             check(swapchain, 1);
         }
@@ -693,23 +731,21 @@ public class XR10 {
     // --- [ xrDestroySwapchain ] ---
 
     /** {@code XrResult xrDestroySwapchain(XrSwapchain swapchain)} */
-    @NativeType("XrResult")
-    public static int xrDestroySwapchain(XrSwapchain swapchain) {
-        long __functionAddress = swapchain.getCapabilities().xrDestroySwapchain;
-        return callPI(swapchain.address(), __functionAddress);
+    public static @NativeType("XrResult") int xrDestroySwapchain(XrSwapchain swapchain) {
+        var __functionAddress = swapchain.capabilities().xrDestroySwapchain;
+        return $.DestroySwapchain(__functionAddress, swapchain.address());
     }
 
     // --- [ xrEnumerateSwapchainImages ] ---
 
     /** {@code XrResult xrEnumerateSwapchainImages(XrSwapchain swapchain, uint32_t imageCapacityInput, uint32_t * imageCountOutput, XrSwapchainImageBaseHeader * images)} */
     public static int nxrEnumerateSwapchainImages(XrSwapchain swapchain, int imageCapacityInput, long imageCountOutput, long images) {
-        long __functionAddress = swapchain.getCapabilities().xrEnumerateSwapchainImages;
-        return callPPPI(swapchain.address(), imageCapacityInput, imageCountOutput, images, __functionAddress);
+        var __functionAddress = swapchain.capabilities().xrEnumerateSwapchainImages;
+        return $.EnumerateSwapchainImages(__functionAddress, swapchain.address(), imageCapacityInput, imageCountOutput, images);
     }
 
     /** {@code XrResult xrEnumerateSwapchainImages(XrSwapchain swapchain, uint32_t imageCapacityInput, uint32_t * imageCountOutput, XrSwapchainImageBaseHeader * images)} */
-    @NativeType("XrResult")
-    public static int xrEnumerateSwapchainImages(XrSwapchain swapchain, @NativeType("uint32_t *") IntBuffer imageCountOutput, @NativeType("XrSwapchainImageBaseHeader *") XrSwapchainImageBaseHeader.@Nullable Buffer images) {
+    public static @NativeType("XrResult") int xrEnumerateSwapchainImages(XrSwapchain swapchain, @NativeType("uint32_t *") IntBuffer imageCountOutput, @NativeType("XrSwapchainImageBaseHeader *") XrSwapchainImageBaseHeader.@Nullable Buffer images) {
         if (CHECKS) {
             check(imageCountOutput, 1);
         }
@@ -720,13 +756,12 @@ public class XR10 {
 
     /** {@code XrResult xrAcquireSwapchainImage(XrSwapchain swapchain, XrSwapchainImageAcquireInfo const * acquireInfo, uint32_t * index)} */
     public static int nxrAcquireSwapchainImage(XrSwapchain swapchain, long acquireInfo, long index) {
-        long __functionAddress = swapchain.getCapabilities().xrAcquireSwapchainImage;
-        return callPPPI(swapchain.address(), acquireInfo, index, __functionAddress);
+        var __functionAddress = swapchain.capabilities().xrAcquireSwapchainImage;
+        return $.AcquireSwapchainImage(__functionAddress, swapchain.address(), acquireInfo, index);
     }
 
     /** {@code XrResult xrAcquireSwapchainImage(XrSwapchain swapchain, XrSwapchainImageAcquireInfo const * acquireInfo, uint32_t * index)} */
-    @NativeType("XrResult")
-    public static int xrAcquireSwapchainImage(XrSwapchain swapchain, @NativeType("XrSwapchainImageAcquireInfo const *") @Nullable XrSwapchainImageAcquireInfo acquireInfo, @NativeType("uint32_t *") IntBuffer index) {
+    public static @NativeType("XrResult") int xrAcquireSwapchainImage(XrSwapchain swapchain, @Nullable @NativeType("XrSwapchainImageAcquireInfo const *") XrSwapchainImageAcquireInfo acquireInfo, @NativeType("uint32_t *") IntBuffer index) {
         if (CHECKS) {
             check(index, 1);
         }
@@ -737,13 +772,12 @@ public class XR10 {
 
     /** {@code XrResult xrWaitSwapchainImage(XrSwapchain swapchain, XrSwapchainImageWaitInfo const * waitInfo)} */
     public static int nxrWaitSwapchainImage(XrSwapchain swapchain, long waitInfo) {
-        long __functionAddress = swapchain.getCapabilities().xrWaitSwapchainImage;
-        return callPPI(swapchain.address(), waitInfo, __functionAddress);
+        var __functionAddress = swapchain.capabilities().xrWaitSwapchainImage;
+        return $.WaitSwapchainImage(__functionAddress, swapchain.address(), waitInfo);
     }
 
     /** {@code XrResult xrWaitSwapchainImage(XrSwapchain swapchain, XrSwapchainImageWaitInfo const * waitInfo)} */
-    @NativeType("XrResult")
-    public static int xrWaitSwapchainImage(XrSwapchain swapchain, @NativeType("XrSwapchainImageWaitInfo const *") XrSwapchainImageWaitInfo waitInfo) {
+    public static @NativeType("XrResult") int xrWaitSwapchainImage(XrSwapchain swapchain, @NativeType("XrSwapchainImageWaitInfo const *") XrSwapchainImageWaitInfo waitInfo) {
         return nxrWaitSwapchainImage(swapchain, waitInfo.address());
     }
 
@@ -751,13 +785,12 @@ public class XR10 {
 
     /** {@code XrResult xrReleaseSwapchainImage(XrSwapchain swapchain, XrSwapchainImageReleaseInfo const * releaseInfo)} */
     public static int nxrReleaseSwapchainImage(XrSwapchain swapchain, long releaseInfo) {
-        long __functionAddress = swapchain.getCapabilities().xrReleaseSwapchainImage;
-        return callPPI(swapchain.address(), releaseInfo, __functionAddress);
+        var __functionAddress = swapchain.capabilities().xrReleaseSwapchainImage;
+        return $.ReleaseSwapchainImage(__functionAddress, swapchain.address(), releaseInfo);
     }
 
     /** {@code XrResult xrReleaseSwapchainImage(XrSwapchain swapchain, XrSwapchainImageReleaseInfo const * releaseInfo)} */
-    @NativeType("XrResult")
-    public static int xrReleaseSwapchainImage(XrSwapchain swapchain, @NativeType("XrSwapchainImageReleaseInfo const *") @Nullable XrSwapchainImageReleaseInfo releaseInfo) {
+    public static @NativeType("XrResult") int xrReleaseSwapchainImage(XrSwapchain swapchain, @Nullable @NativeType("XrSwapchainImageReleaseInfo const *") XrSwapchainImageReleaseInfo releaseInfo) {
         return nxrReleaseSwapchainImage(swapchain, memAddressSafe(releaseInfo));
     }
 
@@ -765,45 +798,41 @@ public class XR10 {
 
     /** {@code XrResult xrBeginSession(XrSession session, XrSessionBeginInfo const * beginInfo)} */
     public static int nxrBeginSession(XrSession session, long beginInfo) {
-        long __functionAddress = session.getCapabilities().xrBeginSession;
-        return callPPI(session.address(), beginInfo, __functionAddress);
+        var __functionAddress = session.capabilities().xrBeginSession;
+        return $.BeginSession(__functionAddress, session.address(), beginInfo);
     }
 
     /** {@code XrResult xrBeginSession(XrSession session, XrSessionBeginInfo const * beginInfo)} */
-    @NativeType("XrResult")
-    public static int xrBeginSession(XrSession session, @NativeType("XrSessionBeginInfo const *") XrSessionBeginInfo beginInfo) {
+    public static @NativeType("XrResult") int xrBeginSession(XrSession session, @NativeType("XrSessionBeginInfo const *") XrSessionBeginInfo beginInfo) {
         return nxrBeginSession(session, beginInfo.address());
     }
 
     // --- [ xrEndSession ] ---
 
     /** {@code XrResult xrEndSession(XrSession session)} */
-    @NativeType("XrResult")
-    public static int xrEndSession(XrSession session) {
-        long __functionAddress = session.getCapabilities().xrEndSession;
-        return callPI(session.address(), __functionAddress);
+    public static @NativeType("XrResult") int xrEndSession(XrSession session) {
+        var __functionAddress = session.capabilities().xrEndSession;
+        return $.EndSession(__functionAddress, session.address());
     }
 
     // --- [ xrRequestExitSession ] ---
 
     /** {@code XrResult xrRequestExitSession(XrSession session)} */
-    @NativeType("XrResult")
-    public static int xrRequestExitSession(XrSession session) {
-        long __functionAddress = session.getCapabilities().xrRequestExitSession;
-        return callPI(session.address(), __functionAddress);
+    public static @NativeType("XrResult") int xrRequestExitSession(XrSession session) {
+        var __functionAddress = session.capabilities().xrRequestExitSession;
+        return $.RequestExitSession(__functionAddress, session.address());
     }
 
     // --- [ xrWaitFrame ] ---
 
     /** {@code XrResult xrWaitFrame(XrSession session, XrFrameWaitInfo const * frameWaitInfo, XrFrameState * frameState)} */
     public static int nxrWaitFrame(XrSession session, long frameWaitInfo, long frameState) {
-        long __functionAddress = session.getCapabilities().xrWaitFrame;
-        return callPPPI(session.address(), frameWaitInfo, frameState, __functionAddress);
+        var __functionAddress = session.capabilities().xrWaitFrame;
+        return $.WaitFrame(__functionAddress, session.address(), frameWaitInfo, frameState);
     }
 
     /** {@code XrResult xrWaitFrame(XrSession session, XrFrameWaitInfo const * frameWaitInfo, XrFrameState * frameState)} */
-    @NativeType("XrResult")
-    public static int xrWaitFrame(XrSession session, @NativeType("XrFrameWaitInfo const *") @Nullable XrFrameWaitInfo frameWaitInfo, @NativeType("XrFrameState *") XrFrameState frameState) {
+    public static @NativeType("XrResult") int xrWaitFrame(XrSession session, @Nullable @NativeType("XrFrameWaitInfo const *") XrFrameWaitInfo frameWaitInfo, @NativeType("XrFrameState *") XrFrameState frameState) {
         return nxrWaitFrame(session, memAddressSafe(frameWaitInfo), frameState.address());
     }
 
@@ -811,13 +840,12 @@ public class XR10 {
 
     /** {@code XrResult xrBeginFrame(XrSession session, XrFrameBeginInfo const * frameBeginInfo)} */
     public static int nxrBeginFrame(XrSession session, long frameBeginInfo) {
-        long __functionAddress = session.getCapabilities().xrBeginFrame;
-        return callPPI(session.address(), frameBeginInfo, __functionAddress);
+        var __functionAddress = session.capabilities().xrBeginFrame;
+        return $.BeginFrame(__functionAddress, session.address(), frameBeginInfo);
     }
 
     /** {@code XrResult xrBeginFrame(XrSession session, XrFrameBeginInfo const * frameBeginInfo)} */
-    @NativeType("XrResult")
-    public static int xrBeginFrame(XrSession session, @NativeType("XrFrameBeginInfo const *") @Nullable XrFrameBeginInfo frameBeginInfo) {
+    public static @NativeType("XrResult") int xrBeginFrame(XrSession session, @Nullable @NativeType("XrFrameBeginInfo const *") XrFrameBeginInfo frameBeginInfo) {
         return nxrBeginFrame(session, memAddressSafe(frameBeginInfo));
     }
 
@@ -825,13 +853,12 @@ public class XR10 {
 
     /** {@code XrResult xrEndFrame(XrSession session, XrFrameEndInfo const * frameEndInfo)} */
     public static int nxrEndFrame(XrSession session, long frameEndInfo) {
-        long __functionAddress = session.getCapabilities().xrEndFrame;
-        return callPPI(session.address(), frameEndInfo, __functionAddress);
+        var __functionAddress = session.capabilities().xrEndFrame;
+        return $.EndFrame(__functionAddress, session.address(), frameEndInfo);
     }
 
     /** {@code XrResult xrEndFrame(XrSession session, XrFrameEndInfo const * frameEndInfo)} */
-    @NativeType("XrResult")
-    public static int xrEndFrame(XrSession session, @NativeType("XrFrameEndInfo const *") XrFrameEndInfo frameEndInfo) {
+    public static @NativeType("XrResult") int xrEndFrame(XrSession session, @NativeType("XrFrameEndInfo const *") XrFrameEndInfo frameEndInfo) {
         return nxrEndFrame(session, frameEndInfo.address());
     }
 
@@ -839,16 +866,15 @@ public class XR10 {
 
     /** {@code XrResult xrLocateViews(XrSession session, XrViewLocateInfo const * viewLocateInfo, XrViewState * viewState, uint32_t viewCapacityInput, uint32_t * viewCountOutput, XrView * views)} */
     public static int nxrLocateViews(XrSession session, long viewLocateInfo, long viewState, int viewCapacityInput, long viewCountOutput, long views) {
-        long __functionAddress = session.getCapabilities().xrLocateViews;
+        var __functionAddress = session.capabilities().xrLocateViews;
         if (CHECKS) {
             XrViewLocateInfo.validate(viewLocateInfo);
         }
-        return callPPPPPI(session.address(), viewLocateInfo, viewState, viewCapacityInput, viewCountOutput, views, __functionAddress);
+        return $.LocateViews(__functionAddress, session.address(), viewLocateInfo, viewState, viewCapacityInput, viewCountOutput, views);
     }
 
     /** {@code XrResult xrLocateViews(XrSession session, XrViewLocateInfo const * viewLocateInfo, XrViewState * viewState, uint32_t viewCapacityInput, uint32_t * viewCountOutput, XrView * views)} */
-    @NativeType("XrResult")
-    public static int xrLocateViews(XrSession session, @NativeType("XrViewLocateInfo const *") XrViewLocateInfo viewLocateInfo, @NativeType("XrViewState *") XrViewState viewState, @NativeType("uint32_t *") IntBuffer viewCountOutput, @NativeType("XrView *") XrView.@Nullable Buffer views) {
+    public static @NativeType("XrResult") int xrLocateViews(XrSession session, @NativeType("XrViewLocateInfo const *") XrViewLocateInfo viewLocateInfo, @NativeType("XrViewState *") XrViewState viewState, @NativeType("uint32_t *") IntBuffer viewCountOutput, @NativeType("XrView *") XrView.@Nullable Buffer views) {
         if (CHECKS) {
             check(viewCountOutput, 1);
         }
@@ -859,13 +885,12 @@ public class XR10 {
 
     /** {@code XrResult xrStringToPath(XrInstance instance, char const * pathString, XrPath * path)} */
     public static int nxrStringToPath(XrInstance instance, long pathString, long path) {
-        long __functionAddress = instance.getCapabilities().xrStringToPath;
-        return callPPPI(instance.address(), pathString, path, __functionAddress);
+        var __functionAddress = instance.capabilities().xrStringToPath;
+        return $.StringToPath(__functionAddress, instance.address(), pathString, path);
     }
 
     /** {@code XrResult xrStringToPath(XrInstance instance, char const * pathString, XrPath * path)} */
-    @NativeType("XrResult")
-    public static int xrStringToPath(XrInstance instance, @NativeType("char const *") ByteBuffer pathString, @NativeType("XrPath *") LongBuffer path) {
+    public static @NativeType("XrResult") int xrStringToPath(XrInstance instance, @NativeType("char const *") ByteBuffer pathString, @NativeType("XrPath *") LongBuffer path) {
         if (CHECKS) {
             checkNT1(pathString);
             check(path, 1);
@@ -874,15 +899,15 @@ public class XR10 {
     }
 
     /** {@code XrResult xrStringToPath(XrInstance instance, char const * pathString, XrPath * path)} */
-    @NativeType("XrResult")
-    public static int xrStringToPath(XrInstance instance, @NativeType("char const *") CharSequence pathString, @NativeType("XrPath *") LongBuffer path) {
+    public static @NativeType("XrResult") int xrStringToPath(XrInstance instance, @NativeType("char const *") CharSequence pathString, @NativeType("XrPath *") LongBuffer path) {
         if (CHECKS) {
             check(path, 1);
         }
-        MemoryStack stack = stackGet(); int stackPointer = stack.getPointer();
+        var stack = stackGet();
+        var stackPointer = stack.getPointer();
         try {
             stack.nUTF8(pathString, true);
-            long pathStringEncoded = stack.getPointerAddress();
+            var pathStringEncoded = stack.getPointerAddress();
             return nxrStringToPath(instance, pathStringEncoded, memAddress(path));
         } finally {
             stack.setPointer(stackPointer);
@@ -893,13 +918,12 @@ public class XR10 {
 
     /** {@code XrResult xrPathToString(XrInstance instance, XrPath path, uint32_t bufferCapacityInput, uint32_t * bufferCountOutput, char * buffer)} */
     public static int nxrPathToString(XrInstance instance, long path, int bufferCapacityInput, long bufferCountOutput, long buffer) {
-        long __functionAddress = instance.getCapabilities().xrPathToString;
-        return callPJPPI(instance.address(), path, bufferCapacityInput, bufferCountOutput, buffer, __functionAddress);
+        var __functionAddress = instance.capabilities().xrPathToString;
+        return $.PathToString(__functionAddress, instance.address(), path, bufferCapacityInput, bufferCountOutput, buffer);
     }
 
     /** {@code XrResult xrPathToString(XrInstance instance, XrPath path, uint32_t bufferCapacityInput, uint32_t * bufferCountOutput, char * buffer)} */
-    @NativeType("XrResult")
-    public static int xrPathToString(XrInstance instance, @NativeType("XrPath") long path, @NativeType("uint32_t *") IntBuffer bufferCountOutput, @NativeType("char *") @Nullable ByteBuffer buffer) {
+    public static @NativeType("XrResult") int xrPathToString(XrInstance instance, @NativeType("XrPath") long path, @NativeType("uint32_t *") IntBuffer bufferCountOutput, @Nullable @NativeType("char *") ByteBuffer buffer) {
         if (CHECKS) {
             check(bufferCountOutput, 1);
         }
@@ -910,13 +934,12 @@ public class XR10 {
 
     /** {@code XrResult xrCreateActionSet(XrInstance instance, XrActionSetCreateInfo const * createInfo, XrActionSet * actionSet)} */
     public static int nxrCreateActionSet(XrInstance instance, long createInfo, long actionSet) {
-        long __functionAddress = instance.getCapabilities().xrCreateActionSet;
-        return callPPPI(instance.address(), createInfo, actionSet, __functionAddress);
+        var __functionAddress = instance.capabilities().xrCreateActionSet;
+        return $.CreateActionSet(__functionAddress, instance.address(), createInfo, actionSet);
     }
 
     /** {@code XrResult xrCreateActionSet(XrInstance instance, XrActionSetCreateInfo const * createInfo, XrActionSet * actionSet)} */
-    @NativeType("XrResult")
-    public static int xrCreateActionSet(XrInstance instance, @NativeType("XrActionSetCreateInfo const *") XrActionSetCreateInfo createInfo, @NativeType("XrActionSet *") PointerBuffer actionSet) {
+    public static @NativeType("XrResult") int xrCreateActionSet(XrInstance instance, @NativeType("XrActionSetCreateInfo const *") XrActionSetCreateInfo createInfo, @NativeType("XrActionSet *") PointerBuffer actionSet) {
         if (CHECKS) {
             check(actionSet, 1);
         }
@@ -926,23 +949,21 @@ public class XR10 {
     // --- [ xrDestroyActionSet ] ---
 
     /** {@code XrResult xrDestroyActionSet(XrActionSet actionSet)} */
-    @NativeType("XrResult")
-    public static int xrDestroyActionSet(XrActionSet actionSet) {
-        long __functionAddress = actionSet.getCapabilities().xrDestroyActionSet;
-        return callPI(actionSet.address(), __functionAddress);
+    public static @NativeType("XrResult") int xrDestroyActionSet(XrActionSet actionSet) {
+        var __functionAddress = actionSet.capabilities().xrDestroyActionSet;
+        return $.DestroyActionSet(__functionAddress, actionSet.address());
     }
 
     // --- [ xrCreateAction ] ---
 
     /** {@code XrResult xrCreateAction(XrActionSet actionSet, XrActionCreateInfo const * createInfo, XrAction * action)} */
     public static int nxrCreateAction(XrActionSet actionSet, long createInfo, long action) {
-        long __functionAddress = actionSet.getCapabilities().xrCreateAction;
-        return callPPPI(actionSet.address(), createInfo, action, __functionAddress);
+        var __functionAddress = actionSet.capabilities().xrCreateAction;
+        return $.CreateAction(__functionAddress, actionSet.address(), createInfo, action);
     }
 
     /** {@code XrResult xrCreateAction(XrActionSet actionSet, XrActionCreateInfo const * createInfo, XrAction * action)} */
-    @NativeType("XrResult")
-    public static int xrCreateAction(XrActionSet actionSet, @NativeType("XrActionCreateInfo const *") XrActionCreateInfo createInfo, @NativeType("XrAction *") PointerBuffer action) {
+    public static @NativeType("XrResult") int xrCreateAction(XrActionSet actionSet, @NativeType("XrActionCreateInfo const *") XrActionCreateInfo createInfo, @NativeType("XrAction *") PointerBuffer action) {
         if (CHECKS) {
             check(action, 1);
         }
@@ -952,26 +973,24 @@ public class XR10 {
     // --- [ xrDestroyAction ] ---
 
     /** {@code XrResult xrDestroyAction(XrAction action)} */
-    @NativeType("XrResult")
-    public static int xrDestroyAction(XrAction action) {
-        long __functionAddress = action.getCapabilities().xrDestroyAction;
-        return callPI(action.address(), __functionAddress);
+    public static @NativeType("XrResult") int xrDestroyAction(XrAction action) {
+        var __functionAddress = action.capabilities().xrDestroyAction;
+        return $.DestroyAction(__functionAddress, action.address());
     }
 
     // --- [ xrSuggestInteractionProfileBindings ] ---
 
     /** {@code XrResult xrSuggestInteractionProfileBindings(XrInstance instance, XrInteractionProfileSuggestedBinding const * suggestedBindings)} */
     public static int nxrSuggestInteractionProfileBindings(XrInstance instance, long suggestedBindings) {
-        long __functionAddress = instance.getCapabilities().xrSuggestInteractionProfileBindings;
+        var __functionAddress = instance.capabilities().xrSuggestInteractionProfileBindings;
         if (CHECKS) {
             XrInteractionProfileSuggestedBinding.validate(suggestedBindings);
         }
-        return callPPI(instance.address(), suggestedBindings, __functionAddress);
+        return $.SuggestInteractionProfileBindings(__functionAddress, instance.address(), suggestedBindings);
     }
 
     /** {@code XrResult xrSuggestInteractionProfileBindings(XrInstance instance, XrInteractionProfileSuggestedBinding const * suggestedBindings)} */
-    @NativeType("XrResult")
-    public static int xrSuggestInteractionProfileBindings(XrInstance instance, @NativeType("XrInteractionProfileSuggestedBinding const *") XrInteractionProfileSuggestedBinding suggestedBindings) {
+    public static @NativeType("XrResult") int xrSuggestInteractionProfileBindings(XrInstance instance, @NativeType("XrInteractionProfileSuggestedBinding const *") XrInteractionProfileSuggestedBinding suggestedBindings) {
         return nxrSuggestInteractionProfileBindings(instance, suggestedBindings.address());
     }
 
@@ -979,16 +998,15 @@ public class XR10 {
 
     /** {@code XrResult xrAttachSessionActionSets(XrSession session, XrSessionActionSetsAttachInfo const * attachInfo)} */
     public static int nxrAttachSessionActionSets(XrSession session, long attachInfo) {
-        long __functionAddress = session.getCapabilities().xrAttachSessionActionSets;
+        var __functionAddress = session.capabilities().xrAttachSessionActionSets;
         if (CHECKS) {
             XrSessionActionSetsAttachInfo.validate(attachInfo);
         }
-        return callPPI(session.address(), attachInfo, __functionAddress);
+        return $.AttachSessionActionSets(__functionAddress, session.address(), attachInfo);
     }
 
     /** {@code XrResult xrAttachSessionActionSets(XrSession session, XrSessionActionSetsAttachInfo const * attachInfo)} */
-    @NativeType("XrResult")
-    public static int xrAttachSessionActionSets(XrSession session, @NativeType("XrSessionActionSetsAttachInfo const *") XrSessionActionSetsAttachInfo attachInfo) {
+    public static @NativeType("XrResult") int xrAttachSessionActionSets(XrSession session, @NativeType("XrSessionActionSetsAttachInfo const *") XrSessionActionSetsAttachInfo attachInfo) {
         return nxrAttachSessionActionSets(session, attachInfo.address());
     }
 
@@ -996,13 +1014,12 @@ public class XR10 {
 
     /** {@code XrResult xrGetCurrentInteractionProfile(XrSession session, XrPath topLevelUserPath, XrInteractionProfileState * interactionProfile)} */
     public static int nxrGetCurrentInteractionProfile(XrSession session, long topLevelUserPath, long interactionProfile) {
-        long __functionAddress = session.getCapabilities().xrGetCurrentInteractionProfile;
-        return callPJPI(session.address(), topLevelUserPath, interactionProfile, __functionAddress);
+        var __functionAddress = session.capabilities().xrGetCurrentInteractionProfile;
+        return $.GetCurrentInteractionProfile(__functionAddress, session.address(), topLevelUserPath, interactionProfile);
     }
 
     /** {@code XrResult xrGetCurrentInteractionProfile(XrSession session, XrPath topLevelUserPath, XrInteractionProfileState * interactionProfile)} */
-    @NativeType("XrResult")
-    public static int xrGetCurrentInteractionProfile(XrSession session, @NativeType("XrPath") long topLevelUserPath, @NativeType("XrInteractionProfileState *") XrInteractionProfileState interactionProfile) {
+    public static @NativeType("XrResult") int xrGetCurrentInteractionProfile(XrSession session, @NativeType("XrPath") long topLevelUserPath, @NativeType("XrInteractionProfileState *") XrInteractionProfileState interactionProfile) {
         return nxrGetCurrentInteractionProfile(session, topLevelUserPath, interactionProfile.address());
     }
 
@@ -1010,16 +1027,15 @@ public class XR10 {
 
     /** {@code XrResult xrGetActionStateBoolean(XrSession session, XrActionStateGetInfo const * getInfo, XrActionStateBoolean * state)} */
     public static int nxrGetActionStateBoolean(XrSession session, long getInfo, long state) {
-        long __functionAddress = session.getCapabilities().xrGetActionStateBoolean;
+        var __functionAddress = session.capabilities().xrGetActionStateBoolean;
         if (CHECKS) {
             XrActionStateGetInfo.validate(getInfo);
         }
-        return callPPPI(session.address(), getInfo, state, __functionAddress);
+        return $.GetActionStateBoolean(__functionAddress, session.address(), getInfo, state);
     }
 
     /** {@code XrResult xrGetActionStateBoolean(XrSession session, XrActionStateGetInfo const * getInfo, XrActionStateBoolean * state)} */
-    @NativeType("XrResult")
-    public static int xrGetActionStateBoolean(XrSession session, @NativeType("XrActionStateGetInfo const *") XrActionStateGetInfo getInfo, @NativeType("XrActionStateBoolean *") XrActionStateBoolean state) {
+    public static @NativeType("XrResult") int xrGetActionStateBoolean(XrSession session, @NativeType("XrActionStateGetInfo const *") XrActionStateGetInfo getInfo, @NativeType("XrActionStateBoolean *") XrActionStateBoolean state) {
         return nxrGetActionStateBoolean(session, getInfo.address(), state.address());
     }
 
@@ -1027,16 +1043,15 @@ public class XR10 {
 
     /** {@code XrResult xrGetActionStateFloat(XrSession session, XrActionStateGetInfo const * getInfo, XrActionStateFloat * state)} */
     public static int nxrGetActionStateFloat(XrSession session, long getInfo, long state) {
-        long __functionAddress = session.getCapabilities().xrGetActionStateFloat;
+        var __functionAddress = session.capabilities().xrGetActionStateFloat;
         if (CHECKS) {
             XrActionStateGetInfo.validate(getInfo);
         }
-        return callPPPI(session.address(), getInfo, state, __functionAddress);
+        return $.GetActionStateFloat(__functionAddress, session.address(), getInfo, state);
     }
 
     /** {@code XrResult xrGetActionStateFloat(XrSession session, XrActionStateGetInfo const * getInfo, XrActionStateFloat * state)} */
-    @NativeType("XrResult")
-    public static int xrGetActionStateFloat(XrSession session, @NativeType("XrActionStateGetInfo const *") XrActionStateGetInfo getInfo, @NativeType("XrActionStateFloat *") XrActionStateFloat state) {
+    public static @NativeType("XrResult") int xrGetActionStateFloat(XrSession session, @NativeType("XrActionStateGetInfo const *") XrActionStateGetInfo getInfo, @NativeType("XrActionStateFloat *") XrActionStateFloat state) {
         return nxrGetActionStateFloat(session, getInfo.address(), state.address());
     }
 
@@ -1044,16 +1059,15 @@ public class XR10 {
 
     /** {@code XrResult xrGetActionStateVector2f(XrSession session, XrActionStateGetInfo const * getInfo, XrActionStateVector2f * state)} */
     public static int nxrGetActionStateVector2f(XrSession session, long getInfo, long state) {
-        long __functionAddress = session.getCapabilities().xrGetActionStateVector2f;
+        var __functionAddress = session.capabilities().xrGetActionStateVector2f;
         if (CHECKS) {
             XrActionStateGetInfo.validate(getInfo);
         }
-        return callPPPI(session.address(), getInfo, state, __functionAddress);
+        return $.GetActionStateVector2f(__functionAddress, session.address(), getInfo, state);
     }
 
     /** {@code XrResult xrGetActionStateVector2f(XrSession session, XrActionStateGetInfo const * getInfo, XrActionStateVector2f * state)} */
-    @NativeType("XrResult")
-    public static int xrGetActionStateVector2f(XrSession session, @NativeType("XrActionStateGetInfo const *") XrActionStateGetInfo getInfo, @NativeType("XrActionStateVector2f *") XrActionStateVector2f state) {
+    public static @NativeType("XrResult") int xrGetActionStateVector2f(XrSession session, @NativeType("XrActionStateGetInfo const *") XrActionStateGetInfo getInfo, @NativeType("XrActionStateVector2f *") XrActionStateVector2f state) {
         return nxrGetActionStateVector2f(session, getInfo.address(), state.address());
     }
 
@@ -1061,16 +1075,15 @@ public class XR10 {
 
     /** {@code XrResult xrGetActionStatePose(XrSession session, XrActionStateGetInfo const * getInfo, XrActionStatePose * state)} */
     public static int nxrGetActionStatePose(XrSession session, long getInfo, long state) {
-        long __functionAddress = session.getCapabilities().xrGetActionStatePose;
+        var __functionAddress = session.capabilities().xrGetActionStatePose;
         if (CHECKS) {
             XrActionStateGetInfo.validate(getInfo);
         }
-        return callPPPI(session.address(), getInfo, state, __functionAddress);
+        return $.GetActionStatePose(__functionAddress, session.address(), getInfo, state);
     }
 
     /** {@code XrResult xrGetActionStatePose(XrSession session, XrActionStateGetInfo const * getInfo, XrActionStatePose * state)} */
-    @NativeType("XrResult")
-    public static int xrGetActionStatePose(XrSession session, @NativeType("XrActionStateGetInfo const *") XrActionStateGetInfo getInfo, @NativeType("XrActionStatePose *") XrActionStatePose state) {
+    public static @NativeType("XrResult") int xrGetActionStatePose(XrSession session, @NativeType("XrActionStateGetInfo const *") XrActionStateGetInfo getInfo, @NativeType("XrActionStatePose *") XrActionStatePose state) {
         return nxrGetActionStatePose(session, getInfo.address(), state.address());
     }
 
@@ -1078,13 +1091,12 @@ public class XR10 {
 
     /** {@code XrResult xrSyncActions(XrSession session, XrActionsSyncInfo const * syncInfo)} */
     public static int nxrSyncActions(XrSession session, long syncInfo) {
-        long __functionAddress = session.getCapabilities().xrSyncActions;
-        return callPPI(session.address(), syncInfo, __functionAddress);
+        var __functionAddress = session.capabilities().xrSyncActions;
+        return $.SyncActions(__functionAddress, session.address(), syncInfo);
     }
 
     /** {@code XrResult xrSyncActions(XrSession session, XrActionsSyncInfo const * syncInfo)} */
-    @NativeType("XrResult")
-    public static int xrSyncActions(XrSession session, @NativeType("XrActionsSyncInfo const *") XrActionsSyncInfo syncInfo) {
+    public static @NativeType("XrResult") int xrSyncActions(XrSession session, @NativeType("XrActionsSyncInfo const *") XrActionsSyncInfo syncInfo) {
         return nxrSyncActions(session, syncInfo.address());
     }
 
@@ -1092,16 +1104,15 @@ public class XR10 {
 
     /** {@code XrResult xrEnumerateBoundSourcesForAction(XrSession session, XrBoundSourcesForActionEnumerateInfo const * enumerateInfo, uint32_t sourceCapacityInput, uint32_t * sourceCountOutput, XrPath * sources)} */
     public static int nxrEnumerateBoundSourcesForAction(XrSession session, long enumerateInfo, int sourceCapacityInput, long sourceCountOutput, long sources) {
-        long __functionAddress = session.getCapabilities().xrEnumerateBoundSourcesForAction;
+        var __functionAddress = session.capabilities().xrEnumerateBoundSourcesForAction;
         if (CHECKS) {
             XrBoundSourcesForActionEnumerateInfo.validate(enumerateInfo);
         }
-        return callPPPPI(session.address(), enumerateInfo, sourceCapacityInput, sourceCountOutput, sources, __functionAddress);
+        return $.EnumerateBoundSourcesForAction(__functionAddress, session.address(), enumerateInfo, sourceCapacityInput, sourceCountOutput, sources);
     }
 
     /** {@code XrResult xrEnumerateBoundSourcesForAction(XrSession session, XrBoundSourcesForActionEnumerateInfo const * enumerateInfo, uint32_t sourceCapacityInput, uint32_t * sourceCountOutput, XrPath * sources)} */
-    @NativeType("XrResult")
-    public static int xrEnumerateBoundSourcesForAction(XrSession session, @NativeType("XrBoundSourcesForActionEnumerateInfo const *") XrBoundSourcesForActionEnumerateInfo enumerateInfo, @NativeType("uint32_t *") IntBuffer sourceCountOutput, @NativeType("XrPath *") @Nullable LongBuffer sources) {
+    public static @NativeType("XrResult") int xrEnumerateBoundSourcesForAction(XrSession session, @NativeType("XrBoundSourcesForActionEnumerateInfo const *") XrBoundSourcesForActionEnumerateInfo enumerateInfo, @NativeType("uint32_t *") IntBuffer sourceCountOutput, @Nullable @NativeType("XrPath *") LongBuffer sources) {
         if (CHECKS) {
             check(sourceCountOutput, 1);
         }
@@ -1112,13 +1123,12 @@ public class XR10 {
 
     /** {@code XrResult xrGetInputSourceLocalizedName(XrSession session, XrInputSourceLocalizedNameGetInfo const * getInfo, uint32_t bufferCapacityInput, uint32_t * bufferCountOutput, char * buffer)} */
     public static int nxrGetInputSourceLocalizedName(XrSession session, long getInfo, int bufferCapacityInput, long bufferCountOutput, long buffer) {
-        long __functionAddress = session.getCapabilities().xrGetInputSourceLocalizedName;
-        return callPPPPI(session.address(), getInfo, bufferCapacityInput, bufferCountOutput, buffer, __functionAddress);
+        var __functionAddress = session.capabilities().xrGetInputSourceLocalizedName;
+        return $.GetInputSourceLocalizedName(__functionAddress, session.address(), getInfo, bufferCapacityInput, bufferCountOutput, buffer);
     }
 
     /** {@code XrResult xrGetInputSourceLocalizedName(XrSession session, XrInputSourceLocalizedNameGetInfo const * getInfo, uint32_t bufferCapacityInput, uint32_t * bufferCountOutput, char * buffer)} */
-    @NativeType("XrResult")
-    public static int xrGetInputSourceLocalizedName(XrSession session, @NativeType("XrInputSourceLocalizedNameGetInfo const *") XrInputSourceLocalizedNameGetInfo getInfo, @NativeType("uint32_t *") IntBuffer bufferCountOutput, @NativeType("char *") @Nullable ByteBuffer buffer) {
+    public static @NativeType("XrResult") int xrGetInputSourceLocalizedName(XrSession session, @NativeType("XrInputSourceLocalizedNameGetInfo const *") XrInputSourceLocalizedNameGetInfo getInfo, @NativeType("uint32_t *") IntBuffer bufferCountOutput, @Nullable @NativeType("char *") ByteBuffer buffer) {
         if (CHECKS) {
             check(bufferCountOutput, 1);
         }
@@ -1129,16 +1139,15 @@ public class XR10 {
 
     /** {@code XrResult xrApplyHapticFeedback(XrSession session, XrHapticActionInfo const * hapticActionInfo, XrHapticBaseHeader const * hapticFeedback)} */
     public static int nxrApplyHapticFeedback(XrSession session, long hapticActionInfo, long hapticFeedback) {
-        long __functionAddress = session.getCapabilities().xrApplyHapticFeedback;
+        var __functionAddress = session.capabilities().xrApplyHapticFeedback;
         if (CHECKS) {
             XrHapticActionInfo.validate(hapticActionInfo);
         }
-        return callPPPI(session.address(), hapticActionInfo, hapticFeedback, __functionAddress);
+        return $.ApplyHapticFeedback(__functionAddress, session.address(), hapticActionInfo, hapticFeedback);
     }
 
     /** {@code XrResult xrApplyHapticFeedback(XrSession session, XrHapticActionInfo const * hapticActionInfo, XrHapticBaseHeader const * hapticFeedback)} */
-    @NativeType("XrResult")
-    public static int xrApplyHapticFeedback(XrSession session, @NativeType("XrHapticActionInfo const *") XrHapticActionInfo hapticActionInfo, @NativeType("XrHapticBaseHeader const *") XrHapticBaseHeader hapticFeedback) {
+    public static @NativeType("XrResult") int xrApplyHapticFeedback(XrSession session, @NativeType("XrHapticActionInfo const *") XrHapticActionInfo hapticActionInfo, @NativeType("XrHapticBaseHeader const *") XrHapticBaseHeader hapticFeedback) {
         return nxrApplyHapticFeedback(session, hapticActionInfo.address(), hapticFeedback.address());
     }
 
@@ -1146,72 +1155,64 @@ public class XR10 {
 
     /** {@code XrResult xrStopHapticFeedback(XrSession session, XrHapticActionInfo const * hapticActionInfo)} */
     public static int nxrStopHapticFeedback(XrSession session, long hapticActionInfo) {
-        long __functionAddress = session.getCapabilities().xrStopHapticFeedback;
+        var __functionAddress = session.capabilities().xrStopHapticFeedback;
         if (CHECKS) {
             XrHapticActionInfo.validate(hapticActionInfo);
         }
-        return callPPI(session.address(), hapticActionInfo, __functionAddress);
+        return $.StopHapticFeedback(__functionAddress, session.address(), hapticActionInfo);
     }
 
     /** {@code XrResult xrStopHapticFeedback(XrSession session, XrHapticActionInfo const * hapticActionInfo)} */
-    @NativeType("XrResult")
-    public static int xrStopHapticFeedback(XrSession session, @NativeType("XrHapticActionInfo const *") XrHapticActionInfo hapticActionInfo) {
+    public static @NativeType("XrResult") int xrStopHapticFeedback(XrSession session, @NativeType("XrHapticActionInfo const *") XrHapticActionInfo hapticActionInfo) {
         return nxrStopHapticFeedback(session, hapticActionInfo.address());
     }
 
     // --- [ XR_MAKE_VERSION ] ---
 
     /** {@code uint64_t XR_MAKE_VERSION(uint16_t major, uint16_t minor, uint32_t patch)} */
-    @NativeType("uint64_t")
-    public static long XR_MAKE_VERSION(@NativeType("uint16_t") int major, @NativeType("uint16_t") int minor, @NativeType("uint32_t") int patch) {
+    public static @NativeType("uint64_t") long XR_MAKE_VERSION(@NativeType("uint16_t") int major, @NativeType("uint16_t") int minor, @NativeType("uint32_t") int patch) {
         return ((major & 0xFFFFL) << 48) | ((minor & 0xFFFFL) << 32) | (patch & 0xFFFF_FFFFL);
     }
 
     // --- [ XR_VERSION_MAJOR ] ---
 
     /** {@code uint16_t XR_VERSION_MAJOR(uint64_t version)} */
-    @NativeType("uint16_t")
-    public static short XR_VERSION_MAJOR(@NativeType("uint64_t") long version) {
+    public static @NativeType("uint16_t") short XR_VERSION_MAJOR(@NativeType("uint64_t") long version) {
         return (short)((version >> 48) & 0xFFFFL);
     }
 
     // --- [ XR_VERSION_MINOR ] ---
 
     /** {@code uint16_t XR_VERSION_MINOR(uint64_t version)} */
-    @NativeType("uint16_t")
-    public static short XR_VERSION_MINOR(@NativeType("uint64_t") long version) {
+    public static @NativeType("uint16_t") short XR_VERSION_MINOR(@NativeType("uint64_t") long version) {
         return (short)((version >> 32) & 0xFFFFL);
     }
 
     // --- [ XR_VERSION_PATCH ] ---
 
     /** {@code uint32_t XR_VERSION_PATCH(uint64_t version)} */
-    @NativeType("uint32_t")
-    public static int XR_VERSION_PATCH(@NativeType("uint64_t") long version) {
+    public static @NativeType("uint32_t") int XR_VERSION_PATCH(@NativeType("uint64_t") long version) {
         return (int)(version & 0xFFFF_FFFFL);
     }
 
     // --- [ XR_SUCCEEDED ] ---
 
     /** {@code bool XR_SUCCEEDED(int result)} */
-    @NativeType("bool")
-    public static boolean XR_SUCCEEDED(int result) {
+    public static @NativeType("bool") boolean XR_SUCCEEDED(int result) {
         return result >= 0;
     }
 
     // --- [ XR_UNQUALIFIED_SUCCESS ] ---
 
     /** {@code bool XR_UNQUALIFIED_SUCCESS(int result)} */
-    @NativeType("bool")
-    public static boolean XR_UNQUALIFIED_SUCCESS(int result) {
+    public static @NativeType("bool") boolean XR_UNQUALIFIED_SUCCESS(int result) {
         return result == 0;
     }
 
     // --- [ XR_FAILED ] ---
 
     /** {@code bool XR_FAILED(int result)} */
-    @NativeType("bool")
-    public static boolean XR_FAILED(int result) {
+    public static @NativeType("bool") boolean XR_FAILED(int result) {
         return result < 0;
     }
 

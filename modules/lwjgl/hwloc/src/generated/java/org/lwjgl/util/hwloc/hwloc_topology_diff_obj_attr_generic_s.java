@@ -32,7 +32,7 @@ public class hwloc_topology_diff_obj_attr_generic_s extends Struct<hwloc_topolog
         TYPE;
 
     static {
-        Layout layout = __struct(
+        var layout = __struct(
             __member(4)
         );
 
@@ -58,15 +58,15 @@ public class hwloc_topology_diff_obj_attr_generic_s extends Struct<hwloc_topolog
      * <p>The created instance holds a strong reference to the container object.</p>
      */
     public hwloc_topology_diff_obj_attr_generic_s(ByteBuffer container) {
-        super(memAddress(container), __checkContainer(container, SIZEOF));
+        __checkContainer(container, SIZEOF);
+        super(memAddress(container), container);
     }
 
     @Override
     public int sizeof() { return SIZEOF; }
 
     /** @return the value of the {@code type} field. */
-    @NativeType("hwloc_topology_diff_obj_attr_type_t")
-    public int type() { return ntype(address()); }
+    public @NativeType("hwloc_topology_diff_obj_attr_type_t") int type() { return ntype(address()); }
 
     // -----------------------------------
 
@@ -97,7 +97,7 @@ public class hwloc_topology_diff_obj_attr_generic_s extends Struct<hwloc_topolog
 
     // -----------------------------------
 
-    /** Unsafe version of {@link #type}. */
+    /** Unsafe version of {@link #type() type}. */
     public static int ntype(long struct) { return memGetInt(struct + hwloc_topology_diff_obj_attr_generic_s.TYPE); }
 
     // -----------------------------------
@@ -144,8 +144,7 @@ public class hwloc_topology_diff_obj_attr_generic_s extends Struct<hwloc_topolog
         }
 
         /** @return the value of the {@code type} field. */
-        @NativeType("hwloc_topology_diff_obj_attr_type_t")
-        public int type() { return hwloc_topology_diff_obj_attr_generic_s.ntype(address()); }
+        public @NativeType("hwloc_topology_diff_obj_attr_type_t") int type() { return hwloc_topology_diff_obj_attr_generic_s.ntype(address()); }
 
     }
 

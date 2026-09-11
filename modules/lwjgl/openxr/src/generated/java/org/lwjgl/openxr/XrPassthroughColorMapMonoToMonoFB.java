@@ -12,11 +12,9 @@ import java.nio.*;
 import org.lwjgl.*;
 import org.lwjgl.system.*;
 
+import static org.lwjgl.openxr.FBPassthrough.*;
 import static org.lwjgl.system.Checks.*;
 import static org.lwjgl.system.MemoryUtil.*;
-import static org.lwjgl.system.MemoryStack.*;
-
-import static org.lwjgl.openxr.FBPassthrough.*;
 
 /**
  * <pre>{@code
@@ -41,7 +39,7 @@ public class XrPassthroughColorMapMonoToMonoFB extends Struct<XrPassthroughColor
         TEXTURECOLORMAP;
 
     static {
-        Layout layout = __struct(
+        var layout = __struct(
             __member(4),
             __member(POINTER_SIZE),
             __array(1, XR_PASSTHROUGH_COLOR_MAP_MONO_SIZE_FB)
@@ -71,24 +69,21 @@ public class XrPassthroughColorMapMonoToMonoFB extends Struct<XrPassthroughColor
      * <p>The created instance holds a strong reference to the container object.</p>
      */
     public XrPassthroughColorMapMonoToMonoFB(ByteBuffer container) {
-        super(memAddress(container), __checkContainer(container, SIZEOF));
+        __checkContainer(container, SIZEOF);
+        super(memAddress(container), container);
     }
 
     @Override
     public int sizeof() { return SIZEOF; }
 
     /** @return the value of the {@code type} field. */
-    @NativeType("XrStructureType")
-    public int type() { return ntype(address()); }
+    public @NativeType("XrStructureType") int type() { return ntype(address()); }
     /** @return the value of the {@code next} field. */
-    @NativeType("void const *")
-    public long next() { return nnext(address()); }
+    public @NativeType("void const *") long next() { return nnext(address()); }
     /** @return a {@link ByteBuffer} view of the {@code textureColorMap} field. */
-    @NativeType("uint8_t[XR_PASSTHROUGH_COLOR_MAP_MONO_SIZE_FB]")
-    public ByteBuffer textureColorMap() { return ntextureColorMap(address()); }
+    public @NativeType("uint8_t[XR_PASSTHROUGH_COLOR_MAP_MONO_SIZE_FB]") ByteBuffer textureColorMap() { return ntextureColorMap(address()); }
     /** @return the value at the specified index of the {@code textureColorMap} field. */
-    @NativeType("uint8_t")
-    public byte textureColorMap(int index) { return ntextureColorMap(address(), index); }
+    public @NativeType("uint8_t") byte textureColorMap(int index) { return ntextureColorMap(address(), index); }
 
     /** Sets the specified value to the {@code type} field. */
     public XrPassthroughColorMapMonoToMonoFB type(@NativeType("XrStructureType") int value) { ntype(address(), value); return this; }
@@ -110,7 +105,6 @@ public class XrPassthroughColorMapMonoToMonoFB extends Struct<XrPassthroughColor
         type(type);
         next(next);
         textureColorMap(textureColorMap);
-
         return this;
     }
 
@@ -140,7 +134,7 @@ public class XrPassthroughColorMapMonoToMonoFB extends Struct<XrPassthroughColor
 
     /** Returns a new {@code XrPassthroughColorMapMonoToMonoFB} instance allocated with {@link BufferUtils}. */
     public static XrPassthroughColorMapMonoToMonoFB create() {
-        ByteBuffer container = BufferUtils.createByteBuffer(SIZEOF);
+        var container = BufferUtils.createByteBuffer(SIZEOF);
         return new XrPassthroughColorMapMonoToMonoFB(memAddress(container), container);
     }
 
@@ -178,7 +172,7 @@ public class XrPassthroughColorMapMonoToMonoFB extends Struct<XrPassthroughColor
      * @param capacity the buffer capacity
      */
     public static XrPassthroughColorMapMonoToMonoFB.Buffer create(int capacity) {
-        ByteBuffer container = __create(capacity, SIZEOF);
+        var container = __create(capacity, SIZEOF);
         return new Buffer(memAddress(container), container, -1, 0, capacity, capacity);
     }
 
@@ -237,16 +231,14 @@ public class XrPassthroughColorMapMonoToMonoFB extends Struct<XrPassthroughColor
 
     // -----------------------------------
 
-    /** Unsafe version of {@link #type}. */
+    /** Unsafe version of {@link #type() type}. */
     public static int ntype(long struct) { return memGetInt(struct + XrPassthroughColorMapMonoToMonoFB.TYPE); }
-    /** Unsafe version of {@link #next}. */
+    /** Unsafe version of {@link #next() next}. */
     public static long nnext(long struct) { return memGetAddress(struct + XrPassthroughColorMapMonoToMonoFB.NEXT); }
-    /** Unsafe version of {@link #textureColorMap}. */
+    /** Unsafe version of {@link #textureColorMap() textureColorMap}. */
     public static ByteBuffer ntextureColorMap(long struct) { return memByteBuffer(struct + XrPassthroughColorMapMonoToMonoFB.TEXTURECOLORMAP, XR_PASSTHROUGH_COLOR_MAP_MONO_SIZE_FB); }
     /** Unsafe version of {@link #textureColorMap(int) textureColorMap}. */
-    public static byte ntextureColorMap(long struct, int index) {
-        return memGetByte(struct + XrPassthroughColorMapMonoToMonoFB.TEXTURECOLORMAP + check(index, XR_PASSTHROUGH_COLOR_MAP_MONO_SIZE_FB) * 1);
-    }
+    public static byte ntextureColorMap(long struct, int index) { return memGetByte(struct + XrPassthroughColorMapMonoToMonoFB.TEXTURECOLORMAP + check(index, XR_PASSTHROUGH_COLOR_MAP_MONO_SIZE_FB) * 1); }
 
     /** Unsafe version of {@link #type(int) type}. */
     public static void ntype(long struct, int value) { memPutInt(struct + XrPassthroughColorMapMonoToMonoFB.TYPE, value); }
@@ -254,13 +246,13 @@ public class XrPassthroughColorMapMonoToMonoFB extends Struct<XrPassthroughColor
     public static void nnext(long struct, long value) { memPutAddress(struct + XrPassthroughColorMapMonoToMonoFB.NEXT, value); }
     /** Unsafe version of {@link #textureColorMap(ByteBuffer) textureColorMap}. */
     public static void ntextureColorMap(long struct, ByteBuffer value) {
-        if (CHECKS) { checkGT(value, XR_PASSTHROUGH_COLOR_MAP_MONO_SIZE_FB); }
+        if (CHECKS) {
+            checkGT(value, XR_PASSTHROUGH_COLOR_MAP_MONO_SIZE_FB);
+        }
         memCopy(memAddress(value), struct + XrPassthroughColorMapMonoToMonoFB.TEXTURECOLORMAP, value.remaining() * 1);
     }
     /** Unsafe version of {@link #textureColorMap(int, byte) textureColorMap}. */
-    public static void ntextureColorMap(long struct, int index, byte value) {
-        memPutByte(struct + XrPassthroughColorMapMonoToMonoFB.TEXTURECOLORMAP + check(index, XR_PASSTHROUGH_COLOR_MAP_MONO_SIZE_FB) * 1, value);
-    }
+    public static void ntextureColorMap(long struct, int index, byte value) { memPutByte(struct + XrPassthroughColorMapMonoToMonoFB.TEXTURECOLORMAP + check(index, XR_PASSTHROUGH_COLOR_MAP_MONO_SIZE_FB) * 1, value); }
 
     // -----------------------------------
 
@@ -306,17 +298,13 @@ public class XrPassthroughColorMapMonoToMonoFB extends Struct<XrPassthroughColor
         }
 
         /** @return the value of the {@code type} field. */
-        @NativeType("XrStructureType")
-        public int type() { return XrPassthroughColorMapMonoToMonoFB.ntype(address()); }
+        public @NativeType("XrStructureType") int type() { return XrPassthroughColorMapMonoToMonoFB.ntype(address()); }
         /** @return the value of the {@code next} field. */
-        @NativeType("void const *")
-        public long next() { return XrPassthroughColorMapMonoToMonoFB.nnext(address()); }
+        public @NativeType("void const *") long next() { return XrPassthroughColorMapMonoToMonoFB.nnext(address()); }
         /** @return a {@link ByteBuffer} view of the {@code textureColorMap} field. */
-        @NativeType("uint8_t[XR_PASSTHROUGH_COLOR_MAP_MONO_SIZE_FB]")
-        public ByteBuffer textureColorMap() { return XrPassthroughColorMapMonoToMonoFB.ntextureColorMap(address()); }
+        public @NativeType("uint8_t[XR_PASSTHROUGH_COLOR_MAP_MONO_SIZE_FB]") ByteBuffer textureColorMap() { return XrPassthroughColorMapMonoToMonoFB.ntextureColorMap(address()); }
         /** @return the value at the specified index of the {@code textureColorMap} field. */
-        @NativeType("uint8_t")
-        public byte textureColorMap(int index) { return XrPassthroughColorMapMonoToMonoFB.ntextureColorMap(address(), index); }
+        public @NativeType("uint8_t") byte textureColorMap(int index) { return XrPassthroughColorMapMonoToMonoFB.ntextureColorMap(address(), index); }
 
         /** Sets the specified value to the {@code type} field. */
         public XrPassthroughColorMapMonoToMonoFB.Buffer type(@NativeType("XrStructureType") int value) { XrPassthroughColorMapMonoToMonoFB.ntype(address(), value); return this; }

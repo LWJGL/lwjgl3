@@ -13,7 +13,6 @@ import org.lwjgl.*;
 import org.lwjgl.system.*;
 
 import static org.lwjgl.system.MemoryUtil.*;
-import static org.lwjgl.system.MemoryStack.*;
 
 /**
  * <pre>{@code
@@ -39,7 +38,7 @@ public class StdVideoAV1ColorConfigFlags extends Struct<StdVideoAV1ColorConfigFl
         BITFIELD1;
 
     static {
-        Layout layout = __struct(
+        var layout = __struct(
             __member(4),
             __member(4)
         );
@@ -67,24 +66,21 @@ public class StdVideoAV1ColorConfigFlags extends Struct<StdVideoAV1ColorConfigFl
      * <p>The created instance holds a strong reference to the container object.</p>
      */
     public StdVideoAV1ColorConfigFlags(ByteBuffer container) {
-        super(memAddress(container), __checkContainer(container, SIZEOF));
+        __checkContainer(container, SIZEOF);
+        super(memAddress(container), container);
     }
 
     @Override
     public int sizeof() { return SIZEOF; }
 
     /** @return the value of the {@code mono_chrome} field. */
-    @NativeType("uint32_t")
-    public boolean mono_chrome() { return nmono_chrome(address()) != 0; }
+    public @NativeType("uint32_t") boolean mono_chrome() { return nmono_chrome(address()) != 0; }
     /** @return the value of the {@code color_range} field. */
-    @NativeType("uint32_t")
-    public boolean color_range() { return ncolor_range(address()) != 0; }
+    public @NativeType("uint32_t") boolean color_range() { return ncolor_range(address()) != 0; }
     /** @return the value of the {@code separate_uv_delta_q} field. */
-    @NativeType("uint32_t")
-    public boolean separate_uv_delta_q() { return nseparate_uv_delta_q(address()) != 0; }
+    public @NativeType("uint32_t") boolean separate_uv_delta_q() { return nseparate_uv_delta_q(address()) != 0; }
     /** @return the value of the {@code color_description_present_flag} field. */
-    @NativeType("uint32_t")
-    public boolean color_description_present_flag() { return ncolor_description_present_flag(address()) != 0; }
+    public @NativeType("uint32_t") boolean color_description_present_flag() { return ncolor_description_present_flag(address()) != 0; }
 
     /** Sets the specified value to the {@code mono_chrome} field. */
     public StdVideoAV1ColorConfigFlags mono_chrome(@NativeType("uint32_t") boolean value) { nmono_chrome(address(), value ? 1 : 0); return this; }
@@ -106,7 +102,6 @@ public class StdVideoAV1ColorConfigFlags extends Struct<StdVideoAV1ColorConfigFl
         color_range(color_range);
         separate_uv_delta_q(separate_uv_delta_q);
         color_description_present_flag(color_description_present_flag);
-
         return this;
     }
 
@@ -136,7 +131,7 @@ public class StdVideoAV1ColorConfigFlags extends Struct<StdVideoAV1ColorConfigFl
 
     /** Returns a new {@code StdVideoAV1ColorConfigFlags} instance allocated with {@link BufferUtils}. */
     public static StdVideoAV1ColorConfigFlags create() {
-        ByteBuffer container = BufferUtils.createByteBuffer(SIZEOF);
+        var container = BufferUtils.createByteBuffer(SIZEOF);
         return new StdVideoAV1ColorConfigFlags(memAddress(container), container);
     }
 
@@ -174,7 +169,7 @@ public class StdVideoAV1ColorConfigFlags extends Struct<StdVideoAV1ColorConfigFl
      * @param capacity the buffer capacity
      */
     public static StdVideoAV1ColorConfigFlags.Buffer create(int capacity) {
-        ByteBuffer container = __create(capacity, SIZEOF);
+        var container = __create(capacity, SIZEOF);
         return new Buffer(memAddress(container), container, -1, 0, capacity, capacity);
     }
 
@@ -234,13 +229,13 @@ public class StdVideoAV1ColorConfigFlags extends Struct<StdVideoAV1ColorConfigFl
     // -----------------------------------
 
     static int nbitfield0(long struct) { return memGetInt(struct + StdVideoAV1ColorConfigFlags.BITFIELD0); }
-    /** Unsafe version of {@link #mono_chrome}. */
+    /** Unsafe version of {@link #mono_chrome() mono_chrome}. */
     public static int nmono_chrome(long struct) { return nbitfield0(struct) & 0x00_00_00_01; }
-    /** Unsafe version of {@link #color_range}. */
+    /** Unsafe version of {@link #color_range() color_range}. */
     public static int ncolor_range(long struct) { return (nbitfield0(struct) & 0x00_00_00_02) >>> 1; }
-    /** Unsafe version of {@link #separate_uv_delta_q}. */
+    /** Unsafe version of {@link #separate_uv_delta_q() separate_uv_delta_q}. */
     public static int nseparate_uv_delta_q(long struct) { return (nbitfield0(struct) & 0x00_00_00_04) >>> 2; }
-    /** Unsafe version of {@link #color_description_present_flag}. */
+    /** Unsafe version of {@link #color_description_present_flag() color_description_present_flag}. */
     public static int ncolor_description_present_flag(long struct) { return (nbitfield0(struct) & 0x00_00_00_08) >>> 3; }
     static int nbitfield1(long struct) { return memGetInt(struct + StdVideoAV1ColorConfigFlags.BITFIELD1); }
     static int nreserved(long struct) { return nbitfield1(struct) & 0x0F_FF_FF_FF; }
@@ -301,17 +296,13 @@ public class StdVideoAV1ColorConfigFlags extends Struct<StdVideoAV1ColorConfigFl
         }
 
         /** @return the value of the {@code mono_chrome} field. */
-        @NativeType("uint32_t")
-        public boolean mono_chrome() { return StdVideoAV1ColorConfigFlags.nmono_chrome(address()) != 0; }
+        public @NativeType("uint32_t") boolean mono_chrome() { return StdVideoAV1ColorConfigFlags.nmono_chrome(address()) != 0; }
         /** @return the value of the {@code color_range} field. */
-        @NativeType("uint32_t")
-        public boolean color_range() { return StdVideoAV1ColorConfigFlags.ncolor_range(address()) != 0; }
+        public @NativeType("uint32_t") boolean color_range() { return StdVideoAV1ColorConfigFlags.ncolor_range(address()) != 0; }
         /** @return the value of the {@code separate_uv_delta_q} field. */
-        @NativeType("uint32_t")
-        public boolean separate_uv_delta_q() { return StdVideoAV1ColorConfigFlags.nseparate_uv_delta_q(address()) != 0; }
+        public @NativeType("uint32_t") boolean separate_uv_delta_q() { return StdVideoAV1ColorConfigFlags.nseparate_uv_delta_q(address()) != 0; }
         /** @return the value of the {@code color_description_present_flag} field. */
-        @NativeType("uint32_t")
-        public boolean color_description_present_flag() { return StdVideoAV1ColorConfigFlags.ncolor_description_present_flag(address()) != 0; }
+        public @NativeType("uint32_t") boolean color_description_present_flag() { return StdVideoAV1ColorConfigFlags.ncolor_description_present_flag(address()) != 0; }
 
         /** Sets the specified value to the {@code mono_chrome} field. */
         public StdVideoAV1ColorConfigFlags.Buffer mono_chrome(@NativeType("uint32_t") boolean value) { StdVideoAV1ColorConfigFlags.nmono_chrome(address(), value ? 1 : 0); return this; }

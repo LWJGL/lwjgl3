@@ -14,7 +14,6 @@ import org.lwjgl.system.*;
 
 import static org.lwjgl.system.Checks.*;
 import static org.lwjgl.system.MemoryUtil.*;
-import static org.lwjgl.system.MemoryStack.*;
 
 /**
  * <pre>{@code
@@ -41,7 +40,7 @@ public class XrHolographicWindowAttachmentMSFT extends Struct<XrHolographicWindo
         COREWINDOW;
 
     static {
-        Layout layout = __struct(
+        var layout = __struct(
             __member(4),
             __member(POINTER_SIZE),
             __member(POINTER_SIZE),
@@ -73,24 +72,21 @@ public class XrHolographicWindowAttachmentMSFT extends Struct<XrHolographicWindo
      * <p>The created instance holds a strong reference to the container object.</p>
      */
     public XrHolographicWindowAttachmentMSFT(ByteBuffer container) {
-        super(memAddress(container), __checkContainer(container, SIZEOF));
+        __checkContainer(container, SIZEOF);
+        super(memAddress(container), container);
     }
 
     @Override
     public int sizeof() { return SIZEOF; }
 
     /** @return the value of the {@code type} field. */
-    @NativeType("XrStructureType")
-    public int type() { return ntype(address()); }
+    public @NativeType("XrStructureType") int type() { return ntype(address()); }
     /** @return the value of the {@code next} field. */
-    @NativeType("void const *")
-    public long next() { return nnext(address()); }
+    public @NativeType("void const *") long next() { return nnext(address()); }
     /** @return the value of the {@code holographicSpace} field. */
-    @NativeType("IUnknown *")
-    public long holographicSpace() { return nholographicSpace(address()); }
+    public @NativeType("IUnknown *") long holographicSpace() { return nholographicSpace(address()); }
     /** @return the value of the {@code coreWindow} field. */
-    @NativeType("IUnknown *")
-    public long coreWindow() { return ncoreWindow(address()); }
+    public @NativeType("IUnknown *") long coreWindow() { return ncoreWindow(address()); }
 
     /** Sets the specified value to the {@code type} field. */
     public XrHolographicWindowAttachmentMSFT type(@NativeType("XrStructureType") int value) { ntype(address(), value); return this; }
@@ -114,7 +110,6 @@ public class XrHolographicWindowAttachmentMSFT extends Struct<XrHolographicWindo
         next(next);
         holographicSpace(holographicSpace);
         coreWindow(coreWindow);
-
         return this;
     }
 
@@ -144,7 +139,7 @@ public class XrHolographicWindowAttachmentMSFT extends Struct<XrHolographicWindo
 
     /** Returns a new {@code XrHolographicWindowAttachmentMSFT} instance allocated with {@link BufferUtils}. */
     public static XrHolographicWindowAttachmentMSFT create() {
-        ByteBuffer container = BufferUtils.createByteBuffer(SIZEOF);
+        var container = BufferUtils.createByteBuffer(SIZEOF);
         return new XrHolographicWindowAttachmentMSFT(memAddress(container), container);
     }
 
@@ -182,7 +177,7 @@ public class XrHolographicWindowAttachmentMSFT extends Struct<XrHolographicWindo
      * @param capacity the buffer capacity
      */
     public static XrHolographicWindowAttachmentMSFT.Buffer create(int capacity) {
-        ByteBuffer container = __create(capacity, SIZEOF);
+        var container = __create(capacity, SIZEOF);
         return new Buffer(memAddress(container), container, -1, 0, capacity, capacity);
     }
 
@@ -241,13 +236,13 @@ public class XrHolographicWindowAttachmentMSFT extends Struct<XrHolographicWindo
 
     // -----------------------------------
 
-    /** Unsafe version of {@link #type}. */
+    /** Unsafe version of {@link #type() type}. */
     public static int ntype(long struct) { return memGetInt(struct + XrHolographicWindowAttachmentMSFT.TYPE); }
-    /** Unsafe version of {@link #next}. */
+    /** Unsafe version of {@link #next() next}. */
     public static long nnext(long struct) { return memGetAddress(struct + XrHolographicWindowAttachmentMSFT.NEXT); }
-    /** Unsafe version of {@link #holographicSpace}. */
+    /** Unsafe version of {@link #holographicSpace() holographicSpace}. */
     public static long nholographicSpace(long struct) { return memGetAddress(struct + XrHolographicWindowAttachmentMSFT.HOLOGRAPHICSPACE); }
-    /** Unsafe version of {@link #coreWindow}. */
+    /** Unsafe version of {@link #coreWindow() coreWindow}. */
     public static long ncoreWindow(long struct) { return memGetAddress(struct + XrHolographicWindowAttachmentMSFT.COREWINDOW); }
 
     /** Unsafe version of {@link #type(int) type}. */
@@ -313,17 +308,13 @@ public class XrHolographicWindowAttachmentMSFT extends Struct<XrHolographicWindo
         }
 
         /** @return the value of the {@code type} field. */
-        @NativeType("XrStructureType")
-        public int type() { return XrHolographicWindowAttachmentMSFT.ntype(address()); }
+        public @NativeType("XrStructureType") int type() { return XrHolographicWindowAttachmentMSFT.ntype(address()); }
         /** @return the value of the {@code next} field. */
-        @NativeType("void const *")
-        public long next() { return XrHolographicWindowAttachmentMSFT.nnext(address()); }
+        public @NativeType("void const *") long next() { return XrHolographicWindowAttachmentMSFT.nnext(address()); }
         /** @return the value of the {@code holographicSpace} field. */
-        @NativeType("IUnknown *")
-        public long holographicSpace() { return XrHolographicWindowAttachmentMSFT.nholographicSpace(address()); }
+        public @NativeType("IUnknown *") long holographicSpace() { return XrHolographicWindowAttachmentMSFT.nholographicSpace(address()); }
         /** @return the value of the {@code coreWindow} field. */
-        @NativeType("IUnknown *")
-        public long coreWindow() { return XrHolographicWindowAttachmentMSFT.ncoreWindow(address()); }
+        public @NativeType("IUnknown *") long coreWindow() { return XrHolographicWindowAttachmentMSFT.ncoreWindow(address()); }
 
         /** Sets the specified value to the {@code type} field. */
         public XrHolographicWindowAttachmentMSFT.Buffer type(@NativeType("XrStructureType") int value) { XrHolographicWindowAttachmentMSFT.ntype(address(), value); return this; }

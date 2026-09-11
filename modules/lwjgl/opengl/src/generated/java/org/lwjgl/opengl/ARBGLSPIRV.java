@@ -10,7 +10,6 @@ import java.nio.*;
 import org.lwjgl.system.*;
 
 import static org.lwjgl.system.Checks.*;
-import static org.lwjgl.system.JNI.*;
 import static org.lwjgl.system.MemoryStack.*;
 import static org.lwjgl.system.MemoryUtil.*;
 
@@ -45,39 +44,12 @@ public class ARBGLSPIRV {
         if (CHECKS) {
             check(pConstantValue, pConstantIndex.remaining());
         }
-        MemoryStack stack = stackGet(); int stackPointer = stack.getPointer();
+        var stack = stackGet();
+        var stackPointer = stack.getPointer();
         try {
             stack.nUTF8(pEntryPoint, true);
-            long pEntryPointEncoded = stack.getPointerAddress();
+            var pEntryPointEncoded = stack.getPointerAddress();
             nglSpecializeShaderARB(shader, pEntryPointEncoded, pConstantIndex.remaining(), memAddress(pConstantIndex), memAddress(pConstantValue));
-        } finally {
-            stack.setPointer(stackPointer);
-        }
-    }
-
-    /** {@code void glSpecializeShaderARB(GLuint shader, GLchar const * pEntryPoint, GLuint numSpecializationConstants, GLuint const * pConstantIndex, GLuint const * pConstantValue)} */
-    public static void glSpecializeShaderARB(@NativeType("GLuint") int shader, @NativeType("GLchar const *") ByteBuffer pEntryPoint, @NativeType("GLuint const *") int[] pConstantIndex, @NativeType("GLuint const *") int[] pConstantValue) {
-        long __functionAddress = GL.getICD().glSpecializeShaderARB;
-        if (CHECKS) {
-            check(__functionAddress);
-            checkNT1(pEntryPoint);
-            check(pConstantValue, pConstantIndex.length);
-        }
-        callPPPV(shader, memAddress(pEntryPoint), pConstantIndex.length, pConstantIndex, pConstantValue, __functionAddress);
-    }
-
-    /** {@code void glSpecializeShaderARB(GLuint shader, GLchar const * pEntryPoint, GLuint numSpecializationConstants, GLuint const * pConstantIndex, GLuint const * pConstantValue)} */
-    public static void glSpecializeShaderARB(@NativeType("GLuint") int shader, @NativeType("GLchar const *") CharSequence pEntryPoint, @NativeType("GLuint const *") int[] pConstantIndex, @NativeType("GLuint const *") int[] pConstantValue) {
-        long __functionAddress = GL.getICD().glSpecializeShaderARB;
-        if (CHECKS) {
-            check(__functionAddress);
-            check(pConstantValue, pConstantIndex.length);
-        }
-        MemoryStack stack = stackGet(); int stackPointer = stack.getPointer();
-        try {
-            stack.nUTF8(pEntryPoint, true);
-            long pEntryPointEncoded = stack.getPointerAddress();
-            callPPPV(shader, pEntryPointEncoded, pConstantIndex.length, pConstantIndex, pConstantValue, __functionAddress);
         } finally {
             stack.setPointer(stackPointer);
         }

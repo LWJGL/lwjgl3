@@ -10,13 +10,41 @@ import org.jspecify.annotations.*;
 import java.nio.*;
 
 import org.lwjgl.system.*;
+import org.lwjgl.system.ffm.*;
 
 import static org.lwjgl.system.Checks.*;
 import static org.lwjgl.system.MemoryUtil.*;
+import static org.lwjgl.system.ffm.FFM.*;
 
 public class STBImageResize {
 
-    static { LibSTB.initialize(); }
+    public static final Binding $ = ffmGenerate(Binding.class, STB.LIBRARY_CONFIG);
+
+    @FFMPrefix("stbir_")
+    public interface Binding {
+        @FFMPointer long resize_uint8_srgb(@FFMPointer long input_pixels, int input_w, int input_h, int input_stride_in_bytes, @FFMNullable @FFMPointer long output_pixels, int output_w, int output_h, int output_stride_in_bytes, @FFMUnsigned int pixel_type);
+        @FFMPointer long resize_uint8_linear(@FFMPointer long input_pixels, int input_w, int input_h, int input_stride_in_bytes, @FFMNullable @FFMPointer long output_pixels, int output_w, int output_h, int output_stride_in_bytes, @FFMUnsigned int pixel_type);
+        @FFMPointer long resize_float_linear(@FFMPointer long input_pixels, int input_w, int input_h, int input_stride_in_bytes, @FFMNullable @FFMPointer long output_pixels, int output_w, int output_h, int output_stride_in_bytes, @FFMUnsigned int pixel_type);
+        @FFMPointer long resize(@FFMPointer long input_pixels, int input_w, int input_h, int input_stride_in_bytes, @FFMNullable @FFMPointer long output_pixels, int output_w, int output_h, int output_stride_in_bytes, @FFMUnsigned int pixel_layout, @FFMUnsigned int data_type, @FFMUnsigned int edge, @FFMUnsigned int filter);
+        void resize_init(@FFMPointer long resize, @FFMPointer long input_pixels, int input_w, int input_h, int input_stride_in_bytes, @FFMNullable @FFMPointer long output_pixels, int output_w, int output_h, int output_stride_in_bytes, @FFMUnsigned int pixel_layout, @FFMUnsigned int data_type);
+        void set_datatypes(@FFMPointer long resize, @FFMUnsigned int input_type, @FFMUnsigned int output_type);
+        void set_pixel_callbacks(@FFMPointer long resize, @FFMNullable @FFMPointer long input_cb, @FFMNullable @FFMPointer long output_cb);
+        void set_user_data(@FFMPointer long resize, @FFMNullable @FFMPointer long user_data);
+        void set_buffer_ptrs(@FFMPointer long resize, @FFMPointer long input_pixels, int input_stride_in_bytes, @FFMNullable @FFMPointer long output_pixels, int output_stride_in_bytes);
+        int set_pixel_layouts(@FFMPointer long resize, @FFMUnsigned int input_pixel_layout, @FFMUnsigned int output_pixel_layout);
+        int set_edgemodes(@FFMPointer long resize, @FFMUnsigned int horizontal_edge, @FFMUnsigned int vertical_edge);
+        int set_filters(@FFMPointer long resize, @FFMUnsigned int horizontal_filter, @FFMUnsigned int vertical_filter);
+        int set_filter_callbacks(@FFMPointer long resize, @FFMNullable @FFMPointer long horizontal_filter, @FFMNullable @FFMPointer long horizontal_support, @FFMNullable @FFMPointer long vertical_filter, @FFMNullable @FFMPointer long vertical_support);
+        int set_pixel_subrect(@FFMPointer long resize, int subx, int suby, int subw, int subh);
+        int set_input_subrect(@FFMPointer long resize, double s0, double t0, double s1, double t1);
+        int set_output_pixel_subrect(@FFMPointer long resize, int subx, int suby, int subw, int subh);
+        int set_non_pm_alpha_speed_over_quality(@FFMPointer long resize, @FFMBooleanInt boolean non_pma_alpha_speed_over_quality);
+        int build_samplers(@FFMPointer long resize);
+        void free_samplers(@FFMPointer long resize);
+        int resize_extended(@FFMPointer long resize);
+        int build_samplers_with_splits(@FFMPointer long resize, int try_splits);
+        int resize_extended_split(@FFMPointer long resize, int split_start, int split_count);
+    }
 
     public static final int
         STBIR_1CHANNEL   = 1,
@@ -74,288 +102,214 @@ public class STBImageResize {
     // --- [ stbir_resize_uint8_srgb ] ---
 
     /** {@code unsigned char * stbir_resize_uint8_srgb(unsigned char const * input_pixels, int input_w, int input_h, int input_stride_in_bytes, unsigned char * output_pixels, int output_w, int output_h, int output_stride_in_bytes, stbir_pixel_layout pixel_type)} */
-    public static native long nstbir_resize_uint8_srgb(long input_pixels, int input_w, int input_h, int input_stride_in_bytes, long output_pixels, int output_w, int output_h, int output_stride_in_bytes, int pixel_type);
-
-    /** {@code unsigned char * stbir_resize_uint8_srgb(unsigned char const * input_pixels, int input_w, int input_h, int input_stride_in_bytes, unsigned char * output_pixels, int output_w, int output_h, int output_stride_in_bytes, stbir_pixel_layout pixel_type)} */
-    @NativeType("unsigned char *")
-    public static @Nullable ByteBuffer stbir_resize_uint8_srgb(@NativeType("unsigned char const *") ByteBuffer input_pixels, int input_w, int input_h, int input_stride_in_bytes, @NativeType("unsigned char *") @Nullable ByteBuffer output_pixels, int output_w, int output_h, int output_stride_in_bytes, @NativeType("stbir_pixel_layout") int pixel_type) {
+    public static @Nullable @NativeType("unsigned char *") ByteBuffer stbir_resize_uint8_srgb(@NativeType("unsigned char const *") ByteBuffer input_pixels, int input_w, int input_h, int input_stride_in_bytes, @Nullable @NativeType("unsigned char *") ByteBuffer output_pixels, int output_w, int output_h, int output_stride_in_bytes, @NativeType("stbir_pixel_layout") int pixel_type) {
         int length = calculateBufferSize(output_w, output_h, output_stride_in_bytes, pixel_type, 1);
         if (CHECKS) {
             checkSafe(output_pixels, length);
         }
-        long __result = nstbir_resize_uint8_srgb(memAddress(input_pixels), input_w, input_h, input_stride_in_bytes, memAddressSafe(output_pixels), output_w, output_h, output_stride_in_bytes, pixel_type);
+        var __result = $.resize_uint8_srgb(memAddress(input_pixels), input_w, input_h, input_stride_in_bytes, memAddressSafe(output_pixels), output_w, output_h, output_stride_in_bytes, pixel_type);
         return memByteBufferSafe(__result, length);
     }
 
     /** {@code unsigned char * stbir_resize_uint8_srgb(unsigned char const * input_pixels, int input_w, int input_h, int input_stride_in_bytes, unsigned char * output_pixels, int output_w, int output_h, int output_stride_in_bytes, stbir_pixel_layout pixel_type)} */
-    @NativeType("unsigned char *")
-    public static @Nullable ByteBuffer stbir_resize_uint8_srgb(@NativeType("unsigned char const *") ByteBuffer input_pixels, int input_w, int input_h, int input_stride_in_bytes, @NativeType("unsigned char *") @Nullable ByteBuffer output_pixels, int output_w, int output_h, int output_stride_in_bytes, @NativeType("stbir_pixel_layout") int pixel_type, long length) {
+    public static @Nullable @NativeType("unsigned char *") ByteBuffer stbir_resize_uint8_srgb(@NativeType("unsigned char const *") ByteBuffer input_pixels, int input_w, int input_h, int input_stride_in_bytes, @Nullable @NativeType("unsigned char *") ByteBuffer output_pixels, int output_w, int output_h, int output_stride_in_bytes, @NativeType("stbir_pixel_layout") int pixel_type, long length) {
         if (CHECKS) {
             checkSafe(output_pixels, length);
         }
-        long __result = nstbir_resize_uint8_srgb(memAddress(input_pixels), input_w, input_h, input_stride_in_bytes, memAddressSafe(output_pixels), output_w, output_h, output_stride_in_bytes, pixel_type);
+        var __result = $.resize_uint8_srgb(memAddress(input_pixels), input_w, input_h, input_stride_in_bytes, memAddressSafe(output_pixels), output_w, output_h, output_stride_in_bytes, pixel_type);
         return memByteBufferSafe(__result, (int)length);
     }
 
     // --- [ stbir_resize_uint8_linear ] ---
 
     /** {@code unsigned char * stbir_resize_uint8_linear(unsigned char const * input_pixels, int input_w, int input_h, int input_stride_in_bytes, unsigned char * output_pixels, int output_w, int output_h, int output_stride_in_bytes, stbir_pixel_layout pixel_type)} */
-    public static native long nstbir_resize_uint8_linear(long input_pixels, int input_w, int input_h, int input_stride_in_bytes, long output_pixels, int output_w, int output_h, int output_stride_in_bytes, int pixel_type);
-
-    /** {@code unsigned char * stbir_resize_uint8_linear(unsigned char const * input_pixels, int input_w, int input_h, int input_stride_in_bytes, unsigned char * output_pixels, int output_w, int output_h, int output_stride_in_bytes, stbir_pixel_layout pixel_type)} */
-    @NativeType("unsigned char *")
-    public static @Nullable ByteBuffer stbir_resize_uint8_linear(@NativeType("unsigned char const *") ByteBuffer input_pixels, int input_w, int input_h, int input_stride_in_bytes, @NativeType("unsigned char *") @Nullable ByteBuffer output_pixels, int output_w, int output_h, int output_stride_in_bytes, @NativeType("stbir_pixel_layout") int pixel_type) {
+    public static @Nullable @NativeType("unsigned char *") ByteBuffer stbir_resize_uint8_linear(@NativeType("unsigned char const *") ByteBuffer input_pixels, int input_w, int input_h, int input_stride_in_bytes, @Nullable @NativeType("unsigned char *") ByteBuffer output_pixels, int output_w, int output_h, int output_stride_in_bytes, @NativeType("stbir_pixel_layout") int pixel_type) {
         int length = calculateBufferSize(output_w, output_h, output_stride_in_bytes, pixel_type, 1);
         if (CHECKS) {
             checkSafe(output_pixels, length);
         }
-        long __result = nstbir_resize_uint8_linear(memAddress(input_pixels), input_w, input_h, input_stride_in_bytes, memAddressSafe(output_pixels), output_w, output_h, output_stride_in_bytes, pixel_type);
+        var __result = $.resize_uint8_linear(memAddress(input_pixels), input_w, input_h, input_stride_in_bytes, memAddressSafe(output_pixels), output_w, output_h, output_stride_in_bytes, pixel_type);
         return memByteBufferSafe(__result, length);
     }
 
     /** {@code unsigned char * stbir_resize_uint8_linear(unsigned char const * input_pixels, int input_w, int input_h, int input_stride_in_bytes, unsigned char * output_pixels, int output_w, int output_h, int output_stride_in_bytes, stbir_pixel_layout pixel_type)} */
-    @NativeType("unsigned char *")
-    public static @Nullable ByteBuffer stbir_resize_uint8_linear(@NativeType("unsigned char const *") ByteBuffer input_pixels, int input_w, int input_h, int input_stride_in_bytes, @NativeType("unsigned char *") @Nullable ByteBuffer output_pixels, int output_w, int output_h, int output_stride_in_bytes, @NativeType("stbir_pixel_layout") int pixel_type, long length) {
+    public static @Nullable @NativeType("unsigned char *") ByteBuffer stbir_resize_uint8_linear(@NativeType("unsigned char const *") ByteBuffer input_pixels, int input_w, int input_h, int input_stride_in_bytes, @Nullable @NativeType("unsigned char *") ByteBuffer output_pixels, int output_w, int output_h, int output_stride_in_bytes, @NativeType("stbir_pixel_layout") int pixel_type, long length) {
         if (CHECKS) {
             checkSafe(output_pixels, length);
         }
-        long __result = nstbir_resize_uint8_linear(memAddress(input_pixels), input_w, input_h, input_stride_in_bytes, memAddressSafe(output_pixels), output_w, output_h, output_stride_in_bytes, pixel_type);
+        var __result = $.resize_uint8_linear(memAddress(input_pixels), input_w, input_h, input_stride_in_bytes, memAddressSafe(output_pixels), output_w, output_h, output_stride_in_bytes, pixel_type);
         return memByteBufferSafe(__result, (int)length);
     }
 
     // --- [ stbir_resize_float_linear ] ---
 
     /** {@code float * stbir_resize_float_linear(float const * input_pixels, int input_w, int input_h, int input_stride_in_bytes, float * output_pixels, int output_w, int output_h, int output_stride_in_bytes, stbir_pixel_layout pixel_type)} */
-    public static native long nstbir_resize_float_linear(long input_pixels, int input_w, int input_h, int input_stride_in_bytes, long output_pixels, int output_w, int output_h, int output_stride_in_bytes, int pixel_type);
-
-    /** {@code float * stbir_resize_float_linear(float const * input_pixels, int input_w, int input_h, int input_stride_in_bytes, float * output_pixels, int output_w, int output_h, int output_stride_in_bytes, stbir_pixel_layout pixel_type)} */
-    @NativeType("float *")
-    public static @Nullable FloatBuffer stbir_resize_float_linear(@NativeType("float const *") FloatBuffer input_pixels, int input_w, int input_h, int input_stride_in_bytes, @NativeType("float *") @Nullable FloatBuffer output_pixels, int output_w, int output_h, int output_stride_in_bytes, @NativeType("stbir_pixel_layout") int pixel_type) {
+    public static @Nullable @NativeType("float *") FloatBuffer stbir_resize_float_linear(@NativeType("float const *") FloatBuffer input_pixels, int input_w, int input_h, int input_stride_in_bytes, @Nullable @NativeType("float *") FloatBuffer output_pixels, int output_w, int output_h, int output_stride_in_bytes, @NativeType("stbir_pixel_layout") int pixel_type) {
         int length = calculateBufferSize(output_w, output_h, output_stride_in_bytes, pixel_type, 4);
         if (CHECKS) {
             checkSafe(output_pixels, length);
         }
-        long __result = nstbir_resize_float_linear(memAddress(input_pixels), input_w, input_h, input_stride_in_bytes, memAddressSafe(output_pixels), output_w, output_h, output_stride_in_bytes, pixel_type);
+        var __result = $.resize_float_linear(memAddress(input_pixels), input_w, input_h, input_stride_in_bytes, memAddressSafe(output_pixels), output_w, output_h, output_stride_in_bytes, pixel_type);
         return memFloatBufferSafe(__result, length);
     }
 
     /** {@code float * stbir_resize_float_linear(float const * input_pixels, int input_w, int input_h, int input_stride_in_bytes, float * output_pixels, int output_w, int output_h, int output_stride_in_bytes, stbir_pixel_layout pixel_type)} */
-    @NativeType("float *")
-    public static @Nullable FloatBuffer stbir_resize_float_linear(@NativeType("float const *") FloatBuffer input_pixels, int input_w, int input_h, int input_stride_in_bytes, @NativeType("float *") @Nullable FloatBuffer output_pixels, int output_w, int output_h, int output_stride_in_bytes, @NativeType("stbir_pixel_layout") int pixel_type, long length) {
+    public static @Nullable @NativeType("float *") FloatBuffer stbir_resize_float_linear(@NativeType("float const *") FloatBuffer input_pixels, int input_w, int input_h, int input_stride_in_bytes, @Nullable @NativeType("float *") FloatBuffer output_pixels, int output_w, int output_h, int output_stride_in_bytes, @NativeType("stbir_pixel_layout") int pixel_type, long length) {
         if (CHECKS) {
             checkSafe(output_pixels, length);
         }
-        long __result = nstbir_resize_float_linear(memAddress(input_pixels), input_w, input_h, input_stride_in_bytes, memAddressSafe(output_pixels), output_w, output_h, output_stride_in_bytes, pixel_type);
+        var __result = $.resize_float_linear(memAddress(input_pixels), input_w, input_h, input_stride_in_bytes, memAddressSafe(output_pixels), output_w, output_h, output_stride_in_bytes, pixel_type);
         return memFloatBufferSafe(__result, (int)length);
     }
 
     // --- [ stbir_resize ] ---
 
     /** {@code void * stbir_resize(void const * input_pixels, int input_w, int input_h, int input_stride_in_bytes, void * output_pixels, int output_w, int output_h, int output_stride_in_bytes, stbir_pixel_layout pixel_layout, stbir_datatype data_type, stbir_edge edge, stbir_filter filter)} */
-    public static native long nstbir_resize(long input_pixels, int input_w, int input_h, int input_stride_in_bytes, long output_pixels, int output_w, int output_h, int output_stride_in_bytes, int pixel_layout, int data_type, int edge, int filter);
-
-    /** {@code void * stbir_resize(void const * input_pixels, int input_w, int input_h, int input_stride_in_bytes, void * output_pixels, int output_w, int output_h, int output_stride_in_bytes, stbir_pixel_layout pixel_layout, stbir_datatype data_type, stbir_edge edge, stbir_filter filter)} */
-    @NativeType("void *")
-    public static @Nullable ByteBuffer stbir_resize(@NativeType("void const *") ByteBuffer input_pixels, int input_w, int input_h, int input_stride_in_bytes, @NativeType("void *") @Nullable ByteBuffer output_pixels, int output_w, int output_h, int output_stride_in_bytes, @NativeType("stbir_pixel_layout") int pixel_layout, @NativeType("stbir_datatype") int data_type, @NativeType("stbir_edge") int edge, @NativeType("stbir_filter") int filter) {
+    public static @Nullable @NativeType("void *") ByteBuffer stbir_resize(@NativeType("void const *") ByteBuffer input_pixels, int input_w, int input_h, int input_stride_in_bytes, @Nullable @NativeType("void *") ByteBuffer output_pixels, int output_w, int output_h, int output_stride_in_bytes, @NativeType("stbir_pixel_layout") int pixel_layout, @NativeType("stbir_datatype") int data_type, @NativeType("stbir_edge") int edge, @NativeType("stbir_filter") int filter) {
         int length = calculateBufferSize(output_w, output_h, output_stride_in_bytes, pixel_layout, stbir_type_size[data_type]);
         if (CHECKS) {
             checkSafe(output_pixels, length);
         }
-        long __result = nstbir_resize(memAddress(input_pixels), input_w, input_h, input_stride_in_bytes, memAddressSafe(output_pixels), output_w, output_h, output_stride_in_bytes, pixel_layout, data_type, edge, filter);
+        var __result = $.resize(memAddress(input_pixels), input_w, input_h, input_stride_in_bytes, memAddressSafe(output_pixels), output_w, output_h, output_stride_in_bytes, pixel_layout, data_type, edge, filter);
         return memByteBufferSafe(__result, length);
     }
 
     /** {@code void * stbir_resize(void const * input_pixels, int input_w, int input_h, int input_stride_in_bytes, void * output_pixels, int output_w, int output_h, int output_stride_in_bytes, stbir_pixel_layout pixel_layout, stbir_datatype data_type, stbir_edge edge, stbir_filter filter)} */
-    @NativeType("void *")
-    public static @Nullable ByteBuffer stbir_resize(@NativeType("void const *") ByteBuffer input_pixels, int input_w, int input_h, int input_stride_in_bytes, @NativeType("void *") @Nullable ByteBuffer output_pixels, int output_w, int output_h, int output_stride_in_bytes, @NativeType("stbir_pixel_layout") int pixel_layout, @NativeType("stbir_datatype") int data_type, @NativeType("stbir_edge") int edge, @NativeType("stbir_filter") int filter, long length) {
+    public static @Nullable @NativeType("void *") ByteBuffer stbir_resize(@NativeType("void const *") ByteBuffer input_pixels, int input_w, int input_h, int input_stride_in_bytes, @Nullable @NativeType("void *") ByteBuffer output_pixels, int output_w, int output_h, int output_stride_in_bytes, @NativeType("stbir_pixel_layout") int pixel_layout, @NativeType("stbir_datatype") int data_type, @NativeType("stbir_edge") int edge, @NativeType("stbir_filter") int filter, long length) {
         if (CHECKS) {
             checkSafe(output_pixels, length);
         }
-        long __result = nstbir_resize(memAddress(input_pixels), input_w, input_h, input_stride_in_bytes, memAddressSafe(output_pixels), output_w, output_h, output_stride_in_bytes, pixel_layout, data_type, edge, filter);
+        var __result = $.resize(memAddress(input_pixels), input_w, input_h, input_stride_in_bytes, memAddressSafe(output_pixels), output_w, output_h, output_stride_in_bytes, pixel_layout, data_type, edge, filter);
         return memByteBufferSafe(__result, (int)length);
     }
 
     // --- [ stbir_resize_init ] ---
 
     /** {@code void stbir_resize_init(STBIR_RESIZE * resize, void const * input_pixels, int input_w, int input_h, int input_stride_in_bytes, void * output_pixels, int output_w, int output_h, int output_stride_in_bytes, stbir_pixel_layout pixel_layout, stbir_datatype data_type)} */
-    public static native void nstbir_resize_init(long resize, long input_pixels, int input_w, int input_h, int input_stride_in_bytes, long output_pixels, int output_w, int output_h, int output_stride_in_bytes, int pixel_layout, int data_type);
-
-    /** {@code void stbir_resize_init(STBIR_RESIZE * resize, void const * input_pixels, int input_w, int input_h, int input_stride_in_bytes, void * output_pixels, int output_w, int output_h, int output_stride_in_bytes, stbir_pixel_layout pixel_layout, stbir_datatype data_type)} */
-    public static void stbir_resize_init(@NativeType("STBIR_RESIZE *") STBIR_RESIZE resize, @NativeType("void const *") ByteBuffer input_pixels, int input_w, int input_h, int input_stride_in_bytes, @NativeType("void *") @Nullable ByteBuffer output_pixels, int output_w, int output_h, int output_stride_in_bytes, @NativeType("stbir_pixel_layout") int pixel_layout, @NativeType("stbir_datatype") int data_type) {
+    public static void stbir_resize_init(@NativeType("STBIR_RESIZE *") STBIR_RESIZE resize, @NativeType("void const *") ByteBuffer input_pixels, int input_w, int input_h, int input_stride_in_bytes, @Nullable @NativeType("void *") ByteBuffer output_pixels, int output_w, int output_h, int output_stride_in_bytes, @NativeType("stbir_pixel_layout") int pixel_layout, @NativeType("stbir_datatype") int data_type) {
         if (CHECKS) {
             checkSafe(output_pixels, calculateBufferSize(output_w, output_h, output_stride_in_bytes, pixel_layout, stbir_type_size[data_type]));
         }
-        nstbir_resize_init(resize.address(), memAddress(input_pixels), input_w, input_h, input_stride_in_bytes, memAddressSafe(output_pixels), output_w, output_h, output_stride_in_bytes, pixel_layout, data_type);
+        $.resize_init(resize.address(), memAddress(input_pixels), input_w, input_h, input_stride_in_bytes, memAddressSafe(output_pixels), output_w, output_h, output_stride_in_bytes, pixel_layout, data_type);
     }
 
     // --- [ stbir_set_datatypes ] ---
 
     /** {@code void stbir_set_datatypes(STBIR_RESIZE * resize, stbir_datatype input_type, stbir_datatype output_type)} */
-    public static native void nstbir_set_datatypes(long resize, int input_type, int output_type);
-
-    /** {@code void stbir_set_datatypes(STBIR_RESIZE * resize, stbir_datatype input_type, stbir_datatype output_type)} */
     public static void stbir_set_datatypes(@NativeType("STBIR_RESIZE *") STBIR_RESIZE resize, @NativeType("stbir_datatype") int input_type, @NativeType("stbir_datatype") int output_type) {
-        nstbir_set_datatypes(resize.address(), input_type, output_type);
+        $.set_datatypes(resize.address(), input_type, output_type);
     }
 
     // --- [ stbir_set_pixel_callbacks ] ---
 
     /** {@code void stbir_set_pixel_callbacks(STBIR_RESIZE * resize, stbir_input_callback * input_cb, stbir_output_callback * output_cb)} */
-    public static native void nstbir_set_pixel_callbacks(long resize, long input_cb, long output_cb);
-
-    /** {@code void stbir_set_pixel_callbacks(STBIR_RESIZE * resize, stbir_input_callback * input_cb, stbir_output_callback * output_cb)} */
-    public static void stbir_set_pixel_callbacks(@NativeType("STBIR_RESIZE *") STBIR_RESIZE resize, @NativeType("stbir_input_callback *") @Nullable STBIRInputCallbackI input_cb, @NativeType("stbir_output_callback *") @Nullable STBIROutputCallbackI output_cb) {
-        nstbir_set_pixel_callbacks(resize.address(), memAddressSafe(input_cb), memAddressSafe(output_cb));
+    public static void stbir_set_pixel_callbacks(@NativeType("STBIR_RESIZE *") STBIR_RESIZE resize, @Nullable @NativeType("stbir_input_callback *") STBIRInputCallback input_cb, @Nullable @NativeType("stbir_output_callback *") STBIROutputCallback output_cb) {
+        $.set_pixel_callbacks(resize.address(), memAddressSafe(input_cb), memAddressSafe(output_cb));
     }
 
     // --- [ stbir_set_user_data ] ---
 
     /** {@code void stbir_set_user_data(STBIR_RESIZE * resize, void * user_data)} */
-    public static native void nstbir_set_user_data(long resize, long user_data);
-
-    /** {@code void stbir_set_user_data(STBIR_RESIZE * resize, void * user_data)} */
     public static void stbir_set_user_data(@NativeType("STBIR_RESIZE *") STBIR_RESIZE resize, @NativeType("void *") long user_data) {
-        nstbir_set_user_data(resize.address(), user_data);
+        $.set_user_data(resize.address(), user_data);
     }
 
     // --- [ stbir_set_buffer_ptrs ] ---
 
     /** {@code void stbir_set_buffer_ptrs(STBIR_RESIZE * resize, void const * input_pixels, int input_stride_in_bytes, void * output_pixels, int output_stride_in_bytes)} */
-    public static native void nstbir_set_buffer_ptrs(long resize, long input_pixels, int input_stride_in_bytes, long output_pixels, int output_stride_in_bytes);
-
-    /** {@code void stbir_set_buffer_ptrs(STBIR_RESIZE * resize, void const * input_pixels, int input_stride_in_bytes, void * output_pixels, int output_stride_in_bytes)} */
-    public static void stbir_set_buffer_ptrs(@NativeType("STBIR_RESIZE *") STBIR_RESIZE resize, @NativeType("void const *") ByteBuffer input_pixels, int input_stride_in_bytes, @NativeType("void *") @Nullable ByteBuffer output_pixels, int output_stride_in_bytes) {
-        nstbir_set_buffer_ptrs(resize.address(), memAddress(input_pixels), input_stride_in_bytes, memAddressSafe(output_pixels), output_stride_in_bytes);
+    public static void stbir_set_buffer_ptrs(@NativeType("STBIR_RESIZE *") STBIR_RESIZE resize, @NativeType("void const *") ByteBuffer input_pixels, int input_stride_in_bytes, @Nullable @NativeType("void *") ByteBuffer output_pixels, int output_stride_in_bytes) {
+        $.set_buffer_ptrs(resize.address(), memAddress(input_pixels), input_stride_in_bytes, memAddressSafe(output_pixels), output_stride_in_bytes);
     }
 
     // --- [ stbir_set_pixel_layouts ] ---
 
     /** {@code int stbir_set_pixel_layouts(STBIR_RESIZE * resize, stbir_pixel_layout input_pixel_layout, stbir_pixel_layout output_pixel_layout)} */
-    public static native int nstbir_set_pixel_layouts(long resize, int input_pixel_layout, int output_pixel_layout);
-
-    /** {@code int stbir_set_pixel_layouts(STBIR_RESIZE * resize, stbir_pixel_layout input_pixel_layout, stbir_pixel_layout output_pixel_layout)} */
     public static int stbir_set_pixel_layouts(@NativeType("STBIR_RESIZE *") STBIR_RESIZE resize, @NativeType("stbir_pixel_layout") int input_pixel_layout, @NativeType("stbir_pixel_layout") int output_pixel_layout) {
-        return nstbir_set_pixel_layouts(resize.address(), input_pixel_layout, output_pixel_layout);
+        return $.set_pixel_layouts(resize.address(), input_pixel_layout, output_pixel_layout);
     }
 
     // --- [ stbir_set_edgemodes ] ---
 
     /** {@code int stbir_set_edgemodes(STBIR_RESIZE * resize, stbir_edge horizontal_edge, stbir_edge vertical_edge)} */
-    public static native int nstbir_set_edgemodes(long resize, int horizontal_edge, int vertical_edge);
-
-    /** {@code int stbir_set_edgemodes(STBIR_RESIZE * resize, stbir_edge horizontal_edge, stbir_edge vertical_edge)} */
     public static int stbir_set_edgemodes(@NativeType("STBIR_RESIZE *") STBIR_RESIZE resize, @NativeType("stbir_edge") int horizontal_edge, @NativeType("stbir_edge") int vertical_edge) {
-        return nstbir_set_edgemodes(resize.address(), horizontal_edge, vertical_edge);
+        return $.set_edgemodes(resize.address(), horizontal_edge, vertical_edge);
     }
 
     // --- [ stbir_set_filters ] ---
 
     /** {@code int stbir_set_filters(STBIR_RESIZE * resize, stbir_filter horizontal_filter, stbir_filter vertical_filter)} */
-    public static native int nstbir_set_filters(long resize, int horizontal_filter, int vertical_filter);
-
-    /** {@code int stbir_set_filters(STBIR_RESIZE * resize, stbir_filter horizontal_filter, stbir_filter vertical_filter)} */
     public static int stbir_set_filters(@NativeType("STBIR_RESIZE *") STBIR_RESIZE resize, @NativeType("stbir_filter") int horizontal_filter, @NativeType("stbir_filter") int vertical_filter) {
-        return nstbir_set_filters(resize.address(), horizontal_filter, vertical_filter);
+        return $.set_filters(resize.address(), horizontal_filter, vertical_filter);
     }
 
     // --- [ stbir_set_filter_callbacks ] ---
 
     /** {@code int stbir_set_filter_callbacks(STBIR_RESIZE * resize, stbir__kernel_callback * horizontal_filter, stbir__support_callback * horizontal_support, stbir__kernel_callback * vertical_filter, stbir__support_callback * vertical_support)} */
-    public static native int nstbir_set_filter_callbacks(long resize, long horizontal_filter, long horizontal_support, long vertical_filter, long vertical_support);
-
-    /** {@code int stbir_set_filter_callbacks(STBIR_RESIZE * resize, stbir__kernel_callback * horizontal_filter, stbir__support_callback * horizontal_support, stbir__kernel_callback * vertical_filter, stbir__support_callback * vertical_support)} */
-    public static int stbir_set_filter_callbacks(@NativeType("STBIR_RESIZE *") STBIR_RESIZE resize, @NativeType("stbir__kernel_callback *") @Nullable STBIRKernelCallbackI horizontal_filter, @NativeType("stbir__support_callback *") @Nullable STBIRSupportCallbackI horizontal_support, @NativeType("stbir__kernel_callback *") @Nullable STBIRKernelCallbackI vertical_filter, @NativeType("stbir__support_callback *") @Nullable STBIRSupportCallbackI vertical_support) {
-        return nstbir_set_filter_callbacks(resize.address(), memAddressSafe(horizontal_filter), memAddressSafe(horizontal_support), memAddressSafe(vertical_filter), memAddressSafe(vertical_support));
+    public static int stbir_set_filter_callbacks(@NativeType("STBIR_RESIZE *") STBIR_RESIZE resize, @Nullable @NativeType("stbir__kernel_callback *") STBIRKernelCallback horizontal_filter, @Nullable @NativeType("stbir__support_callback *") STBIRSupportCallback horizontal_support, @Nullable @NativeType("stbir__kernel_callback *") STBIRKernelCallback vertical_filter, @Nullable @NativeType("stbir__support_callback *") STBIRSupportCallback vertical_support) {
+        return $.set_filter_callbacks(resize.address(), memAddressSafe(horizontal_filter), memAddressSafe(horizontal_support), memAddressSafe(vertical_filter), memAddressSafe(vertical_support));
     }
 
     // --- [ stbir_set_pixel_subrect ] ---
 
     /** {@code int stbir_set_pixel_subrect(STBIR_RESIZE * resize, int subx, int suby, int subw, int subh)} */
-    public static native int nstbir_set_pixel_subrect(long resize, int subx, int suby, int subw, int subh);
-
-    /** {@code int stbir_set_pixel_subrect(STBIR_RESIZE * resize, int subx, int suby, int subw, int subh)} */
     public static int stbir_set_pixel_subrect(@NativeType("STBIR_RESIZE *") STBIR_RESIZE resize, int subx, int suby, int subw, int subh) {
-        return nstbir_set_pixel_subrect(resize.address(), subx, suby, subw, subh);
+        return $.set_pixel_subrect(resize.address(), subx, suby, subw, subh);
     }
 
     // --- [ stbir_set_input_subrect ] ---
 
     /** {@code int stbir_set_input_subrect(STBIR_RESIZE * resize, double s0, double t0, double s1, double t1)} */
-    public static native int nstbir_set_input_subrect(long resize, double s0, double t0, double s1, double t1);
-
-    /** {@code int stbir_set_input_subrect(STBIR_RESIZE * resize, double s0, double t0, double s1, double t1)} */
     public static int stbir_set_input_subrect(@NativeType("STBIR_RESIZE *") STBIR_RESIZE resize, double s0, double t0, double s1, double t1) {
-        return nstbir_set_input_subrect(resize.address(), s0, t0, s1, t1);
+        return $.set_input_subrect(resize.address(), s0, t0, s1, t1);
     }
 
     // --- [ stbir_set_output_pixel_subrect ] ---
 
     /** {@code int stbir_set_output_pixel_subrect(STBIR_RESIZE * resize, int subx, int suby, int subw, int subh)} */
-    public static native int nstbir_set_output_pixel_subrect(long resize, int subx, int suby, int subw, int subh);
-
-    /** {@code int stbir_set_output_pixel_subrect(STBIR_RESIZE * resize, int subx, int suby, int subw, int subh)} */
     public static int stbir_set_output_pixel_subrect(@NativeType("STBIR_RESIZE *") STBIR_RESIZE resize, int subx, int suby, int subw, int subh) {
-        return nstbir_set_output_pixel_subrect(resize.address(), subx, suby, subw, subh);
+        return $.set_output_pixel_subrect(resize.address(), subx, suby, subw, subh);
     }
 
     // --- [ stbir_set_non_pm_alpha_speed_over_quality ] ---
 
     /** {@code int stbir_set_non_pm_alpha_speed_over_quality(STBIR_RESIZE * resize, int non_pma_alpha_speed_over_quality)} */
-    public static native int nstbir_set_non_pm_alpha_speed_over_quality(long resize, int non_pma_alpha_speed_over_quality);
-
-    /** {@code int stbir_set_non_pm_alpha_speed_over_quality(STBIR_RESIZE * resize, int non_pma_alpha_speed_over_quality)} */
     public static int stbir_set_non_pm_alpha_speed_over_quality(@NativeType("STBIR_RESIZE *") STBIR_RESIZE resize, @NativeType("int") boolean non_pma_alpha_speed_over_quality) {
-        return nstbir_set_non_pm_alpha_speed_over_quality(resize.address(), non_pma_alpha_speed_over_quality ? 1 : 0);
+        return $.set_non_pm_alpha_speed_over_quality(resize.address(), non_pma_alpha_speed_over_quality);
     }
 
     // --- [ stbir_build_samplers ] ---
 
     /** {@code int stbir_build_samplers(STBIR_RESIZE * resize)} */
-    public static native int nstbir_build_samplers(long resize);
-
-    /** {@code int stbir_build_samplers(STBIR_RESIZE * resize)} */
     public static int stbir_build_samplers(@NativeType("STBIR_RESIZE *") STBIR_RESIZE resize) {
-        return nstbir_build_samplers(resize.address());
+        return $.build_samplers(resize.address());
     }
 
     // --- [ stbir_free_samplers ] ---
 
     /** {@code void stbir_free_samplers(STBIR_RESIZE * resize)} */
-    public static native void nstbir_free_samplers(long resize);
-
-    /** {@code void stbir_free_samplers(STBIR_RESIZE * resize)} */
     public static void stbir_free_samplers(@NativeType("STBIR_RESIZE *") STBIR_RESIZE resize) {
-        nstbir_free_samplers(resize.address());
+        $.free_samplers(resize.address());
     }
 
     // --- [ stbir_resize_extended ] ---
 
     /** {@code int stbir_resize_extended(STBIR_RESIZE * resize)} */
-    public static native int nstbir_resize_extended(long resize);
-
-    /** {@code int stbir_resize_extended(STBIR_RESIZE * resize)} */
     public static int stbir_resize_extended(@NativeType("STBIR_RESIZE *") STBIR_RESIZE resize) {
-        return nstbir_resize_extended(resize.address());
+        return $.resize_extended(resize.address());
     }
 
     // --- [ stbir_build_samplers_with_splits ] ---
 
     /** {@code int stbir_build_samplers_with_splits(STBIR_RESIZE * resize, int try_splits)} */
-    public static native int nstbir_build_samplers_with_splits(long resize, int try_splits);
-
-    /** {@code int stbir_build_samplers_with_splits(STBIR_RESIZE * resize, int try_splits)} */
     public static int stbir_build_samplers_with_splits(@NativeType("STBIR_RESIZE *") STBIR_RESIZE resize, int try_splits) {
-        return nstbir_build_samplers_with_splits(resize.address(), try_splits);
+        return $.build_samplers_with_splits(resize.address(), try_splits);
     }
 
     // --- [ stbir_resize_extended_split ] ---
 
     /** {@code int stbir_resize_extended_split(STBIR_RESIZE * resize, int split_start, int split_count)} */
-    public static native int nstbir_resize_extended_split(long resize, int split_start, int split_count);
-
-    /** {@code int stbir_resize_extended_split(STBIR_RESIZE * resize, int split_start, int split_count)} */
     public static int stbir_resize_extended_split(@NativeType("STBIR_RESIZE *") STBIR_RESIZE resize, int split_start, int split_count) {
-        return nstbir_resize_extended_split(resize.address(), split_start, split_count);
+        return $.resize_extended_split(resize.address(), split_start, split_count);
     }
 
     private static final int[] stbir_pixel_layout_channels = {

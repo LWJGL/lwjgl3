@@ -13,7 +13,6 @@ import org.lwjgl.*;
 import org.lwjgl.system.*;
 
 import static org.lwjgl.system.MemoryUtil.*;
-import static org.lwjgl.system.MemoryStack.*;
 
 /**
  * <pre><code>
@@ -54,7 +53,7 @@ public class VkSamplerYcbcrConversionCreateInfo extends Struct<VkSamplerYcbcrCon
     static {
         VkComponentMapping.createSafe(NULL);
 
-        Layout layout = __struct(
+        var layout = __struct(
             __member(4),
             __member(POINTER_SIZE),
             __member(4),
@@ -98,41 +97,33 @@ public class VkSamplerYcbcrConversionCreateInfo extends Struct<VkSamplerYcbcrCon
      * <p>The created instance holds a strong reference to the container object.</p>
      */
     public VkSamplerYcbcrConversionCreateInfo(ByteBuffer container) {
-        super(memAddress(container), __checkContainer(container, SIZEOF));
+        __checkContainer(container, SIZEOF);
+        super(memAddress(container), container);
     }
 
     @Override
     public int sizeof() { return SIZEOF; }
 
     /** @return the value of the {@code sType} field. */
-    @NativeType("VkStructureType")
-    public int sType() { return nsType(address()); }
+    public @NativeType("VkStructureType") int sType() { return nsType(address()); }
     /** @return the value of the {@code pNext} field. */
-    @NativeType("void const *")
-    public long pNext() { return npNext(address()); }
+    public @NativeType("void const *") long pNext() { return npNext(address()); }
     /** @return the value of the {@code format} field. */
-    @NativeType("VkFormat")
-    public int format() { return nformat(address()); }
+    public @NativeType("VkFormat") int format() { return nformat(address()); }
     /** @return the value of the {@code ycbcrModel} field. */
-    @NativeType("VkSamplerYcbcrModelConversion")
-    public int ycbcrModel() { return nycbcrModel(address()); }
+    public @NativeType("VkSamplerYcbcrModelConversion") int ycbcrModel() { return nycbcrModel(address()); }
     /** @return the value of the {@code ycbcrRange} field. */
-    @NativeType("VkSamplerYcbcrRange")
-    public int ycbcrRange() { return nycbcrRange(address()); }
+    public @NativeType("VkSamplerYcbcrRange") int ycbcrRange() { return nycbcrRange(address()); }
     /** @return a {@link VkComponentMapping} view of the {@code components} field. */
     public VkComponentMapping components() { return ncomponents(address()); }
     /** @return the value of the {@code xChromaOffset} field. */
-    @NativeType("VkChromaLocation")
-    public int xChromaOffset() { return nxChromaOffset(address()); }
+    public @NativeType("VkChromaLocation") int xChromaOffset() { return nxChromaOffset(address()); }
     /** @return the value of the {@code yChromaOffset} field. */
-    @NativeType("VkChromaLocation")
-    public int yChromaOffset() { return nyChromaOffset(address()); }
+    public @NativeType("VkChromaLocation") int yChromaOffset() { return nyChromaOffset(address()); }
     /** @return the value of the {@code chromaFilter} field. */
-    @NativeType("VkFilter")
-    public int chromaFilter() { return nchromaFilter(address()); }
+    public @NativeType("VkFilter") int chromaFilter() { return nchromaFilter(address()); }
     /** @return the value of the {@code forceExplicitReconstruction} field. */
-    @NativeType("VkBool32")
-    public boolean forceExplicitReconstruction() { return nforceExplicitReconstruction(address()) != 0; }
+    public @NativeType("VkBool32") boolean forceExplicitReconstruction() { return nforceExplicitReconstruction(address()) != 0; }
 
     /** Sets the specified value to the {@code sType} field. */
     public VkSamplerYcbcrConversionCreateInfo sType(@NativeType("VkStructureType") int value) { nsType(address(), value); return this; }
@@ -186,7 +177,6 @@ public class VkSamplerYcbcrConversionCreateInfo extends Struct<VkSamplerYcbcrCon
         yChromaOffset(yChromaOffset);
         chromaFilter(chromaFilter);
         forceExplicitReconstruction(forceExplicitReconstruction);
-
         return this;
     }
 
@@ -216,7 +206,7 @@ public class VkSamplerYcbcrConversionCreateInfo extends Struct<VkSamplerYcbcrCon
 
     /** Returns a new {@code VkSamplerYcbcrConversionCreateInfo} instance allocated with {@link BufferUtils}. */
     public static VkSamplerYcbcrConversionCreateInfo create() {
-        ByteBuffer container = BufferUtils.createByteBuffer(SIZEOF);
+        var container = BufferUtils.createByteBuffer(SIZEOF);
         return new VkSamplerYcbcrConversionCreateInfo(memAddress(container), container);
     }
 
@@ -254,7 +244,7 @@ public class VkSamplerYcbcrConversionCreateInfo extends Struct<VkSamplerYcbcrCon
      * @param capacity the buffer capacity
      */
     public static VkSamplerYcbcrConversionCreateInfo.Buffer create(int capacity) {
-        ByteBuffer container = __create(capacity, SIZEOF);
+        var container = __create(capacity, SIZEOF);
         return new Buffer(memAddress(container), container, -1, 0, capacity, capacity);
     }
 
@@ -313,25 +303,25 @@ public class VkSamplerYcbcrConversionCreateInfo extends Struct<VkSamplerYcbcrCon
 
     // -----------------------------------
 
-    /** Unsafe version of {@link #sType}. */
+    /** Unsafe version of {@link #sType() sType}. */
     public static int nsType(long struct) { return memGetInt(struct + VkSamplerYcbcrConversionCreateInfo.STYPE); }
-    /** Unsafe version of {@link #pNext}. */
+    /** Unsafe version of {@link #pNext() pNext}. */
     public static long npNext(long struct) { return memGetAddress(struct + VkSamplerYcbcrConversionCreateInfo.PNEXT); }
-    /** Unsafe version of {@link #format}. */
+    /** Unsafe version of {@link #format() format}. */
     public static int nformat(long struct) { return memGetInt(struct + VkSamplerYcbcrConversionCreateInfo.FORMAT); }
-    /** Unsafe version of {@link #ycbcrModel}. */
+    /** Unsafe version of {@link #ycbcrModel() ycbcrModel}. */
     public static int nycbcrModel(long struct) { return memGetInt(struct + VkSamplerYcbcrConversionCreateInfo.YCBCRMODEL); }
-    /** Unsafe version of {@link #ycbcrRange}. */
+    /** Unsafe version of {@link #ycbcrRange() ycbcrRange}. */
     public static int nycbcrRange(long struct) { return memGetInt(struct + VkSamplerYcbcrConversionCreateInfo.YCBCRRANGE); }
-    /** Unsafe version of {@link #components}. */
+    /** Unsafe version of {@link #components() components}. */
     public static VkComponentMapping ncomponents(long struct) { return VkComponentMapping.create(struct + VkSamplerYcbcrConversionCreateInfo.COMPONENTS); }
-    /** Unsafe version of {@link #xChromaOffset}. */
+    /** Unsafe version of {@link #xChromaOffset() xChromaOffset}. */
     public static int nxChromaOffset(long struct) { return memGetInt(struct + VkSamplerYcbcrConversionCreateInfo.XCHROMAOFFSET); }
-    /** Unsafe version of {@link #yChromaOffset}. */
+    /** Unsafe version of {@link #yChromaOffset() yChromaOffset}. */
     public static int nyChromaOffset(long struct) { return memGetInt(struct + VkSamplerYcbcrConversionCreateInfo.YCHROMAOFFSET); }
-    /** Unsafe version of {@link #chromaFilter}. */
+    /** Unsafe version of {@link #chromaFilter() chromaFilter}. */
     public static int nchromaFilter(long struct) { return memGetInt(struct + VkSamplerYcbcrConversionCreateInfo.CHROMAFILTER); }
-    /** Unsafe version of {@link #forceExplicitReconstruction}. */
+    /** Unsafe version of {@link #forceExplicitReconstruction() forceExplicitReconstruction}. */
     public static int nforceExplicitReconstruction(long struct) { return memGetInt(struct + VkSamplerYcbcrConversionCreateInfo.FORCEEXPLICITRECONSTRUCTION); }
 
     /** Unsafe version of {@link #sType(int) sType}. */
@@ -399,34 +389,25 @@ public class VkSamplerYcbcrConversionCreateInfo extends Struct<VkSamplerYcbcrCon
         }
 
         /** @return the value of the {@code sType} field. */
-        @NativeType("VkStructureType")
-        public int sType() { return VkSamplerYcbcrConversionCreateInfo.nsType(address()); }
+        public @NativeType("VkStructureType") int sType() { return VkSamplerYcbcrConversionCreateInfo.nsType(address()); }
         /** @return the value of the {@code pNext} field. */
-        @NativeType("void const *")
-        public long pNext() { return VkSamplerYcbcrConversionCreateInfo.npNext(address()); }
+        public @NativeType("void const *") long pNext() { return VkSamplerYcbcrConversionCreateInfo.npNext(address()); }
         /** @return the value of the {@code format} field. */
-        @NativeType("VkFormat")
-        public int format() { return VkSamplerYcbcrConversionCreateInfo.nformat(address()); }
+        public @NativeType("VkFormat") int format() { return VkSamplerYcbcrConversionCreateInfo.nformat(address()); }
         /** @return the value of the {@code ycbcrModel} field. */
-        @NativeType("VkSamplerYcbcrModelConversion")
-        public int ycbcrModel() { return VkSamplerYcbcrConversionCreateInfo.nycbcrModel(address()); }
+        public @NativeType("VkSamplerYcbcrModelConversion") int ycbcrModel() { return VkSamplerYcbcrConversionCreateInfo.nycbcrModel(address()); }
         /** @return the value of the {@code ycbcrRange} field. */
-        @NativeType("VkSamplerYcbcrRange")
-        public int ycbcrRange() { return VkSamplerYcbcrConversionCreateInfo.nycbcrRange(address()); }
+        public @NativeType("VkSamplerYcbcrRange") int ycbcrRange() { return VkSamplerYcbcrConversionCreateInfo.nycbcrRange(address()); }
         /** @return a {@link VkComponentMapping} view of the {@code components} field. */
         public VkComponentMapping components() { return VkSamplerYcbcrConversionCreateInfo.ncomponents(address()); }
         /** @return the value of the {@code xChromaOffset} field. */
-        @NativeType("VkChromaLocation")
-        public int xChromaOffset() { return VkSamplerYcbcrConversionCreateInfo.nxChromaOffset(address()); }
+        public @NativeType("VkChromaLocation") int xChromaOffset() { return VkSamplerYcbcrConversionCreateInfo.nxChromaOffset(address()); }
         /** @return the value of the {@code yChromaOffset} field. */
-        @NativeType("VkChromaLocation")
-        public int yChromaOffset() { return VkSamplerYcbcrConversionCreateInfo.nyChromaOffset(address()); }
+        public @NativeType("VkChromaLocation") int yChromaOffset() { return VkSamplerYcbcrConversionCreateInfo.nyChromaOffset(address()); }
         /** @return the value of the {@code chromaFilter} field. */
-        @NativeType("VkFilter")
-        public int chromaFilter() { return VkSamplerYcbcrConversionCreateInfo.nchromaFilter(address()); }
+        public @NativeType("VkFilter") int chromaFilter() { return VkSamplerYcbcrConversionCreateInfo.nchromaFilter(address()); }
         /** @return the value of the {@code forceExplicitReconstruction} field. */
-        @NativeType("VkBool32")
-        public boolean forceExplicitReconstruction() { return VkSamplerYcbcrConversionCreateInfo.nforceExplicitReconstruction(address()) != 0; }
+        public @NativeType("VkBool32") boolean forceExplicitReconstruction() { return VkSamplerYcbcrConversionCreateInfo.nforceExplicitReconstruction(address()) != 0; }
 
         /** Sets the specified value to the {@code sType} field. */
         public VkSamplerYcbcrConversionCreateInfo.Buffer sType(@NativeType("VkStructureType") int value) { VkSamplerYcbcrConversionCreateInfo.nsType(address(), value); return this; }

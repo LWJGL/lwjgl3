@@ -13,7 +13,6 @@ import org.lwjgl.*;
 import org.lwjgl.system.*;
 
 import static org.lwjgl.system.MemoryUtil.*;
-import static org.lwjgl.system.MemoryStack.*;
 
 /**
  * <pre><code>
@@ -40,7 +39,7 @@ public class VkVideoEncodeQuantizationMapSessionParametersCreateInfoKHR extends 
     static {
         VkExtent2D.createSafe(NULL);
 
-        Layout layout = __struct(
+        var layout = __struct(
             __member(4),
             __member(POINTER_SIZE),
             __member(VkExtent2D.SIZEOF, VkExtent2D.ALIGNOF)
@@ -70,18 +69,17 @@ public class VkVideoEncodeQuantizationMapSessionParametersCreateInfoKHR extends 
      * <p>The created instance holds a strong reference to the container object.</p>
      */
     public VkVideoEncodeQuantizationMapSessionParametersCreateInfoKHR(ByteBuffer container) {
-        super(memAddress(container), __checkContainer(container, SIZEOF));
+        __checkContainer(container, SIZEOF);
+        super(memAddress(container), container);
     }
 
     @Override
     public int sizeof() { return SIZEOF; }
 
     /** @return the value of the {@code sType} field. */
-    @NativeType("VkStructureType")
-    public int sType() { return nsType(address()); }
+    public @NativeType("VkStructureType") int sType() { return nsType(address()); }
     /** @return the value of the {@code pNext} field. */
-    @NativeType("void const *")
-    public long pNext() { return npNext(address()); }
+    public @NativeType("void const *") long pNext() { return npNext(address()); }
     /** @return a {@link VkExtent2D} view of the {@code quantizationMapTexelSize} field. */
     public VkExtent2D quantizationMapTexelSize() { return nquantizationMapTexelSize(address()); }
 
@@ -105,7 +103,6 @@ public class VkVideoEncodeQuantizationMapSessionParametersCreateInfoKHR extends 
         sType(sType);
         pNext(pNext);
         quantizationMapTexelSize(quantizationMapTexelSize);
-
         return this;
     }
 
@@ -135,7 +132,7 @@ public class VkVideoEncodeQuantizationMapSessionParametersCreateInfoKHR extends 
 
     /** Returns a new {@code VkVideoEncodeQuantizationMapSessionParametersCreateInfoKHR} instance allocated with {@link BufferUtils}. */
     public static VkVideoEncodeQuantizationMapSessionParametersCreateInfoKHR create() {
-        ByteBuffer container = BufferUtils.createByteBuffer(SIZEOF);
+        var container = BufferUtils.createByteBuffer(SIZEOF);
         return new VkVideoEncodeQuantizationMapSessionParametersCreateInfoKHR(memAddress(container), container);
     }
 
@@ -173,7 +170,7 @@ public class VkVideoEncodeQuantizationMapSessionParametersCreateInfoKHR extends 
      * @param capacity the buffer capacity
      */
     public static VkVideoEncodeQuantizationMapSessionParametersCreateInfoKHR.Buffer create(int capacity) {
-        ByteBuffer container = __create(capacity, SIZEOF);
+        var container = __create(capacity, SIZEOF);
         return new Buffer(memAddress(container), container, -1, 0, capacity, capacity);
     }
 
@@ -232,11 +229,11 @@ public class VkVideoEncodeQuantizationMapSessionParametersCreateInfoKHR extends 
 
     // -----------------------------------
 
-    /** Unsafe version of {@link #sType}. */
+    /** Unsafe version of {@link #sType() sType}. */
     public static int nsType(long struct) { return memGetInt(struct + VkVideoEncodeQuantizationMapSessionParametersCreateInfoKHR.STYPE); }
-    /** Unsafe version of {@link #pNext}. */
+    /** Unsafe version of {@link #pNext() pNext}. */
     public static long npNext(long struct) { return memGetAddress(struct + VkVideoEncodeQuantizationMapSessionParametersCreateInfoKHR.PNEXT); }
-    /** Unsafe version of {@link #quantizationMapTexelSize}. */
+    /** Unsafe version of {@link #quantizationMapTexelSize() quantizationMapTexelSize}. */
     public static VkExtent2D nquantizationMapTexelSize(long struct) { return VkExtent2D.create(struct + VkVideoEncodeQuantizationMapSessionParametersCreateInfoKHR.QUANTIZATIONMAPTEXELSIZE); }
 
     /** Unsafe version of {@link #sType(int) sType}. */
@@ -290,11 +287,9 @@ public class VkVideoEncodeQuantizationMapSessionParametersCreateInfoKHR extends 
         }
 
         /** @return the value of the {@code sType} field. */
-        @NativeType("VkStructureType")
-        public int sType() { return VkVideoEncodeQuantizationMapSessionParametersCreateInfoKHR.nsType(address()); }
+        public @NativeType("VkStructureType") int sType() { return VkVideoEncodeQuantizationMapSessionParametersCreateInfoKHR.nsType(address()); }
         /** @return the value of the {@code pNext} field. */
-        @NativeType("void const *")
-        public long pNext() { return VkVideoEncodeQuantizationMapSessionParametersCreateInfoKHR.npNext(address()); }
+        public @NativeType("void const *") long pNext() { return VkVideoEncodeQuantizationMapSessionParametersCreateInfoKHR.npNext(address()); }
         /** @return a {@link VkExtent2D} view of the {@code quantizationMapTexelSize} field. */
         public VkExtent2D quantizationMapTexelSize() { return VkVideoEncodeQuantizationMapSessionParametersCreateInfoKHR.nquantizationMapTexelSize(address()); }
 

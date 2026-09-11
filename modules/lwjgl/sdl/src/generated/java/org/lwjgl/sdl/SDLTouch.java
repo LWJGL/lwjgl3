@@ -10,29 +10,23 @@ import org.jspecify.annotations.*;
 import java.nio.*;
 
 import org.lwjgl.*;
-
 import org.lwjgl.system.*;
+import org.lwjgl.system.ffm.*;
 
-import static org.lwjgl.system.APIUtil.*;
-import static org.lwjgl.system.Checks.*;
-import static org.lwjgl.system.JNI.*;
 import static org.lwjgl.system.MemoryStack.*;
 import static org.lwjgl.system.MemoryUtil.*;
+import static org.lwjgl.system.ffm.FFM.*;
 
 public class SDLTouch {
 
-    /** Contains the function pointers loaded from {@code SDL.getLibrary()}. */
-    public static final class Functions {
+    public static final Binding $ = ffmGenerate(Binding.class, SDL.LIBRARY_CONFIG);
 
-        private Functions() {}
-
-        /** Function address. */
-        public static final long
-            GetTouchDevices    = apiGetFunctionAddress(SDL.getLibrary(), "SDL_GetTouchDevices"),
-            GetTouchDeviceName = apiGetFunctionAddress(SDL.getLibrary(), "SDL_GetTouchDeviceName"),
-            GetTouchDeviceType = apiGetFunctionAddress(SDL.getLibrary(), "SDL_GetTouchDeviceType"),
-            GetTouchFingers    = apiGetFunctionAddress(SDL.getLibrary(), "SDL_GetTouchFingers");
-
+    @FFMPrefix("SDL_")
+    public interface Binding {
+        @FFMPointer long GetTouchDevices(@FFMPointer long count);
+        @FFMPointer long GetTouchDeviceName(long touchID);
+        int GetTouchDeviceType(long touchID);
+        @FFMPointer long GetTouchFingers(long touchID, @FFMPointer long count);
     }
 
     public static final int
@@ -52,18 +46,12 @@ public class SDLTouch {
     // --- [ SDL_GetTouchDevices ] ---
 
     /** {@code SDL_TouchID * SDL_GetTouchDevices(int * count)} */
-    public static long nSDL_GetTouchDevices(long count) {
-        long __functionAddress = Functions.GetTouchDevices;
-        return invokePP(count, __functionAddress);
-    }
-
-    /** {@code SDL_TouchID * SDL_GetTouchDevices(int * count)} */
-    @NativeType("SDL_TouchID *")
-    public static @Nullable LongBuffer SDL_GetTouchDevices() {
-        MemoryStack stack = stackGet(); int stackPointer = stack.getPointer();
-        IntBuffer count = stack.callocInt(1);
+    public static @Nullable @NativeType("SDL_TouchID *") LongBuffer SDL_GetTouchDevices() {
+        var stack = stackGet();
+        var stackPointer = stack.getPointer();
+        var count = stack.callocInt(1);
         try {
-            long __result = nSDL_GetTouchDevices(memAddress(count));
+            var __result = $.GetTouchDevices(memAddress(count));
             return memLongBufferSafe(__result, count.get(0));
         } finally {
             stack.setPointer(stackPointer);
@@ -73,42 +61,27 @@ public class SDLTouch {
     // --- [ SDL_GetTouchDeviceName ] ---
 
     /** {@code char const * SDL_GetTouchDeviceName(SDL_TouchID touchID)} */
-    public static long nSDL_GetTouchDeviceName(long touchID) {
-        long __functionAddress = Functions.GetTouchDeviceName;
-        return invokeJP(touchID, __functionAddress);
-    }
-
-    /** {@code char const * SDL_GetTouchDeviceName(SDL_TouchID touchID)} */
-    @NativeType("char const *")
-    public static @Nullable String SDL_GetTouchDeviceName(@NativeType("SDL_TouchID") long touchID) {
-        long __result = nSDL_GetTouchDeviceName(touchID);
+    public static @Nullable @NativeType("char const *") String SDL_GetTouchDeviceName(@NativeType("SDL_TouchID") long touchID) {
+        var __result = $.GetTouchDeviceName(touchID);
         return memUTF8Safe(__result);
     }
 
     // --- [ SDL_GetTouchDeviceType ] ---
 
     /** {@code SDL_TouchDeviceType SDL_GetTouchDeviceType(SDL_TouchID touchID)} */
-    @NativeType("SDL_TouchDeviceType")
-    public static int SDL_GetTouchDeviceType(@NativeType("SDL_TouchID") long touchID) {
-        long __functionAddress = Functions.GetTouchDeviceType;
-        return invokeJI(touchID, __functionAddress);
+    public static @NativeType("SDL_TouchDeviceType") int SDL_GetTouchDeviceType(@NativeType("SDL_TouchID") long touchID) {
+        return $.GetTouchDeviceType(touchID);
     }
 
     // --- [ SDL_GetTouchFingers ] ---
 
     /** {@code SDL_Finger ** SDL_GetTouchFingers(SDL_TouchID touchID, int * count)} */
-    public static long nSDL_GetTouchFingers(long touchID, long count) {
-        long __functionAddress = Functions.GetTouchFingers;
-        return invokeJPP(touchID, count, __functionAddress);
-    }
-
-    /** {@code SDL_Finger ** SDL_GetTouchFingers(SDL_TouchID touchID, int * count)} */
-    @NativeType("SDL_Finger **")
-    public static @Nullable PointerBuffer SDL_GetTouchFingers(@NativeType("SDL_TouchID") long touchID) {
-        MemoryStack stack = stackGet(); int stackPointer = stack.getPointer();
-        IntBuffer count = stack.callocInt(1);
+    public static @Nullable @NativeType("SDL_Finger **") PointerBuffer SDL_GetTouchFingers(@NativeType("SDL_TouchID") long touchID) {
+        var stack = stackGet();
+        var stackPointer = stack.getPointer();
+        var count = stack.callocInt(1);
         try {
-            long __result = nSDL_GetTouchFingers(touchID, memAddress(count));
+            var __result = $.GetTouchFingers(touchID, memAddress(count));
             return memPointerBufferSafe(__result, count.get(0));
         } finally {
             stack.setPointer(stackPointer);

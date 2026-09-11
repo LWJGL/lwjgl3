@@ -13,7 +13,6 @@ import org.lwjgl.*;
 import org.lwjgl.system.*;
 
 import static org.lwjgl.system.MemoryUtil.*;
-import static org.lwjgl.system.MemoryStack.*;
 
 /**
  * <pre><code>
@@ -39,7 +38,7 @@ public class hwloc_location extends Struct<hwloc_location> implements NativeReso
     static {
         hwloc_location_u.createSafe(NULL);
 
-        Layout layout = __struct(
+        var layout = __struct(
             __member(4),
             __member(hwloc_location_u.SIZEOF, hwloc_location_u.ALIGNOF)
         );
@@ -67,15 +66,15 @@ public class hwloc_location extends Struct<hwloc_location> implements NativeReso
      * <p>The created instance holds a strong reference to the container object.</p>
      */
     public hwloc_location(ByteBuffer container) {
-        super(memAddress(container), __checkContainer(container, SIZEOF));
+        __checkContainer(container, SIZEOF);
+        super(memAddress(container), container);
     }
 
     @Override
     public int sizeof() { return SIZEOF; }
 
     /** @return the value of the {@code type} field. */
-    @NativeType("enum hwloc_location_type_e")
-    public int type() { return ntype(address()); }
+    public @NativeType("enum hwloc_location_type_e") int type() { return ntype(address()); }
     /** @return a {@link hwloc_location_u} view of the {@code location} field. */
     public hwloc_location_u location() { return nlocation(address()); }
 
@@ -93,7 +92,7 @@ public class hwloc_location extends Struct<hwloc_location> implements NativeReso
 
     /** Returns a new {@code hwloc_location} instance allocated with {@link BufferUtils}. */
     public static hwloc_location create() {
-        ByteBuffer container = BufferUtils.createByteBuffer(SIZEOF);
+        var container = BufferUtils.createByteBuffer(SIZEOF);
         return new hwloc_location(memAddress(container), container);
     }
 
@@ -131,7 +130,7 @@ public class hwloc_location extends Struct<hwloc_location> implements NativeReso
      * @param capacity the buffer capacity
      */
     public static hwloc_location.Buffer create(int capacity) {
-        ByteBuffer container = __create(capacity, SIZEOF);
+        var container = __create(capacity, SIZEOF);
         return new Buffer(memAddress(container), container, -1, 0, capacity, capacity);
     }
 
@@ -190,9 +189,9 @@ public class hwloc_location extends Struct<hwloc_location> implements NativeReso
 
     // -----------------------------------
 
-    /** Unsafe version of {@link #type}. */
+    /** Unsafe version of {@link #type() type}. */
     public static int ntype(long struct) { return memGetInt(struct + hwloc_location.TYPE); }
-    /** Unsafe version of {@link #location}. */
+    /** Unsafe version of {@link #location() location}. */
     public static hwloc_location_u nlocation(long struct) { return hwloc_location_u.create(struct + hwloc_location.LOCATION); }
 
     // -----------------------------------
@@ -239,8 +238,7 @@ public class hwloc_location extends Struct<hwloc_location> implements NativeReso
         }
 
         /** @return the value of the {@code type} field. */
-        @NativeType("enum hwloc_location_type_e")
-        public int type() { return hwloc_location.ntype(address()); }
+        public @NativeType("enum hwloc_location_type_e") int type() { return hwloc_location.ntype(address()); }
         /** @return a {@link hwloc_location_u} view of the {@code location} field. */
         public hwloc_location_u location() { return hwloc_location.nlocation(address()); }
 

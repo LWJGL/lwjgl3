@@ -5,12 +5,22 @@
  */
 package org.lwjgl.egl;
 
-import org.lwjgl.system.*;
+import java.lang.foreign.*;
 
-import static org.lwjgl.system.Checks.*;
-import static org.lwjgl.system.JNI.*;
+import org.lwjgl.system.*;
+import org.lwjgl.system.ffm.*;
+
+import static org.lwjgl.system.ffm.FFM.*;
 
 public class EGL14 extends EGL13 {
+
+    public static final Binding $ = ffmGenerate(Binding.class, EGL.LIBRARY_CONFIG);
+
+    @FFMFunctionAddress
+    @FFMPrefix("egl")
+    public interface Binding {
+        @FFMPointer long GetCurrentContext(MemorySegment __functionAddress);
+    }
 
     public static final int
         EGL_MULTISAMPLE_RESOLVE_BOX_BIT = 0x200,
@@ -30,13 +40,9 @@ public class EGL14 extends EGL13 {
     // --- [ eglGetCurrentContext ] ---
 
     /** {@code EGLContext eglGetCurrentContext(void)} */
-    @NativeType("EGLContext")
-    public static long eglGetCurrentContext() {
-        long __functionAddress = EGL.getCapabilities().eglGetCurrentContext;
-        if (CHECKS) {
-            check(__functionAddress);
-        }
-        return callP(__functionAddress);
+    public static @NativeType("EGLContext") long eglGetCurrentContext() {
+        var __functionAddress = EGL.getCapabilities().eglGetCurrentContext;
+        return $.GetCurrentContext(__functionAddress);
     }
 
 }

@@ -42,7 +42,7 @@ public class FT_Var_Axis extends Struct<FT_Var_Axis> {
         STRID;
 
     static {
-        Layout layout = __struct(
+        var layout = __struct(
             __member(POINTER_SIZE),
             __member(CLONG_SIZE),
             __member(CLONG_SIZE),
@@ -78,33 +78,27 @@ public class FT_Var_Axis extends Struct<FT_Var_Axis> {
      * <p>The created instance holds a strong reference to the container object.</p>
      */
     public FT_Var_Axis(ByteBuffer container) {
-        super(memAddress(container), __checkContainer(container, SIZEOF));
+        __checkContainer(container, SIZEOF);
+        super(memAddress(container), container);
     }
 
     @Override
     public int sizeof() { return SIZEOF; }
 
     /** @return a {@link ByteBuffer} view of the null-terminated string pointed to by the {@code name} field. */
-    @NativeType("FT_String *")
-    public ByteBuffer name() { return nname(address()); }
+    public @NativeType("FT_String *") ByteBuffer name() { return nname(address()); }
     /** @return the null-terminated string pointed to by the {@code name} field. */
-    @NativeType("FT_String *")
-    public String nameString() { return nnameString(address()); }
+    public @NativeType("FT_String *") String nameString() { return nnameString(address()); }
     /** @return the value of the {@code minimum} field. */
-    @NativeType("FT_Fixed")
-    public long minimum() { return nminimum(address()); }
+    public @NativeType("FT_Fixed") long minimum() { return nminimum(address()); }
     /** @return the value of the {@code def} field. */
-    @NativeType("FT_Fixed")
-    public long def() { return ndef(address()); }
+    public @NativeType("FT_Fixed") long def() { return ndef(address()); }
     /** @return the value of the {@code maximum} field. */
-    @NativeType("FT_Fixed")
-    public long maximum() { return nmaximum(address()); }
+    public @NativeType("FT_Fixed") long maximum() { return nmaximum(address()); }
     /** @return the value of the {@code tag} field. */
-    @NativeType("FT_ULong")
-    public long tag() { return ntag(address()); }
+    public @NativeType("FT_ULong") long tag() { return ntag(address()); }
     /** @return the value of the {@code strid} field. */
-    @NativeType("FT_UInt")
-    public int strid() { return nstrid(address()); }
+    public @NativeType("FT_UInt") int strid() { return nstrid(address()); }
 
     // -----------------------------------
 
@@ -135,19 +129,19 @@ public class FT_Var_Axis extends Struct<FT_Var_Axis> {
 
     // -----------------------------------
 
-    /** Unsafe version of {@link #name}. */
+    /** Unsafe version of {@link #name() name}. */
     public static ByteBuffer nname(long struct) { return memByteBufferNT1(memGetAddress(struct + FT_Var_Axis.NAME)); }
-    /** Unsafe version of {@link #nameString}. */
+    /** Unsafe version of {@link #nameString() nameString}. */
     public static String nnameString(long struct) { return memUTF8(memGetAddress(struct + FT_Var_Axis.NAME)); }
-    /** Unsafe version of {@link #minimum}. */
+    /** Unsafe version of {@link #minimum() minimum}. */
     public static long nminimum(long struct) { return memGetCLong(struct + FT_Var_Axis.MINIMUM); }
-    /** Unsafe version of {@link #def}. */
+    /** Unsafe version of {@link #def() def}. */
     public static long ndef(long struct) { return memGetCLong(struct + FT_Var_Axis.DEF); }
-    /** Unsafe version of {@link #maximum}. */
+    /** Unsafe version of {@link #maximum() maximum}. */
     public static long nmaximum(long struct) { return memGetCLong(struct + FT_Var_Axis.MAXIMUM); }
-    /** Unsafe version of {@link #tag}. */
-    public static long ntag(long struct) { return memGetCLong(struct + FT_Var_Axis.TAG); }
-    /** Unsafe version of {@link #strid}. */
+    /** Unsafe version of {@link #tag() tag}. */
+    public static long ntag(long struct) { return memGetCULong(struct + FT_Var_Axis.TAG); }
+    /** Unsafe version of {@link #strid() strid}. */
     public static int nstrid(long struct) { return memGetInt(struct + FT_Var_Axis.STRID); }
 
     // -----------------------------------
@@ -194,26 +188,19 @@ public class FT_Var_Axis extends Struct<FT_Var_Axis> {
         }
 
         /** @return a {@link ByteBuffer} view of the null-terminated string pointed to by the {@code name} field. */
-        @NativeType("FT_String *")
-        public ByteBuffer name() { return FT_Var_Axis.nname(address()); }
+        public @NativeType("FT_String *") ByteBuffer name() { return FT_Var_Axis.nname(address()); }
         /** @return the null-terminated string pointed to by the {@code name} field. */
-        @NativeType("FT_String *")
-        public String nameString() { return FT_Var_Axis.nnameString(address()); }
+        public @NativeType("FT_String *") String nameString() { return FT_Var_Axis.nnameString(address()); }
         /** @return the value of the {@code minimum} field. */
-        @NativeType("FT_Fixed")
-        public long minimum() { return FT_Var_Axis.nminimum(address()); }
+        public @NativeType("FT_Fixed") long minimum() { return FT_Var_Axis.nminimum(address()); }
         /** @return the value of the {@code def} field. */
-        @NativeType("FT_Fixed")
-        public long def() { return FT_Var_Axis.ndef(address()); }
+        public @NativeType("FT_Fixed") long def() { return FT_Var_Axis.ndef(address()); }
         /** @return the value of the {@code maximum} field. */
-        @NativeType("FT_Fixed")
-        public long maximum() { return FT_Var_Axis.nmaximum(address()); }
+        public @NativeType("FT_Fixed") long maximum() { return FT_Var_Axis.nmaximum(address()); }
         /** @return the value of the {@code tag} field. */
-        @NativeType("FT_ULong")
-        public long tag() { return FT_Var_Axis.ntag(address()); }
+        public @NativeType("FT_ULong") long tag() { return FT_Var_Axis.ntag(address()); }
         /** @return the value of the {@code strid} field. */
-        @NativeType("FT_UInt")
-        public int strid() { return FT_Var_Axis.nstrid(address()); }
+        public @NativeType("FT_UInt") int strid() { return FT_Var_Axis.nstrid(address()); }
 
     }
 

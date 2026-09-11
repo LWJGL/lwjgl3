@@ -14,7 +14,6 @@ import org.lwjgl.system.*;
 
 import static org.lwjgl.system.Checks.*;
 import static org.lwjgl.system.MemoryUtil.*;
-import static org.lwjgl.system.MemoryStack.*;
 
 /**
  * <pre><code>
@@ -41,7 +40,7 @@ public class XrRenderModelAssetPropertiesEXT extends Struct<XrRenderModelAssetPr
         NODEPROPERTIES;
 
     static {
-        Layout layout = __struct(
+        var layout = __struct(
             __member(4),
             __member(POINTER_SIZE),
             __member(4),
@@ -73,24 +72,21 @@ public class XrRenderModelAssetPropertiesEXT extends Struct<XrRenderModelAssetPr
      * <p>The created instance holds a strong reference to the container object.</p>
      */
     public XrRenderModelAssetPropertiesEXT(ByteBuffer container) {
-        super(memAddress(container), __checkContainer(container, SIZEOF));
+        __checkContainer(container, SIZEOF);
+        super(memAddress(container), container);
     }
 
     @Override
     public int sizeof() { return SIZEOF; }
 
     /** @return the value of the {@code type} field. */
-    @NativeType("XrStructureType")
-    public int type() { return ntype(address()); }
+    public @NativeType("XrStructureType") int type() { return ntype(address()); }
     /** @return the value of the {@code next} field. */
-    @NativeType("void *")
-    public long next() { return nnext(address()); }
+    public @NativeType("void *") long next() { return nnext(address()); }
     /** @return the value of the {@code nodePropertyCount} field. */
-    @NativeType("uint32_t")
-    public int nodePropertyCount() { return nnodePropertyCount(address()); }
+    public @NativeType("uint32_t") int nodePropertyCount() { return nnodePropertyCount(address()); }
     /** @return a {@link XrRenderModelAssetNodePropertiesEXT.Buffer} view of the struct array pointed to by the {@code nodeProperties} field. */
-    @NativeType("XrRenderModelAssetNodePropertiesEXT *")
-    public XrRenderModelAssetNodePropertiesEXT.Buffer nodeProperties() { return nnodeProperties(address()); }
+    public @NativeType("XrRenderModelAssetNodePropertiesEXT *") XrRenderModelAssetNodePropertiesEXT.Buffer nodeProperties() { return nnodeProperties(address()); }
 
     /** Sets the specified value to the {@code type} field. */
     public XrRenderModelAssetPropertiesEXT type(@NativeType("XrStructureType") int value) { ntype(address(), value); return this; }
@@ -110,7 +106,6 @@ public class XrRenderModelAssetPropertiesEXT extends Struct<XrRenderModelAssetPr
         type(type);
         next(next);
         nodeProperties(nodeProperties);
-
         return this;
     }
 
@@ -140,7 +135,7 @@ public class XrRenderModelAssetPropertiesEXT extends Struct<XrRenderModelAssetPr
 
     /** Returns a new {@code XrRenderModelAssetPropertiesEXT} instance allocated with {@link BufferUtils}. */
     public static XrRenderModelAssetPropertiesEXT create() {
-        ByteBuffer container = BufferUtils.createByteBuffer(SIZEOF);
+        var container = BufferUtils.createByteBuffer(SIZEOF);
         return new XrRenderModelAssetPropertiesEXT(memAddress(container), container);
     }
 
@@ -178,7 +173,7 @@ public class XrRenderModelAssetPropertiesEXT extends Struct<XrRenderModelAssetPr
      * @param capacity the buffer capacity
      */
     public static XrRenderModelAssetPropertiesEXT.Buffer create(int capacity) {
-        ByteBuffer container = __create(capacity, SIZEOF);
+        var container = __create(capacity, SIZEOF);
         return new Buffer(memAddress(container), container, -1, 0, capacity, capacity);
     }
 
@@ -237,13 +232,13 @@ public class XrRenderModelAssetPropertiesEXT extends Struct<XrRenderModelAssetPr
 
     // -----------------------------------
 
-    /** Unsafe version of {@link #type}. */
+    /** Unsafe version of {@link #type() type}. */
     public static int ntype(long struct) { return memGetInt(struct + XrRenderModelAssetPropertiesEXT.TYPE); }
-    /** Unsafe version of {@link #next}. */
+    /** Unsafe version of {@link #next() next}. */
     public static long nnext(long struct) { return memGetAddress(struct + XrRenderModelAssetPropertiesEXT.NEXT); }
-    /** Unsafe version of {@link #nodePropertyCount}. */
+    /** Unsafe version of {@link #nodePropertyCount() nodePropertyCount}. */
     public static int nnodePropertyCount(long struct) { return memGetInt(struct + XrRenderModelAssetPropertiesEXT.NODEPROPERTYCOUNT); }
-    /** Unsafe version of {@link #nodeProperties}. */
+    /** Unsafe version of {@link #nodeProperties() nodeProperties}. */
     public static XrRenderModelAssetNodePropertiesEXT.Buffer nnodeProperties(long struct) { return XrRenderModelAssetNodePropertiesEXT.create(memGetAddress(struct + XrRenderModelAssetPropertiesEXT.NODEPROPERTIES), nnodePropertyCount(struct)); }
 
     /** Unsafe version of {@link #type(int) type}. */
@@ -253,7 +248,10 @@ public class XrRenderModelAssetPropertiesEXT extends Struct<XrRenderModelAssetPr
     /** Sets the specified value to the {@code nodePropertyCount} field of the specified {@code struct}. */
     public static void nnodePropertyCount(long struct, int value) { memPutInt(struct + XrRenderModelAssetPropertiesEXT.NODEPROPERTYCOUNT, value); }
     /** Unsafe version of {@link #nodeProperties(XrRenderModelAssetNodePropertiesEXT.Buffer) nodeProperties}. */
-    public static void nnodeProperties(long struct, XrRenderModelAssetNodePropertiesEXT.Buffer value) { memPutAddress(struct + XrRenderModelAssetPropertiesEXT.NODEPROPERTIES, value.address()); nnodePropertyCount(struct, value.remaining()); }
+    public static void nnodeProperties(long struct, XrRenderModelAssetNodePropertiesEXT.Buffer value) {
+        memPutAddress(struct + XrRenderModelAssetPropertiesEXT.NODEPROPERTIES, value.address());
+        nnodePropertyCount(struct, value.remaining());
+    }
 
     /**
      * Validates pointer members that should not be {@code NULL}.
@@ -308,17 +306,13 @@ public class XrRenderModelAssetPropertiesEXT extends Struct<XrRenderModelAssetPr
         }
 
         /** @return the value of the {@code type} field. */
-        @NativeType("XrStructureType")
-        public int type() { return XrRenderModelAssetPropertiesEXT.ntype(address()); }
+        public @NativeType("XrStructureType") int type() { return XrRenderModelAssetPropertiesEXT.ntype(address()); }
         /** @return the value of the {@code next} field. */
-        @NativeType("void *")
-        public long next() { return XrRenderModelAssetPropertiesEXT.nnext(address()); }
+        public @NativeType("void *") long next() { return XrRenderModelAssetPropertiesEXT.nnext(address()); }
         /** @return the value of the {@code nodePropertyCount} field. */
-        @NativeType("uint32_t")
-        public int nodePropertyCount() { return XrRenderModelAssetPropertiesEXT.nnodePropertyCount(address()); }
+        public @NativeType("uint32_t") int nodePropertyCount() { return XrRenderModelAssetPropertiesEXT.nnodePropertyCount(address()); }
         /** @return a {@link XrRenderModelAssetNodePropertiesEXT.Buffer} view of the struct array pointed to by the {@code nodeProperties} field. */
-        @NativeType("XrRenderModelAssetNodePropertiesEXT *")
-        public XrRenderModelAssetNodePropertiesEXT.Buffer nodeProperties() { return XrRenderModelAssetPropertiesEXT.nnodeProperties(address()); }
+        public @NativeType("XrRenderModelAssetNodePropertiesEXT *") XrRenderModelAssetNodePropertiesEXT.Buffer nodeProperties() { return XrRenderModelAssetPropertiesEXT.nnodeProperties(address()); }
 
         /** Sets the specified value to the {@code type} field. */
         public XrRenderModelAssetPropertiesEXT.Buffer type(@NativeType("XrStructureType") int value) { XrRenderModelAssetPropertiesEXT.ntype(address(), value); return this; }

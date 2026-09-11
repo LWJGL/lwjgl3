@@ -13,7 +13,6 @@ import org.lwjgl.*;
 import org.lwjgl.system.*;
 
 import static org.lwjgl.system.MemoryUtil.*;
-import static org.lwjgl.system.MemoryStack.*;
 
 /**
  * <pre>{@code
@@ -38,7 +37,7 @@ public class VkQueryPoolPerformanceQueryCreateInfoINTEL extends Struct<VkQueryPo
         PERFORMANCECOUNTERSSAMPLING;
 
     static {
-        Layout layout = __struct(
+        var layout = __struct(
             __member(4),
             __member(POINTER_SIZE),
             __member(4)
@@ -68,21 +67,19 @@ public class VkQueryPoolPerformanceQueryCreateInfoINTEL extends Struct<VkQueryPo
      * <p>The created instance holds a strong reference to the container object.</p>
      */
     public VkQueryPoolPerformanceQueryCreateInfoINTEL(ByteBuffer container) {
-        super(memAddress(container), __checkContainer(container, SIZEOF));
+        __checkContainer(container, SIZEOF);
+        super(memAddress(container), container);
     }
 
     @Override
     public int sizeof() { return SIZEOF; }
 
     /** @return the value of the {@code sType} field. */
-    @NativeType("VkStructureType")
-    public int sType() { return nsType(address()); }
+    public @NativeType("VkStructureType") int sType() { return nsType(address()); }
     /** @return the value of the {@code pNext} field. */
-    @NativeType("void const *")
-    public long pNext() { return npNext(address()); }
+    public @NativeType("void const *") long pNext() { return npNext(address()); }
     /** @return the value of the {@code performanceCountersSampling} field. */
-    @NativeType("VkQueryPoolSamplingModeINTEL")
-    public int performanceCountersSampling() { return nperformanceCountersSampling(address()); }
+    public @NativeType("VkQueryPoolSamplingModeINTEL") int performanceCountersSampling() { return nperformanceCountersSampling(address()); }
 
     /** Sets the specified value to the {@code sType} field. */
     public VkQueryPoolPerformanceQueryCreateInfoINTEL sType(@NativeType("VkStructureType") int value) { nsType(address(), value); return this; }
@@ -102,7 +99,6 @@ public class VkQueryPoolPerformanceQueryCreateInfoINTEL extends Struct<VkQueryPo
         sType(sType);
         pNext(pNext);
         performanceCountersSampling(performanceCountersSampling);
-
         return this;
     }
 
@@ -132,7 +128,7 @@ public class VkQueryPoolPerformanceQueryCreateInfoINTEL extends Struct<VkQueryPo
 
     /** Returns a new {@code VkQueryPoolPerformanceQueryCreateInfoINTEL} instance allocated with {@link BufferUtils}. */
     public static VkQueryPoolPerformanceQueryCreateInfoINTEL create() {
-        ByteBuffer container = BufferUtils.createByteBuffer(SIZEOF);
+        var container = BufferUtils.createByteBuffer(SIZEOF);
         return new VkQueryPoolPerformanceQueryCreateInfoINTEL(memAddress(container), container);
     }
 
@@ -170,7 +166,7 @@ public class VkQueryPoolPerformanceQueryCreateInfoINTEL extends Struct<VkQueryPo
      * @param capacity the buffer capacity
      */
     public static VkQueryPoolPerformanceQueryCreateInfoINTEL.Buffer create(int capacity) {
-        ByteBuffer container = __create(capacity, SIZEOF);
+        var container = __create(capacity, SIZEOF);
         return new Buffer(memAddress(container), container, -1, 0, capacity, capacity);
     }
 
@@ -229,11 +225,11 @@ public class VkQueryPoolPerformanceQueryCreateInfoINTEL extends Struct<VkQueryPo
 
     // -----------------------------------
 
-    /** Unsafe version of {@link #sType}. */
+    /** Unsafe version of {@link #sType() sType}. */
     public static int nsType(long struct) { return memGetInt(struct + VkQueryPoolPerformanceQueryCreateInfoINTEL.STYPE); }
-    /** Unsafe version of {@link #pNext}. */
+    /** Unsafe version of {@link #pNext() pNext}. */
     public static long npNext(long struct) { return memGetAddress(struct + VkQueryPoolPerformanceQueryCreateInfoINTEL.PNEXT); }
-    /** Unsafe version of {@link #performanceCountersSampling}. */
+    /** Unsafe version of {@link #performanceCountersSampling() performanceCountersSampling}. */
     public static int nperformanceCountersSampling(long struct) { return memGetInt(struct + VkQueryPoolPerformanceQueryCreateInfoINTEL.PERFORMANCECOUNTERSSAMPLING); }
 
     /** Unsafe version of {@link #sType(int) sType}. */
@@ -287,14 +283,11 @@ public class VkQueryPoolPerformanceQueryCreateInfoINTEL extends Struct<VkQueryPo
         }
 
         /** @return the value of the {@code sType} field. */
-        @NativeType("VkStructureType")
-        public int sType() { return VkQueryPoolPerformanceQueryCreateInfoINTEL.nsType(address()); }
+        public @NativeType("VkStructureType") int sType() { return VkQueryPoolPerformanceQueryCreateInfoINTEL.nsType(address()); }
         /** @return the value of the {@code pNext} field. */
-        @NativeType("void const *")
-        public long pNext() { return VkQueryPoolPerformanceQueryCreateInfoINTEL.npNext(address()); }
+        public @NativeType("void const *") long pNext() { return VkQueryPoolPerformanceQueryCreateInfoINTEL.npNext(address()); }
         /** @return the value of the {@code performanceCountersSampling} field. */
-        @NativeType("VkQueryPoolSamplingModeINTEL")
-        public int performanceCountersSampling() { return VkQueryPoolPerformanceQueryCreateInfoINTEL.nperformanceCountersSampling(address()); }
+        public @NativeType("VkQueryPoolSamplingModeINTEL") int performanceCountersSampling() { return VkQueryPoolPerformanceQueryCreateInfoINTEL.nperformanceCountersSampling(address()); }
 
         /** Sets the specified value to the {@code sType} field. */
         public VkQueryPoolPerformanceQueryCreateInfoINTEL.Buffer sType(@NativeType("VkStructureType") int value) { VkQueryPoolPerformanceQueryCreateInfoINTEL.nsType(address(), value); return this; }

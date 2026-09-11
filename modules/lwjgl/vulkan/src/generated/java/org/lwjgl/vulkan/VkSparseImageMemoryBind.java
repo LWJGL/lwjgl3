@@ -13,7 +13,6 @@ import org.lwjgl.*;
 import org.lwjgl.system.*;
 
 import static org.lwjgl.system.MemoryUtil.*;
-import static org.lwjgl.system.MemoryStack.*;
 
 /**
  * <pre><code>
@@ -48,7 +47,7 @@ public class VkSparseImageMemoryBind extends Struct<VkSparseImageMemoryBind> imp
         VkOffset3D.createSafe(NULL);
         VkExtent3D.createSafe(NULL);
 
-        Layout layout = __struct(
+        var layout = __struct(
             __member(VkImageSubresource.SIZEOF, VkImageSubresource.ALIGNOF),
             __member(VkOffset3D.SIZEOF, VkOffset3D.ALIGNOF),
             __member(VkExtent3D.SIZEOF, VkExtent3D.ALIGNOF),
@@ -84,7 +83,8 @@ public class VkSparseImageMemoryBind extends Struct<VkSparseImageMemoryBind> imp
      * <p>The created instance holds a strong reference to the container object.</p>
      */
     public VkSparseImageMemoryBind(ByteBuffer container) {
-        super(memAddress(container), __checkContainer(container, SIZEOF));
+        __checkContainer(container, SIZEOF);
+        super(memAddress(container), container);
     }
 
     @Override
@@ -97,14 +97,11 @@ public class VkSparseImageMemoryBind extends Struct<VkSparseImageMemoryBind> imp
     /** @return a {@link VkExtent3D} view of the {@code extent} field. */
     public VkExtent3D extent() { return nextent(address()); }
     /** @return the value of the {@code memory} field. */
-    @NativeType("VkDeviceMemory")
-    public long memory() { return nmemory(address()); }
+    public @NativeType("VkDeviceMemory") long memory() { return nmemory(address()); }
     /** @return the value of the {@code memoryOffset} field. */
-    @NativeType("VkDeviceSize")
-    public long memoryOffset() { return nmemoryOffset(address()); }
+    public @NativeType("VkDeviceSize") long memoryOffset() { return nmemoryOffset(address()); }
     /** @return the value of the {@code flags} field. */
-    @NativeType("VkSparseMemoryBindFlags")
-    public int flags() { return nflags(address()); }
+    public @NativeType("VkSparseMemoryBindFlags") int flags() { return nflags(address()); }
 
     /** Copies the specified {@link VkImageSubresource} to the {@code subresource} field. */
     public VkSparseImageMemoryBind subresource(VkImageSubresource value) { nsubresource(address(), value); return this; }
@@ -140,7 +137,6 @@ public class VkSparseImageMemoryBind extends Struct<VkSparseImageMemoryBind> imp
         memory(memory);
         memoryOffset(memoryOffset);
         flags(flags);
-
         return this;
     }
 
@@ -170,7 +166,7 @@ public class VkSparseImageMemoryBind extends Struct<VkSparseImageMemoryBind> imp
 
     /** Returns a new {@code VkSparseImageMemoryBind} instance allocated with {@link BufferUtils}. */
     public static VkSparseImageMemoryBind create() {
-        ByteBuffer container = BufferUtils.createByteBuffer(SIZEOF);
+        var container = BufferUtils.createByteBuffer(SIZEOF);
         return new VkSparseImageMemoryBind(memAddress(container), container);
     }
 
@@ -208,7 +204,7 @@ public class VkSparseImageMemoryBind extends Struct<VkSparseImageMemoryBind> imp
      * @param capacity the buffer capacity
      */
     public static VkSparseImageMemoryBind.Buffer create(int capacity) {
-        ByteBuffer container = __create(capacity, SIZEOF);
+        var container = __create(capacity, SIZEOF);
         return new Buffer(memAddress(container), container, -1, 0, capacity, capacity);
     }
 
@@ -267,17 +263,17 @@ public class VkSparseImageMemoryBind extends Struct<VkSparseImageMemoryBind> imp
 
     // -----------------------------------
 
-    /** Unsafe version of {@link #subresource}. */
+    /** Unsafe version of {@link #subresource() subresource}. */
     public static VkImageSubresource nsubresource(long struct) { return VkImageSubresource.create(struct + VkSparseImageMemoryBind.SUBRESOURCE); }
-    /** Unsafe version of {@link #offset}. */
+    /** Unsafe version of {@link #offset() offset}. */
     public static VkOffset3D noffset(long struct) { return VkOffset3D.create(struct + VkSparseImageMemoryBind.OFFSET); }
-    /** Unsafe version of {@link #extent}. */
+    /** Unsafe version of {@link #extent() extent}. */
     public static VkExtent3D nextent(long struct) { return VkExtent3D.create(struct + VkSparseImageMemoryBind.EXTENT); }
-    /** Unsafe version of {@link #memory}. */
+    /** Unsafe version of {@link #memory() memory}. */
     public static long nmemory(long struct) { return memGetLong(struct + VkSparseImageMemoryBind.MEMORY); }
-    /** Unsafe version of {@link #memoryOffset}. */
+    /** Unsafe version of {@link #memoryOffset() memoryOffset}. */
     public static long nmemoryOffset(long struct) { return memGetLong(struct + VkSparseImageMemoryBind.MEMORYOFFSET); }
-    /** Unsafe version of {@link #flags}. */
+    /** Unsafe version of {@link #flags() flags}. */
     public static int nflags(long struct) { return memGetInt(struct + VkSparseImageMemoryBind.FLAGS); }
 
     /** Unsafe version of {@link #subresource(VkImageSubresource) subresource}. */
@@ -343,14 +339,11 @@ public class VkSparseImageMemoryBind extends Struct<VkSparseImageMemoryBind> imp
         /** @return a {@link VkExtent3D} view of the {@code extent} field. */
         public VkExtent3D extent() { return VkSparseImageMemoryBind.nextent(address()); }
         /** @return the value of the {@code memory} field. */
-        @NativeType("VkDeviceMemory")
-        public long memory() { return VkSparseImageMemoryBind.nmemory(address()); }
+        public @NativeType("VkDeviceMemory") long memory() { return VkSparseImageMemoryBind.nmemory(address()); }
         /** @return the value of the {@code memoryOffset} field. */
-        @NativeType("VkDeviceSize")
-        public long memoryOffset() { return VkSparseImageMemoryBind.nmemoryOffset(address()); }
+        public @NativeType("VkDeviceSize") long memoryOffset() { return VkSparseImageMemoryBind.nmemoryOffset(address()); }
         /** @return the value of the {@code flags} field. */
-        @NativeType("VkSparseMemoryBindFlags")
-        public int flags() { return VkSparseImageMemoryBind.nflags(address()); }
+        public @NativeType("VkSparseMemoryBindFlags") int flags() { return VkSparseImageMemoryBind.nflags(address()); }
 
         /** Copies the specified {@link VkImageSubresource} to the {@code subresource} field. */
         public VkSparseImageMemoryBind.Buffer subresource(VkImageSubresource value) { VkSparseImageMemoryBind.nsubresource(address(), value); return this; }

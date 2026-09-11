@@ -44,7 +44,7 @@ public class CXIdxIncludedFileInfo extends Struct<CXIdxIncludedFileInfo> {
     static {
         CXIdxLoc.createSafe(NULL);
 
-        Layout layout = __struct(
+        var layout = __struct(
             __member(CXIdxLoc.SIZEOF, CXIdxLoc.ALIGNOF),
             __member(POINTER_SIZE),
             __member(POINTER_SIZE),
@@ -80,7 +80,8 @@ public class CXIdxIncludedFileInfo extends Struct<CXIdxIncludedFileInfo> {
      * <p>The created instance holds a strong reference to the container object.</p>
      */
     public CXIdxIncludedFileInfo(ByteBuffer container) {
-        super(memAddress(container), __checkContainer(container, SIZEOF));
+        __checkContainer(container, SIZEOF);
+        super(memAddress(container), container);
     }
 
     @Override
@@ -89,23 +90,17 @@ public class CXIdxIncludedFileInfo extends Struct<CXIdxIncludedFileInfo> {
     /** @return a {@link CXIdxLoc} view of the {@code hashLoc} field. */
     public CXIdxLoc hashLoc() { return nhashLoc(address()); }
     /** @return a {@link ByteBuffer} view of the null-terminated string pointed to by the {@code filename} field. */
-    @NativeType("char const *")
-    public ByteBuffer filename() { return nfilename(address()); }
+    public @NativeType("char const *") ByteBuffer filename() { return nfilename(address()); }
     /** @return the null-terminated string pointed to by the {@code filename} field. */
-    @NativeType("char const *")
-    public String filenameString() { return nfilenameString(address()); }
+    public @NativeType("char const *") String filenameString() { return nfilenameString(address()); }
     /** @return the value of the {@code file} field. */
-    @NativeType("CXFile")
-    public long file() { return nfile(address()); }
+    public @NativeType("CXFile") long file() { return nfile(address()); }
     /** @return the value of the {@code isImport} field. */
-    @NativeType("int")
-    public boolean isImport() { return nisImport(address()) != 0; }
+    public @NativeType("int") boolean isImport() { return nisImport(address()) != 0; }
     /** @return the value of the {@code isAngled} field. */
-    @NativeType("int")
-    public boolean isAngled() { return nisAngled(address()) != 0; }
+    public @NativeType("int") boolean isAngled() { return nisAngled(address()) != 0; }
     /** @return the value of the {@code isModuleImport} field. */
-    @NativeType("int")
-    public boolean isModuleImport() { return nisModuleImport(address()) != 0; }
+    public @NativeType("int") boolean isModuleImport() { return nisModuleImport(address()) != 0; }
 
     // -----------------------------------
 
@@ -136,19 +131,19 @@ public class CXIdxIncludedFileInfo extends Struct<CXIdxIncludedFileInfo> {
 
     // -----------------------------------
 
-    /** Unsafe version of {@link #hashLoc}. */
+    /** Unsafe version of {@link #hashLoc() hashLoc}. */
     public static CXIdxLoc nhashLoc(long struct) { return CXIdxLoc.create(struct + CXIdxIncludedFileInfo.HASHLOC); }
-    /** Unsafe version of {@link #filename}. */
+    /** Unsafe version of {@link #filename() filename}. */
     public static ByteBuffer nfilename(long struct) { return memByteBufferNT1(memGetAddress(struct + CXIdxIncludedFileInfo.FILENAME)); }
-    /** Unsafe version of {@link #filenameString}. */
+    /** Unsafe version of {@link #filenameString() filenameString}. */
     public static String nfilenameString(long struct) { return memASCII(memGetAddress(struct + CXIdxIncludedFileInfo.FILENAME)); }
-    /** Unsafe version of {@link #file}. */
+    /** Unsafe version of {@link #file() file}. */
     public static long nfile(long struct) { return memGetAddress(struct + CXIdxIncludedFileInfo.FILE); }
-    /** Unsafe version of {@link #isImport}. */
+    /** Unsafe version of {@link #isImport() isImport}. */
     public static int nisImport(long struct) { return memGetInt(struct + CXIdxIncludedFileInfo.ISIMPORT); }
-    /** Unsafe version of {@link #isAngled}. */
+    /** Unsafe version of {@link #isAngled() isAngled}. */
     public static int nisAngled(long struct) { return memGetInt(struct + CXIdxIncludedFileInfo.ISANGLED); }
-    /** Unsafe version of {@link #isModuleImport}. */
+    /** Unsafe version of {@link #isModuleImport() isModuleImport}. */
     public static int nisModuleImport(long struct) { return memGetInt(struct + CXIdxIncludedFileInfo.ISMODULEIMPORT); }
 
     // -----------------------------------
@@ -197,23 +192,17 @@ public class CXIdxIncludedFileInfo extends Struct<CXIdxIncludedFileInfo> {
         /** @return a {@link CXIdxLoc} view of the {@code hashLoc} field. */
         public CXIdxLoc hashLoc() { return CXIdxIncludedFileInfo.nhashLoc(address()); }
         /** @return a {@link ByteBuffer} view of the null-terminated string pointed to by the {@code filename} field. */
-        @NativeType("char const *")
-        public ByteBuffer filename() { return CXIdxIncludedFileInfo.nfilename(address()); }
+        public @NativeType("char const *") ByteBuffer filename() { return CXIdxIncludedFileInfo.nfilename(address()); }
         /** @return the null-terminated string pointed to by the {@code filename} field. */
-        @NativeType("char const *")
-        public String filenameString() { return CXIdxIncludedFileInfo.nfilenameString(address()); }
+        public @NativeType("char const *") String filenameString() { return CXIdxIncludedFileInfo.nfilenameString(address()); }
         /** @return the value of the {@code file} field. */
-        @NativeType("CXFile")
-        public long file() { return CXIdxIncludedFileInfo.nfile(address()); }
+        public @NativeType("CXFile") long file() { return CXIdxIncludedFileInfo.nfile(address()); }
         /** @return the value of the {@code isImport} field. */
-        @NativeType("int")
-        public boolean isImport() { return CXIdxIncludedFileInfo.nisImport(address()) != 0; }
+        public @NativeType("int") boolean isImport() { return CXIdxIncludedFileInfo.nisImport(address()) != 0; }
         /** @return the value of the {@code isAngled} field. */
-        @NativeType("int")
-        public boolean isAngled() { return CXIdxIncludedFileInfo.nisAngled(address()) != 0; }
+        public @NativeType("int") boolean isAngled() { return CXIdxIncludedFileInfo.nisAngled(address()) != 0; }
         /** @return the value of the {@code isModuleImport} field. */
-        @NativeType("int")
-        public boolean isModuleImport() { return CXIdxIncludedFileInfo.nisModuleImport(address()) != 0; }
+        public @NativeType("int") boolean isModuleImport() { return CXIdxIncludedFileInfo.nisModuleImport(address()) != 0; }
 
     }
 

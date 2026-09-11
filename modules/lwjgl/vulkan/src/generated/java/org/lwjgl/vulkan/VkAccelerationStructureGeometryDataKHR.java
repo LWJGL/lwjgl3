@@ -13,7 +13,6 @@ import org.lwjgl.*;
 import org.lwjgl.system.*;
 
 import static org.lwjgl.system.MemoryUtil.*;
-import static org.lwjgl.system.MemoryStack.*;
 
 /**
  * <pre><code>
@@ -42,7 +41,7 @@ public class VkAccelerationStructureGeometryDataKHR extends Struct<VkAcceleratio
         VkAccelerationStructureGeometryAabbsDataKHR.createSafe(NULL);
         VkAccelerationStructureGeometryInstancesDataKHR.createSafe(NULL);
 
-        Layout layout = __union(
+        var layout = __union(
             __member(VkAccelerationStructureGeometryTrianglesDataKHR.SIZEOF, VkAccelerationStructureGeometryTrianglesDataKHR.ALIGNOF),
             __member(VkAccelerationStructureGeometryAabbsDataKHR.SIZEOF, VkAccelerationStructureGeometryAabbsDataKHR.ALIGNOF),
             __member(VkAccelerationStructureGeometryInstancesDataKHR.SIZEOF, VkAccelerationStructureGeometryInstancesDataKHR.ALIGNOF)
@@ -72,7 +71,8 @@ public class VkAccelerationStructureGeometryDataKHR extends Struct<VkAcceleratio
      * <p>The created instance holds a strong reference to the container object.</p>
      */
     public VkAccelerationStructureGeometryDataKHR(ByteBuffer container) {
-        super(memAddress(container), __checkContainer(container, SIZEOF));
+        __checkContainer(container, SIZEOF);
+        super(memAddress(container), container);
     }
 
     @Override
@@ -124,7 +124,7 @@ public class VkAccelerationStructureGeometryDataKHR extends Struct<VkAcceleratio
 
     /** Returns a new {@code VkAccelerationStructureGeometryDataKHR} instance allocated with {@link BufferUtils}. */
     public static VkAccelerationStructureGeometryDataKHR create() {
-        ByteBuffer container = BufferUtils.createByteBuffer(SIZEOF);
+        var container = BufferUtils.createByteBuffer(SIZEOF);
         return new VkAccelerationStructureGeometryDataKHR(memAddress(container), container);
     }
 
@@ -162,7 +162,7 @@ public class VkAccelerationStructureGeometryDataKHR extends Struct<VkAcceleratio
      * @param capacity the buffer capacity
      */
     public static VkAccelerationStructureGeometryDataKHR.Buffer create(int capacity) {
-        ByteBuffer container = __create(capacity, SIZEOF);
+        var container = __create(capacity, SIZEOF);
         return new Buffer(memAddress(container), container, -1, 0, capacity, capacity);
     }
 
@@ -221,11 +221,11 @@ public class VkAccelerationStructureGeometryDataKHR extends Struct<VkAcceleratio
 
     // -----------------------------------
 
-    /** Unsafe version of {@link #triangles}. */
+    /** Unsafe version of {@link #triangles() triangles}. */
     public static VkAccelerationStructureGeometryTrianglesDataKHR ntriangles(long struct) { return VkAccelerationStructureGeometryTrianglesDataKHR.create(struct + VkAccelerationStructureGeometryDataKHR.TRIANGLES); }
-    /** Unsafe version of {@link #aabbs}. */
+    /** Unsafe version of {@link #aabbs() aabbs}. */
     public static VkAccelerationStructureGeometryAabbsDataKHR naabbs(long struct) { return VkAccelerationStructureGeometryAabbsDataKHR.create(struct + VkAccelerationStructureGeometryDataKHR.AABBS); }
-    /** Unsafe version of {@link #instances}. */
+    /** Unsafe version of {@link #instances() instances}. */
     public static VkAccelerationStructureGeometryInstancesDataKHR ninstances(long struct) { return VkAccelerationStructureGeometryInstancesDataKHR.create(struct + VkAccelerationStructureGeometryDataKHR.INSTANCES); }
 
     /** Unsafe version of {@link #triangles(VkAccelerationStructureGeometryTrianglesDataKHR) triangles}. */

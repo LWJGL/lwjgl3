@@ -14,7 +14,6 @@ import org.lwjgl.system.*;
 
 import static org.lwjgl.system.Checks.*;
 import static org.lwjgl.system.MemoryUtil.*;
-import static org.lwjgl.system.MemoryStack.*;
 
 /**
  * <pre>{@code
@@ -41,7 +40,7 @@ public class FMOD_GUID extends Struct<FMOD_GUID> implements NativeResource {
         DATA4;
 
     static {
-        Layout layout = __struct(
+        var layout = __struct(
             __member(4),
             __member(2),
             __member(2),
@@ -73,27 +72,23 @@ public class FMOD_GUID extends Struct<FMOD_GUID> implements NativeResource {
      * <p>The created instance holds a strong reference to the container object.</p>
      */
     public FMOD_GUID(ByteBuffer container) {
-        super(memAddress(container), __checkContainer(container, SIZEOF));
+        __checkContainer(container, SIZEOF);
+        super(memAddress(container), container);
     }
 
     @Override
     public int sizeof() { return SIZEOF; }
 
     /** @return the value of the {@code Data1} field. */
-    @NativeType("unsigned int")
-    public int Data1() { return nData1(address()); }
+    public @NativeType("unsigned int") int Data1() { return nData1(address()); }
     /** @return the value of the {@code Data2} field. */
-    @NativeType("unsigned short")
-    public short Data2() { return nData2(address()); }
+    public @NativeType("unsigned short") short Data2() { return nData2(address()); }
     /** @return the value of the {@code Data3} field. */
-    @NativeType("unsigned short")
-    public short Data3() { return nData3(address()); }
+    public @NativeType("unsigned short") short Data3() { return nData3(address()); }
     /** @return a {@link ByteBuffer} view of the {@code Data4} field. */
-    @NativeType("unsigned char[8]")
-    public ByteBuffer Data4() { return nData4(address()); }
+    public @NativeType("unsigned char[8]") ByteBuffer Data4() { return nData4(address()); }
     /** @return the value at the specified index of the {@code Data4} field. */
-    @NativeType("unsigned char")
-    public byte Data4(int index) { return nData4(address(), index); }
+    public @NativeType("unsigned char") byte Data4(int index) { return nData4(address(), index); }
 
     /** Sets the specified value to the {@code Data1} field. */
     public FMOD_GUID Data1(@NativeType("unsigned int") int value) { nData1(address(), value); return this; }
@@ -117,7 +112,6 @@ public class FMOD_GUID extends Struct<FMOD_GUID> implements NativeResource {
         Data2(Data2);
         Data3(Data3);
         Data4(Data4);
-
         return this;
     }
 
@@ -147,7 +141,7 @@ public class FMOD_GUID extends Struct<FMOD_GUID> implements NativeResource {
 
     /** Returns a new {@code FMOD_GUID} instance allocated with {@link BufferUtils}. */
     public static FMOD_GUID create() {
-        ByteBuffer container = BufferUtils.createByteBuffer(SIZEOF);
+        var container = BufferUtils.createByteBuffer(SIZEOF);
         return new FMOD_GUID(memAddress(container), container);
     }
 
@@ -185,7 +179,7 @@ public class FMOD_GUID extends Struct<FMOD_GUID> implements NativeResource {
      * @param capacity the buffer capacity
      */
     public static FMOD_GUID.Buffer create(int capacity) {
-        ByteBuffer container = __create(capacity, SIZEOF);
+        var container = __create(capacity, SIZEOF);
         return new Buffer(memAddress(container), container, -1, 0, capacity, capacity);
     }
 
@@ -244,18 +238,16 @@ public class FMOD_GUID extends Struct<FMOD_GUID> implements NativeResource {
 
     // -----------------------------------
 
-    /** Unsafe version of {@link #Data1}. */
+    /** Unsafe version of {@link #Data1() Data1}. */
     public static int nData1(long struct) { return memGetInt(struct + FMOD_GUID.DATA1); }
-    /** Unsafe version of {@link #Data2}. */
+    /** Unsafe version of {@link #Data2() Data2}. */
     public static short nData2(long struct) { return memGetShort(struct + FMOD_GUID.DATA2); }
-    /** Unsafe version of {@link #Data3}. */
+    /** Unsafe version of {@link #Data3() Data3}. */
     public static short nData3(long struct) { return memGetShort(struct + FMOD_GUID.DATA3); }
-    /** Unsafe version of {@link #Data4}. */
+    /** Unsafe version of {@link #Data4() Data4}. */
     public static ByteBuffer nData4(long struct) { return memByteBuffer(struct + FMOD_GUID.DATA4, 8); }
     /** Unsafe version of {@link #Data4(int) Data4}. */
-    public static byte nData4(long struct, int index) {
-        return memGetByte(struct + FMOD_GUID.DATA4 + check(index, 8) * 1);
-    }
+    public static byte nData4(long struct, int index) { return memGetByte(struct + FMOD_GUID.DATA4 + check(index, 8) * 1); }
 
     /** Unsafe version of {@link #Data1(int) Data1}. */
     public static void nData1(long struct, int value) { memPutInt(struct + FMOD_GUID.DATA1, value); }
@@ -265,13 +257,13 @@ public class FMOD_GUID extends Struct<FMOD_GUID> implements NativeResource {
     public static void nData3(long struct, short value) { memPutShort(struct + FMOD_GUID.DATA3, value); }
     /** Unsafe version of {@link #Data4(ByteBuffer) Data4}. */
     public static void nData4(long struct, ByteBuffer value) {
-        if (CHECKS) { checkGT(value, 8); }
+        if (CHECKS) {
+            checkGT(value, 8);
+        }
         memCopy(memAddress(value), struct + FMOD_GUID.DATA4, value.remaining() * 1);
     }
     /** Unsafe version of {@link #Data4(int, byte) Data4}. */
-    public static void nData4(long struct, int index, byte value) {
-        memPutByte(struct + FMOD_GUID.DATA4 + check(index, 8) * 1, value);
-    }
+    public static void nData4(long struct, int index, byte value) { memPutByte(struct + FMOD_GUID.DATA4 + check(index, 8) * 1, value); }
 
     // -----------------------------------
 
@@ -317,20 +309,15 @@ public class FMOD_GUID extends Struct<FMOD_GUID> implements NativeResource {
         }
 
         /** @return the value of the {@code Data1} field. */
-        @NativeType("unsigned int")
-        public int Data1() { return FMOD_GUID.nData1(address()); }
+        public @NativeType("unsigned int") int Data1() { return FMOD_GUID.nData1(address()); }
         /** @return the value of the {@code Data2} field. */
-        @NativeType("unsigned short")
-        public short Data2() { return FMOD_GUID.nData2(address()); }
+        public @NativeType("unsigned short") short Data2() { return FMOD_GUID.nData2(address()); }
         /** @return the value of the {@code Data3} field. */
-        @NativeType("unsigned short")
-        public short Data3() { return FMOD_GUID.nData3(address()); }
+        public @NativeType("unsigned short") short Data3() { return FMOD_GUID.nData3(address()); }
         /** @return a {@link ByteBuffer} view of the {@code Data4} field. */
-        @NativeType("unsigned char[8]")
-        public ByteBuffer Data4() { return FMOD_GUID.nData4(address()); }
+        public @NativeType("unsigned char[8]") ByteBuffer Data4() { return FMOD_GUID.nData4(address()); }
         /** @return the value at the specified index of the {@code Data4} field. */
-        @NativeType("unsigned char")
-        public byte Data4(int index) { return FMOD_GUID.nData4(address(), index); }
+        public @NativeType("unsigned char") byte Data4(int index) { return FMOD_GUID.nData4(address(), index); }
 
         /** Sets the specified value to the {@code Data1} field. */
         public FMOD_GUID.Buffer Data1(@NativeType("unsigned int") int value) { FMOD_GUID.nData1(address(), value); return this; }

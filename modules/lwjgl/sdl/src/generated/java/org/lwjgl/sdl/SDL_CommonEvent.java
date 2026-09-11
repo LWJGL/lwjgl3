@@ -13,7 +13,6 @@ import org.lwjgl.*;
 import org.lwjgl.system.*;
 
 import static org.lwjgl.system.MemoryUtil.*;
-import static org.lwjgl.system.MemoryStack.*;
 
 /**
  * <pre>{@code
@@ -38,7 +37,7 @@ public class SDL_CommonEvent extends Struct<SDL_CommonEvent> implements NativeRe
         TIMESTAMP;
 
     static {
-        Layout layout = __struct(
+        var layout = __struct(
             __member(4),
             __member(4),
             __member(8)
@@ -68,18 +67,17 @@ public class SDL_CommonEvent extends Struct<SDL_CommonEvent> implements NativeRe
      * <p>The created instance holds a strong reference to the container object.</p>
      */
     public SDL_CommonEvent(ByteBuffer container) {
-        super(memAddress(container), __checkContainer(container, SIZEOF));
+        __checkContainer(container, SIZEOF);
+        super(memAddress(container), container);
     }
 
     @Override
     public int sizeof() { return SIZEOF; }
 
     /** @return the value of the {@code type} field. */
-    @NativeType("Uint32")
-    public int type() { return ntype(address()); }
+    public @NativeType("Uint32") int type() { return ntype(address()); }
     /** @return the value of the {@code timestamp} field. */
-    @NativeType("Uint64")
-    public long timestamp() { return ntimestamp(address()); }
+    public @NativeType("Uint64") long timestamp() { return ntimestamp(address()); }
 
     /** Sets the specified value to the {@code type} field. */
     public SDL_CommonEvent type(@NativeType("Uint32") int value) { ntype(address(), value); return this; }
@@ -93,7 +91,6 @@ public class SDL_CommonEvent extends Struct<SDL_CommonEvent> implements NativeRe
     ) {
         type(type);
         timestamp(timestamp);
-
         return this;
     }
 
@@ -123,7 +120,7 @@ public class SDL_CommonEvent extends Struct<SDL_CommonEvent> implements NativeRe
 
     /** Returns a new {@code SDL_CommonEvent} instance allocated with {@link BufferUtils}. */
     public static SDL_CommonEvent create() {
-        ByteBuffer container = BufferUtils.createByteBuffer(SIZEOF);
+        var container = BufferUtils.createByteBuffer(SIZEOF);
         return new SDL_CommonEvent(memAddress(container), container);
     }
 
@@ -161,7 +158,7 @@ public class SDL_CommonEvent extends Struct<SDL_CommonEvent> implements NativeRe
      * @param capacity the buffer capacity
      */
     public static SDL_CommonEvent.Buffer create(int capacity) {
-        ByteBuffer container = __create(capacity, SIZEOF);
+        var container = __create(capacity, SIZEOF);
         return new Buffer(memAddress(container), container, -1, 0, capacity, capacity);
     }
 
@@ -220,10 +217,10 @@ public class SDL_CommonEvent extends Struct<SDL_CommonEvent> implements NativeRe
 
     // -----------------------------------
 
-    /** Unsafe version of {@link #type}. */
+    /** Unsafe version of {@link #type() type}. */
     public static int ntype(long struct) { return memGetInt(struct + SDL_CommonEvent.TYPE); }
     static int nreserved(long struct) { return memGetInt(struct + SDL_CommonEvent.RESERVED); }
-    /** Unsafe version of {@link #timestamp}. */
+    /** Unsafe version of {@link #timestamp() timestamp}. */
     public static long ntimestamp(long struct) { return memGetLong(struct + SDL_CommonEvent.TIMESTAMP); }
 
     /** Unsafe version of {@link #type(int) type}. */
@@ -276,11 +273,9 @@ public class SDL_CommonEvent extends Struct<SDL_CommonEvent> implements NativeRe
         }
 
         /** @return the value of the {@code type} field. */
-        @NativeType("Uint32")
-        public int type() { return SDL_CommonEvent.ntype(address()); }
+        public @NativeType("Uint32") int type() { return SDL_CommonEvent.ntype(address()); }
         /** @return the value of the {@code timestamp} field. */
-        @NativeType("Uint64")
-        public long timestamp() { return SDL_CommonEvent.ntimestamp(address()); }
+        public @NativeType("Uint64") long timestamp() { return SDL_CommonEvent.ntimestamp(address()); }
 
         /** Sets the specified value to the {@code type} field. */
         public SDL_CommonEvent.Buffer type(@NativeType("Uint32") int value) { SDL_CommonEvent.ntype(address(), value); return this; }

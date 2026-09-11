@@ -8,41 +8,31 @@ package org.lwjgl.util.opus;
 import org.jspecify.annotations.*;
 
 import org.lwjgl.system.*;
+import org.lwjgl.system.ffm.*;
 
 import static org.lwjgl.system.MemoryUtil.*;
+import static org.lwjgl.system.ffm.FFM.*;
 
 /** Callback function: {@link #invoke ope_write_func} */
-public abstract class OPEWriteFunc extends Callback implements OPEWriteFuncI {
+@FunctionalInterface
+@NativeType("ope_write_func")
+public interface OPEWriteFunc extends Callback {
 
-    /**
-     * Creates a {@code OPEWriteFunc} instance from the specified function pointer.
-     *
-     * @return the new {@code OPEWriteFunc}
-     */
-    public static OPEWriteFunc create(long functionPointer) { return create(Callback.get(functionPointer), functionPointer); }
+    UpcallBinder<OPEWriteFunc> $ = ffmUpcall(OPEWriteFunc.class, Opus.LazyInit.BINDER_CONFIG);
+
+    @Override
+    default UpcallBinder<OPEWriteFunc> binder() { return $; }
+
+    /** Creates a {@code OPEWriteFunc} instance from the specified function pointer. */
+    static OPEWriteFunc create(long functionPointer) { return $.container(Upcalls.get(functionPointer), functionPointer); }
 
     /** Like {@link #create(long) create}, but returns {@code null} if {@code functionPointer} is {@code NULL}. */
-    public static @Nullable OPEWriteFunc createSafe(long functionPointer) { return functionPointer == NULL ? null : create(functionPointer); }
+    static @Nullable OPEWriteFunc createSafe(long functionPointer) { return functionPointer == NULL ? null : create(functionPointer); }
 
-    /** Creates a {@code OPEWriteFunc} instance that delegates to the specified {@code OPEWriteFuncI} instance. */
-    public static OPEWriteFunc create(OPEWriteFuncI instance) { return create(instance, instance.address()); }
+    /** Creates a {@code OPEWriteFunc} instance that delegates to the specified callback. */
+    static OPEWriteFunc create(OPEWriteFunc instance) { return $.container(instance, instance.address()); }
 
-    private static OPEWriteFunc create(OPEWriteFuncI instance, long functionPointer) {
-        return instance instanceof OPEWriteFunc
-            ? (OPEWriteFunc)instance
-            : new OPEWriteFunc(functionPointer) {
-                @Override public int invoke(long user_data, long ptr, int len) {
-                    return instance.invoke(user_data, ptr, len);
-                }
-            };
-    }
-
-    protected OPEWriteFunc() {
-        super(DESCRIPTOR);
-    }
-
-    OPEWriteFunc(long functionPointer) {
-        super(functionPointer);
-    }
+    /** {@code int (* ope_write_func) (void * user_data, unsigned char const * ptr, opus_int32 len)} */
+    int invoke(@FFMPointer @NativeType("void *") long user_data, @FFMPointer @NativeType("unsigned char const *") long ptr, @NativeType("opus_int32") int len);
 
 }

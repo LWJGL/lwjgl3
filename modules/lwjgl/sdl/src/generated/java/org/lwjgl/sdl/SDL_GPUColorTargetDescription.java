@@ -13,7 +13,6 @@ import org.lwjgl.*;
 import org.lwjgl.system.*;
 
 import static org.lwjgl.system.MemoryUtil.*;
-import static org.lwjgl.system.MemoryStack.*;
 
 /**
  * <pre><code>
@@ -38,7 +37,7 @@ public class SDL_GPUColorTargetDescription extends Struct<SDL_GPUColorTargetDesc
     static {
         SDL_GPUColorTargetBlendState.createSafe(NULL);
 
-        Layout layout = __struct(
+        var layout = __struct(
             __member(4),
             __member(SDL_GPUColorTargetBlendState.SIZEOF, SDL_GPUColorTargetBlendState.ALIGNOF)
         );
@@ -66,15 +65,15 @@ public class SDL_GPUColorTargetDescription extends Struct<SDL_GPUColorTargetDesc
      * <p>The created instance holds a strong reference to the container object.</p>
      */
     public SDL_GPUColorTargetDescription(ByteBuffer container) {
-        super(memAddress(container), __checkContainer(container, SIZEOF));
+        __checkContainer(container, SIZEOF);
+        super(memAddress(container), container);
     }
 
     @Override
     public int sizeof() { return SIZEOF; }
 
     /** @return the value of the {@code format} field. */
-    @NativeType("SDL_GPUTextureFormat")
-    public int format() { return nformat(address()); }
+    public @NativeType("SDL_GPUTextureFormat") int format() { return nformat(address()); }
     /** @return a {@link SDL_GPUColorTargetBlendState} view of the {@code blend_state} field. */
     public SDL_GPUColorTargetBlendState blend_state() { return nblend_state(address()); }
 
@@ -92,7 +91,6 @@ public class SDL_GPUColorTargetDescription extends Struct<SDL_GPUColorTargetDesc
     ) {
         format(format);
         blend_state(blend_state);
-
         return this;
     }
 
@@ -122,7 +120,7 @@ public class SDL_GPUColorTargetDescription extends Struct<SDL_GPUColorTargetDesc
 
     /** Returns a new {@code SDL_GPUColorTargetDescription} instance allocated with {@link BufferUtils}. */
     public static SDL_GPUColorTargetDescription create() {
-        ByteBuffer container = BufferUtils.createByteBuffer(SIZEOF);
+        var container = BufferUtils.createByteBuffer(SIZEOF);
         return new SDL_GPUColorTargetDescription(memAddress(container), container);
     }
 
@@ -160,7 +158,7 @@ public class SDL_GPUColorTargetDescription extends Struct<SDL_GPUColorTargetDesc
      * @param capacity the buffer capacity
      */
     public static SDL_GPUColorTargetDescription.Buffer create(int capacity) {
-        ByteBuffer container = __create(capacity, SIZEOF);
+        var container = __create(capacity, SIZEOF);
         return new Buffer(memAddress(container), container, -1, 0, capacity, capacity);
     }
 
@@ -219,9 +217,9 @@ public class SDL_GPUColorTargetDescription extends Struct<SDL_GPUColorTargetDesc
 
     // -----------------------------------
 
-    /** Unsafe version of {@link #format}. */
+    /** Unsafe version of {@link #format() format}. */
     public static int nformat(long struct) { return memGetInt(struct + SDL_GPUColorTargetDescription.FORMAT); }
-    /** Unsafe version of {@link #blend_state}. */
+    /** Unsafe version of {@link #blend_state() blend_state}. */
     public static SDL_GPUColorTargetBlendState nblend_state(long struct) { return SDL_GPUColorTargetBlendState.create(struct + SDL_GPUColorTargetDescription.BLEND_STATE); }
 
     /** Unsafe version of {@link #format(int) format}. */
@@ -273,8 +271,7 @@ public class SDL_GPUColorTargetDescription extends Struct<SDL_GPUColorTargetDesc
         }
 
         /** @return the value of the {@code format} field. */
-        @NativeType("SDL_GPUTextureFormat")
-        public int format() { return SDL_GPUColorTargetDescription.nformat(address()); }
+        public @NativeType("SDL_GPUTextureFormat") int format() { return SDL_GPUColorTargetDescription.nformat(address()); }
         /** @return a {@link SDL_GPUColorTargetBlendState} view of the {@code blend_state} field. */
         public SDL_GPUColorTargetBlendState blend_state() { return SDL_GPUColorTargetDescription.nblend_state(address()); }
 

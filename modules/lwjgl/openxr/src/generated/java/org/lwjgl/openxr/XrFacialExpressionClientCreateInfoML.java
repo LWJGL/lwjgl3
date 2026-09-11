@@ -13,7 +13,6 @@ import org.lwjgl.*;
 import org.lwjgl.system.*;
 
 import static org.lwjgl.system.MemoryUtil.*;
-import static org.lwjgl.system.MemoryStack.*;
 
 /**
  * <pre>{@code
@@ -40,7 +39,7 @@ public class XrFacialExpressionClientCreateInfoML extends Struct<XrFacialExpress
         REQUESTEDFACIALBLENDSHAPES;
 
     static {
-        Layout layout = __struct(
+        var layout = __struct(
             __member(4),
             __member(POINTER_SIZE),
             __member(4),
@@ -72,24 +71,21 @@ public class XrFacialExpressionClientCreateInfoML extends Struct<XrFacialExpress
      * <p>The created instance holds a strong reference to the container object.</p>
      */
     public XrFacialExpressionClientCreateInfoML(ByteBuffer container) {
-        super(memAddress(container), __checkContainer(container, SIZEOF));
+        __checkContainer(container, SIZEOF);
+        super(memAddress(container), container);
     }
 
     @Override
     public int sizeof() { return SIZEOF; }
 
     /** @return the value of the {@code type} field. */
-    @NativeType("XrStructureType")
-    public int type() { return ntype(address()); }
+    public @NativeType("XrStructureType") int type() { return ntype(address()); }
     /** @return the value of the {@code next} field. */
-    @NativeType("void const *")
-    public long next() { return nnext(address()); }
+    public @NativeType("void const *") long next() { return nnext(address()); }
     /** @return the value of the {@code requestedCount} field. */
-    @NativeType("uint32_t")
-    public int requestedCount() { return nrequestedCount(address()); }
+    public @NativeType("uint32_t") int requestedCount() { return nrequestedCount(address()); }
     /** @return a {@link IntBuffer} view of the data pointed to by the {@code requestedFacialBlendShapes} field. */
-    @NativeType("XrFacialBlendShapeML const *")
-    public @Nullable IntBuffer requestedFacialBlendShapes() { return nrequestedFacialBlendShapes(address()); }
+    public @Nullable @NativeType("XrFacialBlendShapeML const *") IntBuffer requestedFacialBlendShapes() { return nrequestedFacialBlendShapes(address()); }
 
     /** Sets the specified value to the {@code type} field. */
     public XrFacialExpressionClientCreateInfoML type(@NativeType("XrStructureType") int value) { ntype(address(), value); return this; }
@@ -113,7 +109,6 @@ public class XrFacialExpressionClientCreateInfoML extends Struct<XrFacialExpress
         next(next);
         requestedCount(requestedCount);
         requestedFacialBlendShapes(requestedFacialBlendShapes);
-
         return this;
     }
 
@@ -143,7 +138,7 @@ public class XrFacialExpressionClientCreateInfoML extends Struct<XrFacialExpress
 
     /** Returns a new {@code XrFacialExpressionClientCreateInfoML} instance allocated with {@link BufferUtils}. */
     public static XrFacialExpressionClientCreateInfoML create() {
-        ByteBuffer container = BufferUtils.createByteBuffer(SIZEOF);
+        var container = BufferUtils.createByteBuffer(SIZEOF);
         return new XrFacialExpressionClientCreateInfoML(memAddress(container), container);
     }
 
@@ -181,7 +176,7 @@ public class XrFacialExpressionClientCreateInfoML extends Struct<XrFacialExpress
      * @param capacity the buffer capacity
      */
     public static XrFacialExpressionClientCreateInfoML.Buffer create(int capacity) {
-        ByteBuffer container = __create(capacity, SIZEOF);
+        var container = __create(capacity, SIZEOF);
         return new Buffer(memAddress(container), container, -1, 0, capacity, capacity);
     }
 
@@ -240,11 +235,11 @@ public class XrFacialExpressionClientCreateInfoML extends Struct<XrFacialExpress
 
     // -----------------------------------
 
-    /** Unsafe version of {@link #type}. */
+    /** Unsafe version of {@link #type() type}. */
     public static int ntype(long struct) { return memGetInt(struct + XrFacialExpressionClientCreateInfoML.TYPE); }
-    /** Unsafe version of {@link #next}. */
+    /** Unsafe version of {@link #next() next}. */
     public static long nnext(long struct) { return memGetAddress(struct + XrFacialExpressionClientCreateInfoML.NEXT); }
-    /** Unsafe version of {@link #requestedCount}. */
+    /** Unsafe version of {@link #requestedCount() requestedCount}. */
     public static int nrequestedCount(long struct) { return memGetInt(struct + XrFacialExpressionClientCreateInfoML.REQUESTEDCOUNT); }
     /** Unsafe version of {@link #requestedFacialBlendShapes() requestedFacialBlendShapes}. */
     public static @Nullable IntBuffer nrequestedFacialBlendShapes(long struct) { return memIntBufferSafe(memGetAddress(struct + XrFacialExpressionClientCreateInfoML.REQUESTEDFACIALBLENDSHAPES), nrequestedCount(struct)); }
@@ -256,7 +251,12 @@ public class XrFacialExpressionClientCreateInfoML extends Struct<XrFacialExpress
     /** Sets the specified value to the {@code requestedCount} field of the specified {@code struct}. */
     public static void nrequestedCount(long struct, int value) { memPutInt(struct + XrFacialExpressionClientCreateInfoML.REQUESTEDCOUNT, value); }
     /** Unsafe version of {@link #requestedFacialBlendShapes(IntBuffer) requestedFacialBlendShapes}. */
-    public static void nrequestedFacialBlendShapes(long struct, @Nullable IntBuffer value) { memPutAddress(struct + XrFacialExpressionClientCreateInfoML.REQUESTEDFACIALBLENDSHAPES, memAddressSafe(value)); if (value != null) { nrequestedCount(struct, value.remaining()); } }
+    public static void nrequestedFacialBlendShapes(long struct, @Nullable IntBuffer value) {
+        memPutAddress(struct + XrFacialExpressionClientCreateInfoML.REQUESTEDFACIALBLENDSHAPES, memAddressSafe(value));
+        if (value != null) {
+            nrequestedCount(struct, value.remaining());
+        }
+    }
 
     // -----------------------------------
 
@@ -302,17 +302,13 @@ public class XrFacialExpressionClientCreateInfoML extends Struct<XrFacialExpress
         }
 
         /** @return the value of the {@code type} field. */
-        @NativeType("XrStructureType")
-        public int type() { return XrFacialExpressionClientCreateInfoML.ntype(address()); }
+        public @NativeType("XrStructureType") int type() { return XrFacialExpressionClientCreateInfoML.ntype(address()); }
         /** @return the value of the {@code next} field. */
-        @NativeType("void const *")
-        public long next() { return XrFacialExpressionClientCreateInfoML.nnext(address()); }
+        public @NativeType("void const *") long next() { return XrFacialExpressionClientCreateInfoML.nnext(address()); }
         /** @return the value of the {@code requestedCount} field. */
-        @NativeType("uint32_t")
-        public int requestedCount() { return XrFacialExpressionClientCreateInfoML.nrequestedCount(address()); }
+        public @NativeType("uint32_t") int requestedCount() { return XrFacialExpressionClientCreateInfoML.nrequestedCount(address()); }
         /** @return a {@link IntBuffer} view of the data pointed to by the {@code requestedFacialBlendShapes} field. */
-        @NativeType("XrFacialBlendShapeML const *")
-        public @Nullable IntBuffer requestedFacialBlendShapes() { return XrFacialExpressionClientCreateInfoML.nrequestedFacialBlendShapes(address()); }
+        public @Nullable @NativeType("XrFacialBlendShapeML const *") IntBuffer requestedFacialBlendShapes() { return XrFacialExpressionClientCreateInfoML.nrequestedFacialBlendShapes(address()); }
 
         /** Sets the specified value to the {@code type} field. */
         public XrFacialExpressionClientCreateInfoML.Buffer type(@NativeType("XrStructureType") int value) { XrFacialExpressionClientCreateInfoML.ntype(address(), value); return this; }

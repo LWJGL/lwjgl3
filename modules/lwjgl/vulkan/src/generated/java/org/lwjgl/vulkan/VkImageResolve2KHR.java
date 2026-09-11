@@ -13,7 +13,6 @@ import org.lwjgl.*;
 import org.lwjgl.system.*;
 
 import static org.lwjgl.system.MemoryUtil.*;
-import static org.lwjgl.system.MemoryStack.*;
 
 /**
  * <pre><code>
@@ -106,7 +105,6 @@ public class VkImageResolve2KHR extends VkImageResolve2 {
         dstSubresource(dstSubresource);
         dstOffset(dstOffset);
         extent(extent);
-
         return this;
     }
 
@@ -136,7 +134,7 @@ public class VkImageResolve2KHR extends VkImageResolve2 {
 
     /** Returns a new {@code VkImageResolve2KHR} instance allocated with {@link BufferUtils}. */
     public static VkImageResolve2KHR create() {
-        ByteBuffer container = BufferUtils.createByteBuffer(SIZEOF);
+        var container = BufferUtils.createByteBuffer(SIZEOF);
         return new VkImageResolve2KHR(memAddress(container), container);
     }
 
@@ -174,7 +172,7 @@ public class VkImageResolve2KHR extends VkImageResolve2 {
      * @param capacity the buffer capacity
      */
     public static VkImageResolve2KHR.Buffer create(int capacity) {
-        ByteBuffer container = __create(capacity, SIZEOF);
+        var container = __create(capacity, SIZEOF);
         return new Buffer(memAddress(container), container, -1, 0, capacity, capacity);
     }
 

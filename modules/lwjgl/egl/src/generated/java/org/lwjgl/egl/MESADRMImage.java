@@ -7,15 +7,26 @@ package org.lwjgl.egl;
 
 import org.jspecify.annotations.*;
 
+import java.lang.foreign.*;
 import java.nio.*;
 
 import org.lwjgl.system.*;
+import org.lwjgl.system.ffm.*;
 
 import static org.lwjgl.system.Checks.*;
-import static org.lwjgl.system.JNI.*;
 import static org.lwjgl.system.MemoryUtil.*;
+import static org.lwjgl.system.ffm.FFM.*;
 
 public class MESADRMImage {
+
+    public static final Binding $ = ffmGenerate(Binding.class, EGL.LIBRARY_CONFIG);
+
+    @FFMFunctionAddress
+    @FFMPrefix("egl")
+    public interface Binding {
+        @FFMPointer long CreateDRMImageMESA(MemorySegment __functionAddress, @FFMPointer long dpy, @FFMNullable @FFMPointer long attrib_list);
+        @FFMBooleanInt boolean ExportDRMImageMESA(MemorySegment __functionAddress, @FFMPointer long dpy, @FFMPointer long image, @FFMNullable @FFMPointer long name, @FFMNullable @FFMPointer long handle, @FFMNullable @FFMPointer long stride);
+    }
 
     public static final int
         EGL_DRM_BUFFER_FORMAT_MESA        = 0x31D0,
@@ -34,17 +45,12 @@ public class MESADRMImage {
 
     /** {@code EGLImageKHR eglCreateDRMImageMESA(EGLDisplay dpy, EGLint const * attrib_list)} */
     public static long neglCreateDRMImageMESA(long dpy, long attrib_list) {
-        long __functionAddress = EGL.getCapabilities().eglCreateDRMImageMESA;
-        if (CHECKS) {
-            check(__functionAddress);
-            check(dpy);
-        }
-        return callPPP(dpy, attrib_list, __functionAddress);
+        var __functionAddress = EGL.getCapabilities().eglCreateDRMImageMESA;
+        return $.CreateDRMImageMESA(__functionAddress, dpy, attrib_list);
     }
 
     /** {@code EGLImageKHR eglCreateDRMImageMESA(EGLDisplay dpy, EGLint const * attrib_list)} */
-    @NativeType("EGLImageKHR")
-    public static long eglCreateDRMImageMESA(@NativeType("EGLDisplay") long dpy, @NativeType("EGLint const *") @Nullable IntBuffer attrib_list) {
+    public static @NativeType("EGLImageKHR") long eglCreateDRMImageMESA(@NativeType("EGLDisplay") long dpy, @Nullable @NativeType("EGLint const *") IntBuffer attrib_list) {
         if (CHECKS) {
             checkNTSafe(attrib_list, EGL10.EGL_NONE);
         }
@@ -55,51 +61,18 @@ public class MESADRMImage {
 
     /** {@code EGLBoolean eglExportDRMImageMESA(EGLDisplay dpy, EGLImageKHR image, EGLint * name, EGLint * handle, EGLint * stride)} */
     public static int neglExportDRMImageMESA(long dpy, long image, long name, long handle, long stride) {
-        long __functionAddress = EGL.getCapabilities().eglExportDRMImageMESA;
-        if (CHECKS) {
-            check(__functionAddress);
-            check(dpy);
-            check(image);
-        }
-        return callPPPPPI(dpy, image, name, handle, stride, __functionAddress);
+        var __functionAddress = EGL.getCapabilities().eglExportDRMImageMESA;
+        return $.ExportDRMImageMESA(__functionAddress, dpy, image, name, handle, stride) ? 1 : 0;
     }
 
     /** {@code EGLBoolean eglExportDRMImageMESA(EGLDisplay dpy, EGLImageKHR image, EGLint * name, EGLint * handle, EGLint * stride)} */
-    @NativeType("EGLBoolean")
-    public static boolean eglExportDRMImageMESA(@NativeType("EGLDisplay") long dpy, @NativeType("EGLImageKHR") long image, @NativeType("EGLint *") @Nullable IntBuffer name, @NativeType("EGLint *") @Nullable IntBuffer handle, @NativeType("EGLint *") @Nullable IntBuffer stride) {
+    public static @NativeType("EGLBoolean") boolean eglExportDRMImageMESA(@NativeType("EGLDisplay") long dpy, @NativeType("EGLImageKHR") long image, @Nullable @NativeType("EGLint *") IntBuffer name, @Nullable @NativeType("EGLint *") IntBuffer handle, @Nullable @NativeType("EGLint *") IntBuffer stride) {
         if (CHECKS) {
             checkSafe(name, 1);
             checkSafe(handle, 1);
             checkSafe(stride, 1);
         }
         return neglExportDRMImageMESA(dpy, image, memAddressSafe(name), memAddressSafe(handle), memAddressSafe(stride)) != 0;
-    }
-
-    /** {@code EGLImageKHR eglCreateDRMImageMESA(EGLDisplay dpy, EGLint const * attrib_list)} */
-    @NativeType("EGLImageKHR")
-    public static long eglCreateDRMImageMESA(@NativeType("EGLDisplay") long dpy, @NativeType("EGLint const *") int @Nullable [] attrib_list) {
-        long __functionAddress = EGL.getCapabilities().eglCreateDRMImageMESA;
-        if (CHECKS) {
-            check(__functionAddress);
-            check(dpy);
-            checkNTSafe(attrib_list, EGL10.EGL_NONE);
-        }
-        return callPPP(dpy, attrib_list, __functionAddress);
-    }
-
-    /** {@code EGLBoolean eglExportDRMImageMESA(EGLDisplay dpy, EGLImageKHR image, EGLint * name, EGLint * handle, EGLint * stride)} */
-    @NativeType("EGLBoolean")
-    public static boolean eglExportDRMImageMESA(@NativeType("EGLDisplay") long dpy, @NativeType("EGLImageKHR") long image, @NativeType("EGLint *") int @Nullable [] name, @NativeType("EGLint *") int @Nullable [] handle, @NativeType("EGLint *") int @Nullable [] stride) {
-        long __functionAddress = EGL.getCapabilities().eglExportDRMImageMESA;
-        if (CHECKS) {
-            check(__functionAddress);
-            check(dpy);
-            check(image);
-            checkSafe(name, 1);
-            checkSafe(handle, 1);
-            checkSafe(stride, 1);
-        }
-        return callPPPPPI(dpy, image, name, handle, stride, __functionAddress) != 0;
     }
 
 }

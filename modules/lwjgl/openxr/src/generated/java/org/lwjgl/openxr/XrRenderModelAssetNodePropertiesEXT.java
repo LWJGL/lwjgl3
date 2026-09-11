@@ -12,11 +12,9 @@ import java.nio.*;
 import org.lwjgl.*;
 import org.lwjgl.system.*;
 
+import static org.lwjgl.openxr.EXTRenderModel.*;
 import static org.lwjgl.system.Checks.*;
 import static org.lwjgl.system.MemoryUtil.*;
-import static org.lwjgl.system.MemoryStack.*;
-
-import static org.lwjgl.openxr.EXTRenderModel.*;
 
 /**
  * <pre>{@code
@@ -37,7 +35,7 @@ public class XrRenderModelAssetNodePropertiesEXT extends Struct<XrRenderModelAss
         UNIQUENAME;
 
     static {
-        Layout layout = __struct(
+        var layout = __struct(
             __array(1, XR_MAX_RENDER_MODEL_ASSET_NODE_NAME_SIZE_EXT)
         );
 
@@ -63,18 +61,17 @@ public class XrRenderModelAssetNodePropertiesEXT extends Struct<XrRenderModelAss
      * <p>The created instance holds a strong reference to the container object.</p>
      */
     public XrRenderModelAssetNodePropertiesEXT(ByteBuffer container) {
-        super(memAddress(container), __checkContainer(container, SIZEOF));
+        __checkContainer(container, SIZEOF);
+        super(memAddress(container), container);
     }
 
     @Override
     public int sizeof() { return SIZEOF; }
 
     /** @return a {@link ByteBuffer} view of the {@code uniqueName} field. */
-    @NativeType("char[XR_MAX_RENDER_MODEL_ASSET_NODE_NAME_SIZE_EXT]")
-    public ByteBuffer uniqueName() { return nuniqueName(address()); }
+    public @NativeType("char[XR_MAX_RENDER_MODEL_ASSET_NODE_NAME_SIZE_EXT]") ByteBuffer uniqueName() { return nuniqueName(address()); }
     /** @return the null-terminated string stored in the {@code uniqueName} field. */
-    @NativeType("char[XR_MAX_RENDER_MODEL_ASSET_NODE_NAME_SIZE_EXT]")
-    public String uniqueNameString() { return nuniqueNameString(address()); }
+    public @NativeType("char[XR_MAX_RENDER_MODEL_ASSET_NODE_NAME_SIZE_EXT]") String uniqueNameString() { return nuniqueNameString(address()); }
 
     /** Copies the specified encoded string to the {@code uniqueName} field. */
     public XrRenderModelAssetNodePropertiesEXT uniqueName(@NativeType("char[XR_MAX_RENDER_MODEL_ASSET_NODE_NAME_SIZE_EXT]") ByteBuffer value) { nuniqueName(address(), value); return this; }
@@ -105,7 +102,7 @@ public class XrRenderModelAssetNodePropertiesEXT extends Struct<XrRenderModelAss
 
     /** Returns a new {@code XrRenderModelAssetNodePropertiesEXT} instance allocated with {@link BufferUtils}. */
     public static XrRenderModelAssetNodePropertiesEXT create() {
-        ByteBuffer container = BufferUtils.createByteBuffer(SIZEOF);
+        var container = BufferUtils.createByteBuffer(SIZEOF);
         return new XrRenderModelAssetNodePropertiesEXT(memAddress(container), container);
     }
 
@@ -143,7 +140,7 @@ public class XrRenderModelAssetNodePropertiesEXT extends Struct<XrRenderModelAss
      * @param capacity the buffer capacity
      */
     public static XrRenderModelAssetNodePropertiesEXT.Buffer create(int capacity) {
-        ByteBuffer container = __create(capacity, SIZEOF);
+        var container = __create(capacity, SIZEOF);
         return new Buffer(memAddress(container), container, -1, 0, capacity, capacity);
     }
 
@@ -202,9 +199,9 @@ public class XrRenderModelAssetNodePropertiesEXT extends Struct<XrRenderModelAss
 
     // -----------------------------------
 
-    /** Unsafe version of {@link #uniqueName}. */
+    /** Unsafe version of {@link #uniqueName() uniqueName}. */
     public static ByteBuffer nuniqueName(long struct) { return memByteBuffer(struct + XrRenderModelAssetNodePropertiesEXT.UNIQUENAME, XR_MAX_RENDER_MODEL_ASSET_NODE_NAME_SIZE_EXT); }
-    /** Unsafe version of {@link #uniqueNameString}. */
+    /** Unsafe version of {@link #uniqueNameString() uniqueNameString}. */
     public static String nuniqueNameString(long struct) { return memUTF8(struct + XrRenderModelAssetNodePropertiesEXT.UNIQUENAME); }
 
     /** Unsafe version of {@link #uniqueName(ByteBuffer) uniqueName}. */
@@ -260,11 +257,9 @@ public class XrRenderModelAssetNodePropertiesEXT extends Struct<XrRenderModelAss
         }
 
         /** @return a {@link ByteBuffer} view of the {@code uniqueName} field. */
-        @NativeType("char[XR_MAX_RENDER_MODEL_ASSET_NODE_NAME_SIZE_EXT]")
-        public ByteBuffer uniqueName() { return XrRenderModelAssetNodePropertiesEXT.nuniqueName(address()); }
+        public @NativeType("char[XR_MAX_RENDER_MODEL_ASSET_NODE_NAME_SIZE_EXT]") ByteBuffer uniqueName() { return XrRenderModelAssetNodePropertiesEXT.nuniqueName(address()); }
         /** @return the null-terminated string stored in the {@code uniqueName} field. */
-        @NativeType("char[XR_MAX_RENDER_MODEL_ASSET_NODE_NAME_SIZE_EXT]")
-        public String uniqueNameString() { return XrRenderModelAssetNodePropertiesEXT.nuniqueNameString(address()); }
+        public @NativeType("char[XR_MAX_RENDER_MODEL_ASSET_NODE_NAME_SIZE_EXT]") String uniqueNameString() { return XrRenderModelAssetNodePropertiesEXT.nuniqueNameString(address()); }
 
         /** Copies the specified encoded string to the {@code uniqueName} field. */
         public XrRenderModelAssetNodePropertiesEXT.Buffer uniqueName(@NativeType("char[XR_MAX_RENDER_MODEL_ASSET_NODE_NAME_SIZE_EXT]") ByteBuffer value) { XrRenderModelAssetNodePropertiesEXT.nuniqueName(address(), value); return this; }

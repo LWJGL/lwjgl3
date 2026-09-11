@@ -14,7 +14,6 @@ import org.lwjgl.system.*;
 
 import static org.lwjgl.system.Checks.*;
 import static org.lwjgl.system.MemoryUtil.*;
-import static org.lwjgl.system.MemoryStack.*;
 
 /**
  * <pre>{@code
@@ -41,7 +40,7 @@ public class VkCommandBufferSubmitInfo extends Struct<VkCommandBufferSubmitInfo>
         DEVICEMASK;
 
     static {
-        Layout layout = __struct(
+        var layout = __struct(
             __member(4),
             __member(POINTER_SIZE),
             __member(POINTER_SIZE),
@@ -73,24 +72,21 @@ public class VkCommandBufferSubmitInfo extends Struct<VkCommandBufferSubmitInfo>
      * <p>The created instance holds a strong reference to the container object.</p>
      */
     public VkCommandBufferSubmitInfo(ByteBuffer container) {
-        super(memAddress(container), __checkContainer(container, SIZEOF));
+        __checkContainer(container, SIZEOF);
+        super(memAddress(container), container);
     }
 
     @Override
     public int sizeof() { return SIZEOF; }
 
     /** @return the value of the {@code sType} field. */
-    @NativeType("VkStructureType")
-    public int sType() { return nsType(address()); }
+    public @NativeType("VkStructureType") int sType() { return nsType(address()); }
     /** @return the value of the {@code pNext} field. */
-    @NativeType("void const *")
-    public long pNext() { return npNext(address()); }
+    public @NativeType("void const *") long pNext() { return npNext(address()); }
     /** @return the value of the {@code commandBuffer} field. */
-    @NativeType("VkCommandBuffer")
-    public long commandBuffer() { return ncommandBuffer(address()); }
+    public @NativeType("VkCommandBuffer") long commandBuffer() { return ncommandBuffer(address()); }
     /** @return the value of the {@code deviceMask} field. */
-    @NativeType("uint32_t")
-    public int deviceMask() { return ndeviceMask(address()); }
+    public @NativeType("uint32_t") int deviceMask() { return ndeviceMask(address()); }
 
     /** Sets the specified value to the {@code sType} field. */
     public VkCommandBufferSubmitInfo sType(@NativeType("VkStructureType") int value) { nsType(address(), value); return this; }
@@ -116,7 +112,6 @@ public class VkCommandBufferSubmitInfo extends Struct<VkCommandBufferSubmitInfo>
         pNext(pNext);
         commandBuffer(commandBuffer);
         deviceMask(deviceMask);
-
         return this;
     }
 
@@ -146,7 +141,7 @@ public class VkCommandBufferSubmitInfo extends Struct<VkCommandBufferSubmitInfo>
 
     /** Returns a new {@code VkCommandBufferSubmitInfo} instance allocated with {@link BufferUtils}. */
     public static VkCommandBufferSubmitInfo create() {
-        ByteBuffer container = BufferUtils.createByteBuffer(SIZEOF);
+        var container = BufferUtils.createByteBuffer(SIZEOF);
         return new VkCommandBufferSubmitInfo(memAddress(container), container);
     }
 
@@ -184,7 +179,7 @@ public class VkCommandBufferSubmitInfo extends Struct<VkCommandBufferSubmitInfo>
      * @param capacity the buffer capacity
      */
     public static VkCommandBufferSubmitInfo.Buffer create(int capacity) {
-        ByteBuffer container = __create(capacity, SIZEOF);
+        var container = __create(capacity, SIZEOF);
         return new Buffer(memAddress(container), container, -1, 0, capacity, capacity);
     }
 
@@ -243,13 +238,13 @@ public class VkCommandBufferSubmitInfo extends Struct<VkCommandBufferSubmitInfo>
 
     // -----------------------------------
 
-    /** Unsafe version of {@link #sType}. */
+    /** Unsafe version of {@link #sType() sType}. */
     public static int nsType(long struct) { return memGetInt(struct + VkCommandBufferSubmitInfo.STYPE); }
-    /** Unsafe version of {@link #pNext}. */
+    /** Unsafe version of {@link #pNext() pNext}. */
     public static long npNext(long struct) { return memGetAddress(struct + VkCommandBufferSubmitInfo.PNEXT); }
-    /** Unsafe version of {@link #commandBuffer}. */
+    /** Unsafe version of {@link #commandBuffer() commandBuffer}. */
     public static long ncommandBuffer(long struct) { return memGetAddress(struct + VkCommandBufferSubmitInfo.COMMANDBUFFER); }
-    /** Unsafe version of {@link #deviceMask}. */
+    /** Unsafe version of {@link #deviceMask() deviceMask}. */
     public static int ndeviceMask(long struct) { return memGetInt(struct + VkCommandBufferSubmitInfo.DEVICEMASK); }
 
     /** Unsafe version of {@link #sType(int) sType}. */
@@ -314,17 +309,13 @@ public class VkCommandBufferSubmitInfo extends Struct<VkCommandBufferSubmitInfo>
         }
 
         /** @return the value of the {@code sType} field. */
-        @NativeType("VkStructureType")
-        public int sType() { return VkCommandBufferSubmitInfo.nsType(address()); }
+        public @NativeType("VkStructureType") int sType() { return VkCommandBufferSubmitInfo.nsType(address()); }
         /** @return the value of the {@code pNext} field. */
-        @NativeType("void const *")
-        public long pNext() { return VkCommandBufferSubmitInfo.npNext(address()); }
+        public @NativeType("void const *") long pNext() { return VkCommandBufferSubmitInfo.npNext(address()); }
         /** @return the value of the {@code commandBuffer} field. */
-        @NativeType("VkCommandBuffer")
-        public long commandBuffer() { return VkCommandBufferSubmitInfo.ncommandBuffer(address()); }
+        public @NativeType("VkCommandBuffer") long commandBuffer() { return VkCommandBufferSubmitInfo.ncommandBuffer(address()); }
         /** @return the value of the {@code deviceMask} field. */
-        @NativeType("uint32_t")
-        public int deviceMask() { return VkCommandBufferSubmitInfo.ndeviceMask(address()); }
+        public @NativeType("uint32_t") int deviceMask() { return VkCommandBufferSubmitInfo.ndeviceMask(address()); }
 
         /** Sets the specified value to the {@code sType} field. */
         public VkCommandBufferSubmitInfo.Buffer sType(@NativeType("VkStructureType") int value) { VkCommandBufferSubmitInfo.nsType(address(), value); return this; }

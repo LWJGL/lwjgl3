@@ -10,7 +10,6 @@ import java.nio.*;
 import org.lwjgl.system.*;
 
 import static org.lwjgl.system.Checks.*;
-import static org.lwjgl.system.JNI.*;
 import static org.lwjgl.system.MemoryStack.*;
 import static org.lwjgl.system.MemoryUtil.*;
 
@@ -40,9 +39,10 @@ public class NVFence {
 
     /** {@code void glDeleteFencesNV(GLsizei n, GLuint const * fences)} */
     public static void glDeleteFencesNV(@NativeType("GLuint const *") int fence) {
-        MemoryStack stack = stackGet(); int stackPointer = stack.getPointer();
+        var stack = stackGet();
+        var stackPointer = stack.getPointer();
         try {
-            IntBuffer fences = stack.ints(fence);
+            var fences = stack.ints(fence);
             nglDeleteFencesNV(1, memAddress(fences));
         } finally {
             stack.setPointer(stackPointer);
@@ -60,11 +60,11 @@ public class NVFence {
     }
 
     /** {@code void glGenFencesNV(GLsizei n, GLuint * fences)} */
-    @NativeType("void")
-    public static int glGenFencesNV() {
-        MemoryStack stack = stackGet(); int stackPointer = stack.getPointer();
+    public static @NativeType("void") int glGenFencesNV() {
+        var stack = stackGet();
+        var stackPointer = stack.getPointer();
         try {
-            IntBuffer fences = stack.callocInt(1);
+            var fences = stack.callocInt(1);
             nglGenFencesNV(1, memAddress(fences));
             return fences.get(0);
         } finally {
@@ -75,14 +75,12 @@ public class NVFence {
     // --- [ glIsFenceNV ] ---
 
     /** {@code GLboolean glIsFenceNV(GLuint fence)} */
-    @NativeType("GLboolean")
-    public static native boolean glIsFenceNV(@NativeType("GLuint") int fence);
+    public static native @NativeType("GLboolean") boolean glIsFenceNV(@NativeType("GLuint") int fence);
 
     // --- [ glTestFenceNV ] ---
 
     /** {@code GLboolean glTestFenceNV(GLuint fence)} */
-    @NativeType("GLboolean")
-    public static native boolean glTestFenceNV(@NativeType("GLuint") int fence);
+    public static native @NativeType("GLboolean") boolean glTestFenceNV(@NativeType("GLuint") int fence);
 
     // --- [ glGetFenceivNV ] ---
 
@@ -98,11 +96,11 @@ public class NVFence {
     }
 
     /** {@code void glGetFenceivNV(GLuint fence, GLenum pname, GLint * params)} */
-    @NativeType("void")
-    public static int glGetFenceiNV(@NativeType("GLuint") int fence, @NativeType("GLenum") int pname) {
-        MemoryStack stack = stackGet(); int stackPointer = stack.getPointer();
+    public static @NativeType("void") int glGetFenceiNV(@NativeType("GLuint") int fence, @NativeType("GLenum") int pname) {
+        var stack = stackGet();
+        var stackPointer = stack.getPointer();
         try {
-            IntBuffer params = stack.callocInt(1);
+            var params = stack.callocInt(1);
             nglGetFenceivNV(fence, pname, memAddress(params));
             return params.get(0);
         } finally {
@@ -119,33 +117,5 @@ public class NVFence {
 
     /** {@code void glSetFenceNV(GLuint fence, GLenum condition)} */
     public static native void glSetFenceNV(@NativeType("GLuint") int fence, @NativeType("GLenum") int condition);
-
-    /** {@code void glDeleteFencesNV(GLsizei n, GLuint const * fences)} */
-    public static void glDeleteFencesNV(@NativeType("GLuint const *") int[] fences) {
-        long __functionAddress = GL.getICD().glDeleteFencesNV;
-        if (CHECKS) {
-            check(__functionAddress);
-        }
-        callPV(fences.length, fences, __functionAddress);
-    }
-
-    /** {@code void glGenFencesNV(GLsizei n, GLuint * fences)} */
-    public static void glGenFencesNV(@NativeType("GLuint *") int[] fences) {
-        long __functionAddress = GL.getICD().glGenFencesNV;
-        if (CHECKS) {
-            check(__functionAddress);
-        }
-        callPV(fences.length, fences, __functionAddress);
-    }
-
-    /** {@code void glGetFenceivNV(GLuint fence, GLenum pname, GLint * params)} */
-    public static void glGetFenceivNV(@NativeType("GLuint") int fence, @NativeType("GLenum") int pname, @NativeType("GLint *") int[] params) {
-        long __functionAddress = GL.getICD().glGetFenceivNV;
-        if (CHECKS) {
-            check(__functionAddress);
-            check(params, 1);
-        }
-        callPV(fence, pname, params, __functionAddress);
-    }
 
 }

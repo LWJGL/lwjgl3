@@ -8,41 +8,31 @@ package org.lwjgl.sdl;
 import org.jspecify.annotations.*;
 
 import org.lwjgl.system.*;
+import org.lwjgl.system.ffm.*;
 
 import static org.lwjgl.system.MemoryUtil.*;
+import static org.lwjgl.system.ffm.FFM.*;
 
 /** Callback function: {@link #invoke SDL_NSTimerCallback} */
-public abstract class SDL_NSTimerCallback extends Callback implements SDL_NSTimerCallbackI {
+@FunctionalInterface
+@NativeType("SDL_NSTimerCallback")
+public interface SDL_NSTimerCallback extends Callback {
 
-    /**
-     * Creates a {@code SDL_NSTimerCallback} instance from the specified function pointer.
-     *
-     * @return the new {@code SDL_NSTimerCallback}
-     */
-    public static SDL_NSTimerCallback create(long functionPointer) { return create(Callback.get(functionPointer), functionPointer); }
+    UpcallBinder<SDL_NSTimerCallback> $ = ffmUpcall(SDL_NSTimerCallback.class, SDL.LazyInit.BINDER_CONFIG);
+
+    @Override
+    default UpcallBinder<SDL_NSTimerCallback> binder() { return $; }
+
+    /** Creates a {@code SDL_NSTimerCallback} instance from the specified function pointer. */
+    static SDL_NSTimerCallback create(long functionPointer) { return $.container(Upcalls.get(functionPointer), functionPointer); }
 
     /** Like {@link #create(long) create}, but returns {@code null} if {@code functionPointer} is {@code NULL}. */
-    public static @Nullable SDL_NSTimerCallback createSafe(long functionPointer) { return functionPointer == NULL ? null : create(functionPointer); }
+    static @Nullable SDL_NSTimerCallback createSafe(long functionPointer) { return functionPointer == NULL ? null : create(functionPointer); }
 
-    /** Creates a {@code SDL_NSTimerCallback} instance that delegates to the specified {@code SDL_NSTimerCallbackI} instance. */
-    public static SDL_NSTimerCallback create(SDL_NSTimerCallbackI instance) { return create(instance, instance.address()); }
+    /** Creates a {@code SDL_NSTimerCallback} instance that delegates to the specified callback. */
+    static SDL_NSTimerCallback create(SDL_NSTimerCallback instance) { return $.container(instance, instance.address()); }
 
-    private static SDL_NSTimerCallback create(SDL_NSTimerCallbackI instance, long functionPointer) {
-        return instance instanceof SDL_NSTimerCallback
-            ? (SDL_NSTimerCallback)instance
-            : new SDL_NSTimerCallback(functionPointer) {
-                @Override public long invoke(long userdata, int timerID, long interval) {
-                    return instance.invoke(userdata, timerID, interval);
-                }
-            };
-    }
-
-    protected SDL_NSTimerCallback() {
-        super(DESCRIPTOR);
-    }
-
-    SDL_NSTimerCallback(long functionPointer) {
-        super(functionPointer);
-    }
+    /** {@code Uint64 (* SDL_NSTimerCallback) (void * userdata, SDL_TimerID timerID, Uint64 interval)} */
+    @NativeType("Uint64") long invoke(@FFMPointer @NativeType("void *") long userdata, @NativeType("SDL_TimerID") int timerID, @NativeType("Uint64") long interval);
 
 }

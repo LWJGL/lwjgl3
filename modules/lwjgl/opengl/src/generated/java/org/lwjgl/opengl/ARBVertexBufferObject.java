@@ -10,12 +10,10 @@ import org.jspecify.annotations.*;
 import java.nio.*;
 
 import org.lwjgl.*;
-
 import org.lwjgl.system.*;
 
 import static org.lwjgl.system.APIUtil.*;
 import static org.lwjgl.system.Checks.*;
-import static org.lwjgl.system.JNI.*;
 import static org.lwjgl.system.MemoryStack.*;
 import static org.lwjgl.system.MemoryUtil.*;
 
@@ -87,9 +85,10 @@ public class ARBVertexBufferObject {
 
     /** {@code void glDeleteBuffersARB(GLsizei n, GLuint const * buffers)} */
     public static void glDeleteBuffersARB(@NativeType("GLuint const *") int buffer) {
-        MemoryStack stack = stackGet(); int stackPointer = stack.getPointer();
+        var stack = stackGet();
+        var stackPointer = stack.getPointer();
         try {
-            IntBuffer buffers = stack.ints(buffer);
+            var buffers = stack.ints(buffer);
             nglDeleteBuffersARB(1, memAddress(buffers));
         } finally {
             stack.setPointer(stackPointer);
@@ -107,11 +106,11 @@ public class ARBVertexBufferObject {
     }
 
     /** {@code void glGenBuffersARB(GLsizei n, GLuint * buffers)} */
-    @NativeType("void")
-    public static int glGenBuffersARB() {
-        MemoryStack stack = stackGet(); int stackPointer = stack.getPointer();
+    public static @NativeType("void") int glGenBuffersARB() {
+        var stack = stackGet();
+        var stackPointer = stack.getPointer();
         try {
-            IntBuffer buffers = stack.callocInt(1);
+            var buffers = stack.callocInt(1);
             nglGenBuffersARB(1, memAddress(buffers));
             return buffers.get(0);
         } finally {
@@ -122,8 +121,7 @@ public class ARBVertexBufferObject {
     // --- [ glIsBufferARB ] ---
 
     /** {@code GLboolean glIsBufferARB(GLuint buffer)} */
-    @NativeType("GLboolean")
-    public static native boolean glIsBufferARB(@NativeType("GLuint") int buffer);
+    public static native @NativeType("GLboolean") boolean glIsBufferARB(@NativeType("GLuint") int buffer);
 
     // --- [ glBufferDataARB ] ---
 
@@ -226,32 +224,28 @@ public class ARBVertexBufferObject {
     public static native long nglMapBufferARB(int target, int access);
 
     /** {@code void * glMapBufferARB(GLenum target, GLenum access)} */
-    @NativeType("void *")
-    public static @Nullable ByteBuffer glMapBufferARB(@NativeType("GLenum") int target, @NativeType("GLenum") int access) {
-        long __result = nglMapBufferARB(target, access);
+    public static @Nullable @NativeType("void *") ByteBuffer glMapBufferARB(@NativeType("GLenum") int target, @NativeType("GLenum") int access) {
+        var __result = nglMapBufferARB(target, access);
         return memByteBufferSafe(__result, glGetBufferParameteriARB(target, GL_BUFFER_SIZE_ARB));
     }
 
     /** {@code void * glMapBufferARB(GLenum target, GLenum access)} */
-    @NativeType("void *")
-    public static @Nullable ByteBuffer glMapBufferARB(@NativeType("GLenum") int target, @NativeType("GLenum") int access, @Nullable ByteBuffer old_buffer) {
-        long __result = nglMapBufferARB(target, access);
-        int length = glGetBufferParameteriARB(target, GL_BUFFER_SIZE_ARB);
+    public static @Nullable @NativeType("void *") ByteBuffer glMapBufferARB(@NativeType("GLenum") int target, @NativeType("GLenum") int access, @Nullable ByteBuffer old_buffer) {
+        var __result = nglMapBufferARB(target, access);
+        var length = glGetBufferParameteriARB(target, GL_BUFFER_SIZE_ARB);
         return apiGetMappedBuffer(old_buffer, __result, length);
     }
 
     /** {@code void * glMapBufferARB(GLenum target, GLenum access)} */
-    @NativeType("void *")
-    public static @Nullable ByteBuffer glMapBufferARB(@NativeType("GLenum") int target, @NativeType("GLenum") int access, long length, @Nullable ByteBuffer old_buffer) {
-        long __result = nglMapBufferARB(target, access);
+    public static @Nullable @NativeType("void *") ByteBuffer glMapBufferARB(@NativeType("GLenum") int target, @NativeType("GLenum") int access, long length, @Nullable ByteBuffer old_buffer) {
+        var __result = nglMapBufferARB(target, access);
         return apiGetMappedBuffer(old_buffer, __result, (int)length);
     }
 
     // --- [ glUnmapBufferARB ] ---
 
     /** {@code GLboolean glUnmapBufferARB(GLenum target)} */
-    @NativeType("GLboolean")
-    public static native boolean glUnmapBufferARB(@NativeType("GLenum") int target);
+    public static native @NativeType("GLboolean") boolean glUnmapBufferARB(@NativeType("GLenum") int target);
 
     // --- [ glGetBufferParameterivARB ] ---
 
@@ -267,11 +261,11 @@ public class ARBVertexBufferObject {
     }
 
     /** {@code void glGetBufferParameterivARB(GLenum target, GLenum pname, GLint * params)} */
-    @NativeType("void")
-    public static int glGetBufferParameteriARB(@NativeType("GLenum") int target, @NativeType("GLenum") int pname) {
-        MemoryStack stack = stackGet(); int stackPointer = stack.getPointer();
+    public static @NativeType("void") int glGetBufferParameteriARB(@NativeType("GLenum") int target, @NativeType("GLenum") int pname) {
+        var stack = stackGet();
+        var stackPointer = stack.getPointer();
         try {
-            IntBuffer params = stack.callocInt(1);
+            var params = stack.callocInt(1);
             nglGetBufferParameterivARB(target, pname, memAddress(params));
             return params.get(0);
         } finally {
@@ -293,152 +287,16 @@ public class ARBVertexBufferObject {
     }
 
     /** {@code void glGetBufferPointervARB(GLenum target, GLenum pname, void ** params)} */
-    @NativeType("void")
-    public static long glGetBufferPointerARB(@NativeType("GLenum") int target, @NativeType("GLenum") int pname) {
-        MemoryStack stack = stackGet(); int stackPointer = stack.getPointer();
+    public static @NativeType("void") long glGetBufferPointerARB(@NativeType("GLenum") int target, @NativeType("GLenum") int pname) {
+        var stack = stackGet();
+        var stackPointer = stack.getPointer();
         try {
-            PointerBuffer params = stack.callocPointer(1);
+            var params = stack.callocPointer(1);
             nglGetBufferPointervARB(target, pname, memAddress(params));
             return params.get(0);
         } finally {
             stack.setPointer(stackPointer);
         }
-    }
-
-    /** {@code void glDeleteBuffersARB(GLsizei n, GLuint const * buffers)} */
-    public static void glDeleteBuffersARB(@NativeType("GLuint const *") int[] buffers) {
-        long __functionAddress = GL.getICD().glDeleteBuffersARB;
-        if (CHECKS) {
-            check(__functionAddress);
-        }
-        callPV(buffers.length, buffers, __functionAddress);
-    }
-
-    /** {@code void glGenBuffersARB(GLsizei n, GLuint * buffers)} */
-    public static void glGenBuffersARB(@NativeType("GLuint *") int[] buffers) {
-        long __functionAddress = GL.getICD().glGenBuffersARB;
-        if (CHECKS) {
-            check(__functionAddress);
-        }
-        callPV(buffers.length, buffers, __functionAddress);
-    }
-
-    /** {@code void glBufferDataARB(GLenum target, GLsizeiptrARB size, void const * data, GLenum usage)} */
-    public static void glBufferDataARB(@NativeType("GLenum") int target, @NativeType("void const *") short[] data, @NativeType("GLenum") int usage) {
-        long __functionAddress = GL.getICD().glBufferDataARB;
-        if (CHECKS) {
-            check(__functionAddress);
-        }
-        callPPV(target, Integer.toUnsignedLong(data.length) << 1, data, usage, __functionAddress);
-    }
-
-    /** {@code void glBufferDataARB(GLenum target, GLsizeiptrARB size, void const * data, GLenum usage)} */
-    public static void glBufferDataARB(@NativeType("GLenum") int target, @NativeType("void const *") int[] data, @NativeType("GLenum") int usage) {
-        long __functionAddress = GL.getICD().glBufferDataARB;
-        if (CHECKS) {
-            check(__functionAddress);
-        }
-        callPPV(target, Integer.toUnsignedLong(data.length) << 2, data, usage, __functionAddress);
-    }
-
-    /** {@code void glBufferDataARB(GLenum target, GLsizeiptrARB size, void const * data, GLenum usage)} */
-    public static void glBufferDataARB(@NativeType("GLenum") int target, @NativeType("void const *") float[] data, @NativeType("GLenum") int usage) {
-        long __functionAddress = GL.getICD().glBufferDataARB;
-        if (CHECKS) {
-            check(__functionAddress);
-        }
-        callPPV(target, Integer.toUnsignedLong(data.length) << 2, data, usage, __functionAddress);
-    }
-
-    /** {@code void glBufferDataARB(GLenum target, GLsizeiptrARB size, void const * data, GLenum usage)} */
-    public static void glBufferDataARB(@NativeType("GLenum") int target, @NativeType("void const *") double[] data, @NativeType("GLenum") int usage) {
-        long __functionAddress = GL.getICD().glBufferDataARB;
-        if (CHECKS) {
-            check(__functionAddress);
-        }
-        callPPV(target, Integer.toUnsignedLong(data.length) << 3, data, usage, __functionAddress);
-    }
-
-    /** {@code void glBufferSubDataARB(GLenum target, GLintptrARB offset, GLsizeiptrARB size, void const * data)} */
-    public static void glBufferSubDataARB(@NativeType("GLenum") int target, @NativeType("GLintptrARB") long offset, @NativeType("void const *") short[] data) {
-        long __functionAddress = GL.getICD().glBufferSubDataARB;
-        if (CHECKS) {
-            check(__functionAddress);
-        }
-        callPPPV(target, offset, Integer.toUnsignedLong(data.length) << 1, data, __functionAddress);
-    }
-
-    /** {@code void glBufferSubDataARB(GLenum target, GLintptrARB offset, GLsizeiptrARB size, void const * data)} */
-    public static void glBufferSubDataARB(@NativeType("GLenum") int target, @NativeType("GLintptrARB") long offset, @NativeType("void const *") int[] data) {
-        long __functionAddress = GL.getICD().glBufferSubDataARB;
-        if (CHECKS) {
-            check(__functionAddress);
-        }
-        callPPPV(target, offset, Integer.toUnsignedLong(data.length) << 2, data, __functionAddress);
-    }
-
-    /** {@code void glBufferSubDataARB(GLenum target, GLintptrARB offset, GLsizeiptrARB size, void const * data)} */
-    public static void glBufferSubDataARB(@NativeType("GLenum") int target, @NativeType("GLintptrARB") long offset, @NativeType("void const *") float[] data) {
-        long __functionAddress = GL.getICD().glBufferSubDataARB;
-        if (CHECKS) {
-            check(__functionAddress);
-        }
-        callPPPV(target, offset, Integer.toUnsignedLong(data.length) << 2, data, __functionAddress);
-    }
-
-    /** {@code void glBufferSubDataARB(GLenum target, GLintptrARB offset, GLsizeiptrARB size, void const * data)} */
-    public static void glBufferSubDataARB(@NativeType("GLenum") int target, @NativeType("GLintptrARB") long offset, @NativeType("void const *") double[] data) {
-        long __functionAddress = GL.getICD().glBufferSubDataARB;
-        if (CHECKS) {
-            check(__functionAddress);
-        }
-        callPPPV(target, offset, Integer.toUnsignedLong(data.length) << 3, data, __functionAddress);
-    }
-
-    /** {@code void glGetBufferSubDataARB(GLenum target, GLintptrARB offset, GLsizeiptrARB size, void * data)} */
-    public static void glGetBufferSubDataARB(@NativeType("GLenum") int target, @NativeType("GLintptrARB") long offset, @NativeType("void *") short[] data) {
-        long __functionAddress = GL.getICD().glGetBufferSubDataARB;
-        if (CHECKS) {
-            check(__functionAddress);
-        }
-        callPPPV(target, offset, Integer.toUnsignedLong(data.length) << 1, data, __functionAddress);
-    }
-
-    /** {@code void glGetBufferSubDataARB(GLenum target, GLintptrARB offset, GLsizeiptrARB size, void * data)} */
-    public static void glGetBufferSubDataARB(@NativeType("GLenum") int target, @NativeType("GLintptrARB") long offset, @NativeType("void *") int[] data) {
-        long __functionAddress = GL.getICD().glGetBufferSubDataARB;
-        if (CHECKS) {
-            check(__functionAddress);
-        }
-        callPPPV(target, offset, Integer.toUnsignedLong(data.length) << 2, data, __functionAddress);
-    }
-
-    /** {@code void glGetBufferSubDataARB(GLenum target, GLintptrARB offset, GLsizeiptrARB size, void * data)} */
-    public static void glGetBufferSubDataARB(@NativeType("GLenum") int target, @NativeType("GLintptrARB") long offset, @NativeType("void *") float[] data) {
-        long __functionAddress = GL.getICD().glGetBufferSubDataARB;
-        if (CHECKS) {
-            check(__functionAddress);
-        }
-        callPPPV(target, offset, Integer.toUnsignedLong(data.length) << 2, data, __functionAddress);
-    }
-
-    /** {@code void glGetBufferSubDataARB(GLenum target, GLintptrARB offset, GLsizeiptrARB size, void * data)} */
-    public static void glGetBufferSubDataARB(@NativeType("GLenum") int target, @NativeType("GLintptrARB") long offset, @NativeType("void *") double[] data) {
-        long __functionAddress = GL.getICD().glGetBufferSubDataARB;
-        if (CHECKS) {
-            check(__functionAddress);
-        }
-        callPPPV(target, offset, Integer.toUnsignedLong(data.length) << 3, data, __functionAddress);
-    }
-
-    /** {@code void glGetBufferParameterivARB(GLenum target, GLenum pname, GLint * params)} */
-    public static void glGetBufferParameterivARB(@NativeType("GLenum") int target, @NativeType("GLenum") int pname, @NativeType("GLint *") int[] params) {
-        long __functionAddress = GL.getICD().glGetBufferParameterivARB;
-        if (CHECKS) {
-            check(__functionAddress);
-            check(params, 1);
-        }
-        callPV(target, pname, params, __functionAddress);
     }
 
 }

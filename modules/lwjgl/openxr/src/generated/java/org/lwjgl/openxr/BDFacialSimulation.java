@@ -7,17 +7,31 @@ package org.lwjgl.openxr;
 
 import org.jspecify.annotations.*;
 
+import java.lang.foreign.*;
 import java.nio.*;
 
 import org.lwjgl.*;
-
 import org.lwjgl.system.*;
+import org.lwjgl.system.ffm.*;
 
 import static org.lwjgl.system.Checks.*;
-import static org.lwjgl.system.JNI.*;
 import static org.lwjgl.system.MemoryUtil.*;
+import static org.lwjgl.system.ffm.FFM.*;
 
 public class BDFacialSimulation {
+
+    public static final Binding $ = ffmGenerate(Binding.class, XR.LIBRARY_CONFIG);
+
+    @FFMFunctionAddress
+    @FFMPrefix("xr")
+    public interface Binding {
+        int EnumerateFacialSimulationModesBD(MemorySegment __functionAddress, @FFMPointer long session, @FFMUnsigned int modeCapacityInput, @FFMPointer long modeCountOutput, @FFMNullable @FFMPointer long modes);
+        int CreateFaceTrackerBD(MemorySegment __functionAddress, @FFMPointer long session, @FFMPointer long createInfo, @FFMPointer long tracker);
+        int DestroyFaceTrackerBD(MemorySegment __functionAddress, @FFMPointer long tracker);
+        int GetFacialSimulationDataBD(MemorySegment __functionAddress, @FFMPointer long tracker, @FFMPointer long info, @FFMPointer long facialData);
+        int SetFacialSimulationModeBD(MemorySegment __functionAddress, @FFMPointer long tracker, @FFMUnsigned int mode);
+        int GetFacialSimulationModeBD(MemorySegment __functionAddress, @FFMPointer long tracker, @FFMPointer long mode);
+    }
 
     public static final int XR_BD_facial_simulation_SPEC_VERSION = 1;
 
@@ -122,16 +136,12 @@ public class BDFacialSimulation {
 
     /** {@code XrResult xrEnumerateFacialSimulationModesBD(XrSession session, uint32_t modeCapacityInput, uint32_t * modeCountOutput, XrFacialSimulationModeBD * modes)} */
     public static int nxrEnumerateFacialSimulationModesBD(XrSession session, int modeCapacityInput, long modeCountOutput, long modes) {
-        long __functionAddress = session.getCapabilities().xrEnumerateFacialSimulationModesBD;
-        if (CHECKS) {
-            check(__functionAddress);
-        }
-        return callPPPI(session.address(), modeCapacityInput, modeCountOutput, modes, __functionAddress);
+        var __functionAddress = session.capabilities().xrEnumerateFacialSimulationModesBD;
+        return $.EnumerateFacialSimulationModesBD(__functionAddress, session.address(), modeCapacityInput, modeCountOutput, modes);
     }
 
     /** {@code XrResult xrEnumerateFacialSimulationModesBD(XrSession session, uint32_t modeCapacityInput, uint32_t * modeCountOutput, XrFacialSimulationModeBD * modes)} */
-    @NativeType("XrResult")
-    public static int xrEnumerateFacialSimulationModesBD(XrSession session, @NativeType("uint32_t *") IntBuffer modeCountOutput, @NativeType("XrFacialSimulationModeBD *") @Nullable IntBuffer modes) {
+    public static @NativeType("XrResult") int xrEnumerateFacialSimulationModesBD(XrSession session, @NativeType("uint32_t *") IntBuffer modeCountOutput, @Nullable @NativeType("XrFacialSimulationModeBD *") IntBuffer modes) {
         if (CHECKS) {
             check(modeCountOutput, 1);
         }
@@ -142,16 +152,12 @@ public class BDFacialSimulation {
 
     /** {@code XrResult xrCreateFaceTrackerBD(XrSession session, XrFaceTrackerCreateInfoBD const * createInfo, XrFaceTrackerBD * tracker)} */
     public static int nxrCreateFaceTrackerBD(XrSession session, long createInfo, long tracker) {
-        long __functionAddress = session.getCapabilities().xrCreateFaceTrackerBD;
-        if (CHECKS) {
-            check(__functionAddress);
-        }
-        return callPPPI(session.address(), createInfo, tracker, __functionAddress);
+        var __functionAddress = session.capabilities().xrCreateFaceTrackerBD;
+        return $.CreateFaceTrackerBD(__functionAddress, session.address(), createInfo, tracker);
     }
 
     /** {@code XrResult xrCreateFaceTrackerBD(XrSession session, XrFaceTrackerCreateInfoBD const * createInfo, XrFaceTrackerBD * tracker)} */
-    @NativeType("XrResult")
-    public static int xrCreateFaceTrackerBD(XrSession session, @NativeType("XrFaceTrackerCreateInfoBD const *") XrFaceTrackerCreateInfoBD createInfo, @NativeType("XrFaceTrackerBD *") PointerBuffer tracker) {
+    public static @NativeType("XrResult") int xrCreateFaceTrackerBD(XrSession session, @NativeType("XrFaceTrackerCreateInfoBD const *") XrFaceTrackerCreateInfoBD createInfo, @NativeType("XrFaceTrackerBD *") PointerBuffer tracker) {
         if (CHECKS) {
             check(tracker, 1);
         }
@@ -161,58 +167,42 @@ public class BDFacialSimulation {
     // --- [ xrDestroyFaceTrackerBD ] ---
 
     /** {@code XrResult xrDestroyFaceTrackerBD(XrFaceTrackerBD tracker)} */
-    @NativeType("XrResult")
-    public static int xrDestroyFaceTrackerBD(XrFaceTrackerBD tracker) {
-        long __functionAddress = tracker.getCapabilities().xrDestroyFaceTrackerBD;
-        if (CHECKS) {
-            check(__functionAddress);
-        }
-        return callPI(tracker.address(), __functionAddress);
+    public static @NativeType("XrResult") int xrDestroyFaceTrackerBD(XrFaceTrackerBD tracker) {
+        var __functionAddress = tracker.capabilities().xrDestroyFaceTrackerBD;
+        return $.DestroyFaceTrackerBD(__functionAddress, tracker.address());
     }
 
     // --- [ xrGetFacialSimulationDataBD ] ---
 
     /** {@code XrResult xrGetFacialSimulationDataBD(XrFaceTrackerBD tracker, XrFacialSimulationDataGetInfoBD const * info, XrFacialSimulationDataBD * facialData)} */
     public static int nxrGetFacialSimulationDataBD(XrFaceTrackerBD tracker, long info, long facialData) {
-        long __functionAddress = tracker.getCapabilities().xrGetFacialSimulationDataBD;
-        if (CHECKS) {
-            check(__functionAddress);
-        }
-        return callPPPI(tracker.address(), info, facialData, __functionAddress);
+        var __functionAddress = tracker.capabilities().xrGetFacialSimulationDataBD;
+        return $.GetFacialSimulationDataBD(__functionAddress, tracker.address(), info, facialData);
     }
 
     /** {@code XrResult xrGetFacialSimulationDataBD(XrFaceTrackerBD tracker, XrFacialSimulationDataGetInfoBD const * info, XrFacialSimulationDataBD * facialData)} */
-    @NativeType("XrResult")
-    public static int xrGetFacialSimulationDataBD(XrFaceTrackerBD tracker, @NativeType("XrFacialSimulationDataGetInfoBD const *") XrFacialSimulationDataGetInfoBD info, @NativeType("XrFacialSimulationDataBD *") XrFacialSimulationDataBD facialData) {
+    public static @NativeType("XrResult") int xrGetFacialSimulationDataBD(XrFaceTrackerBD tracker, @NativeType("XrFacialSimulationDataGetInfoBD const *") XrFacialSimulationDataGetInfoBD info, @NativeType("XrFacialSimulationDataBD *") XrFacialSimulationDataBD facialData) {
         return nxrGetFacialSimulationDataBD(tracker, info.address(), facialData.address());
     }
 
     // --- [ xrSetFacialSimulationModeBD ] ---
 
     /** {@code XrResult xrSetFacialSimulationModeBD(XrFaceTrackerBD tracker, XrFacialSimulationModeBD mode)} */
-    @NativeType("XrResult")
-    public static int xrSetFacialSimulationModeBD(XrFaceTrackerBD tracker, @NativeType("XrFacialSimulationModeBD") int mode) {
-        long __functionAddress = tracker.getCapabilities().xrSetFacialSimulationModeBD;
-        if (CHECKS) {
-            check(__functionAddress);
-        }
-        return callPI(tracker.address(), mode, __functionAddress);
+    public static @NativeType("XrResult") int xrSetFacialSimulationModeBD(XrFaceTrackerBD tracker, @NativeType("XrFacialSimulationModeBD") int mode) {
+        var __functionAddress = tracker.capabilities().xrSetFacialSimulationModeBD;
+        return $.SetFacialSimulationModeBD(__functionAddress, tracker.address(), mode);
     }
 
     // --- [ xrGetFacialSimulationModeBD ] ---
 
     /** {@code XrResult xrGetFacialSimulationModeBD(XrFaceTrackerBD tracker, XrFacialSimulationModeBD * mode)} */
     public static int nxrGetFacialSimulationModeBD(XrFaceTrackerBD tracker, long mode) {
-        long __functionAddress = tracker.getCapabilities().xrGetFacialSimulationModeBD;
-        if (CHECKS) {
-            check(__functionAddress);
-        }
-        return callPPI(tracker.address(), mode, __functionAddress);
+        var __functionAddress = tracker.capabilities().xrGetFacialSimulationModeBD;
+        return $.GetFacialSimulationModeBD(__functionAddress, tracker.address(), mode);
     }
 
     /** {@code XrResult xrGetFacialSimulationModeBD(XrFaceTrackerBD tracker, XrFacialSimulationModeBD * mode)} */
-    @NativeType("XrResult")
-    public static int xrGetFacialSimulationModeBD(XrFaceTrackerBD tracker, @NativeType("XrFacialSimulationModeBD *") IntBuffer mode) {
+    public static @NativeType("XrResult") int xrGetFacialSimulationModeBD(XrFaceTrackerBD tracker, @NativeType("XrFacialSimulationModeBD *") IntBuffer mode) {
         if (CHECKS) {
             check(mode, 1);
         }

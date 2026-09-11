@@ -8,41 +8,31 @@ package org.lwjgl.llvm;
 import org.jspecify.annotations.*;
 
 import org.lwjgl.system.*;
+import org.lwjgl.system.ffm.*;
 
 import static org.lwjgl.system.MemoryUtil.*;
+import static org.lwjgl.system.ffm.FFM.*;
 
 /** Callback function: {@link #invoke LLVMOrcObjectTransformLayerTransformFunction} */
-public abstract class LLVMOrcObjectTransformLayerTransformFunction extends Callback implements LLVMOrcObjectTransformLayerTransformFunctionI {
+@FunctionalInterface
+@NativeType("LLVMOrcObjectTransformLayerTransformFunction")
+public interface LLVMOrcObjectTransformLayerTransformFunction extends Callback {
 
-    /**
-     * Creates a {@code LLVMOrcObjectTransformLayerTransformFunction} instance from the specified function pointer.
-     *
-     * @return the new {@code LLVMOrcObjectTransformLayerTransformFunction}
-     */
-    public static LLVMOrcObjectTransformLayerTransformFunction create(long functionPointer) { return create(Callback.get(functionPointer), functionPointer); }
+    UpcallBinder<LLVMOrcObjectTransformLayerTransformFunction> $ = ffmUpcall(LLVMOrcObjectTransformLayerTransformFunction.class, LLVMCore.LazyInit.BINDER_CONFIG);
+
+    @Override
+    default UpcallBinder<LLVMOrcObjectTransformLayerTransformFunction> binder() { return $; }
+
+    /** Creates a {@code LLVMOrcObjectTransformLayerTransformFunction} instance from the specified function pointer. */
+    static LLVMOrcObjectTransformLayerTransformFunction create(long functionPointer) { return $.container(Upcalls.get(functionPointer), functionPointer); }
 
     /** Like {@link #create(long) create}, but returns {@code null} if {@code functionPointer} is {@code NULL}. */
-    public static @Nullable LLVMOrcObjectTransformLayerTransformFunction createSafe(long functionPointer) { return functionPointer == NULL ? null : create(functionPointer); }
+    static @Nullable LLVMOrcObjectTransformLayerTransformFunction createSafe(long functionPointer) { return functionPointer == NULL ? null : create(functionPointer); }
 
-    /** Creates a {@code LLVMOrcObjectTransformLayerTransformFunction} instance that delegates to the specified {@code LLVMOrcObjectTransformLayerTransformFunctionI} instance. */
-    public static LLVMOrcObjectTransformLayerTransformFunction create(LLVMOrcObjectTransformLayerTransformFunctionI instance) { return create(instance, instance.address()); }
+    /** Creates a {@code LLVMOrcObjectTransformLayerTransformFunction} instance that delegates to the specified callback. */
+    static LLVMOrcObjectTransformLayerTransformFunction create(LLVMOrcObjectTransformLayerTransformFunction instance) { return $.container(instance, instance.address()); }
 
-    private static LLVMOrcObjectTransformLayerTransformFunction create(LLVMOrcObjectTransformLayerTransformFunctionI instance, long functionPointer) {
-        return instance instanceof LLVMOrcObjectTransformLayerTransformFunction
-            ? (LLVMOrcObjectTransformLayerTransformFunction)instance
-            : new LLVMOrcObjectTransformLayerTransformFunction(functionPointer) {
-                @Override public long invoke(long Ctx, long ObjInOut) {
-                    return instance.invoke(Ctx, ObjInOut);
-                }
-            };
-    }
-
-    protected LLVMOrcObjectTransformLayerTransformFunction() {
-        super(DESCRIPTOR);
-    }
-
-    LLVMOrcObjectTransformLayerTransformFunction(long functionPointer) {
-        super(functionPointer);
-    }
+    /** {@code LLVMErrorRef (* LLVMOrcObjectTransformLayerTransformFunction) (void * Ctx, LLVMMemoryBufferRef * ObjInOut)} */
+    @FFMPointer @NativeType("LLVMErrorRef") long invoke(@FFMPointer @NativeType("void *") long Ctx, @FFMPointer @NativeType("LLVMMemoryBufferRef *") long ObjInOut);
 
 }

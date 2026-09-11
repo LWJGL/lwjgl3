@@ -14,7 +14,6 @@ import org.lwjgl.system.*;
 
 import static org.lwjgl.system.Checks.*;
 import static org.lwjgl.system.MemoryUtil.*;
-import static org.lwjgl.system.MemoryStack.*;
 
 /**
  * <pre><code>
@@ -43,7 +42,7 @@ public class XrInteractionProfileSuggestedBinding extends Struct<XrInteractionPr
         SUGGESTEDBINDINGS;
 
     static {
-        Layout layout = __struct(
+        var layout = __struct(
             __member(4),
             __member(POINTER_SIZE),
             __member(8),
@@ -77,27 +76,23 @@ public class XrInteractionProfileSuggestedBinding extends Struct<XrInteractionPr
      * <p>The created instance holds a strong reference to the container object.</p>
      */
     public XrInteractionProfileSuggestedBinding(ByteBuffer container) {
-        super(memAddress(container), __checkContainer(container, SIZEOF));
+        __checkContainer(container, SIZEOF);
+        super(memAddress(container), container);
     }
 
     @Override
     public int sizeof() { return SIZEOF; }
 
     /** @return the value of the {@code type} field. */
-    @NativeType("XrStructureType")
-    public int type() { return ntype(address()); }
+    public @NativeType("XrStructureType") int type() { return ntype(address()); }
     /** @return the value of the {@code next} field. */
-    @NativeType("void const *")
-    public long next() { return nnext(address()); }
+    public @NativeType("void const *") long next() { return nnext(address()); }
     /** @return the value of the {@code interactionProfile} field. */
-    @NativeType("XrPath")
-    public long interactionProfile() { return ninteractionProfile(address()); }
+    public @NativeType("XrPath") long interactionProfile() { return ninteractionProfile(address()); }
     /** @return the value of the {@code countSuggestedBindings} field. */
-    @NativeType("uint32_t")
-    public int countSuggestedBindings() { return ncountSuggestedBindings(address()); }
+    public @NativeType("uint32_t") int countSuggestedBindings() { return ncountSuggestedBindings(address()); }
     /** @return a {@link XrActionSuggestedBinding.Buffer} view of the struct array pointed to by the {@code suggestedBindings} field. */
-    @NativeType("XrActionSuggestedBinding const *")
-    public XrActionSuggestedBinding.Buffer suggestedBindings() { return nsuggestedBindings(address()); }
+    public @NativeType("XrActionSuggestedBinding const *") XrActionSuggestedBinding.Buffer suggestedBindings() { return nsuggestedBindings(address()); }
 
     /** Sets the specified value to the {@code type} field. */
     public XrInteractionProfileSuggestedBinding type(@NativeType("XrStructureType") int value) { ntype(address(), value); return this; }
@@ -123,7 +118,6 @@ public class XrInteractionProfileSuggestedBinding extends Struct<XrInteractionPr
         next(next);
         interactionProfile(interactionProfile);
         suggestedBindings(suggestedBindings);
-
         return this;
     }
 
@@ -153,7 +147,7 @@ public class XrInteractionProfileSuggestedBinding extends Struct<XrInteractionPr
 
     /** Returns a new {@code XrInteractionProfileSuggestedBinding} instance allocated with {@link BufferUtils}. */
     public static XrInteractionProfileSuggestedBinding create() {
-        ByteBuffer container = BufferUtils.createByteBuffer(SIZEOF);
+        var container = BufferUtils.createByteBuffer(SIZEOF);
         return new XrInteractionProfileSuggestedBinding(memAddress(container), container);
     }
 
@@ -191,7 +185,7 @@ public class XrInteractionProfileSuggestedBinding extends Struct<XrInteractionPr
      * @param capacity the buffer capacity
      */
     public static XrInteractionProfileSuggestedBinding.Buffer create(int capacity) {
-        ByteBuffer container = __create(capacity, SIZEOF);
+        var container = __create(capacity, SIZEOF);
         return new Buffer(memAddress(container), container, -1, 0, capacity, capacity);
     }
 
@@ -250,15 +244,15 @@ public class XrInteractionProfileSuggestedBinding extends Struct<XrInteractionPr
 
     // -----------------------------------
 
-    /** Unsafe version of {@link #type}. */
+    /** Unsafe version of {@link #type() type}. */
     public static int ntype(long struct) { return memGetInt(struct + XrInteractionProfileSuggestedBinding.TYPE); }
-    /** Unsafe version of {@link #next}. */
+    /** Unsafe version of {@link #next() next}. */
     public static long nnext(long struct) { return memGetAddress(struct + XrInteractionProfileSuggestedBinding.NEXT); }
-    /** Unsafe version of {@link #interactionProfile}. */
+    /** Unsafe version of {@link #interactionProfile() interactionProfile}. */
     public static long ninteractionProfile(long struct) { return memGetLong(struct + XrInteractionProfileSuggestedBinding.INTERACTIONPROFILE); }
-    /** Unsafe version of {@link #countSuggestedBindings}. */
+    /** Unsafe version of {@link #countSuggestedBindings() countSuggestedBindings}. */
     public static int ncountSuggestedBindings(long struct) { return memGetInt(struct + XrInteractionProfileSuggestedBinding.COUNTSUGGESTEDBINDINGS); }
-    /** Unsafe version of {@link #suggestedBindings}. */
+    /** Unsafe version of {@link #suggestedBindings() suggestedBindings}. */
     public static XrActionSuggestedBinding.Buffer nsuggestedBindings(long struct) { return XrActionSuggestedBinding.create(memGetAddress(struct + XrInteractionProfileSuggestedBinding.SUGGESTEDBINDINGS), ncountSuggestedBindings(struct)); }
 
     /** Unsafe version of {@link #type(int) type}. */
@@ -270,7 +264,10 @@ public class XrInteractionProfileSuggestedBinding extends Struct<XrInteractionPr
     /** Sets the specified value to the {@code countSuggestedBindings} field of the specified {@code struct}. */
     public static void ncountSuggestedBindings(long struct, int value) { memPutInt(struct + XrInteractionProfileSuggestedBinding.COUNTSUGGESTEDBINDINGS, value); }
     /** Unsafe version of {@link #suggestedBindings(XrActionSuggestedBinding.Buffer) suggestedBindings}. */
-    public static void nsuggestedBindings(long struct, XrActionSuggestedBinding.Buffer value) { memPutAddress(struct + XrInteractionProfileSuggestedBinding.SUGGESTEDBINDINGS, value.address()); ncountSuggestedBindings(struct, value.remaining()); }
+    public static void nsuggestedBindings(long struct, XrActionSuggestedBinding.Buffer value) {
+        memPutAddress(struct + XrInteractionProfileSuggestedBinding.SUGGESTEDBINDINGS, value.address());
+        ncountSuggestedBindings(struct, value.remaining());
+    }
 
     /**
      * Validates pointer members that should not be {@code NULL}.
@@ -279,7 +276,7 @@ public class XrInteractionProfileSuggestedBinding extends Struct<XrInteractionPr
      */
     public static void validate(long struct) {
         int countSuggestedBindings = ncountSuggestedBindings(struct);
-        long suggestedBindings = memGetAddress(struct + XrInteractionProfileSuggestedBinding.SUGGESTEDBINDINGS);
+        var suggestedBindings = memGetAddress(struct + XrInteractionProfileSuggestedBinding.SUGGESTEDBINDINGS);
         check(suggestedBindings);
         validate(suggestedBindings, countSuggestedBindings, XrActionSuggestedBinding.SIZEOF, XrActionSuggestedBinding::validate);
     }
@@ -328,20 +325,15 @@ public class XrInteractionProfileSuggestedBinding extends Struct<XrInteractionPr
         }
 
         /** @return the value of the {@code type} field. */
-        @NativeType("XrStructureType")
-        public int type() { return XrInteractionProfileSuggestedBinding.ntype(address()); }
+        public @NativeType("XrStructureType") int type() { return XrInteractionProfileSuggestedBinding.ntype(address()); }
         /** @return the value of the {@code next} field. */
-        @NativeType("void const *")
-        public long next() { return XrInteractionProfileSuggestedBinding.nnext(address()); }
+        public @NativeType("void const *") long next() { return XrInteractionProfileSuggestedBinding.nnext(address()); }
         /** @return the value of the {@code interactionProfile} field. */
-        @NativeType("XrPath")
-        public long interactionProfile() { return XrInteractionProfileSuggestedBinding.ninteractionProfile(address()); }
+        public @NativeType("XrPath") long interactionProfile() { return XrInteractionProfileSuggestedBinding.ninteractionProfile(address()); }
         /** @return the value of the {@code countSuggestedBindings} field. */
-        @NativeType("uint32_t")
-        public int countSuggestedBindings() { return XrInteractionProfileSuggestedBinding.ncountSuggestedBindings(address()); }
+        public @NativeType("uint32_t") int countSuggestedBindings() { return XrInteractionProfileSuggestedBinding.ncountSuggestedBindings(address()); }
         /** @return a {@link XrActionSuggestedBinding.Buffer} view of the struct array pointed to by the {@code suggestedBindings} field. */
-        @NativeType("XrActionSuggestedBinding const *")
-        public XrActionSuggestedBinding.Buffer suggestedBindings() { return XrInteractionProfileSuggestedBinding.nsuggestedBindings(address()); }
+        public @NativeType("XrActionSuggestedBinding const *") XrActionSuggestedBinding.Buffer suggestedBindings() { return XrInteractionProfileSuggestedBinding.nsuggestedBindings(address()); }
 
         /** Sets the specified value to the {@code type} field. */
         public XrInteractionProfileSuggestedBinding.Buffer type(@NativeType("XrStructureType") int value) { XrInteractionProfileSuggestedBinding.ntype(address(), value); return this; }

@@ -13,7 +13,6 @@ import org.lwjgl.*;
 import org.lwjgl.system.*;
 
 import static org.lwjgl.system.MemoryUtil.*;
-import static org.lwjgl.system.MemoryStack.*;
 
 /**
  * <pre><code>
@@ -44,7 +43,7 @@ public class VkDisplayPresentInfoKHR extends Struct<VkDisplayPresentInfoKHR> imp
     static {
         VkRect2D.createSafe(NULL);
 
-        Layout layout = __struct(
+        var layout = __struct(
             __member(4),
             __member(POINTER_SIZE),
             __member(VkRect2D.SIZEOF, VkRect2D.ALIGNOF),
@@ -78,25 +77,23 @@ public class VkDisplayPresentInfoKHR extends Struct<VkDisplayPresentInfoKHR> imp
      * <p>The created instance holds a strong reference to the container object.</p>
      */
     public VkDisplayPresentInfoKHR(ByteBuffer container) {
-        super(memAddress(container), __checkContainer(container, SIZEOF));
+        __checkContainer(container, SIZEOF);
+        super(memAddress(container), container);
     }
 
     @Override
     public int sizeof() { return SIZEOF; }
 
     /** @return the value of the {@code sType} field. */
-    @NativeType("VkStructureType")
-    public int sType() { return nsType(address()); }
+    public @NativeType("VkStructureType") int sType() { return nsType(address()); }
     /** @return the value of the {@code pNext} field. */
-    @NativeType("void const *")
-    public long pNext() { return npNext(address()); }
+    public @NativeType("void const *") long pNext() { return npNext(address()); }
     /** @return a {@link VkRect2D} view of the {@code srcRect} field. */
     public VkRect2D srcRect() { return nsrcRect(address()); }
     /** @return a {@link VkRect2D} view of the {@code dstRect} field. */
     public VkRect2D dstRect() { return ndstRect(address()); }
     /** @return the value of the {@code persistent} field. */
-    @NativeType("VkBool32")
-    public boolean persistent() { return npersistent(address()) != 0; }
+    public @NativeType("VkBool32") boolean persistent() { return npersistent(address()) != 0; }
 
     /** Sets the specified value to the {@code sType} field. */
     public VkDisplayPresentInfoKHR sType(@NativeType("VkStructureType") int value) { nsType(address(), value); return this; }
@@ -128,7 +125,6 @@ public class VkDisplayPresentInfoKHR extends Struct<VkDisplayPresentInfoKHR> imp
         srcRect(srcRect);
         dstRect(dstRect);
         persistent(persistent);
-
         return this;
     }
 
@@ -158,7 +154,7 @@ public class VkDisplayPresentInfoKHR extends Struct<VkDisplayPresentInfoKHR> imp
 
     /** Returns a new {@code VkDisplayPresentInfoKHR} instance allocated with {@link BufferUtils}. */
     public static VkDisplayPresentInfoKHR create() {
-        ByteBuffer container = BufferUtils.createByteBuffer(SIZEOF);
+        var container = BufferUtils.createByteBuffer(SIZEOF);
         return new VkDisplayPresentInfoKHR(memAddress(container), container);
     }
 
@@ -196,7 +192,7 @@ public class VkDisplayPresentInfoKHR extends Struct<VkDisplayPresentInfoKHR> imp
      * @param capacity the buffer capacity
      */
     public static VkDisplayPresentInfoKHR.Buffer create(int capacity) {
-        ByteBuffer container = __create(capacity, SIZEOF);
+        var container = __create(capacity, SIZEOF);
         return new Buffer(memAddress(container), container, -1, 0, capacity, capacity);
     }
 
@@ -255,15 +251,15 @@ public class VkDisplayPresentInfoKHR extends Struct<VkDisplayPresentInfoKHR> imp
 
     // -----------------------------------
 
-    /** Unsafe version of {@link #sType}. */
+    /** Unsafe version of {@link #sType() sType}. */
     public static int nsType(long struct) { return memGetInt(struct + VkDisplayPresentInfoKHR.STYPE); }
-    /** Unsafe version of {@link #pNext}. */
+    /** Unsafe version of {@link #pNext() pNext}. */
     public static long npNext(long struct) { return memGetAddress(struct + VkDisplayPresentInfoKHR.PNEXT); }
-    /** Unsafe version of {@link #srcRect}. */
+    /** Unsafe version of {@link #srcRect() srcRect}. */
     public static VkRect2D nsrcRect(long struct) { return VkRect2D.create(struct + VkDisplayPresentInfoKHR.SRCRECT); }
-    /** Unsafe version of {@link #dstRect}. */
+    /** Unsafe version of {@link #dstRect() dstRect}. */
     public static VkRect2D ndstRect(long struct) { return VkRect2D.create(struct + VkDisplayPresentInfoKHR.DSTRECT); }
-    /** Unsafe version of {@link #persistent}. */
+    /** Unsafe version of {@link #persistent() persistent}. */
     public static int npersistent(long struct) { return memGetInt(struct + VkDisplayPresentInfoKHR.PERSISTENT); }
 
     /** Unsafe version of {@link #sType(int) sType}. */
@@ -321,18 +317,15 @@ public class VkDisplayPresentInfoKHR extends Struct<VkDisplayPresentInfoKHR> imp
         }
 
         /** @return the value of the {@code sType} field. */
-        @NativeType("VkStructureType")
-        public int sType() { return VkDisplayPresentInfoKHR.nsType(address()); }
+        public @NativeType("VkStructureType") int sType() { return VkDisplayPresentInfoKHR.nsType(address()); }
         /** @return the value of the {@code pNext} field. */
-        @NativeType("void const *")
-        public long pNext() { return VkDisplayPresentInfoKHR.npNext(address()); }
+        public @NativeType("void const *") long pNext() { return VkDisplayPresentInfoKHR.npNext(address()); }
         /** @return a {@link VkRect2D} view of the {@code srcRect} field. */
         public VkRect2D srcRect() { return VkDisplayPresentInfoKHR.nsrcRect(address()); }
         /** @return a {@link VkRect2D} view of the {@code dstRect} field. */
         public VkRect2D dstRect() { return VkDisplayPresentInfoKHR.ndstRect(address()); }
         /** @return the value of the {@code persistent} field. */
-        @NativeType("VkBool32")
-        public boolean persistent() { return VkDisplayPresentInfoKHR.npersistent(address()) != 0; }
+        public @NativeType("VkBool32") boolean persistent() { return VkDisplayPresentInfoKHR.npersistent(address()) != 0; }
 
         /** Sets the specified value to the {@code sType} field. */
         public VkDisplayPresentInfoKHR.Buffer sType(@NativeType("VkStructureType") int value) { VkDisplayPresentInfoKHR.nsType(address(), value); return this; }

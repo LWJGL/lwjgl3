@@ -13,7 +13,6 @@ import org.lwjgl.*;
 import org.lwjgl.system.*;
 
 import static org.lwjgl.system.MemoryUtil.*;
-import static org.lwjgl.system.MemoryStack.*;
 
 /**
  * <pre>{@code
@@ -65,7 +64,6 @@ public class VkPhysicalDeviceDepthStencilResolvePropertiesKHR extends VkPhysical
     ) {
         sType(sType);
         pNext(pNext);
-
         return this;
     }
 
@@ -95,7 +93,7 @@ public class VkPhysicalDeviceDepthStencilResolvePropertiesKHR extends VkPhysical
 
     /** Returns a new {@code VkPhysicalDeviceDepthStencilResolvePropertiesKHR} instance allocated with {@link BufferUtils}. */
     public static VkPhysicalDeviceDepthStencilResolvePropertiesKHR create() {
-        ByteBuffer container = BufferUtils.createByteBuffer(SIZEOF);
+        var container = BufferUtils.createByteBuffer(SIZEOF);
         return new VkPhysicalDeviceDepthStencilResolvePropertiesKHR(memAddress(container), container);
     }
 
@@ -133,7 +131,7 @@ public class VkPhysicalDeviceDepthStencilResolvePropertiesKHR extends VkPhysical
      * @param capacity the buffer capacity
      */
     public static VkPhysicalDeviceDepthStencilResolvePropertiesKHR.Buffer create(int capacity) {
-        ByteBuffer container = __create(capacity, SIZEOF);
+        var container = __create(capacity, SIZEOF);
         return new Buffer(memAddress(container), container, -1, 0, capacity, capacity);
     }
 

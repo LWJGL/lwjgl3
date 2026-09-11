@@ -14,7 +14,6 @@ import org.lwjgl.system.*;
 
 import static org.lwjgl.system.Checks.*;
 import static org.lwjgl.system.MemoryUtil.*;
-import static org.lwjgl.system.MemoryStack.*;
 
 /**
  * <pre><code>
@@ -41,7 +40,7 @@ public class VkCoarseSampleOrderCustomNV extends Struct<VkCoarseSampleOrderCusto
         PSAMPLELOCATIONS;
 
     static {
-        Layout layout = __struct(
+        var layout = __struct(
             __member(4),
             __member(4),
             __member(4),
@@ -73,24 +72,21 @@ public class VkCoarseSampleOrderCustomNV extends Struct<VkCoarseSampleOrderCusto
      * <p>The created instance holds a strong reference to the container object.</p>
      */
     public VkCoarseSampleOrderCustomNV(ByteBuffer container) {
-        super(memAddress(container), __checkContainer(container, SIZEOF));
+        __checkContainer(container, SIZEOF);
+        super(memAddress(container), container);
     }
 
     @Override
     public int sizeof() { return SIZEOF; }
 
     /** @return the value of the {@code shadingRate} field. */
-    @NativeType("VkShadingRatePaletteEntryNV")
-    public int shadingRate() { return nshadingRate(address()); }
+    public @NativeType("VkShadingRatePaletteEntryNV") int shadingRate() { return nshadingRate(address()); }
     /** @return the value of the {@code sampleCount} field. */
-    @NativeType("uint32_t")
-    public int sampleCount() { return nsampleCount(address()); }
+    public @NativeType("uint32_t") int sampleCount() { return nsampleCount(address()); }
     /** @return the value of the {@code sampleLocationCount} field. */
-    @NativeType("uint32_t")
-    public int sampleLocationCount() { return nsampleLocationCount(address()); }
+    public @NativeType("uint32_t") int sampleLocationCount() { return nsampleLocationCount(address()); }
     /** @return a {@link VkCoarseSampleLocationNV.Buffer} view of the struct array pointed to by the {@code pSampleLocations} field. */
-    @NativeType("VkCoarseSampleLocationNV const *")
-    public VkCoarseSampleLocationNV.Buffer pSampleLocations() { return npSampleLocations(address()); }
+    public @NativeType("VkCoarseSampleLocationNV const *") VkCoarseSampleLocationNV.Buffer pSampleLocations() { return npSampleLocations(address()); }
 
     /** Sets the specified value to the {@code shadingRate} field. */
     public VkCoarseSampleOrderCustomNV shadingRate(@NativeType("VkShadingRatePaletteEntryNV") int value) { nshadingRate(address(), value); return this; }
@@ -108,7 +104,6 @@ public class VkCoarseSampleOrderCustomNV extends Struct<VkCoarseSampleOrderCusto
         shadingRate(shadingRate);
         sampleCount(sampleCount);
         pSampleLocations(pSampleLocations);
-
         return this;
     }
 
@@ -138,7 +133,7 @@ public class VkCoarseSampleOrderCustomNV extends Struct<VkCoarseSampleOrderCusto
 
     /** Returns a new {@code VkCoarseSampleOrderCustomNV} instance allocated with {@link BufferUtils}. */
     public static VkCoarseSampleOrderCustomNV create() {
-        ByteBuffer container = BufferUtils.createByteBuffer(SIZEOF);
+        var container = BufferUtils.createByteBuffer(SIZEOF);
         return new VkCoarseSampleOrderCustomNV(memAddress(container), container);
     }
 
@@ -176,7 +171,7 @@ public class VkCoarseSampleOrderCustomNV extends Struct<VkCoarseSampleOrderCusto
      * @param capacity the buffer capacity
      */
     public static VkCoarseSampleOrderCustomNV.Buffer create(int capacity) {
-        ByteBuffer container = __create(capacity, SIZEOF);
+        var container = __create(capacity, SIZEOF);
         return new Buffer(memAddress(container), container, -1, 0, capacity, capacity);
     }
 
@@ -235,13 +230,13 @@ public class VkCoarseSampleOrderCustomNV extends Struct<VkCoarseSampleOrderCusto
 
     // -----------------------------------
 
-    /** Unsafe version of {@link #shadingRate}. */
+    /** Unsafe version of {@link #shadingRate() shadingRate}. */
     public static int nshadingRate(long struct) { return memGetInt(struct + VkCoarseSampleOrderCustomNV.SHADINGRATE); }
-    /** Unsafe version of {@link #sampleCount}. */
+    /** Unsafe version of {@link #sampleCount() sampleCount}. */
     public static int nsampleCount(long struct) { return memGetInt(struct + VkCoarseSampleOrderCustomNV.SAMPLECOUNT); }
-    /** Unsafe version of {@link #sampleLocationCount}. */
+    /** Unsafe version of {@link #sampleLocationCount() sampleLocationCount}. */
     public static int nsampleLocationCount(long struct) { return memGetInt(struct + VkCoarseSampleOrderCustomNV.SAMPLELOCATIONCOUNT); }
-    /** Unsafe version of {@link #pSampleLocations}. */
+    /** Unsafe version of {@link #pSampleLocations() pSampleLocations}. */
     public static VkCoarseSampleLocationNV.Buffer npSampleLocations(long struct) { return VkCoarseSampleLocationNV.create(memGetAddress(struct + VkCoarseSampleOrderCustomNV.PSAMPLELOCATIONS), nsampleLocationCount(struct)); }
 
     /** Unsafe version of {@link #shadingRate(int) shadingRate}. */
@@ -251,7 +246,10 @@ public class VkCoarseSampleOrderCustomNV extends Struct<VkCoarseSampleOrderCusto
     /** Sets the specified value to the {@code sampleLocationCount} field of the specified {@code struct}. */
     public static void nsampleLocationCount(long struct, int value) { memPutInt(struct + VkCoarseSampleOrderCustomNV.SAMPLELOCATIONCOUNT, value); }
     /** Unsafe version of {@link #pSampleLocations(VkCoarseSampleLocationNV.Buffer) pSampleLocations}. */
-    public static void npSampleLocations(long struct, VkCoarseSampleLocationNV.Buffer value) { memPutAddress(struct + VkCoarseSampleOrderCustomNV.PSAMPLELOCATIONS, value.address()); nsampleLocationCount(struct, value.remaining()); }
+    public static void npSampleLocations(long struct, VkCoarseSampleLocationNV.Buffer value) {
+        memPutAddress(struct + VkCoarseSampleOrderCustomNV.PSAMPLELOCATIONS, value.address());
+        nsampleLocationCount(struct, value.remaining());
+    }
 
     /**
      * Validates pointer members that should not be {@code NULL}.
@@ -306,17 +304,13 @@ public class VkCoarseSampleOrderCustomNV extends Struct<VkCoarseSampleOrderCusto
         }
 
         /** @return the value of the {@code shadingRate} field. */
-        @NativeType("VkShadingRatePaletteEntryNV")
-        public int shadingRate() { return VkCoarseSampleOrderCustomNV.nshadingRate(address()); }
+        public @NativeType("VkShadingRatePaletteEntryNV") int shadingRate() { return VkCoarseSampleOrderCustomNV.nshadingRate(address()); }
         /** @return the value of the {@code sampleCount} field. */
-        @NativeType("uint32_t")
-        public int sampleCount() { return VkCoarseSampleOrderCustomNV.nsampleCount(address()); }
+        public @NativeType("uint32_t") int sampleCount() { return VkCoarseSampleOrderCustomNV.nsampleCount(address()); }
         /** @return the value of the {@code sampleLocationCount} field. */
-        @NativeType("uint32_t")
-        public int sampleLocationCount() { return VkCoarseSampleOrderCustomNV.nsampleLocationCount(address()); }
+        public @NativeType("uint32_t") int sampleLocationCount() { return VkCoarseSampleOrderCustomNV.nsampleLocationCount(address()); }
         /** @return a {@link VkCoarseSampleLocationNV.Buffer} view of the struct array pointed to by the {@code pSampleLocations} field. */
-        @NativeType("VkCoarseSampleLocationNV const *")
-        public VkCoarseSampleLocationNV.Buffer pSampleLocations() { return VkCoarseSampleOrderCustomNV.npSampleLocations(address()); }
+        public @NativeType("VkCoarseSampleLocationNV const *") VkCoarseSampleLocationNV.Buffer pSampleLocations() { return VkCoarseSampleOrderCustomNV.npSampleLocations(address()); }
 
         /** Sets the specified value to the {@code shadingRate} field. */
         public VkCoarseSampleOrderCustomNV.Buffer shadingRate(@NativeType("VkShadingRatePaletteEntryNV") int value) { VkCoarseSampleOrderCustomNV.nshadingRate(address(), value); return this; }

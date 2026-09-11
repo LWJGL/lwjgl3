@@ -13,7 +13,6 @@ import org.lwjgl.*;
 import org.lwjgl.system.*;
 
 import static org.lwjgl.system.MemoryUtil.*;
-import static org.lwjgl.system.MemoryStack.*;
 
 /**
  * <pre><code>
@@ -42,7 +41,7 @@ public class VkPipelineBinaryCreateInfoKHR extends Struct<VkPipelineBinaryCreate
         PPIPELINECREATEINFO;
 
     static {
-        Layout layout = __struct(
+        var layout = __struct(
             __member(4),
             __member(POINTER_SIZE),
             __member(POINTER_SIZE),
@@ -76,27 +75,23 @@ public class VkPipelineBinaryCreateInfoKHR extends Struct<VkPipelineBinaryCreate
      * <p>The created instance holds a strong reference to the container object.</p>
      */
     public VkPipelineBinaryCreateInfoKHR(ByteBuffer container) {
-        super(memAddress(container), __checkContainer(container, SIZEOF));
+        __checkContainer(container, SIZEOF);
+        super(memAddress(container), container);
     }
 
     @Override
     public int sizeof() { return SIZEOF; }
 
     /** @return the value of the {@code sType} field. */
-    @NativeType("VkStructureType")
-    public int sType() { return nsType(address()); }
+    public @NativeType("VkStructureType") int sType() { return nsType(address()); }
     /** @return the value of the {@code pNext} field. */
-    @NativeType("void const *")
-    public long pNext() { return npNext(address()); }
+    public @NativeType("void const *") long pNext() { return npNext(address()); }
     /** @return a {@link VkPipelineBinaryKeysAndDataKHR} view of the struct pointed to by the {@code pKeysAndDataInfo} field. */
-    @NativeType("VkPipelineBinaryKeysAndDataKHR const *")
-    public @Nullable VkPipelineBinaryKeysAndDataKHR pKeysAndDataInfo() { return npKeysAndDataInfo(address()); }
+    public @Nullable @NativeType("VkPipelineBinaryKeysAndDataKHR const *") VkPipelineBinaryKeysAndDataKHR pKeysAndDataInfo() { return npKeysAndDataInfo(address()); }
     /** @return the value of the {@code pipeline} field. */
-    @NativeType("VkPipeline")
-    public long pipeline() { return npipeline(address()); }
+    public @NativeType("VkPipeline") long pipeline() { return npipeline(address()); }
     /** @return a {@link VkPipelineCreateInfoKHR} view of the struct pointed to by the {@code pPipelineCreateInfo} field. */
-    @NativeType("VkPipelineCreateInfoKHR const *")
-    public @Nullable VkPipelineCreateInfoKHR pPipelineCreateInfo() { return npPipelineCreateInfo(address()); }
+    public @Nullable @NativeType("VkPipelineCreateInfoKHR const *") VkPipelineCreateInfoKHR pPipelineCreateInfo() { return npPipelineCreateInfo(address()); }
 
     /** Sets the specified value to the {@code sType} field. */
     public VkPipelineBinaryCreateInfoKHR sType(@NativeType("VkStructureType") int value) { nsType(address(), value); return this; }
@@ -124,7 +119,6 @@ public class VkPipelineBinaryCreateInfoKHR extends Struct<VkPipelineBinaryCreate
         pKeysAndDataInfo(pKeysAndDataInfo);
         pipeline(pipeline);
         pPipelineCreateInfo(pPipelineCreateInfo);
-
         return this;
     }
 
@@ -154,7 +148,7 @@ public class VkPipelineBinaryCreateInfoKHR extends Struct<VkPipelineBinaryCreate
 
     /** Returns a new {@code VkPipelineBinaryCreateInfoKHR} instance allocated with {@link BufferUtils}. */
     public static VkPipelineBinaryCreateInfoKHR create() {
-        ByteBuffer container = BufferUtils.createByteBuffer(SIZEOF);
+        var container = BufferUtils.createByteBuffer(SIZEOF);
         return new VkPipelineBinaryCreateInfoKHR(memAddress(container), container);
     }
 
@@ -192,7 +186,7 @@ public class VkPipelineBinaryCreateInfoKHR extends Struct<VkPipelineBinaryCreate
      * @param capacity the buffer capacity
      */
     public static VkPipelineBinaryCreateInfoKHR.Buffer create(int capacity) {
-        ByteBuffer container = __create(capacity, SIZEOF);
+        var container = __create(capacity, SIZEOF);
         return new Buffer(memAddress(container), container, -1, 0, capacity, capacity);
     }
 
@@ -251,15 +245,15 @@ public class VkPipelineBinaryCreateInfoKHR extends Struct<VkPipelineBinaryCreate
 
     // -----------------------------------
 
-    /** Unsafe version of {@link #sType}. */
+    /** Unsafe version of {@link #sType() sType}. */
     public static int nsType(long struct) { return memGetInt(struct + VkPipelineBinaryCreateInfoKHR.STYPE); }
-    /** Unsafe version of {@link #pNext}. */
+    /** Unsafe version of {@link #pNext() pNext}. */
     public static long npNext(long struct) { return memGetAddress(struct + VkPipelineBinaryCreateInfoKHR.PNEXT); }
-    /** Unsafe version of {@link #pKeysAndDataInfo}. */
+    /** Unsafe version of {@link #pKeysAndDataInfo() pKeysAndDataInfo}. */
     public static @Nullable VkPipelineBinaryKeysAndDataKHR npKeysAndDataInfo(long struct) { return VkPipelineBinaryKeysAndDataKHR.createSafe(memGetAddress(struct + VkPipelineBinaryCreateInfoKHR.PKEYSANDDATAINFO)); }
-    /** Unsafe version of {@link #pipeline}. */
+    /** Unsafe version of {@link #pipeline() pipeline}. */
     public static long npipeline(long struct) { return memGetLong(struct + VkPipelineBinaryCreateInfoKHR.PIPELINE); }
-    /** Unsafe version of {@link #pPipelineCreateInfo}. */
+    /** Unsafe version of {@link #pPipelineCreateInfo() pPipelineCreateInfo}. */
     public static @Nullable VkPipelineCreateInfoKHR npPipelineCreateInfo(long struct) { return VkPipelineCreateInfoKHR.createSafe(memGetAddress(struct + VkPipelineBinaryCreateInfoKHR.PPIPELINECREATEINFO)); }
 
     /** Unsafe version of {@link #sType(int) sType}. */
@@ -279,7 +273,7 @@ public class VkPipelineBinaryCreateInfoKHR extends Struct<VkPipelineBinaryCreate
      * @param struct the struct to validate
      */
     public static void validate(long struct) {
-        long pKeysAndDataInfo = memGetAddress(struct + VkPipelineBinaryCreateInfoKHR.PKEYSANDDATAINFO);
+        var pKeysAndDataInfo = memGetAddress(struct + VkPipelineBinaryCreateInfoKHR.PKEYSANDDATAINFO);
         if (pKeysAndDataInfo != NULL) {
             VkPipelineBinaryKeysAndDataKHR.validate(pKeysAndDataInfo);
         }
@@ -329,20 +323,15 @@ public class VkPipelineBinaryCreateInfoKHR extends Struct<VkPipelineBinaryCreate
         }
 
         /** @return the value of the {@code sType} field. */
-        @NativeType("VkStructureType")
-        public int sType() { return VkPipelineBinaryCreateInfoKHR.nsType(address()); }
+        public @NativeType("VkStructureType") int sType() { return VkPipelineBinaryCreateInfoKHR.nsType(address()); }
         /** @return the value of the {@code pNext} field. */
-        @NativeType("void const *")
-        public long pNext() { return VkPipelineBinaryCreateInfoKHR.npNext(address()); }
+        public @NativeType("void const *") long pNext() { return VkPipelineBinaryCreateInfoKHR.npNext(address()); }
         /** @return a {@link VkPipelineBinaryKeysAndDataKHR} view of the struct pointed to by the {@code pKeysAndDataInfo} field. */
-        @NativeType("VkPipelineBinaryKeysAndDataKHR const *")
-        public @Nullable VkPipelineBinaryKeysAndDataKHR pKeysAndDataInfo() { return VkPipelineBinaryCreateInfoKHR.npKeysAndDataInfo(address()); }
+        public @Nullable @NativeType("VkPipelineBinaryKeysAndDataKHR const *") VkPipelineBinaryKeysAndDataKHR pKeysAndDataInfo() { return VkPipelineBinaryCreateInfoKHR.npKeysAndDataInfo(address()); }
         /** @return the value of the {@code pipeline} field. */
-        @NativeType("VkPipeline")
-        public long pipeline() { return VkPipelineBinaryCreateInfoKHR.npipeline(address()); }
+        public @NativeType("VkPipeline") long pipeline() { return VkPipelineBinaryCreateInfoKHR.npipeline(address()); }
         /** @return a {@link VkPipelineCreateInfoKHR} view of the struct pointed to by the {@code pPipelineCreateInfo} field. */
-        @NativeType("VkPipelineCreateInfoKHR const *")
-        public @Nullable VkPipelineCreateInfoKHR pPipelineCreateInfo() { return VkPipelineBinaryCreateInfoKHR.npPipelineCreateInfo(address()); }
+        public @Nullable @NativeType("VkPipelineCreateInfoKHR const *") VkPipelineCreateInfoKHR pPipelineCreateInfo() { return VkPipelineBinaryCreateInfoKHR.npPipelineCreateInfo(address()); }
 
         /** Sets the specified value to the {@code sType} field. */
         public VkPipelineBinaryCreateInfoKHR.Buffer sType(@NativeType("VkStructureType") int value) { VkPipelineBinaryCreateInfoKHR.nsType(address(), value); return this; }

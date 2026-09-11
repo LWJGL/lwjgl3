@@ -5,17 +5,26 @@
  */
 package org.lwjgl.openxr;
 
+import java.lang.foreign.*;
 import java.nio.*;
 
 import org.lwjgl.*;
-
 import org.lwjgl.system.*;
+import org.lwjgl.system.ffm.*;
 
 import static org.lwjgl.system.Checks.*;
-import static org.lwjgl.system.JNI.*;
 import static org.lwjgl.system.MemoryUtil.*;
+import static org.lwjgl.system.ffm.FFM.*;
 
 public class EXTSpatialAnchor {
+
+    public static final Binding $ = ffmGenerate(Binding.class, XR.LIBRARY_CONFIG);
+
+    @FFMFunctionAddress
+    @FFMPrefix("xr")
+    public interface Binding {
+        int CreateSpatialAnchorEXT(MemorySegment __functionAddress, @FFMPointer long spatialContext, @FFMPointer long createInfo, @FFMPointer long anchorEntityId, @FFMPointer long anchorEntity);
+    }
 
     public static final int XR_EXT_spatial_anchor_SPEC_VERSION = 1;
 
@@ -38,17 +47,15 @@ public class EXTSpatialAnchor {
 
     /** {@code XrResult xrCreateSpatialAnchorEXT(XrSpatialContextEXT spatialContext, XrSpatialAnchorCreateInfoEXT const * createInfo, XrSpatialEntityIdEXT * anchorEntityId, XrSpatialEntityEXT * anchorEntity)} */
     public static int nxrCreateSpatialAnchorEXT(XrSpatialContextEXT spatialContext, long createInfo, long anchorEntityId, long anchorEntity) {
-        long __functionAddress = spatialContext.getCapabilities().xrCreateSpatialAnchorEXT;
+        var __functionAddress = spatialContext.capabilities().xrCreateSpatialAnchorEXT;
         if (CHECKS) {
-            check(__functionAddress);
             XrSpatialAnchorCreateInfoEXT.validate(createInfo);
         }
-        return callPPPPI(spatialContext.address(), createInfo, anchorEntityId, anchorEntity, __functionAddress);
+        return $.CreateSpatialAnchorEXT(__functionAddress, spatialContext.address(), createInfo, anchorEntityId, anchorEntity);
     }
 
     /** {@code XrResult xrCreateSpatialAnchorEXT(XrSpatialContextEXT spatialContext, XrSpatialAnchorCreateInfoEXT const * createInfo, XrSpatialEntityIdEXT * anchorEntityId, XrSpatialEntityEXT * anchorEntity)} */
-    @NativeType("XrResult")
-    public static int xrCreateSpatialAnchorEXT(XrSpatialContextEXT spatialContext, @NativeType("XrSpatialAnchorCreateInfoEXT const *") XrSpatialAnchorCreateInfoEXT createInfo, @NativeType("XrSpatialEntityIdEXT *") LongBuffer anchorEntityId, @NativeType("XrSpatialEntityEXT *") PointerBuffer anchorEntity) {
+    public static @NativeType("XrResult") int xrCreateSpatialAnchorEXT(XrSpatialContextEXT spatialContext, @NativeType("XrSpatialAnchorCreateInfoEXT const *") XrSpatialAnchorCreateInfoEXT createInfo, @NativeType("XrSpatialEntityIdEXT *") LongBuffer anchorEntityId, @NativeType("XrSpatialEntityEXT *") PointerBuffer anchorEntity) {
         if (CHECKS) {
             check(anchorEntityId, 1);
             check(anchorEntity, 1);

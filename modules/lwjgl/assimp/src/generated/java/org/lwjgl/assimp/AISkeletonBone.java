@@ -14,7 +14,6 @@ import org.lwjgl.system.*;
 
 import static org.lwjgl.system.Checks.*;
 import static org.lwjgl.system.MemoryUtil.*;
-import static org.lwjgl.system.MemoryStack.*;
 
 /**
  * <pre><code>
@@ -52,7 +51,7 @@ public class AISkeletonBone extends Struct<AISkeletonBone> implements NativeReso
     static {
         AIMatrix4x4.createSafe(NULL);
 
-        Layout layout = __struct(
+        var layout = __struct(
             __member(4),
             __member(POINTER_SIZE),
             __member(POINTER_SIZE),
@@ -92,7 +91,8 @@ public class AISkeletonBone extends Struct<AISkeletonBone> implements NativeReso
      * <p>The created instance holds a strong reference to the container object.</p>
      */
     public AISkeletonBone(ByteBuffer container) {
-        super(memAddress(container), __checkContainer(container, SIZEOF));
+        __checkContainer(container, SIZEOF);
+        super(memAddress(container), container);
     }
 
     @Override
@@ -101,26 +101,19 @@ public class AISkeletonBone extends Struct<AISkeletonBone> implements NativeReso
     /** @return the value of the {@code mParent} field. */
     public int mParent() { return nmParent(address()); }
     /** @return a {@link AINode} view of the struct pointed to by the {@code mArmature} field. */
-    @NativeType("struct aiNode *")
-    public @Nullable AINode mArmature() { return nmArmature(address()); }
+    public @Nullable @NativeType("struct aiNode *") AINode mArmature() { return nmArmature(address()); }
     /** @return a {@link AINode} view of the struct pointed to by the {@code mNode} field. */
-    @NativeType("struct aiNode *")
-    public @Nullable AINode mNode() { return nmNode(address()); }
+    public @Nullable @NativeType("struct aiNode *") AINode mNode() { return nmNode(address()); }
     /** @return the value of the {@code mNumnWeights} field. */
-    @NativeType("unsigned int")
-    public int mNumnWeights() { return nmNumnWeights(address()); }
+    public @NativeType("unsigned int") int mNumnWeights() { return nmNumnWeights(address()); }
     /** @return a {@link AIMesh.Buffer} view of the struct array pointed to by the {@code mMeshId} field. */
-    @NativeType("struct aiMesh *")
-    public AIMesh.Buffer mMeshId() { return nmMeshId(address()); }
+    public @NativeType("struct aiMesh *") AIMesh.Buffer mMeshId() { return nmMeshId(address()); }
     /** @return a {@link AIVertexWeight.Buffer} view of the struct array pointed to by the {@code mWeights} field. */
-    @NativeType("struct aiVertexWeight *")
-    public AIVertexWeight.Buffer mWeights() { return nmWeights(address()); }
+    public @NativeType("struct aiVertexWeight *") AIVertexWeight.Buffer mWeights() { return nmWeights(address()); }
     /** @return a {@link AIMatrix4x4} view of the {@code mOffsetMatrix} field. */
-    @NativeType("struct aiMatrix4x4")
-    public AIMatrix4x4 mOffsetMatrix() { return nmOffsetMatrix(address()); }
+    public @NativeType("struct aiMatrix4x4") AIMatrix4x4 mOffsetMatrix() { return nmOffsetMatrix(address()); }
     /** @return a {@link AIMatrix4x4} view of the {@code mLocalMatrix} field. */
-    @NativeType("struct aiMatrix4x4")
-    public AIMatrix4x4 mLocalMatrix() { return nmLocalMatrix(address()); }
+    public @NativeType("struct aiMatrix4x4") AIMatrix4x4 mLocalMatrix() { return nmLocalMatrix(address()); }
 
     /** Sets the specified value to the {@code mParent} field. */
     public AISkeletonBone mParent(int value) { nmParent(address(), value); return this; }
@@ -162,7 +155,6 @@ public class AISkeletonBone extends Struct<AISkeletonBone> implements NativeReso
         mWeights(mWeights);
         mOffsetMatrix(mOffsetMatrix);
         mLocalMatrix(mLocalMatrix);
-
         return this;
     }
 
@@ -192,7 +184,7 @@ public class AISkeletonBone extends Struct<AISkeletonBone> implements NativeReso
 
     /** Returns a new {@code AISkeletonBone} instance allocated with {@link BufferUtils}. */
     public static AISkeletonBone create() {
-        ByteBuffer container = BufferUtils.createByteBuffer(SIZEOF);
+        var container = BufferUtils.createByteBuffer(SIZEOF);
         return new AISkeletonBone(memAddress(container), container);
     }
 
@@ -230,7 +222,7 @@ public class AISkeletonBone extends Struct<AISkeletonBone> implements NativeReso
      * @param capacity the buffer capacity
      */
     public static AISkeletonBone.Buffer create(int capacity) {
-        ByteBuffer container = __create(capacity, SIZEOF);
+        var container = __create(capacity, SIZEOF);
         return new Buffer(memAddress(container), container, -1, 0, capacity, capacity);
     }
 
@@ -289,21 +281,21 @@ public class AISkeletonBone extends Struct<AISkeletonBone> implements NativeReso
 
     // -----------------------------------
 
-    /** Unsafe version of {@link #mParent}. */
+    /** Unsafe version of {@link #mParent() mParent}. */
     public static int nmParent(long struct) { return memGetInt(struct + AISkeletonBone.MPARENT); }
-    /** Unsafe version of {@link #mArmature}. */
+    /** Unsafe version of {@link #mArmature() mArmature}. */
     public static @Nullable AINode nmArmature(long struct) { return AINode.createSafe(memGetAddress(struct + AISkeletonBone.MARMATURE)); }
-    /** Unsafe version of {@link #mNode}. */
+    /** Unsafe version of {@link #mNode() mNode}. */
     public static @Nullable AINode nmNode(long struct) { return AINode.createSafe(memGetAddress(struct + AISkeletonBone.MNODE)); }
-    /** Unsafe version of {@link #mNumnWeights}. */
+    /** Unsafe version of {@link #mNumnWeights() mNumnWeights}. */
     public static int nmNumnWeights(long struct) { return memGetInt(struct + AISkeletonBone.MNUMNWEIGHTS); }
-    /** Unsafe version of {@link #mMeshId}. */
+    /** Unsafe version of {@link #mMeshId() mMeshId}. */
     public static AIMesh.Buffer nmMeshId(long struct) { return AIMesh.create(memGetAddress(struct + AISkeletonBone.MMESHID), nmNumnWeights(struct)); }
-    /** Unsafe version of {@link #mWeights}. */
+    /** Unsafe version of {@link #mWeights() mWeights}. */
     public static AIVertexWeight.Buffer nmWeights(long struct) { return AIVertexWeight.create(memGetAddress(struct + AISkeletonBone.MWEIGHTS), nmNumnWeights(struct)); }
-    /** Unsafe version of {@link #mOffsetMatrix}. */
+    /** Unsafe version of {@link #mOffsetMatrix() mOffsetMatrix}. */
     public static AIMatrix4x4 nmOffsetMatrix(long struct) { return AIMatrix4x4.create(struct + AISkeletonBone.MOFFSETMATRIX); }
-    /** Unsafe version of {@link #mLocalMatrix}. */
+    /** Unsafe version of {@link #mLocalMatrix() mLocalMatrix}. */
     public static AIMatrix4x4 nmLocalMatrix(long struct) { return AIMatrix4x4.create(struct + AISkeletonBone.MLOCALMATRIX); }
 
     /** Unsafe version of {@link #mParent(int) mParent}. */
@@ -329,16 +321,16 @@ public class AISkeletonBone extends Struct<AISkeletonBone> implements NativeReso
      * @param struct the struct to validate
      */
     public static void validate(long struct) {
-        long mArmature = memGetAddress(struct + AISkeletonBone.MARMATURE);
+        var mArmature = memGetAddress(struct + AISkeletonBone.MARMATURE);
         if (mArmature != NULL) {
             AINode.validate(mArmature);
         }
-        long mNode = memGetAddress(struct + AISkeletonBone.MNODE);
+        var mNode = memGetAddress(struct + AISkeletonBone.MNODE);
         if (mNode != NULL) {
             AINode.validate(mNode);
         }
         int mNumnWeights = nmNumnWeights(struct);
-        long mMeshId = memGetAddress(struct + AISkeletonBone.MMESHID);
+        var mMeshId = memGetAddress(struct + AISkeletonBone.MMESHID);
         check(mMeshId);
         validate(mMeshId, mNumnWeights, AIMesh.SIZEOF, AIMesh::validate);
         check(memGetAddress(struct + AISkeletonBone.MWEIGHTS));
@@ -390,26 +382,19 @@ public class AISkeletonBone extends Struct<AISkeletonBone> implements NativeReso
         /** @return the value of the {@code mParent} field. */
         public int mParent() { return AISkeletonBone.nmParent(address()); }
         /** @return a {@link AINode} view of the struct pointed to by the {@code mArmature} field. */
-        @NativeType("struct aiNode *")
-        public @Nullable AINode mArmature() { return AISkeletonBone.nmArmature(address()); }
+        public @Nullable @NativeType("struct aiNode *") AINode mArmature() { return AISkeletonBone.nmArmature(address()); }
         /** @return a {@link AINode} view of the struct pointed to by the {@code mNode} field. */
-        @NativeType("struct aiNode *")
-        public @Nullable AINode mNode() { return AISkeletonBone.nmNode(address()); }
+        public @Nullable @NativeType("struct aiNode *") AINode mNode() { return AISkeletonBone.nmNode(address()); }
         /** @return the value of the {@code mNumnWeights} field. */
-        @NativeType("unsigned int")
-        public int mNumnWeights() { return AISkeletonBone.nmNumnWeights(address()); }
+        public @NativeType("unsigned int") int mNumnWeights() { return AISkeletonBone.nmNumnWeights(address()); }
         /** @return a {@link AIMesh.Buffer} view of the struct array pointed to by the {@code mMeshId} field. */
-        @NativeType("struct aiMesh *")
-        public AIMesh.Buffer mMeshId() { return AISkeletonBone.nmMeshId(address()); }
+        public @NativeType("struct aiMesh *") AIMesh.Buffer mMeshId() { return AISkeletonBone.nmMeshId(address()); }
         /** @return a {@link AIVertexWeight.Buffer} view of the struct array pointed to by the {@code mWeights} field. */
-        @NativeType("struct aiVertexWeight *")
-        public AIVertexWeight.Buffer mWeights() { return AISkeletonBone.nmWeights(address()); }
+        public @NativeType("struct aiVertexWeight *") AIVertexWeight.Buffer mWeights() { return AISkeletonBone.nmWeights(address()); }
         /** @return a {@link AIMatrix4x4} view of the {@code mOffsetMatrix} field. */
-        @NativeType("struct aiMatrix4x4")
-        public AIMatrix4x4 mOffsetMatrix() { return AISkeletonBone.nmOffsetMatrix(address()); }
+        public @NativeType("struct aiMatrix4x4") AIMatrix4x4 mOffsetMatrix() { return AISkeletonBone.nmOffsetMatrix(address()); }
         /** @return a {@link AIMatrix4x4} view of the {@code mLocalMatrix} field. */
-        @NativeType("struct aiMatrix4x4")
-        public AIMatrix4x4 mLocalMatrix() { return AISkeletonBone.nmLocalMatrix(address()); }
+        public @NativeType("struct aiMatrix4x4") AIMatrix4x4 mLocalMatrix() { return AISkeletonBone.nmLocalMatrix(address()); }
 
         /** Sets the specified value to the {@code mParent} field. */
         public AISkeletonBone.Buffer mParent(int value) { AISkeletonBone.nmParent(address(), value); return this; }

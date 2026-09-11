@@ -13,7 +13,6 @@ import org.lwjgl.*;
 import org.lwjgl.system.*;
 
 import static org.lwjgl.system.MemoryUtil.*;
-import static org.lwjgl.system.MemoryStack.*;
 
 /**
  * <pre><code>
@@ -43,7 +42,7 @@ public class LLVMOpInfo1 extends Struct<LLVMOpInfo1> implements NativeResource {
     static {
         LLVMOpInfoSymbol1.createSafe(NULL);
 
-        Layout layout = __struct(
+        var layout = __struct(
             __member(LLVMOpInfoSymbol1.SIZEOF, LLVMOpInfoSymbol1.ALIGNOF),
             __member(LLVMOpInfoSymbol1.SIZEOF, LLVMOpInfoSymbol1.ALIGNOF),
             __member(8),
@@ -75,24 +74,21 @@ public class LLVMOpInfo1 extends Struct<LLVMOpInfo1> implements NativeResource {
      * <p>The created instance holds a strong reference to the container object.</p>
      */
     public LLVMOpInfo1(ByteBuffer container) {
-        super(memAddress(container), __checkContainer(container, SIZEOF));
+        __checkContainer(container, SIZEOF);
+        super(memAddress(container), container);
     }
 
     @Override
     public int sizeof() { return SIZEOF; }
 
     /** @return a {@link LLVMOpInfoSymbol1} view of the {@code AddSymbol} field. */
-    @NativeType("struct LLVMOpInfoSymbol1")
-    public LLVMOpInfoSymbol1 AddSymbol() { return nAddSymbol(address()); }
+    public @NativeType("struct LLVMOpInfoSymbol1") LLVMOpInfoSymbol1 AddSymbol() { return nAddSymbol(address()); }
     /** @return a {@link LLVMOpInfoSymbol1} view of the {@code SubtractSymbol} field. */
-    @NativeType("struct LLVMOpInfoSymbol1")
-    public LLVMOpInfoSymbol1 SubtractSymbol() { return nSubtractSymbol(address()); }
+    public @NativeType("struct LLVMOpInfoSymbol1") LLVMOpInfoSymbol1 SubtractSymbol() { return nSubtractSymbol(address()); }
     /** @return the value of the {@code Value} field. */
-    @NativeType("uint64_t")
-    public long Value() { return nValue(address()); }
+    public @NativeType("uint64_t") long Value() { return nValue(address()); }
     /** @return the value of the {@code VariantKind} field. */
-    @NativeType("uint64_t")
-    public long VariantKind() { return nVariantKind(address()); }
+    public @NativeType("uint64_t") long VariantKind() { return nVariantKind(address()); }
 
     /** Copies the specified {@link LLVMOpInfoSymbol1} to the {@code AddSymbol} field. */
     public LLVMOpInfo1 AddSymbol(@NativeType("struct LLVMOpInfoSymbol1") LLVMOpInfoSymbol1 value) { nAddSymbol(address(), value); return this; }
@@ -118,7 +114,6 @@ public class LLVMOpInfo1 extends Struct<LLVMOpInfo1> implements NativeResource {
         SubtractSymbol(SubtractSymbol);
         Value(Value);
         VariantKind(VariantKind);
-
         return this;
     }
 
@@ -148,7 +143,7 @@ public class LLVMOpInfo1 extends Struct<LLVMOpInfo1> implements NativeResource {
 
     /** Returns a new {@code LLVMOpInfo1} instance allocated with {@link BufferUtils}. */
     public static LLVMOpInfo1 create() {
-        ByteBuffer container = BufferUtils.createByteBuffer(SIZEOF);
+        var container = BufferUtils.createByteBuffer(SIZEOF);
         return new LLVMOpInfo1(memAddress(container), container);
     }
 
@@ -186,7 +181,7 @@ public class LLVMOpInfo1 extends Struct<LLVMOpInfo1> implements NativeResource {
      * @param capacity the buffer capacity
      */
     public static LLVMOpInfo1.Buffer create(int capacity) {
-        ByteBuffer container = __create(capacity, SIZEOF);
+        var container = __create(capacity, SIZEOF);
         return new Buffer(memAddress(container), container, -1, 0, capacity, capacity);
     }
 
@@ -245,13 +240,13 @@ public class LLVMOpInfo1 extends Struct<LLVMOpInfo1> implements NativeResource {
 
     // -----------------------------------
 
-    /** Unsafe version of {@link #AddSymbol}. */
+    /** Unsafe version of {@link #AddSymbol() AddSymbol}. */
     public static LLVMOpInfoSymbol1 nAddSymbol(long struct) { return LLVMOpInfoSymbol1.create(struct + LLVMOpInfo1.ADDSYMBOL); }
-    /** Unsafe version of {@link #SubtractSymbol}. */
+    /** Unsafe version of {@link #SubtractSymbol() SubtractSymbol}. */
     public static LLVMOpInfoSymbol1 nSubtractSymbol(long struct) { return LLVMOpInfoSymbol1.create(struct + LLVMOpInfo1.SUBTRACTSYMBOL); }
-    /** Unsafe version of {@link #Value}. */
+    /** Unsafe version of {@link #Value() Value}. */
     public static long nValue(long struct) { return memGetLong(struct + LLVMOpInfo1.VALUE); }
-    /** Unsafe version of {@link #VariantKind}. */
+    /** Unsafe version of {@link #VariantKind() VariantKind}. */
     public static long nVariantKind(long struct) { return memGetLong(struct + LLVMOpInfo1.VARIANTKIND); }
 
     /** Unsafe version of {@link #AddSymbol(LLVMOpInfoSymbol1) AddSymbol}. */
@@ -307,17 +302,13 @@ public class LLVMOpInfo1 extends Struct<LLVMOpInfo1> implements NativeResource {
         }
 
         /** @return a {@link LLVMOpInfoSymbol1} view of the {@code AddSymbol} field. */
-        @NativeType("struct LLVMOpInfoSymbol1")
-        public LLVMOpInfoSymbol1 AddSymbol() { return LLVMOpInfo1.nAddSymbol(address()); }
+        public @NativeType("struct LLVMOpInfoSymbol1") LLVMOpInfoSymbol1 AddSymbol() { return LLVMOpInfo1.nAddSymbol(address()); }
         /** @return a {@link LLVMOpInfoSymbol1} view of the {@code SubtractSymbol} field. */
-        @NativeType("struct LLVMOpInfoSymbol1")
-        public LLVMOpInfoSymbol1 SubtractSymbol() { return LLVMOpInfo1.nSubtractSymbol(address()); }
+        public @NativeType("struct LLVMOpInfoSymbol1") LLVMOpInfoSymbol1 SubtractSymbol() { return LLVMOpInfo1.nSubtractSymbol(address()); }
         /** @return the value of the {@code Value} field. */
-        @NativeType("uint64_t")
-        public long Value() { return LLVMOpInfo1.nValue(address()); }
+        public @NativeType("uint64_t") long Value() { return LLVMOpInfo1.nValue(address()); }
         /** @return the value of the {@code VariantKind} field. */
-        @NativeType("uint64_t")
-        public long VariantKind() { return LLVMOpInfo1.nVariantKind(address()); }
+        public @NativeType("uint64_t") long VariantKind() { return LLVMOpInfo1.nVariantKind(address()); }
 
         /** Copies the specified {@link LLVMOpInfoSymbol1} to the {@code AddSymbol} field. */
         public LLVMOpInfo1.Buffer AddSymbol(@NativeType("struct LLVMOpInfoSymbol1") LLVMOpInfoSymbol1 value) { LLVMOpInfo1.nAddSymbol(address(), value); return this; }

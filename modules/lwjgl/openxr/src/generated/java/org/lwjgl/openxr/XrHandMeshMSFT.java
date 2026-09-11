@@ -13,7 +13,6 @@ import org.lwjgl.*;
 import org.lwjgl.system.*;
 
 import static org.lwjgl.system.MemoryUtil.*;
-import static org.lwjgl.system.MemoryStack.*;
 
 /**
  * <pre><code>
@@ -49,7 +48,7 @@ public class XrHandMeshMSFT extends Struct<XrHandMeshMSFT> implements NativeReso
         XrHandMeshIndexBufferMSFT.createSafe(NULL);
         XrHandMeshVertexBufferMSFT.createSafe(NULL);
 
-        Layout layout = __struct(
+        var layout = __struct(
             __member(4),
             __member(POINTER_SIZE),
             __member(4),
@@ -87,27 +86,23 @@ public class XrHandMeshMSFT extends Struct<XrHandMeshMSFT> implements NativeReso
      * <p>The created instance holds a strong reference to the container object.</p>
      */
     public XrHandMeshMSFT(ByteBuffer container) {
-        super(memAddress(container), __checkContainer(container, SIZEOF));
+        __checkContainer(container, SIZEOF);
+        super(memAddress(container), container);
     }
 
     @Override
     public int sizeof() { return SIZEOF; }
 
     /** @return the value of the {@code type} field. */
-    @NativeType("XrStructureType")
-    public int type() { return ntype(address()); }
+    public @NativeType("XrStructureType") int type() { return ntype(address()); }
     /** @return the value of the {@code next} field. */
-    @NativeType("void *")
-    public long next() { return nnext(address()); }
+    public @NativeType("void *") long next() { return nnext(address()); }
     /** @return the value of the {@code isActive} field. */
-    @NativeType("XrBool32")
-    public boolean isActive() { return nisActive(address()) != 0; }
+    public @NativeType("XrBool32") boolean isActive() { return nisActive(address()) != 0; }
     /** @return the value of the {@code indexBufferChanged} field. */
-    @NativeType("XrBool32")
-    public boolean indexBufferChanged() { return nindexBufferChanged(address()) != 0; }
+    public @NativeType("XrBool32") boolean indexBufferChanged() { return nindexBufferChanged(address()) != 0; }
     /** @return the value of the {@code vertexBufferChanged} field. */
-    @NativeType("XrBool32")
-    public boolean vertexBufferChanged() { return nvertexBufferChanged(address()) != 0; }
+    public @NativeType("XrBool32") boolean vertexBufferChanged() { return nvertexBufferChanged(address()) != 0; }
     /** @return a {@link XrHandMeshIndexBufferMSFT} view of the {@code indexBuffer} field. */
     public XrHandMeshIndexBufferMSFT indexBuffer() { return nindexBuffer(address()); }
     /** @return a {@link XrHandMeshVertexBufferMSFT} view of the {@code vertexBuffer} field. */
@@ -151,7 +146,6 @@ public class XrHandMeshMSFT extends Struct<XrHandMeshMSFT> implements NativeReso
         vertexBufferChanged(vertexBufferChanged);
         indexBuffer(indexBuffer);
         vertexBuffer(vertexBuffer);
-
         return this;
     }
 
@@ -181,7 +175,7 @@ public class XrHandMeshMSFT extends Struct<XrHandMeshMSFT> implements NativeReso
 
     /** Returns a new {@code XrHandMeshMSFT} instance allocated with {@link BufferUtils}. */
     public static XrHandMeshMSFT create() {
-        ByteBuffer container = BufferUtils.createByteBuffer(SIZEOF);
+        var container = BufferUtils.createByteBuffer(SIZEOF);
         return new XrHandMeshMSFT(memAddress(container), container);
     }
 
@@ -219,7 +213,7 @@ public class XrHandMeshMSFT extends Struct<XrHandMeshMSFT> implements NativeReso
      * @param capacity the buffer capacity
      */
     public static XrHandMeshMSFT.Buffer create(int capacity) {
-        ByteBuffer container = __create(capacity, SIZEOF);
+        var container = __create(capacity, SIZEOF);
         return new Buffer(memAddress(container), container, -1, 0, capacity, capacity);
     }
 
@@ -278,19 +272,19 @@ public class XrHandMeshMSFT extends Struct<XrHandMeshMSFT> implements NativeReso
 
     // -----------------------------------
 
-    /** Unsafe version of {@link #type}. */
+    /** Unsafe version of {@link #type() type}. */
     public static int ntype(long struct) { return memGetInt(struct + XrHandMeshMSFT.TYPE); }
-    /** Unsafe version of {@link #next}. */
+    /** Unsafe version of {@link #next() next}. */
     public static long nnext(long struct) { return memGetAddress(struct + XrHandMeshMSFT.NEXT); }
-    /** Unsafe version of {@link #isActive}. */
+    /** Unsafe version of {@link #isActive() isActive}. */
     public static int nisActive(long struct) { return memGetInt(struct + XrHandMeshMSFT.ISACTIVE); }
-    /** Unsafe version of {@link #indexBufferChanged}. */
+    /** Unsafe version of {@link #indexBufferChanged() indexBufferChanged}. */
     public static int nindexBufferChanged(long struct) { return memGetInt(struct + XrHandMeshMSFT.INDEXBUFFERCHANGED); }
-    /** Unsafe version of {@link #vertexBufferChanged}. */
+    /** Unsafe version of {@link #vertexBufferChanged() vertexBufferChanged}. */
     public static int nvertexBufferChanged(long struct) { return memGetInt(struct + XrHandMeshMSFT.VERTEXBUFFERCHANGED); }
-    /** Unsafe version of {@link #indexBuffer}. */
+    /** Unsafe version of {@link #indexBuffer() indexBuffer}. */
     public static XrHandMeshIndexBufferMSFT nindexBuffer(long struct) { return XrHandMeshIndexBufferMSFT.create(struct + XrHandMeshMSFT.INDEXBUFFER); }
-    /** Unsafe version of {@link #vertexBuffer}. */
+    /** Unsafe version of {@link #vertexBuffer() vertexBuffer}. */
     public static XrHandMeshVertexBufferMSFT nvertexBuffer(long struct) { return XrHandMeshVertexBufferMSFT.create(struct + XrHandMeshMSFT.VERTEXBUFFER); }
 
     /** Unsafe version of {@link #type(int) type}. */
@@ -352,20 +346,15 @@ public class XrHandMeshMSFT extends Struct<XrHandMeshMSFT> implements NativeReso
         }
 
         /** @return the value of the {@code type} field. */
-        @NativeType("XrStructureType")
-        public int type() { return XrHandMeshMSFT.ntype(address()); }
+        public @NativeType("XrStructureType") int type() { return XrHandMeshMSFT.ntype(address()); }
         /** @return the value of the {@code next} field. */
-        @NativeType("void *")
-        public long next() { return XrHandMeshMSFT.nnext(address()); }
+        public @NativeType("void *") long next() { return XrHandMeshMSFT.nnext(address()); }
         /** @return the value of the {@code isActive} field. */
-        @NativeType("XrBool32")
-        public boolean isActive() { return XrHandMeshMSFT.nisActive(address()) != 0; }
+        public @NativeType("XrBool32") boolean isActive() { return XrHandMeshMSFT.nisActive(address()) != 0; }
         /** @return the value of the {@code indexBufferChanged} field. */
-        @NativeType("XrBool32")
-        public boolean indexBufferChanged() { return XrHandMeshMSFT.nindexBufferChanged(address()) != 0; }
+        public @NativeType("XrBool32") boolean indexBufferChanged() { return XrHandMeshMSFT.nindexBufferChanged(address()) != 0; }
         /** @return the value of the {@code vertexBufferChanged} field. */
-        @NativeType("XrBool32")
-        public boolean vertexBufferChanged() { return XrHandMeshMSFT.nvertexBufferChanged(address()) != 0; }
+        public @NativeType("XrBool32") boolean vertexBufferChanged() { return XrHandMeshMSFT.nvertexBufferChanged(address()) != 0; }
         /** @return a {@link XrHandMeshIndexBufferMSFT} view of the {@code indexBuffer} field. */
         public XrHandMeshIndexBufferMSFT indexBuffer() { return XrHandMeshMSFT.nindexBuffer(address()); }
         /** @return a {@link XrHandMeshVertexBufferMSFT} view of the {@code vertexBuffer} field. */

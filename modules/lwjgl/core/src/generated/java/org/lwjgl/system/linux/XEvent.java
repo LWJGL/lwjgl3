@@ -13,7 +13,6 @@ import org.lwjgl.*;
 import org.lwjgl.system.*;
 
 import static org.lwjgl.system.MemoryUtil.*;
-import static org.lwjgl.system.MemoryStack.*;
 
 /**
  * <pre><code>
@@ -135,7 +134,7 @@ public class XEvent extends Struct<XEvent> implements NativeResource {
         XGenericEvent.createSafe(NULL);
         XGenericEventCookie.createSafe(NULL);
 
-        Layout layout = __union(
+        var layout = __union(
             __member(4),
             __member(XAnyEvent.SIZEOF, XAnyEvent.ALIGNOF),
             __member(XKeyEvent.SIZEOF, XKeyEvent.ALIGNOF),
@@ -228,7 +227,8 @@ public class XEvent extends Struct<XEvent> implements NativeResource {
      * <p>The created instance holds a strong reference to the container object.</p>
      */
     public XEvent(ByteBuffer container) {
-        super(memAddress(container), __checkContainer(container, SIZEOF));
+        __checkContainer(container, SIZEOF);
+        super(memAddress(container), container);
     }
 
     @Override
@@ -317,7 +317,7 @@ public class XEvent extends Struct<XEvent> implements NativeResource {
 
     /** Returns a new {@code XEvent} instance allocated with {@link BufferUtils}. */
     public static XEvent create() {
-        ByteBuffer container = BufferUtils.createByteBuffer(SIZEOF);
+        var container = BufferUtils.createByteBuffer(SIZEOF);
         return new XEvent(memAddress(container), container);
     }
 
@@ -355,7 +355,7 @@ public class XEvent extends Struct<XEvent> implements NativeResource {
      * @param capacity the buffer capacity
      */
     public static XEvent.Buffer create(int capacity) {
-        ByteBuffer container = __create(capacity, SIZEOF);
+        var container = __create(capacity, SIZEOF);
         return new Buffer(memAddress(container), container, -1, 0, capacity, capacity);
     }
 
@@ -414,73 +414,73 @@ public class XEvent extends Struct<XEvent> implements NativeResource {
 
     // -----------------------------------
 
-    /** Unsafe version of {@link #type}. */
+    /** Unsafe version of {@link #type() type}. */
     public static int ntype(long struct) { return memGetInt(struct + XEvent.TYPE); }
-    /** Unsafe version of {@link #xany}. */
+    /** Unsafe version of {@link #xany() xany}. */
     public static XAnyEvent nxany(long struct) { return XAnyEvent.create(struct + XEvent.XANY); }
-    /** Unsafe version of {@link #xkey}. */
+    /** Unsafe version of {@link #xkey() xkey}. */
     public static XKeyEvent nxkey(long struct) { return XKeyEvent.create(struct + XEvent.XKEY); }
-    /** Unsafe version of {@link #xbutton}. */
+    /** Unsafe version of {@link #xbutton() xbutton}. */
     public static XButtonEvent nxbutton(long struct) { return XButtonEvent.create(struct + XEvent.XBUTTON); }
-    /** Unsafe version of {@link #xmotion}. */
+    /** Unsafe version of {@link #xmotion() xmotion}. */
     public static XMotionEvent nxmotion(long struct) { return XMotionEvent.create(struct + XEvent.XMOTION); }
-    /** Unsafe version of {@link #xcrossing}. */
+    /** Unsafe version of {@link #xcrossing() xcrossing}. */
     public static XCrossingEvent nxcrossing(long struct) { return XCrossingEvent.create(struct + XEvent.XCROSSING); }
-    /** Unsafe version of {@link #xfocus}. */
+    /** Unsafe version of {@link #xfocus() xfocus}. */
     public static XFocusChangeEvent nxfocus(long struct) { return XFocusChangeEvent.create(struct + XEvent.XFOCUS); }
-    /** Unsafe version of {@link #xexpose}. */
+    /** Unsafe version of {@link #xexpose() xexpose}. */
     public static XExposeEvent nxexpose(long struct) { return XExposeEvent.create(struct + XEvent.XEXPOSE); }
-    /** Unsafe version of {@link #xgraphicsexpose}. */
+    /** Unsafe version of {@link #xgraphicsexpose() xgraphicsexpose}. */
     public static XGraphicsExposeEvent nxgraphicsexpose(long struct) { return XGraphicsExposeEvent.create(struct + XEvent.XGRAPHICSEXPOSE); }
-    /** Unsafe version of {@link #xnoexpose}. */
+    /** Unsafe version of {@link #xnoexpose() xnoexpose}. */
     public static XNoExposeEvent nxnoexpose(long struct) { return XNoExposeEvent.create(struct + XEvent.XNOEXPOSE); }
-    /** Unsafe version of {@link #xvisibility}. */
+    /** Unsafe version of {@link #xvisibility() xvisibility}. */
     public static XVisibilityEvent nxvisibility(long struct) { return XVisibilityEvent.create(struct + XEvent.XVISIBILITY); }
-    /** Unsafe version of {@link #xcreatewindow}. */
+    /** Unsafe version of {@link #xcreatewindow() xcreatewindow}. */
     public static XCreateWindowEvent nxcreatewindow(long struct) { return XCreateWindowEvent.create(struct + XEvent.XCREATEWINDOW); }
-    /** Unsafe version of {@link #xdestroywindow}. */
+    /** Unsafe version of {@link #xdestroywindow() xdestroywindow}. */
     public static XDestroyWindowEvent nxdestroywindow(long struct) { return XDestroyWindowEvent.create(struct + XEvent.XDESTROYWINDOW); }
-    /** Unsafe version of {@link #xunmap}. */
+    /** Unsafe version of {@link #xunmap() xunmap}. */
     public static XUnmapEvent nxunmap(long struct) { return XUnmapEvent.create(struct + XEvent.XUNMAP); }
-    /** Unsafe version of {@link #xmap}. */
+    /** Unsafe version of {@link #xmap() xmap}. */
     public static XMapEvent nxmap(long struct) { return XMapEvent.create(struct + XEvent.XMAP); }
-    /** Unsafe version of {@link #xmaprequest}. */
+    /** Unsafe version of {@link #xmaprequest() xmaprequest}. */
     public static XMapRequestEvent nxmaprequest(long struct) { return XMapRequestEvent.create(struct + XEvent.XMAPREQUEST); }
-    /** Unsafe version of {@link #xreparent}. */
+    /** Unsafe version of {@link #xreparent() xreparent}. */
     public static XReparentEvent nxreparent(long struct) { return XReparentEvent.create(struct + XEvent.XREPARENT); }
-    /** Unsafe version of {@link #xconfigure}. */
+    /** Unsafe version of {@link #xconfigure() xconfigure}. */
     public static XConfigureEvent nxconfigure(long struct) { return XConfigureEvent.create(struct + XEvent.XCONFIGURE); }
-    /** Unsafe version of {@link #xgravity}. */
+    /** Unsafe version of {@link #xgravity() xgravity}. */
     public static XGravityEvent nxgravity(long struct) { return XGravityEvent.create(struct + XEvent.XGRAVITY); }
-    /** Unsafe version of {@link #xresizerequest}. */
+    /** Unsafe version of {@link #xresizerequest() xresizerequest}. */
     public static XResizeRequestEvent nxresizerequest(long struct) { return XResizeRequestEvent.create(struct + XEvent.XRESIZEREQUEST); }
-    /** Unsafe version of {@link #xconfigurerequest}. */
+    /** Unsafe version of {@link #xconfigurerequest() xconfigurerequest}. */
     public static XConfigureRequestEvent nxconfigurerequest(long struct) { return XConfigureRequestEvent.create(struct + XEvent.XCONFIGUREREQUEST); }
-    /** Unsafe version of {@link #xcirculate}. */
+    /** Unsafe version of {@link #xcirculate() xcirculate}. */
     public static XCirculateEvent nxcirculate(long struct) { return XCirculateEvent.create(struct + XEvent.XCIRCULATE); }
-    /** Unsafe version of {@link #xcirculaterequest}. */
+    /** Unsafe version of {@link #xcirculaterequest() xcirculaterequest}. */
     public static XCirculateRequestEvent nxcirculaterequest(long struct) { return XCirculateRequestEvent.create(struct + XEvent.XCIRCULATEREQUEST); }
-    /** Unsafe version of {@link #xproperty}. */
+    /** Unsafe version of {@link #xproperty() xproperty}. */
     public static XPropertyEvent nxproperty(long struct) { return XPropertyEvent.create(struct + XEvent.XPROPERTY); }
-    /** Unsafe version of {@link #xselectionclear}. */
+    /** Unsafe version of {@link #xselectionclear() xselectionclear}. */
     public static XSelectionClearEvent nxselectionclear(long struct) { return XSelectionClearEvent.create(struct + XEvent.XSELECTIONCLEAR); }
-    /** Unsafe version of {@link #xselectionrequest}. */
+    /** Unsafe version of {@link #xselectionrequest() xselectionrequest}. */
     public static XSelectionRequestEvent nxselectionrequest(long struct) { return XSelectionRequestEvent.create(struct + XEvent.XSELECTIONREQUEST); }
-    /** Unsafe version of {@link #xselection}. */
+    /** Unsafe version of {@link #xselection() xselection}. */
     public static XSelectionEvent nxselection(long struct) { return XSelectionEvent.create(struct + XEvent.XSELECTION); }
-    /** Unsafe version of {@link #xcolormap}. */
+    /** Unsafe version of {@link #xcolormap() xcolormap}. */
     public static XColormapEvent nxcolormap(long struct) { return XColormapEvent.create(struct + XEvent.XCOLORMAP); }
-    /** Unsafe version of {@link #xclient}. */
+    /** Unsafe version of {@link #xclient() xclient}. */
     public static XClientMessageEvent nxclient(long struct) { return XClientMessageEvent.create(struct + XEvent.XCLIENT); }
-    /** Unsafe version of {@link #xmapping}. */
+    /** Unsafe version of {@link #xmapping() xmapping}. */
     public static XMappingEvent nxmapping(long struct) { return XMappingEvent.create(struct + XEvent.XMAPPING); }
-    /** Unsafe version of {@link #xerror}. */
+    /** Unsafe version of {@link #xerror() xerror}. */
     public static XErrorEvent nxerror(long struct) { return XErrorEvent.create(struct + XEvent.XERROR); }
-    /** Unsafe version of {@link #xkeymap}. */
+    /** Unsafe version of {@link #xkeymap() xkeymap}. */
     public static XKeymapEvent nxkeymap(long struct) { return XKeymapEvent.create(struct + XEvent.XKEYMAP); }
-    /** Unsafe version of {@link #xgeneric}. */
+    /** Unsafe version of {@link #xgeneric() xgeneric}. */
     public static XGenericEvent nxgeneric(long struct) { return XGenericEvent.create(struct + XEvent.XGENERIC); }
-    /** Unsafe version of {@link #xcookie}. */
+    /** Unsafe version of {@link #xcookie() xcookie}. */
     public static XGenericEventCookie nxcookie(long struct) { return XGenericEventCookie.create(struct + XEvent.XCOOKIE); }
 
     // -----------------------------------

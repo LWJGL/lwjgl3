@@ -14,7 +14,6 @@ import org.lwjgl.system.*;
 
 import static org.lwjgl.system.Checks.*;
 import static org.lwjgl.system.MemoryUtil.*;
-import static org.lwjgl.system.MemoryStack.*;
 
 /**
  * <pre><code>
@@ -40,7 +39,7 @@ public class AIMetaData extends Struct<AIMetaData> implements NativeResource {
         MVALUES;
 
     static {
-        Layout layout = __struct(
+        var layout = __struct(
             __member(4),
             __member(POINTER_SIZE),
             __member(POINTER_SIZE)
@@ -70,21 +69,19 @@ public class AIMetaData extends Struct<AIMetaData> implements NativeResource {
      * <p>The created instance holds a strong reference to the container object.</p>
      */
     public AIMetaData(ByteBuffer container) {
-        super(memAddress(container), __checkContainer(container, SIZEOF));
+        __checkContainer(container, SIZEOF);
+        super(memAddress(container), container);
     }
 
     @Override
     public int sizeof() { return SIZEOF; }
 
     /** @return the value of the {@code mNumProperties} field. */
-    @NativeType("unsigned int")
-    public int mNumProperties() { return nmNumProperties(address()); }
+    public @NativeType("unsigned int") int mNumProperties() { return nmNumProperties(address()); }
     /** @return a {@link AIString.Buffer} view of the struct array pointed to by the {@code mKeys} field. */
-    @NativeType("struct aiString *")
-    public AIString.Buffer mKeys() { return nmKeys(address()); }
+    public @NativeType("struct aiString *") AIString.Buffer mKeys() { return nmKeys(address()); }
     /** @return a {@link AIMetaDataEntry.Buffer} view of the struct array pointed to by the {@code mValues} field. */
-    @NativeType("struct aiMetadataEntry *")
-    public AIMetaDataEntry.Buffer mValues() { return nmValues(address()); }
+    public @NativeType("struct aiMetadataEntry *") AIMetaDataEntry.Buffer mValues() { return nmValues(address()); }
 
     /** Sets the specified value to the {@code mNumProperties} field. */
     public AIMetaData mNumProperties(@NativeType("unsigned int") int value) { nmNumProperties(address(), value); return this; }
@@ -102,7 +99,6 @@ public class AIMetaData extends Struct<AIMetaData> implements NativeResource {
         mNumProperties(mNumProperties);
         mKeys(mKeys);
         mValues(mValues);
-
         return this;
     }
 
@@ -132,7 +128,7 @@ public class AIMetaData extends Struct<AIMetaData> implements NativeResource {
 
     /** Returns a new {@code AIMetaData} instance allocated with {@link BufferUtils}. */
     public static AIMetaData create() {
-        ByteBuffer container = BufferUtils.createByteBuffer(SIZEOF);
+        var container = BufferUtils.createByteBuffer(SIZEOF);
         return new AIMetaData(memAddress(container), container);
     }
 
@@ -170,7 +166,7 @@ public class AIMetaData extends Struct<AIMetaData> implements NativeResource {
      * @param capacity the buffer capacity
      */
     public static AIMetaData.Buffer create(int capacity) {
-        ByteBuffer container = __create(capacity, SIZEOF);
+        var container = __create(capacity, SIZEOF);
         return new Buffer(memAddress(container), container, -1, 0, capacity, capacity);
     }
 
@@ -229,11 +225,11 @@ public class AIMetaData extends Struct<AIMetaData> implements NativeResource {
 
     // -----------------------------------
 
-    /** Unsafe version of {@link #mNumProperties}. */
+    /** Unsafe version of {@link #mNumProperties() mNumProperties}. */
     public static int nmNumProperties(long struct) { return memGetInt(struct + AIMetaData.MNUMPROPERTIES); }
-    /** Unsafe version of {@link #mKeys}. */
+    /** Unsafe version of {@link #mKeys() mKeys}. */
     public static AIString.Buffer nmKeys(long struct) { return AIString.create(memGetAddress(struct + AIMetaData.MKEYS), nmNumProperties(struct)); }
-    /** Unsafe version of {@link #mValues}. */
+    /** Unsafe version of {@link #mValues() mValues}. */
     public static AIMetaDataEntry.Buffer nmValues(long struct) { return AIMetaDataEntry.create(memGetAddress(struct + AIMetaData.MVALUES), nmNumProperties(struct)); }
 
     /** Sets the specified value to the {@code mNumProperties} field of the specified {@code struct}. */
@@ -251,7 +247,7 @@ public class AIMetaData extends Struct<AIMetaData> implements NativeResource {
     public static void validate(long struct) {
         int mNumProperties = nmNumProperties(struct);
         check(memGetAddress(struct + AIMetaData.MKEYS));
-        long mValues = memGetAddress(struct + AIMetaData.MVALUES);
+        var mValues = memGetAddress(struct + AIMetaData.MVALUES);
         check(mValues);
         validate(mValues, mNumProperties, AIMetaDataEntry.SIZEOF, AIMetaDataEntry::validate);
     }
@@ -300,14 +296,11 @@ public class AIMetaData extends Struct<AIMetaData> implements NativeResource {
         }
 
         /** @return the value of the {@code mNumProperties} field. */
-        @NativeType("unsigned int")
-        public int mNumProperties() { return AIMetaData.nmNumProperties(address()); }
+        public @NativeType("unsigned int") int mNumProperties() { return AIMetaData.nmNumProperties(address()); }
         /** @return a {@link AIString.Buffer} view of the struct array pointed to by the {@code mKeys} field. */
-        @NativeType("struct aiString *")
-        public AIString.Buffer mKeys() { return AIMetaData.nmKeys(address()); }
+        public @NativeType("struct aiString *") AIString.Buffer mKeys() { return AIMetaData.nmKeys(address()); }
         /** @return a {@link AIMetaDataEntry.Buffer} view of the struct array pointed to by the {@code mValues} field. */
-        @NativeType("struct aiMetadataEntry *")
-        public AIMetaDataEntry.Buffer mValues() { return AIMetaData.nmValues(address()); }
+        public @NativeType("struct aiMetadataEntry *") AIMetaDataEntry.Buffer mValues() { return AIMetaData.nmValues(address()); }
 
         /** Sets the specified value to the {@code mNumProperties} field. */
         public AIMetaData.Buffer mNumProperties(@NativeType("unsigned int") int value) { AIMetaData.nmNumProperties(address(), value); return this; }

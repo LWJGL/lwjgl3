@@ -14,7 +14,6 @@ import org.lwjgl.system.*;
 
 import static org.lwjgl.system.Checks.*;
 import static org.lwjgl.system.MemoryUtil.*;
-import static org.lwjgl.system.MemoryStack.*;
 
 /**
  * <pre><code>
@@ -45,7 +44,7 @@ public class XrMarkerSpaceCreateInfoML extends Struct<XrMarkerSpaceCreateInfoML>
     static {
         XrPosef.createSafe(NULL);
 
-        Layout layout = __struct(
+        var layout = __struct(
             __member(4),
             __member(POINTER_SIZE),
             __member(POINTER_SIZE),
@@ -79,24 +78,21 @@ public class XrMarkerSpaceCreateInfoML extends Struct<XrMarkerSpaceCreateInfoML>
      * <p>The created instance holds a strong reference to the container object.</p>
      */
     public XrMarkerSpaceCreateInfoML(ByteBuffer container) {
-        super(memAddress(container), __checkContainer(container, SIZEOF));
+        __checkContainer(container, SIZEOF);
+        super(memAddress(container), container);
     }
 
     @Override
     public int sizeof() { return SIZEOF; }
 
     /** @return the value of the {@code type} field. */
-    @NativeType("XrStructureType")
-    public int type() { return ntype(address()); }
+    public @NativeType("XrStructureType") int type() { return ntype(address()); }
     /** @return the value of the {@code next} field. */
-    @NativeType("void const *")
-    public long next() { return nnext(address()); }
+    public @NativeType("void const *") long next() { return nnext(address()); }
     /** @return the value of the {@code markerDetector} field. */
-    @NativeType("XrMarkerDetectorML")
-    public long markerDetector() { return nmarkerDetector(address()); }
+    public @NativeType("XrMarkerDetectorML") long markerDetector() { return nmarkerDetector(address()); }
     /** @return the value of the {@code marker} field. */
-    @NativeType("XrMarkerML")
-    public long marker() { return nmarker(address()); }
+    public @NativeType("XrMarkerML") long marker() { return nmarker(address()); }
     /** @return a {@link XrPosef} view of the {@code poseInMarkerSpace} field. */
     public XrPosef poseInMarkerSpace() { return nposeInMarkerSpace(address()); }
 
@@ -128,7 +124,6 @@ public class XrMarkerSpaceCreateInfoML extends Struct<XrMarkerSpaceCreateInfoML>
         markerDetector(markerDetector);
         marker(marker);
         poseInMarkerSpace(poseInMarkerSpace);
-
         return this;
     }
 
@@ -158,7 +153,7 @@ public class XrMarkerSpaceCreateInfoML extends Struct<XrMarkerSpaceCreateInfoML>
 
     /** Returns a new {@code XrMarkerSpaceCreateInfoML} instance allocated with {@link BufferUtils}. */
     public static XrMarkerSpaceCreateInfoML create() {
-        ByteBuffer container = BufferUtils.createByteBuffer(SIZEOF);
+        var container = BufferUtils.createByteBuffer(SIZEOF);
         return new XrMarkerSpaceCreateInfoML(memAddress(container), container);
     }
 
@@ -196,7 +191,7 @@ public class XrMarkerSpaceCreateInfoML extends Struct<XrMarkerSpaceCreateInfoML>
      * @param capacity the buffer capacity
      */
     public static XrMarkerSpaceCreateInfoML.Buffer create(int capacity) {
-        ByteBuffer container = __create(capacity, SIZEOF);
+        var container = __create(capacity, SIZEOF);
         return new Buffer(memAddress(container), container, -1, 0, capacity, capacity);
     }
 
@@ -255,15 +250,15 @@ public class XrMarkerSpaceCreateInfoML extends Struct<XrMarkerSpaceCreateInfoML>
 
     // -----------------------------------
 
-    /** Unsafe version of {@link #type}. */
+    /** Unsafe version of {@link #type() type}. */
     public static int ntype(long struct) { return memGetInt(struct + XrMarkerSpaceCreateInfoML.TYPE); }
-    /** Unsafe version of {@link #next}. */
+    /** Unsafe version of {@link #next() next}. */
     public static long nnext(long struct) { return memGetAddress(struct + XrMarkerSpaceCreateInfoML.NEXT); }
-    /** Unsafe version of {@link #markerDetector}. */
+    /** Unsafe version of {@link #markerDetector() markerDetector}. */
     public static long nmarkerDetector(long struct) { return memGetAddress(struct + XrMarkerSpaceCreateInfoML.MARKERDETECTOR); }
-    /** Unsafe version of {@link #marker}. */
+    /** Unsafe version of {@link #marker() marker}. */
     public static long nmarker(long struct) { return memGetLong(struct + XrMarkerSpaceCreateInfoML.MARKER); }
-    /** Unsafe version of {@link #poseInMarkerSpace}. */
+    /** Unsafe version of {@link #poseInMarkerSpace() poseInMarkerSpace}. */
     public static XrPosef nposeInMarkerSpace(long struct) { return XrPosef.create(struct + XrMarkerSpaceCreateInfoML.POSEINMARKERSPACE); }
 
     /** Unsafe version of {@link #type(int) type}. */
@@ -330,17 +325,13 @@ public class XrMarkerSpaceCreateInfoML extends Struct<XrMarkerSpaceCreateInfoML>
         }
 
         /** @return the value of the {@code type} field. */
-        @NativeType("XrStructureType")
-        public int type() { return XrMarkerSpaceCreateInfoML.ntype(address()); }
+        public @NativeType("XrStructureType") int type() { return XrMarkerSpaceCreateInfoML.ntype(address()); }
         /** @return the value of the {@code next} field. */
-        @NativeType("void const *")
-        public long next() { return XrMarkerSpaceCreateInfoML.nnext(address()); }
+        public @NativeType("void const *") long next() { return XrMarkerSpaceCreateInfoML.nnext(address()); }
         /** @return the value of the {@code markerDetector} field. */
-        @NativeType("XrMarkerDetectorML")
-        public long markerDetector() { return XrMarkerSpaceCreateInfoML.nmarkerDetector(address()); }
+        public @NativeType("XrMarkerDetectorML") long markerDetector() { return XrMarkerSpaceCreateInfoML.nmarkerDetector(address()); }
         /** @return the value of the {@code marker} field. */
-        @NativeType("XrMarkerML")
-        public long marker() { return XrMarkerSpaceCreateInfoML.nmarker(address()); }
+        public @NativeType("XrMarkerML") long marker() { return XrMarkerSpaceCreateInfoML.nmarker(address()); }
         /** @return a {@link XrPosef} view of the {@code poseInMarkerSpace} field. */
         public XrPosef poseInMarkerSpace() { return XrMarkerSpaceCreateInfoML.nposeInMarkerSpace(address()); }
 

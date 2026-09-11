@@ -13,7 +13,6 @@ import org.lwjgl.*;
 import org.lwjgl.system.*;
 
 import static org.lwjgl.system.MemoryUtil.*;
-import static org.lwjgl.system.MemoryStack.*;
 
 /**
  * <pre>{@code
@@ -38,7 +37,7 @@ public class VkVideoEncodeAV1FrameSizeKHR extends Struct<VkVideoEncodeAV1FrameSi
         BIPREDICTIVEFRAMESIZE;
 
     static {
-        Layout layout = __struct(
+        var layout = __struct(
             __member(4),
             __member(4),
             __member(4)
@@ -68,21 +67,19 @@ public class VkVideoEncodeAV1FrameSizeKHR extends Struct<VkVideoEncodeAV1FrameSi
      * <p>The created instance holds a strong reference to the container object.</p>
      */
     public VkVideoEncodeAV1FrameSizeKHR(ByteBuffer container) {
-        super(memAddress(container), __checkContainer(container, SIZEOF));
+        __checkContainer(container, SIZEOF);
+        super(memAddress(container), container);
     }
 
     @Override
     public int sizeof() { return SIZEOF; }
 
     /** @return the value of the {@code intraFrameSize} field. */
-    @NativeType("uint32_t")
-    public int intraFrameSize() { return nintraFrameSize(address()); }
+    public @NativeType("uint32_t") int intraFrameSize() { return nintraFrameSize(address()); }
     /** @return the value of the {@code predictiveFrameSize} field. */
-    @NativeType("uint32_t")
-    public int predictiveFrameSize() { return npredictiveFrameSize(address()); }
+    public @NativeType("uint32_t") int predictiveFrameSize() { return npredictiveFrameSize(address()); }
     /** @return the value of the {@code bipredictiveFrameSize} field. */
-    @NativeType("uint32_t")
-    public int bipredictiveFrameSize() { return nbipredictiveFrameSize(address()); }
+    public @NativeType("uint32_t") int bipredictiveFrameSize() { return nbipredictiveFrameSize(address()); }
 
     /** Sets the specified value to the {@code intraFrameSize} field. */
     public VkVideoEncodeAV1FrameSizeKHR intraFrameSize(@NativeType("uint32_t") int value) { nintraFrameSize(address(), value); return this; }
@@ -100,7 +97,6 @@ public class VkVideoEncodeAV1FrameSizeKHR extends Struct<VkVideoEncodeAV1FrameSi
         intraFrameSize(intraFrameSize);
         predictiveFrameSize(predictiveFrameSize);
         bipredictiveFrameSize(bipredictiveFrameSize);
-
         return this;
     }
 
@@ -130,7 +126,7 @@ public class VkVideoEncodeAV1FrameSizeKHR extends Struct<VkVideoEncodeAV1FrameSi
 
     /** Returns a new {@code VkVideoEncodeAV1FrameSizeKHR} instance allocated with {@link BufferUtils}. */
     public static VkVideoEncodeAV1FrameSizeKHR create() {
-        ByteBuffer container = BufferUtils.createByteBuffer(SIZEOF);
+        var container = BufferUtils.createByteBuffer(SIZEOF);
         return new VkVideoEncodeAV1FrameSizeKHR(memAddress(container), container);
     }
 
@@ -168,7 +164,7 @@ public class VkVideoEncodeAV1FrameSizeKHR extends Struct<VkVideoEncodeAV1FrameSi
      * @param capacity the buffer capacity
      */
     public static VkVideoEncodeAV1FrameSizeKHR.Buffer create(int capacity) {
-        ByteBuffer container = __create(capacity, SIZEOF);
+        var container = __create(capacity, SIZEOF);
         return new Buffer(memAddress(container), container, -1, 0, capacity, capacity);
     }
 
@@ -227,11 +223,11 @@ public class VkVideoEncodeAV1FrameSizeKHR extends Struct<VkVideoEncodeAV1FrameSi
 
     // -----------------------------------
 
-    /** Unsafe version of {@link #intraFrameSize}. */
+    /** Unsafe version of {@link #intraFrameSize() intraFrameSize}. */
     public static int nintraFrameSize(long struct) { return memGetInt(struct + VkVideoEncodeAV1FrameSizeKHR.INTRAFRAMESIZE); }
-    /** Unsafe version of {@link #predictiveFrameSize}. */
+    /** Unsafe version of {@link #predictiveFrameSize() predictiveFrameSize}. */
     public static int npredictiveFrameSize(long struct) { return memGetInt(struct + VkVideoEncodeAV1FrameSizeKHR.PREDICTIVEFRAMESIZE); }
-    /** Unsafe version of {@link #bipredictiveFrameSize}. */
+    /** Unsafe version of {@link #bipredictiveFrameSize() bipredictiveFrameSize}. */
     public static int nbipredictiveFrameSize(long struct) { return memGetInt(struct + VkVideoEncodeAV1FrameSizeKHR.BIPREDICTIVEFRAMESIZE); }
 
     /** Unsafe version of {@link #intraFrameSize(int) intraFrameSize}. */
@@ -285,14 +281,11 @@ public class VkVideoEncodeAV1FrameSizeKHR extends Struct<VkVideoEncodeAV1FrameSi
         }
 
         /** @return the value of the {@code intraFrameSize} field. */
-        @NativeType("uint32_t")
-        public int intraFrameSize() { return VkVideoEncodeAV1FrameSizeKHR.nintraFrameSize(address()); }
+        public @NativeType("uint32_t") int intraFrameSize() { return VkVideoEncodeAV1FrameSizeKHR.nintraFrameSize(address()); }
         /** @return the value of the {@code predictiveFrameSize} field. */
-        @NativeType("uint32_t")
-        public int predictiveFrameSize() { return VkVideoEncodeAV1FrameSizeKHR.npredictiveFrameSize(address()); }
+        public @NativeType("uint32_t") int predictiveFrameSize() { return VkVideoEncodeAV1FrameSizeKHR.npredictiveFrameSize(address()); }
         /** @return the value of the {@code bipredictiveFrameSize} field. */
-        @NativeType("uint32_t")
-        public int bipredictiveFrameSize() { return VkVideoEncodeAV1FrameSizeKHR.nbipredictiveFrameSize(address()); }
+        public @NativeType("uint32_t") int bipredictiveFrameSize() { return VkVideoEncodeAV1FrameSizeKHR.nbipredictiveFrameSize(address()); }
 
         /** Sets the specified value to the {@code intraFrameSize} field. */
         public VkVideoEncodeAV1FrameSizeKHR.Buffer intraFrameSize(@NativeType("uint32_t") int value) { VkVideoEncodeAV1FrameSizeKHR.nintraFrameSize(address(), value); return this; }

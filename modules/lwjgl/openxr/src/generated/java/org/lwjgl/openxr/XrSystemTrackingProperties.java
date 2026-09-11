@@ -13,7 +13,6 @@ import org.lwjgl.*;
 import org.lwjgl.system.*;
 
 import static org.lwjgl.system.MemoryUtil.*;
-import static org.lwjgl.system.MemoryStack.*;
 
 /**
  * <pre>{@code
@@ -36,7 +35,7 @@ public class XrSystemTrackingProperties extends Struct<XrSystemTrackingPropertie
         POSITIONTRACKING;
 
     static {
-        Layout layout = __struct(
+        var layout = __struct(
             __member(4),
             __member(4)
         );
@@ -64,18 +63,17 @@ public class XrSystemTrackingProperties extends Struct<XrSystemTrackingPropertie
      * <p>The created instance holds a strong reference to the container object.</p>
      */
     public XrSystemTrackingProperties(ByteBuffer container) {
-        super(memAddress(container), __checkContainer(container, SIZEOF));
+        __checkContainer(container, SIZEOF);
+        super(memAddress(container), container);
     }
 
     @Override
     public int sizeof() { return SIZEOF; }
 
     /** @return the value of the {@code orientationTracking} field. */
-    @NativeType("XrBool32")
-    public boolean orientationTracking() { return norientationTracking(address()) != 0; }
+    public @NativeType("XrBool32") boolean orientationTracking() { return norientationTracking(address()) != 0; }
     /** @return the value of the {@code positionTracking} field. */
-    @NativeType("XrBool32")
-    public boolean positionTracking() { return npositionTracking(address()) != 0; }
+    public @NativeType("XrBool32") boolean positionTracking() { return npositionTracking(address()) != 0; }
 
     /** Sets the specified value to the {@code orientationTracking} field. */
     public XrSystemTrackingProperties orientationTracking(@NativeType("XrBool32") boolean value) { norientationTracking(address(), value ? 1 : 0); return this; }
@@ -89,7 +87,6 @@ public class XrSystemTrackingProperties extends Struct<XrSystemTrackingPropertie
     ) {
         orientationTracking(orientationTracking);
         positionTracking(positionTracking);
-
         return this;
     }
 
@@ -119,7 +116,7 @@ public class XrSystemTrackingProperties extends Struct<XrSystemTrackingPropertie
 
     /** Returns a new {@code XrSystemTrackingProperties} instance allocated with {@link BufferUtils}. */
     public static XrSystemTrackingProperties create() {
-        ByteBuffer container = BufferUtils.createByteBuffer(SIZEOF);
+        var container = BufferUtils.createByteBuffer(SIZEOF);
         return new XrSystemTrackingProperties(memAddress(container), container);
     }
 
@@ -157,7 +154,7 @@ public class XrSystemTrackingProperties extends Struct<XrSystemTrackingPropertie
      * @param capacity the buffer capacity
      */
     public static XrSystemTrackingProperties.Buffer create(int capacity) {
-        ByteBuffer container = __create(capacity, SIZEOF);
+        var container = __create(capacity, SIZEOF);
         return new Buffer(memAddress(container), container, -1, 0, capacity, capacity);
     }
 
@@ -216,9 +213,9 @@ public class XrSystemTrackingProperties extends Struct<XrSystemTrackingPropertie
 
     // -----------------------------------
 
-    /** Unsafe version of {@link #orientationTracking}. */
+    /** Unsafe version of {@link #orientationTracking() orientationTracking}. */
     public static int norientationTracking(long struct) { return memGetInt(struct + XrSystemTrackingProperties.ORIENTATIONTRACKING); }
-    /** Unsafe version of {@link #positionTracking}. */
+    /** Unsafe version of {@link #positionTracking() positionTracking}. */
     public static int npositionTracking(long struct) { return memGetInt(struct + XrSystemTrackingProperties.POSITIONTRACKING); }
 
     /** Unsafe version of {@link #orientationTracking(boolean) orientationTracking}. */
@@ -270,11 +267,9 @@ public class XrSystemTrackingProperties extends Struct<XrSystemTrackingPropertie
         }
 
         /** @return the value of the {@code orientationTracking} field. */
-        @NativeType("XrBool32")
-        public boolean orientationTracking() { return XrSystemTrackingProperties.norientationTracking(address()) != 0; }
+        public @NativeType("XrBool32") boolean orientationTracking() { return XrSystemTrackingProperties.norientationTracking(address()) != 0; }
         /** @return the value of the {@code positionTracking} field. */
-        @NativeType("XrBool32")
-        public boolean positionTracking() { return XrSystemTrackingProperties.npositionTracking(address()) != 0; }
+        public @NativeType("XrBool32") boolean positionTracking() { return XrSystemTrackingProperties.npositionTracking(address()) != 0; }
 
         /** Sets the specified value to the {@code orientationTracking} field. */
         public XrSystemTrackingProperties.Buffer orientationTracking(@NativeType("XrBool32") boolean value) { XrSystemTrackingProperties.norientationTracking(address(), value ? 1 : 0); return this; }

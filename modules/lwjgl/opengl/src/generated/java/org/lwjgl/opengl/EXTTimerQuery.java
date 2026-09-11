@@ -10,7 +10,6 @@ import java.nio.*;
 import org.lwjgl.system.*;
 
 import static org.lwjgl.system.Checks.*;
-import static org.lwjgl.system.JNI.*;
 import static org.lwjgl.system.MemoryStack.*;
 import static org.lwjgl.system.MemoryUtil.*;
 
@@ -43,11 +42,11 @@ public class EXTTimerQuery {
     }
 
     /** {@code void glGetQueryObjecti64vEXT(GLuint id, GLenum pname, GLint64 * params)} */
-    @NativeType("void")
-    public static long glGetQueryObjecti64EXT(@NativeType("GLuint") int id, @NativeType("GLenum") int pname) {
-        MemoryStack stack = stackGet(); int stackPointer = stack.getPointer();
+    public static @NativeType("void") long glGetQueryObjecti64EXT(@NativeType("GLuint") int id, @NativeType("GLenum") int pname) {
+        var stack = stackGet();
+        var stackPointer = stack.getPointer();
         try {
-            LongBuffer params = stack.callocLong(1);
+            var params = stack.callocLong(1);
             nglGetQueryObjecti64vEXT(id, pname, memAddress(params));
             return params.get(0);
         } finally {
@@ -74,36 +73,16 @@ public class EXTTimerQuery {
     }
 
     /** {@code void glGetQueryObjectui64vEXT(GLuint id, GLenum pname, GLuint64 * params)} */
-    @NativeType("void")
-    public static long glGetQueryObjectui64EXT(@NativeType("GLuint") int id, @NativeType("GLenum") int pname) {
-        MemoryStack stack = stackGet(); int stackPointer = stack.getPointer();
+    public static @NativeType("void") long glGetQueryObjectui64EXT(@NativeType("GLuint") int id, @NativeType("GLenum") int pname) {
+        var stack = stackGet();
+        var stackPointer = stack.getPointer();
         try {
-            LongBuffer params = stack.callocLong(1);
+            var params = stack.callocLong(1);
             nglGetQueryObjectui64vEXT(id, pname, memAddress(params));
             return params.get(0);
         } finally {
             stack.setPointer(stackPointer);
         }
-    }
-
-    /** {@code void glGetQueryObjecti64vEXT(GLuint id, GLenum pname, GLint64 * params)} */
-    public static void glGetQueryObjecti64vEXT(@NativeType("GLuint") int id, @NativeType("GLenum") int pname, @NativeType("GLint64 *") long[] params) {
-        long __functionAddress = GL.getICD().glGetQueryObjecti64vEXT;
-        if (CHECKS) {
-            check(__functionAddress);
-            check(params, 1);
-        }
-        callPV(id, pname, params, __functionAddress);
-    }
-
-    /** {@code void glGetQueryObjectui64vEXT(GLuint id, GLenum pname, GLuint64 * params)} */
-    public static void glGetQueryObjectui64vEXT(@NativeType("GLuint") int id, @NativeType("GLenum") int pname, @NativeType("GLuint64 *") long[] params) {
-        long __functionAddress = GL.getICD().glGetQueryObjectui64vEXT;
-        if (CHECKS) {
-            check(__functionAddress);
-            check(params, 1);
-        }
-        callPV(id, pname, params, __functionAddress);
     }
 
 }

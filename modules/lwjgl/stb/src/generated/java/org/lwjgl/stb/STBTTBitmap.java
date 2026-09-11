@@ -14,7 +14,6 @@ import org.lwjgl.system.*;
 
 import static org.lwjgl.system.Checks.*;
 import static org.lwjgl.system.MemoryUtil.*;
-import static org.lwjgl.system.MemoryStack.*;
 
 /**
  * <pre>{@code
@@ -42,7 +41,7 @@ public class STBTTBitmap extends Struct<STBTTBitmap> implements NativeResource {
         PIXELS;
 
     static {
-        Layout layout = __struct(
+        var layout = __struct(
             __member(4),
             __member(4),
             __member(4),
@@ -74,7 +73,8 @@ public class STBTTBitmap extends Struct<STBTTBitmap> implements NativeResource {
      * <p>The created instance holds a strong reference to the container object.</p>
      */
     public STBTTBitmap(ByteBuffer container) {
-        super(memAddress(container), __checkContainer(container, SIZEOF));
+        __checkContainer(container, SIZEOF);
+        super(memAddress(container), container);
     }
 
     @Override
@@ -87,8 +87,7 @@ public class STBTTBitmap extends Struct<STBTTBitmap> implements NativeResource {
     /** @return the value of the {@code stride} field. */
     public int stride() { return nstride(address()); }
     /** @return a {@link ByteBuffer} view of the data pointed to by the {@code pixels} field. */
-    @NativeType("unsigned char *")
-    public ByteBuffer pixels(int capacity) { return npixels(address(), capacity); }
+    public @NativeType("unsigned char *") ByteBuffer pixels(int capacity) { return npixels(address(), capacity); }
 
     /** Sets the specified value to the {@code w} field. */
     public STBTTBitmap w(int value) { nw(address(), value); return this; }
@@ -110,7 +109,6 @@ public class STBTTBitmap extends Struct<STBTTBitmap> implements NativeResource {
         h(h);
         stride(stride);
         pixels(pixels);
-
         return this;
     }
 
@@ -140,7 +138,7 @@ public class STBTTBitmap extends Struct<STBTTBitmap> implements NativeResource {
 
     /** Returns a new {@code STBTTBitmap} instance allocated with {@link BufferUtils}. */
     public static STBTTBitmap create() {
-        ByteBuffer container = BufferUtils.createByteBuffer(SIZEOF);
+        var container = BufferUtils.createByteBuffer(SIZEOF);
         return new STBTTBitmap(memAddress(container), container);
     }
 
@@ -178,7 +176,7 @@ public class STBTTBitmap extends Struct<STBTTBitmap> implements NativeResource {
      * @param capacity the buffer capacity
      */
     public static STBTTBitmap.Buffer create(int capacity) {
-        ByteBuffer container = __create(capacity, SIZEOF);
+        var container = __create(capacity, SIZEOF);
         return new Buffer(memAddress(container), container, -1, 0, capacity, capacity);
     }
 
@@ -237,11 +235,11 @@ public class STBTTBitmap extends Struct<STBTTBitmap> implements NativeResource {
 
     // -----------------------------------
 
-    /** Unsafe version of {@link #w}. */
+    /** Unsafe version of {@link #w() w}. */
     public static int nw(long struct) { return memGetInt(struct + STBTTBitmap.W); }
-    /** Unsafe version of {@link #h}. */
+    /** Unsafe version of {@link #h() h}. */
     public static int nh(long struct) { return memGetInt(struct + STBTTBitmap.H); }
-    /** Unsafe version of {@link #stride}. */
+    /** Unsafe version of {@link #stride() stride}. */
     public static int nstride(long struct) { return memGetInt(struct + STBTTBitmap.STRIDE); }
     /** Unsafe version of {@link #pixels(int) pixels}. */
     public static ByteBuffer npixels(long struct, int capacity) { return memByteBuffer(memGetAddress(struct + STBTTBitmap.PIXELS), capacity); }
@@ -314,8 +312,7 @@ public class STBTTBitmap extends Struct<STBTTBitmap> implements NativeResource {
         /** @return the value of the {@code stride} field. */
         public int stride() { return STBTTBitmap.nstride(address()); }
         /** @return a {@link ByteBuffer} view of the data pointed to by the {@code pixels} field. */
-        @NativeType("unsigned char *")
-        public ByteBuffer pixels(int capacity) { return STBTTBitmap.npixels(address(), capacity); }
+        public @NativeType("unsigned char *") ByteBuffer pixels(int capacity) { return STBTTBitmap.npixels(address(), capacity); }
 
         /** Sets the specified value to the {@code w} field. */
         public STBTTBitmap.Buffer w(int value) { STBTTBitmap.nw(address(), value); return this; }

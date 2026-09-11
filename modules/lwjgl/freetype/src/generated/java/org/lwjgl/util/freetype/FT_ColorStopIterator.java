@@ -13,7 +13,6 @@ import org.lwjgl.*;
 import org.lwjgl.system.*;
 
 import static org.lwjgl.system.MemoryUtil.*;
-import static org.lwjgl.system.MemoryStack.*;
 
 /**
  * <pre>{@code
@@ -40,7 +39,7 @@ public class FT_ColorStopIterator extends Struct<FT_ColorStopIterator> implement
         READ_VARIABLE;
 
     static {
-        Layout layout = __struct(
+        var layout = __struct(
             __member(4),
             __member(4),
             __member(POINTER_SIZE),
@@ -72,24 +71,21 @@ public class FT_ColorStopIterator extends Struct<FT_ColorStopIterator> implement
      * <p>The created instance holds a strong reference to the container object.</p>
      */
     public FT_ColorStopIterator(ByteBuffer container) {
-        super(memAddress(container), __checkContainer(container, SIZEOF));
+        __checkContainer(container, SIZEOF);
+        super(memAddress(container), container);
     }
 
     @Override
     public int sizeof() { return SIZEOF; }
 
     /** @return the value of the {@code num_color_stops} field. */
-    @NativeType("FT_UInt")
-    public int num_color_stops() { return nnum_color_stops(address()); }
+    public @NativeType("FT_UInt") int num_color_stops() { return nnum_color_stops(address()); }
     /** @return the value of the {@code current_color_stop} field. */
-    @NativeType("FT_UInt")
-    public int current_color_stop() { return ncurrent_color_stop(address()); }
+    public @NativeType("FT_UInt") int current_color_stop() { return ncurrent_color_stop(address()); }
     /** @return a {@link ByteBuffer} view of the data pointed to by the {@code p} field. */
-    @NativeType("FT_Byte *")
-    public @Nullable ByteBuffer p(int capacity) { return np(address(), capacity); }
+    public @Nullable @NativeType("FT_Byte *") ByteBuffer p(int capacity) { return np(address(), capacity); }
     /** @return the value of the {@code read_variable} field. */
-    @NativeType("FT_Bool")
-    public boolean read_variable() { return nread_variable(address()); }
+    public @NativeType("FT_Bool") boolean read_variable() { return nread_variable(address()); }
 
     // -----------------------------------
 
@@ -105,7 +101,7 @@ public class FT_ColorStopIterator extends Struct<FT_ColorStopIterator> implement
 
     /** Returns a new {@code FT_ColorStopIterator} instance allocated with {@link BufferUtils}. */
     public static FT_ColorStopIterator create() {
-        ByteBuffer container = BufferUtils.createByteBuffer(SIZEOF);
+        var container = BufferUtils.createByteBuffer(SIZEOF);
         return new FT_ColorStopIterator(memAddress(container), container);
     }
 
@@ -143,7 +139,7 @@ public class FT_ColorStopIterator extends Struct<FT_ColorStopIterator> implement
      * @param capacity the buffer capacity
      */
     public static FT_ColorStopIterator.Buffer create(int capacity) {
-        ByteBuffer container = __create(capacity, SIZEOF);
+        var container = __create(capacity, SIZEOF);
         return new Buffer(memAddress(container), container, -1, 0, capacity, capacity);
     }
 
@@ -202,13 +198,13 @@ public class FT_ColorStopIterator extends Struct<FT_ColorStopIterator> implement
 
     // -----------------------------------
 
-    /** Unsafe version of {@link #num_color_stops}. */
+    /** Unsafe version of {@link #num_color_stops() num_color_stops}. */
     public static int nnum_color_stops(long struct) { return memGetInt(struct + FT_ColorStopIterator.NUM_COLOR_STOPS); }
-    /** Unsafe version of {@link #current_color_stop}. */
+    /** Unsafe version of {@link #current_color_stop() current_color_stop}. */
     public static int ncurrent_color_stop(long struct) { return memGetInt(struct + FT_ColorStopIterator.CURRENT_COLOR_STOP); }
     /** Unsafe version of {@link #p(int) p}. */
     public static @Nullable ByteBuffer np(long struct, int capacity) { return memByteBufferSafe(memGetAddress(struct + FT_ColorStopIterator.P), capacity); }
-    /** Unsafe version of {@link #read_variable}. */
+    /** Unsafe version of {@link #read_variable() read_variable}. */
     public static boolean nread_variable(long struct) { return memGetByte(struct + FT_ColorStopIterator.READ_VARIABLE) != 0; }
 
     // -----------------------------------
@@ -255,17 +251,13 @@ public class FT_ColorStopIterator extends Struct<FT_ColorStopIterator> implement
         }
 
         /** @return the value of the {@code num_color_stops} field. */
-        @NativeType("FT_UInt")
-        public int num_color_stops() { return FT_ColorStopIterator.nnum_color_stops(address()); }
+        public @NativeType("FT_UInt") int num_color_stops() { return FT_ColorStopIterator.nnum_color_stops(address()); }
         /** @return the value of the {@code current_color_stop} field. */
-        @NativeType("FT_UInt")
-        public int current_color_stop() { return FT_ColorStopIterator.ncurrent_color_stop(address()); }
+        public @NativeType("FT_UInt") int current_color_stop() { return FT_ColorStopIterator.ncurrent_color_stop(address()); }
         /** @return a {@link ByteBuffer} view of the data pointed to by the {@code p} field. */
-        @NativeType("FT_Byte *")
-        public @Nullable ByteBuffer p(int capacity) { return FT_ColorStopIterator.np(address(), capacity); }
+        public @Nullable @NativeType("FT_Byte *") ByteBuffer p(int capacity) { return FT_ColorStopIterator.np(address(), capacity); }
         /** @return the value of the {@code read_variable} field. */
-        @NativeType("FT_Bool")
-        public boolean read_variable() { return FT_ColorStopIterator.nread_variable(address()); }
+        public @NativeType("FT_Bool") boolean read_variable() { return FT_ColorStopIterator.nread_variable(address()); }
 
     }
 

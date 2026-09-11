@@ -43,7 +43,7 @@ public class JAWTDrawingSurface extends Struct<JAWTDrawingSurface> {
         UNLOCK;
 
     static {
-        Layout layout = __struct(
+        var layout = __struct(
             __member(POINTER_SIZE),
             __member(POINTER_SIZE),
             __member(POINTER_SIZE),
@@ -79,30 +79,25 @@ public class JAWTDrawingSurface extends Struct<JAWTDrawingSurface> {
      * <p>The created instance holds a strong reference to the container object.</p>
      */
     public JAWTDrawingSurface(ByteBuffer container) {
-        super(memAddress(container), __checkContainer(container, SIZEOF));
+        __checkContainer(container, SIZEOF);
+        super(memAddress(container), container);
     }
 
     @Override
     public int sizeof() { return SIZEOF; }
 
     /** @return the value of the {@code env} field. */
-    @NativeType("JNIEnv *")
-    public long env() { return nenv(address()); }
+    public @NativeType("JNIEnv *") long env() { return nenv(address()); }
     /** @return the value of the {@code target} field. */
-    @NativeType("jobject")
-    public long target() { return ntarget(address()); }
+    public @NativeType("jobject") long target() { return ntarget(address()); }
     /** @return the value of the {@code Lock} field. */
-    @NativeType("void *")
-    public long Lock() { return nLock(address()); }
+    public @NativeType("void *") long Lock() { return nLock(address()); }
     /** @return the value of the {@code GetDrawingSurfaceInfo} field. */
-    @NativeType("void *")
-    public long GetDrawingSurfaceInfo() { return nGetDrawingSurfaceInfo(address()); }
+    public @NativeType("void *") long GetDrawingSurfaceInfo() { return nGetDrawingSurfaceInfo(address()); }
     /** @return the value of the {@code FreeDrawingSurfaceInfo} field. */
-    @NativeType("void *")
-    public long FreeDrawingSurfaceInfo() { return nFreeDrawingSurfaceInfo(address()); }
+    public @NativeType("void *") long FreeDrawingSurfaceInfo() { return nFreeDrawingSurfaceInfo(address()); }
     /** @return the value of the {@code Unlock} field. */
-    @NativeType("void *")
-    public long Unlock() { return nUnlock(address()); }
+    public @NativeType("void *") long Unlock() { return nUnlock(address()); }
 
     // -----------------------------------
 
@@ -133,17 +128,17 @@ public class JAWTDrawingSurface extends Struct<JAWTDrawingSurface> {
 
     // -----------------------------------
 
-    /** Unsafe version of {@link #env}. */
+    /** Unsafe version of {@link #env() env}. */
     public static long nenv(long struct) { return memGetAddress(struct + JAWTDrawingSurface.ENV); }
-    /** Unsafe version of {@link #target}. */
+    /** Unsafe version of {@link #target() target}. */
     public static long ntarget(long struct) { return memGetAddress(struct + JAWTDrawingSurface.TARGET); }
-    /** Unsafe version of {@link #Lock}. */
+    /** Unsafe version of {@link #Lock() Lock}. */
     public static long nLock(long struct) { return memGetAddress(struct + JAWTDrawingSurface.LOCK); }
-    /** Unsafe version of {@link #GetDrawingSurfaceInfo}. */
+    /** Unsafe version of {@link #GetDrawingSurfaceInfo() GetDrawingSurfaceInfo}. */
     public static long nGetDrawingSurfaceInfo(long struct) { return memGetAddress(struct + JAWTDrawingSurface.GETDRAWINGSURFACEINFO); }
-    /** Unsafe version of {@link #FreeDrawingSurfaceInfo}. */
+    /** Unsafe version of {@link #FreeDrawingSurfaceInfo() FreeDrawingSurfaceInfo}. */
     public static long nFreeDrawingSurfaceInfo(long struct) { return memGetAddress(struct + JAWTDrawingSurface.FREEDRAWINGSURFACEINFO); }
-    /** Unsafe version of {@link #Unlock}. */
+    /** Unsafe version of {@link #Unlock() Unlock}. */
     public static long nUnlock(long struct) { return memGetAddress(struct + JAWTDrawingSurface.UNLOCK); }
 
     // -----------------------------------
@@ -190,23 +185,17 @@ public class JAWTDrawingSurface extends Struct<JAWTDrawingSurface> {
         }
 
         /** @return the value of the {@code env} field. */
-        @NativeType("JNIEnv *")
-        public long env() { return JAWTDrawingSurface.nenv(address()); }
+        public @NativeType("JNIEnv *") long env() { return JAWTDrawingSurface.nenv(address()); }
         /** @return the value of the {@code target} field. */
-        @NativeType("jobject")
-        public long target() { return JAWTDrawingSurface.ntarget(address()); }
+        public @NativeType("jobject") long target() { return JAWTDrawingSurface.ntarget(address()); }
         /** @return the value of the {@code Lock} field. */
-        @NativeType("void *")
-        public long Lock() { return JAWTDrawingSurface.nLock(address()); }
+        public @NativeType("void *") long Lock() { return JAWTDrawingSurface.nLock(address()); }
         /** @return the value of the {@code GetDrawingSurfaceInfo} field. */
-        @NativeType("void *")
-        public long GetDrawingSurfaceInfo() { return JAWTDrawingSurface.nGetDrawingSurfaceInfo(address()); }
+        public @NativeType("void *") long GetDrawingSurfaceInfo() { return JAWTDrawingSurface.nGetDrawingSurfaceInfo(address()); }
         /** @return the value of the {@code FreeDrawingSurfaceInfo} field. */
-        @NativeType("void *")
-        public long FreeDrawingSurfaceInfo() { return JAWTDrawingSurface.nFreeDrawingSurfaceInfo(address()); }
+        public @NativeType("void *") long FreeDrawingSurfaceInfo() { return JAWTDrawingSurface.nFreeDrawingSurfaceInfo(address()); }
         /** @return the value of the {@code Unlock} field. */
-        @NativeType("void *")
-        public long Unlock() { return JAWTDrawingSurface.nUnlock(address()); }
+        public @NativeType("void *") long Unlock() { return JAWTDrawingSurface.nUnlock(address()); }
 
     }
 

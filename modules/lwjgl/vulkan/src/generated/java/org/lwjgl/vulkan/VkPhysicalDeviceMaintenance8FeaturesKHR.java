@@ -13,7 +13,6 @@ import org.lwjgl.*;
 import org.lwjgl.system.*;
 
 import static org.lwjgl.system.MemoryUtil.*;
-import static org.lwjgl.system.MemoryStack.*;
 
 /**
  * <pre>{@code
@@ -38,7 +37,7 @@ public class VkPhysicalDeviceMaintenance8FeaturesKHR extends Struct<VkPhysicalDe
         MAINTENANCE8;
 
     static {
-        Layout layout = __struct(
+        var layout = __struct(
             __member(4),
             __member(POINTER_SIZE),
             __member(4)
@@ -68,21 +67,19 @@ public class VkPhysicalDeviceMaintenance8FeaturesKHR extends Struct<VkPhysicalDe
      * <p>The created instance holds a strong reference to the container object.</p>
      */
     public VkPhysicalDeviceMaintenance8FeaturesKHR(ByteBuffer container) {
-        super(memAddress(container), __checkContainer(container, SIZEOF));
+        __checkContainer(container, SIZEOF);
+        super(memAddress(container), container);
     }
 
     @Override
     public int sizeof() { return SIZEOF; }
 
     /** @return the value of the {@code sType} field. */
-    @NativeType("VkStructureType")
-    public int sType() { return nsType(address()); }
+    public @NativeType("VkStructureType") int sType() { return nsType(address()); }
     /** @return the value of the {@code pNext} field. */
-    @NativeType("void *")
-    public long pNext() { return npNext(address()); }
+    public @NativeType("void *") long pNext() { return npNext(address()); }
     /** @return the value of the {@code maintenance8} field. */
-    @NativeType("VkBool32")
-    public boolean maintenance8() { return nmaintenance8(address()) != 0; }
+    public @NativeType("VkBool32") boolean maintenance8() { return nmaintenance8(address()) != 0; }
 
     /** Sets the specified value to the {@code sType} field. */
     public VkPhysicalDeviceMaintenance8FeaturesKHR sType(@NativeType("VkStructureType") int value) { nsType(address(), value); return this; }
@@ -102,7 +99,6 @@ public class VkPhysicalDeviceMaintenance8FeaturesKHR extends Struct<VkPhysicalDe
         sType(sType);
         pNext(pNext);
         maintenance8(maintenance8);
-
         return this;
     }
 
@@ -132,7 +128,7 @@ public class VkPhysicalDeviceMaintenance8FeaturesKHR extends Struct<VkPhysicalDe
 
     /** Returns a new {@code VkPhysicalDeviceMaintenance8FeaturesKHR} instance allocated with {@link BufferUtils}. */
     public static VkPhysicalDeviceMaintenance8FeaturesKHR create() {
-        ByteBuffer container = BufferUtils.createByteBuffer(SIZEOF);
+        var container = BufferUtils.createByteBuffer(SIZEOF);
         return new VkPhysicalDeviceMaintenance8FeaturesKHR(memAddress(container), container);
     }
 
@@ -170,7 +166,7 @@ public class VkPhysicalDeviceMaintenance8FeaturesKHR extends Struct<VkPhysicalDe
      * @param capacity the buffer capacity
      */
     public static VkPhysicalDeviceMaintenance8FeaturesKHR.Buffer create(int capacity) {
-        ByteBuffer container = __create(capacity, SIZEOF);
+        var container = __create(capacity, SIZEOF);
         return new Buffer(memAddress(container), container, -1, 0, capacity, capacity);
     }
 
@@ -229,11 +225,11 @@ public class VkPhysicalDeviceMaintenance8FeaturesKHR extends Struct<VkPhysicalDe
 
     // -----------------------------------
 
-    /** Unsafe version of {@link #sType}. */
+    /** Unsafe version of {@link #sType() sType}. */
     public static int nsType(long struct) { return memGetInt(struct + VkPhysicalDeviceMaintenance8FeaturesKHR.STYPE); }
-    /** Unsafe version of {@link #pNext}. */
+    /** Unsafe version of {@link #pNext() pNext}. */
     public static long npNext(long struct) { return memGetAddress(struct + VkPhysicalDeviceMaintenance8FeaturesKHR.PNEXT); }
-    /** Unsafe version of {@link #maintenance8}. */
+    /** Unsafe version of {@link #maintenance8() maintenance8}. */
     public static int nmaintenance8(long struct) { return memGetInt(struct + VkPhysicalDeviceMaintenance8FeaturesKHR.MAINTENANCE8); }
 
     /** Unsafe version of {@link #sType(int) sType}. */
@@ -287,14 +283,11 @@ public class VkPhysicalDeviceMaintenance8FeaturesKHR extends Struct<VkPhysicalDe
         }
 
         /** @return the value of the {@code sType} field. */
-        @NativeType("VkStructureType")
-        public int sType() { return VkPhysicalDeviceMaintenance8FeaturesKHR.nsType(address()); }
+        public @NativeType("VkStructureType") int sType() { return VkPhysicalDeviceMaintenance8FeaturesKHR.nsType(address()); }
         /** @return the value of the {@code pNext} field. */
-        @NativeType("void *")
-        public long pNext() { return VkPhysicalDeviceMaintenance8FeaturesKHR.npNext(address()); }
+        public @NativeType("void *") long pNext() { return VkPhysicalDeviceMaintenance8FeaturesKHR.npNext(address()); }
         /** @return the value of the {@code maintenance8} field. */
-        @NativeType("VkBool32")
-        public boolean maintenance8() { return VkPhysicalDeviceMaintenance8FeaturesKHR.nmaintenance8(address()) != 0; }
+        public @NativeType("VkBool32") boolean maintenance8() { return VkPhysicalDeviceMaintenance8FeaturesKHR.nmaintenance8(address()) != 0; }
 
         /** Sets the specified value to the {@code sType} field. */
         public VkPhysicalDeviceMaintenance8FeaturesKHR.Buffer sType(@NativeType("VkStructureType") int value) { VkPhysicalDeviceMaintenance8FeaturesKHR.nsType(address(), value); return this; }

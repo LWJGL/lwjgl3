@@ -13,7 +13,6 @@ import org.lwjgl.*;
 import org.lwjgl.system.*;
 
 import static org.lwjgl.system.MemoryUtil.*;
-import static org.lwjgl.system.MemoryStack.*;
 
 /**
  * <pre><code>
@@ -48,7 +47,7 @@ public class XrVisibilityMaskKHR extends Struct<XrVisibilityMaskKHR> implements 
         INDICES;
 
     static {
-        Layout layout = __struct(
+        var layout = __struct(
             __member(4),
             __member(POINTER_SIZE),
             __member(4),
@@ -88,36 +87,29 @@ public class XrVisibilityMaskKHR extends Struct<XrVisibilityMaskKHR> implements 
      * <p>The created instance holds a strong reference to the container object.</p>
      */
     public XrVisibilityMaskKHR(ByteBuffer container) {
-        super(memAddress(container), __checkContainer(container, SIZEOF));
+        __checkContainer(container, SIZEOF);
+        super(memAddress(container), container);
     }
 
     @Override
     public int sizeof() { return SIZEOF; }
 
     /** @return the value of the {@code type} field. */
-    @NativeType("XrStructureType")
-    public int type() { return ntype(address()); }
+    public @NativeType("XrStructureType") int type() { return ntype(address()); }
     /** @return the value of the {@code next} field. */
-    @NativeType("void *")
-    public long next() { return nnext(address()); }
+    public @NativeType("void *") long next() { return nnext(address()); }
     /** @return the value of the {@code vertexCapacityInput} field. */
-    @NativeType("uint32_t")
-    public int vertexCapacityInput() { return nvertexCapacityInput(address()); }
+    public @NativeType("uint32_t") int vertexCapacityInput() { return nvertexCapacityInput(address()); }
     /** @return the value of the {@code vertexCountOutput} field. */
-    @NativeType("uint32_t")
-    public int vertexCountOutput() { return nvertexCountOutput(address()); }
+    public @NativeType("uint32_t") int vertexCountOutput() { return nvertexCountOutput(address()); }
     /** @return a {@link XrVector2f.Buffer} view of the struct array pointed to by the {@code vertices} field. */
-    @NativeType("XrVector2f *")
-    public XrVector2f.@Nullable Buffer vertices() { return nvertices(address()); }
+    public @NativeType("XrVector2f *") XrVector2f.@Nullable Buffer vertices() { return nvertices(address()); }
     /** @return the value of the {@code indexCapacityInput} field. */
-    @NativeType("uint32_t")
-    public int indexCapacityInput() { return nindexCapacityInput(address()); }
+    public @NativeType("uint32_t") int indexCapacityInput() { return nindexCapacityInput(address()); }
     /** @return the value of the {@code indexCountOutput} field. */
-    @NativeType("uint32_t")
-    public int indexCountOutput() { return nindexCountOutput(address()); }
+    public @NativeType("uint32_t") int indexCountOutput() { return nindexCountOutput(address()); }
     /** @return a {@link IntBuffer} view of the data pointed to by the {@code indices} field. */
-    @NativeType("uint32_t *")
-    public @Nullable IntBuffer indices() { return nindices(address()); }
+    public @Nullable @NativeType("uint32_t *") IntBuffer indices() { return nindices(address()); }
 
     /** Sets the specified value to the {@code type} field. */
     public XrVisibilityMaskKHR type(@NativeType("XrStructureType") int value) { ntype(address(), value); return this; }
@@ -157,7 +149,6 @@ public class XrVisibilityMaskKHR extends Struct<XrVisibilityMaskKHR> implements 
         indexCapacityInput(indexCapacityInput);
         indexCountOutput(indexCountOutput);
         indices(indices);
-
         return this;
     }
 
@@ -187,7 +178,7 @@ public class XrVisibilityMaskKHR extends Struct<XrVisibilityMaskKHR> implements 
 
     /** Returns a new {@code XrVisibilityMaskKHR} instance allocated with {@link BufferUtils}. */
     public static XrVisibilityMaskKHR create() {
-        ByteBuffer container = BufferUtils.createByteBuffer(SIZEOF);
+        var container = BufferUtils.createByteBuffer(SIZEOF);
         return new XrVisibilityMaskKHR(memAddress(container), container);
     }
 
@@ -225,7 +216,7 @@ public class XrVisibilityMaskKHR extends Struct<XrVisibilityMaskKHR> implements 
      * @param capacity the buffer capacity
      */
     public static XrVisibilityMaskKHR.Buffer create(int capacity) {
-        ByteBuffer container = __create(capacity, SIZEOF);
+        var container = __create(capacity, SIZEOF);
         return new Buffer(memAddress(container), container, -1, 0, capacity, capacity);
     }
 
@@ -284,19 +275,19 @@ public class XrVisibilityMaskKHR extends Struct<XrVisibilityMaskKHR> implements 
 
     // -----------------------------------
 
-    /** Unsafe version of {@link #type}. */
+    /** Unsafe version of {@link #type() type}. */
     public static int ntype(long struct) { return memGetInt(struct + XrVisibilityMaskKHR.TYPE); }
-    /** Unsafe version of {@link #next}. */
+    /** Unsafe version of {@link #next() next}. */
     public static long nnext(long struct) { return memGetAddress(struct + XrVisibilityMaskKHR.NEXT); }
-    /** Unsafe version of {@link #vertexCapacityInput}. */
+    /** Unsafe version of {@link #vertexCapacityInput() vertexCapacityInput}. */
     public static int nvertexCapacityInput(long struct) { return memGetInt(struct + XrVisibilityMaskKHR.VERTEXCAPACITYINPUT); }
-    /** Unsafe version of {@link #vertexCountOutput}. */
+    /** Unsafe version of {@link #vertexCountOutput() vertexCountOutput}. */
     public static int nvertexCountOutput(long struct) { return memGetInt(struct + XrVisibilityMaskKHR.VERTEXCOUNTOUTPUT); }
-    /** Unsafe version of {@link #vertices}. */
+    /** Unsafe version of {@link #vertices() vertices}. */
     public static XrVector2f.@Nullable Buffer nvertices(long struct) { return XrVector2f.createSafe(memGetAddress(struct + XrVisibilityMaskKHR.VERTICES), nvertexCapacityInput(struct)); }
-    /** Unsafe version of {@link #indexCapacityInput}. */
+    /** Unsafe version of {@link #indexCapacityInput() indexCapacityInput}. */
     public static int nindexCapacityInput(long struct) { return memGetInt(struct + XrVisibilityMaskKHR.INDEXCAPACITYINPUT); }
-    /** Unsafe version of {@link #indexCountOutput}. */
+    /** Unsafe version of {@link #indexCountOutput() indexCountOutput}. */
     public static int nindexCountOutput(long struct) { return memGetInt(struct + XrVisibilityMaskKHR.INDEXCOUNTOUTPUT); }
     /** Unsafe version of {@link #indices() indices}. */
     public static @Nullable IntBuffer nindices(long struct) { return memIntBufferSafe(memGetAddress(struct + XrVisibilityMaskKHR.INDICES), nindexCapacityInput(struct)); }
@@ -310,13 +301,23 @@ public class XrVisibilityMaskKHR extends Struct<XrVisibilityMaskKHR> implements 
     /** Unsafe version of {@link #vertexCountOutput(int) vertexCountOutput}. */
     public static void nvertexCountOutput(long struct, int value) { memPutInt(struct + XrVisibilityMaskKHR.VERTEXCOUNTOUTPUT, value); }
     /** Unsafe version of {@link #vertices(XrVector2f.Buffer) vertices}. */
-    public static void nvertices(long struct, XrVector2f.@Nullable Buffer value) { memPutAddress(struct + XrVisibilityMaskKHR.VERTICES, memAddressSafe(value)); if (value != null) { nvertexCapacityInput(struct, value.remaining()); } }
+    public static void nvertices(long struct, XrVector2f.@Nullable Buffer value) {
+        memPutAddress(struct + XrVisibilityMaskKHR.VERTICES, memAddressSafe(value));
+        if (value != null) {
+            nvertexCapacityInput(struct, value.remaining());
+        }
+    }
     /** Sets the specified value to the {@code indexCapacityInput} field of the specified {@code struct}. */
     public static void nindexCapacityInput(long struct, int value) { memPutInt(struct + XrVisibilityMaskKHR.INDEXCAPACITYINPUT, value); }
     /** Unsafe version of {@link #indexCountOutput(int) indexCountOutput}. */
     public static void nindexCountOutput(long struct, int value) { memPutInt(struct + XrVisibilityMaskKHR.INDEXCOUNTOUTPUT, value); }
     /** Unsafe version of {@link #indices(IntBuffer) indices}. */
-    public static void nindices(long struct, @Nullable IntBuffer value) { memPutAddress(struct + XrVisibilityMaskKHR.INDICES, memAddressSafe(value)); if (value != null) { nindexCapacityInput(struct, value.remaining()); } }
+    public static void nindices(long struct, @Nullable IntBuffer value) {
+        memPutAddress(struct + XrVisibilityMaskKHR.INDICES, memAddressSafe(value));
+        if (value != null) {
+            nindexCapacityInput(struct, value.remaining());
+        }
+    }
 
     // -----------------------------------
 
@@ -362,29 +363,21 @@ public class XrVisibilityMaskKHR extends Struct<XrVisibilityMaskKHR> implements 
         }
 
         /** @return the value of the {@code type} field. */
-        @NativeType("XrStructureType")
-        public int type() { return XrVisibilityMaskKHR.ntype(address()); }
+        public @NativeType("XrStructureType") int type() { return XrVisibilityMaskKHR.ntype(address()); }
         /** @return the value of the {@code next} field. */
-        @NativeType("void *")
-        public long next() { return XrVisibilityMaskKHR.nnext(address()); }
+        public @NativeType("void *") long next() { return XrVisibilityMaskKHR.nnext(address()); }
         /** @return the value of the {@code vertexCapacityInput} field. */
-        @NativeType("uint32_t")
-        public int vertexCapacityInput() { return XrVisibilityMaskKHR.nvertexCapacityInput(address()); }
+        public @NativeType("uint32_t") int vertexCapacityInput() { return XrVisibilityMaskKHR.nvertexCapacityInput(address()); }
         /** @return the value of the {@code vertexCountOutput} field. */
-        @NativeType("uint32_t")
-        public int vertexCountOutput() { return XrVisibilityMaskKHR.nvertexCountOutput(address()); }
+        public @NativeType("uint32_t") int vertexCountOutput() { return XrVisibilityMaskKHR.nvertexCountOutput(address()); }
         /** @return a {@link XrVector2f.Buffer} view of the struct array pointed to by the {@code vertices} field. */
-        @NativeType("XrVector2f *")
-        public XrVector2f.@Nullable Buffer vertices() { return XrVisibilityMaskKHR.nvertices(address()); }
+        public @NativeType("XrVector2f *") XrVector2f.@Nullable Buffer vertices() { return XrVisibilityMaskKHR.nvertices(address()); }
         /** @return the value of the {@code indexCapacityInput} field. */
-        @NativeType("uint32_t")
-        public int indexCapacityInput() { return XrVisibilityMaskKHR.nindexCapacityInput(address()); }
+        public @NativeType("uint32_t") int indexCapacityInput() { return XrVisibilityMaskKHR.nindexCapacityInput(address()); }
         /** @return the value of the {@code indexCountOutput} field. */
-        @NativeType("uint32_t")
-        public int indexCountOutput() { return XrVisibilityMaskKHR.nindexCountOutput(address()); }
+        public @NativeType("uint32_t") int indexCountOutput() { return XrVisibilityMaskKHR.nindexCountOutput(address()); }
         /** @return a {@link IntBuffer} view of the data pointed to by the {@code indices} field. */
-        @NativeType("uint32_t *")
-        public @Nullable IntBuffer indices() { return XrVisibilityMaskKHR.nindices(address()); }
+        public @Nullable @NativeType("uint32_t *") IntBuffer indices() { return XrVisibilityMaskKHR.nindices(address()); }
 
         /** Sets the specified value to the {@code type} field. */
         public XrVisibilityMaskKHR.Buffer type(@NativeType("XrStructureType") int value) { XrVisibilityMaskKHR.ntype(address(), value); return this; }

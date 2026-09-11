@@ -13,7 +13,6 @@ import org.lwjgl.*;
 import org.lwjgl.system.*;
 
 import static org.lwjgl.system.MemoryUtil.*;
-import static org.lwjgl.system.MemoryStack.*;
 
 /**
  * <pre>{@code
@@ -36,7 +35,7 @@ public class FMOD_DSP_PARAMETER_ATTENUATION_RANGE extends Struct<FMOD_DSP_PARAME
         MAX;
 
     static {
-        Layout layout = __struct(
+        var layout = __struct(
             __member(4),
             __member(4)
         );
@@ -64,7 +63,8 @@ public class FMOD_DSP_PARAMETER_ATTENUATION_RANGE extends Struct<FMOD_DSP_PARAME
      * <p>The created instance holds a strong reference to the container object.</p>
      */
     public FMOD_DSP_PARAMETER_ATTENUATION_RANGE(ByteBuffer container) {
-        super(memAddress(container), __checkContainer(container, SIZEOF));
+        __checkContainer(container, SIZEOF);
+        super(memAddress(container), container);
     }
 
     @Override
@@ -87,7 +87,6 @@ public class FMOD_DSP_PARAMETER_ATTENUATION_RANGE extends Struct<FMOD_DSP_PARAME
     ) {
         min(min);
         max(max);
-
         return this;
     }
 
@@ -117,7 +116,7 @@ public class FMOD_DSP_PARAMETER_ATTENUATION_RANGE extends Struct<FMOD_DSP_PARAME
 
     /** Returns a new {@code FMOD_DSP_PARAMETER_ATTENUATION_RANGE} instance allocated with {@link BufferUtils}. */
     public static FMOD_DSP_PARAMETER_ATTENUATION_RANGE create() {
-        ByteBuffer container = BufferUtils.createByteBuffer(SIZEOF);
+        var container = BufferUtils.createByteBuffer(SIZEOF);
         return new FMOD_DSP_PARAMETER_ATTENUATION_RANGE(memAddress(container), container);
     }
 
@@ -155,7 +154,7 @@ public class FMOD_DSP_PARAMETER_ATTENUATION_RANGE extends Struct<FMOD_DSP_PARAME
      * @param capacity the buffer capacity
      */
     public static FMOD_DSP_PARAMETER_ATTENUATION_RANGE.Buffer create(int capacity) {
-        ByteBuffer container = __create(capacity, SIZEOF);
+        var container = __create(capacity, SIZEOF);
         return new Buffer(memAddress(container), container, -1, 0, capacity, capacity);
     }
 
@@ -214,9 +213,9 @@ public class FMOD_DSP_PARAMETER_ATTENUATION_RANGE extends Struct<FMOD_DSP_PARAME
 
     // -----------------------------------
 
-    /** Unsafe version of {@link #min}. */
+    /** Unsafe version of {@link #min() min}. */
     public static float nmin(long struct) { return memGetFloat(struct + FMOD_DSP_PARAMETER_ATTENUATION_RANGE.MIN); }
-    /** Unsafe version of {@link #max}. */
+    /** Unsafe version of {@link #max() max}. */
     public static float nmax(long struct) { return memGetFloat(struct + FMOD_DSP_PARAMETER_ATTENUATION_RANGE.MAX); }
 
     /** Unsafe version of {@link #min(float) min}. */

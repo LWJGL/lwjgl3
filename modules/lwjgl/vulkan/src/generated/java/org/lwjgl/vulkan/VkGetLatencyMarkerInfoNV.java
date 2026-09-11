@@ -13,7 +13,6 @@ import org.lwjgl.*;
 import org.lwjgl.system.*;
 
 import static org.lwjgl.system.MemoryUtil.*;
-import static org.lwjgl.system.MemoryStack.*;
 
 /**
  * <pre><code>
@@ -40,7 +39,7 @@ public class VkGetLatencyMarkerInfoNV extends Struct<VkGetLatencyMarkerInfoNV> i
         PTIMINGS;
 
     static {
-        Layout layout = __struct(
+        var layout = __struct(
             __member(4),
             __member(POINTER_SIZE),
             __member(4),
@@ -72,24 +71,21 @@ public class VkGetLatencyMarkerInfoNV extends Struct<VkGetLatencyMarkerInfoNV> i
      * <p>The created instance holds a strong reference to the container object.</p>
      */
     public VkGetLatencyMarkerInfoNV(ByteBuffer container) {
-        super(memAddress(container), __checkContainer(container, SIZEOF));
+        __checkContainer(container, SIZEOF);
+        super(memAddress(container), container);
     }
 
     @Override
     public int sizeof() { return SIZEOF; }
 
     /** @return the value of the {@code sType} field. */
-    @NativeType("VkStructureType")
-    public int sType() { return nsType(address()); }
+    public @NativeType("VkStructureType") int sType() { return nsType(address()); }
     /** @return the value of the {@code pNext} field. */
-    @NativeType("void const *")
-    public long pNext() { return npNext(address()); }
+    public @NativeType("void const *") long pNext() { return npNext(address()); }
     /** @return the value of the {@code timingCount} field. */
-    @NativeType("uint32_t")
-    public int timingCount() { return ntimingCount(address()); }
+    public @NativeType("uint32_t") int timingCount() { return ntimingCount(address()); }
     /** @return a {@link VkLatencyTimingsFrameReportNV.Buffer} view of the struct array pointed to by the {@code pTimings} field. */
-    @NativeType("VkLatencyTimingsFrameReportNV *")
-    public VkLatencyTimingsFrameReportNV.@Nullable Buffer pTimings() { return npTimings(address()); }
+    public @NativeType("VkLatencyTimingsFrameReportNV *") VkLatencyTimingsFrameReportNV.@Nullable Buffer pTimings() { return npTimings(address()); }
 
     /** Sets the specified value to the {@code sType} field. */
     public VkGetLatencyMarkerInfoNV sType(@NativeType("VkStructureType") int value) { nsType(address(), value); return this; }
@@ -113,7 +109,6 @@ public class VkGetLatencyMarkerInfoNV extends Struct<VkGetLatencyMarkerInfoNV> i
         pNext(pNext);
         timingCount(timingCount);
         pTimings(pTimings);
-
         return this;
     }
 
@@ -143,7 +138,7 @@ public class VkGetLatencyMarkerInfoNV extends Struct<VkGetLatencyMarkerInfoNV> i
 
     /** Returns a new {@code VkGetLatencyMarkerInfoNV} instance allocated with {@link BufferUtils}. */
     public static VkGetLatencyMarkerInfoNV create() {
-        ByteBuffer container = BufferUtils.createByteBuffer(SIZEOF);
+        var container = BufferUtils.createByteBuffer(SIZEOF);
         return new VkGetLatencyMarkerInfoNV(memAddress(container), container);
     }
 
@@ -181,7 +176,7 @@ public class VkGetLatencyMarkerInfoNV extends Struct<VkGetLatencyMarkerInfoNV> i
      * @param capacity the buffer capacity
      */
     public static VkGetLatencyMarkerInfoNV.Buffer create(int capacity) {
-        ByteBuffer container = __create(capacity, SIZEOF);
+        var container = __create(capacity, SIZEOF);
         return new Buffer(memAddress(container), container, -1, 0, capacity, capacity);
     }
 
@@ -240,13 +235,13 @@ public class VkGetLatencyMarkerInfoNV extends Struct<VkGetLatencyMarkerInfoNV> i
 
     // -----------------------------------
 
-    /** Unsafe version of {@link #sType}. */
+    /** Unsafe version of {@link #sType() sType}. */
     public static int nsType(long struct) { return memGetInt(struct + VkGetLatencyMarkerInfoNV.STYPE); }
-    /** Unsafe version of {@link #pNext}. */
+    /** Unsafe version of {@link #pNext() pNext}. */
     public static long npNext(long struct) { return memGetAddress(struct + VkGetLatencyMarkerInfoNV.PNEXT); }
-    /** Unsafe version of {@link #timingCount}. */
+    /** Unsafe version of {@link #timingCount() timingCount}. */
     public static int ntimingCount(long struct) { return memGetInt(struct + VkGetLatencyMarkerInfoNV.TIMINGCOUNT); }
-    /** Unsafe version of {@link #pTimings}. */
+    /** Unsafe version of {@link #pTimings() pTimings}. */
     public static VkLatencyTimingsFrameReportNV.@Nullable Buffer npTimings(long struct) { return VkLatencyTimingsFrameReportNV.createSafe(memGetAddress(struct + VkGetLatencyMarkerInfoNV.PTIMINGS), ntimingCount(struct)); }
 
     /** Unsafe version of {@link #sType(int) sType}. */
@@ -256,7 +251,12 @@ public class VkGetLatencyMarkerInfoNV extends Struct<VkGetLatencyMarkerInfoNV> i
     /** Sets the specified value to the {@code timingCount} field of the specified {@code struct}. */
     public static void ntimingCount(long struct, int value) { memPutInt(struct + VkGetLatencyMarkerInfoNV.TIMINGCOUNT, value); }
     /** Unsafe version of {@link #pTimings(VkLatencyTimingsFrameReportNV.Buffer) pTimings}. */
-    public static void npTimings(long struct, VkLatencyTimingsFrameReportNV.@Nullable Buffer value) { memPutAddress(struct + VkGetLatencyMarkerInfoNV.PTIMINGS, memAddressSafe(value)); if (value != null) { ntimingCount(struct, value.remaining()); } }
+    public static void npTimings(long struct, VkLatencyTimingsFrameReportNV.@Nullable Buffer value) {
+        memPutAddress(struct + VkGetLatencyMarkerInfoNV.PTIMINGS, memAddressSafe(value));
+        if (value != null) {
+            ntimingCount(struct, value.remaining());
+        }
+    }
 
     // -----------------------------------
 
@@ -302,17 +302,13 @@ public class VkGetLatencyMarkerInfoNV extends Struct<VkGetLatencyMarkerInfoNV> i
         }
 
         /** @return the value of the {@code sType} field. */
-        @NativeType("VkStructureType")
-        public int sType() { return VkGetLatencyMarkerInfoNV.nsType(address()); }
+        public @NativeType("VkStructureType") int sType() { return VkGetLatencyMarkerInfoNV.nsType(address()); }
         /** @return the value of the {@code pNext} field. */
-        @NativeType("void const *")
-        public long pNext() { return VkGetLatencyMarkerInfoNV.npNext(address()); }
+        public @NativeType("void const *") long pNext() { return VkGetLatencyMarkerInfoNV.npNext(address()); }
         /** @return the value of the {@code timingCount} field. */
-        @NativeType("uint32_t")
-        public int timingCount() { return VkGetLatencyMarkerInfoNV.ntimingCount(address()); }
+        public @NativeType("uint32_t") int timingCount() { return VkGetLatencyMarkerInfoNV.ntimingCount(address()); }
         /** @return a {@link VkLatencyTimingsFrameReportNV.Buffer} view of the struct array pointed to by the {@code pTimings} field. */
-        @NativeType("VkLatencyTimingsFrameReportNV *")
-        public VkLatencyTimingsFrameReportNV.@Nullable Buffer pTimings() { return VkGetLatencyMarkerInfoNV.npTimings(address()); }
+        public @NativeType("VkLatencyTimingsFrameReportNV *") VkLatencyTimingsFrameReportNV.@Nullable Buffer pTimings() { return VkGetLatencyMarkerInfoNV.npTimings(address()); }
 
         /** Sets the specified value to the {@code sType} field. */
         public VkGetLatencyMarkerInfoNV.Buffer sType(@NativeType("VkStructureType") int value) { VkGetLatencyMarkerInfoNV.nsType(address(), value); return this; }

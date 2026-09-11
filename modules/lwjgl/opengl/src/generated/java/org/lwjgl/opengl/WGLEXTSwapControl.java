@@ -5,12 +5,23 @@
  */
 package org.lwjgl.opengl;
 
-import org.lwjgl.system.*;
+import java.lang.foreign.*;
 
-import static org.lwjgl.system.Checks.*;
-import static org.lwjgl.system.JNI.*;
+import org.lwjgl.system.*;
+import org.lwjgl.system.ffm.*;
+
+import static org.lwjgl.system.ffm.FFM.*;
 
 public class WGLEXTSwapControl {
+
+    public static final Binding $ = ffmGenerate(Binding.class, GL.LIBRARY_CONFIG);
+
+    @FFMFunctionAddress
+    @FFMPrefix("wgl")
+    public interface Binding {
+        @FFMBooleanInt boolean SwapIntervalEXT(MemorySegment __functionAddress, int interval);
+        int GetSwapIntervalEXT(MemorySegment __functionAddress);
+    }
 
     protected WGLEXTSwapControl() {
         throw new UnsupportedOperationException();
@@ -19,24 +30,17 @@ public class WGLEXTSwapControl {
     // --- [ wglSwapIntervalEXT ] ---
 
     /** {@code BOOL wglSwapIntervalEXT(int interval)} */
-    @NativeType("BOOL")
-    public static boolean wglSwapIntervalEXT(int interval) {
-        long __functionAddress = GL.getCapabilitiesWGL().wglSwapIntervalEXT;
-        if (CHECKS) {
-            check(__functionAddress);
-        }
-        return callI(interval, __functionAddress) != 0;
+    public static @NativeType("BOOL") boolean wglSwapIntervalEXT(int interval) {
+        var __functionAddress = GL.getCapabilitiesWGL().wglSwapIntervalEXT;
+        return $.SwapIntervalEXT(__functionAddress, interval);
     }
 
     // --- [ wglGetSwapIntervalEXT ] ---
 
     /** {@code int wglGetSwapIntervalEXT(void)} */
     public static int wglGetSwapIntervalEXT() {
-        long __functionAddress = GL.getCapabilitiesWGL().wglGetSwapIntervalEXT;
-        if (CHECKS) {
-            check(__functionAddress);
-        }
-        return callI(__functionAddress);
+        var __functionAddress = GL.getCapabilitiesWGL().wglGetSwapIntervalEXT;
+        return $.GetSwapIntervalEXT(__functionAddress);
     }
 
 }

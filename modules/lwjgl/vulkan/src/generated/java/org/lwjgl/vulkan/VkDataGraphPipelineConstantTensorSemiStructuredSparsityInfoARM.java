@@ -13,7 +13,6 @@ import org.lwjgl.*;
 import org.lwjgl.system.*;
 
 import static org.lwjgl.system.MemoryUtil.*;
-import static org.lwjgl.system.MemoryStack.*;
 
 /**
  * <pre>{@code
@@ -42,7 +41,7 @@ public class VkDataGraphPipelineConstantTensorSemiStructuredSparsityInfoARM exte
         GROUPSIZE;
 
     static {
-        Layout layout = __struct(
+        var layout = __struct(
             __member(4),
             __member(POINTER_SIZE),
             __member(4),
@@ -76,27 +75,23 @@ public class VkDataGraphPipelineConstantTensorSemiStructuredSparsityInfoARM exte
      * <p>The created instance holds a strong reference to the container object.</p>
      */
     public VkDataGraphPipelineConstantTensorSemiStructuredSparsityInfoARM(ByteBuffer container) {
-        super(memAddress(container), __checkContainer(container, SIZEOF));
+        __checkContainer(container, SIZEOF);
+        super(memAddress(container), container);
     }
 
     @Override
     public int sizeof() { return SIZEOF; }
 
     /** @return the value of the {@code sType} field. */
-    @NativeType("VkStructureType")
-    public int sType() { return nsType(address()); }
+    public @NativeType("VkStructureType") int sType() { return nsType(address()); }
     /** @return the value of the {@code pNext} field. */
-    @NativeType("void const *")
-    public long pNext() { return npNext(address()); }
+    public @NativeType("void const *") long pNext() { return npNext(address()); }
     /** @return the value of the {@code dimension} field. */
-    @NativeType("uint32_t")
-    public int dimension() { return ndimension(address()); }
+    public @NativeType("uint32_t") int dimension() { return ndimension(address()); }
     /** @return the value of the {@code zeroCount} field. */
-    @NativeType("uint32_t")
-    public int zeroCount() { return nzeroCount(address()); }
+    public @NativeType("uint32_t") int zeroCount() { return nzeroCount(address()); }
     /** @return the value of the {@code groupSize} field. */
-    @NativeType("uint32_t")
-    public int groupSize() { return ngroupSize(address()); }
+    public @NativeType("uint32_t") int groupSize() { return ngroupSize(address()); }
 
     /** Sets the specified value to the {@code sType} field. */
     public VkDataGraphPipelineConstantTensorSemiStructuredSparsityInfoARM sType(@NativeType("VkStructureType") int value) { nsType(address(), value); return this; }
@@ -124,7 +119,6 @@ public class VkDataGraphPipelineConstantTensorSemiStructuredSparsityInfoARM exte
         dimension(dimension);
         zeroCount(zeroCount);
         groupSize(groupSize);
-
         return this;
     }
 
@@ -154,7 +148,7 @@ public class VkDataGraphPipelineConstantTensorSemiStructuredSparsityInfoARM exte
 
     /** Returns a new {@code VkDataGraphPipelineConstantTensorSemiStructuredSparsityInfoARM} instance allocated with {@link BufferUtils}. */
     public static VkDataGraphPipelineConstantTensorSemiStructuredSparsityInfoARM create() {
-        ByteBuffer container = BufferUtils.createByteBuffer(SIZEOF);
+        var container = BufferUtils.createByteBuffer(SIZEOF);
         return new VkDataGraphPipelineConstantTensorSemiStructuredSparsityInfoARM(memAddress(container), container);
     }
 
@@ -192,7 +186,7 @@ public class VkDataGraphPipelineConstantTensorSemiStructuredSparsityInfoARM exte
      * @param capacity the buffer capacity
      */
     public static VkDataGraphPipelineConstantTensorSemiStructuredSparsityInfoARM.Buffer create(int capacity) {
-        ByteBuffer container = __create(capacity, SIZEOF);
+        var container = __create(capacity, SIZEOF);
         return new Buffer(memAddress(container), container, -1, 0, capacity, capacity);
     }
 
@@ -251,15 +245,15 @@ public class VkDataGraphPipelineConstantTensorSemiStructuredSparsityInfoARM exte
 
     // -----------------------------------
 
-    /** Unsafe version of {@link #sType}. */
+    /** Unsafe version of {@link #sType() sType}. */
     public static int nsType(long struct) { return memGetInt(struct + VkDataGraphPipelineConstantTensorSemiStructuredSparsityInfoARM.STYPE); }
-    /** Unsafe version of {@link #pNext}. */
+    /** Unsafe version of {@link #pNext() pNext}. */
     public static long npNext(long struct) { return memGetAddress(struct + VkDataGraphPipelineConstantTensorSemiStructuredSparsityInfoARM.PNEXT); }
-    /** Unsafe version of {@link #dimension}. */
+    /** Unsafe version of {@link #dimension() dimension}. */
     public static int ndimension(long struct) { return memGetInt(struct + VkDataGraphPipelineConstantTensorSemiStructuredSparsityInfoARM.DIMENSION); }
-    /** Unsafe version of {@link #zeroCount}. */
+    /** Unsafe version of {@link #zeroCount() zeroCount}. */
     public static int nzeroCount(long struct) { return memGetInt(struct + VkDataGraphPipelineConstantTensorSemiStructuredSparsityInfoARM.ZEROCOUNT); }
-    /** Unsafe version of {@link #groupSize}. */
+    /** Unsafe version of {@link #groupSize() groupSize}. */
     public static int ngroupSize(long struct) { return memGetInt(struct + VkDataGraphPipelineConstantTensorSemiStructuredSparsityInfoARM.GROUPSIZE); }
 
     /** Unsafe version of {@link #sType(int) sType}. */
@@ -317,20 +311,15 @@ public class VkDataGraphPipelineConstantTensorSemiStructuredSparsityInfoARM exte
         }
 
         /** @return the value of the {@code sType} field. */
-        @NativeType("VkStructureType")
-        public int sType() { return VkDataGraphPipelineConstantTensorSemiStructuredSparsityInfoARM.nsType(address()); }
+        public @NativeType("VkStructureType") int sType() { return VkDataGraphPipelineConstantTensorSemiStructuredSparsityInfoARM.nsType(address()); }
         /** @return the value of the {@code pNext} field. */
-        @NativeType("void const *")
-        public long pNext() { return VkDataGraphPipelineConstantTensorSemiStructuredSparsityInfoARM.npNext(address()); }
+        public @NativeType("void const *") long pNext() { return VkDataGraphPipelineConstantTensorSemiStructuredSparsityInfoARM.npNext(address()); }
         /** @return the value of the {@code dimension} field. */
-        @NativeType("uint32_t")
-        public int dimension() { return VkDataGraphPipelineConstantTensorSemiStructuredSparsityInfoARM.ndimension(address()); }
+        public @NativeType("uint32_t") int dimension() { return VkDataGraphPipelineConstantTensorSemiStructuredSparsityInfoARM.ndimension(address()); }
         /** @return the value of the {@code zeroCount} field. */
-        @NativeType("uint32_t")
-        public int zeroCount() { return VkDataGraphPipelineConstantTensorSemiStructuredSparsityInfoARM.nzeroCount(address()); }
+        public @NativeType("uint32_t") int zeroCount() { return VkDataGraphPipelineConstantTensorSemiStructuredSparsityInfoARM.nzeroCount(address()); }
         /** @return the value of the {@code groupSize} field. */
-        @NativeType("uint32_t")
-        public int groupSize() { return VkDataGraphPipelineConstantTensorSemiStructuredSparsityInfoARM.ngroupSize(address()); }
+        public @NativeType("uint32_t") int groupSize() { return VkDataGraphPipelineConstantTensorSemiStructuredSparsityInfoARM.ngroupSize(address()); }
 
         /** Sets the specified value to the {@code sType} field. */
         public VkDataGraphPipelineConstantTensorSemiStructuredSparsityInfoARM.Buffer sType(@NativeType("VkStructureType") int value) { VkDataGraphPipelineConstantTensorSemiStructuredSparsityInfoARM.nsType(address(), value); return this; }

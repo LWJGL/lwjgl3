@@ -14,7 +14,6 @@ import org.lwjgl.system.*;
 
 import static org.lwjgl.system.Checks.*;
 import static org.lwjgl.system.MemoryUtil.*;
-import static org.lwjgl.system.MemoryStack.*;
 
 /**
  * <pre><code>
@@ -74,7 +73,7 @@ public class AIScene extends Struct<AIScene> implements NativeResource {
     static {
         AIString.createSafe(NULL);
 
-        Layout layout = __struct(
+        var layout = __struct(
             __member(4),
             __member(POINTER_SIZE),
             __member(4),
@@ -136,66 +135,49 @@ public class AIScene extends Struct<AIScene> implements NativeResource {
      * <p>The created instance holds a strong reference to the container object.</p>
      */
     public AIScene(ByteBuffer container) {
-        super(memAddress(container), __checkContainer(container, SIZEOF));
+        __checkContainer(container, SIZEOF);
+        super(memAddress(container), container);
     }
 
     @Override
     public int sizeof() { return SIZEOF; }
 
     /** @return the value of the {@code mFlags} field. */
-    @NativeType("unsigned int")
-    public int mFlags() { return nmFlags(address()); }
+    public @NativeType("unsigned int") int mFlags() { return nmFlags(address()); }
     /** @return a {@link AINode} view of the struct pointed to by the {@code mRootNode} field. */
-    @NativeType("struct aiNode *")
-    public @Nullable AINode mRootNode() { return nmRootNode(address()); }
+    public @Nullable @NativeType("struct aiNode *") AINode mRootNode() { return nmRootNode(address()); }
     /** @return the value of the {@code mNumMeshes} field. */
-    @NativeType("unsigned int")
-    public int mNumMeshes() { return nmNumMeshes(address()); }
+    public @NativeType("unsigned int") int mNumMeshes() { return nmNumMeshes(address()); }
     /** @return a {@link PointerBuffer} view of the data pointed to by the {@code mMeshes} field. */
-    @NativeType("struct aiMesh **")
-    public @Nullable PointerBuffer mMeshes() { return nmMeshes(address()); }
+    public @Nullable @NativeType("struct aiMesh **") PointerBuffer mMeshes() { return nmMeshes(address()); }
     /** @return the value of the {@code mNumMaterials} field. */
-    @NativeType("unsigned int")
-    public int mNumMaterials() { return nmNumMaterials(address()); }
+    public @NativeType("unsigned int") int mNumMaterials() { return nmNumMaterials(address()); }
     /** @return a {@link PointerBuffer} view of the data pointed to by the {@code mMaterials} field. */
-    @NativeType("struct aiMaterial **")
-    public @Nullable PointerBuffer mMaterials() { return nmMaterials(address()); }
+    public @Nullable @NativeType("struct aiMaterial **") PointerBuffer mMaterials() { return nmMaterials(address()); }
     /** @return the value of the {@code mNumAnimations} field. */
-    @NativeType("unsigned int")
-    public int mNumAnimations() { return nmNumAnimations(address()); }
+    public @NativeType("unsigned int") int mNumAnimations() { return nmNumAnimations(address()); }
     /** @return a {@link PointerBuffer} view of the data pointed to by the {@code mAnimations} field. */
-    @NativeType("struct aiAnimation **")
-    public @Nullable PointerBuffer mAnimations() { return nmAnimations(address()); }
+    public @Nullable @NativeType("struct aiAnimation **") PointerBuffer mAnimations() { return nmAnimations(address()); }
     /** @return the value of the {@code mNumTextures} field. */
-    @NativeType("unsigned int")
-    public int mNumTextures() { return nmNumTextures(address()); }
+    public @NativeType("unsigned int") int mNumTextures() { return nmNumTextures(address()); }
     /** @return a {@link PointerBuffer} view of the data pointed to by the {@code mTextures} field. */
-    @NativeType("struct aiTexture **")
-    public @Nullable PointerBuffer mTextures() { return nmTextures(address()); }
+    public @Nullable @NativeType("struct aiTexture **") PointerBuffer mTextures() { return nmTextures(address()); }
     /** @return the value of the {@code mNumLights} field. */
-    @NativeType("unsigned int")
-    public int mNumLights() { return nmNumLights(address()); }
+    public @NativeType("unsigned int") int mNumLights() { return nmNumLights(address()); }
     /** @return a {@link PointerBuffer} view of the data pointed to by the {@code mLights} field. */
-    @NativeType("struct aiLight **")
-    public @Nullable PointerBuffer mLights() { return nmLights(address()); }
+    public @Nullable @NativeType("struct aiLight **") PointerBuffer mLights() { return nmLights(address()); }
     /** @return the value of the {@code mNumCameras} field. */
-    @NativeType("unsigned int")
-    public int mNumCameras() { return nmNumCameras(address()); }
+    public @NativeType("unsigned int") int mNumCameras() { return nmNumCameras(address()); }
     /** @return a {@link PointerBuffer} view of the data pointed to by the {@code mCameras} field. */
-    @NativeType("struct aiCamera **")
-    public @Nullable PointerBuffer mCameras() { return nmCameras(address()); }
+    public @Nullable @NativeType("struct aiCamera **") PointerBuffer mCameras() { return nmCameras(address()); }
     /** @return a {@link AIMetaData} view of the struct pointed to by the {@code mMetaData} field. */
-    @NativeType("struct aiMetadata *")
-    public @Nullable AIMetaData mMetaData() { return nmMetaData(address()); }
+    public @Nullable @NativeType("struct aiMetadata *") AIMetaData mMetaData() { return nmMetaData(address()); }
     /** @return a {@link AIString} view of the {@code mName} field. */
-    @NativeType("struct aiString")
-    public AIString mName() { return nmName(address()); }
+    public @NativeType("struct aiString") AIString mName() { return nmName(address()); }
     /** @return the value of the {@code mNumSkeletons} field. */
-    @NativeType("unsigned int")
-    public int mNumSkeletons() { return nmNumSkeletons(address()); }
+    public @NativeType("unsigned int") int mNumSkeletons() { return nmNumSkeletons(address()); }
     /** @return a {@link PointerBuffer} view of the data pointed to by the {@code mSkeletons} field. */
-    @NativeType("struct aiSkeleton **")
-    public @Nullable PointerBuffer mSkeletons() { return nmSkeletons(address()); }
+    public @Nullable @NativeType("struct aiSkeleton **") PointerBuffer mSkeletons() { return nmSkeletons(address()); }
 
     /** Sets the specified value to the {@code mFlags} field. */
     public AIScene mFlags(@NativeType("unsigned int") int value) { nmFlags(address(), value); return this; }
@@ -247,7 +229,6 @@ public class AIScene extends Struct<AIScene> implements NativeResource {
         mMetaData(mMetaData);
         mName(mName);
         mSkeletons(mSkeletons);
-
         return this;
     }
 
@@ -277,7 +258,7 @@ public class AIScene extends Struct<AIScene> implements NativeResource {
 
     /** Returns a new {@code AIScene} instance allocated with {@link BufferUtils}. */
     public static AIScene create() {
-        ByteBuffer container = BufferUtils.createByteBuffer(SIZEOF);
+        var container = BufferUtils.createByteBuffer(SIZEOF);
         return new AIScene(memAddress(container), container);
     }
 
@@ -315,7 +296,7 @@ public class AIScene extends Struct<AIScene> implements NativeResource {
      * @param capacity the buffer capacity
      */
     public static AIScene.Buffer create(int capacity) {
-        ByteBuffer container = __create(capacity, SIZEOF);
+        var container = __create(capacity, SIZEOF);
         return new Buffer(memAddress(container), container, -1, 0, capacity, capacity);
     }
 
@@ -374,39 +355,39 @@ public class AIScene extends Struct<AIScene> implements NativeResource {
 
     // -----------------------------------
 
-    /** Unsafe version of {@link #mFlags}. */
+    /** Unsafe version of {@link #mFlags() mFlags}. */
     public static int nmFlags(long struct) { return memGetInt(struct + AIScene.MFLAGS); }
-    /** Unsafe version of {@link #mRootNode}. */
+    /** Unsafe version of {@link #mRootNode() mRootNode}. */
     public static @Nullable AINode nmRootNode(long struct) { return AINode.createSafe(memGetAddress(struct + AIScene.MROOTNODE)); }
-    /** Unsafe version of {@link #mNumMeshes}. */
+    /** Unsafe version of {@link #mNumMeshes() mNumMeshes}. */
     public static int nmNumMeshes(long struct) { return memGetInt(struct + AIScene.MNUMMESHES); }
     /** Unsafe version of {@link #mMeshes() mMeshes}. */
     public static @Nullable PointerBuffer nmMeshes(long struct) { return memPointerBufferSafe(memGetAddress(struct + AIScene.MMESHES), nmNumMeshes(struct)); }
-    /** Unsafe version of {@link #mNumMaterials}. */
+    /** Unsafe version of {@link #mNumMaterials() mNumMaterials}. */
     public static int nmNumMaterials(long struct) { return memGetInt(struct + AIScene.MNUMMATERIALS); }
     /** Unsafe version of {@link #mMaterials() mMaterials}. */
     public static @Nullable PointerBuffer nmMaterials(long struct) { return memPointerBufferSafe(memGetAddress(struct + AIScene.MMATERIALS), nmNumMaterials(struct)); }
-    /** Unsafe version of {@link #mNumAnimations}. */
+    /** Unsafe version of {@link #mNumAnimations() mNumAnimations}. */
     public static int nmNumAnimations(long struct) { return memGetInt(struct + AIScene.MNUMANIMATIONS); }
     /** Unsafe version of {@link #mAnimations() mAnimations}. */
     public static @Nullable PointerBuffer nmAnimations(long struct) { return memPointerBufferSafe(memGetAddress(struct + AIScene.MANIMATIONS), nmNumAnimations(struct)); }
-    /** Unsafe version of {@link #mNumTextures}. */
+    /** Unsafe version of {@link #mNumTextures() mNumTextures}. */
     public static int nmNumTextures(long struct) { return memGetInt(struct + AIScene.MNUMTEXTURES); }
     /** Unsafe version of {@link #mTextures() mTextures}. */
     public static @Nullable PointerBuffer nmTextures(long struct) { return memPointerBufferSafe(memGetAddress(struct + AIScene.MTEXTURES), nmNumTextures(struct)); }
-    /** Unsafe version of {@link #mNumLights}. */
+    /** Unsafe version of {@link #mNumLights() mNumLights}. */
     public static int nmNumLights(long struct) { return memGetInt(struct + AIScene.MNUMLIGHTS); }
     /** Unsafe version of {@link #mLights() mLights}. */
     public static @Nullable PointerBuffer nmLights(long struct) { return memPointerBufferSafe(memGetAddress(struct + AIScene.MLIGHTS), nmNumLights(struct)); }
-    /** Unsafe version of {@link #mNumCameras}. */
+    /** Unsafe version of {@link #mNumCameras() mNumCameras}. */
     public static int nmNumCameras(long struct) { return memGetInt(struct + AIScene.MNUMCAMERAS); }
     /** Unsafe version of {@link #mCameras() mCameras}. */
     public static @Nullable PointerBuffer nmCameras(long struct) { return memPointerBufferSafe(memGetAddress(struct + AIScene.MCAMERAS), nmNumCameras(struct)); }
-    /** Unsafe version of {@link #mMetaData}. */
+    /** Unsafe version of {@link #mMetaData() mMetaData}. */
     public static @Nullable AIMetaData nmMetaData(long struct) { return AIMetaData.createSafe(memGetAddress(struct + AIScene.MMETADATA)); }
-    /** Unsafe version of {@link #mName}. */
+    /** Unsafe version of {@link #mName() mName}. */
     public static AIString nmName(long struct) { return AIString.create(struct + AIScene.MNAME); }
-    /** Unsafe version of {@link #mNumSkeletons}. */
+    /** Unsafe version of {@link #mNumSkeletons() mNumSkeletons}. */
     public static int nmNumSkeletons(long struct) { return memGetInt(struct + AIScene.MNUMSKELETONS); }
     /** Unsafe version of {@link #mSkeletons() mSkeletons}. */
     public static @Nullable PointerBuffer nmSkeletons(long struct) { return memPointerBufferSafe(memGetAddress(struct + AIScene.MSKELETONS), nmNumSkeletons(struct)); }
@@ -419,27 +400,45 @@ public class AIScene extends Struct<AIScene> implements NativeResource {
     /** Sets the specified value to the {@code mNumMeshes} field of the specified {@code struct}. */
     public static void nmNumMeshes(long struct, int value) { memPutInt(struct + AIScene.MNUMMESHES, value); }
     /** Unsafe version of {@link #mMeshes(PointerBuffer) mMeshes}. */
-    public static void nmMeshes(long struct, @Nullable PointerBuffer value) { memPutAddress(struct + AIScene.MMESHES, memAddressSafe(value)); nmNumMeshes(struct, value == null ? 0 : value.remaining()); }
+    public static void nmMeshes(long struct, @Nullable PointerBuffer value) {
+        memPutAddress(struct + AIScene.MMESHES, memAddressSafe(value));
+        nmNumMeshes(struct, value == null ? 0 : value.remaining());
+    }
     /** Sets the specified value to the {@code mNumMaterials} field of the specified {@code struct}. */
     public static void nmNumMaterials(long struct, int value) { memPutInt(struct + AIScene.MNUMMATERIALS, value); }
     /** Unsafe version of {@link #mMaterials(PointerBuffer) mMaterials}. */
-    public static void nmMaterials(long struct, @Nullable PointerBuffer value) { memPutAddress(struct + AIScene.MMATERIALS, memAddressSafe(value)); nmNumMaterials(struct, value == null ? 0 : value.remaining()); }
+    public static void nmMaterials(long struct, @Nullable PointerBuffer value) {
+        memPutAddress(struct + AIScene.MMATERIALS, memAddressSafe(value));
+        nmNumMaterials(struct, value == null ? 0 : value.remaining());
+    }
     /** Sets the specified value to the {@code mNumAnimations} field of the specified {@code struct}. */
     public static void nmNumAnimations(long struct, int value) { memPutInt(struct + AIScene.MNUMANIMATIONS, value); }
     /** Unsafe version of {@link #mAnimations(PointerBuffer) mAnimations}. */
-    public static void nmAnimations(long struct, @Nullable PointerBuffer value) { memPutAddress(struct + AIScene.MANIMATIONS, memAddressSafe(value)); nmNumAnimations(struct, value == null ? 0 : value.remaining()); }
+    public static void nmAnimations(long struct, @Nullable PointerBuffer value) {
+        memPutAddress(struct + AIScene.MANIMATIONS, memAddressSafe(value));
+        nmNumAnimations(struct, value == null ? 0 : value.remaining());
+    }
     /** Sets the specified value to the {@code mNumTextures} field of the specified {@code struct}. */
     public static void nmNumTextures(long struct, int value) { memPutInt(struct + AIScene.MNUMTEXTURES, value); }
     /** Unsafe version of {@link #mTextures(PointerBuffer) mTextures}. */
-    public static void nmTextures(long struct, @Nullable PointerBuffer value) { memPutAddress(struct + AIScene.MTEXTURES, memAddressSafe(value)); nmNumTextures(struct, value == null ? 0 : value.remaining()); }
+    public static void nmTextures(long struct, @Nullable PointerBuffer value) {
+        memPutAddress(struct + AIScene.MTEXTURES, memAddressSafe(value));
+        nmNumTextures(struct, value == null ? 0 : value.remaining());
+    }
     /** Sets the specified value to the {@code mNumLights} field of the specified {@code struct}. */
     public static void nmNumLights(long struct, int value) { memPutInt(struct + AIScene.MNUMLIGHTS, value); }
     /** Unsafe version of {@link #mLights(PointerBuffer) mLights}. */
-    public static void nmLights(long struct, @Nullable PointerBuffer value) { memPutAddress(struct + AIScene.MLIGHTS, memAddressSafe(value)); nmNumLights(struct, value == null ? 0 : value.remaining()); }
+    public static void nmLights(long struct, @Nullable PointerBuffer value) {
+        memPutAddress(struct + AIScene.MLIGHTS, memAddressSafe(value));
+        nmNumLights(struct, value == null ? 0 : value.remaining());
+    }
     /** Sets the specified value to the {@code mNumCameras} field of the specified {@code struct}. */
     public static void nmNumCameras(long struct, int value) { memPutInt(struct + AIScene.MNUMCAMERAS, value); }
     /** Unsafe version of {@link #mCameras(PointerBuffer) mCameras}. */
-    public static void nmCameras(long struct, @Nullable PointerBuffer value) { memPutAddress(struct + AIScene.MCAMERAS, memAddressSafe(value)); nmNumCameras(struct, value == null ? 0 : value.remaining()); }
+    public static void nmCameras(long struct, @Nullable PointerBuffer value) {
+        memPutAddress(struct + AIScene.MCAMERAS, memAddressSafe(value));
+        nmNumCameras(struct, value == null ? 0 : value.remaining());
+    }
     /** Unsafe version of {@link #mMetaData(AIMetaData) mMetaData}. */
     public static void nmMetaData(long struct, @Nullable AIMetaData value) { memPutAddress(struct + AIScene.MMETADATA, memAddressSafe(value)); }
     /** Unsafe version of {@link #mName(AIString) mName}. */
@@ -447,7 +446,10 @@ public class AIScene extends Struct<AIScene> implements NativeResource {
     /** Sets the specified value to the {@code mNumSkeletons} field of the specified {@code struct}. */
     public static void nmNumSkeletons(long struct, int value) { memPutInt(struct + AIScene.MNUMSKELETONS, value); }
     /** Unsafe version of {@link #mSkeletons(PointerBuffer) mSkeletons}. */
-    public static void nmSkeletons(long struct, @Nullable PointerBuffer value) { memPutAddress(struct + AIScene.MSKELETONS, memAddressSafe(value)); nmNumSkeletons(struct, value == null ? 0 : value.remaining()); }
+    public static void nmSkeletons(long struct, @Nullable PointerBuffer value) {
+        memPutAddress(struct + AIScene.MSKELETONS, memAddressSafe(value));
+        nmNumSkeletons(struct, value == null ? 0 : value.remaining());
+    }
     static void nmPrivate(long struct, ByteBuffer value) { memPutAddress(struct + AIScene.MPRIVATE, memAddress(value)); }
 
     /**
@@ -456,7 +458,7 @@ public class AIScene extends Struct<AIScene> implements NativeResource {
      * @param struct the struct to validate
      */
     public static void validate(long struct) {
-        long mRootNode = memGetAddress(struct + AIScene.MROOTNODE);
+        var mRootNode = memGetAddress(struct + AIScene.MROOTNODE);
         if (mRootNode != NULL) {
             AINode.validate(mRootNode);
         }
@@ -478,7 +480,7 @@ public class AIScene extends Struct<AIScene> implements NativeResource {
         if (nmNumCameras(struct) != 0) {
             check(memGetAddress(struct + AIScene.MCAMERAS));
         }
-        long mMetaData = memGetAddress(struct + AIScene.MMETADATA);
+        var mMetaData = memGetAddress(struct + AIScene.MMETADATA);
         if (mMetaData != NULL) {
             AIMetaData.validate(mMetaData);
         }
@@ -531,59 +533,41 @@ public class AIScene extends Struct<AIScene> implements NativeResource {
         }
 
         /** @return the value of the {@code mFlags} field. */
-        @NativeType("unsigned int")
-        public int mFlags() { return AIScene.nmFlags(address()); }
+        public @NativeType("unsigned int") int mFlags() { return AIScene.nmFlags(address()); }
         /** @return a {@link AINode} view of the struct pointed to by the {@code mRootNode} field. */
-        @NativeType("struct aiNode *")
-        public @Nullable AINode mRootNode() { return AIScene.nmRootNode(address()); }
+        public @Nullable @NativeType("struct aiNode *") AINode mRootNode() { return AIScene.nmRootNode(address()); }
         /** @return the value of the {@code mNumMeshes} field. */
-        @NativeType("unsigned int")
-        public int mNumMeshes() { return AIScene.nmNumMeshes(address()); }
+        public @NativeType("unsigned int") int mNumMeshes() { return AIScene.nmNumMeshes(address()); }
         /** @return a {@link PointerBuffer} view of the data pointed to by the {@code mMeshes} field. */
-        @NativeType("struct aiMesh **")
-        public @Nullable PointerBuffer mMeshes() { return AIScene.nmMeshes(address()); }
+        public @Nullable @NativeType("struct aiMesh **") PointerBuffer mMeshes() { return AIScene.nmMeshes(address()); }
         /** @return the value of the {@code mNumMaterials} field. */
-        @NativeType("unsigned int")
-        public int mNumMaterials() { return AIScene.nmNumMaterials(address()); }
+        public @NativeType("unsigned int") int mNumMaterials() { return AIScene.nmNumMaterials(address()); }
         /** @return a {@link PointerBuffer} view of the data pointed to by the {@code mMaterials} field. */
-        @NativeType("struct aiMaterial **")
-        public @Nullable PointerBuffer mMaterials() { return AIScene.nmMaterials(address()); }
+        public @Nullable @NativeType("struct aiMaterial **") PointerBuffer mMaterials() { return AIScene.nmMaterials(address()); }
         /** @return the value of the {@code mNumAnimations} field. */
-        @NativeType("unsigned int")
-        public int mNumAnimations() { return AIScene.nmNumAnimations(address()); }
+        public @NativeType("unsigned int") int mNumAnimations() { return AIScene.nmNumAnimations(address()); }
         /** @return a {@link PointerBuffer} view of the data pointed to by the {@code mAnimations} field. */
-        @NativeType("struct aiAnimation **")
-        public @Nullable PointerBuffer mAnimations() { return AIScene.nmAnimations(address()); }
+        public @Nullable @NativeType("struct aiAnimation **") PointerBuffer mAnimations() { return AIScene.nmAnimations(address()); }
         /** @return the value of the {@code mNumTextures} field. */
-        @NativeType("unsigned int")
-        public int mNumTextures() { return AIScene.nmNumTextures(address()); }
+        public @NativeType("unsigned int") int mNumTextures() { return AIScene.nmNumTextures(address()); }
         /** @return a {@link PointerBuffer} view of the data pointed to by the {@code mTextures} field. */
-        @NativeType("struct aiTexture **")
-        public @Nullable PointerBuffer mTextures() { return AIScene.nmTextures(address()); }
+        public @Nullable @NativeType("struct aiTexture **") PointerBuffer mTextures() { return AIScene.nmTextures(address()); }
         /** @return the value of the {@code mNumLights} field. */
-        @NativeType("unsigned int")
-        public int mNumLights() { return AIScene.nmNumLights(address()); }
+        public @NativeType("unsigned int") int mNumLights() { return AIScene.nmNumLights(address()); }
         /** @return a {@link PointerBuffer} view of the data pointed to by the {@code mLights} field. */
-        @NativeType("struct aiLight **")
-        public @Nullable PointerBuffer mLights() { return AIScene.nmLights(address()); }
+        public @Nullable @NativeType("struct aiLight **") PointerBuffer mLights() { return AIScene.nmLights(address()); }
         /** @return the value of the {@code mNumCameras} field. */
-        @NativeType("unsigned int")
-        public int mNumCameras() { return AIScene.nmNumCameras(address()); }
+        public @NativeType("unsigned int") int mNumCameras() { return AIScene.nmNumCameras(address()); }
         /** @return a {@link PointerBuffer} view of the data pointed to by the {@code mCameras} field. */
-        @NativeType("struct aiCamera **")
-        public @Nullable PointerBuffer mCameras() { return AIScene.nmCameras(address()); }
+        public @Nullable @NativeType("struct aiCamera **") PointerBuffer mCameras() { return AIScene.nmCameras(address()); }
         /** @return a {@link AIMetaData} view of the struct pointed to by the {@code mMetaData} field. */
-        @NativeType("struct aiMetadata *")
-        public @Nullable AIMetaData mMetaData() { return AIScene.nmMetaData(address()); }
+        public @Nullable @NativeType("struct aiMetadata *") AIMetaData mMetaData() { return AIScene.nmMetaData(address()); }
         /** @return a {@link AIString} view of the {@code mName} field. */
-        @NativeType("struct aiString")
-        public AIString mName() { return AIScene.nmName(address()); }
+        public @NativeType("struct aiString") AIString mName() { return AIScene.nmName(address()); }
         /** @return the value of the {@code mNumSkeletons} field. */
-        @NativeType("unsigned int")
-        public int mNumSkeletons() { return AIScene.nmNumSkeletons(address()); }
+        public @NativeType("unsigned int") int mNumSkeletons() { return AIScene.nmNumSkeletons(address()); }
         /** @return a {@link PointerBuffer} view of the data pointed to by the {@code mSkeletons} field. */
-        @NativeType("struct aiSkeleton **")
-        public @Nullable PointerBuffer mSkeletons() { return AIScene.nmSkeletons(address()); }
+        public @Nullable @NativeType("struct aiSkeleton **") PointerBuffer mSkeletons() { return AIScene.nmSkeletons(address()); }
 
         /** Sets the specified value to the {@code mFlags} field. */
         public AIScene.Buffer mFlags(@NativeType("unsigned int") int value) { AIScene.nmFlags(address(), value); return this; }

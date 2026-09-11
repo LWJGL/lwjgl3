@@ -14,8 +14,6 @@ import org.lwjgl.system.*;
 
 import static org.lwjgl.system.Checks.*;
 import static org.lwjgl.system.MemoryUtil.*;
-import static org.lwjgl.system.MemoryStack.*;
-
 import static org.lwjgl.vulkan.video.STDVulkanVideoCodecH265.*;
 
 /**
@@ -53,7 +51,7 @@ public class StdVideoEncodeH265ReferenceModifications extends Struct<StdVideoEnc
     static {
         StdVideoEncodeH265ReferenceModificationFlags.createSafe(NULL);
 
-        Layout layout = __struct(
+        var layout = __struct(
             __member(StdVideoEncodeH265ReferenceModificationFlags.SIZEOF, StdVideoEncodeH265ReferenceModificationFlags.ALIGNOF),
             __member(1),
             __member(1),
@@ -93,7 +91,8 @@ public class StdVideoEncodeH265ReferenceModifications extends Struct<StdVideoEnc
      * <p>The created instance holds a strong reference to the container object.</p>
      */
     public StdVideoEncodeH265ReferenceModifications(ByteBuffer container) {
-        super(memAddress(container), __checkContainer(container, SIZEOF));
+        __checkContainer(container, SIZEOF);
+        super(memAddress(container), container);
     }
 
     @Override
@@ -102,38 +101,27 @@ public class StdVideoEncodeH265ReferenceModifications extends Struct<StdVideoEnc
     /** @return a {@link StdVideoEncodeH265ReferenceModificationFlags} view of the {@code flags} field. */
     public StdVideoEncodeH265ReferenceModificationFlags flags() { return nflags(address()); }
     /** @return the value of the {@code num_ref_idx_l0_active_minus1} field. */
-    @NativeType("uint8_t")
-    public byte num_ref_idx_l0_active_minus1() { return nnum_ref_idx_l0_active_minus1(address()); }
+    public @NativeType("uint8_t") byte num_ref_idx_l0_active_minus1() { return nnum_ref_idx_l0_active_minus1(address()); }
     /** @return the value of the {@code num_ref_idx_l1_active_minus1} field. */
-    @NativeType("uint8_t")
-    public byte num_ref_idx_l1_active_minus1() { return nnum_ref_idx_l1_active_minus1(address()); }
+    public @NativeType("uint8_t") byte num_ref_idx_l1_active_minus1() { return nnum_ref_idx_l1_active_minus1(address()); }
     /** @return the value of the {@code reserved1} field. */
-    @NativeType("uint16_t")
-    public short reserved1() { return nreserved1(address()); }
+    public @NativeType("uint16_t") short reserved1() { return nreserved1(address()); }
     /** @return a {@link ByteBuffer} view of the {@code RefPicList0} field. */
-    @NativeType("uint8_t[STD_VIDEO_H265_MAX_NUM_LIST_REF]")
-    public ByteBuffer RefPicList0() { return nRefPicList0(address()); }
+    public @NativeType("uint8_t[STD_VIDEO_H265_MAX_NUM_LIST_REF]") ByteBuffer RefPicList0() { return nRefPicList0(address()); }
     /** @return the value at the specified index of the {@code RefPicList0} field. */
-    @NativeType("uint8_t")
-    public byte RefPicList0(int index) { return nRefPicList0(address(), index); }
+    public @NativeType("uint8_t") byte RefPicList0(int index) { return nRefPicList0(address(), index); }
     /** @return a {@link ByteBuffer} view of the {@code RefPicList1} field. */
-    @NativeType("uint8_t[STD_VIDEO_H265_MAX_NUM_LIST_REF]")
-    public ByteBuffer RefPicList1() { return nRefPicList1(address()); }
+    public @NativeType("uint8_t[STD_VIDEO_H265_MAX_NUM_LIST_REF]") ByteBuffer RefPicList1() { return nRefPicList1(address()); }
     /** @return the value at the specified index of the {@code RefPicList1} field. */
-    @NativeType("uint8_t")
-    public byte RefPicList1(int index) { return nRefPicList1(address(), index); }
+    public @NativeType("uint8_t") byte RefPicList1(int index) { return nRefPicList1(address(), index); }
     /** @return a {@link ByteBuffer} view of the {@code list_entry_l0} field. */
-    @NativeType("uint8_t[STD_VIDEO_H265_MAX_NUM_LIST_REF]")
-    public ByteBuffer list_entry_l0() { return nlist_entry_l0(address()); }
+    public @NativeType("uint8_t[STD_VIDEO_H265_MAX_NUM_LIST_REF]") ByteBuffer list_entry_l0() { return nlist_entry_l0(address()); }
     /** @return the value at the specified index of the {@code list_entry_l0} field. */
-    @NativeType("uint8_t")
-    public byte list_entry_l0(int index) { return nlist_entry_l0(address(), index); }
+    public @NativeType("uint8_t") byte list_entry_l0(int index) { return nlist_entry_l0(address(), index); }
     /** @return a {@link ByteBuffer} view of the {@code list_entry_l1} field. */
-    @NativeType("uint8_t[STD_VIDEO_H265_MAX_NUM_LIST_REF]")
-    public ByteBuffer list_entry_l1() { return nlist_entry_l1(address()); }
+    public @NativeType("uint8_t[STD_VIDEO_H265_MAX_NUM_LIST_REF]") ByteBuffer list_entry_l1() { return nlist_entry_l1(address()); }
     /** @return the value at the specified index of the {@code list_entry_l1} field. */
-    @NativeType("uint8_t")
-    public byte list_entry_l1(int index) { return nlist_entry_l1(address(), index); }
+    public @NativeType("uint8_t") byte list_entry_l1(int index) { return nlist_entry_l1(address(), index); }
 
     /** Copies the specified {@link StdVideoEncodeH265ReferenceModificationFlags} to the {@code flags} field. */
     public StdVideoEncodeH265ReferenceModifications flags(StdVideoEncodeH265ReferenceModificationFlags value) { nflags(address(), value); return this; }
@@ -181,7 +169,6 @@ public class StdVideoEncodeH265ReferenceModifications extends Struct<StdVideoEnc
         RefPicList1(RefPicList1);
         list_entry_l0(list_entry_l0);
         list_entry_l1(list_entry_l1);
-
         return this;
     }
 
@@ -211,7 +198,7 @@ public class StdVideoEncodeH265ReferenceModifications extends Struct<StdVideoEnc
 
     /** Returns a new {@code StdVideoEncodeH265ReferenceModifications} instance allocated with {@link BufferUtils}. */
     public static StdVideoEncodeH265ReferenceModifications create() {
-        ByteBuffer container = BufferUtils.createByteBuffer(SIZEOF);
+        var container = BufferUtils.createByteBuffer(SIZEOF);
         return new StdVideoEncodeH265ReferenceModifications(memAddress(container), container);
     }
 
@@ -249,7 +236,7 @@ public class StdVideoEncodeH265ReferenceModifications extends Struct<StdVideoEnc
      * @param capacity the buffer capacity
      */
     public static StdVideoEncodeH265ReferenceModifications.Buffer create(int capacity) {
-        ByteBuffer container = __create(capacity, SIZEOF);
+        var container = __create(capacity, SIZEOF);
         return new Buffer(memAddress(container), container, -1, 0, capacity, capacity);
     }
 
@@ -308,38 +295,30 @@ public class StdVideoEncodeH265ReferenceModifications extends Struct<StdVideoEnc
 
     // -----------------------------------
 
-    /** Unsafe version of {@link #flags}. */
+    /** Unsafe version of {@link #flags() flags}. */
     public static StdVideoEncodeH265ReferenceModificationFlags nflags(long struct) { return StdVideoEncodeH265ReferenceModificationFlags.create(struct + StdVideoEncodeH265ReferenceModifications.FLAGS); }
-    /** Unsafe version of {@link #num_ref_idx_l0_active_minus1}. */
+    /** Unsafe version of {@link #num_ref_idx_l0_active_minus1() num_ref_idx_l0_active_minus1}. */
     public static byte nnum_ref_idx_l0_active_minus1(long struct) { return memGetByte(struct + StdVideoEncodeH265ReferenceModifications.NUM_REF_IDX_L0_ACTIVE_MINUS1); }
-    /** Unsafe version of {@link #num_ref_idx_l1_active_minus1}. */
+    /** Unsafe version of {@link #num_ref_idx_l1_active_minus1() num_ref_idx_l1_active_minus1}. */
     public static byte nnum_ref_idx_l1_active_minus1(long struct) { return memGetByte(struct + StdVideoEncodeH265ReferenceModifications.NUM_REF_IDX_L1_ACTIVE_MINUS1); }
-    /** Unsafe version of {@link #reserved1}. */
+    /** Unsafe version of {@link #reserved1() reserved1}. */
     public static short nreserved1(long struct) { return memGetShort(struct + StdVideoEncodeH265ReferenceModifications.RESERVED1); }
-    /** Unsafe version of {@link #RefPicList0}. */
+    /** Unsafe version of {@link #RefPicList0() RefPicList0}. */
     public static ByteBuffer nRefPicList0(long struct) { return memByteBuffer(struct + StdVideoEncodeH265ReferenceModifications.REFPICLIST0, STD_VIDEO_H265_MAX_NUM_LIST_REF); }
     /** Unsafe version of {@link #RefPicList0(int) RefPicList0}. */
-    public static byte nRefPicList0(long struct, int index) {
-        return memGetByte(struct + StdVideoEncodeH265ReferenceModifications.REFPICLIST0 + check(index, STD_VIDEO_H265_MAX_NUM_LIST_REF) * 1);
-    }
-    /** Unsafe version of {@link #RefPicList1}. */
+    public static byte nRefPicList0(long struct, int index) { return memGetByte(struct + StdVideoEncodeH265ReferenceModifications.REFPICLIST0 + check(index, STD_VIDEO_H265_MAX_NUM_LIST_REF) * 1); }
+    /** Unsafe version of {@link #RefPicList1() RefPicList1}. */
     public static ByteBuffer nRefPicList1(long struct) { return memByteBuffer(struct + StdVideoEncodeH265ReferenceModifications.REFPICLIST1, STD_VIDEO_H265_MAX_NUM_LIST_REF); }
     /** Unsafe version of {@link #RefPicList1(int) RefPicList1}. */
-    public static byte nRefPicList1(long struct, int index) {
-        return memGetByte(struct + StdVideoEncodeH265ReferenceModifications.REFPICLIST1 + check(index, STD_VIDEO_H265_MAX_NUM_LIST_REF) * 1);
-    }
-    /** Unsafe version of {@link #list_entry_l0}. */
+    public static byte nRefPicList1(long struct, int index) { return memGetByte(struct + StdVideoEncodeH265ReferenceModifications.REFPICLIST1 + check(index, STD_VIDEO_H265_MAX_NUM_LIST_REF) * 1); }
+    /** Unsafe version of {@link #list_entry_l0() list_entry_l0}. */
     public static ByteBuffer nlist_entry_l0(long struct) { return memByteBuffer(struct + StdVideoEncodeH265ReferenceModifications.LIST_ENTRY_L0, STD_VIDEO_H265_MAX_NUM_LIST_REF); }
     /** Unsafe version of {@link #list_entry_l0(int) list_entry_l0}. */
-    public static byte nlist_entry_l0(long struct, int index) {
-        return memGetByte(struct + StdVideoEncodeH265ReferenceModifications.LIST_ENTRY_L0 + check(index, STD_VIDEO_H265_MAX_NUM_LIST_REF) * 1);
-    }
-    /** Unsafe version of {@link #list_entry_l1}. */
+    public static byte nlist_entry_l0(long struct, int index) { return memGetByte(struct + StdVideoEncodeH265ReferenceModifications.LIST_ENTRY_L0 + check(index, STD_VIDEO_H265_MAX_NUM_LIST_REF) * 1); }
+    /** Unsafe version of {@link #list_entry_l1() list_entry_l1}. */
     public static ByteBuffer nlist_entry_l1(long struct) { return memByteBuffer(struct + StdVideoEncodeH265ReferenceModifications.LIST_ENTRY_L1, STD_VIDEO_H265_MAX_NUM_LIST_REF); }
     /** Unsafe version of {@link #list_entry_l1(int) list_entry_l1}. */
-    public static byte nlist_entry_l1(long struct, int index) {
-        return memGetByte(struct + StdVideoEncodeH265ReferenceModifications.LIST_ENTRY_L1 + check(index, STD_VIDEO_H265_MAX_NUM_LIST_REF) * 1);
-    }
+    public static byte nlist_entry_l1(long struct, int index) { return memGetByte(struct + StdVideoEncodeH265ReferenceModifications.LIST_ENTRY_L1 + check(index, STD_VIDEO_H265_MAX_NUM_LIST_REF) * 1); }
 
     /** Unsafe version of {@link #flags(StdVideoEncodeH265ReferenceModificationFlags) flags}. */
     public static void nflags(long struct, StdVideoEncodeH265ReferenceModificationFlags value) { memCopy(value.address(), struct + StdVideoEncodeH265ReferenceModifications.FLAGS, StdVideoEncodeH265ReferenceModificationFlags.SIZEOF); }
@@ -351,40 +330,40 @@ public class StdVideoEncodeH265ReferenceModifications extends Struct<StdVideoEnc
     public static void nreserved1(long struct, short value) { memPutShort(struct + StdVideoEncodeH265ReferenceModifications.RESERVED1, value); }
     /** Unsafe version of {@link #RefPicList0(ByteBuffer) RefPicList0}. */
     public static void nRefPicList0(long struct, ByteBuffer value) {
-        if (CHECKS) { checkGT(value, STD_VIDEO_H265_MAX_NUM_LIST_REF); }
+        if (CHECKS) {
+            checkGT(value, STD_VIDEO_H265_MAX_NUM_LIST_REF);
+        }
         memCopy(memAddress(value), struct + StdVideoEncodeH265ReferenceModifications.REFPICLIST0, value.remaining() * 1);
     }
     /** Unsafe version of {@link #RefPicList0(int, byte) RefPicList0}. */
-    public static void nRefPicList0(long struct, int index, byte value) {
-        memPutByte(struct + StdVideoEncodeH265ReferenceModifications.REFPICLIST0 + check(index, STD_VIDEO_H265_MAX_NUM_LIST_REF) * 1, value);
-    }
+    public static void nRefPicList0(long struct, int index, byte value) { memPutByte(struct + StdVideoEncodeH265ReferenceModifications.REFPICLIST0 + check(index, STD_VIDEO_H265_MAX_NUM_LIST_REF) * 1, value); }
     /** Unsafe version of {@link #RefPicList1(ByteBuffer) RefPicList1}. */
     public static void nRefPicList1(long struct, ByteBuffer value) {
-        if (CHECKS) { checkGT(value, STD_VIDEO_H265_MAX_NUM_LIST_REF); }
+        if (CHECKS) {
+            checkGT(value, STD_VIDEO_H265_MAX_NUM_LIST_REF);
+        }
         memCopy(memAddress(value), struct + StdVideoEncodeH265ReferenceModifications.REFPICLIST1, value.remaining() * 1);
     }
     /** Unsafe version of {@link #RefPicList1(int, byte) RefPicList1}. */
-    public static void nRefPicList1(long struct, int index, byte value) {
-        memPutByte(struct + StdVideoEncodeH265ReferenceModifications.REFPICLIST1 + check(index, STD_VIDEO_H265_MAX_NUM_LIST_REF) * 1, value);
-    }
+    public static void nRefPicList1(long struct, int index, byte value) { memPutByte(struct + StdVideoEncodeH265ReferenceModifications.REFPICLIST1 + check(index, STD_VIDEO_H265_MAX_NUM_LIST_REF) * 1, value); }
     /** Unsafe version of {@link #list_entry_l0(ByteBuffer) list_entry_l0}. */
     public static void nlist_entry_l0(long struct, ByteBuffer value) {
-        if (CHECKS) { checkGT(value, STD_VIDEO_H265_MAX_NUM_LIST_REF); }
+        if (CHECKS) {
+            checkGT(value, STD_VIDEO_H265_MAX_NUM_LIST_REF);
+        }
         memCopy(memAddress(value), struct + StdVideoEncodeH265ReferenceModifications.LIST_ENTRY_L0, value.remaining() * 1);
     }
     /** Unsafe version of {@link #list_entry_l0(int, byte) list_entry_l0}. */
-    public static void nlist_entry_l0(long struct, int index, byte value) {
-        memPutByte(struct + StdVideoEncodeH265ReferenceModifications.LIST_ENTRY_L0 + check(index, STD_VIDEO_H265_MAX_NUM_LIST_REF) * 1, value);
-    }
+    public static void nlist_entry_l0(long struct, int index, byte value) { memPutByte(struct + StdVideoEncodeH265ReferenceModifications.LIST_ENTRY_L0 + check(index, STD_VIDEO_H265_MAX_NUM_LIST_REF) * 1, value); }
     /** Unsafe version of {@link #list_entry_l1(ByteBuffer) list_entry_l1}. */
     public static void nlist_entry_l1(long struct, ByteBuffer value) {
-        if (CHECKS) { checkGT(value, STD_VIDEO_H265_MAX_NUM_LIST_REF); }
+        if (CHECKS) {
+            checkGT(value, STD_VIDEO_H265_MAX_NUM_LIST_REF);
+        }
         memCopy(memAddress(value), struct + StdVideoEncodeH265ReferenceModifications.LIST_ENTRY_L1, value.remaining() * 1);
     }
     /** Unsafe version of {@link #list_entry_l1(int, byte) list_entry_l1}. */
-    public static void nlist_entry_l1(long struct, int index, byte value) {
-        memPutByte(struct + StdVideoEncodeH265ReferenceModifications.LIST_ENTRY_L1 + check(index, STD_VIDEO_H265_MAX_NUM_LIST_REF) * 1, value);
-    }
+    public static void nlist_entry_l1(long struct, int index, byte value) { memPutByte(struct + StdVideoEncodeH265ReferenceModifications.LIST_ENTRY_L1 + check(index, STD_VIDEO_H265_MAX_NUM_LIST_REF) * 1, value); }
 
     // -----------------------------------
 
@@ -432,38 +411,27 @@ public class StdVideoEncodeH265ReferenceModifications extends Struct<StdVideoEnc
         /** @return a {@link StdVideoEncodeH265ReferenceModificationFlags} view of the {@code flags} field. */
         public StdVideoEncodeH265ReferenceModificationFlags flags() { return StdVideoEncodeH265ReferenceModifications.nflags(address()); }
         /** @return the value of the {@code num_ref_idx_l0_active_minus1} field. */
-        @NativeType("uint8_t")
-        public byte num_ref_idx_l0_active_minus1() { return StdVideoEncodeH265ReferenceModifications.nnum_ref_idx_l0_active_minus1(address()); }
+        public @NativeType("uint8_t") byte num_ref_idx_l0_active_minus1() { return StdVideoEncodeH265ReferenceModifications.nnum_ref_idx_l0_active_minus1(address()); }
         /** @return the value of the {@code num_ref_idx_l1_active_minus1} field. */
-        @NativeType("uint8_t")
-        public byte num_ref_idx_l1_active_minus1() { return StdVideoEncodeH265ReferenceModifications.nnum_ref_idx_l1_active_minus1(address()); }
+        public @NativeType("uint8_t") byte num_ref_idx_l1_active_minus1() { return StdVideoEncodeH265ReferenceModifications.nnum_ref_idx_l1_active_minus1(address()); }
         /** @return the value of the {@code reserved1} field. */
-        @NativeType("uint16_t")
-        public short reserved1() { return StdVideoEncodeH265ReferenceModifications.nreserved1(address()); }
+        public @NativeType("uint16_t") short reserved1() { return StdVideoEncodeH265ReferenceModifications.nreserved1(address()); }
         /** @return a {@link ByteBuffer} view of the {@code RefPicList0} field. */
-        @NativeType("uint8_t[STD_VIDEO_H265_MAX_NUM_LIST_REF]")
-        public ByteBuffer RefPicList0() { return StdVideoEncodeH265ReferenceModifications.nRefPicList0(address()); }
+        public @NativeType("uint8_t[STD_VIDEO_H265_MAX_NUM_LIST_REF]") ByteBuffer RefPicList0() { return StdVideoEncodeH265ReferenceModifications.nRefPicList0(address()); }
         /** @return the value at the specified index of the {@code RefPicList0} field. */
-        @NativeType("uint8_t")
-        public byte RefPicList0(int index) { return StdVideoEncodeH265ReferenceModifications.nRefPicList0(address(), index); }
+        public @NativeType("uint8_t") byte RefPicList0(int index) { return StdVideoEncodeH265ReferenceModifications.nRefPicList0(address(), index); }
         /** @return a {@link ByteBuffer} view of the {@code RefPicList1} field. */
-        @NativeType("uint8_t[STD_VIDEO_H265_MAX_NUM_LIST_REF]")
-        public ByteBuffer RefPicList1() { return StdVideoEncodeH265ReferenceModifications.nRefPicList1(address()); }
+        public @NativeType("uint8_t[STD_VIDEO_H265_MAX_NUM_LIST_REF]") ByteBuffer RefPicList1() { return StdVideoEncodeH265ReferenceModifications.nRefPicList1(address()); }
         /** @return the value at the specified index of the {@code RefPicList1} field. */
-        @NativeType("uint8_t")
-        public byte RefPicList1(int index) { return StdVideoEncodeH265ReferenceModifications.nRefPicList1(address(), index); }
+        public @NativeType("uint8_t") byte RefPicList1(int index) { return StdVideoEncodeH265ReferenceModifications.nRefPicList1(address(), index); }
         /** @return a {@link ByteBuffer} view of the {@code list_entry_l0} field. */
-        @NativeType("uint8_t[STD_VIDEO_H265_MAX_NUM_LIST_REF]")
-        public ByteBuffer list_entry_l0() { return StdVideoEncodeH265ReferenceModifications.nlist_entry_l0(address()); }
+        public @NativeType("uint8_t[STD_VIDEO_H265_MAX_NUM_LIST_REF]") ByteBuffer list_entry_l0() { return StdVideoEncodeH265ReferenceModifications.nlist_entry_l0(address()); }
         /** @return the value at the specified index of the {@code list_entry_l0} field. */
-        @NativeType("uint8_t")
-        public byte list_entry_l0(int index) { return StdVideoEncodeH265ReferenceModifications.nlist_entry_l0(address(), index); }
+        public @NativeType("uint8_t") byte list_entry_l0(int index) { return StdVideoEncodeH265ReferenceModifications.nlist_entry_l0(address(), index); }
         /** @return a {@link ByteBuffer} view of the {@code list_entry_l1} field. */
-        @NativeType("uint8_t[STD_VIDEO_H265_MAX_NUM_LIST_REF]")
-        public ByteBuffer list_entry_l1() { return StdVideoEncodeH265ReferenceModifications.nlist_entry_l1(address()); }
+        public @NativeType("uint8_t[STD_VIDEO_H265_MAX_NUM_LIST_REF]") ByteBuffer list_entry_l1() { return StdVideoEncodeH265ReferenceModifications.nlist_entry_l1(address()); }
         /** @return the value at the specified index of the {@code list_entry_l1} field. */
-        @NativeType("uint8_t")
-        public byte list_entry_l1(int index) { return StdVideoEncodeH265ReferenceModifications.nlist_entry_l1(address(), index); }
+        public @NativeType("uint8_t") byte list_entry_l1(int index) { return StdVideoEncodeH265ReferenceModifications.nlist_entry_l1(address(), index); }
 
         /** Copies the specified {@link StdVideoEncodeH265ReferenceModificationFlags} to the {@code flags} field. */
         public StdVideoEncodeH265ReferenceModifications.Buffer flags(StdVideoEncodeH265ReferenceModificationFlags value) { StdVideoEncodeH265ReferenceModifications.nflags(address(), value); return this; }

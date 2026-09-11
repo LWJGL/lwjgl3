@@ -13,7 +13,6 @@ import org.lwjgl.*;
 import org.lwjgl.system.*;
 
 import static org.lwjgl.system.MemoryUtil.*;
-import static org.lwjgl.system.MemoryStack.*;
 
 /**
  * <pre>{@code
@@ -38,7 +37,7 @@ public class XrSoundObjectShapeSphereBD extends Struct<XrSoundObjectShapeSphereB
         RADIUS;
 
     static {
-        Layout layout = __struct(
+        var layout = __struct(
             __member(4),
             __member(POINTER_SIZE),
             __member(4)
@@ -68,18 +67,17 @@ public class XrSoundObjectShapeSphereBD extends Struct<XrSoundObjectShapeSphereB
      * <p>The created instance holds a strong reference to the container object.</p>
      */
     public XrSoundObjectShapeSphereBD(ByteBuffer container) {
-        super(memAddress(container), __checkContainer(container, SIZEOF));
+        __checkContainer(container, SIZEOF);
+        super(memAddress(container), container);
     }
 
     @Override
     public int sizeof() { return SIZEOF; }
 
     /** @return the value of the {@code type} field. */
-    @NativeType("XrStructureType")
-    public int type() { return ntype(address()); }
+    public @NativeType("XrStructureType") int type() { return ntype(address()); }
     /** @return the value of the {@code next} field. */
-    @NativeType("void const *")
-    public long next() { return nnext(address()); }
+    public @NativeType("void const *") long next() { return nnext(address()); }
     /** @return the value of the {@code radius} field. */
     public float radius() { return nradius(address()); }
 
@@ -101,7 +99,6 @@ public class XrSoundObjectShapeSphereBD extends Struct<XrSoundObjectShapeSphereB
         type(type);
         next(next);
         radius(radius);
-
         return this;
     }
 
@@ -131,7 +128,7 @@ public class XrSoundObjectShapeSphereBD extends Struct<XrSoundObjectShapeSphereB
 
     /** Returns a new {@code XrSoundObjectShapeSphereBD} instance allocated with {@link BufferUtils}. */
     public static XrSoundObjectShapeSphereBD create() {
-        ByteBuffer container = BufferUtils.createByteBuffer(SIZEOF);
+        var container = BufferUtils.createByteBuffer(SIZEOF);
         return new XrSoundObjectShapeSphereBD(memAddress(container), container);
     }
 
@@ -169,7 +166,7 @@ public class XrSoundObjectShapeSphereBD extends Struct<XrSoundObjectShapeSphereB
      * @param capacity the buffer capacity
      */
     public static XrSoundObjectShapeSphereBD.Buffer create(int capacity) {
-        ByteBuffer container = __create(capacity, SIZEOF);
+        var container = __create(capacity, SIZEOF);
         return new Buffer(memAddress(container), container, -1, 0, capacity, capacity);
     }
 
@@ -228,11 +225,11 @@ public class XrSoundObjectShapeSphereBD extends Struct<XrSoundObjectShapeSphereB
 
     // -----------------------------------
 
-    /** Unsafe version of {@link #type}. */
+    /** Unsafe version of {@link #type() type}. */
     public static int ntype(long struct) { return memGetInt(struct + XrSoundObjectShapeSphereBD.TYPE); }
-    /** Unsafe version of {@link #next}. */
+    /** Unsafe version of {@link #next() next}. */
     public static long nnext(long struct) { return memGetAddress(struct + XrSoundObjectShapeSphereBD.NEXT); }
-    /** Unsafe version of {@link #radius}. */
+    /** Unsafe version of {@link #radius() radius}. */
     public static float nradius(long struct) { return memGetFloat(struct + XrSoundObjectShapeSphereBD.RADIUS); }
 
     /** Unsafe version of {@link #type(int) type}. */
@@ -286,11 +283,9 @@ public class XrSoundObjectShapeSphereBD extends Struct<XrSoundObjectShapeSphereB
         }
 
         /** @return the value of the {@code type} field. */
-        @NativeType("XrStructureType")
-        public int type() { return XrSoundObjectShapeSphereBD.ntype(address()); }
+        public @NativeType("XrStructureType") int type() { return XrSoundObjectShapeSphereBD.ntype(address()); }
         /** @return the value of the {@code next} field. */
-        @NativeType("void const *")
-        public long next() { return XrSoundObjectShapeSphereBD.nnext(address()); }
+        public @NativeType("void const *") long next() { return XrSoundObjectShapeSphereBD.nnext(address()); }
         /** @return the value of the {@code radius} field. */
         public float radius() { return XrSoundObjectShapeSphereBD.nradius(address()); }
 

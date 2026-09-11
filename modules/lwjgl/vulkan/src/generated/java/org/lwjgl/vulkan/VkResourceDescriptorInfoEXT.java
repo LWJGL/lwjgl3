@@ -13,7 +13,6 @@ import org.lwjgl.*;
 import org.lwjgl.system.*;
 
 import static org.lwjgl.system.MemoryUtil.*;
-import static org.lwjgl.system.MemoryStack.*;
 
 /**
  * <pre><code>
@@ -42,7 +41,7 @@ public class VkResourceDescriptorInfoEXT extends Struct<VkResourceDescriptorInfo
     static {
         VkResourceDescriptorDataEXT.createSafe(NULL);
 
-        Layout layout = __struct(
+        var layout = __struct(
             __member(4),
             __member(POINTER_SIZE),
             __member(4),
@@ -74,21 +73,19 @@ public class VkResourceDescriptorInfoEXT extends Struct<VkResourceDescriptorInfo
      * <p>The created instance holds a strong reference to the container object.</p>
      */
     public VkResourceDescriptorInfoEXT(ByteBuffer container) {
-        super(memAddress(container), __checkContainer(container, SIZEOF));
+        __checkContainer(container, SIZEOF);
+        super(memAddress(container), container);
     }
 
     @Override
     public int sizeof() { return SIZEOF; }
 
     /** @return the value of the {@code sType} field. */
-    @NativeType("VkStructureType")
-    public int sType() { return nsType(address()); }
+    public @NativeType("VkStructureType") int sType() { return nsType(address()); }
     /** @return the value of the {@code pNext} field. */
-    @NativeType("void const *")
-    public long pNext() { return npNext(address()); }
+    public @NativeType("void const *") long pNext() { return npNext(address()); }
     /** @return the value of the {@code type} field. */
-    @NativeType("VkDescriptorType")
-    public int type() { return ntype(address()); }
+    public @NativeType("VkDescriptorType") int type() { return ntype(address()); }
     /** @return a {@link VkResourceDescriptorDataEXT} view of the {@code data} field. */
     public VkResourceDescriptorDataEXT data() { return ndata(address()); }
 
@@ -118,7 +115,6 @@ public class VkResourceDescriptorInfoEXT extends Struct<VkResourceDescriptorInfo
         pNext(pNext);
         type(type);
         data(data);
-
         return this;
     }
 
@@ -148,7 +144,7 @@ public class VkResourceDescriptorInfoEXT extends Struct<VkResourceDescriptorInfo
 
     /** Returns a new {@code VkResourceDescriptorInfoEXT} instance allocated with {@link BufferUtils}. */
     public static VkResourceDescriptorInfoEXT create() {
-        ByteBuffer container = BufferUtils.createByteBuffer(SIZEOF);
+        var container = BufferUtils.createByteBuffer(SIZEOF);
         return new VkResourceDescriptorInfoEXT(memAddress(container), container);
     }
 
@@ -186,7 +182,7 @@ public class VkResourceDescriptorInfoEXT extends Struct<VkResourceDescriptorInfo
      * @param capacity the buffer capacity
      */
     public static VkResourceDescriptorInfoEXT.Buffer create(int capacity) {
-        ByteBuffer container = __create(capacity, SIZEOF);
+        var container = __create(capacity, SIZEOF);
         return new Buffer(memAddress(container), container, -1, 0, capacity, capacity);
     }
 
@@ -245,13 +241,13 @@ public class VkResourceDescriptorInfoEXT extends Struct<VkResourceDescriptorInfo
 
     // -----------------------------------
 
-    /** Unsafe version of {@link #sType}. */
+    /** Unsafe version of {@link #sType() sType}. */
     public static int nsType(long struct) { return memGetInt(struct + VkResourceDescriptorInfoEXT.STYPE); }
-    /** Unsafe version of {@link #pNext}. */
+    /** Unsafe version of {@link #pNext() pNext}. */
     public static long npNext(long struct) { return memGetAddress(struct + VkResourceDescriptorInfoEXT.PNEXT); }
-    /** Unsafe version of {@link #type}. */
+    /** Unsafe version of {@link #type() type}. */
     public static int ntype(long struct) { return memGetInt(struct + VkResourceDescriptorInfoEXT.TYPE); }
-    /** Unsafe version of {@link #data}. */
+    /** Unsafe version of {@link #data() data}. */
     public static VkResourceDescriptorDataEXT ndata(long struct) { return VkResourceDescriptorDataEXT.create(struct + VkResourceDescriptorInfoEXT.DATA); }
 
     /** Unsafe version of {@link #sType(int) sType}. */
@@ -307,14 +303,11 @@ public class VkResourceDescriptorInfoEXT extends Struct<VkResourceDescriptorInfo
         }
 
         /** @return the value of the {@code sType} field. */
-        @NativeType("VkStructureType")
-        public int sType() { return VkResourceDescriptorInfoEXT.nsType(address()); }
+        public @NativeType("VkStructureType") int sType() { return VkResourceDescriptorInfoEXT.nsType(address()); }
         /** @return the value of the {@code pNext} field. */
-        @NativeType("void const *")
-        public long pNext() { return VkResourceDescriptorInfoEXT.npNext(address()); }
+        public @NativeType("void const *") long pNext() { return VkResourceDescriptorInfoEXT.npNext(address()); }
         /** @return the value of the {@code type} field. */
-        @NativeType("VkDescriptorType")
-        public int type() { return VkResourceDescriptorInfoEXT.ntype(address()); }
+        public @NativeType("VkDescriptorType") int type() { return VkResourceDescriptorInfoEXT.ntype(address()); }
         /** @return a {@link VkResourceDescriptorDataEXT} view of the {@code data} field. */
         public VkResourceDescriptorDataEXT data() { return VkResourceDescriptorInfoEXT.ndata(address()); }
 

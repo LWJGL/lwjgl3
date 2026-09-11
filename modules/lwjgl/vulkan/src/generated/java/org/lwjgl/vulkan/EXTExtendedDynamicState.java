@@ -7,15 +7,36 @@ package org.lwjgl.vulkan;
 
 import org.jspecify.annotations.*;
 
+import java.lang.foreign.*;
 import java.nio.*;
 
 import org.lwjgl.system.*;
+import org.lwjgl.system.ffm.*;
 
 import static org.lwjgl.system.Checks.*;
-import static org.lwjgl.system.JNI.*;
 import static org.lwjgl.system.MemoryUtil.*;
+import static org.lwjgl.system.ffm.FFM.*;
 
 public class EXTExtendedDynamicState {
+
+    public static final Binding $ = ffmGenerate(Binding.class, VK.LIBRARY_CONFIG);
+
+    @FFMFunctionAddress
+    @FFMPrefix("vk")
+    public interface Binding {
+        void CmdSetCullModeEXT(MemorySegment __functionAddress, @FFMPointer long commandBuffer, @FFMUnsigned int cullMode);
+        void CmdSetFrontFaceEXT(MemorySegment __functionAddress, @FFMPointer long commandBuffer, @FFMUnsigned int frontFace);
+        void CmdSetPrimitiveTopologyEXT(MemorySegment __functionAddress, @FFMPointer long commandBuffer, @FFMUnsigned int primitiveTopology);
+        void CmdSetViewportWithCountEXT(MemorySegment __functionAddress, @FFMPointer long commandBuffer, @FFMUnsigned int viewportCount, @FFMPointer long pViewports);
+        void CmdSetScissorWithCountEXT(MemorySegment __functionAddress, @FFMPointer long commandBuffer, @FFMUnsigned int scissorCount, @FFMPointer long pScissors);
+        void CmdBindVertexBuffers2EXT(MemorySegment __functionAddress, @FFMPointer long commandBuffer, @FFMUnsigned int firstBinding, @FFMUnsigned int bindingCount, @FFMPointer long pBuffers, @FFMPointer long pOffsets, @FFMNullable @FFMPointer long pSizes, @FFMNullable @FFMPointer long pStrides);
+        void CmdSetDepthTestEnableEXT(MemorySegment __functionAddress, @FFMPointer long commandBuffer, @FFMBooleanInt boolean depthTestEnable);
+        void CmdSetDepthWriteEnableEXT(MemorySegment __functionAddress, @FFMPointer long commandBuffer, @FFMBooleanInt boolean depthWriteEnable);
+        void CmdSetDepthCompareOpEXT(MemorySegment __functionAddress, @FFMPointer long commandBuffer, @FFMUnsigned int depthCompareOp);
+        void CmdSetDepthBoundsTestEnableEXT(MemorySegment __functionAddress, @FFMPointer long commandBuffer, @FFMBooleanInt boolean depthBoundsTestEnable);
+        void CmdSetStencilTestEnableEXT(MemorySegment __functionAddress, @FFMPointer long commandBuffer, @FFMBooleanInt boolean stencilTestEnable);
+        void CmdSetStencilOpEXT(MemorySegment __functionAddress, @FFMPointer long commandBuffer, @FFMUnsigned int faceMask, @FFMUnsigned int failOp, @FFMUnsigned int passOp, @FFMUnsigned int depthFailOp, @FFMUnsigned int compareOp);
+    }
 
     public static final int VK_EXT_EXTENDED_DYNAMIC_STATE_SPEC_VERSION = 1;
 
@@ -45,44 +66,32 @@ public class EXTExtendedDynamicState {
 
     /** {@code void vkCmdSetCullModeEXT(VkCommandBuffer commandBuffer, VkCullModeFlags cullMode)} */
     public static void vkCmdSetCullModeEXT(VkCommandBuffer commandBuffer, @NativeType("VkCullModeFlags") int cullMode) {
-        long __functionAddress = commandBuffer.getCapabilities().vkCmdSetCullModeEXT;
-        if (CHECKS) {
-            check(__functionAddress);
-        }
-        callPV(commandBuffer.address(), cullMode, __functionAddress);
+        var __functionAddress = commandBuffer.capabilities().vkCmdSetCullModeEXT;
+        $.CmdSetCullModeEXT(__functionAddress, commandBuffer.address(), cullMode);
     }
 
     // --- [ vkCmdSetFrontFaceEXT ] ---
 
     /** {@code void vkCmdSetFrontFaceEXT(VkCommandBuffer commandBuffer, VkFrontFace frontFace)} */
     public static void vkCmdSetFrontFaceEXT(VkCommandBuffer commandBuffer, @NativeType("VkFrontFace") int frontFace) {
-        long __functionAddress = commandBuffer.getCapabilities().vkCmdSetFrontFaceEXT;
-        if (CHECKS) {
-            check(__functionAddress);
-        }
-        callPV(commandBuffer.address(), frontFace, __functionAddress);
+        var __functionAddress = commandBuffer.capabilities().vkCmdSetFrontFaceEXT;
+        $.CmdSetFrontFaceEXT(__functionAddress, commandBuffer.address(), frontFace);
     }
 
     // --- [ vkCmdSetPrimitiveTopologyEXT ] ---
 
     /** {@code void vkCmdSetPrimitiveTopologyEXT(VkCommandBuffer commandBuffer, VkPrimitiveTopology primitiveTopology)} */
     public static void vkCmdSetPrimitiveTopologyEXT(VkCommandBuffer commandBuffer, @NativeType("VkPrimitiveTopology") int primitiveTopology) {
-        long __functionAddress = commandBuffer.getCapabilities().vkCmdSetPrimitiveTopologyEXT;
-        if (CHECKS) {
-            check(__functionAddress);
-        }
-        callPV(commandBuffer.address(), primitiveTopology, __functionAddress);
+        var __functionAddress = commandBuffer.capabilities().vkCmdSetPrimitiveTopologyEXT;
+        $.CmdSetPrimitiveTopologyEXT(__functionAddress, commandBuffer.address(), primitiveTopology);
     }
 
     // --- [ vkCmdSetViewportWithCountEXT ] ---
 
     /** {@code void vkCmdSetViewportWithCountEXT(VkCommandBuffer commandBuffer, uint32_t viewportCount, VkViewport const * pViewports)} */
     public static void nvkCmdSetViewportWithCountEXT(VkCommandBuffer commandBuffer, int viewportCount, long pViewports) {
-        long __functionAddress = commandBuffer.getCapabilities().vkCmdSetViewportWithCountEXT;
-        if (CHECKS) {
-            check(__functionAddress);
-        }
-        callPPV(commandBuffer.address(), viewportCount, pViewports, __functionAddress);
+        var __functionAddress = commandBuffer.capabilities().vkCmdSetViewportWithCountEXT;
+        $.CmdSetViewportWithCountEXT(__functionAddress, commandBuffer.address(), viewportCount, pViewports);
     }
 
     /** {@code void vkCmdSetViewportWithCountEXT(VkCommandBuffer commandBuffer, uint32_t viewportCount, VkViewport const * pViewports)} */
@@ -94,11 +103,8 @@ public class EXTExtendedDynamicState {
 
     /** {@code void vkCmdSetScissorWithCountEXT(VkCommandBuffer commandBuffer, uint32_t scissorCount, VkRect2D const * pScissors)} */
     public static void nvkCmdSetScissorWithCountEXT(VkCommandBuffer commandBuffer, int scissorCount, long pScissors) {
-        long __functionAddress = commandBuffer.getCapabilities().vkCmdSetScissorWithCountEXT;
-        if (CHECKS) {
-            check(__functionAddress);
-        }
-        callPPV(commandBuffer.address(), scissorCount, pScissors, __functionAddress);
+        var __functionAddress = commandBuffer.capabilities().vkCmdSetScissorWithCountEXT;
+        $.CmdSetScissorWithCountEXT(__functionAddress, commandBuffer.address(), scissorCount, pScissors);
     }
 
     /** {@code void vkCmdSetScissorWithCountEXT(VkCommandBuffer commandBuffer, uint32_t scissorCount, VkRect2D const * pScissors)} */
@@ -110,15 +116,12 @@ public class EXTExtendedDynamicState {
 
     /** {@code void vkCmdBindVertexBuffers2EXT(VkCommandBuffer commandBuffer, uint32_t firstBinding, uint32_t bindingCount, VkBuffer const * pBuffers, VkDeviceSize const * pOffsets, VkDeviceSize const * pSizes, VkDeviceSize const * pStrides)} */
     public static void nvkCmdBindVertexBuffers2EXT(VkCommandBuffer commandBuffer, int firstBinding, int bindingCount, long pBuffers, long pOffsets, long pSizes, long pStrides) {
-        long __functionAddress = commandBuffer.getCapabilities().vkCmdBindVertexBuffers2EXT;
-        if (CHECKS) {
-            check(__functionAddress);
-        }
-        callPPPPPV(commandBuffer.address(), firstBinding, bindingCount, pBuffers, pOffsets, pSizes, pStrides, __functionAddress);
+        var __functionAddress = commandBuffer.capabilities().vkCmdBindVertexBuffers2EXT;
+        $.CmdBindVertexBuffers2EXT(__functionAddress, commandBuffer.address(), firstBinding, bindingCount, pBuffers, pOffsets, pSizes, pStrides);
     }
 
     /** {@code void vkCmdBindVertexBuffers2EXT(VkCommandBuffer commandBuffer, uint32_t firstBinding, uint32_t bindingCount, VkBuffer const * pBuffers, VkDeviceSize const * pOffsets, VkDeviceSize const * pSizes, VkDeviceSize const * pStrides)} */
-    public static void vkCmdBindVertexBuffers2EXT(VkCommandBuffer commandBuffer, @NativeType("uint32_t") int firstBinding, @NativeType("VkBuffer const *") LongBuffer pBuffers, @NativeType("VkDeviceSize const *") LongBuffer pOffsets, @NativeType("VkDeviceSize const *") @Nullable LongBuffer pSizes, @NativeType("VkDeviceSize const *") @Nullable LongBuffer pStrides) {
+    public static void vkCmdBindVertexBuffers2EXT(VkCommandBuffer commandBuffer, @NativeType("uint32_t") int firstBinding, @NativeType("VkBuffer const *") LongBuffer pBuffers, @NativeType("VkDeviceSize const *") LongBuffer pOffsets, @Nullable @NativeType("VkDeviceSize const *") LongBuffer pSizes, @Nullable @NativeType("VkDeviceSize const *") LongBuffer pStrides) {
         if (CHECKS) {
             check(pOffsets, pBuffers.remaining());
             checkSafe(pSizes, pBuffers.remaining());
@@ -131,78 +134,48 @@ public class EXTExtendedDynamicState {
 
     /** {@code void vkCmdSetDepthTestEnableEXT(VkCommandBuffer commandBuffer, VkBool32 depthTestEnable)} */
     public static void vkCmdSetDepthTestEnableEXT(VkCommandBuffer commandBuffer, @NativeType("VkBool32") boolean depthTestEnable) {
-        long __functionAddress = commandBuffer.getCapabilities().vkCmdSetDepthTestEnableEXT;
-        if (CHECKS) {
-            check(__functionAddress);
-        }
-        callPV(commandBuffer.address(), depthTestEnable ? 1 : 0, __functionAddress);
+        var __functionAddress = commandBuffer.capabilities().vkCmdSetDepthTestEnableEXT;
+        $.CmdSetDepthTestEnableEXT(__functionAddress, commandBuffer.address(), depthTestEnable);
     }
 
     // --- [ vkCmdSetDepthWriteEnableEXT ] ---
 
     /** {@code void vkCmdSetDepthWriteEnableEXT(VkCommandBuffer commandBuffer, VkBool32 depthWriteEnable)} */
     public static void vkCmdSetDepthWriteEnableEXT(VkCommandBuffer commandBuffer, @NativeType("VkBool32") boolean depthWriteEnable) {
-        long __functionAddress = commandBuffer.getCapabilities().vkCmdSetDepthWriteEnableEXT;
-        if (CHECKS) {
-            check(__functionAddress);
-        }
-        callPV(commandBuffer.address(), depthWriteEnable ? 1 : 0, __functionAddress);
+        var __functionAddress = commandBuffer.capabilities().vkCmdSetDepthWriteEnableEXT;
+        $.CmdSetDepthWriteEnableEXT(__functionAddress, commandBuffer.address(), depthWriteEnable);
     }
 
     // --- [ vkCmdSetDepthCompareOpEXT ] ---
 
     /** {@code void vkCmdSetDepthCompareOpEXT(VkCommandBuffer commandBuffer, VkCompareOp depthCompareOp)} */
     public static void vkCmdSetDepthCompareOpEXT(VkCommandBuffer commandBuffer, @NativeType("VkCompareOp") int depthCompareOp) {
-        long __functionAddress = commandBuffer.getCapabilities().vkCmdSetDepthCompareOpEXT;
-        if (CHECKS) {
-            check(__functionAddress);
-        }
-        callPV(commandBuffer.address(), depthCompareOp, __functionAddress);
+        var __functionAddress = commandBuffer.capabilities().vkCmdSetDepthCompareOpEXT;
+        $.CmdSetDepthCompareOpEXT(__functionAddress, commandBuffer.address(), depthCompareOp);
     }
 
     // --- [ vkCmdSetDepthBoundsTestEnableEXT ] ---
 
     /** {@code void vkCmdSetDepthBoundsTestEnableEXT(VkCommandBuffer commandBuffer, VkBool32 depthBoundsTestEnable)} */
     public static void vkCmdSetDepthBoundsTestEnableEXT(VkCommandBuffer commandBuffer, @NativeType("VkBool32") boolean depthBoundsTestEnable) {
-        long __functionAddress = commandBuffer.getCapabilities().vkCmdSetDepthBoundsTestEnableEXT;
-        if (CHECKS) {
-            check(__functionAddress);
-        }
-        callPV(commandBuffer.address(), depthBoundsTestEnable ? 1 : 0, __functionAddress);
+        var __functionAddress = commandBuffer.capabilities().vkCmdSetDepthBoundsTestEnableEXT;
+        $.CmdSetDepthBoundsTestEnableEXT(__functionAddress, commandBuffer.address(), depthBoundsTestEnable);
     }
 
     // --- [ vkCmdSetStencilTestEnableEXT ] ---
 
     /** {@code void vkCmdSetStencilTestEnableEXT(VkCommandBuffer commandBuffer, VkBool32 stencilTestEnable)} */
     public static void vkCmdSetStencilTestEnableEXT(VkCommandBuffer commandBuffer, @NativeType("VkBool32") boolean stencilTestEnable) {
-        long __functionAddress = commandBuffer.getCapabilities().vkCmdSetStencilTestEnableEXT;
-        if (CHECKS) {
-            check(__functionAddress);
-        }
-        callPV(commandBuffer.address(), stencilTestEnable ? 1 : 0, __functionAddress);
+        var __functionAddress = commandBuffer.capabilities().vkCmdSetStencilTestEnableEXT;
+        $.CmdSetStencilTestEnableEXT(__functionAddress, commandBuffer.address(), stencilTestEnable);
     }
 
     // --- [ vkCmdSetStencilOpEXT ] ---
 
     /** {@code void vkCmdSetStencilOpEXT(VkCommandBuffer commandBuffer, VkStencilFaceFlags faceMask, VkStencilOp failOp, VkStencilOp passOp, VkStencilOp depthFailOp, VkCompareOp compareOp)} */
     public static void vkCmdSetStencilOpEXT(VkCommandBuffer commandBuffer, @NativeType("VkStencilFaceFlags") int faceMask, @NativeType("VkStencilOp") int failOp, @NativeType("VkStencilOp") int passOp, @NativeType("VkStencilOp") int depthFailOp, @NativeType("VkCompareOp") int compareOp) {
-        long __functionAddress = commandBuffer.getCapabilities().vkCmdSetStencilOpEXT;
-        if (CHECKS) {
-            check(__functionAddress);
-        }
-        callPV(commandBuffer.address(), faceMask, failOp, passOp, depthFailOp, compareOp, __functionAddress);
-    }
-
-    /** {@code void vkCmdBindVertexBuffers2EXT(VkCommandBuffer commandBuffer, uint32_t firstBinding, uint32_t bindingCount, VkBuffer const * pBuffers, VkDeviceSize const * pOffsets, VkDeviceSize const * pSizes, VkDeviceSize const * pStrides)} */
-    public static void vkCmdBindVertexBuffers2EXT(VkCommandBuffer commandBuffer, @NativeType("uint32_t") int firstBinding, @NativeType("VkBuffer const *") long[] pBuffers, @NativeType("VkDeviceSize const *") long[] pOffsets, @NativeType("VkDeviceSize const *") long @Nullable [] pSizes, @NativeType("VkDeviceSize const *") long @Nullable [] pStrides) {
-        long __functionAddress = commandBuffer.getCapabilities().vkCmdBindVertexBuffers2EXT;
-        if (CHECKS) {
-            check(__functionAddress);
-            check(pOffsets, pBuffers.length);
-            checkSafe(pSizes, pBuffers.length);
-            checkSafe(pStrides, pBuffers.length);
-        }
-        callPPPPPV(commandBuffer.address(), firstBinding, pBuffers.length, pBuffers, pOffsets, pSizes, pStrides, __functionAddress);
+        var __functionAddress = commandBuffer.capabilities().vkCmdSetStencilOpEXT;
+        $.CmdSetStencilOpEXT(__functionAddress, commandBuffer.address(), faceMask, failOp, passOp, depthFailOp, compareOp);
     }
 
 }

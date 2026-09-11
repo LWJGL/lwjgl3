@@ -14,7 +14,6 @@ import org.lwjgl.system.*;
 
 import static org.lwjgl.system.Checks.*;
 import static org.lwjgl.system.MemoryUtil.*;
-import static org.lwjgl.system.MemoryStack.*;
 
 /**
  * <pre>{@code
@@ -47,7 +46,7 @@ public class XCirculateRequestEvent extends Struct<XCirculateRequestEvent> imple
         PLACE;
 
     static {
-        Layout layout = __struct(
+        var layout = __struct(
             __member(4),
             __member(CLONG_SIZE),
             __member(4),
@@ -85,7 +84,8 @@ public class XCirculateRequestEvent extends Struct<XCirculateRequestEvent> imple
      * <p>The created instance holds a strong reference to the container object.</p>
      */
     public XCirculateRequestEvent(ByteBuffer container) {
-        super(memAddress(container), __checkContainer(container, SIZEOF));
+        __checkContainer(container, SIZEOF);
+        super(memAddress(container), container);
     }
 
     @Override
@@ -94,20 +94,15 @@ public class XCirculateRequestEvent extends Struct<XCirculateRequestEvent> imple
     /** @return the value of the {@code type} field. */
     public int type() { return ntype(address()); }
     /** @return the value of the {@code serial} field. */
-    @NativeType("unsigned long")
-    public long serial() { return nserial(address()); }
+    public @NativeType("unsigned long") long serial() { return nserial(address()); }
     /** @return the value of the {@code send_event} field. */
-    @NativeType("Bool")
-    public boolean send_event() { return nsend_event(address()) != 0; }
+    public @NativeType("Bool") boolean send_event() { return nsend_event(address()) != 0; }
     /** @return the value of the {@code display} field. */
-    @NativeType("Display *")
-    public long display() { return ndisplay(address()); }
+    public @NativeType("Display *") long display() { return ndisplay(address()); }
     /** @return the value of the {@code parent} field. */
-    @NativeType("Window")
-    public long parent() { return nparent(address()); }
+    public @NativeType("Window") long parent() { return nparent(address()); }
     /** @return the value of the {@code window} field. */
-    @NativeType("Window")
-    public long window() { return nwindow(address()); }
+    public @NativeType("Window") long window() { return nwindow(address()); }
     /** @return the value of the {@code place} field. */
     public int place() { return nplace(address()); }
 
@@ -143,7 +138,6 @@ public class XCirculateRequestEvent extends Struct<XCirculateRequestEvent> imple
         parent(parent);
         window(window);
         place(place);
-
         return this;
     }
 
@@ -173,7 +167,7 @@ public class XCirculateRequestEvent extends Struct<XCirculateRequestEvent> imple
 
     /** Returns a new {@code XCirculateRequestEvent} instance allocated with {@link BufferUtils}. */
     public static XCirculateRequestEvent create() {
-        ByteBuffer container = BufferUtils.createByteBuffer(SIZEOF);
+        var container = BufferUtils.createByteBuffer(SIZEOF);
         return new XCirculateRequestEvent(memAddress(container), container);
     }
 
@@ -211,7 +205,7 @@ public class XCirculateRequestEvent extends Struct<XCirculateRequestEvent> imple
      * @param capacity the buffer capacity
      */
     public static XCirculateRequestEvent.Buffer create(int capacity) {
-        ByteBuffer container = __create(capacity, SIZEOF);
+        var container = __create(capacity, SIZEOF);
         return new Buffer(memAddress(container), container, -1, 0, capacity, capacity);
     }
 
@@ -270,19 +264,19 @@ public class XCirculateRequestEvent extends Struct<XCirculateRequestEvent> imple
 
     // -----------------------------------
 
-    /** Unsafe version of {@link #type}. */
+    /** Unsafe version of {@link #type() type}. */
     public static int ntype(long struct) { return memGetInt(struct + XCirculateRequestEvent.TYPE); }
-    /** Unsafe version of {@link #serial}. */
-    public static long nserial(long struct) { return memGetCLong(struct + XCirculateRequestEvent.SERIAL); }
-    /** Unsafe version of {@link #send_event}. */
+    /** Unsafe version of {@link #serial() serial}. */
+    public static long nserial(long struct) { return memGetCULong(struct + XCirculateRequestEvent.SERIAL); }
+    /** Unsafe version of {@link #send_event() send_event}. */
     public static int nsend_event(long struct) { return memGetInt(struct + XCirculateRequestEvent.SEND_EVENT); }
-    /** Unsafe version of {@link #display}. */
+    /** Unsafe version of {@link #display() display}. */
     public static long ndisplay(long struct) { return memGetAddress(struct + XCirculateRequestEvent.DISPLAY); }
-    /** Unsafe version of {@link #parent}. */
-    public static long nparent(long struct) { return memGetCLong(struct + XCirculateRequestEvent.PARENT); }
-    /** Unsafe version of {@link #window}. */
-    public static long nwindow(long struct) { return memGetCLong(struct + XCirculateRequestEvent.WINDOW); }
-    /** Unsafe version of {@link #place}. */
+    /** Unsafe version of {@link #parent() parent}. */
+    public static long nparent(long struct) { return memGetCULong(struct + XCirculateRequestEvent.PARENT); }
+    /** Unsafe version of {@link #window() window}. */
+    public static long nwindow(long struct) { return memGetCULong(struct + XCirculateRequestEvent.WINDOW); }
+    /** Unsafe version of {@link #place() place}. */
     public static int nplace(long struct) { return memGetInt(struct + XCirculateRequestEvent.PLACE); }
 
     /** Unsafe version of {@link #type(int) type}. */
@@ -355,20 +349,15 @@ public class XCirculateRequestEvent extends Struct<XCirculateRequestEvent> imple
         /** @return the value of the {@code type} field. */
         public int type() { return XCirculateRequestEvent.ntype(address()); }
         /** @return the value of the {@code serial} field. */
-        @NativeType("unsigned long")
-        public long serial() { return XCirculateRequestEvent.nserial(address()); }
+        public @NativeType("unsigned long") long serial() { return XCirculateRequestEvent.nserial(address()); }
         /** @return the value of the {@code send_event} field. */
-        @NativeType("Bool")
-        public boolean send_event() { return XCirculateRequestEvent.nsend_event(address()) != 0; }
+        public @NativeType("Bool") boolean send_event() { return XCirculateRequestEvent.nsend_event(address()) != 0; }
         /** @return the value of the {@code display} field. */
-        @NativeType("Display *")
-        public long display() { return XCirculateRequestEvent.ndisplay(address()); }
+        public @NativeType("Display *") long display() { return XCirculateRequestEvent.ndisplay(address()); }
         /** @return the value of the {@code parent} field. */
-        @NativeType("Window")
-        public long parent() { return XCirculateRequestEvent.nparent(address()); }
+        public @NativeType("Window") long parent() { return XCirculateRequestEvent.nparent(address()); }
         /** @return the value of the {@code window} field. */
-        @NativeType("Window")
-        public long window() { return XCirculateRequestEvent.nwindow(address()); }
+        public @NativeType("Window") long window() { return XCirculateRequestEvent.nwindow(address()); }
         /** @return the value of the {@code place} field. */
         public int place() { return XCirculateRequestEvent.nplace(address()); }
 

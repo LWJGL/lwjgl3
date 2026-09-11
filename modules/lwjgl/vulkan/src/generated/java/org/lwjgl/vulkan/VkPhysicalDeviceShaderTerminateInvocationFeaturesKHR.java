@@ -13,7 +13,6 @@ import org.lwjgl.*;
 import org.lwjgl.system.*;
 
 import static org.lwjgl.system.MemoryUtil.*;
-import static org.lwjgl.system.MemoryStack.*;
 
 /**
  * <pre>{@code
@@ -67,7 +66,6 @@ public class VkPhysicalDeviceShaderTerminateInvocationFeaturesKHR extends VkPhys
         sType(sType);
         pNext(pNext);
         shaderTerminateInvocation(shaderTerminateInvocation);
-
         return this;
     }
 
@@ -97,7 +95,7 @@ public class VkPhysicalDeviceShaderTerminateInvocationFeaturesKHR extends VkPhys
 
     /** Returns a new {@code VkPhysicalDeviceShaderTerminateInvocationFeaturesKHR} instance allocated with {@link BufferUtils}. */
     public static VkPhysicalDeviceShaderTerminateInvocationFeaturesKHR create() {
-        ByteBuffer container = BufferUtils.createByteBuffer(SIZEOF);
+        var container = BufferUtils.createByteBuffer(SIZEOF);
         return new VkPhysicalDeviceShaderTerminateInvocationFeaturesKHR(memAddress(container), container);
     }
 
@@ -135,7 +133,7 @@ public class VkPhysicalDeviceShaderTerminateInvocationFeaturesKHR extends VkPhys
      * @param capacity the buffer capacity
      */
     public static VkPhysicalDeviceShaderTerminateInvocationFeaturesKHR.Buffer create(int capacity) {
-        ByteBuffer container = __create(capacity, SIZEOF);
+        var container = __create(capacity, SIZEOF);
         return new Buffer(memAddress(container), container, -1, 0, capacity, capacity);
     }
 

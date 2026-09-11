@@ -12,9 +12,7 @@ import java.nio.*;
 import org.lwjgl.*;
 import org.lwjgl.system.*;
 
-import static org.lwjgl.system.Checks.*;
 import static org.lwjgl.system.MemoryUtil.*;
-import static org.lwjgl.system.MemoryStack.*;
 
 /**
  * <pre><code>
@@ -87,7 +85,6 @@ public class VkCopyImageToMemoryInfoEXT extends VkCopyImageToMemoryInfo {
         srcImage(srcImage);
         srcImageLayout(srcImageLayout);
         pRegions(pRegions);
-
         return this;
     }
 
@@ -117,7 +114,7 @@ public class VkCopyImageToMemoryInfoEXT extends VkCopyImageToMemoryInfo {
 
     /** Returns a new {@code VkCopyImageToMemoryInfoEXT} instance allocated with {@link BufferUtils}. */
     public static VkCopyImageToMemoryInfoEXT create() {
-        ByteBuffer container = BufferUtils.createByteBuffer(SIZEOF);
+        var container = BufferUtils.createByteBuffer(SIZEOF);
         return new VkCopyImageToMemoryInfoEXT(memAddress(container), container);
     }
 
@@ -155,7 +152,7 @@ public class VkCopyImageToMemoryInfoEXT extends VkCopyImageToMemoryInfo {
      * @param capacity the buffer capacity
      */
     public static VkCopyImageToMemoryInfoEXT.Buffer create(int capacity) {
-        ByteBuffer container = __create(capacity, SIZEOF);
+        var container = __create(capacity, SIZEOF);
         return new Buffer(memAddress(container), container, -1, 0, capacity, capacity);
     }
 

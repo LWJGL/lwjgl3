@@ -13,7 +13,6 @@ import org.lwjgl.*;
 import org.lwjgl.system.*;
 
 import static org.lwjgl.system.MemoryUtil.*;
-import static org.lwjgl.system.MemoryStack.*;
 
 /**
  * <pre><code>
@@ -60,7 +59,7 @@ public class XrFrameSynthesisInfoEXT extends Struct<XrFrameSynthesisInfoEXT> imp
         XrVector4f.createSafe(NULL);
         XrPosef.createSafe(NULL);
 
-        Layout layout = __struct(
+        var layout = __struct(
             __member(4),
             __member(POINTER_SIZE),
             __member(8),
@@ -108,21 +107,19 @@ public class XrFrameSynthesisInfoEXT extends Struct<XrFrameSynthesisInfoEXT> imp
      * <p>The created instance holds a strong reference to the container object.</p>
      */
     public XrFrameSynthesisInfoEXT(ByteBuffer container) {
-        super(memAddress(container), __checkContainer(container, SIZEOF));
+        __checkContainer(container, SIZEOF);
+        super(memAddress(container), container);
     }
 
     @Override
     public int sizeof() { return SIZEOF; }
 
     /** @return the value of the {@code type} field. */
-    @NativeType("XrStructureType")
-    public int type() { return ntype(address()); }
+    public @NativeType("XrStructureType") int type() { return ntype(address()); }
     /** @return the value of the {@code next} field. */
-    @NativeType("void const *")
-    public long next() { return nnext(address()); }
+    public @NativeType("void const *") long next() { return nnext(address()); }
     /** @return the value of the {@code layerFlags} field. */
-    @NativeType("XrFrameSynthesisInfoFlagsEXT")
-    public long layerFlags() { return nlayerFlags(address()); }
+    public @NativeType("XrFrameSynthesisInfoFlagsEXT") long layerFlags() { return nlayerFlags(address()); }
     /** @return a {@link XrSwapchainSubImage} view of the {@code motionVectorSubImage} field. */
     public XrSwapchainSubImage motionVectorSubImage() { return nmotionVectorSubImage(address()); }
     /** @return a {@link XrVector4f} view of the {@code motionVectorScale} field. */
@@ -206,7 +203,6 @@ public class XrFrameSynthesisInfoEXT extends Struct<XrFrameSynthesisInfoEXT> imp
         maxDepth(maxDepth);
         nearZ(nearZ);
         farZ(farZ);
-
         return this;
     }
 
@@ -236,7 +232,7 @@ public class XrFrameSynthesisInfoEXT extends Struct<XrFrameSynthesisInfoEXT> imp
 
     /** Returns a new {@code XrFrameSynthesisInfoEXT} instance allocated with {@link BufferUtils}. */
     public static XrFrameSynthesisInfoEXT create() {
-        ByteBuffer container = BufferUtils.createByteBuffer(SIZEOF);
+        var container = BufferUtils.createByteBuffer(SIZEOF);
         return new XrFrameSynthesisInfoEXT(memAddress(container), container);
     }
 
@@ -274,7 +270,7 @@ public class XrFrameSynthesisInfoEXT extends Struct<XrFrameSynthesisInfoEXT> imp
      * @param capacity the buffer capacity
      */
     public static XrFrameSynthesisInfoEXT.Buffer create(int capacity) {
-        ByteBuffer container = __create(capacity, SIZEOF);
+        var container = __create(capacity, SIZEOF);
         return new Buffer(memAddress(container), container, -1, 0, capacity, capacity);
     }
 
@@ -333,29 +329,29 @@ public class XrFrameSynthesisInfoEXT extends Struct<XrFrameSynthesisInfoEXT> imp
 
     // -----------------------------------
 
-    /** Unsafe version of {@link #type}. */
+    /** Unsafe version of {@link #type() type}. */
     public static int ntype(long struct) { return memGetInt(struct + XrFrameSynthesisInfoEXT.TYPE); }
-    /** Unsafe version of {@link #next}. */
+    /** Unsafe version of {@link #next() next}. */
     public static long nnext(long struct) { return memGetAddress(struct + XrFrameSynthesisInfoEXT.NEXT); }
-    /** Unsafe version of {@link #layerFlags}. */
+    /** Unsafe version of {@link #layerFlags() layerFlags}. */
     public static long nlayerFlags(long struct) { return memGetLong(struct + XrFrameSynthesisInfoEXT.LAYERFLAGS); }
-    /** Unsafe version of {@link #motionVectorSubImage}. */
+    /** Unsafe version of {@link #motionVectorSubImage() motionVectorSubImage}. */
     public static XrSwapchainSubImage nmotionVectorSubImage(long struct) { return XrSwapchainSubImage.create(struct + XrFrameSynthesisInfoEXT.MOTIONVECTORSUBIMAGE); }
-    /** Unsafe version of {@link #motionVectorScale}. */
+    /** Unsafe version of {@link #motionVectorScale() motionVectorScale}. */
     public static XrVector4f nmotionVectorScale(long struct) { return XrVector4f.create(struct + XrFrameSynthesisInfoEXT.MOTIONVECTORSCALE); }
-    /** Unsafe version of {@link #motionVectorOffset}. */
+    /** Unsafe version of {@link #motionVectorOffset() motionVectorOffset}. */
     public static XrVector4f nmotionVectorOffset(long struct) { return XrVector4f.create(struct + XrFrameSynthesisInfoEXT.MOTIONVECTOROFFSET); }
-    /** Unsafe version of {@link #appSpaceDeltaPose}. */
+    /** Unsafe version of {@link #appSpaceDeltaPose() appSpaceDeltaPose}. */
     public static XrPosef nappSpaceDeltaPose(long struct) { return XrPosef.create(struct + XrFrameSynthesisInfoEXT.APPSPACEDELTAPOSE); }
-    /** Unsafe version of {@link #depthSubImage}. */
+    /** Unsafe version of {@link #depthSubImage() depthSubImage}. */
     public static XrSwapchainSubImage ndepthSubImage(long struct) { return XrSwapchainSubImage.create(struct + XrFrameSynthesisInfoEXT.DEPTHSUBIMAGE); }
-    /** Unsafe version of {@link #minDepth}. */
+    /** Unsafe version of {@link #minDepth() minDepth}. */
     public static float nminDepth(long struct) { return memGetFloat(struct + XrFrameSynthesisInfoEXT.MINDEPTH); }
-    /** Unsafe version of {@link #maxDepth}. */
+    /** Unsafe version of {@link #maxDepth() maxDepth}. */
     public static float nmaxDepth(long struct) { return memGetFloat(struct + XrFrameSynthesisInfoEXT.MAXDEPTH); }
-    /** Unsafe version of {@link #nearZ}. */
+    /** Unsafe version of {@link #nearZ() nearZ}. */
     public static float nnearZ(long struct) { return memGetFloat(struct + XrFrameSynthesisInfoEXT.NEARZ); }
-    /** Unsafe version of {@link #farZ}. */
+    /** Unsafe version of {@link #farZ() farZ}. */
     public static float nfarZ(long struct) { return memGetFloat(struct + XrFrameSynthesisInfoEXT.FARZ); }
 
     /** Unsafe version of {@link #type(int) type}. */
@@ -437,14 +433,11 @@ public class XrFrameSynthesisInfoEXT extends Struct<XrFrameSynthesisInfoEXT> imp
         }
 
         /** @return the value of the {@code type} field. */
-        @NativeType("XrStructureType")
-        public int type() { return XrFrameSynthesisInfoEXT.ntype(address()); }
+        public @NativeType("XrStructureType") int type() { return XrFrameSynthesisInfoEXT.ntype(address()); }
         /** @return the value of the {@code next} field. */
-        @NativeType("void const *")
-        public long next() { return XrFrameSynthesisInfoEXT.nnext(address()); }
+        public @NativeType("void const *") long next() { return XrFrameSynthesisInfoEXT.nnext(address()); }
         /** @return the value of the {@code layerFlags} field. */
-        @NativeType("XrFrameSynthesisInfoFlagsEXT")
-        public long layerFlags() { return XrFrameSynthesisInfoEXT.nlayerFlags(address()); }
+        public @NativeType("XrFrameSynthesisInfoFlagsEXT") long layerFlags() { return XrFrameSynthesisInfoEXT.nlayerFlags(address()); }
         /** @return a {@link XrSwapchainSubImage} view of the {@code motionVectorSubImage} field. */
         public XrSwapchainSubImage motionVectorSubImage() { return XrFrameSynthesisInfoEXT.nmotionVectorSubImage(address()); }
         /** @return a {@link XrVector4f} view of the {@code motionVectorScale} field. */

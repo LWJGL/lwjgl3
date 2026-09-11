@@ -14,7 +14,6 @@ import org.lwjgl.system.*;
 
 import static org.lwjgl.system.Checks.*;
 import static org.lwjgl.system.MemoryUtil.*;
-import static org.lwjgl.system.MemoryStack.*;
 
 /**
  * <pre><code>
@@ -55,7 +54,7 @@ public class XrSoundObjectConfigBD extends Struct<XrSoundObjectConfigBD> impleme
     static {
         XrPosef.createSafe(NULL);
 
-        Layout layout = __struct(
+        var layout = __struct(
             __member(4),
             __member(POINTER_SIZE),
             __member(4),
@@ -99,39 +98,33 @@ public class XrSoundObjectConfigBD extends Struct<XrSoundObjectConfigBD> impleme
      * <p>The created instance holds a strong reference to the container object.</p>
      */
     public XrSoundObjectConfigBD(ByteBuffer container) {
-        super(memAddress(container), __checkContainer(container, SIZEOF));
+        __checkContainer(container, SIZEOF);
+        super(memAddress(container), container);
     }
 
     @Override
     public int sizeof() { return SIZEOF; }
 
     /** @return the value of the {@code type} field. */
-    @NativeType("XrStructureType")
-    public int type() { return ntype(address()); }
+    public @NativeType("XrStructureType") int type() { return ntype(address()); }
     /** @return the value of the {@code next} field. */
-    @NativeType("void const *")
-    public long next() { return nnext(address()); }
+    public @NativeType("void const *") long next() { return nnext(address()); }
     /** @return the value of the {@code enabled} field. */
-    @NativeType("XrBool32")
-    public boolean enabled() { return nenabled(address()) != 0; }
+    public @NativeType("XrBool32") boolean enabled() { return nenabled(address()) != 0; }
     /** @return a {@link XrPosef} view of the {@code pose} field. */
     public XrPosef pose() { return npose(address()); }
     /** @return the value of the {@code baseSpace} field. */
-    @NativeType("XrSpace")
-    public long baseSpace() { return nbaseSpace(address()); }
+    public @NativeType("XrSpace") long baseSpace() { return nbaseSpace(address()); }
     /** @return the value of the {@code mainVolume} field. */
     public float mainVolume() { return nmainVolume(address()); }
     /** @return the value of the {@code reflectionGain} field. */
     public float reflectionGain() { return nreflectionGain(address()); }
     /** @return the value of the {@code enableDoppler} field. */
-    @NativeType("XrBool32")
-    public boolean enableDoppler() { return nenableDoppler(address()) != 0; }
+    public @NativeType("XrBool32") boolean enableDoppler() { return nenableDoppler(address()) != 0; }
     /** @return a {@link XrSoundObjectDistanceAttenuationBD} view of the struct pointed to by the {@code directSoundAttenuation} field. */
-    @NativeType("XrSoundObjectDistanceAttenuationBD const *")
-    public XrSoundObjectDistanceAttenuationBD directSoundAttenuation() { return ndirectSoundAttenuation(address()); }
+    public @NativeType("XrSoundObjectDistanceAttenuationBD const *") XrSoundObjectDistanceAttenuationBD directSoundAttenuation() { return ndirectSoundAttenuation(address()); }
     /** @return a {@link XrSoundObjectDistanceAttenuationBD} view of the struct pointed to by the {@code indirectSoundAttenuation} field. */
-    @NativeType("XrSoundObjectDistanceAttenuationBD const *")
-    public XrSoundObjectDistanceAttenuationBD indirectSoundAttenuation() { return nindirectSoundAttenuation(address()); }
+    public @NativeType("XrSoundObjectDistanceAttenuationBD const *") XrSoundObjectDistanceAttenuationBD indirectSoundAttenuation() { return nindirectSoundAttenuation(address()); }
 
     /** Sets the specified value to the {@code type} field. */
     public XrSoundObjectConfigBD type(@NativeType("XrStructureType") int value) { ntype(address(), value); return this; }
@@ -185,7 +178,6 @@ public class XrSoundObjectConfigBD extends Struct<XrSoundObjectConfigBD> impleme
         enableDoppler(enableDoppler);
         directSoundAttenuation(directSoundAttenuation);
         indirectSoundAttenuation(indirectSoundAttenuation);
-
         return this;
     }
 
@@ -215,7 +207,7 @@ public class XrSoundObjectConfigBD extends Struct<XrSoundObjectConfigBD> impleme
 
     /** Returns a new {@code XrSoundObjectConfigBD} instance allocated with {@link BufferUtils}. */
     public static XrSoundObjectConfigBD create() {
-        ByteBuffer container = BufferUtils.createByteBuffer(SIZEOF);
+        var container = BufferUtils.createByteBuffer(SIZEOF);
         return new XrSoundObjectConfigBD(memAddress(container), container);
     }
 
@@ -253,7 +245,7 @@ public class XrSoundObjectConfigBD extends Struct<XrSoundObjectConfigBD> impleme
      * @param capacity the buffer capacity
      */
     public static XrSoundObjectConfigBD.Buffer create(int capacity) {
-        ByteBuffer container = __create(capacity, SIZEOF);
+        var container = __create(capacity, SIZEOF);
         return new Buffer(memAddress(container), container, -1, 0, capacity, capacity);
     }
 
@@ -312,25 +304,25 @@ public class XrSoundObjectConfigBD extends Struct<XrSoundObjectConfigBD> impleme
 
     // -----------------------------------
 
-    /** Unsafe version of {@link #type}. */
+    /** Unsafe version of {@link #type() type}. */
     public static int ntype(long struct) { return memGetInt(struct + XrSoundObjectConfigBD.TYPE); }
-    /** Unsafe version of {@link #next}. */
+    /** Unsafe version of {@link #next() next}. */
     public static long nnext(long struct) { return memGetAddress(struct + XrSoundObjectConfigBD.NEXT); }
-    /** Unsafe version of {@link #enabled}. */
+    /** Unsafe version of {@link #enabled() enabled}. */
     public static int nenabled(long struct) { return memGetInt(struct + XrSoundObjectConfigBD.ENABLED); }
-    /** Unsafe version of {@link #pose}. */
+    /** Unsafe version of {@link #pose() pose}. */
     public static XrPosef npose(long struct) { return XrPosef.create(struct + XrSoundObjectConfigBD.POSE); }
-    /** Unsafe version of {@link #baseSpace}. */
+    /** Unsafe version of {@link #baseSpace() baseSpace}. */
     public static long nbaseSpace(long struct) { return memGetAddress(struct + XrSoundObjectConfigBD.BASESPACE); }
-    /** Unsafe version of {@link #mainVolume}. */
+    /** Unsafe version of {@link #mainVolume() mainVolume}. */
     public static float nmainVolume(long struct) { return memGetFloat(struct + XrSoundObjectConfigBD.MAINVOLUME); }
-    /** Unsafe version of {@link #reflectionGain}. */
+    /** Unsafe version of {@link #reflectionGain() reflectionGain}. */
     public static float nreflectionGain(long struct) { return memGetFloat(struct + XrSoundObjectConfigBD.REFLECTIONGAIN); }
-    /** Unsafe version of {@link #enableDoppler}. */
+    /** Unsafe version of {@link #enableDoppler() enableDoppler}. */
     public static int nenableDoppler(long struct) { return memGetInt(struct + XrSoundObjectConfigBD.ENABLEDOPPLER); }
-    /** Unsafe version of {@link #directSoundAttenuation}. */
+    /** Unsafe version of {@link #directSoundAttenuation() directSoundAttenuation}. */
     public static XrSoundObjectDistanceAttenuationBD ndirectSoundAttenuation(long struct) { return XrSoundObjectDistanceAttenuationBD.create(memGetAddress(struct + XrSoundObjectConfigBD.DIRECTSOUNDATTENUATION)); }
-    /** Unsafe version of {@link #indirectSoundAttenuation}. */
+    /** Unsafe version of {@link #indirectSoundAttenuation() indirectSoundAttenuation}. */
     public static XrSoundObjectDistanceAttenuationBD nindirectSoundAttenuation(long struct) { return XrSoundObjectDistanceAttenuationBD.create(memGetAddress(struct + XrSoundObjectConfigBD.INDIRECTSOUNDATTENUATION)); }
 
     /** Unsafe version of {@link #type(int) type}. */
@@ -361,10 +353,10 @@ public class XrSoundObjectConfigBD extends Struct<XrSoundObjectConfigBD> impleme
      */
     public static void validate(long struct) {
         check(memGetAddress(struct + XrSoundObjectConfigBD.BASESPACE));
-        long directSoundAttenuation = memGetAddress(struct + XrSoundObjectConfigBD.DIRECTSOUNDATTENUATION);
+        var directSoundAttenuation = memGetAddress(struct + XrSoundObjectConfigBD.DIRECTSOUNDATTENUATION);
         check(directSoundAttenuation);
         XrSoundObjectDistanceAttenuationBD.validate(directSoundAttenuation);
-        long indirectSoundAttenuation = memGetAddress(struct + XrSoundObjectConfigBD.INDIRECTSOUNDATTENUATION);
+        var indirectSoundAttenuation = memGetAddress(struct + XrSoundObjectConfigBD.INDIRECTSOUNDATTENUATION);
         check(indirectSoundAttenuation);
         XrSoundObjectDistanceAttenuationBD.validate(indirectSoundAttenuation);
     }
@@ -413,32 +405,25 @@ public class XrSoundObjectConfigBD extends Struct<XrSoundObjectConfigBD> impleme
         }
 
         /** @return the value of the {@code type} field. */
-        @NativeType("XrStructureType")
-        public int type() { return XrSoundObjectConfigBD.ntype(address()); }
+        public @NativeType("XrStructureType") int type() { return XrSoundObjectConfigBD.ntype(address()); }
         /** @return the value of the {@code next} field. */
-        @NativeType("void const *")
-        public long next() { return XrSoundObjectConfigBD.nnext(address()); }
+        public @NativeType("void const *") long next() { return XrSoundObjectConfigBD.nnext(address()); }
         /** @return the value of the {@code enabled} field. */
-        @NativeType("XrBool32")
-        public boolean enabled() { return XrSoundObjectConfigBD.nenabled(address()) != 0; }
+        public @NativeType("XrBool32") boolean enabled() { return XrSoundObjectConfigBD.nenabled(address()) != 0; }
         /** @return a {@link XrPosef} view of the {@code pose} field. */
         public XrPosef pose() { return XrSoundObjectConfigBD.npose(address()); }
         /** @return the value of the {@code baseSpace} field. */
-        @NativeType("XrSpace")
-        public long baseSpace() { return XrSoundObjectConfigBD.nbaseSpace(address()); }
+        public @NativeType("XrSpace") long baseSpace() { return XrSoundObjectConfigBD.nbaseSpace(address()); }
         /** @return the value of the {@code mainVolume} field. */
         public float mainVolume() { return XrSoundObjectConfigBD.nmainVolume(address()); }
         /** @return the value of the {@code reflectionGain} field. */
         public float reflectionGain() { return XrSoundObjectConfigBD.nreflectionGain(address()); }
         /** @return the value of the {@code enableDoppler} field. */
-        @NativeType("XrBool32")
-        public boolean enableDoppler() { return XrSoundObjectConfigBD.nenableDoppler(address()) != 0; }
+        public @NativeType("XrBool32") boolean enableDoppler() { return XrSoundObjectConfigBD.nenableDoppler(address()) != 0; }
         /** @return a {@link XrSoundObjectDistanceAttenuationBD} view of the struct pointed to by the {@code directSoundAttenuation} field. */
-        @NativeType("XrSoundObjectDistanceAttenuationBD const *")
-        public XrSoundObjectDistanceAttenuationBD directSoundAttenuation() { return XrSoundObjectConfigBD.ndirectSoundAttenuation(address()); }
+        public @NativeType("XrSoundObjectDistanceAttenuationBD const *") XrSoundObjectDistanceAttenuationBD directSoundAttenuation() { return XrSoundObjectConfigBD.ndirectSoundAttenuation(address()); }
         /** @return a {@link XrSoundObjectDistanceAttenuationBD} view of the struct pointed to by the {@code indirectSoundAttenuation} field. */
-        @NativeType("XrSoundObjectDistanceAttenuationBD const *")
-        public XrSoundObjectDistanceAttenuationBD indirectSoundAttenuation() { return XrSoundObjectConfigBD.nindirectSoundAttenuation(address()); }
+        public @NativeType("XrSoundObjectDistanceAttenuationBD const *") XrSoundObjectDistanceAttenuationBD indirectSoundAttenuation() { return XrSoundObjectConfigBD.nindirectSoundAttenuation(address()); }
 
         /** Sets the specified value to the {@code type} field. */
         public XrSoundObjectConfigBD.Buffer type(@NativeType("XrStructureType") int value) { XrSoundObjectConfigBD.ntype(address(), value); return this; }

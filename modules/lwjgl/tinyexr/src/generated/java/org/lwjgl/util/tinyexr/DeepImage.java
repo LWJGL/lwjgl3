@@ -14,7 +14,6 @@ import org.lwjgl.system.*;
 
 import static org.lwjgl.system.Checks.*;
 import static org.lwjgl.system.MemoryUtil.*;
-import static org.lwjgl.system.MemoryStack.*;
 
 /**
  * <pre>{@code
@@ -46,7 +45,7 @@ public class DeepImage extends Struct<DeepImage> implements NativeResource {
         HEIGHT;
 
     static {
-        Layout layout = __struct(
+        var layout = __struct(
             __member(POINTER_SIZE),
             __member(POINTER_SIZE),
             __member(POINTER_SIZE),
@@ -83,21 +82,19 @@ public class DeepImage extends Struct<DeepImage> implements NativeResource {
      * <p>The created instance holds a strong reference to the container object.</p>
      */
     public DeepImage(ByteBuffer container) {
-        super(memAddress(container), __checkContainer(container, SIZEOF));
+        __checkContainer(container, SIZEOF);
+        super(memAddress(container), container);
     }
 
     @Override
     public int sizeof() { return SIZEOF; }
 
     /** @return a {@link PointerBuffer} view of the data pointed to by the {@code channel_names} field. */
-    @NativeType("char const **")
-    public PointerBuffer channel_names() { return nchannel_names(address()); }
+    public @NativeType("char const **") PointerBuffer channel_names() { return nchannel_names(address()); }
     /** @return a {@link PointerBuffer} view of the data pointed to by the {@code image} field. */
-    @NativeType("float ***")
-    public PointerBuffer image() { return nimage(address()); }
+    public @NativeType("float ***") PointerBuffer image() { return nimage(address()); }
     /** @return a {@link PointerBuffer} view of the data pointed to by the {@code offset_table} field. */
-    @NativeType("int **")
-    public PointerBuffer offset_table(int capacity) { return noffset_table(address(), capacity); }
+    public @NativeType("int **") PointerBuffer offset_table(int capacity) { return noffset_table(address(), capacity); }
     /** @return the value of the {@code num_channels} field. */
     public int num_channels() { return nnum_channels(address()); }
     /** @return the value of the {@code width} field. */
@@ -133,7 +130,6 @@ public class DeepImage extends Struct<DeepImage> implements NativeResource {
         num_channels(num_channels);
         width(width);
         height(height);
-
         return this;
     }
 
@@ -163,7 +159,7 @@ public class DeepImage extends Struct<DeepImage> implements NativeResource {
 
     /** Returns a new {@code DeepImage} instance allocated with {@link BufferUtils}. */
     public static DeepImage create() {
-        ByteBuffer container = BufferUtils.createByteBuffer(SIZEOF);
+        var container = BufferUtils.createByteBuffer(SIZEOF);
         return new DeepImage(memAddress(container), container);
     }
 
@@ -201,7 +197,7 @@ public class DeepImage extends Struct<DeepImage> implements NativeResource {
      * @param capacity the buffer capacity
      */
     public static DeepImage.Buffer create(int capacity) {
-        ByteBuffer container = __create(capacity, SIZEOF);
+        var container = __create(capacity, SIZEOF);
         return new Buffer(memAddress(container), container, -1, 0, capacity, capacity);
     }
 
@@ -266,11 +262,11 @@ public class DeepImage extends Struct<DeepImage> implements NativeResource {
     public static PointerBuffer nimage(long struct) { return memPointerBuffer(memGetAddress(struct + DeepImage.IMAGE), nnum_channels(struct)); }
     /** Unsafe version of {@link #offset_table(int) offset_table}. */
     public static PointerBuffer noffset_table(long struct, int capacity) { return memPointerBuffer(memGetAddress(struct + DeepImage.OFFSET_TABLE), capacity); }
-    /** Unsafe version of {@link #num_channels}. */
+    /** Unsafe version of {@link #num_channels() num_channels}. */
     public static int nnum_channels(long struct) { return memGetInt(struct + DeepImage.NUM_CHANNELS); }
-    /** Unsafe version of {@link #width}. */
+    /** Unsafe version of {@link #width() width}. */
     public static int nwidth(long struct) { return memGetInt(struct + DeepImage.WIDTH); }
-    /** Unsafe version of {@link #height}. */
+    /** Unsafe version of {@link #height() height}. */
     public static int nheight(long struct) { return memGetInt(struct + DeepImage.HEIGHT); }
 
     /** Unsafe version of {@link #channel_names(PointerBuffer) channel_names}. */
@@ -341,14 +337,11 @@ public class DeepImage extends Struct<DeepImage> implements NativeResource {
         }
 
         /** @return a {@link PointerBuffer} view of the data pointed to by the {@code channel_names} field. */
-        @NativeType("char const **")
-        public PointerBuffer channel_names() { return DeepImage.nchannel_names(address()); }
+        public @NativeType("char const **") PointerBuffer channel_names() { return DeepImage.nchannel_names(address()); }
         /** @return a {@link PointerBuffer} view of the data pointed to by the {@code image} field. */
-        @NativeType("float ***")
-        public PointerBuffer image() { return DeepImage.nimage(address()); }
+        public @NativeType("float ***") PointerBuffer image() { return DeepImage.nimage(address()); }
         /** @return a {@link PointerBuffer} view of the data pointed to by the {@code offset_table} field. */
-        @NativeType("int **")
-        public PointerBuffer offset_table(int capacity) { return DeepImage.noffset_table(address(), capacity); }
+        public @NativeType("int **") PointerBuffer offset_table(int capacity) { return DeepImage.noffset_table(address(), capacity); }
         /** @return the value of the {@code num_channels} field. */
         public int num_channels() { return DeepImage.nnum_channels(address()); }
         /** @return the value of the {@code width} field. */

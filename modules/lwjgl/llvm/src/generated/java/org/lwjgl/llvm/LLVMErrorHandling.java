@@ -6,24 +6,19 @@
 package org.lwjgl.llvm;
 
 import org.lwjgl.system.*;
+import org.lwjgl.system.ffm.*;
 
-import static org.lwjgl.system.APIUtil.*;
-import static org.lwjgl.system.Checks.*;
-import static org.lwjgl.system.JNI.*;
+import static org.lwjgl.system.ffm.FFM.*;
 
 public class LLVMErrorHandling {
 
-    /** Contains the function pointers loaded from {@code LLVMCore.getLibrary()}. */
-    public static final class Functions {
+    public static final Binding $ = ffmGenerate(Binding.class, LLVMCore.LIBRARY_CONFIG);
 
-        private Functions() {}
-
-        /** Function address. */
-        public static final long
-            InstallFatalErrorHandler = apiGetFunctionAddress(LLVMCore.getLibrary(), "LLVMInstallFatalErrorHandler"),
-            ResetFatalErrorHandler   = apiGetFunctionAddress(LLVMCore.getLibrary(), "LLVMResetFatalErrorHandler"),
-            EnablePrettyStackTrace   = apiGetFunctionAddress(LLVMCore.getLibrary(), "LLVMEnablePrettyStackTrace");
-
+    @FFMPrefix("LLVM")
+    public interface Binding {
+        void InstallFatalErrorHandler(@FFMPointer long Handler);
+        void ResetFatalErrorHandler();
+        void EnablePrettyStackTrace();
     }
 
     protected LLVMErrorHandling() {
@@ -33,30 +28,22 @@ public class LLVMErrorHandling {
     // --- [ LLVMInstallFatalErrorHandler ] ---
 
     /** {@code void LLVMInstallFatalErrorHandler(void (*) (char const *) Handler)} */
-    public static void nLLVMInstallFatalErrorHandler(long Handler) {
-        long __functionAddress = Functions.InstallFatalErrorHandler;
-        invokePV(Handler, __functionAddress);
-    }
-
-    /** {@code void LLVMInstallFatalErrorHandler(void (*) (char const *) Handler)} */
-    public static void LLVMInstallFatalErrorHandler(@NativeType("void (*) (char const *)") LLVMFatalErrorHandlerI Handler) {
-        nLLVMInstallFatalErrorHandler(Handler.address());
+    public static void LLVMInstallFatalErrorHandler(@NativeType("void (*) (char const *)") LLVMFatalErrorHandler Handler) {
+        $.InstallFatalErrorHandler(Handler.address());
     }
 
     // --- [ LLVMResetFatalErrorHandler ] ---
 
     /** {@code void LLVMResetFatalErrorHandler(void)} */
     public static void LLVMResetFatalErrorHandler() {
-        long __functionAddress = Functions.ResetFatalErrorHandler;
-        invokeV(__functionAddress);
+        $.ResetFatalErrorHandler();
     }
 
     // --- [ LLVMEnablePrettyStackTrace ] ---
 
     /** {@code void LLVMEnablePrettyStackTrace(void)} */
     public static void LLVMEnablePrettyStackTrace() {
-        long __functionAddress = Functions.EnablePrettyStackTrace;
-        invokeV(__functionAddress);
+        $.EnablePrettyStackTrace();
     }
 
 }

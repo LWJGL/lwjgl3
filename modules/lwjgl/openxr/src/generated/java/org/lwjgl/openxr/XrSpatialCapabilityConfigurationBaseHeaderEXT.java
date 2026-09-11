@@ -14,7 +14,6 @@ import org.lwjgl.system.*;
 
 import static org.lwjgl.system.Checks.*;
 import static org.lwjgl.system.MemoryUtil.*;
-import static org.lwjgl.system.MemoryStack.*;
 
 /**
  * <pre>{@code
@@ -43,7 +42,7 @@ public class XrSpatialCapabilityConfigurationBaseHeaderEXT extends Struct<XrSpat
         ENABLEDCOMPONENTS;
 
     static {
-        Layout layout = __struct(
+        var layout = __struct(
             __member(4),
             __member(POINTER_SIZE),
             __member(4),
@@ -77,27 +76,23 @@ public class XrSpatialCapabilityConfigurationBaseHeaderEXT extends Struct<XrSpat
      * <p>The created instance holds a strong reference to the container object.</p>
      */
     public XrSpatialCapabilityConfigurationBaseHeaderEXT(ByteBuffer container) {
-        super(memAddress(container), __checkContainer(container, SIZEOF));
+        __checkContainer(container, SIZEOF);
+        super(memAddress(container), container);
     }
 
     @Override
     public int sizeof() { return SIZEOF; }
 
     /** @return the value of the {@code type} field. */
-    @NativeType("XrStructureType")
-    public int type() { return ntype(address()); }
+    public @NativeType("XrStructureType") int type() { return ntype(address()); }
     /** @return the value of the {@code next} field. */
-    @NativeType("void const *")
-    public long next() { return nnext(address()); }
+    public @NativeType("void const *") long next() { return nnext(address()); }
     /** @return the value of the {@code capability} field. */
-    @NativeType("XrSpatialCapabilityEXT")
-    public int capability() { return ncapability(address()); }
+    public @NativeType("XrSpatialCapabilityEXT") int capability() { return ncapability(address()); }
     /** @return the value of the {@code enabledComponentCount} field. */
-    @NativeType("uint32_t")
-    public int enabledComponentCount() { return nenabledComponentCount(address()); }
+    public @NativeType("uint32_t") int enabledComponentCount() { return nenabledComponentCount(address()); }
     /** @return a {@link IntBuffer} view of the data pointed to by the {@code enabledComponents} field. */
-    @NativeType("XrSpatialComponentTypeEXT const *")
-    public IntBuffer enabledComponents() { return nenabledComponents(address()); }
+    public @NativeType("XrSpatialComponentTypeEXT const *") IntBuffer enabledComponents() { return nenabledComponents(address()); }
 
     /** Sets the specified value to the {@code type} field. */
     public XrSpatialCapabilityConfigurationBaseHeaderEXT type(@NativeType("XrStructureType") int value) { ntype(address(), value); return this; }
@@ -119,7 +114,6 @@ public class XrSpatialCapabilityConfigurationBaseHeaderEXT extends Struct<XrSpat
         next(next);
         capability(capability);
         enabledComponents(enabledComponents);
-
         return this;
     }
 
@@ -149,7 +143,7 @@ public class XrSpatialCapabilityConfigurationBaseHeaderEXT extends Struct<XrSpat
 
     /** Returns a new {@code XrSpatialCapabilityConfigurationBaseHeaderEXT} instance allocated with {@link BufferUtils}. */
     public static XrSpatialCapabilityConfigurationBaseHeaderEXT create() {
-        ByteBuffer container = BufferUtils.createByteBuffer(SIZEOF);
+        var container = BufferUtils.createByteBuffer(SIZEOF);
         return new XrSpatialCapabilityConfigurationBaseHeaderEXT(memAddress(container), container);
     }
 
@@ -232,7 +226,7 @@ public class XrSpatialCapabilityConfigurationBaseHeaderEXT extends Struct<XrSpat
      * @param capacity the buffer capacity
      */
     public static XrSpatialCapabilityConfigurationBaseHeaderEXT.Buffer create(int capacity) {
-        ByteBuffer container = __create(capacity, SIZEOF);
+        var container = __create(capacity, SIZEOF);
         return new Buffer(memAddress(container), container, -1, 0, capacity, capacity);
     }
 
@@ -336,13 +330,13 @@ public class XrSpatialCapabilityConfigurationBaseHeaderEXT extends Struct<XrSpat
 
     // -----------------------------------
 
-    /** Unsafe version of {@link #type}. */
+    /** Unsafe version of {@link #type() type}. */
     public static int ntype(long struct) { return memGetInt(struct + XrSpatialCapabilityConfigurationBaseHeaderEXT.TYPE); }
-    /** Unsafe version of {@link #next}. */
+    /** Unsafe version of {@link #next() next}. */
     public static long nnext(long struct) { return memGetAddress(struct + XrSpatialCapabilityConfigurationBaseHeaderEXT.NEXT); }
-    /** Unsafe version of {@link #capability}. */
+    /** Unsafe version of {@link #capability() capability}. */
     public static int ncapability(long struct) { return memGetInt(struct + XrSpatialCapabilityConfigurationBaseHeaderEXT.CAPABILITY); }
-    /** Unsafe version of {@link #enabledComponentCount}. */
+    /** Unsafe version of {@link #enabledComponentCount() enabledComponentCount}. */
     public static int nenabledComponentCount(long struct) { return memGetInt(struct + XrSpatialCapabilityConfigurationBaseHeaderEXT.ENABLEDCOMPONENTCOUNT); }
     /** Unsafe version of {@link #enabledComponents() enabledComponents}. */
     public static IntBuffer nenabledComponents(long struct) { return memIntBuffer(memGetAddress(struct + XrSpatialCapabilityConfigurationBaseHeaderEXT.ENABLEDCOMPONENTS), nenabledComponentCount(struct)); }
@@ -356,7 +350,10 @@ public class XrSpatialCapabilityConfigurationBaseHeaderEXT extends Struct<XrSpat
     /** Sets the specified value to the {@code enabledComponentCount} field of the specified {@code struct}. */
     public static void nenabledComponentCount(long struct, int value) { memPutInt(struct + XrSpatialCapabilityConfigurationBaseHeaderEXT.ENABLEDCOMPONENTCOUNT, value); }
     /** Unsafe version of {@link #enabledComponents(IntBuffer) enabledComponents}. */
-    public static void nenabledComponents(long struct, IntBuffer value) { memPutAddress(struct + XrSpatialCapabilityConfigurationBaseHeaderEXT.ENABLEDCOMPONENTS, memAddress(value)); nenabledComponentCount(struct, value.remaining()); }
+    public static void nenabledComponents(long struct, IntBuffer value) {
+        memPutAddress(struct + XrSpatialCapabilityConfigurationBaseHeaderEXT.ENABLEDCOMPONENTS, memAddress(value));
+        nenabledComponentCount(struct, value.remaining());
+    }
 
     /**
      * Validates pointer members that should not be {@code NULL}.
@@ -411,20 +408,15 @@ public class XrSpatialCapabilityConfigurationBaseHeaderEXT extends Struct<XrSpat
         }
 
         /** @return the value of the {@code type} field. */
-        @NativeType("XrStructureType")
-        public int type() { return XrSpatialCapabilityConfigurationBaseHeaderEXT.ntype(address()); }
+        public @NativeType("XrStructureType") int type() { return XrSpatialCapabilityConfigurationBaseHeaderEXT.ntype(address()); }
         /** @return the value of the {@code next} field. */
-        @NativeType("void const *")
-        public long next() { return XrSpatialCapabilityConfigurationBaseHeaderEXT.nnext(address()); }
+        public @NativeType("void const *") long next() { return XrSpatialCapabilityConfigurationBaseHeaderEXT.nnext(address()); }
         /** @return the value of the {@code capability} field. */
-        @NativeType("XrSpatialCapabilityEXT")
-        public int capability() { return XrSpatialCapabilityConfigurationBaseHeaderEXT.ncapability(address()); }
+        public @NativeType("XrSpatialCapabilityEXT") int capability() { return XrSpatialCapabilityConfigurationBaseHeaderEXT.ncapability(address()); }
         /** @return the value of the {@code enabledComponentCount} field. */
-        @NativeType("uint32_t")
-        public int enabledComponentCount() { return XrSpatialCapabilityConfigurationBaseHeaderEXT.nenabledComponentCount(address()); }
+        public @NativeType("uint32_t") int enabledComponentCount() { return XrSpatialCapabilityConfigurationBaseHeaderEXT.nenabledComponentCount(address()); }
         /** @return a {@link IntBuffer} view of the data pointed to by the {@code enabledComponents} field. */
-        @NativeType("XrSpatialComponentTypeEXT const *")
-        public IntBuffer enabledComponents() { return XrSpatialCapabilityConfigurationBaseHeaderEXT.nenabledComponents(address()); }
+        public @NativeType("XrSpatialComponentTypeEXT const *") IntBuffer enabledComponents() { return XrSpatialCapabilityConfigurationBaseHeaderEXT.nenabledComponents(address()); }
 
         /** Sets the specified value to the {@code type} field. */
         public XrSpatialCapabilityConfigurationBaseHeaderEXT.Buffer type(@NativeType("XrStructureType") int value) { XrSpatialCapabilityConfigurationBaseHeaderEXT.ntype(address(), value); return this; }

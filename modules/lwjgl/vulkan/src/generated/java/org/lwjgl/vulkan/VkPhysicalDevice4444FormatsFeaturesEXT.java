@@ -13,7 +13,6 @@ import org.lwjgl.*;
 import org.lwjgl.system.*;
 
 import static org.lwjgl.system.MemoryUtil.*;
-import static org.lwjgl.system.MemoryStack.*;
 
 /**
  * <pre>{@code
@@ -40,7 +39,7 @@ public class VkPhysicalDevice4444FormatsFeaturesEXT extends Struct<VkPhysicalDev
         FORMATA4B4G4R4;
 
     static {
-        Layout layout = __struct(
+        var layout = __struct(
             __member(4),
             __member(POINTER_SIZE),
             __member(4),
@@ -72,24 +71,21 @@ public class VkPhysicalDevice4444FormatsFeaturesEXT extends Struct<VkPhysicalDev
      * <p>The created instance holds a strong reference to the container object.</p>
      */
     public VkPhysicalDevice4444FormatsFeaturesEXT(ByteBuffer container) {
-        super(memAddress(container), __checkContainer(container, SIZEOF));
+        __checkContainer(container, SIZEOF);
+        super(memAddress(container), container);
     }
 
     @Override
     public int sizeof() { return SIZEOF; }
 
     /** @return the value of the {@code sType} field. */
-    @NativeType("VkStructureType")
-    public int sType() { return nsType(address()); }
+    public @NativeType("VkStructureType") int sType() { return nsType(address()); }
     /** @return the value of the {@code pNext} field. */
-    @NativeType("void *")
-    public long pNext() { return npNext(address()); }
+    public @NativeType("void *") long pNext() { return npNext(address()); }
     /** @return the value of the {@code formatA4R4G4B4} field. */
-    @NativeType("VkBool32")
-    public boolean formatA4R4G4B4() { return nformatA4R4G4B4(address()) != 0; }
+    public @NativeType("VkBool32") boolean formatA4R4G4B4() { return nformatA4R4G4B4(address()) != 0; }
     /** @return the value of the {@code formatA4B4G4R4} field. */
-    @NativeType("VkBool32")
-    public boolean formatA4B4G4R4() { return nformatA4B4G4R4(address()) != 0; }
+    public @NativeType("VkBool32") boolean formatA4B4G4R4() { return nformatA4B4G4R4(address()) != 0; }
 
     /** Sets the specified value to the {@code sType} field. */
     public VkPhysicalDevice4444FormatsFeaturesEXT sType(@NativeType("VkStructureType") int value) { nsType(address(), value); return this; }
@@ -113,7 +109,6 @@ public class VkPhysicalDevice4444FormatsFeaturesEXT extends Struct<VkPhysicalDev
         pNext(pNext);
         formatA4R4G4B4(formatA4R4G4B4);
         formatA4B4G4R4(formatA4B4G4R4);
-
         return this;
     }
 
@@ -143,7 +138,7 @@ public class VkPhysicalDevice4444FormatsFeaturesEXT extends Struct<VkPhysicalDev
 
     /** Returns a new {@code VkPhysicalDevice4444FormatsFeaturesEXT} instance allocated with {@link BufferUtils}. */
     public static VkPhysicalDevice4444FormatsFeaturesEXT create() {
-        ByteBuffer container = BufferUtils.createByteBuffer(SIZEOF);
+        var container = BufferUtils.createByteBuffer(SIZEOF);
         return new VkPhysicalDevice4444FormatsFeaturesEXT(memAddress(container), container);
     }
 
@@ -181,7 +176,7 @@ public class VkPhysicalDevice4444FormatsFeaturesEXT extends Struct<VkPhysicalDev
      * @param capacity the buffer capacity
      */
     public static VkPhysicalDevice4444FormatsFeaturesEXT.Buffer create(int capacity) {
-        ByteBuffer container = __create(capacity, SIZEOF);
+        var container = __create(capacity, SIZEOF);
         return new Buffer(memAddress(container), container, -1, 0, capacity, capacity);
     }
 
@@ -240,13 +235,13 @@ public class VkPhysicalDevice4444FormatsFeaturesEXT extends Struct<VkPhysicalDev
 
     // -----------------------------------
 
-    /** Unsafe version of {@link #sType}. */
+    /** Unsafe version of {@link #sType() sType}. */
     public static int nsType(long struct) { return memGetInt(struct + VkPhysicalDevice4444FormatsFeaturesEXT.STYPE); }
-    /** Unsafe version of {@link #pNext}. */
+    /** Unsafe version of {@link #pNext() pNext}. */
     public static long npNext(long struct) { return memGetAddress(struct + VkPhysicalDevice4444FormatsFeaturesEXT.PNEXT); }
-    /** Unsafe version of {@link #formatA4R4G4B4}. */
+    /** Unsafe version of {@link #formatA4R4G4B4() formatA4R4G4B4}. */
     public static int nformatA4R4G4B4(long struct) { return memGetInt(struct + VkPhysicalDevice4444FormatsFeaturesEXT.FORMATA4R4G4B4); }
-    /** Unsafe version of {@link #formatA4B4G4R4}. */
+    /** Unsafe version of {@link #formatA4B4G4R4() formatA4B4G4R4}. */
     public static int nformatA4B4G4R4(long struct) { return memGetInt(struct + VkPhysicalDevice4444FormatsFeaturesEXT.FORMATA4B4G4R4); }
 
     /** Unsafe version of {@link #sType(int) sType}. */
@@ -302,17 +297,13 @@ public class VkPhysicalDevice4444FormatsFeaturesEXT extends Struct<VkPhysicalDev
         }
 
         /** @return the value of the {@code sType} field. */
-        @NativeType("VkStructureType")
-        public int sType() { return VkPhysicalDevice4444FormatsFeaturesEXT.nsType(address()); }
+        public @NativeType("VkStructureType") int sType() { return VkPhysicalDevice4444FormatsFeaturesEXT.nsType(address()); }
         /** @return the value of the {@code pNext} field. */
-        @NativeType("void *")
-        public long pNext() { return VkPhysicalDevice4444FormatsFeaturesEXT.npNext(address()); }
+        public @NativeType("void *") long pNext() { return VkPhysicalDevice4444FormatsFeaturesEXT.npNext(address()); }
         /** @return the value of the {@code formatA4R4G4B4} field. */
-        @NativeType("VkBool32")
-        public boolean formatA4R4G4B4() { return VkPhysicalDevice4444FormatsFeaturesEXT.nformatA4R4G4B4(address()) != 0; }
+        public @NativeType("VkBool32") boolean formatA4R4G4B4() { return VkPhysicalDevice4444FormatsFeaturesEXT.nformatA4R4G4B4(address()) != 0; }
         /** @return the value of the {@code formatA4B4G4R4} field. */
-        @NativeType("VkBool32")
-        public boolean formatA4B4G4R4() { return VkPhysicalDevice4444FormatsFeaturesEXT.nformatA4B4G4R4(address()) != 0; }
+        public @NativeType("VkBool32") boolean formatA4B4G4R4() { return VkPhysicalDevice4444FormatsFeaturesEXT.nformatA4B4G4R4(address()) != 0; }
 
         /** Sets the specified value to the {@code sType} field. */
         public VkPhysicalDevice4444FormatsFeaturesEXT.Buffer sType(@NativeType("VkStructureType") int value) { VkPhysicalDevice4444FormatsFeaturesEXT.nsType(address(), value); return this; }

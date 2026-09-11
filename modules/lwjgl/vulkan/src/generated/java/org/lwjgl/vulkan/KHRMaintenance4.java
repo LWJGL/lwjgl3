@@ -7,15 +7,27 @@ package org.lwjgl.vulkan;
 
 import org.jspecify.annotations.*;
 
+import java.lang.foreign.*;
 import java.nio.*;
 
 import org.lwjgl.system.*;
+import org.lwjgl.system.ffm.*;
 
 import static org.lwjgl.system.Checks.*;
-import static org.lwjgl.system.JNI.*;
 import static org.lwjgl.system.MemoryUtil.*;
+import static org.lwjgl.system.ffm.FFM.*;
 
 public class KHRMaintenance4 {
+
+    public static final Binding $ = ffmGenerate(Binding.class, VK.LIBRARY_CONFIG);
+
+    @FFMFunctionAddress
+    @FFMPrefix("vk")
+    public interface Binding {
+        void GetDeviceBufferMemoryRequirementsKHR(MemorySegment __functionAddress, @FFMPointer long device, @FFMPointer long pInfo, @FFMPointer long pMemoryRequirements);
+        void GetDeviceImageMemoryRequirementsKHR(MemorySegment __functionAddress, @FFMPointer long device, @FFMPointer long pInfo, @FFMPointer long pMemoryRequirements);
+        void GetDeviceImageSparseMemoryRequirementsKHR(MemorySegment __functionAddress, @FFMPointer long device, @FFMPointer long pInfo, @FFMPointer long pSparseMemoryRequirementCount, @FFMNullable @FFMPointer long pSparseMemoryRequirements);
+    }
 
     public static final int VK_KHR_MAINTENANCE_4_SPEC_VERSION = 2;
 
@@ -37,12 +49,11 @@ public class KHRMaintenance4 {
 
     /** {@code void vkGetDeviceBufferMemoryRequirementsKHR(VkDevice device, VkDeviceBufferMemoryRequirements const * pInfo, VkMemoryRequirements2 * pMemoryRequirements)} */
     public static void nvkGetDeviceBufferMemoryRequirementsKHR(VkDevice device, long pInfo, long pMemoryRequirements) {
-        long __functionAddress = device.getCapabilities().vkGetDeviceBufferMemoryRequirementsKHR;
+        var __functionAddress = device.capabilities().vkGetDeviceBufferMemoryRequirementsKHR;
         if (CHECKS) {
-            check(__functionAddress);
             VkDeviceBufferMemoryRequirements.validate(pInfo);
         }
-        callPPPV(device.address(), pInfo, pMemoryRequirements, __functionAddress);
+        $.GetDeviceBufferMemoryRequirementsKHR(__functionAddress, device.address(), pInfo, pMemoryRequirements);
     }
 
     /** {@code void vkGetDeviceBufferMemoryRequirementsKHR(VkDevice device, VkDeviceBufferMemoryRequirements const * pInfo, VkMemoryRequirements2 * pMemoryRequirements)} */
@@ -54,12 +65,11 @@ public class KHRMaintenance4 {
 
     /** {@code void vkGetDeviceImageMemoryRequirementsKHR(VkDevice device, VkDeviceImageMemoryRequirements const * pInfo, VkMemoryRequirements2 * pMemoryRequirements)} */
     public static void nvkGetDeviceImageMemoryRequirementsKHR(VkDevice device, long pInfo, long pMemoryRequirements) {
-        long __functionAddress = device.getCapabilities().vkGetDeviceImageMemoryRequirementsKHR;
+        var __functionAddress = device.capabilities().vkGetDeviceImageMemoryRequirementsKHR;
         if (CHECKS) {
-            check(__functionAddress);
             VkDeviceImageMemoryRequirements.validate(pInfo);
         }
-        callPPPV(device.address(), pInfo, pMemoryRequirements, __functionAddress);
+        $.GetDeviceImageMemoryRequirementsKHR(__functionAddress, device.address(), pInfo, pMemoryRequirements);
     }
 
     /** {@code void vkGetDeviceImageMemoryRequirementsKHR(VkDevice device, VkDeviceImageMemoryRequirements const * pInfo, VkMemoryRequirements2 * pMemoryRequirements)} */
@@ -71,12 +81,11 @@ public class KHRMaintenance4 {
 
     /** {@code void vkGetDeviceImageSparseMemoryRequirementsKHR(VkDevice device, VkDeviceImageMemoryRequirements const * pInfo, uint32_t * pSparseMemoryRequirementCount, VkSparseImageMemoryRequirements2 * pSparseMemoryRequirements)} */
     public static void nvkGetDeviceImageSparseMemoryRequirementsKHR(VkDevice device, long pInfo, long pSparseMemoryRequirementCount, long pSparseMemoryRequirements) {
-        long __functionAddress = device.getCapabilities().vkGetDeviceImageSparseMemoryRequirementsKHR;
+        var __functionAddress = device.capabilities().vkGetDeviceImageSparseMemoryRequirementsKHR;
         if (CHECKS) {
-            check(__functionAddress);
             VkDeviceImageMemoryRequirements.validate(pInfo);
         }
-        callPPPPV(device.address(), pInfo, pSparseMemoryRequirementCount, pSparseMemoryRequirements, __functionAddress);
+        $.GetDeviceImageSparseMemoryRequirementsKHR(__functionAddress, device.address(), pInfo, pSparseMemoryRequirementCount, pSparseMemoryRequirements);
     }
 
     /** {@code void vkGetDeviceImageSparseMemoryRequirementsKHR(VkDevice device, VkDeviceImageMemoryRequirements const * pInfo, uint32_t * pSparseMemoryRequirementCount, VkSparseImageMemoryRequirements2 * pSparseMemoryRequirements)} */
@@ -86,18 +95,6 @@ public class KHRMaintenance4 {
             checkSafe(pSparseMemoryRequirements, pSparseMemoryRequirementCount.get(pSparseMemoryRequirementCount.position()));
         }
         nvkGetDeviceImageSparseMemoryRequirementsKHR(device, pInfo.address(), memAddress(pSparseMemoryRequirementCount), memAddressSafe(pSparseMemoryRequirements));
-    }
-
-    /** {@code void vkGetDeviceImageSparseMemoryRequirementsKHR(VkDevice device, VkDeviceImageMemoryRequirements const * pInfo, uint32_t * pSparseMemoryRequirementCount, VkSparseImageMemoryRequirements2 * pSparseMemoryRequirements)} */
-    public static void vkGetDeviceImageSparseMemoryRequirementsKHR(VkDevice device, @NativeType("VkDeviceImageMemoryRequirements const *") VkDeviceImageMemoryRequirements pInfo, @NativeType("uint32_t *") int[] pSparseMemoryRequirementCount, @NativeType("VkSparseImageMemoryRequirements2 *") VkSparseImageMemoryRequirements2.@Nullable Buffer pSparseMemoryRequirements) {
-        long __functionAddress = device.getCapabilities().vkGetDeviceImageSparseMemoryRequirementsKHR;
-        if (CHECKS) {
-            check(__functionAddress);
-            check(pSparseMemoryRequirementCount, 1);
-            checkSafe(pSparseMemoryRequirements, pSparseMemoryRequirementCount[0]);
-            VkDeviceImageMemoryRequirements.validate(pInfo.address());
-        }
-        callPPPPV(device.address(), pInfo.address(), pSparseMemoryRequirementCount, memAddressSafe(pSparseMemoryRequirements), __functionAddress);
     }
 
 }

@@ -14,7 +14,6 @@ import org.lwjgl.system.*;
 
 import static org.lwjgl.system.Checks.*;
 import static org.lwjgl.system.MemoryUtil.*;
-import static org.lwjgl.system.MemoryStack.*;
 
 /**
  * <pre>{@code
@@ -50,7 +49,7 @@ public class spng_text extends Struct<spng_text> implements NativeResource {
         TRANSLATED_KEYWORD;
 
     static {
-        Layout layout = __struct(
+        var layout = __struct(
             __array(1, 80),
             __member(4),
             __member(POINTER_SIZE),
@@ -90,47 +89,37 @@ public class spng_text extends Struct<spng_text> implements NativeResource {
      * <p>The created instance holds a strong reference to the container object.</p>
      */
     public spng_text(ByteBuffer container) {
-        super(memAddress(container), __checkContainer(container, SIZEOF));
+        __checkContainer(container, SIZEOF);
+        super(memAddress(container), container);
     }
 
     @Override
     public int sizeof() { return SIZEOF; }
 
     /** @return a {@link ByteBuffer} view of the {@code keyword} field. */
-    @NativeType("char[80]")
-    public ByteBuffer keyword() { return nkeyword(address()); }
+    public @NativeType("char[80]") ByteBuffer keyword() { return nkeyword(address()); }
     /** @return the null-terminated string stored in the {@code keyword} field. */
-    @NativeType("char[80]")
-    public String keywordString() { return nkeywordString(address()); }
+    public @NativeType("char[80]") String keywordString() { return nkeywordString(address()); }
     /** @return the value of the {@code type} field. */
     public int type() { return ntype(address()); }
     /** @return the value of the {@code length} field. */
-    @NativeType("size_t")
-    public long length() { return nlength(address()); }
+    public @NativeType("size_t") long length() { return nlength(address()); }
     /** @return a {@link ByteBuffer} view of the null-terminated string pointed to by the {@code text} field. */
-    @NativeType("char *")
-    public ByteBuffer text() { return ntext(address()); }
+    public @NativeType("char *") ByteBuffer text() { return ntext(address()); }
     /** @return the null-terminated string pointed to by the {@code text} field. */
-    @NativeType("char *")
-    public String textString() { return ntextString(address()); }
+    public @NativeType("char *") String textString() { return ntextString(address()); }
     /** @return the value of the {@code compression_flag} field. */
-    @NativeType("uint8_t")
-    public byte compression_flag() { return ncompression_flag(address()); }
+    public @NativeType("uint8_t") byte compression_flag() { return ncompression_flag(address()); }
     /** @return the value of the {@code compression_method} field. */
-    @NativeType("uint8_t")
-    public byte compression_method() { return ncompression_method(address()); }
+    public @NativeType("uint8_t") byte compression_method() { return ncompression_method(address()); }
     /** @return a {@link ByteBuffer} view of the null-terminated string pointed to by the {@code language_tag} field. */
-    @NativeType("char *")
-    public ByteBuffer language_tag() { return nlanguage_tag(address()); }
+    public @NativeType("char *") ByteBuffer language_tag() { return nlanguage_tag(address()); }
     /** @return the null-terminated string pointed to by the {@code language_tag} field. */
-    @NativeType("char *")
-    public String language_tagString() { return nlanguage_tagString(address()); }
+    public @NativeType("char *") String language_tagString() { return nlanguage_tagString(address()); }
     /** @return a {@link ByteBuffer} view of the null-terminated string pointed to by the {@code translated_keyword} field. */
-    @NativeType("char *")
-    public ByteBuffer translated_keyword() { return ntranslated_keyword(address()); }
+    public @NativeType("char *") ByteBuffer translated_keyword() { return ntranslated_keyword(address()); }
     /** @return the null-terminated string pointed to by the {@code translated_keyword} field. */
-    @NativeType("char *")
-    public String translated_keywordString() { return ntranslated_keywordString(address()); }
+    public @NativeType("char *") String translated_keywordString() { return ntranslated_keywordString(address()); }
 
     /** Copies the specified encoded string to the {@code keyword} field. */
     public spng_text keyword(@NativeType("char[80]") ByteBuffer value) { nkeyword(address(), value); return this; }
@@ -164,7 +153,6 @@ public class spng_text extends Struct<spng_text> implements NativeResource {
         compression_method(compression_method);
         language_tag(language_tag);
         translated_keyword(translated_keyword);
-
         return this;
     }
 
@@ -194,7 +182,7 @@ public class spng_text extends Struct<spng_text> implements NativeResource {
 
     /** Returns a new {@code spng_text} instance allocated with {@link BufferUtils}. */
     public static spng_text create() {
-        ByteBuffer container = BufferUtils.createByteBuffer(SIZEOF);
+        var container = BufferUtils.createByteBuffer(SIZEOF);
         return new spng_text(memAddress(container), container);
     }
 
@@ -232,7 +220,7 @@ public class spng_text extends Struct<spng_text> implements NativeResource {
      * @param capacity the buffer capacity
      */
     public static spng_text.Buffer create(int capacity) {
-        ByteBuffer container = __create(capacity, SIZEOF);
+        var container = __create(capacity, SIZEOF);
         return new Buffer(memAddress(container), container, -1, 0, capacity, capacity);
     }
 
@@ -291,29 +279,29 @@ public class spng_text extends Struct<spng_text> implements NativeResource {
 
     // -----------------------------------
 
-    /** Unsafe version of {@link #keyword}. */
+    /** Unsafe version of {@link #keyword() keyword}. */
     public static ByteBuffer nkeyword(long struct) { return memByteBuffer(struct + spng_text.KEYWORD, 80); }
-    /** Unsafe version of {@link #keywordString}. */
+    /** Unsafe version of {@link #keywordString() keywordString}. */
     public static String nkeywordString(long struct) { return memASCII(struct + spng_text.KEYWORD); }
-    /** Unsafe version of {@link #type}. */
+    /** Unsafe version of {@link #type() type}. */
     public static int ntype(long struct) { return memGetInt(struct + spng_text.TYPE); }
-    /** Unsafe version of {@link #length}. */
+    /** Unsafe version of {@link #length() length}. */
     public static long nlength(long struct) { return memGetAddress(struct + spng_text.LENGTH); }
-    /** Unsafe version of {@link #text}. */
-    public static ByteBuffer ntext(long struct) { return memByteBufferNT1(memGetAddress(struct + spng_text.TEXT)); }
-    /** Unsafe version of {@link #textString}. */
-    public static String ntextString(long struct) { return memASCII(memGetAddress(struct + spng_text.TEXT)); }
-    /** Unsafe version of {@link #compression_flag}. */
+    /** Unsafe version of {@link #text() text}. */
+    public static ByteBuffer ntext(long struct) { return memByteBuffer(memGetAddress(struct + spng_text.TEXT), (int)nlength(struct)); }
+    /** Unsafe version of {@link #textString() textString}. */
+    public static String ntextString(long struct) { return memASCII(memGetAddress(struct + spng_text.TEXT), (int)nlength(struct)); }
+    /** Unsafe version of {@link #compression_flag() compression_flag}. */
     public static byte ncompression_flag(long struct) { return memGetByte(struct + spng_text.COMPRESSION_FLAG); }
-    /** Unsafe version of {@link #compression_method}. */
+    /** Unsafe version of {@link #compression_method() compression_method}. */
     public static byte ncompression_method(long struct) { return memGetByte(struct + spng_text.COMPRESSION_METHOD); }
-    /** Unsafe version of {@link #language_tag}. */
+    /** Unsafe version of {@link #language_tag() language_tag}. */
     public static ByteBuffer nlanguage_tag(long struct) { return memByteBufferNT1(memGetAddress(struct + spng_text.LANGUAGE_TAG)); }
-    /** Unsafe version of {@link #language_tagString}. */
+    /** Unsafe version of {@link #language_tagString() language_tagString}. */
     public static String nlanguage_tagString(long struct) { return memASCII(memGetAddress(struct + spng_text.LANGUAGE_TAG)); }
-    /** Unsafe version of {@link #translated_keyword}. */
+    /** Unsafe version of {@link #translated_keyword() translated_keyword}. */
     public static ByteBuffer ntranslated_keyword(long struct) { return memByteBufferNT1(memGetAddress(struct + spng_text.TRANSLATED_KEYWORD)); }
-    /** Unsafe version of {@link #translated_keywordString}. */
+    /** Unsafe version of {@link #translated_keywordString() translated_keywordString}. */
     public static String ntranslated_keywordString(long struct) { return memASCII(memGetAddress(struct + spng_text.TRANSLATED_KEYWORD)); }
 
     /** Unsafe version of {@link #keyword(ByteBuffer) keyword}. */
@@ -339,12 +327,16 @@ public class spng_text extends Struct<spng_text> implements NativeResource {
     public static void ncompression_method(long struct, byte value) { memPutByte(struct + spng_text.COMPRESSION_METHOD, value); }
     /** Unsafe version of {@link #language_tag(ByteBuffer) language_tag}. */
     public static void nlanguage_tag(long struct, ByteBuffer value) {
-        if (CHECKS) { checkNT1(value); }
+        if (CHECKS) {
+            checkNT1(value);
+        }
         memPutAddress(struct + spng_text.LANGUAGE_TAG, memAddress(value));
     }
     /** Unsafe version of {@link #translated_keyword(ByteBuffer) translated_keyword}. */
     public static void ntranslated_keyword(long struct, ByteBuffer value) {
-        if (CHECKS) { checkNT1(value); }
+        if (CHECKS) {
+            checkNT1(value);
+        }
         memPutAddress(struct + spng_text.TRANSLATED_KEYWORD, memAddress(value));
     }
 
@@ -403,40 +395,29 @@ public class spng_text extends Struct<spng_text> implements NativeResource {
         }
 
         /** @return a {@link ByteBuffer} view of the {@code keyword} field. */
-        @NativeType("char[80]")
-        public ByteBuffer keyword() { return spng_text.nkeyword(address()); }
+        public @NativeType("char[80]") ByteBuffer keyword() { return spng_text.nkeyword(address()); }
         /** @return the null-terminated string stored in the {@code keyword} field. */
-        @NativeType("char[80]")
-        public String keywordString() { return spng_text.nkeywordString(address()); }
+        public @NativeType("char[80]") String keywordString() { return spng_text.nkeywordString(address()); }
         /** @return the value of the {@code type} field. */
         public int type() { return spng_text.ntype(address()); }
         /** @return the value of the {@code length} field. */
-        @NativeType("size_t")
-        public long length() { return spng_text.nlength(address()); }
+        public @NativeType("size_t") long length() { return spng_text.nlength(address()); }
         /** @return a {@link ByteBuffer} view of the null-terminated string pointed to by the {@code text} field. */
-        @NativeType("char *")
-        public ByteBuffer text() { return spng_text.ntext(address()); }
+        public @NativeType("char *") ByteBuffer text() { return spng_text.ntext(address()); }
         /** @return the null-terminated string pointed to by the {@code text} field. */
-        @NativeType("char *")
-        public String textString() { return spng_text.ntextString(address()); }
+        public @NativeType("char *") String textString() { return spng_text.ntextString(address()); }
         /** @return the value of the {@code compression_flag} field. */
-        @NativeType("uint8_t")
-        public byte compression_flag() { return spng_text.ncompression_flag(address()); }
+        public @NativeType("uint8_t") byte compression_flag() { return spng_text.ncompression_flag(address()); }
         /** @return the value of the {@code compression_method} field. */
-        @NativeType("uint8_t")
-        public byte compression_method() { return spng_text.ncompression_method(address()); }
+        public @NativeType("uint8_t") byte compression_method() { return spng_text.ncompression_method(address()); }
         /** @return a {@link ByteBuffer} view of the null-terminated string pointed to by the {@code language_tag} field. */
-        @NativeType("char *")
-        public ByteBuffer language_tag() { return spng_text.nlanguage_tag(address()); }
+        public @NativeType("char *") ByteBuffer language_tag() { return spng_text.nlanguage_tag(address()); }
         /** @return the null-terminated string pointed to by the {@code language_tag} field. */
-        @NativeType("char *")
-        public String language_tagString() { return spng_text.nlanguage_tagString(address()); }
+        public @NativeType("char *") String language_tagString() { return spng_text.nlanguage_tagString(address()); }
         /** @return a {@link ByteBuffer} view of the null-terminated string pointed to by the {@code translated_keyword} field. */
-        @NativeType("char *")
-        public ByteBuffer translated_keyword() { return spng_text.ntranslated_keyword(address()); }
+        public @NativeType("char *") ByteBuffer translated_keyword() { return spng_text.ntranslated_keyword(address()); }
         /** @return the null-terminated string pointed to by the {@code translated_keyword} field. */
-        @NativeType("char *")
-        public String translated_keywordString() { return spng_text.ntranslated_keywordString(address()); }
+        public @NativeType("char *") String translated_keywordString() { return spng_text.ntranslated_keywordString(address()); }
 
         /** Copies the specified encoded string to the {@code keyword} field. */
         public spng_text.Buffer keyword(@NativeType("char[80]") ByteBuffer value) { spng_text.nkeyword(address(), value); return this; }

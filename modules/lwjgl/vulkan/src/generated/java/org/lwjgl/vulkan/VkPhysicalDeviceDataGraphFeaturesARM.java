@@ -13,7 +13,6 @@ import org.lwjgl.*;
 import org.lwjgl.system.*;
 
 import static org.lwjgl.system.MemoryUtil.*;
-import static org.lwjgl.system.MemoryStack.*;
 
 /**
  * <pre>{@code
@@ -46,7 +45,7 @@ public class VkPhysicalDeviceDataGraphFeaturesARM extends Struct<VkPhysicalDevic
         DATAGRAPHSHADERMODULE;
 
     static {
-        Layout layout = __struct(
+        var layout = __struct(
             __member(4),
             __member(POINTER_SIZE),
             __member(4),
@@ -84,33 +83,27 @@ public class VkPhysicalDeviceDataGraphFeaturesARM extends Struct<VkPhysicalDevic
      * <p>The created instance holds a strong reference to the container object.</p>
      */
     public VkPhysicalDeviceDataGraphFeaturesARM(ByteBuffer container) {
-        super(memAddress(container), __checkContainer(container, SIZEOF));
+        __checkContainer(container, SIZEOF);
+        super(memAddress(container), container);
     }
 
     @Override
     public int sizeof() { return SIZEOF; }
 
     /** @return the value of the {@code sType} field. */
-    @NativeType("VkStructureType")
-    public int sType() { return nsType(address()); }
+    public @NativeType("VkStructureType") int sType() { return nsType(address()); }
     /** @return the value of the {@code pNext} field. */
-    @NativeType("void *")
-    public long pNext() { return npNext(address()); }
+    public @NativeType("void *") long pNext() { return npNext(address()); }
     /** @return the value of the {@code dataGraph} field. */
-    @NativeType("VkBool32")
-    public boolean dataGraph() { return ndataGraph(address()) != 0; }
+    public @NativeType("VkBool32") boolean dataGraph() { return ndataGraph(address()) != 0; }
     /** @return the value of the {@code dataGraphUpdateAfterBind} field. */
-    @NativeType("VkBool32")
-    public boolean dataGraphUpdateAfterBind() { return ndataGraphUpdateAfterBind(address()) != 0; }
+    public @NativeType("VkBool32") boolean dataGraphUpdateAfterBind() { return ndataGraphUpdateAfterBind(address()) != 0; }
     /** @return the value of the {@code dataGraphSpecializationConstants} field. */
-    @NativeType("VkBool32")
-    public boolean dataGraphSpecializationConstants() { return ndataGraphSpecializationConstants(address()) != 0; }
+    public @NativeType("VkBool32") boolean dataGraphSpecializationConstants() { return ndataGraphSpecializationConstants(address()) != 0; }
     /** @return the value of the {@code dataGraphDescriptorBuffer} field. */
-    @NativeType("VkBool32")
-    public boolean dataGraphDescriptorBuffer() { return ndataGraphDescriptorBuffer(address()) != 0; }
+    public @NativeType("VkBool32") boolean dataGraphDescriptorBuffer() { return ndataGraphDescriptorBuffer(address()) != 0; }
     /** @return the value of the {@code dataGraphShaderModule} field. */
-    @NativeType("VkBool32")
-    public boolean dataGraphShaderModule() { return ndataGraphShaderModule(address()) != 0; }
+    public @NativeType("VkBool32") boolean dataGraphShaderModule() { return ndataGraphShaderModule(address()) != 0; }
 
     /** Sets the specified value to the {@code sType} field. */
     public VkPhysicalDeviceDataGraphFeaturesARM sType(@NativeType("VkStructureType") int value) { nsType(address(), value); return this; }
@@ -146,7 +139,6 @@ public class VkPhysicalDeviceDataGraphFeaturesARM extends Struct<VkPhysicalDevic
         dataGraphSpecializationConstants(dataGraphSpecializationConstants);
         dataGraphDescriptorBuffer(dataGraphDescriptorBuffer);
         dataGraphShaderModule(dataGraphShaderModule);
-
         return this;
     }
 
@@ -176,7 +168,7 @@ public class VkPhysicalDeviceDataGraphFeaturesARM extends Struct<VkPhysicalDevic
 
     /** Returns a new {@code VkPhysicalDeviceDataGraphFeaturesARM} instance allocated with {@link BufferUtils}. */
     public static VkPhysicalDeviceDataGraphFeaturesARM create() {
-        ByteBuffer container = BufferUtils.createByteBuffer(SIZEOF);
+        var container = BufferUtils.createByteBuffer(SIZEOF);
         return new VkPhysicalDeviceDataGraphFeaturesARM(memAddress(container), container);
     }
 
@@ -214,7 +206,7 @@ public class VkPhysicalDeviceDataGraphFeaturesARM extends Struct<VkPhysicalDevic
      * @param capacity the buffer capacity
      */
     public static VkPhysicalDeviceDataGraphFeaturesARM.Buffer create(int capacity) {
-        ByteBuffer container = __create(capacity, SIZEOF);
+        var container = __create(capacity, SIZEOF);
         return new Buffer(memAddress(container), container, -1, 0, capacity, capacity);
     }
 
@@ -273,19 +265,19 @@ public class VkPhysicalDeviceDataGraphFeaturesARM extends Struct<VkPhysicalDevic
 
     // -----------------------------------
 
-    /** Unsafe version of {@link #sType}. */
+    /** Unsafe version of {@link #sType() sType}. */
     public static int nsType(long struct) { return memGetInt(struct + VkPhysicalDeviceDataGraphFeaturesARM.STYPE); }
-    /** Unsafe version of {@link #pNext}. */
+    /** Unsafe version of {@link #pNext() pNext}. */
     public static long npNext(long struct) { return memGetAddress(struct + VkPhysicalDeviceDataGraphFeaturesARM.PNEXT); }
-    /** Unsafe version of {@link #dataGraph}. */
+    /** Unsafe version of {@link #dataGraph() dataGraph}. */
     public static int ndataGraph(long struct) { return memGetInt(struct + VkPhysicalDeviceDataGraphFeaturesARM.DATAGRAPH); }
-    /** Unsafe version of {@link #dataGraphUpdateAfterBind}. */
+    /** Unsafe version of {@link #dataGraphUpdateAfterBind() dataGraphUpdateAfterBind}. */
     public static int ndataGraphUpdateAfterBind(long struct) { return memGetInt(struct + VkPhysicalDeviceDataGraphFeaturesARM.DATAGRAPHUPDATEAFTERBIND); }
-    /** Unsafe version of {@link #dataGraphSpecializationConstants}. */
+    /** Unsafe version of {@link #dataGraphSpecializationConstants() dataGraphSpecializationConstants}. */
     public static int ndataGraphSpecializationConstants(long struct) { return memGetInt(struct + VkPhysicalDeviceDataGraphFeaturesARM.DATAGRAPHSPECIALIZATIONCONSTANTS); }
-    /** Unsafe version of {@link #dataGraphDescriptorBuffer}. */
+    /** Unsafe version of {@link #dataGraphDescriptorBuffer() dataGraphDescriptorBuffer}. */
     public static int ndataGraphDescriptorBuffer(long struct) { return memGetInt(struct + VkPhysicalDeviceDataGraphFeaturesARM.DATAGRAPHDESCRIPTORBUFFER); }
-    /** Unsafe version of {@link #dataGraphShaderModule}. */
+    /** Unsafe version of {@link #dataGraphShaderModule() dataGraphShaderModule}. */
     public static int ndataGraphShaderModule(long struct) { return memGetInt(struct + VkPhysicalDeviceDataGraphFeaturesARM.DATAGRAPHSHADERMODULE); }
 
     /** Unsafe version of {@link #sType(int) sType}. */
@@ -347,26 +339,19 @@ public class VkPhysicalDeviceDataGraphFeaturesARM extends Struct<VkPhysicalDevic
         }
 
         /** @return the value of the {@code sType} field. */
-        @NativeType("VkStructureType")
-        public int sType() { return VkPhysicalDeviceDataGraphFeaturesARM.nsType(address()); }
+        public @NativeType("VkStructureType") int sType() { return VkPhysicalDeviceDataGraphFeaturesARM.nsType(address()); }
         /** @return the value of the {@code pNext} field. */
-        @NativeType("void *")
-        public long pNext() { return VkPhysicalDeviceDataGraphFeaturesARM.npNext(address()); }
+        public @NativeType("void *") long pNext() { return VkPhysicalDeviceDataGraphFeaturesARM.npNext(address()); }
         /** @return the value of the {@code dataGraph} field. */
-        @NativeType("VkBool32")
-        public boolean dataGraph() { return VkPhysicalDeviceDataGraphFeaturesARM.ndataGraph(address()) != 0; }
+        public @NativeType("VkBool32") boolean dataGraph() { return VkPhysicalDeviceDataGraphFeaturesARM.ndataGraph(address()) != 0; }
         /** @return the value of the {@code dataGraphUpdateAfterBind} field. */
-        @NativeType("VkBool32")
-        public boolean dataGraphUpdateAfterBind() { return VkPhysicalDeviceDataGraphFeaturesARM.ndataGraphUpdateAfterBind(address()) != 0; }
+        public @NativeType("VkBool32") boolean dataGraphUpdateAfterBind() { return VkPhysicalDeviceDataGraphFeaturesARM.ndataGraphUpdateAfterBind(address()) != 0; }
         /** @return the value of the {@code dataGraphSpecializationConstants} field. */
-        @NativeType("VkBool32")
-        public boolean dataGraphSpecializationConstants() { return VkPhysicalDeviceDataGraphFeaturesARM.ndataGraphSpecializationConstants(address()) != 0; }
+        public @NativeType("VkBool32") boolean dataGraphSpecializationConstants() { return VkPhysicalDeviceDataGraphFeaturesARM.ndataGraphSpecializationConstants(address()) != 0; }
         /** @return the value of the {@code dataGraphDescriptorBuffer} field. */
-        @NativeType("VkBool32")
-        public boolean dataGraphDescriptorBuffer() { return VkPhysicalDeviceDataGraphFeaturesARM.ndataGraphDescriptorBuffer(address()) != 0; }
+        public @NativeType("VkBool32") boolean dataGraphDescriptorBuffer() { return VkPhysicalDeviceDataGraphFeaturesARM.ndataGraphDescriptorBuffer(address()) != 0; }
         /** @return the value of the {@code dataGraphShaderModule} field. */
-        @NativeType("VkBool32")
-        public boolean dataGraphShaderModule() { return VkPhysicalDeviceDataGraphFeaturesARM.ndataGraphShaderModule(address()) != 0; }
+        public @NativeType("VkBool32") boolean dataGraphShaderModule() { return VkPhysicalDeviceDataGraphFeaturesARM.ndataGraphShaderModule(address()) != 0; }
 
         /** Sets the specified value to the {@code sType} field. */
         public VkPhysicalDeviceDataGraphFeaturesARM.Buffer sType(@NativeType("VkStructureType") int value) { VkPhysicalDeviceDataGraphFeaturesARM.nsType(address(), value); return this; }

@@ -13,7 +13,6 @@ import org.lwjgl.*;
 import org.lwjgl.system.*;
 
 import static org.lwjgl.system.MemoryUtil.*;
-import static org.lwjgl.system.MemoryStack.*;
 
 /**
  * <pre>{@code
@@ -38,7 +37,7 @@ public class VkGpaPerfCounterAMD extends Struct<VkGpaPerfCounterAMD> implements 
         EVENTID;
 
     static {
-        Layout layout = __struct(
+        var layout = __struct(
             __member(4),
             __member(4),
             __member(4)
@@ -68,21 +67,19 @@ public class VkGpaPerfCounterAMD extends Struct<VkGpaPerfCounterAMD> implements 
      * <p>The created instance holds a strong reference to the container object.</p>
      */
     public VkGpaPerfCounterAMD(ByteBuffer container) {
-        super(memAddress(container), __checkContainer(container, SIZEOF));
+        __checkContainer(container, SIZEOF);
+        super(memAddress(container), container);
     }
 
     @Override
     public int sizeof() { return SIZEOF; }
 
     /** @return the value of the {@code blockType} field. */
-    @NativeType("VkGpaPerfBlockAMD")
-    public int blockType() { return nblockType(address()); }
+    public @NativeType("VkGpaPerfBlockAMD") int blockType() { return nblockType(address()); }
     /** @return the value of the {@code blockInstance} field. */
-    @NativeType("uint32_t")
-    public int blockInstance() { return nblockInstance(address()); }
+    public @NativeType("uint32_t") int blockInstance() { return nblockInstance(address()); }
     /** @return the value of the {@code eventID} field. */
-    @NativeType("uint32_t")
-    public int eventID() { return neventID(address()); }
+    public @NativeType("uint32_t") int eventID() { return neventID(address()); }
 
     /** Sets the specified value to the {@code blockType} field. */
     public VkGpaPerfCounterAMD blockType(@NativeType("VkGpaPerfBlockAMD") int value) { nblockType(address(), value); return this; }
@@ -100,7 +97,6 @@ public class VkGpaPerfCounterAMD extends Struct<VkGpaPerfCounterAMD> implements 
         blockType(blockType);
         blockInstance(blockInstance);
         eventID(eventID);
-
         return this;
     }
 
@@ -130,7 +126,7 @@ public class VkGpaPerfCounterAMD extends Struct<VkGpaPerfCounterAMD> implements 
 
     /** Returns a new {@code VkGpaPerfCounterAMD} instance allocated with {@link BufferUtils}. */
     public static VkGpaPerfCounterAMD create() {
-        ByteBuffer container = BufferUtils.createByteBuffer(SIZEOF);
+        var container = BufferUtils.createByteBuffer(SIZEOF);
         return new VkGpaPerfCounterAMD(memAddress(container), container);
     }
 
@@ -168,7 +164,7 @@ public class VkGpaPerfCounterAMD extends Struct<VkGpaPerfCounterAMD> implements 
      * @param capacity the buffer capacity
      */
     public static VkGpaPerfCounterAMD.Buffer create(int capacity) {
-        ByteBuffer container = __create(capacity, SIZEOF);
+        var container = __create(capacity, SIZEOF);
         return new Buffer(memAddress(container), container, -1, 0, capacity, capacity);
     }
 
@@ -227,11 +223,11 @@ public class VkGpaPerfCounterAMD extends Struct<VkGpaPerfCounterAMD> implements 
 
     // -----------------------------------
 
-    /** Unsafe version of {@link #blockType}. */
+    /** Unsafe version of {@link #blockType() blockType}. */
     public static int nblockType(long struct) { return memGetInt(struct + VkGpaPerfCounterAMD.BLOCKTYPE); }
-    /** Unsafe version of {@link #blockInstance}. */
+    /** Unsafe version of {@link #blockInstance() blockInstance}. */
     public static int nblockInstance(long struct) { return memGetInt(struct + VkGpaPerfCounterAMD.BLOCKINSTANCE); }
-    /** Unsafe version of {@link #eventID}. */
+    /** Unsafe version of {@link #eventID() eventID}. */
     public static int neventID(long struct) { return memGetInt(struct + VkGpaPerfCounterAMD.EVENTID); }
 
     /** Unsafe version of {@link #blockType(int) blockType}. */
@@ -285,14 +281,11 @@ public class VkGpaPerfCounterAMD extends Struct<VkGpaPerfCounterAMD> implements 
         }
 
         /** @return the value of the {@code blockType} field. */
-        @NativeType("VkGpaPerfBlockAMD")
-        public int blockType() { return VkGpaPerfCounterAMD.nblockType(address()); }
+        public @NativeType("VkGpaPerfBlockAMD") int blockType() { return VkGpaPerfCounterAMD.nblockType(address()); }
         /** @return the value of the {@code blockInstance} field. */
-        @NativeType("uint32_t")
-        public int blockInstance() { return VkGpaPerfCounterAMD.nblockInstance(address()); }
+        public @NativeType("uint32_t") int blockInstance() { return VkGpaPerfCounterAMD.nblockInstance(address()); }
         /** @return the value of the {@code eventID} field. */
-        @NativeType("uint32_t")
-        public int eventID() { return VkGpaPerfCounterAMD.neventID(address()); }
+        public @NativeType("uint32_t") int eventID() { return VkGpaPerfCounterAMD.neventID(address()); }
 
         /** Sets the specified value to the {@code blockType} field. */
         public VkGpaPerfCounterAMD.Buffer blockType(@NativeType("VkGpaPerfBlockAMD") int value) { VkGpaPerfCounterAMD.nblockType(address(), value); return this; }

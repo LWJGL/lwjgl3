@@ -13,7 +13,6 @@ import org.lwjgl.*;
 import org.lwjgl.system.*;
 
 import static org.lwjgl.system.MemoryUtil.*;
-import static org.lwjgl.system.MemoryStack.*;
 
 /**
  * <pre>{@code
@@ -37,7 +36,7 @@ public class StdVideoDecodeH264ReferenceInfoFlags extends Struct<StdVideoDecodeH
         BITFIELD0;
 
     static {
-        Layout layout = __struct(
+        var layout = __struct(
             __member(4)
         );
 
@@ -63,24 +62,21 @@ public class StdVideoDecodeH264ReferenceInfoFlags extends Struct<StdVideoDecodeH
      * <p>The created instance holds a strong reference to the container object.</p>
      */
     public StdVideoDecodeH264ReferenceInfoFlags(ByteBuffer container) {
-        super(memAddress(container), __checkContainer(container, SIZEOF));
+        __checkContainer(container, SIZEOF);
+        super(memAddress(container), container);
     }
 
     @Override
     public int sizeof() { return SIZEOF; }
 
     /** @return the value of the {@code top_field_flag} field. */
-    @NativeType("uint32_t")
-    public boolean top_field_flag() { return ntop_field_flag(address()) != 0; }
+    public @NativeType("uint32_t") boolean top_field_flag() { return ntop_field_flag(address()) != 0; }
     /** @return the value of the {@code bottom_field_flag} field. */
-    @NativeType("uint32_t")
-    public boolean bottom_field_flag() { return nbottom_field_flag(address()) != 0; }
+    public @NativeType("uint32_t") boolean bottom_field_flag() { return nbottom_field_flag(address()) != 0; }
     /** @return the value of the {@code used_for_long_term_reference} field. */
-    @NativeType("uint32_t")
-    public boolean used_for_long_term_reference() { return nused_for_long_term_reference(address()) != 0; }
+    public @NativeType("uint32_t") boolean used_for_long_term_reference() { return nused_for_long_term_reference(address()) != 0; }
     /** @return the value of the {@code is_non_existing} field. */
-    @NativeType("uint32_t")
-    public boolean is_non_existing() { return nis_non_existing(address()) != 0; }
+    public @NativeType("uint32_t") boolean is_non_existing() { return nis_non_existing(address()) != 0; }
 
     /** Sets the specified value to the {@code top_field_flag} field. */
     public StdVideoDecodeH264ReferenceInfoFlags top_field_flag(@NativeType("uint32_t") boolean value) { ntop_field_flag(address(), value ? 1 : 0); return this; }
@@ -102,7 +98,6 @@ public class StdVideoDecodeH264ReferenceInfoFlags extends Struct<StdVideoDecodeH
         bottom_field_flag(bottom_field_flag);
         used_for_long_term_reference(used_for_long_term_reference);
         is_non_existing(is_non_existing);
-
         return this;
     }
 
@@ -132,7 +127,7 @@ public class StdVideoDecodeH264ReferenceInfoFlags extends Struct<StdVideoDecodeH
 
     /** Returns a new {@code StdVideoDecodeH264ReferenceInfoFlags} instance allocated with {@link BufferUtils}. */
     public static StdVideoDecodeH264ReferenceInfoFlags create() {
-        ByteBuffer container = BufferUtils.createByteBuffer(SIZEOF);
+        var container = BufferUtils.createByteBuffer(SIZEOF);
         return new StdVideoDecodeH264ReferenceInfoFlags(memAddress(container), container);
     }
 
@@ -170,7 +165,7 @@ public class StdVideoDecodeH264ReferenceInfoFlags extends Struct<StdVideoDecodeH
      * @param capacity the buffer capacity
      */
     public static StdVideoDecodeH264ReferenceInfoFlags.Buffer create(int capacity) {
-        ByteBuffer container = __create(capacity, SIZEOF);
+        var container = __create(capacity, SIZEOF);
         return new Buffer(memAddress(container), container, -1, 0, capacity, capacity);
     }
 
@@ -230,13 +225,13 @@ public class StdVideoDecodeH264ReferenceInfoFlags extends Struct<StdVideoDecodeH
     // -----------------------------------
 
     static int nbitfield0(long struct) { return memGetInt(struct + StdVideoDecodeH264ReferenceInfoFlags.BITFIELD0); }
-    /** Unsafe version of {@link #top_field_flag}. */
+    /** Unsafe version of {@link #top_field_flag() top_field_flag}. */
     public static int ntop_field_flag(long struct) { return nbitfield0(struct) & 0x00_00_00_01; }
-    /** Unsafe version of {@link #bottom_field_flag}. */
+    /** Unsafe version of {@link #bottom_field_flag() bottom_field_flag}. */
     public static int nbottom_field_flag(long struct) { return (nbitfield0(struct) & 0x00_00_00_02) >>> 1; }
-    /** Unsafe version of {@link #used_for_long_term_reference}. */
+    /** Unsafe version of {@link #used_for_long_term_reference() used_for_long_term_reference}. */
     public static int nused_for_long_term_reference(long struct) { return (nbitfield0(struct) & 0x00_00_00_04) >>> 2; }
-    /** Unsafe version of {@link #is_non_existing}. */
+    /** Unsafe version of {@link #is_non_existing() is_non_existing}. */
     public static int nis_non_existing(long struct) { return (nbitfield0(struct) & 0x00_00_00_08) >>> 3; }
 
     static void nbitfield0(long struct, int value) { memPutInt(struct + StdVideoDecodeH264ReferenceInfoFlags.BITFIELD0, value); }
@@ -293,17 +288,13 @@ public class StdVideoDecodeH264ReferenceInfoFlags extends Struct<StdVideoDecodeH
         }
 
         /** @return the value of the {@code top_field_flag} field. */
-        @NativeType("uint32_t")
-        public boolean top_field_flag() { return StdVideoDecodeH264ReferenceInfoFlags.ntop_field_flag(address()) != 0; }
+        public @NativeType("uint32_t") boolean top_field_flag() { return StdVideoDecodeH264ReferenceInfoFlags.ntop_field_flag(address()) != 0; }
         /** @return the value of the {@code bottom_field_flag} field. */
-        @NativeType("uint32_t")
-        public boolean bottom_field_flag() { return StdVideoDecodeH264ReferenceInfoFlags.nbottom_field_flag(address()) != 0; }
+        public @NativeType("uint32_t") boolean bottom_field_flag() { return StdVideoDecodeH264ReferenceInfoFlags.nbottom_field_flag(address()) != 0; }
         /** @return the value of the {@code used_for_long_term_reference} field. */
-        @NativeType("uint32_t")
-        public boolean used_for_long_term_reference() { return StdVideoDecodeH264ReferenceInfoFlags.nused_for_long_term_reference(address()) != 0; }
+        public @NativeType("uint32_t") boolean used_for_long_term_reference() { return StdVideoDecodeH264ReferenceInfoFlags.nused_for_long_term_reference(address()) != 0; }
         /** @return the value of the {@code is_non_existing} field. */
-        @NativeType("uint32_t")
-        public boolean is_non_existing() { return StdVideoDecodeH264ReferenceInfoFlags.nis_non_existing(address()) != 0; }
+        public @NativeType("uint32_t") boolean is_non_existing() { return StdVideoDecodeH264ReferenceInfoFlags.nis_non_existing(address()) != 0; }
 
         /** Sets the specified value to the {@code top_field_flag} field. */
         public StdVideoDecodeH264ReferenceInfoFlags.Buffer top_field_flag(@NativeType("uint32_t") boolean value) { StdVideoDecodeH264ReferenceInfoFlags.ntop_field_flag(address(), value ? 1 : 0); return this; }

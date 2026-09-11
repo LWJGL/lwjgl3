@@ -13,7 +13,6 @@ import org.lwjgl.*;
 import org.lwjgl.system.*;
 
 import static org.lwjgl.system.MemoryUtil.*;
-import static org.lwjgl.system.MemoryStack.*;
 
 /**
  * <pre><code>
@@ -39,7 +38,7 @@ public class AIAABB extends Struct<AIAABB> implements NativeResource {
     static {
         AIVector3D.createSafe(NULL);
 
-        Layout layout = __struct(
+        var layout = __struct(
             __member(AIVector3D.SIZEOF, AIVector3D.ALIGNOF),
             __member(AIVector3D.SIZEOF, AIVector3D.ALIGNOF)
         );
@@ -67,18 +66,17 @@ public class AIAABB extends Struct<AIAABB> implements NativeResource {
      * <p>The created instance holds a strong reference to the container object.</p>
      */
     public AIAABB(ByteBuffer container) {
-        super(memAddress(container), __checkContainer(container, SIZEOF));
+        __checkContainer(container, SIZEOF);
+        super(memAddress(container), container);
     }
 
     @Override
     public int sizeof() { return SIZEOF; }
 
     /** @return a {@link AIVector3D} view of the {@code mMin} field. */
-    @NativeType("struct aiVector3D")
-    public AIVector3D mMin() { return nmMin(address()); }
+    public @NativeType("struct aiVector3D") AIVector3D mMin() { return nmMin(address()); }
     /** @return a {@link AIVector3D} view of the {@code mMax} field. */
-    @NativeType("struct aiVector3D")
-    public AIVector3D mMax() { return nmMax(address()); }
+    public @NativeType("struct aiVector3D") AIVector3D mMax() { return nmMax(address()); }
 
     /** Copies the specified {@link AIVector3D} to the {@code mMin} field. */
     public AIAABB mMin(@NativeType("struct aiVector3D") AIVector3D value) { nmMin(address(), value); return this; }
@@ -96,7 +94,6 @@ public class AIAABB extends Struct<AIAABB> implements NativeResource {
     ) {
         mMin(mMin);
         mMax(mMax);
-
         return this;
     }
 
@@ -126,7 +123,7 @@ public class AIAABB extends Struct<AIAABB> implements NativeResource {
 
     /** Returns a new {@code AIAABB} instance allocated with {@link BufferUtils}. */
     public static AIAABB create() {
-        ByteBuffer container = BufferUtils.createByteBuffer(SIZEOF);
+        var container = BufferUtils.createByteBuffer(SIZEOF);
         return new AIAABB(memAddress(container), container);
     }
 
@@ -164,7 +161,7 @@ public class AIAABB extends Struct<AIAABB> implements NativeResource {
      * @param capacity the buffer capacity
      */
     public static AIAABB.Buffer create(int capacity) {
-        ByteBuffer container = __create(capacity, SIZEOF);
+        var container = __create(capacity, SIZEOF);
         return new Buffer(memAddress(container), container, -1, 0, capacity, capacity);
     }
 
@@ -223,9 +220,9 @@ public class AIAABB extends Struct<AIAABB> implements NativeResource {
 
     // -----------------------------------
 
-    /** Unsafe version of {@link #mMin}. */
+    /** Unsafe version of {@link #mMin() mMin}. */
     public static AIVector3D nmMin(long struct) { return AIVector3D.create(struct + AIAABB.MMIN); }
-    /** Unsafe version of {@link #mMax}. */
+    /** Unsafe version of {@link #mMax() mMax}. */
     public static AIVector3D nmMax(long struct) { return AIVector3D.create(struct + AIAABB.MMAX); }
 
     /** Unsafe version of {@link #mMin(AIVector3D) mMin}. */
@@ -277,11 +274,9 @@ public class AIAABB extends Struct<AIAABB> implements NativeResource {
         }
 
         /** @return a {@link AIVector3D} view of the {@code mMin} field. */
-        @NativeType("struct aiVector3D")
-        public AIVector3D mMin() { return AIAABB.nmMin(address()); }
+        public @NativeType("struct aiVector3D") AIVector3D mMin() { return AIAABB.nmMin(address()); }
         /** @return a {@link AIVector3D} view of the {@code mMax} field. */
-        @NativeType("struct aiVector3D")
-        public AIVector3D mMax() { return AIAABB.nmMax(address()); }
+        public @NativeType("struct aiVector3D") AIVector3D mMax() { return AIAABB.nmMax(address()); }
 
         /** Copies the specified {@link AIVector3D} to the {@code mMin} field. */
         public AIAABB.Buffer mMin(@NativeType("struct aiVector3D") AIVector3D value) { AIAABB.nmMin(address(), value); return this; }

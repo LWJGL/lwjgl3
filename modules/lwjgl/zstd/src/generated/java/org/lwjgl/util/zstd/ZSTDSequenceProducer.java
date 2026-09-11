@@ -8,41 +8,31 @@ package org.lwjgl.util.zstd;
 import org.jspecify.annotations.*;
 
 import org.lwjgl.system.*;
+import org.lwjgl.system.ffm.*;
 
 import static org.lwjgl.system.MemoryUtil.*;
+import static org.lwjgl.system.ffm.FFM.*;
 
 /** Callback function: {@link #invoke ZSTD_sequenceProducer_F} */
-public abstract class ZSTDSequenceProducer extends Callback implements ZSTDSequenceProducerI {
+@FunctionalInterface
+@NativeType("ZSTD_sequenceProducer_F")
+public interface ZSTDSequenceProducer extends Callback {
 
-    /**
-     * Creates a {@code ZSTDSequenceProducer} instance from the specified function pointer.
-     *
-     * @return the new {@code ZSTDSequenceProducer}
-     */
-    public static ZSTDSequenceProducer create(long functionPointer) { return create(Callback.get(functionPointer), functionPointer); }
+    UpcallBinder<ZSTDSequenceProducer> $ = ffmUpcall(ZSTDSequenceProducer.class, Zstd.LazyInit.BINDER_CONFIG);
+
+    @Override
+    default UpcallBinder<ZSTDSequenceProducer> binder() { return $; }
+
+    /** Creates a {@code ZSTDSequenceProducer} instance from the specified function pointer. */
+    static ZSTDSequenceProducer create(long functionPointer) { return $.container(Upcalls.get(functionPointer), functionPointer); }
 
     /** Like {@link #create(long) create}, but returns {@code null} if {@code functionPointer} is {@code NULL}. */
-    public static @Nullable ZSTDSequenceProducer createSafe(long functionPointer) { return functionPointer == NULL ? null : create(functionPointer); }
+    static @Nullable ZSTDSequenceProducer createSafe(long functionPointer) { return functionPointer == NULL ? null : create(functionPointer); }
 
-    /** Creates a {@code ZSTDSequenceProducer} instance that delegates to the specified {@code ZSTDSequenceProducerI} instance. */
-    public static ZSTDSequenceProducer create(ZSTDSequenceProducerI instance) { return create(instance, instance.address()); }
+    /** Creates a {@code ZSTDSequenceProducer} instance that delegates to the specified callback. */
+    static ZSTDSequenceProducer create(ZSTDSequenceProducer instance) { return $.container(instance, instance.address()); }
 
-    private static ZSTDSequenceProducer create(ZSTDSequenceProducerI instance, long functionPointer) {
-        return instance instanceof ZSTDSequenceProducer
-            ? (ZSTDSequenceProducer)instance
-            : new ZSTDSequenceProducer(functionPointer) {
-                @Override public long invoke(long sequenceProducerState, long outSeqs, long outSeqsCapacity, long src, long srcSize, long dict, long dictSize, int compressionLevel, long windowSize) {
-                    return instance.invoke(sequenceProducerState, outSeqs, outSeqsCapacity, src, srcSize, dict, dictSize, compressionLevel, windowSize);
-                }
-            };
-    }
-
-    protected ZSTDSequenceProducer() {
-        super(DESCRIPTOR);
-    }
-
-    ZSTDSequenceProducer(long functionPointer) {
-        super(functionPointer);
-    }
+    /** {@code size_t (* ZSTD_sequenceProducer_F) (void * sequenceProducerState, ZSTD_Sequence * outSeqs, size_t outSeqsCapacity, void const * src, size_t srcSize, void const * dict, size_t dictSize, int compressionLevel, size_t windowSize)} */
+    @FFMPointer @NativeType("size_t") long invoke(@FFMPointer @NativeType("void *") long sequenceProducerState, @FFMPointer @NativeType("ZSTD_Sequence *") long outSeqs, @FFMPointer @NativeType("size_t") long outSeqsCapacity, @FFMPointer @NativeType("void const *") long src, @FFMPointer @NativeType("size_t") long srcSize, @FFMPointer @NativeType("void const *") long dict, @FFMPointer @NativeType("size_t") long dictSize, int compressionLevel, @FFMPointer @NativeType("size_t") long windowSize);
 
 }

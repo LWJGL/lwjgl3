@@ -14,8 +14,6 @@ import org.lwjgl.system.*;
 
 import static org.lwjgl.system.Checks.*;
 import static org.lwjgl.system.MemoryUtil.*;
-import static org.lwjgl.system.MemoryStack.*;
-
 import static org.lwjgl.vulkan.video.STDVulkanVideoCodecH264.*;
 
 /**
@@ -53,7 +51,7 @@ public class StdVideoDecodeH264PictureInfo extends Struct<StdVideoDecodeH264Pict
     static {
         StdVideoDecodeH264PictureInfoFlags.createSafe(NULL);
 
-        Layout layout = __struct(
+        var layout = __struct(
             __member(StdVideoDecodeH264PictureInfoFlags.SIZEOF, StdVideoDecodeH264PictureInfoFlags.ALIGNOF),
             __member(1),
             __member(1),
@@ -93,7 +91,8 @@ public class StdVideoDecodeH264PictureInfo extends Struct<StdVideoDecodeH264Pict
      * <p>The created instance holds a strong reference to the container object.</p>
      */
     public StdVideoDecodeH264PictureInfo(ByteBuffer container) {
-        super(memAddress(container), __checkContainer(container, SIZEOF));
+        __checkContainer(container, SIZEOF);
+        super(memAddress(container), container);
     }
 
     @Override
@@ -102,23 +101,17 @@ public class StdVideoDecodeH264PictureInfo extends Struct<StdVideoDecodeH264Pict
     /** @return a {@link StdVideoDecodeH264PictureInfoFlags} view of the {@code flags} field. */
     public StdVideoDecodeH264PictureInfoFlags flags() { return nflags(address()); }
     /** @return the value of the {@code seq_parameter_set_id} field. */
-    @NativeType("uint8_t")
-    public byte seq_parameter_set_id() { return nseq_parameter_set_id(address()); }
+    public @NativeType("uint8_t") byte seq_parameter_set_id() { return nseq_parameter_set_id(address()); }
     /** @return the value of the {@code pic_parameter_set_id} field. */
-    @NativeType("uint8_t")
-    public byte pic_parameter_set_id() { return npic_parameter_set_id(address()); }
+    public @NativeType("uint8_t") byte pic_parameter_set_id() { return npic_parameter_set_id(address()); }
     /** @return the value of the {@code frame_num} field. */
-    @NativeType("uint16_t")
-    public short frame_num() { return nframe_num(address()); }
+    public @NativeType("uint16_t") short frame_num() { return nframe_num(address()); }
     /** @return the value of the {@code idr_pic_id} field. */
-    @NativeType("uint16_t")
-    public short idr_pic_id() { return nidr_pic_id(address()); }
+    public @NativeType("uint16_t") short idr_pic_id() { return nidr_pic_id(address()); }
     /** @return a {@link IntBuffer} view of the {@code PicOrderCnt} field. */
-    @NativeType("int32_t[STD_VIDEO_DECODE_H264_FIELD_ORDER_COUNT_LIST_SIZE]")
-    public IntBuffer PicOrderCnt() { return nPicOrderCnt(address()); }
+    public @NativeType("int32_t[STD_VIDEO_DECODE_H264_FIELD_ORDER_COUNT_LIST_SIZE]") IntBuffer PicOrderCnt() { return nPicOrderCnt(address()); }
     /** @return the value at the specified index of the {@code PicOrderCnt} field. */
-    @NativeType("int32_t")
-    public int PicOrderCnt(int index) { return nPicOrderCnt(address(), index); }
+    public @NativeType("int32_t") int PicOrderCnt(int index) { return nPicOrderCnt(address(), index); }
 
     /** Copies the specified {@link StdVideoDecodeH264PictureInfoFlags} to the {@code flags} field. */
     public StdVideoDecodeH264PictureInfo flags(StdVideoDecodeH264PictureInfoFlags value) { nflags(address(), value); return this; }
@@ -152,7 +145,6 @@ public class StdVideoDecodeH264PictureInfo extends Struct<StdVideoDecodeH264Pict
         frame_num(frame_num);
         idr_pic_id(idr_pic_id);
         PicOrderCnt(PicOrderCnt);
-
         return this;
     }
 
@@ -182,7 +174,7 @@ public class StdVideoDecodeH264PictureInfo extends Struct<StdVideoDecodeH264Pict
 
     /** Returns a new {@code StdVideoDecodeH264PictureInfo} instance allocated with {@link BufferUtils}. */
     public static StdVideoDecodeH264PictureInfo create() {
-        ByteBuffer container = BufferUtils.createByteBuffer(SIZEOF);
+        var container = BufferUtils.createByteBuffer(SIZEOF);
         return new StdVideoDecodeH264PictureInfo(memAddress(container), container);
     }
 
@@ -220,7 +212,7 @@ public class StdVideoDecodeH264PictureInfo extends Struct<StdVideoDecodeH264Pict
      * @param capacity the buffer capacity
      */
     public static StdVideoDecodeH264PictureInfo.Buffer create(int capacity) {
-        ByteBuffer container = __create(capacity, SIZEOF);
+        var container = __create(capacity, SIZEOF);
         return new Buffer(memAddress(container), container, -1, 0, capacity, capacity);
     }
 
@@ -279,24 +271,22 @@ public class StdVideoDecodeH264PictureInfo extends Struct<StdVideoDecodeH264Pict
 
     // -----------------------------------
 
-    /** Unsafe version of {@link #flags}. */
+    /** Unsafe version of {@link #flags() flags}. */
     public static StdVideoDecodeH264PictureInfoFlags nflags(long struct) { return StdVideoDecodeH264PictureInfoFlags.create(struct + StdVideoDecodeH264PictureInfo.FLAGS); }
-    /** Unsafe version of {@link #seq_parameter_set_id}. */
+    /** Unsafe version of {@link #seq_parameter_set_id() seq_parameter_set_id}. */
     public static byte nseq_parameter_set_id(long struct) { return memGetByte(struct + StdVideoDecodeH264PictureInfo.SEQ_PARAMETER_SET_ID); }
-    /** Unsafe version of {@link #pic_parameter_set_id}. */
+    /** Unsafe version of {@link #pic_parameter_set_id() pic_parameter_set_id}. */
     public static byte npic_parameter_set_id(long struct) { return memGetByte(struct + StdVideoDecodeH264PictureInfo.PIC_PARAMETER_SET_ID); }
     static byte nreserved1(long struct) { return memGetByte(struct + StdVideoDecodeH264PictureInfo.RESERVED1); }
     static byte nreserved2(long struct) { return memGetByte(struct + StdVideoDecodeH264PictureInfo.RESERVED2); }
-    /** Unsafe version of {@link #frame_num}. */
+    /** Unsafe version of {@link #frame_num() frame_num}. */
     public static short nframe_num(long struct) { return memGetShort(struct + StdVideoDecodeH264PictureInfo.FRAME_NUM); }
-    /** Unsafe version of {@link #idr_pic_id}. */
+    /** Unsafe version of {@link #idr_pic_id() idr_pic_id}. */
     public static short nidr_pic_id(long struct) { return memGetShort(struct + StdVideoDecodeH264PictureInfo.IDR_PIC_ID); }
-    /** Unsafe version of {@link #PicOrderCnt}. */
+    /** Unsafe version of {@link #PicOrderCnt() PicOrderCnt}. */
     public static IntBuffer nPicOrderCnt(long struct) { return memIntBuffer(struct + StdVideoDecodeH264PictureInfo.PICORDERCNT, STD_VIDEO_DECODE_H264_FIELD_ORDER_COUNT_LIST_SIZE); }
     /** Unsafe version of {@link #PicOrderCnt(int) PicOrderCnt}. */
-    public static int nPicOrderCnt(long struct, int index) {
-        return memGetInt(struct + StdVideoDecodeH264PictureInfo.PICORDERCNT + check(index, STD_VIDEO_DECODE_H264_FIELD_ORDER_COUNT_LIST_SIZE) * 4);
-    }
+    public static int nPicOrderCnt(long struct, int index) { return memGetInt(struct + StdVideoDecodeH264PictureInfo.PICORDERCNT + check(index, STD_VIDEO_DECODE_H264_FIELD_ORDER_COUNT_LIST_SIZE) * 4); }
 
     /** Unsafe version of {@link #flags(StdVideoDecodeH264PictureInfoFlags) flags}. */
     public static void nflags(long struct, StdVideoDecodeH264PictureInfoFlags value) { memCopy(value.address(), struct + StdVideoDecodeH264PictureInfo.FLAGS, StdVideoDecodeH264PictureInfoFlags.SIZEOF); }
@@ -312,13 +302,13 @@ public class StdVideoDecodeH264PictureInfo extends Struct<StdVideoDecodeH264Pict
     public static void nidr_pic_id(long struct, short value) { memPutShort(struct + StdVideoDecodeH264PictureInfo.IDR_PIC_ID, value); }
     /** Unsafe version of {@link #PicOrderCnt(IntBuffer) PicOrderCnt}. */
     public static void nPicOrderCnt(long struct, IntBuffer value) {
-        if (CHECKS) { checkGT(value, STD_VIDEO_DECODE_H264_FIELD_ORDER_COUNT_LIST_SIZE); }
+        if (CHECKS) {
+            checkGT(value, STD_VIDEO_DECODE_H264_FIELD_ORDER_COUNT_LIST_SIZE);
+        }
         memCopy(memAddress(value), struct + StdVideoDecodeH264PictureInfo.PICORDERCNT, value.remaining() * 4);
     }
     /** Unsafe version of {@link #PicOrderCnt(int, int) PicOrderCnt}. */
-    public static void nPicOrderCnt(long struct, int index, int value) {
-        memPutInt(struct + StdVideoDecodeH264PictureInfo.PICORDERCNT + check(index, STD_VIDEO_DECODE_H264_FIELD_ORDER_COUNT_LIST_SIZE) * 4, value);
-    }
+    public static void nPicOrderCnt(long struct, int index, int value) { memPutInt(struct + StdVideoDecodeH264PictureInfo.PICORDERCNT + check(index, STD_VIDEO_DECODE_H264_FIELD_ORDER_COUNT_LIST_SIZE) * 4, value); }
 
     // -----------------------------------
 
@@ -366,23 +356,17 @@ public class StdVideoDecodeH264PictureInfo extends Struct<StdVideoDecodeH264Pict
         /** @return a {@link StdVideoDecodeH264PictureInfoFlags} view of the {@code flags} field. */
         public StdVideoDecodeH264PictureInfoFlags flags() { return StdVideoDecodeH264PictureInfo.nflags(address()); }
         /** @return the value of the {@code seq_parameter_set_id} field. */
-        @NativeType("uint8_t")
-        public byte seq_parameter_set_id() { return StdVideoDecodeH264PictureInfo.nseq_parameter_set_id(address()); }
+        public @NativeType("uint8_t") byte seq_parameter_set_id() { return StdVideoDecodeH264PictureInfo.nseq_parameter_set_id(address()); }
         /** @return the value of the {@code pic_parameter_set_id} field. */
-        @NativeType("uint8_t")
-        public byte pic_parameter_set_id() { return StdVideoDecodeH264PictureInfo.npic_parameter_set_id(address()); }
+        public @NativeType("uint8_t") byte pic_parameter_set_id() { return StdVideoDecodeH264PictureInfo.npic_parameter_set_id(address()); }
         /** @return the value of the {@code frame_num} field. */
-        @NativeType("uint16_t")
-        public short frame_num() { return StdVideoDecodeH264PictureInfo.nframe_num(address()); }
+        public @NativeType("uint16_t") short frame_num() { return StdVideoDecodeH264PictureInfo.nframe_num(address()); }
         /** @return the value of the {@code idr_pic_id} field. */
-        @NativeType("uint16_t")
-        public short idr_pic_id() { return StdVideoDecodeH264PictureInfo.nidr_pic_id(address()); }
+        public @NativeType("uint16_t") short idr_pic_id() { return StdVideoDecodeH264PictureInfo.nidr_pic_id(address()); }
         /** @return a {@link IntBuffer} view of the {@code PicOrderCnt} field. */
-        @NativeType("int32_t[STD_VIDEO_DECODE_H264_FIELD_ORDER_COUNT_LIST_SIZE]")
-        public IntBuffer PicOrderCnt() { return StdVideoDecodeH264PictureInfo.nPicOrderCnt(address()); }
+        public @NativeType("int32_t[STD_VIDEO_DECODE_H264_FIELD_ORDER_COUNT_LIST_SIZE]") IntBuffer PicOrderCnt() { return StdVideoDecodeH264PictureInfo.nPicOrderCnt(address()); }
         /** @return the value at the specified index of the {@code PicOrderCnt} field. */
-        @NativeType("int32_t")
-        public int PicOrderCnt(int index) { return StdVideoDecodeH264PictureInfo.nPicOrderCnt(address(), index); }
+        public @NativeType("int32_t") int PicOrderCnt(int index) { return StdVideoDecodeH264PictureInfo.nPicOrderCnt(address(), index); }
 
         /** Copies the specified {@link StdVideoDecodeH264PictureInfoFlags} to the {@code flags} field. */
         public StdVideoDecodeH264PictureInfo.Buffer flags(StdVideoDecodeH264PictureInfoFlags value) { StdVideoDecodeH264PictureInfo.nflags(address(), value); return this; }

@@ -10,45 +10,40 @@ import org.jspecify.annotations.*;
 import java.nio.*;
 
 import org.lwjgl.*;
-
 import org.lwjgl.system.*;
+import org.lwjgl.system.ffm.*;
 
-import static org.lwjgl.system.APIUtil.*;
 import static org.lwjgl.system.Checks.*;
-import static org.lwjgl.system.JNI.*;
 import static org.lwjgl.system.MemoryStack.*;
 import static org.lwjgl.system.MemoryUtil.*;
+import static org.lwjgl.system.ffm.FFM.*;
 
 public class SDLEvents {
 
-    /** Contains the function pointers loaded from {@code SDL.getLibrary()}. */
-    public static final class Functions {
+    public static final Binding $ = ffmGenerate(Binding.class, SDL.LIBRARY_CONFIG);
 
-        private Functions() {}
-
-        /** Function address. */
-        public static final long
-            PumpEvents          = apiGetFunctionAddress(SDL.getLibrary(), "SDL_PumpEvents"),
-            PeepEvents          = apiGetFunctionAddress(SDL.getLibrary(), "SDL_PeepEvents"),
-            HasEvent            = apiGetFunctionAddress(SDL.getLibrary(), "SDL_HasEvent"),
-            HasEvents           = apiGetFunctionAddress(SDL.getLibrary(), "SDL_HasEvents"),
-            FlushEvent          = apiGetFunctionAddress(SDL.getLibrary(), "SDL_FlushEvent"),
-            FlushEvents         = apiGetFunctionAddress(SDL.getLibrary(), "SDL_FlushEvents"),
-            PollEvent           = apiGetFunctionAddress(SDL.getLibrary(), "SDL_PollEvent"),
-            WaitEvent           = apiGetFunctionAddress(SDL.getLibrary(), "SDL_WaitEvent"),
-            WaitEventTimeout    = apiGetFunctionAddress(SDL.getLibrary(), "SDL_WaitEventTimeout"),
-            PushEvent           = apiGetFunctionAddress(SDL.getLibrary(), "SDL_PushEvent"),
-            SetEventFilter      = apiGetFunctionAddress(SDL.getLibrary(), "SDL_SetEventFilter"),
-            GetEventFilter      = apiGetFunctionAddress(SDL.getLibrary(), "SDL_GetEventFilter"),
-            AddEventWatch       = apiGetFunctionAddress(SDL.getLibrary(), "SDL_AddEventWatch"),
-            RemoveEventWatch    = apiGetFunctionAddress(SDL.getLibrary(), "SDL_RemoveEventWatch"),
-            FilterEvents        = apiGetFunctionAddress(SDL.getLibrary(), "SDL_FilterEvents"),
-            SetEventEnabled     = apiGetFunctionAddress(SDL.getLibrary(), "SDL_SetEventEnabled"),
-            EventEnabled        = apiGetFunctionAddress(SDL.getLibrary(), "SDL_EventEnabled"),
-            RegisterEvents      = apiGetFunctionAddress(SDL.getLibrary(), "SDL_RegisterEvents"),
-            GetWindowFromEvent  = apiGetFunctionAddress(SDL.getLibrary(), "SDL_GetWindowFromEvent"),
-            GetEventDescription = apiGetFunctionAddress(SDL.getLibrary(), "SDL_GetEventDescription");
-
+    @FFMPrefix("SDL_")
+    public interface Binding {
+        void PumpEvents();
+        int PeepEvents(@FFMNullable @FFMPointer long events, int numevents, @FFMUnsigned int action, @FFMUnsigned int minType, @FFMUnsigned int maxType);
+        boolean HasEvent(@FFMUnsigned int type);
+        boolean HasEvents(@FFMUnsigned int minType, @FFMUnsigned int maxType);
+        void FlushEvent(@FFMUnsigned int type);
+        void FlushEvents(@FFMUnsigned int minType, @FFMUnsigned int maxType);
+        boolean PollEvent(@FFMNullable @FFMPointer long event);
+        boolean WaitEvent(@FFMNullable @FFMPointer long event);
+        boolean WaitEventTimeout(@FFMNullable @FFMPointer long event, int timeoutMS);
+        boolean PushEvent(@FFMPointer long event);
+        void SetEventFilter(@FFMNullable @FFMPointer long filter, @FFMNullable @FFMPointer long userdata);
+        boolean GetEventFilter(@FFMNullable @FFMPointer long filter, @FFMNullable @FFMPointer long userdata);
+        boolean AddEventWatch(@FFMPointer long filter, @FFMNullable @FFMPointer long userdata);
+        void RemoveEventWatch(@FFMPointer long filter, @FFMNullable @FFMPointer long userdata);
+        void FilterEvents(@FFMPointer long filter, @FFMNullable @FFMPointer long userdata);
+        void SetEventEnabled(@FFMUnsigned int type, boolean enabled);
+        boolean EventEnabled(@FFMUnsigned int type);
+        int RegisterEvents(int numevents);
+        @FFMPointer long GetWindowFromEvent(@FFMPointer long event);
+        int GetEventDescription(@FFMNullable @FFMPointer long event, @FFMNullable @FFMPointer long buf, int buflen);
     }
 
     public static final int
@@ -190,244 +185,153 @@ public class SDLEvents {
 
     /** {@code void SDL_PumpEvents(void)} */
     public static void SDL_PumpEvents() {
-        long __functionAddress = Functions.PumpEvents;
-        invokeV(__functionAddress);
+        $.PumpEvents();
     }
 
     // --- [ SDL_PeepEvents ] ---
 
     /** {@code int SDL_PeepEvents(SDL_Event * events, int numevents, SDL_EventAction action, Uint32 minType, Uint32 maxType)} */
-    public static int nSDL_PeepEvents(long events, int numevents, int action, int minType, int maxType) {
-        long __functionAddress = Functions.PeepEvents;
-        return invokePI(events, numevents, action, minType, maxType, __functionAddress);
-    }
-
-    /** {@code int SDL_PeepEvents(SDL_Event * events, int numevents, SDL_EventAction action, Uint32 minType, Uint32 maxType)} */
     public static int SDL_PeepEvents(@NativeType("SDL_Event *") SDL_Event.@Nullable Buffer events, @NativeType("SDL_EventAction") int action, @NativeType("Uint32") int minType, @NativeType("Uint32") int maxType) {
-        return nSDL_PeepEvents(memAddressSafe(events), remainingSafe(events), action, minType, maxType);
+        return $.PeepEvents(memAddressSafe(events), remainingSafe(events), action, minType, maxType);
     }
 
     // --- [ SDL_HasEvent ] ---
 
     /** {@code bool SDL_HasEvent(Uint32 type)} */
-    @NativeType("bool")
-    public static boolean SDL_HasEvent(@NativeType("Uint32") int type) {
-        long __functionAddress = Functions.HasEvent;
-        return invokeZ(type, __functionAddress);
+    public static @NativeType("bool") boolean SDL_HasEvent(@NativeType("Uint32") int type) {
+        return $.HasEvent(type);
     }
 
     // --- [ SDL_HasEvents ] ---
 
     /** {@code bool SDL_HasEvents(Uint32 minType, Uint32 maxType)} */
-    @NativeType("bool")
-    public static boolean SDL_HasEvents(@NativeType("Uint32") int minType, @NativeType("Uint32") int maxType) {
-        long __functionAddress = Functions.HasEvents;
-        return invokeZ(minType, maxType, __functionAddress);
+    public static @NativeType("bool") boolean SDL_HasEvents(@NativeType("Uint32") int minType, @NativeType("Uint32") int maxType) {
+        return $.HasEvents(minType, maxType);
     }
 
     // --- [ SDL_FlushEvent ] ---
 
     /** {@code void SDL_FlushEvent(Uint32 type)} */
     public static void SDL_FlushEvent(@NativeType("Uint32") int type) {
-        long __functionAddress = Functions.FlushEvent;
-        invokeV(type, __functionAddress);
+        $.FlushEvent(type);
     }
 
     // --- [ SDL_FlushEvents ] ---
 
     /** {@code void SDL_FlushEvents(Uint32 minType, Uint32 maxType)} */
     public static void SDL_FlushEvents(@NativeType("Uint32") int minType, @NativeType("Uint32") int maxType) {
-        long __functionAddress = Functions.FlushEvents;
-        invokeV(minType, maxType, __functionAddress);
+        $.FlushEvents(minType, maxType);
     }
 
     // --- [ SDL_PollEvent ] ---
 
     /** {@code bool SDL_PollEvent(SDL_Event * event)} */
-    public static boolean nSDL_PollEvent(long event) {
-        long __functionAddress = Functions.PollEvent;
-        return invokePZ(event, __functionAddress);
-    }
-
-    /** {@code bool SDL_PollEvent(SDL_Event * event)} */
-    @NativeType("bool")
-    public static boolean SDL_PollEvent(@NativeType("SDL_Event *") @Nullable SDL_Event event) {
-        return nSDL_PollEvent(memAddressSafe(event));
+    public static @NativeType("bool") boolean SDL_PollEvent(@Nullable @NativeType("SDL_Event *") SDL_Event event) {
+        return $.PollEvent(memAddressSafe(event));
     }
 
     // --- [ SDL_WaitEvent ] ---
 
     /** {@code bool SDL_WaitEvent(SDL_Event * event)} */
-    public static boolean nSDL_WaitEvent(long event) {
-        long __functionAddress = Functions.WaitEvent;
-        return invokePZ(event, __functionAddress);
-    }
-
-    /** {@code bool SDL_WaitEvent(SDL_Event * event)} */
-    @NativeType("bool")
-    public static boolean SDL_WaitEvent(@NativeType("SDL_Event *") @Nullable SDL_Event event) {
-        return nSDL_WaitEvent(memAddressSafe(event));
+    public static @NativeType("bool") boolean SDL_WaitEvent(@Nullable @NativeType("SDL_Event *") SDL_Event event) {
+        return $.WaitEvent(memAddressSafe(event));
     }
 
     // --- [ SDL_WaitEventTimeout ] ---
 
     /** {@code bool SDL_WaitEventTimeout(SDL_Event * event, Sint32 timeoutMS)} */
-    public static boolean nSDL_WaitEventTimeout(long event, int timeoutMS) {
-        long __functionAddress = Functions.WaitEventTimeout;
-        return invokePZ(event, timeoutMS, __functionAddress);
-    }
-
-    /** {@code bool SDL_WaitEventTimeout(SDL_Event * event, Sint32 timeoutMS)} */
-    @NativeType("bool")
-    public static boolean SDL_WaitEventTimeout(@NativeType("SDL_Event *") @Nullable SDL_Event event, @NativeType("Sint32") int timeoutMS) {
-        return nSDL_WaitEventTimeout(memAddressSafe(event), timeoutMS);
+    public static @NativeType("bool") boolean SDL_WaitEventTimeout(@Nullable @NativeType("SDL_Event *") SDL_Event event, @NativeType("Sint32") int timeoutMS) {
+        return $.WaitEventTimeout(memAddressSafe(event), timeoutMS);
     }
 
     // --- [ SDL_PushEvent ] ---
 
     /** {@code bool SDL_PushEvent(SDL_Event * event)} */
-    public static boolean nSDL_PushEvent(long event) {
-        long __functionAddress = Functions.PushEvent;
-        return invokePZ(event, __functionAddress);
-    }
-
-    /** {@code bool SDL_PushEvent(SDL_Event * event)} */
-    @NativeType("bool")
-    public static boolean SDL_PushEvent(@NativeType("SDL_Event *") SDL_Event event) {
-        return nSDL_PushEvent(event.address());
+    public static @NativeType("bool") boolean SDL_PushEvent(@NativeType("SDL_Event *") SDL_Event event) {
+        return $.PushEvent(event.address());
     }
 
     // --- [ SDL_SetEventFilter ] ---
 
     /** {@code void SDL_SetEventFilter(SDL_EventFilter filter, void * userdata)} */
-    public static void nSDL_SetEventFilter(long filter, long userdata) {
-        long __functionAddress = Functions.SetEventFilter;
-        invokePPV(filter, userdata, __functionAddress);
-    }
-
-    /** {@code void SDL_SetEventFilter(SDL_EventFilter filter, void * userdata)} */
-    public static void SDL_SetEventFilter(@NativeType("SDL_EventFilter") @Nullable SDL_EventFilterI filter, @NativeType("void *") long userdata) {
-        nSDL_SetEventFilter(memAddressSafe(filter), userdata);
+    public static void SDL_SetEventFilter(@Nullable SDL_EventFilter filter, @NativeType("void *") long userdata) {
+        $.SetEventFilter(memAddressSafe(filter), userdata);
     }
 
     // --- [ SDL_GetEventFilter ] ---
 
     /** {@code bool SDL_GetEventFilter(SDL_EventFilter * filter, void ** userdata)} */
-    public static boolean nSDL_GetEventFilter(long filter, long userdata) {
-        long __functionAddress = Functions.GetEventFilter;
-        return invokePPZ(filter, userdata, __functionAddress);
-    }
-
-    /** {@code bool SDL_GetEventFilter(SDL_EventFilter * filter, void ** userdata)} */
-    @NativeType("bool")
-    public static boolean SDL_GetEventFilter(@NativeType("SDL_EventFilter *") @Nullable PointerBuffer filter, @NativeType("void **") @Nullable PointerBuffer userdata) {
+    public static @NativeType("bool") boolean SDL_GetEventFilter(@Nullable @NativeType("SDL_EventFilter *") PointerBuffer filter, @Nullable @NativeType("void **") PointerBuffer userdata) {
         if (CHECKS) {
             checkSafe(filter, 1);
             checkSafe(userdata, 1);
         }
-        return nSDL_GetEventFilter(memAddressSafe(filter), memAddressSafe(userdata));
+        return $.GetEventFilter(memAddressSafe(filter), memAddressSafe(userdata));
     }
 
     // --- [ SDL_AddEventWatch ] ---
 
     /** {@code bool SDL_AddEventWatch(SDL_EventFilter filter, void * userdata)} */
-    public static boolean nSDL_AddEventWatch(long filter, long userdata) {
-        long __functionAddress = Functions.AddEventWatch;
-        return invokePPZ(filter, userdata, __functionAddress);
-    }
-
-    /** {@code bool SDL_AddEventWatch(SDL_EventFilter filter, void * userdata)} */
-    @NativeType("bool")
-    public static boolean SDL_AddEventWatch(@NativeType("SDL_EventFilter") SDL_EventFilterI filter, @NativeType("void *") long userdata) {
-        return nSDL_AddEventWatch(filter.address(), userdata);
+    public static @NativeType("bool") boolean SDL_AddEventWatch(SDL_EventFilter filter, @NativeType("void *") long userdata) {
+        return $.AddEventWatch(filter.address(), userdata);
     }
 
     // --- [ SDL_RemoveEventWatch ] ---
 
     /** {@code void SDL_RemoveEventWatch(SDL_EventFilter filter, void * userdata)} */
-    public static void nSDL_RemoveEventWatch(long filter, long userdata) {
-        long __functionAddress = Functions.RemoveEventWatch;
-        invokePPV(filter, userdata, __functionAddress);
-    }
-
-    /** {@code void SDL_RemoveEventWatch(SDL_EventFilter filter, void * userdata)} */
-    public static void SDL_RemoveEventWatch(@NativeType("SDL_EventFilter") SDL_EventFilterI filter, @NativeType("void *") long userdata) {
-        nSDL_RemoveEventWatch(filter.address(), userdata);
+    public static void SDL_RemoveEventWatch(SDL_EventFilter filter, @NativeType("void *") long userdata) {
+        $.RemoveEventWatch(filter.address(), userdata);
     }
 
     // --- [ SDL_FilterEvents ] ---
 
     /** {@code void SDL_FilterEvents(SDL_EventFilter filter, void * userdata)} */
-    public static void nSDL_FilterEvents(long filter, long userdata) {
-        long __functionAddress = Functions.FilterEvents;
-        invokePPV(filter, userdata, __functionAddress);
-    }
-
-    /** {@code void SDL_FilterEvents(SDL_EventFilter filter, void * userdata)} */
-    public static void SDL_FilterEvents(@NativeType("SDL_EventFilter") SDL_EventFilterI filter, @NativeType("void *") long userdata) {
-        nSDL_FilterEvents(filter.address(), userdata);
+    public static void SDL_FilterEvents(SDL_EventFilter filter, @NativeType("void *") long userdata) {
+        $.FilterEvents(filter.address(), userdata);
     }
 
     // --- [ SDL_SetEventEnabled ] ---
 
     /** {@code void SDL_SetEventEnabled(Uint32 type, bool enabled)} */
     public static void SDL_SetEventEnabled(@NativeType("Uint32") int type, @NativeType("bool") boolean enabled) {
-        long __functionAddress = Functions.SetEventEnabled;
-        invokeV(type, enabled, __functionAddress);
+        $.SetEventEnabled(type, enabled);
     }
 
     // --- [ SDL_EventEnabled ] ---
 
     /** {@code bool SDL_EventEnabled(Uint32 type)} */
-    @NativeType("bool")
-    public static boolean SDL_EventEnabled(@NativeType("Uint32") int type) {
-        long __functionAddress = Functions.EventEnabled;
-        return invokeZ(type, __functionAddress);
+    public static @NativeType("bool") boolean SDL_EventEnabled(@NativeType("Uint32") int type) {
+        return $.EventEnabled(type);
     }
 
     // --- [ SDL_RegisterEvents ] ---
 
     /** {@code Uint32 SDL_RegisterEvents(int numevents)} */
-    @NativeType("Uint32")
-    public static int SDL_RegisterEvents(int numevents) {
-        long __functionAddress = Functions.RegisterEvents;
-        return invokeI(numevents, __functionAddress);
+    public static @NativeType("Uint32") int SDL_RegisterEvents(int numevents) {
+        return $.RegisterEvents(numevents);
     }
 
     // --- [ SDL_GetWindowFromEvent ] ---
 
     /** {@code SDL_Window * SDL_GetWindowFromEvent(SDL_Event const * event)} */
-    public static long nSDL_GetWindowFromEvent(long event) {
-        long __functionAddress = Functions.GetWindowFromEvent;
-        return invokePP(event, __functionAddress);
-    }
-
-    /** {@code SDL_Window * SDL_GetWindowFromEvent(SDL_Event const * event)} */
-    @NativeType("SDL_Window *")
-    public static long SDL_GetWindowFromEvent(@NativeType("SDL_Event const *") SDL_Event event) {
-        return nSDL_GetWindowFromEvent(event.address());
+    public static @NativeType("SDL_Window *") long SDL_GetWindowFromEvent(@NativeType("SDL_Event const *") SDL_Event event) {
+        return $.GetWindowFromEvent(event.address());
     }
 
     // --- [ SDL_GetEventDescription ] ---
 
     /** {@code int SDL_GetEventDescription(SDL_Event const * event, char * buf, int buflen)} */
-    public static int nSDL_GetEventDescription(long event, long buf, int buflen) {
-        long __functionAddress = Functions.GetEventDescription;
-        return invokePPI(event, buf, buflen, __functionAddress);
+    public static int SDL_GetEventDescription(@Nullable @NativeType("SDL_Event const *") SDL_Event event, @Nullable @NativeType("char *") ByteBuffer buf) {
+        return $.GetEventDescription(memAddressSafe(event), memAddressSafe(buf), remainingSafe(buf));
     }
 
     /** {@code int SDL_GetEventDescription(SDL_Event const * event, char * buf, int buflen)} */
-    public static int SDL_GetEventDescription(@NativeType("SDL_Event const *") @Nullable SDL_Event event, @NativeType("char *") @Nullable ByteBuffer buf) {
-        return nSDL_GetEventDescription(memAddressSafe(event), memAddressSafe(buf), remainingSafe(buf));
-    }
-
-    /** {@code int SDL_GetEventDescription(SDL_Event const * event, char * buf, int buflen)} */
-    @NativeType("int")
-    public static String SDL_GetEventDescription(@NativeType("SDL_Event const *") @Nullable SDL_Event event, int buflen) {
-        MemoryStack stack = stackGet(); int stackPointer = stack.getPointer();
+    public static @NativeType("int") String SDL_GetEventDescription(@Nullable @NativeType("SDL_Event const *") SDL_Event event, int buflen) {
+        var stack = stackGet();
+        var stackPointer = stack.getPointer();
         try {
-            ByteBuffer buf = stack.malloc(buflen);
-            int __result = nSDL_GetEventDescription(memAddressSafe(event), memAddress(buf), buflen);
+            var buf = stack.malloc(buflen);
+            var __result = $.GetEventDescription(memAddressSafe(event), memAddress(buf), buflen);
             return memASCII(buf, __result);
         } finally {
             stack.setPointer(stackPointer);
@@ -435,8 +339,7 @@ public class SDLEvents {
     }
 
     /** {@code int SDL_GetEventDescription(SDL_Event const * event, char * buf, int buflen)} */
-    @NativeType("int")
-    public static String SDL_GetEventDescription(@NativeType("SDL_Event const *") @Nullable SDL_Event event) {
+    public static @NativeType("int") String SDL_GetEventDescription(@Nullable @NativeType("SDL_Event const *") SDL_Event event) {
         return SDL_GetEventDescription(event, SDL_GetEventDescription(event, null) + 1);
     }
 

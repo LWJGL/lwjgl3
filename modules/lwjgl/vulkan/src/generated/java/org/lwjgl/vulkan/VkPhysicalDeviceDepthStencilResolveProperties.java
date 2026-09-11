@@ -13,7 +13,6 @@ import org.lwjgl.*;
 import org.lwjgl.system.*;
 
 import static org.lwjgl.system.MemoryUtil.*;
-import static org.lwjgl.system.MemoryStack.*;
 
 /**
  * <pre>{@code
@@ -44,7 +43,7 @@ public class VkPhysicalDeviceDepthStencilResolveProperties extends Struct<VkPhys
         INDEPENDENTRESOLVE;
 
     static {
-        Layout layout = __struct(
+        var layout = __struct(
             __member(4),
             __member(POINTER_SIZE),
             __member(4),
@@ -80,30 +79,25 @@ public class VkPhysicalDeviceDepthStencilResolveProperties extends Struct<VkPhys
      * <p>The created instance holds a strong reference to the container object.</p>
      */
     public VkPhysicalDeviceDepthStencilResolveProperties(ByteBuffer container) {
-        super(memAddress(container), __checkContainer(container, SIZEOF));
+        __checkContainer(container, SIZEOF);
+        super(memAddress(container), container);
     }
 
     @Override
     public int sizeof() { return SIZEOF; }
 
     /** @return the value of the {@code sType} field. */
-    @NativeType("VkStructureType")
-    public int sType() { return nsType(address()); }
+    public @NativeType("VkStructureType") int sType() { return nsType(address()); }
     /** @return the value of the {@code pNext} field. */
-    @NativeType("void *")
-    public long pNext() { return npNext(address()); }
+    public @NativeType("void *") long pNext() { return npNext(address()); }
     /** @return the value of the {@code supportedDepthResolveModes} field. */
-    @NativeType("VkResolveModeFlags")
-    public int supportedDepthResolveModes() { return nsupportedDepthResolveModes(address()); }
+    public @NativeType("VkResolveModeFlags") int supportedDepthResolveModes() { return nsupportedDepthResolveModes(address()); }
     /** @return the value of the {@code supportedStencilResolveModes} field. */
-    @NativeType("VkResolveModeFlags")
-    public int supportedStencilResolveModes() { return nsupportedStencilResolveModes(address()); }
+    public @NativeType("VkResolveModeFlags") int supportedStencilResolveModes() { return nsupportedStencilResolveModes(address()); }
     /** @return the value of the {@code independentResolveNone} field. */
-    @NativeType("VkBool32")
-    public boolean independentResolveNone() { return nindependentResolveNone(address()) != 0; }
+    public @NativeType("VkBool32") boolean independentResolveNone() { return nindependentResolveNone(address()) != 0; }
     /** @return the value of the {@code independentResolve} field. */
-    @NativeType("VkBool32")
-    public boolean independentResolve() { return nindependentResolve(address()) != 0; }
+    public @NativeType("VkBool32") boolean independentResolve() { return nindependentResolve(address()) != 0; }
 
     /** Sets the specified value to the {@code sType} field. */
     public VkPhysicalDeviceDepthStencilResolveProperties sType(@NativeType("VkStructureType") int value) { nsType(address(), value); return this; }
@@ -119,7 +113,6 @@ public class VkPhysicalDeviceDepthStencilResolveProperties extends Struct<VkPhys
     ) {
         sType(sType);
         pNext(pNext);
-
         return this;
     }
 
@@ -149,7 +142,7 @@ public class VkPhysicalDeviceDepthStencilResolveProperties extends Struct<VkPhys
 
     /** Returns a new {@code VkPhysicalDeviceDepthStencilResolveProperties} instance allocated with {@link BufferUtils}. */
     public static VkPhysicalDeviceDepthStencilResolveProperties create() {
-        ByteBuffer container = BufferUtils.createByteBuffer(SIZEOF);
+        var container = BufferUtils.createByteBuffer(SIZEOF);
         return new VkPhysicalDeviceDepthStencilResolveProperties(memAddress(container), container);
     }
 
@@ -187,7 +180,7 @@ public class VkPhysicalDeviceDepthStencilResolveProperties extends Struct<VkPhys
      * @param capacity the buffer capacity
      */
     public static VkPhysicalDeviceDepthStencilResolveProperties.Buffer create(int capacity) {
-        ByteBuffer container = __create(capacity, SIZEOF);
+        var container = __create(capacity, SIZEOF);
         return new Buffer(memAddress(container), container, -1, 0, capacity, capacity);
     }
 
@@ -246,17 +239,17 @@ public class VkPhysicalDeviceDepthStencilResolveProperties extends Struct<VkPhys
 
     // -----------------------------------
 
-    /** Unsafe version of {@link #sType}. */
+    /** Unsafe version of {@link #sType() sType}. */
     public static int nsType(long struct) { return memGetInt(struct + VkPhysicalDeviceDepthStencilResolveProperties.STYPE); }
-    /** Unsafe version of {@link #pNext}. */
+    /** Unsafe version of {@link #pNext() pNext}. */
     public static long npNext(long struct) { return memGetAddress(struct + VkPhysicalDeviceDepthStencilResolveProperties.PNEXT); }
-    /** Unsafe version of {@link #supportedDepthResolveModes}. */
+    /** Unsafe version of {@link #supportedDepthResolveModes() supportedDepthResolveModes}. */
     public static int nsupportedDepthResolveModes(long struct) { return memGetInt(struct + VkPhysicalDeviceDepthStencilResolveProperties.SUPPORTEDDEPTHRESOLVEMODES); }
-    /** Unsafe version of {@link #supportedStencilResolveModes}. */
+    /** Unsafe version of {@link #supportedStencilResolveModes() supportedStencilResolveModes}. */
     public static int nsupportedStencilResolveModes(long struct) { return memGetInt(struct + VkPhysicalDeviceDepthStencilResolveProperties.SUPPORTEDSTENCILRESOLVEMODES); }
-    /** Unsafe version of {@link #independentResolveNone}. */
+    /** Unsafe version of {@link #independentResolveNone() independentResolveNone}. */
     public static int nindependentResolveNone(long struct) { return memGetInt(struct + VkPhysicalDeviceDepthStencilResolveProperties.INDEPENDENTRESOLVENONE); }
-    /** Unsafe version of {@link #independentResolve}. */
+    /** Unsafe version of {@link #independentResolve() independentResolve}. */
     public static int nindependentResolve(long struct) { return memGetInt(struct + VkPhysicalDeviceDepthStencilResolveProperties.INDEPENDENTRESOLVE); }
 
     /** Unsafe version of {@link #sType(int) sType}. */
@@ -308,23 +301,17 @@ public class VkPhysicalDeviceDepthStencilResolveProperties extends Struct<VkPhys
         }
 
         /** @return the value of the {@code sType} field. */
-        @NativeType("VkStructureType")
-        public int sType() { return VkPhysicalDeviceDepthStencilResolveProperties.nsType(address()); }
+        public @NativeType("VkStructureType") int sType() { return VkPhysicalDeviceDepthStencilResolveProperties.nsType(address()); }
         /** @return the value of the {@code pNext} field. */
-        @NativeType("void *")
-        public long pNext() { return VkPhysicalDeviceDepthStencilResolveProperties.npNext(address()); }
+        public @NativeType("void *") long pNext() { return VkPhysicalDeviceDepthStencilResolveProperties.npNext(address()); }
         /** @return the value of the {@code supportedDepthResolveModes} field. */
-        @NativeType("VkResolveModeFlags")
-        public int supportedDepthResolveModes() { return VkPhysicalDeviceDepthStencilResolveProperties.nsupportedDepthResolveModes(address()); }
+        public @NativeType("VkResolveModeFlags") int supportedDepthResolveModes() { return VkPhysicalDeviceDepthStencilResolveProperties.nsupportedDepthResolveModes(address()); }
         /** @return the value of the {@code supportedStencilResolveModes} field. */
-        @NativeType("VkResolveModeFlags")
-        public int supportedStencilResolveModes() { return VkPhysicalDeviceDepthStencilResolveProperties.nsupportedStencilResolveModes(address()); }
+        public @NativeType("VkResolveModeFlags") int supportedStencilResolveModes() { return VkPhysicalDeviceDepthStencilResolveProperties.nsupportedStencilResolveModes(address()); }
         /** @return the value of the {@code independentResolveNone} field. */
-        @NativeType("VkBool32")
-        public boolean independentResolveNone() { return VkPhysicalDeviceDepthStencilResolveProperties.nindependentResolveNone(address()) != 0; }
+        public @NativeType("VkBool32") boolean independentResolveNone() { return VkPhysicalDeviceDepthStencilResolveProperties.nindependentResolveNone(address()) != 0; }
         /** @return the value of the {@code independentResolve} field. */
-        @NativeType("VkBool32")
-        public boolean independentResolve() { return VkPhysicalDeviceDepthStencilResolveProperties.nindependentResolve(address()) != 0; }
+        public @NativeType("VkBool32") boolean independentResolve() { return VkPhysicalDeviceDepthStencilResolveProperties.nindependentResolve(address()) != 0; }
 
         /** Sets the specified value to the {@code sType} field. */
         public VkPhysicalDeviceDepthStencilResolveProperties.Buffer sType(@NativeType("VkStructureType") int value) { VkPhysicalDeviceDepthStencilResolveProperties.nsType(address(), value); return this; }

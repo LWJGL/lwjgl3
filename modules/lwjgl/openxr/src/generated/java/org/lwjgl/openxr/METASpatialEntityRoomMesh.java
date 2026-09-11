@@ -5,12 +5,23 @@
  */
 package org.lwjgl.openxr;
 
-import org.lwjgl.system.*;
+import java.lang.foreign.*;
 
-import static org.lwjgl.system.Checks.*;
-import static org.lwjgl.system.JNI.*;
+import org.lwjgl.system.*;
+import org.lwjgl.system.ffm.*;
+
+import static org.lwjgl.system.ffm.FFM.*;
 
 public class METASpatialEntityRoomMesh {
+
+    public static final Binding $ = ffmGenerate(Binding.class, XR.LIBRARY_CONFIG);
+
+    @FFMFunctionAddress
+    @FFMPrefix("xr")
+    public interface Binding {
+        int GetSpaceRoomMeshMETA(MemorySegment __functionAddress, @FFMPointer long space, @FFMPointer long getInfo, @FFMPointer long roomMeshOutput);
+        int GetSpaceRoomMeshFaceIndicesMETA(MemorySegment __functionAddress, @FFMPointer long space, @FFMPointer long faceUuid, @FFMPointer long roomMeshFaceIndicesOutput);
+    }
 
     public static final int XR_META_spatial_entity_room_mesh_SPEC_VERSION = 1;
 
@@ -31,16 +42,12 @@ public class METASpatialEntityRoomMesh {
 
     /** {@code XrResult xrGetSpaceRoomMeshMETA(XrSpace space, XrSpaceRoomMeshGetInfoMETA const * getInfo, XrRoomMeshMETA * roomMeshOutput)} */
     public static int nxrGetSpaceRoomMeshMETA(XrSpace space, long getInfo, long roomMeshOutput) {
-        long __functionAddress = space.getCapabilities().xrGetSpaceRoomMeshMETA;
-        if (CHECKS) {
-            check(__functionAddress);
-        }
-        return callPPPI(space.address(), getInfo, roomMeshOutput, __functionAddress);
+        var __functionAddress = space.capabilities().xrGetSpaceRoomMeshMETA;
+        return $.GetSpaceRoomMeshMETA(__functionAddress, space.address(), getInfo, roomMeshOutput);
     }
 
     /** {@code XrResult xrGetSpaceRoomMeshMETA(XrSpace space, XrSpaceRoomMeshGetInfoMETA const * getInfo, XrRoomMeshMETA * roomMeshOutput)} */
-    @NativeType("XrResult")
-    public static int xrGetSpaceRoomMeshMETA(XrSpace space, @NativeType("XrSpaceRoomMeshGetInfoMETA const *") XrSpaceRoomMeshGetInfoMETA getInfo, @NativeType("XrRoomMeshMETA *") XrRoomMeshMETA roomMeshOutput) {
+    public static @NativeType("XrResult") int xrGetSpaceRoomMeshMETA(XrSpace space, @NativeType("XrSpaceRoomMeshGetInfoMETA const *") XrSpaceRoomMeshGetInfoMETA getInfo, @NativeType("XrRoomMeshMETA *") XrRoomMeshMETA roomMeshOutput) {
         return nxrGetSpaceRoomMeshMETA(space, getInfo.address(), roomMeshOutput.address());
     }
 
@@ -48,16 +55,12 @@ public class METASpatialEntityRoomMesh {
 
     /** {@code XrResult xrGetSpaceRoomMeshFaceIndicesMETA(XrSpace space, XrUuid const * faceUuid, XrRoomMeshFaceIndicesMETA * roomMeshFaceIndicesOutput)} */
     public static int nxrGetSpaceRoomMeshFaceIndicesMETA(XrSpace space, long faceUuid, long roomMeshFaceIndicesOutput) {
-        long __functionAddress = space.getCapabilities().xrGetSpaceRoomMeshFaceIndicesMETA;
-        if (CHECKS) {
-            check(__functionAddress);
-        }
-        return callPPPI(space.address(), faceUuid, roomMeshFaceIndicesOutput, __functionAddress);
+        var __functionAddress = space.capabilities().xrGetSpaceRoomMeshFaceIndicesMETA;
+        return $.GetSpaceRoomMeshFaceIndicesMETA(__functionAddress, space.address(), faceUuid, roomMeshFaceIndicesOutput);
     }
 
     /** {@code XrResult xrGetSpaceRoomMeshFaceIndicesMETA(XrSpace space, XrUuid const * faceUuid, XrRoomMeshFaceIndicesMETA * roomMeshFaceIndicesOutput)} */
-    @NativeType("XrResult")
-    public static int xrGetSpaceRoomMeshFaceIndicesMETA(XrSpace space, @NativeType("XrUuid const *") XrUuid faceUuid, @NativeType("XrRoomMeshFaceIndicesMETA *") XrRoomMeshFaceIndicesMETA roomMeshFaceIndicesOutput) {
+    public static @NativeType("XrResult") int xrGetSpaceRoomMeshFaceIndicesMETA(XrSpace space, @NativeType("XrUuid const *") XrUuid faceUuid, @NativeType("XrRoomMeshFaceIndicesMETA *") XrRoomMeshFaceIndicesMETA roomMeshFaceIndicesOutput) {
         return nxrGetSpaceRoomMeshFaceIndicesMETA(space, faceUuid.address(), roomMeshFaceIndicesOutput.address());
     }
 

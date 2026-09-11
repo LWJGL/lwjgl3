@@ -6,12 +6,12 @@
 #include "common_tools.h"
 #include "opengles.h"
 
-typedef void (APIENTRY *glEGLImageTargetTexStorageEXTPROC) (jint, uintptr_t, uintptr_t);
-typedef void (APIENTRY *glEGLImageTargetTextureStorageEXTPROC) (jint, uintptr_t, uintptr_t);
+typedef void (*glEGLImageTargetTexStorageEXTPROC) (jint, uintptr_t, uintptr_t);
+typedef void (*glEGLImageTargetTextureStorageEXTPROC) (jint, uintptr_t, uintptr_t);
 
 EXTERN_C_ENTER
 
-JNIEXPORT void JNICALL Java_org_lwjgl_opengles_EXTEGLImageStorage_nglEGLImageTargetTexStorageEXT__IJJ(JNIEnv *__env, jclass clazz, jint target, jlong imageAddress, jlong attrib_listAddress) {
+JNIEXPORT void JNICALL Java_org_lwjgl_opengles_EXTEGLImageStorage_nglEGLImageTargetTexStorageEXT(JNIEnv *__env, jclass clazz, jint target, jlong imageAddress, jlong attrib_listAddress) {
     glEGLImageTargetTexStorageEXTPROC glEGLImageTargetTexStorageEXT = (glEGLImageTargetTexStorageEXTPROC)tlsGetFunction(435);
     uintptr_t image = (uintptr_t)imageAddress;
     uintptr_t attrib_list = (uintptr_t)attrib_listAddress;
@@ -19,7 +19,7 @@ JNIEXPORT void JNICALL Java_org_lwjgl_opengles_EXTEGLImageStorage_nglEGLImageTar
     glEGLImageTargetTexStorageEXT(target, image, attrib_list);
 }
 
-JNIEXPORT void JNICALL Java_org_lwjgl_opengles_EXTEGLImageStorage_nglEGLImageTargetTextureStorageEXT__IJJ(JNIEnv *__env, jclass clazz, jint texture, jlong imageAddress, jlong attrib_listAddress) {
+JNIEXPORT void JNICALL Java_org_lwjgl_opengles_EXTEGLImageStorage_nglEGLImageTargetTextureStorageEXT(JNIEnv *__env, jclass clazz, jint texture, jlong imageAddress, jlong attrib_listAddress) {
     glEGLImageTargetTextureStorageEXTPROC glEGLImageTargetTextureStorageEXT = (glEGLImageTargetTextureStorageEXTPROC)tlsGetFunction(436);
     uintptr_t image = (uintptr_t)imageAddress;
     uintptr_t attrib_list = (uintptr_t)attrib_listAddress;

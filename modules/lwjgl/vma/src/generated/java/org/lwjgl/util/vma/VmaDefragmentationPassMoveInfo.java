@@ -13,7 +13,6 @@ import org.lwjgl.*;
 import org.lwjgl.system.*;
 
 import static org.lwjgl.system.MemoryUtil.*;
-import static org.lwjgl.system.MemoryStack.*;
 
 /**
  * <pre><code>
@@ -36,7 +35,7 @@ public class VmaDefragmentationPassMoveInfo extends Struct<VmaDefragmentationPas
         PMOVES;
 
     static {
-        Layout layout = __struct(
+        var layout = __struct(
             __member(4),
             __member(POINTER_SIZE)
         );
@@ -64,18 +63,17 @@ public class VmaDefragmentationPassMoveInfo extends Struct<VmaDefragmentationPas
      * <p>The created instance holds a strong reference to the container object.</p>
      */
     public VmaDefragmentationPassMoveInfo(ByteBuffer container) {
-        super(memAddress(container), __checkContainer(container, SIZEOF));
+        __checkContainer(container, SIZEOF);
+        super(memAddress(container), container);
     }
 
     @Override
     public int sizeof() { return SIZEOF; }
 
     /** @return the value of the {@code moveCount} field. */
-    @NativeType("uint32_t")
-    public int moveCount() { return nmoveCount(address()); }
+    public @NativeType("uint32_t") int moveCount() { return nmoveCount(address()); }
     /** @return a {@link VmaDefragmentationMove.Buffer} view of the struct array pointed to by the {@code pMoves} field. */
-    @NativeType("VmaDefragmentationMove *")
-    public VmaDefragmentationMove.@Nullable Buffer pMoves() { return npMoves(address()); }
+    public @NativeType("VmaDefragmentationMove *") VmaDefragmentationMove.@Nullable Buffer pMoves() { return npMoves(address()); }
 
     /** Sets the specified value to the {@code moveCount} field. */
     public VmaDefragmentationPassMoveInfo moveCount(@NativeType("uint32_t") int value) { nmoveCount(address(), value); return this; }
@@ -89,7 +87,6 @@ public class VmaDefragmentationPassMoveInfo extends Struct<VmaDefragmentationPas
     ) {
         moveCount(moveCount);
         pMoves(pMoves);
-
         return this;
     }
 
@@ -119,7 +116,7 @@ public class VmaDefragmentationPassMoveInfo extends Struct<VmaDefragmentationPas
 
     /** Returns a new {@code VmaDefragmentationPassMoveInfo} instance allocated with {@link BufferUtils}. */
     public static VmaDefragmentationPassMoveInfo create() {
-        ByteBuffer container = BufferUtils.createByteBuffer(SIZEOF);
+        var container = BufferUtils.createByteBuffer(SIZEOF);
         return new VmaDefragmentationPassMoveInfo(memAddress(container), container);
     }
 
@@ -157,7 +154,7 @@ public class VmaDefragmentationPassMoveInfo extends Struct<VmaDefragmentationPas
      * @param capacity the buffer capacity
      */
     public static VmaDefragmentationPassMoveInfo.Buffer create(int capacity) {
-        ByteBuffer container = __create(capacity, SIZEOF);
+        var container = __create(capacity, SIZEOF);
         return new Buffer(memAddress(container), container, -1, 0, capacity, capacity);
     }
 
@@ -216,15 +213,18 @@ public class VmaDefragmentationPassMoveInfo extends Struct<VmaDefragmentationPas
 
     // -----------------------------------
 
-    /** Unsafe version of {@link #moveCount}. */
+    /** Unsafe version of {@link #moveCount() moveCount}. */
     public static int nmoveCount(long struct) { return memGetInt(struct + VmaDefragmentationPassMoveInfo.MOVECOUNT); }
-    /** Unsafe version of {@link #pMoves}. */
+    /** Unsafe version of {@link #pMoves() pMoves}. */
     public static VmaDefragmentationMove.@Nullable Buffer npMoves(long struct) { return VmaDefragmentationMove.createSafe(memGetAddress(struct + VmaDefragmentationPassMoveInfo.PMOVES), nmoveCount(struct)); }
 
     /** Sets the specified value to the {@code moveCount} field of the specified {@code struct}. */
     public static void nmoveCount(long struct, int value) { memPutInt(struct + VmaDefragmentationPassMoveInfo.MOVECOUNT, value); }
     /** Unsafe version of {@link #pMoves(VmaDefragmentationMove.Buffer) pMoves}. */
-    public static void npMoves(long struct, VmaDefragmentationMove.@Nullable Buffer value) { memPutAddress(struct + VmaDefragmentationPassMoveInfo.PMOVES, memAddressSafe(value)); nmoveCount(struct, value == null ? 0 : value.remaining()); }
+    public static void npMoves(long struct, VmaDefragmentationMove.@Nullable Buffer value) {
+        memPutAddress(struct + VmaDefragmentationPassMoveInfo.PMOVES, memAddressSafe(value));
+        nmoveCount(struct, value == null ? 0 : value.remaining());
+    }
 
     /**
      * Validates pointer members that should not be {@code NULL}.
@@ -233,7 +233,7 @@ public class VmaDefragmentationPassMoveInfo extends Struct<VmaDefragmentationPas
      */
     public static void validate(long struct) {
         int moveCount = nmoveCount(struct);
-        long pMoves = memGetAddress(struct + VmaDefragmentationPassMoveInfo.PMOVES);
+        var pMoves = memGetAddress(struct + VmaDefragmentationPassMoveInfo.PMOVES);
         if (pMoves != NULL) {
             validate(pMoves, moveCount, VmaDefragmentationMove.SIZEOF, VmaDefragmentationMove::validate);
         }
@@ -283,11 +283,9 @@ public class VmaDefragmentationPassMoveInfo extends Struct<VmaDefragmentationPas
         }
 
         /** @return the value of the {@code moveCount} field. */
-        @NativeType("uint32_t")
-        public int moveCount() { return VmaDefragmentationPassMoveInfo.nmoveCount(address()); }
+        public @NativeType("uint32_t") int moveCount() { return VmaDefragmentationPassMoveInfo.nmoveCount(address()); }
         /** @return a {@link VmaDefragmentationMove.Buffer} view of the struct array pointed to by the {@code pMoves} field. */
-        @NativeType("VmaDefragmentationMove *")
-        public VmaDefragmentationMove.@Nullable Buffer pMoves() { return VmaDefragmentationPassMoveInfo.npMoves(address()); }
+        public @NativeType("VmaDefragmentationMove *") VmaDefragmentationMove.@Nullable Buffer pMoves() { return VmaDefragmentationPassMoveInfo.npMoves(address()); }
 
         /** Sets the specified value to the {@code moveCount} field. */
         public VmaDefragmentationPassMoveInfo.Buffer moveCount(@NativeType("uint32_t") int value) { VmaDefragmentationPassMoveInfo.nmoveCount(address(), value); return this; }

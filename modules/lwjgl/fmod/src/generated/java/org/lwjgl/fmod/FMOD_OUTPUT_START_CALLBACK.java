@@ -8,41 +8,31 @@ package org.lwjgl.fmod;
 import org.jspecify.annotations.*;
 
 import org.lwjgl.system.*;
+import org.lwjgl.system.ffm.*;
 
 import static org.lwjgl.system.MemoryUtil.*;
+import static org.lwjgl.system.ffm.FFM.*;
 
 /** Callback function: {@link #invoke FMOD_OUTPUT_START_CALLBACK} */
-public abstract class FMOD_OUTPUT_START_CALLBACK extends Callback implements FMOD_OUTPUT_START_CALLBACKI {
+@FunctionalInterface
+@NativeType("FMOD_OUTPUT_START_CALLBACK")
+public interface FMOD_OUTPUT_START_CALLBACK extends Callback {
 
-    /**
-     * Creates a {@code FMOD_OUTPUT_START_CALLBACK} instance from the specified function pointer.
-     *
-     * @return the new {@code FMOD_OUTPUT_START_CALLBACK}
-     */
-    public static FMOD_OUTPUT_START_CALLBACK create(long functionPointer) { return create(Callback.get(functionPointer), functionPointer); }
+    UpcallBinder<FMOD_OUTPUT_START_CALLBACK> $ = ffmUpcall(FMOD_OUTPUT_START_CALLBACK.class, FMODStudio.LazyInit.BINDER_CONFIG);
+
+    @Override
+    default UpcallBinder<FMOD_OUTPUT_START_CALLBACK> binder() { return $; }
+
+    /** Creates a {@code FMOD_OUTPUT_START_CALLBACK} instance from the specified function pointer. */
+    static FMOD_OUTPUT_START_CALLBACK create(long functionPointer) { return $.container(Upcalls.get(functionPointer), functionPointer); }
 
     /** Like {@link #create(long) create}, but returns {@code null} if {@code functionPointer} is {@code NULL}. */
-    public static @Nullable FMOD_OUTPUT_START_CALLBACK createSafe(long functionPointer) { return functionPointer == NULL ? null : create(functionPointer); }
+    static @Nullable FMOD_OUTPUT_START_CALLBACK createSafe(long functionPointer) { return functionPointer == NULL ? null : create(functionPointer); }
 
-    /** Creates a {@code FMOD_OUTPUT_START_CALLBACK} instance that delegates to the specified {@code FMOD_OUTPUT_START_CALLBACKI} instance. */
-    public static FMOD_OUTPUT_START_CALLBACK create(FMOD_OUTPUT_START_CALLBACKI instance) { return create(instance, instance.address()); }
+    /** Creates a {@code FMOD_OUTPUT_START_CALLBACK} instance that delegates to the specified callback. */
+    static FMOD_OUTPUT_START_CALLBACK create(FMOD_OUTPUT_START_CALLBACK instance) { return $.container(instance, instance.address()); }
 
-    private static FMOD_OUTPUT_START_CALLBACK create(FMOD_OUTPUT_START_CALLBACKI instance, long functionPointer) {
-        return instance instanceof FMOD_OUTPUT_START_CALLBACK
-            ? (FMOD_OUTPUT_START_CALLBACK)instance
-            : new FMOD_OUTPUT_START_CALLBACK(functionPointer) {
-                @Override public int invoke(long output_state) {
-                    return instance.invoke(output_state);
-                }
-            };
-    }
-
-    protected FMOD_OUTPUT_START_CALLBACK() {
-        super(DESCRIPTOR);
-    }
-
-    FMOD_OUTPUT_START_CALLBACK(long functionPointer) {
-        super(functionPointer);
-    }
+    /** {@code FMOD_RESULT (* FMOD_OUTPUT_START_CALLBACK) (struct FMOD_OUTPUT_STATE * output_state)} */
+    @FFMUnsigned @NativeType("FMOD_RESULT") int invoke(@FFMPointer @NativeType("struct FMOD_OUTPUT_STATE *") long output_state);
 
 }

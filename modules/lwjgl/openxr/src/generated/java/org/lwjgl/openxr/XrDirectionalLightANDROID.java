@@ -13,7 +13,6 @@ import org.lwjgl.*;
 import org.lwjgl.system.*;
 
 import static org.lwjgl.system.MemoryUtil.*;
-import static org.lwjgl.system.MemoryStack.*;
 
 /**
  * <pre><code>
@@ -44,7 +43,7 @@ public class XrDirectionalLightANDROID extends Struct<XrDirectionalLightANDROID>
     static {
         XrVector3f.createSafe(NULL);
 
-        Layout layout = __struct(
+        var layout = __struct(
             __member(4),
             __member(POINTER_SIZE),
             __member(4),
@@ -78,21 +77,19 @@ public class XrDirectionalLightANDROID extends Struct<XrDirectionalLightANDROID>
      * <p>The created instance holds a strong reference to the container object.</p>
      */
     public XrDirectionalLightANDROID(ByteBuffer container) {
-        super(memAddress(container), __checkContainer(container, SIZEOF));
+        __checkContainer(container, SIZEOF);
+        super(memAddress(container), container);
     }
 
     @Override
     public int sizeof() { return SIZEOF; }
 
     /** @return the value of the {@code type} field. */
-    @NativeType("XrStructureType")
-    public int type() { return ntype(address()); }
+    public @NativeType("XrStructureType") int type() { return ntype(address()); }
     /** @return the value of the {@code next} field. */
-    @NativeType("void *")
-    public long next() { return nnext(address()); }
+    public @NativeType("void *") long next() { return nnext(address()); }
     /** @return the value of the {@code state} field. */
-    @NativeType("XrLightEstimateStateANDROID")
-    public int state() { return nstate(address()); }
+    public @NativeType("XrLightEstimateStateANDROID") int state() { return nstate(address()); }
     /** @return a {@link XrVector3f} view of the {@code intensity} field. */
     public XrVector3f intensity() { return nintensity(address()); }
     /** @return a {@link XrVector3f} view of the {@code direction} field. */
@@ -128,7 +125,6 @@ public class XrDirectionalLightANDROID extends Struct<XrDirectionalLightANDROID>
         state(state);
         intensity(intensity);
         direction(direction);
-
         return this;
     }
 
@@ -158,7 +154,7 @@ public class XrDirectionalLightANDROID extends Struct<XrDirectionalLightANDROID>
 
     /** Returns a new {@code XrDirectionalLightANDROID} instance allocated with {@link BufferUtils}. */
     public static XrDirectionalLightANDROID create() {
-        ByteBuffer container = BufferUtils.createByteBuffer(SIZEOF);
+        var container = BufferUtils.createByteBuffer(SIZEOF);
         return new XrDirectionalLightANDROID(memAddress(container), container);
     }
 
@@ -196,7 +192,7 @@ public class XrDirectionalLightANDROID extends Struct<XrDirectionalLightANDROID>
      * @param capacity the buffer capacity
      */
     public static XrDirectionalLightANDROID.Buffer create(int capacity) {
-        ByteBuffer container = __create(capacity, SIZEOF);
+        var container = __create(capacity, SIZEOF);
         return new Buffer(memAddress(container), container, -1, 0, capacity, capacity);
     }
 
@@ -255,15 +251,15 @@ public class XrDirectionalLightANDROID extends Struct<XrDirectionalLightANDROID>
 
     // -----------------------------------
 
-    /** Unsafe version of {@link #type}. */
+    /** Unsafe version of {@link #type() type}. */
     public static int ntype(long struct) { return memGetInt(struct + XrDirectionalLightANDROID.TYPE); }
-    /** Unsafe version of {@link #next}. */
+    /** Unsafe version of {@link #next() next}. */
     public static long nnext(long struct) { return memGetAddress(struct + XrDirectionalLightANDROID.NEXT); }
-    /** Unsafe version of {@link #state}. */
+    /** Unsafe version of {@link #state() state}. */
     public static int nstate(long struct) { return memGetInt(struct + XrDirectionalLightANDROID.STATE); }
-    /** Unsafe version of {@link #intensity}. */
+    /** Unsafe version of {@link #intensity() intensity}. */
     public static XrVector3f nintensity(long struct) { return XrVector3f.create(struct + XrDirectionalLightANDROID.INTENSITY); }
-    /** Unsafe version of {@link #direction}. */
+    /** Unsafe version of {@link #direction() direction}. */
     public static XrVector3f ndirection(long struct) { return XrVector3f.create(struct + XrDirectionalLightANDROID.DIRECTION); }
 
     /** Unsafe version of {@link #type(int) type}. */
@@ -321,14 +317,11 @@ public class XrDirectionalLightANDROID extends Struct<XrDirectionalLightANDROID>
         }
 
         /** @return the value of the {@code type} field. */
-        @NativeType("XrStructureType")
-        public int type() { return XrDirectionalLightANDROID.ntype(address()); }
+        public @NativeType("XrStructureType") int type() { return XrDirectionalLightANDROID.ntype(address()); }
         /** @return the value of the {@code next} field. */
-        @NativeType("void *")
-        public long next() { return XrDirectionalLightANDROID.nnext(address()); }
+        public @NativeType("void *") long next() { return XrDirectionalLightANDROID.nnext(address()); }
         /** @return the value of the {@code state} field. */
-        @NativeType("XrLightEstimateStateANDROID")
-        public int state() { return XrDirectionalLightANDROID.nstate(address()); }
+        public @NativeType("XrLightEstimateStateANDROID") int state() { return XrDirectionalLightANDROID.nstate(address()); }
         /** @return a {@link XrVector3f} view of the {@code intensity} field. */
         public XrVector3f intensity() { return XrDirectionalLightANDROID.nintensity(address()); }
         /** @return a {@link XrVector3f} view of the {@code direction} field. */

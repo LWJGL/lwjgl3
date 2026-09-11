@@ -5,12 +5,23 @@
  */
 package org.lwjgl.vulkan;
 
-import org.lwjgl.system.*;
+import java.lang.foreign.*;
 
-import static org.lwjgl.system.Checks.*;
-import static org.lwjgl.system.JNI.*;
+import org.lwjgl.system.*;
+import org.lwjgl.system.ffm.*;
+
+import static org.lwjgl.system.ffm.FFM.*;
 
 public class HUAWEIClusterCullingShader {
+
+    public static final Binding $ = ffmGenerate(Binding.class, VK.LIBRARY_CONFIG);
+
+    @FFMFunctionAddress
+    @FFMPrefix("vk")
+    public interface Binding {
+        void CmdDrawClusterHUAWEI(MemorySegment __functionAddress, @FFMPointer long commandBuffer, @FFMUnsigned int groupCountX, @FFMUnsigned int groupCountY, @FFMUnsigned int groupCountZ);
+        void CmdDrawClusterIndirectHUAWEI(MemorySegment __functionAddress, @FFMPointer long commandBuffer, long buffer, long offset);
+    }
 
     public static final int VK_HUAWEI_CLUSTER_CULLING_SHADER_SPEC_VERSION = 3;
 
@@ -35,22 +46,16 @@ public class HUAWEIClusterCullingShader {
 
     /** {@code void vkCmdDrawClusterHUAWEI(VkCommandBuffer commandBuffer, uint32_t groupCountX, uint32_t groupCountY, uint32_t groupCountZ)} */
     public static void vkCmdDrawClusterHUAWEI(VkCommandBuffer commandBuffer, @NativeType("uint32_t") int groupCountX, @NativeType("uint32_t") int groupCountY, @NativeType("uint32_t") int groupCountZ) {
-        long __functionAddress = commandBuffer.getCapabilities().vkCmdDrawClusterHUAWEI;
-        if (CHECKS) {
-            check(__functionAddress);
-        }
-        callPV(commandBuffer.address(), groupCountX, groupCountY, groupCountZ, __functionAddress);
+        var __functionAddress = commandBuffer.capabilities().vkCmdDrawClusterHUAWEI;
+        $.CmdDrawClusterHUAWEI(__functionAddress, commandBuffer.address(), groupCountX, groupCountY, groupCountZ);
     }
 
     // --- [ vkCmdDrawClusterIndirectHUAWEI ] ---
 
     /** {@code void vkCmdDrawClusterIndirectHUAWEI(VkCommandBuffer commandBuffer, VkBuffer buffer, VkDeviceSize offset)} */
     public static void vkCmdDrawClusterIndirectHUAWEI(VkCommandBuffer commandBuffer, @NativeType("VkBuffer") long buffer, @NativeType("VkDeviceSize") long offset) {
-        long __functionAddress = commandBuffer.getCapabilities().vkCmdDrawClusterIndirectHUAWEI;
-        if (CHECKS) {
-            check(__functionAddress);
-        }
-        callPJJV(commandBuffer.address(), buffer, offset, __functionAddress);
+        var __functionAddress = commandBuffer.capabilities().vkCmdDrawClusterIndirectHUAWEI;
+        $.CmdDrawClusterIndirectHUAWEI(__functionAddress, commandBuffer.address(), buffer, offset);
     }
 
 }

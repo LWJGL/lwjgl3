@@ -14,8 +14,6 @@ import org.lwjgl.system.*;
 
 import static org.lwjgl.system.Checks.*;
 import static org.lwjgl.system.MemoryUtil.*;
-import static org.lwjgl.system.MemoryStack.*;
-
 import static org.lwjgl.vulkan.VK10.*;
 
 /**
@@ -46,7 +44,7 @@ public class VkPhysicalDeviceMemoryProperties extends Struct<VkPhysicalDeviceMem
         VkMemoryType.createSafe(NULL);
         VkMemoryHeap.createSafe(NULL);
 
-        Layout layout = __struct(
+        var layout = __struct(
             __member(4),
             __array(VkMemoryType.SIZEOF, VkMemoryType.ALIGNOF, VK_MAX_MEMORY_TYPES),
             __member(4),
@@ -78,26 +76,23 @@ public class VkPhysicalDeviceMemoryProperties extends Struct<VkPhysicalDeviceMem
      * <p>The created instance holds a strong reference to the container object.</p>
      */
     public VkPhysicalDeviceMemoryProperties(ByteBuffer container) {
-        super(memAddress(container), __checkContainer(container, SIZEOF));
+        __checkContainer(container, SIZEOF);
+        super(memAddress(container), container);
     }
 
     @Override
     public int sizeof() { return SIZEOF; }
 
     /** @return the value of the {@code memoryTypeCount} field. */
-    @NativeType("uint32_t")
-    public int memoryTypeCount() { return nmemoryTypeCount(address()); }
+    public @NativeType("uint32_t") int memoryTypeCount() { return nmemoryTypeCount(address()); }
     /** @return a {@link VkMemoryType}.Buffer view of the {@code memoryTypes} field. */
-    @NativeType("VkMemoryType[VK_MAX_MEMORY_TYPES]")
-    public VkMemoryType.Buffer memoryTypes() { return nmemoryTypes(address()); }
+    public @NativeType("VkMemoryType[VK_MAX_MEMORY_TYPES]") VkMemoryType.Buffer memoryTypes() { return nmemoryTypes(address()); }
     /** @return a {@link VkMemoryType} view of the struct at the specified index of the {@code memoryTypes} field. */
     public VkMemoryType memoryTypes(int index) { return nmemoryTypes(address(), index); }
     /** @return the value of the {@code memoryHeapCount} field. */
-    @NativeType("uint32_t")
-    public int memoryHeapCount() { return nmemoryHeapCount(address()); }
+    public @NativeType("uint32_t") int memoryHeapCount() { return nmemoryHeapCount(address()); }
     /** @return a {@link VkMemoryHeap}.Buffer view of the {@code memoryHeaps} field. */
-    @NativeType("VkMemoryHeap[VK_MAX_MEMORY_HEAPS]")
-    public VkMemoryHeap.Buffer memoryHeaps() { return nmemoryHeaps(address()); }
+    public @NativeType("VkMemoryHeap[VK_MAX_MEMORY_HEAPS]") VkMemoryHeap.Buffer memoryHeaps() { return nmemoryHeaps(address()); }
     /** @return a {@link VkMemoryHeap} view of the struct at the specified index of the {@code memoryHeaps} field. */
     public VkMemoryHeap memoryHeaps(int index) { return nmemoryHeaps(address(), index); }
 
@@ -115,7 +110,7 @@ public class VkPhysicalDeviceMemoryProperties extends Struct<VkPhysicalDeviceMem
 
     /** Returns a new {@code VkPhysicalDeviceMemoryProperties} instance allocated with {@link BufferUtils}. */
     public static VkPhysicalDeviceMemoryProperties create() {
-        ByteBuffer container = BufferUtils.createByteBuffer(SIZEOF);
+        var container = BufferUtils.createByteBuffer(SIZEOF);
         return new VkPhysicalDeviceMemoryProperties(memAddress(container), container);
     }
 
@@ -153,7 +148,7 @@ public class VkPhysicalDeviceMemoryProperties extends Struct<VkPhysicalDeviceMem
      * @param capacity the buffer capacity
      */
     public static VkPhysicalDeviceMemoryProperties.Buffer create(int capacity) {
-        ByteBuffer container = __create(capacity, SIZEOF);
+        var container = __create(capacity, SIZEOF);
         return new Buffer(memAddress(container), container, -1, 0, capacity, capacity);
     }
 
@@ -212,22 +207,18 @@ public class VkPhysicalDeviceMemoryProperties extends Struct<VkPhysicalDeviceMem
 
     // -----------------------------------
 
-    /** Unsafe version of {@link #memoryTypeCount}. */
+    /** Unsafe version of {@link #memoryTypeCount() memoryTypeCount}. */
     public static int nmemoryTypeCount(long struct) { return memGetInt(struct + VkPhysicalDeviceMemoryProperties.MEMORYTYPECOUNT); }
-    /** Unsafe version of {@link #memoryTypes}. */
+    /** Unsafe version of {@link #memoryTypes() memoryTypes}. */
     public static VkMemoryType.Buffer nmemoryTypes(long struct) { return VkMemoryType.create(struct + VkPhysicalDeviceMemoryProperties.MEMORYTYPES, nmemoryTypeCount(struct)); }
     /** Unsafe version of {@link #memoryTypes(int) memoryTypes}. */
-    public static VkMemoryType nmemoryTypes(long struct, int index) {
-        return VkMemoryType.create(struct + VkPhysicalDeviceMemoryProperties.MEMORYTYPES + check(index, nmemoryTypeCount(struct)) * VkMemoryType.SIZEOF);
-    }
-    /** Unsafe version of {@link #memoryHeapCount}. */
+    public static VkMemoryType nmemoryTypes(long struct, int index) { return VkMemoryType.create(struct + VkPhysicalDeviceMemoryProperties.MEMORYTYPES + check(index, nmemoryTypeCount(struct)) * VkMemoryType.SIZEOF); }
+    /** Unsafe version of {@link #memoryHeapCount() memoryHeapCount}. */
     public static int nmemoryHeapCount(long struct) { return memGetInt(struct + VkPhysicalDeviceMemoryProperties.MEMORYHEAPCOUNT); }
-    /** Unsafe version of {@link #memoryHeaps}. */
+    /** Unsafe version of {@link #memoryHeaps() memoryHeaps}. */
     public static VkMemoryHeap.Buffer nmemoryHeaps(long struct) { return VkMemoryHeap.create(struct + VkPhysicalDeviceMemoryProperties.MEMORYHEAPS, nmemoryHeapCount(struct)); }
     /** Unsafe version of {@link #memoryHeaps(int) memoryHeaps}. */
-    public static VkMemoryHeap nmemoryHeaps(long struct, int index) {
-        return VkMemoryHeap.create(struct + VkPhysicalDeviceMemoryProperties.MEMORYHEAPS + check(index, nmemoryHeapCount(struct)) * VkMemoryHeap.SIZEOF);
-    }
+    public static VkMemoryHeap nmemoryHeaps(long struct, int index) { return VkMemoryHeap.create(struct + VkPhysicalDeviceMemoryProperties.MEMORYHEAPS + check(index, nmemoryHeapCount(struct)) * VkMemoryHeap.SIZEOF); }
 
     // -----------------------------------
 
@@ -273,19 +264,15 @@ public class VkPhysicalDeviceMemoryProperties extends Struct<VkPhysicalDeviceMem
         }
 
         /** @return the value of the {@code memoryTypeCount} field. */
-        @NativeType("uint32_t")
-        public int memoryTypeCount() { return VkPhysicalDeviceMemoryProperties.nmemoryTypeCount(address()); }
+        public @NativeType("uint32_t") int memoryTypeCount() { return VkPhysicalDeviceMemoryProperties.nmemoryTypeCount(address()); }
         /** @return a {@link VkMemoryType}.Buffer view of the {@code memoryTypes} field. */
-        @NativeType("VkMemoryType[VK_MAX_MEMORY_TYPES]")
-        public VkMemoryType.Buffer memoryTypes() { return VkPhysicalDeviceMemoryProperties.nmemoryTypes(address()); }
+        public @NativeType("VkMemoryType[VK_MAX_MEMORY_TYPES]") VkMemoryType.Buffer memoryTypes() { return VkPhysicalDeviceMemoryProperties.nmemoryTypes(address()); }
         /** @return a {@link VkMemoryType} view of the struct at the specified index of the {@code memoryTypes} field. */
         public VkMemoryType memoryTypes(int index) { return VkPhysicalDeviceMemoryProperties.nmemoryTypes(address(), index); }
         /** @return the value of the {@code memoryHeapCount} field. */
-        @NativeType("uint32_t")
-        public int memoryHeapCount() { return VkPhysicalDeviceMemoryProperties.nmemoryHeapCount(address()); }
+        public @NativeType("uint32_t") int memoryHeapCount() { return VkPhysicalDeviceMemoryProperties.nmemoryHeapCount(address()); }
         /** @return a {@link VkMemoryHeap}.Buffer view of the {@code memoryHeaps} field. */
-        @NativeType("VkMemoryHeap[VK_MAX_MEMORY_HEAPS]")
-        public VkMemoryHeap.Buffer memoryHeaps() { return VkPhysicalDeviceMemoryProperties.nmemoryHeaps(address()); }
+        public @NativeType("VkMemoryHeap[VK_MAX_MEMORY_HEAPS]") VkMemoryHeap.Buffer memoryHeaps() { return VkPhysicalDeviceMemoryProperties.nmemoryHeaps(address()); }
         /** @return a {@link VkMemoryHeap} view of the struct at the specified index of the {@code memoryHeaps} field. */
         public VkMemoryHeap memoryHeaps(int index) { return VkPhysicalDeviceMemoryProperties.nmemoryHeaps(address(), index); }
 

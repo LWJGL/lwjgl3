@@ -13,7 +13,6 @@ import org.lwjgl.*;
 import org.lwjgl.system.*;
 
 import static org.lwjgl.system.MemoryUtil.*;
-import static org.lwjgl.system.MemoryStack.*;
 
 /**
  * <pre>{@code
@@ -38,7 +37,7 @@ public class VkSurfacePresentModeKHR extends Struct<VkSurfacePresentModeKHR> imp
         PRESENTMODE;
 
     static {
-        Layout layout = __struct(
+        var layout = __struct(
             __member(4),
             __member(POINTER_SIZE),
             __member(4)
@@ -68,21 +67,19 @@ public class VkSurfacePresentModeKHR extends Struct<VkSurfacePresentModeKHR> imp
      * <p>The created instance holds a strong reference to the container object.</p>
      */
     public VkSurfacePresentModeKHR(ByteBuffer container) {
-        super(memAddress(container), __checkContainer(container, SIZEOF));
+        __checkContainer(container, SIZEOF);
+        super(memAddress(container), container);
     }
 
     @Override
     public int sizeof() { return SIZEOF; }
 
     /** @return the value of the {@code sType} field. */
-    @NativeType("VkStructureType")
-    public int sType() { return nsType(address()); }
+    public @NativeType("VkStructureType") int sType() { return nsType(address()); }
     /** @return the value of the {@code pNext} field. */
-    @NativeType("void *")
-    public long pNext() { return npNext(address()); }
+    public @NativeType("void *") long pNext() { return npNext(address()); }
     /** @return the value of the {@code presentMode} field. */
-    @NativeType("VkPresentModeKHR")
-    public int presentMode() { return npresentMode(address()); }
+    public @NativeType("VkPresentModeKHR") int presentMode() { return npresentMode(address()); }
 
     /** Sets the specified value to the {@code sType} field. */
     public VkSurfacePresentModeKHR sType(@NativeType("VkStructureType") int value) { nsType(address(), value); return this; }
@@ -102,7 +99,6 @@ public class VkSurfacePresentModeKHR extends Struct<VkSurfacePresentModeKHR> imp
         sType(sType);
         pNext(pNext);
         presentMode(presentMode);
-
         return this;
     }
 
@@ -132,7 +128,7 @@ public class VkSurfacePresentModeKHR extends Struct<VkSurfacePresentModeKHR> imp
 
     /** Returns a new {@code VkSurfacePresentModeKHR} instance allocated with {@link BufferUtils}. */
     public static VkSurfacePresentModeKHR create() {
-        ByteBuffer container = BufferUtils.createByteBuffer(SIZEOF);
+        var container = BufferUtils.createByteBuffer(SIZEOF);
         return new VkSurfacePresentModeKHR(memAddress(container), container);
     }
 
@@ -170,7 +166,7 @@ public class VkSurfacePresentModeKHR extends Struct<VkSurfacePresentModeKHR> imp
      * @param capacity the buffer capacity
      */
     public static VkSurfacePresentModeKHR.Buffer create(int capacity) {
-        ByteBuffer container = __create(capacity, SIZEOF);
+        var container = __create(capacity, SIZEOF);
         return new Buffer(memAddress(container), container, -1, 0, capacity, capacity);
     }
 
@@ -229,11 +225,11 @@ public class VkSurfacePresentModeKHR extends Struct<VkSurfacePresentModeKHR> imp
 
     // -----------------------------------
 
-    /** Unsafe version of {@link #sType}. */
+    /** Unsafe version of {@link #sType() sType}. */
     public static int nsType(long struct) { return memGetInt(struct + VkSurfacePresentModeKHR.STYPE); }
-    /** Unsafe version of {@link #pNext}. */
+    /** Unsafe version of {@link #pNext() pNext}. */
     public static long npNext(long struct) { return memGetAddress(struct + VkSurfacePresentModeKHR.PNEXT); }
-    /** Unsafe version of {@link #presentMode}. */
+    /** Unsafe version of {@link #presentMode() presentMode}. */
     public static int npresentMode(long struct) { return memGetInt(struct + VkSurfacePresentModeKHR.PRESENTMODE); }
 
     /** Unsafe version of {@link #sType(int) sType}. */
@@ -287,14 +283,11 @@ public class VkSurfacePresentModeKHR extends Struct<VkSurfacePresentModeKHR> imp
         }
 
         /** @return the value of the {@code sType} field. */
-        @NativeType("VkStructureType")
-        public int sType() { return VkSurfacePresentModeKHR.nsType(address()); }
+        public @NativeType("VkStructureType") int sType() { return VkSurfacePresentModeKHR.nsType(address()); }
         /** @return the value of the {@code pNext} field. */
-        @NativeType("void *")
-        public long pNext() { return VkSurfacePresentModeKHR.npNext(address()); }
+        public @NativeType("void *") long pNext() { return VkSurfacePresentModeKHR.npNext(address()); }
         /** @return the value of the {@code presentMode} field. */
-        @NativeType("VkPresentModeKHR")
-        public int presentMode() { return VkSurfacePresentModeKHR.npresentMode(address()); }
+        public @NativeType("VkPresentModeKHR") int presentMode() { return VkSurfacePresentModeKHR.npresentMode(address()); }
 
         /** Sets the specified value to the {@code sType} field. */
         public VkSurfacePresentModeKHR.Buffer sType(@NativeType("VkStructureType") int value) { VkSurfacePresentModeKHR.nsType(address(), value); return this; }

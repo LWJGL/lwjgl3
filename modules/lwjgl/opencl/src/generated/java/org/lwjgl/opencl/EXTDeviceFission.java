@@ -7,17 +7,28 @@ package org.lwjgl.opencl;
 
 import org.jspecify.annotations.*;
 
+import java.lang.foreign.*;
 import java.nio.*;
 
 import org.lwjgl.*;
-
 import org.lwjgl.system.*;
+import org.lwjgl.system.ffm.*;
 
 import static org.lwjgl.system.Checks.*;
-import static org.lwjgl.system.JNI.*;
 import static org.lwjgl.system.MemoryUtil.*;
+import static org.lwjgl.system.ffm.FFM.*;
 
 public class EXTDeviceFission {
+
+    public static final Binding $ = ffmGenerate(Binding.class, CL.LIBRARY_CONFIG);
+
+    @FFMFunctionAddress
+    @FFMPrefix("cl")
+    public interface Binding {
+        int ReleaseDeviceEXT(MemorySegment __functionAddress, @FFMPointer long device);
+        int RetainDeviceEXT(MemorySegment __functionAddress, @FFMPointer long device);
+        int CreateSubDevicesEXT(MemorySegment __functionAddress, @FFMPointer long in_device, @FFMPointer long properties, @FFMUnsigned int num_entries, @FFMNullable @FFMPointer long out_devices, @FFMNullable @FFMPointer long num_devices);
+    }
 
     public static final int
         CL_DEVICE_PARTITION_FAILED_EXT = -1057,
@@ -57,62 +68,34 @@ public class EXTDeviceFission {
     // --- [ clReleaseDeviceEXT ] ---
 
     /** {@code cl_int clReleaseDeviceEXT(cl_device_id device)} */
-    @NativeType("cl_int")
-    public static int clReleaseDeviceEXT(@NativeType("cl_device_id") long device) {
-        long __functionAddress = CL.getICD().clReleaseDeviceEXT;
-        if (CHECKS) {
-            check(__functionAddress);
-            check(device);
-        }
-        return callPI(device, __functionAddress);
+    public static @NativeType("cl_int") int clReleaseDeviceEXT(@NativeType("cl_device_id") long device) {
+        var __functionAddress = CL.getICD().clReleaseDeviceEXT;
+        return $.ReleaseDeviceEXT(__functionAddress, device);
     }
 
     // --- [ clRetainDeviceEXT ] ---
 
     /** {@code cl_int clRetainDeviceEXT(cl_device_id device)} */
-    @NativeType("cl_int")
-    public static int clRetainDeviceEXT(@NativeType("cl_device_id") long device) {
-        long __functionAddress = CL.getICD().clRetainDeviceEXT;
-        if (CHECKS) {
-            check(__functionAddress);
-            check(device);
-        }
-        return callPI(device, __functionAddress);
+    public static @NativeType("cl_int") int clRetainDeviceEXT(@NativeType("cl_device_id") long device) {
+        var __functionAddress = CL.getICD().clRetainDeviceEXT;
+        return $.RetainDeviceEXT(__functionAddress, device);
     }
 
     // --- [ clCreateSubDevicesEXT ] ---
 
     /** {@code cl_int clCreateSubDevicesEXT(cl_device_id in_device, cl_device_partition_property_ext const * properties, cl_uint num_entries, cl_device_id * out_devices, cl_uint * num_devices)} */
     public static int nclCreateSubDevicesEXT(long in_device, long properties, int num_entries, long out_devices, long num_devices) {
-        long __functionAddress = CL.getICD().clCreateSubDevicesEXT;
-        if (CHECKS) {
-            check(__functionAddress);
-            check(in_device);
-        }
-        return callPPPPI(in_device, properties, num_entries, out_devices, num_devices, __functionAddress);
+        var __functionAddress = CL.getICD().clCreateSubDevicesEXT;
+        return $.CreateSubDevicesEXT(__functionAddress, in_device, properties, num_entries, out_devices, num_devices);
     }
 
     /** {@code cl_int clCreateSubDevicesEXT(cl_device_id in_device, cl_device_partition_property_ext const * properties, cl_uint num_entries, cl_device_id * out_devices, cl_uint * num_devices)} */
-    @NativeType("cl_int")
-    public static int clCreateSubDevicesEXT(@NativeType("cl_device_id") long in_device, @NativeType("cl_device_partition_property_ext const *") LongBuffer properties, @NativeType("cl_device_id *") @Nullable PointerBuffer out_devices, @NativeType("cl_uint *") @Nullable IntBuffer num_devices) {
+    public static @NativeType("cl_int") int clCreateSubDevicesEXT(@NativeType("cl_device_id") long in_device, @NativeType("cl_device_partition_property_ext const *") LongBuffer properties, @Nullable @NativeType("cl_device_id *") PointerBuffer out_devices, @Nullable @NativeType("cl_uint *") IntBuffer num_devices) {
         if (CHECKS) {
             checkNT(properties);
             checkSafe(num_devices, 1);
         }
         return nclCreateSubDevicesEXT(in_device, memAddress(properties), remainingSafe(out_devices), memAddressSafe(out_devices), memAddressSafe(num_devices));
-    }
-
-    /** {@code cl_int clCreateSubDevicesEXT(cl_device_id in_device, cl_device_partition_property_ext const * properties, cl_uint num_entries, cl_device_id * out_devices, cl_uint * num_devices)} */
-    @NativeType("cl_int")
-    public static int clCreateSubDevicesEXT(@NativeType("cl_device_id") long in_device, @NativeType("cl_device_partition_property_ext const *") long[] properties, @NativeType("cl_device_id *") @Nullable PointerBuffer out_devices, @NativeType("cl_uint *") int @Nullable [] num_devices) {
-        long __functionAddress = CL.getICD().clCreateSubDevicesEXT;
-        if (CHECKS) {
-            check(__functionAddress);
-            check(in_device);
-            checkNT(properties);
-            checkSafe(num_devices, 1);
-        }
-        return callPPPPI(in_device, properties, remainingSafe(out_devices), memAddressSafe(out_devices), num_devices, __functionAddress);
     }
 
 }

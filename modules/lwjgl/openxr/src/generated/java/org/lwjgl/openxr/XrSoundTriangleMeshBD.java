@@ -14,7 +14,6 @@ import org.lwjgl.system.*;
 
 import static org.lwjgl.system.Checks.*;
 import static org.lwjgl.system.MemoryUtil.*;
-import static org.lwjgl.system.MemoryStack.*;
 
 /**
  * <pre><code>
@@ -45,7 +44,7 @@ public class XrSoundTriangleMeshBD extends Struct<XrSoundTriangleMeshBD> impleme
         INDICES;
 
     static {
-        Layout layout = __struct(
+        var layout = __struct(
             __member(4),
             __member(POINTER_SIZE),
             __member(4),
@@ -81,30 +80,25 @@ public class XrSoundTriangleMeshBD extends Struct<XrSoundTriangleMeshBD> impleme
      * <p>The created instance holds a strong reference to the container object.</p>
      */
     public XrSoundTriangleMeshBD(ByteBuffer container) {
-        super(memAddress(container), __checkContainer(container, SIZEOF));
+        __checkContainer(container, SIZEOF);
+        super(memAddress(container), container);
     }
 
     @Override
     public int sizeof() { return SIZEOF; }
 
     /** @return the value of the {@code type} field. */
-    @NativeType("XrStructureType")
-    public int type() { return ntype(address()); }
+    public @NativeType("XrStructureType") int type() { return ntype(address()); }
     /** @return the value of the {@code next} field. */
-    @NativeType("void const *")
-    public long next() { return nnext(address()); }
+    public @NativeType("void const *") long next() { return nnext(address()); }
     /** @return the value of the {@code vertexCount} field. */
-    @NativeType("uint32_t")
-    public int vertexCount() { return nvertexCount(address()); }
+    public @NativeType("uint32_t") int vertexCount() { return nvertexCount(address()); }
     /** @return a {@link XrVector3f.Buffer} view of the struct array pointed to by the {@code vertices} field. */
-    @NativeType("XrVector3f *")
-    public XrVector3f.Buffer vertices() { return nvertices(address()); }
+    public @NativeType("XrVector3f *") XrVector3f.Buffer vertices() { return nvertices(address()); }
     /** @return the value of the {@code indexCount} field. */
-    @NativeType("uint32_t")
-    public int indexCount() { return nindexCount(address()); }
+    public @NativeType("uint32_t") int indexCount() { return nindexCount(address()); }
     /** @return a {@link IntBuffer} view of the data pointed to by the {@code indices} field. */
-    @NativeType("uint32_t *")
-    public IntBuffer indices() { return nindices(address()); }
+    public @NativeType("uint32_t *") IntBuffer indices() { return nindices(address()); }
 
     /** Sets the specified value to the {@code type} field. */
     public XrSoundTriangleMeshBD type(@NativeType("XrStructureType") int value) { ntype(address(), value); return this; }
@@ -128,7 +122,6 @@ public class XrSoundTriangleMeshBD extends Struct<XrSoundTriangleMeshBD> impleme
         next(next);
         vertices(vertices);
         indices(indices);
-
         return this;
     }
 
@@ -158,7 +151,7 @@ public class XrSoundTriangleMeshBD extends Struct<XrSoundTriangleMeshBD> impleme
 
     /** Returns a new {@code XrSoundTriangleMeshBD} instance allocated with {@link BufferUtils}. */
     public static XrSoundTriangleMeshBD create() {
-        ByteBuffer container = BufferUtils.createByteBuffer(SIZEOF);
+        var container = BufferUtils.createByteBuffer(SIZEOF);
         return new XrSoundTriangleMeshBD(memAddress(container), container);
     }
 
@@ -196,7 +189,7 @@ public class XrSoundTriangleMeshBD extends Struct<XrSoundTriangleMeshBD> impleme
      * @param capacity the buffer capacity
      */
     public static XrSoundTriangleMeshBD.Buffer create(int capacity) {
-        ByteBuffer container = __create(capacity, SIZEOF);
+        var container = __create(capacity, SIZEOF);
         return new Buffer(memAddress(container), container, -1, 0, capacity, capacity);
     }
 
@@ -255,15 +248,15 @@ public class XrSoundTriangleMeshBD extends Struct<XrSoundTriangleMeshBD> impleme
 
     // -----------------------------------
 
-    /** Unsafe version of {@link #type}. */
+    /** Unsafe version of {@link #type() type}. */
     public static int ntype(long struct) { return memGetInt(struct + XrSoundTriangleMeshBD.TYPE); }
-    /** Unsafe version of {@link #next}. */
+    /** Unsafe version of {@link #next() next}. */
     public static long nnext(long struct) { return memGetAddress(struct + XrSoundTriangleMeshBD.NEXT); }
-    /** Unsafe version of {@link #vertexCount}. */
+    /** Unsafe version of {@link #vertexCount() vertexCount}. */
     public static int nvertexCount(long struct) { return memGetInt(struct + XrSoundTriangleMeshBD.VERTEXCOUNT); }
-    /** Unsafe version of {@link #vertices}. */
+    /** Unsafe version of {@link #vertices() vertices}. */
     public static XrVector3f.Buffer nvertices(long struct) { return XrVector3f.create(memGetAddress(struct + XrSoundTriangleMeshBD.VERTICES), nvertexCount(struct)); }
-    /** Unsafe version of {@link #indexCount}. */
+    /** Unsafe version of {@link #indexCount() indexCount}. */
     public static int nindexCount(long struct) { return memGetInt(struct + XrSoundTriangleMeshBD.INDEXCOUNT); }
     /** Unsafe version of {@link #indices() indices}. */
     public static IntBuffer nindices(long struct) { return memIntBuffer(memGetAddress(struct + XrSoundTriangleMeshBD.INDICES), nindexCount(struct)); }
@@ -275,11 +268,17 @@ public class XrSoundTriangleMeshBD extends Struct<XrSoundTriangleMeshBD> impleme
     /** Sets the specified value to the {@code vertexCount} field of the specified {@code struct}. */
     public static void nvertexCount(long struct, int value) { memPutInt(struct + XrSoundTriangleMeshBD.VERTEXCOUNT, value); }
     /** Unsafe version of {@link #vertices(XrVector3f.Buffer) vertices}. */
-    public static void nvertices(long struct, XrVector3f.Buffer value) { memPutAddress(struct + XrSoundTriangleMeshBD.VERTICES, value.address()); nvertexCount(struct, value.remaining()); }
+    public static void nvertices(long struct, XrVector3f.Buffer value) {
+        memPutAddress(struct + XrSoundTriangleMeshBD.VERTICES, value.address());
+        nvertexCount(struct, value.remaining());
+    }
     /** Sets the specified value to the {@code indexCount} field of the specified {@code struct}. */
     public static void nindexCount(long struct, int value) { memPutInt(struct + XrSoundTriangleMeshBD.INDEXCOUNT, value); }
     /** Unsafe version of {@link #indices(IntBuffer) indices}. */
-    public static void nindices(long struct, IntBuffer value) { memPutAddress(struct + XrSoundTriangleMeshBD.INDICES, memAddress(value)); nindexCount(struct, value.remaining()); }
+    public static void nindices(long struct, IntBuffer value) {
+        memPutAddress(struct + XrSoundTriangleMeshBD.INDICES, memAddress(value));
+        nindexCount(struct, value.remaining());
+    }
 
     /**
      * Validates pointer members that should not be {@code NULL}.
@@ -335,23 +334,17 @@ public class XrSoundTriangleMeshBD extends Struct<XrSoundTriangleMeshBD> impleme
         }
 
         /** @return the value of the {@code type} field. */
-        @NativeType("XrStructureType")
-        public int type() { return XrSoundTriangleMeshBD.ntype(address()); }
+        public @NativeType("XrStructureType") int type() { return XrSoundTriangleMeshBD.ntype(address()); }
         /** @return the value of the {@code next} field. */
-        @NativeType("void const *")
-        public long next() { return XrSoundTriangleMeshBD.nnext(address()); }
+        public @NativeType("void const *") long next() { return XrSoundTriangleMeshBD.nnext(address()); }
         /** @return the value of the {@code vertexCount} field. */
-        @NativeType("uint32_t")
-        public int vertexCount() { return XrSoundTriangleMeshBD.nvertexCount(address()); }
+        public @NativeType("uint32_t") int vertexCount() { return XrSoundTriangleMeshBD.nvertexCount(address()); }
         /** @return a {@link XrVector3f.Buffer} view of the struct array pointed to by the {@code vertices} field. */
-        @NativeType("XrVector3f *")
-        public XrVector3f.Buffer vertices() { return XrSoundTriangleMeshBD.nvertices(address()); }
+        public @NativeType("XrVector3f *") XrVector3f.Buffer vertices() { return XrSoundTriangleMeshBD.nvertices(address()); }
         /** @return the value of the {@code indexCount} field. */
-        @NativeType("uint32_t")
-        public int indexCount() { return XrSoundTriangleMeshBD.nindexCount(address()); }
+        public @NativeType("uint32_t") int indexCount() { return XrSoundTriangleMeshBD.nindexCount(address()); }
         /** @return a {@link IntBuffer} view of the data pointed to by the {@code indices} field. */
-        @NativeType("uint32_t *")
-        public IntBuffer indices() { return XrSoundTriangleMeshBD.nindices(address()); }
+        public @NativeType("uint32_t *") IntBuffer indices() { return XrSoundTriangleMeshBD.nindices(address()); }
 
         /** Sets the specified value to the {@code type} field. */
         public XrSoundTriangleMeshBD.Buffer type(@NativeType("XrStructureType") int value) { XrSoundTriangleMeshBD.ntype(address(), value); return this; }

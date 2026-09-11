@@ -5,12 +5,22 @@
  */
 package org.lwjgl.vulkan;
 
-import org.lwjgl.system.*;
+import java.lang.foreign.*;
 
-import static org.lwjgl.system.Checks.*;
-import static org.lwjgl.system.JNI.*;
+import org.lwjgl.system.*;
+import org.lwjgl.system.ffm.*;
+
+import static org.lwjgl.system.ffm.FFM.*;
 
 public class KHRLineRasterization {
+
+    public static final Binding $ = ffmGenerate(Binding.class, VK.LIBRARY_CONFIG);
+
+    @FFMFunctionAddress
+    @FFMPrefix("vk")
+    public interface Binding {
+        void CmdSetLineStippleKHR(MemorySegment __functionAddress, @FFMPointer long commandBuffer, @FFMUnsigned int lineStippleFactor, @FFMUnsigned short lineStipplePattern);
+    }
 
     public static final int VK_KHR_LINE_RASTERIZATION_SPEC_VERSION = 1;
 
@@ -37,11 +47,8 @@ public class KHRLineRasterization {
 
     /** {@code void vkCmdSetLineStippleKHR(VkCommandBuffer commandBuffer, uint32_t lineStippleFactor, uint16_t lineStipplePattern)} */
     public static void vkCmdSetLineStippleKHR(VkCommandBuffer commandBuffer, @NativeType("uint32_t") int lineStippleFactor, @NativeType("uint16_t") short lineStipplePattern) {
-        long __functionAddress = commandBuffer.getCapabilities().vkCmdSetLineStippleKHR;
-        if (CHECKS) {
-            check(__functionAddress);
-        }
-        callPCV(commandBuffer.address(), lineStippleFactor, lineStipplePattern, __functionAddress);
+        var __functionAddress = commandBuffer.capabilities().vkCmdSetLineStippleKHR;
+        $.CmdSetLineStippleKHR(__functionAddress, commandBuffer.address(), lineStippleFactor, lineStipplePattern);
     }
 
 }

@@ -14,7 +14,6 @@ import org.lwjgl.system.*;
 
 import static org.lwjgl.system.Checks.*;
 import static org.lwjgl.system.MemoryUtil.*;
-import static org.lwjgl.system.MemoryStack.*;
 
 /**
  * <pre><code>
@@ -39,7 +38,7 @@ public class VkPipelineBinaryKeysAndDataKHR extends Struct<VkPipelineBinaryKeysA
         PPIPELINEBINARYDATA;
 
     static {
-        Layout layout = __struct(
+        var layout = __struct(
             __member(4),
             __member(POINTER_SIZE),
             __member(POINTER_SIZE)
@@ -69,21 +68,19 @@ public class VkPipelineBinaryKeysAndDataKHR extends Struct<VkPipelineBinaryKeysA
      * <p>The created instance holds a strong reference to the container object.</p>
      */
     public VkPipelineBinaryKeysAndDataKHR(ByteBuffer container) {
-        super(memAddress(container), __checkContainer(container, SIZEOF));
+        __checkContainer(container, SIZEOF);
+        super(memAddress(container), container);
     }
 
     @Override
     public int sizeof() { return SIZEOF; }
 
     /** @return the value of the {@code binaryCount} field. */
-    @NativeType("uint32_t")
-    public int binaryCount() { return nbinaryCount(address()); }
+    public @NativeType("uint32_t") int binaryCount() { return nbinaryCount(address()); }
     /** @return a {@link VkPipelineBinaryKeyKHR.Buffer} view of the struct array pointed to by the {@code pPipelineBinaryKeys} field. */
-    @NativeType("VkPipelineBinaryKeyKHR const *")
-    public VkPipelineBinaryKeyKHR.Buffer pPipelineBinaryKeys() { return npPipelineBinaryKeys(address()); }
+    public @NativeType("VkPipelineBinaryKeyKHR const *") VkPipelineBinaryKeyKHR.Buffer pPipelineBinaryKeys() { return npPipelineBinaryKeys(address()); }
     /** @return a {@link VkPipelineBinaryDataKHR.Buffer} view of the struct array pointed to by the {@code pPipelineBinaryData} field. */
-    @NativeType("VkPipelineBinaryDataKHR const *")
-    public VkPipelineBinaryDataKHR.Buffer pPipelineBinaryData() { return npPipelineBinaryData(address()); }
+    public @NativeType("VkPipelineBinaryDataKHR const *") VkPipelineBinaryDataKHR.Buffer pPipelineBinaryData() { return npPipelineBinaryData(address()); }
 
     /** Sets the specified value to the {@code binaryCount} field. */
     public VkPipelineBinaryKeysAndDataKHR binaryCount(@NativeType("uint32_t") int value) { nbinaryCount(address(), value); return this; }
@@ -101,7 +98,6 @@ public class VkPipelineBinaryKeysAndDataKHR extends Struct<VkPipelineBinaryKeysA
         binaryCount(binaryCount);
         pPipelineBinaryKeys(pPipelineBinaryKeys);
         pPipelineBinaryData(pPipelineBinaryData);
-
         return this;
     }
 
@@ -131,7 +127,7 @@ public class VkPipelineBinaryKeysAndDataKHR extends Struct<VkPipelineBinaryKeysA
 
     /** Returns a new {@code VkPipelineBinaryKeysAndDataKHR} instance allocated with {@link BufferUtils}. */
     public static VkPipelineBinaryKeysAndDataKHR create() {
-        ByteBuffer container = BufferUtils.createByteBuffer(SIZEOF);
+        var container = BufferUtils.createByteBuffer(SIZEOF);
         return new VkPipelineBinaryKeysAndDataKHR(memAddress(container), container);
     }
 
@@ -169,7 +165,7 @@ public class VkPipelineBinaryKeysAndDataKHR extends Struct<VkPipelineBinaryKeysA
      * @param capacity the buffer capacity
      */
     public static VkPipelineBinaryKeysAndDataKHR.Buffer create(int capacity) {
-        ByteBuffer container = __create(capacity, SIZEOF);
+        var container = __create(capacity, SIZEOF);
         return new Buffer(memAddress(container), container, -1, 0, capacity, capacity);
     }
 
@@ -228,11 +224,11 @@ public class VkPipelineBinaryKeysAndDataKHR extends Struct<VkPipelineBinaryKeysA
 
     // -----------------------------------
 
-    /** Unsafe version of {@link #binaryCount}. */
+    /** Unsafe version of {@link #binaryCount() binaryCount}. */
     public static int nbinaryCount(long struct) { return memGetInt(struct + VkPipelineBinaryKeysAndDataKHR.BINARYCOUNT); }
-    /** Unsafe version of {@link #pPipelineBinaryKeys}. */
+    /** Unsafe version of {@link #pPipelineBinaryKeys() pPipelineBinaryKeys}. */
     public static VkPipelineBinaryKeyKHR.Buffer npPipelineBinaryKeys(long struct) { return VkPipelineBinaryKeyKHR.create(memGetAddress(struct + VkPipelineBinaryKeysAndDataKHR.PPIPELINEBINARYKEYS), nbinaryCount(struct)); }
-    /** Unsafe version of {@link #pPipelineBinaryData}. */
+    /** Unsafe version of {@link #pPipelineBinaryData() pPipelineBinaryData}. */
     public static VkPipelineBinaryDataKHR.Buffer npPipelineBinaryData(long struct) { return VkPipelineBinaryDataKHR.create(memGetAddress(struct + VkPipelineBinaryKeysAndDataKHR.PPIPELINEBINARYDATA), nbinaryCount(struct)); }
 
     /** Sets the specified value to the {@code binaryCount} field of the specified {@code struct}. */
@@ -250,7 +246,7 @@ public class VkPipelineBinaryKeysAndDataKHR extends Struct<VkPipelineBinaryKeysA
     public static void validate(long struct) {
         int binaryCount = nbinaryCount(struct);
         check(memGetAddress(struct + VkPipelineBinaryKeysAndDataKHR.PPIPELINEBINARYKEYS));
-        long pPipelineBinaryData = memGetAddress(struct + VkPipelineBinaryKeysAndDataKHR.PPIPELINEBINARYDATA);
+        var pPipelineBinaryData = memGetAddress(struct + VkPipelineBinaryKeysAndDataKHR.PPIPELINEBINARYDATA);
         check(pPipelineBinaryData);
         validate(pPipelineBinaryData, binaryCount, VkPipelineBinaryDataKHR.SIZEOF, VkPipelineBinaryDataKHR::validate);
     }
@@ -299,14 +295,11 @@ public class VkPipelineBinaryKeysAndDataKHR extends Struct<VkPipelineBinaryKeysA
         }
 
         /** @return the value of the {@code binaryCount} field. */
-        @NativeType("uint32_t")
-        public int binaryCount() { return VkPipelineBinaryKeysAndDataKHR.nbinaryCount(address()); }
+        public @NativeType("uint32_t") int binaryCount() { return VkPipelineBinaryKeysAndDataKHR.nbinaryCount(address()); }
         /** @return a {@link VkPipelineBinaryKeyKHR.Buffer} view of the struct array pointed to by the {@code pPipelineBinaryKeys} field. */
-        @NativeType("VkPipelineBinaryKeyKHR const *")
-        public VkPipelineBinaryKeyKHR.Buffer pPipelineBinaryKeys() { return VkPipelineBinaryKeysAndDataKHR.npPipelineBinaryKeys(address()); }
+        public @NativeType("VkPipelineBinaryKeyKHR const *") VkPipelineBinaryKeyKHR.Buffer pPipelineBinaryKeys() { return VkPipelineBinaryKeysAndDataKHR.npPipelineBinaryKeys(address()); }
         /** @return a {@link VkPipelineBinaryDataKHR.Buffer} view of the struct array pointed to by the {@code pPipelineBinaryData} field. */
-        @NativeType("VkPipelineBinaryDataKHR const *")
-        public VkPipelineBinaryDataKHR.Buffer pPipelineBinaryData() { return VkPipelineBinaryKeysAndDataKHR.npPipelineBinaryData(address()); }
+        public @NativeType("VkPipelineBinaryDataKHR const *") VkPipelineBinaryDataKHR.Buffer pPipelineBinaryData() { return VkPipelineBinaryKeysAndDataKHR.npPipelineBinaryData(address()); }
 
         /** Sets the specified value to the {@code binaryCount} field. */
         public VkPipelineBinaryKeysAndDataKHR.Buffer binaryCount(@NativeType("uint32_t") int value) { VkPipelineBinaryKeysAndDataKHR.nbinaryCount(address(), value); return this; }

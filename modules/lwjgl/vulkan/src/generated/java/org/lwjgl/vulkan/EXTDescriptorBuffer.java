@@ -5,15 +5,35 @@
  */
 package org.lwjgl.vulkan;
 
+import java.lang.foreign.*;
 import java.nio.*;
 
 import org.lwjgl.system.*;
+import org.lwjgl.system.ffm.*;
 
 import static org.lwjgl.system.Checks.*;
-import static org.lwjgl.system.JNI.*;
 import static org.lwjgl.system.MemoryUtil.*;
+import static org.lwjgl.system.ffm.FFM.*;
 
 public class EXTDescriptorBuffer {
+
+    public static final Binding $ = ffmGenerate(Binding.class, VK.LIBRARY_CONFIG);
+
+    @FFMFunctionAddress
+    @FFMPrefix("vk")
+    public interface Binding {
+        void GetDescriptorSetLayoutSizeEXT(MemorySegment __functionAddress, @FFMPointer long device, long layout, @FFMPointer long pLayoutSizeInBytes);
+        void GetDescriptorSetLayoutBindingOffsetEXT(MemorySegment __functionAddress, @FFMPointer long device, long layout, @FFMUnsigned int binding, @FFMPointer long pOffset);
+        void GetDescriptorEXT(MemorySegment __functionAddress, @FFMPointer long device, @FFMPointer long pDescriptorInfo, long dataSize, @FFMPointer long pDescriptor);
+        void CmdBindDescriptorBuffersEXT(MemorySegment __functionAddress, @FFMPointer long commandBuffer, @FFMUnsigned int bufferCount, @FFMPointer long pBindingInfos);
+        void CmdSetDescriptorBufferOffsetsEXT(MemorySegment __functionAddress, @FFMPointer long commandBuffer, @FFMUnsigned int pipelineBindPoint, long layout, @FFMUnsigned int firstSet, @FFMUnsigned int setCount, @FFMPointer long pBufferIndices, @FFMPointer long pOffsets);
+        void CmdBindDescriptorBufferEmbeddedSamplersEXT(MemorySegment __functionAddress, @FFMPointer long commandBuffer, @FFMUnsigned int pipelineBindPoint, long layout, @FFMUnsigned int set);
+        int GetBufferOpaqueCaptureDescriptorDataEXT(MemorySegment __functionAddress, @FFMPointer long device, @FFMPointer long pInfo, @FFMPointer long pData);
+        int GetImageOpaqueCaptureDescriptorDataEXT(MemorySegment __functionAddress, @FFMPointer long device, @FFMPointer long pInfo, @FFMPointer long pData);
+        int GetImageViewOpaqueCaptureDescriptorDataEXT(MemorySegment __functionAddress, @FFMPointer long device, @FFMPointer long pInfo, @FFMPointer long pData);
+        int GetSamplerOpaqueCaptureDescriptorDataEXT(MemorySegment __functionAddress, @FFMPointer long device, @FFMPointer long pInfo, @FFMPointer long pData);
+        int GetAccelerationStructureOpaqueCaptureDescriptorDataEXT(MemorySegment __functionAddress, @FFMPointer long device, @FFMPointer long pInfo, @FFMPointer long pData);
+    }
 
     public static final int VK_EXT_DESCRIPTOR_BUFFER_SPEC_VERSION = 1;
 
@@ -65,11 +85,8 @@ public class EXTDescriptorBuffer {
 
     /** {@code void vkGetDescriptorSetLayoutSizeEXT(VkDevice device, VkDescriptorSetLayout layout, VkDeviceSize * pLayoutSizeInBytes)} */
     public static void nvkGetDescriptorSetLayoutSizeEXT(VkDevice device, long layout, long pLayoutSizeInBytes) {
-        long __functionAddress = device.getCapabilities().vkGetDescriptorSetLayoutSizeEXT;
-        if (CHECKS) {
-            check(__functionAddress);
-        }
-        callPJPV(device.address(), layout, pLayoutSizeInBytes, __functionAddress);
+        var __functionAddress = device.capabilities().vkGetDescriptorSetLayoutSizeEXT;
+        $.GetDescriptorSetLayoutSizeEXT(__functionAddress, device.address(), layout, pLayoutSizeInBytes);
     }
 
     /** {@code void vkGetDescriptorSetLayoutSizeEXT(VkDevice device, VkDescriptorSetLayout layout, VkDeviceSize * pLayoutSizeInBytes)} */
@@ -84,11 +101,8 @@ public class EXTDescriptorBuffer {
 
     /** {@code void vkGetDescriptorSetLayoutBindingOffsetEXT(VkDevice device, VkDescriptorSetLayout layout, uint32_t binding, VkDeviceSize * pOffset)} */
     public static void nvkGetDescriptorSetLayoutBindingOffsetEXT(VkDevice device, long layout, int binding, long pOffset) {
-        long __functionAddress = device.getCapabilities().vkGetDescriptorSetLayoutBindingOffsetEXT;
-        if (CHECKS) {
-            check(__functionAddress);
-        }
-        callPJPV(device.address(), layout, binding, pOffset, __functionAddress);
+        var __functionAddress = device.capabilities().vkGetDescriptorSetLayoutBindingOffsetEXT;
+        $.GetDescriptorSetLayoutBindingOffsetEXT(__functionAddress, device.address(), layout, binding, pOffset);
     }
 
     /** {@code void vkGetDescriptorSetLayoutBindingOffsetEXT(VkDevice device, VkDescriptorSetLayout layout, uint32_t binding, VkDeviceSize * pOffset)} */
@@ -103,11 +117,8 @@ public class EXTDescriptorBuffer {
 
     /** {@code void vkGetDescriptorEXT(VkDevice device, VkDescriptorGetInfoEXT const * pDescriptorInfo, size_t dataSize, void * pDescriptor)} */
     public static void nvkGetDescriptorEXT(VkDevice device, long pDescriptorInfo, long dataSize, long pDescriptor) {
-        long __functionAddress = device.getCapabilities().vkGetDescriptorEXT;
-        if (CHECKS) {
-            check(__functionAddress);
-        }
-        callPPPPV(device.address(), pDescriptorInfo, dataSize, pDescriptor, __functionAddress);
+        var __functionAddress = device.capabilities().vkGetDescriptorEXT;
+        $.GetDescriptorEXT(__functionAddress, device.address(), pDescriptorInfo, dataSize, pDescriptor);
     }
 
     /** {@code void vkGetDescriptorEXT(VkDevice device, VkDescriptorGetInfoEXT const * pDescriptorInfo, size_t dataSize, void * pDescriptor)} */
@@ -119,11 +130,8 @@ public class EXTDescriptorBuffer {
 
     /** {@code void vkCmdBindDescriptorBuffersEXT(VkCommandBuffer commandBuffer, uint32_t bufferCount, VkDescriptorBufferBindingInfoEXT const * pBindingInfos)} */
     public static void nvkCmdBindDescriptorBuffersEXT(VkCommandBuffer commandBuffer, int bufferCount, long pBindingInfos) {
-        long __functionAddress = commandBuffer.getCapabilities().vkCmdBindDescriptorBuffersEXT;
-        if (CHECKS) {
-            check(__functionAddress);
-        }
-        callPPV(commandBuffer.address(), bufferCount, pBindingInfos, __functionAddress);
+        var __functionAddress = commandBuffer.capabilities().vkCmdBindDescriptorBuffersEXT;
+        $.CmdBindDescriptorBuffersEXT(__functionAddress, commandBuffer.address(), bufferCount, pBindingInfos);
     }
 
     /** {@code void vkCmdBindDescriptorBuffersEXT(VkCommandBuffer commandBuffer, uint32_t bufferCount, VkDescriptorBufferBindingInfoEXT const * pBindingInfos)} */
@@ -135,11 +143,8 @@ public class EXTDescriptorBuffer {
 
     /** {@code void vkCmdSetDescriptorBufferOffsetsEXT(VkCommandBuffer commandBuffer, VkPipelineBindPoint pipelineBindPoint, VkPipelineLayout layout, uint32_t firstSet, uint32_t setCount, uint32_t const * pBufferIndices, VkDeviceSize const * pOffsets)} */
     public static void nvkCmdSetDescriptorBufferOffsetsEXT(VkCommandBuffer commandBuffer, int pipelineBindPoint, long layout, int firstSet, int setCount, long pBufferIndices, long pOffsets) {
-        long __functionAddress = commandBuffer.getCapabilities().vkCmdSetDescriptorBufferOffsetsEXT;
-        if (CHECKS) {
-            check(__functionAddress);
-        }
-        callPJPPV(commandBuffer.address(), pipelineBindPoint, layout, firstSet, setCount, pBufferIndices, pOffsets, __functionAddress);
+        var __functionAddress = commandBuffer.capabilities().vkCmdSetDescriptorBufferOffsetsEXT;
+        $.CmdSetDescriptorBufferOffsetsEXT(__functionAddress, commandBuffer.address(), pipelineBindPoint, layout, firstSet, setCount, pBufferIndices, pOffsets);
     }
 
     /** {@code void vkCmdSetDescriptorBufferOffsetsEXT(VkCommandBuffer commandBuffer, VkPipelineBindPoint pipelineBindPoint, VkPipelineLayout layout, uint32_t firstSet, uint32_t setCount, uint32_t const * pBufferIndices, VkDeviceSize const * pOffsets)} */
@@ -154,27 +159,20 @@ public class EXTDescriptorBuffer {
 
     /** {@code void vkCmdBindDescriptorBufferEmbeddedSamplersEXT(VkCommandBuffer commandBuffer, VkPipelineBindPoint pipelineBindPoint, VkPipelineLayout layout, uint32_t set)} */
     public static void vkCmdBindDescriptorBufferEmbeddedSamplersEXT(VkCommandBuffer commandBuffer, @NativeType("VkPipelineBindPoint") int pipelineBindPoint, @NativeType("VkPipelineLayout") long layout, @NativeType("uint32_t") int set) {
-        long __functionAddress = commandBuffer.getCapabilities().vkCmdBindDescriptorBufferEmbeddedSamplersEXT;
-        if (CHECKS) {
-            check(__functionAddress);
-        }
-        callPJV(commandBuffer.address(), pipelineBindPoint, layout, set, __functionAddress);
+        var __functionAddress = commandBuffer.capabilities().vkCmdBindDescriptorBufferEmbeddedSamplersEXT;
+        $.CmdBindDescriptorBufferEmbeddedSamplersEXT(__functionAddress, commandBuffer.address(), pipelineBindPoint, layout, set);
     }
 
     // --- [ vkGetBufferOpaqueCaptureDescriptorDataEXT ] ---
 
     /** {@code VkResult vkGetBufferOpaqueCaptureDescriptorDataEXT(VkDevice device, VkBufferCaptureDescriptorDataInfoEXT const * pInfo, void * pData)} */
     public static int nvkGetBufferOpaqueCaptureDescriptorDataEXT(VkDevice device, long pInfo, long pData) {
-        long __functionAddress = device.getCapabilities().vkGetBufferOpaqueCaptureDescriptorDataEXT;
-        if (CHECKS) {
-            check(__functionAddress);
-        }
-        return callPPPI(device.address(), pInfo, pData, __functionAddress);
+        var __functionAddress = device.capabilities().vkGetBufferOpaqueCaptureDescriptorDataEXT;
+        return $.GetBufferOpaqueCaptureDescriptorDataEXT(__functionAddress, device.address(), pInfo, pData);
     }
 
     /** {@code VkResult vkGetBufferOpaqueCaptureDescriptorDataEXT(VkDevice device, VkBufferCaptureDescriptorDataInfoEXT const * pInfo, void * pData)} */
-    @NativeType("VkResult")
-    public static int vkGetBufferOpaqueCaptureDescriptorDataEXT(VkDevice device, @NativeType("VkBufferCaptureDescriptorDataInfoEXT const *") VkBufferCaptureDescriptorDataInfoEXT pInfo, @NativeType("void *") ByteBuffer pData) {
+    public static @NativeType("VkResult") int vkGetBufferOpaqueCaptureDescriptorDataEXT(VkDevice device, @NativeType("VkBufferCaptureDescriptorDataInfoEXT const *") VkBufferCaptureDescriptorDataInfoEXT pInfo, @NativeType("void *") ByteBuffer pData) {
         if (CHECKS) {
             check(pData, 1);
         }
@@ -185,16 +183,12 @@ public class EXTDescriptorBuffer {
 
     /** {@code VkResult vkGetImageOpaqueCaptureDescriptorDataEXT(VkDevice device, VkImageCaptureDescriptorDataInfoEXT const * pInfo, void * pData)} */
     public static int nvkGetImageOpaqueCaptureDescriptorDataEXT(VkDevice device, long pInfo, long pData) {
-        long __functionAddress = device.getCapabilities().vkGetImageOpaqueCaptureDescriptorDataEXT;
-        if (CHECKS) {
-            check(__functionAddress);
-        }
-        return callPPPI(device.address(), pInfo, pData, __functionAddress);
+        var __functionAddress = device.capabilities().vkGetImageOpaqueCaptureDescriptorDataEXT;
+        return $.GetImageOpaqueCaptureDescriptorDataEXT(__functionAddress, device.address(), pInfo, pData);
     }
 
     /** {@code VkResult vkGetImageOpaqueCaptureDescriptorDataEXT(VkDevice device, VkImageCaptureDescriptorDataInfoEXT const * pInfo, void * pData)} */
-    @NativeType("VkResult")
-    public static int vkGetImageOpaqueCaptureDescriptorDataEXT(VkDevice device, @NativeType("VkImageCaptureDescriptorDataInfoEXT const *") VkImageCaptureDescriptorDataInfoEXT pInfo, @NativeType("void *") ByteBuffer pData) {
+    public static @NativeType("VkResult") int vkGetImageOpaqueCaptureDescriptorDataEXT(VkDevice device, @NativeType("VkImageCaptureDescriptorDataInfoEXT const *") VkImageCaptureDescriptorDataInfoEXT pInfo, @NativeType("void *") ByteBuffer pData) {
         if (CHECKS) {
             check(pData, 1);
         }
@@ -205,16 +199,12 @@ public class EXTDescriptorBuffer {
 
     /** {@code VkResult vkGetImageViewOpaqueCaptureDescriptorDataEXT(VkDevice device, VkImageViewCaptureDescriptorDataInfoEXT const * pInfo, void * pData)} */
     public static int nvkGetImageViewOpaqueCaptureDescriptorDataEXT(VkDevice device, long pInfo, long pData) {
-        long __functionAddress = device.getCapabilities().vkGetImageViewOpaqueCaptureDescriptorDataEXT;
-        if (CHECKS) {
-            check(__functionAddress);
-        }
-        return callPPPI(device.address(), pInfo, pData, __functionAddress);
+        var __functionAddress = device.capabilities().vkGetImageViewOpaqueCaptureDescriptorDataEXT;
+        return $.GetImageViewOpaqueCaptureDescriptorDataEXT(__functionAddress, device.address(), pInfo, pData);
     }
 
     /** {@code VkResult vkGetImageViewOpaqueCaptureDescriptorDataEXT(VkDevice device, VkImageViewCaptureDescriptorDataInfoEXT const * pInfo, void * pData)} */
-    @NativeType("VkResult")
-    public static int vkGetImageViewOpaqueCaptureDescriptorDataEXT(VkDevice device, @NativeType("VkImageViewCaptureDescriptorDataInfoEXT const *") VkImageViewCaptureDescriptorDataInfoEXT pInfo, @NativeType("void *") ByteBuffer pData) {
+    public static @NativeType("VkResult") int vkGetImageViewOpaqueCaptureDescriptorDataEXT(VkDevice device, @NativeType("VkImageViewCaptureDescriptorDataInfoEXT const *") VkImageViewCaptureDescriptorDataInfoEXT pInfo, @NativeType("void *") ByteBuffer pData) {
         if (CHECKS) {
             check(pData, 1);
         }
@@ -225,16 +215,12 @@ public class EXTDescriptorBuffer {
 
     /** {@code VkResult vkGetSamplerOpaqueCaptureDescriptorDataEXT(VkDevice device, VkSamplerCaptureDescriptorDataInfoEXT const * pInfo, void * pData)} */
     public static int nvkGetSamplerOpaqueCaptureDescriptorDataEXT(VkDevice device, long pInfo, long pData) {
-        long __functionAddress = device.getCapabilities().vkGetSamplerOpaqueCaptureDescriptorDataEXT;
-        if (CHECKS) {
-            check(__functionAddress);
-        }
-        return callPPPI(device.address(), pInfo, pData, __functionAddress);
+        var __functionAddress = device.capabilities().vkGetSamplerOpaqueCaptureDescriptorDataEXT;
+        return $.GetSamplerOpaqueCaptureDescriptorDataEXT(__functionAddress, device.address(), pInfo, pData);
     }
 
     /** {@code VkResult vkGetSamplerOpaqueCaptureDescriptorDataEXT(VkDevice device, VkSamplerCaptureDescriptorDataInfoEXT const * pInfo, void * pData)} */
-    @NativeType("VkResult")
-    public static int vkGetSamplerOpaqueCaptureDescriptorDataEXT(VkDevice device, @NativeType("VkSamplerCaptureDescriptorDataInfoEXT const *") VkSamplerCaptureDescriptorDataInfoEXT pInfo, @NativeType("void *") ByteBuffer pData) {
+    public static @NativeType("VkResult") int vkGetSamplerOpaqueCaptureDescriptorDataEXT(VkDevice device, @NativeType("VkSamplerCaptureDescriptorDataInfoEXT const *") VkSamplerCaptureDescriptorDataInfoEXT pInfo, @NativeType("void *") ByteBuffer pData) {
         if (CHECKS) {
             check(pData, 1);
         }
@@ -245,50 +231,16 @@ public class EXTDescriptorBuffer {
 
     /** {@code VkResult vkGetAccelerationStructureOpaqueCaptureDescriptorDataEXT(VkDevice device, VkAccelerationStructureCaptureDescriptorDataInfoEXT const * pInfo, void * pData)} */
     public static int nvkGetAccelerationStructureOpaqueCaptureDescriptorDataEXT(VkDevice device, long pInfo, long pData) {
-        long __functionAddress = device.getCapabilities().vkGetAccelerationStructureOpaqueCaptureDescriptorDataEXT;
-        if (CHECKS) {
-            check(__functionAddress);
-        }
-        return callPPPI(device.address(), pInfo, pData, __functionAddress);
+        var __functionAddress = device.capabilities().vkGetAccelerationStructureOpaqueCaptureDescriptorDataEXT;
+        return $.GetAccelerationStructureOpaqueCaptureDescriptorDataEXT(__functionAddress, device.address(), pInfo, pData);
     }
 
     /** {@code VkResult vkGetAccelerationStructureOpaqueCaptureDescriptorDataEXT(VkDevice device, VkAccelerationStructureCaptureDescriptorDataInfoEXT const * pInfo, void * pData)} */
-    @NativeType("VkResult")
-    public static int vkGetAccelerationStructureOpaqueCaptureDescriptorDataEXT(VkDevice device, @NativeType("VkAccelerationStructureCaptureDescriptorDataInfoEXT const *") VkAccelerationStructureCaptureDescriptorDataInfoEXT pInfo, @NativeType("void *") ByteBuffer pData) {
+    public static @NativeType("VkResult") int vkGetAccelerationStructureOpaqueCaptureDescriptorDataEXT(VkDevice device, @NativeType("VkAccelerationStructureCaptureDescriptorDataInfoEXT const *") VkAccelerationStructureCaptureDescriptorDataInfoEXT pInfo, @NativeType("void *") ByteBuffer pData) {
         if (CHECKS) {
             check(pData, 1);
         }
         return nvkGetAccelerationStructureOpaqueCaptureDescriptorDataEXT(device, pInfo.address(), memAddress(pData));
-    }
-
-    /** {@code void vkGetDescriptorSetLayoutSizeEXT(VkDevice device, VkDescriptorSetLayout layout, VkDeviceSize * pLayoutSizeInBytes)} */
-    public static void vkGetDescriptorSetLayoutSizeEXT(VkDevice device, @NativeType("VkDescriptorSetLayout") long layout, @NativeType("VkDeviceSize *") long[] pLayoutSizeInBytes) {
-        long __functionAddress = device.getCapabilities().vkGetDescriptorSetLayoutSizeEXT;
-        if (CHECKS) {
-            check(__functionAddress);
-            check(pLayoutSizeInBytes, 1);
-        }
-        callPJPV(device.address(), layout, pLayoutSizeInBytes, __functionAddress);
-    }
-
-    /** {@code void vkGetDescriptorSetLayoutBindingOffsetEXT(VkDevice device, VkDescriptorSetLayout layout, uint32_t binding, VkDeviceSize * pOffset)} */
-    public static void vkGetDescriptorSetLayoutBindingOffsetEXT(VkDevice device, @NativeType("VkDescriptorSetLayout") long layout, @NativeType("uint32_t") int binding, @NativeType("VkDeviceSize *") long[] pOffset) {
-        long __functionAddress = device.getCapabilities().vkGetDescriptorSetLayoutBindingOffsetEXT;
-        if (CHECKS) {
-            check(__functionAddress);
-            check(pOffset, 1);
-        }
-        callPJPV(device.address(), layout, binding, pOffset, __functionAddress);
-    }
-
-    /** {@code void vkCmdSetDescriptorBufferOffsetsEXT(VkCommandBuffer commandBuffer, VkPipelineBindPoint pipelineBindPoint, VkPipelineLayout layout, uint32_t firstSet, uint32_t setCount, uint32_t const * pBufferIndices, VkDeviceSize const * pOffsets)} */
-    public static void vkCmdSetDescriptorBufferOffsetsEXT(VkCommandBuffer commandBuffer, @NativeType("VkPipelineBindPoint") int pipelineBindPoint, @NativeType("VkPipelineLayout") long layout, @NativeType("uint32_t") int firstSet, @NativeType("uint32_t const *") int[] pBufferIndices, @NativeType("VkDeviceSize const *") long[] pOffsets) {
-        long __functionAddress = commandBuffer.getCapabilities().vkCmdSetDescriptorBufferOffsetsEXT;
-        if (CHECKS) {
-            check(__functionAddress);
-            check(pOffsets, pBufferIndices.length);
-        }
-        callPJPPV(commandBuffer.address(), pipelineBindPoint, layout, firstSet, pBufferIndices.length, pBufferIndices, pOffsets, __functionAddress);
     }
 
 }

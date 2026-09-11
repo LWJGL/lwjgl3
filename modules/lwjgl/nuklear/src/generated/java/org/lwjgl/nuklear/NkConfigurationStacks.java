@@ -26,7 +26,7 @@ import static org.lwjgl.system.MemoryUtil.*;
  * }</code></pre>
  */
 @NativeType("struct nk_configuration_stacks")
-class NkConfigurationStacks extends Struct<NkConfigurationStacks> {
+public class NkConfigurationStacks extends Struct<NkConfigurationStacks> {
 
     /** The struct size in bytes. */
     public static final int SIZEOF;
@@ -53,7 +53,7 @@ class NkConfigurationStacks extends Struct<NkConfigurationStacks> {
         NkConfigStackUserFont.createSafe(NULL);
         NkConfigStackButtonBehavior.createSafe(NULL);
 
-        Layout layout = __struct(
+        var layout = __struct(
             __member(NkConfigStackStyleItem.SIZEOF, NkConfigStackStyleItem.ALIGNOF),
             __member(NkConfigStackFloat.SIZEOF, NkConfigStackFloat.ALIGNOF),
             __member(NkConfigStackVec2.SIZEOF, NkConfigStackVec2.ALIGNOF),
@@ -90,34 +90,28 @@ class NkConfigurationStacks extends Struct<NkConfigurationStacks> {
      *
      * <p>The created instance holds a strong reference to the container object.</p>
      */
-    NkConfigurationStacks(ByteBuffer container) {
-        super(memAddress(container), __checkContainer(container, SIZEOF));
+    public NkConfigurationStacks(ByteBuffer container) {
+        __checkContainer(container, SIZEOF);
+        super(memAddress(container), container);
     }
 
     @Override
     public int sizeof() { return SIZEOF; }
 
     /** @return a {@link NkConfigStackStyleItem} view of the {@code style_items} field. */
-    @NativeType("struct nk_config_stack_style_item")
-    public NkConfigStackStyleItem style_items() { return nstyle_items(address()); }
+    public @NativeType("struct nk_config_stack_style_item") NkConfigStackStyleItem style_items() { return nstyle_items(address()); }
     /** @return a {@link NkConfigStackFloat} view of the {@code floats} field. */
-    @NativeType("struct nk_config_stack_float")
-    public NkConfigStackFloat floats() { return nfloats(address()); }
+    public @NativeType("struct nk_config_stack_float") NkConfigStackFloat floats() { return nfloats(address()); }
     /** @return a {@link NkConfigStackVec2} view of the {@code vectors} field. */
-    @NativeType("struct nk_config_stack_vec2")
-    public NkConfigStackVec2 vectors() { return nvectors(address()); }
+    public @NativeType("struct nk_config_stack_vec2") NkConfigStackVec2 vectors() { return nvectors(address()); }
     /** @return a {@link NkConfigStackFlags} view of the {@code flags} field. */
-    @NativeType("struct nk_config_stack_flags")
-    public NkConfigStackFlags flags() { return nflags(address()); }
+    public @NativeType("struct nk_config_stack_flags") NkConfigStackFlags flags() { return nflags(address()); }
     /** @return a {@link NkConfigStackColor} view of the {@code colors} field. */
-    @NativeType("struct nk_config_stack_color")
-    public NkConfigStackColor colors() { return ncolors(address()); }
+    public @NativeType("struct nk_config_stack_color") NkConfigStackColor colors() { return ncolors(address()); }
     /** @return a {@link NkConfigStackUserFont} view of the {@code fonts} field. */
-    @NativeType("struct nk_config_stack_user_font")
-    public NkConfigStackUserFont fonts() { return nfonts(address()); }
+    public @NativeType("struct nk_config_stack_user_font") NkConfigStackUserFont fonts() { return nfonts(address()); }
     /** @return a {@link NkConfigStackButtonBehavior} view of the {@code button_behaviors} field. */
-    @NativeType("struct nk_config_stack_button_behavior")
-    public NkConfigStackButtonBehavior button_behaviors() { return nbutton_behaviors(address()); }
+    public @NativeType("struct nk_config_stack_button_behavior") NkConfigStackButtonBehavior button_behaviors() { return nbutton_behaviors(address()); }
 
     // -----------------------------------
 
@@ -133,19 +127,19 @@ class NkConfigurationStacks extends Struct<NkConfigurationStacks> {
 
     // -----------------------------------
 
-    /** Unsafe version of {@link #style_items}. */
+    /** Unsafe version of {@link #style_items() style_items}. */
     public static NkConfigStackStyleItem nstyle_items(long struct) { return NkConfigStackStyleItem.create(struct + NkConfigurationStacks.STYLE_ITEMS); }
-    /** Unsafe version of {@link #floats}. */
+    /** Unsafe version of {@link #floats() floats}. */
     public static NkConfigStackFloat nfloats(long struct) { return NkConfigStackFloat.create(struct + NkConfigurationStacks.FLOATS); }
-    /** Unsafe version of {@link #vectors}. */
+    /** Unsafe version of {@link #vectors() vectors}. */
     public static NkConfigStackVec2 nvectors(long struct) { return NkConfigStackVec2.create(struct + NkConfigurationStacks.VECTORS); }
-    /** Unsafe version of {@link #flags}. */
+    /** Unsafe version of {@link #flags() flags}. */
     public static NkConfigStackFlags nflags(long struct) { return NkConfigStackFlags.create(struct + NkConfigurationStacks.FLAGS); }
-    /** Unsafe version of {@link #colors}. */
+    /** Unsafe version of {@link #colors() colors}. */
     public static NkConfigStackColor ncolors(long struct) { return NkConfigStackColor.create(struct + NkConfigurationStacks.COLORS); }
-    /** Unsafe version of {@link #fonts}. */
+    /** Unsafe version of {@link #fonts() fonts}. */
     public static NkConfigStackUserFont nfonts(long struct) { return NkConfigStackUserFont.create(struct + NkConfigurationStacks.FONTS); }
-    /** Unsafe version of {@link #button_behaviors}. */
+    /** Unsafe version of {@link #button_behaviors() button_behaviors}. */
     public static NkConfigStackButtonBehavior nbutton_behaviors(long struct) { return NkConfigStackButtonBehavior.create(struct + NkConfigurationStacks.BUTTON_BEHAVIORS); }
 
 }

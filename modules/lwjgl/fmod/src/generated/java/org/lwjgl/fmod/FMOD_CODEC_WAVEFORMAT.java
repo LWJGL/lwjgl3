@@ -14,7 +14,6 @@ import org.lwjgl.system.*;
 
 import static org.lwjgl.system.Checks.*;
 import static org.lwjgl.system.MemoryUtil.*;
-import static org.lwjgl.system.MemoryStack.*;
 
 /**
  * <pre>{@code
@@ -60,7 +59,7 @@ public class FMOD_CODEC_WAVEFORMAT extends Struct<FMOD_CODEC_WAVEFORMAT> impleme
         PEAKVOLUME;
 
     static {
-        Layout layout = __struct(
+        var layout = __struct(
             __member(POINTER_SIZE),
             __member(4),
             __member(4),
@@ -110,47 +109,39 @@ public class FMOD_CODEC_WAVEFORMAT extends Struct<FMOD_CODEC_WAVEFORMAT> impleme
      * <p>The created instance holds a strong reference to the container object.</p>
      */
     public FMOD_CODEC_WAVEFORMAT(ByteBuffer container) {
-        super(memAddress(container), __checkContainer(container, SIZEOF));
+        __checkContainer(container, SIZEOF);
+        super(memAddress(container), container);
     }
 
     @Override
     public int sizeof() { return SIZEOF; }
 
     /** @return a {@link ByteBuffer} view of the null-terminated string pointed to by the {@code name} field. */
-    @NativeType("char const *")
-    public @Nullable ByteBuffer name() { return nname(address()); }
+    public @Nullable @NativeType("char const *") ByteBuffer name() { return nname(address()); }
     /** @return the null-terminated string pointed to by the {@code name} field. */
-    @NativeType("char const *")
-    public @Nullable String nameString() { return nnameString(address()); }
+    public @Nullable @NativeType("char const *") String nameString() { return nnameString(address()); }
     /** @return the value of the {@code format} field. */
-    @NativeType("FMOD_SOUND_FORMAT")
-    public int format() { return nformat(address()); }
+    public @NativeType("FMOD_SOUND_FORMAT") int format() { return nformat(address()); }
     /** @return the value of the {@code channels} field. */
     public int channels() { return nchannels(address()); }
     /** @return the value of the {@code frequency} field. */
     public int frequency() { return nfrequency(address()); }
     /** @return the value of the {@code lengthbytes} field. */
-    @NativeType("unsigned int")
-    public int lengthbytes() { return nlengthbytes(address()); }
+    public @NativeType("unsigned int") int lengthbytes() { return nlengthbytes(address()); }
     /** @return the value of the {@code lengthpcm} field. */
-    @NativeType("unsigned int")
-    public int lengthpcm() { return nlengthpcm(address()); }
+    public @NativeType("unsigned int") int lengthpcm() { return nlengthpcm(address()); }
     /** @return the value of the {@code pcmblocksize} field. */
-    @NativeType("unsigned int")
-    public int pcmblocksize() { return npcmblocksize(address()); }
+    public @NativeType("unsigned int") int pcmblocksize() { return npcmblocksize(address()); }
     /** @return the value of the {@code loopstart} field. */
     public int loopstart() { return nloopstart(address()); }
     /** @return the value of the {@code loopend} field. */
     public int loopend() { return nloopend(address()); }
     /** @return the value of the {@code mode} field. */
-    @NativeType("FMOD_MODE")
-    public int mode() { return nmode(address()); }
+    public @NativeType("FMOD_MODE") int mode() { return nmode(address()); }
     /** @return the value of the {@code channelmask} field. */
-    @NativeType("FMOD_CHANNELMASK")
-    public int channelmask() { return nchannelmask(address()); }
+    public @NativeType("FMOD_CHANNELMASK") int channelmask() { return nchannelmask(address()); }
     /** @return the value of the {@code channelorder} field. */
-    @NativeType("FMOD_CHANNELORDER")
-    public int channelorder() { return nchannelorder(address()); }
+    public @NativeType("FMOD_CHANNELORDER") int channelorder() { return nchannelorder(address()); }
     /** @return the value of the {@code peakvolume} field. */
     public float peakvolume() { return npeakvolume(address()); }
 
@@ -210,7 +201,6 @@ public class FMOD_CODEC_WAVEFORMAT extends Struct<FMOD_CODEC_WAVEFORMAT> impleme
         channelmask(channelmask);
         channelorder(channelorder);
         peakvolume(peakvolume);
-
         return this;
     }
 
@@ -240,7 +230,7 @@ public class FMOD_CODEC_WAVEFORMAT extends Struct<FMOD_CODEC_WAVEFORMAT> impleme
 
     /** Returns a new {@code FMOD_CODEC_WAVEFORMAT} instance allocated with {@link BufferUtils}. */
     public static FMOD_CODEC_WAVEFORMAT create() {
-        ByteBuffer container = BufferUtils.createByteBuffer(SIZEOF);
+        var container = BufferUtils.createByteBuffer(SIZEOF);
         return new FMOD_CODEC_WAVEFORMAT(memAddress(container), container);
     }
 
@@ -278,7 +268,7 @@ public class FMOD_CODEC_WAVEFORMAT extends Struct<FMOD_CODEC_WAVEFORMAT> impleme
      * @param capacity the buffer capacity
      */
     public static FMOD_CODEC_WAVEFORMAT.Buffer create(int capacity) {
-        ByteBuffer container = __create(capacity, SIZEOF);
+        var container = __create(capacity, SIZEOF);
         return new Buffer(memAddress(container), container, -1, 0, capacity, capacity);
     }
 
@@ -337,38 +327,40 @@ public class FMOD_CODEC_WAVEFORMAT extends Struct<FMOD_CODEC_WAVEFORMAT> impleme
 
     // -----------------------------------
 
-    /** Unsafe version of {@link #name}. */
+    /** Unsafe version of {@link #name() name}. */
     public static @Nullable ByteBuffer nname(long struct) { return memByteBufferNT1Safe(memGetAddress(struct + FMOD_CODEC_WAVEFORMAT.NAME)); }
-    /** Unsafe version of {@link #nameString}. */
+    /** Unsafe version of {@link #nameString() nameString}. */
     public static @Nullable String nnameString(long struct) { return memUTF8Safe(memGetAddress(struct + FMOD_CODEC_WAVEFORMAT.NAME)); }
-    /** Unsafe version of {@link #format}. */
+    /** Unsafe version of {@link #format() format}. */
     public static int nformat(long struct) { return memGetInt(struct + FMOD_CODEC_WAVEFORMAT.FORMAT); }
-    /** Unsafe version of {@link #channels}. */
+    /** Unsafe version of {@link #channels() channels}. */
     public static int nchannels(long struct) { return memGetInt(struct + FMOD_CODEC_WAVEFORMAT.CHANNELS); }
-    /** Unsafe version of {@link #frequency}. */
+    /** Unsafe version of {@link #frequency() frequency}. */
     public static int nfrequency(long struct) { return memGetInt(struct + FMOD_CODEC_WAVEFORMAT.FREQUENCY); }
-    /** Unsafe version of {@link #lengthbytes}. */
+    /** Unsafe version of {@link #lengthbytes() lengthbytes}. */
     public static int nlengthbytes(long struct) { return memGetInt(struct + FMOD_CODEC_WAVEFORMAT.LENGTHBYTES); }
-    /** Unsafe version of {@link #lengthpcm}. */
+    /** Unsafe version of {@link #lengthpcm() lengthpcm}. */
     public static int nlengthpcm(long struct) { return memGetInt(struct + FMOD_CODEC_WAVEFORMAT.LENGTHPCM); }
-    /** Unsafe version of {@link #pcmblocksize}. */
+    /** Unsafe version of {@link #pcmblocksize() pcmblocksize}. */
     public static int npcmblocksize(long struct) { return memGetInt(struct + FMOD_CODEC_WAVEFORMAT.PCMBLOCKSIZE); }
-    /** Unsafe version of {@link #loopstart}. */
+    /** Unsafe version of {@link #loopstart() loopstart}. */
     public static int nloopstart(long struct) { return memGetInt(struct + FMOD_CODEC_WAVEFORMAT.LOOPSTART); }
-    /** Unsafe version of {@link #loopend}. */
+    /** Unsafe version of {@link #loopend() loopend}. */
     public static int nloopend(long struct) { return memGetInt(struct + FMOD_CODEC_WAVEFORMAT.LOOPEND); }
-    /** Unsafe version of {@link #mode}. */
+    /** Unsafe version of {@link #mode() mode}. */
     public static int nmode(long struct) { return memGetInt(struct + FMOD_CODEC_WAVEFORMAT.MODE); }
-    /** Unsafe version of {@link #channelmask}. */
+    /** Unsafe version of {@link #channelmask() channelmask}. */
     public static int nchannelmask(long struct) { return memGetInt(struct + FMOD_CODEC_WAVEFORMAT.CHANNELMASK); }
-    /** Unsafe version of {@link #channelorder}. */
+    /** Unsafe version of {@link #channelorder() channelorder}. */
     public static int nchannelorder(long struct) { return memGetInt(struct + FMOD_CODEC_WAVEFORMAT.CHANNELORDER); }
-    /** Unsafe version of {@link #peakvolume}. */
+    /** Unsafe version of {@link #peakvolume() peakvolume}. */
     public static float npeakvolume(long struct) { return memGetFloat(struct + FMOD_CODEC_WAVEFORMAT.PEAKVOLUME); }
 
     /** Unsafe version of {@link #name(ByteBuffer) name}. */
     public static void nname(long struct, @Nullable ByteBuffer value) {
-        if (CHECKS) { checkNT1Safe(value); }
+        if (CHECKS) {
+            checkNT1Safe(value);
+        }
         memPutAddress(struct + FMOD_CODEC_WAVEFORMAT.NAME, memAddressSafe(value));
     }
     /** Unsafe version of {@link #format(int) format}. */
@@ -440,40 +432,31 @@ public class FMOD_CODEC_WAVEFORMAT extends Struct<FMOD_CODEC_WAVEFORMAT> impleme
         }
 
         /** @return a {@link ByteBuffer} view of the null-terminated string pointed to by the {@code name} field. */
-        @NativeType("char const *")
-        public @Nullable ByteBuffer name() { return FMOD_CODEC_WAVEFORMAT.nname(address()); }
+        public @Nullable @NativeType("char const *") ByteBuffer name() { return FMOD_CODEC_WAVEFORMAT.nname(address()); }
         /** @return the null-terminated string pointed to by the {@code name} field. */
-        @NativeType("char const *")
-        public @Nullable String nameString() { return FMOD_CODEC_WAVEFORMAT.nnameString(address()); }
+        public @Nullable @NativeType("char const *") String nameString() { return FMOD_CODEC_WAVEFORMAT.nnameString(address()); }
         /** @return the value of the {@code format} field. */
-        @NativeType("FMOD_SOUND_FORMAT")
-        public int format() { return FMOD_CODEC_WAVEFORMAT.nformat(address()); }
+        public @NativeType("FMOD_SOUND_FORMAT") int format() { return FMOD_CODEC_WAVEFORMAT.nformat(address()); }
         /** @return the value of the {@code channels} field. */
         public int channels() { return FMOD_CODEC_WAVEFORMAT.nchannels(address()); }
         /** @return the value of the {@code frequency} field. */
         public int frequency() { return FMOD_CODEC_WAVEFORMAT.nfrequency(address()); }
         /** @return the value of the {@code lengthbytes} field. */
-        @NativeType("unsigned int")
-        public int lengthbytes() { return FMOD_CODEC_WAVEFORMAT.nlengthbytes(address()); }
+        public @NativeType("unsigned int") int lengthbytes() { return FMOD_CODEC_WAVEFORMAT.nlengthbytes(address()); }
         /** @return the value of the {@code lengthpcm} field. */
-        @NativeType("unsigned int")
-        public int lengthpcm() { return FMOD_CODEC_WAVEFORMAT.nlengthpcm(address()); }
+        public @NativeType("unsigned int") int lengthpcm() { return FMOD_CODEC_WAVEFORMAT.nlengthpcm(address()); }
         /** @return the value of the {@code pcmblocksize} field. */
-        @NativeType("unsigned int")
-        public int pcmblocksize() { return FMOD_CODEC_WAVEFORMAT.npcmblocksize(address()); }
+        public @NativeType("unsigned int") int pcmblocksize() { return FMOD_CODEC_WAVEFORMAT.npcmblocksize(address()); }
         /** @return the value of the {@code loopstart} field. */
         public int loopstart() { return FMOD_CODEC_WAVEFORMAT.nloopstart(address()); }
         /** @return the value of the {@code loopend} field. */
         public int loopend() { return FMOD_CODEC_WAVEFORMAT.nloopend(address()); }
         /** @return the value of the {@code mode} field. */
-        @NativeType("FMOD_MODE")
-        public int mode() { return FMOD_CODEC_WAVEFORMAT.nmode(address()); }
+        public @NativeType("FMOD_MODE") int mode() { return FMOD_CODEC_WAVEFORMAT.nmode(address()); }
         /** @return the value of the {@code channelmask} field. */
-        @NativeType("FMOD_CHANNELMASK")
-        public int channelmask() { return FMOD_CODEC_WAVEFORMAT.nchannelmask(address()); }
+        public @NativeType("FMOD_CHANNELMASK") int channelmask() { return FMOD_CODEC_WAVEFORMAT.nchannelmask(address()); }
         /** @return the value of the {@code channelorder} field. */
-        @NativeType("FMOD_CHANNELORDER")
-        public int channelorder() { return FMOD_CODEC_WAVEFORMAT.nchannelorder(address()); }
+        public @NativeType("FMOD_CHANNELORDER") int channelorder() { return FMOD_CODEC_WAVEFORMAT.nchannelorder(address()); }
         /** @return the value of the {@code peakvolume} field. */
         public float peakvolume() { return FMOD_CODEC_WAVEFORMAT.npeakvolume(address()); }
 

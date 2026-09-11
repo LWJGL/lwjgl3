@@ -13,7 +13,6 @@ import org.lwjgl.*;
 import org.lwjgl.system.*;
 
 import static org.lwjgl.system.MemoryUtil.*;
-import static org.lwjgl.system.MemoryStack.*;
 
 /**
  * <pre>{@code
@@ -44,7 +43,7 @@ public class SDL_GPUViewport extends Struct<SDL_GPUViewport> implements NativeRe
         MAX_DEPTH;
 
     static {
-        Layout layout = __struct(
+        var layout = __struct(
             __member(4),
             __member(4),
             __member(4),
@@ -80,7 +79,8 @@ public class SDL_GPUViewport extends Struct<SDL_GPUViewport> implements NativeRe
      * <p>The created instance holds a strong reference to the container object.</p>
      */
     public SDL_GPUViewport(ByteBuffer container) {
-        super(memAddress(container), __checkContainer(container, SIZEOF));
+        __checkContainer(container, SIZEOF);
+        super(memAddress(container), container);
     }
 
     @Override
@@ -127,7 +127,6 @@ public class SDL_GPUViewport extends Struct<SDL_GPUViewport> implements NativeRe
         h(h);
         min_depth(min_depth);
         max_depth(max_depth);
-
         return this;
     }
 
@@ -157,7 +156,7 @@ public class SDL_GPUViewport extends Struct<SDL_GPUViewport> implements NativeRe
 
     /** Returns a new {@code SDL_GPUViewport} instance allocated with {@link BufferUtils}. */
     public static SDL_GPUViewport create() {
-        ByteBuffer container = BufferUtils.createByteBuffer(SIZEOF);
+        var container = BufferUtils.createByteBuffer(SIZEOF);
         return new SDL_GPUViewport(memAddress(container), container);
     }
 
@@ -195,7 +194,7 @@ public class SDL_GPUViewport extends Struct<SDL_GPUViewport> implements NativeRe
      * @param capacity the buffer capacity
      */
     public static SDL_GPUViewport.Buffer create(int capacity) {
-        ByteBuffer container = __create(capacity, SIZEOF);
+        var container = __create(capacity, SIZEOF);
         return new Buffer(memAddress(container), container, -1, 0, capacity, capacity);
     }
 
@@ -254,17 +253,17 @@ public class SDL_GPUViewport extends Struct<SDL_GPUViewport> implements NativeRe
 
     // -----------------------------------
 
-    /** Unsafe version of {@link #x}. */
+    /** Unsafe version of {@link #x() x}. */
     public static float nx(long struct) { return memGetFloat(struct + SDL_GPUViewport.X); }
-    /** Unsafe version of {@link #y}. */
+    /** Unsafe version of {@link #y() y}. */
     public static float ny(long struct) { return memGetFloat(struct + SDL_GPUViewport.Y); }
-    /** Unsafe version of {@link #w}. */
+    /** Unsafe version of {@link #w() w}. */
     public static float nw(long struct) { return memGetFloat(struct + SDL_GPUViewport.W); }
-    /** Unsafe version of {@link #h}. */
+    /** Unsafe version of {@link #h() h}. */
     public static float nh(long struct) { return memGetFloat(struct + SDL_GPUViewport.H); }
-    /** Unsafe version of {@link #min_depth}. */
+    /** Unsafe version of {@link #min_depth() min_depth}. */
     public static float nmin_depth(long struct) { return memGetFloat(struct + SDL_GPUViewport.MIN_DEPTH); }
-    /** Unsafe version of {@link #max_depth}. */
+    /** Unsafe version of {@link #max_depth() max_depth}. */
     public static float nmax_depth(long struct) { return memGetFloat(struct + SDL_GPUViewport.MAX_DEPTH); }
 
     /** Unsafe version of {@link #x(float) x}. */

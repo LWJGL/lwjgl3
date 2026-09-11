@@ -13,7 +13,6 @@ import org.lwjgl.*;
 import org.lwjgl.system.*;
 
 import static org.lwjgl.system.MemoryUtil.*;
-import static org.lwjgl.system.MemoryStack.*;
 
 /**
  * <pre>{@code
@@ -44,7 +43,7 @@ public class SDL_ClipboardEvent extends Struct<SDL_ClipboardEvent> implements Na
         MIME_TYPES;
 
     static {
-        Layout layout = __struct(
+        var layout = __struct(
             __member(4),
             __member(4),
             __member(8),
@@ -80,27 +79,23 @@ public class SDL_ClipboardEvent extends Struct<SDL_ClipboardEvent> implements Na
      * <p>The created instance holds a strong reference to the container object.</p>
      */
     public SDL_ClipboardEvent(ByteBuffer container) {
-        super(memAddress(container), __checkContainer(container, SIZEOF));
+        __checkContainer(container, SIZEOF);
+        super(memAddress(container), container);
     }
 
     @Override
     public int sizeof() { return SIZEOF; }
 
     /** @return the value of the {@code type} field. */
-    @NativeType("SDL_EventType")
-    public int type() { return ntype(address()); }
+    public @NativeType("SDL_EventType") int type() { return ntype(address()); }
     /** @return the value of the {@code timestamp} field. */
-    @NativeType("Uint64")
-    public long timestamp() { return ntimestamp(address()); }
+    public @NativeType("Uint64") long timestamp() { return ntimestamp(address()); }
     /** @return the value of the {@code owner} field. */
-    @NativeType("bool")
-    public boolean owner() { return nowner(address()); }
+    public @NativeType("bool") boolean owner() { return nowner(address()); }
     /** @return the value of the {@code num_mime_types} field. */
-    @NativeType("Sint32")
-    public int num_mime_types() { return nnum_mime_types(address()); }
+    public @NativeType("Sint32") int num_mime_types() { return nnum_mime_types(address()); }
     /** @return a {@link PointerBuffer} view of the data pointed to by the {@code mime_types} field. */
-    @NativeType("char const **")
-    public @Nullable PointerBuffer mime_types() { return nmime_types(address()); }
+    public @Nullable @NativeType("char const **") PointerBuffer mime_types() { return nmime_types(address()); }
 
     /** Sets the specified value to the {@code type} field. */
     public SDL_ClipboardEvent type(@NativeType("SDL_EventType") int value) { ntype(address(), value); return this; }
@@ -126,7 +121,6 @@ public class SDL_ClipboardEvent extends Struct<SDL_ClipboardEvent> implements Na
         owner(owner);
         num_mime_types(num_mime_types);
         mime_types(mime_types);
-
         return this;
     }
 
@@ -156,7 +150,7 @@ public class SDL_ClipboardEvent extends Struct<SDL_ClipboardEvent> implements Na
 
     /** Returns a new {@code SDL_ClipboardEvent} instance allocated with {@link BufferUtils}. */
     public static SDL_ClipboardEvent create() {
-        ByteBuffer container = BufferUtils.createByteBuffer(SIZEOF);
+        var container = BufferUtils.createByteBuffer(SIZEOF);
         return new SDL_ClipboardEvent(memAddress(container), container);
     }
 
@@ -194,7 +188,7 @@ public class SDL_ClipboardEvent extends Struct<SDL_ClipboardEvent> implements Na
      * @param capacity the buffer capacity
      */
     public static SDL_ClipboardEvent.Buffer create(int capacity) {
-        ByteBuffer container = __create(capacity, SIZEOF);
+        var container = __create(capacity, SIZEOF);
         return new Buffer(memAddress(container), container, -1, 0, capacity, capacity);
     }
 
@@ -253,14 +247,14 @@ public class SDL_ClipboardEvent extends Struct<SDL_ClipboardEvent> implements Na
 
     // -----------------------------------
 
-    /** Unsafe version of {@link #type}. */
+    /** Unsafe version of {@link #type() type}. */
     public static int ntype(long struct) { return memGetInt(struct + SDL_ClipboardEvent.TYPE); }
     static int nreserved(long struct) { return memGetInt(struct + SDL_ClipboardEvent.RESERVED); }
-    /** Unsafe version of {@link #timestamp}. */
+    /** Unsafe version of {@link #timestamp() timestamp}. */
     public static long ntimestamp(long struct) { return memGetLong(struct + SDL_ClipboardEvent.TIMESTAMP); }
-    /** Unsafe version of {@link #owner}. */
+    /** Unsafe version of {@link #owner() owner}. */
     public static boolean nowner(long struct) { return memGetByte(struct + SDL_ClipboardEvent.OWNER) != 0; }
-    /** Unsafe version of {@link #num_mime_types}. */
+    /** Unsafe version of {@link #num_mime_types() num_mime_types}. */
     public static int nnum_mime_types(long struct) { return memGetInt(struct + SDL_ClipboardEvent.NUM_MIME_TYPES); }
     /** Unsafe version of {@link #mime_types() mime_types}. */
     public static @Nullable PointerBuffer nmime_types(long struct) { return memPointerBufferSafe(memGetAddress(struct + SDL_ClipboardEvent.MIME_TYPES), nnum_mime_types(struct)); }
@@ -275,7 +269,10 @@ public class SDL_ClipboardEvent extends Struct<SDL_ClipboardEvent> implements Na
     /** Sets the specified value to the {@code num_mime_types} field of the specified {@code struct}. */
     public static void nnum_mime_types(long struct, int value) { memPutInt(struct + SDL_ClipboardEvent.NUM_MIME_TYPES, value); }
     /** Unsafe version of {@link #mime_types(PointerBuffer) mime_types}. */
-    public static void nmime_types(long struct, @Nullable PointerBuffer value) { memPutAddress(struct + SDL_ClipboardEvent.MIME_TYPES, memAddressSafe(value)); nnum_mime_types(struct, value == null ? 0 : value.remaining()); }
+    public static void nmime_types(long struct, @Nullable PointerBuffer value) {
+        memPutAddress(struct + SDL_ClipboardEvent.MIME_TYPES, memAddressSafe(value));
+        nnum_mime_types(struct, value == null ? 0 : value.remaining());
+    }
 
     // -----------------------------------
 
@@ -321,20 +318,15 @@ public class SDL_ClipboardEvent extends Struct<SDL_ClipboardEvent> implements Na
         }
 
         /** @return the value of the {@code type} field. */
-        @NativeType("SDL_EventType")
-        public int type() { return SDL_ClipboardEvent.ntype(address()); }
+        public @NativeType("SDL_EventType") int type() { return SDL_ClipboardEvent.ntype(address()); }
         /** @return the value of the {@code timestamp} field. */
-        @NativeType("Uint64")
-        public long timestamp() { return SDL_ClipboardEvent.ntimestamp(address()); }
+        public @NativeType("Uint64") long timestamp() { return SDL_ClipboardEvent.ntimestamp(address()); }
         /** @return the value of the {@code owner} field. */
-        @NativeType("bool")
-        public boolean owner() { return SDL_ClipboardEvent.nowner(address()); }
+        public @NativeType("bool") boolean owner() { return SDL_ClipboardEvent.nowner(address()); }
         /** @return the value of the {@code num_mime_types} field. */
-        @NativeType("Sint32")
-        public int num_mime_types() { return SDL_ClipboardEvent.nnum_mime_types(address()); }
+        public @NativeType("Sint32") int num_mime_types() { return SDL_ClipboardEvent.nnum_mime_types(address()); }
         /** @return a {@link PointerBuffer} view of the data pointed to by the {@code mime_types} field. */
-        @NativeType("char const **")
-        public @Nullable PointerBuffer mime_types() { return SDL_ClipboardEvent.nmime_types(address()); }
+        public @Nullable @NativeType("char const **") PointerBuffer mime_types() { return SDL_ClipboardEvent.nmime_types(address()); }
 
         /** Sets the specified value to the {@code type} field. */
         public SDL_ClipboardEvent.Buffer type(@NativeType("SDL_EventType") int value) { SDL_ClipboardEvent.ntype(address(), value); return this; }

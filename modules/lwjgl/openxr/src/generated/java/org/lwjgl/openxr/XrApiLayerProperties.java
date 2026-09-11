@@ -12,10 +12,8 @@ import java.nio.*;
 import org.lwjgl.*;
 import org.lwjgl.system.*;
 
-import static org.lwjgl.system.MemoryUtil.*;
-import static org.lwjgl.system.MemoryStack.*;
-
 import static org.lwjgl.openxr.XR10.*;
+import static org.lwjgl.system.MemoryUtil.*;
 
 /**
  * <pre>{@code
@@ -46,7 +44,7 @@ public class XrApiLayerProperties extends Struct<XrApiLayerProperties> implement
         DESCRIPTION;
 
     static {
-        Layout layout = __struct(
+        var layout = __struct(
             __member(4),
             __member(POINTER_SIZE),
             __array(1, XR_MAX_API_LAYER_NAME_SIZE),
@@ -82,36 +80,29 @@ public class XrApiLayerProperties extends Struct<XrApiLayerProperties> implement
      * <p>The created instance holds a strong reference to the container object.</p>
      */
     public XrApiLayerProperties(ByteBuffer container) {
-        super(memAddress(container), __checkContainer(container, SIZEOF));
+        __checkContainer(container, SIZEOF);
+        super(memAddress(container), container);
     }
 
     @Override
     public int sizeof() { return SIZEOF; }
 
     /** @return the value of the {@code type} field. */
-    @NativeType("XrStructureType")
-    public int type() { return ntype(address()); }
+    public @NativeType("XrStructureType") int type() { return ntype(address()); }
     /** @return the value of the {@code next} field. */
-    @NativeType("void *")
-    public long next() { return nnext(address()); }
+    public @NativeType("void *") long next() { return nnext(address()); }
     /** @return a {@link ByteBuffer} view of the {@code layerName} field. */
-    @NativeType("char[XR_MAX_API_LAYER_NAME_SIZE]")
-    public ByteBuffer layerName() { return nlayerName(address()); }
+    public @NativeType("char[XR_MAX_API_LAYER_NAME_SIZE]") ByteBuffer layerName() { return nlayerName(address()); }
     /** @return the null-terminated string stored in the {@code layerName} field. */
-    @NativeType("char[XR_MAX_API_LAYER_NAME_SIZE]")
-    public String layerNameString() { return nlayerNameString(address()); }
+    public @NativeType("char[XR_MAX_API_LAYER_NAME_SIZE]") String layerNameString() { return nlayerNameString(address()); }
     /** @return the value of the {@code specVersion} field. */
-    @NativeType("XrVersion")
-    public long specVersion() { return nspecVersion(address()); }
+    public @NativeType("XrVersion") long specVersion() { return nspecVersion(address()); }
     /** @return the value of the {@code layerVersion} field. */
-    @NativeType("uint32_t")
-    public int layerVersion() { return nlayerVersion(address()); }
+    public @NativeType("uint32_t") int layerVersion() { return nlayerVersion(address()); }
     /** @return a {@link ByteBuffer} view of the {@code description} field. */
-    @NativeType("char[XR_MAX_API_LAYER_DESCRIPTION_SIZE]")
-    public ByteBuffer description() { return ndescription(address()); }
+    public @NativeType("char[XR_MAX_API_LAYER_DESCRIPTION_SIZE]") ByteBuffer description() { return ndescription(address()); }
     /** @return the null-terminated string stored in the {@code description} field. */
-    @NativeType("char[XR_MAX_API_LAYER_DESCRIPTION_SIZE]")
-    public String descriptionString() { return ndescriptionString(address()); }
+    public @NativeType("char[XR_MAX_API_LAYER_DESCRIPTION_SIZE]") String descriptionString() { return ndescriptionString(address()); }
 
     /** Sets the specified value to the {@code type} field. */
     public XrApiLayerProperties type(@NativeType("XrStructureType") int value) { ntype(address(), value); return this; }
@@ -127,7 +118,6 @@ public class XrApiLayerProperties extends Struct<XrApiLayerProperties> implement
     ) {
         type(type);
         next(next);
-
         return this;
     }
 
@@ -157,7 +147,7 @@ public class XrApiLayerProperties extends Struct<XrApiLayerProperties> implement
 
     /** Returns a new {@code XrApiLayerProperties} instance allocated with {@link BufferUtils}. */
     public static XrApiLayerProperties create() {
-        ByteBuffer container = BufferUtils.createByteBuffer(SIZEOF);
+        var container = BufferUtils.createByteBuffer(SIZEOF);
         return new XrApiLayerProperties(memAddress(container), container);
     }
 
@@ -195,7 +185,7 @@ public class XrApiLayerProperties extends Struct<XrApiLayerProperties> implement
      * @param capacity the buffer capacity
      */
     public static XrApiLayerProperties.Buffer create(int capacity) {
-        ByteBuffer container = __create(capacity, SIZEOF);
+        var container = __create(capacity, SIZEOF);
         return new Buffer(memAddress(container), container, -1, 0, capacity, capacity);
     }
 
@@ -254,21 +244,21 @@ public class XrApiLayerProperties extends Struct<XrApiLayerProperties> implement
 
     // -----------------------------------
 
-    /** Unsafe version of {@link #type}. */
+    /** Unsafe version of {@link #type() type}. */
     public static int ntype(long struct) { return memGetInt(struct + XrApiLayerProperties.TYPE); }
-    /** Unsafe version of {@link #next}. */
+    /** Unsafe version of {@link #next() next}. */
     public static long nnext(long struct) { return memGetAddress(struct + XrApiLayerProperties.NEXT); }
-    /** Unsafe version of {@link #layerName}. */
+    /** Unsafe version of {@link #layerName() layerName}. */
     public static ByteBuffer nlayerName(long struct) { return memByteBuffer(struct + XrApiLayerProperties.LAYERNAME, XR_MAX_API_LAYER_NAME_SIZE); }
-    /** Unsafe version of {@link #layerNameString}. */
+    /** Unsafe version of {@link #layerNameString() layerNameString}. */
     public static String nlayerNameString(long struct) { return memUTF8(struct + XrApiLayerProperties.LAYERNAME); }
-    /** Unsafe version of {@link #specVersion}. */
+    /** Unsafe version of {@link #specVersion() specVersion}. */
     public static long nspecVersion(long struct) { return memGetLong(struct + XrApiLayerProperties.SPECVERSION); }
-    /** Unsafe version of {@link #layerVersion}. */
+    /** Unsafe version of {@link #layerVersion() layerVersion}. */
     public static int nlayerVersion(long struct) { return memGetInt(struct + XrApiLayerProperties.LAYERVERSION); }
-    /** Unsafe version of {@link #description}. */
+    /** Unsafe version of {@link #description() description}. */
     public static ByteBuffer ndescription(long struct) { return memByteBuffer(struct + XrApiLayerProperties.DESCRIPTION, XR_MAX_API_LAYER_DESCRIPTION_SIZE); }
-    /** Unsafe version of {@link #descriptionString}. */
+    /** Unsafe version of {@link #descriptionString() descriptionString}. */
     public static String ndescriptionString(long struct) { return memUTF8(struct + XrApiLayerProperties.DESCRIPTION); }
 
     /** Unsafe version of {@link #type(int) type}. */
@@ -320,29 +310,21 @@ public class XrApiLayerProperties extends Struct<XrApiLayerProperties> implement
         }
 
         /** @return the value of the {@code type} field. */
-        @NativeType("XrStructureType")
-        public int type() { return XrApiLayerProperties.ntype(address()); }
+        public @NativeType("XrStructureType") int type() { return XrApiLayerProperties.ntype(address()); }
         /** @return the value of the {@code next} field. */
-        @NativeType("void *")
-        public long next() { return XrApiLayerProperties.nnext(address()); }
+        public @NativeType("void *") long next() { return XrApiLayerProperties.nnext(address()); }
         /** @return a {@link ByteBuffer} view of the {@code layerName} field. */
-        @NativeType("char[XR_MAX_API_LAYER_NAME_SIZE]")
-        public ByteBuffer layerName() { return XrApiLayerProperties.nlayerName(address()); }
+        public @NativeType("char[XR_MAX_API_LAYER_NAME_SIZE]") ByteBuffer layerName() { return XrApiLayerProperties.nlayerName(address()); }
         /** @return the null-terminated string stored in the {@code layerName} field. */
-        @NativeType("char[XR_MAX_API_LAYER_NAME_SIZE]")
-        public String layerNameString() { return XrApiLayerProperties.nlayerNameString(address()); }
+        public @NativeType("char[XR_MAX_API_LAYER_NAME_SIZE]") String layerNameString() { return XrApiLayerProperties.nlayerNameString(address()); }
         /** @return the value of the {@code specVersion} field. */
-        @NativeType("XrVersion")
-        public long specVersion() { return XrApiLayerProperties.nspecVersion(address()); }
+        public @NativeType("XrVersion") long specVersion() { return XrApiLayerProperties.nspecVersion(address()); }
         /** @return the value of the {@code layerVersion} field. */
-        @NativeType("uint32_t")
-        public int layerVersion() { return XrApiLayerProperties.nlayerVersion(address()); }
+        public @NativeType("uint32_t") int layerVersion() { return XrApiLayerProperties.nlayerVersion(address()); }
         /** @return a {@link ByteBuffer} view of the {@code description} field. */
-        @NativeType("char[XR_MAX_API_LAYER_DESCRIPTION_SIZE]")
-        public ByteBuffer description() { return XrApiLayerProperties.ndescription(address()); }
+        public @NativeType("char[XR_MAX_API_LAYER_DESCRIPTION_SIZE]") ByteBuffer description() { return XrApiLayerProperties.ndescription(address()); }
         /** @return the null-terminated string stored in the {@code description} field. */
-        @NativeType("char[XR_MAX_API_LAYER_DESCRIPTION_SIZE]")
-        public String descriptionString() { return XrApiLayerProperties.ndescriptionString(address()); }
+        public @NativeType("char[XR_MAX_API_LAYER_DESCRIPTION_SIZE]") String descriptionString() { return XrApiLayerProperties.ndescriptionString(address()); }
 
         /** Sets the specified value to the {@code type} field. */
         public XrApiLayerProperties.Buffer type(@NativeType("XrStructureType") int value) { XrApiLayerProperties.ntype(address(), value); return this; }

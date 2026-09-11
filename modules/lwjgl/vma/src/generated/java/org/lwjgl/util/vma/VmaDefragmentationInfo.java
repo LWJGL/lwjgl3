@@ -13,9 +13,6 @@ import org.lwjgl.*;
 import org.lwjgl.system.*;
 
 import static org.lwjgl.system.MemoryUtil.*;
-import static org.lwjgl.system.MemoryStack.*;
-
-import org.lwjgl.vulkan.*;
 
 /**
  * <pre><code>
@@ -24,7 +21,7 @@ import org.lwjgl.vulkan.*;
  *     VmaPool pool;
  *     VkDeviceSize maxBytesPerPass;
  *     uint32_t maxAllocationsPerPass;
- *     {@link VmaCheckDefragmentationBreakFunctionI PFN_vmaCheckDefragmentationBreakFunction} pfnBreakCallback;
+ *     {@link VmaCheckDefragmentationBreakFunction PFN_vmaCheckDefragmentationBreakFunction} pfnBreakCallback;
  *     void * pBreakCallbackUserData;
  * }</code></pre>
  */
@@ -46,9 +43,9 @@ public class VmaDefragmentationInfo extends Struct<VmaDefragmentationInfo> imple
         PBREAKCALLBACKUSERDATA;
 
     static {
-        java.util.Objects.requireNonNull(VmaCheckDefragmentationBreakFunctionI.DESCRIPTOR);
+        java.util.Objects.requireNonNull(VmaCheckDefragmentationBreakFunction.$);
 
-        Layout layout = __struct(
+        var layout = __struct(
             __member(4),
             __member(POINTER_SIZE),
             __member(8),
@@ -84,30 +81,25 @@ public class VmaDefragmentationInfo extends Struct<VmaDefragmentationInfo> imple
      * <p>The created instance holds a strong reference to the container object.</p>
      */
     public VmaDefragmentationInfo(ByteBuffer container) {
-        super(memAddress(container), __checkContainer(container, SIZEOF));
+        __checkContainer(container, SIZEOF);
+        super(memAddress(container), container);
     }
 
     @Override
     public int sizeof() { return SIZEOF; }
 
     /** @return the value of the {@code flags} field. */
-    @NativeType("VmaDefragmentationFlags")
-    public int flags() { return nflags(address()); }
+    public @NativeType("VmaDefragmentationFlags") int flags() { return nflags(address()); }
     /** @return the value of the {@code pool} field. */
-    @NativeType("VmaPool")
-    public long pool() { return npool(address()); }
+    public @NativeType("VmaPool") long pool() { return npool(address()); }
     /** @return the value of the {@code maxBytesPerPass} field. */
-    @NativeType("VkDeviceSize")
-    public long maxBytesPerPass() { return nmaxBytesPerPass(address()); }
+    public @NativeType("VkDeviceSize") long maxBytesPerPass() { return nmaxBytesPerPass(address()); }
     /** @return the value of the {@code maxAllocationsPerPass} field. */
-    @NativeType("uint32_t")
-    public int maxAllocationsPerPass() { return nmaxAllocationsPerPass(address()); }
+    public @NativeType("uint32_t") int maxAllocationsPerPass() { return nmaxAllocationsPerPass(address()); }
     /** @return the value of the {@code pfnBreakCallback} field. */
-    @NativeType("PFN_vmaCheckDefragmentationBreakFunction")
-    public @Nullable VmaCheckDefragmentationBreakFunction pfnBreakCallback() { return npfnBreakCallback(address()); }
+    public @Nullable @NativeType("PFN_vmaCheckDefragmentationBreakFunction") VmaCheckDefragmentationBreakFunction pfnBreakCallback() { return npfnBreakCallback(address()); }
     /** @return the value of the {@code pBreakCallbackUserData} field. */
-    @NativeType("void *")
-    public long pBreakCallbackUserData() { return npBreakCallbackUserData(address()); }
+    public @NativeType("void *") long pBreakCallbackUserData() { return npBreakCallbackUserData(address()); }
 
     /** Sets the specified value to the {@code flags} field. */
     public VmaDefragmentationInfo flags(@NativeType("VmaDefragmentationFlags") int value) { nflags(address(), value); return this; }
@@ -118,7 +110,7 @@ public class VmaDefragmentationInfo extends Struct<VmaDefragmentationInfo> imple
     /** Sets the specified value to the {@code maxAllocationsPerPass} field. */
     public VmaDefragmentationInfo maxAllocationsPerPass(@NativeType("uint32_t") int value) { nmaxAllocationsPerPass(address(), value); return this; }
     /** Sets the specified value to the {@code pfnBreakCallback} field. */
-    public VmaDefragmentationInfo pfnBreakCallback(@Nullable @NativeType("PFN_vmaCheckDefragmentationBreakFunction") VmaCheckDefragmentationBreakFunctionI value) { npfnBreakCallback(address(), value); return this; }
+    public VmaDefragmentationInfo pfnBreakCallback(@Nullable @NativeType("PFN_vmaCheckDefragmentationBreakFunction") VmaCheckDefragmentationBreakFunction value) { npfnBreakCallback(address(), value); return this; }
     /** Sets the specified value to the {@code pBreakCallbackUserData} field. */
     public VmaDefragmentationInfo pBreakCallbackUserData(@NativeType("void *") long value) { npBreakCallbackUserData(address(), value); return this; }
 
@@ -128,7 +120,7 @@ public class VmaDefragmentationInfo extends Struct<VmaDefragmentationInfo> imple
         long pool,
         long maxBytesPerPass,
         int maxAllocationsPerPass,
-        VmaCheckDefragmentationBreakFunctionI pfnBreakCallback,
+        @Nullable VmaCheckDefragmentationBreakFunction pfnBreakCallback,
         long pBreakCallbackUserData
     ) {
         flags(flags);
@@ -137,7 +129,6 @@ public class VmaDefragmentationInfo extends Struct<VmaDefragmentationInfo> imple
         maxAllocationsPerPass(maxAllocationsPerPass);
         pfnBreakCallback(pfnBreakCallback);
         pBreakCallbackUserData(pBreakCallbackUserData);
-
         return this;
     }
 
@@ -167,7 +158,7 @@ public class VmaDefragmentationInfo extends Struct<VmaDefragmentationInfo> imple
 
     /** Returns a new {@code VmaDefragmentationInfo} instance allocated with {@link BufferUtils}. */
     public static VmaDefragmentationInfo create() {
-        ByteBuffer container = BufferUtils.createByteBuffer(SIZEOF);
+        var container = BufferUtils.createByteBuffer(SIZEOF);
         return new VmaDefragmentationInfo(memAddress(container), container);
     }
 
@@ -205,7 +196,7 @@ public class VmaDefragmentationInfo extends Struct<VmaDefragmentationInfo> imple
      * @param capacity the buffer capacity
      */
     public static VmaDefragmentationInfo.Buffer create(int capacity) {
-        ByteBuffer container = __create(capacity, SIZEOF);
+        var container = __create(capacity, SIZEOF);
         return new Buffer(memAddress(container), container, -1, 0, capacity, capacity);
     }
 
@@ -264,17 +255,17 @@ public class VmaDefragmentationInfo extends Struct<VmaDefragmentationInfo> imple
 
     // -----------------------------------
 
-    /** Unsafe version of {@link #flags}. */
+    /** Unsafe version of {@link #flags() flags}. */
     public static int nflags(long struct) { return memGetInt(struct + VmaDefragmentationInfo.FLAGS); }
-    /** Unsafe version of {@link #pool}. */
+    /** Unsafe version of {@link #pool() pool}. */
     public static long npool(long struct) { return memGetAddress(struct + VmaDefragmentationInfo.POOL); }
-    /** Unsafe version of {@link #maxBytesPerPass}. */
+    /** Unsafe version of {@link #maxBytesPerPass() maxBytesPerPass}. */
     public static long nmaxBytesPerPass(long struct) { return memGetLong(struct + VmaDefragmentationInfo.MAXBYTESPERPASS); }
-    /** Unsafe version of {@link #maxAllocationsPerPass}. */
+    /** Unsafe version of {@link #maxAllocationsPerPass() maxAllocationsPerPass}. */
     public static int nmaxAllocationsPerPass(long struct) { return memGetInt(struct + VmaDefragmentationInfo.MAXALLOCATIONSPERPASS); }
-    /** Unsafe version of {@link #pfnBreakCallback}. */
+    /** Unsafe version of {@link #pfnBreakCallback() pfnBreakCallback}. */
     public static @Nullable VmaCheckDefragmentationBreakFunction npfnBreakCallback(long struct) { return VmaCheckDefragmentationBreakFunction.createSafe(memGetAddress(struct + VmaDefragmentationInfo.PFNBREAKCALLBACK)); }
-    /** Unsafe version of {@link #pBreakCallbackUserData}. */
+    /** Unsafe version of {@link #pBreakCallbackUserData() pBreakCallbackUserData}. */
     public static long npBreakCallbackUserData(long struct) { return memGetAddress(struct + VmaDefragmentationInfo.PBREAKCALLBACKUSERDATA); }
 
     /** Unsafe version of {@link #flags(int) flags}. */
@@ -285,8 +276,8 @@ public class VmaDefragmentationInfo extends Struct<VmaDefragmentationInfo> imple
     public static void nmaxBytesPerPass(long struct, long value) { memPutLong(struct + VmaDefragmentationInfo.MAXBYTESPERPASS, value); }
     /** Unsafe version of {@link #maxAllocationsPerPass(int) maxAllocationsPerPass}. */
     public static void nmaxAllocationsPerPass(long struct, int value) { memPutInt(struct + VmaDefragmentationInfo.MAXALLOCATIONSPERPASS, value); }
-    /** Unsafe version of {@link #pfnBreakCallback(VmaCheckDefragmentationBreakFunctionI) pfnBreakCallback}. */
-    public static void npfnBreakCallback(long struct, @Nullable VmaCheckDefragmentationBreakFunctionI value) { memPutAddress(struct + VmaDefragmentationInfo.PFNBREAKCALLBACK, memAddressSafe(value)); }
+    /** Unsafe version of {@link #pfnBreakCallback(VmaCheckDefragmentationBreakFunction) pfnBreakCallback}. */
+    public static void npfnBreakCallback(long struct, @Nullable VmaCheckDefragmentationBreakFunction value) { memPutAddress(struct + VmaDefragmentationInfo.PFNBREAKCALLBACK, memAddressSafe(value)); }
     /** Unsafe version of {@link #pBreakCallbackUserData(long) pBreakCallbackUserData}. */
     public static void npBreakCallbackUserData(long struct, long value) { memPutAddress(struct + VmaDefragmentationInfo.PBREAKCALLBACKUSERDATA, value); }
 
@@ -334,23 +325,17 @@ public class VmaDefragmentationInfo extends Struct<VmaDefragmentationInfo> imple
         }
 
         /** @return the value of the {@code flags} field. */
-        @NativeType("VmaDefragmentationFlags")
-        public int flags() { return VmaDefragmentationInfo.nflags(address()); }
+        public @NativeType("VmaDefragmentationFlags") int flags() { return VmaDefragmentationInfo.nflags(address()); }
         /** @return the value of the {@code pool} field. */
-        @NativeType("VmaPool")
-        public long pool() { return VmaDefragmentationInfo.npool(address()); }
+        public @NativeType("VmaPool") long pool() { return VmaDefragmentationInfo.npool(address()); }
         /** @return the value of the {@code maxBytesPerPass} field. */
-        @NativeType("VkDeviceSize")
-        public long maxBytesPerPass() { return VmaDefragmentationInfo.nmaxBytesPerPass(address()); }
+        public @NativeType("VkDeviceSize") long maxBytesPerPass() { return VmaDefragmentationInfo.nmaxBytesPerPass(address()); }
         /** @return the value of the {@code maxAllocationsPerPass} field. */
-        @NativeType("uint32_t")
-        public int maxAllocationsPerPass() { return VmaDefragmentationInfo.nmaxAllocationsPerPass(address()); }
+        public @NativeType("uint32_t") int maxAllocationsPerPass() { return VmaDefragmentationInfo.nmaxAllocationsPerPass(address()); }
         /** @return the value of the {@code pfnBreakCallback} field. */
-        @NativeType("PFN_vmaCheckDefragmentationBreakFunction")
-        public @Nullable VmaCheckDefragmentationBreakFunction pfnBreakCallback() { return VmaDefragmentationInfo.npfnBreakCallback(address()); }
+        public @Nullable @NativeType("PFN_vmaCheckDefragmentationBreakFunction") VmaCheckDefragmentationBreakFunction pfnBreakCallback() { return VmaDefragmentationInfo.npfnBreakCallback(address()); }
         /** @return the value of the {@code pBreakCallbackUserData} field. */
-        @NativeType("void *")
-        public long pBreakCallbackUserData() { return VmaDefragmentationInfo.npBreakCallbackUserData(address()); }
+        public @NativeType("void *") long pBreakCallbackUserData() { return VmaDefragmentationInfo.npBreakCallbackUserData(address()); }
 
         /** Sets the specified value to the {@code flags} field. */
         public VmaDefragmentationInfo.Buffer flags(@NativeType("VmaDefragmentationFlags") int value) { VmaDefragmentationInfo.nflags(address(), value); return this; }
@@ -361,7 +346,7 @@ public class VmaDefragmentationInfo extends Struct<VmaDefragmentationInfo> imple
         /** Sets the specified value to the {@code maxAllocationsPerPass} field. */
         public VmaDefragmentationInfo.Buffer maxAllocationsPerPass(@NativeType("uint32_t") int value) { VmaDefragmentationInfo.nmaxAllocationsPerPass(address(), value); return this; }
         /** Sets the specified value to the {@code pfnBreakCallback} field. */
-        public VmaDefragmentationInfo.Buffer pfnBreakCallback(@Nullable @NativeType("PFN_vmaCheckDefragmentationBreakFunction") VmaCheckDefragmentationBreakFunctionI value) { VmaDefragmentationInfo.npfnBreakCallback(address(), value); return this; }
+        public VmaDefragmentationInfo.Buffer pfnBreakCallback(@Nullable @NativeType("PFN_vmaCheckDefragmentationBreakFunction") VmaCheckDefragmentationBreakFunction value) { VmaDefragmentationInfo.npfnBreakCallback(address(), value); return this; }
         /** Sets the specified value to the {@code pBreakCallbackUserData} field. */
         public VmaDefragmentationInfo.Buffer pBreakCallbackUserData(@NativeType("void *") long value) { VmaDefragmentationInfo.npBreakCallbackUserData(address(), value); return this; }
 

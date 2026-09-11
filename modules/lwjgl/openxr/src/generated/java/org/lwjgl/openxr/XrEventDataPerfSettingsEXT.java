@@ -13,7 +13,6 @@ import org.lwjgl.*;
 import org.lwjgl.system.*;
 
 import static org.lwjgl.system.MemoryUtil.*;
-import static org.lwjgl.system.MemoryStack.*;
 
 /**
  * <pre>{@code
@@ -44,7 +43,7 @@ public class XrEventDataPerfSettingsEXT extends Struct<XrEventDataPerfSettingsEX
         TOLEVEL;
 
     static {
-        Layout layout = __struct(
+        var layout = __struct(
             __member(4),
             __member(POINTER_SIZE),
             __member(4),
@@ -80,30 +79,25 @@ public class XrEventDataPerfSettingsEXT extends Struct<XrEventDataPerfSettingsEX
      * <p>The created instance holds a strong reference to the container object.</p>
      */
     public XrEventDataPerfSettingsEXT(ByteBuffer container) {
-        super(memAddress(container), __checkContainer(container, SIZEOF));
+        __checkContainer(container, SIZEOF);
+        super(memAddress(container), container);
     }
 
     @Override
     public int sizeof() { return SIZEOF; }
 
     /** @return the value of the {@code type} field. */
-    @NativeType("XrStructureType")
-    public int type() { return ntype(address()); }
+    public @NativeType("XrStructureType") int type() { return ntype(address()); }
     /** @return the value of the {@code next} field. */
-    @NativeType("void const *")
-    public long next() { return nnext(address()); }
+    public @NativeType("void const *") long next() { return nnext(address()); }
     /** @return the value of the {@code domain} field. */
-    @NativeType("XrPerfSettingsDomainEXT")
-    public int domain() { return ndomain(address()); }
+    public @NativeType("XrPerfSettingsDomainEXT") int domain() { return ndomain(address()); }
     /** @return the value of the {@code subDomain} field. */
-    @NativeType("XrPerfSettingsSubDomainEXT")
-    public int subDomain() { return nsubDomain(address()); }
+    public @NativeType("XrPerfSettingsSubDomainEXT") int subDomain() { return nsubDomain(address()); }
     /** @return the value of the {@code fromLevel} field. */
-    @NativeType("XrPerfSettingsNotificationLevelEXT")
-    public int fromLevel() { return nfromLevel(address()); }
+    public @NativeType("XrPerfSettingsNotificationLevelEXT") int fromLevel() { return nfromLevel(address()); }
     /** @return the value of the {@code toLevel} field. */
-    @NativeType("XrPerfSettingsNotificationLevelEXT")
-    public int toLevel() { return ntoLevel(address()); }
+    public @NativeType("XrPerfSettingsNotificationLevelEXT") int toLevel() { return ntoLevel(address()); }
 
     /** Sets the specified value to the {@code type} field. */
     public XrEventDataPerfSettingsEXT type(@NativeType("XrStructureType") int value) { ntype(address(), value); return this; }
@@ -119,7 +113,6 @@ public class XrEventDataPerfSettingsEXT extends Struct<XrEventDataPerfSettingsEX
     ) {
         type(type);
         next(next);
-
         return this;
     }
 
@@ -149,7 +142,7 @@ public class XrEventDataPerfSettingsEXT extends Struct<XrEventDataPerfSettingsEX
 
     /** Returns a new {@code XrEventDataPerfSettingsEXT} instance allocated with {@link BufferUtils}. */
     public static XrEventDataPerfSettingsEXT create() {
-        ByteBuffer container = BufferUtils.createByteBuffer(SIZEOF);
+        var container = BufferUtils.createByteBuffer(SIZEOF);
         return new XrEventDataPerfSettingsEXT(memAddress(container), container);
     }
 
@@ -192,7 +185,7 @@ public class XrEventDataPerfSettingsEXT extends Struct<XrEventDataPerfSettingsEX
      * @param capacity the buffer capacity
      */
     public static XrEventDataPerfSettingsEXT.Buffer create(int capacity) {
-        ByteBuffer container = __create(capacity, SIZEOF);
+        var container = __create(capacity, SIZEOF);
         return new Buffer(memAddress(container), container, -1, 0, capacity, capacity);
     }
 
@@ -256,17 +249,17 @@ public class XrEventDataPerfSettingsEXT extends Struct<XrEventDataPerfSettingsEX
 
     // -----------------------------------
 
-    /** Unsafe version of {@link #type}. */
+    /** Unsafe version of {@link #type() type}. */
     public static int ntype(long struct) { return memGetInt(struct + XrEventDataPerfSettingsEXT.TYPE); }
-    /** Unsafe version of {@link #next}. */
+    /** Unsafe version of {@link #next() next}. */
     public static long nnext(long struct) { return memGetAddress(struct + XrEventDataPerfSettingsEXT.NEXT); }
-    /** Unsafe version of {@link #domain}. */
+    /** Unsafe version of {@link #domain() domain}. */
     public static int ndomain(long struct) { return memGetInt(struct + XrEventDataPerfSettingsEXT.DOMAIN); }
-    /** Unsafe version of {@link #subDomain}. */
+    /** Unsafe version of {@link #subDomain() subDomain}. */
     public static int nsubDomain(long struct) { return memGetInt(struct + XrEventDataPerfSettingsEXT.SUBDOMAIN); }
-    /** Unsafe version of {@link #fromLevel}. */
+    /** Unsafe version of {@link #fromLevel() fromLevel}. */
     public static int nfromLevel(long struct) { return memGetInt(struct + XrEventDataPerfSettingsEXT.FROMLEVEL); }
-    /** Unsafe version of {@link #toLevel}. */
+    /** Unsafe version of {@link #toLevel() toLevel}. */
     public static int ntoLevel(long struct) { return memGetInt(struct + XrEventDataPerfSettingsEXT.TOLEVEL); }
 
     /** Unsafe version of {@link #type(int) type}. */
@@ -318,23 +311,17 @@ public class XrEventDataPerfSettingsEXT extends Struct<XrEventDataPerfSettingsEX
         }
 
         /** @return the value of the {@code type} field. */
-        @NativeType("XrStructureType")
-        public int type() { return XrEventDataPerfSettingsEXT.ntype(address()); }
+        public @NativeType("XrStructureType") int type() { return XrEventDataPerfSettingsEXT.ntype(address()); }
         /** @return the value of the {@code next} field. */
-        @NativeType("void const *")
-        public long next() { return XrEventDataPerfSettingsEXT.nnext(address()); }
+        public @NativeType("void const *") long next() { return XrEventDataPerfSettingsEXT.nnext(address()); }
         /** @return the value of the {@code domain} field. */
-        @NativeType("XrPerfSettingsDomainEXT")
-        public int domain() { return XrEventDataPerfSettingsEXT.ndomain(address()); }
+        public @NativeType("XrPerfSettingsDomainEXT") int domain() { return XrEventDataPerfSettingsEXT.ndomain(address()); }
         /** @return the value of the {@code subDomain} field. */
-        @NativeType("XrPerfSettingsSubDomainEXT")
-        public int subDomain() { return XrEventDataPerfSettingsEXT.nsubDomain(address()); }
+        public @NativeType("XrPerfSettingsSubDomainEXT") int subDomain() { return XrEventDataPerfSettingsEXT.nsubDomain(address()); }
         /** @return the value of the {@code fromLevel} field. */
-        @NativeType("XrPerfSettingsNotificationLevelEXT")
-        public int fromLevel() { return XrEventDataPerfSettingsEXT.nfromLevel(address()); }
+        public @NativeType("XrPerfSettingsNotificationLevelEXT") int fromLevel() { return XrEventDataPerfSettingsEXT.nfromLevel(address()); }
         /** @return the value of the {@code toLevel} field. */
-        @NativeType("XrPerfSettingsNotificationLevelEXT")
-        public int toLevel() { return XrEventDataPerfSettingsEXT.ntoLevel(address()); }
+        public @NativeType("XrPerfSettingsNotificationLevelEXT") int toLevel() { return XrEventDataPerfSettingsEXT.ntoLevel(address()); }
 
         /** Sets the specified value to the {@code type} field. */
         public XrEventDataPerfSettingsEXT.Buffer type(@NativeType("XrStructureType") int value) { XrEventDataPerfSettingsEXT.ntype(address(), value); return this; }

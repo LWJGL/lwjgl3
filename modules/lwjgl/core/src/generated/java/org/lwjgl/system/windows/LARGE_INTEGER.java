@@ -13,7 +13,6 @@ import org.lwjgl.*;
 import org.lwjgl.system.*;
 
 import static org.lwjgl.system.MemoryUtil.*;
-import static org.lwjgl.system.MemoryStack.*;
 
 /**
  * <pre>{@code
@@ -41,7 +40,7 @@ public class LARGE_INTEGER extends Struct<LARGE_INTEGER> implements NativeResour
         QUADPART;
 
     static {
-        Layout layout = __union(
+        var layout = __union(
             __struct(
                 __member(4),
                 __member(4)
@@ -74,21 +73,19 @@ public class LARGE_INTEGER extends Struct<LARGE_INTEGER> implements NativeResour
      * <p>The created instance holds a strong reference to the container object.</p>
      */
     public LARGE_INTEGER(ByteBuffer container) {
-        super(memAddress(container), __checkContainer(container, SIZEOF));
+        __checkContainer(container, SIZEOF);
+        super(memAddress(container), container);
     }
 
     @Override
     public int sizeof() { return SIZEOF; }
 
     /** @return the value of the {@code u.LowPart} field. */
-    @NativeType("DWORD")
-    public int u_LowPart() { return nu_LowPart(address()); }
+    public @NativeType("DWORD") int u_LowPart() { return nu_LowPart(address()); }
     /** @return the value of the {@code u.HighPart} field. */
-    @NativeType("LONG")
-    public int u_HighPart() { return nu_HighPart(address()); }
+    public @NativeType("LONG") int u_HighPart() { return nu_HighPart(address()); }
     /** @return the value of the {@code QuadPart} field. */
-    @NativeType("LONGLONG")
-    public long QuadPart() { return nQuadPart(address()); }
+    public @NativeType("LONGLONG") long QuadPart() { return nQuadPart(address()); }
 
     /** Sets the specified value to the {@code LowPart} field. */
     public LARGE_INTEGER u_LowPart(@NativeType("DWORD") int value) { nu_LowPart(address(), value); return this; }
@@ -123,7 +120,7 @@ public class LARGE_INTEGER extends Struct<LARGE_INTEGER> implements NativeResour
 
     /** Returns a new {@code LARGE_INTEGER} instance allocated with {@link BufferUtils}. */
     public static LARGE_INTEGER create() {
-        ByteBuffer container = BufferUtils.createByteBuffer(SIZEOF);
+        var container = BufferUtils.createByteBuffer(SIZEOF);
         return new LARGE_INTEGER(memAddress(container), container);
     }
 
@@ -161,7 +158,7 @@ public class LARGE_INTEGER extends Struct<LARGE_INTEGER> implements NativeResour
      * @param capacity the buffer capacity
      */
     public static LARGE_INTEGER.Buffer create(int capacity) {
-        ByteBuffer container = __create(capacity, SIZEOF);
+        var container = __create(capacity, SIZEOF);
         return new Buffer(memAddress(container), container, -1, 0, capacity, capacity);
     }
 
@@ -220,11 +217,11 @@ public class LARGE_INTEGER extends Struct<LARGE_INTEGER> implements NativeResour
 
     // -----------------------------------
 
-    /** Unsafe version of {@link #u_LowPart}. */
+    /** Unsafe version of {@link #u_LowPart() u_LowPart}. */
     public static int nu_LowPart(long struct) { return memGetInt(struct + LARGE_INTEGER.U_LOWPART); }
-    /** Unsafe version of {@link #u_HighPart}. */
+    /** Unsafe version of {@link #u_HighPart() u_HighPart}. */
     public static int nu_HighPart(long struct) { return memGetInt(struct + LARGE_INTEGER.U_HIGHPART); }
-    /** Unsafe version of {@link #QuadPart}. */
+    /** Unsafe version of {@link #QuadPart() QuadPart}. */
     public static long nQuadPart(long struct) { return memGetLong(struct + LARGE_INTEGER.QUADPART); }
 
     /** Unsafe version of {@link #u_LowPart(int) u_LowPart}. */
@@ -278,14 +275,11 @@ public class LARGE_INTEGER extends Struct<LARGE_INTEGER> implements NativeResour
         }
 
         /** @return the value of the {@code u.LowPart} field. */
-        @NativeType("DWORD")
-        public int u_LowPart() { return LARGE_INTEGER.nu_LowPart(address()); }
+        public @NativeType("DWORD") int u_LowPart() { return LARGE_INTEGER.nu_LowPart(address()); }
         /** @return the value of the {@code u.HighPart} field. */
-        @NativeType("LONG")
-        public int u_HighPart() { return LARGE_INTEGER.nu_HighPart(address()); }
+        public @NativeType("LONG") int u_HighPart() { return LARGE_INTEGER.nu_HighPart(address()); }
         /** @return the value of the {@code QuadPart} field. */
-        @NativeType("LONGLONG")
-        public long QuadPart() { return LARGE_INTEGER.nQuadPart(address()); }
+        public @NativeType("LONGLONG") long QuadPart() { return LARGE_INTEGER.nQuadPart(address()); }
 
         /** Sets the specified value to the {@code LowPart} field. */
         public LARGE_INTEGER.Buffer u_LowPart(@NativeType("DWORD") int value) { LARGE_INTEGER.nu_LowPart(address(), value); return this; }

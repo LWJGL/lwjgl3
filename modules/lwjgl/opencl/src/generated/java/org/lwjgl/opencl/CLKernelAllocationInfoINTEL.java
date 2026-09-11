@@ -14,7 +14,6 @@ import org.lwjgl.system.*;
 
 import static org.lwjgl.system.Checks.*;
 import static org.lwjgl.system.MemoryUtil.*;
-import static org.lwjgl.system.MemoryStack.*;
 
 /**
  * <pre>{@code
@@ -42,7 +41,7 @@ public class CLKernelAllocationInfoINTEL extends Struct<CLKernelAllocationInfoIN
         ARG_INDEX;
 
     static {
-        Layout layout = __struct(
+        var layout = __struct(
             __member(POINTER_SIZE),
             __member(POINTER_SIZE),
             __member(4),
@@ -74,24 +73,21 @@ public class CLKernelAllocationInfoINTEL extends Struct<CLKernelAllocationInfoIN
      * <p>The created instance holds a strong reference to the container object.</p>
      */
     public CLKernelAllocationInfoINTEL(ByteBuffer container) {
-        super(memAddress(container), __checkContainer(container, SIZEOF));
+        __checkContainer(container, SIZEOF);
+        super(memAddress(container), container);
     }
 
     @Override
     public int sizeof() { return SIZEOF; }
 
     /** @return a {@link ByteBuffer} view of the data pointed to by the {@code base} field. */
-    @NativeType("void *")
-    public ByteBuffer base() { return nbase(address()); }
+    public @NativeType("void *") ByteBuffer base() { return nbase(address()); }
     /** @return the value of the {@code size} field. */
-    @NativeType("size_t")
-    public long size() { return nsize(address()); }
+    public @NativeType("size_t") long size() { return nsize(address()); }
     /** @return the value of the {@code type} field. */
-    @NativeType("cl_unified_shared_memory_type_intel")
-    public int type() { return ntype(address()); }
+    public @NativeType("cl_unified_shared_memory_type_intel") int type() { return ntype(address()); }
     /** @return the value of the {@code arg_index} field. */
-    @NativeType("cl_int")
-    public int arg_index() { return narg_index(address()); }
+    public @NativeType("cl_int") int arg_index() { return narg_index(address()); }
 
     /** Sets the address of the specified {@link ByteBuffer} to the {@code base} field. */
     public CLKernelAllocationInfoINTEL base(@NativeType("void *") ByteBuffer value) { nbase(address(), value); return this; }
@@ -109,7 +105,6 @@ public class CLKernelAllocationInfoINTEL extends Struct<CLKernelAllocationInfoIN
         base(base);
         type(type);
         arg_index(arg_index);
-
         return this;
     }
 
@@ -139,7 +134,7 @@ public class CLKernelAllocationInfoINTEL extends Struct<CLKernelAllocationInfoIN
 
     /** Returns a new {@code CLKernelAllocationInfoINTEL} instance allocated with {@link BufferUtils}. */
     public static CLKernelAllocationInfoINTEL create() {
-        ByteBuffer container = BufferUtils.createByteBuffer(SIZEOF);
+        var container = BufferUtils.createByteBuffer(SIZEOF);
         return new CLKernelAllocationInfoINTEL(memAddress(container), container);
     }
 
@@ -177,7 +172,7 @@ public class CLKernelAllocationInfoINTEL extends Struct<CLKernelAllocationInfoIN
      * @param capacity the buffer capacity
      */
     public static CLKernelAllocationInfoINTEL.Buffer create(int capacity) {
-        ByteBuffer container = __create(capacity, SIZEOF);
+        var container = __create(capacity, SIZEOF);
         return new Buffer(memAddress(container), container, -1, 0, capacity, capacity);
     }
 
@@ -238,15 +233,18 @@ public class CLKernelAllocationInfoINTEL extends Struct<CLKernelAllocationInfoIN
 
     /** Unsafe version of {@link #base() base}. */
     public static ByteBuffer nbase(long struct) { return memByteBuffer(memGetAddress(struct + CLKernelAllocationInfoINTEL.BASE), (int)nsize(struct)); }
-    /** Unsafe version of {@link #size}. */
+    /** Unsafe version of {@link #size() size}. */
     public static long nsize(long struct) { return memGetAddress(struct + CLKernelAllocationInfoINTEL.SIZE); }
-    /** Unsafe version of {@link #type}. */
+    /** Unsafe version of {@link #type() type}. */
     public static int ntype(long struct) { return memGetInt(struct + CLKernelAllocationInfoINTEL.TYPE); }
-    /** Unsafe version of {@link #arg_index}. */
+    /** Unsafe version of {@link #arg_index() arg_index}. */
     public static int narg_index(long struct) { return memGetInt(struct + CLKernelAllocationInfoINTEL.ARG_INDEX); }
 
     /** Unsafe version of {@link #base(ByteBuffer) base}. */
-    public static void nbase(long struct, ByteBuffer value) { memPutAddress(struct + CLKernelAllocationInfoINTEL.BASE, memAddress(value)); nsize(struct, value.remaining()); }
+    public static void nbase(long struct, ByteBuffer value) {
+        memPutAddress(struct + CLKernelAllocationInfoINTEL.BASE, memAddress(value));
+        nsize(struct, value.remaining());
+    }
     /** Sets the specified value to the {@code size} field of the specified {@code struct}. */
     public static void nsize(long struct, long value) { memPutAddress(struct + CLKernelAllocationInfoINTEL.SIZE, value); }
     /** Unsafe version of {@link #type(int) type}. */
@@ -307,17 +305,13 @@ public class CLKernelAllocationInfoINTEL extends Struct<CLKernelAllocationInfoIN
         }
 
         /** @return a {@link ByteBuffer} view of the data pointed to by the {@code base} field. */
-        @NativeType("void *")
-        public ByteBuffer base() { return CLKernelAllocationInfoINTEL.nbase(address()); }
+        public @NativeType("void *") ByteBuffer base() { return CLKernelAllocationInfoINTEL.nbase(address()); }
         /** @return the value of the {@code size} field. */
-        @NativeType("size_t")
-        public long size() { return CLKernelAllocationInfoINTEL.nsize(address()); }
+        public @NativeType("size_t") long size() { return CLKernelAllocationInfoINTEL.nsize(address()); }
         /** @return the value of the {@code type} field. */
-        @NativeType("cl_unified_shared_memory_type_intel")
-        public int type() { return CLKernelAllocationInfoINTEL.ntype(address()); }
+        public @NativeType("cl_unified_shared_memory_type_intel") int type() { return CLKernelAllocationInfoINTEL.ntype(address()); }
         /** @return the value of the {@code arg_index} field. */
-        @NativeType("cl_int")
-        public int arg_index() { return CLKernelAllocationInfoINTEL.narg_index(address()); }
+        public @NativeType("cl_int") int arg_index() { return CLKernelAllocationInfoINTEL.narg_index(address()); }
 
         /** Sets the address of the specified {@link ByteBuffer} to the {@code base} field. */
         public CLKernelAllocationInfoINTEL.Buffer base(@NativeType("void *") ByteBuffer value) { CLKernelAllocationInfoINTEL.nbase(address(), value); return this; }

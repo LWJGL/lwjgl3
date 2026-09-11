@@ -13,7 +13,6 @@ import org.lwjgl.*;
 import org.lwjgl.system.*;
 
 import static org.lwjgl.system.MemoryUtil.*;
-import static org.lwjgl.system.MemoryStack.*;
 
 /**
  * <pre><code>
@@ -41,7 +40,7 @@ public class SpvcReflectedBuiltinResource extends Struct<SpvcReflectedBuiltinRes
     static {
         SpvcReflectedResource.createSafe(NULL);
 
-        Layout layout = __struct(
+        var layout = __struct(
             __member(4),
             __member(4),
             __member(SpvcReflectedResource.SIZEOF, SpvcReflectedResource.ALIGNOF)
@@ -71,21 +70,19 @@ public class SpvcReflectedBuiltinResource extends Struct<SpvcReflectedBuiltinRes
      * <p>The created instance holds a strong reference to the container object.</p>
      */
     public SpvcReflectedBuiltinResource(ByteBuffer container) {
-        super(memAddress(container), __checkContainer(container, SIZEOF));
+        __checkContainer(container, SIZEOF);
+        super(memAddress(container), container);
     }
 
     @Override
     public int sizeof() { return SIZEOF; }
 
     /** @return the value of the {@code builtin} field. */
-    @NativeType("SpvBuiltIn")
-    public int builtin() { return nbuiltin(address()); }
+    public @NativeType("SpvBuiltIn") int builtin() { return nbuiltin(address()); }
     /** @return the value of the {@code value_type_id} field. */
-    @NativeType("spvc_type_id")
-    public int value_type_id() { return nvalue_type_id(address()); }
+    public @NativeType("spvc_type_id") int value_type_id() { return nvalue_type_id(address()); }
     /** @return a {@link SpvcReflectedResource} view of the {@code resource} field. */
-    @NativeType("spvc_reflected_resource")
-    public SpvcReflectedResource resource() { return nresource(address()); }
+    public @NativeType("spvc_reflected_resource") SpvcReflectedResource resource() { return nresource(address()); }
 
     /** Sets the specified value to the {@code builtin} field. */
     public SpvcReflectedBuiltinResource builtin(@NativeType("SpvBuiltIn") int value) { nbuiltin(address(), value); return this; }
@@ -105,7 +102,6 @@ public class SpvcReflectedBuiltinResource extends Struct<SpvcReflectedBuiltinRes
         builtin(builtin);
         value_type_id(value_type_id);
         resource(resource);
-
         return this;
     }
 
@@ -135,7 +131,7 @@ public class SpvcReflectedBuiltinResource extends Struct<SpvcReflectedBuiltinRes
 
     /** Returns a new {@code SpvcReflectedBuiltinResource} instance allocated with {@link BufferUtils}. */
     public static SpvcReflectedBuiltinResource create() {
-        ByteBuffer container = BufferUtils.createByteBuffer(SIZEOF);
+        var container = BufferUtils.createByteBuffer(SIZEOF);
         return new SpvcReflectedBuiltinResource(memAddress(container), container);
     }
 
@@ -173,7 +169,7 @@ public class SpvcReflectedBuiltinResource extends Struct<SpvcReflectedBuiltinRes
      * @param capacity the buffer capacity
      */
     public static SpvcReflectedBuiltinResource.Buffer create(int capacity) {
-        ByteBuffer container = __create(capacity, SIZEOF);
+        var container = __create(capacity, SIZEOF);
         return new Buffer(memAddress(container), container, -1, 0, capacity, capacity);
     }
 
@@ -232,11 +228,11 @@ public class SpvcReflectedBuiltinResource extends Struct<SpvcReflectedBuiltinRes
 
     // -----------------------------------
 
-    /** Unsafe version of {@link #builtin}. */
+    /** Unsafe version of {@link #builtin() builtin}. */
     public static int nbuiltin(long struct) { return memGetInt(struct + SpvcReflectedBuiltinResource.BUILTIN); }
-    /** Unsafe version of {@link #value_type_id}. */
+    /** Unsafe version of {@link #value_type_id() value_type_id}. */
     public static int nvalue_type_id(long struct) { return memGetInt(struct + SpvcReflectedBuiltinResource.VALUE_TYPE_ID); }
-    /** Unsafe version of {@link #resource}. */
+    /** Unsafe version of {@link #resource() resource}. */
     public static SpvcReflectedResource nresource(long struct) { return SpvcReflectedResource.create(struct + SpvcReflectedBuiltinResource.RESOURCE); }
 
     /** Unsafe version of {@link #builtin(int) builtin}. */
@@ -299,14 +295,11 @@ public class SpvcReflectedBuiltinResource extends Struct<SpvcReflectedBuiltinRes
         }
 
         /** @return the value of the {@code builtin} field. */
-        @NativeType("SpvBuiltIn")
-        public int builtin() { return SpvcReflectedBuiltinResource.nbuiltin(address()); }
+        public @NativeType("SpvBuiltIn") int builtin() { return SpvcReflectedBuiltinResource.nbuiltin(address()); }
         /** @return the value of the {@code value_type_id} field. */
-        @NativeType("spvc_type_id")
-        public int value_type_id() { return SpvcReflectedBuiltinResource.nvalue_type_id(address()); }
+        public @NativeType("spvc_type_id") int value_type_id() { return SpvcReflectedBuiltinResource.nvalue_type_id(address()); }
         /** @return a {@link SpvcReflectedResource} view of the {@code resource} field. */
-        @NativeType("spvc_reflected_resource")
-        public SpvcReflectedResource resource() { return SpvcReflectedBuiltinResource.nresource(address()); }
+        public @NativeType("spvc_reflected_resource") SpvcReflectedResource resource() { return SpvcReflectedBuiltinResource.nresource(address()); }
 
         /** Sets the specified value to the {@code builtin} field. */
         public SpvcReflectedBuiltinResource.Buffer builtin(@NativeType("SpvBuiltIn") int value) { SpvcReflectedBuiltinResource.nbuiltin(address(), value); return this; }

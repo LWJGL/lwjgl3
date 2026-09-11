@@ -13,7 +13,6 @@ import org.lwjgl.*;
 import org.lwjgl.system.*;
 
 import static org.lwjgl.system.MemoryUtil.*;
-import static org.lwjgl.system.MemoryStack.*;
 
 /**
  * <pre>{@code
@@ -38,7 +37,7 @@ public class VkPhysicalDeviceCommandBufferInheritanceFeaturesNV extends Struct<V
         COMMANDBUFFERINHERITANCE;
 
     static {
-        Layout layout = __struct(
+        var layout = __struct(
             __member(4),
             __member(POINTER_SIZE),
             __member(4)
@@ -68,21 +67,19 @@ public class VkPhysicalDeviceCommandBufferInheritanceFeaturesNV extends Struct<V
      * <p>The created instance holds a strong reference to the container object.</p>
      */
     public VkPhysicalDeviceCommandBufferInheritanceFeaturesNV(ByteBuffer container) {
-        super(memAddress(container), __checkContainer(container, SIZEOF));
+        __checkContainer(container, SIZEOF);
+        super(memAddress(container), container);
     }
 
     @Override
     public int sizeof() { return SIZEOF; }
 
     /** @return the value of the {@code sType} field. */
-    @NativeType("VkStructureType")
-    public int sType() { return nsType(address()); }
+    public @NativeType("VkStructureType") int sType() { return nsType(address()); }
     /** @return the value of the {@code pNext} field. */
-    @NativeType("void *")
-    public long pNext() { return npNext(address()); }
+    public @NativeType("void *") long pNext() { return npNext(address()); }
     /** @return the value of the {@code commandBufferInheritance} field. */
-    @NativeType("VkBool32")
-    public boolean commandBufferInheritance() { return ncommandBufferInheritance(address()) != 0; }
+    public @NativeType("VkBool32") boolean commandBufferInheritance() { return ncommandBufferInheritance(address()) != 0; }
 
     /** Sets the specified value to the {@code sType} field. */
     public VkPhysicalDeviceCommandBufferInheritanceFeaturesNV sType(@NativeType("VkStructureType") int value) { nsType(address(), value); return this; }
@@ -102,7 +99,6 @@ public class VkPhysicalDeviceCommandBufferInheritanceFeaturesNV extends Struct<V
         sType(sType);
         pNext(pNext);
         commandBufferInheritance(commandBufferInheritance);
-
         return this;
     }
 
@@ -132,7 +128,7 @@ public class VkPhysicalDeviceCommandBufferInheritanceFeaturesNV extends Struct<V
 
     /** Returns a new {@code VkPhysicalDeviceCommandBufferInheritanceFeaturesNV} instance allocated with {@link BufferUtils}. */
     public static VkPhysicalDeviceCommandBufferInheritanceFeaturesNV create() {
-        ByteBuffer container = BufferUtils.createByteBuffer(SIZEOF);
+        var container = BufferUtils.createByteBuffer(SIZEOF);
         return new VkPhysicalDeviceCommandBufferInheritanceFeaturesNV(memAddress(container), container);
     }
 
@@ -170,7 +166,7 @@ public class VkPhysicalDeviceCommandBufferInheritanceFeaturesNV extends Struct<V
      * @param capacity the buffer capacity
      */
     public static VkPhysicalDeviceCommandBufferInheritanceFeaturesNV.Buffer create(int capacity) {
-        ByteBuffer container = __create(capacity, SIZEOF);
+        var container = __create(capacity, SIZEOF);
         return new Buffer(memAddress(container), container, -1, 0, capacity, capacity);
     }
 
@@ -229,11 +225,11 @@ public class VkPhysicalDeviceCommandBufferInheritanceFeaturesNV extends Struct<V
 
     // -----------------------------------
 
-    /** Unsafe version of {@link #sType}. */
+    /** Unsafe version of {@link #sType() sType}. */
     public static int nsType(long struct) { return memGetInt(struct + VkPhysicalDeviceCommandBufferInheritanceFeaturesNV.STYPE); }
-    /** Unsafe version of {@link #pNext}. */
+    /** Unsafe version of {@link #pNext() pNext}. */
     public static long npNext(long struct) { return memGetAddress(struct + VkPhysicalDeviceCommandBufferInheritanceFeaturesNV.PNEXT); }
-    /** Unsafe version of {@link #commandBufferInheritance}. */
+    /** Unsafe version of {@link #commandBufferInheritance() commandBufferInheritance}. */
     public static int ncommandBufferInheritance(long struct) { return memGetInt(struct + VkPhysicalDeviceCommandBufferInheritanceFeaturesNV.COMMANDBUFFERINHERITANCE); }
 
     /** Unsafe version of {@link #sType(int) sType}. */
@@ -287,14 +283,11 @@ public class VkPhysicalDeviceCommandBufferInheritanceFeaturesNV extends Struct<V
         }
 
         /** @return the value of the {@code sType} field. */
-        @NativeType("VkStructureType")
-        public int sType() { return VkPhysicalDeviceCommandBufferInheritanceFeaturesNV.nsType(address()); }
+        public @NativeType("VkStructureType") int sType() { return VkPhysicalDeviceCommandBufferInheritanceFeaturesNV.nsType(address()); }
         /** @return the value of the {@code pNext} field. */
-        @NativeType("void *")
-        public long pNext() { return VkPhysicalDeviceCommandBufferInheritanceFeaturesNV.npNext(address()); }
+        public @NativeType("void *") long pNext() { return VkPhysicalDeviceCommandBufferInheritanceFeaturesNV.npNext(address()); }
         /** @return the value of the {@code commandBufferInheritance} field. */
-        @NativeType("VkBool32")
-        public boolean commandBufferInheritance() { return VkPhysicalDeviceCommandBufferInheritanceFeaturesNV.ncommandBufferInheritance(address()) != 0; }
+        public @NativeType("VkBool32") boolean commandBufferInheritance() { return VkPhysicalDeviceCommandBufferInheritanceFeaturesNV.ncommandBufferInheritance(address()) != 0; }
 
         /** Sets the specified value to the {@code sType} field. */
         public VkPhysicalDeviceCommandBufferInheritanceFeaturesNV.Buffer sType(@NativeType("VkStructureType") int value) { VkPhysicalDeviceCommandBufferInheritanceFeaturesNV.nsType(address(), value); return this; }

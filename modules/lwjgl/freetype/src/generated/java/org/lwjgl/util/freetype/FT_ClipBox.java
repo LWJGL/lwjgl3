@@ -13,7 +13,6 @@ import org.lwjgl.*;
 import org.lwjgl.system.*;
 
 import static org.lwjgl.system.MemoryUtil.*;
-import static org.lwjgl.system.MemoryStack.*;
 
 /**
  * <pre><code>
@@ -42,7 +41,7 @@ public class FT_ClipBox extends Struct<FT_ClipBox> implements NativeResource {
     static {
         FT_Vector.createSafe(NULL);
 
-        Layout layout = __struct(
+        var layout = __struct(
             __member(FT_Vector.SIZEOF, FT_Vector.ALIGNOF),
             __member(FT_Vector.SIZEOF, FT_Vector.ALIGNOF),
             __member(FT_Vector.SIZEOF, FT_Vector.ALIGNOF),
@@ -74,7 +73,8 @@ public class FT_ClipBox extends Struct<FT_ClipBox> implements NativeResource {
      * <p>The created instance holds a strong reference to the container object.</p>
      */
     public FT_ClipBox(ByteBuffer container) {
-        super(memAddress(container), __checkContainer(container, SIZEOF));
+        __checkContainer(container, SIZEOF);
+        super(memAddress(container), container);
     }
 
     @Override
@@ -103,7 +103,7 @@ public class FT_ClipBox extends Struct<FT_ClipBox> implements NativeResource {
 
     /** Returns a new {@code FT_ClipBox} instance allocated with {@link BufferUtils}. */
     public static FT_ClipBox create() {
-        ByteBuffer container = BufferUtils.createByteBuffer(SIZEOF);
+        var container = BufferUtils.createByteBuffer(SIZEOF);
         return new FT_ClipBox(memAddress(container), container);
     }
 
@@ -141,7 +141,7 @@ public class FT_ClipBox extends Struct<FT_ClipBox> implements NativeResource {
      * @param capacity the buffer capacity
      */
     public static FT_ClipBox.Buffer create(int capacity) {
-        ByteBuffer container = __create(capacity, SIZEOF);
+        var container = __create(capacity, SIZEOF);
         return new Buffer(memAddress(container), container, -1, 0, capacity, capacity);
     }
 
@@ -200,13 +200,13 @@ public class FT_ClipBox extends Struct<FT_ClipBox> implements NativeResource {
 
     // -----------------------------------
 
-    /** Unsafe version of {@link #bottom_left}. */
+    /** Unsafe version of {@link #bottom_left() bottom_left}. */
     public static FT_Vector nbottom_left(long struct) { return FT_Vector.create(struct + FT_ClipBox.BOTTOM_LEFT); }
-    /** Unsafe version of {@link #top_left}. */
+    /** Unsafe version of {@link #top_left() top_left}. */
     public static FT_Vector ntop_left(long struct) { return FT_Vector.create(struct + FT_ClipBox.TOP_LEFT); }
-    /** Unsafe version of {@link #top_right}. */
+    /** Unsafe version of {@link #top_right() top_right}. */
     public static FT_Vector ntop_right(long struct) { return FT_Vector.create(struct + FT_ClipBox.TOP_RIGHT); }
-    /** Unsafe version of {@link #bottom_right}. */
+    /** Unsafe version of {@link #bottom_right() bottom_right}. */
     public static FT_Vector nbottom_right(long struct) { return FT_Vector.create(struct + FT_ClipBox.BOTTOM_RIGHT); }
 
     // -----------------------------------

@@ -13,7 +13,6 @@ import org.lwjgl.*;
 import org.lwjgl.system.*;
 
 import static org.lwjgl.system.MemoryUtil.*;
-import static org.lwjgl.system.MemoryStack.*;
 
 /**
  * <pre>{@code
@@ -38,7 +37,7 @@ public class VkDataGraphPipelineDispatchInfoARM extends Struct<VkDataGraphPipeli
         FLAGS;
 
     static {
-        Layout layout = __struct(
+        var layout = __struct(
             __member(4),
             __member(POINTER_SIZE),
             __member(8)
@@ -68,21 +67,19 @@ public class VkDataGraphPipelineDispatchInfoARM extends Struct<VkDataGraphPipeli
      * <p>The created instance holds a strong reference to the container object.</p>
      */
     public VkDataGraphPipelineDispatchInfoARM(ByteBuffer container) {
-        super(memAddress(container), __checkContainer(container, SIZEOF));
+        __checkContainer(container, SIZEOF);
+        super(memAddress(container), container);
     }
 
     @Override
     public int sizeof() { return SIZEOF; }
 
     /** @return the value of the {@code sType} field. */
-    @NativeType("VkStructureType")
-    public int sType() { return nsType(address()); }
+    public @NativeType("VkStructureType") int sType() { return nsType(address()); }
     /** @return the value of the {@code pNext} field. */
-    @NativeType("void *")
-    public long pNext() { return npNext(address()); }
+    public @NativeType("void *") long pNext() { return npNext(address()); }
     /** @return the value of the {@code flags} field. */
-    @NativeType("VkDataGraphPipelineDispatchFlagsARM")
-    public long flags() { return nflags(address()); }
+    public @NativeType("VkDataGraphPipelineDispatchFlagsARM") long flags() { return nflags(address()); }
 
     /** Sets the specified value to the {@code sType} field. */
     public VkDataGraphPipelineDispatchInfoARM sType(@NativeType("VkStructureType") int value) { nsType(address(), value); return this; }
@@ -104,7 +101,6 @@ public class VkDataGraphPipelineDispatchInfoARM extends Struct<VkDataGraphPipeli
         sType(sType);
         pNext(pNext);
         flags(flags);
-
         return this;
     }
 
@@ -134,7 +130,7 @@ public class VkDataGraphPipelineDispatchInfoARM extends Struct<VkDataGraphPipeli
 
     /** Returns a new {@code VkDataGraphPipelineDispatchInfoARM} instance allocated with {@link BufferUtils}. */
     public static VkDataGraphPipelineDispatchInfoARM create() {
-        ByteBuffer container = BufferUtils.createByteBuffer(SIZEOF);
+        var container = BufferUtils.createByteBuffer(SIZEOF);
         return new VkDataGraphPipelineDispatchInfoARM(memAddress(container), container);
     }
 
@@ -172,7 +168,7 @@ public class VkDataGraphPipelineDispatchInfoARM extends Struct<VkDataGraphPipeli
      * @param capacity the buffer capacity
      */
     public static VkDataGraphPipelineDispatchInfoARM.Buffer create(int capacity) {
-        ByteBuffer container = __create(capacity, SIZEOF);
+        var container = __create(capacity, SIZEOF);
         return new Buffer(memAddress(container), container, -1, 0, capacity, capacity);
     }
 
@@ -231,11 +227,11 @@ public class VkDataGraphPipelineDispatchInfoARM extends Struct<VkDataGraphPipeli
 
     // -----------------------------------
 
-    /** Unsafe version of {@link #sType}. */
+    /** Unsafe version of {@link #sType() sType}. */
     public static int nsType(long struct) { return memGetInt(struct + VkDataGraphPipelineDispatchInfoARM.STYPE); }
-    /** Unsafe version of {@link #pNext}. */
+    /** Unsafe version of {@link #pNext() pNext}. */
     public static long npNext(long struct) { return memGetAddress(struct + VkDataGraphPipelineDispatchInfoARM.PNEXT); }
-    /** Unsafe version of {@link #flags}. */
+    /** Unsafe version of {@link #flags() flags}. */
     public static long nflags(long struct) { return memGetLong(struct + VkDataGraphPipelineDispatchInfoARM.FLAGS); }
 
     /** Unsafe version of {@link #sType(int) sType}. */
@@ -289,14 +285,11 @@ public class VkDataGraphPipelineDispatchInfoARM extends Struct<VkDataGraphPipeli
         }
 
         /** @return the value of the {@code sType} field. */
-        @NativeType("VkStructureType")
-        public int sType() { return VkDataGraphPipelineDispatchInfoARM.nsType(address()); }
+        public @NativeType("VkStructureType") int sType() { return VkDataGraphPipelineDispatchInfoARM.nsType(address()); }
         /** @return the value of the {@code pNext} field. */
-        @NativeType("void *")
-        public long pNext() { return VkDataGraphPipelineDispatchInfoARM.npNext(address()); }
+        public @NativeType("void *") long pNext() { return VkDataGraphPipelineDispatchInfoARM.npNext(address()); }
         /** @return the value of the {@code flags} field. */
-        @NativeType("VkDataGraphPipelineDispatchFlagsARM")
-        public long flags() { return VkDataGraphPipelineDispatchInfoARM.nflags(address()); }
+        public @NativeType("VkDataGraphPipelineDispatchFlagsARM") long flags() { return VkDataGraphPipelineDispatchInfoARM.nflags(address()); }
 
         /** Sets the specified value to the {@code sType} field. */
         public VkDataGraphPipelineDispatchInfoARM.Buffer sType(@NativeType("VkStructureType") int value) { VkDataGraphPipelineDispatchInfoARM.nsType(address(), value); return this; }

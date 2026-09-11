@@ -5,15 +5,27 @@
  */
 package org.lwjgl.egl;
 
-import org.lwjgl.*;
+import org.jspecify.annotations.*;
 
+import java.lang.foreign.*;
+
+import org.lwjgl.*;
 import org.lwjgl.system.*;
+import org.lwjgl.system.ffm.*;
 
 import static org.lwjgl.system.Checks.*;
-import static org.lwjgl.system.JNI.*;
 import static org.lwjgl.system.MemoryUtil.*;
+import static org.lwjgl.system.ffm.FFM.*;
 
 public class KHRCLEvent2 {
+
+    public static final Binding $ = ffmGenerate(Binding.class, EGL.LIBRARY_CONFIG);
+
+    @FFMFunctionAddress
+    @FFMPrefix("egl")
+    public interface Binding {
+        @FFMPointer long CreateSync64KHR(MemorySegment __functionAddress, @FFMPointer long dpy, @FFMUnsigned int type, @FFMNullable @FFMPointer long attrib_list);
+    }
 
     public static final int
         EGL_CL_EVENT_HANDLE_KHR        = 0x309C,
@@ -28,21 +40,16 @@ public class KHRCLEvent2 {
 
     /** {@code EGLSyncKHR eglCreateSync64KHR(EGLDisplay dpy, EGLenum type, EGLAttribKHR const * attrib_list)} */
     public static long neglCreateSync64KHR(long dpy, int type, long attrib_list) {
-        long __functionAddress = EGL.getCapabilities().eglCreateSync64KHR;
-        if (CHECKS) {
-            check(__functionAddress);
-            check(dpy);
-        }
-        return callPPP(dpy, type, attrib_list, __functionAddress);
+        var __functionAddress = EGL.getCapabilities().eglCreateSync64KHR;
+        return $.CreateSync64KHR(__functionAddress, dpy, type, attrib_list);
     }
 
     /** {@code EGLSyncKHR eglCreateSync64KHR(EGLDisplay dpy, EGLenum type, EGLAttribKHR const * attrib_list)} */
-    @NativeType("EGLSyncKHR")
-    public static long eglCreateSync64KHR(@NativeType("EGLDisplay") long dpy, @NativeType("EGLenum") int type, @NativeType("EGLAttribKHR const *") PointerBuffer attrib_list) {
+    public static @NativeType("EGLSyncKHR") long eglCreateSync64KHR(@NativeType("EGLDisplay") long dpy, @NativeType("EGLenum") int type, @Nullable @NativeType("EGLAttribKHR const *") PointerBuffer attrib_list) {
         if (CHECKS) {
-            checkNT(attrib_list, EGL10.EGL_NONE);
+            checkNTSafe(attrib_list, EGL10.EGL_NONE);
         }
-        return neglCreateSync64KHR(dpy, type, memAddress(attrib_list));
+        return neglCreateSync64KHR(dpy, type, memAddressSafe(attrib_list));
     }
 
 }

@@ -13,7 +13,6 @@ import org.lwjgl.*;
 import org.lwjgl.system.*;
 
 import static org.lwjgl.system.MemoryUtil.*;
-import static org.lwjgl.system.MemoryStack.*;
 
 /**
  * <pre>{@code
@@ -40,7 +39,7 @@ public class RECT extends Struct<RECT> implements NativeResource {
         BOTTOM;
 
     static {
-        Layout layout = __struct(
+        var layout = __struct(
             __member(4),
             __member(4),
             __member(4),
@@ -72,24 +71,21 @@ public class RECT extends Struct<RECT> implements NativeResource {
      * <p>The created instance holds a strong reference to the container object.</p>
      */
     public RECT(ByteBuffer container) {
-        super(memAddress(container), __checkContainer(container, SIZEOF));
+        __checkContainer(container, SIZEOF);
+        super(memAddress(container), container);
     }
 
     @Override
     public int sizeof() { return SIZEOF; }
 
     /** @return the value of the {@code left} field. */
-    @NativeType("LONG")
-    public int left() { return nleft(address()); }
+    public @NativeType("LONG") int left() { return nleft(address()); }
     /** @return the value of the {@code top} field. */
-    @NativeType("LONG")
-    public int top() { return ntop(address()); }
+    public @NativeType("LONG") int top() { return ntop(address()); }
     /** @return the value of the {@code right} field. */
-    @NativeType("LONG")
-    public int right() { return nright(address()); }
+    public @NativeType("LONG") int right() { return nright(address()); }
     /** @return the value of the {@code bottom} field. */
-    @NativeType("LONG")
-    public int bottom() { return nbottom(address()); }
+    public @NativeType("LONG") int bottom() { return nbottom(address()); }
 
     /** Sets the specified value to the {@code left} field. */
     public RECT left(@NativeType("LONG") int value) { nleft(address(), value); return this; }
@@ -111,7 +107,6 @@ public class RECT extends Struct<RECT> implements NativeResource {
         top(top);
         right(right);
         bottom(bottom);
-
         return this;
     }
 
@@ -141,7 +136,7 @@ public class RECT extends Struct<RECT> implements NativeResource {
 
     /** Returns a new {@code RECT} instance allocated with {@link BufferUtils}. */
     public static RECT create() {
-        ByteBuffer container = BufferUtils.createByteBuffer(SIZEOF);
+        var container = BufferUtils.createByteBuffer(SIZEOF);
         return new RECT(memAddress(container), container);
     }
 
@@ -179,7 +174,7 @@ public class RECT extends Struct<RECT> implements NativeResource {
      * @param capacity the buffer capacity
      */
     public static RECT.Buffer create(int capacity) {
-        ByteBuffer container = __create(capacity, SIZEOF);
+        var container = __create(capacity, SIZEOF);
         return new Buffer(memAddress(container), container, -1, 0, capacity, capacity);
     }
 
@@ -238,13 +233,13 @@ public class RECT extends Struct<RECT> implements NativeResource {
 
     // -----------------------------------
 
-    /** Unsafe version of {@link #left}. */
+    /** Unsafe version of {@link #left() left}. */
     public static int nleft(long struct) { return memGetInt(struct + RECT.LEFT); }
-    /** Unsafe version of {@link #top}. */
+    /** Unsafe version of {@link #top() top}. */
     public static int ntop(long struct) { return memGetInt(struct + RECT.TOP); }
-    /** Unsafe version of {@link #right}. */
+    /** Unsafe version of {@link #right() right}. */
     public static int nright(long struct) { return memGetInt(struct + RECT.RIGHT); }
-    /** Unsafe version of {@link #bottom}. */
+    /** Unsafe version of {@link #bottom() bottom}. */
     public static int nbottom(long struct) { return memGetInt(struct + RECT.BOTTOM); }
 
     /** Unsafe version of {@link #left(int) left}. */
@@ -300,17 +295,13 @@ public class RECT extends Struct<RECT> implements NativeResource {
         }
 
         /** @return the value of the {@code left} field. */
-        @NativeType("LONG")
-        public int left() { return RECT.nleft(address()); }
+        public @NativeType("LONG") int left() { return RECT.nleft(address()); }
         /** @return the value of the {@code top} field. */
-        @NativeType("LONG")
-        public int top() { return RECT.ntop(address()); }
+        public @NativeType("LONG") int top() { return RECT.ntop(address()); }
         /** @return the value of the {@code right} field. */
-        @NativeType("LONG")
-        public int right() { return RECT.nright(address()); }
+        public @NativeType("LONG") int right() { return RECT.nright(address()); }
         /** @return the value of the {@code bottom} field. */
-        @NativeType("LONG")
-        public int bottom() { return RECT.nbottom(address()); }
+        public @NativeType("LONG") int bottom() { return RECT.nbottom(address()); }
 
         /** Sets the specified value to the {@code left} field. */
         public RECT.Buffer left(@NativeType("LONG") int value) { RECT.nleft(address(), value); return this; }

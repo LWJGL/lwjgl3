@@ -14,7 +14,6 @@ import org.lwjgl.system.*;
 
 import static org.lwjgl.system.Checks.*;
 import static org.lwjgl.system.MemoryUtil.*;
-import static org.lwjgl.system.MemoryStack.*;
 
 /**
  * <pre><code>
@@ -26,14 +25,14 @@ import static org.lwjgl.system.MemoryStack.*;
  *     rmtU32 msSleepBetweenServerUpdates;
  *     rmtU32 messageQueueSizeInBytes;
  *     rmtU32 maxNbMessagesPerUpdate;
- *     {@link RMTMallocI rmtMallocPtr} _malloc;
- *     {@link RMTReallocI rmtReallocPtr} realloc;
- *     {@link RMTFreeI rmtFreePtr} _free;
+ *     {@link RMTMalloc rmtMallocPtr} _malloc;
+ *     {@link RMTRealloc rmtReallocPtr} realloc;
+ *     {@link RMTFree rmtFreePtr} _free;
  *     void * mm_context;
- *     {@link RMTInputHandlerI rmtInputHandlerPtr} input_handler;
- *     {@link RMTSampleTreeHandlerI rmtSampleTreeHandlerPtr} sampletree_handler;
+ *     {@link RMTInputHandler rmtInputHandlerPtr} input_handler;
+ *     {@link RMTSampleTreeHandler rmtSampleTreeHandlerPtr} sampletree_handler;
  *     void * sampletree_context;
- *     {@link RMTPropertyHandlerI rmtPropertyHandlerPtr} snapshot_callback;
+ *     {@link RMTPropertyHandler rmtPropertyHandlerPtr} snapshot_callback;
  *     void * snapshot_context;
  *     void * input_handler_context;
  *     rmtPStr logPath;
@@ -70,14 +69,14 @@ public class RMTSettings extends Struct<RMTSettings> implements NativeResource {
         LOGPATH;
 
     static {
-        java.util.Objects.requireNonNull(RMTMallocI.DESCRIPTOR);
-        java.util.Objects.requireNonNull(RMTReallocI.DESCRIPTOR);
-        java.util.Objects.requireNonNull(RMTFreeI.DESCRIPTOR);
-        java.util.Objects.requireNonNull(RMTInputHandlerI.DESCRIPTOR);
-        java.util.Objects.requireNonNull(RMTSampleTreeHandlerI.DESCRIPTOR);
-        java.util.Objects.requireNonNull(RMTPropertyHandlerI.DESCRIPTOR);
+        java.util.Objects.requireNonNull(RMTMalloc.$);
+        java.util.Objects.requireNonNull(RMTRealloc.$);
+        java.util.Objects.requireNonNull(RMTFree.$);
+        java.util.Objects.requireNonNull(RMTInputHandler.$);
+        java.util.Objects.requireNonNull(RMTSampleTreeHandler.$);
+        java.util.Objects.requireNonNull(RMTPropertyHandler.$);
 
-        Layout layout = __struct(
+        var layout = __struct(
             __member(2),
             __member(4),
             __member(4),
@@ -137,69 +136,51 @@ public class RMTSettings extends Struct<RMTSettings> implements NativeResource {
      * <p>The created instance holds a strong reference to the container object.</p>
      */
     public RMTSettings(ByteBuffer container) {
-        super(memAddress(container), __checkContainer(container, SIZEOF));
+        __checkContainer(container, SIZEOF);
+        super(memAddress(container), container);
     }
 
     @Override
     public int sizeof() { return SIZEOF; }
 
     /** @return the value of the {@code port} field. */
-    @NativeType("rmtU16")
-    public short port() { return nport(address()); }
+    public @NativeType("rmtU16") short port() { return nport(address()); }
     /** @return the value of the {@code reuse_open_port} field. */
-    @NativeType("rmtBool")
-    public boolean reuse_open_port() { return nreuse_open_port(address()) != 0; }
+    public @NativeType("rmtBool") boolean reuse_open_port() { return nreuse_open_port(address()) != 0; }
     /** @return the value of the {@code limit_connections_to_localhost} field. */
-    @NativeType("rmtBool")
-    public boolean limit_connections_to_localhost() { return nlimit_connections_to_localhost(address()) != 0; }
+    public @NativeType("rmtBool") boolean limit_connections_to_localhost() { return nlimit_connections_to_localhost(address()) != 0; }
     /** @return the value of the {@code enableThreadSampler} field. */
-    @NativeType("rmtBool")
-    public boolean enableThreadSampler() { return nenableThreadSampler(address()) != 0; }
+    public @NativeType("rmtBool") boolean enableThreadSampler() { return nenableThreadSampler(address()) != 0; }
     /** @return the value of the {@code msSleepBetweenServerUpdates} field. */
-    @NativeType("rmtU32")
-    public int msSleepBetweenServerUpdates() { return nmsSleepBetweenServerUpdates(address()); }
+    public @NativeType("rmtU32") int msSleepBetweenServerUpdates() { return nmsSleepBetweenServerUpdates(address()); }
     /** @return the value of the {@code messageQueueSizeInBytes} field. */
-    @NativeType("rmtU32")
-    public int messageQueueSizeInBytes() { return nmessageQueueSizeInBytes(address()); }
+    public @NativeType("rmtU32") int messageQueueSizeInBytes() { return nmessageQueueSizeInBytes(address()); }
     /** @return the value of the {@code maxNbMessagesPerUpdate} field. */
-    @NativeType("rmtU32")
-    public int maxNbMessagesPerUpdate() { return nmaxNbMessagesPerUpdate(address()); }
+    public @NativeType("rmtU32") int maxNbMessagesPerUpdate() { return nmaxNbMessagesPerUpdate(address()); }
     /** @return the value of the {@code _malloc} field. */
-    @NativeType("rmtMallocPtr")
-    public RMTMalloc _malloc() { return n_malloc(address()); }
+    public @NativeType("rmtMallocPtr") RMTMalloc _malloc() { return n_malloc(address()); }
     /** @return the value of the {@code realloc} field. */
-    @NativeType("rmtReallocPtr")
-    public RMTRealloc realloc() { return nrealloc(address()); }
+    public @NativeType("rmtReallocPtr") RMTRealloc realloc() { return nrealloc(address()); }
     /** @return the value of the {@code _free} field. */
-    @NativeType("rmtFreePtr")
-    public RMTFree _free() { return n_free(address()); }
+    public @NativeType("rmtFreePtr") RMTFree _free() { return n_free(address()); }
     /** @return the value of the {@code mm_context} field. */
-    @NativeType("void *")
-    public long mm_context() { return nmm_context(address()); }
+    public @NativeType("void *") long mm_context() { return nmm_context(address()); }
     /** @return the value of the {@code input_handler} field. */
-    @NativeType("rmtInputHandlerPtr")
-    public @Nullable RMTInputHandler input_handler() { return ninput_handler(address()); }
+    public @Nullable @NativeType("rmtInputHandlerPtr") RMTInputHandler input_handler() { return ninput_handler(address()); }
     /** @return the value of the {@code sampletree_handler} field. */
-    @NativeType("rmtSampleTreeHandlerPtr")
-    public @Nullable RMTSampleTreeHandler sampletree_handler() { return nsampletree_handler(address()); }
+    public @Nullable @NativeType("rmtSampleTreeHandlerPtr") RMTSampleTreeHandler sampletree_handler() { return nsampletree_handler(address()); }
     /** @return the value of the {@code sampletree_context} field. */
-    @NativeType("void *")
-    public long sampletree_context() { return nsampletree_context(address()); }
+    public @NativeType("void *") long sampletree_context() { return nsampletree_context(address()); }
     /** @return the value of the {@code snapshot_callback} field. */
-    @NativeType("rmtPropertyHandlerPtr")
-    public @Nullable RMTPropertyHandler snapshot_callback() { return nsnapshot_callback(address()); }
+    public @Nullable @NativeType("rmtPropertyHandlerPtr") RMTPropertyHandler snapshot_callback() { return nsnapshot_callback(address()); }
     /** @return the value of the {@code snapshot_context} field. */
-    @NativeType("void *")
-    public long snapshot_context() { return nsnapshot_context(address()); }
+    public @NativeType("void *") long snapshot_context() { return nsnapshot_context(address()); }
     /** @return the value of the {@code input_handler_context} field. */
-    @NativeType("void *")
-    public long input_handler_context() { return ninput_handler_context(address()); }
+    public @NativeType("void *") long input_handler_context() { return ninput_handler_context(address()); }
     /** @return a {@link ByteBuffer} view of the null-terminated string pointed to by the {@code logPath} field. */
-    @NativeType("rmtPStr")
-    public @Nullable ByteBuffer logPath() { return nlogPath(address()); }
+    public @Nullable @NativeType("rmtPStr") ByteBuffer logPath() { return nlogPath(address()); }
     /** @return the null-terminated string pointed to by the {@code logPath} field. */
-    @NativeType("rmtPStr")
-    public @Nullable String logPathString() { return nlogPathString(address()); }
+    public @Nullable @NativeType("rmtPStr") String logPathString() { return nlogPathString(address()); }
 
     /** Sets the specified value to the {@code port} field. */
     public RMTSettings port(@NativeType("rmtU16") short value) { nport(address(), value); return this; }
@@ -216,21 +197,21 @@ public class RMTSettings extends Struct<RMTSettings> implements NativeResource {
     /** Sets the specified value to the {@code maxNbMessagesPerUpdate} field. */
     public RMTSettings maxNbMessagesPerUpdate(@NativeType("rmtU32") int value) { nmaxNbMessagesPerUpdate(address(), value); return this; }
     /** Sets the specified value to the {@code _malloc} field. */
-    public RMTSettings _malloc(@NativeType("rmtMallocPtr") RMTMallocI value) { n_malloc(address(), value); return this; }
+    public RMTSettings _malloc(@NativeType("rmtMallocPtr") RMTMalloc value) { n_malloc(address(), value); return this; }
     /** Sets the specified value to the {@code realloc} field. */
-    public RMTSettings realloc(@NativeType("rmtReallocPtr") RMTReallocI value) { nrealloc(address(), value); return this; }
+    public RMTSettings realloc(@NativeType("rmtReallocPtr") RMTRealloc value) { nrealloc(address(), value); return this; }
     /** Sets the specified value to the {@code _free} field. */
-    public RMTSettings _free(@NativeType("rmtFreePtr") RMTFreeI value) { n_free(address(), value); return this; }
+    public RMTSettings _free(@NativeType("rmtFreePtr") RMTFree value) { n_free(address(), value); return this; }
     /** Sets the specified value to the {@code mm_context} field. */
     public RMTSettings mm_context(@NativeType("void *") long value) { nmm_context(address(), value); return this; }
     /** Sets the specified value to the {@code input_handler} field. */
-    public RMTSettings input_handler(@Nullable @NativeType("rmtInputHandlerPtr") RMTInputHandlerI value) { ninput_handler(address(), value); return this; }
+    public RMTSettings input_handler(@Nullable @NativeType("rmtInputHandlerPtr") RMTInputHandler value) { ninput_handler(address(), value); return this; }
     /** Sets the specified value to the {@code sampletree_handler} field. */
-    public RMTSettings sampletree_handler(@Nullable @NativeType("rmtSampleTreeHandlerPtr") RMTSampleTreeHandlerI value) { nsampletree_handler(address(), value); return this; }
+    public RMTSettings sampletree_handler(@Nullable @NativeType("rmtSampleTreeHandlerPtr") RMTSampleTreeHandler value) { nsampletree_handler(address(), value); return this; }
     /** Sets the specified value to the {@code sampletree_context} field. */
     public RMTSettings sampletree_context(@NativeType("void *") long value) { nsampletree_context(address(), value); return this; }
     /** Sets the specified value to the {@code snapshot_callback} field. */
-    public RMTSettings snapshot_callback(@Nullable @NativeType("rmtPropertyHandlerPtr") RMTPropertyHandlerI value) { nsnapshot_callback(address(), value); return this; }
+    public RMTSettings snapshot_callback(@Nullable @NativeType("rmtPropertyHandlerPtr") RMTPropertyHandler value) { nsnapshot_callback(address(), value); return this; }
     /** Sets the specified value to the {@code snapshot_context} field. */
     public RMTSettings snapshot_context(@NativeType("void *") long value) { nsnapshot_context(address(), value); return this; }
     /** Sets the specified value to the {@code input_handler_context} field. */
@@ -247,14 +228,14 @@ public class RMTSettings extends Struct<RMTSettings> implements NativeResource {
         int msSleepBetweenServerUpdates,
         int messageQueueSizeInBytes,
         int maxNbMessagesPerUpdate,
-        RMTMallocI _malloc,
-        RMTReallocI realloc,
-        RMTFreeI _free,
+        RMTMalloc _malloc,
+        RMTRealloc realloc,
+        RMTFree _free,
         long mm_context,
-        @Nullable RMTInputHandlerI input_handler,
-        @Nullable RMTSampleTreeHandlerI sampletree_handler,
+        @Nullable RMTInputHandler input_handler,
+        @Nullable RMTSampleTreeHandler sampletree_handler,
         long sampletree_context,
-        @Nullable RMTPropertyHandlerI snapshot_callback,
+        @Nullable RMTPropertyHandler snapshot_callback,
         long snapshot_context,
         long input_handler_context,
         @Nullable ByteBuffer logPath
@@ -277,7 +258,6 @@ public class RMTSettings extends Struct<RMTSettings> implements NativeResource {
         snapshot_context(snapshot_context);
         input_handler_context(input_handler_context);
         logPath(logPath);
-
         return this;
     }
 
@@ -307,7 +287,7 @@ public class RMTSettings extends Struct<RMTSettings> implements NativeResource {
 
     /** Returns a new {@code RMTSettings} instance allocated with {@link BufferUtils}. */
     public static RMTSettings create() {
-        ByteBuffer container = BufferUtils.createByteBuffer(SIZEOF);
+        var container = BufferUtils.createByteBuffer(SIZEOF);
         return new RMTSettings(memAddress(container), container);
     }
 
@@ -341,43 +321,43 @@ public class RMTSettings extends Struct<RMTSettings> implements NativeResource {
 
     // -----------------------------------
 
-    /** Unsafe version of {@link #port}. */
+    /** Unsafe version of {@link #port() port}. */
     public static short nport(long struct) { return memGetShort(struct + RMTSettings.PORT); }
-    /** Unsafe version of {@link #reuse_open_port}. */
+    /** Unsafe version of {@link #reuse_open_port() reuse_open_port}. */
     public static int nreuse_open_port(long struct) { return memGetInt(struct + RMTSettings.REUSE_OPEN_PORT); }
-    /** Unsafe version of {@link #limit_connections_to_localhost}. */
+    /** Unsafe version of {@link #limit_connections_to_localhost() limit_connections_to_localhost}. */
     public static int nlimit_connections_to_localhost(long struct) { return memGetInt(struct + RMTSettings.LIMIT_CONNECTIONS_TO_LOCALHOST); }
-    /** Unsafe version of {@link #enableThreadSampler}. */
+    /** Unsafe version of {@link #enableThreadSampler() enableThreadSampler}. */
     public static int nenableThreadSampler(long struct) { return memGetInt(struct + RMTSettings.ENABLETHREADSAMPLER); }
-    /** Unsafe version of {@link #msSleepBetweenServerUpdates}. */
+    /** Unsafe version of {@link #msSleepBetweenServerUpdates() msSleepBetweenServerUpdates}. */
     public static int nmsSleepBetweenServerUpdates(long struct) { return memGetInt(struct + RMTSettings.MSSLEEPBETWEENSERVERUPDATES); }
-    /** Unsafe version of {@link #messageQueueSizeInBytes}. */
+    /** Unsafe version of {@link #messageQueueSizeInBytes() messageQueueSizeInBytes}. */
     public static int nmessageQueueSizeInBytes(long struct) { return memGetInt(struct + RMTSettings.MESSAGEQUEUESIZEINBYTES); }
-    /** Unsafe version of {@link #maxNbMessagesPerUpdate}. */
+    /** Unsafe version of {@link #maxNbMessagesPerUpdate() maxNbMessagesPerUpdate}. */
     public static int nmaxNbMessagesPerUpdate(long struct) { return memGetInt(struct + RMTSettings.MAXNBMESSAGESPERUPDATE); }
-    /** Unsafe version of {@link #_malloc}. */
+    /** Unsafe version of {@link #_malloc() _malloc}. */
     public static RMTMalloc n_malloc(long struct) { return RMTMalloc.create(memGetAddress(struct + RMTSettings._MALLOC)); }
-    /** Unsafe version of {@link #realloc}. */
+    /** Unsafe version of {@link #realloc() realloc}. */
     public static RMTRealloc nrealloc(long struct) { return RMTRealloc.create(memGetAddress(struct + RMTSettings.REALLOC)); }
-    /** Unsafe version of {@link #_free}. */
+    /** Unsafe version of {@link #_free() _free}. */
     public static RMTFree n_free(long struct) { return RMTFree.create(memGetAddress(struct + RMTSettings._FREE)); }
-    /** Unsafe version of {@link #mm_context}. */
+    /** Unsafe version of {@link #mm_context() mm_context}. */
     public static long nmm_context(long struct) { return memGetAddress(struct + RMTSettings.MM_CONTEXT); }
-    /** Unsafe version of {@link #input_handler}. */
+    /** Unsafe version of {@link #input_handler() input_handler}. */
     public static @Nullable RMTInputHandler ninput_handler(long struct) { return RMTInputHandler.createSafe(memGetAddress(struct + RMTSettings.INPUT_HANDLER)); }
-    /** Unsafe version of {@link #sampletree_handler}. */
+    /** Unsafe version of {@link #sampletree_handler() sampletree_handler}. */
     public static @Nullable RMTSampleTreeHandler nsampletree_handler(long struct) { return RMTSampleTreeHandler.createSafe(memGetAddress(struct + RMTSettings.SAMPLETREE_HANDLER)); }
-    /** Unsafe version of {@link #sampletree_context}. */
+    /** Unsafe version of {@link #sampletree_context() sampletree_context}. */
     public static long nsampletree_context(long struct) { return memGetAddress(struct + RMTSettings.SAMPLETREE_CONTEXT); }
-    /** Unsafe version of {@link #snapshot_callback}. */
+    /** Unsafe version of {@link #snapshot_callback() snapshot_callback}. */
     public static @Nullable RMTPropertyHandler nsnapshot_callback(long struct) { return RMTPropertyHandler.createSafe(memGetAddress(struct + RMTSettings.SNAPSHOT_CALLBACK)); }
-    /** Unsafe version of {@link #snapshot_context}. */
+    /** Unsafe version of {@link #snapshot_context() snapshot_context}. */
     public static long nsnapshot_context(long struct) { return memGetAddress(struct + RMTSettings.SNAPSHOT_CONTEXT); }
-    /** Unsafe version of {@link #input_handler_context}. */
+    /** Unsafe version of {@link #input_handler_context() input_handler_context}. */
     public static long ninput_handler_context(long struct) { return memGetAddress(struct + RMTSettings.INPUT_HANDLER_CONTEXT); }
-    /** Unsafe version of {@link #logPath}. */
+    /** Unsafe version of {@link #logPath() logPath}. */
     public static @Nullable ByteBuffer nlogPath(long struct) { return memByteBufferNT1Safe(memGetAddress(struct + RMTSettings.LOGPATH)); }
-    /** Unsafe version of {@link #logPathString}. */
+    /** Unsafe version of {@link #logPathString() logPathString}. */
     public static @Nullable String nlogPathString(long struct) { return memUTF8Safe(memGetAddress(struct + RMTSettings.LOGPATH)); }
 
     /** Unsafe version of {@link #port(short) port}. */
@@ -394,29 +374,31 @@ public class RMTSettings extends Struct<RMTSettings> implements NativeResource {
     public static void nmessageQueueSizeInBytes(long struct, int value) { memPutInt(struct + RMTSettings.MESSAGEQUEUESIZEINBYTES, value); }
     /** Unsafe version of {@link #maxNbMessagesPerUpdate(int) maxNbMessagesPerUpdate}. */
     public static void nmaxNbMessagesPerUpdate(long struct, int value) { memPutInt(struct + RMTSettings.MAXNBMESSAGESPERUPDATE, value); }
-    /** Unsafe version of {@link #_malloc(RMTMallocI) _malloc}. */
-    public static void n_malloc(long struct, RMTMallocI value) { memPutAddress(struct + RMTSettings._MALLOC, value.address()); }
-    /** Unsafe version of {@link #realloc(RMTReallocI) realloc}. */
-    public static void nrealloc(long struct, RMTReallocI value) { memPutAddress(struct + RMTSettings.REALLOC, value.address()); }
-    /** Unsafe version of {@link #_free(RMTFreeI) _free}. */
-    public static void n_free(long struct, RMTFreeI value) { memPutAddress(struct + RMTSettings._FREE, value.address()); }
+    /** Unsafe version of {@link #_malloc(RMTMalloc) _malloc}. */
+    public static void n_malloc(long struct, RMTMalloc value) { memPutAddress(struct + RMTSettings._MALLOC, value.address()); }
+    /** Unsafe version of {@link #realloc(RMTRealloc) realloc}. */
+    public static void nrealloc(long struct, RMTRealloc value) { memPutAddress(struct + RMTSettings.REALLOC, value.address()); }
+    /** Unsafe version of {@link #_free(RMTFree) _free}. */
+    public static void n_free(long struct, RMTFree value) { memPutAddress(struct + RMTSettings._FREE, value.address()); }
     /** Unsafe version of {@link #mm_context(long) mm_context}. */
     public static void nmm_context(long struct, long value) { memPutAddress(struct + RMTSettings.MM_CONTEXT, value); }
-    /** Unsafe version of {@link #input_handler(RMTInputHandlerI) input_handler}. */
-    public static void ninput_handler(long struct, @Nullable RMTInputHandlerI value) { memPutAddress(struct + RMTSettings.INPUT_HANDLER, memAddressSafe(value)); }
-    /** Unsafe version of {@link #sampletree_handler(RMTSampleTreeHandlerI) sampletree_handler}. */
-    public static void nsampletree_handler(long struct, @Nullable RMTSampleTreeHandlerI value) { memPutAddress(struct + RMTSettings.SAMPLETREE_HANDLER, memAddressSafe(value)); }
+    /** Unsafe version of {@link #input_handler(RMTInputHandler) input_handler}. */
+    public static void ninput_handler(long struct, @Nullable RMTInputHandler value) { memPutAddress(struct + RMTSettings.INPUT_HANDLER, memAddressSafe(value)); }
+    /** Unsafe version of {@link #sampletree_handler(RMTSampleTreeHandler) sampletree_handler}. */
+    public static void nsampletree_handler(long struct, @Nullable RMTSampleTreeHandler value) { memPutAddress(struct + RMTSettings.SAMPLETREE_HANDLER, memAddressSafe(value)); }
     /** Unsafe version of {@link #sampletree_context(long) sampletree_context}. */
     public static void nsampletree_context(long struct, long value) { memPutAddress(struct + RMTSettings.SAMPLETREE_CONTEXT, value); }
-    /** Unsafe version of {@link #snapshot_callback(RMTPropertyHandlerI) snapshot_callback}. */
-    public static void nsnapshot_callback(long struct, @Nullable RMTPropertyHandlerI value) { memPutAddress(struct + RMTSettings.SNAPSHOT_CALLBACK, memAddressSafe(value)); }
+    /** Unsafe version of {@link #snapshot_callback(RMTPropertyHandler) snapshot_callback}. */
+    public static void nsnapshot_callback(long struct, @Nullable RMTPropertyHandler value) { memPutAddress(struct + RMTSettings.SNAPSHOT_CALLBACK, memAddressSafe(value)); }
     /** Unsafe version of {@link #snapshot_context(long) snapshot_context}. */
     public static void nsnapshot_context(long struct, long value) { memPutAddress(struct + RMTSettings.SNAPSHOT_CONTEXT, value); }
     /** Unsafe version of {@link #input_handler_context(long) input_handler_context}. */
     public static void ninput_handler_context(long struct, long value) { memPutAddress(struct + RMTSettings.INPUT_HANDLER_CONTEXT, value); }
     /** Unsafe version of {@link #logPath(ByteBuffer) logPath}. */
     public static void nlogPath(long struct, @Nullable ByteBuffer value) {
-        if (CHECKS) { checkNT1Safe(value); }
+        if (CHECKS) {
+            checkNT1Safe(value);
+        }
         memPutAddress(struct + RMTSettings.LOGPATH, memAddressSafe(value));
     }
 

@@ -7,15 +7,29 @@ package org.lwjgl.vulkan;
 
 import org.jspecify.annotations.*;
 
+import java.lang.foreign.*;
 import java.nio.*;
 
 import org.lwjgl.system.*;
+import org.lwjgl.system.ffm.*;
 
 import static org.lwjgl.system.Checks.*;
-import static org.lwjgl.system.JNI.*;
 import static org.lwjgl.system.MemoryUtil.*;
+import static org.lwjgl.system.ffm.FFM.*;
 
 public class NVXBinaryImport {
+
+    public static final Binding $ = ffmGenerate(Binding.class, VK.LIBRARY_CONFIG);
+
+    @FFMFunctionAddress
+    @FFMPrefix("vk")
+    public interface Binding {
+        int CreateCuModuleNVX(MemorySegment __functionAddress, @FFMPointer long device, @FFMPointer long pCreateInfo, @FFMNullable @FFMPointer long pAllocator, @FFMPointer long pModule);
+        int CreateCuFunctionNVX(MemorySegment __functionAddress, @FFMPointer long device, @FFMPointer long pCreateInfo, @FFMNullable @FFMPointer long pAllocator, @FFMPointer long pFunction);
+        void DestroyCuModuleNVX(MemorySegment __functionAddress, @FFMPointer long device, long module, @FFMNullable @FFMPointer long pAllocator);
+        void DestroyCuFunctionNVX(MemorySegment __functionAddress, @FFMPointer long device, long function, @FFMNullable @FFMPointer long pAllocator);
+        void CmdCuLaunchKernelNVX(MemorySegment __functionAddress, @FFMPointer long commandBuffer, @FFMPointer long pLaunchInfo);
+    }
 
     public static final int VK_NVX_BINARY_IMPORT_SPEC_VERSION = 2;
 
@@ -43,17 +57,15 @@ public class NVXBinaryImport {
 
     /** {@code VkResult vkCreateCuModuleNVX(VkDevice device, VkCuModuleCreateInfoNVX const * pCreateInfo, VkAllocationCallbacks const * pAllocator, VkCuModuleNVX * pModule)} */
     public static int nvkCreateCuModuleNVX(VkDevice device, long pCreateInfo, long pAllocator, long pModule) {
-        long __functionAddress = device.getCapabilities().vkCreateCuModuleNVX;
+        var __functionAddress = device.capabilities().vkCreateCuModuleNVX;
         if (CHECKS) {
-            check(__functionAddress);
             VkCuModuleCreateInfoNVX.validate(pCreateInfo);
         }
-        return callPPPPI(device.address(), pCreateInfo, pAllocator, pModule, __functionAddress);
+        return $.CreateCuModuleNVX(__functionAddress, device.address(), pCreateInfo, pAllocator, pModule);
     }
 
     /** {@code VkResult vkCreateCuModuleNVX(VkDevice device, VkCuModuleCreateInfoNVX const * pCreateInfo, VkAllocationCallbacks const * pAllocator, VkCuModuleNVX * pModule)} */
-    @NativeType("VkResult")
-    public static int vkCreateCuModuleNVX(VkDevice device, @NativeType("VkCuModuleCreateInfoNVX const *") VkCuModuleCreateInfoNVX pCreateInfo, @NativeType("VkAllocationCallbacks const *") @Nullable VkAllocationCallbacks pAllocator, @NativeType("VkCuModuleNVX *") LongBuffer pModule) {
+    public static @NativeType("VkResult") int vkCreateCuModuleNVX(VkDevice device, @NativeType("VkCuModuleCreateInfoNVX const *") VkCuModuleCreateInfoNVX pCreateInfo, @Nullable @NativeType("VkAllocationCallbacks const *") VkAllocationCallbacks pAllocator, @NativeType("VkCuModuleNVX *") LongBuffer pModule) {
         if (CHECKS) {
             check(pModule, 1);
         }
@@ -64,17 +76,15 @@ public class NVXBinaryImport {
 
     /** {@code VkResult vkCreateCuFunctionNVX(VkDevice device, VkCuFunctionCreateInfoNVX const * pCreateInfo, VkAllocationCallbacks const * pAllocator, VkCuFunctionNVX * pFunction)} */
     public static int nvkCreateCuFunctionNVX(VkDevice device, long pCreateInfo, long pAllocator, long pFunction) {
-        long __functionAddress = device.getCapabilities().vkCreateCuFunctionNVX;
+        var __functionAddress = device.capabilities().vkCreateCuFunctionNVX;
         if (CHECKS) {
-            check(__functionAddress);
             VkCuFunctionCreateInfoNVX.validate(pCreateInfo);
         }
-        return callPPPPI(device.address(), pCreateInfo, pAllocator, pFunction, __functionAddress);
+        return $.CreateCuFunctionNVX(__functionAddress, device.address(), pCreateInfo, pAllocator, pFunction);
     }
 
     /** {@code VkResult vkCreateCuFunctionNVX(VkDevice device, VkCuFunctionCreateInfoNVX const * pCreateInfo, VkAllocationCallbacks const * pAllocator, VkCuFunctionNVX * pFunction)} */
-    @NativeType("VkResult")
-    public static int vkCreateCuFunctionNVX(VkDevice device, @NativeType("VkCuFunctionCreateInfoNVX const *") VkCuFunctionCreateInfoNVX pCreateInfo, @NativeType("VkAllocationCallbacks const *") @Nullable VkAllocationCallbacks pAllocator, @NativeType("VkCuFunctionNVX *") LongBuffer pFunction) {
+    public static @NativeType("VkResult") int vkCreateCuFunctionNVX(VkDevice device, @NativeType("VkCuFunctionCreateInfoNVX const *") VkCuFunctionCreateInfoNVX pCreateInfo, @Nullable @NativeType("VkAllocationCallbacks const *") VkAllocationCallbacks pAllocator, @NativeType("VkCuFunctionNVX *") LongBuffer pFunction) {
         if (CHECKS) {
             check(pFunction, 1);
         }
@@ -85,15 +95,12 @@ public class NVXBinaryImport {
 
     /** {@code void vkDestroyCuModuleNVX(VkDevice device, VkCuModuleNVX module, VkAllocationCallbacks const * pAllocator)} */
     public static void nvkDestroyCuModuleNVX(VkDevice device, long module, long pAllocator) {
-        long __functionAddress = device.getCapabilities().vkDestroyCuModuleNVX;
-        if (CHECKS) {
-            check(__functionAddress);
-        }
-        callPJPV(device.address(), module, pAllocator, __functionAddress);
+        var __functionAddress = device.capabilities().vkDestroyCuModuleNVX;
+        $.DestroyCuModuleNVX(__functionAddress, device.address(), module, pAllocator);
     }
 
     /** {@code void vkDestroyCuModuleNVX(VkDevice device, VkCuModuleNVX module, VkAllocationCallbacks const * pAllocator)} */
-    public static void vkDestroyCuModuleNVX(VkDevice device, @NativeType("VkCuModuleNVX") long module, @NativeType("VkAllocationCallbacks const *") @Nullable VkAllocationCallbacks pAllocator) {
+    public static void vkDestroyCuModuleNVX(VkDevice device, @NativeType("VkCuModuleNVX") long module, @Nullable @NativeType("VkAllocationCallbacks const *") VkAllocationCallbacks pAllocator) {
         nvkDestroyCuModuleNVX(device, module, memAddressSafe(pAllocator));
     }
 
@@ -101,15 +108,12 @@ public class NVXBinaryImport {
 
     /** {@code void vkDestroyCuFunctionNVX(VkDevice device, VkCuFunctionNVX function, VkAllocationCallbacks const * pAllocator)} */
     public static void nvkDestroyCuFunctionNVX(VkDevice device, long function, long pAllocator) {
-        long __functionAddress = device.getCapabilities().vkDestroyCuFunctionNVX;
-        if (CHECKS) {
-            check(__functionAddress);
-        }
-        callPJPV(device.address(), function, pAllocator, __functionAddress);
+        var __functionAddress = device.capabilities().vkDestroyCuFunctionNVX;
+        $.DestroyCuFunctionNVX(__functionAddress, device.address(), function, pAllocator);
     }
 
     /** {@code void vkDestroyCuFunctionNVX(VkDevice device, VkCuFunctionNVX function, VkAllocationCallbacks const * pAllocator)} */
-    public static void vkDestroyCuFunctionNVX(VkDevice device, @NativeType("VkCuFunctionNVX") long function, @NativeType("VkAllocationCallbacks const *") @Nullable VkAllocationCallbacks pAllocator) {
+    public static void vkDestroyCuFunctionNVX(VkDevice device, @NativeType("VkCuFunctionNVX") long function, @Nullable @NativeType("VkAllocationCallbacks const *") VkAllocationCallbacks pAllocator) {
         nvkDestroyCuFunctionNVX(device, function, memAddressSafe(pAllocator));
     }
 
@@ -117,41 +121,16 @@ public class NVXBinaryImport {
 
     /** {@code void vkCmdCuLaunchKernelNVX(VkCommandBuffer commandBuffer, VkCuLaunchInfoNVX const * pLaunchInfo)} */
     public static void nvkCmdCuLaunchKernelNVX(VkCommandBuffer commandBuffer, long pLaunchInfo) {
-        long __functionAddress = commandBuffer.getCapabilities().vkCmdCuLaunchKernelNVX;
+        var __functionAddress = commandBuffer.capabilities().vkCmdCuLaunchKernelNVX;
         if (CHECKS) {
-            check(__functionAddress);
             VkCuLaunchInfoNVX.validate(pLaunchInfo);
         }
-        callPPV(commandBuffer.address(), pLaunchInfo, __functionAddress);
+        $.CmdCuLaunchKernelNVX(__functionAddress, commandBuffer.address(), pLaunchInfo);
     }
 
     /** {@code void vkCmdCuLaunchKernelNVX(VkCommandBuffer commandBuffer, VkCuLaunchInfoNVX const * pLaunchInfo)} */
     public static void vkCmdCuLaunchKernelNVX(VkCommandBuffer commandBuffer, @NativeType("VkCuLaunchInfoNVX const *") VkCuLaunchInfoNVX pLaunchInfo) {
         nvkCmdCuLaunchKernelNVX(commandBuffer, pLaunchInfo.address());
-    }
-
-    /** {@code VkResult vkCreateCuModuleNVX(VkDevice device, VkCuModuleCreateInfoNVX const * pCreateInfo, VkAllocationCallbacks const * pAllocator, VkCuModuleNVX * pModule)} */
-    @NativeType("VkResult")
-    public static int vkCreateCuModuleNVX(VkDevice device, @NativeType("VkCuModuleCreateInfoNVX const *") VkCuModuleCreateInfoNVX pCreateInfo, @NativeType("VkAllocationCallbacks const *") @Nullable VkAllocationCallbacks pAllocator, @NativeType("VkCuModuleNVX *") long[] pModule) {
-        long __functionAddress = device.getCapabilities().vkCreateCuModuleNVX;
-        if (CHECKS) {
-            check(__functionAddress);
-            check(pModule, 1);
-            VkCuModuleCreateInfoNVX.validate(pCreateInfo.address());
-        }
-        return callPPPPI(device.address(), pCreateInfo.address(), memAddressSafe(pAllocator), pModule, __functionAddress);
-    }
-
-    /** {@code VkResult vkCreateCuFunctionNVX(VkDevice device, VkCuFunctionCreateInfoNVX const * pCreateInfo, VkAllocationCallbacks const * pAllocator, VkCuFunctionNVX * pFunction)} */
-    @NativeType("VkResult")
-    public static int vkCreateCuFunctionNVX(VkDevice device, @NativeType("VkCuFunctionCreateInfoNVX const *") VkCuFunctionCreateInfoNVX pCreateInfo, @NativeType("VkAllocationCallbacks const *") @Nullable VkAllocationCallbacks pAllocator, @NativeType("VkCuFunctionNVX *") long[] pFunction) {
-        long __functionAddress = device.getCapabilities().vkCreateCuFunctionNVX;
-        if (CHECKS) {
-            check(__functionAddress);
-            check(pFunction, 1);
-            VkCuFunctionCreateInfoNVX.validate(pCreateInfo.address());
-        }
-        return callPPPPI(device.address(), pCreateInfo.address(), memAddressSafe(pAllocator), pFunction, __functionAddress);
     }
 
 }

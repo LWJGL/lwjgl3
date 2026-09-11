@@ -8,41 +8,31 @@ package org.lwjgl.util.harfbuzz;
 import org.jspecify.annotations.*;
 
 import org.lwjgl.system.*;
+import org.lwjgl.system.ffm.*;
 
 import static org.lwjgl.system.MemoryUtil.*;
+import static org.lwjgl.system.ffm.FFM.*;
 
 /** Callback function: {@link #invoke hb_get_table_tags_func_t} */
-public abstract class hb_get_table_tags_func_t extends Callback implements hb_get_table_tags_func_tI {
+@FunctionalInterface
+@NativeType("hb_get_table_tags_func_t")
+public interface hb_get_table_tags_func_t extends Callback {
 
-    /**
-     * Creates a {@code hb_get_table_tags_func_t} instance from the specified function pointer.
-     *
-     * @return the new {@code hb_get_table_tags_func_t}
-     */
-    public static hb_get_table_tags_func_t create(long functionPointer) { return create(Callback.get(functionPointer), functionPointer); }
+    UpcallBinder<hb_get_table_tags_func_t> $ = ffmUpcall(hb_get_table_tags_func_t.class, HarfBuzz.LazyInit.BINDER_CONFIG);
+
+    @Override
+    default UpcallBinder<hb_get_table_tags_func_t> binder() { return $; }
+
+    /** Creates a {@code hb_get_table_tags_func_t} instance from the specified function pointer. */
+    static hb_get_table_tags_func_t create(long functionPointer) { return $.container(Upcalls.get(functionPointer), functionPointer); }
 
     /** Like {@link #create(long) create}, but returns {@code null} if {@code functionPointer} is {@code NULL}. */
-    public static @Nullable hb_get_table_tags_func_t createSafe(long functionPointer) { return functionPointer == NULL ? null : create(functionPointer); }
+    static @Nullable hb_get_table_tags_func_t createSafe(long functionPointer) { return functionPointer == NULL ? null : create(functionPointer); }
 
-    /** Creates a {@code hb_get_table_tags_func_t} instance that delegates to the specified {@code hb_get_table_tags_func_tI} instance. */
-    public static hb_get_table_tags_func_t create(hb_get_table_tags_func_tI instance) { return create(instance, instance.address()); }
+    /** Creates a {@code hb_get_table_tags_func_t} instance that delegates to the specified callback. */
+    static hb_get_table_tags_func_t create(hb_get_table_tags_func_t instance) { return $.container(instance, instance.address()); }
 
-    private static hb_get_table_tags_func_t create(hb_get_table_tags_func_tI instance, long functionPointer) {
-        return instance instanceof hb_get_table_tags_func_t
-            ? (hb_get_table_tags_func_t)instance
-            : new hb_get_table_tags_func_t(functionPointer) {
-                @Override public int invoke(long face, int start_offset, long table_count, long table_tags, long user_data) {
-                    return instance.invoke(face, start_offset, table_count, table_tags, user_data);
-                }
-            };
-    }
-
-    protected hb_get_table_tags_func_t() {
-        super(DESCRIPTOR);
-    }
-
-    hb_get_table_tags_func_t(long functionPointer) {
-        super(functionPointer);
-    }
+    /** {@code unsigned int (* hb_get_table_tags_func_t) (hb_face_t const * face, unsigned int start_offset, unsigned int * table_count, hb_tag_t * table_tags, void * user_data)} */
+    @FFMUnsigned @NativeType("unsigned int") int invoke(@FFMPointer @NativeType("hb_face_t const *") long face, @NativeType("unsigned int") int start_offset, @FFMPointer @NativeType("unsigned int *") long table_count, @FFMPointer @NativeType("hb_tag_t *") long table_tags, @FFMPointer @NativeType("void *") long user_data);
 
 }

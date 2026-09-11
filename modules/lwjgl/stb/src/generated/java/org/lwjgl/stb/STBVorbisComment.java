@@ -11,9 +11,11 @@ import java.nio.*;
 
 import org.lwjgl.*;
 import org.lwjgl.system.*;
+import org.lwjgl.system.Struct;
+import org.lwjgl.system.ffm.*;
 
 import static org.lwjgl.system.MemoryUtil.*;
-import static org.lwjgl.system.MemoryStack.*;
+import static org.lwjgl.system.ffm.FFM.*;
 
 /**
  * <pre>{@code
@@ -39,7 +41,7 @@ public class STBVorbisComment extends Struct<STBVorbisComment> implements Native
         COMMENT_LIST;
 
     static {
-        Layout layout = __struct(
+        var layout = __struct(
             __member(POINTER_SIZE),
             __member(4),
             __member(POINTER_SIZE)
@@ -52,6 +54,16 @@ public class STBVorbisComment extends Struct<STBVorbisComment> implements Native
         COMMENT_LIST_LENGTH = layout.offsetof(1);
         COMMENT_LIST = layout.offsetof(2);
     }
+
+    /** Native layout model for by-value calls. */
+    public interface FFM {}
+
+    /** The FFM binder for this struct. */
+    public static final StructBinder<FFM> $ = ffmStruct(FFM.class, STB.LazyInit.BINDER_CONFIG)
+        .m("vendor", opaque.p())
+        .m("comment_list_length", int32_t)
+        .m("comment_list", opaque.p())
+        .build();
 
     protected STBVorbisComment(long address, @Nullable ByteBuffer container) {
         super(address, container);
@@ -69,23 +81,21 @@ public class STBVorbisComment extends Struct<STBVorbisComment> implements Native
      * <p>The created instance holds a strong reference to the container object.</p>
      */
     public STBVorbisComment(ByteBuffer container) {
-        super(memAddress(container), __checkContainer(container, SIZEOF));
+        __checkContainer(container, SIZEOF);
+        super(memAddress(container), container);
     }
 
     @Override
     public int sizeof() { return SIZEOF; }
 
     /** @return a {@link ByteBuffer} view of the null-terminated string pointed to by the {@code vendor} field. */
-    @NativeType("char *")
-    public ByteBuffer vendor() { return nvendor(address()); }
+    public @NativeType("char *") ByteBuffer vendor() { return nvendor(address()); }
     /** @return the null-terminated string pointed to by the {@code vendor} field. */
-    @NativeType("char *")
-    public String vendorString() { return nvendorString(address()); }
+    public @NativeType("char *") String vendorString() { return nvendorString(address()); }
     /** @return the value of the {@code comment_list_length} field. */
     public int comment_list_length() { return ncomment_list_length(address()); }
     /** @return a {@link PointerBuffer} view of the data pointed to by the {@code comment_list} field. */
-    @NativeType("char **")
-    public PointerBuffer comment_list() { return ncomment_list(address()); }
+    public @NativeType("char **") PointerBuffer comment_list() { return ncomment_list(address()); }
 
     // -----------------------------------
 
@@ -101,7 +111,7 @@ public class STBVorbisComment extends Struct<STBVorbisComment> implements Native
 
     /** Returns a new {@code STBVorbisComment} instance allocated with {@link BufferUtils}. */
     public static STBVorbisComment create() {
-        ByteBuffer container = BufferUtils.createByteBuffer(SIZEOF);
+        var container = BufferUtils.createByteBuffer(SIZEOF);
         return new STBVorbisComment(memAddress(container), container);
     }
 
@@ -139,7 +149,7 @@ public class STBVorbisComment extends Struct<STBVorbisComment> implements Native
      * @param capacity the buffer capacity
      */
     public static STBVorbisComment.Buffer create(int capacity) {
-        ByteBuffer container = __create(capacity, SIZEOF);
+        var container = __create(capacity, SIZEOF);
         return new Buffer(memAddress(container), container, -1, 0, capacity, capacity);
     }
 
@@ -198,11 +208,11 @@ public class STBVorbisComment extends Struct<STBVorbisComment> implements Native
 
     // -----------------------------------
 
-    /** Unsafe version of {@link #vendor}. */
+    /** Unsafe version of {@link #vendor() vendor}. */
     public static ByteBuffer nvendor(long struct) { return memByteBufferNT1(memGetAddress(struct + STBVorbisComment.VENDOR)); }
-    /** Unsafe version of {@link #vendorString}. */
+    /** Unsafe version of {@link #vendorString() vendorString}. */
     public static String nvendorString(long struct) { return memASCII(memGetAddress(struct + STBVorbisComment.VENDOR)); }
-    /** Unsafe version of {@link #comment_list_length}. */
+    /** Unsafe version of {@link #comment_list_length() comment_list_length}. */
     public static int ncomment_list_length(long struct) { return memGetInt(struct + STBVorbisComment.COMMENT_LIST_LENGTH); }
     /** Unsafe version of {@link #comment_list() comment_list}. */
     public static PointerBuffer ncomment_list(long struct) { return memPointerBuffer(memGetAddress(struct + STBVorbisComment.COMMENT_LIST), ncomment_list_length(struct)); }
@@ -251,16 +261,13 @@ public class STBVorbisComment extends Struct<STBVorbisComment> implements Native
         }
 
         /** @return a {@link ByteBuffer} view of the null-terminated string pointed to by the {@code vendor} field. */
-        @NativeType("char *")
-        public ByteBuffer vendor() { return STBVorbisComment.nvendor(address()); }
+        public @NativeType("char *") ByteBuffer vendor() { return STBVorbisComment.nvendor(address()); }
         /** @return the null-terminated string pointed to by the {@code vendor} field. */
-        @NativeType("char *")
-        public String vendorString() { return STBVorbisComment.nvendorString(address()); }
+        public @NativeType("char *") String vendorString() { return STBVorbisComment.nvendorString(address()); }
         /** @return the value of the {@code comment_list_length} field. */
         public int comment_list_length() { return STBVorbisComment.ncomment_list_length(address()); }
         /** @return a {@link PointerBuffer} view of the data pointed to by the {@code comment_list} field. */
-        @NativeType("char **")
-        public PointerBuffer comment_list() { return STBVorbisComment.ncomment_list(address()); }
+        public @NativeType("char **") PointerBuffer comment_list() { return STBVorbisComment.ncomment_list(address()); }
 
     }
 

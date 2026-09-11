@@ -10,7 +10,6 @@ import java.nio.*;
 import org.lwjgl.system.*;
 
 import static org.lwjgl.system.Checks.*;
-import static org.lwjgl.system.JNI.*;
 import static org.lwjgl.system.MemoryUtil.*;
 
 public class EXTPointParameters {
@@ -43,16 +42,6 @@ public class EXTPointParameters {
             check(params, 1);
         }
         nglPointParameterfvEXT(pname, memAddress(params));
-    }
-
-    /** {@code void glPointParameterfvEXT(GLenum pname, GLfloat const * params)} */
-    public static void glPointParameterfvEXT(@NativeType("GLenum") int pname, @NativeType("GLfloat const *") float[] params) {
-        long __functionAddress = GL.getICD().glPointParameterfvEXT;
-        if (CHECKS) {
-            check(__functionAddress);
-            check(params, 1);
-        }
-        callPV(pname, params, __functionAddress);
     }
 
 }

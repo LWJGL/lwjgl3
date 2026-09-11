@@ -14,7 +14,6 @@ import org.lwjgl.system.*;
 
 import static org.lwjgl.system.Checks.*;
 import static org.lwjgl.system.MemoryUtil.*;
-import static org.lwjgl.system.MemoryStack.*;
 
 /**
  * <pre>{@code
@@ -38,7 +37,7 @@ public class LZ4FCompressOptions extends Struct<LZ4FCompressOptions> implements 
         RESERVED;
 
     static {
-        Layout layout = __struct(
+        var layout = __struct(
             __member(4),
             __array(4, 3)
         );
@@ -66,21 +65,19 @@ public class LZ4FCompressOptions extends Struct<LZ4FCompressOptions> implements 
      * <p>The created instance holds a strong reference to the container object.</p>
      */
     public LZ4FCompressOptions(ByteBuffer container) {
-        super(memAddress(container), __checkContainer(container, SIZEOF));
+        __checkContainer(container, SIZEOF);
+        super(memAddress(container), container);
     }
 
     @Override
     public int sizeof() { return SIZEOF; }
 
     /** @return the value of the {@code stableSrc} field. */
-    @NativeType("unsigned")
-    public int stableSrc() { return nstableSrc(address()); }
+    public @NativeType("unsigned") int stableSrc() { return nstableSrc(address()); }
     /** @return a {@link IntBuffer} view of the {@code reserved} field. */
-    @NativeType("unsigned[3]")
-    public IntBuffer reserved() { return nreserved(address()); }
+    public @NativeType("unsigned[3]") IntBuffer reserved() { return nreserved(address()); }
     /** @return the value at the specified index of the {@code reserved} field. */
-    @NativeType("unsigned")
-    public int reserved(int index) { return nreserved(address(), index); }
+    public @NativeType("unsigned") int reserved(int index) { return nreserved(address(), index); }
 
     /** Sets the specified value to the {@code stableSrc} field. */
     public LZ4FCompressOptions stableSrc(@NativeType("unsigned") int value) { nstableSrc(address(), value); return this; }
@@ -96,7 +93,6 @@ public class LZ4FCompressOptions extends Struct<LZ4FCompressOptions> implements 
     ) {
         stableSrc(stableSrc);
         reserved(reserved);
-
         return this;
     }
 
@@ -126,7 +122,7 @@ public class LZ4FCompressOptions extends Struct<LZ4FCompressOptions> implements 
 
     /** Returns a new {@code LZ4FCompressOptions} instance allocated with {@link BufferUtils}. */
     public static LZ4FCompressOptions create() {
-        ByteBuffer container = BufferUtils.createByteBuffer(SIZEOF);
+        var container = BufferUtils.createByteBuffer(SIZEOF);
         return new LZ4FCompressOptions(memAddress(container), container);
     }
 
@@ -164,7 +160,7 @@ public class LZ4FCompressOptions extends Struct<LZ4FCompressOptions> implements 
      * @param capacity the buffer capacity
      */
     public static LZ4FCompressOptions.Buffer create(int capacity) {
-        ByteBuffer container = __create(capacity, SIZEOF);
+        var container = __create(capacity, SIZEOF);
         return new Buffer(memAddress(container), container, -1, 0, capacity, capacity);
     }
 
@@ -223,26 +219,24 @@ public class LZ4FCompressOptions extends Struct<LZ4FCompressOptions> implements 
 
     // -----------------------------------
 
-    /** Unsafe version of {@link #stableSrc}. */
+    /** Unsafe version of {@link #stableSrc() stableSrc}. */
     public static int nstableSrc(long struct) { return memGetInt(struct + LZ4FCompressOptions.STABLESRC); }
-    /** Unsafe version of {@link #reserved}. */
+    /** Unsafe version of {@link #reserved() reserved}. */
     public static IntBuffer nreserved(long struct) { return memIntBuffer(struct + LZ4FCompressOptions.RESERVED, 3); }
     /** Unsafe version of {@link #reserved(int) reserved}. */
-    public static int nreserved(long struct, int index) {
-        return memGetInt(struct + LZ4FCompressOptions.RESERVED + check(index, 3) * 4);
-    }
+    public static int nreserved(long struct, int index) { return memGetInt(struct + LZ4FCompressOptions.RESERVED + check(index, 3) * 4); }
 
     /** Unsafe version of {@link #stableSrc(int) stableSrc}. */
     public static void nstableSrc(long struct, int value) { memPutInt(struct + LZ4FCompressOptions.STABLESRC, value); }
     /** Unsafe version of {@link #reserved(IntBuffer) reserved}. */
     public static void nreserved(long struct, IntBuffer value) {
-        if (CHECKS) { checkGT(value, 3); }
+        if (CHECKS) {
+            checkGT(value, 3);
+        }
         memCopy(memAddress(value), struct + LZ4FCompressOptions.RESERVED, value.remaining() * 4);
     }
     /** Unsafe version of {@link #reserved(int, int) reserved}. */
-    public static void nreserved(long struct, int index, int value) {
-        memPutInt(struct + LZ4FCompressOptions.RESERVED + check(index, 3) * 4, value);
-    }
+    public static void nreserved(long struct, int index, int value) { memPutInt(struct + LZ4FCompressOptions.RESERVED + check(index, 3) * 4, value); }
 
     // -----------------------------------
 
@@ -288,14 +282,11 @@ public class LZ4FCompressOptions extends Struct<LZ4FCompressOptions> implements 
         }
 
         /** @return the value of the {@code stableSrc} field. */
-        @NativeType("unsigned")
-        public int stableSrc() { return LZ4FCompressOptions.nstableSrc(address()); }
+        public @NativeType("unsigned") int stableSrc() { return LZ4FCompressOptions.nstableSrc(address()); }
         /** @return a {@link IntBuffer} view of the {@code reserved} field. */
-        @NativeType("unsigned[3]")
-        public IntBuffer reserved() { return LZ4FCompressOptions.nreserved(address()); }
+        public @NativeType("unsigned[3]") IntBuffer reserved() { return LZ4FCompressOptions.nreserved(address()); }
         /** @return the value at the specified index of the {@code reserved} field. */
-        @NativeType("unsigned")
-        public int reserved(int index) { return LZ4FCompressOptions.nreserved(address(), index); }
+        public @NativeType("unsigned") int reserved(int index) { return LZ4FCompressOptions.nreserved(address(), index); }
 
         /** Sets the specified value to the {@code stableSrc} field. */
         public LZ4FCompressOptions.Buffer stableSrc(@NativeType("unsigned") int value) { LZ4FCompressOptions.nstableSrc(address(), value); return this; }

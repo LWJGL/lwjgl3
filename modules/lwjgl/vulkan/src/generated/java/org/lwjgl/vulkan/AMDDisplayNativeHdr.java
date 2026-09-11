@@ -5,12 +5,22 @@
  */
 package org.lwjgl.vulkan;
 
-import org.lwjgl.system.*;
+import java.lang.foreign.*;
 
-import static org.lwjgl.system.Checks.*;
-import static org.lwjgl.system.JNI.*;
+import org.lwjgl.system.*;
+import org.lwjgl.system.ffm.*;
+
+import static org.lwjgl.system.ffm.FFM.*;
 
 public class AMDDisplayNativeHdr {
+
+    public static final Binding $ = ffmGenerate(Binding.class, VK.LIBRARY_CONFIG);
+
+    @FFMFunctionAddress
+    @FFMPrefix("vk")
+    public interface Binding {
+        void SetLocalDimmingAMD(MemorySegment __functionAddress, @FFMPointer long device, long swapChain, @FFMBooleanInt boolean localDimmingEnable);
+    }
 
     public static final int VK_AMD_DISPLAY_NATIVE_HDR_SPEC_VERSION = 1;
 
@@ -30,11 +40,8 @@ public class AMDDisplayNativeHdr {
 
     /** {@code void vkSetLocalDimmingAMD(VkDevice device, VkSwapchainKHR swapChain, VkBool32 localDimmingEnable)} */
     public static void vkSetLocalDimmingAMD(VkDevice device, @NativeType("VkSwapchainKHR") long swapChain, @NativeType("VkBool32") boolean localDimmingEnable) {
-        long __functionAddress = device.getCapabilities().vkSetLocalDimmingAMD;
-        if (CHECKS) {
-            check(__functionAddress);
-        }
-        callPJV(device.address(), swapChain, localDimmingEnable ? 1 : 0, __functionAddress);
+        var __functionAddress = device.capabilities().vkSetLocalDimmingAMD;
+        $.SetLocalDimmingAMD(__functionAddress, device.address(), swapChain, localDimmingEnable);
     }
 
 }

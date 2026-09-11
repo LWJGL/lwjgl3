@@ -13,12 +13,10 @@ import org.lwjgl.*;
 import org.lwjgl.system.*;
 
 import static org.lwjgl.system.MemoryUtil.*;
-import static org.lwjgl.system.MemoryStack.*;
 
 /**
  * <pre>{@code
  * struct rmtVulkanBind {
- *     VkInstance instance;
  *     VkPhysicalDevice physical_device;
  *     VkDevice device;
  *     VkQueue queue;
@@ -35,14 +33,12 @@ public class RMTVulkanBind extends Struct<RMTVulkanBind> implements NativeResour
 
     /** The struct member offsets. */
     public static final int
-        INSTANCE,
         PHYSICAL_DEVICE,
         DEVICE,
         QUEUE;
 
     static {
-        Layout layout = __struct(
-            __member(POINTER_SIZE),
+        var layout = __struct(
             __member(POINTER_SIZE),
             __member(POINTER_SIZE),
             __member(POINTER_SIZE)
@@ -51,10 +47,9 @@ public class RMTVulkanBind extends Struct<RMTVulkanBind> implements NativeResour
         SIZEOF = layout.getSize();
         ALIGNOF = layout.getAlignment();
 
-        INSTANCE = layout.offsetof(0);
-        PHYSICAL_DEVICE = layout.offsetof(1);
-        DEVICE = layout.offsetof(2);
-        QUEUE = layout.offsetof(3);
+        PHYSICAL_DEVICE = layout.offsetof(0);
+        DEVICE = layout.offsetof(1);
+        QUEUE = layout.offsetof(2);
     }
 
     protected RMTVulkanBind(long address, @Nullable ByteBuffer container) {
@@ -73,24 +68,19 @@ public class RMTVulkanBind extends Struct<RMTVulkanBind> implements NativeResour
      * <p>The created instance holds a strong reference to the container object.</p>
      */
     public RMTVulkanBind(ByteBuffer container) {
-        super(memAddress(container), __checkContainer(container, SIZEOF));
+        __checkContainer(container, SIZEOF);
+        super(memAddress(container), container);
     }
 
     @Override
     public int sizeof() { return SIZEOF; }
 
-    /** @return the value of the {@code instance} field. */
-    @NativeType("VkInstance")
-    public long instance() { return ninstance(address()); }
     /** @return the value of the {@code physical_device} field. */
-    @NativeType("VkPhysicalDevice")
-    public long physical_device() { return nphysical_device(address()); }
+    public @NativeType("VkPhysicalDevice") long physical_device() { return nphysical_device(address()); }
     /** @return the value of the {@code device} field. */
-    @NativeType("VkDevice")
-    public long device() { return ndevice(address()); }
+    public @NativeType("VkDevice") long device() { return ndevice(address()); }
     /** @return the value of the {@code queue} field. */
-    @NativeType("VkQueue")
-    public long queue() { return nqueue(address()); }
+    public @NativeType("VkQueue") long queue() { return nqueue(address()); }
 
     // -----------------------------------
 
@@ -106,7 +96,7 @@ public class RMTVulkanBind extends Struct<RMTVulkanBind> implements NativeResour
 
     /** Returns a new {@code RMTVulkanBind} instance allocated with {@link BufferUtils}. */
     public static RMTVulkanBind create() {
-        ByteBuffer container = BufferUtils.createByteBuffer(SIZEOF);
+        var container = BufferUtils.createByteBuffer(SIZEOF);
         return new RMTVulkanBind(memAddress(container), container);
     }
 
@@ -144,7 +134,7 @@ public class RMTVulkanBind extends Struct<RMTVulkanBind> implements NativeResour
      * @param capacity the buffer capacity
      */
     public static RMTVulkanBind.Buffer create(int capacity) {
-        ByteBuffer container = __create(capacity, SIZEOF);
+        var container = __create(capacity, SIZEOF);
         return new Buffer(memAddress(container), container, -1, 0, capacity, capacity);
     }
 
@@ -203,13 +193,11 @@ public class RMTVulkanBind extends Struct<RMTVulkanBind> implements NativeResour
 
     // -----------------------------------
 
-    /** Unsafe version of {@link #instance}. */
-    public static long ninstance(long struct) { return memGetAddress(struct + RMTVulkanBind.INSTANCE); }
-    /** Unsafe version of {@link #physical_device}. */
+    /** Unsafe version of {@link #physical_device() physical_device}. */
     public static long nphysical_device(long struct) { return memGetAddress(struct + RMTVulkanBind.PHYSICAL_DEVICE); }
-    /** Unsafe version of {@link #device}. */
+    /** Unsafe version of {@link #device() device}. */
     public static long ndevice(long struct) { return memGetAddress(struct + RMTVulkanBind.DEVICE); }
-    /** Unsafe version of {@link #queue}. */
+    /** Unsafe version of {@link #queue() queue}. */
     public static long nqueue(long struct) { return memGetAddress(struct + RMTVulkanBind.QUEUE); }
 
     // -----------------------------------
@@ -255,18 +243,12 @@ public class RMTVulkanBind extends Struct<RMTVulkanBind> implements NativeResour
             return ELEMENT_FACTORY;
         }
 
-        /** @return the value of the {@code instance} field. */
-        @NativeType("VkInstance")
-        public long instance() { return RMTVulkanBind.ninstance(address()); }
         /** @return the value of the {@code physical_device} field. */
-        @NativeType("VkPhysicalDevice")
-        public long physical_device() { return RMTVulkanBind.nphysical_device(address()); }
+        public @NativeType("VkPhysicalDevice") long physical_device() { return RMTVulkanBind.nphysical_device(address()); }
         /** @return the value of the {@code device} field. */
-        @NativeType("VkDevice")
-        public long device() { return RMTVulkanBind.ndevice(address()); }
+        public @NativeType("VkDevice") long device() { return RMTVulkanBind.ndevice(address()); }
         /** @return the value of the {@code queue} field. */
-        @NativeType("VkQueue")
-        public long queue() { return RMTVulkanBind.nqueue(address()); }
+        public @NativeType("VkQueue") long queue() { return RMTVulkanBind.nqueue(address()); }
 
     }
 

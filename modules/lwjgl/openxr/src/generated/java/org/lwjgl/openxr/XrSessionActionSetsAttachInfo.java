@@ -14,7 +14,6 @@ import org.lwjgl.system.*;
 
 import static org.lwjgl.system.Checks.*;
 import static org.lwjgl.system.MemoryUtil.*;
-import static org.lwjgl.system.MemoryStack.*;
 
 /**
  * <pre>{@code
@@ -41,7 +40,7 @@ public class XrSessionActionSetsAttachInfo extends Struct<XrSessionActionSetsAtt
         ACTIONSETS;
 
     static {
-        Layout layout = __struct(
+        var layout = __struct(
             __member(4),
             __member(POINTER_SIZE),
             __member(4),
@@ -73,24 +72,21 @@ public class XrSessionActionSetsAttachInfo extends Struct<XrSessionActionSetsAtt
      * <p>The created instance holds a strong reference to the container object.</p>
      */
     public XrSessionActionSetsAttachInfo(ByteBuffer container) {
-        super(memAddress(container), __checkContainer(container, SIZEOF));
+        __checkContainer(container, SIZEOF);
+        super(memAddress(container), container);
     }
 
     @Override
     public int sizeof() { return SIZEOF; }
 
     /** @return the value of the {@code type} field. */
-    @NativeType("XrStructureType")
-    public int type() { return ntype(address()); }
+    public @NativeType("XrStructureType") int type() { return ntype(address()); }
     /** @return the value of the {@code next} field. */
-    @NativeType("void const *")
-    public long next() { return nnext(address()); }
+    public @NativeType("void const *") long next() { return nnext(address()); }
     /** @return the value of the {@code countActionSets} field. */
-    @NativeType("uint32_t")
-    public int countActionSets() { return ncountActionSets(address()); }
+    public @NativeType("uint32_t") int countActionSets() { return ncountActionSets(address()); }
     /** @return a {@link PointerBuffer} view of the data pointed to by the {@code actionSets} field. */
-    @NativeType("XrActionSet const *")
-    public PointerBuffer actionSets() { return nactionSets(address()); }
+    public @NativeType("XrActionSet const *") PointerBuffer actionSets() { return nactionSets(address()); }
 
     /** Sets the specified value to the {@code type} field. */
     public XrSessionActionSetsAttachInfo type(@NativeType("XrStructureType") int value) { ntype(address(), value); return this; }
@@ -110,7 +106,6 @@ public class XrSessionActionSetsAttachInfo extends Struct<XrSessionActionSetsAtt
         type(type);
         next(next);
         actionSets(actionSets);
-
         return this;
     }
 
@@ -140,7 +135,7 @@ public class XrSessionActionSetsAttachInfo extends Struct<XrSessionActionSetsAtt
 
     /** Returns a new {@code XrSessionActionSetsAttachInfo} instance allocated with {@link BufferUtils}. */
     public static XrSessionActionSetsAttachInfo create() {
-        ByteBuffer container = BufferUtils.createByteBuffer(SIZEOF);
+        var container = BufferUtils.createByteBuffer(SIZEOF);
         return new XrSessionActionSetsAttachInfo(memAddress(container), container);
     }
 
@@ -178,7 +173,7 @@ public class XrSessionActionSetsAttachInfo extends Struct<XrSessionActionSetsAtt
      * @param capacity the buffer capacity
      */
     public static XrSessionActionSetsAttachInfo.Buffer create(int capacity) {
-        ByteBuffer container = __create(capacity, SIZEOF);
+        var container = __create(capacity, SIZEOF);
         return new Buffer(memAddress(container), container, -1, 0, capacity, capacity);
     }
 
@@ -237,11 +232,11 @@ public class XrSessionActionSetsAttachInfo extends Struct<XrSessionActionSetsAtt
 
     // -----------------------------------
 
-    /** Unsafe version of {@link #type}. */
+    /** Unsafe version of {@link #type() type}. */
     public static int ntype(long struct) { return memGetInt(struct + XrSessionActionSetsAttachInfo.TYPE); }
-    /** Unsafe version of {@link #next}. */
+    /** Unsafe version of {@link #next() next}. */
     public static long nnext(long struct) { return memGetAddress(struct + XrSessionActionSetsAttachInfo.NEXT); }
-    /** Unsafe version of {@link #countActionSets}. */
+    /** Unsafe version of {@link #countActionSets() countActionSets}. */
     public static int ncountActionSets(long struct) { return memGetInt(struct + XrSessionActionSetsAttachInfo.COUNTACTIONSETS); }
     /** Unsafe version of {@link #actionSets() actionSets}. */
     public static PointerBuffer nactionSets(long struct) { return memPointerBuffer(memGetAddress(struct + XrSessionActionSetsAttachInfo.ACTIONSETS), ncountActionSets(struct)); }
@@ -253,7 +248,10 @@ public class XrSessionActionSetsAttachInfo extends Struct<XrSessionActionSetsAtt
     /** Sets the specified value to the {@code countActionSets} field of the specified {@code struct}. */
     public static void ncountActionSets(long struct, int value) { memPutInt(struct + XrSessionActionSetsAttachInfo.COUNTACTIONSETS, value); }
     /** Unsafe version of {@link #actionSets(PointerBuffer) actionSets}. */
-    public static void nactionSets(long struct, PointerBuffer value) { memPutAddress(struct + XrSessionActionSetsAttachInfo.ACTIONSETS, memAddress(value)); ncountActionSets(struct, value.remaining()); }
+    public static void nactionSets(long struct, PointerBuffer value) {
+        memPutAddress(struct + XrSessionActionSetsAttachInfo.ACTIONSETS, memAddress(value));
+        ncountActionSets(struct, value.remaining());
+    }
 
     /**
      * Validates pointer members that should not be {@code NULL}.
@@ -308,17 +306,13 @@ public class XrSessionActionSetsAttachInfo extends Struct<XrSessionActionSetsAtt
         }
 
         /** @return the value of the {@code type} field. */
-        @NativeType("XrStructureType")
-        public int type() { return XrSessionActionSetsAttachInfo.ntype(address()); }
+        public @NativeType("XrStructureType") int type() { return XrSessionActionSetsAttachInfo.ntype(address()); }
         /** @return the value of the {@code next} field. */
-        @NativeType("void const *")
-        public long next() { return XrSessionActionSetsAttachInfo.nnext(address()); }
+        public @NativeType("void const *") long next() { return XrSessionActionSetsAttachInfo.nnext(address()); }
         /** @return the value of the {@code countActionSets} field. */
-        @NativeType("uint32_t")
-        public int countActionSets() { return XrSessionActionSetsAttachInfo.ncountActionSets(address()); }
+        public @NativeType("uint32_t") int countActionSets() { return XrSessionActionSetsAttachInfo.ncountActionSets(address()); }
         /** @return a {@link PointerBuffer} view of the data pointed to by the {@code actionSets} field. */
-        @NativeType("XrActionSet const *")
-        public PointerBuffer actionSets() { return XrSessionActionSetsAttachInfo.nactionSets(address()); }
+        public @NativeType("XrActionSet const *") PointerBuffer actionSets() { return XrSessionActionSetsAttachInfo.nactionSets(address()); }
 
         /** Sets the specified value to the {@code type} field. */
         public XrSessionActionSetsAttachInfo.Buffer type(@NativeType("XrStructureType") int value) { XrSessionActionSetsAttachInfo.ntype(address(), value); return this; }

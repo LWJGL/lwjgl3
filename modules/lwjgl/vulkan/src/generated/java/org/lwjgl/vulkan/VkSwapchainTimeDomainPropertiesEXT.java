@@ -13,7 +13,6 @@ import org.lwjgl.*;
 import org.lwjgl.system.*;
 
 import static org.lwjgl.system.MemoryUtil.*;
-import static org.lwjgl.system.MemoryStack.*;
 
 /**
  * <pre>{@code
@@ -42,7 +41,7 @@ public class VkSwapchainTimeDomainPropertiesEXT extends Struct<VkSwapchainTimeDo
         PTIMEDOMAINIDS;
 
     static {
-        Layout layout = __struct(
+        var layout = __struct(
             __member(4),
             __member(POINTER_SIZE),
             __member(4),
@@ -76,27 +75,23 @@ public class VkSwapchainTimeDomainPropertiesEXT extends Struct<VkSwapchainTimeDo
      * <p>The created instance holds a strong reference to the container object.</p>
      */
     public VkSwapchainTimeDomainPropertiesEXT(ByteBuffer container) {
-        super(memAddress(container), __checkContainer(container, SIZEOF));
+        __checkContainer(container, SIZEOF);
+        super(memAddress(container), container);
     }
 
     @Override
     public int sizeof() { return SIZEOF; }
 
     /** @return the value of the {@code sType} field. */
-    @NativeType("VkStructureType")
-    public int sType() { return nsType(address()); }
+    public @NativeType("VkStructureType") int sType() { return nsType(address()); }
     /** @return the value of the {@code pNext} field. */
-    @NativeType("void *")
-    public long pNext() { return npNext(address()); }
+    public @NativeType("void *") long pNext() { return npNext(address()); }
     /** @return the value of the {@code timeDomainCount} field. */
-    @NativeType("uint32_t")
-    public int timeDomainCount() { return ntimeDomainCount(address()); }
+    public @NativeType("uint32_t") int timeDomainCount() { return ntimeDomainCount(address()); }
     /** @return a {@link IntBuffer} view of the data pointed to by the {@code pTimeDomains} field. */
-    @NativeType("VkTimeDomainKHR *")
-    public @Nullable IntBuffer pTimeDomains() { return npTimeDomains(address()); }
+    public @Nullable @NativeType("VkTimeDomainKHR *") IntBuffer pTimeDomains() { return npTimeDomains(address()); }
     /** @return a {@link LongBuffer} view of the data pointed to by the {@code pTimeDomainIds} field. */
-    @NativeType("uint64_t *")
-    public @Nullable LongBuffer pTimeDomainIds() { return npTimeDomainIds(address()); }
+    public @Nullable @NativeType("uint64_t *") LongBuffer pTimeDomainIds() { return npTimeDomainIds(address()); }
 
     /** Sets the specified value to the {@code sType} field. */
     public VkSwapchainTimeDomainPropertiesEXT sType(@NativeType("VkStructureType") int value) { nsType(address(), value); return this; }
@@ -112,7 +107,6 @@ public class VkSwapchainTimeDomainPropertiesEXT extends Struct<VkSwapchainTimeDo
     ) {
         sType(sType);
         pNext(pNext);
-
         return this;
     }
 
@@ -142,7 +136,7 @@ public class VkSwapchainTimeDomainPropertiesEXT extends Struct<VkSwapchainTimeDo
 
     /** Returns a new {@code VkSwapchainTimeDomainPropertiesEXT} instance allocated with {@link BufferUtils}. */
     public static VkSwapchainTimeDomainPropertiesEXT create() {
-        ByteBuffer container = BufferUtils.createByteBuffer(SIZEOF);
+        var container = BufferUtils.createByteBuffer(SIZEOF);
         return new VkSwapchainTimeDomainPropertiesEXT(memAddress(container), container);
     }
 
@@ -180,7 +174,7 @@ public class VkSwapchainTimeDomainPropertiesEXT extends Struct<VkSwapchainTimeDo
      * @param capacity the buffer capacity
      */
     public static VkSwapchainTimeDomainPropertiesEXT.Buffer create(int capacity) {
-        ByteBuffer container = __create(capacity, SIZEOF);
+        var container = __create(capacity, SIZEOF);
         return new Buffer(memAddress(container), container, -1, 0, capacity, capacity);
     }
 
@@ -239,11 +233,11 @@ public class VkSwapchainTimeDomainPropertiesEXT extends Struct<VkSwapchainTimeDo
 
     // -----------------------------------
 
-    /** Unsafe version of {@link #sType}. */
+    /** Unsafe version of {@link #sType() sType}. */
     public static int nsType(long struct) { return memGetInt(struct + VkSwapchainTimeDomainPropertiesEXT.STYPE); }
-    /** Unsafe version of {@link #pNext}. */
+    /** Unsafe version of {@link #pNext() pNext}. */
     public static long npNext(long struct) { return memGetAddress(struct + VkSwapchainTimeDomainPropertiesEXT.PNEXT); }
-    /** Unsafe version of {@link #timeDomainCount}. */
+    /** Unsafe version of {@link #timeDomainCount() timeDomainCount}. */
     public static int ntimeDomainCount(long struct) { return memGetInt(struct + VkSwapchainTimeDomainPropertiesEXT.TIMEDOMAINCOUNT); }
     /** Unsafe version of {@link #pTimeDomains() pTimeDomains}. */
     public static @Nullable IntBuffer npTimeDomains(long struct) { return memIntBufferSafe(memGetAddress(struct + VkSwapchainTimeDomainPropertiesEXT.PTIMEDOMAINS), ntimeDomainCount(struct)); }
@@ -299,20 +293,15 @@ public class VkSwapchainTimeDomainPropertiesEXT extends Struct<VkSwapchainTimeDo
         }
 
         /** @return the value of the {@code sType} field. */
-        @NativeType("VkStructureType")
-        public int sType() { return VkSwapchainTimeDomainPropertiesEXT.nsType(address()); }
+        public @NativeType("VkStructureType") int sType() { return VkSwapchainTimeDomainPropertiesEXT.nsType(address()); }
         /** @return the value of the {@code pNext} field. */
-        @NativeType("void *")
-        public long pNext() { return VkSwapchainTimeDomainPropertiesEXT.npNext(address()); }
+        public @NativeType("void *") long pNext() { return VkSwapchainTimeDomainPropertiesEXT.npNext(address()); }
         /** @return the value of the {@code timeDomainCount} field. */
-        @NativeType("uint32_t")
-        public int timeDomainCount() { return VkSwapchainTimeDomainPropertiesEXT.ntimeDomainCount(address()); }
+        public @NativeType("uint32_t") int timeDomainCount() { return VkSwapchainTimeDomainPropertiesEXT.ntimeDomainCount(address()); }
         /** @return a {@link IntBuffer} view of the data pointed to by the {@code pTimeDomains} field. */
-        @NativeType("VkTimeDomainKHR *")
-        public @Nullable IntBuffer pTimeDomains() { return VkSwapchainTimeDomainPropertiesEXT.npTimeDomains(address()); }
+        public @Nullable @NativeType("VkTimeDomainKHR *") IntBuffer pTimeDomains() { return VkSwapchainTimeDomainPropertiesEXT.npTimeDomains(address()); }
         /** @return a {@link LongBuffer} view of the data pointed to by the {@code pTimeDomainIds} field. */
-        @NativeType("uint64_t *")
-        public @Nullable LongBuffer pTimeDomainIds() { return VkSwapchainTimeDomainPropertiesEXT.npTimeDomainIds(address()); }
+        public @Nullable @NativeType("uint64_t *") LongBuffer pTimeDomainIds() { return VkSwapchainTimeDomainPropertiesEXT.npTimeDomainIds(address()); }
 
         /** Sets the specified value to the {@code sType} field. */
         public VkSwapchainTimeDomainPropertiesEXT.Buffer sType(@NativeType("VkStructureType") int value) { VkSwapchainTimeDomainPropertiesEXT.nsType(address(), value); return this; }

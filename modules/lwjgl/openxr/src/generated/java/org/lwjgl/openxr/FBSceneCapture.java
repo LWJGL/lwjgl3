@@ -5,15 +5,25 @@
  */
 package org.lwjgl.openxr;
 
+import java.lang.foreign.*;
 import java.nio.*;
 
 import org.lwjgl.system.*;
+import org.lwjgl.system.ffm.*;
 
 import static org.lwjgl.system.Checks.*;
-import static org.lwjgl.system.JNI.*;
 import static org.lwjgl.system.MemoryUtil.*;
+import static org.lwjgl.system.ffm.FFM.*;
 
 public class FBSceneCapture {
+
+    public static final Binding $ = ffmGenerate(Binding.class, XR.LIBRARY_CONFIG);
+
+    @FFMFunctionAddress
+    @FFMPrefix("xr")
+    public interface Binding {
+        int RequestSceneCaptureFB(MemorySegment __functionAddress, @FFMPointer long session, @FFMPointer long info, @FFMPointer long requestId);
+    }
 
     public static final int XR_FB_scene_capture_SPEC_VERSION = 1;
 
@@ -31,16 +41,12 @@ public class FBSceneCapture {
 
     /** {@code XrResult xrRequestSceneCaptureFB(XrSession session, XrSceneCaptureRequestInfoFB const * info, XrAsyncRequestIdFB * requestId)} */
     public static int nxrRequestSceneCaptureFB(XrSession session, long info, long requestId) {
-        long __functionAddress = session.getCapabilities().xrRequestSceneCaptureFB;
-        if (CHECKS) {
-            check(__functionAddress);
-        }
-        return callPPPI(session.address(), info, requestId, __functionAddress);
+        var __functionAddress = session.capabilities().xrRequestSceneCaptureFB;
+        return $.RequestSceneCaptureFB(__functionAddress, session.address(), info, requestId);
     }
 
     /** {@code XrResult xrRequestSceneCaptureFB(XrSession session, XrSceneCaptureRequestInfoFB const * info, XrAsyncRequestIdFB * requestId)} */
-    @NativeType("XrResult")
-    public static int xrRequestSceneCaptureFB(XrSession session, @NativeType("XrSceneCaptureRequestInfoFB const *") XrSceneCaptureRequestInfoFB info, @NativeType("XrAsyncRequestIdFB *") LongBuffer requestId) {
+    public static @NativeType("XrResult") int xrRequestSceneCaptureFB(XrSession session, @NativeType("XrSceneCaptureRequestInfoFB const *") XrSceneCaptureRequestInfoFB info, @NativeType("XrAsyncRequestIdFB *") LongBuffer requestId) {
         if (CHECKS) {
             check(requestId, 1);
         }

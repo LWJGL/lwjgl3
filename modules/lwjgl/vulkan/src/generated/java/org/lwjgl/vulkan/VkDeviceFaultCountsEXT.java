@@ -13,7 +13,6 @@ import org.lwjgl.*;
 import org.lwjgl.system.*;
 
 import static org.lwjgl.system.MemoryUtil.*;
-import static org.lwjgl.system.MemoryStack.*;
 
 /**
  * <pre>{@code
@@ -42,7 +41,7 @@ public class VkDeviceFaultCountsEXT extends Struct<VkDeviceFaultCountsEXT> imple
         VENDORBINARYSIZE;
 
     static {
-        Layout layout = __struct(
+        var layout = __struct(
             __member(4),
             __member(POINTER_SIZE),
             __member(4),
@@ -76,27 +75,23 @@ public class VkDeviceFaultCountsEXT extends Struct<VkDeviceFaultCountsEXT> imple
      * <p>The created instance holds a strong reference to the container object.</p>
      */
     public VkDeviceFaultCountsEXT(ByteBuffer container) {
-        super(memAddress(container), __checkContainer(container, SIZEOF));
+        __checkContainer(container, SIZEOF);
+        super(memAddress(container), container);
     }
 
     @Override
     public int sizeof() { return SIZEOF; }
 
     /** @return the value of the {@code sType} field. */
-    @NativeType("VkStructureType")
-    public int sType() { return nsType(address()); }
+    public @NativeType("VkStructureType") int sType() { return nsType(address()); }
     /** @return the value of the {@code pNext} field. */
-    @NativeType("void *")
-    public long pNext() { return npNext(address()); }
+    public @NativeType("void *") long pNext() { return npNext(address()); }
     /** @return the value of the {@code addressInfoCount} field. */
-    @NativeType("uint32_t")
-    public int addressInfoCount() { return naddressInfoCount(address()); }
+    public @NativeType("uint32_t") int addressInfoCount() { return naddressInfoCount(address()); }
     /** @return the value of the {@code vendorInfoCount} field. */
-    @NativeType("uint32_t")
-    public int vendorInfoCount() { return nvendorInfoCount(address()); }
+    public @NativeType("uint32_t") int vendorInfoCount() { return nvendorInfoCount(address()); }
     /** @return the value of the {@code vendorBinarySize} field. */
-    @NativeType("VkDeviceSize")
-    public long vendorBinarySize() { return nvendorBinarySize(address()); }
+    public @NativeType("VkDeviceSize") long vendorBinarySize() { return nvendorBinarySize(address()); }
 
     /** Sets the specified value to the {@code sType} field. */
     public VkDeviceFaultCountsEXT sType(@NativeType("VkStructureType") int value) { nsType(address(), value); return this; }
@@ -124,7 +119,6 @@ public class VkDeviceFaultCountsEXT extends Struct<VkDeviceFaultCountsEXT> imple
         addressInfoCount(addressInfoCount);
         vendorInfoCount(vendorInfoCount);
         vendorBinarySize(vendorBinarySize);
-
         return this;
     }
 
@@ -154,7 +148,7 @@ public class VkDeviceFaultCountsEXT extends Struct<VkDeviceFaultCountsEXT> imple
 
     /** Returns a new {@code VkDeviceFaultCountsEXT} instance allocated with {@link BufferUtils}. */
     public static VkDeviceFaultCountsEXT create() {
-        ByteBuffer container = BufferUtils.createByteBuffer(SIZEOF);
+        var container = BufferUtils.createByteBuffer(SIZEOF);
         return new VkDeviceFaultCountsEXT(memAddress(container), container);
     }
 
@@ -192,7 +186,7 @@ public class VkDeviceFaultCountsEXT extends Struct<VkDeviceFaultCountsEXT> imple
      * @param capacity the buffer capacity
      */
     public static VkDeviceFaultCountsEXT.Buffer create(int capacity) {
-        ByteBuffer container = __create(capacity, SIZEOF);
+        var container = __create(capacity, SIZEOF);
         return new Buffer(memAddress(container), container, -1, 0, capacity, capacity);
     }
 
@@ -251,15 +245,15 @@ public class VkDeviceFaultCountsEXT extends Struct<VkDeviceFaultCountsEXT> imple
 
     // -----------------------------------
 
-    /** Unsafe version of {@link #sType}. */
+    /** Unsafe version of {@link #sType() sType}. */
     public static int nsType(long struct) { return memGetInt(struct + VkDeviceFaultCountsEXT.STYPE); }
-    /** Unsafe version of {@link #pNext}. */
+    /** Unsafe version of {@link #pNext() pNext}. */
     public static long npNext(long struct) { return memGetAddress(struct + VkDeviceFaultCountsEXT.PNEXT); }
-    /** Unsafe version of {@link #addressInfoCount}. */
+    /** Unsafe version of {@link #addressInfoCount() addressInfoCount}. */
     public static int naddressInfoCount(long struct) { return memGetInt(struct + VkDeviceFaultCountsEXT.ADDRESSINFOCOUNT); }
-    /** Unsafe version of {@link #vendorInfoCount}. */
+    /** Unsafe version of {@link #vendorInfoCount() vendorInfoCount}. */
     public static int nvendorInfoCount(long struct) { return memGetInt(struct + VkDeviceFaultCountsEXT.VENDORINFOCOUNT); }
-    /** Unsafe version of {@link #vendorBinarySize}. */
+    /** Unsafe version of {@link #vendorBinarySize() vendorBinarySize}. */
     public static long nvendorBinarySize(long struct) { return memGetLong(struct + VkDeviceFaultCountsEXT.VENDORBINARYSIZE); }
 
     /** Unsafe version of {@link #sType(int) sType}. */
@@ -317,20 +311,15 @@ public class VkDeviceFaultCountsEXT extends Struct<VkDeviceFaultCountsEXT> imple
         }
 
         /** @return the value of the {@code sType} field. */
-        @NativeType("VkStructureType")
-        public int sType() { return VkDeviceFaultCountsEXT.nsType(address()); }
+        public @NativeType("VkStructureType") int sType() { return VkDeviceFaultCountsEXT.nsType(address()); }
         /** @return the value of the {@code pNext} field. */
-        @NativeType("void *")
-        public long pNext() { return VkDeviceFaultCountsEXT.npNext(address()); }
+        public @NativeType("void *") long pNext() { return VkDeviceFaultCountsEXT.npNext(address()); }
         /** @return the value of the {@code addressInfoCount} field. */
-        @NativeType("uint32_t")
-        public int addressInfoCount() { return VkDeviceFaultCountsEXT.naddressInfoCount(address()); }
+        public @NativeType("uint32_t") int addressInfoCount() { return VkDeviceFaultCountsEXT.naddressInfoCount(address()); }
         /** @return the value of the {@code vendorInfoCount} field. */
-        @NativeType("uint32_t")
-        public int vendorInfoCount() { return VkDeviceFaultCountsEXT.nvendorInfoCount(address()); }
+        public @NativeType("uint32_t") int vendorInfoCount() { return VkDeviceFaultCountsEXT.nvendorInfoCount(address()); }
         /** @return the value of the {@code vendorBinarySize} field. */
-        @NativeType("VkDeviceSize")
-        public long vendorBinarySize() { return VkDeviceFaultCountsEXT.nvendorBinarySize(address()); }
+        public @NativeType("VkDeviceSize") long vendorBinarySize() { return VkDeviceFaultCountsEXT.nvendorBinarySize(address()); }
 
         /** Sets the specified value to the {@code sType} field. */
         public VkDeviceFaultCountsEXT.Buffer sType(@NativeType("VkStructureType") int value) { VkDeviceFaultCountsEXT.nsType(address(), value); return this; }

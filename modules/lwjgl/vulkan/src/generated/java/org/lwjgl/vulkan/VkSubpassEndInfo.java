@@ -13,7 +13,6 @@ import org.lwjgl.*;
 import org.lwjgl.system.*;
 
 import static org.lwjgl.system.MemoryUtil.*;
-import static org.lwjgl.system.MemoryStack.*;
 
 /**
  * <pre>{@code
@@ -36,7 +35,7 @@ public class VkSubpassEndInfo extends Struct<VkSubpassEndInfo> implements Native
         PNEXT;
 
     static {
-        Layout layout = __struct(
+        var layout = __struct(
             __member(4),
             __member(POINTER_SIZE)
         );
@@ -64,18 +63,17 @@ public class VkSubpassEndInfo extends Struct<VkSubpassEndInfo> implements Native
      * <p>The created instance holds a strong reference to the container object.</p>
      */
     public VkSubpassEndInfo(ByteBuffer container) {
-        super(memAddress(container), __checkContainer(container, SIZEOF));
+        __checkContainer(container, SIZEOF);
+        super(memAddress(container), container);
     }
 
     @Override
     public int sizeof() { return SIZEOF; }
 
     /** @return the value of the {@code sType} field. */
-    @NativeType("VkStructureType")
-    public int sType() { return nsType(address()); }
+    public @NativeType("VkStructureType") int sType() { return nsType(address()); }
     /** @return the value of the {@code pNext} field. */
-    @NativeType("void const *")
-    public long pNext() { return npNext(address()); }
+    public @NativeType("void const *") long pNext() { return npNext(address()); }
 
     /** Sets the specified value to the {@code sType} field. */
     public VkSubpassEndInfo sType(@NativeType("VkStructureType") int value) { nsType(address(), value); return this; }
@@ -95,7 +93,6 @@ public class VkSubpassEndInfo extends Struct<VkSubpassEndInfo> implements Native
     ) {
         sType(sType);
         pNext(pNext);
-
         return this;
     }
 
@@ -125,7 +122,7 @@ public class VkSubpassEndInfo extends Struct<VkSubpassEndInfo> implements Native
 
     /** Returns a new {@code VkSubpassEndInfo} instance allocated with {@link BufferUtils}. */
     public static VkSubpassEndInfo create() {
-        ByteBuffer container = BufferUtils.createByteBuffer(SIZEOF);
+        var container = BufferUtils.createByteBuffer(SIZEOF);
         return new VkSubpassEndInfo(memAddress(container), container);
     }
 
@@ -163,7 +160,7 @@ public class VkSubpassEndInfo extends Struct<VkSubpassEndInfo> implements Native
      * @param capacity the buffer capacity
      */
     public static VkSubpassEndInfo.Buffer create(int capacity) {
-        ByteBuffer container = __create(capacity, SIZEOF);
+        var container = __create(capacity, SIZEOF);
         return new Buffer(memAddress(container), container, -1, 0, capacity, capacity);
     }
 
@@ -222,9 +219,9 @@ public class VkSubpassEndInfo extends Struct<VkSubpassEndInfo> implements Native
 
     // -----------------------------------
 
-    /** Unsafe version of {@link #sType}. */
+    /** Unsafe version of {@link #sType() sType}. */
     public static int nsType(long struct) { return memGetInt(struct + VkSubpassEndInfo.STYPE); }
-    /** Unsafe version of {@link #pNext}. */
+    /** Unsafe version of {@link #pNext() pNext}. */
     public static long npNext(long struct) { return memGetAddress(struct + VkSubpassEndInfo.PNEXT); }
 
     /** Unsafe version of {@link #sType(int) sType}. */
@@ -276,11 +273,9 @@ public class VkSubpassEndInfo extends Struct<VkSubpassEndInfo> implements Native
         }
 
         /** @return the value of the {@code sType} field. */
-        @NativeType("VkStructureType")
-        public int sType() { return VkSubpassEndInfo.nsType(address()); }
+        public @NativeType("VkStructureType") int sType() { return VkSubpassEndInfo.nsType(address()); }
         /** @return the value of the {@code pNext} field. */
-        @NativeType("void const *")
-        public long pNext() { return VkSubpassEndInfo.npNext(address()); }
+        public @NativeType("void const *") long pNext() { return VkSubpassEndInfo.npNext(address()); }
 
         /** Sets the specified value to the {@code sType} field. */
         public VkSubpassEndInfo.Buffer sType(@NativeType("VkStructureType") int value) { VkSubpassEndInfo.nsType(address(), value); return this; }

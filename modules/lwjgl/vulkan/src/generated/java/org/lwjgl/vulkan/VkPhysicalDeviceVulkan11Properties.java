@@ -14,8 +14,6 @@ import org.lwjgl.system.*;
 
 import static org.lwjgl.system.Checks.*;
 import static org.lwjgl.system.MemoryUtil.*;
-import static org.lwjgl.system.MemoryStack.*;
-
 import static org.lwjgl.vulkan.VK10.*;
 import static org.lwjgl.vulkan.VK11.*;
 
@@ -70,7 +68,7 @@ public class VkPhysicalDeviceVulkan11Properties extends Struct<VkPhysicalDeviceV
         MAXMEMORYALLOCATIONSIZE;
 
     static {
-        Layout layout = __struct(
+        var layout = __struct(
             __member(4),
             __member(POINTER_SIZE),
             __array(1, VK_UUID_SIZE),
@@ -128,72 +126,53 @@ public class VkPhysicalDeviceVulkan11Properties extends Struct<VkPhysicalDeviceV
      * <p>The created instance holds a strong reference to the container object.</p>
      */
     public VkPhysicalDeviceVulkan11Properties(ByteBuffer container) {
-        super(memAddress(container), __checkContainer(container, SIZEOF));
+        __checkContainer(container, SIZEOF);
+        super(memAddress(container), container);
     }
 
     @Override
     public int sizeof() { return SIZEOF; }
 
     /** @return the value of the {@code sType} field. */
-    @NativeType("VkStructureType")
-    public int sType() { return nsType(address()); }
+    public @NativeType("VkStructureType") int sType() { return nsType(address()); }
     /** @return the value of the {@code pNext} field. */
-    @NativeType("void *")
-    public long pNext() { return npNext(address()); }
+    public @NativeType("void *") long pNext() { return npNext(address()); }
     /** @return a {@link ByteBuffer} view of the {@code deviceUUID} field. */
-    @NativeType("uint8_t[VK_UUID_SIZE]")
-    public ByteBuffer deviceUUID() { return ndeviceUUID(address()); }
+    public @NativeType("uint8_t[VK_UUID_SIZE]") ByteBuffer deviceUUID() { return ndeviceUUID(address()); }
     /** @return the value at the specified index of the {@code deviceUUID} field. */
-    @NativeType("uint8_t")
-    public byte deviceUUID(int index) { return ndeviceUUID(address(), index); }
+    public @NativeType("uint8_t") byte deviceUUID(int index) { return ndeviceUUID(address(), index); }
     /** @return a {@link ByteBuffer} view of the {@code driverUUID} field. */
-    @NativeType("uint8_t[VK_UUID_SIZE]")
-    public ByteBuffer driverUUID() { return ndriverUUID(address()); }
+    public @NativeType("uint8_t[VK_UUID_SIZE]") ByteBuffer driverUUID() { return ndriverUUID(address()); }
     /** @return the value at the specified index of the {@code driverUUID} field. */
-    @NativeType("uint8_t")
-    public byte driverUUID(int index) { return ndriverUUID(address(), index); }
+    public @NativeType("uint8_t") byte driverUUID(int index) { return ndriverUUID(address(), index); }
     /** @return a {@link ByteBuffer} view of the {@code deviceLUID} field. */
-    @NativeType("uint8_t[VK_LUID_SIZE]")
-    public ByteBuffer deviceLUID() { return ndeviceLUID(address()); }
+    public @NativeType("uint8_t[VK_LUID_SIZE]") ByteBuffer deviceLUID() { return ndeviceLUID(address()); }
     /** @return the value at the specified index of the {@code deviceLUID} field. */
-    @NativeType("uint8_t")
-    public byte deviceLUID(int index) { return ndeviceLUID(address(), index); }
+    public @NativeType("uint8_t") byte deviceLUID(int index) { return ndeviceLUID(address(), index); }
     /** @return the value of the {@code deviceNodeMask} field. */
-    @NativeType("uint32_t")
-    public int deviceNodeMask() { return ndeviceNodeMask(address()); }
+    public @NativeType("uint32_t") int deviceNodeMask() { return ndeviceNodeMask(address()); }
     /** @return the value of the {@code deviceLUIDValid} field. */
-    @NativeType("VkBool32")
-    public boolean deviceLUIDValid() { return ndeviceLUIDValid(address()) != 0; }
+    public @NativeType("VkBool32") boolean deviceLUIDValid() { return ndeviceLUIDValid(address()) != 0; }
     /** @return the value of the {@code subgroupSize} field. */
-    @NativeType("uint32_t")
-    public int subgroupSize() { return nsubgroupSize(address()); }
+    public @NativeType("uint32_t") int subgroupSize() { return nsubgroupSize(address()); }
     /** @return the value of the {@code subgroupSupportedStages} field. */
-    @NativeType("VkShaderStageFlags")
-    public int subgroupSupportedStages() { return nsubgroupSupportedStages(address()); }
+    public @NativeType("VkShaderStageFlags") int subgroupSupportedStages() { return nsubgroupSupportedStages(address()); }
     /** @return the value of the {@code subgroupSupportedOperations} field. */
-    @NativeType("VkSubgroupFeatureFlags")
-    public int subgroupSupportedOperations() { return nsubgroupSupportedOperations(address()); }
+    public @NativeType("VkSubgroupFeatureFlags") int subgroupSupportedOperations() { return nsubgroupSupportedOperations(address()); }
     /** @return the value of the {@code subgroupQuadOperationsInAllStages} field. */
-    @NativeType("VkBool32")
-    public boolean subgroupQuadOperationsInAllStages() { return nsubgroupQuadOperationsInAllStages(address()) != 0; }
+    public @NativeType("VkBool32") boolean subgroupQuadOperationsInAllStages() { return nsubgroupQuadOperationsInAllStages(address()) != 0; }
     /** @return the value of the {@code pointClippingBehavior} field. */
-    @NativeType("VkPointClippingBehavior")
-    public int pointClippingBehavior() { return npointClippingBehavior(address()); }
+    public @NativeType("VkPointClippingBehavior") int pointClippingBehavior() { return npointClippingBehavior(address()); }
     /** @return the value of the {@code maxMultiviewViewCount} field. */
-    @NativeType("uint32_t")
-    public int maxMultiviewViewCount() { return nmaxMultiviewViewCount(address()); }
+    public @NativeType("uint32_t") int maxMultiviewViewCount() { return nmaxMultiviewViewCount(address()); }
     /** @return the value of the {@code maxMultiviewInstanceIndex} field. */
-    @NativeType("uint32_t")
-    public int maxMultiviewInstanceIndex() { return nmaxMultiviewInstanceIndex(address()); }
+    public @NativeType("uint32_t") int maxMultiviewInstanceIndex() { return nmaxMultiviewInstanceIndex(address()); }
     /** @return the value of the {@code protectedNoFault} field. */
-    @NativeType("VkBool32")
-    public boolean protectedNoFault() { return nprotectedNoFault(address()) != 0; }
+    public @NativeType("VkBool32") boolean protectedNoFault() { return nprotectedNoFault(address()) != 0; }
     /** @return the value of the {@code maxPerSetDescriptors} field. */
-    @NativeType("uint32_t")
-    public int maxPerSetDescriptors() { return nmaxPerSetDescriptors(address()); }
+    public @NativeType("uint32_t") int maxPerSetDescriptors() { return nmaxPerSetDescriptors(address()); }
     /** @return the value of the {@code maxMemoryAllocationSize} field. */
-    @NativeType("VkDeviceSize")
-    public long maxMemoryAllocationSize() { return nmaxMemoryAllocationSize(address()); }
+    public @NativeType("VkDeviceSize") long maxMemoryAllocationSize() { return nmaxMemoryAllocationSize(address()); }
 
     /** Sets the specified value to the {@code sType} field. */
     public VkPhysicalDeviceVulkan11Properties sType(@NativeType("VkStructureType") int value) { nsType(address(), value); return this; }
@@ -209,7 +188,6 @@ public class VkPhysicalDeviceVulkan11Properties extends Struct<VkPhysicalDeviceV
     ) {
         sType(sType);
         pNext(pNext);
-
         return this;
     }
 
@@ -239,7 +217,7 @@ public class VkPhysicalDeviceVulkan11Properties extends Struct<VkPhysicalDeviceV
 
     /** Returns a new {@code VkPhysicalDeviceVulkan11Properties} instance allocated with {@link BufferUtils}. */
     public static VkPhysicalDeviceVulkan11Properties create() {
-        ByteBuffer container = BufferUtils.createByteBuffer(SIZEOF);
+        var container = BufferUtils.createByteBuffer(SIZEOF);
         return new VkPhysicalDeviceVulkan11Properties(memAddress(container), container);
     }
 
@@ -277,7 +255,7 @@ public class VkPhysicalDeviceVulkan11Properties extends Struct<VkPhysicalDeviceV
      * @param capacity the buffer capacity
      */
     public static VkPhysicalDeviceVulkan11Properties.Buffer create(int capacity) {
-        ByteBuffer container = __create(capacity, SIZEOF);
+        var container = __create(capacity, SIZEOF);
         return new Buffer(memAddress(container), container, -1, 0, capacity, capacity);
     }
 
@@ -336,51 +314,45 @@ public class VkPhysicalDeviceVulkan11Properties extends Struct<VkPhysicalDeviceV
 
     // -----------------------------------
 
-    /** Unsafe version of {@link #sType}. */
+    /** Unsafe version of {@link #sType() sType}. */
     public static int nsType(long struct) { return memGetInt(struct + VkPhysicalDeviceVulkan11Properties.STYPE); }
-    /** Unsafe version of {@link #pNext}. */
+    /** Unsafe version of {@link #pNext() pNext}. */
     public static long npNext(long struct) { return memGetAddress(struct + VkPhysicalDeviceVulkan11Properties.PNEXT); }
-    /** Unsafe version of {@link #deviceUUID}. */
+    /** Unsafe version of {@link #deviceUUID() deviceUUID}. */
     public static ByteBuffer ndeviceUUID(long struct) { return memByteBuffer(struct + VkPhysicalDeviceVulkan11Properties.DEVICEUUID, VK_UUID_SIZE); }
     /** Unsafe version of {@link #deviceUUID(int) deviceUUID}. */
-    public static byte ndeviceUUID(long struct, int index) {
-        return memGetByte(struct + VkPhysicalDeviceVulkan11Properties.DEVICEUUID + check(index, VK_UUID_SIZE) * 1);
-    }
-    /** Unsafe version of {@link #driverUUID}. */
+    public static byte ndeviceUUID(long struct, int index) { return memGetByte(struct + VkPhysicalDeviceVulkan11Properties.DEVICEUUID + check(index, VK_UUID_SIZE) * 1); }
+    /** Unsafe version of {@link #driverUUID() driverUUID}. */
     public static ByteBuffer ndriverUUID(long struct) { return memByteBuffer(struct + VkPhysicalDeviceVulkan11Properties.DRIVERUUID, VK_UUID_SIZE); }
     /** Unsafe version of {@link #driverUUID(int) driverUUID}. */
-    public static byte ndriverUUID(long struct, int index) {
-        return memGetByte(struct + VkPhysicalDeviceVulkan11Properties.DRIVERUUID + check(index, VK_UUID_SIZE) * 1);
-    }
-    /** Unsafe version of {@link #deviceLUID}. */
+    public static byte ndriverUUID(long struct, int index) { return memGetByte(struct + VkPhysicalDeviceVulkan11Properties.DRIVERUUID + check(index, VK_UUID_SIZE) * 1); }
+    /** Unsafe version of {@link #deviceLUID() deviceLUID}. */
     public static ByteBuffer ndeviceLUID(long struct) { return memByteBuffer(struct + VkPhysicalDeviceVulkan11Properties.DEVICELUID, VK_LUID_SIZE); }
     /** Unsafe version of {@link #deviceLUID(int) deviceLUID}. */
-    public static byte ndeviceLUID(long struct, int index) {
-        return memGetByte(struct + VkPhysicalDeviceVulkan11Properties.DEVICELUID + check(index, VK_LUID_SIZE) * 1);
-    }
-    /** Unsafe version of {@link #deviceNodeMask}. */
+    public static byte ndeviceLUID(long struct, int index) { return memGetByte(struct + VkPhysicalDeviceVulkan11Properties.DEVICELUID + check(index, VK_LUID_SIZE) * 1); }
+    /** Unsafe version of {@link #deviceNodeMask() deviceNodeMask}. */
     public static int ndeviceNodeMask(long struct) { return memGetInt(struct + VkPhysicalDeviceVulkan11Properties.DEVICENODEMASK); }
-    /** Unsafe version of {@link #deviceLUIDValid}. */
+    /** Unsafe version of {@link #deviceLUIDValid() deviceLUIDValid}. */
     public static int ndeviceLUIDValid(long struct) { return memGetInt(struct + VkPhysicalDeviceVulkan11Properties.DEVICELUIDVALID); }
-    /** Unsafe version of {@link #subgroupSize}. */
+    /** Unsafe version of {@link #subgroupSize() subgroupSize}. */
     public static int nsubgroupSize(long struct) { return memGetInt(struct + VkPhysicalDeviceVulkan11Properties.SUBGROUPSIZE); }
-    /** Unsafe version of {@link #subgroupSupportedStages}. */
+    /** Unsafe version of {@link #subgroupSupportedStages() subgroupSupportedStages}. */
     public static int nsubgroupSupportedStages(long struct) { return memGetInt(struct + VkPhysicalDeviceVulkan11Properties.SUBGROUPSUPPORTEDSTAGES); }
-    /** Unsafe version of {@link #subgroupSupportedOperations}. */
+    /** Unsafe version of {@link #subgroupSupportedOperations() subgroupSupportedOperations}. */
     public static int nsubgroupSupportedOperations(long struct) { return memGetInt(struct + VkPhysicalDeviceVulkan11Properties.SUBGROUPSUPPORTEDOPERATIONS); }
-    /** Unsafe version of {@link #subgroupQuadOperationsInAllStages}. */
+    /** Unsafe version of {@link #subgroupQuadOperationsInAllStages() subgroupQuadOperationsInAllStages}. */
     public static int nsubgroupQuadOperationsInAllStages(long struct) { return memGetInt(struct + VkPhysicalDeviceVulkan11Properties.SUBGROUPQUADOPERATIONSINALLSTAGES); }
-    /** Unsafe version of {@link #pointClippingBehavior}. */
+    /** Unsafe version of {@link #pointClippingBehavior() pointClippingBehavior}. */
     public static int npointClippingBehavior(long struct) { return memGetInt(struct + VkPhysicalDeviceVulkan11Properties.POINTCLIPPINGBEHAVIOR); }
-    /** Unsafe version of {@link #maxMultiviewViewCount}. */
+    /** Unsafe version of {@link #maxMultiviewViewCount() maxMultiviewViewCount}. */
     public static int nmaxMultiviewViewCount(long struct) { return memGetInt(struct + VkPhysicalDeviceVulkan11Properties.MAXMULTIVIEWVIEWCOUNT); }
-    /** Unsafe version of {@link #maxMultiviewInstanceIndex}. */
+    /** Unsafe version of {@link #maxMultiviewInstanceIndex() maxMultiviewInstanceIndex}. */
     public static int nmaxMultiviewInstanceIndex(long struct) { return memGetInt(struct + VkPhysicalDeviceVulkan11Properties.MAXMULTIVIEWINSTANCEINDEX); }
-    /** Unsafe version of {@link #protectedNoFault}. */
+    /** Unsafe version of {@link #protectedNoFault() protectedNoFault}. */
     public static int nprotectedNoFault(long struct) { return memGetInt(struct + VkPhysicalDeviceVulkan11Properties.PROTECTEDNOFAULT); }
-    /** Unsafe version of {@link #maxPerSetDescriptors}. */
+    /** Unsafe version of {@link #maxPerSetDescriptors() maxPerSetDescriptors}. */
     public static int nmaxPerSetDescriptors(long struct) { return memGetInt(struct + VkPhysicalDeviceVulkan11Properties.MAXPERSETDESCRIPTORS); }
-    /** Unsafe version of {@link #maxMemoryAllocationSize}. */
+    /** Unsafe version of {@link #maxMemoryAllocationSize() maxMemoryAllocationSize}. */
     public static long nmaxMemoryAllocationSize(long struct) { return memGetLong(struct + VkPhysicalDeviceVulkan11Properties.MAXMEMORYALLOCATIONSIZE); }
 
     /** Unsafe version of {@link #sType(int) sType}. */
@@ -432,65 +404,45 @@ public class VkPhysicalDeviceVulkan11Properties extends Struct<VkPhysicalDeviceV
         }
 
         /** @return the value of the {@code sType} field. */
-        @NativeType("VkStructureType")
-        public int sType() { return VkPhysicalDeviceVulkan11Properties.nsType(address()); }
+        public @NativeType("VkStructureType") int sType() { return VkPhysicalDeviceVulkan11Properties.nsType(address()); }
         /** @return the value of the {@code pNext} field. */
-        @NativeType("void *")
-        public long pNext() { return VkPhysicalDeviceVulkan11Properties.npNext(address()); }
+        public @NativeType("void *") long pNext() { return VkPhysicalDeviceVulkan11Properties.npNext(address()); }
         /** @return a {@link ByteBuffer} view of the {@code deviceUUID} field. */
-        @NativeType("uint8_t[VK_UUID_SIZE]")
-        public ByteBuffer deviceUUID() { return VkPhysicalDeviceVulkan11Properties.ndeviceUUID(address()); }
+        public @NativeType("uint8_t[VK_UUID_SIZE]") ByteBuffer deviceUUID() { return VkPhysicalDeviceVulkan11Properties.ndeviceUUID(address()); }
         /** @return the value at the specified index of the {@code deviceUUID} field. */
-        @NativeType("uint8_t")
-        public byte deviceUUID(int index) { return VkPhysicalDeviceVulkan11Properties.ndeviceUUID(address(), index); }
+        public @NativeType("uint8_t") byte deviceUUID(int index) { return VkPhysicalDeviceVulkan11Properties.ndeviceUUID(address(), index); }
         /** @return a {@link ByteBuffer} view of the {@code driverUUID} field. */
-        @NativeType("uint8_t[VK_UUID_SIZE]")
-        public ByteBuffer driverUUID() { return VkPhysicalDeviceVulkan11Properties.ndriverUUID(address()); }
+        public @NativeType("uint8_t[VK_UUID_SIZE]") ByteBuffer driverUUID() { return VkPhysicalDeviceVulkan11Properties.ndriverUUID(address()); }
         /** @return the value at the specified index of the {@code driverUUID} field. */
-        @NativeType("uint8_t")
-        public byte driverUUID(int index) { return VkPhysicalDeviceVulkan11Properties.ndriverUUID(address(), index); }
+        public @NativeType("uint8_t") byte driverUUID(int index) { return VkPhysicalDeviceVulkan11Properties.ndriverUUID(address(), index); }
         /** @return a {@link ByteBuffer} view of the {@code deviceLUID} field. */
-        @NativeType("uint8_t[VK_LUID_SIZE]")
-        public ByteBuffer deviceLUID() { return VkPhysicalDeviceVulkan11Properties.ndeviceLUID(address()); }
+        public @NativeType("uint8_t[VK_LUID_SIZE]") ByteBuffer deviceLUID() { return VkPhysicalDeviceVulkan11Properties.ndeviceLUID(address()); }
         /** @return the value at the specified index of the {@code deviceLUID} field. */
-        @NativeType("uint8_t")
-        public byte deviceLUID(int index) { return VkPhysicalDeviceVulkan11Properties.ndeviceLUID(address(), index); }
+        public @NativeType("uint8_t") byte deviceLUID(int index) { return VkPhysicalDeviceVulkan11Properties.ndeviceLUID(address(), index); }
         /** @return the value of the {@code deviceNodeMask} field. */
-        @NativeType("uint32_t")
-        public int deviceNodeMask() { return VkPhysicalDeviceVulkan11Properties.ndeviceNodeMask(address()); }
+        public @NativeType("uint32_t") int deviceNodeMask() { return VkPhysicalDeviceVulkan11Properties.ndeviceNodeMask(address()); }
         /** @return the value of the {@code deviceLUIDValid} field. */
-        @NativeType("VkBool32")
-        public boolean deviceLUIDValid() { return VkPhysicalDeviceVulkan11Properties.ndeviceLUIDValid(address()) != 0; }
+        public @NativeType("VkBool32") boolean deviceLUIDValid() { return VkPhysicalDeviceVulkan11Properties.ndeviceLUIDValid(address()) != 0; }
         /** @return the value of the {@code subgroupSize} field. */
-        @NativeType("uint32_t")
-        public int subgroupSize() { return VkPhysicalDeviceVulkan11Properties.nsubgroupSize(address()); }
+        public @NativeType("uint32_t") int subgroupSize() { return VkPhysicalDeviceVulkan11Properties.nsubgroupSize(address()); }
         /** @return the value of the {@code subgroupSupportedStages} field. */
-        @NativeType("VkShaderStageFlags")
-        public int subgroupSupportedStages() { return VkPhysicalDeviceVulkan11Properties.nsubgroupSupportedStages(address()); }
+        public @NativeType("VkShaderStageFlags") int subgroupSupportedStages() { return VkPhysicalDeviceVulkan11Properties.nsubgroupSupportedStages(address()); }
         /** @return the value of the {@code subgroupSupportedOperations} field. */
-        @NativeType("VkSubgroupFeatureFlags")
-        public int subgroupSupportedOperations() { return VkPhysicalDeviceVulkan11Properties.nsubgroupSupportedOperations(address()); }
+        public @NativeType("VkSubgroupFeatureFlags") int subgroupSupportedOperations() { return VkPhysicalDeviceVulkan11Properties.nsubgroupSupportedOperations(address()); }
         /** @return the value of the {@code subgroupQuadOperationsInAllStages} field. */
-        @NativeType("VkBool32")
-        public boolean subgroupQuadOperationsInAllStages() { return VkPhysicalDeviceVulkan11Properties.nsubgroupQuadOperationsInAllStages(address()) != 0; }
+        public @NativeType("VkBool32") boolean subgroupQuadOperationsInAllStages() { return VkPhysicalDeviceVulkan11Properties.nsubgroupQuadOperationsInAllStages(address()) != 0; }
         /** @return the value of the {@code pointClippingBehavior} field. */
-        @NativeType("VkPointClippingBehavior")
-        public int pointClippingBehavior() { return VkPhysicalDeviceVulkan11Properties.npointClippingBehavior(address()); }
+        public @NativeType("VkPointClippingBehavior") int pointClippingBehavior() { return VkPhysicalDeviceVulkan11Properties.npointClippingBehavior(address()); }
         /** @return the value of the {@code maxMultiviewViewCount} field. */
-        @NativeType("uint32_t")
-        public int maxMultiviewViewCount() { return VkPhysicalDeviceVulkan11Properties.nmaxMultiviewViewCount(address()); }
+        public @NativeType("uint32_t") int maxMultiviewViewCount() { return VkPhysicalDeviceVulkan11Properties.nmaxMultiviewViewCount(address()); }
         /** @return the value of the {@code maxMultiviewInstanceIndex} field. */
-        @NativeType("uint32_t")
-        public int maxMultiviewInstanceIndex() { return VkPhysicalDeviceVulkan11Properties.nmaxMultiviewInstanceIndex(address()); }
+        public @NativeType("uint32_t") int maxMultiviewInstanceIndex() { return VkPhysicalDeviceVulkan11Properties.nmaxMultiviewInstanceIndex(address()); }
         /** @return the value of the {@code protectedNoFault} field. */
-        @NativeType("VkBool32")
-        public boolean protectedNoFault() { return VkPhysicalDeviceVulkan11Properties.nprotectedNoFault(address()) != 0; }
+        public @NativeType("VkBool32") boolean protectedNoFault() { return VkPhysicalDeviceVulkan11Properties.nprotectedNoFault(address()) != 0; }
         /** @return the value of the {@code maxPerSetDescriptors} field. */
-        @NativeType("uint32_t")
-        public int maxPerSetDescriptors() { return VkPhysicalDeviceVulkan11Properties.nmaxPerSetDescriptors(address()); }
+        public @NativeType("uint32_t") int maxPerSetDescriptors() { return VkPhysicalDeviceVulkan11Properties.nmaxPerSetDescriptors(address()); }
         /** @return the value of the {@code maxMemoryAllocationSize} field. */
-        @NativeType("VkDeviceSize")
-        public long maxMemoryAllocationSize() { return VkPhysicalDeviceVulkan11Properties.nmaxMemoryAllocationSize(address()); }
+        public @NativeType("VkDeviceSize") long maxMemoryAllocationSize() { return VkPhysicalDeviceVulkan11Properties.nmaxMemoryAllocationSize(address()); }
 
         /** Sets the specified value to the {@code sType} field. */
         public VkPhysicalDeviceVulkan11Properties.Buffer sType(@NativeType("VkStructureType") int value) { VkPhysicalDeviceVulkan11Properties.nsType(address(), value); return this; }

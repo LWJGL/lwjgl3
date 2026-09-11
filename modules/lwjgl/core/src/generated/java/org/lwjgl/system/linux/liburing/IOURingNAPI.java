@@ -14,7 +14,6 @@ import org.lwjgl.system.*;
 
 import static org.lwjgl.system.Checks.*;
 import static org.lwjgl.system.MemoryUtil.*;
-import static org.lwjgl.system.MemoryStack.*;
 
 /**
  * <pre>{@code
@@ -42,7 +41,7 @@ public class IOURingNAPI extends Struct<IOURingNAPI> implements NativeResource {
         RESV;
 
     static {
-        Layout layout = __struct(
+        var layout = __struct(
             __member(4),
             __member(1),
             __array(1, 3),
@@ -74,18 +73,17 @@ public class IOURingNAPI extends Struct<IOURingNAPI> implements NativeResource {
      * <p>The created instance holds a strong reference to the container object.</p>
      */
     public IOURingNAPI(ByteBuffer container) {
-        super(memAddress(container), __checkContainer(container, SIZEOF));
+        __checkContainer(container, SIZEOF);
+        super(memAddress(container), container);
     }
 
     @Override
     public int sizeof() { return SIZEOF; }
 
     /** @return the value of the {@code busy_poll_to} field. */
-    @NativeType("__u32")
-    public int busy_poll_to() { return nbusy_poll_to(address()); }
+    public @NativeType("__u32") int busy_poll_to() { return nbusy_poll_to(address()); }
     /** @return the value of the {@code prefer_busy_poll} field. */
-    @NativeType("__u8")
-    public byte prefer_busy_poll() { return nprefer_busy_poll(address()); }
+    public @NativeType("__u8") byte prefer_busy_poll() { return nprefer_busy_poll(address()); }
 
     /** Sets the specified value to the {@code busy_poll_to} field. */
     public IOURingNAPI busy_poll_to(@NativeType("__u32") int value) { nbusy_poll_to(address(), value); return this; }
@@ -99,7 +97,6 @@ public class IOURingNAPI extends Struct<IOURingNAPI> implements NativeResource {
     ) {
         busy_poll_to(busy_poll_to);
         prefer_busy_poll(prefer_busy_poll);
-
         return this;
     }
 
@@ -129,7 +126,7 @@ public class IOURingNAPI extends Struct<IOURingNAPI> implements NativeResource {
 
     /** Returns a new {@code IOURingNAPI} instance allocated with {@link BufferUtils}. */
     public static IOURingNAPI create() {
-        ByteBuffer container = BufferUtils.createByteBuffer(SIZEOF);
+        var container = BufferUtils.createByteBuffer(SIZEOF);
         return new IOURingNAPI(memAddress(container), container);
     }
 
@@ -167,7 +164,7 @@ public class IOURingNAPI extends Struct<IOURingNAPI> implements NativeResource {
      * @param capacity the buffer capacity
      */
     public static IOURingNAPI.Buffer create(int capacity) {
-        ByteBuffer container = __create(capacity, SIZEOF);
+        var container = __create(capacity, SIZEOF);
         return new Buffer(memAddress(container), container, -1, 0, capacity, capacity);
     }
 
@@ -226,14 +223,12 @@ public class IOURingNAPI extends Struct<IOURingNAPI> implements NativeResource {
 
     // -----------------------------------
 
-    /** Unsafe version of {@link #busy_poll_to}. */
+    /** Unsafe version of {@link #busy_poll_to() busy_poll_to}. */
     public static int nbusy_poll_to(long struct) { return memGetInt(struct + IOURingNAPI.BUSY_POLL_TO); }
-    /** Unsafe version of {@link #prefer_busy_poll}. */
+    /** Unsafe version of {@link #prefer_busy_poll() prefer_busy_poll}. */
     public static byte nprefer_busy_poll(long struct) { return memGetByte(struct + IOURingNAPI.PREFER_BUSY_POLL); }
     static ByteBuffer npad(long struct) { return memByteBuffer(struct + IOURingNAPI.PAD, 3); }
-    static byte npad(long struct, int index) {
-        return memGetByte(struct + IOURingNAPI.PAD + check(index, 3) * 1);
-    }
+    static byte npad(long struct, int index) { return memGetByte(struct + IOURingNAPI.PAD + check(index, 3) * 1); }
     static long nresv(long struct) { return memGetLong(struct + IOURingNAPI.RESV); }
 
     /** Unsafe version of {@link #busy_poll_to(int) busy_poll_to}. */
@@ -241,12 +236,12 @@ public class IOURingNAPI extends Struct<IOURingNAPI> implements NativeResource {
     /** Unsafe version of {@link #prefer_busy_poll(byte) prefer_busy_poll}. */
     public static void nprefer_busy_poll(long struct, byte value) { memPutByte(struct + IOURingNAPI.PREFER_BUSY_POLL, value); }
     static void npad(long struct, ByteBuffer value) {
-        if (CHECKS) { checkGT(value, 3); }
+        if (CHECKS) {
+            checkGT(value, 3);
+        }
         memCopy(memAddress(value), struct + IOURingNAPI.PAD, value.remaining() * 1);
     }
-    static void npad(long struct, int index, byte value) {
-        memPutByte(struct + IOURingNAPI.PAD + check(index, 3) * 1, value);
-    }
+    static void npad(long struct, int index, byte value) { memPutByte(struct + IOURingNAPI.PAD + check(index, 3) * 1, value); }
     static void nresv(long struct, long value) { memPutLong(struct + IOURingNAPI.RESV, value); }
 
     // -----------------------------------
@@ -293,11 +288,9 @@ public class IOURingNAPI extends Struct<IOURingNAPI> implements NativeResource {
         }
 
         /** @return the value of the {@code busy_poll_to} field. */
-        @NativeType("__u32")
-        public int busy_poll_to() { return IOURingNAPI.nbusy_poll_to(address()); }
+        public @NativeType("__u32") int busy_poll_to() { return IOURingNAPI.nbusy_poll_to(address()); }
         /** @return the value of the {@code prefer_busy_poll} field. */
-        @NativeType("__u8")
-        public byte prefer_busy_poll() { return IOURingNAPI.nprefer_busy_poll(address()); }
+        public @NativeType("__u8") byte prefer_busy_poll() { return IOURingNAPI.nprefer_busy_poll(address()); }
 
         /** Sets the specified value to the {@code busy_poll_to} field. */
         public IOURingNAPI.Buffer busy_poll_to(@NativeType("__u32") int value) { IOURingNAPI.nbusy_poll_to(address(), value); return this; }

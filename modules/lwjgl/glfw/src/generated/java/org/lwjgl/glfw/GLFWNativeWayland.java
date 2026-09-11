@@ -6,24 +6,19 @@
 package org.lwjgl.glfw;
 
 import org.lwjgl.system.*;
+import org.lwjgl.system.ffm.*;
 
-import static org.lwjgl.system.APIUtil.*;
-import static org.lwjgl.system.Checks.*;
-import static org.lwjgl.system.JNI.*;
+import static org.lwjgl.system.ffm.FFM.*;
 
 public class GLFWNativeWayland {
 
-    /** Contains the function pointers loaded from {@code GLFW.getLibrary()}. */
-    public static final class Functions {
+    public static final Binding $ = ffmGenerate(Binding.class, GLFW.LIBRARY_CONFIG);
 
-        private Functions() {}
-
-        /** Function address. */
-        public static final long
-            GetWaylandDisplay = apiGetFunctionAddress(GLFW.getLibrary(), "glfwGetWaylandDisplay"),
-            GetWaylandMonitor = apiGetFunctionAddress(GLFW.getLibrary(), "glfwGetWaylandMonitor"),
-            GetWaylandWindow  = apiGetFunctionAddress(GLFW.getLibrary(), "glfwGetWaylandWindow");
-
+    @FFMPrefix("glfw")
+    public interface Binding {
+        @FFMPointer long GetWaylandDisplay();
+        @FFMPointer long GetWaylandMonitor(@FFMPointer long monitor);
+        @FFMPointer long GetWaylandWindow(@FFMPointer long window);
     }
 
     protected GLFWNativeWayland() {
@@ -33,34 +28,22 @@ public class GLFWNativeWayland {
     // --- [ glfwGetWaylandDisplay ] ---
 
     /** {@code struct wl_display * glfwGetWaylandDisplay(void)} */
-    @NativeType("struct wl_display *")
-    public static long glfwGetWaylandDisplay() {
-        long __functionAddress = Functions.GetWaylandDisplay;
-        return invokeP(__functionAddress);
+    public static @NativeType("struct wl_display *") long glfwGetWaylandDisplay() {
+        return $.GetWaylandDisplay();
     }
 
     // --- [ glfwGetWaylandMonitor ] ---
 
     /** {@code struct wl_output * glfwGetWaylandMonitor(GLFWmonitor * monitor)} */
-    @NativeType("struct wl_output *")
-    public static long glfwGetWaylandMonitor(@NativeType("GLFWmonitor *") long monitor) {
-        long __functionAddress = Functions.GetWaylandMonitor;
-        if (CHECKS) {
-            check(monitor);
-        }
-        return invokePP(monitor, __functionAddress);
+    public static @NativeType("struct wl_output *") long glfwGetWaylandMonitor(@NativeType("GLFWmonitor *") long monitor) {
+        return $.GetWaylandMonitor(monitor);
     }
 
     // --- [ glfwGetWaylandWindow ] ---
 
     /** {@code struct wl_surface * glfwGetWaylandWindow(GLFWwindow * window)} */
-    @NativeType("struct wl_surface *")
-    public static long glfwGetWaylandWindow(@NativeType("GLFWwindow *") long window) {
-        long __functionAddress = Functions.GetWaylandWindow;
-        if (CHECKS) {
-            check(window);
-        }
-        return invokePP(window, __functionAddress);
+    public static @NativeType("struct wl_surface *") long glfwGetWaylandWindow(@NativeType("GLFWwindow *") long window) {
+        return $.GetWaylandWindow(window);
     }
 
 }

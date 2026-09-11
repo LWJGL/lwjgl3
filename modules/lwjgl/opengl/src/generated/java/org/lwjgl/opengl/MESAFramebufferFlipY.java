@@ -10,7 +10,6 @@ import java.nio.*;
 import org.lwjgl.system.*;
 
 import static org.lwjgl.system.Checks.*;
-import static org.lwjgl.system.JNI.*;
 import static org.lwjgl.system.MemoryUtil.*;
 
 public class MESAFramebufferFlipY {
@@ -39,16 +38,6 @@ public class MESAFramebufferFlipY {
             check(params, 1);
         }
         nglGetFramebufferParameterivMESA(target, pname, memAddress(params));
-    }
-
-    /** {@code void glGetFramebufferParameterivMESA(GLenum target, GLenum pname, GLint * params)} */
-    public static void glGetFramebufferParameterivMESA(@NativeType("GLenum") int target, @NativeType("GLenum") int pname, @NativeType("GLint *") int[] params) {
-        long __functionAddress = GL.getICD().glGetFramebufferParameterivMESA;
-        if (CHECKS) {
-            check(__functionAddress);
-            check(params, 1);
-        }
-        callPV(target, pname, params, __functionAddress);
     }
 
 }

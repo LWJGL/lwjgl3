@@ -7,15 +7,40 @@ package org.lwjgl.openxr;
 
 import org.jspecify.annotations.*;
 
+import java.lang.foreign.*;
 import java.nio.*;
 
 import org.lwjgl.system.*;
+import org.lwjgl.system.ffm.*;
 
 import static org.lwjgl.system.Checks.*;
-import static org.lwjgl.system.JNI.*;
 import static org.lwjgl.system.MemoryUtil.*;
+import static org.lwjgl.system.ffm.FFM.*;
 
 public class BDCameraImage {
+
+    public static final Binding $ = ffmGenerate(Binding.class, XR.LIBRARY_CONFIG);
+
+    @FFMFunctionAddress
+    @FFMPrefix("xr")
+    public interface Binding {
+        int EnumerateAvailableCamerasBD(MemorySegment __functionAddress, @FFMPointer long instance, @FFMPointer long enumerateInfo, @FFMUnsigned int cameraCapacityInput, @FFMPointer long cameraCountOutput, @FFMNullable @FFMPointer long cameras);
+        int EnumerateCameraPropertyTypesBD(MemorySegment __functionAddress, @FFMPointer long instance, @FFMPointer long enumerateInfo, @FFMPointer long propertyTypes);
+        int GetCameraPropertiesBD(MemorySegment __functionAddress, @FFMPointer long instance, @FFMPointer long getInfo, @FFMPointer long properties);
+        int EnumerateCameraCapabilityTypesBD(MemorySegment __functionAddress, @FFMPointer long instance, @FFMPointer long enumerateInfo, @FFMPointer long capabilityTypes);
+        int GetCameraSupportedCapabilitiesBD(MemorySegment __functionAddress, @FFMPointer long instance, @FFMPointer long getInfo, @FFMPointer long capabilities);
+        int CreateCameraDeviceAsyncBD(MemorySegment __functionAddress, @FFMPointer long instance, @FFMPointer long createInfo, @FFMPointer long future);
+        int CreateCameraDeviceCompleteBD(MemorySegment __functionAddress, @FFMPointer long instance, long future, @FFMPointer long completion);
+        int DestroyCameraDeviceBD(MemorySegment __functionAddress, @FFMPointer long device);
+        int CreateCameraCaptureSessionAsyncBD(MemorySegment __functionAddress, @FFMPointer long session, @FFMPointer long createInfo, @FFMPointer long future);
+        int CreateCameraCaptureSessionCompleteBD(MemorySegment __functionAddress, @FFMPointer long session, long future, @FFMPointer long completion);
+        int DestroyCameraCaptureSessionBD(MemorySegment __functionAddress, @FFMPointer long captureSession);
+        int BeginCameraCaptureBD(MemorySegment __functionAddress, @FFMPointer long captureSession, @FFMPointer long beginInfo);
+        int EndCameraCaptureBD(MemorySegment __functionAddress, @FFMPointer long captureSession);
+        int AcquireCameraImageBD(MemorySegment __functionAddress, @FFMPointer long captureSession, @FFMPointer long acquireInfo, @FFMPointer long image);
+        int GetCameraImageDataBD(MemorySegment __functionAddress, @FFMPointer long captureSession, long imageId, @FFMPointer long imageData);
+        int ReleaseCameraImageBD(MemorySegment __functionAddress, @FFMPointer long captureSession, long imageId);
+    }
 
     public static final int XR_BD_camera_image_SPEC_VERSION = 1;
 
@@ -104,17 +129,15 @@ public class BDCameraImage {
 
     /** {@code XrResult xrEnumerateAvailableCamerasBD(XrInstance instance, XrAvailableCamerasEnumerateInfoBD const * enumerateInfo, uint32_t cameraCapacityInput, uint32_t * cameraCountOutput, XrAvailableCameraBD * cameras)} */
     public static int nxrEnumerateAvailableCamerasBD(XrInstance instance, long enumerateInfo, int cameraCapacityInput, long cameraCountOutput, long cameras) {
-        long __functionAddress = instance.getCapabilities().xrEnumerateAvailableCamerasBD;
+        var __functionAddress = instance.capabilities().xrEnumerateAvailableCamerasBD;
         if (CHECKS) {
-            check(__functionAddress);
             XrAvailableCamerasEnumerateInfoBD.validate(enumerateInfo);
         }
-        return callPPPPI(instance.address(), enumerateInfo, cameraCapacityInput, cameraCountOutput, cameras, __functionAddress);
+        return $.EnumerateAvailableCamerasBD(__functionAddress, instance.address(), enumerateInfo, cameraCapacityInput, cameraCountOutput, cameras);
     }
 
     /** {@code XrResult xrEnumerateAvailableCamerasBD(XrInstance instance, XrAvailableCamerasEnumerateInfoBD const * enumerateInfo, uint32_t cameraCapacityInput, uint32_t * cameraCountOutput, XrAvailableCameraBD * cameras)} */
-    @NativeType("XrResult")
-    public static int xrEnumerateAvailableCamerasBD(XrInstance instance, @NativeType("XrAvailableCamerasEnumerateInfoBD const *") XrAvailableCamerasEnumerateInfoBD enumerateInfo, @NativeType("uint32_t *") IntBuffer cameraCountOutput, @NativeType("XrAvailableCameraBD *") XrAvailableCameraBD.@Nullable Buffer cameras) {
+    public static @NativeType("XrResult") int xrEnumerateAvailableCamerasBD(XrInstance instance, @NativeType("XrAvailableCamerasEnumerateInfoBD const *") XrAvailableCamerasEnumerateInfoBD enumerateInfo, @NativeType("uint32_t *") IntBuffer cameraCountOutput, @NativeType("XrAvailableCameraBD *") XrAvailableCameraBD.@Nullable Buffer cameras) {
         if (CHECKS) {
             check(cameraCountOutput, 1);
         }
@@ -125,16 +148,12 @@ public class BDCameraImage {
 
     /** {@code XrResult xrEnumerateCameraPropertyTypesBD(XrInstance instance, XrCameraPropertyTypesEnumerateInfoBD const * enumerateInfo, XrCameraPropertyTypesBD * propertyTypes)} */
     public static int nxrEnumerateCameraPropertyTypesBD(XrInstance instance, long enumerateInfo, long propertyTypes) {
-        long __functionAddress = instance.getCapabilities().xrEnumerateCameraPropertyTypesBD;
-        if (CHECKS) {
-            check(__functionAddress);
-        }
-        return callPPPI(instance.address(), enumerateInfo, propertyTypes, __functionAddress);
+        var __functionAddress = instance.capabilities().xrEnumerateCameraPropertyTypesBD;
+        return $.EnumerateCameraPropertyTypesBD(__functionAddress, instance.address(), enumerateInfo, propertyTypes);
     }
 
     /** {@code XrResult xrEnumerateCameraPropertyTypesBD(XrInstance instance, XrCameraPropertyTypesEnumerateInfoBD const * enumerateInfo, XrCameraPropertyTypesBD * propertyTypes)} */
-    @NativeType("XrResult")
-    public static int xrEnumerateCameraPropertyTypesBD(XrInstance instance, @NativeType("XrCameraPropertyTypesEnumerateInfoBD const *") XrCameraPropertyTypesEnumerateInfoBD enumerateInfo, @NativeType("XrCameraPropertyTypesBD *") XrCameraPropertyTypesBD propertyTypes) {
+    public static @NativeType("XrResult") int xrEnumerateCameraPropertyTypesBD(XrInstance instance, @NativeType("XrCameraPropertyTypesEnumerateInfoBD const *") XrCameraPropertyTypesEnumerateInfoBD enumerateInfo, @NativeType("XrCameraPropertyTypesBD *") XrCameraPropertyTypesBD propertyTypes) {
         return nxrEnumerateCameraPropertyTypesBD(instance, enumerateInfo.address(), propertyTypes.address());
     }
 
@@ -142,16 +161,12 @@ public class BDCameraImage {
 
     /** {@code XrResult xrGetCameraPropertiesBD(XrInstance instance, XrCameraPropertiesGetInfoBD const * getInfo, XrCameraPropertiesBD * properties)} */
     public static int nxrGetCameraPropertiesBD(XrInstance instance, long getInfo, long properties) {
-        long __functionAddress = instance.getCapabilities().xrGetCameraPropertiesBD;
-        if (CHECKS) {
-            check(__functionAddress);
-        }
-        return callPPPI(instance.address(), getInfo, properties, __functionAddress);
+        var __functionAddress = instance.capabilities().xrGetCameraPropertiesBD;
+        return $.GetCameraPropertiesBD(__functionAddress, instance.address(), getInfo, properties);
     }
 
     /** {@code XrResult xrGetCameraPropertiesBD(XrInstance instance, XrCameraPropertiesGetInfoBD const * getInfo, XrCameraPropertiesBD * properties)} */
-    @NativeType("XrResult")
-    public static int xrGetCameraPropertiesBD(XrInstance instance, @NativeType("XrCameraPropertiesGetInfoBD const *") XrCameraPropertiesGetInfoBD getInfo, @NativeType("XrCameraPropertiesBD *") XrCameraPropertiesBD properties) {
+    public static @NativeType("XrResult") int xrGetCameraPropertiesBD(XrInstance instance, @NativeType("XrCameraPropertiesGetInfoBD const *") XrCameraPropertiesGetInfoBD getInfo, @NativeType("XrCameraPropertiesBD *") XrCameraPropertiesBD properties) {
         return nxrGetCameraPropertiesBD(instance, getInfo.address(), properties.address());
     }
 
@@ -159,16 +174,12 @@ public class BDCameraImage {
 
     /** {@code XrResult xrEnumerateCameraCapabilityTypesBD(XrInstance instance, XrCameraCapabilityTypesEnumerateInfoBD const * enumerateInfo, XrCameraCapabilityTypesBD * capabilityTypes)} */
     public static int nxrEnumerateCameraCapabilityTypesBD(XrInstance instance, long enumerateInfo, long capabilityTypes) {
-        long __functionAddress = instance.getCapabilities().xrEnumerateCameraCapabilityTypesBD;
-        if (CHECKS) {
-            check(__functionAddress);
-        }
-        return callPPPI(instance.address(), enumerateInfo, capabilityTypes, __functionAddress);
+        var __functionAddress = instance.capabilities().xrEnumerateCameraCapabilityTypesBD;
+        return $.EnumerateCameraCapabilityTypesBD(__functionAddress, instance.address(), enumerateInfo, capabilityTypes);
     }
 
     /** {@code XrResult xrEnumerateCameraCapabilityTypesBD(XrInstance instance, XrCameraCapabilityTypesEnumerateInfoBD const * enumerateInfo, XrCameraCapabilityTypesBD * capabilityTypes)} */
-    @NativeType("XrResult")
-    public static int xrEnumerateCameraCapabilityTypesBD(XrInstance instance, @NativeType("XrCameraCapabilityTypesEnumerateInfoBD const *") XrCameraCapabilityTypesEnumerateInfoBD enumerateInfo, @NativeType("XrCameraCapabilityTypesBD *") XrCameraCapabilityTypesBD capabilityTypes) {
+    public static @NativeType("XrResult") int xrEnumerateCameraCapabilityTypesBD(XrInstance instance, @NativeType("XrCameraCapabilityTypesEnumerateInfoBD const *") XrCameraCapabilityTypesEnumerateInfoBD enumerateInfo, @NativeType("XrCameraCapabilityTypesBD *") XrCameraCapabilityTypesBD capabilityTypes) {
         return nxrEnumerateCameraCapabilityTypesBD(instance, enumerateInfo.address(), capabilityTypes.address());
     }
 
@@ -176,16 +187,12 @@ public class BDCameraImage {
 
     /** {@code XrResult xrGetCameraSupportedCapabilitiesBD(XrInstance instance, XrCameraSupportedCapabilitiesGetInfoBD const * getInfo, XrCameraSupportedCapabilitiesBD * capabilities)} */
     public static int nxrGetCameraSupportedCapabilitiesBD(XrInstance instance, long getInfo, long capabilities) {
-        long __functionAddress = instance.getCapabilities().xrGetCameraSupportedCapabilitiesBD;
-        if (CHECKS) {
-            check(__functionAddress);
-        }
-        return callPPPI(instance.address(), getInfo, capabilities, __functionAddress);
+        var __functionAddress = instance.capabilities().xrGetCameraSupportedCapabilitiesBD;
+        return $.GetCameraSupportedCapabilitiesBD(__functionAddress, instance.address(), getInfo, capabilities);
     }
 
     /** {@code XrResult xrGetCameraSupportedCapabilitiesBD(XrInstance instance, XrCameraSupportedCapabilitiesGetInfoBD const * getInfo, XrCameraSupportedCapabilitiesBD * capabilities)} */
-    @NativeType("XrResult")
-    public static int xrGetCameraSupportedCapabilitiesBD(XrInstance instance, @NativeType("XrCameraSupportedCapabilitiesGetInfoBD const *") XrCameraSupportedCapabilitiesGetInfoBD getInfo, @NativeType("XrCameraSupportedCapabilitiesBD *") XrCameraSupportedCapabilitiesBD capabilities) {
+    public static @NativeType("XrResult") int xrGetCameraSupportedCapabilitiesBD(XrInstance instance, @NativeType("XrCameraSupportedCapabilitiesGetInfoBD const *") XrCameraSupportedCapabilitiesGetInfoBD getInfo, @NativeType("XrCameraSupportedCapabilitiesBD *") XrCameraSupportedCapabilitiesBD capabilities) {
         return nxrGetCameraSupportedCapabilitiesBD(instance, getInfo.address(), capabilities.address());
     }
 
@@ -193,16 +200,12 @@ public class BDCameraImage {
 
     /** {@code XrResult xrCreateCameraDeviceAsyncBD(XrInstance instance, XrCameraDeviceCreateInfoBD const * createInfo, XrFutureEXT * future)} */
     public static int nxrCreateCameraDeviceAsyncBD(XrInstance instance, long createInfo, long future) {
-        long __functionAddress = instance.getCapabilities().xrCreateCameraDeviceAsyncBD;
-        if (CHECKS) {
-            check(__functionAddress);
-        }
-        return callPPPI(instance.address(), createInfo, future, __functionAddress);
+        var __functionAddress = instance.capabilities().xrCreateCameraDeviceAsyncBD;
+        return $.CreateCameraDeviceAsyncBD(__functionAddress, instance.address(), createInfo, future);
     }
 
     /** {@code XrResult xrCreateCameraDeviceAsyncBD(XrInstance instance, XrCameraDeviceCreateInfoBD const * createInfo, XrFutureEXT * future)} */
-    @NativeType("XrResult")
-    public static int xrCreateCameraDeviceAsyncBD(XrInstance instance, @NativeType("XrCameraDeviceCreateInfoBD const *") XrCameraDeviceCreateInfoBD createInfo, @NativeType("XrFutureEXT *") LongBuffer future) {
+    public static @NativeType("XrResult") int xrCreateCameraDeviceAsyncBD(XrInstance instance, @NativeType("XrCameraDeviceCreateInfoBD const *") XrCameraDeviceCreateInfoBD createInfo, @NativeType("XrFutureEXT *") LongBuffer future) {
         if (CHECKS) {
             check(future, 1);
         }
@@ -213,46 +216,36 @@ public class BDCameraImage {
 
     /** {@code XrResult xrCreateCameraDeviceCompleteBD(XrInstance instance, XrFutureEXT future, XrCreateCameraDeviceCompletionBD * completion)} */
     public static int nxrCreateCameraDeviceCompleteBD(XrInstance instance, long future, long completion) {
-        long __functionAddress = instance.getCapabilities().xrCreateCameraDeviceCompleteBD;
-        if (CHECKS) {
-            check(__functionAddress);
-        }
-        return callPJPI(instance.address(), future, completion, __functionAddress);
+        var __functionAddress = instance.capabilities().xrCreateCameraDeviceCompleteBD;
+        return $.CreateCameraDeviceCompleteBD(__functionAddress, instance.address(), future, completion);
     }
 
     /** {@code XrResult xrCreateCameraDeviceCompleteBD(XrInstance instance, XrFutureEXT future, XrCreateCameraDeviceCompletionBD * completion)} */
-    @NativeType("XrResult")
-    public static int xrCreateCameraDeviceCompleteBD(XrInstance instance, @NativeType("XrFutureEXT") long future, @NativeType("XrCreateCameraDeviceCompletionBD *") XrCreateCameraDeviceCompletionBD completion) {
+    public static @NativeType("XrResult") int xrCreateCameraDeviceCompleteBD(XrInstance instance, @NativeType("XrFutureEXT") long future, @NativeType("XrCreateCameraDeviceCompletionBD *") XrCreateCameraDeviceCompletionBD completion) {
         return nxrCreateCameraDeviceCompleteBD(instance, future, completion.address());
     }
 
     // --- [ xrDestroyCameraDeviceBD ] ---
 
     /** {@code XrResult xrDestroyCameraDeviceBD(XrCameraDeviceBD device)} */
-    @NativeType("XrResult")
-    public static int xrDestroyCameraDeviceBD(XrCameraDeviceBD device) {
-        long __functionAddress = device.getCapabilities().xrDestroyCameraDeviceBD;
-        if (CHECKS) {
-            check(__functionAddress);
-        }
-        return callPI(device.address(), __functionAddress);
+    public static @NativeType("XrResult") int xrDestroyCameraDeviceBD(XrCameraDeviceBD device) {
+        var __functionAddress = device.capabilities().xrDestroyCameraDeviceBD;
+        return $.DestroyCameraDeviceBD(__functionAddress, device.address());
     }
 
     // --- [ xrCreateCameraCaptureSessionAsyncBD ] ---
 
     /** {@code XrResult xrCreateCameraCaptureSessionAsyncBD(XrSession session, XrCameraCaptureSessionCreateInfoBD const * createInfo, XrFutureEXT * future)} */
     public static int nxrCreateCameraCaptureSessionAsyncBD(XrSession session, long createInfo, long future) {
-        long __functionAddress = session.getCapabilities().xrCreateCameraCaptureSessionAsyncBD;
+        var __functionAddress = session.capabilities().xrCreateCameraCaptureSessionAsyncBD;
         if (CHECKS) {
-            check(__functionAddress);
             XrCameraCaptureSessionCreateInfoBD.validate(createInfo);
         }
-        return callPPPI(session.address(), createInfo, future, __functionAddress);
+        return $.CreateCameraCaptureSessionAsyncBD(__functionAddress, session.address(), createInfo, future);
     }
 
     /** {@code XrResult xrCreateCameraCaptureSessionAsyncBD(XrSession session, XrCameraCaptureSessionCreateInfoBD const * createInfo, XrFutureEXT * future)} */
-    @NativeType("XrResult")
-    public static int xrCreateCameraCaptureSessionAsyncBD(XrSession session, @NativeType("XrCameraCaptureSessionCreateInfoBD const *") XrCameraCaptureSessionCreateInfoBD createInfo, @NativeType("XrFutureEXT *") LongBuffer future) {
+    public static @NativeType("XrResult") int xrCreateCameraCaptureSessionAsyncBD(XrSession session, @NativeType("XrCameraCaptureSessionCreateInfoBD const *") XrCameraCaptureSessionCreateInfoBD createInfo, @NativeType("XrFutureEXT *") LongBuffer future) {
         if (CHECKS) {
             check(future, 1);
         }
@@ -263,74 +256,54 @@ public class BDCameraImage {
 
     /** {@code XrResult xrCreateCameraCaptureSessionCompleteBD(XrSession session, XrFutureEXT future, XrCreateCameraCaptureSessionCompletionBD * completion)} */
     public static int nxrCreateCameraCaptureSessionCompleteBD(XrSession session, long future, long completion) {
-        long __functionAddress = session.getCapabilities().xrCreateCameraCaptureSessionCompleteBD;
-        if (CHECKS) {
-            check(__functionAddress);
-        }
-        return callPJPI(session.address(), future, completion, __functionAddress);
+        var __functionAddress = session.capabilities().xrCreateCameraCaptureSessionCompleteBD;
+        return $.CreateCameraCaptureSessionCompleteBD(__functionAddress, session.address(), future, completion);
     }
 
     /** {@code XrResult xrCreateCameraCaptureSessionCompleteBD(XrSession session, XrFutureEXT future, XrCreateCameraCaptureSessionCompletionBD * completion)} */
-    @NativeType("XrResult")
-    public static int xrCreateCameraCaptureSessionCompleteBD(XrSession session, @NativeType("XrFutureEXT") long future, @NativeType("XrCreateCameraCaptureSessionCompletionBD *") XrCreateCameraCaptureSessionCompletionBD completion) {
+    public static @NativeType("XrResult") int xrCreateCameraCaptureSessionCompleteBD(XrSession session, @NativeType("XrFutureEXT") long future, @NativeType("XrCreateCameraCaptureSessionCompletionBD *") XrCreateCameraCaptureSessionCompletionBD completion) {
         return nxrCreateCameraCaptureSessionCompleteBD(session, future, completion.address());
     }
 
     // --- [ xrDestroyCameraCaptureSessionBD ] ---
 
     /** {@code XrResult xrDestroyCameraCaptureSessionBD(XrCameraCaptureSessionBD captureSession)} */
-    @NativeType("XrResult")
-    public static int xrDestroyCameraCaptureSessionBD(XrCameraCaptureSessionBD captureSession) {
-        long __functionAddress = captureSession.getCapabilities().xrDestroyCameraCaptureSessionBD;
-        if (CHECKS) {
-            check(__functionAddress);
-        }
-        return callPI(captureSession.address(), __functionAddress);
+    public static @NativeType("XrResult") int xrDestroyCameraCaptureSessionBD(XrCameraCaptureSessionBD captureSession) {
+        var __functionAddress = captureSession.capabilities().xrDestroyCameraCaptureSessionBD;
+        return $.DestroyCameraCaptureSessionBD(__functionAddress, captureSession.address());
     }
 
     // --- [ xrBeginCameraCaptureBD ] ---
 
     /** {@code XrResult xrBeginCameraCaptureBD(XrCameraCaptureSessionBD captureSession, XrCameraCaptureBeginInfoBD const * beginInfo)} */
     public static int nxrBeginCameraCaptureBD(XrCameraCaptureSessionBD captureSession, long beginInfo) {
-        long __functionAddress = captureSession.getCapabilities().xrBeginCameraCaptureBD;
-        if (CHECKS) {
-            check(__functionAddress);
-        }
-        return callPPI(captureSession.address(), beginInfo, __functionAddress);
+        var __functionAddress = captureSession.capabilities().xrBeginCameraCaptureBD;
+        return $.BeginCameraCaptureBD(__functionAddress, captureSession.address(), beginInfo);
     }
 
     /** {@code XrResult xrBeginCameraCaptureBD(XrCameraCaptureSessionBD captureSession, XrCameraCaptureBeginInfoBD const * beginInfo)} */
-    @NativeType("XrResult")
-    public static int xrBeginCameraCaptureBD(XrCameraCaptureSessionBD captureSession, @NativeType("XrCameraCaptureBeginInfoBD const *") XrCameraCaptureBeginInfoBD beginInfo) {
+    public static @NativeType("XrResult") int xrBeginCameraCaptureBD(XrCameraCaptureSessionBD captureSession, @NativeType("XrCameraCaptureBeginInfoBD const *") XrCameraCaptureBeginInfoBD beginInfo) {
         return nxrBeginCameraCaptureBD(captureSession, beginInfo.address());
     }
 
     // --- [ xrEndCameraCaptureBD ] ---
 
     /** {@code XrResult xrEndCameraCaptureBD(XrCameraCaptureSessionBD captureSession)} */
-    @NativeType("XrResult")
-    public static int xrEndCameraCaptureBD(XrCameraCaptureSessionBD captureSession) {
-        long __functionAddress = captureSession.getCapabilities().xrEndCameraCaptureBD;
-        if (CHECKS) {
-            check(__functionAddress);
-        }
-        return callPI(captureSession.address(), __functionAddress);
+    public static @NativeType("XrResult") int xrEndCameraCaptureBD(XrCameraCaptureSessionBD captureSession) {
+        var __functionAddress = captureSession.capabilities().xrEndCameraCaptureBD;
+        return $.EndCameraCaptureBD(__functionAddress, captureSession.address());
     }
 
     // --- [ xrAcquireCameraImageBD ] ---
 
     /** {@code XrResult xrAcquireCameraImageBD(XrCameraCaptureSessionBD captureSession, XrCameraImageAcquireInfoBD const * acquireInfo, XrCameraImageBD * image)} */
     public static int nxrAcquireCameraImageBD(XrCameraCaptureSessionBD captureSession, long acquireInfo, long image) {
-        long __functionAddress = captureSession.getCapabilities().xrAcquireCameraImageBD;
-        if (CHECKS) {
-            check(__functionAddress);
-        }
-        return callPPPI(captureSession.address(), acquireInfo, image, __functionAddress);
+        var __functionAddress = captureSession.capabilities().xrAcquireCameraImageBD;
+        return $.AcquireCameraImageBD(__functionAddress, captureSession.address(), acquireInfo, image);
     }
 
     /** {@code XrResult xrAcquireCameraImageBD(XrCameraCaptureSessionBD captureSession, XrCameraImageAcquireInfoBD const * acquireInfo, XrCameraImageBD * image)} */
-    @NativeType("XrResult")
-    public static int xrAcquireCameraImageBD(XrCameraCaptureSessionBD captureSession, @NativeType("XrCameraImageAcquireInfoBD const *") XrCameraImageAcquireInfoBD acquireInfo, @NativeType("XrCameraImageBD *") XrCameraImageBD image) {
+    public static @NativeType("XrResult") int xrAcquireCameraImageBD(XrCameraCaptureSessionBD captureSession, @NativeType("XrCameraImageAcquireInfoBD const *") XrCameraImageAcquireInfoBD acquireInfo, @NativeType("XrCameraImageBD *") XrCameraImageBD image) {
         return nxrAcquireCameraImageBD(captureSession, acquireInfo.address(), image.address());
     }
 
@@ -338,29 +311,21 @@ public class BDCameraImage {
 
     /** {@code XrResult xrGetCameraImageDataBD(XrCameraCaptureSessionBD captureSession, XrCameraImageIdBD imageId, XrCameraImageDataBaseHeaderBD * imageData)} */
     public static int nxrGetCameraImageDataBD(XrCameraCaptureSessionBD captureSession, long imageId, long imageData) {
-        long __functionAddress = captureSession.getCapabilities().xrGetCameraImageDataBD;
-        if (CHECKS) {
-            check(__functionAddress);
-        }
-        return callPJPI(captureSession.address(), imageId, imageData, __functionAddress);
+        var __functionAddress = captureSession.capabilities().xrGetCameraImageDataBD;
+        return $.GetCameraImageDataBD(__functionAddress, captureSession.address(), imageId, imageData);
     }
 
     /** {@code XrResult xrGetCameraImageDataBD(XrCameraCaptureSessionBD captureSession, XrCameraImageIdBD imageId, XrCameraImageDataBaseHeaderBD * imageData)} */
-    @NativeType("XrResult")
-    public static int xrGetCameraImageDataBD(XrCameraCaptureSessionBD captureSession, @NativeType("XrCameraImageIdBD") long imageId, @NativeType("XrCameraImageDataBaseHeaderBD *") XrCameraImageDataBaseHeaderBD imageData) {
+    public static @NativeType("XrResult") int xrGetCameraImageDataBD(XrCameraCaptureSessionBD captureSession, @NativeType("XrCameraImageIdBD") long imageId, @NativeType("XrCameraImageDataBaseHeaderBD *") XrCameraImageDataBaseHeaderBD imageData) {
         return nxrGetCameraImageDataBD(captureSession, imageId, imageData.address());
     }
 
     // --- [ xrReleaseCameraImageBD ] ---
 
     /** {@code XrResult xrReleaseCameraImageBD(XrCameraCaptureSessionBD captureSession, XrCameraImageIdBD imageId)} */
-    @NativeType("XrResult")
-    public static int xrReleaseCameraImageBD(XrCameraCaptureSessionBD captureSession, @NativeType("XrCameraImageIdBD") long imageId) {
-        long __functionAddress = captureSession.getCapabilities().xrReleaseCameraImageBD;
-        if (CHECKS) {
-            check(__functionAddress);
-        }
-        return callPJI(captureSession.address(), imageId, __functionAddress);
+    public static @NativeType("XrResult") int xrReleaseCameraImageBD(XrCameraCaptureSessionBD captureSession, @NativeType("XrCameraImageIdBD") long imageId) {
+        var __functionAddress = captureSession.capabilities().xrReleaseCameraImageBD;
+        return $.ReleaseCameraImageBD(__functionAddress, captureSession.address(), imageId);
     }
 
 }

@@ -40,7 +40,7 @@ public class FT_PaintRotate extends Struct<FT_PaintRotate> {
     static {
         FT_OpaquePaint.createSafe(NULL);
 
-        Layout layout = __struct(
+        var layout = __struct(
             __member(FT_OpaquePaint.SIZEOF, FT_OpaquePaint.ALIGNOF),
             __member(CLONG_SIZE),
             __member(CLONG_SIZE),
@@ -72,24 +72,21 @@ public class FT_PaintRotate extends Struct<FT_PaintRotate> {
      * <p>The created instance holds a strong reference to the container object.</p>
      */
     public FT_PaintRotate(ByteBuffer container) {
-        super(memAddress(container), __checkContainer(container, SIZEOF));
+        __checkContainer(container, SIZEOF);
+        super(memAddress(container), container);
     }
 
     @Override
     public int sizeof() { return SIZEOF; }
 
     /** @return a {@link FT_OpaquePaint} view of the {@code paint} field. */
-    @NativeType("FT_OpaquePaintRec")
-    public FT_OpaquePaint paint() { return npaint(address()); }
+    public @NativeType("FT_OpaquePaintRec") FT_OpaquePaint paint() { return npaint(address()); }
     /** @return the value of the {@code angle} field. */
-    @NativeType("FT_Fixed")
-    public long angle() { return nangle(address()); }
+    public @NativeType("FT_Fixed") long angle() { return nangle(address()); }
     /** @return the value of the {@code center_x} field. */
-    @NativeType("FT_Fixed")
-    public long center_x() { return ncenter_x(address()); }
+    public @NativeType("FT_Fixed") long center_x() { return ncenter_x(address()); }
     /** @return the value of the {@code center_y} field. */
-    @NativeType("FT_Fixed")
-    public long center_y() { return ncenter_y(address()); }
+    public @NativeType("FT_Fixed") long center_y() { return ncenter_y(address()); }
 
     // -----------------------------------
 
@@ -120,13 +117,13 @@ public class FT_PaintRotate extends Struct<FT_PaintRotate> {
 
     // -----------------------------------
 
-    /** Unsafe version of {@link #paint}. */
+    /** Unsafe version of {@link #paint() paint}. */
     public static FT_OpaquePaint npaint(long struct) { return FT_OpaquePaint.create(struct + FT_PaintRotate.PAINT); }
-    /** Unsafe version of {@link #angle}. */
+    /** Unsafe version of {@link #angle() angle}. */
     public static long nangle(long struct) { return memGetCLong(struct + FT_PaintRotate.ANGLE); }
-    /** Unsafe version of {@link #center_x}. */
+    /** Unsafe version of {@link #center_x() center_x}. */
     public static long ncenter_x(long struct) { return memGetCLong(struct + FT_PaintRotate.CENTER_X); }
-    /** Unsafe version of {@link #center_y}. */
+    /** Unsafe version of {@link #center_y() center_y}. */
     public static long ncenter_y(long struct) { return memGetCLong(struct + FT_PaintRotate.CENTER_Y); }
 
     // -----------------------------------
@@ -173,17 +170,13 @@ public class FT_PaintRotate extends Struct<FT_PaintRotate> {
         }
 
         /** @return a {@link FT_OpaquePaint} view of the {@code paint} field. */
-        @NativeType("FT_OpaquePaintRec")
-        public FT_OpaquePaint paint() { return FT_PaintRotate.npaint(address()); }
+        public @NativeType("FT_OpaquePaintRec") FT_OpaquePaint paint() { return FT_PaintRotate.npaint(address()); }
         /** @return the value of the {@code angle} field. */
-        @NativeType("FT_Fixed")
-        public long angle() { return FT_PaintRotate.nangle(address()); }
+        public @NativeType("FT_Fixed") long angle() { return FT_PaintRotate.nangle(address()); }
         /** @return the value of the {@code center_x} field. */
-        @NativeType("FT_Fixed")
-        public long center_x() { return FT_PaintRotate.ncenter_x(address()); }
+        public @NativeType("FT_Fixed") long center_x() { return FT_PaintRotate.ncenter_x(address()); }
         /** @return the value of the {@code center_y} field. */
-        @NativeType("FT_Fixed")
-        public long center_y() { return FT_PaintRotate.ncenter_y(address()); }
+        public @NativeType("FT_Fixed") long center_y() { return FT_PaintRotate.ncenter_y(address()); }
 
     }
 

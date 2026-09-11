@@ -14,7 +14,6 @@ import org.lwjgl.system.*;
 
 import static org.lwjgl.system.Checks.*;
 import static org.lwjgl.system.MemoryUtil.*;
-import static org.lwjgl.system.MemoryStack.*;
 
 /**
  * <pre>{@code
@@ -37,7 +36,7 @@ public class SDL_GPUTextureSamplerBinding extends Struct<SDL_GPUTextureSamplerBi
         SAMPLER;
 
     static {
-        Layout layout = __struct(
+        var layout = __struct(
             __member(POINTER_SIZE),
             __member(POINTER_SIZE)
         );
@@ -65,18 +64,17 @@ public class SDL_GPUTextureSamplerBinding extends Struct<SDL_GPUTextureSamplerBi
      * <p>The created instance holds a strong reference to the container object.</p>
      */
     public SDL_GPUTextureSamplerBinding(ByteBuffer container) {
-        super(memAddress(container), __checkContainer(container, SIZEOF));
+        __checkContainer(container, SIZEOF);
+        super(memAddress(container), container);
     }
 
     @Override
     public int sizeof() { return SIZEOF; }
 
     /** @return the value of the {@code texture} field. */
-    @NativeType("SDL_GPUTexture *")
-    public long texture() { return ntexture(address()); }
+    public @NativeType("SDL_GPUTexture *") long texture() { return ntexture(address()); }
     /** @return the value of the {@code sampler} field. */
-    @NativeType("SDL_GPUSampler *")
-    public long sampler() { return nsampler(address()); }
+    public @NativeType("SDL_GPUSampler *") long sampler() { return nsampler(address()); }
 
     /** Sets the specified value to the {@code texture} field. */
     public SDL_GPUTextureSamplerBinding texture(@NativeType("SDL_GPUTexture *") long value) { ntexture(address(), value); return this; }
@@ -90,7 +88,6 @@ public class SDL_GPUTextureSamplerBinding extends Struct<SDL_GPUTextureSamplerBi
     ) {
         texture(texture);
         sampler(sampler);
-
         return this;
     }
 
@@ -120,7 +117,7 @@ public class SDL_GPUTextureSamplerBinding extends Struct<SDL_GPUTextureSamplerBi
 
     /** Returns a new {@code SDL_GPUTextureSamplerBinding} instance allocated with {@link BufferUtils}. */
     public static SDL_GPUTextureSamplerBinding create() {
-        ByteBuffer container = BufferUtils.createByteBuffer(SIZEOF);
+        var container = BufferUtils.createByteBuffer(SIZEOF);
         return new SDL_GPUTextureSamplerBinding(memAddress(container), container);
     }
 
@@ -158,7 +155,7 @@ public class SDL_GPUTextureSamplerBinding extends Struct<SDL_GPUTextureSamplerBi
      * @param capacity the buffer capacity
      */
     public static SDL_GPUTextureSamplerBinding.Buffer create(int capacity) {
-        ByteBuffer container = __create(capacity, SIZEOF);
+        var container = __create(capacity, SIZEOF);
         return new Buffer(memAddress(container), container, -1, 0, capacity, capacity);
     }
 
@@ -217,9 +214,9 @@ public class SDL_GPUTextureSamplerBinding extends Struct<SDL_GPUTextureSamplerBi
 
     // -----------------------------------
 
-    /** Unsafe version of {@link #texture}. */
+    /** Unsafe version of {@link #texture() texture}. */
     public static long ntexture(long struct) { return memGetAddress(struct + SDL_GPUTextureSamplerBinding.TEXTURE); }
-    /** Unsafe version of {@link #sampler}. */
+    /** Unsafe version of {@link #sampler() sampler}. */
     public static long nsampler(long struct) { return memGetAddress(struct + SDL_GPUTextureSamplerBinding.SAMPLER); }
 
     /** Unsafe version of {@link #texture(long) texture}. */
@@ -281,11 +278,9 @@ public class SDL_GPUTextureSamplerBinding extends Struct<SDL_GPUTextureSamplerBi
         }
 
         /** @return the value of the {@code texture} field. */
-        @NativeType("SDL_GPUTexture *")
-        public long texture() { return SDL_GPUTextureSamplerBinding.ntexture(address()); }
+        public @NativeType("SDL_GPUTexture *") long texture() { return SDL_GPUTextureSamplerBinding.ntexture(address()); }
         /** @return the value of the {@code sampler} field. */
-        @NativeType("SDL_GPUSampler *")
-        public long sampler() { return SDL_GPUTextureSamplerBinding.nsampler(address()); }
+        public @NativeType("SDL_GPUSampler *") long sampler() { return SDL_GPUTextureSamplerBinding.nsampler(address()); }
 
         /** Sets the specified value to the {@code texture} field. */
         public SDL_GPUTextureSamplerBinding.Buffer texture(@NativeType("SDL_GPUTexture *") long value) { SDL_GPUTextureSamplerBinding.ntexture(address(), value); return this; }

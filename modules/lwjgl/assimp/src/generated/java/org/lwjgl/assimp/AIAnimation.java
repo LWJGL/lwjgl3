@@ -14,7 +14,6 @@ import org.lwjgl.system.*;
 
 import static org.lwjgl.system.Checks.*;
 import static org.lwjgl.system.MemoryUtil.*;
-import static org.lwjgl.system.MemoryStack.*;
 
 /**
  * <pre><code>
@@ -54,7 +53,7 @@ public class AIAnimation extends Struct<AIAnimation> implements NativeResource {
     static {
         AIString.createSafe(NULL);
 
-        Layout layout = __struct(
+        var layout = __struct(
             __member(AIString.SIZEOF, AIString.ALIGNOF),
             __member(8),
             __member(8),
@@ -96,37 +95,31 @@ public class AIAnimation extends Struct<AIAnimation> implements NativeResource {
      * <p>The created instance holds a strong reference to the container object.</p>
      */
     public AIAnimation(ByteBuffer container) {
-        super(memAddress(container), __checkContainer(container, SIZEOF));
+        __checkContainer(container, SIZEOF);
+        super(memAddress(container), container);
     }
 
     @Override
     public int sizeof() { return SIZEOF; }
 
     /** @return a {@link AIString} view of the {@code mName} field. */
-    @NativeType("struct aiString")
-    public AIString mName() { return nmName(address()); }
+    public @NativeType("struct aiString") AIString mName() { return nmName(address()); }
     /** @return the value of the {@code mDuration} field. */
     public double mDuration() { return nmDuration(address()); }
     /** @return the value of the {@code mTicksPerSecond} field. */
     public double mTicksPerSecond() { return nmTicksPerSecond(address()); }
     /** @return the value of the {@code mNumChannels} field. */
-    @NativeType("unsigned int")
-    public int mNumChannels() { return nmNumChannels(address()); }
+    public @NativeType("unsigned int") int mNumChannels() { return nmNumChannels(address()); }
     /** @return a {@link PointerBuffer} view of the data pointed to by the {@code mChannels} field. */
-    @NativeType("struct aiNodeAnim **")
-    public @Nullable PointerBuffer mChannels() { return nmChannels(address()); }
+    public @Nullable @NativeType("struct aiNodeAnim **") PointerBuffer mChannels() { return nmChannels(address()); }
     /** @return the value of the {@code mNumMeshChannels} field. */
-    @NativeType("unsigned int")
-    public int mNumMeshChannels() { return nmNumMeshChannels(address()); }
+    public @NativeType("unsigned int") int mNumMeshChannels() { return nmNumMeshChannels(address()); }
     /** @return a {@link PointerBuffer} view of the data pointed to by the {@code mMeshChannels} field. */
-    @NativeType("struct aiMeshAnim **")
-    public @Nullable PointerBuffer mMeshChannels() { return nmMeshChannels(address()); }
+    public @Nullable @NativeType("struct aiMeshAnim **") PointerBuffer mMeshChannels() { return nmMeshChannels(address()); }
     /** @return the value of the {@code mNumMorphMeshChannels} field. */
-    @NativeType("unsigned int")
-    public int mNumMorphMeshChannels() { return nmNumMorphMeshChannels(address()); }
+    public @NativeType("unsigned int") int mNumMorphMeshChannels() { return nmNumMorphMeshChannels(address()); }
     /** @return a {@link PointerBuffer} view of the data pointed to by the {@code mMorphMeshChannels} field. */
-    @NativeType("struct aiMeshMorphAnim **")
-    public @Nullable PointerBuffer mMorphMeshChannels() { return nmMorphMeshChannels(address()); }
+    public @Nullable @NativeType("struct aiMeshMorphAnim **") PointerBuffer mMorphMeshChannels() { return nmMorphMeshChannels(address()); }
 
     /** Copies the specified {@link AIString} to the {@code mName} field. */
     public AIAnimation mName(@NativeType("struct aiString") AIString value) { nmName(address(), value); return this; }
@@ -158,7 +151,6 @@ public class AIAnimation extends Struct<AIAnimation> implements NativeResource {
         mChannels(mChannels);
         mMeshChannels(mMeshChannels);
         mMorphMeshChannels(mMorphMeshChannels);
-
         return this;
     }
 
@@ -188,7 +180,7 @@ public class AIAnimation extends Struct<AIAnimation> implements NativeResource {
 
     /** Returns a new {@code AIAnimation} instance allocated with {@link BufferUtils}. */
     public static AIAnimation create() {
-        ByteBuffer container = BufferUtils.createByteBuffer(SIZEOF);
+        var container = BufferUtils.createByteBuffer(SIZEOF);
         return new AIAnimation(memAddress(container), container);
     }
 
@@ -226,7 +218,7 @@ public class AIAnimation extends Struct<AIAnimation> implements NativeResource {
      * @param capacity the buffer capacity
      */
     public static AIAnimation.Buffer create(int capacity) {
-        ByteBuffer container = __create(capacity, SIZEOF);
+        var container = __create(capacity, SIZEOF);
         return new Buffer(memAddress(container), container, -1, 0, capacity, capacity);
     }
 
@@ -285,21 +277,21 @@ public class AIAnimation extends Struct<AIAnimation> implements NativeResource {
 
     // -----------------------------------
 
-    /** Unsafe version of {@link #mName}. */
+    /** Unsafe version of {@link #mName() mName}. */
     public static AIString nmName(long struct) { return AIString.create(struct + AIAnimation.MNAME); }
-    /** Unsafe version of {@link #mDuration}. */
+    /** Unsafe version of {@link #mDuration() mDuration}. */
     public static double nmDuration(long struct) { return memGetDouble(struct + AIAnimation.MDURATION); }
-    /** Unsafe version of {@link #mTicksPerSecond}. */
+    /** Unsafe version of {@link #mTicksPerSecond() mTicksPerSecond}. */
     public static double nmTicksPerSecond(long struct) { return memGetDouble(struct + AIAnimation.MTICKSPERSECOND); }
-    /** Unsafe version of {@link #mNumChannels}. */
+    /** Unsafe version of {@link #mNumChannels() mNumChannels}. */
     public static int nmNumChannels(long struct) { return memGetInt(struct + AIAnimation.MNUMCHANNELS); }
     /** Unsafe version of {@link #mChannels() mChannels}. */
     public static @Nullable PointerBuffer nmChannels(long struct) { return memPointerBufferSafe(memGetAddress(struct + AIAnimation.MCHANNELS), nmNumChannels(struct)); }
-    /** Unsafe version of {@link #mNumMeshChannels}. */
+    /** Unsafe version of {@link #mNumMeshChannels() mNumMeshChannels}. */
     public static int nmNumMeshChannels(long struct) { return memGetInt(struct + AIAnimation.MNUMMESHCHANNELS); }
     /** Unsafe version of {@link #mMeshChannels() mMeshChannels}. */
     public static @Nullable PointerBuffer nmMeshChannels(long struct) { return memPointerBufferSafe(memGetAddress(struct + AIAnimation.MMESHCHANNELS), nmNumMeshChannels(struct)); }
-    /** Unsafe version of {@link #mNumMorphMeshChannels}. */
+    /** Unsafe version of {@link #mNumMorphMeshChannels() mNumMorphMeshChannels}. */
     public static int nmNumMorphMeshChannels(long struct) { return memGetInt(struct + AIAnimation.MNUMMORPHMESHCHANNELS); }
     /** Unsafe version of {@link #mMorphMeshChannels() mMorphMeshChannels}. */
     public static @Nullable PointerBuffer nmMorphMeshChannels(long struct) { return memPointerBufferSafe(memGetAddress(struct + AIAnimation.MMORPHMESHCHANNELS), nmNumMorphMeshChannels(struct)); }
@@ -313,15 +305,24 @@ public class AIAnimation extends Struct<AIAnimation> implements NativeResource {
     /** Sets the specified value to the {@code mNumChannels} field of the specified {@code struct}. */
     public static void nmNumChannels(long struct, int value) { memPutInt(struct + AIAnimation.MNUMCHANNELS, value); }
     /** Unsafe version of {@link #mChannels(PointerBuffer) mChannels}. */
-    public static void nmChannels(long struct, @Nullable PointerBuffer value) { memPutAddress(struct + AIAnimation.MCHANNELS, memAddressSafe(value)); nmNumChannels(struct, value == null ? 0 : value.remaining()); }
+    public static void nmChannels(long struct, @Nullable PointerBuffer value) {
+        memPutAddress(struct + AIAnimation.MCHANNELS, memAddressSafe(value));
+        nmNumChannels(struct, value == null ? 0 : value.remaining());
+    }
     /** Sets the specified value to the {@code mNumMeshChannels} field of the specified {@code struct}. */
     public static void nmNumMeshChannels(long struct, int value) { memPutInt(struct + AIAnimation.MNUMMESHCHANNELS, value); }
     /** Unsafe version of {@link #mMeshChannels(PointerBuffer) mMeshChannels}. */
-    public static void nmMeshChannels(long struct, @Nullable PointerBuffer value) { memPutAddress(struct + AIAnimation.MMESHCHANNELS, memAddressSafe(value)); nmNumMeshChannels(struct, value == null ? 0 : value.remaining()); }
+    public static void nmMeshChannels(long struct, @Nullable PointerBuffer value) {
+        memPutAddress(struct + AIAnimation.MMESHCHANNELS, memAddressSafe(value));
+        nmNumMeshChannels(struct, value == null ? 0 : value.remaining());
+    }
     /** Sets the specified value to the {@code mNumMorphMeshChannels} field of the specified {@code struct}. */
     public static void nmNumMorphMeshChannels(long struct, int value) { memPutInt(struct + AIAnimation.MNUMMORPHMESHCHANNELS, value); }
     /** Unsafe version of {@link #mMorphMeshChannels(PointerBuffer) mMorphMeshChannels}. */
-    public static void nmMorphMeshChannels(long struct, @Nullable PointerBuffer value) { memPutAddress(struct + AIAnimation.MMORPHMESHCHANNELS, memAddressSafe(value)); nmNumMorphMeshChannels(struct, value == null ? 0 : value.remaining()); }
+    public static void nmMorphMeshChannels(long struct, @Nullable PointerBuffer value) {
+        memPutAddress(struct + AIAnimation.MMORPHMESHCHANNELS, memAddressSafe(value));
+        nmNumMorphMeshChannels(struct, value == null ? 0 : value.remaining());
+    }
 
     /**
      * Validates pointer members that should not be {@code NULL}.
@@ -384,30 +385,23 @@ public class AIAnimation extends Struct<AIAnimation> implements NativeResource {
         }
 
         /** @return a {@link AIString} view of the {@code mName} field. */
-        @NativeType("struct aiString")
-        public AIString mName() { return AIAnimation.nmName(address()); }
+        public @NativeType("struct aiString") AIString mName() { return AIAnimation.nmName(address()); }
         /** @return the value of the {@code mDuration} field. */
         public double mDuration() { return AIAnimation.nmDuration(address()); }
         /** @return the value of the {@code mTicksPerSecond} field. */
         public double mTicksPerSecond() { return AIAnimation.nmTicksPerSecond(address()); }
         /** @return the value of the {@code mNumChannels} field. */
-        @NativeType("unsigned int")
-        public int mNumChannels() { return AIAnimation.nmNumChannels(address()); }
+        public @NativeType("unsigned int") int mNumChannels() { return AIAnimation.nmNumChannels(address()); }
         /** @return a {@link PointerBuffer} view of the data pointed to by the {@code mChannels} field. */
-        @NativeType("struct aiNodeAnim **")
-        public @Nullable PointerBuffer mChannels() { return AIAnimation.nmChannels(address()); }
+        public @Nullable @NativeType("struct aiNodeAnim **") PointerBuffer mChannels() { return AIAnimation.nmChannels(address()); }
         /** @return the value of the {@code mNumMeshChannels} field. */
-        @NativeType("unsigned int")
-        public int mNumMeshChannels() { return AIAnimation.nmNumMeshChannels(address()); }
+        public @NativeType("unsigned int") int mNumMeshChannels() { return AIAnimation.nmNumMeshChannels(address()); }
         /** @return a {@link PointerBuffer} view of the data pointed to by the {@code mMeshChannels} field. */
-        @NativeType("struct aiMeshAnim **")
-        public @Nullable PointerBuffer mMeshChannels() { return AIAnimation.nmMeshChannels(address()); }
+        public @Nullable @NativeType("struct aiMeshAnim **") PointerBuffer mMeshChannels() { return AIAnimation.nmMeshChannels(address()); }
         /** @return the value of the {@code mNumMorphMeshChannels} field. */
-        @NativeType("unsigned int")
-        public int mNumMorphMeshChannels() { return AIAnimation.nmNumMorphMeshChannels(address()); }
+        public @NativeType("unsigned int") int mNumMorphMeshChannels() { return AIAnimation.nmNumMorphMeshChannels(address()); }
         /** @return a {@link PointerBuffer} view of the data pointed to by the {@code mMorphMeshChannels} field. */
-        @NativeType("struct aiMeshMorphAnim **")
-        public @Nullable PointerBuffer mMorphMeshChannels() { return AIAnimation.nmMorphMeshChannels(address()); }
+        public @Nullable @NativeType("struct aiMeshMorphAnim **") PointerBuffer mMorphMeshChannels() { return AIAnimation.nmMorphMeshChannels(address()); }
 
         /** Copies the specified {@link AIString} to the {@code mName} field. */
         public AIAnimation.Buffer mName(@NativeType("struct aiString") AIString value) { AIAnimation.nmName(address(), value); return this; }

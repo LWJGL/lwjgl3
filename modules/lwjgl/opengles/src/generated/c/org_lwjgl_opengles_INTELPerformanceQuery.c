@@ -6,16 +6,16 @@
 #include "common_tools.h"
 #include "opengles.h"
 
-typedef void (APIENTRY *glBeginPerfQueryINTELPROC) (jint);
-typedef void (APIENTRY *glCreatePerfQueryINTELPROC) (jint, uintptr_t);
-typedef void (APIENTRY *glDeletePerfQueryINTELPROC) (jint);
-typedef void (APIENTRY *glEndPerfQueryINTELPROC) (jint);
-typedef void (APIENTRY *glGetFirstPerfQueryIdINTELPROC) (uintptr_t);
-typedef void (APIENTRY *glGetNextPerfQueryIdINTELPROC) (jint, uintptr_t);
-typedef void (APIENTRY *glGetPerfCounterInfoINTELPROC) (jint, jint, jint, uintptr_t, jint, uintptr_t, uintptr_t, uintptr_t, uintptr_t, uintptr_t, uintptr_t);
-typedef void (APIENTRY *glGetPerfQueryDataINTELPROC) (jint, jint, jint, uintptr_t, uintptr_t);
-typedef void (APIENTRY *glGetPerfQueryIdByNameINTELPROC) (uintptr_t, uintptr_t);
-typedef void (APIENTRY *glGetPerfQueryInfoINTELPROC) (jint, jint, uintptr_t, uintptr_t, uintptr_t, uintptr_t, uintptr_t);
+typedef void (*glBeginPerfQueryINTELPROC) (jint);
+typedef void (*glCreatePerfQueryINTELPROC) (jint, uintptr_t);
+typedef void (*glDeletePerfQueryINTELPROC) (jint);
+typedef void (*glEndPerfQueryINTELPROC) (jint);
+typedef void (*glGetFirstPerfQueryIdINTELPROC) (uintptr_t);
+typedef void (*glGetNextPerfQueryIdINTELPROC) (jint, uintptr_t);
+typedef void (*glGetPerfCounterInfoINTELPROC) (jint, jint, jint, uintptr_t, jint, uintptr_t, uintptr_t, uintptr_t, uintptr_t, uintptr_t, uintptr_t);
+typedef void (*glGetPerfQueryDataINTELPROC) (jint, jint, jint, uintptr_t, uintptr_t);
+typedef void (*glGetPerfQueryIdByNameINTELPROC) (uintptr_t, uintptr_t);
+typedef void (*glGetPerfQueryInfoINTELPROC) (jint, jint, uintptr_t, uintptr_t, uintptr_t, uintptr_t, uintptr_t);
 
 EXTERN_C_ENTER
 
@@ -25,7 +25,7 @@ JNIEXPORT void JNICALL Java_org_lwjgl_opengles_INTELPerformanceQuery_glBeginPerf
     glBeginPerfQueryINTEL(queryHandle);
 }
 
-JNIEXPORT void JNICALL Java_org_lwjgl_opengles_INTELPerformanceQuery_nglCreatePerfQueryINTEL__IJ(JNIEnv *__env, jclass clazz, jint queryId, jlong queryHandleAddress) {
+JNIEXPORT void JNICALL Java_org_lwjgl_opengles_INTELPerformanceQuery_nglCreatePerfQueryINTEL(JNIEnv *__env, jclass clazz, jint queryId, jlong queryHandleAddress) {
     glCreatePerfQueryINTELPROC glCreatePerfQueryINTEL = (glCreatePerfQueryINTELPROC)tlsGetFunction(577);
     uintptr_t queryHandle = (uintptr_t)queryHandleAddress;
     UNUSED_PARAM(clazz)
@@ -44,21 +44,21 @@ JNIEXPORT void JNICALL Java_org_lwjgl_opengles_INTELPerformanceQuery_glEndPerfQu
     glEndPerfQueryINTEL(queryHandle);
 }
 
-JNIEXPORT void JNICALL Java_org_lwjgl_opengles_INTELPerformanceQuery_nglGetFirstPerfQueryIdINTEL__J(JNIEnv *__env, jclass clazz, jlong queryIdAddress) {
+JNIEXPORT void JNICALL Java_org_lwjgl_opengles_INTELPerformanceQuery_nglGetFirstPerfQueryIdINTEL(JNIEnv *__env, jclass clazz, jlong queryIdAddress) {
     glGetFirstPerfQueryIdINTELPROC glGetFirstPerfQueryIdINTEL = (glGetFirstPerfQueryIdINTELPROC)tlsGetFunction(580);
     uintptr_t queryId = (uintptr_t)queryIdAddress;
     UNUSED_PARAM(clazz)
     glGetFirstPerfQueryIdINTEL(queryId);
 }
 
-JNIEXPORT void JNICALL Java_org_lwjgl_opengles_INTELPerformanceQuery_nglGetNextPerfQueryIdINTEL__IJ(JNIEnv *__env, jclass clazz, jint queryId, jlong nextQueryIdAddress) {
+JNIEXPORT void JNICALL Java_org_lwjgl_opengles_INTELPerformanceQuery_nglGetNextPerfQueryIdINTEL(JNIEnv *__env, jclass clazz, jint queryId, jlong nextQueryIdAddress) {
     glGetNextPerfQueryIdINTELPROC glGetNextPerfQueryIdINTEL = (glGetNextPerfQueryIdINTELPROC)tlsGetFunction(581);
     uintptr_t nextQueryId = (uintptr_t)nextQueryIdAddress;
     UNUSED_PARAM(clazz)
     glGetNextPerfQueryIdINTEL(queryId, nextQueryId);
 }
 
-JNIEXPORT void JNICALL Java_org_lwjgl_opengles_INTELPerformanceQuery_nglGetPerfCounterInfoINTEL__IIIJIJJJJJJ(JNIEnv *__env, jclass clazz, jint queryId, jint counterId, jint counterNameLength, jlong counterNameAddress, jint counterDescLength, jlong counterDescAddress, jlong counterOffsetAddress, jlong counterDataSizeAddress, jlong counterTypeEnumAddress, jlong counterDataTypeEnumAddress, jlong rawCounterMaxValueAddress) {
+JNIEXPORT void JNICALL Java_org_lwjgl_opengles_INTELPerformanceQuery_nglGetPerfCounterInfoINTEL(JNIEnv *__env, jclass clazz, jint queryId, jint counterId, jint counterNameLength, jlong counterNameAddress, jint counterDescLength, jlong counterDescAddress, jlong counterOffsetAddress, jlong counterDataSizeAddress, jlong counterTypeEnumAddress, jlong counterDataTypeEnumAddress, jlong rawCounterMaxValueAddress) {
     glGetPerfCounterInfoINTELPROC glGetPerfCounterInfoINTEL = (glGetPerfCounterInfoINTELPROC)tlsGetFunction(582);
     uintptr_t counterName = (uintptr_t)counterNameAddress;
     uintptr_t counterDesc = (uintptr_t)counterDescAddress;
@@ -71,7 +71,7 @@ JNIEXPORT void JNICALL Java_org_lwjgl_opengles_INTELPerformanceQuery_nglGetPerfC
     glGetPerfCounterInfoINTEL(queryId, counterId, counterNameLength, counterName, counterDescLength, counterDesc, counterOffset, counterDataSize, counterTypeEnum, counterDataTypeEnum, rawCounterMaxValue);
 }
 
-JNIEXPORT void JNICALL Java_org_lwjgl_opengles_INTELPerformanceQuery_nglGetPerfQueryDataINTEL__IIIJJ(JNIEnv *__env, jclass clazz, jint queryHandle, jint flags, jint dataSize, jlong dataAddress, jlong bytesWrittenAddress) {
+JNIEXPORT void JNICALL Java_org_lwjgl_opengles_INTELPerformanceQuery_nglGetPerfQueryDataINTEL(JNIEnv *__env, jclass clazz, jint queryHandle, jint flags, jint dataSize, jlong dataAddress, jlong bytesWrittenAddress) {
     glGetPerfQueryDataINTELPROC glGetPerfQueryDataINTEL = (glGetPerfQueryDataINTELPROC)tlsGetFunction(583);
     uintptr_t data = (uintptr_t)dataAddress;
     uintptr_t bytesWritten = (uintptr_t)bytesWrittenAddress;
@@ -79,7 +79,7 @@ JNIEXPORT void JNICALL Java_org_lwjgl_opengles_INTELPerformanceQuery_nglGetPerfQ
     glGetPerfQueryDataINTEL(queryHandle, flags, dataSize, data, bytesWritten);
 }
 
-JNIEXPORT void JNICALL Java_org_lwjgl_opengles_INTELPerformanceQuery_nglGetPerfQueryIdByNameINTEL__JJ(JNIEnv *__env, jclass clazz, jlong queryNameAddress, jlong queryIdAddress) {
+JNIEXPORT void JNICALL Java_org_lwjgl_opengles_INTELPerformanceQuery_nglGetPerfQueryIdByNameINTEL(JNIEnv *__env, jclass clazz, jlong queryNameAddress, jlong queryIdAddress) {
     glGetPerfQueryIdByNameINTELPROC glGetPerfQueryIdByNameINTEL = (glGetPerfQueryIdByNameINTELPROC)tlsGetFunction(584);
     uintptr_t queryName = (uintptr_t)queryNameAddress;
     uintptr_t queryId = (uintptr_t)queryIdAddress;
@@ -87,7 +87,7 @@ JNIEXPORT void JNICALL Java_org_lwjgl_opengles_INTELPerformanceQuery_nglGetPerfQ
     glGetPerfQueryIdByNameINTEL(queryName, queryId);
 }
 
-JNIEXPORT void JNICALL Java_org_lwjgl_opengles_INTELPerformanceQuery_nglGetPerfQueryInfoINTEL__IIJJJJJ(JNIEnv *__env, jclass clazz, jint queryId, jint queryNameLength, jlong queryNameAddress, jlong dataSizeAddress, jlong noCountersAddress, jlong noInstancesAddress, jlong capsMaskAddress) {
+JNIEXPORT void JNICALL Java_org_lwjgl_opengles_INTELPerformanceQuery_nglGetPerfQueryInfoINTEL(JNIEnv *__env, jclass clazz, jint queryId, jint queryNameLength, jlong queryNameAddress, jlong dataSizeAddress, jlong noCountersAddress, jlong noInstancesAddress, jlong capsMaskAddress) {
     glGetPerfQueryInfoINTELPROC glGetPerfQueryInfoINTEL = (glGetPerfQueryInfoINTELPROC)tlsGetFunction(585);
     uintptr_t queryName = (uintptr_t)queryNameAddress;
     uintptr_t dataSize = (uintptr_t)dataSizeAddress;

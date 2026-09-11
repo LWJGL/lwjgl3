@@ -14,7 +14,6 @@ import org.lwjgl.system.*;
 
 import static org.lwjgl.system.Checks.*;
 import static org.lwjgl.system.MemoryUtil.*;
-import static org.lwjgl.system.MemoryStack.*;
 
 /**
  * <pre><code>
@@ -39,7 +38,7 @@ public class LLVMOrcCDependenceMapPair extends Struct<LLVMOrcCDependenceMapPair>
     static {
         LLVMOrcCSymbolsList.createSafe(NULL);
 
-        Layout layout = __struct(
+        var layout = __struct(
             __member(POINTER_SIZE),
             __member(LLVMOrcCSymbolsList.SIZEOF, LLVMOrcCSymbolsList.ALIGNOF)
         );
@@ -67,15 +66,15 @@ public class LLVMOrcCDependenceMapPair extends Struct<LLVMOrcCDependenceMapPair>
      * <p>The created instance holds a strong reference to the container object.</p>
      */
     public LLVMOrcCDependenceMapPair(ByteBuffer container) {
-        super(memAddress(container), __checkContainer(container, SIZEOF));
+        __checkContainer(container, SIZEOF);
+        super(memAddress(container), container);
     }
 
     @Override
     public int sizeof() { return SIZEOF; }
 
     /** @return the value of the {@code JD} field. */
-    @NativeType("LLVMOrcJITDylibRef")
-    public long JD() { return nJD(address()); }
+    public @NativeType("LLVMOrcJITDylibRef") long JD() { return nJD(address()); }
     /** @return a {@link LLVMOrcCSymbolsList} view of the {@code Names} field. */
     public LLVMOrcCSymbolsList Names() { return nNames(address()); }
 
@@ -93,7 +92,6 @@ public class LLVMOrcCDependenceMapPair extends Struct<LLVMOrcCDependenceMapPair>
     ) {
         JD(JD);
         Names(Names);
-
         return this;
     }
 
@@ -123,7 +121,7 @@ public class LLVMOrcCDependenceMapPair extends Struct<LLVMOrcCDependenceMapPair>
 
     /** Returns a new {@code LLVMOrcCDependenceMapPair} instance allocated with {@link BufferUtils}. */
     public static LLVMOrcCDependenceMapPair create() {
-        ByteBuffer container = BufferUtils.createByteBuffer(SIZEOF);
+        var container = BufferUtils.createByteBuffer(SIZEOF);
         return new LLVMOrcCDependenceMapPair(memAddress(container), container);
     }
 
@@ -161,7 +159,7 @@ public class LLVMOrcCDependenceMapPair extends Struct<LLVMOrcCDependenceMapPair>
      * @param capacity the buffer capacity
      */
     public static LLVMOrcCDependenceMapPair.Buffer create(int capacity) {
-        ByteBuffer container = __create(capacity, SIZEOF);
+        var container = __create(capacity, SIZEOF);
         return new Buffer(memAddress(container), container, -1, 0, capacity, capacity);
     }
 
@@ -220,9 +218,9 @@ public class LLVMOrcCDependenceMapPair extends Struct<LLVMOrcCDependenceMapPair>
 
     // -----------------------------------
 
-    /** Unsafe version of {@link #JD}. */
+    /** Unsafe version of {@link #JD() JD}. */
     public static long nJD(long struct) { return memGetAddress(struct + LLVMOrcCDependenceMapPair.JD); }
-    /** Unsafe version of {@link #Names}. */
+    /** Unsafe version of {@link #Names() Names}. */
     public static LLVMOrcCSymbolsList nNames(long struct) { return LLVMOrcCSymbolsList.create(struct + LLVMOrcCDependenceMapPair.NAMES); }
 
     /** Unsafe version of {@link #JD(long) JD}. */
@@ -284,8 +282,7 @@ public class LLVMOrcCDependenceMapPair extends Struct<LLVMOrcCDependenceMapPair>
         }
 
         /** @return the value of the {@code JD} field. */
-        @NativeType("LLVMOrcJITDylibRef")
-        public long JD() { return LLVMOrcCDependenceMapPair.nJD(address()); }
+        public @NativeType("LLVMOrcJITDylibRef") long JD() { return LLVMOrcCDependenceMapPair.nJD(address()); }
         /** @return a {@link LLVMOrcCSymbolsList} view of the {@code Names} field. */
         public LLVMOrcCSymbolsList Names() { return LLVMOrcCDependenceMapPair.nNames(address()); }
 

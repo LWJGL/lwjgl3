@@ -14,7 +14,6 @@ import org.lwjgl.system.*;
 
 import static org.lwjgl.system.Checks.*;
 import static org.lwjgl.system.MemoryUtil.*;
-import static org.lwjgl.system.MemoryStack.*;
 
 /**
  * <pre><code>
@@ -51,7 +50,7 @@ public class VkDependencyInfo extends Struct<VkDependencyInfo> implements Native
         PIMAGEMEMORYBARRIERS;
 
     static {
-        Layout layout = __struct(
+        var layout = __struct(
             __member(4),
             __member(POINTER_SIZE),
             __member(4),
@@ -93,39 +92,31 @@ public class VkDependencyInfo extends Struct<VkDependencyInfo> implements Native
      * <p>The created instance holds a strong reference to the container object.</p>
      */
     public VkDependencyInfo(ByteBuffer container) {
-        super(memAddress(container), __checkContainer(container, SIZEOF));
+        __checkContainer(container, SIZEOF);
+        super(memAddress(container), container);
     }
 
     @Override
     public int sizeof() { return SIZEOF; }
 
     /** @return the value of the {@code sType} field. */
-    @NativeType("VkStructureType")
-    public int sType() { return nsType(address()); }
+    public @NativeType("VkStructureType") int sType() { return nsType(address()); }
     /** @return the value of the {@code pNext} field. */
-    @NativeType("void const *")
-    public long pNext() { return npNext(address()); }
+    public @NativeType("void const *") long pNext() { return npNext(address()); }
     /** @return the value of the {@code dependencyFlags} field. */
-    @NativeType("VkDependencyFlags")
-    public int dependencyFlags() { return ndependencyFlags(address()); }
+    public @NativeType("VkDependencyFlags") int dependencyFlags() { return ndependencyFlags(address()); }
     /** @return the value of the {@code memoryBarrierCount} field. */
-    @NativeType("uint32_t")
-    public int memoryBarrierCount() { return nmemoryBarrierCount(address()); }
+    public @NativeType("uint32_t") int memoryBarrierCount() { return nmemoryBarrierCount(address()); }
     /** @return a {@link VkMemoryBarrier2.Buffer} view of the struct array pointed to by the {@code pMemoryBarriers} field. */
-    @NativeType("VkMemoryBarrier2 const *")
-    public VkMemoryBarrier2.@Nullable Buffer pMemoryBarriers() { return npMemoryBarriers(address()); }
+    public @NativeType("VkMemoryBarrier2 const *") VkMemoryBarrier2.@Nullable Buffer pMemoryBarriers() { return npMemoryBarriers(address()); }
     /** @return the value of the {@code bufferMemoryBarrierCount} field. */
-    @NativeType("uint32_t")
-    public int bufferMemoryBarrierCount() { return nbufferMemoryBarrierCount(address()); }
+    public @NativeType("uint32_t") int bufferMemoryBarrierCount() { return nbufferMemoryBarrierCount(address()); }
     /** @return a {@link VkBufferMemoryBarrier2.Buffer} view of the struct array pointed to by the {@code pBufferMemoryBarriers} field. */
-    @NativeType("VkBufferMemoryBarrier2 const *")
-    public VkBufferMemoryBarrier2.@Nullable Buffer pBufferMemoryBarriers() { return npBufferMemoryBarriers(address()); }
+    public @NativeType("VkBufferMemoryBarrier2 const *") VkBufferMemoryBarrier2.@Nullable Buffer pBufferMemoryBarriers() { return npBufferMemoryBarriers(address()); }
     /** @return the value of the {@code imageMemoryBarrierCount} field. */
-    @NativeType("uint32_t")
-    public int imageMemoryBarrierCount() { return nimageMemoryBarrierCount(address()); }
+    public @NativeType("uint32_t") int imageMemoryBarrierCount() { return nimageMemoryBarrierCount(address()); }
     /** @return a {@link VkImageMemoryBarrier2.Buffer} view of the struct array pointed to by the {@code pImageMemoryBarriers} field. */
-    @NativeType("VkImageMemoryBarrier2 const *")
-    public VkImageMemoryBarrier2.@Nullable Buffer pImageMemoryBarriers() { return npImageMemoryBarriers(address()); }
+    public @NativeType("VkImageMemoryBarrier2 const *") VkImageMemoryBarrier2.@Nullable Buffer pImageMemoryBarriers() { return npImageMemoryBarriers(address()); }
 
     /** Sets the specified value to the {@code sType} field. */
     public VkDependencyInfo sType(@NativeType("VkStructureType") int value) { nsType(address(), value); return this; }
@@ -163,7 +154,6 @@ public class VkDependencyInfo extends Struct<VkDependencyInfo> implements Native
         pMemoryBarriers(pMemoryBarriers);
         pBufferMemoryBarriers(pBufferMemoryBarriers);
         pImageMemoryBarriers(pImageMemoryBarriers);
-
         return this;
     }
 
@@ -193,7 +183,7 @@ public class VkDependencyInfo extends Struct<VkDependencyInfo> implements Native
 
     /** Returns a new {@code VkDependencyInfo} instance allocated with {@link BufferUtils}. */
     public static VkDependencyInfo create() {
-        ByteBuffer container = BufferUtils.createByteBuffer(SIZEOF);
+        var container = BufferUtils.createByteBuffer(SIZEOF);
         return new VkDependencyInfo(memAddress(container), container);
     }
 
@@ -231,7 +221,7 @@ public class VkDependencyInfo extends Struct<VkDependencyInfo> implements Native
      * @param capacity the buffer capacity
      */
     public static VkDependencyInfo.Buffer create(int capacity) {
-        ByteBuffer container = __create(capacity, SIZEOF);
+        var container = __create(capacity, SIZEOF);
         return new Buffer(memAddress(container), container, -1, 0, capacity, capacity);
     }
 
@@ -290,23 +280,23 @@ public class VkDependencyInfo extends Struct<VkDependencyInfo> implements Native
 
     // -----------------------------------
 
-    /** Unsafe version of {@link #sType}. */
+    /** Unsafe version of {@link #sType() sType}. */
     public static int nsType(long struct) { return memGetInt(struct + VkDependencyInfo.STYPE); }
-    /** Unsafe version of {@link #pNext}. */
+    /** Unsafe version of {@link #pNext() pNext}. */
     public static long npNext(long struct) { return memGetAddress(struct + VkDependencyInfo.PNEXT); }
-    /** Unsafe version of {@link #dependencyFlags}. */
+    /** Unsafe version of {@link #dependencyFlags() dependencyFlags}. */
     public static int ndependencyFlags(long struct) { return memGetInt(struct + VkDependencyInfo.DEPENDENCYFLAGS); }
-    /** Unsafe version of {@link #memoryBarrierCount}. */
+    /** Unsafe version of {@link #memoryBarrierCount() memoryBarrierCount}. */
     public static int nmemoryBarrierCount(long struct) { return memGetInt(struct + VkDependencyInfo.MEMORYBARRIERCOUNT); }
-    /** Unsafe version of {@link #pMemoryBarriers}. */
+    /** Unsafe version of {@link #pMemoryBarriers() pMemoryBarriers}. */
     public static VkMemoryBarrier2.@Nullable Buffer npMemoryBarriers(long struct) { return VkMemoryBarrier2.createSafe(memGetAddress(struct + VkDependencyInfo.PMEMORYBARRIERS), nmemoryBarrierCount(struct)); }
-    /** Unsafe version of {@link #bufferMemoryBarrierCount}. */
+    /** Unsafe version of {@link #bufferMemoryBarrierCount() bufferMemoryBarrierCount}. */
     public static int nbufferMemoryBarrierCount(long struct) { return memGetInt(struct + VkDependencyInfo.BUFFERMEMORYBARRIERCOUNT); }
-    /** Unsafe version of {@link #pBufferMemoryBarriers}. */
+    /** Unsafe version of {@link #pBufferMemoryBarriers() pBufferMemoryBarriers}. */
     public static VkBufferMemoryBarrier2.@Nullable Buffer npBufferMemoryBarriers(long struct) { return VkBufferMemoryBarrier2.createSafe(memGetAddress(struct + VkDependencyInfo.PBUFFERMEMORYBARRIERS), nbufferMemoryBarrierCount(struct)); }
-    /** Unsafe version of {@link #imageMemoryBarrierCount}. */
+    /** Unsafe version of {@link #imageMemoryBarrierCount() imageMemoryBarrierCount}. */
     public static int nimageMemoryBarrierCount(long struct) { return memGetInt(struct + VkDependencyInfo.IMAGEMEMORYBARRIERCOUNT); }
-    /** Unsafe version of {@link #pImageMemoryBarriers}. */
+    /** Unsafe version of {@link #pImageMemoryBarriers() pImageMemoryBarriers}. */
     public static VkImageMemoryBarrier2.@Nullable Buffer npImageMemoryBarriers(long struct) { return VkImageMemoryBarrier2.createSafe(memGetAddress(struct + VkDependencyInfo.PIMAGEMEMORYBARRIERS), nimageMemoryBarrierCount(struct)); }
 
     /** Unsafe version of {@link #sType(int) sType}. */
@@ -318,15 +308,24 @@ public class VkDependencyInfo extends Struct<VkDependencyInfo> implements Native
     /** Sets the specified value to the {@code memoryBarrierCount} field of the specified {@code struct}. */
     public static void nmemoryBarrierCount(long struct, int value) { memPutInt(struct + VkDependencyInfo.MEMORYBARRIERCOUNT, value); }
     /** Unsafe version of {@link #pMemoryBarriers(VkMemoryBarrier2.Buffer) pMemoryBarriers}. */
-    public static void npMemoryBarriers(long struct, VkMemoryBarrier2.@Nullable Buffer value) { memPutAddress(struct + VkDependencyInfo.PMEMORYBARRIERS, memAddressSafe(value)); nmemoryBarrierCount(struct, value == null ? 0 : value.remaining()); }
+    public static void npMemoryBarriers(long struct, VkMemoryBarrier2.@Nullable Buffer value) {
+        memPutAddress(struct + VkDependencyInfo.PMEMORYBARRIERS, memAddressSafe(value));
+        nmemoryBarrierCount(struct, value == null ? 0 : value.remaining());
+    }
     /** Sets the specified value to the {@code bufferMemoryBarrierCount} field of the specified {@code struct}. */
     public static void nbufferMemoryBarrierCount(long struct, int value) { memPutInt(struct + VkDependencyInfo.BUFFERMEMORYBARRIERCOUNT, value); }
     /** Unsafe version of {@link #pBufferMemoryBarriers(VkBufferMemoryBarrier2.Buffer) pBufferMemoryBarriers}. */
-    public static void npBufferMemoryBarriers(long struct, VkBufferMemoryBarrier2.@Nullable Buffer value) { memPutAddress(struct + VkDependencyInfo.PBUFFERMEMORYBARRIERS, memAddressSafe(value)); nbufferMemoryBarrierCount(struct, value == null ? 0 : value.remaining()); }
+    public static void npBufferMemoryBarriers(long struct, VkBufferMemoryBarrier2.@Nullable Buffer value) {
+        memPutAddress(struct + VkDependencyInfo.PBUFFERMEMORYBARRIERS, memAddressSafe(value));
+        nbufferMemoryBarrierCount(struct, value == null ? 0 : value.remaining());
+    }
     /** Sets the specified value to the {@code imageMemoryBarrierCount} field of the specified {@code struct}. */
     public static void nimageMemoryBarrierCount(long struct, int value) { memPutInt(struct + VkDependencyInfo.IMAGEMEMORYBARRIERCOUNT, value); }
     /** Unsafe version of {@link #pImageMemoryBarriers(VkImageMemoryBarrier2.Buffer) pImageMemoryBarriers}. */
-    public static void npImageMemoryBarriers(long struct, VkImageMemoryBarrier2.@Nullable Buffer value) { memPutAddress(struct + VkDependencyInfo.PIMAGEMEMORYBARRIERS, memAddressSafe(value)); nimageMemoryBarrierCount(struct, value == null ? 0 : value.remaining()); }
+    public static void npImageMemoryBarriers(long struct, VkImageMemoryBarrier2.@Nullable Buffer value) {
+        memPutAddress(struct + VkDependencyInfo.PIMAGEMEMORYBARRIERS, memAddressSafe(value));
+        nimageMemoryBarrierCount(struct, value == null ? 0 : value.remaining());
+    }
 
     /**
      * Validates pointer members that should not be {@code NULL}.
@@ -389,32 +388,23 @@ public class VkDependencyInfo extends Struct<VkDependencyInfo> implements Native
         }
 
         /** @return the value of the {@code sType} field. */
-        @NativeType("VkStructureType")
-        public int sType() { return VkDependencyInfo.nsType(address()); }
+        public @NativeType("VkStructureType") int sType() { return VkDependencyInfo.nsType(address()); }
         /** @return the value of the {@code pNext} field. */
-        @NativeType("void const *")
-        public long pNext() { return VkDependencyInfo.npNext(address()); }
+        public @NativeType("void const *") long pNext() { return VkDependencyInfo.npNext(address()); }
         /** @return the value of the {@code dependencyFlags} field. */
-        @NativeType("VkDependencyFlags")
-        public int dependencyFlags() { return VkDependencyInfo.ndependencyFlags(address()); }
+        public @NativeType("VkDependencyFlags") int dependencyFlags() { return VkDependencyInfo.ndependencyFlags(address()); }
         /** @return the value of the {@code memoryBarrierCount} field. */
-        @NativeType("uint32_t")
-        public int memoryBarrierCount() { return VkDependencyInfo.nmemoryBarrierCount(address()); }
+        public @NativeType("uint32_t") int memoryBarrierCount() { return VkDependencyInfo.nmemoryBarrierCount(address()); }
         /** @return a {@link VkMemoryBarrier2.Buffer} view of the struct array pointed to by the {@code pMemoryBarriers} field. */
-        @NativeType("VkMemoryBarrier2 const *")
-        public VkMemoryBarrier2.@Nullable Buffer pMemoryBarriers() { return VkDependencyInfo.npMemoryBarriers(address()); }
+        public @NativeType("VkMemoryBarrier2 const *") VkMemoryBarrier2.@Nullable Buffer pMemoryBarriers() { return VkDependencyInfo.npMemoryBarriers(address()); }
         /** @return the value of the {@code bufferMemoryBarrierCount} field. */
-        @NativeType("uint32_t")
-        public int bufferMemoryBarrierCount() { return VkDependencyInfo.nbufferMemoryBarrierCount(address()); }
+        public @NativeType("uint32_t") int bufferMemoryBarrierCount() { return VkDependencyInfo.nbufferMemoryBarrierCount(address()); }
         /** @return a {@link VkBufferMemoryBarrier2.Buffer} view of the struct array pointed to by the {@code pBufferMemoryBarriers} field. */
-        @NativeType("VkBufferMemoryBarrier2 const *")
-        public VkBufferMemoryBarrier2.@Nullable Buffer pBufferMemoryBarriers() { return VkDependencyInfo.npBufferMemoryBarriers(address()); }
+        public @NativeType("VkBufferMemoryBarrier2 const *") VkBufferMemoryBarrier2.@Nullable Buffer pBufferMemoryBarriers() { return VkDependencyInfo.npBufferMemoryBarriers(address()); }
         /** @return the value of the {@code imageMemoryBarrierCount} field. */
-        @NativeType("uint32_t")
-        public int imageMemoryBarrierCount() { return VkDependencyInfo.nimageMemoryBarrierCount(address()); }
+        public @NativeType("uint32_t") int imageMemoryBarrierCount() { return VkDependencyInfo.nimageMemoryBarrierCount(address()); }
         /** @return a {@link VkImageMemoryBarrier2.Buffer} view of the struct array pointed to by the {@code pImageMemoryBarriers} field. */
-        @NativeType("VkImageMemoryBarrier2 const *")
-        public VkImageMemoryBarrier2.@Nullable Buffer pImageMemoryBarriers() { return VkDependencyInfo.npImageMemoryBarriers(address()); }
+        public @NativeType("VkImageMemoryBarrier2 const *") VkImageMemoryBarrier2.@Nullable Buffer pImageMemoryBarriers() { return VkDependencyInfo.npImageMemoryBarriers(address()); }
 
         /** Sets the specified value to the {@code sType} field. */
         public VkDependencyInfo.Buffer sType(@NativeType("VkStructureType") int value) { VkDependencyInfo.nsType(address(), value); return this; }

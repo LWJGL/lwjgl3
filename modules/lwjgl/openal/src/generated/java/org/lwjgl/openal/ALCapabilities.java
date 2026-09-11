@@ -5,18 +5,20 @@
  */
 package org.lwjgl.openal;
 
-import org.lwjgl.system.*;
-import java.util.Set;
-import org.lwjgl.*;
+import java.lang.foreign.*;
+import java.util.*;
 import java.util.function.IntFunction;
 
-import static org.lwjgl.system.APIUtil.*;
+import org.lwjgl.*;
+import org.lwjgl.system.*;
+
 import static org.lwjgl.system.Checks.*;
+import static org.lwjgl.system.MemoryUtil.*;
 
 public final class ALCapabilities {
 
     // AL10
-    public final long
+    public final MemorySegment
         alGetError,
         alGetErrorDirect,
         alEnable,
@@ -128,7 +130,7 @@ public final class ALCapabilities {
         alIsExtensionPresentDirect;
 
     // AL11
-    public final long
+    public final MemorySegment
         alListener3i,
         alListener3iDirect,
         alGetListener3i,
@@ -167,7 +169,7 @@ public final class ALCapabilities {
         alSpeedOfSoundDirect;
 
     // EXT_debug
-    public final long
+    public final MemorySegment
         alDebugMessageCallbackEXT,
         alDebugMessageCallbackDirectEXT,
         alDebugMessageInsertEXT,
@@ -190,7 +192,7 @@ public final class ALCapabilities {
         alGetPointervDirectEXT;
 
     // EXT_EFX
-    public final long
+    public final MemorySegment
         alGenEffects,
         alGenEffectsDirect,
         alDeleteEffects,
@@ -259,24 +261,24 @@ public final class ALCapabilities {
         alGetAuxiliaryEffectSlotfvDirect;
 
     // EXT_STATIC_BUFFER
-    public final long
+    public final MemorySegment
         alBufferDataStatic,
         alBufferDataStaticDirect;
 
     // SOFT_buffer_samples
-    public final long
+    public final MemorySegment
         alBufferSamplesSOFT,
         alBufferSubSamplesSOFT,
         alGetBufferSamplesSOFT,
         alIsBufferFormatSupportedSOFT;
 
     // SOFT_buffer_sub_data
-    public final long
+    public final MemorySegment
         alBufferSubDataSOFT,
         alBufferSubDataDirectSOFT;
 
     // SOFT_callback_buffer
-    public final long
+    public final MemorySegment
         alBufferCallbackSOFT,
         alBufferCallbackDirectSOFT,
         alGetBufferPtrSOFT,
@@ -287,14 +289,14 @@ public final class ALCapabilities {
         alGetBufferPtrvDirectSOFT;
 
     // SOFT_deferred_updates
-    public final long
+    public final MemorySegment
         alDeferUpdatesSOFT,
         alDeferUpdatesDirectSOFT,
         alProcessUpdatesSOFT,
         alProcessUpdatesDirectSOFT;
 
     // SOFT_events
-    public final long
+    public final MemorySegment
         alEventControlSOFT,
         alEventControlDirectSOFT,
         alEventCallbackSOFT,
@@ -305,7 +307,7 @@ public final class ALCapabilities {
         alGetPointervDirectSOFT;
 
     // SOFT_source_latency
-    public final long
+    public final MemorySegment
         alSourcedSOFT,
         alSourcedDirectSOFT,
         alSource3dSOFT,
@@ -332,12 +334,12 @@ public final class ALCapabilities {
         alGetSourcei64vDirectSOFT;
 
     // SOFT_source_resampler
-    public final long
+    public final MemorySegment
         alGetStringiSOFT,
         alGetStringiDirectSOFT;
 
     // SOFT_source_start_delay
-    public final long
+    public final MemorySegment
         alSourcePlayAtTimeSOFT,
         alSourcePlayAtTimeDirectSOFT,
         alSourcePlayAtTimevSOFT,
@@ -446,7 +448,7 @@ public final class ALCapabilities {
     final PointerBuffer addresses;
 
     ALCapabilities(FunctionProvider provider, Set<String> ext, IntFunction<PointerBuffer> bufferFactory) {
-        PointerBuffer caps = bufferFactory.apply(289);
+        var caps = bufferFactory.apply(289);
 
         OpenAL10 = check_AL10(provider, caps, ext);
         OpenAL11 = check_AL11(provider, caps, ext);
@@ -498,297 +500,302 @@ public final class ALCapabilities {
         AL_SOFT_UHJ_ex = ext.contains("AL_SOFT_UHJ_ex");
         AL_SOFTX_hold_on_disconnect = ext.contains("AL_SOFTX_hold_on_disconnect");
 
-        alGetError = caps.get(0);
-        alGetErrorDirect = caps.get(1);
-        alEnable = caps.get(2);
-        alEnableDirect = caps.get(3);
-        alDisable = caps.get(4);
-        alDisableDirect = caps.get(5);
-        alIsEnabled = caps.get(6);
-        alIsEnabledDirect = caps.get(7);
-        alGetBoolean = caps.get(8);
-        alGetBooleanDirect = caps.get(9);
-        alGetInteger = caps.get(10);
-        alGetIntegerDirect = caps.get(11);
-        alGetFloat = caps.get(12);
-        alGetFloatDirect = caps.get(13);
-        alGetDouble = caps.get(14);
-        alGetDoubleDirect = caps.get(15);
-        alGetBooleanv = caps.get(16);
-        alGetBooleanvDirect = caps.get(17);
-        alGetIntegerv = caps.get(18);
-        alGetIntegervDirect = caps.get(19);
-        alGetFloatv = caps.get(20);
-        alGetFloatvDirect = caps.get(21);
-        alGetDoublev = caps.get(22);
-        alGetDoublevDirect = caps.get(23);
-        alGetString = caps.get(24);
-        alGetStringDirect = caps.get(25);
-        alDistanceModel = caps.get(26);
-        alDistanceModelDirect = caps.get(27);
-        alDopplerFactor = caps.get(28);
-        alDopplerFactorDirect = caps.get(29);
-        alDopplerVelocity = caps.get(30);
-        alListenerf = caps.get(31);
-        alListenerfDirect = caps.get(32);
-        alListeneri = caps.get(33);
-        alListeneriDirect = caps.get(34);
-        alListener3f = caps.get(35);
-        alListener3fDirect = caps.get(36);
-        alListenerfv = caps.get(37);
-        alListenerfvDirect = caps.get(38);
-        alGetListenerf = caps.get(39);
-        alGetListenerfDirect = caps.get(40);
-        alGetListeneri = caps.get(41);
-        alGetListeneriDirect = caps.get(42);
-        alGetListener3f = caps.get(43);
-        alGetListener3fDirect = caps.get(44);
-        alGetListenerfv = caps.get(45);
-        alGetListenerfvDirect = caps.get(46);
-        alGenSources = caps.get(47);
-        alGenSourcesDirect = caps.get(48);
-        alDeleteSources = caps.get(49);
-        alDeleteSourcesDirect = caps.get(50);
-        alIsSource = caps.get(51);
-        alIsSourceDirect = caps.get(52);
-        alSourcef = caps.get(53);
-        alSourcefDirect = caps.get(54);
-        alSource3f = caps.get(55);
-        alSource3fDirect = caps.get(56);
-        alSourcefv = caps.get(57);
-        alSourcefvDirect = caps.get(58);
-        alSourcei = caps.get(59);
-        alSourceiDirect = caps.get(60);
-        alGetSourcef = caps.get(61);
-        alGetSourcefDirect = caps.get(62);
-        alGetSource3f = caps.get(63);
-        alGetSource3fDirect = caps.get(64);
-        alGetSourcefv = caps.get(65);
-        alGetSourcefvDirect = caps.get(66);
-        alGetSourcei = caps.get(67);
-        alGetSourceiDirect = caps.get(68);
-        alGetSourceiv = caps.get(69);
-        alGetSourceivDirect = caps.get(70);
-        alSourceQueueBuffers = caps.get(71);
-        alSourceQueueBuffersDirect = caps.get(72);
-        alSourceUnqueueBuffers = caps.get(73);
-        alSourceUnqueueBuffersDirect = caps.get(74);
-        alSourcePlay = caps.get(75);
-        alSourcePlayDirect = caps.get(76);
-        alSourcePause = caps.get(77);
-        alSourcePauseDirect = caps.get(78);
-        alSourceStop = caps.get(79);
-        alSourceStopDirect = caps.get(80);
-        alSourceRewind = caps.get(81);
-        alSourceRewindDirect = caps.get(82);
-        alSourcePlayv = caps.get(83);
-        alSourcePlayvDirect = caps.get(84);
-        alSourcePausev = caps.get(85);
-        alSourcePausevDirect = caps.get(86);
-        alSourceStopv = caps.get(87);
-        alSourceStopvDirect = caps.get(88);
-        alSourceRewindv = caps.get(89);
-        alSourceRewindvDirect = caps.get(90);
-        alGenBuffers = caps.get(91);
-        alGenBuffersDirect = caps.get(92);
-        alDeleteBuffers = caps.get(93);
-        alDeleteBuffersDirect = caps.get(94);
-        alIsBuffer = caps.get(95);
-        alIsBufferDirect = caps.get(96);
-        alGetBufferf = caps.get(97);
-        alGetBufferfDirect = caps.get(98);
-        alGetBufferi = caps.get(99);
-        alGetBufferiDirect = caps.get(100);
-        alBufferData = caps.get(101);
-        alBufferDataDirect = caps.get(102);
-        alGetEnumValue = caps.get(103);
-        alGetEnumValueDirect = caps.get(104);
-        alGetProcAddress = caps.get(105);
-        alGetProcAddressDirect = caps.get(106);
-        alIsExtensionPresent = caps.get(107);
-        alIsExtensionPresentDirect = caps.get(108);
-        alListener3i = caps.get(109);
-        alListener3iDirect = caps.get(110);
-        alGetListener3i = caps.get(111);
-        alGetListener3iDirect = caps.get(112);
-        alGetListeneriv = caps.get(113);
-        alGetListenerivDirect = caps.get(114);
-        alSource3i = caps.get(115);
-        alSource3iDirect = caps.get(116);
-        alGetSource3i = caps.get(117);
-        alGetSource3iDirect = caps.get(118);
-        alListeneriv = caps.get(119);
-        alListenerivDirect = caps.get(120);
-        alSourceiv = caps.get(121);
-        alSourceivDirect = caps.get(122);
-        alBufferf = caps.get(123);
-        alBufferfDirect = caps.get(124);
-        alBuffer3f = caps.get(125);
-        alBuffer3fDirect = caps.get(126);
-        alBufferfv = caps.get(127);
-        alBufferfvDirect = caps.get(128);
-        alBufferi = caps.get(129);
-        alBufferiDirect = caps.get(130);
-        alBuffer3i = caps.get(131);
-        alBuffer3iDirect = caps.get(132);
-        alBufferiv = caps.get(133);
-        alBufferivDirect = caps.get(134);
-        alGetBuffer3i = caps.get(135);
-        alGetBuffer3iDirect = caps.get(136);
-        alGetBufferiv = caps.get(137);
-        alGetBufferivDirect = caps.get(138);
-        alGetBuffer3f = caps.get(139);
-        alGetBuffer3fDirect = caps.get(140);
-        alGetBufferfv = caps.get(141);
-        alGetBufferfvDirect = caps.get(142);
-        alSpeedOfSound = caps.get(143);
-        alSpeedOfSoundDirect = caps.get(144);
-        alDebugMessageCallbackEXT = caps.get(145);
-        alDebugMessageCallbackDirectEXT = caps.get(146);
-        alDebugMessageInsertEXT = caps.get(147);
-        alDebugMessageInsertDirectEXT = caps.get(148);
-        alDebugMessageControlEXT = caps.get(149);
-        alDebugMessageControlDirectEXT = caps.get(150);
-        alPushDebugGroupEXT = caps.get(151);
-        alPushDebugGroupDirectEXT = caps.get(152);
-        alPopDebugGroupEXT = caps.get(153);
-        alPopDebugGroupDirectEXT = caps.get(154);
-        alGetDebugMessageLogEXT = caps.get(155);
-        alGetDebugMessageLogDirectEXT = caps.get(156);
-        alObjectLabelEXT = caps.get(157);
-        alObjectLabelDirectEXT = caps.get(158);
-        alGetObjectLabelEXT = caps.get(159);
-        alGetObjectLabelDirectEXT = caps.get(160);
-        alGetPointerEXT = caps.get(161);
-        alGetPointerDirectEXT = caps.get(162);
-        alGetPointervEXT = caps.get(163);
-        alGetPointervDirectEXT = caps.get(164);
-        alGenEffects = caps.get(165);
-        alGenEffectsDirect = caps.get(166);
-        alDeleteEffects = caps.get(167);
-        alDeleteEffectsDirect = caps.get(168);
-        alIsEffect = caps.get(169);
-        alIsEffectDirect = caps.get(170);
-        alEffecti = caps.get(171);
-        alEffectiDirect = caps.get(172);
-        alEffectiv = caps.get(173);
-        alEffectivDirect = caps.get(174);
-        alEffectf = caps.get(175);
-        alEffectfDirect = caps.get(176);
-        alEffectfv = caps.get(177);
-        alEffectfvDirect = caps.get(178);
-        alGetEffecti = caps.get(179);
-        alGetEffectiDirect = caps.get(180);
-        alGetEffectiv = caps.get(181);
-        alGetEffectivDirect = caps.get(182);
-        alGetEffectf = caps.get(183);
-        alGetEffectfDirect = caps.get(184);
-        alGetEffectfv = caps.get(185);
-        alGetEffectfvDirect = caps.get(186);
-        alGenFilters = caps.get(187);
-        alGenFiltersDirect = caps.get(188);
-        alDeleteFilters = caps.get(189);
-        alDeleteFiltersDirect = caps.get(190);
-        alIsFilter = caps.get(191);
-        alIsFilterDirect = caps.get(192);
-        alFilteri = caps.get(193);
-        alFilteriDirect = caps.get(194);
-        alFilteriv = caps.get(195);
-        alFilterivDirect = caps.get(196);
-        alFilterf = caps.get(197);
-        alFilterfDirect = caps.get(198);
-        alFilterfv = caps.get(199);
-        alFilterfvDirect = caps.get(200);
-        alGetFilteri = caps.get(201);
-        alGetFilteriDirect = caps.get(202);
-        alGetFilteriv = caps.get(203);
-        alGetFilterivDirect = caps.get(204);
-        alGetFilterf = caps.get(205);
-        alGetFilterfDirect = caps.get(206);
-        alGetFilterfv = caps.get(207);
-        alGetFilterfvDirect = caps.get(208);
-        alGenAuxiliaryEffectSlots = caps.get(209);
-        alGenAuxiliaryEffectSlotsDirect = caps.get(210);
-        alDeleteAuxiliaryEffectSlots = caps.get(211);
-        alDeleteAuxiliaryEffectSlotsDirect = caps.get(212);
-        alIsAuxiliaryEffectSlot = caps.get(213);
-        alIsAuxiliaryEffectSlotDirect = caps.get(214);
-        alAuxiliaryEffectSloti = caps.get(215);
-        alAuxiliaryEffectSlotiDirect = caps.get(216);
-        alAuxiliaryEffectSlotiv = caps.get(217);
-        alAuxiliaryEffectSlotivDirect = caps.get(218);
-        alAuxiliaryEffectSlotf = caps.get(219);
-        alAuxiliaryEffectSlotfDirect = caps.get(220);
-        alAuxiliaryEffectSlotfv = caps.get(221);
-        alAuxiliaryEffectSlotfvDirect = caps.get(222);
-        alGetAuxiliaryEffectSloti = caps.get(223);
-        alGetAuxiliaryEffectSlotiDirect = caps.get(224);
-        alGetAuxiliaryEffectSlotiv = caps.get(225);
-        alGetAuxiliaryEffectSlotivDirect = caps.get(226);
-        alGetAuxiliaryEffectSlotf = caps.get(227);
-        alGetAuxiliaryEffectSlotfDirect = caps.get(228);
-        alGetAuxiliaryEffectSlotfv = caps.get(229);
-        alGetAuxiliaryEffectSlotfvDirect = caps.get(230);
-        alBufferDataStatic = caps.get(231);
-        alBufferDataStaticDirect = caps.get(232);
-        alBufferSamplesSOFT = caps.get(233);
-        alBufferSubSamplesSOFT = caps.get(234);
-        alGetBufferSamplesSOFT = caps.get(235);
-        alIsBufferFormatSupportedSOFT = caps.get(236);
-        alBufferSubDataSOFT = caps.get(237);
-        alBufferSubDataDirectSOFT = caps.get(238);
-        alBufferCallbackSOFT = caps.get(239);
-        alBufferCallbackDirectSOFT = caps.get(240);
-        alGetBufferPtrSOFT = caps.get(241);
-        alGetBufferPtrDirectSOFT = caps.get(242);
-        alGetBuffer3PtrSOFT = caps.get(243);
-        alGetBuffer3PtrDirectSOFT = caps.get(244);
-        alGetBufferPtrvSOFT = caps.get(245);
-        alGetBufferPtrvDirectSOFT = caps.get(246);
-        alDeferUpdatesSOFT = caps.get(247);
-        alDeferUpdatesDirectSOFT = caps.get(248);
-        alProcessUpdatesSOFT = caps.get(249);
-        alProcessUpdatesDirectSOFT = caps.get(250);
-        alEventControlSOFT = caps.get(251);
-        alEventControlDirectSOFT = caps.get(252);
-        alEventCallbackSOFT = caps.get(253);
-        alEventCallbackDirectSOFT = caps.get(254);
-        alGetPointerSOFT = caps.get(255);
-        alGetPointerDirectSOFT = caps.get(256);
-        alGetPointervSOFT = caps.get(257);
-        alGetPointervDirectSOFT = caps.get(258);
-        alSourcedSOFT = caps.get(259);
-        alSourcedDirectSOFT = caps.get(260);
-        alSource3dSOFT = caps.get(261);
-        alSource3dDirectSOFT = caps.get(262);
-        alSourcedvSOFT = caps.get(263);
-        alSourcedvDirectSOFT = caps.get(264);
-        alGetSourcedSOFT = caps.get(265);
-        alGetSourcedDirectSOFT = caps.get(266);
-        alGetSource3dSOFT = caps.get(267);
-        alGetSource3dDirectSOFT = caps.get(268);
-        alGetSourcedvSOFT = caps.get(269);
-        alGetSourcedvDirectSOFT = caps.get(270);
-        alSourcei64SOFT = caps.get(271);
-        alSourcei64DirectSOFT = caps.get(272);
-        alSource3i64SOFT = caps.get(273);
-        alSource3i64DirectSOFT = caps.get(274);
-        alSourcei64vSOFT = caps.get(275);
-        alSourcei64vDirectSOFT = caps.get(276);
-        alGetSourcei64SOFT = caps.get(277);
-        alGetSourcei64DirectSOFT = caps.get(278);
-        alGetSource3i64SOFT = caps.get(279);
-        alGetSource3i64DirectSOFT = caps.get(280);
-        alGetSourcei64vSOFT = caps.get(281);
-        alGetSourcei64vDirectSOFT = caps.get(282);
-        alGetStringiSOFT = caps.get(283);
-        alGetStringiDirectSOFT = caps.get(284);
-        alSourcePlayAtTimeSOFT = caps.get(285);
-        alSourcePlayAtTimeDirectSOFT = caps.get(286);
-        alSourcePlayAtTimevSOFT = caps.get(287);
-        alSourcePlayAtTimevDirectSOFT = caps.get(288);
+        alGetError = get(caps, 0);
+        alGetErrorDirect = get(caps, 1);
+        alEnable = get(caps, 2);
+        alEnableDirect = get(caps, 3);
+        alDisable = get(caps, 4);
+        alDisableDirect = get(caps, 5);
+        alIsEnabled = get(caps, 6);
+        alIsEnabledDirect = get(caps, 7);
+        alGetBoolean = get(caps, 8);
+        alGetBooleanDirect = get(caps, 9);
+        alGetInteger = get(caps, 10);
+        alGetIntegerDirect = get(caps, 11);
+        alGetFloat = get(caps, 12);
+        alGetFloatDirect = get(caps, 13);
+        alGetDouble = get(caps, 14);
+        alGetDoubleDirect = get(caps, 15);
+        alGetBooleanv = get(caps, 16);
+        alGetBooleanvDirect = get(caps, 17);
+        alGetIntegerv = get(caps, 18);
+        alGetIntegervDirect = get(caps, 19);
+        alGetFloatv = get(caps, 20);
+        alGetFloatvDirect = get(caps, 21);
+        alGetDoublev = get(caps, 22);
+        alGetDoublevDirect = get(caps, 23);
+        alGetString = get(caps, 24);
+        alGetStringDirect = get(caps, 25);
+        alDistanceModel = get(caps, 26);
+        alDistanceModelDirect = get(caps, 27);
+        alDopplerFactor = get(caps, 28);
+        alDopplerFactorDirect = get(caps, 29);
+        alDopplerVelocity = get(caps, 30);
+        alListenerf = get(caps, 31);
+        alListenerfDirect = get(caps, 32);
+        alListeneri = get(caps, 33);
+        alListeneriDirect = get(caps, 34);
+        alListener3f = get(caps, 35);
+        alListener3fDirect = get(caps, 36);
+        alListenerfv = get(caps, 37);
+        alListenerfvDirect = get(caps, 38);
+        alGetListenerf = get(caps, 39);
+        alGetListenerfDirect = get(caps, 40);
+        alGetListeneri = get(caps, 41);
+        alGetListeneriDirect = get(caps, 42);
+        alGetListener3f = get(caps, 43);
+        alGetListener3fDirect = get(caps, 44);
+        alGetListenerfv = get(caps, 45);
+        alGetListenerfvDirect = get(caps, 46);
+        alGenSources = get(caps, 47);
+        alGenSourcesDirect = get(caps, 48);
+        alDeleteSources = get(caps, 49);
+        alDeleteSourcesDirect = get(caps, 50);
+        alIsSource = get(caps, 51);
+        alIsSourceDirect = get(caps, 52);
+        alSourcef = get(caps, 53);
+        alSourcefDirect = get(caps, 54);
+        alSource3f = get(caps, 55);
+        alSource3fDirect = get(caps, 56);
+        alSourcefv = get(caps, 57);
+        alSourcefvDirect = get(caps, 58);
+        alSourcei = get(caps, 59);
+        alSourceiDirect = get(caps, 60);
+        alGetSourcef = get(caps, 61);
+        alGetSourcefDirect = get(caps, 62);
+        alGetSource3f = get(caps, 63);
+        alGetSource3fDirect = get(caps, 64);
+        alGetSourcefv = get(caps, 65);
+        alGetSourcefvDirect = get(caps, 66);
+        alGetSourcei = get(caps, 67);
+        alGetSourceiDirect = get(caps, 68);
+        alGetSourceiv = get(caps, 69);
+        alGetSourceivDirect = get(caps, 70);
+        alSourceQueueBuffers = get(caps, 71);
+        alSourceQueueBuffersDirect = get(caps, 72);
+        alSourceUnqueueBuffers = get(caps, 73);
+        alSourceUnqueueBuffersDirect = get(caps, 74);
+        alSourcePlay = get(caps, 75);
+        alSourcePlayDirect = get(caps, 76);
+        alSourcePause = get(caps, 77);
+        alSourcePauseDirect = get(caps, 78);
+        alSourceStop = get(caps, 79);
+        alSourceStopDirect = get(caps, 80);
+        alSourceRewind = get(caps, 81);
+        alSourceRewindDirect = get(caps, 82);
+        alSourcePlayv = get(caps, 83);
+        alSourcePlayvDirect = get(caps, 84);
+        alSourcePausev = get(caps, 85);
+        alSourcePausevDirect = get(caps, 86);
+        alSourceStopv = get(caps, 87);
+        alSourceStopvDirect = get(caps, 88);
+        alSourceRewindv = get(caps, 89);
+        alSourceRewindvDirect = get(caps, 90);
+        alGenBuffers = get(caps, 91);
+        alGenBuffersDirect = get(caps, 92);
+        alDeleteBuffers = get(caps, 93);
+        alDeleteBuffersDirect = get(caps, 94);
+        alIsBuffer = get(caps, 95);
+        alIsBufferDirect = get(caps, 96);
+        alGetBufferf = get(caps, 97);
+        alGetBufferfDirect = get(caps, 98);
+        alGetBufferi = get(caps, 99);
+        alGetBufferiDirect = get(caps, 100);
+        alBufferData = get(caps, 101);
+        alBufferDataDirect = get(caps, 102);
+        alGetEnumValue = get(caps, 103);
+        alGetEnumValueDirect = get(caps, 104);
+        alGetProcAddress = get(caps, 105);
+        alGetProcAddressDirect = get(caps, 106);
+        alIsExtensionPresent = get(caps, 107);
+        alIsExtensionPresentDirect = get(caps, 108);
+        alListener3i = get(caps, 109);
+        alListener3iDirect = get(caps, 110);
+        alGetListener3i = get(caps, 111);
+        alGetListener3iDirect = get(caps, 112);
+        alGetListeneriv = get(caps, 113);
+        alGetListenerivDirect = get(caps, 114);
+        alSource3i = get(caps, 115);
+        alSource3iDirect = get(caps, 116);
+        alGetSource3i = get(caps, 117);
+        alGetSource3iDirect = get(caps, 118);
+        alListeneriv = get(caps, 119);
+        alListenerivDirect = get(caps, 120);
+        alSourceiv = get(caps, 121);
+        alSourceivDirect = get(caps, 122);
+        alBufferf = get(caps, 123);
+        alBufferfDirect = get(caps, 124);
+        alBuffer3f = get(caps, 125);
+        alBuffer3fDirect = get(caps, 126);
+        alBufferfv = get(caps, 127);
+        alBufferfvDirect = get(caps, 128);
+        alBufferi = get(caps, 129);
+        alBufferiDirect = get(caps, 130);
+        alBuffer3i = get(caps, 131);
+        alBuffer3iDirect = get(caps, 132);
+        alBufferiv = get(caps, 133);
+        alBufferivDirect = get(caps, 134);
+        alGetBuffer3i = get(caps, 135);
+        alGetBuffer3iDirect = get(caps, 136);
+        alGetBufferiv = get(caps, 137);
+        alGetBufferivDirect = get(caps, 138);
+        alGetBuffer3f = get(caps, 139);
+        alGetBuffer3fDirect = get(caps, 140);
+        alGetBufferfv = get(caps, 141);
+        alGetBufferfvDirect = get(caps, 142);
+        alSpeedOfSound = get(caps, 143);
+        alSpeedOfSoundDirect = get(caps, 144);
+        alDebugMessageCallbackEXT = get(caps, 145);
+        alDebugMessageCallbackDirectEXT = get(caps, 146);
+        alDebugMessageInsertEXT = get(caps, 147);
+        alDebugMessageInsertDirectEXT = get(caps, 148);
+        alDebugMessageControlEXT = get(caps, 149);
+        alDebugMessageControlDirectEXT = get(caps, 150);
+        alPushDebugGroupEXT = get(caps, 151);
+        alPushDebugGroupDirectEXT = get(caps, 152);
+        alPopDebugGroupEXT = get(caps, 153);
+        alPopDebugGroupDirectEXT = get(caps, 154);
+        alGetDebugMessageLogEXT = get(caps, 155);
+        alGetDebugMessageLogDirectEXT = get(caps, 156);
+        alObjectLabelEXT = get(caps, 157);
+        alObjectLabelDirectEXT = get(caps, 158);
+        alGetObjectLabelEXT = get(caps, 159);
+        alGetObjectLabelDirectEXT = get(caps, 160);
+        alGetPointerEXT = get(caps, 161);
+        alGetPointerDirectEXT = get(caps, 162);
+        alGetPointervEXT = get(caps, 163);
+        alGetPointervDirectEXT = get(caps, 164);
+        alGenEffects = get(caps, 165);
+        alGenEffectsDirect = get(caps, 166);
+        alDeleteEffects = get(caps, 167);
+        alDeleteEffectsDirect = get(caps, 168);
+        alIsEffect = get(caps, 169);
+        alIsEffectDirect = get(caps, 170);
+        alEffecti = get(caps, 171);
+        alEffectiDirect = get(caps, 172);
+        alEffectiv = get(caps, 173);
+        alEffectivDirect = get(caps, 174);
+        alEffectf = get(caps, 175);
+        alEffectfDirect = get(caps, 176);
+        alEffectfv = get(caps, 177);
+        alEffectfvDirect = get(caps, 178);
+        alGetEffecti = get(caps, 179);
+        alGetEffectiDirect = get(caps, 180);
+        alGetEffectiv = get(caps, 181);
+        alGetEffectivDirect = get(caps, 182);
+        alGetEffectf = get(caps, 183);
+        alGetEffectfDirect = get(caps, 184);
+        alGetEffectfv = get(caps, 185);
+        alGetEffectfvDirect = get(caps, 186);
+        alGenFilters = get(caps, 187);
+        alGenFiltersDirect = get(caps, 188);
+        alDeleteFilters = get(caps, 189);
+        alDeleteFiltersDirect = get(caps, 190);
+        alIsFilter = get(caps, 191);
+        alIsFilterDirect = get(caps, 192);
+        alFilteri = get(caps, 193);
+        alFilteriDirect = get(caps, 194);
+        alFilteriv = get(caps, 195);
+        alFilterivDirect = get(caps, 196);
+        alFilterf = get(caps, 197);
+        alFilterfDirect = get(caps, 198);
+        alFilterfv = get(caps, 199);
+        alFilterfvDirect = get(caps, 200);
+        alGetFilteri = get(caps, 201);
+        alGetFilteriDirect = get(caps, 202);
+        alGetFilteriv = get(caps, 203);
+        alGetFilterivDirect = get(caps, 204);
+        alGetFilterf = get(caps, 205);
+        alGetFilterfDirect = get(caps, 206);
+        alGetFilterfv = get(caps, 207);
+        alGetFilterfvDirect = get(caps, 208);
+        alGenAuxiliaryEffectSlots = get(caps, 209);
+        alGenAuxiliaryEffectSlotsDirect = get(caps, 210);
+        alDeleteAuxiliaryEffectSlots = get(caps, 211);
+        alDeleteAuxiliaryEffectSlotsDirect = get(caps, 212);
+        alIsAuxiliaryEffectSlot = get(caps, 213);
+        alIsAuxiliaryEffectSlotDirect = get(caps, 214);
+        alAuxiliaryEffectSloti = get(caps, 215);
+        alAuxiliaryEffectSlotiDirect = get(caps, 216);
+        alAuxiliaryEffectSlotiv = get(caps, 217);
+        alAuxiliaryEffectSlotivDirect = get(caps, 218);
+        alAuxiliaryEffectSlotf = get(caps, 219);
+        alAuxiliaryEffectSlotfDirect = get(caps, 220);
+        alAuxiliaryEffectSlotfv = get(caps, 221);
+        alAuxiliaryEffectSlotfvDirect = get(caps, 222);
+        alGetAuxiliaryEffectSloti = get(caps, 223);
+        alGetAuxiliaryEffectSlotiDirect = get(caps, 224);
+        alGetAuxiliaryEffectSlotiv = get(caps, 225);
+        alGetAuxiliaryEffectSlotivDirect = get(caps, 226);
+        alGetAuxiliaryEffectSlotf = get(caps, 227);
+        alGetAuxiliaryEffectSlotfDirect = get(caps, 228);
+        alGetAuxiliaryEffectSlotfv = get(caps, 229);
+        alGetAuxiliaryEffectSlotfvDirect = get(caps, 230);
+        alBufferDataStatic = get(caps, 231);
+        alBufferDataStaticDirect = get(caps, 232);
+        alBufferSamplesSOFT = get(caps, 233);
+        alBufferSubSamplesSOFT = get(caps, 234);
+        alGetBufferSamplesSOFT = get(caps, 235);
+        alIsBufferFormatSupportedSOFT = get(caps, 236);
+        alBufferSubDataSOFT = get(caps, 237);
+        alBufferSubDataDirectSOFT = get(caps, 238);
+        alBufferCallbackSOFT = get(caps, 239);
+        alBufferCallbackDirectSOFT = get(caps, 240);
+        alGetBufferPtrSOFT = get(caps, 241);
+        alGetBufferPtrDirectSOFT = get(caps, 242);
+        alGetBuffer3PtrSOFT = get(caps, 243);
+        alGetBuffer3PtrDirectSOFT = get(caps, 244);
+        alGetBufferPtrvSOFT = get(caps, 245);
+        alGetBufferPtrvDirectSOFT = get(caps, 246);
+        alDeferUpdatesSOFT = get(caps, 247);
+        alDeferUpdatesDirectSOFT = get(caps, 248);
+        alProcessUpdatesSOFT = get(caps, 249);
+        alProcessUpdatesDirectSOFT = get(caps, 250);
+        alEventControlSOFT = get(caps, 251);
+        alEventControlDirectSOFT = get(caps, 252);
+        alEventCallbackSOFT = get(caps, 253);
+        alEventCallbackDirectSOFT = get(caps, 254);
+        alGetPointerSOFT = get(caps, 255);
+        alGetPointerDirectSOFT = get(caps, 256);
+        alGetPointervSOFT = get(caps, 257);
+        alGetPointervDirectSOFT = get(caps, 258);
+        alSourcedSOFT = get(caps, 259);
+        alSourcedDirectSOFT = get(caps, 260);
+        alSource3dSOFT = get(caps, 261);
+        alSource3dDirectSOFT = get(caps, 262);
+        alSourcedvSOFT = get(caps, 263);
+        alSourcedvDirectSOFT = get(caps, 264);
+        alGetSourcedSOFT = get(caps, 265);
+        alGetSourcedDirectSOFT = get(caps, 266);
+        alGetSource3dSOFT = get(caps, 267);
+        alGetSource3dDirectSOFT = get(caps, 268);
+        alGetSourcedvSOFT = get(caps, 269);
+        alGetSourcedvDirectSOFT = get(caps, 270);
+        alSourcei64SOFT = get(caps, 271);
+        alSourcei64DirectSOFT = get(caps, 272);
+        alSource3i64SOFT = get(caps, 273);
+        alSource3i64DirectSOFT = get(caps, 274);
+        alSourcei64vSOFT = get(caps, 275);
+        alSourcei64vDirectSOFT = get(caps, 276);
+        alGetSourcei64SOFT = get(caps, 277);
+        alGetSourcei64DirectSOFT = get(caps, 278);
+        alGetSource3i64SOFT = get(caps, 279);
+        alGetSource3i64DirectSOFT = get(caps, 280);
+        alGetSourcei64vSOFT = get(caps, 281);
+        alGetSourcei64vDirectSOFT = get(caps, 282);
+        alGetStringiSOFT = get(caps, 283);
+        alGetStringiDirectSOFT = get(caps, 284);
+        alSourcePlayAtTimeSOFT = get(caps, 285);
+        alSourcePlayAtTimeDirectSOFT = get(caps, 286);
+        alSourcePlayAtTimevSOFT = get(caps, 287);
+        alSourcePlayAtTimevDirectSOFT = get(caps, 288);
 
         addresses = ThreadLocalUtil.setupAddressBuffer(caps);
+    }
+
+    private static MemorySegment get(PointerBuffer caps, int index) {
+        var address = caps.get(index);
+        return address == NULL ? MemorySegment.NULL : MemorySegment.ofAddress(address);
     }
 
     /** Returns the buffer of OpenAL function pointers. */
@@ -802,24 +809,24 @@ public final class ALCapabilities {
         }
 
         return checkFunctions(provider, caps, new int[] {
-            0, 1, 2, 3, 4, 5, 6, 7, 8, 9, 10, 11, 12, 13, 14, 15, 16, 17, 18, 19, 20, 21, 22, 23, 24, 25, 26, 27, 28, 29, 30, 31, 32, 33, 34, 35, 36, 37, 38, 
-            39, 40, 41, 42, 43, 44, 45, 46, 47, 48, 49, 50, 51, 52, 53, 54, 55, 56, 57, 58, 59, 60, 61, 62, 63, 64, 65, 66, 67, 68, 69, 70, 71, 72, 73, 74, 75, 
+            0, 1, 2, 3, 4, 5, 6, 7, 8, 9, 10, 11, 12, 13, 14, 15, 16, 17, 18, 19, 20, 21, 22, 23, 24, 25, 26, 27, 28, 29, 30, 31, 32, 33, 34, 35, 36, 37, 38,
+            39, 40, 41, 42, 43, 44, 45, 46, 47, 48, 49, 50, 51, 52, 53, 54, 55, 56, 57, 58, 59, 60, 61, 62, 63, 64, 65, 66, 67, 68, 69, 70, 71, 72, 73, 74, 75,
             76, 77, 78, 79, 80, 81, 82, 83, 84, 85, 86, 87, 88, 89, 90, 91, 92, 93, 94, 95, 96, 97, 98, 99, 100, 101, 102, 103, 104, 105, 106, 107, 108
         },
-            "alGetError", "alGetErrorDirect", "alEnable", "alEnableDirect", "alDisable", "alDisableDirect", "alIsEnabled", "alIsEnabledDirect", "alGetBoolean", 
-            "alGetBooleanDirect", "alGetInteger", "alGetIntegerDirect", "alGetFloat", "alGetFloatDirect", "alGetDouble", "alGetDoubleDirect", "alGetBooleanv", 
-            "alGetBooleanvDirect", "alGetIntegerv", "alGetIntegervDirect", "alGetFloatv", "alGetFloatvDirect", "alGetDoublev", "alGetDoublevDirect", 
-            "alGetString", "alGetStringDirect", "alDistanceModel", "alDistanceModelDirect", "alDopplerFactor", "alDopplerFactorDirect", "alDopplerVelocity", 
-            "alListenerf", "alListenerfDirect", "alListeneri", "alListeneriDirect", "alListener3f", "alListener3fDirect", "alListenerfv", "alListenerfvDirect", 
-            "alGetListenerf", "alGetListenerfDirect", "alGetListeneri", "alGetListeneriDirect", "alGetListener3f", "alGetListener3fDirect", "alGetListenerfv", 
-            "alGetListenerfvDirect", "alGenSources", "alGenSourcesDirect", "alDeleteSources", "alDeleteSourcesDirect", "alIsSource", "alIsSourceDirect", 
-            "alSourcef", "alSourcefDirect", "alSource3f", "alSource3fDirect", "alSourcefv", "alSourcefvDirect", "alSourcei", "alSourceiDirect", "alGetSourcef", 
-            "alGetSourcefDirect", "alGetSource3f", "alGetSource3fDirect", "alGetSourcefv", "alGetSourcefvDirect", "alGetSourcei", "alGetSourceiDirect", 
-            "alGetSourceiv", "alGetSourceivDirect", "alSourceQueueBuffers", "alSourceQueueBuffersDirect", "alSourceUnqueueBuffers", 
-            "alSourceUnqueueBuffersDirect", "alSourcePlay", "alSourcePlayDirect", "alSourcePause", "alSourcePauseDirect", "alSourceStop", "alSourceStopDirect", 
-            "alSourceRewind", "alSourceRewindDirect", "alSourcePlayv", "alSourcePlayvDirect", "alSourcePausev", "alSourcePausevDirect", "alSourceStopv", 
-            "alSourceStopvDirect", "alSourceRewindv", "alSourceRewindvDirect", "alGenBuffers", "alGenBuffersDirect", "alDeleteBuffers", "alDeleteBuffersDirect", 
-            "alIsBuffer", "alIsBufferDirect", "alGetBufferf", "alGetBufferfDirect", "alGetBufferi", "alGetBufferiDirect", "alBufferData", "alBufferDataDirect", 
+            "alGetError", "alGetErrorDirect", "alEnable", "alEnableDirect", "alDisable", "alDisableDirect", "alIsEnabled", "alIsEnabledDirect", "alGetBoolean",
+            "alGetBooleanDirect", "alGetInteger", "alGetIntegerDirect", "alGetFloat", "alGetFloatDirect", "alGetDouble", "alGetDoubleDirect", "alGetBooleanv",
+            "alGetBooleanvDirect", "alGetIntegerv", "alGetIntegervDirect", "alGetFloatv", "alGetFloatvDirect", "alGetDoublev", "alGetDoublevDirect",
+            "alGetString", "alGetStringDirect", "alDistanceModel", "alDistanceModelDirect", "alDopplerFactor", "alDopplerFactorDirect", "alDopplerVelocity",
+            "alListenerf", "alListenerfDirect", "alListeneri", "alListeneriDirect", "alListener3f", "alListener3fDirect", "alListenerfv", "alListenerfvDirect",
+            "alGetListenerf", "alGetListenerfDirect", "alGetListeneri", "alGetListeneriDirect", "alGetListener3f", "alGetListener3fDirect", "alGetListenerfv",
+            "alGetListenerfvDirect", "alGenSources", "alGenSourcesDirect", "alDeleteSources", "alDeleteSourcesDirect", "alIsSource", "alIsSourceDirect",
+            "alSourcef", "alSourcefDirect", "alSource3f", "alSource3fDirect", "alSourcefv", "alSourcefvDirect", "alSourcei", "alSourceiDirect", "alGetSourcef",
+            "alGetSourcefDirect", "alGetSource3f", "alGetSource3fDirect", "alGetSourcefv", "alGetSourcefvDirect", "alGetSourcei", "alGetSourceiDirect",
+            "alGetSourceiv", "alGetSourceivDirect", "alSourceQueueBuffers", "alSourceQueueBuffersDirect", "alSourceUnqueueBuffers",
+            "alSourceUnqueueBuffersDirect", "alSourcePlay", "alSourcePlayDirect", "alSourcePause", "alSourcePauseDirect", "alSourceStop", "alSourceStopDirect",
+            "alSourceRewind", "alSourceRewindDirect", "alSourcePlayv", "alSourcePlayvDirect", "alSourcePausev", "alSourcePausevDirect", "alSourceStopv",
+            "alSourceStopvDirect", "alSourceRewindv", "alSourceRewindvDirect", "alGenBuffers", "alGenBuffersDirect", "alDeleteBuffers", "alDeleteBuffersDirect",
+            "alIsBuffer", "alIsBufferDirect", "alGetBufferf", "alGetBufferfDirect", "alGetBufferi", "alGetBufferiDirect", "alBufferData", "alBufferDataDirect",
             "alGetEnumValue", "alGetEnumValueDirect", "alGetProcAddress", "alGetProcAddressDirect", "alIsExtensionPresent", "alIsExtensionPresentDirect"
         ) || reportMissing("AL", "OpenAL10");
     }
@@ -830,13 +837,13 @@ public final class ALCapabilities {
         }
 
         return checkFunctions(provider, caps, new int[] {
-            109, 110, 111, 112, 113, 114, 115, 116, 117, 118, 119, 120, 121, 122, 123, 124, 125, 126, 127, 128, 129, 130, 131, 132, 133, 134, 135, 136, 137, 
+            109, 110, 111, 112, 113, 114, 115, 116, 117, 118, 119, 120, 121, 122, 123, 124, 125, 126, 127, 128, 129, 130, 131, 132, 133, 134, 135, 136, 137,
             138, 139, 140, 141, 142, 143, 144
         },
-            "alListener3i", "alListener3iDirect", "alGetListener3i", "alGetListener3iDirect", "alGetListeneriv", "alGetListenerivDirect", "alSource3i", 
-            "alSource3iDirect", "alGetSource3i", "alGetSource3iDirect", "alListeneriv", "alListenerivDirect", "alSourceiv", "alSourceivDirect", "alBufferf", 
-            "alBufferfDirect", "alBuffer3f", "alBuffer3fDirect", "alBufferfv", "alBufferfvDirect", "alBufferi", "alBufferiDirect", "alBuffer3i", 
-            "alBuffer3iDirect", "alBufferiv", "alBufferivDirect", "alGetBuffer3i", "alGetBuffer3iDirect", "alGetBufferiv", "alGetBufferivDirect", 
+            "alListener3i", "alListener3iDirect", "alGetListener3i", "alGetListener3iDirect", "alGetListeneriv", "alGetListenerivDirect", "alSource3i",
+            "alSource3iDirect", "alGetSource3i", "alGetSource3iDirect", "alListeneriv", "alListenerivDirect", "alSourceiv", "alSourceivDirect", "alBufferf",
+            "alBufferfDirect", "alBuffer3f", "alBuffer3fDirect", "alBufferfv", "alBufferfvDirect", "alBufferi", "alBufferiDirect", "alBuffer3i",
+            "alBuffer3iDirect", "alBufferiv", "alBufferivDirect", "alGetBuffer3i", "alGetBuffer3iDirect", "alGetBufferiv", "alGetBufferivDirect",
             "alGetBuffer3f", "alGetBuffer3fDirect", "alGetBufferfv", "alGetBufferfvDirect", "alSpeedOfSound", "alSpeedOfSoundDirect"
         ) || reportMissing("AL", "OpenAL11");
     }
@@ -849,9 +856,9 @@ public final class ALCapabilities {
         return checkFunctions(provider, caps, new int[] {
             145, 146, 147, 148, 149, 150, 151, 152, 153, 154, 155, 156, 157, 158, 159, 160, 161, 162, 163, 164
         },
-            "alDebugMessageCallbackEXT", "alDebugMessageCallbackDirectEXT", "alDebugMessageInsertEXT", "alDebugMessageInsertDirectEXT", 
-            "alDebugMessageControlEXT", "alDebugMessageControlDirectEXT", "alPushDebugGroupEXT", "alPushDebugGroupDirectEXT", "alPopDebugGroupEXT", 
-            "alPopDebugGroupDirectEXT", "alGetDebugMessageLogEXT", "alGetDebugMessageLogDirectEXT", "alObjectLabelEXT", "alObjectLabelDirectEXT", 
+            "alDebugMessageCallbackEXT", "alDebugMessageCallbackDirectEXT", "alDebugMessageInsertEXT", "alDebugMessageInsertDirectEXT",
+            "alDebugMessageControlEXT", "alDebugMessageControlDirectEXT", "alPushDebugGroupEXT", "alPushDebugGroupDirectEXT", "alPopDebugGroupEXT",
+            "alPopDebugGroupDirectEXT", "alGetDebugMessageLogEXT", "alGetDebugMessageLogDirectEXT", "alObjectLabelEXT", "alObjectLabelDirectEXT",
             "alGetObjectLabelEXT", "alGetObjectLabelDirectEXT", "alGetPointerEXT", "alGetPointerDirectEXT", "alGetPointervEXT", "alGetPointervDirectEXT"
         ) || reportMissing("AL", "AL_EXT_debug");
     }
@@ -862,21 +869,21 @@ public final class ALCapabilities {
         }
 
         return checkFunctions(provider, caps, new int[] {
-            165, 166, 167, 168, 169, 170, 171, 172, 173, 174, 175, 176, 177, 178, 179, 180, 181, 182, 183, 184, 185, 186, 187, 188, 189, 190, 191, 192, 193, 
-            194, 195, 196, 197, 198, 199, 200, 201, 202, 203, 204, 205, 206, 207, 208, 209, 210, 211, 212, 213, 214, 215, 216, 217, 218, 219, 220, 221, 222, 
+            165, 166, 167, 168, 169, 170, 171, 172, 173, 174, 175, 176, 177, 178, 179, 180, 181, 182, 183, 184, 185, 186, 187, 188, 189, 190, 191, 192, 193,
+            194, 195, 196, 197, 198, 199, 200, 201, 202, 203, 204, 205, 206, 207, 208, 209, 210, 211, 212, 213, 214, 215, 216, 217, 218, 219, 220, 221, 222,
             223, 224, 225, 226, 227, 228, 229, 230
         },
-            "alGenEffects", "alGenEffectsDirect", "alDeleteEffects", "alDeleteEffectsDirect", "alIsEffect", "alIsEffectDirect", "alEffecti", "alEffectiDirect", 
-            "alEffectiv", "alEffectivDirect", "alEffectf", "alEffectfDirect", "alEffectfv", "alEffectfvDirect", "alGetEffecti", "alGetEffectiDirect", 
-            "alGetEffectiv", "alGetEffectivDirect", "alGetEffectf", "alGetEffectfDirect", "alGetEffectfv", "alGetEffectfvDirect", "alGenFilters", 
-            "alGenFiltersDirect", "alDeleteFilters", "alDeleteFiltersDirect", "alIsFilter", "alIsFilterDirect", "alFilteri", "alFilteriDirect", "alFilteriv", 
-            "alFilterivDirect", "alFilterf", "alFilterfDirect", "alFilterfv", "alFilterfvDirect", "alGetFilteri", "alGetFilteriDirect", "alGetFilteriv", 
-            "alGetFilterivDirect", "alGetFilterf", "alGetFilterfDirect", "alGetFilterfv", "alGetFilterfvDirect", "alGenAuxiliaryEffectSlots", 
-            "alGenAuxiliaryEffectSlotsDirect", "alDeleteAuxiliaryEffectSlots", "alDeleteAuxiliaryEffectSlotsDirect", "alIsAuxiliaryEffectSlot", 
-            "alIsAuxiliaryEffectSlotDirect", "alAuxiliaryEffectSloti", "alAuxiliaryEffectSlotiDirect", "alAuxiliaryEffectSlotiv", 
-            "alAuxiliaryEffectSlotivDirect", "alAuxiliaryEffectSlotf", "alAuxiliaryEffectSlotfDirect", "alAuxiliaryEffectSlotfv", 
-            "alAuxiliaryEffectSlotfvDirect", "alGetAuxiliaryEffectSloti", "alGetAuxiliaryEffectSlotiDirect", "alGetAuxiliaryEffectSlotiv", 
-            "alGetAuxiliaryEffectSlotivDirect", "alGetAuxiliaryEffectSlotf", "alGetAuxiliaryEffectSlotfDirect", "alGetAuxiliaryEffectSlotfv", 
+            "alGenEffects", "alGenEffectsDirect", "alDeleteEffects", "alDeleteEffectsDirect", "alIsEffect", "alIsEffectDirect", "alEffecti", "alEffectiDirect",
+            "alEffectiv", "alEffectivDirect", "alEffectf", "alEffectfDirect", "alEffectfv", "alEffectfvDirect", "alGetEffecti", "alGetEffectiDirect",
+            "alGetEffectiv", "alGetEffectivDirect", "alGetEffectf", "alGetEffectfDirect", "alGetEffectfv", "alGetEffectfvDirect", "alGenFilters",
+            "alGenFiltersDirect", "alDeleteFilters", "alDeleteFiltersDirect", "alIsFilter", "alIsFilterDirect", "alFilteri", "alFilteriDirect", "alFilteriv",
+            "alFilterivDirect", "alFilterf", "alFilterfDirect", "alFilterfv", "alFilterfvDirect", "alGetFilteri", "alGetFilteriDirect", "alGetFilteriv",
+            "alGetFilterivDirect", "alGetFilterf", "alGetFilterfDirect", "alGetFilterfv", "alGetFilterfvDirect", "alGenAuxiliaryEffectSlots",
+            "alGenAuxiliaryEffectSlotsDirect", "alDeleteAuxiliaryEffectSlots", "alDeleteAuxiliaryEffectSlotsDirect", "alIsAuxiliaryEffectSlot",
+            "alIsAuxiliaryEffectSlotDirect", "alAuxiliaryEffectSloti", "alAuxiliaryEffectSlotiDirect", "alAuxiliaryEffectSlotiv",
+            "alAuxiliaryEffectSlotivDirect", "alAuxiliaryEffectSlotf", "alAuxiliaryEffectSlotfDirect", "alAuxiliaryEffectSlotfv",
+            "alAuxiliaryEffectSlotfvDirect", "alGetAuxiliaryEffectSloti", "alGetAuxiliaryEffectSlotiDirect", "alGetAuxiliaryEffectSlotiv",
+            "alGetAuxiliaryEffectSlotivDirect", "alGetAuxiliaryEffectSlotf", "alGetAuxiliaryEffectSlotfDirect", "alGetAuxiliaryEffectSlotfv",
             "alGetAuxiliaryEffectSlotfvDirect"
         ) || reportMissing("AL", "ALC_EXT_EFX");
     }
@@ -925,7 +932,7 @@ public final class ALCapabilities {
         return checkFunctions(provider, caps, new int[] {
             239, 240, 241, 242, 243, 244, 245, 246
         },
-            "alBufferCallbackSOFT", "alBufferCallbackDirectSOFT", "alGetBufferPtrSOFT", "alGetBufferPtrDirectSOFT", "alGetBuffer3PtrSOFT", 
+            "alBufferCallbackSOFT", "alBufferCallbackDirectSOFT", "alGetBufferPtrSOFT", "alGetBufferPtrDirectSOFT", "alGetBuffer3PtrSOFT",
             "alGetBuffer3PtrDirectSOFT", "alGetBufferPtrvSOFT", "alGetBufferPtrvDirectSOFT"
         ) || reportMissing("AL", "AL_SOFT_callback_buffer");
     }
@@ -950,7 +957,7 @@ public final class ALCapabilities {
         return checkFunctions(provider, caps, new int[] {
             251, 252, 253, 254, 255, 256, 257, 258
         },
-            "alEventControlSOFT", "alEventControlDirectSOFT", "alEventCallbackSOFT", "alEventCallbackDirectSOFT", "alGetPointerSOFT", "alGetPointerDirectSOFT", 
+            "alEventControlSOFT", "alEventControlDirectSOFT", "alEventCallbackSOFT", "alEventCallbackDirectSOFT", "alGetPointerSOFT", "alGetPointerDirectSOFT",
             "alGetPointervSOFT", "alGetPointervDirectSOFT"
         ) || reportMissing("AL", "AL_SOFT_events");
     }
@@ -963,9 +970,9 @@ public final class ALCapabilities {
         return checkFunctions(provider, caps, new int[] {
             259, 260, 261, 262, 263, 264, 265, 266, 267, 268, 269, 270, 271, 272, 273, 274, 275, 276, 277, 278, 279, 280, 281, 282
         },
-            "alSourcedSOFT", "alSourcedDirectSOFT", "alSource3dSOFT", "alSource3dDirectSOFT", "alSourcedvSOFT", "alSourcedvDirectSOFT", "alGetSourcedSOFT", 
-            "alGetSourcedDirectSOFT", "alGetSource3dSOFT", "alGetSource3dDirectSOFT", "alGetSourcedvSOFT", "alGetSourcedvDirectSOFT", "alSourcei64SOFT", 
-            "alSourcei64DirectSOFT", "alSource3i64SOFT", "alSource3i64DirectSOFT", "alSourcei64vSOFT", "alSourcei64vDirectSOFT", "alGetSourcei64SOFT", 
+            "alSourcedSOFT", "alSourcedDirectSOFT", "alSource3dSOFT", "alSource3dDirectSOFT", "alSourcedvSOFT", "alSourcedvDirectSOFT", "alGetSourcedSOFT",
+            "alGetSourcedDirectSOFT", "alGetSource3dSOFT", "alGetSource3dDirectSOFT", "alGetSourcedvSOFT", "alGetSourcedvDirectSOFT", "alSourcei64SOFT",
+            "alSourcei64DirectSOFT", "alSource3i64SOFT", "alSource3i64DirectSOFT", "alSourcei64vSOFT", "alSourcei64vDirectSOFT", "alGetSourcei64SOFT",
             "alGetSourcei64DirectSOFT", "alGetSource3i64SOFT", "alGetSource3i64DirectSOFT", "alGetSourcei64vSOFT", "alGetSourcei64vDirectSOFT"
         ) || reportMissing("AL", "AL_SOFT_source_latency");
     }

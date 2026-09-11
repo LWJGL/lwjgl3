@@ -8,47 +8,36 @@ package org.lwjgl.glfw;
 import org.jspecify.annotations.*;
 
 import org.lwjgl.system.*;
-
-import static org.lwjgl.system.MemoryUtil.*;
+import org.lwjgl.system.ffm.*;
 
 import static org.lwjgl.glfw.GLFW.*;
+import static org.lwjgl.system.MemoryUtil.*;
+import static org.lwjgl.system.ffm.FFM.*;
 
 /** Callback function: {@link #invoke GLFWmonitorfun} */
-public abstract class GLFWMonitorCallback extends Callback implements GLFWMonitorCallbackI {
+@FunctionalInterface
+@NativeType("GLFWmonitorfun")
+public interface GLFWMonitorCallback extends Callback {
 
-    /**
-     * Creates a {@code GLFWMonitorCallback} instance from the specified function pointer.
-     *
-     * @return the new {@code GLFWMonitorCallback}
-     */
-    public static GLFWMonitorCallback create(long functionPointer) { return create(Callback.get(functionPointer), functionPointer); }
+    UpcallBinder<GLFWMonitorCallback> $ = ffmUpcall(GLFWMonitorCallback.class, GLFW.LazyInit.BINDER_CONFIG);
+
+    @Override
+    default UpcallBinder<GLFWMonitorCallback> binder() { return $; }
+
+    /** Creates a {@code GLFWMonitorCallback} instance from the specified function pointer. */
+    static GLFWMonitorCallback create(long functionPointer) { return $.container(Upcalls.get(functionPointer), functionPointer); }
 
     /** Like {@link #create(long) create}, but returns {@code null} if {@code functionPointer} is {@code NULL}. */
-    public static @Nullable GLFWMonitorCallback createSafe(long functionPointer) { return functionPointer == NULL ? null : create(functionPointer); }
+    static @Nullable GLFWMonitorCallback createSafe(long functionPointer) { return functionPointer == NULL ? null : create(functionPointer); }
 
-    /** Creates a {@code GLFWMonitorCallback} instance that delegates to the specified {@code GLFWMonitorCallbackI} instance. */
-    public static GLFWMonitorCallback create(GLFWMonitorCallbackI instance) { return create(instance, instance.address()); }
+    /** Creates a {@code GLFWMonitorCallback} instance that delegates to the specified callback. */
+    static GLFWMonitorCallback create(GLFWMonitorCallback instance) { return $.container(instance, instance.address()); }
 
-    private static GLFWMonitorCallback create(GLFWMonitorCallbackI instance, long functionPointer) {
-        return instance instanceof GLFWMonitorCallback
-            ? (GLFWMonitorCallback)instance
-            : new GLFWMonitorCallback(functionPointer) {
-                @Override public void invoke(long monitor, int event) {
-                    instance.invoke(monitor, event);
-                }
-            };
-    }
-
-    protected GLFWMonitorCallback() {
-        super(DESCRIPTOR);
-    }
-
-    GLFWMonitorCallback(long functionPointer) {
-        super(functionPointer);
-    }
+    /** {@code void (* GLFWmonitorfun) (GLFWmonitor * monitor, int event)} */
+    void invoke(@FFMPointer @NativeType("GLFWmonitor *") long monitor, int event);
 
     /** See {@link GLFW#glfwSetMonitorCallback SetMonitorCallback}. */
-    public GLFWMonitorCallback set() {
+    default GLFWMonitorCallback set() {
         glfwSetMonitorCallback(this);
         return this;
     }

@@ -13,7 +13,6 @@ import org.lwjgl.*;
 import org.lwjgl.system.*;
 
 import static org.lwjgl.system.MemoryUtil.*;
-import static org.lwjgl.system.MemoryStack.*;
 
 /**
  * <pre>{@code
@@ -40,7 +39,7 @@ public class VkPhysicalDeviceMemoryDecompressionPropertiesEXT extends Struct<VkP
         MAXDECOMPRESSIONINDIRECTCOUNT;
 
     static {
-        Layout layout = __struct(
+        var layout = __struct(
             __member(4),
             __member(POINTER_SIZE),
             __member(8),
@@ -72,24 +71,21 @@ public class VkPhysicalDeviceMemoryDecompressionPropertiesEXT extends Struct<VkP
      * <p>The created instance holds a strong reference to the container object.</p>
      */
     public VkPhysicalDeviceMemoryDecompressionPropertiesEXT(ByteBuffer container) {
-        super(memAddress(container), __checkContainer(container, SIZEOF));
+        __checkContainer(container, SIZEOF);
+        super(memAddress(container), container);
     }
 
     @Override
     public int sizeof() { return SIZEOF; }
 
     /** @return the value of the {@code sType} field. */
-    @NativeType("VkStructureType")
-    public int sType() { return nsType(address()); }
+    public @NativeType("VkStructureType") int sType() { return nsType(address()); }
     /** @return the value of the {@code pNext} field. */
-    @NativeType("void *")
-    public long pNext() { return npNext(address()); }
+    public @NativeType("void *") long pNext() { return npNext(address()); }
     /** @return the value of the {@code decompressionMethods} field. */
-    @NativeType("VkMemoryDecompressionMethodFlagsEXT")
-    public long decompressionMethods() { return ndecompressionMethods(address()); }
+    public @NativeType("VkMemoryDecompressionMethodFlagsEXT") long decompressionMethods() { return ndecompressionMethods(address()); }
     /** @return the value of the {@code maxDecompressionIndirectCount} field. */
-    @NativeType("uint64_t")
-    public long maxDecompressionIndirectCount() { return nmaxDecompressionIndirectCount(address()); }
+    public @NativeType("uint64_t") long maxDecompressionIndirectCount() { return nmaxDecompressionIndirectCount(address()); }
 
     /** Sets the specified value to the {@code sType} field. */
     public VkPhysicalDeviceMemoryDecompressionPropertiesEXT sType(@NativeType("VkStructureType") int value) { nsType(address(), value); return this; }
@@ -105,7 +101,6 @@ public class VkPhysicalDeviceMemoryDecompressionPropertiesEXT extends Struct<VkP
     ) {
         sType(sType);
         pNext(pNext);
-
         return this;
     }
 
@@ -135,7 +130,7 @@ public class VkPhysicalDeviceMemoryDecompressionPropertiesEXT extends Struct<VkP
 
     /** Returns a new {@code VkPhysicalDeviceMemoryDecompressionPropertiesEXT} instance allocated with {@link BufferUtils}. */
     public static VkPhysicalDeviceMemoryDecompressionPropertiesEXT create() {
-        ByteBuffer container = BufferUtils.createByteBuffer(SIZEOF);
+        var container = BufferUtils.createByteBuffer(SIZEOF);
         return new VkPhysicalDeviceMemoryDecompressionPropertiesEXT(memAddress(container), container);
     }
 
@@ -173,7 +168,7 @@ public class VkPhysicalDeviceMemoryDecompressionPropertiesEXT extends Struct<VkP
      * @param capacity the buffer capacity
      */
     public static VkPhysicalDeviceMemoryDecompressionPropertiesEXT.Buffer create(int capacity) {
-        ByteBuffer container = __create(capacity, SIZEOF);
+        var container = __create(capacity, SIZEOF);
         return new Buffer(memAddress(container), container, -1, 0, capacity, capacity);
     }
 
@@ -232,13 +227,13 @@ public class VkPhysicalDeviceMemoryDecompressionPropertiesEXT extends Struct<VkP
 
     // -----------------------------------
 
-    /** Unsafe version of {@link #sType}. */
+    /** Unsafe version of {@link #sType() sType}. */
     public static int nsType(long struct) { return memGetInt(struct + VkPhysicalDeviceMemoryDecompressionPropertiesEXT.STYPE); }
-    /** Unsafe version of {@link #pNext}. */
+    /** Unsafe version of {@link #pNext() pNext}. */
     public static long npNext(long struct) { return memGetAddress(struct + VkPhysicalDeviceMemoryDecompressionPropertiesEXT.PNEXT); }
-    /** Unsafe version of {@link #decompressionMethods}. */
+    /** Unsafe version of {@link #decompressionMethods() decompressionMethods}. */
     public static long ndecompressionMethods(long struct) { return memGetLong(struct + VkPhysicalDeviceMemoryDecompressionPropertiesEXT.DECOMPRESSIONMETHODS); }
-    /** Unsafe version of {@link #maxDecompressionIndirectCount}. */
+    /** Unsafe version of {@link #maxDecompressionIndirectCount() maxDecompressionIndirectCount}. */
     public static long nmaxDecompressionIndirectCount(long struct) { return memGetLong(struct + VkPhysicalDeviceMemoryDecompressionPropertiesEXT.MAXDECOMPRESSIONINDIRECTCOUNT); }
 
     /** Unsafe version of {@link #sType(int) sType}. */
@@ -290,17 +285,13 @@ public class VkPhysicalDeviceMemoryDecompressionPropertiesEXT extends Struct<VkP
         }
 
         /** @return the value of the {@code sType} field. */
-        @NativeType("VkStructureType")
-        public int sType() { return VkPhysicalDeviceMemoryDecompressionPropertiesEXT.nsType(address()); }
+        public @NativeType("VkStructureType") int sType() { return VkPhysicalDeviceMemoryDecompressionPropertiesEXT.nsType(address()); }
         /** @return the value of the {@code pNext} field. */
-        @NativeType("void *")
-        public long pNext() { return VkPhysicalDeviceMemoryDecompressionPropertiesEXT.npNext(address()); }
+        public @NativeType("void *") long pNext() { return VkPhysicalDeviceMemoryDecompressionPropertiesEXT.npNext(address()); }
         /** @return the value of the {@code decompressionMethods} field. */
-        @NativeType("VkMemoryDecompressionMethodFlagsEXT")
-        public long decompressionMethods() { return VkPhysicalDeviceMemoryDecompressionPropertiesEXT.ndecompressionMethods(address()); }
+        public @NativeType("VkMemoryDecompressionMethodFlagsEXT") long decompressionMethods() { return VkPhysicalDeviceMemoryDecompressionPropertiesEXT.ndecompressionMethods(address()); }
         /** @return the value of the {@code maxDecompressionIndirectCount} field. */
-        @NativeType("uint64_t")
-        public long maxDecompressionIndirectCount() { return VkPhysicalDeviceMemoryDecompressionPropertiesEXT.nmaxDecompressionIndirectCount(address()); }
+        public @NativeType("uint64_t") long maxDecompressionIndirectCount() { return VkPhysicalDeviceMemoryDecompressionPropertiesEXT.nmaxDecompressionIndirectCount(address()); }
 
         /** Sets the specified value to the {@code sType} field. */
         public VkPhysicalDeviceMemoryDecompressionPropertiesEXT.Buffer sType(@NativeType("VkStructureType") int value) { VkPhysicalDeviceMemoryDecompressionPropertiesEXT.nsType(address(), value); return this; }

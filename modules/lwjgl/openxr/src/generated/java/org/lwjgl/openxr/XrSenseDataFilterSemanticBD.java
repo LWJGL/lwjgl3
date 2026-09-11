@@ -14,7 +14,6 @@ import org.lwjgl.system.*;
 
 import static org.lwjgl.system.Checks.*;
 import static org.lwjgl.system.MemoryUtil.*;
-import static org.lwjgl.system.MemoryStack.*;
 
 /**
  * <pre>{@code
@@ -41,7 +40,7 @@ public class XrSenseDataFilterSemanticBD extends Struct<XrSenseDataFilterSemanti
         LABELS;
 
     static {
-        Layout layout = __struct(
+        var layout = __struct(
             __member(4),
             __member(POINTER_SIZE),
             __member(4),
@@ -73,24 +72,21 @@ public class XrSenseDataFilterSemanticBD extends Struct<XrSenseDataFilterSemanti
      * <p>The created instance holds a strong reference to the container object.</p>
      */
     public XrSenseDataFilterSemanticBD(ByteBuffer container) {
-        super(memAddress(container), __checkContainer(container, SIZEOF));
+        __checkContainer(container, SIZEOF);
+        super(memAddress(container), container);
     }
 
     @Override
     public int sizeof() { return SIZEOF; }
 
     /** @return the value of the {@code type} field. */
-    @NativeType("XrStructureType")
-    public int type() { return ntype(address()); }
+    public @NativeType("XrStructureType") int type() { return ntype(address()); }
     /** @return the value of the {@code next} field. */
-    @NativeType("void const *")
-    public long next() { return nnext(address()); }
+    public @NativeType("void const *") long next() { return nnext(address()); }
     /** @return the value of the {@code labelCount} field. */
-    @NativeType("uint32_t")
-    public int labelCount() { return nlabelCount(address()); }
+    public @NativeType("uint32_t") int labelCount() { return nlabelCount(address()); }
     /** @return a {@link IntBuffer} view of the data pointed to by the {@code labels} field. */
-    @NativeType("XrSemanticLabelBD const *")
-    public IntBuffer labels() { return nlabels(address()); }
+    public @NativeType("XrSemanticLabelBD const *") IntBuffer labels() { return nlabels(address()); }
 
     /** Sets the specified value to the {@code type} field. */
     public XrSenseDataFilterSemanticBD type(@NativeType("XrStructureType") int value) { ntype(address(), value); return this; }
@@ -110,7 +106,6 @@ public class XrSenseDataFilterSemanticBD extends Struct<XrSenseDataFilterSemanti
         type(type);
         next(next);
         labels(labels);
-
         return this;
     }
 
@@ -140,7 +135,7 @@ public class XrSenseDataFilterSemanticBD extends Struct<XrSenseDataFilterSemanti
 
     /** Returns a new {@code XrSenseDataFilterSemanticBD} instance allocated with {@link BufferUtils}. */
     public static XrSenseDataFilterSemanticBD create() {
-        ByteBuffer container = BufferUtils.createByteBuffer(SIZEOF);
+        var container = BufferUtils.createByteBuffer(SIZEOF);
         return new XrSenseDataFilterSemanticBD(memAddress(container), container);
     }
 
@@ -178,7 +173,7 @@ public class XrSenseDataFilterSemanticBD extends Struct<XrSenseDataFilterSemanti
      * @param capacity the buffer capacity
      */
     public static XrSenseDataFilterSemanticBD.Buffer create(int capacity) {
-        ByteBuffer container = __create(capacity, SIZEOF);
+        var container = __create(capacity, SIZEOF);
         return new Buffer(memAddress(container), container, -1, 0, capacity, capacity);
     }
 
@@ -237,11 +232,11 @@ public class XrSenseDataFilterSemanticBD extends Struct<XrSenseDataFilterSemanti
 
     // -----------------------------------
 
-    /** Unsafe version of {@link #type}. */
+    /** Unsafe version of {@link #type() type}. */
     public static int ntype(long struct) { return memGetInt(struct + XrSenseDataFilterSemanticBD.TYPE); }
-    /** Unsafe version of {@link #next}. */
+    /** Unsafe version of {@link #next() next}. */
     public static long nnext(long struct) { return memGetAddress(struct + XrSenseDataFilterSemanticBD.NEXT); }
-    /** Unsafe version of {@link #labelCount}. */
+    /** Unsafe version of {@link #labelCount() labelCount}. */
     public static int nlabelCount(long struct) { return memGetInt(struct + XrSenseDataFilterSemanticBD.LABELCOUNT); }
     /** Unsafe version of {@link #labels() labels}. */
     public static IntBuffer nlabels(long struct) { return memIntBuffer(memGetAddress(struct + XrSenseDataFilterSemanticBD.LABELS), nlabelCount(struct)); }
@@ -253,7 +248,10 @@ public class XrSenseDataFilterSemanticBD extends Struct<XrSenseDataFilterSemanti
     /** Sets the specified value to the {@code labelCount} field of the specified {@code struct}. */
     public static void nlabelCount(long struct, int value) { memPutInt(struct + XrSenseDataFilterSemanticBD.LABELCOUNT, value); }
     /** Unsafe version of {@link #labels(IntBuffer) labels}. */
-    public static void nlabels(long struct, IntBuffer value) { memPutAddress(struct + XrSenseDataFilterSemanticBD.LABELS, memAddress(value)); nlabelCount(struct, value.remaining()); }
+    public static void nlabels(long struct, IntBuffer value) {
+        memPutAddress(struct + XrSenseDataFilterSemanticBD.LABELS, memAddress(value));
+        nlabelCount(struct, value.remaining());
+    }
 
     /**
      * Validates pointer members that should not be {@code NULL}.
@@ -308,17 +306,13 @@ public class XrSenseDataFilterSemanticBD extends Struct<XrSenseDataFilterSemanti
         }
 
         /** @return the value of the {@code type} field. */
-        @NativeType("XrStructureType")
-        public int type() { return XrSenseDataFilterSemanticBD.ntype(address()); }
+        public @NativeType("XrStructureType") int type() { return XrSenseDataFilterSemanticBD.ntype(address()); }
         /** @return the value of the {@code next} field. */
-        @NativeType("void const *")
-        public long next() { return XrSenseDataFilterSemanticBD.nnext(address()); }
+        public @NativeType("void const *") long next() { return XrSenseDataFilterSemanticBD.nnext(address()); }
         /** @return the value of the {@code labelCount} field. */
-        @NativeType("uint32_t")
-        public int labelCount() { return XrSenseDataFilterSemanticBD.nlabelCount(address()); }
+        public @NativeType("uint32_t") int labelCount() { return XrSenseDataFilterSemanticBD.nlabelCount(address()); }
         /** @return a {@link IntBuffer} view of the data pointed to by the {@code labels} field. */
-        @NativeType("XrSemanticLabelBD const *")
-        public IntBuffer labels() { return XrSenseDataFilterSemanticBD.nlabels(address()); }
+        public @NativeType("XrSemanticLabelBD const *") IntBuffer labels() { return XrSenseDataFilterSemanticBD.nlabels(address()); }
 
         /** Sets the specified value to the {@code type} field. */
         public XrSenseDataFilterSemanticBD.Buffer type(@NativeType("XrStructureType") int value) { XrSenseDataFilterSemanticBD.ntype(address(), value); return this; }

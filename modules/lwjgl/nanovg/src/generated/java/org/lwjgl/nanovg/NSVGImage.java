@@ -37,7 +37,7 @@ public class NSVGImage extends Struct<NSVGImage> {
         SHAPES;
 
     static {
-        Layout layout = __struct(
+        var layout = __struct(
             __member(4),
             __member(4),
             __member(POINTER_SIZE)
@@ -67,7 +67,8 @@ public class NSVGImage extends Struct<NSVGImage> {
      * <p>The created instance holds a strong reference to the container object.</p>
      */
     public NSVGImage(ByteBuffer container) {
-        super(memAddress(container), __checkContainer(container, SIZEOF));
+        __checkContainer(container, SIZEOF);
+        super(memAddress(container), container);
     }
 
     @Override
@@ -78,8 +79,7 @@ public class NSVGImage extends Struct<NSVGImage> {
     /** @return the value of the {@code height} field. */
     public float height() { return nheight(address()); }
     /** @return a {@link NSVGShape} view of the struct pointed to by the {@code shapes} field. */
-    @NativeType("NSVGshape *")
-    public NSVGShape shapes() { return nshapes(address()); }
+    public @NativeType("NSVGshape *") NSVGShape shapes() { return nshapes(address()); }
 
     // -----------------------------------
 
@@ -110,11 +110,11 @@ public class NSVGImage extends Struct<NSVGImage> {
 
     // -----------------------------------
 
-    /** Unsafe version of {@link #width}. */
+    /** Unsafe version of {@link #width() width}. */
     public static float nwidth(long struct) { return memGetFloat(struct + NSVGImage.WIDTH); }
-    /** Unsafe version of {@link #height}. */
+    /** Unsafe version of {@link #height() height}. */
     public static float nheight(long struct) { return memGetFloat(struct + NSVGImage.HEIGHT); }
-    /** Unsafe version of {@link #shapes}. */
+    /** Unsafe version of {@link #shapes() shapes}. */
     public static NSVGShape nshapes(long struct) { return NSVGShape.create(memGetAddress(struct + NSVGImage.SHAPES)); }
 
     // -----------------------------------
@@ -165,8 +165,7 @@ public class NSVGImage extends Struct<NSVGImage> {
         /** @return the value of the {@code height} field. */
         public float height() { return NSVGImage.nheight(address()); }
         /** @return a {@link NSVGShape} view of the struct pointed to by the {@code shapes} field. */
-        @NativeType("NSVGshape *")
-        public NSVGShape shapes() { return NSVGImage.nshapes(address()); }
+        public @NativeType("NSVGshape *") NSVGShape shapes() { return NSVGImage.nshapes(address()); }
 
     }
 

@@ -14,7 +14,6 @@ import org.lwjgl.system.*;
 
 import static org.lwjgl.system.Checks.*;
 import static org.lwjgl.system.MemoryUtil.*;
-import static org.lwjgl.system.MemoryStack.*;
 
 /**
  * <pre>{@code
@@ -40,7 +39,7 @@ public class GLSLIncludeResult extends Struct<GLSLIncludeResult> implements Nati
         HEADER_LENGTH;
 
     static {
-        Layout layout = __struct(
+        var layout = __struct(
             __member(POINTER_SIZE),
             __member(POINTER_SIZE),
             __member(POINTER_SIZE)
@@ -70,24 +69,21 @@ public class GLSLIncludeResult extends Struct<GLSLIncludeResult> implements Nati
      * <p>The created instance holds a strong reference to the container object.</p>
      */
     public GLSLIncludeResult(ByteBuffer container) {
-        super(memAddress(container), __checkContainer(container, SIZEOF));
+        __checkContainer(container, SIZEOF);
+        super(memAddress(container), container);
     }
 
     @Override
     public int sizeof() { return SIZEOF; }
 
     /** @return a {@link ByteBuffer} view of the null-terminated string pointed to by the {@code header_name} field. */
-    @NativeType("char const *")
-    public @Nullable ByteBuffer header_name() { return nheader_name(address()); }
+    public @Nullable @NativeType("char const *") ByteBuffer header_name() { return nheader_name(address()); }
     /** @return the null-terminated string pointed to by the {@code header_name} field. */
-    @NativeType("char const *")
-    public @Nullable String header_nameString() { return nheader_nameString(address()); }
+    public @Nullable @NativeType("char const *") String header_nameString() { return nheader_nameString(address()); }
     /** @return a {@link ByteBuffer} view of the data pointed to by the {@code header_data} field. */
-    @NativeType("char const *")
-    public @Nullable ByteBuffer header_data() { return nheader_data(address()); }
+    public @Nullable @NativeType("char const *") ByteBuffer header_data() { return nheader_data(address()); }
     /** @return the value of the {@code header_length} field. */
-    @NativeType("size_t")
-    public long header_length() { return nheader_length(address()); }
+    public @NativeType("size_t") long header_length() { return nheader_length(address()); }
 
     /** Sets the address of the specified encoded string to the {@code header_name} field. */
     public GLSLIncludeResult header_name(@Nullable @NativeType("char const *") ByteBuffer value) { nheader_name(address(), value); return this; }
@@ -105,7 +101,6 @@ public class GLSLIncludeResult extends Struct<GLSLIncludeResult> implements Nati
         header_name(header_name);
         header_data(header_data);
         header_length(header_length);
-
         return this;
     }
 
@@ -135,7 +130,7 @@ public class GLSLIncludeResult extends Struct<GLSLIncludeResult> implements Nati
 
     /** Returns a new {@code GLSLIncludeResult} instance allocated with {@link BufferUtils}. */
     public static GLSLIncludeResult create() {
-        ByteBuffer container = BufferUtils.createByteBuffer(SIZEOF);
+        var container = BufferUtils.createByteBuffer(SIZEOF);
         return new GLSLIncludeResult(memAddress(container), container);
     }
 
@@ -173,7 +168,7 @@ public class GLSLIncludeResult extends Struct<GLSLIncludeResult> implements Nati
      * @param capacity the buffer capacity
      */
     public static GLSLIncludeResult.Buffer create(int capacity) {
-        ByteBuffer container = __create(capacity, SIZEOF);
+        var container = __create(capacity, SIZEOF);
         return new Buffer(memAddress(container), container, -1, 0, capacity, capacity);
     }
 
@@ -232,22 +227,27 @@ public class GLSLIncludeResult extends Struct<GLSLIncludeResult> implements Nati
 
     // -----------------------------------
 
-    /** Unsafe version of {@link #header_name}. */
+    /** Unsafe version of {@link #header_name() header_name}. */
     public static @Nullable ByteBuffer nheader_name(long struct) { return memByteBufferNT1Safe(memGetAddress(struct + GLSLIncludeResult.HEADER_NAME)); }
-    /** Unsafe version of {@link #header_nameString}. */
+    /** Unsafe version of {@link #header_nameString() header_nameString}. */
     public static @Nullable String nheader_nameString(long struct) { return memUTF8Safe(memGetAddress(struct + GLSLIncludeResult.HEADER_NAME)); }
     /** Unsafe version of {@link #header_data() header_data}. */
     public static @Nullable ByteBuffer nheader_data(long struct) { return memByteBufferSafe(memGetAddress(struct + GLSLIncludeResult.HEADER_DATA), (int)nheader_length(struct)); }
-    /** Unsafe version of {@link #header_length}. */
+    /** Unsafe version of {@link #header_length() header_length}. */
     public static long nheader_length(long struct) { return memGetAddress(struct + GLSLIncludeResult.HEADER_LENGTH); }
 
     /** Unsafe version of {@link #header_name(ByteBuffer) header_name}. */
     public static void nheader_name(long struct, @Nullable ByteBuffer value) {
-        if (CHECKS) { checkNT1Safe(value); }
+        if (CHECKS) {
+            checkNT1Safe(value);
+        }
         memPutAddress(struct + GLSLIncludeResult.HEADER_NAME, memAddressSafe(value));
     }
     /** Unsafe version of {@link #header_data(ByteBuffer) header_data}. */
-    public static void nheader_data(long struct, @Nullable ByteBuffer value) { memPutAddress(struct + GLSLIncludeResult.HEADER_DATA, memAddressSafe(value)); nheader_length(struct, value == null ? 0 : value.remaining()); }
+    public static void nheader_data(long struct, @Nullable ByteBuffer value) {
+        memPutAddress(struct + GLSLIncludeResult.HEADER_DATA, memAddressSafe(value));
+        nheader_length(struct, value == null ? 0 : value.remaining());
+    }
     /** Sets the specified value to the {@code header_length} field of the specified {@code struct}. */
     public static void nheader_length(long struct, long value) { memPutAddress(struct + GLSLIncludeResult.HEADER_LENGTH, value); }
 
@@ -295,17 +295,13 @@ public class GLSLIncludeResult extends Struct<GLSLIncludeResult> implements Nati
         }
 
         /** @return a {@link ByteBuffer} view of the null-terminated string pointed to by the {@code header_name} field. */
-        @NativeType("char const *")
-        public @Nullable ByteBuffer header_name() { return GLSLIncludeResult.nheader_name(address()); }
+        public @Nullable @NativeType("char const *") ByteBuffer header_name() { return GLSLIncludeResult.nheader_name(address()); }
         /** @return the null-terminated string pointed to by the {@code header_name} field. */
-        @NativeType("char const *")
-        public @Nullable String header_nameString() { return GLSLIncludeResult.nheader_nameString(address()); }
+        public @Nullable @NativeType("char const *") String header_nameString() { return GLSLIncludeResult.nheader_nameString(address()); }
         /** @return a {@link ByteBuffer} view of the data pointed to by the {@code header_data} field. */
-        @NativeType("char const *")
-        public @Nullable ByteBuffer header_data() { return GLSLIncludeResult.nheader_data(address()); }
+        public @Nullable @NativeType("char const *") ByteBuffer header_data() { return GLSLIncludeResult.nheader_data(address()); }
         /** @return the value of the {@code header_length} field. */
-        @NativeType("size_t")
-        public long header_length() { return GLSLIncludeResult.nheader_length(address()); }
+        public @NativeType("size_t") long header_length() { return GLSLIncludeResult.nheader_length(address()); }
 
         /** Sets the address of the specified encoded string to the {@code header_name} field. */
         public GLSLIncludeResult.Buffer header_name(@Nullable @NativeType("char const *") ByteBuffer value) { GLSLIncludeResult.nheader_name(address(), value); return this; }

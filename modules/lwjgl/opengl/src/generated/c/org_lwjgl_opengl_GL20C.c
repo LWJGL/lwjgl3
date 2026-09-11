@@ -6,99 +6,99 @@
 #include "common_tools.h"
 #include "opengl.h"
 
-typedef jint (APIENTRY *glCreateProgramPROC) (void);
-typedef void (APIENTRY *glDeleteProgramPROC) (jint);
-typedef jboolean (APIENTRY *glIsProgramPROC) (jint);
-typedef jint (APIENTRY *glCreateShaderPROC) (jint);
-typedef void (APIENTRY *glDeleteShaderPROC) (jint);
-typedef jboolean (APIENTRY *glIsShaderPROC) (jint);
-typedef void (APIENTRY *glAttachShaderPROC) (jint, jint);
-typedef void (APIENTRY *glDetachShaderPROC) (jint, jint);
-typedef void (APIENTRY *glShaderSourcePROC) (jint, jint, uintptr_t, uintptr_t);
-typedef void (APIENTRY *glCompileShaderPROC) (jint);
-typedef void (APIENTRY *glLinkProgramPROC) (jint);
-typedef void (APIENTRY *glUseProgramPROC) (jint);
-typedef void (APIENTRY *glValidateProgramPROC) (jint);
-typedef void (APIENTRY *glUniform1fPROC) (jint, jfloat);
-typedef void (APIENTRY *glUniform2fPROC) (jint, jfloat, jfloat);
-typedef void (APIENTRY *glUniform3fPROC) (jint, jfloat, jfloat, jfloat);
-typedef void (APIENTRY *glUniform4fPROC) (jint, jfloat, jfloat, jfloat, jfloat);
-typedef void (APIENTRY *glUniform1iPROC) (jint, jint);
-typedef void (APIENTRY *glUniform2iPROC) (jint, jint, jint);
-typedef void (APIENTRY *glUniform3iPROC) (jint, jint, jint, jint);
-typedef void (APIENTRY *glUniform4iPROC) (jint, jint, jint, jint, jint);
-typedef void (APIENTRY *glUniform1fvPROC) (jint, jint, uintptr_t);
-typedef void (APIENTRY *glUniform2fvPROC) (jint, jint, uintptr_t);
-typedef void (APIENTRY *glUniform3fvPROC) (jint, jint, uintptr_t);
-typedef void (APIENTRY *glUniform4fvPROC) (jint, jint, uintptr_t);
-typedef void (APIENTRY *glUniform1ivPROC) (jint, jint, uintptr_t);
-typedef void (APIENTRY *glUniform2ivPROC) (jint, jint, uintptr_t);
-typedef void (APIENTRY *glUniform3ivPROC) (jint, jint, uintptr_t);
-typedef void (APIENTRY *glUniform4ivPROC) (jint, jint, uintptr_t);
-typedef void (APIENTRY *glUniformMatrix2fvPROC) (jint, jint, jboolean, uintptr_t);
-typedef void (APIENTRY *glUniformMatrix3fvPROC) (jint, jint, jboolean, uintptr_t);
-typedef void (APIENTRY *glUniformMatrix4fvPROC) (jint, jint, jboolean, uintptr_t);
-typedef void (APIENTRY *glGetShaderivPROC) (jint, jint, uintptr_t);
-typedef void (APIENTRY *glGetProgramivPROC) (jint, jint, uintptr_t);
-typedef void (APIENTRY *glGetShaderInfoLogPROC) (jint, jint, uintptr_t, uintptr_t);
-typedef void (APIENTRY *glGetProgramInfoLogPROC) (jint, jint, uintptr_t, uintptr_t);
-typedef void (APIENTRY *glGetAttachedShadersPROC) (jint, jint, uintptr_t, uintptr_t);
-typedef jint (APIENTRY *glGetUniformLocationPROC) (jint, uintptr_t);
-typedef void (APIENTRY *glGetActiveUniformPROC) (jint, jint, jint, uintptr_t, uintptr_t, uintptr_t, uintptr_t);
-typedef void (APIENTRY *glGetUniformfvPROC) (jint, jint, uintptr_t);
-typedef void (APIENTRY *glGetUniformivPROC) (jint, jint, uintptr_t);
-typedef void (APIENTRY *glGetShaderSourcePROC) (jint, jint, uintptr_t, uintptr_t);
-typedef void (APIENTRY *glVertexAttrib1fPROC) (jint, jfloat);
-typedef void (APIENTRY *glVertexAttrib1sPROC) (jint, jshort);
-typedef void (APIENTRY *glVertexAttrib1dPROC) (jint, jdouble);
-typedef void (APIENTRY *glVertexAttrib2fPROC) (jint, jfloat, jfloat);
-typedef void (APIENTRY *glVertexAttrib2sPROC) (jint, jshort, jshort);
-typedef void (APIENTRY *glVertexAttrib2dPROC) (jint, jdouble, jdouble);
-typedef void (APIENTRY *glVertexAttrib3fPROC) (jint, jfloat, jfloat, jfloat);
-typedef void (APIENTRY *glVertexAttrib3sPROC) (jint, jshort, jshort, jshort);
-typedef void (APIENTRY *glVertexAttrib3dPROC) (jint, jdouble, jdouble, jdouble);
-typedef void (APIENTRY *glVertexAttrib4fPROC) (jint, jfloat, jfloat, jfloat, jfloat);
-typedef void (APIENTRY *glVertexAttrib4sPROC) (jint, jshort, jshort, jshort, jshort);
-typedef void (APIENTRY *glVertexAttrib4dPROC) (jint, jdouble, jdouble, jdouble, jdouble);
-typedef void (APIENTRY *glVertexAttrib4NubPROC) (jint, uint8_t, uint8_t, uint8_t, uint8_t);
-typedef void (APIENTRY *glVertexAttrib1fvPROC) (jint, uintptr_t);
-typedef void (APIENTRY *glVertexAttrib1svPROC) (jint, uintptr_t);
-typedef void (APIENTRY *glVertexAttrib1dvPROC) (jint, uintptr_t);
-typedef void (APIENTRY *glVertexAttrib2fvPROC) (jint, uintptr_t);
-typedef void (APIENTRY *glVertexAttrib2svPROC) (jint, uintptr_t);
-typedef void (APIENTRY *glVertexAttrib2dvPROC) (jint, uintptr_t);
-typedef void (APIENTRY *glVertexAttrib3fvPROC) (jint, uintptr_t);
-typedef void (APIENTRY *glVertexAttrib3svPROC) (jint, uintptr_t);
-typedef void (APIENTRY *glVertexAttrib3dvPROC) (jint, uintptr_t);
-typedef void (APIENTRY *glVertexAttrib4fvPROC) (jint, uintptr_t);
-typedef void (APIENTRY *glVertexAttrib4svPROC) (jint, uintptr_t);
-typedef void (APIENTRY *glVertexAttrib4dvPROC) (jint, uintptr_t);
-typedef void (APIENTRY *glVertexAttrib4ivPROC) (jint, uintptr_t);
-typedef void (APIENTRY *glVertexAttrib4bvPROC) (jint, uintptr_t);
-typedef void (APIENTRY *glVertexAttrib4ubvPROC) (jint, uintptr_t);
-typedef void (APIENTRY *glVertexAttrib4usvPROC) (jint, uintptr_t);
-typedef void (APIENTRY *glVertexAttrib4uivPROC) (jint, uintptr_t);
-typedef void (APIENTRY *glVertexAttrib4NbvPROC) (jint, uintptr_t);
-typedef void (APIENTRY *glVertexAttrib4NsvPROC) (jint, uintptr_t);
-typedef void (APIENTRY *glVertexAttrib4NivPROC) (jint, uintptr_t);
-typedef void (APIENTRY *glVertexAttrib4NubvPROC) (jint, uintptr_t);
-typedef void (APIENTRY *glVertexAttrib4NusvPROC) (jint, uintptr_t);
-typedef void (APIENTRY *glVertexAttrib4NuivPROC) (jint, uintptr_t);
-typedef void (APIENTRY *glVertexAttribPointerPROC) (jint, jint, jint, jboolean, jint, uintptr_t);
-typedef void (APIENTRY *glEnableVertexAttribArrayPROC) (jint);
-typedef void (APIENTRY *glDisableVertexAttribArrayPROC) (jint);
-typedef void (APIENTRY *glBindAttribLocationPROC) (jint, jint, uintptr_t);
-typedef void (APIENTRY *glGetActiveAttribPROC) (jint, jint, jint, uintptr_t, uintptr_t, uintptr_t, uintptr_t);
-typedef jint (APIENTRY *glGetAttribLocationPROC) (jint, uintptr_t);
-typedef void (APIENTRY *glGetVertexAttribivPROC) (jint, jint, uintptr_t);
-typedef void (APIENTRY *glGetVertexAttribfvPROC) (jint, jint, uintptr_t);
-typedef void (APIENTRY *glGetVertexAttribdvPROC) (jint, jint, uintptr_t);
-typedef void (APIENTRY *glGetVertexAttribPointervPROC) (jint, jint, uintptr_t);
-typedef void (APIENTRY *glDrawBuffersPROC) (jint, uintptr_t);
-typedef void (APIENTRY *glBlendEquationSeparatePROC) (jint, jint);
-typedef void (APIENTRY *glStencilOpSeparatePROC) (jint, jint, jint, jint);
-typedef void (APIENTRY *glStencilFuncSeparatePROC) (jint, jint, jint, jint);
-typedef void (APIENTRY *glStencilMaskSeparatePROC) (jint, jint);
+typedef jint (*glCreateProgramPROC) (void);
+typedef void (*glDeleteProgramPROC) (jint);
+typedef jboolean (*glIsProgramPROC) (jint);
+typedef jint (*glCreateShaderPROC) (jint);
+typedef void (*glDeleteShaderPROC) (jint);
+typedef jboolean (*glIsShaderPROC) (jint);
+typedef void (*glAttachShaderPROC) (jint, jint);
+typedef void (*glDetachShaderPROC) (jint, jint);
+typedef void (*glShaderSourcePROC) (jint, jint, uintptr_t, uintptr_t);
+typedef void (*glCompileShaderPROC) (jint);
+typedef void (*glLinkProgramPROC) (jint);
+typedef void (*glUseProgramPROC) (jint);
+typedef void (*glValidateProgramPROC) (jint);
+typedef void (*glUniform1fPROC) (jint, jfloat);
+typedef void (*glUniform2fPROC) (jint, jfloat, jfloat);
+typedef void (*glUniform3fPROC) (jint, jfloat, jfloat, jfloat);
+typedef void (*glUniform4fPROC) (jint, jfloat, jfloat, jfloat, jfloat);
+typedef void (*glUniform1iPROC) (jint, jint);
+typedef void (*glUniform2iPROC) (jint, jint, jint);
+typedef void (*glUniform3iPROC) (jint, jint, jint, jint);
+typedef void (*glUniform4iPROC) (jint, jint, jint, jint, jint);
+typedef void (*glUniform1fvPROC) (jint, jint, uintptr_t);
+typedef void (*glUniform2fvPROC) (jint, jint, uintptr_t);
+typedef void (*glUniform3fvPROC) (jint, jint, uintptr_t);
+typedef void (*glUniform4fvPROC) (jint, jint, uintptr_t);
+typedef void (*glUniform1ivPROC) (jint, jint, uintptr_t);
+typedef void (*glUniform2ivPROC) (jint, jint, uintptr_t);
+typedef void (*glUniform3ivPROC) (jint, jint, uintptr_t);
+typedef void (*glUniform4ivPROC) (jint, jint, uintptr_t);
+typedef void (*glUniformMatrix2fvPROC) (jint, jint, jboolean, uintptr_t);
+typedef void (*glUniformMatrix3fvPROC) (jint, jint, jboolean, uintptr_t);
+typedef void (*glUniformMatrix4fvPROC) (jint, jint, jboolean, uintptr_t);
+typedef void (*glGetShaderivPROC) (jint, jint, uintptr_t);
+typedef void (*glGetProgramivPROC) (jint, jint, uintptr_t);
+typedef void (*glGetShaderInfoLogPROC) (jint, jint, uintptr_t, uintptr_t);
+typedef void (*glGetProgramInfoLogPROC) (jint, jint, uintptr_t, uintptr_t);
+typedef void (*glGetAttachedShadersPROC) (jint, jint, uintptr_t, uintptr_t);
+typedef jint (*glGetUniformLocationPROC) (jint, uintptr_t);
+typedef void (*glGetActiveUniformPROC) (jint, jint, jint, uintptr_t, uintptr_t, uintptr_t, uintptr_t);
+typedef void (*glGetUniformfvPROC) (jint, jint, uintptr_t);
+typedef void (*glGetUniformivPROC) (jint, jint, uintptr_t);
+typedef void (*glGetShaderSourcePROC) (jint, jint, uintptr_t, uintptr_t);
+typedef void (*glVertexAttrib1fPROC) (jint, jfloat);
+typedef void (*glVertexAttrib1sPROC) (jint, jshort);
+typedef void (*glVertexAttrib1dPROC) (jint, jdouble);
+typedef void (*glVertexAttrib2fPROC) (jint, jfloat, jfloat);
+typedef void (*glVertexAttrib2sPROC) (jint, jshort, jshort);
+typedef void (*glVertexAttrib2dPROC) (jint, jdouble, jdouble);
+typedef void (*glVertexAttrib3fPROC) (jint, jfloat, jfloat, jfloat);
+typedef void (*glVertexAttrib3sPROC) (jint, jshort, jshort, jshort);
+typedef void (*glVertexAttrib3dPROC) (jint, jdouble, jdouble, jdouble);
+typedef void (*glVertexAttrib4fPROC) (jint, jfloat, jfloat, jfloat, jfloat);
+typedef void (*glVertexAttrib4sPROC) (jint, jshort, jshort, jshort, jshort);
+typedef void (*glVertexAttrib4dPROC) (jint, jdouble, jdouble, jdouble, jdouble);
+typedef void (*glVertexAttrib4NubPROC) (jint, uint8_t, uint8_t, uint8_t, uint8_t);
+typedef void (*glVertexAttrib1fvPROC) (jint, uintptr_t);
+typedef void (*glVertexAttrib1svPROC) (jint, uintptr_t);
+typedef void (*glVertexAttrib1dvPROC) (jint, uintptr_t);
+typedef void (*glVertexAttrib2fvPROC) (jint, uintptr_t);
+typedef void (*glVertexAttrib2svPROC) (jint, uintptr_t);
+typedef void (*glVertexAttrib2dvPROC) (jint, uintptr_t);
+typedef void (*glVertexAttrib3fvPROC) (jint, uintptr_t);
+typedef void (*glVertexAttrib3svPROC) (jint, uintptr_t);
+typedef void (*glVertexAttrib3dvPROC) (jint, uintptr_t);
+typedef void (*glVertexAttrib4fvPROC) (jint, uintptr_t);
+typedef void (*glVertexAttrib4svPROC) (jint, uintptr_t);
+typedef void (*glVertexAttrib4dvPROC) (jint, uintptr_t);
+typedef void (*glVertexAttrib4ivPROC) (jint, uintptr_t);
+typedef void (*glVertexAttrib4bvPROC) (jint, uintptr_t);
+typedef void (*glVertexAttrib4ubvPROC) (jint, uintptr_t);
+typedef void (*glVertexAttrib4usvPROC) (jint, uintptr_t);
+typedef void (*glVertexAttrib4uivPROC) (jint, uintptr_t);
+typedef void (*glVertexAttrib4NbvPROC) (jint, uintptr_t);
+typedef void (*glVertexAttrib4NsvPROC) (jint, uintptr_t);
+typedef void (*glVertexAttrib4NivPROC) (jint, uintptr_t);
+typedef void (*glVertexAttrib4NubvPROC) (jint, uintptr_t);
+typedef void (*glVertexAttrib4NusvPROC) (jint, uintptr_t);
+typedef void (*glVertexAttrib4NuivPROC) (jint, uintptr_t);
+typedef void (*glVertexAttribPointerPROC) (jint, jint, jint, jboolean, jint, uintptr_t);
+typedef void (*glEnableVertexAttribArrayPROC) (jint);
+typedef void (*glDisableVertexAttribArrayPROC) (jint);
+typedef void (*glBindAttribLocationPROC) (jint, jint, uintptr_t);
+typedef void (*glGetActiveAttribPROC) (jint, jint, jint, uintptr_t, uintptr_t, uintptr_t, uintptr_t);
+typedef jint (*glGetAttribLocationPROC) (jint, uintptr_t);
+typedef void (*glGetVertexAttribivPROC) (jint, jint, uintptr_t);
+typedef void (*glGetVertexAttribfvPROC) (jint, jint, uintptr_t);
+typedef void (*glGetVertexAttribdvPROC) (jint, jint, uintptr_t);
+typedef void (*glGetVertexAttribPointervPROC) (jint, jint, uintptr_t);
+typedef void (*glDrawBuffersPROC) (jint, uintptr_t);
+typedef void (*glBlendEquationSeparatePROC) (jint, jint);
+typedef void (*glStencilOpSeparatePROC) (jint, jint, jint, jint);
+typedef void (*glStencilFuncSeparatePROC) (jint, jint, jint, jint);
+typedef void (*glStencilMaskSeparatePROC) (jint, jint);
 
 EXTERN_C_ENTER
 
@@ -150,7 +150,7 @@ JNIEXPORT void JNICALL Java_org_lwjgl_opengl_GL20C_glDetachShader(JNIEnv *__env,
     glDetachShader(program, shader);
 }
 
-JNIEXPORT void JNICALL Java_org_lwjgl_opengl_GL20C_nglShaderSource__IIJJ(JNIEnv *__env, jclass clazz, jint shader, jint count, jlong stringsAddress, jlong lengthAddress) {
+JNIEXPORT void JNICALL Java_org_lwjgl_opengl_GL20C_nglShaderSource(JNIEnv *__env, jclass clazz, jint shader, jint count, jlong stringsAddress, jlong lengthAddress) {
     glShaderSourcePROC glShaderSource = (glShaderSourcePROC)tlsGetFunction(460);
     uintptr_t strings = (uintptr_t)stringsAddress;
     uintptr_t length = (uintptr_t)lengthAddress;
@@ -230,98 +230,98 @@ JNIEXPORT void JNICALL Java_org_lwjgl_opengl_GL20C_glUniform4i(JNIEnv *__env, jc
     glUniform4i(location, v0, v1, v2, v3);
 }
 
-JNIEXPORT void JNICALL Java_org_lwjgl_opengl_GL20C_nglUniform1fv__IIJ(JNIEnv *__env, jclass clazz, jint location, jint count, jlong valueAddress) {
+JNIEXPORT void JNICALL Java_org_lwjgl_opengl_GL20C_nglUniform1fv(JNIEnv *__env, jclass clazz, jint location, jint count, jlong valueAddress) {
     glUniform1fvPROC glUniform1fv = (glUniform1fvPROC)tlsGetFunction(473);
     uintptr_t value = (uintptr_t)valueAddress;
     UNUSED_PARAM(clazz)
     glUniform1fv(location, count, value);
 }
 
-JNIEXPORT void JNICALL Java_org_lwjgl_opengl_GL20C_nglUniform2fv__IIJ(JNIEnv *__env, jclass clazz, jint location, jint count, jlong valueAddress) {
+JNIEXPORT void JNICALL Java_org_lwjgl_opengl_GL20C_nglUniform2fv(JNIEnv *__env, jclass clazz, jint location, jint count, jlong valueAddress) {
     glUniform2fvPROC glUniform2fv = (glUniform2fvPROC)tlsGetFunction(474);
     uintptr_t value = (uintptr_t)valueAddress;
     UNUSED_PARAM(clazz)
     glUniform2fv(location, count, value);
 }
 
-JNIEXPORT void JNICALL Java_org_lwjgl_opengl_GL20C_nglUniform3fv__IIJ(JNIEnv *__env, jclass clazz, jint location, jint count, jlong valueAddress) {
+JNIEXPORT void JNICALL Java_org_lwjgl_opengl_GL20C_nglUniform3fv(JNIEnv *__env, jclass clazz, jint location, jint count, jlong valueAddress) {
     glUniform3fvPROC glUniform3fv = (glUniform3fvPROC)tlsGetFunction(475);
     uintptr_t value = (uintptr_t)valueAddress;
     UNUSED_PARAM(clazz)
     glUniform3fv(location, count, value);
 }
 
-JNIEXPORT void JNICALL Java_org_lwjgl_opengl_GL20C_nglUniform4fv__IIJ(JNIEnv *__env, jclass clazz, jint location, jint count, jlong valueAddress) {
+JNIEXPORT void JNICALL Java_org_lwjgl_opengl_GL20C_nglUniform4fv(JNIEnv *__env, jclass clazz, jint location, jint count, jlong valueAddress) {
     glUniform4fvPROC glUniform4fv = (glUniform4fvPROC)tlsGetFunction(476);
     uintptr_t value = (uintptr_t)valueAddress;
     UNUSED_PARAM(clazz)
     glUniform4fv(location, count, value);
 }
 
-JNIEXPORT void JNICALL Java_org_lwjgl_opengl_GL20C_nglUniform1iv__IIJ(JNIEnv *__env, jclass clazz, jint location, jint count, jlong valueAddress) {
+JNIEXPORT void JNICALL Java_org_lwjgl_opengl_GL20C_nglUniform1iv(JNIEnv *__env, jclass clazz, jint location, jint count, jlong valueAddress) {
     glUniform1ivPROC glUniform1iv = (glUniform1ivPROC)tlsGetFunction(477);
     uintptr_t value = (uintptr_t)valueAddress;
     UNUSED_PARAM(clazz)
     glUniform1iv(location, count, value);
 }
 
-JNIEXPORT void JNICALL Java_org_lwjgl_opengl_GL20C_nglUniform2iv__IIJ(JNIEnv *__env, jclass clazz, jint location, jint count, jlong valueAddress) {
+JNIEXPORT void JNICALL Java_org_lwjgl_opengl_GL20C_nglUniform2iv(JNIEnv *__env, jclass clazz, jint location, jint count, jlong valueAddress) {
     glUniform2ivPROC glUniform2iv = (glUniform2ivPROC)tlsGetFunction(478);
     uintptr_t value = (uintptr_t)valueAddress;
     UNUSED_PARAM(clazz)
     glUniform2iv(location, count, value);
 }
 
-JNIEXPORT void JNICALL Java_org_lwjgl_opengl_GL20C_nglUniform3iv__IIJ(JNIEnv *__env, jclass clazz, jint location, jint count, jlong valueAddress) {
+JNIEXPORT void JNICALL Java_org_lwjgl_opengl_GL20C_nglUniform3iv(JNIEnv *__env, jclass clazz, jint location, jint count, jlong valueAddress) {
     glUniform3ivPROC glUniform3iv = (glUniform3ivPROC)tlsGetFunction(479);
     uintptr_t value = (uintptr_t)valueAddress;
     UNUSED_PARAM(clazz)
     glUniform3iv(location, count, value);
 }
 
-JNIEXPORT void JNICALL Java_org_lwjgl_opengl_GL20C_nglUniform4iv__IIJ(JNIEnv *__env, jclass clazz, jint location, jint count, jlong valueAddress) {
+JNIEXPORT void JNICALL Java_org_lwjgl_opengl_GL20C_nglUniform4iv(JNIEnv *__env, jclass clazz, jint location, jint count, jlong valueAddress) {
     glUniform4ivPROC glUniform4iv = (glUniform4ivPROC)tlsGetFunction(480);
     uintptr_t value = (uintptr_t)valueAddress;
     UNUSED_PARAM(clazz)
     glUniform4iv(location, count, value);
 }
 
-JNIEXPORT void JNICALL Java_org_lwjgl_opengl_GL20C_nglUniformMatrix2fv__IIZJ(JNIEnv *__env, jclass clazz, jint location, jint count, jboolean transpose, jlong valueAddress) {
+JNIEXPORT void JNICALL Java_org_lwjgl_opengl_GL20C_nglUniformMatrix2fv(JNIEnv *__env, jclass clazz, jint location, jint count, jboolean transpose, jlong valueAddress) {
     glUniformMatrix2fvPROC glUniformMatrix2fv = (glUniformMatrix2fvPROC)tlsGetFunction(481);
     uintptr_t value = (uintptr_t)valueAddress;
     UNUSED_PARAM(clazz)
     glUniformMatrix2fv(location, count, transpose, value);
 }
 
-JNIEXPORT void JNICALL Java_org_lwjgl_opengl_GL20C_nglUniformMatrix3fv__IIZJ(JNIEnv *__env, jclass clazz, jint location, jint count, jboolean transpose, jlong valueAddress) {
+JNIEXPORT void JNICALL Java_org_lwjgl_opengl_GL20C_nglUniformMatrix3fv(JNIEnv *__env, jclass clazz, jint location, jint count, jboolean transpose, jlong valueAddress) {
     glUniformMatrix3fvPROC glUniformMatrix3fv = (glUniformMatrix3fvPROC)tlsGetFunction(482);
     uintptr_t value = (uintptr_t)valueAddress;
     UNUSED_PARAM(clazz)
     glUniformMatrix3fv(location, count, transpose, value);
 }
 
-JNIEXPORT void JNICALL Java_org_lwjgl_opengl_GL20C_nglUniformMatrix4fv__IIZJ(JNIEnv *__env, jclass clazz, jint location, jint count, jboolean transpose, jlong valueAddress) {
+JNIEXPORT void JNICALL Java_org_lwjgl_opengl_GL20C_nglUniformMatrix4fv(JNIEnv *__env, jclass clazz, jint location, jint count, jboolean transpose, jlong valueAddress) {
     glUniformMatrix4fvPROC glUniformMatrix4fv = (glUniformMatrix4fvPROC)tlsGetFunction(483);
     uintptr_t value = (uintptr_t)valueAddress;
     UNUSED_PARAM(clazz)
     glUniformMatrix4fv(location, count, transpose, value);
 }
 
-JNIEXPORT void JNICALL Java_org_lwjgl_opengl_GL20C_nglGetShaderiv__IIJ(JNIEnv *__env, jclass clazz, jint shader, jint pname, jlong paramsAddress) {
+JNIEXPORT void JNICALL Java_org_lwjgl_opengl_GL20C_nglGetShaderiv(JNIEnv *__env, jclass clazz, jint shader, jint pname, jlong paramsAddress) {
     glGetShaderivPROC glGetShaderiv = (glGetShaderivPROC)tlsGetFunction(484);
     uintptr_t params = (uintptr_t)paramsAddress;
     UNUSED_PARAM(clazz)
     glGetShaderiv(shader, pname, params);
 }
 
-JNIEXPORT void JNICALL Java_org_lwjgl_opengl_GL20C_nglGetProgramiv__IIJ(JNIEnv *__env, jclass clazz, jint program, jint pname, jlong paramsAddress) {
+JNIEXPORT void JNICALL Java_org_lwjgl_opengl_GL20C_nglGetProgramiv(JNIEnv *__env, jclass clazz, jint program, jint pname, jlong paramsAddress) {
     glGetProgramivPROC glGetProgramiv = (glGetProgramivPROC)tlsGetFunction(485);
     uintptr_t params = (uintptr_t)paramsAddress;
     UNUSED_PARAM(clazz)
     glGetProgramiv(program, pname, params);
 }
 
-JNIEXPORT void JNICALL Java_org_lwjgl_opengl_GL20C_nglGetShaderInfoLog__IIJJ(JNIEnv *__env, jclass clazz, jint shader, jint maxLength, jlong lengthAddress, jlong infoLogAddress) {
+JNIEXPORT void JNICALL Java_org_lwjgl_opengl_GL20C_nglGetShaderInfoLog(JNIEnv *__env, jclass clazz, jint shader, jint maxLength, jlong lengthAddress, jlong infoLogAddress) {
     glGetShaderInfoLogPROC glGetShaderInfoLog = (glGetShaderInfoLogPROC)tlsGetFunction(486);
     uintptr_t length = (uintptr_t)lengthAddress;
     uintptr_t infoLog = (uintptr_t)infoLogAddress;
@@ -329,7 +329,7 @@ JNIEXPORT void JNICALL Java_org_lwjgl_opengl_GL20C_nglGetShaderInfoLog__IIJJ(JNI
     glGetShaderInfoLog(shader, maxLength, length, infoLog);
 }
 
-JNIEXPORT void JNICALL Java_org_lwjgl_opengl_GL20C_nglGetProgramInfoLog__IIJJ(JNIEnv *__env, jclass clazz, jint program, jint maxLength, jlong lengthAddress, jlong infoLogAddress) {
+JNIEXPORT void JNICALL Java_org_lwjgl_opengl_GL20C_nglGetProgramInfoLog(JNIEnv *__env, jclass clazz, jint program, jint maxLength, jlong lengthAddress, jlong infoLogAddress) {
     glGetProgramInfoLogPROC glGetProgramInfoLog = (glGetProgramInfoLogPROC)tlsGetFunction(487);
     uintptr_t length = (uintptr_t)lengthAddress;
     uintptr_t infoLog = (uintptr_t)infoLogAddress;
@@ -337,7 +337,7 @@ JNIEXPORT void JNICALL Java_org_lwjgl_opengl_GL20C_nglGetProgramInfoLog__IIJJ(JN
     glGetProgramInfoLog(program, maxLength, length, infoLog);
 }
 
-JNIEXPORT void JNICALL Java_org_lwjgl_opengl_GL20C_nglGetAttachedShaders__IIJJ(JNIEnv *__env, jclass clazz, jint program, jint maxCount, jlong countAddress, jlong shadersAddress) {
+JNIEXPORT void JNICALL Java_org_lwjgl_opengl_GL20C_nglGetAttachedShaders(JNIEnv *__env, jclass clazz, jint program, jint maxCount, jlong countAddress, jlong shadersAddress) {
     glGetAttachedShadersPROC glGetAttachedShaders = (glGetAttachedShadersPROC)tlsGetFunction(488);
     uintptr_t count = (uintptr_t)countAddress;
     uintptr_t shaders = (uintptr_t)shadersAddress;
@@ -352,7 +352,7 @@ JNIEXPORT jint JNICALL Java_org_lwjgl_opengl_GL20C_nglGetUniformLocation(JNIEnv 
     return glGetUniformLocation(program, name);
 }
 
-JNIEXPORT void JNICALL Java_org_lwjgl_opengl_GL20C_nglGetActiveUniform__IIIJJJJ(JNIEnv *__env, jclass clazz, jint program, jint index, jint maxLength, jlong lengthAddress, jlong sizeAddress, jlong typeAddress, jlong nameAddress) {
+JNIEXPORT void JNICALL Java_org_lwjgl_opengl_GL20C_nglGetActiveUniform(JNIEnv *__env, jclass clazz, jint program, jint index, jint maxLength, jlong lengthAddress, jlong sizeAddress, jlong typeAddress, jlong nameAddress) {
     glGetActiveUniformPROC glGetActiveUniform = (glGetActiveUniformPROC)tlsGetFunction(490);
     uintptr_t length = (uintptr_t)lengthAddress;
     uintptr_t size = (uintptr_t)sizeAddress;
@@ -362,21 +362,21 @@ JNIEXPORT void JNICALL Java_org_lwjgl_opengl_GL20C_nglGetActiveUniform__IIIJJJJ(
     glGetActiveUniform(program, index, maxLength, length, size, type, name);
 }
 
-JNIEXPORT void JNICALL Java_org_lwjgl_opengl_GL20C_nglGetUniformfv__IIJ(JNIEnv *__env, jclass clazz, jint program, jint location, jlong paramsAddress) {
+JNIEXPORT void JNICALL Java_org_lwjgl_opengl_GL20C_nglGetUniformfv(JNIEnv *__env, jclass clazz, jint program, jint location, jlong paramsAddress) {
     glGetUniformfvPROC glGetUniformfv = (glGetUniformfvPROC)tlsGetFunction(491);
     uintptr_t params = (uintptr_t)paramsAddress;
     UNUSED_PARAM(clazz)
     glGetUniformfv(program, location, params);
 }
 
-JNIEXPORT void JNICALL Java_org_lwjgl_opengl_GL20C_nglGetUniformiv__IIJ(JNIEnv *__env, jclass clazz, jint program, jint location, jlong paramsAddress) {
+JNIEXPORT void JNICALL Java_org_lwjgl_opengl_GL20C_nglGetUniformiv(JNIEnv *__env, jclass clazz, jint program, jint location, jlong paramsAddress) {
     glGetUniformivPROC glGetUniformiv = (glGetUniformivPROC)tlsGetFunction(492);
     uintptr_t params = (uintptr_t)paramsAddress;
     UNUSED_PARAM(clazz)
     glGetUniformiv(program, location, params);
 }
 
-JNIEXPORT void JNICALL Java_org_lwjgl_opengl_GL20C_nglGetShaderSource__IIJJ(JNIEnv *__env, jclass clazz, jint shader, jint maxLength, jlong lengthAddress, jlong sourceAddress) {
+JNIEXPORT void JNICALL Java_org_lwjgl_opengl_GL20C_nglGetShaderSource(JNIEnv *__env, jclass clazz, jint shader, jint maxLength, jlong lengthAddress, jlong sourceAddress) {
     glGetShaderSourcePROC glGetShaderSource = (glGetShaderSourcePROC)tlsGetFunction(493);
     uintptr_t length = (uintptr_t)lengthAddress;
     uintptr_t source = (uintptr_t)sourceAddress;
@@ -462,91 +462,91 @@ JNIEXPORT void JNICALL Java_org_lwjgl_opengl_GL20C_glVertexAttrib4Nub(JNIEnv *__
     glVertexAttrib4Nub(index, (uint8_t)x, (uint8_t)y, (uint8_t)z, (uint8_t)w);
 }
 
-JNIEXPORT void JNICALL Java_org_lwjgl_opengl_GL20C_nglVertexAttrib1fv__IJ(JNIEnv *__env, jclass clazz, jint index, jlong vAddress) {
+JNIEXPORT void JNICALL Java_org_lwjgl_opengl_GL20C_nglVertexAttrib1fv(JNIEnv *__env, jclass clazz, jint index, jlong vAddress) {
     glVertexAttrib1fvPROC glVertexAttrib1fv = (glVertexAttrib1fvPROC)tlsGetFunction(507);
     uintptr_t v = (uintptr_t)vAddress;
     UNUSED_PARAM(clazz)
     glVertexAttrib1fv(index, v);
 }
 
-JNIEXPORT void JNICALL Java_org_lwjgl_opengl_GL20C_nglVertexAttrib1sv__IJ(JNIEnv *__env, jclass clazz, jint index, jlong vAddress) {
+JNIEXPORT void JNICALL Java_org_lwjgl_opengl_GL20C_nglVertexAttrib1sv(JNIEnv *__env, jclass clazz, jint index, jlong vAddress) {
     glVertexAttrib1svPROC glVertexAttrib1sv = (glVertexAttrib1svPROC)tlsGetFunction(508);
     uintptr_t v = (uintptr_t)vAddress;
     UNUSED_PARAM(clazz)
     glVertexAttrib1sv(index, v);
 }
 
-JNIEXPORT void JNICALL Java_org_lwjgl_opengl_GL20C_nglVertexAttrib1dv__IJ(JNIEnv *__env, jclass clazz, jint index, jlong vAddress) {
+JNIEXPORT void JNICALL Java_org_lwjgl_opengl_GL20C_nglVertexAttrib1dv(JNIEnv *__env, jclass clazz, jint index, jlong vAddress) {
     glVertexAttrib1dvPROC glVertexAttrib1dv = (glVertexAttrib1dvPROC)tlsGetFunction(509);
     uintptr_t v = (uintptr_t)vAddress;
     UNUSED_PARAM(clazz)
     glVertexAttrib1dv(index, v);
 }
 
-JNIEXPORT void JNICALL Java_org_lwjgl_opengl_GL20C_nglVertexAttrib2fv__IJ(JNIEnv *__env, jclass clazz, jint index, jlong vAddress) {
+JNIEXPORT void JNICALL Java_org_lwjgl_opengl_GL20C_nglVertexAttrib2fv(JNIEnv *__env, jclass clazz, jint index, jlong vAddress) {
     glVertexAttrib2fvPROC glVertexAttrib2fv = (glVertexAttrib2fvPROC)tlsGetFunction(510);
     uintptr_t v = (uintptr_t)vAddress;
     UNUSED_PARAM(clazz)
     glVertexAttrib2fv(index, v);
 }
 
-JNIEXPORT void JNICALL Java_org_lwjgl_opengl_GL20C_nglVertexAttrib2sv__IJ(JNIEnv *__env, jclass clazz, jint index, jlong vAddress) {
+JNIEXPORT void JNICALL Java_org_lwjgl_opengl_GL20C_nglVertexAttrib2sv(JNIEnv *__env, jclass clazz, jint index, jlong vAddress) {
     glVertexAttrib2svPROC glVertexAttrib2sv = (glVertexAttrib2svPROC)tlsGetFunction(511);
     uintptr_t v = (uintptr_t)vAddress;
     UNUSED_PARAM(clazz)
     glVertexAttrib2sv(index, v);
 }
 
-JNIEXPORT void JNICALL Java_org_lwjgl_opengl_GL20C_nglVertexAttrib2dv__IJ(JNIEnv *__env, jclass clazz, jint index, jlong vAddress) {
+JNIEXPORT void JNICALL Java_org_lwjgl_opengl_GL20C_nglVertexAttrib2dv(JNIEnv *__env, jclass clazz, jint index, jlong vAddress) {
     glVertexAttrib2dvPROC glVertexAttrib2dv = (glVertexAttrib2dvPROC)tlsGetFunction(512);
     uintptr_t v = (uintptr_t)vAddress;
     UNUSED_PARAM(clazz)
     glVertexAttrib2dv(index, v);
 }
 
-JNIEXPORT void JNICALL Java_org_lwjgl_opengl_GL20C_nglVertexAttrib3fv__IJ(JNIEnv *__env, jclass clazz, jint index, jlong vAddress) {
+JNIEXPORT void JNICALL Java_org_lwjgl_opengl_GL20C_nglVertexAttrib3fv(JNIEnv *__env, jclass clazz, jint index, jlong vAddress) {
     glVertexAttrib3fvPROC glVertexAttrib3fv = (glVertexAttrib3fvPROC)tlsGetFunction(513);
     uintptr_t v = (uintptr_t)vAddress;
     UNUSED_PARAM(clazz)
     glVertexAttrib3fv(index, v);
 }
 
-JNIEXPORT void JNICALL Java_org_lwjgl_opengl_GL20C_nglVertexAttrib3sv__IJ(JNIEnv *__env, jclass clazz, jint index, jlong vAddress) {
+JNIEXPORT void JNICALL Java_org_lwjgl_opengl_GL20C_nglVertexAttrib3sv(JNIEnv *__env, jclass clazz, jint index, jlong vAddress) {
     glVertexAttrib3svPROC glVertexAttrib3sv = (glVertexAttrib3svPROC)tlsGetFunction(514);
     uintptr_t v = (uintptr_t)vAddress;
     UNUSED_PARAM(clazz)
     glVertexAttrib3sv(index, v);
 }
 
-JNIEXPORT void JNICALL Java_org_lwjgl_opengl_GL20C_nglVertexAttrib3dv__IJ(JNIEnv *__env, jclass clazz, jint index, jlong vAddress) {
+JNIEXPORT void JNICALL Java_org_lwjgl_opengl_GL20C_nglVertexAttrib3dv(JNIEnv *__env, jclass clazz, jint index, jlong vAddress) {
     glVertexAttrib3dvPROC glVertexAttrib3dv = (glVertexAttrib3dvPROC)tlsGetFunction(515);
     uintptr_t v = (uintptr_t)vAddress;
     UNUSED_PARAM(clazz)
     glVertexAttrib3dv(index, v);
 }
 
-JNIEXPORT void JNICALL Java_org_lwjgl_opengl_GL20C_nglVertexAttrib4fv__IJ(JNIEnv *__env, jclass clazz, jint index, jlong vAddress) {
+JNIEXPORT void JNICALL Java_org_lwjgl_opengl_GL20C_nglVertexAttrib4fv(JNIEnv *__env, jclass clazz, jint index, jlong vAddress) {
     glVertexAttrib4fvPROC glVertexAttrib4fv = (glVertexAttrib4fvPROC)tlsGetFunction(516);
     uintptr_t v = (uintptr_t)vAddress;
     UNUSED_PARAM(clazz)
     glVertexAttrib4fv(index, v);
 }
 
-JNIEXPORT void JNICALL Java_org_lwjgl_opengl_GL20C_nglVertexAttrib4sv__IJ(JNIEnv *__env, jclass clazz, jint index, jlong vAddress) {
+JNIEXPORT void JNICALL Java_org_lwjgl_opengl_GL20C_nglVertexAttrib4sv(JNIEnv *__env, jclass clazz, jint index, jlong vAddress) {
     glVertexAttrib4svPROC glVertexAttrib4sv = (glVertexAttrib4svPROC)tlsGetFunction(517);
     uintptr_t v = (uintptr_t)vAddress;
     UNUSED_PARAM(clazz)
     glVertexAttrib4sv(index, v);
 }
 
-JNIEXPORT void JNICALL Java_org_lwjgl_opengl_GL20C_nglVertexAttrib4dv__IJ(JNIEnv *__env, jclass clazz, jint index, jlong vAddress) {
+JNIEXPORT void JNICALL Java_org_lwjgl_opengl_GL20C_nglVertexAttrib4dv(JNIEnv *__env, jclass clazz, jint index, jlong vAddress) {
     glVertexAttrib4dvPROC glVertexAttrib4dv = (glVertexAttrib4dvPROC)tlsGetFunction(518);
     uintptr_t v = (uintptr_t)vAddress;
     UNUSED_PARAM(clazz)
     glVertexAttrib4dv(index, v);
 }
 
-JNIEXPORT void JNICALL Java_org_lwjgl_opengl_GL20C_nglVertexAttrib4iv__IJ(JNIEnv *__env, jclass clazz, jint index, jlong vAddress) {
+JNIEXPORT void JNICALL Java_org_lwjgl_opengl_GL20C_nglVertexAttrib4iv(JNIEnv *__env, jclass clazz, jint index, jlong vAddress) {
     glVertexAttrib4ivPROC glVertexAttrib4iv = (glVertexAttrib4ivPROC)tlsGetFunction(519);
     uintptr_t v = (uintptr_t)vAddress;
     UNUSED_PARAM(clazz)
@@ -567,14 +567,14 @@ JNIEXPORT void JNICALL Java_org_lwjgl_opengl_GL20C_nglVertexAttrib4ubv(JNIEnv *_
     glVertexAttrib4ubv(index, v);
 }
 
-JNIEXPORT void JNICALL Java_org_lwjgl_opengl_GL20C_nglVertexAttrib4usv__IJ(JNIEnv *__env, jclass clazz, jint index, jlong vAddress) {
+JNIEXPORT void JNICALL Java_org_lwjgl_opengl_GL20C_nglVertexAttrib4usv(JNIEnv *__env, jclass clazz, jint index, jlong vAddress) {
     glVertexAttrib4usvPROC glVertexAttrib4usv = (glVertexAttrib4usvPROC)tlsGetFunction(522);
     uintptr_t v = (uintptr_t)vAddress;
     UNUSED_PARAM(clazz)
     glVertexAttrib4usv(index, v);
 }
 
-JNIEXPORT void JNICALL Java_org_lwjgl_opengl_GL20C_nglVertexAttrib4uiv__IJ(JNIEnv *__env, jclass clazz, jint index, jlong vAddress) {
+JNIEXPORT void JNICALL Java_org_lwjgl_opengl_GL20C_nglVertexAttrib4uiv(JNIEnv *__env, jclass clazz, jint index, jlong vAddress) {
     glVertexAttrib4uivPROC glVertexAttrib4uiv = (glVertexAttrib4uivPROC)tlsGetFunction(523);
     uintptr_t v = (uintptr_t)vAddress;
     UNUSED_PARAM(clazz)
@@ -588,14 +588,14 @@ JNIEXPORT void JNICALL Java_org_lwjgl_opengl_GL20C_nglVertexAttrib4Nbv(JNIEnv *_
     glVertexAttrib4Nbv(index, v);
 }
 
-JNIEXPORT void JNICALL Java_org_lwjgl_opengl_GL20C_nglVertexAttrib4Nsv__IJ(JNIEnv *__env, jclass clazz, jint index, jlong vAddress) {
+JNIEXPORT void JNICALL Java_org_lwjgl_opengl_GL20C_nglVertexAttrib4Nsv(JNIEnv *__env, jclass clazz, jint index, jlong vAddress) {
     glVertexAttrib4NsvPROC glVertexAttrib4Nsv = (glVertexAttrib4NsvPROC)tlsGetFunction(525);
     uintptr_t v = (uintptr_t)vAddress;
     UNUSED_PARAM(clazz)
     glVertexAttrib4Nsv(index, v);
 }
 
-JNIEXPORT void JNICALL Java_org_lwjgl_opengl_GL20C_nglVertexAttrib4Niv__IJ(JNIEnv *__env, jclass clazz, jint index, jlong vAddress) {
+JNIEXPORT void JNICALL Java_org_lwjgl_opengl_GL20C_nglVertexAttrib4Niv(JNIEnv *__env, jclass clazz, jint index, jlong vAddress) {
     glVertexAttrib4NivPROC glVertexAttrib4Niv = (glVertexAttrib4NivPROC)tlsGetFunction(526);
     uintptr_t v = (uintptr_t)vAddress;
     UNUSED_PARAM(clazz)
@@ -609,14 +609,14 @@ JNIEXPORT void JNICALL Java_org_lwjgl_opengl_GL20C_nglVertexAttrib4Nubv(JNIEnv *
     glVertexAttrib4Nubv(index, v);
 }
 
-JNIEXPORT void JNICALL Java_org_lwjgl_opengl_GL20C_nglVertexAttrib4Nusv__IJ(JNIEnv *__env, jclass clazz, jint index, jlong vAddress) {
+JNIEXPORT void JNICALL Java_org_lwjgl_opengl_GL20C_nglVertexAttrib4Nusv(JNIEnv *__env, jclass clazz, jint index, jlong vAddress) {
     glVertexAttrib4NusvPROC glVertexAttrib4Nusv = (glVertexAttrib4NusvPROC)tlsGetFunction(528);
     uintptr_t v = (uintptr_t)vAddress;
     UNUSED_PARAM(clazz)
     glVertexAttrib4Nusv(index, v);
 }
 
-JNIEXPORT void JNICALL Java_org_lwjgl_opengl_GL20C_nglVertexAttrib4Nuiv__IJ(JNIEnv *__env, jclass clazz, jint index, jlong vAddress) {
+JNIEXPORT void JNICALL Java_org_lwjgl_opengl_GL20C_nglVertexAttrib4Nuiv(JNIEnv *__env, jclass clazz, jint index, jlong vAddress) {
     glVertexAttrib4NuivPROC glVertexAttrib4Nuiv = (glVertexAttrib4NuivPROC)tlsGetFunction(529);
     uintptr_t v = (uintptr_t)vAddress;
     UNUSED_PARAM(clazz)
@@ -649,7 +649,7 @@ JNIEXPORT void JNICALL Java_org_lwjgl_opengl_GL20C_nglBindAttribLocation(JNIEnv 
     glBindAttribLocation(program, index, name);
 }
 
-JNIEXPORT void JNICALL Java_org_lwjgl_opengl_GL20C_nglGetActiveAttrib__IIIJJJJ(JNIEnv *__env, jclass clazz, jint program, jint index, jint maxLength, jlong lengthAddress, jlong sizeAddress, jlong typeAddress, jlong nameAddress) {
+JNIEXPORT void JNICALL Java_org_lwjgl_opengl_GL20C_nglGetActiveAttrib(JNIEnv *__env, jclass clazz, jint program, jint index, jint maxLength, jlong lengthAddress, jlong sizeAddress, jlong typeAddress, jlong nameAddress) {
     glGetActiveAttribPROC glGetActiveAttrib = (glGetActiveAttribPROC)tlsGetFunction(534);
     uintptr_t length = (uintptr_t)lengthAddress;
     uintptr_t size = (uintptr_t)sizeAddress;
@@ -666,21 +666,21 @@ JNIEXPORT jint JNICALL Java_org_lwjgl_opengl_GL20C_nglGetAttribLocation(JNIEnv *
     return glGetAttribLocation(program, name);
 }
 
-JNIEXPORT void JNICALL Java_org_lwjgl_opengl_GL20C_nglGetVertexAttribiv__IIJ(JNIEnv *__env, jclass clazz, jint index, jint pname, jlong paramsAddress) {
+JNIEXPORT void JNICALL Java_org_lwjgl_opengl_GL20C_nglGetVertexAttribiv(JNIEnv *__env, jclass clazz, jint index, jint pname, jlong paramsAddress) {
     glGetVertexAttribivPROC glGetVertexAttribiv = (glGetVertexAttribivPROC)tlsGetFunction(536);
     uintptr_t params = (uintptr_t)paramsAddress;
     UNUSED_PARAM(clazz)
     glGetVertexAttribiv(index, pname, params);
 }
 
-JNIEXPORT void JNICALL Java_org_lwjgl_opengl_GL20C_nglGetVertexAttribfv__IIJ(JNIEnv *__env, jclass clazz, jint index, jint pname, jlong paramsAddress) {
+JNIEXPORT void JNICALL Java_org_lwjgl_opengl_GL20C_nglGetVertexAttribfv(JNIEnv *__env, jclass clazz, jint index, jint pname, jlong paramsAddress) {
     glGetVertexAttribfvPROC glGetVertexAttribfv = (glGetVertexAttribfvPROC)tlsGetFunction(537);
     uintptr_t params = (uintptr_t)paramsAddress;
     UNUSED_PARAM(clazz)
     glGetVertexAttribfv(index, pname, params);
 }
 
-JNIEXPORT void JNICALL Java_org_lwjgl_opengl_GL20C_nglGetVertexAttribdv__IIJ(JNIEnv *__env, jclass clazz, jint index, jint pname, jlong paramsAddress) {
+JNIEXPORT void JNICALL Java_org_lwjgl_opengl_GL20C_nglGetVertexAttribdv(JNIEnv *__env, jclass clazz, jint index, jint pname, jlong paramsAddress) {
     glGetVertexAttribdvPROC glGetVertexAttribdv = (glGetVertexAttribdvPROC)tlsGetFunction(538);
     uintptr_t params = (uintptr_t)paramsAddress;
     UNUSED_PARAM(clazz)
@@ -694,7 +694,7 @@ JNIEXPORT void JNICALL Java_org_lwjgl_opengl_GL20C_nglGetVertexAttribPointerv(JN
     glGetVertexAttribPointerv(index, pname, pointer);
 }
 
-JNIEXPORT void JNICALL Java_org_lwjgl_opengl_GL20C_nglDrawBuffers__IJ(JNIEnv *__env, jclass clazz, jint n, jlong bufsAddress) {
+JNIEXPORT void JNICALL Java_org_lwjgl_opengl_GL20C_nglDrawBuffers(JNIEnv *__env, jclass clazz, jint n, jlong bufsAddress) {
     glDrawBuffersPROC glDrawBuffers = (glDrawBuffersPROC)tlsGetFunction(540);
     uintptr_t bufs = (uintptr_t)bufsAddress;
     UNUSED_PARAM(clazz)

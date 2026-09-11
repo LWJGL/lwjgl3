@@ -13,7 +13,6 @@ import org.lwjgl.*;
 import org.lwjgl.system.*;
 
 import static org.lwjgl.system.MemoryUtil.*;
-import static org.lwjgl.system.MemoryStack.*;
 
 /**
  * <pre>{@code
@@ -40,7 +39,7 @@ public class VkPhysicalDeviceShaderCoreProperties2AMD extends Struct<VkPhysicalD
         ACTIVECOMPUTEUNITCOUNT;
 
     static {
-        Layout layout = __struct(
+        var layout = __struct(
             __member(4),
             __member(POINTER_SIZE),
             __member(4),
@@ -72,24 +71,21 @@ public class VkPhysicalDeviceShaderCoreProperties2AMD extends Struct<VkPhysicalD
      * <p>The created instance holds a strong reference to the container object.</p>
      */
     public VkPhysicalDeviceShaderCoreProperties2AMD(ByteBuffer container) {
-        super(memAddress(container), __checkContainer(container, SIZEOF));
+        __checkContainer(container, SIZEOF);
+        super(memAddress(container), container);
     }
 
     @Override
     public int sizeof() { return SIZEOF; }
 
     /** @return the value of the {@code sType} field. */
-    @NativeType("VkStructureType")
-    public int sType() { return nsType(address()); }
+    public @NativeType("VkStructureType") int sType() { return nsType(address()); }
     /** @return the value of the {@code pNext} field. */
-    @NativeType("void *")
-    public long pNext() { return npNext(address()); }
+    public @NativeType("void *") long pNext() { return npNext(address()); }
     /** @return the value of the {@code shaderCoreFeatures} field. */
-    @NativeType("VkShaderCorePropertiesFlagsAMD")
-    public int shaderCoreFeatures() { return nshaderCoreFeatures(address()); }
+    public @NativeType("VkShaderCorePropertiesFlagsAMD") int shaderCoreFeatures() { return nshaderCoreFeatures(address()); }
     /** @return the value of the {@code activeComputeUnitCount} field. */
-    @NativeType("uint32_t")
-    public int activeComputeUnitCount() { return nactiveComputeUnitCount(address()); }
+    public @NativeType("uint32_t") int activeComputeUnitCount() { return nactiveComputeUnitCount(address()); }
 
     /** Sets the specified value to the {@code sType} field. */
     public VkPhysicalDeviceShaderCoreProperties2AMD sType(@NativeType("VkStructureType") int value) { nsType(address(), value); return this; }
@@ -105,7 +101,6 @@ public class VkPhysicalDeviceShaderCoreProperties2AMD extends Struct<VkPhysicalD
     ) {
         sType(sType);
         pNext(pNext);
-
         return this;
     }
 
@@ -135,7 +130,7 @@ public class VkPhysicalDeviceShaderCoreProperties2AMD extends Struct<VkPhysicalD
 
     /** Returns a new {@code VkPhysicalDeviceShaderCoreProperties2AMD} instance allocated with {@link BufferUtils}. */
     public static VkPhysicalDeviceShaderCoreProperties2AMD create() {
-        ByteBuffer container = BufferUtils.createByteBuffer(SIZEOF);
+        var container = BufferUtils.createByteBuffer(SIZEOF);
         return new VkPhysicalDeviceShaderCoreProperties2AMD(memAddress(container), container);
     }
 
@@ -173,7 +168,7 @@ public class VkPhysicalDeviceShaderCoreProperties2AMD extends Struct<VkPhysicalD
      * @param capacity the buffer capacity
      */
     public static VkPhysicalDeviceShaderCoreProperties2AMD.Buffer create(int capacity) {
-        ByteBuffer container = __create(capacity, SIZEOF);
+        var container = __create(capacity, SIZEOF);
         return new Buffer(memAddress(container), container, -1, 0, capacity, capacity);
     }
 
@@ -232,13 +227,13 @@ public class VkPhysicalDeviceShaderCoreProperties2AMD extends Struct<VkPhysicalD
 
     // -----------------------------------
 
-    /** Unsafe version of {@link #sType}. */
+    /** Unsafe version of {@link #sType() sType}. */
     public static int nsType(long struct) { return memGetInt(struct + VkPhysicalDeviceShaderCoreProperties2AMD.STYPE); }
-    /** Unsafe version of {@link #pNext}. */
+    /** Unsafe version of {@link #pNext() pNext}. */
     public static long npNext(long struct) { return memGetAddress(struct + VkPhysicalDeviceShaderCoreProperties2AMD.PNEXT); }
-    /** Unsafe version of {@link #shaderCoreFeatures}. */
+    /** Unsafe version of {@link #shaderCoreFeatures() shaderCoreFeatures}. */
     public static int nshaderCoreFeatures(long struct) { return memGetInt(struct + VkPhysicalDeviceShaderCoreProperties2AMD.SHADERCOREFEATURES); }
-    /** Unsafe version of {@link #activeComputeUnitCount}. */
+    /** Unsafe version of {@link #activeComputeUnitCount() activeComputeUnitCount}. */
     public static int nactiveComputeUnitCount(long struct) { return memGetInt(struct + VkPhysicalDeviceShaderCoreProperties2AMD.ACTIVECOMPUTEUNITCOUNT); }
 
     /** Unsafe version of {@link #sType(int) sType}. */
@@ -290,17 +285,13 @@ public class VkPhysicalDeviceShaderCoreProperties2AMD extends Struct<VkPhysicalD
         }
 
         /** @return the value of the {@code sType} field. */
-        @NativeType("VkStructureType")
-        public int sType() { return VkPhysicalDeviceShaderCoreProperties2AMD.nsType(address()); }
+        public @NativeType("VkStructureType") int sType() { return VkPhysicalDeviceShaderCoreProperties2AMD.nsType(address()); }
         /** @return the value of the {@code pNext} field. */
-        @NativeType("void *")
-        public long pNext() { return VkPhysicalDeviceShaderCoreProperties2AMD.npNext(address()); }
+        public @NativeType("void *") long pNext() { return VkPhysicalDeviceShaderCoreProperties2AMD.npNext(address()); }
         /** @return the value of the {@code shaderCoreFeatures} field. */
-        @NativeType("VkShaderCorePropertiesFlagsAMD")
-        public int shaderCoreFeatures() { return VkPhysicalDeviceShaderCoreProperties2AMD.nshaderCoreFeatures(address()); }
+        public @NativeType("VkShaderCorePropertiesFlagsAMD") int shaderCoreFeatures() { return VkPhysicalDeviceShaderCoreProperties2AMD.nshaderCoreFeatures(address()); }
         /** @return the value of the {@code activeComputeUnitCount} field. */
-        @NativeType("uint32_t")
-        public int activeComputeUnitCount() { return VkPhysicalDeviceShaderCoreProperties2AMD.nactiveComputeUnitCount(address()); }
+        public @NativeType("uint32_t") int activeComputeUnitCount() { return VkPhysicalDeviceShaderCoreProperties2AMD.nactiveComputeUnitCount(address()); }
 
         /** Sets the specified value to the {@code sType} field. */
         public VkPhysicalDeviceShaderCoreProperties2AMD.Buffer sType(@NativeType("VkStructureType") int value) { VkPhysicalDeviceShaderCoreProperties2AMD.nsType(address(), value); return this; }

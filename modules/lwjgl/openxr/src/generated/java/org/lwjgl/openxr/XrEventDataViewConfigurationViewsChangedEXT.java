@@ -13,7 +13,6 @@ import org.lwjgl.*;
 import org.lwjgl.system.*;
 
 import static org.lwjgl.system.MemoryUtil.*;
-import static org.lwjgl.system.MemoryStack.*;
 
 /**
  * <pre>{@code
@@ -40,7 +39,7 @@ public class XrEventDataViewConfigurationViewsChangedEXT extends Struct<XrEventD
         VIEWCONFIGURATIONTYPE;
 
     static {
-        Layout layout = __struct(
+        var layout = __struct(
             __member(4),
             __member(POINTER_SIZE),
             __member(8),
@@ -72,24 +71,21 @@ public class XrEventDataViewConfigurationViewsChangedEXT extends Struct<XrEventD
      * <p>The created instance holds a strong reference to the container object.</p>
      */
     public XrEventDataViewConfigurationViewsChangedEXT(ByteBuffer container) {
-        super(memAddress(container), __checkContainer(container, SIZEOF));
+        __checkContainer(container, SIZEOF);
+        super(memAddress(container), container);
     }
 
     @Override
     public int sizeof() { return SIZEOF; }
 
     /** @return the value of the {@code type} field. */
-    @NativeType("XrStructureType")
-    public int type() { return ntype(address()); }
+    public @NativeType("XrStructureType") int type() { return ntype(address()); }
     /** @return the value of the {@code next} field. */
-    @NativeType("void const *")
-    public long next() { return nnext(address()); }
+    public @NativeType("void const *") long next() { return nnext(address()); }
     /** @return the value of the {@code systemId} field. */
-    @NativeType("XrSystemId")
-    public long systemId() { return nsystemId(address()); }
+    public @NativeType("XrSystemId") long systemId() { return nsystemId(address()); }
     /** @return the value of the {@code viewConfigurationType} field. */
-    @NativeType("XrViewConfigurationType")
-    public int viewConfigurationType() { return nviewConfigurationType(address()); }
+    public @NativeType("XrViewConfigurationType") int viewConfigurationType() { return nviewConfigurationType(address()); }
 
     /** Sets the specified value to the {@code type} field. */
     public XrEventDataViewConfigurationViewsChangedEXT type(@NativeType("XrStructureType") int value) { ntype(address(), value); return this; }
@@ -105,7 +101,6 @@ public class XrEventDataViewConfigurationViewsChangedEXT extends Struct<XrEventD
     ) {
         type(type);
         next(next);
-
         return this;
     }
 
@@ -135,7 +130,7 @@ public class XrEventDataViewConfigurationViewsChangedEXT extends Struct<XrEventD
 
     /** Returns a new {@code XrEventDataViewConfigurationViewsChangedEXT} instance allocated with {@link BufferUtils}. */
     public static XrEventDataViewConfigurationViewsChangedEXT create() {
-        ByteBuffer container = BufferUtils.createByteBuffer(SIZEOF);
+        var container = BufferUtils.createByteBuffer(SIZEOF);
         return new XrEventDataViewConfigurationViewsChangedEXT(memAddress(container), container);
     }
 
@@ -178,7 +173,7 @@ public class XrEventDataViewConfigurationViewsChangedEXT extends Struct<XrEventD
      * @param capacity the buffer capacity
      */
     public static XrEventDataViewConfigurationViewsChangedEXT.Buffer create(int capacity) {
-        ByteBuffer container = __create(capacity, SIZEOF);
+        var container = __create(capacity, SIZEOF);
         return new Buffer(memAddress(container), container, -1, 0, capacity, capacity);
     }
 
@@ -242,13 +237,13 @@ public class XrEventDataViewConfigurationViewsChangedEXT extends Struct<XrEventD
 
     // -----------------------------------
 
-    /** Unsafe version of {@link #type}. */
+    /** Unsafe version of {@link #type() type}. */
     public static int ntype(long struct) { return memGetInt(struct + XrEventDataViewConfigurationViewsChangedEXT.TYPE); }
-    /** Unsafe version of {@link #next}. */
+    /** Unsafe version of {@link #next() next}. */
     public static long nnext(long struct) { return memGetAddress(struct + XrEventDataViewConfigurationViewsChangedEXT.NEXT); }
-    /** Unsafe version of {@link #systemId}. */
+    /** Unsafe version of {@link #systemId() systemId}. */
     public static long nsystemId(long struct) { return memGetLong(struct + XrEventDataViewConfigurationViewsChangedEXT.SYSTEMID); }
-    /** Unsafe version of {@link #viewConfigurationType}. */
+    /** Unsafe version of {@link #viewConfigurationType() viewConfigurationType}. */
     public static int nviewConfigurationType(long struct) { return memGetInt(struct + XrEventDataViewConfigurationViewsChangedEXT.VIEWCONFIGURATIONTYPE); }
 
     /** Unsafe version of {@link #type(int) type}. */
@@ -300,17 +295,13 @@ public class XrEventDataViewConfigurationViewsChangedEXT extends Struct<XrEventD
         }
 
         /** @return the value of the {@code type} field. */
-        @NativeType("XrStructureType")
-        public int type() { return XrEventDataViewConfigurationViewsChangedEXT.ntype(address()); }
+        public @NativeType("XrStructureType") int type() { return XrEventDataViewConfigurationViewsChangedEXT.ntype(address()); }
         /** @return the value of the {@code next} field. */
-        @NativeType("void const *")
-        public long next() { return XrEventDataViewConfigurationViewsChangedEXT.nnext(address()); }
+        public @NativeType("void const *") long next() { return XrEventDataViewConfigurationViewsChangedEXT.nnext(address()); }
         /** @return the value of the {@code systemId} field. */
-        @NativeType("XrSystemId")
-        public long systemId() { return XrEventDataViewConfigurationViewsChangedEXT.nsystemId(address()); }
+        public @NativeType("XrSystemId") long systemId() { return XrEventDataViewConfigurationViewsChangedEXT.nsystemId(address()); }
         /** @return the value of the {@code viewConfigurationType} field. */
-        @NativeType("XrViewConfigurationType")
-        public int viewConfigurationType() { return XrEventDataViewConfigurationViewsChangedEXT.nviewConfigurationType(address()); }
+        public @NativeType("XrViewConfigurationType") int viewConfigurationType() { return XrEventDataViewConfigurationViewsChangedEXT.nviewConfigurationType(address()); }
 
         /** Sets the specified value to the {@code type} field. */
         public XrEventDataViewConfigurationViewsChangedEXT.Buffer type(@NativeType("XrStructureType") int value) { XrEventDataViewConfigurationViewsChangedEXT.ntype(address(), value); return this; }

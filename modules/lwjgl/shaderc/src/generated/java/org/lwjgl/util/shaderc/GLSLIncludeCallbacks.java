@@ -13,14 +13,13 @@ import org.lwjgl.*;
 import org.lwjgl.system.*;
 
 import static org.lwjgl.system.MemoryUtil.*;
-import static org.lwjgl.system.MemoryStack.*;
 
 /**
  * <pre><code>
  * struct glsl_include_callbacks_t {
- *     {@link GLSLIncludeSystemFuncI glsl_include_system_func} include_system;
- *     {@link GLSLIncludeLocalFuncI glsl_include_local_func} include_local;
- *     {@link GLSLFreeIncludeResultFuncI glsl_free_include_result_func} free_include_result;
+ *     {@link GLSLIncludeSystemFunc glsl_include_system_func} include_system;
+ *     {@link GLSLIncludeLocalFunc glsl_include_local_func} include_local;
+ *     {@link GLSLFreeIncludeResultFunc glsl_free_include_result_func} free_include_result;
  * }</code></pre>
  */
 @NativeType("struct glsl_include_callbacks_t")
@@ -39,11 +38,11 @@ public class GLSLIncludeCallbacks extends Struct<GLSLIncludeCallbacks> implement
         FREE_INCLUDE_RESULT;
 
     static {
-        java.util.Objects.requireNonNull(GLSLIncludeSystemFuncI.DESCRIPTOR);
-        java.util.Objects.requireNonNull(GLSLIncludeLocalFuncI.DESCRIPTOR);
-        java.util.Objects.requireNonNull(GLSLFreeIncludeResultFuncI.DESCRIPTOR);
+        java.util.Objects.requireNonNull(GLSLIncludeSystemFunc.$);
+        java.util.Objects.requireNonNull(GLSLIncludeLocalFunc.$);
+        java.util.Objects.requireNonNull(GLSLFreeIncludeResultFunc.$);
 
-        Layout layout = __struct(
+        var layout = __struct(
             __member(POINTER_SIZE),
             __member(POINTER_SIZE),
             __member(POINTER_SIZE)
@@ -73,39 +72,36 @@ public class GLSLIncludeCallbacks extends Struct<GLSLIncludeCallbacks> implement
      * <p>The created instance holds a strong reference to the container object.</p>
      */
     public GLSLIncludeCallbacks(ByteBuffer container) {
-        super(memAddress(container), __checkContainer(container, SIZEOF));
+        __checkContainer(container, SIZEOF);
+        super(memAddress(container), container);
     }
 
     @Override
     public int sizeof() { return SIZEOF; }
 
     /** @return the value of the {@code include_system} field. */
-    @NativeType("glsl_include_system_func")
-    public @Nullable GLSLIncludeSystemFunc include_system() { return ninclude_system(address()); }
+    public @Nullable @NativeType("glsl_include_system_func") GLSLIncludeSystemFunc include_system() { return ninclude_system(address()); }
     /** @return the value of the {@code include_local} field. */
-    @NativeType("glsl_include_local_func")
-    public @Nullable GLSLIncludeLocalFunc include_local() { return ninclude_local(address()); }
+    public @Nullable @NativeType("glsl_include_local_func") GLSLIncludeLocalFunc include_local() { return ninclude_local(address()); }
     /** @return the value of the {@code free_include_result} field. */
-    @NativeType("glsl_free_include_result_func")
-    public @Nullable GLSLFreeIncludeResultFunc free_include_result() { return nfree_include_result(address()); }
+    public @Nullable @NativeType("glsl_free_include_result_func") GLSLFreeIncludeResultFunc free_include_result() { return nfree_include_result(address()); }
 
     /** Sets the specified value to the {@code include_system} field. */
-    public GLSLIncludeCallbacks include_system(@Nullable @NativeType("glsl_include_system_func") GLSLIncludeSystemFuncI value) { ninclude_system(address(), value); return this; }
+    public GLSLIncludeCallbacks include_system(@Nullable @NativeType("glsl_include_system_func") GLSLIncludeSystemFunc value) { ninclude_system(address(), value); return this; }
     /** Sets the specified value to the {@code include_local} field. */
-    public GLSLIncludeCallbacks include_local(@Nullable @NativeType("glsl_include_local_func") GLSLIncludeLocalFuncI value) { ninclude_local(address(), value); return this; }
+    public GLSLIncludeCallbacks include_local(@Nullable @NativeType("glsl_include_local_func") GLSLIncludeLocalFunc value) { ninclude_local(address(), value); return this; }
     /** Sets the specified value to the {@code free_include_result} field. */
-    public GLSLIncludeCallbacks free_include_result(@Nullable @NativeType("glsl_free_include_result_func") GLSLFreeIncludeResultFuncI value) { nfree_include_result(address(), value); return this; }
+    public GLSLIncludeCallbacks free_include_result(@Nullable @NativeType("glsl_free_include_result_func") GLSLFreeIncludeResultFunc value) { nfree_include_result(address(), value); return this; }
 
     /** Initializes this struct with the specified values. */
     public GLSLIncludeCallbacks set(
-        GLSLIncludeSystemFuncI include_system,
-        GLSLIncludeLocalFuncI include_local,
-        GLSLFreeIncludeResultFuncI free_include_result
+        @Nullable GLSLIncludeSystemFunc include_system,
+        @Nullable GLSLIncludeLocalFunc include_local,
+        @Nullable GLSLFreeIncludeResultFunc free_include_result
     ) {
         include_system(include_system);
         include_local(include_local);
         free_include_result(free_include_result);
-
         return this;
     }
 
@@ -135,7 +131,7 @@ public class GLSLIncludeCallbacks extends Struct<GLSLIncludeCallbacks> implement
 
     /** Returns a new {@code GLSLIncludeCallbacks} instance allocated with {@link BufferUtils}. */
     public static GLSLIncludeCallbacks create() {
-        ByteBuffer container = BufferUtils.createByteBuffer(SIZEOF);
+        var container = BufferUtils.createByteBuffer(SIZEOF);
         return new GLSLIncludeCallbacks(memAddress(container), container);
     }
 
@@ -173,7 +169,7 @@ public class GLSLIncludeCallbacks extends Struct<GLSLIncludeCallbacks> implement
      * @param capacity the buffer capacity
      */
     public static GLSLIncludeCallbacks.Buffer create(int capacity) {
-        ByteBuffer container = __create(capacity, SIZEOF);
+        var container = __create(capacity, SIZEOF);
         return new Buffer(memAddress(container), container, -1, 0, capacity, capacity);
     }
 
@@ -232,19 +228,19 @@ public class GLSLIncludeCallbacks extends Struct<GLSLIncludeCallbacks> implement
 
     // -----------------------------------
 
-    /** Unsafe version of {@link #include_system}. */
+    /** Unsafe version of {@link #include_system() include_system}. */
     public static @Nullable GLSLIncludeSystemFunc ninclude_system(long struct) { return GLSLIncludeSystemFunc.createSafe(memGetAddress(struct + GLSLIncludeCallbacks.INCLUDE_SYSTEM)); }
-    /** Unsafe version of {@link #include_local}. */
+    /** Unsafe version of {@link #include_local() include_local}. */
     public static @Nullable GLSLIncludeLocalFunc ninclude_local(long struct) { return GLSLIncludeLocalFunc.createSafe(memGetAddress(struct + GLSLIncludeCallbacks.INCLUDE_LOCAL)); }
-    /** Unsafe version of {@link #free_include_result}. */
+    /** Unsafe version of {@link #free_include_result() free_include_result}. */
     public static @Nullable GLSLFreeIncludeResultFunc nfree_include_result(long struct) { return GLSLFreeIncludeResultFunc.createSafe(memGetAddress(struct + GLSLIncludeCallbacks.FREE_INCLUDE_RESULT)); }
 
-    /** Unsafe version of {@link #include_system(GLSLIncludeSystemFuncI) include_system}. */
-    public static void ninclude_system(long struct, @Nullable GLSLIncludeSystemFuncI value) { memPutAddress(struct + GLSLIncludeCallbacks.INCLUDE_SYSTEM, memAddressSafe(value)); }
-    /** Unsafe version of {@link #include_local(GLSLIncludeLocalFuncI) include_local}. */
-    public static void ninclude_local(long struct, @Nullable GLSLIncludeLocalFuncI value) { memPutAddress(struct + GLSLIncludeCallbacks.INCLUDE_LOCAL, memAddressSafe(value)); }
-    /** Unsafe version of {@link #free_include_result(GLSLFreeIncludeResultFuncI) free_include_result}. */
-    public static void nfree_include_result(long struct, @Nullable GLSLFreeIncludeResultFuncI value) { memPutAddress(struct + GLSLIncludeCallbacks.FREE_INCLUDE_RESULT, memAddressSafe(value)); }
+    /** Unsafe version of {@link #include_system(GLSLIncludeSystemFunc) include_system}. */
+    public static void ninclude_system(long struct, @Nullable GLSLIncludeSystemFunc value) { memPutAddress(struct + GLSLIncludeCallbacks.INCLUDE_SYSTEM, memAddressSafe(value)); }
+    /** Unsafe version of {@link #include_local(GLSLIncludeLocalFunc) include_local}. */
+    public static void ninclude_local(long struct, @Nullable GLSLIncludeLocalFunc value) { memPutAddress(struct + GLSLIncludeCallbacks.INCLUDE_LOCAL, memAddressSafe(value)); }
+    /** Unsafe version of {@link #free_include_result(GLSLFreeIncludeResultFunc) free_include_result}. */
+    public static void nfree_include_result(long struct, @Nullable GLSLFreeIncludeResultFunc value) { memPutAddress(struct + GLSLIncludeCallbacks.FREE_INCLUDE_RESULT, memAddressSafe(value)); }
 
     // -----------------------------------
 
@@ -290,21 +286,18 @@ public class GLSLIncludeCallbacks extends Struct<GLSLIncludeCallbacks> implement
         }
 
         /** @return the value of the {@code include_system} field. */
-        @NativeType("glsl_include_system_func")
-        public @Nullable GLSLIncludeSystemFunc include_system() { return GLSLIncludeCallbacks.ninclude_system(address()); }
+        public @Nullable @NativeType("glsl_include_system_func") GLSLIncludeSystemFunc include_system() { return GLSLIncludeCallbacks.ninclude_system(address()); }
         /** @return the value of the {@code include_local} field. */
-        @NativeType("glsl_include_local_func")
-        public @Nullable GLSLIncludeLocalFunc include_local() { return GLSLIncludeCallbacks.ninclude_local(address()); }
+        public @Nullable @NativeType("glsl_include_local_func") GLSLIncludeLocalFunc include_local() { return GLSLIncludeCallbacks.ninclude_local(address()); }
         /** @return the value of the {@code free_include_result} field. */
-        @NativeType("glsl_free_include_result_func")
-        public @Nullable GLSLFreeIncludeResultFunc free_include_result() { return GLSLIncludeCallbacks.nfree_include_result(address()); }
+        public @Nullable @NativeType("glsl_free_include_result_func") GLSLFreeIncludeResultFunc free_include_result() { return GLSLIncludeCallbacks.nfree_include_result(address()); }
 
         /** Sets the specified value to the {@code include_system} field. */
-        public GLSLIncludeCallbacks.Buffer include_system(@Nullable @NativeType("glsl_include_system_func") GLSLIncludeSystemFuncI value) { GLSLIncludeCallbacks.ninclude_system(address(), value); return this; }
+        public GLSLIncludeCallbacks.Buffer include_system(@Nullable @NativeType("glsl_include_system_func") GLSLIncludeSystemFunc value) { GLSLIncludeCallbacks.ninclude_system(address(), value); return this; }
         /** Sets the specified value to the {@code include_local} field. */
-        public GLSLIncludeCallbacks.Buffer include_local(@Nullable @NativeType("glsl_include_local_func") GLSLIncludeLocalFuncI value) { GLSLIncludeCallbacks.ninclude_local(address(), value); return this; }
+        public GLSLIncludeCallbacks.Buffer include_local(@Nullable @NativeType("glsl_include_local_func") GLSLIncludeLocalFunc value) { GLSLIncludeCallbacks.ninclude_local(address(), value); return this; }
         /** Sets the specified value to the {@code free_include_result} field. */
-        public GLSLIncludeCallbacks.Buffer free_include_result(@Nullable @NativeType("glsl_free_include_result_func") GLSLFreeIncludeResultFuncI value) { GLSLIncludeCallbacks.nfree_include_result(address(), value); return this; }
+        public GLSLIncludeCallbacks.Buffer free_include_result(@Nullable @NativeType("glsl_free_include_result_func") GLSLFreeIncludeResultFunc value) { GLSLIncludeCallbacks.nfree_include_result(address(), value); return this; }
 
     }
 

@@ -13,7 +13,6 @@ import org.lwjgl.*;
 import org.lwjgl.system.*;
 
 import static org.lwjgl.system.MemoryUtil.*;
-import static org.lwjgl.system.MemoryStack.*;
 
 /**
  * <pre>{@code
@@ -40,7 +39,7 @@ public class XrVPSAvailabilityCheckCompletionANDROID extends Struct<XrVPSAvailab
         AVAILABILITY;
 
     static {
-        Layout layout = __struct(
+        var layout = __struct(
             __member(4),
             __member(POINTER_SIZE),
             __member(4),
@@ -72,24 +71,21 @@ public class XrVPSAvailabilityCheckCompletionANDROID extends Struct<XrVPSAvailab
      * <p>The created instance holds a strong reference to the container object.</p>
      */
     public XrVPSAvailabilityCheckCompletionANDROID(ByteBuffer container) {
-        super(memAddress(container), __checkContainer(container, SIZEOF));
+        __checkContainer(container, SIZEOF);
+        super(memAddress(container), container);
     }
 
     @Override
     public int sizeof() { return SIZEOF; }
 
     /** @return the value of the {@code type} field. */
-    @NativeType("XrStructureType")
-    public int type() { return ntype(address()); }
+    public @NativeType("XrStructureType") int type() { return ntype(address()); }
     /** @return the value of the {@code next} field. */
-    @NativeType("void *")
-    public long next() { return nnext(address()); }
+    public @NativeType("void *") long next() { return nnext(address()); }
     /** @return the value of the {@code futureResult} field. */
-    @NativeType("XrResult")
-    public int futureResult() { return nfutureResult(address()); }
+    public @NativeType("XrResult") int futureResult() { return nfutureResult(address()); }
     /** @return the value of the {@code availability} field. */
-    @NativeType("XrVPSAvailabilityANDROID")
-    public int availability() { return navailability(address()); }
+    public @NativeType("XrVPSAvailabilityANDROID") int availability() { return navailability(address()); }
 
     /** Sets the specified value to the {@code type} field. */
     public XrVPSAvailabilityCheckCompletionANDROID type(@NativeType("XrStructureType") int value) { ntype(address(), value); return this; }
@@ -113,7 +109,6 @@ public class XrVPSAvailabilityCheckCompletionANDROID extends Struct<XrVPSAvailab
         next(next);
         futureResult(futureResult);
         availability(availability);
-
         return this;
     }
 
@@ -143,7 +138,7 @@ public class XrVPSAvailabilityCheckCompletionANDROID extends Struct<XrVPSAvailab
 
     /** Returns a new {@code XrVPSAvailabilityCheckCompletionANDROID} instance allocated with {@link BufferUtils}. */
     public static XrVPSAvailabilityCheckCompletionANDROID create() {
-        ByteBuffer container = BufferUtils.createByteBuffer(SIZEOF);
+        var container = BufferUtils.createByteBuffer(SIZEOF);
         return new XrVPSAvailabilityCheckCompletionANDROID(memAddress(container), container);
     }
 
@@ -186,7 +181,7 @@ public class XrVPSAvailabilityCheckCompletionANDROID extends Struct<XrVPSAvailab
      * @param capacity the buffer capacity
      */
     public static XrVPSAvailabilityCheckCompletionANDROID.Buffer create(int capacity) {
-        ByteBuffer container = __create(capacity, SIZEOF);
+        var container = __create(capacity, SIZEOF);
         return new Buffer(memAddress(container), container, -1, 0, capacity, capacity);
     }
 
@@ -250,13 +245,13 @@ public class XrVPSAvailabilityCheckCompletionANDROID extends Struct<XrVPSAvailab
 
     // -----------------------------------
 
-    /** Unsafe version of {@link #type}. */
+    /** Unsafe version of {@link #type() type}. */
     public static int ntype(long struct) { return memGetInt(struct + XrVPSAvailabilityCheckCompletionANDROID.TYPE); }
-    /** Unsafe version of {@link #next}. */
+    /** Unsafe version of {@link #next() next}. */
     public static long nnext(long struct) { return memGetAddress(struct + XrVPSAvailabilityCheckCompletionANDROID.NEXT); }
-    /** Unsafe version of {@link #futureResult}. */
+    /** Unsafe version of {@link #futureResult() futureResult}. */
     public static int nfutureResult(long struct) { return memGetInt(struct + XrVPSAvailabilityCheckCompletionANDROID.FUTURERESULT); }
-    /** Unsafe version of {@link #availability}. */
+    /** Unsafe version of {@link #availability() availability}. */
     public static int navailability(long struct) { return memGetInt(struct + XrVPSAvailabilityCheckCompletionANDROID.AVAILABILITY); }
 
     /** Unsafe version of {@link #type(int) type}. */
@@ -312,17 +307,13 @@ public class XrVPSAvailabilityCheckCompletionANDROID extends Struct<XrVPSAvailab
         }
 
         /** @return the value of the {@code type} field. */
-        @NativeType("XrStructureType")
-        public int type() { return XrVPSAvailabilityCheckCompletionANDROID.ntype(address()); }
+        public @NativeType("XrStructureType") int type() { return XrVPSAvailabilityCheckCompletionANDROID.ntype(address()); }
         /** @return the value of the {@code next} field. */
-        @NativeType("void *")
-        public long next() { return XrVPSAvailabilityCheckCompletionANDROID.nnext(address()); }
+        public @NativeType("void *") long next() { return XrVPSAvailabilityCheckCompletionANDROID.nnext(address()); }
         /** @return the value of the {@code futureResult} field. */
-        @NativeType("XrResult")
-        public int futureResult() { return XrVPSAvailabilityCheckCompletionANDROID.nfutureResult(address()); }
+        public @NativeType("XrResult") int futureResult() { return XrVPSAvailabilityCheckCompletionANDROID.nfutureResult(address()); }
         /** @return the value of the {@code availability} field. */
-        @NativeType("XrVPSAvailabilityANDROID")
-        public int availability() { return XrVPSAvailabilityCheckCompletionANDROID.navailability(address()); }
+        public @NativeType("XrVPSAvailabilityANDROID") int availability() { return XrVPSAvailabilityCheckCompletionANDROID.navailability(address()); }
 
         /** Sets the specified value to the {@code type} field. */
         public XrVPSAvailabilityCheckCompletionANDROID.Buffer type(@NativeType("XrStructureType") int value) { XrVPSAvailabilityCheckCompletionANDROID.ntype(address(), value); return this; }

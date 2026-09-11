@@ -13,7 +13,6 @@ import org.lwjgl.*;
 import org.lwjgl.system.*;
 
 import static org.lwjgl.system.MemoryUtil.*;
-import static org.lwjgl.system.MemoryStack.*;
 
 /**
  * <pre>{@code
@@ -48,7 +47,7 @@ public class VkMicromapCreateInfoEXT extends Struct<VkMicromapCreateInfoEXT> imp
         DEVICEADDRESS;
 
     static {
-        Layout layout = __struct(
+        var layout = __struct(
             __member(4),
             __member(POINTER_SIZE),
             __member(4),
@@ -88,36 +87,29 @@ public class VkMicromapCreateInfoEXT extends Struct<VkMicromapCreateInfoEXT> imp
      * <p>The created instance holds a strong reference to the container object.</p>
      */
     public VkMicromapCreateInfoEXT(ByteBuffer container) {
-        super(memAddress(container), __checkContainer(container, SIZEOF));
+        __checkContainer(container, SIZEOF);
+        super(memAddress(container), container);
     }
 
     @Override
     public int sizeof() { return SIZEOF; }
 
     /** @return the value of the {@code sType} field. */
-    @NativeType("VkStructureType")
-    public int sType() { return nsType(address()); }
+    public @NativeType("VkStructureType") int sType() { return nsType(address()); }
     /** @return the value of the {@code pNext} field. */
-    @NativeType("void const *")
-    public long pNext() { return npNext(address()); }
+    public @NativeType("void const *") long pNext() { return npNext(address()); }
     /** @return the value of the {@code createFlags} field. */
-    @NativeType("VkMicromapCreateFlagsEXT")
-    public int createFlags() { return ncreateFlags(address()); }
+    public @NativeType("VkMicromapCreateFlagsEXT") int createFlags() { return ncreateFlags(address()); }
     /** @return the value of the {@code buffer} field. */
-    @NativeType("VkBuffer")
-    public long buffer() { return nbuffer(address()); }
+    public @NativeType("VkBuffer") long buffer() { return nbuffer(address()); }
     /** @return the value of the {@code offset} field. */
-    @NativeType("VkDeviceSize")
-    public long offset() { return noffset(address()); }
+    public @NativeType("VkDeviceSize") long offset() { return noffset(address()); }
     /** @return the value of the {@code size} field. */
-    @NativeType("VkDeviceSize")
-    public long size() { return nsize(address()); }
+    public @NativeType("VkDeviceSize") long size() { return nsize(address()); }
     /** @return the value of the {@code type} field. */
-    @NativeType("VkMicromapTypeEXT")
-    public int type() { return ntype(address()); }
+    public @NativeType("VkMicromapTypeEXT") int type() { return ntype(address()); }
     /** @return the value of the {@code deviceAddress} field. */
-    @NativeType("VkDeviceAddress")
-    public long deviceAddress() { return ndeviceAddress(address()); }
+    public @NativeType("VkDeviceAddress") long deviceAddress() { return ndeviceAddress(address()); }
 
     /** Sets the specified value to the {@code sType} field. */
     public VkMicromapCreateInfoEXT sType(@NativeType("VkStructureType") int value) { nsType(address(), value); return this; }
@@ -157,7 +149,6 @@ public class VkMicromapCreateInfoEXT extends Struct<VkMicromapCreateInfoEXT> imp
         size(size);
         type(type);
         deviceAddress(deviceAddress);
-
         return this;
     }
 
@@ -187,7 +178,7 @@ public class VkMicromapCreateInfoEXT extends Struct<VkMicromapCreateInfoEXT> imp
 
     /** Returns a new {@code VkMicromapCreateInfoEXT} instance allocated with {@link BufferUtils}. */
     public static VkMicromapCreateInfoEXT create() {
-        ByteBuffer container = BufferUtils.createByteBuffer(SIZEOF);
+        var container = BufferUtils.createByteBuffer(SIZEOF);
         return new VkMicromapCreateInfoEXT(memAddress(container), container);
     }
 
@@ -225,7 +216,7 @@ public class VkMicromapCreateInfoEXT extends Struct<VkMicromapCreateInfoEXT> imp
      * @param capacity the buffer capacity
      */
     public static VkMicromapCreateInfoEXT.Buffer create(int capacity) {
-        ByteBuffer container = __create(capacity, SIZEOF);
+        var container = __create(capacity, SIZEOF);
         return new Buffer(memAddress(container), container, -1, 0, capacity, capacity);
     }
 
@@ -284,21 +275,21 @@ public class VkMicromapCreateInfoEXT extends Struct<VkMicromapCreateInfoEXT> imp
 
     // -----------------------------------
 
-    /** Unsafe version of {@link #sType}. */
+    /** Unsafe version of {@link #sType() sType}. */
     public static int nsType(long struct) { return memGetInt(struct + VkMicromapCreateInfoEXT.STYPE); }
-    /** Unsafe version of {@link #pNext}. */
+    /** Unsafe version of {@link #pNext() pNext}. */
     public static long npNext(long struct) { return memGetAddress(struct + VkMicromapCreateInfoEXT.PNEXT); }
-    /** Unsafe version of {@link #createFlags}. */
+    /** Unsafe version of {@link #createFlags() createFlags}. */
     public static int ncreateFlags(long struct) { return memGetInt(struct + VkMicromapCreateInfoEXT.CREATEFLAGS); }
-    /** Unsafe version of {@link #buffer}. */
+    /** Unsafe version of {@link #buffer() buffer}. */
     public static long nbuffer(long struct) { return memGetLong(struct + VkMicromapCreateInfoEXT.BUFFER); }
-    /** Unsafe version of {@link #offset}. */
+    /** Unsafe version of {@link #offset() offset}. */
     public static long noffset(long struct) { return memGetLong(struct + VkMicromapCreateInfoEXT.OFFSET); }
-    /** Unsafe version of {@link #size}. */
+    /** Unsafe version of {@link #size() size}. */
     public static long nsize(long struct) { return memGetLong(struct + VkMicromapCreateInfoEXT.SIZE); }
-    /** Unsafe version of {@link #type}. */
+    /** Unsafe version of {@link #type() type}. */
     public static int ntype(long struct) { return memGetInt(struct + VkMicromapCreateInfoEXT.TYPE); }
-    /** Unsafe version of {@link #deviceAddress}. */
+    /** Unsafe version of {@link #deviceAddress() deviceAddress}. */
     public static long ndeviceAddress(long struct) { return memGetLong(struct + VkMicromapCreateInfoEXT.DEVICEADDRESS); }
 
     /** Unsafe version of {@link #sType(int) sType}. */
@@ -362,29 +353,21 @@ public class VkMicromapCreateInfoEXT extends Struct<VkMicromapCreateInfoEXT> imp
         }
 
         /** @return the value of the {@code sType} field. */
-        @NativeType("VkStructureType")
-        public int sType() { return VkMicromapCreateInfoEXT.nsType(address()); }
+        public @NativeType("VkStructureType") int sType() { return VkMicromapCreateInfoEXT.nsType(address()); }
         /** @return the value of the {@code pNext} field. */
-        @NativeType("void const *")
-        public long pNext() { return VkMicromapCreateInfoEXT.npNext(address()); }
+        public @NativeType("void const *") long pNext() { return VkMicromapCreateInfoEXT.npNext(address()); }
         /** @return the value of the {@code createFlags} field. */
-        @NativeType("VkMicromapCreateFlagsEXT")
-        public int createFlags() { return VkMicromapCreateInfoEXT.ncreateFlags(address()); }
+        public @NativeType("VkMicromapCreateFlagsEXT") int createFlags() { return VkMicromapCreateInfoEXT.ncreateFlags(address()); }
         /** @return the value of the {@code buffer} field. */
-        @NativeType("VkBuffer")
-        public long buffer() { return VkMicromapCreateInfoEXT.nbuffer(address()); }
+        public @NativeType("VkBuffer") long buffer() { return VkMicromapCreateInfoEXT.nbuffer(address()); }
         /** @return the value of the {@code offset} field. */
-        @NativeType("VkDeviceSize")
-        public long offset() { return VkMicromapCreateInfoEXT.noffset(address()); }
+        public @NativeType("VkDeviceSize") long offset() { return VkMicromapCreateInfoEXT.noffset(address()); }
         /** @return the value of the {@code size} field. */
-        @NativeType("VkDeviceSize")
-        public long size() { return VkMicromapCreateInfoEXT.nsize(address()); }
+        public @NativeType("VkDeviceSize") long size() { return VkMicromapCreateInfoEXT.nsize(address()); }
         /** @return the value of the {@code type} field. */
-        @NativeType("VkMicromapTypeEXT")
-        public int type() { return VkMicromapCreateInfoEXT.ntype(address()); }
+        public @NativeType("VkMicromapTypeEXT") int type() { return VkMicromapCreateInfoEXT.ntype(address()); }
         /** @return the value of the {@code deviceAddress} field. */
-        @NativeType("VkDeviceAddress")
-        public long deviceAddress() { return VkMicromapCreateInfoEXT.ndeviceAddress(address()); }
+        public @NativeType("VkDeviceAddress") long deviceAddress() { return VkMicromapCreateInfoEXT.ndeviceAddress(address()); }
 
         /** Sets the specified value to the {@code sType} field. */
         public VkMicromapCreateInfoEXT.Buffer sType(@NativeType("VkStructureType") int value) { VkMicromapCreateInfoEXT.nsType(address(), value); return this; }

@@ -49,14 +49,12 @@ public class ARBBlendFuncExtended {
     }
 
     /** {@code GLint glGetFragDataIndex(GLuint program, GLchar const * name)} */
-    @NativeType("GLint")
-    public static int glGetFragDataIndex(@NativeType("GLuint") int program, @NativeType("GLchar const *") ByteBuffer name) {
+    public static @NativeType("GLint") int glGetFragDataIndex(@NativeType("GLuint") int program, @NativeType("GLchar const *") ByteBuffer name) {
         return GL33C.glGetFragDataIndex(program, name);
     }
 
     /** {@code GLint glGetFragDataIndex(GLuint program, GLchar const * name)} */
-    @NativeType("GLint")
-    public static int glGetFragDataIndex(@NativeType("GLuint") int program, @NativeType("GLchar const *") CharSequence name) {
+    public static @NativeType("GLint") int glGetFragDataIndex(@NativeType("GLuint") int program, @NativeType("GLchar const *") CharSequence name) {
         return GL33C.glGetFragDataIndex(program, name);
     }
 

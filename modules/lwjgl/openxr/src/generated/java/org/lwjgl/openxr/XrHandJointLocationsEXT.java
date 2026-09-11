@@ -14,7 +14,6 @@ import org.lwjgl.system.*;
 
 import static org.lwjgl.system.Checks.*;
 import static org.lwjgl.system.MemoryUtil.*;
-import static org.lwjgl.system.MemoryStack.*;
 
 /**
  * <pre><code>
@@ -43,7 +42,7 @@ public class XrHandJointLocationsEXT extends Struct<XrHandJointLocationsEXT> imp
         JOINTLOCATIONS;
 
     static {
-        Layout layout = __struct(
+        var layout = __struct(
             __member(4),
             __member(POINTER_SIZE),
             __member(4),
@@ -77,27 +76,23 @@ public class XrHandJointLocationsEXT extends Struct<XrHandJointLocationsEXT> imp
      * <p>The created instance holds a strong reference to the container object.</p>
      */
     public XrHandJointLocationsEXT(ByteBuffer container) {
-        super(memAddress(container), __checkContainer(container, SIZEOF));
+        __checkContainer(container, SIZEOF);
+        super(memAddress(container), container);
     }
 
     @Override
     public int sizeof() { return SIZEOF; }
 
     /** @return the value of the {@code type} field. */
-    @NativeType("XrStructureType")
-    public int type() { return ntype(address()); }
+    public @NativeType("XrStructureType") int type() { return ntype(address()); }
     /** @return the value of the {@code next} field. */
-    @NativeType("void *")
-    public long next() { return nnext(address()); }
+    public @NativeType("void *") long next() { return nnext(address()); }
     /** @return the value of the {@code isActive} field. */
-    @NativeType("XrBool32")
-    public boolean isActive() { return nisActive(address()) != 0; }
+    public @NativeType("XrBool32") boolean isActive() { return nisActive(address()) != 0; }
     /** @return the value of the {@code jointCount} field. */
-    @NativeType("uint32_t")
-    public int jointCount() { return njointCount(address()); }
+    public @NativeType("uint32_t") int jointCount() { return njointCount(address()); }
     /** @return a {@link XrHandJointLocationEXT.Buffer} view of the struct array pointed to by the {@code jointLocations} field. */
-    @NativeType("XrHandJointLocationEXT *")
-    public XrHandJointLocationEXT.Buffer jointLocations() { return njointLocations(address()); }
+    public @NativeType("XrHandJointLocationEXT *") XrHandJointLocationEXT.Buffer jointLocations() { return njointLocations(address()); }
 
     /** Sets the specified value to the {@code type} field. */
     public XrHandJointLocationsEXT type(@NativeType("XrStructureType") int value) { ntype(address(), value); return this; }
@@ -133,7 +128,6 @@ public class XrHandJointLocationsEXT extends Struct<XrHandJointLocationsEXT> imp
         next(next);
         isActive(isActive);
         jointLocations(jointLocations);
-
         return this;
     }
 
@@ -163,7 +157,7 @@ public class XrHandJointLocationsEXT extends Struct<XrHandJointLocationsEXT> imp
 
     /** Returns a new {@code XrHandJointLocationsEXT} instance allocated with {@link BufferUtils}. */
     public static XrHandJointLocationsEXT create() {
-        ByteBuffer container = BufferUtils.createByteBuffer(SIZEOF);
+        var container = BufferUtils.createByteBuffer(SIZEOF);
         return new XrHandJointLocationsEXT(memAddress(container), container);
     }
 
@@ -201,7 +195,7 @@ public class XrHandJointLocationsEXT extends Struct<XrHandJointLocationsEXT> imp
      * @param capacity the buffer capacity
      */
     public static XrHandJointLocationsEXT.Buffer create(int capacity) {
-        ByteBuffer container = __create(capacity, SIZEOF);
+        var container = __create(capacity, SIZEOF);
         return new Buffer(memAddress(container), container, -1, 0, capacity, capacity);
     }
 
@@ -260,15 +254,15 @@ public class XrHandJointLocationsEXT extends Struct<XrHandJointLocationsEXT> imp
 
     // -----------------------------------
 
-    /** Unsafe version of {@link #type}. */
+    /** Unsafe version of {@link #type() type}. */
     public static int ntype(long struct) { return memGetInt(struct + XrHandJointLocationsEXT.TYPE); }
-    /** Unsafe version of {@link #next}. */
+    /** Unsafe version of {@link #next() next}. */
     public static long nnext(long struct) { return memGetAddress(struct + XrHandJointLocationsEXT.NEXT); }
-    /** Unsafe version of {@link #isActive}. */
+    /** Unsafe version of {@link #isActive() isActive}. */
     public static int nisActive(long struct) { return memGetInt(struct + XrHandJointLocationsEXT.ISACTIVE); }
-    /** Unsafe version of {@link #jointCount}. */
+    /** Unsafe version of {@link #jointCount() jointCount}. */
     public static int njointCount(long struct) { return memGetInt(struct + XrHandJointLocationsEXT.JOINTCOUNT); }
-    /** Unsafe version of {@link #jointLocations}. */
+    /** Unsafe version of {@link #jointLocations() jointLocations}. */
     public static XrHandJointLocationEXT.Buffer njointLocations(long struct) { return XrHandJointLocationEXT.create(memGetAddress(struct + XrHandJointLocationsEXT.JOINTLOCATIONS), njointCount(struct)); }
 
     /** Unsafe version of {@link #type(int) type}. */
@@ -280,7 +274,10 @@ public class XrHandJointLocationsEXT extends Struct<XrHandJointLocationsEXT> imp
     /** Sets the specified value to the {@code jointCount} field of the specified {@code struct}. */
     public static void njointCount(long struct, int value) { memPutInt(struct + XrHandJointLocationsEXT.JOINTCOUNT, value); }
     /** Unsafe version of {@link #jointLocations(XrHandJointLocationEXT.Buffer) jointLocations}. */
-    public static void njointLocations(long struct, XrHandJointLocationEXT.Buffer value) { memPutAddress(struct + XrHandJointLocationsEXT.JOINTLOCATIONS, value.address()); njointCount(struct, value.remaining()); }
+    public static void njointLocations(long struct, XrHandJointLocationEXT.Buffer value) {
+        memPutAddress(struct + XrHandJointLocationsEXT.JOINTLOCATIONS, value.address());
+        njointCount(struct, value.remaining());
+    }
 
     /**
      * Validates pointer members that should not be {@code NULL}.
@@ -335,20 +332,15 @@ public class XrHandJointLocationsEXT extends Struct<XrHandJointLocationsEXT> imp
         }
 
         /** @return the value of the {@code type} field. */
-        @NativeType("XrStructureType")
-        public int type() { return XrHandJointLocationsEXT.ntype(address()); }
+        public @NativeType("XrStructureType") int type() { return XrHandJointLocationsEXT.ntype(address()); }
         /** @return the value of the {@code next} field. */
-        @NativeType("void *")
-        public long next() { return XrHandJointLocationsEXT.nnext(address()); }
+        public @NativeType("void *") long next() { return XrHandJointLocationsEXT.nnext(address()); }
         /** @return the value of the {@code isActive} field. */
-        @NativeType("XrBool32")
-        public boolean isActive() { return XrHandJointLocationsEXT.nisActive(address()) != 0; }
+        public @NativeType("XrBool32") boolean isActive() { return XrHandJointLocationsEXT.nisActive(address()) != 0; }
         /** @return the value of the {@code jointCount} field. */
-        @NativeType("uint32_t")
-        public int jointCount() { return XrHandJointLocationsEXT.njointCount(address()); }
+        public @NativeType("uint32_t") int jointCount() { return XrHandJointLocationsEXT.njointCount(address()); }
         /** @return a {@link XrHandJointLocationEXT.Buffer} view of the struct array pointed to by the {@code jointLocations} field. */
-        @NativeType("XrHandJointLocationEXT *")
-        public XrHandJointLocationEXT.Buffer jointLocations() { return XrHandJointLocationsEXT.njointLocations(address()); }
+        public @NativeType("XrHandJointLocationEXT *") XrHandJointLocationEXT.Buffer jointLocations() { return XrHandJointLocationsEXT.njointLocations(address()); }
 
         /** Sets the specified value to the {@code type} field. */
         public XrHandJointLocationsEXT.Buffer type(@NativeType("XrStructureType") int value) { XrHandJointLocationsEXT.ntype(address(), value); return this; }

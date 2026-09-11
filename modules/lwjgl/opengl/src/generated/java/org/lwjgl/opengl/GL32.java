@@ -10,7 +10,6 @@ import org.jspecify.annotations.*;
 import java.nio.*;
 
 import org.lwjgl.*;
-
 import org.lwjgl.system.*;
 
 public class GL32 extends GL31 {
@@ -143,8 +142,7 @@ public class GL32 extends GL31 {
     }
 
     /** {@code void glGetBufferParameteri64v(GLenum target, GLenum pname, GLint64 * params)} */
-    @NativeType("void")
-    public static long glGetBufferParameteri64(@NativeType("GLenum") int target, @NativeType("GLenum") int pname) {
+    public static @NativeType("void") long glGetBufferParameteri64(@NativeType("GLenum") int target, @NativeType("GLenum") int pname) {
         return GL32C.glGetBufferParameteri64(target, pname);
     }
 
@@ -290,8 +288,7 @@ public class GL32 extends GL31 {
     }
 
     /** {@code void glGetMultisamplefv(GLenum pname, GLuint index, GLfloat * val)} */
-    @NativeType("void")
-    public static float glGetMultisamplef(@NativeType("GLenum") int pname, @NativeType("GLuint") int index) {
+    public static @NativeType("void") float glGetMultisamplef(@NativeType("GLenum") int pname, @NativeType("GLuint") int index) {
         return GL32C.glGetMultisamplef(pname, index);
     }
 
@@ -312,8 +309,7 @@ public class GL32 extends GL31 {
     // --- [ glFenceSync ] ---
 
     /** {@code GLsync glFenceSync(GLenum condition, GLbitfield flags)} */
-    @NativeType("GLsync")
-    public static long glFenceSync(@NativeType("GLenum") int condition, @NativeType("GLbitfield") int flags) {
+    public static @NativeType("GLsync") long glFenceSync(@NativeType("GLenum") int condition, @NativeType("GLbitfield") int flags) {
         return GL32C.glFenceSync(condition, flags);
     }
 
@@ -325,8 +321,7 @@ public class GL32 extends GL31 {
     }
 
     /** {@code GLboolean glIsSync(GLsync sync)} */
-    @NativeType("GLboolean")
-    public static boolean glIsSync(@NativeType("GLsync") long sync) {
+    public static @NativeType("GLboolean") boolean glIsSync(@NativeType("GLsync") long sync) {
         return GL32C.glIsSync(sync);
     }
 
@@ -345,8 +340,7 @@ public class GL32 extends GL31 {
     }
 
     /** {@code GLenum glClientWaitSync(GLsync sync, GLbitfield flags, GLuint64 timeout)} */
-    @NativeType("GLenum")
-    public static int glClientWaitSync(@NativeType("GLsync") long sync, @NativeType("GLbitfield") int flags, @NativeType("GLuint64") long timeout) {
+    public static @NativeType("GLenum") int glClientWaitSync(@NativeType("GLsync") long sync, @NativeType("GLbitfield") int flags, @NativeType("GLuint64") long timeout) {
         return GL32C.glClientWaitSync(sync, flags, timeout);
     }
 
@@ -375,8 +369,7 @@ public class GL32 extends GL31 {
     }
 
     /** {@code void glGetInteger64v(GLenum pname, GLint64 * params)} */
-    @NativeType("void")
-    public static long glGetInteger64(@NativeType("GLenum") int pname) {
+    public static @NativeType("void") long glGetInteger64(@NativeType("GLenum") int pname) {
         return GL32C.glGetInteger64(pname);
     }
 
@@ -393,8 +386,7 @@ public class GL32 extends GL31 {
     }
 
     /** {@code void glGetInteger64i_v(GLenum pname, GLuint index, GLint64 * params)} */
-    @NativeType("void")
-    public static long glGetInteger64i(@NativeType("GLenum") int pname, @NativeType("GLuint") int index) {
+    public static @NativeType("void") long glGetInteger64i(@NativeType("GLenum") int pname, @NativeType("GLuint") int index) {
         return GL32C.glGetInteger64i(pname, index);
     }
 
@@ -406,44 +398,13 @@ public class GL32 extends GL31 {
     }
 
     /** {@code void glGetSynciv(GLsync sync, GLenum pname, GLsizei bufSize, GLsizei * length, GLint * values)} */
-    public static void glGetSynciv(@NativeType("GLsync") long sync, @NativeType("GLenum") int pname, @NativeType("GLsizei *") @Nullable IntBuffer length, @NativeType("GLint *") IntBuffer values) {
+    public static void glGetSynciv(@NativeType("GLsync") long sync, @NativeType("GLenum") int pname, @Nullable @NativeType("GLsizei *") IntBuffer length, @NativeType("GLint *") IntBuffer values) {
         GL32C.glGetSynciv(sync, pname, length, values);
     }
 
     /** {@code void glGetSynciv(GLsync sync, GLenum pname, GLsizei bufSize, GLsizei * length, GLint * values)} */
-    @NativeType("void")
-    public static int glGetSynci(@NativeType("GLsync") long sync, @NativeType("GLenum") int pname, @NativeType("GLsizei *") @Nullable IntBuffer length) {
+    public static @NativeType("void") int glGetSynci(@NativeType("GLsync") long sync, @NativeType("GLenum") int pname, @Nullable @NativeType("GLsizei *") IntBuffer length) {
         return GL32C.glGetSynci(sync, pname, length);
-    }
-
-    /** {@code void glGetBufferParameteri64v(GLenum target, GLenum pname, GLint64 * params)} */
-    public static void glGetBufferParameteri64v(@NativeType("GLenum") int target, @NativeType("GLenum") int pname, @NativeType("GLint64 *") long[] params) {
-        GL32C.glGetBufferParameteri64v(target, pname, params);
-    }
-
-    /** {@code void glMultiDrawElementsBaseVertex(GLenum mode, GLsizei const * count, GLenum type, void const * const * indices, GLsizei drawcount, GLint * basevertex)} */
-    public static void glMultiDrawElementsBaseVertex(@NativeType("GLenum") int mode, @NativeType("GLsizei const *") int[] count, @NativeType("GLenum") int type, @NativeType("void const * const *") PointerBuffer indices, @NativeType("GLint *") int[] basevertex) {
-        GL32C.glMultiDrawElementsBaseVertex(mode, count, type, indices, basevertex);
-    }
-
-    /** {@code void glGetMultisamplefv(GLenum pname, GLuint index, GLfloat * val)} */
-    public static void glGetMultisamplefv(@NativeType("GLenum") int pname, @NativeType("GLuint") int index, @NativeType("GLfloat *") float[] val) {
-        GL32C.glGetMultisamplefv(pname, index, val);
-    }
-
-    /** {@code void glGetInteger64v(GLenum pname, GLint64 * params)} */
-    public static void glGetInteger64v(@NativeType("GLenum") int pname, @NativeType("GLint64 *") long[] params) {
-        GL32C.glGetInteger64v(pname, params);
-    }
-
-    /** {@code void glGetInteger64i_v(GLenum pname, GLuint index, GLint64 * params)} */
-    public static void glGetInteger64i_v(@NativeType("GLenum") int pname, @NativeType("GLuint") int index, @NativeType("GLint64 *") long[] params) {
-        GL32C.glGetInteger64i_v(pname, index, params);
-    }
-
-    /** {@code void glGetSynciv(GLsync sync, GLenum pname, GLsizei bufSize, GLsizei * length, GLint * values)} */
-    public static void glGetSynciv(@NativeType("GLsync") long sync, @NativeType("GLenum") int pname, @NativeType("GLsizei *") int @Nullable [] length, @NativeType("GLint *") int[] values) {
-        GL32C.glGetSynciv(sync, pname, length, values);
     }
 
 }

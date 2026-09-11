@@ -13,7 +13,6 @@ import org.lwjgl.*;
 import org.lwjgl.system.*;
 
 import static org.lwjgl.system.MemoryUtil.*;
-import static org.lwjgl.system.MemoryStack.*;
 
 /**
  * <pre>{@code
@@ -60,7 +59,7 @@ public class VkPhysicalDeviceDeviceGeneratedCommandsPropertiesEXT extends Struct
         DEVICEGENERATEDCOMMANDSMULTIDRAWINDIRECTCOUNT;
 
     static {
-        Layout layout = __struct(
+        var layout = __struct(
             __member(4),
             __member(POINTER_SIZE),
             __member(4),
@@ -112,54 +111,41 @@ public class VkPhysicalDeviceDeviceGeneratedCommandsPropertiesEXT extends Struct
      * <p>The created instance holds a strong reference to the container object.</p>
      */
     public VkPhysicalDeviceDeviceGeneratedCommandsPropertiesEXT(ByteBuffer container) {
-        super(memAddress(container), __checkContainer(container, SIZEOF));
+        __checkContainer(container, SIZEOF);
+        super(memAddress(container), container);
     }
 
     @Override
     public int sizeof() { return SIZEOF; }
 
     /** @return the value of the {@code sType} field. */
-    @NativeType("VkStructureType")
-    public int sType() { return nsType(address()); }
+    public @NativeType("VkStructureType") int sType() { return nsType(address()); }
     /** @return the value of the {@code pNext} field. */
-    @NativeType("void *")
-    public long pNext() { return npNext(address()); }
+    public @NativeType("void *") long pNext() { return npNext(address()); }
     /** @return the value of the {@code maxIndirectPipelineCount} field. */
-    @NativeType("uint32_t")
-    public int maxIndirectPipelineCount() { return nmaxIndirectPipelineCount(address()); }
+    public @NativeType("uint32_t") int maxIndirectPipelineCount() { return nmaxIndirectPipelineCount(address()); }
     /** @return the value of the {@code maxIndirectShaderObjectCount} field. */
-    @NativeType("uint32_t")
-    public int maxIndirectShaderObjectCount() { return nmaxIndirectShaderObjectCount(address()); }
+    public @NativeType("uint32_t") int maxIndirectShaderObjectCount() { return nmaxIndirectShaderObjectCount(address()); }
     /** @return the value of the {@code maxIndirectSequenceCount} field. */
-    @NativeType("uint32_t")
-    public int maxIndirectSequenceCount() { return nmaxIndirectSequenceCount(address()); }
+    public @NativeType("uint32_t") int maxIndirectSequenceCount() { return nmaxIndirectSequenceCount(address()); }
     /** @return the value of the {@code maxIndirectCommandsTokenCount} field. */
-    @NativeType("uint32_t")
-    public int maxIndirectCommandsTokenCount() { return nmaxIndirectCommandsTokenCount(address()); }
+    public @NativeType("uint32_t") int maxIndirectCommandsTokenCount() { return nmaxIndirectCommandsTokenCount(address()); }
     /** @return the value of the {@code maxIndirectCommandsTokenOffset} field. */
-    @NativeType("uint32_t")
-    public int maxIndirectCommandsTokenOffset() { return nmaxIndirectCommandsTokenOffset(address()); }
+    public @NativeType("uint32_t") int maxIndirectCommandsTokenOffset() { return nmaxIndirectCommandsTokenOffset(address()); }
     /** @return the value of the {@code maxIndirectCommandsIndirectStride} field. */
-    @NativeType("uint32_t")
-    public int maxIndirectCommandsIndirectStride() { return nmaxIndirectCommandsIndirectStride(address()); }
+    public @NativeType("uint32_t") int maxIndirectCommandsIndirectStride() { return nmaxIndirectCommandsIndirectStride(address()); }
     /** @return the value of the {@code supportedIndirectCommandsInputModes} field. */
-    @NativeType("VkIndirectCommandsInputModeFlagsEXT")
-    public int supportedIndirectCommandsInputModes() { return nsupportedIndirectCommandsInputModes(address()); }
+    public @NativeType("VkIndirectCommandsInputModeFlagsEXT") int supportedIndirectCommandsInputModes() { return nsupportedIndirectCommandsInputModes(address()); }
     /** @return the value of the {@code supportedIndirectCommandsShaderStages} field. */
-    @NativeType("VkShaderStageFlags")
-    public int supportedIndirectCommandsShaderStages() { return nsupportedIndirectCommandsShaderStages(address()); }
+    public @NativeType("VkShaderStageFlags") int supportedIndirectCommandsShaderStages() { return nsupportedIndirectCommandsShaderStages(address()); }
     /** @return the value of the {@code supportedIndirectCommandsShaderStagesPipelineBinding} field. */
-    @NativeType("VkShaderStageFlags")
-    public int supportedIndirectCommandsShaderStagesPipelineBinding() { return nsupportedIndirectCommandsShaderStagesPipelineBinding(address()); }
+    public @NativeType("VkShaderStageFlags") int supportedIndirectCommandsShaderStagesPipelineBinding() { return nsupportedIndirectCommandsShaderStagesPipelineBinding(address()); }
     /** @return the value of the {@code supportedIndirectCommandsShaderStagesShaderBinding} field. */
-    @NativeType("VkShaderStageFlags")
-    public int supportedIndirectCommandsShaderStagesShaderBinding() { return nsupportedIndirectCommandsShaderStagesShaderBinding(address()); }
+    public @NativeType("VkShaderStageFlags") int supportedIndirectCommandsShaderStagesShaderBinding() { return nsupportedIndirectCommandsShaderStagesShaderBinding(address()); }
     /** @return the value of the {@code deviceGeneratedCommandsTransformFeedback} field. */
-    @NativeType("VkBool32")
-    public boolean deviceGeneratedCommandsTransformFeedback() { return ndeviceGeneratedCommandsTransformFeedback(address()) != 0; }
+    public @NativeType("VkBool32") boolean deviceGeneratedCommandsTransformFeedback() { return ndeviceGeneratedCommandsTransformFeedback(address()) != 0; }
     /** @return the value of the {@code deviceGeneratedCommandsMultiDrawIndirectCount} field. */
-    @NativeType("VkBool32")
-    public boolean deviceGeneratedCommandsMultiDrawIndirectCount() { return ndeviceGeneratedCommandsMultiDrawIndirectCount(address()) != 0; }
+    public @NativeType("VkBool32") boolean deviceGeneratedCommandsMultiDrawIndirectCount() { return ndeviceGeneratedCommandsMultiDrawIndirectCount(address()) != 0; }
 
     /** Sets the specified value to the {@code sType} field. */
     public VkPhysicalDeviceDeviceGeneratedCommandsPropertiesEXT sType(@NativeType("VkStructureType") int value) { nsType(address(), value); return this; }
@@ -175,7 +161,6 @@ public class VkPhysicalDeviceDeviceGeneratedCommandsPropertiesEXT extends Struct
     ) {
         sType(sType);
         pNext(pNext);
-
         return this;
     }
 
@@ -205,7 +190,7 @@ public class VkPhysicalDeviceDeviceGeneratedCommandsPropertiesEXT extends Struct
 
     /** Returns a new {@code VkPhysicalDeviceDeviceGeneratedCommandsPropertiesEXT} instance allocated with {@link BufferUtils}. */
     public static VkPhysicalDeviceDeviceGeneratedCommandsPropertiesEXT create() {
-        ByteBuffer container = BufferUtils.createByteBuffer(SIZEOF);
+        var container = BufferUtils.createByteBuffer(SIZEOF);
         return new VkPhysicalDeviceDeviceGeneratedCommandsPropertiesEXT(memAddress(container), container);
     }
 
@@ -243,7 +228,7 @@ public class VkPhysicalDeviceDeviceGeneratedCommandsPropertiesEXT extends Struct
      * @param capacity the buffer capacity
      */
     public static VkPhysicalDeviceDeviceGeneratedCommandsPropertiesEXT.Buffer create(int capacity) {
-        ByteBuffer container = __create(capacity, SIZEOF);
+        var container = __create(capacity, SIZEOF);
         return new Buffer(memAddress(container), container, -1, 0, capacity, capacity);
     }
 
@@ -302,33 +287,33 @@ public class VkPhysicalDeviceDeviceGeneratedCommandsPropertiesEXT extends Struct
 
     // -----------------------------------
 
-    /** Unsafe version of {@link #sType}. */
+    /** Unsafe version of {@link #sType() sType}. */
     public static int nsType(long struct) { return memGetInt(struct + VkPhysicalDeviceDeviceGeneratedCommandsPropertiesEXT.STYPE); }
-    /** Unsafe version of {@link #pNext}. */
+    /** Unsafe version of {@link #pNext() pNext}. */
     public static long npNext(long struct) { return memGetAddress(struct + VkPhysicalDeviceDeviceGeneratedCommandsPropertiesEXT.PNEXT); }
-    /** Unsafe version of {@link #maxIndirectPipelineCount}. */
+    /** Unsafe version of {@link #maxIndirectPipelineCount() maxIndirectPipelineCount}. */
     public static int nmaxIndirectPipelineCount(long struct) { return memGetInt(struct + VkPhysicalDeviceDeviceGeneratedCommandsPropertiesEXT.MAXINDIRECTPIPELINECOUNT); }
-    /** Unsafe version of {@link #maxIndirectShaderObjectCount}. */
+    /** Unsafe version of {@link #maxIndirectShaderObjectCount() maxIndirectShaderObjectCount}. */
     public static int nmaxIndirectShaderObjectCount(long struct) { return memGetInt(struct + VkPhysicalDeviceDeviceGeneratedCommandsPropertiesEXT.MAXINDIRECTSHADEROBJECTCOUNT); }
-    /** Unsafe version of {@link #maxIndirectSequenceCount}. */
+    /** Unsafe version of {@link #maxIndirectSequenceCount() maxIndirectSequenceCount}. */
     public static int nmaxIndirectSequenceCount(long struct) { return memGetInt(struct + VkPhysicalDeviceDeviceGeneratedCommandsPropertiesEXT.MAXINDIRECTSEQUENCECOUNT); }
-    /** Unsafe version of {@link #maxIndirectCommandsTokenCount}. */
+    /** Unsafe version of {@link #maxIndirectCommandsTokenCount() maxIndirectCommandsTokenCount}. */
     public static int nmaxIndirectCommandsTokenCount(long struct) { return memGetInt(struct + VkPhysicalDeviceDeviceGeneratedCommandsPropertiesEXT.MAXINDIRECTCOMMANDSTOKENCOUNT); }
-    /** Unsafe version of {@link #maxIndirectCommandsTokenOffset}. */
+    /** Unsafe version of {@link #maxIndirectCommandsTokenOffset() maxIndirectCommandsTokenOffset}. */
     public static int nmaxIndirectCommandsTokenOffset(long struct) { return memGetInt(struct + VkPhysicalDeviceDeviceGeneratedCommandsPropertiesEXT.MAXINDIRECTCOMMANDSTOKENOFFSET); }
-    /** Unsafe version of {@link #maxIndirectCommandsIndirectStride}. */
+    /** Unsafe version of {@link #maxIndirectCommandsIndirectStride() maxIndirectCommandsIndirectStride}. */
     public static int nmaxIndirectCommandsIndirectStride(long struct) { return memGetInt(struct + VkPhysicalDeviceDeviceGeneratedCommandsPropertiesEXT.MAXINDIRECTCOMMANDSINDIRECTSTRIDE); }
-    /** Unsafe version of {@link #supportedIndirectCommandsInputModes}. */
+    /** Unsafe version of {@link #supportedIndirectCommandsInputModes() supportedIndirectCommandsInputModes}. */
     public static int nsupportedIndirectCommandsInputModes(long struct) { return memGetInt(struct + VkPhysicalDeviceDeviceGeneratedCommandsPropertiesEXT.SUPPORTEDINDIRECTCOMMANDSINPUTMODES); }
-    /** Unsafe version of {@link #supportedIndirectCommandsShaderStages}. */
+    /** Unsafe version of {@link #supportedIndirectCommandsShaderStages() supportedIndirectCommandsShaderStages}. */
     public static int nsupportedIndirectCommandsShaderStages(long struct) { return memGetInt(struct + VkPhysicalDeviceDeviceGeneratedCommandsPropertiesEXT.SUPPORTEDINDIRECTCOMMANDSSHADERSTAGES); }
-    /** Unsafe version of {@link #supportedIndirectCommandsShaderStagesPipelineBinding}. */
+    /** Unsafe version of {@link #supportedIndirectCommandsShaderStagesPipelineBinding() supportedIndirectCommandsShaderStagesPipelineBinding}. */
     public static int nsupportedIndirectCommandsShaderStagesPipelineBinding(long struct) { return memGetInt(struct + VkPhysicalDeviceDeviceGeneratedCommandsPropertiesEXT.SUPPORTEDINDIRECTCOMMANDSSHADERSTAGESPIPELINEBINDING); }
-    /** Unsafe version of {@link #supportedIndirectCommandsShaderStagesShaderBinding}. */
+    /** Unsafe version of {@link #supportedIndirectCommandsShaderStagesShaderBinding() supportedIndirectCommandsShaderStagesShaderBinding}. */
     public static int nsupportedIndirectCommandsShaderStagesShaderBinding(long struct) { return memGetInt(struct + VkPhysicalDeviceDeviceGeneratedCommandsPropertiesEXT.SUPPORTEDINDIRECTCOMMANDSSHADERSTAGESSHADERBINDING); }
-    /** Unsafe version of {@link #deviceGeneratedCommandsTransformFeedback}. */
+    /** Unsafe version of {@link #deviceGeneratedCommandsTransformFeedback() deviceGeneratedCommandsTransformFeedback}. */
     public static int ndeviceGeneratedCommandsTransformFeedback(long struct) { return memGetInt(struct + VkPhysicalDeviceDeviceGeneratedCommandsPropertiesEXT.DEVICEGENERATEDCOMMANDSTRANSFORMFEEDBACK); }
-    /** Unsafe version of {@link #deviceGeneratedCommandsMultiDrawIndirectCount}. */
+    /** Unsafe version of {@link #deviceGeneratedCommandsMultiDrawIndirectCount() deviceGeneratedCommandsMultiDrawIndirectCount}. */
     public static int ndeviceGeneratedCommandsMultiDrawIndirectCount(long struct) { return memGetInt(struct + VkPhysicalDeviceDeviceGeneratedCommandsPropertiesEXT.DEVICEGENERATEDCOMMANDSMULTIDRAWINDIRECTCOUNT); }
 
     /** Unsafe version of {@link #sType(int) sType}. */
@@ -380,47 +365,33 @@ public class VkPhysicalDeviceDeviceGeneratedCommandsPropertiesEXT extends Struct
         }
 
         /** @return the value of the {@code sType} field. */
-        @NativeType("VkStructureType")
-        public int sType() { return VkPhysicalDeviceDeviceGeneratedCommandsPropertiesEXT.nsType(address()); }
+        public @NativeType("VkStructureType") int sType() { return VkPhysicalDeviceDeviceGeneratedCommandsPropertiesEXT.nsType(address()); }
         /** @return the value of the {@code pNext} field. */
-        @NativeType("void *")
-        public long pNext() { return VkPhysicalDeviceDeviceGeneratedCommandsPropertiesEXT.npNext(address()); }
+        public @NativeType("void *") long pNext() { return VkPhysicalDeviceDeviceGeneratedCommandsPropertiesEXT.npNext(address()); }
         /** @return the value of the {@code maxIndirectPipelineCount} field. */
-        @NativeType("uint32_t")
-        public int maxIndirectPipelineCount() { return VkPhysicalDeviceDeviceGeneratedCommandsPropertiesEXT.nmaxIndirectPipelineCount(address()); }
+        public @NativeType("uint32_t") int maxIndirectPipelineCount() { return VkPhysicalDeviceDeviceGeneratedCommandsPropertiesEXT.nmaxIndirectPipelineCount(address()); }
         /** @return the value of the {@code maxIndirectShaderObjectCount} field. */
-        @NativeType("uint32_t")
-        public int maxIndirectShaderObjectCount() { return VkPhysicalDeviceDeviceGeneratedCommandsPropertiesEXT.nmaxIndirectShaderObjectCount(address()); }
+        public @NativeType("uint32_t") int maxIndirectShaderObjectCount() { return VkPhysicalDeviceDeviceGeneratedCommandsPropertiesEXT.nmaxIndirectShaderObjectCount(address()); }
         /** @return the value of the {@code maxIndirectSequenceCount} field. */
-        @NativeType("uint32_t")
-        public int maxIndirectSequenceCount() { return VkPhysicalDeviceDeviceGeneratedCommandsPropertiesEXT.nmaxIndirectSequenceCount(address()); }
+        public @NativeType("uint32_t") int maxIndirectSequenceCount() { return VkPhysicalDeviceDeviceGeneratedCommandsPropertiesEXT.nmaxIndirectSequenceCount(address()); }
         /** @return the value of the {@code maxIndirectCommandsTokenCount} field. */
-        @NativeType("uint32_t")
-        public int maxIndirectCommandsTokenCount() { return VkPhysicalDeviceDeviceGeneratedCommandsPropertiesEXT.nmaxIndirectCommandsTokenCount(address()); }
+        public @NativeType("uint32_t") int maxIndirectCommandsTokenCount() { return VkPhysicalDeviceDeviceGeneratedCommandsPropertiesEXT.nmaxIndirectCommandsTokenCount(address()); }
         /** @return the value of the {@code maxIndirectCommandsTokenOffset} field. */
-        @NativeType("uint32_t")
-        public int maxIndirectCommandsTokenOffset() { return VkPhysicalDeviceDeviceGeneratedCommandsPropertiesEXT.nmaxIndirectCommandsTokenOffset(address()); }
+        public @NativeType("uint32_t") int maxIndirectCommandsTokenOffset() { return VkPhysicalDeviceDeviceGeneratedCommandsPropertiesEXT.nmaxIndirectCommandsTokenOffset(address()); }
         /** @return the value of the {@code maxIndirectCommandsIndirectStride} field. */
-        @NativeType("uint32_t")
-        public int maxIndirectCommandsIndirectStride() { return VkPhysicalDeviceDeviceGeneratedCommandsPropertiesEXT.nmaxIndirectCommandsIndirectStride(address()); }
+        public @NativeType("uint32_t") int maxIndirectCommandsIndirectStride() { return VkPhysicalDeviceDeviceGeneratedCommandsPropertiesEXT.nmaxIndirectCommandsIndirectStride(address()); }
         /** @return the value of the {@code supportedIndirectCommandsInputModes} field. */
-        @NativeType("VkIndirectCommandsInputModeFlagsEXT")
-        public int supportedIndirectCommandsInputModes() { return VkPhysicalDeviceDeviceGeneratedCommandsPropertiesEXT.nsupportedIndirectCommandsInputModes(address()); }
+        public @NativeType("VkIndirectCommandsInputModeFlagsEXT") int supportedIndirectCommandsInputModes() { return VkPhysicalDeviceDeviceGeneratedCommandsPropertiesEXT.nsupportedIndirectCommandsInputModes(address()); }
         /** @return the value of the {@code supportedIndirectCommandsShaderStages} field. */
-        @NativeType("VkShaderStageFlags")
-        public int supportedIndirectCommandsShaderStages() { return VkPhysicalDeviceDeviceGeneratedCommandsPropertiesEXT.nsupportedIndirectCommandsShaderStages(address()); }
+        public @NativeType("VkShaderStageFlags") int supportedIndirectCommandsShaderStages() { return VkPhysicalDeviceDeviceGeneratedCommandsPropertiesEXT.nsupportedIndirectCommandsShaderStages(address()); }
         /** @return the value of the {@code supportedIndirectCommandsShaderStagesPipelineBinding} field. */
-        @NativeType("VkShaderStageFlags")
-        public int supportedIndirectCommandsShaderStagesPipelineBinding() { return VkPhysicalDeviceDeviceGeneratedCommandsPropertiesEXT.nsupportedIndirectCommandsShaderStagesPipelineBinding(address()); }
+        public @NativeType("VkShaderStageFlags") int supportedIndirectCommandsShaderStagesPipelineBinding() { return VkPhysicalDeviceDeviceGeneratedCommandsPropertiesEXT.nsupportedIndirectCommandsShaderStagesPipelineBinding(address()); }
         /** @return the value of the {@code supportedIndirectCommandsShaderStagesShaderBinding} field. */
-        @NativeType("VkShaderStageFlags")
-        public int supportedIndirectCommandsShaderStagesShaderBinding() { return VkPhysicalDeviceDeviceGeneratedCommandsPropertiesEXT.nsupportedIndirectCommandsShaderStagesShaderBinding(address()); }
+        public @NativeType("VkShaderStageFlags") int supportedIndirectCommandsShaderStagesShaderBinding() { return VkPhysicalDeviceDeviceGeneratedCommandsPropertiesEXT.nsupportedIndirectCommandsShaderStagesShaderBinding(address()); }
         /** @return the value of the {@code deviceGeneratedCommandsTransformFeedback} field. */
-        @NativeType("VkBool32")
-        public boolean deviceGeneratedCommandsTransformFeedback() { return VkPhysicalDeviceDeviceGeneratedCommandsPropertiesEXT.ndeviceGeneratedCommandsTransformFeedback(address()) != 0; }
+        public @NativeType("VkBool32") boolean deviceGeneratedCommandsTransformFeedback() { return VkPhysicalDeviceDeviceGeneratedCommandsPropertiesEXT.ndeviceGeneratedCommandsTransformFeedback(address()) != 0; }
         /** @return the value of the {@code deviceGeneratedCommandsMultiDrawIndirectCount} field. */
-        @NativeType("VkBool32")
-        public boolean deviceGeneratedCommandsMultiDrawIndirectCount() { return VkPhysicalDeviceDeviceGeneratedCommandsPropertiesEXT.ndeviceGeneratedCommandsMultiDrawIndirectCount(address()) != 0; }
+        public @NativeType("VkBool32") boolean deviceGeneratedCommandsMultiDrawIndirectCount() { return VkPhysicalDeviceDeviceGeneratedCommandsPropertiesEXT.ndeviceGeneratedCommandsMultiDrawIndirectCount(address()) != 0; }
 
         /** Sets the specified value to the {@code sType} field. */
         public VkPhysicalDeviceDeviceGeneratedCommandsPropertiesEXT.Buffer sType(@NativeType("VkStructureType") int value) { VkPhysicalDeviceDeviceGeneratedCommandsPropertiesEXT.nsType(address(), value); return this; }

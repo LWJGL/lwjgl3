@@ -5,12 +5,22 @@
  */
 package org.lwjgl.openxr;
 
-import org.lwjgl.system.*;
+import java.lang.foreign.*;
 
-import static org.lwjgl.system.Checks.*;
-import static org.lwjgl.system.JNI.*;
+import org.lwjgl.system.*;
+import org.lwjgl.system.ffm.*;
+
+import static org.lwjgl.system.ffm.FFM.*;
 
 public class SONYHdrMetadata {
+
+    public static final Binding $ = ffmGenerate(Binding.class, XR.LIBRARY_CONFIG);
+
+    @FFMFunctionAddress
+    @FFMPrefix("xr")
+    public interface Binding {
+        int SetHdrMetadataSONY(MemorySegment __functionAddress, @FFMPointer long swapchain, @FFMPointer long hdrMetadata);
+    }
 
     public static final int XR_SONY_hdr_metadata_SPEC_VERSION = 1;
 
@@ -26,16 +36,12 @@ public class SONYHdrMetadata {
 
     /** {@code XrResult xrSetHdrMetadataSONY(XrSwapchain swapchain, XrHdrMetadataSONY const * hdrMetadata)} */
     public static int nxrSetHdrMetadataSONY(XrSwapchain swapchain, long hdrMetadata) {
-        long __functionAddress = swapchain.getCapabilities().xrSetHdrMetadataSONY;
-        if (CHECKS) {
-            check(__functionAddress);
-        }
-        return callPPI(swapchain.address(), hdrMetadata, __functionAddress);
+        var __functionAddress = swapchain.capabilities().xrSetHdrMetadataSONY;
+        return $.SetHdrMetadataSONY(__functionAddress, swapchain.address(), hdrMetadata);
     }
 
     /** {@code XrResult xrSetHdrMetadataSONY(XrSwapchain swapchain, XrHdrMetadataSONY const * hdrMetadata)} */
-    @NativeType("XrResult")
-    public static int xrSetHdrMetadataSONY(XrSwapchain swapchain, @NativeType("XrHdrMetadataSONY const *") XrHdrMetadataSONY hdrMetadata) {
+    public static @NativeType("XrResult") int xrSetHdrMetadataSONY(XrSwapchain swapchain, @NativeType("XrHdrMetadataSONY const *") XrHdrMetadataSONY hdrMetadata) {
         return nxrSetHdrMetadataSONY(swapchain, hdrMetadata.address());
     }
 

@@ -14,7 +14,6 @@ import org.lwjgl.system.*;
 
 import static org.lwjgl.system.Checks.*;
 import static org.lwjgl.system.MemoryUtil.*;
-import static org.lwjgl.system.MemoryStack.*;
 
 /**
  * <pre>{@code
@@ -40,7 +39,7 @@ public class CXUnsavedFile extends Struct<CXUnsavedFile> implements NativeResour
         LENGTH;
 
     static {
-        Layout layout = __struct(
+        var layout = __struct(
             __member(POINTER_SIZE),
             __member(POINTER_SIZE),
             __member(CLONG_SIZE)
@@ -70,24 +69,21 @@ public class CXUnsavedFile extends Struct<CXUnsavedFile> implements NativeResour
      * <p>The created instance holds a strong reference to the container object.</p>
      */
     public CXUnsavedFile(ByteBuffer container) {
-        super(memAddress(container), __checkContainer(container, SIZEOF));
+        __checkContainer(container, SIZEOF);
+        super(memAddress(container), container);
     }
 
     @Override
     public int sizeof() { return SIZEOF; }
 
     /** @return a {@link ByteBuffer} view of the null-terminated string pointed to by the {@code Filename} field. */
-    @NativeType("char const *")
-    public ByteBuffer Filename() { return nFilename(address()); }
+    public @NativeType("char const *") ByteBuffer Filename() { return nFilename(address()); }
     /** @return the null-terminated string pointed to by the {@code Filename} field. */
-    @NativeType("char const *")
-    public String FilenameString() { return nFilenameString(address()); }
+    public @NativeType("char const *") String FilenameString() { return nFilenameString(address()); }
     /** @return a {@link ByteBuffer} view of the data pointed to by the {@code Contents} field. */
-    @NativeType("char const *")
-    public ByteBuffer Contents() { return nContents(address()); }
+    public @NativeType("char const *") ByteBuffer Contents() { return nContents(address()); }
     /** @return the value of the {@code Length} field. */
-    @NativeType("unsigned long")
-    public long Length() { return nLength(address()); }
+    public @NativeType("unsigned long") long Length() { return nLength(address()); }
 
     /** Sets the address of the specified encoded string to the {@code Filename} field. */
     public CXUnsavedFile Filename(@NativeType("char const *") ByteBuffer value) { nFilename(address(), value); return this; }
@@ -101,7 +97,6 @@ public class CXUnsavedFile extends Struct<CXUnsavedFile> implements NativeResour
     ) {
         Filename(Filename);
         Contents(Contents);
-
         return this;
     }
 
@@ -131,7 +126,7 @@ public class CXUnsavedFile extends Struct<CXUnsavedFile> implements NativeResour
 
     /** Returns a new {@code CXUnsavedFile} instance allocated with {@link BufferUtils}. */
     public static CXUnsavedFile create() {
-        ByteBuffer container = BufferUtils.createByteBuffer(SIZEOF);
+        var container = BufferUtils.createByteBuffer(SIZEOF);
         return new CXUnsavedFile(memAddress(container), container);
     }
 
@@ -169,7 +164,7 @@ public class CXUnsavedFile extends Struct<CXUnsavedFile> implements NativeResour
      * @param capacity the buffer capacity
      */
     public static CXUnsavedFile.Buffer create(int capacity) {
-        ByteBuffer container = __create(capacity, SIZEOF);
+        var container = __create(capacity, SIZEOF);
         return new Buffer(memAddress(container), container, -1, 0, capacity, capacity);
     }
 
@@ -228,22 +223,27 @@ public class CXUnsavedFile extends Struct<CXUnsavedFile> implements NativeResour
 
     // -----------------------------------
 
-    /** Unsafe version of {@link #Filename}. */
+    /** Unsafe version of {@link #Filename() Filename}. */
     public static ByteBuffer nFilename(long struct) { return memByteBufferNT1(memGetAddress(struct + CXUnsavedFile.FILENAME)); }
-    /** Unsafe version of {@link #FilenameString}. */
+    /** Unsafe version of {@link #FilenameString() FilenameString}. */
     public static String nFilenameString(long struct) { return memASCII(memGetAddress(struct + CXUnsavedFile.FILENAME)); }
     /** Unsafe version of {@link #Contents() Contents}. */
     public static ByteBuffer nContents(long struct) { return memByteBuffer(memGetAddress(struct + CXUnsavedFile.CONTENTS), (int)nLength(struct)); }
-    /** Unsafe version of {@link #Length}. */
-    public static long nLength(long struct) { return memGetCLong(struct + CXUnsavedFile.LENGTH); }
+    /** Unsafe version of {@link #Length() Length}. */
+    public static long nLength(long struct) { return memGetCULong(struct + CXUnsavedFile.LENGTH); }
 
     /** Unsafe version of {@link #Filename(ByteBuffer) Filename}. */
     public static void nFilename(long struct, ByteBuffer value) {
-        if (CHECKS) { checkNT1(value); }
+        if (CHECKS) {
+            checkNT1(value);
+        }
         memPutAddress(struct + CXUnsavedFile.FILENAME, memAddress(value));
     }
     /** Unsafe version of {@link #Contents(ByteBuffer) Contents}. */
-    public static void nContents(long struct, ByteBuffer value) { memPutAddress(struct + CXUnsavedFile.CONTENTS, memAddress(value)); nLength(struct, value.remaining()); }
+    public static void nContents(long struct, ByteBuffer value) {
+        memPutAddress(struct + CXUnsavedFile.CONTENTS, memAddress(value));
+        nLength(struct, value.remaining());
+    }
     /** Sets the specified value to the {@code Length} field of the specified {@code struct}. */
     public static void nLength(long struct, long value) { memPutCLong(struct + CXUnsavedFile.LENGTH, value); }
 
@@ -301,17 +301,13 @@ public class CXUnsavedFile extends Struct<CXUnsavedFile> implements NativeResour
         }
 
         /** @return a {@link ByteBuffer} view of the null-terminated string pointed to by the {@code Filename} field. */
-        @NativeType("char const *")
-        public ByteBuffer Filename() { return CXUnsavedFile.nFilename(address()); }
+        public @NativeType("char const *") ByteBuffer Filename() { return CXUnsavedFile.nFilename(address()); }
         /** @return the null-terminated string pointed to by the {@code Filename} field. */
-        @NativeType("char const *")
-        public String FilenameString() { return CXUnsavedFile.nFilenameString(address()); }
+        public @NativeType("char const *") String FilenameString() { return CXUnsavedFile.nFilenameString(address()); }
         /** @return a {@link ByteBuffer} view of the data pointed to by the {@code Contents} field. */
-        @NativeType("char const *")
-        public ByteBuffer Contents() { return CXUnsavedFile.nContents(address()); }
+        public @NativeType("char const *") ByteBuffer Contents() { return CXUnsavedFile.nContents(address()); }
         /** @return the value of the {@code Length} field. */
-        @NativeType("unsigned long")
-        public long Length() { return CXUnsavedFile.nLength(address()); }
+        public @NativeType("unsigned long") long Length() { return CXUnsavedFile.nLength(address()); }
 
         /** Sets the address of the specified encoded string to the {@code Filename} field. */
         public CXUnsavedFile.Buffer Filename(@NativeType("char const *") ByteBuffer value) { CXUnsavedFile.nFilename(address(), value); return this; }

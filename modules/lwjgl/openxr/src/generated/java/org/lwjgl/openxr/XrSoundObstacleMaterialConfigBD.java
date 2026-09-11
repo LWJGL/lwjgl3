@@ -14,7 +14,6 @@ import org.lwjgl.system.*;
 
 import static org.lwjgl.system.Checks.*;
 import static org.lwjgl.system.MemoryUtil.*;
-import static org.lwjgl.system.MemoryStack.*;
 
 /**
  * <pre>{@code
@@ -49,7 +48,7 @@ public class XrSoundObstacleMaterialConfigBD extends Struct<XrSoundObstacleMater
         BANDTRANSMISSIONS;
 
     static {
-        Layout layout = __struct(
+        var layout = __struct(
             __member(4),
             __member(POINTER_SIZE),
             __member(4),
@@ -89,36 +88,29 @@ public class XrSoundObstacleMaterialConfigBD extends Struct<XrSoundObstacleMater
      * <p>The created instance holds a strong reference to the container object.</p>
      */
     public XrSoundObstacleMaterialConfigBD(ByteBuffer container) {
-        super(memAddress(container), __checkContainer(container, SIZEOF));
+        __checkContainer(container, SIZEOF);
+        super(memAddress(container), container);
     }
 
     @Override
     public int sizeof() { return SIZEOF; }
 
     /** @return the value of the {@code type} field. */
-    @NativeType("XrStructureType")
-    public int type() { return ntype(address()); }
+    public @NativeType("XrStructureType") int type() { return ntype(address()); }
     /** @return the value of the {@code next} field. */
-    @NativeType("void const *")
-    public long next() { return nnext(address()); }
+    public @NativeType("void const *") long next() { return nnext(address()); }
     /** @return the value of the {@code materialType} field. */
-    @NativeType("XrSoundObstacleMaterialTypeBD")
-    public int materialType() { return nmaterialType(address()); }
+    public @NativeType("XrSoundObstacleMaterialTypeBD") int materialType() { return nmaterialType(address()); }
     /** @return the value of the {@code bandCount} field. */
-    @NativeType("uint32_t")
-    public int bandCount() { return nbandCount(address()); }
+    public @NativeType("uint32_t") int bandCount() { return nbandCount(address()); }
     /** @return a {@link FloatBuffer} view of the data pointed to by the {@code bandFrequencies} field. */
-    @NativeType("float *")
-    public FloatBuffer bandFrequencies() { return nbandFrequencies(address()); }
+    public @NativeType("float *") FloatBuffer bandFrequencies() { return nbandFrequencies(address()); }
     /** @return a {@link FloatBuffer} view of the data pointed to by the {@code bandAbsorptions} field. */
-    @NativeType("float *")
-    public FloatBuffer bandAbsorptions() { return nbandAbsorptions(address()); }
+    public @NativeType("float *") FloatBuffer bandAbsorptions() { return nbandAbsorptions(address()); }
     /** @return a {@link FloatBuffer} view of the data pointed to by the {@code bandScatterings} field. */
-    @NativeType("float *")
-    public FloatBuffer bandScatterings() { return nbandScatterings(address()); }
+    public @NativeType("float *") FloatBuffer bandScatterings() { return nbandScatterings(address()); }
     /** @return a {@link FloatBuffer} view of the data pointed to by the {@code bandTransmissions} field. */
-    @NativeType("float *")
-    public FloatBuffer bandTransmissions() { return nbandTransmissions(address()); }
+    public @NativeType("float *") FloatBuffer bandTransmissions() { return nbandTransmissions(address()); }
 
     /** Sets the specified value to the {@code type} field. */
     public XrSoundObstacleMaterialConfigBD type(@NativeType("XrStructureType") int value) { ntype(address(), value); return this; }
@@ -158,7 +150,6 @@ public class XrSoundObstacleMaterialConfigBD extends Struct<XrSoundObstacleMater
         bandAbsorptions(bandAbsorptions);
         bandScatterings(bandScatterings);
         bandTransmissions(bandTransmissions);
-
         return this;
     }
 
@@ -188,7 +179,7 @@ public class XrSoundObstacleMaterialConfigBD extends Struct<XrSoundObstacleMater
 
     /** Returns a new {@code XrSoundObstacleMaterialConfigBD} instance allocated with {@link BufferUtils}. */
     public static XrSoundObstacleMaterialConfigBD create() {
-        ByteBuffer container = BufferUtils.createByteBuffer(SIZEOF);
+        var container = BufferUtils.createByteBuffer(SIZEOF);
         return new XrSoundObstacleMaterialConfigBD(memAddress(container), container);
     }
 
@@ -226,7 +217,7 @@ public class XrSoundObstacleMaterialConfigBD extends Struct<XrSoundObstacleMater
      * @param capacity the buffer capacity
      */
     public static XrSoundObstacleMaterialConfigBD.Buffer create(int capacity) {
-        ByteBuffer container = __create(capacity, SIZEOF);
+        var container = __create(capacity, SIZEOF);
         return new Buffer(memAddress(container), container, -1, 0, capacity, capacity);
     }
 
@@ -285,13 +276,13 @@ public class XrSoundObstacleMaterialConfigBD extends Struct<XrSoundObstacleMater
 
     // -----------------------------------
 
-    /** Unsafe version of {@link #type}. */
+    /** Unsafe version of {@link #type() type}. */
     public static int ntype(long struct) { return memGetInt(struct + XrSoundObstacleMaterialConfigBD.TYPE); }
-    /** Unsafe version of {@link #next}. */
+    /** Unsafe version of {@link #next() next}. */
     public static long nnext(long struct) { return memGetAddress(struct + XrSoundObstacleMaterialConfigBD.NEXT); }
-    /** Unsafe version of {@link #materialType}. */
+    /** Unsafe version of {@link #materialType() materialType}. */
     public static int nmaterialType(long struct) { return memGetInt(struct + XrSoundObstacleMaterialConfigBD.MATERIALTYPE); }
-    /** Unsafe version of {@link #bandCount}. */
+    /** Unsafe version of {@link #bandCount() bandCount}. */
     public static int nbandCount(long struct) { return memGetInt(struct + XrSoundObstacleMaterialConfigBD.BANDCOUNT); }
     /** Unsafe version of {@link #bandFrequencies() bandFrequencies}. */
     public static FloatBuffer nbandFrequencies(long struct) { return memFloatBuffer(memGetAddress(struct + XrSoundObstacleMaterialConfigBD.BANDFREQUENCIES), nbandCount(struct)); }
@@ -375,29 +366,21 @@ public class XrSoundObstacleMaterialConfigBD extends Struct<XrSoundObstacleMater
         }
 
         /** @return the value of the {@code type} field. */
-        @NativeType("XrStructureType")
-        public int type() { return XrSoundObstacleMaterialConfigBD.ntype(address()); }
+        public @NativeType("XrStructureType") int type() { return XrSoundObstacleMaterialConfigBD.ntype(address()); }
         /** @return the value of the {@code next} field. */
-        @NativeType("void const *")
-        public long next() { return XrSoundObstacleMaterialConfigBD.nnext(address()); }
+        public @NativeType("void const *") long next() { return XrSoundObstacleMaterialConfigBD.nnext(address()); }
         /** @return the value of the {@code materialType} field. */
-        @NativeType("XrSoundObstacleMaterialTypeBD")
-        public int materialType() { return XrSoundObstacleMaterialConfigBD.nmaterialType(address()); }
+        public @NativeType("XrSoundObstacleMaterialTypeBD") int materialType() { return XrSoundObstacleMaterialConfigBD.nmaterialType(address()); }
         /** @return the value of the {@code bandCount} field. */
-        @NativeType("uint32_t")
-        public int bandCount() { return XrSoundObstacleMaterialConfigBD.nbandCount(address()); }
+        public @NativeType("uint32_t") int bandCount() { return XrSoundObstacleMaterialConfigBD.nbandCount(address()); }
         /** @return a {@link FloatBuffer} view of the data pointed to by the {@code bandFrequencies} field. */
-        @NativeType("float *")
-        public FloatBuffer bandFrequencies() { return XrSoundObstacleMaterialConfigBD.nbandFrequencies(address()); }
+        public @NativeType("float *") FloatBuffer bandFrequencies() { return XrSoundObstacleMaterialConfigBD.nbandFrequencies(address()); }
         /** @return a {@link FloatBuffer} view of the data pointed to by the {@code bandAbsorptions} field. */
-        @NativeType("float *")
-        public FloatBuffer bandAbsorptions() { return XrSoundObstacleMaterialConfigBD.nbandAbsorptions(address()); }
+        public @NativeType("float *") FloatBuffer bandAbsorptions() { return XrSoundObstacleMaterialConfigBD.nbandAbsorptions(address()); }
         /** @return a {@link FloatBuffer} view of the data pointed to by the {@code bandScatterings} field. */
-        @NativeType("float *")
-        public FloatBuffer bandScatterings() { return XrSoundObstacleMaterialConfigBD.nbandScatterings(address()); }
+        public @NativeType("float *") FloatBuffer bandScatterings() { return XrSoundObstacleMaterialConfigBD.nbandScatterings(address()); }
         /** @return a {@link FloatBuffer} view of the data pointed to by the {@code bandTransmissions} field. */
-        @NativeType("float *")
-        public FloatBuffer bandTransmissions() { return XrSoundObstacleMaterialConfigBD.nbandTransmissions(address()); }
+        public @NativeType("float *") FloatBuffer bandTransmissions() { return XrSoundObstacleMaterialConfigBD.nbandTransmissions(address()); }
 
         /** Sets the specified value to the {@code type} field. */
         public XrSoundObstacleMaterialConfigBD.Buffer type(@NativeType("XrStructureType") int value) { XrSoundObstacleMaterialConfigBD.ntype(address(), value); return this; }

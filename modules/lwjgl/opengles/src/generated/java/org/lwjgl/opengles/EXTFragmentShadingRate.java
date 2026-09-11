@@ -10,7 +10,6 @@ import java.nio.*;
 import org.lwjgl.system.*;
 
 import static org.lwjgl.system.Checks.*;
-import static org.lwjgl.system.JNI.*;
 import static org.lwjgl.system.MemoryUtil.*;
 
 public class EXTFragmentShadingRate {
@@ -80,16 +79,6 @@ public class EXTFragmentShadingRate {
             check(count, 1);
         }
         nglGetFragmentShadingRatesEXT(samples, shadingRates.remaining(), memAddress(count), memAddress(shadingRates));
-    }
-
-    /** {@code void glGetFragmentShadingRatesEXT(GLsizei samples, GLsizei maxCount, GLsizei * count, GLenum * shadingRates)} */
-    public static void glGetFragmentShadingRatesEXT(@NativeType("GLsizei") int samples, @NativeType("GLsizei *") int[] count, @NativeType("GLenum *") int[] shadingRates) {
-        long __functionAddress = GLES.getICD().glGetFragmentShadingRatesEXT;
-        if (CHECKS) {
-            check(__functionAddress);
-            check(count, 1);
-        }
-        callPPV(samples, shadingRates.length, count, shadingRates, __functionAddress);
     }
 
 }

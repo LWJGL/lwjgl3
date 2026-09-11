@@ -13,7 +13,6 @@ import org.lwjgl.*;
 import org.lwjgl.system.*;
 
 import static org.lwjgl.system.MemoryUtil.*;
-import static org.lwjgl.system.MemoryStack.*;
 
 /**
  * <pre><code>
@@ -23,8 +22,8 @@ import static org.lwjgl.system.MemoryStack.*;
  *     unsigned long pos;
  *     {@link FT_StreamDesc FT_StreamDesc} descriptor;
  *     {@link FT_StreamDesc FT_StreamDesc} pathname;
- *     {@link FT_Stream_IoFuncI FT_Stream_IoFunc} read;
- *     {@link FT_Stream_CloseFuncI FT_Stream_CloseFunc} close;
+ *     {@link FT_Stream_IoFunc FT_Stream_IoFunc} read;
+ *     {@link FT_Stream_CloseFunc FT_Stream_CloseFunc} close;
  *     FT_Memory memory;
  *     unsigned char * cursor;
  *     unsigned char * limit;
@@ -54,10 +53,10 @@ public class FT_Stream extends Struct<FT_Stream> implements NativeResource {
 
     static {
         FT_StreamDesc.createSafe(NULL);
-        java.util.Objects.requireNonNull(FT_Stream_IoFuncI.DESCRIPTOR);
-        java.util.Objects.requireNonNull(FT_Stream_CloseFuncI.DESCRIPTOR);
+        java.util.Objects.requireNonNull(FT_Stream_IoFunc.$);
+        java.util.Objects.requireNonNull(FT_Stream_CloseFunc.$);
 
-        Layout layout = __struct(
+        var layout = __struct(
             __member(POINTER_SIZE),
             __member(CLONG_SIZE),
             __member(CLONG_SIZE),
@@ -101,21 +100,19 @@ public class FT_Stream extends Struct<FT_Stream> implements NativeResource {
      * <p>The created instance holds a strong reference to the container object.</p>
      */
     public FT_Stream(ByteBuffer container) {
-        super(memAddress(container), __checkContainer(container, SIZEOF));
+        __checkContainer(container, SIZEOF);
+        super(memAddress(container), container);
     }
 
     @Override
     public int sizeof() { return SIZEOF; }
 
     /** @return a {@link ByteBuffer} view of the data pointed to by the {@code base} field. */
-    @NativeType("unsigned char *")
-    public @Nullable ByteBuffer base() { return nbase(address()); }
+    public @Nullable @NativeType("unsigned char *") ByteBuffer base() { return nbase(address()); }
     /** @return the value of the {@code size} field. */
-    @NativeType("unsigned long")
-    public long size() { return nsize(address()); }
+    public @NativeType("unsigned long") long size() { return nsize(address()); }
     /** @return the value of the {@code pos} field. */
-    @NativeType("unsigned long")
-    public long pos() { return npos(address()); }
+    public @NativeType("unsigned long") long pos() { return npos(address()); }
     /** @return a {@link FT_StreamDesc} view of the {@code descriptor} field. */
     public FT_StreamDesc descriptor() { return ndescriptor(address()); }
     /** @return a {@link FT_StreamDesc} view of the {@code pathname} field. */
@@ -140,9 +137,9 @@ public class FT_Stream extends Struct<FT_Stream> implements NativeResource {
     /** Passes the {@code pathname} field to the specified {@link java.util.function.Consumer Consumer}. */
     public FT_Stream pathname(java.util.function.Consumer<FT_StreamDesc> consumer) { consumer.accept(pathname()); return this; }
     /** Sets the specified value to the {@code read} field. */
-    public FT_Stream read(@Nullable @NativeType("FT_Stream_IoFunc") FT_Stream_IoFuncI value) { nread(address(), value); return this; }
+    public FT_Stream read(@Nullable FT_Stream_IoFunc value) { nread(address(), value); return this; }
     /** Sets the specified value to the {@code close} field. */
-    public FT_Stream close$(@Nullable @NativeType("FT_Stream_CloseFunc") FT_Stream_CloseFuncI value) { nclose$(address(), value); return this; }
+    public FT_Stream close$(@Nullable FT_Stream_CloseFunc value) { nclose$(address(), value); return this; }
 
     /** Initializes this struct with the specified values. */
     public FT_Stream set(
@@ -151,8 +148,8 @@ public class FT_Stream extends Struct<FT_Stream> implements NativeResource {
         long pos,
         FT_StreamDesc descriptor,
         FT_StreamDesc pathname,
-        @Nullable FT_Stream_IoFuncI read,
-        @Nullable FT_Stream_CloseFuncI close$
+        @Nullable FT_Stream_IoFunc read,
+        @Nullable FT_Stream_CloseFunc close$
     ) {
         base(base);
         size(size);
@@ -161,7 +158,6 @@ public class FT_Stream extends Struct<FT_Stream> implements NativeResource {
         pathname(pathname);
         read(read);
         close$(close$);
-
         return this;
     }
 
@@ -191,7 +187,7 @@ public class FT_Stream extends Struct<FT_Stream> implements NativeResource {
 
     /** Returns a new {@code FT_Stream} instance allocated with {@link BufferUtils}. */
     public static FT_Stream create() {
-        ByteBuffer container = BufferUtils.createByteBuffer(SIZEOF);
+        var container = BufferUtils.createByteBuffer(SIZEOF);
         return new FT_Stream(memAddress(container), container);
     }
 
@@ -229,7 +225,7 @@ public class FT_Stream extends Struct<FT_Stream> implements NativeResource {
      * @param capacity the buffer capacity
      */
     public static FT_Stream.Buffer create(int capacity) {
-        ByteBuffer container = __create(capacity, SIZEOF);
+        var container = __create(capacity, SIZEOF);
         return new Buffer(memAddress(container), container, -1, 0, capacity, capacity);
     }
 
@@ -290,24 +286,27 @@ public class FT_Stream extends Struct<FT_Stream> implements NativeResource {
 
     /** Unsafe version of {@link #base() base}. */
     public static @Nullable ByteBuffer nbase(long struct) { return memByteBufferSafe(memGetAddress(struct + FT_Stream.BASE), (int)nsize(struct)); }
-    /** Unsafe version of {@link #size}. */
-    public static long nsize(long struct) { return memGetCLong(struct + FT_Stream.SIZE); }
-    /** Unsafe version of {@link #pos}. */
-    public static long npos(long struct) { return memGetCLong(struct + FT_Stream.POS); }
-    /** Unsafe version of {@link #descriptor}. */
+    /** Unsafe version of {@link #size() size}. */
+    public static long nsize(long struct) { return memGetCULong(struct + FT_Stream.SIZE); }
+    /** Unsafe version of {@link #pos() pos}. */
+    public static long npos(long struct) { return memGetCULong(struct + FT_Stream.POS); }
+    /** Unsafe version of {@link #descriptor() descriptor}. */
     public static FT_StreamDesc ndescriptor(long struct) { return FT_StreamDesc.create(struct + FT_Stream.DESCRIPTOR); }
-    /** Unsafe version of {@link #pathname}. */
+    /** Unsafe version of {@link #pathname() pathname}. */
     public static FT_StreamDesc npathname(long struct) { return FT_StreamDesc.create(struct + FT_Stream.PATHNAME); }
-    /** Unsafe version of {@link #read}. */
+    /** Unsafe version of {@link #read() read}. */
     public static @Nullable FT_Stream_IoFunc nread(long struct) { return FT_Stream_IoFunc.createSafe(memGetAddress(struct + FT_Stream.READ)); }
-    /** Unsafe version of {@link #close$}. */
+    /** Unsafe version of {@link #close$() close$}. */
     public static @Nullable FT_Stream_CloseFunc nclose$(long struct) { return FT_Stream_CloseFunc.createSafe(memGetAddress(struct + FT_Stream.CLOSE)); }
     static @Nullable FT_Memory nmemory(long struct) { return FT_Memory.createSafe(memGetAddress(struct + FT_Stream.MEMORY)); }
     static @Nullable ByteBuffer ncursor(long struct, int capacity) { return memByteBufferSafe(memGetAddress(struct + FT_Stream.CURSOR), capacity); }
     static @Nullable ByteBuffer nlimit$(long struct, int capacity) { return memByteBufferSafe(memGetAddress(struct + FT_Stream.LIMIT), capacity); }
 
     /** Unsafe version of {@link #base(ByteBuffer) base}. */
-    public static void nbase(long struct, @Nullable ByteBuffer value) { memPutAddress(struct + FT_Stream.BASE, memAddressSafe(value)); nsize(struct, value == null ? 0 : value.remaining()); }
+    public static void nbase(long struct, @Nullable ByteBuffer value) {
+        memPutAddress(struct + FT_Stream.BASE, memAddressSafe(value));
+        nsize(struct, value == null ? 0 : value.remaining());
+    }
     /** Sets the specified value to the {@code size} field of the specified {@code struct}. */
     public static void nsize(long struct, long value) { memPutCLong(struct + FT_Stream.SIZE, value); }
     /** Unsafe version of {@link #pos(long) pos}. */
@@ -316,10 +315,10 @@ public class FT_Stream extends Struct<FT_Stream> implements NativeResource {
     public static void ndescriptor(long struct, FT_StreamDesc value) { memCopy(value.address(), struct + FT_Stream.DESCRIPTOR, FT_StreamDesc.SIZEOF); }
     /** Unsafe version of {@link #pathname(FT_StreamDesc) pathname}. */
     public static void npathname(long struct, FT_StreamDesc value) { memCopy(value.address(), struct + FT_Stream.PATHNAME, FT_StreamDesc.SIZEOF); }
-    /** Unsafe version of {@link #read(FT_Stream_IoFuncI) read}. */
-    public static void nread(long struct, @Nullable FT_Stream_IoFuncI value) { memPutAddress(struct + FT_Stream.READ, memAddressSafe(value)); }
-    /** Unsafe version of {@link #close$(FT_Stream_CloseFuncI) close$}. */
-    public static void nclose$(long struct, @Nullable FT_Stream_CloseFuncI value) { memPutAddress(struct + FT_Stream.CLOSE, memAddressSafe(value)); }
+    /** Unsafe version of {@link #read(FT_Stream_IoFunc) read}. */
+    public static void nread(long struct, @Nullable FT_Stream_IoFunc value) { memPutAddress(struct + FT_Stream.READ, memAddressSafe(value)); }
+    /** Unsafe version of {@link #close$(FT_Stream_CloseFunc) close$}. */
+    public static void nclose$(long struct, @Nullable FT_Stream_CloseFunc value) { memPutAddress(struct + FT_Stream.CLOSE, memAddressSafe(value)); }
     static void nmemory(long struct, @Nullable FT_Memory value) { memPutAddress(struct + FT_Stream.MEMORY, memAddressSafe(value)); }
     static void ncursor(long struct, @Nullable ByteBuffer value) { memPutAddress(struct + FT_Stream.CURSOR, memAddressSafe(value)); }
     static void nlimit$(long struct, @Nullable ByteBuffer value) { memPutAddress(struct + FT_Stream.LIMIT, memAddressSafe(value)); }
@@ -368,14 +367,11 @@ public class FT_Stream extends Struct<FT_Stream> implements NativeResource {
         }
 
         /** @return a {@link ByteBuffer} view of the data pointed to by the {@code base} field. */
-        @NativeType("unsigned char *")
-        public @Nullable ByteBuffer base() { return FT_Stream.nbase(address()); }
+        public @Nullable @NativeType("unsigned char *") ByteBuffer base() { return FT_Stream.nbase(address()); }
         /** @return the value of the {@code size} field. */
-        @NativeType("unsigned long")
-        public long size() { return FT_Stream.nsize(address()); }
+        public @NativeType("unsigned long") long size() { return FT_Stream.nsize(address()); }
         /** @return the value of the {@code pos} field. */
-        @NativeType("unsigned long")
-        public long pos() { return FT_Stream.npos(address()); }
+        public @NativeType("unsigned long") long pos() { return FT_Stream.npos(address()); }
         /** @return a {@link FT_StreamDesc} view of the {@code descriptor} field. */
         public FT_StreamDesc descriptor() { return FT_Stream.ndescriptor(address()); }
         /** @return a {@link FT_StreamDesc} view of the {@code pathname} field. */
@@ -400,9 +396,9 @@ public class FT_Stream extends Struct<FT_Stream> implements NativeResource {
         /** Passes the {@code pathname} field to the specified {@link java.util.function.Consumer Consumer}. */
         public FT_Stream.Buffer pathname(java.util.function.Consumer<FT_StreamDesc> consumer) { consumer.accept(pathname()); return this; }
         /** Sets the specified value to the {@code read} field. */
-        public FT_Stream.Buffer read(@Nullable @NativeType("FT_Stream_IoFunc") FT_Stream_IoFuncI value) { FT_Stream.nread(address(), value); return this; }
+        public FT_Stream.Buffer read(@Nullable FT_Stream_IoFunc value) { FT_Stream.nread(address(), value); return this; }
         /** Sets the specified value to the {@code close} field. */
-        public FT_Stream.Buffer close$(@Nullable @NativeType("FT_Stream_CloseFunc") FT_Stream_CloseFuncI value) { FT_Stream.nclose$(address(), value); return this; }
+        public FT_Stream.Buffer close$(@Nullable FT_Stream_CloseFunc value) { FT_Stream.nclose$(address(), value); return this; }
 
     }
 

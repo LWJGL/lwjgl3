@@ -11,9 +11,11 @@ import java.nio.*;
 
 import org.lwjgl.*;
 import org.lwjgl.system.*;
+import org.lwjgl.system.Struct;
+import org.lwjgl.system.ffm.*;
 
 import static org.lwjgl.system.MemoryUtil.*;
-import static org.lwjgl.system.MemoryStack.*;
+import static org.lwjgl.system.ffm.FFM.*;
 
 /**
  * <pre>{@code
@@ -41,7 +43,7 @@ public class NkColorf extends Struct<NkColorf> implements NativeResource {
         A;
 
     static {
-        Layout layout = __struct(
+        var layout = __struct(
             __member(4),
             __member(4),
             __member(4),
@@ -56,6 +58,17 @@ public class NkColorf extends Struct<NkColorf> implements NativeResource {
         B = layout.offsetof(2);
         A = layout.offsetof(3);
     }
+
+    /** Native layout model for by-value calls. */
+    public interface FFM {}
+
+    /** The FFM binder for this struct. */
+    public static final StructBinder<FFM> $ = ffmStruct(FFM.class, Nuklear.LazyInit.BINDER_CONFIG)
+        .m("r", float32)
+        .m("g", float32)
+        .m("b", float32)
+        .m("a", float32)
+        .build();
 
     protected NkColorf(long address, @Nullable ByteBuffer container) {
         super(address, container);
@@ -73,7 +86,8 @@ public class NkColorf extends Struct<NkColorf> implements NativeResource {
      * <p>The created instance holds a strong reference to the container object.</p>
      */
     public NkColorf(ByteBuffer container) {
-        super(memAddress(container), __checkContainer(container, SIZEOF));
+        __checkContainer(container, SIZEOF);
+        super(memAddress(container), container);
     }
 
     @Override
@@ -108,7 +122,6 @@ public class NkColorf extends Struct<NkColorf> implements NativeResource {
         g(g);
         b(b);
         a(a);
-
         return this;
     }
 
@@ -138,7 +151,7 @@ public class NkColorf extends Struct<NkColorf> implements NativeResource {
 
     /** Returns a new {@code NkColorf} instance allocated with {@link BufferUtils}. */
     public static NkColorf create() {
-        ByteBuffer container = BufferUtils.createByteBuffer(SIZEOF);
+        var container = BufferUtils.createByteBuffer(SIZEOF);
         return new NkColorf(memAddress(container), container);
     }
 
@@ -176,7 +189,7 @@ public class NkColorf extends Struct<NkColorf> implements NativeResource {
      * @param capacity the buffer capacity
      */
     public static NkColorf.Buffer create(int capacity) {
-        ByteBuffer container = __create(capacity, SIZEOF);
+        var container = __create(capacity, SIZEOF);
         return new Buffer(memAddress(container), container, -1, 0, capacity, capacity);
     }
 
@@ -235,13 +248,13 @@ public class NkColorf extends Struct<NkColorf> implements NativeResource {
 
     // -----------------------------------
 
-    /** Unsafe version of {@link #r}. */
+    /** Unsafe version of {@link #r() r}. */
     public static float nr(long struct) { return memGetFloat(struct + NkColorf.R); }
-    /** Unsafe version of {@link #g}. */
+    /** Unsafe version of {@link #g() g}. */
     public static float ng(long struct) { return memGetFloat(struct + NkColorf.G); }
-    /** Unsafe version of {@link #b}. */
+    /** Unsafe version of {@link #b() b}. */
     public static float nb(long struct) { return memGetFloat(struct + NkColorf.B); }
-    /** Unsafe version of {@link #a}. */
+    /** Unsafe version of {@link #a() a}. */
     public static float na(long struct) { return memGetFloat(struct + NkColorf.A); }
 
     /** Unsafe version of {@link #r(float) r}. */

@@ -14,7 +14,6 @@ import org.lwjgl.system.*;
 
 import static org.lwjgl.system.Checks.*;
 import static org.lwjgl.system.MemoryUtil.*;
-import static org.lwjgl.system.MemoryStack.*;
 
 /**
  * <pre>{@code
@@ -43,7 +42,7 @@ public class VkPipelineFragmentShadingRateEnumStateCreateInfoNV extends Struct<V
         COMBINEROPS;
 
     static {
-        Layout layout = __struct(
+        var layout = __struct(
             __member(4),
             __member(POINTER_SIZE),
             __member(4),
@@ -77,30 +76,25 @@ public class VkPipelineFragmentShadingRateEnumStateCreateInfoNV extends Struct<V
      * <p>The created instance holds a strong reference to the container object.</p>
      */
     public VkPipelineFragmentShadingRateEnumStateCreateInfoNV(ByteBuffer container) {
-        super(memAddress(container), __checkContainer(container, SIZEOF));
+        __checkContainer(container, SIZEOF);
+        super(memAddress(container), container);
     }
 
     @Override
     public int sizeof() { return SIZEOF; }
 
     /** @return the value of the {@code sType} field. */
-    @NativeType("VkStructureType")
-    public int sType() { return nsType(address()); }
+    public @NativeType("VkStructureType") int sType() { return nsType(address()); }
     /** @return the value of the {@code pNext} field. */
-    @NativeType("void const *")
-    public long pNext() { return npNext(address()); }
+    public @NativeType("void const *") long pNext() { return npNext(address()); }
     /** @return the value of the {@code shadingRateType} field. */
-    @NativeType("VkFragmentShadingRateTypeNV")
-    public int shadingRateType() { return nshadingRateType(address()); }
+    public @NativeType("VkFragmentShadingRateTypeNV") int shadingRateType() { return nshadingRateType(address()); }
     /** @return the value of the {@code shadingRate} field. */
-    @NativeType("VkFragmentShadingRateNV")
-    public int shadingRate() { return nshadingRate(address()); }
+    public @NativeType("VkFragmentShadingRateNV") int shadingRate() { return nshadingRate(address()); }
     /** @return a {@link IntBuffer} view of the {@code combinerOps} field. */
-    @NativeType("VkFragmentShadingRateCombinerOpKHR[2]")
-    public IntBuffer combinerOps() { return ncombinerOps(address()); }
+    public @NativeType("VkFragmentShadingRateCombinerOpKHR[2]") IntBuffer combinerOps() { return ncombinerOps(address()); }
     /** @return the value at the specified index of the {@code combinerOps} field. */
-    @NativeType("VkFragmentShadingRateCombinerOpKHR")
-    public int combinerOps(int index) { return ncombinerOps(address(), index); }
+    public @NativeType("VkFragmentShadingRateCombinerOpKHR") int combinerOps(int index) { return ncombinerOps(address(), index); }
 
     /** Sets the specified value to the {@code sType} field. */
     public VkPipelineFragmentShadingRateEnumStateCreateInfoNV sType(@NativeType("VkStructureType") int value) { nsType(address(), value); return this; }
@@ -130,7 +124,6 @@ public class VkPipelineFragmentShadingRateEnumStateCreateInfoNV extends Struct<V
         shadingRateType(shadingRateType);
         shadingRate(shadingRate);
         combinerOps(combinerOps);
-
         return this;
     }
 
@@ -160,7 +153,7 @@ public class VkPipelineFragmentShadingRateEnumStateCreateInfoNV extends Struct<V
 
     /** Returns a new {@code VkPipelineFragmentShadingRateEnumStateCreateInfoNV} instance allocated with {@link BufferUtils}. */
     public static VkPipelineFragmentShadingRateEnumStateCreateInfoNV create() {
-        ByteBuffer container = BufferUtils.createByteBuffer(SIZEOF);
+        var container = BufferUtils.createByteBuffer(SIZEOF);
         return new VkPipelineFragmentShadingRateEnumStateCreateInfoNV(memAddress(container), container);
     }
 
@@ -198,7 +191,7 @@ public class VkPipelineFragmentShadingRateEnumStateCreateInfoNV extends Struct<V
      * @param capacity the buffer capacity
      */
     public static VkPipelineFragmentShadingRateEnumStateCreateInfoNV.Buffer create(int capacity) {
-        ByteBuffer container = __create(capacity, SIZEOF);
+        var container = __create(capacity, SIZEOF);
         return new Buffer(memAddress(container), container, -1, 0, capacity, capacity);
     }
 
@@ -257,20 +250,18 @@ public class VkPipelineFragmentShadingRateEnumStateCreateInfoNV extends Struct<V
 
     // -----------------------------------
 
-    /** Unsafe version of {@link #sType}. */
+    /** Unsafe version of {@link #sType() sType}. */
     public static int nsType(long struct) { return memGetInt(struct + VkPipelineFragmentShadingRateEnumStateCreateInfoNV.STYPE); }
-    /** Unsafe version of {@link #pNext}. */
+    /** Unsafe version of {@link #pNext() pNext}. */
     public static long npNext(long struct) { return memGetAddress(struct + VkPipelineFragmentShadingRateEnumStateCreateInfoNV.PNEXT); }
-    /** Unsafe version of {@link #shadingRateType}. */
+    /** Unsafe version of {@link #shadingRateType() shadingRateType}. */
     public static int nshadingRateType(long struct) { return memGetInt(struct + VkPipelineFragmentShadingRateEnumStateCreateInfoNV.SHADINGRATETYPE); }
-    /** Unsafe version of {@link #shadingRate}. */
+    /** Unsafe version of {@link #shadingRate() shadingRate}. */
     public static int nshadingRate(long struct) { return memGetInt(struct + VkPipelineFragmentShadingRateEnumStateCreateInfoNV.SHADINGRATE); }
-    /** Unsafe version of {@link #combinerOps}. */
+    /** Unsafe version of {@link #combinerOps() combinerOps}. */
     public static IntBuffer ncombinerOps(long struct) { return memIntBuffer(struct + VkPipelineFragmentShadingRateEnumStateCreateInfoNV.COMBINEROPS, 2); }
     /** Unsafe version of {@link #combinerOps(int) combinerOps}. */
-    public static int ncombinerOps(long struct, int index) {
-        return memGetInt(struct + VkPipelineFragmentShadingRateEnumStateCreateInfoNV.COMBINEROPS + check(index, 2) * 4);
-    }
+    public static int ncombinerOps(long struct, int index) { return memGetInt(struct + VkPipelineFragmentShadingRateEnumStateCreateInfoNV.COMBINEROPS + check(index, 2) * 4); }
 
     /** Unsafe version of {@link #sType(int) sType}. */
     public static void nsType(long struct, int value) { memPutInt(struct + VkPipelineFragmentShadingRateEnumStateCreateInfoNV.STYPE, value); }
@@ -282,13 +273,13 @@ public class VkPipelineFragmentShadingRateEnumStateCreateInfoNV extends Struct<V
     public static void nshadingRate(long struct, int value) { memPutInt(struct + VkPipelineFragmentShadingRateEnumStateCreateInfoNV.SHADINGRATE, value); }
     /** Unsafe version of {@link #combinerOps(IntBuffer) combinerOps}. */
     public static void ncombinerOps(long struct, IntBuffer value) {
-        if (CHECKS) { checkGT(value, 2); }
+        if (CHECKS) {
+            checkGT(value, 2);
+        }
         memCopy(memAddress(value), struct + VkPipelineFragmentShadingRateEnumStateCreateInfoNV.COMBINEROPS, value.remaining() * 4);
     }
     /** Unsafe version of {@link #combinerOps(int, int) combinerOps}. */
-    public static void ncombinerOps(long struct, int index, int value) {
-        memPutInt(struct + VkPipelineFragmentShadingRateEnumStateCreateInfoNV.COMBINEROPS + check(index, 2) * 4, value);
-    }
+    public static void ncombinerOps(long struct, int index, int value) { memPutInt(struct + VkPipelineFragmentShadingRateEnumStateCreateInfoNV.COMBINEROPS + check(index, 2) * 4, value); }
 
     // -----------------------------------
 
@@ -334,23 +325,17 @@ public class VkPipelineFragmentShadingRateEnumStateCreateInfoNV extends Struct<V
         }
 
         /** @return the value of the {@code sType} field. */
-        @NativeType("VkStructureType")
-        public int sType() { return VkPipelineFragmentShadingRateEnumStateCreateInfoNV.nsType(address()); }
+        public @NativeType("VkStructureType") int sType() { return VkPipelineFragmentShadingRateEnumStateCreateInfoNV.nsType(address()); }
         /** @return the value of the {@code pNext} field. */
-        @NativeType("void const *")
-        public long pNext() { return VkPipelineFragmentShadingRateEnumStateCreateInfoNV.npNext(address()); }
+        public @NativeType("void const *") long pNext() { return VkPipelineFragmentShadingRateEnumStateCreateInfoNV.npNext(address()); }
         /** @return the value of the {@code shadingRateType} field. */
-        @NativeType("VkFragmentShadingRateTypeNV")
-        public int shadingRateType() { return VkPipelineFragmentShadingRateEnumStateCreateInfoNV.nshadingRateType(address()); }
+        public @NativeType("VkFragmentShadingRateTypeNV") int shadingRateType() { return VkPipelineFragmentShadingRateEnumStateCreateInfoNV.nshadingRateType(address()); }
         /** @return the value of the {@code shadingRate} field. */
-        @NativeType("VkFragmentShadingRateNV")
-        public int shadingRate() { return VkPipelineFragmentShadingRateEnumStateCreateInfoNV.nshadingRate(address()); }
+        public @NativeType("VkFragmentShadingRateNV") int shadingRate() { return VkPipelineFragmentShadingRateEnumStateCreateInfoNV.nshadingRate(address()); }
         /** @return a {@link IntBuffer} view of the {@code combinerOps} field. */
-        @NativeType("VkFragmentShadingRateCombinerOpKHR[2]")
-        public IntBuffer combinerOps() { return VkPipelineFragmentShadingRateEnumStateCreateInfoNV.ncombinerOps(address()); }
+        public @NativeType("VkFragmentShadingRateCombinerOpKHR[2]") IntBuffer combinerOps() { return VkPipelineFragmentShadingRateEnumStateCreateInfoNV.ncombinerOps(address()); }
         /** @return the value at the specified index of the {@code combinerOps} field. */
-        @NativeType("VkFragmentShadingRateCombinerOpKHR")
-        public int combinerOps(int index) { return VkPipelineFragmentShadingRateEnumStateCreateInfoNV.ncombinerOps(address(), index); }
+        public @NativeType("VkFragmentShadingRateCombinerOpKHR") int combinerOps(int index) { return VkPipelineFragmentShadingRateEnumStateCreateInfoNV.ncombinerOps(address(), index); }
 
         /** Sets the specified value to the {@code sType} field. */
         public VkPipelineFragmentShadingRateEnumStateCreateInfoNV.Buffer sType(@NativeType("VkStructureType") int value) { VkPipelineFragmentShadingRateEnumStateCreateInfoNV.nsType(address(), value); return this; }

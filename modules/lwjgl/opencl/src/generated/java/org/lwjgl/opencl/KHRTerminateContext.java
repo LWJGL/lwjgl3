@@ -5,12 +5,22 @@
  */
 package org.lwjgl.opencl;
 
-import org.lwjgl.system.*;
+import java.lang.foreign.*;
 
-import static org.lwjgl.system.Checks.*;
-import static org.lwjgl.system.JNI.*;
+import org.lwjgl.system.*;
+import org.lwjgl.system.ffm.*;
+
+import static org.lwjgl.system.ffm.FFM.*;
 
 public class KHRTerminateContext {
+
+    public static final Binding $ = ffmGenerate(Binding.class, CL.LIBRARY_CONFIG);
+
+    @FFMFunctionAddress
+    @FFMPrefix("cl")
+    public interface Binding {
+        int TerminateContextKHR(MemorySegment __functionAddress, @FFMPointer long context);
+    }
 
     public static final int CL_DEVICE_TERMINATE_CAPABILITY_KHR = 0x2031;
 
@@ -27,14 +37,9 @@ public class KHRTerminateContext {
     // --- [ clTerminateContextKHR ] ---
 
     /** {@code cl_int clTerminateContextKHR(cl_context context)} */
-    @NativeType("cl_int")
-    public static int clTerminateContextKHR(@NativeType("cl_context") long context) {
-        long __functionAddress = CL.getICD().clTerminateContextKHR;
-        if (CHECKS) {
-            check(__functionAddress);
-            check(context);
-        }
-        return callPI(context, __functionAddress);
+    public static @NativeType("cl_int") int clTerminateContextKHR(@NativeType("cl_context") long context) {
+        var __functionAddress = CL.getICD().clTerminateContextKHR;
+        return $.TerminateContextKHR(__functionAddress, context);
     }
 
 }

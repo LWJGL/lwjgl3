@@ -13,7 +13,6 @@ import org.lwjgl.*;
 import org.lwjgl.system.*;
 
 import static org.lwjgl.system.MemoryUtil.*;
-import static org.lwjgl.system.MemoryStack.*;
 
 /**
  * <pre>{@code
@@ -38,7 +37,7 @@ public class XrSenseDataProviderCreateInfoBD extends Struct<XrSenseDataProviderC
         PROVIDERTYPE;
 
     static {
-        Layout layout = __struct(
+        var layout = __struct(
             __member(4),
             __member(POINTER_SIZE),
             __member(4)
@@ -68,21 +67,19 @@ public class XrSenseDataProviderCreateInfoBD extends Struct<XrSenseDataProviderC
      * <p>The created instance holds a strong reference to the container object.</p>
      */
     public XrSenseDataProviderCreateInfoBD(ByteBuffer container) {
-        super(memAddress(container), __checkContainer(container, SIZEOF));
+        __checkContainer(container, SIZEOF);
+        super(memAddress(container), container);
     }
 
     @Override
     public int sizeof() { return SIZEOF; }
 
     /** @return the value of the {@code type} field. */
-    @NativeType("XrStructureType")
-    public int type() { return ntype(address()); }
+    public @NativeType("XrStructureType") int type() { return ntype(address()); }
     /** @return the value of the {@code next} field. */
-    @NativeType("void const *")
-    public long next() { return nnext(address()); }
+    public @NativeType("void const *") long next() { return nnext(address()); }
     /** @return the value of the {@code providerType} field. */
-    @NativeType("XrSenseDataProviderTypeBD")
-    public int providerType() { return nproviderType(address()); }
+    public @NativeType("XrSenseDataProviderTypeBD") int providerType() { return nproviderType(address()); }
 
     /** Sets the specified value to the {@code type} field. */
     public XrSenseDataProviderCreateInfoBD type(@NativeType("XrStructureType") int value) { ntype(address(), value); return this; }
@@ -110,7 +107,6 @@ public class XrSenseDataProviderCreateInfoBD extends Struct<XrSenseDataProviderC
         type(type);
         next(next);
         providerType(providerType);
-
         return this;
     }
 
@@ -140,7 +136,7 @@ public class XrSenseDataProviderCreateInfoBD extends Struct<XrSenseDataProviderC
 
     /** Returns a new {@code XrSenseDataProviderCreateInfoBD} instance allocated with {@link BufferUtils}. */
     public static XrSenseDataProviderCreateInfoBD create() {
-        ByteBuffer container = BufferUtils.createByteBuffer(SIZEOF);
+        var container = BufferUtils.createByteBuffer(SIZEOF);
         return new XrSenseDataProviderCreateInfoBD(memAddress(container), container);
     }
 
@@ -178,7 +174,7 @@ public class XrSenseDataProviderCreateInfoBD extends Struct<XrSenseDataProviderC
      * @param capacity the buffer capacity
      */
     public static XrSenseDataProviderCreateInfoBD.Buffer create(int capacity) {
-        ByteBuffer container = __create(capacity, SIZEOF);
+        var container = __create(capacity, SIZEOF);
         return new Buffer(memAddress(container), container, -1, 0, capacity, capacity);
     }
 
@@ -237,11 +233,11 @@ public class XrSenseDataProviderCreateInfoBD extends Struct<XrSenseDataProviderC
 
     // -----------------------------------
 
-    /** Unsafe version of {@link #type}. */
+    /** Unsafe version of {@link #type() type}. */
     public static int ntype(long struct) { return memGetInt(struct + XrSenseDataProviderCreateInfoBD.TYPE); }
-    /** Unsafe version of {@link #next}. */
+    /** Unsafe version of {@link #next() next}. */
     public static long nnext(long struct) { return memGetAddress(struct + XrSenseDataProviderCreateInfoBD.NEXT); }
-    /** Unsafe version of {@link #providerType}. */
+    /** Unsafe version of {@link #providerType() providerType}. */
     public static int nproviderType(long struct) { return memGetInt(struct + XrSenseDataProviderCreateInfoBD.PROVIDERTYPE); }
 
     /** Unsafe version of {@link #type(int) type}. */
@@ -295,14 +291,11 @@ public class XrSenseDataProviderCreateInfoBD extends Struct<XrSenseDataProviderC
         }
 
         /** @return the value of the {@code type} field. */
-        @NativeType("XrStructureType")
-        public int type() { return XrSenseDataProviderCreateInfoBD.ntype(address()); }
+        public @NativeType("XrStructureType") int type() { return XrSenseDataProviderCreateInfoBD.ntype(address()); }
         /** @return the value of the {@code next} field. */
-        @NativeType("void const *")
-        public long next() { return XrSenseDataProviderCreateInfoBD.nnext(address()); }
+        public @NativeType("void const *") long next() { return XrSenseDataProviderCreateInfoBD.nnext(address()); }
         /** @return the value of the {@code providerType} field. */
-        @NativeType("XrSenseDataProviderTypeBD")
-        public int providerType() { return XrSenseDataProviderCreateInfoBD.nproviderType(address()); }
+        public @NativeType("XrSenseDataProviderTypeBD") int providerType() { return XrSenseDataProviderCreateInfoBD.nproviderType(address()); }
 
         /** Sets the specified value to the {@code type} field. */
         public XrSenseDataProviderCreateInfoBD.Buffer type(@NativeType("XrStructureType") int value) { XrSenseDataProviderCreateInfoBD.ntype(address(), value); return this; }

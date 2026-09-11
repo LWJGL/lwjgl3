@@ -7,17 +7,28 @@ package org.lwjgl.egl;
 
 import org.jspecify.annotations.*;
 
+import java.lang.foreign.*;
 import java.nio.*;
 
 import org.lwjgl.*;
-
 import org.lwjgl.system.*;
+import org.lwjgl.system.ffm.*;
 
 import static org.lwjgl.system.Checks.*;
-import static org.lwjgl.system.JNI.*;
 import static org.lwjgl.system.MemoryUtil.*;
+import static org.lwjgl.system.ffm.FFM.*;
 
 public class KHRLockSurface3 {
+
+    public static final Binding $ = ffmGenerate(Binding.class, EGL.LIBRARY_CONFIG);
+
+    @FFMFunctionAddress
+    @FFMPrefix("egl")
+    public interface Binding {
+        @FFMBooleanInt boolean LockSurfaceKHR(MemorySegment __functionAddress, @FFMPointer long dpy, @FFMPointer long surface, @FFMNullable @FFMPointer long attrib_list);
+        @FFMBooleanInt boolean UnlockSurfaceKHR(MemorySegment __functionAddress, @FFMPointer long dpy, @FFMPointer long surface);
+        @FFMBooleanInt boolean QuerySurface64KHR(MemorySegment __functionAddress, @FFMPointer long dpy, @FFMPointer long surface, int attribute, @FFMPointer long value);
+    }
 
     public static final int
         EGL_READ_SURFACE_BIT_KHR              = 0x1,
@@ -51,18 +62,12 @@ public class KHRLockSurface3 {
 
     /** {@code EGLBoolean eglLockSurfaceKHR(EGLDisplay dpy, EGLSurface surface, EGLint const * attrib_list)} */
     public static int neglLockSurfaceKHR(long dpy, long surface, long attrib_list) {
-        long __functionAddress = EGL.getCapabilities().eglLockSurfaceKHR;
-        if (CHECKS) {
-            check(__functionAddress);
-            check(dpy);
-            check(surface);
-        }
-        return callPPPI(dpy, surface, attrib_list, __functionAddress);
+        var __functionAddress = EGL.getCapabilities().eglLockSurfaceKHR;
+        return $.LockSurfaceKHR(__functionAddress, dpy, surface, attrib_list) ? 1 : 0;
     }
 
     /** {@code EGLBoolean eglLockSurfaceKHR(EGLDisplay dpy, EGLSurface surface, EGLint const * attrib_list)} */
-    @NativeType("EGLBoolean")
-    public static boolean eglLockSurfaceKHR(@NativeType("EGLDisplay") long dpy, @NativeType("EGLSurface") long surface, @NativeType("EGLint const *") @Nullable IntBuffer attrib_list) {
+    public static @NativeType("EGLBoolean") boolean eglLockSurfaceKHR(@NativeType("EGLDisplay") long dpy, @NativeType("EGLSurface") long surface, @Nullable @NativeType("EGLint const *") IntBuffer attrib_list) {
         if (CHECKS) {
             checkNTSafe(attrib_list, EGL10.EGL_NONE);
         }
@@ -72,50 +77,25 @@ public class KHRLockSurface3 {
     // --- [ eglUnlockSurfaceKHR ] ---
 
     /** {@code EGLBoolean eglUnlockSurfaceKHR(EGLDisplay dpy, EGLSurface surface)} */
-    @NativeType("EGLBoolean")
-    public static boolean eglUnlockSurfaceKHR(@NativeType("EGLDisplay") long dpy, @NativeType("EGLSurface") long surface) {
-        long __functionAddress = EGL.getCapabilities().eglUnlockSurfaceKHR;
-        if (CHECKS) {
-            check(__functionAddress);
-            check(dpy);
-            check(surface);
-        }
-        return callPPI(dpy, surface, __functionAddress) != 0;
+    public static @NativeType("EGLBoolean") boolean eglUnlockSurfaceKHR(@NativeType("EGLDisplay") long dpy, @NativeType("EGLSurface") long surface) {
+        var __functionAddress = EGL.getCapabilities().eglUnlockSurfaceKHR;
+        return $.UnlockSurfaceKHR(__functionAddress, dpy, surface);
     }
 
     // --- [ eglQuerySurface64KHR ] ---
 
     /** {@code EGLBoolean eglQuerySurface64KHR(EGLDisplay dpy, EGLSurface surface, EGLint attribute, EGLAttribKHR * value)} */
     public static int neglQuerySurface64KHR(long dpy, long surface, int attribute, long value) {
-        long __functionAddress = EGL.getCapabilities().eglQuerySurface64KHR;
-        if (CHECKS) {
-            check(__functionAddress);
-            check(dpy);
-            check(surface);
-        }
-        return callPPPI(dpy, surface, attribute, value, __functionAddress);
+        var __functionAddress = EGL.getCapabilities().eglQuerySurface64KHR;
+        return $.QuerySurface64KHR(__functionAddress, dpy, surface, attribute, value) ? 1 : 0;
     }
 
     /** {@code EGLBoolean eglQuerySurface64KHR(EGLDisplay dpy, EGLSurface surface, EGLint attribute, EGLAttribKHR * value)} */
-    @NativeType("EGLBoolean")
-    public static boolean eglQuerySurface64KHR(@NativeType("EGLDisplay") long dpy, @NativeType("EGLSurface") long surface, @NativeType("EGLint") int attribute, @NativeType("EGLAttribKHR *") PointerBuffer value) {
+    public static @NativeType("EGLBoolean") boolean eglQuerySurface64KHR(@NativeType("EGLDisplay") long dpy, @NativeType("EGLSurface") long surface, @NativeType("EGLint") int attribute, @NativeType("EGLAttribKHR *") PointerBuffer value) {
         if (CHECKS) {
             check(value, 1);
         }
         return neglQuerySurface64KHR(dpy, surface, attribute, memAddress(value)) != 0;
-    }
-
-    /** {@code EGLBoolean eglLockSurfaceKHR(EGLDisplay dpy, EGLSurface surface, EGLint const * attrib_list)} */
-    @NativeType("EGLBoolean")
-    public static boolean eglLockSurfaceKHR(@NativeType("EGLDisplay") long dpy, @NativeType("EGLSurface") long surface, @NativeType("EGLint const *") int @Nullable [] attrib_list) {
-        long __functionAddress = EGL.getCapabilities().eglLockSurfaceKHR;
-        if (CHECKS) {
-            check(__functionAddress);
-            check(dpy);
-            check(surface);
-            checkNTSafe(attrib_list, EGL10.EGL_NONE);
-        }
-        return callPPPI(dpy, surface, attrib_list, __functionAddress) != 0;
     }
 
 }

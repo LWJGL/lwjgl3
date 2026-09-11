@@ -13,7 +13,6 @@ import org.lwjgl.*;
 import org.lwjgl.system.*;
 
 import static org.lwjgl.system.MemoryUtil.*;
-import static org.lwjgl.system.MemoryStack.*;
 
 /**
  * <pre>{@code
@@ -38,7 +37,7 @@ public class XrSystemVirtualKeyboardPropertiesMETA extends Struct<XrSystemVirtua
         SUPPORTSVIRTUALKEYBOARD;
 
     static {
-        Layout layout = __struct(
+        var layout = __struct(
             __member(4),
             __member(POINTER_SIZE),
             __member(4)
@@ -68,21 +67,19 @@ public class XrSystemVirtualKeyboardPropertiesMETA extends Struct<XrSystemVirtua
      * <p>The created instance holds a strong reference to the container object.</p>
      */
     public XrSystemVirtualKeyboardPropertiesMETA(ByteBuffer container) {
-        super(memAddress(container), __checkContainer(container, SIZEOF));
+        __checkContainer(container, SIZEOF);
+        super(memAddress(container), container);
     }
 
     @Override
     public int sizeof() { return SIZEOF; }
 
     /** @return the value of the {@code type} field. */
-    @NativeType("XrStructureType")
-    public int type() { return ntype(address()); }
+    public @NativeType("XrStructureType") int type() { return ntype(address()); }
     /** @return the value of the {@code next} field. */
-    @NativeType("void *")
-    public long next() { return nnext(address()); }
+    public @NativeType("void *") long next() { return nnext(address()); }
     /** @return the value of the {@code supportsVirtualKeyboard} field. */
-    @NativeType("XrBool32")
-    public boolean supportsVirtualKeyboard() { return nsupportsVirtualKeyboard(address()) != 0; }
+    public @NativeType("XrBool32") boolean supportsVirtualKeyboard() { return nsupportsVirtualKeyboard(address()) != 0; }
 
     /** Sets the specified value to the {@code type} field. */
     public XrSystemVirtualKeyboardPropertiesMETA type(@NativeType("XrStructureType") int value) { ntype(address(), value); return this; }
@@ -98,7 +95,6 @@ public class XrSystemVirtualKeyboardPropertiesMETA extends Struct<XrSystemVirtua
     ) {
         type(type);
         next(next);
-
         return this;
     }
 
@@ -128,7 +124,7 @@ public class XrSystemVirtualKeyboardPropertiesMETA extends Struct<XrSystemVirtua
 
     /** Returns a new {@code XrSystemVirtualKeyboardPropertiesMETA} instance allocated with {@link BufferUtils}. */
     public static XrSystemVirtualKeyboardPropertiesMETA create() {
-        ByteBuffer container = BufferUtils.createByteBuffer(SIZEOF);
+        var container = BufferUtils.createByteBuffer(SIZEOF);
         return new XrSystemVirtualKeyboardPropertiesMETA(memAddress(container), container);
     }
 
@@ -166,7 +162,7 @@ public class XrSystemVirtualKeyboardPropertiesMETA extends Struct<XrSystemVirtua
      * @param capacity the buffer capacity
      */
     public static XrSystemVirtualKeyboardPropertiesMETA.Buffer create(int capacity) {
-        ByteBuffer container = __create(capacity, SIZEOF);
+        var container = __create(capacity, SIZEOF);
         return new Buffer(memAddress(container), container, -1, 0, capacity, capacity);
     }
 
@@ -225,11 +221,11 @@ public class XrSystemVirtualKeyboardPropertiesMETA extends Struct<XrSystemVirtua
 
     // -----------------------------------
 
-    /** Unsafe version of {@link #type}. */
+    /** Unsafe version of {@link #type() type}. */
     public static int ntype(long struct) { return memGetInt(struct + XrSystemVirtualKeyboardPropertiesMETA.TYPE); }
-    /** Unsafe version of {@link #next}. */
+    /** Unsafe version of {@link #next() next}. */
     public static long nnext(long struct) { return memGetAddress(struct + XrSystemVirtualKeyboardPropertiesMETA.NEXT); }
-    /** Unsafe version of {@link #supportsVirtualKeyboard}. */
+    /** Unsafe version of {@link #supportsVirtualKeyboard() supportsVirtualKeyboard}. */
     public static int nsupportsVirtualKeyboard(long struct) { return memGetInt(struct + XrSystemVirtualKeyboardPropertiesMETA.SUPPORTSVIRTUALKEYBOARD); }
 
     /** Unsafe version of {@link #type(int) type}. */
@@ -281,14 +277,11 @@ public class XrSystemVirtualKeyboardPropertiesMETA extends Struct<XrSystemVirtua
         }
 
         /** @return the value of the {@code type} field. */
-        @NativeType("XrStructureType")
-        public int type() { return XrSystemVirtualKeyboardPropertiesMETA.ntype(address()); }
+        public @NativeType("XrStructureType") int type() { return XrSystemVirtualKeyboardPropertiesMETA.ntype(address()); }
         /** @return the value of the {@code next} field. */
-        @NativeType("void *")
-        public long next() { return XrSystemVirtualKeyboardPropertiesMETA.nnext(address()); }
+        public @NativeType("void *") long next() { return XrSystemVirtualKeyboardPropertiesMETA.nnext(address()); }
         /** @return the value of the {@code supportsVirtualKeyboard} field. */
-        @NativeType("XrBool32")
-        public boolean supportsVirtualKeyboard() { return XrSystemVirtualKeyboardPropertiesMETA.nsupportsVirtualKeyboard(address()) != 0; }
+        public @NativeType("XrBool32") boolean supportsVirtualKeyboard() { return XrSystemVirtualKeyboardPropertiesMETA.nsupportsVirtualKeyboard(address()) != 0; }
 
         /** Sets the specified value to the {@code type} field. */
         public XrSystemVirtualKeyboardPropertiesMETA.Buffer type(@NativeType("XrStructureType") int value) { XrSystemVirtualKeyboardPropertiesMETA.ntype(address(), value); return this; }

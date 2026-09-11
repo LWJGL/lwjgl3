@@ -13,7 +13,6 @@ import org.lwjgl.*;
 import org.lwjgl.system.*;
 
 import static org.lwjgl.system.MemoryUtil.*;
-import static org.lwjgl.system.MemoryStack.*;
 
 /**
  * <pre>{@code
@@ -38,7 +37,7 @@ public class XrSystemGraphicsProperties extends Struct<XrSystemGraphicsPropertie
         MAXLAYERCOUNT;
 
     static {
-        Layout layout = __struct(
+        var layout = __struct(
             __member(4),
             __member(4),
             __member(4)
@@ -68,21 +67,19 @@ public class XrSystemGraphicsProperties extends Struct<XrSystemGraphicsPropertie
      * <p>The created instance holds a strong reference to the container object.</p>
      */
     public XrSystemGraphicsProperties(ByteBuffer container) {
-        super(memAddress(container), __checkContainer(container, SIZEOF));
+        __checkContainer(container, SIZEOF);
+        super(memAddress(container), container);
     }
 
     @Override
     public int sizeof() { return SIZEOF; }
 
     /** @return the value of the {@code maxSwapchainImageHeight} field. */
-    @NativeType("uint32_t")
-    public int maxSwapchainImageHeight() { return nmaxSwapchainImageHeight(address()); }
+    public @NativeType("uint32_t") int maxSwapchainImageHeight() { return nmaxSwapchainImageHeight(address()); }
     /** @return the value of the {@code maxSwapchainImageWidth} field. */
-    @NativeType("uint32_t")
-    public int maxSwapchainImageWidth() { return nmaxSwapchainImageWidth(address()); }
+    public @NativeType("uint32_t") int maxSwapchainImageWidth() { return nmaxSwapchainImageWidth(address()); }
     /** @return the value of the {@code maxLayerCount} field. */
-    @NativeType("uint32_t")
-    public int maxLayerCount() { return nmaxLayerCount(address()); }
+    public @NativeType("uint32_t") int maxLayerCount() { return nmaxLayerCount(address()); }
 
     /** Sets the specified value to the {@code maxSwapchainImageHeight} field. */
     public XrSystemGraphicsProperties maxSwapchainImageHeight(@NativeType("uint32_t") int value) { nmaxSwapchainImageHeight(address(), value); return this; }
@@ -100,7 +97,6 @@ public class XrSystemGraphicsProperties extends Struct<XrSystemGraphicsPropertie
         maxSwapchainImageHeight(maxSwapchainImageHeight);
         maxSwapchainImageWidth(maxSwapchainImageWidth);
         maxLayerCount(maxLayerCount);
-
         return this;
     }
 
@@ -130,7 +126,7 @@ public class XrSystemGraphicsProperties extends Struct<XrSystemGraphicsPropertie
 
     /** Returns a new {@code XrSystemGraphicsProperties} instance allocated with {@link BufferUtils}. */
     public static XrSystemGraphicsProperties create() {
-        ByteBuffer container = BufferUtils.createByteBuffer(SIZEOF);
+        var container = BufferUtils.createByteBuffer(SIZEOF);
         return new XrSystemGraphicsProperties(memAddress(container), container);
     }
 
@@ -168,7 +164,7 @@ public class XrSystemGraphicsProperties extends Struct<XrSystemGraphicsPropertie
      * @param capacity the buffer capacity
      */
     public static XrSystemGraphicsProperties.Buffer create(int capacity) {
-        ByteBuffer container = __create(capacity, SIZEOF);
+        var container = __create(capacity, SIZEOF);
         return new Buffer(memAddress(container), container, -1, 0, capacity, capacity);
     }
 
@@ -227,11 +223,11 @@ public class XrSystemGraphicsProperties extends Struct<XrSystemGraphicsPropertie
 
     // -----------------------------------
 
-    /** Unsafe version of {@link #maxSwapchainImageHeight}. */
+    /** Unsafe version of {@link #maxSwapchainImageHeight() maxSwapchainImageHeight}. */
     public static int nmaxSwapchainImageHeight(long struct) { return memGetInt(struct + XrSystemGraphicsProperties.MAXSWAPCHAINIMAGEHEIGHT); }
-    /** Unsafe version of {@link #maxSwapchainImageWidth}. */
+    /** Unsafe version of {@link #maxSwapchainImageWidth() maxSwapchainImageWidth}. */
     public static int nmaxSwapchainImageWidth(long struct) { return memGetInt(struct + XrSystemGraphicsProperties.MAXSWAPCHAINIMAGEWIDTH); }
-    /** Unsafe version of {@link #maxLayerCount}. */
+    /** Unsafe version of {@link #maxLayerCount() maxLayerCount}. */
     public static int nmaxLayerCount(long struct) { return memGetInt(struct + XrSystemGraphicsProperties.MAXLAYERCOUNT); }
 
     /** Unsafe version of {@link #maxSwapchainImageHeight(int) maxSwapchainImageHeight}. */
@@ -285,14 +281,11 @@ public class XrSystemGraphicsProperties extends Struct<XrSystemGraphicsPropertie
         }
 
         /** @return the value of the {@code maxSwapchainImageHeight} field. */
-        @NativeType("uint32_t")
-        public int maxSwapchainImageHeight() { return XrSystemGraphicsProperties.nmaxSwapchainImageHeight(address()); }
+        public @NativeType("uint32_t") int maxSwapchainImageHeight() { return XrSystemGraphicsProperties.nmaxSwapchainImageHeight(address()); }
         /** @return the value of the {@code maxSwapchainImageWidth} field. */
-        @NativeType("uint32_t")
-        public int maxSwapchainImageWidth() { return XrSystemGraphicsProperties.nmaxSwapchainImageWidth(address()); }
+        public @NativeType("uint32_t") int maxSwapchainImageWidth() { return XrSystemGraphicsProperties.nmaxSwapchainImageWidth(address()); }
         /** @return the value of the {@code maxLayerCount} field. */
-        @NativeType("uint32_t")
-        public int maxLayerCount() { return XrSystemGraphicsProperties.nmaxLayerCount(address()); }
+        public @NativeType("uint32_t") int maxLayerCount() { return XrSystemGraphicsProperties.nmaxLayerCount(address()); }
 
         /** Sets the specified value to the {@code maxSwapchainImageHeight} field. */
         public XrSystemGraphicsProperties.Buffer maxSwapchainImageHeight(@NativeType("uint32_t") int value) { XrSystemGraphicsProperties.nmaxSwapchainImageHeight(address(), value); return this; }

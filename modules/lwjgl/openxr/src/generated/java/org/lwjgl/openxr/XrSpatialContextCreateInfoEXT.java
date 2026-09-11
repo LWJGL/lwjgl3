@@ -14,7 +14,6 @@ import org.lwjgl.system.*;
 
 import static org.lwjgl.system.Checks.*;
 import static org.lwjgl.system.MemoryUtil.*;
-import static org.lwjgl.system.MemoryStack.*;
 
 /**
  * <pre><code>
@@ -41,7 +40,7 @@ public class XrSpatialContextCreateInfoEXT extends Struct<XrSpatialContextCreate
         CAPABILITYCONFIGS;
 
     static {
-        Layout layout = __struct(
+        var layout = __struct(
             __member(4),
             __member(POINTER_SIZE),
             __member(4),
@@ -73,24 +72,21 @@ public class XrSpatialContextCreateInfoEXT extends Struct<XrSpatialContextCreate
      * <p>The created instance holds a strong reference to the container object.</p>
      */
     public XrSpatialContextCreateInfoEXT(ByteBuffer container) {
-        super(memAddress(container), __checkContainer(container, SIZEOF));
+        __checkContainer(container, SIZEOF);
+        super(memAddress(container), container);
     }
 
     @Override
     public int sizeof() { return SIZEOF; }
 
     /** @return the value of the {@code type} field. */
-    @NativeType("XrStructureType")
-    public int type() { return ntype(address()); }
+    public @NativeType("XrStructureType") int type() { return ntype(address()); }
     /** @return the value of the {@code next} field. */
-    @NativeType("void const *")
-    public long next() { return nnext(address()); }
+    public @NativeType("void const *") long next() { return nnext(address()); }
     /** @return the value of the {@code capabilityConfigCount} field. */
-    @NativeType("uint32_t")
-    public int capabilityConfigCount() { return ncapabilityConfigCount(address()); }
+    public @NativeType("uint32_t") int capabilityConfigCount() { return ncapabilityConfigCount(address()); }
     /** @return a {@link PointerBuffer} view of the data pointed to by the {@code capabilityConfigs} field. */
-    @NativeType("XrSpatialCapabilityConfigurationBaseHeaderEXT const * const *")
-    public PointerBuffer capabilityConfigs() { return ncapabilityConfigs(address()); }
+    public @NativeType("XrSpatialCapabilityConfigurationBaseHeaderEXT const * const *") PointerBuffer capabilityConfigs() { return ncapabilityConfigs(address()); }
 
     /** Sets the specified value to the {@code type} field. */
     public XrSpatialContextCreateInfoEXT type(@NativeType("XrStructureType") int value) { ntype(address(), value); return this; }
@@ -112,7 +108,6 @@ public class XrSpatialContextCreateInfoEXT extends Struct<XrSpatialContextCreate
         type(type);
         next(next);
         capabilityConfigs(capabilityConfigs);
-
         return this;
     }
 
@@ -142,7 +137,7 @@ public class XrSpatialContextCreateInfoEXT extends Struct<XrSpatialContextCreate
 
     /** Returns a new {@code XrSpatialContextCreateInfoEXT} instance allocated with {@link BufferUtils}. */
     public static XrSpatialContextCreateInfoEXT create() {
-        ByteBuffer container = BufferUtils.createByteBuffer(SIZEOF);
+        var container = BufferUtils.createByteBuffer(SIZEOF);
         return new XrSpatialContextCreateInfoEXT(memAddress(container), container);
     }
 
@@ -180,7 +175,7 @@ public class XrSpatialContextCreateInfoEXT extends Struct<XrSpatialContextCreate
      * @param capacity the buffer capacity
      */
     public static XrSpatialContextCreateInfoEXT.Buffer create(int capacity) {
-        ByteBuffer container = __create(capacity, SIZEOF);
+        var container = __create(capacity, SIZEOF);
         return new Buffer(memAddress(container), container, -1, 0, capacity, capacity);
     }
 
@@ -239,11 +234,11 @@ public class XrSpatialContextCreateInfoEXT extends Struct<XrSpatialContextCreate
 
     // -----------------------------------
 
-    /** Unsafe version of {@link #type}. */
+    /** Unsafe version of {@link #type() type}. */
     public static int ntype(long struct) { return memGetInt(struct + XrSpatialContextCreateInfoEXT.TYPE); }
-    /** Unsafe version of {@link #next}. */
+    /** Unsafe version of {@link #next() next}. */
     public static long nnext(long struct) { return memGetAddress(struct + XrSpatialContextCreateInfoEXT.NEXT); }
-    /** Unsafe version of {@link #capabilityConfigCount}. */
+    /** Unsafe version of {@link #capabilityConfigCount() capabilityConfigCount}. */
     public static int ncapabilityConfigCount(long struct) { return memGetInt(struct + XrSpatialContextCreateInfoEXT.CAPABILITYCONFIGCOUNT); }
     /** Unsafe version of {@link #capabilityConfigs() capabilityConfigs}. */
     public static PointerBuffer ncapabilityConfigs(long struct) { return memPointerBuffer(memGetAddress(struct + XrSpatialContextCreateInfoEXT.CAPABILITYCONFIGS), ncapabilityConfigCount(struct)); }
@@ -255,7 +250,10 @@ public class XrSpatialContextCreateInfoEXT extends Struct<XrSpatialContextCreate
     /** Sets the specified value to the {@code capabilityConfigCount} field of the specified {@code struct}. */
     public static void ncapabilityConfigCount(long struct, int value) { memPutInt(struct + XrSpatialContextCreateInfoEXT.CAPABILITYCONFIGCOUNT, value); }
     /** Unsafe version of {@link #capabilityConfigs(PointerBuffer) capabilityConfigs}. */
-    public static void ncapabilityConfigs(long struct, PointerBuffer value) { memPutAddress(struct + XrSpatialContextCreateInfoEXT.CAPABILITYCONFIGS, memAddress(value)); ncapabilityConfigCount(struct, value.remaining()); }
+    public static void ncapabilityConfigs(long struct, PointerBuffer value) {
+        memPutAddress(struct + XrSpatialContextCreateInfoEXT.CAPABILITYCONFIGS, memAddress(value));
+        ncapabilityConfigCount(struct, value.remaining());
+    }
 
     /**
      * Validates pointer members that should not be {@code NULL}.
@@ -310,17 +308,13 @@ public class XrSpatialContextCreateInfoEXT extends Struct<XrSpatialContextCreate
         }
 
         /** @return the value of the {@code type} field. */
-        @NativeType("XrStructureType")
-        public int type() { return XrSpatialContextCreateInfoEXT.ntype(address()); }
+        public @NativeType("XrStructureType") int type() { return XrSpatialContextCreateInfoEXT.ntype(address()); }
         /** @return the value of the {@code next} field. */
-        @NativeType("void const *")
-        public long next() { return XrSpatialContextCreateInfoEXT.nnext(address()); }
+        public @NativeType("void const *") long next() { return XrSpatialContextCreateInfoEXT.nnext(address()); }
         /** @return the value of the {@code capabilityConfigCount} field. */
-        @NativeType("uint32_t")
-        public int capabilityConfigCount() { return XrSpatialContextCreateInfoEXT.ncapabilityConfigCount(address()); }
+        public @NativeType("uint32_t") int capabilityConfigCount() { return XrSpatialContextCreateInfoEXT.ncapabilityConfigCount(address()); }
         /** @return a {@link PointerBuffer} view of the data pointed to by the {@code capabilityConfigs} field. */
-        @NativeType("XrSpatialCapabilityConfigurationBaseHeaderEXT const * const *")
-        public PointerBuffer capabilityConfigs() { return XrSpatialContextCreateInfoEXT.ncapabilityConfigs(address()); }
+        public @NativeType("XrSpatialCapabilityConfigurationBaseHeaderEXT const * const *") PointerBuffer capabilityConfigs() { return XrSpatialContextCreateInfoEXT.ncapabilityConfigs(address()); }
 
         /** Sets the specified value to the {@code type} field. */
         public XrSpatialContextCreateInfoEXT.Buffer type(@NativeType("XrStructureType") int value) { XrSpatialContextCreateInfoEXT.ntype(address(), value); return this; }

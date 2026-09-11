@@ -13,7 +13,6 @@ import org.lwjgl.*;
 import org.lwjgl.system.*;
 
 import static org.lwjgl.system.MemoryUtil.*;
-import static org.lwjgl.system.MemoryStack.*;
 
 /**
  * <pre>{@code
@@ -64,7 +63,7 @@ public class VkSRTDataNV extends Struct<VkSRTDataNV> implements NativeResource {
         TZ;
 
     static {
-        Layout layout = __struct(
+        var layout = __struct(
             __member(4),
             __member(4),
             __member(4),
@@ -120,7 +119,8 @@ public class VkSRTDataNV extends Struct<VkSRTDataNV> implements NativeResource {
      * <p>The created instance holds a strong reference to the container object.</p>
      */
     public VkSRTDataNV(ByteBuffer container) {
-        super(memAddress(container), __checkContainer(container, SIZEOF));
+        __checkContainer(container, SIZEOF);
+        super(memAddress(container), container);
     }
 
     @Override
@@ -227,7 +227,6 @@ public class VkSRTDataNV extends Struct<VkSRTDataNV> implements NativeResource {
         tx(tx);
         ty(ty);
         tz(tz);
-
         return this;
     }
 
@@ -257,7 +256,7 @@ public class VkSRTDataNV extends Struct<VkSRTDataNV> implements NativeResource {
 
     /** Returns a new {@code VkSRTDataNV} instance allocated with {@link BufferUtils}. */
     public static VkSRTDataNV create() {
-        ByteBuffer container = BufferUtils.createByteBuffer(SIZEOF);
+        var container = BufferUtils.createByteBuffer(SIZEOF);
         return new VkSRTDataNV(memAddress(container), container);
     }
 
@@ -295,7 +294,7 @@ public class VkSRTDataNV extends Struct<VkSRTDataNV> implements NativeResource {
      * @param capacity the buffer capacity
      */
     public static VkSRTDataNV.Buffer create(int capacity) {
-        ByteBuffer container = __create(capacity, SIZEOF);
+        var container = __create(capacity, SIZEOF);
         return new Buffer(memAddress(container), container, -1, 0, capacity, capacity);
     }
 
@@ -354,37 +353,37 @@ public class VkSRTDataNV extends Struct<VkSRTDataNV> implements NativeResource {
 
     // -----------------------------------
 
-    /** Unsafe version of {@link #sx}. */
+    /** Unsafe version of {@link #sx() sx}. */
     public static float nsx(long struct) { return memGetFloat(struct + VkSRTDataNV.SX); }
-    /** Unsafe version of {@link #a}. */
+    /** Unsafe version of {@link #a() a}. */
     public static float na(long struct) { return memGetFloat(struct + VkSRTDataNV.A); }
-    /** Unsafe version of {@link #b}. */
+    /** Unsafe version of {@link #b() b}. */
     public static float nb(long struct) { return memGetFloat(struct + VkSRTDataNV.B); }
-    /** Unsafe version of {@link #pvx}. */
+    /** Unsafe version of {@link #pvx() pvx}. */
     public static float npvx(long struct) { return memGetFloat(struct + VkSRTDataNV.PVX); }
-    /** Unsafe version of {@link #sy}. */
+    /** Unsafe version of {@link #sy() sy}. */
     public static float nsy(long struct) { return memGetFloat(struct + VkSRTDataNV.SY); }
-    /** Unsafe version of {@link #c}. */
+    /** Unsafe version of {@link #c() c}. */
     public static float nc(long struct) { return memGetFloat(struct + VkSRTDataNV.C); }
-    /** Unsafe version of {@link #pvy}. */
+    /** Unsafe version of {@link #pvy() pvy}. */
     public static float npvy(long struct) { return memGetFloat(struct + VkSRTDataNV.PVY); }
-    /** Unsafe version of {@link #sz}. */
+    /** Unsafe version of {@link #sz() sz}. */
     public static float nsz(long struct) { return memGetFloat(struct + VkSRTDataNV.SZ); }
-    /** Unsafe version of {@link #pvz}. */
+    /** Unsafe version of {@link #pvz() pvz}. */
     public static float npvz(long struct) { return memGetFloat(struct + VkSRTDataNV.PVZ); }
-    /** Unsafe version of {@link #qx}. */
+    /** Unsafe version of {@link #qx() qx}. */
     public static float nqx(long struct) { return memGetFloat(struct + VkSRTDataNV.QX); }
-    /** Unsafe version of {@link #qy}. */
+    /** Unsafe version of {@link #qy() qy}. */
     public static float nqy(long struct) { return memGetFloat(struct + VkSRTDataNV.QY); }
-    /** Unsafe version of {@link #qz}. */
+    /** Unsafe version of {@link #qz() qz}. */
     public static float nqz(long struct) { return memGetFloat(struct + VkSRTDataNV.QZ); }
-    /** Unsafe version of {@link #qw}. */
+    /** Unsafe version of {@link #qw() qw}. */
     public static float nqw(long struct) { return memGetFloat(struct + VkSRTDataNV.QW); }
-    /** Unsafe version of {@link #tx}. */
+    /** Unsafe version of {@link #tx() tx}. */
     public static float ntx(long struct) { return memGetFloat(struct + VkSRTDataNV.TX); }
-    /** Unsafe version of {@link #ty}. */
+    /** Unsafe version of {@link #ty() ty}. */
     public static float nty(long struct) { return memGetFloat(struct + VkSRTDataNV.TY); }
-    /** Unsafe version of {@link #tz}. */
+    /** Unsafe version of {@link #tz() tz}. */
     public static float ntz(long struct) { return memGetFloat(struct + VkSRTDataNV.TZ); }
 
     /** Unsafe version of {@link #sx(float) sx}. */

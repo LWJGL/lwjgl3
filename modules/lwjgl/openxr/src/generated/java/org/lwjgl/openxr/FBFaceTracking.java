@@ -5,15 +5,27 @@
  */
 package org.lwjgl.openxr;
 
-import org.lwjgl.*;
+import java.lang.foreign.*;
 
+import org.lwjgl.*;
 import org.lwjgl.system.*;
+import org.lwjgl.system.ffm.*;
 
 import static org.lwjgl.system.Checks.*;
-import static org.lwjgl.system.JNI.*;
 import static org.lwjgl.system.MemoryUtil.*;
+import static org.lwjgl.system.ffm.FFM.*;
 
 public class FBFaceTracking {
+
+    public static final Binding $ = ffmGenerate(Binding.class, XR.LIBRARY_CONFIG);
+
+    @FFMFunctionAddress
+    @FFMPrefix("xr")
+    public interface Binding {
+        int CreateFaceTrackerFB(MemorySegment __functionAddress, @FFMPointer long session, @FFMPointer long createInfo, @FFMPointer long faceTracker);
+        int DestroyFaceTrackerFB(MemorySegment __functionAddress, @FFMPointer long faceTracker);
+        int GetFaceExpressionWeightsFB(MemorySegment __functionAddress, @FFMPointer long faceTracker, @FFMPointer long expressionInfo, @FFMPointer long expressionWeights);
+    }
 
     public static final int XR_FB_face_tracking_SPEC_VERSION = 1;
 
@@ -108,16 +120,12 @@ public class FBFaceTracking {
 
     /** {@code XrResult xrCreateFaceTrackerFB(XrSession session, XrFaceTrackerCreateInfoFB const * createInfo, XrFaceTrackerFB * faceTracker)} */
     public static int nxrCreateFaceTrackerFB(XrSession session, long createInfo, long faceTracker) {
-        long __functionAddress = session.getCapabilities().xrCreateFaceTrackerFB;
-        if (CHECKS) {
-            check(__functionAddress);
-        }
-        return callPPPI(session.address(), createInfo, faceTracker, __functionAddress);
+        var __functionAddress = session.capabilities().xrCreateFaceTrackerFB;
+        return $.CreateFaceTrackerFB(__functionAddress, session.address(), createInfo, faceTracker);
     }
 
     /** {@code XrResult xrCreateFaceTrackerFB(XrSession session, XrFaceTrackerCreateInfoFB const * createInfo, XrFaceTrackerFB * faceTracker)} */
-    @NativeType("XrResult")
-    public static int xrCreateFaceTrackerFB(XrSession session, @NativeType("XrFaceTrackerCreateInfoFB const *") XrFaceTrackerCreateInfoFB createInfo, @NativeType("XrFaceTrackerFB *") PointerBuffer faceTracker) {
+    public static @NativeType("XrResult") int xrCreateFaceTrackerFB(XrSession session, @NativeType("XrFaceTrackerCreateInfoFB const *") XrFaceTrackerCreateInfoFB createInfo, @NativeType("XrFaceTrackerFB *") PointerBuffer faceTracker) {
         if (CHECKS) {
             check(faceTracker, 1);
         }
@@ -127,29 +135,21 @@ public class FBFaceTracking {
     // --- [ xrDestroyFaceTrackerFB ] ---
 
     /** {@code XrResult xrDestroyFaceTrackerFB(XrFaceTrackerFB faceTracker)} */
-    @NativeType("XrResult")
-    public static int xrDestroyFaceTrackerFB(XrFaceTrackerFB faceTracker) {
-        long __functionAddress = faceTracker.getCapabilities().xrDestroyFaceTrackerFB;
-        if (CHECKS) {
-            check(__functionAddress);
-        }
-        return callPI(faceTracker.address(), __functionAddress);
+    public static @NativeType("XrResult") int xrDestroyFaceTrackerFB(XrFaceTrackerFB faceTracker) {
+        var __functionAddress = faceTracker.capabilities().xrDestroyFaceTrackerFB;
+        return $.DestroyFaceTrackerFB(__functionAddress, faceTracker.address());
     }
 
     // --- [ xrGetFaceExpressionWeightsFB ] ---
 
     /** {@code XrResult xrGetFaceExpressionWeightsFB(XrFaceTrackerFB faceTracker, XrFaceExpressionInfoFB const * expressionInfo, XrFaceExpressionWeightsFB * expressionWeights)} */
     public static int nxrGetFaceExpressionWeightsFB(XrFaceTrackerFB faceTracker, long expressionInfo, long expressionWeights) {
-        long __functionAddress = faceTracker.getCapabilities().xrGetFaceExpressionWeightsFB;
-        if (CHECKS) {
-            check(__functionAddress);
-        }
-        return callPPPI(faceTracker.address(), expressionInfo, expressionWeights, __functionAddress);
+        var __functionAddress = faceTracker.capabilities().xrGetFaceExpressionWeightsFB;
+        return $.GetFaceExpressionWeightsFB(__functionAddress, faceTracker.address(), expressionInfo, expressionWeights);
     }
 
     /** {@code XrResult xrGetFaceExpressionWeightsFB(XrFaceTrackerFB faceTracker, XrFaceExpressionInfoFB const * expressionInfo, XrFaceExpressionWeightsFB * expressionWeights)} */
-    @NativeType("XrResult")
-    public static int xrGetFaceExpressionWeightsFB(XrFaceTrackerFB faceTracker, @NativeType("XrFaceExpressionInfoFB const *") XrFaceExpressionInfoFB expressionInfo, @NativeType("XrFaceExpressionWeightsFB *") XrFaceExpressionWeightsFB expressionWeights) {
+    public static @NativeType("XrResult") int xrGetFaceExpressionWeightsFB(XrFaceTrackerFB faceTracker, @NativeType("XrFaceExpressionInfoFB const *") XrFaceExpressionInfoFB expressionInfo, @NativeType("XrFaceExpressionWeightsFB *") XrFaceExpressionWeightsFB expressionWeights) {
         return nxrGetFaceExpressionWeightsFB(faceTracker, expressionInfo.address(), expressionWeights.address());
     }
 

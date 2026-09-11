@@ -13,7 +13,6 @@ import org.lwjgl.*;
 import org.lwjgl.system.*;
 
 import static org.lwjgl.system.MemoryUtil.*;
-import static org.lwjgl.system.MemoryStack.*;
 
 /**
  * <pre>{@code
@@ -36,7 +35,7 @@ public class XrTrackableMarkerDatabaseEntryANDROID extends Struct<XrTrackableMar
         EDGESIZE;
 
     static {
-        Layout layout = __struct(
+        var layout = __struct(
             __member(4),
             __member(4)
         );
@@ -64,15 +63,15 @@ public class XrTrackableMarkerDatabaseEntryANDROID extends Struct<XrTrackableMar
      * <p>The created instance holds a strong reference to the container object.</p>
      */
     public XrTrackableMarkerDatabaseEntryANDROID(ByteBuffer container) {
-        super(memAddress(container), __checkContainer(container, SIZEOF));
+        __checkContainer(container, SIZEOF);
+        super(memAddress(container), container);
     }
 
     @Override
     public int sizeof() { return SIZEOF; }
 
     /** @return the value of the {@code id} field. */
-    @NativeType("int32_t")
-    public int id() { return nid(address()); }
+    public @NativeType("int32_t") int id() { return nid(address()); }
     /** @return the value of the {@code edgeSize} field. */
     public float edgeSize() { return nedgeSize(address()); }
 
@@ -88,7 +87,6 @@ public class XrTrackableMarkerDatabaseEntryANDROID extends Struct<XrTrackableMar
     ) {
         id(id);
         edgeSize(edgeSize);
-
         return this;
     }
 
@@ -118,7 +116,7 @@ public class XrTrackableMarkerDatabaseEntryANDROID extends Struct<XrTrackableMar
 
     /** Returns a new {@code XrTrackableMarkerDatabaseEntryANDROID} instance allocated with {@link BufferUtils}. */
     public static XrTrackableMarkerDatabaseEntryANDROID create() {
-        ByteBuffer container = BufferUtils.createByteBuffer(SIZEOF);
+        var container = BufferUtils.createByteBuffer(SIZEOF);
         return new XrTrackableMarkerDatabaseEntryANDROID(memAddress(container), container);
     }
 
@@ -156,7 +154,7 @@ public class XrTrackableMarkerDatabaseEntryANDROID extends Struct<XrTrackableMar
      * @param capacity the buffer capacity
      */
     public static XrTrackableMarkerDatabaseEntryANDROID.Buffer create(int capacity) {
-        ByteBuffer container = __create(capacity, SIZEOF);
+        var container = __create(capacity, SIZEOF);
         return new Buffer(memAddress(container), container, -1, 0, capacity, capacity);
     }
 
@@ -215,9 +213,9 @@ public class XrTrackableMarkerDatabaseEntryANDROID extends Struct<XrTrackableMar
 
     // -----------------------------------
 
-    /** Unsafe version of {@link #id}. */
+    /** Unsafe version of {@link #id() id}. */
     public static int nid(long struct) { return memGetInt(struct + XrTrackableMarkerDatabaseEntryANDROID.ID); }
-    /** Unsafe version of {@link #edgeSize}. */
+    /** Unsafe version of {@link #edgeSize() edgeSize}. */
     public static float nedgeSize(long struct) { return memGetFloat(struct + XrTrackableMarkerDatabaseEntryANDROID.EDGESIZE); }
 
     /** Unsafe version of {@link #id(int) id}. */
@@ -269,8 +267,7 @@ public class XrTrackableMarkerDatabaseEntryANDROID extends Struct<XrTrackableMar
         }
 
         /** @return the value of the {@code id} field. */
-        @NativeType("int32_t")
-        public int id() { return XrTrackableMarkerDatabaseEntryANDROID.nid(address()); }
+        public @NativeType("int32_t") int id() { return XrTrackableMarkerDatabaseEntryANDROID.nid(address()); }
         /** @return the value of the {@code edgeSize} field. */
         public float edgeSize() { return XrTrackableMarkerDatabaseEntryANDROID.nedgeSize(address()); }
 

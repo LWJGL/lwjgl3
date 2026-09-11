@@ -13,7 +13,6 @@ import org.lwjgl.*;
 import org.lwjgl.system.*;
 
 import static org.lwjgl.system.MemoryUtil.*;
-import static org.lwjgl.system.MemoryStack.*;
 
 /**
  * <pre>{@code
@@ -44,7 +43,7 @@ public class VkColorBlendEquationEXT extends Struct<VkColorBlendEquationEXT> imp
         ALPHABLENDOP;
 
     static {
-        Layout layout = __struct(
+        var layout = __struct(
             __member(4),
             __member(4),
             __member(4),
@@ -80,30 +79,25 @@ public class VkColorBlendEquationEXT extends Struct<VkColorBlendEquationEXT> imp
      * <p>The created instance holds a strong reference to the container object.</p>
      */
     public VkColorBlendEquationEXT(ByteBuffer container) {
-        super(memAddress(container), __checkContainer(container, SIZEOF));
+        __checkContainer(container, SIZEOF);
+        super(memAddress(container), container);
     }
 
     @Override
     public int sizeof() { return SIZEOF; }
 
     /** @return the value of the {@code srcColorBlendFactor} field. */
-    @NativeType("VkBlendFactor")
-    public int srcColorBlendFactor() { return nsrcColorBlendFactor(address()); }
+    public @NativeType("VkBlendFactor") int srcColorBlendFactor() { return nsrcColorBlendFactor(address()); }
     /** @return the value of the {@code dstColorBlendFactor} field. */
-    @NativeType("VkBlendFactor")
-    public int dstColorBlendFactor() { return ndstColorBlendFactor(address()); }
+    public @NativeType("VkBlendFactor") int dstColorBlendFactor() { return ndstColorBlendFactor(address()); }
     /** @return the value of the {@code colorBlendOp} field. */
-    @NativeType("VkBlendOp")
-    public int colorBlendOp() { return ncolorBlendOp(address()); }
+    public @NativeType("VkBlendOp") int colorBlendOp() { return ncolorBlendOp(address()); }
     /** @return the value of the {@code srcAlphaBlendFactor} field. */
-    @NativeType("VkBlendFactor")
-    public int srcAlphaBlendFactor() { return nsrcAlphaBlendFactor(address()); }
+    public @NativeType("VkBlendFactor") int srcAlphaBlendFactor() { return nsrcAlphaBlendFactor(address()); }
     /** @return the value of the {@code dstAlphaBlendFactor} field. */
-    @NativeType("VkBlendFactor")
-    public int dstAlphaBlendFactor() { return ndstAlphaBlendFactor(address()); }
+    public @NativeType("VkBlendFactor") int dstAlphaBlendFactor() { return ndstAlphaBlendFactor(address()); }
     /** @return the value of the {@code alphaBlendOp} field. */
-    @NativeType("VkBlendOp")
-    public int alphaBlendOp() { return nalphaBlendOp(address()); }
+    public @NativeType("VkBlendOp") int alphaBlendOp() { return nalphaBlendOp(address()); }
 
     /** Sets the specified value to the {@code srcColorBlendFactor} field. */
     public VkColorBlendEquationEXT srcColorBlendFactor(@NativeType("VkBlendFactor") int value) { nsrcColorBlendFactor(address(), value); return this; }
@@ -133,7 +127,6 @@ public class VkColorBlendEquationEXT extends Struct<VkColorBlendEquationEXT> imp
         srcAlphaBlendFactor(srcAlphaBlendFactor);
         dstAlphaBlendFactor(dstAlphaBlendFactor);
         alphaBlendOp(alphaBlendOp);
-
         return this;
     }
 
@@ -163,7 +156,7 @@ public class VkColorBlendEquationEXT extends Struct<VkColorBlendEquationEXT> imp
 
     /** Returns a new {@code VkColorBlendEquationEXT} instance allocated with {@link BufferUtils}. */
     public static VkColorBlendEquationEXT create() {
-        ByteBuffer container = BufferUtils.createByteBuffer(SIZEOF);
+        var container = BufferUtils.createByteBuffer(SIZEOF);
         return new VkColorBlendEquationEXT(memAddress(container), container);
     }
 
@@ -201,7 +194,7 @@ public class VkColorBlendEquationEXT extends Struct<VkColorBlendEquationEXT> imp
      * @param capacity the buffer capacity
      */
     public static VkColorBlendEquationEXT.Buffer create(int capacity) {
-        ByteBuffer container = __create(capacity, SIZEOF);
+        var container = __create(capacity, SIZEOF);
         return new Buffer(memAddress(container), container, -1, 0, capacity, capacity);
     }
 
@@ -260,17 +253,17 @@ public class VkColorBlendEquationEXT extends Struct<VkColorBlendEquationEXT> imp
 
     // -----------------------------------
 
-    /** Unsafe version of {@link #srcColorBlendFactor}. */
+    /** Unsafe version of {@link #srcColorBlendFactor() srcColorBlendFactor}. */
     public static int nsrcColorBlendFactor(long struct) { return memGetInt(struct + VkColorBlendEquationEXT.SRCCOLORBLENDFACTOR); }
-    /** Unsafe version of {@link #dstColorBlendFactor}. */
+    /** Unsafe version of {@link #dstColorBlendFactor() dstColorBlendFactor}. */
     public static int ndstColorBlendFactor(long struct) { return memGetInt(struct + VkColorBlendEquationEXT.DSTCOLORBLENDFACTOR); }
-    /** Unsafe version of {@link #colorBlendOp}. */
+    /** Unsafe version of {@link #colorBlendOp() colorBlendOp}. */
     public static int ncolorBlendOp(long struct) { return memGetInt(struct + VkColorBlendEquationEXT.COLORBLENDOP); }
-    /** Unsafe version of {@link #srcAlphaBlendFactor}. */
+    /** Unsafe version of {@link #srcAlphaBlendFactor() srcAlphaBlendFactor}. */
     public static int nsrcAlphaBlendFactor(long struct) { return memGetInt(struct + VkColorBlendEquationEXT.SRCALPHABLENDFACTOR); }
-    /** Unsafe version of {@link #dstAlphaBlendFactor}. */
+    /** Unsafe version of {@link #dstAlphaBlendFactor() dstAlphaBlendFactor}. */
     public static int ndstAlphaBlendFactor(long struct) { return memGetInt(struct + VkColorBlendEquationEXT.DSTALPHABLENDFACTOR); }
-    /** Unsafe version of {@link #alphaBlendOp}. */
+    /** Unsafe version of {@link #alphaBlendOp() alphaBlendOp}. */
     public static int nalphaBlendOp(long struct) { return memGetInt(struct + VkColorBlendEquationEXT.ALPHABLENDOP); }
 
     /** Unsafe version of {@link #srcColorBlendFactor(int) srcColorBlendFactor}. */
@@ -330,23 +323,17 @@ public class VkColorBlendEquationEXT extends Struct<VkColorBlendEquationEXT> imp
         }
 
         /** @return the value of the {@code srcColorBlendFactor} field. */
-        @NativeType("VkBlendFactor")
-        public int srcColorBlendFactor() { return VkColorBlendEquationEXT.nsrcColorBlendFactor(address()); }
+        public @NativeType("VkBlendFactor") int srcColorBlendFactor() { return VkColorBlendEquationEXT.nsrcColorBlendFactor(address()); }
         /** @return the value of the {@code dstColorBlendFactor} field. */
-        @NativeType("VkBlendFactor")
-        public int dstColorBlendFactor() { return VkColorBlendEquationEXT.ndstColorBlendFactor(address()); }
+        public @NativeType("VkBlendFactor") int dstColorBlendFactor() { return VkColorBlendEquationEXT.ndstColorBlendFactor(address()); }
         /** @return the value of the {@code colorBlendOp} field. */
-        @NativeType("VkBlendOp")
-        public int colorBlendOp() { return VkColorBlendEquationEXT.ncolorBlendOp(address()); }
+        public @NativeType("VkBlendOp") int colorBlendOp() { return VkColorBlendEquationEXT.ncolorBlendOp(address()); }
         /** @return the value of the {@code srcAlphaBlendFactor} field. */
-        @NativeType("VkBlendFactor")
-        public int srcAlphaBlendFactor() { return VkColorBlendEquationEXT.nsrcAlphaBlendFactor(address()); }
+        public @NativeType("VkBlendFactor") int srcAlphaBlendFactor() { return VkColorBlendEquationEXT.nsrcAlphaBlendFactor(address()); }
         /** @return the value of the {@code dstAlphaBlendFactor} field. */
-        @NativeType("VkBlendFactor")
-        public int dstAlphaBlendFactor() { return VkColorBlendEquationEXT.ndstAlphaBlendFactor(address()); }
+        public @NativeType("VkBlendFactor") int dstAlphaBlendFactor() { return VkColorBlendEquationEXT.ndstAlphaBlendFactor(address()); }
         /** @return the value of the {@code alphaBlendOp} field. */
-        @NativeType("VkBlendOp")
-        public int alphaBlendOp() { return VkColorBlendEquationEXT.nalphaBlendOp(address()); }
+        public @NativeType("VkBlendOp") int alphaBlendOp() { return VkColorBlendEquationEXT.nalphaBlendOp(address()); }
 
         /** Sets the specified value to the {@code srcColorBlendFactor} field. */
         public VkColorBlendEquationEXT.Buffer srcColorBlendFactor(@NativeType("VkBlendFactor") int value) { VkColorBlendEquationEXT.nsrcColorBlendFactor(address(), value); return this; }

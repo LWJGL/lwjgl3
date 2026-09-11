@@ -14,7 +14,6 @@ import org.lwjgl.system.*;
 
 import static org.lwjgl.system.Checks.*;
 import static org.lwjgl.system.MemoryUtil.*;
-import static org.lwjgl.system.MemoryStack.*;
 
 /**
  * <pre>{@code
@@ -37,7 +36,7 @@ public class SDL_HapticDirection extends Struct<SDL_HapticDirection> implements 
         DIR;
 
     static {
-        Layout layout = __struct(
+        var layout = __struct(
             __member(1),
             __array(4, 3)
         );
@@ -65,21 +64,19 @@ public class SDL_HapticDirection extends Struct<SDL_HapticDirection> implements 
      * <p>The created instance holds a strong reference to the container object.</p>
      */
     public SDL_HapticDirection(ByteBuffer container) {
-        super(memAddress(container), __checkContainer(container, SIZEOF));
+        __checkContainer(container, SIZEOF);
+        super(memAddress(container), container);
     }
 
     @Override
     public int sizeof() { return SIZEOF; }
 
     /** @return the value of the {@code type} field. */
-    @NativeType("SDL_HapticDirectionType")
-    public byte type() { return ntype(address()); }
+    public @NativeType("SDL_HapticDirectionType") byte type() { return ntype(address()); }
     /** @return a {@link IntBuffer} view of the {@code dir} field. */
-    @NativeType("Sint32[3]")
-    public IntBuffer dir() { return ndir(address()); }
+    public @NativeType("Sint32[3]") IntBuffer dir() { return ndir(address()); }
     /** @return the value at the specified index of the {@code dir} field. */
-    @NativeType("Sint32")
-    public int dir(int index) { return ndir(address(), index); }
+    public @NativeType("Sint32") int dir(int index) { return ndir(address(), index); }
 
     /** Sets the specified value to the {@code type} field. */
     public SDL_HapticDirection type(@NativeType("SDL_HapticDirectionType") byte value) { ntype(address(), value); return this; }
@@ -95,7 +92,6 @@ public class SDL_HapticDirection extends Struct<SDL_HapticDirection> implements 
     ) {
         type(type);
         dir(dir);
-
         return this;
     }
 
@@ -125,7 +121,7 @@ public class SDL_HapticDirection extends Struct<SDL_HapticDirection> implements 
 
     /** Returns a new {@code SDL_HapticDirection} instance allocated with {@link BufferUtils}. */
     public static SDL_HapticDirection create() {
-        ByteBuffer container = BufferUtils.createByteBuffer(SIZEOF);
+        var container = BufferUtils.createByteBuffer(SIZEOF);
         return new SDL_HapticDirection(memAddress(container), container);
     }
 
@@ -163,7 +159,7 @@ public class SDL_HapticDirection extends Struct<SDL_HapticDirection> implements 
      * @param capacity the buffer capacity
      */
     public static SDL_HapticDirection.Buffer create(int capacity) {
-        ByteBuffer container = __create(capacity, SIZEOF);
+        var container = __create(capacity, SIZEOF);
         return new Buffer(memAddress(container), container, -1, 0, capacity, capacity);
     }
 
@@ -222,26 +218,24 @@ public class SDL_HapticDirection extends Struct<SDL_HapticDirection> implements 
 
     // -----------------------------------
 
-    /** Unsafe version of {@link #type}. */
+    /** Unsafe version of {@link #type() type}. */
     public static byte ntype(long struct) { return memGetByte(struct + SDL_HapticDirection.TYPE); }
-    /** Unsafe version of {@link #dir}. */
+    /** Unsafe version of {@link #dir() dir}. */
     public static IntBuffer ndir(long struct) { return memIntBuffer(struct + SDL_HapticDirection.DIR, 3); }
     /** Unsafe version of {@link #dir(int) dir}. */
-    public static int ndir(long struct, int index) {
-        return memGetInt(struct + SDL_HapticDirection.DIR + check(index, 3) * 4);
-    }
+    public static int ndir(long struct, int index) { return memGetInt(struct + SDL_HapticDirection.DIR + check(index, 3) * 4); }
 
     /** Unsafe version of {@link #type(byte) type}. */
     public static void ntype(long struct, byte value) { memPutByte(struct + SDL_HapticDirection.TYPE, value); }
     /** Unsafe version of {@link #dir(IntBuffer) dir}. */
     public static void ndir(long struct, IntBuffer value) {
-        if (CHECKS) { checkGT(value, 3); }
+        if (CHECKS) {
+            checkGT(value, 3);
+        }
         memCopy(memAddress(value), struct + SDL_HapticDirection.DIR, value.remaining() * 4);
     }
     /** Unsafe version of {@link #dir(int, int) dir}. */
-    public static void ndir(long struct, int index, int value) {
-        memPutInt(struct + SDL_HapticDirection.DIR + check(index, 3) * 4, value);
-    }
+    public static void ndir(long struct, int index, int value) { memPutInt(struct + SDL_HapticDirection.DIR + check(index, 3) * 4, value); }
 
     // -----------------------------------
 
@@ -287,14 +281,11 @@ public class SDL_HapticDirection extends Struct<SDL_HapticDirection> implements 
         }
 
         /** @return the value of the {@code type} field. */
-        @NativeType("SDL_HapticDirectionType")
-        public byte type() { return SDL_HapticDirection.ntype(address()); }
+        public @NativeType("SDL_HapticDirectionType") byte type() { return SDL_HapticDirection.ntype(address()); }
         /** @return a {@link IntBuffer} view of the {@code dir} field. */
-        @NativeType("Sint32[3]")
-        public IntBuffer dir() { return SDL_HapticDirection.ndir(address()); }
+        public @NativeType("Sint32[3]") IntBuffer dir() { return SDL_HapticDirection.ndir(address()); }
         /** @return the value at the specified index of the {@code dir} field. */
-        @NativeType("Sint32")
-        public int dir(int index) { return SDL_HapticDirection.ndir(address(), index); }
+        public @NativeType("Sint32") int dir(int index) { return SDL_HapticDirection.ndir(address(), index); }
 
         /** Sets the specified value to the {@code type} field. */
         public SDL_HapticDirection.Buffer type(@NativeType("SDL_HapticDirectionType") byte value) { SDL_HapticDirection.ntype(address(), value); return this; }

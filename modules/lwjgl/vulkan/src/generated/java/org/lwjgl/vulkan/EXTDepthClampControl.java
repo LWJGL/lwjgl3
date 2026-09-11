@@ -7,13 +7,23 @@ package org.lwjgl.vulkan;
 
 import org.jspecify.annotations.*;
 
-import org.lwjgl.system.*;
+import java.lang.foreign.*;
 
-import static org.lwjgl.system.Checks.*;
-import static org.lwjgl.system.JNI.*;
+import org.lwjgl.system.*;
+import org.lwjgl.system.ffm.*;
+
 import static org.lwjgl.system.MemoryUtil.*;
+import static org.lwjgl.system.ffm.FFM.*;
 
 public class EXTDepthClampControl {
+
+    public static final Binding $ = ffmGenerate(Binding.class, VK.LIBRARY_CONFIG);
+
+    @FFMFunctionAddress
+    @FFMPrefix("vk")
+    public interface Binding {
+        void CmdSetDepthClampRangeEXT(MemorySegment __functionAddress, @FFMPointer long commandBuffer, @FFMUnsigned int depthClampMode, @FFMNullable @FFMPointer long pDepthClampRange);
+    }
 
     public static final int VK_EXT_DEPTH_CLAMP_CONTROL_SPEC_VERSION = 1;
 
@@ -37,15 +47,12 @@ public class EXTDepthClampControl {
 
     /** {@code void vkCmdSetDepthClampRangeEXT(VkCommandBuffer commandBuffer, VkDepthClampModeEXT depthClampMode, VkDepthClampRangeEXT const * pDepthClampRange)} */
     public static void nvkCmdSetDepthClampRangeEXT(VkCommandBuffer commandBuffer, int depthClampMode, long pDepthClampRange) {
-        long __functionAddress = commandBuffer.getCapabilities().vkCmdSetDepthClampRangeEXT;
-        if (CHECKS) {
-            check(__functionAddress);
-        }
-        callPPV(commandBuffer.address(), depthClampMode, pDepthClampRange, __functionAddress);
+        var __functionAddress = commandBuffer.capabilities().vkCmdSetDepthClampRangeEXT;
+        $.CmdSetDepthClampRangeEXT(__functionAddress, commandBuffer.address(), depthClampMode, pDepthClampRange);
     }
 
     /** {@code void vkCmdSetDepthClampRangeEXT(VkCommandBuffer commandBuffer, VkDepthClampModeEXT depthClampMode, VkDepthClampRangeEXT const * pDepthClampRange)} */
-    public static void vkCmdSetDepthClampRangeEXT(VkCommandBuffer commandBuffer, @NativeType("VkDepthClampModeEXT") int depthClampMode, @NativeType("VkDepthClampRangeEXT const *") @Nullable VkDepthClampRangeEXT pDepthClampRange) {
+    public static void vkCmdSetDepthClampRangeEXT(VkCommandBuffer commandBuffer, @NativeType("VkDepthClampModeEXT") int depthClampMode, @Nullable @NativeType("VkDepthClampRangeEXT const *") VkDepthClampRangeEXT pDepthClampRange) {
         nvkCmdSetDepthClampRangeEXT(commandBuffer, depthClampMode, memAddressSafe(pDepthClampRange));
     }
 

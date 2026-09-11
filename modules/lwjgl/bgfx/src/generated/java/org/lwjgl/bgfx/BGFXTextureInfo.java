@@ -13,7 +13,6 @@ import org.lwjgl.*;
 import org.lwjgl.system.*;
 
 import static org.lwjgl.system.MemoryUtil.*;
-import static org.lwjgl.system.MemoryStack.*;
 
 /**
  * <pre>{@code
@@ -51,7 +50,7 @@ public class BGFXTextureInfo extends Struct<BGFXTextureInfo> implements NativeRe
         CUBEMAP;
 
     static {
-        Layout layout = __struct(
+        var layout = __struct(
             __member(4),
             __member(4),
             __member(2),
@@ -93,39 +92,31 @@ public class BGFXTextureInfo extends Struct<BGFXTextureInfo> implements NativeRe
      * <p>The created instance holds a strong reference to the container object.</p>
      */
     public BGFXTextureInfo(ByteBuffer container) {
-        super(memAddress(container), __checkContainer(container, SIZEOF));
+        __checkContainer(container, SIZEOF);
+        super(memAddress(container), container);
     }
 
     @Override
     public int sizeof() { return SIZEOF; }
 
     /** @return the value of the {@code format} field. */
-    @NativeType("bgfx_texture_format_t")
-    public int format() { return nformat(address()); }
+    public @NativeType("bgfx_texture_format_t") int format() { return nformat(address()); }
     /** @return the value of the {@code storageSize} field. */
-    @NativeType("uint32_t")
-    public int storageSize() { return nstorageSize(address()); }
+    public @NativeType("uint32_t") int storageSize() { return nstorageSize(address()); }
     /** @return the value of the {@code width} field. */
-    @NativeType("uint16_t")
-    public short width() { return nwidth(address()); }
+    public @NativeType("uint16_t") short width() { return nwidth(address()); }
     /** @return the value of the {@code height} field. */
-    @NativeType("uint16_t")
-    public short height() { return nheight(address()); }
+    public @NativeType("uint16_t") short height() { return nheight(address()); }
     /** @return the value of the {@code depth} field. */
-    @NativeType("uint16_t")
-    public short depth() { return ndepth(address()); }
+    public @NativeType("uint16_t") short depth() { return ndepth(address()); }
     /** @return the value of the {@code numLayers} field. */
-    @NativeType("uint16_t")
-    public short numLayers() { return nnumLayers(address()); }
+    public @NativeType("uint16_t") short numLayers() { return nnumLayers(address()); }
     /** @return the value of the {@code numMips} field. */
-    @NativeType("uint8_t")
-    public byte numMips() { return nnumMips(address()); }
+    public @NativeType("uint8_t") byte numMips() { return nnumMips(address()); }
     /** @return the value of the {@code bitsPerPixel} field. */
-    @NativeType("uint8_t")
-    public byte bitsPerPixel() { return nbitsPerPixel(address()); }
+    public @NativeType("uint8_t") byte bitsPerPixel() { return nbitsPerPixel(address()); }
     /** @return the value of the {@code cubeMap} field. */
-    @NativeType("bool")
-    public boolean cubeMap() { return ncubeMap(address()); }
+    public @NativeType("bool") boolean cubeMap() { return ncubeMap(address()); }
 
     // -----------------------------------
 
@@ -141,7 +132,7 @@ public class BGFXTextureInfo extends Struct<BGFXTextureInfo> implements NativeRe
 
     /** Returns a new {@code BGFXTextureInfo} instance allocated with {@link BufferUtils}. */
     public static BGFXTextureInfo create() {
-        ByteBuffer container = BufferUtils.createByteBuffer(SIZEOF);
+        var container = BufferUtils.createByteBuffer(SIZEOF);
         return new BGFXTextureInfo(memAddress(container), container);
     }
 
@@ -179,7 +170,7 @@ public class BGFXTextureInfo extends Struct<BGFXTextureInfo> implements NativeRe
      * @param capacity the buffer capacity
      */
     public static BGFXTextureInfo.Buffer create(int capacity) {
-        ByteBuffer container = __create(capacity, SIZEOF);
+        var container = __create(capacity, SIZEOF);
         return new Buffer(memAddress(container), container, -1, 0, capacity, capacity);
     }
 
@@ -238,23 +229,23 @@ public class BGFXTextureInfo extends Struct<BGFXTextureInfo> implements NativeRe
 
     // -----------------------------------
 
-    /** Unsafe version of {@link #format}. */
+    /** Unsafe version of {@link #format() format}. */
     public static int nformat(long struct) { return memGetInt(struct + BGFXTextureInfo.FORMAT); }
-    /** Unsafe version of {@link #storageSize}. */
+    /** Unsafe version of {@link #storageSize() storageSize}. */
     public static int nstorageSize(long struct) { return memGetInt(struct + BGFXTextureInfo.STORAGESIZE); }
-    /** Unsafe version of {@link #width}. */
+    /** Unsafe version of {@link #width() width}. */
     public static short nwidth(long struct) { return memGetShort(struct + BGFXTextureInfo.WIDTH); }
-    /** Unsafe version of {@link #height}. */
+    /** Unsafe version of {@link #height() height}. */
     public static short nheight(long struct) { return memGetShort(struct + BGFXTextureInfo.HEIGHT); }
-    /** Unsafe version of {@link #depth}. */
+    /** Unsafe version of {@link #depth() depth}. */
     public static short ndepth(long struct) { return memGetShort(struct + BGFXTextureInfo.DEPTH); }
-    /** Unsafe version of {@link #numLayers}. */
+    /** Unsafe version of {@link #numLayers() numLayers}. */
     public static short nnumLayers(long struct) { return memGetShort(struct + BGFXTextureInfo.NUMLAYERS); }
-    /** Unsafe version of {@link #numMips}. */
+    /** Unsafe version of {@link #numMips() numMips}. */
     public static byte nnumMips(long struct) { return memGetByte(struct + BGFXTextureInfo.NUMMIPS); }
-    /** Unsafe version of {@link #bitsPerPixel}. */
+    /** Unsafe version of {@link #bitsPerPixel() bitsPerPixel}. */
     public static byte nbitsPerPixel(long struct) { return memGetByte(struct + BGFXTextureInfo.BITSPERPIXEL); }
-    /** Unsafe version of {@link #cubeMap}. */
+    /** Unsafe version of {@link #cubeMap() cubeMap}. */
     public static boolean ncubeMap(long struct) { return memGetByte(struct + BGFXTextureInfo.CUBEMAP) != 0; }
 
     // -----------------------------------
@@ -301,32 +292,23 @@ public class BGFXTextureInfo extends Struct<BGFXTextureInfo> implements NativeRe
         }
 
         /** @return the value of the {@code format} field. */
-        @NativeType("bgfx_texture_format_t")
-        public int format() { return BGFXTextureInfo.nformat(address()); }
+        public @NativeType("bgfx_texture_format_t") int format() { return BGFXTextureInfo.nformat(address()); }
         /** @return the value of the {@code storageSize} field. */
-        @NativeType("uint32_t")
-        public int storageSize() { return BGFXTextureInfo.nstorageSize(address()); }
+        public @NativeType("uint32_t") int storageSize() { return BGFXTextureInfo.nstorageSize(address()); }
         /** @return the value of the {@code width} field. */
-        @NativeType("uint16_t")
-        public short width() { return BGFXTextureInfo.nwidth(address()); }
+        public @NativeType("uint16_t") short width() { return BGFXTextureInfo.nwidth(address()); }
         /** @return the value of the {@code height} field. */
-        @NativeType("uint16_t")
-        public short height() { return BGFXTextureInfo.nheight(address()); }
+        public @NativeType("uint16_t") short height() { return BGFXTextureInfo.nheight(address()); }
         /** @return the value of the {@code depth} field. */
-        @NativeType("uint16_t")
-        public short depth() { return BGFXTextureInfo.ndepth(address()); }
+        public @NativeType("uint16_t") short depth() { return BGFXTextureInfo.ndepth(address()); }
         /** @return the value of the {@code numLayers} field. */
-        @NativeType("uint16_t")
-        public short numLayers() { return BGFXTextureInfo.nnumLayers(address()); }
+        public @NativeType("uint16_t") short numLayers() { return BGFXTextureInfo.nnumLayers(address()); }
         /** @return the value of the {@code numMips} field. */
-        @NativeType("uint8_t")
-        public byte numMips() { return BGFXTextureInfo.nnumMips(address()); }
+        public @NativeType("uint8_t") byte numMips() { return BGFXTextureInfo.nnumMips(address()); }
         /** @return the value of the {@code bitsPerPixel} field. */
-        @NativeType("uint8_t")
-        public byte bitsPerPixel() { return BGFXTextureInfo.nbitsPerPixel(address()); }
+        public @NativeType("uint8_t") byte bitsPerPixel() { return BGFXTextureInfo.nbitsPerPixel(address()); }
         /** @return the value of the {@code cubeMap} field. */
-        @NativeType("bool")
-        public boolean cubeMap() { return BGFXTextureInfo.ncubeMap(address()); }
+        public @NativeType("bool") boolean cubeMap() { return BGFXTextureInfo.ncubeMap(address()); }
 
     }
 

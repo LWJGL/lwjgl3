@@ -5,25 +5,20 @@
  */
 package org.lwjgl.openxr;
 
-/** Wraps an {@code XrPassthroughColorLutMETA} handle. */
-public class XrPassthroughColorLutMETA extends DispatchableHandle {
+/**
+ * Wraps an {@code XrPassthroughColorLutMETA} handle.
+ *
+ * @param address       the native {@code XrPassthroughColorLutMETA} handle
+ * @param passthroughFB the {@code XrPassthroughFB} from which {@code address} was created
+ */
+public record XrPassthroughColorLutMETA(
+    long address,
+    XrPassthroughFB passthroughFB
+) implements DispatchableHandle {
 
-    private final XrPassthroughFB passthroughFB;
-
-    /**
-     * Creates an {@code XrPassthroughColorLutMETA} using the specified native handle and {@code XrPassthroughFB}.
-     *
-     * @param handle        the native {@code XrPassthroughColorLutMETA} handle
-     * @param passthroughFB the {@code XrPassthroughFB} from which {@code handle} was created
-     */
-    public XrPassthroughColorLutMETA(long handle, XrPassthroughFB passthroughFB) {
-        super(handle, passthroughFB.getCapabilities());
-        this.passthroughFB = passthroughFB;
-    }
-
-    /** Returns the {@code XrPassthroughFB} from which this handle was created. */
-    public XrPassthroughFB getPassthroughFB() {
-        return passthroughFB;
+    @Override
+    public XRCapabilities capabilities() {
+        return passthroughFB.capabilities();
     }
 
 }

@@ -14,7 +14,6 @@ import org.lwjgl.system.*;
 
 import static org.lwjgl.system.Checks.*;
 import static org.lwjgl.system.MemoryUtil.*;
-import static org.lwjgl.system.MemoryStack.*;
 
 /**
  * <pre>{@code
@@ -42,7 +41,7 @@ public class spng_chunk extends Struct<spng_chunk> implements NativeResource {
         CRC;
 
     static {
-        Layout layout = __struct(
+        var layout = __struct(
             __member(POINTER_SIZE),
             __member(4),
             __array(1, 4),
@@ -74,27 +73,23 @@ public class spng_chunk extends Struct<spng_chunk> implements NativeResource {
      * <p>The created instance holds a strong reference to the container object.</p>
      */
     public spng_chunk(ByteBuffer container) {
-        super(memAddress(container), __checkContainer(container, SIZEOF));
+        __checkContainer(container, SIZEOF);
+        super(memAddress(container), container);
     }
 
     @Override
     public int sizeof() { return SIZEOF; }
 
     /** @return the value of the {@code offset} field. */
-    @NativeType("size_t")
-    public long offset() { return noffset(address()); }
+    public @NativeType("size_t") long offset() { return noffset(address()); }
     /** @return the value of the {@code length} field. */
-    @NativeType("uint32_t")
-    public int length() { return nlength(address()); }
+    public @NativeType("uint32_t") int length() { return nlength(address()); }
     /** @return a {@link ByteBuffer} view of the {@code type} field. */
-    @NativeType("uint8_t[4]")
-    public ByteBuffer type() { return ntype(address()); }
+    public @NativeType("uint8_t[4]") ByteBuffer type() { return ntype(address()); }
     /** @return the value at the specified index of the {@code type} field. */
-    @NativeType("uint8_t")
-    public byte type(int index) { return ntype(address(), index); }
+    public @NativeType("uint8_t") byte type(int index) { return ntype(address(), index); }
     /** @return the value of the {@code crc} field. */
-    @NativeType("uint32_t")
-    public int crc() { return ncrc(address()); }
+    public @NativeType("uint32_t") int crc() { return ncrc(address()); }
 
     /** Sets the specified value to the {@code offset} field. */
     public spng_chunk offset(@NativeType("size_t") long value) { noffset(address(), value); return this; }
@@ -118,7 +113,6 @@ public class spng_chunk extends Struct<spng_chunk> implements NativeResource {
         length(length);
         type(type);
         crc(crc);
-
         return this;
     }
 
@@ -148,7 +142,7 @@ public class spng_chunk extends Struct<spng_chunk> implements NativeResource {
 
     /** Returns a new {@code spng_chunk} instance allocated with {@link BufferUtils}. */
     public static spng_chunk create() {
-        ByteBuffer container = BufferUtils.createByteBuffer(SIZEOF);
+        var container = BufferUtils.createByteBuffer(SIZEOF);
         return new spng_chunk(memAddress(container), container);
     }
 
@@ -186,7 +180,7 @@ public class spng_chunk extends Struct<spng_chunk> implements NativeResource {
      * @param capacity the buffer capacity
      */
     public static spng_chunk.Buffer create(int capacity) {
-        ByteBuffer container = __create(capacity, SIZEOF);
+        var container = __create(capacity, SIZEOF);
         return new Buffer(memAddress(container), container, -1, 0, capacity, capacity);
     }
 
@@ -245,17 +239,15 @@ public class spng_chunk extends Struct<spng_chunk> implements NativeResource {
 
     // -----------------------------------
 
-    /** Unsafe version of {@link #offset}. */
+    /** Unsafe version of {@link #offset() offset}. */
     public static long noffset(long struct) { return memGetAddress(struct + spng_chunk.OFFSET); }
-    /** Unsafe version of {@link #length}. */
+    /** Unsafe version of {@link #length() length}. */
     public static int nlength(long struct) { return memGetInt(struct + spng_chunk.LENGTH); }
-    /** Unsafe version of {@link #type}. */
+    /** Unsafe version of {@link #type() type}. */
     public static ByteBuffer ntype(long struct) { return memByteBuffer(struct + spng_chunk.TYPE, 4); }
     /** Unsafe version of {@link #type(int) type}. */
-    public static byte ntype(long struct, int index) {
-        return memGetByte(struct + spng_chunk.TYPE + check(index, 4) * 1);
-    }
-    /** Unsafe version of {@link #crc}. */
+    public static byte ntype(long struct, int index) { return memGetByte(struct + spng_chunk.TYPE + check(index, 4) * 1); }
+    /** Unsafe version of {@link #crc() crc}. */
     public static int ncrc(long struct) { return memGetInt(struct + spng_chunk.CRC); }
 
     /** Unsafe version of {@link #offset(long) offset}. */
@@ -264,13 +256,13 @@ public class spng_chunk extends Struct<spng_chunk> implements NativeResource {
     public static void nlength(long struct, int value) { memPutInt(struct + spng_chunk.LENGTH, value); }
     /** Unsafe version of {@link #type(ByteBuffer) type}. */
     public static void ntype(long struct, ByteBuffer value) {
-        if (CHECKS) { checkGT(value, 4); }
+        if (CHECKS) {
+            checkGT(value, 4);
+        }
         memCopy(memAddress(value), struct + spng_chunk.TYPE, value.remaining() * 1);
     }
     /** Unsafe version of {@link #type(int, byte) type}. */
-    public static void ntype(long struct, int index, byte value) {
-        memPutByte(struct + spng_chunk.TYPE + check(index, 4) * 1, value);
-    }
+    public static void ntype(long struct, int index, byte value) { memPutByte(struct + spng_chunk.TYPE + check(index, 4) * 1, value); }
     /** Unsafe version of {@link #crc(int) crc}. */
     public static void ncrc(long struct, int value) { memPutInt(struct + spng_chunk.CRC, value); }
 
@@ -318,20 +310,15 @@ public class spng_chunk extends Struct<spng_chunk> implements NativeResource {
         }
 
         /** @return the value of the {@code offset} field. */
-        @NativeType("size_t")
-        public long offset() { return spng_chunk.noffset(address()); }
+        public @NativeType("size_t") long offset() { return spng_chunk.noffset(address()); }
         /** @return the value of the {@code length} field. */
-        @NativeType("uint32_t")
-        public int length() { return spng_chunk.nlength(address()); }
+        public @NativeType("uint32_t") int length() { return spng_chunk.nlength(address()); }
         /** @return a {@link ByteBuffer} view of the {@code type} field. */
-        @NativeType("uint8_t[4]")
-        public ByteBuffer type() { return spng_chunk.ntype(address()); }
+        public @NativeType("uint8_t[4]") ByteBuffer type() { return spng_chunk.ntype(address()); }
         /** @return the value at the specified index of the {@code type} field. */
-        @NativeType("uint8_t")
-        public byte type(int index) { return spng_chunk.ntype(address(), index); }
+        public @NativeType("uint8_t") byte type(int index) { return spng_chunk.ntype(address(), index); }
         /** @return the value of the {@code crc} field. */
-        @NativeType("uint32_t")
-        public int crc() { return spng_chunk.ncrc(address()); }
+        public @NativeType("uint32_t") int crc() { return spng_chunk.ncrc(address()); }
 
         /** Sets the specified value to the {@code offset} field. */
         public spng_chunk.Buffer offset(@NativeType("size_t") long value) { spng_chunk.noffset(address(), value); return this; }

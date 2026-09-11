@@ -7,13 +7,23 @@ package org.lwjgl.vulkan;
 
 import org.jspecify.annotations.*;
 
-import org.lwjgl.system.*;
+import java.lang.foreign.*;
 
-import static org.lwjgl.system.Checks.*;
-import static org.lwjgl.system.JNI.*;
+import org.lwjgl.system.*;
+import org.lwjgl.system.ffm.*;
+
 import static org.lwjgl.system.MemoryUtil.*;
+import static org.lwjgl.system.ffm.FFM.*;
 
 public class ARMDataGraphInstructionSetTosa {
+
+    public static final Binding $ = ffmGenerate(Binding.class, VK.LIBRARY_CONFIG);
+
+    @FFMFunctionAddress
+    @FFMPrefix("vk")
+    public interface Binding {
+        int GetPhysicalDeviceQueueFamilyDataGraphEngineOperationPropertiesARM(MemorySegment __functionAddress, @FFMPointer long physicalDevice, @FFMUnsigned int queueFamilyIndex, @FFMPointer long pQueueFamilyDataGraphProperties, @FFMNullable @FFMPointer long pProperties);
+    }
 
     public static final int VK_ARM_DATA_GRAPH_INSTRUCTION_SET_TOSA_SPEC_VERSION = 1;
 
@@ -41,16 +51,12 @@ public class ARMDataGraphInstructionSetTosa {
 
     /** {@code VkResult vkGetPhysicalDeviceQueueFamilyDataGraphEngineOperationPropertiesARM(VkPhysicalDevice physicalDevice, uint32_t queueFamilyIndex, VkQueueFamilyDataGraphPropertiesARM const * pQueueFamilyDataGraphProperties, VkBaseOutStructure * pProperties)} */
     public static int nvkGetPhysicalDeviceQueueFamilyDataGraphEngineOperationPropertiesARM(VkPhysicalDevice physicalDevice, int queueFamilyIndex, long pQueueFamilyDataGraphProperties, long pProperties) {
-        long __functionAddress = physicalDevice.getCapabilities().vkGetPhysicalDeviceQueueFamilyDataGraphEngineOperationPropertiesARM;
-        if (CHECKS) {
-            check(__functionAddress);
-        }
-        return callPPPI(physicalDevice.address(), queueFamilyIndex, pQueueFamilyDataGraphProperties, pProperties, __functionAddress);
+        var __functionAddress = physicalDevice.capabilities().vkGetPhysicalDeviceQueueFamilyDataGraphEngineOperationPropertiesARM;
+        return $.GetPhysicalDeviceQueueFamilyDataGraphEngineOperationPropertiesARM(__functionAddress, physicalDevice.address(), queueFamilyIndex, pQueueFamilyDataGraphProperties, pProperties);
     }
 
     /** {@code VkResult vkGetPhysicalDeviceQueueFamilyDataGraphEngineOperationPropertiesARM(VkPhysicalDevice physicalDevice, uint32_t queueFamilyIndex, VkQueueFamilyDataGraphPropertiesARM const * pQueueFamilyDataGraphProperties, VkBaseOutStructure * pProperties)} */
-    @NativeType("VkResult")
-    public static int vkGetPhysicalDeviceQueueFamilyDataGraphEngineOperationPropertiesARM(VkPhysicalDevice physicalDevice, @NativeType("uint32_t") int queueFamilyIndex, @NativeType("VkQueueFamilyDataGraphPropertiesARM const *") VkQueueFamilyDataGraphPropertiesARM pQueueFamilyDataGraphProperties, @NativeType("VkBaseOutStructure *") @Nullable VkBaseOutStructure pProperties) {
+    public static @NativeType("VkResult") int vkGetPhysicalDeviceQueueFamilyDataGraphEngineOperationPropertiesARM(VkPhysicalDevice physicalDevice, @NativeType("uint32_t") int queueFamilyIndex, @NativeType("VkQueueFamilyDataGraphPropertiesARM const *") VkQueueFamilyDataGraphPropertiesARM pQueueFamilyDataGraphProperties, @Nullable @NativeType("VkBaseOutStructure *") VkBaseOutStructure pProperties) {
         return nvkGetPhysicalDeviceQueueFamilyDataGraphEngineOperationPropertiesARM(physicalDevice, queueFamilyIndex, pQueueFamilyDataGraphProperties.address(), memAddressSafe(pProperties));
     }
 

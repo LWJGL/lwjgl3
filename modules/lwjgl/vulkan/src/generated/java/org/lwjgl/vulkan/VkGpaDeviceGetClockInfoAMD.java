@@ -13,7 +13,6 @@ import org.lwjgl.*;
 import org.lwjgl.system.*;
 
 import static org.lwjgl.system.MemoryUtil.*;
-import static org.lwjgl.system.MemoryStack.*;
 
 /**
  * <pre>{@code
@@ -44,7 +43,7 @@ public class VkGpaDeviceGetClockInfoAMD extends Struct<VkGpaDeviceGetClockInfoAM
         ENGINECLOCKFREQUENCY;
 
     static {
-        Layout layout = __struct(
+        var layout = __struct(
             __member(4),
             __member(POINTER_SIZE),
             __member(4),
@@ -80,28 +79,25 @@ public class VkGpaDeviceGetClockInfoAMD extends Struct<VkGpaDeviceGetClockInfoAM
      * <p>The created instance holds a strong reference to the container object.</p>
      */
     public VkGpaDeviceGetClockInfoAMD(ByteBuffer container) {
-        super(memAddress(container), __checkContainer(container, SIZEOF));
+        __checkContainer(container, SIZEOF);
+        super(memAddress(container), container);
     }
 
     @Override
     public int sizeof() { return SIZEOF; }
 
     /** @return the value of the {@code sType} field. */
-    @NativeType("VkStructureType")
-    public int sType() { return nsType(address()); }
+    public @NativeType("VkStructureType") int sType() { return nsType(address()); }
     /** @return the value of the {@code pNext} field. */
-    @NativeType("void *")
-    public long pNext() { return npNext(address()); }
+    public @NativeType("void *") long pNext() { return npNext(address()); }
     /** @return the value of the {@code memoryClockRatioToPeak} field. */
     public float memoryClockRatioToPeak() { return nmemoryClockRatioToPeak(address()); }
     /** @return the value of the {@code engineClockRatioToPeak} field. */
     public float engineClockRatioToPeak() { return nengineClockRatioToPeak(address()); }
     /** @return the value of the {@code memoryClockFrequency} field. */
-    @NativeType("uint32_t")
-    public int memoryClockFrequency() { return nmemoryClockFrequency(address()); }
+    public @NativeType("uint32_t") int memoryClockFrequency() { return nmemoryClockFrequency(address()); }
     /** @return the value of the {@code engineClockFrequency} field. */
-    @NativeType("uint32_t")
-    public int engineClockFrequency() { return nengineClockFrequency(address()); }
+    public @NativeType("uint32_t") int engineClockFrequency() { return nengineClockFrequency(address()); }
 
     /** Sets the specified value to the {@code sType} field. */
     public VkGpaDeviceGetClockInfoAMD sType(@NativeType("VkStructureType") int value) { nsType(address(), value); return this; }
@@ -133,7 +129,6 @@ public class VkGpaDeviceGetClockInfoAMD extends Struct<VkGpaDeviceGetClockInfoAM
         engineClockRatioToPeak(engineClockRatioToPeak);
         memoryClockFrequency(memoryClockFrequency);
         engineClockFrequency(engineClockFrequency);
-
         return this;
     }
 
@@ -163,7 +158,7 @@ public class VkGpaDeviceGetClockInfoAMD extends Struct<VkGpaDeviceGetClockInfoAM
 
     /** Returns a new {@code VkGpaDeviceGetClockInfoAMD} instance allocated with {@link BufferUtils}. */
     public static VkGpaDeviceGetClockInfoAMD create() {
-        ByteBuffer container = BufferUtils.createByteBuffer(SIZEOF);
+        var container = BufferUtils.createByteBuffer(SIZEOF);
         return new VkGpaDeviceGetClockInfoAMD(memAddress(container), container);
     }
 
@@ -201,7 +196,7 @@ public class VkGpaDeviceGetClockInfoAMD extends Struct<VkGpaDeviceGetClockInfoAM
      * @param capacity the buffer capacity
      */
     public static VkGpaDeviceGetClockInfoAMD.Buffer create(int capacity) {
-        ByteBuffer container = __create(capacity, SIZEOF);
+        var container = __create(capacity, SIZEOF);
         return new Buffer(memAddress(container), container, -1, 0, capacity, capacity);
     }
 
@@ -260,17 +255,17 @@ public class VkGpaDeviceGetClockInfoAMD extends Struct<VkGpaDeviceGetClockInfoAM
 
     // -----------------------------------
 
-    /** Unsafe version of {@link #sType}. */
+    /** Unsafe version of {@link #sType() sType}. */
     public static int nsType(long struct) { return memGetInt(struct + VkGpaDeviceGetClockInfoAMD.STYPE); }
-    /** Unsafe version of {@link #pNext}. */
+    /** Unsafe version of {@link #pNext() pNext}. */
     public static long npNext(long struct) { return memGetAddress(struct + VkGpaDeviceGetClockInfoAMD.PNEXT); }
-    /** Unsafe version of {@link #memoryClockRatioToPeak}. */
+    /** Unsafe version of {@link #memoryClockRatioToPeak() memoryClockRatioToPeak}. */
     public static float nmemoryClockRatioToPeak(long struct) { return memGetFloat(struct + VkGpaDeviceGetClockInfoAMD.MEMORYCLOCKRATIOTOPEAK); }
-    /** Unsafe version of {@link #engineClockRatioToPeak}. */
+    /** Unsafe version of {@link #engineClockRatioToPeak() engineClockRatioToPeak}. */
     public static float nengineClockRatioToPeak(long struct) { return memGetFloat(struct + VkGpaDeviceGetClockInfoAMD.ENGINECLOCKRATIOTOPEAK); }
-    /** Unsafe version of {@link #memoryClockFrequency}. */
+    /** Unsafe version of {@link #memoryClockFrequency() memoryClockFrequency}. */
     public static int nmemoryClockFrequency(long struct) { return memGetInt(struct + VkGpaDeviceGetClockInfoAMD.MEMORYCLOCKFREQUENCY); }
-    /** Unsafe version of {@link #engineClockFrequency}. */
+    /** Unsafe version of {@link #engineClockFrequency() engineClockFrequency}. */
     public static int nengineClockFrequency(long struct) { return memGetInt(struct + VkGpaDeviceGetClockInfoAMD.ENGINECLOCKFREQUENCY); }
 
     /** Unsafe version of {@link #sType(int) sType}. */
@@ -330,21 +325,17 @@ public class VkGpaDeviceGetClockInfoAMD extends Struct<VkGpaDeviceGetClockInfoAM
         }
 
         /** @return the value of the {@code sType} field. */
-        @NativeType("VkStructureType")
-        public int sType() { return VkGpaDeviceGetClockInfoAMD.nsType(address()); }
+        public @NativeType("VkStructureType") int sType() { return VkGpaDeviceGetClockInfoAMD.nsType(address()); }
         /** @return the value of the {@code pNext} field. */
-        @NativeType("void *")
-        public long pNext() { return VkGpaDeviceGetClockInfoAMD.npNext(address()); }
+        public @NativeType("void *") long pNext() { return VkGpaDeviceGetClockInfoAMD.npNext(address()); }
         /** @return the value of the {@code memoryClockRatioToPeak} field. */
         public float memoryClockRatioToPeak() { return VkGpaDeviceGetClockInfoAMD.nmemoryClockRatioToPeak(address()); }
         /** @return the value of the {@code engineClockRatioToPeak} field. */
         public float engineClockRatioToPeak() { return VkGpaDeviceGetClockInfoAMD.nengineClockRatioToPeak(address()); }
         /** @return the value of the {@code memoryClockFrequency} field. */
-        @NativeType("uint32_t")
-        public int memoryClockFrequency() { return VkGpaDeviceGetClockInfoAMD.nmemoryClockFrequency(address()); }
+        public @NativeType("uint32_t") int memoryClockFrequency() { return VkGpaDeviceGetClockInfoAMD.nmemoryClockFrequency(address()); }
         /** @return the value of the {@code engineClockFrequency} field. */
-        @NativeType("uint32_t")
-        public int engineClockFrequency() { return VkGpaDeviceGetClockInfoAMD.nengineClockFrequency(address()); }
+        public @NativeType("uint32_t") int engineClockFrequency() { return VkGpaDeviceGetClockInfoAMD.nengineClockFrequency(address()); }
 
         /** Sets the specified value to the {@code sType} field. */
         public VkGpaDeviceGetClockInfoAMD.Buffer sType(@NativeType("VkStructureType") int value) { VkGpaDeviceGetClockInfoAMD.nsType(address(), value); return this; }

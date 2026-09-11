@@ -7,48 +7,36 @@ package org.lwjgl.glfw;
 
 import org.jspecify.annotations.*;
 
-import org.lwjgl.system.*;
-
-import static org.lwjgl.system.MemoryUtil.*;
-
 import java.io.PrintStream;
-import java.util.Map;
+
+import org.lwjgl.system.*;
+import org.lwjgl.system.ffm.*;
 
 import static org.lwjgl.glfw.GLFW.*;
+import static org.lwjgl.system.MemoryUtil.*;
+import static org.lwjgl.system.ffm.FFM.*;
 
 /** Callback function: {@link #invoke GLFWerrorfun} */
-public abstract class GLFWErrorCallback extends Callback implements GLFWErrorCallbackI {
+@FunctionalInterface
+@NativeType("GLFWerrorfun")
+public interface GLFWErrorCallback extends Callback {
 
-    /**
-     * Creates a {@code GLFWErrorCallback} instance from the specified function pointer.
-     *
-     * @return the new {@code GLFWErrorCallback}
-     */
-    public static GLFWErrorCallback create(long functionPointer) { return create(Callback.get(functionPointer), functionPointer); }
+    UpcallBinder<GLFWErrorCallback> $ = ffmUpcall(GLFWErrorCallback.class, GLFW.LazyInit.BINDER_CONFIG);
+
+    @Override
+    default UpcallBinder<GLFWErrorCallback> binder() { return $; }
+
+    /** Creates a {@code GLFWErrorCallback} instance from the specified function pointer. */
+    static GLFWErrorCallback create(long functionPointer) { return $.container(Upcalls.get(functionPointer), functionPointer); }
 
     /** Like {@link #create(long) create}, but returns {@code null} if {@code functionPointer} is {@code NULL}. */
-    public static @Nullable GLFWErrorCallback createSafe(long functionPointer) { return functionPointer == NULL ? null : create(functionPointer); }
+    static @Nullable GLFWErrorCallback createSafe(long functionPointer) { return functionPointer == NULL ? null : create(functionPointer); }
 
-    /** Creates a {@code GLFWErrorCallback} instance that delegates to the specified {@code GLFWErrorCallbackI} instance. */
-    public static GLFWErrorCallback create(GLFWErrorCallbackI instance) { return create(instance, instance.address()); }
+    /** Creates a {@code GLFWErrorCallback} instance that delegates to the specified callback. */
+    static GLFWErrorCallback create(GLFWErrorCallback instance) { return $.container(instance, instance.address()); }
 
-    private static GLFWErrorCallback create(GLFWErrorCallbackI instance, long functionPointer) {
-        return instance instanceof GLFWErrorCallback
-            ? (GLFWErrorCallback)instance
-            : new GLFWErrorCallback(functionPointer) {
-                @Override public void invoke(int error, long description) {
-                    instance.invoke(error, description);
-                }
-            };
-    }
-
-    protected GLFWErrorCallback() {
-        super(DESCRIPTOR);
-    }
-
-    GLFWErrorCallback(long functionPointer) {
-        super(functionPointer);
-    }
+    /** {@code void (* GLFWerrorfun) (int error, char * description)} */
+    void invoke(int error, @FFMPointer @NativeType("char *") long description);
 
     /**
      * Converts the specified {@code GLFWErrorCallback} argument to a String.
@@ -59,7 +47,7 @@ public abstract class GLFWErrorCallback extends Callback implements GLFWErrorCal
      *
      * @return the description as a String
      */
-    public static String getDescription(long description) {
+    static String getDescription(long description) {
         return memUTF8(description);
     }
 
@@ -68,7 +56,7 @@ public abstract class GLFWErrorCallback extends Callback implements GLFWErrorCal
      *
      * @return the GLFWerrorCallback
      */
-    public static GLFWErrorCallback createPrint() {
+    static GLFWErrorCallback createPrint() {
         return createPrint(APIUtil.DEBUG_STREAM);
     }
 
@@ -79,34 +67,46 @@ public abstract class GLFWErrorCallback extends Callback implements GLFWErrorCal
      *
      * @return the GLFWerrorCallback
      */
-    public static GLFWErrorCallback createPrint(PrintStream stream) {
-        return new GLFWErrorCallback() {
-            private Map<Integer, String> ERROR_CODES = APIUtil.apiClassTokens((field, value) -> 0x10000 < value && value < 0x20000, null, GLFW.class);
+    static GLFWErrorCallback createPrint(PrintStream stream) {
+        return create((GLFWErrorCallback)(error, description) -> {
+            var name = switch (error) {
+                case GLFW_NOT_INITIALIZED -> "GLFW_NOT_INITIALIZED";
+                case GLFW_NO_CURRENT_CONTEXT -> "GLFW_NO_CURRENT_CONTEXT";
+                case GLFW_INVALID_ENUM -> "GLFW_INVALID_ENUM";
+                case GLFW_INVALID_VALUE -> "GLFW_INVALID_VALUE";
+                case GLFW_OUT_OF_MEMORY -> "GLFW_OUT_OF_MEMORY";
+                case GLFW_API_UNAVAILABLE -> "GLFW_API_UNAVAILABLE";
+                case GLFW_VERSION_UNAVAILABLE -> "GLFW_VERSION_UNAVAILABLE";
+                case GLFW_PLATFORM_ERROR -> "GLFW_PLATFORM_ERROR";
+                case GLFW_FORMAT_UNAVAILABLE -> "GLFW_FORMAT_UNAVAILABLE";
+                case GLFW_NO_WINDOW_CONTEXT -> "GLFW_NO_WINDOW_CONTEXT";
+                case GLFW_CURSOR_UNAVAILABLE -> "GLFW_CURSOR_UNAVAILABLE";
+                case GLFW_FEATURE_UNAVAILABLE -> "GLFW_FEATURE_UNAVAILABLE";
+                case GLFW_FEATURE_UNIMPLEMENTED -> "GLFW_FEATURE_UNIMPLEMENTED";
+                case GLFW_PLATFORM_UNAVAILABLE -> "GLFW_PLATFORM_UNAVAILABLE";
+                default -> APIUtil.apiUnknownToken(error);
+            };
+            var msg = getDescription(description);
 
-            @Override
-            public void invoke(int error, long description) {
-                String msg = getDescription(description);
+            var sb = new StringBuilder(512);
+            sb
+                .append("[LWJGL] ")
+                .append(name)
+                .append(" error\n")
+                .append("\tDescription : ")
+                .append(msg)
+                .append("\n")
+                .append("\tStacktrace  :\n");
 
-                StringBuilder sb = new StringBuilder(512);
-                sb
-                    .append("[LWJGL] ")
-                    .append(ERROR_CODES.get(error))
-                    .append(" error\n")
-                    .append("\tDescription : ")
-                    .append(msg)
-                    .append("\n")
-                    .append("\tStacktrace  :\n");
-
-                StackTraceElement[] stack = Thread.currentThread().getStackTrace();
-                for (int i = 4; i < stack.length; i++) {
-                    sb.append("\t\t");
-                    sb.append(stack[i]);
-                    sb.append("\n");
-                }
-
-                stream.print(sb);
+            var stack = Thread.currentThread().getStackTrace();
+            for (int i = 4; i < stack.length; i++) {
+                sb.append("\t\t");
+                sb.append(stack[i]);
+                sb.append("\n");
             }
-        };
+
+            stream.print(sb);
+        });
     }
 
     /**
@@ -114,17 +114,14 @@ public abstract class GLFWErrorCallback extends Callback implements GLFWErrorCal
      *
      * @return the GLFWerrorCallback
      */
-    public static GLFWErrorCallback createThrow() {
-        return new GLFWErrorCallback() {
-            @Override
-            public void invoke(int error, long description) {
-                throw new IllegalStateException(String.format("GLFW error [0x%X]: %s", error, getDescription(description)));
-            }
-        };
+    static GLFWErrorCallback createThrow() {
+        return create((GLFWErrorCallback)(error, description) -> {
+            throw new IllegalStateException(String.format("GLFW error [0x%X]: %s", error, getDescription(description)));
+        });
     }
 
     /** See {@link GLFW#glfwSetErrorCallback SetErrorCallback}. */
-    public GLFWErrorCallback set() {
+    default GLFWErrorCallback set() {
         glfwSetErrorCallback(this);
         return this;
     }

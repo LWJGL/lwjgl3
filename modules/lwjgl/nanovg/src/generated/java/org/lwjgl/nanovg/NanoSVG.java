@@ -10,14 +10,27 @@ import org.jspecify.annotations.*;
 import java.nio.*;
 
 import org.lwjgl.system.*;
+import org.lwjgl.system.ffm.*;
 
 import static org.lwjgl.system.Checks.*;
 import static org.lwjgl.system.MemoryStack.*;
 import static org.lwjgl.system.MemoryUtil.*;
+import static org.lwjgl.system.ffm.FFM.*;
 
 public class NanoSVG {
 
-    static { LibNanoVG.initialize(); }
+    public static final Binding $ = ffmGenerate(Binding.class, NanoVG.LIBRARY_CONFIG);
+
+    @FFMPrefix("nsvg")
+    public interface Binding {
+        @FFMPointer long ParseFromFile(@FFMPointer long filename, @FFMPointer long units, float dpi);
+        @FFMPointer long Parse(@FFMPointer long input, @FFMPointer long units, float dpi);
+        @FFMPointer long DuplicatePath(@FFMPointer long p);
+        void Delete(@FFMPointer long image);
+        @FFMPointer long CreateRasterizer();
+        void Rasterize(@FFMPointer long r, @FFMPointer long image, float tx, float ty, float scale, @FFMPointer long dst, int w, int h, int stride);
+        void DeleteRasterizer(@FFMPointer long rasterizer);
+    }
 
     public static final int
         NSVG_PAINT_UNDEF           = -1,
@@ -59,29 +72,25 @@ public class NanoSVG {
     // --- [ nsvgParseFromFile ] ---
 
     /** {@code NSVGimage * nsvgParseFromFile(char const * filename, char const * units, float dpi)} */
-    public static native long nnsvgParseFromFile(long filename, long units, float dpi);
-
-    /** {@code NSVGimage * nsvgParseFromFile(char const * filename, char const * units, float dpi)} */
-    @NativeType("NSVGimage *")
-    public static @Nullable NSVGImage nsvgParseFromFile(@NativeType("char const *") ByteBuffer filename, @NativeType("char const *") ByteBuffer units, float dpi) {
+    public static @Nullable @NativeType("NSVGimage *") NSVGImage nsvgParseFromFile(@NativeType("char const *") ByteBuffer filename, @NativeType("char const *") ByteBuffer units, float dpi) {
         if (CHECKS) {
             checkNT1(filename);
             checkNT1(units);
         }
-        long __result = nnsvgParseFromFile(memAddress(filename), memAddress(units), dpi);
+        var __result = $.ParseFromFile(memAddress(filename), memAddress(units), dpi);
         return NSVGImage.createSafe(__result);
     }
 
     /** {@code NSVGimage * nsvgParseFromFile(char const * filename, char const * units, float dpi)} */
-    @NativeType("NSVGimage *")
-    public static @Nullable NSVGImage nsvgParseFromFile(@NativeType("char const *") CharSequence filename, @NativeType("char const *") CharSequence units, float dpi) {
-        MemoryStack stack = stackGet(); int stackPointer = stack.getPointer();
+    public static @Nullable @NativeType("NSVGimage *") NSVGImage nsvgParseFromFile(@NativeType("char const *") CharSequence filename, @NativeType("char const *") CharSequence units, float dpi) {
+        var stack = stackGet();
+        var stackPointer = stack.getPointer();
         try {
             stack.nASCII(filename, true);
-            long filenameEncoded = stack.getPointerAddress();
+            var filenameEncoded = stack.getPointerAddress();
             stack.nASCII(units, true);
-            long unitsEncoded = stack.getPointerAddress();
-            long __result = nnsvgParseFromFile(filenameEncoded, unitsEncoded, dpi);
+            var unitsEncoded = stack.getPointerAddress();
+            var __result = $.ParseFromFile(filenameEncoded, unitsEncoded, dpi);
             return NSVGImage.createSafe(__result);
         } finally {
             stack.setPointer(stackPointer);
@@ -91,29 +100,25 @@ public class NanoSVG {
     // --- [ nsvgParse ] ---
 
     /** {@code NSVGimage * nsvgParse(char * input, char const * units, float dpi)} */
-    public static native long nnsvgParse(long input, long units, float dpi);
-
-    /** {@code NSVGimage * nsvgParse(char * input, char const * units, float dpi)} */
-    @NativeType("NSVGimage *")
-    public static @Nullable NSVGImage nsvgParse(@NativeType("char *") ByteBuffer input, @NativeType("char const *") ByteBuffer units, float dpi) {
+    public static @Nullable @NativeType("NSVGimage *") NSVGImage nsvgParse(@NativeType("char *") ByteBuffer input, @NativeType("char const *") ByteBuffer units, float dpi) {
         if (CHECKS) {
             checkNT1(input);
             checkNT1(units);
         }
-        long __result = nnsvgParse(memAddress(input), memAddress(units), dpi);
+        var __result = $.Parse(memAddress(input), memAddress(units), dpi);
         return NSVGImage.createSafe(__result);
     }
 
     /** {@code NSVGimage * nsvgParse(char * input, char const * units, float dpi)} */
-    @NativeType("NSVGimage *")
-    public static @Nullable NSVGImage nsvgParse(@NativeType("char *") CharSequence input, @NativeType("char const *") CharSequence units, float dpi) {
-        MemoryStack stack = stackGet(); int stackPointer = stack.getPointer();
+    public static @Nullable @NativeType("NSVGimage *") NSVGImage nsvgParse(@NativeType("char *") CharSequence input, @NativeType("char const *") CharSequence units, float dpi) {
+        var stack = stackGet();
+        var stackPointer = stack.getPointer();
         try {
             stack.nASCII(input, true);
-            long inputEncoded = stack.getPointerAddress();
+            var inputEncoded = stack.getPointerAddress();
             stack.nASCII(units, true);
-            long unitsEncoded = stack.getPointerAddress();
-            long __result = nnsvgParse(inputEncoded, unitsEncoded, dpi);
+            var unitsEncoded = stack.getPointerAddress();
+            var __result = $.Parse(inputEncoded, unitsEncoded, dpi);
             return NSVGImage.createSafe(__result);
         } finally {
             stack.setPointer(stackPointer);
@@ -123,56 +128,40 @@ public class NanoSVG {
     // --- [ nsvgDuplicatePath ] ---
 
     /** {@code NSVGpath * nsvgDuplicatePath(NSVGpath * p)} */
-    public static native long nnsvgDuplicatePath(long p);
-
-    /** {@code NSVGpath * nsvgDuplicatePath(NSVGpath * p)} */
-    @NativeType("NSVGpath *")
-    public static @Nullable NSVGPath nsvgDuplicatePath(@NativeType("NSVGpath *") NSVGPath p) {
-        long __result = nnsvgDuplicatePath(p.address());
+    public static @Nullable @NativeType("NSVGpath *") NSVGPath nsvgDuplicatePath(@NativeType("NSVGpath *") NSVGPath p) {
+        var __result = $.DuplicatePath(p.address());
         return NSVGPath.createSafe(__result);
     }
 
     // --- [ nsvgDelete ] ---
 
     /** {@code void nsvgDelete(NSVGimage * image)} */
-    public static native void nnsvgDelete(long image);
-
-    /** {@code void nsvgDelete(NSVGimage * image)} */
     public static void nsvgDelete(@NativeType("NSVGimage *") NSVGImage image) {
-        nnsvgDelete(image.address());
+        $.Delete(image.address());
     }
 
     // --- [ nsvgCreateRasterizer ] ---
 
     /** {@code NSVGrasterizer * nsvgCreateRasterizer(void)} */
-    @NativeType("NSVGrasterizer *")
-    public static native long nsvgCreateRasterizer();
+    public static @NativeType("NSVGrasterizer *") long nsvgCreateRasterizer() {
+        return $.CreateRasterizer();
+    }
 
     // --- [ nsvgRasterize ] ---
 
     /** {@code void nsvgRasterize(NSVGrasterizer * r, NSVGimage * image, float tx, float ty, float scale, unsigned char * dst, int w, int h, int stride)} */
-    public static native void nnsvgRasterize(long r, long image, float tx, float ty, float scale, long dst, int w, int h, int stride);
-
-    /** {@code void nsvgRasterize(NSVGrasterizer * r, NSVGimage * image, float tx, float ty, float scale, unsigned char * dst, int w, int h, int stride)} */
     public static void nsvgRasterize(@NativeType("NSVGrasterizer *") long r, @NativeType("NSVGimage *") NSVGImage image, float tx, float ty, float scale, @NativeType("unsigned char *") ByteBuffer dst, int w, int h, int stride) {
         if (CHECKS) {
-            check(r);
             check(dst, h * stride);
         }
-        nnsvgRasterize(r, image.address(), tx, ty, scale, memAddress(dst), w, h, stride);
+        $.Rasterize(r, image.address(), tx, ty, scale, memAddress(dst), w, h, stride);
     }
 
     // --- [ nsvgDeleteRasterizer ] ---
 
     /** {@code void nsvgDeleteRasterizer(NSVGrasterizer * rasterizer)} */
-    public static native void nnsvgDeleteRasterizer(long rasterizer);
-
-    /** {@code void nsvgDeleteRasterizer(NSVGrasterizer * rasterizer)} */
     public static void nsvgDeleteRasterizer(@NativeType("NSVGrasterizer *") long rasterizer) {
-        if (CHECKS) {
-            check(rasterizer);
-        }
-        nnsvgDeleteRasterizer(rasterizer);
+        $.DeleteRasterizer(rasterizer);
     }
 
 }

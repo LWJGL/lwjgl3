@@ -13,7 +13,6 @@ import org.lwjgl.*;
 import org.lwjgl.system.*;
 
 import static org.lwjgl.system.MemoryUtil.*;
-import static org.lwjgl.system.MemoryStack.*;
 
 /**
  * <pre>{@code
@@ -38,7 +37,7 @@ public class VkDeviceFaultAddressInfoKHR extends Struct<VkDeviceFaultAddressInfo
         ADDRESSPRECISION;
 
     static {
-        Layout layout = __struct(
+        var layout = __struct(
             __member(4),
             __member(8),
             __member(8)
@@ -68,21 +67,19 @@ public class VkDeviceFaultAddressInfoKHR extends Struct<VkDeviceFaultAddressInfo
      * <p>The created instance holds a strong reference to the container object.</p>
      */
     public VkDeviceFaultAddressInfoKHR(ByteBuffer container) {
-        super(memAddress(container), __checkContainer(container, SIZEOF));
+        __checkContainer(container, SIZEOF);
+        super(memAddress(container), container);
     }
 
     @Override
     public int sizeof() { return SIZEOF; }
 
     /** @return the value of the {@code addressType} field. */
-    @NativeType("VkDeviceFaultAddressTypeKHR")
-    public int addressType() { return naddressType(address()); }
+    public @NativeType("VkDeviceFaultAddressTypeKHR") int addressType() { return naddressType(address()); }
     /** @return the value of the {@code reportedAddress} field. */
-    @NativeType("VkDeviceAddress")
-    public long reportedAddress() { return nreportedAddress(address()); }
+    public @NativeType("VkDeviceAddress") long reportedAddress() { return nreportedAddress(address()); }
     /** @return the value of the {@code addressPrecision} field. */
-    @NativeType("VkDeviceSize")
-    public long addressPrecision() { return naddressPrecision(address()); }
+    public @NativeType("VkDeviceSize") long addressPrecision() { return naddressPrecision(address()); }
 
     // -----------------------------------
 
@@ -98,7 +95,7 @@ public class VkDeviceFaultAddressInfoKHR extends Struct<VkDeviceFaultAddressInfo
 
     /** Returns a new {@code VkDeviceFaultAddressInfoKHR} instance allocated with {@link BufferUtils}. */
     public static VkDeviceFaultAddressInfoKHR create() {
-        ByteBuffer container = BufferUtils.createByteBuffer(SIZEOF);
+        var container = BufferUtils.createByteBuffer(SIZEOF);
         return new VkDeviceFaultAddressInfoKHR(memAddress(container), container);
     }
 
@@ -136,7 +133,7 @@ public class VkDeviceFaultAddressInfoKHR extends Struct<VkDeviceFaultAddressInfo
      * @param capacity the buffer capacity
      */
     public static VkDeviceFaultAddressInfoKHR.Buffer create(int capacity) {
-        ByteBuffer container = __create(capacity, SIZEOF);
+        var container = __create(capacity, SIZEOF);
         return new Buffer(memAddress(container), container, -1, 0, capacity, capacity);
     }
 
@@ -195,11 +192,11 @@ public class VkDeviceFaultAddressInfoKHR extends Struct<VkDeviceFaultAddressInfo
 
     // -----------------------------------
 
-    /** Unsafe version of {@link #addressType}. */
+    /** Unsafe version of {@link #addressType() addressType}. */
     public static int naddressType(long struct) { return memGetInt(struct + VkDeviceFaultAddressInfoKHR.ADDRESSTYPE); }
-    /** Unsafe version of {@link #reportedAddress}. */
+    /** Unsafe version of {@link #reportedAddress() reportedAddress}. */
     public static long nreportedAddress(long struct) { return memGetLong(struct + VkDeviceFaultAddressInfoKHR.REPORTEDADDRESS); }
-    /** Unsafe version of {@link #addressPrecision}. */
+    /** Unsafe version of {@link #addressPrecision() addressPrecision}. */
     public static long naddressPrecision(long struct) { return memGetLong(struct + VkDeviceFaultAddressInfoKHR.ADDRESSPRECISION); }
 
     // -----------------------------------
@@ -246,14 +243,11 @@ public class VkDeviceFaultAddressInfoKHR extends Struct<VkDeviceFaultAddressInfo
         }
 
         /** @return the value of the {@code addressType} field. */
-        @NativeType("VkDeviceFaultAddressTypeKHR")
-        public int addressType() { return VkDeviceFaultAddressInfoKHR.naddressType(address()); }
+        public @NativeType("VkDeviceFaultAddressTypeKHR") int addressType() { return VkDeviceFaultAddressInfoKHR.naddressType(address()); }
         /** @return the value of the {@code reportedAddress} field. */
-        @NativeType("VkDeviceAddress")
-        public long reportedAddress() { return VkDeviceFaultAddressInfoKHR.nreportedAddress(address()); }
+        public @NativeType("VkDeviceAddress") long reportedAddress() { return VkDeviceFaultAddressInfoKHR.nreportedAddress(address()); }
         /** @return the value of the {@code addressPrecision} field. */
-        @NativeType("VkDeviceSize")
-        public long addressPrecision() { return VkDeviceFaultAddressInfoKHR.naddressPrecision(address()); }
+        public @NativeType("VkDeviceSize") long addressPrecision() { return VkDeviceFaultAddressInfoKHR.naddressPrecision(address()); }
 
     }
 

@@ -14,7 +14,6 @@ import org.lwjgl.system.*;
 
 import static org.lwjgl.system.Checks.*;
 import static org.lwjgl.system.MemoryUtil.*;
-import static org.lwjgl.system.MemoryStack.*;
 
 /**
  * <pre><code>
@@ -41,7 +40,7 @@ public class XrSpatialComponentPersistenceListEXT extends Struct<XrSpatialCompon
         PERSISTDATA;
 
     static {
-        Layout layout = __struct(
+        var layout = __struct(
             __member(4),
             __member(POINTER_SIZE),
             __member(4),
@@ -73,24 +72,21 @@ public class XrSpatialComponentPersistenceListEXT extends Struct<XrSpatialCompon
      * <p>The created instance holds a strong reference to the container object.</p>
      */
     public XrSpatialComponentPersistenceListEXT(ByteBuffer container) {
-        super(memAddress(container), __checkContainer(container, SIZEOF));
+        __checkContainer(container, SIZEOF);
+        super(memAddress(container), container);
     }
 
     @Override
     public int sizeof() { return SIZEOF; }
 
     /** @return the value of the {@code type} field. */
-    @NativeType("XrStructureType")
-    public int type() { return ntype(address()); }
+    public @NativeType("XrStructureType") int type() { return ntype(address()); }
     /** @return the value of the {@code next} field. */
-    @NativeType("void *")
-    public long next() { return nnext(address()); }
+    public @NativeType("void *") long next() { return nnext(address()); }
     /** @return the value of the {@code persistDataCount} field. */
-    @NativeType("uint32_t")
-    public int persistDataCount() { return npersistDataCount(address()); }
+    public @NativeType("uint32_t") int persistDataCount() { return npersistDataCount(address()); }
     /** @return a {@link XrSpatialPersistenceDataEXT.Buffer} view of the struct array pointed to by the {@code persistData} field. */
-    @NativeType("XrSpatialPersistenceDataEXT *")
-    public XrSpatialPersistenceDataEXT.Buffer persistData() { return npersistData(address()); }
+    public @NativeType("XrSpatialPersistenceDataEXT *") XrSpatialPersistenceDataEXT.Buffer persistData() { return npersistData(address()); }
 
     /** Sets the specified value to the {@code type} field. */
     public XrSpatialComponentPersistenceListEXT type(@NativeType("XrStructureType") int value) { ntype(address(), value); return this; }
@@ -110,7 +106,6 @@ public class XrSpatialComponentPersistenceListEXT extends Struct<XrSpatialCompon
         type(type);
         next(next);
         persistData(persistData);
-
         return this;
     }
 
@@ -140,7 +135,7 @@ public class XrSpatialComponentPersistenceListEXT extends Struct<XrSpatialCompon
 
     /** Returns a new {@code XrSpatialComponentPersistenceListEXT} instance allocated with {@link BufferUtils}. */
     public static XrSpatialComponentPersistenceListEXT create() {
-        ByteBuffer container = BufferUtils.createByteBuffer(SIZEOF);
+        var container = BufferUtils.createByteBuffer(SIZEOF);
         return new XrSpatialComponentPersistenceListEXT(memAddress(container), container);
     }
 
@@ -178,7 +173,7 @@ public class XrSpatialComponentPersistenceListEXT extends Struct<XrSpatialCompon
      * @param capacity the buffer capacity
      */
     public static XrSpatialComponentPersistenceListEXT.Buffer create(int capacity) {
-        ByteBuffer container = __create(capacity, SIZEOF);
+        var container = __create(capacity, SIZEOF);
         return new Buffer(memAddress(container), container, -1, 0, capacity, capacity);
     }
 
@@ -237,13 +232,13 @@ public class XrSpatialComponentPersistenceListEXT extends Struct<XrSpatialCompon
 
     // -----------------------------------
 
-    /** Unsafe version of {@link #type}. */
+    /** Unsafe version of {@link #type() type}. */
     public static int ntype(long struct) { return memGetInt(struct + XrSpatialComponentPersistenceListEXT.TYPE); }
-    /** Unsafe version of {@link #next}. */
+    /** Unsafe version of {@link #next() next}. */
     public static long nnext(long struct) { return memGetAddress(struct + XrSpatialComponentPersistenceListEXT.NEXT); }
-    /** Unsafe version of {@link #persistDataCount}. */
+    /** Unsafe version of {@link #persistDataCount() persistDataCount}. */
     public static int npersistDataCount(long struct) { return memGetInt(struct + XrSpatialComponentPersistenceListEXT.PERSISTDATACOUNT); }
-    /** Unsafe version of {@link #persistData}. */
+    /** Unsafe version of {@link #persistData() persistData}. */
     public static XrSpatialPersistenceDataEXT.Buffer npersistData(long struct) { return XrSpatialPersistenceDataEXT.create(memGetAddress(struct + XrSpatialComponentPersistenceListEXT.PERSISTDATA), npersistDataCount(struct)); }
 
     /** Unsafe version of {@link #type(int) type}. */
@@ -253,7 +248,10 @@ public class XrSpatialComponentPersistenceListEXT extends Struct<XrSpatialCompon
     /** Sets the specified value to the {@code persistDataCount} field of the specified {@code struct}. */
     public static void npersistDataCount(long struct, int value) { memPutInt(struct + XrSpatialComponentPersistenceListEXT.PERSISTDATACOUNT, value); }
     /** Unsafe version of {@link #persistData(XrSpatialPersistenceDataEXT.Buffer) persistData}. */
-    public static void npersistData(long struct, XrSpatialPersistenceDataEXT.Buffer value) { memPutAddress(struct + XrSpatialComponentPersistenceListEXT.PERSISTDATA, value.address()); npersistDataCount(struct, value.remaining()); }
+    public static void npersistData(long struct, XrSpatialPersistenceDataEXT.Buffer value) {
+        memPutAddress(struct + XrSpatialComponentPersistenceListEXT.PERSISTDATA, value.address());
+        npersistDataCount(struct, value.remaining());
+    }
 
     /**
      * Validates pointer members that should not be {@code NULL}.
@@ -308,17 +306,13 @@ public class XrSpatialComponentPersistenceListEXT extends Struct<XrSpatialCompon
         }
 
         /** @return the value of the {@code type} field. */
-        @NativeType("XrStructureType")
-        public int type() { return XrSpatialComponentPersistenceListEXT.ntype(address()); }
+        public @NativeType("XrStructureType") int type() { return XrSpatialComponentPersistenceListEXT.ntype(address()); }
         /** @return the value of the {@code next} field. */
-        @NativeType("void *")
-        public long next() { return XrSpatialComponentPersistenceListEXT.nnext(address()); }
+        public @NativeType("void *") long next() { return XrSpatialComponentPersistenceListEXT.nnext(address()); }
         /** @return the value of the {@code persistDataCount} field. */
-        @NativeType("uint32_t")
-        public int persistDataCount() { return XrSpatialComponentPersistenceListEXT.npersistDataCount(address()); }
+        public @NativeType("uint32_t") int persistDataCount() { return XrSpatialComponentPersistenceListEXT.npersistDataCount(address()); }
         /** @return a {@link XrSpatialPersistenceDataEXT.Buffer} view of the struct array pointed to by the {@code persistData} field. */
-        @NativeType("XrSpatialPersistenceDataEXT *")
-        public XrSpatialPersistenceDataEXT.Buffer persistData() { return XrSpatialComponentPersistenceListEXT.npersistData(address()); }
+        public @NativeType("XrSpatialPersistenceDataEXT *") XrSpatialPersistenceDataEXT.Buffer persistData() { return XrSpatialComponentPersistenceListEXT.npersistData(address()); }
 
         /** Sets the specified value to the {@code type} field. */
         public XrSpatialComponentPersistenceListEXT.Buffer type(@NativeType("XrStructureType") int value) { XrSpatialComponentPersistenceListEXT.ntype(address(), value); return this; }

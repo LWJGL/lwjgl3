@@ -13,7 +13,6 @@ import org.lwjgl.*;
 import org.lwjgl.system.*;
 
 import static org.lwjgl.system.MemoryUtil.*;
-import static org.lwjgl.system.MemoryStack.*;
 
 /**
  * <pre>{@code
@@ -36,7 +35,7 @@ public class VkStridedDeviceAddressNV extends Struct<VkStridedDeviceAddressNV> i
         STRIDEINBYTES;
 
     static {
-        Layout layout = __struct(
+        var layout = __struct(
             __member(8),
             __member(8)
         );
@@ -64,18 +63,17 @@ public class VkStridedDeviceAddressNV extends Struct<VkStridedDeviceAddressNV> i
      * <p>The created instance holds a strong reference to the container object.</p>
      */
     public VkStridedDeviceAddressNV(ByteBuffer container) {
-        super(memAddress(container), __checkContainer(container, SIZEOF));
+        __checkContainer(container, SIZEOF);
+        super(memAddress(container), container);
     }
 
     @Override
     public int sizeof() { return SIZEOF; }
 
     /** @return the value of the {@code startAddress} field. */
-    @NativeType("VkDeviceAddress")
-    public long startAddress() { return nstartAddress(address()); }
+    public @NativeType("VkDeviceAddress") long startAddress() { return nstartAddress(address()); }
     /** @return the value of the {@code strideInBytes} field. */
-    @NativeType("VkDeviceSize")
-    public long strideInBytes() { return nstrideInBytes(address()); }
+    public @NativeType("VkDeviceSize") long strideInBytes() { return nstrideInBytes(address()); }
 
     /** Sets the specified value to the {@code startAddress} field. */
     public VkStridedDeviceAddressNV startAddress(@NativeType("VkDeviceAddress") long value) { nstartAddress(address(), value); return this; }
@@ -89,7 +87,6 @@ public class VkStridedDeviceAddressNV extends Struct<VkStridedDeviceAddressNV> i
     ) {
         startAddress(startAddress);
         strideInBytes(strideInBytes);
-
         return this;
     }
 
@@ -119,7 +116,7 @@ public class VkStridedDeviceAddressNV extends Struct<VkStridedDeviceAddressNV> i
 
     /** Returns a new {@code VkStridedDeviceAddressNV} instance allocated with {@link BufferUtils}. */
     public static VkStridedDeviceAddressNV create() {
-        ByteBuffer container = BufferUtils.createByteBuffer(SIZEOF);
+        var container = BufferUtils.createByteBuffer(SIZEOF);
         return new VkStridedDeviceAddressNV(memAddress(container), container);
     }
 
@@ -157,7 +154,7 @@ public class VkStridedDeviceAddressNV extends Struct<VkStridedDeviceAddressNV> i
      * @param capacity the buffer capacity
      */
     public static VkStridedDeviceAddressNV.Buffer create(int capacity) {
-        ByteBuffer container = __create(capacity, SIZEOF);
+        var container = __create(capacity, SIZEOF);
         return new Buffer(memAddress(container), container, -1, 0, capacity, capacity);
     }
 
@@ -216,9 +213,9 @@ public class VkStridedDeviceAddressNV extends Struct<VkStridedDeviceAddressNV> i
 
     // -----------------------------------
 
-    /** Unsafe version of {@link #startAddress}. */
+    /** Unsafe version of {@link #startAddress() startAddress}. */
     public static long nstartAddress(long struct) { return memGetLong(struct + VkStridedDeviceAddressNV.STARTADDRESS); }
-    /** Unsafe version of {@link #strideInBytes}. */
+    /** Unsafe version of {@link #strideInBytes() strideInBytes}. */
     public static long nstrideInBytes(long struct) { return memGetLong(struct + VkStridedDeviceAddressNV.STRIDEINBYTES); }
 
     /** Unsafe version of {@link #startAddress(long) startAddress}. */
@@ -270,11 +267,9 @@ public class VkStridedDeviceAddressNV extends Struct<VkStridedDeviceAddressNV> i
         }
 
         /** @return the value of the {@code startAddress} field. */
-        @NativeType("VkDeviceAddress")
-        public long startAddress() { return VkStridedDeviceAddressNV.nstartAddress(address()); }
+        public @NativeType("VkDeviceAddress") long startAddress() { return VkStridedDeviceAddressNV.nstartAddress(address()); }
         /** @return the value of the {@code strideInBytes} field. */
-        @NativeType("VkDeviceSize")
-        public long strideInBytes() { return VkStridedDeviceAddressNV.nstrideInBytes(address()); }
+        public @NativeType("VkDeviceSize") long strideInBytes() { return VkStridedDeviceAddressNV.nstrideInBytes(address()); }
 
         /** Sets the specified value to the {@code startAddress} field. */
         public VkStridedDeviceAddressNV.Buffer startAddress(@NativeType("VkDeviceAddress") long value) { VkStridedDeviceAddressNV.nstartAddress(address(), value); return this; }

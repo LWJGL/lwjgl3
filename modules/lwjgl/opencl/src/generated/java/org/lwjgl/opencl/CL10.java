@@ -7,19 +7,92 @@ package org.lwjgl.opencl;
 
 import org.jspecify.annotations.*;
 
+import java.lang.foreign.*;
 import java.nio.*;
 
 import org.lwjgl.*;
-
 import org.lwjgl.system.*;
+import org.lwjgl.system.ffm.*;
 
 import static org.lwjgl.system.APIUtil.*;
 import static org.lwjgl.system.Checks.*;
-import static org.lwjgl.system.JNI.*;
 import static org.lwjgl.system.MemoryStack.*;
 import static org.lwjgl.system.MemoryUtil.*;
+import static org.lwjgl.system.ffm.FFM.*;
 
 public class CL10 {
+
+    public static final Binding $ = ffmGenerate(Binding.class, CL.LIBRARY_CONFIG);
+
+    @FFMFunctionAddress
+    @FFMPrefix("cl")
+    public interface Binding {
+        int GetPlatformIDs(MemorySegment __functionAddress, @FFMUnsigned int num_entries, @FFMNullable @FFMPointer long platforms, @FFMNullable @FFMPointer long num_platforms);
+        int GetPlatformInfo(MemorySegment __functionAddress, @FFMPointer long platform, @FFMUnsigned int param_name, long param_value_size, @FFMNullable @FFMPointer long param_value, @FFMNullable @FFMPointer long param_value_size_ret);
+        int GetDeviceIDs(MemorySegment __functionAddress, @FFMNullable @FFMPointer long platform, long device_type, @FFMUnsigned int num_entries, @FFMNullable @FFMPointer long devices, @FFMNullable @FFMPointer long num_devices);
+        int GetDeviceInfo(MemorySegment __functionAddress, @FFMPointer long device, @FFMUnsigned int param_name, long param_value_size, @FFMNullable @FFMPointer long param_value, @FFMNullable @FFMPointer long param_value_size_ret);
+        @FFMPointer long CreateContext(MemorySegment __functionAddress, @FFMNullable @FFMPointer long properties, @FFMUnsigned int num_devices, @FFMPointer long devices, @FFMNullable @FFMPointer long pfn_notify, @FFMNullable @FFMPointer long user_data, @FFMNullable @FFMPointer long errcode_ret);
+        @FFMPointer long CreateContextFromType(MemorySegment __functionAddress, @FFMNullable @FFMPointer long properties, long device_type, @FFMNullable @FFMPointer long pfn_notify, @FFMNullable @FFMPointer long user_data, @FFMNullable @FFMPointer long errcode_ret);
+        int RetainContext(MemorySegment __functionAddress, @FFMPointer long context);
+        int ReleaseContext(MemorySegment __functionAddress, @FFMPointer long context);
+        int GetContextInfo(MemorySegment __functionAddress, @FFMPointer long context, @FFMUnsigned int param_name, long param_value_size, @FFMNullable @FFMPointer long param_value, @FFMNullable @FFMPointer long param_value_size_ret);
+        @FFMPointer long CreateCommandQueue(MemorySegment __functionAddress, @FFMPointer long context, @FFMPointer long device, long properties, @FFMNullable @FFMPointer long errcode_ret);
+        int RetainCommandQueue(MemorySegment __functionAddress, @FFMPointer long command_queue);
+        int ReleaseCommandQueue(MemorySegment __functionAddress, @FFMPointer long command_queue);
+        int GetCommandQueueInfo(MemorySegment __functionAddress, @FFMPointer long command_queue, @FFMUnsigned int param_name, long param_value_size, @FFMNullable @FFMPointer long param_value, @FFMNullable @FFMPointer long param_value_size_ret);
+        @FFMPointer long CreateBuffer(MemorySegment __functionAddress, @FFMPointer long context, long flags, long size, @FFMNullable @FFMPointer long host_ptr, @FFMNullable @FFMPointer long errcode_ret);
+        int EnqueueReadBuffer(MemorySegment __functionAddress, @FFMPointer long command_queue, @FFMPointer long buffer, @FFMBooleanInt boolean blocking_read, long offset, long size, @FFMPointer long ptr, @FFMUnsigned int num_events_in_wait_list, @FFMNullable @FFMPointer long event_wait_list, @FFMNullable @FFMPointer long event);
+        int EnqueueWriteBuffer(MemorySegment __functionAddress, @FFMPointer long command_queue, @FFMPointer long buffer, @FFMBooleanInt boolean blocking_write, long offset, long size, @FFMPointer long ptr, @FFMUnsigned int num_events_in_wait_list, @FFMNullable @FFMPointer long event_wait_list, @FFMNullable @FFMPointer long event);
+        int EnqueueCopyBuffer(MemorySegment __functionAddress, @FFMPointer long command_queue, @FFMPointer long src_buffer, @FFMPointer long dst_buffer, long src_offset, long dst_offset, long size, @FFMUnsigned int num_events_in_wait_list, @FFMNullable @FFMPointer long event_wait_list, @FFMNullable @FFMPointer long event);
+        @FFMPointer long EnqueueMapBuffer(MemorySegment __functionAddress, @FFMPointer long command_queue, @FFMPointer long buffer, @FFMBooleanInt boolean blocking_map, long map_flags, long offset, long size, @FFMUnsigned int num_events_in_wait_list, @FFMNullable @FFMPointer long event_wait_list, @FFMNullable @FFMPointer long event, @FFMNullable @FFMPointer long errcode_ret);
+        @FFMPointer long CreateImage2D(MemorySegment __functionAddress, @FFMPointer long context, long flags, @FFMPointer long image_format, long image_width, long image_height, long image_row_pitch, @FFMNullable @FFMPointer long host_ptr, @FFMNullable @FFMPointer long errcode_ret);
+        @FFMPointer long CreateImage3D(MemorySegment __functionAddress, @FFMPointer long context, long flags, @FFMPointer long image_format, long image_width, long image_height, long image_depth, long image_row_pitch, long image_slice_pitch, @FFMNullable @FFMPointer long host_ptr, @FFMNullable @FFMPointer long errcode_ret);
+        int GetSupportedImageFormats(MemorySegment __functionAddress, @FFMPointer long context, long flags, @FFMUnsigned int image_type, @FFMUnsigned int num_entries, @FFMNullable @FFMPointer long image_formats, @FFMNullable @FFMPointer long num_image_formats);
+        int EnqueueReadImage(MemorySegment __functionAddress, @FFMPointer long command_queue, @FFMPointer long image, @FFMBooleanInt boolean blocking_read, @FFMPointer long origin, @FFMPointer long region, long row_pitch, long slice_pitch, @FFMPointer long ptr, @FFMUnsigned int num_events_in_wait_list, @FFMNullable @FFMPointer long event_wait_list, @FFMNullable @FFMPointer long event);
+        int EnqueueWriteImage(MemorySegment __functionAddress, @FFMPointer long command_queue, @FFMPointer long image, @FFMBooleanInt boolean blocking_write, @FFMPointer long origin, @FFMPointer long region, long input_row_pitch, long input_slice_pitch, @FFMPointer long ptr, @FFMUnsigned int num_events_in_wait_list, @FFMNullable @FFMPointer long event_wait_list, @FFMNullable @FFMPointer long event);
+        int EnqueueCopyImage(MemorySegment __functionAddress, @FFMPointer long command_queue, @FFMPointer long src_image, @FFMPointer long dst_image, @FFMPointer long src_origin, @FFMPointer long dst_origin, @FFMPointer long region, @FFMUnsigned int num_events_in_wait_list, @FFMNullable @FFMPointer long event_wait_list, @FFMNullable @FFMPointer long event);
+        int EnqueueCopyImageToBuffer(MemorySegment __functionAddress, @FFMPointer long command_queue, @FFMPointer long src_image, @FFMPointer long dst_buffer, @FFMPointer long src_origin, @FFMPointer long region, long dst_offset, @FFMUnsigned int num_events_in_wait_list, @FFMNullable @FFMPointer long event_wait_list, @FFMNullable @FFMPointer long event);
+        int EnqueueCopyBufferToImage(MemorySegment __functionAddress, @FFMPointer long command_queue, @FFMPointer long src_buffer, @FFMPointer long dst_image, long src_offset, @FFMPointer long dst_origin, @FFMPointer long region, @FFMUnsigned int num_events_in_wait_list, @FFMNullable @FFMPointer long event_wait_list, @FFMNullable @FFMPointer long event);
+        @FFMPointer long EnqueueMapImage(MemorySegment __functionAddress, @FFMPointer long command_queue, @FFMPointer long image, @FFMBooleanInt boolean blocking_map, long map_flags, @FFMPointer long origin, @FFMPointer long region, @FFMPointer long image_row_pitch, @FFMNullable @FFMPointer long image_slice_pitch, @FFMUnsigned int num_events_in_wait_list, @FFMNullable @FFMPointer long event_wait_list, @FFMNullable @FFMPointer long event, @FFMNullable @FFMPointer long errcode_ret);
+        int GetImageInfo(MemorySegment __functionAddress, @FFMPointer long image, @FFMUnsigned int param_name, long param_value_size, @FFMNullable @FFMPointer long param_value, @FFMNullable @FFMPointer long param_value_size_ret);
+        int RetainMemObject(MemorySegment __functionAddress, @FFMPointer long memobj);
+        int ReleaseMemObject(MemorySegment __functionAddress, @FFMPointer long memobj);
+        int EnqueueUnmapMemObject(MemorySegment __functionAddress, @FFMPointer long command_queue, @FFMPointer long memobj, @FFMPointer long mapped_ptr, @FFMUnsigned int num_events_in_wait_list, @FFMNullable @FFMPointer long event_wait_list, @FFMNullable @FFMPointer long event);
+        int GetMemObjectInfo(MemorySegment __functionAddress, @FFMPointer long memobj, @FFMUnsigned int param_name, long param_value_size, @FFMNullable @FFMPointer long param_value, @FFMNullable @FFMPointer long param_value_size_ret);
+        @FFMPointer long CreateSampler(MemorySegment __functionAddress, @FFMPointer long context, @FFMBooleanInt boolean normalized_coords, @FFMUnsigned int addressing_mode, @FFMUnsigned int filter_mode, @FFMNullable @FFMPointer long errcode_ret);
+        int RetainSampler(MemorySegment __functionAddress, @FFMPointer long sampler);
+        int ReleaseSampler(MemorySegment __functionAddress, @FFMPointer long sampler);
+        int GetSamplerInfo(MemorySegment __functionAddress, @FFMPointer long sampler, @FFMUnsigned int param_name, long param_value_size, @FFMNullable @FFMPointer long param_value, @FFMNullable @FFMPointer long param_value_size_ret);
+        @FFMPointer long CreateProgramWithSource(MemorySegment __functionAddress, @FFMPointer long context, @FFMUnsigned int count, @FFMPointer long strings, @FFMNullable @FFMPointer long lengths, @FFMNullable @FFMPointer long errcode_ret);
+        @FFMPointer long CreateProgramWithBinary(MemorySegment __functionAddress, @FFMPointer long context, @FFMUnsigned int num_devices, @FFMPointer long device_list, @FFMPointer long lengths, @FFMPointer long binaries, @FFMNullable @FFMPointer long binary_status, @FFMNullable @FFMPointer long errcode_ret);
+        int RetainProgram(MemorySegment __functionAddress, @FFMPointer long program);
+        int ReleaseProgram(MemorySegment __functionAddress, @FFMPointer long program);
+        int BuildProgram(MemorySegment __functionAddress, @FFMPointer long program, @FFMUnsigned int num_devices, @FFMNullable @FFMPointer long device_list, @FFMPointer long options, @FFMNullable @FFMPointer long pfn_notify, @FFMNullable @FFMPointer long user_data);
+        int UnloadCompiler(MemorySegment __functionAddress);
+        int GetProgramInfo(MemorySegment __functionAddress, @FFMPointer long program, @FFMUnsigned int param_name, long param_value_size, @FFMNullable @FFMPointer long param_value, @FFMNullable @FFMPointer long param_value_size_ret);
+        int GetProgramBuildInfo(MemorySegment __functionAddress, @FFMPointer long program, @FFMPointer long device, @FFMUnsigned int param_name, long param_value_size, @FFMNullable @FFMPointer long param_value, @FFMNullable @FFMPointer long param_value_size_ret);
+        @FFMPointer long CreateKernel(MemorySegment __functionAddress, @FFMPointer long program, @FFMPointer long kernel_name, @FFMNullable @FFMPointer long errcode_ret);
+        int CreateKernelsInProgram(MemorySegment __functionAddress, @FFMPointer long program, @FFMUnsigned int num_kernels, @FFMNullable @FFMPointer long kernels, @FFMNullable @FFMPointer long num_kernels_ret);
+        int RetainKernel(MemorySegment __functionAddress, @FFMPointer long kernel);
+        int ReleaseKernel(MemorySegment __functionAddress, @FFMPointer long kernel);
+        int SetKernelArg(MemorySegment __functionAddress, @FFMPointer long kernel, @FFMUnsigned int arg_index, long arg_size, @FFMNullable @FFMPointer long arg_value);
+        int GetKernelInfo(MemorySegment __functionAddress, @FFMPointer long kernel, @FFMUnsigned int param_name, long param_value_size, @FFMNullable @FFMPointer long param_value, @FFMNullable @FFMPointer long param_value_size_ret);
+        int GetKernelWorkGroupInfo(MemorySegment __functionAddress, @FFMPointer long kernel, @FFMPointer long device, @FFMUnsigned int param_name, long param_value_size, @FFMNullable @FFMPointer long param_value, @FFMNullable @FFMPointer long param_value_size_ret);
+        int EnqueueNDRangeKernel(MemorySegment __functionAddress, @FFMPointer long command_queue, @FFMPointer long kernel, @FFMUnsigned int work_dim, @FFMNullable @FFMPointer long global_work_offset, @FFMNullable @FFMPointer long global_work_size, @FFMNullable @FFMPointer long local_work_size, @FFMUnsigned int num_events_in_wait_list, @FFMNullable @FFMPointer long event_wait_list, @FFMNullable @FFMPointer long event);
+        int EnqueueTask(MemorySegment __functionAddress, @FFMPointer long command_queue, @FFMPointer long kernel, @FFMUnsigned int num_events_in_wait_list, @FFMNullable @FFMPointer long event_wait_list, @FFMNullable @FFMPointer long event);
+        int EnqueueNativeKernel(MemorySegment __functionAddress, @FFMPointer long command_queue, @FFMPointer long user_func, @FFMNullable @FFMPointer long args, long cb_args, @FFMUnsigned int num_mem_objects, @FFMNullable @FFMPointer long mem_list, @FFMNullable @FFMPointer long args_mem_loc, @FFMUnsigned int num_events_in_wait_list, @FFMNullable @FFMPointer long event_wait_list, @FFMNullable @FFMPointer long event);
+        int WaitForEvents(MemorySegment __functionAddress, @FFMUnsigned int num_events, @FFMPointer long event_list);
+        int GetEventInfo(MemorySegment __functionAddress, @FFMPointer long event, @FFMUnsigned int param_name, long param_value_size, @FFMNullable @FFMPointer long param_value, @FFMNullable @FFMPointer long param_value_size_ret);
+        int RetainEvent(MemorySegment __functionAddress, @FFMPointer long event);
+        int ReleaseEvent(MemorySegment __functionAddress, @FFMPointer long event);
+        int EnqueueMarker(MemorySegment __functionAddress, @FFMPointer long command_queue, @FFMNullable @FFMPointer long event);
+        int EnqueueBarrier(MemorySegment __functionAddress, @FFMPointer long command_queue);
+        int EnqueueWaitForEvents(MemorySegment __functionAddress, @FFMPointer long command_queue, @FFMUnsigned int num_events, @FFMPointer long event_list);
+        int GetEventProfilingInfo(MemorySegment __functionAddress, @FFMPointer long event, @FFMUnsigned int param_name, long param_value_size, @FFMNullable @FFMPointer long param_value, @FFMNullable @FFMPointer long param_value_size_ret);
+        int Flush(MemorySegment __functionAddress, @FFMPointer long command_queue);
+        int Finish(MemorySegment __functionAddress, @FFMPointer long command_queue);
+        @FFMPointer long GetExtensionFunctionAddress(MemorySegment __functionAddress, @FFMPointer long funcname);
+    }
 
     public static final int
         CL_SUCCESS                         = 0,
@@ -336,13 +409,12 @@ public class CL10 {
 
     /** {@code cl_int clGetPlatformIDs(cl_uint num_entries, cl_platform_id * platforms, cl_uint * num_platforms)} */
     public static int nclGetPlatformIDs(int num_entries, long platforms, long num_platforms) {
-        long __functionAddress = CL.getICD().clGetPlatformIDs;
-        return callPPI(num_entries, platforms, num_platforms, __functionAddress);
+        var __functionAddress = CL.getICD().clGetPlatformIDs;
+        return $.GetPlatformIDs(__functionAddress, num_entries, platforms, num_platforms);
     }
 
     /** {@code cl_int clGetPlatformIDs(cl_uint num_entries, cl_platform_id * platforms, cl_uint * num_platforms)} */
-    @NativeType("cl_int")
-    public static int clGetPlatformIDs(@NativeType("cl_platform_id *") @Nullable PointerBuffer platforms, @NativeType("cl_uint *") @Nullable IntBuffer num_platforms) {
+    public static @NativeType("cl_int") int clGetPlatformIDs(@Nullable @NativeType("cl_platform_id *") PointerBuffer platforms, @Nullable @NativeType("cl_uint *") IntBuffer num_platforms) {
         if (CHECKS) {
             checkSafe(num_platforms, 1);
         }
@@ -353,16 +425,12 @@ public class CL10 {
 
     /** {@code cl_int clGetPlatformInfo(cl_platform_id platform, cl_platform_info param_name, size_t param_value_size, void * param_value, size_t * param_value_size_ret)} */
     public static int nclGetPlatformInfo(long platform, int param_name, long param_value_size, long param_value, long param_value_size_ret) {
-        long __functionAddress = CL.getICD().clGetPlatformInfo;
-        if (CHECKS) {
-            check(platform);
-        }
-        return callPPPPI(platform, param_name, param_value_size, param_value, param_value_size_ret, __functionAddress);
+        var __functionAddress = CL.getICD().clGetPlatformInfo;
+        return $.GetPlatformInfo(__functionAddress, platform, param_name, param_value_size, param_value, param_value_size_ret);
     }
 
     /** {@code cl_int clGetPlatformInfo(cl_platform_id platform, cl_platform_info param_name, size_t param_value_size, void * param_value, size_t * param_value_size_ret)} */
-    @NativeType("cl_int")
-    public static int clGetPlatformInfo(@NativeType("cl_platform_id") long platform, @NativeType("cl_platform_info") int param_name, @NativeType("void *") @Nullable ByteBuffer param_value, @NativeType("size_t *") @Nullable PointerBuffer param_value_size_ret) {
+    public static @NativeType("cl_int") int clGetPlatformInfo(@NativeType("cl_platform_id") long platform, @NativeType("cl_platform_info") int param_name, @Nullable @NativeType("void *") ByteBuffer param_value, @Nullable @NativeType("size_t *") PointerBuffer param_value_size_ret) {
         if (CHECKS) {
             checkSafe(param_value_size_ret, 1);
         }
@@ -370,8 +438,7 @@ public class CL10 {
     }
 
     /** {@code cl_int clGetPlatformInfo(cl_platform_id platform, cl_platform_info param_name, size_t param_value_size, void * param_value, size_t * param_value_size_ret)} */
-    @NativeType("cl_int")
-    public static int clGetPlatformInfo(@NativeType("cl_platform_id") long platform, @NativeType("cl_platform_info") int param_name, @NativeType("void *") @Nullable LongBuffer param_value, @NativeType("size_t *") @Nullable PointerBuffer param_value_size_ret) {
+    public static @NativeType("cl_int") int clGetPlatformInfo(@NativeType("cl_platform_id") long platform, @NativeType("cl_platform_info") int param_name, @Nullable @NativeType("void *") LongBuffer param_value, @Nullable @NativeType("size_t *") PointerBuffer param_value_size_ret) {
         if (CHECKS) {
             checkSafe(param_value_size_ret, 1);
         }
@@ -382,13 +449,12 @@ public class CL10 {
 
     /** {@code cl_int clGetDeviceIDs(cl_platform_id platform, cl_device_type device_type, cl_uint num_entries, cl_device_id * devices, cl_uint * num_devices)} */
     public static int nclGetDeviceIDs(long platform, long device_type, int num_entries, long devices, long num_devices) {
-        long __functionAddress = CL.getICD().clGetDeviceIDs;
-        return callPJPPI(platform, device_type, num_entries, devices, num_devices, __functionAddress);
+        var __functionAddress = CL.getICD().clGetDeviceIDs;
+        return $.GetDeviceIDs(__functionAddress, platform, device_type, num_entries, devices, num_devices);
     }
 
     /** {@code cl_int clGetDeviceIDs(cl_platform_id platform, cl_device_type device_type, cl_uint num_entries, cl_device_id * devices, cl_uint * num_devices)} */
-    @NativeType("cl_int")
-    public static int clGetDeviceIDs(@NativeType("cl_platform_id") long platform, @NativeType("cl_device_type") long device_type, @NativeType("cl_device_id *") @Nullable PointerBuffer devices, @NativeType("cl_uint *") @Nullable IntBuffer num_devices) {
+    public static @NativeType("cl_int") int clGetDeviceIDs(@NativeType("cl_platform_id") long platform, @NativeType("cl_device_type") long device_type, @Nullable @NativeType("cl_device_id *") PointerBuffer devices, @Nullable @NativeType("cl_uint *") IntBuffer num_devices) {
         if (CHECKS) {
             checkSafe(num_devices, 1);
         }
@@ -399,16 +465,12 @@ public class CL10 {
 
     /** {@code cl_int clGetDeviceInfo(cl_device_id device, cl_device_info param_name, size_t param_value_size, void * param_value, size_t * param_value_size_ret)} */
     public static int nclGetDeviceInfo(long device, int param_name, long param_value_size, long param_value, long param_value_size_ret) {
-        long __functionAddress = CL.getICD().clGetDeviceInfo;
-        if (CHECKS) {
-            check(device);
-        }
-        return callPPPPI(device, param_name, param_value_size, param_value, param_value_size_ret, __functionAddress);
+        var __functionAddress = CL.getICD().clGetDeviceInfo;
+        return $.GetDeviceInfo(__functionAddress, device, param_name, param_value_size, param_value, param_value_size_ret);
     }
 
     /** {@code cl_int clGetDeviceInfo(cl_device_id device, cl_device_info param_name, size_t param_value_size, void * param_value, size_t * param_value_size_ret)} */
-    @NativeType("cl_int")
-    public static int clGetDeviceInfo(@NativeType("cl_device_id") long device, @NativeType("cl_device_info") int param_name, @NativeType("void *") @Nullable ByteBuffer param_value, @NativeType("size_t *") @Nullable PointerBuffer param_value_size_ret) {
+    public static @NativeType("cl_int") int clGetDeviceInfo(@NativeType("cl_device_id") long device, @NativeType("cl_device_info") int param_name, @Nullable @NativeType("void *") ByteBuffer param_value, @Nullable @NativeType("size_t *") PointerBuffer param_value_size_ret) {
         if (CHECKS) {
             checkSafe(param_value_size_ret, 1);
         }
@@ -416,8 +478,7 @@ public class CL10 {
     }
 
     /** {@code cl_int clGetDeviceInfo(cl_device_id device, cl_device_info param_name, size_t param_value_size, void * param_value, size_t * param_value_size_ret)} */
-    @NativeType("cl_int")
-    public static int clGetDeviceInfo(@NativeType("cl_device_id") long device, @NativeType("cl_device_info") int param_name, @NativeType("void *") @Nullable IntBuffer param_value, @NativeType("size_t *") @Nullable PointerBuffer param_value_size_ret) {
+    public static @NativeType("cl_int") int clGetDeviceInfo(@NativeType("cl_device_id") long device, @NativeType("cl_device_info") int param_name, @Nullable @NativeType("void *") IntBuffer param_value, @Nullable @NativeType("size_t *") PointerBuffer param_value_size_ret) {
         if (CHECKS) {
             checkSafe(param_value_size_ret, 1);
         }
@@ -425,8 +486,7 @@ public class CL10 {
     }
 
     /** {@code cl_int clGetDeviceInfo(cl_device_id device, cl_device_info param_name, size_t param_value_size, void * param_value, size_t * param_value_size_ret)} */
-    @NativeType("cl_int")
-    public static int clGetDeviceInfo(@NativeType("cl_device_id") long device, @NativeType("cl_device_info") int param_name, @NativeType("void *") @Nullable LongBuffer param_value, @NativeType("size_t *") @Nullable PointerBuffer param_value_size_ret) {
+    public static @NativeType("cl_int") int clGetDeviceInfo(@NativeType("cl_device_id") long device, @NativeType("cl_device_info") int param_name, @Nullable @NativeType("void *") LongBuffer param_value, @Nullable @NativeType("size_t *") PointerBuffer param_value_size_ret) {
         if (CHECKS) {
             checkSafe(param_value_size_ret, 1);
         }
@@ -434,8 +494,7 @@ public class CL10 {
     }
 
     /** {@code cl_int clGetDeviceInfo(cl_device_id device, cl_device_info param_name, size_t param_value_size, void * param_value, size_t * param_value_size_ret)} */
-    @NativeType("cl_int")
-    public static int clGetDeviceInfo(@NativeType("cl_device_id") long device, @NativeType("cl_device_info") int param_name, @NativeType("void *") @Nullable PointerBuffer param_value, @NativeType("size_t *") @Nullable PointerBuffer param_value_size_ret) {
+    public static @NativeType("cl_int") int clGetDeviceInfo(@NativeType("cl_device_id") long device, @NativeType("cl_device_info") int param_name, @Nullable @NativeType("void *") PointerBuffer param_value, @Nullable @NativeType("size_t *") PointerBuffer param_value_size_ret) {
         if (CHECKS) {
             checkSafe(param_value_size_ret, 1);
         }
@@ -446,13 +505,12 @@ public class CL10 {
 
     /** {@code cl_context clCreateContext(cl_context_properties const * properties, cl_uint num_devices, cl_device_id const * devices, void (*) (cl_char const *, void const *, size_t, void *) pfn_notify, void * user_data, cl_int * errcode_ret)} */
     public static long nclCreateContext(long properties, int num_devices, long devices, long pfn_notify, long user_data, long errcode_ret) {
-        long __functionAddress = CL.getICD().clCreateContext;
-        return callPPPPPP(properties, num_devices, devices, pfn_notify, user_data, errcode_ret, __functionAddress);
+        var __functionAddress = CL.getICD().clCreateContext;
+        return $.CreateContext(__functionAddress, properties, num_devices, devices, pfn_notify, user_data, errcode_ret);
     }
 
     /** {@code cl_context clCreateContext(cl_context_properties const * properties, cl_uint num_devices, cl_device_id const * devices, void (*) (cl_char const *, void const *, size_t, void *) pfn_notify, void * user_data, cl_int * errcode_ret)} */
-    @NativeType("cl_context")
-    public static long clCreateContext(@NativeType("cl_context_properties const *") @Nullable PointerBuffer properties, @NativeType("cl_device_id const *") PointerBuffer devices, @NativeType("void (*) (cl_char const *, void const *, size_t, void *)") @Nullable CLContextCallbackI pfn_notify, @NativeType("void *") long user_data, @NativeType("cl_int *") @Nullable IntBuffer errcode_ret) {
+    public static @NativeType("cl_context") long clCreateContext(@Nullable @NativeType("cl_context_properties const *") PointerBuffer properties, @NativeType("cl_device_id const *") PointerBuffer devices, @Nullable @NativeType("void (*) (cl_char const *, void const *, size_t, void *)") CLContextCallback pfn_notify, @NativeType("void *") long user_data, @Nullable @NativeType("cl_int *") IntBuffer errcode_ret) {
         if (CHECKS) {
             checkNTSafe(properties);
             checkSafe(errcode_ret, 1);
@@ -461,15 +519,15 @@ public class CL10 {
     }
 
     /** {@code cl_context clCreateContext(cl_context_properties const * properties, cl_uint num_devices, cl_device_id const * devices, void (*) (cl_char const *, void const *, size_t, void *) pfn_notify, void * user_data, cl_int * errcode_ret)} */
-    @NativeType("cl_context")
-    public static long clCreateContext(@NativeType("cl_context_properties const *") @Nullable PointerBuffer properties, @NativeType("cl_device_id const *") long device, @NativeType("void (*) (cl_char const *, void const *, size_t, void *)") @Nullable CLContextCallbackI pfn_notify, @NativeType("void *") long user_data, @NativeType("cl_int *") @Nullable IntBuffer errcode_ret) {
+    public static @NativeType("cl_context") long clCreateContext(@Nullable @NativeType("cl_context_properties const *") PointerBuffer properties, @NativeType("cl_device_id const *") long device, @Nullable @NativeType("void (*) (cl_char const *, void const *, size_t, void *)") CLContextCallback pfn_notify, @NativeType("void *") long user_data, @Nullable @NativeType("cl_int *") IntBuffer errcode_ret) {
         if (CHECKS) {
             checkNTSafe(properties);
             checkSafe(errcode_ret, 1);
         }
-        MemoryStack stack = stackGet(); int stackPointer = stack.getPointer();
+        var stack = stackGet();
+        var stackPointer = stack.getPointer();
         try {
-            PointerBuffer devices = stack.pointers(device);
+            var devices = stack.pointers(device);
             return nclCreateContext(memAddressSafe(properties), 1, memAddress(devices), memAddressSafe(pfn_notify), user_data, memAddressSafe(errcode_ret));
         } finally {
             stack.setPointer(stackPointer);
@@ -480,13 +538,12 @@ public class CL10 {
 
     /** {@code cl_context clCreateContextFromType(cl_context_properties const * properties, cl_device_type device_type, void (*) (cl_char const *, void const *, size_t, void *) pfn_notify, void * user_data, cl_int * errcode_ret)} */
     public static long nclCreateContextFromType(long properties, long device_type, long pfn_notify, long user_data, long errcode_ret) {
-        long __functionAddress = CL.getICD().clCreateContextFromType;
-        return callPJPPPP(properties, device_type, pfn_notify, user_data, errcode_ret, __functionAddress);
+        var __functionAddress = CL.getICD().clCreateContextFromType;
+        return $.CreateContextFromType(__functionAddress, properties, device_type, pfn_notify, user_data, errcode_ret);
     }
 
     /** {@code cl_context clCreateContextFromType(cl_context_properties const * properties, cl_device_type device_type, void (*) (cl_char const *, void const *, size_t, void *) pfn_notify, void * user_data, cl_int * errcode_ret)} */
-    @NativeType("cl_context")
-    public static long clCreateContextFromType(@NativeType("cl_context_properties const *") @Nullable PointerBuffer properties, @NativeType("cl_device_type") long device_type, @NativeType("void (*) (cl_char const *, void const *, size_t, void *)") @Nullable CLContextCallbackI pfn_notify, @NativeType("void *") long user_data, @NativeType("cl_int *") @Nullable IntBuffer errcode_ret) {
+    public static @NativeType("cl_context") long clCreateContextFromType(@Nullable @NativeType("cl_context_properties const *") PointerBuffer properties, @NativeType("cl_device_type") long device_type, @Nullable @NativeType("void (*) (cl_char const *, void const *, size_t, void *)") CLContextCallback pfn_notify, @NativeType("void *") long user_data, @Nullable @NativeType("cl_int *") IntBuffer errcode_ret) {
         if (CHECKS) {
             checkNTSafe(properties);
             checkSafe(errcode_ret, 1);
@@ -497,41 +554,29 @@ public class CL10 {
     // --- [ clRetainContext ] ---
 
     /** {@code cl_int clRetainContext(cl_context context)} */
-    @NativeType("cl_int")
-    public static int clRetainContext(@NativeType("cl_context") long context) {
-        long __functionAddress = CL.getICD().clRetainContext;
-        if (CHECKS) {
-            check(context);
-        }
-        return callPI(context, __functionAddress);
+    public static @NativeType("cl_int") int clRetainContext(@NativeType("cl_context") long context) {
+        var __functionAddress = CL.getICD().clRetainContext;
+        return $.RetainContext(__functionAddress, context);
     }
 
     // --- [ clReleaseContext ] ---
 
     /** {@code cl_int clReleaseContext(cl_context context)} */
-    @NativeType("cl_int")
-    public static int clReleaseContext(@NativeType("cl_context") long context) {
-        long __functionAddress = CL.getICD().clReleaseContext;
-        if (CHECKS) {
-            check(context);
-        }
-        return callPI(context, __functionAddress);
+    public static @NativeType("cl_int") int clReleaseContext(@NativeType("cl_context") long context) {
+        var __functionAddress = CL.getICD().clReleaseContext;
+        return $.ReleaseContext(__functionAddress, context);
     }
 
     // --- [ clGetContextInfo ] ---
 
     /** {@code cl_int clGetContextInfo(cl_context context, cl_context_info param_name, size_t param_value_size, void * param_value, size_t * param_value_size_ret)} */
     public static int nclGetContextInfo(long context, int param_name, long param_value_size, long param_value, long param_value_size_ret) {
-        long __functionAddress = CL.getICD().clGetContextInfo;
-        if (CHECKS) {
-            check(context);
-        }
-        return callPPPPI(context, param_name, param_value_size, param_value, param_value_size_ret, __functionAddress);
+        var __functionAddress = CL.getICD().clGetContextInfo;
+        return $.GetContextInfo(__functionAddress, context, param_name, param_value_size, param_value, param_value_size_ret);
     }
 
     /** {@code cl_int clGetContextInfo(cl_context context, cl_context_info param_name, size_t param_value_size, void * param_value, size_t * param_value_size_ret)} */
-    @NativeType("cl_int")
-    public static int clGetContextInfo(@NativeType("cl_context") long context, @NativeType("cl_context_info") int param_name, @NativeType("void *") @Nullable ByteBuffer param_value, @NativeType("size_t *") @Nullable PointerBuffer param_value_size_ret) {
+    public static @NativeType("cl_int") int clGetContextInfo(@NativeType("cl_context") long context, @NativeType("cl_context_info") int param_name, @Nullable @NativeType("void *") ByteBuffer param_value, @Nullable @NativeType("size_t *") PointerBuffer param_value_size_ret) {
         if (CHECKS) {
             checkSafe(param_value_size_ret, 1);
         }
@@ -539,8 +584,7 @@ public class CL10 {
     }
 
     /** {@code cl_int clGetContextInfo(cl_context context, cl_context_info param_name, size_t param_value_size, void * param_value, size_t * param_value_size_ret)} */
-    @NativeType("cl_int")
-    public static int clGetContextInfo(@NativeType("cl_context") long context, @NativeType("cl_context_info") int param_name, @NativeType("void *") @Nullable IntBuffer param_value, @NativeType("size_t *") @Nullable PointerBuffer param_value_size_ret) {
+    public static @NativeType("cl_int") int clGetContextInfo(@NativeType("cl_context") long context, @NativeType("cl_context_info") int param_name, @Nullable @NativeType("void *") IntBuffer param_value, @Nullable @NativeType("size_t *") PointerBuffer param_value_size_ret) {
         if (CHECKS) {
             checkSafe(param_value_size_ret, 1);
         }
@@ -548,8 +592,7 @@ public class CL10 {
     }
 
     /** {@code cl_int clGetContextInfo(cl_context context, cl_context_info param_name, size_t param_value_size, void * param_value, size_t * param_value_size_ret)} */
-    @NativeType("cl_int")
-    public static int clGetContextInfo(@NativeType("cl_context") long context, @NativeType("cl_context_info") int param_name, @NativeType("void *") @Nullable PointerBuffer param_value, @NativeType("size_t *") @Nullable PointerBuffer param_value_size_ret) {
+    public static @NativeType("cl_int") int clGetContextInfo(@NativeType("cl_context") long context, @NativeType("cl_context_info") int param_name, @Nullable @NativeType("void *") PointerBuffer param_value, @Nullable @NativeType("size_t *") PointerBuffer param_value_size_ret) {
         if (CHECKS) {
             checkSafe(param_value_size_ret, 1);
         }
@@ -560,17 +603,12 @@ public class CL10 {
 
     /** {@code cl_command_queue clCreateCommandQueue(cl_context context, cl_device_id device, cl_command_queue_properties properties, cl_int * errcode_ret)} */
     public static long nclCreateCommandQueue(long context, long device, long properties, long errcode_ret) {
-        long __functionAddress = CL.getICD().clCreateCommandQueue;
-        if (CHECKS) {
-            check(context);
-            check(device);
-        }
-        return callPPJPP(context, device, properties, errcode_ret, __functionAddress);
+        var __functionAddress = CL.getICD().clCreateCommandQueue;
+        return $.CreateCommandQueue(__functionAddress, context, device, properties, errcode_ret);
     }
 
     /** {@code cl_command_queue clCreateCommandQueue(cl_context context, cl_device_id device, cl_command_queue_properties properties, cl_int * errcode_ret)} */
-    @NativeType("cl_command_queue")
-    public static long clCreateCommandQueue(@NativeType("cl_context") long context, @NativeType("cl_device_id") long device, @NativeType("cl_command_queue_properties") long properties, @NativeType("cl_int *") @Nullable IntBuffer errcode_ret) {
+    public static @NativeType("cl_command_queue") long clCreateCommandQueue(@NativeType("cl_context") long context, @NativeType("cl_device_id") long device, @NativeType("cl_command_queue_properties") long properties, @Nullable @NativeType("cl_int *") IntBuffer errcode_ret) {
         if (CHECKS) {
             checkSafe(errcode_ret, 1);
         }
@@ -580,41 +618,29 @@ public class CL10 {
     // --- [ clRetainCommandQueue ] ---
 
     /** {@code cl_int clRetainCommandQueue(cl_command_queue command_queue)} */
-    @NativeType("cl_int")
-    public static int clRetainCommandQueue(@NativeType("cl_command_queue") long command_queue) {
-        long __functionAddress = CL.getICD().clRetainCommandQueue;
-        if (CHECKS) {
-            check(command_queue);
-        }
-        return callPI(command_queue, __functionAddress);
+    public static @NativeType("cl_int") int clRetainCommandQueue(@NativeType("cl_command_queue") long command_queue) {
+        var __functionAddress = CL.getICD().clRetainCommandQueue;
+        return $.RetainCommandQueue(__functionAddress, command_queue);
     }
 
     // --- [ clReleaseCommandQueue ] ---
 
     /** {@code cl_int clReleaseCommandQueue(cl_command_queue command_queue)} */
-    @NativeType("cl_int")
-    public static int clReleaseCommandQueue(@NativeType("cl_command_queue") long command_queue) {
-        long __functionAddress = CL.getICD().clReleaseCommandQueue;
-        if (CHECKS) {
-            check(command_queue);
-        }
-        return callPI(command_queue, __functionAddress);
+    public static @NativeType("cl_int") int clReleaseCommandQueue(@NativeType("cl_command_queue") long command_queue) {
+        var __functionAddress = CL.getICD().clReleaseCommandQueue;
+        return $.ReleaseCommandQueue(__functionAddress, command_queue);
     }
 
     // --- [ clGetCommandQueueInfo ] ---
 
     /** {@code cl_int clGetCommandQueueInfo(cl_command_queue command_queue, cl_command_queue_info param_name, size_t param_value_size, void * param_value, size_t * param_value_size_ret)} */
     public static int nclGetCommandQueueInfo(long command_queue, int param_name, long param_value_size, long param_value, long param_value_size_ret) {
-        long __functionAddress = CL.getICD().clGetCommandQueueInfo;
-        if (CHECKS) {
-            check(command_queue);
-        }
-        return callPPPPI(command_queue, param_name, param_value_size, param_value, param_value_size_ret, __functionAddress);
+        var __functionAddress = CL.getICD().clGetCommandQueueInfo;
+        return $.GetCommandQueueInfo(__functionAddress, command_queue, param_name, param_value_size, param_value, param_value_size_ret);
     }
 
     /** {@code cl_int clGetCommandQueueInfo(cl_command_queue command_queue, cl_command_queue_info param_name, size_t param_value_size, void * param_value, size_t * param_value_size_ret)} */
-    @NativeType("cl_int")
-    public static int clGetCommandQueueInfo(@NativeType("cl_command_queue") long command_queue, @NativeType("cl_command_queue_info") int param_name, @NativeType("void *") @Nullable ByteBuffer param_value, @NativeType("size_t *") @Nullable PointerBuffer param_value_size_ret) {
+    public static @NativeType("cl_int") int clGetCommandQueueInfo(@NativeType("cl_command_queue") long command_queue, @NativeType("cl_command_queue_info") int param_name, @Nullable @NativeType("void *") ByteBuffer param_value, @Nullable @NativeType("size_t *") PointerBuffer param_value_size_ret) {
         if (CHECKS) {
             checkSafe(param_value_size_ret, 1);
         }
@@ -622,8 +648,7 @@ public class CL10 {
     }
 
     /** {@code cl_int clGetCommandQueueInfo(cl_command_queue command_queue, cl_command_queue_info param_name, size_t param_value_size, void * param_value, size_t * param_value_size_ret)} */
-    @NativeType("cl_int")
-    public static int clGetCommandQueueInfo(@NativeType("cl_command_queue") long command_queue, @NativeType("cl_command_queue_info") int param_name, @NativeType("void *") @Nullable IntBuffer param_value, @NativeType("size_t *") @Nullable PointerBuffer param_value_size_ret) {
+    public static @NativeType("cl_int") int clGetCommandQueueInfo(@NativeType("cl_command_queue") long command_queue, @NativeType("cl_command_queue_info") int param_name, @Nullable @NativeType("void *") IntBuffer param_value, @Nullable @NativeType("size_t *") PointerBuffer param_value_size_ret) {
         if (CHECKS) {
             checkSafe(param_value_size_ret, 1);
         }
@@ -631,8 +656,7 @@ public class CL10 {
     }
 
     /** {@code cl_int clGetCommandQueueInfo(cl_command_queue command_queue, cl_command_queue_info param_name, size_t param_value_size, void * param_value, size_t * param_value_size_ret)} */
-    @NativeType("cl_int")
-    public static int clGetCommandQueueInfo(@NativeType("cl_command_queue") long command_queue, @NativeType("cl_command_queue_info") int param_name, @NativeType("void *") @Nullable LongBuffer param_value, @NativeType("size_t *") @Nullable PointerBuffer param_value_size_ret) {
+    public static @NativeType("cl_int") int clGetCommandQueueInfo(@NativeType("cl_command_queue") long command_queue, @NativeType("cl_command_queue_info") int param_name, @Nullable @NativeType("void *") LongBuffer param_value, @Nullable @NativeType("size_t *") PointerBuffer param_value_size_ret) {
         if (CHECKS) {
             checkSafe(param_value_size_ret, 1);
         }
@@ -640,8 +664,7 @@ public class CL10 {
     }
 
     /** {@code cl_int clGetCommandQueueInfo(cl_command_queue command_queue, cl_command_queue_info param_name, size_t param_value_size, void * param_value, size_t * param_value_size_ret)} */
-    @NativeType("cl_int")
-    public static int clGetCommandQueueInfo(@NativeType("cl_command_queue") long command_queue, @NativeType("cl_command_queue_info") int param_name, @NativeType("void *") @Nullable PointerBuffer param_value, @NativeType("size_t *") @Nullable PointerBuffer param_value_size_ret) {
+    public static @NativeType("cl_int") int clGetCommandQueueInfo(@NativeType("cl_command_queue") long command_queue, @NativeType("cl_command_queue_info") int param_name, @Nullable @NativeType("void *") PointerBuffer param_value, @Nullable @NativeType("size_t *") PointerBuffer param_value_size_ret) {
         if (CHECKS) {
             checkSafe(param_value_size_ret, 1);
         }
@@ -652,16 +675,12 @@ public class CL10 {
 
     /** {@code cl_mem clCreateBuffer(cl_context context, cl_mem_flags flags, size_t size, void * host_ptr, cl_int * errcode_ret)} */
     public static long nclCreateBuffer(long context, long flags, long size, long host_ptr, long errcode_ret) {
-        long __functionAddress = CL.getICD().clCreateBuffer;
-        if (CHECKS) {
-            check(context);
-        }
-        return callPJPPPP(context, flags, size, host_ptr, errcode_ret, __functionAddress);
+        var __functionAddress = CL.getICD().clCreateBuffer;
+        return $.CreateBuffer(__functionAddress, context, flags, size, host_ptr, errcode_ret);
     }
 
     /** {@code cl_mem clCreateBuffer(cl_context context, cl_mem_flags flags, size_t size, void * host_ptr, cl_int * errcode_ret)} */
-    @NativeType("cl_mem")
-    public static long clCreateBuffer(@NativeType("cl_context") long context, @NativeType("cl_mem_flags") long flags, @NativeType("size_t") long size, @NativeType("cl_int *") @Nullable IntBuffer errcode_ret) {
+    public static @NativeType("cl_mem") long clCreateBuffer(@NativeType("cl_context") long context, @NativeType("cl_mem_flags") long flags, @NativeType("size_t") long size, @Nullable @NativeType("cl_int *") IntBuffer errcode_ret) {
         if (CHECKS) {
             checkSafe(errcode_ret, 1);
         }
@@ -669,8 +688,7 @@ public class CL10 {
     }
 
     /** {@code cl_mem clCreateBuffer(cl_context context, cl_mem_flags flags, size_t size, void * host_ptr, cl_int * errcode_ret)} */
-    @NativeType("cl_mem")
-    public static long clCreateBuffer(@NativeType("cl_context") long context, @NativeType("cl_mem_flags") long flags, @NativeType("void *") ByteBuffer host_ptr, @NativeType("cl_int *") @Nullable IntBuffer errcode_ret) {
+    public static @NativeType("cl_mem") long clCreateBuffer(@NativeType("cl_context") long context, @NativeType("cl_mem_flags") long flags, @NativeType("void *") ByteBuffer host_ptr, @Nullable @NativeType("cl_int *") IntBuffer errcode_ret) {
         if (CHECKS) {
             checkSafe(errcode_ret, 1);
         }
@@ -678,8 +696,7 @@ public class CL10 {
     }
 
     /** {@code cl_mem clCreateBuffer(cl_context context, cl_mem_flags flags, size_t size, void * host_ptr, cl_int * errcode_ret)} */
-    @NativeType("cl_mem")
-    public static long clCreateBuffer(@NativeType("cl_context") long context, @NativeType("cl_mem_flags") long flags, @NativeType("void *") ShortBuffer host_ptr, @NativeType("cl_int *") @Nullable IntBuffer errcode_ret) {
+    public static @NativeType("cl_mem") long clCreateBuffer(@NativeType("cl_context") long context, @NativeType("cl_mem_flags") long flags, @NativeType("void *") ShortBuffer host_ptr, @Nullable @NativeType("cl_int *") IntBuffer errcode_ret) {
         if (CHECKS) {
             checkSafe(errcode_ret, 1);
         }
@@ -687,8 +704,7 @@ public class CL10 {
     }
 
     /** {@code cl_mem clCreateBuffer(cl_context context, cl_mem_flags flags, size_t size, void * host_ptr, cl_int * errcode_ret)} */
-    @NativeType("cl_mem")
-    public static long clCreateBuffer(@NativeType("cl_context") long context, @NativeType("cl_mem_flags") long flags, @NativeType("void *") IntBuffer host_ptr, @NativeType("cl_int *") @Nullable IntBuffer errcode_ret) {
+    public static @NativeType("cl_mem") long clCreateBuffer(@NativeType("cl_context") long context, @NativeType("cl_mem_flags") long flags, @NativeType("void *") IntBuffer host_ptr, @Nullable @NativeType("cl_int *") IntBuffer errcode_ret) {
         if (CHECKS) {
             checkSafe(errcode_ret, 1);
         }
@@ -696,8 +712,7 @@ public class CL10 {
     }
 
     /** {@code cl_mem clCreateBuffer(cl_context context, cl_mem_flags flags, size_t size, void * host_ptr, cl_int * errcode_ret)} */
-    @NativeType("cl_mem")
-    public static long clCreateBuffer(@NativeType("cl_context") long context, @NativeType("cl_mem_flags") long flags, @NativeType("void *") FloatBuffer host_ptr, @NativeType("cl_int *") @Nullable IntBuffer errcode_ret) {
+    public static @NativeType("cl_mem") long clCreateBuffer(@NativeType("cl_context") long context, @NativeType("cl_mem_flags") long flags, @NativeType("void *") FloatBuffer host_ptr, @Nullable @NativeType("cl_int *") IntBuffer errcode_ret) {
         if (CHECKS) {
             checkSafe(errcode_ret, 1);
         }
@@ -705,8 +720,7 @@ public class CL10 {
     }
 
     /** {@code cl_mem clCreateBuffer(cl_context context, cl_mem_flags flags, size_t size, void * host_ptr, cl_int * errcode_ret)} */
-    @NativeType("cl_mem")
-    public static long clCreateBuffer(@NativeType("cl_context") long context, @NativeType("cl_mem_flags") long flags, @NativeType("void *") DoubleBuffer host_ptr, @NativeType("cl_int *") @Nullable IntBuffer errcode_ret) {
+    public static @NativeType("cl_mem") long clCreateBuffer(@NativeType("cl_context") long context, @NativeType("cl_mem_flags") long flags, @NativeType("void *") DoubleBuffer host_ptr, @Nullable @NativeType("cl_int *") IntBuffer errcode_ret) {
         if (CHECKS) {
             checkSafe(errcode_ret, 1);
         }
@@ -717,17 +731,12 @@ public class CL10 {
 
     /** {@code cl_int clEnqueueReadBuffer(cl_command_queue command_queue, cl_mem buffer, cl_bool blocking_read, size_t offset, size_t size, void * ptr, cl_uint num_events_in_wait_list, cl_event const * event_wait_list, cl_event * event)} */
     public static int nclEnqueueReadBuffer(long command_queue, long buffer, int blocking_read, long offset, long size, long ptr, int num_events_in_wait_list, long event_wait_list, long event) {
-        long __functionAddress = CL.getICD().clEnqueueReadBuffer;
-        if (CHECKS) {
-            check(command_queue);
-            check(buffer);
-        }
-        return callPPPPPPPI(command_queue, buffer, blocking_read, offset, size, ptr, num_events_in_wait_list, event_wait_list, event, __functionAddress);
+        var __functionAddress = CL.getICD().clEnqueueReadBuffer;
+        return $.EnqueueReadBuffer(__functionAddress, command_queue, buffer, blocking_read != 0, offset, size, ptr, num_events_in_wait_list, event_wait_list, event);
     }
 
     /** {@code cl_int clEnqueueReadBuffer(cl_command_queue command_queue, cl_mem buffer, cl_bool blocking_read, size_t offset, size_t size, void * ptr, cl_uint num_events_in_wait_list, cl_event const * event_wait_list, cl_event * event)} */
-    @NativeType("cl_int")
-    public static int clEnqueueReadBuffer(@NativeType("cl_command_queue") long command_queue, @NativeType("cl_mem") long buffer, @NativeType("cl_bool") boolean blocking_read, @NativeType("size_t") long offset, @NativeType("void *") ByteBuffer ptr, @NativeType("cl_event const *") @Nullable PointerBuffer event_wait_list, @NativeType("cl_event *") @Nullable PointerBuffer event) {
+    public static @NativeType("cl_int") int clEnqueueReadBuffer(@NativeType("cl_command_queue") long command_queue, @NativeType("cl_mem") long buffer, @NativeType("cl_bool") boolean blocking_read, @NativeType("size_t") long offset, @NativeType("void *") ByteBuffer ptr, @Nullable @NativeType("cl_event const *") PointerBuffer event_wait_list, @Nullable @NativeType("cl_event *") PointerBuffer event) {
         if (CHECKS) {
             checkSafe(event, 1);
         }
@@ -735,8 +744,7 @@ public class CL10 {
     }
 
     /** {@code cl_int clEnqueueReadBuffer(cl_command_queue command_queue, cl_mem buffer, cl_bool blocking_read, size_t offset, size_t size, void * ptr, cl_uint num_events_in_wait_list, cl_event const * event_wait_list, cl_event * event)} */
-    @NativeType("cl_int")
-    public static int clEnqueueReadBuffer(@NativeType("cl_command_queue") long command_queue, @NativeType("cl_mem") long buffer, @NativeType("cl_bool") boolean blocking_read, @NativeType("size_t") long offset, @NativeType("void *") ShortBuffer ptr, @NativeType("cl_event const *") @Nullable PointerBuffer event_wait_list, @NativeType("cl_event *") @Nullable PointerBuffer event) {
+    public static @NativeType("cl_int") int clEnqueueReadBuffer(@NativeType("cl_command_queue") long command_queue, @NativeType("cl_mem") long buffer, @NativeType("cl_bool") boolean blocking_read, @NativeType("size_t") long offset, @NativeType("void *") ShortBuffer ptr, @Nullable @NativeType("cl_event const *") PointerBuffer event_wait_list, @Nullable @NativeType("cl_event *") PointerBuffer event) {
         if (CHECKS) {
             checkSafe(event, 1);
         }
@@ -744,8 +752,7 @@ public class CL10 {
     }
 
     /** {@code cl_int clEnqueueReadBuffer(cl_command_queue command_queue, cl_mem buffer, cl_bool blocking_read, size_t offset, size_t size, void * ptr, cl_uint num_events_in_wait_list, cl_event const * event_wait_list, cl_event * event)} */
-    @NativeType("cl_int")
-    public static int clEnqueueReadBuffer(@NativeType("cl_command_queue") long command_queue, @NativeType("cl_mem") long buffer, @NativeType("cl_bool") boolean blocking_read, @NativeType("size_t") long offset, @NativeType("void *") IntBuffer ptr, @NativeType("cl_event const *") @Nullable PointerBuffer event_wait_list, @NativeType("cl_event *") @Nullable PointerBuffer event) {
+    public static @NativeType("cl_int") int clEnqueueReadBuffer(@NativeType("cl_command_queue") long command_queue, @NativeType("cl_mem") long buffer, @NativeType("cl_bool") boolean blocking_read, @NativeType("size_t") long offset, @NativeType("void *") IntBuffer ptr, @Nullable @NativeType("cl_event const *") PointerBuffer event_wait_list, @Nullable @NativeType("cl_event *") PointerBuffer event) {
         if (CHECKS) {
             checkSafe(event, 1);
         }
@@ -753,8 +760,7 @@ public class CL10 {
     }
 
     /** {@code cl_int clEnqueueReadBuffer(cl_command_queue command_queue, cl_mem buffer, cl_bool blocking_read, size_t offset, size_t size, void * ptr, cl_uint num_events_in_wait_list, cl_event const * event_wait_list, cl_event * event)} */
-    @NativeType("cl_int")
-    public static int clEnqueueReadBuffer(@NativeType("cl_command_queue") long command_queue, @NativeType("cl_mem") long buffer, @NativeType("cl_bool") boolean blocking_read, @NativeType("size_t") long offset, @NativeType("void *") FloatBuffer ptr, @NativeType("cl_event const *") @Nullable PointerBuffer event_wait_list, @NativeType("cl_event *") @Nullable PointerBuffer event) {
+    public static @NativeType("cl_int") int clEnqueueReadBuffer(@NativeType("cl_command_queue") long command_queue, @NativeType("cl_mem") long buffer, @NativeType("cl_bool") boolean blocking_read, @NativeType("size_t") long offset, @NativeType("void *") FloatBuffer ptr, @Nullable @NativeType("cl_event const *") PointerBuffer event_wait_list, @Nullable @NativeType("cl_event *") PointerBuffer event) {
         if (CHECKS) {
             checkSafe(event, 1);
         }
@@ -762,8 +768,7 @@ public class CL10 {
     }
 
     /** {@code cl_int clEnqueueReadBuffer(cl_command_queue command_queue, cl_mem buffer, cl_bool blocking_read, size_t offset, size_t size, void * ptr, cl_uint num_events_in_wait_list, cl_event const * event_wait_list, cl_event * event)} */
-    @NativeType("cl_int")
-    public static int clEnqueueReadBuffer(@NativeType("cl_command_queue") long command_queue, @NativeType("cl_mem") long buffer, @NativeType("cl_bool") boolean blocking_read, @NativeType("size_t") long offset, @NativeType("void *") DoubleBuffer ptr, @NativeType("cl_event const *") @Nullable PointerBuffer event_wait_list, @NativeType("cl_event *") @Nullable PointerBuffer event) {
+    public static @NativeType("cl_int") int clEnqueueReadBuffer(@NativeType("cl_command_queue") long command_queue, @NativeType("cl_mem") long buffer, @NativeType("cl_bool") boolean blocking_read, @NativeType("size_t") long offset, @NativeType("void *") DoubleBuffer ptr, @Nullable @NativeType("cl_event const *") PointerBuffer event_wait_list, @Nullable @NativeType("cl_event *") PointerBuffer event) {
         if (CHECKS) {
             checkSafe(event, 1);
         }
@@ -774,17 +779,12 @@ public class CL10 {
 
     /** {@code cl_int clEnqueueWriteBuffer(cl_command_queue command_queue, cl_mem buffer, cl_bool blocking_write, size_t offset, size_t size, void const * ptr, cl_uint num_events_in_wait_list, cl_event const * event_wait_list, cl_event * event)} */
     public static int nclEnqueueWriteBuffer(long command_queue, long buffer, int blocking_write, long offset, long size, long ptr, int num_events_in_wait_list, long event_wait_list, long event) {
-        long __functionAddress = CL.getICD().clEnqueueWriteBuffer;
-        if (CHECKS) {
-            check(command_queue);
-            check(buffer);
-        }
-        return callPPPPPPPI(command_queue, buffer, blocking_write, offset, size, ptr, num_events_in_wait_list, event_wait_list, event, __functionAddress);
+        var __functionAddress = CL.getICD().clEnqueueWriteBuffer;
+        return $.EnqueueWriteBuffer(__functionAddress, command_queue, buffer, blocking_write != 0, offset, size, ptr, num_events_in_wait_list, event_wait_list, event);
     }
 
     /** {@code cl_int clEnqueueWriteBuffer(cl_command_queue command_queue, cl_mem buffer, cl_bool blocking_write, size_t offset, size_t size, void const * ptr, cl_uint num_events_in_wait_list, cl_event const * event_wait_list, cl_event * event)} */
-    @NativeType("cl_int")
-    public static int clEnqueueWriteBuffer(@NativeType("cl_command_queue") long command_queue, @NativeType("cl_mem") long buffer, @NativeType("cl_bool") boolean blocking_write, @NativeType("size_t") long offset, @NativeType("void const *") ByteBuffer ptr, @NativeType("cl_event const *") @Nullable PointerBuffer event_wait_list, @NativeType("cl_event *") @Nullable PointerBuffer event) {
+    public static @NativeType("cl_int") int clEnqueueWriteBuffer(@NativeType("cl_command_queue") long command_queue, @NativeType("cl_mem") long buffer, @NativeType("cl_bool") boolean blocking_write, @NativeType("size_t") long offset, @NativeType("void const *") ByteBuffer ptr, @Nullable @NativeType("cl_event const *") PointerBuffer event_wait_list, @Nullable @NativeType("cl_event *") PointerBuffer event) {
         if (CHECKS) {
             checkSafe(event, 1);
         }
@@ -792,8 +792,7 @@ public class CL10 {
     }
 
     /** {@code cl_int clEnqueueWriteBuffer(cl_command_queue command_queue, cl_mem buffer, cl_bool blocking_write, size_t offset, size_t size, void const * ptr, cl_uint num_events_in_wait_list, cl_event const * event_wait_list, cl_event * event)} */
-    @NativeType("cl_int")
-    public static int clEnqueueWriteBuffer(@NativeType("cl_command_queue") long command_queue, @NativeType("cl_mem") long buffer, @NativeType("cl_bool") boolean blocking_write, @NativeType("size_t") long offset, @NativeType("void const *") ShortBuffer ptr, @NativeType("cl_event const *") @Nullable PointerBuffer event_wait_list, @NativeType("cl_event *") @Nullable PointerBuffer event) {
+    public static @NativeType("cl_int") int clEnqueueWriteBuffer(@NativeType("cl_command_queue") long command_queue, @NativeType("cl_mem") long buffer, @NativeType("cl_bool") boolean blocking_write, @NativeType("size_t") long offset, @NativeType("void const *") ShortBuffer ptr, @Nullable @NativeType("cl_event const *") PointerBuffer event_wait_list, @Nullable @NativeType("cl_event *") PointerBuffer event) {
         if (CHECKS) {
             checkSafe(event, 1);
         }
@@ -801,8 +800,7 @@ public class CL10 {
     }
 
     /** {@code cl_int clEnqueueWriteBuffer(cl_command_queue command_queue, cl_mem buffer, cl_bool blocking_write, size_t offset, size_t size, void const * ptr, cl_uint num_events_in_wait_list, cl_event const * event_wait_list, cl_event * event)} */
-    @NativeType("cl_int")
-    public static int clEnqueueWriteBuffer(@NativeType("cl_command_queue") long command_queue, @NativeType("cl_mem") long buffer, @NativeType("cl_bool") boolean blocking_write, @NativeType("size_t") long offset, @NativeType("void const *") IntBuffer ptr, @NativeType("cl_event const *") @Nullable PointerBuffer event_wait_list, @NativeType("cl_event *") @Nullable PointerBuffer event) {
+    public static @NativeType("cl_int") int clEnqueueWriteBuffer(@NativeType("cl_command_queue") long command_queue, @NativeType("cl_mem") long buffer, @NativeType("cl_bool") boolean blocking_write, @NativeType("size_t") long offset, @NativeType("void const *") IntBuffer ptr, @Nullable @NativeType("cl_event const *") PointerBuffer event_wait_list, @Nullable @NativeType("cl_event *") PointerBuffer event) {
         if (CHECKS) {
             checkSafe(event, 1);
         }
@@ -810,8 +808,7 @@ public class CL10 {
     }
 
     /** {@code cl_int clEnqueueWriteBuffer(cl_command_queue command_queue, cl_mem buffer, cl_bool blocking_write, size_t offset, size_t size, void const * ptr, cl_uint num_events_in_wait_list, cl_event const * event_wait_list, cl_event * event)} */
-    @NativeType("cl_int")
-    public static int clEnqueueWriteBuffer(@NativeType("cl_command_queue") long command_queue, @NativeType("cl_mem") long buffer, @NativeType("cl_bool") boolean blocking_write, @NativeType("size_t") long offset, @NativeType("void const *") FloatBuffer ptr, @NativeType("cl_event const *") @Nullable PointerBuffer event_wait_list, @NativeType("cl_event *") @Nullable PointerBuffer event) {
+    public static @NativeType("cl_int") int clEnqueueWriteBuffer(@NativeType("cl_command_queue") long command_queue, @NativeType("cl_mem") long buffer, @NativeType("cl_bool") boolean blocking_write, @NativeType("size_t") long offset, @NativeType("void const *") FloatBuffer ptr, @Nullable @NativeType("cl_event const *") PointerBuffer event_wait_list, @Nullable @NativeType("cl_event *") PointerBuffer event) {
         if (CHECKS) {
             checkSafe(event, 1);
         }
@@ -819,8 +816,7 @@ public class CL10 {
     }
 
     /** {@code cl_int clEnqueueWriteBuffer(cl_command_queue command_queue, cl_mem buffer, cl_bool blocking_write, size_t offset, size_t size, void const * ptr, cl_uint num_events_in_wait_list, cl_event const * event_wait_list, cl_event * event)} */
-    @NativeType("cl_int")
-    public static int clEnqueueWriteBuffer(@NativeType("cl_command_queue") long command_queue, @NativeType("cl_mem") long buffer, @NativeType("cl_bool") boolean blocking_write, @NativeType("size_t") long offset, @NativeType("void const *") DoubleBuffer ptr, @NativeType("cl_event const *") @Nullable PointerBuffer event_wait_list, @NativeType("cl_event *") @Nullable PointerBuffer event) {
+    public static @NativeType("cl_int") int clEnqueueWriteBuffer(@NativeType("cl_command_queue") long command_queue, @NativeType("cl_mem") long buffer, @NativeType("cl_bool") boolean blocking_write, @NativeType("size_t") long offset, @NativeType("void const *") DoubleBuffer ptr, @Nullable @NativeType("cl_event const *") PointerBuffer event_wait_list, @Nullable @NativeType("cl_event *") PointerBuffer event) {
         if (CHECKS) {
             checkSafe(event, 1);
         }
@@ -831,18 +827,12 @@ public class CL10 {
 
     /** {@code cl_int clEnqueueCopyBuffer(cl_command_queue command_queue, cl_mem src_buffer, cl_mem dst_buffer, size_t src_offset, size_t dst_offset, size_t size, cl_uint num_events_in_wait_list, cl_event const * event_wait_list, cl_event * event)} */
     public static int nclEnqueueCopyBuffer(long command_queue, long src_buffer, long dst_buffer, long src_offset, long dst_offset, long size, int num_events_in_wait_list, long event_wait_list, long event) {
-        long __functionAddress = CL.getICD().clEnqueueCopyBuffer;
-        if (CHECKS) {
-            check(command_queue);
-            check(src_buffer);
-            check(dst_buffer);
-        }
-        return callPPPPPPPPI(command_queue, src_buffer, dst_buffer, src_offset, dst_offset, size, num_events_in_wait_list, event_wait_list, event, __functionAddress);
+        var __functionAddress = CL.getICD().clEnqueueCopyBuffer;
+        return $.EnqueueCopyBuffer(__functionAddress, command_queue, src_buffer, dst_buffer, src_offset, dst_offset, size, num_events_in_wait_list, event_wait_list, event);
     }
 
     /** {@code cl_int clEnqueueCopyBuffer(cl_command_queue command_queue, cl_mem src_buffer, cl_mem dst_buffer, size_t src_offset, size_t dst_offset, size_t size, cl_uint num_events_in_wait_list, cl_event const * event_wait_list, cl_event * event)} */
-    @NativeType("cl_int")
-    public static int clEnqueueCopyBuffer(@NativeType("cl_command_queue") long command_queue, @NativeType("cl_mem") long src_buffer, @NativeType("cl_mem") long dst_buffer, @NativeType("size_t") long src_offset, @NativeType("size_t") long dst_offset, @NativeType("size_t") long size, @NativeType("cl_event const *") @Nullable PointerBuffer event_wait_list, @NativeType("cl_event *") @Nullable PointerBuffer event) {
+    public static @NativeType("cl_int") int clEnqueueCopyBuffer(@NativeType("cl_command_queue") long command_queue, @NativeType("cl_mem") long src_buffer, @NativeType("cl_mem") long dst_buffer, @NativeType("size_t") long src_offset, @NativeType("size_t") long dst_offset, @NativeType("size_t") long size, @Nullable @NativeType("cl_event const *") PointerBuffer event_wait_list, @Nullable @NativeType("cl_event *") PointerBuffer event) {
         if (CHECKS) {
             checkSafe(event, 1);
         }
@@ -853,22 +843,17 @@ public class CL10 {
 
     /** {@code void * clEnqueueMapBuffer(cl_command_queue command_queue, cl_mem buffer, cl_bool blocking_map, cl_map_flags map_flags, size_t offset, size_t size, cl_uint num_events_in_wait_list, cl_event const * event_wait_list, cl_event * event, cl_int * errcode_ret)} */
     public static long nclEnqueueMapBuffer(long command_queue, long buffer, int blocking_map, long map_flags, long offset, long size, int num_events_in_wait_list, long event_wait_list, long event, long errcode_ret) {
-        long __functionAddress = CL.getICD().clEnqueueMapBuffer;
-        if (CHECKS) {
-            check(command_queue);
-            check(buffer);
-        }
-        return callPPJPPPPPP(command_queue, buffer, blocking_map, map_flags, offset, size, num_events_in_wait_list, event_wait_list, event, errcode_ret, __functionAddress);
+        var __functionAddress = CL.getICD().clEnqueueMapBuffer;
+        return $.EnqueueMapBuffer(__functionAddress, command_queue, buffer, blocking_map != 0, map_flags, offset, size, num_events_in_wait_list, event_wait_list, event, errcode_ret);
     }
 
     /** {@code void * clEnqueueMapBuffer(cl_command_queue command_queue, cl_mem buffer, cl_bool blocking_map, cl_map_flags map_flags, size_t offset, size_t size, cl_uint num_events_in_wait_list, cl_event const * event_wait_list, cl_event * event, cl_int * errcode_ret)} */
-    @NativeType("void *")
-    public static @Nullable ByteBuffer clEnqueueMapBuffer(@NativeType("cl_command_queue") long command_queue, @NativeType("cl_mem") long buffer, @NativeType("cl_bool") boolean blocking_map, @NativeType("cl_map_flags") long map_flags, @NativeType("size_t") long offset, @NativeType("size_t") long size, @NativeType("cl_event const *") @Nullable PointerBuffer event_wait_list, @NativeType("cl_event *") @Nullable PointerBuffer event, @NativeType("cl_int *") @Nullable IntBuffer errcode_ret, @Nullable ByteBuffer old_buffer) {
+    public static @Nullable @NativeType("void *") ByteBuffer clEnqueueMapBuffer(@NativeType("cl_command_queue") long command_queue, @NativeType("cl_mem") long buffer, @NativeType("cl_bool") boolean blocking_map, @NativeType("cl_map_flags") long map_flags, @NativeType("size_t") long offset, @NativeType("size_t") long size, @Nullable @NativeType("cl_event const *") PointerBuffer event_wait_list, @Nullable @NativeType("cl_event *") PointerBuffer event, @Nullable @NativeType("cl_int *") IntBuffer errcode_ret, @Nullable ByteBuffer old_buffer) {
         if (CHECKS) {
             checkSafe(event, 1);
             checkSafe(errcode_ret, 1);
         }
-        long __result = nclEnqueueMapBuffer(command_queue, buffer, blocking_map ? 1 : 0, map_flags, offset, size, remainingSafe(event_wait_list), memAddressSafe(event_wait_list), memAddressSafe(event), memAddressSafe(errcode_ret));
+        var __result = nclEnqueueMapBuffer(command_queue, buffer, blocking_map ? 1 : 0, map_flags, offset, size, remainingSafe(event_wait_list), memAddressSafe(event_wait_list), memAddressSafe(event), memAddressSafe(errcode_ret));
         return apiGetMappedBuffer(old_buffer, __result, (int)size);
     }
 
@@ -876,16 +861,12 @@ public class CL10 {
 
     /** {@code cl_mem clCreateImage2D(cl_context context, cl_mem_flags flags, cl_image_format const * image_format, size_t image_width, size_t image_height, size_t image_row_pitch, void * host_ptr, cl_int * errcode_ret)} */
     public static long nclCreateImage2D(long context, long flags, long image_format, long image_width, long image_height, long image_row_pitch, long host_ptr, long errcode_ret) {
-        long __functionAddress = CL.getICD().clCreateImage2D;
-        if (CHECKS) {
-            check(context);
-        }
-        return callPJPPPPPPP(context, flags, image_format, image_width, image_height, image_row_pitch, host_ptr, errcode_ret, __functionAddress);
+        var __functionAddress = CL.getICD().clCreateImage2D;
+        return $.CreateImage2D(__functionAddress, context, flags, image_format, image_width, image_height, image_row_pitch, host_ptr, errcode_ret);
     }
 
     /** {@code cl_mem clCreateImage2D(cl_context context, cl_mem_flags flags, cl_image_format const * image_format, size_t image_width, size_t image_height, size_t image_row_pitch, void * host_ptr, cl_int * errcode_ret)} */
-    @NativeType("cl_mem")
-    public static long clCreateImage2D(@NativeType("cl_context") long context, @NativeType("cl_mem_flags") long flags, @NativeType("cl_image_format const *") CLImageFormat image_format, @NativeType("size_t") long image_width, @NativeType("size_t") long image_height, @NativeType("size_t") long image_row_pitch, @NativeType("void *") @Nullable ByteBuffer host_ptr, @NativeType("cl_int *") @Nullable IntBuffer errcode_ret) {
+    public static @NativeType("cl_mem") long clCreateImage2D(@NativeType("cl_context") long context, @NativeType("cl_mem_flags") long flags, @NativeType("cl_image_format const *") CLImageFormat image_format, @NativeType("size_t") long image_width, @NativeType("size_t") long image_height, @NativeType("size_t") long image_row_pitch, @Nullable @NativeType("void *") ByteBuffer host_ptr, @Nullable @NativeType("cl_int *") IntBuffer errcode_ret) {
         if (CHECKS) {
             checkSafe(errcode_ret, 1);
         }
@@ -893,8 +874,7 @@ public class CL10 {
     }
 
     /** {@code cl_mem clCreateImage2D(cl_context context, cl_mem_flags flags, cl_image_format const * image_format, size_t image_width, size_t image_height, size_t image_row_pitch, void * host_ptr, cl_int * errcode_ret)} */
-    @NativeType("cl_mem")
-    public static long clCreateImage2D(@NativeType("cl_context") long context, @NativeType("cl_mem_flags") long flags, @NativeType("cl_image_format const *") CLImageFormat image_format, @NativeType("size_t") long image_width, @NativeType("size_t") long image_height, @NativeType("size_t") long image_row_pitch, @NativeType("void *") @Nullable ShortBuffer host_ptr, @NativeType("cl_int *") @Nullable IntBuffer errcode_ret) {
+    public static @NativeType("cl_mem") long clCreateImage2D(@NativeType("cl_context") long context, @NativeType("cl_mem_flags") long flags, @NativeType("cl_image_format const *") CLImageFormat image_format, @NativeType("size_t") long image_width, @NativeType("size_t") long image_height, @NativeType("size_t") long image_row_pitch, @Nullable @NativeType("void *") ShortBuffer host_ptr, @Nullable @NativeType("cl_int *") IntBuffer errcode_ret) {
         if (CHECKS) {
             checkSafe(errcode_ret, 1);
         }
@@ -902,8 +882,7 @@ public class CL10 {
     }
 
     /** {@code cl_mem clCreateImage2D(cl_context context, cl_mem_flags flags, cl_image_format const * image_format, size_t image_width, size_t image_height, size_t image_row_pitch, void * host_ptr, cl_int * errcode_ret)} */
-    @NativeType("cl_mem")
-    public static long clCreateImage2D(@NativeType("cl_context") long context, @NativeType("cl_mem_flags") long flags, @NativeType("cl_image_format const *") CLImageFormat image_format, @NativeType("size_t") long image_width, @NativeType("size_t") long image_height, @NativeType("size_t") long image_row_pitch, @NativeType("void *") @Nullable IntBuffer host_ptr, @NativeType("cl_int *") @Nullable IntBuffer errcode_ret) {
+    public static @NativeType("cl_mem") long clCreateImage2D(@NativeType("cl_context") long context, @NativeType("cl_mem_flags") long flags, @NativeType("cl_image_format const *") CLImageFormat image_format, @NativeType("size_t") long image_width, @NativeType("size_t") long image_height, @NativeType("size_t") long image_row_pitch, @Nullable @NativeType("void *") IntBuffer host_ptr, @Nullable @NativeType("cl_int *") IntBuffer errcode_ret) {
         if (CHECKS) {
             checkSafe(errcode_ret, 1);
         }
@@ -911,8 +890,7 @@ public class CL10 {
     }
 
     /** {@code cl_mem clCreateImage2D(cl_context context, cl_mem_flags flags, cl_image_format const * image_format, size_t image_width, size_t image_height, size_t image_row_pitch, void * host_ptr, cl_int * errcode_ret)} */
-    @NativeType("cl_mem")
-    public static long clCreateImage2D(@NativeType("cl_context") long context, @NativeType("cl_mem_flags") long flags, @NativeType("cl_image_format const *") CLImageFormat image_format, @NativeType("size_t") long image_width, @NativeType("size_t") long image_height, @NativeType("size_t") long image_row_pitch, @NativeType("void *") @Nullable FloatBuffer host_ptr, @NativeType("cl_int *") @Nullable IntBuffer errcode_ret) {
+    public static @NativeType("cl_mem") long clCreateImage2D(@NativeType("cl_context") long context, @NativeType("cl_mem_flags") long flags, @NativeType("cl_image_format const *") CLImageFormat image_format, @NativeType("size_t") long image_width, @NativeType("size_t") long image_height, @NativeType("size_t") long image_row_pitch, @Nullable @NativeType("void *") FloatBuffer host_ptr, @Nullable @NativeType("cl_int *") IntBuffer errcode_ret) {
         if (CHECKS) {
             checkSafe(errcode_ret, 1);
         }
@@ -923,16 +901,12 @@ public class CL10 {
 
     /** {@code cl_mem clCreateImage3D(cl_context context, cl_mem_flags flags, cl_image_format const * image_format, size_t image_width, size_t image_height, size_t image_depth, size_t image_row_pitch, size_t image_slice_pitch, void * host_ptr, cl_int * errcode_ret)} */
     public static long nclCreateImage3D(long context, long flags, long image_format, long image_width, long image_height, long image_depth, long image_row_pitch, long image_slice_pitch, long host_ptr, long errcode_ret) {
-        long __functionAddress = CL.getICD().clCreateImage3D;
-        if (CHECKS) {
-            check(context);
-        }
-        return callPJPPPPPPPPP(context, flags, image_format, image_width, image_height, image_depth, image_row_pitch, image_slice_pitch, host_ptr, errcode_ret, __functionAddress);
+        var __functionAddress = CL.getICD().clCreateImage3D;
+        return $.CreateImage3D(__functionAddress, context, flags, image_format, image_width, image_height, image_depth, image_row_pitch, image_slice_pitch, host_ptr, errcode_ret);
     }
 
     /** {@code cl_mem clCreateImage3D(cl_context context, cl_mem_flags flags, cl_image_format const * image_format, size_t image_width, size_t image_height, size_t image_depth, size_t image_row_pitch, size_t image_slice_pitch, void * host_ptr, cl_int * errcode_ret)} */
-    @NativeType("cl_mem")
-    public static long clCreateImage3D(@NativeType("cl_context") long context, @NativeType("cl_mem_flags") long flags, @NativeType("cl_image_format const *") CLImageFormat image_format, @NativeType("size_t") long image_width, @NativeType("size_t") long image_height, @NativeType("size_t") long image_depth, @NativeType("size_t") long image_row_pitch, @NativeType("size_t") long image_slice_pitch, @NativeType("void *") @Nullable ByteBuffer host_ptr, @NativeType("cl_int *") @Nullable IntBuffer errcode_ret) {
+    public static @NativeType("cl_mem") long clCreateImage3D(@NativeType("cl_context") long context, @NativeType("cl_mem_flags") long flags, @NativeType("cl_image_format const *") CLImageFormat image_format, @NativeType("size_t") long image_width, @NativeType("size_t") long image_height, @NativeType("size_t") long image_depth, @NativeType("size_t") long image_row_pitch, @NativeType("size_t") long image_slice_pitch, @Nullable @NativeType("void *") ByteBuffer host_ptr, @Nullable @NativeType("cl_int *") IntBuffer errcode_ret) {
         if (CHECKS) {
             checkSafe(errcode_ret, 1);
         }
@@ -940,8 +914,7 @@ public class CL10 {
     }
 
     /** {@code cl_mem clCreateImage3D(cl_context context, cl_mem_flags flags, cl_image_format const * image_format, size_t image_width, size_t image_height, size_t image_depth, size_t image_row_pitch, size_t image_slice_pitch, void * host_ptr, cl_int * errcode_ret)} */
-    @NativeType("cl_mem")
-    public static long clCreateImage3D(@NativeType("cl_context") long context, @NativeType("cl_mem_flags") long flags, @NativeType("cl_image_format const *") CLImageFormat image_format, @NativeType("size_t") long image_width, @NativeType("size_t") long image_height, @NativeType("size_t") long image_depth, @NativeType("size_t") long image_row_pitch, @NativeType("size_t") long image_slice_pitch, @NativeType("void *") @Nullable ShortBuffer host_ptr, @NativeType("cl_int *") @Nullable IntBuffer errcode_ret) {
+    public static @NativeType("cl_mem") long clCreateImage3D(@NativeType("cl_context") long context, @NativeType("cl_mem_flags") long flags, @NativeType("cl_image_format const *") CLImageFormat image_format, @NativeType("size_t") long image_width, @NativeType("size_t") long image_height, @NativeType("size_t") long image_depth, @NativeType("size_t") long image_row_pitch, @NativeType("size_t") long image_slice_pitch, @Nullable @NativeType("void *") ShortBuffer host_ptr, @Nullable @NativeType("cl_int *") IntBuffer errcode_ret) {
         if (CHECKS) {
             checkSafe(errcode_ret, 1);
         }
@@ -949,8 +922,7 @@ public class CL10 {
     }
 
     /** {@code cl_mem clCreateImage3D(cl_context context, cl_mem_flags flags, cl_image_format const * image_format, size_t image_width, size_t image_height, size_t image_depth, size_t image_row_pitch, size_t image_slice_pitch, void * host_ptr, cl_int * errcode_ret)} */
-    @NativeType("cl_mem")
-    public static long clCreateImage3D(@NativeType("cl_context") long context, @NativeType("cl_mem_flags") long flags, @NativeType("cl_image_format const *") CLImageFormat image_format, @NativeType("size_t") long image_width, @NativeType("size_t") long image_height, @NativeType("size_t") long image_depth, @NativeType("size_t") long image_row_pitch, @NativeType("size_t") long image_slice_pitch, @NativeType("void *") @Nullable IntBuffer host_ptr, @NativeType("cl_int *") @Nullable IntBuffer errcode_ret) {
+    public static @NativeType("cl_mem") long clCreateImage3D(@NativeType("cl_context") long context, @NativeType("cl_mem_flags") long flags, @NativeType("cl_image_format const *") CLImageFormat image_format, @NativeType("size_t") long image_width, @NativeType("size_t") long image_height, @NativeType("size_t") long image_depth, @NativeType("size_t") long image_row_pitch, @NativeType("size_t") long image_slice_pitch, @Nullable @NativeType("void *") IntBuffer host_ptr, @Nullable @NativeType("cl_int *") IntBuffer errcode_ret) {
         if (CHECKS) {
             checkSafe(errcode_ret, 1);
         }
@@ -958,8 +930,7 @@ public class CL10 {
     }
 
     /** {@code cl_mem clCreateImage3D(cl_context context, cl_mem_flags flags, cl_image_format const * image_format, size_t image_width, size_t image_height, size_t image_depth, size_t image_row_pitch, size_t image_slice_pitch, void * host_ptr, cl_int * errcode_ret)} */
-    @NativeType("cl_mem")
-    public static long clCreateImage3D(@NativeType("cl_context") long context, @NativeType("cl_mem_flags") long flags, @NativeType("cl_image_format const *") CLImageFormat image_format, @NativeType("size_t") long image_width, @NativeType("size_t") long image_height, @NativeType("size_t") long image_depth, @NativeType("size_t") long image_row_pitch, @NativeType("size_t") long image_slice_pitch, @NativeType("void *") @Nullable FloatBuffer host_ptr, @NativeType("cl_int *") @Nullable IntBuffer errcode_ret) {
+    public static @NativeType("cl_mem") long clCreateImage3D(@NativeType("cl_context") long context, @NativeType("cl_mem_flags") long flags, @NativeType("cl_image_format const *") CLImageFormat image_format, @NativeType("size_t") long image_width, @NativeType("size_t") long image_height, @NativeType("size_t") long image_depth, @NativeType("size_t") long image_row_pitch, @NativeType("size_t") long image_slice_pitch, @Nullable @NativeType("void *") FloatBuffer host_ptr, @Nullable @NativeType("cl_int *") IntBuffer errcode_ret) {
         if (CHECKS) {
             checkSafe(errcode_ret, 1);
         }
@@ -970,16 +941,12 @@ public class CL10 {
 
     /** {@code cl_int clGetSupportedImageFormats(cl_context context, cl_mem_flags flags, cl_mem_object_type image_type, cl_uint num_entries, cl_image_format * image_formats, cl_uint * num_image_formats)} */
     public static int nclGetSupportedImageFormats(long context, long flags, int image_type, int num_entries, long image_formats, long num_image_formats) {
-        long __functionAddress = CL.getICD().clGetSupportedImageFormats;
-        if (CHECKS) {
-            check(context);
-        }
-        return callPJPPI(context, flags, image_type, num_entries, image_formats, num_image_formats, __functionAddress);
+        var __functionAddress = CL.getICD().clGetSupportedImageFormats;
+        return $.GetSupportedImageFormats(__functionAddress, context, flags, image_type, num_entries, image_formats, num_image_formats);
     }
 
     /** {@code cl_int clGetSupportedImageFormats(cl_context context, cl_mem_flags flags, cl_mem_object_type image_type, cl_uint num_entries, cl_image_format * image_formats, cl_uint * num_image_formats)} */
-    @NativeType("cl_int")
-    public static int clGetSupportedImageFormats(@NativeType("cl_context") long context, @NativeType("cl_mem_flags") long flags, @NativeType("cl_mem_object_type") int image_type, @NativeType("cl_image_format *") CLImageFormat.@Nullable Buffer image_formats, @NativeType("cl_uint *") @Nullable IntBuffer num_image_formats) {
+    public static @NativeType("cl_int") int clGetSupportedImageFormats(@NativeType("cl_context") long context, @NativeType("cl_mem_flags") long flags, @NativeType("cl_mem_object_type") int image_type, @NativeType("cl_image_format *") CLImageFormat.@Nullable Buffer image_formats, @Nullable @NativeType("cl_uint *") IntBuffer num_image_formats) {
         if (CHECKS) {
             checkSafe(num_image_formats, 1);
         }
@@ -990,17 +957,12 @@ public class CL10 {
 
     /** {@code cl_int clEnqueueReadImage(cl_command_queue command_queue, cl_mem image, cl_bool blocking_read, size_t const * origin, size_t const * region, size_t row_pitch, size_t slice_pitch, void * ptr, cl_uint num_events_in_wait_list, cl_event const * event_wait_list, cl_event * event)} */
     public static int nclEnqueueReadImage(long command_queue, long image, int blocking_read, long origin, long region, long row_pitch, long slice_pitch, long ptr, int num_events_in_wait_list, long event_wait_list, long event) {
-        long __functionAddress = CL.getICD().clEnqueueReadImage;
-        if (CHECKS) {
-            check(command_queue);
-            check(image);
-        }
-        return callPPPPPPPPPI(command_queue, image, blocking_read, origin, region, row_pitch, slice_pitch, ptr, num_events_in_wait_list, event_wait_list, event, __functionAddress);
+        var __functionAddress = CL.getICD().clEnqueueReadImage;
+        return $.EnqueueReadImage(__functionAddress, command_queue, image, blocking_read != 0, origin, region, row_pitch, slice_pitch, ptr, num_events_in_wait_list, event_wait_list, event);
     }
 
     /** {@code cl_int clEnqueueReadImage(cl_command_queue command_queue, cl_mem image, cl_bool blocking_read, size_t const * origin, size_t const * region, size_t row_pitch, size_t slice_pitch, void * ptr, cl_uint num_events_in_wait_list, cl_event const * event_wait_list, cl_event * event)} */
-    @NativeType("cl_int")
-    public static int clEnqueueReadImage(@NativeType("cl_command_queue") long command_queue, @NativeType("cl_mem") long image, @NativeType("cl_bool") boolean blocking_read, @NativeType("size_t const *") PointerBuffer origin, @NativeType("size_t const *") PointerBuffer region, @NativeType("size_t") long row_pitch, @NativeType("size_t") long slice_pitch, @NativeType("void *") ByteBuffer ptr, @NativeType("cl_event const *") @Nullable PointerBuffer event_wait_list, @NativeType("cl_event *") @Nullable PointerBuffer event) {
+    public static @NativeType("cl_int") int clEnqueueReadImage(@NativeType("cl_command_queue") long command_queue, @NativeType("cl_mem") long image, @NativeType("cl_bool") boolean blocking_read, @NativeType("size_t const *") PointerBuffer origin, @NativeType("size_t const *") PointerBuffer region, @NativeType("size_t") long row_pitch, @NativeType("size_t") long slice_pitch, @NativeType("void *") ByteBuffer ptr, @Nullable @NativeType("cl_event const *") PointerBuffer event_wait_list, @Nullable @NativeType("cl_event *") PointerBuffer event) {
         if (CHECKS) {
             check(origin, 3);
             check(region, 3);
@@ -1010,8 +972,7 @@ public class CL10 {
     }
 
     /** {@code cl_int clEnqueueReadImage(cl_command_queue command_queue, cl_mem image, cl_bool blocking_read, size_t const * origin, size_t const * region, size_t row_pitch, size_t slice_pitch, void * ptr, cl_uint num_events_in_wait_list, cl_event const * event_wait_list, cl_event * event)} */
-    @NativeType("cl_int")
-    public static int clEnqueueReadImage(@NativeType("cl_command_queue") long command_queue, @NativeType("cl_mem") long image, @NativeType("cl_bool") boolean blocking_read, @NativeType("size_t const *") PointerBuffer origin, @NativeType("size_t const *") PointerBuffer region, @NativeType("size_t") long row_pitch, @NativeType("size_t") long slice_pitch, @NativeType("void *") ShortBuffer ptr, @NativeType("cl_event const *") @Nullable PointerBuffer event_wait_list, @NativeType("cl_event *") @Nullable PointerBuffer event) {
+    public static @NativeType("cl_int") int clEnqueueReadImage(@NativeType("cl_command_queue") long command_queue, @NativeType("cl_mem") long image, @NativeType("cl_bool") boolean blocking_read, @NativeType("size_t const *") PointerBuffer origin, @NativeType("size_t const *") PointerBuffer region, @NativeType("size_t") long row_pitch, @NativeType("size_t") long slice_pitch, @NativeType("void *") ShortBuffer ptr, @Nullable @NativeType("cl_event const *") PointerBuffer event_wait_list, @Nullable @NativeType("cl_event *") PointerBuffer event) {
         if (CHECKS) {
             check(origin, 3);
             check(region, 3);
@@ -1021,8 +982,7 @@ public class CL10 {
     }
 
     /** {@code cl_int clEnqueueReadImage(cl_command_queue command_queue, cl_mem image, cl_bool blocking_read, size_t const * origin, size_t const * region, size_t row_pitch, size_t slice_pitch, void * ptr, cl_uint num_events_in_wait_list, cl_event const * event_wait_list, cl_event * event)} */
-    @NativeType("cl_int")
-    public static int clEnqueueReadImage(@NativeType("cl_command_queue") long command_queue, @NativeType("cl_mem") long image, @NativeType("cl_bool") boolean blocking_read, @NativeType("size_t const *") PointerBuffer origin, @NativeType("size_t const *") PointerBuffer region, @NativeType("size_t") long row_pitch, @NativeType("size_t") long slice_pitch, @NativeType("void *") IntBuffer ptr, @NativeType("cl_event const *") @Nullable PointerBuffer event_wait_list, @NativeType("cl_event *") @Nullable PointerBuffer event) {
+    public static @NativeType("cl_int") int clEnqueueReadImage(@NativeType("cl_command_queue") long command_queue, @NativeType("cl_mem") long image, @NativeType("cl_bool") boolean blocking_read, @NativeType("size_t const *") PointerBuffer origin, @NativeType("size_t const *") PointerBuffer region, @NativeType("size_t") long row_pitch, @NativeType("size_t") long slice_pitch, @NativeType("void *") IntBuffer ptr, @Nullable @NativeType("cl_event const *") PointerBuffer event_wait_list, @Nullable @NativeType("cl_event *") PointerBuffer event) {
         if (CHECKS) {
             check(origin, 3);
             check(region, 3);
@@ -1032,8 +992,7 @@ public class CL10 {
     }
 
     /** {@code cl_int clEnqueueReadImage(cl_command_queue command_queue, cl_mem image, cl_bool blocking_read, size_t const * origin, size_t const * region, size_t row_pitch, size_t slice_pitch, void * ptr, cl_uint num_events_in_wait_list, cl_event const * event_wait_list, cl_event * event)} */
-    @NativeType("cl_int")
-    public static int clEnqueueReadImage(@NativeType("cl_command_queue") long command_queue, @NativeType("cl_mem") long image, @NativeType("cl_bool") boolean blocking_read, @NativeType("size_t const *") PointerBuffer origin, @NativeType("size_t const *") PointerBuffer region, @NativeType("size_t") long row_pitch, @NativeType("size_t") long slice_pitch, @NativeType("void *") FloatBuffer ptr, @NativeType("cl_event const *") @Nullable PointerBuffer event_wait_list, @NativeType("cl_event *") @Nullable PointerBuffer event) {
+    public static @NativeType("cl_int") int clEnqueueReadImage(@NativeType("cl_command_queue") long command_queue, @NativeType("cl_mem") long image, @NativeType("cl_bool") boolean blocking_read, @NativeType("size_t const *") PointerBuffer origin, @NativeType("size_t const *") PointerBuffer region, @NativeType("size_t") long row_pitch, @NativeType("size_t") long slice_pitch, @NativeType("void *") FloatBuffer ptr, @Nullable @NativeType("cl_event const *") PointerBuffer event_wait_list, @Nullable @NativeType("cl_event *") PointerBuffer event) {
         if (CHECKS) {
             check(origin, 3);
             check(region, 3);
@@ -1043,8 +1002,7 @@ public class CL10 {
     }
 
     /** {@code cl_int clEnqueueReadImage(cl_command_queue command_queue, cl_mem image, cl_bool blocking_read, size_t const * origin, size_t const * region, size_t row_pitch, size_t slice_pitch, void * ptr, cl_uint num_events_in_wait_list, cl_event const * event_wait_list, cl_event * event)} */
-    @NativeType("cl_int")
-    public static int clEnqueueReadImage(@NativeType("cl_command_queue") long command_queue, @NativeType("cl_mem") long image, @NativeType("cl_bool") boolean blocking_read, @NativeType("size_t const *") PointerBuffer origin, @NativeType("size_t const *") PointerBuffer region, @NativeType("size_t") long row_pitch, @NativeType("size_t") long slice_pitch, @NativeType("void *") DoubleBuffer ptr, @NativeType("cl_event const *") @Nullable PointerBuffer event_wait_list, @NativeType("cl_event *") @Nullable PointerBuffer event) {
+    public static @NativeType("cl_int") int clEnqueueReadImage(@NativeType("cl_command_queue") long command_queue, @NativeType("cl_mem") long image, @NativeType("cl_bool") boolean blocking_read, @NativeType("size_t const *") PointerBuffer origin, @NativeType("size_t const *") PointerBuffer region, @NativeType("size_t") long row_pitch, @NativeType("size_t") long slice_pitch, @NativeType("void *") DoubleBuffer ptr, @Nullable @NativeType("cl_event const *") PointerBuffer event_wait_list, @Nullable @NativeType("cl_event *") PointerBuffer event) {
         if (CHECKS) {
             check(origin, 3);
             check(region, 3);
@@ -1057,17 +1015,12 @@ public class CL10 {
 
     /** {@code cl_int clEnqueueWriteImage(cl_command_queue command_queue, cl_mem image, cl_bool blocking_write, size_t const * origin, size_t const * region, size_t input_row_pitch, size_t input_slice_pitch, void const * ptr, cl_uint num_events_in_wait_list, cl_event const * event_wait_list, cl_event * event)} */
     public static int nclEnqueueWriteImage(long command_queue, long image, int blocking_write, long origin, long region, long input_row_pitch, long input_slice_pitch, long ptr, int num_events_in_wait_list, long event_wait_list, long event) {
-        long __functionAddress = CL.getICD().clEnqueueWriteImage;
-        if (CHECKS) {
-            check(command_queue);
-            check(image);
-        }
-        return callPPPPPPPPPI(command_queue, image, blocking_write, origin, region, input_row_pitch, input_slice_pitch, ptr, num_events_in_wait_list, event_wait_list, event, __functionAddress);
+        var __functionAddress = CL.getICD().clEnqueueWriteImage;
+        return $.EnqueueWriteImage(__functionAddress, command_queue, image, blocking_write != 0, origin, region, input_row_pitch, input_slice_pitch, ptr, num_events_in_wait_list, event_wait_list, event);
     }
 
     /** {@code cl_int clEnqueueWriteImage(cl_command_queue command_queue, cl_mem image, cl_bool blocking_write, size_t const * origin, size_t const * region, size_t input_row_pitch, size_t input_slice_pitch, void const * ptr, cl_uint num_events_in_wait_list, cl_event const * event_wait_list, cl_event * event)} */
-    @NativeType("cl_int")
-    public static int clEnqueueWriteImage(@NativeType("cl_command_queue") long command_queue, @NativeType("cl_mem") long image, @NativeType("cl_bool") boolean blocking_write, @NativeType("size_t const *") PointerBuffer origin, @NativeType("size_t const *") PointerBuffer region, @NativeType("size_t") long input_row_pitch, @NativeType("size_t") long input_slice_pitch, @NativeType("void const *") ByteBuffer ptr, @NativeType("cl_event const *") @Nullable PointerBuffer event_wait_list, @NativeType("cl_event *") @Nullable PointerBuffer event) {
+    public static @NativeType("cl_int") int clEnqueueWriteImage(@NativeType("cl_command_queue") long command_queue, @NativeType("cl_mem") long image, @NativeType("cl_bool") boolean blocking_write, @NativeType("size_t const *") PointerBuffer origin, @NativeType("size_t const *") PointerBuffer region, @NativeType("size_t") long input_row_pitch, @NativeType("size_t") long input_slice_pitch, @NativeType("void const *") ByteBuffer ptr, @Nullable @NativeType("cl_event const *") PointerBuffer event_wait_list, @Nullable @NativeType("cl_event *") PointerBuffer event) {
         if (CHECKS) {
             check(origin, 3);
             check(region, 3);
@@ -1077,8 +1030,7 @@ public class CL10 {
     }
 
     /** {@code cl_int clEnqueueWriteImage(cl_command_queue command_queue, cl_mem image, cl_bool blocking_write, size_t const * origin, size_t const * region, size_t input_row_pitch, size_t input_slice_pitch, void const * ptr, cl_uint num_events_in_wait_list, cl_event const * event_wait_list, cl_event * event)} */
-    @NativeType("cl_int")
-    public static int clEnqueueWriteImage(@NativeType("cl_command_queue") long command_queue, @NativeType("cl_mem") long image, @NativeType("cl_bool") boolean blocking_write, @NativeType("size_t const *") PointerBuffer origin, @NativeType("size_t const *") PointerBuffer region, @NativeType("size_t") long input_row_pitch, @NativeType("size_t") long input_slice_pitch, @NativeType("void const *") ShortBuffer ptr, @NativeType("cl_event const *") @Nullable PointerBuffer event_wait_list, @NativeType("cl_event *") @Nullable PointerBuffer event) {
+    public static @NativeType("cl_int") int clEnqueueWriteImage(@NativeType("cl_command_queue") long command_queue, @NativeType("cl_mem") long image, @NativeType("cl_bool") boolean blocking_write, @NativeType("size_t const *") PointerBuffer origin, @NativeType("size_t const *") PointerBuffer region, @NativeType("size_t") long input_row_pitch, @NativeType("size_t") long input_slice_pitch, @NativeType("void const *") ShortBuffer ptr, @Nullable @NativeType("cl_event const *") PointerBuffer event_wait_list, @Nullable @NativeType("cl_event *") PointerBuffer event) {
         if (CHECKS) {
             check(origin, 3);
             check(region, 3);
@@ -1088,8 +1040,7 @@ public class CL10 {
     }
 
     /** {@code cl_int clEnqueueWriteImage(cl_command_queue command_queue, cl_mem image, cl_bool blocking_write, size_t const * origin, size_t const * region, size_t input_row_pitch, size_t input_slice_pitch, void const * ptr, cl_uint num_events_in_wait_list, cl_event const * event_wait_list, cl_event * event)} */
-    @NativeType("cl_int")
-    public static int clEnqueueWriteImage(@NativeType("cl_command_queue") long command_queue, @NativeType("cl_mem") long image, @NativeType("cl_bool") boolean blocking_write, @NativeType("size_t const *") PointerBuffer origin, @NativeType("size_t const *") PointerBuffer region, @NativeType("size_t") long input_row_pitch, @NativeType("size_t") long input_slice_pitch, @NativeType("void const *") IntBuffer ptr, @NativeType("cl_event const *") @Nullable PointerBuffer event_wait_list, @NativeType("cl_event *") @Nullable PointerBuffer event) {
+    public static @NativeType("cl_int") int clEnqueueWriteImage(@NativeType("cl_command_queue") long command_queue, @NativeType("cl_mem") long image, @NativeType("cl_bool") boolean blocking_write, @NativeType("size_t const *") PointerBuffer origin, @NativeType("size_t const *") PointerBuffer region, @NativeType("size_t") long input_row_pitch, @NativeType("size_t") long input_slice_pitch, @NativeType("void const *") IntBuffer ptr, @Nullable @NativeType("cl_event const *") PointerBuffer event_wait_list, @Nullable @NativeType("cl_event *") PointerBuffer event) {
         if (CHECKS) {
             check(origin, 3);
             check(region, 3);
@@ -1099,8 +1050,7 @@ public class CL10 {
     }
 
     /** {@code cl_int clEnqueueWriteImage(cl_command_queue command_queue, cl_mem image, cl_bool blocking_write, size_t const * origin, size_t const * region, size_t input_row_pitch, size_t input_slice_pitch, void const * ptr, cl_uint num_events_in_wait_list, cl_event const * event_wait_list, cl_event * event)} */
-    @NativeType("cl_int")
-    public static int clEnqueueWriteImage(@NativeType("cl_command_queue") long command_queue, @NativeType("cl_mem") long image, @NativeType("cl_bool") boolean blocking_write, @NativeType("size_t const *") PointerBuffer origin, @NativeType("size_t const *") PointerBuffer region, @NativeType("size_t") long input_row_pitch, @NativeType("size_t") long input_slice_pitch, @NativeType("void const *") FloatBuffer ptr, @NativeType("cl_event const *") @Nullable PointerBuffer event_wait_list, @NativeType("cl_event *") @Nullable PointerBuffer event) {
+    public static @NativeType("cl_int") int clEnqueueWriteImage(@NativeType("cl_command_queue") long command_queue, @NativeType("cl_mem") long image, @NativeType("cl_bool") boolean blocking_write, @NativeType("size_t const *") PointerBuffer origin, @NativeType("size_t const *") PointerBuffer region, @NativeType("size_t") long input_row_pitch, @NativeType("size_t") long input_slice_pitch, @NativeType("void const *") FloatBuffer ptr, @Nullable @NativeType("cl_event const *") PointerBuffer event_wait_list, @Nullable @NativeType("cl_event *") PointerBuffer event) {
         if (CHECKS) {
             check(origin, 3);
             check(region, 3);
@@ -1110,8 +1060,7 @@ public class CL10 {
     }
 
     /** {@code cl_int clEnqueueWriteImage(cl_command_queue command_queue, cl_mem image, cl_bool blocking_write, size_t const * origin, size_t const * region, size_t input_row_pitch, size_t input_slice_pitch, void const * ptr, cl_uint num_events_in_wait_list, cl_event const * event_wait_list, cl_event * event)} */
-    @NativeType("cl_int")
-    public static int clEnqueueWriteImage(@NativeType("cl_command_queue") long command_queue, @NativeType("cl_mem") long image, @NativeType("cl_bool") boolean blocking_write, @NativeType("size_t const *") PointerBuffer origin, @NativeType("size_t const *") PointerBuffer region, @NativeType("size_t") long input_row_pitch, @NativeType("size_t") long input_slice_pitch, @NativeType("void const *") DoubleBuffer ptr, @NativeType("cl_event const *") @Nullable PointerBuffer event_wait_list, @NativeType("cl_event *") @Nullable PointerBuffer event) {
+    public static @NativeType("cl_int") int clEnqueueWriteImage(@NativeType("cl_command_queue") long command_queue, @NativeType("cl_mem") long image, @NativeType("cl_bool") boolean blocking_write, @NativeType("size_t const *") PointerBuffer origin, @NativeType("size_t const *") PointerBuffer region, @NativeType("size_t") long input_row_pitch, @NativeType("size_t") long input_slice_pitch, @NativeType("void const *") DoubleBuffer ptr, @Nullable @NativeType("cl_event const *") PointerBuffer event_wait_list, @Nullable @NativeType("cl_event *") PointerBuffer event) {
         if (CHECKS) {
             check(origin, 3);
             check(region, 3);
@@ -1124,18 +1073,12 @@ public class CL10 {
 
     /** {@code cl_int clEnqueueCopyImage(cl_command_queue command_queue, cl_mem src_image, cl_mem dst_image, size_t const * src_origin, size_t const * dst_origin, size_t const * region, cl_uint num_events_in_wait_list, cl_event const * event_wait_list, cl_event * event)} */
     public static int nclEnqueueCopyImage(long command_queue, long src_image, long dst_image, long src_origin, long dst_origin, long region, int num_events_in_wait_list, long event_wait_list, long event) {
-        long __functionAddress = CL.getICD().clEnqueueCopyImage;
-        if (CHECKS) {
-            check(command_queue);
-            check(src_image);
-            check(dst_image);
-        }
-        return callPPPPPPPPI(command_queue, src_image, dst_image, src_origin, dst_origin, region, num_events_in_wait_list, event_wait_list, event, __functionAddress);
+        var __functionAddress = CL.getICD().clEnqueueCopyImage;
+        return $.EnqueueCopyImage(__functionAddress, command_queue, src_image, dst_image, src_origin, dst_origin, region, num_events_in_wait_list, event_wait_list, event);
     }
 
     /** {@code cl_int clEnqueueCopyImage(cl_command_queue command_queue, cl_mem src_image, cl_mem dst_image, size_t const * src_origin, size_t const * dst_origin, size_t const * region, cl_uint num_events_in_wait_list, cl_event const * event_wait_list, cl_event * event)} */
-    @NativeType("cl_int")
-    public static int clEnqueueCopyImage(@NativeType("cl_command_queue") long command_queue, @NativeType("cl_mem") long src_image, @NativeType("cl_mem") long dst_image, @NativeType("size_t const *") PointerBuffer src_origin, @NativeType("size_t const *") PointerBuffer dst_origin, @NativeType("size_t const *") PointerBuffer region, @NativeType("cl_event const *") @Nullable PointerBuffer event_wait_list, @NativeType("cl_event *") @Nullable PointerBuffer event) {
+    public static @NativeType("cl_int") int clEnqueueCopyImage(@NativeType("cl_command_queue") long command_queue, @NativeType("cl_mem") long src_image, @NativeType("cl_mem") long dst_image, @NativeType("size_t const *") PointerBuffer src_origin, @NativeType("size_t const *") PointerBuffer dst_origin, @NativeType("size_t const *") PointerBuffer region, @Nullable @NativeType("cl_event const *") PointerBuffer event_wait_list, @Nullable @NativeType("cl_event *") PointerBuffer event) {
         if (CHECKS) {
             check(src_origin, 3);
             check(dst_origin, 3);
@@ -1149,18 +1092,12 @@ public class CL10 {
 
     /** {@code cl_int clEnqueueCopyImageToBuffer(cl_command_queue command_queue, cl_mem src_image, cl_mem dst_buffer, size_t const * src_origin, size_t const * region, size_t dst_offset, cl_uint num_events_in_wait_list, cl_event const * event_wait_list, cl_event * event)} */
     public static int nclEnqueueCopyImageToBuffer(long command_queue, long src_image, long dst_buffer, long src_origin, long region, long dst_offset, int num_events_in_wait_list, long event_wait_list, long event) {
-        long __functionAddress = CL.getICD().clEnqueueCopyImageToBuffer;
-        if (CHECKS) {
-            check(command_queue);
-            check(src_image);
-            check(dst_buffer);
-        }
-        return callPPPPPPPPI(command_queue, src_image, dst_buffer, src_origin, region, dst_offset, num_events_in_wait_list, event_wait_list, event, __functionAddress);
+        var __functionAddress = CL.getICD().clEnqueueCopyImageToBuffer;
+        return $.EnqueueCopyImageToBuffer(__functionAddress, command_queue, src_image, dst_buffer, src_origin, region, dst_offset, num_events_in_wait_list, event_wait_list, event);
     }
 
     /** {@code cl_int clEnqueueCopyImageToBuffer(cl_command_queue command_queue, cl_mem src_image, cl_mem dst_buffer, size_t const * src_origin, size_t const * region, size_t dst_offset, cl_uint num_events_in_wait_list, cl_event const * event_wait_list, cl_event * event)} */
-    @NativeType("cl_int")
-    public static int clEnqueueCopyImageToBuffer(@NativeType("cl_command_queue") long command_queue, @NativeType("cl_mem") long src_image, @NativeType("cl_mem") long dst_buffer, @NativeType("size_t const *") PointerBuffer src_origin, @NativeType("size_t const *") PointerBuffer region, @NativeType("size_t") long dst_offset, @NativeType("cl_event const *") @Nullable PointerBuffer event_wait_list, @NativeType("cl_event *") @Nullable PointerBuffer event) {
+    public static @NativeType("cl_int") int clEnqueueCopyImageToBuffer(@NativeType("cl_command_queue") long command_queue, @NativeType("cl_mem") long src_image, @NativeType("cl_mem") long dst_buffer, @NativeType("size_t const *") PointerBuffer src_origin, @NativeType("size_t const *") PointerBuffer region, @NativeType("size_t") long dst_offset, @Nullable @NativeType("cl_event const *") PointerBuffer event_wait_list, @Nullable @NativeType("cl_event *") PointerBuffer event) {
         if (CHECKS) {
             check(src_origin, 3);
             check(region, 3);
@@ -1173,18 +1110,12 @@ public class CL10 {
 
     /** {@code cl_int clEnqueueCopyBufferToImage(cl_command_queue command_queue, cl_mem src_buffer, cl_mem dst_image, size_t src_offset, size_t const * dst_origin, size_t const * region, cl_uint num_events_in_wait_list, cl_event const * event_wait_list, cl_event * event)} */
     public static int nclEnqueueCopyBufferToImage(long command_queue, long src_buffer, long dst_image, long src_offset, long dst_origin, long region, int num_events_in_wait_list, long event_wait_list, long event) {
-        long __functionAddress = CL.getICD().clEnqueueCopyBufferToImage;
-        if (CHECKS) {
-            check(command_queue);
-            check(src_buffer);
-            check(dst_image);
-        }
-        return callPPPPPPPPI(command_queue, src_buffer, dst_image, src_offset, dst_origin, region, num_events_in_wait_list, event_wait_list, event, __functionAddress);
+        var __functionAddress = CL.getICD().clEnqueueCopyBufferToImage;
+        return $.EnqueueCopyBufferToImage(__functionAddress, command_queue, src_buffer, dst_image, src_offset, dst_origin, region, num_events_in_wait_list, event_wait_list, event);
     }
 
     /** {@code cl_int clEnqueueCopyBufferToImage(cl_command_queue command_queue, cl_mem src_buffer, cl_mem dst_image, size_t src_offset, size_t const * dst_origin, size_t const * region, cl_uint num_events_in_wait_list, cl_event const * event_wait_list, cl_event * event)} */
-    @NativeType("cl_int")
-    public static int clEnqueueCopyBufferToImage(@NativeType("cl_command_queue") long command_queue, @NativeType("cl_mem") long src_buffer, @NativeType("cl_mem") long dst_image, @NativeType("size_t") long src_offset, @NativeType("size_t const *") PointerBuffer dst_origin, @NativeType("size_t const *") PointerBuffer region, @NativeType("cl_event const *") @Nullable PointerBuffer event_wait_list, @NativeType("cl_event *") @Nullable PointerBuffer event) {
+    public static @NativeType("cl_int") int clEnqueueCopyBufferToImage(@NativeType("cl_command_queue") long command_queue, @NativeType("cl_mem") long src_buffer, @NativeType("cl_mem") long dst_image, @NativeType("size_t") long src_offset, @NativeType("size_t const *") PointerBuffer dst_origin, @NativeType("size_t const *") PointerBuffer region, @Nullable @NativeType("cl_event const *") PointerBuffer event_wait_list, @Nullable @NativeType("cl_event *") PointerBuffer event) {
         if (CHECKS) {
             check(dst_origin, 3);
             check(region, 3);
@@ -1197,17 +1128,12 @@ public class CL10 {
 
     /** {@code void * clEnqueueMapImage(cl_command_queue command_queue, cl_mem image, cl_bool blocking_map, cl_map_flags map_flags, size_t const * origin, size_t const * region, size_t * image_row_pitch, size_t * image_slice_pitch, cl_uint num_events_in_wait_list, cl_event const * event_wait_list, cl_event * event, cl_int * errcode_ret)} */
     public static long nclEnqueueMapImage(long command_queue, long image, int blocking_map, long map_flags, long origin, long region, long image_row_pitch, long image_slice_pitch, int num_events_in_wait_list, long event_wait_list, long event, long errcode_ret) {
-        long __functionAddress = CL.getICD().clEnqueueMapImage;
-        if (CHECKS) {
-            check(command_queue);
-            check(image);
-        }
-        return callPPJPPPPPPPP(command_queue, image, blocking_map, map_flags, origin, region, image_row_pitch, image_slice_pitch, num_events_in_wait_list, event_wait_list, event, errcode_ret, __functionAddress);
+        var __functionAddress = CL.getICD().clEnqueueMapImage;
+        return $.EnqueueMapImage(__functionAddress, command_queue, image, blocking_map != 0, map_flags, origin, region, image_row_pitch, image_slice_pitch, num_events_in_wait_list, event_wait_list, event, errcode_ret);
     }
 
     /** {@code void * clEnqueueMapImage(cl_command_queue command_queue, cl_mem image, cl_bool blocking_map, cl_map_flags map_flags, size_t const * origin, size_t const * region, size_t * image_row_pitch, size_t * image_slice_pitch, cl_uint num_events_in_wait_list, cl_event const * event_wait_list, cl_event * event, cl_int * errcode_ret)} */
-    @NativeType("void *")
-    public static @Nullable ByteBuffer clEnqueueMapImage(@NativeType("cl_command_queue") long command_queue, @NativeType("cl_mem") long image, @NativeType("cl_bool") boolean blocking_map, @NativeType("cl_map_flags") long map_flags, @NativeType("size_t const *") PointerBuffer origin, @NativeType("size_t const *") PointerBuffer region, @NativeType("size_t *") PointerBuffer image_row_pitch, @NativeType("size_t *") @Nullable PointerBuffer image_slice_pitch, @NativeType("cl_event const *") @Nullable PointerBuffer event_wait_list, @NativeType("cl_event *") @Nullable PointerBuffer event, @NativeType("cl_int *") @Nullable IntBuffer errcode_ret, @Nullable ByteBuffer old_buffer) {
+    public static @Nullable @NativeType("void *") ByteBuffer clEnqueueMapImage(@NativeType("cl_command_queue") long command_queue, @NativeType("cl_mem") long image, @NativeType("cl_bool") boolean blocking_map, @NativeType("cl_map_flags") long map_flags, @NativeType("size_t const *") PointerBuffer origin, @NativeType("size_t const *") PointerBuffer region, @NativeType("size_t *") PointerBuffer image_row_pitch, @Nullable @NativeType("size_t *") PointerBuffer image_slice_pitch, @Nullable @NativeType("cl_event const *") PointerBuffer event_wait_list, @Nullable @NativeType("cl_event *") PointerBuffer event, @Nullable @NativeType("cl_int *") IntBuffer errcode_ret, @Nullable ByteBuffer old_buffer) {
         if (CHECKS) {
             check(origin, 3);
             check(region, 3);
@@ -1216,14 +1142,13 @@ public class CL10 {
             checkSafe(event, 1);
             checkSafe(errcode_ret, 1);
         }
-        long __result = nclEnqueueMapImage(command_queue, image, blocking_map ? 1 : 0, map_flags, memAddress(origin), memAddress(region), memAddress(image_row_pitch), memAddressSafe(image_slice_pitch), remainingSafe(event_wait_list), memAddressSafe(event_wait_list), memAddressSafe(event), memAddressSafe(errcode_ret));
-        int length = (int)getMemObjectInfoPointer(image, CL_MEM_SIZE);
+        var __result = nclEnqueueMapImage(command_queue, image, blocking_map ? 1 : 0, map_flags, memAddress(origin), memAddress(region), memAddress(image_row_pitch), memAddressSafe(image_slice_pitch), remainingSafe(event_wait_list), memAddressSafe(event_wait_list), memAddressSafe(event), memAddressSafe(errcode_ret));
+        var length = (int)getMemObjectInfoPointer(image, CL_MEM_SIZE);
         return apiGetMappedBuffer(old_buffer, __result, length);
     }
 
     /** {@code void * clEnqueueMapImage(cl_command_queue command_queue, cl_mem image, cl_bool blocking_map, cl_map_flags map_flags, size_t const * origin, size_t const * region, size_t * image_row_pitch, size_t * image_slice_pitch, cl_uint num_events_in_wait_list, cl_event const * event_wait_list, cl_event * event, cl_int * errcode_ret)} */
-    @NativeType("void *")
-    public static @Nullable ByteBuffer clEnqueueMapImage(@NativeType("cl_command_queue") long command_queue, @NativeType("cl_mem") long image, @NativeType("cl_bool") boolean blocking_map, @NativeType("cl_map_flags") long map_flags, @NativeType("size_t const *") PointerBuffer origin, @NativeType("size_t const *") PointerBuffer region, @NativeType("size_t *") PointerBuffer image_row_pitch, @NativeType("size_t *") @Nullable PointerBuffer image_slice_pitch, @NativeType("cl_event const *") @Nullable PointerBuffer event_wait_list, @NativeType("cl_event *") @Nullable PointerBuffer event, @NativeType("cl_int *") @Nullable IntBuffer errcode_ret, long length, @Nullable ByteBuffer old_buffer) {
+    public static @Nullable @NativeType("void *") ByteBuffer clEnqueueMapImage(@NativeType("cl_command_queue") long command_queue, @NativeType("cl_mem") long image, @NativeType("cl_bool") boolean blocking_map, @NativeType("cl_map_flags") long map_flags, @NativeType("size_t const *") PointerBuffer origin, @NativeType("size_t const *") PointerBuffer region, @NativeType("size_t *") PointerBuffer image_row_pitch, @Nullable @NativeType("size_t *") PointerBuffer image_slice_pitch, @Nullable @NativeType("cl_event const *") PointerBuffer event_wait_list, @Nullable @NativeType("cl_event *") PointerBuffer event, @Nullable @NativeType("cl_int *") IntBuffer errcode_ret, long length, @Nullable ByteBuffer old_buffer) {
         if (CHECKS) {
             check(origin, 3);
             check(region, 3);
@@ -1232,7 +1157,7 @@ public class CL10 {
             checkSafe(event, 1);
             checkSafe(errcode_ret, 1);
         }
-        long __result = nclEnqueueMapImage(command_queue, image, blocking_map ? 1 : 0, map_flags, memAddress(origin), memAddress(region), memAddress(image_row_pitch), memAddressSafe(image_slice_pitch), remainingSafe(event_wait_list), memAddressSafe(event_wait_list), memAddressSafe(event), memAddressSafe(errcode_ret));
+        var __result = nclEnqueueMapImage(command_queue, image, blocking_map ? 1 : 0, map_flags, memAddress(origin), memAddress(region), memAddress(image_row_pitch), memAddressSafe(image_slice_pitch), remainingSafe(event_wait_list), memAddressSafe(event_wait_list), memAddressSafe(event), memAddressSafe(errcode_ret));
         return apiGetMappedBuffer(old_buffer, __result, (int)length);
     }
 
@@ -1240,16 +1165,12 @@ public class CL10 {
 
     /** {@code cl_int clGetImageInfo(cl_mem image, cl_image_info param_name, size_t param_value_size, void * param_value, size_t * param_value_size_ret)} */
     public static int nclGetImageInfo(long image, int param_name, long param_value_size, long param_value, long param_value_size_ret) {
-        long __functionAddress = CL.getICD().clGetImageInfo;
-        if (CHECKS) {
-            check(image);
-        }
-        return callPPPPI(image, param_name, param_value_size, param_value, param_value_size_ret, __functionAddress);
+        var __functionAddress = CL.getICD().clGetImageInfo;
+        return $.GetImageInfo(__functionAddress, image, param_name, param_value_size, param_value, param_value_size_ret);
     }
 
     /** {@code cl_int clGetImageInfo(cl_mem image, cl_image_info param_name, size_t param_value_size, void * param_value, size_t * param_value_size_ret)} */
-    @NativeType("cl_int")
-    public static int clGetImageInfo(@NativeType("cl_mem") long image, @NativeType("cl_image_info") int param_name, @NativeType("void *") @Nullable ByteBuffer param_value, @NativeType("size_t *") @Nullable PointerBuffer param_value_size_ret) {
+    public static @NativeType("cl_int") int clGetImageInfo(@NativeType("cl_mem") long image, @NativeType("cl_image_info") int param_name, @Nullable @NativeType("void *") ByteBuffer param_value, @Nullable @NativeType("size_t *") PointerBuffer param_value_size_ret) {
         if (CHECKS) {
             checkSafe(param_value_size_ret, 1);
         }
@@ -1257,8 +1178,7 @@ public class CL10 {
     }
 
     /** {@code cl_int clGetImageInfo(cl_mem image, cl_image_info param_name, size_t param_value_size, void * param_value, size_t * param_value_size_ret)} */
-    @NativeType("cl_int")
-    public static int clGetImageInfo(@NativeType("cl_mem") long image, @NativeType("cl_image_info") int param_name, @NativeType("void *") @Nullable IntBuffer param_value, @NativeType("size_t *") @Nullable PointerBuffer param_value_size_ret) {
+    public static @NativeType("cl_int") int clGetImageInfo(@NativeType("cl_mem") long image, @NativeType("cl_image_info") int param_name, @Nullable @NativeType("void *") IntBuffer param_value, @Nullable @NativeType("size_t *") PointerBuffer param_value_size_ret) {
         if (CHECKS) {
             checkSafe(param_value_size_ret, 1);
         }
@@ -1266,8 +1186,7 @@ public class CL10 {
     }
 
     /** {@code cl_int clGetImageInfo(cl_mem image, cl_image_info param_name, size_t param_value_size, void * param_value, size_t * param_value_size_ret)} */
-    @NativeType("cl_int")
-    public static int clGetImageInfo(@NativeType("cl_mem") long image, @NativeType("cl_image_info") int param_name, @NativeType("void *") @Nullable PointerBuffer param_value, @NativeType("size_t *") @Nullable PointerBuffer param_value_size_ret) {
+    public static @NativeType("cl_int") int clGetImageInfo(@NativeType("cl_mem") long image, @NativeType("cl_image_info") int param_name, @Nullable @NativeType("void *") PointerBuffer param_value, @Nullable @NativeType("size_t *") PointerBuffer param_value_size_ret) {
         if (CHECKS) {
             checkSafe(param_value_size_ret, 1);
         }
@@ -1277,42 +1196,29 @@ public class CL10 {
     // --- [ clRetainMemObject ] ---
 
     /** {@code cl_int clRetainMemObject(cl_mem memobj)} */
-    @NativeType("cl_int")
-    public static int clRetainMemObject(@NativeType("cl_mem") long memobj) {
-        long __functionAddress = CL.getICD().clRetainMemObject;
-        if (CHECKS) {
-            check(memobj);
-        }
-        return callPI(memobj, __functionAddress);
+    public static @NativeType("cl_int") int clRetainMemObject(@NativeType("cl_mem") long memobj) {
+        var __functionAddress = CL.getICD().clRetainMemObject;
+        return $.RetainMemObject(__functionAddress, memobj);
     }
 
     // --- [ clReleaseMemObject ] ---
 
     /** {@code cl_int clReleaseMemObject(cl_mem memobj)} */
-    @NativeType("cl_int")
-    public static int clReleaseMemObject(@NativeType("cl_mem") long memobj) {
-        long __functionAddress = CL.getICD().clReleaseMemObject;
-        if (CHECKS) {
-            check(memobj);
-        }
-        return callPI(memobj, __functionAddress);
+    public static @NativeType("cl_int") int clReleaseMemObject(@NativeType("cl_mem") long memobj) {
+        var __functionAddress = CL.getICD().clReleaseMemObject;
+        return $.ReleaseMemObject(__functionAddress, memobj);
     }
 
     // --- [ clEnqueueUnmapMemObject ] ---
 
     /** {@code cl_int clEnqueueUnmapMemObject(cl_command_queue command_queue, cl_mem memobj, void * mapped_ptr, cl_uint num_events_in_wait_list, cl_event const * event_wait_list, cl_event * event)} */
     public static int nclEnqueueUnmapMemObject(long command_queue, long memobj, long mapped_ptr, int num_events_in_wait_list, long event_wait_list, long event) {
-        long __functionAddress = CL.getICD().clEnqueueUnmapMemObject;
-        if (CHECKS) {
-            check(command_queue);
-            check(memobj);
-        }
-        return callPPPPPI(command_queue, memobj, mapped_ptr, num_events_in_wait_list, event_wait_list, event, __functionAddress);
+        var __functionAddress = CL.getICD().clEnqueueUnmapMemObject;
+        return $.EnqueueUnmapMemObject(__functionAddress, command_queue, memobj, mapped_ptr, num_events_in_wait_list, event_wait_list, event);
     }
 
     /** {@code cl_int clEnqueueUnmapMemObject(cl_command_queue command_queue, cl_mem memobj, void * mapped_ptr, cl_uint num_events_in_wait_list, cl_event const * event_wait_list, cl_event * event)} */
-    @NativeType("cl_int")
-    public static int clEnqueueUnmapMemObject(@NativeType("cl_command_queue") long command_queue, @NativeType("cl_mem") long memobj, @NativeType("void *") ByteBuffer mapped_ptr, @NativeType("cl_event const *") @Nullable PointerBuffer event_wait_list, @NativeType("cl_event *") @Nullable PointerBuffer event) {
+    public static @NativeType("cl_int") int clEnqueueUnmapMemObject(@NativeType("cl_command_queue") long command_queue, @NativeType("cl_mem") long memobj, @NativeType("void *") ByteBuffer mapped_ptr, @Nullable @NativeType("cl_event const *") PointerBuffer event_wait_list, @Nullable @NativeType("cl_event *") PointerBuffer event) {
         if (CHECKS) {
             checkSafe(event, 1);
         }
@@ -1323,16 +1229,12 @@ public class CL10 {
 
     /** {@code cl_int clGetMemObjectInfo(cl_mem memobj, cl_mem_info param_name, size_t param_value_size, void * param_value, size_t * param_value_size_ret)} */
     public static int nclGetMemObjectInfo(long memobj, int param_name, long param_value_size, long param_value, long param_value_size_ret) {
-        long __functionAddress = CL.getICD().clGetMemObjectInfo;
-        if (CHECKS) {
-            check(memobj);
-        }
-        return callPPPPI(memobj, param_name, param_value_size, param_value, param_value_size_ret, __functionAddress);
+        var __functionAddress = CL.getICD().clGetMemObjectInfo;
+        return $.GetMemObjectInfo(__functionAddress, memobj, param_name, param_value_size, param_value, param_value_size_ret);
     }
 
     /** {@code cl_int clGetMemObjectInfo(cl_mem memobj, cl_mem_info param_name, size_t param_value_size, void * param_value, size_t * param_value_size_ret)} */
-    @NativeType("cl_int")
-    public static int clGetMemObjectInfo(@NativeType("cl_mem") long memobj, @NativeType("cl_mem_info") int param_name, @NativeType("void *") @Nullable ByteBuffer param_value, @NativeType("size_t *") @Nullable PointerBuffer param_value_size_ret) {
+    public static @NativeType("cl_int") int clGetMemObjectInfo(@NativeType("cl_mem") long memobj, @NativeType("cl_mem_info") int param_name, @Nullable @NativeType("void *") ByteBuffer param_value, @Nullable @NativeType("size_t *") PointerBuffer param_value_size_ret) {
         if (CHECKS) {
             checkSafe(param_value_size_ret, 1);
         }
@@ -1340,8 +1242,7 @@ public class CL10 {
     }
 
     /** {@code cl_int clGetMemObjectInfo(cl_mem memobj, cl_mem_info param_name, size_t param_value_size, void * param_value, size_t * param_value_size_ret)} */
-    @NativeType("cl_int")
-    public static int clGetMemObjectInfo(@NativeType("cl_mem") long memobj, @NativeType("cl_mem_info") int param_name, @NativeType("void *") @Nullable IntBuffer param_value, @NativeType("size_t *") @Nullable PointerBuffer param_value_size_ret) {
+    public static @NativeType("cl_int") int clGetMemObjectInfo(@NativeType("cl_mem") long memobj, @NativeType("cl_mem_info") int param_name, @Nullable @NativeType("void *") IntBuffer param_value, @Nullable @NativeType("size_t *") PointerBuffer param_value_size_ret) {
         if (CHECKS) {
             checkSafe(param_value_size_ret, 1);
         }
@@ -1349,8 +1250,7 @@ public class CL10 {
     }
 
     /** {@code cl_int clGetMemObjectInfo(cl_mem memobj, cl_mem_info param_name, size_t param_value_size, void * param_value, size_t * param_value_size_ret)} */
-    @NativeType("cl_int")
-    public static int clGetMemObjectInfo(@NativeType("cl_mem") long memobj, @NativeType("cl_mem_info") int param_name, @NativeType("void *") @Nullable LongBuffer param_value, @NativeType("size_t *") @Nullable PointerBuffer param_value_size_ret) {
+    public static @NativeType("cl_int") int clGetMemObjectInfo(@NativeType("cl_mem") long memobj, @NativeType("cl_mem_info") int param_name, @Nullable @NativeType("void *") LongBuffer param_value, @Nullable @NativeType("size_t *") PointerBuffer param_value_size_ret) {
         if (CHECKS) {
             checkSafe(param_value_size_ret, 1);
         }
@@ -1358,8 +1258,7 @@ public class CL10 {
     }
 
     /** {@code cl_int clGetMemObjectInfo(cl_mem memobj, cl_mem_info param_name, size_t param_value_size, void * param_value, size_t * param_value_size_ret)} */
-    @NativeType("cl_int")
-    public static int clGetMemObjectInfo(@NativeType("cl_mem") long memobj, @NativeType("cl_mem_info") int param_name, @NativeType("void *") @Nullable PointerBuffer param_value, @NativeType("size_t *") @Nullable PointerBuffer param_value_size_ret) {
+    public static @NativeType("cl_int") int clGetMemObjectInfo(@NativeType("cl_mem") long memobj, @NativeType("cl_mem_info") int param_name, @Nullable @NativeType("void *") PointerBuffer param_value, @Nullable @NativeType("size_t *") PointerBuffer param_value_size_ret) {
         if (CHECKS) {
             checkSafe(param_value_size_ret, 1);
         }
@@ -1370,16 +1269,12 @@ public class CL10 {
 
     /** {@code cl_sampler clCreateSampler(cl_context context, cl_bool normalized_coords, cl_addressing_mode addressing_mode, cl_filter_mode filter_mode, cl_int * errcode_ret)} */
     public static long nclCreateSampler(long context, int normalized_coords, int addressing_mode, int filter_mode, long errcode_ret) {
-        long __functionAddress = CL.getICD().clCreateSampler;
-        if (CHECKS) {
-            check(context);
-        }
-        return callPPP(context, normalized_coords, addressing_mode, filter_mode, errcode_ret, __functionAddress);
+        var __functionAddress = CL.getICD().clCreateSampler;
+        return $.CreateSampler(__functionAddress, context, normalized_coords != 0, addressing_mode, filter_mode, errcode_ret);
     }
 
     /** {@code cl_sampler clCreateSampler(cl_context context, cl_bool normalized_coords, cl_addressing_mode addressing_mode, cl_filter_mode filter_mode, cl_int * errcode_ret)} */
-    @NativeType("cl_sampler")
-    public static long clCreateSampler(@NativeType("cl_context") long context, @NativeType("cl_bool") boolean normalized_coords, @NativeType("cl_addressing_mode") int addressing_mode, @NativeType("cl_filter_mode") int filter_mode, @NativeType("cl_int *") @Nullable IntBuffer errcode_ret) {
+    public static @NativeType("cl_sampler") long clCreateSampler(@NativeType("cl_context") long context, @NativeType("cl_bool") boolean normalized_coords, @NativeType("cl_addressing_mode") int addressing_mode, @NativeType("cl_filter_mode") int filter_mode, @Nullable @NativeType("cl_int *") IntBuffer errcode_ret) {
         if (CHECKS) {
             checkSafe(errcode_ret, 1);
         }
@@ -1389,41 +1284,29 @@ public class CL10 {
     // --- [ clRetainSampler ] ---
 
     /** {@code cl_int clRetainSampler(cl_sampler sampler)} */
-    @NativeType("cl_int")
-    public static int clRetainSampler(@NativeType("cl_sampler") long sampler) {
-        long __functionAddress = CL.getICD().clRetainSampler;
-        if (CHECKS) {
-            check(sampler);
-        }
-        return callPI(sampler, __functionAddress);
+    public static @NativeType("cl_int") int clRetainSampler(@NativeType("cl_sampler") long sampler) {
+        var __functionAddress = CL.getICD().clRetainSampler;
+        return $.RetainSampler(__functionAddress, sampler);
     }
 
     // --- [ clReleaseSampler ] ---
 
     /** {@code cl_int clReleaseSampler(cl_sampler sampler)} */
-    @NativeType("cl_int")
-    public static int clReleaseSampler(@NativeType("cl_sampler") long sampler) {
-        long __functionAddress = CL.getICD().clReleaseSampler;
-        if (CHECKS) {
-            check(sampler);
-        }
-        return callPI(sampler, __functionAddress);
+    public static @NativeType("cl_int") int clReleaseSampler(@NativeType("cl_sampler") long sampler) {
+        var __functionAddress = CL.getICD().clReleaseSampler;
+        return $.ReleaseSampler(__functionAddress, sampler);
     }
 
     // --- [ clGetSamplerInfo ] ---
 
     /** {@code cl_int clGetSamplerInfo(cl_sampler sampler, cl_sampler_info param_name, size_t param_value_size, void * param_value, size_t * param_value_size_ret)} */
     public static int nclGetSamplerInfo(long sampler, int param_name, long param_value_size, long param_value, long param_value_size_ret) {
-        long __functionAddress = CL.getICD().clGetSamplerInfo;
-        if (CHECKS) {
-            check(sampler);
-        }
-        return callPPPPI(sampler, param_name, param_value_size, param_value, param_value_size_ret, __functionAddress);
+        var __functionAddress = CL.getICD().clGetSamplerInfo;
+        return $.GetSamplerInfo(__functionAddress, sampler, param_name, param_value_size, param_value, param_value_size_ret);
     }
 
     /** {@code cl_int clGetSamplerInfo(cl_sampler sampler, cl_sampler_info param_name, size_t param_value_size, void * param_value, size_t * param_value_size_ret)} */
-    @NativeType("cl_int")
-    public static int clGetSamplerInfo(@NativeType("cl_sampler") long sampler, @NativeType("cl_sampler_info") int param_name, @NativeType("void *") @Nullable ByteBuffer param_value, @NativeType("size_t *") @Nullable PointerBuffer param_value_size_ret) {
+    public static @NativeType("cl_int") int clGetSamplerInfo(@NativeType("cl_sampler") long sampler, @NativeType("cl_sampler_info") int param_name, @Nullable @NativeType("void *") ByteBuffer param_value, @Nullable @NativeType("size_t *") PointerBuffer param_value_size_ret) {
         if (CHECKS) {
             checkSafe(param_value_size_ret, 1);
         }
@@ -1431,8 +1314,7 @@ public class CL10 {
     }
 
     /** {@code cl_int clGetSamplerInfo(cl_sampler sampler, cl_sampler_info param_name, size_t param_value_size, void * param_value, size_t * param_value_size_ret)} */
-    @NativeType("cl_int")
-    public static int clGetSamplerInfo(@NativeType("cl_sampler") long sampler, @NativeType("cl_sampler_info") int param_name, @NativeType("void *") @Nullable IntBuffer param_value, @NativeType("size_t *") @Nullable PointerBuffer param_value_size_ret) {
+    public static @NativeType("cl_int") int clGetSamplerInfo(@NativeType("cl_sampler") long sampler, @NativeType("cl_sampler_info") int param_name, @Nullable @NativeType("void *") IntBuffer param_value, @Nullable @NativeType("size_t *") PointerBuffer param_value_size_ret) {
         if (CHECKS) {
             checkSafe(param_value_size_ret, 1);
         }
@@ -1440,8 +1322,7 @@ public class CL10 {
     }
 
     /** {@code cl_int clGetSamplerInfo(cl_sampler sampler, cl_sampler_info param_name, size_t param_value_size, void * param_value, size_t * param_value_size_ret)} */
-    @NativeType("cl_int")
-    public static int clGetSamplerInfo(@NativeType("cl_sampler") long sampler, @NativeType("cl_sampler_info") int param_name, @NativeType("void *") @Nullable PointerBuffer param_value, @NativeType("size_t *") @Nullable PointerBuffer param_value_size_ret) {
+    public static @NativeType("cl_int") int clGetSamplerInfo(@NativeType("cl_sampler") long sampler, @NativeType("cl_sampler_info") int param_name, @Nullable @NativeType("void *") PointerBuffer param_value, @Nullable @NativeType("size_t *") PointerBuffer param_value_size_ret) {
         if (CHECKS) {
             checkSafe(param_value_size_ret, 1);
         }
@@ -1452,16 +1333,12 @@ public class CL10 {
 
     /** {@code cl_program clCreateProgramWithSource(cl_context context, cl_uint count, cl_char const ** strings, size_t const * lengths, cl_int * errcode_ret)} */
     public static long nclCreateProgramWithSource(long context, int count, long strings, long lengths, long errcode_ret) {
-        long __functionAddress = CL.getICD().clCreateProgramWithSource;
-        if (CHECKS) {
-            check(context);
-        }
-        return callPPPPP(context, count, strings, lengths, errcode_ret, __functionAddress);
+        var __functionAddress = CL.getICD().clCreateProgramWithSource;
+        return $.CreateProgramWithSource(__functionAddress, context, count, strings, lengths, errcode_ret);
     }
 
     /** {@code cl_program clCreateProgramWithSource(cl_context context, cl_uint count, cl_char const ** strings, size_t const * lengths, cl_int * errcode_ret)} */
-    @NativeType("cl_program")
-    public static long clCreateProgramWithSource(@NativeType("cl_context") long context, @NativeType("cl_char const **") PointerBuffer strings, @NativeType("size_t const *") @Nullable PointerBuffer lengths, @NativeType("cl_int *") @Nullable IntBuffer errcode_ret) {
+    public static @NativeType("cl_program") long clCreateProgramWithSource(@NativeType("cl_context") long context, @NativeType("cl_char const **") PointerBuffer strings, @Nullable @NativeType("size_t const *") PointerBuffer lengths, @Nullable @NativeType("cl_int *") IntBuffer errcode_ret) {
         if (CHECKS) {
             checkSafe(lengths, strings.remaining());
             checkSafe(errcode_ret, 1);
@@ -1470,16 +1347,16 @@ public class CL10 {
     }
 
     /** {@code cl_program clCreateProgramWithSource(cl_context context, cl_uint count, cl_char const ** strings, size_t const * lengths, cl_int * errcode_ret)} */
-    @NativeType("cl_program")
-    public static long clCreateProgramWithSource(@NativeType("cl_context") long context, @NativeType("cl_char const **") CharSequence[] strings, @NativeType("cl_int *") @Nullable IntBuffer errcode_ret) {
+    public static @NativeType("cl_program") long clCreateProgramWithSource(@NativeType("cl_context") long context, @NativeType("cl_char const **") CharSequence[] strings, @Nullable @NativeType("cl_int *") IntBuffer errcode_ret) {
         if (CHECKS) {
             checkSafe(errcode_ret, 1);
         }
-        MemoryStack stack = stackGet(); int stackPointer = stack.getPointer();
+        var stack = stackGet();
+        var stackPointer = stack.getPointer();
         try {
-            long stringsAddress = org.lwjgl.system.APIUtil.apiArrayp(stack, MemoryUtil::memUTF8, strings);
-            long __result = nclCreateProgramWithSource(context, strings.length, stringsAddress, stringsAddress - (strings.length << POINTER_SHIFT), memAddressSafe(errcode_ret));
-            org.lwjgl.system.APIUtil.apiArrayFree(stringsAddress, strings.length);
+            var stringsAddress = apiArrayp(stack, MemoryUtil::memUTF8, strings);
+            var __result = nclCreateProgramWithSource(context, strings.length, stringsAddress, stringsAddress - (strings.length << POINTER_SHIFT), memAddressSafe(errcode_ret));
+            apiArrayFree(stringsAddress, strings.length);
             return __result;
         } finally {
             stack.setPointer(stackPointer);
@@ -1487,16 +1364,16 @@ public class CL10 {
     }
 
     /** {@code cl_program clCreateProgramWithSource(cl_context context, cl_uint count, cl_char const ** strings, size_t const * lengths, cl_int * errcode_ret)} */
-    @NativeType("cl_program")
-    public static long clCreateProgramWithSource(@NativeType("cl_context") long context, @NativeType("cl_char const **") CharSequence string, @NativeType("cl_int *") @Nullable IntBuffer errcode_ret) {
+    public static @NativeType("cl_program") long clCreateProgramWithSource(@NativeType("cl_context") long context, @NativeType("cl_char const **") CharSequence string, @Nullable @NativeType("cl_int *") IntBuffer errcode_ret) {
         if (CHECKS) {
             checkSafe(errcode_ret, 1);
         }
-        MemoryStack stack = stackGet(); int stackPointer = stack.getPointer();
+        var stack = stackGet();
+        var stackPointer = stack.getPointer();
         try {
-            long stringsAddress = org.lwjgl.system.APIUtil.apiArrayp(stack, MemoryUtil::memUTF8, string);
-            long __result = nclCreateProgramWithSource(context, 1, stringsAddress, stringsAddress - POINTER_SIZE, memAddressSafe(errcode_ret));
-            org.lwjgl.system.APIUtil.apiArrayFree(stringsAddress, 1);
+            var stringsAddress = apiArrayp(stack, MemoryUtil::memUTF8, string);
+            var __result = nclCreateProgramWithSource(context, 1, stringsAddress, stringsAddress - POINTER_SIZE, memAddressSafe(errcode_ret));
+            apiArrayFree(stringsAddress, 1);
             return __result;
         } finally {
             stack.setPointer(stackPointer);
@@ -1507,16 +1384,12 @@ public class CL10 {
 
     /** {@code cl_program clCreateProgramWithBinary(cl_context context, cl_uint num_devices, cl_device_id const * device_list, size_t const * lengths, cl_uchar const ** binaries, cl_int * binary_status, cl_int * errcode_ret)} */
     public static long nclCreateProgramWithBinary(long context, int num_devices, long device_list, long lengths, long binaries, long binary_status, long errcode_ret) {
-        long __functionAddress = CL.getICD().clCreateProgramWithBinary;
-        if (CHECKS) {
-            check(context);
-        }
-        return callPPPPPPP(context, num_devices, device_list, lengths, binaries, binary_status, errcode_ret, __functionAddress);
+        var __functionAddress = CL.getICD().clCreateProgramWithBinary;
+        return $.CreateProgramWithBinary(__functionAddress, context, num_devices, device_list, lengths, binaries, binary_status, errcode_ret);
     }
 
     /** {@code cl_program clCreateProgramWithBinary(cl_context context, cl_uint num_devices, cl_device_id const * device_list, size_t const * lengths, cl_uchar const ** binaries, cl_int * binary_status, cl_int * errcode_ret)} */
-    @NativeType("cl_program")
-    public static long clCreateProgramWithBinary(@NativeType("cl_context") long context, @NativeType("cl_device_id const *") PointerBuffer device_list, @NativeType("size_t const *") PointerBuffer lengths, @NativeType("cl_uchar const **") PointerBuffer binaries, @NativeType("cl_int *") @Nullable IntBuffer binary_status, @NativeType("cl_int *") @Nullable IntBuffer errcode_ret) {
+    public static @NativeType("cl_program") long clCreateProgramWithBinary(@NativeType("cl_context") long context, @NativeType("cl_device_id const *") PointerBuffer device_list, @NativeType("size_t const *") PointerBuffer lengths, @NativeType("cl_uchar const **") PointerBuffer binaries, @Nullable @NativeType("cl_int *") IntBuffer binary_status, @Nullable @NativeType("cl_int *") IntBuffer errcode_ret) {
         if (CHECKS) {
             check(device_list, binaries.remaining());
             check(lengths, binaries.remaining());
@@ -1527,16 +1400,16 @@ public class CL10 {
     }
 
     /** {@code cl_program clCreateProgramWithBinary(cl_context context, cl_uint num_devices, cl_device_id const * device_list, size_t const * lengths, cl_uchar const ** binaries, cl_int * binary_status, cl_int * errcode_ret)} */
-    @NativeType("cl_program")
-    public static long clCreateProgramWithBinary(@NativeType("cl_context") long context, @NativeType("cl_device_id const *") PointerBuffer device_list, @NativeType("cl_uchar const **") ByteBuffer[] binaries, @NativeType("cl_int *") @Nullable IntBuffer binary_status, @NativeType("cl_int *") @Nullable IntBuffer errcode_ret) {
+    public static @NativeType("cl_program") long clCreateProgramWithBinary(@NativeType("cl_context") long context, @NativeType("cl_device_id const *") PointerBuffer device_list, @NativeType("cl_uchar const **") ByteBuffer[] binaries, @Nullable @NativeType("cl_int *") IntBuffer binary_status, @Nullable @NativeType("cl_int *") IntBuffer errcode_ret) {
         if (CHECKS) {
             check(device_list, binaries.length);
             checkSafe(binary_status, binaries.length);
             checkSafe(errcode_ret, 1);
         }
-        MemoryStack stack = stackGet(); int stackPointer = stack.getPointer();
+        var stack = stackGet();
+        var stackPointer = stack.getPointer();
         try {
-            long binariesAddress = org.lwjgl.system.APIUtil.apiArrayp(stack, binaries);
+            var binariesAddress = apiArrayp(stack, binaries);
             return nclCreateProgramWithBinary(context, binaries.length, memAddress(device_list), binariesAddress - (binaries.length << POINTER_SHIFT), binariesAddress, memAddressSafe(binary_status), memAddressSafe(errcode_ret));
         } finally {
             stack.setPointer(stackPointer);
@@ -1544,16 +1417,16 @@ public class CL10 {
     }
 
     /** {@code cl_program clCreateProgramWithBinary(cl_context context, cl_uint num_devices, cl_device_id const * device_list, size_t const * lengths, cl_uchar const ** binaries, cl_int * binary_status, cl_int * errcode_ret)} */
-    @NativeType("cl_program")
-    public static long clCreateProgramWithBinary(@NativeType("cl_context") long context, @NativeType("cl_device_id const *") PointerBuffer device_list, @NativeType("cl_uchar const **") ByteBuffer binary, @NativeType("cl_int *") @Nullable IntBuffer binary_status, @NativeType("cl_int *") @Nullable IntBuffer errcode_ret) {
+    public static @NativeType("cl_program") long clCreateProgramWithBinary(@NativeType("cl_context") long context, @NativeType("cl_device_id const *") PointerBuffer device_list, @NativeType("cl_uchar const **") ByteBuffer binary, @Nullable @NativeType("cl_int *") IntBuffer binary_status, @Nullable @NativeType("cl_int *") IntBuffer errcode_ret) {
         if (CHECKS) {
             check(device_list, 1);
             checkSafe(binary_status, 1);
             checkSafe(errcode_ret, 1);
         }
-        MemoryStack stack = stackGet(); int stackPointer = stack.getPointer();
+        var stack = stackGet();
+        var stackPointer = stack.getPointer();
         try {
-            long binariesAddress = org.lwjgl.system.APIUtil.apiArrayp(stack, binary);
+            var binariesAddress = apiArrayp(stack, binary);
             return nclCreateProgramWithBinary(context, 1, memAddress(device_list), binariesAddress - POINTER_SIZE, binariesAddress, memAddressSafe(binary_status), memAddressSafe(errcode_ret));
         } finally {
             stack.setPointer(stackPointer);
@@ -1563,41 +1436,29 @@ public class CL10 {
     // --- [ clRetainProgram ] ---
 
     /** {@code cl_int clRetainProgram(cl_program program)} */
-    @NativeType("cl_int")
-    public static int clRetainProgram(@NativeType("cl_program") long program) {
-        long __functionAddress = CL.getICD().clRetainProgram;
-        if (CHECKS) {
-            check(program);
-        }
-        return callPI(program, __functionAddress);
+    public static @NativeType("cl_int") int clRetainProgram(@NativeType("cl_program") long program) {
+        var __functionAddress = CL.getICD().clRetainProgram;
+        return $.RetainProgram(__functionAddress, program);
     }
 
     // --- [ clReleaseProgram ] ---
 
     /** {@code cl_int clReleaseProgram(cl_program program)} */
-    @NativeType("cl_int")
-    public static int clReleaseProgram(@NativeType("cl_program") long program) {
-        long __functionAddress = CL.getICD().clReleaseProgram;
-        if (CHECKS) {
-            check(program);
-        }
-        return callPI(program, __functionAddress);
+    public static @NativeType("cl_int") int clReleaseProgram(@NativeType("cl_program") long program) {
+        var __functionAddress = CL.getICD().clReleaseProgram;
+        return $.ReleaseProgram(__functionAddress, program);
     }
 
     // --- [ clBuildProgram ] ---
 
     /** {@code cl_int clBuildProgram(cl_program program, cl_uint num_devices, cl_device_id const * device_list, cl_char const * options, void (*) (cl_program, void *) pfn_notify, void * user_data)} */
     public static int nclBuildProgram(long program, int num_devices, long device_list, long options, long pfn_notify, long user_data) {
-        long __functionAddress = CL.getICD().clBuildProgram;
-        if (CHECKS) {
-            check(program);
-        }
-        return callPPPPPI(program, num_devices, device_list, options, pfn_notify, user_data, __functionAddress);
+        var __functionAddress = CL.getICD().clBuildProgram;
+        return $.BuildProgram(__functionAddress, program, num_devices, device_list, options, pfn_notify, user_data);
     }
 
     /** {@code cl_int clBuildProgram(cl_program program, cl_uint num_devices, cl_device_id const * device_list, cl_char const * options, void (*) (cl_program, void *) pfn_notify, void * user_data)} */
-    @NativeType("cl_int")
-    public static int clBuildProgram(@NativeType("cl_program") long program, @NativeType("cl_device_id const *") @Nullable PointerBuffer device_list, @NativeType("cl_char const *") ByteBuffer options, @NativeType("void (*) (cl_program, void *)") @Nullable CLProgramCallbackI pfn_notify, @NativeType("void *") long user_data) {
+    public static @NativeType("cl_int") int clBuildProgram(@NativeType("cl_program") long program, @Nullable @NativeType("cl_device_id const *") PointerBuffer device_list, @NativeType("cl_char const *") ByteBuffer options, @Nullable @NativeType("void (*) (cl_program, void *)") CLProgramCallback pfn_notify, @NativeType("void *") long user_data) {
         if (CHECKS) {
             checkNT1(options);
         }
@@ -1605,12 +1466,12 @@ public class CL10 {
     }
 
     /** {@code cl_int clBuildProgram(cl_program program, cl_uint num_devices, cl_device_id const * device_list, cl_char const * options, void (*) (cl_program, void *) pfn_notify, void * user_data)} */
-    @NativeType("cl_int")
-    public static int clBuildProgram(@NativeType("cl_program") long program, @NativeType("cl_device_id const *") @Nullable PointerBuffer device_list, @NativeType("cl_char const *") CharSequence options, @NativeType("void (*) (cl_program, void *)") @Nullable CLProgramCallbackI pfn_notify, @NativeType("void *") long user_data) {
-        MemoryStack stack = stackGet(); int stackPointer = stack.getPointer();
+    public static @NativeType("cl_int") int clBuildProgram(@NativeType("cl_program") long program, @Nullable @NativeType("cl_device_id const *") PointerBuffer device_list, @NativeType("cl_char const *") CharSequence options, @Nullable @NativeType("void (*) (cl_program, void *)") CLProgramCallback pfn_notify, @NativeType("void *") long user_data) {
+        var stack = stackGet();
+        var stackPointer = stack.getPointer();
         try {
             stack.nASCII(options, true);
-            long optionsEncoded = stack.getPointerAddress();
+            var optionsEncoded = stack.getPointerAddress();
             return nclBuildProgram(program, remainingSafe(device_list), memAddressSafe(device_list), optionsEncoded, memAddressSafe(pfn_notify), user_data);
         } finally {
             stack.setPointer(stackPointer);
@@ -1618,13 +1479,13 @@ public class CL10 {
     }
 
     /** {@code cl_int clBuildProgram(cl_program program, cl_uint num_devices, cl_device_id const * device_list, cl_char const * options, void (*) (cl_program, void *) pfn_notify, void * user_data)} */
-    @NativeType("cl_int")
-    public static int clBuildProgram(@NativeType("cl_program") long program, @NativeType("cl_device_id const *") long device, @NativeType("cl_char const *") CharSequence options, @NativeType("void (*) (cl_program, void *)") @Nullable CLProgramCallbackI pfn_notify, @NativeType("void *") long user_data) {
-        MemoryStack stack = stackGet(); int stackPointer = stack.getPointer();
+    public static @NativeType("cl_int") int clBuildProgram(@NativeType("cl_program") long program, @NativeType("cl_device_id const *") long device, @NativeType("cl_char const *") CharSequence options, @Nullable @NativeType("void (*) (cl_program, void *)") CLProgramCallback pfn_notify, @NativeType("void *") long user_data) {
+        var stack = stackGet();
+        var stackPointer = stack.getPointer();
         try {
             stack.nASCII(options, true);
-            long optionsEncoded = stack.getPointerAddress();
-            PointerBuffer device_list = stack.pointers(device);
+            var optionsEncoded = stack.getPointerAddress();
+            var device_list = stack.pointers(device);
             return nclBuildProgram(program, 1, memAddress(device_list), optionsEncoded, memAddressSafe(pfn_notify), user_data);
         } finally {
             stack.setPointer(stackPointer);
@@ -1634,26 +1495,21 @@ public class CL10 {
     // --- [ clUnloadCompiler ] ---
 
     /** {@code cl_int clUnloadCompiler(void)} */
-    @NativeType("cl_int")
-    public static int clUnloadCompiler() {
-        long __functionAddress = CL.getICD().clUnloadCompiler;
-        return callI(__functionAddress);
+    public static @NativeType("cl_int") int clUnloadCompiler() {
+        var __functionAddress = CL.getICD().clUnloadCompiler;
+        return $.UnloadCompiler(__functionAddress);
     }
 
     // --- [ clGetProgramInfo ] ---
 
     /** {@code cl_int clGetProgramInfo(cl_program program, cl_program_info param_name, size_t param_value_size, void * param_value, size_t * param_value_size_ret)} */
     public static int nclGetProgramInfo(long program, int param_name, long param_value_size, long param_value, long param_value_size_ret) {
-        long __functionAddress = CL.getICD().clGetProgramInfo;
-        if (CHECKS) {
-            check(program);
-        }
-        return callPPPPI(program, param_name, param_value_size, param_value, param_value_size_ret, __functionAddress);
+        var __functionAddress = CL.getICD().clGetProgramInfo;
+        return $.GetProgramInfo(__functionAddress, program, param_name, param_value_size, param_value, param_value_size_ret);
     }
 
     /** {@code cl_int clGetProgramInfo(cl_program program, cl_program_info param_name, size_t param_value_size, void * param_value, size_t * param_value_size_ret)} */
-    @NativeType("cl_int")
-    public static int clGetProgramInfo(@NativeType("cl_program") long program, @NativeType("cl_program_info") int param_name, @NativeType("void *") @Nullable ByteBuffer param_value, @NativeType("size_t *") @Nullable PointerBuffer param_value_size_ret) {
+    public static @NativeType("cl_int") int clGetProgramInfo(@NativeType("cl_program") long program, @NativeType("cl_program_info") int param_name, @Nullable @NativeType("void *") ByteBuffer param_value, @Nullable @NativeType("size_t *") PointerBuffer param_value_size_ret) {
         if (CHECKS) {
             checkSafe(param_value_size_ret, 1);
         }
@@ -1661,8 +1517,7 @@ public class CL10 {
     }
 
     /** {@code cl_int clGetProgramInfo(cl_program program, cl_program_info param_name, size_t param_value_size, void * param_value, size_t * param_value_size_ret)} */
-    @NativeType("cl_int")
-    public static int clGetProgramInfo(@NativeType("cl_program") long program, @NativeType("cl_program_info") int param_name, @NativeType("void *") @Nullable IntBuffer param_value, @NativeType("size_t *") @Nullable PointerBuffer param_value_size_ret) {
+    public static @NativeType("cl_int") int clGetProgramInfo(@NativeType("cl_program") long program, @NativeType("cl_program_info") int param_name, @Nullable @NativeType("void *") IntBuffer param_value, @Nullable @NativeType("size_t *") PointerBuffer param_value_size_ret) {
         if (CHECKS) {
             checkSafe(param_value_size_ret, 1);
         }
@@ -1670,8 +1525,7 @@ public class CL10 {
     }
 
     /** {@code cl_int clGetProgramInfo(cl_program program, cl_program_info param_name, size_t param_value_size, void * param_value, size_t * param_value_size_ret)} */
-    @NativeType("cl_int")
-    public static int clGetProgramInfo(@NativeType("cl_program") long program, @NativeType("cl_program_info") int param_name, @NativeType("void *") @Nullable PointerBuffer param_value, @NativeType("size_t *") @Nullable PointerBuffer param_value_size_ret) {
+    public static @NativeType("cl_int") int clGetProgramInfo(@NativeType("cl_program") long program, @NativeType("cl_program_info") int param_name, @Nullable @NativeType("void *") PointerBuffer param_value, @Nullable @NativeType("size_t *") PointerBuffer param_value_size_ret) {
         if (CHECKS) {
             checkSafe(param_value_size_ret, 1);
         }
@@ -1682,17 +1536,12 @@ public class CL10 {
 
     /** {@code cl_int clGetProgramBuildInfo(cl_program program, cl_device_id device, cl_program_info param_name, size_t param_value_size, void * param_value, size_t * param_value_size_ret)} */
     public static int nclGetProgramBuildInfo(long program, long device, int param_name, long param_value_size, long param_value, long param_value_size_ret) {
-        long __functionAddress = CL.getICD().clGetProgramBuildInfo;
-        if (CHECKS) {
-            check(program);
-            check(device);
-        }
-        return callPPPPPI(program, device, param_name, param_value_size, param_value, param_value_size_ret, __functionAddress);
+        var __functionAddress = CL.getICD().clGetProgramBuildInfo;
+        return $.GetProgramBuildInfo(__functionAddress, program, device, param_name, param_value_size, param_value, param_value_size_ret);
     }
 
     /** {@code cl_int clGetProgramBuildInfo(cl_program program, cl_device_id device, cl_program_info param_name, size_t param_value_size, void * param_value, size_t * param_value_size_ret)} */
-    @NativeType("cl_int")
-    public static int clGetProgramBuildInfo(@NativeType("cl_program") long program, @NativeType("cl_device_id") long device, @NativeType("cl_program_info") int param_name, @NativeType("void *") @Nullable ByteBuffer param_value, @NativeType("size_t *") @Nullable PointerBuffer param_value_size_ret) {
+    public static @NativeType("cl_int") int clGetProgramBuildInfo(@NativeType("cl_program") long program, @NativeType("cl_device_id") long device, @NativeType("cl_program_info") int param_name, @Nullable @NativeType("void *") ByteBuffer param_value, @Nullable @NativeType("size_t *") PointerBuffer param_value_size_ret) {
         if (CHECKS) {
             checkSafe(param_value_size_ret, 1);
         }
@@ -1700,8 +1549,7 @@ public class CL10 {
     }
 
     /** {@code cl_int clGetProgramBuildInfo(cl_program program, cl_device_id device, cl_program_info param_name, size_t param_value_size, void * param_value, size_t * param_value_size_ret)} */
-    @NativeType("cl_int")
-    public static int clGetProgramBuildInfo(@NativeType("cl_program") long program, @NativeType("cl_device_id") long device, @NativeType("cl_program_info") int param_name, @NativeType("void *") @Nullable IntBuffer param_value, @NativeType("size_t *") @Nullable PointerBuffer param_value_size_ret) {
+    public static @NativeType("cl_int") int clGetProgramBuildInfo(@NativeType("cl_program") long program, @NativeType("cl_device_id") long device, @NativeType("cl_program_info") int param_name, @Nullable @NativeType("void *") IntBuffer param_value, @Nullable @NativeType("size_t *") PointerBuffer param_value_size_ret) {
         if (CHECKS) {
             checkSafe(param_value_size_ret, 1);
         }
@@ -1709,8 +1557,7 @@ public class CL10 {
     }
 
     /** {@code cl_int clGetProgramBuildInfo(cl_program program, cl_device_id device, cl_program_info param_name, size_t param_value_size, void * param_value, size_t * param_value_size_ret)} */
-    @NativeType("cl_int")
-    public static int clGetProgramBuildInfo(@NativeType("cl_program") long program, @NativeType("cl_device_id") long device, @NativeType("cl_program_info") int param_name, @NativeType("void *") @Nullable PointerBuffer param_value, @NativeType("size_t *") @Nullable PointerBuffer param_value_size_ret) {
+    public static @NativeType("cl_int") int clGetProgramBuildInfo(@NativeType("cl_program") long program, @NativeType("cl_device_id") long device, @NativeType("cl_program_info") int param_name, @Nullable @NativeType("void *") PointerBuffer param_value, @Nullable @NativeType("size_t *") PointerBuffer param_value_size_ret) {
         if (CHECKS) {
             checkSafe(param_value_size_ret, 1);
         }
@@ -1721,16 +1568,12 @@ public class CL10 {
 
     /** {@code cl_kernel clCreateKernel(cl_program program, cl_char const * kernel_name, cl_int * errcode_ret)} */
     public static long nclCreateKernel(long program, long kernel_name, long errcode_ret) {
-        long __functionAddress = CL.getICD().clCreateKernel;
-        if (CHECKS) {
-            check(program);
-        }
-        return callPPPP(program, kernel_name, errcode_ret, __functionAddress);
+        var __functionAddress = CL.getICD().clCreateKernel;
+        return $.CreateKernel(__functionAddress, program, kernel_name, errcode_ret);
     }
 
     /** {@code cl_kernel clCreateKernel(cl_program program, cl_char const * kernel_name, cl_int * errcode_ret)} */
-    @NativeType("cl_kernel")
-    public static long clCreateKernel(@NativeType("cl_program") long program, @NativeType("cl_char const *") ByteBuffer kernel_name, @NativeType("cl_int *") @Nullable IntBuffer errcode_ret) {
+    public static @NativeType("cl_kernel") long clCreateKernel(@NativeType("cl_program") long program, @NativeType("cl_char const *") ByteBuffer kernel_name, @Nullable @NativeType("cl_int *") IntBuffer errcode_ret) {
         if (CHECKS) {
             checkNT1(kernel_name);
             checkSafe(errcode_ret, 1);
@@ -1739,15 +1582,15 @@ public class CL10 {
     }
 
     /** {@code cl_kernel clCreateKernel(cl_program program, cl_char const * kernel_name, cl_int * errcode_ret)} */
-    @NativeType("cl_kernel")
-    public static long clCreateKernel(@NativeType("cl_program") long program, @NativeType("cl_char const *") CharSequence kernel_name, @NativeType("cl_int *") @Nullable IntBuffer errcode_ret) {
+    public static @NativeType("cl_kernel") long clCreateKernel(@NativeType("cl_program") long program, @NativeType("cl_char const *") CharSequence kernel_name, @Nullable @NativeType("cl_int *") IntBuffer errcode_ret) {
         if (CHECKS) {
             checkSafe(errcode_ret, 1);
         }
-        MemoryStack stack = stackGet(); int stackPointer = stack.getPointer();
+        var stack = stackGet();
+        var stackPointer = stack.getPointer();
         try {
             stack.nASCII(kernel_name, true);
-            long kernel_nameEncoded = stack.getPointerAddress();
+            var kernel_nameEncoded = stack.getPointerAddress();
             return nclCreateKernel(program, kernel_nameEncoded, memAddressSafe(errcode_ret));
         } finally {
             stack.setPointer(stackPointer);
@@ -1758,16 +1601,12 @@ public class CL10 {
 
     /** {@code cl_int clCreateKernelsInProgram(cl_program program, cl_uint num_kernels, cl_kernel * kernels, cl_uint * num_kernels_ret)} */
     public static int nclCreateKernelsInProgram(long program, int num_kernels, long kernels, long num_kernels_ret) {
-        long __functionAddress = CL.getICD().clCreateKernelsInProgram;
-        if (CHECKS) {
-            check(program);
-        }
-        return callPPPI(program, num_kernels, kernels, num_kernels_ret, __functionAddress);
+        var __functionAddress = CL.getICD().clCreateKernelsInProgram;
+        return $.CreateKernelsInProgram(__functionAddress, program, num_kernels, kernels, num_kernels_ret);
     }
 
     /** {@code cl_int clCreateKernelsInProgram(cl_program program, cl_uint num_kernels, cl_kernel * kernels, cl_uint * num_kernels_ret)} */
-    @NativeType("cl_int")
-    public static int clCreateKernelsInProgram(@NativeType("cl_program") long program, @NativeType("cl_kernel *") @Nullable PointerBuffer kernels, @NativeType("cl_uint *") @Nullable IntBuffer num_kernels_ret) {
+    public static @NativeType("cl_int") int clCreateKernelsInProgram(@NativeType("cl_program") long program, @Nullable @NativeType("cl_kernel *") PointerBuffer kernels, @Nullable @NativeType("cl_uint *") IntBuffer num_kernels_ret) {
         if (CHECKS) {
             checkSafe(num_kernels_ret, 1);
         }
@@ -1777,92 +1616,73 @@ public class CL10 {
     // --- [ clRetainKernel ] ---
 
     /** {@code cl_int clRetainKernel(cl_kernel kernel)} */
-    @NativeType("cl_int")
-    public static int clRetainKernel(@NativeType("cl_kernel") long kernel) {
-        long __functionAddress = CL.getICD().clRetainKernel;
-        if (CHECKS) {
-            check(kernel);
-        }
-        return callPI(kernel, __functionAddress);
+    public static @NativeType("cl_int") int clRetainKernel(@NativeType("cl_kernel") long kernel) {
+        var __functionAddress = CL.getICD().clRetainKernel;
+        return $.RetainKernel(__functionAddress, kernel);
     }
 
     // --- [ clReleaseKernel ] ---
 
     /** {@code cl_int clReleaseKernel(cl_kernel kernel)} */
-    @NativeType("cl_int")
-    public static int clReleaseKernel(@NativeType("cl_kernel") long kernel) {
-        long __functionAddress = CL.getICD().clReleaseKernel;
-        if (CHECKS) {
-            check(kernel);
-        }
-        return callPI(kernel, __functionAddress);
+    public static @NativeType("cl_int") int clReleaseKernel(@NativeType("cl_kernel") long kernel) {
+        var __functionAddress = CL.getICD().clReleaseKernel;
+        return $.ReleaseKernel(__functionAddress, kernel);
     }
 
     // --- [ clSetKernelArg ] ---
 
     /** {@code cl_int clSetKernelArg(cl_kernel kernel, cl_uint arg_index, size_t arg_size, void const * arg_value)} */
     public static int nclSetKernelArg(long kernel, int arg_index, long arg_size, long arg_value) {
-        long __functionAddress = CL.getICD().clSetKernelArg;
-        if (CHECKS) {
-            check(kernel);
-        }
-        return callPPPI(kernel, arg_index, arg_size, arg_value, __functionAddress);
+        var __functionAddress = CL.getICD().clSetKernelArg;
+        return $.SetKernelArg(__functionAddress, kernel, arg_index, arg_size, arg_value);
     }
 
     /** {@code cl_int clSetKernelArg(cl_kernel kernel, cl_uint arg_index, size_t arg_size, void const * arg_value)} */
-    @NativeType("cl_int")
-    public static int clSetKernelArg(@NativeType("cl_kernel") long kernel, @NativeType("cl_uint") int arg_index, @NativeType("size_t") long arg_size) {
+    public static @NativeType("cl_int") int clSetKernelArg(@NativeType("cl_kernel") long kernel, @NativeType("cl_uint") int arg_index, @NativeType("size_t") long arg_size) {
         return nclSetKernelArg(kernel, arg_index, arg_size, NULL);
     }
 
     /** {@code cl_int clSetKernelArg(cl_kernel kernel, cl_uint arg_index, size_t arg_size, void const * arg_value)} */
-    @NativeType("cl_int")
-    public static int clSetKernelArg(@NativeType("cl_kernel") long kernel, @NativeType("cl_uint") int arg_index, @NativeType("void const *") ByteBuffer arg_value) {
+    public static @NativeType("cl_int") int clSetKernelArg(@NativeType("cl_kernel") long kernel, @NativeType("cl_uint") int arg_index, @NativeType("void const *") ByteBuffer arg_value) {
         return nclSetKernelArg(kernel, arg_index, arg_value.remaining(), memAddress(arg_value));
     }
 
     /** {@code cl_int clSetKernelArg(cl_kernel kernel, cl_uint arg_index, size_t arg_size, void const * arg_value)} */
-    @NativeType("cl_int")
-    public static int clSetKernelArg(@NativeType("cl_kernel") long kernel, @NativeType("cl_uint") int arg_index, @NativeType("void const *") ShortBuffer arg_value) {
+    public static @NativeType("cl_int") int clSetKernelArg(@NativeType("cl_kernel") long kernel, @NativeType("cl_uint") int arg_index, @NativeType("void const *") ShortBuffer arg_value) {
         return nclSetKernelArg(kernel, arg_index, Integer.toUnsignedLong(arg_value.remaining()) << 1, memAddress(arg_value));
     }
 
     /** {@code cl_int clSetKernelArg(cl_kernel kernel, cl_uint arg_index, size_t arg_size, void const * arg_value)} */
-    @NativeType("cl_int")
-    public static int clSetKernelArg(@NativeType("cl_kernel") long kernel, @NativeType("cl_uint") int arg_index, @NativeType("void const *") IntBuffer arg_value) {
+    public static @NativeType("cl_int") int clSetKernelArg(@NativeType("cl_kernel") long kernel, @NativeType("cl_uint") int arg_index, @NativeType("void const *") IntBuffer arg_value) {
         return nclSetKernelArg(kernel, arg_index, Integer.toUnsignedLong(arg_value.remaining()) << 2, memAddress(arg_value));
     }
 
     /** {@code cl_int clSetKernelArg(cl_kernel kernel, cl_uint arg_index, size_t arg_size, void const * arg_value)} */
-    @NativeType("cl_int")
-    public static int clSetKernelArg(@NativeType("cl_kernel") long kernel, @NativeType("cl_uint") int arg_index, @NativeType("void const *") LongBuffer arg_value) {
+    public static @NativeType("cl_int") int clSetKernelArg(@NativeType("cl_kernel") long kernel, @NativeType("cl_uint") int arg_index, @NativeType("void const *") LongBuffer arg_value) {
         return nclSetKernelArg(kernel, arg_index, Integer.toUnsignedLong(arg_value.remaining()) << 3, memAddress(arg_value));
     }
 
     /** {@code cl_int clSetKernelArg(cl_kernel kernel, cl_uint arg_index, size_t arg_size, void const * arg_value)} */
-    @NativeType("cl_int")
-    public static int clSetKernelArg(@NativeType("cl_kernel") long kernel, @NativeType("cl_uint") int arg_index, @NativeType("void const *") FloatBuffer arg_value) {
+    public static @NativeType("cl_int") int clSetKernelArg(@NativeType("cl_kernel") long kernel, @NativeType("cl_uint") int arg_index, @NativeType("void const *") FloatBuffer arg_value) {
         return nclSetKernelArg(kernel, arg_index, Integer.toUnsignedLong(arg_value.remaining()) << 2, memAddress(arg_value));
     }
 
     /** {@code cl_int clSetKernelArg(cl_kernel kernel, cl_uint arg_index, size_t arg_size, void const * arg_value)} */
-    @NativeType("cl_int")
-    public static int clSetKernelArg(@NativeType("cl_kernel") long kernel, @NativeType("cl_uint") int arg_index, @NativeType("void const *") DoubleBuffer arg_value) {
+    public static @NativeType("cl_int") int clSetKernelArg(@NativeType("cl_kernel") long kernel, @NativeType("cl_uint") int arg_index, @NativeType("void const *") DoubleBuffer arg_value) {
         return nclSetKernelArg(kernel, arg_index, Integer.toUnsignedLong(arg_value.remaining()) << 3, memAddress(arg_value));
     }
 
     /** {@code cl_int clSetKernelArg(cl_kernel kernel, cl_uint arg_index, size_t arg_size, void const * arg_value)} */
-    @NativeType("cl_int")
-    public static int clSetKernelArg(@NativeType("cl_kernel") long kernel, @NativeType("cl_uint") int arg_index, @NativeType("void const *") PointerBuffer arg_value) {
+    public static @NativeType("cl_int") int clSetKernelArg(@NativeType("cl_kernel") long kernel, @NativeType("cl_uint") int arg_index, @NativeType("void const *") PointerBuffer arg_value) {
         return nclSetKernelArg(kernel, arg_index, Integer.toUnsignedLong(arg_value.remaining()) << POINTER_SHIFT, memAddress(arg_value));
     }
 
     /** {@code cl_int clSetKernelArg(cl_kernel kernel, cl_uint arg_index, size_t arg_size, void const * arg_value)} */
-    @NativeType("cl_int")
-    public static int clSetKernelArg1b(@NativeType("cl_kernel") long kernel, @NativeType("cl_uint") int arg_index, @NativeType("void const *") byte arg0) {
-        MemoryStack stack = stackGet(); int stackPointer = stack.getPointer();
+    public static @NativeType("cl_int") int clSetKernelArg1b(@NativeType("cl_kernel") long kernel, @NativeType("cl_uint") int arg_index, @NativeType("void const *") byte arg0) {
+        var stack = stackGet();
+        var stackPointer = stack.getPointer();
         try {
-            ByteBuffer arg_value = stack.bytes(arg0);
+            var arg_value = stack.bytes(arg0);
             return nclSetKernelArg(kernel, arg_index, (1 << 0) * 1, memAddress(arg_value));
         } finally {
             stack.setPointer(stackPointer);
@@ -1870,11 +1690,11 @@ public class CL10 {
     }
 
     /** {@code cl_int clSetKernelArg(cl_kernel kernel, cl_uint arg_index, size_t arg_size, void const * arg_value)} */
-    @NativeType("cl_int")
-    public static int clSetKernelArg2b(@NativeType("cl_kernel") long kernel, @NativeType("cl_uint") int arg_index, @NativeType("void const *") byte arg0, byte arg1) {
-        MemoryStack stack = stackGet(); int stackPointer = stack.getPointer();
+    public static @NativeType("cl_int") int clSetKernelArg2b(@NativeType("cl_kernel") long kernel, @NativeType("cl_uint") int arg_index, @NativeType("void const *") byte arg0, byte arg1) {
+        var stack = stackGet();
+        var stackPointer = stack.getPointer();
         try {
-            ByteBuffer arg_value = stack.bytes(arg0, arg1);
+            var arg_value = stack.bytes(arg0, arg1);
             return nclSetKernelArg(kernel, arg_index, (1 << 0) * 2, memAddress(arg_value));
         } finally {
             stack.setPointer(stackPointer);
@@ -1882,11 +1702,11 @@ public class CL10 {
     }
 
     /** {@code cl_int clSetKernelArg(cl_kernel kernel, cl_uint arg_index, size_t arg_size, void const * arg_value)} */
-    @NativeType("cl_int")
-    public static int clSetKernelArg4b(@NativeType("cl_kernel") long kernel, @NativeType("cl_uint") int arg_index, @NativeType("void const *") byte arg0, byte arg1, byte arg2, byte arg3) {
-        MemoryStack stack = stackGet(); int stackPointer = stack.getPointer();
+    public static @NativeType("cl_int") int clSetKernelArg4b(@NativeType("cl_kernel") long kernel, @NativeType("cl_uint") int arg_index, @NativeType("void const *") byte arg0, byte arg1, byte arg2, byte arg3) {
+        var stack = stackGet();
+        var stackPointer = stack.getPointer();
         try {
-            ByteBuffer arg_value = stack.bytes(arg0, arg1, arg2, arg3);
+            var arg_value = stack.bytes(arg0, arg1, arg2, arg3);
             return nclSetKernelArg(kernel, arg_index, (1 << 0) * 4, memAddress(arg_value));
         } finally {
             stack.setPointer(stackPointer);
@@ -1894,11 +1714,11 @@ public class CL10 {
     }
 
     /** {@code cl_int clSetKernelArg(cl_kernel kernel, cl_uint arg_index, size_t arg_size, void const * arg_value)} */
-    @NativeType("cl_int")
-    public static int clSetKernelArg1s(@NativeType("cl_kernel") long kernel, @NativeType("cl_uint") int arg_index, @NativeType("void const *") short arg0) {
-        MemoryStack stack = stackGet(); int stackPointer = stack.getPointer();
+    public static @NativeType("cl_int") int clSetKernelArg1s(@NativeType("cl_kernel") long kernel, @NativeType("cl_uint") int arg_index, @NativeType("void const *") short arg0) {
+        var stack = stackGet();
+        var stackPointer = stack.getPointer();
         try {
-            ShortBuffer arg_value = stack.shorts(arg0);
+            var arg_value = stack.shorts(arg0);
             return nclSetKernelArg(kernel, arg_index, (1 << 1) * 1, memAddress(arg_value));
         } finally {
             stack.setPointer(stackPointer);
@@ -1906,11 +1726,11 @@ public class CL10 {
     }
 
     /** {@code cl_int clSetKernelArg(cl_kernel kernel, cl_uint arg_index, size_t arg_size, void const * arg_value)} */
-    @NativeType("cl_int")
-    public static int clSetKernelArg2s(@NativeType("cl_kernel") long kernel, @NativeType("cl_uint") int arg_index, @NativeType("void const *") short arg0, short arg1) {
-        MemoryStack stack = stackGet(); int stackPointer = stack.getPointer();
+    public static @NativeType("cl_int") int clSetKernelArg2s(@NativeType("cl_kernel") long kernel, @NativeType("cl_uint") int arg_index, @NativeType("void const *") short arg0, short arg1) {
+        var stack = stackGet();
+        var stackPointer = stack.getPointer();
         try {
-            ShortBuffer arg_value = stack.shorts(arg0, arg1);
+            var arg_value = stack.shorts(arg0, arg1);
             return nclSetKernelArg(kernel, arg_index, (1 << 1) * 2, memAddress(arg_value));
         } finally {
             stack.setPointer(stackPointer);
@@ -1918,11 +1738,11 @@ public class CL10 {
     }
 
     /** {@code cl_int clSetKernelArg(cl_kernel kernel, cl_uint arg_index, size_t arg_size, void const * arg_value)} */
-    @NativeType("cl_int")
-    public static int clSetKernelArg4s(@NativeType("cl_kernel") long kernel, @NativeType("cl_uint") int arg_index, @NativeType("void const *") short arg0, short arg1, short arg2, short arg3) {
-        MemoryStack stack = stackGet(); int stackPointer = stack.getPointer();
+    public static @NativeType("cl_int") int clSetKernelArg4s(@NativeType("cl_kernel") long kernel, @NativeType("cl_uint") int arg_index, @NativeType("void const *") short arg0, short arg1, short arg2, short arg3) {
+        var stack = stackGet();
+        var stackPointer = stack.getPointer();
         try {
-            ShortBuffer arg_value = stack.shorts(arg0, arg1, arg2, arg3);
+            var arg_value = stack.shorts(arg0, arg1, arg2, arg3);
             return nclSetKernelArg(kernel, arg_index, (1 << 1) * 4, memAddress(arg_value));
         } finally {
             stack.setPointer(stackPointer);
@@ -1930,11 +1750,11 @@ public class CL10 {
     }
 
     /** {@code cl_int clSetKernelArg(cl_kernel kernel, cl_uint arg_index, size_t arg_size, void const * arg_value)} */
-    @NativeType("cl_int")
-    public static int clSetKernelArg1i(@NativeType("cl_kernel") long kernel, @NativeType("cl_uint") int arg_index, @NativeType("void const *") int arg0) {
-        MemoryStack stack = stackGet(); int stackPointer = stack.getPointer();
+    public static @NativeType("cl_int") int clSetKernelArg1i(@NativeType("cl_kernel") long kernel, @NativeType("cl_uint") int arg_index, @NativeType("void const *") int arg0) {
+        var stack = stackGet();
+        var stackPointer = stack.getPointer();
         try {
-            IntBuffer arg_value = stack.ints(arg0);
+            var arg_value = stack.ints(arg0);
             return nclSetKernelArg(kernel, arg_index, (1 << 2) * 1, memAddress(arg_value));
         } finally {
             stack.setPointer(stackPointer);
@@ -1942,11 +1762,11 @@ public class CL10 {
     }
 
     /** {@code cl_int clSetKernelArg(cl_kernel kernel, cl_uint arg_index, size_t arg_size, void const * arg_value)} */
-    @NativeType("cl_int")
-    public static int clSetKernelArg2i(@NativeType("cl_kernel") long kernel, @NativeType("cl_uint") int arg_index, @NativeType("void const *") int arg0, int arg1) {
-        MemoryStack stack = stackGet(); int stackPointer = stack.getPointer();
+    public static @NativeType("cl_int") int clSetKernelArg2i(@NativeType("cl_kernel") long kernel, @NativeType("cl_uint") int arg_index, @NativeType("void const *") int arg0, int arg1) {
+        var stack = stackGet();
+        var stackPointer = stack.getPointer();
         try {
-            IntBuffer arg_value = stack.ints(arg0, arg1);
+            var arg_value = stack.ints(arg0, arg1);
             return nclSetKernelArg(kernel, arg_index, (1 << 2) * 2, memAddress(arg_value));
         } finally {
             stack.setPointer(stackPointer);
@@ -1954,11 +1774,11 @@ public class CL10 {
     }
 
     /** {@code cl_int clSetKernelArg(cl_kernel kernel, cl_uint arg_index, size_t arg_size, void const * arg_value)} */
-    @NativeType("cl_int")
-    public static int clSetKernelArg4i(@NativeType("cl_kernel") long kernel, @NativeType("cl_uint") int arg_index, @NativeType("void const *") int arg0, int arg1, int arg2, int arg3) {
-        MemoryStack stack = stackGet(); int stackPointer = stack.getPointer();
+    public static @NativeType("cl_int") int clSetKernelArg4i(@NativeType("cl_kernel") long kernel, @NativeType("cl_uint") int arg_index, @NativeType("void const *") int arg0, int arg1, int arg2, int arg3) {
+        var stack = stackGet();
+        var stackPointer = stack.getPointer();
         try {
-            IntBuffer arg_value = stack.ints(arg0, arg1, arg2, arg3);
+            var arg_value = stack.ints(arg0, arg1, arg2, arg3);
             return nclSetKernelArg(kernel, arg_index, (1 << 2) * 4, memAddress(arg_value));
         } finally {
             stack.setPointer(stackPointer);
@@ -1966,11 +1786,11 @@ public class CL10 {
     }
 
     /** {@code cl_int clSetKernelArg(cl_kernel kernel, cl_uint arg_index, size_t arg_size, void const * arg_value)} */
-    @NativeType("cl_int")
-    public static int clSetKernelArg1l(@NativeType("cl_kernel") long kernel, @NativeType("cl_uint") int arg_index, @NativeType("void const *") long arg0) {
-        MemoryStack stack = stackGet(); int stackPointer = stack.getPointer();
+    public static @NativeType("cl_int") int clSetKernelArg1l(@NativeType("cl_kernel") long kernel, @NativeType("cl_uint") int arg_index, @NativeType("void const *") long arg0) {
+        var stack = stackGet();
+        var stackPointer = stack.getPointer();
         try {
-            LongBuffer arg_value = stack.longs(arg0);
+            var arg_value = stack.longs(arg0);
             return nclSetKernelArg(kernel, arg_index, (1 << 3) * 1, memAddress(arg_value));
         } finally {
             stack.setPointer(stackPointer);
@@ -1978,11 +1798,11 @@ public class CL10 {
     }
 
     /** {@code cl_int clSetKernelArg(cl_kernel kernel, cl_uint arg_index, size_t arg_size, void const * arg_value)} */
-    @NativeType("cl_int")
-    public static int clSetKernelArg2l(@NativeType("cl_kernel") long kernel, @NativeType("cl_uint") int arg_index, @NativeType("void const *") long arg0, long arg1) {
-        MemoryStack stack = stackGet(); int stackPointer = stack.getPointer();
+    public static @NativeType("cl_int") int clSetKernelArg2l(@NativeType("cl_kernel") long kernel, @NativeType("cl_uint") int arg_index, @NativeType("void const *") long arg0, long arg1) {
+        var stack = stackGet();
+        var stackPointer = stack.getPointer();
         try {
-            LongBuffer arg_value = stack.longs(arg0, arg1);
+            var arg_value = stack.longs(arg0, arg1);
             return nclSetKernelArg(kernel, arg_index, (1 << 3) * 2, memAddress(arg_value));
         } finally {
             stack.setPointer(stackPointer);
@@ -1990,11 +1810,11 @@ public class CL10 {
     }
 
     /** {@code cl_int clSetKernelArg(cl_kernel kernel, cl_uint arg_index, size_t arg_size, void const * arg_value)} */
-    @NativeType("cl_int")
-    public static int clSetKernelArg4l(@NativeType("cl_kernel") long kernel, @NativeType("cl_uint") int arg_index, @NativeType("void const *") long arg0, long arg1, long arg2, long arg3) {
-        MemoryStack stack = stackGet(); int stackPointer = stack.getPointer();
+    public static @NativeType("cl_int") int clSetKernelArg4l(@NativeType("cl_kernel") long kernel, @NativeType("cl_uint") int arg_index, @NativeType("void const *") long arg0, long arg1, long arg2, long arg3) {
+        var stack = stackGet();
+        var stackPointer = stack.getPointer();
         try {
-            LongBuffer arg_value = stack.longs(arg0, arg1, arg2, arg3);
+            var arg_value = stack.longs(arg0, arg1, arg2, arg3);
             return nclSetKernelArg(kernel, arg_index, (1 << 3) * 4, memAddress(arg_value));
         } finally {
             stack.setPointer(stackPointer);
@@ -2002,11 +1822,11 @@ public class CL10 {
     }
 
     /** {@code cl_int clSetKernelArg(cl_kernel kernel, cl_uint arg_index, size_t arg_size, void const * arg_value)} */
-    @NativeType("cl_int")
-    public static int clSetKernelArg1f(@NativeType("cl_kernel") long kernel, @NativeType("cl_uint") int arg_index, @NativeType("void const *") float arg0) {
-        MemoryStack stack = stackGet(); int stackPointer = stack.getPointer();
+    public static @NativeType("cl_int") int clSetKernelArg1f(@NativeType("cl_kernel") long kernel, @NativeType("cl_uint") int arg_index, @NativeType("void const *") float arg0) {
+        var stack = stackGet();
+        var stackPointer = stack.getPointer();
         try {
-            FloatBuffer arg_value = stack.floats(arg0);
+            var arg_value = stack.floats(arg0);
             return nclSetKernelArg(kernel, arg_index, (1 << 2) * 1, memAddress(arg_value));
         } finally {
             stack.setPointer(stackPointer);
@@ -2014,11 +1834,11 @@ public class CL10 {
     }
 
     /** {@code cl_int clSetKernelArg(cl_kernel kernel, cl_uint arg_index, size_t arg_size, void const * arg_value)} */
-    @NativeType("cl_int")
-    public static int clSetKernelArg2f(@NativeType("cl_kernel") long kernel, @NativeType("cl_uint") int arg_index, @NativeType("void const *") float arg0, float arg1) {
-        MemoryStack stack = stackGet(); int stackPointer = stack.getPointer();
+    public static @NativeType("cl_int") int clSetKernelArg2f(@NativeType("cl_kernel") long kernel, @NativeType("cl_uint") int arg_index, @NativeType("void const *") float arg0, float arg1) {
+        var stack = stackGet();
+        var stackPointer = stack.getPointer();
         try {
-            FloatBuffer arg_value = stack.floats(arg0, arg1);
+            var arg_value = stack.floats(arg0, arg1);
             return nclSetKernelArg(kernel, arg_index, (1 << 2) * 2, memAddress(arg_value));
         } finally {
             stack.setPointer(stackPointer);
@@ -2026,11 +1846,11 @@ public class CL10 {
     }
 
     /** {@code cl_int clSetKernelArg(cl_kernel kernel, cl_uint arg_index, size_t arg_size, void const * arg_value)} */
-    @NativeType("cl_int")
-    public static int clSetKernelArg4f(@NativeType("cl_kernel") long kernel, @NativeType("cl_uint") int arg_index, @NativeType("void const *") float arg0, float arg1, float arg2, float arg3) {
-        MemoryStack stack = stackGet(); int stackPointer = stack.getPointer();
+    public static @NativeType("cl_int") int clSetKernelArg4f(@NativeType("cl_kernel") long kernel, @NativeType("cl_uint") int arg_index, @NativeType("void const *") float arg0, float arg1, float arg2, float arg3) {
+        var stack = stackGet();
+        var stackPointer = stack.getPointer();
         try {
-            FloatBuffer arg_value = stack.floats(arg0, arg1, arg2, arg3);
+            var arg_value = stack.floats(arg0, arg1, arg2, arg3);
             return nclSetKernelArg(kernel, arg_index, (1 << 2) * 4, memAddress(arg_value));
         } finally {
             stack.setPointer(stackPointer);
@@ -2038,11 +1858,11 @@ public class CL10 {
     }
 
     /** {@code cl_int clSetKernelArg(cl_kernel kernel, cl_uint arg_index, size_t arg_size, void const * arg_value)} */
-    @NativeType("cl_int")
-    public static int clSetKernelArg1d(@NativeType("cl_kernel") long kernel, @NativeType("cl_uint") int arg_index, @NativeType("void const *") double arg0) {
-        MemoryStack stack = stackGet(); int stackPointer = stack.getPointer();
+    public static @NativeType("cl_int") int clSetKernelArg1d(@NativeType("cl_kernel") long kernel, @NativeType("cl_uint") int arg_index, @NativeType("void const *") double arg0) {
+        var stack = stackGet();
+        var stackPointer = stack.getPointer();
         try {
-            DoubleBuffer arg_value = stack.doubles(arg0);
+            var arg_value = stack.doubles(arg0);
             return nclSetKernelArg(kernel, arg_index, (1 << 3) * 1, memAddress(arg_value));
         } finally {
             stack.setPointer(stackPointer);
@@ -2050,11 +1870,11 @@ public class CL10 {
     }
 
     /** {@code cl_int clSetKernelArg(cl_kernel kernel, cl_uint arg_index, size_t arg_size, void const * arg_value)} */
-    @NativeType("cl_int")
-    public static int clSetKernelArg2d(@NativeType("cl_kernel") long kernel, @NativeType("cl_uint") int arg_index, @NativeType("void const *") double arg0, double arg1) {
-        MemoryStack stack = stackGet(); int stackPointer = stack.getPointer();
+    public static @NativeType("cl_int") int clSetKernelArg2d(@NativeType("cl_kernel") long kernel, @NativeType("cl_uint") int arg_index, @NativeType("void const *") double arg0, double arg1) {
+        var stack = stackGet();
+        var stackPointer = stack.getPointer();
         try {
-            DoubleBuffer arg_value = stack.doubles(arg0, arg1);
+            var arg_value = stack.doubles(arg0, arg1);
             return nclSetKernelArg(kernel, arg_index, (1 << 3) * 2, memAddress(arg_value));
         } finally {
             stack.setPointer(stackPointer);
@@ -2062,11 +1882,11 @@ public class CL10 {
     }
 
     /** {@code cl_int clSetKernelArg(cl_kernel kernel, cl_uint arg_index, size_t arg_size, void const * arg_value)} */
-    @NativeType("cl_int")
-    public static int clSetKernelArg4d(@NativeType("cl_kernel") long kernel, @NativeType("cl_uint") int arg_index, @NativeType("void const *") double arg0, double arg1, double arg2, double arg3) {
-        MemoryStack stack = stackGet(); int stackPointer = stack.getPointer();
+    public static @NativeType("cl_int") int clSetKernelArg4d(@NativeType("cl_kernel") long kernel, @NativeType("cl_uint") int arg_index, @NativeType("void const *") double arg0, double arg1, double arg2, double arg3) {
+        var stack = stackGet();
+        var stackPointer = stack.getPointer();
         try {
-            DoubleBuffer arg_value = stack.doubles(arg0, arg1, arg2, arg3);
+            var arg_value = stack.doubles(arg0, arg1, arg2, arg3);
             return nclSetKernelArg(kernel, arg_index, (1 << 3) * 4, memAddress(arg_value));
         } finally {
             stack.setPointer(stackPointer);
@@ -2074,11 +1894,11 @@ public class CL10 {
     }
 
     /** {@code cl_int clSetKernelArg(cl_kernel kernel, cl_uint arg_index, size_t arg_size, void const * arg_value)} */
-    @NativeType("cl_int")
-    public static int clSetKernelArg1p(@NativeType("cl_kernel") long kernel, @NativeType("cl_uint") int arg_index, @NativeType("void const *") long arg0) {
-        MemoryStack stack = stackGet(); int stackPointer = stack.getPointer();
+    public static @NativeType("cl_int") int clSetKernelArg1p(@NativeType("cl_kernel") long kernel, @NativeType("cl_uint") int arg_index, @NativeType("void const *") long arg0) {
+        var stack = stackGet();
+        var stackPointer = stack.getPointer();
         try {
-            PointerBuffer arg_value = stack.pointers(arg0);
+            var arg_value = stack.pointers(arg0);
             return nclSetKernelArg(kernel, arg_index, (1 << POINTER_SHIFT) * 1, memAddress(arg_value));
         } finally {
             stack.setPointer(stackPointer);
@@ -2086,11 +1906,11 @@ public class CL10 {
     }
 
     /** {@code cl_int clSetKernelArg(cl_kernel kernel, cl_uint arg_index, size_t arg_size, void const * arg_value)} */
-    @NativeType("cl_int")
-    public static int clSetKernelArg2p(@NativeType("cl_kernel") long kernel, @NativeType("cl_uint") int arg_index, @NativeType("void const *") long arg0, long arg1) {
-        MemoryStack stack = stackGet(); int stackPointer = stack.getPointer();
+    public static @NativeType("cl_int") int clSetKernelArg2p(@NativeType("cl_kernel") long kernel, @NativeType("cl_uint") int arg_index, @NativeType("void const *") long arg0, long arg1) {
+        var stack = stackGet();
+        var stackPointer = stack.getPointer();
         try {
-            PointerBuffer arg_value = stack.pointers(arg0, arg1);
+            var arg_value = stack.pointers(arg0, arg1);
             return nclSetKernelArg(kernel, arg_index, (1 << POINTER_SHIFT) * 2, memAddress(arg_value));
         } finally {
             stack.setPointer(stackPointer);
@@ -2098,11 +1918,11 @@ public class CL10 {
     }
 
     /** {@code cl_int clSetKernelArg(cl_kernel kernel, cl_uint arg_index, size_t arg_size, void const * arg_value)} */
-    @NativeType("cl_int")
-    public static int clSetKernelArg4p(@NativeType("cl_kernel") long kernel, @NativeType("cl_uint") int arg_index, @NativeType("void const *") long arg0, long arg1, long arg2, long arg3) {
-        MemoryStack stack = stackGet(); int stackPointer = stack.getPointer();
+    public static @NativeType("cl_int") int clSetKernelArg4p(@NativeType("cl_kernel") long kernel, @NativeType("cl_uint") int arg_index, @NativeType("void const *") long arg0, long arg1, long arg2, long arg3) {
+        var stack = stackGet();
+        var stackPointer = stack.getPointer();
         try {
-            PointerBuffer arg_value = stack.pointers(arg0, arg1, arg2, arg3);
+            var arg_value = stack.pointers(arg0, arg1, arg2, arg3);
             return nclSetKernelArg(kernel, arg_index, (1 << POINTER_SHIFT) * 4, memAddress(arg_value));
         } finally {
             stack.setPointer(stackPointer);
@@ -2113,16 +1933,12 @@ public class CL10 {
 
     /** {@code cl_int clGetKernelInfo(cl_kernel kernel, cl_kernel_info param_name, size_t param_value_size, void * param_value, size_t * param_value_size_ret)} */
     public static int nclGetKernelInfo(long kernel, int param_name, long param_value_size, long param_value, long param_value_size_ret) {
-        long __functionAddress = CL.getICD().clGetKernelInfo;
-        if (CHECKS) {
-            check(kernel);
-        }
-        return callPPPPI(kernel, param_name, param_value_size, param_value, param_value_size_ret, __functionAddress);
+        var __functionAddress = CL.getICD().clGetKernelInfo;
+        return $.GetKernelInfo(__functionAddress, kernel, param_name, param_value_size, param_value, param_value_size_ret);
     }
 
     /** {@code cl_int clGetKernelInfo(cl_kernel kernel, cl_kernel_info param_name, size_t param_value_size, void * param_value, size_t * param_value_size_ret)} */
-    @NativeType("cl_int")
-    public static int clGetKernelInfo(@NativeType("cl_kernel") long kernel, @NativeType("cl_kernel_info") int param_name, @NativeType("void *") @Nullable ByteBuffer param_value, @NativeType("size_t *") @Nullable PointerBuffer param_value_size_ret) {
+    public static @NativeType("cl_int") int clGetKernelInfo(@NativeType("cl_kernel") long kernel, @NativeType("cl_kernel_info") int param_name, @Nullable @NativeType("void *") ByteBuffer param_value, @Nullable @NativeType("size_t *") PointerBuffer param_value_size_ret) {
         if (CHECKS) {
             checkSafe(param_value_size_ret, 1);
         }
@@ -2130,8 +1946,7 @@ public class CL10 {
     }
 
     /** {@code cl_int clGetKernelInfo(cl_kernel kernel, cl_kernel_info param_name, size_t param_value_size, void * param_value, size_t * param_value_size_ret)} */
-    @NativeType("cl_int")
-    public static int clGetKernelInfo(@NativeType("cl_kernel") long kernel, @NativeType("cl_kernel_info") int param_name, @NativeType("void *") @Nullable IntBuffer param_value, @NativeType("size_t *") @Nullable PointerBuffer param_value_size_ret) {
+    public static @NativeType("cl_int") int clGetKernelInfo(@NativeType("cl_kernel") long kernel, @NativeType("cl_kernel_info") int param_name, @Nullable @NativeType("void *") IntBuffer param_value, @Nullable @NativeType("size_t *") PointerBuffer param_value_size_ret) {
         if (CHECKS) {
             checkSafe(param_value_size_ret, 1);
         }
@@ -2139,8 +1954,7 @@ public class CL10 {
     }
 
     /** {@code cl_int clGetKernelInfo(cl_kernel kernel, cl_kernel_info param_name, size_t param_value_size, void * param_value, size_t * param_value_size_ret)} */
-    @NativeType("cl_int")
-    public static int clGetKernelInfo(@NativeType("cl_kernel") long kernel, @NativeType("cl_kernel_info") int param_name, @NativeType("void *") @Nullable PointerBuffer param_value, @NativeType("size_t *") @Nullable PointerBuffer param_value_size_ret) {
+    public static @NativeType("cl_int") int clGetKernelInfo(@NativeType("cl_kernel") long kernel, @NativeType("cl_kernel_info") int param_name, @Nullable @NativeType("void *") PointerBuffer param_value, @Nullable @NativeType("size_t *") PointerBuffer param_value_size_ret) {
         if (CHECKS) {
             checkSafe(param_value_size_ret, 1);
         }
@@ -2151,17 +1965,12 @@ public class CL10 {
 
     /** {@code cl_int clGetKernelWorkGroupInfo(cl_kernel kernel, cl_device_id device, cl_kernel_work_group_info param_name, size_t param_value_size, void * param_value, size_t * param_value_size_ret)} */
     public static int nclGetKernelWorkGroupInfo(long kernel, long device, int param_name, long param_value_size, long param_value, long param_value_size_ret) {
-        long __functionAddress = CL.getICD().clGetKernelWorkGroupInfo;
-        if (CHECKS) {
-            check(kernel);
-            check(device);
-        }
-        return callPPPPPI(kernel, device, param_name, param_value_size, param_value, param_value_size_ret, __functionAddress);
+        var __functionAddress = CL.getICD().clGetKernelWorkGroupInfo;
+        return $.GetKernelWorkGroupInfo(__functionAddress, kernel, device, param_name, param_value_size, param_value, param_value_size_ret);
     }
 
     /** {@code cl_int clGetKernelWorkGroupInfo(cl_kernel kernel, cl_device_id device, cl_kernel_work_group_info param_name, size_t param_value_size, void * param_value, size_t * param_value_size_ret)} */
-    @NativeType("cl_int")
-    public static int clGetKernelWorkGroupInfo(@NativeType("cl_kernel") long kernel, @NativeType("cl_device_id") long device, @NativeType("cl_kernel_work_group_info") int param_name, @NativeType("void *") @Nullable ByteBuffer param_value, @NativeType("size_t *") @Nullable PointerBuffer param_value_size_ret) {
+    public static @NativeType("cl_int") int clGetKernelWorkGroupInfo(@NativeType("cl_kernel") long kernel, @NativeType("cl_device_id") long device, @NativeType("cl_kernel_work_group_info") int param_name, @Nullable @NativeType("void *") ByteBuffer param_value, @Nullable @NativeType("size_t *") PointerBuffer param_value_size_ret) {
         if (CHECKS) {
             checkSafe(param_value_size_ret, 1);
         }
@@ -2169,8 +1978,7 @@ public class CL10 {
     }
 
     /** {@code cl_int clGetKernelWorkGroupInfo(cl_kernel kernel, cl_device_id device, cl_kernel_work_group_info param_name, size_t param_value_size, void * param_value, size_t * param_value_size_ret)} */
-    @NativeType("cl_int")
-    public static int clGetKernelWorkGroupInfo(@NativeType("cl_kernel") long kernel, @NativeType("cl_device_id") long device, @NativeType("cl_kernel_work_group_info") int param_name, @NativeType("void *") @Nullable IntBuffer param_value, @NativeType("size_t *") @Nullable PointerBuffer param_value_size_ret) {
+    public static @NativeType("cl_int") int clGetKernelWorkGroupInfo(@NativeType("cl_kernel") long kernel, @NativeType("cl_device_id") long device, @NativeType("cl_kernel_work_group_info") int param_name, @Nullable @NativeType("void *") IntBuffer param_value, @Nullable @NativeType("size_t *") PointerBuffer param_value_size_ret) {
         if (CHECKS) {
             checkSafe(param_value_size_ret, 1);
         }
@@ -2178,8 +1986,7 @@ public class CL10 {
     }
 
     /** {@code cl_int clGetKernelWorkGroupInfo(cl_kernel kernel, cl_device_id device, cl_kernel_work_group_info param_name, size_t param_value_size, void * param_value, size_t * param_value_size_ret)} */
-    @NativeType("cl_int")
-    public static int clGetKernelWorkGroupInfo(@NativeType("cl_kernel") long kernel, @NativeType("cl_device_id") long device, @NativeType("cl_kernel_work_group_info") int param_name, @NativeType("void *") @Nullable LongBuffer param_value, @NativeType("size_t *") @Nullable PointerBuffer param_value_size_ret) {
+    public static @NativeType("cl_int") int clGetKernelWorkGroupInfo(@NativeType("cl_kernel") long kernel, @NativeType("cl_device_id") long device, @NativeType("cl_kernel_work_group_info") int param_name, @Nullable @NativeType("void *") LongBuffer param_value, @Nullable @NativeType("size_t *") PointerBuffer param_value_size_ret) {
         if (CHECKS) {
             checkSafe(param_value_size_ret, 1);
         }
@@ -2187,8 +1994,7 @@ public class CL10 {
     }
 
     /** {@code cl_int clGetKernelWorkGroupInfo(cl_kernel kernel, cl_device_id device, cl_kernel_work_group_info param_name, size_t param_value_size, void * param_value, size_t * param_value_size_ret)} */
-    @NativeType("cl_int")
-    public static int clGetKernelWorkGroupInfo(@NativeType("cl_kernel") long kernel, @NativeType("cl_device_id") long device, @NativeType("cl_kernel_work_group_info") int param_name, @NativeType("void *") @Nullable PointerBuffer param_value, @NativeType("size_t *") @Nullable PointerBuffer param_value_size_ret) {
+    public static @NativeType("cl_int") int clGetKernelWorkGroupInfo(@NativeType("cl_kernel") long kernel, @NativeType("cl_device_id") long device, @NativeType("cl_kernel_work_group_info") int param_name, @Nullable @NativeType("void *") PointerBuffer param_value, @Nullable @NativeType("size_t *") PointerBuffer param_value_size_ret) {
         if (CHECKS) {
             checkSafe(param_value_size_ret, 1);
         }
@@ -2199,17 +2005,12 @@ public class CL10 {
 
     /** {@code cl_int clEnqueueNDRangeKernel(cl_command_queue command_queue, cl_kernel kernel, cl_uint work_dim, size_t const * global_work_offset, size_t const * global_work_size, size_t const * local_work_size, cl_uint num_events_in_wait_list, cl_event const * event_wait_list, cl_event * event)} */
     public static int nclEnqueueNDRangeKernel(long command_queue, long kernel, int work_dim, long global_work_offset, long global_work_size, long local_work_size, int num_events_in_wait_list, long event_wait_list, long event) {
-        long __functionAddress = CL.getICD().clEnqueueNDRangeKernel;
-        if (CHECKS) {
-            check(command_queue);
-            check(kernel);
-        }
-        return callPPPPPPPI(command_queue, kernel, work_dim, global_work_offset, global_work_size, local_work_size, num_events_in_wait_list, event_wait_list, event, __functionAddress);
+        var __functionAddress = CL.getICD().clEnqueueNDRangeKernel;
+        return $.EnqueueNDRangeKernel(__functionAddress, command_queue, kernel, work_dim, global_work_offset, global_work_size, local_work_size, num_events_in_wait_list, event_wait_list, event);
     }
 
     /** {@code cl_int clEnqueueNDRangeKernel(cl_command_queue command_queue, cl_kernel kernel, cl_uint work_dim, size_t const * global_work_offset, size_t const * global_work_size, size_t const * local_work_size, cl_uint num_events_in_wait_list, cl_event const * event_wait_list, cl_event * event)} */
-    @NativeType("cl_int")
-    public static int clEnqueueNDRangeKernel(@NativeType("cl_command_queue") long command_queue, @NativeType("cl_kernel") long kernel, @NativeType("cl_uint") int work_dim, @NativeType("size_t const *") @Nullable PointerBuffer global_work_offset, @NativeType("size_t const *") @Nullable PointerBuffer global_work_size, @NativeType("size_t const *") @Nullable PointerBuffer local_work_size, @NativeType("cl_event const *") @Nullable PointerBuffer event_wait_list, @NativeType("cl_event *") @Nullable PointerBuffer event) {
+    public static @NativeType("cl_int") int clEnqueueNDRangeKernel(@NativeType("cl_command_queue") long command_queue, @NativeType("cl_kernel") long kernel, @NativeType("cl_uint") int work_dim, @Nullable @NativeType("size_t const *") PointerBuffer global_work_offset, @Nullable @NativeType("size_t const *") PointerBuffer global_work_size, @Nullable @NativeType("size_t const *") PointerBuffer local_work_size, @Nullable @NativeType("cl_event const *") PointerBuffer event_wait_list, @Nullable @NativeType("cl_event *") PointerBuffer event) {
         if (CHECKS) {
             checkSafe(global_work_offset, work_dim);
             checkSafe(global_work_size, work_dim);
@@ -2223,17 +2024,12 @@ public class CL10 {
 
     /** {@code cl_int clEnqueueTask(cl_command_queue command_queue, cl_kernel kernel, cl_uint num_events_in_wait_list, cl_event const * event_wait_list, cl_event * event)} */
     public static int nclEnqueueTask(long command_queue, long kernel, int num_events_in_wait_list, long event_wait_list, long event) {
-        long __functionAddress = CL.getICD().clEnqueueTask;
-        if (CHECKS) {
-            check(command_queue);
-            check(kernel);
-        }
-        return callPPPPI(command_queue, kernel, num_events_in_wait_list, event_wait_list, event, __functionAddress);
+        var __functionAddress = CL.getICD().clEnqueueTask;
+        return $.EnqueueTask(__functionAddress, command_queue, kernel, num_events_in_wait_list, event_wait_list, event);
     }
 
     /** {@code cl_int clEnqueueTask(cl_command_queue command_queue, cl_kernel kernel, cl_uint num_events_in_wait_list, cl_event const * event_wait_list, cl_event * event)} */
-    @NativeType("cl_int")
-    public static int clEnqueueTask(@NativeType("cl_command_queue") long command_queue, @NativeType("cl_kernel") long kernel, @NativeType("cl_event const *") @Nullable PointerBuffer event_wait_list, @NativeType("cl_event *") @Nullable PointerBuffer event) {
+    public static @NativeType("cl_int") int clEnqueueTask(@NativeType("cl_command_queue") long command_queue, @NativeType("cl_kernel") long kernel, @Nullable @NativeType("cl_event const *") PointerBuffer event_wait_list, @Nullable @NativeType("cl_event *") PointerBuffer event) {
         if (CHECKS) {
             checkSafe(event, 1);
         }
@@ -2244,16 +2040,12 @@ public class CL10 {
 
     /** {@code cl_int clEnqueueNativeKernel(cl_command_queue command_queue, void (*) (void *) user_func, void * args, size_t cb_args, cl_uint num_mem_objects, cl_mem const * mem_list, void const ** args_mem_loc, cl_uint num_events_in_wait_list, cl_event const * event_wait_list, cl_event * event)} */
     public static int nclEnqueueNativeKernel(long command_queue, long user_func, long args, long cb_args, int num_mem_objects, long mem_list, long args_mem_loc, int num_events_in_wait_list, long event_wait_list, long event) {
-        long __functionAddress = CL.getICD().clEnqueueNativeKernel;
-        if (CHECKS) {
-            check(command_queue);
-        }
-        return callPPPPPPPPI(command_queue, user_func, args, cb_args, num_mem_objects, mem_list, args_mem_loc, num_events_in_wait_list, event_wait_list, event, __functionAddress);
+        var __functionAddress = CL.getICD().clEnqueueNativeKernel;
+        return $.EnqueueNativeKernel(__functionAddress, command_queue, user_func, args, cb_args, num_mem_objects, mem_list, args_mem_loc, num_events_in_wait_list, event_wait_list, event);
     }
 
     /** {@code cl_int clEnqueueNativeKernel(cl_command_queue command_queue, void (*) (void *) user_func, void * args, size_t cb_args, cl_uint num_mem_objects, cl_mem const * mem_list, void const ** args_mem_loc, cl_uint num_events_in_wait_list, cl_event const * event_wait_list, cl_event * event)} */
-    @NativeType("cl_int")
-    public static int clEnqueueNativeKernel(@NativeType("cl_command_queue") long command_queue, @NativeType("void (*) (void *)") CLNativeKernelI user_func, @NativeType("void *") @Nullable ByteBuffer args, @NativeType("cl_mem const *") @Nullable PointerBuffer mem_list, @NativeType("void const **") @Nullable PointerBuffer args_mem_loc, @NativeType("cl_event const *") @Nullable PointerBuffer event_wait_list, @NativeType("cl_event *") @Nullable PointerBuffer event) {
+    public static @NativeType("cl_int") int clEnqueueNativeKernel(@NativeType("cl_command_queue") long command_queue, @NativeType("void (*) (void *)") CLNativeKernel user_func, @Nullable @NativeType("void *") ByteBuffer args, @Nullable @NativeType("cl_mem const *") PointerBuffer mem_list, @Nullable @NativeType("void const **") PointerBuffer args_mem_loc, @Nullable @NativeType("cl_event const *") PointerBuffer event_wait_list, @Nullable @NativeType("cl_event *") PointerBuffer event) {
         if (CHECKS) {
             checkSafe(args_mem_loc, remainingSafe(mem_list));
             checkSafe(event, 1);
@@ -2262,15 +2054,15 @@ public class CL10 {
     }
 
     /** {@code cl_int clEnqueueNativeKernel(cl_command_queue command_queue, void (*) (void *) user_func, void * args, size_t cb_args, cl_uint num_mem_objects, cl_mem const * mem_list, void const ** args_mem_loc, cl_uint num_events_in_wait_list, cl_event const * event_wait_list, cl_event * event)} */
-    @NativeType("cl_int")
-    public static int clEnqueueNativeKernel(@NativeType("cl_command_queue") long command_queue, @NativeType("void (*) (void *)") CLNativeKernelI user_func, @NativeType("void *") @Nullable ByteBuffer args, @NativeType("cl_mem const *") long memobj, @NativeType("void const **") long memobj_loc, @NativeType("cl_event const *") @Nullable PointerBuffer event_wait_list, @NativeType("cl_event *") @Nullable PointerBuffer event) {
+    public static @NativeType("cl_int") int clEnqueueNativeKernel(@NativeType("cl_command_queue") long command_queue, @NativeType("void (*) (void *)") CLNativeKernel user_func, @Nullable @NativeType("void *") ByteBuffer args, @NativeType("cl_mem const *") long memobj, @NativeType("void const **") long memobj_loc, @Nullable @NativeType("cl_event const *") PointerBuffer event_wait_list, @Nullable @NativeType("cl_event *") PointerBuffer event) {
         if (CHECKS) {
             checkSafe(event, 1);
         }
-        MemoryStack stack = stackGet(); int stackPointer = stack.getPointer();
+        var stack = stackGet();
+        var stackPointer = stack.getPointer();
         try {
-            PointerBuffer mem_list = stack.pointers(memobj);
-            PointerBuffer args_mem_loc = stack.pointers(memobj_loc);
+            var mem_list = stack.pointers(memobj);
+            var args_mem_loc = stack.pointers(memobj_loc);
             return nclEnqueueNativeKernel(command_queue, user_func.address(), memAddressSafe(args), remainingSafe(args), 1, memAddress(mem_list), memAddress(args_mem_loc), remainingSafe(event_wait_list), memAddressSafe(event_wait_list), memAddressSafe(event));
         } finally {
             stack.setPointer(stackPointer);
@@ -2281,22 +2073,21 @@ public class CL10 {
 
     /** {@code cl_int clWaitForEvents(cl_uint num_events, cl_event const * event_list)} */
     public static int nclWaitForEvents(int num_events, long event_list) {
-        long __functionAddress = CL.getICD().clWaitForEvents;
-        return callPI(num_events, event_list, __functionAddress);
+        var __functionAddress = CL.getICD().clWaitForEvents;
+        return $.WaitForEvents(__functionAddress, num_events, event_list);
     }
 
     /** {@code cl_int clWaitForEvents(cl_uint num_events, cl_event const * event_list)} */
-    @NativeType("cl_int")
-    public static int clWaitForEvents(@NativeType("cl_event const *") PointerBuffer event_list) {
+    public static @NativeType("cl_int") int clWaitForEvents(@NativeType("cl_event const *") PointerBuffer event_list) {
         return nclWaitForEvents(event_list.remaining(), memAddress(event_list));
     }
 
     /** {@code cl_int clWaitForEvents(cl_uint num_events, cl_event const * event_list)} */
-    @NativeType("cl_int")
-    public static int clWaitForEvents(@NativeType("cl_event const *") long event) {
-        MemoryStack stack = stackGet(); int stackPointer = stack.getPointer();
+    public static @NativeType("cl_int") int clWaitForEvents(@NativeType("cl_event const *") long event) {
+        var stack = stackGet();
+        var stackPointer = stack.getPointer();
         try {
-            PointerBuffer event_list = stack.pointers(event);
+            var event_list = stack.pointers(event);
             return nclWaitForEvents(1, memAddress(event_list));
         } finally {
             stack.setPointer(stackPointer);
@@ -2307,16 +2098,12 @@ public class CL10 {
 
     /** {@code cl_int clGetEventInfo(cl_event event, cl_event_info param_name, size_t param_value_size, void * param_value, size_t * param_value_size_ret)} */
     public static int nclGetEventInfo(long event, int param_name, long param_value_size, long param_value, long param_value_size_ret) {
-        long __functionAddress = CL.getICD().clGetEventInfo;
-        if (CHECKS) {
-            check(event);
-        }
-        return callPPPPI(event, param_name, param_value_size, param_value, param_value_size_ret, __functionAddress);
+        var __functionAddress = CL.getICD().clGetEventInfo;
+        return $.GetEventInfo(__functionAddress, event, param_name, param_value_size, param_value, param_value_size_ret);
     }
 
     /** {@code cl_int clGetEventInfo(cl_event event, cl_event_info param_name, size_t param_value_size, void * param_value, size_t * param_value_size_ret)} */
-    @NativeType("cl_int")
-    public static int clGetEventInfo(@NativeType("cl_event") long event, @NativeType("cl_event_info") int param_name, @NativeType("void *") @Nullable ByteBuffer param_value, @NativeType("size_t *") @Nullable PointerBuffer param_value_size_ret) {
+    public static @NativeType("cl_int") int clGetEventInfo(@NativeType("cl_event") long event, @NativeType("cl_event_info") int param_name, @Nullable @NativeType("void *") ByteBuffer param_value, @Nullable @NativeType("size_t *") PointerBuffer param_value_size_ret) {
         if (CHECKS) {
             checkSafe(param_value_size_ret, 1);
         }
@@ -2324,8 +2111,7 @@ public class CL10 {
     }
 
     /** {@code cl_int clGetEventInfo(cl_event event, cl_event_info param_name, size_t param_value_size, void * param_value, size_t * param_value_size_ret)} */
-    @NativeType("cl_int")
-    public static int clGetEventInfo(@NativeType("cl_event") long event, @NativeType("cl_event_info") int param_name, @NativeType("void *") @Nullable IntBuffer param_value, @NativeType("size_t *") @Nullable PointerBuffer param_value_size_ret) {
+    public static @NativeType("cl_int") int clGetEventInfo(@NativeType("cl_event") long event, @NativeType("cl_event_info") int param_name, @Nullable @NativeType("void *") IntBuffer param_value, @Nullable @NativeType("size_t *") PointerBuffer param_value_size_ret) {
         if (CHECKS) {
             checkSafe(param_value_size_ret, 1);
         }
@@ -2333,8 +2119,7 @@ public class CL10 {
     }
 
     /** {@code cl_int clGetEventInfo(cl_event event, cl_event_info param_name, size_t param_value_size, void * param_value, size_t * param_value_size_ret)} */
-    @NativeType("cl_int")
-    public static int clGetEventInfo(@NativeType("cl_event") long event, @NativeType("cl_event_info") int param_name, @NativeType("void *") @Nullable PointerBuffer param_value, @NativeType("size_t *") @Nullable PointerBuffer param_value_size_ret) {
+    public static @NativeType("cl_int") int clGetEventInfo(@NativeType("cl_event") long event, @NativeType("cl_event_info") int param_name, @Nullable @NativeType("void *") PointerBuffer param_value, @Nullable @NativeType("size_t *") PointerBuffer param_value_size_ret) {
         if (CHECKS) {
             checkSafe(param_value_size_ret, 1);
         }
@@ -2344,41 +2129,29 @@ public class CL10 {
     // --- [ clRetainEvent ] ---
 
     /** {@code cl_int clRetainEvent(cl_event event)} */
-    @NativeType("cl_int")
-    public static int clRetainEvent(@NativeType("cl_event") long event) {
-        long __functionAddress = CL.getICD().clRetainEvent;
-        if (CHECKS) {
-            check(event);
-        }
-        return callPI(event, __functionAddress);
+    public static @NativeType("cl_int") int clRetainEvent(@NativeType("cl_event") long event) {
+        var __functionAddress = CL.getICD().clRetainEvent;
+        return $.RetainEvent(__functionAddress, event);
     }
 
     // --- [ clReleaseEvent ] ---
 
     /** {@code cl_int clReleaseEvent(cl_event event)} */
-    @NativeType("cl_int")
-    public static int clReleaseEvent(@NativeType("cl_event") long event) {
-        long __functionAddress = CL.getICD().clReleaseEvent;
-        if (CHECKS) {
-            check(event);
-        }
-        return callPI(event, __functionAddress);
+    public static @NativeType("cl_int") int clReleaseEvent(@NativeType("cl_event") long event) {
+        var __functionAddress = CL.getICD().clReleaseEvent;
+        return $.ReleaseEvent(__functionAddress, event);
     }
 
     // --- [ clEnqueueMarker ] ---
 
     /** {@code cl_int clEnqueueMarker(cl_command_queue command_queue, cl_event * event)} */
     public static int nclEnqueueMarker(long command_queue, long event) {
-        long __functionAddress = CL.getICD().clEnqueueMarker;
-        if (CHECKS) {
-            check(command_queue);
-        }
-        return callPPI(command_queue, event, __functionAddress);
+        var __functionAddress = CL.getICD().clEnqueueMarker;
+        return $.EnqueueMarker(__functionAddress, command_queue, event);
     }
 
     /** {@code cl_int clEnqueueMarker(cl_command_queue command_queue, cl_event * event)} */
-    @NativeType("cl_int")
-    public static int clEnqueueMarker(@NativeType("cl_command_queue") long command_queue, @NativeType("cl_event *") @Nullable PointerBuffer event) {
+    public static @NativeType("cl_int") int clEnqueueMarker(@NativeType("cl_command_queue") long command_queue, @Nullable @NativeType("cl_event *") PointerBuffer event) {
         if (CHECKS) {
             checkSafe(event, 1);
         }
@@ -2388,38 +2161,30 @@ public class CL10 {
     // --- [ clEnqueueBarrier ] ---
 
     /** {@code cl_int clEnqueueBarrier(cl_command_queue command_queue)} */
-    @NativeType("cl_int")
-    public static int clEnqueueBarrier(@NativeType("cl_command_queue") long command_queue) {
-        long __functionAddress = CL.getICD().clEnqueueBarrier;
-        if (CHECKS) {
-            check(command_queue);
-        }
-        return callPI(command_queue, __functionAddress);
+    public static @NativeType("cl_int") int clEnqueueBarrier(@NativeType("cl_command_queue") long command_queue) {
+        var __functionAddress = CL.getICD().clEnqueueBarrier;
+        return $.EnqueueBarrier(__functionAddress, command_queue);
     }
 
     // --- [ clEnqueueWaitForEvents ] ---
 
     /** {@code cl_int clEnqueueWaitForEvents(cl_command_queue command_queue, cl_uint num_events, cl_event const * event_list)} */
     public static int nclEnqueueWaitForEvents(long command_queue, int num_events, long event_list) {
-        long __functionAddress = CL.getICD().clEnqueueWaitForEvents;
-        if (CHECKS) {
-            check(command_queue);
-        }
-        return callPPI(command_queue, num_events, event_list, __functionAddress);
+        var __functionAddress = CL.getICD().clEnqueueWaitForEvents;
+        return $.EnqueueWaitForEvents(__functionAddress, command_queue, num_events, event_list);
     }
 
     /** {@code cl_int clEnqueueWaitForEvents(cl_command_queue command_queue, cl_uint num_events, cl_event const * event_list)} */
-    @NativeType("cl_int")
-    public static int clEnqueueWaitForEvents(@NativeType("cl_command_queue") long command_queue, @NativeType("cl_event const *") PointerBuffer event_list) {
+    public static @NativeType("cl_int") int clEnqueueWaitForEvents(@NativeType("cl_command_queue") long command_queue, @NativeType("cl_event const *") PointerBuffer event_list) {
         return nclEnqueueWaitForEvents(command_queue, event_list.remaining(), memAddress(event_list));
     }
 
     /** {@code cl_int clEnqueueWaitForEvents(cl_command_queue command_queue, cl_uint num_events, cl_event const * event_list)} */
-    @NativeType("cl_int")
-    public static int clEnqueueWaitForEvents(@NativeType("cl_command_queue") long command_queue, @NativeType("cl_event const *") long event) {
-        MemoryStack stack = stackGet(); int stackPointer = stack.getPointer();
+    public static @NativeType("cl_int") int clEnqueueWaitForEvents(@NativeType("cl_command_queue") long command_queue, @NativeType("cl_event const *") long event) {
+        var stack = stackGet();
+        var stackPointer = stack.getPointer();
         try {
-            PointerBuffer event_list = stack.pointers(event);
+            var event_list = stack.pointers(event);
             return nclEnqueueWaitForEvents(command_queue, 1, memAddress(event_list));
         } finally {
             stack.setPointer(stackPointer);
@@ -2430,16 +2195,12 @@ public class CL10 {
 
     /** {@code cl_int clGetEventProfilingInfo(cl_event event, cl_profiling_info param_name, size_t param_value_size, void * param_value, size_t * param_value_size_ret)} */
     public static int nclGetEventProfilingInfo(long event, int param_name, long param_value_size, long param_value, long param_value_size_ret) {
-        long __functionAddress = CL.getICD().clGetEventProfilingInfo;
-        if (CHECKS) {
-            check(event);
-        }
-        return callPPPPI(event, param_name, param_value_size, param_value, param_value_size_ret, __functionAddress);
+        var __functionAddress = CL.getICD().clGetEventProfilingInfo;
+        return $.GetEventProfilingInfo(__functionAddress, event, param_name, param_value_size, param_value, param_value_size_ret);
     }
 
     /** {@code cl_int clGetEventProfilingInfo(cl_event event, cl_profiling_info param_name, size_t param_value_size, void * param_value, size_t * param_value_size_ret)} */
-    @NativeType("cl_int")
-    public static int clGetEventProfilingInfo(@NativeType("cl_event") long event, @NativeType("cl_profiling_info") int param_name, @NativeType("void *") @Nullable ByteBuffer param_value, @NativeType("size_t *") @Nullable PointerBuffer param_value_size_ret) {
+    public static @NativeType("cl_int") int clGetEventProfilingInfo(@NativeType("cl_event") long event, @NativeType("cl_profiling_info") int param_name, @Nullable @NativeType("void *") ByteBuffer param_value, @Nullable @NativeType("size_t *") PointerBuffer param_value_size_ret) {
         if (CHECKS) {
             checkSafe(param_value_size_ret, 1);
         }
@@ -2447,8 +2208,7 @@ public class CL10 {
     }
 
     /** {@code cl_int clGetEventProfilingInfo(cl_event event, cl_profiling_info param_name, size_t param_value_size, void * param_value, size_t * param_value_size_ret)} */
-    @NativeType("cl_int")
-    public static int clGetEventProfilingInfo(@NativeType("cl_event") long event, @NativeType("cl_profiling_info") int param_name, @NativeType("void *") @Nullable LongBuffer param_value, @NativeType("size_t *") @Nullable PointerBuffer param_value_size_ret) {
+    public static @NativeType("cl_int") int clGetEventProfilingInfo(@NativeType("cl_event") long event, @NativeType("cl_profiling_info") int param_name, @Nullable @NativeType("void *") LongBuffer param_value, @Nullable @NativeType("size_t *") PointerBuffer param_value_size_ret) {
         if (CHECKS) {
             checkSafe(param_value_size_ret, 1);
         }
@@ -2458,38 +2218,29 @@ public class CL10 {
     // --- [ clFlush ] ---
 
     /** {@code cl_int clFlush(cl_command_queue command_queue)} */
-    @NativeType("cl_int")
-    public static int clFlush(@NativeType("cl_command_queue") long command_queue) {
-        long __functionAddress = CL.getICD().clFlush;
-        if (CHECKS) {
-            check(command_queue);
-        }
-        return callPI(command_queue, __functionAddress);
+    public static @NativeType("cl_int") int clFlush(@NativeType("cl_command_queue") long command_queue) {
+        var __functionAddress = CL.getICD().clFlush;
+        return $.Flush(__functionAddress, command_queue);
     }
 
     // --- [ clFinish ] ---
 
     /** {@code cl_int clFinish(cl_command_queue command_queue)} */
-    @NativeType("cl_int")
-    public static int clFinish(@NativeType("cl_command_queue") long command_queue) {
-        long __functionAddress = CL.getICD().clFinish;
-        if (CHECKS) {
-            check(command_queue);
-        }
-        return callPI(command_queue, __functionAddress);
+    public static @NativeType("cl_int") int clFinish(@NativeType("cl_command_queue") long command_queue) {
+        var __functionAddress = CL.getICD().clFinish;
+        return $.Finish(__functionAddress, command_queue);
     }
 
     // --- [ clGetExtensionFunctionAddress ] ---
 
     /** {@code void * clGetExtensionFunctionAddress(cl_char const * funcname)} */
     public static long nclGetExtensionFunctionAddress(long funcname) {
-        long __functionAddress = CL.getICD().clGetExtensionFunctionAddress;
-        return callPP(funcname, __functionAddress);
+        var __functionAddress = CL.getICD().clGetExtensionFunctionAddress;
+        return $.GetExtensionFunctionAddress(__functionAddress, funcname);
     }
 
     /** {@code void * clGetExtensionFunctionAddress(cl_char const * funcname)} */
-    @NativeType("void *")
-    public static long clGetExtensionFunctionAddress(@NativeType("cl_char const *") ByteBuffer funcname) {
+    public static @NativeType("void *") long clGetExtensionFunctionAddress(@NativeType("cl_char const *") ByteBuffer funcname) {
         if (CHECKS) {
             checkNT1(funcname);
         }
@@ -2497,817 +2248,16 @@ public class CL10 {
     }
 
     /** {@code void * clGetExtensionFunctionAddress(cl_char const * funcname)} */
-    @NativeType("void *")
-    public static long clGetExtensionFunctionAddress(@NativeType("cl_char const *") CharSequence funcname) {
-        MemoryStack stack = stackGet(); int stackPointer = stack.getPointer();
+    public static @NativeType("void *") long clGetExtensionFunctionAddress(@NativeType("cl_char const *") CharSequence funcname) {
+        var stack = stackGet();
+        var stackPointer = stack.getPointer();
         try {
             stack.nASCII(funcname, true);
-            long funcnameEncoded = stack.getPointerAddress();
+            var funcnameEncoded = stack.getPointerAddress();
             return nclGetExtensionFunctionAddress(funcnameEncoded);
         } finally {
             stack.setPointer(stackPointer);
         }
-    }
-
-    /** {@code cl_int clGetPlatformIDs(cl_uint num_entries, cl_platform_id * platforms, cl_uint * num_platforms)} */
-    @NativeType("cl_int")
-    public static int clGetPlatformIDs(@NativeType("cl_platform_id *") @Nullable PointerBuffer platforms, @NativeType("cl_uint *") int @Nullable [] num_platforms) {
-        long __functionAddress = CL.getICD().clGetPlatformIDs;
-        if (CHECKS) {
-            checkSafe(num_platforms, 1);
-        }
-        return callPPI(remainingSafe(platforms), memAddressSafe(platforms), num_platforms, __functionAddress);
-    }
-
-    /** {@code cl_int clGetPlatformInfo(cl_platform_id platform, cl_platform_info param_name, size_t param_value_size, void * param_value, size_t * param_value_size_ret)} */
-    @NativeType("cl_int")
-    public static int clGetPlatformInfo(@NativeType("cl_platform_id") long platform, @NativeType("cl_platform_info") int param_name, @NativeType("void *") long @Nullable [] param_value, @NativeType("size_t *") @Nullable PointerBuffer param_value_size_ret) {
-        long __functionAddress = CL.getICD().clGetPlatformInfo;
-        if (CHECKS) {
-            check(platform);
-            checkSafe(param_value_size_ret, 1);
-        }
-        return callPPPPI(platform, param_name, Integer.toUnsignedLong(lengthSafe(param_value)) << 3, param_value, memAddressSafe(param_value_size_ret), __functionAddress);
-    }
-
-    /** {@code cl_int clGetDeviceIDs(cl_platform_id platform, cl_device_type device_type, cl_uint num_entries, cl_device_id * devices, cl_uint * num_devices)} */
-    @NativeType("cl_int")
-    public static int clGetDeviceIDs(@NativeType("cl_platform_id") long platform, @NativeType("cl_device_type") long device_type, @NativeType("cl_device_id *") @Nullable PointerBuffer devices, @NativeType("cl_uint *") int @Nullable [] num_devices) {
-        long __functionAddress = CL.getICD().clGetDeviceIDs;
-        if (CHECKS) {
-            checkSafe(num_devices, 1);
-        }
-        return callPJPPI(platform, device_type, remainingSafe(devices), memAddressSafe(devices), num_devices, __functionAddress);
-    }
-
-    /** {@code cl_int clGetDeviceInfo(cl_device_id device, cl_device_info param_name, size_t param_value_size, void * param_value, size_t * param_value_size_ret)} */
-    @NativeType("cl_int")
-    public static int clGetDeviceInfo(@NativeType("cl_device_id") long device, @NativeType("cl_device_info") int param_name, @NativeType("void *") int @Nullable [] param_value, @NativeType("size_t *") @Nullable PointerBuffer param_value_size_ret) {
-        long __functionAddress = CL.getICD().clGetDeviceInfo;
-        if (CHECKS) {
-            check(device);
-            checkSafe(param_value_size_ret, 1);
-        }
-        return callPPPPI(device, param_name, Integer.toUnsignedLong(lengthSafe(param_value)) << 2, param_value, memAddressSafe(param_value_size_ret), __functionAddress);
-    }
-
-    /** {@code cl_int clGetDeviceInfo(cl_device_id device, cl_device_info param_name, size_t param_value_size, void * param_value, size_t * param_value_size_ret)} */
-    @NativeType("cl_int")
-    public static int clGetDeviceInfo(@NativeType("cl_device_id") long device, @NativeType("cl_device_info") int param_name, @NativeType("void *") long @Nullable [] param_value, @NativeType("size_t *") @Nullable PointerBuffer param_value_size_ret) {
-        long __functionAddress = CL.getICD().clGetDeviceInfo;
-        if (CHECKS) {
-            check(device);
-            checkSafe(param_value_size_ret, 1);
-        }
-        return callPPPPI(device, param_name, Integer.toUnsignedLong(lengthSafe(param_value)) << 3, param_value, memAddressSafe(param_value_size_ret), __functionAddress);
-    }
-
-    /** {@code cl_context clCreateContext(cl_context_properties const * properties, cl_uint num_devices, cl_device_id const * devices, void (*) (cl_char const *, void const *, size_t, void *) pfn_notify, void * user_data, cl_int * errcode_ret)} */
-    @NativeType("cl_context")
-    public static long clCreateContext(@NativeType("cl_context_properties const *") @Nullable PointerBuffer properties, @NativeType("cl_device_id const *") PointerBuffer devices, @NativeType("void (*) (cl_char const *, void const *, size_t, void *)") @Nullable CLContextCallbackI pfn_notify, @NativeType("void *") long user_data, @NativeType("cl_int *") int @Nullable [] errcode_ret) {
-        long __functionAddress = CL.getICD().clCreateContext;
-        if (CHECKS) {
-            checkNTSafe(properties);
-            checkSafe(errcode_ret, 1);
-        }
-        return callPPPPPP(memAddressSafe(properties), devices.remaining(), memAddress(devices), memAddressSafe(pfn_notify), user_data, errcode_ret, __functionAddress);
-    }
-
-    /** {@code cl_context clCreateContextFromType(cl_context_properties const * properties, cl_device_type device_type, void (*) (cl_char const *, void const *, size_t, void *) pfn_notify, void * user_data, cl_int * errcode_ret)} */
-    @NativeType("cl_context")
-    public static long clCreateContextFromType(@NativeType("cl_context_properties const *") @Nullable PointerBuffer properties, @NativeType("cl_device_type") long device_type, @NativeType("void (*) (cl_char const *, void const *, size_t, void *)") @Nullable CLContextCallbackI pfn_notify, @NativeType("void *") long user_data, @NativeType("cl_int *") int @Nullable [] errcode_ret) {
-        long __functionAddress = CL.getICD().clCreateContextFromType;
-        if (CHECKS) {
-            checkNTSafe(properties);
-            checkSafe(errcode_ret, 1);
-        }
-        return callPJPPPP(memAddressSafe(properties), device_type, memAddressSafe(pfn_notify), user_data, errcode_ret, __functionAddress);
-    }
-
-    /** {@code cl_int clGetContextInfo(cl_context context, cl_context_info param_name, size_t param_value_size, void * param_value, size_t * param_value_size_ret)} */
-    @NativeType("cl_int")
-    public static int clGetContextInfo(@NativeType("cl_context") long context, @NativeType("cl_context_info") int param_name, @NativeType("void *") int @Nullable [] param_value, @NativeType("size_t *") @Nullable PointerBuffer param_value_size_ret) {
-        long __functionAddress = CL.getICD().clGetContextInfo;
-        if (CHECKS) {
-            check(context);
-            checkSafe(param_value_size_ret, 1);
-        }
-        return callPPPPI(context, param_name, Integer.toUnsignedLong(lengthSafe(param_value)) << 2, param_value, memAddressSafe(param_value_size_ret), __functionAddress);
-    }
-
-    /** {@code cl_command_queue clCreateCommandQueue(cl_context context, cl_device_id device, cl_command_queue_properties properties, cl_int * errcode_ret)} */
-    @NativeType("cl_command_queue")
-    public static long clCreateCommandQueue(@NativeType("cl_context") long context, @NativeType("cl_device_id") long device, @NativeType("cl_command_queue_properties") long properties, @NativeType("cl_int *") int @Nullable [] errcode_ret) {
-        long __functionAddress = CL.getICD().clCreateCommandQueue;
-        if (CHECKS) {
-            check(context);
-            check(device);
-            checkSafe(errcode_ret, 1);
-        }
-        return callPPJPP(context, device, properties, errcode_ret, __functionAddress);
-    }
-
-    /** {@code cl_int clGetCommandQueueInfo(cl_command_queue command_queue, cl_command_queue_info param_name, size_t param_value_size, void * param_value, size_t * param_value_size_ret)} */
-    @NativeType("cl_int")
-    public static int clGetCommandQueueInfo(@NativeType("cl_command_queue") long command_queue, @NativeType("cl_command_queue_info") int param_name, @NativeType("void *") int @Nullable [] param_value, @NativeType("size_t *") @Nullable PointerBuffer param_value_size_ret) {
-        long __functionAddress = CL.getICD().clGetCommandQueueInfo;
-        if (CHECKS) {
-            check(command_queue);
-            checkSafe(param_value_size_ret, 1);
-        }
-        return callPPPPI(command_queue, param_name, Integer.toUnsignedLong(lengthSafe(param_value)) << 2, param_value, memAddressSafe(param_value_size_ret), __functionAddress);
-    }
-
-    /** {@code cl_int clGetCommandQueueInfo(cl_command_queue command_queue, cl_command_queue_info param_name, size_t param_value_size, void * param_value, size_t * param_value_size_ret)} */
-    @NativeType("cl_int")
-    public static int clGetCommandQueueInfo(@NativeType("cl_command_queue") long command_queue, @NativeType("cl_command_queue_info") int param_name, @NativeType("void *") long @Nullable [] param_value, @NativeType("size_t *") @Nullable PointerBuffer param_value_size_ret) {
-        long __functionAddress = CL.getICD().clGetCommandQueueInfo;
-        if (CHECKS) {
-            check(command_queue);
-            checkSafe(param_value_size_ret, 1);
-        }
-        return callPPPPI(command_queue, param_name, Integer.toUnsignedLong(lengthSafe(param_value)) << 3, param_value, memAddressSafe(param_value_size_ret), __functionAddress);
-    }
-
-    /** {@code cl_mem clCreateBuffer(cl_context context, cl_mem_flags flags, size_t size, void * host_ptr, cl_int * errcode_ret)} */
-    @NativeType("cl_mem")
-    public static long clCreateBuffer(@NativeType("cl_context") long context, @NativeType("cl_mem_flags") long flags, @NativeType("void *") ByteBuffer host_ptr, @NativeType("cl_int *") int @Nullable [] errcode_ret) {
-        long __functionAddress = CL.getICD().clCreateBuffer;
-        if (CHECKS) {
-            check(context);
-            checkSafe(errcode_ret, 1);
-        }
-        return callPJPPPP(context, flags, (long)host_ptr.remaining(), memAddress(host_ptr), errcode_ret, __functionAddress);
-    }
-
-    /** {@code cl_mem clCreateBuffer(cl_context context, cl_mem_flags flags, size_t size, void * host_ptr, cl_int * errcode_ret)} */
-    @NativeType("cl_mem")
-    public static long clCreateBuffer(@NativeType("cl_context") long context, @NativeType("cl_mem_flags") long flags, @NativeType("void *") short[] host_ptr, @NativeType("cl_int *") int @Nullable [] errcode_ret) {
-        long __functionAddress = CL.getICD().clCreateBuffer;
-        if (CHECKS) {
-            check(context);
-            checkSafe(errcode_ret, 1);
-        }
-        return callPJPPPP(context, flags, Integer.toUnsignedLong(host_ptr.length) << 1, host_ptr, errcode_ret, __functionAddress);
-    }
-
-    /** {@code cl_mem clCreateBuffer(cl_context context, cl_mem_flags flags, size_t size, void * host_ptr, cl_int * errcode_ret)} */
-    @NativeType("cl_mem")
-    public static long clCreateBuffer(@NativeType("cl_context") long context, @NativeType("cl_mem_flags") long flags, @NativeType("void *") int[] host_ptr, @NativeType("cl_int *") int @Nullable [] errcode_ret) {
-        long __functionAddress = CL.getICD().clCreateBuffer;
-        if (CHECKS) {
-            check(context);
-            checkSafe(errcode_ret, 1);
-        }
-        return callPJPPPP(context, flags, Integer.toUnsignedLong(host_ptr.length) << 2, host_ptr, errcode_ret, __functionAddress);
-    }
-
-    /** {@code cl_mem clCreateBuffer(cl_context context, cl_mem_flags flags, size_t size, void * host_ptr, cl_int * errcode_ret)} */
-    @NativeType("cl_mem")
-    public static long clCreateBuffer(@NativeType("cl_context") long context, @NativeType("cl_mem_flags") long flags, @NativeType("void *") float[] host_ptr, @NativeType("cl_int *") int @Nullable [] errcode_ret) {
-        long __functionAddress = CL.getICD().clCreateBuffer;
-        if (CHECKS) {
-            check(context);
-            checkSafe(errcode_ret, 1);
-        }
-        return callPJPPPP(context, flags, Integer.toUnsignedLong(host_ptr.length) << 2, host_ptr, errcode_ret, __functionAddress);
-    }
-
-    /** {@code cl_mem clCreateBuffer(cl_context context, cl_mem_flags flags, size_t size, void * host_ptr, cl_int * errcode_ret)} */
-    @NativeType("cl_mem")
-    public static long clCreateBuffer(@NativeType("cl_context") long context, @NativeType("cl_mem_flags") long flags, @NativeType("void *") double[] host_ptr, @NativeType("cl_int *") int @Nullable [] errcode_ret) {
-        long __functionAddress = CL.getICD().clCreateBuffer;
-        if (CHECKS) {
-            check(context);
-            checkSafe(errcode_ret, 1);
-        }
-        return callPJPPPP(context, flags, Integer.toUnsignedLong(host_ptr.length) << 3, host_ptr, errcode_ret, __functionAddress);
-    }
-
-    /** {@code cl_int clEnqueueReadBuffer(cl_command_queue command_queue, cl_mem buffer, cl_bool blocking_read, size_t offset, size_t size, void * ptr, cl_uint num_events_in_wait_list, cl_event const * event_wait_list, cl_event * event)} */
-    @NativeType("cl_int")
-    public static int clEnqueueReadBuffer(@NativeType("cl_command_queue") long command_queue, @NativeType("cl_mem") long buffer, @NativeType("cl_bool") boolean blocking_read, @NativeType("size_t") long offset, @NativeType("void *") short[] ptr, @NativeType("cl_event const *") @Nullable PointerBuffer event_wait_list, @NativeType("cl_event *") @Nullable PointerBuffer event) {
-        long __functionAddress = CL.getICD().clEnqueueReadBuffer;
-		if (!blocking_read) { throw new IllegalArgumentException("Non blocking reads cannot be used when the ptr parameter is a Java array."); }
-        if (CHECKS) {
-            check(command_queue);
-            check(buffer);
-            checkSafe(event, 1);
-        }
-        return callPPPPPPPI(command_queue, buffer, blocking_read ? 1 : 0, offset, Integer.toUnsignedLong(ptr.length) << 1, ptr, remainingSafe(event_wait_list), memAddressSafe(event_wait_list), memAddressSafe(event), __functionAddress);
-    }
-
-    /** {@code cl_int clEnqueueReadBuffer(cl_command_queue command_queue, cl_mem buffer, cl_bool blocking_read, size_t offset, size_t size, void * ptr, cl_uint num_events_in_wait_list, cl_event const * event_wait_list, cl_event * event)} */
-    @NativeType("cl_int")
-    public static int clEnqueueReadBuffer(@NativeType("cl_command_queue") long command_queue, @NativeType("cl_mem") long buffer, @NativeType("cl_bool") boolean blocking_read, @NativeType("size_t") long offset, @NativeType("void *") int[] ptr, @NativeType("cl_event const *") @Nullable PointerBuffer event_wait_list, @NativeType("cl_event *") @Nullable PointerBuffer event) {
-        long __functionAddress = CL.getICD().clEnqueueReadBuffer;
-		if (!blocking_read) { throw new IllegalArgumentException("Non blocking reads cannot be used when the ptr parameter is a Java array."); }
-        if (CHECKS) {
-            check(command_queue);
-            check(buffer);
-            checkSafe(event, 1);
-        }
-        return callPPPPPPPI(command_queue, buffer, blocking_read ? 1 : 0, offset, Integer.toUnsignedLong(ptr.length) << 2, ptr, remainingSafe(event_wait_list), memAddressSafe(event_wait_list), memAddressSafe(event), __functionAddress);
-    }
-
-    /** {@code cl_int clEnqueueReadBuffer(cl_command_queue command_queue, cl_mem buffer, cl_bool blocking_read, size_t offset, size_t size, void * ptr, cl_uint num_events_in_wait_list, cl_event const * event_wait_list, cl_event * event)} */
-    @NativeType("cl_int")
-    public static int clEnqueueReadBuffer(@NativeType("cl_command_queue") long command_queue, @NativeType("cl_mem") long buffer, @NativeType("cl_bool") boolean blocking_read, @NativeType("size_t") long offset, @NativeType("void *") float[] ptr, @NativeType("cl_event const *") @Nullable PointerBuffer event_wait_list, @NativeType("cl_event *") @Nullable PointerBuffer event) {
-        long __functionAddress = CL.getICD().clEnqueueReadBuffer;
-		if (!blocking_read) { throw new IllegalArgumentException("Non blocking reads cannot be used when the ptr parameter is a Java array."); }
-        if (CHECKS) {
-            check(command_queue);
-            check(buffer);
-            checkSafe(event, 1);
-        }
-        return callPPPPPPPI(command_queue, buffer, blocking_read ? 1 : 0, offset, Integer.toUnsignedLong(ptr.length) << 2, ptr, remainingSafe(event_wait_list), memAddressSafe(event_wait_list), memAddressSafe(event), __functionAddress);
-    }
-
-    /** {@code cl_int clEnqueueReadBuffer(cl_command_queue command_queue, cl_mem buffer, cl_bool blocking_read, size_t offset, size_t size, void * ptr, cl_uint num_events_in_wait_list, cl_event const * event_wait_list, cl_event * event)} */
-    @NativeType("cl_int")
-    public static int clEnqueueReadBuffer(@NativeType("cl_command_queue") long command_queue, @NativeType("cl_mem") long buffer, @NativeType("cl_bool") boolean blocking_read, @NativeType("size_t") long offset, @NativeType("void *") double[] ptr, @NativeType("cl_event const *") @Nullable PointerBuffer event_wait_list, @NativeType("cl_event *") @Nullable PointerBuffer event) {
-        long __functionAddress = CL.getICD().clEnqueueReadBuffer;
-		if (!blocking_read) { throw new IllegalArgumentException("Non blocking reads cannot be used when the ptr parameter is a Java array."); }
-        if (CHECKS) {
-            check(command_queue);
-            check(buffer);
-            checkSafe(event, 1);
-        }
-        return callPPPPPPPI(command_queue, buffer, blocking_read ? 1 : 0, offset, Integer.toUnsignedLong(ptr.length) << 3, ptr, remainingSafe(event_wait_list), memAddressSafe(event_wait_list), memAddressSafe(event), __functionAddress);
-    }
-
-    /** {@code cl_int clEnqueueWriteBuffer(cl_command_queue command_queue, cl_mem buffer, cl_bool blocking_write, size_t offset, size_t size, void const * ptr, cl_uint num_events_in_wait_list, cl_event const * event_wait_list, cl_event * event)} */
-    @NativeType("cl_int")
-    public static int clEnqueueWriteBuffer(@NativeType("cl_command_queue") long command_queue, @NativeType("cl_mem") long buffer, @NativeType("cl_bool") boolean blocking_write, @NativeType("size_t") long offset, @NativeType("void const *") short[] ptr, @NativeType("cl_event const *") @Nullable PointerBuffer event_wait_list, @NativeType("cl_event *") @Nullable PointerBuffer event) {
-        long __functionAddress = CL.getICD().clEnqueueWriteBuffer;
-		if (!blocking_write) { throw new IllegalArgumentException("Non blocking writes cannot be used when the ptr parameter is a Java array."); }
-        if (CHECKS) {
-            check(command_queue);
-            check(buffer);
-            checkSafe(event, 1);
-        }
-        return callPPPPPPPI(command_queue, buffer, blocking_write ? 1 : 0, offset, Integer.toUnsignedLong(ptr.length) << 1, ptr, remainingSafe(event_wait_list), memAddressSafe(event_wait_list), memAddressSafe(event), __functionAddress);
-    }
-
-    /** {@code cl_int clEnqueueWriteBuffer(cl_command_queue command_queue, cl_mem buffer, cl_bool blocking_write, size_t offset, size_t size, void const * ptr, cl_uint num_events_in_wait_list, cl_event const * event_wait_list, cl_event * event)} */
-    @NativeType("cl_int")
-    public static int clEnqueueWriteBuffer(@NativeType("cl_command_queue") long command_queue, @NativeType("cl_mem") long buffer, @NativeType("cl_bool") boolean blocking_write, @NativeType("size_t") long offset, @NativeType("void const *") int[] ptr, @NativeType("cl_event const *") @Nullable PointerBuffer event_wait_list, @NativeType("cl_event *") @Nullable PointerBuffer event) {
-        long __functionAddress = CL.getICD().clEnqueueWriteBuffer;
-		if (!blocking_write) { throw new IllegalArgumentException("Non blocking writes cannot be used when the ptr parameter is a Java array."); }
-        if (CHECKS) {
-            check(command_queue);
-            check(buffer);
-            checkSafe(event, 1);
-        }
-        return callPPPPPPPI(command_queue, buffer, blocking_write ? 1 : 0, offset, Integer.toUnsignedLong(ptr.length) << 2, ptr, remainingSafe(event_wait_list), memAddressSafe(event_wait_list), memAddressSafe(event), __functionAddress);
-    }
-
-    /** {@code cl_int clEnqueueWriteBuffer(cl_command_queue command_queue, cl_mem buffer, cl_bool blocking_write, size_t offset, size_t size, void const * ptr, cl_uint num_events_in_wait_list, cl_event const * event_wait_list, cl_event * event)} */
-    @NativeType("cl_int")
-    public static int clEnqueueWriteBuffer(@NativeType("cl_command_queue") long command_queue, @NativeType("cl_mem") long buffer, @NativeType("cl_bool") boolean blocking_write, @NativeType("size_t") long offset, @NativeType("void const *") float[] ptr, @NativeType("cl_event const *") @Nullable PointerBuffer event_wait_list, @NativeType("cl_event *") @Nullable PointerBuffer event) {
-        long __functionAddress = CL.getICD().clEnqueueWriteBuffer;
-		if (!blocking_write) { throw new IllegalArgumentException("Non blocking writes cannot be used when the ptr parameter is a Java array."); }
-        if (CHECKS) {
-            check(command_queue);
-            check(buffer);
-            checkSafe(event, 1);
-        }
-        return callPPPPPPPI(command_queue, buffer, blocking_write ? 1 : 0, offset, Integer.toUnsignedLong(ptr.length) << 2, ptr, remainingSafe(event_wait_list), memAddressSafe(event_wait_list), memAddressSafe(event), __functionAddress);
-    }
-
-    /** {@code cl_int clEnqueueWriteBuffer(cl_command_queue command_queue, cl_mem buffer, cl_bool blocking_write, size_t offset, size_t size, void const * ptr, cl_uint num_events_in_wait_list, cl_event const * event_wait_list, cl_event * event)} */
-    @NativeType("cl_int")
-    public static int clEnqueueWriteBuffer(@NativeType("cl_command_queue") long command_queue, @NativeType("cl_mem") long buffer, @NativeType("cl_bool") boolean blocking_write, @NativeType("size_t") long offset, @NativeType("void const *") double[] ptr, @NativeType("cl_event const *") @Nullable PointerBuffer event_wait_list, @NativeType("cl_event *") @Nullable PointerBuffer event) {
-        long __functionAddress = CL.getICD().clEnqueueWriteBuffer;
-		if (!blocking_write) { throw new IllegalArgumentException("Non blocking writes cannot be used when the ptr parameter is a Java array."); }
-        if (CHECKS) {
-            check(command_queue);
-            check(buffer);
-            checkSafe(event, 1);
-        }
-        return callPPPPPPPI(command_queue, buffer, blocking_write ? 1 : 0, offset, Integer.toUnsignedLong(ptr.length) << 3, ptr, remainingSafe(event_wait_list), memAddressSafe(event_wait_list), memAddressSafe(event), __functionAddress);
-    }
-
-    /** {@code void * clEnqueueMapBuffer(cl_command_queue command_queue, cl_mem buffer, cl_bool blocking_map, cl_map_flags map_flags, size_t offset, size_t size, cl_uint num_events_in_wait_list, cl_event const * event_wait_list, cl_event * event, cl_int * errcode_ret)} */
-    @NativeType("void *")
-    public static @Nullable ByteBuffer clEnqueueMapBuffer(@NativeType("cl_command_queue") long command_queue, @NativeType("cl_mem") long buffer, @NativeType("cl_bool") boolean blocking_map, @NativeType("cl_map_flags") long map_flags, @NativeType("size_t") long offset, @NativeType("size_t") long size, @NativeType("cl_event const *") @Nullable PointerBuffer event_wait_list, @NativeType("cl_event *") @Nullable PointerBuffer event, @NativeType("cl_int *") int @Nullable [] errcode_ret, @Nullable ByteBuffer old_buffer) {
-        long __functionAddress = CL.getICD().clEnqueueMapBuffer;
-        if (CHECKS) {
-            check(command_queue);
-            check(buffer);
-            checkSafe(event, 1);
-            checkSafe(errcode_ret, 1);
-        }
-        long __result = callPPJPPPPPP(command_queue, buffer, blocking_map ? 1 : 0, map_flags, offset, size, remainingSafe(event_wait_list), memAddressSafe(event_wait_list), memAddressSafe(event), errcode_ret, __functionAddress);
-        return apiGetMappedBuffer(old_buffer, __result, (int)size);
-    }
-
-    /** {@code cl_mem clCreateImage2D(cl_context context, cl_mem_flags flags, cl_image_format const * image_format, size_t image_width, size_t image_height, size_t image_row_pitch, void * host_ptr, cl_int * errcode_ret)} */
-    @NativeType("cl_mem")
-    public static long clCreateImage2D(@NativeType("cl_context") long context, @NativeType("cl_mem_flags") long flags, @NativeType("cl_image_format const *") CLImageFormat image_format, @NativeType("size_t") long image_width, @NativeType("size_t") long image_height, @NativeType("size_t") long image_row_pitch, @NativeType("void *") @Nullable ByteBuffer host_ptr, @NativeType("cl_int *") int @Nullable [] errcode_ret) {
-        long __functionAddress = CL.getICD().clCreateImage2D;
-        if (CHECKS) {
-            check(context);
-            checkSafe(errcode_ret, 1);
-        }
-        return callPJPPPPPPP(context, flags, image_format.address(), image_width, image_height, image_row_pitch, memAddressSafe(host_ptr), errcode_ret, __functionAddress);
-    }
-
-    /** {@code cl_mem clCreateImage2D(cl_context context, cl_mem_flags flags, cl_image_format const * image_format, size_t image_width, size_t image_height, size_t image_row_pitch, void * host_ptr, cl_int * errcode_ret)} */
-    @NativeType("cl_mem")
-    public static long clCreateImage2D(@NativeType("cl_context") long context, @NativeType("cl_mem_flags") long flags, @NativeType("cl_image_format const *") CLImageFormat image_format, @NativeType("size_t") long image_width, @NativeType("size_t") long image_height, @NativeType("size_t") long image_row_pitch, @NativeType("void *") short @Nullable [] host_ptr, @NativeType("cl_int *") int @Nullable [] errcode_ret) {
-        long __functionAddress = CL.getICD().clCreateImage2D;
-        if (CHECKS) {
-            check(context);
-            checkSafe(errcode_ret, 1);
-        }
-        return callPJPPPPPPP(context, flags, image_format.address(), image_width, image_height, image_row_pitch, host_ptr, errcode_ret, __functionAddress);
-    }
-
-    /** {@code cl_mem clCreateImage2D(cl_context context, cl_mem_flags flags, cl_image_format const * image_format, size_t image_width, size_t image_height, size_t image_row_pitch, void * host_ptr, cl_int * errcode_ret)} */
-    @NativeType("cl_mem")
-    public static long clCreateImage2D(@NativeType("cl_context") long context, @NativeType("cl_mem_flags") long flags, @NativeType("cl_image_format const *") CLImageFormat image_format, @NativeType("size_t") long image_width, @NativeType("size_t") long image_height, @NativeType("size_t") long image_row_pitch, @NativeType("void *") int @Nullable [] host_ptr, @NativeType("cl_int *") int @Nullable [] errcode_ret) {
-        long __functionAddress = CL.getICD().clCreateImage2D;
-        if (CHECKS) {
-            check(context);
-            checkSafe(errcode_ret, 1);
-        }
-        return callPJPPPPPPP(context, flags, image_format.address(), image_width, image_height, image_row_pitch, host_ptr, errcode_ret, __functionAddress);
-    }
-
-    /** {@code cl_mem clCreateImage2D(cl_context context, cl_mem_flags flags, cl_image_format const * image_format, size_t image_width, size_t image_height, size_t image_row_pitch, void * host_ptr, cl_int * errcode_ret)} */
-    @NativeType("cl_mem")
-    public static long clCreateImage2D(@NativeType("cl_context") long context, @NativeType("cl_mem_flags") long flags, @NativeType("cl_image_format const *") CLImageFormat image_format, @NativeType("size_t") long image_width, @NativeType("size_t") long image_height, @NativeType("size_t") long image_row_pitch, @NativeType("void *") float @Nullable [] host_ptr, @NativeType("cl_int *") int @Nullable [] errcode_ret) {
-        long __functionAddress = CL.getICD().clCreateImage2D;
-        if (CHECKS) {
-            check(context);
-            checkSafe(errcode_ret, 1);
-        }
-        return callPJPPPPPPP(context, flags, image_format.address(), image_width, image_height, image_row_pitch, host_ptr, errcode_ret, __functionAddress);
-    }
-
-    /** {@code cl_mem clCreateImage3D(cl_context context, cl_mem_flags flags, cl_image_format const * image_format, size_t image_width, size_t image_height, size_t image_depth, size_t image_row_pitch, size_t image_slice_pitch, void * host_ptr, cl_int * errcode_ret)} */
-    @NativeType("cl_mem")
-    public static long clCreateImage3D(@NativeType("cl_context") long context, @NativeType("cl_mem_flags") long flags, @NativeType("cl_image_format const *") CLImageFormat image_format, @NativeType("size_t") long image_width, @NativeType("size_t") long image_height, @NativeType("size_t") long image_depth, @NativeType("size_t") long image_row_pitch, @NativeType("size_t") long image_slice_pitch, @NativeType("void *") @Nullable ByteBuffer host_ptr, @NativeType("cl_int *") int @Nullable [] errcode_ret) {
-        long __functionAddress = CL.getICD().clCreateImage3D;
-        if (CHECKS) {
-            check(context);
-            checkSafe(errcode_ret, 1);
-        }
-        return callPJPPPPPPPPP(context, flags, image_format.address(), image_width, image_height, image_depth, image_row_pitch, image_slice_pitch, memAddressSafe(host_ptr), errcode_ret, __functionAddress);
-    }
-
-    /** {@code cl_mem clCreateImage3D(cl_context context, cl_mem_flags flags, cl_image_format const * image_format, size_t image_width, size_t image_height, size_t image_depth, size_t image_row_pitch, size_t image_slice_pitch, void * host_ptr, cl_int * errcode_ret)} */
-    @NativeType("cl_mem")
-    public static long clCreateImage3D(@NativeType("cl_context") long context, @NativeType("cl_mem_flags") long flags, @NativeType("cl_image_format const *") CLImageFormat image_format, @NativeType("size_t") long image_width, @NativeType("size_t") long image_height, @NativeType("size_t") long image_depth, @NativeType("size_t") long image_row_pitch, @NativeType("size_t") long image_slice_pitch, @NativeType("void *") short @Nullable [] host_ptr, @NativeType("cl_int *") int @Nullable [] errcode_ret) {
-        long __functionAddress = CL.getICD().clCreateImage3D;
-        if (CHECKS) {
-            check(context);
-            checkSafe(errcode_ret, 1);
-        }
-        return callPJPPPPPPPPP(context, flags, image_format.address(), image_width, image_height, image_depth, image_row_pitch, image_slice_pitch, host_ptr, errcode_ret, __functionAddress);
-    }
-
-    /** {@code cl_mem clCreateImage3D(cl_context context, cl_mem_flags flags, cl_image_format const * image_format, size_t image_width, size_t image_height, size_t image_depth, size_t image_row_pitch, size_t image_slice_pitch, void * host_ptr, cl_int * errcode_ret)} */
-    @NativeType("cl_mem")
-    public static long clCreateImage3D(@NativeType("cl_context") long context, @NativeType("cl_mem_flags") long flags, @NativeType("cl_image_format const *") CLImageFormat image_format, @NativeType("size_t") long image_width, @NativeType("size_t") long image_height, @NativeType("size_t") long image_depth, @NativeType("size_t") long image_row_pitch, @NativeType("size_t") long image_slice_pitch, @NativeType("void *") int @Nullable [] host_ptr, @NativeType("cl_int *") int @Nullable [] errcode_ret) {
-        long __functionAddress = CL.getICD().clCreateImage3D;
-        if (CHECKS) {
-            check(context);
-            checkSafe(errcode_ret, 1);
-        }
-        return callPJPPPPPPPPP(context, flags, image_format.address(), image_width, image_height, image_depth, image_row_pitch, image_slice_pitch, host_ptr, errcode_ret, __functionAddress);
-    }
-
-    /** {@code cl_mem clCreateImage3D(cl_context context, cl_mem_flags flags, cl_image_format const * image_format, size_t image_width, size_t image_height, size_t image_depth, size_t image_row_pitch, size_t image_slice_pitch, void * host_ptr, cl_int * errcode_ret)} */
-    @NativeType("cl_mem")
-    public static long clCreateImage3D(@NativeType("cl_context") long context, @NativeType("cl_mem_flags") long flags, @NativeType("cl_image_format const *") CLImageFormat image_format, @NativeType("size_t") long image_width, @NativeType("size_t") long image_height, @NativeType("size_t") long image_depth, @NativeType("size_t") long image_row_pitch, @NativeType("size_t") long image_slice_pitch, @NativeType("void *") float @Nullable [] host_ptr, @NativeType("cl_int *") int @Nullable [] errcode_ret) {
-        long __functionAddress = CL.getICD().clCreateImage3D;
-        if (CHECKS) {
-            check(context);
-            checkSafe(errcode_ret, 1);
-        }
-        return callPJPPPPPPPPP(context, flags, image_format.address(), image_width, image_height, image_depth, image_row_pitch, image_slice_pitch, host_ptr, errcode_ret, __functionAddress);
-    }
-
-    /** {@code cl_int clGetSupportedImageFormats(cl_context context, cl_mem_flags flags, cl_mem_object_type image_type, cl_uint num_entries, cl_image_format * image_formats, cl_uint * num_image_formats)} */
-    @NativeType("cl_int")
-    public static int clGetSupportedImageFormats(@NativeType("cl_context") long context, @NativeType("cl_mem_flags") long flags, @NativeType("cl_mem_object_type") int image_type, @NativeType("cl_image_format *") CLImageFormat.@Nullable Buffer image_formats, @NativeType("cl_uint *") int @Nullable [] num_image_formats) {
-        long __functionAddress = CL.getICD().clGetSupportedImageFormats;
-        if (CHECKS) {
-            check(context);
-            checkSafe(num_image_formats, 1);
-        }
-        return callPJPPI(context, flags, image_type, remainingSafe(image_formats), memAddressSafe(image_formats), num_image_formats, __functionAddress);
-    }
-
-    /** {@code cl_int clEnqueueReadImage(cl_command_queue command_queue, cl_mem image, cl_bool blocking_read, size_t const * origin, size_t const * region, size_t row_pitch, size_t slice_pitch, void * ptr, cl_uint num_events_in_wait_list, cl_event const * event_wait_list, cl_event * event)} */
-    @NativeType("cl_int")
-    public static int clEnqueueReadImage(@NativeType("cl_command_queue") long command_queue, @NativeType("cl_mem") long image, @NativeType("cl_bool") boolean blocking_read, @NativeType("size_t const *") PointerBuffer origin, @NativeType("size_t const *") PointerBuffer region, @NativeType("size_t") long row_pitch, @NativeType("size_t") long slice_pitch, @NativeType("void *") short[] ptr, @NativeType("cl_event const *") @Nullable PointerBuffer event_wait_list, @NativeType("cl_event *") @Nullable PointerBuffer event) {
-        long __functionAddress = CL.getICD().clEnqueueReadImage;
-		if (!blocking_read) { throw new IllegalArgumentException("Non blocking reads cannot be used when the ptr parameter is a Java array."); }
-        if (CHECKS) {
-            check(command_queue);
-            check(image);
-            check(origin, 3);
-            check(region, 3);
-            checkSafe(event, 1);
-        }
-        return callPPPPPPPPPI(command_queue, image, blocking_read ? 1 : 0, memAddress(origin), memAddress(region), row_pitch, slice_pitch, ptr, remainingSafe(event_wait_list), memAddressSafe(event_wait_list), memAddressSafe(event), __functionAddress);
-    }
-
-    /** {@code cl_int clEnqueueReadImage(cl_command_queue command_queue, cl_mem image, cl_bool blocking_read, size_t const * origin, size_t const * region, size_t row_pitch, size_t slice_pitch, void * ptr, cl_uint num_events_in_wait_list, cl_event const * event_wait_list, cl_event * event)} */
-    @NativeType("cl_int")
-    public static int clEnqueueReadImage(@NativeType("cl_command_queue") long command_queue, @NativeType("cl_mem") long image, @NativeType("cl_bool") boolean blocking_read, @NativeType("size_t const *") PointerBuffer origin, @NativeType("size_t const *") PointerBuffer region, @NativeType("size_t") long row_pitch, @NativeType("size_t") long slice_pitch, @NativeType("void *") int[] ptr, @NativeType("cl_event const *") @Nullable PointerBuffer event_wait_list, @NativeType("cl_event *") @Nullable PointerBuffer event) {
-        long __functionAddress = CL.getICD().clEnqueueReadImage;
-		if (!blocking_read) { throw new IllegalArgumentException("Non blocking reads cannot be used when the ptr parameter is a Java array."); }
-        if (CHECKS) {
-            check(command_queue);
-            check(image);
-            check(origin, 3);
-            check(region, 3);
-            checkSafe(event, 1);
-        }
-        return callPPPPPPPPPI(command_queue, image, blocking_read ? 1 : 0, memAddress(origin), memAddress(region), row_pitch, slice_pitch, ptr, remainingSafe(event_wait_list), memAddressSafe(event_wait_list), memAddressSafe(event), __functionAddress);
-    }
-
-    /** {@code cl_int clEnqueueReadImage(cl_command_queue command_queue, cl_mem image, cl_bool blocking_read, size_t const * origin, size_t const * region, size_t row_pitch, size_t slice_pitch, void * ptr, cl_uint num_events_in_wait_list, cl_event const * event_wait_list, cl_event * event)} */
-    @NativeType("cl_int")
-    public static int clEnqueueReadImage(@NativeType("cl_command_queue") long command_queue, @NativeType("cl_mem") long image, @NativeType("cl_bool") boolean blocking_read, @NativeType("size_t const *") PointerBuffer origin, @NativeType("size_t const *") PointerBuffer region, @NativeType("size_t") long row_pitch, @NativeType("size_t") long slice_pitch, @NativeType("void *") float[] ptr, @NativeType("cl_event const *") @Nullable PointerBuffer event_wait_list, @NativeType("cl_event *") @Nullable PointerBuffer event) {
-        long __functionAddress = CL.getICD().clEnqueueReadImage;
-		if (!blocking_read) { throw new IllegalArgumentException("Non blocking reads cannot be used when the ptr parameter is a Java array."); }
-        if (CHECKS) {
-            check(command_queue);
-            check(image);
-            check(origin, 3);
-            check(region, 3);
-            checkSafe(event, 1);
-        }
-        return callPPPPPPPPPI(command_queue, image, blocking_read ? 1 : 0, memAddress(origin), memAddress(region), row_pitch, slice_pitch, ptr, remainingSafe(event_wait_list), memAddressSafe(event_wait_list), memAddressSafe(event), __functionAddress);
-    }
-
-    /** {@code cl_int clEnqueueReadImage(cl_command_queue command_queue, cl_mem image, cl_bool blocking_read, size_t const * origin, size_t const * region, size_t row_pitch, size_t slice_pitch, void * ptr, cl_uint num_events_in_wait_list, cl_event const * event_wait_list, cl_event * event)} */
-    @NativeType("cl_int")
-    public static int clEnqueueReadImage(@NativeType("cl_command_queue") long command_queue, @NativeType("cl_mem") long image, @NativeType("cl_bool") boolean blocking_read, @NativeType("size_t const *") PointerBuffer origin, @NativeType("size_t const *") PointerBuffer region, @NativeType("size_t") long row_pitch, @NativeType("size_t") long slice_pitch, @NativeType("void *") double[] ptr, @NativeType("cl_event const *") @Nullable PointerBuffer event_wait_list, @NativeType("cl_event *") @Nullable PointerBuffer event) {
-        long __functionAddress = CL.getICD().clEnqueueReadImage;
-		if (!blocking_read) { throw new IllegalArgumentException("Non blocking reads cannot be used when the ptr parameter is a Java array."); }
-        if (CHECKS) {
-            check(command_queue);
-            check(image);
-            check(origin, 3);
-            check(region, 3);
-            checkSafe(event, 1);
-        }
-        return callPPPPPPPPPI(command_queue, image, blocking_read ? 1 : 0, memAddress(origin), memAddress(region), row_pitch, slice_pitch, ptr, remainingSafe(event_wait_list), memAddressSafe(event_wait_list), memAddressSafe(event), __functionAddress);
-    }
-
-    /** {@code cl_int clEnqueueWriteImage(cl_command_queue command_queue, cl_mem image, cl_bool blocking_write, size_t const * origin, size_t const * region, size_t input_row_pitch, size_t input_slice_pitch, void const * ptr, cl_uint num_events_in_wait_list, cl_event const * event_wait_list, cl_event * event)} */
-    @NativeType("cl_int")
-    public static int clEnqueueWriteImage(@NativeType("cl_command_queue") long command_queue, @NativeType("cl_mem") long image, @NativeType("cl_bool") boolean blocking_write, @NativeType("size_t const *") PointerBuffer origin, @NativeType("size_t const *") PointerBuffer region, @NativeType("size_t") long input_row_pitch, @NativeType("size_t") long input_slice_pitch, @NativeType("void const *") short[] ptr, @NativeType("cl_event const *") @Nullable PointerBuffer event_wait_list, @NativeType("cl_event *") @Nullable PointerBuffer event) {
-        long __functionAddress = CL.getICD().clEnqueueWriteImage;
-		if (!blocking_write) { throw new IllegalArgumentException("Non blocking writes cannot be used when the ptr parameter is a Java array."); }
-        if (CHECKS) {
-            check(command_queue);
-            check(image);
-            check(origin, 3);
-            check(region, 3);
-            checkSafe(event, 1);
-        }
-        return callPPPPPPPPPI(command_queue, image, blocking_write ? 1 : 0, memAddress(origin), memAddress(region), input_row_pitch, input_slice_pitch, ptr, remainingSafe(event_wait_list), memAddressSafe(event_wait_list), memAddressSafe(event), __functionAddress);
-    }
-
-    /** {@code cl_int clEnqueueWriteImage(cl_command_queue command_queue, cl_mem image, cl_bool blocking_write, size_t const * origin, size_t const * region, size_t input_row_pitch, size_t input_slice_pitch, void const * ptr, cl_uint num_events_in_wait_list, cl_event const * event_wait_list, cl_event * event)} */
-    @NativeType("cl_int")
-    public static int clEnqueueWriteImage(@NativeType("cl_command_queue") long command_queue, @NativeType("cl_mem") long image, @NativeType("cl_bool") boolean blocking_write, @NativeType("size_t const *") PointerBuffer origin, @NativeType("size_t const *") PointerBuffer region, @NativeType("size_t") long input_row_pitch, @NativeType("size_t") long input_slice_pitch, @NativeType("void const *") int[] ptr, @NativeType("cl_event const *") @Nullable PointerBuffer event_wait_list, @NativeType("cl_event *") @Nullable PointerBuffer event) {
-        long __functionAddress = CL.getICD().clEnqueueWriteImage;
-		if (!blocking_write) { throw new IllegalArgumentException("Non blocking writes cannot be used when the ptr parameter is a Java array."); }
-        if (CHECKS) {
-            check(command_queue);
-            check(image);
-            check(origin, 3);
-            check(region, 3);
-            checkSafe(event, 1);
-        }
-        return callPPPPPPPPPI(command_queue, image, blocking_write ? 1 : 0, memAddress(origin), memAddress(region), input_row_pitch, input_slice_pitch, ptr, remainingSafe(event_wait_list), memAddressSafe(event_wait_list), memAddressSafe(event), __functionAddress);
-    }
-
-    /** {@code cl_int clEnqueueWriteImage(cl_command_queue command_queue, cl_mem image, cl_bool blocking_write, size_t const * origin, size_t const * region, size_t input_row_pitch, size_t input_slice_pitch, void const * ptr, cl_uint num_events_in_wait_list, cl_event const * event_wait_list, cl_event * event)} */
-    @NativeType("cl_int")
-    public static int clEnqueueWriteImage(@NativeType("cl_command_queue") long command_queue, @NativeType("cl_mem") long image, @NativeType("cl_bool") boolean blocking_write, @NativeType("size_t const *") PointerBuffer origin, @NativeType("size_t const *") PointerBuffer region, @NativeType("size_t") long input_row_pitch, @NativeType("size_t") long input_slice_pitch, @NativeType("void const *") float[] ptr, @NativeType("cl_event const *") @Nullable PointerBuffer event_wait_list, @NativeType("cl_event *") @Nullable PointerBuffer event) {
-        long __functionAddress = CL.getICD().clEnqueueWriteImage;
-		if (!blocking_write) { throw new IllegalArgumentException("Non blocking writes cannot be used when the ptr parameter is a Java array."); }
-        if (CHECKS) {
-            check(command_queue);
-            check(image);
-            check(origin, 3);
-            check(region, 3);
-            checkSafe(event, 1);
-        }
-        return callPPPPPPPPPI(command_queue, image, blocking_write ? 1 : 0, memAddress(origin), memAddress(region), input_row_pitch, input_slice_pitch, ptr, remainingSafe(event_wait_list), memAddressSafe(event_wait_list), memAddressSafe(event), __functionAddress);
-    }
-
-    /** {@code cl_int clEnqueueWriteImage(cl_command_queue command_queue, cl_mem image, cl_bool blocking_write, size_t const * origin, size_t const * region, size_t input_row_pitch, size_t input_slice_pitch, void const * ptr, cl_uint num_events_in_wait_list, cl_event const * event_wait_list, cl_event * event)} */
-    @NativeType("cl_int")
-    public static int clEnqueueWriteImage(@NativeType("cl_command_queue") long command_queue, @NativeType("cl_mem") long image, @NativeType("cl_bool") boolean blocking_write, @NativeType("size_t const *") PointerBuffer origin, @NativeType("size_t const *") PointerBuffer region, @NativeType("size_t") long input_row_pitch, @NativeType("size_t") long input_slice_pitch, @NativeType("void const *") double[] ptr, @NativeType("cl_event const *") @Nullable PointerBuffer event_wait_list, @NativeType("cl_event *") @Nullable PointerBuffer event) {
-        long __functionAddress = CL.getICD().clEnqueueWriteImage;
-		if (!blocking_write) { throw new IllegalArgumentException("Non blocking writes cannot be used when the ptr parameter is a Java array."); }
-        if (CHECKS) {
-            check(command_queue);
-            check(image);
-            check(origin, 3);
-            check(region, 3);
-            checkSafe(event, 1);
-        }
-        return callPPPPPPPPPI(command_queue, image, blocking_write ? 1 : 0, memAddress(origin), memAddress(region), input_row_pitch, input_slice_pitch, ptr, remainingSafe(event_wait_list), memAddressSafe(event_wait_list), memAddressSafe(event), __functionAddress);
-    }
-
-    /** {@code void * clEnqueueMapImage(cl_command_queue command_queue, cl_mem image, cl_bool blocking_map, cl_map_flags map_flags, size_t const * origin, size_t const * region, size_t * image_row_pitch, size_t * image_slice_pitch, cl_uint num_events_in_wait_list, cl_event const * event_wait_list, cl_event * event, cl_int * errcode_ret)} */
-    @NativeType("void *")
-    public static @Nullable ByteBuffer clEnqueueMapImage(@NativeType("cl_command_queue") long command_queue, @NativeType("cl_mem") long image, @NativeType("cl_bool") boolean blocking_map, @NativeType("cl_map_flags") long map_flags, @NativeType("size_t const *") PointerBuffer origin, @NativeType("size_t const *") PointerBuffer region, @NativeType("size_t *") PointerBuffer image_row_pitch, @NativeType("size_t *") @Nullable PointerBuffer image_slice_pitch, @NativeType("cl_event const *") @Nullable PointerBuffer event_wait_list, @NativeType("cl_event *") @Nullable PointerBuffer event, @NativeType("cl_int *") int @Nullable [] errcode_ret, @Nullable ByteBuffer old_buffer) {
-        long __functionAddress = CL.getICD().clEnqueueMapImage;
-        if (CHECKS) {
-            check(command_queue);
-            check(image);
-            check(origin, 3);
-            check(region, 3);
-            check(image_row_pitch, 1);
-            checkSafe(image_slice_pitch, 1);
-            checkSafe(event, 1);
-            checkSafe(errcode_ret, 1);
-        }
-        long __result = callPPJPPPPPPPP(command_queue, image, blocking_map ? 1 : 0, map_flags, memAddress(origin), memAddress(region), memAddress(image_row_pitch), memAddressSafe(image_slice_pitch), remainingSafe(event_wait_list), memAddressSafe(event_wait_list), memAddressSafe(event), errcode_ret, __functionAddress);
-        int length = (int)getMemObjectInfoPointer(image, CL_MEM_SIZE);
-        return apiGetMappedBuffer(old_buffer, __result, length);
-    }
-
-    /** {@code void * clEnqueueMapImage(cl_command_queue command_queue, cl_mem image, cl_bool blocking_map, cl_map_flags map_flags, size_t const * origin, size_t const * region, size_t * image_row_pitch, size_t * image_slice_pitch, cl_uint num_events_in_wait_list, cl_event const * event_wait_list, cl_event * event, cl_int * errcode_ret)} */
-    @NativeType("void *")
-    public static @Nullable ByteBuffer clEnqueueMapImage(@NativeType("cl_command_queue") long command_queue, @NativeType("cl_mem") long image, @NativeType("cl_bool") boolean blocking_map, @NativeType("cl_map_flags") long map_flags, @NativeType("size_t const *") PointerBuffer origin, @NativeType("size_t const *") PointerBuffer region, @NativeType("size_t *") PointerBuffer image_row_pitch, @NativeType("size_t *") @Nullable PointerBuffer image_slice_pitch, @NativeType("cl_event const *") @Nullable PointerBuffer event_wait_list, @NativeType("cl_event *") @Nullable PointerBuffer event, @NativeType("cl_int *") int @Nullable [] errcode_ret, long length, @Nullable ByteBuffer old_buffer) {
-        long __functionAddress = CL.getICD().clEnqueueMapImage;
-        if (CHECKS) {
-            check(command_queue);
-            check(image);
-            check(origin, 3);
-            check(region, 3);
-            check(image_row_pitch, 1);
-            checkSafe(image_slice_pitch, 1);
-            checkSafe(event, 1);
-            checkSafe(errcode_ret, 1);
-        }
-        long __result = callPPJPPPPPPPP(command_queue, image, blocking_map ? 1 : 0, map_flags, memAddress(origin), memAddress(region), memAddress(image_row_pitch), memAddressSafe(image_slice_pitch), remainingSafe(event_wait_list), memAddressSafe(event_wait_list), memAddressSafe(event), errcode_ret, __functionAddress);
-        return apiGetMappedBuffer(old_buffer, __result, (int)length);
-    }
-
-    /** {@code cl_int clGetImageInfo(cl_mem image, cl_image_info param_name, size_t param_value_size, void * param_value, size_t * param_value_size_ret)} */
-    @NativeType("cl_int")
-    public static int clGetImageInfo(@NativeType("cl_mem") long image, @NativeType("cl_image_info") int param_name, @NativeType("void *") int @Nullable [] param_value, @NativeType("size_t *") @Nullable PointerBuffer param_value_size_ret) {
-        long __functionAddress = CL.getICD().clGetImageInfo;
-        if (CHECKS) {
-            check(image);
-            checkSafe(param_value_size_ret, 1);
-        }
-        return callPPPPI(image, param_name, Integer.toUnsignedLong(lengthSafe(param_value)) << 2, param_value, memAddressSafe(param_value_size_ret), __functionAddress);
-    }
-
-    /** {@code cl_int clGetMemObjectInfo(cl_mem memobj, cl_mem_info param_name, size_t param_value_size, void * param_value, size_t * param_value_size_ret)} */
-    @NativeType("cl_int")
-    public static int clGetMemObjectInfo(@NativeType("cl_mem") long memobj, @NativeType("cl_mem_info") int param_name, @NativeType("void *") int @Nullable [] param_value, @NativeType("size_t *") @Nullable PointerBuffer param_value_size_ret) {
-        long __functionAddress = CL.getICD().clGetMemObjectInfo;
-        if (CHECKS) {
-            check(memobj);
-            checkSafe(param_value_size_ret, 1);
-        }
-        return callPPPPI(memobj, param_name, Integer.toUnsignedLong(lengthSafe(param_value)) << 2, param_value, memAddressSafe(param_value_size_ret), __functionAddress);
-    }
-
-    /** {@code cl_int clGetMemObjectInfo(cl_mem memobj, cl_mem_info param_name, size_t param_value_size, void * param_value, size_t * param_value_size_ret)} */
-    @NativeType("cl_int")
-    public static int clGetMemObjectInfo(@NativeType("cl_mem") long memobj, @NativeType("cl_mem_info") int param_name, @NativeType("void *") long @Nullable [] param_value, @NativeType("size_t *") @Nullable PointerBuffer param_value_size_ret) {
-        long __functionAddress = CL.getICD().clGetMemObjectInfo;
-        if (CHECKS) {
-            check(memobj);
-            checkSafe(param_value_size_ret, 1);
-        }
-        return callPPPPI(memobj, param_name, Integer.toUnsignedLong(lengthSafe(param_value)) << 3, param_value, memAddressSafe(param_value_size_ret), __functionAddress);
-    }
-
-    /** {@code cl_sampler clCreateSampler(cl_context context, cl_bool normalized_coords, cl_addressing_mode addressing_mode, cl_filter_mode filter_mode, cl_int * errcode_ret)} */
-    @NativeType("cl_sampler")
-    public static long clCreateSampler(@NativeType("cl_context") long context, @NativeType("cl_bool") boolean normalized_coords, @NativeType("cl_addressing_mode") int addressing_mode, @NativeType("cl_filter_mode") int filter_mode, @NativeType("cl_int *") int @Nullable [] errcode_ret) {
-        long __functionAddress = CL.getICD().clCreateSampler;
-        if (CHECKS) {
-            check(context);
-            checkSafe(errcode_ret, 1);
-        }
-        return callPPP(context, normalized_coords ? 1 : 0, addressing_mode, filter_mode, errcode_ret, __functionAddress);
-    }
-
-    /** {@code cl_int clGetSamplerInfo(cl_sampler sampler, cl_sampler_info param_name, size_t param_value_size, void * param_value, size_t * param_value_size_ret)} */
-    @NativeType("cl_int")
-    public static int clGetSamplerInfo(@NativeType("cl_sampler") long sampler, @NativeType("cl_sampler_info") int param_name, @NativeType("void *") int @Nullable [] param_value, @NativeType("size_t *") @Nullable PointerBuffer param_value_size_ret) {
-        long __functionAddress = CL.getICD().clGetSamplerInfo;
-        if (CHECKS) {
-            check(sampler);
-            checkSafe(param_value_size_ret, 1);
-        }
-        return callPPPPI(sampler, param_name, Integer.toUnsignedLong(lengthSafe(param_value)) << 2, param_value, memAddressSafe(param_value_size_ret), __functionAddress);
-    }
-
-    /** {@code cl_program clCreateProgramWithSource(cl_context context, cl_uint count, cl_char const ** strings, size_t const * lengths, cl_int * errcode_ret)} */
-    @NativeType("cl_program")
-    public static long clCreateProgramWithSource(@NativeType("cl_context") long context, @NativeType("cl_char const **") PointerBuffer strings, @NativeType("size_t const *") @Nullable PointerBuffer lengths, @NativeType("cl_int *") int @Nullable [] errcode_ret) {
-        long __functionAddress = CL.getICD().clCreateProgramWithSource;
-        if (CHECKS) {
-            check(context);
-            checkSafe(lengths, strings.remaining());
-            checkSafe(errcode_ret, 1);
-        }
-        return callPPPPP(context, strings.remaining(), memAddress(strings), memAddressSafe(lengths), errcode_ret, __functionAddress);
-    }
-
-    /** {@code cl_program clCreateProgramWithBinary(cl_context context, cl_uint num_devices, cl_device_id const * device_list, size_t const * lengths, cl_uchar const ** binaries, cl_int * binary_status, cl_int * errcode_ret)} */
-    @NativeType("cl_program")
-    public static long clCreateProgramWithBinary(@NativeType("cl_context") long context, @NativeType("cl_device_id const *") PointerBuffer device_list, @NativeType("size_t const *") PointerBuffer lengths, @NativeType("cl_uchar const **") PointerBuffer binaries, @NativeType("cl_int *") int @Nullable [] binary_status, @NativeType("cl_int *") int @Nullable [] errcode_ret) {
-        long __functionAddress = CL.getICD().clCreateProgramWithBinary;
-        if (CHECKS) {
-            check(context);
-            check(device_list, binaries.remaining());
-            check(lengths, binaries.remaining());
-            checkSafe(binary_status, binaries.remaining());
-            checkSafe(errcode_ret, 1);
-        }
-        return callPPPPPPP(context, binaries.remaining(), memAddress(device_list), memAddress(lengths), memAddress(binaries), binary_status, errcode_ret, __functionAddress);
-    }
-
-    /** {@code cl_int clGetProgramInfo(cl_program program, cl_program_info param_name, size_t param_value_size, void * param_value, size_t * param_value_size_ret)} */
-    @NativeType("cl_int")
-    public static int clGetProgramInfo(@NativeType("cl_program") long program, @NativeType("cl_program_info") int param_name, @NativeType("void *") int @Nullable [] param_value, @NativeType("size_t *") @Nullable PointerBuffer param_value_size_ret) {
-        long __functionAddress = CL.getICD().clGetProgramInfo;
-        if (CHECKS) {
-            check(program);
-            checkSafe(param_value_size_ret, 1);
-        }
-        return callPPPPI(program, param_name, Integer.toUnsignedLong(lengthSafe(param_value)) << 2, param_value, memAddressSafe(param_value_size_ret), __functionAddress);
-    }
-
-    /** {@code cl_int clGetProgramBuildInfo(cl_program program, cl_device_id device, cl_program_info param_name, size_t param_value_size, void * param_value, size_t * param_value_size_ret)} */
-    @NativeType("cl_int")
-    public static int clGetProgramBuildInfo(@NativeType("cl_program") long program, @NativeType("cl_device_id") long device, @NativeType("cl_program_info") int param_name, @NativeType("void *") int @Nullable [] param_value, @NativeType("size_t *") @Nullable PointerBuffer param_value_size_ret) {
-        long __functionAddress = CL.getICD().clGetProgramBuildInfo;
-        if (CHECKS) {
-            check(program);
-            check(device);
-            checkSafe(param_value_size_ret, 1);
-        }
-        return callPPPPPI(program, device, param_name, Integer.toUnsignedLong(lengthSafe(param_value)) << 2, param_value, memAddressSafe(param_value_size_ret), __functionAddress);
-    }
-
-    /** {@code cl_kernel clCreateKernel(cl_program program, cl_char const * kernel_name, cl_int * errcode_ret)} */
-    @NativeType("cl_kernel")
-    public static long clCreateKernel(@NativeType("cl_program") long program, @NativeType("cl_char const *") ByteBuffer kernel_name, @NativeType("cl_int *") int @Nullable [] errcode_ret) {
-        long __functionAddress = CL.getICD().clCreateKernel;
-        if (CHECKS) {
-            check(program);
-            checkNT1(kernel_name);
-            checkSafe(errcode_ret, 1);
-        }
-        return callPPPP(program, memAddress(kernel_name), errcode_ret, __functionAddress);
-    }
-
-    /** {@code cl_kernel clCreateKernel(cl_program program, cl_char const * kernel_name, cl_int * errcode_ret)} */
-    @NativeType("cl_kernel")
-    public static long clCreateKernel(@NativeType("cl_program") long program, @NativeType("cl_char const *") CharSequence kernel_name, @NativeType("cl_int *") int @Nullable [] errcode_ret) {
-        long __functionAddress = CL.getICD().clCreateKernel;
-        if (CHECKS) {
-            check(program);
-            checkSafe(errcode_ret, 1);
-        }
-        MemoryStack stack = stackGet(); int stackPointer = stack.getPointer();
-        try {
-            stack.nASCII(kernel_name, true);
-            long kernel_nameEncoded = stack.getPointerAddress();
-            return callPPPP(program, kernel_nameEncoded, errcode_ret, __functionAddress);
-        } finally {
-            stack.setPointer(stackPointer);
-        }
-    }
-
-    /** {@code cl_int clCreateKernelsInProgram(cl_program program, cl_uint num_kernels, cl_kernel * kernels, cl_uint * num_kernels_ret)} */
-    @NativeType("cl_int")
-    public static int clCreateKernelsInProgram(@NativeType("cl_program") long program, @NativeType("cl_kernel *") @Nullable PointerBuffer kernels, @NativeType("cl_uint *") int @Nullable [] num_kernels_ret) {
-        long __functionAddress = CL.getICD().clCreateKernelsInProgram;
-        if (CHECKS) {
-            check(program);
-            checkSafe(num_kernels_ret, 1);
-        }
-        return callPPPI(program, remainingSafe(kernels), memAddressSafe(kernels), num_kernels_ret, __functionAddress);
-    }
-
-    /** {@code cl_int clSetKernelArg(cl_kernel kernel, cl_uint arg_index, size_t arg_size, void const * arg_value)} */
-    @NativeType("cl_int")
-    public static int clSetKernelArg(@NativeType("cl_kernel") long kernel, @NativeType("cl_uint") int arg_index, @NativeType("void const *") short[] arg_value) {
-        long __functionAddress = CL.getICD().clSetKernelArg;
-        if (CHECKS) {
-            check(kernel);
-        }
-        return callPPPI(kernel, arg_index, Integer.toUnsignedLong(arg_value.length) << 1, arg_value, __functionAddress);
-    }
-
-    /** {@code cl_int clSetKernelArg(cl_kernel kernel, cl_uint arg_index, size_t arg_size, void const * arg_value)} */
-    @NativeType("cl_int")
-    public static int clSetKernelArg(@NativeType("cl_kernel") long kernel, @NativeType("cl_uint") int arg_index, @NativeType("void const *") int[] arg_value) {
-        long __functionAddress = CL.getICD().clSetKernelArg;
-        if (CHECKS) {
-            check(kernel);
-        }
-        return callPPPI(kernel, arg_index, Integer.toUnsignedLong(arg_value.length) << 2, arg_value, __functionAddress);
-    }
-
-    /** {@code cl_int clSetKernelArg(cl_kernel kernel, cl_uint arg_index, size_t arg_size, void const * arg_value)} */
-    @NativeType("cl_int")
-    public static int clSetKernelArg(@NativeType("cl_kernel") long kernel, @NativeType("cl_uint") int arg_index, @NativeType("void const *") long[] arg_value) {
-        long __functionAddress = CL.getICD().clSetKernelArg;
-        if (CHECKS) {
-            check(kernel);
-        }
-        return callPPPI(kernel, arg_index, Integer.toUnsignedLong(arg_value.length) << 3, arg_value, __functionAddress);
-    }
-
-    /** {@code cl_int clSetKernelArg(cl_kernel kernel, cl_uint arg_index, size_t arg_size, void const * arg_value)} */
-    @NativeType("cl_int")
-    public static int clSetKernelArg(@NativeType("cl_kernel") long kernel, @NativeType("cl_uint") int arg_index, @NativeType("void const *") float[] arg_value) {
-        long __functionAddress = CL.getICD().clSetKernelArg;
-        if (CHECKS) {
-            check(kernel);
-        }
-        return callPPPI(kernel, arg_index, Integer.toUnsignedLong(arg_value.length) << 2, arg_value, __functionAddress);
-    }
-
-    /** {@code cl_int clSetKernelArg(cl_kernel kernel, cl_uint arg_index, size_t arg_size, void const * arg_value)} */
-    @NativeType("cl_int")
-    public static int clSetKernelArg(@NativeType("cl_kernel") long kernel, @NativeType("cl_uint") int arg_index, @NativeType("void const *") double[] arg_value) {
-        long __functionAddress = CL.getICD().clSetKernelArg;
-        if (CHECKS) {
-            check(kernel);
-        }
-        return callPPPI(kernel, arg_index, Integer.toUnsignedLong(arg_value.length) << 3, arg_value, __functionAddress);
-    }
-
-    /** {@code cl_int clGetKernelInfo(cl_kernel kernel, cl_kernel_info param_name, size_t param_value_size, void * param_value, size_t * param_value_size_ret)} */
-    @NativeType("cl_int")
-    public static int clGetKernelInfo(@NativeType("cl_kernel") long kernel, @NativeType("cl_kernel_info") int param_name, @NativeType("void *") int @Nullable [] param_value, @NativeType("size_t *") @Nullable PointerBuffer param_value_size_ret) {
-        long __functionAddress = CL.getICD().clGetKernelInfo;
-        if (CHECKS) {
-            check(kernel);
-            checkSafe(param_value_size_ret, 1);
-        }
-        return callPPPPI(kernel, param_name, Integer.toUnsignedLong(lengthSafe(param_value)) << 2, param_value, memAddressSafe(param_value_size_ret), __functionAddress);
-    }
-
-    /** {@code cl_int clGetKernelWorkGroupInfo(cl_kernel kernel, cl_device_id device, cl_kernel_work_group_info param_name, size_t param_value_size, void * param_value, size_t * param_value_size_ret)} */
-    @NativeType("cl_int")
-    public static int clGetKernelWorkGroupInfo(@NativeType("cl_kernel") long kernel, @NativeType("cl_device_id") long device, @NativeType("cl_kernel_work_group_info") int param_name, @NativeType("void *") int @Nullable [] param_value, @NativeType("size_t *") @Nullable PointerBuffer param_value_size_ret) {
-        long __functionAddress = CL.getICD().clGetKernelWorkGroupInfo;
-        if (CHECKS) {
-            check(kernel);
-            check(device);
-            checkSafe(param_value_size_ret, 1);
-        }
-        return callPPPPPI(kernel, device, param_name, Integer.toUnsignedLong(lengthSafe(param_value)) << 2, param_value, memAddressSafe(param_value_size_ret), __functionAddress);
-    }
-
-    /** {@code cl_int clGetKernelWorkGroupInfo(cl_kernel kernel, cl_device_id device, cl_kernel_work_group_info param_name, size_t param_value_size, void * param_value, size_t * param_value_size_ret)} */
-    @NativeType("cl_int")
-    public static int clGetKernelWorkGroupInfo(@NativeType("cl_kernel") long kernel, @NativeType("cl_device_id") long device, @NativeType("cl_kernel_work_group_info") int param_name, @NativeType("void *") long @Nullable [] param_value, @NativeType("size_t *") @Nullable PointerBuffer param_value_size_ret) {
-        long __functionAddress = CL.getICD().clGetKernelWorkGroupInfo;
-        if (CHECKS) {
-            check(kernel);
-            check(device);
-            checkSafe(param_value_size_ret, 1);
-        }
-        return callPPPPPI(kernel, device, param_name, Integer.toUnsignedLong(lengthSafe(param_value)) << 3, param_value, memAddressSafe(param_value_size_ret), __functionAddress);
-    }
-
-    /** {@code cl_int clGetEventInfo(cl_event event, cl_event_info param_name, size_t param_value_size, void * param_value, size_t * param_value_size_ret)} */
-    @NativeType("cl_int")
-    public static int clGetEventInfo(@NativeType("cl_event") long event, @NativeType("cl_event_info") int param_name, @NativeType("void *") int @Nullable [] param_value, @NativeType("size_t *") @Nullable PointerBuffer param_value_size_ret) {
-        long __functionAddress = CL.getICD().clGetEventInfo;
-        if (CHECKS) {
-            check(event);
-            checkSafe(param_value_size_ret, 1);
-        }
-        return callPPPPI(event, param_name, Integer.toUnsignedLong(lengthSafe(param_value)) << 2, param_value, memAddressSafe(param_value_size_ret), __functionAddress);
-    }
-
-    /** {@code cl_int clGetEventProfilingInfo(cl_event event, cl_profiling_info param_name, size_t param_value_size, void * param_value, size_t * param_value_size_ret)} */
-    @NativeType("cl_int")
-    public static int clGetEventProfilingInfo(@NativeType("cl_event") long event, @NativeType("cl_profiling_info") int param_name, @NativeType("void *") long @Nullable [] param_value, @NativeType("size_t *") @Nullable PointerBuffer param_value_size_ret) {
-        long __functionAddress = CL.getICD().clGetEventProfilingInfo;
-        if (CHECKS) {
-            check(event);
-            checkSafe(param_value_size_ret, 1);
-        }
-        return callPPPPI(event, param_name, Integer.toUnsignedLong(lengthSafe(param_value)) << 3, param_value, memAddressSafe(param_value_size_ret), __functionAddress);
     }
 
     private static long getMemObjectInfoPointer(long cl_mem, int param_name) {

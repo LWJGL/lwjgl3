@@ -10,7 +10,6 @@ import java.nio.*;
 import org.lwjgl.system.*;
 
 import static org.lwjgl.system.Checks.*;
-import static org.lwjgl.system.JNI.*;
 import static org.lwjgl.system.MemoryStack.*;
 import static org.lwjgl.system.MemoryUtil.*;
 
@@ -46,9 +45,10 @@ public class NVTransformFeedback2 {
 
     /** {@code void glDeleteTransformFeedbacksNV(GLsizei n, GLuint const * ids)} */
     public static void glDeleteTransformFeedbacksNV(@NativeType("GLuint const *") int id) {
-        MemoryStack stack = stackGet(); int stackPointer = stack.getPointer();
+        var stack = stackGet();
+        var stackPointer = stack.getPointer();
         try {
-            IntBuffer ids = stack.ints(id);
+            var ids = stack.ints(id);
             nglDeleteTransformFeedbacksNV(1, memAddress(ids));
         } finally {
             stack.setPointer(stackPointer);
@@ -69,11 +69,11 @@ public class NVTransformFeedback2 {
     }
 
     /** {@code void glGenTransformFeedbacksNV(GLsizei n, GLuint * ids)} */
-    @NativeType("void")
-    public static int glGenTransformFeedbacksNV() {
-        MemoryStack stack = stackGet(); int stackPointer = stack.getPointer();
+    public static @NativeType("void") int glGenTransformFeedbacksNV() {
+        var stack = stackGet();
+        var stackPointer = stack.getPointer();
         try {
-            IntBuffer ids = stack.callocInt(1);
+            var ids = stack.callocInt(1);
             nglGenTransformFeedbacksNV(1, memAddress(ids));
             return ids.get(0);
         } finally {
@@ -84,8 +84,7 @@ public class NVTransformFeedback2 {
     // --- [ glIsTransformFeedbackNV ] ---
 
     /** {@code GLboolean glIsTransformFeedbackNV(GLuint id)} */
-    @NativeType("GLboolean")
-    public static native boolean glIsTransformFeedbackNV(@NativeType("GLuint") int id);
+    public static native @NativeType("GLboolean") boolean glIsTransformFeedbackNV(@NativeType("GLuint") int id);
 
     // --- [ glPauseTransformFeedbackNV ] ---
 
@@ -101,24 +100,5 @@ public class NVTransformFeedback2 {
 
     /** {@code void glDrawTransformFeedbackNV(GLenum mode, GLuint id)} */
     public static native void glDrawTransformFeedbackNV(@NativeType("GLenum") int mode, @NativeType("GLuint") int id);
-
-    /** {@code void glDeleteTransformFeedbacksNV(GLsizei n, GLuint const * ids)} */
-    public static void glDeleteTransformFeedbacksNV(@NativeType("GLuint const *") int[] ids) {
-        long __functionAddress = GL.getICD().glDeleteTransformFeedbacksNV;
-        if (CHECKS) {
-            check(__functionAddress);
-        }
-        callPV(ids.length, ids, __functionAddress);
-    }
-
-    /** {@code void glGenTransformFeedbacksNV(GLsizei n, GLuint * ids)} */
-    public static void glGenTransformFeedbacksNV(@NativeType("GLuint *") int[] ids) {
-        long __functionAddress = GL.getICD().glGenTransformFeedbacksNV;
-        if (CHECKS) {
-            check(__functionAddress);
-            check(ids, 1);
-        }
-        callPV(ids.length, ids, __functionAddress);
-    }
 
 }

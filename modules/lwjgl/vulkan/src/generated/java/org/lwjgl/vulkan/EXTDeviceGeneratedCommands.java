@@ -7,15 +7,33 @@ package org.lwjgl.vulkan;
 
 import org.jspecify.annotations.*;
 
+import java.lang.foreign.*;
 import java.nio.*;
 
 import org.lwjgl.system.*;
+import org.lwjgl.system.ffm.*;
 
 import static org.lwjgl.system.Checks.*;
-import static org.lwjgl.system.JNI.*;
 import static org.lwjgl.system.MemoryUtil.*;
+import static org.lwjgl.system.ffm.FFM.*;
 
 public class EXTDeviceGeneratedCommands {
+
+    public static final Binding $ = ffmGenerate(Binding.class, VK.LIBRARY_CONFIG);
+
+    @FFMFunctionAddress
+    @FFMPrefix("vk")
+    public interface Binding {
+        void GetGeneratedCommandsMemoryRequirementsEXT(MemorySegment __functionAddress, @FFMPointer long device, @FFMPointer long pInfo, @FFMPointer long pMemoryRequirements);
+        void CmdPreprocessGeneratedCommandsEXT(MemorySegment __functionAddress, @FFMPointer long commandBuffer, @FFMPointer long pGeneratedCommandsInfo, @FFMPointer long stateCommandBuffer);
+        void CmdExecuteGeneratedCommandsEXT(MemorySegment __functionAddress, @FFMPointer long commandBuffer, @FFMBooleanInt boolean isPreprocessed, @FFMPointer long pGeneratedCommandsInfo);
+        int CreateIndirectCommandsLayoutEXT(MemorySegment __functionAddress, @FFMPointer long device, @FFMPointer long pCreateInfo, @FFMNullable @FFMPointer long pAllocator, @FFMPointer long pIndirectCommandsLayout);
+        void DestroyIndirectCommandsLayoutEXT(MemorySegment __functionAddress, @FFMPointer long device, long indirectCommandsLayout, @FFMNullable @FFMPointer long pAllocator);
+        int CreateIndirectExecutionSetEXT(MemorySegment __functionAddress, @FFMPointer long device, @FFMPointer long pCreateInfo, @FFMNullable @FFMPointer long pAllocator, @FFMPointer long pIndirectExecutionSet);
+        void DestroyIndirectExecutionSetEXT(MemorySegment __functionAddress, @FFMPointer long device, long indirectExecutionSet, @FFMNullable @FFMPointer long pAllocator);
+        void UpdateIndirectExecutionSetPipelineEXT(MemorySegment __functionAddress, @FFMPointer long device, long indirectExecutionSet, @FFMUnsigned int executionSetWriteCount, @FFMPointer long pExecutionSetWrites);
+        void UpdateIndirectExecutionSetShaderEXT(MemorySegment __functionAddress, @FFMPointer long device, long indirectExecutionSet, @FFMUnsigned int executionSetWriteCount, @FFMPointer long pExecutionSetWrites);
+    }
 
     public static final int VK_EXT_DEVICE_GENERATED_COMMANDS_SPEC_VERSION = 1;
 
@@ -85,11 +103,8 @@ public class EXTDeviceGeneratedCommands {
 
     /** {@code void vkGetGeneratedCommandsMemoryRequirementsEXT(VkDevice device, VkGeneratedCommandsMemoryRequirementsInfoEXT const * pInfo, VkMemoryRequirements2 * pMemoryRequirements)} */
     public static void nvkGetGeneratedCommandsMemoryRequirementsEXT(VkDevice device, long pInfo, long pMemoryRequirements) {
-        long __functionAddress = device.getCapabilities().vkGetGeneratedCommandsMemoryRequirementsEXT;
-        if (CHECKS) {
-            check(__functionAddress);
-        }
-        callPPPV(device.address(), pInfo, pMemoryRequirements, __functionAddress);
+        var __functionAddress = device.capabilities().vkGetGeneratedCommandsMemoryRequirementsEXT;
+        $.GetGeneratedCommandsMemoryRequirementsEXT(__functionAddress, device.address(), pInfo, pMemoryRequirements);
     }
 
     /** {@code void vkGetGeneratedCommandsMemoryRequirementsEXT(VkDevice device, VkGeneratedCommandsMemoryRequirementsInfoEXT const * pInfo, VkMemoryRequirements2 * pMemoryRequirements)} */
@@ -101,11 +116,8 @@ public class EXTDeviceGeneratedCommands {
 
     /** {@code void vkCmdPreprocessGeneratedCommandsEXT(VkCommandBuffer commandBuffer, VkGeneratedCommandsInfoEXT const * pGeneratedCommandsInfo, VkCommandBuffer stateCommandBuffer)} */
     public static void nvkCmdPreprocessGeneratedCommandsEXT(VkCommandBuffer commandBuffer, long pGeneratedCommandsInfo, VkCommandBuffer stateCommandBuffer) {
-        long __functionAddress = commandBuffer.getCapabilities().vkCmdPreprocessGeneratedCommandsEXT;
-        if (CHECKS) {
-            check(__functionAddress);
-        }
-        callPPPV(commandBuffer.address(), pGeneratedCommandsInfo, stateCommandBuffer.address(), __functionAddress);
+        var __functionAddress = commandBuffer.capabilities().vkCmdPreprocessGeneratedCommandsEXT;
+        $.CmdPreprocessGeneratedCommandsEXT(__functionAddress, commandBuffer.address(), pGeneratedCommandsInfo, stateCommandBuffer.address());
     }
 
     /** {@code void vkCmdPreprocessGeneratedCommandsEXT(VkCommandBuffer commandBuffer, VkGeneratedCommandsInfoEXT const * pGeneratedCommandsInfo, VkCommandBuffer stateCommandBuffer)} */
@@ -117,11 +129,8 @@ public class EXTDeviceGeneratedCommands {
 
     /** {@code void vkCmdExecuteGeneratedCommandsEXT(VkCommandBuffer commandBuffer, VkBool32 isPreprocessed, VkGeneratedCommandsInfoEXT const * pGeneratedCommandsInfo)} */
     public static void nvkCmdExecuteGeneratedCommandsEXT(VkCommandBuffer commandBuffer, int isPreprocessed, long pGeneratedCommandsInfo) {
-        long __functionAddress = commandBuffer.getCapabilities().vkCmdExecuteGeneratedCommandsEXT;
-        if (CHECKS) {
-            check(__functionAddress);
-        }
-        callPPV(commandBuffer.address(), isPreprocessed, pGeneratedCommandsInfo, __functionAddress);
+        var __functionAddress = commandBuffer.capabilities().vkCmdExecuteGeneratedCommandsEXT;
+        $.CmdExecuteGeneratedCommandsEXT(__functionAddress, commandBuffer.address(), isPreprocessed != 0, pGeneratedCommandsInfo);
     }
 
     /** {@code void vkCmdExecuteGeneratedCommandsEXT(VkCommandBuffer commandBuffer, VkBool32 isPreprocessed, VkGeneratedCommandsInfoEXT const * pGeneratedCommandsInfo)} */
@@ -133,17 +142,15 @@ public class EXTDeviceGeneratedCommands {
 
     /** {@code VkResult vkCreateIndirectCommandsLayoutEXT(VkDevice device, VkIndirectCommandsLayoutCreateInfoEXT const * pCreateInfo, VkAllocationCallbacks const * pAllocator, VkIndirectCommandsLayoutEXT * pIndirectCommandsLayout)} */
     public static int nvkCreateIndirectCommandsLayoutEXT(VkDevice device, long pCreateInfo, long pAllocator, long pIndirectCommandsLayout) {
-        long __functionAddress = device.getCapabilities().vkCreateIndirectCommandsLayoutEXT;
+        var __functionAddress = device.capabilities().vkCreateIndirectCommandsLayoutEXT;
         if (CHECKS) {
-            check(__functionAddress);
             VkIndirectCommandsLayoutCreateInfoEXT.validate(pCreateInfo);
         }
-        return callPPPPI(device.address(), pCreateInfo, pAllocator, pIndirectCommandsLayout, __functionAddress);
+        return $.CreateIndirectCommandsLayoutEXT(__functionAddress, device.address(), pCreateInfo, pAllocator, pIndirectCommandsLayout);
     }
 
     /** {@code VkResult vkCreateIndirectCommandsLayoutEXT(VkDevice device, VkIndirectCommandsLayoutCreateInfoEXT const * pCreateInfo, VkAllocationCallbacks const * pAllocator, VkIndirectCommandsLayoutEXT * pIndirectCommandsLayout)} */
-    @NativeType("VkResult")
-    public static int vkCreateIndirectCommandsLayoutEXT(VkDevice device, @NativeType("VkIndirectCommandsLayoutCreateInfoEXT const *") VkIndirectCommandsLayoutCreateInfoEXT pCreateInfo, @NativeType("VkAllocationCallbacks const *") @Nullable VkAllocationCallbacks pAllocator, @NativeType("VkIndirectCommandsLayoutEXT *") LongBuffer pIndirectCommandsLayout) {
+    public static @NativeType("VkResult") int vkCreateIndirectCommandsLayoutEXT(VkDevice device, @NativeType("VkIndirectCommandsLayoutCreateInfoEXT const *") VkIndirectCommandsLayoutCreateInfoEXT pCreateInfo, @Nullable @NativeType("VkAllocationCallbacks const *") VkAllocationCallbacks pAllocator, @NativeType("VkIndirectCommandsLayoutEXT *") LongBuffer pIndirectCommandsLayout) {
         if (CHECKS) {
             check(pIndirectCommandsLayout, 1);
         }
@@ -154,15 +161,12 @@ public class EXTDeviceGeneratedCommands {
 
     /** {@code void vkDestroyIndirectCommandsLayoutEXT(VkDevice device, VkIndirectCommandsLayoutEXT indirectCommandsLayout, VkAllocationCallbacks const * pAllocator)} */
     public static void nvkDestroyIndirectCommandsLayoutEXT(VkDevice device, long indirectCommandsLayout, long pAllocator) {
-        long __functionAddress = device.getCapabilities().vkDestroyIndirectCommandsLayoutEXT;
-        if (CHECKS) {
-            check(__functionAddress);
-        }
-        callPJPV(device.address(), indirectCommandsLayout, pAllocator, __functionAddress);
+        var __functionAddress = device.capabilities().vkDestroyIndirectCommandsLayoutEXT;
+        $.DestroyIndirectCommandsLayoutEXT(__functionAddress, device.address(), indirectCommandsLayout, pAllocator);
     }
 
     /** {@code void vkDestroyIndirectCommandsLayoutEXT(VkDevice device, VkIndirectCommandsLayoutEXT indirectCommandsLayout, VkAllocationCallbacks const * pAllocator)} */
-    public static void vkDestroyIndirectCommandsLayoutEXT(VkDevice device, @NativeType("VkIndirectCommandsLayoutEXT") long indirectCommandsLayout, @NativeType("VkAllocationCallbacks const *") @Nullable VkAllocationCallbacks pAllocator) {
+    public static void vkDestroyIndirectCommandsLayoutEXT(VkDevice device, @NativeType("VkIndirectCommandsLayoutEXT") long indirectCommandsLayout, @Nullable @NativeType("VkAllocationCallbacks const *") VkAllocationCallbacks pAllocator) {
         nvkDestroyIndirectCommandsLayoutEXT(device, indirectCommandsLayout, memAddressSafe(pAllocator));
     }
 
@@ -170,16 +174,12 @@ public class EXTDeviceGeneratedCommands {
 
     /** {@code VkResult vkCreateIndirectExecutionSetEXT(VkDevice device, VkIndirectExecutionSetCreateInfoEXT const * pCreateInfo, VkAllocationCallbacks const * pAllocator, VkIndirectExecutionSetEXT * pIndirectExecutionSet)} */
     public static int nvkCreateIndirectExecutionSetEXT(VkDevice device, long pCreateInfo, long pAllocator, long pIndirectExecutionSet) {
-        long __functionAddress = device.getCapabilities().vkCreateIndirectExecutionSetEXT;
-        if (CHECKS) {
-            check(__functionAddress);
-        }
-        return callPPPPI(device.address(), pCreateInfo, pAllocator, pIndirectExecutionSet, __functionAddress);
+        var __functionAddress = device.capabilities().vkCreateIndirectExecutionSetEXT;
+        return $.CreateIndirectExecutionSetEXT(__functionAddress, device.address(), pCreateInfo, pAllocator, pIndirectExecutionSet);
     }
 
     /** {@code VkResult vkCreateIndirectExecutionSetEXT(VkDevice device, VkIndirectExecutionSetCreateInfoEXT const * pCreateInfo, VkAllocationCallbacks const * pAllocator, VkIndirectExecutionSetEXT * pIndirectExecutionSet)} */
-    @NativeType("VkResult")
-    public static int vkCreateIndirectExecutionSetEXT(VkDevice device, @NativeType("VkIndirectExecutionSetCreateInfoEXT const *") VkIndirectExecutionSetCreateInfoEXT pCreateInfo, @NativeType("VkAllocationCallbacks const *") @Nullable VkAllocationCallbacks pAllocator, @NativeType("VkIndirectExecutionSetEXT *") LongBuffer pIndirectExecutionSet) {
+    public static @NativeType("VkResult") int vkCreateIndirectExecutionSetEXT(VkDevice device, @NativeType("VkIndirectExecutionSetCreateInfoEXT const *") VkIndirectExecutionSetCreateInfoEXT pCreateInfo, @Nullable @NativeType("VkAllocationCallbacks const *") VkAllocationCallbacks pAllocator, @NativeType("VkIndirectExecutionSetEXT *") LongBuffer pIndirectExecutionSet) {
         if (CHECKS) {
             check(pIndirectExecutionSet, 1);
         }
@@ -190,15 +190,12 @@ public class EXTDeviceGeneratedCommands {
 
     /** {@code void vkDestroyIndirectExecutionSetEXT(VkDevice device, VkIndirectExecutionSetEXT indirectExecutionSet, VkAllocationCallbacks const * pAllocator)} */
     public static void nvkDestroyIndirectExecutionSetEXT(VkDevice device, long indirectExecutionSet, long pAllocator) {
-        long __functionAddress = device.getCapabilities().vkDestroyIndirectExecutionSetEXT;
-        if (CHECKS) {
-            check(__functionAddress);
-        }
-        callPJPV(device.address(), indirectExecutionSet, pAllocator, __functionAddress);
+        var __functionAddress = device.capabilities().vkDestroyIndirectExecutionSetEXT;
+        $.DestroyIndirectExecutionSetEXT(__functionAddress, device.address(), indirectExecutionSet, pAllocator);
     }
 
     /** {@code void vkDestroyIndirectExecutionSetEXT(VkDevice device, VkIndirectExecutionSetEXT indirectExecutionSet, VkAllocationCallbacks const * pAllocator)} */
-    public static void vkDestroyIndirectExecutionSetEXT(VkDevice device, @NativeType("VkIndirectExecutionSetEXT") long indirectExecutionSet, @NativeType("VkAllocationCallbacks const *") @Nullable VkAllocationCallbacks pAllocator) {
+    public static void vkDestroyIndirectExecutionSetEXT(VkDevice device, @NativeType("VkIndirectExecutionSetEXT") long indirectExecutionSet, @Nullable @NativeType("VkAllocationCallbacks const *") VkAllocationCallbacks pAllocator) {
         nvkDestroyIndirectExecutionSetEXT(device, indirectExecutionSet, memAddressSafe(pAllocator));
     }
 
@@ -206,11 +203,8 @@ public class EXTDeviceGeneratedCommands {
 
     /** {@code void vkUpdateIndirectExecutionSetPipelineEXT(VkDevice device, VkIndirectExecutionSetEXT indirectExecutionSet, uint32_t executionSetWriteCount, VkWriteIndirectExecutionSetPipelineEXT const * pExecutionSetWrites)} */
     public static void nvkUpdateIndirectExecutionSetPipelineEXT(VkDevice device, long indirectExecutionSet, int executionSetWriteCount, long pExecutionSetWrites) {
-        long __functionAddress = device.getCapabilities().vkUpdateIndirectExecutionSetPipelineEXT;
-        if (CHECKS) {
-            check(__functionAddress);
-        }
-        callPJPV(device.address(), indirectExecutionSet, executionSetWriteCount, pExecutionSetWrites, __functionAddress);
+        var __functionAddress = device.capabilities().vkUpdateIndirectExecutionSetPipelineEXT;
+        $.UpdateIndirectExecutionSetPipelineEXT(__functionAddress, device.address(), indirectExecutionSet, executionSetWriteCount, pExecutionSetWrites);
     }
 
     /** {@code void vkUpdateIndirectExecutionSetPipelineEXT(VkDevice device, VkIndirectExecutionSetEXT indirectExecutionSet, uint32_t executionSetWriteCount, VkWriteIndirectExecutionSetPipelineEXT const * pExecutionSetWrites)} */
@@ -222,39 +216,13 @@ public class EXTDeviceGeneratedCommands {
 
     /** {@code void vkUpdateIndirectExecutionSetShaderEXT(VkDevice device, VkIndirectExecutionSetEXT indirectExecutionSet, uint32_t executionSetWriteCount, VkWriteIndirectExecutionSetShaderEXT const * pExecutionSetWrites)} */
     public static void nvkUpdateIndirectExecutionSetShaderEXT(VkDevice device, long indirectExecutionSet, int executionSetWriteCount, long pExecutionSetWrites) {
-        long __functionAddress = device.getCapabilities().vkUpdateIndirectExecutionSetShaderEXT;
-        if (CHECKS) {
-            check(__functionAddress);
-        }
-        callPJPV(device.address(), indirectExecutionSet, executionSetWriteCount, pExecutionSetWrites, __functionAddress);
+        var __functionAddress = device.capabilities().vkUpdateIndirectExecutionSetShaderEXT;
+        $.UpdateIndirectExecutionSetShaderEXT(__functionAddress, device.address(), indirectExecutionSet, executionSetWriteCount, pExecutionSetWrites);
     }
 
     /** {@code void vkUpdateIndirectExecutionSetShaderEXT(VkDevice device, VkIndirectExecutionSetEXT indirectExecutionSet, uint32_t executionSetWriteCount, VkWriteIndirectExecutionSetShaderEXT const * pExecutionSetWrites)} */
     public static void vkUpdateIndirectExecutionSetShaderEXT(VkDevice device, @NativeType("VkIndirectExecutionSetEXT") long indirectExecutionSet, @NativeType("VkWriteIndirectExecutionSetShaderEXT const *") VkWriteIndirectExecutionSetShaderEXT.Buffer pExecutionSetWrites) {
         nvkUpdateIndirectExecutionSetShaderEXT(device, indirectExecutionSet, pExecutionSetWrites.remaining(), pExecutionSetWrites.address());
-    }
-
-    /** {@code VkResult vkCreateIndirectCommandsLayoutEXT(VkDevice device, VkIndirectCommandsLayoutCreateInfoEXT const * pCreateInfo, VkAllocationCallbacks const * pAllocator, VkIndirectCommandsLayoutEXT * pIndirectCommandsLayout)} */
-    @NativeType("VkResult")
-    public static int vkCreateIndirectCommandsLayoutEXT(VkDevice device, @NativeType("VkIndirectCommandsLayoutCreateInfoEXT const *") VkIndirectCommandsLayoutCreateInfoEXT pCreateInfo, @NativeType("VkAllocationCallbacks const *") @Nullable VkAllocationCallbacks pAllocator, @NativeType("VkIndirectCommandsLayoutEXT *") long[] pIndirectCommandsLayout) {
-        long __functionAddress = device.getCapabilities().vkCreateIndirectCommandsLayoutEXT;
-        if (CHECKS) {
-            check(__functionAddress);
-            check(pIndirectCommandsLayout, 1);
-            VkIndirectCommandsLayoutCreateInfoEXT.validate(pCreateInfo.address());
-        }
-        return callPPPPI(device.address(), pCreateInfo.address(), memAddressSafe(pAllocator), pIndirectCommandsLayout, __functionAddress);
-    }
-
-    /** {@code VkResult vkCreateIndirectExecutionSetEXT(VkDevice device, VkIndirectExecutionSetCreateInfoEXT const * pCreateInfo, VkAllocationCallbacks const * pAllocator, VkIndirectExecutionSetEXT * pIndirectExecutionSet)} */
-    @NativeType("VkResult")
-    public static int vkCreateIndirectExecutionSetEXT(VkDevice device, @NativeType("VkIndirectExecutionSetCreateInfoEXT const *") VkIndirectExecutionSetCreateInfoEXT pCreateInfo, @NativeType("VkAllocationCallbacks const *") @Nullable VkAllocationCallbacks pAllocator, @NativeType("VkIndirectExecutionSetEXT *") long[] pIndirectExecutionSet) {
-        long __functionAddress = device.getCapabilities().vkCreateIndirectExecutionSetEXT;
-        if (CHECKS) {
-            check(__functionAddress);
-            check(pIndirectExecutionSet, 1);
-        }
-        return callPPPPI(device.address(), pCreateInfo.address(), memAddressSafe(pAllocator), pIndirectExecutionSet, __functionAddress);
     }
 
 }

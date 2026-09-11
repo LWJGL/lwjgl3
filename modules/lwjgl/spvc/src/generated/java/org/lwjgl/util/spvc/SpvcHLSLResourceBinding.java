@@ -13,7 +13,6 @@ import org.lwjgl.*;
 import org.lwjgl.system.*;
 
 import static org.lwjgl.system.MemoryUtil.*;
-import static org.lwjgl.system.MemoryStack.*;
 
 /**
  * <pre><code>
@@ -49,7 +48,7 @@ public class SpvcHLSLResourceBinding extends Struct<SpvcHLSLResourceBinding> imp
     static {
         SpvcHLSLResourceBindingMapping.createSafe(NULL);
 
-        Layout layout = __struct(
+        var layout = __struct(
             __member(4),
             __member(4),
             __member(4),
@@ -87,33 +86,27 @@ public class SpvcHLSLResourceBinding extends Struct<SpvcHLSLResourceBinding> imp
      * <p>The created instance holds a strong reference to the container object.</p>
      */
     public SpvcHLSLResourceBinding(ByteBuffer container) {
-        super(memAddress(container), __checkContainer(container, SIZEOF));
+        __checkContainer(container, SIZEOF);
+        super(memAddress(container), container);
     }
 
     @Override
     public int sizeof() { return SIZEOF; }
 
     /** @return the value of the {@code stage} field. */
-    @NativeType("SpvExecutionModel")
-    public int stage() { return nstage(address()); }
+    public @NativeType("SpvExecutionModel") int stage() { return nstage(address()); }
     /** @return the value of the {@code desc_set} field. */
-    @NativeType("unsigned")
-    public int desc_set() { return ndesc_set(address()); }
+    public @NativeType("unsigned") int desc_set() { return ndesc_set(address()); }
     /** @return the value of the {@code binding} field. */
-    @NativeType("unsigned")
-    public int binding() { return nbinding(address()); }
+    public @NativeType("unsigned") int binding() { return nbinding(address()); }
     /** @return a {@link SpvcHLSLResourceBindingMapping} view of the {@code cbv} field. */
-    @NativeType("spvc_hlsl_resource_binding_mapping")
-    public SpvcHLSLResourceBindingMapping cbv() { return ncbv(address()); }
+    public @NativeType("spvc_hlsl_resource_binding_mapping") SpvcHLSLResourceBindingMapping cbv() { return ncbv(address()); }
     /** @return a {@link SpvcHLSLResourceBindingMapping} view of the {@code uav} field. */
-    @NativeType("spvc_hlsl_resource_binding_mapping")
-    public SpvcHLSLResourceBindingMapping uav() { return nuav(address()); }
+    public @NativeType("spvc_hlsl_resource_binding_mapping") SpvcHLSLResourceBindingMapping uav() { return nuav(address()); }
     /** @return a {@link SpvcHLSLResourceBindingMapping} view of the {@code srv} field. */
-    @NativeType("spvc_hlsl_resource_binding_mapping")
-    public SpvcHLSLResourceBindingMapping srv() { return nsrv(address()); }
+    public @NativeType("spvc_hlsl_resource_binding_mapping") SpvcHLSLResourceBindingMapping srv() { return nsrv(address()); }
     /** @return a {@link SpvcHLSLResourceBindingMapping} view of the {@code sampler} field. */
-    @NativeType("spvc_hlsl_resource_binding_mapping")
-    public SpvcHLSLResourceBindingMapping sampler() { return nsampler(address()); }
+    public @NativeType("spvc_hlsl_resource_binding_mapping") SpvcHLSLResourceBindingMapping sampler() { return nsampler(address()); }
 
     /** Sets the specified value to the {@code stage} field. */
     public SpvcHLSLResourceBinding stage(@NativeType("SpvExecutionModel") int value) { nstage(address(), value); return this; }
@@ -155,7 +148,6 @@ public class SpvcHLSLResourceBinding extends Struct<SpvcHLSLResourceBinding> imp
         uav(uav);
         srv(srv);
         sampler(sampler);
-
         return this;
     }
 
@@ -185,7 +177,7 @@ public class SpvcHLSLResourceBinding extends Struct<SpvcHLSLResourceBinding> imp
 
     /** Returns a new {@code SpvcHLSLResourceBinding} instance allocated with {@link BufferUtils}. */
     public static SpvcHLSLResourceBinding create() {
-        ByteBuffer container = BufferUtils.createByteBuffer(SIZEOF);
+        var container = BufferUtils.createByteBuffer(SIZEOF);
         return new SpvcHLSLResourceBinding(memAddress(container), container);
     }
 
@@ -223,7 +215,7 @@ public class SpvcHLSLResourceBinding extends Struct<SpvcHLSLResourceBinding> imp
      * @param capacity the buffer capacity
      */
     public static SpvcHLSLResourceBinding.Buffer create(int capacity) {
-        ByteBuffer container = __create(capacity, SIZEOF);
+        var container = __create(capacity, SIZEOF);
         return new Buffer(memAddress(container), container, -1, 0, capacity, capacity);
     }
 
@@ -282,19 +274,19 @@ public class SpvcHLSLResourceBinding extends Struct<SpvcHLSLResourceBinding> imp
 
     // -----------------------------------
 
-    /** Unsafe version of {@link #stage}. */
+    /** Unsafe version of {@link #stage() stage}. */
     public static int nstage(long struct) { return memGetInt(struct + SpvcHLSLResourceBinding.STAGE); }
-    /** Unsafe version of {@link #desc_set}. */
+    /** Unsafe version of {@link #desc_set() desc_set}. */
     public static int ndesc_set(long struct) { return memGetInt(struct + SpvcHLSLResourceBinding.DESC_SET); }
-    /** Unsafe version of {@link #binding}. */
+    /** Unsafe version of {@link #binding() binding}. */
     public static int nbinding(long struct) { return memGetInt(struct + SpvcHLSLResourceBinding.BINDING); }
-    /** Unsafe version of {@link #cbv}. */
+    /** Unsafe version of {@link #cbv() cbv}. */
     public static SpvcHLSLResourceBindingMapping ncbv(long struct) { return SpvcHLSLResourceBindingMapping.create(struct + SpvcHLSLResourceBinding.CBV); }
-    /** Unsafe version of {@link #uav}. */
+    /** Unsafe version of {@link #uav() uav}. */
     public static SpvcHLSLResourceBindingMapping nuav(long struct) { return SpvcHLSLResourceBindingMapping.create(struct + SpvcHLSLResourceBinding.UAV); }
-    /** Unsafe version of {@link #srv}. */
+    /** Unsafe version of {@link #srv() srv}. */
     public static SpvcHLSLResourceBindingMapping nsrv(long struct) { return SpvcHLSLResourceBindingMapping.create(struct + SpvcHLSLResourceBinding.SRV); }
-    /** Unsafe version of {@link #sampler}. */
+    /** Unsafe version of {@link #sampler() sampler}. */
     public static SpvcHLSLResourceBindingMapping nsampler(long struct) { return SpvcHLSLResourceBindingMapping.create(struct + SpvcHLSLResourceBinding.SAMPLER); }
 
     /** Unsafe version of {@link #stage(int) stage}. */
@@ -356,26 +348,19 @@ public class SpvcHLSLResourceBinding extends Struct<SpvcHLSLResourceBinding> imp
         }
 
         /** @return the value of the {@code stage} field. */
-        @NativeType("SpvExecutionModel")
-        public int stage() { return SpvcHLSLResourceBinding.nstage(address()); }
+        public @NativeType("SpvExecutionModel") int stage() { return SpvcHLSLResourceBinding.nstage(address()); }
         /** @return the value of the {@code desc_set} field. */
-        @NativeType("unsigned")
-        public int desc_set() { return SpvcHLSLResourceBinding.ndesc_set(address()); }
+        public @NativeType("unsigned") int desc_set() { return SpvcHLSLResourceBinding.ndesc_set(address()); }
         /** @return the value of the {@code binding} field. */
-        @NativeType("unsigned")
-        public int binding() { return SpvcHLSLResourceBinding.nbinding(address()); }
+        public @NativeType("unsigned") int binding() { return SpvcHLSLResourceBinding.nbinding(address()); }
         /** @return a {@link SpvcHLSLResourceBindingMapping} view of the {@code cbv} field. */
-        @NativeType("spvc_hlsl_resource_binding_mapping")
-        public SpvcHLSLResourceBindingMapping cbv() { return SpvcHLSLResourceBinding.ncbv(address()); }
+        public @NativeType("spvc_hlsl_resource_binding_mapping") SpvcHLSLResourceBindingMapping cbv() { return SpvcHLSLResourceBinding.ncbv(address()); }
         /** @return a {@link SpvcHLSLResourceBindingMapping} view of the {@code uav} field. */
-        @NativeType("spvc_hlsl_resource_binding_mapping")
-        public SpvcHLSLResourceBindingMapping uav() { return SpvcHLSLResourceBinding.nuav(address()); }
+        public @NativeType("spvc_hlsl_resource_binding_mapping") SpvcHLSLResourceBindingMapping uav() { return SpvcHLSLResourceBinding.nuav(address()); }
         /** @return a {@link SpvcHLSLResourceBindingMapping} view of the {@code srv} field. */
-        @NativeType("spvc_hlsl_resource_binding_mapping")
-        public SpvcHLSLResourceBindingMapping srv() { return SpvcHLSLResourceBinding.nsrv(address()); }
+        public @NativeType("spvc_hlsl_resource_binding_mapping") SpvcHLSLResourceBindingMapping srv() { return SpvcHLSLResourceBinding.nsrv(address()); }
         /** @return a {@link SpvcHLSLResourceBindingMapping} view of the {@code sampler} field. */
-        @NativeType("spvc_hlsl_resource_binding_mapping")
-        public SpvcHLSLResourceBindingMapping sampler() { return SpvcHLSLResourceBinding.nsampler(address()); }
+        public @NativeType("spvc_hlsl_resource_binding_mapping") SpvcHLSLResourceBindingMapping sampler() { return SpvcHLSLResourceBinding.nsampler(address()); }
 
         /** Sets the specified value to the {@code stage} field. */
         public SpvcHLSLResourceBinding.Buffer stage(@NativeType("SpvExecutionModel") int value) { SpvcHLSLResourceBinding.nstage(address(), value); return this; }

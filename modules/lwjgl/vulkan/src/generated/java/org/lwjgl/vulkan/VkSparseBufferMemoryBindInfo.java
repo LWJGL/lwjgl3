@@ -14,7 +14,6 @@ import org.lwjgl.system.*;
 
 import static org.lwjgl.system.Checks.*;
 import static org.lwjgl.system.MemoryUtil.*;
-import static org.lwjgl.system.MemoryStack.*;
 
 /**
  * <pre><code>
@@ -39,7 +38,7 @@ public class VkSparseBufferMemoryBindInfo extends Struct<VkSparseBufferMemoryBin
         PBINDS;
 
     static {
-        Layout layout = __struct(
+        var layout = __struct(
             __member(8),
             __member(4),
             __member(POINTER_SIZE)
@@ -69,21 +68,19 @@ public class VkSparseBufferMemoryBindInfo extends Struct<VkSparseBufferMemoryBin
      * <p>The created instance holds a strong reference to the container object.</p>
      */
     public VkSparseBufferMemoryBindInfo(ByteBuffer container) {
-        super(memAddress(container), __checkContainer(container, SIZEOF));
+        __checkContainer(container, SIZEOF);
+        super(memAddress(container), container);
     }
 
     @Override
     public int sizeof() { return SIZEOF; }
 
     /** @return the value of the {@code buffer} field. */
-    @NativeType("VkBuffer")
-    public long buffer() { return nbuffer(address()); }
+    public @NativeType("VkBuffer") long buffer() { return nbuffer(address()); }
     /** @return the value of the {@code bindCount} field. */
-    @NativeType("uint32_t")
-    public int bindCount() { return nbindCount(address()); }
+    public @NativeType("uint32_t") int bindCount() { return nbindCount(address()); }
     /** @return a {@link VkSparseMemoryBind.Buffer} view of the struct array pointed to by the {@code pBinds} field. */
-    @NativeType("VkSparseMemoryBind const *")
-    public VkSparseMemoryBind.Buffer pBinds() { return npBinds(address()); }
+    public @NativeType("VkSparseMemoryBind const *") VkSparseMemoryBind.Buffer pBinds() { return npBinds(address()); }
 
     /** Sets the specified value to the {@code buffer} field. */
     public VkSparseBufferMemoryBindInfo buffer(@NativeType("VkBuffer") long value) { nbuffer(address(), value); return this; }
@@ -97,7 +94,6 @@ public class VkSparseBufferMemoryBindInfo extends Struct<VkSparseBufferMemoryBin
     ) {
         buffer(buffer);
         pBinds(pBinds);
-
         return this;
     }
 
@@ -127,7 +123,7 @@ public class VkSparseBufferMemoryBindInfo extends Struct<VkSparseBufferMemoryBin
 
     /** Returns a new {@code VkSparseBufferMemoryBindInfo} instance allocated with {@link BufferUtils}. */
     public static VkSparseBufferMemoryBindInfo create() {
-        ByteBuffer container = BufferUtils.createByteBuffer(SIZEOF);
+        var container = BufferUtils.createByteBuffer(SIZEOF);
         return new VkSparseBufferMemoryBindInfo(memAddress(container), container);
     }
 
@@ -165,7 +161,7 @@ public class VkSparseBufferMemoryBindInfo extends Struct<VkSparseBufferMemoryBin
      * @param capacity the buffer capacity
      */
     public static VkSparseBufferMemoryBindInfo.Buffer create(int capacity) {
-        ByteBuffer container = __create(capacity, SIZEOF);
+        var container = __create(capacity, SIZEOF);
         return new Buffer(memAddress(container), container, -1, 0, capacity, capacity);
     }
 
@@ -224,11 +220,11 @@ public class VkSparseBufferMemoryBindInfo extends Struct<VkSparseBufferMemoryBin
 
     // -----------------------------------
 
-    /** Unsafe version of {@link #buffer}. */
+    /** Unsafe version of {@link #buffer() buffer}. */
     public static long nbuffer(long struct) { return memGetLong(struct + VkSparseBufferMemoryBindInfo.BUFFER); }
-    /** Unsafe version of {@link #bindCount}. */
+    /** Unsafe version of {@link #bindCount() bindCount}. */
     public static int nbindCount(long struct) { return memGetInt(struct + VkSparseBufferMemoryBindInfo.BINDCOUNT); }
-    /** Unsafe version of {@link #pBinds}. */
+    /** Unsafe version of {@link #pBinds() pBinds}. */
     public static VkSparseMemoryBind.Buffer npBinds(long struct) { return VkSparseMemoryBind.create(memGetAddress(struct + VkSparseBufferMemoryBindInfo.PBINDS), nbindCount(struct)); }
 
     /** Unsafe version of {@link #buffer(long) buffer}. */
@@ -236,7 +232,10 @@ public class VkSparseBufferMemoryBindInfo extends Struct<VkSparseBufferMemoryBin
     /** Sets the specified value to the {@code bindCount} field of the specified {@code struct}. */
     public static void nbindCount(long struct, int value) { memPutInt(struct + VkSparseBufferMemoryBindInfo.BINDCOUNT, value); }
     /** Unsafe version of {@link #pBinds(VkSparseMemoryBind.Buffer) pBinds}. */
-    public static void npBinds(long struct, VkSparseMemoryBind.Buffer value) { memPutAddress(struct + VkSparseBufferMemoryBindInfo.PBINDS, value.address()); nbindCount(struct, value.remaining()); }
+    public static void npBinds(long struct, VkSparseMemoryBind.Buffer value) {
+        memPutAddress(struct + VkSparseBufferMemoryBindInfo.PBINDS, value.address());
+        nbindCount(struct, value.remaining());
+    }
 
     /**
      * Validates pointer members that should not be {@code NULL}.
@@ -291,14 +290,11 @@ public class VkSparseBufferMemoryBindInfo extends Struct<VkSparseBufferMemoryBin
         }
 
         /** @return the value of the {@code buffer} field. */
-        @NativeType("VkBuffer")
-        public long buffer() { return VkSparseBufferMemoryBindInfo.nbuffer(address()); }
+        public @NativeType("VkBuffer") long buffer() { return VkSparseBufferMemoryBindInfo.nbuffer(address()); }
         /** @return the value of the {@code bindCount} field. */
-        @NativeType("uint32_t")
-        public int bindCount() { return VkSparseBufferMemoryBindInfo.nbindCount(address()); }
+        public @NativeType("uint32_t") int bindCount() { return VkSparseBufferMemoryBindInfo.nbindCount(address()); }
         /** @return a {@link VkSparseMemoryBind.Buffer} view of the struct array pointed to by the {@code pBinds} field. */
-        @NativeType("VkSparseMemoryBind const *")
-        public VkSparseMemoryBind.Buffer pBinds() { return VkSparseBufferMemoryBindInfo.npBinds(address()); }
+        public @NativeType("VkSparseMemoryBind const *") VkSparseMemoryBind.Buffer pBinds() { return VkSparseBufferMemoryBindInfo.npBinds(address()); }
 
         /** Sets the specified value to the {@code buffer} field. */
         public VkSparseBufferMemoryBindInfo.Buffer buffer(@NativeType("VkBuffer") long value) { VkSparseBufferMemoryBindInfo.nbuffer(address(), value); return this; }

@@ -14,7 +14,6 @@ import org.lwjgl.system.*;
 
 import static org.lwjgl.system.Checks.*;
 import static org.lwjgl.system.MemoryUtil.*;
-import static org.lwjgl.system.MemoryStack.*;
 
 /**
  * <pre>{@code
@@ -53,7 +52,7 @@ public class XExposeEvent extends Struct<XExposeEvent> implements NativeResource
         COUNT;
 
     static {
-        Layout layout = __struct(
+        var layout = __struct(
             __member(4),
             __member(CLONG_SIZE),
             __member(4),
@@ -97,7 +96,8 @@ public class XExposeEvent extends Struct<XExposeEvent> implements NativeResource
      * <p>The created instance holds a strong reference to the container object.</p>
      */
     public XExposeEvent(ByteBuffer container) {
-        super(memAddress(container), __checkContainer(container, SIZEOF));
+        __checkContainer(container, SIZEOF);
+        super(memAddress(container), container);
     }
 
     @Override
@@ -106,17 +106,13 @@ public class XExposeEvent extends Struct<XExposeEvent> implements NativeResource
     /** @return the value of the {@code type} field. */
     public int type() { return ntype(address()); }
     /** @return the value of the {@code serial} field. */
-    @NativeType("unsigned long")
-    public long serial() { return nserial(address()); }
+    public @NativeType("unsigned long") long serial() { return nserial(address()); }
     /** @return the value of the {@code send_event} field. */
-    @NativeType("Bool")
-    public boolean send_event() { return nsend_event(address()) != 0; }
+    public @NativeType("Bool") boolean send_event() { return nsend_event(address()) != 0; }
     /** @return the value of the {@code display} field. */
-    @NativeType("Display *")
-    public long display() { return ndisplay(address()); }
+    public @NativeType("Display *") long display() { return ndisplay(address()); }
     /** @return the value of the {@code window} field. */
-    @NativeType("Window")
-    public long window() { return nwindow(address()); }
+    public @NativeType("Window") long window() { return nwindow(address()); }
     /** @return the value of the {@code x} field. */
     public int x() { return nx(address()); }
     /** @return the value of the {@code y} field. */
@@ -172,7 +168,6 @@ public class XExposeEvent extends Struct<XExposeEvent> implements NativeResource
         width(width);
         height(height);
         count(count);
-
         return this;
     }
 
@@ -202,7 +197,7 @@ public class XExposeEvent extends Struct<XExposeEvent> implements NativeResource
 
     /** Returns a new {@code XExposeEvent} instance allocated with {@link BufferUtils}. */
     public static XExposeEvent create() {
-        ByteBuffer container = BufferUtils.createByteBuffer(SIZEOF);
+        var container = BufferUtils.createByteBuffer(SIZEOF);
         return new XExposeEvent(memAddress(container), container);
     }
 
@@ -240,7 +235,7 @@ public class XExposeEvent extends Struct<XExposeEvent> implements NativeResource
      * @param capacity the buffer capacity
      */
     public static XExposeEvent.Buffer create(int capacity) {
-        ByteBuffer container = __create(capacity, SIZEOF);
+        var container = __create(capacity, SIZEOF);
         return new Buffer(memAddress(container), container, -1, 0, capacity, capacity);
     }
 
@@ -299,25 +294,25 @@ public class XExposeEvent extends Struct<XExposeEvent> implements NativeResource
 
     // -----------------------------------
 
-    /** Unsafe version of {@link #type}. */
+    /** Unsafe version of {@link #type() type}. */
     public static int ntype(long struct) { return memGetInt(struct + XExposeEvent.TYPE); }
-    /** Unsafe version of {@link #serial}. */
-    public static long nserial(long struct) { return memGetCLong(struct + XExposeEvent.SERIAL); }
-    /** Unsafe version of {@link #send_event}. */
+    /** Unsafe version of {@link #serial() serial}. */
+    public static long nserial(long struct) { return memGetCULong(struct + XExposeEvent.SERIAL); }
+    /** Unsafe version of {@link #send_event() send_event}. */
     public static int nsend_event(long struct) { return memGetInt(struct + XExposeEvent.SEND_EVENT); }
-    /** Unsafe version of {@link #display}. */
+    /** Unsafe version of {@link #display() display}. */
     public static long ndisplay(long struct) { return memGetAddress(struct + XExposeEvent.DISPLAY); }
-    /** Unsafe version of {@link #window}. */
-    public static long nwindow(long struct) { return memGetCLong(struct + XExposeEvent.WINDOW); }
-    /** Unsafe version of {@link #x}. */
+    /** Unsafe version of {@link #window() window}. */
+    public static long nwindow(long struct) { return memGetCULong(struct + XExposeEvent.WINDOW); }
+    /** Unsafe version of {@link #x() x}. */
     public static int nx(long struct) { return memGetInt(struct + XExposeEvent.X); }
-    /** Unsafe version of {@link #y}. */
+    /** Unsafe version of {@link #y() y}. */
     public static int ny(long struct) { return memGetInt(struct + XExposeEvent.Y); }
-    /** Unsafe version of {@link #width}. */
+    /** Unsafe version of {@link #width() width}. */
     public static int nwidth(long struct) { return memGetInt(struct + XExposeEvent.WIDTH); }
-    /** Unsafe version of {@link #height}. */
+    /** Unsafe version of {@link #height() height}. */
     public static int nheight(long struct) { return memGetInt(struct + XExposeEvent.HEIGHT); }
-    /** Unsafe version of {@link #count}. */
+    /** Unsafe version of {@link #count() count}. */
     public static int ncount(long struct) { return memGetInt(struct + XExposeEvent.COUNT); }
 
     /** Unsafe version of {@link #type(int) type}. */
@@ -396,17 +391,13 @@ public class XExposeEvent extends Struct<XExposeEvent> implements NativeResource
         /** @return the value of the {@code type} field. */
         public int type() { return XExposeEvent.ntype(address()); }
         /** @return the value of the {@code serial} field. */
-        @NativeType("unsigned long")
-        public long serial() { return XExposeEvent.nserial(address()); }
+        public @NativeType("unsigned long") long serial() { return XExposeEvent.nserial(address()); }
         /** @return the value of the {@code send_event} field. */
-        @NativeType("Bool")
-        public boolean send_event() { return XExposeEvent.nsend_event(address()) != 0; }
+        public @NativeType("Bool") boolean send_event() { return XExposeEvent.nsend_event(address()) != 0; }
         /** @return the value of the {@code display} field. */
-        @NativeType("Display *")
-        public long display() { return XExposeEvent.ndisplay(address()); }
+        public @NativeType("Display *") long display() { return XExposeEvent.ndisplay(address()); }
         /** @return the value of the {@code window} field. */
-        @NativeType("Window")
-        public long window() { return XExposeEvent.nwindow(address()); }
+        public @NativeType("Window") long window() { return XExposeEvent.nwindow(address()); }
         /** @return the value of the {@code x} field. */
         public int x() { return XExposeEvent.nx(address()); }
         /** @return the value of the {@code y} field. */

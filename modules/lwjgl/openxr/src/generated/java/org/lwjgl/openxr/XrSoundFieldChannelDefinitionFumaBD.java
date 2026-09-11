@@ -13,7 +13,6 @@ import org.lwjgl.*;
 import org.lwjgl.system.*;
 
 import static org.lwjgl.system.MemoryUtil.*;
-import static org.lwjgl.system.MemoryStack.*;
 
 /**
  * <pre>{@code
@@ -38,7 +37,7 @@ public class XrSoundFieldChannelDefinitionFumaBD extends Struct<XrSoundFieldChan
         CHANNELMASK;
 
     static {
-        Layout layout = __struct(
+        var layout = __struct(
             __member(4),
             __member(POINTER_SIZE),
             __member(4)
@@ -68,21 +67,19 @@ public class XrSoundFieldChannelDefinitionFumaBD extends Struct<XrSoundFieldChan
      * <p>The created instance holds a strong reference to the container object.</p>
      */
     public XrSoundFieldChannelDefinitionFumaBD(ByteBuffer container) {
-        super(memAddress(container), __checkContainer(container, SIZEOF));
+        __checkContainer(container, SIZEOF);
+        super(memAddress(container), container);
     }
 
     @Override
     public int sizeof() { return SIZEOF; }
 
     /** @return the value of the {@code type} field. */
-    @NativeType("XrStructureType")
-    public int type() { return ntype(address()); }
+    public @NativeType("XrStructureType") int type() { return ntype(address()); }
     /** @return the value of the {@code next} field. */
-    @NativeType("void const *")
-    public long next() { return nnext(address()); }
+    public @NativeType("void const *") long next() { return nnext(address()); }
     /** @return the value of the {@code channelMask} field. */
-    @NativeType("XrSoundFieldChannelMaskFumaBD")
-    public int channelMask() { return nchannelMask(address()); }
+    public @NativeType("XrSoundFieldChannelMaskFumaBD") int channelMask() { return nchannelMask(address()); }
 
     /** Sets the specified value to the {@code type} field. */
     public XrSoundFieldChannelDefinitionFumaBD type(@NativeType("XrStructureType") int value) { ntype(address(), value); return this; }
@@ -102,7 +99,6 @@ public class XrSoundFieldChannelDefinitionFumaBD extends Struct<XrSoundFieldChan
         type(type);
         next(next);
         channelMask(channelMask);
-
         return this;
     }
 
@@ -132,7 +128,7 @@ public class XrSoundFieldChannelDefinitionFumaBD extends Struct<XrSoundFieldChan
 
     /** Returns a new {@code XrSoundFieldChannelDefinitionFumaBD} instance allocated with {@link BufferUtils}. */
     public static XrSoundFieldChannelDefinitionFumaBD create() {
-        ByteBuffer container = BufferUtils.createByteBuffer(SIZEOF);
+        var container = BufferUtils.createByteBuffer(SIZEOF);
         return new XrSoundFieldChannelDefinitionFumaBD(memAddress(container), container);
     }
 
@@ -170,7 +166,7 @@ public class XrSoundFieldChannelDefinitionFumaBD extends Struct<XrSoundFieldChan
      * @param capacity the buffer capacity
      */
     public static XrSoundFieldChannelDefinitionFumaBD.Buffer create(int capacity) {
-        ByteBuffer container = __create(capacity, SIZEOF);
+        var container = __create(capacity, SIZEOF);
         return new Buffer(memAddress(container), container, -1, 0, capacity, capacity);
     }
 
@@ -229,11 +225,11 @@ public class XrSoundFieldChannelDefinitionFumaBD extends Struct<XrSoundFieldChan
 
     // -----------------------------------
 
-    /** Unsafe version of {@link #type}. */
+    /** Unsafe version of {@link #type() type}. */
     public static int ntype(long struct) { return memGetInt(struct + XrSoundFieldChannelDefinitionFumaBD.TYPE); }
-    /** Unsafe version of {@link #next}. */
+    /** Unsafe version of {@link #next() next}. */
     public static long nnext(long struct) { return memGetAddress(struct + XrSoundFieldChannelDefinitionFumaBD.NEXT); }
-    /** Unsafe version of {@link #channelMask}. */
+    /** Unsafe version of {@link #channelMask() channelMask}. */
     public static int nchannelMask(long struct) { return memGetInt(struct + XrSoundFieldChannelDefinitionFumaBD.CHANNELMASK); }
 
     /** Unsafe version of {@link #type(int) type}. */
@@ -287,14 +283,11 @@ public class XrSoundFieldChannelDefinitionFumaBD extends Struct<XrSoundFieldChan
         }
 
         /** @return the value of the {@code type} field. */
-        @NativeType("XrStructureType")
-        public int type() { return XrSoundFieldChannelDefinitionFumaBD.ntype(address()); }
+        public @NativeType("XrStructureType") int type() { return XrSoundFieldChannelDefinitionFumaBD.ntype(address()); }
         /** @return the value of the {@code next} field. */
-        @NativeType("void const *")
-        public long next() { return XrSoundFieldChannelDefinitionFumaBD.nnext(address()); }
+        public @NativeType("void const *") long next() { return XrSoundFieldChannelDefinitionFumaBD.nnext(address()); }
         /** @return the value of the {@code channelMask} field. */
-        @NativeType("XrSoundFieldChannelMaskFumaBD")
-        public int channelMask() { return XrSoundFieldChannelDefinitionFumaBD.nchannelMask(address()); }
+        public @NativeType("XrSoundFieldChannelMaskFumaBD") int channelMask() { return XrSoundFieldChannelDefinitionFumaBD.nchannelMask(address()); }
 
         /** Sets the specified value to the {@code type} field. */
         public XrSoundFieldChannelDefinitionFumaBD.Buffer type(@NativeType("XrStructureType") int value) { XrSoundFieldChannelDefinitionFumaBD.ntype(address(), value); return this; }

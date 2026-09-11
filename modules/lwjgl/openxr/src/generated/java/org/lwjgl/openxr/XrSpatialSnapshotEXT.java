@@ -5,25 +5,20 @@
  */
 package org.lwjgl.openxr;
 
-/** Wraps an {@code XrSpatialSnapshotEXT} handle. */
-public class XrSpatialSnapshotEXT extends DispatchableHandle {
+/**
+ * Wraps an {@code XrSpatialSnapshotEXT} handle.
+ *
+ * @param address           the native {@code XrSpatialSnapshotEXT} handle
+ * @param spatialContextEXT the {@code XrSpatialContextEXT} from which {@code address} was created
+ */
+public record XrSpatialSnapshotEXT(
+    long address,
+    XrSpatialContextEXT spatialContextEXT
+) implements DispatchableHandle {
 
-    private final XrSpatialContextEXT spatialContextEXT;
-
-    /**
-     * Creates an {@code XrSpatialSnapshotEXT} using the specified native handle and {@code XrSpatialContextEXT}.
-     *
-     * @param handle            the native {@code XrSpatialSnapshotEXT} handle
-     * @param spatialContextEXT the {@code XrSpatialContextEXT} from which {@code handle} was created
-     */
-    public XrSpatialSnapshotEXT(long handle, XrSpatialContextEXT spatialContextEXT) {
-        super(handle, spatialContextEXT.getCapabilities());
-        this.spatialContextEXT = spatialContextEXT;
-    }
-
-    /** Returns the {@code XrSpatialContextEXT} from which this handle was created. */
-    public XrSpatialContextEXT getSpatialContextEXT() {
-        return spatialContextEXT;
+    @Override
+    public XRCapabilities capabilities() {
+        return spatialContextEXT.capabilities();
     }
 
 }

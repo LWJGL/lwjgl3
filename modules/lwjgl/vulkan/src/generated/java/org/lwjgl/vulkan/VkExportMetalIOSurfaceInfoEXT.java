@@ -14,7 +14,6 @@ import org.lwjgl.system.*;
 
 import static org.lwjgl.system.Checks.*;
 import static org.lwjgl.system.MemoryUtil.*;
-import static org.lwjgl.system.MemoryStack.*;
 
 /**
  * <pre>{@code
@@ -41,7 +40,7 @@ public class VkExportMetalIOSurfaceInfoEXT extends Struct<VkExportMetalIOSurface
         IOSURFACE;
 
     static {
-        Layout layout = __struct(
+        var layout = __struct(
             __member(4),
             __member(POINTER_SIZE),
             __member(8),
@@ -73,24 +72,21 @@ public class VkExportMetalIOSurfaceInfoEXT extends Struct<VkExportMetalIOSurface
      * <p>The created instance holds a strong reference to the container object.</p>
      */
     public VkExportMetalIOSurfaceInfoEXT(ByteBuffer container) {
-        super(memAddress(container), __checkContainer(container, SIZEOF));
+        __checkContainer(container, SIZEOF);
+        super(memAddress(container), container);
     }
 
     @Override
     public int sizeof() { return SIZEOF; }
 
     /** @return the value of the {@code sType} field. */
-    @NativeType("VkStructureType")
-    public int sType() { return nsType(address()); }
+    public @NativeType("VkStructureType") int sType() { return nsType(address()); }
     /** @return the value of the {@code pNext} field. */
-    @NativeType("void const *")
-    public long pNext() { return npNext(address()); }
+    public @NativeType("void const *") long pNext() { return npNext(address()); }
     /** @return the value of the {@code image} field. */
-    @NativeType("VkImage")
-    public long image() { return nimage(address()); }
+    public @NativeType("VkImage") long image() { return nimage(address()); }
     /** @return the value of the {@code ioSurface} field. */
-    @NativeType("IOSurfaceRef")
-    public long ioSurface() { return nioSurface(address()); }
+    public @NativeType("IOSurfaceRef") long ioSurface() { return nioSurface(address()); }
 
     /** Sets the specified value to the {@code sType} field. */
     public VkExportMetalIOSurfaceInfoEXT sType(@NativeType("VkStructureType") int value) { nsType(address(), value); return this; }
@@ -114,7 +110,6 @@ public class VkExportMetalIOSurfaceInfoEXT extends Struct<VkExportMetalIOSurface
         pNext(pNext);
         image(image);
         ioSurface(ioSurface);
-
         return this;
     }
 
@@ -144,7 +139,7 @@ public class VkExportMetalIOSurfaceInfoEXT extends Struct<VkExportMetalIOSurface
 
     /** Returns a new {@code VkExportMetalIOSurfaceInfoEXT} instance allocated with {@link BufferUtils}. */
     public static VkExportMetalIOSurfaceInfoEXT create() {
-        ByteBuffer container = BufferUtils.createByteBuffer(SIZEOF);
+        var container = BufferUtils.createByteBuffer(SIZEOF);
         return new VkExportMetalIOSurfaceInfoEXT(memAddress(container), container);
     }
 
@@ -182,7 +177,7 @@ public class VkExportMetalIOSurfaceInfoEXT extends Struct<VkExportMetalIOSurface
      * @param capacity the buffer capacity
      */
     public static VkExportMetalIOSurfaceInfoEXT.Buffer create(int capacity) {
-        ByteBuffer container = __create(capacity, SIZEOF);
+        var container = __create(capacity, SIZEOF);
         return new Buffer(memAddress(container), container, -1, 0, capacity, capacity);
     }
 
@@ -241,13 +236,13 @@ public class VkExportMetalIOSurfaceInfoEXT extends Struct<VkExportMetalIOSurface
 
     // -----------------------------------
 
-    /** Unsafe version of {@link #sType}. */
+    /** Unsafe version of {@link #sType() sType}. */
     public static int nsType(long struct) { return memGetInt(struct + VkExportMetalIOSurfaceInfoEXT.STYPE); }
-    /** Unsafe version of {@link #pNext}. */
+    /** Unsafe version of {@link #pNext() pNext}. */
     public static long npNext(long struct) { return memGetAddress(struct + VkExportMetalIOSurfaceInfoEXT.PNEXT); }
-    /** Unsafe version of {@link #image}. */
+    /** Unsafe version of {@link #image() image}. */
     public static long nimage(long struct) { return memGetLong(struct + VkExportMetalIOSurfaceInfoEXT.IMAGE); }
-    /** Unsafe version of {@link #ioSurface}. */
+    /** Unsafe version of {@link #ioSurface() ioSurface}. */
     public static long nioSurface(long struct) { return memGetAddress(struct + VkExportMetalIOSurfaceInfoEXT.IOSURFACE); }
 
     /** Unsafe version of {@link #sType(int) sType}. */
@@ -312,17 +307,13 @@ public class VkExportMetalIOSurfaceInfoEXT extends Struct<VkExportMetalIOSurface
         }
 
         /** @return the value of the {@code sType} field. */
-        @NativeType("VkStructureType")
-        public int sType() { return VkExportMetalIOSurfaceInfoEXT.nsType(address()); }
+        public @NativeType("VkStructureType") int sType() { return VkExportMetalIOSurfaceInfoEXT.nsType(address()); }
         /** @return the value of the {@code pNext} field. */
-        @NativeType("void const *")
-        public long pNext() { return VkExportMetalIOSurfaceInfoEXT.npNext(address()); }
+        public @NativeType("void const *") long pNext() { return VkExportMetalIOSurfaceInfoEXT.npNext(address()); }
         /** @return the value of the {@code image} field. */
-        @NativeType("VkImage")
-        public long image() { return VkExportMetalIOSurfaceInfoEXT.nimage(address()); }
+        public @NativeType("VkImage") long image() { return VkExportMetalIOSurfaceInfoEXT.nimage(address()); }
         /** @return the value of the {@code ioSurface} field. */
-        @NativeType("IOSurfaceRef")
-        public long ioSurface() { return VkExportMetalIOSurfaceInfoEXT.nioSurface(address()); }
+        public @NativeType("IOSurfaceRef") long ioSurface() { return VkExportMetalIOSurfaceInfoEXT.nioSurface(address()); }
 
         /** Sets the specified value to the {@code sType} field. */
         public VkExportMetalIOSurfaceInfoEXT.Buffer sType(@NativeType("VkStructureType") int value) { VkExportMetalIOSurfaceInfoEXT.nsType(address(), value); return this; }

@@ -13,7 +13,6 @@ import org.lwjgl.*;
 import org.lwjgl.system.*;
 
 import static org.lwjgl.system.MemoryUtil.*;
-import static org.lwjgl.system.MemoryStack.*;
 
 /**
  * <pre>{@code
@@ -38,7 +37,7 @@ public class XrBodyTrackerCreateInfoBD extends Struct<XrBodyTrackerCreateInfoBD>
         JOINTSET;
 
     static {
-        Layout layout = __struct(
+        var layout = __struct(
             __member(4),
             __member(POINTER_SIZE),
             __member(4)
@@ -68,21 +67,19 @@ public class XrBodyTrackerCreateInfoBD extends Struct<XrBodyTrackerCreateInfoBD>
      * <p>The created instance holds a strong reference to the container object.</p>
      */
     public XrBodyTrackerCreateInfoBD(ByteBuffer container) {
-        super(memAddress(container), __checkContainer(container, SIZEOF));
+        __checkContainer(container, SIZEOF);
+        super(memAddress(container), container);
     }
 
     @Override
     public int sizeof() { return SIZEOF; }
 
     /** @return the value of the {@code type} field. */
-    @NativeType("XrStructureType")
-    public int type() { return ntype(address()); }
+    public @NativeType("XrStructureType") int type() { return ntype(address()); }
     /** @return the value of the {@code next} field. */
-    @NativeType("void const *")
-    public long next() { return nnext(address()); }
+    public @NativeType("void const *") long next() { return nnext(address()); }
     /** @return the value of the {@code jointSet} field. */
-    @NativeType("XrBodyJointSetBD")
-    public int jointSet() { return njointSet(address()); }
+    public @NativeType("XrBodyJointSetBD") int jointSet() { return njointSet(address()); }
 
     /** Sets the specified value to the {@code type} field. */
     public XrBodyTrackerCreateInfoBD type(@NativeType("XrStructureType") int value) { ntype(address(), value); return this; }
@@ -102,7 +99,6 @@ public class XrBodyTrackerCreateInfoBD extends Struct<XrBodyTrackerCreateInfoBD>
         type(type);
         next(next);
         jointSet(jointSet);
-
         return this;
     }
 
@@ -132,7 +128,7 @@ public class XrBodyTrackerCreateInfoBD extends Struct<XrBodyTrackerCreateInfoBD>
 
     /** Returns a new {@code XrBodyTrackerCreateInfoBD} instance allocated with {@link BufferUtils}. */
     public static XrBodyTrackerCreateInfoBD create() {
-        ByteBuffer container = BufferUtils.createByteBuffer(SIZEOF);
+        var container = BufferUtils.createByteBuffer(SIZEOF);
         return new XrBodyTrackerCreateInfoBD(memAddress(container), container);
     }
 
@@ -170,7 +166,7 @@ public class XrBodyTrackerCreateInfoBD extends Struct<XrBodyTrackerCreateInfoBD>
      * @param capacity the buffer capacity
      */
     public static XrBodyTrackerCreateInfoBD.Buffer create(int capacity) {
-        ByteBuffer container = __create(capacity, SIZEOF);
+        var container = __create(capacity, SIZEOF);
         return new Buffer(memAddress(container), container, -1, 0, capacity, capacity);
     }
 
@@ -229,11 +225,11 @@ public class XrBodyTrackerCreateInfoBD extends Struct<XrBodyTrackerCreateInfoBD>
 
     // -----------------------------------
 
-    /** Unsafe version of {@link #type}. */
+    /** Unsafe version of {@link #type() type}. */
     public static int ntype(long struct) { return memGetInt(struct + XrBodyTrackerCreateInfoBD.TYPE); }
-    /** Unsafe version of {@link #next}. */
+    /** Unsafe version of {@link #next() next}. */
     public static long nnext(long struct) { return memGetAddress(struct + XrBodyTrackerCreateInfoBD.NEXT); }
-    /** Unsafe version of {@link #jointSet}. */
+    /** Unsafe version of {@link #jointSet() jointSet}. */
     public static int njointSet(long struct) { return memGetInt(struct + XrBodyTrackerCreateInfoBD.JOINTSET); }
 
     /** Unsafe version of {@link #type(int) type}. */
@@ -287,14 +283,11 @@ public class XrBodyTrackerCreateInfoBD extends Struct<XrBodyTrackerCreateInfoBD>
         }
 
         /** @return the value of the {@code type} field. */
-        @NativeType("XrStructureType")
-        public int type() { return XrBodyTrackerCreateInfoBD.ntype(address()); }
+        public @NativeType("XrStructureType") int type() { return XrBodyTrackerCreateInfoBD.ntype(address()); }
         /** @return the value of the {@code next} field. */
-        @NativeType("void const *")
-        public long next() { return XrBodyTrackerCreateInfoBD.nnext(address()); }
+        public @NativeType("void const *") long next() { return XrBodyTrackerCreateInfoBD.nnext(address()); }
         /** @return the value of the {@code jointSet} field. */
-        @NativeType("XrBodyJointSetBD")
-        public int jointSet() { return XrBodyTrackerCreateInfoBD.njointSet(address()); }
+        public @NativeType("XrBodyJointSetBD") int jointSet() { return XrBodyTrackerCreateInfoBD.njointSet(address()); }
 
         /** Sets the specified value to the {@code type} field. */
         public XrBodyTrackerCreateInfoBD.Buffer type(@NativeType("XrStructureType") int value) { XrBodyTrackerCreateInfoBD.ntype(address(), value); return this; }

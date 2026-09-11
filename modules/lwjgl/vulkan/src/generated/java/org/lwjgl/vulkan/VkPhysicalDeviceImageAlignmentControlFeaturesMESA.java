@@ -13,7 +13,6 @@ import org.lwjgl.*;
 import org.lwjgl.system.*;
 
 import static org.lwjgl.system.MemoryUtil.*;
-import static org.lwjgl.system.MemoryStack.*;
 
 /**
  * <pre>{@code
@@ -38,7 +37,7 @@ public class VkPhysicalDeviceImageAlignmentControlFeaturesMESA extends Struct<Vk
         IMAGEALIGNMENTCONTROL;
 
     static {
-        Layout layout = __struct(
+        var layout = __struct(
             __member(4),
             __member(POINTER_SIZE),
             __member(4)
@@ -68,21 +67,19 @@ public class VkPhysicalDeviceImageAlignmentControlFeaturesMESA extends Struct<Vk
      * <p>The created instance holds a strong reference to the container object.</p>
      */
     public VkPhysicalDeviceImageAlignmentControlFeaturesMESA(ByteBuffer container) {
-        super(memAddress(container), __checkContainer(container, SIZEOF));
+        __checkContainer(container, SIZEOF);
+        super(memAddress(container), container);
     }
 
     @Override
     public int sizeof() { return SIZEOF; }
 
     /** @return the value of the {@code sType} field. */
-    @NativeType("VkStructureType")
-    public int sType() { return nsType(address()); }
+    public @NativeType("VkStructureType") int sType() { return nsType(address()); }
     /** @return the value of the {@code pNext} field. */
-    @NativeType("void *")
-    public long pNext() { return npNext(address()); }
+    public @NativeType("void *") long pNext() { return npNext(address()); }
     /** @return the value of the {@code imageAlignmentControl} field. */
-    @NativeType("VkBool32")
-    public boolean imageAlignmentControl() { return nimageAlignmentControl(address()) != 0; }
+    public @NativeType("VkBool32") boolean imageAlignmentControl() { return nimageAlignmentControl(address()) != 0; }
 
     /** Sets the specified value to the {@code sType} field. */
     public VkPhysicalDeviceImageAlignmentControlFeaturesMESA sType(@NativeType("VkStructureType") int value) { nsType(address(), value); return this; }
@@ -102,7 +99,6 @@ public class VkPhysicalDeviceImageAlignmentControlFeaturesMESA extends Struct<Vk
         sType(sType);
         pNext(pNext);
         imageAlignmentControl(imageAlignmentControl);
-
         return this;
     }
 
@@ -132,7 +128,7 @@ public class VkPhysicalDeviceImageAlignmentControlFeaturesMESA extends Struct<Vk
 
     /** Returns a new {@code VkPhysicalDeviceImageAlignmentControlFeaturesMESA} instance allocated with {@link BufferUtils}. */
     public static VkPhysicalDeviceImageAlignmentControlFeaturesMESA create() {
-        ByteBuffer container = BufferUtils.createByteBuffer(SIZEOF);
+        var container = BufferUtils.createByteBuffer(SIZEOF);
         return new VkPhysicalDeviceImageAlignmentControlFeaturesMESA(memAddress(container), container);
     }
 
@@ -170,7 +166,7 @@ public class VkPhysicalDeviceImageAlignmentControlFeaturesMESA extends Struct<Vk
      * @param capacity the buffer capacity
      */
     public static VkPhysicalDeviceImageAlignmentControlFeaturesMESA.Buffer create(int capacity) {
-        ByteBuffer container = __create(capacity, SIZEOF);
+        var container = __create(capacity, SIZEOF);
         return new Buffer(memAddress(container), container, -1, 0, capacity, capacity);
     }
 
@@ -229,11 +225,11 @@ public class VkPhysicalDeviceImageAlignmentControlFeaturesMESA extends Struct<Vk
 
     // -----------------------------------
 
-    /** Unsafe version of {@link #sType}. */
+    /** Unsafe version of {@link #sType() sType}. */
     public static int nsType(long struct) { return memGetInt(struct + VkPhysicalDeviceImageAlignmentControlFeaturesMESA.STYPE); }
-    /** Unsafe version of {@link #pNext}. */
+    /** Unsafe version of {@link #pNext() pNext}. */
     public static long npNext(long struct) { return memGetAddress(struct + VkPhysicalDeviceImageAlignmentControlFeaturesMESA.PNEXT); }
-    /** Unsafe version of {@link #imageAlignmentControl}. */
+    /** Unsafe version of {@link #imageAlignmentControl() imageAlignmentControl}. */
     public static int nimageAlignmentControl(long struct) { return memGetInt(struct + VkPhysicalDeviceImageAlignmentControlFeaturesMESA.IMAGEALIGNMENTCONTROL); }
 
     /** Unsafe version of {@link #sType(int) sType}. */
@@ -287,14 +283,11 @@ public class VkPhysicalDeviceImageAlignmentControlFeaturesMESA extends Struct<Vk
         }
 
         /** @return the value of the {@code sType} field. */
-        @NativeType("VkStructureType")
-        public int sType() { return VkPhysicalDeviceImageAlignmentControlFeaturesMESA.nsType(address()); }
+        public @NativeType("VkStructureType") int sType() { return VkPhysicalDeviceImageAlignmentControlFeaturesMESA.nsType(address()); }
         /** @return the value of the {@code pNext} field. */
-        @NativeType("void *")
-        public long pNext() { return VkPhysicalDeviceImageAlignmentControlFeaturesMESA.npNext(address()); }
+        public @NativeType("void *") long pNext() { return VkPhysicalDeviceImageAlignmentControlFeaturesMESA.npNext(address()); }
         /** @return the value of the {@code imageAlignmentControl} field. */
-        @NativeType("VkBool32")
-        public boolean imageAlignmentControl() { return VkPhysicalDeviceImageAlignmentControlFeaturesMESA.nimageAlignmentControl(address()) != 0; }
+        public @NativeType("VkBool32") boolean imageAlignmentControl() { return VkPhysicalDeviceImageAlignmentControlFeaturesMESA.nimageAlignmentControl(address()) != 0; }
 
         /** Sets the specified value to the {@code sType} field. */
         public VkPhysicalDeviceImageAlignmentControlFeaturesMESA.Buffer sType(@NativeType("VkStructureType") int value) { VkPhysicalDeviceImageAlignmentControlFeaturesMESA.nsType(address(), value); return this; }

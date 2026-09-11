@@ -13,7 +13,6 @@ import org.lwjgl.*;
 import org.lwjgl.system.*;
 
 import static org.lwjgl.system.MemoryUtil.*;
-import static org.lwjgl.system.MemoryStack.*;
 
 /**
  * <pre><code>
@@ -68,7 +67,7 @@ public class NkStyleWindowHeader extends Struct<NkStyleWindowHeader> implements 
         NkColor.createSafe(NULL);
         NkVec2.createSafe(NULL);
 
-        Layout layout = __struct(
+        var layout = __struct(
             __member(NkStyleItem.SIZEOF, NkStyleItem.ALIGNOF),
             __member(NkStyleItem.SIZEOF, NkStyleItem.ALIGNOF),
             __member(NkStyleItem.SIZEOF, NkStyleItem.ALIGNOF),
@@ -122,57 +121,43 @@ public class NkStyleWindowHeader extends Struct<NkStyleWindowHeader> implements 
      * <p>The created instance holds a strong reference to the container object.</p>
      */
     public NkStyleWindowHeader(ByteBuffer container) {
-        super(memAddress(container), __checkContainer(container, SIZEOF));
+        __checkContainer(container, SIZEOF);
+        super(memAddress(container), container);
     }
 
     @Override
     public int sizeof() { return SIZEOF; }
 
     /** @return a {@link NkStyleItem} view of the {@code normal} field. */
-    @NativeType("struct nk_style_item")
-    public NkStyleItem normal() { return nnormal(address()); }
+    public @NativeType("struct nk_style_item") NkStyleItem normal() { return nnormal(address()); }
     /** @return a {@link NkStyleItem} view of the {@code hover} field. */
-    @NativeType("struct nk_style_item")
-    public NkStyleItem hover() { return nhover(address()); }
+    public @NativeType("struct nk_style_item") NkStyleItem hover() { return nhover(address()); }
     /** @return a {@link NkStyleItem} view of the {@code active} field. */
-    @NativeType("struct nk_style_item")
-    public NkStyleItem active() { return nactive(address()); }
+    public @NativeType("struct nk_style_item") NkStyleItem active() { return nactive(address()); }
     /** @return a {@link NkStyleButton} view of the {@code close_button} field. */
-    @NativeType("struct nk_style_button")
-    public NkStyleButton close_button() { return nclose_button(address()); }
+    public @NativeType("struct nk_style_button") NkStyleButton close_button() { return nclose_button(address()); }
     /** @return a {@link NkStyleButton} view of the {@code minimize_button} field. */
-    @NativeType("struct nk_style_button")
-    public NkStyleButton minimize_button() { return nminimize_button(address()); }
+    public @NativeType("struct nk_style_button") NkStyleButton minimize_button() { return nminimize_button(address()); }
     /** @return the value of the {@code close_symbol} field. */
-    @NativeType("enum nk_symbol_type")
-    public int close_symbol() { return nclose_symbol(address()); }
+    public @NativeType("enum nk_symbol_type") int close_symbol() { return nclose_symbol(address()); }
     /** @return the value of the {@code minimize_symbol} field. */
-    @NativeType("enum nk_symbol_type")
-    public int minimize_symbol() { return nminimize_symbol(address()); }
+    public @NativeType("enum nk_symbol_type") int minimize_symbol() { return nminimize_symbol(address()); }
     /** @return the value of the {@code maximize_symbol} field. */
-    @NativeType("enum nk_symbol_type")
-    public int maximize_symbol() { return nmaximize_symbol(address()); }
+    public @NativeType("enum nk_symbol_type") int maximize_symbol() { return nmaximize_symbol(address()); }
     /** @return a {@link NkColor} view of the {@code label_normal} field. */
-    @NativeType("struct nk_color")
-    public NkColor label_normal() { return nlabel_normal(address()); }
+    public @NativeType("struct nk_color") NkColor label_normal() { return nlabel_normal(address()); }
     /** @return a {@link NkColor} view of the {@code label_hover} field. */
-    @NativeType("struct nk_color")
-    public NkColor label_hover() { return nlabel_hover(address()); }
+    public @NativeType("struct nk_color") NkColor label_hover() { return nlabel_hover(address()); }
     /** @return a {@link NkColor} view of the {@code label_active} field. */
-    @NativeType("struct nk_color")
-    public NkColor label_active() { return nlabel_active(address()); }
+    public @NativeType("struct nk_color") NkColor label_active() { return nlabel_active(address()); }
     /** @return the value of the {@code align} field. */
-    @NativeType("enum nk_style_header_align")
-    public int align() { return nalign(address()); }
+    public @NativeType("enum nk_style_header_align") int align() { return nalign(address()); }
     /** @return a {@link NkVec2} view of the {@code padding} field. */
-    @NativeType("struct nk_vec2")
-    public NkVec2 padding() { return npadding(address()); }
+    public @NativeType("struct nk_vec2") NkVec2 padding() { return npadding(address()); }
     /** @return a {@link NkVec2} view of the {@code label_padding} field. */
-    @NativeType("struct nk_vec2")
-    public NkVec2 label_padding() { return nlabel_padding(address()); }
+    public @NativeType("struct nk_vec2") NkVec2 label_padding() { return nlabel_padding(address()); }
     /** @return a {@link NkVec2} view of the {@code spacing} field. */
-    @NativeType("struct nk_vec2")
-    public NkVec2 spacing() { return nspacing(address()); }
+    public @NativeType("struct nk_vec2") NkVec2 spacing() { return nspacing(address()); }
 
     /** Copies the specified {@link NkStyleItem} to the {@code normal} field. */
     public NkStyleWindowHeader normal(@NativeType("struct nk_style_item") NkStyleItem value) { nnormal(address(), value); return this; }
@@ -260,7 +245,6 @@ public class NkStyleWindowHeader extends Struct<NkStyleWindowHeader> implements 
         padding(padding);
         label_padding(label_padding);
         spacing(spacing);
-
         return this;
     }
 
@@ -290,7 +274,7 @@ public class NkStyleWindowHeader extends Struct<NkStyleWindowHeader> implements 
 
     /** Returns a new {@code NkStyleWindowHeader} instance allocated with {@link BufferUtils}. */
     public static NkStyleWindowHeader create() {
-        ByteBuffer container = BufferUtils.createByteBuffer(SIZEOF);
+        var container = BufferUtils.createByteBuffer(SIZEOF);
         return new NkStyleWindowHeader(memAddress(container), container);
     }
 
@@ -328,7 +312,7 @@ public class NkStyleWindowHeader extends Struct<NkStyleWindowHeader> implements 
      * @param capacity the buffer capacity
      */
     public static NkStyleWindowHeader.Buffer create(int capacity) {
-        ByteBuffer container = __create(capacity, SIZEOF);
+        var container = __create(capacity, SIZEOF);
         return new Buffer(memAddress(container), container, -1, 0, capacity, capacity);
     }
 
@@ -387,35 +371,35 @@ public class NkStyleWindowHeader extends Struct<NkStyleWindowHeader> implements 
 
     // -----------------------------------
 
-    /** Unsafe version of {@link #normal}. */
+    /** Unsafe version of {@link #normal() normal}. */
     public static NkStyleItem nnormal(long struct) { return NkStyleItem.create(struct + NkStyleWindowHeader.NORMAL); }
-    /** Unsafe version of {@link #hover}. */
+    /** Unsafe version of {@link #hover() hover}. */
     public static NkStyleItem nhover(long struct) { return NkStyleItem.create(struct + NkStyleWindowHeader.HOVER); }
-    /** Unsafe version of {@link #active}. */
+    /** Unsafe version of {@link #active() active}. */
     public static NkStyleItem nactive(long struct) { return NkStyleItem.create(struct + NkStyleWindowHeader.ACTIVE); }
-    /** Unsafe version of {@link #close_button}. */
+    /** Unsafe version of {@link #close_button() close_button}. */
     public static NkStyleButton nclose_button(long struct) { return NkStyleButton.create(struct + NkStyleWindowHeader.CLOSE_BUTTON); }
-    /** Unsafe version of {@link #minimize_button}. */
+    /** Unsafe version of {@link #minimize_button() minimize_button}. */
     public static NkStyleButton nminimize_button(long struct) { return NkStyleButton.create(struct + NkStyleWindowHeader.MINIMIZE_BUTTON); }
-    /** Unsafe version of {@link #close_symbol}. */
+    /** Unsafe version of {@link #close_symbol() close_symbol}. */
     public static int nclose_symbol(long struct) { return memGetInt(struct + NkStyleWindowHeader.CLOSE_SYMBOL); }
-    /** Unsafe version of {@link #minimize_symbol}. */
+    /** Unsafe version of {@link #minimize_symbol() minimize_symbol}. */
     public static int nminimize_symbol(long struct) { return memGetInt(struct + NkStyleWindowHeader.MINIMIZE_SYMBOL); }
-    /** Unsafe version of {@link #maximize_symbol}. */
+    /** Unsafe version of {@link #maximize_symbol() maximize_symbol}. */
     public static int nmaximize_symbol(long struct) { return memGetInt(struct + NkStyleWindowHeader.MAXIMIZE_SYMBOL); }
-    /** Unsafe version of {@link #label_normal}. */
+    /** Unsafe version of {@link #label_normal() label_normal}. */
     public static NkColor nlabel_normal(long struct) { return NkColor.create(struct + NkStyleWindowHeader.LABEL_NORMAL); }
-    /** Unsafe version of {@link #label_hover}. */
+    /** Unsafe version of {@link #label_hover() label_hover}. */
     public static NkColor nlabel_hover(long struct) { return NkColor.create(struct + NkStyleWindowHeader.LABEL_HOVER); }
-    /** Unsafe version of {@link #label_active}. */
+    /** Unsafe version of {@link #label_active() label_active}. */
     public static NkColor nlabel_active(long struct) { return NkColor.create(struct + NkStyleWindowHeader.LABEL_ACTIVE); }
-    /** Unsafe version of {@link #align}. */
+    /** Unsafe version of {@link #align() align}. */
     public static int nalign(long struct) { return memGetInt(struct + NkStyleWindowHeader.ALIGN); }
-    /** Unsafe version of {@link #padding}. */
+    /** Unsafe version of {@link #padding() padding}. */
     public static NkVec2 npadding(long struct) { return NkVec2.create(struct + NkStyleWindowHeader.PADDING); }
-    /** Unsafe version of {@link #label_padding}. */
+    /** Unsafe version of {@link #label_padding() label_padding}. */
     public static NkVec2 nlabel_padding(long struct) { return NkVec2.create(struct + NkStyleWindowHeader.LABEL_PADDING); }
-    /** Unsafe version of {@link #spacing}. */
+    /** Unsafe version of {@link #spacing() spacing}. */
     public static NkVec2 nspacing(long struct) { return NkVec2.create(struct + NkStyleWindowHeader.SPACING); }
 
     /** Unsafe version of {@link #normal(NkStyleItem) normal}. */
@@ -493,50 +477,35 @@ public class NkStyleWindowHeader extends Struct<NkStyleWindowHeader> implements 
         }
 
         /** @return a {@link NkStyleItem} view of the {@code normal} field. */
-        @NativeType("struct nk_style_item")
-        public NkStyleItem normal() { return NkStyleWindowHeader.nnormal(address()); }
+        public @NativeType("struct nk_style_item") NkStyleItem normal() { return NkStyleWindowHeader.nnormal(address()); }
         /** @return a {@link NkStyleItem} view of the {@code hover} field. */
-        @NativeType("struct nk_style_item")
-        public NkStyleItem hover() { return NkStyleWindowHeader.nhover(address()); }
+        public @NativeType("struct nk_style_item") NkStyleItem hover() { return NkStyleWindowHeader.nhover(address()); }
         /** @return a {@link NkStyleItem} view of the {@code active} field. */
-        @NativeType("struct nk_style_item")
-        public NkStyleItem active() { return NkStyleWindowHeader.nactive(address()); }
+        public @NativeType("struct nk_style_item") NkStyleItem active() { return NkStyleWindowHeader.nactive(address()); }
         /** @return a {@link NkStyleButton} view of the {@code close_button} field. */
-        @NativeType("struct nk_style_button")
-        public NkStyleButton close_button() { return NkStyleWindowHeader.nclose_button(address()); }
+        public @NativeType("struct nk_style_button") NkStyleButton close_button() { return NkStyleWindowHeader.nclose_button(address()); }
         /** @return a {@link NkStyleButton} view of the {@code minimize_button} field. */
-        @NativeType("struct nk_style_button")
-        public NkStyleButton minimize_button() { return NkStyleWindowHeader.nminimize_button(address()); }
+        public @NativeType("struct nk_style_button") NkStyleButton minimize_button() { return NkStyleWindowHeader.nminimize_button(address()); }
         /** @return the value of the {@code close_symbol} field. */
-        @NativeType("enum nk_symbol_type")
-        public int close_symbol() { return NkStyleWindowHeader.nclose_symbol(address()); }
+        public @NativeType("enum nk_symbol_type") int close_symbol() { return NkStyleWindowHeader.nclose_symbol(address()); }
         /** @return the value of the {@code minimize_symbol} field. */
-        @NativeType("enum nk_symbol_type")
-        public int minimize_symbol() { return NkStyleWindowHeader.nminimize_symbol(address()); }
+        public @NativeType("enum nk_symbol_type") int minimize_symbol() { return NkStyleWindowHeader.nminimize_symbol(address()); }
         /** @return the value of the {@code maximize_symbol} field. */
-        @NativeType("enum nk_symbol_type")
-        public int maximize_symbol() { return NkStyleWindowHeader.nmaximize_symbol(address()); }
+        public @NativeType("enum nk_symbol_type") int maximize_symbol() { return NkStyleWindowHeader.nmaximize_symbol(address()); }
         /** @return a {@link NkColor} view of the {@code label_normal} field. */
-        @NativeType("struct nk_color")
-        public NkColor label_normal() { return NkStyleWindowHeader.nlabel_normal(address()); }
+        public @NativeType("struct nk_color") NkColor label_normal() { return NkStyleWindowHeader.nlabel_normal(address()); }
         /** @return a {@link NkColor} view of the {@code label_hover} field. */
-        @NativeType("struct nk_color")
-        public NkColor label_hover() { return NkStyleWindowHeader.nlabel_hover(address()); }
+        public @NativeType("struct nk_color") NkColor label_hover() { return NkStyleWindowHeader.nlabel_hover(address()); }
         /** @return a {@link NkColor} view of the {@code label_active} field. */
-        @NativeType("struct nk_color")
-        public NkColor label_active() { return NkStyleWindowHeader.nlabel_active(address()); }
+        public @NativeType("struct nk_color") NkColor label_active() { return NkStyleWindowHeader.nlabel_active(address()); }
         /** @return the value of the {@code align} field. */
-        @NativeType("enum nk_style_header_align")
-        public int align() { return NkStyleWindowHeader.nalign(address()); }
+        public @NativeType("enum nk_style_header_align") int align() { return NkStyleWindowHeader.nalign(address()); }
         /** @return a {@link NkVec2} view of the {@code padding} field. */
-        @NativeType("struct nk_vec2")
-        public NkVec2 padding() { return NkStyleWindowHeader.npadding(address()); }
+        public @NativeType("struct nk_vec2") NkVec2 padding() { return NkStyleWindowHeader.npadding(address()); }
         /** @return a {@link NkVec2} view of the {@code label_padding} field. */
-        @NativeType("struct nk_vec2")
-        public NkVec2 label_padding() { return NkStyleWindowHeader.nlabel_padding(address()); }
+        public @NativeType("struct nk_vec2") NkVec2 label_padding() { return NkStyleWindowHeader.nlabel_padding(address()); }
         /** @return a {@link NkVec2} view of the {@code spacing} field. */
-        @NativeType("struct nk_vec2")
-        public NkVec2 spacing() { return NkStyleWindowHeader.nspacing(address()); }
+        public @NativeType("struct nk_vec2") NkVec2 spacing() { return NkStyleWindowHeader.nspacing(address()); }
 
         /** Copies the specified {@link NkStyleItem} to the {@code normal} field. */
         public NkStyleWindowHeader.Buffer normal(@NativeType("struct nk_style_item") NkStyleItem value) { NkStyleWindowHeader.nnormal(address(), value); return this; }

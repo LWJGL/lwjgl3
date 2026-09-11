@@ -13,7 +13,6 @@ import org.lwjgl.*;
 import org.lwjgl.system.*;
 
 import static org.lwjgl.system.MemoryUtil.*;
-import static org.lwjgl.system.MemoryStack.*;
 
 /**
  * <pre><code>
@@ -40,7 +39,7 @@ public class XrHandJointLocationEXT extends Struct<XrHandJointLocationEXT> imple
     static {
         XrPosef.createSafe(NULL);
 
-        Layout layout = __struct(
+        var layout = __struct(
             __member(8),
             __member(XrPosef.SIZEOF, XrPosef.ALIGNOF),
             __member(4)
@@ -70,15 +69,15 @@ public class XrHandJointLocationEXT extends Struct<XrHandJointLocationEXT> imple
      * <p>The created instance holds a strong reference to the container object.</p>
      */
     public XrHandJointLocationEXT(ByteBuffer container) {
-        super(memAddress(container), __checkContainer(container, SIZEOF));
+        __checkContainer(container, SIZEOF);
+        super(memAddress(container), container);
     }
 
     @Override
     public int sizeof() { return SIZEOF; }
 
     /** @return the value of the {@code locationFlags} field. */
-    @NativeType("XrSpaceLocationFlags")
-    public long locationFlags() { return nlocationFlags(address()); }
+    public @NativeType("XrSpaceLocationFlags") long locationFlags() { return nlocationFlags(address()); }
     /** @return a {@link XrPosef} view of the {@code pose} field. */
     public XrPosef pose() { return npose(address()); }
     /** @return the value of the {@code radius} field. */
@@ -102,7 +101,6 @@ public class XrHandJointLocationEXT extends Struct<XrHandJointLocationEXT> imple
         locationFlags(locationFlags);
         pose(pose);
         radius(radius);
-
         return this;
     }
 
@@ -132,7 +130,7 @@ public class XrHandJointLocationEXT extends Struct<XrHandJointLocationEXT> imple
 
     /** Returns a new {@code XrHandJointLocationEXT} instance allocated with {@link BufferUtils}. */
     public static XrHandJointLocationEXT create() {
-        ByteBuffer container = BufferUtils.createByteBuffer(SIZEOF);
+        var container = BufferUtils.createByteBuffer(SIZEOF);
         return new XrHandJointLocationEXT(memAddress(container), container);
     }
 
@@ -170,7 +168,7 @@ public class XrHandJointLocationEXT extends Struct<XrHandJointLocationEXT> imple
      * @param capacity the buffer capacity
      */
     public static XrHandJointLocationEXT.Buffer create(int capacity) {
-        ByteBuffer container = __create(capacity, SIZEOF);
+        var container = __create(capacity, SIZEOF);
         return new Buffer(memAddress(container), container, -1, 0, capacity, capacity);
     }
 
@@ -229,11 +227,11 @@ public class XrHandJointLocationEXT extends Struct<XrHandJointLocationEXT> imple
 
     // -----------------------------------
 
-    /** Unsafe version of {@link #locationFlags}. */
+    /** Unsafe version of {@link #locationFlags() locationFlags}. */
     public static long nlocationFlags(long struct) { return memGetLong(struct + XrHandJointLocationEXT.LOCATIONFLAGS); }
-    /** Unsafe version of {@link #pose}. */
+    /** Unsafe version of {@link #pose() pose}. */
     public static XrPosef npose(long struct) { return XrPosef.create(struct + XrHandJointLocationEXT.POSE); }
-    /** Unsafe version of {@link #radius}. */
+    /** Unsafe version of {@link #radius() radius}. */
     public static float nradius(long struct) { return memGetFloat(struct + XrHandJointLocationEXT.RADIUS); }
 
     /** Unsafe version of {@link #locationFlags(long) locationFlags}. */
@@ -287,8 +285,7 @@ public class XrHandJointLocationEXT extends Struct<XrHandJointLocationEXT> imple
         }
 
         /** @return the value of the {@code locationFlags} field. */
-        @NativeType("XrSpaceLocationFlags")
-        public long locationFlags() { return XrHandJointLocationEXT.nlocationFlags(address()); }
+        public @NativeType("XrSpaceLocationFlags") long locationFlags() { return XrHandJointLocationEXT.nlocationFlags(address()); }
         /** @return a {@link XrPosef} view of the {@code pose} field. */
         public XrPosef pose() { return XrHandJointLocationEXT.npose(address()); }
         /** @return the value of the {@code radius} field. */

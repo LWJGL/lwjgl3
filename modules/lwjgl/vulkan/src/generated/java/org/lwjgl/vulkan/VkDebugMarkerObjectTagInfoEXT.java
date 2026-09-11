@@ -14,7 +14,6 @@ import org.lwjgl.system.*;
 
 import static org.lwjgl.system.Checks.*;
 import static org.lwjgl.system.MemoryUtil.*;
-import static org.lwjgl.system.MemoryStack.*;
 
 /**
  * <pre>{@code
@@ -47,7 +46,7 @@ public class VkDebugMarkerObjectTagInfoEXT extends Struct<VkDebugMarkerObjectTag
         PTAG;
 
     static {
-        Layout layout = __struct(
+        var layout = __struct(
             __member(4),
             __member(POINTER_SIZE),
             __member(4),
@@ -85,33 +84,27 @@ public class VkDebugMarkerObjectTagInfoEXT extends Struct<VkDebugMarkerObjectTag
      * <p>The created instance holds a strong reference to the container object.</p>
      */
     public VkDebugMarkerObjectTagInfoEXT(ByteBuffer container) {
-        super(memAddress(container), __checkContainer(container, SIZEOF));
+        __checkContainer(container, SIZEOF);
+        super(memAddress(container), container);
     }
 
     @Override
     public int sizeof() { return SIZEOF; }
 
     /** @return the value of the {@code sType} field. */
-    @NativeType("VkStructureType")
-    public int sType() { return nsType(address()); }
+    public @NativeType("VkStructureType") int sType() { return nsType(address()); }
     /** @return the value of the {@code pNext} field. */
-    @NativeType("void const *")
-    public long pNext() { return npNext(address()); }
+    public @NativeType("void const *") long pNext() { return npNext(address()); }
     /** @return the value of the {@code objectType} field. */
-    @NativeType("VkDebugReportObjectTypeEXT")
-    public int objectType() { return nobjectType(address()); }
+    public @NativeType("VkDebugReportObjectTypeEXT") int objectType() { return nobjectType(address()); }
     /** @return the value of the {@code object} field. */
-    @NativeType("uint64_t")
-    public long object() { return nobject(address()); }
+    public @NativeType("uint64_t") long object() { return nobject(address()); }
     /** @return the value of the {@code tagName} field. */
-    @NativeType("uint64_t")
-    public long tagName() { return ntagName(address()); }
+    public @NativeType("uint64_t") long tagName() { return ntagName(address()); }
     /** @return the value of the {@code tagSize} field. */
-    @NativeType("size_t")
-    public long tagSize() { return ntagSize(address()); }
+    public @NativeType("size_t") long tagSize() { return ntagSize(address()); }
     /** @return a {@link ByteBuffer} view of the data pointed to by the {@code pTag} field. */
-    @NativeType("void const *")
-    public ByteBuffer pTag() { return npTag(address()); }
+    public @NativeType("void const *") ByteBuffer pTag() { return npTag(address()); }
 
     /** Sets the specified value to the {@code sType} field. */
     public VkDebugMarkerObjectTagInfoEXT sType(@NativeType("VkStructureType") int value) { nsType(address(), value); return this; }
@@ -143,7 +136,6 @@ public class VkDebugMarkerObjectTagInfoEXT extends Struct<VkDebugMarkerObjectTag
         object(object);
         tagName(tagName);
         pTag(pTag);
-
         return this;
     }
 
@@ -173,7 +165,7 @@ public class VkDebugMarkerObjectTagInfoEXT extends Struct<VkDebugMarkerObjectTag
 
     /** Returns a new {@code VkDebugMarkerObjectTagInfoEXT} instance allocated with {@link BufferUtils}. */
     public static VkDebugMarkerObjectTagInfoEXT create() {
-        ByteBuffer container = BufferUtils.createByteBuffer(SIZEOF);
+        var container = BufferUtils.createByteBuffer(SIZEOF);
         return new VkDebugMarkerObjectTagInfoEXT(memAddress(container), container);
     }
 
@@ -211,7 +203,7 @@ public class VkDebugMarkerObjectTagInfoEXT extends Struct<VkDebugMarkerObjectTag
      * @param capacity the buffer capacity
      */
     public static VkDebugMarkerObjectTagInfoEXT.Buffer create(int capacity) {
-        ByteBuffer container = __create(capacity, SIZEOF);
+        var container = __create(capacity, SIZEOF);
         return new Buffer(memAddress(container), container, -1, 0, capacity, capacity);
     }
 
@@ -270,17 +262,17 @@ public class VkDebugMarkerObjectTagInfoEXT extends Struct<VkDebugMarkerObjectTag
 
     // -----------------------------------
 
-    /** Unsafe version of {@link #sType}. */
+    /** Unsafe version of {@link #sType() sType}. */
     public static int nsType(long struct) { return memGetInt(struct + VkDebugMarkerObjectTagInfoEXT.STYPE); }
-    /** Unsafe version of {@link #pNext}. */
+    /** Unsafe version of {@link #pNext() pNext}. */
     public static long npNext(long struct) { return memGetAddress(struct + VkDebugMarkerObjectTagInfoEXT.PNEXT); }
-    /** Unsafe version of {@link #objectType}. */
+    /** Unsafe version of {@link #objectType() objectType}. */
     public static int nobjectType(long struct) { return memGetInt(struct + VkDebugMarkerObjectTagInfoEXT.OBJECTTYPE); }
-    /** Unsafe version of {@link #object}. */
+    /** Unsafe version of {@link #object() object}. */
     public static long nobject(long struct) { return memGetLong(struct + VkDebugMarkerObjectTagInfoEXT.OBJECT); }
-    /** Unsafe version of {@link #tagName}. */
+    /** Unsafe version of {@link #tagName() tagName}. */
     public static long ntagName(long struct) { return memGetLong(struct + VkDebugMarkerObjectTagInfoEXT.TAGNAME); }
-    /** Unsafe version of {@link #tagSize}. */
+    /** Unsafe version of {@link #tagSize() tagSize}. */
     public static long ntagSize(long struct) { return memGetAddress(struct + VkDebugMarkerObjectTagInfoEXT.TAGSIZE); }
     /** Unsafe version of {@link #pTag() pTag}. */
     public static ByteBuffer npTag(long struct) { return memByteBuffer(memGetAddress(struct + VkDebugMarkerObjectTagInfoEXT.PTAG), (int)ntagSize(struct)); }
@@ -298,7 +290,10 @@ public class VkDebugMarkerObjectTagInfoEXT extends Struct<VkDebugMarkerObjectTag
     /** Sets the specified value to the {@code tagSize} field of the specified {@code struct}. */
     public static void ntagSize(long struct, long value) { memPutAddress(struct + VkDebugMarkerObjectTagInfoEXT.TAGSIZE, value); }
     /** Unsafe version of {@link #pTag(ByteBuffer) pTag}. */
-    public static void npTag(long struct, ByteBuffer value) { memPutAddress(struct + VkDebugMarkerObjectTagInfoEXT.PTAG, memAddress(value)); ntagSize(struct, value.remaining()); }
+    public static void npTag(long struct, ByteBuffer value) {
+        memPutAddress(struct + VkDebugMarkerObjectTagInfoEXT.PTAG, memAddress(value));
+        ntagSize(struct, value.remaining());
+    }
 
     /**
      * Validates pointer members that should not be {@code NULL}.
@@ -353,26 +348,19 @@ public class VkDebugMarkerObjectTagInfoEXT extends Struct<VkDebugMarkerObjectTag
         }
 
         /** @return the value of the {@code sType} field. */
-        @NativeType("VkStructureType")
-        public int sType() { return VkDebugMarkerObjectTagInfoEXT.nsType(address()); }
+        public @NativeType("VkStructureType") int sType() { return VkDebugMarkerObjectTagInfoEXT.nsType(address()); }
         /** @return the value of the {@code pNext} field. */
-        @NativeType("void const *")
-        public long pNext() { return VkDebugMarkerObjectTagInfoEXT.npNext(address()); }
+        public @NativeType("void const *") long pNext() { return VkDebugMarkerObjectTagInfoEXT.npNext(address()); }
         /** @return the value of the {@code objectType} field. */
-        @NativeType("VkDebugReportObjectTypeEXT")
-        public int objectType() { return VkDebugMarkerObjectTagInfoEXT.nobjectType(address()); }
+        public @NativeType("VkDebugReportObjectTypeEXT") int objectType() { return VkDebugMarkerObjectTagInfoEXT.nobjectType(address()); }
         /** @return the value of the {@code object} field. */
-        @NativeType("uint64_t")
-        public long object() { return VkDebugMarkerObjectTagInfoEXT.nobject(address()); }
+        public @NativeType("uint64_t") long object() { return VkDebugMarkerObjectTagInfoEXT.nobject(address()); }
         /** @return the value of the {@code tagName} field. */
-        @NativeType("uint64_t")
-        public long tagName() { return VkDebugMarkerObjectTagInfoEXT.ntagName(address()); }
+        public @NativeType("uint64_t") long tagName() { return VkDebugMarkerObjectTagInfoEXT.ntagName(address()); }
         /** @return the value of the {@code tagSize} field. */
-        @NativeType("size_t")
-        public long tagSize() { return VkDebugMarkerObjectTagInfoEXT.ntagSize(address()); }
+        public @NativeType("size_t") long tagSize() { return VkDebugMarkerObjectTagInfoEXT.ntagSize(address()); }
         /** @return a {@link ByteBuffer} view of the data pointed to by the {@code pTag} field. */
-        @NativeType("void const *")
-        public ByteBuffer pTag() { return VkDebugMarkerObjectTagInfoEXT.npTag(address()); }
+        public @NativeType("void const *") ByteBuffer pTag() { return VkDebugMarkerObjectTagInfoEXT.npTag(address()); }
 
         /** Sets the specified value to the {@code sType} field. */
         public VkDebugMarkerObjectTagInfoEXT.Buffer sType(@NativeType("VkStructureType") int value) { VkDebugMarkerObjectTagInfoEXT.nsType(address(), value); return this; }

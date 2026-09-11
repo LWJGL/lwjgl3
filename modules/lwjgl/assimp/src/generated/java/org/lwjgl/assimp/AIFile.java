@@ -14,17 +14,16 @@ import org.lwjgl.system.*;
 
 import static org.lwjgl.system.Checks.*;
 import static org.lwjgl.system.MemoryUtil.*;
-import static org.lwjgl.system.MemoryStack.*;
 
 /**
  * <pre><code>
  * struct aiFile {
- *     {@link AIFileReadProcI aiFileReadProc} ReadProc;
- *     {@link AIFileWriteProcI aiFileWriteProc} WriteProc;
- *     {@link AIFileTellProcI aiFileTellProc} TellProc;
- *     {@link AIFileTellProcI aiFileTellProc} FileSizeProc;
- *     {@link AIFileSeekI aiFileSeek} SeekProc;
- *     {@link AIFileFlushProcI aiFileFlushProc} FlushProc;
+ *     {@link AIFileReadProc aiFileReadProc} ReadProc;
+ *     {@link AIFileWriteProc aiFileWriteProc} WriteProc;
+ *     {@link AIFileTellProc aiFileTellProc} TellProc;
+ *     {@link AIFileTellProc aiFileTellProc} FileSizeProc;
+ *     {@link AIFileSeek aiFileSeek} SeekProc;
+ *     {@link AIFileFlushProc aiFileFlushProc} FlushProc;
  *     aiUserData UserData;
  * }</code></pre>
  */
@@ -48,13 +47,13 @@ public class AIFile extends Struct<AIFile> implements NativeResource {
         USERDATA;
 
     static {
-        java.util.Objects.requireNonNull(AIFileReadProcI.DESCRIPTOR);
-        java.util.Objects.requireNonNull(AIFileWriteProcI.DESCRIPTOR);
-        java.util.Objects.requireNonNull(AIFileTellProcI.DESCRIPTOR);
-        java.util.Objects.requireNonNull(AIFileSeekI.DESCRIPTOR);
-        java.util.Objects.requireNonNull(AIFileFlushProcI.DESCRIPTOR);
+        java.util.Objects.requireNonNull(AIFileReadProc.$);
+        java.util.Objects.requireNonNull(AIFileWriteProc.$);
+        java.util.Objects.requireNonNull(AIFileTellProc.$);
+        java.util.Objects.requireNonNull(AIFileSeek.$);
+        java.util.Objects.requireNonNull(AIFileFlushProc.$);
 
-        Layout layout = __struct(
+        var layout = __struct(
             __member(POINTER_SIZE),
             __member(POINTER_SIZE),
             __member(POINTER_SIZE),
@@ -92,57 +91,51 @@ public class AIFile extends Struct<AIFile> implements NativeResource {
      * <p>The created instance holds a strong reference to the container object.</p>
      */
     public AIFile(ByteBuffer container) {
-        super(memAddress(container), __checkContainer(container, SIZEOF));
+        __checkContainer(container, SIZEOF);
+        super(memAddress(container), container);
     }
 
     @Override
     public int sizeof() { return SIZEOF; }
 
     /** @return the value of the {@code ReadProc} field. */
-    @NativeType("aiFileReadProc")
-    public AIFileReadProc ReadProc() { return nReadProc(address()); }
+    public @NativeType("aiFileReadProc") AIFileReadProc ReadProc() { return nReadProc(address()); }
     /** @return the value of the {@code WriteProc} field. */
-    @NativeType("aiFileWriteProc")
-    public AIFileWriteProc WriteProc() { return nWriteProc(address()); }
+    public @NativeType("aiFileWriteProc") AIFileWriteProc WriteProc() { return nWriteProc(address()); }
     /** @return the value of the {@code TellProc} field. */
-    @NativeType("aiFileTellProc")
-    public AIFileTellProc TellProc() { return nTellProc(address()); }
+    public @NativeType("aiFileTellProc") AIFileTellProc TellProc() { return nTellProc(address()); }
     /** @return the value of the {@code FileSizeProc} field. */
-    @NativeType("aiFileTellProc")
-    public AIFileTellProc FileSizeProc() { return nFileSizeProc(address()); }
+    public @NativeType("aiFileTellProc") AIFileTellProc FileSizeProc() { return nFileSizeProc(address()); }
     /** @return the value of the {@code SeekProc} field. */
-    @NativeType("aiFileSeek")
-    public AIFileSeek SeekProc() { return nSeekProc(address()); }
+    public @NativeType("aiFileSeek") AIFileSeek SeekProc() { return nSeekProc(address()); }
     /** @return the value of the {@code FlushProc} field. */
-    @NativeType("aiFileFlushProc")
-    public AIFileFlushProc FlushProc() { return nFlushProc(address()); }
+    public @NativeType("aiFileFlushProc") AIFileFlushProc FlushProc() { return nFlushProc(address()); }
     /** @return the value of the {@code UserData} field. */
-    @NativeType("aiUserData")
-    public long UserData() { return nUserData(address()); }
+    public @NativeType("aiUserData") long UserData() { return nUserData(address()); }
 
     /** Sets the specified value to the {@code ReadProc} field. */
-    public AIFile ReadProc(@NativeType("aiFileReadProc") AIFileReadProcI value) { nReadProc(address(), value); return this; }
+    public AIFile ReadProc(@NativeType("aiFileReadProc") AIFileReadProc value) { nReadProc(address(), value); return this; }
     /** Sets the specified value to the {@code WriteProc} field. */
-    public AIFile WriteProc(@NativeType("aiFileWriteProc") AIFileWriteProcI value) { nWriteProc(address(), value); return this; }
+    public AIFile WriteProc(@NativeType("aiFileWriteProc") AIFileWriteProc value) { nWriteProc(address(), value); return this; }
     /** Sets the specified value to the {@code TellProc} field. */
-    public AIFile TellProc(@NativeType("aiFileTellProc") AIFileTellProcI value) { nTellProc(address(), value); return this; }
+    public AIFile TellProc(@NativeType("aiFileTellProc") AIFileTellProc value) { nTellProc(address(), value); return this; }
     /** Sets the specified value to the {@code FileSizeProc} field. */
-    public AIFile FileSizeProc(@NativeType("aiFileTellProc") AIFileTellProcI value) { nFileSizeProc(address(), value); return this; }
+    public AIFile FileSizeProc(@NativeType("aiFileTellProc") AIFileTellProc value) { nFileSizeProc(address(), value); return this; }
     /** Sets the specified value to the {@code SeekProc} field. */
-    public AIFile SeekProc(@NativeType("aiFileSeek") AIFileSeekI value) { nSeekProc(address(), value); return this; }
+    public AIFile SeekProc(@NativeType("aiFileSeek") AIFileSeek value) { nSeekProc(address(), value); return this; }
     /** Sets the specified value to the {@code FlushProc} field. */
-    public AIFile FlushProc(@NativeType("aiFileFlushProc") AIFileFlushProcI value) { nFlushProc(address(), value); return this; }
+    public AIFile FlushProc(@NativeType("aiFileFlushProc") AIFileFlushProc value) { nFlushProc(address(), value); return this; }
     /** Sets the specified value to the {@code UserData} field. */
     public AIFile UserData(@NativeType("aiUserData") long value) { nUserData(address(), value); return this; }
 
     /** Initializes this struct with the specified values. */
     public AIFile set(
-        AIFileReadProcI ReadProc,
-        AIFileWriteProcI WriteProc,
-        AIFileTellProcI TellProc,
-        AIFileTellProcI FileSizeProc,
-        AIFileSeekI SeekProc,
-        AIFileFlushProcI FlushProc,
+        AIFileReadProc ReadProc,
+        AIFileWriteProc WriteProc,
+        AIFileTellProc TellProc,
+        AIFileTellProc FileSizeProc,
+        AIFileSeek SeekProc,
+        AIFileFlushProc FlushProc,
         long UserData
     ) {
         ReadProc(ReadProc);
@@ -152,7 +145,6 @@ public class AIFile extends Struct<AIFile> implements NativeResource {
         SeekProc(SeekProc);
         FlushProc(FlushProc);
         UserData(UserData);
-
         return this;
     }
 
@@ -182,7 +174,7 @@ public class AIFile extends Struct<AIFile> implements NativeResource {
 
     /** Returns a new {@code AIFile} instance allocated with {@link BufferUtils}. */
     public static AIFile create() {
-        ByteBuffer container = BufferUtils.createByteBuffer(SIZEOF);
+        var container = BufferUtils.createByteBuffer(SIZEOF);
         return new AIFile(memAddress(container), container);
     }
 
@@ -220,7 +212,7 @@ public class AIFile extends Struct<AIFile> implements NativeResource {
      * @param capacity the buffer capacity
      */
     public static AIFile.Buffer create(int capacity) {
-        ByteBuffer container = __create(capacity, SIZEOF);
+        var container = __create(capacity, SIZEOF);
         return new Buffer(memAddress(container), container, -1, 0, capacity, capacity);
     }
 
@@ -279,33 +271,33 @@ public class AIFile extends Struct<AIFile> implements NativeResource {
 
     // -----------------------------------
 
-    /** Unsafe version of {@link #ReadProc}. */
+    /** Unsafe version of {@link #ReadProc() ReadProc}. */
     public static AIFileReadProc nReadProc(long struct) { return AIFileReadProc.create(memGetAddress(struct + AIFile.READPROC)); }
-    /** Unsafe version of {@link #WriteProc}. */
+    /** Unsafe version of {@link #WriteProc() WriteProc}. */
     public static AIFileWriteProc nWriteProc(long struct) { return AIFileWriteProc.create(memGetAddress(struct + AIFile.WRITEPROC)); }
-    /** Unsafe version of {@link #TellProc}. */
+    /** Unsafe version of {@link #TellProc() TellProc}. */
     public static AIFileTellProc nTellProc(long struct) { return AIFileTellProc.create(memGetAddress(struct + AIFile.TELLPROC)); }
-    /** Unsafe version of {@link #FileSizeProc}. */
+    /** Unsafe version of {@link #FileSizeProc() FileSizeProc}. */
     public static AIFileTellProc nFileSizeProc(long struct) { return AIFileTellProc.create(memGetAddress(struct + AIFile.FILESIZEPROC)); }
-    /** Unsafe version of {@link #SeekProc}. */
+    /** Unsafe version of {@link #SeekProc() SeekProc}. */
     public static AIFileSeek nSeekProc(long struct) { return AIFileSeek.create(memGetAddress(struct + AIFile.SEEKPROC)); }
-    /** Unsafe version of {@link #FlushProc}. */
+    /** Unsafe version of {@link #FlushProc() FlushProc}. */
     public static AIFileFlushProc nFlushProc(long struct) { return AIFileFlushProc.create(memGetAddress(struct + AIFile.FLUSHPROC)); }
-    /** Unsafe version of {@link #UserData}. */
+    /** Unsafe version of {@link #UserData() UserData}. */
     public static long nUserData(long struct) { return memGetAddress(struct + AIFile.USERDATA); }
 
-    /** Unsafe version of {@link #ReadProc(AIFileReadProcI) ReadProc}. */
-    public static void nReadProc(long struct, AIFileReadProcI value) { memPutAddress(struct + AIFile.READPROC, value.address()); }
-    /** Unsafe version of {@link #WriteProc(AIFileWriteProcI) WriteProc}. */
-    public static void nWriteProc(long struct, AIFileWriteProcI value) { memPutAddress(struct + AIFile.WRITEPROC, value.address()); }
-    /** Unsafe version of {@link #TellProc(AIFileTellProcI) TellProc}. */
-    public static void nTellProc(long struct, AIFileTellProcI value) { memPutAddress(struct + AIFile.TELLPROC, value.address()); }
-    /** Unsafe version of {@link #FileSizeProc(AIFileTellProcI) FileSizeProc}. */
-    public static void nFileSizeProc(long struct, AIFileTellProcI value) { memPutAddress(struct + AIFile.FILESIZEPROC, value.address()); }
-    /** Unsafe version of {@link #SeekProc(AIFileSeekI) SeekProc}. */
-    public static void nSeekProc(long struct, AIFileSeekI value) { memPutAddress(struct + AIFile.SEEKPROC, value.address()); }
-    /** Unsafe version of {@link #FlushProc(AIFileFlushProcI) FlushProc}. */
-    public static void nFlushProc(long struct, AIFileFlushProcI value) { memPutAddress(struct + AIFile.FLUSHPROC, value.address()); }
+    /** Unsafe version of {@link #ReadProc(AIFileReadProc) ReadProc}. */
+    public static void nReadProc(long struct, AIFileReadProc value) { memPutAddress(struct + AIFile.READPROC, value.address()); }
+    /** Unsafe version of {@link #WriteProc(AIFileWriteProc) WriteProc}. */
+    public static void nWriteProc(long struct, AIFileWriteProc value) { memPutAddress(struct + AIFile.WRITEPROC, value.address()); }
+    /** Unsafe version of {@link #TellProc(AIFileTellProc) TellProc}. */
+    public static void nTellProc(long struct, AIFileTellProc value) { memPutAddress(struct + AIFile.TELLPROC, value.address()); }
+    /** Unsafe version of {@link #FileSizeProc(AIFileTellProc) FileSizeProc}. */
+    public static void nFileSizeProc(long struct, AIFileTellProc value) { memPutAddress(struct + AIFile.FILESIZEPROC, value.address()); }
+    /** Unsafe version of {@link #SeekProc(AIFileSeek) SeekProc}. */
+    public static void nSeekProc(long struct, AIFileSeek value) { memPutAddress(struct + AIFile.SEEKPROC, value.address()); }
+    /** Unsafe version of {@link #FlushProc(AIFileFlushProc) FlushProc}. */
+    public static void nFlushProc(long struct, AIFileFlushProc value) { memPutAddress(struct + AIFile.FLUSHPROC, value.address()); }
     /** Unsafe version of {@link #UserData(long) UserData}. */
     public static void nUserData(long struct, long value) { memPutAddress(struct + AIFile.USERDATA, value); }
 
@@ -367,39 +359,32 @@ public class AIFile extends Struct<AIFile> implements NativeResource {
         }
 
         /** @return the value of the {@code ReadProc} field. */
-        @NativeType("aiFileReadProc")
-        public AIFileReadProc ReadProc() { return AIFile.nReadProc(address()); }
+        public @NativeType("aiFileReadProc") AIFileReadProc ReadProc() { return AIFile.nReadProc(address()); }
         /** @return the value of the {@code WriteProc} field. */
-        @NativeType("aiFileWriteProc")
-        public AIFileWriteProc WriteProc() { return AIFile.nWriteProc(address()); }
+        public @NativeType("aiFileWriteProc") AIFileWriteProc WriteProc() { return AIFile.nWriteProc(address()); }
         /** @return the value of the {@code TellProc} field. */
-        @NativeType("aiFileTellProc")
-        public AIFileTellProc TellProc() { return AIFile.nTellProc(address()); }
+        public @NativeType("aiFileTellProc") AIFileTellProc TellProc() { return AIFile.nTellProc(address()); }
         /** @return the value of the {@code FileSizeProc} field. */
-        @NativeType("aiFileTellProc")
-        public AIFileTellProc FileSizeProc() { return AIFile.nFileSizeProc(address()); }
+        public @NativeType("aiFileTellProc") AIFileTellProc FileSizeProc() { return AIFile.nFileSizeProc(address()); }
         /** @return the value of the {@code SeekProc} field. */
-        @NativeType("aiFileSeek")
-        public AIFileSeek SeekProc() { return AIFile.nSeekProc(address()); }
+        public @NativeType("aiFileSeek") AIFileSeek SeekProc() { return AIFile.nSeekProc(address()); }
         /** @return the value of the {@code FlushProc} field. */
-        @NativeType("aiFileFlushProc")
-        public AIFileFlushProc FlushProc() { return AIFile.nFlushProc(address()); }
+        public @NativeType("aiFileFlushProc") AIFileFlushProc FlushProc() { return AIFile.nFlushProc(address()); }
         /** @return the value of the {@code UserData} field. */
-        @NativeType("aiUserData")
-        public long UserData() { return AIFile.nUserData(address()); }
+        public @NativeType("aiUserData") long UserData() { return AIFile.nUserData(address()); }
 
         /** Sets the specified value to the {@code ReadProc} field. */
-        public AIFile.Buffer ReadProc(@NativeType("aiFileReadProc") AIFileReadProcI value) { AIFile.nReadProc(address(), value); return this; }
+        public AIFile.Buffer ReadProc(@NativeType("aiFileReadProc") AIFileReadProc value) { AIFile.nReadProc(address(), value); return this; }
         /** Sets the specified value to the {@code WriteProc} field. */
-        public AIFile.Buffer WriteProc(@NativeType("aiFileWriteProc") AIFileWriteProcI value) { AIFile.nWriteProc(address(), value); return this; }
+        public AIFile.Buffer WriteProc(@NativeType("aiFileWriteProc") AIFileWriteProc value) { AIFile.nWriteProc(address(), value); return this; }
         /** Sets the specified value to the {@code TellProc} field. */
-        public AIFile.Buffer TellProc(@NativeType("aiFileTellProc") AIFileTellProcI value) { AIFile.nTellProc(address(), value); return this; }
+        public AIFile.Buffer TellProc(@NativeType("aiFileTellProc") AIFileTellProc value) { AIFile.nTellProc(address(), value); return this; }
         /** Sets the specified value to the {@code FileSizeProc} field. */
-        public AIFile.Buffer FileSizeProc(@NativeType("aiFileTellProc") AIFileTellProcI value) { AIFile.nFileSizeProc(address(), value); return this; }
+        public AIFile.Buffer FileSizeProc(@NativeType("aiFileTellProc") AIFileTellProc value) { AIFile.nFileSizeProc(address(), value); return this; }
         /** Sets the specified value to the {@code SeekProc} field. */
-        public AIFile.Buffer SeekProc(@NativeType("aiFileSeek") AIFileSeekI value) { AIFile.nSeekProc(address(), value); return this; }
+        public AIFile.Buffer SeekProc(@NativeType("aiFileSeek") AIFileSeek value) { AIFile.nSeekProc(address(), value); return this; }
         /** Sets the specified value to the {@code FlushProc} field. */
-        public AIFile.Buffer FlushProc(@NativeType("aiFileFlushProc") AIFileFlushProcI value) { AIFile.nFlushProc(address(), value); return this; }
+        public AIFile.Buffer FlushProc(@NativeType("aiFileFlushProc") AIFileFlushProc value) { AIFile.nFlushProc(address(), value); return this; }
         /** Sets the specified value to the {@code UserData} field. */
         public AIFile.Buffer UserData(@NativeType("aiUserData") long value) { AIFile.nUserData(address(), value); return this; }
 

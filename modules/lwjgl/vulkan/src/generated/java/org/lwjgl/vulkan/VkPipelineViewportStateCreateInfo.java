@@ -13,7 +13,6 @@ import org.lwjgl.*;
 import org.lwjgl.system.*;
 
 import static org.lwjgl.system.MemoryUtil.*;
-import static org.lwjgl.system.MemoryStack.*;
 
 /**
  * <pre><code>
@@ -46,7 +45,7 @@ public class VkPipelineViewportStateCreateInfo extends Struct<VkPipelineViewport
         PSCISSORS;
 
     static {
-        Layout layout = __struct(
+        var layout = __struct(
             __member(4),
             __member(POINTER_SIZE),
             __member(4),
@@ -84,33 +83,27 @@ public class VkPipelineViewportStateCreateInfo extends Struct<VkPipelineViewport
      * <p>The created instance holds a strong reference to the container object.</p>
      */
     public VkPipelineViewportStateCreateInfo(ByteBuffer container) {
-        super(memAddress(container), __checkContainer(container, SIZEOF));
+        __checkContainer(container, SIZEOF);
+        super(memAddress(container), container);
     }
 
     @Override
     public int sizeof() { return SIZEOF; }
 
     /** @return the value of the {@code sType} field. */
-    @NativeType("VkStructureType")
-    public int sType() { return nsType(address()); }
+    public @NativeType("VkStructureType") int sType() { return nsType(address()); }
     /** @return the value of the {@code pNext} field. */
-    @NativeType("void const *")
-    public long pNext() { return npNext(address()); }
+    public @NativeType("void const *") long pNext() { return npNext(address()); }
     /** @return the value of the {@code flags} field. */
-    @NativeType("VkPipelineViewportStateCreateFlags")
-    public int flags() { return nflags(address()); }
+    public @NativeType("VkPipelineViewportStateCreateFlags") int flags() { return nflags(address()); }
     /** @return the value of the {@code viewportCount} field. */
-    @NativeType("uint32_t")
-    public int viewportCount() { return nviewportCount(address()); }
+    public @NativeType("uint32_t") int viewportCount() { return nviewportCount(address()); }
     /** @return a {@link VkViewport.Buffer} view of the struct array pointed to by the {@code pViewports} field. */
-    @NativeType("VkViewport const *")
-    public VkViewport.@Nullable Buffer pViewports() { return npViewports(address()); }
+    public @NativeType("VkViewport const *") VkViewport.@Nullable Buffer pViewports() { return npViewports(address()); }
     /** @return the value of the {@code scissorCount} field. */
-    @NativeType("uint32_t")
-    public int scissorCount() { return nscissorCount(address()); }
+    public @NativeType("uint32_t") int scissorCount() { return nscissorCount(address()); }
     /** @return a {@link VkRect2D.Buffer} view of the struct array pointed to by the {@code pScissors} field. */
-    @NativeType("VkRect2D const *")
-    public VkRect2D.@Nullable Buffer pScissors() { return npScissors(address()); }
+    public @NativeType("VkRect2D const *") VkRect2D.@Nullable Buffer pScissors() { return npScissors(address()); }
 
     /** Sets the specified value to the {@code sType} field. */
     public VkPipelineViewportStateCreateInfo sType(@NativeType("VkStructureType") int value) { nsType(address(), value); return this; }
@@ -160,7 +153,6 @@ public class VkPipelineViewportStateCreateInfo extends Struct<VkPipelineViewport
         pViewports(pViewports);
         scissorCount(scissorCount);
         pScissors(pScissors);
-
         return this;
     }
 
@@ -190,7 +182,7 @@ public class VkPipelineViewportStateCreateInfo extends Struct<VkPipelineViewport
 
     /** Returns a new {@code VkPipelineViewportStateCreateInfo} instance allocated with {@link BufferUtils}. */
     public static VkPipelineViewportStateCreateInfo create() {
-        ByteBuffer container = BufferUtils.createByteBuffer(SIZEOF);
+        var container = BufferUtils.createByteBuffer(SIZEOF);
         return new VkPipelineViewportStateCreateInfo(memAddress(container), container);
     }
 
@@ -228,7 +220,7 @@ public class VkPipelineViewportStateCreateInfo extends Struct<VkPipelineViewport
      * @param capacity the buffer capacity
      */
     public static VkPipelineViewportStateCreateInfo.Buffer create(int capacity) {
-        ByteBuffer container = __create(capacity, SIZEOF);
+        var container = __create(capacity, SIZEOF);
         return new Buffer(memAddress(container), container, -1, 0, capacity, capacity);
     }
 
@@ -287,19 +279,19 @@ public class VkPipelineViewportStateCreateInfo extends Struct<VkPipelineViewport
 
     // -----------------------------------
 
-    /** Unsafe version of {@link #sType}. */
+    /** Unsafe version of {@link #sType() sType}. */
     public static int nsType(long struct) { return memGetInt(struct + VkPipelineViewportStateCreateInfo.STYPE); }
-    /** Unsafe version of {@link #pNext}. */
+    /** Unsafe version of {@link #pNext() pNext}. */
     public static long npNext(long struct) { return memGetAddress(struct + VkPipelineViewportStateCreateInfo.PNEXT); }
-    /** Unsafe version of {@link #flags}. */
+    /** Unsafe version of {@link #flags() flags}. */
     public static int nflags(long struct) { return memGetInt(struct + VkPipelineViewportStateCreateInfo.FLAGS); }
-    /** Unsafe version of {@link #viewportCount}. */
+    /** Unsafe version of {@link #viewportCount() viewportCount}. */
     public static int nviewportCount(long struct) { return memGetInt(struct + VkPipelineViewportStateCreateInfo.VIEWPORTCOUNT); }
-    /** Unsafe version of {@link #pViewports}. */
+    /** Unsafe version of {@link #pViewports() pViewports}. */
     public static VkViewport.@Nullable Buffer npViewports(long struct) { return VkViewport.createSafe(memGetAddress(struct + VkPipelineViewportStateCreateInfo.PVIEWPORTS), nviewportCount(struct)); }
-    /** Unsafe version of {@link #scissorCount}. */
+    /** Unsafe version of {@link #scissorCount() scissorCount}. */
     public static int nscissorCount(long struct) { return memGetInt(struct + VkPipelineViewportStateCreateInfo.SCISSORCOUNT); }
-    /** Unsafe version of {@link #pScissors}. */
+    /** Unsafe version of {@link #pScissors() pScissors}. */
     public static VkRect2D.@Nullable Buffer npScissors(long struct) { return VkRect2D.createSafe(memGetAddress(struct + VkPipelineViewportStateCreateInfo.PSCISSORS), nscissorCount(struct)); }
 
     /** Unsafe version of {@link #sType(int) sType}. */
@@ -311,11 +303,21 @@ public class VkPipelineViewportStateCreateInfo extends Struct<VkPipelineViewport
     /** Sets the specified value to the {@code viewportCount} field of the specified {@code struct}. */
     public static void nviewportCount(long struct, int value) { memPutInt(struct + VkPipelineViewportStateCreateInfo.VIEWPORTCOUNT, value); }
     /** Unsafe version of {@link #pViewports(VkViewport.Buffer) pViewports}. */
-    public static void npViewports(long struct, VkViewport.@Nullable Buffer value) { memPutAddress(struct + VkPipelineViewportStateCreateInfo.PVIEWPORTS, memAddressSafe(value)); if (value != null) { nviewportCount(struct, value.remaining()); } }
+    public static void npViewports(long struct, VkViewport.@Nullable Buffer value) {
+        memPutAddress(struct + VkPipelineViewportStateCreateInfo.PVIEWPORTS, memAddressSafe(value));
+        if (value != null) {
+            nviewportCount(struct, value.remaining());
+        }
+    }
     /** Sets the specified value to the {@code scissorCount} field of the specified {@code struct}. */
     public static void nscissorCount(long struct, int value) { memPutInt(struct + VkPipelineViewportStateCreateInfo.SCISSORCOUNT, value); }
     /** Unsafe version of {@link #pScissors(VkRect2D.Buffer) pScissors}. */
-    public static void npScissors(long struct, VkRect2D.@Nullable Buffer value) { memPutAddress(struct + VkPipelineViewportStateCreateInfo.PSCISSORS, memAddressSafe(value)); if (value != null) { nscissorCount(struct, value.remaining()); } }
+    public static void npScissors(long struct, VkRect2D.@Nullable Buffer value) {
+        memPutAddress(struct + VkPipelineViewportStateCreateInfo.PSCISSORS, memAddressSafe(value));
+        if (value != null) {
+            nscissorCount(struct, value.remaining());
+        }
+    }
 
     // -----------------------------------
 
@@ -361,26 +363,19 @@ public class VkPipelineViewportStateCreateInfo extends Struct<VkPipelineViewport
         }
 
         /** @return the value of the {@code sType} field. */
-        @NativeType("VkStructureType")
-        public int sType() { return VkPipelineViewportStateCreateInfo.nsType(address()); }
+        public @NativeType("VkStructureType") int sType() { return VkPipelineViewportStateCreateInfo.nsType(address()); }
         /** @return the value of the {@code pNext} field. */
-        @NativeType("void const *")
-        public long pNext() { return VkPipelineViewportStateCreateInfo.npNext(address()); }
+        public @NativeType("void const *") long pNext() { return VkPipelineViewportStateCreateInfo.npNext(address()); }
         /** @return the value of the {@code flags} field. */
-        @NativeType("VkPipelineViewportStateCreateFlags")
-        public int flags() { return VkPipelineViewportStateCreateInfo.nflags(address()); }
+        public @NativeType("VkPipelineViewportStateCreateFlags") int flags() { return VkPipelineViewportStateCreateInfo.nflags(address()); }
         /** @return the value of the {@code viewportCount} field. */
-        @NativeType("uint32_t")
-        public int viewportCount() { return VkPipelineViewportStateCreateInfo.nviewportCount(address()); }
+        public @NativeType("uint32_t") int viewportCount() { return VkPipelineViewportStateCreateInfo.nviewportCount(address()); }
         /** @return a {@link VkViewport.Buffer} view of the struct array pointed to by the {@code pViewports} field. */
-        @NativeType("VkViewport const *")
-        public VkViewport.@Nullable Buffer pViewports() { return VkPipelineViewportStateCreateInfo.npViewports(address()); }
+        public @NativeType("VkViewport const *") VkViewport.@Nullable Buffer pViewports() { return VkPipelineViewportStateCreateInfo.npViewports(address()); }
         /** @return the value of the {@code scissorCount} field. */
-        @NativeType("uint32_t")
-        public int scissorCount() { return VkPipelineViewportStateCreateInfo.nscissorCount(address()); }
+        public @NativeType("uint32_t") int scissorCount() { return VkPipelineViewportStateCreateInfo.nscissorCount(address()); }
         /** @return a {@link VkRect2D.Buffer} view of the struct array pointed to by the {@code pScissors} field. */
-        @NativeType("VkRect2D const *")
-        public VkRect2D.@Nullable Buffer pScissors() { return VkPipelineViewportStateCreateInfo.npScissors(address()); }
+        public @NativeType("VkRect2D const *") VkRect2D.@Nullable Buffer pScissors() { return VkPipelineViewportStateCreateInfo.npScissors(address()); }
 
         /** Sets the specified value to the {@code sType} field. */
         public VkPipelineViewportStateCreateInfo.Buffer sType(@NativeType("VkStructureType") int value) { VkPipelineViewportStateCreateInfo.nsType(address(), value); return this; }

@@ -40,7 +40,7 @@ public class FT_MM_Var extends Struct<FT_MM_Var> {
         NAMEDSTYLE;
 
     static {
-        Layout layout = __struct(
+        var layout = __struct(
             __member(4),
             __member(4),
             __member(4),
@@ -74,27 +74,23 @@ public class FT_MM_Var extends Struct<FT_MM_Var> {
      * <p>The created instance holds a strong reference to the container object.</p>
      */
     public FT_MM_Var(ByteBuffer container) {
-        super(memAddress(container), __checkContainer(container, SIZEOF));
+        __checkContainer(container, SIZEOF);
+        super(memAddress(container), container);
     }
 
     @Override
     public int sizeof() { return SIZEOF; }
 
     /** @return the value of the {@code num_axis} field. */
-    @NativeType("FT_UInt")
-    public int num_axis() { return nnum_axis(address()); }
+    public @NativeType("FT_UInt") int num_axis() { return nnum_axis(address()); }
     /** @return the value of the {@code num_designs} field. */
-    @NativeType("FT_UInt")
-    public int num_designs() { return nnum_designs(address()); }
+    public @NativeType("FT_UInt") int num_designs() { return nnum_designs(address()); }
     /** @return the value of the {@code num_namedstyles} field. */
-    @NativeType("FT_UInt")
-    public int num_namedstyles() { return nnum_namedstyles(address()); }
+    public @NativeType("FT_UInt") int num_namedstyles() { return nnum_namedstyles(address()); }
     /** @return a {@link FT_Var_Axis.Buffer} view of the struct array pointed to by the {@code axis} field. */
-    @NativeType("FT_Var_Axis *")
-    public FT_Var_Axis.Buffer axis() { return naxis(address()); }
+    public @NativeType("FT_Var_Axis *") FT_Var_Axis.Buffer axis() { return naxis(address()); }
     /** @return a {@link FT_Var_Named_Style.Buffer} view of the struct array pointed to by the {@code namedstyle} field. */
-    @NativeType("FT_Var_Named_Style *")
-    public FT_Var_Named_Style.Buffer namedstyle() { return nnamedstyle(address()); }
+    public @NativeType("FT_Var_Named_Style *") FT_Var_Named_Style.Buffer namedstyle() { return nnamedstyle(address()); }
 
     // -----------------------------------
 
@@ -125,15 +121,15 @@ public class FT_MM_Var extends Struct<FT_MM_Var> {
 
     // -----------------------------------
 
-    /** Unsafe version of {@link #num_axis}. */
+    /** Unsafe version of {@link #num_axis() num_axis}. */
     public static int nnum_axis(long struct) { return memGetInt(struct + FT_MM_Var.NUM_AXIS); }
-    /** Unsafe version of {@link #num_designs}. */
+    /** Unsafe version of {@link #num_designs() num_designs}. */
     public static int nnum_designs(long struct) { return memGetInt(struct + FT_MM_Var.NUM_DESIGNS); }
-    /** Unsafe version of {@link #num_namedstyles}. */
+    /** Unsafe version of {@link #num_namedstyles() num_namedstyles}. */
     public static int nnum_namedstyles(long struct) { return memGetInt(struct + FT_MM_Var.NUM_NAMEDSTYLES); }
-    /** Unsafe version of {@link #axis}. */
+    /** Unsafe version of {@link #axis() axis}. */
     public static FT_Var_Axis.Buffer naxis(long struct) { return FT_Var_Axis.create(memGetAddress(struct + FT_MM_Var.AXIS), nnum_axis(struct)); }
-    /** Unsafe version of {@link #namedstyle}. */
+    /** Unsafe version of {@link #namedstyle() namedstyle}. */
     public static FT_Var_Named_Style.Buffer nnamedstyle(long struct) { return FT_Var_Named_Style.create(memGetAddress(struct + FT_MM_Var.NAMEDSTYLE), nnum_namedstyles(struct)); }
 
     // -----------------------------------
@@ -180,20 +176,15 @@ public class FT_MM_Var extends Struct<FT_MM_Var> {
         }
 
         /** @return the value of the {@code num_axis} field. */
-        @NativeType("FT_UInt")
-        public int num_axis() { return FT_MM_Var.nnum_axis(address()); }
+        public @NativeType("FT_UInt") int num_axis() { return FT_MM_Var.nnum_axis(address()); }
         /** @return the value of the {@code num_designs} field. */
-        @NativeType("FT_UInt")
-        public int num_designs() { return FT_MM_Var.nnum_designs(address()); }
+        public @NativeType("FT_UInt") int num_designs() { return FT_MM_Var.nnum_designs(address()); }
         /** @return the value of the {@code num_namedstyles} field. */
-        @NativeType("FT_UInt")
-        public int num_namedstyles() { return FT_MM_Var.nnum_namedstyles(address()); }
+        public @NativeType("FT_UInt") int num_namedstyles() { return FT_MM_Var.nnum_namedstyles(address()); }
         /** @return a {@link FT_Var_Axis.Buffer} view of the struct array pointed to by the {@code axis} field. */
-        @NativeType("FT_Var_Axis *")
-        public FT_Var_Axis.Buffer axis() { return FT_MM_Var.naxis(address()); }
+        public @NativeType("FT_Var_Axis *") FT_Var_Axis.Buffer axis() { return FT_MM_Var.naxis(address()); }
         /** @return a {@link FT_Var_Named_Style.Buffer} view of the struct array pointed to by the {@code namedstyle} field. */
-        @NativeType("FT_Var_Named_Style *")
-        public FT_Var_Named_Style.Buffer namedstyle() { return FT_MM_Var.nnamedstyle(address()); }
+        public @NativeType("FT_Var_Named_Style *") FT_Var_Named_Style.Buffer namedstyle() { return FT_MM_Var.nnamedstyle(address()); }
 
     }
 

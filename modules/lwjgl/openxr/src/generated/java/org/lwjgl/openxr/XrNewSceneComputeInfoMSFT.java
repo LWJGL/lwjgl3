@@ -14,7 +14,6 @@ import org.lwjgl.system.*;
 
 import static org.lwjgl.system.Checks.*;
 import static org.lwjgl.system.MemoryUtil.*;
-import static org.lwjgl.system.MemoryStack.*;
 
 /**
  * <pre><code>
@@ -47,7 +46,7 @@ public class XrNewSceneComputeInfoMSFT extends Struct<XrNewSceneComputeInfoMSFT>
     static {
         XrSceneBoundsMSFT.createSafe(NULL);
 
-        Layout layout = __struct(
+        var layout = __struct(
             __member(4),
             __member(POINTER_SIZE),
             __member(4),
@@ -83,27 +82,23 @@ public class XrNewSceneComputeInfoMSFT extends Struct<XrNewSceneComputeInfoMSFT>
      * <p>The created instance holds a strong reference to the container object.</p>
      */
     public XrNewSceneComputeInfoMSFT(ByteBuffer container) {
-        super(memAddress(container), __checkContainer(container, SIZEOF));
+        __checkContainer(container, SIZEOF);
+        super(memAddress(container), container);
     }
 
     @Override
     public int sizeof() { return SIZEOF; }
 
     /** @return the value of the {@code type} field. */
-    @NativeType("XrStructureType")
-    public int type() { return ntype(address()); }
+    public @NativeType("XrStructureType") int type() { return ntype(address()); }
     /** @return the value of the {@code next} field. */
-    @NativeType("void const *")
-    public long next() { return nnext(address()); }
+    public @NativeType("void const *") long next() { return nnext(address()); }
     /** @return the value of the {@code requestedFeatureCount} field. */
-    @NativeType("uint32_t")
-    public int requestedFeatureCount() { return nrequestedFeatureCount(address()); }
+    public @NativeType("uint32_t") int requestedFeatureCount() { return nrequestedFeatureCount(address()); }
     /** @return a {@link IntBuffer} view of the data pointed to by the {@code requestedFeatures} field. */
-    @NativeType("XrSceneComputeFeatureMSFT const *")
-    public IntBuffer requestedFeatures() { return nrequestedFeatures(address()); }
+    public @NativeType("XrSceneComputeFeatureMSFT const *") IntBuffer requestedFeatures() { return nrequestedFeatures(address()); }
     /** @return the value of the {@code consistency} field. */
-    @NativeType("XrSceneComputeConsistencyMSFT")
-    public int consistency() { return nconsistency(address()); }
+    public @NativeType("XrSceneComputeConsistencyMSFT") int consistency() { return nconsistency(address()); }
     /** @return a {@link XrSceneBoundsMSFT} view of the {@code bounds} field. */
     public XrSceneBoundsMSFT bounds() { return nbounds(address()); }
 
@@ -137,7 +132,6 @@ public class XrNewSceneComputeInfoMSFT extends Struct<XrNewSceneComputeInfoMSFT>
         requestedFeatures(requestedFeatures);
         consistency(consistency);
         bounds(bounds);
-
         return this;
     }
 
@@ -167,7 +161,7 @@ public class XrNewSceneComputeInfoMSFT extends Struct<XrNewSceneComputeInfoMSFT>
 
     /** Returns a new {@code XrNewSceneComputeInfoMSFT} instance allocated with {@link BufferUtils}. */
     public static XrNewSceneComputeInfoMSFT create() {
-        ByteBuffer container = BufferUtils.createByteBuffer(SIZEOF);
+        var container = BufferUtils.createByteBuffer(SIZEOF);
         return new XrNewSceneComputeInfoMSFT(memAddress(container), container);
     }
 
@@ -205,7 +199,7 @@ public class XrNewSceneComputeInfoMSFT extends Struct<XrNewSceneComputeInfoMSFT>
      * @param capacity the buffer capacity
      */
     public static XrNewSceneComputeInfoMSFT.Buffer create(int capacity) {
-        ByteBuffer container = __create(capacity, SIZEOF);
+        var container = __create(capacity, SIZEOF);
         return new Buffer(memAddress(container), container, -1, 0, capacity, capacity);
     }
 
@@ -264,17 +258,17 @@ public class XrNewSceneComputeInfoMSFT extends Struct<XrNewSceneComputeInfoMSFT>
 
     // -----------------------------------
 
-    /** Unsafe version of {@link #type}. */
+    /** Unsafe version of {@link #type() type}. */
     public static int ntype(long struct) { return memGetInt(struct + XrNewSceneComputeInfoMSFT.TYPE); }
-    /** Unsafe version of {@link #next}. */
+    /** Unsafe version of {@link #next() next}. */
     public static long nnext(long struct) { return memGetAddress(struct + XrNewSceneComputeInfoMSFT.NEXT); }
-    /** Unsafe version of {@link #requestedFeatureCount}. */
+    /** Unsafe version of {@link #requestedFeatureCount() requestedFeatureCount}. */
     public static int nrequestedFeatureCount(long struct) { return memGetInt(struct + XrNewSceneComputeInfoMSFT.REQUESTEDFEATURECOUNT); }
     /** Unsafe version of {@link #requestedFeatures() requestedFeatures}. */
     public static IntBuffer nrequestedFeatures(long struct) { return memIntBuffer(memGetAddress(struct + XrNewSceneComputeInfoMSFT.REQUESTEDFEATURES), nrequestedFeatureCount(struct)); }
-    /** Unsafe version of {@link #consistency}. */
+    /** Unsafe version of {@link #consistency() consistency}. */
     public static int nconsistency(long struct) { return memGetInt(struct + XrNewSceneComputeInfoMSFT.CONSISTENCY); }
-    /** Unsafe version of {@link #bounds}. */
+    /** Unsafe version of {@link #bounds() bounds}. */
     public static XrSceneBoundsMSFT nbounds(long struct) { return XrSceneBoundsMSFT.create(struct + XrNewSceneComputeInfoMSFT.BOUNDS); }
 
     /** Unsafe version of {@link #type(int) type}. */
@@ -284,7 +278,10 @@ public class XrNewSceneComputeInfoMSFT extends Struct<XrNewSceneComputeInfoMSFT>
     /** Sets the specified value to the {@code requestedFeatureCount} field of the specified {@code struct}. */
     public static void nrequestedFeatureCount(long struct, int value) { memPutInt(struct + XrNewSceneComputeInfoMSFT.REQUESTEDFEATURECOUNT, value); }
     /** Unsafe version of {@link #requestedFeatures(IntBuffer) requestedFeatures}. */
-    public static void nrequestedFeatures(long struct, IntBuffer value) { memPutAddress(struct + XrNewSceneComputeInfoMSFT.REQUESTEDFEATURES, memAddress(value)); nrequestedFeatureCount(struct, value.remaining()); }
+    public static void nrequestedFeatures(long struct, IntBuffer value) {
+        memPutAddress(struct + XrNewSceneComputeInfoMSFT.REQUESTEDFEATURES, memAddress(value));
+        nrequestedFeatureCount(struct, value.remaining());
+    }
     /** Unsafe version of {@link #consistency(int) consistency}. */
     public static void nconsistency(long struct, int value) { memPutInt(struct + XrNewSceneComputeInfoMSFT.CONSISTENCY, value); }
     /** Unsafe version of {@link #bounds(XrSceneBoundsMSFT) bounds}. */
@@ -344,20 +341,15 @@ public class XrNewSceneComputeInfoMSFT extends Struct<XrNewSceneComputeInfoMSFT>
         }
 
         /** @return the value of the {@code type} field. */
-        @NativeType("XrStructureType")
-        public int type() { return XrNewSceneComputeInfoMSFT.ntype(address()); }
+        public @NativeType("XrStructureType") int type() { return XrNewSceneComputeInfoMSFT.ntype(address()); }
         /** @return the value of the {@code next} field. */
-        @NativeType("void const *")
-        public long next() { return XrNewSceneComputeInfoMSFT.nnext(address()); }
+        public @NativeType("void const *") long next() { return XrNewSceneComputeInfoMSFT.nnext(address()); }
         /** @return the value of the {@code requestedFeatureCount} field. */
-        @NativeType("uint32_t")
-        public int requestedFeatureCount() { return XrNewSceneComputeInfoMSFT.nrequestedFeatureCount(address()); }
+        public @NativeType("uint32_t") int requestedFeatureCount() { return XrNewSceneComputeInfoMSFT.nrequestedFeatureCount(address()); }
         /** @return a {@link IntBuffer} view of the data pointed to by the {@code requestedFeatures} field. */
-        @NativeType("XrSceneComputeFeatureMSFT const *")
-        public IntBuffer requestedFeatures() { return XrNewSceneComputeInfoMSFT.nrequestedFeatures(address()); }
+        public @NativeType("XrSceneComputeFeatureMSFT const *") IntBuffer requestedFeatures() { return XrNewSceneComputeInfoMSFT.nrequestedFeatures(address()); }
         /** @return the value of the {@code consistency} field. */
-        @NativeType("XrSceneComputeConsistencyMSFT")
-        public int consistency() { return XrNewSceneComputeInfoMSFT.nconsistency(address()); }
+        public @NativeType("XrSceneComputeConsistencyMSFT") int consistency() { return XrNewSceneComputeInfoMSFT.nconsistency(address()); }
         /** @return a {@link XrSceneBoundsMSFT} view of the {@code bounds} field. */
         public XrSceneBoundsMSFT bounds() { return XrNewSceneComputeInfoMSFT.nbounds(address()); }
 

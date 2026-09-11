@@ -10,68 +10,66 @@ import org.jspecify.annotations.*;
 import java.nio.*;
 
 import org.lwjgl.*;
-
 import org.lwjgl.system.*;
+import org.lwjgl.system.ffm.*;
 
 import static org.lwjgl.system.APIUtil.*;
 import static org.lwjgl.system.Checks.*;
-import static org.lwjgl.system.JNI.*;
 import static org.lwjgl.system.MemoryStack.*;
 import static org.lwjgl.system.MemoryUtil.*;
+import static org.lwjgl.system.ffm.FFM.*;
 
 public class GLSLang {
 
     private static final SharedLibrary SHADERC = Library.loadNative(GLSLang.class, "org.lwjgl.shaderc", Configuration.GLSLANG_LIBRARY_NAME, Shaderc::getLibrary);
 
-    /** Contains the function pointers loaded from the shaderc {@link SharedLibrary}. */
-    public static final class Functions {
+    static final FFMConfig LIBRARY_CONFIG = apiGetFFMConfig(SHADERC, Shaderc.LazyInit.BINDER_CONFIG);
 
-        private Functions() {}
+    public static final Binding $ = ffmGenerate(Binding.class, LIBRARY_CONFIG);
 
-        /** Function address. */
-        public static final long
-            get_version                                      = apiGetFunctionAddress(SHADERC, "glslang_get_version"),
-            initialize_process                               = apiGetFunctionAddress(SHADERC, "glslang_initialize_process"),
-            finalize_process                                 = apiGetFunctionAddress(SHADERC, "glslang_finalize_process"),
-            shader_create                                    = apiGetFunctionAddress(SHADERC, "glslang_shader_create"),
-            shader_delete                                    = apiGetFunctionAddress(SHADERC, "glslang_shader_delete"),
-            shader_set_preamble                              = apiGetFunctionAddress(SHADERC, "glslang_shader_set_preamble"),
-            shader_set_entry_point                           = apiGetFunctionAddress(SHADERC, "glslang_shader_set_entry_point"),
-            shader_set_invert_y                              = apiGetFunctionAddress(SHADERC, "glslang_shader_set_invert_y"),
-            shader_shift_binding                             = apiGetFunctionAddress(SHADERC, "glslang_shader_shift_binding"),
-            shader_shift_binding_for_set                     = apiGetFunctionAddress(SHADERC, "glslang_shader_shift_binding_for_set"),
-            shader_set_options                               = apiGetFunctionAddress(SHADERC, "glslang_shader_set_options"),
-            shader_set_glsl_version                          = apiGetFunctionAddress(SHADERC, "glslang_shader_set_glsl_version"),
-            shader_set_default_uniform_block_set_and_binding = apiGetFunctionAddress(SHADERC, "glslang_shader_set_default_uniform_block_set_and_binding"),
-            shader_set_default_uniform_block_name            = apiGetFunctionAddress(SHADERC, "glslang_shader_set_default_uniform_block_name"),
-            shader_set_resource_set_binding                  = apiGetFunctionAddress(SHADERC, "glslang_shader_set_resource_set_binding"),
-            shader_preprocess                                = apiGetFunctionAddress(SHADERC, "glslang_shader_preprocess"),
-            shader_parse                                     = apiGetFunctionAddress(SHADERC, "glslang_shader_parse"),
-            shader_get_preprocessed_code                     = apiGetFunctionAddress(SHADERC, "glslang_shader_get_preprocessed_code"),
-            shader_set_preprocessed_code                     = apiGetFunctionAddress(SHADERC, "glslang_shader_set_preprocessed_code"),
-            shader_get_info_log                              = apiGetFunctionAddress(SHADERC, "glslang_shader_get_info_log"),
-            shader_get_info_debug_log                        = apiGetFunctionAddress(SHADERC, "glslang_shader_get_info_debug_log"),
-            program_create                                   = apiGetFunctionAddress(SHADERC, "glslang_program_create"),
-            program_delete                                   = apiGetFunctionAddress(SHADERC, "glslang_program_delete"),
-            program_add_shader                               = apiGetFunctionAddress(SHADERC, "glslang_program_add_shader"),
-            program_link                                     = apiGetFunctionAddress(SHADERC, "glslang_program_link"),
-            program_add_source_text                          = apiGetFunctionAddress(SHADERC, "glslang_program_add_source_text"),
-            program_set_source_file                          = apiGetFunctionAddress(SHADERC, "glslang_program_set_source_file"),
-            program_map_io                                   = apiGetFunctionAddress(SHADERC, "glslang_program_map_io"),
-            program_map_io_with_resolver_and_mapper          = apiGetFunctionAddress(SHADERC, "glslang_program_map_io_with_resolver_and_mapper"),
-            program_SPIRV_generate                           = apiGetFunctionAddress(SHADERC, "glslang_program_SPIRV_generate"),
-            program_SPIRV_generate_with_options              = apiGetFunctionAddress(SHADERC, "glslang_program_SPIRV_generate_with_options"),
-            program_SPIRV_get_size                           = apiGetFunctionAddress(SHADERC, "glslang_program_SPIRV_get_size"),
-            program_SPIRV_get                                = apiGetFunctionAddress(SHADERC, "glslang_program_SPIRV_get"),
-            program_SPIRV_get_ptr                            = apiGetFunctionAddress(SHADERC, "glslang_program_SPIRV_get_ptr"),
-            program_SPIRV_get_messages                       = apiGetFunctionAddress(SHADERC, "glslang_program_SPIRV_get_messages"),
-            program_get_info_log                             = apiGetFunctionAddress(SHADERC, "glslang_program_get_info_log"),
-            program_get_info_debug_log                       = apiGetFunctionAddress(SHADERC, "glslang_program_get_info_debug_log"),
-            glsl_mapper_create                               = apiGetFunctionAddress(SHADERC, "glslang_glsl_mapper_create"),
-            glsl_mapper_delete                               = apiGetFunctionAddress(SHADERC, "glslang_glsl_mapper_delete"),
-            glsl_resolver_create                             = apiGetFunctionAddress(SHADERC, "glslang_glsl_resolver_create"),
-            glsl_resolver_delete                             = apiGetFunctionAddress(SHADERC, "glslang_glsl_resolver_delete");
-
+    @FFMPrefix("glslang_")
+    public interface Binding {
+        void get_version(@FFMPointer long version);
+        @FFMBooleanInt boolean initialize_process();
+        void finalize_process();
+        @FFMPointer long shader_create(@FFMPointer long input);
+        void shader_delete(@FFMPointer long shader);
+        void shader_set_preamble(@FFMPointer long shader, @FFMPointer long s);
+        void shader_set_entry_point(@FFMPointer long shader, @FFMPointer long s);
+        void shader_set_invert_y(@FFMPointer long shader, boolean y);
+        void shader_shift_binding(@FFMPointer long shader, @FFMUnsigned int res, @FFMUnsigned int base);
+        void shader_shift_binding_for_set(@FFMPointer long shader, @FFMUnsigned int res, @FFMUnsigned int base, @FFMUnsigned int set);
+        void shader_set_options(@FFMPointer long shader, int options);
+        void shader_set_glsl_version(@FFMPointer long shader, int version);
+        void shader_set_default_uniform_block_set_and_binding(@FFMPointer long shader, @FFMUnsigned int set, @FFMUnsigned int binding);
+        void shader_set_default_uniform_block_name(@FFMPointer long shader, @FFMPointer long name);
+        void shader_set_resource_set_binding(@FFMPointer long shader, @FFMPointer long bindings, @FFMUnsigned int num_bindings);
+        @FFMBooleanInt boolean shader_preprocess(@FFMPointer long shader, @FFMPointer long input);
+        @FFMBooleanInt boolean shader_parse(@FFMPointer long shader, @FFMPointer long input);
+        @FFMPointer long shader_get_preprocessed_code(@FFMPointer long shader);
+        void shader_set_preprocessed_code(@FFMPointer long shader, @FFMPointer long code);
+        @FFMPointer long shader_get_info_log(@FFMPointer long shader);
+        @FFMPointer long shader_get_info_debug_log(@FFMPointer long shader);
+        @FFMPointer long program_create();
+        void program_delete(@FFMPointer long program);
+        void program_add_shader(@FFMPointer long program, @FFMPointer long shader);
+        @FFMBooleanInt boolean program_link(@FFMPointer long program, int messages);
+        void program_add_source_text(@FFMPointer long program, @FFMUnsigned int stage, @FFMPointer long text, long len);
+        void program_set_source_file(@FFMPointer long program, @FFMUnsigned int stage, @FFMPointer long file);
+        @FFMBooleanInt boolean program_map_io(@FFMPointer long program);
+        @FFMBooleanInt boolean program_map_io_with_resolver_and_mapper(@FFMPointer long program, @FFMPointer long resolver, @FFMPointer long mapper);
+        void program_SPIRV_generate(@FFMPointer long program, @FFMUnsigned int stage);
+        void program_SPIRV_generate_with_options(@FFMPointer long program, @FFMUnsigned int stage, @FFMPointer long spv_options);
+        long program_SPIRV_get_size(@FFMPointer long program);
+        void program_SPIRV_get(@FFMPointer long program, @FFMPointer long out);
+        @FFMPointer long program_SPIRV_get_ptr(@FFMPointer long program);
+        @FFMPointer long program_SPIRV_get_messages(@FFMPointer long program);
+        @FFMPointer long program_get_info_log(@FFMPointer long program);
+        @FFMPointer long program_get_info_debug_log(@FFMPointer long program);
+        @FFMPointer long glsl_mapper_create();
+        void glsl_mapper_delete(@FFMPointer long mapper);
+        @FFMPointer long glsl_resolver_create(@FFMPointer long program, @FFMUnsigned int stage);
+        void glsl_resolver_delete(@FFMPointer long resolver);
     }
 
     /** Returns the shaderc {@link SharedLibrary}. */
@@ -240,84 +238,56 @@ public class GLSLang {
     // --- [ glslang_get_version ] ---
 
     /** {@code void glslang_get_version(glslang_version_t * version)} */
-    public static void nglslang_get_version(long version) {
-        long __functionAddress = Functions.get_version;
-        invokePV(version, __functionAddress);
-    }
-
-    /** {@code void glslang_get_version(glslang_version_t * version)} */
     public static void glslang_get_version(@NativeType("glslang_version_t *") GLSLangVersion version) {
-        nglslang_get_version(version.address());
+        $.get_version(version.address());
     }
 
     // --- [ glslang_initialize_process ] ---
 
     /** {@code int glslang_initialize_process(void)} */
-    @NativeType("int")
-    public static boolean glslang_initialize_process() {
-        long __functionAddress = Functions.initialize_process;
-        return invokeI(__functionAddress) != 0;
+    public static @NativeType("int") boolean glslang_initialize_process() {
+        return $.initialize_process();
     }
 
     // --- [ glslang_finalize_process ] ---
 
     /** {@code void glslang_finalize_process(void)} */
     public static void glslang_finalize_process() {
-        long __functionAddress = Functions.finalize_process;
-        invokeV(__functionAddress);
+        $.finalize_process();
     }
 
     // --- [ glslang_shader_create ] ---
 
     /** {@code glslang_shader_t * glslang_shader_create(glslang_input_t const * input)} */
-    public static long nglslang_shader_create(long input) {
-        long __functionAddress = Functions.shader_create;
-        return invokePP(input, __functionAddress);
-    }
-
-    /** {@code glslang_shader_t * glslang_shader_create(glslang_input_t const * input)} */
-    @NativeType("glslang_shader_t *")
-    public static long glslang_shader_create(@NativeType("glslang_input_t const *") GLSLangInput input) {
-        return nglslang_shader_create(input.address());
+    public static @NativeType("glslang_shader_t *") long glslang_shader_create(@NativeType("glslang_input_t const *") GLSLangInput input) {
+        return $.shader_create(input.address());
     }
 
     // --- [ glslang_shader_delete ] ---
 
     /** {@code void glslang_shader_delete(glslang_shader_t * shader)} */
     public static void glslang_shader_delete(@NativeType("glslang_shader_t *") long shader) {
-        long __functionAddress = Functions.shader_delete;
-        if (CHECKS) {
-            check(shader);
-        }
-        invokePV(shader, __functionAddress);
+        $.shader_delete(shader);
     }
 
     // --- [ glslang_shader_set_preamble ] ---
-
-    /** {@code void glslang_shader_set_preamble(glslang_shader_t * shader, char const * s)} */
-    public static void nglslang_shader_set_preamble(long shader, long s) {
-        long __functionAddress = Functions.shader_set_preamble;
-        if (CHECKS) {
-            check(shader);
-        }
-        invokePPV(shader, s, __functionAddress);
-    }
 
     /** {@code void glslang_shader_set_preamble(glslang_shader_t * shader, char const * s)} */
     public static void glslang_shader_set_preamble(@NativeType("glslang_shader_t *") long shader, @NativeType("char const *") ByteBuffer s) {
         if (CHECKS) {
             checkNT1(s);
         }
-        nglslang_shader_set_preamble(shader, memAddress(s));
+        $.shader_set_preamble(shader, memAddress(s));
     }
 
     /** {@code void glslang_shader_set_preamble(glslang_shader_t * shader, char const * s)} */
     public static void glslang_shader_set_preamble(@NativeType("glslang_shader_t *") long shader, @NativeType("char const *") CharSequence s) {
-        MemoryStack stack = stackGet(); int stackPointer = stack.getPointer();
+        var stack = stackGet();
+        var stackPointer = stack.getPointer();
         try {
             stack.nUTF8(s, true);
-            long sEncoded = stack.getPointerAddress();
-            nglslang_shader_set_preamble(shader, sEncoded);
+            var sEncoded = stack.getPointerAddress();
+            $.shader_set_preamble(shader, sEncoded);
         } finally {
             stack.setPointer(stackPointer);
         }
@@ -326,29 +296,21 @@ public class GLSLang {
     // --- [ glslang_shader_set_entry_point ] ---
 
     /** {@code void glslang_shader_set_entry_point(glslang_shader_t * shader, char const * s)} */
-    public static void nglslang_shader_set_entry_point(long shader, long s) {
-        long __functionAddress = Functions.shader_set_entry_point;
-        if (CHECKS) {
-            check(shader);
-        }
-        invokePPV(shader, s, __functionAddress);
-    }
-
-    /** {@code void glslang_shader_set_entry_point(glslang_shader_t * shader, char const * s)} */
     public static void glslang_shader_set_entry_point(@NativeType("glslang_shader_t *") long shader, @NativeType("char const *") ByteBuffer s) {
         if (CHECKS) {
             checkNT1(s);
         }
-        nglslang_shader_set_entry_point(shader, memAddress(s));
+        $.shader_set_entry_point(shader, memAddress(s));
     }
 
     /** {@code void glslang_shader_set_entry_point(glslang_shader_t * shader, char const * s)} */
     public static void glslang_shader_set_entry_point(@NativeType("glslang_shader_t *") long shader, @NativeType("char const *") CharSequence s) {
-        MemoryStack stack = stackGet(); int stackPointer = stack.getPointer();
+        var stack = stackGet();
+        var stackPointer = stack.getPointer();
         try {
             stack.nUTF8(s, true);
-            long sEncoded = stack.getPointerAddress();
-            nglslang_shader_set_entry_point(shader, sEncoded);
+            var sEncoded = stack.getPointerAddress();
+            $.shader_set_entry_point(shader, sEncoded);
         } finally {
             stack.setPointer(stackPointer);
         }
@@ -358,94 +320,62 @@ public class GLSLang {
 
     /** {@code void glslang_shader_set_invert_y(glslang_shader_t * shader, bool y)} */
     public static void glslang_shader_set_invert_y(@NativeType("glslang_shader_t *") long shader, @NativeType("bool") boolean y) {
-        long __functionAddress = Functions.shader_set_invert_y;
-        if (CHECKS) {
-            check(shader);
-        }
-        invokePV(shader, y, __functionAddress);
+        $.shader_set_invert_y(shader, y);
     }
 
     // --- [ glslang_shader_shift_binding ] ---
 
     /** {@code void glslang_shader_shift_binding(glslang_shader_t * shader, glslang_resource_type_t res, unsigned int base)} */
     public static void glslang_shader_shift_binding(@NativeType("glslang_shader_t *") long shader, @NativeType("glslang_resource_type_t") int res, @NativeType("unsigned int") int base) {
-        long __functionAddress = Functions.shader_shift_binding;
-        if (CHECKS) {
-            check(shader);
-        }
-        invokePV(shader, res, base, __functionAddress);
+        $.shader_shift_binding(shader, res, base);
     }
 
     // --- [ glslang_shader_shift_binding_for_set ] ---
 
     /** {@code void glslang_shader_shift_binding_for_set(glslang_shader_t * shader, glslang_resource_type_t res, unsigned int base, unsigned int set)} */
     public static void glslang_shader_shift_binding_for_set(@NativeType("glslang_shader_t *") long shader, @NativeType("glslang_resource_type_t") int res, @NativeType("unsigned int") int base, @NativeType("unsigned int") int set) {
-        long __functionAddress = Functions.shader_shift_binding_for_set;
-        if (CHECKS) {
-            check(shader);
-        }
-        invokePV(shader, res, base, set, __functionAddress);
+        $.shader_shift_binding_for_set(shader, res, base, set);
     }
 
     // --- [ glslang_shader_set_options ] ---
 
     /** {@code void glslang_shader_set_options(glslang_shader_t * shader, int options)} */
     public static void glslang_shader_set_options(@NativeType("glslang_shader_t *") long shader, int options) {
-        long __functionAddress = Functions.shader_set_options;
-        if (CHECKS) {
-            check(shader);
-        }
-        invokePV(shader, options, __functionAddress);
+        $.shader_set_options(shader, options);
     }
 
     // --- [ glslang_shader_set_glsl_version ] ---
 
     /** {@code void glslang_shader_set_glsl_version(glslang_shader_t * shader, int version)} */
     public static void glslang_shader_set_glsl_version(@NativeType("glslang_shader_t *") long shader, int version) {
-        long __functionAddress = Functions.shader_set_glsl_version;
-        if (CHECKS) {
-            check(shader);
-        }
-        invokePV(shader, version, __functionAddress);
+        $.shader_set_glsl_version(shader, version);
     }
 
     // --- [ glslang_shader_set_default_uniform_block_set_and_binding ] ---
 
     /** {@code void glslang_shader_set_default_uniform_block_set_and_binding(glslang_shader_t * shader, unsigned int set, unsigned int binding)} */
     public static void glslang_shader_set_default_uniform_block_set_and_binding(@NativeType("glslang_shader_t *") long shader, @NativeType("unsigned int") int set, @NativeType("unsigned int") int binding) {
-        long __functionAddress = Functions.shader_set_default_uniform_block_set_and_binding;
-        if (CHECKS) {
-            check(shader);
-        }
-        invokePV(shader, set, binding, __functionAddress);
+        $.shader_set_default_uniform_block_set_and_binding(shader, set, binding);
     }
 
     // --- [ glslang_shader_set_default_uniform_block_name ] ---
-
-    /** {@code void glslang_shader_set_default_uniform_block_name(glslang_shader_t * shader, char const * name)} */
-    public static void nglslang_shader_set_default_uniform_block_name(long shader, long name) {
-        long __functionAddress = Functions.shader_set_default_uniform_block_name;
-        if (CHECKS) {
-            check(shader);
-        }
-        invokePPV(shader, name, __functionAddress);
-    }
 
     /** {@code void glslang_shader_set_default_uniform_block_name(glslang_shader_t * shader, char const * name)} */
     public static void glslang_shader_set_default_uniform_block_name(@NativeType("glslang_shader_t *") long shader, @NativeType("char const *") ByteBuffer name) {
         if (CHECKS) {
             checkNT1(name);
         }
-        nglslang_shader_set_default_uniform_block_name(shader, memAddress(name));
+        $.shader_set_default_uniform_block_name(shader, memAddress(name));
     }
 
     /** {@code void glslang_shader_set_default_uniform_block_name(glslang_shader_t * shader, char const * name)} */
     public static void glslang_shader_set_default_uniform_block_name(@NativeType("glslang_shader_t *") long shader, @NativeType("char const *") CharSequence name) {
-        MemoryStack stack = stackGet(); int stackPointer = stack.getPointer();
+        var stack = stackGet();
+        var stackPointer = stack.getPointer();
         try {
             stack.nUTF8(name, true);
-            long nameEncoded = stack.getPointerAddress();
-            nglslang_shader_set_default_uniform_block_name(shader, nameEncoded);
+            var nameEncoded = stack.getPointerAddress();
+            $.shader_set_default_uniform_block_name(shader, nameEncoded);
         } finally {
             stack.setPointer(stackPointer);
         }
@@ -454,97 +384,50 @@ public class GLSLang {
     // --- [ glslang_shader_set_resource_set_binding ] ---
 
     /** {@code void glslang_shader_set_resource_set_binding(glslang_shader_t * shader, char const * const * bindings, unsigned int num_bindings)} */
-    public static void nglslang_shader_set_resource_set_binding(long shader, long bindings, int num_bindings) {
-        long __functionAddress = Functions.shader_set_resource_set_binding;
-        if (CHECKS) {
-            check(shader);
-        }
-        invokePPV(shader, bindings, num_bindings, __functionAddress);
-    }
-
-    /** {@code void glslang_shader_set_resource_set_binding(glslang_shader_t * shader, char const * const * bindings, unsigned int num_bindings)} */
     public static void glslang_shader_set_resource_set_binding(@NativeType("glslang_shader_t *") long shader, @NativeType("char const * const *") PointerBuffer bindings) {
-        nglslang_shader_set_resource_set_binding(shader, memAddress(bindings), bindings.remaining());
+        $.shader_set_resource_set_binding(shader, memAddress(bindings), bindings.remaining());
     }
 
     // --- [ glslang_shader_preprocess ] ---
 
     /** {@code int glslang_shader_preprocess(glslang_shader_t * shader, glslang_input_t const * input)} */
-    public static int nglslang_shader_preprocess(long shader, long input) {
-        long __functionAddress = Functions.shader_preprocess;
-        if (CHECKS) {
-            check(shader);
-        }
-        return invokePPI(shader, input, __functionAddress);
-    }
-
-    /** {@code int glslang_shader_preprocess(glslang_shader_t * shader, glslang_input_t const * input)} */
-    @NativeType("int")
-    public static boolean glslang_shader_preprocess(@NativeType("glslang_shader_t *") long shader, @NativeType("glslang_input_t const *") GLSLangInput input) {
-        return nglslang_shader_preprocess(shader, input.address()) != 0;
+    public static @NativeType("int") boolean glslang_shader_preprocess(@NativeType("glslang_shader_t *") long shader, @NativeType("glslang_input_t const *") GLSLangInput input) {
+        return $.shader_preprocess(shader, input.address());
     }
 
     // --- [ glslang_shader_parse ] ---
 
     /** {@code int glslang_shader_parse(glslang_shader_t * shader, glslang_input_t const * input)} */
-    public static int nglslang_shader_parse(long shader, long input) {
-        long __functionAddress = Functions.shader_parse;
-        if (CHECKS) {
-            check(shader);
-        }
-        return invokePPI(shader, input, __functionAddress);
-    }
-
-    /** {@code int glslang_shader_parse(glslang_shader_t * shader, glslang_input_t const * input)} */
-    @NativeType("int")
-    public static boolean glslang_shader_parse(@NativeType("glslang_shader_t *") long shader, @NativeType("glslang_input_t const *") GLSLangInput input) {
-        return nglslang_shader_parse(shader, input.address()) != 0;
+    public static @NativeType("int") boolean glslang_shader_parse(@NativeType("glslang_shader_t *") long shader, @NativeType("glslang_input_t const *") GLSLangInput input) {
+        return $.shader_parse(shader, input.address());
     }
 
     // --- [ glslang_shader_get_preprocessed_code ] ---
 
     /** {@code char const * glslang_shader_get_preprocessed_code(glslang_shader_t * shader)} */
-    public static long nglslang_shader_get_preprocessed_code(long shader) {
-        long __functionAddress = Functions.shader_get_preprocessed_code;
-        if (CHECKS) {
-            check(shader);
-        }
-        return invokePP(shader, __functionAddress);
-    }
-
-    /** {@code char const * glslang_shader_get_preprocessed_code(glslang_shader_t * shader)} */
-    @NativeType("char const *")
-    public static @Nullable String glslang_shader_get_preprocessed_code(@NativeType("glslang_shader_t *") long shader) {
-        long __result = nglslang_shader_get_preprocessed_code(shader);
+    public static @Nullable @NativeType("char const *") String glslang_shader_get_preprocessed_code(@NativeType("glslang_shader_t *") long shader) {
+        var __result = $.shader_get_preprocessed_code(shader);
         return memUTF8Safe(__result);
     }
 
     // --- [ glslang_shader_set_preprocessed_code ] ---
 
     /** {@code void glslang_shader_set_preprocessed_code(glslang_shader_t * shader, char const * code)} */
-    public static void nglslang_shader_set_preprocessed_code(long shader, long code) {
-        long __functionAddress = Functions.shader_set_preprocessed_code;
-        if (CHECKS) {
-            check(shader);
-        }
-        invokePPV(shader, code, __functionAddress);
-    }
-
-    /** {@code void glslang_shader_set_preprocessed_code(glslang_shader_t * shader, char const * code)} */
     public static void glslang_shader_set_preprocessed_code(@NativeType("glslang_shader_t *") long shader, @NativeType("char const *") ByteBuffer code) {
         if (CHECKS) {
             checkNT1(code);
         }
-        nglslang_shader_set_preprocessed_code(shader, memAddress(code));
+        $.shader_set_preprocessed_code(shader, memAddress(code));
     }
 
     /** {@code void glslang_shader_set_preprocessed_code(glslang_shader_t * shader, char const * code)} */
     public static void glslang_shader_set_preprocessed_code(@NativeType("glslang_shader_t *") long shader, @NativeType("char const *") CharSequence code) {
-        MemoryStack stack = stackGet(); int stackPointer = stack.getPointer();
+        var stack = stackGet();
+        var stackPointer = stack.getPointer();
         try {
             stack.nUTF8(code, true);
-            long codeEncoded = stack.getPointerAddress();
-            nglslang_shader_set_preprocessed_code(shader, codeEncoded);
+            var codeEncoded = stack.getPointerAddress();
+            $.shader_set_preprocessed_code(shader, codeEncoded);
         } finally {
             stack.setPointer(stackPointer);
         }
@@ -553,106 +436,62 @@ public class GLSLang {
     // --- [ glslang_shader_get_info_log ] ---
 
     /** {@code char const * glslang_shader_get_info_log(glslang_shader_t * shader)} */
-    public static long nglslang_shader_get_info_log(long shader) {
-        long __functionAddress = Functions.shader_get_info_log;
-        if (CHECKS) {
-            check(shader);
-        }
-        return invokePP(shader, __functionAddress);
-    }
-
-    /** {@code char const * glslang_shader_get_info_log(glslang_shader_t * shader)} */
-    @NativeType("char const *")
-    public static @Nullable String glslang_shader_get_info_log(@NativeType("glslang_shader_t *") long shader) {
-        long __result = nglslang_shader_get_info_log(shader);
+    public static @Nullable @NativeType("char const *") String glslang_shader_get_info_log(@NativeType("glslang_shader_t *") long shader) {
+        var __result = $.shader_get_info_log(shader);
         return memUTF8Safe(__result);
     }
 
     // --- [ glslang_shader_get_info_debug_log ] ---
 
     /** {@code char const * glslang_shader_get_info_debug_log(glslang_shader_t * shader)} */
-    public static long nglslang_shader_get_info_debug_log(long shader) {
-        long __functionAddress = Functions.shader_get_info_debug_log;
-        if (CHECKS) {
-            check(shader);
-        }
-        return invokePP(shader, __functionAddress);
-    }
-
-    /** {@code char const * glslang_shader_get_info_debug_log(glslang_shader_t * shader)} */
-    @NativeType("char const *")
-    public static @Nullable String glslang_shader_get_info_debug_log(@NativeType("glslang_shader_t *") long shader) {
-        long __result = nglslang_shader_get_info_debug_log(shader);
+    public static @Nullable @NativeType("char const *") String glslang_shader_get_info_debug_log(@NativeType("glslang_shader_t *") long shader) {
+        var __result = $.shader_get_info_debug_log(shader);
         return memUTF8Safe(__result);
     }
 
     // --- [ glslang_program_create ] ---
 
     /** {@code glslang_program_t * glslang_program_create(void)} */
-    @NativeType("glslang_program_t *")
-    public static long glslang_program_create() {
-        long __functionAddress = Functions.program_create;
-        return invokeP(__functionAddress);
+    public static @NativeType("glslang_program_t *") long glslang_program_create() {
+        return $.program_create();
     }
 
     // --- [ glslang_program_delete ] ---
 
     /** {@code void glslang_program_delete(glslang_program_t * program)} */
     public static void glslang_program_delete(@NativeType("glslang_program_t *") long program) {
-        long __functionAddress = Functions.program_delete;
-        if (CHECKS) {
-            check(program);
-        }
-        invokePV(program, __functionAddress);
+        $.program_delete(program);
     }
 
     // --- [ glslang_program_add_shader ] ---
 
     /** {@code void glslang_program_add_shader(glslang_program_t * program, glslang_shader_t * shader)} */
     public static void glslang_program_add_shader(@NativeType("glslang_program_t *") long program, @NativeType("glslang_shader_t *") long shader) {
-        long __functionAddress = Functions.program_add_shader;
-        if (CHECKS) {
-            check(program);
-            check(shader);
-        }
-        invokePPV(program, shader, __functionAddress);
+        $.program_add_shader(program, shader);
     }
 
     // --- [ glslang_program_link ] ---
 
     /** {@code int glslang_program_link(glslang_program_t * program, int messages)} */
-    @NativeType("int")
-    public static boolean glslang_program_link(@NativeType("glslang_program_t *") long program, int messages) {
-        long __functionAddress = Functions.program_link;
-        if (CHECKS) {
-            check(program);
-        }
-        return invokePI(program, messages, __functionAddress) != 0;
+    public static @NativeType("int") boolean glslang_program_link(@NativeType("glslang_program_t *") long program, int messages) {
+        return $.program_link(program, messages);
     }
 
     // --- [ glslang_program_add_source_text ] ---
 
     /** {@code void glslang_program_add_source_text(glslang_program_t * program, glslang_stage_t stage, char const * text, size_t len)} */
-    public static void nglslang_program_add_source_text(long program, int stage, long text, long len) {
-        long __functionAddress = Functions.program_add_source_text;
-        if (CHECKS) {
-            check(program);
-        }
-        invokePPPV(program, stage, text, len, __functionAddress);
-    }
-
-    /** {@code void glslang_program_add_source_text(glslang_program_t * program, glslang_stage_t stage, char const * text, size_t len)} */
     public static void glslang_program_add_source_text(@NativeType("glslang_program_t *") long program, @NativeType("glslang_stage_t") int stage, @NativeType("char const *") ByteBuffer text) {
-        nglslang_program_add_source_text(program, stage, memAddress(text), text.remaining());
+        $.program_add_source_text(program, stage, memAddress(text), (long)text.remaining());
     }
 
     /** {@code void glslang_program_add_source_text(glslang_program_t * program, glslang_stage_t stage, char const * text, size_t len)} */
     public static void glslang_program_add_source_text(@NativeType("glslang_program_t *") long program, @NativeType("glslang_stage_t") int stage, @NativeType("char const *") CharSequence text) {
-        MemoryStack stack = stackGet(); int stackPointer = stack.getPointer();
+        var stack = stackGet();
+        var stackPointer = stack.getPointer();
         try {
-            int textEncodedLength = stack.nUTF8(text, false);
-            long textEncoded = stack.getPointerAddress();
-            nglslang_program_add_source_text(program, stage, textEncoded, textEncodedLength);
+            var textEncodedLength = stack.nUTF8(text, false);
+            var textEncoded = stack.getPointerAddress();
+            $.program_add_source_text(program, stage, textEncoded, textEncodedLength);
         } finally {
             stack.setPointer(stackPointer);
         }
@@ -661,29 +500,21 @@ public class GLSLang {
     // --- [ glslang_program_set_source_file ] ---
 
     /** {@code void glslang_program_set_source_file(glslang_program_t * program, glslang_stage_t stage, char const * file)} */
-    public static void nglslang_program_set_source_file(long program, int stage, long file) {
-        long __functionAddress = Functions.program_set_source_file;
-        if (CHECKS) {
-            check(program);
-        }
-        invokePPV(program, stage, file, __functionAddress);
-    }
-
-    /** {@code void glslang_program_set_source_file(glslang_program_t * program, glslang_stage_t stage, char const * file)} */
     public static void glslang_program_set_source_file(@NativeType("glslang_program_t *") long program, @NativeType("glslang_stage_t") int stage, @NativeType("char const *") ByteBuffer file) {
         if (CHECKS) {
             checkNT1(file);
         }
-        nglslang_program_set_source_file(program, stage, memAddress(file));
+        $.program_set_source_file(program, stage, memAddress(file));
     }
 
     /** {@code void glslang_program_set_source_file(glslang_program_t * program, glslang_stage_t stage, char const * file)} */
     public static void glslang_program_set_source_file(@NativeType("glslang_program_t *") long program, @NativeType("glslang_stage_t") int stage, @NativeType("char const *") CharSequence file) {
-        MemoryStack stack = stackGet(); int stackPointer = stack.getPointer();
+        var stack = stackGet();
+        var stackPointer = stack.getPointer();
         try {
             stack.nUTF8(file, true);
-            long fileEncoded = stack.getPointerAddress();
-            nglslang_program_set_source_file(program, stage, fileEncoded);
+            var fileEncoded = stack.getPointerAddress();
+            $.program_set_source_file(program, stage, fileEncoded);
         } finally {
             stack.setPointer(stackPointer);
         }
@@ -692,78 +523,39 @@ public class GLSLang {
     // --- [ glslang_program_map_io ] ---
 
     /** {@code int glslang_program_map_io(glslang_program_t * program)} */
-    @NativeType("int")
-    public static boolean glslang_program_map_io(@NativeType("glslang_program_t *") long program) {
-        long __functionAddress = Functions.program_map_io;
-        if (CHECKS) {
-            check(program);
-        }
-        return invokePI(program, __functionAddress) != 0;
+    public static @NativeType("int") boolean glslang_program_map_io(@NativeType("glslang_program_t *") long program) {
+        return $.program_map_io(program);
     }
 
     // --- [ glslang_program_map_io_with_resolver_and_mapper ] ---
 
     /** {@code int glslang_program_map_io_with_resolver_and_mapper(glslang_program_t * program, glslang_resolver_t * resolver, glslang_mapper_t * mapper)} */
-    @NativeType("int")
-    public static boolean glslang_program_map_io_with_resolver_and_mapper(@NativeType("glslang_program_t *") long program, @NativeType("glslang_resolver_t *") long resolver, @NativeType("glslang_mapper_t *") long mapper) {
-        long __functionAddress = Functions.program_map_io_with_resolver_and_mapper;
-        if (CHECKS) {
-            check(program);
-            check(resolver);
-            check(mapper);
-        }
-        return invokePPPI(program, resolver, mapper, __functionAddress) != 0;
+    public static @NativeType("int") boolean glslang_program_map_io_with_resolver_and_mapper(@NativeType("glslang_program_t *") long program, @NativeType("glslang_resolver_t *") long resolver, @NativeType("glslang_mapper_t *") long mapper) {
+        return $.program_map_io_with_resolver_and_mapper(program, resolver, mapper);
     }
 
     // --- [ glslang_program_SPIRV_generate ] ---
 
     /** {@code void glslang_program_SPIRV_generate(glslang_program_t * program, glslang_stage_t stage)} */
     public static void glslang_program_SPIRV_generate(@NativeType("glslang_program_t *") long program, @NativeType("glslang_stage_t") int stage) {
-        long __functionAddress = Functions.program_SPIRV_generate;
-        if (CHECKS) {
-            check(program);
-        }
-        invokePV(program, stage, __functionAddress);
+        $.program_SPIRV_generate(program, stage);
     }
 
     // --- [ glslang_program_SPIRV_generate_with_options ] ---
 
     /** {@code void glslang_program_SPIRV_generate_with_options(glslang_program_t * program, glslang_stage_t stage, glslang_spv_options_t * spv_options)} */
-    public static void nglslang_program_SPIRV_generate_with_options(long program, int stage, long spv_options) {
-        long __functionAddress = Functions.program_SPIRV_generate_with_options;
-        if (CHECKS) {
-            check(program);
-        }
-        invokePPV(program, stage, spv_options, __functionAddress);
-    }
-
-    /** {@code void glslang_program_SPIRV_generate_with_options(glslang_program_t * program, glslang_stage_t stage, glslang_spv_options_t * spv_options)} */
     public static void glslang_program_SPIRV_generate_with_options(@NativeType("glslang_program_t *") long program, @NativeType("glslang_stage_t") int stage, @NativeType("glslang_spv_options_t *") GLSLangSPVOptions spv_options) {
-        nglslang_program_SPIRV_generate_with_options(program, stage, spv_options.address());
+        $.program_SPIRV_generate_with_options(program, stage, spv_options.address());
     }
 
     // --- [ glslang_program_SPIRV_get_size ] ---
 
     /** {@code size_t glslang_program_SPIRV_get_size(glslang_program_t * program)} */
-    @NativeType("size_t")
-    public static long glslang_program_SPIRV_get_size(@NativeType("glslang_program_t *") long program) {
-        long __functionAddress = Functions.program_SPIRV_get_size;
-        if (CHECKS) {
-            check(program);
-        }
-        return invokePP(program, __functionAddress);
+    public static @NativeType("size_t") long glslang_program_SPIRV_get_size(@NativeType("glslang_program_t *") long program) {
+        return $.program_SPIRV_get_size(program);
     }
 
     // --- [ glslang_program_SPIRV_get ] ---
-
-    /** {@code void glslang_program_SPIRV_get(glslang_program_t * program, unsigned int * out)} */
-    public static void nglslang_program_SPIRV_get(long program, long out) {
-        long __functionAddress = Functions.program_SPIRV_get;
-        if (CHECKS) {
-            check(program);
-        }
-        invokePPV(program, out, __functionAddress);
-    }
 
     /** {@code void glslang_program_SPIRV_get(glslang_program_t * program, unsigned int * out)} */
     public static void glslang_program_SPIRV_get(@NativeType("glslang_program_t *") long program, @NativeType("unsigned int *") IntBuffer out) {
@@ -772,129 +564,73 @@ public class GLSLang {
                 check(out, glslang_program_SPIRV_get_size(program));
             }
         }
-        nglslang_program_SPIRV_get(program, memAddress(out));
+        $.program_SPIRV_get(program, memAddress(out));
     }
 
     // --- [ glslang_program_SPIRV_get_ptr ] ---
 
     /** {@code unsigned int * glslang_program_SPIRV_get_ptr(glslang_program_t * program)} */
-    public static long nglslang_program_SPIRV_get_ptr(long program) {
-        long __functionAddress = Functions.program_SPIRV_get_ptr;
-        if (CHECKS) {
-            check(program);
-        }
-        return invokePP(program, __functionAddress);
-    }
-
-    /** {@code unsigned int * glslang_program_SPIRV_get_ptr(glslang_program_t * program)} */
-    @NativeType("unsigned int *")
-    public static @Nullable IntBuffer glslang_program_SPIRV_get_ptr(@NativeType("glslang_program_t *") long program) {
-        long __result = nglslang_program_SPIRV_get_ptr(program);
+    public static @Nullable @NativeType("unsigned int *") IntBuffer glslang_program_SPIRV_get_ptr(@NativeType("glslang_program_t *") long program) {
+        var __result = $.program_SPIRV_get_ptr(program);
         return memIntBufferSafe(__result, (int)glslang_program_SPIRV_get_size(program));
     }
 
     /** {@code unsigned int * glslang_program_SPIRV_get_ptr(glslang_program_t * program)} */
-    @NativeType("unsigned int *")
-    public static @Nullable IntBuffer glslang_program_SPIRV_get_ptr(@NativeType("glslang_program_t *") long program, long length) {
-        long __result = nglslang_program_SPIRV_get_ptr(program);
+    public static @Nullable @NativeType("unsigned int *") IntBuffer glslang_program_SPIRV_get_ptr(@NativeType("glslang_program_t *") long program, long length) {
+        var __result = $.program_SPIRV_get_ptr(program);
         return memIntBufferSafe(__result, (int)length);
     }
 
     // --- [ glslang_program_SPIRV_get_messages ] ---
 
     /** {@code char const * glslang_program_SPIRV_get_messages(glslang_program_t * program)} */
-    public static long nglslang_program_SPIRV_get_messages(long program) {
-        long __functionAddress = Functions.program_SPIRV_get_messages;
-        if (CHECKS) {
-            check(program);
-        }
-        return invokePP(program, __functionAddress);
-    }
-
-    /** {@code char const * glslang_program_SPIRV_get_messages(glslang_program_t * program)} */
-    @NativeType("char const *")
-    public static @Nullable String glslang_program_SPIRV_get_messages(@NativeType("glslang_program_t *") long program) {
-        long __result = nglslang_program_SPIRV_get_messages(program);
+    public static @Nullable @NativeType("char const *") String glslang_program_SPIRV_get_messages(@NativeType("glslang_program_t *") long program) {
+        var __result = $.program_SPIRV_get_messages(program);
         return memUTF8Safe(__result);
     }
 
     // --- [ glslang_program_get_info_log ] ---
 
     /** {@code char const * glslang_program_get_info_log(glslang_program_t * program)} */
-    public static long nglslang_program_get_info_log(long program) {
-        long __functionAddress = Functions.program_get_info_log;
-        if (CHECKS) {
-            check(program);
-        }
-        return invokePP(program, __functionAddress);
-    }
-
-    /** {@code char const * glslang_program_get_info_log(glslang_program_t * program)} */
-    @NativeType("char const *")
-    public static @Nullable String glslang_program_get_info_log(@NativeType("glslang_program_t *") long program) {
-        long __result = nglslang_program_get_info_log(program);
+    public static @Nullable @NativeType("char const *") String glslang_program_get_info_log(@NativeType("glslang_program_t *") long program) {
+        var __result = $.program_get_info_log(program);
         return memUTF8Safe(__result);
     }
 
     // --- [ glslang_program_get_info_debug_log ] ---
 
     /** {@code char const * glslang_program_get_info_debug_log(glslang_program_t * program)} */
-    public static long nglslang_program_get_info_debug_log(long program) {
-        long __functionAddress = Functions.program_get_info_debug_log;
-        if (CHECKS) {
-            check(program);
-        }
-        return invokePP(program, __functionAddress);
-    }
-
-    /** {@code char const * glslang_program_get_info_debug_log(glslang_program_t * program)} */
-    @NativeType("char const *")
-    public static @Nullable String glslang_program_get_info_debug_log(@NativeType("glslang_program_t *") long program) {
-        long __result = nglslang_program_get_info_debug_log(program);
+    public static @Nullable @NativeType("char const *") String glslang_program_get_info_debug_log(@NativeType("glslang_program_t *") long program) {
+        var __result = $.program_get_info_debug_log(program);
         return memUTF8Safe(__result);
     }
 
     // --- [ glslang_glsl_mapper_create ] ---
 
     /** {@code glslang_mapper_t * glslang_glsl_mapper_create(void)} */
-    @NativeType("glslang_mapper_t *")
-    public static long glslang_glsl_mapper_create() {
-        long __functionAddress = Functions.glsl_mapper_create;
-        return invokeP(__functionAddress);
+    public static @NativeType("glslang_mapper_t *") long glslang_glsl_mapper_create() {
+        return $.glsl_mapper_create();
     }
 
     // --- [ glslang_glsl_mapper_delete ] ---
 
     /** {@code void glslang_glsl_mapper_delete(glslang_mapper_t * mapper)} */
     public static void glslang_glsl_mapper_delete(@NativeType("glslang_mapper_t *") long mapper) {
-        long __functionAddress = Functions.glsl_mapper_delete;
-        if (CHECKS) {
-            check(mapper);
-        }
-        invokePV(mapper, __functionAddress);
+        $.glsl_mapper_delete(mapper);
     }
 
     // --- [ glslang_glsl_resolver_create ] ---
 
     /** {@code glslang_resolver_t * glslang_glsl_resolver_create(glslang_program_t * program, glslang_stage_t stage)} */
-    @NativeType("glslang_resolver_t *")
-    public static long glslang_glsl_resolver_create(@NativeType("glslang_program_t *") long program, @NativeType("glslang_stage_t") int stage) {
-        long __functionAddress = Functions.glsl_resolver_create;
-        if (CHECKS) {
-            check(program);
-        }
-        return invokePP(program, stage, __functionAddress);
+    public static @NativeType("glslang_resolver_t *") long glslang_glsl_resolver_create(@NativeType("glslang_program_t *") long program, @NativeType("glslang_stage_t") int stage) {
+        return $.glsl_resolver_create(program, stage);
     }
 
     // --- [ glslang_glsl_resolver_delete ] ---
 
     /** {@code void glslang_glsl_resolver_delete(glslang_resolver_t * resolver)} */
     public static void glslang_glsl_resolver_delete(@NativeType("glslang_resolver_t *") long resolver) {
-        long __functionAddress = Functions.glsl_resolver_delete;
-        if (CHECKS) {
-            check(resolver);
-        }
-        invokePV(resolver, __functionAddress);
+        $.glsl_resolver_delete(resolver);
     }
 
 }

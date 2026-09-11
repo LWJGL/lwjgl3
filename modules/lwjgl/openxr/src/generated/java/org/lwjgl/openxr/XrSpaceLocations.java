@@ -14,7 +14,6 @@ import org.lwjgl.system.*;
 
 import static org.lwjgl.system.Checks.*;
 import static org.lwjgl.system.MemoryUtil.*;
-import static org.lwjgl.system.MemoryStack.*;
 
 /**
  * <pre><code>
@@ -41,7 +40,7 @@ public class XrSpaceLocations extends Struct<XrSpaceLocations> implements Native
         LOCATIONS;
 
     static {
-        Layout layout = __struct(
+        var layout = __struct(
             __member(4),
             __member(POINTER_SIZE),
             __member(4),
@@ -73,24 +72,21 @@ public class XrSpaceLocations extends Struct<XrSpaceLocations> implements Native
      * <p>The created instance holds a strong reference to the container object.</p>
      */
     public XrSpaceLocations(ByteBuffer container) {
-        super(memAddress(container), __checkContainer(container, SIZEOF));
+        __checkContainer(container, SIZEOF);
+        super(memAddress(container), container);
     }
 
     @Override
     public int sizeof() { return SIZEOF; }
 
     /** @return the value of the {@code type} field. */
-    @NativeType("XrStructureType")
-    public int type() { return ntype(address()); }
+    public @NativeType("XrStructureType") int type() { return ntype(address()); }
     /** @return the value of the {@code next} field. */
-    @NativeType("void *")
-    public long next() { return nnext(address()); }
+    public @NativeType("void *") long next() { return nnext(address()); }
     /** @return the value of the {@code locationCount} field. */
-    @NativeType("uint32_t")
-    public int locationCount() { return nlocationCount(address()); }
+    public @NativeType("uint32_t") int locationCount() { return nlocationCount(address()); }
     /** @return a {@link XrSpaceLocationData.Buffer} view of the struct array pointed to by the {@code locations} field. */
-    @NativeType("XrSpaceLocationData *")
-    public XrSpaceLocationData.Buffer locations() { return nlocations(address()); }
+    public @NativeType("XrSpaceLocationData *") XrSpaceLocationData.Buffer locations() { return nlocations(address()); }
 
     /** Sets the specified value to the {@code type} field. */
     public XrSpaceLocations type(@NativeType("XrStructureType") int value) { ntype(address(), value); return this; }
@@ -114,7 +110,6 @@ public class XrSpaceLocations extends Struct<XrSpaceLocations> implements Native
         type(type);
         next(next);
         locations(locations);
-
         return this;
     }
 
@@ -144,7 +139,7 @@ public class XrSpaceLocations extends Struct<XrSpaceLocations> implements Native
 
     /** Returns a new {@code XrSpaceLocations} instance allocated with {@link BufferUtils}. */
     public static XrSpaceLocations create() {
-        ByteBuffer container = BufferUtils.createByteBuffer(SIZEOF);
+        var container = BufferUtils.createByteBuffer(SIZEOF);
         return new XrSpaceLocations(memAddress(container), container);
     }
 
@@ -182,7 +177,7 @@ public class XrSpaceLocations extends Struct<XrSpaceLocations> implements Native
      * @param capacity the buffer capacity
      */
     public static XrSpaceLocations.Buffer create(int capacity) {
-        ByteBuffer container = __create(capacity, SIZEOF);
+        var container = __create(capacity, SIZEOF);
         return new Buffer(memAddress(container), container, -1, 0, capacity, capacity);
     }
 
@@ -241,13 +236,13 @@ public class XrSpaceLocations extends Struct<XrSpaceLocations> implements Native
 
     // -----------------------------------
 
-    /** Unsafe version of {@link #type}. */
+    /** Unsafe version of {@link #type() type}. */
     public static int ntype(long struct) { return memGetInt(struct + XrSpaceLocations.TYPE); }
-    /** Unsafe version of {@link #next}. */
+    /** Unsafe version of {@link #next() next}. */
     public static long nnext(long struct) { return memGetAddress(struct + XrSpaceLocations.NEXT); }
-    /** Unsafe version of {@link #locationCount}. */
+    /** Unsafe version of {@link #locationCount() locationCount}. */
     public static int nlocationCount(long struct) { return memGetInt(struct + XrSpaceLocations.LOCATIONCOUNT); }
-    /** Unsafe version of {@link #locations}. */
+    /** Unsafe version of {@link #locations() locations}. */
     public static XrSpaceLocationData.Buffer nlocations(long struct) { return XrSpaceLocationData.create(memGetAddress(struct + XrSpaceLocations.LOCATIONS), nlocationCount(struct)); }
 
     /** Unsafe version of {@link #type(int) type}. */
@@ -257,7 +252,10 @@ public class XrSpaceLocations extends Struct<XrSpaceLocations> implements Native
     /** Sets the specified value to the {@code locationCount} field of the specified {@code struct}. */
     public static void nlocationCount(long struct, int value) { memPutInt(struct + XrSpaceLocations.LOCATIONCOUNT, value); }
     /** Unsafe version of {@link #locations(XrSpaceLocationData.Buffer) locations}. */
-    public static void nlocations(long struct, XrSpaceLocationData.Buffer value) { memPutAddress(struct + XrSpaceLocations.LOCATIONS, value.address()); nlocationCount(struct, value.remaining()); }
+    public static void nlocations(long struct, XrSpaceLocationData.Buffer value) {
+        memPutAddress(struct + XrSpaceLocations.LOCATIONS, value.address());
+        nlocationCount(struct, value.remaining());
+    }
 
     /**
      * Validates pointer members that should not be {@code NULL}.
@@ -312,17 +310,13 @@ public class XrSpaceLocations extends Struct<XrSpaceLocations> implements Native
         }
 
         /** @return the value of the {@code type} field. */
-        @NativeType("XrStructureType")
-        public int type() { return XrSpaceLocations.ntype(address()); }
+        public @NativeType("XrStructureType") int type() { return XrSpaceLocations.ntype(address()); }
         /** @return the value of the {@code next} field. */
-        @NativeType("void *")
-        public long next() { return XrSpaceLocations.nnext(address()); }
+        public @NativeType("void *") long next() { return XrSpaceLocations.nnext(address()); }
         /** @return the value of the {@code locationCount} field. */
-        @NativeType("uint32_t")
-        public int locationCount() { return XrSpaceLocations.nlocationCount(address()); }
+        public @NativeType("uint32_t") int locationCount() { return XrSpaceLocations.nlocationCount(address()); }
         /** @return a {@link XrSpaceLocationData.Buffer} view of the struct array pointed to by the {@code locations} field. */
-        @NativeType("XrSpaceLocationData *")
-        public XrSpaceLocationData.Buffer locations() { return XrSpaceLocations.nlocations(address()); }
+        public @NativeType("XrSpaceLocationData *") XrSpaceLocationData.Buffer locations() { return XrSpaceLocations.nlocations(address()); }
 
         /** Sets the specified value to the {@code type} field. */
         public XrSpaceLocations.Buffer type(@NativeType("XrStructureType") int value) { XrSpaceLocations.ntype(address(), value); return this; }

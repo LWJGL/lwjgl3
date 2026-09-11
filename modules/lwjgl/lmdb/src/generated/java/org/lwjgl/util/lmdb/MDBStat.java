@@ -13,7 +13,6 @@ import org.lwjgl.*;
 import org.lwjgl.system.*;
 
 import static org.lwjgl.system.MemoryUtil.*;
-import static org.lwjgl.system.MemoryStack.*;
 
 /**
  * <pre>{@code
@@ -45,7 +44,7 @@ public class MDBStat extends Struct<MDBStat> implements NativeResource {
         MS_ENTRIES;
 
     static {
-        Layout layout = __struct(
+        var layout = __struct(
             __member(4),
             __member(4),
             __member(POINTER_SIZE),
@@ -81,30 +80,25 @@ public class MDBStat extends Struct<MDBStat> implements NativeResource {
      * <p>The created instance holds a strong reference to the container object.</p>
      */
     public MDBStat(ByteBuffer container) {
-        super(memAddress(container), __checkContainer(container, SIZEOF));
+        __checkContainer(container, SIZEOF);
+        super(memAddress(container), container);
     }
 
     @Override
     public int sizeof() { return SIZEOF; }
 
     /** @return the value of the {@code ms_psize} field. */
-    @NativeType("unsigned int")
-    public int ms_psize() { return nms_psize(address()); }
+    public @NativeType("unsigned int") int ms_psize() { return nms_psize(address()); }
     /** @return the value of the {@code ms_depth} field. */
-    @NativeType("unsigned int")
-    public int ms_depth() { return nms_depth(address()); }
+    public @NativeType("unsigned int") int ms_depth() { return nms_depth(address()); }
     /** @return the value of the {@code ms_branch_pages} field. */
-    @NativeType("mdb_size_t")
-    public long ms_branch_pages() { return nms_branch_pages(address()); }
+    public @NativeType("mdb_size_t") long ms_branch_pages() { return nms_branch_pages(address()); }
     /** @return the value of the {@code ms_leaf_pages} field. */
-    @NativeType("mdb_size_t")
-    public long ms_leaf_pages() { return nms_leaf_pages(address()); }
+    public @NativeType("mdb_size_t") long ms_leaf_pages() { return nms_leaf_pages(address()); }
     /** @return the value of the {@code ms_overflow_pages} field. */
-    @NativeType("mdb_size_t")
-    public long ms_overflow_pages() { return nms_overflow_pages(address()); }
+    public @NativeType("mdb_size_t") long ms_overflow_pages() { return nms_overflow_pages(address()); }
     /** @return the value of the {@code ms_entries} field. */
-    @NativeType("mdb_size_t")
-    public long ms_entries() { return nms_entries(address()); }
+    public @NativeType("mdb_size_t") long ms_entries() { return nms_entries(address()); }
 
     // -----------------------------------
 
@@ -120,7 +114,7 @@ public class MDBStat extends Struct<MDBStat> implements NativeResource {
 
     /** Returns a new {@code MDBStat} instance allocated with {@link BufferUtils}. */
     public static MDBStat create() {
-        ByteBuffer container = BufferUtils.createByteBuffer(SIZEOF);
+        var container = BufferUtils.createByteBuffer(SIZEOF);
         return new MDBStat(memAddress(container), container);
     }
 
@@ -158,7 +152,7 @@ public class MDBStat extends Struct<MDBStat> implements NativeResource {
      * @param capacity the buffer capacity
      */
     public static MDBStat.Buffer create(int capacity) {
-        ByteBuffer container = __create(capacity, SIZEOF);
+        var container = __create(capacity, SIZEOF);
         return new Buffer(memAddress(container), container, -1, 0, capacity, capacity);
     }
 
@@ -217,17 +211,17 @@ public class MDBStat extends Struct<MDBStat> implements NativeResource {
 
     // -----------------------------------
 
-    /** Unsafe version of {@link #ms_psize}. */
+    /** Unsafe version of {@link #ms_psize() ms_psize}. */
     public static int nms_psize(long struct) { return memGetInt(struct + MDBStat.MS_PSIZE); }
-    /** Unsafe version of {@link #ms_depth}. */
+    /** Unsafe version of {@link #ms_depth() ms_depth}. */
     public static int nms_depth(long struct) { return memGetInt(struct + MDBStat.MS_DEPTH); }
-    /** Unsafe version of {@link #ms_branch_pages}. */
+    /** Unsafe version of {@link #ms_branch_pages() ms_branch_pages}. */
     public static long nms_branch_pages(long struct) { return memGetAddress(struct + MDBStat.MS_BRANCH_PAGES); }
-    /** Unsafe version of {@link #ms_leaf_pages}. */
+    /** Unsafe version of {@link #ms_leaf_pages() ms_leaf_pages}. */
     public static long nms_leaf_pages(long struct) { return memGetAddress(struct + MDBStat.MS_LEAF_PAGES); }
-    /** Unsafe version of {@link #ms_overflow_pages}. */
+    /** Unsafe version of {@link #ms_overflow_pages() ms_overflow_pages}. */
     public static long nms_overflow_pages(long struct) { return memGetAddress(struct + MDBStat.MS_OVERFLOW_PAGES); }
-    /** Unsafe version of {@link #ms_entries}. */
+    /** Unsafe version of {@link #ms_entries() ms_entries}. */
     public static long nms_entries(long struct) { return memGetAddress(struct + MDBStat.MS_ENTRIES); }
 
     // -----------------------------------
@@ -274,23 +268,17 @@ public class MDBStat extends Struct<MDBStat> implements NativeResource {
         }
 
         /** @return the value of the {@code ms_psize} field. */
-        @NativeType("unsigned int")
-        public int ms_psize() { return MDBStat.nms_psize(address()); }
+        public @NativeType("unsigned int") int ms_psize() { return MDBStat.nms_psize(address()); }
         /** @return the value of the {@code ms_depth} field. */
-        @NativeType("unsigned int")
-        public int ms_depth() { return MDBStat.nms_depth(address()); }
+        public @NativeType("unsigned int") int ms_depth() { return MDBStat.nms_depth(address()); }
         /** @return the value of the {@code ms_branch_pages} field. */
-        @NativeType("mdb_size_t")
-        public long ms_branch_pages() { return MDBStat.nms_branch_pages(address()); }
+        public @NativeType("mdb_size_t") long ms_branch_pages() { return MDBStat.nms_branch_pages(address()); }
         /** @return the value of the {@code ms_leaf_pages} field. */
-        @NativeType("mdb_size_t")
-        public long ms_leaf_pages() { return MDBStat.nms_leaf_pages(address()); }
+        public @NativeType("mdb_size_t") long ms_leaf_pages() { return MDBStat.nms_leaf_pages(address()); }
         /** @return the value of the {@code ms_overflow_pages} field. */
-        @NativeType("mdb_size_t")
-        public long ms_overflow_pages() { return MDBStat.nms_overflow_pages(address()); }
+        public @NativeType("mdb_size_t") long ms_overflow_pages() { return MDBStat.nms_overflow_pages(address()); }
         /** @return the value of the {@code ms_entries} field. */
-        @NativeType("mdb_size_t")
-        public long ms_entries() { return MDBStat.nms_entries(address()); }
+        public @NativeType("mdb_size_t") long ms_entries() { return MDBStat.nms_entries(address()); }
 
     }
 

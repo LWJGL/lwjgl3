@@ -13,7 +13,6 @@ import org.lwjgl.*;
 import org.lwjgl.system.*;
 
 import static org.lwjgl.system.MemoryUtil.*;
-import static org.lwjgl.system.MemoryStack.*;
 
 /**
  * <pre>{@code
@@ -40,7 +39,7 @@ public class XrLightEstimateANDROID extends Struct<XrLightEstimateANDROID> imple
         LASTUPDATEDTIME;
 
     static {
-        Layout layout = __struct(
+        var layout = __struct(
             __member(4),
             __member(POINTER_SIZE),
             __member(4),
@@ -72,24 +71,21 @@ public class XrLightEstimateANDROID extends Struct<XrLightEstimateANDROID> imple
      * <p>The created instance holds a strong reference to the container object.</p>
      */
     public XrLightEstimateANDROID(ByteBuffer container) {
-        super(memAddress(container), __checkContainer(container, SIZEOF));
+        __checkContainer(container, SIZEOF);
+        super(memAddress(container), container);
     }
 
     @Override
     public int sizeof() { return SIZEOF; }
 
     /** @return the value of the {@code type} field. */
-    @NativeType("XrStructureType")
-    public int type() { return ntype(address()); }
+    public @NativeType("XrStructureType") int type() { return ntype(address()); }
     /** @return the value of the {@code next} field. */
-    @NativeType("void *")
-    public long next() { return nnext(address()); }
+    public @NativeType("void *") long next() { return nnext(address()); }
     /** @return the value of the {@code state} field. */
-    @NativeType("XrLightEstimateStateANDROID")
-    public int state() { return nstate(address()); }
+    public @NativeType("XrLightEstimateStateANDROID") int state() { return nstate(address()); }
     /** @return the value of the {@code lastUpdatedTime} field. */
-    @NativeType("XrTime")
-    public long lastUpdatedTime() { return nlastUpdatedTime(address()); }
+    public @NativeType("XrTime") long lastUpdatedTime() { return nlastUpdatedTime(address()); }
 
     /** Sets the specified value to the {@code type} field. */
     public XrLightEstimateANDROID type(@NativeType("XrStructureType") int value) { ntype(address(), value); return this; }
@@ -119,7 +115,6 @@ public class XrLightEstimateANDROID extends Struct<XrLightEstimateANDROID> imple
         next(next);
         state(state);
         lastUpdatedTime(lastUpdatedTime);
-
         return this;
     }
 
@@ -149,7 +144,7 @@ public class XrLightEstimateANDROID extends Struct<XrLightEstimateANDROID> imple
 
     /** Returns a new {@code XrLightEstimateANDROID} instance allocated with {@link BufferUtils}. */
     public static XrLightEstimateANDROID create() {
-        ByteBuffer container = BufferUtils.createByteBuffer(SIZEOF);
+        var container = BufferUtils.createByteBuffer(SIZEOF);
         return new XrLightEstimateANDROID(memAddress(container), container);
     }
 
@@ -187,7 +182,7 @@ public class XrLightEstimateANDROID extends Struct<XrLightEstimateANDROID> imple
      * @param capacity the buffer capacity
      */
     public static XrLightEstimateANDROID.Buffer create(int capacity) {
-        ByteBuffer container = __create(capacity, SIZEOF);
+        var container = __create(capacity, SIZEOF);
         return new Buffer(memAddress(container), container, -1, 0, capacity, capacity);
     }
 
@@ -246,13 +241,13 @@ public class XrLightEstimateANDROID extends Struct<XrLightEstimateANDROID> imple
 
     // -----------------------------------
 
-    /** Unsafe version of {@link #type}. */
+    /** Unsafe version of {@link #type() type}. */
     public static int ntype(long struct) { return memGetInt(struct + XrLightEstimateANDROID.TYPE); }
-    /** Unsafe version of {@link #next}. */
+    /** Unsafe version of {@link #next() next}. */
     public static long nnext(long struct) { return memGetAddress(struct + XrLightEstimateANDROID.NEXT); }
-    /** Unsafe version of {@link #state}. */
+    /** Unsafe version of {@link #state() state}. */
     public static int nstate(long struct) { return memGetInt(struct + XrLightEstimateANDROID.STATE); }
-    /** Unsafe version of {@link #lastUpdatedTime}. */
+    /** Unsafe version of {@link #lastUpdatedTime() lastUpdatedTime}. */
     public static long nlastUpdatedTime(long struct) { return memGetLong(struct + XrLightEstimateANDROID.LASTUPDATEDTIME); }
 
     /** Unsafe version of {@link #type(int) type}. */
@@ -308,17 +303,13 @@ public class XrLightEstimateANDROID extends Struct<XrLightEstimateANDROID> imple
         }
 
         /** @return the value of the {@code type} field. */
-        @NativeType("XrStructureType")
-        public int type() { return XrLightEstimateANDROID.ntype(address()); }
+        public @NativeType("XrStructureType") int type() { return XrLightEstimateANDROID.ntype(address()); }
         /** @return the value of the {@code next} field. */
-        @NativeType("void *")
-        public long next() { return XrLightEstimateANDROID.nnext(address()); }
+        public @NativeType("void *") long next() { return XrLightEstimateANDROID.nnext(address()); }
         /** @return the value of the {@code state} field. */
-        @NativeType("XrLightEstimateStateANDROID")
-        public int state() { return XrLightEstimateANDROID.nstate(address()); }
+        public @NativeType("XrLightEstimateStateANDROID") int state() { return XrLightEstimateANDROID.nstate(address()); }
         /** @return the value of the {@code lastUpdatedTime} field. */
-        @NativeType("XrTime")
-        public long lastUpdatedTime() { return XrLightEstimateANDROID.nlastUpdatedTime(address()); }
+        public @NativeType("XrTime") long lastUpdatedTime() { return XrLightEstimateANDROID.nlastUpdatedTime(address()); }
 
         /** Sets the specified value to the {@code type} field. */
         public XrLightEstimateANDROID.Buffer type(@NativeType("XrStructureType") int value) { XrLightEstimateANDROID.ntype(address(), value); return this; }

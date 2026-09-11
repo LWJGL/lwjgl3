@@ -81,7 +81,7 @@ public class FT_GlyphSlot extends Struct<FT_GlyphSlot> {
         FT_Bitmap.createSafe(NULL);
         FT_Outline.createSafe(NULL);
 
-        Layout layout = __struct(
+        var layout = __struct(
             __member(POINTER_SIZE),
             __member(POINTER_SIZE),
             __member(POINTER_SIZE),
@@ -149,53 +149,45 @@ public class FT_GlyphSlot extends Struct<FT_GlyphSlot> {
      * <p>The created instance holds a strong reference to the container object.</p>
      */
     public FT_GlyphSlot(ByteBuffer container) {
-        super(memAddress(container), __checkContainer(container, SIZEOF));
+        __checkContainer(container, SIZEOF);
+        super(memAddress(container), container);
     }
 
     @Override
     public int sizeof() { return SIZEOF; }
 
     /** @return the value of the {@code library} field. */
-    @NativeType("FT_Library")
-    public long library() { return nlibrary(address()); }
+    public @NativeType("FT_Library") long library() { return nlibrary(address()); }
     /** @return a {@link FT_Face} view of the struct pointed to by the {@code face} field. */
     public FT_Face face() { return nface(address()); }
     /** @return a {@link FT_GlyphSlot} view of the struct pointed to by the {@code next} field. */
     public @Nullable FT_GlyphSlot next() { return nnext(address()); }
     /** @return the value of the {@code glyph_index} field. */
-    @NativeType("FT_UInt")
-    public int glyph_index() { return nglyph_index(address()); }
+    public @NativeType("FT_UInt") int glyph_index() { return nglyph_index(address()); }
     /** @return a {@link FT_Generic} view of the {@code generic} field. */
     public FT_Generic generic() { return ngeneric(address()); }
     /** @return a {@link FT_Glyph_Metrics} view of the {@code metrics} field. */
     public FT_Glyph_Metrics metrics() { return nmetrics(address()); }
     /** @return the value of the {@code linearHoriAdvance} field. */
-    @NativeType("FT_Fixed")
-    public long linearHoriAdvance() { return nlinearHoriAdvance(address()); }
+    public @NativeType("FT_Fixed") long linearHoriAdvance() { return nlinearHoriAdvance(address()); }
     /** @return the value of the {@code linearVertAdvance} field. */
-    @NativeType("FT_Fixed")
-    public long linearVertAdvance() { return nlinearVertAdvance(address()); }
+    public @NativeType("FT_Fixed") long linearVertAdvance() { return nlinearVertAdvance(address()); }
     /** @return a {@link FT_Vector} view of the {@code advance} field. */
     public FT_Vector advance() { return nadvance(address()); }
     /** @return the value of the {@code format} field. */
-    @NativeType("FT_Glyph_Format")
-    public int format() { return nformat(address()); }
+    public @NativeType("FT_Glyph_Format") int format() { return nformat(address()); }
     /** @return a {@link FT_Bitmap} view of the {@code bitmap} field. */
     public FT_Bitmap bitmap() { return nbitmap(address()); }
     /** @return the value of the {@code bitmap_left} field. */
-    @NativeType("FT_Int")
-    public int bitmap_left() { return nbitmap_left(address()); }
+    public @NativeType("FT_Int") int bitmap_left() { return nbitmap_left(address()); }
     /** @return the value of the {@code bitmap_top} field. */
-    @NativeType("FT_Int")
-    public int bitmap_top() { return nbitmap_top(address()); }
+    public @NativeType("FT_Int") int bitmap_top() { return nbitmap_top(address()); }
     /** @return a {@link FT_Outline} view of the {@code outline} field. */
     public FT_Outline outline() { return noutline(address()); }
     /** @return the value of the {@code lsb_delta} field. */
-    @NativeType("FT_Pos")
-    public long lsb_delta() { return nlsb_delta(address()); }
+    public @NativeType("FT_Pos") long lsb_delta() { return nlsb_delta(address()); }
     /** @return the value of the {@code rsb_delta} field. */
-    @NativeType("FT_Pos")
-    public long rsb_delta() { return nrsb_delta(address()); }
+    public @NativeType("FT_Pos") long rsb_delta() { return nrsb_delta(address()); }
 
     // -----------------------------------
 
@@ -226,41 +218,41 @@ public class FT_GlyphSlot extends Struct<FT_GlyphSlot> {
 
     // -----------------------------------
 
-    /** Unsafe version of {@link #library}. */
+    /** Unsafe version of {@link #library() library}. */
     public static long nlibrary(long struct) { return memGetAddress(struct + FT_GlyphSlot.LIBRARY); }
-    /** Unsafe version of {@link #face}. */
+    /** Unsafe version of {@link #face() face}. */
     public static FT_Face nface(long struct) { return FT_Face.create(memGetAddress(struct + FT_GlyphSlot.FACE)); }
-    /** Unsafe version of {@link #next}. */
+    /** Unsafe version of {@link #next() next}. */
     public static @Nullable FT_GlyphSlot nnext(long struct) { return FT_GlyphSlot.createSafe(memGetAddress(struct + FT_GlyphSlot.NEXT)); }
-    /** Unsafe version of {@link #glyph_index}. */
+    /** Unsafe version of {@link #glyph_index() glyph_index}. */
     public static int nglyph_index(long struct) { return memGetInt(struct + FT_GlyphSlot.GLYPH_INDEX); }
-    /** Unsafe version of {@link #generic}. */
+    /** Unsafe version of {@link #generic() generic}. */
     public static FT_Generic ngeneric(long struct) { return FT_Generic.create(struct + FT_GlyphSlot.GENERIC); }
-    /** Unsafe version of {@link #metrics}. */
+    /** Unsafe version of {@link #metrics() metrics}. */
     public static FT_Glyph_Metrics nmetrics(long struct) { return FT_Glyph_Metrics.create(struct + FT_GlyphSlot.METRICS); }
-    /** Unsafe version of {@link #linearHoriAdvance}. */
+    /** Unsafe version of {@link #linearHoriAdvance() linearHoriAdvance}. */
     public static long nlinearHoriAdvance(long struct) { return memGetCLong(struct + FT_GlyphSlot.LINEARHORIADVANCE); }
-    /** Unsafe version of {@link #linearVertAdvance}. */
+    /** Unsafe version of {@link #linearVertAdvance() linearVertAdvance}. */
     public static long nlinearVertAdvance(long struct) { return memGetCLong(struct + FT_GlyphSlot.LINEARVERTADVANCE); }
-    /** Unsafe version of {@link #advance}. */
+    /** Unsafe version of {@link #advance() advance}. */
     public static FT_Vector nadvance(long struct) { return FT_Vector.create(struct + FT_GlyphSlot.ADVANCE); }
-    /** Unsafe version of {@link #format}. */
+    /** Unsafe version of {@link #format() format}. */
     public static int nformat(long struct) { return memGetInt(struct + FT_GlyphSlot.FORMAT); }
-    /** Unsafe version of {@link #bitmap}. */
+    /** Unsafe version of {@link #bitmap() bitmap}. */
     public static FT_Bitmap nbitmap(long struct) { return FT_Bitmap.create(struct + FT_GlyphSlot.BITMAP); }
-    /** Unsafe version of {@link #bitmap_left}. */
+    /** Unsafe version of {@link #bitmap_left() bitmap_left}. */
     public static int nbitmap_left(long struct) { return memGetInt(struct + FT_GlyphSlot.BITMAP_LEFT); }
-    /** Unsafe version of {@link #bitmap_top}. */
+    /** Unsafe version of {@link #bitmap_top() bitmap_top}. */
     public static int nbitmap_top(long struct) { return memGetInt(struct + FT_GlyphSlot.BITMAP_TOP); }
-    /** Unsafe version of {@link #outline}. */
+    /** Unsafe version of {@link #outline() outline}. */
     public static FT_Outline noutline(long struct) { return FT_Outline.create(struct + FT_GlyphSlot.OUTLINE); }
     static int nnum_subglyphs(long struct) { return memGetInt(struct + FT_GlyphSlot.NUM_SUBGLYPHS); }
     static long nsubglyphs(long struct) { return memGetAddress(struct + FT_GlyphSlot.SUBGLYPHS); }
     static @Nullable ByteBuffer ncontrol_data(long struct) { return memByteBufferSafe(memGetAddress(struct + FT_GlyphSlot.CONTROL_DATA), (int)ncontrol_len(struct)); }
     static long ncontrol_len(long struct) { return memGetCLong(struct + FT_GlyphSlot.CONTROL_LEN); }
-    /** Unsafe version of {@link #lsb_delta}. */
+    /** Unsafe version of {@link #lsb_delta() lsb_delta}. */
     public static long nlsb_delta(long struct) { return memGetCLong(struct + FT_GlyphSlot.LSB_DELTA); }
-    /** Unsafe version of {@link #rsb_delta}. */
+    /** Unsafe version of {@link #rsb_delta() rsb_delta}. */
     public static long nrsb_delta(long struct) { return memGetCLong(struct + FT_GlyphSlot.RSB_DELTA); }
     static long nother(long struct) { return memGetAddress(struct + FT_GlyphSlot.OTHER); }
     static long ninternal(long struct) { return memGetAddress(struct + FT_GlyphSlot.INTERNAL); }
@@ -309,46 +301,37 @@ public class FT_GlyphSlot extends Struct<FT_GlyphSlot> {
         }
 
         /** @return the value of the {@code library} field. */
-        @NativeType("FT_Library")
-        public long library() { return FT_GlyphSlot.nlibrary(address()); }
+        public @NativeType("FT_Library") long library() { return FT_GlyphSlot.nlibrary(address()); }
         /** @return a {@link FT_Face} view of the struct pointed to by the {@code face} field. */
         public FT_Face face() { return FT_GlyphSlot.nface(address()); }
         /** @return a {@link FT_GlyphSlot} view of the struct pointed to by the {@code next} field. */
         public @Nullable FT_GlyphSlot next() { return FT_GlyphSlot.nnext(address()); }
         /** @return the value of the {@code glyph_index} field. */
-        @NativeType("FT_UInt")
-        public int glyph_index() { return FT_GlyphSlot.nglyph_index(address()); }
+        public @NativeType("FT_UInt") int glyph_index() { return FT_GlyphSlot.nglyph_index(address()); }
         /** @return a {@link FT_Generic} view of the {@code generic} field. */
         public FT_Generic generic() { return FT_GlyphSlot.ngeneric(address()); }
         /** @return a {@link FT_Glyph_Metrics} view of the {@code metrics} field. */
         public FT_Glyph_Metrics metrics() { return FT_GlyphSlot.nmetrics(address()); }
         /** @return the value of the {@code linearHoriAdvance} field. */
-        @NativeType("FT_Fixed")
-        public long linearHoriAdvance() { return FT_GlyphSlot.nlinearHoriAdvance(address()); }
+        public @NativeType("FT_Fixed") long linearHoriAdvance() { return FT_GlyphSlot.nlinearHoriAdvance(address()); }
         /** @return the value of the {@code linearVertAdvance} field. */
-        @NativeType("FT_Fixed")
-        public long linearVertAdvance() { return FT_GlyphSlot.nlinearVertAdvance(address()); }
+        public @NativeType("FT_Fixed") long linearVertAdvance() { return FT_GlyphSlot.nlinearVertAdvance(address()); }
         /** @return a {@link FT_Vector} view of the {@code advance} field. */
         public FT_Vector advance() { return FT_GlyphSlot.nadvance(address()); }
         /** @return the value of the {@code format} field. */
-        @NativeType("FT_Glyph_Format")
-        public int format() { return FT_GlyphSlot.nformat(address()); }
+        public @NativeType("FT_Glyph_Format") int format() { return FT_GlyphSlot.nformat(address()); }
         /** @return a {@link FT_Bitmap} view of the {@code bitmap} field. */
         public FT_Bitmap bitmap() { return FT_GlyphSlot.nbitmap(address()); }
         /** @return the value of the {@code bitmap_left} field. */
-        @NativeType("FT_Int")
-        public int bitmap_left() { return FT_GlyphSlot.nbitmap_left(address()); }
+        public @NativeType("FT_Int") int bitmap_left() { return FT_GlyphSlot.nbitmap_left(address()); }
         /** @return the value of the {@code bitmap_top} field. */
-        @NativeType("FT_Int")
-        public int bitmap_top() { return FT_GlyphSlot.nbitmap_top(address()); }
+        public @NativeType("FT_Int") int bitmap_top() { return FT_GlyphSlot.nbitmap_top(address()); }
         /** @return a {@link FT_Outline} view of the {@code outline} field. */
         public FT_Outline outline() { return FT_GlyphSlot.noutline(address()); }
         /** @return the value of the {@code lsb_delta} field. */
-        @NativeType("FT_Pos")
-        public long lsb_delta() { return FT_GlyphSlot.nlsb_delta(address()); }
+        public @NativeType("FT_Pos") long lsb_delta() { return FT_GlyphSlot.nlsb_delta(address()); }
         /** @return the value of the {@code rsb_delta} field. */
-        @NativeType("FT_Pos")
-        public long rsb_delta() { return FT_GlyphSlot.nrsb_delta(address()); }
+        public @NativeType("FT_Pos") long rsb_delta() { return FT_GlyphSlot.nrsb_delta(address()); }
 
     }
 

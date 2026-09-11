@@ -13,7 +13,6 @@ import org.lwjgl.*;
 import org.lwjgl.system.*;
 
 import static org.lwjgl.system.MemoryUtil.*;
-import static org.lwjgl.system.MemoryStack.*;
 
 /**
  * <pre>{@code
@@ -38,7 +37,7 @@ public class XrInteractionProfileState extends Struct<XrInteractionProfileState>
         INTERACTIONPROFILE;
 
     static {
-        Layout layout = __struct(
+        var layout = __struct(
             __member(4),
             __member(POINTER_SIZE),
             __member(8)
@@ -68,21 +67,19 @@ public class XrInteractionProfileState extends Struct<XrInteractionProfileState>
      * <p>The created instance holds a strong reference to the container object.</p>
      */
     public XrInteractionProfileState(ByteBuffer container) {
-        super(memAddress(container), __checkContainer(container, SIZEOF));
+        __checkContainer(container, SIZEOF);
+        super(memAddress(container), container);
     }
 
     @Override
     public int sizeof() { return SIZEOF; }
 
     /** @return the value of the {@code type} field. */
-    @NativeType("XrStructureType")
-    public int type() { return ntype(address()); }
+    public @NativeType("XrStructureType") int type() { return ntype(address()); }
     /** @return the value of the {@code next} field. */
-    @NativeType("void *")
-    public long next() { return nnext(address()); }
+    public @NativeType("void *") long next() { return nnext(address()); }
     /** @return the value of the {@code interactionProfile} field. */
-    @NativeType("XrPath")
-    public long interactionProfile() { return ninteractionProfile(address()); }
+    public @NativeType("XrPath") long interactionProfile() { return ninteractionProfile(address()); }
 
     /** Sets the specified value to the {@code type} field. */
     public XrInteractionProfileState type(@NativeType("XrStructureType") int value) { ntype(address(), value); return this; }
@@ -104,7 +101,6 @@ public class XrInteractionProfileState extends Struct<XrInteractionProfileState>
         type(type);
         next(next);
         interactionProfile(interactionProfile);
-
         return this;
     }
 
@@ -134,7 +130,7 @@ public class XrInteractionProfileState extends Struct<XrInteractionProfileState>
 
     /** Returns a new {@code XrInteractionProfileState} instance allocated with {@link BufferUtils}. */
     public static XrInteractionProfileState create() {
-        ByteBuffer container = BufferUtils.createByteBuffer(SIZEOF);
+        var container = BufferUtils.createByteBuffer(SIZEOF);
         return new XrInteractionProfileState(memAddress(container), container);
     }
 
@@ -172,7 +168,7 @@ public class XrInteractionProfileState extends Struct<XrInteractionProfileState>
      * @param capacity the buffer capacity
      */
     public static XrInteractionProfileState.Buffer create(int capacity) {
-        ByteBuffer container = __create(capacity, SIZEOF);
+        var container = __create(capacity, SIZEOF);
         return new Buffer(memAddress(container), container, -1, 0, capacity, capacity);
     }
 
@@ -231,11 +227,11 @@ public class XrInteractionProfileState extends Struct<XrInteractionProfileState>
 
     // -----------------------------------
 
-    /** Unsafe version of {@link #type}. */
+    /** Unsafe version of {@link #type() type}. */
     public static int ntype(long struct) { return memGetInt(struct + XrInteractionProfileState.TYPE); }
-    /** Unsafe version of {@link #next}. */
+    /** Unsafe version of {@link #next() next}. */
     public static long nnext(long struct) { return memGetAddress(struct + XrInteractionProfileState.NEXT); }
-    /** Unsafe version of {@link #interactionProfile}. */
+    /** Unsafe version of {@link #interactionProfile() interactionProfile}. */
     public static long ninteractionProfile(long struct) { return memGetLong(struct + XrInteractionProfileState.INTERACTIONPROFILE); }
 
     /** Unsafe version of {@link #type(int) type}. */
@@ -289,14 +285,11 @@ public class XrInteractionProfileState extends Struct<XrInteractionProfileState>
         }
 
         /** @return the value of the {@code type} field. */
-        @NativeType("XrStructureType")
-        public int type() { return XrInteractionProfileState.ntype(address()); }
+        public @NativeType("XrStructureType") int type() { return XrInteractionProfileState.ntype(address()); }
         /** @return the value of the {@code next} field. */
-        @NativeType("void *")
-        public long next() { return XrInteractionProfileState.nnext(address()); }
+        public @NativeType("void *") long next() { return XrInteractionProfileState.nnext(address()); }
         /** @return the value of the {@code interactionProfile} field. */
-        @NativeType("XrPath")
-        public long interactionProfile() { return XrInteractionProfileState.ninteractionProfile(address()); }
+        public @NativeType("XrPath") long interactionProfile() { return XrInteractionProfileState.ninteractionProfile(address()); }
 
         /** Sets the specified value to the {@code type} field. */
         public XrInteractionProfileState.Buffer type(@NativeType("XrStructureType") int value) { XrInteractionProfileState.ntype(address(), value); return this; }

@@ -13,7 +13,6 @@ import org.lwjgl.*;
 import org.lwjgl.system.*;
 
 import static org.lwjgl.system.MemoryUtil.*;
-import static org.lwjgl.system.MemoryStack.*;
 
 /**
  * <pre>{@code
@@ -38,7 +37,7 @@ public class XrSpatialAnchorSpaceFromIdCreateInfoANDROID extends Struct<XrSpatia
         ANCHORENTITYID;
 
     static {
-        Layout layout = __struct(
+        var layout = __struct(
             __member(4),
             __member(POINTER_SIZE),
             __member(8)
@@ -68,21 +67,19 @@ public class XrSpatialAnchorSpaceFromIdCreateInfoANDROID extends Struct<XrSpatia
      * <p>The created instance holds a strong reference to the container object.</p>
      */
     public XrSpatialAnchorSpaceFromIdCreateInfoANDROID(ByteBuffer container) {
-        super(memAddress(container), __checkContainer(container, SIZEOF));
+        __checkContainer(container, SIZEOF);
+        super(memAddress(container), container);
     }
 
     @Override
     public int sizeof() { return SIZEOF; }
 
     /** @return the value of the {@code type} field. */
-    @NativeType("XrStructureType")
-    public int type() { return ntype(address()); }
+    public @NativeType("XrStructureType") int type() { return ntype(address()); }
     /** @return the value of the {@code next} field. */
-    @NativeType("void const *")
-    public long next() { return nnext(address()); }
+    public @NativeType("void const *") long next() { return nnext(address()); }
     /** @return the value of the {@code anchorEntityId} field. */
-    @NativeType("XrSpatialEntityIdEXT")
-    public long anchorEntityId() { return nanchorEntityId(address()); }
+    public @NativeType("XrSpatialEntityIdEXT") long anchorEntityId() { return nanchorEntityId(address()); }
 
     /** Sets the specified value to the {@code type} field. */
     public XrSpatialAnchorSpaceFromIdCreateInfoANDROID type(@NativeType("XrStructureType") int value) { ntype(address(), value); return this; }
@@ -102,7 +99,6 @@ public class XrSpatialAnchorSpaceFromIdCreateInfoANDROID extends Struct<XrSpatia
         type(type);
         next(next);
         anchorEntityId(anchorEntityId);
-
         return this;
     }
 
@@ -132,7 +128,7 @@ public class XrSpatialAnchorSpaceFromIdCreateInfoANDROID extends Struct<XrSpatia
 
     /** Returns a new {@code XrSpatialAnchorSpaceFromIdCreateInfoANDROID} instance allocated with {@link BufferUtils}. */
     public static XrSpatialAnchorSpaceFromIdCreateInfoANDROID create() {
-        ByteBuffer container = BufferUtils.createByteBuffer(SIZEOF);
+        var container = BufferUtils.createByteBuffer(SIZEOF);
         return new XrSpatialAnchorSpaceFromIdCreateInfoANDROID(memAddress(container), container);
     }
 
@@ -170,7 +166,7 @@ public class XrSpatialAnchorSpaceFromIdCreateInfoANDROID extends Struct<XrSpatia
      * @param capacity the buffer capacity
      */
     public static XrSpatialAnchorSpaceFromIdCreateInfoANDROID.Buffer create(int capacity) {
-        ByteBuffer container = __create(capacity, SIZEOF);
+        var container = __create(capacity, SIZEOF);
         return new Buffer(memAddress(container), container, -1, 0, capacity, capacity);
     }
 
@@ -229,11 +225,11 @@ public class XrSpatialAnchorSpaceFromIdCreateInfoANDROID extends Struct<XrSpatia
 
     // -----------------------------------
 
-    /** Unsafe version of {@link #type}. */
+    /** Unsafe version of {@link #type() type}. */
     public static int ntype(long struct) { return memGetInt(struct + XrSpatialAnchorSpaceFromIdCreateInfoANDROID.TYPE); }
-    /** Unsafe version of {@link #next}. */
+    /** Unsafe version of {@link #next() next}. */
     public static long nnext(long struct) { return memGetAddress(struct + XrSpatialAnchorSpaceFromIdCreateInfoANDROID.NEXT); }
-    /** Unsafe version of {@link #anchorEntityId}. */
+    /** Unsafe version of {@link #anchorEntityId() anchorEntityId}. */
     public static long nanchorEntityId(long struct) { return memGetLong(struct + XrSpatialAnchorSpaceFromIdCreateInfoANDROID.ANCHORENTITYID); }
 
     /** Unsafe version of {@link #type(int) type}. */
@@ -287,14 +283,11 @@ public class XrSpatialAnchorSpaceFromIdCreateInfoANDROID extends Struct<XrSpatia
         }
 
         /** @return the value of the {@code type} field. */
-        @NativeType("XrStructureType")
-        public int type() { return XrSpatialAnchorSpaceFromIdCreateInfoANDROID.ntype(address()); }
+        public @NativeType("XrStructureType") int type() { return XrSpatialAnchorSpaceFromIdCreateInfoANDROID.ntype(address()); }
         /** @return the value of the {@code next} field. */
-        @NativeType("void const *")
-        public long next() { return XrSpatialAnchorSpaceFromIdCreateInfoANDROID.nnext(address()); }
+        public @NativeType("void const *") long next() { return XrSpatialAnchorSpaceFromIdCreateInfoANDROID.nnext(address()); }
         /** @return the value of the {@code anchorEntityId} field. */
-        @NativeType("XrSpatialEntityIdEXT")
-        public long anchorEntityId() { return XrSpatialAnchorSpaceFromIdCreateInfoANDROID.nanchorEntityId(address()); }
+        public @NativeType("XrSpatialEntityIdEXT") long anchorEntityId() { return XrSpatialAnchorSpaceFromIdCreateInfoANDROID.nanchorEntityId(address()); }
 
         /** Sets the specified value to the {@code type} field. */
         public XrSpatialAnchorSpaceFromIdCreateInfoANDROID.Buffer type(@NativeType("XrStructureType") int value) { XrSpatialAnchorSpaceFromIdCreateInfoANDROID.ntype(address(), value); return this; }

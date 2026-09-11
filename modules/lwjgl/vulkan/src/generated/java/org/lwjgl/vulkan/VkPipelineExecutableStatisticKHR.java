@@ -13,8 +13,6 @@ import org.lwjgl.*;
 import org.lwjgl.system.*;
 
 import static org.lwjgl.system.MemoryUtil.*;
-import static org.lwjgl.system.MemoryStack.*;
-
 import static org.lwjgl.vulkan.VK10.*;
 
 /**
@@ -48,7 +46,7 @@ public class VkPipelineExecutableStatisticKHR extends Struct<VkPipelineExecutabl
     static {
         VkPipelineExecutableStatisticValueKHR.createSafe(NULL);
 
-        Layout layout = __struct(
+        var layout = __struct(
             __member(4),
             __member(POINTER_SIZE),
             __array(1, VK_MAX_DESCRIPTION_SIZE),
@@ -84,33 +82,27 @@ public class VkPipelineExecutableStatisticKHR extends Struct<VkPipelineExecutabl
      * <p>The created instance holds a strong reference to the container object.</p>
      */
     public VkPipelineExecutableStatisticKHR(ByteBuffer container) {
-        super(memAddress(container), __checkContainer(container, SIZEOF));
+        __checkContainer(container, SIZEOF);
+        super(memAddress(container), container);
     }
 
     @Override
     public int sizeof() { return SIZEOF; }
 
     /** @return the value of the {@code sType} field. */
-    @NativeType("VkStructureType")
-    public int sType() { return nsType(address()); }
+    public @NativeType("VkStructureType") int sType() { return nsType(address()); }
     /** @return the value of the {@code pNext} field. */
-    @NativeType("void *")
-    public long pNext() { return npNext(address()); }
+    public @NativeType("void *") long pNext() { return npNext(address()); }
     /** @return a {@link ByteBuffer} view of the {@code name} field. */
-    @NativeType("char[VK_MAX_DESCRIPTION_SIZE]")
-    public ByteBuffer name() { return nname(address()); }
+    public @NativeType("char[VK_MAX_DESCRIPTION_SIZE]") ByteBuffer name() { return nname(address()); }
     /** @return the null-terminated string stored in the {@code name} field. */
-    @NativeType("char[VK_MAX_DESCRIPTION_SIZE]")
-    public String nameString() { return nnameString(address()); }
+    public @NativeType("char[VK_MAX_DESCRIPTION_SIZE]") String nameString() { return nnameString(address()); }
     /** @return a {@link ByteBuffer} view of the {@code description} field. */
-    @NativeType("char[VK_MAX_DESCRIPTION_SIZE]")
-    public ByteBuffer description() { return ndescription(address()); }
+    public @NativeType("char[VK_MAX_DESCRIPTION_SIZE]") ByteBuffer description() { return ndescription(address()); }
     /** @return the null-terminated string stored in the {@code description} field. */
-    @NativeType("char[VK_MAX_DESCRIPTION_SIZE]")
-    public String descriptionString() { return ndescriptionString(address()); }
+    public @NativeType("char[VK_MAX_DESCRIPTION_SIZE]") String descriptionString() { return ndescriptionString(address()); }
     /** @return the value of the {@code format} field. */
-    @NativeType("VkPipelineExecutableStatisticFormatKHR")
-    public int format() { return nformat(address()); }
+    public @NativeType("VkPipelineExecutableStatisticFormatKHR") int format() { return nformat(address()); }
     /** @return a {@link VkPipelineExecutableStatisticValueKHR} view of the {@code value} field. */
     public VkPipelineExecutableStatisticValueKHR value() { return nvalue(address()); }
 
@@ -128,7 +120,6 @@ public class VkPipelineExecutableStatisticKHR extends Struct<VkPipelineExecutabl
     ) {
         sType(sType);
         pNext(pNext);
-
         return this;
     }
 
@@ -158,7 +149,7 @@ public class VkPipelineExecutableStatisticKHR extends Struct<VkPipelineExecutabl
 
     /** Returns a new {@code VkPipelineExecutableStatisticKHR} instance allocated with {@link BufferUtils}. */
     public static VkPipelineExecutableStatisticKHR create() {
-        ByteBuffer container = BufferUtils.createByteBuffer(SIZEOF);
+        var container = BufferUtils.createByteBuffer(SIZEOF);
         return new VkPipelineExecutableStatisticKHR(memAddress(container), container);
     }
 
@@ -196,7 +187,7 @@ public class VkPipelineExecutableStatisticKHR extends Struct<VkPipelineExecutabl
      * @param capacity the buffer capacity
      */
     public static VkPipelineExecutableStatisticKHR.Buffer create(int capacity) {
-        ByteBuffer container = __create(capacity, SIZEOF);
+        var container = __create(capacity, SIZEOF);
         return new Buffer(memAddress(container), container, -1, 0, capacity, capacity);
     }
 
@@ -255,21 +246,21 @@ public class VkPipelineExecutableStatisticKHR extends Struct<VkPipelineExecutabl
 
     // -----------------------------------
 
-    /** Unsafe version of {@link #sType}. */
+    /** Unsafe version of {@link #sType() sType}. */
     public static int nsType(long struct) { return memGetInt(struct + VkPipelineExecutableStatisticKHR.STYPE); }
-    /** Unsafe version of {@link #pNext}. */
+    /** Unsafe version of {@link #pNext() pNext}. */
     public static long npNext(long struct) { return memGetAddress(struct + VkPipelineExecutableStatisticKHR.PNEXT); }
-    /** Unsafe version of {@link #name}. */
+    /** Unsafe version of {@link #name() name}. */
     public static ByteBuffer nname(long struct) { return memByteBuffer(struct + VkPipelineExecutableStatisticKHR.NAME, VK_MAX_DESCRIPTION_SIZE); }
-    /** Unsafe version of {@link #nameString}. */
+    /** Unsafe version of {@link #nameString() nameString}. */
     public static String nnameString(long struct) { return memUTF8(struct + VkPipelineExecutableStatisticKHR.NAME); }
-    /** Unsafe version of {@link #description}. */
+    /** Unsafe version of {@link #description() description}. */
     public static ByteBuffer ndescription(long struct) { return memByteBuffer(struct + VkPipelineExecutableStatisticKHR.DESCRIPTION, VK_MAX_DESCRIPTION_SIZE); }
-    /** Unsafe version of {@link #descriptionString}. */
+    /** Unsafe version of {@link #descriptionString() descriptionString}. */
     public static String ndescriptionString(long struct) { return memUTF8(struct + VkPipelineExecutableStatisticKHR.DESCRIPTION); }
-    /** Unsafe version of {@link #format}. */
+    /** Unsafe version of {@link #format() format}. */
     public static int nformat(long struct) { return memGetInt(struct + VkPipelineExecutableStatisticKHR.FORMAT); }
-    /** Unsafe version of {@link #value}. */
+    /** Unsafe version of {@link #value() value}. */
     public static VkPipelineExecutableStatisticValueKHR nvalue(long struct) { return VkPipelineExecutableStatisticValueKHR.create(struct + VkPipelineExecutableStatisticKHR.VALUE); }
 
     /** Unsafe version of {@link #sType(int) sType}. */
@@ -321,26 +312,19 @@ public class VkPipelineExecutableStatisticKHR extends Struct<VkPipelineExecutabl
         }
 
         /** @return the value of the {@code sType} field. */
-        @NativeType("VkStructureType")
-        public int sType() { return VkPipelineExecutableStatisticKHR.nsType(address()); }
+        public @NativeType("VkStructureType") int sType() { return VkPipelineExecutableStatisticKHR.nsType(address()); }
         /** @return the value of the {@code pNext} field. */
-        @NativeType("void *")
-        public long pNext() { return VkPipelineExecutableStatisticKHR.npNext(address()); }
+        public @NativeType("void *") long pNext() { return VkPipelineExecutableStatisticKHR.npNext(address()); }
         /** @return a {@link ByteBuffer} view of the {@code name} field. */
-        @NativeType("char[VK_MAX_DESCRIPTION_SIZE]")
-        public ByteBuffer name() { return VkPipelineExecutableStatisticKHR.nname(address()); }
+        public @NativeType("char[VK_MAX_DESCRIPTION_SIZE]") ByteBuffer name() { return VkPipelineExecutableStatisticKHR.nname(address()); }
         /** @return the null-terminated string stored in the {@code name} field. */
-        @NativeType("char[VK_MAX_DESCRIPTION_SIZE]")
-        public String nameString() { return VkPipelineExecutableStatisticKHR.nnameString(address()); }
+        public @NativeType("char[VK_MAX_DESCRIPTION_SIZE]") String nameString() { return VkPipelineExecutableStatisticKHR.nnameString(address()); }
         /** @return a {@link ByteBuffer} view of the {@code description} field. */
-        @NativeType("char[VK_MAX_DESCRIPTION_SIZE]")
-        public ByteBuffer description() { return VkPipelineExecutableStatisticKHR.ndescription(address()); }
+        public @NativeType("char[VK_MAX_DESCRIPTION_SIZE]") ByteBuffer description() { return VkPipelineExecutableStatisticKHR.ndescription(address()); }
         /** @return the null-terminated string stored in the {@code description} field. */
-        @NativeType("char[VK_MAX_DESCRIPTION_SIZE]")
-        public String descriptionString() { return VkPipelineExecutableStatisticKHR.ndescriptionString(address()); }
+        public @NativeType("char[VK_MAX_DESCRIPTION_SIZE]") String descriptionString() { return VkPipelineExecutableStatisticKHR.ndescriptionString(address()); }
         /** @return the value of the {@code format} field. */
-        @NativeType("VkPipelineExecutableStatisticFormatKHR")
-        public int format() { return VkPipelineExecutableStatisticKHR.nformat(address()); }
+        public @NativeType("VkPipelineExecutableStatisticFormatKHR") int format() { return VkPipelineExecutableStatisticKHR.nformat(address()); }
         /** @return a {@link VkPipelineExecutableStatisticValueKHR} view of the {@code value} field. */
         public VkPipelineExecutableStatisticValueKHR value() { return VkPipelineExecutableStatisticKHR.nvalue(address()); }
 

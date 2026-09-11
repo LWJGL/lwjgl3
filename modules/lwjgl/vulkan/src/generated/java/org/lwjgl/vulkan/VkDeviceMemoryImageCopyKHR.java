@@ -13,7 +13,6 @@ import org.lwjgl.*;
 import org.lwjgl.system.*;
 
 import static org.lwjgl.system.MemoryUtil.*;
-import static org.lwjgl.system.MemoryStack.*;
 
 /**
  * <pre><code>
@@ -57,7 +56,7 @@ public class VkDeviceMemoryImageCopyKHR extends Struct<VkDeviceMemoryImageCopyKH
         VkOffset3D.createSafe(NULL);
         VkExtent3D.createSafe(NULL);
 
-        Layout layout = __struct(
+        var layout = __struct(
             __member(4),
             __member(POINTER_SIZE),
             __member(VkDeviceAddressRangeKHR.SIZEOF, VkDeviceAddressRangeKHR.ALIGNOF),
@@ -101,34 +100,29 @@ public class VkDeviceMemoryImageCopyKHR extends Struct<VkDeviceMemoryImageCopyKH
      * <p>The created instance holds a strong reference to the container object.</p>
      */
     public VkDeviceMemoryImageCopyKHR(ByteBuffer container) {
-        super(memAddress(container), __checkContainer(container, SIZEOF));
+        __checkContainer(container, SIZEOF);
+        super(memAddress(container), container);
     }
 
     @Override
     public int sizeof() { return SIZEOF; }
 
     /** @return the value of the {@code sType} field. */
-    @NativeType("VkStructureType")
-    public int sType() { return nsType(address()); }
+    public @NativeType("VkStructureType") int sType() { return nsType(address()); }
     /** @return the value of the {@code pNext} field. */
-    @NativeType("void const *")
-    public long pNext() { return npNext(address()); }
+    public @NativeType("void const *") long pNext() { return npNext(address()); }
     /** @return a {@link VkDeviceAddressRangeKHR} view of the {@code addressRange} field. */
     public VkDeviceAddressRangeKHR addressRange() { return naddressRange(address()); }
     /** @return the value of the {@code addressFlags} field. */
-    @NativeType("VkAddressCommandFlagsKHR")
-    public int addressFlags() { return naddressFlags(address()); }
+    public @NativeType("VkAddressCommandFlagsKHR") int addressFlags() { return naddressFlags(address()); }
     /** @return the value of the {@code addressRowLength} field. */
-    @NativeType("uint32_t")
-    public int addressRowLength() { return naddressRowLength(address()); }
+    public @NativeType("uint32_t") int addressRowLength() { return naddressRowLength(address()); }
     /** @return the value of the {@code addressImageHeight} field. */
-    @NativeType("uint32_t")
-    public int addressImageHeight() { return naddressImageHeight(address()); }
+    public @NativeType("uint32_t") int addressImageHeight() { return naddressImageHeight(address()); }
     /** @return a {@link VkImageSubresourceLayers} view of the {@code imageSubresource} field. */
     public VkImageSubresourceLayers imageSubresource() { return nimageSubresource(address()); }
     /** @return the value of the {@code imageLayout} field. */
-    @NativeType("VkImageLayout")
-    public int imageLayout() { return nimageLayout(address()); }
+    public @NativeType("VkImageLayout") int imageLayout() { return nimageLayout(address()); }
     /** @return a {@link VkOffset3D} view of the {@code imageOffset} field. */
     public VkOffset3D imageOffset() { return nimageOffset(address()); }
     /** @return a {@link VkExtent3D} view of the {@code imageExtent} field. */
@@ -190,7 +184,6 @@ public class VkDeviceMemoryImageCopyKHR extends Struct<VkDeviceMemoryImageCopyKH
         imageLayout(imageLayout);
         imageOffset(imageOffset);
         imageExtent(imageExtent);
-
         return this;
     }
 
@@ -220,7 +213,7 @@ public class VkDeviceMemoryImageCopyKHR extends Struct<VkDeviceMemoryImageCopyKH
 
     /** Returns a new {@code VkDeviceMemoryImageCopyKHR} instance allocated with {@link BufferUtils}. */
     public static VkDeviceMemoryImageCopyKHR create() {
-        ByteBuffer container = BufferUtils.createByteBuffer(SIZEOF);
+        var container = BufferUtils.createByteBuffer(SIZEOF);
         return new VkDeviceMemoryImageCopyKHR(memAddress(container), container);
     }
 
@@ -258,7 +251,7 @@ public class VkDeviceMemoryImageCopyKHR extends Struct<VkDeviceMemoryImageCopyKH
      * @param capacity the buffer capacity
      */
     public static VkDeviceMemoryImageCopyKHR.Buffer create(int capacity) {
-        ByteBuffer container = __create(capacity, SIZEOF);
+        var container = __create(capacity, SIZEOF);
         return new Buffer(memAddress(container), container, -1, 0, capacity, capacity);
     }
 
@@ -317,25 +310,25 @@ public class VkDeviceMemoryImageCopyKHR extends Struct<VkDeviceMemoryImageCopyKH
 
     // -----------------------------------
 
-    /** Unsafe version of {@link #sType}. */
+    /** Unsafe version of {@link #sType() sType}. */
     public static int nsType(long struct) { return memGetInt(struct + VkDeviceMemoryImageCopyKHR.STYPE); }
-    /** Unsafe version of {@link #pNext}. */
+    /** Unsafe version of {@link #pNext() pNext}. */
     public static long npNext(long struct) { return memGetAddress(struct + VkDeviceMemoryImageCopyKHR.PNEXT); }
-    /** Unsafe version of {@link #addressRange}. */
+    /** Unsafe version of {@link #addressRange() addressRange}. */
     public static VkDeviceAddressRangeKHR naddressRange(long struct) { return VkDeviceAddressRangeKHR.create(struct + VkDeviceMemoryImageCopyKHR.ADDRESSRANGE); }
-    /** Unsafe version of {@link #addressFlags}. */
+    /** Unsafe version of {@link #addressFlags() addressFlags}. */
     public static int naddressFlags(long struct) { return memGetInt(struct + VkDeviceMemoryImageCopyKHR.ADDRESSFLAGS); }
-    /** Unsafe version of {@link #addressRowLength}. */
+    /** Unsafe version of {@link #addressRowLength() addressRowLength}. */
     public static int naddressRowLength(long struct) { return memGetInt(struct + VkDeviceMemoryImageCopyKHR.ADDRESSROWLENGTH); }
-    /** Unsafe version of {@link #addressImageHeight}. */
+    /** Unsafe version of {@link #addressImageHeight() addressImageHeight}. */
     public static int naddressImageHeight(long struct) { return memGetInt(struct + VkDeviceMemoryImageCopyKHR.ADDRESSIMAGEHEIGHT); }
-    /** Unsafe version of {@link #imageSubresource}. */
+    /** Unsafe version of {@link #imageSubresource() imageSubresource}. */
     public static VkImageSubresourceLayers nimageSubresource(long struct) { return VkImageSubresourceLayers.create(struct + VkDeviceMemoryImageCopyKHR.IMAGESUBRESOURCE); }
-    /** Unsafe version of {@link #imageLayout}. */
+    /** Unsafe version of {@link #imageLayout() imageLayout}. */
     public static int nimageLayout(long struct) { return memGetInt(struct + VkDeviceMemoryImageCopyKHR.IMAGELAYOUT); }
-    /** Unsafe version of {@link #imageOffset}. */
+    /** Unsafe version of {@link #imageOffset() imageOffset}. */
     public static VkOffset3D nimageOffset(long struct) { return VkOffset3D.create(struct + VkDeviceMemoryImageCopyKHR.IMAGEOFFSET); }
-    /** Unsafe version of {@link #imageExtent}. */
+    /** Unsafe version of {@link #imageExtent() imageExtent}. */
     public static VkExtent3D nimageExtent(long struct) { return VkExtent3D.create(struct + VkDeviceMemoryImageCopyKHR.IMAGEEXTENT); }
 
     /** Unsafe version of {@link #sType(int) sType}. */
@@ -403,27 +396,21 @@ public class VkDeviceMemoryImageCopyKHR extends Struct<VkDeviceMemoryImageCopyKH
         }
 
         /** @return the value of the {@code sType} field. */
-        @NativeType("VkStructureType")
-        public int sType() { return VkDeviceMemoryImageCopyKHR.nsType(address()); }
+        public @NativeType("VkStructureType") int sType() { return VkDeviceMemoryImageCopyKHR.nsType(address()); }
         /** @return the value of the {@code pNext} field. */
-        @NativeType("void const *")
-        public long pNext() { return VkDeviceMemoryImageCopyKHR.npNext(address()); }
+        public @NativeType("void const *") long pNext() { return VkDeviceMemoryImageCopyKHR.npNext(address()); }
         /** @return a {@link VkDeviceAddressRangeKHR} view of the {@code addressRange} field. */
         public VkDeviceAddressRangeKHR addressRange() { return VkDeviceMemoryImageCopyKHR.naddressRange(address()); }
         /** @return the value of the {@code addressFlags} field. */
-        @NativeType("VkAddressCommandFlagsKHR")
-        public int addressFlags() { return VkDeviceMemoryImageCopyKHR.naddressFlags(address()); }
+        public @NativeType("VkAddressCommandFlagsKHR") int addressFlags() { return VkDeviceMemoryImageCopyKHR.naddressFlags(address()); }
         /** @return the value of the {@code addressRowLength} field. */
-        @NativeType("uint32_t")
-        public int addressRowLength() { return VkDeviceMemoryImageCopyKHR.naddressRowLength(address()); }
+        public @NativeType("uint32_t") int addressRowLength() { return VkDeviceMemoryImageCopyKHR.naddressRowLength(address()); }
         /** @return the value of the {@code addressImageHeight} field. */
-        @NativeType("uint32_t")
-        public int addressImageHeight() { return VkDeviceMemoryImageCopyKHR.naddressImageHeight(address()); }
+        public @NativeType("uint32_t") int addressImageHeight() { return VkDeviceMemoryImageCopyKHR.naddressImageHeight(address()); }
         /** @return a {@link VkImageSubresourceLayers} view of the {@code imageSubresource} field. */
         public VkImageSubresourceLayers imageSubresource() { return VkDeviceMemoryImageCopyKHR.nimageSubresource(address()); }
         /** @return the value of the {@code imageLayout} field. */
-        @NativeType("VkImageLayout")
-        public int imageLayout() { return VkDeviceMemoryImageCopyKHR.nimageLayout(address()); }
+        public @NativeType("VkImageLayout") int imageLayout() { return VkDeviceMemoryImageCopyKHR.nimageLayout(address()); }
         /** @return a {@link VkOffset3D} view of the {@code imageOffset} field. */
         public VkOffset3D imageOffset() { return VkDeviceMemoryImageCopyKHR.nimageOffset(address()); }
         /** @return a {@link VkExtent3D} view of the {@code imageExtent} field. */

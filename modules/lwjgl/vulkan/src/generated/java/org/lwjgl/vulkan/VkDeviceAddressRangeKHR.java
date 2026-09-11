@@ -13,7 +13,6 @@ import org.lwjgl.*;
 import org.lwjgl.system.*;
 
 import static org.lwjgl.system.MemoryUtil.*;
-import static org.lwjgl.system.MemoryStack.*;
 
 /**
  * <pre>{@code
@@ -36,7 +35,7 @@ public class VkDeviceAddressRangeKHR extends Struct<VkDeviceAddressRangeKHR> imp
         SIZE;
 
     static {
-        Layout layout = __struct(
+        var layout = __struct(
             __member(8),
             __member(8)
         );
@@ -64,18 +63,17 @@ public class VkDeviceAddressRangeKHR extends Struct<VkDeviceAddressRangeKHR> imp
      * <p>The created instance holds a strong reference to the container object.</p>
      */
     public VkDeviceAddressRangeKHR(ByteBuffer container) {
-        super(memAddress(container), __checkContainer(container, SIZEOF));
+        __checkContainer(container, SIZEOF);
+        super(memAddress(container), container);
     }
 
     @Override
     public int sizeof() { return SIZEOF; }
 
     /** @return the value of the {@code address} field. */
-    @NativeType("VkDeviceAddress")
-    public long address$() { return naddress$(address()); }
+    public @NativeType("VkDeviceAddress") long address$() { return naddress$(address()); }
     /** @return the value of the {@code size} field. */
-    @NativeType("VkDeviceSize")
-    public long size() { return nsize(address()); }
+    public @NativeType("VkDeviceSize") long size() { return nsize(address()); }
 
     /** Sets the specified value to the {@code address} field. */
     public VkDeviceAddressRangeKHR address$(@NativeType("VkDeviceAddress") long value) { naddress$(address(), value); return this; }
@@ -89,7 +87,6 @@ public class VkDeviceAddressRangeKHR extends Struct<VkDeviceAddressRangeKHR> imp
     ) {
         address$(address$);
         size(size);
-
         return this;
     }
 
@@ -119,7 +116,7 @@ public class VkDeviceAddressRangeKHR extends Struct<VkDeviceAddressRangeKHR> imp
 
     /** Returns a new {@code VkDeviceAddressRangeKHR} instance allocated with {@link BufferUtils}. */
     public static VkDeviceAddressRangeKHR create() {
-        ByteBuffer container = BufferUtils.createByteBuffer(SIZEOF);
+        var container = BufferUtils.createByteBuffer(SIZEOF);
         return new VkDeviceAddressRangeKHR(memAddress(container), container);
     }
 
@@ -157,7 +154,7 @@ public class VkDeviceAddressRangeKHR extends Struct<VkDeviceAddressRangeKHR> imp
      * @param capacity the buffer capacity
      */
     public static VkDeviceAddressRangeKHR.Buffer create(int capacity) {
-        ByteBuffer container = __create(capacity, SIZEOF);
+        var container = __create(capacity, SIZEOF);
         return new Buffer(memAddress(container), container, -1, 0, capacity, capacity);
     }
 
@@ -216,9 +213,9 @@ public class VkDeviceAddressRangeKHR extends Struct<VkDeviceAddressRangeKHR> imp
 
     // -----------------------------------
 
-    /** Unsafe version of {@link #address$}. */
+    /** Unsafe version of {@link #address$() address$}. */
     public static long naddress$(long struct) { return memGetLong(struct + VkDeviceAddressRangeKHR.ADDRESS); }
-    /** Unsafe version of {@link #size}. */
+    /** Unsafe version of {@link #size() size}. */
     public static long nsize(long struct) { return memGetLong(struct + VkDeviceAddressRangeKHR.SIZE); }
 
     /** Unsafe version of {@link #address$(long) address$}. */
@@ -270,11 +267,9 @@ public class VkDeviceAddressRangeKHR extends Struct<VkDeviceAddressRangeKHR> imp
         }
 
         /** @return the value of the {@code address} field. */
-        @NativeType("VkDeviceAddress")
-        public long address$() { return VkDeviceAddressRangeKHR.naddress$(address()); }
+        public @NativeType("VkDeviceAddress") long address$() { return VkDeviceAddressRangeKHR.naddress$(address()); }
         /** @return the value of the {@code size} field. */
-        @NativeType("VkDeviceSize")
-        public long size() { return VkDeviceAddressRangeKHR.nsize(address()); }
+        public @NativeType("VkDeviceSize") long size() { return VkDeviceAddressRangeKHR.nsize(address()); }
 
         /** Sets the specified value to the {@code address} field. */
         public VkDeviceAddressRangeKHR.Buffer address$(@NativeType("VkDeviceAddress") long value) { VkDeviceAddressRangeKHR.naddress$(address(), value); return this; }

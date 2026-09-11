@@ -13,7 +13,6 @@ import org.lwjgl.*;
 import org.lwjgl.system.*;
 
 import static org.lwjgl.system.MemoryUtil.*;
-import static org.lwjgl.system.MemoryStack.*;
 
 /**
  * <pre><code>
@@ -46,7 +45,7 @@ public class VkImageCopy extends Struct<VkImageCopy> implements NativeResource {
         VkOffset3D.createSafe(NULL);
         VkExtent3D.createSafe(NULL);
 
-        Layout layout = __struct(
+        var layout = __struct(
             __member(VkImageSubresourceLayers.SIZEOF, VkImageSubresourceLayers.ALIGNOF),
             __member(VkOffset3D.SIZEOF, VkOffset3D.ALIGNOF),
             __member(VkImageSubresourceLayers.SIZEOF, VkImageSubresourceLayers.ALIGNOF),
@@ -80,7 +79,8 @@ public class VkImageCopy extends Struct<VkImageCopy> implements NativeResource {
      * <p>The created instance holds a strong reference to the container object.</p>
      */
     public VkImageCopy(ByteBuffer container) {
-        super(memAddress(container), __checkContainer(container, SIZEOF));
+        __checkContainer(container, SIZEOF);
+        super(memAddress(container), container);
     }
 
     @Override
@@ -131,7 +131,6 @@ public class VkImageCopy extends Struct<VkImageCopy> implements NativeResource {
         dstSubresource(dstSubresource);
         dstOffset(dstOffset);
         extent(extent);
-
         return this;
     }
 
@@ -161,7 +160,7 @@ public class VkImageCopy extends Struct<VkImageCopy> implements NativeResource {
 
     /** Returns a new {@code VkImageCopy} instance allocated with {@link BufferUtils}. */
     public static VkImageCopy create() {
-        ByteBuffer container = BufferUtils.createByteBuffer(SIZEOF);
+        var container = BufferUtils.createByteBuffer(SIZEOF);
         return new VkImageCopy(memAddress(container), container);
     }
 
@@ -199,7 +198,7 @@ public class VkImageCopy extends Struct<VkImageCopy> implements NativeResource {
      * @param capacity the buffer capacity
      */
     public static VkImageCopy.Buffer create(int capacity) {
-        ByteBuffer container = __create(capacity, SIZEOF);
+        var container = __create(capacity, SIZEOF);
         return new Buffer(memAddress(container), container, -1, 0, capacity, capacity);
     }
 
@@ -258,15 +257,15 @@ public class VkImageCopy extends Struct<VkImageCopy> implements NativeResource {
 
     // -----------------------------------
 
-    /** Unsafe version of {@link #srcSubresource}. */
+    /** Unsafe version of {@link #srcSubresource() srcSubresource}. */
     public static VkImageSubresourceLayers nsrcSubresource(long struct) { return VkImageSubresourceLayers.create(struct + VkImageCopy.SRCSUBRESOURCE); }
-    /** Unsafe version of {@link #srcOffset}. */
+    /** Unsafe version of {@link #srcOffset() srcOffset}. */
     public static VkOffset3D nsrcOffset(long struct) { return VkOffset3D.create(struct + VkImageCopy.SRCOFFSET); }
-    /** Unsafe version of {@link #dstSubresource}. */
+    /** Unsafe version of {@link #dstSubresource() dstSubresource}. */
     public static VkImageSubresourceLayers ndstSubresource(long struct) { return VkImageSubresourceLayers.create(struct + VkImageCopy.DSTSUBRESOURCE); }
-    /** Unsafe version of {@link #dstOffset}. */
+    /** Unsafe version of {@link #dstOffset() dstOffset}. */
     public static VkOffset3D ndstOffset(long struct) { return VkOffset3D.create(struct + VkImageCopy.DSTOFFSET); }
-    /** Unsafe version of {@link #extent}. */
+    /** Unsafe version of {@link #extent() extent}. */
     public static VkExtent3D nextent(long struct) { return VkExtent3D.create(struct + VkImageCopy.EXTENT); }
 
     /** Unsafe version of {@link #srcSubresource(VkImageSubresourceLayers) srcSubresource}. */

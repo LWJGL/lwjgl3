@@ -12,11 +12,9 @@ import java.nio.*;
 import org.lwjgl.*;
 import org.lwjgl.system.*;
 
+import static org.lwjgl.openxr.ANDROIDEyeTracking.*;
 import static org.lwjgl.system.Checks.*;
 import static org.lwjgl.system.MemoryUtil.*;
-import static org.lwjgl.system.MemoryStack.*;
-
-import static org.lwjgl.openxr.ANDROIDEyeTracking.*;
 
 /**
  * <pre><code>
@@ -45,7 +43,7 @@ public class XrEyesANDROID extends Struct<XrEyesANDROID> implements NativeResour
     static {
         XrEyeANDROID.createSafe(NULL);
 
-        Layout layout = __struct(
+        var layout = __struct(
             __member(4),
             __member(POINTER_SIZE),
             __array(XrEyeANDROID.SIZEOF, XrEyeANDROID.ALIGNOF, XR_EYE_MAX_ANDROID),
@@ -77,26 +75,23 @@ public class XrEyesANDROID extends Struct<XrEyesANDROID> implements NativeResour
      * <p>The created instance holds a strong reference to the container object.</p>
      */
     public XrEyesANDROID(ByteBuffer container) {
-        super(memAddress(container), __checkContainer(container, SIZEOF));
+        __checkContainer(container, SIZEOF);
+        super(memAddress(container), container);
     }
 
     @Override
     public int sizeof() { return SIZEOF; }
 
     /** @return the value of the {@code type} field. */
-    @NativeType("XrStructureType")
-    public int type() { return ntype(address()); }
+    public @NativeType("XrStructureType") int type() { return ntype(address()); }
     /** @return the value of the {@code next} field. */
-    @NativeType("void *")
-    public long next() { return nnext(address()); }
+    public @NativeType("void *") long next() { return nnext(address()); }
     /** @return a {@link XrEyeANDROID}.Buffer view of the {@code eyes} field. */
-    @NativeType("XrEyeANDROID[XR_EYE_MAX_ANDROID]")
-    public XrEyeANDROID.Buffer eyes() { return neyes(address()); }
+    public @NativeType("XrEyeANDROID[XR_EYE_MAX_ANDROID]") XrEyeANDROID.Buffer eyes() { return neyes(address()); }
     /** @return a {@link XrEyeANDROID} view of the struct at the specified index of the {@code eyes} field. */
     public XrEyeANDROID eyes(int index) { return neyes(address(), index); }
     /** @return the value of the {@code mode} field. */
-    @NativeType("XrEyeTrackingModeANDROID")
-    public int mode() { return nmode(address()); }
+    public @NativeType("XrEyeTrackingModeANDROID") int mode() { return nmode(address()); }
 
     /** Sets the specified value to the {@code type} field. */
     public XrEyesANDROID type(@NativeType("XrStructureType") int value) { ntype(address(), value); return this; }
@@ -126,7 +121,6 @@ public class XrEyesANDROID extends Struct<XrEyesANDROID> implements NativeResour
         next(next);
         eyes(eyes);
         mode(mode);
-
         return this;
     }
 
@@ -156,7 +150,7 @@ public class XrEyesANDROID extends Struct<XrEyesANDROID> implements NativeResour
 
     /** Returns a new {@code XrEyesANDROID} instance allocated with {@link BufferUtils}. */
     public static XrEyesANDROID create() {
-        ByteBuffer container = BufferUtils.createByteBuffer(SIZEOF);
+        var container = BufferUtils.createByteBuffer(SIZEOF);
         return new XrEyesANDROID(memAddress(container), container);
     }
 
@@ -194,7 +188,7 @@ public class XrEyesANDROID extends Struct<XrEyesANDROID> implements NativeResour
      * @param capacity the buffer capacity
      */
     public static XrEyesANDROID.Buffer create(int capacity) {
-        ByteBuffer container = __create(capacity, SIZEOF);
+        var container = __create(capacity, SIZEOF);
         return new Buffer(memAddress(container), container, -1, 0, capacity, capacity);
     }
 
@@ -253,17 +247,15 @@ public class XrEyesANDROID extends Struct<XrEyesANDROID> implements NativeResour
 
     // -----------------------------------
 
-    /** Unsafe version of {@link #type}. */
+    /** Unsafe version of {@link #type() type}. */
     public static int ntype(long struct) { return memGetInt(struct + XrEyesANDROID.TYPE); }
-    /** Unsafe version of {@link #next}. */
+    /** Unsafe version of {@link #next() next}. */
     public static long nnext(long struct) { return memGetAddress(struct + XrEyesANDROID.NEXT); }
-    /** Unsafe version of {@link #eyes}. */
+    /** Unsafe version of {@link #eyes() eyes}. */
     public static XrEyeANDROID.Buffer neyes(long struct) { return XrEyeANDROID.create(struct + XrEyesANDROID.EYES, XR_EYE_MAX_ANDROID); }
     /** Unsafe version of {@link #eyes(int) eyes}. */
-    public static XrEyeANDROID neyes(long struct, int index) {
-        return XrEyeANDROID.create(struct + XrEyesANDROID.EYES + check(index, XR_EYE_MAX_ANDROID) * XrEyeANDROID.SIZEOF);
-    }
-    /** Unsafe version of {@link #mode}. */
+    public static XrEyeANDROID neyes(long struct, int index) { return XrEyeANDROID.create(struct + XrEyesANDROID.EYES + check(index, XR_EYE_MAX_ANDROID) * XrEyeANDROID.SIZEOF); }
+    /** Unsafe version of {@link #mode() mode}. */
     public static int nmode(long struct) { return memGetInt(struct + XrEyesANDROID.MODE); }
 
     /** Unsafe version of {@link #type(int) type}. */
@@ -272,13 +264,13 @@ public class XrEyesANDROID extends Struct<XrEyesANDROID> implements NativeResour
     public static void nnext(long struct, long value) { memPutAddress(struct + XrEyesANDROID.NEXT, value); }
     /** Unsafe version of {@link #eyes(XrEyeANDROID.Buffer) eyes}. */
     public static void neyes(long struct, XrEyeANDROID.Buffer value) {
-        if (CHECKS) { checkGT(value, XR_EYE_MAX_ANDROID); }
+        if (CHECKS) {
+            checkGT(value, XR_EYE_MAX_ANDROID);
+        }
         memCopy(value.address(), struct + XrEyesANDROID.EYES, value.remaining() * XrEyeANDROID.SIZEOF);
     }
     /** Unsafe version of {@link #eyes(int, XrEyeANDROID) eyes}. */
-    public static void neyes(long struct, int index, XrEyeANDROID value) {
-        memCopy(value.address(), struct + XrEyesANDROID.EYES + check(index, XR_EYE_MAX_ANDROID) * XrEyeANDROID.SIZEOF, XrEyeANDROID.SIZEOF);
-    }
+    public static void neyes(long struct, int index, XrEyeANDROID value) { memCopy(value.address(), struct + XrEyesANDROID.EYES + check(index, XR_EYE_MAX_ANDROID) * XrEyeANDROID.SIZEOF, XrEyeANDROID.SIZEOF); }
     /** Unsafe version of {@link #mode(int) mode}. */
     public static void nmode(long struct, int value) { memPutInt(struct + XrEyesANDROID.MODE, value); }
 
@@ -326,19 +318,15 @@ public class XrEyesANDROID extends Struct<XrEyesANDROID> implements NativeResour
         }
 
         /** @return the value of the {@code type} field. */
-        @NativeType("XrStructureType")
-        public int type() { return XrEyesANDROID.ntype(address()); }
+        public @NativeType("XrStructureType") int type() { return XrEyesANDROID.ntype(address()); }
         /** @return the value of the {@code next} field. */
-        @NativeType("void *")
-        public long next() { return XrEyesANDROID.nnext(address()); }
+        public @NativeType("void *") long next() { return XrEyesANDROID.nnext(address()); }
         /** @return a {@link XrEyeANDROID}.Buffer view of the {@code eyes} field. */
-        @NativeType("XrEyeANDROID[XR_EYE_MAX_ANDROID]")
-        public XrEyeANDROID.Buffer eyes() { return XrEyesANDROID.neyes(address()); }
+        public @NativeType("XrEyeANDROID[XR_EYE_MAX_ANDROID]") XrEyeANDROID.Buffer eyes() { return XrEyesANDROID.neyes(address()); }
         /** @return a {@link XrEyeANDROID} view of the struct at the specified index of the {@code eyes} field. */
         public XrEyeANDROID eyes(int index) { return XrEyesANDROID.neyes(address(), index); }
         /** @return the value of the {@code mode} field. */
-        @NativeType("XrEyeTrackingModeANDROID")
-        public int mode() { return XrEyesANDROID.nmode(address()); }
+        public @NativeType("XrEyeTrackingModeANDROID") int mode() { return XrEyesANDROID.nmode(address()); }
 
         /** Sets the specified value to the {@code type} field. */
         public XrEyesANDROID.Buffer type(@NativeType("XrStructureType") int value) { XrEyesANDROID.ntype(address(), value); return this; }

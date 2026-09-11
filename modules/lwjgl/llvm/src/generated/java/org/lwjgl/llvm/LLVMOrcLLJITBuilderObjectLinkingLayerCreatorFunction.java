@@ -8,41 +8,31 @@ package org.lwjgl.llvm;
 import org.jspecify.annotations.*;
 
 import org.lwjgl.system.*;
+import org.lwjgl.system.ffm.*;
 
 import static org.lwjgl.system.MemoryUtil.*;
+import static org.lwjgl.system.ffm.FFM.*;
 
 /** Callback function: {@link #invoke (* anonymous)} */
-public abstract class LLVMOrcLLJITBuilderObjectLinkingLayerCreatorFunction extends Callback implements LLVMOrcLLJITBuilderObjectLinkingLayerCreatorFunctionI {
+@FunctionalInterface
+@NativeType("LLVMOrcObjectLayerRef (*) (void *, LLVMOrcExecutionSessionRef, char const *)")
+public interface LLVMOrcLLJITBuilderObjectLinkingLayerCreatorFunction extends Callback {
 
-    /**
-     * Creates a {@code LLVMOrcLLJITBuilderObjectLinkingLayerCreatorFunction} instance from the specified function pointer.
-     *
-     * @return the new {@code LLVMOrcLLJITBuilderObjectLinkingLayerCreatorFunction}
-     */
-    public static LLVMOrcLLJITBuilderObjectLinkingLayerCreatorFunction create(long functionPointer) { return create(Callback.get(functionPointer), functionPointer); }
+    UpcallBinder<LLVMOrcLLJITBuilderObjectLinkingLayerCreatorFunction> $ = ffmUpcall(LLVMOrcLLJITBuilderObjectLinkingLayerCreatorFunction.class, LLVMCore.LazyInit.BINDER_CONFIG);
+
+    @Override
+    default UpcallBinder<LLVMOrcLLJITBuilderObjectLinkingLayerCreatorFunction> binder() { return $; }
+
+    /** Creates a {@code LLVMOrcLLJITBuilderObjectLinkingLayerCreatorFunction} instance from the specified function pointer. */
+    static LLVMOrcLLJITBuilderObjectLinkingLayerCreatorFunction create(long functionPointer) { return $.container(Upcalls.get(functionPointer), functionPointer); }
 
     /** Like {@link #create(long) create}, but returns {@code null} if {@code functionPointer} is {@code NULL}. */
-    public static @Nullable LLVMOrcLLJITBuilderObjectLinkingLayerCreatorFunction createSafe(long functionPointer) { return functionPointer == NULL ? null : create(functionPointer); }
+    static @Nullable LLVMOrcLLJITBuilderObjectLinkingLayerCreatorFunction createSafe(long functionPointer) { return functionPointer == NULL ? null : create(functionPointer); }
 
-    /** Creates a {@code LLVMOrcLLJITBuilderObjectLinkingLayerCreatorFunction} instance that delegates to the specified {@code LLVMOrcLLJITBuilderObjectLinkingLayerCreatorFunctionI} instance. */
-    public static LLVMOrcLLJITBuilderObjectLinkingLayerCreatorFunction create(LLVMOrcLLJITBuilderObjectLinkingLayerCreatorFunctionI instance) { return create(instance, instance.address()); }
+    /** Creates a {@code LLVMOrcLLJITBuilderObjectLinkingLayerCreatorFunction} instance that delegates to the specified callback. */
+    static LLVMOrcLLJITBuilderObjectLinkingLayerCreatorFunction create(LLVMOrcLLJITBuilderObjectLinkingLayerCreatorFunction instance) { return $.container(instance, instance.address()); }
 
-    private static LLVMOrcLLJITBuilderObjectLinkingLayerCreatorFunction create(LLVMOrcLLJITBuilderObjectLinkingLayerCreatorFunctionI instance, long functionPointer) {
-        return instance instanceof LLVMOrcLLJITBuilderObjectLinkingLayerCreatorFunction
-            ? (LLVMOrcLLJITBuilderObjectLinkingLayerCreatorFunction)instance
-            : new LLVMOrcLLJITBuilderObjectLinkingLayerCreatorFunction(functionPointer) {
-                @Override public long invoke(long Ctx, long ES, long Triple) {
-                    return instance.invoke(Ctx, ES, Triple);
-                }
-            };
-    }
-
-    protected LLVMOrcLLJITBuilderObjectLinkingLayerCreatorFunction() {
-        super(DESCRIPTOR);
-    }
-
-    LLVMOrcLLJITBuilderObjectLinkingLayerCreatorFunction(long functionPointer) {
-        super(functionPointer);
-    }
+    /** {@code LLVMOrcObjectLayerRef (*) (void * Ctx, LLVMOrcExecutionSessionRef ES, char const * Triple)} */
+    @FFMPointer @NativeType("LLVMOrcObjectLayerRef") long invoke(@FFMPointer @NativeType("void *") long Ctx, @FFMPointer @NativeType("LLVMOrcExecutionSessionRef") long ES, @FFMPointer @NativeType("char const *") long Triple);
 
 }

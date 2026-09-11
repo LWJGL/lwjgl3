@@ -14,7 +14,6 @@ import org.lwjgl.system.*;
 
 import static org.lwjgl.system.Checks.*;
 import static org.lwjgl.system.MemoryUtil.*;
-import static org.lwjgl.system.MemoryStack.*;
 
 /**
  * <pre>{@code
@@ -43,7 +42,7 @@ public class SDL_GPUStorageBufferReadWriteBinding extends Struct<SDL_GPUStorageB
         PADDING3;
 
     static {
-        Layout layout = __struct(
+        var layout = __struct(
             __member(POINTER_SIZE),
             __member(1),
             __member(1),
@@ -77,18 +76,17 @@ public class SDL_GPUStorageBufferReadWriteBinding extends Struct<SDL_GPUStorageB
      * <p>The created instance holds a strong reference to the container object.</p>
      */
     public SDL_GPUStorageBufferReadWriteBinding(ByteBuffer container) {
-        super(memAddress(container), __checkContainer(container, SIZEOF));
+        __checkContainer(container, SIZEOF);
+        super(memAddress(container), container);
     }
 
     @Override
     public int sizeof() { return SIZEOF; }
 
     /** @return the value of the {@code buffer} field. */
-    @NativeType("SDL_GPUBuffer *")
-    public long buffer() { return nbuffer(address()); }
+    public @NativeType("SDL_GPUBuffer *") long buffer() { return nbuffer(address()); }
     /** @return the value of the {@code cycle} field. */
-    @NativeType("bool")
-    public boolean cycle() { return ncycle(address()); }
+    public @NativeType("bool") boolean cycle() { return ncycle(address()); }
 
     /** Sets the specified value to the {@code buffer} field. */
     public SDL_GPUStorageBufferReadWriteBinding buffer(@NativeType("SDL_GPUBuffer *") long value) { nbuffer(address(), value); return this; }
@@ -102,7 +100,6 @@ public class SDL_GPUStorageBufferReadWriteBinding extends Struct<SDL_GPUStorageB
     ) {
         buffer(buffer);
         cycle(cycle);
-
         return this;
     }
 
@@ -132,7 +129,7 @@ public class SDL_GPUStorageBufferReadWriteBinding extends Struct<SDL_GPUStorageB
 
     /** Returns a new {@code SDL_GPUStorageBufferReadWriteBinding} instance allocated with {@link BufferUtils}. */
     public static SDL_GPUStorageBufferReadWriteBinding create() {
-        ByteBuffer container = BufferUtils.createByteBuffer(SIZEOF);
+        var container = BufferUtils.createByteBuffer(SIZEOF);
         return new SDL_GPUStorageBufferReadWriteBinding(memAddress(container), container);
     }
 
@@ -170,7 +167,7 @@ public class SDL_GPUStorageBufferReadWriteBinding extends Struct<SDL_GPUStorageB
      * @param capacity the buffer capacity
      */
     public static SDL_GPUStorageBufferReadWriteBinding.Buffer create(int capacity) {
-        ByteBuffer container = __create(capacity, SIZEOF);
+        var container = __create(capacity, SIZEOF);
         return new Buffer(memAddress(container), container, -1, 0, capacity, capacity);
     }
 
@@ -229,9 +226,9 @@ public class SDL_GPUStorageBufferReadWriteBinding extends Struct<SDL_GPUStorageB
 
     // -----------------------------------
 
-    /** Unsafe version of {@link #buffer}. */
+    /** Unsafe version of {@link #buffer() buffer}. */
     public static long nbuffer(long struct) { return memGetAddress(struct + SDL_GPUStorageBufferReadWriteBinding.BUFFER); }
-    /** Unsafe version of {@link #cycle}. */
+    /** Unsafe version of {@link #cycle() cycle}. */
     public static boolean ncycle(long struct) { return memGetByte(struct + SDL_GPUStorageBufferReadWriteBinding.CYCLE) != 0; }
     static byte npadding1(long struct) { return memGetByte(struct + SDL_GPUStorageBufferReadWriteBinding.PADDING1); }
     static byte npadding2(long struct) { return memGetByte(struct + SDL_GPUStorageBufferReadWriteBinding.PADDING2); }
@@ -298,11 +295,9 @@ public class SDL_GPUStorageBufferReadWriteBinding extends Struct<SDL_GPUStorageB
         }
 
         /** @return the value of the {@code buffer} field. */
-        @NativeType("SDL_GPUBuffer *")
-        public long buffer() { return SDL_GPUStorageBufferReadWriteBinding.nbuffer(address()); }
+        public @NativeType("SDL_GPUBuffer *") long buffer() { return SDL_GPUStorageBufferReadWriteBinding.nbuffer(address()); }
         /** @return the value of the {@code cycle} field. */
-        @NativeType("bool")
-        public boolean cycle() { return SDL_GPUStorageBufferReadWriteBinding.ncycle(address()); }
+        public @NativeType("bool") boolean cycle() { return SDL_GPUStorageBufferReadWriteBinding.ncycle(address()); }
 
         /** Sets the specified value to the {@code buffer} field. */
         public SDL_GPUStorageBufferReadWriteBinding.Buffer buffer(@NativeType("SDL_GPUBuffer *") long value) { SDL_GPUStorageBufferReadWriteBinding.nbuffer(address(), value); return this; }

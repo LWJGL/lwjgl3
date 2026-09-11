@@ -5,15 +5,27 @@
  */
 package org.lwjgl.openxr;
 
-import org.lwjgl.*;
+import java.lang.foreign.*;
 
+import org.lwjgl.*;
 import org.lwjgl.system.*;
+import org.lwjgl.system.ffm.*;
 
 import static org.lwjgl.system.Checks.*;
-import static org.lwjgl.system.JNI.*;
 import static org.lwjgl.system.MemoryUtil.*;
+import static org.lwjgl.system.ffm.FFM.*;
 
 public class METAPassthroughColorLut {
+
+    public static final Binding $ = ffmGenerate(Binding.class, XR.LIBRARY_CONFIG);
+
+    @FFMFunctionAddress
+    @FFMPrefix("xr")
+    public interface Binding {
+        int CreatePassthroughColorLutMETA(MemorySegment __functionAddress, @FFMPointer long passthrough, @FFMPointer long createInfo, @FFMPointer long colorLut);
+        int DestroyPassthroughColorLutMETA(MemorySegment __functionAddress, @FFMPointer long colorLut);
+        int UpdatePassthroughColorLutMETA(MemorySegment __functionAddress, @FFMPointer long colorLut, @FFMPointer long updateInfo);
+    }
 
     public static final int XR_META_passthrough_color_lut_SPEC_VERSION = 1;
 
@@ -42,17 +54,15 @@ public class METAPassthroughColorLut {
 
     /** {@code XrResult xrCreatePassthroughColorLutMETA(XrPassthroughFB passthrough, XrPassthroughColorLutCreateInfoMETA const * createInfo, XrPassthroughColorLutMETA * colorLut)} */
     public static int nxrCreatePassthroughColorLutMETA(XrPassthroughFB passthrough, long createInfo, long colorLut) {
-        long __functionAddress = passthrough.getCapabilities().xrCreatePassthroughColorLutMETA;
+        var __functionAddress = passthrough.capabilities().xrCreatePassthroughColorLutMETA;
         if (CHECKS) {
-            check(__functionAddress);
             XrPassthroughColorLutCreateInfoMETA.validate(createInfo);
         }
-        return callPPPI(passthrough.address(), createInfo, colorLut, __functionAddress);
+        return $.CreatePassthroughColorLutMETA(__functionAddress, passthrough.address(), createInfo, colorLut);
     }
 
     /** {@code XrResult xrCreatePassthroughColorLutMETA(XrPassthroughFB passthrough, XrPassthroughColorLutCreateInfoMETA const * createInfo, XrPassthroughColorLutMETA * colorLut)} */
-    @NativeType("XrResult")
-    public static int xrCreatePassthroughColorLutMETA(XrPassthroughFB passthrough, @NativeType("XrPassthroughColorLutCreateInfoMETA const *") XrPassthroughColorLutCreateInfoMETA createInfo, @NativeType("XrPassthroughColorLutMETA *") PointerBuffer colorLut) {
+    public static @NativeType("XrResult") int xrCreatePassthroughColorLutMETA(XrPassthroughFB passthrough, @NativeType("XrPassthroughColorLutCreateInfoMETA const *") XrPassthroughColorLutCreateInfoMETA createInfo, @NativeType("XrPassthroughColorLutMETA *") PointerBuffer colorLut) {
         if (CHECKS) {
             check(colorLut, 1);
         }
@@ -62,30 +72,24 @@ public class METAPassthroughColorLut {
     // --- [ xrDestroyPassthroughColorLutMETA ] ---
 
     /** {@code XrResult xrDestroyPassthroughColorLutMETA(XrPassthroughColorLutMETA colorLut)} */
-    @NativeType("XrResult")
-    public static int xrDestroyPassthroughColorLutMETA(XrPassthroughColorLutMETA colorLut) {
-        long __functionAddress = colorLut.getCapabilities().xrDestroyPassthroughColorLutMETA;
-        if (CHECKS) {
-            check(__functionAddress);
-        }
-        return callPI(colorLut.address(), __functionAddress);
+    public static @NativeType("XrResult") int xrDestroyPassthroughColorLutMETA(XrPassthroughColorLutMETA colorLut) {
+        var __functionAddress = colorLut.capabilities().xrDestroyPassthroughColorLutMETA;
+        return $.DestroyPassthroughColorLutMETA(__functionAddress, colorLut.address());
     }
 
     // --- [ xrUpdatePassthroughColorLutMETA ] ---
 
     /** {@code XrResult xrUpdatePassthroughColorLutMETA(XrPassthroughColorLutMETA colorLut, XrPassthroughColorLutUpdateInfoMETA const * updateInfo)} */
     public static int nxrUpdatePassthroughColorLutMETA(XrPassthroughColorLutMETA colorLut, long updateInfo) {
-        long __functionAddress = colorLut.getCapabilities().xrUpdatePassthroughColorLutMETA;
+        var __functionAddress = colorLut.capabilities().xrUpdatePassthroughColorLutMETA;
         if (CHECKS) {
-            check(__functionAddress);
             XrPassthroughColorLutUpdateInfoMETA.validate(updateInfo);
         }
-        return callPPI(colorLut.address(), updateInfo, __functionAddress);
+        return $.UpdatePassthroughColorLutMETA(__functionAddress, colorLut.address(), updateInfo);
     }
 
     /** {@code XrResult xrUpdatePassthroughColorLutMETA(XrPassthroughColorLutMETA colorLut, XrPassthroughColorLutUpdateInfoMETA const * updateInfo)} */
-    @NativeType("XrResult")
-    public static int xrUpdatePassthroughColorLutMETA(XrPassthroughColorLutMETA colorLut, @NativeType("XrPassthroughColorLutUpdateInfoMETA const *") XrPassthroughColorLutUpdateInfoMETA updateInfo) {
+    public static @NativeType("XrResult") int xrUpdatePassthroughColorLutMETA(XrPassthroughColorLutMETA colorLut, @NativeType("XrPassthroughColorLutUpdateInfoMETA const *") XrPassthroughColorLutUpdateInfoMETA updateInfo) {
         return nxrUpdatePassthroughColorLutMETA(colorLut, updateInfo.address());
     }
 

@@ -14,7 +14,6 @@ import org.lwjgl.system.*;
 
 import static org.lwjgl.system.Checks.*;
 import static org.lwjgl.system.MemoryUtil.*;
-import static org.lwjgl.system.MemoryStack.*;
 
 /**
  * <pre>{@code
@@ -39,7 +38,7 @@ public class SDL_GPUBufferRegion extends Struct<SDL_GPUBufferRegion> implements 
         SIZE;
 
     static {
-        Layout layout = __struct(
+        var layout = __struct(
             __member(POINTER_SIZE),
             __member(4),
             __member(4)
@@ -69,21 +68,19 @@ public class SDL_GPUBufferRegion extends Struct<SDL_GPUBufferRegion> implements 
      * <p>The created instance holds a strong reference to the container object.</p>
      */
     public SDL_GPUBufferRegion(ByteBuffer container) {
-        super(memAddress(container), __checkContainer(container, SIZEOF));
+        __checkContainer(container, SIZEOF);
+        super(memAddress(container), container);
     }
 
     @Override
     public int sizeof() { return SIZEOF; }
 
     /** @return the value of the {@code buffer} field. */
-    @NativeType("SDL_GPUBuffer *")
-    public long buffer() { return nbuffer(address()); }
+    public @NativeType("SDL_GPUBuffer *") long buffer() { return nbuffer(address()); }
     /** @return the value of the {@code offset} field. */
-    @NativeType("Uint32")
-    public int offset() { return noffset(address()); }
+    public @NativeType("Uint32") int offset() { return noffset(address()); }
     /** @return the value of the {@code size} field. */
-    @NativeType("Uint32")
-    public int size() { return nsize(address()); }
+    public @NativeType("Uint32") int size() { return nsize(address()); }
 
     /** Sets the specified value to the {@code buffer} field. */
     public SDL_GPUBufferRegion buffer(@NativeType("SDL_GPUBuffer *") long value) { nbuffer(address(), value); return this; }
@@ -101,7 +98,6 @@ public class SDL_GPUBufferRegion extends Struct<SDL_GPUBufferRegion> implements 
         buffer(buffer);
         offset(offset);
         size(size);
-
         return this;
     }
 
@@ -131,7 +127,7 @@ public class SDL_GPUBufferRegion extends Struct<SDL_GPUBufferRegion> implements 
 
     /** Returns a new {@code SDL_GPUBufferRegion} instance allocated with {@link BufferUtils}. */
     public static SDL_GPUBufferRegion create() {
-        ByteBuffer container = BufferUtils.createByteBuffer(SIZEOF);
+        var container = BufferUtils.createByteBuffer(SIZEOF);
         return new SDL_GPUBufferRegion(memAddress(container), container);
     }
 
@@ -169,7 +165,7 @@ public class SDL_GPUBufferRegion extends Struct<SDL_GPUBufferRegion> implements 
      * @param capacity the buffer capacity
      */
     public static SDL_GPUBufferRegion.Buffer create(int capacity) {
-        ByteBuffer container = __create(capacity, SIZEOF);
+        var container = __create(capacity, SIZEOF);
         return new Buffer(memAddress(container), container, -1, 0, capacity, capacity);
     }
 
@@ -228,11 +224,11 @@ public class SDL_GPUBufferRegion extends Struct<SDL_GPUBufferRegion> implements 
 
     // -----------------------------------
 
-    /** Unsafe version of {@link #buffer}. */
+    /** Unsafe version of {@link #buffer() buffer}. */
     public static long nbuffer(long struct) { return memGetAddress(struct + SDL_GPUBufferRegion.BUFFER); }
-    /** Unsafe version of {@link #offset}. */
+    /** Unsafe version of {@link #offset() offset}. */
     public static int noffset(long struct) { return memGetInt(struct + SDL_GPUBufferRegion.OFFSET); }
-    /** Unsafe version of {@link #size}. */
+    /** Unsafe version of {@link #size() size}. */
     public static int nsize(long struct) { return memGetInt(struct + SDL_GPUBufferRegion.SIZE); }
 
     /** Unsafe version of {@link #buffer(long) buffer}. */
@@ -295,14 +291,11 @@ public class SDL_GPUBufferRegion extends Struct<SDL_GPUBufferRegion> implements 
         }
 
         /** @return the value of the {@code buffer} field. */
-        @NativeType("SDL_GPUBuffer *")
-        public long buffer() { return SDL_GPUBufferRegion.nbuffer(address()); }
+        public @NativeType("SDL_GPUBuffer *") long buffer() { return SDL_GPUBufferRegion.nbuffer(address()); }
         /** @return the value of the {@code offset} field. */
-        @NativeType("Uint32")
-        public int offset() { return SDL_GPUBufferRegion.noffset(address()); }
+        public @NativeType("Uint32") int offset() { return SDL_GPUBufferRegion.noffset(address()); }
         /** @return the value of the {@code size} field. */
-        @NativeType("Uint32")
-        public int size() { return SDL_GPUBufferRegion.nsize(address()); }
+        public @NativeType("Uint32") int size() { return SDL_GPUBufferRegion.nsize(address()); }
 
         /** Sets the specified value to the {@code buffer} field. */
         public SDL_GPUBufferRegion.Buffer buffer(@NativeType("SDL_GPUBuffer *") long value) { SDL_GPUBufferRegion.nbuffer(address(), value); return this; }

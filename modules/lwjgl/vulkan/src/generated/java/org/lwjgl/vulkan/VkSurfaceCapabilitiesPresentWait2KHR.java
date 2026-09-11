@@ -13,7 +13,6 @@ import org.lwjgl.*;
 import org.lwjgl.system.*;
 
 import static org.lwjgl.system.MemoryUtil.*;
-import static org.lwjgl.system.MemoryStack.*;
 
 /**
  * <pre>{@code
@@ -38,7 +37,7 @@ public class VkSurfaceCapabilitiesPresentWait2KHR extends Struct<VkSurfaceCapabi
         PRESENTWAIT2SUPPORTED;
 
     static {
-        Layout layout = __struct(
+        var layout = __struct(
             __member(4),
             __member(POINTER_SIZE),
             __member(4)
@@ -68,21 +67,19 @@ public class VkSurfaceCapabilitiesPresentWait2KHR extends Struct<VkSurfaceCapabi
      * <p>The created instance holds a strong reference to the container object.</p>
      */
     public VkSurfaceCapabilitiesPresentWait2KHR(ByteBuffer container) {
-        super(memAddress(container), __checkContainer(container, SIZEOF));
+        __checkContainer(container, SIZEOF);
+        super(memAddress(container), container);
     }
 
     @Override
     public int sizeof() { return SIZEOF; }
 
     /** @return the value of the {@code sType} field. */
-    @NativeType("VkStructureType")
-    public int sType() { return nsType(address()); }
+    public @NativeType("VkStructureType") int sType() { return nsType(address()); }
     /** @return the value of the {@code pNext} field. */
-    @NativeType("void *")
-    public long pNext() { return npNext(address()); }
+    public @NativeType("void *") long pNext() { return npNext(address()); }
     /** @return the value of the {@code presentWait2Supported} field. */
-    @NativeType("VkBool32")
-    public boolean presentWait2Supported() { return npresentWait2Supported(address()) != 0; }
+    public @NativeType("VkBool32") boolean presentWait2Supported() { return npresentWait2Supported(address()) != 0; }
 
     /** Sets the specified value to the {@code sType} field. */
     public VkSurfaceCapabilitiesPresentWait2KHR sType(@NativeType("VkStructureType") int value) { nsType(address(), value); return this; }
@@ -102,7 +99,6 @@ public class VkSurfaceCapabilitiesPresentWait2KHR extends Struct<VkSurfaceCapabi
         sType(sType);
         pNext(pNext);
         presentWait2Supported(presentWait2Supported);
-
         return this;
     }
 
@@ -132,7 +128,7 @@ public class VkSurfaceCapabilitiesPresentWait2KHR extends Struct<VkSurfaceCapabi
 
     /** Returns a new {@code VkSurfaceCapabilitiesPresentWait2KHR} instance allocated with {@link BufferUtils}. */
     public static VkSurfaceCapabilitiesPresentWait2KHR create() {
-        ByteBuffer container = BufferUtils.createByteBuffer(SIZEOF);
+        var container = BufferUtils.createByteBuffer(SIZEOF);
         return new VkSurfaceCapabilitiesPresentWait2KHR(memAddress(container), container);
     }
 
@@ -170,7 +166,7 @@ public class VkSurfaceCapabilitiesPresentWait2KHR extends Struct<VkSurfaceCapabi
      * @param capacity the buffer capacity
      */
     public static VkSurfaceCapabilitiesPresentWait2KHR.Buffer create(int capacity) {
-        ByteBuffer container = __create(capacity, SIZEOF);
+        var container = __create(capacity, SIZEOF);
         return new Buffer(memAddress(container), container, -1, 0, capacity, capacity);
     }
 
@@ -229,11 +225,11 @@ public class VkSurfaceCapabilitiesPresentWait2KHR extends Struct<VkSurfaceCapabi
 
     // -----------------------------------
 
-    /** Unsafe version of {@link #sType}. */
+    /** Unsafe version of {@link #sType() sType}. */
     public static int nsType(long struct) { return memGetInt(struct + VkSurfaceCapabilitiesPresentWait2KHR.STYPE); }
-    /** Unsafe version of {@link #pNext}. */
+    /** Unsafe version of {@link #pNext() pNext}. */
     public static long npNext(long struct) { return memGetAddress(struct + VkSurfaceCapabilitiesPresentWait2KHR.PNEXT); }
-    /** Unsafe version of {@link #presentWait2Supported}. */
+    /** Unsafe version of {@link #presentWait2Supported() presentWait2Supported}. */
     public static int npresentWait2Supported(long struct) { return memGetInt(struct + VkSurfaceCapabilitiesPresentWait2KHR.PRESENTWAIT2SUPPORTED); }
 
     /** Unsafe version of {@link #sType(int) sType}. */
@@ -287,14 +283,11 @@ public class VkSurfaceCapabilitiesPresentWait2KHR extends Struct<VkSurfaceCapabi
         }
 
         /** @return the value of the {@code sType} field. */
-        @NativeType("VkStructureType")
-        public int sType() { return VkSurfaceCapabilitiesPresentWait2KHR.nsType(address()); }
+        public @NativeType("VkStructureType") int sType() { return VkSurfaceCapabilitiesPresentWait2KHR.nsType(address()); }
         /** @return the value of the {@code pNext} field. */
-        @NativeType("void *")
-        public long pNext() { return VkSurfaceCapabilitiesPresentWait2KHR.npNext(address()); }
+        public @NativeType("void *") long pNext() { return VkSurfaceCapabilitiesPresentWait2KHR.npNext(address()); }
         /** @return the value of the {@code presentWait2Supported} field. */
-        @NativeType("VkBool32")
-        public boolean presentWait2Supported() { return VkSurfaceCapabilitiesPresentWait2KHR.npresentWait2Supported(address()) != 0; }
+        public @NativeType("VkBool32") boolean presentWait2Supported() { return VkSurfaceCapabilitiesPresentWait2KHR.npresentWait2Supported(address()) != 0; }
 
         /** Sets the specified value to the {@code sType} field. */
         public VkSurfaceCapabilitiesPresentWait2KHR.Buffer sType(@NativeType("VkStructureType") int value) { VkSurfaceCapabilitiesPresentWait2KHR.nsType(address(), value); return this; }

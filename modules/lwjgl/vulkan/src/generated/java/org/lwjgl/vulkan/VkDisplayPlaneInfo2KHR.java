@@ -13,7 +13,6 @@ import org.lwjgl.*;
 import org.lwjgl.system.*;
 
 import static org.lwjgl.system.MemoryUtil.*;
-import static org.lwjgl.system.MemoryStack.*;
 
 /**
  * <pre>{@code
@@ -40,7 +39,7 @@ public class VkDisplayPlaneInfo2KHR extends Struct<VkDisplayPlaneInfo2KHR> imple
         PLANEINDEX;
 
     static {
-        Layout layout = __struct(
+        var layout = __struct(
             __member(4),
             __member(POINTER_SIZE),
             __member(8),
@@ -72,24 +71,21 @@ public class VkDisplayPlaneInfo2KHR extends Struct<VkDisplayPlaneInfo2KHR> imple
      * <p>The created instance holds a strong reference to the container object.</p>
      */
     public VkDisplayPlaneInfo2KHR(ByteBuffer container) {
-        super(memAddress(container), __checkContainer(container, SIZEOF));
+        __checkContainer(container, SIZEOF);
+        super(memAddress(container), container);
     }
 
     @Override
     public int sizeof() { return SIZEOF; }
 
     /** @return the value of the {@code sType} field. */
-    @NativeType("VkStructureType")
-    public int sType() { return nsType(address()); }
+    public @NativeType("VkStructureType") int sType() { return nsType(address()); }
     /** @return the value of the {@code pNext} field. */
-    @NativeType("void const *")
-    public long pNext() { return npNext(address()); }
+    public @NativeType("void const *") long pNext() { return npNext(address()); }
     /** @return the value of the {@code mode} field. */
-    @NativeType("VkDisplayModeKHR")
-    public long mode() { return nmode(address()); }
+    public @NativeType("VkDisplayModeKHR") long mode() { return nmode(address()); }
     /** @return the value of the {@code planeIndex} field. */
-    @NativeType("uint32_t")
-    public int planeIndex() { return nplaneIndex(address()); }
+    public @NativeType("uint32_t") int planeIndex() { return nplaneIndex(address()); }
 
     /** Sets the specified value to the {@code sType} field. */
     public VkDisplayPlaneInfo2KHR sType(@NativeType("VkStructureType") int value) { nsType(address(), value); return this; }
@@ -113,7 +109,6 @@ public class VkDisplayPlaneInfo2KHR extends Struct<VkDisplayPlaneInfo2KHR> imple
         pNext(pNext);
         mode(mode);
         planeIndex(planeIndex);
-
         return this;
     }
 
@@ -143,7 +138,7 @@ public class VkDisplayPlaneInfo2KHR extends Struct<VkDisplayPlaneInfo2KHR> imple
 
     /** Returns a new {@code VkDisplayPlaneInfo2KHR} instance allocated with {@link BufferUtils}. */
     public static VkDisplayPlaneInfo2KHR create() {
-        ByteBuffer container = BufferUtils.createByteBuffer(SIZEOF);
+        var container = BufferUtils.createByteBuffer(SIZEOF);
         return new VkDisplayPlaneInfo2KHR(memAddress(container), container);
     }
 
@@ -181,7 +176,7 @@ public class VkDisplayPlaneInfo2KHR extends Struct<VkDisplayPlaneInfo2KHR> imple
      * @param capacity the buffer capacity
      */
     public static VkDisplayPlaneInfo2KHR.Buffer create(int capacity) {
-        ByteBuffer container = __create(capacity, SIZEOF);
+        var container = __create(capacity, SIZEOF);
         return new Buffer(memAddress(container), container, -1, 0, capacity, capacity);
     }
 
@@ -240,13 +235,13 @@ public class VkDisplayPlaneInfo2KHR extends Struct<VkDisplayPlaneInfo2KHR> imple
 
     // -----------------------------------
 
-    /** Unsafe version of {@link #sType}. */
+    /** Unsafe version of {@link #sType() sType}. */
     public static int nsType(long struct) { return memGetInt(struct + VkDisplayPlaneInfo2KHR.STYPE); }
-    /** Unsafe version of {@link #pNext}. */
+    /** Unsafe version of {@link #pNext() pNext}. */
     public static long npNext(long struct) { return memGetAddress(struct + VkDisplayPlaneInfo2KHR.PNEXT); }
-    /** Unsafe version of {@link #mode}. */
+    /** Unsafe version of {@link #mode() mode}. */
     public static long nmode(long struct) { return memGetLong(struct + VkDisplayPlaneInfo2KHR.MODE); }
-    /** Unsafe version of {@link #planeIndex}. */
+    /** Unsafe version of {@link #planeIndex() planeIndex}. */
     public static int nplaneIndex(long struct) { return memGetInt(struct + VkDisplayPlaneInfo2KHR.PLANEINDEX); }
 
     /** Unsafe version of {@link #sType(int) sType}. */
@@ -302,17 +297,13 @@ public class VkDisplayPlaneInfo2KHR extends Struct<VkDisplayPlaneInfo2KHR> imple
         }
 
         /** @return the value of the {@code sType} field. */
-        @NativeType("VkStructureType")
-        public int sType() { return VkDisplayPlaneInfo2KHR.nsType(address()); }
+        public @NativeType("VkStructureType") int sType() { return VkDisplayPlaneInfo2KHR.nsType(address()); }
         /** @return the value of the {@code pNext} field. */
-        @NativeType("void const *")
-        public long pNext() { return VkDisplayPlaneInfo2KHR.npNext(address()); }
+        public @NativeType("void const *") long pNext() { return VkDisplayPlaneInfo2KHR.npNext(address()); }
         /** @return the value of the {@code mode} field. */
-        @NativeType("VkDisplayModeKHR")
-        public long mode() { return VkDisplayPlaneInfo2KHR.nmode(address()); }
+        public @NativeType("VkDisplayModeKHR") long mode() { return VkDisplayPlaneInfo2KHR.nmode(address()); }
         /** @return the value of the {@code planeIndex} field. */
-        @NativeType("uint32_t")
-        public int planeIndex() { return VkDisplayPlaneInfo2KHR.nplaneIndex(address()); }
+        public @NativeType("uint32_t") int planeIndex() { return VkDisplayPlaneInfo2KHR.nplaneIndex(address()); }
 
         /** Sets the specified value to the {@code sType} field. */
         public VkDisplayPlaneInfo2KHR.Buffer sType(@NativeType("VkStructureType") int value) { VkDisplayPlaneInfo2KHR.nsType(address(), value); return this; }

@@ -5,12 +5,23 @@
  */
 package org.lwjgl.openal;
 
-import org.lwjgl.system.*;
+import java.lang.foreign.*;
 
-import static org.lwjgl.system.Checks.*;
-import static org.lwjgl.system.JNI.*;
+import org.lwjgl.system.*;
+import org.lwjgl.system.ffm.*;
+
+import static org.lwjgl.system.ffm.FFM.*;
 
 public class SOFTPauseDevice {
+
+    public static final Binding $ = ffmGenerate(Binding.class, ALC.LIBRARY_CONFIG);
+
+    @FFMFunctionAddress
+    @FFMPrefix("alc")
+    public interface Binding {
+        void DevicePauseSOFT(MemorySegment __functionAddress, @FFMPointer long device);
+        void DeviceResumeSOFT(MemorySegment __functionAddress, @FFMPointer long device);
+    }
 
     protected SOFTPauseDevice() {
         throw new UnsupportedOperationException();
@@ -19,27 +30,17 @@ public class SOFTPauseDevice {
     // --- [ alcDevicePauseSOFT ] ---
 
     /** {@code ALCvoid alcDevicePauseSOFT(ALCdevice * device)} */
-    @NativeType("ALCvoid")
-    public static void alcDevicePauseSOFT(@NativeType("ALCdevice *") long device) {
-		long __functionAddress = ALC.getICD().alcDevicePauseSOFT;
-        if (CHECKS) {
-            check(__functionAddress);
-            check(device);
-        }
-        invokePV(device, __functionAddress);
+    public static @NativeType("ALCvoid") void alcDevicePauseSOFT(@NativeType("ALCdevice *") long device) {
+        var __functionAddress = ALC.getICD().alcDevicePauseSOFT;
+        $.DevicePauseSOFT(__functionAddress, device);
     }
 
     // --- [ alcDeviceResumeSOFT ] ---
 
     /** {@code ALCvoid alcDeviceResumeSOFT(ALCdevice * device)} */
-    @NativeType("ALCvoid")
-    public static void alcDeviceResumeSOFT(@NativeType("ALCdevice *") long device) {
-		long __functionAddress = ALC.getICD().alcDeviceResumeSOFT;
-        if (CHECKS) {
-            check(__functionAddress);
-            check(device);
-        }
-        invokePV(device, __functionAddress);
+    public static @NativeType("ALCvoid") void alcDeviceResumeSOFT(@NativeType("ALCdevice *") long device) {
+        var __functionAddress = ALC.getICD().alcDeviceResumeSOFT;
+        $.DeviceResumeSOFT(__functionAddress, device);
     }
 
 }

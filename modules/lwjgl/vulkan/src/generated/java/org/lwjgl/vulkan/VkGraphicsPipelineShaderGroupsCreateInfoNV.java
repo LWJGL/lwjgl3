@@ -14,7 +14,6 @@ import org.lwjgl.system.*;
 
 import static org.lwjgl.system.Checks.*;
 import static org.lwjgl.system.MemoryUtil.*;
-import static org.lwjgl.system.MemoryStack.*;
 
 /**
  * <pre><code>
@@ -45,7 +44,7 @@ public class VkGraphicsPipelineShaderGroupsCreateInfoNV extends Struct<VkGraphic
         PPIPELINES;
 
     static {
-        Layout layout = __struct(
+        var layout = __struct(
             __member(4),
             __member(POINTER_SIZE),
             __member(4),
@@ -81,30 +80,25 @@ public class VkGraphicsPipelineShaderGroupsCreateInfoNV extends Struct<VkGraphic
      * <p>The created instance holds a strong reference to the container object.</p>
      */
     public VkGraphicsPipelineShaderGroupsCreateInfoNV(ByteBuffer container) {
-        super(memAddress(container), __checkContainer(container, SIZEOF));
+        __checkContainer(container, SIZEOF);
+        super(memAddress(container), container);
     }
 
     @Override
     public int sizeof() { return SIZEOF; }
 
     /** @return the value of the {@code sType} field. */
-    @NativeType("VkStructureType")
-    public int sType() { return nsType(address()); }
+    public @NativeType("VkStructureType") int sType() { return nsType(address()); }
     /** @return the value of the {@code pNext} field. */
-    @NativeType("void const *")
-    public long pNext() { return npNext(address()); }
+    public @NativeType("void const *") long pNext() { return npNext(address()); }
     /** @return the value of the {@code groupCount} field. */
-    @NativeType("uint32_t")
-    public int groupCount() { return ngroupCount(address()); }
+    public @NativeType("uint32_t") int groupCount() { return ngroupCount(address()); }
     /** @return a {@link VkGraphicsShaderGroupCreateInfoNV.Buffer} view of the struct array pointed to by the {@code pGroups} field. */
-    @NativeType("VkGraphicsShaderGroupCreateInfoNV const *")
-    public VkGraphicsShaderGroupCreateInfoNV.@Nullable Buffer pGroups() { return npGroups(address()); }
+    public @NativeType("VkGraphicsShaderGroupCreateInfoNV const *") VkGraphicsShaderGroupCreateInfoNV.@Nullable Buffer pGroups() { return npGroups(address()); }
     /** @return the value of the {@code pipelineCount} field. */
-    @NativeType("uint32_t")
-    public int pipelineCount() { return npipelineCount(address()); }
+    public @NativeType("uint32_t") int pipelineCount() { return npipelineCount(address()); }
     /** @return a {@link LongBuffer} view of the data pointed to by the {@code pPipelines} field. */
-    @NativeType("VkPipeline const *")
-    public @Nullable LongBuffer pPipelines() { return npPipelines(address()); }
+    public @Nullable @NativeType("VkPipeline const *") LongBuffer pPipelines() { return npPipelines(address()); }
 
     /** Sets the specified value to the {@code sType} field. */
     public VkGraphicsPipelineShaderGroupsCreateInfoNV sType(@NativeType("VkStructureType") int value) { nsType(address(), value); return this; }
@@ -128,7 +122,6 @@ public class VkGraphicsPipelineShaderGroupsCreateInfoNV extends Struct<VkGraphic
         pNext(pNext);
         pGroups(pGroups);
         pPipelines(pPipelines);
-
         return this;
     }
 
@@ -158,7 +151,7 @@ public class VkGraphicsPipelineShaderGroupsCreateInfoNV extends Struct<VkGraphic
 
     /** Returns a new {@code VkGraphicsPipelineShaderGroupsCreateInfoNV} instance allocated with {@link BufferUtils}. */
     public static VkGraphicsPipelineShaderGroupsCreateInfoNV create() {
-        ByteBuffer container = BufferUtils.createByteBuffer(SIZEOF);
+        var container = BufferUtils.createByteBuffer(SIZEOF);
         return new VkGraphicsPipelineShaderGroupsCreateInfoNV(memAddress(container), container);
     }
 
@@ -196,7 +189,7 @@ public class VkGraphicsPipelineShaderGroupsCreateInfoNV extends Struct<VkGraphic
      * @param capacity the buffer capacity
      */
     public static VkGraphicsPipelineShaderGroupsCreateInfoNV.Buffer create(int capacity) {
-        ByteBuffer container = __create(capacity, SIZEOF);
+        var container = __create(capacity, SIZEOF);
         return new Buffer(memAddress(container), container, -1, 0, capacity, capacity);
     }
 
@@ -255,15 +248,15 @@ public class VkGraphicsPipelineShaderGroupsCreateInfoNV extends Struct<VkGraphic
 
     // -----------------------------------
 
-    /** Unsafe version of {@link #sType}. */
+    /** Unsafe version of {@link #sType() sType}. */
     public static int nsType(long struct) { return memGetInt(struct + VkGraphicsPipelineShaderGroupsCreateInfoNV.STYPE); }
-    /** Unsafe version of {@link #pNext}. */
+    /** Unsafe version of {@link #pNext() pNext}. */
     public static long npNext(long struct) { return memGetAddress(struct + VkGraphicsPipelineShaderGroupsCreateInfoNV.PNEXT); }
-    /** Unsafe version of {@link #groupCount}. */
+    /** Unsafe version of {@link #groupCount() groupCount}. */
     public static int ngroupCount(long struct) { return memGetInt(struct + VkGraphicsPipelineShaderGroupsCreateInfoNV.GROUPCOUNT); }
-    /** Unsafe version of {@link #pGroups}. */
+    /** Unsafe version of {@link #pGroups() pGroups}. */
     public static VkGraphicsShaderGroupCreateInfoNV.@Nullable Buffer npGroups(long struct) { return VkGraphicsShaderGroupCreateInfoNV.createSafe(memGetAddress(struct + VkGraphicsPipelineShaderGroupsCreateInfoNV.PGROUPS), ngroupCount(struct)); }
-    /** Unsafe version of {@link #pipelineCount}. */
+    /** Unsafe version of {@link #pipelineCount() pipelineCount}. */
     public static int npipelineCount(long struct) { return memGetInt(struct + VkGraphicsPipelineShaderGroupsCreateInfoNV.PIPELINECOUNT); }
     /** Unsafe version of {@link #pPipelines() pPipelines}. */
     public static @Nullable LongBuffer npPipelines(long struct) { return memLongBufferSafe(memGetAddress(struct + VkGraphicsPipelineShaderGroupsCreateInfoNV.PPIPELINES), npipelineCount(struct)); }
@@ -275,11 +268,17 @@ public class VkGraphicsPipelineShaderGroupsCreateInfoNV extends Struct<VkGraphic
     /** Sets the specified value to the {@code groupCount} field of the specified {@code struct}. */
     public static void ngroupCount(long struct, int value) { memPutInt(struct + VkGraphicsPipelineShaderGroupsCreateInfoNV.GROUPCOUNT, value); }
     /** Unsafe version of {@link #pGroups(VkGraphicsShaderGroupCreateInfoNV.Buffer) pGroups}. */
-    public static void npGroups(long struct, VkGraphicsShaderGroupCreateInfoNV.@Nullable Buffer value) { memPutAddress(struct + VkGraphicsPipelineShaderGroupsCreateInfoNV.PGROUPS, memAddressSafe(value)); ngroupCount(struct, value == null ? 0 : value.remaining()); }
+    public static void npGroups(long struct, VkGraphicsShaderGroupCreateInfoNV.@Nullable Buffer value) {
+        memPutAddress(struct + VkGraphicsPipelineShaderGroupsCreateInfoNV.PGROUPS, memAddressSafe(value));
+        ngroupCount(struct, value == null ? 0 : value.remaining());
+    }
     /** Sets the specified value to the {@code pipelineCount} field of the specified {@code struct}. */
     public static void npipelineCount(long struct, int value) { memPutInt(struct + VkGraphicsPipelineShaderGroupsCreateInfoNV.PIPELINECOUNT, value); }
     /** Unsafe version of {@link #pPipelines(LongBuffer) pPipelines}. */
-    public static void npPipelines(long struct, @Nullable LongBuffer value) { memPutAddress(struct + VkGraphicsPipelineShaderGroupsCreateInfoNV.PPIPELINES, memAddressSafe(value)); npipelineCount(struct, value == null ? 0 : value.remaining()); }
+    public static void npPipelines(long struct, @Nullable LongBuffer value) {
+        memPutAddress(struct + VkGraphicsPipelineShaderGroupsCreateInfoNV.PPIPELINES, memAddressSafe(value));
+        npipelineCount(struct, value == null ? 0 : value.remaining());
+    }
 
     /**
      * Validates pointer members that should not be {@code NULL}.
@@ -289,7 +288,7 @@ public class VkGraphicsPipelineShaderGroupsCreateInfoNV extends Struct<VkGraphic
     public static void validate(long struct) {
         int groupCount = ngroupCount(struct);
         if (groupCount != 0) {
-            long pGroups = memGetAddress(struct + VkGraphicsPipelineShaderGroupsCreateInfoNV.PGROUPS);
+            var pGroups = memGetAddress(struct + VkGraphicsPipelineShaderGroupsCreateInfoNV.PGROUPS);
             check(pGroups);
             validate(pGroups, groupCount, VkGraphicsShaderGroupCreateInfoNV.SIZEOF, VkGraphicsShaderGroupCreateInfoNV::validate);
         }
@@ -342,23 +341,17 @@ public class VkGraphicsPipelineShaderGroupsCreateInfoNV extends Struct<VkGraphic
         }
 
         /** @return the value of the {@code sType} field. */
-        @NativeType("VkStructureType")
-        public int sType() { return VkGraphicsPipelineShaderGroupsCreateInfoNV.nsType(address()); }
+        public @NativeType("VkStructureType") int sType() { return VkGraphicsPipelineShaderGroupsCreateInfoNV.nsType(address()); }
         /** @return the value of the {@code pNext} field. */
-        @NativeType("void const *")
-        public long pNext() { return VkGraphicsPipelineShaderGroupsCreateInfoNV.npNext(address()); }
+        public @NativeType("void const *") long pNext() { return VkGraphicsPipelineShaderGroupsCreateInfoNV.npNext(address()); }
         /** @return the value of the {@code groupCount} field. */
-        @NativeType("uint32_t")
-        public int groupCount() { return VkGraphicsPipelineShaderGroupsCreateInfoNV.ngroupCount(address()); }
+        public @NativeType("uint32_t") int groupCount() { return VkGraphicsPipelineShaderGroupsCreateInfoNV.ngroupCount(address()); }
         /** @return a {@link VkGraphicsShaderGroupCreateInfoNV.Buffer} view of the struct array pointed to by the {@code pGroups} field. */
-        @NativeType("VkGraphicsShaderGroupCreateInfoNV const *")
-        public VkGraphicsShaderGroupCreateInfoNV.@Nullable Buffer pGroups() { return VkGraphicsPipelineShaderGroupsCreateInfoNV.npGroups(address()); }
+        public @NativeType("VkGraphicsShaderGroupCreateInfoNV const *") VkGraphicsShaderGroupCreateInfoNV.@Nullable Buffer pGroups() { return VkGraphicsPipelineShaderGroupsCreateInfoNV.npGroups(address()); }
         /** @return the value of the {@code pipelineCount} field. */
-        @NativeType("uint32_t")
-        public int pipelineCount() { return VkGraphicsPipelineShaderGroupsCreateInfoNV.npipelineCount(address()); }
+        public @NativeType("uint32_t") int pipelineCount() { return VkGraphicsPipelineShaderGroupsCreateInfoNV.npipelineCount(address()); }
         /** @return a {@link LongBuffer} view of the data pointed to by the {@code pPipelines} field. */
-        @NativeType("VkPipeline const *")
-        public @Nullable LongBuffer pPipelines() { return VkGraphicsPipelineShaderGroupsCreateInfoNV.npPipelines(address()); }
+        public @Nullable @NativeType("VkPipeline const *") LongBuffer pPipelines() { return VkGraphicsPipelineShaderGroupsCreateInfoNV.npPipelines(address()); }
 
         /** Sets the specified value to the {@code sType} field. */
         public VkGraphicsPipelineShaderGroupsCreateInfoNV.Buffer sType(@NativeType("VkStructureType") int value) { VkGraphicsPipelineShaderGroupsCreateInfoNV.nsType(address(), value); return this; }

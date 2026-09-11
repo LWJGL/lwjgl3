@@ -11,9 +11,11 @@ import java.nio.*;
 
 import org.lwjgl.*;
 import org.lwjgl.system.*;
+import org.lwjgl.system.Struct;
+import org.lwjgl.system.ffm.*;
 
 import static org.lwjgl.system.MemoryUtil.*;
-import static org.lwjgl.system.MemoryStack.*;
+import static org.lwjgl.system.ffm.FFM.*;
 
 /**
  * <pre><code>
@@ -38,7 +40,7 @@ public class CXTUResourceUsage extends Struct<CXTUResourceUsage> implements Nati
         ENTRIES;
 
     static {
-        Layout layout = __struct(
+        var layout = __struct(
             __member(POINTER_SIZE),
             __member(4),
             __member(POINTER_SIZE)
@@ -51,6 +53,16 @@ public class CXTUResourceUsage extends Struct<CXTUResourceUsage> implements Nati
         NUMENTRIES = layout.offsetof(1);
         ENTRIES = layout.offsetof(2);
     }
+
+    /** Native layout model for by-value calls. */
+    public interface FFM {}
+
+    /** The FFM binder for this struct. */
+    public static final StructBinder<FFM> $ = ffmStruct(FFM.class, LLVMCore.LazyInit.BINDER_CONFIG)
+        .m("data", opaque.p())
+        .m("numEntries", uint32_t)
+        .m("entries", opaque.p())
+        .build();
 
     protected CXTUResourceUsage(long address, @Nullable ByteBuffer container) {
         super(address, container);
@@ -68,21 +80,19 @@ public class CXTUResourceUsage extends Struct<CXTUResourceUsage> implements Nati
      * <p>The created instance holds a strong reference to the container object.</p>
      */
     public CXTUResourceUsage(ByteBuffer container) {
-        super(memAddress(container), __checkContainer(container, SIZEOF));
+        __checkContainer(container, SIZEOF);
+        super(memAddress(container), container);
     }
 
     @Override
     public int sizeof() { return SIZEOF; }
 
     /** @return the value of the {@code data} field. */
-    @NativeType("void *")
-    public long data() { return ndata(address()); }
+    public @NativeType("void *") long data() { return ndata(address()); }
     /** @return the value of the {@code numEntries} field. */
-    @NativeType("unsigned")
-    public int numEntries() { return nnumEntries(address()); }
+    public @NativeType("unsigned") int numEntries() { return nnumEntries(address()); }
     /** @return a {@link CXTUResourceUsageEntry.Buffer} view of the struct array pointed to by the {@code entries} field. */
-    @NativeType("CXTUResourceUsageEntry *")
-    public CXTUResourceUsageEntry.Buffer entries() { return nentries(address()); }
+    public @NativeType("CXTUResourceUsageEntry *") CXTUResourceUsageEntry.Buffer entries() { return nentries(address()); }
 
     // -----------------------------------
 
@@ -98,7 +108,7 @@ public class CXTUResourceUsage extends Struct<CXTUResourceUsage> implements Nati
 
     /** Returns a new {@code CXTUResourceUsage} instance allocated with {@link BufferUtils}. */
     public static CXTUResourceUsage create() {
-        ByteBuffer container = BufferUtils.createByteBuffer(SIZEOF);
+        var container = BufferUtils.createByteBuffer(SIZEOF);
         return new CXTUResourceUsage(memAddress(container), container);
     }
 
@@ -136,7 +146,7 @@ public class CXTUResourceUsage extends Struct<CXTUResourceUsage> implements Nati
      * @param capacity the buffer capacity
      */
     public static CXTUResourceUsage.Buffer create(int capacity) {
-        ByteBuffer container = __create(capacity, SIZEOF);
+        var container = __create(capacity, SIZEOF);
         return new Buffer(memAddress(container), container, -1, 0, capacity, capacity);
     }
 
@@ -195,11 +205,11 @@ public class CXTUResourceUsage extends Struct<CXTUResourceUsage> implements Nati
 
     // -----------------------------------
 
-    /** Unsafe version of {@link #data}. */
+    /** Unsafe version of {@link #data() data}. */
     public static long ndata(long struct) { return memGetAddress(struct + CXTUResourceUsage.DATA); }
-    /** Unsafe version of {@link #numEntries}. */
+    /** Unsafe version of {@link #numEntries() numEntries}. */
     public static int nnumEntries(long struct) { return memGetInt(struct + CXTUResourceUsage.NUMENTRIES); }
-    /** Unsafe version of {@link #entries}. */
+    /** Unsafe version of {@link #entries() entries}. */
     public static CXTUResourceUsageEntry.Buffer nentries(long struct) { return CXTUResourceUsageEntry.create(memGetAddress(struct + CXTUResourceUsage.ENTRIES), nnumEntries(struct)); }
 
     // -----------------------------------
@@ -246,14 +256,11 @@ public class CXTUResourceUsage extends Struct<CXTUResourceUsage> implements Nati
         }
 
         /** @return the value of the {@code data} field. */
-        @NativeType("void *")
-        public long data() { return CXTUResourceUsage.ndata(address()); }
+        public @NativeType("void *") long data() { return CXTUResourceUsage.ndata(address()); }
         /** @return the value of the {@code numEntries} field. */
-        @NativeType("unsigned")
-        public int numEntries() { return CXTUResourceUsage.nnumEntries(address()); }
+        public @NativeType("unsigned") int numEntries() { return CXTUResourceUsage.nnumEntries(address()); }
         /** @return a {@link CXTUResourceUsageEntry.Buffer} view of the struct array pointed to by the {@code entries} field. */
-        @NativeType("CXTUResourceUsageEntry *")
-        public CXTUResourceUsageEntry.Buffer entries() { return CXTUResourceUsage.nentries(address()); }
+        public @NativeType("CXTUResourceUsageEntry *") CXTUResourceUsageEntry.Buffer entries() { return CXTUResourceUsage.nentries(address()); }
 
     }
 

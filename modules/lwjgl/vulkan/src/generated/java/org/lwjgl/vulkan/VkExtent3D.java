@@ -13,7 +13,6 @@ import org.lwjgl.*;
 import org.lwjgl.system.*;
 
 import static org.lwjgl.system.MemoryUtil.*;
-import static org.lwjgl.system.MemoryStack.*;
 
 /**
  * <pre>{@code
@@ -38,7 +37,7 @@ public class VkExtent3D extends Struct<VkExtent3D> implements NativeResource {
         DEPTH;
 
     static {
-        Layout layout = __struct(
+        var layout = __struct(
             __member(4),
             __member(4),
             __member(4)
@@ -68,21 +67,19 @@ public class VkExtent3D extends Struct<VkExtent3D> implements NativeResource {
      * <p>The created instance holds a strong reference to the container object.</p>
      */
     public VkExtent3D(ByteBuffer container) {
-        super(memAddress(container), __checkContainer(container, SIZEOF));
+        __checkContainer(container, SIZEOF);
+        super(memAddress(container), container);
     }
 
     @Override
     public int sizeof() { return SIZEOF; }
 
     /** @return the value of the {@code width} field. */
-    @NativeType("uint32_t")
-    public int width() { return nwidth(address()); }
+    public @NativeType("uint32_t") int width() { return nwidth(address()); }
     /** @return the value of the {@code height} field. */
-    @NativeType("uint32_t")
-    public int height() { return nheight(address()); }
+    public @NativeType("uint32_t") int height() { return nheight(address()); }
     /** @return the value of the {@code depth} field. */
-    @NativeType("uint32_t")
-    public int depth() { return ndepth(address()); }
+    public @NativeType("uint32_t") int depth() { return ndepth(address()); }
 
     /** Sets the specified value to the {@code width} field. */
     public VkExtent3D width(@NativeType("uint32_t") int value) { nwidth(address(), value); return this; }
@@ -100,7 +97,6 @@ public class VkExtent3D extends Struct<VkExtent3D> implements NativeResource {
         width(width);
         height(height);
         depth(depth);
-
         return this;
     }
 
@@ -130,7 +126,7 @@ public class VkExtent3D extends Struct<VkExtent3D> implements NativeResource {
 
     /** Returns a new {@code VkExtent3D} instance allocated with {@link BufferUtils}. */
     public static VkExtent3D create() {
-        ByteBuffer container = BufferUtils.createByteBuffer(SIZEOF);
+        var container = BufferUtils.createByteBuffer(SIZEOF);
         return new VkExtent3D(memAddress(container), container);
     }
 
@@ -168,7 +164,7 @@ public class VkExtent3D extends Struct<VkExtent3D> implements NativeResource {
      * @param capacity the buffer capacity
      */
     public static VkExtent3D.Buffer create(int capacity) {
-        ByteBuffer container = __create(capacity, SIZEOF);
+        var container = __create(capacity, SIZEOF);
         return new Buffer(memAddress(container), container, -1, 0, capacity, capacity);
     }
 
@@ -227,11 +223,11 @@ public class VkExtent3D extends Struct<VkExtent3D> implements NativeResource {
 
     // -----------------------------------
 
-    /** Unsafe version of {@link #width}. */
+    /** Unsafe version of {@link #width() width}. */
     public static int nwidth(long struct) { return memGetInt(struct + VkExtent3D.WIDTH); }
-    /** Unsafe version of {@link #height}. */
+    /** Unsafe version of {@link #height() height}. */
     public static int nheight(long struct) { return memGetInt(struct + VkExtent3D.HEIGHT); }
-    /** Unsafe version of {@link #depth}. */
+    /** Unsafe version of {@link #depth() depth}. */
     public static int ndepth(long struct) { return memGetInt(struct + VkExtent3D.DEPTH); }
 
     /** Unsafe version of {@link #width(int) width}. */
@@ -285,14 +281,11 @@ public class VkExtent3D extends Struct<VkExtent3D> implements NativeResource {
         }
 
         /** @return the value of the {@code width} field. */
-        @NativeType("uint32_t")
-        public int width() { return VkExtent3D.nwidth(address()); }
+        public @NativeType("uint32_t") int width() { return VkExtent3D.nwidth(address()); }
         /** @return the value of the {@code height} field. */
-        @NativeType("uint32_t")
-        public int height() { return VkExtent3D.nheight(address()); }
+        public @NativeType("uint32_t") int height() { return VkExtent3D.nheight(address()); }
         /** @return the value of the {@code depth} field. */
-        @NativeType("uint32_t")
-        public int depth() { return VkExtent3D.ndepth(address()); }
+        public @NativeType("uint32_t") int depth() { return VkExtent3D.ndepth(address()); }
 
         /** Sets the specified value to the {@code width} field. */
         public VkExtent3D.Buffer width(@NativeType("uint32_t") int value) { VkExtent3D.nwidth(address(), value); return this; }

@@ -14,7 +14,6 @@ import org.lwjgl.system.*;
 
 import static org.lwjgl.system.Checks.*;
 import static org.lwjgl.system.MemoryUtil.*;
-import static org.lwjgl.system.MemoryStack.*;
 
 /**
  * <pre>{@code
@@ -41,7 +40,7 @@ public class XrSpatialReferenceImagePlaneEXT extends Struct<XrSpatialReferenceIm
         PIXELSTRIDE;
 
     static {
-        Layout layout = __struct(
+        var layout = __struct(
             __member(4),
             __member(POINTER_SIZE),
             __member(4),
@@ -73,24 +72,21 @@ public class XrSpatialReferenceImagePlaneEXT extends Struct<XrSpatialReferenceIm
      * <p>The created instance holds a strong reference to the container object.</p>
      */
     public XrSpatialReferenceImagePlaneEXT(ByteBuffer container) {
-        super(memAddress(container), __checkContainer(container, SIZEOF));
+        __checkContainer(container, SIZEOF);
+        super(memAddress(container), container);
     }
 
     @Override
     public int sizeof() { return SIZEOF; }
 
     /** @return the value of the {@code bufferSize} field. */
-    @NativeType("uint32_t")
-    public int bufferSize() { return nbufferSize(address()); }
+    public @NativeType("uint32_t") int bufferSize() { return nbufferSize(address()); }
     /** @return a {@link ByteBuffer} view of the data pointed to by the {@code buffer} field. */
-    @NativeType("uint8_t const *")
-    public ByteBuffer buffer() { return nbuffer(address()); }
+    public @NativeType("uint8_t const *") ByteBuffer buffer() { return nbuffer(address()); }
     /** @return the value of the {@code rowStride} field. */
-    @NativeType("uint32_t")
-    public int rowStride() { return nrowStride(address()); }
+    public @NativeType("uint32_t") int rowStride() { return nrowStride(address()); }
     /** @return the value of the {@code pixelStride} field. */
-    @NativeType("uint32_t")
-    public int pixelStride() { return npixelStride(address()); }
+    public @NativeType("uint32_t") int pixelStride() { return npixelStride(address()); }
 
     /** Sets the address of the specified {@link ByteBuffer} to the {@code buffer} field. */
     public XrSpatialReferenceImagePlaneEXT buffer(@NativeType("uint8_t const *") ByteBuffer value) { nbuffer(address(), value); return this; }
@@ -108,7 +104,6 @@ public class XrSpatialReferenceImagePlaneEXT extends Struct<XrSpatialReferenceIm
         buffer(buffer);
         rowStride(rowStride);
         pixelStride(pixelStride);
-
         return this;
     }
 
@@ -138,7 +133,7 @@ public class XrSpatialReferenceImagePlaneEXT extends Struct<XrSpatialReferenceIm
 
     /** Returns a new {@code XrSpatialReferenceImagePlaneEXT} instance allocated with {@link BufferUtils}. */
     public static XrSpatialReferenceImagePlaneEXT create() {
-        ByteBuffer container = BufferUtils.createByteBuffer(SIZEOF);
+        var container = BufferUtils.createByteBuffer(SIZEOF);
         return new XrSpatialReferenceImagePlaneEXT(memAddress(container), container);
     }
 
@@ -176,7 +171,7 @@ public class XrSpatialReferenceImagePlaneEXT extends Struct<XrSpatialReferenceIm
      * @param capacity the buffer capacity
      */
     public static XrSpatialReferenceImagePlaneEXT.Buffer create(int capacity) {
-        ByteBuffer container = __create(capacity, SIZEOF);
+        var container = __create(capacity, SIZEOF);
         return new Buffer(memAddress(container), container, -1, 0, capacity, capacity);
     }
 
@@ -235,19 +230,22 @@ public class XrSpatialReferenceImagePlaneEXT extends Struct<XrSpatialReferenceIm
 
     // -----------------------------------
 
-    /** Unsafe version of {@link #bufferSize}. */
+    /** Unsafe version of {@link #bufferSize() bufferSize}. */
     public static int nbufferSize(long struct) { return memGetInt(struct + XrSpatialReferenceImagePlaneEXT.BUFFERSIZE); }
     /** Unsafe version of {@link #buffer() buffer}. */
     public static ByteBuffer nbuffer(long struct) { return memByteBuffer(memGetAddress(struct + XrSpatialReferenceImagePlaneEXT.BUFFER), nbufferSize(struct)); }
-    /** Unsafe version of {@link #rowStride}. */
+    /** Unsafe version of {@link #rowStride() rowStride}. */
     public static int nrowStride(long struct) { return memGetInt(struct + XrSpatialReferenceImagePlaneEXT.ROWSTRIDE); }
-    /** Unsafe version of {@link #pixelStride}. */
+    /** Unsafe version of {@link #pixelStride() pixelStride}. */
     public static int npixelStride(long struct) { return memGetInt(struct + XrSpatialReferenceImagePlaneEXT.PIXELSTRIDE); }
 
     /** Sets the specified value to the {@code bufferSize} field of the specified {@code struct}. */
     public static void nbufferSize(long struct, int value) { memPutInt(struct + XrSpatialReferenceImagePlaneEXT.BUFFERSIZE, value); }
     /** Unsafe version of {@link #buffer(ByteBuffer) buffer}. */
-    public static void nbuffer(long struct, ByteBuffer value) { memPutAddress(struct + XrSpatialReferenceImagePlaneEXT.BUFFER, memAddress(value)); nbufferSize(struct, value.remaining()); }
+    public static void nbuffer(long struct, ByteBuffer value) {
+        memPutAddress(struct + XrSpatialReferenceImagePlaneEXT.BUFFER, memAddress(value));
+        nbufferSize(struct, value.remaining());
+    }
     /** Unsafe version of {@link #rowStride(int) rowStride}. */
     public static void nrowStride(long struct, int value) { memPutInt(struct + XrSpatialReferenceImagePlaneEXT.ROWSTRIDE, value); }
     /** Unsafe version of {@link #pixelStride(int) pixelStride}. */
@@ -306,17 +304,13 @@ public class XrSpatialReferenceImagePlaneEXT extends Struct<XrSpatialReferenceIm
         }
 
         /** @return the value of the {@code bufferSize} field. */
-        @NativeType("uint32_t")
-        public int bufferSize() { return XrSpatialReferenceImagePlaneEXT.nbufferSize(address()); }
+        public @NativeType("uint32_t") int bufferSize() { return XrSpatialReferenceImagePlaneEXT.nbufferSize(address()); }
         /** @return a {@link ByteBuffer} view of the data pointed to by the {@code buffer} field. */
-        @NativeType("uint8_t const *")
-        public ByteBuffer buffer() { return XrSpatialReferenceImagePlaneEXT.nbuffer(address()); }
+        public @NativeType("uint8_t const *") ByteBuffer buffer() { return XrSpatialReferenceImagePlaneEXT.nbuffer(address()); }
         /** @return the value of the {@code rowStride} field. */
-        @NativeType("uint32_t")
-        public int rowStride() { return XrSpatialReferenceImagePlaneEXT.nrowStride(address()); }
+        public @NativeType("uint32_t") int rowStride() { return XrSpatialReferenceImagePlaneEXT.nrowStride(address()); }
         /** @return the value of the {@code pixelStride} field. */
-        @NativeType("uint32_t")
-        public int pixelStride() { return XrSpatialReferenceImagePlaneEXT.npixelStride(address()); }
+        public @NativeType("uint32_t") int pixelStride() { return XrSpatialReferenceImagePlaneEXT.npixelStride(address()); }
 
         /** Sets the address of the specified {@link ByteBuffer} to the {@code buffer} field. */
         public XrSpatialReferenceImagePlaneEXT.Buffer buffer(@NativeType("uint8_t const *") ByteBuffer value) { XrSpatialReferenceImagePlaneEXT.nbuffer(address(), value); return this; }

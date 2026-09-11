@@ -10,7 +10,6 @@ import java.nio.*;
 import org.lwjgl.system.*;
 
 import static org.lwjgl.system.Checks.*;
-import static org.lwjgl.system.JNI.*;
 import static org.lwjgl.system.MemoryStack.*;
 import static org.lwjgl.system.MemoryUtil.*;
 
@@ -41,9 +40,10 @@ public class OESTextureBorderClamp {
 
     /** {@code void glTexParameterIivOES(GLenum target, GLenum pname, GLint const * params)} */
     public static void glTexParameterIiOES(@NativeType("GLenum") int target, @NativeType("GLenum") int pname, @NativeType("GLint const *") int param) {
-        MemoryStack stack = stackGet(); int stackPointer = stack.getPointer();
+        var stack = stackGet();
+        var stackPointer = stack.getPointer();
         try {
-            IntBuffer params = stack.ints(param);
+            var params = stack.ints(param);
             nglTexParameterIivOES(target, pname, memAddress(params));
         } finally {
             stack.setPointer(stackPointer);
@@ -65,9 +65,10 @@ public class OESTextureBorderClamp {
 
     /** {@code void glTexParameterIuivOES(GLenum target, GLenum pname, GLuint const * params)} */
     public static void glTexParameterIuiOES(@NativeType("GLenum") int target, @NativeType("GLenum") int pname, @NativeType("GLuint const *") int param) {
-        MemoryStack stack = stackGet(); int stackPointer = stack.getPointer();
+        var stack = stackGet();
+        var stackPointer = stack.getPointer();
         try {
-            IntBuffer params = stack.ints(param);
+            var params = stack.ints(param);
             nglTexParameterIuivOES(target, pname, memAddress(params));
         } finally {
             stack.setPointer(stackPointer);
@@ -88,11 +89,11 @@ public class OESTextureBorderClamp {
     }
 
     /** {@code void glGetTexParameterIivOES(GLenum target, GLenum pname, GLint * params)} */
-    @NativeType("void")
-    public static int glGetTexParameterIiOES(@NativeType("GLenum") int target, @NativeType("GLenum") int pname) {
-        MemoryStack stack = stackGet(); int stackPointer = stack.getPointer();
+    public static @NativeType("void") int glGetTexParameterIiOES(@NativeType("GLenum") int target, @NativeType("GLenum") int pname) {
+        var stack = stackGet();
+        var stackPointer = stack.getPointer();
         try {
-            IntBuffer params = stack.callocInt(1);
+            var params = stack.callocInt(1);
             nglGetTexParameterIivOES(target, pname, memAddress(params));
             return params.get(0);
         } finally {
@@ -114,11 +115,11 @@ public class OESTextureBorderClamp {
     }
 
     /** {@code void glGetTexParameterIuivOES(GLenum target, GLenum pname, GLuint * params)} */
-    @NativeType("void")
-    public static int glGetTexParameterIuiOES(@NativeType("GLenum") int target, @NativeType("GLenum") int pname) {
-        MemoryStack stack = stackGet(); int stackPointer = stack.getPointer();
+    public static @NativeType("void") int glGetTexParameterIuiOES(@NativeType("GLenum") int target, @NativeType("GLenum") int pname) {
+        var stack = stackGet();
+        var stackPointer = stack.getPointer();
         try {
-            IntBuffer params = stack.callocInt(1);
+            var params = stack.callocInt(1);
             nglGetTexParameterIuivOES(target, pname, memAddress(params));
             return params.get(0);
         } finally {
@@ -141,9 +142,10 @@ public class OESTextureBorderClamp {
 
     /** {@code void glSamplerParameterIivOES(GLuint sampler, GLenum pname, GLint const * params)} */
     public static void glSamplerParameterIiOES(@NativeType("GLuint") int sampler, @NativeType("GLenum") int pname, @NativeType("GLint const *") int param) {
-        MemoryStack stack = stackGet(); int stackPointer = stack.getPointer();
+        var stack = stackGet();
+        var stackPointer = stack.getPointer();
         try {
-            IntBuffer params = stack.ints(param);
+            var params = stack.ints(param);
             nglSamplerParameterIivOES(sampler, pname, memAddress(params));
         } finally {
             stack.setPointer(stackPointer);
@@ -165,9 +167,10 @@ public class OESTextureBorderClamp {
 
     /** {@code void glSamplerParameterIuivOES(GLuint sampler, GLenum pname, GLuint const * params)} */
     public static void glSamplerParameterIuiOES(@NativeType("GLuint") int sampler, @NativeType("GLenum") int pname, @NativeType("GLuint const *") int param) {
-        MemoryStack stack = stackGet(); int stackPointer = stack.getPointer();
+        var stack = stackGet();
+        var stackPointer = stack.getPointer();
         try {
-            IntBuffer params = stack.ints(param);
+            var params = stack.ints(param);
             nglSamplerParameterIuivOES(sampler, pname, memAddress(params));
         } finally {
             stack.setPointer(stackPointer);
@@ -188,11 +191,11 @@ public class OESTextureBorderClamp {
     }
 
     /** {@code void glGetSamplerParameterIivOES(GLuint sampler, GLenum pname, GLint * params)} */
-    @NativeType("void")
-    public static int glGetSamplerParameterIiOES(@NativeType("GLuint") int sampler, @NativeType("GLenum") int pname) {
-        MemoryStack stack = stackGet(); int stackPointer = stack.getPointer();
+    public static @NativeType("void") int glGetSamplerParameterIiOES(@NativeType("GLuint") int sampler, @NativeType("GLenum") int pname) {
+        var stack = stackGet();
+        var stackPointer = stack.getPointer();
         try {
-            IntBuffer params = stack.callocInt(1);
+            var params = stack.callocInt(1);
             nglGetSamplerParameterIivOES(sampler, pname, memAddress(params));
             return params.get(0);
         } finally {
@@ -214,96 +217,16 @@ public class OESTextureBorderClamp {
     }
 
     /** {@code void glGetSamplerParameterIuivOES(GLuint sampler, GLenum pname, GLuint * params)} */
-    @NativeType("void")
-    public static int glGetSamplerParameterIuiOES(@NativeType("GLuint") int sampler, @NativeType("GLenum") int pname) {
-        MemoryStack stack = stackGet(); int stackPointer = stack.getPointer();
+    public static @NativeType("void") int glGetSamplerParameterIuiOES(@NativeType("GLuint") int sampler, @NativeType("GLenum") int pname) {
+        var stack = stackGet();
+        var stackPointer = stack.getPointer();
         try {
-            IntBuffer params = stack.callocInt(1);
+            var params = stack.callocInt(1);
             nglGetSamplerParameterIuivOES(sampler, pname, memAddress(params));
             return params.get(0);
         } finally {
             stack.setPointer(stackPointer);
         }
-    }
-
-    /** {@code void glTexParameterIivOES(GLenum target, GLenum pname, GLint const * params)} */
-    public static void glTexParameterIivOES(@NativeType("GLenum") int target, @NativeType("GLenum") int pname, @NativeType("GLint const *") int[] params) {
-        long __functionAddress = GLES.getICD().glTexParameterIivOES;
-        if (CHECKS) {
-            check(__functionAddress);
-            check(params, 1);
-        }
-        callPV(target, pname, params, __functionAddress);
-    }
-
-    /** {@code void glTexParameterIuivOES(GLenum target, GLenum pname, GLuint const * params)} */
-    public static void glTexParameterIuivOES(@NativeType("GLenum") int target, @NativeType("GLenum") int pname, @NativeType("GLuint const *") int[] params) {
-        long __functionAddress = GLES.getICD().glTexParameterIuivOES;
-        if (CHECKS) {
-            check(__functionAddress);
-            check(params, 1);
-        }
-        callPV(target, pname, params, __functionAddress);
-    }
-
-    /** {@code void glGetTexParameterIivOES(GLenum target, GLenum pname, GLint * params)} */
-    public static void glGetTexParameterIivOES(@NativeType("GLenum") int target, @NativeType("GLenum") int pname, @NativeType("GLint *") int[] params) {
-        long __functionAddress = GLES.getICD().glGetTexParameterIivOES;
-        if (CHECKS) {
-            check(__functionAddress);
-            check(params, 1);
-        }
-        callPV(target, pname, params, __functionAddress);
-    }
-
-    /** {@code void glGetTexParameterIuivOES(GLenum target, GLenum pname, GLuint * params)} */
-    public static void glGetTexParameterIuivOES(@NativeType("GLenum") int target, @NativeType("GLenum") int pname, @NativeType("GLuint *") int[] params) {
-        long __functionAddress = GLES.getICD().glGetTexParameterIuivOES;
-        if (CHECKS) {
-            check(__functionAddress);
-            check(params, 1);
-        }
-        callPV(target, pname, params, __functionAddress);
-    }
-
-    /** {@code void glSamplerParameterIivOES(GLuint sampler, GLenum pname, GLint const * params)} */
-    public static void glSamplerParameterIivOES(@NativeType("GLuint") int sampler, @NativeType("GLenum") int pname, @NativeType("GLint const *") int[] params) {
-        long __functionAddress = GLES.getICD().glSamplerParameterIivOES;
-        if (CHECKS) {
-            check(__functionAddress);
-            check(params, 1);
-        }
-        callPV(sampler, pname, params, __functionAddress);
-    }
-
-    /** {@code void glSamplerParameterIuivOES(GLuint sampler, GLenum pname, GLuint const * params)} */
-    public static void glSamplerParameterIuivOES(@NativeType("GLuint") int sampler, @NativeType("GLenum") int pname, @NativeType("GLuint const *") int[] params) {
-        long __functionAddress = GLES.getICD().glSamplerParameterIuivOES;
-        if (CHECKS) {
-            check(__functionAddress);
-            check(params, 1);
-        }
-        callPV(sampler, pname, params, __functionAddress);
-    }
-
-    /** {@code void glGetSamplerParameterIivOES(GLuint sampler, GLenum pname, GLint * params)} */
-    public static void glGetSamplerParameterIivOES(@NativeType("GLuint") int sampler, @NativeType("GLenum") int pname, @NativeType("GLint *") int[] params) {
-        long __functionAddress = GLES.getICD().glGetSamplerParameterIivOES;
-        if (CHECKS) {
-            check(__functionAddress);
-            check(params, 1);
-        }
-        callPV(sampler, pname, params, __functionAddress);
-    }
-
-    /** {@code void glGetSamplerParameterIuivOES(GLuint sampler, GLenum pname, GLuint * params)} */
-    public static void glGetSamplerParameterIuivOES(@NativeType("GLuint") int sampler, @NativeType("GLenum") int pname, @NativeType("GLuint *") int[] params) {
-        long __functionAddress = GLES.getICD().glGetSamplerParameterIuivOES;
-        if (CHECKS) {
-            check(__functionAddress);
-            check(params, 1);
-        }
-        callPV(sampler, pname, params, __functionAddress);
     }
 
 }

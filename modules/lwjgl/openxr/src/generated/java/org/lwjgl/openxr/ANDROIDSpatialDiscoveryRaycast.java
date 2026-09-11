@@ -5,15 +5,25 @@
  */
 package org.lwjgl.openxr;
 
-import org.lwjgl.*;
+import java.lang.foreign.*;
 
+import org.lwjgl.*;
 import org.lwjgl.system.*;
+import org.lwjgl.system.ffm.*;
 
 import static org.lwjgl.system.Checks.*;
-import static org.lwjgl.system.JNI.*;
 import static org.lwjgl.system.MemoryUtil.*;
+import static org.lwjgl.system.ffm.FFM.*;
 
 public class ANDROIDSpatialDiscoveryRaycast {
+
+    public static final Binding $ = ffmGenerate(Binding.class, XR.LIBRARY_CONFIG);
+
+    @FFMFunctionAddress
+    @FFMPrefix("xr")
+    public interface Binding {
+        int CreateSpatialRaycastSnapshotANDROID(MemorySegment __functionAddress, @FFMPointer long spatialContext, @FFMPointer long createInfo, @FFMPointer long snapshot);
+    }
 
     public static final int XR_ANDROID_spatial_discovery_raycast_SPEC_VERSION = 1;
 
@@ -37,17 +47,15 @@ public class ANDROIDSpatialDiscoveryRaycast {
 
     /** {@code XrResult xrCreateSpatialRaycastSnapshotANDROID(XrSpatialContextEXT spatialContext, XrSpatialRaycastSnapshotCreateInfoANDROID const * createInfo, XrSpatialSnapshotEXT * snapshot)} */
     public static int nxrCreateSpatialRaycastSnapshotANDROID(XrSpatialContextEXT spatialContext, long createInfo, long snapshot) {
-        long __functionAddress = spatialContext.getCapabilities().xrCreateSpatialRaycastSnapshotANDROID;
+        var __functionAddress = spatialContext.capabilities().xrCreateSpatialRaycastSnapshotANDROID;
         if (CHECKS) {
-            check(__functionAddress);
             XrSpatialRaycastSnapshotCreateInfoANDROID.validate(createInfo);
         }
-        return callPPPI(spatialContext.address(), createInfo, snapshot, __functionAddress);
+        return $.CreateSpatialRaycastSnapshotANDROID(__functionAddress, spatialContext.address(), createInfo, snapshot);
     }
 
     /** {@code XrResult xrCreateSpatialRaycastSnapshotANDROID(XrSpatialContextEXT spatialContext, XrSpatialRaycastSnapshotCreateInfoANDROID const * createInfo, XrSpatialSnapshotEXT * snapshot)} */
-    @NativeType("XrResult")
-    public static int xrCreateSpatialRaycastSnapshotANDROID(XrSpatialContextEXT spatialContext, @NativeType("XrSpatialRaycastSnapshotCreateInfoANDROID const *") XrSpatialRaycastSnapshotCreateInfoANDROID createInfo, @NativeType("XrSpatialSnapshotEXT *") PointerBuffer snapshot) {
+    public static @NativeType("XrResult") int xrCreateSpatialRaycastSnapshotANDROID(XrSpatialContextEXT spatialContext, @NativeType("XrSpatialRaycastSnapshotCreateInfoANDROID const *") XrSpatialRaycastSnapshotCreateInfoANDROID createInfo, @NativeType("XrSpatialSnapshotEXT *") PointerBuffer snapshot) {
         if (CHECKS) {
             check(snapshot, 1);
         }

@@ -13,7 +13,6 @@ import org.lwjgl.*;
 import org.lwjgl.system.*;
 
 import static org.lwjgl.system.MemoryUtil.*;
-import static org.lwjgl.system.MemoryStack.*;
 
 /**
  * <pre>{@code
@@ -36,7 +35,7 @@ public class GLResourceReference extends Struct<GLResourceReference> implements 
         NAME;
 
     static {
-        Layout layout = __struct(
+        var layout = __struct(
             __member(4),
             __member(4)
         );
@@ -64,18 +63,17 @@ public class GLResourceReference extends Struct<GLResourceReference> implements 
      * <p>The created instance holds a strong reference to the container object.</p>
      */
     public GLResourceReference(ByteBuffer container) {
-        super(memAddress(container), __checkContainer(container, SIZEOF));
+        __checkContainer(container, SIZEOF);
+        super(memAddress(container), container);
     }
 
     @Override
     public int sizeof() { return SIZEOF; }
 
     /** @return the value of the {@code identifier} field. */
-    @NativeType("uint32_t")
-    public int identifier() { return nidentifier(address()); }
+    public @NativeType("uint32_t") int identifier() { return nidentifier(address()); }
     /** @return the value of the {@code name} field. */
-    @NativeType("uint32_t")
-    public int name() { return nname(address()); }
+    public @NativeType("uint32_t") int name() { return nname(address()); }
 
     /** Sets the specified value to the {@code identifier} field. */
     public GLResourceReference identifier(@NativeType("uint32_t") int value) { nidentifier(address(), value); return this; }
@@ -89,7 +87,6 @@ public class GLResourceReference extends Struct<GLResourceReference> implements 
     ) {
         identifier(identifier);
         name(name);
-
         return this;
     }
 
@@ -119,7 +116,7 @@ public class GLResourceReference extends Struct<GLResourceReference> implements 
 
     /** Returns a new {@code GLResourceReference} instance allocated with {@link BufferUtils}. */
     public static GLResourceReference create() {
-        ByteBuffer container = BufferUtils.createByteBuffer(SIZEOF);
+        var container = BufferUtils.createByteBuffer(SIZEOF);
         return new GLResourceReference(memAddress(container), container);
     }
 
@@ -157,7 +154,7 @@ public class GLResourceReference extends Struct<GLResourceReference> implements 
      * @param capacity the buffer capacity
      */
     public static GLResourceReference.Buffer create(int capacity) {
-        ByteBuffer container = __create(capacity, SIZEOF);
+        var container = __create(capacity, SIZEOF);
         return new Buffer(memAddress(container), container, -1, 0, capacity, capacity);
     }
 
@@ -216,9 +213,9 @@ public class GLResourceReference extends Struct<GLResourceReference> implements 
 
     // -----------------------------------
 
-    /** Unsafe version of {@link #identifier}. */
+    /** Unsafe version of {@link #identifier() identifier}. */
     public static int nidentifier(long struct) { return memGetInt(struct + GLResourceReference.IDENTIFIER); }
-    /** Unsafe version of {@link #name}. */
+    /** Unsafe version of {@link #name() name}. */
     public static int nname(long struct) { return memGetInt(struct + GLResourceReference.NAME); }
 
     /** Unsafe version of {@link #identifier(int) identifier}. */
@@ -270,11 +267,9 @@ public class GLResourceReference extends Struct<GLResourceReference> implements 
         }
 
         /** @return the value of the {@code identifier} field. */
-        @NativeType("uint32_t")
-        public int identifier() { return GLResourceReference.nidentifier(address()); }
+        public @NativeType("uint32_t") int identifier() { return GLResourceReference.nidentifier(address()); }
         /** @return the value of the {@code name} field. */
-        @NativeType("uint32_t")
-        public int name() { return GLResourceReference.nname(address()); }
+        public @NativeType("uint32_t") int name() { return GLResourceReference.nname(address()); }
 
         /** Sets the specified value to the {@code identifier} field. */
         public GLResourceReference.Buffer identifier(@NativeType("uint32_t") int value) { GLResourceReference.nidentifier(address(), value); return this; }

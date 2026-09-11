@@ -13,7 +13,6 @@ import org.lwjgl.*;
 import org.lwjgl.system.*;
 
 import static org.lwjgl.system.MemoryUtil.*;
-import static org.lwjgl.system.MemoryStack.*;
 
 /**
  * <pre>{@code
@@ -43,7 +42,7 @@ public class spng_sbit extends Struct<spng_sbit> implements NativeResource {
         ALPHA_BITS;
 
     static {
-        Layout layout = __struct(
+        var layout = __struct(
             __member(1),
             __member(1),
             __member(1),
@@ -77,27 +76,23 @@ public class spng_sbit extends Struct<spng_sbit> implements NativeResource {
      * <p>The created instance holds a strong reference to the container object.</p>
      */
     public spng_sbit(ByteBuffer container) {
-        super(memAddress(container), __checkContainer(container, SIZEOF));
+        __checkContainer(container, SIZEOF);
+        super(memAddress(container), container);
     }
 
     @Override
     public int sizeof() { return SIZEOF; }
 
     /** @return the value of the {@code grayscale_bits} field. */
-    @NativeType("uint8_t")
-    public byte grayscale_bits() { return ngrayscale_bits(address()); }
+    public @NativeType("uint8_t") byte grayscale_bits() { return ngrayscale_bits(address()); }
     /** @return the value of the {@code red_bits} field. */
-    @NativeType("uint8_t")
-    public byte red_bits() { return nred_bits(address()); }
+    public @NativeType("uint8_t") byte red_bits() { return nred_bits(address()); }
     /** @return the value of the {@code green_bits} field. */
-    @NativeType("uint8_t")
-    public byte green_bits() { return ngreen_bits(address()); }
+    public @NativeType("uint8_t") byte green_bits() { return ngreen_bits(address()); }
     /** @return the value of the {@code blue_bits} field. */
-    @NativeType("uint8_t")
-    public byte blue_bits() { return nblue_bits(address()); }
+    public @NativeType("uint8_t") byte blue_bits() { return nblue_bits(address()); }
     /** @return the value of the {@code alpha_bits} field. */
-    @NativeType("uint8_t")
-    public byte alpha_bits() { return nalpha_bits(address()); }
+    public @NativeType("uint8_t") byte alpha_bits() { return nalpha_bits(address()); }
 
     /** Sets the specified value to the {@code grayscale_bits} field. */
     public spng_sbit grayscale_bits(@NativeType("uint8_t") byte value) { ngrayscale_bits(address(), value); return this; }
@@ -123,7 +118,6 @@ public class spng_sbit extends Struct<spng_sbit> implements NativeResource {
         green_bits(green_bits);
         blue_bits(blue_bits);
         alpha_bits(alpha_bits);
-
         return this;
     }
 
@@ -153,7 +147,7 @@ public class spng_sbit extends Struct<spng_sbit> implements NativeResource {
 
     /** Returns a new {@code spng_sbit} instance allocated with {@link BufferUtils}. */
     public static spng_sbit create() {
-        ByteBuffer container = BufferUtils.createByteBuffer(SIZEOF);
+        var container = BufferUtils.createByteBuffer(SIZEOF);
         return new spng_sbit(memAddress(container), container);
     }
 
@@ -191,7 +185,7 @@ public class spng_sbit extends Struct<spng_sbit> implements NativeResource {
      * @param capacity the buffer capacity
      */
     public static spng_sbit.Buffer create(int capacity) {
-        ByteBuffer container = __create(capacity, SIZEOF);
+        var container = __create(capacity, SIZEOF);
         return new Buffer(memAddress(container), container, -1, 0, capacity, capacity);
     }
 
@@ -250,15 +244,15 @@ public class spng_sbit extends Struct<spng_sbit> implements NativeResource {
 
     // -----------------------------------
 
-    /** Unsafe version of {@link #grayscale_bits}. */
+    /** Unsafe version of {@link #grayscale_bits() grayscale_bits}. */
     public static byte ngrayscale_bits(long struct) { return memGetByte(struct + spng_sbit.GRAYSCALE_BITS); }
-    /** Unsafe version of {@link #red_bits}. */
+    /** Unsafe version of {@link #red_bits() red_bits}. */
     public static byte nred_bits(long struct) { return memGetByte(struct + spng_sbit.RED_BITS); }
-    /** Unsafe version of {@link #green_bits}. */
+    /** Unsafe version of {@link #green_bits() green_bits}. */
     public static byte ngreen_bits(long struct) { return memGetByte(struct + spng_sbit.GREEN_BITS); }
-    /** Unsafe version of {@link #blue_bits}. */
+    /** Unsafe version of {@link #blue_bits() blue_bits}. */
     public static byte nblue_bits(long struct) { return memGetByte(struct + spng_sbit.BLUE_BITS); }
-    /** Unsafe version of {@link #alpha_bits}. */
+    /** Unsafe version of {@link #alpha_bits() alpha_bits}. */
     public static byte nalpha_bits(long struct) { return memGetByte(struct + spng_sbit.ALPHA_BITS); }
 
     /** Unsafe version of {@link #grayscale_bits(byte) grayscale_bits}. */
@@ -316,20 +310,15 @@ public class spng_sbit extends Struct<spng_sbit> implements NativeResource {
         }
 
         /** @return the value of the {@code grayscale_bits} field. */
-        @NativeType("uint8_t")
-        public byte grayscale_bits() { return spng_sbit.ngrayscale_bits(address()); }
+        public @NativeType("uint8_t") byte grayscale_bits() { return spng_sbit.ngrayscale_bits(address()); }
         /** @return the value of the {@code red_bits} field. */
-        @NativeType("uint8_t")
-        public byte red_bits() { return spng_sbit.nred_bits(address()); }
+        public @NativeType("uint8_t") byte red_bits() { return spng_sbit.nred_bits(address()); }
         /** @return the value of the {@code green_bits} field. */
-        @NativeType("uint8_t")
-        public byte green_bits() { return spng_sbit.ngreen_bits(address()); }
+        public @NativeType("uint8_t") byte green_bits() { return spng_sbit.ngreen_bits(address()); }
         /** @return the value of the {@code blue_bits} field. */
-        @NativeType("uint8_t")
-        public byte blue_bits() { return spng_sbit.nblue_bits(address()); }
+        public @NativeType("uint8_t") byte blue_bits() { return spng_sbit.nblue_bits(address()); }
         /** @return the value of the {@code alpha_bits} field. */
-        @NativeType("uint8_t")
-        public byte alpha_bits() { return spng_sbit.nalpha_bits(address()); }
+        public @NativeType("uint8_t") byte alpha_bits() { return spng_sbit.nalpha_bits(address()); }
 
         /** Sets the specified value to the {@code grayscale_bits} field. */
         public spng_sbit.Buffer grayscale_bits(@NativeType("uint8_t") byte value) { spng_sbit.ngrayscale_bits(address(), value); return this; }

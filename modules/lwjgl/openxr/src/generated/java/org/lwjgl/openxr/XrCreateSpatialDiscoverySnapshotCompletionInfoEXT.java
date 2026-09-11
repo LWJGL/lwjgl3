@@ -14,7 +14,6 @@ import org.lwjgl.system.*;
 
 import static org.lwjgl.system.Checks.*;
 import static org.lwjgl.system.MemoryUtil.*;
-import static org.lwjgl.system.MemoryStack.*;
 
 /**
  * <pre>{@code
@@ -43,7 +42,7 @@ public class XrCreateSpatialDiscoverySnapshotCompletionInfoEXT extends Struct<Xr
         FUTURE;
 
     static {
-        Layout layout = __struct(
+        var layout = __struct(
             __member(4),
             __member(POINTER_SIZE),
             __member(POINTER_SIZE),
@@ -77,27 +76,23 @@ public class XrCreateSpatialDiscoverySnapshotCompletionInfoEXT extends Struct<Xr
      * <p>The created instance holds a strong reference to the container object.</p>
      */
     public XrCreateSpatialDiscoverySnapshotCompletionInfoEXT(ByteBuffer container) {
-        super(memAddress(container), __checkContainer(container, SIZEOF));
+        __checkContainer(container, SIZEOF);
+        super(memAddress(container), container);
     }
 
     @Override
     public int sizeof() { return SIZEOF; }
 
     /** @return the value of the {@code type} field. */
-    @NativeType("XrStructureType")
-    public int type() { return ntype(address()); }
+    public @NativeType("XrStructureType") int type() { return ntype(address()); }
     /** @return the value of the {@code next} field. */
-    @NativeType("void const *")
-    public long next() { return nnext(address()); }
+    public @NativeType("void const *") long next() { return nnext(address()); }
     /** @return the value of the {@code baseSpace} field. */
-    @NativeType("XrSpace")
-    public long baseSpace() { return nbaseSpace(address()); }
+    public @NativeType("XrSpace") long baseSpace() { return nbaseSpace(address()); }
     /** @return the value of the {@code time} field. */
-    @NativeType("XrTime")
-    public long time() { return ntime(address()); }
+    public @NativeType("XrTime") long time() { return ntime(address()); }
     /** @return the value of the {@code future} field. */
-    @NativeType("XrFutureEXT")
-    public long future() { return nfuture(address()); }
+    public @NativeType("XrFutureEXT") long future() { return nfuture(address()); }
 
     /** Sets the specified value to the {@code type} field. */
     public XrCreateSpatialDiscoverySnapshotCompletionInfoEXT type(@NativeType("XrStructureType") int value) { ntype(address(), value); return this; }
@@ -125,7 +120,6 @@ public class XrCreateSpatialDiscoverySnapshotCompletionInfoEXT extends Struct<Xr
         baseSpace(baseSpace);
         time(time);
         future(future);
-
         return this;
     }
 
@@ -155,7 +149,7 @@ public class XrCreateSpatialDiscoverySnapshotCompletionInfoEXT extends Struct<Xr
 
     /** Returns a new {@code XrCreateSpatialDiscoverySnapshotCompletionInfoEXT} instance allocated with {@link BufferUtils}. */
     public static XrCreateSpatialDiscoverySnapshotCompletionInfoEXT create() {
-        ByteBuffer container = BufferUtils.createByteBuffer(SIZEOF);
+        var container = BufferUtils.createByteBuffer(SIZEOF);
         return new XrCreateSpatialDiscoverySnapshotCompletionInfoEXT(memAddress(container), container);
     }
 
@@ -193,7 +187,7 @@ public class XrCreateSpatialDiscoverySnapshotCompletionInfoEXT extends Struct<Xr
      * @param capacity the buffer capacity
      */
     public static XrCreateSpatialDiscoverySnapshotCompletionInfoEXT.Buffer create(int capacity) {
-        ByteBuffer container = __create(capacity, SIZEOF);
+        var container = __create(capacity, SIZEOF);
         return new Buffer(memAddress(container), container, -1, 0, capacity, capacity);
     }
 
@@ -252,15 +246,15 @@ public class XrCreateSpatialDiscoverySnapshotCompletionInfoEXT extends Struct<Xr
 
     // -----------------------------------
 
-    /** Unsafe version of {@link #type}. */
+    /** Unsafe version of {@link #type() type}. */
     public static int ntype(long struct) { return memGetInt(struct + XrCreateSpatialDiscoverySnapshotCompletionInfoEXT.TYPE); }
-    /** Unsafe version of {@link #next}. */
+    /** Unsafe version of {@link #next() next}. */
     public static long nnext(long struct) { return memGetAddress(struct + XrCreateSpatialDiscoverySnapshotCompletionInfoEXT.NEXT); }
-    /** Unsafe version of {@link #baseSpace}. */
+    /** Unsafe version of {@link #baseSpace() baseSpace}. */
     public static long nbaseSpace(long struct) { return memGetAddress(struct + XrCreateSpatialDiscoverySnapshotCompletionInfoEXT.BASESPACE); }
-    /** Unsafe version of {@link #time}. */
+    /** Unsafe version of {@link #time() time}. */
     public static long ntime(long struct) { return memGetLong(struct + XrCreateSpatialDiscoverySnapshotCompletionInfoEXT.TIME); }
-    /** Unsafe version of {@link #future}. */
+    /** Unsafe version of {@link #future() future}. */
     public static long nfuture(long struct) { return memGetLong(struct + XrCreateSpatialDiscoverySnapshotCompletionInfoEXT.FUTURE); }
 
     /** Unsafe version of {@link #type(int) type}. */
@@ -327,20 +321,15 @@ public class XrCreateSpatialDiscoverySnapshotCompletionInfoEXT extends Struct<Xr
         }
 
         /** @return the value of the {@code type} field. */
-        @NativeType("XrStructureType")
-        public int type() { return XrCreateSpatialDiscoverySnapshotCompletionInfoEXT.ntype(address()); }
+        public @NativeType("XrStructureType") int type() { return XrCreateSpatialDiscoverySnapshotCompletionInfoEXT.ntype(address()); }
         /** @return the value of the {@code next} field. */
-        @NativeType("void const *")
-        public long next() { return XrCreateSpatialDiscoverySnapshotCompletionInfoEXT.nnext(address()); }
+        public @NativeType("void const *") long next() { return XrCreateSpatialDiscoverySnapshotCompletionInfoEXT.nnext(address()); }
         /** @return the value of the {@code baseSpace} field. */
-        @NativeType("XrSpace")
-        public long baseSpace() { return XrCreateSpatialDiscoverySnapshotCompletionInfoEXT.nbaseSpace(address()); }
+        public @NativeType("XrSpace") long baseSpace() { return XrCreateSpatialDiscoverySnapshotCompletionInfoEXT.nbaseSpace(address()); }
         /** @return the value of the {@code time} field. */
-        @NativeType("XrTime")
-        public long time() { return XrCreateSpatialDiscoverySnapshotCompletionInfoEXT.ntime(address()); }
+        public @NativeType("XrTime") long time() { return XrCreateSpatialDiscoverySnapshotCompletionInfoEXT.ntime(address()); }
         /** @return the value of the {@code future} field. */
-        @NativeType("XrFutureEXT")
-        public long future() { return XrCreateSpatialDiscoverySnapshotCompletionInfoEXT.nfuture(address()); }
+        public @NativeType("XrFutureEXT") long future() { return XrCreateSpatialDiscoverySnapshotCompletionInfoEXT.nfuture(address()); }
 
         /** Sets the specified value to the {@code type} field. */
         public XrCreateSpatialDiscoverySnapshotCompletionInfoEXT.Buffer type(@NativeType("XrStructureType") int value) { XrCreateSpatialDiscoverySnapshotCompletionInfoEXT.ntype(address(), value); return this; }

@@ -11,9 +11,11 @@ import java.nio.*;
 
 import org.lwjgl.*;
 import org.lwjgl.system.*;
+import org.lwjgl.system.Struct;
+import org.lwjgl.system.ffm.*;
 
 import static org.lwjgl.system.MemoryUtil.*;
-import static org.lwjgl.system.MemoryStack.*;
+import static org.lwjgl.system.ffm.FFM.*;
 
 /**
  * <pre>{@code
@@ -36,7 +38,7 @@ public class LTOObjectBuffer extends Struct<LTOObjectBuffer> implements NativeRe
         SIZE;
 
     static {
-        Layout layout = __struct(
+        var layout = __struct(
             __member(POINTER_SIZE),
             __member(POINTER_SIZE)
         );
@@ -47,6 +49,15 @@ public class LTOObjectBuffer extends Struct<LTOObjectBuffer> implements NativeRe
         BUFFER = layout.offsetof(0);
         SIZE = layout.offsetof(1);
     }
+
+    /** Native layout model for by-value calls. */
+    public interface FFM {}
+
+    /** The FFM binder for this struct. */
+    public static final StructBinder<FFM> $ = ffmStruct(FFM.class, LLVMCore.LazyInit.BINDER_CONFIG)
+        .m("Buffer", opaque.p())
+        .m("Size", uint64_t)
+        .build();
 
     protected LTOObjectBuffer(long address, @Nullable ByteBuffer container) {
         super(address, container);
@@ -64,18 +75,17 @@ public class LTOObjectBuffer extends Struct<LTOObjectBuffer> implements NativeRe
      * <p>The created instance holds a strong reference to the container object.</p>
      */
     public LTOObjectBuffer(ByteBuffer container) {
-        super(memAddress(container), __checkContainer(container, SIZEOF));
+        __checkContainer(container, SIZEOF);
+        super(memAddress(container), container);
     }
 
     @Override
     public int sizeof() { return SIZEOF; }
 
     /** @return a {@link ByteBuffer} view of the data pointed to by the {@code Buffer} field. */
-    @NativeType("char const *")
-    public ByteBuffer Buffer() { return nBuffer(address()); }
+    public @NativeType("char const *") ByteBuffer Buffer() { return nBuffer(address()); }
     /** @return the value of the {@code Size} field. */
-    @NativeType("size_t")
-    public long Size() { return nSize(address()); }
+    public @NativeType("size_t") long Size() { return nSize(address()); }
 
     // -----------------------------------
 
@@ -91,7 +101,7 @@ public class LTOObjectBuffer extends Struct<LTOObjectBuffer> implements NativeRe
 
     /** Returns a new {@code LTOObjectBuffer} instance allocated with {@link BufferUtils}. */
     public static LTOObjectBuffer create() {
-        ByteBuffer container = BufferUtils.createByteBuffer(SIZEOF);
+        var container = BufferUtils.createByteBuffer(SIZEOF);
         return new LTOObjectBuffer(memAddress(container), container);
     }
 
@@ -129,7 +139,7 @@ public class LTOObjectBuffer extends Struct<LTOObjectBuffer> implements NativeRe
      * @param capacity the buffer capacity
      */
     public static LTOObjectBuffer.Buffer create(int capacity) {
-        ByteBuffer container = __create(capacity, SIZEOF);
+        var container = __create(capacity, SIZEOF);
         return new Buffer(memAddress(container), container, -1, 0, capacity, capacity);
     }
 
@@ -190,7 +200,7 @@ public class LTOObjectBuffer extends Struct<LTOObjectBuffer> implements NativeRe
 
     /** Unsafe version of {@link #Buffer() Buffer}. */
     public static ByteBuffer nBuffer(long struct) { return memByteBuffer(memGetAddress(struct + LTOObjectBuffer.BUFFER), (int)nSize(struct)); }
-    /** Unsafe version of {@link #Size}. */
+    /** Unsafe version of {@link #Size() Size}. */
     public static long nSize(long struct) { return memGetAddress(struct + LTOObjectBuffer.SIZE); }
 
     // -----------------------------------
@@ -237,11 +247,9 @@ public class LTOObjectBuffer extends Struct<LTOObjectBuffer> implements NativeRe
         }
 
         /** @return a {@link ByteBuffer} view of the data pointed to by the {@code Buffer} field. */
-        @NativeType("char const *")
-        public ByteBuffer Buffer() { return LTOObjectBuffer.nBuffer(address()); }
+        public @NativeType("char const *") ByteBuffer Buffer() { return LTOObjectBuffer.nBuffer(address()); }
         /** @return the value of the {@code Size} field. */
-        @NativeType("size_t")
-        public long Size() { return LTOObjectBuffer.nSize(address()); }
+        public @NativeType("size_t") long Size() { return LTOObjectBuffer.nSize(address()); }
 
     }
 

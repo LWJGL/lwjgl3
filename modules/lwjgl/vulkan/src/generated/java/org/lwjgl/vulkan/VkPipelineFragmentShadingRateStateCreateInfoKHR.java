@@ -14,7 +14,6 @@ import org.lwjgl.system.*;
 
 import static org.lwjgl.system.Checks.*;
 import static org.lwjgl.system.MemoryUtil.*;
-import static org.lwjgl.system.MemoryStack.*;
 
 /**
  * <pre><code>
@@ -43,7 +42,7 @@ public class VkPipelineFragmentShadingRateStateCreateInfoKHR extends Struct<VkPi
     static {
         VkExtent2D.createSafe(NULL);
 
-        Layout layout = __struct(
+        var layout = __struct(
             __member(4),
             __member(POINTER_SIZE),
             __member(VkExtent2D.SIZEOF, VkExtent2D.ALIGNOF),
@@ -75,26 +74,23 @@ public class VkPipelineFragmentShadingRateStateCreateInfoKHR extends Struct<VkPi
      * <p>The created instance holds a strong reference to the container object.</p>
      */
     public VkPipelineFragmentShadingRateStateCreateInfoKHR(ByteBuffer container) {
-        super(memAddress(container), __checkContainer(container, SIZEOF));
+        __checkContainer(container, SIZEOF);
+        super(memAddress(container), container);
     }
 
     @Override
     public int sizeof() { return SIZEOF; }
 
     /** @return the value of the {@code sType} field. */
-    @NativeType("VkStructureType")
-    public int sType() { return nsType(address()); }
+    public @NativeType("VkStructureType") int sType() { return nsType(address()); }
     /** @return the value of the {@code pNext} field. */
-    @NativeType("void const *")
-    public long pNext() { return npNext(address()); }
+    public @NativeType("void const *") long pNext() { return npNext(address()); }
     /** @return a {@link VkExtent2D} view of the {@code fragmentSize} field. */
     public VkExtent2D fragmentSize() { return nfragmentSize(address()); }
     /** @return a {@link IntBuffer} view of the {@code combinerOps} field. */
-    @NativeType("VkFragmentShadingRateCombinerOpKHR[2]")
-    public IntBuffer combinerOps() { return ncombinerOps(address()); }
+    public @NativeType("VkFragmentShadingRateCombinerOpKHR[2]") IntBuffer combinerOps() { return ncombinerOps(address()); }
     /** @return the value at the specified index of the {@code combinerOps} field. */
-    @NativeType("VkFragmentShadingRateCombinerOpKHR")
-    public int combinerOps(int index) { return ncombinerOps(address(), index); }
+    public @NativeType("VkFragmentShadingRateCombinerOpKHR") int combinerOps(int index) { return ncombinerOps(address(), index); }
 
     /** Sets the specified value to the {@code sType} field. */
     public VkPipelineFragmentShadingRateStateCreateInfoKHR sType(@NativeType("VkStructureType") int value) { nsType(address(), value); return this; }
@@ -122,7 +118,6 @@ public class VkPipelineFragmentShadingRateStateCreateInfoKHR extends Struct<VkPi
         pNext(pNext);
         fragmentSize(fragmentSize);
         combinerOps(combinerOps);
-
         return this;
     }
 
@@ -152,7 +147,7 @@ public class VkPipelineFragmentShadingRateStateCreateInfoKHR extends Struct<VkPi
 
     /** Returns a new {@code VkPipelineFragmentShadingRateStateCreateInfoKHR} instance allocated with {@link BufferUtils}. */
     public static VkPipelineFragmentShadingRateStateCreateInfoKHR create() {
-        ByteBuffer container = BufferUtils.createByteBuffer(SIZEOF);
+        var container = BufferUtils.createByteBuffer(SIZEOF);
         return new VkPipelineFragmentShadingRateStateCreateInfoKHR(memAddress(container), container);
     }
 
@@ -190,7 +185,7 @@ public class VkPipelineFragmentShadingRateStateCreateInfoKHR extends Struct<VkPi
      * @param capacity the buffer capacity
      */
     public static VkPipelineFragmentShadingRateStateCreateInfoKHR.Buffer create(int capacity) {
-        ByteBuffer container = __create(capacity, SIZEOF);
+        var container = __create(capacity, SIZEOF);
         return new Buffer(memAddress(container), container, -1, 0, capacity, capacity);
     }
 
@@ -249,18 +244,16 @@ public class VkPipelineFragmentShadingRateStateCreateInfoKHR extends Struct<VkPi
 
     // -----------------------------------
 
-    /** Unsafe version of {@link #sType}. */
+    /** Unsafe version of {@link #sType() sType}. */
     public static int nsType(long struct) { return memGetInt(struct + VkPipelineFragmentShadingRateStateCreateInfoKHR.STYPE); }
-    /** Unsafe version of {@link #pNext}. */
+    /** Unsafe version of {@link #pNext() pNext}. */
     public static long npNext(long struct) { return memGetAddress(struct + VkPipelineFragmentShadingRateStateCreateInfoKHR.PNEXT); }
-    /** Unsafe version of {@link #fragmentSize}. */
+    /** Unsafe version of {@link #fragmentSize() fragmentSize}. */
     public static VkExtent2D nfragmentSize(long struct) { return VkExtent2D.create(struct + VkPipelineFragmentShadingRateStateCreateInfoKHR.FRAGMENTSIZE); }
-    /** Unsafe version of {@link #combinerOps}. */
+    /** Unsafe version of {@link #combinerOps() combinerOps}. */
     public static IntBuffer ncombinerOps(long struct) { return memIntBuffer(struct + VkPipelineFragmentShadingRateStateCreateInfoKHR.COMBINEROPS, 2); }
     /** Unsafe version of {@link #combinerOps(int) combinerOps}. */
-    public static int ncombinerOps(long struct, int index) {
-        return memGetInt(struct + VkPipelineFragmentShadingRateStateCreateInfoKHR.COMBINEROPS + check(index, 2) * 4);
-    }
+    public static int ncombinerOps(long struct, int index) { return memGetInt(struct + VkPipelineFragmentShadingRateStateCreateInfoKHR.COMBINEROPS + check(index, 2) * 4); }
 
     /** Unsafe version of {@link #sType(int) sType}. */
     public static void nsType(long struct, int value) { memPutInt(struct + VkPipelineFragmentShadingRateStateCreateInfoKHR.STYPE, value); }
@@ -270,13 +263,13 @@ public class VkPipelineFragmentShadingRateStateCreateInfoKHR extends Struct<VkPi
     public static void nfragmentSize(long struct, VkExtent2D value) { memCopy(value.address(), struct + VkPipelineFragmentShadingRateStateCreateInfoKHR.FRAGMENTSIZE, VkExtent2D.SIZEOF); }
     /** Unsafe version of {@link #combinerOps(IntBuffer) combinerOps}. */
     public static void ncombinerOps(long struct, IntBuffer value) {
-        if (CHECKS) { checkGT(value, 2); }
+        if (CHECKS) {
+            checkGT(value, 2);
+        }
         memCopy(memAddress(value), struct + VkPipelineFragmentShadingRateStateCreateInfoKHR.COMBINEROPS, value.remaining() * 4);
     }
     /** Unsafe version of {@link #combinerOps(int, int) combinerOps}. */
-    public static void ncombinerOps(long struct, int index, int value) {
-        memPutInt(struct + VkPipelineFragmentShadingRateStateCreateInfoKHR.COMBINEROPS + check(index, 2) * 4, value);
-    }
+    public static void ncombinerOps(long struct, int index, int value) { memPutInt(struct + VkPipelineFragmentShadingRateStateCreateInfoKHR.COMBINEROPS + check(index, 2) * 4, value); }
 
     // -----------------------------------
 
@@ -322,19 +315,15 @@ public class VkPipelineFragmentShadingRateStateCreateInfoKHR extends Struct<VkPi
         }
 
         /** @return the value of the {@code sType} field. */
-        @NativeType("VkStructureType")
-        public int sType() { return VkPipelineFragmentShadingRateStateCreateInfoKHR.nsType(address()); }
+        public @NativeType("VkStructureType") int sType() { return VkPipelineFragmentShadingRateStateCreateInfoKHR.nsType(address()); }
         /** @return the value of the {@code pNext} field. */
-        @NativeType("void const *")
-        public long pNext() { return VkPipelineFragmentShadingRateStateCreateInfoKHR.npNext(address()); }
+        public @NativeType("void const *") long pNext() { return VkPipelineFragmentShadingRateStateCreateInfoKHR.npNext(address()); }
         /** @return a {@link VkExtent2D} view of the {@code fragmentSize} field. */
         public VkExtent2D fragmentSize() { return VkPipelineFragmentShadingRateStateCreateInfoKHR.nfragmentSize(address()); }
         /** @return a {@link IntBuffer} view of the {@code combinerOps} field. */
-        @NativeType("VkFragmentShadingRateCombinerOpKHR[2]")
-        public IntBuffer combinerOps() { return VkPipelineFragmentShadingRateStateCreateInfoKHR.ncombinerOps(address()); }
+        public @NativeType("VkFragmentShadingRateCombinerOpKHR[2]") IntBuffer combinerOps() { return VkPipelineFragmentShadingRateStateCreateInfoKHR.ncombinerOps(address()); }
         /** @return the value at the specified index of the {@code combinerOps} field. */
-        @NativeType("VkFragmentShadingRateCombinerOpKHR")
-        public int combinerOps(int index) { return VkPipelineFragmentShadingRateStateCreateInfoKHR.ncombinerOps(address(), index); }
+        public @NativeType("VkFragmentShadingRateCombinerOpKHR") int combinerOps(int index) { return VkPipelineFragmentShadingRateStateCreateInfoKHR.ncombinerOps(address(), index); }
 
         /** Sets the specified value to the {@code sType} field. */
         public VkPipelineFragmentShadingRateStateCreateInfoKHR.Buffer sType(@NativeType("VkStructureType") int value) { VkPipelineFragmentShadingRateStateCreateInfoKHR.nsType(address(), value); return this; }

@@ -13,7 +13,6 @@ import org.lwjgl.*;
 import org.lwjgl.system.*;
 
 import static org.lwjgl.system.MemoryUtil.*;
-import static org.lwjgl.system.MemoryStack.*;
 
 /**
  * <pre>{@code
@@ -38,7 +37,7 @@ public class XrDigitalLensControlALMALENCE extends Struct<XrDigitalLensControlAL
         FLAGS;
 
     static {
-        Layout layout = __struct(
+        var layout = __struct(
             __member(4),
             __member(POINTER_SIZE),
             __member(8)
@@ -68,21 +67,19 @@ public class XrDigitalLensControlALMALENCE extends Struct<XrDigitalLensControlAL
      * <p>The created instance holds a strong reference to the container object.</p>
      */
     public XrDigitalLensControlALMALENCE(ByteBuffer container) {
-        super(memAddress(container), __checkContainer(container, SIZEOF));
+        __checkContainer(container, SIZEOF);
+        super(memAddress(container), container);
     }
 
     @Override
     public int sizeof() { return SIZEOF; }
 
     /** @return the value of the {@code type} field. */
-    @NativeType("XrStructureType")
-    public int type() { return ntype(address()); }
+    public @NativeType("XrStructureType") int type() { return ntype(address()); }
     /** @return the value of the {@code next} field. */
-    @NativeType("void const *")
-    public long next() { return nnext(address()); }
+    public @NativeType("void const *") long next() { return nnext(address()); }
     /** @return the value of the {@code flags} field. */
-    @NativeType("XrDigitalLensControlFlagsALMALENCE")
-    public long flags() { return nflags(address()); }
+    public @NativeType("XrDigitalLensControlFlagsALMALENCE") long flags() { return nflags(address()); }
 
     /** Sets the specified value to the {@code type} field. */
     public XrDigitalLensControlALMALENCE type(@NativeType("XrStructureType") int value) { ntype(address(), value); return this; }
@@ -102,7 +99,6 @@ public class XrDigitalLensControlALMALENCE extends Struct<XrDigitalLensControlAL
         type(type);
         next(next);
         flags(flags);
-
         return this;
     }
 
@@ -132,7 +128,7 @@ public class XrDigitalLensControlALMALENCE extends Struct<XrDigitalLensControlAL
 
     /** Returns a new {@code XrDigitalLensControlALMALENCE} instance allocated with {@link BufferUtils}. */
     public static XrDigitalLensControlALMALENCE create() {
-        ByteBuffer container = BufferUtils.createByteBuffer(SIZEOF);
+        var container = BufferUtils.createByteBuffer(SIZEOF);
         return new XrDigitalLensControlALMALENCE(memAddress(container), container);
     }
 
@@ -170,7 +166,7 @@ public class XrDigitalLensControlALMALENCE extends Struct<XrDigitalLensControlAL
      * @param capacity the buffer capacity
      */
     public static XrDigitalLensControlALMALENCE.Buffer create(int capacity) {
-        ByteBuffer container = __create(capacity, SIZEOF);
+        var container = __create(capacity, SIZEOF);
         return new Buffer(memAddress(container), container, -1, 0, capacity, capacity);
     }
 
@@ -229,11 +225,11 @@ public class XrDigitalLensControlALMALENCE extends Struct<XrDigitalLensControlAL
 
     // -----------------------------------
 
-    /** Unsafe version of {@link #type}. */
+    /** Unsafe version of {@link #type() type}. */
     public static int ntype(long struct) { return memGetInt(struct + XrDigitalLensControlALMALENCE.TYPE); }
-    /** Unsafe version of {@link #next}. */
+    /** Unsafe version of {@link #next() next}. */
     public static long nnext(long struct) { return memGetAddress(struct + XrDigitalLensControlALMALENCE.NEXT); }
-    /** Unsafe version of {@link #flags}. */
+    /** Unsafe version of {@link #flags() flags}. */
     public static long nflags(long struct) { return memGetLong(struct + XrDigitalLensControlALMALENCE.FLAGS); }
 
     /** Unsafe version of {@link #type(int) type}. */
@@ -287,14 +283,11 @@ public class XrDigitalLensControlALMALENCE extends Struct<XrDigitalLensControlAL
         }
 
         /** @return the value of the {@code type} field. */
-        @NativeType("XrStructureType")
-        public int type() { return XrDigitalLensControlALMALENCE.ntype(address()); }
+        public @NativeType("XrStructureType") int type() { return XrDigitalLensControlALMALENCE.ntype(address()); }
         /** @return the value of the {@code next} field. */
-        @NativeType("void const *")
-        public long next() { return XrDigitalLensControlALMALENCE.nnext(address()); }
+        public @NativeType("void const *") long next() { return XrDigitalLensControlALMALENCE.nnext(address()); }
         /** @return the value of the {@code flags} field. */
-        @NativeType("XrDigitalLensControlFlagsALMALENCE")
-        public long flags() { return XrDigitalLensControlALMALENCE.nflags(address()); }
+        public @NativeType("XrDigitalLensControlFlagsALMALENCE") long flags() { return XrDigitalLensControlALMALENCE.nflags(address()); }
 
         /** Sets the specified value to the {@code type} field. */
         public XrDigitalLensControlALMALENCE.Buffer type(@NativeType("XrStructureType") int value) { XrDigitalLensControlALMALENCE.ntype(address(), value); return this; }

@@ -13,7 +13,6 @@ import org.lwjgl.*;
 import org.lwjgl.system.*;
 
 import static org.lwjgl.system.MemoryUtil.*;
-import static org.lwjgl.system.MemoryStack.*;
 
 /**
  * <pre>{@code
@@ -85,7 +84,6 @@ public class VkRenderingInputAttachmentIndexInfoKHR extends VkRenderingInputAtta
         pColorAttachmentInputIndices(pColorAttachmentInputIndices);
         pDepthInputAttachmentIndex(pDepthInputAttachmentIndex);
         pStencilInputAttachmentIndex(pStencilInputAttachmentIndex);
-
         return this;
     }
 
@@ -115,7 +113,7 @@ public class VkRenderingInputAttachmentIndexInfoKHR extends VkRenderingInputAtta
 
     /** Returns a new {@code VkRenderingInputAttachmentIndexInfoKHR} instance allocated with {@link BufferUtils}. */
     public static VkRenderingInputAttachmentIndexInfoKHR create() {
-        ByteBuffer container = BufferUtils.createByteBuffer(SIZEOF);
+        var container = BufferUtils.createByteBuffer(SIZEOF);
         return new VkRenderingInputAttachmentIndexInfoKHR(memAddress(container), container);
     }
 
@@ -153,7 +151,7 @@ public class VkRenderingInputAttachmentIndexInfoKHR extends VkRenderingInputAtta
      * @param capacity the buffer capacity
      */
     public static VkRenderingInputAttachmentIndexInfoKHR.Buffer create(int capacity) {
-        ByteBuffer container = __create(capacity, SIZEOF);
+        var container = __create(capacity, SIZEOF);
         return new Buffer(memAddress(container), container, -1, 0, capacity, capacity);
     }
 

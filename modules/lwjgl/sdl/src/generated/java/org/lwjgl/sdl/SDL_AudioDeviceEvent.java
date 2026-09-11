@@ -13,7 +13,6 @@ import org.lwjgl.*;
 import org.lwjgl.system.*;
 
 import static org.lwjgl.system.MemoryUtil.*;
-import static org.lwjgl.system.MemoryStack.*;
 
 /**
  * <pre>{@code
@@ -48,7 +47,7 @@ public class SDL_AudioDeviceEvent extends Struct<SDL_AudioDeviceEvent> implement
         PADDING3;
 
     static {
-        Layout layout = __struct(
+        var layout = __struct(
             __member(4),
             __member(4),
             __member(8),
@@ -88,24 +87,21 @@ public class SDL_AudioDeviceEvent extends Struct<SDL_AudioDeviceEvent> implement
      * <p>The created instance holds a strong reference to the container object.</p>
      */
     public SDL_AudioDeviceEvent(ByteBuffer container) {
-        super(memAddress(container), __checkContainer(container, SIZEOF));
+        __checkContainer(container, SIZEOF);
+        super(memAddress(container), container);
     }
 
     @Override
     public int sizeof() { return SIZEOF; }
 
     /** @return the value of the {@code type} field. */
-    @NativeType("SDL_EventType")
-    public int type() { return ntype(address()); }
+    public @NativeType("SDL_EventType") int type() { return ntype(address()); }
     /** @return the value of the {@code timestamp} field. */
-    @NativeType("Uint64")
-    public long timestamp() { return ntimestamp(address()); }
+    public @NativeType("Uint64") long timestamp() { return ntimestamp(address()); }
     /** @return the value of the {@code which} field. */
-    @NativeType("SDL_AudioDeviceID")
-    public int which() { return nwhich(address()); }
+    public @NativeType("SDL_AudioDeviceID") int which() { return nwhich(address()); }
     /** @return the value of the {@code recording} field. */
-    @NativeType("bool")
-    public boolean recording() { return nrecording(address()); }
+    public @NativeType("bool") boolean recording() { return nrecording(address()); }
 
     /** Sets the specified value to the {@code type} field. */
     public SDL_AudioDeviceEvent type(@NativeType("SDL_EventType") int value) { ntype(address(), value); return this; }
@@ -127,7 +123,6 @@ public class SDL_AudioDeviceEvent extends Struct<SDL_AudioDeviceEvent> implement
         timestamp(timestamp);
         which(which);
         recording(recording);
-
         return this;
     }
 
@@ -157,7 +152,7 @@ public class SDL_AudioDeviceEvent extends Struct<SDL_AudioDeviceEvent> implement
 
     /** Returns a new {@code SDL_AudioDeviceEvent} instance allocated with {@link BufferUtils}. */
     public static SDL_AudioDeviceEvent create() {
-        ByteBuffer container = BufferUtils.createByteBuffer(SIZEOF);
+        var container = BufferUtils.createByteBuffer(SIZEOF);
         return new SDL_AudioDeviceEvent(memAddress(container), container);
     }
 
@@ -195,7 +190,7 @@ public class SDL_AudioDeviceEvent extends Struct<SDL_AudioDeviceEvent> implement
      * @param capacity the buffer capacity
      */
     public static SDL_AudioDeviceEvent.Buffer create(int capacity) {
-        ByteBuffer container = __create(capacity, SIZEOF);
+        var container = __create(capacity, SIZEOF);
         return new Buffer(memAddress(container), container, -1, 0, capacity, capacity);
     }
 
@@ -254,14 +249,14 @@ public class SDL_AudioDeviceEvent extends Struct<SDL_AudioDeviceEvent> implement
 
     // -----------------------------------
 
-    /** Unsafe version of {@link #type}. */
+    /** Unsafe version of {@link #type() type}. */
     public static int ntype(long struct) { return memGetInt(struct + SDL_AudioDeviceEvent.TYPE); }
     static int nreserved(long struct) { return memGetInt(struct + SDL_AudioDeviceEvent.RESERVED); }
-    /** Unsafe version of {@link #timestamp}. */
+    /** Unsafe version of {@link #timestamp() timestamp}. */
     public static long ntimestamp(long struct) { return memGetLong(struct + SDL_AudioDeviceEvent.TIMESTAMP); }
-    /** Unsafe version of {@link #which}. */
+    /** Unsafe version of {@link #which() which}. */
     public static int nwhich(long struct) { return memGetInt(struct + SDL_AudioDeviceEvent.WHICH); }
-    /** Unsafe version of {@link #recording}. */
+    /** Unsafe version of {@link #recording() recording}. */
     public static boolean nrecording(long struct) { return memGetByte(struct + SDL_AudioDeviceEvent.RECORDING) != 0; }
     static byte npadding1(long struct) { return memGetByte(struct + SDL_AudioDeviceEvent.PADDING1); }
     static byte npadding2(long struct) { return memGetByte(struct + SDL_AudioDeviceEvent.PADDING2); }
@@ -324,17 +319,13 @@ public class SDL_AudioDeviceEvent extends Struct<SDL_AudioDeviceEvent> implement
         }
 
         /** @return the value of the {@code type} field. */
-        @NativeType("SDL_EventType")
-        public int type() { return SDL_AudioDeviceEvent.ntype(address()); }
+        public @NativeType("SDL_EventType") int type() { return SDL_AudioDeviceEvent.ntype(address()); }
         /** @return the value of the {@code timestamp} field. */
-        @NativeType("Uint64")
-        public long timestamp() { return SDL_AudioDeviceEvent.ntimestamp(address()); }
+        public @NativeType("Uint64") long timestamp() { return SDL_AudioDeviceEvent.ntimestamp(address()); }
         /** @return the value of the {@code which} field. */
-        @NativeType("SDL_AudioDeviceID")
-        public int which() { return SDL_AudioDeviceEvent.nwhich(address()); }
+        public @NativeType("SDL_AudioDeviceID") int which() { return SDL_AudioDeviceEvent.nwhich(address()); }
         /** @return the value of the {@code recording} field. */
-        @NativeType("bool")
-        public boolean recording() { return SDL_AudioDeviceEvent.nrecording(address()); }
+        public @NativeType("bool") boolean recording() { return SDL_AudioDeviceEvent.nrecording(address()); }
 
         /** Sets the specified value to the {@code type} field. */
         public SDL_AudioDeviceEvent.Buffer type(@NativeType("SDL_EventType") int value) { SDL_AudioDeviceEvent.ntype(address(), value); return this; }

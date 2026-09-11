@@ -14,7 +14,6 @@ import org.lwjgl.system.*;
 
 import static org.lwjgl.system.Checks.*;
 import static org.lwjgl.system.MemoryUtil.*;
-import static org.lwjgl.system.MemoryStack.*;
 
 /**
  * <pre>{@code
@@ -46,7 +45,7 @@ public class XXH32State extends Struct<XXH32State> implements NativeResource {
         RESERVED;
 
     static {
-        Layout layout = __struct(
+        var layout = __struct(
             __member(4),
             __member(4),
             __array(4, 4),
@@ -82,36 +81,29 @@ public class XXH32State extends Struct<XXH32State> implements NativeResource {
      * <p>The created instance holds a strong reference to the container object.</p>
      */
     public XXH32State(ByteBuffer container) {
-        super(memAddress(container), __checkContainer(container, SIZEOF));
+        __checkContainer(container, SIZEOF);
+        super(memAddress(container), container);
     }
 
     @Override
     public int sizeof() { return SIZEOF; }
 
     /** @return the value of the {@code total_len_32} field. */
-    @NativeType("XXH32_hash_t")
-    public int total_len_32() { return ntotal_len_32(address()); }
+    public @NativeType("XXH32_hash_t") int total_len_32() { return ntotal_len_32(address()); }
     /** @return the value of the {@code large_len} field. */
-    @NativeType("XXH32_hash_t")
-    public int large_len() { return nlarge_len(address()); }
+    public @NativeType("XXH32_hash_t") int large_len() { return nlarge_len(address()); }
     /** @return a {@link IntBuffer} view of the {@code acc} field. */
-    @NativeType("XXH32_hash_t[4]")
-    public IntBuffer acc() { return nacc(address()); }
+    public @NativeType("XXH32_hash_t[4]") IntBuffer acc() { return nacc(address()); }
     /** @return the value at the specified index of the {@code acc} field. */
-    @NativeType("XXH32_hash_t")
-    public int acc(int index) { return nacc(address(), index); }
+    public @NativeType("XXH32_hash_t") int acc(int index) { return nacc(address(), index); }
     /** @return a {@link ByteBuffer} view of the {@code buffer} field. */
-    @NativeType("unsigned char[16]")
-    public ByteBuffer buffer() { return nbuffer(address()); }
+    public @NativeType("unsigned char[16]") ByteBuffer buffer() { return nbuffer(address()); }
     /** @return the value at the specified index of the {@code buffer} field. */
-    @NativeType("unsigned char")
-    public byte buffer(int index) { return nbuffer(address(), index); }
+    public @NativeType("unsigned char") byte buffer(int index) { return nbuffer(address(), index); }
     /** @return the value of the {@code bufferedSize} field. */
-    @NativeType("XXH32_hash_t")
-    public int bufferedSize() { return nbufferedSize(address()); }
+    public @NativeType("XXH32_hash_t") int bufferedSize() { return nbufferedSize(address()); }
     /** @return the value of the {@code reserved} field. */
-    @NativeType("XXH32_hash_t")
-    public int reserved() { return nreserved(address()); }
+    public @NativeType("XXH32_hash_t") int reserved() { return nreserved(address()); }
 
     // -----------------------------------
 
@@ -127,7 +119,7 @@ public class XXH32State extends Struct<XXH32State> implements NativeResource {
 
     /** Returns a new {@code XXH32State} instance allocated with {@link BufferUtils}. */
     public static XXH32State create() {
-        ByteBuffer container = BufferUtils.createByteBuffer(SIZEOF);
+        var container = BufferUtils.createByteBuffer(SIZEOF);
         return new XXH32State(memAddress(container), container);
     }
 
@@ -165,7 +157,7 @@ public class XXH32State extends Struct<XXH32State> implements NativeResource {
      * @param capacity the buffer capacity
      */
     public static XXH32State.Buffer create(int capacity) {
-        ByteBuffer container = __create(capacity, SIZEOF);
+        var container = __create(capacity, SIZEOF);
         return new Buffer(memAddress(container), container, -1, 0, capacity, capacity);
     }
 
@@ -224,25 +216,21 @@ public class XXH32State extends Struct<XXH32State> implements NativeResource {
 
     // -----------------------------------
 
-    /** Unsafe version of {@link #total_len_32}. */
+    /** Unsafe version of {@link #total_len_32() total_len_32}. */
     public static int ntotal_len_32(long struct) { return memGetInt(struct + XXH32State.TOTAL_LEN_32); }
-    /** Unsafe version of {@link #large_len}. */
+    /** Unsafe version of {@link #large_len() large_len}. */
     public static int nlarge_len(long struct) { return memGetInt(struct + XXH32State.LARGE_LEN); }
-    /** Unsafe version of {@link #acc}. */
+    /** Unsafe version of {@link #acc() acc}. */
     public static IntBuffer nacc(long struct) { return memIntBuffer(struct + XXH32State.ACC, 4); }
     /** Unsafe version of {@link #acc(int) acc}. */
-    public static int nacc(long struct, int index) {
-        return memGetInt(struct + XXH32State.ACC + check(index, 4) * 4);
-    }
-    /** Unsafe version of {@link #buffer}. */
+    public static int nacc(long struct, int index) { return memGetInt(struct + XXH32State.ACC + check(index, 4) * 4); }
+    /** Unsafe version of {@link #buffer() buffer}. */
     public static ByteBuffer nbuffer(long struct) { return memByteBuffer(struct + XXH32State.BUFFER, 16); }
     /** Unsafe version of {@link #buffer(int) buffer}. */
-    public static byte nbuffer(long struct, int index) {
-        return memGetByte(struct + XXH32State.BUFFER + check(index, 16) * 1);
-    }
-    /** Unsafe version of {@link #bufferedSize}. */
+    public static byte nbuffer(long struct, int index) { return memGetByte(struct + XXH32State.BUFFER + check(index, 16) * 1); }
+    /** Unsafe version of {@link #bufferedSize() bufferedSize}. */
     public static int nbufferedSize(long struct) { return memGetInt(struct + XXH32State.BUFFEREDSIZE); }
-    /** Unsafe version of {@link #reserved}. */
+    /** Unsafe version of {@link #reserved() reserved}. */
     public static int nreserved(long struct) { return memGetInt(struct + XXH32State.RESERVED); }
 
     // -----------------------------------
@@ -289,29 +277,21 @@ public class XXH32State extends Struct<XXH32State> implements NativeResource {
         }
 
         /** @return the value of the {@code total_len_32} field. */
-        @NativeType("XXH32_hash_t")
-        public int total_len_32() { return XXH32State.ntotal_len_32(address()); }
+        public @NativeType("XXH32_hash_t") int total_len_32() { return XXH32State.ntotal_len_32(address()); }
         /** @return the value of the {@code large_len} field. */
-        @NativeType("XXH32_hash_t")
-        public int large_len() { return XXH32State.nlarge_len(address()); }
+        public @NativeType("XXH32_hash_t") int large_len() { return XXH32State.nlarge_len(address()); }
         /** @return a {@link IntBuffer} view of the {@code acc} field. */
-        @NativeType("XXH32_hash_t[4]")
-        public IntBuffer acc() { return XXH32State.nacc(address()); }
+        public @NativeType("XXH32_hash_t[4]") IntBuffer acc() { return XXH32State.nacc(address()); }
         /** @return the value at the specified index of the {@code acc} field. */
-        @NativeType("XXH32_hash_t")
-        public int acc(int index) { return XXH32State.nacc(address(), index); }
+        public @NativeType("XXH32_hash_t") int acc(int index) { return XXH32State.nacc(address(), index); }
         /** @return a {@link ByteBuffer} view of the {@code buffer} field. */
-        @NativeType("unsigned char[16]")
-        public ByteBuffer buffer() { return XXH32State.nbuffer(address()); }
+        public @NativeType("unsigned char[16]") ByteBuffer buffer() { return XXH32State.nbuffer(address()); }
         /** @return the value at the specified index of the {@code buffer} field. */
-        @NativeType("unsigned char")
-        public byte buffer(int index) { return XXH32State.nbuffer(address(), index); }
+        public @NativeType("unsigned char") byte buffer(int index) { return XXH32State.nbuffer(address(), index); }
         /** @return the value of the {@code bufferedSize} field. */
-        @NativeType("XXH32_hash_t")
-        public int bufferedSize() { return XXH32State.nbufferedSize(address()); }
+        public @NativeType("XXH32_hash_t") int bufferedSize() { return XXH32State.nbufferedSize(address()); }
         /** @return the value of the {@code reserved} field. */
-        @NativeType("XXH32_hash_t")
-        public int reserved() { return XXH32State.nreserved(address()); }
+        public @NativeType("XXH32_hash_t") int reserved() { return XXH32State.nreserved(address()); }
 
     }
 

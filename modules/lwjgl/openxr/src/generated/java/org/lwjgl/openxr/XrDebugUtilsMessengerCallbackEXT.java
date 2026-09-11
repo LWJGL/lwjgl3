@@ -8,41 +8,31 @@ package org.lwjgl.openxr;
 import org.jspecify.annotations.*;
 
 import org.lwjgl.system.*;
+import org.lwjgl.system.ffm.*;
 
 import static org.lwjgl.system.MemoryUtil.*;
+import static org.lwjgl.system.ffm.FFM.*;
 
 /** Callback function: {@link #invoke PFN_xrDebugUtilsMessengerCallbackEXT} */
-public abstract class XrDebugUtilsMessengerCallbackEXT extends Callback implements XrDebugUtilsMessengerCallbackEXTI {
+@FunctionalInterface
+@NativeType("PFN_xrDebugUtilsMessengerCallbackEXT")
+public interface XrDebugUtilsMessengerCallbackEXT extends Callback {
 
-    /**
-     * Creates a {@code XrDebugUtilsMessengerCallbackEXT} instance from the specified function pointer.
-     *
-     * @return the new {@code XrDebugUtilsMessengerCallbackEXT}
-     */
-    public static XrDebugUtilsMessengerCallbackEXT create(long functionPointer) { return create(Callback.get(functionPointer), functionPointer); }
+    UpcallBinder<XrDebugUtilsMessengerCallbackEXT> $ = ffmUpcall(XrDebugUtilsMessengerCallbackEXT.class, XR.LazyInit.BINDER_CONFIG);
+
+    @Override
+    default UpcallBinder<XrDebugUtilsMessengerCallbackEXT> binder() { return $; }
+
+    /** Creates a {@code XrDebugUtilsMessengerCallbackEXT} instance from the specified function pointer. */
+    static XrDebugUtilsMessengerCallbackEXT create(long functionPointer) { return $.container(Upcalls.get(functionPointer), functionPointer); }
 
     /** Like {@link #create(long) create}, but returns {@code null} if {@code functionPointer} is {@code NULL}. */
-    public static @Nullable XrDebugUtilsMessengerCallbackEXT createSafe(long functionPointer) { return functionPointer == NULL ? null : create(functionPointer); }
+    static @Nullable XrDebugUtilsMessengerCallbackEXT createSafe(long functionPointer) { return functionPointer == NULL ? null : create(functionPointer); }
 
-    /** Creates a {@code XrDebugUtilsMessengerCallbackEXT} instance that delegates to the specified {@code XrDebugUtilsMessengerCallbackEXTI} instance. */
-    public static XrDebugUtilsMessengerCallbackEXT create(XrDebugUtilsMessengerCallbackEXTI instance) { return create(instance, instance.address()); }
+    /** Creates a {@code XrDebugUtilsMessengerCallbackEXT} instance that delegates to the specified callback. */
+    static XrDebugUtilsMessengerCallbackEXT create(XrDebugUtilsMessengerCallbackEXT instance) { return $.container(instance, instance.address()); }
 
-    private static XrDebugUtilsMessengerCallbackEXT create(XrDebugUtilsMessengerCallbackEXTI instance, long functionPointer) {
-        return instance instanceof XrDebugUtilsMessengerCallbackEXT
-            ? (XrDebugUtilsMessengerCallbackEXT)instance
-            : new XrDebugUtilsMessengerCallbackEXT(functionPointer) {
-                @Override public int invoke(long messageSeverity, long messageTypes, long callbackData, long userData) {
-                    return instance.invoke(messageSeverity, messageTypes, callbackData, userData);
-                }
-            };
-    }
-
-    protected XrDebugUtilsMessengerCallbackEXT() {
-        super(DESCRIPTOR);
-    }
-
-    XrDebugUtilsMessengerCallbackEXT(long functionPointer) {
-        super(functionPointer);
-    }
+    /** {@code XrBool32 (* PFN_xrDebugUtilsMessengerCallbackEXT) (XrDebugUtilsMessageSeverityFlagsEXT messageSeverity, XrDebugUtilsMessageTypeFlagsEXT messageTypes, XrDebugUtilsMessengerCallbackDataEXT const * callbackData, void * userData)} */
+    @NativeType("XrBool32") int invoke(@NativeType("XrDebugUtilsMessageSeverityFlagsEXT") long messageSeverity, @NativeType("XrDebugUtilsMessageTypeFlagsEXT") long messageTypes, @FFMPointer @NativeType("XrDebugUtilsMessengerCallbackDataEXT const *") long callbackData, @FFMPointer @NativeType("void *") long userData);
 
 }

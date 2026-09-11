@@ -13,7 +13,6 @@ import org.lwjgl.*;
 import org.lwjgl.system.*;
 
 import static org.lwjgl.system.MemoryUtil.*;
-import static org.lwjgl.system.MemoryStack.*;
 
 /**
  * <pre>{@code
@@ -38,7 +37,7 @@ public class VkPhysicalDeviceShaderQuadControlFeaturesKHR extends Struct<VkPhysi
         SHADERQUADCONTROL;
 
     static {
-        Layout layout = __struct(
+        var layout = __struct(
             __member(4),
             __member(POINTER_SIZE),
             __member(4)
@@ -68,21 +67,19 @@ public class VkPhysicalDeviceShaderQuadControlFeaturesKHR extends Struct<VkPhysi
      * <p>The created instance holds a strong reference to the container object.</p>
      */
     public VkPhysicalDeviceShaderQuadControlFeaturesKHR(ByteBuffer container) {
-        super(memAddress(container), __checkContainer(container, SIZEOF));
+        __checkContainer(container, SIZEOF);
+        super(memAddress(container), container);
     }
 
     @Override
     public int sizeof() { return SIZEOF; }
 
     /** @return the value of the {@code sType} field. */
-    @NativeType("VkStructureType")
-    public int sType() { return nsType(address()); }
+    public @NativeType("VkStructureType") int sType() { return nsType(address()); }
     /** @return the value of the {@code pNext} field. */
-    @NativeType("void *")
-    public long pNext() { return npNext(address()); }
+    public @NativeType("void *") long pNext() { return npNext(address()); }
     /** @return the value of the {@code shaderQuadControl} field. */
-    @NativeType("VkBool32")
-    public boolean shaderQuadControl() { return nshaderQuadControl(address()) != 0; }
+    public @NativeType("VkBool32") boolean shaderQuadControl() { return nshaderQuadControl(address()) != 0; }
 
     /** Sets the specified value to the {@code sType} field. */
     public VkPhysicalDeviceShaderQuadControlFeaturesKHR sType(@NativeType("VkStructureType") int value) { nsType(address(), value); return this; }
@@ -102,7 +99,6 @@ public class VkPhysicalDeviceShaderQuadControlFeaturesKHR extends Struct<VkPhysi
         sType(sType);
         pNext(pNext);
         shaderQuadControl(shaderQuadControl);
-
         return this;
     }
 
@@ -132,7 +128,7 @@ public class VkPhysicalDeviceShaderQuadControlFeaturesKHR extends Struct<VkPhysi
 
     /** Returns a new {@code VkPhysicalDeviceShaderQuadControlFeaturesKHR} instance allocated with {@link BufferUtils}. */
     public static VkPhysicalDeviceShaderQuadControlFeaturesKHR create() {
-        ByteBuffer container = BufferUtils.createByteBuffer(SIZEOF);
+        var container = BufferUtils.createByteBuffer(SIZEOF);
         return new VkPhysicalDeviceShaderQuadControlFeaturesKHR(memAddress(container), container);
     }
 
@@ -170,7 +166,7 @@ public class VkPhysicalDeviceShaderQuadControlFeaturesKHR extends Struct<VkPhysi
      * @param capacity the buffer capacity
      */
     public static VkPhysicalDeviceShaderQuadControlFeaturesKHR.Buffer create(int capacity) {
-        ByteBuffer container = __create(capacity, SIZEOF);
+        var container = __create(capacity, SIZEOF);
         return new Buffer(memAddress(container), container, -1, 0, capacity, capacity);
     }
 
@@ -229,11 +225,11 @@ public class VkPhysicalDeviceShaderQuadControlFeaturesKHR extends Struct<VkPhysi
 
     // -----------------------------------
 
-    /** Unsafe version of {@link #sType}. */
+    /** Unsafe version of {@link #sType() sType}. */
     public static int nsType(long struct) { return memGetInt(struct + VkPhysicalDeviceShaderQuadControlFeaturesKHR.STYPE); }
-    /** Unsafe version of {@link #pNext}. */
+    /** Unsafe version of {@link #pNext() pNext}. */
     public static long npNext(long struct) { return memGetAddress(struct + VkPhysicalDeviceShaderQuadControlFeaturesKHR.PNEXT); }
-    /** Unsafe version of {@link #shaderQuadControl}. */
+    /** Unsafe version of {@link #shaderQuadControl() shaderQuadControl}. */
     public static int nshaderQuadControl(long struct) { return memGetInt(struct + VkPhysicalDeviceShaderQuadControlFeaturesKHR.SHADERQUADCONTROL); }
 
     /** Unsafe version of {@link #sType(int) sType}. */
@@ -287,14 +283,11 @@ public class VkPhysicalDeviceShaderQuadControlFeaturesKHR extends Struct<VkPhysi
         }
 
         /** @return the value of the {@code sType} field. */
-        @NativeType("VkStructureType")
-        public int sType() { return VkPhysicalDeviceShaderQuadControlFeaturesKHR.nsType(address()); }
+        public @NativeType("VkStructureType") int sType() { return VkPhysicalDeviceShaderQuadControlFeaturesKHR.nsType(address()); }
         /** @return the value of the {@code pNext} field. */
-        @NativeType("void *")
-        public long pNext() { return VkPhysicalDeviceShaderQuadControlFeaturesKHR.npNext(address()); }
+        public @NativeType("void *") long pNext() { return VkPhysicalDeviceShaderQuadControlFeaturesKHR.npNext(address()); }
         /** @return the value of the {@code shaderQuadControl} field. */
-        @NativeType("VkBool32")
-        public boolean shaderQuadControl() { return VkPhysicalDeviceShaderQuadControlFeaturesKHR.nshaderQuadControl(address()) != 0; }
+        public @NativeType("VkBool32") boolean shaderQuadControl() { return VkPhysicalDeviceShaderQuadControlFeaturesKHR.nshaderQuadControl(address()) != 0; }
 
         /** Sets the specified value to the {@code sType} field. */
         public VkPhysicalDeviceShaderQuadControlFeaturesKHR.Buffer sType(@NativeType("VkStructureType") int value) { VkPhysicalDeviceShaderQuadControlFeaturesKHR.nsType(address(), value); return this; }

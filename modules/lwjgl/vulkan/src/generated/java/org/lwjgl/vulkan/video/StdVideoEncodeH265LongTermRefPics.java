@@ -14,8 +14,6 @@ import org.lwjgl.system.*;
 
 import static org.lwjgl.system.Checks.*;
 import static org.lwjgl.system.MemoryUtil.*;
-import static org.lwjgl.system.MemoryStack.*;
-
 import static org.lwjgl.vulkan.video.STDVulkanVideoCodecH265.*;
 
 /**
@@ -49,7 +47,7 @@ public class StdVideoEncodeH265LongTermRefPics extends Struct<StdVideoEncodeH265
         DELTA_POC_MSB_CYCLE_LT;
 
     static {
-        Layout layout = __struct(
+        var layout = __struct(
             __member(1),
             __member(1),
             __array(1, STD_VIDEO_H265_MAX_LONG_TERM_REF_PICS_SPS),
@@ -87,45 +85,35 @@ public class StdVideoEncodeH265LongTermRefPics extends Struct<StdVideoEncodeH265
      * <p>The created instance holds a strong reference to the container object.</p>
      */
     public StdVideoEncodeH265LongTermRefPics(ByteBuffer container) {
-        super(memAddress(container), __checkContainer(container, SIZEOF));
+        __checkContainer(container, SIZEOF);
+        super(memAddress(container), container);
     }
 
     @Override
     public int sizeof() { return SIZEOF; }
 
     /** @return the value of the {@code num_long_term_sps} field. */
-    @NativeType("uint8_t")
-    public byte num_long_term_sps() { return nnum_long_term_sps(address()); }
+    public @NativeType("uint8_t") byte num_long_term_sps() { return nnum_long_term_sps(address()); }
     /** @return the value of the {@code num_long_term_pics} field. */
-    @NativeType("uint8_t")
-    public byte num_long_term_pics() { return nnum_long_term_pics(address()); }
+    public @NativeType("uint8_t") byte num_long_term_pics() { return nnum_long_term_pics(address()); }
     /** @return a {@link ByteBuffer} view of the {@code lt_idx_sps} field. */
-    @NativeType("uint8_t[STD_VIDEO_H265_MAX_LONG_TERM_REF_PICS_SPS]")
-    public ByteBuffer lt_idx_sps() { return nlt_idx_sps(address()); }
+    public @NativeType("uint8_t[STD_VIDEO_H265_MAX_LONG_TERM_REF_PICS_SPS]") ByteBuffer lt_idx_sps() { return nlt_idx_sps(address()); }
     /** @return the value at the specified index of the {@code lt_idx_sps} field. */
-    @NativeType("uint8_t")
-    public byte lt_idx_sps(int index) { return nlt_idx_sps(address(), index); }
+    public @NativeType("uint8_t") byte lt_idx_sps(int index) { return nlt_idx_sps(address(), index); }
     /** @return a {@link ByteBuffer} view of the {@code poc_lsb_lt} field. */
-    @NativeType("uint8_t[STD_VIDEO_H265_MAX_LONG_TERM_PICS]")
-    public ByteBuffer poc_lsb_lt() { return npoc_lsb_lt(address()); }
+    public @NativeType("uint8_t[STD_VIDEO_H265_MAX_LONG_TERM_PICS]") ByteBuffer poc_lsb_lt() { return npoc_lsb_lt(address()); }
     /** @return the value at the specified index of the {@code poc_lsb_lt} field. */
-    @NativeType("uint8_t")
-    public byte poc_lsb_lt(int index) { return npoc_lsb_lt(address(), index); }
+    public @NativeType("uint8_t") byte poc_lsb_lt(int index) { return npoc_lsb_lt(address(), index); }
     /** @return the value of the {@code used_by_curr_pic_lt_flag} field. */
-    @NativeType("uint16_t")
-    public short used_by_curr_pic_lt_flag() { return nused_by_curr_pic_lt_flag(address()); }
+    public @NativeType("uint16_t") short used_by_curr_pic_lt_flag() { return nused_by_curr_pic_lt_flag(address()); }
     /** @return a {@link ByteBuffer} view of the {@code delta_poc_msb_present_flag} field. */
-    @NativeType("uint8_t[STD_VIDEO_H265_MAX_DELTA_POC]")
-    public ByteBuffer delta_poc_msb_present_flag() { return ndelta_poc_msb_present_flag(address()); }
+    public @NativeType("uint8_t[STD_VIDEO_H265_MAX_DELTA_POC]") ByteBuffer delta_poc_msb_present_flag() { return ndelta_poc_msb_present_flag(address()); }
     /** @return the value at the specified index of the {@code delta_poc_msb_present_flag} field. */
-    @NativeType("uint8_t")
-    public byte delta_poc_msb_present_flag(int index) { return ndelta_poc_msb_present_flag(address(), index); }
+    public @NativeType("uint8_t") byte delta_poc_msb_present_flag(int index) { return ndelta_poc_msb_present_flag(address(), index); }
     /** @return a {@link ByteBuffer} view of the {@code delta_poc_msb_cycle_lt} field. */
-    @NativeType("uint8_t[STD_VIDEO_H265_MAX_DELTA_POC]")
-    public ByteBuffer delta_poc_msb_cycle_lt() { return ndelta_poc_msb_cycle_lt(address()); }
+    public @NativeType("uint8_t[STD_VIDEO_H265_MAX_DELTA_POC]") ByteBuffer delta_poc_msb_cycle_lt() { return ndelta_poc_msb_cycle_lt(address()); }
     /** @return the value at the specified index of the {@code delta_poc_msb_cycle_lt} field. */
-    @NativeType("uint8_t")
-    public byte delta_poc_msb_cycle_lt(int index) { return ndelta_poc_msb_cycle_lt(address(), index); }
+    public @NativeType("uint8_t") byte delta_poc_msb_cycle_lt(int index) { return ndelta_poc_msb_cycle_lt(address(), index); }
 
     /** Sets the specified value to the {@code num_long_term_sps} field. */
     public StdVideoEncodeH265LongTermRefPics num_long_term_sps(@NativeType("uint8_t") byte value) { nnum_long_term_sps(address(), value); return this; }
@@ -167,7 +155,6 @@ public class StdVideoEncodeH265LongTermRefPics extends Struct<StdVideoEncodeH265
         used_by_curr_pic_lt_flag(used_by_curr_pic_lt_flag);
         delta_poc_msb_present_flag(delta_poc_msb_present_flag);
         delta_poc_msb_cycle_lt(delta_poc_msb_cycle_lt);
-
         return this;
     }
 
@@ -197,7 +184,7 @@ public class StdVideoEncodeH265LongTermRefPics extends Struct<StdVideoEncodeH265
 
     /** Returns a new {@code StdVideoEncodeH265LongTermRefPics} instance allocated with {@link BufferUtils}. */
     public static StdVideoEncodeH265LongTermRefPics create() {
-        ByteBuffer container = BufferUtils.createByteBuffer(SIZEOF);
+        var container = BufferUtils.createByteBuffer(SIZEOF);
         return new StdVideoEncodeH265LongTermRefPics(memAddress(container), container);
     }
 
@@ -235,7 +222,7 @@ public class StdVideoEncodeH265LongTermRefPics extends Struct<StdVideoEncodeH265
      * @param capacity the buffer capacity
      */
     public static StdVideoEncodeH265LongTermRefPics.Buffer create(int capacity) {
-        ByteBuffer container = __create(capacity, SIZEOF);
+        var container = __create(capacity, SIZEOF);
         return new Buffer(memAddress(container), container, -1, 0, capacity, capacity);
     }
 
@@ -294,36 +281,28 @@ public class StdVideoEncodeH265LongTermRefPics extends Struct<StdVideoEncodeH265
 
     // -----------------------------------
 
-    /** Unsafe version of {@link #num_long_term_sps}. */
+    /** Unsafe version of {@link #num_long_term_sps() num_long_term_sps}. */
     public static byte nnum_long_term_sps(long struct) { return memGetByte(struct + StdVideoEncodeH265LongTermRefPics.NUM_LONG_TERM_SPS); }
-    /** Unsafe version of {@link #num_long_term_pics}. */
+    /** Unsafe version of {@link #num_long_term_pics() num_long_term_pics}. */
     public static byte nnum_long_term_pics(long struct) { return memGetByte(struct + StdVideoEncodeH265LongTermRefPics.NUM_LONG_TERM_PICS); }
-    /** Unsafe version of {@link #lt_idx_sps}. */
+    /** Unsafe version of {@link #lt_idx_sps() lt_idx_sps}. */
     public static ByteBuffer nlt_idx_sps(long struct) { return memByteBuffer(struct + StdVideoEncodeH265LongTermRefPics.LT_IDX_SPS, STD_VIDEO_H265_MAX_LONG_TERM_REF_PICS_SPS); }
     /** Unsafe version of {@link #lt_idx_sps(int) lt_idx_sps}. */
-    public static byte nlt_idx_sps(long struct, int index) {
-        return memGetByte(struct + StdVideoEncodeH265LongTermRefPics.LT_IDX_SPS + check(index, STD_VIDEO_H265_MAX_LONG_TERM_REF_PICS_SPS) * 1);
-    }
-    /** Unsafe version of {@link #poc_lsb_lt}. */
+    public static byte nlt_idx_sps(long struct, int index) { return memGetByte(struct + StdVideoEncodeH265LongTermRefPics.LT_IDX_SPS + check(index, STD_VIDEO_H265_MAX_LONG_TERM_REF_PICS_SPS) * 1); }
+    /** Unsafe version of {@link #poc_lsb_lt() poc_lsb_lt}. */
     public static ByteBuffer npoc_lsb_lt(long struct) { return memByteBuffer(struct + StdVideoEncodeH265LongTermRefPics.POC_LSB_LT, STD_VIDEO_H265_MAX_LONG_TERM_PICS); }
     /** Unsafe version of {@link #poc_lsb_lt(int) poc_lsb_lt}. */
-    public static byte npoc_lsb_lt(long struct, int index) {
-        return memGetByte(struct + StdVideoEncodeH265LongTermRefPics.POC_LSB_LT + check(index, STD_VIDEO_H265_MAX_LONG_TERM_PICS) * 1);
-    }
-    /** Unsafe version of {@link #used_by_curr_pic_lt_flag}. */
+    public static byte npoc_lsb_lt(long struct, int index) { return memGetByte(struct + StdVideoEncodeH265LongTermRefPics.POC_LSB_LT + check(index, STD_VIDEO_H265_MAX_LONG_TERM_PICS) * 1); }
+    /** Unsafe version of {@link #used_by_curr_pic_lt_flag() used_by_curr_pic_lt_flag}. */
     public static short nused_by_curr_pic_lt_flag(long struct) { return memGetShort(struct + StdVideoEncodeH265LongTermRefPics.USED_BY_CURR_PIC_LT_FLAG); }
-    /** Unsafe version of {@link #delta_poc_msb_present_flag}. */
+    /** Unsafe version of {@link #delta_poc_msb_present_flag() delta_poc_msb_present_flag}. */
     public static ByteBuffer ndelta_poc_msb_present_flag(long struct) { return memByteBuffer(struct + StdVideoEncodeH265LongTermRefPics.DELTA_POC_MSB_PRESENT_FLAG, STD_VIDEO_H265_MAX_DELTA_POC); }
     /** Unsafe version of {@link #delta_poc_msb_present_flag(int) delta_poc_msb_present_flag}. */
-    public static byte ndelta_poc_msb_present_flag(long struct, int index) {
-        return memGetByte(struct + StdVideoEncodeH265LongTermRefPics.DELTA_POC_MSB_PRESENT_FLAG + check(index, STD_VIDEO_H265_MAX_DELTA_POC) * 1);
-    }
-    /** Unsafe version of {@link #delta_poc_msb_cycle_lt}. */
+    public static byte ndelta_poc_msb_present_flag(long struct, int index) { return memGetByte(struct + StdVideoEncodeH265LongTermRefPics.DELTA_POC_MSB_PRESENT_FLAG + check(index, STD_VIDEO_H265_MAX_DELTA_POC) * 1); }
+    /** Unsafe version of {@link #delta_poc_msb_cycle_lt() delta_poc_msb_cycle_lt}. */
     public static ByteBuffer ndelta_poc_msb_cycle_lt(long struct) { return memByteBuffer(struct + StdVideoEncodeH265LongTermRefPics.DELTA_POC_MSB_CYCLE_LT, STD_VIDEO_H265_MAX_DELTA_POC); }
     /** Unsafe version of {@link #delta_poc_msb_cycle_lt(int) delta_poc_msb_cycle_lt}. */
-    public static byte ndelta_poc_msb_cycle_lt(long struct, int index) {
-        return memGetByte(struct + StdVideoEncodeH265LongTermRefPics.DELTA_POC_MSB_CYCLE_LT + check(index, STD_VIDEO_H265_MAX_DELTA_POC) * 1);
-    }
+    public static byte ndelta_poc_msb_cycle_lt(long struct, int index) { return memGetByte(struct + StdVideoEncodeH265LongTermRefPics.DELTA_POC_MSB_CYCLE_LT + check(index, STD_VIDEO_H265_MAX_DELTA_POC) * 1); }
 
     /** Unsafe version of {@link #num_long_term_sps(byte) num_long_term_sps}. */
     public static void nnum_long_term_sps(long struct, byte value) { memPutByte(struct + StdVideoEncodeH265LongTermRefPics.NUM_LONG_TERM_SPS, value); }
@@ -331,42 +310,42 @@ public class StdVideoEncodeH265LongTermRefPics extends Struct<StdVideoEncodeH265
     public static void nnum_long_term_pics(long struct, byte value) { memPutByte(struct + StdVideoEncodeH265LongTermRefPics.NUM_LONG_TERM_PICS, value); }
     /** Unsafe version of {@link #lt_idx_sps(ByteBuffer) lt_idx_sps}. */
     public static void nlt_idx_sps(long struct, ByteBuffer value) {
-        if (CHECKS) { checkGT(value, STD_VIDEO_H265_MAX_LONG_TERM_REF_PICS_SPS); }
+        if (CHECKS) {
+            checkGT(value, STD_VIDEO_H265_MAX_LONG_TERM_REF_PICS_SPS);
+        }
         memCopy(memAddress(value), struct + StdVideoEncodeH265LongTermRefPics.LT_IDX_SPS, value.remaining() * 1);
     }
     /** Unsafe version of {@link #lt_idx_sps(int, byte) lt_idx_sps}. */
-    public static void nlt_idx_sps(long struct, int index, byte value) {
-        memPutByte(struct + StdVideoEncodeH265LongTermRefPics.LT_IDX_SPS + check(index, STD_VIDEO_H265_MAX_LONG_TERM_REF_PICS_SPS) * 1, value);
-    }
+    public static void nlt_idx_sps(long struct, int index, byte value) { memPutByte(struct + StdVideoEncodeH265LongTermRefPics.LT_IDX_SPS + check(index, STD_VIDEO_H265_MAX_LONG_TERM_REF_PICS_SPS) * 1, value); }
     /** Unsafe version of {@link #poc_lsb_lt(ByteBuffer) poc_lsb_lt}. */
     public static void npoc_lsb_lt(long struct, ByteBuffer value) {
-        if (CHECKS) { checkGT(value, STD_VIDEO_H265_MAX_LONG_TERM_PICS); }
+        if (CHECKS) {
+            checkGT(value, STD_VIDEO_H265_MAX_LONG_TERM_PICS);
+        }
         memCopy(memAddress(value), struct + StdVideoEncodeH265LongTermRefPics.POC_LSB_LT, value.remaining() * 1);
     }
     /** Unsafe version of {@link #poc_lsb_lt(int, byte) poc_lsb_lt}. */
-    public static void npoc_lsb_lt(long struct, int index, byte value) {
-        memPutByte(struct + StdVideoEncodeH265LongTermRefPics.POC_LSB_LT + check(index, STD_VIDEO_H265_MAX_LONG_TERM_PICS) * 1, value);
-    }
+    public static void npoc_lsb_lt(long struct, int index, byte value) { memPutByte(struct + StdVideoEncodeH265LongTermRefPics.POC_LSB_LT + check(index, STD_VIDEO_H265_MAX_LONG_TERM_PICS) * 1, value); }
     /** Unsafe version of {@link #used_by_curr_pic_lt_flag(short) used_by_curr_pic_lt_flag}. */
     public static void nused_by_curr_pic_lt_flag(long struct, short value) { memPutShort(struct + StdVideoEncodeH265LongTermRefPics.USED_BY_CURR_PIC_LT_FLAG, value); }
     /** Unsafe version of {@link #delta_poc_msb_present_flag(ByteBuffer) delta_poc_msb_present_flag}. */
     public static void ndelta_poc_msb_present_flag(long struct, ByteBuffer value) {
-        if (CHECKS) { checkGT(value, STD_VIDEO_H265_MAX_DELTA_POC); }
+        if (CHECKS) {
+            checkGT(value, STD_VIDEO_H265_MAX_DELTA_POC);
+        }
         memCopy(memAddress(value), struct + StdVideoEncodeH265LongTermRefPics.DELTA_POC_MSB_PRESENT_FLAG, value.remaining() * 1);
     }
     /** Unsafe version of {@link #delta_poc_msb_present_flag(int, byte) delta_poc_msb_present_flag}. */
-    public static void ndelta_poc_msb_present_flag(long struct, int index, byte value) {
-        memPutByte(struct + StdVideoEncodeH265LongTermRefPics.DELTA_POC_MSB_PRESENT_FLAG + check(index, STD_VIDEO_H265_MAX_DELTA_POC) * 1, value);
-    }
+    public static void ndelta_poc_msb_present_flag(long struct, int index, byte value) { memPutByte(struct + StdVideoEncodeH265LongTermRefPics.DELTA_POC_MSB_PRESENT_FLAG + check(index, STD_VIDEO_H265_MAX_DELTA_POC) * 1, value); }
     /** Unsafe version of {@link #delta_poc_msb_cycle_lt(ByteBuffer) delta_poc_msb_cycle_lt}. */
     public static void ndelta_poc_msb_cycle_lt(long struct, ByteBuffer value) {
-        if (CHECKS) { checkGT(value, STD_VIDEO_H265_MAX_DELTA_POC); }
+        if (CHECKS) {
+            checkGT(value, STD_VIDEO_H265_MAX_DELTA_POC);
+        }
         memCopy(memAddress(value), struct + StdVideoEncodeH265LongTermRefPics.DELTA_POC_MSB_CYCLE_LT, value.remaining() * 1);
     }
     /** Unsafe version of {@link #delta_poc_msb_cycle_lt(int, byte) delta_poc_msb_cycle_lt}. */
-    public static void ndelta_poc_msb_cycle_lt(long struct, int index, byte value) {
-        memPutByte(struct + StdVideoEncodeH265LongTermRefPics.DELTA_POC_MSB_CYCLE_LT + check(index, STD_VIDEO_H265_MAX_DELTA_POC) * 1, value);
-    }
+    public static void ndelta_poc_msb_cycle_lt(long struct, int index, byte value) { memPutByte(struct + StdVideoEncodeH265LongTermRefPics.DELTA_POC_MSB_CYCLE_LT + check(index, STD_VIDEO_H265_MAX_DELTA_POC) * 1, value); }
 
     // -----------------------------------
 
@@ -412,38 +391,27 @@ public class StdVideoEncodeH265LongTermRefPics extends Struct<StdVideoEncodeH265
         }
 
         /** @return the value of the {@code num_long_term_sps} field. */
-        @NativeType("uint8_t")
-        public byte num_long_term_sps() { return StdVideoEncodeH265LongTermRefPics.nnum_long_term_sps(address()); }
+        public @NativeType("uint8_t") byte num_long_term_sps() { return StdVideoEncodeH265LongTermRefPics.nnum_long_term_sps(address()); }
         /** @return the value of the {@code num_long_term_pics} field. */
-        @NativeType("uint8_t")
-        public byte num_long_term_pics() { return StdVideoEncodeH265LongTermRefPics.nnum_long_term_pics(address()); }
+        public @NativeType("uint8_t") byte num_long_term_pics() { return StdVideoEncodeH265LongTermRefPics.nnum_long_term_pics(address()); }
         /** @return a {@link ByteBuffer} view of the {@code lt_idx_sps} field. */
-        @NativeType("uint8_t[STD_VIDEO_H265_MAX_LONG_TERM_REF_PICS_SPS]")
-        public ByteBuffer lt_idx_sps() { return StdVideoEncodeH265LongTermRefPics.nlt_idx_sps(address()); }
+        public @NativeType("uint8_t[STD_VIDEO_H265_MAX_LONG_TERM_REF_PICS_SPS]") ByteBuffer lt_idx_sps() { return StdVideoEncodeH265LongTermRefPics.nlt_idx_sps(address()); }
         /** @return the value at the specified index of the {@code lt_idx_sps} field. */
-        @NativeType("uint8_t")
-        public byte lt_idx_sps(int index) { return StdVideoEncodeH265LongTermRefPics.nlt_idx_sps(address(), index); }
+        public @NativeType("uint8_t") byte lt_idx_sps(int index) { return StdVideoEncodeH265LongTermRefPics.nlt_idx_sps(address(), index); }
         /** @return a {@link ByteBuffer} view of the {@code poc_lsb_lt} field. */
-        @NativeType("uint8_t[STD_VIDEO_H265_MAX_LONG_TERM_PICS]")
-        public ByteBuffer poc_lsb_lt() { return StdVideoEncodeH265LongTermRefPics.npoc_lsb_lt(address()); }
+        public @NativeType("uint8_t[STD_VIDEO_H265_MAX_LONG_TERM_PICS]") ByteBuffer poc_lsb_lt() { return StdVideoEncodeH265LongTermRefPics.npoc_lsb_lt(address()); }
         /** @return the value at the specified index of the {@code poc_lsb_lt} field. */
-        @NativeType("uint8_t")
-        public byte poc_lsb_lt(int index) { return StdVideoEncodeH265LongTermRefPics.npoc_lsb_lt(address(), index); }
+        public @NativeType("uint8_t") byte poc_lsb_lt(int index) { return StdVideoEncodeH265LongTermRefPics.npoc_lsb_lt(address(), index); }
         /** @return the value of the {@code used_by_curr_pic_lt_flag} field. */
-        @NativeType("uint16_t")
-        public short used_by_curr_pic_lt_flag() { return StdVideoEncodeH265LongTermRefPics.nused_by_curr_pic_lt_flag(address()); }
+        public @NativeType("uint16_t") short used_by_curr_pic_lt_flag() { return StdVideoEncodeH265LongTermRefPics.nused_by_curr_pic_lt_flag(address()); }
         /** @return a {@link ByteBuffer} view of the {@code delta_poc_msb_present_flag} field. */
-        @NativeType("uint8_t[STD_VIDEO_H265_MAX_DELTA_POC]")
-        public ByteBuffer delta_poc_msb_present_flag() { return StdVideoEncodeH265LongTermRefPics.ndelta_poc_msb_present_flag(address()); }
+        public @NativeType("uint8_t[STD_VIDEO_H265_MAX_DELTA_POC]") ByteBuffer delta_poc_msb_present_flag() { return StdVideoEncodeH265LongTermRefPics.ndelta_poc_msb_present_flag(address()); }
         /** @return the value at the specified index of the {@code delta_poc_msb_present_flag} field. */
-        @NativeType("uint8_t")
-        public byte delta_poc_msb_present_flag(int index) { return StdVideoEncodeH265LongTermRefPics.ndelta_poc_msb_present_flag(address(), index); }
+        public @NativeType("uint8_t") byte delta_poc_msb_present_flag(int index) { return StdVideoEncodeH265LongTermRefPics.ndelta_poc_msb_present_flag(address(), index); }
         /** @return a {@link ByteBuffer} view of the {@code delta_poc_msb_cycle_lt} field. */
-        @NativeType("uint8_t[STD_VIDEO_H265_MAX_DELTA_POC]")
-        public ByteBuffer delta_poc_msb_cycle_lt() { return StdVideoEncodeH265LongTermRefPics.ndelta_poc_msb_cycle_lt(address()); }
+        public @NativeType("uint8_t[STD_VIDEO_H265_MAX_DELTA_POC]") ByteBuffer delta_poc_msb_cycle_lt() { return StdVideoEncodeH265LongTermRefPics.ndelta_poc_msb_cycle_lt(address()); }
         /** @return the value at the specified index of the {@code delta_poc_msb_cycle_lt} field. */
-        @NativeType("uint8_t")
-        public byte delta_poc_msb_cycle_lt(int index) { return StdVideoEncodeH265LongTermRefPics.ndelta_poc_msb_cycle_lt(address(), index); }
+        public @NativeType("uint8_t") byte delta_poc_msb_cycle_lt(int index) { return StdVideoEncodeH265LongTermRefPics.ndelta_poc_msb_cycle_lt(address(), index); }
 
         /** Sets the specified value to the {@code num_long_term_sps} field. */
         public StdVideoEncodeH265LongTermRefPics.Buffer num_long_term_sps(@NativeType("uint8_t") byte value) { StdVideoEncodeH265LongTermRefPics.nnum_long_term_sps(address(), value); return this; }

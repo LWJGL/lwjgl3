@@ -14,7 +14,6 @@ import org.lwjgl.system.*;
 
 import static org.lwjgl.system.Checks.*;
 import static org.lwjgl.system.MemoryUtil.*;
-import static org.lwjgl.system.MemoryStack.*;
 
 /**
  * <pre>{@code
@@ -48,7 +47,7 @@ public class IOURingRestriction extends Struct<IOURingRestriction> implements Na
         RESV2;
 
     static {
-        Layout layout = __struct(
+        var layout = __struct(
             __member(2),
             __union(
                 __member(1),
@@ -86,24 +85,21 @@ public class IOURingRestriction extends Struct<IOURingRestriction> implements Na
      * <p>The created instance holds a strong reference to the container object.</p>
      */
     public IOURingRestriction(ByteBuffer container) {
-        super(memAddress(container), __checkContainer(container, SIZEOF));
+        __checkContainer(container, SIZEOF);
+        super(memAddress(container), container);
     }
 
     @Override
     public int sizeof() { return SIZEOF; }
 
     /** @return the value of the {@code opcode} field. */
-    @NativeType("__u16")
-    public short opcode() { return nopcode(address()); }
+    public @NativeType("__u16") short opcode() { return nopcode(address()); }
     /** @return the value of the {@code register_op} field. */
-    @NativeType("__u8")
-    public byte register_op() { return nregister_op(address()); }
+    public @NativeType("__u8") byte register_op() { return nregister_op(address()); }
     /** @return the value of the {@code sqe_op} field. */
-    @NativeType("__u8")
-    public byte sqe_op() { return nsqe_op(address()); }
+    public @NativeType("__u8") byte sqe_op() { return nsqe_op(address()); }
     /** @return the value of the {@code sqe_flags} field. */
-    @NativeType("__u8")
-    public byte sqe_flags() { return nsqe_flags(address()); }
+    public @NativeType("__u8") byte sqe_flags() { return nsqe_flags(address()); }
 
     /** Sets the specified value to the {@code opcode} field. */
     public IOURingRestriction opcode(@NativeType("__u16") short value) { nopcode(address(), value); return this; }
@@ -140,7 +136,7 @@ public class IOURingRestriction extends Struct<IOURingRestriction> implements Na
 
     /** Returns a new {@code IOURingRestriction} instance allocated with {@link BufferUtils}. */
     public static IOURingRestriction create() {
-        ByteBuffer container = BufferUtils.createByteBuffer(SIZEOF);
+        var container = BufferUtils.createByteBuffer(SIZEOF);
         return new IOURingRestriction(memAddress(container), container);
     }
 
@@ -178,7 +174,7 @@ public class IOURingRestriction extends Struct<IOURingRestriction> implements Na
      * @param capacity the buffer capacity
      */
     public static IOURingRestriction.Buffer create(int capacity) {
-        ByteBuffer container = __create(capacity, SIZEOF);
+        var container = __create(capacity, SIZEOF);
         return new Buffer(memAddress(container), container, -1, 0, capacity, capacity);
     }
 
@@ -237,19 +233,17 @@ public class IOURingRestriction extends Struct<IOURingRestriction> implements Na
 
     // -----------------------------------
 
-    /** Unsafe version of {@link #opcode}. */
+    /** Unsafe version of {@link #opcode() opcode}. */
     public static short nopcode(long struct) { return memGetShort(struct + IOURingRestriction.OPCODE); }
-    /** Unsafe version of {@link #register_op}. */
+    /** Unsafe version of {@link #register_op() register_op}. */
     public static byte nregister_op(long struct) { return memGetByte(struct + IOURingRestriction.REGISTER_OP); }
-    /** Unsafe version of {@link #sqe_op}. */
+    /** Unsafe version of {@link #sqe_op() sqe_op}. */
     public static byte nsqe_op(long struct) { return memGetByte(struct + IOURingRestriction.SQE_OP); }
-    /** Unsafe version of {@link #sqe_flags}. */
+    /** Unsafe version of {@link #sqe_flags() sqe_flags}. */
     public static byte nsqe_flags(long struct) { return memGetByte(struct + IOURingRestriction.SQE_FLAGS); }
     static byte nresv(long struct) { return memGetByte(struct + IOURingRestriction.RESV); }
     static IntBuffer nresv2(long struct) { return memIntBuffer(struct + IOURingRestriction.RESV2, 3); }
-    static int nresv2(long struct, int index) {
-        return memGetInt(struct + IOURingRestriction.RESV2 + check(index, 3) * 4);
-    }
+    static int nresv2(long struct, int index) { return memGetInt(struct + IOURingRestriction.RESV2 + check(index, 3) * 4); }
 
     /** Unsafe version of {@link #opcode(short) opcode}. */
     public static void nopcode(long struct, short value) { memPutShort(struct + IOURingRestriction.OPCODE, value); }
@@ -261,12 +255,12 @@ public class IOURingRestriction extends Struct<IOURingRestriction> implements Na
     public static void nsqe_flags(long struct, byte value) { memPutByte(struct + IOURingRestriction.SQE_FLAGS, value); }
     static void nresv(long struct, byte value) { memPutByte(struct + IOURingRestriction.RESV, value); }
     static void nresv2(long struct, IntBuffer value) {
-        if (CHECKS) { checkGT(value, 3); }
+        if (CHECKS) {
+            checkGT(value, 3);
+        }
         memCopy(memAddress(value), struct + IOURingRestriction.RESV2, value.remaining() * 4);
     }
-    static void nresv2(long struct, int index, int value) {
-        memPutInt(struct + IOURingRestriction.RESV2 + check(index, 3) * 4, value);
-    }
+    static void nresv2(long struct, int index, int value) { memPutInt(struct + IOURingRestriction.RESV2 + check(index, 3) * 4, value); }
 
     // -----------------------------------
 
@@ -312,17 +306,13 @@ public class IOURingRestriction extends Struct<IOURingRestriction> implements Na
         }
 
         /** @return the value of the {@code opcode} field. */
-        @NativeType("__u16")
-        public short opcode() { return IOURingRestriction.nopcode(address()); }
+        public @NativeType("__u16") short opcode() { return IOURingRestriction.nopcode(address()); }
         /** @return the value of the {@code register_op} field. */
-        @NativeType("__u8")
-        public byte register_op() { return IOURingRestriction.nregister_op(address()); }
+        public @NativeType("__u8") byte register_op() { return IOURingRestriction.nregister_op(address()); }
         /** @return the value of the {@code sqe_op} field. */
-        @NativeType("__u8")
-        public byte sqe_op() { return IOURingRestriction.nsqe_op(address()); }
+        public @NativeType("__u8") byte sqe_op() { return IOURingRestriction.nsqe_op(address()); }
         /** @return the value of the {@code sqe_flags} field. */
-        @NativeType("__u8")
-        public byte sqe_flags() { return IOURingRestriction.nsqe_flags(address()); }
+        public @NativeType("__u8") byte sqe_flags() { return IOURingRestriction.nsqe_flags(address()); }
 
         /** Sets the specified value to the {@code opcode} field. */
         public IOURingRestriction.Buffer opcode(@NativeType("__u16") short value) { IOURingRestriction.nopcode(address(), value); return this; }

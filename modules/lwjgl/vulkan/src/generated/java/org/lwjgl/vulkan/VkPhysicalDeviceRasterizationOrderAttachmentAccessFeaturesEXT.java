@@ -13,7 +13,6 @@ import org.lwjgl.*;
 import org.lwjgl.system.*;
 
 import static org.lwjgl.system.MemoryUtil.*;
-import static org.lwjgl.system.MemoryStack.*;
 
 /**
  * <pre>{@code
@@ -42,7 +41,7 @@ public class VkPhysicalDeviceRasterizationOrderAttachmentAccessFeaturesEXT exten
         RASTERIZATIONORDERSTENCILATTACHMENTACCESS;
 
     static {
-        Layout layout = __struct(
+        var layout = __struct(
             __member(4),
             __member(POINTER_SIZE),
             __member(4),
@@ -76,27 +75,23 @@ public class VkPhysicalDeviceRasterizationOrderAttachmentAccessFeaturesEXT exten
      * <p>The created instance holds a strong reference to the container object.</p>
      */
     public VkPhysicalDeviceRasterizationOrderAttachmentAccessFeaturesEXT(ByteBuffer container) {
-        super(memAddress(container), __checkContainer(container, SIZEOF));
+        __checkContainer(container, SIZEOF);
+        super(memAddress(container), container);
     }
 
     @Override
     public int sizeof() { return SIZEOF; }
 
     /** @return the value of the {@code sType} field. */
-    @NativeType("VkStructureType")
-    public int sType() { return nsType(address()); }
+    public @NativeType("VkStructureType") int sType() { return nsType(address()); }
     /** @return the value of the {@code pNext} field. */
-    @NativeType("void *")
-    public long pNext() { return npNext(address()); }
+    public @NativeType("void *") long pNext() { return npNext(address()); }
     /** @return the value of the {@code rasterizationOrderColorAttachmentAccess} field. */
-    @NativeType("VkBool32")
-    public boolean rasterizationOrderColorAttachmentAccess() { return nrasterizationOrderColorAttachmentAccess(address()) != 0; }
+    public @NativeType("VkBool32") boolean rasterizationOrderColorAttachmentAccess() { return nrasterizationOrderColorAttachmentAccess(address()) != 0; }
     /** @return the value of the {@code rasterizationOrderDepthAttachmentAccess} field. */
-    @NativeType("VkBool32")
-    public boolean rasterizationOrderDepthAttachmentAccess() { return nrasterizationOrderDepthAttachmentAccess(address()) != 0; }
+    public @NativeType("VkBool32") boolean rasterizationOrderDepthAttachmentAccess() { return nrasterizationOrderDepthAttachmentAccess(address()) != 0; }
     /** @return the value of the {@code rasterizationOrderStencilAttachmentAccess} field. */
-    @NativeType("VkBool32")
-    public boolean rasterizationOrderStencilAttachmentAccess() { return nrasterizationOrderStencilAttachmentAccess(address()) != 0; }
+    public @NativeType("VkBool32") boolean rasterizationOrderStencilAttachmentAccess() { return nrasterizationOrderStencilAttachmentAccess(address()) != 0; }
 
     /** Sets the specified value to the {@code sType} field. */
     public VkPhysicalDeviceRasterizationOrderAttachmentAccessFeaturesEXT sType(@NativeType("VkStructureType") int value) { nsType(address(), value); return this; }
@@ -124,7 +119,6 @@ public class VkPhysicalDeviceRasterizationOrderAttachmentAccessFeaturesEXT exten
         rasterizationOrderColorAttachmentAccess(rasterizationOrderColorAttachmentAccess);
         rasterizationOrderDepthAttachmentAccess(rasterizationOrderDepthAttachmentAccess);
         rasterizationOrderStencilAttachmentAccess(rasterizationOrderStencilAttachmentAccess);
-
         return this;
     }
 
@@ -154,7 +148,7 @@ public class VkPhysicalDeviceRasterizationOrderAttachmentAccessFeaturesEXT exten
 
     /** Returns a new {@code VkPhysicalDeviceRasterizationOrderAttachmentAccessFeaturesEXT} instance allocated with {@link BufferUtils}. */
     public static VkPhysicalDeviceRasterizationOrderAttachmentAccessFeaturesEXT create() {
-        ByteBuffer container = BufferUtils.createByteBuffer(SIZEOF);
+        var container = BufferUtils.createByteBuffer(SIZEOF);
         return new VkPhysicalDeviceRasterizationOrderAttachmentAccessFeaturesEXT(memAddress(container), container);
     }
 
@@ -192,7 +186,7 @@ public class VkPhysicalDeviceRasterizationOrderAttachmentAccessFeaturesEXT exten
      * @param capacity the buffer capacity
      */
     public static VkPhysicalDeviceRasterizationOrderAttachmentAccessFeaturesEXT.Buffer create(int capacity) {
-        ByteBuffer container = __create(capacity, SIZEOF);
+        var container = __create(capacity, SIZEOF);
         return new Buffer(memAddress(container), container, -1, 0, capacity, capacity);
     }
 
@@ -251,15 +245,15 @@ public class VkPhysicalDeviceRasterizationOrderAttachmentAccessFeaturesEXT exten
 
     // -----------------------------------
 
-    /** Unsafe version of {@link #sType}. */
+    /** Unsafe version of {@link #sType() sType}. */
     public static int nsType(long struct) { return memGetInt(struct + VkPhysicalDeviceRasterizationOrderAttachmentAccessFeaturesEXT.STYPE); }
-    /** Unsafe version of {@link #pNext}. */
+    /** Unsafe version of {@link #pNext() pNext}. */
     public static long npNext(long struct) { return memGetAddress(struct + VkPhysicalDeviceRasterizationOrderAttachmentAccessFeaturesEXT.PNEXT); }
-    /** Unsafe version of {@link #rasterizationOrderColorAttachmentAccess}. */
+    /** Unsafe version of {@link #rasterizationOrderColorAttachmentAccess() rasterizationOrderColorAttachmentAccess}. */
     public static int nrasterizationOrderColorAttachmentAccess(long struct) { return memGetInt(struct + VkPhysicalDeviceRasterizationOrderAttachmentAccessFeaturesEXT.RASTERIZATIONORDERCOLORATTACHMENTACCESS); }
-    /** Unsafe version of {@link #rasterizationOrderDepthAttachmentAccess}. */
+    /** Unsafe version of {@link #rasterizationOrderDepthAttachmentAccess() rasterizationOrderDepthAttachmentAccess}. */
     public static int nrasterizationOrderDepthAttachmentAccess(long struct) { return memGetInt(struct + VkPhysicalDeviceRasterizationOrderAttachmentAccessFeaturesEXT.RASTERIZATIONORDERDEPTHATTACHMENTACCESS); }
-    /** Unsafe version of {@link #rasterizationOrderStencilAttachmentAccess}. */
+    /** Unsafe version of {@link #rasterizationOrderStencilAttachmentAccess() rasterizationOrderStencilAttachmentAccess}. */
     public static int nrasterizationOrderStencilAttachmentAccess(long struct) { return memGetInt(struct + VkPhysicalDeviceRasterizationOrderAttachmentAccessFeaturesEXT.RASTERIZATIONORDERSTENCILATTACHMENTACCESS); }
 
     /** Unsafe version of {@link #sType(int) sType}. */
@@ -317,20 +311,15 @@ public class VkPhysicalDeviceRasterizationOrderAttachmentAccessFeaturesEXT exten
         }
 
         /** @return the value of the {@code sType} field. */
-        @NativeType("VkStructureType")
-        public int sType() { return VkPhysicalDeviceRasterizationOrderAttachmentAccessFeaturesEXT.nsType(address()); }
+        public @NativeType("VkStructureType") int sType() { return VkPhysicalDeviceRasterizationOrderAttachmentAccessFeaturesEXT.nsType(address()); }
         /** @return the value of the {@code pNext} field. */
-        @NativeType("void *")
-        public long pNext() { return VkPhysicalDeviceRasterizationOrderAttachmentAccessFeaturesEXT.npNext(address()); }
+        public @NativeType("void *") long pNext() { return VkPhysicalDeviceRasterizationOrderAttachmentAccessFeaturesEXT.npNext(address()); }
         /** @return the value of the {@code rasterizationOrderColorAttachmentAccess} field. */
-        @NativeType("VkBool32")
-        public boolean rasterizationOrderColorAttachmentAccess() { return VkPhysicalDeviceRasterizationOrderAttachmentAccessFeaturesEXT.nrasterizationOrderColorAttachmentAccess(address()) != 0; }
+        public @NativeType("VkBool32") boolean rasterizationOrderColorAttachmentAccess() { return VkPhysicalDeviceRasterizationOrderAttachmentAccessFeaturesEXT.nrasterizationOrderColorAttachmentAccess(address()) != 0; }
         /** @return the value of the {@code rasterizationOrderDepthAttachmentAccess} field. */
-        @NativeType("VkBool32")
-        public boolean rasterizationOrderDepthAttachmentAccess() { return VkPhysicalDeviceRasterizationOrderAttachmentAccessFeaturesEXT.nrasterizationOrderDepthAttachmentAccess(address()) != 0; }
+        public @NativeType("VkBool32") boolean rasterizationOrderDepthAttachmentAccess() { return VkPhysicalDeviceRasterizationOrderAttachmentAccessFeaturesEXT.nrasterizationOrderDepthAttachmentAccess(address()) != 0; }
         /** @return the value of the {@code rasterizationOrderStencilAttachmentAccess} field. */
-        @NativeType("VkBool32")
-        public boolean rasterizationOrderStencilAttachmentAccess() { return VkPhysicalDeviceRasterizationOrderAttachmentAccessFeaturesEXT.nrasterizationOrderStencilAttachmentAccess(address()) != 0; }
+        public @NativeType("VkBool32") boolean rasterizationOrderStencilAttachmentAccess() { return VkPhysicalDeviceRasterizationOrderAttachmentAccessFeaturesEXT.nrasterizationOrderStencilAttachmentAccess(address()) != 0; }
 
         /** Sets the specified value to the {@code sType} field. */
         public VkPhysicalDeviceRasterizationOrderAttachmentAccessFeaturesEXT.Buffer sType(@NativeType("VkStructureType") int value) { VkPhysicalDeviceRasterizationOrderAttachmentAccessFeaturesEXT.nsType(address(), value); return this; }

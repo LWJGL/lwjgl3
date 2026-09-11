@@ -14,19 +14,18 @@ import org.lwjgl.system.*;
 
 import static org.lwjgl.system.Checks.*;
 import static org.lwjgl.system.MemoryUtil.*;
-import static org.lwjgl.system.MemoryStack.*;
 
 /**
  * <pre><code>
  * struct FMOD_CODEC_STATE_FUNCTIONS {
- *     {@link FMOD_CODEC_METADATA_FUNCI FMOD_CODEC_METADATA_FUNC} metadata;
- *     {@link FMOD_CODEC_ALLOC_FUNCI FMOD_CODEC_ALLOC_FUNC} alloc;
- *     {@link FMOD_CODEC_FREE_FUNCI FMOD_CODEC_FREE_FUNC} free;
- *     {@link FMOD_CODEC_LOG_FUNCI FMOD_CODEC_LOG_FUNC} log;
- *     {@link FMOD_CODEC_FILE_READ_FUNCI FMOD_CODEC_FILE_READ_FUNC} read;
- *     {@link FMOD_CODEC_FILE_SEEK_FUNCI FMOD_CODEC_FILE_SEEK_FUNC} seek;
- *     {@link FMOD_CODEC_FILE_TELL_FUNCI FMOD_CODEC_FILE_TELL_FUNC} tell;
- *     {@link FMOD_CODEC_FILE_SIZE_FUNCI FMOD_CODEC_FILE_SIZE_FUNC} size;
+ *     {@link FMOD_CODEC_METADATA_FUNC FMOD_CODEC_METADATA_FUNC} metadata;
+ *     {@link FMOD_CODEC_ALLOC_FUNC FMOD_CODEC_ALLOC_FUNC} alloc;
+ *     {@link FMOD_CODEC_FREE_FUNC FMOD_CODEC_FREE_FUNC} free;
+ *     {@link FMOD_CODEC_LOG_FUNC FMOD_CODEC_LOG_FUNC} log;
+ *     {@link FMOD_CODEC_FILE_READ_FUNC FMOD_CODEC_FILE_READ_FUNC} read;
+ *     {@link FMOD_CODEC_FILE_SEEK_FUNC FMOD_CODEC_FILE_SEEK_FUNC} seek;
+ *     {@link FMOD_CODEC_FILE_TELL_FUNC FMOD_CODEC_FILE_TELL_FUNC} tell;
+ *     {@link FMOD_CODEC_FILE_SIZE_FUNC FMOD_CODEC_FILE_SIZE_FUNC} size;
  * }</code></pre>
  */
 public class FMOD_CODEC_STATE_FUNCTIONS extends Struct<FMOD_CODEC_STATE_FUNCTIONS> implements NativeResource {
@@ -49,16 +48,16 @@ public class FMOD_CODEC_STATE_FUNCTIONS extends Struct<FMOD_CODEC_STATE_FUNCTION
         SIZE;
 
     static {
-        java.util.Objects.requireNonNull(FMOD_CODEC_METADATA_FUNCI.DESCRIPTOR);
-        java.util.Objects.requireNonNull(FMOD_CODEC_ALLOC_FUNCI.DESCRIPTOR);
-        java.util.Objects.requireNonNull(FMOD_CODEC_FREE_FUNCI.DESCRIPTOR);
-        java.util.Objects.requireNonNull(FMOD_CODEC_LOG_FUNCI.DESCRIPTOR);
-        java.util.Objects.requireNonNull(FMOD_CODEC_FILE_READ_FUNCI.DESCRIPTOR);
-        java.util.Objects.requireNonNull(FMOD_CODEC_FILE_SEEK_FUNCI.DESCRIPTOR);
-        java.util.Objects.requireNonNull(FMOD_CODEC_FILE_TELL_FUNCI.DESCRIPTOR);
-        java.util.Objects.requireNonNull(FMOD_CODEC_FILE_SIZE_FUNCI.DESCRIPTOR);
+        java.util.Objects.requireNonNull(FMOD_CODEC_METADATA_FUNC.$);
+        java.util.Objects.requireNonNull(FMOD_CODEC_ALLOC_FUNC.$);
+        java.util.Objects.requireNonNull(FMOD_CODEC_FREE_FUNC.$);
+        java.util.Objects.requireNonNull(FMOD_CODEC_LOG_FUNC.$);
+        java.util.Objects.requireNonNull(FMOD_CODEC_FILE_READ_FUNC.$);
+        java.util.Objects.requireNonNull(FMOD_CODEC_FILE_SEEK_FUNC.$);
+        java.util.Objects.requireNonNull(FMOD_CODEC_FILE_TELL_FUNC.$);
+        java.util.Objects.requireNonNull(FMOD_CODEC_FILE_SIZE_FUNC.$);
 
-        Layout layout = __struct(
+        var layout = __struct(
             __member(POINTER_SIZE),
             __member(POINTER_SIZE),
             __member(POINTER_SIZE),
@@ -98,7 +97,8 @@ public class FMOD_CODEC_STATE_FUNCTIONS extends Struct<FMOD_CODEC_STATE_FUNCTION
      * <p>The created instance holds a strong reference to the container object.</p>
      */
     public FMOD_CODEC_STATE_FUNCTIONS(ByteBuffer container) {
-        super(memAddress(container), __checkContainer(container, SIZEOF));
+        __checkContainer(container, SIZEOF);
+        super(memAddress(container), container);
     }
 
     @Override
@@ -122,32 +122,32 @@ public class FMOD_CODEC_STATE_FUNCTIONS extends Struct<FMOD_CODEC_STATE_FUNCTION
     public FMOD_CODEC_FILE_SIZE_FUNC size() { return nsize(address()); }
 
     /** Sets the specified value to the {@code metadata} field. */
-    public FMOD_CODEC_STATE_FUNCTIONS metadata(@NativeType("FMOD_CODEC_METADATA_FUNC") FMOD_CODEC_METADATA_FUNCI value) { nmetadata(address(), value); return this; }
+    public FMOD_CODEC_STATE_FUNCTIONS metadata(FMOD_CODEC_METADATA_FUNC value) { nmetadata(address(), value); return this; }
     /** Sets the specified value to the {@code alloc} field. */
-    public FMOD_CODEC_STATE_FUNCTIONS alloc(@NativeType("FMOD_CODEC_ALLOC_FUNC") FMOD_CODEC_ALLOC_FUNCI value) { nalloc(address(), value); return this; }
+    public FMOD_CODEC_STATE_FUNCTIONS alloc(FMOD_CODEC_ALLOC_FUNC value) { nalloc(address(), value); return this; }
     /** Sets the specified value to the {@code free} field. */
-    public FMOD_CODEC_STATE_FUNCTIONS free$(@NativeType("FMOD_CODEC_FREE_FUNC") FMOD_CODEC_FREE_FUNCI value) { nfree$(address(), value); return this; }
+    public FMOD_CODEC_STATE_FUNCTIONS free$(FMOD_CODEC_FREE_FUNC value) { nfree$(address(), value); return this; }
     /** Sets the specified value to the {@code log} field. */
-    public FMOD_CODEC_STATE_FUNCTIONS log(@NativeType("FMOD_CODEC_LOG_FUNC") FMOD_CODEC_LOG_FUNCI value) { nlog(address(), value); return this; }
+    public FMOD_CODEC_STATE_FUNCTIONS log(FMOD_CODEC_LOG_FUNC value) { nlog(address(), value); return this; }
     /** Sets the specified value to the {@code read} field. */
-    public FMOD_CODEC_STATE_FUNCTIONS read(@NativeType("FMOD_CODEC_FILE_READ_FUNC") FMOD_CODEC_FILE_READ_FUNCI value) { nread(address(), value); return this; }
+    public FMOD_CODEC_STATE_FUNCTIONS read(FMOD_CODEC_FILE_READ_FUNC value) { nread(address(), value); return this; }
     /** Sets the specified value to the {@code seek} field. */
-    public FMOD_CODEC_STATE_FUNCTIONS seek(@NativeType("FMOD_CODEC_FILE_SEEK_FUNC") FMOD_CODEC_FILE_SEEK_FUNCI value) { nseek(address(), value); return this; }
+    public FMOD_CODEC_STATE_FUNCTIONS seek(FMOD_CODEC_FILE_SEEK_FUNC value) { nseek(address(), value); return this; }
     /** Sets the specified value to the {@code tell} field. */
-    public FMOD_CODEC_STATE_FUNCTIONS tell(@NativeType("FMOD_CODEC_FILE_TELL_FUNC") FMOD_CODEC_FILE_TELL_FUNCI value) { ntell(address(), value); return this; }
+    public FMOD_CODEC_STATE_FUNCTIONS tell(FMOD_CODEC_FILE_TELL_FUNC value) { ntell(address(), value); return this; }
     /** Sets the specified value to the {@code size} field. */
-    public FMOD_CODEC_STATE_FUNCTIONS size(@NativeType("FMOD_CODEC_FILE_SIZE_FUNC") FMOD_CODEC_FILE_SIZE_FUNCI value) { nsize(address(), value); return this; }
+    public FMOD_CODEC_STATE_FUNCTIONS size(FMOD_CODEC_FILE_SIZE_FUNC value) { nsize(address(), value); return this; }
 
     /** Initializes this struct with the specified values. */
     public FMOD_CODEC_STATE_FUNCTIONS set(
-        FMOD_CODEC_METADATA_FUNCI metadata,
-        FMOD_CODEC_ALLOC_FUNCI alloc,
-        FMOD_CODEC_FREE_FUNCI free$,
-        FMOD_CODEC_LOG_FUNCI log,
-        FMOD_CODEC_FILE_READ_FUNCI read,
-        FMOD_CODEC_FILE_SEEK_FUNCI seek,
-        FMOD_CODEC_FILE_TELL_FUNCI tell,
-        FMOD_CODEC_FILE_SIZE_FUNCI size
+        FMOD_CODEC_METADATA_FUNC metadata,
+        FMOD_CODEC_ALLOC_FUNC alloc,
+        FMOD_CODEC_FREE_FUNC free$,
+        FMOD_CODEC_LOG_FUNC log,
+        FMOD_CODEC_FILE_READ_FUNC read,
+        FMOD_CODEC_FILE_SEEK_FUNC seek,
+        FMOD_CODEC_FILE_TELL_FUNC tell,
+        FMOD_CODEC_FILE_SIZE_FUNC size
     ) {
         metadata(metadata);
         alloc(alloc);
@@ -157,7 +157,6 @@ public class FMOD_CODEC_STATE_FUNCTIONS extends Struct<FMOD_CODEC_STATE_FUNCTION
         seek(seek);
         tell(tell);
         size(size);
-
         return this;
     }
 
@@ -187,7 +186,7 @@ public class FMOD_CODEC_STATE_FUNCTIONS extends Struct<FMOD_CODEC_STATE_FUNCTION
 
     /** Returns a new {@code FMOD_CODEC_STATE_FUNCTIONS} instance allocated with {@link BufferUtils}. */
     public static FMOD_CODEC_STATE_FUNCTIONS create() {
-        ByteBuffer container = BufferUtils.createByteBuffer(SIZEOF);
+        var container = BufferUtils.createByteBuffer(SIZEOF);
         return new FMOD_CODEC_STATE_FUNCTIONS(memAddress(container), container);
     }
 
@@ -225,7 +224,7 @@ public class FMOD_CODEC_STATE_FUNCTIONS extends Struct<FMOD_CODEC_STATE_FUNCTION
      * @param capacity the buffer capacity
      */
     public static FMOD_CODEC_STATE_FUNCTIONS.Buffer create(int capacity) {
-        ByteBuffer container = __create(capacity, SIZEOF);
+        var container = __create(capacity, SIZEOF);
         return new Buffer(memAddress(container), container, -1, 0, capacity, capacity);
     }
 
@@ -284,39 +283,39 @@ public class FMOD_CODEC_STATE_FUNCTIONS extends Struct<FMOD_CODEC_STATE_FUNCTION
 
     // -----------------------------------
 
-    /** Unsafe version of {@link #metadata}. */
+    /** Unsafe version of {@link #metadata() metadata}. */
     public static FMOD_CODEC_METADATA_FUNC nmetadata(long struct) { return FMOD_CODEC_METADATA_FUNC.create(memGetAddress(struct + FMOD_CODEC_STATE_FUNCTIONS.METADATA)); }
-    /** Unsafe version of {@link #alloc}. */
+    /** Unsafe version of {@link #alloc() alloc}. */
     public static FMOD_CODEC_ALLOC_FUNC nalloc(long struct) { return FMOD_CODEC_ALLOC_FUNC.create(memGetAddress(struct + FMOD_CODEC_STATE_FUNCTIONS.ALLOC)); }
-    /** Unsafe version of {@link #free$}. */
+    /** Unsafe version of {@link #free$() free$}. */
     public static FMOD_CODEC_FREE_FUNC nfree$(long struct) { return FMOD_CODEC_FREE_FUNC.create(memGetAddress(struct + FMOD_CODEC_STATE_FUNCTIONS.FREE)); }
-    /** Unsafe version of {@link #log}. */
+    /** Unsafe version of {@link #log() log}. */
     public static FMOD_CODEC_LOG_FUNC nlog(long struct) { return FMOD_CODEC_LOG_FUNC.create(memGetAddress(struct + FMOD_CODEC_STATE_FUNCTIONS.LOG)); }
-    /** Unsafe version of {@link #read}. */
+    /** Unsafe version of {@link #read() read}. */
     public static FMOD_CODEC_FILE_READ_FUNC nread(long struct) { return FMOD_CODEC_FILE_READ_FUNC.create(memGetAddress(struct + FMOD_CODEC_STATE_FUNCTIONS.READ)); }
-    /** Unsafe version of {@link #seek}. */
+    /** Unsafe version of {@link #seek() seek}. */
     public static FMOD_CODEC_FILE_SEEK_FUNC nseek(long struct) { return FMOD_CODEC_FILE_SEEK_FUNC.create(memGetAddress(struct + FMOD_CODEC_STATE_FUNCTIONS.SEEK)); }
-    /** Unsafe version of {@link #tell}. */
+    /** Unsafe version of {@link #tell() tell}. */
     public static FMOD_CODEC_FILE_TELL_FUNC ntell(long struct) { return FMOD_CODEC_FILE_TELL_FUNC.create(memGetAddress(struct + FMOD_CODEC_STATE_FUNCTIONS.TELL)); }
-    /** Unsafe version of {@link #size}. */
+    /** Unsafe version of {@link #size() size}. */
     public static FMOD_CODEC_FILE_SIZE_FUNC nsize(long struct) { return FMOD_CODEC_FILE_SIZE_FUNC.create(memGetAddress(struct + FMOD_CODEC_STATE_FUNCTIONS.SIZE)); }
 
-    /** Unsafe version of {@link #metadata(FMOD_CODEC_METADATA_FUNCI) metadata}. */
-    public static void nmetadata(long struct, FMOD_CODEC_METADATA_FUNCI value) { memPutAddress(struct + FMOD_CODEC_STATE_FUNCTIONS.METADATA, value.address()); }
-    /** Unsafe version of {@link #alloc(FMOD_CODEC_ALLOC_FUNCI) alloc}. */
-    public static void nalloc(long struct, FMOD_CODEC_ALLOC_FUNCI value) { memPutAddress(struct + FMOD_CODEC_STATE_FUNCTIONS.ALLOC, value.address()); }
-    /** Unsafe version of {@link #free$(FMOD_CODEC_FREE_FUNCI) free$}. */
-    public static void nfree$(long struct, FMOD_CODEC_FREE_FUNCI value) { memPutAddress(struct + FMOD_CODEC_STATE_FUNCTIONS.FREE, value.address()); }
-    /** Unsafe version of {@link #log(FMOD_CODEC_LOG_FUNCI) log}. */
-    public static void nlog(long struct, FMOD_CODEC_LOG_FUNCI value) { memPutAddress(struct + FMOD_CODEC_STATE_FUNCTIONS.LOG, value.address()); }
-    /** Unsafe version of {@link #read(FMOD_CODEC_FILE_READ_FUNCI) read}. */
-    public static void nread(long struct, FMOD_CODEC_FILE_READ_FUNCI value) { memPutAddress(struct + FMOD_CODEC_STATE_FUNCTIONS.READ, value.address()); }
-    /** Unsafe version of {@link #seek(FMOD_CODEC_FILE_SEEK_FUNCI) seek}. */
-    public static void nseek(long struct, FMOD_CODEC_FILE_SEEK_FUNCI value) { memPutAddress(struct + FMOD_CODEC_STATE_FUNCTIONS.SEEK, value.address()); }
-    /** Unsafe version of {@link #tell(FMOD_CODEC_FILE_TELL_FUNCI) tell}. */
-    public static void ntell(long struct, FMOD_CODEC_FILE_TELL_FUNCI value) { memPutAddress(struct + FMOD_CODEC_STATE_FUNCTIONS.TELL, value.address()); }
-    /** Unsafe version of {@link #size(FMOD_CODEC_FILE_SIZE_FUNCI) size}. */
-    public static void nsize(long struct, FMOD_CODEC_FILE_SIZE_FUNCI value) { memPutAddress(struct + FMOD_CODEC_STATE_FUNCTIONS.SIZE, value.address()); }
+    /** Unsafe version of {@link #metadata(FMOD_CODEC_METADATA_FUNC) metadata}. */
+    public static void nmetadata(long struct, FMOD_CODEC_METADATA_FUNC value) { memPutAddress(struct + FMOD_CODEC_STATE_FUNCTIONS.METADATA, value.address()); }
+    /** Unsafe version of {@link #alloc(FMOD_CODEC_ALLOC_FUNC) alloc}. */
+    public static void nalloc(long struct, FMOD_CODEC_ALLOC_FUNC value) { memPutAddress(struct + FMOD_CODEC_STATE_FUNCTIONS.ALLOC, value.address()); }
+    /** Unsafe version of {@link #free$(FMOD_CODEC_FREE_FUNC) free$}. */
+    public static void nfree$(long struct, FMOD_CODEC_FREE_FUNC value) { memPutAddress(struct + FMOD_CODEC_STATE_FUNCTIONS.FREE, value.address()); }
+    /** Unsafe version of {@link #log(FMOD_CODEC_LOG_FUNC) log}. */
+    public static void nlog(long struct, FMOD_CODEC_LOG_FUNC value) { memPutAddress(struct + FMOD_CODEC_STATE_FUNCTIONS.LOG, value.address()); }
+    /** Unsafe version of {@link #read(FMOD_CODEC_FILE_READ_FUNC) read}. */
+    public static void nread(long struct, FMOD_CODEC_FILE_READ_FUNC value) { memPutAddress(struct + FMOD_CODEC_STATE_FUNCTIONS.READ, value.address()); }
+    /** Unsafe version of {@link #seek(FMOD_CODEC_FILE_SEEK_FUNC) seek}. */
+    public static void nseek(long struct, FMOD_CODEC_FILE_SEEK_FUNC value) { memPutAddress(struct + FMOD_CODEC_STATE_FUNCTIONS.SEEK, value.address()); }
+    /** Unsafe version of {@link #tell(FMOD_CODEC_FILE_TELL_FUNC) tell}. */
+    public static void ntell(long struct, FMOD_CODEC_FILE_TELL_FUNC value) { memPutAddress(struct + FMOD_CODEC_STATE_FUNCTIONS.TELL, value.address()); }
+    /** Unsafe version of {@link #size(FMOD_CODEC_FILE_SIZE_FUNC) size}. */
+    public static void nsize(long struct, FMOD_CODEC_FILE_SIZE_FUNC value) { memPutAddress(struct + FMOD_CODEC_STATE_FUNCTIONS.SIZE, value.address()); }
 
     /**
      * Validates pointer members that should not be {@code NULL}.
@@ -395,21 +394,21 @@ public class FMOD_CODEC_STATE_FUNCTIONS extends Struct<FMOD_CODEC_STATE_FUNCTION
         public FMOD_CODEC_FILE_SIZE_FUNC size() { return FMOD_CODEC_STATE_FUNCTIONS.nsize(address()); }
 
         /** Sets the specified value to the {@code metadata} field. */
-        public FMOD_CODEC_STATE_FUNCTIONS.Buffer metadata(@NativeType("FMOD_CODEC_METADATA_FUNC") FMOD_CODEC_METADATA_FUNCI value) { FMOD_CODEC_STATE_FUNCTIONS.nmetadata(address(), value); return this; }
+        public FMOD_CODEC_STATE_FUNCTIONS.Buffer metadata(FMOD_CODEC_METADATA_FUNC value) { FMOD_CODEC_STATE_FUNCTIONS.nmetadata(address(), value); return this; }
         /** Sets the specified value to the {@code alloc} field. */
-        public FMOD_CODEC_STATE_FUNCTIONS.Buffer alloc(@NativeType("FMOD_CODEC_ALLOC_FUNC") FMOD_CODEC_ALLOC_FUNCI value) { FMOD_CODEC_STATE_FUNCTIONS.nalloc(address(), value); return this; }
+        public FMOD_CODEC_STATE_FUNCTIONS.Buffer alloc(FMOD_CODEC_ALLOC_FUNC value) { FMOD_CODEC_STATE_FUNCTIONS.nalloc(address(), value); return this; }
         /** Sets the specified value to the {@code free} field. */
-        public FMOD_CODEC_STATE_FUNCTIONS.Buffer free$(@NativeType("FMOD_CODEC_FREE_FUNC") FMOD_CODEC_FREE_FUNCI value) { FMOD_CODEC_STATE_FUNCTIONS.nfree$(address(), value); return this; }
+        public FMOD_CODEC_STATE_FUNCTIONS.Buffer free$(FMOD_CODEC_FREE_FUNC value) { FMOD_CODEC_STATE_FUNCTIONS.nfree$(address(), value); return this; }
         /** Sets the specified value to the {@code log} field. */
-        public FMOD_CODEC_STATE_FUNCTIONS.Buffer log(@NativeType("FMOD_CODEC_LOG_FUNC") FMOD_CODEC_LOG_FUNCI value) { FMOD_CODEC_STATE_FUNCTIONS.nlog(address(), value); return this; }
+        public FMOD_CODEC_STATE_FUNCTIONS.Buffer log(FMOD_CODEC_LOG_FUNC value) { FMOD_CODEC_STATE_FUNCTIONS.nlog(address(), value); return this; }
         /** Sets the specified value to the {@code read} field. */
-        public FMOD_CODEC_STATE_FUNCTIONS.Buffer read(@NativeType("FMOD_CODEC_FILE_READ_FUNC") FMOD_CODEC_FILE_READ_FUNCI value) { FMOD_CODEC_STATE_FUNCTIONS.nread(address(), value); return this; }
+        public FMOD_CODEC_STATE_FUNCTIONS.Buffer read(FMOD_CODEC_FILE_READ_FUNC value) { FMOD_CODEC_STATE_FUNCTIONS.nread(address(), value); return this; }
         /** Sets the specified value to the {@code seek} field. */
-        public FMOD_CODEC_STATE_FUNCTIONS.Buffer seek(@NativeType("FMOD_CODEC_FILE_SEEK_FUNC") FMOD_CODEC_FILE_SEEK_FUNCI value) { FMOD_CODEC_STATE_FUNCTIONS.nseek(address(), value); return this; }
+        public FMOD_CODEC_STATE_FUNCTIONS.Buffer seek(FMOD_CODEC_FILE_SEEK_FUNC value) { FMOD_CODEC_STATE_FUNCTIONS.nseek(address(), value); return this; }
         /** Sets the specified value to the {@code tell} field. */
-        public FMOD_CODEC_STATE_FUNCTIONS.Buffer tell(@NativeType("FMOD_CODEC_FILE_TELL_FUNC") FMOD_CODEC_FILE_TELL_FUNCI value) { FMOD_CODEC_STATE_FUNCTIONS.ntell(address(), value); return this; }
+        public FMOD_CODEC_STATE_FUNCTIONS.Buffer tell(FMOD_CODEC_FILE_TELL_FUNC value) { FMOD_CODEC_STATE_FUNCTIONS.ntell(address(), value); return this; }
         /** Sets the specified value to the {@code size} field. */
-        public FMOD_CODEC_STATE_FUNCTIONS.Buffer size(@NativeType("FMOD_CODEC_FILE_SIZE_FUNC") FMOD_CODEC_FILE_SIZE_FUNCI value) { FMOD_CODEC_STATE_FUNCTIONS.nsize(address(), value); return this; }
+        public FMOD_CODEC_STATE_FUNCTIONS.Buffer size(FMOD_CODEC_FILE_SIZE_FUNC value) { FMOD_CODEC_STATE_FUNCTIONS.nsize(address(), value); return this; }
 
     }
 

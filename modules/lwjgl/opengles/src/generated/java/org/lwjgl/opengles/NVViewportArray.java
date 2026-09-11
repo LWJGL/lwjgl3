@@ -10,7 +10,6 @@ import java.nio.*;
 import org.lwjgl.system.*;
 
 import static org.lwjgl.system.Checks.*;
-import static org.lwjgl.system.JNI.*;
 import static org.lwjgl.system.MemoryStack.*;
 import static org.lwjgl.system.MemoryUtil.*;
 
@@ -113,11 +112,11 @@ public class NVViewportArray {
     }
 
     /** {@code void glGetFloati_vNV(GLenum target, GLuint index, GLfloat * data)} */
-    @NativeType("void")
-    public static float glGetFloatiNV(@NativeType("GLenum") int target, @NativeType("GLuint") int index) {
-        MemoryStack stack = stackGet(); int stackPointer = stack.getPointer();
+    public static @NativeType("void") float glGetFloatiNV(@NativeType("GLenum") int target, @NativeType("GLuint") int index) {
+        var stack = stackGet();
+        var stackPointer = stack.getPointer();
         try {
-            FloatBuffer data = stack.callocFloat(1);
+            var data = stack.callocFloat(1);
             nglGetFloati_vNV(target, index, memAddress(data));
             return data.get(0);
         } finally {
@@ -138,64 +137,6 @@ public class NVViewportArray {
     // --- [ glIsEnablediNV ] ---
 
     /** {@code GLboolean glIsEnablediNV(GLenum target, GLuint index)} */
-    @NativeType("GLboolean")
-    public static native boolean glIsEnablediNV(@NativeType("GLenum") int target, @NativeType("GLuint") int index);
-
-    /** {@code void glViewportArrayvNV(GLuint first, GLsizei count, GLfloat const * v)} */
-    public static void glViewportArrayvNV(@NativeType("GLuint") int first, @NativeType("GLfloat const *") float[] v) {
-        long __functionAddress = GLES.getICD().glViewportArrayvNV;
-        if (CHECKS) {
-            check(__functionAddress);
-        }
-        callPV(first, v.length >> 2, v, __functionAddress);
-    }
-
-    /** {@code void glViewportIndexedfvNV(GLuint index, GLfloat const * v)} */
-    public static void glViewportIndexedfvNV(@NativeType("GLuint") int index, @NativeType("GLfloat const *") float[] v) {
-        long __functionAddress = GLES.getICD().glViewportIndexedfvNV;
-        if (CHECKS) {
-            check(__functionAddress);
-            check(v, 4);
-        }
-        callPV(index, v, __functionAddress);
-    }
-
-    /** {@code void glScissorArrayvNV(GLuint first, GLsizei count, GLint const * v)} */
-    public static void glScissorArrayvNV(@NativeType("GLuint") int first, @NativeType("GLint const *") int[] v) {
-        long __functionAddress = GLES.getICD().glScissorArrayvNV;
-        if (CHECKS) {
-            check(__functionAddress);
-        }
-        callPV(first, v.length >> 2, v, __functionAddress);
-    }
-
-    /** {@code void glScissorIndexedvNV(GLuint index, GLint const * v)} */
-    public static void glScissorIndexedvNV(@NativeType("GLuint") int index, @NativeType("GLint const *") int[] v) {
-        long __functionAddress = GLES.getICD().glScissorIndexedvNV;
-        if (CHECKS) {
-            check(__functionAddress);
-            check(v, 4);
-        }
-        callPV(index, v, __functionAddress);
-    }
-
-    /** {@code void glDepthRangeArrayfvNV(GLuint first, GLsizei count, GLfloat const * v)} */
-    public static void glDepthRangeArrayfvNV(@NativeType("GLuint") int first, @NativeType("GLfloat const *") float[] v) {
-        long __functionAddress = GLES.getICD().glDepthRangeArrayfvNV;
-        if (CHECKS) {
-            check(__functionAddress);
-        }
-        callPV(first, v.length >> 1, v, __functionAddress);
-    }
-
-    /** {@code void glGetFloati_vNV(GLenum target, GLuint index, GLfloat * data)} */
-    public static void glGetFloati_vNV(@NativeType("GLenum") int target, @NativeType("GLuint") int index, @NativeType("GLfloat *") float[] data) {
-        long __functionAddress = GLES.getICD().glGetFloati_vNV;
-        if (CHECKS) {
-            check(__functionAddress);
-            check(data, 1);
-        }
-        callPV(target, index, data, __functionAddress);
-    }
+    public static native @NativeType("GLboolean") boolean glIsEnablediNV(@NativeType("GLenum") int target, @NativeType("GLuint") int index);
 
 }

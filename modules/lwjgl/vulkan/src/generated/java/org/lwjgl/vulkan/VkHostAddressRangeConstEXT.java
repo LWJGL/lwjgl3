@@ -14,7 +14,6 @@ import org.lwjgl.system.*;
 
 import static org.lwjgl.system.Checks.*;
 import static org.lwjgl.system.MemoryUtil.*;
-import static org.lwjgl.system.MemoryStack.*;
 
 /**
  * <pre>{@code
@@ -37,7 +36,7 @@ public class VkHostAddressRangeConstEXT extends Struct<VkHostAddressRangeConstEX
         SIZE;
 
     static {
-        Layout layout = __struct(
+        var layout = __struct(
             __member(POINTER_SIZE),
             __member(POINTER_SIZE)
         );
@@ -65,18 +64,17 @@ public class VkHostAddressRangeConstEXT extends Struct<VkHostAddressRangeConstEX
      * <p>The created instance holds a strong reference to the container object.</p>
      */
     public VkHostAddressRangeConstEXT(ByteBuffer container) {
-        super(memAddress(container), __checkContainer(container, SIZEOF));
+        __checkContainer(container, SIZEOF);
+        super(memAddress(container), container);
     }
 
     @Override
     public int sizeof() { return SIZEOF; }
 
     /** @return a {@link ByteBuffer} view of the data pointed to by the {@code address} field. */
-    @NativeType("void const *")
-    public ByteBuffer address$() { return naddress$(address()); }
+    public @NativeType("void const *") ByteBuffer address$() { return naddress$(address()); }
     /** @return the value of the {@code size} field. */
-    @NativeType("size_t")
-    public long size() { return nsize(address()); }
+    public @NativeType("size_t") long size() { return nsize(address()); }
 
     /** Sets the address of the specified {@link ByteBuffer} to the {@code address} field. */
     public VkHostAddressRangeConstEXT address$(@NativeType("void const *") ByteBuffer value) { naddress$(address(), value); return this; }
@@ -107,7 +105,7 @@ public class VkHostAddressRangeConstEXT extends Struct<VkHostAddressRangeConstEX
 
     /** Returns a new {@code VkHostAddressRangeConstEXT} instance allocated with {@link BufferUtils}. */
     public static VkHostAddressRangeConstEXT create() {
-        ByteBuffer container = BufferUtils.createByteBuffer(SIZEOF);
+        var container = BufferUtils.createByteBuffer(SIZEOF);
         return new VkHostAddressRangeConstEXT(memAddress(container), container);
     }
 
@@ -145,7 +143,7 @@ public class VkHostAddressRangeConstEXT extends Struct<VkHostAddressRangeConstEX
      * @param capacity the buffer capacity
      */
     public static VkHostAddressRangeConstEXT.Buffer create(int capacity) {
-        ByteBuffer container = __create(capacity, SIZEOF);
+        var container = __create(capacity, SIZEOF);
         return new Buffer(memAddress(container), container, -1, 0, capacity, capacity);
     }
 
@@ -206,11 +204,14 @@ public class VkHostAddressRangeConstEXT extends Struct<VkHostAddressRangeConstEX
 
     /** Unsafe version of {@link #address$() address$}. */
     public static ByteBuffer naddress$(long struct) { return memByteBuffer(memGetAddress(struct + VkHostAddressRangeConstEXT.ADDRESS), (int)nsize(struct)); }
-    /** Unsafe version of {@link #size}. */
+    /** Unsafe version of {@link #size() size}. */
     public static long nsize(long struct) { return memGetAddress(struct + VkHostAddressRangeConstEXT.SIZE); }
 
     /** Unsafe version of {@link #address$(ByteBuffer) address$}. */
-    public static void naddress$(long struct, ByteBuffer value) { memPutAddress(struct + VkHostAddressRangeConstEXT.ADDRESS, memAddress(value)); nsize(struct, value.remaining()); }
+    public static void naddress$(long struct, ByteBuffer value) {
+        memPutAddress(struct + VkHostAddressRangeConstEXT.ADDRESS, memAddress(value));
+        nsize(struct, value.remaining());
+    }
     /** Sets the specified value to the {@code size} field of the specified {@code struct}. */
     public static void nsize(long struct, long value) { memPutAddress(struct + VkHostAddressRangeConstEXT.SIZE, value); }
 
@@ -267,11 +268,9 @@ public class VkHostAddressRangeConstEXT extends Struct<VkHostAddressRangeConstEX
         }
 
         /** @return a {@link ByteBuffer} view of the data pointed to by the {@code address} field. */
-        @NativeType("void const *")
-        public ByteBuffer address$() { return VkHostAddressRangeConstEXT.naddress$(address()); }
+        public @NativeType("void const *") ByteBuffer address$() { return VkHostAddressRangeConstEXT.naddress$(address()); }
         /** @return the value of the {@code size} field. */
-        @NativeType("size_t")
-        public long size() { return VkHostAddressRangeConstEXT.nsize(address()); }
+        public @NativeType("size_t") long size() { return VkHostAddressRangeConstEXT.nsize(address()); }
 
         /** Sets the address of the specified {@link ByteBuffer} to the {@code address} field. */
         public VkHostAddressRangeConstEXT.Buffer address$(@NativeType("void const *") ByteBuffer value) { VkHostAddressRangeConstEXT.naddress$(address(), value); return this; }

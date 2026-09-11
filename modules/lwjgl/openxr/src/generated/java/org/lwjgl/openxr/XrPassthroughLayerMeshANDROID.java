@@ -14,7 +14,6 @@ import org.lwjgl.system.*;
 
 import static org.lwjgl.system.Checks.*;
 import static org.lwjgl.system.MemoryUtil.*;
-import static org.lwjgl.system.MemoryStack.*;
 
 /**
  * <pre><code>
@@ -47,7 +46,7 @@ public class XrPassthroughLayerMeshANDROID extends Struct<XrPassthroughLayerMesh
         INDICES;
 
     static {
-        Layout layout = __struct(
+        var layout = __struct(
             __member(4),
             __member(POINTER_SIZE),
             __member(4),
@@ -85,33 +84,27 @@ public class XrPassthroughLayerMeshANDROID extends Struct<XrPassthroughLayerMesh
      * <p>The created instance holds a strong reference to the container object.</p>
      */
     public XrPassthroughLayerMeshANDROID(ByteBuffer container) {
-        super(memAddress(container), __checkContainer(container, SIZEOF));
+        __checkContainer(container, SIZEOF);
+        super(memAddress(container), container);
     }
 
     @Override
     public int sizeof() { return SIZEOF; }
 
     /** @return the value of the {@code type} field. */
-    @NativeType("XrStructureType")
-    public int type() { return ntype(address()); }
+    public @NativeType("XrStructureType") int type() { return ntype(address()); }
     /** @return the value of the {@code next} field. */
-    @NativeType("void const *")
-    public long next() { return nnext(address()); }
+    public @NativeType("void const *") long next() { return nnext(address()); }
     /** @return the value of the {@code windingOrder} field. */
-    @NativeType("XrWindingOrderANDROID")
-    public int windingOrder() { return nwindingOrder(address()); }
+    public @NativeType("XrWindingOrderANDROID") int windingOrder() { return nwindingOrder(address()); }
     /** @return the value of the {@code vertexCount} field. */
-    @NativeType("uint32_t")
-    public int vertexCount() { return nvertexCount(address()); }
+    public @NativeType("uint32_t") int vertexCount() { return nvertexCount(address()); }
     /** @return a {@link XrVector3f.Buffer} view of the struct array pointed to by the {@code vertices} field. */
-    @NativeType("XrVector3f const *")
-    public XrVector3f.@Nullable Buffer vertices() { return nvertices(address()); }
+    public @NativeType("XrVector3f const *") XrVector3f.@Nullable Buffer vertices() { return nvertices(address()); }
     /** @return the value of the {@code indexCount} field. */
-    @NativeType("uint32_t")
-    public int indexCount() { return nindexCount(address()); }
+    public @NativeType("uint32_t") int indexCount() { return nindexCount(address()); }
     /** @return a {@link ShortBuffer} view of the data pointed to by the {@code indices} field. */
-    @NativeType("uint16_t const *")
-    public @Nullable ShortBuffer indices() { return nindices(address()); }
+    public @Nullable @NativeType("uint16_t const *") ShortBuffer indices() { return nindices(address()); }
 
     /** Sets the specified value to the {@code type} field. */
     public XrPassthroughLayerMeshANDROID type(@NativeType("XrStructureType") int value) { ntype(address(), value); return this; }
@@ -139,7 +132,6 @@ public class XrPassthroughLayerMeshANDROID extends Struct<XrPassthroughLayerMesh
         windingOrder(windingOrder);
         vertices(vertices);
         indices(indices);
-
         return this;
     }
 
@@ -169,7 +161,7 @@ public class XrPassthroughLayerMeshANDROID extends Struct<XrPassthroughLayerMesh
 
     /** Returns a new {@code XrPassthroughLayerMeshANDROID} instance allocated with {@link BufferUtils}. */
     public static XrPassthroughLayerMeshANDROID create() {
-        ByteBuffer container = BufferUtils.createByteBuffer(SIZEOF);
+        var container = BufferUtils.createByteBuffer(SIZEOF);
         return new XrPassthroughLayerMeshANDROID(memAddress(container), container);
     }
 
@@ -207,7 +199,7 @@ public class XrPassthroughLayerMeshANDROID extends Struct<XrPassthroughLayerMesh
      * @param capacity the buffer capacity
      */
     public static XrPassthroughLayerMeshANDROID.Buffer create(int capacity) {
-        ByteBuffer container = __create(capacity, SIZEOF);
+        var container = __create(capacity, SIZEOF);
         return new Buffer(memAddress(container), container, -1, 0, capacity, capacity);
     }
 
@@ -266,17 +258,17 @@ public class XrPassthroughLayerMeshANDROID extends Struct<XrPassthroughLayerMesh
 
     // -----------------------------------
 
-    /** Unsafe version of {@link #type}. */
+    /** Unsafe version of {@link #type() type}. */
     public static int ntype(long struct) { return memGetInt(struct + XrPassthroughLayerMeshANDROID.TYPE); }
-    /** Unsafe version of {@link #next}. */
+    /** Unsafe version of {@link #next() next}. */
     public static long nnext(long struct) { return memGetAddress(struct + XrPassthroughLayerMeshANDROID.NEXT); }
-    /** Unsafe version of {@link #windingOrder}. */
+    /** Unsafe version of {@link #windingOrder() windingOrder}. */
     public static int nwindingOrder(long struct) { return memGetInt(struct + XrPassthroughLayerMeshANDROID.WINDINGORDER); }
-    /** Unsafe version of {@link #vertexCount}. */
+    /** Unsafe version of {@link #vertexCount() vertexCount}. */
     public static int nvertexCount(long struct) { return memGetInt(struct + XrPassthroughLayerMeshANDROID.VERTEXCOUNT); }
-    /** Unsafe version of {@link #vertices}. */
+    /** Unsafe version of {@link #vertices() vertices}. */
     public static XrVector3f.@Nullable Buffer nvertices(long struct) { return XrVector3f.createSafe(memGetAddress(struct + XrPassthroughLayerMeshANDROID.VERTICES), nvertexCount(struct)); }
-    /** Unsafe version of {@link #indexCount}. */
+    /** Unsafe version of {@link #indexCount() indexCount}. */
     public static int nindexCount(long struct) { return memGetInt(struct + XrPassthroughLayerMeshANDROID.INDEXCOUNT); }
     /** Unsafe version of {@link #indices() indices}. */
     public static @Nullable ShortBuffer nindices(long struct) { return memShortBufferSafe(memGetAddress(struct + XrPassthroughLayerMeshANDROID.INDICES), nindexCount(struct)); }
@@ -290,11 +282,17 @@ public class XrPassthroughLayerMeshANDROID extends Struct<XrPassthroughLayerMesh
     /** Sets the specified value to the {@code vertexCount} field of the specified {@code struct}. */
     public static void nvertexCount(long struct, int value) { memPutInt(struct + XrPassthroughLayerMeshANDROID.VERTEXCOUNT, value); }
     /** Unsafe version of {@link #vertices(XrVector3f.Buffer) vertices}. */
-    public static void nvertices(long struct, XrVector3f.@Nullable Buffer value) { memPutAddress(struct + XrPassthroughLayerMeshANDROID.VERTICES, memAddressSafe(value)); nvertexCount(struct, value == null ? 0 : value.remaining()); }
+    public static void nvertices(long struct, XrVector3f.@Nullable Buffer value) {
+        memPutAddress(struct + XrPassthroughLayerMeshANDROID.VERTICES, memAddressSafe(value));
+        nvertexCount(struct, value == null ? 0 : value.remaining());
+    }
     /** Sets the specified value to the {@code indexCount} field of the specified {@code struct}. */
     public static void nindexCount(long struct, int value) { memPutInt(struct + XrPassthroughLayerMeshANDROID.INDEXCOUNT, value); }
     /** Unsafe version of {@link #indices(ShortBuffer) indices}. */
-    public static void nindices(long struct, @Nullable ShortBuffer value) { memPutAddress(struct + XrPassthroughLayerMeshANDROID.INDICES, memAddressSafe(value)); nindexCount(struct, value == null ? 0 : value.remaining()); }
+    public static void nindices(long struct, @Nullable ShortBuffer value) {
+        memPutAddress(struct + XrPassthroughLayerMeshANDROID.INDICES, memAddressSafe(value));
+        nindexCount(struct, value == null ? 0 : value.remaining());
+    }
 
     /**
      * Validates pointer members that should not be {@code NULL}.
@@ -354,26 +352,19 @@ public class XrPassthroughLayerMeshANDROID extends Struct<XrPassthroughLayerMesh
         }
 
         /** @return the value of the {@code type} field. */
-        @NativeType("XrStructureType")
-        public int type() { return XrPassthroughLayerMeshANDROID.ntype(address()); }
+        public @NativeType("XrStructureType") int type() { return XrPassthroughLayerMeshANDROID.ntype(address()); }
         /** @return the value of the {@code next} field. */
-        @NativeType("void const *")
-        public long next() { return XrPassthroughLayerMeshANDROID.nnext(address()); }
+        public @NativeType("void const *") long next() { return XrPassthroughLayerMeshANDROID.nnext(address()); }
         /** @return the value of the {@code windingOrder} field. */
-        @NativeType("XrWindingOrderANDROID")
-        public int windingOrder() { return XrPassthroughLayerMeshANDROID.nwindingOrder(address()); }
+        public @NativeType("XrWindingOrderANDROID") int windingOrder() { return XrPassthroughLayerMeshANDROID.nwindingOrder(address()); }
         /** @return the value of the {@code vertexCount} field. */
-        @NativeType("uint32_t")
-        public int vertexCount() { return XrPassthroughLayerMeshANDROID.nvertexCount(address()); }
+        public @NativeType("uint32_t") int vertexCount() { return XrPassthroughLayerMeshANDROID.nvertexCount(address()); }
         /** @return a {@link XrVector3f.Buffer} view of the struct array pointed to by the {@code vertices} field. */
-        @NativeType("XrVector3f const *")
-        public XrVector3f.@Nullable Buffer vertices() { return XrPassthroughLayerMeshANDROID.nvertices(address()); }
+        public @NativeType("XrVector3f const *") XrVector3f.@Nullable Buffer vertices() { return XrPassthroughLayerMeshANDROID.nvertices(address()); }
         /** @return the value of the {@code indexCount} field. */
-        @NativeType("uint32_t")
-        public int indexCount() { return XrPassthroughLayerMeshANDROID.nindexCount(address()); }
+        public @NativeType("uint32_t") int indexCount() { return XrPassthroughLayerMeshANDROID.nindexCount(address()); }
         /** @return a {@link ShortBuffer} view of the data pointed to by the {@code indices} field. */
-        @NativeType("uint16_t const *")
-        public @Nullable ShortBuffer indices() { return XrPassthroughLayerMeshANDROID.nindices(address()); }
+        public @Nullable @NativeType("uint16_t const *") ShortBuffer indices() { return XrPassthroughLayerMeshANDROID.nindices(address()); }
 
         /** Sets the specified value to the {@code type} field. */
         public XrPassthroughLayerMeshANDROID.Buffer type(@NativeType("XrStructureType") int value) { XrPassthroughLayerMeshANDROID.ntype(address(), value); return this; }

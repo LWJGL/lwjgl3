@@ -13,7 +13,6 @@ import org.lwjgl.*;
 import org.lwjgl.system.*;
 
 import static org.lwjgl.system.MemoryUtil.*;
-import static org.lwjgl.system.MemoryStack.*;
 
 /**
  * <pre>{@code
@@ -38,7 +37,7 @@ public class XrFacialTrackerCreateInfoHTC extends Struct<XrFacialTrackerCreateIn
         FACIALTRACKINGTYPE;
 
     static {
-        Layout layout = __struct(
+        var layout = __struct(
             __member(4),
             __member(POINTER_SIZE),
             __member(4)
@@ -68,21 +67,19 @@ public class XrFacialTrackerCreateInfoHTC extends Struct<XrFacialTrackerCreateIn
      * <p>The created instance holds a strong reference to the container object.</p>
      */
     public XrFacialTrackerCreateInfoHTC(ByteBuffer container) {
-        super(memAddress(container), __checkContainer(container, SIZEOF));
+        __checkContainer(container, SIZEOF);
+        super(memAddress(container), container);
     }
 
     @Override
     public int sizeof() { return SIZEOF; }
 
     /** @return the value of the {@code type} field. */
-    @NativeType("XrStructureType")
-    public int type() { return ntype(address()); }
+    public @NativeType("XrStructureType") int type() { return ntype(address()); }
     /** @return the value of the {@code next} field. */
-    @NativeType("void const *")
-    public long next() { return nnext(address()); }
+    public @NativeType("void const *") long next() { return nnext(address()); }
     /** @return the value of the {@code facialTrackingType} field. */
-    @NativeType("XrFacialTrackingTypeHTC")
-    public int facialTrackingType() { return nfacialTrackingType(address()); }
+    public @NativeType("XrFacialTrackingTypeHTC") int facialTrackingType() { return nfacialTrackingType(address()); }
 
     /** Sets the specified value to the {@code type} field. */
     public XrFacialTrackerCreateInfoHTC type(@NativeType("XrStructureType") int value) { ntype(address(), value); return this; }
@@ -102,7 +99,6 @@ public class XrFacialTrackerCreateInfoHTC extends Struct<XrFacialTrackerCreateIn
         type(type);
         next(next);
         facialTrackingType(facialTrackingType);
-
         return this;
     }
 
@@ -132,7 +128,7 @@ public class XrFacialTrackerCreateInfoHTC extends Struct<XrFacialTrackerCreateIn
 
     /** Returns a new {@code XrFacialTrackerCreateInfoHTC} instance allocated with {@link BufferUtils}. */
     public static XrFacialTrackerCreateInfoHTC create() {
-        ByteBuffer container = BufferUtils.createByteBuffer(SIZEOF);
+        var container = BufferUtils.createByteBuffer(SIZEOF);
         return new XrFacialTrackerCreateInfoHTC(memAddress(container), container);
     }
 
@@ -170,7 +166,7 @@ public class XrFacialTrackerCreateInfoHTC extends Struct<XrFacialTrackerCreateIn
      * @param capacity the buffer capacity
      */
     public static XrFacialTrackerCreateInfoHTC.Buffer create(int capacity) {
-        ByteBuffer container = __create(capacity, SIZEOF);
+        var container = __create(capacity, SIZEOF);
         return new Buffer(memAddress(container), container, -1, 0, capacity, capacity);
     }
 
@@ -229,11 +225,11 @@ public class XrFacialTrackerCreateInfoHTC extends Struct<XrFacialTrackerCreateIn
 
     // -----------------------------------
 
-    /** Unsafe version of {@link #type}. */
+    /** Unsafe version of {@link #type() type}. */
     public static int ntype(long struct) { return memGetInt(struct + XrFacialTrackerCreateInfoHTC.TYPE); }
-    /** Unsafe version of {@link #next}. */
+    /** Unsafe version of {@link #next() next}. */
     public static long nnext(long struct) { return memGetAddress(struct + XrFacialTrackerCreateInfoHTC.NEXT); }
-    /** Unsafe version of {@link #facialTrackingType}. */
+    /** Unsafe version of {@link #facialTrackingType() facialTrackingType}. */
     public static int nfacialTrackingType(long struct) { return memGetInt(struct + XrFacialTrackerCreateInfoHTC.FACIALTRACKINGTYPE); }
 
     /** Unsafe version of {@link #type(int) type}. */
@@ -287,14 +283,11 @@ public class XrFacialTrackerCreateInfoHTC extends Struct<XrFacialTrackerCreateIn
         }
 
         /** @return the value of the {@code type} field. */
-        @NativeType("XrStructureType")
-        public int type() { return XrFacialTrackerCreateInfoHTC.ntype(address()); }
+        public @NativeType("XrStructureType") int type() { return XrFacialTrackerCreateInfoHTC.ntype(address()); }
         /** @return the value of the {@code next} field. */
-        @NativeType("void const *")
-        public long next() { return XrFacialTrackerCreateInfoHTC.nnext(address()); }
+        public @NativeType("void const *") long next() { return XrFacialTrackerCreateInfoHTC.nnext(address()); }
         /** @return the value of the {@code facialTrackingType} field. */
-        @NativeType("XrFacialTrackingTypeHTC")
-        public int facialTrackingType() { return XrFacialTrackerCreateInfoHTC.nfacialTrackingType(address()); }
+        public @NativeType("XrFacialTrackingTypeHTC") int facialTrackingType() { return XrFacialTrackerCreateInfoHTC.nfacialTrackingType(address()); }
 
         /** Sets the specified value to the {@code type} field. */
         public XrFacialTrackerCreateInfoHTC.Buffer type(@NativeType("XrStructureType") int value) { XrFacialTrackerCreateInfoHTC.ntype(address(), value); return this; }

@@ -7,15 +7,27 @@ package org.lwjgl.vulkan;
 
 import org.jspecify.annotations.*;
 
+import java.lang.foreign.*;
 import java.nio.*;
 
 import org.lwjgl.system.*;
+import org.lwjgl.system.ffm.*;
 
 import static org.lwjgl.system.Checks.*;
-import static org.lwjgl.system.JNI.*;
 import static org.lwjgl.system.MemoryUtil.*;
+import static org.lwjgl.system.ffm.FFM.*;
 
 public class KHRGetMemoryRequirements2 {
+
+    public static final Binding $ = ffmGenerate(Binding.class, VK.LIBRARY_CONFIG);
+
+    @FFMFunctionAddress
+    @FFMPrefix("vk")
+    public interface Binding {
+        void GetImageMemoryRequirements2KHR(MemorySegment __functionAddress, @FFMPointer long device, @FFMPointer long pInfo, @FFMPointer long pMemoryRequirements);
+        void GetBufferMemoryRequirements2KHR(MemorySegment __functionAddress, @FFMPointer long device, @FFMPointer long pInfo, @FFMPointer long pMemoryRequirements);
+        void GetImageSparseMemoryRequirements2KHR(MemorySegment __functionAddress, @FFMPointer long device, @FFMPointer long pInfo, @FFMPointer long pSparseMemoryRequirementCount, @FFMNullable @FFMPointer long pSparseMemoryRequirements);
+    }
 
     public static final int VK_KHR_GET_MEMORY_REQUIREMENTS_2_SPEC_VERSION = 1;
 
@@ -36,11 +48,8 @@ public class KHRGetMemoryRequirements2 {
 
     /** {@code void vkGetImageMemoryRequirements2KHR(VkDevice device, VkImageMemoryRequirementsInfo2 const * pInfo, VkMemoryRequirements2 * pMemoryRequirements)} */
     public static void nvkGetImageMemoryRequirements2KHR(VkDevice device, long pInfo, long pMemoryRequirements) {
-        long __functionAddress = device.getCapabilities().vkGetImageMemoryRequirements2KHR;
-        if (CHECKS) {
-            check(__functionAddress);
-        }
-        callPPPV(device.address(), pInfo, pMemoryRequirements, __functionAddress);
+        var __functionAddress = device.capabilities().vkGetImageMemoryRequirements2KHR;
+        $.GetImageMemoryRequirements2KHR(__functionAddress, device.address(), pInfo, pMemoryRequirements);
     }
 
     /** {@code void vkGetImageMemoryRequirements2KHR(VkDevice device, VkImageMemoryRequirementsInfo2 const * pInfo, VkMemoryRequirements2 * pMemoryRequirements)} */
@@ -52,11 +61,8 @@ public class KHRGetMemoryRequirements2 {
 
     /** {@code void vkGetBufferMemoryRequirements2KHR(VkDevice device, VkBufferMemoryRequirementsInfo2 const * pInfo, VkMemoryRequirements2 * pMemoryRequirements)} */
     public static void nvkGetBufferMemoryRequirements2KHR(VkDevice device, long pInfo, long pMemoryRequirements) {
-        long __functionAddress = device.getCapabilities().vkGetBufferMemoryRequirements2KHR;
-        if (CHECKS) {
-            check(__functionAddress);
-        }
-        callPPPV(device.address(), pInfo, pMemoryRequirements, __functionAddress);
+        var __functionAddress = device.capabilities().vkGetBufferMemoryRequirements2KHR;
+        $.GetBufferMemoryRequirements2KHR(__functionAddress, device.address(), pInfo, pMemoryRequirements);
     }
 
     /** {@code void vkGetBufferMemoryRequirements2KHR(VkDevice device, VkBufferMemoryRequirementsInfo2 const * pInfo, VkMemoryRequirements2 * pMemoryRequirements)} */
@@ -68,11 +74,8 @@ public class KHRGetMemoryRequirements2 {
 
     /** {@code void vkGetImageSparseMemoryRequirements2KHR(VkDevice device, VkImageSparseMemoryRequirementsInfo2 const * pInfo, uint32_t * pSparseMemoryRequirementCount, VkSparseImageMemoryRequirements2 * pSparseMemoryRequirements)} */
     public static void nvkGetImageSparseMemoryRequirements2KHR(VkDevice device, long pInfo, long pSparseMemoryRequirementCount, long pSparseMemoryRequirements) {
-        long __functionAddress = device.getCapabilities().vkGetImageSparseMemoryRequirements2KHR;
-        if (CHECKS) {
-            check(__functionAddress);
-        }
-        callPPPPV(device.address(), pInfo, pSparseMemoryRequirementCount, pSparseMemoryRequirements, __functionAddress);
+        var __functionAddress = device.capabilities().vkGetImageSparseMemoryRequirements2KHR;
+        $.GetImageSparseMemoryRequirements2KHR(__functionAddress, device.address(), pInfo, pSparseMemoryRequirementCount, pSparseMemoryRequirements);
     }
 
     /** {@code void vkGetImageSparseMemoryRequirements2KHR(VkDevice device, VkImageSparseMemoryRequirementsInfo2 const * pInfo, uint32_t * pSparseMemoryRequirementCount, VkSparseImageMemoryRequirements2 * pSparseMemoryRequirements)} */
@@ -82,17 +85,6 @@ public class KHRGetMemoryRequirements2 {
             checkSafe(pSparseMemoryRequirements, pSparseMemoryRequirementCount.get(pSparseMemoryRequirementCount.position()));
         }
         nvkGetImageSparseMemoryRequirements2KHR(device, pInfo.address(), memAddress(pSparseMemoryRequirementCount), memAddressSafe(pSparseMemoryRequirements));
-    }
-
-    /** {@code void vkGetImageSparseMemoryRequirements2KHR(VkDevice device, VkImageSparseMemoryRequirementsInfo2 const * pInfo, uint32_t * pSparseMemoryRequirementCount, VkSparseImageMemoryRequirements2 * pSparseMemoryRequirements)} */
-    public static void vkGetImageSparseMemoryRequirements2KHR(VkDevice device, @NativeType("VkImageSparseMemoryRequirementsInfo2 const *") VkImageSparseMemoryRequirementsInfo2 pInfo, @NativeType("uint32_t *") int[] pSparseMemoryRequirementCount, @NativeType("VkSparseImageMemoryRequirements2 *") VkSparseImageMemoryRequirements2.@Nullable Buffer pSparseMemoryRequirements) {
-        long __functionAddress = device.getCapabilities().vkGetImageSparseMemoryRequirements2KHR;
-        if (CHECKS) {
-            check(__functionAddress);
-            check(pSparseMemoryRequirementCount, 1);
-            checkSafe(pSparseMemoryRequirements, pSparseMemoryRequirementCount[0]);
-        }
-        callPPPPV(device.address(), pInfo.address(), pSparseMemoryRequirementCount, memAddressSafe(pSparseMemoryRequirements), __functionAddress);
     }
 
 }

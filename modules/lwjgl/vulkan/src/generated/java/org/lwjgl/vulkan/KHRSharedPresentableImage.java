@@ -5,12 +5,22 @@
  */
 package org.lwjgl.vulkan;
 
-import org.lwjgl.system.*;
+import java.lang.foreign.*;
 
-import static org.lwjgl.system.Checks.*;
-import static org.lwjgl.system.JNI.*;
+import org.lwjgl.system.*;
+import org.lwjgl.system.ffm.*;
+
+import static org.lwjgl.system.ffm.FFM.*;
 
 public class KHRSharedPresentableImage {
+
+    public static final Binding $ = ffmGenerate(Binding.class, VK.LIBRARY_CONFIG);
+
+    @FFMFunctionAddress
+    @FFMPrefix("vk")
+    public interface Binding {
+        int GetSwapchainStatusKHR(MemorySegment __functionAddress, @FFMPointer long device, long swapchain);
+    }
 
     public static final int VK_KHR_SHARED_PRESENTABLE_IMAGE_SPEC_VERSION = 1;
 
@@ -31,13 +41,9 @@ public class KHRSharedPresentableImage {
     // --- [ vkGetSwapchainStatusKHR ] ---
 
     /** {@code VkResult vkGetSwapchainStatusKHR(VkDevice device, VkSwapchainKHR swapchain)} */
-    @NativeType("VkResult")
-    public static int vkGetSwapchainStatusKHR(VkDevice device, @NativeType("VkSwapchainKHR") long swapchain) {
-        long __functionAddress = device.getCapabilities().vkGetSwapchainStatusKHR;
-        if (CHECKS) {
-            check(__functionAddress);
-        }
-        return callPJI(device.address(), swapchain, __functionAddress);
+    public static @NativeType("VkResult") int vkGetSwapchainStatusKHR(VkDevice device, @NativeType("VkSwapchainKHR") long swapchain) {
+        var __functionAddress = device.capabilities().vkGetSwapchainStatusKHR;
+        return $.GetSwapchainStatusKHR(__functionAddress, device.address(), swapchain);
     }
 
 }

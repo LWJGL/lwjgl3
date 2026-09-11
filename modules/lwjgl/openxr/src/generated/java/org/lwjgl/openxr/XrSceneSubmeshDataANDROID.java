@@ -13,7 +13,6 @@ import org.lwjgl.*;
 import org.lwjgl.system.*;
 
 import static org.lwjgl.system.MemoryUtil.*;
-import static org.lwjgl.system.MemoryStack.*;
 
 /**
  * <pre><code>
@@ -56,7 +55,7 @@ public class XrSceneSubmeshDataANDROID extends Struct<XrSceneSubmeshDataANDROID>
     static {
         XrUuid.createSafe(NULL);
 
-        Layout layout = __struct(
+        var layout = __struct(
             __member(4),
             __member(POINTER_SIZE),
             __member(XrUuid.SIZEOF, XrUuid.ALIGNOF),
@@ -102,44 +101,35 @@ public class XrSceneSubmeshDataANDROID extends Struct<XrSceneSubmeshDataANDROID>
      * <p>The created instance holds a strong reference to the container object.</p>
      */
     public XrSceneSubmeshDataANDROID(ByteBuffer container) {
-        super(memAddress(container), __checkContainer(container, SIZEOF));
+        __checkContainer(container, SIZEOF);
+        super(memAddress(container), container);
     }
 
     @Override
     public int sizeof() { return SIZEOF; }
 
     /** @return the value of the {@code type} field. */
-    @NativeType("XrStructureType")
-    public int type() { return ntype(address()); }
+    public @NativeType("XrStructureType") int type() { return ntype(address()); }
     /** @return the value of the {@code next} field. */
-    @NativeType("void const *")
-    public long next() { return nnext(address()); }
+    public @NativeType("void const *") long next() { return nnext(address()); }
     /** @return a {@link XrUuid} view of the {@code submeshId} field. */
     public XrUuid submeshId() { return nsubmeshId(address()); }
     /** @return the value of the {@code vertexCapacityInput} field. */
-    @NativeType("uint32_t")
-    public int vertexCapacityInput() { return nvertexCapacityInput(address()); }
+    public @NativeType("uint32_t") int vertexCapacityInput() { return nvertexCapacityInput(address()); }
     /** @return the value of the {@code vertexCountOutput} field. */
-    @NativeType("uint32_t")
-    public int vertexCountOutput() { return nvertexCountOutput(address()); }
+    public @NativeType("uint32_t") int vertexCountOutput() { return nvertexCountOutput(address()); }
     /** @return a {@link XrVector3f.Buffer} view of the struct array pointed to by the {@code vertexPositions} field. */
-    @NativeType("XrVector3f *")
-    public XrVector3f.@Nullable Buffer vertexPositions() { return nvertexPositions(address()); }
+    public @NativeType("XrVector3f *") XrVector3f.@Nullable Buffer vertexPositions() { return nvertexPositions(address()); }
     /** @return a {@link XrVector3f.Buffer} view of the struct array pointed to by the {@code vertexNormals} field. */
-    @NativeType("XrVector3f *")
-    public XrVector3f.@Nullable Buffer vertexNormals() { return nvertexNormals(address()); }
+    public @NativeType("XrVector3f *") XrVector3f.@Nullable Buffer vertexNormals() { return nvertexNormals(address()); }
     /** @return a {@link ByteBuffer} view of the data pointed to by the {@code vertexSemantics} field. */
-    @NativeType("uint8_t *")
-    public @Nullable ByteBuffer vertexSemantics() { return nvertexSemantics(address()); }
+    public @Nullable @NativeType("uint8_t *") ByteBuffer vertexSemantics() { return nvertexSemantics(address()); }
     /** @return the value of the {@code indexCapacityInput} field. */
-    @NativeType("uint32_t")
-    public int indexCapacityInput() { return nindexCapacityInput(address()); }
+    public @NativeType("uint32_t") int indexCapacityInput() { return nindexCapacityInput(address()); }
     /** @return the value of the {@code indexCountOutput} field. */
-    @NativeType("uint32_t")
-    public int indexCountOutput() { return nindexCountOutput(address()); }
+    public @NativeType("uint32_t") int indexCountOutput() { return nindexCountOutput(address()); }
     /** @return a {@link IntBuffer} view of the data pointed to by the {@code indices} field. */
-    @NativeType("uint32_t *")
-    public @Nullable IntBuffer indices() { return nindices(address()); }
+    public @Nullable @NativeType("uint32_t *") IntBuffer indices() { return nindices(address()); }
 
     /** Sets the specified value to the {@code type} field. */
     public XrSceneSubmeshDataANDROID type(@NativeType("XrStructureType") int value) { ntype(address(), value); return this; }
@@ -193,7 +183,6 @@ public class XrSceneSubmeshDataANDROID extends Struct<XrSceneSubmeshDataANDROID>
         indexCapacityInput(indexCapacityInput);
         indexCountOutput(indexCountOutput);
         indices(indices);
-
         return this;
     }
 
@@ -223,7 +212,7 @@ public class XrSceneSubmeshDataANDROID extends Struct<XrSceneSubmeshDataANDROID>
 
     /** Returns a new {@code XrSceneSubmeshDataANDROID} instance allocated with {@link BufferUtils}. */
     public static XrSceneSubmeshDataANDROID create() {
-        ByteBuffer container = BufferUtils.createByteBuffer(SIZEOF);
+        var container = BufferUtils.createByteBuffer(SIZEOF);
         return new XrSceneSubmeshDataANDROID(memAddress(container), container);
     }
 
@@ -261,7 +250,7 @@ public class XrSceneSubmeshDataANDROID extends Struct<XrSceneSubmeshDataANDROID>
      * @param capacity the buffer capacity
      */
     public static XrSceneSubmeshDataANDROID.Buffer create(int capacity) {
-        ByteBuffer container = __create(capacity, SIZEOF);
+        var container = __create(capacity, SIZEOF);
         return new Buffer(memAddress(container), container, -1, 0, capacity, capacity);
     }
 
@@ -320,25 +309,25 @@ public class XrSceneSubmeshDataANDROID extends Struct<XrSceneSubmeshDataANDROID>
 
     // -----------------------------------
 
-    /** Unsafe version of {@link #type}. */
+    /** Unsafe version of {@link #type() type}. */
     public static int ntype(long struct) { return memGetInt(struct + XrSceneSubmeshDataANDROID.TYPE); }
-    /** Unsafe version of {@link #next}. */
+    /** Unsafe version of {@link #next() next}. */
     public static long nnext(long struct) { return memGetAddress(struct + XrSceneSubmeshDataANDROID.NEXT); }
-    /** Unsafe version of {@link #submeshId}. */
+    /** Unsafe version of {@link #submeshId() submeshId}. */
     public static XrUuid nsubmeshId(long struct) { return XrUuid.create(struct + XrSceneSubmeshDataANDROID.SUBMESHID); }
-    /** Unsafe version of {@link #vertexCapacityInput}. */
+    /** Unsafe version of {@link #vertexCapacityInput() vertexCapacityInput}. */
     public static int nvertexCapacityInput(long struct) { return memGetInt(struct + XrSceneSubmeshDataANDROID.VERTEXCAPACITYINPUT); }
-    /** Unsafe version of {@link #vertexCountOutput}. */
+    /** Unsafe version of {@link #vertexCountOutput() vertexCountOutput}. */
     public static int nvertexCountOutput(long struct) { return memGetInt(struct + XrSceneSubmeshDataANDROID.VERTEXCOUNTOUTPUT); }
-    /** Unsafe version of {@link #vertexPositions}. */
+    /** Unsafe version of {@link #vertexPositions() vertexPositions}. */
     public static XrVector3f.@Nullable Buffer nvertexPositions(long struct) { return XrVector3f.createSafe(memGetAddress(struct + XrSceneSubmeshDataANDROID.VERTEXPOSITIONS), nvertexCapacityInput(struct)); }
-    /** Unsafe version of {@link #vertexNormals}. */
+    /** Unsafe version of {@link #vertexNormals() vertexNormals}. */
     public static XrVector3f.@Nullable Buffer nvertexNormals(long struct) { return XrVector3f.createSafe(memGetAddress(struct + XrSceneSubmeshDataANDROID.VERTEXNORMALS), nvertexCapacityInput(struct)); }
     /** Unsafe version of {@link #vertexSemantics() vertexSemantics}. */
     public static @Nullable ByteBuffer nvertexSemantics(long struct) { return memByteBufferSafe(memGetAddress(struct + XrSceneSubmeshDataANDROID.VERTEXSEMANTICS), nvertexCapacityInput(struct)); }
-    /** Unsafe version of {@link #indexCapacityInput}. */
+    /** Unsafe version of {@link #indexCapacityInput() indexCapacityInput}. */
     public static int nindexCapacityInput(long struct) { return memGetInt(struct + XrSceneSubmeshDataANDROID.INDEXCAPACITYINPUT); }
-    /** Unsafe version of {@link #indexCountOutput}. */
+    /** Unsafe version of {@link #indexCountOutput() indexCountOutput}. */
     public static int nindexCountOutput(long struct) { return memGetInt(struct + XrSceneSubmeshDataANDROID.INDEXCOUNTOUTPUT); }
     /** Unsafe version of {@link #indices() indices}. */
     public static @Nullable IntBuffer nindices(long struct) { return memIntBufferSafe(memGetAddress(struct + XrSceneSubmeshDataANDROID.INDICES), nindexCapacityInput(struct)); }
@@ -364,7 +353,12 @@ public class XrSceneSubmeshDataANDROID extends Struct<XrSceneSubmeshDataANDROID>
     /** Unsafe version of {@link #indexCountOutput(int) indexCountOutput}. */
     public static void nindexCountOutput(long struct, int value) { memPutInt(struct + XrSceneSubmeshDataANDROID.INDEXCOUNTOUTPUT, value); }
     /** Unsafe version of {@link #indices(IntBuffer) indices}. */
-    public static void nindices(long struct, @Nullable IntBuffer value) { memPutAddress(struct + XrSceneSubmeshDataANDROID.INDICES, memAddressSafe(value)); if (value != null) { nindexCapacityInput(struct, value.remaining()); } }
+    public static void nindices(long struct, @Nullable IntBuffer value) {
+        memPutAddress(struct + XrSceneSubmeshDataANDROID.INDICES, memAddressSafe(value));
+        if (value != null) {
+            nindexCapacityInput(struct, value.remaining());
+        }
+    }
 
     // -----------------------------------
 
@@ -410,37 +404,27 @@ public class XrSceneSubmeshDataANDROID extends Struct<XrSceneSubmeshDataANDROID>
         }
 
         /** @return the value of the {@code type} field. */
-        @NativeType("XrStructureType")
-        public int type() { return XrSceneSubmeshDataANDROID.ntype(address()); }
+        public @NativeType("XrStructureType") int type() { return XrSceneSubmeshDataANDROID.ntype(address()); }
         /** @return the value of the {@code next} field. */
-        @NativeType("void const *")
-        public long next() { return XrSceneSubmeshDataANDROID.nnext(address()); }
+        public @NativeType("void const *") long next() { return XrSceneSubmeshDataANDROID.nnext(address()); }
         /** @return a {@link XrUuid} view of the {@code submeshId} field. */
         public XrUuid submeshId() { return XrSceneSubmeshDataANDROID.nsubmeshId(address()); }
         /** @return the value of the {@code vertexCapacityInput} field. */
-        @NativeType("uint32_t")
-        public int vertexCapacityInput() { return XrSceneSubmeshDataANDROID.nvertexCapacityInput(address()); }
+        public @NativeType("uint32_t") int vertexCapacityInput() { return XrSceneSubmeshDataANDROID.nvertexCapacityInput(address()); }
         /** @return the value of the {@code vertexCountOutput} field. */
-        @NativeType("uint32_t")
-        public int vertexCountOutput() { return XrSceneSubmeshDataANDROID.nvertexCountOutput(address()); }
+        public @NativeType("uint32_t") int vertexCountOutput() { return XrSceneSubmeshDataANDROID.nvertexCountOutput(address()); }
         /** @return a {@link XrVector3f.Buffer} view of the struct array pointed to by the {@code vertexPositions} field. */
-        @NativeType("XrVector3f *")
-        public XrVector3f.@Nullable Buffer vertexPositions() { return XrSceneSubmeshDataANDROID.nvertexPositions(address()); }
+        public @NativeType("XrVector3f *") XrVector3f.@Nullable Buffer vertexPositions() { return XrSceneSubmeshDataANDROID.nvertexPositions(address()); }
         /** @return a {@link XrVector3f.Buffer} view of the struct array pointed to by the {@code vertexNormals} field. */
-        @NativeType("XrVector3f *")
-        public XrVector3f.@Nullable Buffer vertexNormals() { return XrSceneSubmeshDataANDROID.nvertexNormals(address()); }
+        public @NativeType("XrVector3f *") XrVector3f.@Nullable Buffer vertexNormals() { return XrSceneSubmeshDataANDROID.nvertexNormals(address()); }
         /** @return a {@link ByteBuffer} view of the data pointed to by the {@code vertexSemantics} field. */
-        @NativeType("uint8_t *")
-        public @Nullable ByteBuffer vertexSemantics() { return XrSceneSubmeshDataANDROID.nvertexSemantics(address()); }
+        public @Nullable @NativeType("uint8_t *") ByteBuffer vertexSemantics() { return XrSceneSubmeshDataANDROID.nvertexSemantics(address()); }
         /** @return the value of the {@code indexCapacityInput} field. */
-        @NativeType("uint32_t")
-        public int indexCapacityInput() { return XrSceneSubmeshDataANDROID.nindexCapacityInput(address()); }
+        public @NativeType("uint32_t") int indexCapacityInput() { return XrSceneSubmeshDataANDROID.nindexCapacityInput(address()); }
         /** @return the value of the {@code indexCountOutput} field. */
-        @NativeType("uint32_t")
-        public int indexCountOutput() { return XrSceneSubmeshDataANDROID.nindexCountOutput(address()); }
+        public @NativeType("uint32_t") int indexCountOutput() { return XrSceneSubmeshDataANDROID.nindexCountOutput(address()); }
         /** @return a {@link IntBuffer} view of the data pointed to by the {@code indices} field. */
-        @NativeType("uint32_t *")
-        public @Nullable IntBuffer indices() { return XrSceneSubmeshDataANDROID.nindices(address()); }
+        public @Nullable @NativeType("uint32_t *") IntBuffer indices() { return XrSceneSubmeshDataANDROID.nindices(address()); }
 
         /** Sets the specified value to the {@code type} field. */
         public XrSceneSubmeshDataANDROID.Buffer type(@NativeType("XrStructureType") int value) { XrSceneSubmeshDataANDROID.ntype(address(), value); return this; }

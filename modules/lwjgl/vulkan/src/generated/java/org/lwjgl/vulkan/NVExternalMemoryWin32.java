@@ -5,17 +5,25 @@
  */
 package org.lwjgl.vulkan;
 
-import org.lwjgl.*;
+import java.lang.foreign.*;
 
+import org.lwjgl.*;
 import org.lwjgl.system.*;
+import org.lwjgl.system.ffm.*;
 
 import static org.lwjgl.system.Checks.*;
-import static org.lwjgl.system.JNI.*;
 import static org.lwjgl.system.MemoryUtil.*;
-
-import org.lwjgl.system.windows.*;
+import static org.lwjgl.system.ffm.FFM.*;
 
 public class NVExternalMemoryWin32 {
+
+    public static final Binding $ = ffmGenerate(Binding.class, VK.LIBRARY_CONFIG);
+
+    @FFMFunctionAddress
+    @FFMPrefix("vk")
+    public interface Binding {
+        int GetMemoryWin32HandleNV(MemorySegment __functionAddress, @FFMPointer long device, long memory, @FFMUnsigned int handleType, @FFMPointer long pHandle);
+    }
 
     public static final int VK_NV_EXTERNAL_MEMORY_WIN32_SPEC_VERSION = 1;
 
@@ -33,16 +41,12 @@ public class NVExternalMemoryWin32 {
 
     /** {@code VkResult vkGetMemoryWin32HandleNV(VkDevice device, VkDeviceMemory memory, VkExternalMemoryHandleTypeFlagsNV handleType, HANDLE * pHandle)} */
     public static int nvkGetMemoryWin32HandleNV(VkDevice device, long memory, int handleType, long pHandle) {
-        long __functionAddress = device.getCapabilities().vkGetMemoryWin32HandleNV;
-        if (CHECKS) {
-            check(__functionAddress);
-        }
-        return callPJPI(device.address(), memory, handleType, pHandle, __functionAddress);
+        var __functionAddress = device.capabilities().vkGetMemoryWin32HandleNV;
+        return $.GetMemoryWin32HandleNV(__functionAddress, device.address(), memory, handleType, pHandle);
     }
 
     /** {@code VkResult vkGetMemoryWin32HandleNV(VkDevice device, VkDeviceMemory memory, VkExternalMemoryHandleTypeFlagsNV handleType, HANDLE * pHandle)} */
-    @NativeType("VkResult")
-    public static int vkGetMemoryWin32HandleNV(VkDevice device, @NativeType("VkDeviceMemory") long memory, @NativeType("VkExternalMemoryHandleTypeFlagsNV") int handleType, @NativeType("HANDLE *") PointerBuffer pHandle) {
+    public static @NativeType("VkResult") int vkGetMemoryWin32HandleNV(VkDevice device, @NativeType("VkDeviceMemory") long memory, @NativeType("VkExternalMemoryHandleTypeFlagsNV") int handleType, @NativeType("HANDLE *") PointerBuffer pHandle) {
         if (CHECKS) {
             check(pHandle, 1);
         }

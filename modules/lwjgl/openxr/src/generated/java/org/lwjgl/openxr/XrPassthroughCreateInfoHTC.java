@@ -13,7 +13,6 @@ import org.lwjgl.*;
 import org.lwjgl.system.*;
 
 import static org.lwjgl.system.MemoryUtil.*;
-import static org.lwjgl.system.MemoryStack.*;
 
 /**
  * <pre>{@code
@@ -38,7 +37,7 @@ public class XrPassthroughCreateInfoHTC extends Struct<XrPassthroughCreateInfoHT
         FORM;
 
     static {
-        Layout layout = __struct(
+        var layout = __struct(
             __member(4),
             __member(POINTER_SIZE),
             __member(4)
@@ -68,21 +67,19 @@ public class XrPassthroughCreateInfoHTC extends Struct<XrPassthroughCreateInfoHT
      * <p>The created instance holds a strong reference to the container object.</p>
      */
     public XrPassthroughCreateInfoHTC(ByteBuffer container) {
-        super(memAddress(container), __checkContainer(container, SIZEOF));
+        __checkContainer(container, SIZEOF);
+        super(memAddress(container), container);
     }
 
     @Override
     public int sizeof() { return SIZEOF; }
 
     /** @return the value of the {@code type} field. */
-    @NativeType("XrStructureType")
-    public int type() { return ntype(address()); }
+    public @NativeType("XrStructureType") int type() { return ntype(address()); }
     /** @return the value of the {@code next} field. */
-    @NativeType("void const *")
-    public long next() { return nnext(address()); }
+    public @NativeType("void const *") long next() { return nnext(address()); }
     /** @return the value of the {@code form} field. */
-    @NativeType("XrPassthroughFormHTC")
-    public int form() { return nform(address()); }
+    public @NativeType("XrPassthroughFormHTC") int form() { return nform(address()); }
 
     /** Sets the specified value to the {@code type} field. */
     public XrPassthroughCreateInfoHTC type(@NativeType("XrStructureType") int value) { ntype(address(), value); return this; }
@@ -102,7 +99,6 @@ public class XrPassthroughCreateInfoHTC extends Struct<XrPassthroughCreateInfoHT
         type(type);
         next(next);
         form(form);
-
         return this;
     }
 
@@ -132,7 +128,7 @@ public class XrPassthroughCreateInfoHTC extends Struct<XrPassthroughCreateInfoHT
 
     /** Returns a new {@code XrPassthroughCreateInfoHTC} instance allocated with {@link BufferUtils}. */
     public static XrPassthroughCreateInfoHTC create() {
-        ByteBuffer container = BufferUtils.createByteBuffer(SIZEOF);
+        var container = BufferUtils.createByteBuffer(SIZEOF);
         return new XrPassthroughCreateInfoHTC(memAddress(container), container);
     }
 
@@ -170,7 +166,7 @@ public class XrPassthroughCreateInfoHTC extends Struct<XrPassthroughCreateInfoHT
      * @param capacity the buffer capacity
      */
     public static XrPassthroughCreateInfoHTC.Buffer create(int capacity) {
-        ByteBuffer container = __create(capacity, SIZEOF);
+        var container = __create(capacity, SIZEOF);
         return new Buffer(memAddress(container), container, -1, 0, capacity, capacity);
     }
 
@@ -229,11 +225,11 @@ public class XrPassthroughCreateInfoHTC extends Struct<XrPassthroughCreateInfoHT
 
     // -----------------------------------
 
-    /** Unsafe version of {@link #type}. */
+    /** Unsafe version of {@link #type() type}. */
     public static int ntype(long struct) { return memGetInt(struct + XrPassthroughCreateInfoHTC.TYPE); }
-    /** Unsafe version of {@link #next}. */
+    /** Unsafe version of {@link #next() next}. */
     public static long nnext(long struct) { return memGetAddress(struct + XrPassthroughCreateInfoHTC.NEXT); }
-    /** Unsafe version of {@link #form}. */
+    /** Unsafe version of {@link #form() form}. */
     public static int nform(long struct) { return memGetInt(struct + XrPassthroughCreateInfoHTC.FORM); }
 
     /** Unsafe version of {@link #type(int) type}. */
@@ -287,14 +283,11 @@ public class XrPassthroughCreateInfoHTC extends Struct<XrPassthroughCreateInfoHT
         }
 
         /** @return the value of the {@code type} field. */
-        @NativeType("XrStructureType")
-        public int type() { return XrPassthroughCreateInfoHTC.ntype(address()); }
+        public @NativeType("XrStructureType") int type() { return XrPassthroughCreateInfoHTC.ntype(address()); }
         /** @return the value of the {@code next} field. */
-        @NativeType("void const *")
-        public long next() { return XrPassthroughCreateInfoHTC.nnext(address()); }
+        public @NativeType("void const *") long next() { return XrPassthroughCreateInfoHTC.nnext(address()); }
         /** @return the value of the {@code form} field. */
-        @NativeType("XrPassthroughFormHTC")
-        public int form() { return XrPassthroughCreateInfoHTC.nform(address()); }
+        public @NativeType("XrPassthroughFormHTC") int form() { return XrPassthroughCreateInfoHTC.nform(address()); }
 
         /** Sets the specified value to the {@code type} field. */
         public XrPassthroughCreateInfoHTC.Buffer type(@NativeType("XrStructureType") int value) { XrPassthroughCreateInfoHTC.ntype(address(), value); return this; }

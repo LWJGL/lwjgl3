@@ -34,7 +34,7 @@ public class FT_PaintColrLayers extends Struct<FT_PaintColrLayers> {
     static {
         FT_LayerIterator.createSafe(NULL);
 
-        Layout layout = __struct(
+        var layout = __struct(
             __member(FT_LayerIterator.SIZEOF, FT_LayerIterator.ALIGNOF)
         );
 
@@ -60,7 +60,8 @@ public class FT_PaintColrLayers extends Struct<FT_PaintColrLayers> {
      * <p>The created instance holds a strong reference to the container object.</p>
      */
     public FT_PaintColrLayers(ByteBuffer container) {
-        super(memAddress(container), __checkContainer(container, SIZEOF));
+        __checkContainer(container, SIZEOF);
+        super(memAddress(container), container);
     }
 
     @Override
@@ -98,7 +99,7 @@ public class FT_PaintColrLayers extends Struct<FT_PaintColrLayers> {
 
     // -----------------------------------
 
-    /** Unsafe version of {@link #layer_iterator}. */
+    /** Unsafe version of {@link #layer_iterator() layer_iterator}. */
     public static FT_LayerIterator nlayer_iterator(long struct) { return FT_LayerIterator.create(struct + FT_PaintColrLayers.LAYER_ITERATOR); }
 
     // -----------------------------------

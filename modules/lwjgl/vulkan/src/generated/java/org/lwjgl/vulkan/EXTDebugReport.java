@@ -7,16 +7,28 @@ package org.lwjgl.vulkan;
 
 import org.jspecify.annotations.*;
 
+import java.lang.foreign.*;
 import java.nio.*;
 
 import org.lwjgl.system.*;
+import org.lwjgl.system.ffm.*;
 
 import static org.lwjgl.system.Checks.*;
-import static org.lwjgl.system.JNI.*;
 import static org.lwjgl.system.MemoryStack.*;
 import static org.lwjgl.system.MemoryUtil.*;
+import static org.lwjgl.system.ffm.FFM.*;
 
 public class EXTDebugReport {
+
+    public static final Binding $ = ffmGenerate(Binding.class, VK.LIBRARY_CONFIG);
+
+    @FFMFunctionAddress
+    @FFMPrefix("vk")
+    public interface Binding {
+        int CreateDebugReportCallbackEXT(MemorySegment __functionAddress, @FFMPointer long instance, @FFMPointer long pCreateInfo, @FFMNullable @FFMPointer long pAllocator, @FFMPointer long pCallback);
+        void DestroyDebugReportCallbackEXT(MemorySegment __functionAddress, @FFMPointer long instance, long callback, @FFMNullable @FFMPointer long pAllocator);
+        void DebugReportMessageEXT(MemorySegment __functionAddress, @FFMPointer long instance, @FFMUnsigned int flags, @FFMUnsigned int objectType, long object, long location, int messageCode, @FFMPointer long pLayerPrefix, @FFMPointer long pMessage);
+    }
 
     public static final int VK_EXT_DEBUG_REPORT_SPEC_VERSION = 10;
 
@@ -83,17 +95,15 @@ public class EXTDebugReport {
 
     /** {@code VkResult vkCreateDebugReportCallbackEXT(VkInstance instance, VkDebugReportCallbackCreateInfoEXT const * pCreateInfo, VkAllocationCallbacks const * pAllocator, VkDebugReportCallbackEXT * pCallback)} */
     public static int nvkCreateDebugReportCallbackEXT(VkInstance instance, long pCreateInfo, long pAllocator, long pCallback) {
-        long __functionAddress = instance.getCapabilities().vkCreateDebugReportCallbackEXT;
+        var __functionAddress = instance.capabilities().vkCreateDebugReportCallbackEXT;
         if (CHECKS) {
-            check(__functionAddress);
             VkDebugReportCallbackCreateInfoEXT.validate(pCreateInfo);
         }
-        return callPPPPI(instance.address(), pCreateInfo, pAllocator, pCallback, __functionAddress);
+        return $.CreateDebugReportCallbackEXT(__functionAddress, instance.address(), pCreateInfo, pAllocator, pCallback);
     }
 
     /** {@code VkResult vkCreateDebugReportCallbackEXT(VkInstance instance, VkDebugReportCallbackCreateInfoEXT const * pCreateInfo, VkAllocationCallbacks const * pAllocator, VkDebugReportCallbackEXT * pCallback)} */
-    @NativeType("VkResult")
-    public static int vkCreateDebugReportCallbackEXT(VkInstance instance, @NativeType("VkDebugReportCallbackCreateInfoEXT const *") VkDebugReportCallbackCreateInfoEXT pCreateInfo, @NativeType("VkAllocationCallbacks const *") @Nullable VkAllocationCallbacks pAllocator, @NativeType("VkDebugReportCallbackEXT *") LongBuffer pCallback) {
+    public static @NativeType("VkResult") int vkCreateDebugReportCallbackEXT(VkInstance instance, @NativeType("VkDebugReportCallbackCreateInfoEXT const *") VkDebugReportCallbackCreateInfoEXT pCreateInfo, @Nullable @NativeType("VkAllocationCallbacks const *") VkAllocationCallbacks pAllocator, @NativeType("VkDebugReportCallbackEXT *") LongBuffer pCallback) {
         if (CHECKS) {
             check(pCallback, 1);
         }
@@ -104,15 +114,12 @@ public class EXTDebugReport {
 
     /** {@code void vkDestroyDebugReportCallbackEXT(VkInstance instance, VkDebugReportCallbackEXT callback, VkAllocationCallbacks const * pAllocator)} */
     public static void nvkDestroyDebugReportCallbackEXT(VkInstance instance, long callback, long pAllocator) {
-        long __functionAddress = instance.getCapabilities().vkDestroyDebugReportCallbackEXT;
-        if (CHECKS) {
-            check(__functionAddress);
-        }
-        callPJPV(instance.address(), callback, pAllocator, __functionAddress);
+        var __functionAddress = instance.capabilities().vkDestroyDebugReportCallbackEXT;
+        $.DestroyDebugReportCallbackEXT(__functionAddress, instance.address(), callback, pAllocator);
     }
 
     /** {@code void vkDestroyDebugReportCallbackEXT(VkInstance instance, VkDebugReportCallbackEXT callback, VkAllocationCallbacks const * pAllocator)} */
-    public static void vkDestroyDebugReportCallbackEXT(VkInstance instance, @NativeType("VkDebugReportCallbackEXT") long callback, @NativeType("VkAllocationCallbacks const *") @Nullable VkAllocationCallbacks pAllocator) {
+    public static void vkDestroyDebugReportCallbackEXT(VkInstance instance, @NativeType("VkDebugReportCallbackEXT") long callback, @Nullable @NativeType("VkAllocationCallbacks const *") VkAllocationCallbacks pAllocator) {
         nvkDestroyDebugReportCallbackEXT(instance, callback, memAddressSafe(pAllocator));
     }
 
@@ -120,11 +127,8 @@ public class EXTDebugReport {
 
     /** {@code void vkDebugReportMessageEXT(VkInstance instance, VkDebugReportFlagsEXT flags, VkDebugReportObjectTypeEXT objectType, uint64_t object, size_t location, int32_t messageCode, char const * pLayerPrefix, char const * pMessage)} */
     public static void nvkDebugReportMessageEXT(VkInstance instance, int flags, int objectType, long object, long location, int messageCode, long pLayerPrefix, long pMessage) {
-        long __functionAddress = instance.getCapabilities().vkDebugReportMessageEXT;
-        if (CHECKS) {
-            check(__functionAddress);
-        }
-        callPJPPPV(instance.address(), flags, objectType, object, location, messageCode, pLayerPrefix, pMessage, __functionAddress);
+        var __functionAddress = instance.capabilities().vkDebugReportMessageEXT;
+        $.DebugReportMessageEXT(__functionAddress, instance.address(), flags, objectType, object, location, messageCode, pLayerPrefix, pMessage);
     }
 
     /** {@code void vkDebugReportMessageEXT(VkInstance instance, VkDebugReportFlagsEXT flags, VkDebugReportObjectTypeEXT objectType, uint64_t object, size_t location, int32_t messageCode, char const * pLayerPrefix, char const * pMessage)} */
@@ -138,28 +142,17 @@ public class EXTDebugReport {
 
     /** {@code void vkDebugReportMessageEXT(VkInstance instance, VkDebugReportFlagsEXT flags, VkDebugReportObjectTypeEXT objectType, uint64_t object, size_t location, int32_t messageCode, char const * pLayerPrefix, char const * pMessage)} */
     public static void vkDebugReportMessageEXT(VkInstance instance, @NativeType("VkDebugReportFlagsEXT") int flags, @NativeType("VkDebugReportObjectTypeEXT") int objectType, @NativeType("uint64_t") long object, @NativeType("size_t") long location, @NativeType("int32_t") int messageCode, @NativeType("char const *") CharSequence pLayerPrefix, @NativeType("char const *") CharSequence pMessage) {
-        MemoryStack stack = stackGet(); int stackPointer = stack.getPointer();
+        var stack = stackGet();
+        var stackPointer = stack.getPointer();
         try {
             stack.nUTF8(pLayerPrefix, true);
-            long pLayerPrefixEncoded = stack.getPointerAddress();
+            var pLayerPrefixEncoded = stack.getPointerAddress();
             stack.nUTF8(pMessage, true);
-            long pMessageEncoded = stack.getPointerAddress();
+            var pMessageEncoded = stack.getPointerAddress();
             nvkDebugReportMessageEXT(instance, flags, objectType, object, location, messageCode, pLayerPrefixEncoded, pMessageEncoded);
         } finally {
             stack.setPointer(stackPointer);
         }
-    }
-
-    /** {@code VkResult vkCreateDebugReportCallbackEXT(VkInstance instance, VkDebugReportCallbackCreateInfoEXT const * pCreateInfo, VkAllocationCallbacks const * pAllocator, VkDebugReportCallbackEXT * pCallback)} */
-    @NativeType("VkResult")
-    public static int vkCreateDebugReportCallbackEXT(VkInstance instance, @NativeType("VkDebugReportCallbackCreateInfoEXT const *") VkDebugReportCallbackCreateInfoEXT pCreateInfo, @NativeType("VkAllocationCallbacks const *") @Nullable VkAllocationCallbacks pAllocator, @NativeType("VkDebugReportCallbackEXT *") long[] pCallback) {
-        long __functionAddress = instance.getCapabilities().vkCreateDebugReportCallbackEXT;
-        if (CHECKS) {
-            check(__functionAddress);
-            check(pCallback, 1);
-            VkDebugReportCallbackCreateInfoEXT.validate(pCreateInfo.address());
-        }
-        return callPPPPI(instance.address(), pCreateInfo.address(), memAddressSafe(pAllocator), pCallback, __functionAddress);
     }
 
 }

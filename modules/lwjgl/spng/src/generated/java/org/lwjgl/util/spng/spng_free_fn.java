@@ -8,41 +8,31 @@ package org.lwjgl.util.spng;
 import org.jspecify.annotations.*;
 
 import org.lwjgl.system.*;
+import org.lwjgl.system.ffm.*;
 
 import static org.lwjgl.system.MemoryUtil.*;
+import static org.lwjgl.system.ffm.FFM.*;
 
 /** Callback function: {@link #invoke spng_free_fn} */
-public abstract class spng_free_fn extends Callback implements spng_free_fnI {
+@FunctionalInterface
+@NativeType("spng_free_fn")
+public interface spng_free_fn extends Callback {
 
-    /**
-     * Creates a {@code spng_free_fn} instance from the specified function pointer.
-     *
-     * @return the new {@code spng_free_fn}
-     */
-    public static spng_free_fn create(long functionPointer) { return create(Callback.get(functionPointer), functionPointer); }
+    UpcallBinder<spng_free_fn> $ = ffmUpcall(spng_free_fn.class, SPNG.LazyInit.BINDER_CONFIG);
+
+    @Override
+    default UpcallBinder<spng_free_fn> binder() { return $; }
+
+    /** Creates a {@code spng_free_fn} instance from the specified function pointer. */
+    static spng_free_fn create(long functionPointer) { return $.container(Upcalls.get(functionPointer), functionPointer); }
 
     /** Like {@link #create(long) create}, but returns {@code null} if {@code functionPointer} is {@code NULL}. */
-    public static @Nullable spng_free_fn createSafe(long functionPointer) { return functionPointer == NULL ? null : create(functionPointer); }
+    static @Nullable spng_free_fn createSafe(long functionPointer) { return functionPointer == NULL ? null : create(functionPointer); }
 
-    /** Creates a {@code spng_free_fn} instance that delegates to the specified {@code spng_free_fnI} instance. */
-    public static spng_free_fn create(spng_free_fnI instance) { return create(instance, instance.address()); }
+    /** Creates a {@code spng_free_fn} instance that delegates to the specified callback. */
+    static spng_free_fn create(spng_free_fn instance) { return $.container(instance, instance.address()); }
 
-    private static spng_free_fn create(spng_free_fnI instance, long functionPointer) {
-        return instance instanceof spng_free_fn
-            ? (spng_free_fn)instance
-            : new spng_free_fn(functionPointer) {
-                @Override public void invoke(long ptr) {
-                    instance.invoke(ptr);
-                }
-            };
-    }
-
-    protected spng_free_fn() {
-        super(DESCRIPTOR);
-    }
-
-    spng_free_fn(long functionPointer) {
-        super(functionPointer);
-    }
+    /** {@code void (* spng_free_fn) (void * ptr)} */
+    void invoke(@FFMPointer @NativeType("void *") long ptr);
 
 }

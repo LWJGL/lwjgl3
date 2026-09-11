@@ -13,7 +13,6 @@ import org.lwjgl.*;
 import org.lwjgl.system.*;
 
 import static org.lwjgl.system.MemoryUtil.*;
-import static org.lwjgl.system.MemoryStack.*;
 
 /**
  * <pre>{@code
@@ -38,7 +37,7 @@ public class VkVideoEncodeH264FrameSizeKHR extends Struct<VkVideoEncodeH264Frame
         FRAMEBSIZE;
 
     static {
-        Layout layout = __struct(
+        var layout = __struct(
             __member(4),
             __member(4),
             __member(4)
@@ -68,21 +67,19 @@ public class VkVideoEncodeH264FrameSizeKHR extends Struct<VkVideoEncodeH264Frame
      * <p>The created instance holds a strong reference to the container object.</p>
      */
     public VkVideoEncodeH264FrameSizeKHR(ByteBuffer container) {
-        super(memAddress(container), __checkContainer(container, SIZEOF));
+        __checkContainer(container, SIZEOF);
+        super(memAddress(container), container);
     }
 
     @Override
     public int sizeof() { return SIZEOF; }
 
     /** @return the value of the {@code frameISize} field. */
-    @NativeType("uint32_t")
-    public int frameISize() { return nframeISize(address()); }
+    public @NativeType("uint32_t") int frameISize() { return nframeISize(address()); }
     /** @return the value of the {@code framePSize} field. */
-    @NativeType("uint32_t")
-    public int framePSize() { return nframePSize(address()); }
+    public @NativeType("uint32_t") int framePSize() { return nframePSize(address()); }
     /** @return the value of the {@code frameBSize} field. */
-    @NativeType("uint32_t")
-    public int frameBSize() { return nframeBSize(address()); }
+    public @NativeType("uint32_t") int frameBSize() { return nframeBSize(address()); }
 
     /** Sets the specified value to the {@code frameISize} field. */
     public VkVideoEncodeH264FrameSizeKHR frameISize(@NativeType("uint32_t") int value) { nframeISize(address(), value); return this; }
@@ -100,7 +97,6 @@ public class VkVideoEncodeH264FrameSizeKHR extends Struct<VkVideoEncodeH264Frame
         frameISize(frameISize);
         framePSize(framePSize);
         frameBSize(frameBSize);
-
         return this;
     }
 
@@ -130,7 +126,7 @@ public class VkVideoEncodeH264FrameSizeKHR extends Struct<VkVideoEncodeH264Frame
 
     /** Returns a new {@code VkVideoEncodeH264FrameSizeKHR} instance allocated with {@link BufferUtils}. */
     public static VkVideoEncodeH264FrameSizeKHR create() {
-        ByteBuffer container = BufferUtils.createByteBuffer(SIZEOF);
+        var container = BufferUtils.createByteBuffer(SIZEOF);
         return new VkVideoEncodeH264FrameSizeKHR(memAddress(container), container);
     }
 
@@ -168,7 +164,7 @@ public class VkVideoEncodeH264FrameSizeKHR extends Struct<VkVideoEncodeH264Frame
      * @param capacity the buffer capacity
      */
     public static VkVideoEncodeH264FrameSizeKHR.Buffer create(int capacity) {
-        ByteBuffer container = __create(capacity, SIZEOF);
+        var container = __create(capacity, SIZEOF);
         return new Buffer(memAddress(container), container, -1, 0, capacity, capacity);
     }
 
@@ -227,11 +223,11 @@ public class VkVideoEncodeH264FrameSizeKHR extends Struct<VkVideoEncodeH264Frame
 
     // -----------------------------------
 
-    /** Unsafe version of {@link #frameISize}. */
+    /** Unsafe version of {@link #frameISize() frameISize}. */
     public static int nframeISize(long struct) { return memGetInt(struct + VkVideoEncodeH264FrameSizeKHR.FRAMEISIZE); }
-    /** Unsafe version of {@link #framePSize}. */
+    /** Unsafe version of {@link #framePSize() framePSize}. */
     public static int nframePSize(long struct) { return memGetInt(struct + VkVideoEncodeH264FrameSizeKHR.FRAMEPSIZE); }
-    /** Unsafe version of {@link #frameBSize}. */
+    /** Unsafe version of {@link #frameBSize() frameBSize}. */
     public static int nframeBSize(long struct) { return memGetInt(struct + VkVideoEncodeH264FrameSizeKHR.FRAMEBSIZE); }
 
     /** Unsafe version of {@link #frameISize(int) frameISize}. */
@@ -285,14 +281,11 @@ public class VkVideoEncodeH264FrameSizeKHR extends Struct<VkVideoEncodeH264Frame
         }
 
         /** @return the value of the {@code frameISize} field. */
-        @NativeType("uint32_t")
-        public int frameISize() { return VkVideoEncodeH264FrameSizeKHR.nframeISize(address()); }
+        public @NativeType("uint32_t") int frameISize() { return VkVideoEncodeH264FrameSizeKHR.nframeISize(address()); }
         /** @return the value of the {@code framePSize} field. */
-        @NativeType("uint32_t")
-        public int framePSize() { return VkVideoEncodeH264FrameSizeKHR.nframePSize(address()); }
+        public @NativeType("uint32_t") int framePSize() { return VkVideoEncodeH264FrameSizeKHR.nframePSize(address()); }
         /** @return the value of the {@code frameBSize} field. */
-        @NativeType("uint32_t")
-        public int frameBSize() { return VkVideoEncodeH264FrameSizeKHR.nframeBSize(address()); }
+        public @NativeType("uint32_t") int frameBSize() { return VkVideoEncodeH264FrameSizeKHR.nframeBSize(address()); }
 
         /** Sets the specified value to the {@code frameISize} field. */
         public VkVideoEncodeH264FrameSizeKHR.Buffer frameISize(@NativeType("uint32_t") int value) { VkVideoEncodeH264FrameSizeKHR.nframeISize(address(), value); return this; }

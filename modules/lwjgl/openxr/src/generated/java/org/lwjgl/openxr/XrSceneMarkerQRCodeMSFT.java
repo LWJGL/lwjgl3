@@ -34,7 +34,7 @@ public class XrSceneMarkerQRCodeMSFT extends Struct<XrSceneMarkerQRCodeMSFT> {
         VERSION;
 
     static {
-        Layout layout = __struct(
+        var layout = __struct(
             __member(4),
             __member(1)
         );
@@ -62,18 +62,17 @@ public class XrSceneMarkerQRCodeMSFT extends Struct<XrSceneMarkerQRCodeMSFT> {
      * <p>The created instance holds a strong reference to the container object.</p>
      */
     public XrSceneMarkerQRCodeMSFT(ByteBuffer container) {
-        super(memAddress(container), __checkContainer(container, SIZEOF));
+        __checkContainer(container, SIZEOF);
+        super(memAddress(container), container);
     }
 
     @Override
     public int sizeof() { return SIZEOF; }
 
     /** @return the value of the {@code symbolType} field. */
-    @NativeType("XrSceneMarkerQRCodeSymbolTypeMSFT")
-    public int symbolType() { return nsymbolType(address()); }
+    public @NativeType("XrSceneMarkerQRCodeSymbolTypeMSFT") int symbolType() { return nsymbolType(address()); }
     /** @return the value of the {@code version} field. */
-    @NativeType("uint8_t")
-    public byte version() { return nversion(address()); }
+    public @NativeType("uint8_t") byte version() { return nversion(address()); }
 
     // -----------------------------------
 
@@ -104,9 +103,9 @@ public class XrSceneMarkerQRCodeMSFT extends Struct<XrSceneMarkerQRCodeMSFT> {
 
     // -----------------------------------
 
-    /** Unsafe version of {@link #symbolType}. */
+    /** Unsafe version of {@link #symbolType() symbolType}. */
     public static int nsymbolType(long struct) { return memGetInt(struct + XrSceneMarkerQRCodeMSFT.SYMBOLTYPE); }
-    /** Unsafe version of {@link #version}. */
+    /** Unsafe version of {@link #version() version}. */
     public static byte nversion(long struct) { return memGetByte(struct + XrSceneMarkerQRCodeMSFT.VERSION); }
 
     // -----------------------------------
@@ -153,11 +152,9 @@ public class XrSceneMarkerQRCodeMSFT extends Struct<XrSceneMarkerQRCodeMSFT> {
         }
 
         /** @return the value of the {@code symbolType} field. */
-        @NativeType("XrSceneMarkerQRCodeSymbolTypeMSFT")
-        public int symbolType() { return XrSceneMarkerQRCodeMSFT.nsymbolType(address()); }
+        public @NativeType("XrSceneMarkerQRCodeSymbolTypeMSFT") int symbolType() { return XrSceneMarkerQRCodeMSFT.nsymbolType(address()); }
         /** @return the value of the {@code version} field. */
-        @NativeType("uint8_t")
-        public byte version() { return XrSceneMarkerQRCodeMSFT.nversion(address()); }
+        public @NativeType("uint8_t") byte version() { return XrSceneMarkerQRCodeMSFT.nversion(address()); }
 
     }
 

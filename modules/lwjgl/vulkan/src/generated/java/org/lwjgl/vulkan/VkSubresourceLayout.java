@@ -13,7 +13,6 @@ import org.lwjgl.*;
 import org.lwjgl.system.*;
 
 import static org.lwjgl.system.MemoryUtil.*;
-import static org.lwjgl.system.MemoryStack.*;
 
 /**
  * <pre>{@code
@@ -42,7 +41,7 @@ public class VkSubresourceLayout extends Struct<VkSubresourceLayout> implements 
         DEPTHPITCH;
 
     static {
-        Layout layout = __struct(
+        var layout = __struct(
             __member(8),
             __member(8),
             __member(8),
@@ -76,27 +75,23 @@ public class VkSubresourceLayout extends Struct<VkSubresourceLayout> implements 
      * <p>The created instance holds a strong reference to the container object.</p>
      */
     public VkSubresourceLayout(ByteBuffer container) {
-        super(memAddress(container), __checkContainer(container, SIZEOF));
+        __checkContainer(container, SIZEOF);
+        super(memAddress(container), container);
     }
 
     @Override
     public int sizeof() { return SIZEOF; }
 
     /** @return the value of the {@code offset} field. */
-    @NativeType("VkDeviceSize")
-    public long offset() { return noffset(address()); }
+    public @NativeType("VkDeviceSize") long offset() { return noffset(address()); }
     /** @return the value of the {@code size} field. */
-    @NativeType("VkDeviceSize")
-    public long size() { return nsize(address()); }
+    public @NativeType("VkDeviceSize") long size() { return nsize(address()); }
     /** @return the value of the {@code rowPitch} field. */
-    @NativeType("VkDeviceSize")
-    public long rowPitch() { return nrowPitch(address()); }
+    public @NativeType("VkDeviceSize") long rowPitch() { return nrowPitch(address()); }
     /** @return the value of the {@code arrayPitch} field. */
-    @NativeType("VkDeviceSize")
-    public long arrayPitch() { return narrayPitch(address()); }
+    public @NativeType("VkDeviceSize") long arrayPitch() { return narrayPitch(address()); }
     /** @return the value of the {@code depthPitch} field. */
-    @NativeType("VkDeviceSize")
-    public long depthPitch() { return ndepthPitch(address()); }
+    public @NativeType("VkDeviceSize") long depthPitch() { return ndepthPitch(address()); }
 
     /** Sets the specified value to the {@code offset} field. */
     public VkSubresourceLayout offset(@NativeType("VkDeviceSize") long value) { noffset(address(), value); return this; }
@@ -122,7 +117,6 @@ public class VkSubresourceLayout extends Struct<VkSubresourceLayout> implements 
         rowPitch(rowPitch);
         arrayPitch(arrayPitch);
         depthPitch(depthPitch);
-
         return this;
     }
 
@@ -152,7 +146,7 @@ public class VkSubresourceLayout extends Struct<VkSubresourceLayout> implements 
 
     /** Returns a new {@code VkSubresourceLayout} instance allocated with {@link BufferUtils}. */
     public static VkSubresourceLayout create() {
-        ByteBuffer container = BufferUtils.createByteBuffer(SIZEOF);
+        var container = BufferUtils.createByteBuffer(SIZEOF);
         return new VkSubresourceLayout(memAddress(container), container);
     }
 
@@ -190,7 +184,7 @@ public class VkSubresourceLayout extends Struct<VkSubresourceLayout> implements 
      * @param capacity the buffer capacity
      */
     public static VkSubresourceLayout.Buffer create(int capacity) {
-        ByteBuffer container = __create(capacity, SIZEOF);
+        var container = __create(capacity, SIZEOF);
         return new Buffer(memAddress(container), container, -1, 0, capacity, capacity);
     }
 
@@ -249,15 +243,15 @@ public class VkSubresourceLayout extends Struct<VkSubresourceLayout> implements 
 
     // -----------------------------------
 
-    /** Unsafe version of {@link #offset}. */
+    /** Unsafe version of {@link #offset() offset}. */
     public static long noffset(long struct) { return memGetLong(struct + VkSubresourceLayout.OFFSET); }
-    /** Unsafe version of {@link #size}. */
+    /** Unsafe version of {@link #size() size}. */
     public static long nsize(long struct) { return memGetLong(struct + VkSubresourceLayout.SIZE); }
-    /** Unsafe version of {@link #rowPitch}. */
+    /** Unsafe version of {@link #rowPitch() rowPitch}. */
     public static long nrowPitch(long struct) { return memGetLong(struct + VkSubresourceLayout.ROWPITCH); }
-    /** Unsafe version of {@link #arrayPitch}. */
+    /** Unsafe version of {@link #arrayPitch() arrayPitch}. */
     public static long narrayPitch(long struct) { return memGetLong(struct + VkSubresourceLayout.ARRAYPITCH); }
-    /** Unsafe version of {@link #depthPitch}. */
+    /** Unsafe version of {@link #depthPitch() depthPitch}. */
     public static long ndepthPitch(long struct) { return memGetLong(struct + VkSubresourceLayout.DEPTHPITCH); }
 
     /** Unsafe version of {@link #offset(long) offset}. */
@@ -315,20 +309,15 @@ public class VkSubresourceLayout extends Struct<VkSubresourceLayout> implements 
         }
 
         /** @return the value of the {@code offset} field. */
-        @NativeType("VkDeviceSize")
-        public long offset() { return VkSubresourceLayout.noffset(address()); }
+        public @NativeType("VkDeviceSize") long offset() { return VkSubresourceLayout.noffset(address()); }
         /** @return the value of the {@code size} field. */
-        @NativeType("VkDeviceSize")
-        public long size() { return VkSubresourceLayout.nsize(address()); }
+        public @NativeType("VkDeviceSize") long size() { return VkSubresourceLayout.nsize(address()); }
         /** @return the value of the {@code rowPitch} field. */
-        @NativeType("VkDeviceSize")
-        public long rowPitch() { return VkSubresourceLayout.nrowPitch(address()); }
+        public @NativeType("VkDeviceSize") long rowPitch() { return VkSubresourceLayout.nrowPitch(address()); }
         /** @return the value of the {@code arrayPitch} field. */
-        @NativeType("VkDeviceSize")
-        public long arrayPitch() { return VkSubresourceLayout.narrayPitch(address()); }
+        public @NativeType("VkDeviceSize") long arrayPitch() { return VkSubresourceLayout.narrayPitch(address()); }
         /** @return the value of the {@code depthPitch} field. */
-        @NativeType("VkDeviceSize")
-        public long depthPitch() { return VkSubresourceLayout.ndepthPitch(address()); }
+        public @NativeType("VkDeviceSize") long depthPitch() { return VkSubresourceLayout.ndepthPitch(address()); }
 
         /** Sets the specified value to the {@code offset} field. */
         public VkSubresourceLayout.Buffer offset(@NativeType("VkDeviceSize") long value) { VkSubresourceLayout.noffset(address(), value); return this; }

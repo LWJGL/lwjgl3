@@ -32,7 +32,7 @@ public class VkRenderPassCreationFeedbackInfoEXT extends Struct<VkRenderPassCrea
         POSTMERGESUBPASSCOUNT;
 
     static {
-        Layout layout = __struct(
+        var layout = __struct(
             __member(4)
         );
 
@@ -58,15 +58,15 @@ public class VkRenderPassCreationFeedbackInfoEXT extends Struct<VkRenderPassCrea
      * <p>The created instance holds a strong reference to the container object.</p>
      */
     public VkRenderPassCreationFeedbackInfoEXT(ByteBuffer container) {
-        super(memAddress(container), __checkContainer(container, SIZEOF));
+        __checkContainer(container, SIZEOF);
+        super(memAddress(container), container);
     }
 
     @Override
     public int sizeof() { return SIZEOF; }
 
     /** @return the value of the {@code postMergeSubpassCount} field. */
-    @NativeType("uint32_t")
-    public int postMergeSubpassCount() { return npostMergeSubpassCount(address()); }
+    public @NativeType("uint32_t") int postMergeSubpassCount() { return npostMergeSubpassCount(address()); }
 
     // -----------------------------------
 
@@ -97,7 +97,7 @@ public class VkRenderPassCreationFeedbackInfoEXT extends Struct<VkRenderPassCrea
 
     // -----------------------------------
 
-    /** Unsafe version of {@link #postMergeSubpassCount}. */
+    /** Unsafe version of {@link #postMergeSubpassCount() postMergeSubpassCount}. */
     public static int npostMergeSubpassCount(long struct) { return memGetInt(struct + VkRenderPassCreationFeedbackInfoEXT.POSTMERGESUBPASSCOUNT); }
 
     // -----------------------------------
@@ -144,8 +144,7 @@ public class VkRenderPassCreationFeedbackInfoEXT extends Struct<VkRenderPassCrea
         }
 
         /** @return the value of the {@code postMergeSubpassCount} field. */
-        @NativeType("uint32_t")
-        public int postMergeSubpassCount() { return VkRenderPassCreationFeedbackInfoEXT.npostMergeSubpassCount(address()); }
+        public @NativeType("uint32_t") int postMergeSubpassCount() { return VkRenderPassCreationFeedbackInfoEXT.npostMergeSubpassCount(address()); }
 
     }
 

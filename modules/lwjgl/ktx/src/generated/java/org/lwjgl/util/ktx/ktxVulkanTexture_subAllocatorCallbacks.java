@@ -14,7 +14,6 @@ import org.lwjgl.system.*;
 
 import static org.lwjgl.system.Checks.*;
 import static org.lwjgl.system.MemoryUtil.*;
-import static org.lwjgl.system.MemoryStack.*;
 
 /**
  * <pre>{@code
@@ -45,14 +44,14 @@ public class ktxVulkanTexture_subAllocatorCallbacks extends Struct<ktxVulkanText
         FREEMEMFUNCPTR;
 
     static {
-        java.util.Objects.requireNonNull(ktxVulkanTexture_subAllocatorAllocMemFuncPtrI.DESCRIPTOR);
-        java.util.Objects.requireNonNull(ktxVulkanTexture_subAllocatorBindBufferFuncPtrI.DESCRIPTOR);
-        java.util.Objects.requireNonNull(ktxVulkanTexture_subAllocatorBindImageFuncPtrI.DESCRIPTOR);
-        java.util.Objects.requireNonNull(ktxVulkanTexture_subAllocatorMemoryMapFuncPtrI.DESCRIPTOR);
-        java.util.Objects.requireNonNull(ktxVulkanTexture_subAllocatorMemoryUnmapFuncPtrI.DESCRIPTOR);
-        java.util.Objects.requireNonNull(ktxVulkanTexture_subAllocatorFreeMemFuncPtrI.DESCRIPTOR);
+        java.util.Objects.requireNonNull(ktxVulkanTexture_subAllocatorAllocMemFuncPtr.$);
+        java.util.Objects.requireNonNull(ktxVulkanTexture_subAllocatorBindBufferFuncPtr.$);
+        java.util.Objects.requireNonNull(ktxVulkanTexture_subAllocatorBindImageFuncPtr.$);
+        java.util.Objects.requireNonNull(ktxVulkanTexture_subAllocatorMemoryMapFuncPtr.$);
+        java.util.Objects.requireNonNull(ktxVulkanTexture_subAllocatorMemoryUnmapFuncPtr.$);
+        java.util.Objects.requireNonNull(ktxVulkanTexture_subAllocatorFreeMemFuncPtr.$);
 
-        Layout layout = __struct(
+        var layout = __struct(
             __member(POINTER_SIZE),
             __member(POINTER_SIZE),
             __member(POINTER_SIZE),
@@ -88,52 +87,47 @@ public class ktxVulkanTexture_subAllocatorCallbacks extends Struct<ktxVulkanText
      * <p>The created instance holds a strong reference to the container object.</p>
      */
     public ktxVulkanTexture_subAllocatorCallbacks(ByteBuffer container) {
-        super(memAddress(container), __checkContainer(container, SIZEOF));
+        __checkContainer(container, SIZEOF);
+        super(memAddress(container), container);
     }
 
     @Override
     public int sizeof() { return SIZEOF; }
 
     /** @return the value of the {@code allocMemFuncPtr} field. */
-    @NativeType("void * (*) (VkMemoryAllocateInfo *, VkMemoryRequirements *, uint64_t *)")
-    public ktxVulkanTexture_subAllocatorAllocMemFuncPtr allocMemFuncPtr() { return nallocMemFuncPtr(address()); }
+    public @NativeType("void * (*) (VkMemoryAllocateInfo *, VkMemoryRequirements *, uint64_t *)") ktxVulkanTexture_subAllocatorAllocMemFuncPtr allocMemFuncPtr() { return nallocMemFuncPtr(address()); }
     /** @return the value of the {@code bindBufferFuncPtr} field. */
-    @NativeType("void * (*) (VkBuffer, uint64_t)")
-    public ktxVulkanTexture_subAllocatorBindBufferFuncPtr bindBufferFuncPtr() { return nbindBufferFuncPtr(address()); }
+    public @NativeType("void * (*) (VkBuffer, uint64_t)") ktxVulkanTexture_subAllocatorBindBufferFuncPtr bindBufferFuncPtr() { return nbindBufferFuncPtr(address()); }
     /** @return the value of the {@code bindImageFuncPtr} field. */
-    @NativeType("void * (*) (VkImage, uint64_t)")
-    public ktxVulkanTexture_subAllocatorBindImageFuncPtr bindImageFuncPtr() { return nbindImageFuncPtr(address()); }
+    public @NativeType("void * (*) (VkImage, uint64_t)") ktxVulkanTexture_subAllocatorBindImageFuncPtr bindImageFuncPtr() { return nbindImageFuncPtr(address()); }
     /** @return the value of the {@code memoryMapFuncPtr} field. */
-    @NativeType("void * (*) (uint64_t, uint64_t, VkDeviceSize *, void **)")
-    public ktxVulkanTexture_subAllocatorMemoryMapFuncPtr memoryMapFuncPtr() { return nmemoryMapFuncPtr(address()); }
+    public @NativeType("void * (*) (uint64_t, uint64_t, VkDeviceSize *, void **)") ktxVulkanTexture_subAllocatorMemoryMapFuncPtr memoryMapFuncPtr() { return nmemoryMapFuncPtr(address()); }
     /** @return the value of the {@code memoryUnmapFuncPtr} field. */
-    @NativeType("void * (*) (uint64_t, uint64_t)")
-    public ktxVulkanTexture_subAllocatorMemoryUnmapFuncPtr memoryUnmapFuncPtr() { return nmemoryUnmapFuncPtr(address()); }
+    public @NativeType("void * (*) (uint64_t, uint64_t)") ktxVulkanTexture_subAllocatorMemoryUnmapFuncPtr memoryUnmapFuncPtr() { return nmemoryUnmapFuncPtr(address()); }
     /** @return the value of the {@code freeMemFuncPtr} field. */
-    @NativeType("void * (*) (uint64_t)")
-    public ktxVulkanTexture_subAllocatorFreeMemFuncPtr freeMemFuncPtr() { return nfreeMemFuncPtr(address()); }
+    public @NativeType("void * (*) (uint64_t)") ktxVulkanTexture_subAllocatorFreeMemFuncPtr freeMemFuncPtr() { return nfreeMemFuncPtr(address()); }
 
     /** Sets the specified value to the {@code allocMemFuncPtr} field. */
-    public ktxVulkanTexture_subAllocatorCallbacks allocMemFuncPtr(@NativeType("void * (*) (VkMemoryAllocateInfo *, VkMemoryRequirements *, uint64_t *)") ktxVulkanTexture_subAllocatorAllocMemFuncPtrI value) { nallocMemFuncPtr(address(), value); return this; }
+    public ktxVulkanTexture_subAllocatorCallbacks allocMemFuncPtr(@NativeType("void * (*) (VkMemoryAllocateInfo *, VkMemoryRequirements *, uint64_t *)") ktxVulkanTexture_subAllocatorAllocMemFuncPtr value) { nallocMemFuncPtr(address(), value); return this; }
     /** Sets the specified value to the {@code bindBufferFuncPtr} field. */
-    public ktxVulkanTexture_subAllocatorCallbacks bindBufferFuncPtr(@NativeType("void * (*) (VkBuffer, uint64_t)") ktxVulkanTexture_subAllocatorBindBufferFuncPtrI value) { nbindBufferFuncPtr(address(), value); return this; }
+    public ktxVulkanTexture_subAllocatorCallbacks bindBufferFuncPtr(@NativeType("void * (*) (VkBuffer, uint64_t)") ktxVulkanTexture_subAllocatorBindBufferFuncPtr value) { nbindBufferFuncPtr(address(), value); return this; }
     /** Sets the specified value to the {@code bindImageFuncPtr} field. */
-    public ktxVulkanTexture_subAllocatorCallbacks bindImageFuncPtr(@NativeType("void * (*) (VkImage, uint64_t)") ktxVulkanTexture_subAllocatorBindImageFuncPtrI value) { nbindImageFuncPtr(address(), value); return this; }
+    public ktxVulkanTexture_subAllocatorCallbacks bindImageFuncPtr(@NativeType("void * (*) (VkImage, uint64_t)") ktxVulkanTexture_subAllocatorBindImageFuncPtr value) { nbindImageFuncPtr(address(), value); return this; }
     /** Sets the specified value to the {@code memoryMapFuncPtr} field. */
-    public ktxVulkanTexture_subAllocatorCallbacks memoryMapFuncPtr(@NativeType("void * (*) (uint64_t, uint64_t, VkDeviceSize *, void **)") ktxVulkanTexture_subAllocatorMemoryMapFuncPtrI value) { nmemoryMapFuncPtr(address(), value); return this; }
+    public ktxVulkanTexture_subAllocatorCallbacks memoryMapFuncPtr(@NativeType("void * (*) (uint64_t, uint64_t, VkDeviceSize *, void **)") ktxVulkanTexture_subAllocatorMemoryMapFuncPtr value) { nmemoryMapFuncPtr(address(), value); return this; }
     /** Sets the specified value to the {@code memoryUnmapFuncPtr} field. */
-    public ktxVulkanTexture_subAllocatorCallbacks memoryUnmapFuncPtr(@NativeType("void * (*) (uint64_t, uint64_t)") ktxVulkanTexture_subAllocatorMemoryUnmapFuncPtrI value) { nmemoryUnmapFuncPtr(address(), value); return this; }
+    public ktxVulkanTexture_subAllocatorCallbacks memoryUnmapFuncPtr(@NativeType("void * (*) (uint64_t, uint64_t)") ktxVulkanTexture_subAllocatorMemoryUnmapFuncPtr value) { nmemoryUnmapFuncPtr(address(), value); return this; }
     /** Sets the specified value to the {@code freeMemFuncPtr} field. */
-    public ktxVulkanTexture_subAllocatorCallbacks freeMemFuncPtr(@NativeType("void * (*) (uint64_t)") ktxVulkanTexture_subAllocatorFreeMemFuncPtrI value) { nfreeMemFuncPtr(address(), value); return this; }
+    public ktxVulkanTexture_subAllocatorCallbacks freeMemFuncPtr(@NativeType("void * (*) (uint64_t)") ktxVulkanTexture_subAllocatorFreeMemFuncPtr value) { nfreeMemFuncPtr(address(), value); return this; }
 
     /** Initializes this struct with the specified values. */
     public ktxVulkanTexture_subAllocatorCallbacks set(
-        ktxVulkanTexture_subAllocatorAllocMemFuncPtrI allocMemFuncPtr,
-        ktxVulkanTexture_subAllocatorBindBufferFuncPtrI bindBufferFuncPtr,
-        ktxVulkanTexture_subAllocatorBindImageFuncPtrI bindImageFuncPtr,
-        ktxVulkanTexture_subAllocatorMemoryMapFuncPtrI memoryMapFuncPtr,
-        ktxVulkanTexture_subAllocatorMemoryUnmapFuncPtrI memoryUnmapFuncPtr,
-        ktxVulkanTexture_subAllocatorFreeMemFuncPtrI freeMemFuncPtr
+        ktxVulkanTexture_subAllocatorAllocMemFuncPtr allocMemFuncPtr,
+        ktxVulkanTexture_subAllocatorBindBufferFuncPtr bindBufferFuncPtr,
+        ktxVulkanTexture_subAllocatorBindImageFuncPtr bindImageFuncPtr,
+        ktxVulkanTexture_subAllocatorMemoryMapFuncPtr memoryMapFuncPtr,
+        ktxVulkanTexture_subAllocatorMemoryUnmapFuncPtr memoryUnmapFuncPtr,
+        ktxVulkanTexture_subAllocatorFreeMemFuncPtr freeMemFuncPtr
     ) {
         allocMemFuncPtr(allocMemFuncPtr);
         bindBufferFuncPtr(bindBufferFuncPtr);
@@ -141,7 +135,6 @@ public class ktxVulkanTexture_subAllocatorCallbacks extends Struct<ktxVulkanText
         memoryMapFuncPtr(memoryMapFuncPtr);
         memoryUnmapFuncPtr(memoryUnmapFuncPtr);
         freeMemFuncPtr(freeMemFuncPtr);
-
         return this;
     }
 
@@ -171,7 +164,7 @@ public class ktxVulkanTexture_subAllocatorCallbacks extends Struct<ktxVulkanText
 
     /** Returns a new {@code ktxVulkanTexture_subAllocatorCallbacks} instance allocated with {@link BufferUtils}. */
     public static ktxVulkanTexture_subAllocatorCallbacks create() {
-        ByteBuffer container = BufferUtils.createByteBuffer(SIZEOF);
+        var container = BufferUtils.createByteBuffer(SIZEOF);
         return new ktxVulkanTexture_subAllocatorCallbacks(memAddress(container), container);
     }
 
@@ -209,7 +202,7 @@ public class ktxVulkanTexture_subAllocatorCallbacks extends Struct<ktxVulkanText
      * @param capacity the buffer capacity
      */
     public static ktxVulkanTexture_subAllocatorCallbacks.Buffer create(int capacity) {
-        ByteBuffer container = __create(capacity, SIZEOF);
+        var container = __create(capacity, SIZEOF);
         return new Buffer(memAddress(container), container, -1, 0, capacity, capacity);
     }
 
@@ -268,31 +261,31 @@ public class ktxVulkanTexture_subAllocatorCallbacks extends Struct<ktxVulkanText
 
     // -----------------------------------
 
-    /** Unsafe version of {@link #allocMemFuncPtr}. */
+    /** Unsafe version of {@link #allocMemFuncPtr() allocMemFuncPtr}. */
     public static ktxVulkanTexture_subAllocatorAllocMemFuncPtr nallocMemFuncPtr(long struct) { return ktxVulkanTexture_subAllocatorAllocMemFuncPtr.create(memGetAddress(struct + ktxVulkanTexture_subAllocatorCallbacks.ALLOCMEMFUNCPTR)); }
-    /** Unsafe version of {@link #bindBufferFuncPtr}. */
+    /** Unsafe version of {@link #bindBufferFuncPtr() bindBufferFuncPtr}. */
     public static ktxVulkanTexture_subAllocatorBindBufferFuncPtr nbindBufferFuncPtr(long struct) { return ktxVulkanTexture_subAllocatorBindBufferFuncPtr.create(memGetAddress(struct + ktxVulkanTexture_subAllocatorCallbacks.BINDBUFFERFUNCPTR)); }
-    /** Unsafe version of {@link #bindImageFuncPtr}. */
+    /** Unsafe version of {@link #bindImageFuncPtr() bindImageFuncPtr}. */
     public static ktxVulkanTexture_subAllocatorBindImageFuncPtr nbindImageFuncPtr(long struct) { return ktxVulkanTexture_subAllocatorBindImageFuncPtr.create(memGetAddress(struct + ktxVulkanTexture_subAllocatorCallbacks.BINDIMAGEFUNCPTR)); }
-    /** Unsafe version of {@link #memoryMapFuncPtr}. */
+    /** Unsafe version of {@link #memoryMapFuncPtr() memoryMapFuncPtr}. */
     public static ktxVulkanTexture_subAllocatorMemoryMapFuncPtr nmemoryMapFuncPtr(long struct) { return ktxVulkanTexture_subAllocatorMemoryMapFuncPtr.create(memGetAddress(struct + ktxVulkanTexture_subAllocatorCallbacks.MEMORYMAPFUNCPTR)); }
-    /** Unsafe version of {@link #memoryUnmapFuncPtr}. */
+    /** Unsafe version of {@link #memoryUnmapFuncPtr() memoryUnmapFuncPtr}. */
     public static ktxVulkanTexture_subAllocatorMemoryUnmapFuncPtr nmemoryUnmapFuncPtr(long struct) { return ktxVulkanTexture_subAllocatorMemoryUnmapFuncPtr.create(memGetAddress(struct + ktxVulkanTexture_subAllocatorCallbacks.MEMORYUNMAPFUNCPTR)); }
-    /** Unsafe version of {@link #freeMemFuncPtr}. */
+    /** Unsafe version of {@link #freeMemFuncPtr() freeMemFuncPtr}. */
     public static ktxVulkanTexture_subAllocatorFreeMemFuncPtr nfreeMemFuncPtr(long struct) { return ktxVulkanTexture_subAllocatorFreeMemFuncPtr.create(memGetAddress(struct + ktxVulkanTexture_subAllocatorCallbacks.FREEMEMFUNCPTR)); }
 
-    /** Unsafe version of {@link #allocMemFuncPtr(ktxVulkanTexture_subAllocatorAllocMemFuncPtrI) allocMemFuncPtr}. */
-    public static void nallocMemFuncPtr(long struct, ktxVulkanTexture_subAllocatorAllocMemFuncPtrI value) { memPutAddress(struct + ktxVulkanTexture_subAllocatorCallbacks.ALLOCMEMFUNCPTR, value.address()); }
-    /** Unsafe version of {@link #bindBufferFuncPtr(ktxVulkanTexture_subAllocatorBindBufferFuncPtrI) bindBufferFuncPtr}. */
-    public static void nbindBufferFuncPtr(long struct, ktxVulkanTexture_subAllocatorBindBufferFuncPtrI value) { memPutAddress(struct + ktxVulkanTexture_subAllocatorCallbacks.BINDBUFFERFUNCPTR, value.address()); }
-    /** Unsafe version of {@link #bindImageFuncPtr(ktxVulkanTexture_subAllocatorBindImageFuncPtrI) bindImageFuncPtr}. */
-    public static void nbindImageFuncPtr(long struct, ktxVulkanTexture_subAllocatorBindImageFuncPtrI value) { memPutAddress(struct + ktxVulkanTexture_subAllocatorCallbacks.BINDIMAGEFUNCPTR, value.address()); }
-    /** Unsafe version of {@link #memoryMapFuncPtr(ktxVulkanTexture_subAllocatorMemoryMapFuncPtrI) memoryMapFuncPtr}. */
-    public static void nmemoryMapFuncPtr(long struct, ktxVulkanTexture_subAllocatorMemoryMapFuncPtrI value) { memPutAddress(struct + ktxVulkanTexture_subAllocatorCallbacks.MEMORYMAPFUNCPTR, value.address()); }
-    /** Unsafe version of {@link #memoryUnmapFuncPtr(ktxVulkanTexture_subAllocatorMemoryUnmapFuncPtrI) memoryUnmapFuncPtr}. */
-    public static void nmemoryUnmapFuncPtr(long struct, ktxVulkanTexture_subAllocatorMemoryUnmapFuncPtrI value) { memPutAddress(struct + ktxVulkanTexture_subAllocatorCallbacks.MEMORYUNMAPFUNCPTR, value.address()); }
-    /** Unsafe version of {@link #freeMemFuncPtr(ktxVulkanTexture_subAllocatorFreeMemFuncPtrI) freeMemFuncPtr}. */
-    public static void nfreeMemFuncPtr(long struct, ktxVulkanTexture_subAllocatorFreeMemFuncPtrI value) { memPutAddress(struct + ktxVulkanTexture_subAllocatorCallbacks.FREEMEMFUNCPTR, value.address()); }
+    /** Unsafe version of {@link #allocMemFuncPtr(ktxVulkanTexture_subAllocatorAllocMemFuncPtr) allocMemFuncPtr}. */
+    public static void nallocMemFuncPtr(long struct, ktxVulkanTexture_subAllocatorAllocMemFuncPtr value) { memPutAddress(struct + ktxVulkanTexture_subAllocatorCallbacks.ALLOCMEMFUNCPTR, value.address()); }
+    /** Unsafe version of {@link #bindBufferFuncPtr(ktxVulkanTexture_subAllocatorBindBufferFuncPtr) bindBufferFuncPtr}. */
+    public static void nbindBufferFuncPtr(long struct, ktxVulkanTexture_subAllocatorBindBufferFuncPtr value) { memPutAddress(struct + ktxVulkanTexture_subAllocatorCallbacks.BINDBUFFERFUNCPTR, value.address()); }
+    /** Unsafe version of {@link #bindImageFuncPtr(ktxVulkanTexture_subAllocatorBindImageFuncPtr) bindImageFuncPtr}. */
+    public static void nbindImageFuncPtr(long struct, ktxVulkanTexture_subAllocatorBindImageFuncPtr value) { memPutAddress(struct + ktxVulkanTexture_subAllocatorCallbacks.BINDIMAGEFUNCPTR, value.address()); }
+    /** Unsafe version of {@link #memoryMapFuncPtr(ktxVulkanTexture_subAllocatorMemoryMapFuncPtr) memoryMapFuncPtr}. */
+    public static void nmemoryMapFuncPtr(long struct, ktxVulkanTexture_subAllocatorMemoryMapFuncPtr value) { memPutAddress(struct + ktxVulkanTexture_subAllocatorCallbacks.MEMORYMAPFUNCPTR, value.address()); }
+    /** Unsafe version of {@link #memoryUnmapFuncPtr(ktxVulkanTexture_subAllocatorMemoryUnmapFuncPtr) memoryUnmapFuncPtr}. */
+    public static void nmemoryUnmapFuncPtr(long struct, ktxVulkanTexture_subAllocatorMemoryUnmapFuncPtr value) { memPutAddress(struct + ktxVulkanTexture_subAllocatorCallbacks.MEMORYUNMAPFUNCPTR, value.address()); }
+    /** Unsafe version of {@link #freeMemFuncPtr(ktxVulkanTexture_subAllocatorFreeMemFuncPtr) freeMemFuncPtr}. */
+    public static void nfreeMemFuncPtr(long struct, ktxVulkanTexture_subAllocatorFreeMemFuncPtr value) { memPutAddress(struct + ktxVulkanTexture_subAllocatorCallbacks.FREEMEMFUNCPTR, value.address()); }
 
     /**
      * Validates pointer members that should not be {@code NULL}.
@@ -352,36 +345,30 @@ public class ktxVulkanTexture_subAllocatorCallbacks extends Struct<ktxVulkanText
         }
 
         /** @return the value of the {@code allocMemFuncPtr} field. */
-        @NativeType("void * (*) (VkMemoryAllocateInfo *, VkMemoryRequirements *, uint64_t *)")
-        public ktxVulkanTexture_subAllocatorAllocMemFuncPtr allocMemFuncPtr() { return ktxVulkanTexture_subAllocatorCallbacks.nallocMemFuncPtr(address()); }
+        public @NativeType("void * (*) (VkMemoryAllocateInfo *, VkMemoryRequirements *, uint64_t *)") ktxVulkanTexture_subAllocatorAllocMemFuncPtr allocMemFuncPtr() { return ktxVulkanTexture_subAllocatorCallbacks.nallocMemFuncPtr(address()); }
         /** @return the value of the {@code bindBufferFuncPtr} field. */
-        @NativeType("void * (*) (VkBuffer, uint64_t)")
-        public ktxVulkanTexture_subAllocatorBindBufferFuncPtr bindBufferFuncPtr() { return ktxVulkanTexture_subAllocatorCallbacks.nbindBufferFuncPtr(address()); }
+        public @NativeType("void * (*) (VkBuffer, uint64_t)") ktxVulkanTexture_subAllocatorBindBufferFuncPtr bindBufferFuncPtr() { return ktxVulkanTexture_subAllocatorCallbacks.nbindBufferFuncPtr(address()); }
         /** @return the value of the {@code bindImageFuncPtr} field. */
-        @NativeType("void * (*) (VkImage, uint64_t)")
-        public ktxVulkanTexture_subAllocatorBindImageFuncPtr bindImageFuncPtr() { return ktxVulkanTexture_subAllocatorCallbacks.nbindImageFuncPtr(address()); }
+        public @NativeType("void * (*) (VkImage, uint64_t)") ktxVulkanTexture_subAllocatorBindImageFuncPtr bindImageFuncPtr() { return ktxVulkanTexture_subAllocatorCallbacks.nbindImageFuncPtr(address()); }
         /** @return the value of the {@code memoryMapFuncPtr} field. */
-        @NativeType("void * (*) (uint64_t, uint64_t, VkDeviceSize *, void **)")
-        public ktxVulkanTexture_subAllocatorMemoryMapFuncPtr memoryMapFuncPtr() { return ktxVulkanTexture_subAllocatorCallbacks.nmemoryMapFuncPtr(address()); }
+        public @NativeType("void * (*) (uint64_t, uint64_t, VkDeviceSize *, void **)") ktxVulkanTexture_subAllocatorMemoryMapFuncPtr memoryMapFuncPtr() { return ktxVulkanTexture_subAllocatorCallbacks.nmemoryMapFuncPtr(address()); }
         /** @return the value of the {@code memoryUnmapFuncPtr} field. */
-        @NativeType("void * (*) (uint64_t, uint64_t)")
-        public ktxVulkanTexture_subAllocatorMemoryUnmapFuncPtr memoryUnmapFuncPtr() { return ktxVulkanTexture_subAllocatorCallbacks.nmemoryUnmapFuncPtr(address()); }
+        public @NativeType("void * (*) (uint64_t, uint64_t)") ktxVulkanTexture_subAllocatorMemoryUnmapFuncPtr memoryUnmapFuncPtr() { return ktxVulkanTexture_subAllocatorCallbacks.nmemoryUnmapFuncPtr(address()); }
         /** @return the value of the {@code freeMemFuncPtr} field. */
-        @NativeType("void * (*) (uint64_t)")
-        public ktxVulkanTexture_subAllocatorFreeMemFuncPtr freeMemFuncPtr() { return ktxVulkanTexture_subAllocatorCallbacks.nfreeMemFuncPtr(address()); }
+        public @NativeType("void * (*) (uint64_t)") ktxVulkanTexture_subAllocatorFreeMemFuncPtr freeMemFuncPtr() { return ktxVulkanTexture_subAllocatorCallbacks.nfreeMemFuncPtr(address()); }
 
         /** Sets the specified value to the {@code allocMemFuncPtr} field. */
-        public ktxVulkanTexture_subAllocatorCallbacks.Buffer allocMemFuncPtr(@NativeType("void * (*) (VkMemoryAllocateInfo *, VkMemoryRequirements *, uint64_t *)") ktxVulkanTexture_subAllocatorAllocMemFuncPtrI value) { ktxVulkanTexture_subAllocatorCallbacks.nallocMemFuncPtr(address(), value); return this; }
+        public ktxVulkanTexture_subAllocatorCallbacks.Buffer allocMemFuncPtr(@NativeType("void * (*) (VkMemoryAllocateInfo *, VkMemoryRequirements *, uint64_t *)") ktxVulkanTexture_subAllocatorAllocMemFuncPtr value) { ktxVulkanTexture_subAllocatorCallbacks.nallocMemFuncPtr(address(), value); return this; }
         /** Sets the specified value to the {@code bindBufferFuncPtr} field. */
-        public ktxVulkanTexture_subAllocatorCallbacks.Buffer bindBufferFuncPtr(@NativeType("void * (*) (VkBuffer, uint64_t)") ktxVulkanTexture_subAllocatorBindBufferFuncPtrI value) { ktxVulkanTexture_subAllocatorCallbacks.nbindBufferFuncPtr(address(), value); return this; }
+        public ktxVulkanTexture_subAllocatorCallbacks.Buffer bindBufferFuncPtr(@NativeType("void * (*) (VkBuffer, uint64_t)") ktxVulkanTexture_subAllocatorBindBufferFuncPtr value) { ktxVulkanTexture_subAllocatorCallbacks.nbindBufferFuncPtr(address(), value); return this; }
         /** Sets the specified value to the {@code bindImageFuncPtr} field. */
-        public ktxVulkanTexture_subAllocatorCallbacks.Buffer bindImageFuncPtr(@NativeType("void * (*) (VkImage, uint64_t)") ktxVulkanTexture_subAllocatorBindImageFuncPtrI value) { ktxVulkanTexture_subAllocatorCallbacks.nbindImageFuncPtr(address(), value); return this; }
+        public ktxVulkanTexture_subAllocatorCallbacks.Buffer bindImageFuncPtr(@NativeType("void * (*) (VkImage, uint64_t)") ktxVulkanTexture_subAllocatorBindImageFuncPtr value) { ktxVulkanTexture_subAllocatorCallbacks.nbindImageFuncPtr(address(), value); return this; }
         /** Sets the specified value to the {@code memoryMapFuncPtr} field. */
-        public ktxVulkanTexture_subAllocatorCallbacks.Buffer memoryMapFuncPtr(@NativeType("void * (*) (uint64_t, uint64_t, VkDeviceSize *, void **)") ktxVulkanTexture_subAllocatorMemoryMapFuncPtrI value) { ktxVulkanTexture_subAllocatorCallbacks.nmemoryMapFuncPtr(address(), value); return this; }
+        public ktxVulkanTexture_subAllocatorCallbacks.Buffer memoryMapFuncPtr(@NativeType("void * (*) (uint64_t, uint64_t, VkDeviceSize *, void **)") ktxVulkanTexture_subAllocatorMemoryMapFuncPtr value) { ktxVulkanTexture_subAllocatorCallbacks.nmemoryMapFuncPtr(address(), value); return this; }
         /** Sets the specified value to the {@code memoryUnmapFuncPtr} field. */
-        public ktxVulkanTexture_subAllocatorCallbacks.Buffer memoryUnmapFuncPtr(@NativeType("void * (*) (uint64_t, uint64_t)") ktxVulkanTexture_subAllocatorMemoryUnmapFuncPtrI value) { ktxVulkanTexture_subAllocatorCallbacks.nmemoryUnmapFuncPtr(address(), value); return this; }
+        public ktxVulkanTexture_subAllocatorCallbacks.Buffer memoryUnmapFuncPtr(@NativeType("void * (*) (uint64_t, uint64_t)") ktxVulkanTexture_subAllocatorMemoryUnmapFuncPtr value) { ktxVulkanTexture_subAllocatorCallbacks.nmemoryUnmapFuncPtr(address(), value); return this; }
         /** Sets the specified value to the {@code freeMemFuncPtr} field. */
-        public ktxVulkanTexture_subAllocatorCallbacks.Buffer freeMemFuncPtr(@NativeType("void * (*) (uint64_t)") ktxVulkanTexture_subAllocatorFreeMemFuncPtrI value) { ktxVulkanTexture_subAllocatorCallbacks.nfreeMemFuncPtr(address(), value); return this; }
+        public ktxVulkanTexture_subAllocatorCallbacks.Buffer freeMemFuncPtr(@NativeType("void * (*) (uint64_t)") ktxVulkanTexture_subAllocatorFreeMemFuncPtr value) { ktxVulkanTexture_subAllocatorCallbacks.nfreeMemFuncPtr(address(), value); return this; }
 
     }
 

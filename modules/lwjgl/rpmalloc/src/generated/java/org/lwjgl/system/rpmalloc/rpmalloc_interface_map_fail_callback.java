@@ -8,41 +8,31 @@ package org.lwjgl.system.rpmalloc;
 import org.jspecify.annotations.*;
 
 import org.lwjgl.system.*;
+import org.lwjgl.system.ffm.*;
 
 import static org.lwjgl.system.MemoryUtil.*;
+import static org.lwjgl.system.ffm.FFM.*;
 
 /** Callback function: {@link #invoke (* anonymous)} */
-public abstract class rpmalloc_interface_map_fail_callback extends Callback implements rpmalloc_interface_map_fail_callbackI {
+@FunctionalInterface
+@NativeType("int (*) (size_t)")
+public interface rpmalloc_interface_map_fail_callback extends Callback {
 
-    /**
-     * Creates a {@code rpmalloc_interface_map_fail_callback} instance from the specified function pointer.
-     *
-     * @return the new {@code rpmalloc_interface_map_fail_callback}
-     */
-    public static rpmalloc_interface_map_fail_callback create(long functionPointer) { return create(Callback.get(functionPointer), functionPointer); }
+    UpcallBinder<rpmalloc_interface_map_fail_callback> $ = ffmUpcall(rpmalloc_interface_map_fail_callback.class, RPmalloc.LazyInit.BINDER_CONFIG);
+
+    @Override
+    default UpcallBinder<rpmalloc_interface_map_fail_callback> binder() { return $; }
+
+    /** Creates a {@code rpmalloc_interface_map_fail_callback} instance from the specified function pointer. */
+    static rpmalloc_interface_map_fail_callback create(long functionPointer) { return $.container(Upcalls.get(functionPointer), functionPointer); }
 
     /** Like {@link #create(long) create}, but returns {@code null} if {@code functionPointer} is {@code NULL}. */
-    public static @Nullable rpmalloc_interface_map_fail_callback createSafe(long functionPointer) { return functionPointer == NULL ? null : create(functionPointer); }
+    static @Nullable rpmalloc_interface_map_fail_callback createSafe(long functionPointer) { return functionPointer == NULL ? null : create(functionPointer); }
 
-    /** Creates a {@code rpmalloc_interface_map_fail_callback} instance that delegates to the specified {@code rpmalloc_interface_map_fail_callbackI} instance. */
-    public static rpmalloc_interface_map_fail_callback create(rpmalloc_interface_map_fail_callbackI instance) { return create(instance, instance.address()); }
+    /** Creates a {@code rpmalloc_interface_map_fail_callback} instance that delegates to the specified callback. */
+    static rpmalloc_interface_map_fail_callback create(rpmalloc_interface_map_fail_callback instance) { return $.container(instance, instance.address()); }
 
-    private static rpmalloc_interface_map_fail_callback create(rpmalloc_interface_map_fail_callbackI instance, long functionPointer) {
-        return instance instanceof rpmalloc_interface_map_fail_callback
-            ? (rpmalloc_interface_map_fail_callback)instance
-            : new rpmalloc_interface_map_fail_callback(functionPointer) {
-                @Override public int invoke(long size) {
-                    return instance.invoke(size);
-                }
-            };
-    }
-
-    protected rpmalloc_interface_map_fail_callback() {
-        super(DESCRIPTOR);
-    }
-
-    rpmalloc_interface_map_fail_callback(long functionPointer) {
-        super(functionPointer);
-    }
+    /** {@code int (*) (size_t size)} */
+    int invoke(@FFMPointer @NativeType("size_t") long size);
 
 }

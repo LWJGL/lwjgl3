@@ -13,7 +13,6 @@ import org.lwjgl.*;
 import org.lwjgl.system.*;
 
 import static org.lwjgl.system.MemoryUtil.*;
-import static org.lwjgl.system.MemoryStack.*;
 
 /**
  * <pre>{@code
@@ -44,7 +43,7 @@ public class VkPhysicalDeviceOpacityMicromapPropertiesKHR extends Struct<VkPhysi
         MAXMICROMAPTRIANGLES;
 
     static {
-        Layout layout = __struct(
+        var layout = __struct(
             __member(4),
             __member(POINTER_SIZE),
             __member(4),
@@ -80,30 +79,25 @@ public class VkPhysicalDeviceOpacityMicromapPropertiesKHR extends Struct<VkPhysi
      * <p>The created instance holds a strong reference to the container object.</p>
      */
     public VkPhysicalDeviceOpacityMicromapPropertiesKHR(ByteBuffer container) {
-        super(memAddress(container), __checkContainer(container, SIZEOF));
+        __checkContainer(container, SIZEOF);
+        super(memAddress(container), container);
     }
 
     @Override
     public int sizeof() { return SIZEOF; }
 
     /** @return the value of the {@code sType} field. */
-    @NativeType("VkStructureType")
-    public int sType() { return nsType(address()); }
+    public @NativeType("VkStructureType") int sType() { return nsType(address()); }
     /** @return the value of the {@code pNext} field. */
-    @NativeType("void *")
-    public long pNext() { return npNext(address()); }
+    public @NativeType("void *") long pNext() { return npNext(address()); }
     /** @return the value of the {@code maxOpacity2StateSubdivisionLevel} field. */
-    @NativeType("uint32_t")
-    public int maxOpacity2StateSubdivisionLevel() { return nmaxOpacity2StateSubdivisionLevel(address()); }
+    public @NativeType("uint32_t") int maxOpacity2StateSubdivisionLevel() { return nmaxOpacity2StateSubdivisionLevel(address()); }
     /** @return the value of the {@code maxOpacity4StateSubdivisionLevel} field. */
-    @NativeType("uint32_t")
-    public int maxOpacity4StateSubdivisionLevel() { return nmaxOpacity4StateSubdivisionLevel(address()); }
+    public @NativeType("uint32_t") int maxOpacity4StateSubdivisionLevel() { return nmaxOpacity4StateSubdivisionLevel(address()); }
     /** @return the value of the {@code maxOpacityLossy4StateSubdivisionLevel} field. */
-    @NativeType("uint32_t")
-    public int maxOpacityLossy4StateSubdivisionLevel() { return nmaxOpacityLossy4StateSubdivisionLevel(address()); }
+    public @NativeType("uint32_t") int maxOpacityLossy4StateSubdivisionLevel() { return nmaxOpacityLossy4StateSubdivisionLevel(address()); }
     /** @return the value of the {@code maxMicromapTriangles} field. */
-    @NativeType("uint64_t")
-    public long maxMicromapTriangles() { return nmaxMicromapTriangles(address()); }
+    public @NativeType("uint64_t") long maxMicromapTriangles() { return nmaxMicromapTriangles(address()); }
 
     /** Sets the specified value to the {@code sType} field. */
     public VkPhysicalDeviceOpacityMicromapPropertiesKHR sType(@NativeType("VkStructureType") int value) { nsType(address(), value); return this; }
@@ -119,7 +113,6 @@ public class VkPhysicalDeviceOpacityMicromapPropertiesKHR extends Struct<VkPhysi
     ) {
         sType(sType);
         pNext(pNext);
-
         return this;
     }
 
@@ -149,7 +142,7 @@ public class VkPhysicalDeviceOpacityMicromapPropertiesKHR extends Struct<VkPhysi
 
     /** Returns a new {@code VkPhysicalDeviceOpacityMicromapPropertiesKHR} instance allocated with {@link BufferUtils}. */
     public static VkPhysicalDeviceOpacityMicromapPropertiesKHR create() {
-        ByteBuffer container = BufferUtils.createByteBuffer(SIZEOF);
+        var container = BufferUtils.createByteBuffer(SIZEOF);
         return new VkPhysicalDeviceOpacityMicromapPropertiesKHR(memAddress(container), container);
     }
 
@@ -187,7 +180,7 @@ public class VkPhysicalDeviceOpacityMicromapPropertiesKHR extends Struct<VkPhysi
      * @param capacity the buffer capacity
      */
     public static VkPhysicalDeviceOpacityMicromapPropertiesKHR.Buffer create(int capacity) {
-        ByteBuffer container = __create(capacity, SIZEOF);
+        var container = __create(capacity, SIZEOF);
         return new Buffer(memAddress(container), container, -1, 0, capacity, capacity);
     }
 
@@ -246,17 +239,17 @@ public class VkPhysicalDeviceOpacityMicromapPropertiesKHR extends Struct<VkPhysi
 
     // -----------------------------------
 
-    /** Unsafe version of {@link #sType}. */
+    /** Unsafe version of {@link #sType() sType}. */
     public static int nsType(long struct) { return memGetInt(struct + VkPhysicalDeviceOpacityMicromapPropertiesKHR.STYPE); }
-    /** Unsafe version of {@link #pNext}. */
+    /** Unsafe version of {@link #pNext() pNext}. */
     public static long npNext(long struct) { return memGetAddress(struct + VkPhysicalDeviceOpacityMicromapPropertiesKHR.PNEXT); }
-    /** Unsafe version of {@link #maxOpacity2StateSubdivisionLevel}. */
+    /** Unsafe version of {@link #maxOpacity2StateSubdivisionLevel() maxOpacity2StateSubdivisionLevel}. */
     public static int nmaxOpacity2StateSubdivisionLevel(long struct) { return memGetInt(struct + VkPhysicalDeviceOpacityMicromapPropertiesKHR.MAXOPACITY2STATESUBDIVISIONLEVEL); }
-    /** Unsafe version of {@link #maxOpacity4StateSubdivisionLevel}. */
+    /** Unsafe version of {@link #maxOpacity4StateSubdivisionLevel() maxOpacity4StateSubdivisionLevel}. */
     public static int nmaxOpacity4StateSubdivisionLevel(long struct) { return memGetInt(struct + VkPhysicalDeviceOpacityMicromapPropertiesKHR.MAXOPACITY4STATESUBDIVISIONLEVEL); }
-    /** Unsafe version of {@link #maxOpacityLossy4StateSubdivisionLevel}. */
+    /** Unsafe version of {@link #maxOpacityLossy4StateSubdivisionLevel() maxOpacityLossy4StateSubdivisionLevel}. */
     public static int nmaxOpacityLossy4StateSubdivisionLevel(long struct) { return memGetInt(struct + VkPhysicalDeviceOpacityMicromapPropertiesKHR.MAXOPACITYLOSSY4STATESUBDIVISIONLEVEL); }
-    /** Unsafe version of {@link #maxMicromapTriangles}. */
+    /** Unsafe version of {@link #maxMicromapTriangles() maxMicromapTriangles}. */
     public static long nmaxMicromapTriangles(long struct) { return memGetLong(struct + VkPhysicalDeviceOpacityMicromapPropertiesKHR.MAXMICROMAPTRIANGLES); }
 
     /** Unsafe version of {@link #sType(int) sType}. */
@@ -308,23 +301,17 @@ public class VkPhysicalDeviceOpacityMicromapPropertiesKHR extends Struct<VkPhysi
         }
 
         /** @return the value of the {@code sType} field. */
-        @NativeType("VkStructureType")
-        public int sType() { return VkPhysicalDeviceOpacityMicromapPropertiesKHR.nsType(address()); }
+        public @NativeType("VkStructureType") int sType() { return VkPhysicalDeviceOpacityMicromapPropertiesKHR.nsType(address()); }
         /** @return the value of the {@code pNext} field. */
-        @NativeType("void *")
-        public long pNext() { return VkPhysicalDeviceOpacityMicromapPropertiesKHR.npNext(address()); }
+        public @NativeType("void *") long pNext() { return VkPhysicalDeviceOpacityMicromapPropertiesKHR.npNext(address()); }
         /** @return the value of the {@code maxOpacity2StateSubdivisionLevel} field. */
-        @NativeType("uint32_t")
-        public int maxOpacity2StateSubdivisionLevel() { return VkPhysicalDeviceOpacityMicromapPropertiesKHR.nmaxOpacity2StateSubdivisionLevel(address()); }
+        public @NativeType("uint32_t") int maxOpacity2StateSubdivisionLevel() { return VkPhysicalDeviceOpacityMicromapPropertiesKHR.nmaxOpacity2StateSubdivisionLevel(address()); }
         /** @return the value of the {@code maxOpacity4StateSubdivisionLevel} field. */
-        @NativeType("uint32_t")
-        public int maxOpacity4StateSubdivisionLevel() { return VkPhysicalDeviceOpacityMicromapPropertiesKHR.nmaxOpacity4StateSubdivisionLevel(address()); }
+        public @NativeType("uint32_t") int maxOpacity4StateSubdivisionLevel() { return VkPhysicalDeviceOpacityMicromapPropertiesKHR.nmaxOpacity4StateSubdivisionLevel(address()); }
         /** @return the value of the {@code maxOpacityLossy4StateSubdivisionLevel} field. */
-        @NativeType("uint32_t")
-        public int maxOpacityLossy4StateSubdivisionLevel() { return VkPhysicalDeviceOpacityMicromapPropertiesKHR.nmaxOpacityLossy4StateSubdivisionLevel(address()); }
+        public @NativeType("uint32_t") int maxOpacityLossy4StateSubdivisionLevel() { return VkPhysicalDeviceOpacityMicromapPropertiesKHR.nmaxOpacityLossy4StateSubdivisionLevel(address()); }
         /** @return the value of the {@code maxMicromapTriangles} field. */
-        @NativeType("uint64_t")
-        public long maxMicromapTriangles() { return VkPhysicalDeviceOpacityMicromapPropertiesKHR.nmaxMicromapTriangles(address()); }
+        public @NativeType("uint64_t") long maxMicromapTriangles() { return VkPhysicalDeviceOpacityMicromapPropertiesKHR.nmaxMicromapTriangles(address()); }
 
         /** Sets the specified value to the {@code sType} field. */
         public VkPhysicalDeviceOpacityMicromapPropertiesKHR.Buffer sType(@NativeType("VkStructureType") int value) { VkPhysicalDeviceOpacityMicromapPropertiesKHR.nsType(address(), value); return this; }

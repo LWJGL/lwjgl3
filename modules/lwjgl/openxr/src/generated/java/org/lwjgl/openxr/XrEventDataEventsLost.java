@@ -13,7 +13,6 @@ import org.lwjgl.*;
 import org.lwjgl.system.*;
 
 import static org.lwjgl.system.MemoryUtil.*;
-import static org.lwjgl.system.MemoryStack.*;
 
 /**
  * <pre>{@code
@@ -38,7 +37,7 @@ public class XrEventDataEventsLost extends Struct<XrEventDataEventsLost> impleme
         LOSTEVENTCOUNT;
 
     static {
-        Layout layout = __struct(
+        var layout = __struct(
             __member(4),
             __member(POINTER_SIZE),
             __member(4)
@@ -68,21 +67,19 @@ public class XrEventDataEventsLost extends Struct<XrEventDataEventsLost> impleme
      * <p>The created instance holds a strong reference to the container object.</p>
      */
     public XrEventDataEventsLost(ByteBuffer container) {
-        super(memAddress(container), __checkContainer(container, SIZEOF));
+        __checkContainer(container, SIZEOF);
+        super(memAddress(container), container);
     }
 
     @Override
     public int sizeof() { return SIZEOF; }
 
     /** @return the value of the {@code type} field. */
-    @NativeType("XrStructureType")
-    public int type() { return ntype(address()); }
+    public @NativeType("XrStructureType") int type() { return ntype(address()); }
     /** @return the value of the {@code next} field. */
-    @NativeType("void const *")
-    public long next() { return nnext(address()); }
+    public @NativeType("void const *") long next() { return nnext(address()); }
     /** @return the value of the {@code lostEventCount} field. */
-    @NativeType("uint32_t")
-    public int lostEventCount() { return nlostEventCount(address()); }
+    public @NativeType("uint32_t") int lostEventCount() { return nlostEventCount(address()); }
 
     /** Sets the specified value to the {@code type} field. */
     public XrEventDataEventsLost type(@NativeType("XrStructureType") int value) { ntype(address(), value); return this; }
@@ -98,7 +95,6 @@ public class XrEventDataEventsLost extends Struct<XrEventDataEventsLost> impleme
     ) {
         type(type);
         next(next);
-
         return this;
     }
 
@@ -128,7 +124,7 @@ public class XrEventDataEventsLost extends Struct<XrEventDataEventsLost> impleme
 
     /** Returns a new {@code XrEventDataEventsLost} instance allocated with {@link BufferUtils}. */
     public static XrEventDataEventsLost create() {
-        ByteBuffer container = BufferUtils.createByteBuffer(SIZEOF);
+        var container = BufferUtils.createByteBuffer(SIZEOF);
         return new XrEventDataEventsLost(memAddress(container), container);
     }
 
@@ -171,7 +167,7 @@ public class XrEventDataEventsLost extends Struct<XrEventDataEventsLost> impleme
      * @param capacity the buffer capacity
      */
     public static XrEventDataEventsLost.Buffer create(int capacity) {
-        ByteBuffer container = __create(capacity, SIZEOF);
+        var container = __create(capacity, SIZEOF);
         return new Buffer(memAddress(container), container, -1, 0, capacity, capacity);
     }
 
@@ -235,11 +231,11 @@ public class XrEventDataEventsLost extends Struct<XrEventDataEventsLost> impleme
 
     // -----------------------------------
 
-    /** Unsafe version of {@link #type}. */
+    /** Unsafe version of {@link #type() type}. */
     public static int ntype(long struct) { return memGetInt(struct + XrEventDataEventsLost.TYPE); }
-    /** Unsafe version of {@link #next}. */
+    /** Unsafe version of {@link #next() next}. */
     public static long nnext(long struct) { return memGetAddress(struct + XrEventDataEventsLost.NEXT); }
-    /** Unsafe version of {@link #lostEventCount}. */
+    /** Unsafe version of {@link #lostEventCount() lostEventCount}. */
     public static int nlostEventCount(long struct) { return memGetInt(struct + XrEventDataEventsLost.LOSTEVENTCOUNT); }
 
     /** Unsafe version of {@link #type(int) type}. */
@@ -291,14 +287,11 @@ public class XrEventDataEventsLost extends Struct<XrEventDataEventsLost> impleme
         }
 
         /** @return the value of the {@code type} field. */
-        @NativeType("XrStructureType")
-        public int type() { return XrEventDataEventsLost.ntype(address()); }
+        public @NativeType("XrStructureType") int type() { return XrEventDataEventsLost.ntype(address()); }
         /** @return the value of the {@code next} field. */
-        @NativeType("void const *")
-        public long next() { return XrEventDataEventsLost.nnext(address()); }
+        public @NativeType("void const *") long next() { return XrEventDataEventsLost.nnext(address()); }
         /** @return the value of the {@code lostEventCount} field. */
-        @NativeType("uint32_t")
-        public int lostEventCount() { return XrEventDataEventsLost.nlostEventCount(address()); }
+        public @NativeType("uint32_t") int lostEventCount() { return XrEventDataEventsLost.nlostEventCount(address()); }
 
         /** Sets the specified value to the {@code type} field. */
         public XrEventDataEventsLost.Buffer type(@NativeType("XrStructureType") int value) { XrEventDataEventsLost.ntype(address(), value); return this; }

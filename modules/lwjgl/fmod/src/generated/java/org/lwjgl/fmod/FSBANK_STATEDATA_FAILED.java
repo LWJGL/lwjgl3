@@ -14,7 +14,6 @@ import org.lwjgl.system.*;
 
 import static org.lwjgl.system.Checks.*;
 import static org.lwjgl.system.MemoryUtil.*;
-import static org.lwjgl.system.MemoryStack.*;
 
 /**
  * <pre>{@code
@@ -37,7 +36,7 @@ public class FSBANK_STATEDATA_FAILED extends Struct<FSBANK_STATEDATA_FAILED> imp
         ERRORSTRING;
 
     static {
-        Layout layout = __struct(
+        var layout = __struct(
             __member(4),
             __array(1, 256)
         );
@@ -65,21 +64,19 @@ public class FSBANK_STATEDATA_FAILED extends Struct<FSBANK_STATEDATA_FAILED> imp
      * <p>The created instance holds a strong reference to the container object.</p>
      */
     public FSBANK_STATEDATA_FAILED(ByteBuffer container) {
-        super(memAddress(container), __checkContainer(container, SIZEOF));
+        __checkContainer(container, SIZEOF);
+        super(memAddress(container), container);
     }
 
     @Override
     public int sizeof() { return SIZEOF; }
 
     /** @return the value of the {@code errorCode} field. */
-    @NativeType("FSBANK_RESULT")
-    public int errorCode() { return nerrorCode(address()); }
+    public @NativeType("FSBANK_RESULT") int errorCode() { return nerrorCode(address()); }
     /** @return a {@link ByteBuffer} view of the {@code errorString} field. */
-    @NativeType("char[256]")
-    public ByteBuffer errorString() { return nerrorString(address()); }
+    public @NativeType("char[256]") ByteBuffer errorString() { return nerrorString(address()); }
     /** @return the null-terminated string stored in the {@code errorString} field. */
-    @NativeType("char[256]")
-    public String errorStringString() { return nerrorStringString(address()); }
+    public @NativeType("char[256]") String errorStringString() { return nerrorStringString(address()); }
 
     /** Sets the specified value to the {@code errorCode} field. */
     public FSBANK_STATEDATA_FAILED errorCode(@NativeType("FSBANK_RESULT") int value) { nerrorCode(address(), value); return this; }
@@ -93,7 +90,6 @@ public class FSBANK_STATEDATA_FAILED extends Struct<FSBANK_STATEDATA_FAILED> imp
     ) {
         errorCode(errorCode);
         errorString(errorString);
-
         return this;
     }
 
@@ -123,7 +119,7 @@ public class FSBANK_STATEDATA_FAILED extends Struct<FSBANK_STATEDATA_FAILED> imp
 
     /** Returns a new {@code FSBANK_STATEDATA_FAILED} instance allocated with {@link BufferUtils}. */
     public static FSBANK_STATEDATA_FAILED create() {
-        ByteBuffer container = BufferUtils.createByteBuffer(SIZEOF);
+        var container = BufferUtils.createByteBuffer(SIZEOF);
         return new FSBANK_STATEDATA_FAILED(memAddress(container), container);
     }
 
@@ -161,7 +157,7 @@ public class FSBANK_STATEDATA_FAILED extends Struct<FSBANK_STATEDATA_FAILED> imp
      * @param capacity the buffer capacity
      */
     public static FSBANK_STATEDATA_FAILED.Buffer create(int capacity) {
-        ByteBuffer container = __create(capacity, SIZEOF);
+        var container = __create(capacity, SIZEOF);
         return new Buffer(memAddress(container), container, -1, 0, capacity, capacity);
     }
 
@@ -220,11 +216,11 @@ public class FSBANK_STATEDATA_FAILED extends Struct<FSBANK_STATEDATA_FAILED> imp
 
     // -----------------------------------
 
-    /** Unsafe version of {@link #errorCode}. */
+    /** Unsafe version of {@link #errorCode() errorCode}. */
     public static int nerrorCode(long struct) { return memGetInt(struct + FSBANK_STATEDATA_FAILED.ERRORCODE); }
-    /** Unsafe version of {@link #errorString}. */
+    /** Unsafe version of {@link #errorString() errorString}. */
     public static ByteBuffer nerrorString(long struct) { return memByteBuffer(struct + FSBANK_STATEDATA_FAILED.ERRORSTRING, 256); }
-    /** Unsafe version of {@link #errorStringString}. */
+    /** Unsafe version of {@link #errorStringString() errorStringString}. */
     public static String nerrorStringString(long struct) { return memASCII(struct + FSBANK_STATEDATA_FAILED.ERRORSTRING); }
 
     /** Unsafe version of {@link #errorCode(int) errorCode}. */
@@ -282,14 +278,11 @@ public class FSBANK_STATEDATA_FAILED extends Struct<FSBANK_STATEDATA_FAILED> imp
         }
 
         /** @return the value of the {@code errorCode} field. */
-        @NativeType("FSBANK_RESULT")
-        public int errorCode() { return FSBANK_STATEDATA_FAILED.nerrorCode(address()); }
+        public @NativeType("FSBANK_RESULT") int errorCode() { return FSBANK_STATEDATA_FAILED.nerrorCode(address()); }
         /** @return a {@link ByteBuffer} view of the {@code errorString} field. */
-        @NativeType("char[256]")
-        public ByteBuffer errorString() { return FSBANK_STATEDATA_FAILED.nerrorString(address()); }
+        public @NativeType("char[256]") ByteBuffer errorString() { return FSBANK_STATEDATA_FAILED.nerrorString(address()); }
         /** @return the null-terminated string stored in the {@code errorString} field. */
-        @NativeType("char[256]")
-        public String errorStringString() { return FSBANK_STATEDATA_FAILED.nerrorStringString(address()); }
+        public @NativeType("char[256]") String errorStringString() { return FSBANK_STATEDATA_FAILED.nerrorStringString(address()); }
 
         /** Sets the specified value to the {@code errorCode} field. */
         public FSBANK_STATEDATA_FAILED.Buffer errorCode(@NativeType("FSBANK_RESULT") int value) { FSBANK_STATEDATA_FAILED.nerrorCode(address(), value); return this; }

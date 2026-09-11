@@ -14,7 +14,6 @@ import org.lwjgl.system.*;
 
 import static org.lwjgl.system.Checks.*;
 import static org.lwjgl.system.MemoryUtil.*;
-import static org.lwjgl.system.MemoryStack.*;
 
 /**
  * <pre><code>
@@ -43,7 +42,7 @@ public class VkDeviceGroupRenderPassBeginInfo extends Struct<VkDeviceGroupRender
         PDEVICERENDERAREAS;
 
     static {
-        Layout layout = __struct(
+        var layout = __struct(
             __member(4),
             __member(POINTER_SIZE),
             __member(4),
@@ -77,27 +76,23 @@ public class VkDeviceGroupRenderPassBeginInfo extends Struct<VkDeviceGroupRender
      * <p>The created instance holds a strong reference to the container object.</p>
      */
     public VkDeviceGroupRenderPassBeginInfo(ByteBuffer container) {
-        super(memAddress(container), __checkContainer(container, SIZEOF));
+        __checkContainer(container, SIZEOF);
+        super(memAddress(container), container);
     }
 
     @Override
     public int sizeof() { return SIZEOF; }
 
     /** @return the value of the {@code sType} field. */
-    @NativeType("VkStructureType")
-    public int sType() { return nsType(address()); }
+    public @NativeType("VkStructureType") int sType() { return nsType(address()); }
     /** @return the value of the {@code pNext} field. */
-    @NativeType("void const *")
-    public long pNext() { return npNext(address()); }
+    public @NativeType("void const *") long pNext() { return npNext(address()); }
     /** @return the value of the {@code deviceMask} field. */
-    @NativeType("uint32_t")
-    public int deviceMask() { return ndeviceMask(address()); }
+    public @NativeType("uint32_t") int deviceMask() { return ndeviceMask(address()); }
     /** @return the value of the {@code deviceRenderAreaCount} field. */
-    @NativeType("uint32_t")
-    public int deviceRenderAreaCount() { return ndeviceRenderAreaCount(address()); }
+    public @NativeType("uint32_t") int deviceRenderAreaCount() { return ndeviceRenderAreaCount(address()); }
     /** @return a {@link VkRect2D.Buffer} view of the struct array pointed to by the {@code pDeviceRenderAreas} field. */
-    @NativeType("VkRect2D const *")
-    public VkRect2D.@Nullable Buffer pDeviceRenderAreas() { return npDeviceRenderAreas(address()); }
+    public @NativeType("VkRect2D const *") VkRect2D.@Nullable Buffer pDeviceRenderAreas() { return npDeviceRenderAreas(address()); }
 
     /** Sets the specified value to the {@code sType} field. */
     public VkDeviceGroupRenderPassBeginInfo sType(@NativeType("VkStructureType") int value) { nsType(address(), value); return this; }
@@ -121,7 +116,6 @@ public class VkDeviceGroupRenderPassBeginInfo extends Struct<VkDeviceGroupRender
         pNext(pNext);
         deviceMask(deviceMask);
         pDeviceRenderAreas(pDeviceRenderAreas);
-
         return this;
     }
 
@@ -151,7 +145,7 @@ public class VkDeviceGroupRenderPassBeginInfo extends Struct<VkDeviceGroupRender
 
     /** Returns a new {@code VkDeviceGroupRenderPassBeginInfo} instance allocated with {@link BufferUtils}. */
     public static VkDeviceGroupRenderPassBeginInfo create() {
-        ByteBuffer container = BufferUtils.createByteBuffer(SIZEOF);
+        var container = BufferUtils.createByteBuffer(SIZEOF);
         return new VkDeviceGroupRenderPassBeginInfo(memAddress(container), container);
     }
 
@@ -189,7 +183,7 @@ public class VkDeviceGroupRenderPassBeginInfo extends Struct<VkDeviceGroupRender
      * @param capacity the buffer capacity
      */
     public static VkDeviceGroupRenderPassBeginInfo.Buffer create(int capacity) {
-        ByteBuffer container = __create(capacity, SIZEOF);
+        var container = __create(capacity, SIZEOF);
         return new Buffer(memAddress(container), container, -1, 0, capacity, capacity);
     }
 
@@ -248,15 +242,15 @@ public class VkDeviceGroupRenderPassBeginInfo extends Struct<VkDeviceGroupRender
 
     // -----------------------------------
 
-    /** Unsafe version of {@link #sType}. */
+    /** Unsafe version of {@link #sType() sType}. */
     public static int nsType(long struct) { return memGetInt(struct + VkDeviceGroupRenderPassBeginInfo.STYPE); }
-    /** Unsafe version of {@link #pNext}. */
+    /** Unsafe version of {@link #pNext() pNext}. */
     public static long npNext(long struct) { return memGetAddress(struct + VkDeviceGroupRenderPassBeginInfo.PNEXT); }
-    /** Unsafe version of {@link #deviceMask}. */
+    /** Unsafe version of {@link #deviceMask() deviceMask}. */
     public static int ndeviceMask(long struct) { return memGetInt(struct + VkDeviceGroupRenderPassBeginInfo.DEVICEMASK); }
-    /** Unsafe version of {@link #deviceRenderAreaCount}. */
+    /** Unsafe version of {@link #deviceRenderAreaCount() deviceRenderAreaCount}. */
     public static int ndeviceRenderAreaCount(long struct) { return memGetInt(struct + VkDeviceGroupRenderPassBeginInfo.DEVICERENDERAREACOUNT); }
-    /** Unsafe version of {@link #pDeviceRenderAreas}. */
+    /** Unsafe version of {@link #pDeviceRenderAreas() pDeviceRenderAreas}. */
     public static VkRect2D.@Nullable Buffer npDeviceRenderAreas(long struct) { return VkRect2D.createSafe(memGetAddress(struct + VkDeviceGroupRenderPassBeginInfo.PDEVICERENDERAREAS), ndeviceRenderAreaCount(struct)); }
 
     /** Unsafe version of {@link #sType(int) sType}. */
@@ -268,7 +262,10 @@ public class VkDeviceGroupRenderPassBeginInfo extends Struct<VkDeviceGroupRender
     /** Sets the specified value to the {@code deviceRenderAreaCount} field of the specified {@code struct}. */
     public static void ndeviceRenderAreaCount(long struct, int value) { memPutInt(struct + VkDeviceGroupRenderPassBeginInfo.DEVICERENDERAREACOUNT, value); }
     /** Unsafe version of {@link #pDeviceRenderAreas(VkRect2D.Buffer) pDeviceRenderAreas}. */
-    public static void npDeviceRenderAreas(long struct, VkRect2D.@Nullable Buffer value) { memPutAddress(struct + VkDeviceGroupRenderPassBeginInfo.PDEVICERENDERAREAS, memAddressSafe(value)); ndeviceRenderAreaCount(struct, value == null ? 0 : value.remaining()); }
+    public static void npDeviceRenderAreas(long struct, VkRect2D.@Nullable Buffer value) {
+        memPutAddress(struct + VkDeviceGroupRenderPassBeginInfo.PDEVICERENDERAREAS, memAddressSafe(value));
+        ndeviceRenderAreaCount(struct, value == null ? 0 : value.remaining());
+    }
 
     /**
      * Validates pointer members that should not be {@code NULL}.
@@ -325,20 +322,15 @@ public class VkDeviceGroupRenderPassBeginInfo extends Struct<VkDeviceGroupRender
         }
 
         /** @return the value of the {@code sType} field. */
-        @NativeType("VkStructureType")
-        public int sType() { return VkDeviceGroupRenderPassBeginInfo.nsType(address()); }
+        public @NativeType("VkStructureType") int sType() { return VkDeviceGroupRenderPassBeginInfo.nsType(address()); }
         /** @return the value of the {@code pNext} field. */
-        @NativeType("void const *")
-        public long pNext() { return VkDeviceGroupRenderPassBeginInfo.npNext(address()); }
+        public @NativeType("void const *") long pNext() { return VkDeviceGroupRenderPassBeginInfo.npNext(address()); }
         /** @return the value of the {@code deviceMask} field. */
-        @NativeType("uint32_t")
-        public int deviceMask() { return VkDeviceGroupRenderPassBeginInfo.ndeviceMask(address()); }
+        public @NativeType("uint32_t") int deviceMask() { return VkDeviceGroupRenderPassBeginInfo.ndeviceMask(address()); }
         /** @return the value of the {@code deviceRenderAreaCount} field. */
-        @NativeType("uint32_t")
-        public int deviceRenderAreaCount() { return VkDeviceGroupRenderPassBeginInfo.ndeviceRenderAreaCount(address()); }
+        public @NativeType("uint32_t") int deviceRenderAreaCount() { return VkDeviceGroupRenderPassBeginInfo.ndeviceRenderAreaCount(address()); }
         /** @return a {@link VkRect2D.Buffer} view of the struct array pointed to by the {@code pDeviceRenderAreas} field. */
-        @NativeType("VkRect2D const *")
-        public VkRect2D.@Nullable Buffer pDeviceRenderAreas() { return VkDeviceGroupRenderPassBeginInfo.npDeviceRenderAreas(address()); }
+        public @NativeType("VkRect2D const *") VkRect2D.@Nullable Buffer pDeviceRenderAreas() { return VkDeviceGroupRenderPassBeginInfo.npDeviceRenderAreas(address()); }
 
         /** Sets the specified value to the {@code sType} field. */
         public VkDeviceGroupRenderPassBeginInfo.Buffer sType(@NativeType("VkStructureType") int value) { VkDeviceGroupRenderPassBeginInfo.nsType(address(), value); return this; }

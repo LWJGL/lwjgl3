@@ -13,7 +13,6 @@ import org.lwjgl.*;
 import org.lwjgl.system.*;
 
 import static org.lwjgl.system.MemoryUtil.*;
-import static org.lwjgl.system.MemoryStack.*;
 
 /**
  * <pre>{@code
@@ -45,7 +44,7 @@ public class NkBakedFont extends Struct<NkBakedFont> implements NativeResource {
         RANGES;
 
     static {
-        Layout layout = __struct(
+        var layout = __struct(
             __member(4),
             __member(4),
             __member(4),
@@ -81,7 +80,8 @@ public class NkBakedFont extends Struct<NkBakedFont> implements NativeResource {
      * <p>The created instance holds a strong reference to the container object.</p>
      */
     public NkBakedFont(ByteBuffer container) {
-        super(memAddress(container), __checkContainer(container, SIZEOF));
+        __checkContainer(container, SIZEOF);
+        super(memAddress(container), container);
     }
 
     @Override
@@ -94,14 +94,11 @@ public class NkBakedFont extends Struct<NkBakedFont> implements NativeResource {
     /** @return the value of the {@code descent} field. */
     public float descent() { return ndescent(address()); }
     /** @return the value of the {@code glyph_offset} field. */
-    @NativeType("nk_rune")
-    public int glyph_offset() { return nglyph_offset(address()); }
+    public @NativeType("nk_rune") int glyph_offset() { return nglyph_offset(address()); }
     /** @return the value of the {@code glyph_count} field. */
-    @NativeType("nk_rune")
-    public int glyph_count() { return nglyph_count(address()); }
+    public @NativeType("nk_rune") int glyph_count() { return nglyph_count(address()); }
     /** @return a {@link IntBuffer} view of the data pointed to by the {@code ranges} field. */
-    @NativeType("nk_rune const *")
-    public @Nullable IntBuffer ranges(int capacity) { return nranges(address(), capacity); }
+    public @Nullable @NativeType("nk_rune const *") IntBuffer ranges(int capacity) { return nranges(address(), capacity); }
 
     /** Sets the specified value to the {@code height} field. */
     public NkBakedFont height(float value) { nheight(address(), value); return this; }
@@ -131,7 +128,6 @@ public class NkBakedFont extends Struct<NkBakedFont> implements NativeResource {
         glyph_offset(glyph_offset);
         glyph_count(glyph_count);
         ranges(ranges);
-
         return this;
     }
 
@@ -161,7 +157,7 @@ public class NkBakedFont extends Struct<NkBakedFont> implements NativeResource {
 
     /** Returns a new {@code NkBakedFont} instance allocated with {@link BufferUtils}. */
     public static NkBakedFont create() {
-        ByteBuffer container = BufferUtils.createByteBuffer(SIZEOF);
+        var container = BufferUtils.createByteBuffer(SIZEOF);
         return new NkBakedFont(memAddress(container), container);
     }
 
@@ -199,7 +195,7 @@ public class NkBakedFont extends Struct<NkBakedFont> implements NativeResource {
      * @param capacity the buffer capacity
      */
     public static NkBakedFont.Buffer create(int capacity) {
-        ByteBuffer container = __create(capacity, SIZEOF);
+        var container = __create(capacity, SIZEOF);
         return new Buffer(memAddress(container), container, -1, 0, capacity, capacity);
     }
 
@@ -258,15 +254,15 @@ public class NkBakedFont extends Struct<NkBakedFont> implements NativeResource {
 
     // -----------------------------------
 
-    /** Unsafe version of {@link #height}. */
+    /** Unsafe version of {@link #height() height}. */
     public static float nheight(long struct) { return memGetFloat(struct + NkBakedFont.HEIGHT); }
-    /** Unsafe version of {@link #ascent}. */
+    /** Unsafe version of {@link #ascent() ascent}. */
     public static float nascent(long struct) { return memGetFloat(struct + NkBakedFont.ASCENT); }
-    /** Unsafe version of {@link #descent}. */
+    /** Unsafe version of {@link #descent() descent}. */
     public static float ndescent(long struct) { return memGetFloat(struct + NkBakedFont.DESCENT); }
-    /** Unsafe version of {@link #glyph_offset}. */
+    /** Unsafe version of {@link #glyph_offset() glyph_offset}. */
     public static int nglyph_offset(long struct) { return memGetInt(struct + NkBakedFont.GLYPH_OFFSET); }
-    /** Unsafe version of {@link #glyph_count}. */
+    /** Unsafe version of {@link #glyph_count() glyph_count}. */
     public static int nglyph_count(long struct) { return memGetInt(struct + NkBakedFont.GLYPH_COUNT); }
     /** Unsafe version of {@link #ranges(int) ranges}. */
     public static @Nullable IntBuffer nranges(long struct, int capacity) { return memIntBufferSafe(memGetAddress(struct + NkBakedFont.RANGES), capacity); }
@@ -334,14 +330,11 @@ public class NkBakedFont extends Struct<NkBakedFont> implements NativeResource {
         /** @return the value of the {@code descent} field. */
         public float descent() { return NkBakedFont.ndescent(address()); }
         /** @return the value of the {@code glyph_offset} field. */
-        @NativeType("nk_rune")
-        public int glyph_offset() { return NkBakedFont.nglyph_offset(address()); }
+        public @NativeType("nk_rune") int glyph_offset() { return NkBakedFont.nglyph_offset(address()); }
         /** @return the value of the {@code glyph_count} field. */
-        @NativeType("nk_rune")
-        public int glyph_count() { return NkBakedFont.nglyph_count(address()); }
+        public @NativeType("nk_rune") int glyph_count() { return NkBakedFont.nglyph_count(address()); }
         /** @return a {@link IntBuffer} view of the data pointed to by the {@code ranges} field. */
-        @NativeType("nk_rune const *")
-        public @Nullable IntBuffer ranges(int capacity) { return NkBakedFont.nranges(address(), capacity); }
+        public @Nullable @NativeType("nk_rune const *") IntBuffer ranges(int capacity) { return NkBakedFont.nranges(address(), capacity); }
 
         /** Sets the specified value to the {@code height} field. */
         public NkBakedFont.Buffer height(float value) { NkBakedFont.nheight(address(), value); return this; }

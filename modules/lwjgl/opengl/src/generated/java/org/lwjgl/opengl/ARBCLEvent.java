@@ -27,8 +27,7 @@ public class ARBCLEvent {
     public static native long nglCreateSyncFromCLeventARB(long context, long event, int flags);
 
     /** {@code GLsync glCreateSyncFromCLeventARB(cl_context context, cl_event event, GLbitfield flags)} */
-    @NativeType("GLsync")
-    public static long glCreateSyncFromCLeventARB(@NativeType("cl_context") long context, @NativeType("cl_event") long event, @NativeType("GLbitfield") int flags) {
+    public static @NativeType("GLsync") long glCreateSyncFromCLeventARB(@NativeType("cl_context") long context, @NativeType("cl_event") long event, @NativeType("GLbitfield") int flags) {
         if (CHECKS) {
             check(context);
             check(event);

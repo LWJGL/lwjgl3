@@ -12,7 +12,6 @@ import java.nio.*;
 import org.lwjgl.system.*;
 
 import static org.lwjgl.system.Checks.*;
-import static org.lwjgl.system.JNI.*;
 import static org.lwjgl.system.MemoryStack.*;
 import static org.lwjgl.system.MemoryUtil.*;
 
@@ -123,7 +122,7 @@ public class GL46C extends GL45C {
     public static native void nglSpecializeShader(int shader, long pEntryPoint, int numSpecializationConstants, long pConstantIndex, long pConstantValue);
 
     /** {@code void glSpecializeShader(GLuint shader, GLchar const * pEntryPoint, GLuint numSpecializationConstants, GLuint const * pConstantIndex, GLuint const * pConstantValue)} */
-    public static void glSpecializeShader(@NativeType("GLuint") int shader, @NativeType("GLchar const *") ByteBuffer pEntryPoint, @NativeType("GLuint const *") @Nullable IntBuffer pConstantIndex, @NativeType("GLuint const *") @Nullable IntBuffer pConstantValue) {
+    public static void glSpecializeShader(@NativeType("GLuint") int shader, @NativeType("GLchar const *") ByteBuffer pEntryPoint, @Nullable @NativeType("GLuint const *") IntBuffer pConstantIndex, @Nullable @NativeType("GLuint const *") IntBuffer pConstantValue) {
         if (CHECKS) {
             checkNT1(pEntryPoint);
             checkSafe(pConstantValue, remainingSafe(pConstantIndex));
@@ -132,63 +131,16 @@ public class GL46C extends GL45C {
     }
 
     /** {@code void glSpecializeShader(GLuint shader, GLchar const * pEntryPoint, GLuint numSpecializationConstants, GLuint const * pConstantIndex, GLuint const * pConstantValue)} */
-    public static void glSpecializeShader(@NativeType("GLuint") int shader, @NativeType("GLchar const *") CharSequence pEntryPoint, @NativeType("GLuint const *") @Nullable IntBuffer pConstantIndex, @NativeType("GLuint const *") @Nullable IntBuffer pConstantValue) {
+    public static void glSpecializeShader(@NativeType("GLuint") int shader, @NativeType("GLchar const *") CharSequence pEntryPoint, @Nullable @NativeType("GLuint const *") IntBuffer pConstantIndex, @Nullable @NativeType("GLuint const *") IntBuffer pConstantValue) {
         if (CHECKS) {
             checkSafe(pConstantValue, remainingSafe(pConstantIndex));
         }
-        MemoryStack stack = stackGet(); int stackPointer = stack.getPointer();
+        var stack = stackGet();
+        var stackPointer = stack.getPointer();
         try {
             stack.nUTF8(pEntryPoint, true);
-            long pEntryPointEncoded = stack.getPointerAddress();
+            var pEntryPointEncoded = stack.getPointerAddress();
             nglSpecializeShader(shader, pEntryPointEncoded, remainingSafe(pConstantIndex), memAddressSafe(pConstantIndex), memAddressSafe(pConstantValue));
-        } finally {
-            stack.setPointer(stackPointer);
-        }
-    }
-
-    /** {@code void glMultiDrawArraysIndirectCount(GLenum mode, void const * indirect, GLintptr drawcount, GLsizei maxdrawcount, GLsizei stride)} */
-    public static void glMultiDrawArraysIndirectCount(@NativeType("GLenum") int mode, @NativeType("void const *") int[] indirect, @NativeType("GLintptr") long drawcount, @NativeType("GLsizei") int maxdrawcount, @NativeType("GLsizei") int stride) {
-        long __functionAddress = GL.getICD().glMultiDrawArraysIndirectCount;
-        if (CHECKS) {
-            check(__functionAddress);
-            check(indirect, (maxdrawcount * (stride == 0 ? (4 * 4) : stride)) >> 2);
-        }
-        callPPV(mode, indirect, drawcount, maxdrawcount, stride, __functionAddress);
-    }
-
-    /** {@code void glMultiDrawElementsIndirectCount(GLenum mode, GLenum type, void const * indirect, GLintptr drawcount, GLsizei maxdrawcount, GLsizei stride)} */
-    public static void glMultiDrawElementsIndirectCount(@NativeType("GLenum") int mode, @NativeType("GLenum") int type, @NativeType("void const *") int[] indirect, @NativeType("GLintptr") long drawcount, @NativeType("GLsizei") int maxdrawcount, @NativeType("GLsizei") int stride) {
-        long __functionAddress = GL.getICD().glMultiDrawElementsIndirectCount;
-        if (CHECKS) {
-            check(__functionAddress);
-            check(indirect, (maxdrawcount * (stride == 0 ? (5 * 4) : stride)) >> 2);
-        }
-        callPPV(mode, type, indirect, drawcount, maxdrawcount, stride, __functionAddress);
-    }
-
-    /** {@code void glSpecializeShader(GLuint shader, GLchar const * pEntryPoint, GLuint numSpecializationConstants, GLuint const * pConstantIndex, GLuint const * pConstantValue)} */
-    public static void glSpecializeShader(@NativeType("GLuint") int shader, @NativeType("GLchar const *") ByteBuffer pEntryPoint, @NativeType("GLuint const *") int @Nullable [] pConstantIndex, @NativeType("GLuint const *") int @Nullable [] pConstantValue) {
-        long __functionAddress = GL.getICD().glSpecializeShader;
-        if (CHECKS) {
-            check(__functionAddress);
-            checkNT1(pEntryPoint);
-            checkSafe(pConstantValue, lengthSafe(pConstantIndex));
-        }
-        callPPPV(shader, memAddress(pEntryPoint), lengthSafe(pConstantIndex), pConstantIndex, pConstantValue, __functionAddress);
-    }
-
-    /** {@code void glSpecializeShader(GLuint shader, GLchar const * pEntryPoint, GLuint numSpecializationConstants, GLuint const * pConstantIndex, GLuint const * pConstantValue)} */
-    public static void glSpecializeShader(@NativeType("GLuint") int shader, @NativeType("GLchar const *") CharSequence pEntryPoint, @NativeType("GLuint const *") int @Nullable [] pConstantIndex, @NativeType("GLuint const *") int @Nullable [] pConstantValue) {
-        long __functionAddress = GL.getICD().glSpecializeShader;
-        if (CHECKS) {
-            check(__functionAddress);
-            checkSafe(pConstantValue, lengthSafe(pConstantIndex));
-        }
-        MemoryStack stack = stackGet(); int stackPointer = stack.getPointer();
-        try {
-            stack.nUTF8(pEntryPoint, true);
-            long pEntryPointEncoded = stack.getPointerAddress();
-            callPPPV(shader, pEntryPointEncoded, lengthSafe(pConstantIndex), pConstantIndex, pConstantValue, __functionAddress);
         } finally {
             stack.setPointer(stackPointer);
         }

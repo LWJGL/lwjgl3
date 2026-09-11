@@ -14,9 +14,6 @@ import org.lwjgl.system.*;
 
 import static org.lwjgl.system.Checks.*;
 import static org.lwjgl.system.MemoryUtil.*;
-import static org.lwjgl.system.MemoryStack.*;
-
-import static org.lwjgl.util.tinyexr.TinyEXR.*;
 
 /**
  * <pre><code>
@@ -85,7 +82,7 @@ public class EXRHeader extends Struct<EXRHeader> implements NativeResource {
     static {
         EXRBox2i.createSafe(NULL);
 
-        Layout layout = __struct(
+        var layout = __struct(
             __member(4),
             __member(4),
             __member(EXRBox2i.SIZEOF, EXRBox2i.ALIGNOF),
@@ -157,7 +154,8 @@ public class EXRHeader extends Struct<EXRHeader> implements NativeResource {
      * <p>The created instance holds a strong reference to the container object.</p>
      */
     public EXRHeader(ByteBuffer container) {
-        super(memAddress(container), __checkContainer(container, SIZEOF));
+        __checkContainer(container, SIZEOF);
+        super(memAddress(container), container);
     }
 
     @Override
@@ -172,8 +170,7 @@ public class EXRHeader extends Struct<EXRHeader> implements NativeResource {
     /** @return a {@link EXRBox2i} view of the {@code display_window} field. */
     public EXRBox2i display_window() { return ndisplay_window(address()); }
     /** @return a {@link FloatBuffer} view of the {@code screen_window_center} field. */
-    @NativeType("float[2]")
-    public FloatBuffer screen_window_center() { return nscreen_window_center(address()); }
+    public @NativeType("float[2]") FloatBuffer screen_window_center() { return nscreen_window_center(address()); }
     /** @return the value at the specified index of the {@code screen_window_center} field. */
     public float screen_window_center(int index) { return nscreen_window_center(address(), index); }
     /** @return the value of the {@code screen_window_width} field. */
@@ -181,8 +178,7 @@ public class EXRHeader extends Struct<EXRHeader> implements NativeResource {
     /** @return the value of the {@code chunk_count} field. */
     public int chunk_count() { return nchunk_count(address()); }
     /** @return the value of the {@code tiled} field. */
-    @NativeType("int")
-    public boolean tiled() { return ntiled(address()) != 0; }
+    public @NativeType("int") boolean tiled() { return ntiled(address()) != 0; }
     /** @return the value of the {@code tile_size_x} field. */
     public int tile_size_x() { return ntile_size_x(address()); }
     /** @return the value of the {@code tile_size_y} field. */
@@ -192,41 +188,31 @@ public class EXRHeader extends Struct<EXRHeader> implements NativeResource {
     /** @return the value of the {@code tile_rounding_mode} field. */
     public int tile_rounding_mode() { return ntile_rounding_mode(address()); }
     /** @return the value of the {@code long_name} field. */
-    @NativeType("int")
-    public boolean long_name() { return nlong_name(address()) != 0; }
+    public @NativeType("int") boolean long_name() { return nlong_name(address()) != 0; }
     /** @return the value of the {@code non_image} field. */
-    @NativeType("int")
-    public boolean non_image() { return nnon_image(address()) != 0; }
+    public @NativeType("int") boolean non_image() { return nnon_image(address()) != 0; }
     /** @return the value of the {@code multipart} field. */
-    @NativeType("int")
-    public boolean multipart() { return nmultipart(address()) != 0; }
+    public @NativeType("int") boolean multipart() { return nmultipart(address()) != 0; }
     /** @return the value of the {@code header_len} field. */
-    @NativeType("unsigned int")
-    public int header_len() { return nheader_len(address()); }
+    public @NativeType("unsigned int") int header_len() { return nheader_len(address()); }
     /** @return the value of the {@code num_custom_attributes} field. */
     public int num_custom_attributes() { return nnum_custom_attributes(address()); }
     /** @return a {@link EXRAttribute.Buffer} view of the struct array pointed to by the {@code custom_attributes} field. */
-    @NativeType("EXRAttribute *")
-    public EXRAttribute.@Nullable Buffer custom_attributes() { return ncustom_attributes(address()); }
+    public @NativeType("EXRAttribute *") EXRAttribute.@Nullable Buffer custom_attributes() { return ncustom_attributes(address()); }
     /** @return a {@link EXRChannelInfo.Buffer} view of the struct array pointed to by the {@code channels} field. */
-    @NativeType("EXRChannelInfo *")
-    public EXRChannelInfo.Buffer channels() { return nchannels(address()); }
+    public @NativeType("EXRChannelInfo *") EXRChannelInfo.Buffer channels() { return nchannels(address()); }
     /** @return a {@link IntBuffer} view of the data pointed to by the {@code pixel_types} field. */
-    @NativeType("int *")
-    public IntBuffer pixel_types() { return npixel_types(address()); }
+    public @NativeType("int *") IntBuffer pixel_types() { return npixel_types(address()); }
     /** @return the value of the {@code num_channels} field. */
     public int num_channels() { return nnum_channels(address()); }
     /** @return the value of the {@code compression_type} field. */
     public int compression_type() { return ncompression_type(address()); }
     /** @return a {@link IntBuffer} view of the data pointed to by the {@code requested_pixel_types} field. */
-    @NativeType("int *")
-    public IntBuffer requested_pixel_types() { return nrequested_pixel_types(address()); }
+    public @NativeType("int *") IntBuffer requested_pixel_types() { return nrequested_pixel_types(address()); }
     /** @return a {@link ByteBuffer} view of the {@code name} field. */
-    @NativeType("char[256]")
-    public ByteBuffer name() { return nname(address()); }
+    public @NativeType("char[256]") ByteBuffer name() { return nname(address()); }
     /** @return the null-terminated string stored in the {@code name} field. */
-    @NativeType("char[256]")
-    public String nameString() { return nnameString(address()); }
+    public @NativeType("char[256]") String nameString() { return nnameString(address()); }
 
     /** Sets the specified value to the {@code pixel_aspect_ratio} field. */
     public EXRHeader pixel_aspect_ratio(float value) { npixel_aspect_ratio(address(), value); return this; }
@@ -334,7 +320,6 @@ public class EXRHeader extends Struct<EXRHeader> implements NativeResource {
         compression_type(compression_type);
         requested_pixel_types(requested_pixel_types);
         name(name);
-
         return this;
     }
 
@@ -364,7 +349,7 @@ public class EXRHeader extends Struct<EXRHeader> implements NativeResource {
 
     /** Returns a new {@code EXRHeader} instance allocated with {@link BufferUtils}. */
     public static EXRHeader create() {
-        ByteBuffer container = BufferUtils.createByteBuffer(SIZEOF);
+        var container = BufferUtils.createByteBuffer(SIZEOF);
         return new EXRHeader(memAddress(container), container);
     }
 
@@ -402,7 +387,7 @@ public class EXRHeader extends Struct<EXRHeader> implements NativeResource {
      * @param capacity the buffer capacity
      */
     public static EXRHeader.Buffer create(int capacity) {
-        ByteBuffer container = __create(capacity, SIZEOF);
+        var container = __create(capacity, SIZEOF);
         return new Buffer(memAddress(container), container, -1, 0, capacity, capacity);
     }
 
@@ -461,59 +446,57 @@ public class EXRHeader extends Struct<EXRHeader> implements NativeResource {
 
     // -----------------------------------
 
-    /** Unsafe version of {@link #pixel_aspect_ratio}. */
+    /** Unsafe version of {@link #pixel_aspect_ratio() pixel_aspect_ratio}. */
     public static float npixel_aspect_ratio(long struct) { return memGetFloat(struct + EXRHeader.PIXEL_ASPECT_RATIO); }
-    /** Unsafe version of {@link #line_order}. */
+    /** Unsafe version of {@link #line_order() line_order}. */
     public static int nline_order(long struct) { return memGetInt(struct + EXRHeader.LINE_ORDER); }
-    /** Unsafe version of {@link #data_window}. */
+    /** Unsafe version of {@link #data_window() data_window}. */
     public static EXRBox2i ndata_window(long struct) { return EXRBox2i.create(struct + EXRHeader.DATA_WINDOW); }
-    /** Unsafe version of {@link #display_window}. */
+    /** Unsafe version of {@link #display_window() display_window}. */
     public static EXRBox2i ndisplay_window(long struct) { return EXRBox2i.create(struct + EXRHeader.DISPLAY_WINDOW); }
-    /** Unsafe version of {@link #screen_window_center}. */
+    /** Unsafe version of {@link #screen_window_center() screen_window_center}. */
     public static FloatBuffer nscreen_window_center(long struct) { return memFloatBuffer(struct + EXRHeader.SCREEN_WINDOW_CENTER, 2); }
     /** Unsafe version of {@link #screen_window_center(int) screen_window_center}. */
-    public static float nscreen_window_center(long struct, int index) {
-        return memGetFloat(struct + EXRHeader.SCREEN_WINDOW_CENTER + check(index, 2) * 4);
-    }
-    /** Unsafe version of {@link #screen_window_width}. */
+    public static float nscreen_window_center(long struct, int index) { return memGetFloat(struct + EXRHeader.SCREEN_WINDOW_CENTER + check(index, 2) * 4); }
+    /** Unsafe version of {@link #screen_window_width() screen_window_width}. */
     public static float nscreen_window_width(long struct) { return memGetFloat(struct + EXRHeader.SCREEN_WINDOW_WIDTH); }
-    /** Unsafe version of {@link #chunk_count}. */
+    /** Unsafe version of {@link #chunk_count() chunk_count}. */
     public static int nchunk_count(long struct) { return memGetInt(struct + EXRHeader.CHUNK_COUNT); }
-    /** Unsafe version of {@link #tiled}. */
+    /** Unsafe version of {@link #tiled() tiled}. */
     public static int ntiled(long struct) { return memGetInt(struct + EXRHeader.TILED); }
-    /** Unsafe version of {@link #tile_size_x}. */
+    /** Unsafe version of {@link #tile_size_x() tile_size_x}. */
     public static int ntile_size_x(long struct) { return memGetInt(struct + EXRHeader.TILE_SIZE_X); }
-    /** Unsafe version of {@link #tile_size_y}. */
+    /** Unsafe version of {@link #tile_size_y() tile_size_y}. */
     public static int ntile_size_y(long struct) { return memGetInt(struct + EXRHeader.TILE_SIZE_Y); }
-    /** Unsafe version of {@link #tile_level_mode}. */
+    /** Unsafe version of {@link #tile_level_mode() tile_level_mode}. */
     public static int ntile_level_mode(long struct) { return memGetInt(struct + EXRHeader.TILE_LEVEL_MODE); }
-    /** Unsafe version of {@link #tile_rounding_mode}. */
+    /** Unsafe version of {@link #tile_rounding_mode() tile_rounding_mode}. */
     public static int ntile_rounding_mode(long struct) { return memGetInt(struct + EXRHeader.TILE_ROUNDING_MODE); }
-    /** Unsafe version of {@link #long_name}. */
+    /** Unsafe version of {@link #long_name() long_name}. */
     public static int nlong_name(long struct) { return memGetInt(struct + EXRHeader.LONG_NAME); }
-    /** Unsafe version of {@link #non_image}. */
+    /** Unsafe version of {@link #non_image() non_image}. */
     public static int nnon_image(long struct) { return memGetInt(struct + EXRHeader.NON_IMAGE); }
-    /** Unsafe version of {@link #multipart}. */
+    /** Unsafe version of {@link #multipart() multipart}. */
     public static int nmultipart(long struct) { return memGetInt(struct + EXRHeader.MULTIPART); }
-    /** Unsafe version of {@link #header_len}. */
+    /** Unsafe version of {@link #header_len() header_len}. */
     public static int nheader_len(long struct) { return memGetInt(struct + EXRHeader.HEADER_LEN); }
-    /** Unsafe version of {@link #num_custom_attributes}. */
+    /** Unsafe version of {@link #num_custom_attributes() num_custom_attributes}. */
     public static int nnum_custom_attributes(long struct) { return memGetInt(struct + EXRHeader.NUM_CUSTOM_ATTRIBUTES); }
-    /** Unsafe version of {@link #custom_attributes}. */
+    /** Unsafe version of {@link #custom_attributes() custom_attributes}. */
     public static EXRAttribute.@Nullable Buffer ncustom_attributes(long struct) { return EXRAttribute.createSafe(memGetAddress(struct + EXRHeader.CUSTOM_ATTRIBUTES), nnum_custom_attributes(struct)); }
-    /** Unsafe version of {@link #channels}. */
+    /** Unsafe version of {@link #channels() channels}. */
     public static EXRChannelInfo.Buffer nchannels(long struct) { return EXRChannelInfo.create(memGetAddress(struct + EXRHeader.CHANNELS), nnum_channels(struct)); }
     /** Unsafe version of {@link #pixel_types() pixel_types}. */
     public static IntBuffer npixel_types(long struct) { return memIntBuffer(memGetAddress(struct + EXRHeader.PIXEL_TYPES), nnum_channels(struct)); }
-    /** Unsafe version of {@link #num_channels}. */
+    /** Unsafe version of {@link #num_channels() num_channels}. */
     public static int nnum_channels(long struct) { return memGetInt(struct + EXRHeader.NUM_CHANNELS); }
-    /** Unsafe version of {@link #compression_type}. */
+    /** Unsafe version of {@link #compression_type() compression_type}. */
     public static int ncompression_type(long struct) { return memGetInt(struct + EXRHeader.COMPRESSION_TYPE); }
     /** Unsafe version of {@link #requested_pixel_types() requested_pixel_types}. */
     public static IntBuffer nrequested_pixel_types(long struct) { return memIntBuffer(memGetAddress(struct + EXRHeader.REQUESTED_PIXEL_TYPES), nnum_channels(struct)); }
-    /** Unsafe version of {@link #name}. */
+    /** Unsafe version of {@link #name() name}. */
     public static ByteBuffer nname(long struct) { return memByteBuffer(struct + EXRHeader.NAME, 256); }
-    /** Unsafe version of {@link #nameString}. */
+    /** Unsafe version of {@link #nameString() nameString}. */
     public static String nnameString(long struct) { return memUTF8(struct + EXRHeader.NAME); }
 
     /** Unsafe version of {@link #pixel_aspect_ratio(float) pixel_aspect_ratio}. */
@@ -526,13 +509,13 @@ public class EXRHeader extends Struct<EXRHeader> implements NativeResource {
     public static void ndisplay_window(long struct, EXRBox2i value) { memCopy(value.address(), struct + EXRHeader.DISPLAY_WINDOW, EXRBox2i.SIZEOF); }
     /** Unsafe version of {@link #screen_window_center(FloatBuffer) screen_window_center}. */
     public static void nscreen_window_center(long struct, FloatBuffer value) {
-        if (CHECKS) { checkGT(value, 2); }
+        if (CHECKS) {
+            checkGT(value, 2);
+        }
         memCopy(memAddress(value), struct + EXRHeader.SCREEN_WINDOW_CENTER, value.remaining() * 4);
     }
     /** Unsafe version of {@link #screen_window_center(int, float) screen_window_center}. */
-    public static void nscreen_window_center(long struct, int index, float value) {
-        memPutFloat(struct + EXRHeader.SCREEN_WINDOW_CENTER + check(index, 2) * 4, value);
-    }
+    public static void nscreen_window_center(long struct, int index, float value) { memPutFloat(struct + EXRHeader.SCREEN_WINDOW_CENTER + check(index, 2) * 4, value); }
     /** Unsafe version of {@link #screen_window_width(float) screen_window_width}. */
     public static void nscreen_window_width(long struct, float value) { memPutFloat(struct + EXRHeader.SCREEN_WINDOW_WIDTH, value); }
     /** Unsafe version of {@link #chunk_count(int) chunk_count}. */
@@ -558,7 +541,10 @@ public class EXRHeader extends Struct<EXRHeader> implements NativeResource {
     /** Sets the specified value to the {@code num_custom_attributes} field of the specified {@code struct}. */
     public static void nnum_custom_attributes(long struct, int value) { memPutInt(struct + EXRHeader.NUM_CUSTOM_ATTRIBUTES, value); }
     /** Unsafe version of {@link #custom_attributes(EXRAttribute.Buffer) custom_attributes}. */
-    public static void ncustom_attributes(long struct, EXRAttribute.@Nullable Buffer value) { memPutAddress(struct + EXRHeader.CUSTOM_ATTRIBUTES, memAddressSafe(value)); nnum_custom_attributes(struct, value == null ? 0 : value.remaining()); }
+    public static void ncustom_attributes(long struct, EXRAttribute.@Nullable Buffer value) {
+        memPutAddress(struct + EXRHeader.CUSTOM_ATTRIBUTES, memAddressSafe(value));
+        nnum_custom_attributes(struct, value == null ? 0 : value.remaining());
+    }
     /** Unsafe version of {@link #channels(EXRChannelInfo.Buffer) channels}. */
     public static void nchannels(long struct, EXRChannelInfo.Buffer value) { memPutAddress(struct + EXRHeader.CHANNELS, value.address()); }
     /** Unsafe version of {@link #pixel_types(IntBuffer) pixel_types}. */
@@ -585,7 +571,7 @@ public class EXRHeader extends Struct<EXRHeader> implements NativeResource {
      */
     public static void validate(long struct) {
         int num_custom_attributes = nnum_custom_attributes(struct);
-        long custom_attributes = memGetAddress(struct + EXRHeader.CUSTOM_ATTRIBUTES);
+        var custom_attributes = memGetAddress(struct + EXRHeader.CUSTOM_ATTRIBUTES);
         if (custom_attributes != NULL) {
             validate(custom_attributes, num_custom_attributes, EXRAttribute.SIZEOF, EXRAttribute::validate);
         }
@@ -646,8 +632,7 @@ public class EXRHeader extends Struct<EXRHeader> implements NativeResource {
         /** @return a {@link EXRBox2i} view of the {@code display_window} field. */
         public EXRBox2i display_window() { return EXRHeader.ndisplay_window(address()); }
         /** @return a {@link FloatBuffer} view of the {@code screen_window_center} field. */
-        @NativeType("float[2]")
-        public FloatBuffer screen_window_center() { return EXRHeader.nscreen_window_center(address()); }
+        public @NativeType("float[2]") FloatBuffer screen_window_center() { return EXRHeader.nscreen_window_center(address()); }
         /** @return the value at the specified index of the {@code screen_window_center} field. */
         public float screen_window_center(int index) { return EXRHeader.nscreen_window_center(address(), index); }
         /** @return the value of the {@code screen_window_width} field. */
@@ -655,8 +640,7 @@ public class EXRHeader extends Struct<EXRHeader> implements NativeResource {
         /** @return the value of the {@code chunk_count} field. */
         public int chunk_count() { return EXRHeader.nchunk_count(address()); }
         /** @return the value of the {@code tiled} field. */
-        @NativeType("int")
-        public boolean tiled() { return EXRHeader.ntiled(address()) != 0; }
+        public @NativeType("int") boolean tiled() { return EXRHeader.ntiled(address()) != 0; }
         /** @return the value of the {@code tile_size_x} field. */
         public int tile_size_x() { return EXRHeader.ntile_size_x(address()); }
         /** @return the value of the {@code tile_size_y} field. */
@@ -666,41 +650,31 @@ public class EXRHeader extends Struct<EXRHeader> implements NativeResource {
         /** @return the value of the {@code tile_rounding_mode} field. */
         public int tile_rounding_mode() { return EXRHeader.ntile_rounding_mode(address()); }
         /** @return the value of the {@code long_name} field. */
-        @NativeType("int")
-        public boolean long_name() { return EXRHeader.nlong_name(address()) != 0; }
+        public @NativeType("int") boolean long_name() { return EXRHeader.nlong_name(address()) != 0; }
         /** @return the value of the {@code non_image} field. */
-        @NativeType("int")
-        public boolean non_image() { return EXRHeader.nnon_image(address()) != 0; }
+        public @NativeType("int") boolean non_image() { return EXRHeader.nnon_image(address()) != 0; }
         /** @return the value of the {@code multipart} field. */
-        @NativeType("int")
-        public boolean multipart() { return EXRHeader.nmultipart(address()) != 0; }
+        public @NativeType("int") boolean multipart() { return EXRHeader.nmultipart(address()) != 0; }
         /** @return the value of the {@code header_len} field. */
-        @NativeType("unsigned int")
-        public int header_len() { return EXRHeader.nheader_len(address()); }
+        public @NativeType("unsigned int") int header_len() { return EXRHeader.nheader_len(address()); }
         /** @return the value of the {@code num_custom_attributes} field. */
         public int num_custom_attributes() { return EXRHeader.nnum_custom_attributes(address()); }
         /** @return a {@link EXRAttribute.Buffer} view of the struct array pointed to by the {@code custom_attributes} field. */
-        @NativeType("EXRAttribute *")
-        public EXRAttribute.@Nullable Buffer custom_attributes() { return EXRHeader.ncustom_attributes(address()); }
+        public @NativeType("EXRAttribute *") EXRAttribute.@Nullable Buffer custom_attributes() { return EXRHeader.ncustom_attributes(address()); }
         /** @return a {@link EXRChannelInfo.Buffer} view of the struct array pointed to by the {@code channels} field. */
-        @NativeType("EXRChannelInfo *")
-        public EXRChannelInfo.Buffer channels() { return EXRHeader.nchannels(address()); }
+        public @NativeType("EXRChannelInfo *") EXRChannelInfo.Buffer channels() { return EXRHeader.nchannels(address()); }
         /** @return a {@link IntBuffer} view of the data pointed to by the {@code pixel_types} field. */
-        @NativeType("int *")
-        public IntBuffer pixel_types() { return EXRHeader.npixel_types(address()); }
+        public @NativeType("int *") IntBuffer pixel_types() { return EXRHeader.npixel_types(address()); }
         /** @return the value of the {@code num_channels} field. */
         public int num_channels() { return EXRHeader.nnum_channels(address()); }
         /** @return the value of the {@code compression_type} field. */
         public int compression_type() { return EXRHeader.ncompression_type(address()); }
         /** @return a {@link IntBuffer} view of the data pointed to by the {@code requested_pixel_types} field. */
-        @NativeType("int *")
-        public IntBuffer requested_pixel_types() { return EXRHeader.nrequested_pixel_types(address()); }
+        public @NativeType("int *") IntBuffer requested_pixel_types() { return EXRHeader.nrequested_pixel_types(address()); }
         /** @return a {@link ByteBuffer} view of the {@code name} field. */
-        @NativeType("char[256]")
-        public ByteBuffer name() { return EXRHeader.nname(address()); }
+        public @NativeType("char[256]") ByteBuffer name() { return EXRHeader.nname(address()); }
         /** @return the null-terminated string stored in the {@code name} field. */
-        @NativeType("char[256]")
-        public String nameString() { return EXRHeader.nnameString(address()); }
+        public @NativeType("char[256]") String nameString() { return EXRHeader.nnameString(address()); }
 
         /** Sets the specified value to the {@code pixel_aspect_ratio} field. */
         public EXRHeader.Buffer pixel_aspect_ratio(float value) { EXRHeader.npixel_aspect_ratio(address(), value); return this; }

@@ -13,7 +13,6 @@ import org.lwjgl.*;
 import org.lwjgl.system.*;
 
 import static org.lwjgl.system.MemoryUtil.*;
-import static org.lwjgl.system.MemoryStack.*;
 
 /**
  * <pre>{@code
@@ -36,7 +35,7 @@ public class XrLocalizationMapQueryInfoBaseHeaderML extends Struct<XrLocalizatio
         NEXT;
 
     static {
-        Layout layout = __struct(
+        var layout = __struct(
             __member(4),
             __member(POINTER_SIZE)
         );
@@ -64,18 +63,17 @@ public class XrLocalizationMapQueryInfoBaseHeaderML extends Struct<XrLocalizatio
      * <p>The created instance holds a strong reference to the container object.</p>
      */
     public XrLocalizationMapQueryInfoBaseHeaderML(ByteBuffer container) {
-        super(memAddress(container), __checkContainer(container, SIZEOF));
+        __checkContainer(container, SIZEOF);
+        super(memAddress(container), container);
     }
 
     @Override
     public int sizeof() { return SIZEOF; }
 
     /** @return the value of the {@code type} field. */
-    @NativeType("XrStructureType")
-    public int type() { return ntype(address()); }
+    public @NativeType("XrStructureType") int type() { return ntype(address()); }
     /** @return the value of the {@code next} field. */
-    @NativeType("void const *")
-    public long next() { return nnext(address()); }
+    public @NativeType("void const *") long next() { return nnext(address()); }
 
     /** Sets the specified value to the {@code type} field. */
     public XrLocalizationMapQueryInfoBaseHeaderML type(@NativeType("XrStructureType") int value) { ntype(address(), value); return this; }
@@ -89,7 +87,6 @@ public class XrLocalizationMapQueryInfoBaseHeaderML extends Struct<XrLocalizatio
     ) {
         type(type);
         next(next);
-
         return this;
     }
 
@@ -119,7 +116,7 @@ public class XrLocalizationMapQueryInfoBaseHeaderML extends Struct<XrLocalizatio
 
     /** Returns a new {@code XrLocalizationMapQueryInfoBaseHeaderML} instance allocated with {@link BufferUtils}. */
     public static XrLocalizationMapQueryInfoBaseHeaderML create() {
-        ByteBuffer container = BufferUtils.createByteBuffer(SIZEOF);
+        var container = BufferUtils.createByteBuffer(SIZEOF);
         return new XrLocalizationMapQueryInfoBaseHeaderML(memAddress(container), container);
     }
 
@@ -157,7 +154,7 @@ public class XrLocalizationMapQueryInfoBaseHeaderML extends Struct<XrLocalizatio
      * @param capacity the buffer capacity
      */
     public static XrLocalizationMapQueryInfoBaseHeaderML.Buffer create(int capacity) {
-        ByteBuffer container = __create(capacity, SIZEOF);
+        var container = __create(capacity, SIZEOF);
         return new Buffer(memAddress(container), container, -1, 0, capacity, capacity);
     }
 
@@ -216,9 +213,9 @@ public class XrLocalizationMapQueryInfoBaseHeaderML extends Struct<XrLocalizatio
 
     // -----------------------------------
 
-    /** Unsafe version of {@link #type}. */
+    /** Unsafe version of {@link #type() type}. */
     public static int ntype(long struct) { return memGetInt(struct + XrLocalizationMapQueryInfoBaseHeaderML.TYPE); }
-    /** Unsafe version of {@link #next}. */
+    /** Unsafe version of {@link #next() next}. */
     public static long nnext(long struct) { return memGetAddress(struct + XrLocalizationMapQueryInfoBaseHeaderML.NEXT); }
 
     /** Unsafe version of {@link #type(int) type}. */
@@ -270,11 +267,9 @@ public class XrLocalizationMapQueryInfoBaseHeaderML extends Struct<XrLocalizatio
         }
 
         /** @return the value of the {@code type} field. */
-        @NativeType("XrStructureType")
-        public int type() { return XrLocalizationMapQueryInfoBaseHeaderML.ntype(address()); }
+        public @NativeType("XrStructureType") int type() { return XrLocalizationMapQueryInfoBaseHeaderML.ntype(address()); }
         /** @return the value of the {@code next} field. */
-        @NativeType("void const *")
-        public long next() { return XrLocalizationMapQueryInfoBaseHeaderML.nnext(address()); }
+        public @NativeType("void const *") long next() { return XrLocalizationMapQueryInfoBaseHeaderML.nnext(address()); }
 
         /** Sets the specified value to the {@code type} field. */
         public XrLocalizationMapQueryInfoBaseHeaderML.Buffer type(@NativeType("XrStructureType") int value) { XrLocalizationMapQueryInfoBaseHeaderML.ntype(address(), value); return this; }

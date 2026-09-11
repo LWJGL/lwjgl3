@@ -5,14 +5,22 @@
  */
 package org.lwjgl.opengl;
 
+import java.lang.foreign.*;
+
 import org.lwjgl.system.*;
+import org.lwjgl.system.ffm.*;
 
-import static org.lwjgl.system.Checks.*;
-import static org.lwjgl.system.JNI.*;
-
-import org.lwjgl.system.windows.WinBase;
+import static org.lwjgl.system.ffm.FFM.*;
 
 public class WGLNVDelayBeforeSwap {
+
+    public static final Binding $ = ffmGenerate(Binding.class, GL.LIBRARY_CONFIG);
+
+    @FFMFunctionAddress
+    @FFMPrefix("wgl")
+    public interface Binding {
+        @FFMBooleanInt boolean DelayBeforeSwapNV(MemorySegment __functionAddress, @FFMPointer long hDC, float seconds);
+    }
 
     protected WGLNVDelayBeforeSwap() {
         throw new UnsupportedOperationException();
@@ -21,14 +29,9 @@ public class WGLNVDelayBeforeSwap {
     // --- [ wglDelayBeforeSwapNV ] ---
 
     /** {@code BOOL wglDelayBeforeSwapNV(HDC hDC, GLfloat seconds)} */
-    @NativeType("BOOL")
-    public static boolean wglDelayBeforeSwapNV(@NativeType("HDC") long hDC, @NativeType("GLfloat") float seconds) {
-        long __functionAddress = GL.getCapabilitiesWGL().wglDelayBeforeSwapNV;
-        if (CHECKS) {
-            check(__functionAddress);
-            check(hDC);
-        }
-        return callPI(hDC, seconds, __functionAddress) != 0;
+    public static @NativeType("BOOL") boolean wglDelayBeforeSwapNV(@NativeType("HDC") long hDC, @NativeType("GLfloat") float seconds) {
+        var __functionAddress = GL.getCapabilitiesWGL().wglDelayBeforeSwapNV;
+        return $.DelayBeforeSwapNV(__functionAddress, hDC, seconds);
     }
 
 }

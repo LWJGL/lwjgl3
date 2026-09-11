@@ -13,7 +13,6 @@ import org.lwjgl.*;
 import org.lwjgl.system.*;
 
 import static org.lwjgl.system.MemoryUtil.*;
-import static org.lwjgl.system.MemoryStack.*;
 
 /**
  * <pre><code>
@@ -40,7 +39,7 @@ public class VmaAllocationInfo2 extends Struct<VmaAllocationInfo2> implements Na
     static {
         VmaAllocationInfo.createSafe(NULL);
 
-        Layout layout = __struct(
+        var layout = __struct(
             __member(VmaAllocationInfo.SIZEOF, VmaAllocationInfo.ALIGNOF),
             __member(8),
             __member(4)
@@ -70,7 +69,8 @@ public class VmaAllocationInfo2 extends Struct<VmaAllocationInfo2> implements Na
      * <p>The created instance holds a strong reference to the container object.</p>
      */
     public VmaAllocationInfo2(ByteBuffer container) {
-        super(memAddress(container), __checkContainer(container, SIZEOF));
+        __checkContainer(container, SIZEOF);
+        super(memAddress(container), container);
     }
 
     @Override
@@ -79,11 +79,9 @@ public class VmaAllocationInfo2 extends Struct<VmaAllocationInfo2> implements Na
     /** @return a {@link VmaAllocationInfo} view of the {@code allocationInfo} field. */
     public VmaAllocationInfo allocationInfo() { return nallocationInfo(address()); }
     /** @return the value of the {@code blockSize} field. */
-    @NativeType("VkDeviceSize")
-    public long blockSize() { return nblockSize(address()); }
+    public @NativeType("VkDeviceSize") long blockSize() { return nblockSize(address()); }
     /** @return the value of the {@code dedicatedMemory} field. */
-    @NativeType("VkBool32")
-    public boolean dedicatedMemory() { return ndedicatedMemory(address()) != 0; }
+    public @NativeType("VkBool32") boolean dedicatedMemory() { return ndedicatedMemory(address()) != 0; }
 
     // -----------------------------------
 
@@ -99,7 +97,7 @@ public class VmaAllocationInfo2 extends Struct<VmaAllocationInfo2> implements Na
 
     /** Returns a new {@code VmaAllocationInfo2} instance allocated with {@link BufferUtils}. */
     public static VmaAllocationInfo2 create() {
-        ByteBuffer container = BufferUtils.createByteBuffer(SIZEOF);
+        var container = BufferUtils.createByteBuffer(SIZEOF);
         return new VmaAllocationInfo2(memAddress(container), container);
     }
 
@@ -137,7 +135,7 @@ public class VmaAllocationInfo2 extends Struct<VmaAllocationInfo2> implements Na
      * @param capacity the buffer capacity
      */
     public static VmaAllocationInfo2.Buffer create(int capacity) {
-        ByteBuffer container = __create(capacity, SIZEOF);
+        var container = __create(capacity, SIZEOF);
         return new Buffer(memAddress(container), container, -1, 0, capacity, capacity);
     }
 
@@ -196,11 +194,11 @@ public class VmaAllocationInfo2 extends Struct<VmaAllocationInfo2> implements Na
 
     // -----------------------------------
 
-    /** Unsafe version of {@link #allocationInfo}. */
+    /** Unsafe version of {@link #allocationInfo() allocationInfo}. */
     public static VmaAllocationInfo nallocationInfo(long struct) { return VmaAllocationInfo.create(struct + VmaAllocationInfo2.ALLOCATIONINFO); }
-    /** Unsafe version of {@link #blockSize}. */
+    /** Unsafe version of {@link #blockSize() blockSize}. */
     public static long nblockSize(long struct) { return memGetLong(struct + VmaAllocationInfo2.BLOCKSIZE); }
-    /** Unsafe version of {@link #dedicatedMemory}. */
+    /** Unsafe version of {@link #dedicatedMemory() dedicatedMemory}. */
     public static int ndedicatedMemory(long struct) { return memGetInt(struct + VmaAllocationInfo2.DEDICATEDMEMORY); }
 
     // -----------------------------------
@@ -249,11 +247,9 @@ public class VmaAllocationInfo2 extends Struct<VmaAllocationInfo2> implements Na
         /** @return a {@link VmaAllocationInfo} view of the {@code allocationInfo} field. */
         public VmaAllocationInfo allocationInfo() { return VmaAllocationInfo2.nallocationInfo(address()); }
         /** @return the value of the {@code blockSize} field. */
-        @NativeType("VkDeviceSize")
-        public long blockSize() { return VmaAllocationInfo2.nblockSize(address()); }
+        public @NativeType("VkDeviceSize") long blockSize() { return VmaAllocationInfo2.nblockSize(address()); }
         /** @return the value of the {@code dedicatedMemory} field. */
-        @NativeType("VkBool32")
-        public boolean dedicatedMemory() { return VmaAllocationInfo2.ndedicatedMemory(address()) != 0; }
+        public @NativeType("VkBool32") boolean dedicatedMemory() { return VmaAllocationInfo2.ndedicatedMemory(address()) != 0; }
 
     }
 

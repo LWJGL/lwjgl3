@@ -33,7 +33,7 @@ public class MLCoordinateFrameUID extends Struct<MLCoordinateFrameUID> {
         DATA;
 
     static {
-        Layout layout = __struct(
+        var layout = __struct(
             __array(8, 2)
         );
 
@@ -59,18 +59,17 @@ public class MLCoordinateFrameUID extends Struct<MLCoordinateFrameUID> {
      * <p>The created instance holds a strong reference to the container object.</p>
      */
     public MLCoordinateFrameUID(ByteBuffer container) {
-        super(memAddress(container), __checkContainer(container, SIZEOF));
+        __checkContainer(container, SIZEOF);
+        super(memAddress(container), container);
     }
 
     @Override
     public int sizeof() { return SIZEOF; }
 
     /** @return a {@link LongBuffer} view of the {@code data} field. */
-    @NativeType("uint64_t[2]")
-    public LongBuffer data() { return ndata(address()); }
+    public @NativeType("uint64_t[2]") LongBuffer data() { return ndata(address()); }
     /** @return the value at the specified index of the {@code data} field. */
-    @NativeType("uint64_t")
-    public long data(int index) { return ndata(address(), index); }
+    public @NativeType("uint64_t") long data(int index) { return ndata(address(), index); }
 
     // -----------------------------------
 
@@ -101,12 +100,10 @@ public class MLCoordinateFrameUID extends Struct<MLCoordinateFrameUID> {
 
     // -----------------------------------
 
-    /** Unsafe version of {@link #data}. */
+    /** Unsafe version of {@link #data() data}. */
     public static LongBuffer ndata(long struct) { return memLongBuffer(struct + MLCoordinateFrameUID.DATA, 2); }
     /** Unsafe version of {@link #data(int) data}. */
-    public static long ndata(long struct, int index) {
-        return memGetLong(struct + MLCoordinateFrameUID.DATA + check(index, 2) * 8);
-    }
+    public static long ndata(long struct, int index) { return memGetLong(struct + MLCoordinateFrameUID.DATA + check(index, 2) * 8); }
 
     // -----------------------------------
 
@@ -152,11 +149,9 @@ public class MLCoordinateFrameUID extends Struct<MLCoordinateFrameUID> {
         }
 
         /** @return a {@link LongBuffer} view of the {@code data} field. */
-        @NativeType("uint64_t[2]")
-        public LongBuffer data() { return MLCoordinateFrameUID.ndata(address()); }
+        public @NativeType("uint64_t[2]") LongBuffer data() { return MLCoordinateFrameUID.ndata(address()); }
         /** @return the value at the specified index of the {@code data} field. */
-        @NativeType("uint64_t")
-        public long data(int index) { return MLCoordinateFrameUID.ndata(address(), index); }
+        public @NativeType("uint64_t") long data(int index) { return MLCoordinateFrameUID.ndata(address(), index); }
 
     }
 

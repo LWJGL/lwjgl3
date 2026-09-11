@@ -11,9 +11,11 @@ import java.nio.*;
 
 import org.lwjgl.*;
 import org.lwjgl.system.*;
+import org.lwjgl.system.Struct;
+import org.lwjgl.system.ffm.*;
 
 import static org.lwjgl.system.MemoryUtil.*;
-import static org.lwjgl.system.MemoryStack.*;
+import static org.lwjgl.system.ffm.FFM.*;
 
 /**
  * <pre>{@code
@@ -41,7 +43,7 @@ public class NkRect extends Struct<NkRect> implements NativeResource {
         H;
 
     static {
-        Layout layout = __struct(
+        var layout = __struct(
             __member(4),
             __member(4),
             __member(4),
@@ -56,6 +58,17 @@ public class NkRect extends Struct<NkRect> implements NativeResource {
         W = layout.offsetof(2);
         H = layout.offsetof(3);
     }
+
+    /** Native layout model for by-value calls. */
+    public interface FFM {}
+
+    /** The FFM binder for this struct. */
+    public static final StructBinder<FFM> $ = ffmStruct(FFM.class, Nuklear.LazyInit.BINDER_CONFIG)
+        .m("x", float32)
+        .m("y", float32)
+        .m("w", float32)
+        .m("h", float32)
+        .build();
 
     protected NkRect(long address, @Nullable ByteBuffer container) {
         super(address, container);
@@ -73,7 +86,8 @@ public class NkRect extends Struct<NkRect> implements NativeResource {
      * <p>The created instance holds a strong reference to the container object.</p>
      */
     public NkRect(ByteBuffer container) {
-        super(memAddress(container), __checkContainer(container, SIZEOF));
+        __checkContainer(container, SIZEOF);
+        super(memAddress(container), container);
     }
 
     @Override
@@ -108,7 +122,6 @@ public class NkRect extends Struct<NkRect> implements NativeResource {
         y(y);
         w(w);
         h(h);
-
         return this;
     }
 
@@ -138,7 +151,7 @@ public class NkRect extends Struct<NkRect> implements NativeResource {
 
     /** Returns a new {@code NkRect} instance allocated with {@link BufferUtils}. */
     public static NkRect create() {
-        ByteBuffer container = BufferUtils.createByteBuffer(SIZEOF);
+        var container = BufferUtils.createByteBuffer(SIZEOF);
         return new NkRect(memAddress(container), container);
     }
 
@@ -176,7 +189,7 @@ public class NkRect extends Struct<NkRect> implements NativeResource {
      * @param capacity the buffer capacity
      */
     public static NkRect.Buffer create(int capacity) {
-        ByteBuffer container = __create(capacity, SIZEOF);
+        var container = __create(capacity, SIZEOF);
         return new Buffer(memAddress(container), container, -1, 0, capacity, capacity);
     }
 
@@ -235,13 +248,13 @@ public class NkRect extends Struct<NkRect> implements NativeResource {
 
     // -----------------------------------
 
-    /** Unsafe version of {@link #x}. */
+    /** Unsafe version of {@link #x() x}. */
     public static float nx(long struct) { return memGetFloat(struct + NkRect.X); }
-    /** Unsafe version of {@link #y}. */
+    /** Unsafe version of {@link #y() y}. */
     public static float ny(long struct) { return memGetFloat(struct + NkRect.Y); }
-    /** Unsafe version of {@link #w}. */
+    /** Unsafe version of {@link #w() w}. */
     public static float nw(long struct) { return memGetFloat(struct + NkRect.W); }
-    /** Unsafe version of {@link #h}. */
+    /** Unsafe version of {@link #h() h}. */
     public static float nh(long struct) { return memGetFloat(struct + NkRect.H); }
 
     /** Unsafe version of {@link #x(float) x}. */

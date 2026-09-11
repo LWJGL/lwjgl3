@@ -14,7 +14,6 @@ import org.lwjgl.system.*;
 
 import static org.lwjgl.system.Checks.*;
 import static org.lwjgl.system.MemoryUtil.*;
-import static org.lwjgl.system.MemoryStack.*;
 
 /**
  * <pre>{@code
@@ -42,7 +41,7 @@ public class EXRAttribute extends Struct<EXRAttribute> implements NativeResource
         SIZE;
 
     static {
-        Layout layout = __struct(
+        var layout = __struct(
             __array(1, 256),
             __array(1, 256),
             __member(POINTER_SIZE),
@@ -75,27 +74,23 @@ public class EXRAttribute extends Struct<EXRAttribute> implements NativeResource
      * <p>The created instance holds a strong reference to the container object.</p>
      */
     public EXRAttribute(ByteBuffer container) {
-        super(memAddress(container), __checkContainer(container, SIZEOF));
+        __checkContainer(container, SIZEOF);
+        super(memAddress(container), container);
     }
 
     @Override
     public int sizeof() { return SIZEOF; }
 
     /** @return a {@link ByteBuffer} view of the {@code name} field. */
-    @NativeType("char[256]")
-    public ByteBuffer name() { return nname(address()); }
+    public @NativeType("char[256]") ByteBuffer name() { return nname(address()); }
     /** @return the null-terminated string stored in the {@code name} field. */
-    @NativeType("char[256]")
-    public String nameString() { return nnameString(address()); }
+    public @NativeType("char[256]") String nameString() { return nnameString(address()); }
     /** @return a {@link ByteBuffer} view of the {@code type} field. */
-    @NativeType("char[256]")
-    public ByteBuffer type() { return ntype(address()); }
+    public @NativeType("char[256]") ByteBuffer type() { return ntype(address()); }
     /** @return the null-terminated string stored in the {@code type} field. */
-    @NativeType("char[256]")
-    public String typeString() { return ntypeString(address()); }
+    public @NativeType("char[256]") String typeString() { return ntypeString(address()); }
     /** @return a {@link ByteBuffer} view of the data pointed to by the {@code value} field. */
-    @NativeType("unsigned char *")
-    public @Nullable ByteBuffer value() { return nvalue(address()); }
+    public @Nullable @NativeType("unsigned char *") ByteBuffer value() { return nvalue(address()); }
     /** @return the value of the {@code size} field. */
     public int size() { return nsize(address()); }
 
@@ -115,7 +110,6 @@ public class EXRAttribute extends Struct<EXRAttribute> implements NativeResource
         name(name);
         type(type);
         value(value);
-
         return this;
     }
 
@@ -145,7 +139,7 @@ public class EXRAttribute extends Struct<EXRAttribute> implements NativeResource
 
     /** Returns a new {@code EXRAttribute} instance allocated with {@link BufferUtils}. */
     public static EXRAttribute create() {
-        ByteBuffer container = BufferUtils.createByteBuffer(SIZEOF);
+        var container = BufferUtils.createByteBuffer(SIZEOF);
         return new EXRAttribute(memAddress(container), container);
     }
 
@@ -183,7 +177,7 @@ public class EXRAttribute extends Struct<EXRAttribute> implements NativeResource
      * @param capacity the buffer capacity
      */
     public static EXRAttribute.Buffer create(int capacity) {
-        ByteBuffer container = __create(capacity, SIZEOF);
+        var container = __create(capacity, SIZEOF);
         return new Buffer(memAddress(container), container, -1, 0, capacity, capacity);
     }
 
@@ -242,17 +236,17 @@ public class EXRAttribute extends Struct<EXRAttribute> implements NativeResource
 
     // -----------------------------------
 
-    /** Unsafe version of {@link #name}. */
+    /** Unsafe version of {@link #name() name}. */
     public static ByteBuffer nname(long struct) { return memByteBuffer(struct + EXRAttribute.NAME, 256); }
-    /** Unsafe version of {@link #nameString}. */
+    /** Unsafe version of {@link #nameString() nameString}. */
     public static String nnameString(long struct) { return memASCII(struct + EXRAttribute.NAME); }
-    /** Unsafe version of {@link #type}. */
+    /** Unsafe version of {@link #type() type}. */
     public static ByteBuffer ntype(long struct) { return memByteBuffer(struct + EXRAttribute.TYPE, 256); }
-    /** Unsafe version of {@link #typeString}. */
+    /** Unsafe version of {@link #typeString() typeString}. */
     public static String ntypeString(long struct) { return memASCII(struct + EXRAttribute.TYPE); }
     /** Unsafe version of {@link #value() value}. */
     public static @Nullable ByteBuffer nvalue(long struct) { return memByteBufferSafe(memGetAddress(struct + EXRAttribute.VALUE), nsize(struct)); }
-    /** Unsafe version of {@link #size}. */
+    /** Unsafe version of {@link #size() size}. */
     public static int nsize(long struct) { return memGetInt(struct + EXRAttribute.SIZE); }
 
     /** Unsafe version of {@link #name(ByteBuffer) name}. */
@@ -272,7 +266,10 @@ public class EXRAttribute extends Struct<EXRAttribute> implements NativeResource
         memCopy(memAddress(value), struct + EXRAttribute.TYPE, value.remaining());
     }
     /** Unsafe version of {@link #value(ByteBuffer) value}. */
-    public static void nvalue(long struct, @Nullable ByteBuffer value) { memPutAddress(struct + EXRAttribute.VALUE, memAddressSafe(value)); nsize(struct, value == null ? 0 : value.remaining()); }
+    public static void nvalue(long struct, @Nullable ByteBuffer value) {
+        memPutAddress(struct + EXRAttribute.VALUE, memAddressSafe(value));
+        nsize(struct, value == null ? 0 : value.remaining());
+    }
     /** Sets the specified value to the {@code size} field of the specified {@code struct}. */
     public static void nsize(long struct, int value) { memPutInt(struct + EXRAttribute.SIZE, value); }
 
@@ -331,20 +328,15 @@ public class EXRAttribute extends Struct<EXRAttribute> implements NativeResource
         }
 
         /** @return a {@link ByteBuffer} view of the {@code name} field. */
-        @NativeType("char[256]")
-        public ByteBuffer name() { return EXRAttribute.nname(address()); }
+        public @NativeType("char[256]") ByteBuffer name() { return EXRAttribute.nname(address()); }
         /** @return the null-terminated string stored in the {@code name} field. */
-        @NativeType("char[256]")
-        public String nameString() { return EXRAttribute.nnameString(address()); }
+        public @NativeType("char[256]") String nameString() { return EXRAttribute.nnameString(address()); }
         /** @return a {@link ByteBuffer} view of the {@code type} field. */
-        @NativeType("char[256]")
-        public ByteBuffer type() { return EXRAttribute.ntype(address()); }
+        public @NativeType("char[256]") ByteBuffer type() { return EXRAttribute.ntype(address()); }
         /** @return the null-terminated string stored in the {@code type} field. */
-        @NativeType("char[256]")
-        public String typeString() { return EXRAttribute.ntypeString(address()); }
+        public @NativeType("char[256]") String typeString() { return EXRAttribute.ntypeString(address()); }
         /** @return a {@link ByteBuffer} view of the data pointed to by the {@code value} field. */
-        @NativeType("unsigned char *")
-        public @Nullable ByteBuffer value() { return EXRAttribute.nvalue(address()); }
+        public @Nullable @NativeType("unsigned char *") ByteBuffer value() { return EXRAttribute.nvalue(address()); }
         /** @return the value of the {@code size} field. */
         public int size() { return EXRAttribute.nsize(address()); }
 

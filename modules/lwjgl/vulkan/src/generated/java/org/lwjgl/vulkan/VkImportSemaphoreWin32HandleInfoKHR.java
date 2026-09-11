@@ -14,9 +14,6 @@ import org.lwjgl.system.*;
 
 import static org.lwjgl.system.Checks.*;
 import static org.lwjgl.system.MemoryUtil.*;
-import static org.lwjgl.system.MemoryStack.*;
-
-import org.lwjgl.system.windows.*;
 
 /**
  * <pre>{@code
@@ -49,7 +46,7 @@ public class VkImportSemaphoreWin32HandleInfoKHR extends Struct<VkImportSemaphor
         NAME;
 
     static {
-        Layout layout = __struct(
+        var layout = __struct(
             __member(4),
             __member(POINTER_SIZE),
             __member(8),
@@ -87,36 +84,29 @@ public class VkImportSemaphoreWin32HandleInfoKHR extends Struct<VkImportSemaphor
      * <p>The created instance holds a strong reference to the container object.</p>
      */
     public VkImportSemaphoreWin32HandleInfoKHR(ByteBuffer container) {
-        super(memAddress(container), __checkContainer(container, SIZEOF));
+        __checkContainer(container, SIZEOF);
+        super(memAddress(container), container);
     }
 
     @Override
     public int sizeof() { return SIZEOF; }
 
     /** @return the value of the {@code sType} field. */
-    @NativeType("VkStructureType")
-    public int sType() { return nsType(address()); }
+    public @NativeType("VkStructureType") int sType() { return nsType(address()); }
     /** @return the value of the {@code pNext} field. */
-    @NativeType("void const *")
-    public long pNext() { return npNext(address()); }
+    public @NativeType("void const *") long pNext() { return npNext(address()); }
     /** @return the value of the {@code semaphore} field. */
-    @NativeType("VkSemaphore")
-    public long semaphore() { return nsemaphore(address()); }
+    public @NativeType("VkSemaphore") long semaphore() { return nsemaphore(address()); }
     /** @return the value of the {@code flags} field. */
-    @NativeType("VkSemaphoreImportFlags")
-    public int flags() { return nflags(address()); }
+    public @NativeType("VkSemaphoreImportFlags") int flags() { return nflags(address()); }
     /** @return the value of the {@code handleType} field. */
-    @NativeType("VkExternalSemaphoreHandleTypeFlagBits")
-    public int handleType() { return nhandleType(address()); }
+    public @NativeType("VkExternalSemaphoreHandleTypeFlagBits") int handleType() { return nhandleType(address()); }
     /** @return the value of the {@code handle} field. */
-    @NativeType("HANDLE")
-    public long handle() { return nhandle(address()); }
+    public @NativeType("HANDLE") long handle() { return nhandle(address()); }
     /** @return a {@link ByteBuffer} view of the null-terminated string pointed to by the {@code name} field. */
-    @NativeType("LPCWSTR")
-    public ByteBuffer name() { return nname(address()); }
+    public @Nullable @NativeType("LPCWSTR") ByteBuffer name() { return nname(address()); }
     /** @return the null-terminated string pointed to by the {@code name} field. */
-    @NativeType("LPCWSTR")
-    public String nameString() { return nnameString(address()); }
+    public @Nullable @NativeType("LPCWSTR") String nameString() { return nnameString(address()); }
 
     /** Sets the specified value to the {@code sType} field. */
     public VkImportSemaphoreWin32HandleInfoKHR sType(@NativeType("VkStructureType") int value) { nsType(address(), value); return this; }
@@ -133,7 +123,7 @@ public class VkImportSemaphoreWin32HandleInfoKHR extends Struct<VkImportSemaphor
     /** Sets the specified value to the {@code handle} field. */
     public VkImportSemaphoreWin32HandleInfoKHR handle(@NativeType("HANDLE") long value) { nhandle(address(), value); return this; }
     /** Sets the address of the specified encoded string to the {@code name} field. */
-    public VkImportSemaphoreWin32HandleInfoKHR name(@NativeType("LPCWSTR") ByteBuffer value) { nname(address(), value); return this; }
+    public VkImportSemaphoreWin32HandleInfoKHR name(@Nullable @NativeType("LPCWSTR") ByteBuffer value) { nname(address(), value); return this; }
 
     /** Initializes this struct with the specified values. */
     public VkImportSemaphoreWin32HandleInfoKHR set(
@@ -143,7 +133,7 @@ public class VkImportSemaphoreWin32HandleInfoKHR extends Struct<VkImportSemaphor
         int flags,
         int handleType,
         long handle,
-        ByteBuffer name
+        @Nullable ByteBuffer name
     ) {
         sType(sType);
         pNext(pNext);
@@ -152,7 +142,6 @@ public class VkImportSemaphoreWin32HandleInfoKHR extends Struct<VkImportSemaphor
         handleType(handleType);
         handle(handle);
         name(name);
-
         return this;
     }
 
@@ -182,7 +171,7 @@ public class VkImportSemaphoreWin32HandleInfoKHR extends Struct<VkImportSemaphor
 
     /** Returns a new {@code VkImportSemaphoreWin32HandleInfoKHR} instance allocated with {@link BufferUtils}. */
     public static VkImportSemaphoreWin32HandleInfoKHR create() {
-        ByteBuffer container = BufferUtils.createByteBuffer(SIZEOF);
+        var container = BufferUtils.createByteBuffer(SIZEOF);
         return new VkImportSemaphoreWin32HandleInfoKHR(memAddress(container), container);
     }
 
@@ -220,7 +209,7 @@ public class VkImportSemaphoreWin32HandleInfoKHR extends Struct<VkImportSemaphor
      * @param capacity the buffer capacity
      */
     public static VkImportSemaphoreWin32HandleInfoKHR.Buffer create(int capacity) {
-        ByteBuffer container = __create(capacity, SIZEOF);
+        var container = __create(capacity, SIZEOF);
         return new Buffer(memAddress(container), container, -1, 0, capacity, capacity);
     }
 
@@ -279,22 +268,22 @@ public class VkImportSemaphoreWin32HandleInfoKHR extends Struct<VkImportSemaphor
 
     // -----------------------------------
 
-    /** Unsafe version of {@link #sType}. */
+    /** Unsafe version of {@link #sType() sType}. */
     public static int nsType(long struct) { return memGetInt(struct + VkImportSemaphoreWin32HandleInfoKHR.STYPE); }
-    /** Unsafe version of {@link #pNext}. */
+    /** Unsafe version of {@link #pNext() pNext}. */
     public static long npNext(long struct) { return memGetAddress(struct + VkImportSemaphoreWin32HandleInfoKHR.PNEXT); }
-    /** Unsafe version of {@link #semaphore}. */
+    /** Unsafe version of {@link #semaphore() semaphore}. */
     public static long nsemaphore(long struct) { return memGetLong(struct + VkImportSemaphoreWin32HandleInfoKHR.SEMAPHORE); }
-    /** Unsafe version of {@link #flags}. */
+    /** Unsafe version of {@link #flags() flags}. */
     public static int nflags(long struct) { return memGetInt(struct + VkImportSemaphoreWin32HandleInfoKHR.FLAGS); }
-    /** Unsafe version of {@link #handleType}. */
+    /** Unsafe version of {@link #handleType() handleType}. */
     public static int nhandleType(long struct) { return memGetInt(struct + VkImportSemaphoreWin32HandleInfoKHR.HANDLETYPE); }
-    /** Unsafe version of {@link #handle}. */
+    /** Unsafe version of {@link #handle() handle}. */
     public static long nhandle(long struct) { return memGetAddress(struct + VkImportSemaphoreWin32HandleInfoKHR.HANDLE); }
-    /** Unsafe version of {@link #name}. */
-    public static ByteBuffer nname(long struct) { return memByteBufferNT2(memGetAddress(struct + VkImportSemaphoreWin32HandleInfoKHR.NAME)); }
-    /** Unsafe version of {@link #nameString}. */
-    public static String nnameString(long struct) { return memUTF16(memGetAddress(struct + VkImportSemaphoreWin32HandleInfoKHR.NAME)); }
+    /** Unsafe version of {@link #name() name}. */
+    public static @Nullable ByteBuffer nname(long struct) { return memByteBufferNT2Safe(memGetAddress(struct + VkImportSemaphoreWin32HandleInfoKHR.NAME)); }
+    /** Unsafe version of {@link #nameString() nameString}. */
+    public static @Nullable String nnameString(long struct) { return memUTF16Safe(memGetAddress(struct + VkImportSemaphoreWin32HandleInfoKHR.NAME)); }
 
     /** Unsafe version of {@link #sType(int) sType}. */
     public static void nsType(long struct, int value) { memPutInt(struct + VkImportSemaphoreWin32HandleInfoKHR.STYPE, value); }
@@ -307,21 +296,13 @@ public class VkImportSemaphoreWin32HandleInfoKHR extends Struct<VkImportSemaphor
     /** Unsafe version of {@link #handleType(int) handleType}. */
     public static void nhandleType(long struct, int value) { memPutInt(struct + VkImportSemaphoreWin32HandleInfoKHR.HANDLETYPE, value); }
     /** Unsafe version of {@link #handle(long) handle}. */
-    public static void nhandle(long struct, long value) { memPutAddress(struct + VkImportSemaphoreWin32HandleInfoKHR.HANDLE, check(value)); }
+    public static void nhandle(long struct, long value) { memPutAddress(struct + VkImportSemaphoreWin32HandleInfoKHR.HANDLE, value); }
     /** Unsafe version of {@link #name(ByteBuffer) name}. */
-    public static void nname(long struct, ByteBuffer value) {
-        if (CHECKS) { checkNT2(value); }
-        memPutAddress(struct + VkImportSemaphoreWin32HandleInfoKHR.NAME, memAddress(value));
-    }
-
-    /**
-     * Validates pointer members that should not be {@code NULL}.
-     *
-     * @param struct the struct to validate
-     */
-    public static void validate(long struct) {
-        check(memGetAddress(struct + VkImportSemaphoreWin32HandleInfoKHR.HANDLE));
-        check(memGetAddress(struct + VkImportSemaphoreWin32HandleInfoKHR.NAME));
+    public static void nname(long struct, @Nullable ByteBuffer value) {
+        if (CHECKS) {
+            checkNT2Safe(value);
+        }
+        memPutAddress(struct + VkImportSemaphoreWin32HandleInfoKHR.NAME, memAddressSafe(value));
     }
 
     // -----------------------------------
@@ -368,29 +349,21 @@ public class VkImportSemaphoreWin32HandleInfoKHR extends Struct<VkImportSemaphor
         }
 
         /** @return the value of the {@code sType} field. */
-        @NativeType("VkStructureType")
-        public int sType() { return VkImportSemaphoreWin32HandleInfoKHR.nsType(address()); }
+        public @NativeType("VkStructureType") int sType() { return VkImportSemaphoreWin32HandleInfoKHR.nsType(address()); }
         /** @return the value of the {@code pNext} field. */
-        @NativeType("void const *")
-        public long pNext() { return VkImportSemaphoreWin32HandleInfoKHR.npNext(address()); }
+        public @NativeType("void const *") long pNext() { return VkImportSemaphoreWin32HandleInfoKHR.npNext(address()); }
         /** @return the value of the {@code semaphore} field. */
-        @NativeType("VkSemaphore")
-        public long semaphore() { return VkImportSemaphoreWin32HandleInfoKHR.nsemaphore(address()); }
+        public @NativeType("VkSemaphore") long semaphore() { return VkImportSemaphoreWin32HandleInfoKHR.nsemaphore(address()); }
         /** @return the value of the {@code flags} field. */
-        @NativeType("VkSemaphoreImportFlags")
-        public int flags() { return VkImportSemaphoreWin32HandleInfoKHR.nflags(address()); }
+        public @NativeType("VkSemaphoreImportFlags") int flags() { return VkImportSemaphoreWin32HandleInfoKHR.nflags(address()); }
         /** @return the value of the {@code handleType} field. */
-        @NativeType("VkExternalSemaphoreHandleTypeFlagBits")
-        public int handleType() { return VkImportSemaphoreWin32HandleInfoKHR.nhandleType(address()); }
+        public @NativeType("VkExternalSemaphoreHandleTypeFlagBits") int handleType() { return VkImportSemaphoreWin32HandleInfoKHR.nhandleType(address()); }
         /** @return the value of the {@code handle} field. */
-        @NativeType("HANDLE")
-        public long handle() { return VkImportSemaphoreWin32HandleInfoKHR.nhandle(address()); }
+        public @NativeType("HANDLE") long handle() { return VkImportSemaphoreWin32HandleInfoKHR.nhandle(address()); }
         /** @return a {@link ByteBuffer} view of the null-terminated string pointed to by the {@code name} field. */
-        @NativeType("LPCWSTR")
-        public ByteBuffer name() { return VkImportSemaphoreWin32HandleInfoKHR.nname(address()); }
+        public @Nullable @NativeType("LPCWSTR") ByteBuffer name() { return VkImportSemaphoreWin32HandleInfoKHR.nname(address()); }
         /** @return the null-terminated string pointed to by the {@code name} field. */
-        @NativeType("LPCWSTR")
-        public String nameString() { return VkImportSemaphoreWin32HandleInfoKHR.nnameString(address()); }
+        public @Nullable @NativeType("LPCWSTR") String nameString() { return VkImportSemaphoreWin32HandleInfoKHR.nnameString(address()); }
 
         /** Sets the specified value to the {@code sType} field. */
         public VkImportSemaphoreWin32HandleInfoKHR.Buffer sType(@NativeType("VkStructureType") int value) { VkImportSemaphoreWin32HandleInfoKHR.nsType(address(), value); return this; }
@@ -407,7 +380,7 @@ public class VkImportSemaphoreWin32HandleInfoKHR extends Struct<VkImportSemaphor
         /** Sets the specified value to the {@code handle} field. */
         public VkImportSemaphoreWin32HandleInfoKHR.Buffer handle(@NativeType("HANDLE") long value) { VkImportSemaphoreWin32HandleInfoKHR.nhandle(address(), value); return this; }
         /** Sets the address of the specified encoded string to the {@code name} field. */
-        public VkImportSemaphoreWin32HandleInfoKHR.Buffer name(@NativeType("LPCWSTR") ByteBuffer value) { VkImportSemaphoreWin32HandleInfoKHR.nname(address(), value); return this; }
+        public VkImportSemaphoreWin32HandleInfoKHR.Buffer name(@Nullable @NativeType("LPCWSTR") ByteBuffer value) { VkImportSemaphoreWin32HandleInfoKHR.nname(address(), value); return this; }
 
     }
 

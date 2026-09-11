@@ -7,17 +7,33 @@ package org.lwjgl.openxr;
 
 import org.jspecify.annotations.*;
 
+import java.lang.foreign.*;
 import java.nio.*;
 
 import org.lwjgl.*;
-
 import org.lwjgl.system.*;
+import org.lwjgl.system.ffm.*;
 
 import static org.lwjgl.system.Checks.*;
-import static org.lwjgl.system.JNI.*;
 import static org.lwjgl.system.MemoryUtil.*;
+import static org.lwjgl.system.ffm.FFM.*;
 
 public class ANDROIDDeviceAnchorPersistence {
+
+    public static final Binding $ = ffmGenerate(Binding.class, XR.LIBRARY_CONFIG);
+
+    @FFMFunctionAddress
+    @FFMPrefix("xr")
+    public interface Binding {
+        int EnumerateSupportedPersistenceAnchorTypesANDROID(MemorySegment __functionAddress, @FFMPointer long instance, long systemId, @FFMUnsigned int trackableTypeCapacityInput, @FFMPointer long trackableTypeCountOutput, @FFMNullable @FFMPointer long trackableTypes);
+        int CreateDeviceAnchorPersistenceANDROID(MemorySegment __functionAddress, @FFMPointer long session, @FFMPointer long createInfo, @FFMPointer long outHandle);
+        int DestroyDeviceAnchorPersistenceANDROID(MemorySegment __functionAddress, @FFMPointer long handle);
+        int PersistAnchorANDROID(MemorySegment __functionAddress, @FFMPointer long handle, @FFMPointer long persistedInfo, @FFMPointer long anchorIdOutput);
+        int GetAnchorPersistStateANDROID(MemorySegment __functionAddress, @FFMPointer long handle, @FFMPointer long anchorId, @FFMPointer long persistState);
+        int CreatePersistedAnchorSpaceANDROID(MemorySegment __functionAddress, @FFMPointer long handle, @FFMPointer long createInfo, @FFMPointer long anchorOutput);
+        int EnumeratePersistedAnchorsANDROID(MemorySegment __functionAddress, @FFMPointer long handle, @FFMUnsigned int anchorIdCapacityInput, @FFMPointer long anchorIdCountOutput, @FFMNullable @FFMPointer long anchorIds);
+        int UnpersistAnchorANDROID(MemorySegment __functionAddress, @FFMPointer long handle, @FFMPointer long anchorId);
+    }
 
     public static final int XR_ANDROID_device_anchor_persistence_SPEC_VERSION = 1;
 
@@ -50,16 +66,12 @@ public class ANDROIDDeviceAnchorPersistence {
 
     /** {@code XrResult xrEnumerateSupportedPersistenceAnchorTypesANDROID(XrInstance instance, XrSystemId systemId, uint32_t trackableTypeCapacityInput, uint32_t * trackableTypeCountOutput, XrTrackableTypeANDROID * trackableTypes)} */
     public static int nxrEnumerateSupportedPersistenceAnchorTypesANDROID(XrInstance instance, long systemId, int trackableTypeCapacityInput, long trackableTypeCountOutput, long trackableTypes) {
-        long __functionAddress = instance.getCapabilities().xrEnumerateSupportedPersistenceAnchorTypesANDROID;
-        if (CHECKS) {
-            check(__functionAddress);
-        }
-        return callPJPPI(instance.address(), systemId, trackableTypeCapacityInput, trackableTypeCountOutput, trackableTypes, __functionAddress);
+        var __functionAddress = instance.capabilities().xrEnumerateSupportedPersistenceAnchorTypesANDROID;
+        return $.EnumerateSupportedPersistenceAnchorTypesANDROID(__functionAddress, instance.address(), systemId, trackableTypeCapacityInput, trackableTypeCountOutput, trackableTypes);
     }
 
     /** {@code XrResult xrEnumerateSupportedPersistenceAnchorTypesANDROID(XrInstance instance, XrSystemId systemId, uint32_t trackableTypeCapacityInput, uint32_t * trackableTypeCountOutput, XrTrackableTypeANDROID * trackableTypes)} */
-    @NativeType("XrResult")
-    public static int xrEnumerateSupportedPersistenceAnchorTypesANDROID(XrInstance instance, @NativeType("XrSystemId") long systemId, @NativeType("uint32_t *") IntBuffer trackableTypeCountOutput, @NativeType("XrTrackableTypeANDROID *") @Nullable IntBuffer trackableTypes) {
+    public static @NativeType("XrResult") int xrEnumerateSupportedPersistenceAnchorTypesANDROID(XrInstance instance, @NativeType("XrSystemId") long systemId, @NativeType("uint32_t *") IntBuffer trackableTypeCountOutput, @Nullable @NativeType("XrTrackableTypeANDROID *") IntBuffer trackableTypes) {
         if (CHECKS) {
             check(trackableTypeCountOutput, 1);
         }
@@ -70,16 +82,12 @@ public class ANDROIDDeviceAnchorPersistence {
 
     /** {@code XrResult xrCreateDeviceAnchorPersistenceANDROID(XrSession session, XrDeviceAnchorPersistenceCreateInfoANDROID const * createInfo, XrDeviceAnchorPersistenceANDROID * outHandle)} */
     public static int nxrCreateDeviceAnchorPersistenceANDROID(XrSession session, long createInfo, long outHandle) {
-        long __functionAddress = session.getCapabilities().xrCreateDeviceAnchorPersistenceANDROID;
-        if (CHECKS) {
-            check(__functionAddress);
-        }
-        return callPPPI(session.address(), createInfo, outHandle, __functionAddress);
+        var __functionAddress = session.capabilities().xrCreateDeviceAnchorPersistenceANDROID;
+        return $.CreateDeviceAnchorPersistenceANDROID(__functionAddress, session.address(), createInfo, outHandle);
     }
 
     /** {@code XrResult xrCreateDeviceAnchorPersistenceANDROID(XrSession session, XrDeviceAnchorPersistenceCreateInfoANDROID const * createInfo, XrDeviceAnchorPersistenceANDROID * outHandle)} */
-    @NativeType("XrResult")
-    public static int xrCreateDeviceAnchorPersistenceANDROID(XrSession session, @NativeType("XrDeviceAnchorPersistenceCreateInfoANDROID const *") XrDeviceAnchorPersistenceCreateInfoANDROID createInfo, @NativeType("XrDeviceAnchorPersistenceANDROID *") PointerBuffer outHandle) {
+    public static @NativeType("XrResult") int xrCreateDeviceAnchorPersistenceANDROID(XrSession session, @NativeType("XrDeviceAnchorPersistenceCreateInfoANDROID const *") XrDeviceAnchorPersistenceCreateInfoANDROID createInfo, @NativeType("XrDeviceAnchorPersistenceANDROID *") PointerBuffer outHandle) {
         if (CHECKS) {
             check(outHandle, 1);
         }
@@ -89,30 +97,24 @@ public class ANDROIDDeviceAnchorPersistence {
     // --- [ xrDestroyDeviceAnchorPersistenceANDROID ] ---
 
     /** {@code XrResult xrDestroyDeviceAnchorPersistenceANDROID(XrDeviceAnchorPersistenceANDROID handle)} */
-    @NativeType("XrResult")
-    public static int xrDestroyDeviceAnchorPersistenceANDROID(XrDeviceAnchorPersistenceANDROID handle) {
-        long __functionAddress = handle.getCapabilities().xrDestroyDeviceAnchorPersistenceANDROID;
-        if (CHECKS) {
-            check(__functionAddress);
-        }
-        return callPI(handle.address(), __functionAddress);
+    public static @NativeType("XrResult") int xrDestroyDeviceAnchorPersistenceANDROID(XrDeviceAnchorPersistenceANDROID handle) {
+        var __functionAddress = handle.capabilities().xrDestroyDeviceAnchorPersistenceANDROID;
+        return $.DestroyDeviceAnchorPersistenceANDROID(__functionAddress, handle.address());
     }
 
     // --- [ xrPersistAnchorANDROID ] ---
 
     /** {@code XrResult xrPersistAnchorANDROID(XrDeviceAnchorPersistenceANDROID handle, XrPersistedAnchorSpaceInfoANDROID const * persistedInfo, XrUuidEXT * anchorIdOutput)} */
     public static int nxrPersistAnchorANDROID(XrDeviceAnchorPersistenceANDROID handle, long persistedInfo, long anchorIdOutput) {
-        long __functionAddress = handle.getCapabilities().xrPersistAnchorANDROID;
+        var __functionAddress = handle.capabilities().xrPersistAnchorANDROID;
         if (CHECKS) {
-            check(__functionAddress);
             XrPersistedAnchorSpaceInfoANDROID.validate(persistedInfo);
         }
-        return callPPPI(handle.address(), persistedInfo, anchorIdOutput, __functionAddress);
+        return $.PersistAnchorANDROID(__functionAddress, handle.address(), persistedInfo, anchorIdOutput);
     }
 
     /** {@code XrResult xrPersistAnchorANDROID(XrDeviceAnchorPersistenceANDROID handle, XrPersistedAnchorSpaceInfoANDROID const * persistedInfo, XrUuidEXT * anchorIdOutput)} */
-    @NativeType("XrResult")
-    public static int xrPersistAnchorANDROID(XrDeviceAnchorPersistenceANDROID handle, @NativeType("XrPersistedAnchorSpaceInfoANDROID const *") XrPersistedAnchorSpaceInfoANDROID persistedInfo, @NativeType("XrUuidEXT *") XrUuidEXT anchorIdOutput) {
+    public static @NativeType("XrResult") int xrPersistAnchorANDROID(XrDeviceAnchorPersistenceANDROID handle, @NativeType("XrPersistedAnchorSpaceInfoANDROID const *") XrPersistedAnchorSpaceInfoANDROID persistedInfo, @NativeType("XrUuidEXT *") XrUuidEXT anchorIdOutput) {
         return nxrPersistAnchorANDROID(handle, persistedInfo.address(), anchorIdOutput.address());
     }
 
@@ -120,16 +122,12 @@ public class ANDROIDDeviceAnchorPersistence {
 
     /** {@code XrResult xrGetAnchorPersistStateANDROID(XrDeviceAnchorPersistenceANDROID handle, XrUuidEXT const * anchorId, XrAnchorPersistStateANDROID * persistState)} */
     public static int nxrGetAnchorPersistStateANDROID(XrDeviceAnchorPersistenceANDROID handle, long anchorId, long persistState) {
-        long __functionAddress = handle.getCapabilities().xrGetAnchorPersistStateANDROID;
-        if (CHECKS) {
-            check(__functionAddress);
-        }
-        return callPPPI(handle.address(), anchorId, persistState, __functionAddress);
+        var __functionAddress = handle.capabilities().xrGetAnchorPersistStateANDROID;
+        return $.GetAnchorPersistStateANDROID(__functionAddress, handle.address(), anchorId, persistState);
     }
 
     /** {@code XrResult xrGetAnchorPersistStateANDROID(XrDeviceAnchorPersistenceANDROID handle, XrUuidEXT const * anchorId, XrAnchorPersistStateANDROID * persistState)} */
-    @NativeType("XrResult")
-    public static int xrGetAnchorPersistStateANDROID(XrDeviceAnchorPersistenceANDROID handle, @NativeType("XrUuidEXT const *") XrUuidEXT anchorId, @NativeType("XrAnchorPersistStateANDROID *") IntBuffer persistState) {
+    public static @NativeType("XrResult") int xrGetAnchorPersistStateANDROID(XrDeviceAnchorPersistenceANDROID handle, @NativeType("XrUuidEXT const *") XrUuidEXT anchorId, @NativeType("XrAnchorPersistStateANDROID *") IntBuffer persistState) {
         if (CHECKS) {
             check(persistState, 1);
         }
@@ -140,16 +138,12 @@ public class ANDROIDDeviceAnchorPersistence {
 
     /** {@code XrResult xrCreatePersistedAnchorSpaceANDROID(XrDeviceAnchorPersistenceANDROID handle, XrPersistedAnchorSpaceCreateInfoANDROID const * createInfo, XrSpace * anchorOutput)} */
     public static int nxrCreatePersistedAnchorSpaceANDROID(XrDeviceAnchorPersistenceANDROID handle, long createInfo, long anchorOutput) {
-        long __functionAddress = handle.getCapabilities().xrCreatePersistedAnchorSpaceANDROID;
-        if (CHECKS) {
-            check(__functionAddress);
-        }
-        return callPPPI(handle.address(), createInfo, anchorOutput, __functionAddress);
+        var __functionAddress = handle.capabilities().xrCreatePersistedAnchorSpaceANDROID;
+        return $.CreatePersistedAnchorSpaceANDROID(__functionAddress, handle.address(), createInfo, anchorOutput);
     }
 
     /** {@code XrResult xrCreatePersistedAnchorSpaceANDROID(XrDeviceAnchorPersistenceANDROID handle, XrPersistedAnchorSpaceCreateInfoANDROID const * createInfo, XrSpace * anchorOutput)} */
-    @NativeType("XrResult")
-    public static int xrCreatePersistedAnchorSpaceANDROID(XrDeviceAnchorPersistenceANDROID handle, @NativeType("XrPersistedAnchorSpaceCreateInfoANDROID const *") XrPersistedAnchorSpaceCreateInfoANDROID createInfo, @NativeType("XrSpace *") PointerBuffer anchorOutput) {
+    public static @NativeType("XrResult") int xrCreatePersistedAnchorSpaceANDROID(XrDeviceAnchorPersistenceANDROID handle, @NativeType("XrPersistedAnchorSpaceCreateInfoANDROID const *") XrPersistedAnchorSpaceCreateInfoANDROID createInfo, @NativeType("XrSpace *") PointerBuffer anchorOutput) {
         if (CHECKS) {
             check(anchorOutput, 1);
         }
@@ -160,16 +154,12 @@ public class ANDROIDDeviceAnchorPersistence {
 
     /** {@code XrResult xrEnumeratePersistedAnchorsANDROID(XrDeviceAnchorPersistenceANDROID handle, uint32_t anchorIdCapacityInput, uint32_t * anchorIdCountOutput, XrUuidEXT * anchorIds)} */
     public static int nxrEnumeratePersistedAnchorsANDROID(XrDeviceAnchorPersistenceANDROID handle, int anchorIdCapacityInput, long anchorIdCountOutput, long anchorIds) {
-        long __functionAddress = handle.getCapabilities().xrEnumeratePersistedAnchorsANDROID;
-        if (CHECKS) {
-            check(__functionAddress);
-        }
-        return callPPPI(handle.address(), anchorIdCapacityInput, anchorIdCountOutput, anchorIds, __functionAddress);
+        var __functionAddress = handle.capabilities().xrEnumeratePersistedAnchorsANDROID;
+        return $.EnumeratePersistedAnchorsANDROID(__functionAddress, handle.address(), anchorIdCapacityInput, anchorIdCountOutput, anchorIds);
     }
 
     /** {@code XrResult xrEnumeratePersistedAnchorsANDROID(XrDeviceAnchorPersistenceANDROID handle, uint32_t anchorIdCapacityInput, uint32_t * anchorIdCountOutput, XrUuidEXT * anchorIds)} */
-    @NativeType("XrResult")
-    public static int xrEnumeratePersistedAnchorsANDROID(XrDeviceAnchorPersistenceANDROID handle, @NativeType("uint32_t *") IntBuffer anchorIdCountOutput, @NativeType("XrUuidEXT *") XrUuidEXT.@Nullable Buffer anchorIds) {
+    public static @NativeType("XrResult") int xrEnumeratePersistedAnchorsANDROID(XrDeviceAnchorPersistenceANDROID handle, @NativeType("uint32_t *") IntBuffer anchorIdCountOutput, @NativeType("XrUuidEXT *") XrUuidEXT.@Nullable Buffer anchorIds) {
         if (CHECKS) {
             check(anchorIdCountOutput, 1);
         }
@@ -180,16 +170,12 @@ public class ANDROIDDeviceAnchorPersistence {
 
     /** {@code XrResult xrUnpersistAnchorANDROID(XrDeviceAnchorPersistenceANDROID handle, XrUuidEXT const * anchorId)} */
     public static int nxrUnpersistAnchorANDROID(XrDeviceAnchorPersistenceANDROID handle, long anchorId) {
-        long __functionAddress = handle.getCapabilities().xrUnpersistAnchorANDROID;
-        if (CHECKS) {
-            check(__functionAddress);
-        }
-        return callPPI(handle.address(), anchorId, __functionAddress);
+        var __functionAddress = handle.capabilities().xrUnpersistAnchorANDROID;
+        return $.UnpersistAnchorANDROID(__functionAddress, handle.address(), anchorId);
     }
 
     /** {@code XrResult xrUnpersistAnchorANDROID(XrDeviceAnchorPersistenceANDROID handle, XrUuidEXT const * anchorId)} */
-    @NativeType("XrResult")
-    public static int xrUnpersistAnchorANDROID(XrDeviceAnchorPersistenceANDROID handle, @NativeType("XrUuidEXT const *") XrUuidEXT anchorId) {
+    public static @NativeType("XrResult") int xrUnpersistAnchorANDROID(XrDeviceAnchorPersistenceANDROID handle, @NativeType("XrUuidEXT const *") XrUuidEXT anchorId) {
         return nxrUnpersistAnchorANDROID(handle, anchorId.address());
     }
 

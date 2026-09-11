@@ -13,7 +13,6 @@ import org.lwjgl.*;
 import org.lwjgl.system.*;
 
 import static org.lwjgl.system.MemoryUtil.*;
-import static org.lwjgl.system.MemoryStack.*;
 
 /**
  * <pre><code>
@@ -57,7 +56,7 @@ public class NkStyleChart extends Struct<NkStyleChart> implements NativeResource
         NkColor.createSafe(NULL);
         NkVec2.createSafe(NULL);
 
-        Layout layout = __struct(
+        var layout = __struct(
             __member(NkStyleItem.SIZEOF, NkStyleItem.ALIGNOF),
             __member(NkColor.SIZEOF, NkColor.ALIGNOF),
             __member(NkColor.SIZEOF, NkColor.ALIGNOF),
@@ -101,38 +100,33 @@ public class NkStyleChart extends Struct<NkStyleChart> implements NativeResource
      * <p>The created instance holds a strong reference to the container object.</p>
      */
     public NkStyleChart(ByteBuffer container) {
-        super(memAddress(container), __checkContainer(container, SIZEOF));
+        __checkContainer(container, SIZEOF);
+        super(memAddress(container), container);
     }
 
     @Override
     public int sizeof() { return SIZEOF; }
 
     /** @return a {@link NkStyleItem} view of the {@code background} field. */
-    @NativeType("struct nk_style_item")
-    public NkStyleItem background() { return nbackground(address()); }
+    public @NativeType("struct nk_style_item") NkStyleItem background() { return nbackground(address()); }
     /** @return a {@link NkColor} view of the {@code border_color} field. */
-    @NativeType("struct nk_color")
-    public NkColor border_color() { return nborder_color(address()); }
+    public @NativeType("struct nk_color") NkColor border_color() { return nborder_color(address()); }
     /** @return a {@link NkColor} view of the {@code selected_color} field. */
-    @NativeType("struct nk_color")
-    public NkColor selected_color() { return nselected_color(address()); }
+    public @NativeType("struct nk_color") NkColor selected_color() { return nselected_color(address()); }
     /** @return a {@link NkColor} view of the {@code color} field. */
-    @NativeType("struct nk_color")
-    public NkColor color() { return ncolor(address()); }
+    public @NativeType("struct nk_color") NkColor color() { return ncolor(address()); }
     /** @return the value of the {@code border} field. */
     public float border() { return nborder(address()); }
     /** @return the value of the {@code rounding} field. */
     public float rounding() { return nrounding(address()); }
     /** @return a {@link NkVec2} view of the {@code padding} field. */
-    @NativeType("struct nk_vec2")
-    public NkVec2 padding() { return npadding(address()); }
+    public @NativeType("struct nk_vec2") NkVec2 padding() { return npadding(address()); }
     /** @return the value of the {@code color_factor} field. */
     public float color_factor() { return ncolor_factor(address()); }
     /** @return the value of the {@code disabled_factor} field. */
     public float disabled_factor() { return ndisabled_factor(address()); }
     /** @return the value of the {@code show_markers} field. */
-    @NativeType("nk_bool")
-    public boolean show_markers() { return nshow_markers(address()); }
+    public @NativeType("nk_bool") boolean show_markers() { return nshow_markers(address()); }
 
     /** Copies the specified {@link NkStyleItem} to the {@code background} field. */
     public NkStyleChart background(@NativeType("struct nk_style_item") NkStyleItem value) { nbackground(address(), value); return this; }
@@ -188,7 +182,6 @@ public class NkStyleChart extends Struct<NkStyleChart> implements NativeResource
         color_factor(color_factor);
         disabled_factor(disabled_factor);
         show_markers(show_markers);
-
         return this;
     }
 
@@ -218,7 +211,7 @@ public class NkStyleChart extends Struct<NkStyleChart> implements NativeResource
 
     /** Returns a new {@code NkStyleChart} instance allocated with {@link BufferUtils}. */
     public static NkStyleChart create() {
-        ByteBuffer container = BufferUtils.createByteBuffer(SIZEOF);
+        var container = BufferUtils.createByteBuffer(SIZEOF);
         return new NkStyleChart(memAddress(container), container);
     }
 
@@ -256,7 +249,7 @@ public class NkStyleChart extends Struct<NkStyleChart> implements NativeResource
      * @param capacity the buffer capacity
      */
     public static NkStyleChart.Buffer create(int capacity) {
-        ByteBuffer container = __create(capacity, SIZEOF);
+        var container = __create(capacity, SIZEOF);
         return new Buffer(memAddress(container), container, -1, 0, capacity, capacity);
     }
 
@@ -315,25 +308,25 @@ public class NkStyleChart extends Struct<NkStyleChart> implements NativeResource
 
     // -----------------------------------
 
-    /** Unsafe version of {@link #background}. */
+    /** Unsafe version of {@link #background() background}. */
     public static NkStyleItem nbackground(long struct) { return NkStyleItem.create(struct + NkStyleChart.BACKGROUND); }
-    /** Unsafe version of {@link #border_color}. */
+    /** Unsafe version of {@link #border_color() border_color}. */
     public static NkColor nborder_color(long struct) { return NkColor.create(struct + NkStyleChart.BORDER_COLOR); }
-    /** Unsafe version of {@link #selected_color}. */
+    /** Unsafe version of {@link #selected_color() selected_color}. */
     public static NkColor nselected_color(long struct) { return NkColor.create(struct + NkStyleChart.SELECTED_COLOR); }
-    /** Unsafe version of {@link #color}. */
+    /** Unsafe version of {@link #color() color}. */
     public static NkColor ncolor(long struct) { return NkColor.create(struct + NkStyleChart.COLOR); }
-    /** Unsafe version of {@link #border}. */
+    /** Unsafe version of {@link #border() border}. */
     public static float nborder(long struct) { return memGetFloat(struct + NkStyleChart.BORDER); }
-    /** Unsafe version of {@link #rounding}. */
+    /** Unsafe version of {@link #rounding() rounding}. */
     public static float nrounding(long struct) { return memGetFloat(struct + NkStyleChart.ROUNDING); }
-    /** Unsafe version of {@link #padding}. */
+    /** Unsafe version of {@link #padding() padding}. */
     public static NkVec2 npadding(long struct) { return NkVec2.create(struct + NkStyleChart.PADDING); }
-    /** Unsafe version of {@link #color_factor}. */
+    /** Unsafe version of {@link #color_factor() color_factor}. */
     public static float ncolor_factor(long struct) { return memGetFloat(struct + NkStyleChart.COLOR_FACTOR); }
-    /** Unsafe version of {@link #disabled_factor}. */
+    /** Unsafe version of {@link #disabled_factor() disabled_factor}. */
     public static float ndisabled_factor(long struct) { return memGetFloat(struct + NkStyleChart.DISABLED_FACTOR); }
-    /** Unsafe version of {@link #show_markers}. */
+    /** Unsafe version of {@link #show_markers() show_markers}. */
     public static boolean nshow_markers(long struct) { return memGetByte(struct + NkStyleChart.SHOW_MARKERS) != 0; }
 
     /** Unsafe version of {@link #background(NkStyleItem) background}. */
@@ -401,31 +394,25 @@ public class NkStyleChart extends Struct<NkStyleChart> implements NativeResource
         }
 
         /** @return a {@link NkStyleItem} view of the {@code background} field. */
-        @NativeType("struct nk_style_item")
-        public NkStyleItem background() { return NkStyleChart.nbackground(address()); }
+        public @NativeType("struct nk_style_item") NkStyleItem background() { return NkStyleChart.nbackground(address()); }
         /** @return a {@link NkColor} view of the {@code border_color} field. */
-        @NativeType("struct nk_color")
-        public NkColor border_color() { return NkStyleChart.nborder_color(address()); }
+        public @NativeType("struct nk_color") NkColor border_color() { return NkStyleChart.nborder_color(address()); }
         /** @return a {@link NkColor} view of the {@code selected_color} field. */
-        @NativeType("struct nk_color")
-        public NkColor selected_color() { return NkStyleChart.nselected_color(address()); }
+        public @NativeType("struct nk_color") NkColor selected_color() { return NkStyleChart.nselected_color(address()); }
         /** @return a {@link NkColor} view of the {@code color} field. */
-        @NativeType("struct nk_color")
-        public NkColor color() { return NkStyleChart.ncolor(address()); }
+        public @NativeType("struct nk_color") NkColor color() { return NkStyleChart.ncolor(address()); }
         /** @return the value of the {@code border} field. */
         public float border() { return NkStyleChart.nborder(address()); }
         /** @return the value of the {@code rounding} field. */
         public float rounding() { return NkStyleChart.nrounding(address()); }
         /** @return a {@link NkVec2} view of the {@code padding} field. */
-        @NativeType("struct nk_vec2")
-        public NkVec2 padding() { return NkStyleChart.npadding(address()); }
+        public @NativeType("struct nk_vec2") NkVec2 padding() { return NkStyleChart.npadding(address()); }
         /** @return the value of the {@code color_factor} field. */
         public float color_factor() { return NkStyleChart.ncolor_factor(address()); }
         /** @return the value of the {@code disabled_factor} field. */
         public float disabled_factor() { return NkStyleChart.ndisabled_factor(address()); }
         /** @return the value of the {@code show_markers} field. */
-        @NativeType("nk_bool")
-        public boolean show_markers() { return NkStyleChart.nshow_markers(address()); }
+        public @NativeType("nk_bool") boolean show_markers() { return NkStyleChart.nshow_markers(address()); }
 
         /** Copies the specified {@link NkStyleItem} to the {@code background} field. */
         public NkStyleChart.Buffer background(@NativeType("struct nk_style_item") NkStyleItem value) { NkStyleChart.nbackground(address(), value); return this; }

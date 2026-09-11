@@ -13,7 +13,6 @@ import org.lwjgl.*;
 import org.lwjgl.system.*;
 
 import static org.lwjgl.system.MemoryUtil.*;
-import static org.lwjgl.system.MemoryStack.*;
 
 /**
  * <pre>{@code
@@ -38,7 +37,7 @@ public class XrCompositionLayerSettingsFB extends Struct<XrCompositionLayerSetti
         LAYERFLAGS;
 
     static {
-        Layout layout = __struct(
+        var layout = __struct(
             __member(4),
             __member(POINTER_SIZE),
             __member(8)
@@ -68,21 +67,19 @@ public class XrCompositionLayerSettingsFB extends Struct<XrCompositionLayerSetti
      * <p>The created instance holds a strong reference to the container object.</p>
      */
     public XrCompositionLayerSettingsFB(ByteBuffer container) {
-        super(memAddress(container), __checkContainer(container, SIZEOF));
+        __checkContainer(container, SIZEOF);
+        super(memAddress(container), container);
     }
 
     @Override
     public int sizeof() { return SIZEOF; }
 
     /** @return the value of the {@code type} field. */
-    @NativeType("XrStructureType")
-    public int type() { return ntype(address()); }
+    public @NativeType("XrStructureType") int type() { return ntype(address()); }
     /** @return the value of the {@code next} field. */
-    @NativeType("void const *")
-    public long next() { return nnext(address()); }
+    public @NativeType("void const *") long next() { return nnext(address()); }
     /** @return the value of the {@code layerFlags} field. */
-    @NativeType("XrCompositionLayerSettingsFlagsFB")
-    public long layerFlags() { return nlayerFlags(address()); }
+    public @NativeType("XrCompositionLayerSettingsFlagsFB") long layerFlags() { return nlayerFlags(address()); }
 
     /** Sets the specified value to the {@code type} field. */
     public XrCompositionLayerSettingsFB type(@NativeType("XrStructureType") int value) { ntype(address(), value); return this; }
@@ -102,7 +99,6 @@ public class XrCompositionLayerSettingsFB extends Struct<XrCompositionLayerSetti
         type(type);
         next(next);
         layerFlags(layerFlags);
-
         return this;
     }
 
@@ -132,7 +128,7 @@ public class XrCompositionLayerSettingsFB extends Struct<XrCompositionLayerSetti
 
     /** Returns a new {@code XrCompositionLayerSettingsFB} instance allocated with {@link BufferUtils}. */
     public static XrCompositionLayerSettingsFB create() {
-        ByteBuffer container = BufferUtils.createByteBuffer(SIZEOF);
+        var container = BufferUtils.createByteBuffer(SIZEOF);
         return new XrCompositionLayerSettingsFB(memAddress(container), container);
     }
 
@@ -170,7 +166,7 @@ public class XrCompositionLayerSettingsFB extends Struct<XrCompositionLayerSetti
      * @param capacity the buffer capacity
      */
     public static XrCompositionLayerSettingsFB.Buffer create(int capacity) {
-        ByteBuffer container = __create(capacity, SIZEOF);
+        var container = __create(capacity, SIZEOF);
         return new Buffer(memAddress(container), container, -1, 0, capacity, capacity);
     }
 
@@ -229,11 +225,11 @@ public class XrCompositionLayerSettingsFB extends Struct<XrCompositionLayerSetti
 
     // -----------------------------------
 
-    /** Unsafe version of {@link #type}. */
+    /** Unsafe version of {@link #type() type}. */
     public static int ntype(long struct) { return memGetInt(struct + XrCompositionLayerSettingsFB.TYPE); }
-    /** Unsafe version of {@link #next}. */
+    /** Unsafe version of {@link #next() next}. */
     public static long nnext(long struct) { return memGetAddress(struct + XrCompositionLayerSettingsFB.NEXT); }
-    /** Unsafe version of {@link #layerFlags}. */
+    /** Unsafe version of {@link #layerFlags() layerFlags}. */
     public static long nlayerFlags(long struct) { return memGetLong(struct + XrCompositionLayerSettingsFB.LAYERFLAGS); }
 
     /** Unsafe version of {@link #type(int) type}. */
@@ -287,14 +283,11 @@ public class XrCompositionLayerSettingsFB extends Struct<XrCompositionLayerSetti
         }
 
         /** @return the value of the {@code type} field. */
-        @NativeType("XrStructureType")
-        public int type() { return XrCompositionLayerSettingsFB.ntype(address()); }
+        public @NativeType("XrStructureType") int type() { return XrCompositionLayerSettingsFB.ntype(address()); }
         /** @return the value of the {@code next} field. */
-        @NativeType("void const *")
-        public long next() { return XrCompositionLayerSettingsFB.nnext(address()); }
+        public @NativeType("void const *") long next() { return XrCompositionLayerSettingsFB.nnext(address()); }
         /** @return the value of the {@code layerFlags} field. */
-        @NativeType("XrCompositionLayerSettingsFlagsFB")
-        public long layerFlags() { return XrCompositionLayerSettingsFB.nlayerFlags(address()); }
+        public @NativeType("XrCompositionLayerSettingsFlagsFB") long layerFlags() { return XrCompositionLayerSettingsFB.nlayerFlags(address()); }
 
         /** Sets the specified value to the {@code type} field. */
         public XrCompositionLayerSettingsFB.Buffer type(@NativeType("XrStructureType") int value) { XrCompositionLayerSettingsFB.ntype(address(), value); return this; }

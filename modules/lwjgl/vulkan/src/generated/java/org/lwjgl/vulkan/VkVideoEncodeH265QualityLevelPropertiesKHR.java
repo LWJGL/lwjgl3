@@ -13,7 +13,6 @@ import org.lwjgl.*;
 import org.lwjgl.system.*;
 
 import static org.lwjgl.system.MemoryUtil.*;
-import static org.lwjgl.system.MemoryStack.*;
 
 /**
  * <pre><code>
@@ -54,7 +53,7 @@ public class VkVideoEncodeH265QualityLevelPropertiesKHR extends Struct<VkVideoEn
     static {
         VkVideoEncodeH265QpKHR.createSafe(NULL);
 
-        Layout layout = __struct(
+        var layout = __struct(
             __member(4),
             __member(POINTER_SIZE),
             __member(4),
@@ -98,41 +97,33 @@ public class VkVideoEncodeH265QualityLevelPropertiesKHR extends Struct<VkVideoEn
      * <p>The created instance holds a strong reference to the container object.</p>
      */
     public VkVideoEncodeH265QualityLevelPropertiesKHR(ByteBuffer container) {
-        super(memAddress(container), __checkContainer(container, SIZEOF));
+        __checkContainer(container, SIZEOF);
+        super(memAddress(container), container);
     }
 
     @Override
     public int sizeof() { return SIZEOF; }
 
     /** @return the value of the {@code sType} field. */
-    @NativeType("VkStructureType")
-    public int sType() { return nsType(address()); }
+    public @NativeType("VkStructureType") int sType() { return nsType(address()); }
     /** @return the value of the {@code pNext} field. */
-    @NativeType("void *")
-    public long pNext() { return npNext(address()); }
+    public @NativeType("void *") long pNext() { return npNext(address()); }
     /** @return the value of the {@code preferredRateControlFlags} field. */
-    @NativeType("VkVideoEncodeH265RateControlFlagsKHR")
-    public int preferredRateControlFlags() { return npreferredRateControlFlags(address()); }
+    public @NativeType("VkVideoEncodeH265RateControlFlagsKHR") int preferredRateControlFlags() { return npreferredRateControlFlags(address()); }
     /** @return the value of the {@code preferredGopFrameCount} field. */
-    @NativeType("uint32_t")
-    public int preferredGopFrameCount() { return npreferredGopFrameCount(address()); }
+    public @NativeType("uint32_t") int preferredGopFrameCount() { return npreferredGopFrameCount(address()); }
     /** @return the value of the {@code preferredIdrPeriod} field. */
-    @NativeType("uint32_t")
-    public int preferredIdrPeriod() { return npreferredIdrPeriod(address()); }
+    public @NativeType("uint32_t") int preferredIdrPeriod() { return npreferredIdrPeriod(address()); }
     /** @return the value of the {@code preferredConsecutiveBFrameCount} field. */
-    @NativeType("uint32_t")
-    public int preferredConsecutiveBFrameCount() { return npreferredConsecutiveBFrameCount(address()); }
+    public @NativeType("uint32_t") int preferredConsecutiveBFrameCount() { return npreferredConsecutiveBFrameCount(address()); }
     /** @return the value of the {@code preferredSubLayerCount} field. */
-    @NativeType("uint32_t")
-    public int preferredSubLayerCount() { return npreferredSubLayerCount(address()); }
+    public @NativeType("uint32_t") int preferredSubLayerCount() { return npreferredSubLayerCount(address()); }
     /** @return a {@link VkVideoEncodeH265QpKHR} view of the {@code preferredConstantQp} field. */
     public VkVideoEncodeH265QpKHR preferredConstantQp() { return npreferredConstantQp(address()); }
     /** @return the value of the {@code preferredMaxL0ReferenceCount} field. */
-    @NativeType("uint32_t")
-    public int preferredMaxL0ReferenceCount() { return npreferredMaxL0ReferenceCount(address()); }
+    public @NativeType("uint32_t") int preferredMaxL0ReferenceCount() { return npreferredMaxL0ReferenceCount(address()); }
     /** @return the value of the {@code preferredMaxL1ReferenceCount} field. */
-    @NativeType("uint32_t")
-    public int preferredMaxL1ReferenceCount() { return npreferredMaxL1ReferenceCount(address()); }
+    public @NativeType("uint32_t") int preferredMaxL1ReferenceCount() { return npreferredMaxL1ReferenceCount(address()); }
 
     /** Sets the specified value to the {@code sType} field. */
     public VkVideoEncodeH265QualityLevelPropertiesKHR sType(@NativeType("VkStructureType") int value) { nsType(address(), value); return this; }
@@ -148,7 +139,6 @@ public class VkVideoEncodeH265QualityLevelPropertiesKHR extends Struct<VkVideoEn
     ) {
         sType(sType);
         pNext(pNext);
-
         return this;
     }
 
@@ -178,7 +168,7 @@ public class VkVideoEncodeH265QualityLevelPropertiesKHR extends Struct<VkVideoEn
 
     /** Returns a new {@code VkVideoEncodeH265QualityLevelPropertiesKHR} instance allocated with {@link BufferUtils}. */
     public static VkVideoEncodeH265QualityLevelPropertiesKHR create() {
-        ByteBuffer container = BufferUtils.createByteBuffer(SIZEOF);
+        var container = BufferUtils.createByteBuffer(SIZEOF);
         return new VkVideoEncodeH265QualityLevelPropertiesKHR(memAddress(container), container);
     }
 
@@ -216,7 +206,7 @@ public class VkVideoEncodeH265QualityLevelPropertiesKHR extends Struct<VkVideoEn
      * @param capacity the buffer capacity
      */
     public static VkVideoEncodeH265QualityLevelPropertiesKHR.Buffer create(int capacity) {
-        ByteBuffer container = __create(capacity, SIZEOF);
+        var container = __create(capacity, SIZEOF);
         return new Buffer(memAddress(container), container, -1, 0, capacity, capacity);
     }
 
@@ -275,25 +265,25 @@ public class VkVideoEncodeH265QualityLevelPropertiesKHR extends Struct<VkVideoEn
 
     // -----------------------------------
 
-    /** Unsafe version of {@link #sType}. */
+    /** Unsafe version of {@link #sType() sType}. */
     public static int nsType(long struct) { return memGetInt(struct + VkVideoEncodeH265QualityLevelPropertiesKHR.STYPE); }
-    /** Unsafe version of {@link #pNext}. */
+    /** Unsafe version of {@link #pNext() pNext}. */
     public static long npNext(long struct) { return memGetAddress(struct + VkVideoEncodeH265QualityLevelPropertiesKHR.PNEXT); }
-    /** Unsafe version of {@link #preferredRateControlFlags}. */
+    /** Unsafe version of {@link #preferredRateControlFlags() preferredRateControlFlags}. */
     public static int npreferredRateControlFlags(long struct) { return memGetInt(struct + VkVideoEncodeH265QualityLevelPropertiesKHR.PREFERREDRATECONTROLFLAGS); }
-    /** Unsafe version of {@link #preferredGopFrameCount}. */
+    /** Unsafe version of {@link #preferredGopFrameCount() preferredGopFrameCount}. */
     public static int npreferredGopFrameCount(long struct) { return memGetInt(struct + VkVideoEncodeH265QualityLevelPropertiesKHR.PREFERREDGOPFRAMECOUNT); }
-    /** Unsafe version of {@link #preferredIdrPeriod}. */
+    /** Unsafe version of {@link #preferredIdrPeriod() preferredIdrPeriod}. */
     public static int npreferredIdrPeriod(long struct) { return memGetInt(struct + VkVideoEncodeH265QualityLevelPropertiesKHR.PREFERREDIDRPERIOD); }
-    /** Unsafe version of {@link #preferredConsecutiveBFrameCount}. */
+    /** Unsafe version of {@link #preferredConsecutiveBFrameCount() preferredConsecutiveBFrameCount}. */
     public static int npreferredConsecutiveBFrameCount(long struct) { return memGetInt(struct + VkVideoEncodeH265QualityLevelPropertiesKHR.PREFERREDCONSECUTIVEBFRAMECOUNT); }
-    /** Unsafe version of {@link #preferredSubLayerCount}. */
+    /** Unsafe version of {@link #preferredSubLayerCount() preferredSubLayerCount}. */
     public static int npreferredSubLayerCount(long struct) { return memGetInt(struct + VkVideoEncodeH265QualityLevelPropertiesKHR.PREFERREDSUBLAYERCOUNT); }
-    /** Unsafe version of {@link #preferredConstantQp}. */
+    /** Unsafe version of {@link #preferredConstantQp() preferredConstantQp}. */
     public static VkVideoEncodeH265QpKHR npreferredConstantQp(long struct) { return VkVideoEncodeH265QpKHR.create(struct + VkVideoEncodeH265QualityLevelPropertiesKHR.PREFERREDCONSTANTQP); }
-    /** Unsafe version of {@link #preferredMaxL0ReferenceCount}. */
+    /** Unsafe version of {@link #preferredMaxL0ReferenceCount() preferredMaxL0ReferenceCount}. */
     public static int npreferredMaxL0ReferenceCount(long struct) { return memGetInt(struct + VkVideoEncodeH265QualityLevelPropertiesKHR.PREFERREDMAXL0REFERENCECOUNT); }
-    /** Unsafe version of {@link #preferredMaxL1ReferenceCount}. */
+    /** Unsafe version of {@link #preferredMaxL1ReferenceCount() preferredMaxL1ReferenceCount}. */
     public static int npreferredMaxL1ReferenceCount(long struct) { return memGetInt(struct + VkVideoEncodeH265QualityLevelPropertiesKHR.PREFERREDMAXL1REFERENCECOUNT); }
 
     /** Unsafe version of {@link #sType(int) sType}. */
@@ -345,34 +335,25 @@ public class VkVideoEncodeH265QualityLevelPropertiesKHR extends Struct<VkVideoEn
         }
 
         /** @return the value of the {@code sType} field. */
-        @NativeType("VkStructureType")
-        public int sType() { return VkVideoEncodeH265QualityLevelPropertiesKHR.nsType(address()); }
+        public @NativeType("VkStructureType") int sType() { return VkVideoEncodeH265QualityLevelPropertiesKHR.nsType(address()); }
         /** @return the value of the {@code pNext} field. */
-        @NativeType("void *")
-        public long pNext() { return VkVideoEncodeH265QualityLevelPropertiesKHR.npNext(address()); }
+        public @NativeType("void *") long pNext() { return VkVideoEncodeH265QualityLevelPropertiesKHR.npNext(address()); }
         /** @return the value of the {@code preferredRateControlFlags} field. */
-        @NativeType("VkVideoEncodeH265RateControlFlagsKHR")
-        public int preferredRateControlFlags() { return VkVideoEncodeH265QualityLevelPropertiesKHR.npreferredRateControlFlags(address()); }
+        public @NativeType("VkVideoEncodeH265RateControlFlagsKHR") int preferredRateControlFlags() { return VkVideoEncodeH265QualityLevelPropertiesKHR.npreferredRateControlFlags(address()); }
         /** @return the value of the {@code preferredGopFrameCount} field. */
-        @NativeType("uint32_t")
-        public int preferredGopFrameCount() { return VkVideoEncodeH265QualityLevelPropertiesKHR.npreferredGopFrameCount(address()); }
+        public @NativeType("uint32_t") int preferredGopFrameCount() { return VkVideoEncodeH265QualityLevelPropertiesKHR.npreferredGopFrameCount(address()); }
         /** @return the value of the {@code preferredIdrPeriod} field. */
-        @NativeType("uint32_t")
-        public int preferredIdrPeriod() { return VkVideoEncodeH265QualityLevelPropertiesKHR.npreferredIdrPeriod(address()); }
+        public @NativeType("uint32_t") int preferredIdrPeriod() { return VkVideoEncodeH265QualityLevelPropertiesKHR.npreferredIdrPeriod(address()); }
         /** @return the value of the {@code preferredConsecutiveBFrameCount} field. */
-        @NativeType("uint32_t")
-        public int preferredConsecutiveBFrameCount() { return VkVideoEncodeH265QualityLevelPropertiesKHR.npreferredConsecutiveBFrameCount(address()); }
+        public @NativeType("uint32_t") int preferredConsecutiveBFrameCount() { return VkVideoEncodeH265QualityLevelPropertiesKHR.npreferredConsecutiveBFrameCount(address()); }
         /** @return the value of the {@code preferredSubLayerCount} field. */
-        @NativeType("uint32_t")
-        public int preferredSubLayerCount() { return VkVideoEncodeH265QualityLevelPropertiesKHR.npreferredSubLayerCount(address()); }
+        public @NativeType("uint32_t") int preferredSubLayerCount() { return VkVideoEncodeH265QualityLevelPropertiesKHR.npreferredSubLayerCount(address()); }
         /** @return a {@link VkVideoEncodeH265QpKHR} view of the {@code preferredConstantQp} field. */
         public VkVideoEncodeH265QpKHR preferredConstantQp() { return VkVideoEncodeH265QualityLevelPropertiesKHR.npreferredConstantQp(address()); }
         /** @return the value of the {@code preferredMaxL0ReferenceCount} field. */
-        @NativeType("uint32_t")
-        public int preferredMaxL0ReferenceCount() { return VkVideoEncodeH265QualityLevelPropertiesKHR.npreferredMaxL0ReferenceCount(address()); }
+        public @NativeType("uint32_t") int preferredMaxL0ReferenceCount() { return VkVideoEncodeH265QualityLevelPropertiesKHR.npreferredMaxL0ReferenceCount(address()); }
         /** @return the value of the {@code preferredMaxL1ReferenceCount} field. */
-        @NativeType("uint32_t")
-        public int preferredMaxL1ReferenceCount() { return VkVideoEncodeH265QualityLevelPropertiesKHR.npreferredMaxL1ReferenceCount(address()); }
+        public @NativeType("uint32_t") int preferredMaxL1ReferenceCount() { return VkVideoEncodeH265QualityLevelPropertiesKHR.npreferredMaxL1ReferenceCount(address()); }
 
         /** Sets the specified value to the {@code sType} field. */
         public VkVideoEncodeH265QualityLevelPropertiesKHR.Buffer sType(@NativeType("VkStructureType") int value) { VkVideoEncodeH265QualityLevelPropertiesKHR.nsType(address(), value); return this; }

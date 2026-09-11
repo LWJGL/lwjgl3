@@ -13,7 +13,6 @@ import org.lwjgl.*;
 import org.lwjgl.system.*;
 
 import static org.lwjgl.system.MemoryUtil.*;
-import static org.lwjgl.system.MemoryStack.*;
 
 /**
  * <pre>{@code
@@ -40,7 +39,7 @@ public class VkSwapchainPresentFenceInfoKHR extends Struct<VkSwapchainPresentFen
         PFENCES;
 
     static {
-        Layout layout = __struct(
+        var layout = __struct(
             __member(4),
             __member(POINTER_SIZE),
             __member(4),
@@ -72,24 +71,21 @@ public class VkSwapchainPresentFenceInfoKHR extends Struct<VkSwapchainPresentFen
      * <p>The created instance holds a strong reference to the container object.</p>
      */
     public VkSwapchainPresentFenceInfoKHR(ByteBuffer container) {
-        super(memAddress(container), __checkContainer(container, SIZEOF));
+        __checkContainer(container, SIZEOF);
+        super(memAddress(container), container);
     }
 
     @Override
     public int sizeof() { return SIZEOF; }
 
     /** @return the value of the {@code sType} field. */
-    @NativeType("VkStructureType")
-    public int sType() { return nsType(address()); }
+    public @NativeType("VkStructureType") int sType() { return nsType(address()); }
     /** @return the value of the {@code pNext} field. */
-    @NativeType("void const *")
-    public long pNext() { return npNext(address()); }
+    public @NativeType("void const *") long pNext() { return npNext(address()); }
     /** @return the value of the {@code swapchainCount} field. */
-    @NativeType("uint32_t")
-    public int swapchainCount() { return nswapchainCount(address()); }
+    public @NativeType("uint32_t") int swapchainCount() { return nswapchainCount(address()); }
     /** @return a {@link LongBuffer} view of the data pointed to by the {@code pFences} field. */
-    @NativeType("VkFence const *")
-    public @Nullable LongBuffer pFences() { return npFences(address()); }
+    public @Nullable @NativeType("VkFence const *") LongBuffer pFences() { return npFences(address()); }
 
     /** Sets the specified value to the {@code sType} field. */
     public VkSwapchainPresentFenceInfoKHR sType(@NativeType("VkStructureType") int value) { nsType(address(), value); return this; }
@@ -113,7 +109,6 @@ public class VkSwapchainPresentFenceInfoKHR extends Struct<VkSwapchainPresentFen
         pNext(pNext);
         swapchainCount(swapchainCount);
         pFences(pFences);
-
         return this;
     }
 
@@ -143,7 +138,7 @@ public class VkSwapchainPresentFenceInfoKHR extends Struct<VkSwapchainPresentFen
 
     /** Returns a new {@code VkSwapchainPresentFenceInfoKHR} instance allocated with {@link BufferUtils}. */
     public static VkSwapchainPresentFenceInfoKHR create() {
-        ByteBuffer container = BufferUtils.createByteBuffer(SIZEOF);
+        var container = BufferUtils.createByteBuffer(SIZEOF);
         return new VkSwapchainPresentFenceInfoKHR(memAddress(container), container);
     }
 
@@ -181,7 +176,7 @@ public class VkSwapchainPresentFenceInfoKHR extends Struct<VkSwapchainPresentFen
      * @param capacity the buffer capacity
      */
     public static VkSwapchainPresentFenceInfoKHR.Buffer create(int capacity) {
-        ByteBuffer container = __create(capacity, SIZEOF);
+        var container = __create(capacity, SIZEOF);
         return new Buffer(memAddress(container), container, -1, 0, capacity, capacity);
     }
 
@@ -240,11 +235,11 @@ public class VkSwapchainPresentFenceInfoKHR extends Struct<VkSwapchainPresentFen
 
     // -----------------------------------
 
-    /** Unsafe version of {@link #sType}. */
+    /** Unsafe version of {@link #sType() sType}. */
     public static int nsType(long struct) { return memGetInt(struct + VkSwapchainPresentFenceInfoKHR.STYPE); }
-    /** Unsafe version of {@link #pNext}. */
+    /** Unsafe version of {@link #pNext() pNext}. */
     public static long npNext(long struct) { return memGetAddress(struct + VkSwapchainPresentFenceInfoKHR.PNEXT); }
-    /** Unsafe version of {@link #swapchainCount}. */
+    /** Unsafe version of {@link #swapchainCount() swapchainCount}. */
     public static int nswapchainCount(long struct) { return memGetInt(struct + VkSwapchainPresentFenceInfoKHR.SWAPCHAINCOUNT); }
     /** Unsafe version of {@link #pFences() pFences}. */
     public static @Nullable LongBuffer npFences(long struct) { return memLongBufferSafe(memGetAddress(struct + VkSwapchainPresentFenceInfoKHR.PFENCES), nswapchainCount(struct)); }
@@ -256,7 +251,12 @@ public class VkSwapchainPresentFenceInfoKHR extends Struct<VkSwapchainPresentFen
     /** Sets the specified value to the {@code swapchainCount} field of the specified {@code struct}. */
     public static void nswapchainCount(long struct, int value) { memPutInt(struct + VkSwapchainPresentFenceInfoKHR.SWAPCHAINCOUNT, value); }
     /** Unsafe version of {@link #pFences(LongBuffer) pFences}. */
-    public static void npFences(long struct, @Nullable LongBuffer value) { memPutAddress(struct + VkSwapchainPresentFenceInfoKHR.PFENCES, memAddressSafe(value)); if (value != null) { nswapchainCount(struct, value.remaining()); } }
+    public static void npFences(long struct, @Nullable LongBuffer value) {
+        memPutAddress(struct + VkSwapchainPresentFenceInfoKHR.PFENCES, memAddressSafe(value));
+        if (value != null) {
+            nswapchainCount(struct, value.remaining());
+        }
+    }
 
     // -----------------------------------
 
@@ -302,17 +302,13 @@ public class VkSwapchainPresentFenceInfoKHR extends Struct<VkSwapchainPresentFen
         }
 
         /** @return the value of the {@code sType} field. */
-        @NativeType("VkStructureType")
-        public int sType() { return VkSwapchainPresentFenceInfoKHR.nsType(address()); }
+        public @NativeType("VkStructureType") int sType() { return VkSwapchainPresentFenceInfoKHR.nsType(address()); }
         /** @return the value of the {@code pNext} field. */
-        @NativeType("void const *")
-        public long pNext() { return VkSwapchainPresentFenceInfoKHR.npNext(address()); }
+        public @NativeType("void const *") long pNext() { return VkSwapchainPresentFenceInfoKHR.npNext(address()); }
         /** @return the value of the {@code swapchainCount} field. */
-        @NativeType("uint32_t")
-        public int swapchainCount() { return VkSwapchainPresentFenceInfoKHR.nswapchainCount(address()); }
+        public @NativeType("uint32_t") int swapchainCount() { return VkSwapchainPresentFenceInfoKHR.nswapchainCount(address()); }
         /** @return a {@link LongBuffer} view of the data pointed to by the {@code pFences} field. */
-        @NativeType("VkFence const *")
-        public @Nullable LongBuffer pFences() { return VkSwapchainPresentFenceInfoKHR.npFences(address()); }
+        public @Nullable @NativeType("VkFence const *") LongBuffer pFences() { return VkSwapchainPresentFenceInfoKHR.npFences(address()); }
 
         /** Sets the specified value to the {@code sType} field. */
         public VkSwapchainPresentFenceInfoKHR.Buffer sType(@NativeType("VkStructureType") int value) { VkSwapchainPresentFenceInfoKHR.nsType(address(), value); return this; }

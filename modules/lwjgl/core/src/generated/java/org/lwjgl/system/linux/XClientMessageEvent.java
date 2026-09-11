@@ -14,7 +14,6 @@ import org.lwjgl.system.*;
 
 import static org.lwjgl.system.Checks.*;
 import static org.lwjgl.system.MemoryUtil.*;
-import static org.lwjgl.system.MemoryStack.*;
 
 /**
  * <pre>{@code
@@ -26,7 +25,7 @@ import static org.lwjgl.system.MemoryStack.*;
  *     Window window;
  *     Atom message_type;
  *     int format;
- *     struct {
+ *     union {
  *         char b[20];
  *         short s[10];
  *         long l[5];
@@ -56,7 +55,7 @@ public class XClientMessageEvent extends Struct<XClientMessageEvent> implements 
             DATA_L;
 
     static {
-        Layout layout = __struct(
+        var layout = __struct(
             __member(4),
             __member(CLONG_SIZE),
             __member(4),
@@ -64,7 +63,7 @@ public class XClientMessageEvent extends Struct<XClientMessageEvent> implements 
             __member(CLONG_SIZE),
             __member(CLONG_SIZE),
             __member(4),
-            __struct(
+            __union(
                 __array(1, 20),
                 __array(2, 10),
                 __array(CLONG_SIZE, 5)
@@ -103,7 +102,8 @@ public class XClientMessageEvent extends Struct<XClientMessageEvent> implements 
      * <p>The created instance holds a strong reference to the container object.</p>
      */
     public XClientMessageEvent(ByteBuffer container) {
-        super(memAddress(container), __checkContainer(container, SIZEOF));
+        __checkContainer(container, SIZEOF);
+        super(memAddress(container), container);
     }
 
     @Override
@@ -112,36 +112,27 @@ public class XClientMessageEvent extends Struct<XClientMessageEvent> implements 
     /** @return the value of the {@code type} field. */
     public int type() { return ntype(address()); }
     /** @return the value of the {@code serial} field. */
-    @NativeType("unsigned long")
-    public long serial() { return nserial(address()); }
+    public @NativeType("unsigned long") long serial() { return nserial(address()); }
     /** @return the value of the {@code send_event} field. */
-    @NativeType("Bool")
-    public boolean send_event() { return nsend_event(address()) != 0; }
+    public @NativeType("Bool") boolean send_event() { return nsend_event(address()) != 0; }
     /** @return the value of the {@code display} field. */
-    @NativeType("Display *")
-    public long display() { return ndisplay(address()); }
+    public @NativeType("Display *") long display() { return ndisplay(address()); }
     /** @return the value of the {@code window} field. */
-    @NativeType("Window")
-    public long window() { return nwindow(address()); }
+    public @NativeType("Window") long window() { return nwindow(address()); }
     /** @return the value of the {@code message_type} field. */
-    @NativeType("Atom")
-    public long message_type() { return nmessage_type(address()); }
+    public @NativeType("Atom") long message_type() { return nmessage_type(address()); }
     /** @return the value of the {@code format} field. */
     public int format() { return nformat(address()); }
     /** @return a {@link ByteBuffer} view of the {@code data.b} field. */
-    @NativeType("char[20]")
-    public ByteBuffer data_b() { return ndata_b(address()); }
+    public @NativeType("char[20]") ByteBuffer data_b() { return ndata_b(address()); }
     /** @return the value at the specified index of the {@code data.b} field. */
-    @NativeType("char")
-    public byte data_b(int index) { return ndata_b(address(), index); }
+    public @NativeType("char") byte data_b(int index) { return ndata_b(address(), index); }
     /** @return a {@link ShortBuffer} view of the {@code data.s} field. */
-    @NativeType("short[10]")
-    public ShortBuffer data_s() { return ndata_s(address()); }
+    public @NativeType("short[10]") ShortBuffer data_s() { return ndata_s(address()); }
     /** @return the value at the specified index of the {@code data.s} field. */
     public short data_s(int index) { return ndata_s(address(), index); }
     /** @return a {@link CLongBuffer} view of the {@code data.l} field. */
-    @NativeType("long[5]")
-    public CLongBuffer data_l() { return ndata_l(address()); }
+    public @NativeType("long[5]") CLongBuffer data_l() { return ndata_l(address()); }
     /** @return the value at the specified index of the {@code data.l} field. */
     public long data_l(int index) { return ndata_l(address(), index); }
 
@@ -172,33 +163,6 @@ public class XClientMessageEvent extends Struct<XClientMessageEvent> implements 
     /** Sets the specified value at the specified index of the {@code l} field. */
     public XClientMessageEvent data_l(int index, long value) { ndata_l(address(), index, value); return this; }
 
-    /** Initializes this struct with the specified values. */
-    public XClientMessageEvent set(
-        int type,
-        long serial,
-        boolean send_event,
-        long display,
-        long window,
-        long message_type,
-        int format,
-        ByteBuffer data_b,
-        ShortBuffer data_s,
-        CLongBuffer data_l
-    ) {
-        type(type);
-        serial(serial);
-        send_event(send_event);
-        display(display);
-        window(window);
-        message_type(message_type);
-        format(format);
-        data_b(data_b);
-        data_s(data_s);
-        data_l(data_l);
-
-        return this;
-    }
-
     /**
      * Copies the specified struct data to this struct.
      *
@@ -225,7 +189,7 @@ public class XClientMessageEvent extends Struct<XClientMessageEvent> implements 
 
     /** Returns a new {@code XClientMessageEvent} instance allocated with {@link BufferUtils}. */
     public static XClientMessageEvent create() {
-        ByteBuffer container = BufferUtils.createByteBuffer(SIZEOF);
+        var container = BufferUtils.createByteBuffer(SIZEOF);
         return new XClientMessageEvent(memAddress(container), container);
     }
 
@@ -263,7 +227,7 @@ public class XClientMessageEvent extends Struct<XClientMessageEvent> implements 
      * @param capacity the buffer capacity
      */
     public static XClientMessageEvent.Buffer create(int capacity) {
-        ByteBuffer container = __create(capacity, SIZEOF);
+        var container = __create(capacity, SIZEOF);
         return new Buffer(memAddress(container), container, -1, 0, capacity, capacity);
     }
 
@@ -322,38 +286,32 @@ public class XClientMessageEvent extends Struct<XClientMessageEvent> implements 
 
     // -----------------------------------
 
-    /** Unsafe version of {@link #type}. */
+    /** Unsafe version of {@link #type() type}. */
     public static int ntype(long struct) { return memGetInt(struct + XClientMessageEvent.TYPE); }
-    /** Unsafe version of {@link #serial}. */
-    public static long nserial(long struct) { return memGetCLong(struct + XClientMessageEvent.SERIAL); }
-    /** Unsafe version of {@link #send_event}. */
+    /** Unsafe version of {@link #serial() serial}. */
+    public static long nserial(long struct) { return memGetCULong(struct + XClientMessageEvent.SERIAL); }
+    /** Unsafe version of {@link #send_event() send_event}. */
     public static int nsend_event(long struct) { return memGetInt(struct + XClientMessageEvent.SEND_EVENT); }
-    /** Unsafe version of {@link #display}. */
+    /** Unsafe version of {@link #display() display}. */
     public static long ndisplay(long struct) { return memGetAddress(struct + XClientMessageEvent.DISPLAY); }
-    /** Unsafe version of {@link #window}. */
-    public static long nwindow(long struct) { return memGetCLong(struct + XClientMessageEvent.WINDOW); }
-    /** Unsafe version of {@link #message_type}. */
-    public static long nmessage_type(long struct) { return memGetCLong(struct + XClientMessageEvent.MESSAGE_TYPE); }
-    /** Unsafe version of {@link #format}. */
+    /** Unsafe version of {@link #window() window}. */
+    public static long nwindow(long struct) { return memGetCULong(struct + XClientMessageEvent.WINDOW); }
+    /** Unsafe version of {@link #message_type() message_type}. */
+    public static long nmessage_type(long struct) { return memGetCULong(struct + XClientMessageEvent.MESSAGE_TYPE); }
+    /** Unsafe version of {@link #format() format}. */
     public static int nformat(long struct) { return memGetInt(struct + XClientMessageEvent.FORMAT); }
-    /** Unsafe version of {@link #data_b}. */
+    /** Unsafe version of {@link #data_b() data_b}. */
     public static ByteBuffer ndata_b(long struct) { return memByteBuffer(struct + XClientMessageEvent.DATA_B, 20); }
     /** Unsafe version of {@link #data_b(int) data_b}. */
-    public static byte ndata_b(long struct, int index) {
-        return memGetByte(struct + XClientMessageEvent.DATA_B + check(index, 20) * 1);
-    }
-    /** Unsafe version of {@link #data_s}. */
+    public static byte ndata_b(long struct, int index) { return memGetByte(struct + XClientMessageEvent.DATA_B + check(index, 20) * 1); }
+    /** Unsafe version of {@link #data_s() data_s}. */
     public static ShortBuffer ndata_s(long struct) { return memShortBuffer(struct + XClientMessageEvent.DATA_S, 10); }
     /** Unsafe version of {@link #data_s(int) data_s}. */
-    public static short ndata_s(long struct, int index) {
-        return memGetShort(struct + XClientMessageEvent.DATA_S + check(index, 10) * 2);
-    }
-    /** Unsafe version of {@link #data_l}. */
+    public static short ndata_s(long struct, int index) { return memGetShort(struct + XClientMessageEvent.DATA_S + check(index, 10) * 2); }
+    /** Unsafe version of {@link #data_l() data_l}. */
     public static CLongBuffer ndata_l(long struct) { return memCLongBuffer(struct + XClientMessageEvent.DATA_L, 5); }
     /** Unsafe version of {@link #data_l(int) data_l}. */
-    public static long ndata_l(long struct, int index) {
-        return memGetCLong(struct + XClientMessageEvent.DATA_L + check(index, 5) * CLONG_SIZE);
-    }
+    public static long ndata_l(long struct, int index) { return memGetCLong(struct + XClientMessageEvent.DATA_L + check(index, 5) * CLONG_SIZE); }
 
     /** Unsafe version of {@link #type(int) type}. */
     public static void ntype(long struct, int value) { memPutInt(struct + XClientMessageEvent.TYPE, value); }
@@ -371,31 +329,31 @@ public class XClientMessageEvent extends Struct<XClientMessageEvent> implements 
     public static void nformat(long struct, int value) { memPutInt(struct + XClientMessageEvent.FORMAT, value); }
     /** Unsafe version of {@link #data_b(ByteBuffer) data_b}. */
     public static void ndata_b(long struct, ByteBuffer value) {
-        if (CHECKS) { checkGT(value, 20); }
+        if (CHECKS) {
+            checkGT(value, 20);
+        }
         memCopy(memAddress(value), struct + XClientMessageEvent.DATA_B, value.remaining() * 1);
     }
     /** Unsafe version of {@link #data_b(int, byte) data_b}. */
-    public static void ndata_b(long struct, int index, byte value) {
-        memPutByte(struct + XClientMessageEvent.DATA_B + check(index, 20) * 1, value);
-    }
+    public static void ndata_b(long struct, int index, byte value) { memPutByte(struct + XClientMessageEvent.DATA_B + check(index, 20) * 1, value); }
     /** Unsafe version of {@link #data_s(ShortBuffer) data_s}. */
     public static void ndata_s(long struct, ShortBuffer value) {
-        if (CHECKS) { checkGT(value, 10); }
+        if (CHECKS) {
+            checkGT(value, 10);
+        }
         memCopy(memAddress(value), struct + XClientMessageEvent.DATA_S, value.remaining() * 2);
     }
     /** Unsafe version of {@link #data_s(int, short) data_s}. */
-    public static void ndata_s(long struct, int index, short value) {
-        memPutShort(struct + XClientMessageEvent.DATA_S + check(index, 10) * 2, value);
-    }
+    public static void ndata_s(long struct, int index, short value) { memPutShort(struct + XClientMessageEvent.DATA_S + check(index, 10) * 2, value); }
     /** Unsafe version of {@link #data_l(CLongBuffer) data_l}. */
     public static void ndata_l(long struct, CLongBuffer value) {
-        if (CHECKS) { checkGT(value, 5); }
+        if (CHECKS) {
+            checkGT(value, 5);
+        }
         memCopy(memAddress(value), struct + XClientMessageEvent.DATA_L, value.remaining() * CLONG_SIZE);
     }
     /** Unsafe version of {@link #data_l(int, long) data_l}. */
-    public static void ndata_l(long struct, int index, long value) {
-        memPutCLong(struct + XClientMessageEvent.DATA_L + check(index, 5) * CLONG_SIZE, value);
-    }
+    public static void ndata_l(long struct, int index, long value) { memPutCLong(struct + XClientMessageEvent.DATA_L + check(index, 5) * CLONG_SIZE, value); }
 
     /**
      * Validates pointer members that should not be {@code NULL}.
@@ -452,36 +410,27 @@ public class XClientMessageEvent extends Struct<XClientMessageEvent> implements 
         /** @return the value of the {@code type} field. */
         public int type() { return XClientMessageEvent.ntype(address()); }
         /** @return the value of the {@code serial} field. */
-        @NativeType("unsigned long")
-        public long serial() { return XClientMessageEvent.nserial(address()); }
+        public @NativeType("unsigned long") long serial() { return XClientMessageEvent.nserial(address()); }
         /** @return the value of the {@code send_event} field. */
-        @NativeType("Bool")
-        public boolean send_event() { return XClientMessageEvent.nsend_event(address()) != 0; }
+        public @NativeType("Bool") boolean send_event() { return XClientMessageEvent.nsend_event(address()) != 0; }
         /** @return the value of the {@code display} field. */
-        @NativeType("Display *")
-        public long display() { return XClientMessageEvent.ndisplay(address()); }
+        public @NativeType("Display *") long display() { return XClientMessageEvent.ndisplay(address()); }
         /** @return the value of the {@code window} field. */
-        @NativeType("Window")
-        public long window() { return XClientMessageEvent.nwindow(address()); }
+        public @NativeType("Window") long window() { return XClientMessageEvent.nwindow(address()); }
         /** @return the value of the {@code message_type} field. */
-        @NativeType("Atom")
-        public long message_type() { return XClientMessageEvent.nmessage_type(address()); }
+        public @NativeType("Atom") long message_type() { return XClientMessageEvent.nmessage_type(address()); }
         /** @return the value of the {@code format} field. */
         public int format() { return XClientMessageEvent.nformat(address()); }
         /** @return a {@link ByteBuffer} view of the {@code data.b} field. */
-        @NativeType("char[20]")
-        public ByteBuffer data_b() { return XClientMessageEvent.ndata_b(address()); }
+        public @NativeType("char[20]") ByteBuffer data_b() { return XClientMessageEvent.ndata_b(address()); }
         /** @return the value at the specified index of the {@code data.b} field. */
-        @NativeType("char")
-        public byte data_b(int index) { return XClientMessageEvent.ndata_b(address(), index); }
+        public @NativeType("char") byte data_b(int index) { return XClientMessageEvent.ndata_b(address(), index); }
         /** @return a {@link ShortBuffer} view of the {@code data.s} field. */
-        @NativeType("short[10]")
-        public ShortBuffer data_s() { return XClientMessageEvent.ndata_s(address()); }
+        public @NativeType("short[10]") ShortBuffer data_s() { return XClientMessageEvent.ndata_s(address()); }
         /** @return the value at the specified index of the {@code data.s} field. */
         public short data_s(int index) { return XClientMessageEvent.ndata_s(address(), index); }
         /** @return a {@link CLongBuffer} view of the {@code data.l} field. */
-        @NativeType("long[5]")
-        public CLongBuffer data_l() { return XClientMessageEvent.ndata_l(address()); }
+        public @NativeType("long[5]") CLongBuffer data_l() { return XClientMessageEvent.ndata_l(address()); }
         /** @return the value at the specified index of the {@code data.l} field. */
         public long data_l(int index) { return XClientMessageEvent.ndata_l(address(), index); }
 

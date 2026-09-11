@@ -13,7 +13,6 @@ import org.lwjgl.*;
 import org.lwjgl.system.*;
 
 import static org.lwjgl.system.MemoryUtil.*;
-import static org.lwjgl.system.MemoryStack.*;
 
 /**
  * <pre>{@code
@@ -39,7 +38,7 @@ public class spng_phys extends Struct<spng_phys> implements NativeResource {
         UNIT_SPECIFIER;
 
     static {
-        Layout layout = __struct(
+        var layout = __struct(
             __member(4),
             __member(4),
             __member(1)
@@ -69,21 +68,19 @@ public class spng_phys extends Struct<spng_phys> implements NativeResource {
      * <p>The created instance holds a strong reference to the container object.</p>
      */
     public spng_phys(ByteBuffer container) {
-        super(memAddress(container), __checkContainer(container, SIZEOF));
+        __checkContainer(container, SIZEOF);
+        super(memAddress(container), container);
     }
 
     @Override
     public int sizeof() { return SIZEOF; }
 
     /** @return the value of the {@code ppu_x} field. */
-    @NativeType("uint32_t")
-    public int ppu_x() { return nppu_x(address()); }
+    public @NativeType("uint32_t") int ppu_x() { return nppu_x(address()); }
     /** @return the value of the {@code ppu_y} field. */
-    @NativeType("uint32_t")
-    public int ppu_y() { return nppu_y(address()); }
+    public @NativeType("uint32_t") int ppu_y() { return nppu_y(address()); }
     /** @return the value of the {@code unit_specifier} field. */
-    @NativeType("uint8_t")
-    public byte unit_specifier() { return nunit_specifier(address()); }
+    public @NativeType("uint8_t") byte unit_specifier() { return nunit_specifier(address()); }
 
     /** Sets the specified value to the {@code ppu_x} field. */
     public spng_phys ppu_x(@NativeType("uint32_t") int value) { nppu_x(address(), value); return this; }
@@ -101,7 +98,6 @@ public class spng_phys extends Struct<spng_phys> implements NativeResource {
         ppu_x(ppu_x);
         ppu_y(ppu_y);
         unit_specifier(unit_specifier);
-
         return this;
     }
 
@@ -131,7 +127,7 @@ public class spng_phys extends Struct<spng_phys> implements NativeResource {
 
     /** Returns a new {@code spng_phys} instance allocated with {@link BufferUtils}. */
     public static spng_phys create() {
-        ByteBuffer container = BufferUtils.createByteBuffer(SIZEOF);
+        var container = BufferUtils.createByteBuffer(SIZEOF);
         return new spng_phys(memAddress(container), container);
     }
 
@@ -169,7 +165,7 @@ public class spng_phys extends Struct<spng_phys> implements NativeResource {
      * @param capacity the buffer capacity
      */
     public static spng_phys.Buffer create(int capacity) {
-        ByteBuffer container = __create(capacity, SIZEOF);
+        var container = __create(capacity, SIZEOF);
         return new Buffer(memAddress(container), container, -1, 0, capacity, capacity);
     }
 
@@ -228,11 +224,11 @@ public class spng_phys extends Struct<spng_phys> implements NativeResource {
 
     // -----------------------------------
 
-    /** Unsafe version of {@link #ppu_x}. */
+    /** Unsafe version of {@link #ppu_x() ppu_x}. */
     public static int nppu_x(long struct) { return memGetInt(struct + spng_phys.PPU_X); }
-    /** Unsafe version of {@link #ppu_y}. */
+    /** Unsafe version of {@link #ppu_y() ppu_y}. */
     public static int nppu_y(long struct) { return memGetInt(struct + spng_phys.PPU_Y); }
-    /** Unsafe version of {@link #unit_specifier}. */
+    /** Unsafe version of {@link #unit_specifier() unit_specifier}. */
     public static byte nunit_specifier(long struct) { return memGetByte(struct + spng_phys.UNIT_SPECIFIER); }
 
     /** Unsafe version of {@link #ppu_x(int) ppu_x}. */
@@ -286,14 +282,11 @@ public class spng_phys extends Struct<spng_phys> implements NativeResource {
         }
 
         /** @return the value of the {@code ppu_x} field. */
-        @NativeType("uint32_t")
-        public int ppu_x() { return spng_phys.nppu_x(address()); }
+        public @NativeType("uint32_t") int ppu_x() { return spng_phys.nppu_x(address()); }
         /** @return the value of the {@code ppu_y} field. */
-        @NativeType("uint32_t")
-        public int ppu_y() { return spng_phys.nppu_y(address()); }
+        public @NativeType("uint32_t") int ppu_y() { return spng_phys.nppu_y(address()); }
         /** @return the value of the {@code unit_specifier} field. */
-        @NativeType("uint8_t")
-        public byte unit_specifier() { return spng_phys.nunit_specifier(address()); }
+        public @NativeType("uint8_t") byte unit_specifier() { return spng_phys.nunit_specifier(address()); }
 
         /** Sets the specified value to the {@code ppu_x} field. */
         public spng_phys.Buffer ppu_x(@NativeType("uint32_t") int value) { spng_phys.nppu_x(address(), value); return this; }

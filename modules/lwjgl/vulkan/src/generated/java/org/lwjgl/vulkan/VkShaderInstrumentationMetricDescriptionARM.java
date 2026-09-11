@@ -14,8 +14,6 @@ import org.lwjgl.system.*;
 
 import static org.lwjgl.system.Checks.*;
 import static org.lwjgl.system.MemoryUtil.*;
-import static org.lwjgl.system.MemoryStack.*;
-
 import static org.lwjgl.vulkan.VK10.*;
 
 /**
@@ -43,7 +41,7 @@ public class VkShaderInstrumentationMetricDescriptionARM extends Struct<VkShader
         DESCRIPTION;
 
     static {
-        Layout layout = __struct(
+        var layout = __struct(
             __member(4),
             __member(POINTER_SIZE),
             __array(1, VK_MAX_DESCRIPTION_SIZE),
@@ -75,30 +73,25 @@ public class VkShaderInstrumentationMetricDescriptionARM extends Struct<VkShader
      * <p>The created instance holds a strong reference to the container object.</p>
      */
     public VkShaderInstrumentationMetricDescriptionARM(ByteBuffer container) {
-        super(memAddress(container), __checkContainer(container, SIZEOF));
+        __checkContainer(container, SIZEOF);
+        super(memAddress(container), container);
     }
 
     @Override
     public int sizeof() { return SIZEOF; }
 
     /** @return the value of the {@code sType} field. */
-    @NativeType("VkStructureType")
-    public int sType() { return nsType(address()); }
+    public @NativeType("VkStructureType") int sType() { return nsType(address()); }
     /** @return the value of the {@code pNext} field. */
-    @NativeType("void *")
-    public long pNext() { return npNext(address()); }
+    public @NativeType("void *") long pNext() { return npNext(address()); }
     /** @return a {@link ByteBuffer} view of the {@code name} field. */
-    @NativeType("char[VK_MAX_DESCRIPTION_SIZE]")
-    public ByteBuffer name() { return nname(address()); }
+    public @NativeType("char[VK_MAX_DESCRIPTION_SIZE]") ByteBuffer name() { return nname(address()); }
     /** @return the null-terminated string stored in the {@code name} field. */
-    @NativeType("char[VK_MAX_DESCRIPTION_SIZE]")
-    public String nameString() { return nnameString(address()); }
+    public @NativeType("char[VK_MAX_DESCRIPTION_SIZE]") String nameString() { return nnameString(address()); }
     /** @return a {@link ByteBuffer} view of the {@code description} field. */
-    @NativeType("char[VK_MAX_DESCRIPTION_SIZE]")
-    public ByteBuffer description() { return ndescription(address()); }
+    public @NativeType("char[VK_MAX_DESCRIPTION_SIZE]") ByteBuffer description() { return ndescription(address()); }
     /** @return the null-terminated string stored in the {@code description} field. */
-    @NativeType("char[VK_MAX_DESCRIPTION_SIZE]")
-    public String descriptionString() { return ndescriptionString(address()); }
+    public @NativeType("char[VK_MAX_DESCRIPTION_SIZE]") String descriptionString() { return ndescriptionString(address()); }
 
     /** Sets the specified value to the {@code sType} field. */
     public VkShaderInstrumentationMetricDescriptionARM sType(@NativeType("VkStructureType") int value) { nsType(address(), value); return this; }
@@ -122,7 +115,6 @@ public class VkShaderInstrumentationMetricDescriptionARM extends Struct<VkShader
         pNext(pNext);
         name(name);
         description(description);
-
         return this;
     }
 
@@ -152,7 +144,7 @@ public class VkShaderInstrumentationMetricDescriptionARM extends Struct<VkShader
 
     /** Returns a new {@code VkShaderInstrumentationMetricDescriptionARM} instance allocated with {@link BufferUtils}. */
     public static VkShaderInstrumentationMetricDescriptionARM create() {
-        ByteBuffer container = BufferUtils.createByteBuffer(SIZEOF);
+        var container = BufferUtils.createByteBuffer(SIZEOF);
         return new VkShaderInstrumentationMetricDescriptionARM(memAddress(container), container);
     }
 
@@ -190,7 +182,7 @@ public class VkShaderInstrumentationMetricDescriptionARM extends Struct<VkShader
      * @param capacity the buffer capacity
      */
     public static VkShaderInstrumentationMetricDescriptionARM.Buffer create(int capacity) {
-        ByteBuffer container = __create(capacity, SIZEOF);
+        var container = __create(capacity, SIZEOF);
         return new Buffer(memAddress(container), container, -1, 0, capacity, capacity);
     }
 
@@ -249,17 +241,17 @@ public class VkShaderInstrumentationMetricDescriptionARM extends Struct<VkShader
 
     // -----------------------------------
 
-    /** Unsafe version of {@link #sType}. */
+    /** Unsafe version of {@link #sType() sType}. */
     public static int nsType(long struct) { return memGetInt(struct + VkShaderInstrumentationMetricDescriptionARM.STYPE); }
-    /** Unsafe version of {@link #pNext}. */
+    /** Unsafe version of {@link #pNext() pNext}. */
     public static long npNext(long struct) { return memGetAddress(struct + VkShaderInstrumentationMetricDescriptionARM.PNEXT); }
-    /** Unsafe version of {@link #name}. */
+    /** Unsafe version of {@link #name() name}. */
     public static ByteBuffer nname(long struct) { return memByteBuffer(struct + VkShaderInstrumentationMetricDescriptionARM.NAME, VK_MAX_DESCRIPTION_SIZE); }
-    /** Unsafe version of {@link #nameString}. */
+    /** Unsafe version of {@link #nameString() nameString}. */
     public static String nnameString(long struct) { return memUTF8(struct + VkShaderInstrumentationMetricDescriptionARM.NAME); }
-    /** Unsafe version of {@link #description}. */
+    /** Unsafe version of {@link #description() description}. */
     public static ByteBuffer ndescription(long struct) { return memByteBuffer(struct + VkShaderInstrumentationMetricDescriptionARM.DESCRIPTION, VK_MAX_DESCRIPTION_SIZE); }
-    /** Unsafe version of {@link #descriptionString}. */
+    /** Unsafe version of {@link #descriptionString() descriptionString}. */
     public static String ndescriptionString(long struct) { return memUTF8(struct + VkShaderInstrumentationMetricDescriptionARM.DESCRIPTION); }
 
     /** Unsafe version of {@link #sType(int) sType}. */
@@ -327,23 +319,17 @@ public class VkShaderInstrumentationMetricDescriptionARM extends Struct<VkShader
         }
 
         /** @return the value of the {@code sType} field. */
-        @NativeType("VkStructureType")
-        public int sType() { return VkShaderInstrumentationMetricDescriptionARM.nsType(address()); }
+        public @NativeType("VkStructureType") int sType() { return VkShaderInstrumentationMetricDescriptionARM.nsType(address()); }
         /** @return the value of the {@code pNext} field. */
-        @NativeType("void *")
-        public long pNext() { return VkShaderInstrumentationMetricDescriptionARM.npNext(address()); }
+        public @NativeType("void *") long pNext() { return VkShaderInstrumentationMetricDescriptionARM.npNext(address()); }
         /** @return a {@link ByteBuffer} view of the {@code name} field. */
-        @NativeType("char[VK_MAX_DESCRIPTION_SIZE]")
-        public ByteBuffer name() { return VkShaderInstrumentationMetricDescriptionARM.nname(address()); }
+        public @NativeType("char[VK_MAX_DESCRIPTION_SIZE]") ByteBuffer name() { return VkShaderInstrumentationMetricDescriptionARM.nname(address()); }
         /** @return the null-terminated string stored in the {@code name} field. */
-        @NativeType("char[VK_MAX_DESCRIPTION_SIZE]")
-        public String nameString() { return VkShaderInstrumentationMetricDescriptionARM.nnameString(address()); }
+        public @NativeType("char[VK_MAX_DESCRIPTION_SIZE]") String nameString() { return VkShaderInstrumentationMetricDescriptionARM.nnameString(address()); }
         /** @return a {@link ByteBuffer} view of the {@code description} field. */
-        @NativeType("char[VK_MAX_DESCRIPTION_SIZE]")
-        public ByteBuffer description() { return VkShaderInstrumentationMetricDescriptionARM.ndescription(address()); }
+        public @NativeType("char[VK_MAX_DESCRIPTION_SIZE]") ByteBuffer description() { return VkShaderInstrumentationMetricDescriptionARM.ndescription(address()); }
         /** @return the null-terminated string stored in the {@code description} field. */
-        @NativeType("char[VK_MAX_DESCRIPTION_SIZE]")
-        public String descriptionString() { return VkShaderInstrumentationMetricDescriptionARM.ndescriptionString(address()); }
+        public @NativeType("char[VK_MAX_DESCRIPTION_SIZE]") String descriptionString() { return VkShaderInstrumentationMetricDescriptionARM.ndescriptionString(address()); }
 
         /** Sets the specified value to the {@code sType} field. */
         public VkShaderInstrumentationMetricDescriptionARM.Buffer sType(@NativeType("VkStructureType") int value) { VkShaderInstrumentationMetricDescriptionARM.nsType(address(), value); return this; }

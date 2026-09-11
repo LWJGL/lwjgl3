@@ -13,7 +13,6 @@ import org.lwjgl.*;
 import org.lwjgl.system.*;
 
 import static org.lwjgl.system.MemoryUtil.*;
-import static org.lwjgl.system.MemoryStack.*;
 
 /**
  * <pre>{@code
@@ -46,7 +45,7 @@ public class SDL_GPUVulkanOptions extends Struct<SDL_GPUVulkanOptions> implement
         INSTANCE_EXTENSION_NAMES;
 
     static {
-        Layout layout = __struct(
+        var layout = __struct(
             __member(4),
             __member(POINTER_SIZE),
             __member(POINTER_SIZE),
@@ -84,33 +83,27 @@ public class SDL_GPUVulkanOptions extends Struct<SDL_GPUVulkanOptions> implement
      * <p>The created instance holds a strong reference to the container object.</p>
      */
     public SDL_GPUVulkanOptions(ByteBuffer container) {
-        super(memAddress(container), __checkContainer(container, SIZEOF));
+        __checkContainer(container, SIZEOF);
+        super(memAddress(container), container);
     }
 
     @Override
     public int sizeof() { return SIZEOF; }
 
     /** @return the value of the {@code vulkan_api_version} field. */
-    @NativeType("Uint32")
-    public int vulkan_api_version() { return nvulkan_api_version(address()); }
+    public @NativeType("Uint32") int vulkan_api_version() { return nvulkan_api_version(address()); }
     /** @return the value of the {@code feature_list} field. */
-    @NativeType("void *")
-    public long feature_list() { return nfeature_list(address()); }
+    public @NativeType("void *") long feature_list() { return nfeature_list(address()); }
     /** @return the value of the {@code vulkan_10_physical_device_features} field. */
-    @NativeType("void *")
-    public long vulkan_10_physical_device_features() { return nvulkan_10_physical_device_features(address()); }
+    public @NativeType("void *") long vulkan_10_physical_device_features() { return nvulkan_10_physical_device_features(address()); }
     /** @return the value of the {@code device_extension_count} field. */
-    @NativeType("Uint32")
-    public int device_extension_count() { return ndevice_extension_count(address()); }
+    public @NativeType("Uint32") int device_extension_count() { return ndevice_extension_count(address()); }
     /** @return a {@link PointerBuffer} view of the data pointed to by the {@code device_extension_names} field. */
-    @NativeType("char const **")
-    public @Nullable PointerBuffer device_extension_names() { return ndevice_extension_names(address()); }
+    public @Nullable @NativeType("char const **") PointerBuffer device_extension_names() { return ndevice_extension_names(address()); }
     /** @return the value of the {@code instance_extension_count} field. */
-    @NativeType("Uint32")
-    public int instance_extension_count() { return ninstance_extension_count(address()); }
+    public @NativeType("Uint32") int instance_extension_count() { return ninstance_extension_count(address()); }
     /** @return a {@link PointerBuffer} view of the data pointed to by the {@code instance_extension_names} field. */
-    @NativeType("char const **")
-    public @Nullable PointerBuffer instance_extension_names() { return ninstance_extension_names(address()); }
+    public @Nullable @NativeType("char const **") PointerBuffer instance_extension_names() { return ninstance_extension_names(address()); }
 
     /** Sets the specified value to the {@code vulkan_api_version} field. */
     public SDL_GPUVulkanOptions vulkan_api_version(@NativeType("Uint32") int value) { nvulkan_api_version(address(), value); return this; }
@@ -144,7 +137,6 @@ public class SDL_GPUVulkanOptions extends Struct<SDL_GPUVulkanOptions> implement
         device_extension_names(device_extension_names);
         instance_extension_count(instance_extension_count);
         instance_extension_names(instance_extension_names);
-
         return this;
     }
 
@@ -174,7 +166,7 @@ public class SDL_GPUVulkanOptions extends Struct<SDL_GPUVulkanOptions> implement
 
     /** Returns a new {@code SDL_GPUVulkanOptions} instance allocated with {@link BufferUtils}. */
     public static SDL_GPUVulkanOptions create() {
-        ByteBuffer container = BufferUtils.createByteBuffer(SIZEOF);
+        var container = BufferUtils.createByteBuffer(SIZEOF);
         return new SDL_GPUVulkanOptions(memAddress(container), container);
     }
 
@@ -212,7 +204,7 @@ public class SDL_GPUVulkanOptions extends Struct<SDL_GPUVulkanOptions> implement
      * @param capacity the buffer capacity
      */
     public static SDL_GPUVulkanOptions.Buffer create(int capacity) {
-        ByteBuffer container = __create(capacity, SIZEOF);
+        var container = __create(capacity, SIZEOF);
         return new Buffer(memAddress(container), container, -1, 0, capacity, capacity);
     }
 
@@ -271,17 +263,17 @@ public class SDL_GPUVulkanOptions extends Struct<SDL_GPUVulkanOptions> implement
 
     // -----------------------------------
 
-    /** Unsafe version of {@link #vulkan_api_version}. */
+    /** Unsafe version of {@link #vulkan_api_version() vulkan_api_version}. */
     public static int nvulkan_api_version(long struct) { return memGetInt(struct + SDL_GPUVulkanOptions.VULKAN_API_VERSION); }
-    /** Unsafe version of {@link #feature_list}. */
+    /** Unsafe version of {@link #feature_list() feature_list}. */
     public static long nfeature_list(long struct) { return memGetAddress(struct + SDL_GPUVulkanOptions.FEATURE_LIST); }
-    /** Unsafe version of {@link #vulkan_10_physical_device_features}. */
+    /** Unsafe version of {@link #vulkan_10_physical_device_features() vulkan_10_physical_device_features}. */
     public static long nvulkan_10_physical_device_features(long struct) { return memGetAddress(struct + SDL_GPUVulkanOptions.VULKAN_10_PHYSICAL_DEVICE_FEATURES); }
-    /** Unsafe version of {@link #device_extension_count}. */
+    /** Unsafe version of {@link #device_extension_count() device_extension_count}. */
     public static int ndevice_extension_count(long struct) { return memGetInt(struct + SDL_GPUVulkanOptions.DEVICE_EXTENSION_COUNT); }
     /** Unsafe version of {@link #device_extension_names() device_extension_names}. */
     public static @Nullable PointerBuffer ndevice_extension_names(long struct) { return memPointerBufferSafe(memGetAddress(struct + SDL_GPUVulkanOptions.DEVICE_EXTENSION_NAMES), ndevice_extension_count(struct)); }
-    /** Unsafe version of {@link #instance_extension_count}. */
+    /** Unsafe version of {@link #instance_extension_count() instance_extension_count}. */
     public static int ninstance_extension_count(long struct) { return memGetInt(struct + SDL_GPUVulkanOptions.INSTANCE_EXTENSION_COUNT); }
     /** Unsafe version of {@link #instance_extension_names() instance_extension_names}. */
     public static @Nullable PointerBuffer ninstance_extension_names(long struct) { return memPointerBufferSafe(memGetAddress(struct + SDL_GPUVulkanOptions.INSTANCE_EXTENSION_NAMES), ninstance_extension_count(struct)); }
@@ -295,11 +287,17 @@ public class SDL_GPUVulkanOptions extends Struct<SDL_GPUVulkanOptions> implement
     /** Sets the specified value to the {@code device_extension_count} field of the specified {@code struct}. */
     public static void ndevice_extension_count(long struct, int value) { memPutInt(struct + SDL_GPUVulkanOptions.DEVICE_EXTENSION_COUNT, value); }
     /** Unsafe version of {@link #device_extension_names(PointerBuffer) device_extension_names}. */
-    public static void ndevice_extension_names(long struct, @Nullable PointerBuffer value) { memPutAddress(struct + SDL_GPUVulkanOptions.DEVICE_EXTENSION_NAMES, memAddressSafe(value)); ndevice_extension_count(struct, value == null ? 0 : value.remaining()); }
+    public static void ndevice_extension_names(long struct, @Nullable PointerBuffer value) {
+        memPutAddress(struct + SDL_GPUVulkanOptions.DEVICE_EXTENSION_NAMES, memAddressSafe(value));
+        ndevice_extension_count(struct, value == null ? 0 : value.remaining());
+    }
     /** Sets the specified value to the {@code instance_extension_count} field of the specified {@code struct}. */
     public static void ninstance_extension_count(long struct, int value) { memPutInt(struct + SDL_GPUVulkanOptions.INSTANCE_EXTENSION_COUNT, value); }
     /** Unsafe version of {@link #instance_extension_names(PointerBuffer) instance_extension_names}. */
-    public static void ninstance_extension_names(long struct, @Nullable PointerBuffer value) { memPutAddress(struct + SDL_GPUVulkanOptions.INSTANCE_EXTENSION_NAMES, memAddressSafe(value)); ninstance_extension_count(struct, value == null ? 0 : value.remaining()); }
+    public static void ninstance_extension_names(long struct, @Nullable PointerBuffer value) {
+        memPutAddress(struct + SDL_GPUVulkanOptions.INSTANCE_EXTENSION_NAMES, memAddressSafe(value));
+        ninstance_extension_count(struct, value == null ? 0 : value.remaining());
+    }
 
     // -----------------------------------
 
@@ -345,26 +343,19 @@ public class SDL_GPUVulkanOptions extends Struct<SDL_GPUVulkanOptions> implement
         }
 
         /** @return the value of the {@code vulkan_api_version} field. */
-        @NativeType("Uint32")
-        public int vulkan_api_version() { return SDL_GPUVulkanOptions.nvulkan_api_version(address()); }
+        public @NativeType("Uint32") int vulkan_api_version() { return SDL_GPUVulkanOptions.nvulkan_api_version(address()); }
         /** @return the value of the {@code feature_list} field. */
-        @NativeType("void *")
-        public long feature_list() { return SDL_GPUVulkanOptions.nfeature_list(address()); }
+        public @NativeType("void *") long feature_list() { return SDL_GPUVulkanOptions.nfeature_list(address()); }
         /** @return the value of the {@code vulkan_10_physical_device_features} field. */
-        @NativeType("void *")
-        public long vulkan_10_physical_device_features() { return SDL_GPUVulkanOptions.nvulkan_10_physical_device_features(address()); }
+        public @NativeType("void *") long vulkan_10_physical_device_features() { return SDL_GPUVulkanOptions.nvulkan_10_physical_device_features(address()); }
         /** @return the value of the {@code device_extension_count} field. */
-        @NativeType("Uint32")
-        public int device_extension_count() { return SDL_GPUVulkanOptions.ndevice_extension_count(address()); }
+        public @NativeType("Uint32") int device_extension_count() { return SDL_GPUVulkanOptions.ndevice_extension_count(address()); }
         /** @return a {@link PointerBuffer} view of the data pointed to by the {@code device_extension_names} field. */
-        @NativeType("char const **")
-        public @Nullable PointerBuffer device_extension_names() { return SDL_GPUVulkanOptions.ndevice_extension_names(address()); }
+        public @Nullable @NativeType("char const **") PointerBuffer device_extension_names() { return SDL_GPUVulkanOptions.ndevice_extension_names(address()); }
         /** @return the value of the {@code instance_extension_count} field. */
-        @NativeType("Uint32")
-        public int instance_extension_count() { return SDL_GPUVulkanOptions.ninstance_extension_count(address()); }
+        public @NativeType("Uint32") int instance_extension_count() { return SDL_GPUVulkanOptions.ninstance_extension_count(address()); }
         /** @return a {@link PointerBuffer} view of the data pointed to by the {@code instance_extension_names} field. */
-        @NativeType("char const **")
-        public @Nullable PointerBuffer instance_extension_names() { return SDL_GPUVulkanOptions.ninstance_extension_names(address()); }
+        public @Nullable @NativeType("char const **") PointerBuffer instance_extension_names() { return SDL_GPUVulkanOptions.ninstance_extension_names(address()); }
 
         /** Sets the specified value to the {@code vulkan_api_version} field. */
         public SDL_GPUVulkanOptions.Buffer vulkan_api_version(@NativeType("Uint32") int value) { SDL_GPUVulkanOptions.nvulkan_api_version(address(), value); return this; }

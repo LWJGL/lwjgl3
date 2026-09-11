@@ -12,7 +12,6 @@ import java.nio.*;
 import org.lwjgl.system.*;
 
 import static org.lwjgl.system.MemoryUtil.*;
-
 import static org.lwjgl.vulkan.ARMDataGraphInstructionSetTosa.*;
 
 /**
@@ -36,7 +35,7 @@ public class VkDataGraphTOSANameQualityARM extends Struct<VkDataGraphTOSANameQua
         QUALITYFLAGS;
 
     static {
-        Layout layout = __struct(
+        var layout = __struct(
             __array(1, VK_MAX_DATA_GRAPH_TOSA_NAME_SIZE_ARM),
             __member(4)
         );
@@ -64,21 +63,19 @@ public class VkDataGraphTOSANameQualityARM extends Struct<VkDataGraphTOSANameQua
      * <p>The created instance holds a strong reference to the container object.</p>
      */
     public VkDataGraphTOSANameQualityARM(ByteBuffer container) {
-        super(memAddress(container), __checkContainer(container, SIZEOF));
+        __checkContainer(container, SIZEOF);
+        super(memAddress(container), container);
     }
 
     @Override
     public int sizeof() { return SIZEOF; }
 
     /** @return a {@link ByteBuffer} view of the {@code name} field. */
-    @NativeType("char[VK_MAX_DATA_GRAPH_TOSA_NAME_SIZE_ARM]")
-    public ByteBuffer name() { return nname(address()); }
+    public @NativeType("char[VK_MAX_DATA_GRAPH_TOSA_NAME_SIZE_ARM]") ByteBuffer name() { return nname(address()); }
     /** @return the null-terminated string stored in the {@code name} field. */
-    @NativeType("char[VK_MAX_DATA_GRAPH_TOSA_NAME_SIZE_ARM]")
-    public String nameString() { return nnameString(address()); }
+    public @NativeType("char[VK_MAX_DATA_GRAPH_TOSA_NAME_SIZE_ARM]") String nameString() { return nnameString(address()); }
     /** @return the value of the {@code qualityFlags} field. */
-    @NativeType("VkDataGraphTOSAQualityFlagsARM")
-    public int qualityFlags() { return nqualityFlags(address()); }
+    public @NativeType("VkDataGraphTOSAQualityFlagsARM") int qualityFlags() { return nqualityFlags(address()); }
 
     // -----------------------------------
 
@@ -109,11 +106,11 @@ public class VkDataGraphTOSANameQualityARM extends Struct<VkDataGraphTOSANameQua
 
     // -----------------------------------
 
-    /** Unsafe version of {@link #name}. */
+    /** Unsafe version of {@link #name() name}. */
     public static ByteBuffer nname(long struct) { return memByteBuffer(struct + VkDataGraphTOSANameQualityARM.NAME, VK_MAX_DATA_GRAPH_TOSA_NAME_SIZE_ARM); }
-    /** Unsafe version of {@link #nameString}. */
+    /** Unsafe version of {@link #nameString() nameString}. */
     public static String nnameString(long struct) { return memUTF8(struct + VkDataGraphTOSANameQualityARM.NAME); }
-    /** Unsafe version of {@link #qualityFlags}. */
+    /** Unsafe version of {@link #qualityFlags() qualityFlags}. */
     public static int nqualityFlags(long struct) { return memGetInt(struct + VkDataGraphTOSANameQualityARM.QUALITYFLAGS); }
 
     // -----------------------------------
@@ -160,14 +157,11 @@ public class VkDataGraphTOSANameQualityARM extends Struct<VkDataGraphTOSANameQua
         }
 
         /** @return a {@link ByteBuffer} view of the {@code name} field. */
-        @NativeType("char[VK_MAX_DATA_GRAPH_TOSA_NAME_SIZE_ARM]")
-        public ByteBuffer name() { return VkDataGraphTOSANameQualityARM.nname(address()); }
+        public @NativeType("char[VK_MAX_DATA_GRAPH_TOSA_NAME_SIZE_ARM]") ByteBuffer name() { return VkDataGraphTOSANameQualityARM.nname(address()); }
         /** @return the null-terminated string stored in the {@code name} field. */
-        @NativeType("char[VK_MAX_DATA_GRAPH_TOSA_NAME_SIZE_ARM]")
-        public String nameString() { return VkDataGraphTOSANameQualityARM.nnameString(address()); }
+        public @NativeType("char[VK_MAX_DATA_GRAPH_TOSA_NAME_SIZE_ARM]") String nameString() { return VkDataGraphTOSANameQualityARM.nnameString(address()); }
         /** @return the value of the {@code qualityFlags} field. */
-        @NativeType("VkDataGraphTOSAQualityFlagsARM")
-        public int qualityFlags() { return VkDataGraphTOSANameQualityARM.nqualityFlags(address()); }
+        public @NativeType("VkDataGraphTOSAQualityFlagsARM") int qualityFlags() { return VkDataGraphTOSANameQualityARM.nqualityFlags(address()); }
 
     }
 

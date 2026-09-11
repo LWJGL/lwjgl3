@@ -8,22 +8,18 @@ package org.lwjgl.sdl;
 import org.jspecify.annotations.*;
 
 import org.lwjgl.system.*;
+import org.lwjgl.system.ffm.*;
 
-import static org.lwjgl.system.APIUtil.*;
-import static org.lwjgl.system.JNI.*;
 import static org.lwjgl.system.MemoryUtil.*;
+import static org.lwjgl.system.ffm.FFM.*;
 
 public class SDLPlatform {
 
-    /** Contains the function pointers loaded from {@code SDL.getLibrary()}. */
-    public static final class Functions {
+    public static final Binding $ = ffmGenerate(Binding.class, SDL.LIBRARY_CONFIG);
 
-        private Functions() {}
-
-        /** Function address. */
-        public static final long
-            GetPlatform = apiGetFunctionAddress(SDL.getLibrary(), "SDL_GetPlatform");
-
+    @FFMPrefix("SDL_")
+    public interface Binding {
+        @FFMPointer long GetPlatform();
     }
 
     protected SDLPlatform() {
@@ -33,15 +29,8 @@ public class SDLPlatform {
     // --- [ SDL_GetPlatform ] ---
 
     /** {@code char const * SDL_GetPlatform(void)} */
-    public static long nSDL_GetPlatform() {
-        long __functionAddress = Functions.GetPlatform;
-        return invokeP(__functionAddress);
-    }
-
-    /** {@code char const * SDL_GetPlatform(void)} */
-    @NativeType("char const *")
-    public static @Nullable String SDL_GetPlatform() {
-        long __result = nSDL_GetPlatform();
+    public static @Nullable @NativeType("char const *") String SDL_GetPlatform() {
+        var __result = $.GetPlatform();
         return memASCIISafe(__result);
     }
 

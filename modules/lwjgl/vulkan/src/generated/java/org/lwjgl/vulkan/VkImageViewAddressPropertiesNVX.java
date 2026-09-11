@@ -13,7 +13,6 @@ import org.lwjgl.*;
 import org.lwjgl.system.*;
 
 import static org.lwjgl.system.MemoryUtil.*;
-import static org.lwjgl.system.MemoryStack.*;
 
 /**
  * <pre>{@code
@@ -40,7 +39,7 @@ public class VkImageViewAddressPropertiesNVX extends Struct<VkImageViewAddressPr
         SIZE;
 
     static {
-        Layout layout = __struct(
+        var layout = __struct(
             __member(4),
             __member(POINTER_SIZE),
             __member(8),
@@ -72,24 +71,21 @@ public class VkImageViewAddressPropertiesNVX extends Struct<VkImageViewAddressPr
      * <p>The created instance holds a strong reference to the container object.</p>
      */
     public VkImageViewAddressPropertiesNVX(ByteBuffer container) {
-        super(memAddress(container), __checkContainer(container, SIZEOF));
+        __checkContainer(container, SIZEOF);
+        super(memAddress(container), container);
     }
 
     @Override
     public int sizeof() { return SIZEOF; }
 
     /** @return the value of the {@code sType} field. */
-    @NativeType("VkStructureType")
-    public int sType() { return nsType(address()); }
+    public @NativeType("VkStructureType") int sType() { return nsType(address()); }
     /** @return the value of the {@code pNext} field. */
-    @NativeType("void *")
-    public long pNext() { return npNext(address()); }
+    public @NativeType("void *") long pNext() { return npNext(address()); }
     /** @return the value of the {@code deviceAddress} field. */
-    @NativeType("VkDeviceAddress")
-    public long deviceAddress() { return ndeviceAddress(address()); }
+    public @NativeType("VkDeviceAddress") long deviceAddress() { return ndeviceAddress(address()); }
     /** @return the value of the {@code size} field. */
-    @NativeType("VkDeviceSize")
-    public long size() { return nsize(address()); }
+    public @NativeType("VkDeviceSize") long size() { return nsize(address()); }
 
     /** Sets the specified value to the {@code sType} field. */
     public VkImageViewAddressPropertiesNVX sType(@NativeType("VkStructureType") int value) { nsType(address(), value); return this; }
@@ -105,7 +101,6 @@ public class VkImageViewAddressPropertiesNVX extends Struct<VkImageViewAddressPr
     ) {
         sType(sType);
         pNext(pNext);
-
         return this;
     }
 
@@ -135,7 +130,7 @@ public class VkImageViewAddressPropertiesNVX extends Struct<VkImageViewAddressPr
 
     /** Returns a new {@code VkImageViewAddressPropertiesNVX} instance allocated with {@link BufferUtils}. */
     public static VkImageViewAddressPropertiesNVX create() {
-        ByteBuffer container = BufferUtils.createByteBuffer(SIZEOF);
+        var container = BufferUtils.createByteBuffer(SIZEOF);
         return new VkImageViewAddressPropertiesNVX(memAddress(container), container);
     }
 
@@ -173,7 +168,7 @@ public class VkImageViewAddressPropertiesNVX extends Struct<VkImageViewAddressPr
      * @param capacity the buffer capacity
      */
     public static VkImageViewAddressPropertiesNVX.Buffer create(int capacity) {
-        ByteBuffer container = __create(capacity, SIZEOF);
+        var container = __create(capacity, SIZEOF);
         return new Buffer(memAddress(container), container, -1, 0, capacity, capacity);
     }
 
@@ -232,13 +227,13 @@ public class VkImageViewAddressPropertiesNVX extends Struct<VkImageViewAddressPr
 
     // -----------------------------------
 
-    /** Unsafe version of {@link #sType}. */
+    /** Unsafe version of {@link #sType() sType}. */
     public static int nsType(long struct) { return memGetInt(struct + VkImageViewAddressPropertiesNVX.STYPE); }
-    /** Unsafe version of {@link #pNext}. */
+    /** Unsafe version of {@link #pNext() pNext}. */
     public static long npNext(long struct) { return memGetAddress(struct + VkImageViewAddressPropertiesNVX.PNEXT); }
-    /** Unsafe version of {@link #deviceAddress}. */
+    /** Unsafe version of {@link #deviceAddress() deviceAddress}. */
     public static long ndeviceAddress(long struct) { return memGetLong(struct + VkImageViewAddressPropertiesNVX.DEVICEADDRESS); }
-    /** Unsafe version of {@link #size}. */
+    /** Unsafe version of {@link #size() size}. */
     public static long nsize(long struct) { return memGetLong(struct + VkImageViewAddressPropertiesNVX.SIZE); }
 
     /** Unsafe version of {@link #sType(int) sType}. */
@@ -290,17 +285,13 @@ public class VkImageViewAddressPropertiesNVX extends Struct<VkImageViewAddressPr
         }
 
         /** @return the value of the {@code sType} field. */
-        @NativeType("VkStructureType")
-        public int sType() { return VkImageViewAddressPropertiesNVX.nsType(address()); }
+        public @NativeType("VkStructureType") int sType() { return VkImageViewAddressPropertiesNVX.nsType(address()); }
         /** @return the value of the {@code pNext} field. */
-        @NativeType("void *")
-        public long pNext() { return VkImageViewAddressPropertiesNVX.npNext(address()); }
+        public @NativeType("void *") long pNext() { return VkImageViewAddressPropertiesNVX.npNext(address()); }
         /** @return the value of the {@code deviceAddress} field. */
-        @NativeType("VkDeviceAddress")
-        public long deviceAddress() { return VkImageViewAddressPropertiesNVX.ndeviceAddress(address()); }
+        public @NativeType("VkDeviceAddress") long deviceAddress() { return VkImageViewAddressPropertiesNVX.ndeviceAddress(address()); }
         /** @return the value of the {@code size} field. */
-        @NativeType("VkDeviceSize")
-        public long size() { return VkImageViewAddressPropertiesNVX.nsize(address()); }
+        public @NativeType("VkDeviceSize") long size() { return VkImageViewAddressPropertiesNVX.nsize(address()); }
 
         /** Sets the specified value to the {@code sType} field. */
         public VkImageViewAddressPropertiesNVX.Buffer sType(@NativeType("VkStructureType") int value) { VkImageViewAddressPropertiesNVX.nsType(address(), value); return this; }

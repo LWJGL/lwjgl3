@@ -10,11 +10,10 @@ import org.jspecify.annotations.*;
 import java.nio.*;
 
 import org.lwjgl.*;
-
 import org.lwjgl.system.*;
 
+import static org.lwjgl.system.APIUtil.*;
 import static org.lwjgl.system.Checks.*;
-import static org.lwjgl.system.JNI.*;
 import static org.lwjgl.system.MemoryStack.*;
 import static org.lwjgl.system.MemoryUtil.*;
 
@@ -109,14 +108,14 @@ public class GL41C extends GL40C {
     }
 
     /** {@code void glGetShaderPrecisionFormat(GLenum shadertype, GLenum precisiontype, GLint * range, GLint * precision)} */
-    @NativeType("void")
-    public static int glGetShaderPrecisionFormat(@NativeType("GLenum") int shadertype, @NativeType("GLenum") int precisiontype, @NativeType("GLint *") IntBuffer range) {
+    public static @NativeType("void") int glGetShaderPrecisionFormat(@NativeType("GLenum") int shadertype, @NativeType("GLenum") int precisiontype, @NativeType("GLint *") IntBuffer range) {
         if (CHECKS) {
             check(range, 2);
         }
-        MemoryStack stack = stackGet(); int stackPointer = stack.getPointer();
+        var stack = stackGet();
+        var stackPointer = stack.getPointer();
         try {
-            IntBuffer precision = stack.callocInt(1);
+            var precision = stack.callocInt(1);
             nglGetShaderPrecisionFormat(shadertype, precisiontype, memAddress(range), memAddress(precision));
             return precision.get(0);
         } finally {
@@ -140,7 +139,7 @@ public class GL41C extends GL40C {
     public static native void nglGetProgramBinary(int program, int bufSize, long length, long binaryFormat, long binary);
 
     /** {@code void glGetProgramBinary(GLuint program, GLsizei bufSize, GLsizei * length, GLenum * binaryFormat, void * binary)} */
-    public static void glGetProgramBinary(@NativeType("GLuint") int program, @NativeType("GLsizei *") @Nullable IntBuffer length, @NativeType("GLenum *") IntBuffer binaryFormat, @NativeType("void *") ByteBuffer binary) {
+    public static void glGetProgramBinary(@NativeType("GLuint") int program, @Nullable @NativeType("GLsizei *") IntBuffer length, @NativeType("GLenum *") IntBuffer binaryFormat, @NativeType("void *") ByteBuffer binary) {
         if (CHECKS) {
             checkSafe(length, 1);
             check(binaryFormat, 1);
@@ -179,19 +178,18 @@ public class GL41C extends GL40C {
     public static native int nglCreateShaderProgramv(int type, int count, long strings);
 
     /** {@code GLuint glCreateShaderProgramv(GLenum type, GLsizei count, GLchar const * const * strings)} */
-    @NativeType("GLuint")
-    public static int glCreateShaderProgramv(@NativeType("GLenum") int type, @NativeType("GLchar const * const *") PointerBuffer strings) {
+    public static @NativeType("GLuint") int glCreateShaderProgramv(@NativeType("GLenum") int type, @NativeType("GLchar const * const *") PointerBuffer strings) {
         return nglCreateShaderProgramv(type, strings.remaining(), memAddress(strings));
     }
 
     /** {@code GLuint glCreateShaderProgramv(GLenum type, GLsizei count, GLchar const * const * strings)} */
-    @NativeType("GLuint")
-    public static int glCreateShaderProgramv(@NativeType("GLenum") int type, @NativeType("GLchar const * const *") CharSequence... strings) {
-        MemoryStack stack = stackGet(); int stackPointer = stack.getPointer();
+    public static @NativeType("GLuint") int glCreateShaderProgramv(@NativeType("GLenum") int type, @NativeType("GLchar const * const *") CharSequence... strings) {
+        var stack = stackGet();
+        var stackPointer = stack.getPointer();
         try {
-            long stringsAddress = org.lwjgl.system.APIUtil.apiArray(stack, MemoryUtil::memUTF8, strings);
-            int __result = nglCreateShaderProgramv(type, strings.length, stringsAddress);
-            org.lwjgl.system.APIUtil.apiArrayFree(stringsAddress, strings.length);
+            var stringsAddress = apiArray(stack, MemoryUtil::memUTF8, strings);
+            var __result = nglCreateShaderProgramv(type, strings.length, stringsAddress);
+            apiArrayFree(stringsAddress, strings.length);
             return __result;
         } finally {
             stack.setPointer(stackPointer);
@@ -199,13 +197,13 @@ public class GL41C extends GL40C {
     }
 
     /** {@code GLuint glCreateShaderProgramv(GLenum type, GLsizei count, GLchar const * const * strings)} */
-    @NativeType("GLuint")
-    public static int glCreateShaderProgramv(@NativeType("GLenum") int type, @NativeType("GLchar const * const *") CharSequence string) {
-        MemoryStack stack = stackGet(); int stackPointer = stack.getPointer();
+    public static @NativeType("GLuint") int glCreateShaderProgramv(@NativeType("GLenum") int type, @NativeType("GLchar const * const *") CharSequence string) {
+        var stack = stackGet();
+        var stackPointer = stack.getPointer();
         try {
-            long stringsAddress = org.lwjgl.system.APIUtil.apiArray(stack, MemoryUtil::memUTF8, string);
-            int __result = nglCreateShaderProgramv(type, 1, stringsAddress);
-            org.lwjgl.system.APIUtil.apiArrayFree(stringsAddress, 1);
+            var stringsAddress = apiArray(stack, MemoryUtil::memUTF8, string);
+            var __result = nglCreateShaderProgramv(type, 1, stringsAddress);
+            apiArrayFree(stringsAddress, 1);
             return __result;
         } finally {
             stack.setPointer(stackPointer);
@@ -229,9 +227,10 @@ public class GL41C extends GL40C {
 
     /** {@code void glDeleteProgramPipelines(GLsizei n, GLuint const * pipelines)} */
     public static void glDeleteProgramPipelines(@NativeType("GLuint const *") int pipeline) {
-        MemoryStack stack = stackGet(); int stackPointer = stack.getPointer();
+        var stack = stackGet();
+        var stackPointer = stack.getPointer();
         try {
-            IntBuffer pipelines = stack.ints(pipeline);
+            var pipelines = stack.ints(pipeline);
             nglDeleteProgramPipelines(1, memAddress(pipelines));
         } finally {
             stack.setPointer(stackPointer);
@@ -249,11 +248,11 @@ public class GL41C extends GL40C {
     }
 
     /** {@code void glGenProgramPipelines(GLsizei n, GLuint * pipelines)} */
-    @NativeType("void")
-    public static int glGenProgramPipelines() {
-        MemoryStack stack = stackGet(); int stackPointer = stack.getPointer();
+    public static @NativeType("void") int glGenProgramPipelines() {
+        var stack = stackGet();
+        var stackPointer = stack.getPointer();
         try {
-            IntBuffer pipelines = stack.callocInt(1);
+            var pipelines = stack.callocInt(1);
             nglGenProgramPipelines(1, memAddress(pipelines));
             return pipelines.get(0);
         } finally {
@@ -264,8 +263,7 @@ public class GL41C extends GL40C {
     // --- [ glIsProgramPipeline ] ---
 
     /** {@code GLboolean glIsProgramPipeline(GLuint pipeline)} */
-    @NativeType("GLboolean")
-    public static native boolean glIsProgramPipeline(@NativeType("GLuint") int pipeline);
+    public static native @NativeType("GLboolean") boolean glIsProgramPipeline(@NativeType("GLuint") int pipeline);
 
     // --- [ glGetProgramPipelineiv ] ---
 
@@ -281,11 +279,11 @@ public class GL41C extends GL40C {
     }
 
     /** {@code void glGetProgramPipelineiv(GLuint pipeline, GLenum pname, GLint * params)} */
-    @NativeType("void")
-    public static int glGetProgramPipelinei(@NativeType("GLuint") int pipeline, @NativeType("GLenum") int pname) {
-        MemoryStack stack = stackGet(); int stackPointer = stack.getPointer();
+    public static @NativeType("void") int glGetProgramPipelinei(@NativeType("GLuint") int pipeline, @NativeType("GLenum") int pname) {
+        var stack = stackGet();
+        var stackPointer = stack.getPointer();
         try {
-            IntBuffer params = stack.callocInt(1);
+            var params = stack.callocInt(1);
             nglGetProgramPipelineiv(pipeline, pname, memAddress(params));
             return params.get(0);
         } finally {
@@ -724,7 +722,7 @@ public class GL41C extends GL40C {
     public static native void nglGetProgramPipelineInfoLog(int pipeline, int bufSize, long length, long infoLog);
 
     /** {@code void glGetProgramPipelineInfoLog(GLuint pipeline, GLsizei bufSize, GLsizei * length, GLchar * infoLog)} */
-    public static void glGetProgramPipelineInfoLog(@NativeType("GLuint") int pipeline, @NativeType("GLsizei *") @Nullable IntBuffer length, @NativeType("GLchar *") ByteBuffer infoLog) {
+    public static void glGetProgramPipelineInfoLog(@NativeType("GLuint") int pipeline, @Nullable @NativeType("GLsizei *") IntBuffer length, @NativeType("GLchar *") ByteBuffer infoLog) {
         if (CHECKS) {
             checkSafe(length, 1);
         }
@@ -732,12 +730,12 @@ public class GL41C extends GL40C {
     }
 
     /** {@code void glGetProgramPipelineInfoLog(GLuint pipeline, GLsizei bufSize, GLsizei * length, GLchar * infoLog)} */
-    @NativeType("void")
-    public static String glGetProgramPipelineInfoLog(@NativeType("GLuint") int pipeline, @NativeType("GLsizei") int bufSize) {
-        MemoryStack stack = stackGet(); int stackPointer = stack.getPointer();
-        ByteBuffer infoLog = memAlloc(bufSize);
+    public static @NativeType("void") String glGetProgramPipelineInfoLog(@NativeType("GLuint") int pipeline, @NativeType("GLsizei") int bufSize) {
+        var stack = stackGet();
+        var stackPointer = stack.getPointer();
+        var infoLog = memAlloc(bufSize);
         try {
-            IntBuffer length = stack.ints(0);
+            var length = stack.ints(0);
             nglGetProgramPipelineInfoLog(pipeline, bufSize, memAddress(length), memAddress(infoLog));
             return memUTF8(infoLog, length.get(0));
         } finally {
@@ -747,8 +745,7 @@ public class GL41C extends GL40C {
     }
 
     /** {@code void glGetProgramPipelineInfoLog(GLuint pipeline, GLsizei bufSize, GLsizei * length, GLchar * infoLog)} */
-    @NativeType("void")
-    public static String glGetProgramPipelineInfoLog(@NativeType("GLuint") int pipeline) {
+    public static @NativeType("void") String glGetProgramPipelineInfoLog(@NativeType("GLuint") int pipeline) {
         return glGetProgramPipelineInfoLog(pipeline, glGetProgramPipelinei(pipeline, GL20.GL_INFO_LOG_LENGTH));
     }
 
@@ -942,11 +939,11 @@ public class GL41C extends GL40C {
     }
 
     /** {@code void glGetFloati_v(GLenum target, GLuint index, GLfloat * data)} */
-    @NativeType("void")
-    public static float glGetFloati(@NativeType("GLenum") int target, @NativeType("GLuint") int index) {
-        MemoryStack stack = stackGet(); int stackPointer = stack.getPointer();
+    public static @NativeType("void") float glGetFloati(@NativeType("GLenum") int target, @NativeType("GLuint") int index) {
+        var stack = stackGet();
+        var stackPointer = stack.getPointer();
         try {
-            FloatBuffer data = stack.callocFloat(1);
+            var data = stack.callocFloat(1);
             nglGetFloati_v(target, index, memAddress(data));
             return data.get(0);
         } finally {
@@ -968,508 +965,16 @@ public class GL41C extends GL40C {
     }
 
     /** {@code void glGetDoublei_v(GLenum target, GLuint index, GLdouble * data)} */
-    @NativeType("void")
-    public static double glGetDoublei(@NativeType("GLenum") int target, @NativeType("GLuint") int index) {
-        MemoryStack stack = stackGet(); int stackPointer = stack.getPointer();
+    public static @NativeType("void") double glGetDoublei(@NativeType("GLenum") int target, @NativeType("GLuint") int index) {
+        var stack = stackGet();
+        var stackPointer = stack.getPointer();
         try {
-            DoubleBuffer data = stack.callocDouble(1);
+            var data = stack.callocDouble(1);
             nglGetDoublei_v(target, index, memAddress(data));
             return data.get(0);
         } finally {
             stack.setPointer(stackPointer);
         }
-    }
-
-    /** {@code void glShaderBinary(GLsizei count, GLuint const * shaders, GLenum binaryformat, void const * binary, GLsizei length)} */
-    public static void glShaderBinary(@NativeType("GLuint const *") int[] shaders, @NativeType("GLenum") int binaryformat, @NativeType("void const *") ByteBuffer binary) {
-        long __functionAddress = GL.getICD().glShaderBinary;
-        if (CHECKS) {
-            check(__functionAddress);
-        }
-        callPPV(shaders.length, shaders, binaryformat, memAddress(binary), binary.remaining(), __functionAddress);
-    }
-
-    /** {@code void glGetShaderPrecisionFormat(GLenum shadertype, GLenum precisiontype, GLint * range, GLint * precision)} */
-    public static void glGetShaderPrecisionFormat(@NativeType("GLenum") int shadertype, @NativeType("GLenum") int precisiontype, @NativeType("GLint *") int[] range, @NativeType("GLint *") int[] precision) {
-        long __functionAddress = GL.getICD().glGetShaderPrecisionFormat;
-        if (CHECKS) {
-            check(__functionAddress);
-            check(range, 2);
-            check(precision, 1);
-        }
-        callPPV(shadertype, precisiontype, range, precision, __functionAddress);
-    }
-
-    /** {@code void glGetProgramBinary(GLuint program, GLsizei bufSize, GLsizei * length, GLenum * binaryFormat, void * binary)} */
-    public static void glGetProgramBinary(@NativeType("GLuint") int program, @NativeType("GLsizei *") int @Nullable [] length, @NativeType("GLenum *") int[] binaryFormat, @NativeType("void *") ByteBuffer binary) {
-        long __functionAddress = GL.getICD().glGetProgramBinary;
-        if (CHECKS) {
-            check(__functionAddress);
-            checkSafe(length, 1);
-            check(binaryFormat, 1);
-        }
-        callPPPV(program, binary.remaining(), length, binaryFormat, memAddress(binary), __functionAddress);
-    }
-
-    /** {@code void glDeleteProgramPipelines(GLsizei n, GLuint const * pipelines)} */
-    public static void glDeleteProgramPipelines(@NativeType("GLuint const *") int[] pipelines) {
-        long __functionAddress = GL.getICD().glDeleteProgramPipelines;
-        if (CHECKS) {
-            check(__functionAddress);
-        }
-        callPV(pipelines.length, pipelines, __functionAddress);
-    }
-
-    /** {@code void glGenProgramPipelines(GLsizei n, GLuint * pipelines)} */
-    public static void glGenProgramPipelines(@NativeType("GLuint *") int[] pipelines) {
-        long __functionAddress = GL.getICD().glGenProgramPipelines;
-        if (CHECKS) {
-            check(__functionAddress);
-        }
-        callPV(pipelines.length, pipelines, __functionAddress);
-    }
-
-    /** {@code void glGetProgramPipelineiv(GLuint pipeline, GLenum pname, GLint * params)} */
-    public static void glGetProgramPipelineiv(@NativeType("GLuint") int pipeline, @NativeType("GLenum") int pname, @NativeType("GLint *") int[] params) {
-        long __functionAddress = GL.getICD().glGetProgramPipelineiv;
-        if (CHECKS) {
-            check(__functionAddress);
-            check(params, 1);
-        }
-        callPV(pipeline, pname, params, __functionAddress);
-    }
-
-    /** {@code void glProgramUniform1iv(GLuint program, GLint location, GLsizei count, GLint const * value)} */
-    public static void glProgramUniform1iv(@NativeType("GLuint") int program, @NativeType("GLint") int location, @NativeType("GLint const *") int[] value) {
-        long __functionAddress = GL.getICD().glProgramUniform1iv;
-        if (CHECKS) {
-            check(__functionAddress);
-        }
-        callPV(program, location, value.length, value, __functionAddress);
-    }
-
-    /** {@code void glProgramUniform2iv(GLuint program, GLint location, GLsizei count, GLint const * value)} */
-    public static void glProgramUniform2iv(@NativeType("GLuint") int program, @NativeType("GLint") int location, @NativeType("GLint const *") int[] value) {
-        long __functionAddress = GL.getICD().glProgramUniform2iv;
-        if (CHECKS) {
-            check(__functionAddress);
-        }
-        callPV(program, location, value.length >> 1, value, __functionAddress);
-    }
-
-    /** {@code void glProgramUniform3iv(GLuint program, GLint location, GLsizei count, GLint const * value)} */
-    public static void glProgramUniform3iv(@NativeType("GLuint") int program, @NativeType("GLint") int location, @NativeType("GLint const *") int[] value) {
-        long __functionAddress = GL.getICD().glProgramUniform3iv;
-        if (CHECKS) {
-            check(__functionAddress);
-        }
-        callPV(program, location, value.length / 3, value, __functionAddress);
-    }
-
-    /** {@code void glProgramUniform4iv(GLuint program, GLint location, GLsizei count, GLint const * value)} */
-    public static void glProgramUniform4iv(@NativeType("GLuint") int program, @NativeType("GLint") int location, @NativeType("GLint const *") int[] value) {
-        long __functionAddress = GL.getICD().glProgramUniform4iv;
-        if (CHECKS) {
-            check(__functionAddress);
-        }
-        callPV(program, location, value.length >> 2, value, __functionAddress);
-    }
-
-    /** {@code void glProgramUniform1uiv(GLuint program, GLint location, GLsizei count, GLuint const * value)} */
-    public static void glProgramUniform1uiv(@NativeType("GLuint") int program, @NativeType("GLint") int location, @NativeType("GLuint const *") int[] value) {
-        long __functionAddress = GL.getICD().glProgramUniform1uiv;
-        if (CHECKS) {
-            check(__functionAddress);
-        }
-        callPV(program, location, value.length, value, __functionAddress);
-    }
-
-    /** {@code void glProgramUniform2uiv(GLuint program, GLint location, GLsizei count, GLuint const * value)} */
-    public static void glProgramUniform2uiv(@NativeType("GLuint") int program, @NativeType("GLint") int location, @NativeType("GLuint const *") int[] value) {
-        long __functionAddress = GL.getICD().glProgramUniform2uiv;
-        if (CHECKS) {
-            check(__functionAddress);
-        }
-        callPV(program, location, value.length >> 1, value, __functionAddress);
-    }
-
-    /** {@code void glProgramUniform3uiv(GLuint program, GLint location, GLsizei count, GLuint const * value)} */
-    public static void glProgramUniform3uiv(@NativeType("GLuint") int program, @NativeType("GLint") int location, @NativeType("GLuint const *") int[] value) {
-        long __functionAddress = GL.getICD().glProgramUniform3uiv;
-        if (CHECKS) {
-            check(__functionAddress);
-        }
-        callPV(program, location, value.length / 3, value, __functionAddress);
-    }
-
-    /** {@code void glProgramUniform4uiv(GLuint program, GLint location, GLsizei count, GLuint const * value)} */
-    public static void glProgramUniform4uiv(@NativeType("GLuint") int program, @NativeType("GLint") int location, @NativeType("GLuint const *") int[] value) {
-        long __functionAddress = GL.getICD().glProgramUniform4uiv;
-        if (CHECKS) {
-            check(__functionAddress);
-        }
-        callPV(program, location, value.length >> 2, value, __functionAddress);
-    }
-
-    /** {@code void glProgramUniform1fv(GLuint program, GLint location, GLsizei count, GLfloat const * value)} */
-    public static void glProgramUniform1fv(@NativeType("GLuint") int program, @NativeType("GLint") int location, @NativeType("GLfloat const *") float[] value) {
-        long __functionAddress = GL.getICD().glProgramUniform1fv;
-        if (CHECKS) {
-            check(__functionAddress);
-        }
-        callPV(program, location, value.length, value, __functionAddress);
-    }
-
-    /** {@code void glProgramUniform2fv(GLuint program, GLint location, GLsizei count, GLfloat const * value)} */
-    public static void glProgramUniform2fv(@NativeType("GLuint") int program, @NativeType("GLint") int location, @NativeType("GLfloat const *") float[] value) {
-        long __functionAddress = GL.getICD().glProgramUniform2fv;
-        if (CHECKS) {
-            check(__functionAddress);
-        }
-        callPV(program, location, value.length >> 1, value, __functionAddress);
-    }
-
-    /** {@code void glProgramUniform3fv(GLuint program, GLint location, GLsizei count, GLfloat const * value)} */
-    public static void glProgramUniform3fv(@NativeType("GLuint") int program, @NativeType("GLint") int location, @NativeType("GLfloat const *") float[] value) {
-        long __functionAddress = GL.getICD().glProgramUniform3fv;
-        if (CHECKS) {
-            check(__functionAddress);
-        }
-        callPV(program, location, value.length / 3, value, __functionAddress);
-    }
-
-    /** {@code void glProgramUniform4fv(GLuint program, GLint location, GLsizei count, GLfloat const * value)} */
-    public static void glProgramUniform4fv(@NativeType("GLuint") int program, @NativeType("GLint") int location, @NativeType("GLfloat const *") float[] value) {
-        long __functionAddress = GL.getICD().glProgramUniform4fv;
-        if (CHECKS) {
-            check(__functionAddress);
-        }
-        callPV(program, location, value.length >> 2, value, __functionAddress);
-    }
-
-    /** {@code void glProgramUniform1dv(GLuint program, GLint location, GLsizei count, GLdouble const * value)} */
-    public static void glProgramUniform1dv(@NativeType("GLuint") int program, @NativeType("GLint") int location, @NativeType("GLdouble const *") double[] value) {
-        long __functionAddress = GL.getICD().glProgramUniform1dv;
-        if (CHECKS) {
-            check(__functionAddress);
-        }
-        callPV(program, location, value.length, value, __functionAddress);
-    }
-
-    /** {@code void glProgramUniform2dv(GLuint program, GLint location, GLsizei count, GLdouble const * value)} */
-    public static void glProgramUniform2dv(@NativeType("GLuint") int program, @NativeType("GLint") int location, @NativeType("GLdouble const *") double[] value) {
-        long __functionAddress = GL.getICD().glProgramUniform2dv;
-        if (CHECKS) {
-            check(__functionAddress);
-        }
-        callPV(program, location, value.length >> 1, value, __functionAddress);
-    }
-
-    /** {@code void glProgramUniform3dv(GLuint program, GLint location, GLsizei count, GLdouble const * value)} */
-    public static void glProgramUniform3dv(@NativeType("GLuint") int program, @NativeType("GLint") int location, @NativeType("GLdouble const *") double[] value) {
-        long __functionAddress = GL.getICD().glProgramUniform3dv;
-        if (CHECKS) {
-            check(__functionAddress);
-        }
-        callPV(program, location, value.length / 3, value, __functionAddress);
-    }
-
-    /** {@code void glProgramUniform4dv(GLuint program, GLint location, GLsizei count, GLdouble const * value)} */
-    public static void glProgramUniform4dv(@NativeType("GLuint") int program, @NativeType("GLint") int location, @NativeType("GLdouble const *") double[] value) {
-        long __functionAddress = GL.getICD().glProgramUniform4dv;
-        if (CHECKS) {
-            check(__functionAddress);
-        }
-        callPV(program, location, value.length >> 2, value, __functionAddress);
-    }
-
-    /** {@code void glProgramUniformMatrix2fv(GLuint program, GLint location, GLsizei count, GLboolean transpose, GLfloat const * value)} */
-    public static void glProgramUniformMatrix2fv(@NativeType("GLuint") int program, @NativeType("GLint") int location, @NativeType("GLboolean") boolean transpose, @NativeType("GLfloat const *") float[] value) {
-        long __functionAddress = GL.getICD().glProgramUniformMatrix2fv;
-        if (CHECKS) {
-            check(__functionAddress);
-        }
-        callPV(program, location, value.length >> 2, transpose, value, __functionAddress);
-    }
-
-    /** {@code void glProgramUniformMatrix3fv(GLuint program, GLint location, GLsizei count, GLboolean transpose, GLfloat const * value)} */
-    public static void glProgramUniformMatrix3fv(@NativeType("GLuint") int program, @NativeType("GLint") int location, @NativeType("GLboolean") boolean transpose, @NativeType("GLfloat const *") float[] value) {
-        long __functionAddress = GL.getICD().glProgramUniformMatrix3fv;
-        if (CHECKS) {
-            check(__functionAddress);
-        }
-        callPV(program, location, value.length / 9, transpose, value, __functionAddress);
-    }
-
-    /** {@code void glProgramUniformMatrix4fv(GLuint program, GLint location, GLsizei count, GLboolean transpose, GLfloat const * value)} */
-    public static void glProgramUniformMatrix4fv(@NativeType("GLuint") int program, @NativeType("GLint") int location, @NativeType("GLboolean") boolean transpose, @NativeType("GLfloat const *") float[] value) {
-        long __functionAddress = GL.getICD().glProgramUniformMatrix4fv;
-        if (CHECKS) {
-            check(__functionAddress);
-        }
-        callPV(program, location, value.length >> 4, transpose, value, __functionAddress);
-    }
-
-    /** {@code void glProgramUniformMatrix2dv(GLuint program, GLint location, GLsizei count, GLboolean transpose, GLdouble const * value)} */
-    public static void glProgramUniformMatrix2dv(@NativeType("GLuint") int program, @NativeType("GLint") int location, @NativeType("GLboolean") boolean transpose, @NativeType("GLdouble const *") double[] value) {
-        long __functionAddress = GL.getICD().glProgramUniformMatrix2dv;
-        if (CHECKS) {
-            check(__functionAddress);
-        }
-        callPV(program, location, value.length >> 2, transpose, value, __functionAddress);
-    }
-
-    /** {@code void glProgramUniformMatrix3dv(GLuint program, GLint location, GLsizei count, GLboolean transpose, GLdouble const * value)} */
-    public static void glProgramUniformMatrix3dv(@NativeType("GLuint") int program, @NativeType("GLint") int location, @NativeType("GLboolean") boolean transpose, @NativeType("GLdouble const *") double[] value) {
-        long __functionAddress = GL.getICD().glProgramUniformMatrix3dv;
-        if (CHECKS) {
-            check(__functionAddress);
-        }
-        callPV(program, location, value.length / 9, transpose, value, __functionAddress);
-    }
-
-    /** {@code void glProgramUniformMatrix4dv(GLuint program, GLint location, GLsizei count, GLboolean transpose, GLdouble const * value)} */
-    public static void glProgramUniformMatrix4dv(@NativeType("GLuint") int program, @NativeType("GLint") int location, @NativeType("GLboolean") boolean transpose, @NativeType("GLdouble const *") double[] value) {
-        long __functionAddress = GL.getICD().glProgramUniformMatrix4dv;
-        if (CHECKS) {
-            check(__functionAddress);
-        }
-        callPV(program, location, value.length >> 4, transpose, value, __functionAddress);
-    }
-
-    /** {@code void glProgramUniformMatrix2x3fv(GLuint program, GLint location, GLsizei count, GLboolean transpose, GLfloat const * value)} */
-    public static void glProgramUniformMatrix2x3fv(@NativeType("GLuint") int program, @NativeType("GLint") int location, @NativeType("GLboolean") boolean transpose, @NativeType("GLfloat const *") float[] value) {
-        long __functionAddress = GL.getICD().glProgramUniformMatrix2x3fv;
-        if (CHECKS) {
-            check(__functionAddress);
-        }
-        callPV(program, location, value.length / 6, transpose, value, __functionAddress);
-    }
-
-    /** {@code void glProgramUniformMatrix3x2fv(GLuint program, GLint location, GLsizei count, GLboolean transpose, GLfloat const * value)} */
-    public static void glProgramUniformMatrix3x2fv(@NativeType("GLuint") int program, @NativeType("GLint") int location, @NativeType("GLboolean") boolean transpose, @NativeType("GLfloat const *") float[] value) {
-        long __functionAddress = GL.getICD().glProgramUniformMatrix3x2fv;
-        if (CHECKS) {
-            check(__functionAddress);
-        }
-        callPV(program, location, value.length / 6, transpose, value, __functionAddress);
-    }
-
-    /** {@code void glProgramUniformMatrix2x4fv(GLuint program, GLint location, GLsizei count, GLboolean transpose, GLfloat const * value)} */
-    public static void glProgramUniformMatrix2x4fv(@NativeType("GLuint") int program, @NativeType("GLint") int location, @NativeType("GLboolean") boolean transpose, @NativeType("GLfloat const *") float[] value) {
-        long __functionAddress = GL.getICD().glProgramUniformMatrix2x4fv;
-        if (CHECKS) {
-            check(__functionAddress);
-        }
-        callPV(program, location, value.length >> 3, transpose, value, __functionAddress);
-    }
-
-    /** {@code void glProgramUniformMatrix4x2fv(GLuint program, GLint location, GLsizei count, GLboolean transpose, GLfloat const * value)} */
-    public static void glProgramUniformMatrix4x2fv(@NativeType("GLuint") int program, @NativeType("GLint") int location, @NativeType("GLboolean") boolean transpose, @NativeType("GLfloat const *") float[] value) {
-        long __functionAddress = GL.getICD().glProgramUniformMatrix4x2fv;
-        if (CHECKS) {
-            check(__functionAddress);
-        }
-        callPV(program, location, value.length >> 3, transpose, value, __functionAddress);
-    }
-
-    /** {@code void glProgramUniformMatrix3x4fv(GLuint program, GLint location, GLsizei count, GLboolean transpose, GLfloat const * value)} */
-    public static void glProgramUniformMatrix3x4fv(@NativeType("GLuint") int program, @NativeType("GLint") int location, @NativeType("GLboolean") boolean transpose, @NativeType("GLfloat const *") float[] value) {
-        long __functionAddress = GL.getICD().glProgramUniformMatrix3x4fv;
-        if (CHECKS) {
-            check(__functionAddress);
-        }
-        callPV(program, location, value.length / 12, transpose, value, __functionAddress);
-    }
-
-    /** {@code void glProgramUniformMatrix4x3fv(GLuint program, GLint location, GLsizei count, GLboolean transpose, GLfloat const * value)} */
-    public static void glProgramUniformMatrix4x3fv(@NativeType("GLuint") int program, @NativeType("GLint") int location, @NativeType("GLboolean") boolean transpose, @NativeType("GLfloat const *") float[] value) {
-        long __functionAddress = GL.getICD().glProgramUniformMatrix4x3fv;
-        if (CHECKS) {
-            check(__functionAddress);
-        }
-        callPV(program, location, value.length / 12, transpose, value, __functionAddress);
-    }
-
-    /** {@code void glProgramUniformMatrix2x3dv(GLuint program, GLint location, GLsizei count, GLboolean transpose, GLdouble const * value)} */
-    public static void glProgramUniformMatrix2x3dv(@NativeType("GLuint") int program, @NativeType("GLint") int location, @NativeType("GLboolean") boolean transpose, @NativeType("GLdouble const *") double[] value) {
-        long __functionAddress = GL.getICD().glProgramUniformMatrix2x3dv;
-        if (CHECKS) {
-            check(__functionAddress);
-        }
-        callPV(program, location, value.length / 6, transpose, value, __functionAddress);
-    }
-
-    /** {@code void glProgramUniformMatrix3x2dv(GLuint program, GLint location, GLsizei count, GLboolean transpose, GLdouble const * value)} */
-    public static void glProgramUniformMatrix3x2dv(@NativeType("GLuint") int program, @NativeType("GLint") int location, @NativeType("GLboolean") boolean transpose, @NativeType("GLdouble const *") double[] value) {
-        long __functionAddress = GL.getICD().glProgramUniformMatrix3x2dv;
-        if (CHECKS) {
-            check(__functionAddress);
-        }
-        callPV(program, location, value.length / 6, transpose, value, __functionAddress);
-    }
-
-    /** {@code void glProgramUniformMatrix2x4dv(GLuint program, GLint location, GLsizei count, GLboolean transpose, GLdouble const * value)} */
-    public static void glProgramUniformMatrix2x4dv(@NativeType("GLuint") int program, @NativeType("GLint") int location, @NativeType("GLboolean") boolean transpose, @NativeType("GLdouble const *") double[] value) {
-        long __functionAddress = GL.getICD().glProgramUniformMatrix2x4dv;
-        if (CHECKS) {
-            check(__functionAddress);
-        }
-        callPV(program, location, value.length >> 3, transpose, value, __functionAddress);
-    }
-
-    /** {@code void glProgramUniformMatrix4x2dv(GLuint program, GLint location, GLsizei count, GLboolean transpose, GLdouble const * value)} */
-    public static void glProgramUniformMatrix4x2dv(@NativeType("GLuint") int program, @NativeType("GLint") int location, @NativeType("GLboolean") boolean transpose, @NativeType("GLdouble const *") double[] value) {
-        long __functionAddress = GL.getICD().glProgramUniformMatrix4x2dv;
-        if (CHECKS) {
-            check(__functionAddress);
-        }
-        callPV(program, location, value.length >> 3, transpose, value, __functionAddress);
-    }
-
-    /** {@code void glProgramUniformMatrix3x4dv(GLuint program, GLint location, GLsizei count, GLboolean transpose, GLdouble const * value)} */
-    public static void glProgramUniformMatrix3x4dv(@NativeType("GLuint") int program, @NativeType("GLint") int location, @NativeType("GLboolean") boolean transpose, @NativeType("GLdouble const *") double[] value) {
-        long __functionAddress = GL.getICD().glProgramUniformMatrix3x4dv;
-        if (CHECKS) {
-            check(__functionAddress);
-        }
-        callPV(program, location, value.length / 12, transpose, value, __functionAddress);
-    }
-
-    /** {@code void glProgramUniformMatrix4x3dv(GLuint program, GLint location, GLsizei count, GLboolean transpose, GLdouble const * value)} */
-    public static void glProgramUniformMatrix4x3dv(@NativeType("GLuint") int program, @NativeType("GLint") int location, @NativeType("GLboolean") boolean transpose, @NativeType("GLdouble const *") double[] value) {
-        long __functionAddress = GL.getICD().glProgramUniformMatrix4x3dv;
-        if (CHECKS) {
-            check(__functionAddress);
-        }
-        callPV(program, location, value.length / 12, transpose, value, __functionAddress);
-    }
-
-    /** {@code void glGetProgramPipelineInfoLog(GLuint pipeline, GLsizei bufSize, GLsizei * length, GLchar * infoLog)} */
-    public static void glGetProgramPipelineInfoLog(@NativeType("GLuint") int pipeline, @NativeType("GLsizei *") int @Nullable [] length, @NativeType("GLchar *") ByteBuffer infoLog) {
-        long __functionAddress = GL.getICD().glGetProgramPipelineInfoLog;
-        if (CHECKS) {
-            check(__functionAddress);
-            checkSafe(length, 1);
-        }
-        callPPV(pipeline, infoLog.remaining(), length, memAddress(infoLog), __functionAddress);
-    }
-
-    /** {@code void glVertexAttribL1dv(GLuint index, GLdouble const * v)} */
-    public static void glVertexAttribL1dv(@NativeType("GLuint") int index, @NativeType("GLdouble const *") double[] v) {
-        long __functionAddress = GL.getICD().glVertexAttribL1dv;
-        if (CHECKS) {
-            check(__functionAddress);
-            check(v, 1);
-        }
-        callPV(index, v, __functionAddress);
-    }
-
-    /** {@code void glVertexAttribL2dv(GLuint index, GLdouble const * v)} */
-    public static void glVertexAttribL2dv(@NativeType("GLuint") int index, @NativeType("GLdouble const *") double[] v) {
-        long __functionAddress = GL.getICD().glVertexAttribL2dv;
-        if (CHECKS) {
-            check(__functionAddress);
-            check(v, 2);
-        }
-        callPV(index, v, __functionAddress);
-    }
-
-    /** {@code void glVertexAttribL3dv(GLuint index, GLdouble const * v)} */
-    public static void glVertexAttribL3dv(@NativeType("GLuint") int index, @NativeType("GLdouble const *") double[] v) {
-        long __functionAddress = GL.getICD().glVertexAttribL3dv;
-        if (CHECKS) {
-            check(__functionAddress);
-            check(v, 3);
-        }
-        callPV(index, v, __functionAddress);
-    }
-
-    /** {@code void glVertexAttribL4dv(GLuint index, GLdouble const * v)} */
-    public static void glVertexAttribL4dv(@NativeType("GLuint") int index, @NativeType("GLdouble const *") double[] v) {
-        long __functionAddress = GL.getICD().glVertexAttribL4dv;
-        if (CHECKS) {
-            check(__functionAddress);
-            check(v, 4);
-        }
-        callPV(index, v, __functionAddress);
-    }
-
-    /** {@code void glGetVertexAttribLdv(GLuint index, GLenum pname, GLdouble * params)} */
-    public static void glGetVertexAttribLdv(@NativeType("GLuint") int index, @NativeType("GLenum") int pname, @NativeType("GLdouble *") double[] params) {
-        long __functionAddress = GL.getICD().glGetVertexAttribLdv;
-        if (CHECKS) {
-            check(__functionAddress);
-            check(params, 1);
-        }
-        callPV(index, pname, params, __functionAddress);
-    }
-
-    /** {@code void glViewportArrayv(GLuint first, GLsizei count, GLfloat const * v)} */
-    public static void glViewportArrayv(@NativeType("GLuint") int first, @NativeType("GLfloat const *") float[] v) {
-        long __functionAddress = GL.getICD().glViewportArrayv;
-        if (CHECKS) {
-            check(__functionAddress);
-        }
-        callPV(first, v.length >> 2, v, __functionAddress);
-    }
-
-    /** {@code void glViewportIndexedfv(GLuint index, GLfloat const * v)} */
-    public static void glViewportIndexedfv(@NativeType("GLuint") int index, @NativeType("GLfloat const *") float[] v) {
-        long __functionAddress = GL.getICD().glViewportIndexedfv;
-        if (CHECKS) {
-            check(__functionAddress);
-            check(v, 4);
-        }
-        callPV(index, v, __functionAddress);
-    }
-
-    /** {@code void glScissorArrayv(GLuint first, GLsizei count, GLint const * v)} */
-    public static void glScissorArrayv(@NativeType("GLuint") int first, @NativeType("GLint const *") int[] v) {
-        long __functionAddress = GL.getICD().glScissorArrayv;
-        if (CHECKS) {
-            check(__functionAddress);
-        }
-        callPV(first, v.length >> 2, v, __functionAddress);
-    }
-
-    /** {@code void glScissorIndexedv(GLuint index, GLint const * v)} */
-    public static void glScissorIndexedv(@NativeType("GLuint") int index, @NativeType("GLint const *") int[] v) {
-        long __functionAddress = GL.getICD().glScissorIndexedv;
-        if (CHECKS) {
-            check(__functionAddress);
-            check(v, 4);
-        }
-        callPV(index, v, __functionAddress);
-    }
-
-    /** {@code void glDepthRangeArrayv(GLuint first, GLsizei count, GLdouble const * v)} */
-    public static void glDepthRangeArrayv(@NativeType("GLuint") int first, @NativeType("GLdouble const *") double[] v) {
-        long __functionAddress = GL.getICD().glDepthRangeArrayv;
-        if (CHECKS) {
-            check(__functionAddress);
-        }
-        callPV(first, v.length >> 1, v, __functionAddress);
-    }
-
-    /** {@code void glGetFloati_v(GLenum target, GLuint index, GLfloat * data)} */
-    public static void glGetFloati_v(@NativeType("GLenum") int target, @NativeType("GLuint") int index, @NativeType("GLfloat *") float[] data) {
-        long __functionAddress = GL.getICD().glGetFloati_v;
-        if (CHECKS) {
-            check(__functionAddress);
-            check(data, 1);
-        }
-        callPV(target, index, data, __functionAddress);
-    }
-
-    /** {@code void glGetDoublei_v(GLenum target, GLuint index, GLdouble * data)} */
-    public static void glGetDoublei_v(@NativeType("GLenum") int target, @NativeType("GLuint") int index, @NativeType("GLdouble *") double[] data) {
-        long __functionAddress = GL.getICD().glGetDoublei_v;
-        if (CHECKS) {
-            check(__functionAddress);
-            check(data, 1);
-        }
-        callPV(target, index, data, __functionAddress);
     }
 
 }

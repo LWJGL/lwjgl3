@@ -7,15 +7,36 @@ package org.lwjgl.vulkan;
 
 import org.jspecify.annotations.*;
 
+import java.lang.foreign.*;
 import java.nio.*;
 
 import org.lwjgl.system.*;
+import org.lwjgl.system.Struct;
+import org.lwjgl.system.ffm.*;
 
 import static org.lwjgl.system.Checks.*;
-import static org.lwjgl.system.JNI.*;
 import static org.lwjgl.system.MemoryUtil.*;
+import static org.lwjgl.system.ffm.FFM.*;
 
 public class ARMDataGraph {
+
+    public static final Binding $ = ffmGenerate(Binding.class, VK.LIBRARY_CONFIG);
+
+    @FFMFunctionAddress
+    @FFMPrefix("vk")
+    public interface Binding {
+        int CreateDataGraphPipelinesARM(MemorySegment __functionAddress, @FFMPointer long device, long deferredOperation, long pipelineCache, @FFMUnsigned int createInfoCount, @FFMPointer long pCreateInfos, @FFMNullable @FFMPointer long pAllocator, @FFMPointer long pPipelines);
+        int CreateDataGraphPipelineSessionARM(MemorySegment __functionAddress, @FFMPointer long device, @FFMPointer long pCreateInfo, @FFMNullable @FFMPointer long pAllocator, @FFMPointer long pSession);
+        int GetDataGraphPipelineSessionBindPointRequirementsARM(MemorySegment __functionAddress, @FFMPointer long device, @FFMPointer long pInfo, @FFMPointer long pBindPointRequirementCount, @FFMNullable @FFMPointer long pBindPointRequirements);
+        void GetDataGraphPipelineSessionMemoryRequirementsARM(MemorySegment __functionAddress, @FFMPointer long device, @FFMPointer long pInfo, @FFMPointer long pMemoryRequirements);
+        int BindDataGraphPipelineSessionMemoryARM(MemorySegment __functionAddress, @FFMPointer long device, @FFMUnsigned int bindInfoCount, @FFMPointer long pBindInfos);
+        void DestroyDataGraphPipelineSessionARM(MemorySegment __functionAddress, @FFMPointer long device, long session, @FFMNullable @FFMPointer long pAllocator);
+        void CmdDispatchDataGraphARM(MemorySegment __functionAddress, @FFMPointer long commandBuffer, long session, @FFMNullable @FFMPointer long pInfo);
+        int GetDataGraphPipelineAvailablePropertiesARM(MemorySegment __functionAddress, @FFMPointer long device, @FFMPointer long pPipelineInfo, @FFMPointer long pPropertiesCount, @FFMNullable @FFMPointer long pProperties);
+        int GetDataGraphPipelinePropertiesARM(MemorySegment __functionAddress, @FFMPointer long device, @FFMPointer long pPipelineInfo, @FFMUnsigned int propertiesCount, @FFMPointer long pProperties);
+        int GetPhysicalDeviceQueueFamilyDataGraphPropertiesARM(MemorySegment __functionAddress, @FFMPointer long physicalDevice, @FFMUnsigned int queueFamilyIndex, @FFMPointer long pQueueFamilyDataGraphPropertyCount, @FFMNullable @FFMPointer long pQueueFamilyDataGraphProperties);
+        void GetPhysicalDeviceQueueFamilyDataGraphProcessingEnginePropertiesARM(MemorySegment __functionAddress, @FFMPointer long physicalDevice, @FFMPointer long pQueueFamilyDataGraphProcessingEngineInfo, @FFMPointer long pQueueFamilyDataGraphProcessingEngineProperties);
+    }
 
     public static final int VK_ARM_DATA_GRAPH_SPEC_VERSION = 1;
 
@@ -85,17 +106,15 @@ public class ARMDataGraph {
 
     /** {@code VkResult vkCreateDataGraphPipelinesARM(VkDevice device, VkDeferredOperationKHR deferredOperation, VkPipelineCache pipelineCache, uint32_t createInfoCount, VkDataGraphPipelineCreateInfoARM const * pCreateInfos, VkAllocationCallbacks const * pAllocator, VkPipeline * pPipelines)} */
     public static int nvkCreateDataGraphPipelinesARM(VkDevice device, long deferredOperation, long pipelineCache, int createInfoCount, long pCreateInfos, long pAllocator, long pPipelines) {
-        long __functionAddress = device.getCapabilities().vkCreateDataGraphPipelinesARM;
+        var __functionAddress = device.capabilities().vkCreateDataGraphPipelinesARM;
         if (CHECKS) {
-            check(__functionAddress);
             Struct.validate(pCreateInfos, createInfoCount, VkDataGraphPipelineCreateInfoARM.SIZEOF, VkDataGraphPipelineCreateInfoARM::validate);
         }
-        return callPJJPPPI(device.address(), deferredOperation, pipelineCache, createInfoCount, pCreateInfos, pAllocator, pPipelines, __functionAddress);
+        return $.CreateDataGraphPipelinesARM(__functionAddress, device.address(), deferredOperation, pipelineCache, createInfoCount, pCreateInfos, pAllocator, pPipelines);
     }
 
     /** {@code VkResult vkCreateDataGraphPipelinesARM(VkDevice device, VkDeferredOperationKHR deferredOperation, VkPipelineCache pipelineCache, uint32_t createInfoCount, VkDataGraphPipelineCreateInfoARM const * pCreateInfos, VkAllocationCallbacks const * pAllocator, VkPipeline * pPipelines)} */
-    @NativeType("VkResult")
-    public static int vkCreateDataGraphPipelinesARM(VkDevice device, @NativeType("VkDeferredOperationKHR") long deferredOperation, @NativeType("VkPipelineCache") long pipelineCache, @NativeType("VkDataGraphPipelineCreateInfoARM const *") VkDataGraphPipelineCreateInfoARM.Buffer pCreateInfos, @NativeType("VkAllocationCallbacks const *") @Nullable VkAllocationCallbacks pAllocator, @NativeType("VkPipeline *") LongBuffer pPipelines) {
+    public static @NativeType("VkResult") int vkCreateDataGraphPipelinesARM(VkDevice device, @NativeType("VkDeferredOperationKHR") long deferredOperation, @NativeType("VkPipelineCache") long pipelineCache, @NativeType("VkDataGraphPipelineCreateInfoARM const *") VkDataGraphPipelineCreateInfoARM.Buffer pCreateInfos, @Nullable @NativeType("VkAllocationCallbacks const *") VkAllocationCallbacks pAllocator, @NativeType("VkPipeline *") LongBuffer pPipelines) {
         if (CHECKS) {
             check(pPipelines, pCreateInfos.remaining());
         }
@@ -106,16 +125,12 @@ public class ARMDataGraph {
 
     /** {@code VkResult vkCreateDataGraphPipelineSessionARM(VkDevice device, VkDataGraphPipelineSessionCreateInfoARM const * pCreateInfo, VkAllocationCallbacks const * pAllocator, VkDataGraphPipelineSessionARM * pSession)} */
     public static int nvkCreateDataGraphPipelineSessionARM(VkDevice device, long pCreateInfo, long pAllocator, long pSession) {
-        long __functionAddress = device.getCapabilities().vkCreateDataGraphPipelineSessionARM;
-        if (CHECKS) {
-            check(__functionAddress);
-        }
-        return callPPPPI(device.address(), pCreateInfo, pAllocator, pSession, __functionAddress);
+        var __functionAddress = device.capabilities().vkCreateDataGraphPipelineSessionARM;
+        return $.CreateDataGraphPipelineSessionARM(__functionAddress, device.address(), pCreateInfo, pAllocator, pSession);
     }
 
     /** {@code VkResult vkCreateDataGraphPipelineSessionARM(VkDevice device, VkDataGraphPipelineSessionCreateInfoARM const * pCreateInfo, VkAllocationCallbacks const * pAllocator, VkDataGraphPipelineSessionARM * pSession)} */
-    @NativeType("VkResult")
-    public static int vkCreateDataGraphPipelineSessionARM(VkDevice device, @NativeType("VkDataGraphPipelineSessionCreateInfoARM const *") VkDataGraphPipelineSessionCreateInfoARM pCreateInfo, @NativeType("VkAllocationCallbacks const *") @Nullable VkAllocationCallbacks pAllocator, @NativeType("VkDataGraphPipelineSessionARM *") LongBuffer pSession) {
+    public static @NativeType("VkResult") int vkCreateDataGraphPipelineSessionARM(VkDevice device, @NativeType("VkDataGraphPipelineSessionCreateInfoARM const *") VkDataGraphPipelineSessionCreateInfoARM pCreateInfo, @Nullable @NativeType("VkAllocationCallbacks const *") VkAllocationCallbacks pAllocator, @NativeType("VkDataGraphPipelineSessionARM *") LongBuffer pSession) {
         if (CHECKS) {
             check(pSession, 1);
         }
@@ -126,16 +141,12 @@ public class ARMDataGraph {
 
     /** {@code VkResult vkGetDataGraphPipelineSessionBindPointRequirementsARM(VkDevice device, VkDataGraphPipelineSessionBindPointRequirementsInfoARM const * pInfo, uint32_t * pBindPointRequirementCount, VkDataGraphPipelineSessionBindPointRequirementARM * pBindPointRequirements)} */
     public static int nvkGetDataGraphPipelineSessionBindPointRequirementsARM(VkDevice device, long pInfo, long pBindPointRequirementCount, long pBindPointRequirements) {
-        long __functionAddress = device.getCapabilities().vkGetDataGraphPipelineSessionBindPointRequirementsARM;
-        if (CHECKS) {
-            check(__functionAddress);
-        }
-        return callPPPPI(device.address(), pInfo, pBindPointRequirementCount, pBindPointRequirements, __functionAddress);
+        var __functionAddress = device.capabilities().vkGetDataGraphPipelineSessionBindPointRequirementsARM;
+        return $.GetDataGraphPipelineSessionBindPointRequirementsARM(__functionAddress, device.address(), pInfo, pBindPointRequirementCount, pBindPointRequirements);
     }
 
     /** {@code VkResult vkGetDataGraphPipelineSessionBindPointRequirementsARM(VkDevice device, VkDataGraphPipelineSessionBindPointRequirementsInfoARM const * pInfo, uint32_t * pBindPointRequirementCount, VkDataGraphPipelineSessionBindPointRequirementARM * pBindPointRequirements)} */
-    @NativeType("VkResult")
-    public static int vkGetDataGraphPipelineSessionBindPointRequirementsARM(VkDevice device, @NativeType("VkDataGraphPipelineSessionBindPointRequirementsInfoARM const *") VkDataGraphPipelineSessionBindPointRequirementsInfoARM pInfo, @NativeType("uint32_t *") IntBuffer pBindPointRequirementCount, @NativeType("VkDataGraphPipelineSessionBindPointRequirementARM *") VkDataGraphPipelineSessionBindPointRequirementARM.@Nullable Buffer pBindPointRequirements) {
+    public static @NativeType("VkResult") int vkGetDataGraphPipelineSessionBindPointRequirementsARM(VkDevice device, @NativeType("VkDataGraphPipelineSessionBindPointRequirementsInfoARM const *") VkDataGraphPipelineSessionBindPointRequirementsInfoARM pInfo, @NativeType("uint32_t *") IntBuffer pBindPointRequirementCount, @NativeType("VkDataGraphPipelineSessionBindPointRequirementARM *") VkDataGraphPipelineSessionBindPointRequirementARM.@Nullable Buffer pBindPointRequirements) {
         if (CHECKS) {
             check(pBindPointRequirementCount, 1);
             checkSafe(pBindPointRequirements, pBindPointRequirementCount.get(pBindPointRequirementCount.position()));
@@ -147,11 +158,8 @@ public class ARMDataGraph {
 
     /** {@code void vkGetDataGraphPipelineSessionMemoryRequirementsARM(VkDevice device, VkDataGraphPipelineSessionMemoryRequirementsInfoARM const * pInfo, VkMemoryRequirements2 * pMemoryRequirements)} */
     public static void nvkGetDataGraphPipelineSessionMemoryRequirementsARM(VkDevice device, long pInfo, long pMemoryRequirements) {
-        long __functionAddress = device.getCapabilities().vkGetDataGraphPipelineSessionMemoryRequirementsARM;
-        if (CHECKS) {
-            check(__functionAddress);
-        }
-        callPPPV(device.address(), pInfo, pMemoryRequirements, __functionAddress);
+        var __functionAddress = device.capabilities().vkGetDataGraphPipelineSessionMemoryRequirementsARM;
+        $.GetDataGraphPipelineSessionMemoryRequirementsARM(__functionAddress, device.address(), pInfo, pMemoryRequirements);
     }
 
     /** {@code void vkGetDataGraphPipelineSessionMemoryRequirementsARM(VkDevice device, VkDataGraphPipelineSessionMemoryRequirementsInfoARM const * pInfo, VkMemoryRequirements2 * pMemoryRequirements)} */
@@ -163,16 +171,12 @@ public class ARMDataGraph {
 
     /** {@code VkResult vkBindDataGraphPipelineSessionMemoryARM(VkDevice device, uint32_t bindInfoCount, VkBindDataGraphPipelineSessionMemoryInfoARM const * pBindInfos)} */
     public static int nvkBindDataGraphPipelineSessionMemoryARM(VkDevice device, int bindInfoCount, long pBindInfos) {
-        long __functionAddress = device.getCapabilities().vkBindDataGraphPipelineSessionMemoryARM;
-        if (CHECKS) {
-            check(__functionAddress);
-        }
-        return callPPI(device.address(), bindInfoCount, pBindInfos, __functionAddress);
+        var __functionAddress = device.capabilities().vkBindDataGraphPipelineSessionMemoryARM;
+        return $.BindDataGraphPipelineSessionMemoryARM(__functionAddress, device.address(), bindInfoCount, pBindInfos);
     }
 
     /** {@code VkResult vkBindDataGraphPipelineSessionMemoryARM(VkDevice device, uint32_t bindInfoCount, VkBindDataGraphPipelineSessionMemoryInfoARM const * pBindInfos)} */
-    @NativeType("VkResult")
-    public static int vkBindDataGraphPipelineSessionMemoryARM(VkDevice device, @NativeType("VkBindDataGraphPipelineSessionMemoryInfoARM const *") VkBindDataGraphPipelineSessionMemoryInfoARM.Buffer pBindInfos) {
+    public static @NativeType("VkResult") int vkBindDataGraphPipelineSessionMemoryARM(VkDevice device, @NativeType("VkBindDataGraphPipelineSessionMemoryInfoARM const *") VkBindDataGraphPipelineSessionMemoryInfoARM.Buffer pBindInfos) {
         return nvkBindDataGraphPipelineSessionMemoryARM(device, pBindInfos.remaining(), pBindInfos.address());
     }
 
@@ -180,15 +184,12 @@ public class ARMDataGraph {
 
     /** {@code void vkDestroyDataGraphPipelineSessionARM(VkDevice device, VkDataGraphPipelineSessionARM session, VkAllocationCallbacks const * pAllocator)} */
     public static void nvkDestroyDataGraphPipelineSessionARM(VkDevice device, long session, long pAllocator) {
-        long __functionAddress = device.getCapabilities().vkDestroyDataGraphPipelineSessionARM;
-        if (CHECKS) {
-            check(__functionAddress);
-        }
-        callPJPV(device.address(), session, pAllocator, __functionAddress);
+        var __functionAddress = device.capabilities().vkDestroyDataGraphPipelineSessionARM;
+        $.DestroyDataGraphPipelineSessionARM(__functionAddress, device.address(), session, pAllocator);
     }
 
     /** {@code void vkDestroyDataGraphPipelineSessionARM(VkDevice device, VkDataGraphPipelineSessionARM session, VkAllocationCallbacks const * pAllocator)} */
-    public static void vkDestroyDataGraphPipelineSessionARM(VkDevice device, @NativeType("VkDataGraphPipelineSessionARM") long session, @NativeType("VkAllocationCallbacks const *") @Nullable VkAllocationCallbacks pAllocator) {
+    public static void vkDestroyDataGraphPipelineSessionARM(VkDevice device, @NativeType("VkDataGraphPipelineSessionARM") long session, @Nullable @NativeType("VkAllocationCallbacks const *") VkAllocationCallbacks pAllocator) {
         nvkDestroyDataGraphPipelineSessionARM(device, session, memAddressSafe(pAllocator));
     }
 
@@ -196,15 +197,12 @@ public class ARMDataGraph {
 
     /** {@code void vkCmdDispatchDataGraphARM(VkCommandBuffer commandBuffer, VkDataGraphPipelineSessionARM session, VkDataGraphPipelineDispatchInfoARM const * pInfo)} */
     public static void nvkCmdDispatchDataGraphARM(VkCommandBuffer commandBuffer, long session, long pInfo) {
-        long __functionAddress = commandBuffer.getCapabilities().vkCmdDispatchDataGraphARM;
-        if (CHECKS) {
-            check(__functionAddress);
-        }
-        callPJPV(commandBuffer.address(), session, pInfo, __functionAddress);
+        var __functionAddress = commandBuffer.capabilities().vkCmdDispatchDataGraphARM;
+        $.CmdDispatchDataGraphARM(__functionAddress, commandBuffer.address(), session, pInfo);
     }
 
     /** {@code void vkCmdDispatchDataGraphARM(VkCommandBuffer commandBuffer, VkDataGraphPipelineSessionARM session, VkDataGraphPipelineDispatchInfoARM const * pInfo)} */
-    public static void vkCmdDispatchDataGraphARM(VkCommandBuffer commandBuffer, @NativeType("VkDataGraphPipelineSessionARM") long session, @NativeType("VkDataGraphPipelineDispatchInfoARM const *") @Nullable VkDataGraphPipelineDispatchInfoARM pInfo) {
+    public static void vkCmdDispatchDataGraphARM(VkCommandBuffer commandBuffer, @NativeType("VkDataGraphPipelineSessionARM") long session, @Nullable @NativeType("VkDataGraphPipelineDispatchInfoARM const *") VkDataGraphPipelineDispatchInfoARM pInfo) {
         nvkCmdDispatchDataGraphARM(commandBuffer, session, memAddressSafe(pInfo));
     }
 
@@ -212,16 +210,12 @@ public class ARMDataGraph {
 
     /** {@code VkResult vkGetDataGraphPipelineAvailablePropertiesARM(VkDevice device, VkDataGraphPipelineInfoARM const * pPipelineInfo, uint32_t * pPropertiesCount, VkDataGraphPipelinePropertyARM * pProperties)} */
     public static int nvkGetDataGraphPipelineAvailablePropertiesARM(VkDevice device, long pPipelineInfo, long pPropertiesCount, long pProperties) {
-        long __functionAddress = device.getCapabilities().vkGetDataGraphPipelineAvailablePropertiesARM;
-        if (CHECKS) {
-            check(__functionAddress);
-        }
-        return callPPPPI(device.address(), pPipelineInfo, pPropertiesCount, pProperties, __functionAddress);
+        var __functionAddress = device.capabilities().vkGetDataGraphPipelineAvailablePropertiesARM;
+        return $.GetDataGraphPipelineAvailablePropertiesARM(__functionAddress, device.address(), pPipelineInfo, pPropertiesCount, pProperties);
     }
 
     /** {@code VkResult vkGetDataGraphPipelineAvailablePropertiesARM(VkDevice device, VkDataGraphPipelineInfoARM const * pPipelineInfo, uint32_t * pPropertiesCount, VkDataGraphPipelinePropertyARM * pProperties)} */
-    @NativeType("VkResult")
-    public static int vkGetDataGraphPipelineAvailablePropertiesARM(VkDevice device, @NativeType("VkDataGraphPipelineInfoARM const *") VkDataGraphPipelineInfoARM pPipelineInfo, @NativeType("uint32_t *") IntBuffer pPropertiesCount, @NativeType("VkDataGraphPipelinePropertyARM *") @Nullable IntBuffer pProperties) {
+    public static @NativeType("VkResult") int vkGetDataGraphPipelineAvailablePropertiesARM(VkDevice device, @NativeType("VkDataGraphPipelineInfoARM const *") VkDataGraphPipelineInfoARM pPipelineInfo, @NativeType("uint32_t *") IntBuffer pPropertiesCount, @Nullable @NativeType("VkDataGraphPipelinePropertyARM *") IntBuffer pProperties) {
         if (CHECKS) {
             check(pPropertiesCount, 1);
             checkSafe(pProperties, pPropertiesCount.get(pPropertiesCount.position()));
@@ -233,16 +227,12 @@ public class ARMDataGraph {
 
     /** {@code VkResult vkGetDataGraphPipelinePropertiesARM(VkDevice device, VkDataGraphPipelineInfoARM const * pPipelineInfo, uint32_t propertiesCount, VkDataGraphPipelinePropertyQueryResultARM * pProperties)} */
     public static int nvkGetDataGraphPipelinePropertiesARM(VkDevice device, long pPipelineInfo, int propertiesCount, long pProperties) {
-        long __functionAddress = device.getCapabilities().vkGetDataGraphPipelinePropertiesARM;
-        if (CHECKS) {
-            check(__functionAddress);
-        }
-        return callPPPI(device.address(), pPipelineInfo, propertiesCount, pProperties, __functionAddress);
+        var __functionAddress = device.capabilities().vkGetDataGraphPipelinePropertiesARM;
+        return $.GetDataGraphPipelinePropertiesARM(__functionAddress, device.address(), pPipelineInfo, propertiesCount, pProperties);
     }
 
     /** {@code VkResult vkGetDataGraphPipelinePropertiesARM(VkDevice device, VkDataGraphPipelineInfoARM const * pPipelineInfo, uint32_t propertiesCount, VkDataGraphPipelinePropertyQueryResultARM * pProperties)} */
-    @NativeType("VkResult")
-    public static int vkGetDataGraphPipelinePropertiesARM(VkDevice device, @NativeType("VkDataGraphPipelineInfoARM const *") VkDataGraphPipelineInfoARM pPipelineInfo, @NativeType("VkDataGraphPipelinePropertyQueryResultARM *") VkDataGraphPipelinePropertyQueryResultARM.Buffer pProperties) {
+    public static @NativeType("VkResult") int vkGetDataGraphPipelinePropertiesARM(VkDevice device, @NativeType("VkDataGraphPipelineInfoARM const *") VkDataGraphPipelineInfoARM pPipelineInfo, @NativeType("VkDataGraphPipelinePropertyQueryResultARM *") VkDataGraphPipelinePropertyQueryResultARM.Buffer pProperties) {
         return nvkGetDataGraphPipelinePropertiesARM(device, pPipelineInfo.address(), pProperties.remaining(), pProperties.address());
     }
 
@@ -250,16 +240,12 @@ public class ARMDataGraph {
 
     /** {@code VkResult vkGetPhysicalDeviceQueueFamilyDataGraphPropertiesARM(VkPhysicalDevice physicalDevice, uint32_t queueFamilyIndex, uint32_t * pQueueFamilyDataGraphPropertyCount, VkQueueFamilyDataGraphPropertiesARM * pQueueFamilyDataGraphProperties)} */
     public static int nvkGetPhysicalDeviceQueueFamilyDataGraphPropertiesARM(VkPhysicalDevice physicalDevice, int queueFamilyIndex, long pQueueFamilyDataGraphPropertyCount, long pQueueFamilyDataGraphProperties) {
-        long __functionAddress = physicalDevice.getCapabilities().vkGetPhysicalDeviceQueueFamilyDataGraphPropertiesARM;
-        if (CHECKS) {
-            check(__functionAddress);
-        }
-        return callPPPI(physicalDevice.address(), queueFamilyIndex, pQueueFamilyDataGraphPropertyCount, pQueueFamilyDataGraphProperties, __functionAddress);
+        var __functionAddress = physicalDevice.capabilities().vkGetPhysicalDeviceQueueFamilyDataGraphPropertiesARM;
+        return $.GetPhysicalDeviceQueueFamilyDataGraphPropertiesARM(__functionAddress, physicalDevice.address(), queueFamilyIndex, pQueueFamilyDataGraphPropertyCount, pQueueFamilyDataGraphProperties);
     }
 
     /** {@code VkResult vkGetPhysicalDeviceQueueFamilyDataGraphPropertiesARM(VkPhysicalDevice physicalDevice, uint32_t queueFamilyIndex, uint32_t * pQueueFamilyDataGraphPropertyCount, VkQueueFamilyDataGraphPropertiesARM * pQueueFamilyDataGraphProperties)} */
-    @NativeType("VkResult")
-    public static int vkGetPhysicalDeviceQueueFamilyDataGraphPropertiesARM(VkPhysicalDevice physicalDevice, @NativeType("uint32_t") int queueFamilyIndex, @NativeType("uint32_t *") IntBuffer pQueueFamilyDataGraphPropertyCount, @NativeType("VkQueueFamilyDataGraphPropertiesARM *") VkQueueFamilyDataGraphPropertiesARM.@Nullable Buffer pQueueFamilyDataGraphProperties) {
+    public static @NativeType("VkResult") int vkGetPhysicalDeviceQueueFamilyDataGraphPropertiesARM(VkPhysicalDevice physicalDevice, @NativeType("uint32_t") int queueFamilyIndex, @NativeType("uint32_t *") IntBuffer pQueueFamilyDataGraphPropertyCount, @NativeType("VkQueueFamilyDataGraphPropertiesARM *") VkQueueFamilyDataGraphPropertiesARM.@Nullable Buffer pQueueFamilyDataGraphProperties) {
         if (CHECKS) {
             check(pQueueFamilyDataGraphPropertyCount, 1);
             checkSafe(pQueueFamilyDataGraphProperties, pQueueFamilyDataGraphPropertyCount.get(pQueueFamilyDataGraphPropertyCount.position()));
@@ -271,75 +257,13 @@ public class ARMDataGraph {
 
     /** {@code void vkGetPhysicalDeviceQueueFamilyDataGraphProcessingEnginePropertiesARM(VkPhysicalDevice physicalDevice, VkPhysicalDeviceQueueFamilyDataGraphProcessingEngineInfoARM const * pQueueFamilyDataGraphProcessingEngineInfo, VkQueueFamilyDataGraphProcessingEnginePropertiesARM * pQueueFamilyDataGraphProcessingEngineProperties)} */
     public static void nvkGetPhysicalDeviceQueueFamilyDataGraphProcessingEnginePropertiesARM(VkPhysicalDevice physicalDevice, long pQueueFamilyDataGraphProcessingEngineInfo, long pQueueFamilyDataGraphProcessingEngineProperties) {
-        long __functionAddress = physicalDevice.getCapabilities().vkGetPhysicalDeviceQueueFamilyDataGraphProcessingEnginePropertiesARM;
-        if (CHECKS) {
-            check(__functionAddress);
-        }
-        callPPPV(physicalDevice.address(), pQueueFamilyDataGraphProcessingEngineInfo, pQueueFamilyDataGraphProcessingEngineProperties, __functionAddress);
+        var __functionAddress = physicalDevice.capabilities().vkGetPhysicalDeviceQueueFamilyDataGraphProcessingEnginePropertiesARM;
+        $.GetPhysicalDeviceQueueFamilyDataGraphProcessingEnginePropertiesARM(__functionAddress, physicalDevice.address(), pQueueFamilyDataGraphProcessingEngineInfo, pQueueFamilyDataGraphProcessingEngineProperties);
     }
 
     /** {@code void vkGetPhysicalDeviceQueueFamilyDataGraphProcessingEnginePropertiesARM(VkPhysicalDevice physicalDevice, VkPhysicalDeviceQueueFamilyDataGraphProcessingEngineInfoARM const * pQueueFamilyDataGraphProcessingEngineInfo, VkQueueFamilyDataGraphProcessingEnginePropertiesARM * pQueueFamilyDataGraphProcessingEngineProperties)} */
     public static void vkGetPhysicalDeviceQueueFamilyDataGraphProcessingEnginePropertiesARM(VkPhysicalDevice physicalDevice, @NativeType("VkPhysicalDeviceQueueFamilyDataGraphProcessingEngineInfoARM const *") VkPhysicalDeviceQueueFamilyDataGraphProcessingEngineInfoARM pQueueFamilyDataGraphProcessingEngineInfo, @NativeType("VkQueueFamilyDataGraphProcessingEnginePropertiesARM *") VkQueueFamilyDataGraphProcessingEnginePropertiesARM pQueueFamilyDataGraphProcessingEngineProperties) {
         nvkGetPhysicalDeviceQueueFamilyDataGraphProcessingEnginePropertiesARM(physicalDevice, pQueueFamilyDataGraphProcessingEngineInfo.address(), pQueueFamilyDataGraphProcessingEngineProperties.address());
-    }
-
-    /** {@code VkResult vkCreateDataGraphPipelinesARM(VkDevice device, VkDeferredOperationKHR deferredOperation, VkPipelineCache pipelineCache, uint32_t createInfoCount, VkDataGraphPipelineCreateInfoARM const * pCreateInfos, VkAllocationCallbacks const * pAllocator, VkPipeline * pPipelines)} */
-    @NativeType("VkResult")
-    public static int vkCreateDataGraphPipelinesARM(VkDevice device, @NativeType("VkDeferredOperationKHR") long deferredOperation, @NativeType("VkPipelineCache") long pipelineCache, @NativeType("VkDataGraphPipelineCreateInfoARM const *") VkDataGraphPipelineCreateInfoARM.Buffer pCreateInfos, @NativeType("VkAllocationCallbacks const *") @Nullable VkAllocationCallbacks pAllocator, @NativeType("VkPipeline *") long[] pPipelines) {
-        long __functionAddress = device.getCapabilities().vkCreateDataGraphPipelinesARM;
-        if (CHECKS) {
-            check(__functionAddress);
-            check(pPipelines, pCreateInfos.remaining());
-            Struct.validate(pCreateInfos.address(), pCreateInfos.remaining(), VkDataGraphPipelineCreateInfoARM.SIZEOF, VkDataGraphPipelineCreateInfoARM::validate);
-        }
-        return callPJJPPPI(device.address(), deferredOperation, pipelineCache, pCreateInfos.remaining(), pCreateInfos.address(), memAddressSafe(pAllocator), pPipelines, __functionAddress);
-    }
-
-    /** {@code VkResult vkCreateDataGraphPipelineSessionARM(VkDevice device, VkDataGraphPipelineSessionCreateInfoARM const * pCreateInfo, VkAllocationCallbacks const * pAllocator, VkDataGraphPipelineSessionARM * pSession)} */
-    @NativeType("VkResult")
-    public static int vkCreateDataGraphPipelineSessionARM(VkDevice device, @NativeType("VkDataGraphPipelineSessionCreateInfoARM const *") VkDataGraphPipelineSessionCreateInfoARM pCreateInfo, @NativeType("VkAllocationCallbacks const *") @Nullable VkAllocationCallbacks pAllocator, @NativeType("VkDataGraphPipelineSessionARM *") long[] pSession) {
-        long __functionAddress = device.getCapabilities().vkCreateDataGraphPipelineSessionARM;
-        if (CHECKS) {
-            check(__functionAddress);
-            check(pSession, 1);
-        }
-        return callPPPPI(device.address(), pCreateInfo.address(), memAddressSafe(pAllocator), pSession, __functionAddress);
-    }
-
-    /** {@code VkResult vkGetDataGraphPipelineSessionBindPointRequirementsARM(VkDevice device, VkDataGraphPipelineSessionBindPointRequirementsInfoARM const * pInfo, uint32_t * pBindPointRequirementCount, VkDataGraphPipelineSessionBindPointRequirementARM * pBindPointRequirements)} */
-    @NativeType("VkResult")
-    public static int vkGetDataGraphPipelineSessionBindPointRequirementsARM(VkDevice device, @NativeType("VkDataGraphPipelineSessionBindPointRequirementsInfoARM const *") VkDataGraphPipelineSessionBindPointRequirementsInfoARM pInfo, @NativeType("uint32_t *") int[] pBindPointRequirementCount, @NativeType("VkDataGraphPipelineSessionBindPointRequirementARM *") VkDataGraphPipelineSessionBindPointRequirementARM.@Nullable Buffer pBindPointRequirements) {
-        long __functionAddress = device.getCapabilities().vkGetDataGraphPipelineSessionBindPointRequirementsARM;
-        if (CHECKS) {
-            check(__functionAddress);
-            check(pBindPointRequirementCount, 1);
-            checkSafe(pBindPointRequirements, pBindPointRequirementCount[0]);
-        }
-        return callPPPPI(device.address(), pInfo.address(), pBindPointRequirementCount, memAddressSafe(pBindPointRequirements), __functionAddress);
-    }
-
-    /** {@code VkResult vkGetDataGraphPipelineAvailablePropertiesARM(VkDevice device, VkDataGraphPipelineInfoARM const * pPipelineInfo, uint32_t * pPropertiesCount, VkDataGraphPipelinePropertyARM * pProperties)} */
-    @NativeType("VkResult")
-    public static int vkGetDataGraphPipelineAvailablePropertiesARM(VkDevice device, @NativeType("VkDataGraphPipelineInfoARM const *") VkDataGraphPipelineInfoARM pPipelineInfo, @NativeType("uint32_t *") int[] pPropertiesCount, @NativeType("VkDataGraphPipelinePropertyARM *") int @Nullable [] pProperties) {
-        long __functionAddress = device.getCapabilities().vkGetDataGraphPipelineAvailablePropertiesARM;
-        if (CHECKS) {
-            check(__functionAddress);
-            check(pPropertiesCount, 1);
-            checkSafe(pProperties, pPropertiesCount[0]);
-        }
-        return callPPPPI(device.address(), pPipelineInfo.address(), pPropertiesCount, pProperties, __functionAddress);
-    }
-
-    /** {@code VkResult vkGetPhysicalDeviceQueueFamilyDataGraphPropertiesARM(VkPhysicalDevice physicalDevice, uint32_t queueFamilyIndex, uint32_t * pQueueFamilyDataGraphPropertyCount, VkQueueFamilyDataGraphPropertiesARM * pQueueFamilyDataGraphProperties)} */
-    @NativeType("VkResult")
-    public static int vkGetPhysicalDeviceQueueFamilyDataGraphPropertiesARM(VkPhysicalDevice physicalDevice, @NativeType("uint32_t") int queueFamilyIndex, @NativeType("uint32_t *") int[] pQueueFamilyDataGraphPropertyCount, @NativeType("VkQueueFamilyDataGraphPropertiesARM *") VkQueueFamilyDataGraphPropertiesARM.@Nullable Buffer pQueueFamilyDataGraphProperties) {
-        long __functionAddress = physicalDevice.getCapabilities().vkGetPhysicalDeviceQueueFamilyDataGraphPropertiesARM;
-        if (CHECKS) {
-            check(__functionAddress);
-            check(pQueueFamilyDataGraphPropertyCount, 1);
-            checkSafe(pQueueFamilyDataGraphProperties, pQueueFamilyDataGraphPropertyCount[0]);
-        }
-        return callPPPI(physicalDevice.address(), queueFamilyIndex, pQueueFamilyDataGraphPropertyCount, memAddressSafe(pQueueFamilyDataGraphProperties), __functionAddress);
     }
 
 }

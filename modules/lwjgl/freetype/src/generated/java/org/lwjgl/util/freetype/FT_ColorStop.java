@@ -13,7 +13,6 @@ import org.lwjgl.*;
 import org.lwjgl.system.*;
 
 import static org.lwjgl.system.MemoryUtil.*;
-import static org.lwjgl.system.MemoryStack.*;
 
 /**
  * <pre><code>
@@ -38,7 +37,7 @@ public class FT_ColorStop extends Struct<FT_ColorStop> implements NativeResource
     static {
         FT_ColorIndex.createSafe(NULL);
 
-        Layout layout = __struct(
+        var layout = __struct(
             __member(CLONG_SIZE),
             __member(FT_ColorIndex.SIZEOF, FT_ColorIndex.ALIGNOF)
         );
@@ -66,15 +65,15 @@ public class FT_ColorStop extends Struct<FT_ColorStop> implements NativeResource
      * <p>The created instance holds a strong reference to the container object.</p>
      */
     public FT_ColorStop(ByteBuffer container) {
-        super(memAddress(container), __checkContainer(container, SIZEOF));
+        __checkContainer(container, SIZEOF);
+        super(memAddress(container), container);
     }
 
     @Override
     public int sizeof() { return SIZEOF; }
 
     /** @return the value of the {@code stop_offset} field. */
-    @NativeType("FT_Fixed")
-    public long stop_offset() { return nstop_offset(address()); }
+    public @NativeType("FT_Fixed") long stop_offset() { return nstop_offset(address()); }
     /** @return a {@link FT_ColorIndex} view of the {@code color} field. */
     public FT_ColorIndex color() { return ncolor(address()); }
 
@@ -92,7 +91,7 @@ public class FT_ColorStop extends Struct<FT_ColorStop> implements NativeResource
 
     /** Returns a new {@code FT_ColorStop} instance allocated with {@link BufferUtils}. */
     public static FT_ColorStop create() {
-        ByteBuffer container = BufferUtils.createByteBuffer(SIZEOF);
+        var container = BufferUtils.createByteBuffer(SIZEOF);
         return new FT_ColorStop(memAddress(container), container);
     }
 
@@ -130,7 +129,7 @@ public class FT_ColorStop extends Struct<FT_ColorStop> implements NativeResource
      * @param capacity the buffer capacity
      */
     public static FT_ColorStop.Buffer create(int capacity) {
-        ByteBuffer container = __create(capacity, SIZEOF);
+        var container = __create(capacity, SIZEOF);
         return new Buffer(memAddress(container), container, -1, 0, capacity, capacity);
     }
 
@@ -189,9 +188,9 @@ public class FT_ColorStop extends Struct<FT_ColorStop> implements NativeResource
 
     // -----------------------------------
 
-    /** Unsafe version of {@link #stop_offset}. */
+    /** Unsafe version of {@link #stop_offset() stop_offset}. */
     public static long nstop_offset(long struct) { return memGetCLong(struct + FT_ColorStop.STOP_OFFSET); }
-    /** Unsafe version of {@link #color}. */
+    /** Unsafe version of {@link #color() color}. */
     public static FT_ColorIndex ncolor(long struct) { return FT_ColorIndex.create(struct + FT_ColorStop.COLOR); }
 
     // -----------------------------------
@@ -238,8 +237,7 @@ public class FT_ColorStop extends Struct<FT_ColorStop> implements NativeResource
         }
 
         /** @return the value of the {@code stop_offset} field. */
-        @NativeType("FT_Fixed")
-        public long stop_offset() { return FT_ColorStop.nstop_offset(address()); }
+        public @NativeType("FT_Fixed") long stop_offset() { return FT_ColorStop.nstop_offset(address()); }
         /** @return a {@link FT_ColorIndex} view of the {@code color} field. */
         public FT_ColorIndex color() { return FT_ColorStop.ncolor(address()); }
 

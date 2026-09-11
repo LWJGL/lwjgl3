@@ -14,7 +14,6 @@ import org.lwjgl.system.*;
 
 import static org.lwjgl.system.Checks.*;
 import static org.lwjgl.system.MemoryUtil.*;
-import static org.lwjgl.system.MemoryStack.*;
 
 /**
  * <pre><code>
@@ -66,7 +65,7 @@ public class GLSLangInput extends Struct<GLSLangInput> implements NativeResource
     static {
         GLSLIncludeCallbacks.createSafe(NULL);
 
-        Layout layout = __struct(
+        var layout = __struct(
             __member(4),
             __member(4),
             __member(4),
@@ -120,59 +119,45 @@ public class GLSLangInput extends Struct<GLSLangInput> implements NativeResource
      * <p>The created instance holds a strong reference to the container object.</p>
      */
     public GLSLangInput(ByteBuffer container) {
-        super(memAddress(container), __checkContainer(container, SIZEOF));
+        __checkContainer(container, SIZEOF);
+        super(memAddress(container), container);
     }
 
     @Override
     public int sizeof() { return SIZEOF; }
 
     /** @return the value of the {@code language} field. */
-    @NativeType("glslang_source_t")
-    public int language() { return nlanguage(address()); }
+    public @NativeType("glslang_source_t") int language() { return nlanguage(address()); }
     /** @return the value of the {@code stage} field. */
-    @NativeType("glslang_stage_t")
-    public int stage() { return nstage(address()); }
+    public @NativeType("glslang_stage_t") int stage() { return nstage(address()); }
     /** @return the value of the {@code client} field. */
-    @NativeType("glslang_client_t")
-    public int client() { return nclient(address()); }
+    public @NativeType("glslang_client_t") int client() { return nclient(address()); }
     /** @return the value of the {@code client_version} field. */
-    @NativeType("glslang_target_client_version_t")
-    public int client_version() { return nclient_version(address()); }
+    public @NativeType("glslang_target_client_version_t") int client_version() { return nclient_version(address()); }
     /** @return the value of the {@code target_language} field. */
-    @NativeType("glslang_target_language_t")
-    public int target_language() { return ntarget_language(address()); }
+    public @NativeType("glslang_target_language_t") int target_language() { return ntarget_language(address()); }
     /** @return the value of the {@code target_language_version} field. */
-    @NativeType("glslang_target_language_version_t")
-    public int target_language_version() { return ntarget_language_version(address()); }
+    public @NativeType("glslang_target_language_version_t") int target_language_version() { return ntarget_language_version(address()); }
     /** @return a {@link ByteBuffer} view of the null-terminated string pointed to by the {@code code} field. */
-    @NativeType("char const *")
-    public @Nullable ByteBuffer code() { return ncode(address()); }
+    public @Nullable @NativeType("char const *") ByteBuffer code() { return ncode(address()); }
     /** @return the null-terminated string pointed to by the {@code code} field. */
-    @NativeType("char const *")
-    public @Nullable String codeString() { return ncodeString(address()); }
+    public @Nullable @NativeType("char const *") String codeString() { return ncodeString(address()); }
     /** @return the value of the {@code default_version} field. */
     public int default_version() { return ndefault_version(address()); }
     /** @return the value of the {@code default_profile} field. */
-    @NativeType("glslang_profile_t")
-    public int default_profile() { return ndefault_profile(address()); }
+    public @NativeType("glslang_profile_t") int default_profile() { return ndefault_profile(address()); }
     /** @return the value of the {@code force_default_version_and_profile} field. */
-    @NativeType("int")
-    public boolean force_default_version_and_profile() { return nforce_default_version_and_profile(address()) != 0; }
+    public @NativeType("int") boolean force_default_version_and_profile() { return nforce_default_version_and_profile(address()) != 0; }
     /** @return the value of the {@code forward_compatible} field. */
-    @NativeType("int")
-    public boolean forward_compatible() { return nforward_compatible(address()) != 0; }
+    public @NativeType("int") boolean forward_compatible() { return nforward_compatible(address()) != 0; }
     /** @return the value of the {@code messages} field. */
-    @NativeType("glslang_messages_t")
-    public int messages() { return nmessages(address()); }
+    public @NativeType("glslang_messages_t") int messages() { return nmessages(address()); }
     /** @return a {@link GLSLangResource} view of the struct pointed to by the {@code resource} field. */
-    @NativeType("glslang_resource_t const *")
-    public @Nullable GLSLangResource resource() { return nresource(address()); }
+    public @Nullable @NativeType("glslang_resource_t const *") GLSLangResource resource() { return nresource(address()); }
     /** @return a {@link GLSLIncludeCallbacks} view of the {@code callbacks} field. */
-    @NativeType("glsl_include_callbacks_t")
-    public GLSLIncludeCallbacks callbacks() { return ncallbacks(address()); }
+    public @NativeType("glsl_include_callbacks_t") GLSLIncludeCallbacks callbacks() { return ncallbacks(address()); }
     /** @return the value of the {@code callbacks_ctx} field. */
-    @NativeType("void *")
-    public long callbacks_ctx() { return ncallbacks_ctx(address()); }
+    public @NativeType("void *") long callbacks_ctx() { return ncallbacks_ctx(address()); }
 
     /** Sets the specified value to the {@code language} field. */
     public GLSLangInput language(@NativeType("glslang_source_t") int value) { nlanguage(address(), value); return this; }
@@ -240,7 +225,6 @@ public class GLSLangInput extends Struct<GLSLangInput> implements NativeResource
         resource(resource);
         callbacks(callbacks);
         callbacks_ctx(callbacks_ctx);
-
         return this;
     }
 
@@ -270,7 +254,7 @@ public class GLSLangInput extends Struct<GLSLangInput> implements NativeResource
 
     /** Returns a new {@code GLSLangInput} instance allocated with {@link BufferUtils}. */
     public static GLSLangInput create() {
-        ByteBuffer container = BufferUtils.createByteBuffer(SIZEOF);
+        var container = BufferUtils.createByteBuffer(SIZEOF);
         return new GLSLangInput(memAddress(container), container);
     }
 
@@ -308,7 +292,7 @@ public class GLSLangInput extends Struct<GLSLangInput> implements NativeResource
      * @param capacity the buffer capacity
      */
     public static GLSLangInput.Buffer create(int capacity) {
-        ByteBuffer container = __create(capacity, SIZEOF);
+        var container = __create(capacity, SIZEOF);
         return new Buffer(memAddress(container), container, -1, 0, capacity, capacity);
     }
 
@@ -367,37 +351,37 @@ public class GLSLangInput extends Struct<GLSLangInput> implements NativeResource
 
     // -----------------------------------
 
-    /** Unsafe version of {@link #language}. */
+    /** Unsafe version of {@link #language() language}. */
     public static int nlanguage(long struct) { return memGetInt(struct + GLSLangInput.LANGUAGE); }
-    /** Unsafe version of {@link #stage}. */
+    /** Unsafe version of {@link #stage() stage}. */
     public static int nstage(long struct) { return memGetInt(struct + GLSLangInput.STAGE); }
-    /** Unsafe version of {@link #client}. */
+    /** Unsafe version of {@link #client() client}. */
     public static int nclient(long struct) { return memGetInt(struct + GLSLangInput.CLIENT); }
-    /** Unsafe version of {@link #client_version}. */
+    /** Unsafe version of {@link #client_version() client_version}. */
     public static int nclient_version(long struct) { return memGetInt(struct + GLSLangInput.CLIENT_VERSION); }
-    /** Unsafe version of {@link #target_language}. */
+    /** Unsafe version of {@link #target_language() target_language}. */
     public static int ntarget_language(long struct) { return memGetInt(struct + GLSLangInput.TARGET_LANGUAGE); }
-    /** Unsafe version of {@link #target_language_version}. */
+    /** Unsafe version of {@link #target_language_version() target_language_version}. */
     public static int ntarget_language_version(long struct) { return memGetInt(struct + GLSLangInput.TARGET_LANGUAGE_VERSION); }
-    /** Unsafe version of {@link #code}. */
+    /** Unsafe version of {@link #code() code}. */
     public static @Nullable ByteBuffer ncode(long struct) { return memByteBufferNT1Safe(memGetAddress(struct + GLSLangInput.CODE)); }
-    /** Unsafe version of {@link #codeString}. */
+    /** Unsafe version of {@link #codeString() codeString}. */
     public static @Nullable String ncodeString(long struct) { return memUTF8Safe(memGetAddress(struct + GLSLangInput.CODE)); }
-    /** Unsafe version of {@link #default_version}. */
+    /** Unsafe version of {@link #default_version() default_version}. */
     public static int ndefault_version(long struct) { return memGetInt(struct + GLSLangInput.DEFAULT_VERSION); }
-    /** Unsafe version of {@link #default_profile}. */
+    /** Unsafe version of {@link #default_profile() default_profile}. */
     public static int ndefault_profile(long struct) { return memGetInt(struct + GLSLangInput.DEFAULT_PROFILE); }
-    /** Unsafe version of {@link #force_default_version_and_profile}. */
+    /** Unsafe version of {@link #force_default_version_and_profile() force_default_version_and_profile}. */
     public static int nforce_default_version_and_profile(long struct) { return memGetInt(struct + GLSLangInput.FORCE_DEFAULT_VERSION_AND_PROFILE); }
-    /** Unsafe version of {@link #forward_compatible}. */
+    /** Unsafe version of {@link #forward_compatible() forward_compatible}. */
     public static int nforward_compatible(long struct) { return memGetInt(struct + GLSLangInput.FORWARD_COMPATIBLE); }
-    /** Unsafe version of {@link #messages}. */
+    /** Unsafe version of {@link #messages() messages}. */
     public static int nmessages(long struct) { return memGetInt(struct + GLSLangInput.MESSAGES); }
-    /** Unsafe version of {@link #resource}. */
+    /** Unsafe version of {@link #resource() resource}. */
     public static @Nullable GLSLangResource nresource(long struct) { return GLSLangResource.createSafe(memGetAddress(struct + GLSLangInput.RESOURCE)); }
-    /** Unsafe version of {@link #callbacks}. */
+    /** Unsafe version of {@link #callbacks() callbacks}. */
     public static GLSLIncludeCallbacks ncallbacks(long struct) { return GLSLIncludeCallbacks.create(struct + GLSLangInput.CALLBACKS); }
-    /** Unsafe version of {@link #callbacks_ctx}. */
+    /** Unsafe version of {@link #callbacks_ctx() callbacks_ctx}. */
     public static long ncallbacks_ctx(long struct) { return memGetAddress(struct + GLSLangInput.CALLBACKS_CTX); }
 
     /** Unsafe version of {@link #language(int) language}. */
@@ -414,7 +398,9 @@ public class GLSLangInput extends Struct<GLSLangInput> implements NativeResource
     public static void ntarget_language_version(long struct, int value) { memPutInt(struct + GLSLangInput.TARGET_LANGUAGE_VERSION, value); }
     /** Unsafe version of {@link #code(ByteBuffer) code}. */
     public static void ncode(long struct, @Nullable ByteBuffer value) {
-        if (CHECKS) { checkNT1Safe(value); }
+        if (CHECKS) {
+            checkNT1Safe(value);
+        }
         memPutAddress(struct + GLSLangInput.CODE, memAddressSafe(value));
     }
     /** Unsafe version of {@link #default_version(int) default_version}. */
@@ -478,52 +464,37 @@ public class GLSLangInput extends Struct<GLSLangInput> implements NativeResource
         }
 
         /** @return the value of the {@code language} field. */
-        @NativeType("glslang_source_t")
-        public int language() { return GLSLangInput.nlanguage(address()); }
+        public @NativeType("glslang_source_t") int language() { return GLSLangInput.nlanguage(address()); }
         /** @return the value of the {@code stage} field. */
-        @NativeType("glslang_stage_t")
-        public int stage() { return GLSLangInput.nstage(address()); }
+        public @NativeType("glslang_stage_t") int stage() { return GLSLangInput.nstage(address()); }
         /** @return the value of the {@code client} field. */
-        @NativeType("glslang_client_t")
-        public int client() { return GLSLangInput.nclient(address()); }
+        public @NativeType("glslang_client_t") int client() { return GLSLangInput.nclient(address()); }
         /** @return the value of the {@code client_version} field. */
-        @NativeType("glslang_target_client_version_t")
-        public int client_version() { return GLSLangInput.nclient_version(address()); }
+        public @NativeType("glslang_target_client_version_t") int client_version() { return GLSLangInput.nclient_version(address()); }
         /** @return the value of the {@code target_language} field. */
-        @NativeType("glslang_target_language_t")
-        public int target_language() { return GLSLangInput.ntarget_language(address()); }
+        public @NativeType("glslang_target_language_t") int target_language() { return GLSLangInput.ntarget_language(address()); }
         /** @return the value of the {@code target_language_version} field. */
-        @NativeType("glslang_target_language_version_t")
-        public int target_language_version() { return GLSLangInput.ntarget_language_version(address()); }
+        public @NativeType("glslang_target_language_version_t") int target_language_version() { return GLSLangInput.ntarget_language_version(address()); }
         /** @return a {@link ByteBuffer} view of the null-terminated string pointed to by the {@code code} field. */
-        @NativeType("char const *")
-        public @Nullable ByteBuffer code() { return GLSLangInput.ncode(address()); }
+        public @Nullable @NativeType("char const *") ByteBuffer code() { return GLSLangInput.ncode(address()); }
         /** @return the null-terminated string pointed to by the {@code code} field. */
-        @NativeType("char const *")
-        public @Nullable String codeString() { return GLSLangInput.ncodeString(address()); }
+        public @Nullable @NativeType("char const *") String codeString() { return GLSLangInput.ncodeString(address()); }
         /** @return the value of the {@code default_version} field. */
         public int default_version() { return GLSLangInput.ndefault_version(address()); }
         /** @return the value of the {@code default_profile} field. */
-        @NativeType("glslang_profile_t")
-        public int default_profile() { return GLSLangInput.ndefault_profile(address()); }
+        public @NativeType("glslang_profile_t") int default_profile() { return GLSLangInput.ndefault_profile(address()); }
         /** @return the value of the {@code force_default_version_and_profile} field. */
-        @NativeType("int")
-        public boolean force_default_version_and_profile() { return GLSLangInput.nforce_default_version_and_profile(address()) != 0; }
+        public @NativeType("int") boolean force_default_version_and_profile() { return GLSLangInput.nforce_default_version_and_profile(address()) != 0; }
         /** @return the value of the {@code forward_compatible} field. */
-        @NativeType("int")
-        public boolean forward_compatible() { return GLSLangInput.nforward_compatible(address()) != 0; }
+        public @NativeType("int") boolean forward_compatible() { return GLSLangInput.nforward_compatible(address()) != 0; }
         /** @return the value of the {@code messages} field. */
-        @NativeType("glslang_messages_t")
-        public int messages() { return GLSLangInput.nmessages(address()); }
+        public @NativeType("glslang_messages_t") int messages() { return GLSLangInput.nmessages(address()); }
         /** @return a {@link GLSLangResource} view of the struct pointed to by the {@code resource} field. */
-        @NativeType("glslang_resource_t const *")
-        public @Nullable GLSLangResource resource() { return GLSLangInput.nresource(address()); }
+        public @Nullable @NativeType("glslang_resource_t const *") GLSLangResource resource() { return GLSLangInput.nresource(address()); }
         /** @return a {@link GLSLIncludeCallbacks} view of the {@code callbacks} field. */
-        @NativeType("glsl_include_callbacks_t")
-        public GLSLIncludeCallbacks callbacks() { return GLSLangInput.ncallbacks(address()); }
+        public @NativeType("glsl_include_callbacks_t") GLSLIncludeCallbacks callbacks() { return GLSLangInput.ncallbacks(address()); }
         /** @return the value of the {@code callbacks_ctx} field. */
-        @NativeType("void *")
-        public long callbacks_ctx() { return GLSLangInput.ncallbacks_ctx(address()); }
+        public @NativeType("void *") long callbacks_ctx() { return GLSLangInput.ncallbacks_ctx(address()); }
 
         /** Sets the specified value to the {@code language} field. */
         public GLSLangInput.Buffer language(@NativeType("glslang_source_t") int value) { GLSLangInput.nlanguage(address(), value); return this; }

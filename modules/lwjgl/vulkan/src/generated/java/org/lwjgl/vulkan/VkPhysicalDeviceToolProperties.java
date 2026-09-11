@@ -13,8 +13,6 @@ import org.lwjgl.*;
 import org.lwjgl.system.*;
 
 import static org.lwjgl.system.MemoryUtil.*;
-import static org.lwjgl.system.MemoryStack.*;
-
 import static org.lwjgl.vulkan.VK10.*;
 
 /**
@@ -48,7 +46,7 @@ public class VkPhysicalDeviceToolProperties extends Struct<VkPhysicalDeviceToolP
         LAYER;
 
     static {
-        Layout layout = __struct(
+        var layout = __struct(
             __member(4),
             __member(POINTER_SIZE),
             __array(1, VK_MAX_EXTENSION_NAME_SIZE),
@@ -86,45 +84,35 @@ public class VkPhysicalDeviceToolProperties extends Struct<VkPhysicalDeviceToolP
      * <p>The created instance holds a strong reference to the container object.</p>
      */
     public VkPhysicalDeviceToolProperties(ByteBuffer container) {
-        super(memAddress(container), __checkContainer(container, SIZEOF));
+        __checkContainer(container, SIZEOF);
+        super(memAddress(container), container);
     }
 
     @Override
     public int sizeof() { return SIZEOF; }
 
     /** @return the value of the {@code sType} field. */
-    @NativeType("VkStructureType")
-    public int sType() { return nsType(address()); }
+    public @NativeType("VkStructureType") int sType() { return nsType(address()); }
     /** @return the value of the {@code pNext} field. */
-    @NativeType("void *")
-    public long pNext() { return npNext(address()); }
+    public @NativeType("void *") long pNext() { return npNext(address()); }
     /** @return a {@link ByteBuffer} view of the {@code name} field. */
-    @NativeType("char[VK_MAX_EXTENSION_NAME_SIZE]")
-    public ByteBuffer name() { return nname(address()); }
+    public @NativeType("char[VK_MAX_EXTENSION_NAME_SIZE]") ByteBuffer name() { return nname(address()); }
     /** @return the null-terminated string stored in the {@code name} field. */
-    @NativeType("char[VK_MAX_EXTENSION_NAME_SIZE]")
-    public String nameString() { return nnameString(address()); }
+    public @NativeType("char[VK_MAX_EXTENSION_NAME_SIZE]") String nameString() { return nnameString(address()); }
     /** @return a {@link ByteBuffer} view of the {@code version} field. */
-    @NativeType("char[VK_MAX_EXTENSION_NAME_SIZE]")
-    public ByteBuffer version() { return nversion(address()); }
+    public @NativeType("char[VK_MAX_EXTENSION_NAME_SIZE]") ByteBuffer version() { return nversion(address()); }
     /** @return the null-terminated string stored in the {@code version} field. */
-    @NativeType("char[VK_MAX_EXTENSION_NAME_SIZE]")
-    public String versionString() { return nversionString(address()); }
+    public @NativeType("char[VK_MAX_EXTENSION_NAME_SIZE]") String versionString() { return nversionString(address()); }
     /** @return the value of the {@code purposes} field. */
-    @NativeType("VkToolPurposeFlags")
-    public int purposes() { return npurposes(address()); }
+    public @NativeType("VkToolPurposeFlags") int purposes() { return npurposes(address()); }
     /** @return a {@link ByteBuffer} view of the {@code description} field. */
-    @NativeType("char[VK_MAX_DESCRIPTION_SIZE]")
-    public ByteBuffer description() { return ndescription(address()); }
+    public @NativeType("char[VK_MAX_DESCRIPTION_SIZE]") ByteBuffer description() { return ndescription(address()); }
     /** @return the null-terminated string stored in the {@code description} field. */
-    @NativeType("char[VK_MAX_DESCRIPTION_SIZE]")
-    public String descriptionString() { return ndescriptionString(address()); }
+    public @NativeType("char[VK_MAX_DESCRIPTION_SIZE]") String descriptionString() { return ndescriptionString(address()); }
     /** @return a {@link ByteBuffer} view of the {@code layer} field. */
-    @NativeType("char[VK_MAX_EXTENSION_NAME_SIZE]")
-    public ByteBuffer layer() { return nlayer(address()); }
+    public @NativeType("char[VK_MAX_EXTENSION_NAME_SIZE]") ByteBuffer layer() { return nlayer(address()); }
     /** @return the null-terminated string stored in the {@code layer} field. */
-    @NativeType("char[VK_MAX_EXTENSION_NAME_SIZE]")
-    public String layerString() { return nlayerString(address()); }
+    public @NativeType("char[VK_MAX_EXTENSION_NAME_SIZE]") String layerString() { return nlayerString(address()); }
 
     /** Sets the specified value to the {@code sType} field. */
     public VkPhysicalDeviceToolProperties sType(@NativeType("VkStructureType") int value) { nsType(address(), value); return this; }
@@ -140,7 +128,6 @@ public class VkPhysicalDeviceToolProperties extends Struct<VkPhysicalDeviceToolP
     ) {
         sType(sType);
         pNext(pNext);
-
         return this;
     }
 
@@ -170,7 +157,7 @@ public class VkPhysicalDeviceToolProperties extends Struct<VkPhysicalDeviceToolP
 
     /** Returns a new {@code VkPhysicalDeviceToolProperties} instance allocated with {@link BufferUtils}. */
     public static VkPhysicalDeviceToolProperties create() {
-        ByteBuffer container = BufferUtils.createByteBuffer(SIZEOF);
+        var container = BufferUtils.createByteBuffer(SIZEOF);
         return new VkPhysicalDeviceToolProperties(memAddress(container), container);
     }
 
@@ -208,7 +195,7 @@ public class VkPhysicalDeviceToolProperties extends Struct<VkPhysicalDeviceToolP
      * @param capacity the buffer capacity
      */
     public static VkPhysicalDeviceToolProperties.Buffer create(int capacity) {
-        ByteBuffer container = __create(capacity, SIZEOF);
+        var container = __create(capacity, SIZEOF);
         return new Buffer(memAddress(container), container, -1, 0, capacity, capacity);
     }
 
@@ -267,27 +254,27 @@ public class VkPhysicalDeviceToolProperties extends Struct<VkPhysicalDeviceToolP
 
     // -----------------------------------
 
-    /** Unsafe version of {@link #sType}. */
+    /** Unsafe version of {@link #sType() sType}. */
     public static int nsType(long struct) { return memGetInt(struct + VkPhysicalDeviceToolProperties.STYPE); }
-    /** Unsafe version of {@link #pNext}. */
+    /** Unsafe version of {@link #pNext() pNext}. */
     public static long npNext(long struct) { return memGetAddress(struct + VkPhysicalDeviceToolProperties.PNEXT); }
-    /** Unsafe version of {@link #name}. */
+    /** Unsafe version of {@link #name() name}. */
     public static ByteBuffer nname(long struct) { return memByteBuffer(struct + VkPhysicalDeviceToolProperties.NAME, VK_MAX_EXTENSION_NAME_SIZE); }
-    /** Unsafe version of {@link #nameString}. */
+    /** Unsafe version of {@link #nameString() nameString}. */
     public static String nnameString(long struct) { return memUTF8(struct + VkPhysicalDeviceToolProperties.NAME); }
-    /** Unsafe version of {@link #version}. */
+    /** Unsafe version of {@link #version() version}. */
     public static ByteBuffer nversion(long struct) { return memByteBuffer(struct + VkPhysicalDeviceToolProperties.VERSION, VK_MAX_EXTENSION_NAME_SIZE); }
-    /** Unsafe version of {@link #versionString}. */
+    /** Unsafe version of {@link #versionString() versionString}. */
     public static String nversionString(long struct) { return memUTF8(struct + VkPhysicalDeviceToolProperties.VERSION); }
-    /** Unsafe version of {@link #purposes}. */
+    /** Unsafe version of {@link #purposes() purposes}. */
     public static int npurposes(long struct) { return memGetInt(struct + VkPhysicalDeviceToolProperties.PURPOSES); }
-    /** Unsafe version of {@link #description}. */
+    /** Unsafe version of {@link #description() description}. */
     public static ByteBuffer ndescription(long struct) { return memByteBuffer(struct + VkPhysicalDeviceToolProperties.DESCRIPTION, VK_MAX_DESCRIPTION_SIZE); }
-    /** Unsafe version of {@link #descriptionString}. */
+    /** Unsafe version of {@link #descriptionString() descriptionString}. */
     public static String ndescriptionString(long struct) { return memUTF8(struct + VkPhysicalDeviceToolProperties.DESCRIPTION); }
-    /** Unsafe version of {@link #layer}. */
+    /** Unsafe version of {@link #layer() layer}. */
     public static ByteBuffer nlayer(long struct) { return memByteBuffer(struct + VkPhysicalDeviceToolProperties.LAYER, VK_MAX_EXTENSION_NAME_SIZE); }
-    /** Unsafe version of {@link #layerString}. */
+    /** Unsafe version of {@link #layerString() layerString}. */
     public static String nlayerString(long struct) { return memUTF8(struct + VkPhysicalDeviceToolProperties.LAYER); }
 
     /** Unsafe version of {@link #sType(int) sType}. */
@@ -339,38 +326,27 @@ public class VkPhysicalDeviceToolProperties extends Struct<VkPhysicalDeviceToolP
         }
 
         /** @return the value of the {@code sType} field. */
-        @NativeType("VkStructureType")
-        public int sType() { return VkPhysicalDeviceToolProperties.nsType(address()); }
+        public @NativeType("VkStructureType") int sType() { return VkPhysicalDeviceToolProperties.nsType(address()); }
         /** @return the value of the {@code pNext} field. */
-        @NativeType("void *")
-        public long pNext() { return VkPhysicalDeviceToolProperties.npNext(address()); }
+        public @NativeType("void *") long pNext() { return VkPhysicalDeviceToolProperties.npNext(address()); }
         /** @return a {@link ByteBuffer} view of the {@code name} field. */
-        @NativeType("char[VK_MAX_EXTENSION_NAME_SIZE]")
-        public ByteBuffer name() { return VkPhysicalDeviceToolProperties.nname(address()); }
+        public @NativeType("char[VK_MAX_EXTENSION_NAME_SIZE]") ByteBuffer name() { return VkPhysicalDeviceToolProperties.nname(address()); }
         /** @return the null-terminated string stored in the {@code name} field. */
-        @NativeType("char[VK_MAX_EXTENSION_NAME_SIZE]")
-        public String nameString() { return VkPhysicalDeviceToolProperties.nnameString(address()); }
+        public @NativeType("char[VK_MAX_EXTENSION_NAME_SIZE]") String nameString() { return VkPhysicalDeviceToolProperties.nnameString(address()); }
         /** @return a {@link ByteBuffer} view of the {@code version} field. */
-        @NativeType("char[VK_MAX_EXTENSION_NAME_SIZE]")
-        public ByteBuffer version() { return VkPhysicalDeviceToolProperties.nversion(address()); }
+        public @NativeType("char[VK_MAX_EXTENSION_NAME_SIZE]") ByteBuffer version() { return VkPhysicalDeviceToolProperties.nversion(address()); }
         /** @return the null-terminated string stored in the {@code version} field. */
-        @NativeType("char[VK_MAX_EXTENSION_NAME_SIZE]")
-        public String versionString() { return VkPhysicalDeviceToolProperties.nversionString(address()); }
+        public @NativeType("char[VK_MAX_EXTENSION_NAME_SIZE]") String versionString() { return VkPhysicalDeviceToolProperties.nversionString(address()); }
         /** @return the value of the {@code purposes} field. */
-        @NativeType("VkToolPurposeFlags")
-        public int purposes() { return VkPhysicalDeviceToolProperties.npurposes(address()); }
+        public @NativeType("VkToolPurposeFlags") int purposes() { return VkPhysicalDeviceToolProperties.npurposes(address()); }
         /** @return a {@link ByteBuffer} view of the {@code description} field. */
-        @NativeType("char[VK_MAX_DESCRIPTION_SIZE]")
-        public ByteBuffer description() { return VkPhysicalDeviceToolProperties.ndescription(address()); }
+        public @NativeType("char[VK_MAX_DESCRIPTION_SIZE]") ByteBuffer description() { return VkPhysicalDeviceToolProperties.ndescription(address()); }
         /** @return the null-terminated string stored in the {@code description} field. */
-        @NativeType("char[VK_MAX_DESCRIPTION_SIZE]")
-        public String descriptionString() { return VkPhysicalDeviceToolProperties.ndescriptionString(address()); }
+        public @NativeType("char[VK_MAX_DESCRIPTION_SIZE]") String descriptionString() { return VkPhysicalDeviceToolProperties.ndescriptionString(address()); }
         /** @return a {@link ByteBuffer} view of the {@code layer} field. */
-        @NativeType("char[VK_MAX_EXTENSION_NAME_SIZE]")
-        public ByteBuffer layer() { return VkPhysicalDeviceToolProperties.nlayer(address()); }
+        public @NativeType("char[VK_MAX_EXTENSION_NAME_SIZE]") ByteBuffer layer() { return VkPhysicalDeviceToolProperties.nlayer(address()); }
         /** @return the null-terminated string stored in the {@code layer} field. */
-        @NativeType("char[VK_MAX_EXTENSION_NAME_SIZE]")
-        public String layerString() { return VkPhysicalDeviceToolProperties.nlayerString(address()); }
+        public @NativeType("char[VK_MAX_EXTENSION_NAME_SIZE]") String layerString() { return VkPhysicalDeviceToolProperties.nlayerString(address()); }
 
         /** Sets the specified value to the {@code sType} field. */
         public VkPhysicalDeviceToolProperties.Buffer sType(@NativeType("VkStructureType") int value) { VkPhysicalDeviceToolProperties.nsType(address(), value); return this; }

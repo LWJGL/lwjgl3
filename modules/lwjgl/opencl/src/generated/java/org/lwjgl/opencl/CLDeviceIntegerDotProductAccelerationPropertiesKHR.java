@@ -13,7 +13,6 @@ import org.lwjgl.*;
 import org.lwjgl.system.*;
 
 import static org.lwjgl.system.MemoryUtil.*;
-import static org.lwjgl.system.MemoryStack.*;
 
 /**
  * <pre>{@code
@@ -45,7 +44,7 @@ public class CLDeviceIntegerDotProductAccelerationPropertiesKHR extends Struct<C
         ACCUMULATING_SATURATING_MIXED_SIGNEDNESS_ACCELERATED;
 
     static {
-        Layout layout = __struct(
+        var layout = __struct(
             __member(4),
             __member(4),
             __member(4),
@@ -81,30 +80,25 @@ public class CLDeviceIntegerDotProductAccelerationPropertiesKHR extends Struct<C
      * <p>The created instance holds a strong reference to the container object.</p>
      */
     public CLDeviceIntegerDotProductAccelerationPropertiesKHR(ByteBuffer container) {
-        super(memAddress(container), __checkContainer(container, SIZEOF));
+        __checkContainer(container, SIZEOF);
+        super(memAddress(container), container);
     }
 
     @Override
     public int sizeof() { return SIZEOF; }
 
     /** @return the value of the {@code signed_accelerated} field. */
-    @NativeType("cl_bool")
-    public boolean signed_accelerated() { return nsigned_accelerated(address()) != 0; }
+    public @NativeType("cl_bool") boolean signed_accelerated() { return nsigned_accelerated(address()) != 0; }
     /** @return the value of the {@code unsigned_accelerated} field. */
-    @NativeType("cl_bool")
-    public boolean unsigned_accelerated() { return nunsigned_accelerated(address()) != 0; }
+    public @NativeType("cl_bool") boolean unsigned_accelerated() { return nunsigned_accelerated(address()) != 0; }
     /** @return the value of the {@code mixed_signedness_accelerated} field. */
-    @NativeType("cl_bool")
-    public boolean mixed_signedness_accelerated() { return nmixed_signedness_accelerated(address()) != 0; }
+    public @NativeType("cl_bool") boolean mixed_signedness_accelerated() { return nmixed_signedness_accelerated(address()) != 0; }
     /** @return the value of the {@code accumulating_saturating_signed_accelerated} field. */
-    @NativeType("cl_bool")
-    public boolean accumulating_saturating_signed_accelerated() { return naccumulating_saturating_signed_accelerated(address()) != 0; }
+    public @NativeType("cl_bool") boolean accumulating_saturating_signed_accelerated() { return naccumulating_saturating_signed_accelerated(address()) != 0; }
     /** @return the value of the {@code accumulating_saturating_unsigned_accelerated} field. */
-    @NativeType("cl_bool")
-    public boolean accumulating_saturating_unsigned_accelerated() { return naccumulating_saturating_unsigned_accelerated(address()) != 0; }
+    public @NativeType("cl_bool") boolean accumulating_saturating_unsigned_accelerated() { return naccumulating_saturating_unsigned_accelerated(address()) != 0; }
     /** @return the value of the {@code accumulating_saturating_mixed_signedness_accelerated} field. */
-    @NativeType("cl_bool")
-    public boolean accumulating_saturating_mixed_signedness_accelerated() { return naccumulating_saturating_mixed_signedness_accelerated(address()) != 0; }
+    public @NativeType("cl_bool") boolean accumulating_saturating_mixed_signedness_accelerated() { return naccumulating_saturating_mixed_signedness_accelerated(address()) != 0; }
 
     // -----------------------------------
 
@@ -120,7 +114,7 @@ public class CLDeviceIntegerDotProductAccelerationPropertiesKHR extends Struct<C
 
     /** Returns a new {@code CLDeviceIntegerDotProductAccelerationPropertiesKHR} instance allocated with {@link BufferUtils}. */
     public static CLDeviceIntegerDotProductAccelerationPropertiesKHR create() {
-        ByteBuffer container = BufferUtils.createByteBuffer(SIZEOF);
+        var container = BufferUtils.createByteBuffer(SIZEOF);
         return new CLDeviceIntegerDotProductAccelerationPropertiesKHR(memAddress(container), container);
     }
 
@@ -158,7 +152,7 @@ public class CLDeviceIntegerDotProductAccelerationPropertiesKHR extends Struct<C
      * @param capacity the buffer capacity
      */
     public static CLDeviceIntegerDotProductAccelerationPropertiesKHR.Buffer create(int capacity) {
-        ByteBuffer container = __create(capacity, SIZEOF);
+        var container = __create(capacity, SIZEOF);
         return new Buffer(memAddress(container), container, -1, 0, capacity, capacity);
     }
 
@@ -217,17 +211,17 @@ public class CLDeviceIntegerDotProductAccelerationPropertiesKHR extends Struct<C
 
     // -----------------------------------
 
-    /** Unsafe version of {@link #signed_accelerated}. */
+    /** Unsafe version of {@link #signed_accelerated() signed_accelerated}. */
     public static int nsigned_accelerated(long struct) { return memGetInt(struct + CLDeviceIntegerDotProductAccelerationPropertiesKHR.SIGNED_ACCELERATED); }
-    /** Unsafe version of {@link #unsigned_accelerated}. */
+    /** Unsafe version of {@link #unsigned_accelerated() unsigned_accelerated}. */
     public static int nunsigned_accelerated(long struct) { return memGetInt(struct + CLDeviceIntegerDotProductAccelerationPropertiesKHR.UNSIGNED_ACCELERATED); }
-    /** Unsafe version of {@link #mixed_signedness_accelerated}. */
+    /** Unsafe version of {@link #mixed_signedness_accelerated() mixed_signedness_accelerated}. */
     public static int nmixed_signedness_accelerated(long struct) { return memGetInt(struct + CLDeviceIntegerDotProductAccelerationPropertiesKHR.MIXED_SIGNEDNESS_ACCELERATED); }
-    /** Unsafe version of {@link #accumulating_saturating_signed_accelerated}. */
+    /** Unsafe version of {@link #accumulating_saturating_signed_accelerated() accumulating_saturating_signed_accelerated}. */
     public static int naccumulating_saturating_signed_accelerated(long struct) { return memGetInt(struct + CLDeviceIntegerDotProductAccelerationPropertiesKHR.ACCUMULATING_SATURATING_SIGNED_ACCELERATED); }
-    /** Unsafe version of {@link #accumulating_saturating_unsigned_accelerated}. */
+    /** Unsafe version of {@link #accumulating_saturating_unsigned_accelerated() accumulating_saturating_unsigned_accelerated}. */
     public static int naccumulating_saturating_unsigned_accelerated(long struct) { return memGetInt(struct + CLDeviceIntegerDotProductAccelerationPropertiesKHR.ACCUMULATING_SATURATING_UNSIGNED_ACCELERATED); }
-    /** Unsafe version of {@link #accumulating_saturating_mixed_signedness_accelerated}. */
+    /** Unsafe version of {@link #accumulating_saturating_mixed_signedness_accelerated() accumulating_saturating_mixed_signedness_accelerated}. */
     public static int naccumulating_saturating_mixed_signedness_accelerated(long struct) { return memGetInt(struct + CLDeviceIntegerDotProductAccelerationPropertiesKHR.ACCUMULATING_SATURATING_MIXED_SIGNEDNESS_ACCELERATED); }
 
     // -----------------------------------
@@ -274,23 +268,17 @@ public class CLDeviceIntegerDotProductAccelerationPropertiesKHR extends Struct<C
         }
 
         /** @return the value of the {@code signed_accelerated} field. */
-        @NativeType("cl_bool")
-        public boolean signed_accelerated() { return CLDeviceIntegerDotProductAccelerationPropertiesKHR.nsigned_accelerated(address()) != 0; }
+        public @NativeType("cl_bool") boolean signed_accelerated() { return CLDeviceIntegerDotProductAccelerationPropertiesKHR.nsigned_accelerated(address()) != 0; }
         /** @return the value of the {@code unsigned_accelerated} field. */
-        @NativeType("cl_bool")
-        public boolean unsigned_accelerated() { return CLDeviceIntegerDotProductAccelerationPropertiesKHR.nunsigned_accelerated(address()) != 0; }
+        public @NativeType("cl_bool") boolean unsigned_accelerated() { return CLDeviceIntegerDotProductAccelerationPropertiesKHR.nunsigned_accelerated(address()) != 0; }
         /** @return the value of the {@code mixed_signedness_accelerated} field. */
-        @NativeType("cl_bool")
-        public boolean mixed_signedness_accelerated() { return CLDeviceIntegerDotProductAccelerationPropertiesKHR.nmixed_signedness_accelerated(address()) != 0; }
+        public @NativeType("cl_bool") boolean mixed_signedness_accelerated() { return CLDeviceIntegerDotProductAccelerationPropertiesKHR.nmixed_signedness_accelerated(address()) != 0; }
         /** @return the value of the {@code accumulating_saturating_signed_accelerated} field. */
-        @NativeType("cl_bool")
-        public boolean accumulating_saturating_signed_accelerated() { return CLDeviceIntegerDotProductAccelerationPropertiesKHR.naccumulating_saturating_signed_accelerated(address()) != 0; }
+        public @NativeType("cl_bool") boolean accumulating_saturating_signed_accelerated() { return CLDeviceIntegerDotProductAccelerationPropertiesKHR.naccumulating_saturating_signed_accelerated(address()) != 0; }
         /** @return the value of the {@code accumulating_saturating_unsigned_accelerated} field. */
-        @NativeType("cl_bool")
-        public boolean accumulating_saturating_unsigned_accelerated() { return CLDeviceIntegerDotProductAccelerationPropertiesKHR.naccumulating_saturating_unsigned_accelerated(address()) != 0; }
+        public @NativeType("cl_bool") boolean accumulating_saturating_unsigned_accelerated() { return CLDeviceIntegerDotProductAccelerationPropertiesKHR.naccumulating_saturating_unsigned_accelerated(address()) != 0; }
         /** @return the value of the {@code accumulating_saturating_mixed_signedness_accelerated} field. */
-        @NativeType("cl_bool")
-        public boolean accumulating_saturating_mixed_signedness_accelerated() { return CLDeviceIntegerDotProductAccelerationPropertiesKHR.naccumulating_saturating_mixed_signedness_accelerated(address()) != 0; }
+        public @NativeType("cl_bool") boolean accumulating_saturating_mixed_signedness_accelerated() { return CLDeviceIntegerDotProductAccelerationPropertiesKHR.naccumulating_saturating_mixed_signedness_accelerated(address()) != 0; }
 
     }
 

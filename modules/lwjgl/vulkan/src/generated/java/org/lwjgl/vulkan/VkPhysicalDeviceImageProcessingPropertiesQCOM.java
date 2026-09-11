@@ -13,7 +13,6 @@ import org.lwjgl.*;
 import org.lwjgl.system.*;
 
 import static org.lwjgl.system.MemoryUtil.*;
-import static org.lwjgl.system.MemoryStack.*;
 
 /**
  * <pre><code>
@@ -46,7 +45,7 @@ public class VkPhysicalDeviceImageProcessingPropertiesQCOM extends Struct<VkPhys
     static {
         VkExtent2D.createSafe(NULL);
 
-        Layout layout = __struct(
+        var layout = __struct(
             __member(4),
             __member(POINTER_SIZE),
             __member(4),
@@ -82,21 +81,19 @@ public class VkPhysicalDeviceImageProcessingPropertiesQCOM extends Struct<VkPhys
      * <p>The created instance holds a strong reference to the container object.</p>
      */
     public VkPhysicalDeviceImageProcessingPropertiesQCOM(ByteBuffer container) {
-        super(memAddress(container), __checkContainer(container, SIZEOF));
+        __checkContainer(container, SIZEOF);
+        super(memAddress(container), container);
     }
 
     @Override
     public int sizeof() { return SIZEOF; }
 
     /** @return the value of the {@code sType} field. */
-    @NativeType("VkStructureType")
-    public int sType() { return nsType(address()); }
+    public @NativeType("VkStructureType") int sType() { return nsType(address()); }
     /** @return the value of the {@code pNext} field. */
-    @NativeType("void *")
-    public long pNext() { return npNext(address()); }
+    public @NativeType("void *") long pNext() { return npNext(address()); }
     /** @return the value of the {@code maxWeightFilterPhases} field. */
-    @NativeType("uint32_t")
-    public int maxWeightFilterPhases() { return nmaxWeightFilterPhases(address()); }
+    public @NativeType("uint32_t") int maxWeightFilterPhases() { return nmaxWeightFilterPhases(address()); }
     /** @return a {@link VkExtent2D} view of the {@code maxWeightFilterDimension} field. */
     public VkExtent2D maxWeightFilterDimension() { return nmaxWeightFilterDimension(address()); }
     /** @return a {@link VkExtent2D} view of the {@code maxBlockMatchRegion} field. */
@@ -118,7 +115,6 @@ public class VkPhysicalDeviceImageProcessingPropertiesQCOM extends Struct<VkPhys
     ) {
         sType(sType);
         pNext(pNext);
-
         return this;
     }
 
@@ -148,7 +144,7 @@ public class VkPhysicalDeviceImageProcessingPropertiesQCOM extends Struct<VkPhys
 
     /** Returns a new {@code VkPhysicalDeviceImageProcessingPropertiesQCOM} instance allocated with {@link BufferUtils}. */
     public static VkPhysicalDeviceImageProcessingPropertiesQCOM create() {
-        ByteBuffer container = BufferUtils.createByteBuffer(SIZEOF);
+        var container = BufferUtils.createByteBuffer(SIZEOF);
         return new VkPhysicalDeviceImageProcessingPropertiesQCOM(memAddress(container), container);
     }
 
@@ -186,7 +182,7 @@ public class VkPhysicalDeviceImageProcessingPropertiesQCOM extends Struct<VkPhys
      * @param capacity the buffer capacity
      */
     public static VkPhysicalDeviceImageProcessingPropertiesQCOM.Buffer create(int capacity) {
-        ByteBuffer container = __create(capacity, SIZEOF);
+        var container = __create(capacity, SIZEOF);
         return new Buffer(memAddress(container), container, -1, 0, capacity, capacity);
     }
 
@@ -245,17 +241,17 @@ public class VkPhysicalDeviceImageProcessingPropertiesQCOM extends Struct<VkPhys
 
     // -----------------------------------
 
-    /** Unsafe version of {@link #sType}. */
+    /** Unsafe version of {@link #sType() sType}. */
     public static int nsType(long struct) { return memGetInt(struct + VkPhysicalDeviceImageProcessingPropertiesQCOM.STYPE); }
-    /** Unsafe version of {@link #pNext}. */
+    /** Unsafe version of {@link #pNext() pNext}. */
     public static long npNext(long struct) { return memGetAddress(struct + VkPhysicalDeviceImageProcessingPropertiesQCOM.PNEXT); }
-    /** Unsafe version of {@link #maxWeightFilterPhases}. */
+    /** Unsafe version of {@link #maxWeightFilterPhases() maxWeightFilterPhases}. */
     public static int nmaxWeightFilterPhases(long struct) { return memGetInt(struct + VkPhysicalDeviceImageProcessingPropertiesQCOM.MAXWEIGHTFILTERPHASES); }
-    /** Unsafe version of {@link #maxWeightFilterDimension}. */
+    /** Unsafe version of {@link #maxWeightFilterDimension() maxWeightFilterDimension}. */
     public static VkExtent2D nmaxWeightFilterDimension(long struct) { return VkExtent2D.create(struct + VkPhysicalDeviceImageProcessingPropertiesQCOM.MAXWEIGHTFILTERDIMENSION); }
-    /** Unsafe version of {@link #maxBlockMatchRegion}. */
+    /** Unsafe version of {@link #maxBlockMatchRegion() maxBlockMatchRegion}. */
     public static VkExtent2D nmaxBlockMatchRegion(long struct) { return VkExtent2D.create(struct + VkPhysicalDeviceImageProcessingPropertiesQCOM.MAXBLOCKMATCHREGION); }
-    /** Unsafe version of {@link #maxBoxFilterBlockSize}. */
+    /** Unsafe version of {@link #maxBoxFilterBlockSize() maxBoxFilterBlockSize}. */
     public static VkExtent2D nmaxBoxFilterBlockSize(long struct) { return VkExtent2D.create(struct + VkPhysicalDeviceImageProcessingPropertiesQCOM.MAXBOXFILTERBLOCKSIZE); }
 
     /** Unsafe version of {@link #sType(int) sType}. */
@@ -307,14 +303,11 @@ public class VkPhysicalDeviceImageProcessingPropertiesQCOM extends Struct<VkPhys
         }
 
         /** @return the value of the {@code sType} field. */
-        @NativeType("VkStructureType")
-        public int sType() { return VkPhysicalDeviceImageProcessingPropertiesQCOM.nsType(address()); }
+        public @NativeType("VkStructureType") int sType() { return VkPhysicalDeviceImageProcessingPropertiesQCOM.nsType(address()); }
         /** @return the value of the {@code pNext} field. */
-        @NativeType("void *")
-        public long pNext() { return VkPhysicalDeviceImageProcessingPropertiesQCOM.npNext(address()); }
+        public @NativeType("void *") long pNext() { return VkPhysicalDeviceImageProcessingPropertiesQCOM.npNext(address()); }
         /** @return the value of the {@code maxWeightFilterPhases} field. */
-        @NativeType("uint32_t")
-        public int maxWeightFilterPhases() { return VkPhysicalDeviceImageProcessingPropertiesQCOM.nmaxWeightFilterPhases(address()); }
+        public @NativeType("uint32_t") int maxWeightFilterPhases() { return VkPhysicalDeviceImageProcessingPropertiesQCOM.nmaxWeightFilterPhases(address()); }
         /** @return a {@link VkExtent2D} view of the {@code maxWeightFilterDimension} field. */
         public VkExtent2D maxWeightFilterDimension() { return VkPhysicalDeviceImageProcessingPropertiesQCOM.nmaxWeightFilterDimension(address()); }
         /** @return a {@link VkExtent2D} view of the {@code maxBlockMatchRegion} field. */

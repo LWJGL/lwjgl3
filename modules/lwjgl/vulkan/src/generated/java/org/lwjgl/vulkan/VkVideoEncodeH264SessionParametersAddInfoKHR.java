@@ -11,11 +11,9 @@ import java.nio.*;
 
 import org.lwjgl.*;
 import org.lwjgl.system.*;
+import org.lwjgl.vulkan.video.*;
 
 import static org.lwjgl.system.MemoryUtil.*;
-import static org.lwjgl.system.MemoryStack.*;
-
-import org.lwjgl.vulkan.video.*;
 
 /**
  * <pre><code>
@@ -46,7 +44,7 @@ public class VkVideoEncodeH264SessionParametersAddInfoKHR extends Struct<VkVideo
         PSTDPPSS;
 
     static {
-        Layout layout = __struct(
+        var layout = __struct(
             __member(4),
             __member(POINTER_SIZE),
             __member(4),
@@ -82,30 +80,25 @@ public class VkVideoEncodeH264SessionParametersAddInfoKHR extends Struct<VkVideo
      * <p>The created instance holds a strong reference to the container object.</p>
      */
     public VkVideoEncodeH264SessionParametersAddInfoKHR(ByteBuffer container) {
-        super(memAddress(container), __checkContainer(container, SIZEOF));
+        __checkContainer(container, SIZEOF);
+        super(memAddress(container), container);
     }
 
     @Override
     public int sizeof() { return SIZEOF; }
 
     /** @return the value of the {@code sType} field. */
-    @NativeType("VkStructureType")
-    public int sType() { return nsType(address()); }
+    public @NativeType("VkStructureType") int sType() { return nsType(address()); }
     /** @return the value of the {@code pNext} field. */
-    @NativeType("void const *")
-    public long pNext() { return npNext(address()); }
+    public @NativeType("void const *") long pNext() { return npNext(address()); }
     /** @return the value of the {@code stdSPSCount} field. */
-    @NativeType("uint32_t")
-    public int stdSPSCount() { return nstdSPSCount(address()); }
+    public @NativeType("uint32_t") int stdSPSCount() { return nstdSPSCount(address()); }
     /** @return a {@link StdVideoH264SequenceParameterSet.Buffer} view of the struct array pointed to by the {@code pStdSPSs} field. */
-    @NativeType("StdVideoH264SequenceParameterSet const *")
-    public StdVideoH264SequenceParameterSet.@Nullable Buffer pStdSPSs() { return npStdSPSs(address()); }
+    public @NativeType("StdVideoH264SequenceParameterSet const *") StdVideoH264SequenceParameterSet.@Nullable Buffer pStdSPSs() { return npStdSPSs(address()); }
     /** @return the value of the {@code stdPPSCount} field. */
-    @NativeType("uint32_t")
-    public int stdPPSCount() { return nstdPPSCount(address()); }
+    public @NativeType("uint32_t") int stdPPSCount() { return nstdPPSCount(address()); }
     /** @return a {@link StdVideoH264PictureParameterSet.Buffer} view of the struct array pointed to by the {@code pStdPPSs} field. */
-    @NativeType("StdVideoH264PictureParameterSet const *")
-    public StdVideoH264PictureParameterSet.@Nullable Buffer pStdPPSs() { return npStdPPSs(address()); }
+    public @NativeType("StdVideoH264PictureParameterSet const *") StdVideoH264PictureParameterSet.@Nullable Buffer pStdPPSs() { return npStdPPSs(address()); }
 
     /** Sets the specified value to the {@code sType} field. */
     public VkVideoEncodeH264SessionParametersAddInfoKHR sType(@NativeType("VkStructureType") int value) { nsType(address(), value); return this; }
@@ -137,7 +130,6 @@ public class VkVideoEncodeH264SessionParametersAddInfoKHR extends Struct<VkVideo
         pStdSPSs(pStdSPSs);
         stdPPSCount(stdPPSCount);
         pStdPPSs(pStdPPSs);
-
         return this;
     }
 
@@ -167,7 +159,7 @@ public class VkVideoEncodeH264SessionParametersAddInfoKHR extends Struct<VkVideo
 
     /** Returns a new {@code VkVideoEncodeH264SessionParametersAddInfoKHR} instance allocated with {@link BufferUtils}. */
     public static VkVideoEncodeH264SessionParametersAddInfoKHR create() {
-        ByteBuffer container = BufferUtils.createByteBuffer(SIZEOF);
+        var container = BufferUtils.createByteBuffer(SIZEOF);
         return new VkVideoEncodeH264SessionParametersAddInfoKHR(memAddress(container), container);
     }
 
@@ -205,7 +197,7 @@ public class VkVideoEncodeH264SessionParametersAddInfoKHR extends Struct<VkVideo
      * @param capacity the buffer capacity
      */
     public static VkVideoEncodeH264SessionParametersAddInfoKHR.Buffer create(int capacity) {
-        ByteBuffer container = __create(capacity, SIZEOF);
+        var container = __create(capacity, SIZEOF);
         return new Buffer(memAddress(container), container, -1, 0, capacity, capacity);
     }
 
@@ -264,17 +256,17 @@ public class VkVideoEncodeH264SessionParametersAddInfoKHR extends Struct<VkVideo
 
     // -----------------------------------
 
-    /** Unsafe version of {@link #sType}. */
+    /** Unsafe version of {@link #sType() sType}. */
     public static int nsType(long struct) { return memGetInt(struct + VkVideoEncodeH264SessionParametersAddInfoKHR.STYPE); }
-    /** Unsafe version of {@link #pNext}. */
+    /** Unsafe version of {@link #pNext() pNext}. */
     public static long npNext(long struct) { return memGetAddress(struct + VkVideoEncodeH264SessionParametersAddInfoKHR.PNEXT); }
-    /** Unsafe version of {@link #stdSPSCount}. */
+    /** Unsafe version of {@link #stdSPSCount() stdSPSCount}. */
     public static int nstdSPSCount(long struct) { return memGetInt(struct + VkVideoEncodeH264SessionParametersAddInfoKHR.STDSPSCOUNT); }
-    /** Unsafe version of {@link #pStdSPSs}. */
+    /** Unsafe version of {@link #pStdSPSs() pStdSPSs}. */
     public static StdVideoH264SequenceParameterSet.@Nullable Buffer npStdSPSs(long struct) { return StdVideoH264SequenceParameterSet.createSafe(memGetAddress(struct + VkVideoEncodeH264SessionParametersAddInfoKHR.PSTDSPSS), nstdSPSCount(struct)); }
-    /** Unsafe version of {@link #stdPPSCount}. */
+    /** Unsafe version of {@link #stdPPSCount() stdPPSCount}. */
     public static int nstdPPSCount(long struct) { return memGetInt(struct + VkVideoEncodeH264SessionParametersAddInfoKHR.STDPPSCOUNT); }
-    /** Unsafe version of {@link #pStdPPSs}. */
+    /** Unsafe version of {@link #pStdPPSs() pStdPPSs}. */
     public static StdVideoH264PictureParameterSet.@Nullable Buffer npStdPPSs(long struct) { return StdVideoH264PictureParameterSet.createSafe(memGetAddress(struct + VkVideoEncodeH264SessionParametersAddInfoKHR.PSTDPPSS), nstdPPSCount(struct)); }
 
     /** Unsafe version of {@link #sType(int) sType}. */
@@ -284,11 +276,21 @@ public class VkVideoEncodeH264SessionParametersAddInfoKHR extends Struct<VkVideo
     /** Sets the specified value to the {@code stdSPSCount} field of the specified {@code struct}. */
     public static void nstdSPSCount(long struct, int value) { memPutInt(struct + VkVideoEncodeH264SessionParametersAddInfoKHR.STDSPSCOUNT, value); }
     /** Unsafe version of {@link #pStdSPSs(StdVideoH264SequenceParameterSet.Buffer) pStdSPSs}. */
-    public static void npStdSPSs(long struct, StdVideoH264SequenceParameterSet.@Nullable Buffer value) { memPutAddress(struct + VkVideoEncodeH264SessionParametersAddInfoKHR.PSTDSPSS, memAddressSafe(value)); if (value != null) { nstdSPSCount(struct, value.remaining()); } }
+    public static void npStdSPSs(long struct, StdVideoH264SequenceParameterSet.@Nullable Buffer value) {
+        memPutAddress(struct + VkVideoEncodeH264SessionParametersAddInfoKHR.PSTDSPSS, memAddressSafe(value));
+        if (value != null) {
+            nstdSPSCount(struct, value.remaining());
+        }
+    }
     /** Sets the specified value to the {@code stdPPSCount} field of the specified {@code struct}. */
     public static void nstdPPSCount(long struct, int value) { memPutInt(struct + VkVideoEncodeH264SessionParametersAddInfoKHR.STDPPSCOUNT, value); }
     /** Unsafe version of {@link #pStdPPSs(StdVideoH264PictureParameterSet.Buffer) pStdPPSs}. */
-    public static void npStdPPSs(long struct, StdVideoH264PictureParameterSet.@Nullable Buffer value) { memPutAddress(struct + VkVideoEncodeH264SessionParametersAddInfoKHR.PSTDPPSS, memAddressSafe(value)); if (value != null) { nstdPPSCount(struct, value.remaining()); } }
+    public static void npStdPPSs(long struct, StdVideoH264PictureParameterSet.@Nullable Buffer value) {
+        memPutAddress(struct + VkVideoEncodeH264SessionParametersAddInfoKHR.PSTDPPSS, memAddressSafe(value));
+        if (value != null) {
+            nstdPPSCount(struct, value.remaining());
+        }
+    }
 
     // -----------------------------------
 
@@ -334,23 +336,17 @@ public class VkVideoEncodeH264SessionParametersAddInfoKHR extends Struct<VkVideo
         }
 
         /** @return the value of the {@code sType} field. */
-        @NativeType("VkStructureType")
-        public int sType() { return VkVideoEncodeH264SessionParametersAddInfoKHR.nsType(address()); }
+        public @NativeType("VkStructureType") int sType() { return VkVideoEncodeH264SessionParametersAddInfoKHR.nsType(address()); }
         /** @return the value of the {@code pNext} field. */
-        @NativeType("void const *")
-        public long pNext() { return VkVideoEncodeH264SessionParametersAddInfoKHR.npNext(address()); }
+        public @NativeType("void const *") long pNext() { return VkVideoEncodeH264SessionParametersAddInfoKHR.npNext(address()); }
         /** @return the value of the {@code stdSPSCount} field. */
-        @NativeType("uint32_t")
-        public int stdSPSCount() { return VkVideoEncodeH264SessionParametersAddInfoKHR.nstdSPSCount(address()); }
+        public @NativeType("uint32_t") int stdSPSCount() { return VkVideoEncodeH264SessionParametersAddInfoKHR.nstdSPSCount(address()); }
         /** @return a {@link StdVideoH264SequenceParameterSet.Buffer} view of the struct array pointed to by the {@code pStdSPSs} field. */
-        @NativeType("StdVideoH264SequenceParameterSet const *")
-        public StdVideoH264SequenceParameterSet.@Nullable Buffer pStdSPSs() { return VkVideoEncodeH264SessionParametersAddInfoKHR.npStdSPSs(address()); }
+        public @NativeType("StdVideoH264SequenceParameterSet const *") StdVideoH264SequenceParameterSet.@Nullable Buffer pStdSPSs() { return VkVideoEncodeH264SessionParametersAddInfoKHR.npStdSPSs(address()); }
         /** @return the value of the {@code stdPPSCount} field. */
-        @NativeType("uint32_t")
-        public int stdPPSCount() { return VkVideoEncodeH264SessionParametersAddInfoKHR.nstdPPSCount(address()); }
+        public @NativeType("uint32_t") int stdPPSCount() { return VkVideoEncodeH264SessionParametersAddInfoKHR.nstdPPSCount(address()); }
         /** @return a {@link StdVideoH264PictureParameterSet.Buffer} view of the struct array pointed to by the {@code pStdPPSs} field. */
-        @NativeType("StdVideoH264PictureParameterSet const *")
-        public StdVideoH264PictureParameterSet.@Nullable Buffer pStdPPSs() { return VkVideoEncodeH264SessionParametersAddInfoKHR.npStdPPSs(address()); }
+        public @NativeType("StdVideoH264PictureParameterSet const *") StdVideoH264PictureParameterSet.@Nullable Buffer pStdPPSs() { return VkVideoEncodeH264SessionParametersAddInfoKHR.npStdPPSs(address()); }
 
         /** Sets the specified value to the {@code sType} field. */
         public VkVideoEncodeH264SessionParametersAddInfoKHR.Buffer sType(@NativeType("VkStructureType") int value) { VkVideoEncodeH264SessionParametersAddInfoKHR.nsType(address(), value); return this; }

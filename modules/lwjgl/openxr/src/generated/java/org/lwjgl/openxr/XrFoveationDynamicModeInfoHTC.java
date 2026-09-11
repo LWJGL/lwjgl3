@@ -13,7 +13,6 @@ import org.lwjgl.*;
 import org.lwjgl.system.*;
 
 import static org.lwjgl.system.MemoryUtil.*;
-import static org.lwjgl.system.MemoryStack.*;
 
 /**
  * <pre>{@code
@@ -38,7 +37,7 @@ public class XrFoveationDynamicModeInfoHTC extends Struct<XrFoveationDynamicMode
         DYNAMICFLAGS;
 
     static {
-        Layout layout = __struct(
+        var layout = __struct(
             __member(4),
             __member(POINTER_SIZE),
             __member(8)
@@ -68,21 +67,19 @@ public class XrFoveationDynamicModeInfoHTC extends Struct<XrFoveationDynamicMode
      * <p>The created instance holds a strong reference to the container object.</p>
      */
     public XrFoveationDynamicModeInfoHTC(ByteBuffer container) {
-        super(memAddress(container), __checkContainer(container, SIZEOF));
+        __checkContainer(container, SIZEOF);
+        super(memAddress(container), container);
     }
 
     @Override
     public int sizeof() { return SIZEOF; }
 
     /** @return the value of the {@code type} field. */
-    @NativeType("XrStructureType")
-    public int type() { return ntype(address()); }
+    public @NativeType("XrStructureType") int type() { return ntype(address()); }
     /** @return the value of the {@code next} field. */
-    @NativeType("void const *")
-    public long next() { return nnext(address()); }
+    public @NativeType("void const *") long next() { return nnext(address()); }
     /** @return the value of the {@code dynamicFlags} field. */
-    @NativeType("XrFoveationDynamicFlagsHTC")
-    public long dynamicFlags() { return ndynamicFlags(address()); }
+    public @NativeType("XrFoveationDynamicFlagsHTC") long dynamicFlags() { return ndynamicFlags(address()); }
 
     /** Sets the specified value to the {@code type} field. */
     public XrFoveationDynamicModeInfoHTC type(@NativeType("XrStructureType") int value) { ntype(address(), value); return this; }
@@ -102,7 +99,6 @@ public class XrFoveationDynamicModeInfoHTC extends Struct<XrFoveationDynamicMode
         type(type);
         next(next);
         dynamicFlags(dynamicFlags);
-
         return this;
     }
 
@@ -132,7 +128,7 @@ public class XrFoveationDynamicModeInfoHTC extends Struct<XrFoveationDynamicMode
 
     /** Returns a new {@code XrFoveationDynamicModeInfoHTC} instance allocated with {@link BufferUtils}. */
     public static XrFoveationDynamicModeInfoHTC create() {
-        ByteBuffer container = BufferUtils.createByteBuffer(SIZEOF);
+        var container = BufferUtils.createByteBuffer(SIZEOF);
         return new XrFoveationDynamicModeInfoHTC(memAddress(container), container);
     }
 
@@ -170,7 +166,7 @@ public class XrFoveationDynamicModeInfoHTC extends Struct<XrFoveationDynamicMode
      * @param capacity the buffer capacity
      */
     public static XrFoveationDynamicModeInfoHTC.Buffer create(int capacity) {
-        ByteBuffer container = __create(capacity, SIZEOF);
+        var container = __create(capacity, SIZEOF);
         return new Buffer(memAddress(container), container, -1, 0, capacity, capacity);
     }
 
@@ -229,11 +225,11 @@ public class XrFoveationDynamicModeInfoHTC extends Struct<XrFoveationDynamicMode
 
     // -----------------------------------
 
-    /** Unsafe version of {@link #type}. */
+    /** Unsafe version of {@link #type() type}. */
     public static int ntype(long struct) { return memGetInt(struct + XrFoveationDynamicModeInfoHTC.TYPE); }
-    /** Unsafe version of {@link #next}. */
+    /** Unsafe version of {@link #next() next}. */
     public static long nnext(long struct) { return memGetAddress(struct + XrFoveationDynamicModeInfoHTC.NEXT); }
-    /** Unsafe version of {@link #dynamicFlags}. */
+    /** Unsafe version of {@link #dynamicFlags() dynamicFlags}. */
     public static long ndynamicFlags(long struct) { return memGetLong(struct + XrFoveationDynamicModeInfoHTC.DYNAMICFLAGS); }
 
     /** Unsafe version of {@link #type(int) type}. */
@@ -287,14 +283,11 @@ public class XrFoveationDynamicModeInfoHTC extends Struct<XrFoveationDynamicMode
         }
 
         /** @return the value of the {@code type} field. */
-        @NativeType("XrStructureType")
-        public int type() { return XrFoveationDynamicModeInfoHTC.ntype(address()); }
+        public @NativeType("XrStructureType") int type() { return XrFoveationDynamicModeInfoHTC.ntype(address()); }
         /** @return the value of the {@code next} field. */
-        @NativeType("void const *")
-        public long next() { return XrFoveationDynamicModeInfoHTC.nnext(address()); }
+        public @NativeType("void const *") long next() { return XrFoveationDynamicModeInfoHTC.nnext(address()); }
         /** @return the value of the {@code dynamicFlags} field. */
-        @NativeType("XrFoveationDynamicFlagsHTC")
-        public long dynamicFlags() { return XrFoveationDynamicModeInfoHTC.ndynamicFlags(address()); }
+        public @NativeType("XrFoveationDynamicFlagsHTC") long dynamicFlags() { return XrFoveationDynamicModeInfoHTC.ndynamicFlags(address()); }
 
         /** Sets the specified value to the {@code type} field. */
         public XrFoveationDynamicModeInfoHTC.Buffer type(@NativeType("XrStructureType") int value) { XrFoveationDynamicModeInfoHTC.ntype(address(), value); return this; }

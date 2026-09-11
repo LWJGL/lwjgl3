@@ -46,7 +46,7 @@ public class FT_Glyph_Metrics extends Struct<FT_Glyph_Metrics> {
         VERTADVANCE;
 
     static {
-        Layout layout = __struct(
+        var layout = __struct(
             __member(CLONG_SIZE),
             __member(CLONG_SIZE),
             __member(CLONG_SIZE),
@@ -86,36 +86,29 @@ public class FT_Glyph_Metrics extends Struct<FT_Glyph_Metrics> {
      * <p>The created instance holds a strong reference to the container object.</p>
      */
     public FT_Glyph_Metrics(ByteBuffer container) {
-        super(memAddress(container), __checkContainer(container, SIZEOF));
+        __checkContainer(container, SIZEOF);
+        super(memAddress(container), container);
     }
 
     @Override
     public int sizeof() { return SIZEOF; }
 
     /** @return the value of the {@code width} field. */
-    @NativeType("FT_Pos")
-    public long width() { return nwidth(address()); }
+    public @NativeType("FT_Pos") long width() { return nwidth(address()); }
     /** @return the value of the {@code height} field. */
-    @NativeType("FT_Pos")
-    public long height() { return nheight(address()); }
+    public @NativeType("FT_Pos") long height() { return nheight(address()); }
     /** @return the value of the {@code horiBearingX} field. */
-    @NativeType("FT_Pos")
-    public long horiBearingX() { return nhoriBearingX(address()); }
+    public @NativeType("FT_Pos") long horiBearingX() { return nhoriBearingX(address()); }
     /** @return the value of the {@code horiBearingY} field. */
-    @NativeType("FT_Pos")
-    public long horiBearingY() { return nhoriBearingY(address()); }
+    public @NativeType("FT_Pos") long horiBearingY() { return nhoriBearingY(address()); }
     /** @return the value of the {@code horiAdvance} field. */
-    @NativeType("FT_Pos")
-    public long horiAdvance() { return nhoriAdvance(address()); }
+    public @NativeType("FT_Pos") long horiAdvance() { return nhoriAdvance(address()); }
     /** @return the value of the {@code vertBearingX} field. */
-    @NativeType("FT_Pos")
-    public long vertBearingX() { return nvertBearingX(address()); }
+    public @NativeType("FT_Pos") long vertBearingX() { return nvertBearingX(address()); }
     /** @return the value of the {@code vertBearingY} field. */
-    @NativeType("FT_Pos")
-    public long vertBearingY() { return nvertBearingY(address()); }
+    public @NativeType("FT_Pos") long vertBearingY() { return nvertBearingY(address()); }
     /** @return the value of the {@code vertAdvance} field. */
-    @NativeType("FT_Pos")
-    public long vertAdvance() { return nvertAdvance(address()); }
+    public @NativeType("FT_Pos") long vertAdvance() { return nvertAdvance(address()); }
 
     // -----------------------------------
 
@@ -146,21 +139,21 @@ public class FT_Glyph_Metrics extends Struct<FT_Glyph_Metrics> {
 
     // -----------------------------------
 
-    /** Unsafe version of {@link #width}. */
+    /** Unsafe version of {@link #width() width}. */
     public static long nwidth(long struct) { return memGetCLong(struct + FT_Glyph_Metrics.WIDTH); }
-    /** Unsafe version of {@link #height}. */
+    /** Unsafe version of {@link #height() height}. */
     public static long nheight(long struct) { return memGetCLong(struct + FT_Glyph_Metrics.HEIGHT); }
-    /** Unsafe version of {@link #horiBearingX}. */
+    /** Unsafe version of {@link #horiBearingX() horiBearingX}. */
     public static long nhoriBearingX(long struct) { return memGetCLong(struct + FT_Glyph_Metrics.HORIBEARINGX); }
-    /** Unsafe version of {@link #horiBearingY}. */
+    /** Unsafe version of {@link #horiBearingY() horiBearingY}. */
     public static long nhoriBearingY(long struct) { return memGetCLong(struct + FT_Glyph_Metrics.HORIBEARINGY); }
-    /** Unsafe version of {@link #horiAdvance}. */
+    /** Unsafe version of {@link #horiAdvance() horiAdvance}. */
     public static long nhoriAdvance(long struct) { return memGetCLong(struct + FT_Glyph_Metrics.HORIADVANCE); }
-    /** Unsafe version of {@link #vertBearingX}. */
+    /** Unsafe version of {@link #vertBearingX() vertBearingX}. */
     public static long nvertBearingX(long struct) { return memGetCLong(struct + FT_Glyph_Metrics.VERTBEARINGX); }
-    /** Unsafe version of {@link #vertBearingY}. */
+    /** Unsafe version of {@link #vertBearingY() vertBearingY}. */
     public static long nvertBearingY(long struct) { return memGetCLong(struct + FT_Glyph_Metrics.VERTBEARINGY); }
-    /** Unsafe version of {@link #vertAdvance}. */
+    /** Unsafe version of {@link #vertAdvance() vertAdvance}. */
     public static long nvertAdvance(long struct) { return memGetCLong(struct + FT_Glyph_Metrics.VERTADVANCE); }
 
     // -----------------------------------
@@ -207,29 +200,21 @@ public class FT_Glyph_Metrics extends Struct<FT_Glyph_Metrics> {
         }
 
         /** @return the value of the {@code width} field. */
-        @NativeType("FT_Pos")
-        public long width() { return FT_Glyph_Metrics.nwidth(address()); }
+        public @NativeType("FT_Pos") long width() { return FT_Glyph_Metrics.nwidth(address()); }
         /** @return the value of the {@code height} field. */
-        @NativeType("FT_Pos")
-        public long height() { return FT_Glyph_Metrics.nheight(address()); }
+        public @NativeType("FT_Pos") long height() { return FT_Glyph_Metrics.nheight(address()); }
         /** @return the value of the {@code horiBearingX} field. */
-        @NativeType("FT_Pos")
-        public long horiBearingX() { return FT_Glyph_Metrics.nhoriBearingX(address()); }
+        public @NativeType("FT_Pos") long horiBearingX() { return FT_Glyph_Metrics.nhoriBearingX(address()); }
         /** @return the value of the {@code horiBearingY} field. */
-        @NativeType("FT_Pos")
-        public long horiBearingY() { return FT_Glyph_Metrics.nhoriBearingY(address()); }
+        public @NativeType("FT_Pos") long horiBearingY() { return FT_Glyph_Metrics.nhoriBearingY(address()); }
         /** @return the value of the {@code horiAdvance} field. */
-        @NativeType("FT_Pos")
-        public long horiAdvance() { return FT_Glyph_Metrics.nhoriAdvance(address()); }
+        public @NativeType("FT_Pos") long horiAdvance() { return FT_Glyph_Metrics.nhoriAdvance(address()); }
         /** @return the value of the {@code vertBearingX} field. */
-        @NativeType("FT_Pos")
-        public long vertBearingX() { return FT_Glyph_Metrics.nvertBearingX(address()); }
+        public @NativeType("FT_Pos") long vertBearingX() { return FT_Glyph_Metrics.nvertBearingX(address()); }
         /** @return the value of the {@code vertBearingY} field. */
-        @NativeType("FT_Pos")
-        public long vertBearingY() { return FT_Glyph_Metrics.nvertBearingY(address()); }
+        public @NativeType("FT_Pos") long vertBearingY() { return FT_Glyph_Metrics.nvertBearingY(address()); }
         /** @return the value of the {@code vertAdvance} field. */
-        @NativeType("FT_Pos")
-        public long vertAdvance() { return FT_Glyph_Metrics.nvertAdvance(address()); }
+        public @NativeType("FT_Pos") long vertAdvance() { return FT_Glyph_Metrics.nvertAdvance(address()); }
 
     }
 

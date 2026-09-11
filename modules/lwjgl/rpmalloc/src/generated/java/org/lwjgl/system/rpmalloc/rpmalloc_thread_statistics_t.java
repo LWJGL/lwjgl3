@@ -14,15 +14,12 @@ import org.lwjgl.system.*;
 
 import static org.lwjgl.system.Checks.*;
 import static org.lwjgl.system.MemoryUtil.*;
-import static org.lwjgl.system.MemoryStack.*;
 
 /**
  * <pre><code>
  * struct rpmalloc_thread_statistics_t {
  *     size_t sizecache;
  *     size_t spancache;
- *     size_t thread_to_global;
- *     size_t global_to_thread;
  *     struct {
  *         size_t current;
  *         size_t map_calls;
@@ -47,15 +44,11 @@ public class rpmalloc_thread_statistics_t extends Struct<rpmalloc_thread_statist
     public static final int
         SIZECACHE,
         SPANCACHE,
-        THREAD_TO_GLOBAL,
-        GLOBAL_TO_THREAD,
         SPAN_USE,
         SIZE_USE;
 
     static {
-        Layout layout = __struct(
-            __member(POINTER_SIZE),
-            __member(POINTER_SIZE),
+        var layout = __struct(
             __member(POINTER_SIZE),
             __member(POINTER_SIZE),
             __array(span_use.SIZEOF, span_use.ALIGNOF, 5),
@@ -67,10 +60,8 @@ public class rpmalloc_thread_statistics_t extends Struct<rpmalloc_thread_statist
 
         SIZECACHE = layout.offsetof(0);
         SPANCACHE = layout.offsetof(1);
-        THREAD_TO_GLOBAL = layout.offsetof(2);
-        GLOBAL_TO_THREAD = layout.offsetof(3);
-        SPAN_USE = layout.offsetof(4);
-        SIZE_USE = layout.offsetof(5);
+        SPAN_USE = layout.offsetof(2);
+        SIZE_USE = layout.offsetof(3);
     }
 
     protected rpmalloc_thread_statistics_t(long address, @Nullable ByteBuffer container) {
@@ -89,36 +80,25 @@ public class rpmalloc_thread_statistics_t extends Struct<rpmalloc_thread_statist
      * <p>The created instance holds a strong reference to the container object.</p>
      */
     public rpmalloc_thread_statistics_t(ByteBuffer container) {
-        super(memAddress(container), __checkContainer(container, SIZEOF));
+        __checkContainer(container, SIZEOF);
+        super(memAddress(container), container);
     }
 
     @Override
     public int sizeof() { return SIZEOF; }
 
     /** @return the value of the {@code sizecache} field. */
-    @NativeType("size_t")
-    public long sizecache() { return nsizecache(address()); }
+    public @NativeType("size_t") long sizecache() { return nsizecache(address()); }
     /** @return the value of the {@code spancache} field. */
-    @NativeType("size_t")
-    public long spancache() { return nspancache(address()); }
-    /** @return the value of the {@code thread_to_global} field. */
-    @NativeType("size_t")
-    public long thread_to_global() { return nthread_to_global(address()); }
-    /** @return the value of the {@code global_to_thread} field. */
-    @NativeType("size_t")
-    public long global_to_thread() { return nglobal_to_thread(address()); }
+    public @NativeType("size_t") long spancache() { return nspancache(address()); }
     /** @return a {@link span_use}.Buffer view of the {@code span_use} field. */
-    @NativeType("*[5]")
-    public span_use.Buffer span_use() { return nspan_use(address()); }
+    public @NativeType("*[5]") span_use.Buffer span_use() { return nspan_use(address()); }
     /** @return a {@link span_use} view of the struct at the specified index of the {@code span_use} field. */
-    @NativeType("*")
-    public span_use span_use(int index) { return nspan_use(address(), index); }
+    public @NativeType("*") span_use span_use(int index) { return nspan_use(address(), index); }
     /** @return a {@link size_use}.Buffer view of the {@code size_use} field. */
-    @NativeType("*[128]")
-    public size_use.Buffer size_use() { return nsize_use(address()); }
+    public @NativeType("*[128]") size_use.Buffer size_use() { return nsize_use(address()); }
     /** @return a {@link size_use} view of the struct at the specified index of the {@code size_use} field. */
-    @NativeType("*")
-    public size_use size_use(int index) { return nsize_use(address(), index); }
+    public @NativeType("*") size_use size_use(int index) { return nsize_use(address(), index); }
 
     // -----------------------------------
 
@@ -134,7 +114,7 @@ public class rpmalloc_thread_statistics_t extends Struct<rpmalloc_thread_statist
 
     /** Returns a new {@code rpmalloc_thread_statistics_t} instance allocated with {@link BufferUtils}. */
     public static rpmalloc_thread_statistics_t create() {
-        ByteBuffer container = BufferUtils.createByteBuffer(SIZEOF);
+        var container = BufferUtils.createByteBuffer(SIZEOF);
         return new rpmalloc_thread_statistics_t(memAddress(container), container);
     }
 
@@ -172,7 +152,7 @@ public class rpmalloc_thread_statistics_t extends Struct<rpmalloc_thread_statist
      * @param capacity the buffer capacity
      */
     public static rpmalloc_thread_statistics_t.Buffer create(int capacity) {
-        ByteBuffer container = __create(capacity, SIZEOF);
+        var container = __create(capacity, SIZEOF);
         return new Buffer(memAddress(container), container, -1, 0, capacity, capacity);
     }
 
@@ -231,26 +211,18 @@ public class rpmalloc_thread_statistics_t extends Struct<rpmalloc_thread_statist
 
     // -----------------------------------
 
-    /** Unsafe version of {@link #sizecache}. */
+    /** Unsafe version of {@link #sizecache() sizecache}. */
     public static long nsizecache(long struct) { return memGetAddress(struct + rpmalloc_thread_statistics_t.SIZECACHE); }
-    /** Unsafe version of {@link #spancache}. */
+    /** Unsafe version of {@link #spancache() spancache}. */
     public static long nspancache(long struct) { return memGetAddress(struct + rpmalloc_thread_statistics_t.SPANCACHE); }
-    /** Unsafe version of {@link #thread_to_global}. */
-    public static long nthread_to_global(long struct) { return memGetAddress(struct + rpmalloc_thread_statistics_t.THREAD_TO_GLOBAL); }
-    /** Unsafe version of {@link #global_to_thread}. */
-    public static long nglobal_to_thread(long struct) { return memGetAddress(struct + rpmalloc_thread_statistics_t.GLOBAL_TO_THREAD); }
-    /** Unsafe version of {@link #span_use}. */
+    /** Unsafe version of {@link #span_use() span_use}. */
     public static span_use.Buffer nspan_use(long struct) { return span_use.create(struct + rpmalloc_thread_statistics_t.SPAN_USE, 5); }
     /** Unsafe version of {@link #span_use(int) span_use}. */
-    public static span_use nspan_use(long struct, int index) {
-        return span_use.create(struct + rpmalloc_thread_statistics_t.SPAN_USE + check(index, 5) * span_use.SIZEOF);
-    }
-    /** Unsafe version of {@link #size_use}. */
+    public static span_use nspan_use(long struct, int index) { return span_use.create(struct + rpmalloc_thread_statistics_t.SPAN_USE + check(index, 5) * span_use.SIZEOF); }
+    /** Unsafe version of {@link #size_use() size_use}. */
     public static size_use.Buffer nsize_use(long struct) { return size_use.create(struct + rpmalloc_thread_statistics_t.SIZE_USE, 128); }
     /** Unsafe version of {@link #size_use(int) size_use}. */
-    public static size_use nsize_use(long struct, int index) {
-        return size_use.create(struct + rpmalloc_thread_statistics_t.SIZE_USE + check(index, 128) * size_use.SIZEOF);
-    }
+    public static size_use nsize_use(long struct, int index) { return size_use.create(struct + rpmalloc_thread_statistics_t.SIZE_USE + check(index, 128) * size_use.SIZEOF); }
 
     // -----------------------------------
 
@@ -296,29 +268,17 @@ public class rpmalloc_thread_statistics_t extends Struct<rpmalloc_thread_statist
         }
 
         /** @return the value of the {@code sizecache} field. */
-        @NativeType("size_t")
-        public long sizecache() { return rpmalloc_thread_statistics_t.nsizecache(address()); }
+        public @NativeType("size_t") long sizecache() { return rpmalloc_thread_statistics_t.nsizecache(address()); }
         /** @return the value of the {@code spancache} field. */
-        @NativeType("size_t")
-        public long spancache() { return rpmalloc_thread_statistics_t.nspancache(address()); }
-        /** @return the value of the {@code thread_to_global} field. */
-        @NativeType("size_t")
-        public long thread_to_global() { return rpmalloc_thread_statistics_t.nthread_to_global(address()); }
-        /** @return the value of the {@code global_to_thread} field. */
-        @NativeType("size_t")
-        public long global_to_thread() { return rpmalloc_thread_statistics_t.nglobal_to_thread(address()); }
+        public @NativeType("size_t") long spancache() { return rpmalloc_thread_statistics_t.nspancache(address()); }
         /** @return a {@link span_use}.Buffer view of the {@code span_use} field. */
-        @NativeType("*[5]")
-        public span_use.Buffer span_use() { return rpmalloc_thread_statistics_t.nspan_use(address()); }
+        public @NativeType("*[5]") span_use.Buffer span_use() { return rpmalloc_thread_statistics_t.nspan_use(address()); }
         /** @return a {@link span_use} view of the struct at the specified index of the {@code span_use} field. */
-        @NativeType("*")
-        public span_use span_use(int index) { return rpmalloc_thread_statistics_t.nspan_use(address(), index); }
+        public @NativeType("*") span_use span_use(int index) { return rpmalloc_thread_statistics_t.nspan_use(address(), index); }
         /** @return a {@link size_use}.Buffer view of the {@code size_use} field. */
-        @NativeType("*[128]")
-        public size_use.Buffer size_use() { return rpmalloc_thread_statistics_t.nsize_use(address()); }
+        public @NativeType("*[128]") size_use.Buffer size_use() { return rpmalloc_thread_statistics_t.nsize_use(address()); }
         /** @return a {@link size_use} view of the struct at the specified index of the {@code size_use} field. */
-        @NativeType("*")
-        public size_use size_use(int index) { return rpmalloc_thread_statistics_t.nsize_use(address(), index); }
+        public @NativeType("*") size_use size_use(int index) { return rpmalloc_thread_statistics_t.nsize_use(address(), index); }
 
     }
 
@@ -344,7 +304,7 @@ public class rpmalloc_thread_statistics_t extends Struct<rpmalloc_thread_statist
             MAP_CALLS;
     
         static {
-            Layout layout = __struct(
+            var layout = __struct(
                 __member(POINTER_SIZE),
                 __member(POINTER_SIZE)
             );
@@ -372,18 +332,17 @@ public class rpmalloc_thread_statistics_t extends Struct<rpmalloc_thread_statist
          * <p>The created instance holds a strong reference to the container object.</p>
          */
         public span_use(ByteBuffer container) {
-            super(memAddress(container), __checkContainer(container, SIZEOF));
+            __checkContainer(container, SIZEOF);
+            super(memAddress(container), container);
         }
     
         @Override
         public int sizeof() { return SIZEOF; }
     
         /** @return the value of the {@code current} field. */
-        @NativeType("size_t")
-        public long current() { return ncurrent(address()); }
+        public @NativeType("size_t") long current() { return ncurrent(address()); }
         /** @return the value of the {@code map_calls} field. */
-        @NativeType("size_t")
-        public long map_calls() { return nmap_calls(address()); }
+        public @NativeType("size_t") long map_calls() { return nmap_calls(address()); }
     
         // -----------------------------------
     
@@ -414,9 +373,9 @@ public class rpmalloc_thread_statistics_t extends Struct<rpmalloc_thread_statist
     
         // -----------------------------------
     
-        /** Unsafe version of {@link #current}. */
+        /** Unsafe version of {@link #current() current}. */
         public static long ncurrent(long struct) { return memGetAddress(struct + span_use.CURRENT); }
-        /** Unsafe version of {@link #map_calls}. */
+        /** Unsafe version of {@link #map_calls() map_calls}. */
         public static long nmap_calls(long struct) { return memGetAddress(struct + span_use.MAP_CALLS); }
     
         // -----------------------------------
@@ -463,11 +422,9 @@ public class rpmalloc_thread_statistics_t extends Struct<rpmalloc_thread_statist
             }
     
             /** @return the value of the {@code current} field. */
-            @NativeType("size_t")
-            public long current() { return span_use.ncurrent(address()); }
+            public @NativeType("size_t") long current() { return span_use.ncurrent(address()); }
             /** @return the value of the {@code map_calls} field. */
-            @NativeType("size_t")
-            public long map_calls() { return span_use.nmap_calls(address()); }
+            public @NativeType("size_t") long map_calls() { return span_use.nmap_calls(address()); }
     
         }
     
@@ -499,7 +456,7 @@ public class rpmalloc_thread_statistics_t extends Struct<rpmalloc_thread_statist
             FREE_TOTAL;
     
         static {
-            Layout layout = __struct(
+            var layout = __struct(
                 __member(POINTER_SIZE),
                 __member(POINTER_SIZE),
                 __member(POINTER_SIZE),
@@ -531,24 +488,21 @@ public class rpmalloc_thread_statistics_t extends Struct<rpmalloc_thread_statist
          * <p>The created instance holds a strong reference to the container object.</p>
          */
         public size_use(ByteBuffer container) {
-            super(memAddress(container), __checkContainer(container, SIZEOF));
+            __checkContainer(container, SIZEOF);
+            super(memAddress(container), container);
         }
     
         @Override
         public int sizeof() { return SIZEOF; }
     
         /** @return the value of the {@code alloc_current} field. */
-        @NativeType("size_t")
-        public long alloc_current() { return nalloc_current(address()); }
+        public @NativeType("size_t") long alloc_current() { return nalloc_current(address()); }
         /** @return the value of the {@code alloc_peak} field. */
-        @NativeType("size_t")
-        public long alloc_peak() { return nalloc_peak(address()); }
+        public @NativeType("size_t") long alloc_peak() { return nalloc_peak(address()); }
         /** @return the value of the {@code alloc_total} field. */
-        @NativeType("size_t")
-        public long alloc_total() { return nalloc_total(address()); }
+        public @NativeType("size_t") long alloc_total() { return nalloc_total(address()); }
         /** @return the value of the {@code free_total} field. */
-        @NativeType("size_t")
-        public long free_total() { return nfree_total(address()); }
+        public @NativeType("size_t") long free_total() { return nfree_total(address()); }
     
         // -----------------------------------
     
@@ -579,13 +533,13 @@ public class rpmalloc_thread_statistics_t extends Struct<rpmalloc_thread_statist
     
         // -----------------------------------
     
-        /** Unsafe version of {@link #alloc_current}. */
+        /** Unsafe version of {@link #alloc_current() alloc_current}. */
         public static long nalloc_current(long struct) { return memGetAddress(struct + size_use.ALLOC_CURRENT); }
-        /** Unsafe version of {@link #alloc_peak}. */
+        /** Unsafe version of {@link #alloc_peak() alloc_peak}. */
         public static long nalloc_peak(long struct) { return memGetAddress(struct + size_use.ALLOC_PEAK); }
-        /** Unsafe version of {@link #alloc_total}. */
+        /** Unsafe version of {@link #alloc_total() alloc_total}. */
         public static long nalloc_total(long struct) { return memGetAddress(struct + size_use.ALLOC_TOTAL); }
-        /** Unsafe version of {@link #free_total}. */
+        /** Unsafe version of {@link #free_total() free_total}. */
         public static long nfree_total(long struct) { return memGetAddress(struct + size_use.FREE_TOTAL); }
     
         // -----------------------------------
@@ -632,17 +586,13 @@ public class rpmalloc_thread_statistics_t extends Struct<rpmalloc_thread_statist
             }
     
             /** @return the value of the {@code alloc_current} field. */
-            @NativeType("size_t")
-            public long alloc_current() { return size_use.nalloc_current(address()); }
+            public @NativeType("size_t") long alloc_current() { return size_use.nalloc_current(address()); }
             /** @return the value of the {@code alloc_peak} field. */
-            @NativeType("size_t")
-            public long alloc_peak() { return size_use.nalloc_peak(address()); }
+            public @NativeType("size_t") long alloc_peak() { return size_use.nalloc_peak(address()); }
             /** @return the value of the {@code alloc_total} field. */
-            @NativeType("size_t")
-            public long alloc_total() { return size_use.nalloc_total(address()); }
+            public @NativeType("size_t") long alloc_total() { return size_use.nalloc_total(address()); }
             /** @return the value of the {@code free_total} field. */
-            @NativeType("size_t")
-            public long free_total() { return size_use.nfree_total(address()); }
+            public @NativeType("size_t") long free_total() { return size_use.nfree_total(address()); }
     
         }
     

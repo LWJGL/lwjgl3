@@ -10,25 +10,21 @@ import org.jspecify.annotations.*;
 import java.nio.*;
 
 import org.lwjgl.system.*;
+import org.lwjgl.system.ffm.*;
 
-import static org.lwjgl.system.APIUtil.*;
 import static org.lwjgl.system.Checks.*;
-import static org.lwjgl.system.JNI.*;
 import static org.lwjgl.system.MemoryStack.*;
 import static org.lwjgl.system.MemoryUtil.*;
+import static org.lwjgl.system.ffm.FFM.*;
 
 public class SDLMessageBox {
 
-    /** Contains the function pointers loaded from {@code SDL.getLibrary()}. */
-    public static final class Functions {
+    public static final Binding $ = ffmGenerate(Binding.class, SDL.LIBRARY_CONFIG);
 
-        private Functions() {}
-
-        /** Function address. */
-        public static final long
-            ShowMessageBox       = apiGetFunctionAddress(SDL.getLibrary(), "SDL_ShowMessageBox"),
-            ShowSimpleMessageBox = apiGetFunctionAddress(SDL.getLibrary(), "SDL_ShowSimpleMessageBox");
-
+    @FFMPrefix("SDL_")
+    public interface Binding {
+        boolean ShowMessageBox(@FFMPointer long messageboxdata, @FFMNullable @FFMPointer long buttonid);
+        boolean ShowSimpleMessageBox(@FFMUnsigned int flags, @FFMPointer long title, @FFMPointer long message, @FFMNullable @FFMPointer long window);
     }
 
     public static final int
@@ -58,16 +54,14 @@ public class SDLMessageBox {
 
     /** {@code bool SDL_ShowMessageBox(SDL_MessageBoxData const * messageboxdata, int * buttonid)} */
     public static boolean nSDL_ShowMessageBox(long messageboxdata, long buttonid) {
-        long __functionAddress = Functions.ShowMessageBox;
         if (CHECKS) {
             SDL_MessageBoxData.validate(messageboxdata);
         }
-        return invokePPZ(messageboxdata, buttonid, __functionAddress);
+        return $.ShowMessageBox(messageboxdata, buttonid);
     }
 
     /** {@code bool SDL_ShowMessageBox(SDL_MessageBoxData const * messageboxdata, int * buttonid)} */
-    @NativeType("bool")
-    public static boolean SDL_ShowMessageBox(@NativeType("SDL_MessageBoxData const *") SDL_MessageBoxData messageboxdata, @NativeType("int *") @Nullable IntBuffer buttonid) {
+    public static @NativeType("bool") boolean SDL_ShowMessageBox(@NativeType("SDL_MessageBoxData const *") SDL_MessageBoxData messageboxdata, @Nullable @NativeType("int *") IntBuffer buttonid) {
         if (CHECKS) {
             checkSafe(buttonid, 1);
         }
@@ -77,31 +71,24 @@ public class SDLMessageBox {
     // --- [ SDL_ShowSimpleMessageBox ] ---
 
     /** {@code bool SDL_ShowSimpleMessageBox(SDL_MessageBoxFlags flags, char const * title, char const * message, SDL_Window * window)} */
-    public static boolean nSDL_ShowSimpleMessageBox(int flags, long title, long message, long window) {
-        long __functionAddress = Functions.ShowSimpleMessageBox;
-        return invokePPPZ(flags, title, message, window, __functionAddress);
-    }
-
-    /** {@code bool SDL_ShowSimpleMessageBox(SDL_MessageBoxFlags flags, char const * title, char const * message, SDL_Window * window)} */
-    @NativeType("bool")
-    public static boolean SDL_ShowSimpleMessageBox(@NativeType("SDL_MessageBoxFlags") int flags, @NativeType("char const *") ByteBuffer title, @NativeType("char const *") ByteBuffer message, @NativeType("SDL_Window *") long window) {
+    public static @NativeType("bool") boolean SDL_ShowSimpleMessageBox(@NativeType("SDL_MessageBoxFlags") int flags, @NativeType("char const *") ByteBuffer title, @NativeType("char const *") ByteBuffer message, @NativeType("SDL_Window *") long window) {
         if (CHECKS) {
             checkNT1(title);
             checkNT1(message);
         }
-        return nSDL_ShowSimpleMessageBox(flags, memAddress(title), memAddress(message), window);
+        return $.ShowSimpleMessageBox(flags, memAddress(title), memAddress(message), window);
     }
 
     /** {@code bool SDL_ShowSimpleMessageBox(SDL_MessageBoxFlags flags, char const * title, char const * message, SDL_Window * window)} */
-    @NativeType("bool")
-    public static boolean SDL_ShowSimpleMessageBox(@NativeType("SDL_MessageBoxFlags") int flags, @NativeType("char const *") CharSequence title, @NativeType("char const *") CharSequence message, @NativeType("SDL_Window *") long window) {
-        MemoryStack stack = stackGet(); int stackPointer = stack.getPointer();
+    public static @NativeType("bool") boolean SDL_ShowSimpleMessageBox(@NativeType("SDL_MessageBoxFlags") int flags, @NativeType("char const *") CharSequence title, @NativeType("char const *") CharSequence message, @NativeType("SDL_Window *") long window) {
+        var stack = stackGet();
+        var stackPointer = stack.getPointer();
         try {
             stack.nUTF8(title, true);
-            long titleEncoded = stack.getPointerAddress();
+            var titleEncoded = stack.getPointerAddress();
             stack.nUTF8(message, true);
-            long messageEncoded = stack.getPointerAddress();
-            return nSDL_ShowSimpleMessageBox(flags, titleEncoded, messageEncoded, window);
+            var messageEncoded = stack.getPointerAddress();
+            return $.ShowSimpleMessageBox(flags, titleEncoded, messageEncoded, window);
         } finally {
             stack.setPointer(stackPointer);
         }

@@ -14,7 +14,6 @@ import org.lwjgl.system.*;
 
 import static org.lwjgl.system.Checks.*;
 import static org.lwjgl.system.MemoryUtil.*;
-import static org.lwjgl.system.MemoryStack.*;
 
 /**
  * <pre>{@code
@@ -36,9 +35,9 @@ public class BGFXAllocatorVtbl extends Struct<BGFXAllocatorVtbl> implements Nati
         REALLOC;
 
     static {
-        java.util.Objects.requireNonNull(BGFXReallocCallbackI.DESCRIPTOR);
+        java.util.Objects.requireNonNull(BGFXReallocCallback.$);
 
-        Layout layout = __struct(
+        var layout = __struct(
             __member(POINTER_SIZE)
         );
 
@@ -64,18 +63,18 @@ public class BGFXAllocatorVtbl extends Struct<BGFXAllocatorVtbl> implements Nati
      * <p>The created instance holds a strong reference to the container object.</p>
      */
     public BGFXAllocatorVtbl(ByteBuffer container) {
-        super(memAddress(container), __checkContainer(container, SIZEOF));
+        __checkContainer(container, SIZEOF);
+        super(memAddress(container), container);
     }
 
     @Override
     public int sizeof() { return SIZEOF; }
 
     /** @return the value of the {@code realloc} field. */
-    @NativeType("void * (*) (bgfx_allocator_interface_t *, void *, size_t, size_t, char *, uint32_t)")
-    public BGFXReallocCallback realloc() { return nrealloc(address()); }
+    public @NativeType("void * (*) (bgfx_allocator_interface_t *, void *, size_t, size_t, char *, uint32_t)") BGFXReallocCallback realloc() { return nrealloc(address()); }
 
     /** Sets the specified value to the {@code realloc} field. */
-    public BGFXAllocatorVtbl realloc(@NativeType("void * (*) (bgfx_allocator_interface_t *, void *, size_t, size_t, char *, uint32_t)") BGFXReallocCallbackI value) { nrealloc(address(), value); return this; }
+    public BGFXAllocatorVtbl realloc(@NativeType("void * (*) (bgfx_allocator_interface_t *, void *, size_t, size_t, char *, uint32_t)") BGFXReallocCallback value) { nrealloc(address(), value); return this; }
 
     /**
      * Copies the specified struct data to this struct.
@@ -103,7 +102,7 @@ public class BGFXAllocatorVtbl extends Struct<BGFXAllocatorVtbl> implements Nati
 
     /** Returns a new {@code BGFXAllocatorVtbl} instance allocated with {@link BufferUtils}. */
     public static BGFXAllocatorVtbl create() {
-        ByteBuffer container = BufferUtils.createByteBuffer(SIZEOF);
+        var container = BufferUtils.createByteBuffer(SIZEOF);
         return new BGFXAllocatorVtbl(memAddress(container), container);
     }
 
@@ -141,7 +140,7 @@ public class BGFXAllocatorVtbl extends Struct<BGFXAllocatorVtbl> implements Nati
      * @param capacity the buffer capacity
      */
     public static BGFXAllocatorVtbl.Buffer create(int capacity) {
-        ByteBuffer container = __create(capacity, SIZEOF);
+        var container = __create(capacity, SIZEOF);
         return new Buffer(memAddress(container), container, -1, 0, capacity, capacity);
     }
 
@@ -200,11 +199,11 @@ public class BGFXAllocatorVtbl extends Struct<BGFXAllocatorVtbl> implements Nati
 
     // -----------------------------------
 
-    /** Unsafe version of {@link #realloc}. */
+    /** Unsafe version of {@link #realloc() realloc}. */
     public static BGFXReallocCallback nrealloc(long struct) { return BGFXReallocCallback.create(memGetAddress(struct + BGFXAllocatorVtbl.REALLOC)); }
 
-    /** Unsafe version of {@link #realloc(BGFXReallocCallbackI) realloc}. */
-    public static void nrealloc(long struct, BGFXReallocCallbackI value) { memPutAddress(struct + BGFXAllocatorVtbl.REALLOC, value.address()); }
+    /** Unsafe version of {@link #realloc(BGFXReallocCallback) realloc}. */
+    public static void nrealloc(long struct, BGFXReallocCallback value) { memPutAddress(struct + BGFXAllocatorVtbl.REALLOC, value.address()); }
 
     /**
      * Validates pointer members that should not be {@code NULL}.
@@ -259,11 +258,10 @@ public class BGFXAllocatorVtbl extends Struct<BGFXAllocatorVtbl> implements Nati
         }
 
         /** @return the value of the {@code realloc} field. */
-        @NativeType("void * (*) (bgfx_allocator_interface_t *, void *, size_t, size_t, char *, uint32_t)")
-        public BGFXReallocCallback realloc() { return BGFXAllocatorVtbl.nrealloc(address()); }
+        public @NativeType("void * (*) (bgfx_allocator_interface_t *, void *, size_t, size_t, char *, uint32_t)") BGFXReallocCallback realloc() { return BGFXAllocatorVtbl.nrealloc(address()); }
 
         /** Sets the specified value to the {@code realloc} field. */
-        public BGFXAllocatorVtbl.Buffer realloc(@NativeType("void * (*) (bgfx_allocator_interface_t *, void *, size_t, size_t, char *, uint32_t)") BGFXReallocCallbackI value) { BGFXAllocatorVtbl.nrealloc(address(), value); return this; }
+        public BGFXAllocatorVtbl.Buffer realloc(@NativeType("void * (*) (bgfx_allocator_interface_t *, void *, size_t, size_t, char *, uint32_t)") BGFXReallocCallback value) { BGFXAllocatorVtbl.nrealloc(address(), value); return this; }
 
     }
 

@@ -13,7 +13,6 @@ import org.lwjgl.*;
 import org.lwjgl.system.*;
 
 import static org.lwjgl.system.MemoryUtil.*;
-import static org.lwjgl.system.MemoryStack.*;
 
 /**
  * <pre>{@code
@@ -44,7 +43,7 @@ public class FMOD_STUDIO_TIMELINE_BEAT_PROPERTIES extends Struct<FMOD_STUDIO_TIM
         TIMESIGNATURELOWER;
 
     static {
-        Layout layout = __struct(
+        var layout = __struct(
             __member(4),
             __member(4),
             __member(4),
@@ -80,7 +79,8 @@ public class FMOD_STUDIO_TIMELINE_BEAT_PROPERTIES extends Struct<FMOD_STUDIO_TIM
      * <p>The created instance holds a strong reference to the container object.</p>
      */
     public FMOD_STUDIO_TIMELINE_BEAT_PROPERTIES(ByteBuffer container) {
-        super(memAddress(container), __checkContainer(container, SIZEOF));
+        __checkContainer(container, SIZEOF);
+        super(memAddress(container), container);
     }
 
     @Override
@@ -127,7 +127,6 @@ public class FMOD_STUDIO_TIMELINE_BEAT_PROPERTIES extends Struct<FMOD_STUDIO_TIM
         tempo(tempo);
         timesignatureupper(timesignatureupper);
         timesignaturelower(timesignaturelower);
-
         return this;
     }
 
@@ -157,7 +156,7 @@ public class FMOD_STUDIO_TIMELINE_BEAT_PROPERTIES extends Struct<FMOD_STUDIO_TIM
 
     /** Returns a new {@code FMOD_STUDIO_TIMELINE_BEAT_PROPERTIES} instance allocated with {@link BufferUtils}. */
     public static FMOD_STUDIO_TIMELINE_BEAT_PROPERTIES create() {
-        ByteBuffer container = BufferUtils.createByteBuffer(SIZEOF);
+        var container = BufferUtils.createByteBuffer(SIZEOF);
         return new FMOD_STUDIO_TIMELINE_BEAT_PROPERTIES(memAddress(container), container);
     }
 
@@ -195,7 +194,7 @@ public class FMOD_STUDIO_TIMELINE_BEAT_PROPERTIES extends Struct<FMOD_STUDIO_TIM
      * @param capacity the buffer capacity
      */
     public static FMOD_STUDIO_TIMELINE_BEAT_PROPERTIES.Buffer create(int capacity) {
-        ByteBuffer container = __create(capacity, SIZEOF);
+        var container = __create(capacity, SIZEOF);
         return new Buffer(memAddress(container), container, -1, 0, capacity, capacity);
     }
 
@@ -254,17 +253,17 @@ public class FMOD_STUDIO_TIMELINE_BEAT_PROPERTIES extends Struct<FMOD_STUDIO_TIM
 
     // -----------------------------------
 
-    /** Unsafe version of {@link #bar}. */
+    /** Unsafe version of {@link #bar() bar}. */
     public static int nbar(long struct) { return memGetInt(struct + FMOD_STUDIO_TIMELINE_BEAT_PROPERTIES.BAR); }
-    /** Unsafe version of {@link #beat}. */
+    /** Unsafe version of {@link #beat() beat}. */
     public static int nbeat(long struct) { return memGetInt(struct + FMOD_STUDIO_TIMELINE_BEAT_PROPERTIES.BEAT); }
-    /** Unsafe version of {@link #position$}. */
+    /** Unsafe version of {@link #position$() position$}. */
     public static int nposition$(long struct) { return memGetInt(struct + FMOD_STUDIO_TIMELINE_BEAT_PROPERTIES.POSITION); }
-    /** Unsafe version of {@link #tempo}. */
+    /** Unsafe version of {@link #tempo() tempo}. */
     public static float ntempo(long struct) { return memGetFloat(struct + FMOD_STUDIO_TIMELINE_BEAT_PROPERTIES.TEMPO); }
-    /** Unsafe version of {@link #timesignatureupper}. */
+    /** Unsafe version of {@link #timesignatureupper() timesignatureupper}. */
     public static int ntimesignatureupper(long struct) { return memGetInt(struct + FMOD_STUDIO_TIMELINE_BEAT_PROPERTIES.TIMESIGNATUREUPPER); }
-    /** Unsafe version of {@link #timesignaturelower}. */
+    /** Unsafe version of {@link #timesignaturelower() timesignaturelower}. */
     public static int ntimesignaturelower(long struct) { return memGetInt(struct + FMOD_STUDIO_TIMELINE_BEAT_PROPERTIES.TIMESIGNATURELOWER); }
 
     /** Unsafe version of {@link #bar(int) bar}. */

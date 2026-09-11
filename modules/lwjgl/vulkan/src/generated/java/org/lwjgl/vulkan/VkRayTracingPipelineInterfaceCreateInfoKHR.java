@@ -13,7 +13,6 @@ import org.lwjgl.*;
 import org.lwjgl.system.*;
 
 import static org.lwjgl.system.MemoryUtil.*;
-import static org.lwjgl.system.MemoryStack.*;
 
 /**
  * <pre>{@code
@@ -40,7 +39,7 @@ public class VkRayTracingPipelineInterfaceCreateInfoKHR extends Struct<VkRayTrac
         MAXPIPELINERAYHITATTRIBUTESIZE;
 
     static {
-        Layout layout = __struct(
+        var layout = __struct(
             __member(4),
             __member(POINTER_SIZE),
             __member(4),
@@ -72,24 +71,21 @@ public class VkRayTracingPipelineInterfaceCreateInfoKHR extends Struct<VkRayTrac
      * <p>The created instance holds a strong reference to the container object.</p>
      */
     public VkRayTracingPipelineInterfaceCreateInfoKHR(ByteBuffer container) {
-        super(memAddress(container), __checkContainer(container, SIZEOF));
+        __checkContainer(container, SIZEOF);
+        super(memAddress(container), container);
     }
 
     @Override
     public int sizeof() { return SIZEOF; }
 
     /** @return the value of the {@code sType} field. */
-    @NativeType("VkStructureType")
-    public int sType() { return nsType(address()); }
+    public @NativeType("VkStructureType") int sType() { return nsType(address()); }
     /** @return the value of the {@code pNext} field. */
-    @NativeType("void const *")
-    public long pNext() { return npNext(address()); }
+    public @NativeType("void const *") long pNext() { return npNext(address()); }
     /** @return the value of the {@code maxPipelineRayPayloadSize} field. */
-    @NativeType("uint32_t")
-    public int maxPipelineRayPayloadSize() { return nmaxPipelineRayPayloadSize(address()); }
+    public @NativeType("uint32_t") int maxPipelineRayPayloadSize() { return nmaxPipelineRayPayloadSize(address()); }
     /** @return the value of the {@code maxPipelineRayHitAttributeSize} field. */
-    @NativeType("uint32_t")
-    public int maxPipelineRayHitAttributeSize() { return nmaxPipelineRayHitAttributeSize(address()); }
+    public @NativeType("uint32_t") int maxPipelineRayHitAttributeSize() { return nmaxPipelineRayHitAttributeSize(address()); }
 
     /** Sets the specified value to the {@code sType} field. */
     public VkRayTracingPipelineInterfaceCreateInfoKHR sType(@NativeType("VkStructureType") int value) { nsType(address(), value); return this; }
@@ -113,7 +109,6 @@ public class VkRayTracingPipelineInterfaceCreateInfoKHR extends Struct<VkRayTrac
         pNext(pNext);
         maxPipelineRayPayloadSize(maxPipelineRayPayloadSize);
         maxPipelineRayHitAttributeSize(maxPipelineRayHitAttributeSize);
-
         return this;
     }
 
@@ -143,7 +138,7 @@ public class VkRayTracingPipelineInterfaceCreateInfoKHR extends Struct<VkRayTrac
 
     /** Returns a new {@code VkRayTracingPipelineInterfaceCreateInfoKHR} instance allocated with {@link BufferUtils}. */
     public static VkRayTracingPipelineInterfaceCreateInfoKHR create() {
-        ByteBuffer container = BufferUtils.createByteBuffer(SIZEOF);
+        var container = BufferUtils.createByteBuffer(SIZEOF);
         return new VkRayTracingPipelineInterfaceCreateInfoKHR(memAddress(container), container);
     }
 
@@ -181,7 +176,7 @@ public class VkRayTracingPipelineInterfaceCreateInfoKHR extends Struct<VkRayTrac
      * @param capacity the buffer capacity
      */
     public static VkRayTracingPipelineInterfaceCreateInfoKHR.Buffer create(int capacity) {
-        ByteBuffer container = __create(capacity, SIZEOF);
+        var container = __create(capacity, SIZEOF);
         return new Buffer(memAddress(container), container, -1, 0, capacity, capacity);
     }
 
@@ -240,13 +235,13 @@ public class VkRayTracingPipelineInterfaceCreateInfoKHR extends Struct<VkRayTrac
 
     // -----------------------------------
 
-    /** Unsafe version of {@link #sType}. */
+    /** Unsafe version of {@link #sType() sType}. */
     public static int nsType(long struct) { return memGetInt(struct + VkRayTracingPipelineInterfaceCreateInfoKHR.STYPE); }
-    /** Unsafe version of {@link #pNext}. */
+    /** Unsafe version of {@link #pNext() pNext}. */
     public static long npNext(long struct) { return memGetAddress(struct + VkRayTracingPipelineInterfaceCreateInfoKHR.PNEXT); }
-    /** Unsafe version of {@link #maxPipelineRayPayloadSize}. */
+    /** Unsafe version of {@link #maxPipelineRayPayloadSize() maxPipelineRayPayloadSize}. */
     public static int nmaxPipelineRayPayloadSize(long struct) { return memGetInt(struct + VkRayTracingPipelineInterfaceCreateInfoKHR.MAXPIPELINERAYPAYLOADSIZE); }
-    /** Unsafe version of {@link #maxPipelineRayHitAttributeSize}. */
+    /** Unsafe version of {@link #maxPipelineRayHitAttributeSize() maxPipelineRayHitAttributeSize}. */
     public static int nmaxPipelineRayHitAttributeSize(long struct) { return memGetInt(struct + VkRayTracingPipelineInterfaceCreateInfoKHR.MAXPIPELINERAYHITATTRIBUTESIZE); }
 
     /** Unsafe version of {@link #sType(int) sType}. */
@@ -302,17 +297,13 @@ public class VkRayTracingPipelineInterfaceCreateInfoKHR extends Struct<VkRayTrac
         }
 
         /** @return the value of the {@code sType} field. */
-        @NativeType("VkStructureType")
-        public int sType() { return VkRayTracingPipelineInterfaceCreateInfoKHR.nsType(address()); }
+        public @NativeType("VkStructureType") int sType() { return VkRayTracingPipelineInterfaceCreateInfoKHR.nsType(address()); }
         /** @return the value of the {@code pNext} field. */
-        @NativeType("void const *")
-        public long pNext() { return VkRayTracingPipelineInterfaceCreateInfoKHR.npNext(address()); }
+        public @NativeType("void const *") long pNext() { return VkRayTracingPipelineInterfaceCreateInfoKHR.npNext(address()); }
         /** @return the value of the {@code maxPipelineRayPayloadSize} field. */
-        @NativeType("uint32_t")
-        public int maxPipelineRayPayloadSize() { return VkRayTracingPipelineInterfaceCreateInfoKHR.nmaxPipelineRayPayloadSize(address()); }
+        public @NativeType("uint32_t") int maxPipelineRayPayloadSize() { return VkRayTracingPipelineInterfaceCreateInfoKHR.nmaxPipelineRayPayloadSize(address()); }
         /** @return the value of the {@code maxPipelineRayHitAttributeSize} field. */
-        @NativeType("uint32_t")
-        public int maxPipelineRayHitAttributeSize() { return VkRayTracingPipelineInterfaceCreateInfoKHR.nmaxPipelineRayHitAttributeSize(address()); }
+        public @NativeType("uint32_t") int maxPipelineRayHitAttributeSize() { return VkRayTracingPipelineInterfaceCreateInfoKHR.nmaxPipelineRayHitAttributeSize(address()); }
 
         /** Sets the specified value to the {@code sType} field. */
         public VkRayTracingPipelineInterfaceCreateInfoKHR.Buffer sType(@NativeType("VkStructureType") int value) { VkRayTracingPipelineInterfaceCreateInfoKHR.nsType(address(), value); return this; }

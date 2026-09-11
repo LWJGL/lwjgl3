@@ -34,7 +34,7 @@ public class FT_Prop_GlyphToScriptMap extends Struct<FT_Prop_GlyphToScriptMap> {
         MAP;
 
     static {
-        Layout layout = __struct(
+        var layout = __struct(
             __member(POINTER_SIZE),
             __member(POINTER_SIZE)
         );
@@ -62,7 +62,8 @@ public class FT_Prop_GlyphToScriptMap extends Struct<FT_Prop_GlyphToScriptMap> {
      * <p>The created instance holds a strong reference to the container object.</p>
      */
     public FT_Prop_GlyphToScriptMap(ByteBuffer container) {
-        super(memAddress(container), __checkContainer(container, SIZEOF));
+        __checkContainer(container, SIZEOF);
+        super(memAddress(container), container);
     }
 
     @Override
@@ -71,8 +72,7 @@ public class FT_Prop_GlyphToScriptMap extends Struct<FT_Prop_GlyphToScriptMap> {
     /** @return a {@link FT_Face} view of the struct pointed to by the {@code face} field. */
     public FT_Face face() { return nface(address()); }
     /** @return a {@link ShortBuffer} view of the data pointed to by the {@code map} field. */
-    @NativeType("FT_UShort *")
-    public @Nullable ShortBuffer map(int capacity) { return nmap(address(), capacity); }
+    public @Nullable @NativeType("FT_UShort *") ShortBuffer map(int capacity) { return nmap(address(), capacity); }
 
     // -----------------------------------
 
@@ -103,7 +103,7 @@ public class FT_Prop_GlyphToScriptMap extends Struct<FT_Prop_GlyphToScriptMap> {
 
     // -----------------------------------
 
-    /** Unsafe version of {@link #face}. */
+    /** Unsafe version of {@link #face() face}. */
     public static FT_Face nface(long struct) { return FT_Face.create(memGetAddress(struct + FT_Prop_GlyphToScriptMap.FACE)); }
     /** Unsafe version of {@link #map(int) map}. */
     public static @Nullable ShortBuffer nmap(long struct, int capacity) { return memShortBufferSafe(memGetAddress(struct + FT_Prop_GlyphToScriptMap.MAP), capacity); }
@@ -154,8 +154,7 @@ public class FT_Prop_GlyphToScriptMap extends Struct<FT_Prop_GlyphToScriptMap> {
         /** @return a {@link FT_Face} view of the struct pointed to by the {@code face} field. */
         public FT_Face face() { return FT_Prop_GlyphToScriptMap.nface(address()); }
         /** @return a {@link ShortBuffer} view of the data pointed to by the {@code map} field. */
-        @NativeType("FT_UShort *")
-        public @Nullable ShortBuffer map(int capacity) { return FT_Prop_GlyphToScriptMap.nmap(address(), capacity); }
+        public @Nullable @NativeType("FT_UShort *") ShortBuffer map(int capacity) { return FT_Prop_GlyphToScriptMap.nmap(address(), capacity); }
 
     }
 

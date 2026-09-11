@@ -8,11 +8,9 @@ package org.lwjgl.opengl;
 import java.nio.*;
 
 import org.lwjgl.*;
-
 import org.lwjgl.system.*;
 
 import static org.lwjgl.system.Checks.*;
-import static org.lwjgl.system.JNI.*;
 import static org.lwjgl.system.MemoryStack.*;
 import static org.lwjgl.system.MemoryUtil.*;
 
@@ -567,11 +565,11 @@ public class ARBVertexProgram {
     }
 
     /** {@code void glGenProgramsARB(GLsizei n, GLuint * programs)} */
-    @NativeType("void")
-    public static int glGenProgramsARB() {
-        MemoryStack stack = stackGet(); int stackPointer = stack.getPointer();
+    public static @NativeType("void") int glGenProgramsARB() {
+        var stack = stackGet();
+        var stackPointer = stack.getPointer();
         try {
-            IntBuffer programs = stack.callocInt(1);
+            var programs = stack.callocInt(1);
             nglGenProgramsARB(1, memAddress(programs));
             return programs.get(0);
         } finally {
@@ -717,11 +715,11 @@ public class ARBVertexProgram {
     }
 
     /** {@code void glGetProgramivARB(GLenum target, GLenum pname, GLint * params)} */
-    @NativeType("void")
-    public static int glGetProgramiARB(@NativeType("GLenum") int target, @NativeType("GLenum") int pname) {
-        MemoryStack stack = stackGet(); int stackPointer = stack.getPointer();
+    public static @NativeType("void") int glGetProgramiARB(@NativeType("GLenum") int target, @NativeType("GLenum") int pname) {
+        var stack = stackGet();
+        var stackPointer = stack.getPointer();
         try {
-            IntBuffer params = stack.callocInt(1);
+            var params = stack.callocInt(1);
             nglGetProgramivARB(target, pname, memAddress(params));
             return params.get(0);
         } finally {
@@ -781,8 +779,7 @@ public class ARBVertexProgram {
     }
 
     /** {@code void glGetVertexAttribivARB(GLuint index, GLenum pname, GLint * params)} */
-    @NativeType("void")
-    public static int glGetVertexAttribiARB(@NativeType("GLuint") int index, @NativeType("GLenum") int pname) {
+    public static @NativeType("void") int glGetVertexAttribiARB(@NativeType("GLuint") int index, @NativeType("GLenum") int pname) {
         return ARBVertexShader.glGetVertexAttribiARB(index, pname);
     }
 
@@ -799,248 +796,13 @@ public class ARBVertexProgram {
     }
 
     /** {@code void glGetVertexAttribPointervARB(GLuint index, GLenum pname, void ** pointer)} */
-    @NativeType("void")
-    public static long glGetVertexAttribPointerARB(@NativeType("GLuint") int index, @NativeType("GLenum") int pname) {
+    public static @NativeType("void") long glGetVertexAttribPointerARB(@NativeType("GLuint") int index, @NativeType("GLenum") int pname) {
         return ARBVertexShader.glGetVertexAttribPointerARB(index, pname);
     }
 
     // --- [ glIsProgramARB ] ---
 
     /** {@code GLboolean glIsProgramARB(GLuint program)} */
-    @NativeType("GLboolean")
-    public static native boolean glIsProgramARB(@NativeType("GLuint") int program);
-
-    /** {@code void glVertexAttrib1svARB(GLuint index, GLshort const * v)} */
-    public static void glVertexAttrib1svARB(@NativeType("GLuint") int index, @NativeType("GLshort const *") short[] v) {
-        ARBVertexShader.glVertexAttrib1svARB(index, v);
-    }
-
-    /** {@code void glVertexAttrib1fvARB(GLuint index, GLfloat const * v)} */
-    public static void glVertexAttrib1fvARB(@NativeType("GLuint") int index, @NativeType("GLfloat const *") float[] v) {
-        ARBVertexShader.glVertexAttrib1fvARB(index, v);
-    }
-
-    /** {@code void glVertexAttrib1dvARB(GLuint index, GLdouble const * v)} */
-    public static void glVertexAttrib1dvARB(@NativeType("GLuint") int index, @NativeType("GLdouble const *") double[] v) {
-        ARBVertexShader.glVertexAttrib1dvARB(index, v);
-    }
-
-    /** {@code void glVertexAttrib2svARB(GLuint index, GLshort const * v)} */
-    public static void glVertexAttrib2svARB(@NativeType("GLuint") int index, @NativeType("GLshort const *") short[] v) {
-        ARBVertexShader.glVertexAttrib2svARB(index, v);
-    }
-
-    /** {@code void glVertexAttrib2fvARB(GLuint index, GLfloat const * v)} */
-    public static void glVertexAttrib2fvARB(@NativeType("GLuint") int index, @NativeType("GLfloat const *") float[] v) {
-        ARBVertexShader.glVertexAttrib2fvARB(index, v);
-    }
-
-    /** {@code void glVertexAttrib2dvARB(GLuint index, GLdouble const * v)} */
-    public static void glVertexAttrib2dvARB(@NativeType("GLuint") int index, @NativeType("GLdouble const *") double[] v) {
-        ARBVertexShader.glVertexAttrib2dvARB(index, v);
-    }
-
-    /** {@code void glVertexAttrib3svARB(GLuint index, GLshort const * v)} */
-    public static void glVertexAttrib3svARB(@NativeType("GLuint") int index, @NativeType("GLshort const *") short[] v) {
-        ARBVertexShader.glVertexAttrib3svARB(index, v);
-    }
-
-    /** {@code void glVertexAttrib3fvARB(GLuint index, GLfloat const * v)} */
-    public static void glVertexAttrib3fvARB(@NativeType("GLuint") int index, @NativeType("GLfloat const *") float[] v) {
-        ARBVertexShader.glVertexAttrib3fvARB(index, v);
-    }
-
-    /** {@code void glVertexAttrib3dvARB(GLuint index, GLdouble const * v)} */
-    public static void glVertexAttrib3dvARB(@NativeType("GLuint") int index, @NativeType("GLdouble const *") double[] v) {
-        ARBVertexShader.glVertexAttrib3dvARB(index, v);
-    }
-
-    /** {@code void glVertexAttrib4fvARB(GLuint index, GLfloat const * v)} */
-    public static void glVertexAttrib4fvARB(@NativeType("GLuint") int index, @NativeType("GLfloat const *") float[] v) {
-        ARBVertexShader.glVertexAttrib4fvARB(index, v);
-    }
-
-    /** {@code void glVertexAttrib4svARB(GLuint index, GLshort const * v)} */
-    public static void glVertexAttrib4svARB(@NativeType("GLuint") int index, @NativeType("GLshort const *") short[] v) {
-        ARBVertexShader.glVertexAttrib4svARB(index, v);
-    }
-
-    /** {@code void glVertexAttrib4ivARB(GLuint index, GLint const * v)} */
-    public static void glVertexAttrib4ivARB(@NativeType("GLuint") int index, @NativeType("GLint const *") int[] v) {
-        ARBVertexShader.glVertexAttrib4ivARB(index, v);
-    }
-
-    /** {@code void glVertexAttrib4usvARB(GLuint index, GLushort const * v)} */
-    public static void glVertexAttrib4usvARB(@NativeType("GLuint") int index, @NativeType("GLushort const *") short[] v) {
-        ARBVertexShader.glVertexAttrib4usvARB(index, v);
-    }
-
-    /** {@code void glVertexAttrib4uivARB(GLuint index, GLuint const * v)} */
-    public static void glVertexAttrib4uivARB(@NativeType("GLuint") int index, @NativeType("GLuint const *") int[] v) {
-        ARBVertexShader.glVertexAttrib4uivARB(index, v);
-    }
-
-    /** {@code void glVertexAttrib4dvARB(GLuint index, GLdouble const * v)} */
-    public static void glVertexAttrib4dvARB(@NativeType("GLuint") int index, @NativeType("GLdouble const *") double[] v) {
-        ARBVertexShader.glVertexAttrib4dvARB(index, v);
-    }
-
-    /** {@code void glVertexAttrib4NsvARB(GLuint index, GLshort const * v)} */
-    public static void glVertexAttrib4NsvARB(@NativeType("GLuint") int index, @NativeType("GLshort const *") short[] v) {
-        ARBVertexShader.glVertexAttrib4NsvARB(index, v);
-    }
-
-    /** {@code void glVertexAttrib4NivARB(GLuint index, GLint const * v)} */
-    public static void glVertexAttrib4NivARB(@NativeType("GLuint") int index, @NativeType("GLint const *") int[] v) {
-        ARBVertexShader.glVertexAttrib4NivARB(index, v);
-    }
-
-    /** {@code void glVertexAttrib4NusvARB(GLuint index, GLushort const * v)} */
-    public static void glVertexAttrib4NusvARB(@NativeType("GLuint") int index, @NativeType("GLushort const *") short[] v) {
-        ARBVertexShader.glVertexAttrib4NusvARB(index, v);
-    }
-
-    /** {@code void glVertexAttrib4NuivARB(GLuint index, GLuint const * v)} */
-    public static void glVertexAttrib4NuivARB(@NativeType("GLuint") int index, @NativeType("GLuint const *") int[] v) {
-        ARBVertexShader.glVertexAttrib4NuivARB(index, v);
-    }
-
-    /** {@code void glVertexAttribPointerARB(GLuint index, GLint size, GLenum type, GLboolean normalized, GLsizei stride, void const * pointer)} */
-    public static void glVertexAttribPointerARB(@NativeType("GLuint") int index, @NativeType("GLint") int size, @NativeType("GLenum") int type, @NativeType("GLboolean") boolean normalized, @NativeType("GLsizei") int stride, @NativeType("void const *") short[] pointer) {
-        ARBVertexShader.glVertexAttribPointerARB(index, size, type, normalized, stride, pointer);
-    }
-
-    /** {@code void glVertexAttribPointerARB(GLuint index, GLint size, GLenum type, GLboolean normalized, GLsizei stride, void const * pointer)} */
-    public static void glVertexAttribPointerARB(@NativeType("GLuint") int index, @NativeType("GLint") int size, @NativeType("GLenum") int type, @NativeType("GLboolean") boolean normalized, @NativeType("GLsizei") int stride, @NativeType("void const *") int[] pointer) {
-        ARBVertexShader.glVertexAttribPointerARB(index, size, type, normalized, stride, pointer);
-    }
-
-    /** {@code void glVertexAttribPointerARB(GLuint index, GLint size, GLenum type, GLboolean normalized, GLsizei stride, void const * pointer)} */
-    public static void glVertexAttribPointerARB(@NativeType("GLuint") int index, @NativeType("GLint") int size, @NativeType("GLenum") int type, @NativeType("GLboolean") boolean normalized, @NativeType("GLsizei") int stride, @NativeType("void const *") float[] pointer) {
-        ARBVertexShader.glVertexAttribPointerARB(index, size, type, normalized, stride, pointer);
-    }
-
-    /** {@code void glDeleteProgramsARB(GLsizei n, GLuint const * programs)} */
-    public static void glDeleteProgramsARB(@NativeType("GLuint const *") int[] programs) {
-        long __functionAddress = GL.getICD().glDeleteProgramsARB;
-        if (CHECKS) {
-            check(__functionAddress);
-        }
-        callPV(programs.length, programs, __functionAddress);
-    }
-
-    /** {@code void glGenProgramsARB(GLsizei n, GLuint * programs)} */
-    public static void glGenProgramsARB(@NativeType("GLuint *") int[] programs) {
-        long __functionAddress = GL.getICD().glGenProgramsARB;
-        if (CHECKS) {
-            check(__functionAddress);
-        }
-        callPV(programs.length, programs, __functionAddress);
-    }
-
-    /** {@code void glProgramEnvParameter4dvARB(GLenum target, GLuint index, GLdouble const * params)} */
-    public static void glProgramEnvParameter4dvARB(@NativeType("GLenum") int target, @NativeType("GLuint") int index, @NativeType("GLdouble const *") double[] params) {
-        long __functionAddress = GL.getICD().glProgramEnvParameter4dvARB;
-        if (CHECKS) {
-            check(__functionAddress);
-            check(params, 4);
-        }
-        callPV(target, index, params, __functionAddress);
-    }
-
-    /** {@code void glProgramEnvParameter4fvARB(GLenum target, GLuint index, GLfloat const * params)} */
-    public static void glProgramEnvParameter4fvARB(@NativeType("GLenum") int target, @NativeType("GLuint") int index, @NativeType("GLfloat const *") float[] params) {
-        long __functionAddress = GL.getICD().glProgramEnvParameter4fvARB;
-        if (CHECKS) {
-            check(__functionAddress);
-            check(params, 4);
-        }
-        callPV(target, index, params, __functionAddress);
-    }
-
-    /** {@code void glProgramLocalParameter4dvARB(GLenum target, GLuint index, GLdouble const * params)} */
-    public static void glProgramLocalParameter4dvARB(@NativeType("GLenum") int target, @NativeType("GLuint") int index, @NativeType("GLdouble const *") double[] params) {
-        long __functionAddress = GL.getICD().glProgramLocalParameter4dvARB;
-        if (CHECKS) {
-            check(__functionAddress);
-            check(params, 4);
-        }
-        callPV(target, index, params, __functionAddress);
-    }
-
-    /** {@code void glProgramLocalParameter4fvARB(GLenum target, GLuint index, GLfloat const * params)} */
-    public static void glProgramLocalParameter4fvARB(@NativeType("GLenum") int target, @NativeType("GLuint") int index, @NativeType("GLfloat const *") float[] params) {
-        long __functionAddress = GL.getICD().glProgramLocalParameter4fvARB;
-        if (CHECKS) {
-            check(__functionAddress);
-            check(params, 4);
-        }
-        callPV(target, index, params, __functionAddress);
-    }
-
-    /** {@code void glGetProgramEnvParameterfvARB(GLenum target, GLuint index, GLfloat * params)} */
-    public static void glGetProgramEnvParameterfvARB(@NativeType("GLenum") int target, @NativeType("GLuint") int index, @NativeType("GLfloat *") float[] params) {
-        long __functionAddress = GL.getICD().glGetProgramEnvParameterfvARB;
-        if (CHECKS) {
-            check(__functionAddress);
-            check(params, 4);
-        }
-        callPV(target, index, params, __functionAddress);
-    }
-
-    /** {@code void glGetProgramEnvParameterdvARB(GLenum target, GLuint index, GLdouble * params)} */
-    public static void glGetProgramEnvParameterdvARB(@NativeType("GLenum") int target, @NativeType("GLuint") int index, @NativeType("GLdouble *") double[] params) {
-        long __functionAddress = GL.getICD().glGetProgramEnvParameterdvARB;
-        if (CHECKS) {
-            check(__functionAddress);
-            check(params, 4);
-        }
-        callPV(target, index, params, __functionAddress);
-    }
-
-    /** {@code void glGetProgramLocalParameterfvARB(GLenum target, GLuint index, GLfloat * params)} */
-    public static void glGetProgramLocalParameterfvARB(@NativeType("GLenum") int target, @NativeType("GLuint") int index, @NativeType("GLfloat *") float[] params) {
-        long __functionAddress = GL.getICD().glGetProgramLocalParameterfvARB;
-        if (CHECKS) {
-            check(__functionAddress);
-            check(params, 4);
-        }
-        callPV(target, index, params, __functionAddress);
-    }
-
-    /** {@code void glGetProgramLocalParameterdvARB(GLenum target, GLuint index, GLdouble * params)} */
-    public static void glGetProgramLocalParameterdvARB(@NativeType("GLenum") int target, @NativeType("GLuint") int index, @NativeType("GLdouble *") double[] params) {
-        long __functionAddress = GL.getICD().glGetProgramLocalParameterdvARB;
-        if (CHECKS) {
-            check(__functionAddress);
-            check(params, 4);
-        }
-        callPV(target, index, params, __functionAddress);
-    }
-
-    /** {@code void glGetProgramivARB(GLenum target, GLenum pname, GLint * params)} */
-    public static void glGetProgramivARB(@NativeType("GLenum") int target, @NativeType("GLenum") int pname, @NativeType("GLint *") int[] params) {
-        long __functionAddress = GL.getICD().glGetProgramivARB;
-        if (CHECKS) {
-            check(__functionAddress);
-            check(params, 1);
-        }
-        callPV(target, pname, params, __functionAddress);
-    }
-
-    /** {@code void glGetVertexAttribfvARB(GLuint index, GLenum pname, GLfloat * params)} */
-    public static void glGetVertexAttribfvARB(@NativeType("GLuint") int index, @NativeType("GLenum") int pname, @NativeType("GLfloat *") float[] params) {
-        ARBVertexShader.glGetVertexAttribfvARB(index, pname, params);
-    }
-
-    /** {@code void glGetVertexAttribdvARB(GLuint index, GLenum pname, GLdouble * params)} */
-    public static void glGetVertexAttribdvARB(@NativeType("GLuint") int index, @NativeType("GLenum") int pname, @NativeType("GLdouble *") double[] params) {
-        ARBVertexShader.glGetVertexAttribdvARB(index, pname, params);
-    }
-
-    /** {@code void glGetVertexAttribivARB(GLuint index, GLenum pname, GLint * params)} */
-    public static void glGetVertexAttribivARB(@NativeType("GLuint") int index, @NativeType("GLenum") int pname, @NativeType("GLint *") int[] params) {
-        ARBVertexShader.glGetVertexAttribivARB(index, pname, params);
-    }
+    public static native @NativeType("GLboolean") boolean glIsProgramARB(@NativeType("GLuint") int program);
 
 }

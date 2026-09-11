@@ -7,15 +7,29 @@ package org.lwjgl.egl;
 
 import org.jspecify.annotations.*;
 
+import java.lang.foreign.*;
 import java.nio.*;
 
 import org.lwjgl.system.*;
+import org.lwjgl.system.ffm.*;
 
 import static org.lwjgl.system.Checks.*;
-import static org.lwjgl.system.JNI.*;
 import static org.lwjgl.system.MemoryUtil.*;
+import static org.lwjgl.system.ffm.FFM.*;
 
 public class EGL12 extends EGL11 {
+
+    public static final Binding $ = ffmGenerate(Binding.class, EGL.LIBRARY_CONFIG);
+
+    @FFMFunctionAddress
+    @FFMPrefix("egl")
+    public interface Binding {
+        @FFMBooleanInt boolean BindAPI(MemorySegment __functionAddress, @FFMUnsigned int api);
+        int QueryAPI(MemorySegment __functionAddress);
+        @FFMPointer long CreatePbufferFromClientBuffer(MemorySegment __functionAddress, @FFMPointer long dpy, @FFMUnsigned int buftype, @FFMPointer long buffer, @FFMPointer long config, @FFMNullable @FFMPointer long attrib_list);
+        @FFMBooleanInt boolean ReleaseThread(MemorySegment __functionAddress);
+        @FFMBooleanInt boolean WaitClient(MemorySegment __functionAddress);
+    }
 
     public static final int
         EGL_ALPHA_FORMAT          = 0x3088,
@@ -55,44 +69,29 @@ public class EGL12 extends EGL11 {
     // --- [ eglBindAPI ] ---
 
     /** {@code EGLBoolean eglBindAPI(EGLenum api)} */
-    @NativeType("EGLBoolean")
-    public static boolean eglBindAPI(@NativeType("EGLenum") int api) {
-        long __functionAddress = EGL.getCapabilities().eglBindAPI;
-        if (CHECKS) {
-            check(__functionAddress);
-        }
-        return callI(api, __functionAddress) != 0;
+    public static @NativeType("EGLBoolean") boolean eglBindAPI(@NativeType("EGLenum") int api) {
+        var __functionAddress = EGL.getCapabilities().eglBindAPI;
+        return $.BindAPI(__functionAddress, api);
     }
 
     // --- [ eglQueryAPI ] ---
 
     /** {@code EGLenum eglQueryAPI(void)} */
-    @NativeType("EGLenum")
-    public static int eglQueryAPI() {
-        long __functionAddress = EGL.getCapabilities().eglQueryAPI;
-        if (CHECKS) {
-            check(__functionAddress);
-        }
-        return callI(__functionAddress);
+    public static @NativeType("EGLenum") int eglQueryAPI() {
+        var __functionAddress = EGL.getCapabilities().eglQueryAPI;
+        return $.QueryAPI(__functionAddress);
     }
 
     // --- [ eglCreatePbufferFromClientBuffer ] ---
 
     /** {@code EGLSurface eglCreatePbufferFromClientBuffer(EGLDisplay dpy, EGLenum buftype, EGLClientBuffer buffer, EGLConfig config, EGLint const * attrib_list)} */
     public static long neglCreatePbufferFromClientBuffer(long dpy, int buftype, long buffer, long config, long attrib_list) {
-        long __functionAddress = EGL.getCapabilities().eglCreatePbufferFromClientBuffer;
-        if (CHECKS) {
-            check(__functionAddress);
-            check(dpy);
-            check(buffer);
-            check(config);
-        }
-        return callPPPPP(dpy, buftype, buffer, config, attrib_list, __functionAddress);
+        var __functionAddress = EGL.getCapabilities().eglCreatePbufferFromClientBuffer;
+        return $.CreatePbufferFromClientBuffer(__functionAddress, dpy, buftype, buffer, config, attrib_list);
     }
 
     /** {@code EGLSurface eglCreatePbufferFromClientBuffer(EGLDisplay dpy, EGLenum buftype, EGLClientBuffer buffer, EGLConfig config, EGLint const * attrib_list)} */
-    @NativeType("EGLSurface")
-    public static long eglCreatePbufferFromClientBuffer(@NativeType("EGLDisplay") long dpy, @NativeType("EGLenum") int buftype, @NativeType("EGLClientBuffer") long buffer, @NativeType("EGLConfig") long config, @NativeType("EGLint const *") @Nullable IntBuffer attrib_list) {
+    public static @NativeType("EGLSurface") long eglCreatePbufferFromClientBuffer(@NativeType("EGLDisplay") long dpy, @NativeType("EGLenum") int buftype, @NativeType("EGLClientBuffer") long buffer, @NativeType("EGLConfig") long config, @Nullable @NativeType("EGLint const *") IntBuffer attrib_list) {
         if (CHECKS) {
             checkNTSafe(attrib_list, EGL10.EGL_NONE);
         }
@@ -102,39 +101,17 @@ public class EGL12 extends EGL11 {
     // --- [ eglReleaseThread ] ---
 
     /** {@code EGLBoolean eglReleaseThread(void)} */
-    @NativeType("EGLBoolean")
-    public static boolean eglReleaseThread() {
-        long __functionAddress = EGL.getCapabilities().eglReleaseThread;
-        if (CHECKS) {
-            check(__functionAddress);
-        }
-        return callI(__functionAddress) != 0;
+    public static @NativeType("EGLBoolean") boolean eglReleaseThread() {
+        var __functionAddress = EGL.getCapabilities().eglReleaseThread;
+        return $.ReleaseThread(__functionAddress);
     }
 
     // --- [ eglWaitClient ] ---
 
     /** {@code EGLBoolean eglWaitClient(void)} */
-    @NativeType("EGLBoolean")
-    public static boolean eglWaitClient() {
-        long __functionAddress = EGL.getCapabilities().eglWaitClient;
-        if (CHECKS) {
-            check(__functionAddress);
-        }
-        return callI(__functionAddress) != 0;
-    }
-
-    /** {@code EGLSurface eglCreatePbufferFromClientBuffer(EGLDisplay dpy, EGLenum buftype, EGLClientBuffer buffer, EGLConfig config, EGLint const * attrib_list)} */
-    @NativeType("EGLSurface")
-    public static long eglCreatePbufferFromClientBuffer(@NativeType("EGLDisplay") long dpy, @NativeType("EGLenum") int buftype, @NativeType("EGLClientBuffer") long buffer, @NativeType("EGLConfig") long config, @NativeType("EGLint const *") int @Nullable [] attrib_list) {
-        long __functionAddress = EGL.getCapabilities().eglCreatePbufferFromClientBuffer;
-        if (CHECKS) {
-            check(__functionAddress);
-            check(dpy);
-            check(buffer);
-            check(config);
-            checkNTSafe(attrib_list, EGL10.EGL_NONE);
-        }
-        return callPPPPP(dpy, buftype, buffer, config, attrib_list, __functionAddress);
+    public static @NativeType("EGLBoolean") boolean eglWaitClient() {
+        var __functionAddress = EGL.getCapabilities().eglWaitClient;
+        return $.WaitClient(__functionAddress);
     }
 
 }

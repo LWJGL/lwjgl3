@@ -5,25 +5,20 @@
  */
 package org.lwjgl.openxr;
 
-/** Wraps an {@code XrSceneObserverMSFT} handle. */
-public class XrSceneObserverMSFT extends DispatchableHandle {
+/**
+ * Wraps an {@code XrSceneObserverMSFT} handle.
+ *
+ * @param address the native {@code XrSceneObserverMSFT} handle
+ * @param session the {@code XrSession} from which {@code address} was created
+ */
+public record XrSceneObserverMSFT(
+    long address,
+    XrSession session
+) implements DispatchableHandle {
 
-    private final XrSession session;
-
-    /**
-     * Creates an {@code XrSceneObserverMSFT} using the specified native handle and {@code XrSession}.
-     *
-     * @param handle  the native {@code XrSceneObserverMSFT} handle
-     * @param session the {@code XrSession} from which {@code handle} was created
-     */
-    public XrSceneObserverMSFT(long handle, XrSession session) {
-        super(handle, session.getCapabilities());
-        this.session = session;
-    }
-
-    /** Returns the {@code XrSession} from which this handle was created. */
-    public XrSession getSession() {
-        return session;
+    @Override
+    public XRCapabilities capabilities() {
+        return session.capabilities();
     }
 
 }

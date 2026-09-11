@@ -13,7 +13,6 @@ import org.lwjgl.*;
 import org.lwjgl.system.*;
 
 import static org.lwjgl.system.MemoryUtil.*;
-import static org.lwjgl.system.MemoryStack.*;
 
 /**
  * <pre>{@code
@@ -38,7 +37,7 @@ public class XrPassthroughPreferencesMETA extends Struct<XrPassthroughPreference
         FLAGS;
 
     static {
-        Layout layout = __struct(
+        var layout = __struct(
             __member(4),
             __member(POINTER_SIZE),
             __member(8)
@@ -68,21 +67,19 @@ public class XrPassthroughPreferencesMETA extends Struct<XrPassthroughPreference
      * <p>The created instance holds a strong reference to the container object.</p>
      */
     public XrPassthroughPreferencesMETA(ByteBuffer container) {
-        super(memAddress(container), __checkContainer(container, SIZEOF));
+        __checkContainer(container, SIZEOF);
+        super(memAddress(container), container);
     }
 
     @Override
     public int sizeof() { return SIZEOF; }
 
     /** @return the value of the {@code type} field. */
-    @NativeType("XrStructureType")
-    public int type() { return ntype(address()); }
+    public @NativeType("XrStructureType") int type() { return ntype(address()); }
     /** @return the value of the {@code next} field. */
-    @NativeType("void const *")
-    public long next() { return nnext(address()); }
+    public @NativeType("void const *") long next() { return nnext(address()); }
     /** @return the value of the {@code flags} field. */
-    @NativeType("XrPassthroughPreferenceFlagsMETA")
-    public long flags() { return nflags(address()); }
+    public @NativeType("XrPassthroughPreferenceFlagsMETA") long flags() { return nflags(address()); }
 
     /** Sets the specified value to the {@code type} field. */
     public XrPassthroughPreferencesMETA type(@NativeType("XrStructureType") int value) { ntype(address(), value); return this; }
@@ -98,7 +95,6 @@ public class XrPassthroughPreferencesMETA extends Struct<XrPassthroughPreference
     ) {
         type(type);
         next(next);
-
         return this;
     }
 
@@ -128,7 +124,7 @@ public class XrPassthroughPreferencesMETA extends Struct<XrPassthroughPreference
 
     /** Returns a new {@code XrPassthroughPreferencesMETA} instance allocated with {@link BufferUtils}. */
     public static XrPassthroughPreferencesMETA create() {
-        ByteBuffer container = BufferUtils.createByteBuffer(SIZEOF);
+        var container = BufferUtils.createByteBuffer(SIZEOF);
         return new XrPassthroughPreferencesMETA(memAddress(container), container);
     }
 
@@ -166,7 +162,7 @@ public class XrPassthroughPreferencesMETA extends Struct<XrPassthroughPreference
      * @param capacity the buffer capacity
      */
     public static XrPassthroughPreferencesMETA.Buffer create(int capacity) {
-        ByteBuffer container = __create(capacity, SIZEOF);
+        var container = __create(capacity, SIZEOF);
         return new Buffer(memAddress(container), container, -1, 0, capacity, capacity);
     }
 
@@ -225,11 +221,11 @@ public class XrPassthroughPreferencesMETA extends Struct<XrPassthroughPreference
 
     // -----------------------------------
 
-    /** Unsafe version of {@link #type}. */
+    /** Unsafe version of {@link #type() type}. */
     public static int ntype(long struct) { return memGetInt(struct + XrPassthroughPreferencesMETA.TYPE); }
-    /** Unsafe version of {@link #next}. */
+    /** Unsafe version of {@link #next() next}. */
     public static long nnext(long struct) { return memGetAddress(struct + XrPassthroughPreferencesMETA.NEXT); }
-    /** Unsafe version of {@link #flags}. */
+    /** Unsafe version of {@link #flags() flags}. */
     public static long nflags(long struct) { return memGetLong(struct + XrPassthroughPreferencesMETA.FLAGS); }
 
     /** Unsafe version of {@link #type(int) type}. */
@@ -281,14 +277,11 @@ public class XrPassthroughPreferencesMETA extends Struct<XrPassthroughPreference
         }
 
         /** @return the value of the {@code type} field. */
-        @NativeType("XrStructureType")
-        public int type() { return XrPassthroughPreferencesMETA.ntype(address()); }
+        public @NativeType("XrStructureType") int type() { return XrPassthroughPreferencesMETA.ntype(address()); }
         /** @return the value of the {@code next} field. */
-        @NativeType("void const *")
-        public long next() { return XrPassthroughPreferencesMETA.nnext(address()); }
+        public @NativeType("void const *") long next() { return XrPassthroughPreferencesMETA.nnext(address()); }
         /** @return the value of the {@code flags} field. */
-        @NativeType("XrPassthroughPreferenceFlagsMETA")
-        public long flags() { return XrPassthroughPreferencesMETA.nflags(address()); }
+        public @NativeType("XrPassthroughPreferenceFlagsMETA") long flags() { return XrPassthroughPreferencesMETA.nflags(address()); }
 
         /** Sets the specified value to the {@code type} field. */
         public XrPassthroughPreferencesMETA.Buffer type(@NativeType("XrStructureType") int value) { XrPassthroughPreferencesMETA.ntype(address(), value); return this; }

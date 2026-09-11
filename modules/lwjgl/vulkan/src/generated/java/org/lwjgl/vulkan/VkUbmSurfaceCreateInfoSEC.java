@@ -13,7 +13,6 @@ import org.lwjgl.*;
 import org.lwjgl.system.*;
 
 import static org.lwjgl.system.MemoryUtil.*;
-import static org.lwjgl.system.MemoryStack.*;
 
 /**
  * <pre>{@code
@@ -42,7 +41,7 @@ public class VkUbmSurfaceCreateInfoSEC extends Struct<VkUbmSurfaceCreateInfoSEC>
         SURFACE;
 
     static {
-        Layout layout = __struct(
+        var layout = __struct(
             __member(4),
             __member(POINTER_SIZE),
             __member(4),
@@ -76,27 +75,23 @@ public class VkUbmSurfaceCreateInfoSEC extends Struct<VkUbmSurfaceCreateInfoSEC>
      * <p>The created instance holds a strong reference to the container object.</p>
      */
     public VkUbmSurfaceCreateInfoSEC(ByteBuffer container) {
-        super(memAddress(container), __checkContainer(container, SIZEOF));
+        __checkContainer(container, SIZEOF);
+        super(memAddress(container), container);
     }
 
     @Override
     public int sizeof() { return SIZEOF; }
 
     /** @return the value of the {@code sType} field. */
-    @NativeType("VkStructureType")
-    public int sType() { return nsType(address()); }
+    public @NativeType("VkStructureType") int sType() { return nsType(address()); }
     /** @return the value of the {@code pNext} field. */
-    @NativeType("void const *")
-    public long pNext() { return npNext(address()); }
+    public @NativeType("void const *") long pNext() { return npNext(address()); }
     /** @return the value of the {@code flags} field. */
-    @NativeType("VkUbmSurfaceCreateFlagsSEC")
-    public int flags() { return nflags(address()); }
+    public @NativeType("VkUbmSurfaceCreateFlagsSEC") int flags() { return nflags(address()); }
     /** @return the value of the {@code device} field. */
-    @NativeType("ubm_device *")
-    public long device() { return ndevice(address()); }
+    public @NativeType("ubm_device *") long device() { return ndevice(address()); }
     /** @return the value of the {@code surface} field. */
-    @NativeType("ubm_surface *")
-    public long surface() { return nsurface(address()); }
+    public @NativeType("ubm_surface *") long surface() { return nsurface(address()); }
 
     /** Sets the specified value to the {@code sType} field. */
     public VkUbmSurfaceCreateInfoSEC sType(@NativeType("VkStructureType") int value) { nsType(address(), value); return this; }
@@ -124,7 +119,6 @@ public class VkUbmSurfaceCreateInfoSEC extends Struct<VkUbmSurfaceCreateInfoSEC>
         flags(flags);
         device(device);
         surface(surface);
-
         return this;
     }
 
@@ -154,7 +148,7 @@ public class VkUbmSurfaceCreateInfoSEC extends Struct<VkUbmSurfaceCreateInfoSEC>
 
     /** Returns a new {@code VkUbmSurfaceCreateInfoSEC} instance allocated with {@link BufferUtils}. */
     public static VkUbmSurfaceCreateInfoSEC create() {
-        ByteBuffer container = BufferUtils.createByteBuffer(SIZEOF);
+        var container = BufferUtils.createByteBuffer(SIZEOF);
         return new VkUbmSurfaceCreateInfoSEC(memAddress(container), container);
     }
 
@@ -192,7 +186,7 @@ public class VkUbmSurfaceCreateInfoSEC extends Struct<VkUbmSurfaceCreateInfoSEC>
      * @param capacity the buffer capacity
      */
     public static VkUbmSurfaceCreateInfoSEC.Buffer create(int capacity) {
-        ByteBuffer container = __create(capacity, SIZEOF);
+        var container = __create(capacity, SIZEOF);
         return new Buffer(memAddress(container), container, -1, 0, capacity, capacity);
     }
 
@@ -251,15 +245,15 @@ public class VkUbmSurfaceCreateInfoSEC extends Struct<VkUbmSurfaceCreateInfoSEC>
 
     // -----------------------------------
 
-    /** Unsafe version of {@link #sType}. */
+    /** Unsafe version of {@link #sType() sType}. */
     public static int nsType(long struct) { return memGetInt(struct + VkUbmSurfaceCreateInfoSEC.STYPE); }
-    /** Unsafe version of {@link #pNext}. */
+    /** Unsafe version of {@link #pNext() pNext}. */
     public static long npNext(long struct) { return memGetAddress(struct + VkUbmSurfaceCreateInfoSEC.PNEXT); }
-    /** Unsafe version of {@link #flags}. */
+    /** Unsafe version of {@link #flags() flags}. */
     public static int nflags(long struct) { return memGetInt(struct + VkUbmSurfaceCreateInfoSEC.FLAGS); }
-    /** Unsafe version of {@link #device}. */
+    /** Unsafe version of {@link #device() device}. */
     public static long ndevice(long struct) { return memGetAddress(struct + VkUbmSurfaceCreateInfoSEC.DEVICE); }
-    /** Unsafe version of {@link #surface}. */
+    /** Unsafe version of {@link #surface() surface}. */
     public static long nsurface(long struct) { return memGetAddress(struct + VkUbmSurfaceCreateInfoSEC.SURFACE); }
 
     /** Unsafe version of {@link #sType(int) sType}. */
@@ -317,20 +311,15 @@ public class VkUbmSurfaceCreateInfoSEC extends Struct<VkUbmSurfaceCreateInfoSEC>
         }
 
         /** @return the value of the {@code sType} field. */
-        @NativeType("VkStructureType")
-        public int sType() { return VkUbmSurfaceCreateInfoSEC.nsType(address()); }
+        public @NativeType("VkStructureType") int sType() { return VkUbmSurfaceCreateInfoSEC.nsType(address()); }
         /** @return the value of the {@code pNext} field. */
-        @NativeType("void const *")
-        public long pNext() { return VkUbmSurfaceCreateInfoSEC.npNext(address()); }
+        public @NativeType("void const *") long pNext() { return VkUbmSurfaceCreateInfoSEC.npNext(address()); }
         /** @return the value of the {@code flags} field. */
-        @NativeType("VkUbmSurfaceCreateFlagsSEC")
-        public int flags() { return VkUbmSurfaceCreateInfoSEC.nflags(address()); }
+        public @NativeType("VkUbmSurfaceCreateFlagsSEC") int flags() { return VkUbmSurfaceCreateInfoSEC.nflags(address()); }
         /** @return the value of the {@code device} field. */
-        @NativeType("ubm_device *")
-        public long device() { return VkUbmSurfaceCreateInfoSEC.ndevice(address()); }
+        public @NativeType("ubm_device *") long device() { return VkUbmSurfaceCreateInfoSEC.ndevice(address()); }
         /** @return the value of the {@code surface} field. */
-        @NativeType("ubm_surface *")
-        public long surface() { return VkUbmSurfaceCreateInfoSEC.nsurface(address()); }
+        public @NativeType("ubm_surface *") long surface() { return VkUbmSurfaceCreateInfoSEC.nsurface(address()); }
 
         /** Sets the specified value to the {@code sType} field. */
         public VkUbmSurfaceCreateInfoSEC.Buffer sType(@NativeType("VkStructureType") int value) { VkUbmSurfaceCreateInfoSEC.nsType(address(), value); return this; }

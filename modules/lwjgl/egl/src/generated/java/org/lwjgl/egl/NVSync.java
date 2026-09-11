@@ -5,15 +5,32 @@
  */
 package org.lwjgl.egl;
 
+import org.jspecify.annotations.*;
+
+import java.lang.foreign.*;
 import java.nio.*;
 
 import org.lwjgl.system.*;
+import org.lwjgl.system.ffm.*;
 
 import static org.lwjgl.system.Checks.*;
-import static org.lwjgl.system.JNI.*;
 import static org.lwjgl.system.MemoryUtil.*;
+import static org.lwjgl.system.ffm.FFM.*;
 
 public class NVSync {
+
+    public static final Binding $ = ffmGenerate(Binding.class, EGL.LIBRARY_CONFIG);
+
+    @FFMFunctionAddress
+    @FFMPrefix("egl")
+    public interface Binding {
+        @FFMPointer long CreateFenceSyncNV(MemorySegment __functionAddress, @FFMPointer long dpy, @FFMUnsigned int condition, @FFMNullable @FFMPointer long attrib_list);
+        @FFMBooleanInt boolean DestroySyncNV(MemorySegment __functionAddress, @FFMPointer long sync);
+        @FFMBooleanInt boolean FenceNV(MemorySegment __functionAddress, @FFMPointer long sync);
+        int ClientWaitSyncNV(MemorySegment __functionAddress, @FFMPointer long sync, int flags, long timeout);
+        @FFMBooleanInt boolean SignalSyncNV(MemorySegment __functionAddress, @FFMPointer long sync, @FFMUnsigned int mode);
+        @FFMBooleanInt boolean GetSyncAttribNV(MemorySegment __functionAddress, @FFMPointer long sync, int attribute, @FFMPointer long value);
+    }
 
     public static final int
         EGL_SYNC_PRIOR_COMMANDS_COMPLETE_NV = 0x30E6,
@@ -40,118 +57,64 @@ public class NVSync {
 
     /** {@code EGLSyncNV eglCreateFenceSyncNV(EGLDisplay dpy, EGLenum condition, EGLint const * attrib_list)} */
     public static long neglCreateFenceSyncNV(long dpy, int condition, long attrib_list) {
-        long __functionAddress = EGL.getCapabilities().eglCreateFenceSyncNV;
-        if (CHECKS) {
-            check(__functionAddress);
-            check(dpy);
-        }
-        return callPPP(dpy, condition, attrib_list, __functionAddress);
+        var __functionAddress = EGL.getCapabilities().eglCreateFenceSyncNV;
+        return $.CreateFenceSyncNV(__functionAddress, dpy, condition, attrib_list);
     }
 
     /** {@code EGLSyncNV eglCreateFenceSyncNV(EGLDisplay dpy, EGLenum condition, EGLint const * attrib_list)} */
-    @NativeType("EGLSyncNV")
-    public static long eglCreateFenceSyncNV(@NativeType("EGLDisplay") long dpy, @NativeType("EGLenum") int condition, @NativeType("EGLint const *") IntBuffer attrib_list) {
+    public static @NativeType("EGLSyncNV") long eglCreateFenceSyncNV(@NativeType("EGLDisplay") long dpy, @NativeType("EGLenum") int condition, @Nullable @NativeType("EGLint const *") IntBuffer attrib_list) {
         if (CHECKS) {
-            checkNT(attrib_list, EGL10.EGL_NONE);
+            checkNTSafe(attrib_list, EGL10.EGL_NONE);
         }
-        return neglCreateFenceSyncNV(dpy, condition, memAddress(attrib_list));
+        return neglCreateFenceSyncNV(dpy, condition, memAddressSafe(attrib_list));
     }
 
     // --- [ eglDestroySyncNV ] ---
 
     /** {@code EGLBoolean eglDestroySyncNV(EGLSyncNV sync)} */
-    @NativeType("EGLBoolean")
-    public static boolean eglDestroySyncNV(@NativeType("EGLSyncNV") long sync) {
-        long __functionAddress = EGL.getCapabilities().eglDestroySyncNV;
-        if (CHECKS) {
-            check(__functionAddress);
-            check(sync);
-        }
-        return callPI(sync, __functionAddress) != 0;
+    public static @NativeType("EGLBoolean") boolean eglDestroySyncNV(@NativeType("EGLSyncNV") long sync) {
+        var __functionAddress = EGL.getCapabilities().eglDestroySyncNV;
+        return $.DestroySyncNV(__functionAddress, sync);
     }
 
     // --- [ eglFenceNV ] ---
 
     /** {@code EGLBoolean eglFenceNV(EGLSyncNV sync)} */
-    @NativeType("EGLBoolean")
-    public static boolean eglFenceNV(@NativeType("EGLSyncNV") long sync) {
-        long __functionAddress = EGL.getCapabilities().eglFenceNV;
-        if (CHECKS) {
-            check(__functionAddress);
-            check(sync);
-        }
-        return callPI(sync, __functionAddress) != 0;
+    public static @NativeType("EGLBoolean") boolean eglFenceNV(@NativeType("EGLSyncNV") long sync) {
+        var __functionAddress = EGL.getCapabilities().eglFenceNV;
+        return $.FenceNV(__functionAddress, sync);
     }
 
     // --- [ eglClientWaitSyncNV ] ---
 
     /** {@code EGLint eglClientWaitSyncNV(EGLSyncNV sync, EGLint flags, EGLTimeNV timeout)} */
-    @NativeType("EGLint")
-    public static int eglClientWaitSyncNV(@NativeType("EGLSyncNV") long sync, @NativeType("EGLint") int flags, @NativeType("EGLTimeNV") long timeout) {
-        long __functionAddress = EGL.getCapabilities().eglClientWaitSyncNV;
-        if (CHECKS) {
-            check(__functionAddress);
-            check(sync);
-        }
-        return callPJI(sync, flags, timeout, __functionAddress);
+    public static @NativeType("EGLint") int eglClientWaitSyncNV(@NativeType("EGLSyncNV") long sync, @NativeType("EGLint") int flags, @NativeType("EGLTimeNV") long timeout) {
+        var __functionAddress = EGL.getCapabilities().eglClientWaitSyncNV;
+        return $.ClientWaitSyncNV(__functionAddress, sync, flags, timeout);
     }
 
     // --- [ eglSignalSyncNV ] ---
 
     /** {@code EGLBoolean eglSignalSyncNV(EGLSyncNV sync, EGLenum mode)} */
-    @NativeType("EGLBoolean")
-    public static boolean eglSignalSyncNV(@NativeType("EGLSyncNV") long sync, @NativeType("EGLenum") int mode) {
-        long __functionAddress = EGL.getCapabilities().eglSignalSyncNV;
-        if (CHECKS) {
-            check(__functionAddress);
-            check(sync);
-        }
-        return callPI(sync, mode, __functionAddress) != 0;
+    public static @NativeType("EGLBoolean") boolean eglSignalSyncNV(@NativeType("EGLSyncNV") long sync, @NativeType("EGLenum") int mode) {
+        var __functionAddress = EGL.getCapabilities().eglSignalSyncNV;
+        return $.SignalSyncNV(__functionAddress, sync, mode);
     }
 
     // --- [ eglGetSyncAttribNV ] ---
 
     /** {@code EGLBoolean eglGetSyncAttribNV(EGLSyncNV sync, EGLint attribute, EGLint * value)} */
     public static int neglGetSyncAttribNV(long sync, int attribute, long value) {
-        long __functionAddress = EGL.getCapabilities().eglGetSyncAttribNV;
-        if (CHECKS) {
-            check(__functionAddress);
-            check(sync);
-        }
-        return callPPI(sync, attribute, value, __functionAddress);
+        var __functionAddress = EGL.getCapabilities().eglGetSyncAttribNV;
+        return $.GetSyncAttribNV(__functionAddress, sync, attribute, value) ? 1 : 0;
     }
 
     /** {@code EGLBoolean eglGetSyncAttribNV(EGLSyncNV sync, EGLint attribute, EGLint * value)} */
-    @NativeType("EGLBoolean")
-    public static boolean eglGetSyncAttribNV(@NativeType("EGLSyncNV") long sync, @NativeType("EGLint") int attribute, @NativeType("EGLint *") IntBuffer value) {
+    public static @NativeType("EGLBoolean") boolean eglGetSyncAttribNV(@NativeType("EGLSyncNV") long sync, @NativeType("EGLint") int attribute, @NativeType("EGLint *") IntBuffer value) {
         if (CHECKS) {
             check(value, 1);
         }
         return neglGetSyncAttribNV(sync, attribute, memAddress(value)) != 0;
-    }
-
-    /** {@code EGLSyncNV eglCreateFenceSyncNV(EGLDisplay dpy, EGLenum condition, EGLint const * attrib_list)} */
-    @NativeType("EGLSyncNV")
-    public static long eglCreateFenceSyncNV(@NativeType("EGLDisplay") long dpy, @NativeType("EGLenum") int condition, @NativeType("EGLint const *") int[] attrib_list) {
-        long __functionAddress = EGL.getCapabilities().eglCreateFenceSyncNV;
-        if (CHECKS) {
-            check(__functionAddress);
-            check(dpy);
-            checkNT(attrib_list, EGL10.EGL_NONE);
-        }
-        return callPPP(dpy, condition, attrib_list, __functionAddress);
-    }
-
-    /** {@code EGLBoolean eglGetSyncAttribNV(EGLSyncNV sync, EGLint attribute, EGLint * value)} */
-    @NativeType("EGLBoolean")
-    public static boolean eglGetSyncAttribNV(@NativeType("EGLSyncNV") long sync, @NativeType("EGLint") int attribute, @NativeType("EGLint *") int[] value) {
-        long __functionAddress = EGL.getCapabilities().eglGetSyncAttribNV;
-        if (CHECKS) {
-            check(__functionAddress);
-            check(sync);
-            check(value, 1);
-        }
-        return callPPI(sync, attribute, value, __functionAddress) != 0;
     }
 
 }

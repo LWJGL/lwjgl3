@@ -13,7 +13,6 @@ import org.lwjgl.*;
 import org.lwjgl.system.*;
 
 import static org.lwjgl.system.MemoryUtil.*;
-import static org.lwjgl.system.MemoryStack.*;
 
 /**
  * <pre>{@code
@@ -44,7 +43,7 @@ public class VkGeometryAABBNV extends Struct<VkGeometryAABBNV> implements Native
         OFFSET;
 
     static {
-        Layout layout = __struct(
+        var layout = __struct(
             __member(4),
             __member(POINTER_SIZE),
             __member(8),
@@ -80,30 +79,25 @@ public class VkGeometryAABBNV extends Struct<VkGeometryAABBNV> implements Native
      * <p>The created instance holds a strong reference to the container object.</p>
      */
     public VkGeometryAABBNV(ByteBuffer container) {
-        super(memAddress(container), __checkContainer(container, SIZEOF));
+        __checkContainer(container, SIZEOF);
+        super(memAddress(container), container);
     }
 
     @Override
     public int sizeof() { return SIZEOF; }
 
     /** @return the value of the {@code sType} field. */
-    @NativeType("VkStructureType")
-    public int sType() { return nsType(address()); }
+    public @NativeType("VkStructureType") int sType() { return nsType(address()); }
     /** @return the value of the {@code pNext} field. */
-    @NativeType("void const *")
-    public long pNext() { return npNext(address()); }
+    public @NativeType("void const *") long pNext() { return npNext(address()); }
     /** @return the value of the {@code aabbData} field. */
-    @NativeType("VkBuffer")
-    public long aabbData() { return naabbData(address()); }
+    public @NativeType("VkBuffer") long aabbData() { return naabbData(address()); }
     /** @return the value of the {@code numAABBs} field. */
-    @NativeType("uint32_t")
-    public int numAABBs() { return nnumAABBs(address()); }
+    public @NativeType("uint32_t") int numAABBs() { return nnumAABBs(address()); }
     /** @return the value of the {@code stride} field. */
-    @NativeType("uint32_t")
-    public int stride() { return nstride(address()); }
+    public @NativeType("uint32_t") int stride() { return nstride(address()); }
     /** @return the value of the {@code offset} field. */
-    @NativeType("VkDeviceSize")
-    public long offset() { return noffset(address()); }
+    public @NativeType("VkDeviceSize") long offset() { return noffset(address()); }
 
     /** Sets the specified value to the {@code sType} field. */
     public VkGeometryAABBNV sType(@NativeType("VkStructureType") int value) { nsType(address(), value); return this; }
@@ -135,7 +129,6 @@ public class VkGeometryAABBNV extends Struct<VkGeometryAABBNV> implements Native
         numAABBs(numAABBs);
         stride(stride);
         offset(offset);
-
         return this;
     }
 
@@ -165,7 +158,7 @@ public class VkGeometryAABBNV extends Struct<VkGeometryAABBNV> implements Native
 
     /** Returns a new {@code VkGeometryAABBNV} instance allocated with {@link BufferUtils}. */
     public static VkGeometryAABBNV create() {
-        ByteBuffer container = BufferUtils.createByteBuffer(SIZEOF);
+        var container = BufferUtils.createByteBuffer(SIZEOF);
         return new VkGeometryAABBNV(memAddress(container), container);
     }
 
@@ -203,7 +196,7 @@ public class VkGeometryAABBNV extends Struct<VkGeometryAABBNV> implements Native
      * @param capacity the buffer capacity
      */
     public static VkGeometryAABBNV.Buffer create(int capacity) {
-        ByteBuffer container = __create(capacity, SIZEOF);
+        var container = __create(capacity, SIZEOF);
         return new Buffer(memAddress(container), container, -1, 0, capacity, capacity);
     }
 
@@ -262,17 +255,17 @@ public class VkGeometryAABBNV extends Struct<VkGeometryAABBNV> implements Native
 
     // -----------------------------------
 
-    /** Unsafe version of {@link #sType}. */
+    /** Unsafe version of {@link #sType() sType}. */
     public static int nsType(long struct) { return memGetInt(struct + VkGeometryAABBNV.STYPE); }
-    /** Unsafe version of {@link #pNext}. */
+    /** Unsafe version of {@link #pNext() pNext}. */
     public static long npNext(long struct) { return memGetAddress(struct + VkGeometryAABBNV.PNEXT); }
-    /** Unsafe version of {@link #aabbData}. */
+    /** Unsafe version of {@link #aabbData() aabbData}. */
     public static long naabbData(long struct) { return memGetLong(struct + VkGeometryAABBNV.AABBDATA); }
-    /** Unsafe version of {@link #numAABBs}. */
+    /** Unsafe version of {@link #numAABBs() numAABBs}. */
     public static int nnumAABBs(long struct) { return memGetInt(struct + VkGeometryAABBNV.NUMAABBS); }
-    /** Unsafe version of {@link #stride}. */
+    /** Unsafe version of {@link #stride() stride}. */
     public static int nstride(long struct) { return memGetInt(struct + VkGeometryAABBNV.STRIDE); }
-    /** Unsafe version of {@link #offset}. */
+    /** Unsafe version of {@link #offset() offset}. */
     public static long noffset(long struct) { return memGetLong(struct + VkGeometryAABBNV.OFFSET); }
 
     /** Unsafe version of {@link #sType(int) sType}. */
@@ -332,23 +325,17 @@ public class VkGeometryAABBNV extends Struct<VkGeometryAABBNV> implements Native
         }
 
         /** @return the value of the {@code sType} field. */
-        @NativeType("VkStructureType")
-        public int sType() { return VkGeometryAABBNV.nsType(address()); }
+        public @NativeType("VkStructureType") int sType() { return VkGeometryAABBNV.nsType(address()); }
         /** @return the value of the {@code pNext} field. */
-        @NativeType("void const *")
-        public long pNext() { return VkGeometryAABBNV.npNext(address()); }
+        public @NativeType("void const *") long pNext() { return VkGeometryAABBNV.npNext(address()); }
         /** @return the value of the {@code aabbData} field. */
-        @NativeType("VkBuffer")
-        public long aabbData() { return VkGeometryAABBNV.naabbData(address()); }
+        public @NativeType("VkBuffer") long aabbData() { return VkGeometryAABBNV.naabbData(address()); }
         /** @return the value of the {@code numAABBs} field. */
-        @NativeType("uint32_t")
-        public int numAABBs() { return VkGeometryAABBNV.nnumAABBs(address()); }
+        public @NativeType("uint32_t") int numAABBs() { return VkGeometryAABBNV.nnumAABBs(address()); }
         /** @return the value of the {@code stride} field. */
-        @NativeType("uint32_t")
-        public int stride() { return VkGeometryAABBNV.nstride(address()); }
+        public @NativeType("uint32_t") int stride() { return VkGeometryAABBNV.nstride(address()); }
         /** @return the value of the {@code offset} field. */
-        @NativeType("VkDeviceSize")
-        public long offset() { return VkGeometryAABBNV.noffset(address()); }
+        public @NativeType("VkDeviceSize") long offset() { return VkGeometryAABBNV.noffset(address()); }
 
         /** Sets the specified value to the {@code sType} field. */
         public VkGeometryAABBNV.Buffer sType(@NativeType("VkStructureType") int value) { VkGeometryAABBNV.nsType(address(), value); return this; }

@@ -14,7 +14,6 @@ import org.lwjgl.system.*;
 
 import static org.lwjgl.system.Checks.*;
 import static org.lwjgl.system.MemoryUtil.*;
-import static org.lwjgl.system.MemoryStack.*;
 
 /**
  * <pre>{@code
@@ -41,7 +40,7 @@ public class VkBindBufferMemoryDeviceGroupInfo extends Struct<VkBindBufferMemory
         PDEVICEINDICES;
 
     static {
-        Layout layout = __struct(
+        var layout = __struct(
             __member(4),
             __member(POINTER_SIZE),
             __member(4),
@@ -73,24 +72,21 @@ public class VkBindBufferMemoryDeviceGroupInfo extends Struct<VkBindBufferMemory
      * <p>The created instance holds a strong reference to the container object.</p>
      */
     public VkBindBufferMemoryDeviceGroupInfo(ByteBuffer container) {
-        super(memAddress(container), __checkContainer(container, SIZEOF));
+        __checkContainer(container, SIZEOF);
+        super(memAddress(container), container);
     }
 
     @Override
     public int sizeof() { return SIZEOF; }
 
     /** @return the value of the {@code sType} field. */
-    @NativeType("VkStructureType")
-    public int sType() { return nsType(address()); }
+    public @NativeType("VkStructureType") int sType() { return nsType(address()); }
     /** @return the value of the {@code pNext} field. */
-    @NativeType("void const *")
-    public long pNext() { return npNext(address()); }
+    public @NativeType("void const *") long pNext() { return npNext(address()); }
     /** @return the value of the {@code deviceIndexCount} field. */
-    @NativeType("uint32_t")
-    public int deviceIndexCount() { return ndeviceIndexCount(address()); }
+    public @NativeType("uint32_t") int deviceIndexCount() { return ndeviceIndexCount(address()); }
     /** @return a {@link IntBuffer} view of the data pointed to by the {@code pDeviceIndices} field. */
-    @NativeType("uint32_t const *")
-    public @Nullable IntBuffer pDeviceIndices() { return npDeviceIndices(address()); }
+    public @Nullable @NativeType("uint32_t const *") IntBuffer pDeviceIndices() { return npDeviceIndices(address()); }
 
     /** Sets the specified value to the {@code sType} field. */
     public VkBindBufferMemoryDeviceGroupInfo sType(@NativeType("VkStructureType") int value) { nsType(address(), value); return this; }
@@ -110,7 +106,6 @@ public class VkBindBufferMemoryDeviceGroupInfo extends Struct<VkBindBufferMemory
         sType(sType);
         pNext(pNext);
         pDeviceIndices(pDeviceIndices);
-
         return this;
     }
 
@@ -140,7 +135,7 @@ public class VkBindBufferMemoryDeviceGroupInfo extends Struct<VkBindBufferMemory
 
     /** Returns a new {@code VkBindBufferMemoryDeviceGroupInfo} instance allocated with {@link BufferUtils}. */
     public static VkBindBufferMemoryDeviceGroupInfo create() {
-        ByteBuffer container = BufferUtils.createByteBuffer(SIZEOF);
+        var container = BufferUtils.createByteBuffer(SIZEOF);
         return new VkBindBufferMemoryDeviceGroupInfo(memAddress(container), container);
     }
 
@@ -178,7 +173,7 @@ public class VkBindBufferMemoryDeviceGroupInfo extends Struct<VkBindBufferMemory
      * @param capacity the buffer capacity
      */
     public static VkBindBufferMemoryDeviceGroupInfo.Buffer create(int capacity) {
-        ByteBuffer container = __create(capacity, SIZEOF);
+        var container = __create(capacity, SIZEOF);
         return new Buffer(memAddress(container), container, -1, 0, capacity, capacity);
     }
 
@@ -237,11 +232,11 @@ public class VkBindBufferMemoryDeviceGroupInfo extends Struct<VkBindBufferMemory
 
     // -----------------------------------
 
-    /** Unsafe version of {@link #sType}. */
+    /** Unsafe version of {@link #sType() sType}. */
     public static int nsType(long struct) { return memGetInt(struct + VkBindBufferMemoryDeviceGroupInfo.STYPE); }
-    /** Unsafe version of {@link #pNext}. */
+    /** Unsafe version of {@link #pNext() pNext}. */
     public static long npNext(long struct) { return memGetAddress(struct + VkBindBufferMemoryDeviceGroupInfo.PNEXT); }
-    /** Unsafe version of {@link #deviceIndexCount}. */
+    /** Unsafe version of {@link #deviceIndexCount() deviceIndexCount}. */
     public static int ndeviceIndexCount(long struct) { return memGetInt(struct + VkBindBufferMemoryDeviceGroupInfo.DEVICEINDEXCOUNT); }
     /** Unsafe version of {@link #pDeviceIndices() pDeviceIndices}. */
     public static @Nullable IntBuffer npDeviceIndices(long struct) { return memIntBufferSafe(memGetAddress(struct + VkBindBufferMemoryDeviceGroupInfo.PDEVICEINDICES), ndeviceIndexCount(struct)); }
@@ -253,7 +248,10 @@ public class VkBindBufferMemoryDeviceGroupInfo extends Struct<VkBindBufferMemory
     /** Sets the specified value to the {@code deviceIndexCount} field of the specified {@code struct}. */
     public static void ndeviceIndexCount(long struct, int value) { memPutInt(struct + VkBindBufferMemoryDeviceGroupInfo.DEVICEINDEXCOUNT, value); }
     /** Unsafe version of {@link #pDeviceIndices(IntBuffer) pDeviceIndices}. */
-    public static void npDeviceIndices(long struct, @Nullable IntBuffer value) { memPutAddress(struct + VkBindBufferMemoryDeviceGroupInfo.PDEVICEINDICES, memAddressSafe(value)); ndeviceIndexCount(struct, value == null ? 0 : value.remaining()); }
+    public static void npDeviceIndices(long struct, @Nullable IntBuffer value) {
+        memPutAddress(struct + VkBindBufferMemoryDeviceGroupInfo.PDEVICEINDICES, memAddressSafe(value));
+        ndeviceIndexCount(struct, value == null ? 0 : value.remaining());
+    }
 
     /**
      * Validates pointer members that should not be {@code NULL}.
@@ -310,17 +308,13 @@ public class VkBindBufferMemoryDeviceGroupInfo extends Struct<VkBindBufferMemory
         }
 
         /** @return the value of the {@code sType} field. */
-        @NativeType("VkStructureType")
-        public int sType() { return VkBindBufferMemoryDeviceGroupInfo.nsType(address()); }
+        public @NativeType("VkStructureType") int sType() { return VkBindBufferMemoryDeviceGroupInfo.nsType(address()); }
         /** @return the value of the {@code pNext} field. */
-        @NativeType("void const *")
-        public long pNext() { return VkBindBufferMemoryDeviceGroupInfo.npNext(address()); }
+        public @NativeType("void const *") long pNext() { return VkBindBufferMemoryDeviceGroupInfo.npNext(address()); }
         /** @return the value of the {@code deviceIndexCount} field. */
-        @NativeType("uint32_t")
-        public int deviceIndexCount() { return VkBindBufferMemoryDeviceGroupInfo.ndeviceIndexCount(address()); }
+        public @NativeType("uint32_t") int deviceIndexCount() { return VkBindBufferMemoryDeviceGroupInfo.ndeviceIndexCount(address()); }
         /** @return a {@link IntBuffer} view of the data pointed to by the {@code pDeviceIndices} field. */
-        @NativeType("uint32_t const *")
-        public @Nullable IntBuffer pDeviceIndices() { return VkBindBufferMemoryDeviceGroupInfo.npDeviceIndices(address()); }
+        public @Nullable @NativeType("uint32_t const *") IntBuffer pDeviceIndices() { return VkBindBufferMemoryDeviceGroupInfo.npDeviceIndices(address()); }
 
         /** Sets the specified value to the {@code sType} field. */
         public VkBindBufferMemoryDeviceGroupInfo.Buffer sType(@NativeType("VkStructureType") int value) { VkBindBufferMemoryDeviceGroupInfo.nsType(address(), value); return this; }

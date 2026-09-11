@@ -13,7 +13,6 @@ import org.lwjgl.*;
 import org.lwjgl.system.*;
 
 import static org.lwjgl.system.MemoryUtil.*;
-import static org.lwjgl.system.MemoryStack.*;
 
 /**
  * <pre>{@code
@@ -38,7 +37,7 @@ public class VkPhysicalDeviceShaderInstrumentationFeaturesARM extends Struct<VkP
         SHADERINSTRUMENTATION;
 
     static {
-        Layout layout = __struct(
+        var layout = __struct(
             __member(4),
             __member(POINTER_SIZE),
             __member(4)
@@ -68,21 +67,19 @@ public class VkPhysicalDeviceShaderInstrumentationFeaturesARM extends Struct<VkP
      * <p>The created instance holds a strong reference to the container object.</p>
      */
     public VkPhysicalDeviceShaderInstrumentationFeaturesARM(ByteBuffer container) {
-        super(memAddress(container), __checkContainer(container, SIZEOF));
+        __checkContainer(container, SIZEOF);
+        super(memAddress(container), container);
     }
 
     @Override
     public int sizeof() { return SIZEOF; }
 
     /** @return the value of the {@code sType} field. */
-    @NativeType("VkStructureType")
-    public int sType() { return nsType(address()); }
+    public @NativeType("VkStructureType") int sType() { return nsType(address()); }
     /** @return the value of the {@code pNext} field. */
-    @NativeType("void *")
-    public long pNext() { return npNext(address()); }
+    public @NativeType("void *") long pNext() { return npNext(address()); }
     /** @return the value of the {@code shaderInstrumentation} field. */
-    @NativeType("VkBool32")
-    public boolean shaderInstrumentation() { return nshaderInstrumentation(address()) != 0; }
+    public @NativeType("VkBool32") boolean shaderInstrumentation() { return nshaderInstrumentation(address()) != 0; }
 
     /** Sets the specified value to the {@code sType} field. */
     public VkPhysicalDeviceShaderInstrumentationFeaturesARM sType(@NativeType("VkStructureType") int value) { nsType(address(), value); return this; }
@@ -102,7 +99,6 @@ public class VkPhysicalDeviceShaderInstrumentationFeaturesARM extends Struct<VkP
         sType(sType);
         pNext(pNext);
         shaderInstrumentation(shaderInstrumentation);
-
         return this;
     }
 
@@ -132,7 +128,7 @@ public class VkPhysicalDeviceShaderInstrumentationFeaturesARM extends Struct<VkP
 
     /** Returns a new {@code VkPhysicalDeviceShaderInstrumentationFeaturesARM} instance allocated with {@link BufferUtils}. */
     public static VkPhysicalDeviceShaderInstrumentationFeaturesARM create() {
-        ByteBuffer container = BufferUtils.createByteBuffer(SIZEOF);
+        var container = BufferUtils.createByteBuffer(SIZEOF);
         return new VkPhysicalDeviceShaderInstrumentationFeaturesARM(memAddress(container), container);
     }
 
@@ -170,7 +166,7 @@ public class VkPhysicalDeviceShaderInstrumentationFeaturesARM extends Struct<VkP
      * @param capacity the buffer capacity
      */
     public static VkPhysicalDeviceShaderInstrumentationFeaturesARM.Buffer create(int capacity) {
-        ByteBuffer container = __create(capacity, SIZEOF);
+        var container = __create(capacity, SIZEOF);
         return new Buffer(memAddress(container), container, -1, 0, capacity, capacity);
     }
 
@@ -229,11 +225,11 @@ public class VkPhysicalDeviceShaderInstrumentationFeaturesARM extends Struct<VkP
 
     // -----------------------------------
 
-    /** Unsafe version of {@link #sType}. */
+    /** Unsafe version of {@link #sType() sType}. */
     public static int nsType(long struct) { return memGetInt(struct + VkPhysicalDeviceShaderInstrumentationFeaturesARM.STYPE); }
-    /** Unsafe version of {@link #pNext}. */
+    /** Unsafe version of {@link #pNext() pNext}. */
     public static long npNext(long struct) { return memGetAddress(struct + VkPhysicalDeviceShaderInstrumentationFeaturesARM.PNEXT); }
-    /** Unsafe version of {@link #shaderInstrumentation}. */
+    /** Unsafe version of {@link #shaderInstrumentation() shaderInstrumentation}. */
     public static int nshaderInstrumentation(long struct) { return memGetInt(struct + VkPhysicalDeviceShaderInstrumentationFeaturesARM.SHADERINSTRUMENTATION); }
 
     /** Unsafe version of {@link #sType(int) sType}. */
@@ -287,14 +283,11 @@ public class VkPhysicalDeviceShaderInstrumentationFeaturesARM extends Struct<VkP
         }
 
         /** @return the value of the {@code sType} field. */
-        @NativeType("VkStructureType")
-        public int sType() { return VkPhysicalDeviceShaderInstrumentationFeaturesARM.nsType(address()); }
+        public @NativeType("VkStructureType") int sType() { return VkPhysicalDeviceShaderInstrumentationFeaturesARM.nsType(address()); }
         /** @return the value of the {@code pNext} field. */
-        @NativeType("void *")
-        public long pNext() { return VkPhysicalDeviceShaderInstrumentationFeaturesARM.npNext(address()); }
+        public @NativeType("void *") long pNext() { return VkPhysicalDeviceShaderInstrumentationFeaturesARM.npNext(address()); }
         /** @return the value of the {@code shaderInstrumentation} field. */
-        @NativeType("VkBool32")
-        public boolean shaderInstrumentation() { return VkPhysicalDeviceShaderInstrumentationFeaturesARM.nshaderInstrumentation(address()) != 0; }
+        public @NativeType("VkBool32") boolean shaderInstrumentation() { return VkPhysicalDeviceShaderInstrumentationFeaturesARM.nshaderInstrumentation(address()) != 0; }
 
         /** Sets the specified value to the {@code sType} field. */
         public VkPhysicalDeviceShaderInstrumentationFeaturesARM.Buffer sType(@NativeType("VkStructureType") int value) { VkPhysicalDeviceShaderInstrumentationFeaturesARM.nsType(address(), value); return this; }

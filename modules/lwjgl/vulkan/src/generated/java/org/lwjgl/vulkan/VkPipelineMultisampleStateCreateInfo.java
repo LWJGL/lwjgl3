@@ -13,7 +13,6 @@ import org.lwjgl.*;
 import org.lwjgl.system.*;
 
 import static org.lwjgl.system.MemoryUtil.*;
-import static org.lwjgl.system.MemoryStack.*;
 
 /**
  * <pre>{@code
@@ -50,7 +49,7 @@ public class VkPipelineMultisampleStateCreateInfo extends Struct<VkPipelineMulti
         ALPHATOONEENABLE;
 
     static {
-        Layout layout = __struct(
+        var layout = __struct(
             __member(4),
             __member(POINTER_SIZE),
             __member(4),
@@ -92,38 +91,31 @@ public class VkPipelineMultisampleStateCreateInfo extends Struct<VkPipelineMulti
      * <p>The created instance holds a strong reference to the container object.</p>
      */
     public VkPipelineMultisampleStateCreateInfo(ByteBuffer container) {
-        super(memAddress(container), __checkContainer(container, SIZEOF));
+        __checkContainer(container, SIZEOF);
+        super(memAddress(container), container);
     }
 
     @Override
     public int sizeof() { return SIZEOF; }
 
     /** @return the value of the {@code sType} field. */
-    @NativeType("VkStructureType")
-    public int sType() { return nsType(address()); }
+    public @NativeType("VkStructureType") int sType() { return nsType(address()); }
     /** @return the value of the {@code pNext} field. */
-    @NativeType("void const *")
-    public long pNext() { return npNext(address()); }
+    public @NativeType("void const *") long pNext() { return npNext(address()); }
     /** @return the value of the {@code flags} field. */
-    @NativeType("VkPipelineMultisampleStateCreateFlags")
-    public int flags() { return nflags(address()); }
+    public @NativeType("VkPipelineMultisampleStateCreateFlags") int flags() { return nflags(address()); }
     /** @return the value of the {@code rasterizationSamples} field. */
-    @NativeType("VkSampleCountFlagBits")
-    public int rasterizationSamples() { return nrasterizationSamples(address()); }
+    public @NativeType("VkSampleCountFlagBits") int rasterizationSamples() { return nrasterizationSamples(address()); }
     /** @return the value of the {@code sampleShadingEnable} field. */
-    @NativeType("VkBool32")
-    public boolean sampleShadingEnable() { return nsampleShadingEnable(address()) != 0; }
+    public @NativeType("VkBool32") boolean sampleShadingEnable() { return nsampleShadingEnable(address()) != 0; }
     /** @return the value of the {@code minSampleShading} field. */
     public float minSampleShading() { return nminSampleShading(address()); }
     /** @return a {@link IntBuffer} view of the data pointed to by the {@code pSampleMask} field. */
-    @NativeType("VkSampleMask const *")
-    public @Nullable IntBuffer pSampleMask(int capacity) { return npSampleMask(address(), capacity); }
+    public @Nullable @NativeType("VkSampleMask const *") IntBuffer pSampleMask(int capacity) { return npSampleMask(address(), capacity); }
     /** @return the value of the {@code alphaToCoverageEnable} field. */
-    @NativeType("VkBool32")
-    public boolean alphaToCoverageEnable() { return nalphaToCoverageEnable(address()) != 0; }
+    public @NativeType("VkBool32") boolean alphaToCoverageEnable() { return nalphaToCoverageEnable(address()) != 0; }
     /** @return the value of the {@code alphaToOneEnable} field. */
-    @NativeType("VkBool32")
-    public boolean alphaToOneEnable() { return nalphaToOneEnable(address()) != 0; }
+    public @NativeType("VkBool32") boolean alphaToOneEnable() { return nalphaToOneEnable(address()) != 0; }
 
     /** Sets the specified value to the {@code sType} field. */
     public VkPipelineMultisampleStateCreateInfo sType(@NativeType("VkStructureType") int value) { nsType(address(), value); return this; }
@@ -175,7 +167,6 @@ public class VkPipelineMultisampleStateCreateInfo extends Struct<VkPipelineMulti
         pSampleMask(pSampleMask);
         alphaToCoverageEnable(alphaToCoverageEnable);
         alphaToOneEnable(alphaToOneEnable);
-
         return this;
     }
 
@@ -205,7 +196,7 @@ public class VkPipelineMultisampleStateCreateInfo extends Struct<VkPipelineMulti
 
     /** Returns a new {@code VkPipelineMultisampleStateCreateInfo} instance allocated with {@link BufferUtils}. */
     public static VkPipelineMultisampleStateCreateInfo create() {
-        ByteBuffer container = BufferUtils.createByteBuffer(SIZEOF);
+        var container = BufferUtils.createByteBuffer(SIZEOF);
         return new VkPipelineMultisampleStateCreateInfo(memAddress(container), container);
     }
 
@@ -243,7 +234,7 @@ public class VkPipelineMultisampleStateCreateInfo extends Struct<VkPipelineMulti
      * @param capacity the buffer capacity
      */
     public static VkPipelineMultisampleStateCreateInfo.Buffer create(int capacity) {
-        ByteBuffer container = __create(capacity, SIZEOF);
+        var container = __create(capacity, SIZEOF);
         return new Buffer(memAddress(container), container, -1, 0, capacity, capacity);
     }
 
@@ -302,23 +293,23 @@ public class VkPipelineMultisampleStateCreateInfo extends Struct<VkPipelineMulti
 
     // -----------------------------------
 
-    /** Unsafe version of {@link #sType}. */
+    /** Unsafe version of {@link #sType() sType}. */
     public static int nsType(long struct) { return memGetInt(struct + VkPipelineMultisampleStateCreateInfo.STYPE); }
-    /** Unsafe version of {@link #pNext}. */
+    /** Unsafe version of {@link #pNext() pNext}. */
     public static long npNext(long struct) { return memGetAddress(struct + VkPipelineMultisampleStateCreateInfo.PNEXT); }
-    /** Unsafe version of {@link #flags}. */
+    /** Unsafe version of {@link #flags() flags}. */
     public static int nflags(long struct) { return memGetInt(struct + VkPipelineMultisampleStateCreateInfo.FLAGS); }
-    /** Unsafe version of {@link #rasterizationSamples}. */
+    /** Unsafe version of {@link #rasterizationSamples() rasterizationSamples}. */
     public static int nrasterizationSamples(long struct) { return memGetInt(struct + VkPipelineMultisampleStateCreateInfo.RASTERIZATIONSAMPLES); }
-    /** Unsafe version of {@link #sampleShadingEnable}. */
+    /** Unsafe version of {@link #sampleShadingEnable() sampleShadingEnable}. */
     public static int nsampleShadingEnable(long struct) { return memGetInt(struct + VkPipelineMultisampleStateCreateInfo.SAMPLESHADINGENABLE); }
-    /** Unsafe version of {@link #minSampleShading}. */
+    /** Unsafe version of {@link #minSampleShading() minSampleShading}. */
     public static float nminSampleShading(long struct) { return memGetFloat(struct + VkPipelineMultisampleStateCreateInfo.MINSAMPLESHADING); }
     /** Unsafe version of {@link #pSampleMask(int) pSampleMask}. */
     public static @Nullable IntBuffer npSampleMask(long struct, int capacity) { return memIntBufferSafe(memGetAddress(struct + VkPipelineMultisampleStateCreateInfo.PSAMPLEMASK), capacity); }
-    /** Unsafe version of {@link #alphaToCoverageEnable}. */
+    /** Unsafe version of {@link #alphaToCoverageEnable() alphaToCoverageEnable}. */
     public static int nalphaToCoverageEnable(long struct) { return memGetInt(struct + VkPipelineMultisampleStateCreateInfo.ALPHATOCOVERAGEENABLE); }
-    /** Unsafe version of {@link #alphaToOneEnable}. */
+    /** Unsafe version of {@link #alphaToOneEnable() alphaToOneEnable}. */
     public static int nalphaToOneEnable(long struct) { return memGetInt(struct + VkPipelineMultisampleStateCreateInfo.ALPHATOONEENABLE); }
 
     /** Unsafe version of {@link #sType(int) sType}. */
@@ -384,31 +375,23 @@ public class VkPipelineMultisampleStateCreateInfo extends Struct<VkPipelineMulti
         }
 
         /** @return the value of the {@code sType} field. */
-        @NativeType("VkStructureType")
-        public int sType() { return VkPipelineMultisampleStateCreateInfo.nsType(address()); }
+        public @NativeType("VkStructureType") int sType() { return VkPipelineMultisampleStateCreateInfo.nsType(address()); }
         /** @return the value of the {@code pNext} field. */
-        @NativeType("void const *")
-        public long pNext() { return VkPipelineMultisampleStateCreateInfo.npNext(address()); }
+        public @NativeType("void const *") long pNext() { return VkPipelineMultisampleStateCreateInfo.npNext(address()); }
         /** @return the value of the {@code flags} field. */
-        @NativeType("VkPipelineMultisampleStateCreateFlags")
-        public int flags() { return VkPipelineMultisampleStateCreateInfo.nflags(address()); }
+        public @NativeType("VkPipelineMultisampleStateCreateFlags") int flags() { return VkPipelineMultisampleStateCreateInfo.nflags(address()); }
         /** @return the value of the {@code rasterizationSamples} field. */
-        @NativeType("VkSampleCountFlagBits")
-        public int rasterizationSamples() { return VkPipelineMultisampleStateCreateInfo.nrasterizationSamples(address()); }
+        public @NativeType("VkSampleCountFlagBits") int rasterizationSamples() { return VkPipelineMultisampleStateCreateInfo.nrasterizationSamples(address()); }
         /** @return the value of the {@code sampleShadingEnable} field. */
-        @NativeType("VkBool32")
-        public boolean sampleShadingEnable() { return VkPipelineMultisampleStateCreateInfo.nsampleShadingEnable(address()) != 0; }
+        public @NativeType("VkBool32") boolean sampleShadingEnable() { return VkPipelineMultisampleStateCreateInfo.nsampleShadingEnable(address()) != 0; }
         /** @return the value of the {@code minSampleShading} field. */
         public float minSampleShading() { return VkPipelineMultisampleStateCreateInfo.nminSampleShading(address()); }
         /** @return a {@link IntBuffer} view of the data pointed to by the {@code pSampleMask} field. */
-        @NativeType("VkSampleMask const *")
-        public @Nullable IntBuffer pSampleMask(int capacity) { return VkPipelineMultisampleStateCreateInfo.npSampleMask(address(), capacity); }
+        public @Nullable @NativeType("VkSampleMask const *") IntBuffer pSampleMask(int capacity) { return VkPipelineMultisampleStateCreateInfo.npSampleMask(address(), capacity); }
         /** @return the value of the {@code alphaToCoverageEnable} field. */
-        @NativeType("VkBool32")
-        public boolean alphaToCoverageEnable() { return VkPipelineMultisampleStateCreateInfo.nalphaToCoverageEnable(address()) != 0; }
+        public @NativeType("VkBool32") boolean alphaToCoverageEnable() { return VkPipelineMultisampleStateCreateInfo.nalphaToCoverageEnable(address()) != 0; }
         /** @return the value of the {@code alphaToOneEnable} field. */
-        @NativeType("VkBool32")
-        public boolean alphaToOneEnable() { return VkPipelineMultisampleStateCreateInfo.nalphaToOneEnable(address()) != 0; }
+        public @NativeType("VkBool32") boolean alphaToOneEnable() { return VkPipelineMultisampleStateCreateInfo.nalphaToOneEnable(address()) != 0; }
 
         /** Sets the specified value to the {@code sType} field. */
         public VkPipelineMultisampleStateCreateInfo.Buffer sType(@NativeType("VkStructureType") int value) { VkPipelineMultisampleStateCreateInfo.nsType(address(), value); return this; }

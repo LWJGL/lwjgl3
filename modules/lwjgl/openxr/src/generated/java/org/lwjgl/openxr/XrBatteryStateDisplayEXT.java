@@ -13,7 +13,6 @@ import org.lwjgl.*;
 import org.lwjgl.system.*;
 
 import static org.lwjgl.system.MemoryUtil.*;
-import static org.lwjgl.system.MemoryStack.*;
 
 /**
  * <pre>{@code
@@ -40,7 +39,7 @@ public class XrBatteryStateDisplayEXT extends Struct<XrBatteryStateDisplayEXT> i
         BATTERYLEVEL;
 
     static {
-        Layout layout = __struct(
+        var layout = __struct(
             __member(4),
             __member(POINTER_SIZE),
             __member(8),
@@ -72,21 +71,19 @@ public class XrBatteryStateDisplayEXT extends Struct<XrBatteryStateDisplayEXT> i
      * <p>The created instance holds a strong reference to the container object.</p>
      */
     public XrBatteryStateDisplayEXT(ByteBuffer container) {
-        super(memAddress(container), __checkContainer(container, SIZEOF));
+        __checkContainer(container, SIZEOF);
+        super(memAddress(container), container);
     }
 
     @Override
     public int sizeof() { return SIZEOF; }
 
     /** @return the value of the {@code type} field. */
-    @NativeType("XrStructureType")
-    public int type() { return ntype(address()); }
+    public @NativeType("XrStructureType") int type() { return ntype(address()); }
     /** @return the value of the {@code next} field. */
-    @NativeType("void *")
-    public long next() { return nnext(address()); }
+    public @NativeType("void *") long next() { return nnext(address()); }
     /** @return the value of the {@code stateFlags} field. */
-    @NativeType("XrBatteryStateDisplayStateFlagsEXT")
-    public long stateFlags() { return nstateFlags(address()); }
+    public @NativeType("XrBatteryStateDisplayStateFlagsEXT") long stateFlags() { return nstateFlags(address()); }
     /** @return the value of the {@code batteryLevel} field. */
     public float batteryLevel() { return nbatteryLevel(address()); }
 
@@ -112,7 +109,6 @@ public class XrBatteryStateDisplayEXT extends Struct<XrBatteryStateDisplayEXT> i
         next(next);
         stateFlags(stateFlags);
         batteryLevel(batteryLevel);
-
         return this;
     }
 
@@ -142,7 +138,7 @@ public class XrBatteryStateDisplayEXT extends Struct<XrBatteryStateDisplayEXT> i
 
     /** Returns a new {@code XrBatteryStateDisplayEXT} instance allocated with {@link BufferUtils}. */
     public static XrBatteryStateDisplayEXT create() {
-        ByteBuffer container = BufferUtils.createByteBuffer(SIZEOF);
+        var container = BufferUtils.createByteBuffer(SIZEOF);
         return new XrBatteryStateDisplayEXT(memAddress(container), container);
     }
 
@@ -180,7 +176,7 @@ public class XrBatteryStateDisplayEXT extends Struct<XrBatteryStateDisplayEXT> i
      * @param capacity the buffer capacity
      */
     public static XrBatteryStateDisplayEXT.Buffer create(int capacity) {
-        ByteBuffer container = __create(capacity, SIZEOF);
+        var container = __create(capacity, SIZEOF);
         return new Buffer(memAddress(container), container, -1, 0, capacity, capacity);
     }
 
@@ -239,13 +235,13 @@ public class XrBatteryStateDisplayEXT extends Struct<XrBatteryStateDisplayEXT> i
 
     // -----------------------------------
 
-    /** Unsafe version of {@link #type}. */
+    /** Unsafe version of {@link #type() type}. */
     public static int ntype(long struct) { return memGetInt(struct + XrBatteryStateDisplayEXT.TYPE); }
-    /** Unsafe version of {@link #next}. */
+    /** Unsafe version of {@link #next() next}. */
     public static long nnext(long struct) { return memGetAddress(struct + XrBatteryStateDisplayEXT.NEXT); }
-    /** Unsafe version of {@link #stateFlags}. */
+    /** Unsafe version of {@link #stateFlags() stateFlags}. */
     public static long nstateFlags(long struct) { return memGetLong(struct + XrBatteryStateDisplayEXT.STATEFLAGS); }
-    /** Unsafe version of {@link #batteryLevel}. */
+    /** Unsafe version of {@link #batteryLevel() batteryLevel}. */
     public static float nbatteryLevel(long struct) { return memGetFloat(struct + XrBatteryStateDisplayEXT.BATTERYLEVEL); }
 
     /** Unsafe version of {@link #type(int) type}. */
@@ -301,14 +297,11 @@ public class XrBatteryStateDisplayEXT extends Struct<XrBatteryStateDisplayEXT> i
         }
 
         /** @return the value of the {@code type} field. */
-        @NativeType("XrStructureType")
-        public int type() { return XrBatteryStateDisplayEXT.ntype(address()); }
+        public @NativeType("XrStructureType") int type() { return XrBatteryStateDisplayEXT.ntype(address()); }
         /** @return the value of the {@code next} field. */
-        @NativeType("void *")
-        public long next() { return XrBatteryStateDisplayEXT.nnext(address()); }
+        public @NativeType("void *") long next() { return XrBatteryStateDisplayEXT.nnext(address()); }
         /** @return the value of the {@code stateFlags} field. */
-        @NativeType("XrBatteryStateDisplayStateFlagsEXT")
-        public long stateFlags() { return XrBatteryStateDisplayEXT.nstateFlags(address()); }
+        public @NativeType("XrBatteryStateDisplayStateFlagsEXT") long stateFlags() { return XrBatteryStateDisplayEXT.nstateFlags(address()); }
         /** @return the value of the {@code batteryLevel} field. */
         public float batteryLevel() { return XrBatteryStateDisplayEXT.nbatteryLevel(address()); }
 

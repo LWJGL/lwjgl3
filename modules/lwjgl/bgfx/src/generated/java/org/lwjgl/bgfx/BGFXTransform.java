@@ -13,7 +13,6 @@ import org.lwjgl.*;
 import org.lwjgl.system.*;
 
 import static org.lwjgl.system.MemoryUtil.*;
-import static org.lwjgl.system.MemoryStack.*;
 
 /**
  * <pre>{@code
@@ -37,7 +36,7 @@ public class BGFXTransform extends Struct<BGFXTransform> implements NativeResour
         NUM;
 
     static {
-        Layout layout = __struct(
+        var layout = __struct(
             __member(POINTER_SIZE),
             __member(2)
         );
@@ -65,18 +64,17 @@ public class BGFXTransform extends Struct<BGFXTransform> implements NativeResour
      * <p>The created instance holds a strong reference to the container object.</p>
      */
     public BGFXTransform(ByteBuffer container) {
-        super(memAddress(container), __checkContainer(container, SIZEOF));
+        __checkContainer(container, SIZEOF);
+        super(memAddress(container), container);
     }
 
     @Override
     public int sizeof() { return SIZEOF; }
 
     /** @return a {@link FloatBuffer} view of the data pointed to by the {@code data} field. */
-    @NativeType("float *")
-    public FloatBuffer data() { return ndata(address()); }
+    public @NativeType("float *") FloatBuffer data() { return ndata(address()); }
     /** @return the value of the {@code num} field. */
-    @NativeType("uint16_t")
-    public short num() { return nnum(address()); }
+    public @NativeType("uint16_t") short num() { return nnum(address()); }
 
     // -----------------------------------
 
@@ -92,7 +90,7 @@ public class BGFXTransform extends Struct<BGFXTransform> implements NativeResour
 
     /** Returns a new {@code BGFXTransform} instance allocated with {@link BufferUtils}. */
     public static BGFXTransform create() {
-        ByteBuffer container = BufferUtils.createByteBuffer(SIZEOF);
+        var container = BufferUtils.createByteBuffer(SIZEOF);
         return new BGFXTransform(memAddress(container), container);
     }
 
@@ -130,7 +128,7 @@ public class BGFXTransform extends Struct<BGFXTransform> implements NativeResour
      * @param capacity the buffer capacity
      */
     public static BGFXTransform.Buffer create(int capacity) {
-        ByteBuffer container = __create(capacity, SIZEOF);
+        var container = __create(capacity, SIZEOF);
         return new Buffer(memAddress(container), container, -1, 0, capacity, capacity);
     }
 
@@ -190,8 +188,8 @@ public class BGFXTransform extends Struct<BGFXTransform> implements NativeResour
     // -----------------------------------
 
     /** Unsafe version of {@link #data() data}. */
-    public static FloatBuffer ndata(long struct) { return memFloatBuffer(memGetAddress(struct + BGFXTransform.DATA), (Short.toUnsignedInt(nnum(struct)) << 4)); }
-    /** Unsafe version of {@link #num}. */
+    public static FloatBuffer ndata(long struct) { return memFloatBuffer(memGetAddress(struct + BGFXTransform.DATA), Short.toUnsignedInt(nnum(struct)) << 4); }
+    /** Unsafe version of {@link #num() num}. */
     public static short nnum(long struct) { return memGetShort(struct + BGFXTransform.NUM); }
 
     // -----------------------------------
@@ -238,11 +236,9 @@ public class BGFXTransform extends Struct<BGFXTransform> implements NativeResour
         }
 
         /** @return a {@link FloatBuffer} view of the data pointed to by the {@code data} field. */
-        @NativeType("float *")
-        public FloatBuffer data() { return BGFXTransform.ndata(address()); }
+        public @NativeType("float *") FloatBuffer data() { return BGFXTransform.ndata(address()); }
         /** @return the value of the {@code num} field. */
-        @NativeType("uint16_t")
-        public short num() { return BGFXTransform.nnum(address()); }
+        public @NativeType("uint16_t") short num() { return BGFXTransform.nnum(address()); }
 
     }
 

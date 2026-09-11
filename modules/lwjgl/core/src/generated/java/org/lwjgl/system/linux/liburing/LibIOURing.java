@@ -7,16 +7,29 @@ package org.lwjgl.system.linux.liburing;
 
 import org.jspecify.annotations.*;
 
+import java.lang.foreign.*;
 import java.nio.*;
 
 import org.lwjgl.system.*;
+import org.lwjgl.system.ffm.*;
 
+import static org.lwjgl.system.APIUtil.*;
 import static org.lwjgl.system.Checks.*;
+import static org.lwjgl.system.MemoryStack.*;
 import static org.lwjgl.system.MemoryUtil.*;
+import static org.lwjgl.system.ffm.FFM.*;
 
 public class LibIOURing {
 
-    static { Library.initialize(); }
+    public static final Binding $ = ffmGenerate(Binding.class, CoreNative.LIBRARY_CONFIG);
+
+    @FFMPrefix("lwjgl_LibIOURing_")
+    public interface Binding {
+        @FFMAddress int setup(@FFMCaptureCallState("errno") MemorySegment _errno, @FFMUnsigned int entries, @FFMPointer long p);
+        @FFMAddress int register(@FFMCaptureCallState("errno") MemorySegment _errno, @FFMUnsigned int fd, @FFMUnsigned int opcode, @FFMNullable @FFMPointer long arg, @FFMUnsigned int nr_args);
+        @FFMAddress int enter2(@FFMCaptureCallState("errno") MemorySegment _errno, @FFMUnsigned int fd, @FFMUnsigned int to_submit, @FFMUnsigned int min_complete, @FFMUnsigned int flags, @FFMNullable @FFMPointer long arg, long sz);
+        @FFMAddress int enter(@FFMCaptureCallState("errno") MemorySegment _errno, @FFMUnsigned int fd, @FFMUnsigned int to_submit, @FFMUnsigned int min_complete, @FFMUnsigned int flags, @FFMNullable @FFMPointer long sig);
+    }
 
     public static final int IORING_RW_ATTR_FLAG_PI = 1 << 0;
 
@@ -65,7 +78,7 @@ public class LibIOURing {
         IORING_SETUP_SQE_MIXED          = 1 << 19,
         IORING_SETUP_SQ_REWIND          = 1 << 20;
 
-    public static final byte
+    public static final int
         IORING_OP_NOP              = 0,
         IORING_OP_READV            = 1,
         IORING_OP_WRITEV           = 2,
@@ -357,10 +370,19 @@ public class LibIOURing {
     // --- [ io_uring_setup ] ---
 
     /** {@code int io_uring_setup(unsigned entries, struct io_uring_params * p)} */
-    public static native int nio_uring_setup(long _errno, int entries, long p);
+    public static int nio_uring_setup(long _errno, int entries, long p) {
+        try (var stack = stackPush()) {
+            var __state = MemorySegment.ofAddress(stack.nmalloc(CAPTURE_STATE_LAYOUT_ALIGNMENT, CAPTURE_STATE_LAYOUT_SIZE)).reinterpret(CAPTURE_STATE_LAYOUT_SIZE);
+            int __result = $.setup(__state, entries, p);
+            if (_errno != NULL) {
+                memPutInt(_errno, memGetInt(__state.address() + CAPTURE_STATE_OFFSET_errno));
+            }
+            return __result;
+        }
+    }
 
     /** {@code int io_uring_setup(unsigned entries, struct io_uring_params * p)} */
-    public static int io_uring_setup(@NativeType("int *") @Nullable IntBuffer _errno, @NativeType("unsigned") int entries, @NativeType("struct io_uring_params *") IOURingParams p) {
+    public static int io_uring_setup(@Nullable @NativeType("int *") IntBuffer _errno, @NativeType("unsigned") int entries, @NativeType("struct io_uring_params *") IOURingParams p) {
         if (CHECKS) {
             checkSafe(_errno, 1);
         }
@@ -369,11 +391,20 @@ public class LibIOURing {
 
     // --- [ io_uring_register ] ---
 
-    /** {@code int io_uring_register(int fd, unsigned opcode, void * arg, unsigned nr_args)} */
-    public static native int nio_uring_register(long _errno, int fd, int opcode, long arg, int nr_args);
+    /** {@code int io_uring_register(unsigned int fd, unsigned opcode, void const * arg, unsigned nr_args)} */
+    public static int nio_uring_register(long _errno, int fd, int opcode, long arg, int nr_args) {
+        try (var stack = stackPush()) {
+            var __state = MemorySegment.ofAddress(stack.nmalloc(CAPTURE_STATE_LAYOUT_ALIGNMENT, CAPTURE_STATE_LAYOUT_SIZE)).reinterpret(CAPTURE_STATE_LAYOUT_SIZE);
+            int __result = $.register(__state, fd, opcode, arg, nr_args);
+            if (_errno != NULL) {
+                memPutInt(_errno, memGetInt(__state.address() + CAPTURE_STATE_OFFSET_errno));
+            }
+            return __result;
+        }
+    }
 
-    /** {@code int io_uring_register(int fd, unsigned opcode, void * arg, unsigned nr_args)} */
-    public static int io_uring_register(@NativeType("int *") @Nullable IntBuffer _errno, int fd, @NativeType("unsigned") int opcode, @NativeType("void *") long arg, @NativeType("unsigned") int nr_args) {
+    /** {@code int io_uring_register(unsigned int fd, unsigned opcode, void const * arg, unsigned nr_args)} */
+    public static int io_uring_register(@Nullable @NativeType("int *") IntBuffer _errno, @NativeType("unsigned int") int fd, @NativeType("unsigned") int opcode, @NativeType("void const *") long arg, @NativeType("unsigned") int nr_args) {
         if (CHECKS) {
             checkSafe(_errno, 1);
         }
@@ -382,24 +413,42 @@ public class LibIOURing {
 
     // --- [ io_uring_enter2 ] ---
 
-    /** {@code int io_uring_enter2(int fd, unsigned to_submit, unsigned min_complete, unsigned flags, sigset_t * sig, int sz)} */
-    public static native int nio_uring_enter2(long _errno, int fd, int to_submit, int min_complete, int flags, long sig, int sz);
+    /** {@code int io_uring_enter2(unsigned int fd, unsigned to_submit, unsigned min_complete, unsigned flags, void * arg, size_t sz)} */
+    public static int nio_uring_enter2(long _errno, int fd, int to_submit, int min_complete, int flags, long arg, long sz) {
+        try (var stack = stackPush()) {
+            var __state = MemorySegment.ofAddress(stack.nmalloc(CAPTURE_STATE_LAYOUT_ALIGNMENT, CAPTURE_STATE_LAYOUT_SIZE)).reinterpret(CAPTURE_STATE_LAYOUT_SIZE);
+            int __result = $.enter2(__state, fd, to_submit, min_complete, flags, arg, sz);
+            if (_errno != NULL) {
+                memPutInt(_errno, memGetInt(__state.address() + CAPTURE_STATE_OFFSET_errno));
+            }
+            return __result;
+        }
+    }
 
-    /** {@code int io_uring_enter2(int fd, unsigned to_submit, unsigned min_complete, unsigned flags, sigset_t * sig, int sz)} */
-    public static int io_uring_enter2(@NativeType("int *") @Nullable IntBuffer _errno, int fd, @NativeType("unsigned") int to_submit, @NativeType("unsigned") int min_complete, @NativeType("unsigned") int flags, @NativeType("sigset_t *") long sig, int sz) {
+    /** {@code int io_uring_enter2(unsigned int fd, unsigned to_submit, unsigned min_complete, unsigned flags, void * arg, size_t sz)} */
+    public static int io_uring_enter2(@Nullable @NativeType("int *") IntBuffer _errno, @NativeType("unsigned int") int fd, @NativeType("unsigned") int to_submit, @NativeType("unsigned") int min_complete, @NativeType("unsigned") int flags, @NativeType("void *") long arg, @NativeType("size_t") long sz) {
         if (CHECKS) {
             checkSafe(_errno, 1);
         }
-        return nio_uring_enter2(memAddressSafe(_errno), fd, to_submit, min_complete, flags, sig, sz);
+        return nio_uring_enter2(memAddressSafe(_errno), fd, to_submit, min_complete, flags, arg, sz);
     }
 
     // --- [ io_uring_enter ] ---
 
-    /** {@code int io_uring_enter(int fd, unsigned to_submit, unsigned min_complete, unsigned flags, sigset_t * sig)} */
-    public static native int nio_uring_enter(long _errno, int fd, int to_submit, int min_complete, int flags, long sig);
+    /** {@code int io_uring_enter(unsigned int fd, unsigned to_submit, unsigned min_complete, unsigned flags, sigset_t * sig)} */
+    public static int nio_uring_enter(long _errno, int fd, int to_submit, int min_complete, int flags, long sig) {
+        try (var stack = stackPush()) {
+            var __state = MemorySegment.ofAddress(stack.nmalloc(CAPTURE_STATE_LAYOUT_ALIGNMENT, CAPTURE_STATE_LAYOUT_SIZE)).reinterpret(CAPTURE_STATE_LAYOUT_SIZE);
+            int __result = $.enter(__state, fd, to_submit, min_complete, flags, sig);
+            if (_errno != NULL) {
+                memPutInt(_errno, memGetInt(__state.address() + CAPTURE_STATE_OFFSET_errno));
+            }
+            return __result;
+        }
+    }
 
-    /** {@code int io_uring_enter(int fd, unsigned to_submit, unsigned min_complete, unsigned flags, sigset_t * sig)} */
-    public static int io_uring_enter(@NativeType("int *") @Nullable IntBuffer _errno, int fd, @NativeType("unsigned") int to_submit, @NativeType("unsigned") int min_complete, @NativeType("unsigned") int flags, @NativeType("sigset_t *") long sig) {
+    /** {@code int io_uring_enter(unsigned int fd, unsigned to_submit, unsigned min_complete, unsigned flags, sigset_t * sig)} */
+    public static int io_uring_enter(@Nullable @NativeType("int *") IntBuffer _errno, @NativeType("unsigned int") int fd, @NativeType("unsigned") int to_submit, @NativeType("unsigned") int min_complete, @NativeType("unsigned") int flags, @NativeType("sigset_t *") long sig) {
         if (CHECKS) {
             checkSafe(_errno, 1);
         }

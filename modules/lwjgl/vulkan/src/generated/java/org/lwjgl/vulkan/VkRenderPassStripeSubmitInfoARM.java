@@ -14,7 +14,6 @@ import org.lwjgl.system.*;
 
 import static org.lwjgl.system.Checks.*;
 import static org.lwjgl.system.MemoryUtil.*;
-import static org.lwjgl.system.MemoryStack.*;
 
 /**
  * <pre><code>
@@ -41,7 +40,7 @@ public class VkRenderPassStripeSubmitInfoARM extends Struct<VkRenderPassStripeSu
         PSTRIPESEMAPHOREINFOS;
 
     static {
-        Layout layout = __struct(
+        var layout = __struct(
             __member(4),
             __member(POINTER_SIZE),
             __member(4),
@@ -73,24 +72,21 @@ public class VkRenderPassStripeSubmitInfoARM extends Struct<VkRenderPassStripeSu
      * <p>The created instance holds a strong reference to the container object.</p>
      */
     public VkRenderPassStripeSubmitInfoARM(ByteBuffer container) {
-        super(memAddress(container), __checkContainer(container, SIZEOF));
+        __checkContainer(container, SIZEOF);
+        super(memAddress(container), container);
     }
 
     @Override
     public int sizeof() { return SIZEOF; }
 
     /** @return the value of the {@code sType} field. */
-    @NativeType("VkStructureType")
-    public int sType() { return nsType(address()); }
+    public @NativeType("VkStructureType") int sType() { return nsType(address()); }
     /** @return the value of the {@code pNext} field. */
-    @NativeType("void const *")
-    public long pNext() { return npNext(address()); }
+    public @NativeType("void const *") long pNext() { return npNext(address()); }
     /** @return the value of the {@code stripeSemaphoreInfoCount} field. */
-    @NativeType("uint32_t")
-    public int stripeSemaphoreInfoCount() { return nstripeSemaphoreInfoCount(address()); }
+    public @NativeType("uint32_t") int stripeSemaphoreInfoCount() { return nstripeSemaphoreInfoCount(address()); }
     /** @return a {@link VkSemaphoreSubmitInfo.Buffer} view of the struct array pointed to by the {@code pStripeSemaphoreInfos} field. */
-    @NativeType("VkSemaphoreSubmitInfo const *")
-    public VkSemaphoreSubmitInfo.Buffer pStripeSemaphoreInfos() { return npStripeSemaphoreInfos(address()); }
+    public @NativeType("VkSemaphoreSubmitInfo const *") VkSemaphoreSubmitInfo.Buffer pStripeSemaphoreInfos() { return npStripeSemaphoreInfos(address()); }
 
     /** Sets the specified value to the {@code sType} field. */
     public VkRenderPassStripeSubmitInfoARM sType(@NativeType("VkStructureType") int value) { nsType(address(), value); return this; }
@@ -110,7 +106,6 @@ public class VkRenderPassStripeSubmitInfoARM extends Struct<VkRenderPassStripeSu
         sType(sType);
         pNext(pNext);
         pStripeSemaphoreInfos(pStripeSemaphoreInfos);
-
         return this;
     }
 
@@ -140,7 +135,7 @@ public class VkRenderPassStripeSubmitInfoARM extends Struct<VkRenderPassStripeSu
 
     /** Returns a new {@code VkRenderPassStripeSubmitInfoARM} instance allocated with {@link BufferUtils}. */
     public static VkRenderPassStripeSubmitInfoARM create() {
-        ByteBuffer container = BufferUtils.createByteBuffer(SIZEOF);
+        var container = BufferUtils.createByteBuffer(SIZEOF);
         return new VkRenderPassStripeSubmitInfoARM(memAddress(container), container);
     }
 
@@ -178,7 +173,7 @@ public class VkRenderPassStripeSubmitInfoARM extends Struct<VkRenderPassStripeSu
      * @param capacity the buffer capacity
      */
     public static VkRenderPassStripeSubmitInfoARM.Buffer create(int capacity) {
-        ByteBuffer container = __create(capacity, SIZEOF);
+        var container = __create(capacity, SIZEOF);
         return new Buffer(memAddress(container), container, -1, 0, capacity, capacity);
     }
 
@@ -237,13 +232,13 @@ public class VkRenderPassStripeSubmitInfoARM extends Struct<VkRenderPassStripeSu
 
     // -----------------------------------
 
-    /** Unsafe version of {@link #sType}. */
+    /** Unsafe version of {@link #sType() sType}. */
     public static int nsType(long struct) { return memGetInt(struct + VkRenderPassStripeSubmitInfoARM.STYPE); }
-    /** Unsafe version of {@link #pNext}. */
+    /** Unsafe version of {@link #pNext() pNext}. */
     public static long npNext(long struct) { return memGetAddress(struct + VkRenderPassStripeSubmitInfoARM.PNEXT); }
-    /** Unsafe version of {@link #stripeSemaphoreInfoCount}. */
+    /** Unsafe version of {@link #stripeSemaphoreInfoCount() stripeSemaphoreInfoCount}. */
     public static int nstripeSemaphoreInfoCount(long struct) { return memGetInt(struct + VkRenderPassStripeSubmitInfoARM.STRIPESEMAPHOREINFOCOUNT); }
-    /** Unsafe version of {@link #pStripeSemaphoreInfos}. */
+    /** Unsafe version of {@link #pStripeSemaphoreInfos() pStripeSemaphoreInfos}. */
     public static VkSemaphoreSubmitInfo.Buffer npStripeSemaphoreInfos(long struct) { return VkSemaphoreSubmitInfo.create(memGetAddress(struct + VkRenderPassStripeSubmitInfoARM.PSTRIPESEMAPHOREINFOS), nstripeSemaphoreInfoCount(struct)); }
 
     /** Unsafe version of {@link #sType(int) sType}. */
@@ -253,7 +248,10 @@ public class VkRenderPassStripeSubmitInfoARM extends Struct<VkRenderPassStripeSu
     /** Sets the specified value to the {@code stripeSemaphoreInfoCount} field of the specified {@code struct}. */
     public static void nstripeSemaphoreInfoCount(long struct, int value) { memPutInt(struct + VkRenderPassStripeSubmitInfoARM.STRIPESEMAPHOREINFOCOUNT, value); }
     /** Unsafe version of {@link #pStripeSemaphoreInfos(VkSemaphoreSubmitInfo.Buffer) pStripeSemaphoreInfos}. */
-    public static void npStripeSemaphoreInfos(long struct, VkSemaphoreSubmitInfo.Buffer value) { memPutAddress(struct + VkRenderPassStripeSubmitInfoARM.PSTRIPESEMAPHOREINFOS, value.address()); nstripeSemaphoreInfoCount(struct, value.remaining()); }
+    public static void npStripeSemaphoreInfos(long struct, VkSemaphoreSubmitInfo.Buffer value) {
+        memPutAddress(struct + VkRenderPassStripeSubmitInfoARM.PSTRIPESEMAPHOREINFOS, value.address());
+        nstripeSemaphoreInfoCount(struct, value.remaining());
+    }
 
     /**
      * Validates pointer members that should not be {@code NULL}.
@@ -308,17 +306,13 @@ public class VkRenderPassStripeSubmitInfoARM extends Struct<VkRenderPassStripeSu
         }
 
         /** @return the value of the {@code sType} field. */
-        @NativeType("VkStructureType")
-        public int sType() { return VkRenderPassStripeSubmitInfoARM.nsType(address()); }
+        public @NativeType("VkStructureType") int sType() { return VkRenderPassStripeSubmitInfoARM.nsType(address()); }
         /** @return the value of the {@code pNext} field. */
-        @NativeType("void const *")
-        public long pNext() { return VkRenderPassStripeSubmitInfoARM.npNext(address()); }
+        public @NativeType("void const *") long pNext() { return VkRenderPassStripeSubmitInfoARM.npNext(address()); }
         /** @return the value of the {@code stripeSemaphoreInfoCount} field. */
-        @NativeType("uint32_t")
-        public int stripeSemaphoreInfoCount() { return VkRenderPassStripeSubmitInfoARM.nstripeSemaphoreInfoCount(address()); }
+        public @NativeType("uint32_t") int stripeSemaphoreInfoCount() { return VkRenderPassStripeSubmitInfoARM.nstripeSemaphoreInfoCount(address()); }
         /** @return a {@link VkSemaphoreSubmitInfo.Buffer} view of the struct array pointed to by the {@code pStripeSemaphoreInfos} field. */
-        @NativeType("VkSemaphoreSubmitInfo const *")
-        public VkSemaphoreSubmitInfo.Buffer pStripeSemaphoreInfos() { return VkRenderPassStripeSubmitInfoARM.npStripeSemaphoreInfos(address()); }
+        public @NativeType("VkSemaphoreSubmitInfo const *") VkSemaphoreSubmitInfo.Buffer pStripeSemaphoreInfos() { return VkRenderPassStripeSubmitInfoARM.npStripeSemaphoreInfos(address()); }
 
         /** Sets the specified value to the {@code sType} field. */
         public VkRenderPassStripeSubmitInfoARM.Buffer sType(@NativeType("VkStructureType") int value) { VkRenderPassStripeSubmitInfoARM.nsType(address(), value); return this; }

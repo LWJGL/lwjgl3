@@ -13,7 +13,6 @@ import org.lwjgl.*;
 import org.lwjgl.system.*;
 
 import static org.lwjgl.system.MemoryUtil.*;
-import static org.lwjgl.system.MemoryStack.*;
 
 /**
  * <pre>{@code
@@ -44,7 +43,7 @@ public class VkD3D12FenceSubmitInfoKHR extends Struct<VkD3D12FenceSubmitInfoKHR>
         PSIGNALSEMAPHOREVALUES;
 
     static {
-        Layout layout = __struct(
+        var layout = __struct(
             __member(4),
             __member(POINTER_SIZE),
             __member(4),
@@ -80,30 +79,25 @@ public class VkD3D12FenceSubmitInfoKHR extends Struct<VkD3D12FenceSubmitInfoKHR>
      * <p>The created instance holds a strong reference to the container object.</p>
      */
     public VkD3D12FenceSubmitInfoKHR(ByteBuffer container) {
-        super(memAddress(container), __checkContainer(container, SIZEOF));
+        __checkContainer(container, SIZEOF);
+        super(memAddress(container), container);
     }
 
     @Override
     public int sizeof() { return SIZEOF; }
 
     /** @return the value of the {@code sType} field. */
-    @NativeType("VkStructureType")
-    public int sType() { return nsType(address()); }
+    public @NativeType("VkStructureType") int sType() { return nsType(address()); }
     /** @return the value of the {@code pNext} field. */
-    @NativeType("void const *")
-    public long pNext() { return npNext(address()); }
+    public @NativeType("void const *") long pNext() { return npNext(address()); }
     /** @return the value of the {@code waitSemaphoreValuesCount} field. */
-    @NativeType("uint32_t")
-    public int waitSemaphoreValuesCount() { return nwaitSemaphoreValuesCount(address()); }
+    public @NativeType("uint32_t") int waitSemaphoreValuesCount() { return nwaitSemaphoreValuesCount(address()); }
     /** @return a {@link LongBuffer} view of the data pointed to by the {@code pWaitSemaphoreValues} field. */
-    @NativeType("uint64_t const *")
-    public @Nullable LongBuffer pWaitSemaphoreValues() { return npWaitSemaphoreValues(address()); }
+    public @Nullable @NativeType("uint64_t const *") LongBuffer pWaitSemaphoreValues() { return npWaitSemaphoreValues(address()); }
     /** @return the value of the {@code signalSemaphoreValuesCount} field. */
-    @NativeType("uint32_t")
-    public int signalSemaphoreValuesCount() { return nsignalSemaphoreValuesCount(address()); }
+    public @NativeType("uint32_t") int signalSemaphoreValuesCount() { return nsignalSemaphoreValuesCount(address()); }
     /** @return a {@link LongBuffer} view of the data pointed to by the {@code pSignalSemaphoreValues} field. */
-    @NativeType("uint64_t const *")
-    public @Nullable LongBuffer pSignalSemaphoreValues() { return npSignalSemaphoreValues(address()); }
+    public @Nullable @NativeType("uint64_t const *") LongBuffer pSignalSemaphoreValues() { return npSignalSemaphoreValues(address()); }
 
     /** Sets the specified value to the {@code sType} field. */
     public VkD3D12FenceSubmitInfoKHR sType(@NativeType("VkStructureType") int value) { nsType(address(), value); return this; }
@@ -135,7 +129,6 @@ public class VkD3D12FenceSubmitInfoKHR extends Struct<VkD3D12FenceSubmitInfoKHR>
         pWaitSemaphoreValues(pWaitSemaphoreValues);
         signalSemaphoreValuesCount(signalSemaphoreValuesCount);
         pSignalSemaphoreValues(pSignalSemaphoreValues);
-
         return this;
     }
 
@@ -165,7 +158,7 @@ public class VkD3D12FenceSubmitInfoKHR extends Struct<VkD3D12FenceSubmitInfoKHR>
 
     /** Returns a new {@code VkD3D12FenceSubmitInfoKHR} instance allocated with {@link BufferUtils}. */
     public static VkD3D12FenceSubmitInfoKHR create() {
-        ByteBuffer container = BufferUtils.createByteBuffer(SIZEOF);
+        var container = BufferUtils.createByteBuffer(SIZEOF);
         return new VkD3D12FenceSubmitInfoKHR(memAddress(container), container);
     }
 
@@ -203,7 +196,7 @@ public class VkD3D12FenceSubmitInfoKHR extends Struct<VkD3D12FenceSubmitInfoKHR>
      * @param capacity the buffer capacity
      */
     public static VkD3D12FenceSubmitInfoKHR.Buffer create(int capacity) {
-        ByteBuffer container = __create(capacity, SIZEOF);
+        var container = __create(capacity, SIZEOF);
         return new Buffer(memAddress(container), container, -1, 0, capacity, capacity);
     }
 
@@ -262,15 +255,15 @@ public class VkD3D12FenceSubmitInfoKHR extends Struct<VkD3D12FenceSubmitInfoKHR>
 
     // -----------------------------------
 
-    /** Unsafe version of {@link #sType}. */
+    /** Unsafe version of {@link #sType() sType}. */
     public static int nsType(long struct) { return memGetInt(struct + VkD3D12FenceSubmitInfoKHR.STYPE); }
-    /** Unsafe version of {@link #pNext}. */
+    /** Unsafe version of {@link #pNext() pNext}. */
     public static long npNext(long struct) { return memGetAddress(struct + VkD3D12FenceSubmitInfoKHR.PNEXT); }
-    /** Unsafe version of {@link #waitSemaphoreValuesCount}. */
+    /** Unsafe version of {@link #waitSemaphoreValuesCount() waitSemaphoreValuesCount}. */
     public static int nwaitSemaphoreValuesCount(long struct) { return memGetInt(struct + VkD3D12FenceSubmitInfoKHR.WAITSEMAPHOREVALUESCOUNT); }
     /** Unsafe version of {@link #pWaitSemaphoreValues() pWaitSemaphoreValues}. */
     public static @Nullable LongBuffer npWaitSemaphoreValues(long struct) { return memLongBufferSafe(memGetAddress(struct + VkD3D12FenceSubmitInfoKHR.PWAITSEMAPHOREVALUES), nwaitSemaphoreValuesCount(struct)); }
-    /** Unsafe version of {@link #signalSemaphoreValuesCount}. */
+    /** Unsafe version of {@link #signalSemaphoreValuesCount() signalSemaphoreValuesCount}. */
     public static int nsignalSemaphoreValuesCount(long struct) { return memGetInt(struct + VkD3D12FenceSubmitInfoKHR.SIGNALSEMAPHOREVALUESCOUNT); }
     /** Unsafe version of {@link #pSignalSemaphoreValues() pSignalSemaphoreValues}. */
     public static @Nullable LongBuffer npSignalSemaphoreValues(long struct) { return memLongBufferSafe(memGetAddress(struct + VkD3D12FenceSubmitInfoKHR.PSIGNALSEMAPHOREVALUES), nsignalSemaphoreValuesCount(struct)); }
@@ -282,11 +275,21 @@ public class VkD3D12FenceSubmitInfoKHR extends Struct<VkD3D12FenceSubmitInfoKHR>
     /** Sets the specified value to the {@code waitSemaphoreValuesCount} field of the specified {@code struct}. */
     public static void nwaitSemaphoreValuesCount(long struct, int value) { memPutInt(struct + VkD3D12FenceSubmitInfoKHR.WAITSEMAPHOREVALUESCOUNT, value); }
     /** Unsafe version of {@link #pWaitSemaphoreValues(LongBuffer) pWaitSemaphoreValues}. */
-    public static void npWaitSemaphoreValues(long struct, @Nullable LongBuffer value) { memPutAddress(struct + VkD3D12FenceSubmitInfoKHR.PWAITSEMAPHOREVALUES, memAddressSafe(value)); if (value != null) { nwaitSemaphoreValuesCount(struct, value.remaining()); } }
+    public static void npWaitSemaphoreValues(long struct, @Nullable LongBuffer value) {
+        memPutAddress(struct + VkD3D12FenceSubmitInfoKHR.PWAITSEMAPHOREVALUES, memAddressSafe(value));
+        if (value != null) {
+            nwaitSemaphoreValuesCount(struct, value.remaining());
+        }
+    }
     /** Sets the specified value to the {@code signalSemaphoreValuesCount} field of the specified {@code struct}. */
     public static void nsignalSemaphoreValuesCount(long struct, int value) { memPutInt(struct + VkD3D12FenceSubmitInfoKHR.SIGNALSEMAPHOREVALUESCOUNT, value); }
     /** Unsafe version of {@link #pSignalSemaphoreValues(LongBuffer) pSignalSemaphoreValues}. */
-    public static void npSignalSemaphoreValues(long struct, @Nullable LongBuffer value) { memPutAddress(struct + VkD3D12FenceSubmitInfoKHR.PSIGNALSEMAPHOREVALUES, memAddressSafe(value)); if (value != null) { nsignalSemaphoreValuesCount(struct, value.remaining()); } }
+    public static void npSignalSemaphoreValues(long struct, @Nullable LongBuffer value) {
+        memPutAddress(struct + VkD3D12FenceSubmitInfoKHR.PSIGNALSEMAPHOREVALUES, memAddressSafe(value));
+        if (value != null) {
+            nsignalSemaphoreValuesCount(struct, value.remaining());
+        }
+    }
 
     // -----------------------------------
 
@@ -332,23 +335,17 @@ public class VkD3D12FenceSubmitInfoKHR extends Struct<VkD3D12FenceSubmitInfoKHR>
         }
 
         /** @return the value of the {@code sType} field. */
-        @NativeType("VkStructureType")
-        public int sType() { return VkD3D12FenceSubmitInfoKHR.nsType(address()); }
+        public @NativeType("VkStructureType") int sType() { return VkD3D12FenceSubmitInfoKHR.nsType(address()); }
         /** @return the value of the {@code pNext} field. */
-        @NativeType("void const *")
-        public long pNext() { return VkD3D12FenceSubmitInfoKHR.npNext(address()); }
+        public @NativeType("void const *") long pNext() { return VkD3D12FenceSubmitInfoKHR.npNext(address()); }
         /** @return the value of the {@code waitSemaphoreValuesCount} field. */
-        @NativeType("uint32_t")
-        public int waitSemaphoreValuesCount() { return VkD3D12FenceSubmitInfoKHR.nwaitSemaphoreValuesCount(address()); }
+        public @NativeType("uint32_t") int waitSemaphoreValuesCount() { return VkD3D12FenceSubmitInfoKHR.nwaitSemaphoreValuesCount(address()); }
         /** @return a {@link LongBuffer} view of the data pointed to by the {@code pWaitSemaphoreValues} field. */
-        @NativeType("uint64_t const *")
-        public @Nullable LongBuffer pWaitSemaphoreValues() { return VkD3D12FenceSubmitInfoKHR.npWaitSemaphoreValues(address()); }
+        public @Nullable @NativeType("uint64_t const *") LongBuffer pWaitSemaphoreValues() { return VkD3D12FenceSubmitInfoKHR.npWaitSemaphoreValues(address()); }
         /** @return the value of the {@code signalSemaphoreValuesCount} field. */
-        @NativeType("uint32_t")
-        public int signalSemaphoreValuesCount() { return VkD3D12FenceSubmitInfoKHR.nsignalSemaphoreValuesCount(address()); }
+        public @NativeType("uint32_t") int signalSemaphoreValuesCount() { return VkD3D12FenceSubmitInfoKHR.nsignalSemaphoreValuesCount(address()); }
         /** @return a {@link LongBuffer} view of the data pointed to by the {@code pSignalSemaphoreValues} field. */
-        @NativeType("uint64_t const *")
-        public @Nullable LongBuffer pSignalSemaphoreValues() { return VkD3D12FenceSubmitInfoKHR.npSignalSemaphoreValues(address()); }
+        public @Nullable @NativeType("uint64_t const *") LongBuffer pSignalSemaphoreValues() { return VkD3D12FenceSubmitInfoKHR.npSignalSemaphoreValues(address()); }
 
         /** Sets the specified value to the {@code sType} field. */
         public VkD3D12FenceSubmitInfoKHR.Buffer sType(@NativeType("VkStructureType") int value) { VkD3D12FenceSubmitInfoKHR.nsType(address(), value); return this; }

@@ -13,7 +13,6 @@ import org.lwjgl.*;
 import org.lwjgl.system.*;
 
 import static org.lwjgl.system.MemoryUtil.*;
-import static org.lwjgl.system.MemoryStack.*;
 
 /**
  * <pre>{@code
@@ -38,7 +37,7 @@ public class XrCameraCapabilityCameraModelBD extends Struct<XrCameraCapabilityCa
         MODEL;
 
     static {
-        Layout layout = __struct(
+        var layout = __struct(
             __member(4),
             __member(POINTER_SIZE),
             __member(4)
@@ -68,21 +67,19 @@ public class XrCameraCapabilityCameraModelBD extends Struct<XrCameraCapabilityCa
      * <p>The created instance holds a strong reference to the container object.</p>
      */
     public XrCameraCapabilityCameraModelBD(ByteBuffer container) {
-        super(memAddress(container), __checkContainer(container, SIZEOF));
+        __checkContainer(container, SIZEOF);
+        super(memAddress(container), container);
     }
 
     @Override
     public int sizeof() { return SIZEOF; }
 
     /** @return the value of the {@code type} field. */
-    @NativeType("XrStructureType")
-    public int type() { return ntype(address()); }
+    public @NativeType("XrStructureType") int type() { return ntype(address()); }
     /** @return the value of the {@code next} field. */
-    @NativeType("void const *")
-    public long next() { return nnext(address()); }
+    public @NativeType("void const *") long next() { return nnext(address()); }
     /** @return the value of the {@code model} field. */
-    @NativeType("XrCameraModelBD")
-    public int model() { return nmodel(address()); }
+    public @NativeType("XrCameraModelBD") int model() { return nmodel(address()); }
 
     /** Sets the specified value to the {@code type} field. */
     public XrCameraCapabilityCameraModelBD type(@NativeType("XrStructureType") int value) { ntype(address(), value); return this; }
@@ -102,7 +99,6 @@ public class XrCameraCapabilityCameraModelBD extends Struct<XrCameraCapabilityCa
         type(type);
         next(next);
         model(model);
-
         return this;
     }
 
@@ -132,7 +128,7 @@ public class XrCameraCapabilityCameraModelBD extends Struct<XrCameraCapabilityCa
 
     /** Returns a new {@code XrCameraCapabilityCameraModelBD} instance allocated with {@link BufferUtils}. */
     public static XrCameraCapabilityCameraModelBD create() {
-        ByteBuffer container = BufferUtils.createByteBuffer(SIZEOF);
+        var container = BufferUtils.createByteBuffer(SIZEOF);
         return new XrCameraCapabilityCameraModelBD(memAddress(container), container);
     }
 
@@ -175,7 +171,7 @@ public class XrCameraCapabilityCameraModelBD extends Struct<XrCameraCapabilityCa
      * @param capacity the buffer capacity
      */
     public static XrCameraCapabilityCameraModelBD.Buffer create(int capacity) {
-        ByteBuffer container = __create(capacity, SIZEOF);
+        var container = __create(capacity, SIZEOF);
         return new Buffer(memAddress(container), container, -1, 0, capacity, capacity);
     }
 
@@ -239,11 +235,11 @@ public class XrCameraCapabilityCameraModelBD extends Struct<XrCameraCapabilityCa
 
     // -----------------------------------
 
-    /** Unsafe version of {@link #type}. */
+    /** Unsafe version of {@link #type() type}. */
     public static int ntype(long struct) { return memGetInt(struct + XrCameraCapabilityCameraModelBD.TYPE); }
-    /** Unsafe version of {@link #next}. */
+    /** Unsafe version of {@link #next() next}. */
     public static long nnext(long struct) { return memGetAddress(struct + XrCameraCapabilityCameraModelBD.NEXT); }
-    /** Unsafe version of {@link #model}. */
+    /** Unsafe version of {@link #model() model}. */
     public static int nmodel(long struct) { return memGetInt(struct + XrCameraCapabilityCameraModelBD.MODEL); }
 
     /** Unsafe version of {@link #type(int) type}. */
@@ -297,14 +293,11 @@ public class XrCameraCapabilityCameraModelBD extends Struct<XrCameraCapabilityCa
         }
 
         /** @return the value of the {@code type} field. */
-        @NativeType("XrStructureType")
-        public int type() { return XrCameraCapabilityCameraModelBD.ntype(address()); }
+        public @NativeType("XrStructureType") int type() { return XrCameraCapabilityCameraModelBD.ntype(address()); }
         /** @return the value of the {@code next} field. */
-        @NativeType("void const *")
-        public long next() { return XrCameraCapabilityCameraModelBD.nnext(address()); }
+        public @NativeType("void const *") long next() { return XrCameraCapabilityCameraModelBD.nnext(address()); }
         /** @return the value of the {@code model} field. */
-        @NativeType("XrCameraModelBD")
-        public int model() { return XrCameraCapabilityCameraModelBD.nmodel(address()); }
+        public @NativeType("XrCameraModelBD") int model() { return XrCameraCapabilityCameraModelBD.nmodel(address()); }
 
         /** Sets the specified value to the {@code type} field. */
         public XrCameraCapabilityCameraModelBD.Buffer type(@NativeType("XrStructureType") int value) { XrCameraCapabilityCameraModelBD.ntype(address(), value); return this; }

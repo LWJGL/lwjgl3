@@ -13,7 +13,6 @@ import org.lwjgl.*;
 import org.lwjgl.system.*;
 
 import static org.lwjgl.system.MemoryUtil.*;
-import static org.lwjgl.system.MemoryStack.*;
 
 /**
  * <pre><code>
@@ -51,7 +50,7 @@ public class VkVideoEncodeAV1RateControlLayerInfoKHR extends Struct<VkVideoEncod
         VkVideoEncodeAV1QIndexKHR.createSafe(NULL);
         VkVideoEncodeAV1FrameSizeKHR.createSafe(NULL);
 
-        Layout layout = __struct(
+        var layout = __struct(
             __member(4),
             __member(POINTER_SIZE),
             __member(4),
@@ -91,31 +90,27 @@ public class VkVideoEncodeAV1RateControlLayerInfoKHR extends Struct<VkVideoEncod
      * <p>The created instance holds a strong reference to the container object.</p>
      */
     public VkVideoEncodeAV1RateControlLayerInfoKHR(ByteBuffer container) {
-        super(memAddress(container), __checkContainer(container, SIZEOF));
+        __checkContainer(container, SIZEOF);
+        super(memAddress(container), container);
     }
 
     @Override
     public int sizeof() { return SIZEOF; }
 
     /** @return the value of the {@code sType} field. */
-    @NativeType("VkStructureType")
-    public int sType() { return nsType(address()); }
+    public @NativeType("VkStructureType") int sType() { return nsType(address()); }
     /** @return the value of the {@code pNext} field. */
-    @NativeType("void const *")
-    public long pNext() { return npNext(address()); }
+    public @NativeType("void const *") long pNext() { return npNext(address()); }
     /** @return the value of the {@code useMinQIndex} field. */
-    @NativeType("VkBool32")
-    public boolean useMinQIndex() { return nuseMinQIndex(address()) != 0; }
+    public @NativeType("VkBool32") boolean useMinQIndex() { return nuseMinQIndex(address()) != 0; }
     /** @return a {@link VkVideoEncodeAV1QIndexKHR} view of the {@code minQIndex} field. */
     public VkVideoEncodeAV1QIndexKHR minQIndex() { return nminQIndex(address()); }
     /** @return the value of the {@code useMaxQIndex} field. */
-    @NativeType("VkBool32")
-    public boolean useMaxQIndex() { return nuseMaxQIndex(address()) != 0; }
+    public @NativeType("VkBool32") boolean useMaxQIndex() { return nuseMaxQIndex(address()) != 0; }
     /** @return a {@link VkVideoEncodeAV1QIndexKHR} view of the {@code maxQIndex} field. */
     public VkVideoEncodeAV1QIndexKHR maxQIndex() { return nmaxQIndex(address()); }
     /** @return the value of the {@code useMaxFrameSize} field. */
-    @NativeType("VkBool32")
-    public boolean useMaxFrameSize() { return nuseMaxFrameSize(address()) != 0; }
+    public @NativeType("VkBool32") boolean useMaxFrameSize() { return nuseMaxFrameSize(address()) != 0; }
     /** @return a {@link VkVideoEncodeAV1FrameSizeKHR} view of the {@code maxFrameSize} field. */
     public VkVideoEncodeAV1FrameSizeKHR maxFrameSize() { return nmaxFrameSize(address()); }
 
@@ -163,7 +158,6 @@ public class VkVideoEncodeAV1RateControlLayerInfoKHR extends Struct<VkVideoEncod
         maxQIndex(maxQIndex);
         useMaxFrameSize(useMaxFrameSize);
         maxFrameSize(maxFrameSize);
-
         return this;
     }
 
@@ -193,7 +187,7 @@ public class VkVideoEncodeAV1RateControlLayerInfoKHR extends Struct<VkVideoEncod
 
     /** Returns a new {@code VkVideoEncodeAV1RateControlLayerInfoKHR} instance allocated with {@link BufferUtils}. */
     public static VkVideoEncodeAV1RateControlLayerInfoKHR create() {
-        ByteBuffer container = BufferUtils.createByteBuffer(SIZEOF);
+        var container = BufferUtils.createByteBuffer(SIZEOF);
         return new VkVideoEncodeAV1RateControlLayerInfoKHR(memAddress(container), container);
     }
 
@@ -231,7 +225,7 @@ public class VkVideoEncodeAV1RateControlLayerInfoKHR extends Struct<VkVideoEncod
      * @param capacity the buffer capacity
      */
     public static VkVideoEncodeAV1RateControlLayerInfoKHR.Buffer create(int capacity) {
-        ByteBuffer container = __create(capacity, SIZEOF);
+        var container = __create(capacity, SIZEOF);
         return new Buffer(memAddress(container), container, -1, 0, capacity, capacity);
     }
 
@@ -290,21 +284,21 @@ public class VkVideoEncodeAV1RateControlLayerInfoKHR extends Struct<VkVideoEncod
 
     // -----------------------------------
 
-    /** Unsafe version of {@link #sType}. */
+    /** Unsafe version of {@link #sType() sType}. */
     public static int nsType(long struct) { return memGetInt(struct + VkVideoEncodeAV1RateControlLayerInfoKHR.STYPE); }
-    /** Unsafe version of {@link #pNext}. */
+    /** Unsafe version of {@link #pNext() pNext}. */
     public static long npNext(long struct) { return memGetAddress(struct + VkVideoEncodeAV1RateControlLayerInfoKHR.PNEXT); }
-    /** Unsafe version of {@link #useMinQIndex}. */
+    /** Unsafe version of {@link #useMinQIndex() useMinQIndex}. */
     public static int nuseMinQIndex(long struct) { return memGetInt(struct + VkVideoEncodeAV1RateControlLayerInfoKHR.USEMINQINDEX); }
-    /** Unsafe version of {@link #minQIndex}. */
+    /** Unsafe version of {@link #minQIndex() minQIndex}. */
     public static VkVideoEncodeAV1QIndexKHR nminQIndex(long struct) { return VkVideoEncodeAV1QIndexKHR.create(struct + VkVideoEncodeAV1RateControlLayerInfoKHR.MINQINDEX); }
-    /** Unsafe version of {@link #useMaxQIndex}. */
+    /** Unsafe version of {@link #useMaxQIndex() useMaxQIndex}. */
     public static int nuseMaxQIndex(long struct) { return memGetInt(struct + VkVideoEncodeAV1RateControlLayerInfoKHR.USEMAXQINDEX); }
-    /** Unsafe version of {@link #maxQIndex}. */
+    /** Unsafe version of {@link #maxQIndex() maxQIndex}. */
     public static VkVideoEncodeAV1QIndexKHR nmaxQIndex(long struct) { return VkVideoEncodeAV1QIndexKHR.create(struct + VkVideoEncodeAV1RateControlLayerInfoKHR.MAXQINDEX); }
-    /** Unsafe version of {@link #useMaxFrameSize}. */
+    /** Unsafe version of {@link #useMaxFrameSize() useMaxFrameSize}. */
     public static int nuseMaxFrameSize(long struct) { return memGetInt(struct + VkVideoEncodeAV1RateControlLayerInfoKHR.USEMAXFRAMESIZE); }
-    /** Unsafe version of {@link #maxFrameSize}. */
+    /** Unsafe version of {@link #maxFrameSize() maxFrameSize}. */
     public static VkVideoEncodeAV1FrameSizeKHR nmaxFrameSize(long struct) { return VkVideoEncodeAV1FrameSizeKHR.create(struct + VkVideoEncodeAV1RateControlLayerInfoKHR.MAXFRAMESIZE); }
 
     /** Unsafe version of {@link #sType(int) sType}. */
@@ -368,24 +362,19 @@ public class VkVideoEncodeAV1RateControlLayerInfoKHR extends Struct<VkVideoEncod
         }
 
         /** @return the value of the {@code sType} field. */
-        @NativeType("VkStructureType")
-        public int sType() { return VkVideoEncodeAV1RateControlLayerInfoKHR.nsType(address()); }
+        public @NativeType("VkStructureType") int sType() { return VkVideoEncodeAV1RateControlLayerInfoKHR.nsType(address()); }
         /** @return the value of the {@code pNext} field. */
-        @NativeType("void const *")
-        public long pNext() { return VkVideoEncodeAV1RateControlLayerInfoKHR.npNext(address()); }
+        public @NativeType("void const *") long pNext() { return VkVideoEncodeAV1RateControlLayerInfoKHR.npNext(address()); }
         /** @return the value of the {@code useMinQIndex} field. */
-        @NativeType("VkBool32")
-        public boolean useMinQIndex() { return VkVideoEncodeAV1RateControlLayerInfoKHR.nuseMinQIndex(address()) != 0; }
+        public @NativeType("VkBool32") boolean useMinQIndex() { return VkVideoEncodeAV1RateControlLayerInfoKHR.nuseMinQIndex(address()) != 0; }
         /** @return a {@link VkVideoEncodeAV1QIndexKHR} view of the {@code minQIndex} field. */
         public VkVideoEncodeAV1QIndexKHR minQIndex() { return VkVideoEncodeAV1RateControlLayerInfoKHR.nminQIndex(address()); }
         /** @return the value of the {@code useMaxQIndex} field. */
-        @NativeType("VkBool32")
-        public boolean useMaxQIndex() { return VkVideoEncodeAV1RateControlLayerInfoKHR.nuseMaxQIndex(address()) != 0; }
+        public @NativeType("VkBool32") boolean useMaxQIndex() { return VkVideoEncodeAV1RateControlLayerInfoKHR.nuseMaxQIndex(address()) != 0; }
         /** @return a {@link VkVideoEncodeAV1QIndexKHR} view of the {@code maxQIndex} field. */
         public VkVideoEncodeAV1QIndexKHR maxQIndex() { return VkVideoEncodeAV1RateControlLayerInfoKHR.nmaxQIndex(address()); }
         /** @return the value of the {@code useMaxFrameSize} field. */
-        @NativeType("VkBool32")
-        public boolean useMaxFrameSize() { return VkVideoEncodeAV1RateControlLayerInfoKHR.nuseMaxFrameSize(address()) != 0; }
+        public @NativeType("VkBool32") boolean useMaxFrameSize() { return VkVideoEncodeAV1RateControlLayerInfoKHR.nuseMaxFrameSize(address()) != 0; }
         /** @return a {@link VkVideoEncodeAV1FrameSizeKHR} view of the {@code maxFrameSize} field. */
         public VkVideoEncodeAV1FrameSizeKHR maxFrameSize() { return VkVideoEncodeAV1RateControlLayerInfoKHR.nmaxFrameSize(address()); }
 

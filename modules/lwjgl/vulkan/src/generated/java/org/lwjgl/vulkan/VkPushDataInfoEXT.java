@@ -13,7 +13,6 @@ import org.lwjgl.*;
 import org.lwjgl.system.*;
 
 import static org.lwjgl.system.MemoryUtil.*;
-import static org.lwjgl.system.MemoryStack.*;
 
 /**
  * <pre><code>
@@ -42,7 +41,7 @@ public class VkPushDataInfoEXT extends Struct<VkPushDataInfoEXT> implements Nati
     static {
         VkHostAddressRangeConstEXT.createSafe(NULL);
 
-        Layout layout = __struct(
+        var layout = __struct(
             __member(4),
             __member(POINTER_SIZE),
             __member(4),
@@ -74,21 +73,19 @@ public class VkPushDataInfoEXT extends Struct<VkPushDataInfoEXT> implements Nati
      * <p>The created instance holds a strong reference to the container object.</p>
      */
     public VkPushDataInfoEXT(ByteBuffer container) {
-        super(memAddress(container), __checkContainer(container, SIZEOF));
+        __checkContainer(container, SIZEOF);
+        super(memAddress(container), container);
     }
 
     @Override
     public int sizeof() { return SIZEOF; }
 
     /** @return the value of the {@code sType} field. */
-    @NativeType("VkStructureType")
-    public int sType() { return nsType(address()); }
+    public @NativeType("VkStructureType") int sType() { return nsType(address()); }
     /** @return the value of the {@code pNext} field. */
-    @NativeType("void const *")
-    public long pNext() { return npNext(address()); }
+    public @NativeType("void const *") long pNext() { return npNext(address()); }
     /** @return the value of the {@code offset} field. */
-    @NativeType("uint32_t")
-    public int offset() { return noffset(address()); }
+    public @NativeType("uint32_t") int offset() { return noffset(address()); }
     /** @return a {@link VkHostAddressRangeConstEXT} view of the {@code data} field. */
     public VkHostAddressRangeConstEXT data() { return ndata(address()); }
 
@@ -118,7 +115,6 @@ public class VkPushDataInfoEXT extends Struct<VkPushDataInfoEXT> implements Nati
         pNext(pNext);
         offset(offset);
         data(data);
-
         return this;
     }
 
@@ -148,7 +144,7 @@ public class VkPushDataInfoEXT extends Struct<VkPushDataInfoEXT> implements Nati
 
     /** Returns a new {@code VkPushDataInfoEXT} instance allocated with {@link BufferUtils}. */
     public static VkPushDataInfoEXT create() {
-        ByteBuffer container = BufferUtils.createByteBuffer(SIZEOF);
+        var container = BufferUtils.createByteBuffer(SIZEOF);
         return new VkPushDataInfoEXT(memAddress(container), container);
     }
 
@@ -186,7 +182,7 @@ public class VkPushDataInfoEXT extends Struct<VkPushDataInfoEXT> implements Nati
      * @param capacity the buffer capacity
      */
     public static VkPushDataInfoEXT.Buffer create(int capacity) {
-        ByteBuffer container = __create(capacity, SIZEOF);
+        var container = __create(capacity, SIZEOF);
         return new Buffer(memAddress(container), container, -1, 0, capacity, capacity);
     }
 
@@ -245,13 +241,13 @@ public class VkPushDataInfoEXT extends Struct<VkPushDataInfoEXT> implements Nati
 
     // -----------------------------------
 
-    /** Unsafe version of {@link #sType}. */
+    /** Unsafe version of {@link #sType() sType}. */
     public static int nsType(long struct) { return memGetInt(struct + VkPushDataInfoEXT.STYPE); }
-    /** Unsafe version of {@link #pNext}. */
+    /** Unsafe version of {@link #pNext() pNext}. */
     public static long npNext(long struct) { return memGetAddress(struct + VkPushDataInfoEXT.PNEXT); }
-    /** Unsafe version of {@link #offset}. */
+    /** Unsafe version of {@link #offset() offset}. */
     public static int noffset(long struct) { return memGetInt(struct + VkPushDataInfoEXT.OFFSET); }
-    /** Unsafe version of {@link #data}. */
+    /** Unsafe version of {@link #data() data}. */
     public static VkHostAddressRangeConstEXT ndata(long struct) { return VkHostAddressRangeConstEXT.create(struct + VkPushDataInfoEXT.DATA); }
 
     /** Unsafe version of {@link #sType(int) sType}. */
@@ -316,14 +312,11 @@ public class VkPushDataInfoEXT extends Struct<VkPushDataInfoEXT> implements Nati
         }
 
         /** @return the value of the {@code sType} field. */
-        @NativeType("VkStructureType")
-        public int sType() { return VkPushDataInfoEXT.nsType(address()); }
+        public @NativeType("VkStructureType") int sType() { return VkPushDataInfoEXT.nsType(address()); }
         /** @return the value of the {@code pNext} field. */
-        @NativeType("void const *")
-        public long pNext() { return VkPushDataInfoEXT.npNext(address()); }
+        public @NativeType("void const *") long pNext() { return VkPushDataInfoEXT.npNext(address()); }
         /** @return the value of the {@code offset} field. */
-        @NativeType("uint32_t")
-        public int offset() { return VkPushDataInfoEXT.noffset(address()); }
+        public @NativeType("uint32_t") int offset() { return VkPushDataInfoEXT.noffset(address()); }
         /** @return a {@link VkHostAddressRangeConstEXT} view of the {@code data} field. */
         public VkHostAddressRangeConstEXT data() { return VkPushDataInfoEXT.ndata(address()); }
 

@@ -8,41 +8,31 @@ package org.lwjgl.sdl;
 import org.jspecify.annotations.*;
 
 import org.lwjgl.system.*;
+import org.lwjgl.system.ffm.*;
 
 import static org.lwjgl.system.MemoryUtil.*;
+import static org.lwjgl.system.ffm.FFM.*;
 
 /** Callback function: {@link #invoke SDL_LogOutputFunction} */
-public abstract class SDL_LogOutputFunction extends Callback implements SDL_LogOutputFunctionI {
+@FunctionalInterface
+@NativeType("SDL_LogOutputFunction")
+public interface SDL_LogOutputFunction extends Callback {
 
-    /**
-     * Creates a {@code SDL_LogOutputFunction} instance from the specified function pointer.
-     *
-     * @return the new {@code SDL_LogOutputFunction}
-     */
-    public static SDL_LogOutputFunction create(long functionPointer) { return create(Callback.get(functionPointer), functionPointer); }
+    UpcallBinder<SDL_LogOutputFunction> $ = ffmUpcall(SDL_LogOutputFunction.class, SDL.LazyInit.BINDER_CONFIG);
+
+    @Override
+    default UpcallBinder<SDL_LogOutputFunction> binder() { return $; }
+
+    /** Creates a {@code SDL_LogOutputFunction} instance from the specified function pointer. */
+    static SDL_LogOutputFunction create(long functionPointer) { return $.container(Upcalls.get(functionPointer), functionPointer); }
 
     /** Like {@link #create(long) create}, but returns {@code null} if {@code functionPointer} is {@code NULL}. */
-    public static @Nullable SDL_LogOutputFunction createSafe(long functionPointer) { return functionPointer == NULL ? null : create(functionPointer); }
+    static @Nullable SDL_LogOutputFunction createSafe(long functionPointer) { return functionPointer == NULL ? null : create(functionPointer); }
 
-    /** Creates a {@code SDL_LogOutputFunction} instance that delegates to the specified {@code SDL_LogOutputFunctionI} instance. */
-    public static SDL_LogOutputFunction create(SDL_LogOutputFunctionI instance) { return create(instance, instance.address()); }
+    /** Creates a {@code SDL_LogOutputFunction} instance that delegates to the specified callback. */
+    static SDL_LogOutputFunction create(SDL_LogOutputFunction instance) { return $.container(instance, instance.address()); }
 
-    private static SDL_LogOutputFunction create(SDL_LogOutputFunctionI instance, long functionPointer) {
-        return instance instanceof SDL_LogOutputFunction
-            ? (SDL_LogOutputFunction)instance
-            : new SDL_LogOutputFunction(functionPointer) {
-                @Override public void invoke(long userdata, int category, int priority, long message) {
-                    instance.invoke(userdata, category, priority, message);
-                }
-            };
-    }
-
-    protected SDL_LogOutputFunction() {
-        super(DESCRIPTOR);
-    }
-
-    SDL_LogOutputFunction(long functionPointer) {
-        super(functionPointer);
-    }
+    /** {@code void (* SDL_LogOutputFunction) (void * userdata, int category, SDL_LogPriority priority, char const * message)} */
+    void invoke(@FFMPointer @NativeType("void *") long userdata, int category, @NativeType("SDL_LogPriority") int priority, @FFMPointer @NativeType("char const *") long message);
 
 }

@@ -8,41 +8,31 @@ package org.lwjgl.llvm;
 import org.jspecify.annotations.*;
 
 import org.lwjgl.system.*;
+import org.lwjgl.system.ffm.*;
 
 import static org.lwjgl.system.MemoryUtil.*;
+import static org.lwjgl.system.ffm.FFM.*;
 
 /** Callback function: {@link #invoke LLVMOrcSymbolPredicate} */
-public abstract class LLVMOrcSymbolPredicate extends Callback implements LLVMOrcSymbolPredicateI {
+@FunctionalInterface
+@NativeType("LLVMOrcSymbolPredicate")
+public interface LLVMOrcSymbolPredicate extends Callback {
 
-    /**
-     * Creates a {@code LLVMOrcSymbolPredicate} instance from the specified function pointer.
-     *
-     * @return the new {@code LLVMOrcSymbolPredicate}
-     */
-    public static LLVMOrcSymbolPredicate create(long functionPointer) { return create(Callback.get(functionPointer), functionPointer); }
+    UpcallBinder<LLVMOrcSymbolPredicate> $ = ffmUpcall(LLVMOrcSymbolPredicate.class, LLVMCore.LazyInit.BINDER_CONFIG);
+
+    @Override
+    default UpcallBinder<LLVMOrcSymbolPredicate> binder() { return $; }
+
+    /** Creates a {@code LLVMOrcSymbolPredicate} instance from the specified function pointer. */
+    static LLVMOrcSymbolPredicate create(long functionPointer) { return $.container(Upcalls.get(functionPointer), functionPointer); }
 
     /** Like {@link #create(long) create}, but returns {@code null} if {@code functionPointer} is {@code NULL}. */
-    public static @Nullable LLVMOrcSymbolPredicate createSafe(long functionPointer) { return functionPointer == NULL ? null : create(functionPointer); }
+    static @Nullable LLVMOrcSymbolPredicate createSafe(long functionPointer) { return functionPointer == NULL ? null : create(functionPointer); }
 
-    /** Creates a {@code LLVMOrcSymbolPredicate} instance that delegates to the specified {@code LLVMOrcSymbolPredicateI} instance. */
-    public static LLVMOrcSymbolPredicate create(LLVMOrcSymbolPredicateI instance) { return create(instance, instance.address()); }
+    /** Creates a {@code LLVMOrcSymbolPredicate} instance that delegates to the specified callback. */
+    static LLVMOrcSymbolPredicate create(LLVMOrcSymbolPredicate instance) { return $.container(instance, instance.address()); }
 
-    private static LLVMOrcSymbolPredicate create(LLVMOrcSymbolPredicateI instance, long functionPointer) {
-        return instance instanceof LLVMOrcSymbolPredicate
-            ? (LLVMOrcSymbolPredicate)instance
-            : new LLVMOrcSymbolPredicate(functionPointer) {
-                @Override public int invoke(long Ctx, long Sym) {
-                    return instance.invoke(Ctx, Sym);
-                }
-            };
-    }
-
-    protected LLVMOrcSymbolPredicate() {
-        super(DESCRIPTOR);
-    }
-
-    LLVMOrcSymbolPredicate(long functionPointer) {
-        super(functionPointer);
-    }
+    /** {@code int (* LLVMOrcSymbolPredicate) (void * Ctx, LLVMOrcSymbolStringPoolEntryRef Sym)} */
+    int invoke(@FFMPointer @NativeType("void *") long Ctx, @FFMPointer @NativeType("LLVMOrcSymbolStringPoolEntryRef") long Sym);
 
 }

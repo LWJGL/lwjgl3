@@ -11,9 +11,11 @@ import java.nio.*;
 
 import org.lwjgl.*;
 import org.lwjgl.system.*;
+import org.lwjgl.system.Struct;
+import org.lwjgl.system.ffm.*;
 
 import static org.lwjgl.system.MemoryUtil.*;
-import static org.lwjgl.system.MemoryStack.*;
+import static org.lwjgl.system.ffm.FFM.*;
 
 /**
  * <pre><code>
@@ -39,7 +41,7 @@ public class XrPosef extends Struct<XrPosef> implements NativeResource {
         XrQuaternionf.createSafe(NULL);
         XrVector3f.createSafe(NULL);
 
-        Layout layout = __struct(
+        var layout = __struct(
             __member(XrQuaternionf.SIZEOF, XrQuaternionf.ALIGNOF),
             __member(XrVector3f.SIZEOF, XrVector3f.ALIGNOF)
         );
@@ -50,6 +52,15 @@ public class XrPosef extends Struct<XrPosef> implements NativeResource {
         ORIENTATION = layout.offsetof(0);
         POSITION = layout.offsetof(1);
     }
+
+    /** Native layout model for by-value calls. */
+    public interface FFM {}
+
+    /** The FFM binder for this struct. */
+    public static final StructBinder<FFM> $ = ffmStruct(FFM.class, XR.LazyInit.BINDER_CONFIG)
+        .m("orientation", XrQuaternionf.$)
+        .m("position", XrVector3f.$)
+        .build();
 
     protected XrPosef(long address, @Nullable ByteBuffer container) {
         super(address, container);
@@ -67,7 +78,8 @@ public class XrPosef extends Struct<XrPosef> implements NativeResource {
      * <p>The created instance holds a strong reference to the container object.</p>
      */
     public XrPosef(ByteBuffer container) {
-        super(memAddress(container), __checkContainer(container, SIZEOF));
+        __checkContainer(container, SIZEOF);
+        super(memAddress(container), container);
     }
 
     @Override
@@ -94,7 +106,6 @@ public class XrPosef extends Struct<XrPosef> implements NativeResource {
     ) {
         orientation(orientation);
         position$(position$);
-
         return this;
     }
 
@@ -124,7 +135,7 @@ public class XrPosef extends Struct<XrPosef> implements NativeResource {
 
     /** Returns a new {@code XrPosef} instance allocated with {@link BufferUtils}. */
     public static XrPosef create() {
-        ByteBuffer container = BufferUtils.createByteBuffer(SIZEOF);
+        var container = BufferUtils.createByteBuffer(SIZEOF);
         return new XrPosef(memAddress(container), container);
     }
 
@@ -162,7 +173,7 @@ public class XrPosef extends Struct<XrPosef> implements NativeResource {
      * @param capacity the buffer capacity
      */
     public static XrPosef.Buffer create(int capacity) {
-        ByteBuffer container = __create(capacity, SIZEOF);
+        var container = __create(capacity, SIZEOF);
         return new Buffer(memAddress(container), container, -1, 0, capacity, capacity);
     }
 
@@ -221,9 +232,9 @@ public class XrPosef extends Struct<XrPosef> implements NativeResource {
 
     // -----------------------------------
 
-    /** Unsafe version of {@link #orientation}. */
+    /** Unsafe version of {@link #orientation() orientation}. */
     public static XrQuaternionf norientation(long struct) { return XrQuaternionf.create(struct + XrPosef.ORIENTATION); }
-    /** Unsafe version of {@link #position$}. */
+    /** Unsafe version of {@link #position$() position$}. */
     public static XrVector3f nposition$(long struct) { return XrVector3f.create(struct + XrPosef.POSITION); }
 
     /** Unsafe version of {@link #orientation(XrQuaternionf) orientation}. */

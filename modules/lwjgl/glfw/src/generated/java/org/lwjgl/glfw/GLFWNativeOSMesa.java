@@ -10,31 +10,23 @@ import org.jspecify.annotations.*;
 import java.nio.*;
 
 import org.lwjgl.*;
-
 import org.lwjgl.system.*;
+import org.lwjgl.system.ffm.*;
 
 import static org.lwjgl.system.APIUtil.*;
 import static org.lwjgl.system.Checks.*;
-import static org.lwjgl.system.JNI.*;
 import static org.lwjgl.system.MemoryUtil.*;
-
-import org.jspecify.annotations.*;
-
-import static org.lwjgl.system.MemoryUtil.*;
+import static org.lwjgl.system.ffm.FFM.*;
 
 public class GLFWNativeOSMesa {
 
-    /** Contains the function pointers loaded from {@code GLFW.getLibrary()}. */
-    public static final class Functions {
+    public static final Binding $ = ffmGenerate(Binding.class, GLFW.LIBRARY_CONFIG);
 
-        private Functions() {}
-
-        /** Function address. */
-        public static final long
-            GetOSMesaColorBuffer = apiGetFunctionAddress(GLFW.getLibrary(), "glfwGetOSMesaColorBuffer"),
-            GetOSMesaDepthBuffer = apiGetFunctionAddress(GLFW.getLibrary(), "glfwGetOSMesaDepthBuffer"),
-            GetOSMesaContext     = apiGetFunctionAddress(GLFW.getLibrary(), "glfwGetOSMesaContext");
-
+    @FFMPrefix("glfw")
+    public interface Binding {
+        @FFMBooleanInt boolean GetOSMesaColorBuffer(@FFMPointer long window, @FFMNullable @FFMPointer long width, @FFMNullable @FFMPointer long height, @FFMNullable @FFMPointer long format, @FFMNullable @FFMPointer long buffer);
+        int GetOSMesaDepthBuffer(@FFMPointer long window, @FFMNullable @FFMPointer long width, @FFMNullable @FFMPointer long height, @FFMNullable @FFMPointer long bytesPerValue, @FFMNullable @FFMPointer long buffer);
+        @FFMPointer long GetOSMesaContext(@FFMPointer long window);
     }
 
     protected GLFWNativeOSMesa() {
@@ -44,85 +36,34 @@ public class GLFWNativeOSMesa {
     // --- [ glfwGetOSMesaColorBuffer ] ---
 
     /** {@code int glfwGetOSMesaColorBuffer(GLFWwindow * window, int * width, int * height, int * format, void ** buffer)} */
-    public static int nglfwGetOSMesaColorBuffer(long window, long width, long height, long format, long buffer) {
-        long __functionAddress = Functions.GetOSMesaColorBuffer;
-        if (CHECKS) {
-            check(window);
-        }
-        return invokePPPPPI(window, width, height, format, buffer, __functionAddress);
-    }
-
-    /** {@code int glfwGetOSMesaColorBuffer(GLFWwindow * window, int * width, int * height, int * format, void ** buffer)} */
-    @NativeType("int")
-    public static boolean glfwGetOSMesaColorBuffer(@NativeType("GLFWwindow *") long window, @NativeType("int *") @Nullable IntBuffer width, @NativeType("int *") @Nullable IntBuffer height, @NativeType("int *") @Nullable IntBuffer format, @NativeType("void **") @Nullable PointerBuffer buffer) {
+    public static @NativeType("int") boolean glfwGetOSMesaColorBuffer(@NativeType("GLFWwindow *") long window, @Nullable @NativeType("int *") IntBuffer width, @Nullable @NativeType("int *") IntBuffer height, @Nullable @NativeType("int *") IntBuffer format, @Nullable @NativeType("void **") PointerBuffer buffer) {
         if (CHECKS) {
             checkSafe(width, 1);
             checkSafe(height, 1);
             checkSafe(format, 1);
             checkSafe(buffer, 1);
         }
-        return nglfwGetOSMesaColorBuffer(window, memAddressSafe(width), memAddressSafe(height), memAddressSafe(format), memAddressSafe(buffer)) != 0;
+        return $.GetOSMesaColorBuffer(window, memAddressSafe(width), memAddressSafe(height), memAddressSafe(format), memAddressSafe(buffer));
     }
 
     // --- [ glfwGetOSMesaDepthBuffer ] ---
 
     /** {@code int glfwGetOSMesaDepthBuffer(GLFWwindow * window, int * width, int * height, int * bytesPerValue, void ** buffer)} */
-    public static int nglfwGetOSMesaDepthBuffer(long window, long width, long height, long bytesPerValue, long buffer) {
-        long __functionAddress = Functions.GetOSMesaDepthBuffer;
-        if (CHECKS) {
-            check(window);
-        }
-        return invokePPPPPI(window, width, height, bytesPerValue, buffer, __functionAddress);
-    }
-
-    /** {@code int glfwGetOSMesaDepthBuffer(GLFWwindow * window, int * width, int * height, int * bytesPerValue, void ** buffer)} */
-    public static int glfwGetOSMesaDepthBuffer(@NativeType("GLFWwindow *") long window, @NativeType("int *") @Nullable IntBuffer width, @NativeType("int *") @Nullable IntBuffer height, @NativeType("int *") @Nullable IntBuffer bytesPerValue, @NativeType("void **") @Nullable PointerBuffer buffer) {
+    public static int glfwGetOSMesaDepthBuffer(@NativeType("GLFWwindow *") long window, @Nullable @NativeType("int *") IntBuffer width, @Nullable @NativeType("int *") IntBuffer height, @Nullable @NativeType("int *") IntBuffer bytesPerValue, @Nullable @NativeType("void **") PointerBuffer buffer) {
         if (CHECKS) {
             checkSafe(width, 1);
             checkSafe(height, 1);
             checkSafe(bytesPerValue, 1);
             checkSafe(buffer, 1);
         }
-        return nglfwGetOSMesaDepthBuffer(window, memAddressSafe(width), memAddressSafe(height), memAddressSafe(bytesPerValue), memAddressSafe(buffer));
+        return $.GetOSMesaDepthBuffer(window, memAddressSafe(width), memAddressSafe(height), memAddressSafe(bytesPerValue), memAddressSafe(buffer));
     }
 
     // --- [ glfwGetOSMesaContext ] ---
 
     /** {@code OSMesaContext glfwGetOSMesaContext(GLFWwindow * window)} */
-    @NativeType("OSMesaContext")
-    public static long glfwGetOSMesaContext(@NativeType("GLFWwindow *") long window) {
-        long __functionAddress = Functions.GetOSMesaContext;
-        if (CHECKS) {
-            check(window);
-        }
-        return invokePP(window, __functionAddress);
-    }
-
-    /** {@code int glfwGetOSMesaColorBuffer(GLFWwindow * window, int * width, int * height, int * format, void ** buffer)} */
-    @NativeType("int")
-    public static boolean glfwGetOSMesaColorBuffer(@NativeType("GLFWwindow *") long window, @NativeType("int *") int @Nullable [] width, @NativeType("int *") int @Nullable [] height, @NativeType("int *") int @Nullable [] format, @NativeType("void **") @Nullable PointerBuffer buffer) {
-        long __functionAddress = Functions.GetOSMesaColorBuffer;
-        if (CHECKS) {
-            check(window);
-            checkSafe(width, 1);
-            checkSafe(height, 1);
-            checkSafe(format, 1);
-            checkSafe(buffer, 1);
-        }
-        return invokePPPPPI(window, width, height, format, memAddressSafe(buffer), __functionAddress) != 0;
-    }
-
-    /** {@code int glfwGetOSMesaDepthBuffer(GLFWwindow * window, int * width, int * height, int * bytesPerValue, void ** buffer)} */
-    public static int glfwGetOSMesaDepthBuffer(@NativeType("GLFWwindow *") long window, @NativeType("int *") int @Nullable [] width, @NativeType("int *") int @Nullable [] height, @NativeType("int *") int @Nullable [] bytesPerValue, @NativeType("void **") @Nullable PointerBuffer buffer) {
-        long __functionAddress = Functions.GetOSMesaDepthBuffer;
-        if (CHECKS) {
-            check(window);
-            checkSafe(width, 1);
-            checkSafe(height, 1);
-            checkSafe(bytesPerValue, 1);
-            checkSafe(buffer, 1);
-        }
-        return invokePPPPPI(window, width, height, bytesPerValue, memAddressSafe(buffer), __functionAddress);
+    public static @NativeType("OSMesaContext") long glfwGetOSMesaContext(@NativeType("GLFWwindow *") long window) {
+        return $.GetOSMesaContext(window);
     }
 
     /**
@@ -133,12 +74,12 @@ public class GLFWNativeOSMesa {
      * @param sharedLibrary a {@code FunctionProvider} instance that will be cast to {@code SharedLibrary}
      */
     public static void setPath(FunctionProvider sharedLibrary) {
-        if (!(sharedLibrary instanceof SharedLibrary)) {
+        if (!(sharedLibrary instanceof SharedLibrary library)) {
             apiLog("GLFW OSMesa path override not set: Function provider is not a shared library.");
             return;
         }
 
-        String path = ((SharedLibrary)sharedLibrary).getPath();
+        var path = library.getPath();
         if (path == null) {
             apiLog("GLFW OSMesa path override not set: Could not resolve the OSMesa shared library path.");
             return;

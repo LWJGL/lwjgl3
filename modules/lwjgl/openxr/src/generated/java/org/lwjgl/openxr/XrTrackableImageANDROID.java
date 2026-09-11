@@ -14,7 +14,6 @@ import org.lwjgl.system.*;
 
 import static org.lwjgl.system.Checks.*;
 import static org.lwjgl.system.MemoryUtil.*;
-import static org.lwjgl.system.MemoryStack.*;
 
 /**
  * <pre><code>
@@ -52,7 +51,7 @@ public class XrTrackableImageANDROID extends Struct<XrTrackableImageANDROID> imp
         XrPosef.createSafe(NULL);
         XrExtent2Df.createSafe(NULL);
 
-        Layout layout = __struct(
+        var layout = __struct(
             __member(4),
             __member(POINTER_SIZE),
             __member(4),
@@ -92,30 +91,25 @@ public class XrTrackableImageANDROID extends Struct<XrTrackableImageANDROID> imp
      * <p>The created instance holds a strong reference to the container object.</p>
      */
     public XrTrackableImageANDROID(ByteBuffer container) {
-        super(memAddress(container), __checkContainer(container, SIZEOF));
+        __checkContainer(container, SIZEOF);
+        super(memAddress(container), container);
     }
 
     @Override
     public int sizeof() { return SIZEOF; }
 
     /** @return the value of the {@code type} field. */
-    @NativeType("XrStructureType")
-    public int type() { return ntype(address()); }
+    public @NativeType("XrStructureType") int type() { return ntype(address()); }
     /** @return the value of the {@code next} field. */
-    @NativeType("void const *")
-    public long next() { return nnext(address()); }
+    public @NativeType("void const *") long next() { return nnext(address()); }
     /** @return the value of the {@code trackingState} field. */
-    @NativeType("XrTrackingStateANDROID")
-    public int trackingState() { return ntrackingState(address()); }
+    public @NativeType("XrTrackingStateANDROID") int trackingState() { return ntrackingState(address()); }
     /** @return the value of the {@code lastUpdatedTime} field. */
-    @NativeType("XrTime")
-    public long lastUpdatedTime() { return nlastUpdatedTime(address()); }
+    public @NativeType("XrTime") long lastUpdatedTime() { return nlastUpdatedTime(address()); }
     /** @return the value of the {@code database} field. */
-    @NativeType("XrTrackableImageDatabaseANDROID")
-    public long database() { return ndatabase(address()); }
+    public @NativeType("XrTrackableImageDatabaseANDROID") long database() { return ndatabase(address()); }
     /** @return the value of the {@code databaseEntryIndex} field. */
-    @NativeType("uint32_t")
-    public int databaseEntryIndex() { return ndatabaseEntryIndex(address()); }
+    public @NativeType("uint32_t") int databaseEntryIndex() { return ndatabaseEntryIndex(address()); }
     /** @return a {@link XrPosef} view of the {@code centerPose} field. */
     public XrPosef centerPose() { return ncenterPose(address()); }
     /** @return a {@link XrExtent2Df} view of the {@code extents} field. */
@@ -163,7 +157,6 @@ public class XrTrackableImageANDROID extends Struct<XrTrackableImageANDROID> imp
         databaseEntryIndex(databaseEntryIndex);
         centerPose(centerPose);
         extents(extents);
-
         return this;
     }
 
@@ -193,7 +186,7 @@ public class XrTrackableImageANDROID extends Struct<XrTrackableImageANDROID> imp
 
     /** Returns a new {@code XrTrackableImageANDROID} instance allocated with {@link BufferUtils}. */
     public static XrTrackableImageANDROID create() {
-        ByteBuffer container = BufferUtils.createByteBuffer(SIZEOF);
+        var container = BufferUtils.createByteBuffer(SIZEOF);
         return new XrTrackableImageANDROID(memAddress(container), container);
     }
 
@@ -231,7 +224,7 @@ public class XrTrackableImageANDROID extends Struct<XrTrackableImageANDROID> imp
      * @param capacity the buffer capacity
      */
     public static XrTrackableImageANDROID.Buffer create(int capacity) {
-        ByteBuffer container = __create(capacity, SIZEOF);
+        var container = __create(capacity, SIZEOF);
         return new Buffer(memAddress(container), container, -1, 0, capacity, capacity);
     }
 
@@ -290,21 +283,21 @@ public class XrTrackableImageANDROID extends Struct<XrTrackableImageANDROID> imp
 
     // -----------------------------------
 
-    /** Unsafe version of {@link #type}. */
+    /** Unsafe version of {@link #type() type}. */
     public static int ntype(long struct) { return memGetInt(struct + XrTrackableImageANDROID.TYPE); }
-    /** Unsafe version of {@link #next}. */
+    /** Unsafe version of {@link #next() next}. */
     public static long nnext(long struct) { return memGetAddress(struct + XrTrackableImageANDROID.NEXT); }
-    /** Unsafe version of {@link #trackingState}. */
+    /** Unsafe version of {@link #trackingState() trackingState}. */
     public static int ntrackingState(long struct) { return memGetInt(struct + XrTrackableImageANDROID.TRACKINGSTATE); }
-    /** Unsafe version of {@link #lastUpdatedTime}. */
+    /** Unsafe version of {@link #lastUpdatedTime() lastUpdatedTime}. */
     public static long nlastUpdatedTime(long struct) { return memGetLong(struct + XrTrackableImageANDROID.LASTUPDATEDTIME); }
-    /** Unsafe version of {@link #database}. */
+    /** Unsafe version of {@link #database() database}. */
     public static long ndatabase(long struct) { return memGetAddress(struct + XrTrackableImageANDROID.DATABASE); }
-    /** Unsafe version of {@link #databaseEntryIndex}. */
+    /** Unsafe version of {@link #databaseEntryIndex() databaseEntryIndex}. */
     public static int ndatabaseEntryIndex(long struct) { return memGetInt(struct + XrTrackableImageANDROID.DATABASEENTRYINDEX); }
-    /** Unsafe version of {@link #centerPose}. */
+    /** Unsafe version of {@link #centerPose() centerPose}. */
     public static XrPosef ncenterPose(long struct) { return XrPosef.create(struct + XrTrackableImageANDROID.CENTERPOSE); }
-    /** Unsafe version of {@link #extents}. */
+    /** Unsafe version of {@link #extents() extents}. */
     public static XrExtent2Df nextents(long struct) { return XrExtent2Df.create(struct + XrTrackableImageANDROID.EXTENTS); }
 
     /** Unsafe version of {@link #type(int) type}. */
@@ -377,23 +370,17 @@ public class XrTrackableImageANDROID extends Struct<XrTrackableImageANDROID> imp
         }
 
         /** @return the value of the {@code type} field. */
-        @NativeType("XrStructureType")
-        public int type() { return XrTrackableImageANDROID.ntype(address()); }
+        public @NativeType("XrStructureType") int type() { return XrTrackableImageANDROID.ntype(address()); }
         /** @return the value of the {@code next} field. */
-        @NativeType("void const *")
-        public long next() { return XrTrackableImageANDROID.nnext(address()); }
+        public @NativeType("void const *") long next() { return XrTrackableImageANDROID.nnext(address()); }
         /** @return the value of the {@code trackingState} field. */
-        @NativeType("XrTrackingStateANDROID")
-        public int trackingState() { return XrTrackableImageANDROID.ntrackingState(address()); }
+        public @NativeType("XrTrackingStateANDROID") int trackingState() { return XrTrackableImageANDROID.ntrackingState(address()); }
         /** @return the value of the {@code lastUpdatedTime} field. */
-        @NativeType("XrTime")
-        public long lastUpdatedTime() { return XrTrackableImageANDROID.nlastUpdatedTime(address()); }
+        public @NativeType("XrTime") long lastUpdatedTime() { return XrTrackableImageANDROID.nlastUpdatedTime(address()); }
         /** @return the value of the {@code database} field. */
-        @NativeType("XrTrackableImageDatabaseANDROID")
-        public long database() { return XrTrackableImageANDROID.ndatabase(address()); }
+        public @NativeType("XrTrackableImageDatabaseANDROID") long database() { return XrTrackableImageANDROID.ndatabase(address()); }
         /** @return the value of the {@code databaseEntryIndex} field. */
-        @NativeType("uint32_t")
-        public int databaseEntryIndex() { return XrTrackableImageANDROID.ndatabaseEntryIndex(address()); }
+        public @NativeType("uint32_t") int databaseEntryIndex() { return XrTrackableImageANDROID.ndatabaseEntryIndex(address()); }
         /** @return a {@link XrPosef} view of the {@code centerPose} field. */
         public XrPosef centerPose() { return XrTrackableImageANDROID.ncenterPose(address()); }
         /** @return a {@link XrExtent2Df} view of the {@code extents} field. */

@@ -13,7 +13,6 @@ import org.lwjgl.*;
 import org.lwjgl.system.*;
 
 import static org.lwjgl.system.MemoryUtil.*;
-import static org.lwjgl.system.MemoryStack.*;
 
 /**
  * <pre>{@code
@@ -37,7 +36,7 @@ public class SpvcHLSLResourceBindingMapping extends Struct<SpvcHLSLResourceBindi
         REGISTER_BINDING;
 
     static {
-        Layout layout = __struct(
+        var layout = __struct(
             __member(4),
             __member(4)
         );
@@ -65,18 +64,17 @@ public class SpvcHLSLResourceBindingMapping extends Struct<SpvcHLSLResourceBindi
      * <p>The created instance holds a strong reference to the container object.</p>
      */
     public SpvcHLSLResourceBindingMapping(ByteBuffer container) {
-        super(memAddress(container), __checkContainer(container, SIZEOF));
+        __checkContainer(container, SIZEOF);
+        super(memAddress(container), container);
     }
 
     @Override
     public int sizeof() { return SIZEOF; }
 
     /** @return the value of the {@code register_space} field. */
-    @NativeType("unsigned")
-    public int register_space() { return nregister_space(address()); }
+    public @NativeType("unsigned") int register_space() { return nregister_space(address()); }
     /** @return the value of the {@code register_binding} field. */
-    @NativeType("unsigned")
-    public int register_binding() { return nregister_binding(address()); }
+    public @NativeType("unsigned") int register_binding() { return nregister_binding(address()); }
 
     /** Sets the specified value to the {@code register_space} field. */
     public SpvcHLSLResourceBindingMapping register_space(@NativeType("unsigned") int value) { nregister_space(address(), value); return this; }
@@ -90,7 +88,6 @@ public class SpvcHLSLResourceBindingMapping extends Struct<SpvcHLSLResourceBindi
     ) {
         register_space(register_space);
         register_binding(register_binding);
-
         return this;
     }
 
@@ -120,7 +117,7 @@ public class SpvcHLSLResourceBindingMapping extends Struct<SpvcHLSLResourceBindi
 
     /** Returns a new {@code SpvcHLSLResourceBindingMapping} instance allocated with {@link BufferUtils}. */
     public static SpvcHLSLResourceBindingMapping create() {
-        ByteBuffer container = BufferUtils.createByteBuffer(SIZEOF);
+        var container = BufferUtils.createByteBuffer(SIZEOF);
         return new SpvcHLSLResourceBindingMapping(memAddress(container), container);
     }
 
@@ -158,7 +155,7 @@ public class SpvcHLSLResourceBindingMapping extends Struct<SpvcHLSLResourceBindi
      * @param capacity the buffer capacity
      */
     public static SpvcHLSLResourceBindingMapping.Buffer create(int capacity) {
-        ByteBuffer container = __create(capacity, SIZEOF);
+        var container = __create(capacity, SIZEOF);
         return new Buffer(memAddress(container), container, -1, 0, capacity, capacity);
     }
 
@@ -217,9 +214,9 @@ public class SpvcHLSLResourceBindingMapping extends Struct<SpvcHLSLResourceBindi
 
     // -----------------------------------
 
-    /** Unsafe version of {@link #register_space}. */
+    /** Unsafe version of {@link #register_space() register_space}. */
     public static int nregister_space(long struct) { return memGetInt(struct + SpvcHLSLResourceBindingMapping.REGISTER_SPACE); }
-    /** Unsafe version of {@link #register_binding}. */
+    /** Unsafe version of {@link #register_binding() register_binding}. */
     public static int nregister_binding(long struct) { return memGetInt(struct + SpvcHLSLResourceBindingMapping.REGISTER_BINDING); }
 
     /** Unsafe version of {@link #register_space(int) register_space}. */
@@ -271,11 +268,9 @@ public class SpvcHLSLResourceBindingMapping extends Struct<SpvcHLSLResourceBindi
         }
 
         /** @return the value of the {@code register_space} field. */
-        @NativeType("unsigned")
-        public int register_space() { return SpvcHLSLResourceBindingMapping.nregister_space(address()); }
+        public @NativeType("unsigned") int register_space() { return SpvcHLSLResourceBindingMapping.nregister_space(address()); }
         /** @return the value of the {@code register_binding} field. */
-        @NativeType("unsigned")
-        public int register_binding() { return SpvcHLSLResourceBindingMapping.nregister_binding(address()); }
+        public @NativeType("unsigned") int register_binding() { return SpvcHLSLResourceBindingMapping.nregister_binding(address()); }
 
         /** Sets the specified value to the {@code register_space} field. */
         public SpvcHLSLResourceBindingMapping.Buffer register_space(@NativeType("unsigned") int value) { SpvcHLSLResourceBindingMapping.nregister_space(address(), value); return this; }

@@ -5,12 +5,23 @@
  */
 package org.lwjgl.egl;
 
-import org.lwjgl.system.*;
+import java.lang.foreign.*;
 
-import static org.lwjgl.system.Checks.*;
-import static org.lwjgl.system.JNI.*;
+import org.lwjgl.system.*;
+import org.lwjgl.system.ffm.*;
+
+import static org.lwjgl.system.ffm.FFM.*;
 
 public class NVSystemTime {
+
+    public static final Binding $ = ffmGenerate(Binding.class, EGL.LIBRARY_CONFIG);
+
+    @FFMFunctionAddress
+    @FFMPrefix("egl")
+    public interface Binding {
+        long GetSystemTimeFrequencyNV(MemorySegment __functionAddress);
+        long GetSystemTimeNV(MemorySegment __functionAddress);
+    }
 
     protected NVSystemTime() {
         throw new UnsupportedOperationException();
@@ -19,25 +30,17 @@ public class NVSystemTime {
     // --- [ eglGetSystemTimeFrequencyNV ] ---
 
     /** {@code EGLuint64NV eglGetSystemTimeFrequencyNV(void)} */
-    @NativeType("EGLuint64NV")
-    public static long eglGetSystemTimeFrequencyNV() {
-        long __functionAddress = EGL.getCapabilities().eglGetSystemTimeFrequencyNV;
-        if (CHECKS) {
-            check(__functionAddress);
-        }
-        return callJ(__functionAddress);
+    public static @NativeType("EGLuint64NV") long eglGetSystemTimeFrequencyNV() {
+        var __functionAddress = EGL.getCapabilities().eglGetSystemTimeFrequencyNV;
+        return $.GetSystemTimeFrequencyNV(__functionAddress);
     }
 
     // --- [ eglGetSystemTimeNV ] ---
 
     /** {@code EGLuint64NV eglGetSystemTimeNV(void)} */
-    @NativeType("EGLuint64NV")
-    public static long eglGetSystemTimeNV() {
-        long __functionAddress = EGL.getCapabilities().eglGetSystemTimeNV;
-        if (CHECKS) {
-            check(__functionAddress);
-        }
-        return callJ(__functionAddress);
+    public static @NativeType("EGLuint64NV") long eglGetSystemTimeNV() {
+        var __functionAddress = EGL.getCapabilities().eglGetSystemTimeNV;
+        return $.GetSystemTimeNV(__functionAddress);
     }
 
 }

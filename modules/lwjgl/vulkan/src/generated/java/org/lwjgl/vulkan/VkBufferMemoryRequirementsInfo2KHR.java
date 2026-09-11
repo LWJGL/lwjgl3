@@ -13,7 +13,6 @@ import org.lwjgl.*;
 import org.lwjgl.system.*;
 
 import static org.lwjgl.system.MemoryUtil.*;
-import static org.lwjgl.system.MemoryStack.*;
 
 /**
  * <pre>{@code
@@ -67,7 +66,6 @@ public class VkBufferMemoryRequirementsInfo2KHR extends VkBufferMemoryRequiremen
         sType(sType);
         pNext(pNext);
         buffer(buffer);
-
         return this;
     }
 
@@ -97,7 +95,7 @@ public class VkBufferMemoryRequirementsInfo2KHR extends VkBufferMemoryRequiremen
 
     /** Returns a new {@code VkBufferMemoryRequirementsInfo2KHR} instance allocated with {@link BufferUtils}. */
     public static VkBufferMemoryRequirementsInfo2KHR create() {
-        ByteBuffer container = BufferUtils.createByteBuffer(SIZEOF);
+        var container = BufferUtils.createByteBuffer(SIZEOF);
         return new VkBufferMemoryRequirementsInfo2KHR(memAddress(container), container);
     }
 
@@ -135,7 +133,7 @@ public class VkBufferMemoryRequirementsInfo2KHR extends VkBufferMemoryRequiremen
      * @param capacity the buffer capacity
      */
     public static VkBufferMemoryRequirementsInfo2KHR.Buffer create(int capacity) {
-        ByteBuffer container = __create(capacity, SIZEOF);
+        var container = __create(capacity, SIZEOF);
         return new Buffer(memAddress(container), container, -1, 0, capacity, capacity);
     }
 

@@ -13,7 +13,6 @@ import org.lwjgl.*;
 import org.lwjgl.system.*;
 
 import static org.lwjgl.system.MemoryUtil.*;
-import static org.lwjgl.system.MemoryStack.*;
 
 /**
  * <pre><code>
@@ -43,7 +42,7 @@ public class VkClusterAccelerationStructureInstantiateClusterInfoNV extends Stru
     static {
         VkStridedDeviceAddressNV.createSafe(NULL);
 
-        Layout layout = __struct(
+        var layout = __struct(
             __member(4),
             __member(4),
             __member(8),
@@ -75,24 +74,21 @@ public class VkClusterAccelerationStructureInstantiateClusterInfoNV extends Stru
      * <p>The created instance holds a strong reference to the container object.</p>
      */
     public VkClusterAccelerationStructureInstantiateClusterInfoNV(ByteBuffer container) {
-        super(memAddress(container), __checkContainer(container, SIZEOF));
+        __checkContainer(container, SIZEOF);
+        super(memAddress(container), container);
     }
 
     @Override
     public int sizeof() { return SIZEOF; }
 
     /** @return the value of the {@code clusterIdOffset} field. */
-    @NativeType("uint32_t")
-    public int clusterIdOffset() { return nclusterIdOffset(address()); }
+    public @NativeType("uint32_t") int clusterIdOffset() { return nclusterIdOffset(address()); }
     /** @return the value of the {@code geometryIndexOffset} field. */
-    @NativeType("uint32_t")
-    public int geometryIndexOffset() { return ngeometryIndexOffset(address()); }
+    public @NativeType("uint32_t") int geometryIndexOffset() { return ngeometryIndexOffset(address()); }
     /** @return the value of the {@code reserved} field. */
-    @NativeType("uint32_t")
-    public int reserved() { return nreserved(address()); }
+    public @NativeType("uint32_t") int reserved() { return nreserved(address()); }
     /** @return the value of the {@code clusterTemplateAddress} field. */
-    @NativeType("VkDeviceAddress")
-    public long clusterTemplateAddress() { return nclusterTemplateAddress(address()); }
+    public @NativeType("VkDeviceAddress") long clusterTemplateAddress() { return nclusterTemplateAddress(address()); }
     /** @return a {@link VkStridedDeviceAddressNV} view of the {@code vertexBuffer} field. */
     public VkStridedDeviceAddressNV vertexBuffer() { return nvertexBuffer(address()); }
 
@@ -122,7 +118,6 @@ public class VkClusterAccelerationStructureInstantiateClusterInfoNV extends Stru
         reserved(reserved);
         clusterTemplateAddress(clusterTemplateAddress);
         vertexBuffer(vertexBuffer);
-
         return this;
     }
 
@@ -152,7 +147,7 @@ public class VkClusterAccelerationStructureInstantiateClusterInfoNV extends Stru
 
     /** Returns a new {@code VkClusterAccelerationStructureInstantiateClusterInfoNV} instance allocated with {@link BufferUtils}. */
     public static VkClusterAccelerationStructureInstantiateClusterInfoNV create() {
-        ByteBuffer container = BufferUtils.createByteBuffer(SIZEOF);
+        var container = BufferUtils.createByteBuffer(SIZEOF);
         return new VkClusterAccelerationStructureInstantiateClusterInfoNV(memAddress(container), container);
     }
 
@@ -190,7 +185,7 @@ public class VkClusterAccelerationStructureInstantiateClusterInfoNV extends Stru
      * @param capacity the buffer capacity
      */
     public static VkClusterAccelerationStructureInstantiateClusterInfoNV.Buffer create(int capacity) {
-        ByteBuffer container = __create(capacity, SIZEOF);
+        var container = __create(capacity, SIZEOF);
         return new Buffer(memAddress(container), container, -1, 0, capacity, capacity);
     }
 
@@ -249,16 +244,16 @@ public class VkClusterAccelerationStructureInstantiateClusterInfoNV extends Stru
 
     // -----------------------------------
 
-    /** Unsafe version of {@link #clusterIdOffset}. */
+    /** Unsafe version of {@link #clusterIdOffset() clusterIdOffset}. */
     public static int nclusterIdOffset(long struct) { return memGetInt(struct + VkClusterAccelerationStructureInstantiateClusterInfoNV.CLUSTERIDOFFSET); }
     static int nbitfield0(long struct) { return memGetInt(struct + VkClusterAccelerationStructureInstantiateClusterInfoNV.BITFIELD0); }
-    /** Unsafe version of {@link #geometryIndexOffset}. */
+    /** Unsafe version of {@link #geometryIndexOffset() geometryIndexOffset}. */
     public static int ngeometryIndexOffset(long struct) { return nbitfield0(struct) & 0x00_FF_FF_FF; }
-    /** Unsafe version of {@link #reserved}. */
+    /** Unsafe version of {@link #reserved() reserved}. */
     public static int nreserved(long struct) { return nbitfield0(struct) >>> 24; }
-    /** Unsafe version of {@link #clusterTemplateAddress}. */
+    /** Unsafe version of {@link #clusterTemplateAddress() clusterTemplateAddress}. */
     public static long nclusterTemplateAddress(long struct) { return memGetLong(struct + VkClusterAccelerationStructureInstantiateClusterInfoNV.CLUSTERTEMPLATEADDRESS); }
-    /** Unsafe version of {@link #vertexBuffer}. */
+    /** Unsafe version of {@link #vertexBuffer() vertexBuffer}. */
     public static VkStridedDeviceAddressNV nvertexBuffer(long struct) { return VkStridedDeviceAddressNV.create(struct + VkClusterAccelerationStructureInstantiateClusterInfoNV.VERTEXBUFFER); }
 
     /** Unsafe version of {@link #clusterIdOffset(int) clusterIdOffset}. */
@@ -317,17 +312,13 @@ public class VkClusterAccelerationStructureInstantiateClusterInfoNV extends Stru
         }
 
         /** @return the value of the {@code clusterIdOffset} field. */
-        @NativeType("uint32_t")
-        public int clusterIdOffset() { return VkClusterAccelerationStructureInstantiateClusterInfoNV.nclusterIdOffset(address()); }
+        public @NativeType("uint32_t") int clusterIdOffset() { return VkClusterAccelerationStructureInstantiateClusterInfoNV.nclusterIdOffset(address()); }
         /** @return the value of the {@code geometryIndexOffset} field. */
-        @NativeType("uint32_t")
-        public int geometryIndexOffset() { return VkClusterAccelerationStructureInstantiateClusterInfoNV.ngeometryIndexOffset(address()); }
+        public @NativeType("uint32_t") int geometryIndexOffset() { return VkClusterAccelerationStructureInstantiateClusterInfoNV.ngeometryIndexOffset(address()); }
         /** @return the value of the {@code reserved} field. */
-        @NativeType("uint32_t")
-        public int reserved() { return VkClusterAccelerationStructureInstantiateClusterInfoNV.nreserved(address()); }
+        public @NativeType("uint32_t") int reserved() { return VkClusterAccelerationStructureInstantiateClusterInfoNV.nreserved(address()); }
         /** @return the value of the {@code clusterTemplateAddress} field. */
-        @NativeType("VkDeviceAddress")
-        public long clusterTemplateAddress() { return VkClusterAccelerationStructureInstantiateClusterInfoNV.nclusterTemplateAddress(address()); }
+        public @NativeType("VkDeviceAddress") long clusterTemplateAddress() { return VkClusterAccelerationStructureInstantiateClusterInfoNV.nclusterTemplateAddress(address()); }
         /** @return a {@link VkStridedDeviceAddressNV} view of the {@code vertexBuffer} field. */
         public VkStridedDeviceAddressNV vertexBuffer() { return VkClusterAccelerationStructureInstantiateClusterInfoNV.nvertexBuffer(address()); }
 

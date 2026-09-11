@@ -14,7 +14,6 @@ import org.lwjgl.system.*;
 
 import static org.lwjgl.system.Checks.*;
 import static org.lwjgl.system.MemoryUtil.*;
-import static org.lwjgl.system.MemoryStack.*;
 
 /**
  * <pre>{@code
@@ -41,7 +40,7 @@ public class VkDescriptorSetVariableDescriptorCountAllocateInfo extends Struct<V
         PDESCRIPTORCOUNTS;
 
     static {
-        Layout layout = __struct(
+        var layout = __struct(
             __member(4),
             __member(POINTER_SIZE),
             __member(4),
@@ -73,24 +72,21 @@ public class VkDescriptorSetVariableDescriptorCountAllocateInfo extends Struct<V
      * <p>The created instance holds a strong reference to the container object.</p>
      */
     public VkDescriptorSetVariableDescriptorCountAllocateInfo(ByteBuffer container) {
-        super(memAddress(container), __checkContainer(container, SIZEOF));
+        __checkContainer(container, SIZEOF);
+        super(memAddress(container), container);
     }
 
     @Override
     public int sizeof() { return SIZEOF; }
 
     /** @return the value of the {@code sType} field. */
-    @NativeType("VkStructureType")
-    public int sType() { return nsType(address()); }
+    public @NativeType("VkStructureType") int sType() { return nsType(address()); }
     /** @return the value of the {@code pNext} field. */
-    @NativeType("void const *")
-    public long pNext() { return npNext(address()); }
+    public @NativeType("void const *") long pNext() { return npNext(address()); }
     /** @return the value of the {@code descriptorSetCount} field. */
-    @NativeType("uint32_t")
-    public int descriptorSetCount() { return ndescriptorSetCount(address()); }
+    public @NativeType("uint32_t") int descriptorSetCount() { return ndescriptorSetCount(address()); }
     /** @return a {@link IntBuffer} view of the data pointed to by the {@code pDescriptorCounts} field. */
-    @NativeType("uint32_t const *")
-    public @Nullable IntBuffer pDescriptorCounts() { return npDescriptorCounts(address()); }
+    public @Nullable @NativeType("uint32_t const *") IntBuffer pDescriptorCounts() { return npDescriptorCounts(address()); }
 
     /** Sets the specified value to the {@code sType} field. */
     public VkDescriptorSetVariableDescriptorCountAllocateInfo sType(@NativeType("VkStructureType") int value) { nsType(address(), value); return this; }
@@ -110,7 +106,6 @@ public class VkDescriptorSetVariableDescriptorCountAllocateInfo extends Struct<V
         sType(sType);
         pNext(pNext);
         pDescriptorCounts(pDescriptorCounts);
-
         return this;
     }
 
@@ -140,7 +135,7 @@ public class VkDescriptorSetVariableDescriptorCountAllocateInfo extends Struct<V
 
     /** Returns a new {@code VkDescriptorSetVariableDescriptorCountAllocateInfo} instance allocated with {@link BufferUtils}. */
     public static VkDescriptorSetVariableDescriptorCountAllocateInfo create() {
-        ByteBuffer container = BufferUtils.createByteBuffer(SIZEOF);
+        var container = BufferUtils.createByteBuffer(SIZEOF);
         return new VkDescriptorSetVariableDescriptorCountAllocateInfo(memAddress(container), container);
     }
 
@@ -178,7 +173,7 @@ public class VkDescriptorSetVariableDescriptorCountAllocateInfo extends Struct<V
      * @param capacity the buffer capacity
      */
     public static VkDescriptorSetVariableDescriptorCountAllocateInfo.Buffer create(int capacity) {
-        ByteBuffer container = __create(capacity, SIZEOF);
+        var container = __create(capacity, SIZEOF);
         return new Buffer(memAddress(container), container, -1, 0, capacity, capacity);
     }
 
@@ -237,11 +232,11 @@ public class VkDescriptorSetVariableDescriptorCountAllocateInfo extends Struct<V
 
     // -----------------------------------
 
-    /** Unsafe version of {@link #sType}. */
+    /** Unsafe version of {@link #sType() sType}. */
     public static int nsType(long struct) { return memGetInt(struct + VkDescriptorSetVariableDescriptorCountAllocateInfo.STYPE); }
-    /** Unsafe version of {@link #pNext}. */
+    /** Unsafe version of {@link #pNext() pNext}. */
     public static long npNext(long struct) { return memGetAddress(struct + VkDescriptorSetVariableDescriptorCountAllocateInfo.PNEXT); }
-    /** Unsafe version of {@link #descriptorSetCount}. */
+    /** Unsafe version of {@link #descriptorSetCount() descriptorSetCount}. */
     public static int ndescriptorSetCount(long struct) { return memGetInt(struct + VkDescriptorSetVariableDescriptorCountAllocateInfo.DESCRIPTORSETCOUNT); }
     /** Unsafe version of {@link #pDescriptorCounts() pDescriptorCounts}. */
     public static @Nullable IntBuffer npDescriptorCounts(long struct) { return memIntBufferSafe(memGetAddress(struct + VkDescriptorSetVariableDescriptorCountAllocateInfo.PDESCRIPTORCOUNTS), ndescriptorSetCount(struct)); }
@@ -253,7 +248,10 @@ public class VkDescriptorSetVariableDescriptorCountAllocateInfo extends Struct<V
     /** Sets the specified value to the {@code descriptorSetCount} field of the specified {@code struct}. */
     public static void ndescriptorSetCount(long struct, int value) { memPutInt(struct + VkDescriptorSetVariableDescriptorCountAllocateInfo.DESCRIPTORSETCOUNT, value); }
     /** Unsafe version of {@link #pDescriptorCounts(IntBuffer) pDescriptorCounts}. */
-    public static void npDescriptorCounts(long struct, @Nullable IntBuffer value) { memPutAddress(struct + VkDescriptorSetVariableDescriptorCountAllocateInfo.PDESCRIPTORCOUNTS, memAddressSafe(value)); ndescriptorSetCount(struct, value == null ? 0 : value.remaining()); }
+    public static void npDescriptorCounts(long struct, @Nullable IntBuffer value) {
+        memPutAddress(struct + VkDescriptorSetVariableDescriptorCountAllocateInfo.PDESCRIPTORCOUNTS, memAddressSafe(value));
+        ndescriptorSetCount(struct, value == null ? 0 : value.remaining());
+    }
 
     /**
      * Validates pointer members that should not be {@code NULL}.
@@ -310,17 +308,13 @@ public class VkDescriptorSetVariableDescriptorCountAllocateInfo extends Struct<V
         }
 
         /** @return the value of the {@code sType} field. */
-        @NativeType("VkStructureType")
-        public int sType() { return VkDescriptorSetVariableDescriptorCountAllocateInfo.nsType(address()); }
+        public @NativeType("VkStructureType") int sType() { return VkDescriptorSetVariableDescriptorCountAllocateInfo.nsType(address()); }
         /** @return the value of the {@code pNext} field. */
-        @NativeType("void const *")
-        public long pNext() { return VkDescriptorSetVariableDescriptorCountAllocateInfo.npNext(address()); }
+        public @NativeType("void const *") long pNext() { return VkDescriptorSetVariableDescriptorCountAllocateInfo.npNext(address()); }
         /** @return the value of the {@code descriptorSetCount} field. */
-        @NativeType("uint32_t")
-        public int descriptorSetCount() { return VkDescriptorSetVariableDescriptorCountAllocateInfo.ndescriptorSetCount(address()); }
+        public @NativeType("uint32_t") int descriptorSetCount() { return VkDescriptorSetVariableDescriptorCountAllocateInfo.ndescriptorSetCount(address()); }
         /** @return a {@link IntBuffer} view of the data pointed to by the {@code pDescriptorCounts} field. */
-        @NativeType("uint32_t const *")
-        public @Nullable IntBuffer pDescriptorCounts() { return VkDescriptorSetVariableDescriptorCountAllocateInfo.npDescriptorCounts(address()); }
+        public @Nullable @NativeType("uint32_t const *") IntBuffer pDescriptorCounts() { return VkDescriptorSetVariableDescriptorCountAllocateInfo.npDescriptorCounts(address()); }
 
         /** Sets the specified value to the {@code sType} field. */
         public VkDescriptorSetVariableDescriptorCountAllocateInfo.Buffer sType(@NativeType("VkStructureType") int value) { VkDescriptorSetVariableDescriptorCountAllocateInfo.nsType(address(), value); return this; }

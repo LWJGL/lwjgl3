@@ -13,7 +13,6 @@ import org.lwjgl.*;
 import org.lwjgl.system.*;
 
 import static org.lwjgl.system.MemoryUtil.*;
-import static org.lwjgl.system.MemoryStack.*;
 
 /**
  * <pre><code>
@@ -44,7 +43,7 @@ public class XrFrameEndInfo extends Struct<XrFrameEndInfo> implements NativeReso
         LAYERS;
 
     static {
-        Layout layout = __struct(
+        var layout = __struct(
             __member(4),
             __member(POINTER_SIZE),
             __member(8),
@@ -80,30 +79,25 @@ public class XrFrameEndInfo extends Struct<XrFrameEndInfo> implements NativeReso
      * <p>The created instance holds a strong reference to the container object.</p>
      */
     public XrFrameEndInfo(ByteBuffer container) {
-        super(memAddress(container), __checkContainer(container, SIZEOF));
+        __checkContainer(container, SIZEOF);
+        super(memAddress(container), container);
     }
 
     @Override
     public int sizeof() { return SIZEOF; }
 
     /** @return the value of the {@code type} field. */
-    @NativeType("XrStructureType")
-    public int type() { return ntype(address()); }
+    public @NativeType("XrStructureType") int type() { return ntype(address()); }
     /** @return the value of the {@code next} field. */
-    @NativeType("void const *")
-    public long next() { return nnext(address()); }
+    public @NativeType("void const *") long next() { return nnext(address()); }
     /** @return the value of the {@code displayTime} field. */
-    @NativeType("XrTime")
-    public long displayTime() { return ndisplayTime(address()); }
+    public @NativeType("XrTime") long displayTime() { return ndisplayTime(address()); }
     /** @return the value of the {@code environmentBlendMode} field. */
-    @NativeType("XrEnvironmentBlendMode")
-    public int environmentBlendMode() { return nenvironmentBlendMode(address()); }
+    public @NativeType("XrEnvironmentBlendMode") int environmentBlendMode() { return nenvironmentBlendMode(address()); }
     /** @return the value of the {@code layerCount} field. */
-    @NativeType("uint32_t")
-    public int layerCount() { return nlayerCount(address()); }
+    public @NativeType("uint32_t") int layerCount() { return nlayerCount(address()); }
     /** @return a {@link PointerBuffer} view of the data pointed to by the {@code layers} field. */
-    @NativeType("XrCompositionLayerBaseHeader const * const *")
-    public @Nullable PointerBuffer layers() { return nlayers(address()); }
+    public @Nullable @NativeType("XrCompositionLayerBaseHeader const * const *") PointerBuffer layers() { return nlayers(address()); }
 
     /** Sets the specified value to the {@code type} field. */
     public XrFrameEndInfo type(@NativeType("XrStructureType") int value) { ntype(address(), value); return this; }
@@ -145,7 +139,6 @@ public class XrFrameEndInfo extends Struct<XrFrameEndInfo> implements NativeReso
         environmentBlendMode(environmentBlendMode);
         layerCount(layerCount);
         layers(layers);
-
         return this;
     }
 
@@ -175,7 +168,7 @@ public class XrFrameEndInfo extends Struct<XrFrameEndInfo> implements NativeReso
 
     /** Returns a new {@code XrFrameEndInfo} instance allocated with {@link BufferUtils}. */
     public static XrFrameEndInfo create() {
-        ByteBuffer container = BufferUtils.createByteBuffer(SIZEOF);
+        var container = BufferUtils.createByteBuffer(SIZEOF);
         return new XrFrameEndInfo(memAddress(container), container);
     }
 
@@ -213,7 +206,7 @@ public class XrFrameEndInfo extends Struct<XrFrameEndInfo> implements NativeReso
      * @param capacity the buffer capacity
      */
     public static XrFrameEndInfo.Buffer create(int capacity) {
-        ByteBuffer container = __create(capacity, SIZEOF);
+        var container = __create(capacity, SIZEOF);
         return new Buffer(memAddress(container), container, -1, 0, capacity, capacity);
     }
 
@@ -272,15 +265,15 @@ public class XrFrameEndInfo extends Struct<XrFrameEndInfo> implements NativeReso
 
     // -----------------------------------
 
-    /** Unsafe version of {@link #type}. */
+    /** Unsafe version of {@link #type() type}. */
     public static int ntype(long struct) { return memGetInt(struct + XrFrameEndInfo.TYPE); }
-    /** Unsafe version of {@link #next}. */
+    /** Unsafe version of {@link #next() next}. */
     public static long nnext(long struct) { return memGetAddress(struct + XrFrameEndInfo.NEXT); }
-    /** Unsafe version of {@link #displayTime}. */
+    /** Unsafe version of {@link #displayTime() displayTime}. */
     public static long ndisplayTime(long struct) { return memGetLong(struct + XrFrameEndInfo.DISPLAYTIME); }
-    /** Unsafe version of {@link #environmentBlendMode}. */
+    /** Unsafe version of {@link #environmentBlendMode() environmentBlendMode}. */
     public static int nenvironmentBlendMode(long struct) { return memGetInt(struct + XrFrameEndInfo.ENVIRONMENTBLENDMODE); }
-    /** Unsafe version of {@link #layerCount}. */
+    /** Unsafe version of {@link #layerCount() layerCount}. */
     public static int nlayerCount(long struct) { return memGetInt(struct + XrFrameEndInfo.LAYERCOUNT); }
     /** Unsafe version of {@link #layers() layers}. */
     public static @Nullable PointerBuffer nlayers(long struct) { return memPointerBufferSafe(memGetAddress(struct + XrFrameEndInfo.LAYERS), nlayerCount(struct)); }
@@ -296,7 +289,12 @@ public class XrFrameEndInfo extends Struct<XrFrameEndInfo> implements NativeReso
     /** Sets the specified value to the {@code layerCount} field of the specified {@code struct}. */
     public static void nlayerCount(long struct, int value) { memPutInt(struct + XrFrameEndInfo.LAYERCOUNT, value); }
     /** Unsafe version of {@link #layers(PointerBuffer) layers}. */
-    public static void nlayers(long struct, @Nullable PointerBuffer value) { memPutAddress(struct + XrFrameEndInfo.LAYERS, memAddressSafe(value)); if (value != null) { nlayerCount(struct, value.remaining()); } }
+    public static void nlayers(long struct, @Nullable PointerBuffer value) {
+        memPutAddress(struct + XrFrameEndInfo.LAYERS, memAddressSafe(value));
+        if (value != null) {
+            nlayerCount(struct, value.remaining());
+        }
+    }
 
     // -----------------------------------
 
@@ -342,23 +340,17 @@ public class XrFrameEndInfo extends Struct<XrFrameEndInfo> implements NativeReso
         }
 
         /** @return the value of the {@code type} field. */
-        @NativeType("XrStructureType")
-        public int type() { return XrFrameEndInfo.ntype(address()); }
+        public @NativeType("XrStructureType") int type() { return XrFrameEndInfo.ntype(address()); }
         /** @return the value of the {@code next} field. */
-        @NativeType("void const *")
-        public long next() { return XrFrameEndInfo.nnext(address()); }
+        public @NativeType("void const *") long next() { return XrFrameEndInfo.nnext(address()); }
         /** @return the value of the {@code displayTime} field. */
-        @NativeType("XrTime")
-        public long displayTime() { return XrFrameEndInfo.ndisplayTime(address()); }
+        public @NativeType("XrTime") long displayTime() { return XrFrameEndInfo.ndisplayTime(address()); }
         /** @return the value of the {@code environmentBlendMode} field. */
-        @NativeType("XrEnvironmentBlendMode")
-        public int environmentBlendMode() { return XrFrameEndInfo.nenvironmentBlendMode(address()); }
+        public @NativeType("XrEnvironmentBlendMode") int environmentBlendMode() { return XrFrameEndInfo.nenvironmentBlendMode(address()); }
         /** @return the value of the {@code layerCount} field. */
-        @NativeType("uint32_t")
-        public int layerCount() { return XrFrameEndInfo.nlayerCount(address()); }
+        public @NativeType("uint32_t") int layerCount() { return XrFrameEndInfo.nlayerCount(address()); }
         /** @return a {@link PointerBuffer} view of the data pointed to by the {@code layers} field. */
-        @NativeType("XrCompositionLayerBaseHeader const * const *")
-        public @Nullable PointerBuffer layers() { return XrFrameEndInfo.nlayers(address()); }
+        public @Nullable @NativeType("XrCompositionLayerBaseHeader const * const *") PointerBuffer layers() { return XrFrameEndInfo.nlayers(address()); }
 
         /** Sets the specified value to the {@code type} field. */
         public XrFrameEndInfo.Buffer type(@NativeType("XrStructureType") int value) { XrFrameEndInfo.ntype(address(), value); return this; }

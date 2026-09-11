@@ -63,7 +63,7 @@ public class SDL_PixelFormatDetails extends Struct<SDL_PixelFormatDetails> {
         ASHIFT;
 
     static {
-        Layout layout = __struct(
+        var layout = __struct(
             __member(4),
             __member(1),
             __member(1),
@@ -119,57 +119,43 @@ public class SDL_PixelFormatDetails extends Struct<SDL_PixelFormatDetails> {
      * <p>The created instance holds a strong reference to the container object.</p>
      */
     public SDL_PixelFormatDetails(ByteBuffer container) {
-        super(memAddress(container), __checkContainer(container, SIZEOF));
+        __checkContainer(container, SIZEOF);
+        super(memAddress(container), container);
     }
 
     @Override
     public int sizeof() { return SIZEOF; }
 
     /** @return the value of the {@code format} field. */
-    @NativeType("SDL_PixelFormat")
-    public int format() { return nformat(address()); }
+    public @NativeType("SDL_PixelFormat") int format() { return nformat(address()); }
     /** @return the value of the {@code bits_per_pixel} field. */
-    @NativeType("Uint8")
-    public byte bits_per_pixel() { return nbits_per_pixel(address()); }
+    public @NativeType("Uint8") byte bits_per_pixel() { return nbits_per_pixel(address()); }
     /** @return the value of the {@code bytes_per_pixel} field. */
-    @NativeType("Uint8")
-    public byte bytes_per_pixel() { return nbytes_per_pixel(address()); }
+    public @NativeType("Uint8") byte bytes_per_pixel() { return nbytes_per_pixel(address()); }
     /** @return the value of the {@code Rmask} field. */
-    @NativeType("Uint32")
-    public int Rmask() { return nRmask(address()); }
+    public @NativeType("Uint32") int Rmask() { return nRmask(address()); }
     /** @return the value of the {@code Gmask} field. */
-    @NativeType("Uint32")
-    public int Gmask() { return nGmask(address()); }
+    public @NativeType("Uint32") int Gmask() { return nGmask(address()); }
     /** @return the value of the {@code Bmask} field. */
-    @NativeType("Uint32")
-    public int Bmask() { return nBmask(address()); }
+    public @NativeType("Uint32") int Bmask() { return nBmask(address()); }
     /** @return the value of the {@code Amask} field. */
-    @NativeType("Uint32")
-    public int Amask() { return nAmask(address()); }
+    public @NativeType("Uint32") int Amask() { return nAmask(address()); }
     /** @return the value of the {@code Rbits} field. */
-    @NativeType("Uint8")
-    public byte Rbits() { return nRbits(address()); }
+    public @NativeType("Uint8") byte Rbits() { return nRbits(address()); }
     /** @return the value of the {@code Gbits} field. */
-    @NativeType("Uint8")
-    public byte Gbits() { return nGbits(address()); }
+    public @NativeType("Uint8") byte Gbits() { return nGbits(address()); }
     /** @return the value of the {@code Bbits} field. */
-    @NativeType("Uint8")
-    public byte Bbits() { return nBbits(address()); }
+    public @NativeType("Uint8") byte Bbits() { return nBbits(address()); }
     /** @return the value of the {@code Abits} field. */
-    @NativeType("Uint8")
-    public byte Abits() { return nAbits(address()); }
+    public @NativeType("Uint8") byte Abits() { return nAbits(address()); }
     /** @return the value of the {@code Rshift} field. */
-    @NativeType("Uint8")
-    public byte Rshift() { return nRshift(address()); }
+    public @NativeType("Uint8") byte Rshift() { return nRshift(address()); }
     /** @return the value of the {@code Gshift} field. */
-    @NativeType("Uint8")
-    public byte Gshift() { return nGshift(address()); }
+    public @NativeType("Uint8") byte Gshift() { return nGshift(address()); }
     /** @return the value of the {@code Bshift} field. */
-    @NativeType("Uint8")
-    public byte Bshift() { return nBshift(address()); }
+    public @NativeType("Uint8") byte Bshift() { return nBshift(address()); }
     /** @return the value of the {@code Ashift} field. */
-    @NativeType("Uint8")
-    public byte Ashift() { return nAshift(address()); }
+    public @NativeType("Uint8") byte Ashift() { return nAshift(address()); }
 
     // -----------------------------------
 
@@ -200,39 +186,37 @@ public class SDL_PixelFormatDetails extends Struct<SDL_PixelFormatDetails> {
 
     // -----------------------------------
 
-    /** Unsafe version of {@link #format}. */
+    /** Unsafe version of {@link #format() format}. */
     public static int nformat(long struct) { return memGetInt(struct + SDL_PixelFormatDetails.FORMAT); }
-    /** Unsafe version of {@link #bits_per_pixel}. */
+    /** Unsafe version of {@link #bits_per_pixel() bits_per_pixel}. */
     public static byte nbits_per_pixel(long struct) { return memGetByte(struct + SDL_PixelFormatDetails.BITS_PER_PIXEL); }
-    /** Unsafe version of {@link #bytes_per_pixel}. */
+    /** Unsafe version of {@link #bytes_per_pixel() bytes_per_pixel}. */
     public static byte nbytes_per_pixel(long struct) { return memGetByte(struct + SDL_PixelFormatDetails.BYTES_PER_PIXEL); }
     static ByteBuffer npadding(long struct) { return memByteBuffer(struct + SDL_PixelFormatDetails.PADDING, 2); }
-    static byte npadding(long struct, int index) {
-        return memGetByte(struct + SDL_PixelFormatDetails.PADDING + check(index, 2) * 1);
-    }
-    /** Unsafe version of {@link #Rmask}. */
+    static byte npadding(long struct, int index) { return memGetByte(struct + SDL_PixelFormatDetails.PADDING + check(index, 2) * 1); }
+    /** Unsafe version of {@link #Rmask() Rmask}. */
     public static int nRmask(long struct) { return memGetInt(struct + SDL_PixelFormatDetails.RMASK); }
-    /** Unsafe version of {@link #Gmask}. */
+    /** Unsafe version of {@link #Gmask() Gmask}. */
     public static int nGmask(long struct) { return memGetInt(struct + SDL_PixelFormatDetails.GMASK); }
-    /** Unsafe version of {@link #Bmask}. */
+    /** Unsafe version of {@link #Bmask() Bmask}. */
     public static int nBmask(long struct) { return memGetInt(struct + SDL_PixelFormatDetails.BMASK); }
-    /** Unsafe version of {@link #Amask}. */
+    /** Unsafe version of {@link #Amask() Amask}. */
     public static int nAmask(long struct) { return memGetInt(struct + SDL_PixelFormatDetails.AMASK); }
-    /** Unsafe version of {@link #Rbits}. */
+    /** Unsafe version of {@link #Rbits() Rbits}. */
     public static byte nRbits(long struct) { return memGetByte(struct + SDL_PixelFormatDetails.RBITS); }
-    /** Unsafe version of {@link #Gbits}. */
+    /** Unsafe version of {@link #Gbits() Gbits}. */
     public static byte nGbits(long struct) { return memGetByte(struct + SDL_PixelFormatDetails.GBITS); }
-    /** Unsafe version of {@link #Bbits}. */
+    /** Unsafe version of {@link #Bbits() Bbits}. */
     public static byte nBbits(long struct) { return memGetByte(struct + SDL_PixelFormatDetails.BBITS); }
-    /** Unsafe version of {@link #Abits}. */
+    /** Unsafe version of {@link #Abits() Abits}. */
     public static byte nAbits(long struct) { return memGetByte(struct + SDL_PixelFormatDetails.ABITS); }
-    /** Unsafe version of {@link #Rshift}. */
+    /** Unsafe version of {@link #Rshift() Rshift}. */
     public static byte nRshift(long struct) { return memGetByte(struct + SDL_PixelFormatDetails.RSHIFT); }
-    /** Unsafe version of {@link #Gshift}. */
+    /** Unsafe version of {@link #Gshift() Gshift}. */
     public static byte nGshift(long struct) { return memGetByte(struct + SDL_PixelFormatDetails.GSHIFT); }
-    /** Unsafe version of {@link #Bshift}. */
+    /** Unsafe version of {@link #Bshift() Bshift}. */
     public static byte nBshift(long struct) { return memGetByte(struct + SDL_PixelFormatDetails.BSHIFT); }
-    /** Unsafe version of {@link #Ashift}. */
+    /** Unsafe version of {@link #Ashift() Ashift}. */
     public static byte nAshift(long struct) { return memGetByte(struct + SDL_PixelFormatDetails.ASHIFT); }
 
     // -----------------------------------
@@ -279,50 +263,35 @@ public class SDL_PixelFormatDetails extends Struct<SDL_PixelFormatDetails> {
         }
 
         /** @return the value of the {@code format} field. */
-        @NativeType("SDL_PixelFormat")
-        public int format() { return SDL_PixelFormatDetails.nformat(address()); }
+        public @NativeType("SDL_PixelFormat") int format() { return SDL_PixelFormatDetails.nformat(address()); }
         /** @return the value of the {@code bits_per_pixel} field. */
-        @NativeType("Uint8")
-        public byte bits_per_pixel() { return SDL_PixelFormatDetails.nbits_per_pixel(address()); }
+        public @NativeType("Uint8") byte bits_per_pixel() { return SDL_PixelFormatDetails.nbits_per_pixel(address()); }
         /** @return the value of the {@code bytes_per_pixel} field. */
-        @NativeType("Uint8")
-        public byte bytes_per_pixel() { return SDL_PixelFormatDetails.nbytes_per_pixel(address()); }
+        public @NativeType("Uint8") byte bytes_per_pixel() { return SDL_PixelFormatDetails.nbytes_per_pixel(address()); }
         /** @return the value of the {@code Rmask} field. */
-        @NativeType("Uint32")
-        public int Rmask() { return SDL_PixelFormatDetails.nRmask(address()); }
+        public @NativeType("Uint32") int Rmask() { return SDL_PixelFormatDetails.nRmask(address()); }
         /** @return the value of the {@code Gmask} field. */
-        @NativeType("Uint32")
-        public int Gmask() { return SDL_PixelFormatDetails.nGmask(address()); }
+        public @NativeType("Uint32") int Gmask() { return SDL_PixelFormatDetails.nGmask(address()); }
         /** @return the value of the {@code Bmask} field. */
-        @NativeType("Uint32")
-        public int Bmask() { return SDL_PixelFormatDetails.nBmask(address()); }
+        public @NativeType("Uint32") int Bmask() { return SDL_PixelFormatDetails.nBmask(address()); }
         /** @return the value of the {@code Amask} field. */
-        @NativeType("Uint32")
-        public int Amask() { return SDL_PixelFormatDetails.nAmask(address()); }
+        public @NativeType("Uint32") int Amask() { return SDL_PixelFormatDetails.nAmask(address()); }
         /** @return the value of the {@code Rbits} field. */
-        @NativeType("Uint8")
-        public byte Rbits() { return SDL_PixelFormatDetails.nRbits(address()); }
+        public @NativeType("Uint8") byte Rbits() { return SDL_PixelFormatDetails.nRbits(address()); }
         /** @return the value of the {@code Gbits} field. */
-        @NativeType("Uint8")
-        public byte Gbits() { return SDL_PixelFormatDetails.nGbits(address()); }
+        public @NativeType("Uint8") byte Gbits() { return SDL_PixelFormatDetails.nGbits(address()); }
         /** @return the value of the {@code Bbits} field. */
-        @NativeType("Uint8")
-        public byte Bbits() { return SDL_PixelFormatDetails.nBbits(address()); }
+        public @NativeType("Uint8") byte Bbits() { return SDL_PixelFormatDetails.nBbits(address()); }
         /** @return the value of the {@code Abits} field. */
-        @NativeType("Uint8")
-        public byte Abits() { return SDL_PixelFormatDetails.nAbits(address()); }
+        public @NativeType("Uint8") byte Abits() { return SDL_PixelFormatDetails.nAbits(address()); }
         /** @return the value of the {@code Rshift} field. */
-        @NativeType("Uint8")
-        public byte Rshift() { return SDL_PixelFormatDetails.nRshift(address()); }
+        public @NativeType("Uint8") byte Rshift() { return SDL_PixelFormatDetails.nRshift(address()); }
         /** @return the value of the {@code Gshift} field. */
-        @NativeType("Uint8")
-        public byte Gshift() { return SDL_PixelFormatDetails.nGshift(address()); }
+        public @NativeType("Uint8") byte Gshift() { return SDL_PixelFormatDetails.nGshift(address()); }
         /** @return the value of the {@code Bshift} field. */
-        @NativeType("Uint8")
-        public byte Bshift() { return SDL_PixelFormatDetails.nBshift(address()); }
+        public @NativeType("Uint8") byte Bshift() { return SDL_PixelFormatDetails.nBshift(address()); }
         /** @return the value of the {@code Ashift} field. */
-        @NativeType("Uint8")
-        public byte Ashift() { return SDL_PixelFormatDetails.nAshift(address()); }
+        public @NativeType("Uint8") byte Ashift() { return SDL_PixelFormatDetails.nAshift(address()); }
 
     }
 

@@ -13,7 +13,6 @@ import org.lwjgl.*;
 import org.lwjgl.system.*;
 
 import static org.lwjgl.system.MemoryUtil.*;
-import static org.lwjgl.system.MemoryStack.*;
 
 /**
  * <pre>{@code
@@ -43,7 +42,7 @@ public class MSDFGenMultichannelConfig extends Struct<MSDFGenMultichannelConfig>
         MIN_IMPROVE_RATIO;
 
     static {
-        Layout layout = __struct(
+        var layout = __struct(
             __member(4),
             __member(4),
             __member(4),
@@ -77,7 +76,8 @@ public class MSDFGenMultichannelConfig extends Struct<MSDFGenMultichannelConfig>
      * <p>The created instance holds a strong reference to the container object.</p>
      */
     public MSDFGenMultichannelConfig(ByteBuffer container) {
-        super(memAddress(container), __checkContainer(container, SIZEOF));
+        __checkContainer(container, SIZEOF);
+        super(memAddress(container), container);
     }
 
     @Override
@@ -118,7 +118,6 @@ public class MSDFGenMultichannelConfig extends Struct<MSDFGenMultichannelConfig>
         distance_check_mode(distance_check_mode);
         min_deviation_ratio(min_deviation_ratio);
         min_improve_ratio(min_improve_ratio);
-
         return this;
     }
 
@@ -148,7 +147,7 @@ public class MSDFGenMultichannelConfig extends Struct<MSDFGenMultichannelConfig>
 
     /** Returns a new {@code MSDFGenMultichannelConfig} instance allocated with {@link BufferUtils}. */
     public static MSDFGenMultichannelConfig create() {
-        ByteBuffer container = BufferUtils.createByteBuffer(SIZEOF);
+        var container = BufferUtils.createByteBuffer(SIZEOF);
         return new MSDFGenMultichannelConfig(memAddress(container), container);
     }
 
@@ -186,7 +185,7 @@ public class MSDFGenMultichannelConfig extends Struct<MSDFGenMultichannelConfig>
      * @param capacity the buffer capacity
      */
     public static MSDFGenMultichannelConfig.Buffer create(int capacity) {
-        ByteBuffer container = __create(capacity, SIZEOF);
+        var container = __create(capacity, SIZEOF);
         return new Buffer(memAddress(container), container, -1, 0, capacity, capacity);
     }
 
@@ -245,15 +244,15 @@ public class MSDFGenMultichannelConfig extends Struct<MSDFGenMultichannelConfig>
 
     // -----------------------------------
 
-    /** Unsafe version of {@link #overlap_support}. */
+    /** Unsafe version of {@link #overlap_support() overlap_support}. */
     public static int noverlap_support(long struct) { return memGetInt(struct + MSDFGenMultichannelConfig.OVERLAP_SUPPORT); }
-    /** Unsafe version of {@link #mode}. */
+    /** Unsafe version of {@link #mode() mode}. */
     public static int nmode(long struct) { return memGetInt(struct + MSDFGenMultichannelConfig.MODE); }
-    /** Unsafe version of {@link #distance_check_mode}. */
+    /** Unsafe version of {@link #distance_check_mode() distance_check_mode}. */
     public static int ndistance_check_mode(long struct) { return memGetInt(struct + MSDFGenMultichannelConfig.DISTANCE_CHECK_MODE); }
-    /** Unsafe version of {@link #min_deviation_ratio}. */
+    /** Unsafe version of {@link #min_deviation_ratio() min_deviation_ratio}. */
     public static double nmin_deviation_ratio(long struct) { return memGetDouble(struct + MSDFGenMultichannelConfig.MIN_DEVIATION_RATIO); }
-    /** Unsafe version of {@link #min_improve_ratio}. */
+    /** Unsafe version of {@link #min_improve_ratio() min_improve_ratio}. */
     public static double nmin_improve_ratio(long struct) { return memGetDouble(struct + MSDFGenMultichannelConfig.MIN_IMPROVE_RATIO); }
 
     /** Unsafe version of {@link #overlap_support(int) overlap_support}. */

@@ -13,7 +13,6 @@ import org.lwjgl.*;
 import org.lwjgl.system.*;
 
 import static org.lwjgl.system.MemoryUtil.*;
-import static org.lwjgl.system.MemoryStack.*;
 
 /**
  * <pre>{@code
@@ -40,7 +39,7 @@ public class VkPhysicalDeviceComputeShaderDerivativesFeaturesKHR extends Struct<
         COMPUTEDERIVATIVEGROUPLINEAR;
 
     static {
-        Layout layout = __struct(
+        var layout = __struct(
             __member(4),
             __member(POINTER_SIZE),
             __member(4),
@@ -72,24 +71,21 @@ public class VkPhysicalDeviceComputeShaderDerivativesFeaturesKHR extends Struct<
      * <p>The created instance holds a strong reference to the container object.</p>
      */
     public VkPhysicalDeviceComputeShaderDerivativesFeaturesKHR(ByteBuffer container) {
-        super(memAddress(container), __checkContainer(container, SIZEOF));
+        __checkContainer(container, SIZEOF);
+        super(memAddress(container), container);
     }
 
     @Override
     public int sizeof() { return SIZEOF; }
 
     /** @return the value of the {@code sType} field. */
-    @NativeType("VkStructureType")
-    public int sType() { return nsType(address()); }
+    public @NativeType("VkStructureType") int sType() { return nsType(address()); }
     /** @return the value of the {@code pNext} field. */
-    @NativeType("void *")
-    public long pNext() { return npNext(address()); }
+    public @NativeType("void *") long pNext() { return npNext(address()); }
     /** @return the value of the {@code computeDerivativeGroupQuads} field. */
-    @NativeType("VkBool32")
-    public boolean computeDerivativeGroupQuads() { return ncomputeDerivativeGroupQuads(address()) != 0; }
+    public @NativeType("VkBool32") boolean computeDerivativeGroupQuads() { return ncomputeDerivativeGroupQuads(address()) != 0; }
     /** @return the value of the {@code computeDerivativeGroupLinear} field. */
-    @NativeType("VkBool32")
-    public boolean computeDerivativeGroupLinear() { return ncomputeDerivativeGroupLinear(address()) != 0; }
+    public @NativeType("VkBool32") boolean computeDerivativeGroupLinear() { return ncomputeDerivativeGroupLinear(address()) != 0; }
 
     /** Sets the specified value to the {@code sType} field. */
     public VkPhysicalDeviceComputeShaderDerivativesFeaturesKHR sType(@NativeType("VkStructureType") int value) { nsType(address(), value); return this; }
@@ -113,7 +109,6 @@ public class VkPhysicalDeviceComputeShaderDerivativesFeaturesKHR extends Struct<
         pNext(pNext);
         computeDerivativeGroupQuads(computeDerivativeGroupQuads);
         computeDerivativeGroupLinear(computeDerivativeGroupLinear);
-
         return this;
     }
 
@@ -143,7 +138,7 @@ public class VkPhysicalDeviceComputeShaderDerivativesFeaturesKHR extends Struct<
 
     /** Returns a new {@code VkPhysicalDeviceComputeShaderDerivativesFeaturesKHR} instance allocated with {@link BufferUtils}. */
     public static VkPhysicalDeviceComputeShaderDerivativesFeaturesKHR create() {
-        ByteBuffer container = BufferUtils.createByteBuffer(SIZEOF);
+        var container = BufferUtils.createByteBuffer(SIZEOF);
         return new VkPhysicalDeviceComputeShaderDerivativesFeaturesKHR(memAddress(container), container);
     }
 
@@ -181,7 +176,7 @@ public class VkPhysicalDeviceComputeShaderDerivativesFeaturesKHR extends Struct<
      * @param capacity the buffer capacity
      */
     public static VkPhysicalDeviceComputeShaderDerivativesFeaturesKHR.Buffer create(int capacity) {
-        ByteBuffer container = __create(capacity, SIZEOF);
+        var container = __create(capacity, SIZEOF);
         return new Buffer(memAddress(container), container, -1, 0, capacity, capacity);
     }
 
@@ -240,13 +235,13 @@ public class VkPhysicalDeviceComputeShaderDerivativesFeaturesKHR extends Struct<
 
     // -----------------------------------
 
-    /** Unsafe version of {@link #sType}. */
+    /** Unsafe version of {@link #sType() sType}. */
     public static int nsType(long struct) { return memGetInt(struct + VkPhysicalDeviceComputeShaderDerivativesFeaturesKHR.STYPE); }
-    /** Unsafe version of {@link #pNext}. */
+    /** Unsafe version of {@link #pNext() pNext}. */
     public static long npNext(long struct) { return memGetAddress(struct + VkPhysicalDeviceComputeShaderDerivativesFeaturesKHR.PNEXT); }
-    /** Unsafe version of {@link #computeDerivativeGroupQuads}. */
+    /** Unsafe version of {@link #computeDerivativeGroupQuads() computeDerivativeGroupQuads}. */
     public static int ncomputeDerivativeGroupQuads(long struct) { return memGetInt(struct + VkPhysicalDeviceComputeShaderDerivativesFeaturesKHR.COMPUTEDERIVATIVEGROUPQUADS); }
-    /** Unsafe version of {@link #computeDerivativeGroupLinear}. */
+    /** Unsafe version of {@link #computeDerivativeGroupLinear() computeDerivativeGroupLinear}. */
     public static int ncomputeDerivativeGroupLinear(long struct) { return memGetInt(struct + VkPhysicalDeviceComputeShaderDerivativesFeaturesKHR.COMPUTEDERIVATIVEGROUPLINEAR); }
 
     /** Unsafe version of {@link #sType(int) sType}. */
@@ -302,17 +297,13 @@ public class VkPhysicalDeviceComputeShaderDerivativesFeaturesKHR extends Struct<
         }
 
         /** @return the value of the {@code sType} field. */
-        @NativeType("VkStructureType")
-        public int sType() { return VkPhysicalDeviceComputeShaderDerivativesFeaturesKHR.nsType(address()); }
+        public @NativeType("VkStructureType") int sType() { return VkPhysicalDeviceComputeShaderDerivativesFeaturesKHR.nsType(address()); }
         /** @return the value of the {@code pNext} field. */
-        @NativeType("void *")
-        public long pNext() { return VkPhysicalDeviceComputeShaderDerivativesFeaturesKHR.npNext(address()); }
+        public @NativeType("void *") long pNext() { return VkPhysicalDeviceComputeShaderDerivativesFeaturesKHR.npNext(address()); }
         /** @return the value of the {@code computeDerivativeGroupQuads} field. */
-        @NativeType("VkBool32")
-        public boolean computeDerivativeGroupQuads() { return VkPhysicalDeviceComputeShaderDerivativesFeaturesKHR.ncomputeDerivativeGroupQuads(address()) != 0; }
+        public @NativeType("VkBool32") boolean computeDerivativeGroupQuads() { return VkPhysicalDeviceComputeShaderDerivativesFeaturesKHR.ncomputeDerivativeGroupQuads(address()) != 0; }
         /** @return the value of the {@code computeDerivativeGroupLinear} field. */
-        @NativeType("VkBool32")
-        public boolean computeDerivativeGroupLinear() { return VkPhysicalDeviceComputeShaderDerivativesFeaturesKHR.ncomputeDerivativeGroupLinear(address()) != 0; }
+        public @NativeType("VkBool32") boolean computeDerivativeGroupLinear() { return VkPhysicalDeviceComputeShaderDerivativesFeaturesKHR.ncomputeDerivativeGroupLinear(address()) != 0; }
 
         /** Sets the specified value to the {@code sType} field. */
         public VkPhysicalDeviceComputeShaderDerivativesFeaturesKHR.Buffer sType(@NativeType("VkStructureType") int value) { VkPhysicalDeviceComputeShaderDerivativesFeaturesKHR.nsType(address(), value); return this; }

@@ -7,15 +7,29 @@ package org.lwjgl.openxr;
 
 import org.jspecify.annotations.*;
 
+import java.lang.foreign.*;
 import java.nio.*;
 
 import org.lwjgl.system.*;
+import org.lwjgl.system.ffm.*;
 
 import static org.lwjgl.system.Checks.*;
-import static org.lwjgl.system.JNI.*;
 import static org.lwjgl.system.MemoryUtil.*;
+import static org.lwjgl.system.ffm.FFM.*;
 
 public class FBSpatialEntity {
+
+    public static final Binding $ = ffmGenerate(Binding.class, XR.LIBRARY_CONFIG);
+
+    @FFMFunctionAddress
+    @FFMPrefix("xr")
+    public interface Binding {
+        int CreateSpatialAnchorFB(MemorySegment __functionAddress, @FFMPointer long session, @FFMPointer long info, @FFMPointer long requestId);
+        int GetSpaceUuidFB(MemorySegment __functionAddress, @FFMPointer long space, @FFMPointer long uuid);
+        int EnumerateSpaceSupportedComponentsFB(MemorySegment __functionAddress, @FFMPointer long space, @FFMUnsigned int componentTypeCapacityInput, @FFMPointer long componentTypeCountOutput, @FFMNullable @FFMPointer long componentTypes);
+        int SetSpaceComponentStatusFB(MemorySegment __functionAddress, @FFMPointer long space, @FFMPointer long info, @FFMPointer long requestId);
+        int GetSpaceComponentStatusFB(MemorySegment __functionAddress, @FFMPointer long space, @FFMUnsigned int componentType, @FFMPointer long status);
+    }
 
     public static final int XR_FB_spatial_entity_SPEC_VERSION = 3;
 
@@ -53,17 +67,15 @@ public class FBSpatialEntity {
 
     /** {@code XrResult xrCreateSpatialAnchorFB(XrSession session, XrSpatialAnchorCreateInfoFB const * info, XrAsyncRequestIdFB * requestId)} */
     public static int nxrCreateSpatialAnchorFB(XrSession session, long info, long requestId) {
-        long __functionAddress = session.getCapabilities().xrCreateSpatialAnchorFB;
+        var __functionAddress = session.capabilities().xrCreateSpatialAnchorFB;
         if (CHECKS) {
-            check(__functionAddress);
             XrSpatialAnchorCreateInfoFB.validate(info);
         }
-        return callPPPI(session.address(), info, requestId, __functionAddress);
+        return $.CreateSpatialAnchorFB(__functionAddress, session.address(), info, requestId);
     }
 
     /** {@code XrResult xrCreateSpatialAnchorFB(XrSession session, XrSpatialAnchorCreateInfoFB const * info, XrAsyncRequestIdFB * requestId)} */
-    @NativeType("XrResult")
-    public static int xrCreateSpatialAnchorFB(XrSession session, @NativeType("XrSpatialAnchorCreateInfoFB const *") XrSpatialAnchorCreateInfoFB info, @NativeType("XrAsyncRequestIdFB *") LongBuffer requestId) {
+    public static @NativeType("XrResult") int xrCreateSpatialAnchorFB(XrSession session, @NativeType("XrSpatialAnchorCreateInfoFB const *") XrSpatialAnchorCreateInfoFB info, @NativeType("XrAsyncRequestIdFB *") LongBuffer requestId) {
         if (CHECKS) {
             check(requestId, 1);
         }
@@ -74,16 +86,12 @@ public class FBSpatialEntity {
 
     /** {@code XrResult xrGetSpaceUuidFB(XrSpace space, XrUuidEXT * uuid)} */
     public static int nxrGetSpaceUuidFB(XrSpace space, long uuid) {
-        long __functionAddress = space.getCapabilities().xrGetSpaceUuidFB;
-        if (CHECKS) {
-            check(__functionAddress);
-        }
-        return callPPI(space.address(), uuid, __functionAddress);
+        var __functionAddress = space.capabilities().xrGetSpaceUuidFB;
+        return $.GetSpaceUuidFB(__functionAddress, space.address(), uuid);
     }
 
     /** {@code XrResult xrGetSpaceUuidFB(XrSpace space, XrUuidEXT * uuid)} */
-    @NativeType("XrResult")
-    public static int xrGetSpaceUuidFB(XrSpace space, @NativeType("XrUuidEXT *") XrUuidEXT uuid) {
+    public static @NativeType("XrResult") int xrGetSpaceUuidFB(XrSpace space, @NativeType("XrUuidEXT *") XrUuidEXT uuid) {
         return nxrGetSpaceUuidFB(space, uuid.address());
     }
 
@@ -91,16 +99,12 @@ public class FBSpatialEntity {
 
     /** {@code XrResult xrEnumerateSpaceSupportedComponentsFB(XrSpace space, uint32_t componentTypeCapacityInput, uint32_t * componentTypeCountOutput, XrSpaceComponentTypeFB * componentTypes)} */
     public static int nxrEnumerateSpaceSupportedComponentsFB(XrSpace space, int componentTypeCapacityInput, long componentTypeCountOutput, long componentTypes) {
-        long __functionAddress = space.getCapabilities().xrEnumerateSpaceSupportedComponentsFB;
-        if (CHECKS) {
-            check(__functionAddress);
-        }
-        return callPPPI(space.address(), componentTypeCapacityInput, componentTypeCountOutput, componentTypes, __functionAddress);
+        var __functionAddress = space.capabilities().xrEnumerateSpaceSupportedComponentsFB;
+        return $.EnumerateSpaceSupportedComponentsFB(__functionAddress, space.address(), componentTypeCapacityInput, componentTypeCountOutput, componentTypes);
     }
 
     /** {@code XrResult xrEnumerateSpaceSupportedComponentsFB(XrSpace space, uint32_t componentTypeCapacityInput, uint32_t * componentTypeCountOutput, XrSpaceComponentTypeFB * componentTypes)} */
-    @NativeType("XrResult")
-    public static int xrEnumerateSpaceSupportedComponentsFB(XrSpace space, @NativeType("uint32_t *") IntBuffer componentTypeCountOutput, @NativeType("XrSpaceComponentTypeFB *") @Nullable IntBuffer componentTypes) {
+    public static @NativeType("XrResult") int xrEnumerateSpaceSupportedComponentsFB(XrSpace space, @NativeType("uint32_t *") IntBuffer componentTypeCountOutput, @Nullable @NativeType("XrSpaceComponentTypeFB *") IntBuffer componentTypes) {
         if (CHECKS) {
             check(componentTypeCountOutput, 1);
         }
@@ -111,16 +115,12 @@ public class FBSpatialEntity {
 
     /** {@code XrResult xrSetSpaceComponentStatusFB(XrSpace space, XrSpaceComponentStatusSetInfoFB const * info, XrAsyncRequestIdFB * requestId)} */
     public static int nxrSetSpaceComponentStatusFB(XrSpace space, long info, long requestId) {
-        long __functionAddress = space.getCapabilities().xrSetSpaceComponentStatusFB;
-        if (CHECKS) {
-            check(__functionAddress);
-        }
-        return callPPPI(space.address(), info, requestId, __functionAddress);
+        var __functionAddress = space.capabilities().xrSetSpaceComponentStatusFB;
+        return $.SetSpaceComponentStatusFB(__functionAddress, space.address(), info, requestId);
     }
 
     /** {@code XrResult xrSetSpaceComponentStatusFB(XrSpace space, XrSpaceComponentStatusSetInfoFB const * info, XrAsyncRequestIdFB * requestId)} */
-    @NativeType("XrResult")
-    public static int xrSetSpaceComponentStatusFB(XrSpace space, @NativeType("XrSpaceComponentStatusSetInfoFB const *") XrSpaceComponentStatusSetInfoFB info, @NativeType("XrAsyncRequestIdFB *") LongBuffer requestId) {
+    public static @NativeType("XrResult") int xrSetSpaceComponentStatusFB(XrSpace space, @NativeType("XrSpaceComponentStatusSetInfoFB const *") XrSpaceComponentStatusSetInfoFB info, @NativeType("XrAsyncRequestIdFB *") LongBuffer requestId) {
         if (CHECKS) {
             check(requestId, 1);
         }
@@ -131,16 +131,12 @@ public class FBSpatialEntity {
 
     /** {@code XrResult xrGetSpaceComponentStatusFB(XrSpace space, XrSpaceComponentTypeFB componentType, XrSpaceComponentStatusFB * status)} */
     public static int nxrGetSpaceComponentStatusFB(XrSpace space, int componentType, long status) {
-        long __functionAddress = space.getCapabilities().xrGetSpaceComponentStatusFB;
-        if (CHECKS) {
-            check(__functionAddress);
-        }
-        return callPPI(space.address(), componentType, status, __functionAddress);
+        var __functionAddress = space.capabilities().xrGetSpaceComponentStatusFB;
+        return $.GetSpaceComponentStatusFB(__functionAddress, space.address(), componentType, status);
     }
 
     /** {@code XrResult xrGetSpaceComponentStatusFB(XrSpace space, XrSpaceComponentTypeFB componentType, XrSpaceComponentStatusFB * status)} */
-    @NativeType("XrResult")
-    public static int xrGetSpaceComponentStatusFB(XrSpace space, @NativeType("XrSpaceComponentTypeFB") int componentType, @NativeType("XrSpaceComponentStatusFB *") XrSpaceComponentStatusFB status) {
+    public static @NativeType("XrResult") int xrGetSpaceComponentStatusFB(XrSpace space, @NativeType("XrSpaceComponentTypeFB") int componentType, @NativeType("XrSpaceComponentStatusFB *") XrSpaceComponentStatusFB status) {
         return nxrGetSpaceComponentStatusFB(space, componentType, status.address());
     }
 

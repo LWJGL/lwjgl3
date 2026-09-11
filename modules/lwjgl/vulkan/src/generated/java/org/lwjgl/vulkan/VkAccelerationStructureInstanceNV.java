@@ -13,7 +13,6 @@ import org.lwjgl.*;
 import org.lwjgl.system.*;
 
 import static org.lwjgl.system.MemoryUtil.*;
-import static org.lwjgl.system.MemoryStack.*;
 
 /**
  * <pre><code>
@@ -85,7 +84,6 @@ public class VkAccelerationStructureInstanceNV extends VkAccelerationStructureIn
         instanceShaderBindingTableRecordOffset(instanceShaderBindingTableRecordOffset);
         flags(flags);
         accelerationStructureReference(accelerationStructureReference);
-
         return this;
     }
 
@@ -115,7 +113,7 @@ public class VkAccelerationStructureInstanceNV extends VkAccelerationStructureIn
 
     /** Returns a new {@code VkAccelerationStructureInstanceNV} instance allocated with {@link BufferUtils}. */
     public static VkAccelerationStructureInstanceNV create() {
-        ByteBuffer container = BufferUtils.createByteBuffer(SIZEOF);
+        var container = BufferUtils.createByteBuffer(SIZEOF);
         return new VkAccelerationStructureInstanceNV(memAddress(container), container);
     }
 
@@ -153,7 +151,7 @@ public class VkAccelerationStructureInstanceNV extends VkAccelerationStructureIn
      * @param capacity the buffer capacity
      */
     public static VkAccelerationStructureInstanceNV.Buffer create(int capacity) {
-        ByteBuffer container = __create(capacity, SIZEOF);
+        var container = __create(capacity, SIZEOF);
         return new Buffer(memAddress(container), container, -1, 0, capacity, capacity);
     }
 

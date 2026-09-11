@@ -14,18 +14,17 @@ import org.lwjgl.system.*;
 
 import static org.lwjgl.system.Checks.*;
 import static org.lwjgl.system.MemoryUtil.*;
-import static org.lwjgl.system.MemoryStack.*;
 
 /**
  * <pre><code>
  * struct ktxStream {
- *     {@link ktxStream_readI ktxStream_read} read;
- *     {@link ktxStream_skipI ktxStream_skip} skip;
- *     {@link ktxStream_writeI ktxStream_write} write;
- *     {@link ktxStream_getposI ktxStream_getpos} getpos;
- *     {@link ktxStream_setposI ktxStream_setpos} setpos;
- *     {@link ktxStream_getsizeI ktxStream_getsize} getsize;
- *     {@link ktxStream_destructI ktxStream_destruct} destruct;
+ *     {@link ktxStream_read ktxStream_read} read;
+ *     {@link ktxStream_skip ktxStream_skip} skip;
+ *     {@link ktxStream_write ktxStream_write} write;
+ *     {@link ktxStream_getpos ktxStream_getpos} getpos;
+ *     {@link ktxStream_setpos ktxStream_setpos} setpos;
+ *     {@link ktxStream_getsize ktxStream_getsize} getsize;
+ *     {@link ktxStream_destruct ktxStream_destruct} destruct;
  *     enum streamType type;
  *     union {
  *         FILE * file;
@@ -70,15 +69,15 @@ public class ktxStream extends Struct<ktxStream> implements NativeResource {
         CLOSEONDESTRUCT;
 
     static {
-        java.util.Objects.requireNonNull(ktxStream_readI.DESCRIPTOR);
-        java.util.Objects.requireNonNull(ktxStream_skipI.DESCRIPTOR);
-        java.util.Objects.requireNonNull(ktxStream_writeI.DESCRIPTOR);
-        java.util.Objects.requireNonNull(ktxStream_getposI.DESCRIPTOR);
-        java.util.Objects.requireNonNull(ktxStream_setposI.DESCRIPTOR);
-        java.util.Objects.requireNonNull(ktxStream_getsizeI.DESCRIPTOR);
-        java.util.Objects.requireNonNull(ktxStream_destructI.DESCRIPTOR);
+        java.util.Objects.requireNonNull(ktxStream_read.$);
+        java.util.Objects.requireNonNull(ktxStream_skip.$);
+        java.util.Objects.requireNonNull(ktxStream_write.$);
+        java.util.Objects.requireNonNull(ktxStream_getpos.$);
+        java.util.Objects.requireNonNull(ktxStream_setpos.$);
+        java.util.Objects.requireNonNull(ktxStream_getsize.$);
+        java.util.Objects.requireNonNull(ktxStream_destruct.$);
 
-        Layout layout = __struct(
+        var layout = __struct(
             __member(POINTER_SIZE),
             __member(POINTER_SIZE),
             __member(POINTER_SIZE),
@@ -138,7 +137,8 @@ public class ktxStream extends Struct<ktxStream> implements NativeResource {
      * <p>The created instance holds a strong reference to the container object.</p>
      */
     public ktxStream(ByteBuffer container) {
-        super(memAddress(container), __checkContainer(container, SIZEOF));
+        __checkContainer(container, SIZEOF);
+        super(memAddress(container), container);
     }
 
     @Override
@@ -159,44 +159,36 @@ public class ktxStream extends Struct<ktxStream> implements NativeResource {
     /** @return the value of the {@code destruct} field. */
     public ktxStream_destruct destruct() { return ndestruct(address()); }
     /** @return the value of the {@code type} field. */
-    @NativeType("enum streamType")
-    public int type() { return ntype(address()); }
+    public @NativeType("enum streamType") int type() { return ntype(address()); }
     /** @return the value of the {@code data.file} field. */
-    @NativeType("FILE *")
-    public long data_file() { return ndata_file(address()); }
+    public @NativeType("FILE *") long data_file() { return ndata_file(address()); }
     /** @return the value of the {@code data.mem} field. */
-    @NativeType("ktxMem *")
-    public long data_mem() { return ndata_mem(address()); }
+    public @NativeType("ktxMem *") long data_mem() { return ndata_mem(address()); }
     /** @return a {@link ByteBuffer} view of the data pointed to by the {@code data.custom_ptr.address} field. */
-    @NativeType("void *")
-    public ByteBuffer data_custom_ptr_address(int capacity) { return ndata_custom_ptr_address(address(), capacity); }
+    public @NativeType("void *") ByteBuffer data_custom_ptr_address(int capacity) { return ndata_custom_ptr_address(address(), capacity); }
     /** @return the value of the {@code data.custom_ptr.allocatorAddress} field. */
-    @NativeType("void *")
-    public long data_custom_ptr_allocatorAddress() { return ndata_custom_ptr_allocatorAddress(address()); }
+    public @NativeType("void *") long data_custom_ptr_allocatorAddress() { return ndata_custom_ptr_allocatorAddress(address()); }
     /** @return the value of the {@code data.custom_ptr.size} field. */
-    @NativeType("ktx_size_t")
-    public long data_custom_ptr_size() { return ndata_custom_ptr_size(address()); }
+    public @NativeType("ktx_size_t") long data_custom_ptr_size() { return ndata_custom_ptr_size(address()); }
     /** @return the value of the {@code readpos} field. */
-    @NativeType("ktx_off_t")
-    public long readpos() { return nreadpos(address()); }
+    public @NativeType("ktx_off_t") long readpos() { return nreadpos(address()); }
     /** @return the value of the {@code closeOnDestruct} field. */
-    @NativeType("ktx_bool_t")
-    public boolean closeOnDestruct() { return ncloseOnDestruct(address()); }
+    public @NativeType("ktx_bool_t") boolean closeOnDestruct() { return ncloseOnDestruct(address()); }
 
     /** Sets the specified value to the {@code read} field. */
-    public ktxStream read(@NativeType("ktxStream_read") ktxStream_readI value) { nread(address(), value); return this; }
+    public ktxStream read(ktxStream_read value) { nread(address(), value); return this; }
     /** Sets the specified value to the {@code skip} field. */
-    public ktxStream skip(@NativeType("ktxStream_skip") ktxStream_skipI value) { nskip(address(), value); return this; }
+    public ktxStream skip(ktxStream_skip value) { nskip(address(), value); return this; }
     /** Sets the specified value to the {@code write} field. */
-    public ktxStream write(@NativeType("ktxStream_write") ktxStream_writeI value) { nwrite(address(), value); return this; }
+    public ktxStream write(ktxStream_write value) { nwrite(address(), value); return this; }
     /** Sets the specified value to the {@code getpos} field. */
-    public ktxStream getpos(@NativeType("ktxStream_getpos") ktxStream_getposI value) { ngetpos(address(), value); return this; }
+    public ktxStream getpos(ktxStream_getpos value) { ngetpos(address(), value); return this; }
     /** Sets the specified value to the {@code setpos} field. */
-    public ktxStream setpos(@NativeType("ktxStream_setpos") ktxStream_setposI value) { nsetpos(address(), value); return this; }
+    public ktxStream setpos(ktxStream_setpos value) { nsetpos(address(), value); return this; }
     /** Sets the specified value to the {@code getsize} field. */
-    public ktxStream getsize(@NativeType("ktxStream_getsize") ktxStream_getsizeI value) { ngetsize(address(), value); return this; }
+    public ktxStream getsize(ktxStream_getsize value) { ngetsize(address(), value); return this; }
     /** Sets the specified value to the {@code destruct} field. */
-    public ktxStream destruct(@NativeType("ktxStream_destruct") ktxStream_destructI value) { ndestruct(address(), value); return this; }
+    public ktxStream destruct(ktxStream_destruct value) { ndestruct(address(), value); return this; }
     /** Sets the specified value to the {@code type} field. */
     public ktxStream type(@NativeType("enum streamType") int value) { ntype(address(), value); return this; }
     /** Sets the specified value to the {@code file} field. */
@@ -240,7 +232,7 @@ public class ktxStream extends Struct<ktxStream> implements NativeResource {
 
     /** Returns a new {@code ktxStream} instance allocated with {@link BufferUtils}. */
     public static ktxStream create() {
-        ByteBuffer container = BufferUtils.createByteBuffer(SIZEOF);
+        var container = BufferUtils.createByteBuffer(SIZEOF);
         return new ktxStream(memAddress(container), container);
     }
 
@@ -278,7 +270,7 @@ public class ktxStream extends Struct<ktxStream> implements NativeResource {
      * @param capacity the buffer capacity
      */
     public static ktxStream.Buffer create(int capacity) {
-        ByteBuffer container = __create(capacity, SIZEOF);
+        var container = __create(capacity, SIZEOF);
         return new Buffer(memAddress(container), container, -1, 0, capacity, capacity);
     }
 
@@ -337,51 +329,51 @@ public class ktxStream extends Struct<ktxStream> implements NativeResource {
 
     // -----------------------------------
 
-    /** Unsafe version of {@link #read}. */
+    /** Unsafe version of {@link #read() read}. */
     public static ktxStream_read nread(long struct) { return ktxStream_read.create(memGetAddress(struct + ktxStream.READ)); }
-    /** Unsafe version of {@link #skip}. */
+    /** Unsafe version of {@link #skip() skip}. */
     public static ktxStream_skip nskip(long struct) { return ktxStream_skip.create(memGetAddress(struct + ktxStream.SKIP)); }
-    /** Unsafe version of {@link #write}. */
+    /** Unsafe version of {@link #write() write}. */
     public static ktxStream_write nwrite(long struct) { return ktxStream_write.create(memGetAddress(struct + ktxStream.WRITE)); }
-    /** Unsafe version of {@link #getpos}. */
+    /** Unsafe version of {@link #getpos() getpos}. */
     public static ktxStream_getpos ngetpos(long struct) { return ktxStream_getpos.create(memGetAddress(struct + ktxStream.GETPOS)); }
-    /** Unsafe version of {@link #setpos}. */
+    /** Unsafe version of {@link #setpos() setpos}. */
     public static ktxStream_setpos nsetpos(long struct) { return ktxStream_setpos.create(memGetAddress(struct + ktxStream.SETPOS)); }
-    /** Unsafe version of {@link #getsize}. */
+    /** Unsafe version of {@link #getsize() getsize}. */
     public static ktxStream_getsize ngetsize(long struct) { return ktxStream_getsize.create(memGetAddress(struct + ktxStream.GETSIZE)); }
-    /** Unsafe version of {@link #destruct}. */
+    /** Unsafe version of {@link #destruct() destruct}. */
     public static ktxStream_destruct ndestruct(long struct) { return ktxStream_destruct.create(memGetAddress(struct + ktxStream.DESTRUCT)); }
-    /** Unsafe version of {@link #type}. */
+    /** Unsafe version of {@link #type() type}. */
     public static int ntype(long struct) { return memGetInt(struct + ktxStream.TYPE); }
-    /** Unsafe version of {@link #data_file}. */
+    /** Unsafe version of {@link #data_file() data_file}. */
     public static long ndata_file(long struct) { return memGetAddress(struct + ktxStream.DATA_FILE); }
-    /** Unsafe version of {@link #data_mem}. */
+    /** Unsafe version of {@link #data_mem() data_mem}. */
     public static long ndata_mem(long struct) { return memGetAddress(struct + ktxStream.DATA_MEM); }
     /** Unsafe version of {@link #data_custom_ptr_address(int) data_custom_ptr_address}. */
     public static ByteBuffer ndata_custom_ptr_address(long struct, int capacity) { return memByteBuffer(memGetAddress(struct + ktxStream.DATA_CUSTOM_PTR_ADDRESS), capacity); }
-    /** Unsafe version of {@link #data_custom_ptr_allocatorAddress}. */
+    /** Unsafe version of {@link #data_custom_ptr_allocatorAddress() data_custom_ptr_allocatorAddress}. */
     public static long ndata_custom_ptr_allocatorAddress(long struct) { return memGetAddress(struct + ktxStream.DATA_CUSTOM_PTR_ALLOCATORADDRESS); }
-    /** Unsafe version of {@link #data_custom_ptr_size}. */
+    /** Unsafe version of {@link #data_custom_ptr_size() data_custom_ptr_size}. */
     public static long ndata_custom_ptr_size(long struct) { return memGetAddress(struct + ktxStream.DATA_CUSTOM_PTR_SIZE); }
-    /** Unsafe version of {@link #readpos}. */
+    /** Unsafe version of {@link #readpos() readpos}. */
     public static long nreadpos(long struct) { return memGetLong(struct + ktxStream.READPOS); }
-    /** Unsafe version of {@link #closeOnDestruct}. */
+    /** Unsafe version of {@link #closeOnDestruct() closeOnDestruct}. */
     public static boolean ncloseOnDestruct(long struct) { return memGetByte(struct + ktxStream.CLOSEONDESTRUCT) != 0; }
 
-    /** Unsafe version of {@link #read(ktxStream_readI) read}. */
-    public static void nread(long struct, ktxStream_readI value) { memPutAddress(struct + ktxStream.READ, value.address()); }
-    /** Unsafe version of {@link #skip(ktxStream_skipI) skip}. */
-    public static void nskip(long struct, ktxStream_skipI value) { memPutAddress(struct + ktxStream.SKIP, value.address()); }
-    /** Unsafe version of {@link #write(ktxStream_writeI) write}. */
-    public static void nwrite(long struct, ktxStream_writeI value) { memPutAddress(struct + ktxStream.WRITE, value.address()); }
-    /** Unsafe version of {@link #getpos(ktxStream_getposI) getpos}. */
-    public static void ngetpos(long struct, ktxStream_getposI value) { memPutAddress(struct + ktxStream.GETPOS, value.address()); }
-    /** Unsafe version of {@link #setpos(ktxStream_setposI) setpos}. */
-    public static void nsetpos(long struct, ktxStream_setposI value) { memPutAddress(struct + ktxStream.SETPOS, value.address()); }
-    /** Unsafe version of {@link #getsize(ktxStream_getsizeI) getsize}. */
-    public static void ngetsize(long struct, ktxStream_getsizeI value) { memPutAddress(struct + ktxStream.GETSIZE, value.address()); }
-    /** Unsafe version of {@link #destruct(ktxStream_destructI) destruct}. */
-    public static void ndestruct(long struct, ktxStream_destructI value) { memPutAddress(struct + ktxStream.DESTRUCT, value.address()); }
+    /** Unsafe version of {@link #read(ktxStream_read) read}. */
+    public static void nread(long struct, ktxStream_read value) { memPutAddress(struct + ktxStream.READ, value.address()); }
+    /** Unsafe version of {@link #skip(ktxStream_skip) skip}. */
+    public static void nskip(long struct, ktxStream_skip value) { memPutAddress(struct + ktxStream.SKIP, value.address()); }
+    /** Unsafe version of {@link #write(ktxStream_write) write}. */
+    public static void nwrite(long struct, ktxStream_write value) { memPutAddress(struct + ktxStream.WRITE, value.address()); }
+    /** Unsafe version of {@link #getpos(ktxStream_getpos) getpos}. */
+    public static void ngetpos(long struct, ktxStream_getpos value) { memPutAddress(struct + ktxStream.GETPOS, value.address()); }
+    /** Unsafe version of {@link #setpos(ktxStream_setpos) setpos}. */
+    public static void nsetpos(long struct, ktxStream_setpos value) { memPutAddress(struct + ktxStream.SETPOS, value.address()); }
+    /** Unsafe version of {@link #getsize(ktxStream_getsize) getsize}. */
+    public static void ngetsize(long struct, ktxStream_getsize value) { memPutAddress(struct + ktxStream.GETSIZE, value.address()); }
+    /** Unsafe version of {@link #destruct(ktxStream_destruct) destruct}. */
+    public static void ndestruct(long struct, ktxStream_destruct value) { memPutAddress(struct + ktxStream.DESTRUCT, value.address()); }
     /** Unsafe version of {@link #type(int) type}. */
     public static void ntype(long struct, int value) { memPutInt(struct + ktxStream.TYPE, value); }
     /** Unsafe version of {@link #data_file(long) data_file}. */
@@ -472,44 +464,36 @@ public class ktxStream extends Struct<ktxStream> implements NativeResource {
         /** @return the value of the {@code destruct} field. */
         public ktxStream_destruct destruct() { return ktxStream.ndestruct(address()); }
         /** @return the value of the {@code type} field. */
-        @NativeType("enum streamType")
-        public int type() { return ktxStream.ntype(address()); }
+        public @NativeType("enum streamType") int type() { return ktxStream.ntype(address()); }
         /** @return the value of the {@code data.file} field. */
-        @NativeType("FILE *")
-        public long data_file() { return ktxStream.ndata_file(address()); }
+        public @NativeType("FILE *") long data_file() { return ktxStream.ndata_file(address()); }
         /** @return the value of the {@code data.mem} field. */
-        @NativeType("ktxMem *")
-        public long data_mem() { return ktxStream.ndata_mem(address()); }
+        public @NativeType("ktxMem *") long data_mem() { return ktxStream.ndata_mem(address()); }
         /** @return a {@link ByteBuffer} view of the data pointed to by the {@code data.custom_ptr.address} field. */
-        @NativeType("void *")
-        public ByteBuffer data_custom_ptr_address(int capacity) { return ktxStream.ndata_custom_ptr_address(address(), capacity); }
+        public @NativeType("void *") ByteBuffer data_custom_ptr_address(int capacity) { return ktxStream.ndata_custom_ptr_address(address(), capacity); }
         /** @return the value of the {@code data.custom_ptr.allocatorAddress} field. */
-        @NativeType("void *")
-        public long data_custom_ptr_allocatorAddress() { return ktxStream.ndata_custom_ptr_allocatorAddress(address()); }
+        public @NativeType("void *") long data_custom_ptr_allocatorAddress() { return ktxStream.ndata_custom_ptr_allocatorAddress(address()); }
         /** @return the value of the {@code data.custom_ptr.size} field. */
-        @NativeType("ktx_size_t")
-        public long data_custom_ptr_size() { return ktxStream.ndata_custom_ptr_size(address()); }
+        public @NativeType("ktx_size_t") long data_custom_ptr_size() { return ktxStream.ndata_custom_ptr_size(address()); }
         /** @return the value of the {@code readpos} field. */
-        @NativeType("ktx_off_t")
-        public long readpos() { return ktxStream.nreadpos(address()); }
+        public @NativeType("ktx_off_t") long readpos() { return ktxStream.nreadpos(address()); }
         /** @return the value of the {@code closeOnDestruct} field. */
-        @NativeType("ktx_bool_t")
-        public boolean closeOnDestruct() { return ktxStream.ncloseOnDestruct(address()); }
+        public @NativeType("ktx_bool_t") boolean closeOnDestruct() { return ktxStream.ncloseOnDestruct(address()); }
 
         /** Sets the specified value to the {@code read} field. */
-        public ktxStream.Buffer read(@NativeType("ktxStream_read") ktxStream_readI value) { ktxStream.nread(address(), value); return this; }
+        public ktxStream.Buffer read(ktxStream_read value) { ktxStream.nread(address(), value); return this; }
         /** Sets the specified value to the {@code skip} field. */
-        public ktxStream.Buffer skip(@NativeType("ktxStream_skip") ktxStream_skipI value) { ktxStream.nskip(address(), value); return this; }
+        public ktxStream.Buffer skip(ktxStream_skip value) { ktxStream.nskip(address(), value); return this; }
         /** Sets the specified value to the {@code write} field. */
-        public ktxStream.Buffer write(@NativeType("ktxStream_write") ktxStream_writeI value) { ktxStream.nwrite(address(), value); return this; }
+        public ktxStream.Buffer write(ktxStream_write value) { ktxStream.nwrite(address(), value); return this; }
         /** Sets the specified value to the {@code getpos} field. */
-        public ktxStream.Buffer getpos(@NativeType("ktxStream_getpos") ktxStream_getposI value) { ktxStream.ngetpos(address(), value); return this; }
+        public ktxStream.Buffer getpos(ktxStream_getpos value) { ktxStream.ngetpos(address(), value); return this; }
         /** Sets the specified value to the {@code setpos} field. */
-        public ktxStream.Buffer setpos(@NativeType("ktxStream_setpos") ktxStream_setposI value) { ktxStream.nsetpos(address(), value); return this; }
+        public ktxStream.Buffer setpos(ktxStream_setpos value) { ktxStream.nsetpos(address(), value); return this; }
         /** Sets the specified value to the {@code getsize} field. */
-        public ktxStream.Buffer getsize(@NativeType("ktxStream_getsize") ktxStream_getsizeI value) { ktxStream.ngetsize(address(), value); return this; }
+        public ktxStream.Buffer getsize(ktxStream_getsize value) { ktxStream.ngetsize(address(), value); return this; }
         /** Sets the specified value to the {@code destruct} field. */
-        public ktxStream.Buffer destruct(@NativeType("ktxStream_destruct") ktxStream_destructI value) { ktxStream.ndestruct(address(), value); return this; }
+        public ktxStream.Buffer destruct(ktxStream_destruct value) { ktxStream.ndestruct(address(), value); return this; }
         /** Sets the specified value to the {@code type} field. */
         public ktxStream.Buffer type(@NativeType("enum streamType") int value) { ktxStream.ntype(address(), value); return this; }
         /** Sets the specified value to the {@code file} field. */

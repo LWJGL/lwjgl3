@@ -7,17 +7,35 @@ package org.lwjgl.openxr;
 
 import org.jspecify.annotations.*;
 
+import java.lang.foreign.*;
 import java.nio.*;
 
 import org.lwjgl.*;
-
 import org.lwjgl.system.*;
+import org.lwjgl.system.ffm.*;
 
 import static org.lwjgl.system.Checks.*;
-import static org.lwjgl.system.JNI.*;
 import static org.lwjgl.system.MemoryUtil.*;
+import static org.lwjgl.system.ffm.FFM.*;
 
 public class MLMarkerUnderstanding {
+
+    public static final Binding $ = ffmGenerate(Binding.class, XR.LIBRARY_CONFIG);
+
+    @FFMFunctionAddress
+    @FFMPrefix("xr")
+    public interface Binding {
+        int CreateMarkerDetectorML(MemorySegment __functionAddress, @FFMPointer long session, @FFMPointer long createInfo, @FFMPointer long markerDetector);
+        int DestroyMarkerDetectorML(MemorySegment __functionAddress, @FFMPointer long markerDetector);
+        int SnapshotMarkerDetectorML(MemorySegment __functionAddress, @FFMPointer long markerDetector, @FFMPointer long snapshotInfo);
+        int GetMarkerDetectorStateML(MemorySegment __functionAddress, @FFMPointer long markerDetector, @FFMPointer long state);
+        int GetMarkersML(MemorySegment __functionAddress, @FFMPointer long markerDetector, @FFMUnsigned int markerCapacityInput, @FFMPointer long markerCountOutput, @FFMNullable @FFMPointer long markers);
+        int GetMarkerReprojectionErrorML(MemorySegment __functionAddress, @FFMPointer long markerDetector, long marker, @FFMPointer long reprojectionErrorMeters);
+        int GetMarkerLengthML(MemorySegment __functionAddress, @FFMPointer long markerDetector, long marker, @FFMPointer long meters);
+        int GetMarkerNumberML(MemorySegment __functionAddress, @FFMPointer long markerDetector, long marker, @FFMPointer long number);
+        int GetMarkerStringML(MemorySegment __functionAddress, @FFMPointer long markerDetector, long marker, @FFMUnsigned int bufferCapacityInput, @FFMPointer long bufferCountOutput, @FFMNullable @FFMPointer long buffer);
+        int CreateMarkerSpaceML(MemorySegment __functionAddress, @FFMPointer long session, @FFMPointer long createInfo, @FFMPointer long space);
+    }
 
     public static final int XR_ML_marker_understanding_SPEC_VERSION = 1;
 
@@ -123,16 +141,12 @@ public class MLMarkerUnderstanding {
 
     /** {@code XrResult xrCreateMarkerDetectorML(XrSession session, XrMarkerDetectorCreateInfoML const * createInfo, XrMarkerDetectorML * markerDetector)} */
     public static int nxrCreateMarkerDetectorML(XrSession session, long createInfo, long markerDetector) {
-        long __functionAddress = session.getCapabilities().xrCreateMarkerDetectorML;
-        if (CHECKS) {
-            check(__functionAddress);
-        }
-        return callPPPI(session.address(), createInfo, markerDetector, __functionAddress);
+        var __functionAddress = session.capabilities().xrCreateMarkerDetectorML;
+        return $.CreateMarkerDetectorML(__functionAddress, session.address(), createInfo, markerDetector);
     }
 
     /** {@code XrResult xrCreateMarkerDetectorML(XrSession session, XrMarkerDetectorCreateInfoML const * createInfo, XrMarkerDetectorML * markerDetector)} */
-    @NativeType("XrResult")
-    public static int xrCreateMarkerDetectorML(XrSession session, @NativeType("XrMarkerDetectorCreateInfoML const *") XrMarkerDetectorCreateInfoML createInfo, @NativeType("XrMarkerDetectorML *") PointerBuffer markerDetector) {
+    public static @NativeType("XrResult") int xrCreateMarkerDetectorML(XrSession session, @NativeType("XrMarkerDetectorCreateInfoML const *") XrMarkerDetectorCreateInfoML createInfo, @NativeType("XrMarkerDetectorML *") PointerBuffer markerDetector) {
         if (CHECKS) {
             check(markerDetector, 1);
         }
@@ -142,29 +156,21 @@ public class MLMarkerUnderstanding {
     // --- [ xrDestroyMarkerDetectorML ] ---
 
     /** {@code XrResult xrDestroyMarkerDetectorML(XrMarkerDetectorML markerDetector)} */
-    @NativeType("XrResult")
-    public static int xrDestroyMarkerDetectorML(XrMarkerDetectorML markerDetector) {
-        long __functionAddress = markerDetector.getCapabilities().xrDestroyMarkerDetectorML;
-        if (CHECKS) {
-            check(__functionAddress);
-        }
-        return callPI(markerDetector.address(), __functionAddress);
+    public static @NativeType("XrResult") int xrDestroyMarkerDetectorML(XrMarkerDetectorML markerDetector) {
+        var __functionAddress = markerDetector.capabilities().xrDestroyMarkerDetectorML;
+        return $.DestroyMarkerDetectorML(__functionAddress, markerDetector.address());
     }
 
     // --- [ xrSnapshotMarkerDetectorML ] ---
 
     /** {@code XrResult xrSnapshotMarkerDetectorML(XrMarkerDetectorML markerDetector, XrMarkerDetectorSnapshotInfoML * snapshotInfo)} */
     public static int nxrSnapshotMarkerDetectorML(XrMarkerDetectorML markerDetector, long snapshotInfo) {
-        long __functionAddress = markerDetector.getCapabilities().xrSnapshotMarkerDetectorML;
-        if (CHECKS) {
-            check(__functionAddress);
-        }
-        return callPPI(markerDetector.address(), snapshotInfo, __functionAddress);
+        var __functionAddress = markerDetector.capabilities().xrSnapshotMarkerDetectorML;
+        return $.SnapshotMarkerDetectorML(__functionAddress, markerDetector.address(), snapshotInfo);
     }
 
     /** {@code XrResult xrSnapshotMarkerDetectorML(XrMarkerDetectorML markerDetector, XrMarkerDetectorSnapshotInfoML * snapshotInfo)} */
-    @NativeType("XrResult")
-    public static int xrSnapshotMarkerDetectorML(XrMarkerDetectorML markerDetector, @NativeType("XrMarkerDetectorSnapshotInfoML *") XrMarkerDetectorSnapshotInfoML snapshotInfo) {
+    public static @NativeType("XrResult") int xrSnapshotMarkerDetectorML(XrMarkerDetectorML markerDetector, @NativeType("XrMarkerDetectorSnapshotInfoML *") XrMarkerDetectorSnapshotInfoML snapshotInfo) {
         return nxrSnapshotMarkerDetectorML(markerDetector, snapshotInfo.address());
     }
 
@@ -172,16 +178,12 @@ public class MLMarkerUnderstanding {
 
     /** {@code XrResult xrGetMarkerDetectorStateML(XrMarkerDetectorML markerDetector, XrMarkerDetectorStateML * state)} */
     public static int nxrGetMarkerDetectorStateML(XrMarkerDetectorML markerDetector, long state) {
-        long __functionAddress = markerDetector.getCapabilities().xrGetMarkerDetectorStateML;
-        if (CHECKS) {
-            check(__functionAddress);
-        }
-        return callPPI(markerDetector.address(), state, __functionAddress);
+        var __functionAddress = markerDetector.capabilities().xrGetMarkerDetectorStateML;
+        return $.GetMarkerDetectorStateML(__functionAddress, markerDetector.address(), state);
     }
 
     /** {@code XrResult xrGetMarkerDetectorStateML(XrMarkerDetectorML markerDetector, XrMarkerDetectorStateML * state)} */
-    @NativeType("XrResult")
-    public static int xrGetMarkerDetectorStateML(XrMarkerDetectorML markerDetector, @NativeType("XrMarkerDetectorStateML *") XrMarkerDetectorStateML state) {
+    public static @NativeType("XrResult") int xrGetMarkerDetectorStateML(XrMarkerDetectorML markerDetector, @NativeType("XrMarkerDetectorStateML *") XrMarkerDetectorStateML state) {
         return nxrGetMarkerDetectorStateML(markerDetector, state.address());
     }
 
@@ -189,16 +191,12 @@ public class MLMarkerUnderstanding {
 
     /** {@code XrResult xrGetMarkersML(XrMarkerDetectorML markerDetector, uint32_t markerCapacityInput, uint32_t * markerCountOutput, XrMarkerML * markers)} */
     public static int nxrGetMarkersML(XrMarkerDetectorML markerDetector, int markerCapacityInput, long markerCountOutput, long markers) {
-        long __functionAddress = markerDetector.getCapabilities().xrGetMarkersML;
-        if (CHECKS) {
-            check(__functionAddress);
-        }
-        return callPPPI(markerDetector.address(), markerCapacityInput, markerCountOutput, markers, __functionAddress);
+        var __functionAddress = markerDetector.capabilities().xrGetMarkersML;
+        return $.GetMarkersML(__functionAddress, markerDetector.address(), markerCapacityInput, markerCountOutput, markers);
     }
 
     /** {@code XrResult xrGetMarkersML(XrMarkerDetectorML markerDetector, uint32_t markerCapacityInput, uint32_t * markerCountOutput, XrMarkerML * markers)} */
-    @NativeType("XrResult")
-    public static int xrGetMarkersML(XrMarkerDetectorML markerDetector, @NativeType("uint32_t *") IntBuffer markerCountOutput, @NativeType("XrMarkerML *") @Nullable LongBuffer markers) {
+    public static @NativeType("XrResult") int xrGetMarkersML(XrMarkerDetectorML markerDetector, @NativeType("uint32_t *") IntBuffer markerCountOutput, @Nullable @NativeType("XrMarkerML *") LongBuffer markers) {
         if (CHECKS) {
             check(markerCountOutput, 1);
         }
@@ -209,16 +207,12 @@ public class MLMarkerUnderstanding {
 
     /** {@code XrResult xrGetMarkerReprojectionErrorML(XrMarkerDetectorML markerDetector, XrMarkerML marker, float * reprojectionErrorMeters)} */
     public static int nxrGetMarkerReprojectionErrorML(XrMarkerDetectorML markerDetector, long marker, long reprojectionErrorMeters) {
-        long __functionAddress = markerDetector.getCapabilities().xrGetMarkerReprojectionErrorML;
-        if (CHECKS) {
-            check(__functionAddress);
-        }
-        return callPJPI(markerDetector.address(), marker, reprojectionErrorMeters, __functionAddress);
+        var __functionAddress = markerDetector.capabilities().xrGetMarkerReprojectionErrorML;
+        return $.GetMarkerReprojectionErrorML(__functionAddress, markerDetector.address(), marker, reprojectionErrorMeters);
     }
 
     /** {@code XrResult xrGetMarkerReprojectionErrorML(XrMarkerDetectorML markerDetector, XrMarkerML marker, float * reprojectionErrorMeters)} */
-    @NativeType("XrResult")
-    public static int xrGetMarkerReprojectionErrorML(XrMarkerDetectorML markerDetector, @NativeType("XrMarkerML") long marker, @NativeType("float *") FloatBuffer reprojectionErrorMeters) {
+    public static @NativeType("XrResult") int xrGetMarkerReprojectionErrorML(XrMarkerDetectorML markerDetector, @NativeType("XrMarkerML") long marker, @NativeType("float *") FloatBuffer reprojectionErrorMeters) {
         if (CHECKS) {
             check(reprojectionErrorMeters, 1);
         }
@@ -229,16 +223,12 @@ public class MLMarkerUnderstanding {
 
     /** {@code XrResult xrGetMarkerLengthML(XrMarkerDetectorML markerDetector, XrMarkerML marker, float * meters)} */
     public static int nxrGetMarkerLengthML(XrMarkerDetectorML markerDetector, long marker, long meters) {
-        long __functionAddress = markerDetector.getCapabilities().xrGetMarkerLengthML;
-        if (CHECKS) {
-            check(__functionAddress);
-        }
-        return callPJPI(markerDetector.address(), marker, meters, __functionAddress);
+        var __functionAddress = markerDetector.capabilities().xrGetMarkerLengthML;
+        return $.GetMarkerLengthML(__functionAddress, markerDetector.address(), marker, meters);
     }
 
     /** {@code XrResult xrGetMarkerLengthML(XrMarkerDetectorML markerDetector, XrMarkerML marker, float * meters)} */
-    @NativeType("XrResult")
-    public static int xrGetMarkerLengthML(XrMarkerDetectorML markerDetector, @NativeType("XrMarkerML") long marker, @NativeType("float *") FloatBuffer meters) {
+    public static @NativeType("XrResult") int xrGetMarkerLengthML(XrMarkerDetectorML markerDetector, @NativeType("XrMarkerML") long marker, @NativeType("float *") FloatBuffer meters) {
         if (CHECKS) {
             check(meters, 1);
         }
@@ -249,16 +239,12 @@ public class MLMarkerUnderstanding {
 
     /** {@code XrResult xrGetMarkerNumberML(XrMarkerDetectorML markerDetector, XrMarkerML marker, uint64_t * number)} */
     public static int nxrGetMarkerNumberML(XrMarkerDetectorML markerDetector, long marker, long number) {
-        long __functionAddress = markerDetector.getCapabilities().xrGetMarkerNumberML;
-        if (CHECKS) {
-            check(__functionAddress);
-        }
-        return callPJPI(markerDetector.address(), marker, number, __functionAddress);
+        var __functionAddress = markerDetector.capabilities().xrGetMarkerNumberML;
+        return $.GetMarkerNumberML(__functionAddress, markerDetector.address(), marker, number);
     }
 
     /** {@code XrResult xrGetMarkerNumberML(XrMarkerDetectorML markerDetector, XrMarkerML marker, uint64_t * number)} */
-    @NativeType("XrResult")
-    public static int xrGetMarkerNumberML(XrMarkerDetectorML markerDetector, @NativeType("XrMarkerML") long marker, @NativeType("uint64_t *") LongBuffer number) {
+    public static @NativeType("XrResult") int xrGetMarkerNumberML(XrMarkerDetectorML markerDetector, @NativeType("XrMarkerML") long marker, @NativeType("uint64_t *") LongBuffer number) {
         if (CHECKS) {
             check(number, 1);
         }
@@ -269,16 +255,12 @@ public class MLMarkerUnderstanding {
 
     /** {@code XrResult xrGetMarkerStringML(XrMarkerDetectorML markerDetector, XrMarkerML marker, uint32_t bufferCapacityInput, uint32_t * bufferCountOutput, char * buffer)} */
     public static int nxrGetMarkerStringML(XrMarkerDetectorML markerDetector, long marker, int bufferCapacityInput, long bufferCountOutput, long buffer) {
-        long __functionAddress = markerDetector.getCapabilities().xrGetMarkerStringML;
-        if (CHECKS) {
-            check(__functionAddress);
-        }
-        return callPJPPI(markerDetector.address(), marker, bufferCapacityInput, bufferCountOutput, buffer, __functionAddress);
+        var __functionAddress = markerDetector.capabilities().xrGetMarkerStringML;
+        return $.GetMarkerStringML(__functionAddress, markerDetector.address(), marker, bufferCapacityInput, bufferCountOutput, buffer);
     }
 
     /** {@code XrResult xrGetMarkerStringML(XrMarkerDetectorML markerDetector, XrMarkerML marker, uint32_t bufferCapacityInput, uint32_t * bufferCountOutput, char * buffer)} */
-    @NativeType("XrResult")
-    public static int xrGetMarkerStringML(XrMarkerDetectorML markerDetector, @NativeType("XrMarkerML") long marker, @NativeType("uint32_t *") IntBuffer bufferCountOutput, @NativeType("char *") @Nullable ByteBuffer buffer) {
+    public static @NativeType("XrResult") int xrGetMarkerStringML(XrMarkerDetectorML markerDetector, @NativeType("XrMarkerML") long marker, @NativeType("uint32_t *") IntBuffer bufferCountOutput, @Nullable @NativeType("char *") ByteBuffer buffer) {
         if (CHECKS) {
             check(bufferCountOutput, 1);
         }
@@ -289,17 +271,15 @@ public class MLMarkerUnderstanding {
 
     /** {@code XrResult xrCreateMarkerSpaceML(XrSession session, XrMarkerSpaceCreateInfoML const * createInfo, XrSpace * space)} */
     public static int nxrCreateMarkerSpaceML(XrSession session, long createInfo, long space) {
-        long __functionAddress = session.getCapabilities().xrCreateMarkerSpaceML;
+        var __functionAddress = session.capabilities().xrCreateMarkerSpaceML;
         if (CHECKS) {
-            check(__functionAddress);
             XrMarkerSpaceCreateInfoML.validate(createInfo);
         }
-        return callPPPI(session.address(), createInfo, space, __functionAddress);
+        return $.CreateMarkerSpaceML(__functionAddress, session.address(), createInfo, space);
     }
 
     /** {@code XrResult xrCreateMarkerSpaceML(XrSession session, XrMarkerSpaceCreateInfoML const * createInfo, XrSpace * space)} */
-    @NativeType("XrResult")
-    public static int xrCreateMarkerSpaceML(XrSession session, @NativeType("XrMarkerSpaceCreateInfoML const *") XrMarkerSpaceCreateInfoML createInfo, @NativeType("XrSpace *") PointerBuffer space) {
+    public static @NativeType("XrResult") int xrCreateMarkerSpaceML(XrSession session, @NativeType("XrMarkerSpaceCreateInfoML const *") XrMarkerSpaceCreateInfoML createInfo, @NativeType("XrSpace *") PointerBuffer space) {
         if (CHECKS) {
             check(space, 1);
         }

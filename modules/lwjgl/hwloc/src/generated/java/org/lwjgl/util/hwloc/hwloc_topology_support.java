@@ -39,7 +39,7 @@ public class hwloc_topology_support extends Struct<hwloc_topology_support> {
         MISC;
 
     static {
-        Layout layout = __struct(
+        var layout = __struct(
             __member(POINTER_SIZE),
             __member(POINTER_SIZE),
             __member(POINTER_SIZE),
@@ -71,24 +71,21 @@ public class hwloc_topology_support extends Struct<hwloc_topology_support> {
      * <p>The created instance holds a strong reference to the container object.</p>
      */
     public hwloc_topology_support(ByteBuffer container) {
-        super(memAddress(container), __checkContainer(container, SIZEOF));
+        __checkContainer(container, SIZEOF);
+        super(memAddress(container), container);
     }
 
     @Override
     public int sizeof() { return SIZEOF; }
 
     /** @return a {@link hwloc_topology_discovery_support} view of the struct pointed to by the {@code discovery} field. */
-    @NativeType("struct hwloc_topology_discovery_support *")
-    public hwloc_topology_discovery_support discovery() { return ndiscovery(address()); }
+    public @NativeType("struct hwloc_topology_discovery_support *") hwloc_topology_discovery_support discovery() { return ndiscovery(address()); }
     /** @return a {@link hwloc_topology_cpubind_support} view of the struct pointed to by the {@code cpubind} field. */
-    @NativeType("struct hwloc_topology_cpubind_support *")
-    public hwloc_topology_cpubind_support cpubind() { return ncpubind(address()); }
+    public @NativeType("struct hwloc_topology_cpubind_support *") hwloc_topology_cpubind_support cpubind() { return ncpubind(address()); }
     /** @return a {@link hwloc_topology_membind_support} view of the struct pointed to by the {@code membind} field. */
-    @NativeType("struct hwloc_topology_membind_support *")
-    public hwloc_topology_membind_support membind() { return nmembind(address()); }
+    public @NativeType("struct hwloc_topology_membind_support *") hwloc_topology_membind_support membind() { return nmembind(address()); }
     /** @return a {@link hwloc_topology_misc_support} view of the struct pointed to by the {@code misc} field. */
-    @NativeType("struct hwloc_topology_misc_support *")
-    public hwloc_topology_misc_support misc() { return nmisc(address()); }
+    public @NativeType("struct hwloc_topology_misc_support *") hwloc_topology_misc_support misc() { return nmisc(address()); }
 
     // -----------------------------------
 
@@ -119,13 +116,13 @@ public class hwloc_topology_support extends Struct<hwloc_topology_support> {
 
     // -----------------------------------
 
-    /** Unsafe version of {@link #discovery}. */
+    /** Unsafe version of {@link #discovery() discovery}. */
     public static hwloc_topology_discovery_support ndiscovery(long struct) { return hwloc_topology_discovery_support.create(memGetAddress(struct + hwloc_topology_support.DISCOVERY)); }
-    /** Unsafe version of {@link #cpubind}. */
+    /** Unsafe version of {@link #cpubind() cpubind}. */
     public static hwloc_topology_cpubind_support ncpubind(long struct) { return hwloc_topology_cpubind_support.create(memGetAddress(struct + hwloc_topology_support.CPUBIND)); }
-    /** Unsafe version of {@link #membind}. */
+    /** Unsafe version of {@link #membind() membind}. */
     public static hwloc_topology_membind_support nmembind(long struct) { return hwloc_topology_membind_support.create(memGetAddress(struct + hwloc_topology_support.MEMBIND)); }
-    /** Unsafe version of {@link #misc}. */
+    /** Unsafe version of {@link #misc() misc}. */
     public static hwloc_topology_misc_support nmisc(long struct) { return hwloc_topology_misc_support.create(memGetAddress(struct + hwloc_topology_support.MISC)); }
 
     // -----------------------------------
@@ -172,17 +169,13 @@ public class hwloc_topology_support extends Struct<hwloc_topology_support> {
         }
 
         /** @return a {@link hwloc_topology_discovery_support} view of the struct pointed to by the {@code discovery} field. */
-        @NativeType("struct hwloc_topology_discovery_support *")
-        public hwloc_topology_discovery_support discovery() { return hwloc_topology_support.ndiscovery(address()); }
+        public @NativeType("struct hwloc_topology_discovery_support *") hwloc_topology_discovery_support discovery() { return hwloc_topology_support.ndiscovery(address()); }
         /** @return a {@link hwloc_topology_cpubind_support} view of the struct pointed to by the {@code cpubind} field. */
-        @NativeType("struct hwloc_topology_cpubind_support *")
-        public hwloc_topology_cpubind_support cpubind() { return hwloc_topology_support.ncpubind(address()); }
+        public @NativeType("struct hwloc_topology_cpubind_support *") hwloc_topology_cpubind_support cpubind() { return hwloc_topology_support.ncpubind(address()); }
         /** @return a {@link hwloc_topology_membind_support} view of the struct pointed to by the {@code membind} field. */
-        @NativeType("struct hwloc_topology_membind_support *")
-        public hwloc_topology_membind_support membind() { return hwloc_topology_support.nmembind(address()); }
+        public @NativeType("struct hwloc_topology_membind_support *") hwloc_topology_membind_support membind() { return hwloc_topology_support.nmembind(address()); }
         /** @return a {@link hwloc_topology_misc_support} view of the struct pointed to by the {@code misc} field. */
-        @NativeType("struct hwloc_topology_misc_support *")
-        public hwloc_topology_misc_support misc() { return hwloc_topology_support.nmisc(address()); }
+        public @NativeType("struct hwloc_topology_misc_support *") hwloc_topology_misc_support misc() { return hwloc_topology_support.nmisc(address()); }
 
     }
 

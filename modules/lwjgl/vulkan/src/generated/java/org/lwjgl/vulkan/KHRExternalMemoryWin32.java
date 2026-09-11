@@ -5,17 +5,26 @@
  */
 package org.lwjgl.vulkan;
 
-import org.lwjgl.*;
+import java.lang.foreign.*;
 
+import org.lwjgl.*;
 import org.lwjgl.system.*;
+import org.lwjgl.system.ffm.*;
 
 import static org.lwjgl.system.Checks.*;
-import static org.lwjgl.system.JNI.*;
 import static org.lwjgl.system.MemoryUtil.*;
-
-import org.lwjgl.system.windows.*;
+import static org.lwjgl.system.ffm.FFM.*;
 
 public class KHRExternalMemoryWin32 {
+
+    public static final Binding $ = ffmGenerate(Binding.class, VK.LIBRARY_CONFIG);
+
+    @FFMFunctionAddress
+    @FFMPrefix("vk")
+    public interface Binding {
+        int GetMemoryWin32HandleKHR(MemorySegment __functionAddress, @FFMPointer long device, @FFMPointer long pGetWin32HandleInfo, @FFMPointer long pHandle);
+        int GetMemoryWin32HandlePropertiesKHR(MemorySegment __functionAddress, @FFMPointer long device, @FFMUnsigned int handleType, @FFMPointer long handle, @FFMPointer long pMemoryWin32HandleProperties);
+    }
 
     public static final int VK_KHR_EXTERNAL_MEMORY_WIN32_SPEC_VERSION = 1;
 
@@ -35,16 +44,12 @@ public class KHRExternalMemoryWin32 {
 
     /** {@code VkResult vkGetMemoryWin32HandleKHR(VkDevice device, VkMemoryGetWin32HandleInfoKHR const * pGetWin32HandleInfo, HANDLE * pHandle)} */
     public static int nvkGetMemoryWin32HandleKHR(VkDevice device, long pGetWin32HandleInfo, long pHandle) {
-        long __functionAddress = device.getCapabilities().vkGetMemoryWin32HandleKHR;
-        if (CHECKS) {
-            check(__functionAddress);
-        }
-        return callPPPI(device.address(), pGetWin32HandleInfo, pHandle, __functionAddress);
+        var __functionAddress = device.capabilities().vkGetMemoryWin32HandleKHR;
+        return $.GetMemoryWin32HandleKHR(__functionAddress, device.address(), pGetWin32HandleInfo, pHandle);
     }
 
     /** {@code VkResult vkGetMemoryWin32HandleKHR(VkDevice device, VkMemoryGetWin32HandleInfoKHR const * pGetWin32HandleInfo, HANDLE * pHandle)} */
-    @NativeType("VkResult")
-    public static int vkGetMemoryWin32HandleKHR(VkDevice device, @NativeType("VkMemoryGetWin32HandleInfoKHR const *") VkMemoryGetWin32HandleInfoKHR pGetWin32HandleInfo, @NativeType("HANDLE *") PointerBuffer pHandle) {
+    public static @NativeType("VkResult") int vkGetMemoryWin32HandleKHR(VkDevice device, @NativeType("VkMemoryGetWin32HandleInfoKHR const *") VkMemoryGetWin32HandleInfoKHR pGetWin32HandleInfo, @NativeType("HANDLE *") PointerBuffer pHandle) {
         if (CHECKS) {
             check(pHandle, 1);
         }
@@ -55,17 +60,12 @@ public class KHRExternalMemoryWin32 {
 
     /** {@code VkResult vkGetMemoryWin32HandlePropertiesKHR(VkDevice device, VkExternalMemoryHandleTypeFlagBits handleType, HANDLE handle, VkMemoryWin32HandlePropertiesKHR * pMemoryWin32HandleProperties)} */
     public static int nvkGetMemoryWin32HandlePropertiesKHR(VkDevice device, int handleType, long handle, long pMemoryWin32HandleProperties) {
-        long __functionAddress = device.getCapabilities().vkGetMemoryWin32HandlePropertiesKHR;
-        if (CHECKS) {
-            check(__functionAddress);
-            check(handle);
-        }
-        return callPPPI(device.address(), handleType, handle, pMemoryWin32HandleProperties, __functionAddress);
+        var __functionAddress = device.capabilities().vkGetMemoryWin32HandlePropertiesKHR;
+        return $.GetMemoryWin32HandlePropertiesKHR(__functionAddress, device.address(), handleType, handle, pMemoryWin32HandleProperties);
     }
 
     /** {@code VkResult vkGetMemoryWin32HandlePropertiesKHR(VkDevice device, VkExternalMemoryHandleTypeFlagBits handleType, HANDLE handle, VkMemoryWin32HandlePropertiesKHR * pMemoryWin32HandleProperties)} */
-    @NativeType("VkResult")
-    public static int vkGetMemoryWin32HandlePropertiesKHR(VkDevice device, @NativeType("VkExternalMemoryHandleTypeFlagBits") int handleType, @NativeType("HANDLE") long handle, @NativeType("VkMemoryWin32HandlePropertiesKHR *") VkMemoryWin32HandlePropertiesKHR pMemoryWin32HandleProperties) {
+    public static @NativeType("VkResult") int vkGetMemoryWin32HandlePropertiesKHR(VkDevice device, @NativeType("VkExternalMemoryHandleTypeFlagBits") int handleType, @NativeType("HANDLE") long handle, @NativeType("VkMemoryWin32HandlePropertiesKHR *") VkMemoryWin32HandlePropertiesKHR pMemoryWin32HandleProperties) {
         return nvkGetMemoryWin32HandlePropertiesKHR(device, handleType, handle, pMemoryWin32HandleProperties.address());
     }
 

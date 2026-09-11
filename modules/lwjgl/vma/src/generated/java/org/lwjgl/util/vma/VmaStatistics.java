@@ -13,7 +13,6 @@ import org.lwjgl.*;
 import org.lwjgl.system.*;
 
 import static org.lwjgl.system.MemoryUtil.*;
-import static org.lwjgl.system.MemoryStack.*;
 
 /**
  * <pre>{@code
@@ -40,7 +39,7 @@ public class VmaStatistics extends Struct<VmaStatistics> implements NativeResour
         ALLOCATIONBYTES;
 
     static {
-        Layout layout = __struct(
+        var layout = __struct(
             __member(4),
             __member(4),
             __member(8),
@@ -72,24 +71,21 @@ public class VmaStatistics extends Struct<VmaStatistics> implements NativeResour
      * <p>The created instance holds a strong reference to the container object.</p>
      */
     public VmaStatistics(ByteBuffer container) {
-        super(memAddress(container), __checkContainer(container, SIZEOF));
+        __checkContainer(container, SIZEOF);
+        super(memAddress(container), container);
     }
 
     @Override
     public int sizeof() { return SIZEOF; }
 
     /** @return the value of the {@code blockCount} field. */
-    @NativeType("uint32_t")
-    public int blockCount() { return nblockCount(address()); }
+    public @NativeType("uint32_t") int blockCount() { return nblockCount(address()); }
     /** @return the value of the {@code allocationCount} field. */
-    @NativeType("uint32_t")
-    public int allocationCount() { return nallocationCount(address()); }
+    public @NativeType("uint32_t") int allocationCount() { return nallocationCount(address()); }
     /** @return the value of the {@code blockBytes} field. */
-    @NativeType("VkDeviceSize")
-    public long blockBytes() { return nblockBytes(address()); }
+    public @NativeType("VkDeviceSize") long blockBytes() { return nblockBytes(address()); }
     /** @return the value of the {@code allocationBytes} field. */
-    @NativeType("VkDeviceSize")
-    public long allocationBytes() { return nallocationBytes(address()); }
+    public @NativeType("VkDeviceSize") long allocationBytes() { return nallocationBytes(address()); }
 
     // -----------------------------------
 
@@ -105,7 +101,7 @@ public class VmaStatistics extends Struct<VmaStatistics> implements NativeResour
 
     /** Returns a new {@code VmaStatistics} instance allocated with {@link BufferUtils}. */
     public static VmaStatistics create() {
-        ByteBuffer container = BufferUtils.createByteBuffer(SIZEOF);
+        var container = BufferUtils.createByteBuffer(SIZEOF);
         return new VmaStatistics(memAddress(container), container);
     }
 
@@ -143,7 +139,7 @@ public class VmaStatistics extends Struct<VmaStatistics> implements NativeResour
      * @param capacity the buffer capacity
      */
     public static VmaStatistics.Buffer create(int capacity) {
-        ByteBuffer container = __create(capacity, SIZEOF);
+        var container = __create(capacity, SIZEOF);
         return new Buffer(memAddress(container), container, -1, 0, capacity, capacity);
     }
 
@@ -202,13 +198,13 @@ public class VmaStatistics extends Struct<VmaStatistics> implements NativeResour
 
     // -----------------------------------
 
-    /** Unsafe version of {@link #blockCount}. */
+    /** Unsafe version of {@link #blockCount() blockCount}. */
     public static int nblockCount(long struct) { return memGetInt(struct + VmaStatistics.BLOCKCOUNT); }
-    /** Unsafe version of {@link #allocationCount}. */
+    /** Unsafe version of {@link #allocationCount() allocationCount}. */
     public static int nallocationCount(long struct) { return memGetInt(struct + VmaStatistics.ALLOCATIONCOUNT); }
-    /** Unsafe version of {@link #blockBytes}. */
+    /** Unsafe version of {@link #blockBytes() blockBytes}. */
     public static long nblockBytes(long struct) { return memGetLong(struct + VmaStatistics.BLOCKBYTES); }
-    /** Unsafe version of {@link #allocationBytes}. */
+    /** Unsafe version of {@link #allocationBytes() allocationBytes}. */
     public static long nallocationBytes(long struct) { return memGetLong(struct + VmaStatistics.ALLOCATIONBYTES); }
 
     // -----------------------------------
@@ -255,17 +251,13 @@ public class VmaStatistics extends Struct<VmaStatistics> implements NativeResour
         }
 
         /** @return the value of the {@code blockCount} field. */
-        @NativeType("uint32_t")
-        public int blockCount() { return VmaStatistics.nblockCount(address()); }
+        public @NativeType("uint32_t") int blockCount() { return VmaStatistics.nblockCount(address()); }
         /** @return the value of the {@code allocationCount} field. */
-        @NativeType("uint32_t")
-        public int allocationCount() { return VmaStatistics.nallocationCount(address()); }
+        public @NativeType("uint32_t") int allocationCount() { return VmaStatistics.nallocationCount(address()); }
         /** @return the value of the {@code blockBytes} field. */
-        @NativeType("VkDeviceSize")
-        public long blockBytes() { return VmaStatistics.nblockBytes(address()); }
+        public @NativeType("VkDeviceSize") long blockBytes() { return VmaStatistics.nblockBytes(address()); }
         /** @return the value of the {@code allocationBytes} field. */
-        @NativeType("VkDeviceSize")
-        public long allocationBytes() { return VmaStatistics.nallocationBytes(address()); }
+        public @NativeType("VkDeviceSize") long allocationBytes() { return VmaStatistics.nallocationBytes(address()); }
 
     }
 

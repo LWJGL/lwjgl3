@@ -14,8 +14,6 @@ import org.lwjgl.system.*;
 
 import static org.lwjgl.system.Checks.*;
 import static org.lwjgl.system.MemoryUtil.*;
-import static org.lwjgl.system.MemoryStack.*;
-
 import static org.lwjgl.vulkan.VK10.*;
 
 /**
@@ -45,7 +43,7 @@ public class VkPipelineCacheHeaderVersionOne extends Struct<VkPipelineCacheHeade
         PIPELINECACHEUUID;
 
     static {
-        Layout layout = __struct(
+        var layout = __struct(
             __member(4),
             __member(4),
             __member(4),
@@ -79,30 +77,25 @@ public class VkPipelineCacheHeaderVersionOne extends Struct<VkPipelineCacheHeade
      * <p>The created instance holds a strong reference to the container object.</p>
      */
     public VkPipelineCacheHeaderVersionOne(ByteBuffer container) {
-        super(memAddress(container), __checkContainer(container, SIZEOF));
+        __checkContainer(container, SIZEOF);
+        super(memAddress(container), container);
     }
 
     @Override
     public int sizeof() { return SIZEOF; }
 
     /** @return the value of the {@code headerSize} field. */
-    @NativeType("uint32_t")
-    public int headerSize() { return nheaderSize(address()); }
+    public @NativeType("uint32_t") int headerSize() { return nheaderSize(address()); }
     /** @return the value of the {@code headerVersion} field. */
-    @NativeType("VkPipelineCacheHeaderVersion")
-    public int headerVersion() { return nheaderVersion(address()); }
+    public @NativeType("VkPipelineCacheHeaderVersion") int headerVersion() { return nheaderVersion(address()); }
     /** @return the value of the {@code vendorID} field. */
-    @NativeType("uint32_t")
-    public int vendorID() { return nvendorID(address()); }
+    public @NativeType("uint32_t") int vendorID() { return nvendorID(address()); }
     /** @return the value of the {@code deviceID} field. */
-    @NativeType("uint32_t")
-    public int deviceID() { return ndeviceID(address()); }
+    public @NativeType("uint32_t") int deviceID() { return ndeviceID(address()); }
     /** @return a {@link ByteBuffer} view of the {@code pipelineCacheUUID} field. */
-    @NativeType("uint8_t[VK_UUID_SIZE]")
-    public ByteBuffer pipelineCacheUUID() { return npipelineCacheUUID(address()); }
+    public @NativeType("uint8_t[VK_UUID_SIZE]") ByteBuffer pipelineCacheUUID() { return npipelineCacheUUID(address()); }
     /** @return the value at the specified index of the {@code pipelineCacheUUID} field. */
-    @NativeType("uint8_t")
-    public byte pipelineCacheUUID(int index) { return npipelineCacheUUID(address(), index); }
+    public @NativeType("uint8_t") byte pipelineCacheUUID(int index) { return npipelineCacheUUID(address(), index); }
 
     /** Sets the specified value to the {@code headerSize} field. */
     public VkPipelineCacheHeaderVersionOne headerSize(@NativeType("uint32_t") int value) { nheaderSize(address(), value); return this; }
@@ -130,7 +123,6 @@ public class VkPipelineCacheHeaderVersionOne extends Struct<VkPipelineCacheHeade
         vendorID(vendorID);
         deviceID(deviceID);
         pipelineCacheUUID(pipelineCacheUUID);
-
         return this;
     }
 
@@ -160,7 +152,7 @@ public class VkPipelineCacheHeaderVersionOne extends Struct<VkPipelineCacheHeade
 
     /** Returns a new {@code VkPipelineCacheHeaderVersionOne} instance allocated with {@link BufferUtils}. */
     public static VkPipelineCacheHeaderVersionOne create() {
-        ByteBuffer container = BufferUtils.createByteBuffer(SIZEOF);
+        var container = BufferUtils.createByteBuffer(SIZEOF);
         return new VkPipelineCacheHeaderVersionOne(memAddress(container), container);
     }
 
@@ -198,7 +190,7 @@ public class VkPipelineCacheHeaderVersionOne extends Struct<VkPipelineCacheHeade
      * @param capacity the buffer capacity
      */
     public static VkPipelineCacheHeaderVersionOne.Buffer create(int capacity) {
-        ByteBuffer container = __create(capacity, SIZEOF);
+        var container = __create(capacity, SIZEOF);
         return new Buffer(memAddress(container), container, -1, 0, capacity, capacity);
     }
 
@@ -257,20 +249,18 @@ public class VkPipelineCacheHeaderVersionOne extends Struct<VkPipelineCacheHeade
 
     // -----------------------------------
 
-    /** Unsafe version of {@link #headerSize}. */
+    /** Unsafe version of {@link #headerSize() headerSize}. */
     public static int nheaderSize(long struct) { return memGetInt(struct + VkPipelineCacheHeaderVersionOne.HEADERSIZE); }
-    /** Unsafe version of {@link #headerVersion}. */
+    /** Unsafe version of {@link #headerVersion() headerVersion}. */
     public static int nheaderVersion(long struct) { return memGetInt(struct + VkPipelineCacheHeaderVersionOne.HEADERVERSION); }
-    /** Unsafe version of {@link #vendorID}. */
+    /** Unsafe version of {@link #vendorID() vendorID}. */
     public static int nvendorID(long struct) { return memGetInt(struct + VkPipelineCacheHeaderVersionOne.VENDORID); }
-    /** Unsafe version of {@link #deviceID}. */
+    /** Unsafe version of {@link #deviceID() deviceID}. */
     public static int ndeviceID(long struct) { return memGetInt(struct + VkPipelineCacheHeaderVersionOne.DEVICEID); }
-    /** Unsafe version of {@link #pipelineCacheUUID}. */
+    /** Unsafe version of {@link #pipelineCacheUUID() pipelineCacheUUID}. */
     public static ByteBuffer npipelineCacheUUID(long struct) { return memByteBuffer(struct + VkPipelineCacheHeaderVersionOne.PIPELINECACHEUUID, VK_UUID_SIZE); }
     /** Unsafe version of {@link #pipelineCacheUUID(int) pipelineCacheUUID}. */
-    public static byte npipelineCacheUUID(long struct, int index) {
-        return memGetByte(struct + VkPipelineCacheHeaderVersionOne.PIPELINECACHEUUID + check(index, VK_UUID_SIZE) * 1);
-    }
+    public static byte npipelineCacheUUID(long struct, int index) { return memGetByte(struct + VkPipelineCacheHeaderVersionOne.PIPELINECACHEUUID + check(index, VK_UUID_SIZE) * 1); }
 
     /** Unsafe version of {@link #headerSize(int) headerSize}. */
     public static void nheaderSize(long struct, int value) { memPutInt(struct + VkPipelineCacheHeaderVersionOne.HEADERSIZE, value); }
@@ -282,13 +272,13 @@ public class VkPipelineCacheHeaderVersionOne extends Struct<VkPipelineCacheHeade
     public static void ndeviceID(long struct, int value) { memPutInt(struct + VkPipelineCacheHeaderVersionOne.DEVICEID, value); }
     /** Unsafe version of {@link #pipelineCacheUUID(ByteBuffer) pipelineCacheUUID}. */
     public static void npipelineCacheUUID(long struct, ByteBuffer value) {
-        if (CHECKS) { checkGT(value, VK_UUID_SIZE); }
+        if (CHECKS) {
+            checkGT(value, VK_UUID_SIZE);
+        }
         memCopy(memAddress(value), struct + VkPipelineCacheHeaderVersionOne.PIPELINECACHEUUID, value.remaining() * 1);
     }
     /** Unsafe version of {@link #pipelineCacheUUID(int, byte) pipelineCacheUUID}. */
-    public static void npipelineCacheUUID(long struct, int index, byte value) {
-        memPutByte(struct + VkPipelineCacheHeaderVersionOne.PIPELINECACHEUUID + check(index, VK_UUID_SIZE) * 1, value);
-    }
+    public static void npipelineCacheUUID(long struct, int index, byte value) { memPutByte(struct + VkPipelineCacheHeaderVersionOne.PIPELINECACHEUUID + check(index, VK_UUID_SIZE) * 1, value); }
 
     // -----------------------------------
 
@@ -334,23 +324,17 @@ public class VkPipelineCacheHeaderVersionOne extends Struct<VkPipelineCacheHeade
         }
 
         /** @return the value of the {@code headerSize} field. */
-        @NativeType("uint32_t")
-        public int headerSize() { return VkPipelineCacheHeaderVersionOne.nheaderSize(address()); }
+        public @NativeType("uint32_t") int headerSize() { return VkPipelineCacheHeaderVersionOne.nheaderSize(address()); }
         /** @return the value of the {@code headerVersion} field. */
-        @NativeType("VkPipelineCacheHeaderVersion")
-        public int headerVersion() { return VkPipelineCacheHeaderVersionOne.nheaderVersion(address()); }
+        public @NativeType("VkPipelineCacheHeaderVersion") int headerVersion() { return VkPipelineCacheHeaderVersionOne.nheaderVersion(address()); }
         /** @return the value of the {@code vendorID} field. */
-        @NativeType("uint32_t")
-        public int vendorID() { return VkPipelineCacheHeaderVersionOne.nvendorID(address()); }
+        public @NativeType("uint32_t") int vendorID() { return VkPipelineCacheHeaderVersionOne.nvendorID(address()); }
         /** @return the value of the {@code deviceID} field. */
-        @NativeType("uint32_t")
-        public int deviceID() { return VkPipelineCacheHeaderVersionOne.ndeviceID(address()); }
+        public @NativeType("uint32_t") int deviceID() { return VkPipelineCacheHeaderVersionOne.ndeviceID(address()); }
         /** @return a {@link ByteBuffer} view of the {@code pipelineCacheUUID} field. */
-        @NativeType("uint8_t[VK_UUID_SIZE]")
-        public ByteBuffer pipelineCacheUUID() { return VkPipelineCacheHeaderVersionOne.npipelineCacheUUID(address()); }
+        public @NativeType("uint8_t[VK_UUID_SIZE]") ByteBuffer pipelineCacheUUID() { return VkPipelineCacheHeaderVersionOne.npipelineCacheUUID(address()); }
         /** @return the value at the specified index of the {@code pipelineCacheUUID} field. */
-        @NativeType("uint8_t")
-        public byte pipelineCacheUUID(int index) { return VkPipelineCacheHeaderVersionOne.npipelineCacheUUID(address(), index); }
+        public @NativeType("uint8_t") byte pipelineCacheUUID(int index) { return VkPipelineCacheHeaderVersionOne.npipelineCacheUUID(address(), index); }
 
         /** Sets the specified value to the {@code headerSize} field. */
         public VkPipelineCacheHeaderVersionOne.Buffer headerSize(@NativeType("uint32_t") int value) { VkPipelineCacheHeaderVersionOne.nheaderSize(address(), value); return this; }

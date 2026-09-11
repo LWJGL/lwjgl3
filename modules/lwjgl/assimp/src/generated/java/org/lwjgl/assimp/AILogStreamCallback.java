@@ -8,41 +8,31 @@ package org.lwjgl.assimp;
 import org.jspecify.annotations.*;
 
 import org.lwjgl.system.*;
+import org.lwjgl.system.ffm.*;
 
 import static org.lwjgl.system.MemoryUtil.*;
+import static org.lwjgl.system.ffm.FFM.*;
 
 /** Callback function: {@link #invoke aiLogStreamCallback} */
-public abstract class AILogStreamCallback extends Callback implements AILogStreamCallbackI {
+@FunctionalInterface
+@NativeType("aiLogStreamCallback")
+public interface AILogStreamCallback extends Callback {
 
-    /**
-     * Creates a {@code AILogStreamCallback} instance from the specified function pointer.
-     *
-     * @return the new {@code AILogStreamCallback}
-     */
-    public static AILogStreamCallback create(long functionPointer) { return create(Callback.get(functionPointer), functionPointer); }
+    UpcallBinder<AILogStreamCallback> $ = ffmUpcall(AILogStreamCallback.class, Assimp.LazyInit.BINDER_CONFIG);
+
+    @Override
+    default UpcallBinder<AILogStreamCallback> binder() { return $; }
+
+    /** Creates a {@code AILogStreamCallback} instance from the specified function pointer. */
+    static AILogStreamCallback create(long functionPointer) { return $.container(Upcalls.get(functionPointer), functionPointer); }
 
     /** Like {@link #create(long) create}, but returns {@code null} if {@code functionPointer} is {@code NULL}. */
-    public static @Nullable AILogStreamCallback createSafe(long functionPointer) { return functionPointer == NULL ? null : create(functionPointer); }
+    static @Nullable AILogStreamCallback createSafe(long functionPointer) { return functionPointer == NULL ? null : create(functionPointer); }
 
-    /** Creates a {@code AILogStreamCallback} instance that delegates to the specified {@code AILogStreamCallbackI} instance. */
-    public static AILogStreamCallback create(AILogStreamCallbackI instance) { return create(instance, instance.address()); }
+    /** Creates a {@code AILogStreamCallback} instance that delegates to the specified callback. */
+    static AILogStreamCallback create(AILogStreamCallback instance) { return $.container(instance, instance.address()); }
 
-    private static AILogStreamCallback create(AILogStreamCallbackI instance, long functionPointer) {
-        return instance instanceof AILogStreamCallback
-            ? (AILogStreamCallback)instance
-            : new AILogStreamCallback(functionPointer) {
-                @Override public void invoke(long message, long user) {
-                    instance.invoke(message, user);
-                }
-            };
-    }
-
-    protected AILogStreamCallback() {
-        super(DESCRIPTOR);
-    }
-
-    AILogStreamCallback(long functionPointer) {
-        super(functionPointer);
-    }
+    /** {@code void (* aiLogStreamCallback) (char const * message, char * user)} */
+    void invoke(@FFMPointer @NativeType("char const *") long message, @FFMPointer @NativeType("char *") long user);
 
 }

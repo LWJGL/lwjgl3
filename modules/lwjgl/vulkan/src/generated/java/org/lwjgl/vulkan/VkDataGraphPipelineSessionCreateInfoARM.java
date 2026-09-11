@@ -13,7 +13,6 @@ import org.lwjgl.*;
 import org.lwjgl.system.*;
 
 import static org.lwjgl.system.MemoryUtil.*;
-import static org.lwjgl.system.MemoryStack.*;
 
 /**
  * <pre>{@code
@@ -40,7 +39,7 @@ public class VkDataGraphPipelineSessionCreateInfoARM extends Struct<VkDataGraphP
         DATAGRAPHPIPELINE;
 
     static {
-        Layout layout = __struct(
+        var layout = __struct(
             __member(4),
             __member(POINTER_SIZE),
             __member(8),
@@ -72,24 +71,21 @@ public class VkDataGraphPipelineSessionCreateInfoARM extends Struct<VkDataGraphP
      * <p>The created instance holds a strong reference to the container object.</p>
      */
     public VkDataGraphPipelineSessionCreateInfoARM(ByteBuffer container) {
-        super(memAddress(container), __checkContainer(container, SIZEOF));
+        __checkContainer(container, SIZEOF);
+        super(memAddress(container), container);
     }
 
     @Override
     public int sizeof() { return SIZEOF; }
 
     /** @return the value of the {@code sType} field. */
-    @NativeType("VkStructureType")
-    public int sType() { return nsType(address()); }
+    public @NativeType("VkStructureType") int sType() { return nsType(address()); }
     /** @return the value of the {@code pNext} field. */
-    @NativeType("void const *")
-    public long pNext() { return npNext(address()); }
+    public @NativeType("void const *") long pNext() { return npNext(address()); }
     /** @return the value of the {@code flags} field. */
-    @NativeType("VkDataGraphPipelineSessionCreateFlagsARM")
-    public long flags() { return nflags(address()); }
+    public @NativeType("VkDataGraphPipelineSessionCreateFlagsARM") long flags() { return nflags(address()); }
     /** @return the value of the {@code dataGraphPipeline} field. */
-    @NativeType("VkPipeline")
-    public long dataGraphPipeline() { return ndataGraphPipeline(address()); }
+    public @NativeType("VkPipeline") long dataGraphPipeline() { return ndataGraphPipeline(address()); }
 
     /** Sets the specified value to the {@code sType} field. */
     public VkDataGraphPipelineSessionCreateInfoARM sType(@NativeType("VkStructureType") int value) { nsType(address(), value); return this; }
@@ -115,7 +111,6 @@ public class VkDataGraphPipelineSessionCreateInfoARM extends Struct<VkDataGraphP
         pNext(pNext);
         flags(flags);
         dataGraphPipeline(dataGraphPipeline);
-
         return this;
     }
 
@@ -145,7 +140,7 @@ public class VkDataGraphPipelineSessionCreateInfoARM extends Struct<VkDataGraphP
 
     /** Returns a new {@code VkDataGraphPipelineSessionCreateInfoARM} instance allocated with {@link BufferUtils}. */
     public static VkDataGraphPipelineSessionCreateInfoARM create() {
-        ByteBuffer container = BufferUtils.createByteBuffer(SIZEOF);
+        var container = BufferUtils.createByteBuffer(SIZEOF);
         return new VkDataGraphPipelineSessionCreateInfoARM(memAddress(container), container);
     }
 
@@ -183,7 +178,7 @@ public class VkDataGraphPipelineSessionCreateInfoARM extends Struct<VkDataGraphP
      * @param capacity the buffer capacity
      */
     public static VkDataGraphPipelineSessionCreateInfoARM.Buffer create(int capacity) {
-        ByteBuffer container = __create(capacity, SIZEOF);
+        var container = __create(capacity, SIZEOF);
         return new Buffer(memAddress(container), container, -1, 0, capacity, capacity);
     }
 
@@ -242,13 +237,13 @@ public class VkDataGraphPipelineSessionCreateInfoARM extends Struct<VkDataGraphP
 
     // -----------------------------------
 
-    /** Unsafe version of {@link #sType}. */
+    /** Unsafe version of {@link #sType() sType}. */
     public static int nsType(long struct) { return memGetInt(struct + VkDataGraphPipelineSessionCreateInfoARM.STYPE); }
-    /** Unsafe version of {@link #pNext}. */
+    /** Unsafe version of {@link #pNext() pNext}. */
     public static long npNext(long struct) { return memGetAddress(struct + VkDataGraphPipelineSessionCreateInfoARM.PNEXT); }
-    /** Unsafe version of {@link #flags}. */
+    /** Unsafe version of {@link #flags() flags}. */
     public static long nflags(long struct) { return memGetLong(struct + VkDataGraphPipelineSessionCreateInfoARM.FLAGS); }
-    /** Unsafe version of {@link #dataGraphPipeline}. */
+    /** Unsafe version of {@link #dataGraphPipeline() dataGraphPipeline}. */
     public static long ndataGraphPipeline(long struct) { return memGetLong(struct + VkDataGraphPipelineSessionCreateInfoARM.DATAGRAPHPIPELINE); }
 
     /** Unsafe version of {@link #sType(int) sType}. */
@@ -304,17 +299,13 @@ public class VkDataGraphPipelineSessionCreateInfoARM extends Struct<VkDataGraphP
         }
 
         /** @return the value of the {@code sType} field. */
-        @NativeType("VkStructureType")
-        public int sType() { return VkDataGraphPipelineSessionCreateInfoARM.nsType(address()); }
+        public @NativeType("VkStructureType") int sType() { return VkDataGraphPipelineSessionCreateInfoARM.nsType(address()); }
         /** @return the value of the {@code pNext} field. */
-        @NativeType("void const *")
-        public long pNext() { return VkDataGraphPipelineSessionCreateInfoARM.npNext(address()); }
+        public @NativeType("void const *") long pNext() { return VkDataGraphPipelineSessionCreateInfoARM.npNext(address()); }
         /** @return the value of the {@code flags} field. */
-        @NativeType("VkDataGraphPipelineSessionCreateFlagsARM")
-        public long flags() { return VkDataGraphPipelineSessionCreateInfoARM.nflags(address()); }
+        public @NativeType("VkDataGraphPipelineSessionCreateFlagsARM") long flags() { return VkDataGraphPipelineSessionCreateInfoARM.nflags(address()); }
         /** @return the value of the {@code dataGraphPipeline} field. */
-        @NativeType("VkPipeline")
-        public long dataGraphPipeline() { return VkDataGraphPipelineSessionCreateInfoARM.ndataGraphPipeline(address()); }
+        public @NativeType("VkPipeline") long dataGraphPipeline() { return VkDataGraphPipelineSessionCreateInfoARM.ndataGraphPipeline(address()); }
 
         /** Sets the specified value to the {@code sType} field. */
         public VkDataGraphPipelineSessionCreateInfoARM.Buffer sType(@NativeType("VkStructureType") int value) { VkDataGraphPipelineSessionCreateInfoARM.nsType(address(), value); return this; }

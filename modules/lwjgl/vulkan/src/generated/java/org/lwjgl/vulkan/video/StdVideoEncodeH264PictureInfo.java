@@ -14,7 +14,6 @@ import org.lwjgl.system.*;
 
 import static org.lwjgl.system.Checks.*;
 import static org.lwjgl.system.MemoryUtil.*;
-import static org.lwjgl.system.MemoryStack.*;
 
 /**
  * <pre><code>
@@ -55,7 +54,7 @@ public class StdVideoEncodeH264PictureInfo extends Struct<StdVideoEncodeH264Pict
     static {
         StdVideoEncodeH264PictureInfoFlags.createSafe(NULL);
 
-        Layout layout = __struct(
+        var layout = __struct(
             __member(StdVideoEncodeH264PictureInfoFlags.SIZEOF, StdVideoEncodeH264PictureInfoFlags.ALIGNOF),
             __member(1),
             __member(1),
@@ -99,7 +98,8 @@ public class StdVideoEncodeH264PictureInfo extends Struct<StdVideoEncodeH264Pict
      * <p>The created instance holds a strong reference to the container object.</p>
      */
     public StdVideoEncodeH264PictureInfo(ByteBuffer container) {
-        super(memAddress(container), __checkContainer(container, SIZEOF));
+        __checkContainer(container, SIZEOF);
+        super(memAddress(container), container);
     }
 
     @Override
@@ -108,29 +108,21 @@ public class StdVideoEncodeH264PictureInfo extends Struct<StdVideoEncodeH264Pict
     /** @return a {@link StdVideoEncodeH264PictureInfoFlags} view of the {@code flags} field. */
     public StdVideoEncodeH264PictureInfoFlags flags() { return nflags(address()); }
     /** @return the value of the {@code seq_parameter_set_id} field. */
-    @NativeType("uint8_t")
-    public byte seq_parameter_set_id() { return nseq_parameter_set_id(address()); }
+    public @NativeType("uint8_t") byte seq_parameter_set_id() { return nseq_parameter_set_id(address()); }
     /** @return the value of the {@code pic_parameter_set_id} field. */
-    @NativeType("uint8_t")
-    public byte pic_parameter_set_id() { return npic_parameter_set_id(address()); }
+    public @NativeType("uint8_t") byte pic_parameter_set_id() { return npic_parameter_set_id(address()); }
     /** @return the value of the {@code idr_pic_id} field. */
-    @NativeType("uint16_t")
-    public short idr_pic_id() { return nidr_pic_id(address()); }
+    public @NativeType("uint16_t") short idr_pic_id() { return nidr_pic_id(address()); }
     /** @return the value of the {@code primary_pic_type} field. */
-    @NativeType("StdVideoH264PictureType")
-    public int primary_pic_type() { return nprimary_pic_type(address()); }
+    public @NativeType("StdVideoH264PictureType") int primary_pic_type() { return nprimary_pic_type(address()); }
     /** @return the value of the {@code frame_num} field. */
-    @NativeType("uint32_t")
-    public int frame_num() { return nframe_num(address()); }
+    public @NativeType("uint32_t") int frame_num() { return nframe_num(address()); }
     /** @return the value of the {@code PicOrderCnt} field. */
-    @NativeType("int32_t")
-    public int PicOrderCnt() { return nPicOrderCnt(address()); }
+    public @NativeType("int32_t") int PicOrderCnt() { return nPicOrderCnt(address()); }
     /** @return the value of the {@code temporal_id} field. */
-    @NativeType("uint8_t")
-    public byte temporal_id() { return ntemporal_id(address()); }
+    public @NativeType("uint8_t") byte temporal_id() { return ntemporal_id(address()); }
     /** @return a {@link StdVideoEncodeH264ReferenceListsInfo} view of the struct pointed to by the {@code pRefLists} field. */
-    @NativeType("StdVideoEncodeH264ReferenceListsInfo const *")
-    public StdVideoEncodeH264ReferenceListsInfo pRefLists() { return npRefLists(address()); }
+    public @NativeType("StdVideoEncodeH264ReferenceListsInfo const *") StdVideoEncodeH264ReferenceListsInfo pRefLists() { return npRefLists(address()); }
 
     /** Copies the specified {@link StdVideoEncodeH264PictureInfoFlags} to the {@code flags} field. */
     public StdVideoEncodeH264PictureInfo flags(StdVideoEncodeH264PictureInfoFlags value) { nflags(address(), value); return this; }
@@ -174,7 +166,6 @@ public class StdVideoEncodeH264PictureInfo extends Struct<StdVideoEncodeH264Pict
         PicOrderCnt(PicOrderCnt);
         temporal_id(temporal_id);
         pRefLists(pRefLists);
-
         return this;
     }
 
@@ -204,7 +195,7 @@ public class StdVideoEncodeH264PictureInfo extends Struct<StdVideoEncodeH264Pict
 
     /** Returns a new {@code StdVideoEncodeH264PictureInfo} instance allocated with {@link BufferUtils}. */
     public static StdVideoEncodeH264PictureInfo create() {
-        ByteBuffer container = BufferUtils.createByteBuffer(SIZEOF);
+        var container = BufferUtils.createByteBuffer(SIZEOF);
         return new StdVideoEncodeH264PictureInfo(memAddress(container), container);
     }
 
@@ -242,7 +233,7 @@ public class StdVideoEncodeH264PictureInfo extends Struct<StdVideoEncodeH264Pict
      * @param capacity the buffer capacity
      */
     public static StdVideoEncodeH264PictureInfo.Buffer create(int capacity) {
-        ByteBuffer container = __create(capacity, SIZEOF);
+        var container = __create(capacity, SIZEOF);
         return new Buffer(memAddress(container), container, -1, 0, capacity, capacity);
     }
 
@@ -301,27 +292,25 @@ public class StdVideoEncodeH264PictureInfo extends Struct<StdVideoEncodeH264Pict
 
     // -----------------------------------
 
-    /** Unsafe version of {@link #flags}. */
+    /** Unsafe version of {@link #flags() flags}. */
     public static StdVideoEncodeH264PictureInfoFlags nflags(long struct) { return StdVideoEncodeH264PictureInfoFlags.create(struct + StdVideoEncodeH264PictureInfo.FLAGS); }
-    /** Unsafe version of {@link #seq_parameter_set_id}. */
+    /** Unsafe version of {@link #seq_parameter_set_id() seq_parameter_set_id}. */
     public static byte nseq_parameter_set_id(long struct) { return memGetByte(struct + StdVideoEncodeH264PictureInfo.SEQ_PARAMETER_SET_ID); }
-    /** Unsafe version of {@link #pic_parameter_set_id}. */
+    /** Unsafe version of {@link #pic_parameter_set_id() pic_parameter_set_id}. */
     public static byte npic_parameter_set_id(long struct) { return memGetByte(struct + StdVideoEncodeH264PictureInfo.PIC_PARAMETER_SET_ID); }
-    /** Unsafe version of {@link #idr_pic_id}. */
+    /** Unsafe version of {@link #idr_pic_id() idr_pic_id}. */
     public static short nidr_pic_id(long struct) { return memGetShort(struct + StdVideoEncodeH264PictureInfo.IDR_PIC_ID); }
-    /** Unsafe version of {@link #primary_pic_type}. */
+    /** Unsafe version of {@link #primary_pic_type() primary_pic_type}. */
     public static int nprimary_pic_type(long struct) { return memGetInt(struct + StdVideoEncodeH264PictureInfo.PRIMARY_PIC_TYPE); }
-    /** Unsafe version of {@link #frame_num}. */
+    /** Unsafe version of {@link #frame_num() frame_num}. */
     public static int nframe_num(long struct) { return memGetInt(struct + StdVideoEncodeH264PictureInfo.FRAME_NUM); }
-    /** Unsafe version of {@link #PicOrderCnt}. */
+    /** Unsafe version of {@link #PicOrderCnt() PicOrderCnt}. */
     public static int nPicOrderCnt(long struct) { return memGetInt(struct + StdVideoEncodeH264PictureInfo.PICORDERCNT); }
-    /** Unsafe version of {@link #temporal_id}. */
+    /** Unsafe version of {@link #temporal_id() temporal_id}. */
     public static byte ntemporal_id(long struct) { return memGetByte(struct + StdVideoEncodeH264PictureInfo.TEMPORAL_ID); }
     static ByteBuffer nreserved1(long struct) { return memByteBuffer(struct + StdVideoEncodeH264PictureInfo.RESERVED1, 3); }
-    static byte nreserved1(long struct, int index) {
-        return memGetByte(struct + StdVideoEncodeH264PictureInfo.RESERVED1 + check(index, 3) * 1);
-    }
-    /** Unsafe version of {@link #pRefLists}. */
+    static byte nreserved1(long struct, int index) { return memGetByte(struct + StdVideoEncodeH264PictureInfo.RESERVED1 + check(index, 3) * 1); }
+    /** Unsafe version of {@link #pRefLists() pRefLists}. */
     public static StdVideoEncodeH264ReferenceListsInfo npRefLists(long struct) { return StdVideoEncodeH264ReferenceListsInfo.create(memGetAddress(struct + StdVideoEncodeH264PictureInfo.PREFLISTS)); }
 
     /** Unsafe version of {@link #flags(StdVideoEncodeH264PictureInfoFlags) flags}. */
@@ -341,12 +330,12 @@ public class StdVideoEncodeH264PictureInfo extends Struct<StdVideoEncodeH264Pict
     /** Unsafe version of {@link #temporal_id(byte) temporal_id}. */
     public static void ntemporal_id(long struct, byte value) { memPutByte(struct + StdVideoEncodeH264PictureInfo.TEMPORAL_ID, value); }
     static void nreserved1(long struct, ByteBuffer value) {
-        if (CHECKS) { checkGT(value, 3); }
+        if (CHECKS) {
+            checkGT(value, 3);
+        }
         memCopy(memAddress(value), struct + StdVideoEncodeH264PictureInfo.RESERVED1, value.remaining() * 1);
     }
-    static void nreserved1(long struct, int index, byte value) {
-        memPutByte(struct + StdVideoEncodeH264PictureInfo.RESERVED1 + check(index, 3) * 1, value);
-    }
+    static void nreserved1(long struct, int index, byte value) { memPutByte(struct + StdVideoEncodeH264PictureInfo.RESERVED1 + check(index, 3) * 1, value); }
     /** Unsafe version of {@link #pRefLists(StdVideoEncodeH264ReferenceListsInfo) pRefLists}. */
     public static void npRefLists(long struct, StdVideoEncodeH264ReferenceListsInfo value) { memPutAddress(struct + StdVideoEncodeH264PictureInfo.PREFLISTS, value.address()); }
 
@@ -356,7 +345,7 @@ public class StdVideoEncodeH264PictureInfo extends Struct<StdVideoEncodeH264Pict
      * @param struct the struct to validate
      */
     public static void validate(long struct) {
-        long pRefLists = memGetAddress(struct + StdVideoEncodeH264PictureInfo.PREFLISTS);
+        var pRefLists = memGetAddress(struct + StdVideoEncodeH264PictureInfo.PREFLISTS);
         check(pRefLists);
         StdVideoEncodeH264ReferenceListsInfo.validate(pRefLists);
     }
@@ -407,29 +396,21 @@ public class StdVideoEncodeH264PictureInfo extends Struct<StdVideoEncodeH264Pict
         /** @return a {@link StdVideoEncodeH264PictureInfoFlags} view of the {@code flags} field. */
         public StdVideoEncodeH264PictureInfoFlags flags() { return StdVideoEncodeH264PictureInfo.nflags(address()); }
         /** @return the value of the {@code seq_parameter_set_id} field. */
-        @NativeType("uint8_t")
-        public byte seq_parameter_set_id() { return StdVideoEncodeH264PictureInfo.nseq_parameter_set_id(address()); }
+        public @NativeType("uint8_t") byte seq_parameter_set_id() { return StdVideoEncodeH264PictureInfo.nseq_parameter_set_id(address()); }
         /** @return the value of the {@code pic_parameter_set_id} field. */
-        @NativeType("uint8_t")
-        public byte pic_parameter_set_id() { return StdVideoEncodeH264PictureInfo.npic_parameter_set_id(address()); }
+        public @NativeType("uint8_t") byte pic_parameter_set_id() { return StdVideoEncodeH264PictureInfo.npic_parameter_set_id(address()); }
         /** @return the value of the {@code idr_pic_id} field. */
-        @NativeType("uint16_t")
-        public short idr_pic_id() { return StdVideoEncodeH264PictureInfo.nidr_pic_id(address()); }
+        public @NativeType("uint16_t") short idr_pic_id() { return StdVideoEncodeH264PictureInfo.nidr_pic_id(address()); }
         /** @return the value of the {@code primary_pic_type} field. */
-        @NativeType("StdVideoH264PictureType")
-        public int primary_pic_type() { return StdVideoEncodeH264PictureInfo.nprimary_pic_type(address()); }
+        public @NativeType("StdVideoH264PictureType") int primary_pic_type() { return StdVideoEncodeH264PictureInfo.nprimary_pic_type(address()); }
         /** @return the value of the {@code frame_num} field. */
-        @NativeType("uint32_t")
-        public int frame_num() { return StdVideoEncodeH264PictureInfo.nframe_num(address()); }
+        public @NativeType("uint32_t") int frame_num() { return StdVideoEncodeH264PictureInfo.nframe_num(address()); }
         /** @return the value of the {@code PicOrderCnt} field. */
-        @NativeType("int32_t")
-        public int PicOrderCnt() { return StdVideoEncodeH264PictureInfo.nPicOrderCnt(address()); }
+        public @NativeType("int32_t") int PicOrderCnt() { return StdVideoEncodeH264PictureInfo.nPicOrderCnt(address()); }
         /** @return the value of the {@code temporal_id} field. */
-        @NativeType("uint8_t")
-        public byte temporal_id() { return StdVideoEncodeH264PictureInfo.ntemporal_id(address()); }
+        public @NativeType("uint8_t") byte temporal_id() { return StdVideoEncodeH264PictureInfo.ntemporal_id(address()); }
         /** @return a {@link StdVideoEncodeH264ReferenceListsInfo} view of the struct pointed to by the {@code pRefLists} field. */
-        @NativeType("StdVideoEncodeH264ReferenceListsInfo const *")
-        public StdVideoEncodeH264ReferenceListsInfo pRefLists() { return StdVideoEncodeH264PictureInfo.npRefLists(address()); }
+        public @NativeType("StdVideoEncodeH264ReferenceListsInfo const *") StdVideoEncodeH264ReferenceListsInfo pRefLists() { return StdVideoEncodeH264PictureInfo.npRefLists(address()); }
 
         /** Copies the specified {@link StdVideoEncodeH264PictureInfoFlags} to the {@code flags} field. */
         public StdVideoEncodeH264PictureInfo.Buffer flags(StdVideoEncodeH264PictureInfoFlags value) { StdVideoEncodeH264PictureInfo.nflags(address(), value); return this; }

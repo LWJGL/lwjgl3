@@ -6,18 +6,18 @@
 #include "common_tools.h"
 #include "opengl.h"
 
-typedef void (APIENTRY *glDrawArraysInstancedPROC) (jint, jint, jint, jint);
-typedef void (APIENTRY *glDrawElementsInstancedPROC) (jint, jint, jint, uintptr_t, jint);
-typedef void (APIENTRY *glCopyBufferSubDataPROC) (jint, jint, uintptr_t, uintptr_t, uintptr_t);
-typedef void (APIENTRY *glPrimitiveRestartIndexPROC) (jint);
-typedef void (APIENTRY *glTexBufferPROC) (jint, jint, jint);
-typedef void (APIENTRY *glGetUniformIndicesPROC) (jint, jint, uintptr_t, uintptr_t);
-typedef void (APIENTRY *glGetActiveUniformsivPROC) (jint, jint, uintptr_t, jint, uintptr_t);
-typedef void (APIENTRY *glGetActiveUniformNamePROC) (jint, jint, jint, uintptr_t, uintptr_t);
-typedef jint (APIENTRY *glGetUniformBlockIndexPROC) (jint, uintptr_t);
-typedef void (APIENTRY *glGetActiveUniformBlockivPROC) (jint, jint, jint, uintptr_t);
-typedef void (APIENTRY *glGetActiveUniformBlockNamePROC) (jint, jint, jint, uintptr_t, uintptr_t);
-typedef void (APIENTRY *glUniformBlockBindingPROC) (jint, jint, jint);
+typedef void (*glDrawArraysInstancedPROC) (jint, jint, jint, jint);
+typedef void (*glDrawElementsInstancedPROC) (jint, jint, jint, uintptr_t, jint);
+typedef void (*glCopyBufferSubDataPROC) (jint, jint, uintptr_t, uintptr_t, uintptr_t);
+typedef void (*glPrimitiveRestartIndexPROC) (jint);
+typedef void (*glTexBufferPROC) (jint, jint, jint);
+typedef void (*glGetUniformIndicesPROC) (jint, jint, uintptr_t, uintptr_t);
+typedef void (*glGetActiveUniformsivPROC) (jint, jint, uintptr_t, jint, uintptr_t);
+typedef void (*glGetActiveUniformNamePROC) (jint, jint, jint, uintptr_t, uintptr_t);
+typedef jint (*glGetUniformBlockIndexPROC) (jint, uintptr_t);
+typedef void (*glGetActiveUniformBlockivPROC) (jint, jint, jint, uintptr_t);
+typedef void (*glGetActiveUniformBlockNamePROC) (jint, jint, jint, uintptr_t, uintptr_t);
+typedef void (*glUniformBlockBindingPROC) (jint, jint, jint);
 
 EXTERN_C_ENTER
 
@@ -52,7 +52,7 @@ JNIEXPORT void JNICALL Java_org_lwjgl_opengl_GL31C_glTexBuffer(JNIEnv *__env, jc
     glTexBuffer(target, internalformat, buffer);
 }
 
-JNIEXPORT void JNICALL Java_org_lwjgl_opengl_GL31C_nglGetUniformIndices__IIJJ(JNIEnv *__env, jclass clazz, jint program, jint uniformCount, jlong uniformNamesAddress, jlong uniformIndicesAddress) {
+JNIEXPORT void JNICALL Java_org_lwjgl_opengl_GL31C_nglGetUniformIndices(JNIEnv *__env, jclass clazz, jint program, jint uniformCount, jlong uniformNamesAddress, jlong uniformIndicesAddress) {
     glGetUniformIndicesPROC glGetUniformIndices = (glGetUniformIndicesPROC)tlsGetFunction(640);
     uintptr_t uniformNames = (uintptr_t)uniformNamesAddress;
     uintptr_t uniformIndices = (uintptr_t)uniformIndicesAddress;
@@ -60,7 +60,7 @@ JNIEXPORT void JNICALL Java_org_lwjgl_opengl_GL31C_nglGetUniformIndices__IIJJ(JN
     glGetUniformIndices(program, uniformCount, uniformNames, uniformIndices);
 }
 
-JNIEXPORT void JNICALL Java_org_lwjgl_opengl_GL31C_nglGetActiveUniformsiv__IIJIJ(JNIEnv *__env, jclass clazz, jint program, jint uniformCount, jlong uniformIndicesAddress, jint pname, jlong paramsAddress) {
+JNIEXPORT void JNICALL Java_org_lwjgl_opengl_GL31C_nglGetActiveUniformsiv(JNIEnv *__env, jclass clazz, jint program, jint uniformCount, jlong uniformIndicesAddress, jint pname, jlong paramsAddress) {
     glGetActiveUniformsivPROC glGetActiveUniformsiv = (glGetActiveUniformsivPROC)tlsGetFunction(641);
     uintptr_t uniformIndices = (uintptr_t)uniformIndicesAddress;
     uintptr_t params = (uintptr_t)paramsAddress;
@@ -68,7 +68,7 @@ JNIEXPORT void JNICALL Java_org_lwjgl_opengl_GL31C_nglGetActiveUniformsiv__IIJIJ
     glGetActiveUniformsiv(program, uniformCount, uniformIndices, pname, params);
 }
 
-JNIEXPORT void JNICALL Java_org_lwjgl_opengl_GL31C_nglGetActiveUniformName__IIIJJ(JNIEnv *__env, jclass clazz, jint program, jint uniformIndex, jint bufSize, jlong lengthAddress, jlong uniformNameAddress) {
+JNIEXPORT void JNICALL Java_org_lwjgl_opengl_GL31C_nglGetActiveUniformName(JNIEnv *__env, jclass clazz, jint program, jint uniformIndex, jint bufSize, jlong lengthAddress, jlong uniformNameAddress) {
     glGetActiveUniformNamePROC glGetActiveUniformName = (glGetActiveUniformNamePROC)tlsGetFunction(642);
     uintptr_t length = (uintptr_t)lengthAddress;
     uintptr_t uniformName = (uintptr_t)uniformNameAddress;
@@ -83,14 +83,14 @@ JNIEXPORT jint JNICALL Java_org_lwjgl_opengl_GL31C_nglGetUniformBlockIndex(JNIEn
     return glGetUniformBlockIndex(program, uniformBlockName);
 }
 
-JNIEXPORT void JNICALL Java_org_lwjgl_opengl_GL31C_nglGetActiveUniformBlockiv__IIIJ(JNIEnv *__env, jclass clazz, jint program, jint uniformBlockIndex, jint pname, jlong paramsAddress) {
+JNIEXPORT void JNICALL Java_org_lwjgl_opengl_GL31C_nglGetActiveUniformBlockiv(JNIEnv *__env, jclass clazz, jint program, jint uniformBlockIndex, jint pname, jlong paramsAddress) {
     glGetActiveUniformBlockivPROC glGetActiveUniformBlockiv = (glGetActiveUniformBlockivPROC)tlsGetFunction(644);
     uintptr_t params = (uintptr_t)paramsAddress;
     UNUSED_PARAM(clazz)
     glGetActiveUniformBlockiv(program, uniformBlockIndex, pname, params);
 }
 
-JNIEXPORT void JNICALL Java_org_lwjgl_opengl_GL31C_nglGetActiveUniformBlockName__IIIJJ(JNIEnv *__env, jclass clazz, jint program, jint uniformBlockIndex, jint bufSize, jlong lengthAddress, jlong uniformBlockNameAddress) {
+JNIEXPORT void JNICALL Java_org_lwjgl_opengl_GL31C_nglGetActiveUniformBlockName(JNIEnv *__env, jclass clazz, jint program, jint uniformBlockIndex, jint bufSize, jlong lengthAddress, jlong uniformBlockNameAddress) {
     glGetActiveUniformBlockNamePROC glGetActiveUniformBlockName = (glGetActiveUniformBlockNamePROC)tlsGetFunction(645);
     uintptr_t length = (uintptr_t)lengthAddress;
     uintptr_t uniformBlockName = (uintptr_t)uniformBlockNameAddress;

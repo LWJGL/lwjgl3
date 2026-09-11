@@ -13,7 +13,6 @@ import org.lwjgl.*;
 import org.lwjgl.system.*;
 
 import static org.lwjgl.system.MemoryUtil.*;
-import static org.lwjgl.system.MemoryStack.*;
 
 /**
  * <pre><code>
@@ -42,7 +41,7 @@ public class XrRenderModelPropertiesEXT extends Struct<XrRenderModelPropertiesEX
     static {
         XrUuidEXT.createSafe(NULL);
 
-        Layout layout = __struct(
+        var layout = __struct(
             __member(4),
             __member(POINTER_SIZE),
             __member(XrUuidEXT.SIZEOF, XrUuidEXT.ALIGNOF),
@@ -74,23 +73,21 @@ public class XrRenderModelPropertiesEXT extends Struct<XrRenderModelPropertiesEX
      * <p>The created instance holds a strong reference to the container object.</p>
      */
     public XrRenderModelPropertiesEXT(ByteBuffer container) {
-        super(memAddress(container), __checkContainer(container, SIZEOF));
+        __checkContainer(container, SIZEOF);
+        super(memAddress(container), container);
     }
 
     @Override
     public int sizeof() { return SIZEOF; }
 
     /** @return the value of the {@code type} field. */
-    @NativeType("XrStructureType")
-    public int type() { return ntype(address()); }
+    public @NativeType("XrStructureType") int type() { return ntype(address()); }
     /** @return the value of the {@code next} field. */
-    @NativeType("void *")
-    public long next() { return nnext(address()); }
+    public @NativeType("void *") long next() { return nnext(address()); }
     /** @return a {@link XrUuidEXT} view of the {@code cacheId} field. */
     public XrUuidEXT cacheId() { return ncacheId(address()); }
     /** @return the value of the {@code animatableNodeCount} field. */
-    @NativeType("uint32_t")
-    public int animatableNodeCount() { return nanimatableNodeCount(address()); }
+    public @NativeType("uint32_t") int animatableNodeCount() { return nanimatableNodeCount(address()); }
 
     /** Sets the specified value to the {@code type} field. */
     public XrRenderModelPropertiesEXT type(@NativeType("XrStructureType") int value) { ntype(address(), value); return this; }
@@ -106,7 +103,6 @@ public class XrRenderModelPropertiesEXT extends Struct<XrRenderModelPropertiesEX
     ) {
         type(type);
         next(next);
-
         return this;
     }
 
@@ -136,7 +132,7 @@ public class XrRenderModelPropertiesEXT extends Struct<XrRenderModelPropertiesEX
 
     /** Returns a new {@code XrRenderModelPropertiesEXT} instance allocated with {@link BufferUtils}. */
     public static XrRenderModelPropertiesEXT create() {
-        ByteBuffer container = BufferUtils.createByteBuffer(SIZEOF);
+        var container = BufferUtils.createByteBuffer(SIZEOF);
         return new XrRenderModelPropertiesEXT(memAddress(container), container);
     }
 
@@ -174,7 +170,7 @@ public class XrRenderModelPropertiesEXT extends Struct<XrRenderModelPropertiesEX
      * @param capacity the buffer capacity
      */
     public static XrRenderModelPropertiesEXT.Buffer create(int capacity) {
-        ByteBuffer container = __create(capacity, SIZEOF);
+        var container = __create(capacity, SIZEOF);
         return new Buffer(memAddress(container), container, -1, 0, capacity, capacity);
     }
 
@@ -233,13 +229,13 @@ public class XrRenderModelPropertiesEXT extends Struct<XrRenderModelPropertiesEX
 
     // -----------------------------------
 
-    /** Unsafe version of {@link #type}. */
+    /** Unsafe version of {@link #type() type}. */
     public static int ntype(long struct) { return memGetInt(struct + XrRenderModelPropertiesEXT.TYPE); }
-    /** Unsafe version of {@link #next}. */
+    /** Unsafe version of {@link #next() next}. */
     public static long nnext(long struct) { return memGetAddress(struct + XrRenderModelPropertiesEXT.NEXT); }
-    /** Unsafe version of {@link #cacheId}. */
+    /** Unsafe version of {@link #cacheId() cacheId}. */
     public static XrUuidEXT ncacheId(long struct) { return XrUuidEXT.create(struct + XrRenderModelPropertiesEXT.CACHEID); }
-    /** Unsafe version of {@link #animatableNodeCount}. */
+    /** Unsafe version of {@link #animatableNodeCount() animatableNodeCount}. */
     public static int nanimatableNodeCount(long struct) { return memGetInt(struct + XrRenderModelPropertiesEXT.ANIMATABLENODECOUNT); }
 
     /** Unsafe version of {@link #type(int) type}. */
@@ -291,16 +287,13 @@ public class XrRenderModelPropertiesEXT extends Struct<XrRenderModelPropertiesEX
         }
 
         /** @return the value of the {@code type} field. */
-        @NativeType("XrStructureType")
-        public int type() { return XrRenderModelPropertiesEXT.ntype(address()); }
+        public @NativeType("XrStructureType") int type() { return XrRenderModelPropertiesEXT.ntype(address()); }
         /** @return the value of the {@code next} field. */
-        @NativeType("void *")
-        public long next() { return XrRenderModelPropertiesEXT.nnext(address()); }
+        public @NativeType("void *") long next() { return XrRenderModelPropertiesEXT.nnext(address()); }
         /** @return a {@link XrUuidEXT} view of the {@code cacheId} field. */
         public XrUuidEXT cacheId() { return XrRenderModelPropertiesEXT.ncacheId(address()); }
         /** @return the value of the {@code animatableNodeCount} field. */
-        @NativeType("uint32_t")
-        public int animatableNodeCount() { return XrRenderModelPropertiesEXT.nanimatableNodeCount(address()); }
+        public @NativeType("uint32_t") int animatableNodeCount() { return XrRenderModelPropertiesEXT.nanimatableNodeCount(address()); }
 
         /** Sets the specified value to the {@code type} field. */
         public XrRenderModelPropertiesEXT.Buffer type(@NativeType("XrStructureType") int value) { XrRenderModelPropertiesEXT.ntype(address(), value); return this; }

@@ -14,7 +14,6 @@ import org.lwjgl.system.*;
 
 import static org.lwjgl.system.Checks.*;
 import static org.lwjgl.system.MemoryUtil.*;
-import static org.lwjgl.system.MemoryStack.*;
 
 /**
  * <pre><code>
@@ -47,7 +46,7 @@ public class XrAnchorSpaceCreateInfoANDROID extends Struct<XrAnchorSpaceCreateIn
     static {
         XrPosef.createSafe(NULL);
 
-        Layout layout = __struct(
+        var layout = __struct(
             __member(4),
             __member(POINTER_SIZE),
             __member(POINTER_SIZE),
@@ -83,29 +82,25 @@ public class XrAnchorSpaceCreateInfoANDROID extends Struct<XrAnchorSpaceCreateIn
      * <p>The created instance holds a strong reference to the container object.</p>
      */
     public XrAnchorSpaceCreateInfoANDROID(ByteBuffer container) {
-        super(memAddress(container), __checkContainer(container, SIZEOF));
+        __checkContainer(container, SIZEOF);
+        super(memAddress(container), container);
     }
 
     @Override
     public int sizeof() { return SIZEOF; }
 
     /** @return the value of the {@code type} field. */
-    @NativeType("XrStructureType")
-    public int type() { return ntype(address()); }
+    public @NativeType("XrStructureType") int type() { return ntype(address()); }
     /** @return the value of the {@code next} field. */
-    @NativeType("void const *")
-    public long next() { return nnext(address()); }
+    public @NativeType("void const *") long next() { return nnext(address()); }
     /** @return the value of the {@code space} field. */
-    @NativeType("XrSpace")
-    public long space() { return nspace(address()); }
+    public @NativeType("XrSpace") long space() { return nspace(address()); }
     /** @return the value of the {@code time} field. */
-    @NativeType("XrTime")
-    public long time() { return ntime(address()); }
+    public @NativeType("XrTime") long time() { return ntime(address()); }
     /** @return a {@link XrPosef} view of the {@code pose} field. */
     public XrPosef pose() { return npose(address()); }
     /** @return the value of the {@code trackable} field. */
-    @NativeType("XrTrackableANDROID")
-    public long trackable() { return ntrackable(address()); }
+    public @NativeType("XrTrackableANDROID") long trackable() { return ntrackable(address()); }
 
     /** Sets the specified value to the {@code type} field. */
     public XrAnchorSpaceCreateInfoANDROID type(@NativeType("XrStructureType") int value) { ntype(address(), value); return this; }
@@ -139,7 +134,6 @@ public class XrAnchorSpaceCreateInfoANDROID extends Struct<XrAnchorSpaceCreateIn
         time(time);
         pose(pose);
         trackable(trackable);
-
         return this;
     }
 
@@ -169,7 +163,7 @@ public class XrAnchorSpaceCreateInfoANDROID extends Struct<XrAnchorSpaceCreateIn
 
     /** Returns a new {@code XrAnchorSpaceCreateInfoANDROID} instance allocated with {@link BufferUtils}. */
     public static XrAnchorSpaceCreateInfoANDROID create() {
-        ByteBuffer container = BufferUtils.createByteBuffer(SIZEOF);
+        var container = BufferUtils.createByteBuffer(SIZEOF);
         return new XrAnchorSpaceCreateInfoANDROID(memAddress(container), container);
     }
 
@@ -207,7 +201,7 @@ public class XrAnchorSpaceCreateInfoANDROID extends Struct<XrAnchorSpaceCreateIn
      * @param capacity the buffer capacity
      */
     public static XrAnchorSpaceCreateInfoANDROID.Buffer create(int capacity) {
-        ByteBuffer container = __create(capacity, SIZEOF);
+        var container = __create(capacity, SIZEOF);
         return new Buffer(memAddress(container), container, -1, 0, capacity, capacity);
     }
 
@@ -266,17 +260,17 @@ public class XrAnchorSpaceCreateInfoANDROID extends Struct<XrAnchorSpaceCreateIn
 
     // -----------------------------------
 
-    /** Unsafe version of {@link #type}. */
+    /** Unsafe version of {@link #type() type}. */
     public static int ntype(long struct) { return memGetInt(struct + XrAnchorSpaceCreateInfoANDROID.TYPE); }
-    /** Unsafe version of {@link #next}. */
+    /** Unsafe version of {@link #next() next}. */
     public static long nnext(long struct) { return memGetAddress(struct + XrAnchorSpaceCreateInfoANDROID.NEXT); }
-    /** Unsafe version of {@link #space}. */
+    /** Unsafe version of {@link #space() space}. */
     public static long nspace(long struct) { return memGetAddress(struct + XrAnchorSpaceCreateInfoANDROID.SPACE); }
-    /** Unsafe version of {@link #time}. */
+    /** Unsafe version of {@link #time() time}. */
     public static long ntime(long struct) { return memGetLong(struct + XrAnchorSpaceCreateInfoANDROID.TIME); }
-    /** Unsafe version of {@link #pose}. */
+    /** Unsafe version of {@link #pose() pose}. */
     public static XrPosef npose(long struct) { return XrPosef.create(struct + XrAnchorSpaceCreateInfoANDROID.POSE); }
-    /** Unsafe version of {@link #trackable}. */
+    /** Unsafe version of {@link #trackable() trackable}. */
     public static long ntrackable(long struct) { return memGetLong(struct + XrAnchorSpaceCreateInfoANDROID.TRACKABLE); }
 
     /** Unsafe version of {@link #type(int) type}. */
@@ -345,22 +339,17 @@ public class XrAnchorSpaceCreateInfoANDROID extends Struct<XrAnchorSpaceCreateIn
         }
 
         /** @return the value of the {@code type} field. */
-        @NativeType("XrStructureType")
-        public int type() { return XrAnchorSpaceCreateInfoANDROID.ntype(address()); }
+        public @NativeType("XrStructureType") int type() { return XrAnchorSpaceCreateInfoANDROID.ntype(address()); }
         /** @return the value of the {@code next} field. */
-        @NativeType("void const *")
-        public long next() { return XrAnchorSpaceCreateInfoANDROID.nnext(address()); }
+        public @NativeType("void const *") long next() { return XrAnchorSpaceCreateInfoANDROID.nnext(address()); }
         /** @return the value of the {@code space} field. */
-        @NativeType("XrSpace")
-        public long space() { return XrAnchorSpaceCreateInfoANDROID.nspace(address()); }
+        public @NativeType("XrSpace") long space() { return XrAnchorSpaceCreateInfoANDROID.nspace(address()); }
         /** @return the value of the {@code time} field. */
-        @NativeType("XrTime")
-        public long time() { return XrAnchorSpaceCreateInfoANDROID.ntime(address()); }
+        public @NativeType("XrTime") long time() { return XrAnchorSpaceCreateInfoANDROID.ntime(address()); }
         /** @return a {@link XrPosef} view of the {@code pose} field. */
         public XrPosef pose() { return XrAnchorSpaceCreateInfoANDROID.npose(address()); }
         /** @return the value of the {@code trackable} field. */
-        @NativeType("XrTrackableANDROID")
-        public long trackable() { return XrAnchorSpaceCreateInfoANDROID.ntrackable(address()); }
+        public @NativeType("XrTrackableANDROID") long trackable() { return XrAnchorSpaceCreateInfoANDROID.ntrackable(address()); }
 
         /** Sets the specified value to the {@code type} field. */
         public XrAnchorSpaceCreateInfoANDROID.Buffer type(@NativeType("XrStructureType") int value) { XrAnchorSpaceCreateInfoANDROID.ntype(address(), value); return this; }

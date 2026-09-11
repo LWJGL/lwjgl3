@@ -5,12 +5,23 @@
  */
 package org.lwjgl.vulkan;
 
-import org.lwjgl.system.*;
+import java.lang.foreign.*;
 
-import static org.lwjgl.system.Checks.*;
-import static org.lwjgl.system.JNI.*;
+import org.lwjgl.system.*;
+import org.lwjgl.system.ffm.*;
+
+import static org.lwjgl.system.ffm.FFM.*;
 
 public class NVPartitionedAccelerationStructure {
+
+    public static final Binding $ = ffmGenerate(Binding.class, VK.LIBRARY_CONFIG);
+
+    @FFMFunctionAddress
+    @FFMPrefix("vk")
+    public interface Binding {
+        void GetPartitionedAccelerationStructuresBuildSizesNV(MemorySegment __functionAddress, @FFMPointer long device, @FFMPointer long pInfo, @FFMPointer long pSizeInfo);
+        void CmdBuildPartitionedAccelerationStructuresNV(MemorySegment __functionAddress, @FFMPointer long commandBuffer, @FFMPointer long pBuildInfo);
+    }
 
     public static final int VK_NV_PARTITIONED_ACCELERATION_STRUCTURE_SPEC_VERSION = 1;
 
@@ -48,11 +59,8 @@ public class NVPartitionedAccelerationStructure {
 
     /** {@code void vkGetPartitionedAccelerationStructuresBuildSizesNV(VkDevice device, VkPartitionedAccelerationStructureInstancesInputNV const * pInfo, VkAccelerationStructureBuildSizesInfoKHR * pSizeInfo)} */
     public static void nvkGetPartitionedAccelerationStructuresBuildSizesNV(VkDevice device, long pInfo, long pSizeInfo) {
-        long __functionAddress = device.getCapabilities().vkGetPartitionedAccelerationStructuresBuildSizesNV;
-        if (CHECKS) {
-            check(__functionAddress);
-        }
-        callPPPV(device.address(), pInfo, pSizeInfo, __functionAddress);
+        var __functionAddress = device.capabilities().vkGetPartitionedAccelerationStructuresBuildSizesNV;
+        $.GetPartitionedAccelerationStructuresBuildSizesNV(__functionAddress, device.address(), pInfo, pSizeInfo);
     }
 
     /** {@code void vkGetPartitionedAccelerationStructuresBuildSizesNV(VkDevice device, VkPartitionedAccelerationStructureInstancesInputNV const * pInfo, VkAccelerationStructureBuildSizesInfoKHR * pSizeInfo)} */
@@ -64,11 +72,8 @@ public class NVPartitionedAccelerationStructure {
 
     /** {@code void vkCmdBuildPartitionedAccelerationStructuresNV(VkCommandBuffer commandBuffer, VkBuildPartitionedAccelerationStructureInfoNV const * pBuildInfo)} */
     public static void nvkCmdBuildPartitionedAccelerationStructuresNV(VkCommandBuffer commandBuffer, long pBuildInfo) {
-        long __functionAddress = commandBuffer.getCapabilities().vkCmdBuildPartitionedAccelerationStructuresNV;
-        if (CHECKS) {
-            check(__functionAddress);
-        }
-        callPPV(commandBuffer.address(), pBuildInfo, __functionAddress);
+        var __functionAddress = commandBuffer.capabilities().vkCmdBuildPartitionedAccelerationStructuresNV;
+        $.CmdBuildPartitionedAccelerationStructuresNV(__functionAddress, commandBuffer.address(), pBuildInfo);
     }
 
     /** {@code void vkCmdBuildPartitionedAccelerationStructuresNV(VkCommandBuffer commandBuffer, VkBuildPartitionedAccelerationStructureInfoNV const * pBuildInfo)} */

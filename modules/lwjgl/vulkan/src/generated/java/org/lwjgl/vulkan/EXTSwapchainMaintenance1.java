@@ -5,12 +5,23 @@
  */
 package org.lwjgl.vulkan;
 
+import java.lang.foreign.*;
+
 import org.lwjgl.system.*;
+import org.lwjgl.system.ffm.*;
 
 import static org.lwjgl.system.Checks.*;
-import static org.lwjgl.system.JNI.*;
+import static org.lwjgl.system.ffm.FFM.*;
 
 public class EXTSwapchainMaintenance1 {
+
+    public static final Binding $ = ffmGenerate(Binding.class, VK.LIBRARY_CONFIG);
+
+    @FFMFunctionAddress
+    @FFMPrefix("vk")
+    public interface Binding {
+        int ReleaseSwapchainImagesEXT(MemorySegment __functionAddress, @FFMPointer long device, @FFMPointer long pReleaseInfo);
+    }
 
     public static final int VK_EXT_SWAPCHAIN_MAINTENANCE_1_SPEC_VERSION = 1;
 
@@ -34,17 +45,15 @@ public class EXTSwapchainMaintenance1 {
 
     /** {@code VkResult vkReleaseSwapchainImagesEXT(VkDevice device, VkReleaseSwapchainImagesInfoKHR const * pReleaseInfo)} */
     public static int nvkReleaseSwapchainImagesEXT(VkDevice device, long pReleaseInfo) {
-        long __functionAddress = device.getCapabilities().vkReleaseSwapchainImagesEXT;
+        var __functionAddress = device.capabilities().vkReleaseSwapchainImagesEXT;
         if (CHECKS) {
-            check(__functionAddress);
             VkReleaseSwapchainImagesInfoKHR.validate(pReleaseInfo);
         }
-        return callPPI(device.address(), pReleaseInfo, __functionAddress);
+        return $.ReleaseSwapchainImagesEXT(__functionAddress, device.address(), pReleaseInfo);
     }
 
     /** {@code VkResult vkReleaseSwapchainImagesEXT(VkDevice device, VkReleaseSwapchainImagesInfoKHR const * pReleaseInfo)} */
-    @NativeType("VkResult")
-    public static int vkReleaseSwapchainImagesEXT(VkDevice device, @NativeType("VkReleaseSwapchainImagesInfoKHR const *") VkReleaseSwapchainImagesInfoKHR pReleaseInfo) {
+    public static @NativeType("VkResult") int vkReleaseSwapchainImagesEXT(VkDevice device, @NativeType("VkReleaseSwapchainImagesInfoKHR const *") VkReleaseSwapchainImagesInfoKHR pReleaseInfo) {
         return nvkReleaseSwapchainImagesEXT(device, pReleaseInfo.address());
     }
 

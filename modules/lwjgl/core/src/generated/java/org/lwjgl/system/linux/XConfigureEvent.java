@@ -14,7 +14,6 @@ import org.lwjgl.system.*;
 
 import static org.lwjgl.system.Checks.*;
 import static org.lwjgl.system.MemoryUtil.*;
-import static org.lwjgl.system.MemoryStack.*;
 
 /**
  * <pre>{@code
@@ -23,6 +22,7 @@ import static org.lwjgl.system.MemoryStack.*;
  *     unsigned long serial;
  *     Bool send_event;
  *     Display * display;
+ *     Window event;
  *     Window window;
  *     int x;
  *     int y;
@@ -47,6 +47,7 @@ public class XConfigureEvent extends Struct<XConfigureEvent> implements NativeRe
         SERIAL,
         SEND_EVENT,
         DISPLAY,
+        EVENT,
         WINDOW,
         X,
         Y,
@@ -57,11 +58,12 @@ public class XConfigureEvent extends Struct<XConfigureEvent> implements NativeRe
         OVERRIDE_REDIRECT;
 
     static {
-        Layout layout = __struct(
+        var layout = __struct(
             __member(4),
             __member(CLONG_SIZE),
             __member(4),
             __member(POINTER_SIZE),
+            __member(CLONG_SIZE),
             __member(CLONG_SIZE),
             __member(4),
             __member(4),
@@ -79,14 +81,15 @@ public class XConfigureEvent extends Struct<XConfigureEvent> implements NativeRe
         SERIAL = layout.offsetof(1);
         SEND_EVENT = layout.offsetof(2);
         DISPLAY = layout.offsetof(3);
-        WINDOW = layout.offsetof(4);
-        X = layout.offsetof(5);
-        Y = layout.offsetof(6);
-        WIDTH = layout.offsetof(7);
-        HEIGHT = layout.offsetof(8);
-        BORDER_WIDTH = layout.offsetof(9);
-        ABOVE = layout.offsetof(10);
-        OVERRIDE_REDIRECT = layout.offsetof(11);
+        EVENT = layout.offsetof(4);
+        WINDOW = layout.offsetof(5);
+        X = layout.offsetof(6);
+        Y = layout.offsetof(7);
+        WIDTH = layout.offsetof(8);
+        HEIGHT = layout.offsetof(9);
+        BORDER_WIDTH = layout.offsetof(10);
+        ABOVE = layout.offsetof(11);
+        OVERRIDE_REDIRECT = layout.offsetof(12);
     }
 
     protected XConfigureEvent(long address, @Nullable ByteBuffer container) {
@@ -105,7 +108,8 @@ public class XConfigureEvent extends Struct<XConfigureEvent> implements NativeRe
      * <p>The created instance holds a strong reference to the container object.</p>
      */
     public XConfigureEvent(ByteBuffer container) {
-        super(memAddress(container), __checkContainer(container, SIZEOF));
+        __checkContainer(container, SIZEOF);
+        super(memAddress(container), container);
     }
 
     @Override
@@ -114,17 +118,15 @@ public class XConfigureEvent extends Struct<XConfigureEvent> implements NativeRe
     /** @return the value of the {@code type} field. */
     public int type() { return ntype(address()); }
     /** @return the value of the {@code serial} field. */
-    @NativeType("unsigned long")
-    public long serial() { return nserial(address()); }
+    public @NativeType("unsigned long") long serial() { return nserial(address()); }
     /** @return the value of the {@code send_event} field. */
-    @NativeType("Bool")
-    public boolean send_event() { return nsend_event(address()) != 0; }
+    public @NativeType("Bool") boolean send_event() { return nsend_event(address()) != 0; }
     /** @return the value of the {@code display} field. */
-    @NativeType("Display *")
-    public long display() { return ndisplay(address()); }
+    public @NativeType("Display *") long display() { return ndisplay(address()); }
+    /** @return the value of the {@code event} field. */
+    public @NativeType("Window") long event() { return nevent(address()); }
     /** @return the value of the {@code window} field. */
-    @NativeType("Window")
-    public long window() { return nwindow(address()); }
+    public @NativeType("Window") long window() { return nwindow(address()); }
     /** @return the value of the {@code x} field. */
     public int x() { return nx(address()); }
     /** @return the value of the {@code y} field. */
@@ -136,11 +138,9 @@ public class XConfigureEvent extends Struct<XConfigureEvent> implements NativeRe
     /** @return the value of the {@code border_width} field. */
     public int border_width() { return nborder_width(address()); }
     /** @return the value of the {@code above} field. */
-    @NativeType("Window")
-    public long above() { return nabove(address()); }
+    public @NativeType("Window") long above() { return nabove(address()); }
     /** @return the value of the {@code override_redirect} field. */
-    @NativeType("Bool")
-    public boolean override_redirect() { return noverride_redirect(address()) != 0; }
+    public @NativeType("Bool") boolean override_redirect() { return noverride_redirect(address()) != 0; }
 
     /** Sets the specified value to the {@code type} field. */
     public XConfigureEvent type(int value) { ntype(address(), value); return this; }
@@ -150,6 +150,8 @@ public class XConfigureEvent extends Struct<XConfigureEvent> implements NativeRe
     public XConfigureEvent send_event(@NativeType("Bool") boolean value) { nsend_event(address(), value ? 1 : 0); return this; }
     /** Sets the specified value to the {@code display} field. */
     public XConfigureEvent display(@NativeType("Display *") long value) { ndisplay(address(), value); return this; }
+    /** Sets the specified value to the {@code event} field. */
+    public XConfigureEvent event(@NativeType("Window") long value) { nevent(address(), value); return this; }
     /** Sets the specified value to the {@code window} field. */
     public XConfigureEvent window(@NativeType("Window") long value) { nwindow(address(), value); return this; }
     /** Sets the specified value to the {@code x} field. */
@@ -173,6 +175,7 @@ public class XConfigureEvent extends Struct<XConfigureEvent> implements NativeRe
         long serial,
         boolean send_event,
         long display,
+        long event,
         long window,
         int x,
         int y,
@@ -186,6 +189,7 @@ public class XConfigureEvent extends Struct<XConfigureEvent> implements NativeRe
         serial(serial);
         send_event(send_event);
         display(display);
+        event(event);
         window(window);
         x(x);
         y(y);
@@ -194,7 +198,6 @@ public class XConfigureEvent extends Struct<XConfigureEvent> implements NativeRe
         border_width(border_width);
         above(above);
         override_redirect(override_redirect);
-
         return this;
     }
 
@@ -224,7 +227,7 @@ public class XConfigureEvent extends Struct<XConfigureEvent> implements NativeRe
 
     /** Returns a new {@code XConfigureEvent} instance allocated with {@link BufferUtils}. */
     public static XConfigureEvent create() {
-        ByteBuffer container = BufferUtils.createByteBuffer(SIZEOF);
+        var container = BufferUtils.createByteBuffer(SIZEOF);
         return new XConfigureEvent(memAddress(container), container);
     }
 
@@ -262,7 +265,7 @@ public class XConfigureEvent extends Struct<XConfigureEvent> implements NativeRe
      * @param capacity the buffer capacity
      */
     public static XConfigureEvent.Buffer create(int capacity) {
-        ByteBuffer container = __create(capacity, SIZEOF);
+        var container = __create(capacity, SIZEOF);
         return new Buffer(memAddress(container), container, -1, 0, capacity, capacity);
     }
 
@@ -321,29 +324,31 @@ public class XConfigureEvent extends Struct<XConfigureEvent> implements NativeRe
 
     // -----------------------------------
 
-    /** Unsafe version of {@link #type}. */
+    /** Unsafe version of {@link #type() type}. */
     public static int ntype(long struct) { return memGetInt(struct + XConfigureEvent.TYPE); }
-    /** Unsafe version of {@link #serial}. */
-    public static long nserial(long struct) { return memGetCLong(struct + XConfigureEvent.SERIAL); }
-    /** Unsafe version of {@link #send_event}. */
+    /** Unsafe version of {@link #serial() serial}. */
+    public static long nserial(long struct) { return memGetCULong(struct + XConfigureEvent.SERIAL); }
+    /** Unsafe version of {@link #send_event() send_event}. */
     public static int nsend_event(long struct) { return memGetInt(struct + XConfigureEvent.SEND_EVENT); }
-    /** Unsafe version of {@link #display}. */
+    /** Unsafe version of {@link #display() display}. */
     public static long ndisplay(long struct) { return memGetAddress(struct + XConfigureEvent.DISPLAY); }
-    /** Unsafe version of {@link #window}. */
-    public static long nwindow(long struct) { return memGetCLong(struct + XConfigureEvent.WINDOW); }
-    /** Unsafe version of {@link #x}. */
+    /** Unsafe version of {@link #event() event}. */
+    public static long nevent(long struct) { return memGetCULong(struct + XConfigureEvent.EVENT); }
+    /** Unsafe version of {@link #window() window}. */
+    public static long nwindow(long struct) { return memGetCULong(struct + XConfigureEvent.WINDOW); }
+    /** Unsafe version of {@link #x() x}. */
     public static int nx(long struct) { return memGetInt(struct + XConfigureEvent.X); }
-    /** Unsafe version of {@link #y}. */
+    /** Unsafe version of {@link #y() y}. */
     public static int ny(long struct) { return memGetInt(struct + XConfigureEvent.Y); }
-    /** Unsafe version of {@link #width}. */
+    /** Unsafe version of {@link #width() width}. */
     public static int nwidth(long struct) { return memGetInt(struct + XConfigureEvent.WIDTH); }
-    /** Unsafe version of {@link #height}. */
+    /** Unsafe version of {@link #height() height}. */
     public static int nheight(long struct) { return memGetInt(struct + XConfigureEvent.HEIGHT); }
-    /** Unsafe version of {@link #border_width}. */
+    /** Unsafe version of {@link #border_width() border_width}. */
     public static int nborder_width(long struct) { return memGetInt(struct + XConfigureEvent.BORDER_WIDTH); }
-    /** Unsafe version of {@link #above}. */
-    public static long nabove(long struct) { return memGetCLong(struct + XConfigureEvent.ABOVE); }
-    /** Unsafe version of {@link #override_redirect}. */
+    /** Unsafe version of {@link #above() above}. */
+    public static long nabove(long struct) { return memGetCULong(struct + XConfigureEvent.ABOVE); }
+    /** Unsafe version of {@link #override_redirect() override_redirect}. */
     public static int noverride_redirect(long struct) { return memGetInt(struct + XConfigureEvent.OVERRIDE_REDIRECT); }
 
     /** Unsafe version of {@link #type(int) type}. */
@@ -354,6 +359,8 @@ public class XConfigureEvent extends Struct<XConfigureEvent> implements NativeRe
     public static void nsend_event(long struct, int value) { memPutInt(struct + XConfigureEvent.SEND_EVENT, value); }
     /** Unsafe version of {@link #display(long) display}. */
     public static void ndisplay(long struct, long value) { memPutAddress(struct + XConfigureEvent.DISPLAY, check(value)); }
+    /** Unsafe version of {@link #event(long) event}. */
+    public static void nevent(long struct, long value) { memPutCLong(struct + XConfigureEvent.EVENT, value); }
     /** Unsafe version of {@link #window(long) window}. */
     public static void nwindow(long struct, long value) { memPutCLong(struct + XConfigureEvent.WINDOW, value); }
     /** Unsafe version of {@link #x(int) x}. */
@@ -426,17 +433,15 @@ public class XConfigureEvent extends Struct<XConfigureEvent> implements NativeRe
         /** @return the value of the {@code type} field. */
         public int type() { return XConfigureEvent.ntype(address()); }
         /** @return the value of the {@code serial} field. */
-        @NativeType("unsigned long")
-        public long serial() { return XConfigureEvent.nserial(address()); }
+        public @NativeType("unsigned long") long serial() { return XConfigureEvent.nserial(address()); }
         /** @return the value of the {@code send_event} field. */
-        @NativeType("Bool")
-        public boolean send_event() { return XConfigureEvent.nsend_event(address()) != 0; }
+        public @NativeType("Bool") boolean send_event() { return XConfigureEvent.nsend_event(address()) != 0; }
         /** @return the value of the {@code display} field. */
-        @NativeType("Display *")
-        public long display() { return XConfigureEvent.ndisplay(address()); }
+        public @NativeType("Display *") long display() { return XConfigureEvent.ndisplay(address()); }
+        /** @return the value of the {@code event} field. */
+        public @NativeType("Window") long event() { return XConfigureEvent.nevent(address()); }
         /** @return the value of the {@code window} field. */
-        @NativeType("Window")
-        public long window() { return XConfigureEvent.nwindow(address()); }
+        public @NativeType("Window") long window() { return XConfigureEvent.nwindow(address()); }
         /** @return the value of the {@code x} field. */
         public int x() { return XConfigureEvent.nx(address()); }
         /** @return the value of the {@code y} field. */
@@ -448,11 +453,9 @@ public class XConfigureEvent extends Struct<XConfigureEvent> implements NativeRe
         /** @return the value of the {@code border_width} field. */
         public int border_width() { return XConfigureEvent.nborder_width(address()); }
         /** @return the value of the {@code above} field. */
-        @NativeType("Window")
-        public long above() { return XConfigureEvent.nabove(address()); }
+        public @NativeType("Window") long above() { return XConfigureEvent.nabove(address()); }
         /** @return the value of the {@code override_redirect} field. */
-        @NativeType("Bool")
-        public boolean override_redirect() { return XConfigureEvent.noverride_redirect(address()) != 0; }
+        public @NativeType("Bool") boolean override_redirect() { return XConfigureEvent.noverride_redirect(address()) != 0; }
 
         /** Sets the specified value to the {@code type} field. */
         public XConfigureEvent.Buffer type(int value) { XConfigureEvent.ntype(address(), value); return this; }
@@ -462,6 +465,8 @@ public class XConfigureEvent extends Struct<XConfigureEvent> implements NativeRe
         public XConfigureEvent.Buffer send_event(@NativeType("Bool") boolean value) { XConfigureEvent.nsend_event(address(), value ? 1 : 0); return this; }
         /** Sets the specified value to the {@code display} field. */
         public XConfigureEvent.Buffer display(@NativeType("Display *") long value) { XConfigureEvent.ndisplay(address(), value); return this; }
+        /** Sets the specified value to the {@code event} field. */
+        public XConfigureEvent.Buffer event(@NativeType("Window") long value) { XConfigureEvent.nevent(address(), value); return this; }
         /** Sets the specified value to the {@code window} field. */
         public XConfigureEvent.Buffer window(@NativeType("Window") long value) { XConfigureEvent.nwindow(address(), value); return this; }
         /** Sets the specified value to the {@code x} field. */

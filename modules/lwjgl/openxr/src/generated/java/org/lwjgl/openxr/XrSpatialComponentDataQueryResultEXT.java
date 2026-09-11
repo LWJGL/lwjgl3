@@ -13,7 +13,6 @@ import org.lwjgl.*;
 import org.lwjgl.system.*;
 
 import static org.lwjgl.system.MemoryUtil.*;
-import static org.lwjgl.system.MemoryStack.*;
 
 /**
  * <pre>{@code
@@ -48,7 +47,7 @@ public class XrSpatialComponentDataQueryResultEXT extends Struct<XrSpatialCompon
         ENTITYSTATES;
 
     static {
-        Layout layout = __struct(
+        var layout = __struct(
             __member(4),
             __member(POINTER_SIZE),
             __member(4),
@@ -88,36 +87,29 @@ public class XrSpatialComponentDataQueryResultEXT extends Struct<XrSpatialCompon
      * <p>The created instance holds a strong reference to the container object.</p>
      */
     public XrSpatialComponentDataQueryResultEXT(ByteBuffer container) {
-        super(memAddress(container), __checkContainer(container, SIZEOF));
+        __checkContainer(container, SIZEOF);
+        super(memAddress(container), container);
     }
 
     @Override
     public int sizeof() { return SIZEOF; }
 
     /** @return the value of the {@code type} field. */
-    @NativeType("XrStructureType")
-    public int type() { return ntype(address()); }
+    public @NativeType("XrStructureType") int type() { return ntype(address()); }
     /** @return the value of the {@code next} field. */
-    @NativeType("void *")
-    public long next() { return nnext(address()); }
+    public @NativeType("void *") long next() { return nnext(address()); }
     /** @return the value of the {@code entityIdCapacityInput} field. */
-    @NativeType("uint32_t")
-    public int entityIdCapacityInput() { return nentityIdCapacityInput(address()); }
+    public @NativeType("uint32_t") int entityIdCapacityInput() { return nentityIdCapacityInput(address()); }
     /** @return the value of the {@code entityIdCountOutput} field. */
-    @NativeType("uint32_t")
-    public int entityIdCountOutput() { return nentityIdCountOutput(address()); }
+    public @NativeType("uint32_t") int entityIdCountOutput() { return nentityIdCountOutput(address()); }
     /** @return a {@link LongBuffer} view of the data pointed to by the {@code entityIds} field. */
-    @NativeType("XrSpatialEntityIdEXT *")
-    public @Nullable LongBuffer entityIds() { return nentityIds(address()); }
+    public @Nullable @NativeType("XrSpatialEntityIdEXT *") LongBuffer entityIds() { return nentityIds(address()); }
     /** @return the value of the {@code entityStateCapacityInput} field. */
-    @NativeType("uint32_t")
-    public int entityStateCapacityInput() { return nentityStateCapacityInput(address()); }
+    public @NativeType("uint32_t") int entityStateCapacityInput() { return nentityStateCapacityInput(address()); }
     /** @return the value of the {@code entityStateCountOutput} field. */
-    @NativeType("uint32_t")
-    public int entityStateCountOutput() { return nentityStateCountOutput(address()); }
+    public @NativeType("uint32_t") int entityStateCountOutput() { return nentityStateCountOutput(address()); }
     /** @return a {@link IntBuffer} view of the data pointed to by the {@code entityStates} field. */
-    @NativeType("XrSpatialEntityTrackingStateEXT *")
-    public @Nullable IntBuffer entityStates() { return nentityStates(address()); }
+    public @Nullable @NativeType("XrSpatialEntityTrackingStateEXT *") IntBuffer entityStates() { return nentityStates(address()); }
 
     /** Sets the specified value to the {@code type} field. */
     public XrSpatialComponentDataQueryResultEXT type(@NativeType("XrStructureType") int value) { ntype(address(), value); return this; }
@@ -187,7 +179,6 @@ public class XrSpatialComponentDataQueryResultEXT extends Struct<XrSpatialCompon
         entityStateCapacityInput(entityStateCapacityInput);
         entityStateCountOutput(entityStateCountOutput);
         entityStates(entityStates);
-
         return this;
     }
 
@@ -217,7 +208,7 @@ public class XrSpatialComponentDataQueryResultEXT extends Struct<XrSpatialCompon
 
     /** Returns a new {@code XrSpatialComponentDataQueryResultEXT} instance allocated with {@link BufferUtils}. */
     public static XrSpatialComponentDataQueryResultEXT create() {
-        ByteBuffer container = BufferUtils.createByteBuffer(SIZEOF);
+        var container = BufferUtils.createByteBuffer(SIZEOF);
         return new XrSpatialComponentDataQueryResultEXT(memAddress(container), container);
     }
 
@@ -255,7 +246,7 @@ public class XrSpatialComponentDataQueryResultEXT extends Struct<XrSpatialCompon
      * @param capacity the buffer capacity
      */
     public static XrSpatialComponentDataQueryResultEXT.Buffer create(int capacity) {
-        ByteBuffer container = __create(capacity, SIZEOF);
+        var container = __create(capacity, SIZEOF);
         return new Buffer(memAddress(container), container, -1, 0, capacity, capacity);
     }
 
@@ -314,19 +305,19 @@ public class XrSpatialComponentDataQueryResultEXT extends Struct<XrSpatialCompon
 
     // -----------------------------------
 
-    /** Unsafe version of {@link #type}. */
+    /** Unsafe version of {@link #type() type}. */
     public static int ntype(long struct) { return memGetInt(struct + XrSpatialComponentDataQueryResultEXT.TYPE); }
-    /** Unsafe version of {@link #next}. */
+    /** Unsafe version of {@link #next() next}. */
     public static long nnext(long struct) { return memGetAddress(struct + XrSpatialComponentDataQueryResultEXT.NEXT); }
-    /** Unsafe version of {@link #entityIdCapacityInput}. */
+    /** Unsafe version of {@link #entityIdCapacityInput() entityIdCapacityInput}. */
     public static int nentityIdCapacityInput(long struct) { return memGetInt(struct + XrSpatialComponentDataQueryResultEXT.ENTITYIDCAPACITYINPUT); }
-    /** Unsafe version of {@link #entityIdCountOutput}. */
+    /** Unsafe version of {@link #entityIdCountOutput() entityIdCountOutput}. */
     public static int nentityIdCountOutput(long struct) { return memGetInt(struct + XrSpatialComponentDataQueryResultEXT.ENTITYIDCOUNTOUTPUT); }
     /** Unsafe version of {@link #entityIds() entityIds}. */
     public static @Nullable LongBuffer nentityIds(long struct) { return memLongBufferSafe(memGetAddress(struct + XrSpatialComponentDataQueryResultEXT.ENTITYIDS), nentityIdCapacityInput(struct)); }
-    /** Unsafe version of {@link #entityStateCapacityInput}. */
+    /** Unsafe version of {@link #entityStateCapacityInput() entityStateCapacityInput}. */
     public static int nentityStateCapacityInput(long struct) { return memGetInt(struct + XrSpatialComponentDataQueryResultEXT.ENTITYSTATECAPACITYINPUT); }
-    /** Unsafe version of {@link #entityStateCountOutput}. */
+    /** Unsafe version of {@link #entityStateCountOutput() entityStateCountOutput}. */
     public static int nentityStateCountOutput(long struct) { return memGetInt(struct + XrSpatialComponentDataQueryResultEXT.ENTITYSTATECOUNTOUTPUT); }
     /** Unsafe version of {@link #entityStates() entityStates}. */
     public static @Nullable IntBuffer nentityStates(long struct) { return memIntBufferSafe(memGetAddress(struct + XrSpatialComponentDataQueryResultEXT.ENTITYSTATES), nentityStateCapacityInput(struct)); }
@@ -340,13 +331,23 @@ public class XrSpatialComponentDataQueryResultEXT extends Struct<XrSpatialCompon
     /** Unsafe version of {@link #entityIdCountOutput(int) entityIdCountOutput}. */
     public static void nentityIdCountOutput(long struct, int value) { memPutInt(struct + XrSpatialComponentDataQueryResultEXT.ENTITYIDCOUNTOUTPUT, value); }
     /** Unsafe version of {@link #entityIds(LongBuffer) entityIds}. */
-    public static void nentityIds(long struct, @Nullable LongBuffer value) { memPutAddress(struct + XrSpatialComponentDataQueryResultEXT.ENTITYIDS, memAddressSafe(value)); if (value != null) { nentityIdCapacityInput(struct, value.remaining()); } }
+    public static void nentityIds(long struct, @Nullable LongBuffer value) {
+        memPutAddress(struct + XrSpatialComponentDataQueryResultEXT.ENTITYIDS, memAddressSafe(value));
+        if (value != null) {
+            nentityIdCapacityInput(struct, value.remaining());
+        }
+    }
     /** Sets the specified value to the {@code entityStateCapacityInput} field of the specified {@code struct}. */
     public static void nentityStateCapacityInput(long struct, int value) { memPutInt(struct + XrSpatialComponentDataQueryResultEXT.ENTITYSTATECAPACITYINPUT, value); }
     /** Unsafe version of {@link #entityStateCountOutput(int) entityStateCountOutput}. */
     public static void nentityStateCountOutput(long struct, int value) { memPutInt(struct + XrSpatialComponentDataQueryResultEXT.ENTITYSTATECOUNTOUTPUT, value); }
     /** Unsafe version of {@link #entityStates(IntBuffer) entityStates}. */
-    public static void nentityStates(long struct, @Nullable IntBuffer value) { memPutAddress(struct + XrSpatialComponentDataQueryResultEXT.ENTITYSTATES, memAddressSafe(value)); if (value != null) { nentityStateCapacityInput(struct, value.remaining()); } }
+    public static void nentityStates(long struct, @Nullable IntBuffer value) {
+        memPutAddress(struct + XrSpatialComponentDataQueryResultEXT.ENTITYSTATES, memAddressSafe(value));
+        if (value != null) {
+            nentityStateCapacityInput(struct, value.remaining());
+        }
+    }
 
     // -----------------------------------
 
@@ -392,29 +393,21 @@ public class XrSpatialComponentDataQueryResultEXT extends Struct<XrSpatialCompon
         }
 
         /** @return the value of the {@code type} field. */
-        @NativeType("XrStructureType")
-        public int type() { return XrSpatialComponentDataQueryResultEXT.ntype(address()); }
+        public @NativeType("XrStructureType") int type() { return XrSpatialComponentDataQueryResultEXT.ntype(address()); }
         /** @return the value of the {@code next} field. */
-        @NativeType("void *")
-        public long next() { return XrSpatialComponentDataQueryResultEXT.nnext(address()); }
+        public @NativeType("void *") long next() { return XrSpatialComponentDataQueryResultEXT.nnext(address()); }
         /** @return the value of the {@code entityIdCapacityInput} field. */
-        @NativeType("uint32_t")
-        public int entityIdCapacityInput() { return XrSpatialComponentDataQueryResultEXT.nentityIdCapacityInput(address()); }
+        public @NativeType("uint32_t") int entityIdCapacityInput() { return XrSpatialComponentDataQueryResultEXT.nentityIdCapacityInput(address()); }
         /** @return the value of the {@code entityIdCountOutput} field. */
-        @NativeType("uint32_t")
-        public int entityIdCountOutput() { return XrSpatialComponentDataQueryResultEXT.nentityIdCountOutput(address()); }
+        public @NativeType("uint32_t") int entityIdCountOutput() { return XrSpatialComponentDataQueryResultEXT.nentityIdCountOutput(address()); }
         /** @return a {@link LongBuffer} view of the data pointed to by the {@code entityIds} field. */
-        @NativeType("XrSpatialEntityIdEXT *")
-        public @Nullable LongBuffer entityIds() { return XrSpatialComponentDataQueryResultEXT.nentityIds(address()); }
+        public @Nullable @NativeType("XrSpatialEntityIdEXT *") LongBuffer entityIds() { return XrSpatialComponentDataQueryResultEXT.nentityIds(address()); }
         /** @return the value of the {@code entityStateCapacityInput} field. */
-        @NativeType("uint32_t")
-        public int entityStateCapacityInput() { return XrSpatialComponentDataQueryResultEXT.nentityStateCapacityInput(address()); }
+        public @NativeType("uint32_t") int entityStateCapacityInput() { return XrSpatialComponentDataQueryResultEXT.nentityStateCapacityInput(address()); }
         /** @return the value of the {@code entityStateCountOutput} field. */
-        @NativeType("uint32_t")
-        public int entityStateCountOutput() { return XrSpatialComponentDataQueryResultEXT.nentityStateCountOutput(address()); }
+        public @NativeType("uint32_t") int entityStateCountOutput() { return XrSpatialComponentDataQueryResultEXT.nentityStateCountOutput(address()); }
         /** @return a {@link IntBuffer} view of the data pointed to by the {@code entityStates} field. */
-        @NativeType("XrSpatialEntityTrackingStateEXT *")
-        public @Nullable IntBuffer entityStates() { return XrSpatialComponentDataQueryResultEXT.nentityStates(address()); }
+        public @Nullable @NativeType("XrSpatialEntityTrackingStateEXT *") IntBuffer entityStates() { return XrSpatialComponentDataQueryResultEXT.nentityStates(address()); }
 
         /** Sets the specified value to the {@code type} field. */
         public XrSpatialComponentDataQueryResultEXT.Buffer type(@NativeType("XrStructureType") int value) { XrSpatialComponentDataQueryResultEXT.ntype(address(), value); return this; }

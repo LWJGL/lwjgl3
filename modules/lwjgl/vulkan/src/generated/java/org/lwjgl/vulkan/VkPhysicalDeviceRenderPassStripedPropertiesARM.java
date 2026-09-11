@@ -13,7 +13,6 @@ import org.lwjgl.*;
 import org.lwjgl.system.*;
 
 import static org.lwjgl.system.MemoryUtil.*;
-import static org.lwjgl.system.MemoryStack.*;
 
 /**
  * <pre><code>
@@ -42,7 +41,7 @@ public class VkPhysicalDeviceRenderPassStripedPropertiesARM extends Struct<VkPhy
     static {
         VkExtent2D.createSafe(NULL);
 
-        Layout layout = __struct(
+        var layout = __struct(
             __member(4),
             __member(POINTER_SIZE),
             __member(VkExtent2D.SIZEOF, VkExtent2D.ALIGNOF),
@@ -74,23 +73,21 @@ public class VkPhysicalDeviceRenderPassStripedPropertiesARM extends Struct<VkPhy
      * <p>The created instance holds a strong reference to the container object.</p>
      */
     public VkPhysicalDeviceRenderPassStripedPropertiesARM(ByteBuffer container) {
-        super(memAddress(container), __checkContainer(container, SIZEOF));
+        __checkContainer(container, SIZEOF);
+        super(memAddress(container), container);
     }
 
     @Override
     public int sizeof() { return SIZEOF; }
 
     /** @return the value of the {@code sType} field. */
-    @NativeType("VkStructureType")
-    public int sType() { return nsType(address()); }
+    public @NativeType("VkStructureType") int sType() { return nsType(address()); }
     /** @return the value of the {@code pNext} field. */
-    @NativeType("void *")
-    public long pNext() { return npNext(address()); }
+    public @NativeType("void *") long pNext() { return npNext(address()); }
     /** @return a {@link VkExtent2D} view of the {@code renderPassStripeGranularity} field. */
     public VkExtent2D renderPassStripeGranularity() { return nrenderPassStripeGranularity(address()); }
     /** @return the value of the {@code maxRenderPassStripes} field. */
-    @NativeType("uint32_t")
-    public int maxRenderPassStripes() { return nmaxRenderPassStripes(address()); }
+    public @NativeType("uint32_t") int maxRenderPassStripes() { return nmaxRenderPassStripes(address()); }
 
     /** Sets the specified value to the {@code sType} field. */
     public VkPhysicalDeviceRenderPassStripedPropertiesARM sType(@NativeType("VkStructureType") int value) { nsType(address(), value); return this; }
@@ -106,7 +103,6 @@ public class VkPhysicalDeviceRenderPassStripedPropertiesARM extends Struct<VkPhy
     ) {
         sType(sType);
         pNext(pNext);
-
         return this;
     }
 
@@ -136,7 +132,7 @@ public class VkPhysicalDeviceRenderPassStripedPropertiesARM extends Struct<VkPhy
 
     /** Returns a new {@code VkPhysicalDeviceRenderPassStripedPropertiesARM} instance allocated with {@link BufferUtils}. */
     public static VkPhysicalDeviceRenderPassStripedPropertiesARM create() {
-        ByteBuffer container = BufferUtils.createByteBuffer(SIZEOF);
+        var container = BufferUtils.createByteBuffer(SIZEOF);
         return new VkPhysicalDeviceRenderPassStripedPropertiesARM(memAddress(container), container);
     }
 
@@ -174,7 +170,7 @@ public class VkPhysicalDeviceRenderPassStripedPropertiesARM extends Struct<VkPhy
      * @param capacity the buffer capacity
      */
     public static VkPhysicalDeviceRenderPassStripedPropertiesARM.Buffer create(int capacity) {
-        ByteBuffer container = __create(capacity, SIZEOF);
+        var container = __create(capacity, SIZEOF);
         return new Buffer(memAddress(container), container, -1, 0, capacity, capacity);
     }
 
@@ -233,13 +229,13 @@ public class VkPhysicalDeviceRenderPassStripedPropertiesARM extends Struct<VkPhy
 
     // -----------------------------------
 
-    /** Unsafe version of {@link #sType}. */
+    /** Unsafe version of {@link #sType() sType}. */
     public static int nsType(long struct) { return memGetInt(struct + VkPhysicalDeviceRenderPassStripedPropertiesARM.STYPE); }
-    /** Unsafe version of {@link #pNext}. */
+    /** Unsafe version of {@link #pNext() pNext}. */
     public static long npNext(long struct) { return memGetAddress(struct + VkPhysicalDeviceRenderPassStripedPropertiesARM.PNEXT); }
-    /** Unsafe version of {@link #renderPassStripeGranularity}. */
+    /** Unsafe version of {@link #renderPassStripeGranularity() renderPassStripeGranularity}. */
     public static VkExtent2D nrenderPassStripeGranularity(long struct) { return VkExtent2D.create(struct + VkPhysicalDeviceRenderPassStripedPropertiesARM.RENDERPASSSTRIPEGRANULARITY); }
-    /** Unsafe version of {@link #maxRenderPassStripes}. */
+    /** Unsafe version of {@link #maxRenderPassStripes() maxRenderPassStripes}. */
     public static int nmaxRenderPassStripes(long struct) { return memGetInt(struct + VkPhysicalDeviceRenderPassStripedPropertiesARM.MAXRENDERPASSSTRIPES); }
 
     /** Unsafe version of {@link #sType(int) sType}. */
@@ -291,16 +287,13 @@ public class VkPhysicalDeviceRenderPassStripedPropertiesARM extends Struct<VkPhy
         }
 
         /** @return the value of the {@code sType} field. */
-        @NativeType("VkStructureType")
-        public int sType() { return VkPhysicalDeviceRenderPassStripedPropertiesARM.nsType(address()); }
+        public @NativeType("VkStructureType") int sType() { return VkPhysicalDeviceRenderPassStripedPropertiesARM.nsType(address()); }
         /** @return the value of the {@code pNext} field. */
-        @NativeType("void *")
-        public long pNext() { return VkPhysicalDeviceRenderPassStripedPropertiesARM.npNext(address()); }
+        public @NativeType("void *") long pNext() { return VkPhysicalDeviceRenderPassStripedPropertiesARM.npNext(address()); }
         /** @return a {@link VkExtent2D} view of the {@code renderPassStripeGranularity} field. */
         public VkExtent2D renderPassStripeGranularity() { return VkPhysicalDeviceRenderPassStripedPropertiesARM.nrenderPassStripeGranularity(address()); }
         /** @return the value of the {@code maxRenderPassStripes} field. */
-        @NativeType("uint32_t")
-        public int maxRenderPassStripes() { return VkPhysicalDeviceRenderPassStripedPropertiesARM.nmaxRenderPassStripes(address()); }
+        public @NativeType("uint32_t") int maxRenderPassStripes() { return VkPhysicalDeviceRenderPassStripedPropertiesARM.nmaxRenderPassStripes(address()); }
 
         /** Sets the specified value to the {@code sType} field. */
         public VkPhysicalDeviceRenderPassStripedPropertiesARM.Buffer sType(@NativeType("VkStructureType") int value) { VkPhysicalDeviceRenderPassStripedPropertiesARM.nsType(address(), value); return this; }

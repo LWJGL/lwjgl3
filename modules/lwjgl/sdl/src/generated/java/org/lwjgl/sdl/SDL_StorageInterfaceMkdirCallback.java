@@ -8,41 +8,31 @@ package org.lwjgl.sdl;
 import org.jspecify.annotations.*;
 
 import org.lwjgl.system.*;
+import org.lwjgl.system.ffm.*;
 
 import static org.lwjgl.system.MemoryUtil.*;
+import static org.lwjgl.system.ffm.FFM.*;
 
 /** Callback function: {@link #invoke (* anonymous)} */
-public abstract class SDL_StorageInterfaceMkdirCallback extends Callback implements SDL_StorageInterfaceMkdirCallbackI {
+@FunctionalInterface
+@NativeType("bool (*) (void *, char const *)")
+public interface SDL_StorageInterfaceMkdirCallback extends Callback {
 
-    /**
-     * Creates a {@code SDL_StorageInterfaceMkdirCallback} instance from the specified function pointer.
-     *
-     * @return the new {@code SDL_StorageInterfaceMkdirCallback}
-     */
-    public static SDL_StorageInterfaceMkdirCallback create(long functionPointer) { return create(Callback.get(functionPointer), functionPointer); }
+    UpcallBinder<SDL_StorageInterfaceMkdirCallback> $ = ffmUpcall(SDL_StorageInterfaceMkdirCallback.class, SDL.LazyInit.BINDER_CONFIG);
+
+    @Override
+    default UpcallBinder<SDL_StorageInterfaceMkdirCallback> binder() { return $; }
+
+    /** Creates a {@code SDL_StorageInterfaceMkdirCallback} instance from the specified function pointer. */
+    static SDL_StorageInterfaceMkdirCallback create(long functionPointer) { return $.container(Upcalls.get(functionPointer), functionPointer); }
 
     /** Like {@link #create(long) create}, but returns {@code null} if {@code functionPointer} is {@code NULL}. */
-    public static @Nullable SDL_StorageInterfaceMkdirCallback createSafe(long functionPointer) { return functionPointer == NULL ? null : create(functionPointer); }
+    static @Nullable SDL_StorageInterfaceMkdirCallback createSafe(long functionPointer) { return functionPointer == NULL ? null : create(functionPointer); }
 
-    /** Creates a {@code SDL_StorageInterfaceMkdirCallback} instance that delegates to the specified {@code SDL_StorageInterfaceMkdirCallbackI} instance. */
-    public static SDL_StorageInterfaceMkdirCallback create(SDL_StorageInterfaceMkdirCallbackI instance) { return create(instance, instance.address()); }
+    /** Creates a {@code SDL_StorageInterfaceMkdirCallback} instance that delegates to the specified callback. */
+    static SDL_StorageInterfaceMkdirCallback create(SDL_StorageInterfaceMkdirCallback instance) { return $.container(instance, instance.address()); }
 
-    private static SDL_StorageInterfaceMkdirCallback create(SDL_StorageInterfaceMkdirCallbackI instance, long functionPointer) {
-        return instance instanceof SDL_StorageInterfaceMkdirCallback
-            ? (SDL_StorageInterfaceMkdirCallback)instance
-            : new SDL_StorageInterfaceMkdirCallback(functionPointer) {
-                @Override public boolean invoke(long userdata, long path) {
-                    return instance.invoke(userdata, path);
-                }
-            };
-    }
-
-    protected SDL_StorageInterfaceMkdirCallback() {
-        super(DESCRIPTOR);
-    }
-
-    SDL_StorageInterfaceMkdirCallback(long functionPointer) {
-        super(functionPointer);
-    }
+    /** {@code bool (*) (void * userdata, char const * path)} */
+    @NativeType("bool") boolean invoke(@FFMPointer @NativeType("void *") long userdata, @FFMPointer @NativeType("char const *") long path);
 
 }

@@ -5,12 +5,22 @@
  */
 package org.lwjgl.openxr;
 
-import org.lwjgl.system.*;
+import java.lang.foreign.*;
 
-import static org.lwjgl.system.Checks.*;
-import static org.lwjgl.system.JNI.*;
+import org.lwjgl.system.*;
+import org.lwjgl.system.ffm.*;
+
+import static org.lwjgl.system.ffm.FFM.*;
 
 public class QCOMHandTrackingGesture {
+
+    public static final Binding $ = ffmGenerate(Binding.class, XR.LIBRARY_CONFIG);
+
+    @FFMFunctionAddress
+    @FFMPrefix("xr")
+    public interface Binding {
+        int GetHandGestureQCOM(MemorySegment __functionAddress, @FFMPointer long handTracker, long time, @FFMPointer long handGesture);
+    }
 
     public static final int XR_QCOM_hand_tracking_gesture_SPEC_VERSION = 1;
 
@@ -30,16 +40,12 @@ public class QCOMHandTrackingGesture {
 
     /** {@code XrResult xrGetHandGestureQCOM(XrHandTrackerEXT handTracker, XrTime time, XrHandGestureQCOM * handGesture)} */
     public static int nxrGetHandGestureQCOM(XrHandTrackerEXT handTracker, long time, long handGesture) {
-        long __functionAddress = handTracker.getCapabilities().xrGetHandGestureQCOM;
-        if (CHECKS) {
-            check(__functionAddress);
-        }
-        return callPJPI(handTracker.address(), time, handGesture, __functionAddress);
+        var __functionAddress = handTracker.capabilities().xrGetHandGestureQCOM;
+        return $.GetHandGestureQCOM(__functionAddress, handTracker.address(), time, handGesture);
     }
 
     /** {@code XrResult xrGetHandGestureQCOM(XrHandTrackerEXT handTracker, XrTime time, XrHandGestureQCOM * handGesture)} */
-    @NativeType("XrResult")
-    public static int xrGetHandGestureQCOM(XrHandTrackerEXT handTracker, @NativeType("XrTime") long time, @NativeType("XrHandGestureQCOM *") XrHandGestureQCOM handGesture) {
+    public static @NativeType("XrResult") int xrGetHandGestureQCOM(XrHandTrackerEXT handTracker, @NativeType("XrTime") long time, @NativeType("XrHandGestureQCOM *") XrHandGestureQCOM handGesture) {
         return nxrGetHandGestureQCOM(handTracker, time, handGesture.address());
     }
 

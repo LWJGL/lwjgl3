@@ -11,9 +11,11 @@ import java.nio.*;
 
 import org.lwjgl.*;
 import org.lwjgl.system.*;
+import org.lwjgl.system.Struct;
+import org.lwjgl.system.ffm.*;
 
 import static org.lwjgl.system.MemoryUtil.*;
-import static org.lwjgl.system.MemoryStack.*;
+import static org.lwjgl.system.ffm.FFM.*;
 
 /**
  * <pre>{@code
@@ -37,7 +39,7 @@ public class NkHandle extends Struct<NkHandle> implements NativeResource {
         ID;
 
     static {
-        Layout layout = __union(
+        var layout = __union(
             __member(POINTER_SIZE),
             __member(4)
         );
@@ -48,6 +50,15 @@ public class NkHandle extends Struct<NkHandle> implements NativeResource {
         PTR = layout.offsetof(0);
         ID = layout.offsetof(1);
     }
+
+    /** Native layout model for by-value calls. */
+    public interface FFM {}
+
+    /** The FFM binder for this struct. */
+    public static final UnionBinder<FFM> $ = ffmUnion(FFM.class, Nuklear.LazyInit.BINDER_CONFIG)
+        .m("ptr", opaque.p())
+        .m("id", int32_t)
+        .build();
 
     protected NkHandle(long address, @Nullable ByteBuffer container) {
         super(address, container);
@@ -65,15 +76,15 @@ public class NkHandle extends Struct<NkHandle> implements NativeResource {
      * <p>The created instance holds a strong reference to the container object.</p>
      */
     public NkHandle(ByteBuffer container) {
-        super(memAddress(container), __checkContainer(container, SIZEOF));
+        __checkContainer(container, SIZEOF);
+        super(memAddress(container), container);
     }
 
     @Override
     public int sizeof() { return SIZEOF; }
 
     /** @return the value of the {@code ptr} field. */
-    @NativeType("void *")
-    public long ptr() { return nptr(address()); }
+    public @NativeType("void *") long ptr() { return nptr(address()); }
     /** @return the value of the {@code id} field. */
     public int id() { return nid(address()); }
 
@@ -108,7 +119,7 @@ public class NkHandle extends Struct<NkHandle> implements NativeResource {
 
     /** Returns a new {@code NkHandle} instance allocated with {@link BufferUtils}. */
     public static NkHandle create() {
-        ByteBuffer container = BufferUtils.createByteBuffer(SIZEOF);
+        var container = BufferUtils.createByteBuffer(SIZEOF);
         return new NkHandle(memAddress(container), container);
     }
 
@@ -146,7 +157,7 @@ public class NkHandle extends Struct<NkHandle> implements NativeResource {
      * @param capacity the buffer capacity
      */
     public static NkHandle.Buffer create(int capacity) {
-        ByteBuffer container = __create(capacity, SIZEOF);
+        var container = __create(capacity, SIZEOF);
         return new Buffer(memAddress(container), container, -1, 0, capacity, capacity);
     }
 
@@ -205,9 +216,9 @@ public class NkHandle extends Struct<NkHandle> implements NativeResource {
 
     // -----------------------------------
 
-    /** Unsafe version of {@link #ptr}. */
+    /** Unsafe version of {@link #ptr() ptr}. */
     public static long nptr(long struct) { return memGetAddress(struct + NkHandle.PTR); }
-    /** Unsafe version of {@link #id}. */
+    /** Unsafe version of {@link #id() id}. */
     public static int nid(long struct) { return memGetInt(struct + NkHandle.ID); }
 
     /** Unsafe version of {@link #ptr(long) ptr}. */
@@ -259,8 +270,7 @@ public class NkHandle extends Struct<NkHandle> implements NativeResource {
         }
 
         /** @return the value of the {@code ptr} field. */
-        @NativeType("void *")
-        public long ptr() { return NkHandle.nptr(address()); }
+        public @NativeType("void *") long ptr() { return NkHandle.nptr(address()); }
         /** @return the value of the {@code id} field. */
         public int id() { return NkHandle.nid(address()); }
 

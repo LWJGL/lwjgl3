@@ -13,7 +13,6 @@ import org.lwjgl.*;
 import org.lwjgl.system.*;
 
 import static org.lwjgl.system.MemoryUtil.*;
-import static org.lwjgl.system.MemoryStack.*;
 
 /**
  * <pre>{@code
@@ -40,7 +39,7 @@ public class XrEnvironmentDepthSwapchainStateMETA extends Struct<XrEnvironmentDe
         HEIGHT;
 
     static {
-        Layout layout = __struct(
+        var layout = __struct(
             __member(4),
             __member(POINTER_SIZE),
             __member(4),
@@ -72,24 +71,21 @@ public class XrEnvironmentDepthSwapchainStateMETA extends Struct<XrEnvironmentDe
      * <p>The created instance holds a strong reference to the container object.</p>
      */
     public XrEnvironmentDepthSwapchainStateMETA(ByteBuffer container) {
-        super(memAddress(container), __checkContainer(container, SIZEOF));
+        __checkContainer(container, SIZEOF);
+        super(memAddress(container), container);
     }
 
     @Override
     public int sizeof() { return SIZEOF; }
 
     /** @return the value of the {@code type} field. */
-    @NativeType("XrStructureType")
-    public int type() { return ntype(address()); }
+    public @NativeType("XrStructureType") int type() { return ntype(address()); }
     /** @return the value of the {@code next} field. */
-    @NativeType("void *")
-    public long next() { return nnext(address()); }
+    public @NativeType("void *") long next() { return nnext(address()); }
     /** @return the value of the {@code width} field. */
-    @NativeType("uint32_t")
-    public int width() { return nwidth(address()); }
+    public @NativeType("uint32_t") int width() { return nwidth(address()); }
     /** @return the value of the {@code height} field. */
-    @NativeType("uint32_t")
-    public int height() { return nheight(address()); }
+    public @NativeType("uint32_t") int height() { return nheight(address()); }
 
     /** Sets the specified value to the {@code type} field. */
     public XrEnvironmentDepthSwapchainStateMETA type(@NativeType("XrStructureType") int value) { ntype(address(), value); return this; }
@@ -113,7 +109,6 @@ public class XrEnvironmentDepthSwapchainStateMETA extends Struct<XrEnvironmentDe
         next(next);
         width(width);
         height(height);
-
         return this;
     }
 
@@ -143,7 +138,7 @@ public class XrEnvironmentDepthSwapchainStateMETA extends Struct<XrEnvironmentDe
 
     /** Returns a new {@code XrEnvironmentDepthSwapchainStateMETA} instance allocated with {@link BufferUtils}. */
     public static XrEnvironmentDepthSwapchainStateMETA create() {
-        ByteBuffer container = BufferUtils.createByteBuffer(SIZEOF);
+        var container = BufferUtils.createByteBuffer(SIZEOF);
         return new XrEnvironmentDepthSwapchainStateMETA(memAddress(container), container);
     }
 
@@ -181,7 +176,7 @@ public class XrEnvironmentDepthSwapchainStateMETA extends Struct<XrEnvironmentDe
      * @param capacity the buffer capacity
      */
     public static XrEnvironmentDepthSwapchainStateMETA.Buffer create(int capacity) {
-        ByteBuffer container = __create(capacity, SIZEOF);
+        var container = __create(capacity, SIZEOF);
         return new Buffer(memAddress(container), container, -1, 0, capacity, capacity);
     }
 
@@ -240,13 +235,13 @@ public class XrEnvironmentDepthSwapchainStateMETA extends Struct<XrEnvironmentDe
 
     // -----------------------------------
 
-    /** Unsafe version of {@link #type}. */
+    /** Unsafe version of {@link #type() type}. */
     public static int ntype(long struct) { return memGetInt(struct + XrEnvironmentDepthSwapchainStateMETA.TYPE); }
-    /** Unsafe version of {@link #next}. */
+    /** Unsafe version of {@link #next() next}. */
     public static long nnext(long struct) { return memGetAddress(struct + XrEnvironmentDepthSwapchainStateMETA.NEXT); }
-    /** Unsafe version of {@link #width}. */
+    /** Unsafe version of {@link #width() width}. */
     public static int nwidth(long struct) { return memGetInt(struct + XrEnvironmentDepthSwapchainStateMETA.WIDTH); }
-    /** Unsafe version of {@link #height}. */
+    /** Unsafe version of {@link #height() height}. */
     public static int nheight(long struct) { return memGetInt(struct + XrEnvironmentDepthSwapchainStateMETA.HEIGHT); }
 
     /** Unsafe version of {@link #type(int) type}. */
@@ -302,17 +297,13 @@ public class XrEnvironmentDepthSwapchainStateMETA extends Struct<XrEnvironmentDe
         }
 
         /** @return the value of the {@code type} field. */
-        @NativeType("XrStructureType")
-        public int type() { return XrEnvironmentDepthSwapchainStateMETA.ntype(address()); }
+        public @NativeType("XrStructureType") int type() { return XrEnvironmentDepthSwapchainStateMETA.ntype(address()); }
         /** @return the value of the {@code next} field. */
-        @NativeType("void *")
-        public long next() { return XrEnvironmentDepthSwapchainStateMETA.nnext(address()); }
+        public @NativeType("void *") long next() { return XrEnvironmentDepthSwapchainStateMETA.nnext(address()); }
         /** @return the value of the {@code width} field. */
-        @NativeType("uint32_t")
-        public int width() { return XrEnvironmentDepthSwapchainStateMETA.nwidth(address()); }
+        public @NativeType("uint32_t") int width() { return XrEnvironmentDepthSwapchainStateMETA.nwidth(address()); }
         /** @return the value of the {@code height} field. */
-        @NativeType("uint32_t")
-        public int height() { return XrEnvironmentDepthSwapchainStateMETA.nheight(address()); }
+        public @NativeType("uint32_t") int height() { return XrEnvironmentDepthSwapchainStateMETA.nheight(address()); }
 
         /** Sets the specified value to the {@code type} field. */
         public XrEnvironmentDepthSwapchainStateMETA.Buffer type(@NativeType("XrStructureType") int value) { XrEnvironmentDepthSwapchainStateMETA.ntype(address(), value); return this; }

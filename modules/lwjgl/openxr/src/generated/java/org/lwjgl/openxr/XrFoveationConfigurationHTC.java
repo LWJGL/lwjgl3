@@ -13,7 +13,6 @@ import org.lwjgl.*;
 import org.lwjgl.system.*;
 
 import static org.lwjgl.system.MemoryUtil.*;
-import static org.lwjgl.system.MemoryStack.*;
 
 /**
  * <pre><code>
@@ -40,7 +39,7 @@ public class XrFoveationConfigurationHTC extends Struct<XrFoveationConfiguration
     static {
         XrVector2f.createSafe(NULL);
 
-        Layout layout = __struct(
+        var layout = __struct(
             __member(4),
             __member(4),
             __member(XrVector2f.SIZEOF, XrVector2f.ALIGNOF)
@@ -70,15 +69,15 @@ public class XrFoveationConfigurationHTC extends Struct<XrFoveationConfiguration
      * <p>The created instance holds a strong reference to the container object.</p>
      */
     public XrFoveationConfigurationHTC(ByteBuffer container) {
-        super(memAddress(container), __checkContainer(container, SIZEOF));
+        __checkContainer(container, SIZEOF);
+        super(memAddress(container), container);
     }
 
     @Override
     public int sizeof() { return SIZEOF; }
 
     /** @return the value of the {@code level} field. */
-    @NativeType("XrFoveationLevelHTC")
-    public int level() { return nlevel(address()); }
+    public @NativeType("XrFoveationLevelHTC") int level() { return nlevel(address()); }
     /** @return the value of the {@code clearFovDegree} field. */
     public float clearFovDegree() { return nclearFovDegree(address()); }
     /** @return a {@link XrVector2f} view of the {@code focalCenterOffset} field. */
@@ -102,7 +101,6 @@ public class XrFoveationConfigurationHTC extends Struct<XrFoveationConfiguration
         level(level);
         clearFovDegree(clearFovDegree);
         focalCenterOffset(focalCenterOffset);
-
         return this;
     }
 
@@ -132,7 +130,7 @@ public class XrFoveationConfigurationHTC extends Struct<XrFoveationConfiguration
 
     /** Returns a new {@code XrFoveationConfigurationHTC} instance allocated with {@link BufferUtils}. */
     public static XrFoveationConfigurationHTC create() {
-        ByteBuffer container = BufferUtils.createByteBuffer(SIZEOF);
+        var container = BufferUtils.createByteBuffer(SIZEOF);
         return new XrFoveationConfigurationHTC(memAddress(container), container);
     }
 
@@ -170,7 +168,7 @@ public class XrFoveationConfigurationHTC extends Struct<XrFoveationConfiguration
      * @param capacity the buffer capacity
      */
     public static XrFoveationConfigurationHTC.Buffer create(int capacity) {
-        ByteBuffer container = __create(capacity, SIZEOF);
+        var container = __create(capacity, SIZEOF);
         return new Buffer(memAddress(container), container, -1, 0, capacity, capacity);
     }
 
@@ -229,11 +227,11 @@ public class XrFoveationConfigurationHTC extends Struct<XrFoveationConfiguration
 
     // -----------------------------------
 
-    /** Unsafe version of {@link #level}. */
+    /** Unsafe version of {@link #level() level}. */
     public static int nlevel(long struct) { return memGetInt(struct + XrFoveationConfigurationHTC.LEVEL); }
-    /** Unsafe version of {@link #clearFovDegree}. */
+    /** Unsafe version of {@link #clearFovDegree() clearFovDegree}. */
     public static float nclearFovDegree(long struct) { return memGetFloat(struct + XrFoveationConfigurationHTC.CLEARFOVDEGREE); }
-    /** Unsafe version of {@link #focalCenterOffset}. */
+    /** Unsafe version of {@link #focalCenterOffset() focalCenterOffset}. */
     public static XrVector2f nfocalCenterOffset(long struct) { return XrVector2f.create(struct + XrFoveationConfigurationHTC.FOCALCENTEROFFSET); }
 
     /** Unsafe version of {@link #level(int) level}. */
@@ -287,8 +285,7 @@ public class XrFoveationConfigurationHTC extends Struct<XrFoveationConfiguration
         }
 
         /** @return the value of the {@code level} field. */
-        @NativeType("XrFoveationLevelHTC")
-        public int level() { return XrFoveationConfigurationHTC.nlevel(address()); }
+        public @NativeType("XrFoveationLevelHTC") int level() { return XrFoveationConfigurationHTC.nlevel(address()); }
         /** @return the value of the {@code clearFovDegree} field. */
         public float clearFovDegree() { return XrFoveationConfigurationHTC.nclearFovDegree(address()); }
         /** @return a {@link XrVector2f} view of the {@code focalCenterOffset} field. */

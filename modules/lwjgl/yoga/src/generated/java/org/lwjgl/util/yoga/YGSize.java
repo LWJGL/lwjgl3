@@ -11,9 +11,11 @@ import java.nio.*;
 
 import org.lwjgl.*;
 import org.lwjgl.system.*;
+import org.lwjgl.system.Struct;
+import org.lwjgl.system.ffm.*;
 
 import static org.lwjgl.system.MemoryUtil.*;
-import static org.lwjgl.system.MemoryStack.*;
+import static org.lwjgl.system.ffm.FFM.*;
 
 /**
  * <pre>{@code
@@ -36,7 +38,7 @@ public class YGSize extends Struct<YGSize> implements NativeResource {
         HEIGHT;
 
     static {
-        Layout layout = __struct(
+        var layout = __struct(
             __member(4),
             __member(4)
         );
@@ -47,6 +49,15 @@ public class YGSize extends Struct<YGSize> implements NativeResource {
         WIDTH = layout.offsetof(0);
         HEIGHT = layout.offsetof(1);
     }
+
+    /** Native layout model for by-value calls. */
+    public interface FFM {}
+
+    /** The FFM binder for this struct. */
+    public static final StructBinder<FFM> $ = ffmStruct(FFM.class, Yoga.LazyInit.BINDER_CONFIG)
+        .m("width", float32)
+        .m("height", float32)
+        .build();
 
     protected YGSize(long address, @Nullable ByteBuffer container) {
         super(address, container);
@@ -64,7 +75,8 @@ public class YGSize extends Struct<YGSize> implements NativeResource {
      * <p>The created instance holds a strong reference to the container object.</p>
      */
     public YGSize(ByteBuffer container) {
-        super(memAddress(container), __checkContainer(container, SIZEOF));
+        __checkContainer(container, SIZEOF);
+        super(memAddress(container), container);
     }
 
     @Override
@@ -87,7 +99,6 @@ public class YGSize extends Struct<YGSize> implements NativeResource {
     ) {
         width(width);
         height(height);
-
         return this;
     }
 
@@ -117,7 +128,7 @@ public class YGSize extends Struct<YGSize> implements NativeResource {
 
     /** Returns a new {@code YGSize} instance allocated with {@link BufferUtils}. */
     public static YGSize create() {
-        ByteBuffer container = BufferUtils.createByteBuffer(SIZEOF);
+        var container = BufferUtils.createByteBuffer(SIZEOF);
         return new YGSize(memAddress(container), container);
     }
 
@@ -155,7 +166,7 @@ public class YGSize extends Struct<YGSize> implements NativeResource {
      * @param capacity the buffer capacity
      */
     public static YGSize.Buffer create(int capacity) {
-        ByteBuffer container = __create(capacity, SIZEOF);
+        var container = __create(capacity, SIZEOF);
         return new Buffer(memAddress(container), container, -1, 0, capacity, capacity);
     }
 
@@ -214,9 +225,9 @@ public class YGSize extends Struct<YGSize> implements NativeResource {
 
     // -----------------------------------
 
-    /** Unsafe version of {@link #width}. */
+    /** Unsafe version of {@link #width() width}. */
     public static float nwidth(long struct) { return memGetFloat(struct + YGSize.WIDTH); }
-    /** Unsafe version of {@link #height}. */
+    /** Unsafe version of {@link #height() height}. */
     public static float nheight(long struct) { return memGetFloat(struct + YGSize.HEIGHT); }
 
     /** Unsafe version of {@link #width(float) width}. */

@@ -5,12 +5,22 @@
  */
 package org.lwjgl.vulkan;
 
-import org.lwjgl.system.*;
+import java.lang.foreign.*;
 
-import static org.lwjgl.system.Checks.*;
-import static org.lwjgl.system.JNI.*;
+import org.lwjgl.system.*;
+import org.lwjgl.system.ffm.*;
+
+import static org.lwjgl.system.ffm.FFM.*;
 
 public class EXTDirectModeDisplay {
+
+    public static final Binding $ = ffmGenerate(Binding.class, VK.LIBRARY_CONFIG);
+
+    @FFMFunctionAddress
+    @FFMPrefix("vk")
+    public interface Binding {
+        int ReleaseDisplayEXT(MemorySegment __functionAddress, @FFMPointer long physicalDevice, long display);
+    }
 
     public static final int VK_EXT_DIRECT_MODE_DISPLAY_SPEC_VERSION = 1;
 
@@ -23,13 +33,9 @@ public class EXTDirectModeDisplay {
     // --- [ vkReleaseDisplayEXT ] ---
 
     /** {@code VkResult vkReleaseDisplayEXT(VkPhysicalDevice physicalDevice, VkDisplayKHR display)} */
-    @NativeType("VkResult")
-    public static int vkReleaseDisplayEXT(VkPhysicalDevice physicalDevice, @NativeType("VkDisplayKHR") long display) {
-        long __functionAddress = physicalDevice.getCapabilities().vkReleaseDisplayEXT;
-        if (CHECKS) {
-            check(__functionAddress);
-        }
-        return callPJI(physicalDevice.address(), display, __functionAddress);
+    public static @NativeType("VkResult") int vkReleaseDisplayEXT(VkPhysicalDevice physicalDevice, @NativeType("VkDisplayKHR") long display) {
+        var __functionAddress = physicalDevice.capabilities().vkReleaseDisplayEXT;
+        return $.ReleaseDisplayEXT(__functionAddress, physicalDevice.address(), display);
     }
 
 }

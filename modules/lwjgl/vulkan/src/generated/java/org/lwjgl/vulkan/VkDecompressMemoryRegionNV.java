@@ -13,7 +13,6 @@ import org.lwjgl.*;
 import org.lwjgl.system.*;
 
 import static org.lwjgl.system.MemoryUtil.*;
-import static org.lwjgl.system.MemoryStack.*;
 
 /**
  * <pre>{@code
@@ -42,7 +41,7 @@ public class VkDecompressMemoryRegionNV extends Struct<VkDecompressMemoryRegionN
         DECOMPRESSIONMETHOD;
 
     static {
-        Layout layout = __struct(
+        var layout = __struct(
             __member(8),
             __member(8),
             __member(8),
@@ -76,27 +75,23 @@ public class VkDecompressMemoryRegionNV extends Struct<VkDecompressMemoryRegionN
      * <p>The created instance holds a strong reference to the container object.</p>
      */
     public VkDecompressMemoryRegionNV(ByteBuffer container) {
-        super(memAddress(container), __checkContainer(container, SIZEOF));
+        __checkContainer(container, SIZEOF);
+        super(memAddress(container), container);
     }
 
     @Override
     public int sizeof() { return SIZEOF; }
 
     /** @return the value of the {@code srcAddress} field. */
-    @NativeType("VkDeviceAddress")
-    public long srcAddress() { return nsrcAddress(address()); }
+    public @NativeType("VkDeviceAddress") long srcAddress() { return nsrcAddress(address()); }
     /** @return the value of the {@code dstAddress} field. */
-    @NativeType("VkDeviceAddress")
-    public long dstAddress() { return ndstAddress(address()); }
+    public @NativeType("VkDeviceAddress") long dstAddress() { return ndstAddress(address()); }
     /** @return the value of the {@code compressedSize} field. */
-    @NativeType("VkDeviceSize")
-    public long compressedSize() { return ncompressedSize(address()); }
+    public @NativeType("VkDeviceSize") long compressedSize() { return ncompressedSize(address()); }
     /** @return the value of the {@code decompressedSize} field. */
-    @NativeType("VkDeviceSize")
-    public long decompressedSize() { return ndecompressedSize(address()); }
+    public @NativeType("VkDeviceSize") long decompressedSize() { return ndecompressedSize(address()); }
     /** @return the value of the {@code decompressionMethod} field. */
-    @NativeType("VkMemoryDecompressionMethodFlagsEXT")
-    public long decompressionMethod() { return ndecompressionMethod(address()); }
+    public @NativeType("VkMemoryDecompressionMethodFlagsEXT") long decompressionMethod() { return ndecompressionMethod(address()); }
 
     /** Sets the specified value to the {@code srcAddress} field. */
     public VkDecompressMemoryRegionNV srcAddress(@NativeType("VkDeviceAddress") long value) { nsrcAddress(address(), value); return this; }
@@ -122,7 +117,6 @@ public class VkDecompressMemoryRegionNV extends Struct<VkDecompressMemoryRegionN
         compressedSize(compressedSize);
         decompressedSize(decompressedSize);
         decompressionMethod(decompressionMethod);
-
         return this;
     }
 
@@ -152,7 +146,7 @@ public class VkDecompressMemoryRegionNV extends Struct<VkDecompressMemoryRegionN
 
     /** Returns a new {@code VkDecompressMemoryRegionNV} instance allocated with {@link BufferUtils}. */
     public static VkDecompressMemoryRegionNV create() {
-        ByteBuffer container = BufferUtils.createByteBuffer(SIZEOF);
+        var container = BufferUtils.createByteBuffer(SIZEOF);
         return new VkDecompressMemoryRegionNV(memAddress(container), container);
     }
 
@@ -190,7 +184,7 @@ public class VkDecompressMemoryRegionNV extends Struct<VkDecompressMemoryRegionN
      * @param capacity the buffer capacity
      */
     public static VkDecompressMemoryRegionNV.Buffer create(int capacity) {
-        ByteBuffer container = __create(capacity, SIZEOF);
+        var container = __create(capacity, SIZEOF);
         return new Buffer(memAddress(container), container, -1, 0, capacity, capacity);
     }
 
@@ -249,15 +243,15 @@ public class VkDecompressMemoryRegionNV extends Struct<VkDecompressMemoryRegionN
 
     // -----------------------------------
 
-    /** Unsafe version of {@link #srcAddress}. */
+    /** Unsafe version of {@link #srcAddress() srcAddress}. */
     public static long nsrcAddress(long struct) { return memGetLong(struct + VkDecompressMemoryRegionNV.SRCADDRESS); }
-    /** Unsafe version of {@link #dstAddress}. */
+    /** Unsafe version of {@link #dstAddress() dstAddress}. */
     public static long ndstAddress(long struct) { return memGetLong(struct + VkDecompressMemoryRegionNV.DSTADDRESS); }
-    /** Unsafe version of {@link #compressedSize}. */
+    /** Unsafe version of {@link #compressedSize() compressedSize}. */
     public static long ncompressedSize(long struct) { return memGetLong(struct + VkDecompressMemoryRegionNV.COMPRESSEDSIZE); }
-    /** Unsafe version of {@link #decompressedSize}. */
+    /** Unsafe version of {@link #decompressedSize() decompressedSize}. */
     public static long ndecompressedSize(long struct) { return memGetLong(struct + VkDecompressMemoryRegionNV.DECOMPRESSEDSIZE); }
-    /** Unsafe version of {@link #decompressionMethod}. */
+    /** Unsafe version of {@link #decompressionMethod() decompressionMethod}. */
     public static long ndecompressionMethod(long struct) { return memGetLong(struct + VkDecompressMemoryRegionNV.DECOMPRESSIONMETHOD); }
 
     /** Unsafe version of {@link #srcAddress(long) srcAddress}. */
@@ -315,20 +309,15 @@ public class VkDecompressMemoryRegionNV extends Struct<VkDecompressMemoryRegionN
         }
 
         /** @return the value of the {@code srcAddress} field. */
-        @NativeType("VkDeviceAddress")
-        public long srcAddress() { return VkDecompressMemoryRegionNV.nsrcAddress(address()); }
+        public @NativeType("VkDeviceAddress") long srcAddress() { return VkDecompressMemoryRegionNV.nsrcAddress(address()); }
         /** @return the value of the {@code dstAddress} field. */
-        @NativeType("VkDeviceAddress")
-        public long dstAddress() { return VkDecompressMemoryRegionNV.ndstAddress(address()); }
+        public @NativeType("VkDeviceAddress") long dstAddress() { return VkDecompressMemoryRegionNV.ndstAddress(address()); }
         /** @return the value of the {@code compressedSize} field. */
-        @NativeType("VkDeviceSize")
-        public long compressedSize() { return VkDecompressMemoryRegionNV.ncompressedSize(address()); }
+        public @NativeType("VkDeviceSize") long compressedSize() { return VkDecompressMemoryRegionNV.ncompressedSize(address()); }
         /** @return the value of the {@code decompressedSize} field. */
-        @NativeType("VkDeviceSize")
-        public long decompressedSize() { return VkDecompressMemoryRegionNV.ndecompressedSize(address()); }
+        public @NativeType("VkDeviceSize") long decompressedSize() { return VkDecompressMemoryRegionNV.ndecompressedSize(address()); }
         /** @return the value of the {@code decompressionMethod} field. */
-        @NativeType("VkMemoryDecompressionMethodFlagsEXT")
-        public long decompressionMethod() { return VkDecompressMemoryRegionNV.ndecompressionMethod(address()); }
+        public @NativeType("VkMemoryDecompressionMethodFlagsEXT") long decompressionMethod() { return VkDecompressMemoryRegionNV.ndecompressionMethod(address()); }
 
         /** Sets the specified value to the {@code srcAddress} field. */
         public VkDecompressMemoryRegionNV.Buffer srcAddress(@NativeType("VkDeviceAddress") long value) { VkDecompressMemoryRegionNV.nsrcAddress(address(), value); return this; }

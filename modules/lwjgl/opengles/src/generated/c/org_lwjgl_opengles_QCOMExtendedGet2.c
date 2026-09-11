@@ -6,14 +6,14 @@
 #include "common_tools.h"
 #include "opengles.h"
 
-typedef void (APIENTRY *glExtGetShadersQCOMPROC) (uintptr_t, jint, uintptr_t);
-typedef void (APIENTRY *glExtGetProgramsQCOMPROC) (uintptr_t, jint, uintptr_t);
-typedef jboolean (APIENTRY *glExtIsProgramBinaryQCOMPROC) (jint);
-typedef void (APIENTRY *glExtGetProgramBinarySourceQCOMPROC) (jint, jint, uintptr_t, uintptr_t);
+typedef void (*glExtGetShadersQCOMPROC) (uintptr_t, jint, uintptr_t);
+typedef void (*glExtGetProgramsQCOMPROC) (uintptr_t, jint, uintptr_t);
+typedef jboolean (*glExtIsProgramBinaryQCOMPROC) (jint);
+typedef void (*glExtGetProgramBinarySourceQCOMPROC) (jint, jint, uintptr_t, uintptr_t);
 
 EXTERN_C_ENTER
 
-JNIEXPORT void JNICALL Java_org_lwjgl_opengles_QCOMExtendedGet2_nglExtGetShadersQCOM__JIJ(JNIEnv *__env, jclass clazz, jlong shadersAddress, jint maxShaders, jlong numShadersAddress) {
+JNIEXPORT void JNICALL Java_org_lwjgl_opengles_QCOMExtendedGet2_nglExtGetShadersQCOM(JNIEnv *__env, jclass clazz, jlong shadersAddress, jint maxShaders, jlong numShadersAddress) {
     glExtGetShadersQCOMPROC glExtGetShadersQCOM = (glExtGetShadersQCOMPROC)tlsGetFunction(864);
     uintptr_t shaders = (uintptr_t)shadersAddress;
     uintptr_t numShaders = (uintptr_t)numShadersAddress;
@@ -21,7 +21,7 @@ JNIEXPORT void JNICALL Java_org_lwjgl_opengles_QCOMExtendedGet2_nglExtGetShaders
     glExtGetShadersQCOM(shaders, maxShaders, numShaders);
 }
 
-JNIEXPORT void JNICALL Java_org_lwjgl_opengles_QCOMExtendedGet2_nglExtGetProgramsQCOM__JIJ(JNIEnv *__env, jclass clazz, jlong programsAddress, jint maxPrograms, jlong numProgramsAddress) {
+JNIEXPORT void JNICALL Java_org_lwjgl_opengles_QCOMExtendedGet2_nglExtGetProgramsQCOM(JNIEnv *__env, jclass clazz, jlong programsAddress, jint maxPrograms, jlong numProgramsAddress) {
     glExtGetProgramsQCOMPROC glExtGetProgramsQCOM = (glExtGetProgramsQCOMPROC)tlsGetFunction(865);
     uintptr_t programs = (uintptr_t)programsAddress;
     uintptr_t numPrograms = (uintptr_t)numProgramsAddress;
@@ -35,7 +35,7 @@ JNIEXPORT jboolean JNICALL Java_org_lwjgl_opengles_QCOMExtendedGet2_glExtIsProgr
     return glExtIsProgramBinaryQCOM(program);
 }
 
-JNIEXPORT void JNICALL Java_org_lwjgl_opengles_QCOMExtendedGet2_nglExtGetProgramBinarySourceQCOM__IIJJ(JNIEnv *__env, jclass clazz, jint program, jint shadertype, jlong sourceAddress, jlong lengthAddress) {
+JNIEXPORT void JNICALL Java_org_lwjgl_opengles_QCOMExtendedGet2_nglExtGetProgramBinarySourceQCOM(JNIEnv *__env, jclass clazz, jint program, jint shadertype, jlong sourceAddress, jlong lengthAddress) {
     glExtGetProgramBinarySourceQCOMPROC glExtGetProgramBinarySourceQCOM = (glExtGetProgramBinarySourceQCOMPROC)tlsGetFunction(867);
     uintptr_t source = (uintptr_t)sourceAddress;
     uintptr_t length = (uintptr_t)lengthAddress;

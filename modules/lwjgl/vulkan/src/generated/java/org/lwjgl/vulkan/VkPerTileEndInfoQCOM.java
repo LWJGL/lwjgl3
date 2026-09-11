@@ -13,7 +13,6 @@ import org.lwjgl.*;
 import org.lwjgl.system.*;
 
 import static org.lwjgl.system.MemoryUtil.*;
-import static org.lwjgl.system.MemoryStack.*;
 
 /**
  * <pre>{@code
@@ -36,7 +35,7 @@ public class VkPerTileEndInfoQCOM extends Struct<VkPerTileEndInfoQCOM> implement
         PNEXT;
 
     static {
-        Layout layout = __struct(
+        var layout = __struct(
             __member(4),
             __member(POINTER_SIZE)
         );
@@ -64,18 +63,17 @@ public class VkPerTileEndInfoQCOM extends Struct<VkPerTileEndInfoQCOM> implement
      * <p>The created instance holds a strong reference to the container object.</p>
      */
     public VkPerTileEndInfoQCOM(ByteBuffer container) {
-        super(memAddress(container), __checkContainer(container, SIZEOF));
+        __checkContainer(container, SIZEOF);
+        super(memAddress(container), container);
     }
 
     @Override
     public int sizeof() { return SIZEOF; }
 
     /** @return the value of the {@code sType} field. */
-    @NativeType("VkStructureType")
-    public int sType() { return nsType(address()); }
+    public @NativeType("VkStructureType") int sType() { return nsType(address()); }
     /** @return the value of the {@code pNext} field. */
-    @NativeType("void const *")
-    public long pNext() { return npNext(address()); }
+    public @NativeType("void const *") long pNext() { return npNext(address()); }
 
     /** Sets the specified value to the {@code sType} field. */
     public VkPerTileEndInfoQCOM sType(@NativeType("VkStructureType") int value) { nsType(address(), value); return this; }
@@ -91,7 +89,6 @@ public class VkPerTileEndInfoQCOM extends Struct<VkPerTileEndInfoQCOM> implement
     ) {
         sType(sType);
         pNext(pNext);
-
         return this;
     }
 
@@ -121,7 +118,7 @@ public class VkPerTileEndInfoQCOM extends Struct<VkPerTileEndInfoQCOM> implement
 
     /** Returns a new {@code VkPerTileEndInfoQCOM} instance allocated with {@link BufferUtils}. */
     public static VkPerTileEndInfoQCOM create() {
-        ByteBuffer container = BufferUtils.createByteBuffer(SIZEOF);
+        var container = BufferUtils.createByteBuffer(SIZEOF);
         return new VkPerTileEndInfoQCOM(memAddress(container), container);
     }
 
@@ -159,7 +156,7 @@ public class VkPerTileEndInfoQCOM extends Struct<VkPerTileEndInfoQCOM> implement
      * @param capacity the buffer capacity
      */
     public static VkPerTileEndInfoQCOM.Buffer create(int capacity) {
-        ByteBuffer container = __create(capacity, SIZEOF);
+        var container = __create(capacity, SIZEOF);
         return new Buffer(memAddress(container), container, -1, 0, capacity, capacity);
     }
 
@@ -218,9 +215,9 @@ public class VkPerTileEndInfoQCOM extends Struct<VkPerTileEndInfoQCOM> implement
 
     // -----------------------------------
 
-    /** Unsafe version of {@link #sType}. */
+    /** Unsafe version of {@link #sType() sType}. */
     public static int nsType(long struct) { return memGetInt(struct + VkPerTileEndInfoQCOM.STYPE); }
-    /** Unsafe version of {@link #pNext}. */
+    /** Unsafe version of {@link #pNext() pNext}. */
     public static long npNext(long struct) { return memGetAddress(struct + VkPerTileEndInfoQCOM.PNEXT); }
 
     /** Unsafe version of {@link #sType(int) sType}. */
@@ -272,11 +269,9 @@ public class VkPerTileEndInfoQCOM extends Struct<VkPerTileEndInfoQCOM> implement
         }
 
         /** @return the value of the {@code sType} field. */
-        @NativeType("VkStructureType")
-        public int sType() { return VkPerTileEndInfoQCOM.nsType(address()); }
+        public @NativeType("VkStructureType") int sType() { return VkPerTileEndInfoQCOM.nsType(address()); }
         /** @return the value of the {@code pNext} field. */
-        @NativeType("void const *")
-        public long pNext() { return VkPerTileEndInfoQCOM.npNext(address()); }
+        public @NativeType("void const *") long pNext() { return VkPerTileEndInfoQCOM.npNext(address()); }
 
         /** Sets the specified value to the {@code sType} field. */
         public VkPerTileEndInfoQCOM.Buffer sType(@NativeType("VkStructureType") int value) { VkPerTileEndInfoQCOM.nsType(address(), value); return this; }

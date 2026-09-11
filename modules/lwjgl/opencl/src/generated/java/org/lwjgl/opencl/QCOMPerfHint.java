@@ -5,12 +5,22 @@
  */
 package org.lwjgl.opencl;
 
-import org.lwjgl.system.*;
+import java.lang.foreign.*;
 
-import static org.lwjgl.system.Checks.*;
-import static org.lwjgl.system.JNI.*;
+import org.lwjgl.system.*;
+import org.lwjgl.system.ffm.*;
+
+import static org.lwjgl.system.ffm.FFM.*;
 
 public class QCOMPerfHint {
+
+    public static final Binding $ = ffmGenerate(Binding.class, CL.LIBRARY_CONFIG);
+
+    @FFMFunctionAddress
+    @FFMPrefix("cl")
+    public interface Binding {
+        int SetPerfHintQCOM(MemorySegment __functionAddress, @FFMPointer long context, @FFMUnsigned int perf_hint);
+    }
 
     public static final int
         CL_PERF_HINT_HIGH_QCOM   = 0x40C3,
@@ -26,14 +36,9 @@ public class QCOMPerfHint {
     // --- [ clSetPerfHintQCOM ] ---
 
     /** {@code cl_int clSetPerfHintQCOM(cl_context context, cl_perf_hint_qcom perf_hint)} */
-    @NativeType("cl_int")
-    public static int clSetPerfHintQCOM(@NativeType("cl_context") long context, @NativeType("cl_perf_hint_qcom") int perf_hint) {
-        long __functionAddress = CL.getICD().clSetPerfHintQCOM;
-        if (CHECKS) {
-            check(__functionAddress);
-            check(context);
-        }
-        return callPI(context, perf_hint, __functionAddress);
+    public static @NativeType("cl_int") int clSetPerfHintQCOM(@NativeType("cl_context") long context, @NativeType("cl_perf_hint_qcom") int perf_hint) {
+        var __functionAddress = CL.getICD().clSetPerfHintQCOM;
+        return $.SetPerfHintQCOM(__functionAddress, context, perf_hint);
     }
 
 }

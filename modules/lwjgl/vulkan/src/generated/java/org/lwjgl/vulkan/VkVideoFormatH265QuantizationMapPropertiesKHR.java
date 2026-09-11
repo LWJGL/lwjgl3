@@ -13,7 +13,6 @@ import org.lwjgl.*;
 import org.lwjgl.system.*;
 
 import static org.lwjgl.system.MemoryUtil.*;
-import static org.lwjgl.system.MemoryStack.*;
 
 /**
  * <pre>{@code
@@ -38,7 +37,7 @@ public class VkVideoFormatH265QuantizationMapPropertiesKHR extends Struct<VkVide
         COMPATIBLECTBSIZES;
 
     static {
-        Layout layout = __struct(
+        var layout = __struct(
             __member(4),
             __member(POINTER_SIZE),
             __member(4)
@@ -68,21 +67,19 @@ public class VkVideoFormatH265QuantizationMapPropertiesKHR extends Struct<VkVide
      * <p>The created instance holds a strong reference to the container object.</p>
      */
     public VkVideoFormatH265QuantizationMapPropertiesKHR(ByteBuffer container) {
-        super(memAddress(container), __checkContainer(container, SIZEOF));
+        __checkContainer(container, SIZEOF);
+        super(memAddress(container), container);
     }
 
     @Override
     public int sizeof() { return SIZEOF; }
 
     /** @return the value of the {@code sType} field. */
-    @NativeType("VkStructureType")
-    public int sType() { return nsType(address()); }
+    public @NativeType("VkStructureType") int sType() { return nsType(address()); }
     /** @return the value of the {@code pNext} field. */
-    @NativeType("void *")
-    public long pNext() { return npNext(address()); }
+    public @NativeType("void *") long pNext() { return npNext(address()); }
     /** @return the value of the {@code compatibleCtbSizes} field. */
-    @NativeType("VkVideoEncodeH265CtbSizeFlagsKHR")
-    public int compatibleCtbSizes() { return ncompatibleCtbSizes(address()); }
+    public @NativeType("VkVideoEncodeH265CtbSizeFlagsKHR") int compatibleCtbSizes() { return ncompatibleCtbSizes(address()); }
 
     /** Sets the specified value to the {@code sType} field. */
     public VkVideoFormatH265QuantizationMapPropertiesKHR sType(@NativeType("VkStructureType") int value) { nsType(address(), value); return this; }
@@ -98,7 +95,6 @@ public class VkVideoFormatH265QuantizationMapPropertiesKHR extends Struct<VkVide
     ) {
         sType(sType);
         pNext(pNext);
-
         return this;
     }
 
@@ -128,7 +124,7 @@ public class VkVideoFormatH265QuantizationMapPropertiesKHR extends Struct<VkVide
 
     /** Returns a new {@code VkVideoFormatH265QuantizationMapPropertiesKHR} instance allocated with {@link BufferUtils}. */
     public static VkVideoFormatH265QuantizationMapPropertiesKHR create() {
-        ByteBuffer container = BufferUtils.createByteBuffer(SIZEOF);
+        var container = BufferUtils.createByteBuffer(SIZEOF);
         return new VkVideoFormatH265QuantizationMapPropertiesKHR(memAddress(container), container);
     }
 
@@ -166,7 +162,7 @@ public class VkVideoFormatH265QuantizationMapPropertiesKHR extends Struct<VkVide
      * @param capacity the buffer capacity
      */
     public static VkVideoFormatH265QuantizationMapPropertiesKHR.Buffer create(int capacity) {
-        ByteBuffer container = __create(capacity, SIZEOF);
+        var container = __create(capacity, SIZEOF);
         return new Buffer(memAddress(container), container, -1, 0, capacity, capacity);
     }
 
@@ -225,11 +221,11 @@ public class VkVideoFormatH265QuantizationMapPropertiesKHR extends Struct<VkVide
 
     // -----------------------------------
 
-    /** Unsafe version of {@link #sType}. */
+    /** Unsafe version of {@link #sType() sType}. */
     public static int nsType(long struct) { return memGetInt(struct + VkVideoFormatH265QuantizationMapPropertiesKHR.STYPE); }
-    /** Unsafe version of {@link #pNext}. */
+    /** Unsafe version of {@link #pNext() pNext}. */
     public static long npNext(long struct) { return memGetAddress(struct + VkVideoFormatH265QuantizationMapPropertiesKHR.PNEXT); }
-    /** Unsafe version of {@link #compatibleCtbSizes}. */
+    /** Unsafe version of {@link #compatibleCtbSizes() compatibleCtbSizes}. */
     public static int ncompatibleCtbSizes(long struct) { return memGetInt(struct + VkVideoFormatH265QuantizationMapPropertiesKHR.COMPATIBLECTBSIZES); }
 
     /** Unsafe version of {@link #sType(int) sType}. */
@@ -281,14 +277,11 @@ public class VkVideoFormatH265QuantizationMapPropertiesKHR extends Struct<VkVide
         }
 
         /** @return the value of the {@code sType} field. */
-        @NativeType("VkStructureType")
-        public int sType() { return VkVideoFormatH265QuantizationMapPropertiesKHR.nsType(address()); }
+        public @NativeType("VkStructureType") int sType() { return VkVideoFormatH265QuantizationMapPropertiesKHR.nsType(address()); }
         /** @return the value of the {@code pNext} field. */
-        @NativeType("void *")
-        public long pNext() { return VkVideoFormatH265QuantizationMapPropertiesKHR.npNext(address()); }
+        public @NativeType("void *") long pNext() { return VkVideoFormatH265QuantizationMapPropertiesKHR.npNext(address()); }
         /** @return the value of the {@code compatibleCtbSizes} field. */
-        @NativeType("VkVideoEncodeH265CtbSizeFlagsKHR")
-        public int compatibleCtbSizes() { return VkVideoFormatH265QuantizationMapPropertiesKHR.ncompatibleCtbSizes(address()); }
+        public @NativeType("VkVideoEncodeH265CtbSizeFlagsKHR") int compatibleCtbSizes() { return VkVideoFormatH265QuantizationMapPropertiesKHR.ncompatibleCtbSizes(address()); }
 
         /** Sets the specified value to the {@code sType} field. */
         public VkVideoFormatH265QuantizationMapPropertiesKHR.Buffer sType(@NativeType("VkStructureType") int value) { VkVideoFormatH265QuantizationMapPropertiesKHR.nsType(address(), value); return this; }

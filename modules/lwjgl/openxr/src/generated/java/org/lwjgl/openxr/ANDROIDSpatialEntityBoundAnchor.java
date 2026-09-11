@@ -7,15 +7,25 @@ package org.lwjgl.openxr;
 
 import org.jspecify.annotations.*;
 
+import java.lang.foreign.*;
 import java.nio.*;
 
 import org.lwjgl.system.*;
+import org.lwjgl.system.ffm.*;
 
 import static org.lwjgl.system.Checks.*;
-import static org.lwjgl.system.JNI.*;
 import static org.lwjgl.system.MemoryUtil.*;
+import static org.lwjgl.system.ffm.FFM.*;
 
 public class ANDROIDSpatialEntityBoundAnchor {
+
+    public static final Binding $ = ffmGenerate(Binding.class, XR.LIBRARY_CONFIG);
+
+    @FFMFunctionAddress
+    @FFMPrefix("xr")
+    public interface Binding {
+        int EnumerateSpatialAnchorAttachableComponentsANDROID(MemorySegment __functionAddress, @FFMPointer long instance, long systemId, @FFMUnsigned int attachableComponentCapacityInput, @FFMPointer long attachableComponentCountOutput, @FFMNullable @FFMPointer long attachableComponents);
+    }
 
     public static final int XR_ANDROID_spatial_entity_bound_anchor_SPEC_VERSION = 2;
 
@@ -33,16 +43,12 @@ public class ANDROIDSpatialEntityBoundAnchor {
 
     /** {@code XrResult xrEnumerateSpatialAnchorAttachableComponentsANDROID(XrInstance instance, XrSystemId systemId, uint32_t attachableComponentCapacityInput, uint32_t * attachableComponentCountOutput, XrSpatialComponentTypeEXT * attachableComponents)} */
     public static int nxrEnumerateSpatialAnchorAttachableComponentsANDROID(XrInstance instance, long systemId, int attachableComponentCapacityInput, long attachableComponentCountOutput, long attachableComponents) {
-        long __functionAddress = instance.getCapabilities().xrEnumerateSpatialAnchorAttachableComponentsANDROID;
-        if (CHECKS) {
-            check(__functionAddress);
-        }
-        return callPJPPI(instance.address(), systemId, attachableComponentCapacityInput, attachableComponentCountOutput, attachableComponents, __functionAddress);
+        var __functionAddress = instance.capabilities().xrEnumerateSpatialAnchorAttachableComponentsANDROID;
+        return $.EnumerateSpatialAnchorAttachableComponentsANDROID(__functionAddress, instance.address(), systemId, attachableComponentCapacityInput, attachableComponentCountOutput, attachableComponents);
     }
 
     /** {@code XrResult xrEnumerateSpatialAnchorAttachableComponentsANDROID(XrInstance instance, XrSystemId systemId, uint32_t attachableComponentCapacityInput, uint32_t * attachableComponentCountOutput, XrSpatialComponentTypeEXT * attachableComponents)} */
-    @NativeType("XrResult")
-    public static int xrEnumerateSpatialAnchorAttachableComponentsANDROID(XrInstance instance, @NativeType("XrSystemId") long systemId, @NativeType("uint32_t *") IntBuffer attachableComponentCountOutput, @NativeType("XrSpatialComponentTypeEXT *") @Nullable IntBuffer attachableComponents) {
+    public static @NativeType("XrResult") int xrEnumerateSpatialAnchorAttachableComponentsANDROID(XrInstance instance, @NativeType("XrSystemId") long systemId, @NativeType("uint32_t *") IntBuffer attachableComponentCountOutput, @Nullable @NativeType("XrSpatialComponentTypeEXT *") IntBuffer attachableComponents) {
         if (CHECKS) {
             check(attachableComponentCountOutput, 1);
         }

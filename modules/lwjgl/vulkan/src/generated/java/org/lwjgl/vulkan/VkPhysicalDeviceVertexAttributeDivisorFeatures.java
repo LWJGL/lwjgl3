@@ -13,7 +13,6 @@ import org.lwjgl.*;
 import org.lwjgl.system.*;
 
 import static org.lwjgl.system.MemoryUtil.*;
-import static org.lwjgl.system.MemoryStack.*;
 
 /**
  * <pre>{@code
@@ -40,7 +39,7 @@ public class VkPhysicalDeviceVertexAttributeDivisorFeatures extends Struct<VkPhy
         VERTEXATTRIBUTEINSTANCERATEZERODIVISOR;
 
     static {
-        Layout layout = __struct(
+        var layout = __struct(
             __member(4),
             __member(POINTER_SIZE),
             __member(4),
@@ -72,24 +71,21 @@ public class VkPhysicalDeviceVertexAttributeDivisorFeatures extends Struct<VkPhy
      * <p>The created instance holds a strong reference to the container object.</p>
      */
     public VkPhysicalDeviceVertexAttributeDivisorFeatures(ByteBuffer container) {
-        super(memAddress(container), __checkContainer(container, SIZEOF));
+        __checkContainer(container, SIZEOF);
+        super(memAddress(container), container);
     }
 
     @Override
     public int sizeof() { return SIZEOF; }
 
     /** @return the value of the {@code sType} field. */
-    @NativeType("VkStructureType")
-    public int sType() { return nsType(address()); }
+    public @NativeType("VkStructureType") int sType() { return nsType(address()); }
     /** @return the value of the {@code pNext} field. */
-    @NativeType("void *")
-    public long pNext() { return npNext(address()); }
+    public @NativeType("void *") long pNext() { return npNext(address()); }
     /** @return the value of the {@code vertexAttributeInstanceRateDivisor} field. */
-    @NativeType("VkBool32")
-    public boolean vertexAttributeInstanceRateDivisor() { return nvertexAttributeInstanceRateDivisor(address()) != 0; }
+    public @NativeType("VkBool32") boolean vertexAttributeInstanceRateDivisor() { return nvertexAttributeInstanceRateDivisor(address()) != 0; }
     /** @return the value of the {@code vertexAttributeInstanceRateZeroDivisor} field. */
-    @NativeType("VkBool32")
-    public boolean vertexAttributeInstanceRateZeroDivisor() { return nvertexAttributeInstanceRateZeroDivisor(address()) != 0; }
+    public @NativeType("VkBool32") boolean vertexAttributeInstanceRateZeroDivisor() { return nvertexAttributeInstanceRateZeroDivisor(address()) != 0; }
 
     /** Sets the specified value to the {@code sType} field. */
     public VkPhysicalDeviceVertexAttributeDivisorFeatures sType(@NativeType("VkStructureType") int value) { nsType(address(), value); return this; }
@@ -113,7 +109,6 @@ public class VkPhysicalDeviceVertexAttributeDivisorFeatures extends Struct<VkPhy
         pNext(pNext);
         vertexAttributeInstanceRateDivisor(vertexAttributeInstanceRateDivisor);
         vertexAttributeInstanceRateZeroDivisor(vertexAttributeInstanceRateZeroDivisor);
-
         return this;
     }
 
@@ -143,7 +138,7 @@ public class VkPhysicalDeviceVertexAttributeDivisorFeatures extends Struct<VkPhy
 
     /** Returns a new {@code VkPhysicalDeviceVertexAttributeDivisorFeatures} instance allocated with {@link BufferUtils}. */
     public static VkPhysicalDeviceVertexAttributeDivisorFeatures create() {
-        ByteBuffer container = BufferUtils.createByteBuffer(SIZEOF);
+        var container = BufferUtils.createByteBuffer(SIZEOF);
         return new VkPhysicalDeviceVertexAttributeDivisorFeatures(memAddress(container), container);
     }
 
@@ -181,7 +176,7 @@ public class VkPhysicalDeviceVertexAttributeDivisorFeatures extends Struct<VkPhy
      * @param capacity the buffer capacity
      */
     public static VkPhysicalDeviceVertexAttributeDivisorFeatures.Buffer create(int capacity) {
-        ByteBuffer container = __create(capacity, SIZEOF);
+        var container = __create(capacity, SIZEOF);
         return new Buffer(memAddress(container), container, -1, 0, capacity, capacity);
     }
 
@@ -240,13 +235,13 @@ public class VkPhysicalDeviceVertexAttributeDivisorFeatures extends Struct<VkPhy
 
     // -----------------------------------
 
-    /** Unsafe version of {@link #sType}. */
+    /** Unsafe version of {@link #sType() sType}. */
     public static int nsType(long struct) { return memGetInt(struct + VkPhysicalDeviceVertexAttributeDivisorFeatures.STYPE); }
-    /** Unsafe version of {@link #pNext}. */
+    /** Unsafe version of {@link #pNext() pNext}. */
     public static long npNext(long struct) { return memGetAddress(struct + VkPhysicalDeviceVertexAttributeDivisorFeatures.PNEXT); }
-    /** Unsafe version of {@link #vertexAttributeInstanceRateDivisor}. */
+    /** Unsafe version of {@link #vertexAttributeInstanceRateDivisor() vertexAttributeInstanceRateDivisor}. */
     public static int nvertexAttributeInstanceRateDivisor(long struct) { return memGetInt(struct + VkPhysicalDeviceVertexAttributeDivisorFeatures.VERTEXATTRIBUTEINSTANCERATEDIVISOR); }
-    /** Unsafe version of {@link #vertexAttributeInstanceRateZeroDivisor}. */
+    /** Unsafe version of {@link #vertexAttributeInstanceRateZeroDivisor() vertexAttributeInstanceRateZeroDivisor}. */
     public static int nvertexAttributeInstanceRateZeroDivisor(long struct) { return memGetInt(struct + VkPhysicalDeviceVertexAttributeDivisorFeatures.VERTEXATTRIBUTEINSTANCERATEZERODIVISOR); }
 
     /** Unsafe version of {@link #sType(int) sType}. */
@@ -302,17 +297,13 @@ public class VkPhysicalDeviceVertexAttributeDivisorFeatures extends Struct<VkPhy
         }
 
         /** @return the value of the {@code sType} field. */
-        @NativeType("VkStructureType")
-        public int sType() { return VkPhysicalDeviceVertexAttributeDivisorFeatures.nsType(address()); }
+        public @NativeType("VkStructureType") int sType() { return VkPhysicalDeviceVertexAttributeDivisorFeatures.nsType(address()); }
         /** @return the value of the {@code pNext} field. */
-        @NativeType("void *")
-        public long pNext() { return VkPhysicalDeviceVertexAttributeDivisorFeatures.npNext(address()); }
+        public @NativeType("void *") long pNext() { return VkPhysicalDeviceVertexAttributeDivisorFeatures.npNext(address()); }
         /** @return the value of the {@code vertexAttributeInstanceRateDivisor} field. */
-        @NativeType("VkBool32")
-        public boolean vertexAttributeInstanceRateDivisor() { return VkPhysicalDeviceVertexAttributeDivisorFeatures.nvertexAttributeInstanceRateDivisor(address()) != 0; }
+        public @NativeType("VkBool32") boolean vertexAttributeInstanceRateDivisor() { return VkPhysicalDeviceVertexAttributeDivisorFeatures.nvertexAttributeInstanceRateDivisor(address()) != 0; }
         /** @return the value of the {@code vertexAttributeInstanceRateZeroDivisor} field. */
-        @NativeType("VkBool32")
-        public boolean vertexAttributeInstanceRateZeroDivisor() { return VkPhysicalDeviceVertexAttributeDivisorFeatures.nvertexAttributeInstanceRateZeroDivisor(address()) != 0; }
+        public @NativeType("VkBool32") boolean vertexAttributeInstanceRateZeroDivisor() { return VkPhysicalDeviceVertexAttributeDivisorFeatures.nvertexAttributeInstanceRateZeroDivisor(address()) != 0; }
 
         /** Sets the specified value to the {@code sType} field. */
         public VkPhysicalDeviceVertexAttributeDivisorFeatures.Buffer sType(@NativeType("VkStructureType") int value) { VkPhysicalDeviceVertexAttributeDivisorFeatures.nsType(address(), value); return this; }

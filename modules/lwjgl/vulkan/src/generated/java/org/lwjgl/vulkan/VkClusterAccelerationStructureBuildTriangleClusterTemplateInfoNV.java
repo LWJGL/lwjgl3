@@ -13,7 +13,6 @@ import org.lwjgl.*;
 import org.lwjgl.system.*;
 
 import static org.lwjgl.system.MemoryUtil.*;
-import static org.lwjgl.system.MemoryStack.*;
 
 /**
  * <pre><code>
@@ -66,7 +65,7 @@ public class VkClusterAccelerationStructureBuildTriangleClusterTemplateInfoNV ex
     static {
         VkClusterAccelerationStructureGeometryIndexAndGeometryFlagsNV.createSafe(NULL);
 
-        Layout layout = __struct(
+        var layout = __struct(
             __member(4),
             __member(4),
             __member(4),
@@ -118,65 +117,49 @@ public class VkClusterAccelerationStructureBuildTriangleClusterTemplateInfoNV ex
      * <p>The created instance holds a strong reference to the container object.</p>
      */
     public VkClusterAccelerationStructureBuildTriangleClusterTemplateInfoNV(ByteBuffer container) {
-        super(memAddress(container), __checkContainer(container, SIZEOF));
+        __checkContainer(container, SIZEOF);
+        super(memAddress(container), container);
     }
 
     @Override
     public int sizeof() { return SIZEOF; }
 
     /** @return the value of the {@code clusterID} field. */
-    @NativeType("uint32_t")
-    public int clusterID() { return nclusterID(address()); }
+    public @NativeType("uint32_t") int clusterID() { return nclusterID(address()); }
     /** @return the value of the {@code clusterFlags} field. */
-    @NativeType("VkClusterAccelerationStructureClusterFlagsNV")
-    public int clusterFlags() { return nclusterFlags(address()); }
+    public @NativeType("VkClusterAccelerationStructureClusterFlagsNV") int clusterFlags() { return nclusterFlags(address()); }
     /** @return the value of the {@code triangleCount} field. */
-    @NativeType("uint32_t")
-    public int triangleCount() { return ntriangleCount(address()); }
+    public @NativeType("uint32_t") int triangleCount() { return ntriangleCount(address()); }
     /** @return the value of the {@code vertexCount} field. */
-    @NativeType("uint32_t")
-    public int vertexCount() { return nvertexCount(address()); }
+    public @NativeType("uint32_t") int vertexCount() { return nvertexCount(address()); }
     /** @return the value of the {@code positionTruncateBitCount} field. */
-    @NativeType("uint32_t")
-    public int positionTruncateBitCount() { return npositionTruncateBitCount(address()); }
+    public @NativeType("uint32_t") int positionTruncateBitCount() { return npositionTruncateBitCount(address()); }
     /** @return the value of the {@code indexType} field. */
-    @NativeType("uint32_t")
-    public int indexType() { return nindexType(address()); }
+    public @NativeType("uint32_t") int indexType() { return nindexType(address()); }
     /** @return the value of the {@code opacityMicromapIndexType} field. */
-    @NativeType("uint32_t")
-    public int opacityMicromapIndexType() { return nopacityMicromapIndexType(address()); }
+    public @NativeType("uint32_t") int opacityMicromapIndexType() { return nopacityMicromapIndexType(address()); }
     /** @return a {@link VkClusterAccelerationStructureGeometryIndexAndGeometryFlagsNV} view of the {@code baseGeometryIndexAndGeometryFlags} field. */
     public VkClusterAccelerationStructureGeometryIndexAndGeometryFlagsNV baseGeometryIndexAndGeometryFlags() { return nbaseGeometryIndexAndGeometryFlags(address()); }
     /** @return the value of the {@code indexBufferStride} field. */
-    @NativeType("uint16_t")
-    public short indexBufferStride() { return nindexBufferStride(address()); }
+    public @NativeType("uint16_t") short indexBufferStride() { return nindexBufferStride(address()); }
     /** @return the value of the {@code vertexBufferStride} field. */
-    @NativeType("uint16_t")
-    public short vertexBufferStride() { return nvertexBufferStride(address()); }
+    public @NativeType("uint16_t") short vertexBufferStride() { return nvertexBufferStride(address()); }
     /** @return the value of the {@code geometryIndexAndFlagsBufferStride} field. */
-    @NativeType("uint16_t")
-    public short geometryIndexAndFlagsBufferStride() { return ngeometryIndexAndFlagsBufferStride(address()); }
+    public @NativeType("uint16_t") short geometryIndexAndFlagsBufferStride() { return ngeometryIndexAndFlagsBufferStride(address()); }
     /** @return the value of the {@code opacityMicromapIndexBufferStride} field. */
-    @NativeType("uint16_t")
-    public short opacityMicromapIndexBufferStride() { return nopacityMicromapIndexBufferStride(address()); }
+    public @NativeType("uint16_t") short opacityMicromapIndexBufferStride() { return nopacityMicromapIndexBufferStride(address()); }
     /** @return the value of the {@code indexBuffer} field. */
-    @NativeType("VkDeviceAddress")
-    public long indexBuffer() { return nindexBuffer(address()); }
+    public @NativeType("VkDeviceAddress") long indexBuffer() { return nindexBuffer(address()); }
     /** @return the value of the {@code vertexBuffer} field. */
-    @NativeType("VkDeviceAddress")
-    public long vertexBuffer() { return nvertexBuffer(address()); }
+    public @NativeType("VkDeviceAddress") long vertexBuffer() { return nvertexBuffer(address()); }
     /** @return the value of the {@code geometryIndexAndFlagsBuffer} field. */
-    @NativeType("VkDeviceAddress")
-    public long geometryIndexAndFlagsBuffer() { return ngeometryIndexAndFlagsBuffer(address()); }
+    public @NativeType("VkDeviceAddress") long geometryIndexAndFlagsBuffer() { return ngeometryIndexAndFlagsBuffer(address()); }
     /** @return the value of the {@code opacityMicromapArray} field. */
-    @NativeType("VkDeviceAddress")
-    public long opacityMicromapArray() { return nopacityMicromapArray(address()); }
+    public @NativeType("VkDeviceAddress") long opacityMicromapArray() { return nopacityMicromapArray(address()); }
     /** @return the value of the {@code opacityMicromapIndexBuffer} field. */
-    @NativeType("VkDeviceAddress")
-    public long opacityMicromapIndexBuffer() { return nopacityMicromapIndexBuffer(address()); }
+    public @NativeType("VkDeviceAddress") long opacityMicromapIndexBuffer() { return nopacityMicromapIndexBuffer(address()); }
     /** @return the value of the {@code instantiationBoundingBoxLimit} field. */
-    @NativeType("VkDeviceAddress")
-    public long instantiationBoundingBoxLimit() { return ninstantiationBoundingBoxLimit(address()); }
+    public @NativeType("VkDeviceAddress") long instantiationBoundingBoxLimit() { return ninstantiationBoundingBoxLimit(address()); }
 
     /** Sets the specified value to the {@code clusterID} field. */
     public VkClusterAccelerationStructureBuildTriangleClusterTemplateInfoNV clusterID(@NativeType("uint32_t") int value) { nclusterID(address(), value); return this; }
@@ -256,7 +239,6 @@ public class VkClusterAccelerationStructureBuildTriangleClusterTemplateInfoNV ex
         opacityMicromapArray(opacityMicromapArray);
         opacityMicromapIndexBuffer(opacityMicromapIndexBuffer);
         instantiationBoundingBoxLimit(instantiationBoundingBoxLimit);
-
         return this;
     }
 
@@ -286,7 +268,7 @@ public class VkClusterAccelerationStructureBuildTriangleClusterTemplateInfoNV ex
 
     /** Returns a new {@code VkClusterAccelerationStructureBuildTriangleClusterTemplateInfoNV} instance allocated with {@link BufferUtils}. */
     public static VkClusterAccelerationStructureBuildTriangleClusterTemplateInfoNV create() {
-        ByteBuffer container = BufferUtils.createByteBuffer(SIZEOF);
+        var container = BufferUtils.createByteBuffer(SIZEOF);
         return new VkClusterAccelerationStructureBuildTriangleClusterTemplateInfoNV(memAddress(container), container);
     }
 
@@ -324,7 +306,7 @@ public class VkClusterAccelerationStructureBuildTriangleClusterTemplateInfoNV ex
      * @param capacity the buffer capacity
      */
     public static VkClusterAccelerationStructureBuildTriangleClusterTemplateInfoNV.Buffer create(int capacity) {
-        ByteBuffer container = __create(capacity, SIZEOF);
+        var container = __create(capacity, SIZEOF);
         return new Buffer(memAddress(container), container, -1, 0, capacity, capacity);
     }
 
@@ -383,42 +365,42 @@ public class VkClusterAccelerationStructureBuildTriangleClusterTemplateInfoNV ex
 
     // -----------------------------------
 
-    /** Unsafe version of {@link #clusterID}. */
+    /** Unsafe version of {@link #clusterID() clusterID}. */
     public static int nclusterID(long struct) { return memGetInt(struct + VkClusterAccelerationStructureBuildTriangleClusterTemplateInfoNV.CLUSTERID); }
-    /** Unsafe version of {@link #clusterFlags}. */
+    /** Unsafe version of {@link #clusterFlags() clusterFlags}. */
     public static int nclusterFlags(long struct) { return memGetInt(struct + VkClusterAccelerationStructureBuildTriangleClusterTemplateInfoNV.CLUSTERFLAGS); }
     static int nbitfield0(long struct) { return memGetInt(struct + VkClusterAccelerationStructureBuildTriangleClusterTemplateInfoNV.BITFIELD0); }
-    /** Unsafe version of {@link #triangleCount}. */
+    /** Unsafe version of {@link #triangleCount() triangleCount}. */
     public static int ntriangleCount(long struct) { return nbitfield0(struct) & 0x00_00_01_FF; }
-    /** Unsafe version of {@link #vertexCount}. */
+    /** Unsafe version of {@link #vertexCount() vertexCount}. */
     public static int nvertexCount(long struct) { return (nbitfield0(struct) & 0x00_03_FE_00) >>> 9; }
-    /** Unsafe version of {@link #positionTruncateBitCount}. */
+    /** Unsafe version of {@link #positionTruncateBitCount() positionTruncateBitCount}. */
     public static int npositionTruncateBitCount(long struct) { return (nbitfield0(struct) & 0x00_FC_00_00) >>> 18; }
-    /** Unsafe version of {@link #indexType}. */
+    /** Unsafe version of {@link #indexType() indexType}. */
     public static int nindexType(long struct) { return (nbitfield0(struct) & 0x0F_00_00_00) >>> 24; }
-    /** Unsafe version of {@link #opacityMicromapIndexType}. */
+    /** Unsafe version of {@link #opacityMicromapIndexType() opacityMicromapIndexType}. */
     public static int nopacityMicromapIndexType(long struct) { return nbitfield0(struct) >>> 28; }
-    /** Unsafe version of {@link #baseGeometryIndexAndGeometryFlags}. */
+    /** Unsafe version of {@link #baseGeometryIndexAndGeometryFlags() baseGeometryIndexAndGeometryFlags}. */
     public static VkClusterAccelerationStructureGeometryIndexAndGeometryFlagsNV nbaseGeometryIndexAndGeometryFlags(long struct) { return VkClusterAccelerationStructureGeometryIndexAndGeometryFlagsNV.create(struct + VkClusterAccelerationStructureBuildTriangleClusterTemplateInfoNV.BASEGEOMETRYINDEXANDGEOMETRYFLAGS); }
-    /** Unsafe version of {@link #indexBufferStride}. */
+    /** Unsafe version of {@link #indexBufferStride() indexBufferStride}. */
     public static short nindexBufferStride(long struct) { return memGetShort(struct + VkClusterAccelerationStructureBuildTriangleClusterTemplateInfoNV.INDEXBUFFERSTRIDE); }
-    /** Unsafe version of {@link #vertexBufferStride}. */
+    /** Unsafe version of {@link #vertexBufferStride() vertexBufferStride}. */
     public static short nvertexBufferStride(long struct) { return memGetShort(struct + VkClusterAccelerationStructureBuildTriangleClusterTemplateInfoNV.VERTEXBUFFERSTRIDE); }
-    /** Unsafe version of {@link #geometryIndexAndFlagsBufferStride}. */
+    /** Unsafe version of {@link #geometryIndexAndFlagsBufferStride() geometryIndexAndFlagsBufferStride}. */
     public static short ngeometryIndexAndFlagsBufferStride(long struct) { return memGetShort(struct + VkClusterAccelerationStructureBuildTriangleClusterTemplateInfoNV.GEOMETRYINDEXANDFLAGSBUFFERSTRIDE); }
-    /** Unsafe version of {@link #opacityMicromapIndexBufferStride}. */
+    /** Unsafe version of {@link #opacityMicromapIndexBufferStride() opacityMicromapIndexBufferStride}. */
     public static short nopacityMicromapIndexBufferStride(long struct) { return memGetShort(struct + VkClusterAccelerationStructureBuildTriangleClusterTemplateInfoNV.OPACITYMICROMAPINDEXBUFFERSTRIDE); }
-    /** Unsafe version of {@link #indexBuffer}. */
+    /** Unsafe version of {@link #indexBuffer() indexBuffer}. */
     public static long nindexBuffer(long struct) { return memGetLong(struct + VkClusterAccelerationStructureBuildTriangleClusterTemplateInfoNV.INDEXBUFFER); }
-    /** Unsafe version of {@link #vertexBuffer}. */
+    /** Unsafe version of {@link #vertexBuffer() vertexBuffer}. */
     public static long nvertexBuffer(long struct) { return memGetLong(struct + VkClusterAccelerationStructureBuildTriangleClusterTemplateInfoNV.VERTEXBUFFER); }
-    /** Unsafe version of {@link #geometryIndexAndFlagsBuffer}. */
+    /** Unsafe version of {@link #geometryIndexAndFlagsBuffer() geometryIndexAndFlagsBuffer}. */
     public static long ngeometryIndexAndFlagsBuffer(long struct) { return memGetLong(struct + VkClusterAccelerationStructureBuildTriangleClusterTemplateInfoNV.GEOMETRYINDEXANDFLAGSBUFFER); }
-    /** Unsafe version of {@link #opacityMicromapArray}. */
+    /** Unsafe version of {@link #opacityMicromapArray() opacityMicromapArray}. */
     public static long nopacityMicromapArray(long struct) { return memGetLong(struct + VkClusterAccelerationStructureBuildTriangleClusterTemplateInfoNV.OPACITYMICROMAPARRAY); }
-    /** Unsafe version of {@link #opacityMicromapIndexBuffer}. */
+    /** Unsafe version of {@link #opacityMicromapIndexBuffer() opacityMicromapIndexBuffer}. */
     public static long nopacityMicromapIndexBuffer(long struct) { return memGetLong(struct + VkClusterAccelerationStructureBuildTriangleClusterTemplateInfoNV.OPACITYMICROMAPINDEXBUFFER); }
-    /** Unsafe version of {@link #instantiationBoundingBoxLimit}. */
+    /** Unsafe version of {@link #instantiationBoundingBoxLimit() instantiationBoundingBoxLimit}. */
     public static long ninstantiationBoundingBoxLimit(long struct) { return memGetLong(struct + VkClusterAccelerationStructureBuildTriangleClusterTemplateInfoNV.INSTANTIATIONBOUNDINGBOXLIMIT); }
 
     /** Unsafe version of {@link #clusterID(int) clusterID}. */
@@ -503,58 +485,41 @@ public class VkClusterAccelerationStructureBuildTriangleClusterTemplateInfoNV ex
         }
 
         /** @return the value of the {@code clusterID} field. */
-        @NativeType("uint32_t")
-        public int clusterID() { return VkClusterAccelerationStructureBuildTriangleClusterTemplateInfoNV.nclusterID(address()); }
+        public @NativeType("uint32_t") int clusterID() { return VkClusterAccelerationStructureBuildTriangleClusterTemplateInfoNV.nclusterID(address()); }
         /** @return the value of the {@code clusterFlags} field. */
-        @NativeType("VkClusterAccelerationStructureClusterFlagsNV")
-        public int clusterFlags() { return VkClusterAccelerationStructureBuildTriangleClusterTemplateInfoNV.nclusterFlags(address()); }
+        public @NativeType("VkClusterAccelerationStructureClusterFlagsNV") int clusterFlags() { return VkClusterAccelerationStructureBuildTriangleClusterTemplateInfoNV.nclusterFlags(address()); }
         /** @return the value of the {@code triangleCount} field. */
-        @NativeType("uint32_t")
-        public int triangleCount() { return VkClusterAccelerationStructureBuildTriangleClusterTemplateInfoNV.ntriangleCount(address()); }
+        public @NativeType("uint32_t") int triangleCount() { return VkClusterAccelerationStructureBuildTriangleClusterTemplateInfoNV.ntriangleCount(address()); }
         /** @return the value of the {@code vertexCount} field. */
-        @NativeType("uint32_t")
-        public int vertexCount() { return VkClusterAccelerationStructureBuildTriangleClusterTemplateInfoNV.nvertexCount(address()); }
+        public @NativeType("uint32_t") int vertexCount() { return VkClusterAccelerationStructureBuildTriangleClusterTemplateInfoNV.nvertexCount(address()); }
         /** @return the value of the {@code positionTruncateBitCount} field. */
-        @NativeType("uint32_t")
-        public int positionTruncateBitCount() { return VkClusterAccelerationStructureBuildTriangleClusterTemplateInfoNV.npositionTruncateBitCount(address()); }
+        public @NativeType("uint32_t") int positionTruncateBitCount() { return VkClusterAccelerationStructureBuildTriangleClusterTemplateInfoNV.npositionTruncateBitCount(address()); }
         /** @return the value of the {@code indexType} field. */
-        @NativeType("uint32_t")
-        public int indexType() { return VkClusterAccelerationStructureBuildTriangleClusterTemplateInfoNV.nindexType(address()); }
+        public @NativeType("uint32_t") int indexType() { return VkClusterAccelerationStructureBuildTriangleClusterTemplateInfoNV.nindexType(address()); }
         /** @return the value of the {@code opacityMicromapIndexType} field. */
-        @NativeType("uint32_t")
-        public int opacityMicromapIndexType() { return VkClusterAccelerationStructureBuildTriangleClusterTemplateInfoNV.nopacityMicromapIndexType(address()); }
+        public @NativeType("uint32_t") int opacityMicromapIndexType() { return VkClusterAccelerationStructureBuildTriangleClusterTemplateInfoNV.nopacityMicromapIndexType(address()); }
         /** @return a {@link VkClusterAccelerationStructureGeometryIndexAndGeometryFlagsNV} view of the {@code baseGeometryIndexAndGeometryFlags} field. */
         public VkClusterAccelerationStructureGeometryIndexAndGeometryFlagsNV baseGeometryIndexAndGeometryFlags() { return VkClusterAccelerationStructureBuildTriangleClusterTemplateInfoNV.nbaseGeometryIndexAndGeometryFlags(address()); }
         /** @return the value of the {@code indexBufferStride} field. */
-        @NativeType("uint16_t")
-        public short indexBufferStride() { return VkClusterAccelerationStructureBuildTriangleClusterTemplateInfoNV.nindexBufferStride(address()); }
+        public @NativeType("uint16_t") short indexBufferStride() { return VkClusterAccelerationStructureBuildTriangleClusterTemplateInfoNV.nindexBufferStride(address()); }
         /** @return the value of the {@code vertexBufferStride} field. */
-        @NativeType("uint16_t")
-        public short vertexBufferStride() { return VkClusterAccelerationStructureBuildTriangleClusterTemplateInfoNV.nvertexBufferStride(address()); }
+        public @NativeType("uint16_t") short vertexBufferStride() { return VkClusterAccelerationStructureBuildTriangleClusterTemplateInfoNV.nvertexBufferStride(address()); }
         /** @return the value of the {@code geometryIndexAndFlagsBufferStride} field. */
-        @NativeType("uint16_t")
-        public short geometryIndexAndFlagsBufferStride() { return VkClusterAccelerationStructureBuildTriangleClusterTemplateInfoNV.ngeometryIndexAndFlagsBufferStride(address()); }
+        public @NativeType("uint16_t") short geometryIndexAndFlagsBufferStride() { return VkClusterAccelerationStructureBuildTriangleClusterTemplateInfoNV.ngeometryIndexAndFlagsBufferStride(address()); }
         /** @return the value of the {@code opacityMicromapIndexBufferStride} field. */
-        @NativeType("uint16_t")
-        public short opacityMicromapIndexBufferStride() { return VkClusterAccelerationStructureBuildTriangleClusterTemplateInfoNV.nopacityMicromapIndexBufferStride(address()); }
+        public @NativeType("uint16_t") short opacityMicromapIndexBufferStride() { return VkClusterAccelerationStructureBuildTriangleClusterTemplateInfoNV.nopacityMicromapIndexBufferStride(address()); }
         /** @return the value of the {@code indexBuffer} field. */
-        @NativeType("VkDeviceAddress")
-        public long indexBuffer() { return VkClusterAccelerationStructureBuildTriangleClusterTemplateInfoNV.nindexBuffer(address()); }
+        public @NativeType("VkDeviceAddress") long indexBuffer() { return VkClusterAccelerationStructureBuildTriangleClusterTemplateInfoNV.nindexBuffer(address()); }
         /** @return the value of the {@code vertexBuffer} field. */
-        @NativeType("VkDeviceAddress")
-        public long vertexBuffer() { return VkClusterAccelerationStructureBuildTriangleClusterTemplateInfoNV.nvertexBuffer(address()); }
+        public @NativeType("VkDeviceAddress") long vertexBuffer() { return VkClusterAccelerationStructureBuildTriangleClusterTemplateInfoNV.nvertexBuffer(address()); }
         /** @return the value of the {@code geometryIndexAndFlagsBuffer} field. */
-        @NativeType("VkDeviceAddress")
-        public long geometryIndexAndFlagsBuffer() { return VkClusterAccelerationStructureBuildTriangleClusterTemplateInfoNV.ngeometryIndexAndFlagsBuffer(address()); }
+        public @NativeType("VkDeviceAddress") long geometryIndexAndFlagsBuffer() { return VkClusterAccelerationStructureBuildTriangleClusterTemplateInfoNV.ngeometryIndexAndFlagsBuffer(address()); }
         /** @return the value of the {@code opacityMicromapArray} field. */
-        @NativeType("VkDeviceAddress")
-        public long opacityMicromapArray() { return VkClusterAccelerationStructureBuildTriangleClusterTemplateInfoNV.nopacityMicromapArray(address()); }
+        public @NativeType("VkDeviceAddress") long opacityMicromapArray() { return VkClusterAccelerationStructureBuildTriangleClusterTemplateInfoNV.nopacityMicromapArray(address()); }
         /** @return the value of the {@code opacityMicromapIndexBuffer} field. */
-        @NativeType("VkDeviceAddress")
-        public long opacityMicromapIndexBuffer() { return VkClusterAccelerationStructureBuildTriangleClusterTemplateInfoNV.nopacityMicromapIndexBuffer(address()); }
+        public @NativeType("VkDeviceAddress") long opacityMicromapIndexBuffer() { return VkClusterAccelerationStructureBuildTriangleClusterTemplateInfoNV.nopacityMicromapIndexBuffer(address()); }
         /** @return the value of the {@code instantiationBoundingBoxLimit} field. */
-        @NativeType("VkDeviceAddress")
-        public long instantiationBoundingBoxLimit() { return VkClusterAccelerationStructureBuildTriangleClusterTemplateInfoNV.ninstantiationBoundingBoxLimit(address()); }
+        public @NativeType("VkDeviceAddress") long instantiationBoundingBoxLimit() { return VkClusterAccelerationStructureBuildTriangleClusterTemplateInfoNV.ninstantiationBoundingBoxLimit(address()); }
 
         /** Sets the specified value to the {@code clusterID} field. */
         public VkClusterAccelerationStructureBuildTriangleClusterTemplateInfoNV.Buffer clusterID(@NativeType("uint32_t") int value) { VkClusterAccelerationStructureBuildTriangleClusterTemplateInfoNV.nclusterID(address(), value); return this; }

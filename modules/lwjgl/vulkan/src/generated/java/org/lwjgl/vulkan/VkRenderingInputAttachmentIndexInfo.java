@@ -13,7 +13,6 @@ import org.lwjgl.*;
 import org.lwjgl.system.*;
 
 import static org.lwjgl.system.MemoryUtil.*;
-import static org.lwjgl.system.MemoryStack.*;
 
 /**
  * <pre>{@code
@@ -44,7 +43,7 @@ public class VkRenderingInputAttachmentIndexInfo extends Struct<VkRenderingInput
         PSTENCILINPUTATTACHMENTINDEX;
 
     static {
-        Layout layout = __struct(
+        var layout = __struct(
             __member(4),
             __member(POINTER_SIZE),
             __member(4),
@@ -80,30 +79,25 @@ public class VkRenderingInputAttachmentIndexInfo extends Struct<VkRenderingInput
      * <p>The created instance holds a strong reference to the container object.</p>
      */
     public VkRenderingInputAttachmentIndexInfo(ByteBuffer container) {
-        super(memAddress(container), __checkContainer(container, SIZEOF));
+        __checkContainer(container, SIZEOF);
+        super(memAddress(container), container);
     }
 
     @Override
     public int sizeof() { return SIZEOF; }
 
     /** @return the value of the {@code sType} field. */
-    @NativeType("VkStructureType")
-    public int sType() { return nsType(address()); }
+    public @NativeType("VkStructureType") int sType() { return nsType(address()); }
     /** @return the value of the {@code pNext} field. */
-    @NativeType("void const *")
-    public long pNext() { return npNext(address()); }
+    public @NativeType("void const *") long pNext() { return npNext(address()); }
     /** @return the value of the {@code colorAttachmentCount} field. */
-    @NativeType("uint32_t")
-    public int colorAttachmentCount() { return ncolorAttachmentCount(address()); }
+    public @NativeType("uint32_t") int colorAttachmentCount() { return ncolorAttachmentCount(address()); }
     /** @return a {@link IntBuffer} view of the data pointed to by the {@code pColorAttachmentInputIndices} field. */
-    @NativeType("uint32_t const *")
-    public @Nullable IntBuffer pColorAttachmentInputIndices() { return npColorAttachmentInputIndices(address()); }
+    public @Nullable @NativeType("uint32_t const *") IntBuffer pColorAttachmentInputIndices() { return npColorAttachmentInputIndices(address()); }
     /** @return a {@link IntBuffer} view of the data pointed to by the {@code pDepthInputAttachmentIndex} field. */
-    @NativeType("uint32_t const *")
-    public @Nullable IntBuffer pDepthInputAttachmentIndex(int capacity) { return npDepthInputAttachmentIndex(address(), capacity); }
+    public @Nullable @NativeType("uint32_t const *") IntBuffer pDepthInputAttachmentIndex(int capacity) { return npDepthInputAttachmentIndex(address(), capacity); }
     /** @return a {@link IntBuffer} view of the data pointed to by the {@code pStencilInputAttachmentIndex} field. */
-    @NativeType("uint32_t const *")
-    public @Nullable IntBuffer pStencilInputAttachmentIndex(int capacity) { return npStencilInputAttachmentIndex(address(), capacity); }
+    public @Nullable @NativeType("uint32_t const *") IntBuffer pStencilInputAttachmentIndex(int capacity) { return npStencilInputAttachmentIndex(address(), capacity); }
 
     /** Sets the specified value to the {@code sType} field. */
     public VkRenderingInputAttachmentIndexInfo sType(@NativeType("VkStructureType") int value) { nsType(address(), value); return this; }
@@ -135,7 +129,6 @@ public class VkRenderingInputAttachmentIndexInfo extends Struct<VkRenderingInput
         pColorAttachmentInputIndices(pColorAttachmentInputIndices);
         pDepthInputAttachmentIndex(pDepthInputAttachmentIndex);
         pStencilInputAttachmentIndex(pStencilInputAttachmentIndex);
-
         return this;
     }
 
@@ -165,7 +158,7 @@ public class VkRenderingInputAttachmentIndexInfo extends Struct<VkRenderingInput
 
     /** Returns a new {@code VkRenderingInputAttachmentIndexInfo} instance allocated with {@link BufferUtils}. */
     public static VkRenderingInputAttachmentIndexInfo create() {
-        ByteBuffer container = BufferUtils.createByteBuffer(SIZEOF);
+        var container = BufferUtils.createByteBuffer(SIZEOF);
         return new VkRenderingInputAttachmentIndexInfo(memAddress(container), container);
     }
 
@@ -203,7 +196,7 @@ public class VkRenderingInputAttachmentIndexInfo extends Struct<VkRenderingInput
      * @param capacity the buffer capacity
      */
     public static VkRenderingInputAttachmentIndexInfo.Buffer create(int capacity) {
-        ByteBuffer container = __create(capacity, SIZEOF);
+        var container = __create(capacity, SIZEOF);
         return new Buffer(memAddress(container), container, -1, 0, capacity, capacity);
     }
 
@@ -262,11 +255,11 @@ public class VkRenderingInputAttachmentIndexInfo extends Struct<VkRenderingInput
 
     // -----------------------------------
 
-    /** Unsafe version of {@link #sType}. */
+    /** Unsafe version of {@link #sType() sType}. */
     public static int nsType(long struct) { return memGetInt(struct + VkRenderingInputAttachmentIndexInfo.STYPE); }
-    /** Unsafe version of {@link #pNext}. */
+    /** Unsafe version of {@link #pNext() pNext}. */
     public static long npNext(long struct) { return memGetAddress(struct + VkRenderingInputAttachmentIndexInfo.PNEXT); }
-    /** Unsafe version of {@link #colorAttachmentCount}. */
+    /** Unsafe version of {@link #colorAttachmentCount() colorAttachmentCount}. */
     public static int ncolorAttachmentCount(long struct) { return memGetInt(struct + VkRenderingInputAttachmentIndexInfo.COLORATTACHMENTCOUNT); }
     /** Unsafe version of {@link #pColorAttachmentInputIndices() pColorAttachmentInputIndices}. */
     public static @Nullable IntBuffer npColorAttachmentInputIndices(long struct) { return memIntBufferSafe(memGetAddress(struct + VkRenderingInputAttachmentIndexInfo.PCOLORATTACHMENTINPUTINDICES), ncolorAttachmentCount(struct)); }
@@ -282,7 +275,12 @@ public class VkRenderingInputAttachmentIndexInfo extends Struct<VkRenderingInput
     /** Sets the specified value to the {@code colorAttachmentCount} field of the specified {@code struct}. */
     public static void ncolorAttachmentCount(long struct, int value) { memPutInt(struct + VkRenderingInputAttachmentIndexInfo.COLORATTACHMENTCOUNT, value); }
     /** Unsafe version of {@link #pColorAttachmentInputIndices(IntBuffer) pColorAttachmentInputIndices}. */
-    public static void npColorAttachmentInputIndices(long struct, @Nullable IntBuffer value) { memPutAddress(struct + VkRenderingInputAttachmentIndexInfo.PCOLORATTACHMENTINPUTINDICES, memAddressSafe(value)); if (value != null) { ncolorAttachmentCount(struct, value.remaining()); } }
+    public static void npColorAttachmentInputIndices(long struct, @Nullable IntBuffer value) {
+        memPutAddress(struct + VkRenderingInputAttachmentIndexInfo.PCOLORATTACHMENTINPUTINDICES, memAddressSafe(value));
+        if (value != null) {
+            ncolorAttachmentCount(struct, value.remaining());
+        }
+    }
     /** Unsafe version of {@link #pDepthInputAttachmentIndex(IntBuffer) pDepthInputAttachmentIndex}. */
     public static void npDepthInputAttachmentIndex(long struct, @Nullable IntBuffer value) { memPutAddress(struct + VkRenderingInputAttachmentIndexInfo.PDEPTHINPUTATTACHMENTINDEX, memAddressSafe(value)); }
     /** Unsafe version of {@link #pStencilInputAttachmentIndex(IntBuffer) pStencilInputAttachmentIndex}. */
@@ -332,23 +330,17 @@ public class VkRenderingInputAttachmentIndexInfo extends Struct<VkRenderingInput
         }
 
         /** @return the value of the {@code sType} field. */
-        @NativeType("VkStructureType")
-        public int sType() { return VkRenderingInputAttachmentIndexInfo.nsType(address()); }
+        public @NativeType("VkStructureType") int sType() { return VkRenderingInputAttachmentIndexInfo.nsType(address()); }
         /** @return the value of the {@code pNext} field. */
-        @NativeType("void const *")
-        public long pNext() { return VkRenderingInputAttachmentIndexInfo.npNext(address()); }
+        public @NativeType("void const *") long pNext() { return VkRenderingInputAttachmentIndexInfo.npNext(address()); }
         /** @return the value of the {@code colorAttachmentCount} field. */
-        @NativeType("uint32_t")
-        public int colorAttachmentCount() { return VkRenderingInputAttachmentIndexInfo.ncolorAttachmentCount(address()); }
+        public @NativeType("uint32_t") int colorAttachmentCount() { return VkRenderingInputAttachmentIndexInfo.ncolorAttachmentCount(address()); }
         /** @return a {@link IntBuffer} view of the data pointed to by the {@code pColorAttachmentInputIndices} field. */
-        @NativeType("uint32_t const *")
-        public @Nullable IntBuffer pColorAttachmentInputIndices() { return VkRenderingInputAttachmentIndexInfo.npColorAttachmentInputIndices(address()); }
+        public @Nullable @NativeType("uint32_t const *") IntBuffer pColorAttachmentInputIndices() { return VkRenderingInputAttachmentIndexInfo.npColorAttachmentInputIndices(address()); }
         /** @return a {@link IntBuffer} view of the data pointed to by the {@code pDepthInputAttachmentIndex} field. */
-        @NativeType("uint32_t const *")
-        public @Nullable IntBuffer pDepthInputAttachmentIndex(int capacity) { return VkRenderingInputAttachmentIndexInfo.npDepthInputAttachmentIndex(address(), capacity); }
+        public @Nullable @NativeType("uint32_t const *") IntBuffer pDepthInputAttachmentIndex(int capacity) { return VkRenderingInputAttachmentIndexInfo.npDepthInputAttachmentIndex(address(), capacity); }
         /** @return a {@link IntBuffer} view of the data pointed to by the {@code pStencilInputAttachmentIndex} field. */
-        @NativeType("uint32_t const *")
-        public @Nullable IntBuffer pStencilInputAttachmentIndex(int capacity) { return VkRenderingInputAttachmentIndexInfo.npStencilInputAttachmentIndex(address(), capacity); }
+        public @Nullable @NativeType("uint32_t const *") IntBuffer pStencilInputAttachmentIndex(int capacity) { return VkRenderingInputAttachmentIndexInfo.npStencilInputAttachmentIndex(address(), capacity); }
 
         /** Sets the specified value to the {@code sType} field. */
         public VkRenderingInputAttachmentIndexInfo.Buffer sType(@NativeType("VkStructureType") int value) { VkRenderingInputAttachmentIndexInfo.nsType(address(), value); return this; }

@@ -13,7 +13,6 @@ import org.lwjgl.*;
 import org.lwjgl.system.*;
 
 import static org.lwjgl.system.MemoryUtil.*;
-import static org.lwjgl.system.MemoryStack.*;
 
 /**
  * <pre><code>
@@ -40,7 +39,7 @@ public class VkDisplayPlaneCapabilities2KHR extends Struct<VkDisplayPlaneCapabil
     static {
         VkDisplayPlaneCapabilitiesKHR.createSafe(NULL);
 
-        Layout layout = __struct(
+        var layout = __struct(
             __member(4),
             __member(POINTER_SIZE),
             __member(VkDisplayPlaneCapabilitiesKHR.SIZEOF, VkDisplayPlaneCapabilitiesKHR.ALIGNOF)
@@ -70,18 +69,17 @@ public class VkDisplayPlaneCapabilities2KHR extends Struct<VkDisplayPlaneCapabil
      * <p>The created instance holds a strong reference to the container object.</p>
      */
     public VkDisplayPlaneCapabilities2KHR(ByteBuffer container) {
-        super(memAddress(container), __checkContainer(container, SIZEOF));
+        __checkContainer(container, SIZEOF);
+        super(memAddress(container), container);
     }
 
     @Override
     public int sizeof() { return SIZEOF; }
 
     /** @return the value of the {@code sType} field. */
-    @NativeType("VkStructureType")
-    public int sType() { return nsType(address()); }
+    public @NativeType("VkStructureType") int sType() { return nsType(address()); }
     /** @return the value of the {@code pNext} field. */
-    @NativeType("void *")
-    public long pNext() { return npNext(address()); }
+    public @NativeType("void *") long pNext() { return npNext(address()); }
     /** @return a {@link VkDisplayPlaneCapabilitiesKHR} view of the {@code capabilities} field. */
     public VkDisplayPlaneCapabilitiesKHR capabilities() { return ncapabilities(address()); }
 
@@ -99,7 +97,6 @@ public class VkDisplayPlaneCapabilities2KHR extends Struct<VkDisplayPlaneCapabil
     ) {
         sType(sType);
         pNext(pNext);
-
         return this;
     }
 
@@ -129,7 +126,7 @@ public class VkDisplayPlaneCapabilities2KHR extends Struct<VkDisplayPlaneCapabil
 
     /** Returns a new {@code VkDisplayPlaneCapabilities2KHR} instance allocated with {@link BufferUtils}. */
     public static VkDisplayPlaneCapabilities2KHR create() {
-        ByteBuffer container = BufferUtils.createByteBuffer(SIZEOF);
+        var container = BufferUtils.createByteBuffer(SIZEOF);
         return new VkDisplayPlaneCapabilities2KHR(memAddress(container), container);
     }
 
@@ -167,7 +164,7 @@ public class VkDisplayPlaneCapabilities2KHR extends Struct<VkDisplayPlaneCapabil
      * @param capacity the buffer capacity
      */
     public static VkDisplayPlaneCapabilities2KHR.Buffer create(int capacity) {
-        ByteBuffer container = __create(capacity, SIZEOF);
+        var container = __create(capacity, SIZEOF);
         return new Buffer(memAddress(container), container, -1, 0, capacity, capacity);
     }
 
@@ -226,11 +223,11 @@ public class VkDisplayPlaneCapabilities2KHR extends Struct<VkDisplayPlaneCapabil
 
     // -----------------------------------
 
-    /** Unsafe version of {@link #sType}. */
+    /** Unsafe version of {@link #sType() sType}. */
     public static int nsType(long struct) { return memGetInt(struct + VkDisplayPlaneCapabilities2KHR.STYPE); }
-    /** Unsafe version of {@link #pNext}. */
+    /** Unsafe version of {@link #pNext() pNext}. */
     public static long npNext(long struct) { return memGetAddress(struct + VkDisplayPlaneCapabilities2KHR.PNEXT); }
-    /** Unsafe version of {@link #capabilities}. */
+    /** Unsafe version of {@link #capabilities() capabilities}. */
     public static VkDisplayPlaneCapabilitiesKHR ncapabilities(long struct) { return VkDisplayPlaneCapabilitiesKHR.create(struct + VkDisplayPlaneCapabilities2KHR.CAPABILITIES); }
 
     /** Unsafe version of {@link #sType(int) sType}. */
@@ -282,11 +279,9 @@ public class VkDisplayPlaneCapabilities2KHR extends Struct<VkDisplayPlaneCapabil
         }
 
         /** @return the value of the {@code sType} field. */
-        @NativeType("VkStructureType")
-        public int sType() { return VkDisplayPlaneCapabilities2KHR.nsType(address()); }
+        public @NativeType("VkStructureType") int sType() { return VkDisplayPlaneCapabilities2KHR.nsType(address()); }
         /** @return the value of the {@code pNext} field. */
-        @NativeType("void *")
-        public long pNext() { return VkDisplayPlaneCapabilities2KHR.npNext(address()); }
+        public @NativeType("void *") long pNext() { return VkDisplayPlaneCapabilities2KHR.npNext(address()); }
         /** @return a {@link VkDisplayPlaneCapabilitiesKHR} view of the {@code capabilities} field. */
         public VkDisplayPlaneCapabilitiesKHR capabilities() { return VkDisplayPlaneCapabilities2KHR.ncapabilities(address()); }
 

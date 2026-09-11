@@ -14,7 +14,6 @@ import org.lwjgl.system.*;
 
 import static org.lwjgl.system.Checks.*;
 import static org.lwjgl.system.MemoryUtil.*;
-import static org.lwjgl.system.MemoryStack.*;
 
 /**
  * <pre><code>
@@ -59,7 +58,7 @@ public class SDL_HapticCondition extends Struct<SDL_HapticCondition> implements 
     static {
         SDL_HapticDirection.createSafe(NULL);
 
-        Layout layout = __struct(
+        var layout = __struct(
             __member(2),
             __member(SDL_HapticDirection.SIZEOF, SDL_HapticDirection.ALIGNOF),
             __member(4),
@@ -107,65 +106,49 @@ public class SDL_HapticCondition extends Struct<SDL_HapticCondition> implements 
      * <p>The created instance holds a strong reference to the container object.</p>
      */
     public SDL_HapticCondition(ByteBuffer container) {
-        super(memAddress(container), __checkContainer(container, SIZEOF));
+        __checkContainer(container, SIZEOF);
+        super(memAddress(container), container);
     }
 
     @Override
     public int sizeof() { return SIZEOF; }
 
     /** @return the value of the {@code type} field. */
-    @NativeType("SDL_HapticEffectType")
-    public short type() { return ntype(address()); }
+    public @NativeType("SDL_HapticEffectType") short type() { return ntype(address()); }
     /** @return a {@link SDL_HapticDirection} view of the {@code direction} field. */
     public SDL_HapticDirection direction() { return ndirection(address()); }
     /** @return the value of the {@code length} field. */
-    @NativeType("Uint32")
-    public int length() { return nlength(address()); }
+    public @NativeType("Uint32") int length() { return nlength(address()); }
     /** @return the value of the {@code delay} field. */
-    @NativeType("Uint16")
-    public short delay() { return ndelay(address()); }
+    public @NativeType("Uint16") short delay() { return ndelay(address()); }
     /** @return the value of the {@code button} field. */
-    @NativeType("Uint16")
-    public short button() { return nbutton(address()); }
+    public @NativeType("Uint16") short button() { return nbutton(address()); }
     /** @return the value of the {@code interval} field. */
-    @NativeType("Uint16")
-    public short interval() { return ninterval(address()); }
+    public @NativeType("Uint16") short interval() { return ninterval(address()); }
     /** @return a {@link ShortBuffer} view of the {@code right_sat} field. */
-    @NativeType("Uint16[3]")
-    public ShortBuffer right_sat() { return nright_sat(address()); }
+    public @NativeType("Uint16[3]") ShortBuffer right_sat() { return nright_sat(address()); }
     /** @return the value at the specified index of the {@code right_sat} field. */
-    @NativeType("Uint16")
-    public short right_sat(int index) { return nright_sat(address(), index); }
+    public @NativeType("Uint16") short right_sat(int index) { return nright_sat(address(), index); }
     /** @return a {@link ShortBuffer} view of the {@code left_sat} field. */
-    @NativeType("Uint16[3]")
-    public ShortBuffer left_sat() { return nleft_sat(address()); }
+    public @NativeType("Uint16[3]") ShortBuffer left_sat() { return nleft_sat(address()); }
     /** @return the value at the specified index of the {@code left_sat} field. */
-    @NativeType("Uint16")
-    public short left_sat(int index) { return nleft_sat(address(), index); }
+    public @NativeType("Uint16") short left_sat(int index) { return nleft_sat(address(), index); }
     /** @return a {@link ShortBuffer} view of the {@code right_coeff} field. */
-    @NativeType("Sint16[3]")
-    public ShortBuffer right_coeff() { return nright_coeff(address()); }
+    public @NativeType("Sint16[3]") ShortBuffer right_coeff() { return nright_coeff(address()); }
     /** @return the value at the specified index of the {@code right_coeff} field. */
-    @NativeType("Sint16")
-    public short right_coeff(int index) { return nright_coeff(address(), index); }
+    public @NativeType("Sint16") short right_coeff(int index) { return nright_coeff(address(), index); }
     /** @return a {@link ShortBuffer} view of the {@code left_coeff} field. */
-    @NativeType("Sint16[3]")
-    public ShortBuffer left_coeff() { return nleft_coeff(address()); }
+    public @NativeType("Sint16[3]") ShortBuffer left_coeff() { return nleft_coeff(address()); }
     /** @return the value at the specified index of the {@code left_coeff} field. */
-    @NativeType("Sint16")
-    public short left_coeff(int index) { return nleft_coeff(address(), index); }
+    public @NativeType("Sint16") short left_coeff(int index) { return nleft_coeff(address(), index); }
     /** @return a {@link ShortBuffer} view of the {@code deadband} field. */
-    @NativeType("Uint16[3]")
-    public ShortBuffer deadband() { return ndeadband(address()); }
+    public @NativeType("Uint16[3]") ShortBuffer deadband() { return ndeadband(address()); }
     /** @return the value at the specified index of the {@code deadband} field. */
-    @NativeType("Uint16")
-    public short deadband(int index) { return ndeadband(address(), index); }
+    public @NativeType("Uint16") short deadband(int index) { return ndeadband(address(), index); }
     /** @return a {@link ShortBuffer} view of the {@code center} field. */
-    @NativeType("Sint16[3]")
-    public ShortBuffer center() { return ncenter(address()); }
+    public @NativeType("Sint16[3]") ShortBuffer center() { return ncenter(address()); }
     /** @return the value at the specified index of the {@code center} field. */
-    @NativeType("Sint16")
-    public short center(int index) { return ncenter(address(), index); }
+    public @NativeType("Sint16") short center(int index) { return ncenter(address(), index); }
 
     /** Sets the specified value to the {@code type} field. */
     public SDL_HapticCondition type(@NativeType("SDL_HapticEffectType") short value) { ntype(address(), value); return this; }
@@ -233,7 +216,6 @@ public class SDL_HapticCondition extends Struct<SDL_HapticCondition> implements 
         left_coeff(left_coeff);
         deadband(deadband);
         center(center);
-
         return this;
     }
 
@@ -263,7 +245,7 @@ public class SDL_HapticCondition extends Struct<SDL_HapticCondition> implements 
 
     /** Returns a new {@code SDL_HapticCondition} instance allocated with {@link BufferUtils}. */
     public static SDL_HapticCondition create() {
-        ByteBuffer container = BufferUtils.createByteBuffer(SIZEOF);
+        var container = BufferUtils.createByteBuffer(SIZEOF);
         return new SDL_HapticCondition(memAddress(container), container);
     }
 
@@ -301,7 +283,7 @@ public class SDL_HapticCondition extends Struct<SDL_HapticCondition> implements 
      * @param capacity the buffer capacity
      */
     public static SDL_HapticCondition.Buffer create(int capacity) {
-        ByteBuffer container = __create(capacity, SIZEOF);
+        var container = __create(capacity, SIZEOF);
         return new Buffer(memAddress(container), container, -1, 0, capacity, capacity);
     }
 
@@ -360,54 +342,42 @@ public class SDL_HapticCondition extends Struct<SDL_HapticCondition> implements 
 
     // -----------------------------------
 
-    /** Unsafe version of {@link #type}. */
+    /** Unsafe version of {@link #type() type}. */
     public static short ntype(long struct) { return memGetShort(struct + SDL_HapticCondition.TYPE); }
-    /** Unsafe version of {@link #direction}. */
+    /** Unsafe version of {@link #direction() direction}. */
     public static SDL_HapticDirection ndirection(long struct) { return SDL_HapticDirection.create(struct + SDL_HapticCondition.DIRECTION); }
-    /** Unsafe version of {@link #length}. */
+    /** Unsafe version of {@link #length() length}. */
     public static int nlength(long struct) { return memGetInt(struct + SDL_HapticCondition.LENGTH); }
-    /** Unsafe version of {@link #delay}. */
+    /** Unsafe version of {@link #delay() delay}. */
     public static short ndelay(long struct) { return memGetShort(struct + SDL_HapticCondition.DELAY); }
-    /** Unsafe version of {@link #button}. */
+    /** Unsafe version of {@link #button() button}. */
     public static short nbutton(long struct) { return memGetShort(struct + SDL_HapticCondition.BUTTON); }
-    /** Unsafe version of {@link #interval}. */
+    /** Unsafe version of {@link #interval() interval}. */
     public static short ninterval(long struct) { return memGetShort(struct + SDL_HapticCondition.INTERVAL); }
-    /** Unsafe version of {@link #right_sat}. */
+    /** Unsafe version of {@link #right_sat() right_sat}. */
     public static ShortBuffer nright_sat(long struct) { return memShortBuffer(struct + SDL_HapticCondition.RIGHT_SAT, 3); }
     /** Unsafe version of {@link #right_sat(int) right_sat}. */
-    public static short nright_sat(long struct, int index) {
-        return memGetShort(struct + SDL_HapticCondition.RIGHT_SAT + check(index, 3) * 2);
-    }
-    /** Unsafe version of {@link #left_sat}. */
+    public static short nright_sat(long struct, int index) { return memGetShort(struct + SDL_HapticCondition.RIGHT_SAT + check(index, 3) * 2); }
+    /** Unsafe version of {@link #left_sat() left_sat}. */
     public static ShortBuffer nleft_sat(long struct) { return memShortBuffer(struct + SDL_HapticCondition.LEFT_SAT, 3); }
     /** Unsafe version of {@link #left_sat(int) left_sat}. */
-    public static short nleft_sat(long struct, int index) {
-        return memGetShort(struct + SDL_HapticCondition.LEFT_SAT + check(index, 3) * 2);
-    }
-    /** Unsafe version of {@link #right_coeff}. */
+    public static short nleft_sat(long struct, int index) { return memGetShort(struct + SDL_HapticCondition.LEFT_SAT + check(index, 3) * 2); }
+    /** Unsafe version of {@link #right_coeff() right_coeff}. */
     public static ShortBuffer nright_coeff(long struct) { return memShortBuffer(struct + SDL_HapticCondition.RIGHT_COEFF, 3); }
     /** Unsafe version of {@link #right_coeff(int) right_coeff}. */
-    public static short nright_coeff(long struct, int index) {
-        return memGetShort(struct + SDL_HapticCondition.RIGHT_COEFF + check(index, 3) * 2);
-    }
-    /** Unsafe version of {@link #left_coeff}. */
+    public static short nright_coeff(long struct, int index) { return memGetShort(struct + SDL_HapticCondition.RIGHT_COEFF + check(index, 3) * 2); }
+    /** Unsafe version of {@link #left_coeff() left_coeff}. */
     public static ShortBuffer nleft_coeff(long struct) { return memShortBuffer(struct + SDL_HapticCondition.LEFT_COEFF, 3); }
     /** Unsafe version of {@link #left_coeff(int) left_coeff}. */
-    public static short nleft_coeff(long struct, int index) {
-        return memGetShort(struct + SDL_HapticCondition.LEFT_COEFF + check(index, 3) * 2);
-    }
-    /** Unsafe version of {@link #deadband}. */
+    public static short nleft_coeff(long struct, int index) { return memGetShort(struct + SDL_HapticCondition.LEFT_COEFF + check(index, 3) * 2); }
+    /** Unsafe version of {@link #deadband() deadband}. */
     public static ShortBuffer ndeadband(long struct) { return memShortBuffer(struct + SDL_HapticCondition.DEADBAND, 3); }
     /** Unsafe version of {@link #deadband(int) deadband}. */
-    public static short ndeadband(long struct, int index) {
-        return memGetShort(struct + SDL_HapticCondition.DEADBAND + check(index, 3) * 2);
-    }
-    /** Unsafe version of {@link #center}. */
+    public static short ndeadband(long struct, int index) { return memGetShort(struct + SDL_HapticCondition.DEADBAND + check(index, 3) * 2); }
+    /** Unsafe version of {@link #center() center}. */
     public static ShortBuffer ncenter(long struct) { return memShortBuffer(struct + SDL_HapticCondition.CENTER, 3); }
     /** Unsafe version of {@link #center(int) center}. */
-    public static short ncenter(long struct, int index) {
-        return memGetShort(struct + SDL_HapticCondition.CENTER + check(index, 3) * 2);
-    }
+    public static short ncenter(long struct, int index) { return memGetShort(struct + SDL_HapticCondition.CENTER + check(index, 3) * 2); }
 
     /** Unsafe version of {@link #type(short) type}. */
     public static void ntype(long struct, short value) { memPutShort(struct + SDL_HapticCondition.TYPE, value); }
@@ -423,58 +393,58 @@ public class SDL_HapticCondition extends Struct<SDL_HapticCondition> implements 
     public static void ninterval(long struct, short value) { memPutShort(struct + SDL_HapticCondition.INTERVAL, value); }
     /** Unsafe version of {@link #right_sat(ShortBuffer) right_sat}. */
     public static void nright_sat(long struct, ShortBuffer value) {
-        if (CHECKS) { checkGT(value, 3); }
+        if (CHECKS) {
+            checkGT(value, 3);
+        }
         memCopy(memAddress(value), struct + SDL_HapticCondition.RIGHT_SAT, value.remaining() * 2);
     }
     /** Unsafe version of {@link #right_sat(int, short) right_sat}. */
-    public static void nright_sat(long struct, int index, short value) {
-        memPutShort(struct + SDL_HapticCondition.RIGHT_SAT + check(index, 3) * 2, value);
-    }
+    public static void nright_sat(long struct, int index, short value) { memPutShort(struct + SDL_HapticCondition.RIGHT_SAT + check(index, 3) * 2, value); }
     /** Unsafe version of {@link #left_sat(ShortBuffer) left_sat}. */
     public static void nleft_sat(long struct, ShortBuffer value) {
-        if (CHECKS) { checkGT(value, 3); }
+        if (CHECKS) {
+            checkGT(value, 3);
+        }
         memCopy(memAddress(value), struct + SDL_HapticCondition.LEFT_SAT, value.remaining() * 2);
     }
     /** Unsafe version of {@link #left_sat(int, short) left_sat}. */
-    public static void nleft_sat(long struct, int index, short value) {
-        memPutShort(struct + SDL_HapticCondition.LEFT_SAT + check(index, 3) * 2, value);
-    }
+    public static void nleft_sat(long struct, int index, short value) { memPutShort(struct + SDL_HapticCondition.LEFT_SAT + check(index, 3) * 2, value); }
     /** Unsafe version of {@link #right_coeff(ShortBuffer) right_coeff}. */
     public static void nright_coeff(long struct, ShortBuffer value) {
-        if (CHECKS) { checkGT(value, 3); }
+        if (CHECKS) {
+            checkGT(value, 3);
+        }
         memCopy(memAddress(value), struct + SDL_HapticCondition.RIGHT_COEFF, value.remaining() * 2);
     }
     /** Unsafe version of {@link #right_coeff(int, short) right_coeff}. */
-    public static void nright_coeff(long struct, int index, short value) {
-        memPutShort(struct + SDL_HapticCondition.RIGHT_COEFF + check(index, 3) * 2, value);
-    }
+    public static void nright_coeff(long struct, int index, short value) { memPutShort(struct + SDL_HapticCondition.RIGHT_COEFF + check(index, 3) * 2, value); }
     /** Unsafe version of {@link #left_coeff(ShortBuffer) left_coeff}. */
     public static void nleft_coeff(long struct, ShortBuffer value) {
-        if (CHECKS) { checkGT(value, 3); }
+        if (CHECKS) {
+            checkGT(value, 3);
+        }
         memCopy(memAddress(value), struct + SDL_HapticCondition.LEFT_COEFF, value.remaining() * 2);
     }
     /** Unsafe version of {@link #left_coeff(int, short) left_coeff}. */
-    public static void nleft_coeff(long struct, int index, short value) {
-        memPutShort(struct + SDL_HapticCondition.LEFT_COEFF + check(index, 3) * 2, value);
-    }
+    public static void nleft_coeff(long struct, int index, short value) { memPutShort(struct + SDL_HapticCondition.LEFT_COEFF + check(index, 3) * 2, value); }
     /** Unsafe version of {@link #deadband(ShortBuffer) deadband}. */
     public static void ndeadband(long struct, ShortBuffer value) {
-        if (CHECKS) { checkGT(value, 3); }
+        if (CHECKS) {
+            checkGT(value, 3);
+        }
         memCopy(memAddress(value), struct + SDL_HapticCondition.DEADBAND, value.remaining() * 2);
     }
     /** Unsafe version of {@link #deadband(int, short) deadband}. */
-    public static void ndeadband(long struct, int index, short value) {
-        memPutShort(struct + SDL_HapticCondition.DEADBAND + check(index, 3) * 2, value);
-    }
+    public static void ndeadband(long struct, int index, short value) { memPutShort(struct + SDL_HapticCondition.DEADBAND + check(index, 3) * 2, value); }
     /** Unsafe version of {@link #center(ShortBuffer) center}. */
     public static void ncenter(long struct, ShortBuffer value) {
-        if (CHECKS) { checkGT(value, 3); }
+        if (CHECKS) {
+            checkGT(value, 3);
+        }
         memCopy(memAddress(value), struct + SDL_HapticCondition.CENTER, value.remaining() * 2);
     }
     /** Unsafe version of {@link #center(int, short) center}. */
-    public static void ncenter(long struct, int index, short value) {
-        memPutShort(struct + SDL_HapticCondition.CENTER + check(index, 3) * 2, value);
-    }
+    public static void ncenter(long struct, int index, short value) { memPutShort(struct + SDL_HapticCondition.CENTER + check(index, 3) * 2, value); }
 
     // -----------------------------------
 
@@ -520,58 +490,41 @@ public class SDL_HapticCondition extends Struct<SDL_HapticCondition> implements 
         }
 
         /** @return the value of the {@code type} field. */
-        @NativeType("SDL_HapticEffectType")
-        public short type() { return SDL_HapticCondition.ntype(address()); }
+        public @NativeType("SDL_HapticEffectType") short type() { return SDL_HapticCondition.ntype(address()); }
         /** @return a {@link SDL_HapticDirection} view of the {@code direction} field. */
         public SDL_HapticDirection direction() { return SDL_HapticCondition.ndirection(address()); }
         /** @return the value of the {@code length} field. */
-        @NativeType("Uint32")
-        public int length() { return SDL_HapticCondition.nlength(address()); }
+        public @NativeType("Uint32") int length() { return SDL_HapticCondition.nlength(address()); }
         /** @return the value of the {@code delay} field. */
-        @NativeType("Uint16")
-        public short delay() { return SDL_HapticCondition.ndelay(address()); }
+        public @NativeType("Uint16") short delay() { return SDL_HapticCondition.ndelay(address()); }
         /** @return the value of the {@code button} field. */
-        @NativeType("Uint16")
-        public short button() { return SDL_HapticCondition.nbutton(address()); }
+        public @NativeType("Uint16") short button() { return SDL_HapticCondition.nbutton(address()); }
         /** @return the value of the {@code interval} field. */
-        @NativeType("Uint16")
-        public short interval() { return SDL_HapticCondition.ninterval(address()); }
+        public @NativeType("Uint16") short interval() { return SDL_HapticCondition.ninterval(address()); }
         /** @return a {@link ShortBuffer} view of the {@code right_sat} field. */
-        @NativeType("Uint16[3]")
-        public ShortBuffer right_sat() { return SDL_HapticCondition.nright_sat(address()); }
+        public @NativeType("Uint16[3]") ShortBuffer right_sat() { return SDL_HapticCondition.nright_sat(address()); }
         /** @return the value at the specified index of the {@code right_sat} field. */
-        @NativeType("Uint16")
-        public short right_sat(int index) { return SDL_HapticCondition.nright_sat(address(), index); }
+        public @NativeType("Uint16") short right_sat(int index) { return SDL_HapticCondition.nright_sat(address(), index); }
         /** @return a {@link ShortBuffer} view of the {@code left_sat} field. */
-        @NativeType("Uint16[3]")
-        public ShortBuffer left_sat() { return SDL_HapticCondition.nleft_sat(address()); }
+        public @NativeType("Uint16[3]") ShortBuffer left_sat() { return SDL_HapticCondition.nleft_sat(address()); }
         /** @return the value at the specified index of the {@code left_sat} field. */
-        @NativeType("Uint16")
-        public short left_sat(int index) { return SDL_HapticCondition.nleft_sat(address(), index); }
+        public @NativeType("Uint16") short left_sat(int index) { return SDL_HapticCondition.nleft_sat(address(), index); }
         /** @return a {@link ShortBuffer} view of the {@code right_coeff} field. */
-        @NativeType("Sint16[3]")
-        public ShortBuffer right_coeff() { return SDL_HapticCondition.nright_coeff(address()); }
+        public @NativeType("Sint16[3]") ShortBuffer right_coeff() { return SDL_HapticCondition.nright_coeff(address()); }
         /** @return the value at the specified index of the {@code right_coeff} field. */
-        @NativeType("Sint16")
-        public short right_coeff(int index) { return SDL_HapticCondition.nright_coeff(address(), index); }
+        public @NativeType("Sint16") short right_coeff(int index) { return SDL_HapticCondition.nright_coeff(address(), index); }
         /** @return a {@link ShortBuffer} view of the {@code left_coeff} field. */
-        @NativeType("Sint16[3]")
-        public ShortBuffer left_coeff() { return SDL_HapticCondition.nleft_coeff(address()); }
+        public @NativeType("Sint16[3]") ShortBuffer left_coeff() { return SDL_HapticCondition.nleft_coeff(address()); }
         /** @return the value at the specified index of the {@code left_coeff} field. */
-        @NativeType("Sint16")
-        public short left_coeff(int index) { return SDL_HapticCondition.nleft_coeff(address(), index); }
+        public @NativeType("Sint16") short left_coeff(int index) { return SDL_HapticCondition.nleft_coeff(address(), index); }
         /** @return a {@link ShortBuffer} view of the {@code deadband} field. */
-        @NativeType("Uint16[3]")
-        public ShortBuffer deadband() { return SDL_HapticCondition.ndeadband(address()); }
+        public @NativeType("Uint16[3]") ShortBuffer deadband() { return SDL_HapticCondition.ndeadband(address()); }
         /** @return the value at the specified index of the {@code deadband} field. */
-        @NativeType("Uint16")
-        public short deadband(int index) { return SDL_HapticCondition.ndeadband(address(), index); }
+        public @NativeType("Uint16") short deadband(int index) { return SDL_HapticCondition.ndeadband(address(), index); }
         /** @return a {@link ShortBuffer} view of the {@code center} field. */
-        @NativeType("Sint16[3]")
-        public ShortBuffer center() { return SDL_HapticCondition.ncenter(address()); }
+        public @NativeType("Sint16[3]") ShortBuffer center() { return SDL_HapticCondition.ncenter(address()); }
         /** @return the value at the specified index of the {@code center} field. */
-        @NativeType("Sint16")
-        public short center(int index) { return SDL_HapticCondition.ncenter(address(), index); }
+        public @NativeType("Sint16") short center(int index) { return SDL_HapticCondition.ncenter(address(), index); }
 
         /** Sets the specified value to the {@code type} field. */
         public SDL_HapticCondition.Buffer type(@NativeType("SDL_HapticEffectType") short value) { SDL_HapticCondition.ntype(address(), value); return this; }

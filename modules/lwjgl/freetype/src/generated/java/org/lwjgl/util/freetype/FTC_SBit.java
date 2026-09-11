@@ -51,7 +51,7 @@ public class FTC_SBit extends Struct<FTC_SBit> {
         BUFFER;
 
     static {
-        Layout layout = __struct(
+        var layout = __struct(
             __member(1),
             __member(1),
             __member(1),
@@ -95,42 +95,33 @@ public class FTC_SBit extends Struct<FTC_SBit> {
      * <p>The created instance holds a strong reference to the container object.</p>
      */
     public FTC_SBit(ByteBuffer container) {
-        super(memAddress(container), __checkContainer(container, SIZEOF));
+        __checkContainer(container, SIZEOF);
+        super(memAddress(container), container);
     }
 
     @Override
     public int sizeof() { return SIZEOF; }
 
     /** @return the value of the {@code width} field. */
-    @NativeType("FT_Byte")
-    public byte width() { return nwidth(address()); }
+    public @NativeType("FT_Byte") byte width() { return nwidth(address()); }
     /** @return the value of the {@code height} field. */
-    @NativeType("FT_Byte")
-    public byte height() { return nheight(address()); }
+    public @NativeType("FT_Byte") byte height() { return nheight(address()); }
     /** @return the value of the {@code left} field. */
-    @NativeType("FT_Char")
-    public byte left() { return nleft(address()); }
+    public @NativeType("FT_Char") byte left() { return nleft(address()); }
     /** @return the value of the {@code top} field. */
-    @NativeType("FT_Char")
-    public byte top() { return ntop(address()); }
+    public @NativeType("FT_Char") byte top() { return ntop(address()); }
     /** @return the value of the {@code format} field. */
-    @NativeType("FT_Byte")
-    public byte format() { return nformat(address()); }
+    public @NativeType("FT_Byte") byte format() { return nformat(address()); }
     /** @return the value of the {@code max_grays} field. */
-    @NativeType("FT_Byte")
-    public byte max_grays() { return nmax_grays(address()); }
+    public @NativeType("FT_Byte") byte max_grays() { return nmax_grays(address()); }
     /** @return the value of the {@code pitch} field. */
-    @NativeType("FT_Short")
-    public short pitch() { return npitch(address()); }
+    public @NativeType("FT_Short") short pitch() { return npitch(address()); }
     /** @return the value of the {@code xadvance} field. */
-    @NativeType("FT_Char")
-    public byte xadvance() { return nxadvance(address()); }
+    public @NativeType("FT_Char") byte xadvance() { return nxadvance(address()); }
     /** @return the value of the {@code yadvance} field. */
-    @NativeType("FT_Char")
-    public byte yadvance() { return nyadvance(address()); }
+    public @NativeType("FT_Char") byte yadvance() { return nyadvance(address()); }
     /** @return a {@link ByteBuffer} view of the data pointed to by the {@code buffer} field. */
-    @NativeType("FT_Byte *")
-    public ByteBuffer buffer(int capacity) { return nbuffer(address(), capacity); }
+    public @NativeType("FT_Byte *") ByteBuffer buffer(int capacity) { return nbuffer(address(), capacity); }
 
     // -----------------------------------
 
@@ -161,23 +152,23 @@ public class FTC_SBit extends Struct<FTC_SBit> {
 
     // -----------------------------------
 
-    /** Unsafe version of {@link #width}. */
+    /** Unsafe version of {@link #width() width}. */
     public static byte nwidth(long struct) { return memGetByte(struct + FTC_SBit.WIDTH); }
-    /** Unsafe version of {@link #height}. */
+    /** Unsafe version of {@link #height() height}. */
     public static byte nheight(long struct) { return memGetByte(struct + FTC_SBit.HEIGHT); }
-    /** Unsafe version of {@link #left}. */
+    /** Unsafe version of {@link #left() left}. */
     public static byte nleft(long struct) { return memGetByte(struct + FTC_SBit.LEFT); }
-    /** Unsafe version of {@link #top}. */
+    /** Unsafe version of {@link #top() top}. */
     public static byte ntop(long struct) { return memGetByte(struct + FTC_SBit.TOP); }
-    /** Unsafe version of {@link #format}. */
+    /** Unsafe version of {@link #format() format}. */
     public static byte nformat(long struct) { return memGetByte(struct + FTC_SBit.FORMAT); }
-    /** Unsafe version of {@link #max_grays}. */
+    /** Unsafe version of {@link #max_grays() max_grays}. */
     public static byte nmax_grays(long struct) { return memGetByte(struct + FTC_SBit.MAX_GRAYS); }
-    /** Unsafe version of {@link #pitch}. */
+    /** Unsafe version of {@link #pitch() pitch}. */
     public static short npitch(long struct) { return memGetShort(struct + FTC_SBit.PITCH); }
-    /** Unsafe version of {@link #xadvance}. */
+    /** Unsafe version of {@link #xadvance() xadvance}. */
     public static byte nxadvance(long struct) { return memGetByte(struct + FTC_SBit.XADVANCE); }
-    /** Unsafe version of {@link #yadvance}. */
+    /** Unsafe version of {@link #yadvance() yadvance}. */
     public static byte nyadvance(long struct) { return memGetByte(struct + FTC_SBit.YADVANCE); }
     /** Unsafe version of {@link #buffer(int) buffer}. */
     public static ByteBuffer nbuffer(long struct, int capacity) { return memByteBuffer(memGetAddress(struct + FTC_SBit.BUFFER), capacity); }
@@ -226,35 +217,25 @@ public class FTC_SBit extends Struct<FTC_SBit> {
         }
 
         /** @return the value of the {@code width} field. */
-        @NativeType("FT_Byte")
-        public byte width() { return FTC_SBit.nwidth(address()); }
+        public @NativeType("FT_Byte") byte width() { return FTC_SBit.nwidth(address()); }
         /** @return the value of the {@code height} field. */
-        @NativeType("FT_Byte")
-        public byte height() { return FTC_SBit.nheight(address()); }
+        public @NativeType("FT_Byte") byte height() { return FTC_SBit.nheight(address()); }
         /** @return the value of the {@code left} field. */
-        @NativeType("FT_Char")
-        public byte left() { return FTC_SBit.nleft(address()); }
+        public @NativeType("FT_Char") byte left() { return FTC_SBit.nleft(address()); }
         /** @return the value of the {@code top} field. */
-        @NativeType("FT_Char")
-        public byte top() { return FTC_SBit.ntop(address()); }
+        public @NativeType("FT_Char") byte top() { return FTC_SBit.ntop(address()); }
         /** @return the value of the {@code format} field. */
-        @NativeType("FT_Byte")
-        public byte format() { return FTC_SBit.nformat(address()); }
+        public @NativeType("FT_Byte") byte format() { return FTC_SBit.nformat(address()); }
         /** @return the value of the {@code max_grays} field. */
-        @NativeType("FT_Byte")
-        public byte max_grays() { return FTC_SBit.nmax_grays(address()); }
+        public @NativeType("FT_Byte") byte max_grays() { return FTC_SBit.nmax_grays(address()); }
         /** @return the value of the {@code pitch} field. */
-        @NativeType("FT_Short")
-        public short pitch() { return FTC_SBit.npitch(address()); }
+        public @NativeType("FT_Short") short pitch() { return FTC_SBit.npitch(address()); }
         /** @return the value of the {@code xadvance} field. */
-        @NativeType("FT_Char")
-        public byte xadvance() { return FTC_SBit.nxadvance(address()); }
+        public @NativeType("FT_Char") byte xadvance() { return FTC_SBit.nxadvance(address()); }
         /** @return the value of the {@code yadvance} field. */
-        @NativeType("FT_Char")
-        public byte yadvance() { return FTC_SBit.nyadvance(address()); }
+        public @NativeType("FT_Char") byte yadvance() { return FTC_SBit.nyadvance(address()); }
         /** @return a {@link ByteBuffer} view of the data pointed to by the {@code buffer} field. */
-        @NativeType("FT_Byte *")
-        public ByteBuffer buffer(int capacity) { return FTC_SBit.nbuffer(address(), capacity); }
+        public @NativeType("FT_Byte *") ByteBuffer buffer(int capacity) { return FTC_SBit.nbuffer(address(), capacity); }
 
     }
 

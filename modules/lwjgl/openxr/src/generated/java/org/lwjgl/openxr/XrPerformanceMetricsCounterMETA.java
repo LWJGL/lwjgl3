@@ -13,7 +13,6 @@ import org.lwjgl.*;
 import org.lwjgl.system.*;
 
 import static org.lwjgl.system.MemoryUtil.*;
-import static org.lwjgl.system.MemoryStack.*;
 
 /**
  * <pre>{@code
@@ -44,7 +43,7 @@ public class XrPerformanceMetricsCounterMETA extends Struct<XrPerformanceMetrics
         FLOATVALUE;
 
     static {
-        Layout layout = __struct(
+        var layout = __struct(
             __member(4),
             __member(POINTER_SIZE),
             __member(8),
@@ -80,27 +79,23 @@ public class XrPerformanceMetricsCounterMETA extends Struct<XrPerformanceMetrics
      * <p>The created instance holds a strong reference to the container object.</p>
      */
     public XrPerformanceMetricsCounterMETA(ByteBuffer container) {
-        super(memAddress(container), __checkContainer(container, SIZEOF));
+        __checkContainer(container, SIZEOF);
+        super(memAddress(container), container);
     }
 
     @Override
     public int sizeof() { return SIZEOF; }
 
     /** @return the value of the {@code type} field. */
-    @NativeType("XrStructureType")
-    public int type() { return ntype(address()); }
+    public @NativeType("XrStructureType") int type() { return ntype(address()); }
     /** @return the value of the {@code next} field. */
-    @NativeType("void const *")
-    public long next() { return nnext(address()); }
+    public @NativeType("void const *") long next() { return nnext(address()); }
     /** @return the value of the {@code counterFlags} field. */
-    @NativeType("XrPerformanceMetricsCounterFlagsMETA")
-    public long counterFlags() { return ncounterFlags(address()); }
+    public @NativeType("XrPerformanceMetricsCounterFlagsMETA") long counterFlags() { return ncounterFlags(address()); }
     /** @return the value of the {@code counterUnit} field. */
-    @NativeType("XrPerformanceMetricsCounterUnitMETA")
-    public int counterUnit() { return ncounterUnit(address()); }
+    public @NativeType("XrPerformanceMetricsCounterUnitMETA") int counterUnit() { return ncounterUnit(address()); }
     /** @return the value of the {@code uintValue} field. */
-    @NativeType("uint32_t")
-    public int uintValue() { return nuintValue(address()); }
+    public @NativeType("uint32_t") int uintValue() { return nuintValue(address()); }
     /** @return the value of the {@code floatValue} field. */
     public float floatValue() { return nfloatValue(address()); }
 
@@ -134,7 +129,6 @@ public class XrPerformanceMetricsCounterMETA extends Struct<XrPerformanceMetrics
         counterUnit(counterUnit);
         uintValue(uintValue);
         floatValue(floatValue);
-
         return this;
     }
 
@@ -164,7 +158,7 @@ public class XrPerformanceMetricsCounterMETA extends Struct<XrPerformanceMetrics
 
     /** Returns a new {@code XrPerformanceMetricsCounterMETA} instance allocated with {@link BufferUtils}. */
     public static XrPerformanceMetricsCounterMETA create() {
-        ByteBuffer container = BufferUtils.createByteBuffer(SIZEOF);
+        var container = BufferUtils.createByteBuffer(SIZEOF);
         return new XrPerformanceMetricsCounterMETA(memAddress(container), container);
     }
 
@@ -202,7 +196,7 @@ public class XrPerformanceMetricsCounterMETA extends Struct<XrPerformanceMetrics
      * @param capacity the buffer capacity
      */
     public static XrPerformanceMetricsCounterMETA.Buffer create(int capacity) {
-        ByteBuffer container = __create(capacity, SIZEOF);
+        var container = __create(capacity, SIZEOF);
         return new Buffer(memAddress(container), container, -1, 0, capacity, capacity);
     }
 
@@ -261,17 +255,17 @@ public class XrPerformanceMetricsCounterMETA extends Struct<XrPerformanceMetrics
 
     // -----------------------------------
 
-    /** Unsafe version of {@link #type}. */
+    /** Unsafe version of {@link #type() type}. */
     public static int ntype(long struct) { return memGetInt(struct + XrPerformanceMetricsCounterMETA.TYPE); }
-    /** Unsafe version of {@link #next}. */
+    /** Unsafe version of {@link #next() next}. */
     public static long nnext(long struct) { return memGetAddress(struct + XrPerformanceMetricsCounterMETA.NEXT); }
-    /** Unsafe version of {@link #counterFlags}. */
+    /** Unsafe version of {@link #counterFlags() counterFlags}. */
     public static long ncounterFlags(long struct) { return memGetLong(struct + XrPerformanceMetricsCounterMETA.COUNTERFLAGS); }
-    /** Unsafe version of {@link #counterUnit}. */
+    /** Unsafe version of {@link #counterUnit() counterUnit}. */
     public static int ncounterUnit(long struct) { return memGetInt(struct + XrPerformanceMetricsCounterMETA.COUNTERUNIT); }
-    /** Unsafe version of {@link #uintValue}. */
+    /** Unsafe version of {@link #uintValue() uintValue}. */
     public static int nuintValue(long struct) { return memGetInt(struct + XrPerformanceMetricsCounterMETA.UINTVALUE); }
-    /** Unsafe version of {@link #floatValue}. */
+    /** Unsafe version of {@link #floatValue() floatValue}. */
     public static float nfloatValue(long struct) { return memGetFloat(struct + XrPerformanceMetricsCounterMETA.FLOATVALUE); }
 
     /** Unsafe version of {@link #type(int) type}. */
@@ -331,20 +325,15 @@ public class XrPerformanceMetricsCounterMETA extends Struct<XrPerformanceMetrics
         }
 
         /** @return the value of the {@code type} field. */
-        @NativeType("XrStructureType")
-        public int type() { return XrPerformanceMetricsCounterMETA.ntype(address()); }
+        public @NativeType("XrStructureType") int type() { return XrPerformanceMetricsCounterMETA.ntype(address()); }
         /** @return the value of the {@code next} field. */
-        @NativeType("void const *")
-        public long next() { return XrPerformanceMetricsCounterMETA.nnext(address()); }
+        public @NativeType("void const *") long next() { return XrPerformanceMetricsCounterMETA.nnext(address()); }
         /** @return the value of the {@code counterFlags} field. */
-        @NativeType("XrPerformanceMetricsCounterFlagsMETA")
-        public long counterFlags() { return XrPerformanceMetricsCounterMETA.ncounterFlags(address()); }
+        public @NativeType("XrPerformanceMetricsCounterFlagsMETA") long counterFlags() { return XrPerformanceMetricsCounterMETA.ncounterFlags(address()); }
         /** @return the value of the {@code counterUnit} field. */
-        @NativeType("XrPerformanceMetricsCounterUnitMETA")
-        public int counterUnit() { return XrPerformanceMetricsCounterMETA.ncounterUnit(address()); }
+        public @NativeType("XrPerformanceMetricsCounterUnitMETA") int counterUnit() { return XrPerformanceMetricsCounterMETA.ncounterUnit(address()); }
         /** @return the value of the {@code uintValue} field. */
-        @NativeType("uint32_t")
-        public int uintValue() { return XrPerformanceMetricsCounterMETA.nuintValue(address()); }
+        public @NativeType("uint32_t") int uintValue() { return XrPerformanceMetricsCounterMETA.nuintValue(address()); }
         /** @return the value of the {@code floatValue} field. */
         public float floatValue() { return XrPerformanceMetricsCounterMETA.nfloatValue(address()); }
 

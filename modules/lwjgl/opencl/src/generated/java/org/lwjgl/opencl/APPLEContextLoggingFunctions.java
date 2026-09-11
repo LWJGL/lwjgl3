@@ -5,18 +5,29 @@
  */
 package org.lwjgl.opencl;
 
-import org.lwjgl.system.*;
+import java.lang.foreign.*;
 
-import static org.lwjgl.system.Checks.*;
-import static org.lwjgl.system.JNI.*;
+import org.lwjgl.system.ffm.*;
+
+import static org.lwjgl.system.ffm.FFM.*;
 
 public class APPLEContextLoggingFunctions {
 
-    public static final long clLogMessagesToSystemLogAPPLE = CL.getICD().clLogMessagesToSystemLogAPPLE;
+    public static final Binding $ = ffmGenerate(Binding.class, CL.LIBRARY_CONFIG);
 
-    public static final long clLogMessagesToStdoutAPPLE = CL.getICD().clLogMessagesToStdoutAPPLE;
+    @FFMFunctionAddress
+    @FFMPrefix("cl")
+    public interface Binding {
+        void LogMessagesToSystemLogAPPLE(MemorySegment __functionAddress);
+        void LogMessagesToStdoutAPPLE(MemorySegment __functionAddress);
+        void LogMessagesToStderrAPPLE(MemorySegment __functionAddress);
+    }
 
-    public static final long clLogMessagesToStderrAPPLE = CL.getICD().clLogMessagesToStderrAPPLE;
+    public static final long clLogMessagesToSystemLogAPPLE = CL.getICD().clLogMessagesToSystemLogAPPLE.address();
+
+    public static final long clLogMessagesToStdoutAPPLE = CL.getICD().clLogMessagesToStdoutAPPLE.address();
+
+    public static final long clLogMessagesToStderrAPPLE = CL.getICD().clLogMessagesToStderrAPPLE.address();
 
     protected APPLEContextLoggingFunctions() {
         throw new UnsupportedOperationException();
@@ -26,33 +37,24 @@ public class APPLEContextLoggingFunctions {
 
     /** {@code void clLogMessagesToSystemLogAPPLE(void)} */
     private static void clLogMessagesToSystemLogAPPLE() {
-        long __functionAddress = CL.getICD().clLogMessagesToSystemLogAPPLE;
-        if (CHECKS) {
-            check(__functionAddress);
-        }
-        callV(__functionAddress);
+        var __functionAddress = CL.getICD().clLogMessagesToSystemLogAPPLE;
+        $.LogMessagesToSystemLogAPPLE(__functionAddress);
     }
 
     // --- [ clLogMessagesToStdoutAPPLE ] ---
 
     /** {@code void clLogMessagesToStdoutAPPLE(void)} */
     private static void clLogMessagesToStdoutAPPLE() {
-        long __functionAddress = CL.getICD().clLogMessagesToStdoutAPPLE;
-        if (CHECKS) {
-            check(__functionAddress);
-        }
-        callV(__functionAddress);
+        var __functionAddress = CL.getICD().clLogMessagesToStdoutAPPLE;
+        $.LogMessagesToStdoutAPPLE(__functionAddress);
     }
 
     // --- [ clLogMessagesToStderrAPPLE ] ---
 
     /** {@code void clLogMessagesToStderrAPPLE(void)} */
     private static void clLogMessagesToStderrAPPLE() {
-        long __functionAddress = CL.getICD().clLogMessagesToStderrAPPLE;
-        if (CHECKS) {
-            check(__functionAddress);
-        }
-        callV(__functionAddress);
+        var __functionAddress = CL.getICD().clLogMessagesToStderrAPPLE;
+        $.LogMessagesToStderrAPPLE(__functionAddress);
     }
 
 }

@@ -14,8 +14,6 @@ import org.lwjgl.system.*;
 
 import static org.lwjgl.system.Checks.*;
 import static org.lwjgl.system.MemoryUtil.*;
-import static org.lwjgl.system.MemoryStack.*;
-
 import static org.lwjgl.vulkan.video.STDVulkanVideoCodecVP9.*;
 
 /**
@@ -47,7 +45,7 @@ public class StdVideoVP9Segmentation extends Struct<StdVideoVP9Segmentation> imp
     static {
         StdVideoVP9SegmentationFlags.createSafe(NULL);
 
-        Layout layout = __struct(
+        var layout = __struct(
             __member(StdVideoVP9SegmentationFlags.SIZEOF, StdVideoVP9SegmentationFlags.ALIGNOF),
             __array(1, STD_VIDEO_VP9_MAX_SEGMENTATION_TREE_PROBS),
             __array(1, STD_VIDEO_VP9_MAX_SEGMENTATION_PRED_PROB),
@@ -81,7 +79,8 @@ public class StdVideoVP9Segmentation extends Struct<StdVideoVP9Segmentation> imp
      * <p>The created instance holds a strong reference to the container object.</p>
      */
     public StdVideoVP9Segmentation(ByteBuffer container) {
-        super(memAddress(container), __checkContainer(container, SIZEOF));
+        __checkContainer(container, SIZEOF);
+        super(memAddress(container), container);
     }
 
     @Override
@@ -90,29 +89,21 @@ public class StdVideoVP9Segmentation extends Struct<StdVideoVP9Segmentation> imp
     /** @return a {@link StdVideoVP9SegmentationFlags} view of the {@code flags} field. */
     public StdVideoVP9SegmentationFlags flags() { return nflags(address()); }
     /** @return a {@link ByteBuffer} view of the {@code segmentation_tree_probs} field. */
-    @NativeType("uint8_t[STD_VIDEO_VP9_MAX_SEGMENTATION_TREE_PROBS]")
-    public ByteBuffer segmentation_tree_probs() { return nsegmentation_tree_probs(address()); }
+    public @NativeType("uint8_t[STD_VIDEO_VP9_MAX_SEGMENTATION_TREE_PROBS]") ByteBuffer segmentation_tree_probs() { return nsegmentation_tree_probs(address()); }
     /** @return the value at the specified index of the {@code segmentation_tree_probs} field. */
-    @NativeType("uint8_t")
-    public byte segmentation_tree_probs(int index) { return nsegmentation_tree_probs(address(), index); }
+    public @NativeType("uint8_t") byte segmentation_tree_probs(int index) { return nsegmentation_tree_probs(address(), index); }
     /** @return a {@link ByteBuffer} view of the {@code segmentation_pred_prob} field. */
-    @NativeType("uint8_t[STD_VIDEO_VP9_MAX_SEGMENTATION_PRED_PROB]")
-    public ByteBuffer segmentation_pred_prob() { return nsegmentation_pred_prob(address()); }
+    public @NativeType("uint8_t[STD_VIDEO_VP9_MAX_SEGMENTATION_PRED_PROB]") ByteBuffer segmentation_pred_prob() { return nsegmentation_pred_prob(address()); }
     /** @return the value at the specified index of the {@code segmentation_pred_prob} field. */
-    @NativeType("uint8_t")
-    public byte segmentation_pred_prob(int index) { return nsegmentation_pred_prob(address(), index); }
+    public @NativeType("uint8_t") byte segmentation_pred_prob(int index) { return nsegmentation_pred_prob(address(), index); }
     /** @return a {@link ByteBuffer} view of the {@code FeatureEnabled} field. */
-    @NativeType("uint8_t[STD_VIDEO_VP9_MAX_SEGMENTS]")
-    public ByteBuffer FeatureEnabled() { return nFeatureEnabled(address()); }
+    public @NativeType("uint8_t[STD_VIDEO_VP9_MAX_SEGMENTS]") ByteBuffer FeatureEnabled() { return nFeatureEnabled(address()); }
     /** @return the value at the specified index of the {@code FeatureEnabled} field. */
-    @NativeType("uint8_t")
-    public byte FeatureEnabled(int index) { return nFeatureEnabled(address(), index); }
+    public @NativeType("uint8_t") byte FeatureEnabled(int index) { return nFeatureEnabled(address(), index); }
     /** @return a {@link ShortBuffer} view of the {@code FeatureData} field. */
-    @NativeType("int16_t[STD_VIDEO_VP9_SEG_LVL_MAX]")
-    public ShortBuffer FeatureData() { return nFeatureData(address()); }
+    public @NativeType("int16_t[STD_VIDEO_VP9_SEG_LVL_MAX]") ShortBuffer FeatureData() { return nFeatureData(address()); }
     /** @return the value at the specified index of the {@code FeatureData} field. */
-    @NativeType("int16_t")
-    public short FeatureData(int index) { return nFeatureData(address(), index); }
+    public @NativeType("int16_t") short FeatureData(int index) { return nFeatureData(address(), index); }
 
     /** Copies the specified {@link StdVideoVP9SegmentationFlags} to the {@code flags} field. */
     public StdVideoVP9Segmentation flags(StdVideoVP9SegmentationFlags value) { nflags(address(), value); return this; }
@@ -148,7 +139,6 @@ public class StdVideoVP9Segmentation extends Struct<StdVideoVP9Segmentation> imp
         segmentation_pred_prob(segmentation_pred_prob);
         FeatureEnabled(FeatureEnabled);
         FeatureData(FeatureData);
-
         return this;
     }
 
@@ -178,7 +168,7 @@ public class StdVideoVP9Segmentation extends Struct<StdVideoVP9Segmentation> imp
 
     /** Returns a new {@code StdVideoVP9Segmentation} instance allocated with {@link BufferUtils}. */
     public static StdVideoVP9Segmentation create() {
-        ByteBuffer container = BufferUtils.createByteBuffer(SIZEOF);
+        var container = BufferUtils.createByteBuffer(SIZEOF);
         return new StdVideoVP9Segmentation(memAddress(container), container);
     }
 
@@ -216,7 +206,7 @@ public class StdVideoVP9Segmentation extends Struct<StdVideoVP9Segmentation> imp
      * @param capacity the buffer capacity
      */
     public static StdVideoVP9Segmentation.Buffer create(int capacity) {
-        ByteBuffer container = __create(capacity, SIZEOF);
+        var container = __create(capacity, SIZEOF);
         return new Buffer(memAddress(container), container, -1, 0, capacity, capacity);
     }
 
@@ -275,71 +265,63 @@ public class StdVideoVP9Segmentation extends Struct<StdVideoVP9Segmentation> imp
 
     // -----------------------------------
 
-    /** Unsafe version of {@link #flags}. */
+    /** Unsafe version of {@link #flags() flags}. */
     public static StdVideoVP9SegmentationFlags nflags(long struct) { return StdVideoVP9SegmentationFlags.create(struct + StdVideoVP9Segmentation.FLAGS); }
-    /** Unsafe version of {@link #segmentation_tree_probs}. */
+    /** Unsafe version of {@link #segmentation_tree_probs() segmentation_tree_probs}. */
     public static ByteBuffer nsegmentation_tree_probs(long struct) { return memByteBuffer(struct + StdVideoVP9Segmentation.SEGMENTATION_TREE_PROBS, STD_VIDEO_VP9_MAX_SEGMENTATION_TREE_PROBS); }
     /** Unsafe version of {@link #segmentation_tree_probs(int) segmentation_tree_probs}. */
-    public static byte nsegmentation_tree_probs(long struct, int index) {
-        return memGetByte(struct + StdVideoVP9Segmentation.SEGMENTATION_TREE_PROBS + check(index, STD_VIDEO_VP9_MAX_SEGMENTATION_TREE_PROBS) * 1);
-    }
-    /** Unsafe version of {@link #segmentation_pred_prob}. */
+    public static byte nsegmentation_tree_probs(long struct, int index) { return memGetByte(struct + StdVideoVP9Segmentation.SEGMENTATION_TREE_PROBS + check(index, STD_VIDEO_VP9_MAX_SEGMENTATION_TREE_PROBS) * 1); }
+    /** Unsafe version of {@link #segmentation_pred_prob() segmentation_pred_prob}. */
     public static ByteBuffer nsegmentation_pred_prob(long struct) { return memByteBuffer(struct + StdVideoVP9Segmentation.SEGMENTATION_PRED_PROB, STD_VIDEO_VP9_MAX_SEGMENTATION_PRED_PROB); }
     /** Unsafe version of {@link #segmentation_pred_prob(int) segmentation_pred_prob}. */
-    public static byte nsegmentation_pred_prob(long struct, int index) {
-        return memGetByte(struct + StdVideoVP9Segmentation.SEGMENTATION_PRED_PROB + check(index, STD_VIDEO_VP9_MAX_SEGMENTATION_PRED_PROB) * 1);
-    }
-    /** Unsafe version of {@link #FeatureEnabled}. */
+    public static byte nsegmentation_pred_prob(long struct, int index) { return memGetByte(struct + StdVideoVP9Segmentation.SEGMENTATION_PRED_PROB + check(index, STD_VIDEO_VP9_MAX_SEGMENTATION_PRED_PROB) * 1); }
+    /** Unsafe version of {@link #FeatureEnabled() FeatureEnabled}. */
     public static ByteBuffer nFeatureEnabled(long struct) { return memByteBuffer(struct + StdVideoVP9Segmentation.FEATUREENABLED, STD_VIDEO_VP9_MAX_SEGMENTS); }
     /** Unsafe version of {@link #FeatureEnabled(int) FeatureEnabled}. */
-    public static byte nFeatureEnabled(long struct, int index) {
-        return memGetByte(struct + StdVideoVP9Segmentation.FEATUREENABLED + check(index, STD_VIDEO_VP9_MAX_SEGMENTS) * 1);
-    }
-    /** Unsafe version of {@link #FeatureData}. */
+    public static byte nFeatureEnabled(long struct, int index) { return memGetByte(struct + StdVideoVP9Segmentation.FEATUREENABLED + check(index, STD_VIDEO_VP9_MAX_SEGMENTS) * 1); }
+    /** Unsafe version of {@link #FeatureData() FeatureData}. */
     public static ShortBuffer nFeatureData(long struct) { return memShortBuffer(struct + StdVideoVP9Segmentation.FEATUREDATA, STD_VIDEO_VP9_SEG_LVL_MAX); }
     /** Unsafe version of {@link #FeatureData(int) FeatureData}. */
-    public static short nFeatureData(long struct, int index) {
-        return memGetShort(struct + StdVideoVP9Segmentation.FEATUREDATA + check(index, STD_VIDEO_VP9_SEG_LVL_MAX) * 2);
-    }
+    public static short nFeatureData(long struct, int index) { return memGetShort(struct + StdVideoVP9Segmentation.FEATUREDATA + check(index, STD_VIDEO_VP9_SEG_LVL_MAX) * 2); }
 
     /** Unsafe version of {@link #flags(StdVideoVP9SegmentationFlags) flags}. */
     public static void nflags(long struct, StdVideoVP9SegmentationFlags value) { memCopy(value.address(), struct + StdVideoVP9Segmentation.FLAGS, StdVideoVP9SegmentationFlags.SIZEOF); }
     /** Unsafe version of {@link #segmentation_tree_probs(ByteBuffer) segmentation_tree_probs}. */
     public static void nsegmentation_tree_probs(long struct, ByteBuffer value) {
-        if (CHECKS) { checkGT(value, STD_VIDEO_VP9_MAX_SEGMENTATION_TREE_PROBS); }
+        if (CHECKS) {
+            checkGT(value, STD_VIDEO_VP9_MAX_SEGMENTATION_TREE_PROBS);
+        }
         memCopy(memAddress(value), struct + StdVideoVP9Segmentation.SEGMENTATION_TREE_PROBS, value.remaining() * 1);
     }
     /** Unsafe version of {@link #segmentation_tree_probs(int, byte) segmentation_tree_probs}. */
-    public static void nsegmentation_tree_probs(long struct, int index, byte value) {
-        memPutByte(struct + StdVideoVP9Segmentation.SEGMENTATION_TREE_PROBS + check(index, STD_VIDEO_VP9_MAX_SEGMENTATION_TREE_PROBS) * 1, value);
-    }
+    public static void nsegmentation_tree_probs(long struct, int index, byte value) { memPutByte(struct + StdVideoVP9Segmentation.SEGMENTATION_TREE_PROBS + check(index, STD_VIDEO_VP9_MAX_SEGMENTATION_TREE_PROBS) * 1, value); }
     /** Unsafe version of {@link #segmentation_pred_prob(ByteBuffer) segmentation_pred_prob}. */
     public static void nsegmentation_pred_prob(long struct, ByteBuffer value) {
-        if (CHECKS) { checkGT(value, STD_VIDEO_VP9_MAX_SEGMENTATION_PRED_PROB); }
+        if (CHECKS) {
+            checkGT(value, STD_VIDEO_VP9_MAX_SEGMENTATION_PRED_PROB);
+        }
         memCopy(memAddress(value), struct + StdVideoVP9Segmentation.SEGMENTATION_PRED_PROB, value.remaining() * 1);
     }
     /** Unsafe version of {@link #segmentation_pred_prob(int, byte) segmentation_pred_prob}. */
-    public static void nsegmentation_pred_prob(long struct, int index, byte value) {
-        memPutByte(struct + StdVideoVP9Segmentation.SEGMENTATION_PRED_PROB + check(index, STD_VIDEO_VP9_MAX_SEGMENTATION_PRED_PROB) * 1, value);
-    }
+    public static void nsegmentation_pred_prob(long struct, int index, byte value) { memPutByte(struct + StdVideoVP9Segmentation.SEGMENTATION_PRED_PROB + check(index, STD_VIDEO_VP9_MAX_SEGMENTATION_PRED_PROB) * 1, value); }
     /** Unsafe version of {@link #FeatureEnabled(ByteBuffer) FeatureEnabled}. */
     public static void nFeatureEnabled(long struct, ByteBuffer value) {
-        if (CHECKS) { checkGT(value, STD_VIDEO_VP9_MAX_SEGMENTS); }
+        if (CHECKS) {
+            checkGT(value, STD_VIDEO_VP9_MAX_SEGMENTS);
+        }
         memCopy(memAddress(value), struct + StdVideoVP9Segmentation.FEATUREENABLED, value.remaining() * 1);
     }
     /** Unsafe version of {@link #FeatureEnabled(int, byte) FeatureEnabled}. */
-    public static void nFeatureEnabled(long struct, int index, byte value) {
-        memPutByte(struct + StdVideoVP9Segmentation.FEATUREENABLED + check(index, STD_VIDEO_VP9_MAX_SEGMENTS) * 1, value);
-    }
+    public static void nFeatureEnabled(long struct, int index, byte value) { memPutByte(struct + StdVideoVP9Segmentation.FEATUREENABLED + check(index, STD_VIDEO_VP9_MAX_SEGMENTS) * 1, value); }
     /** Unsafe version of {@link #FeatureData(ShortBuffer) FeatureData}. */
     public static void nFeatureData(long struct, ShortBuffer value) {
-        if (CHECKS) { checkGT(value, STD_VIDEO_VP9_SEG_LVL_MAX); }
+        if (CHECKS) {
+            checkGT(value, STD_VIDEO_VP9_SEG_LVL_MAX);
+        }
         memCopy(memAddress(value), struct + StdVideoVP9Segmentation.FEATUREDATA, value.remaining() * 2);
     }
     /** Unsafe version of {@link #FeatureData(int, short) FeatureData}. */
-    public static void nFeatureData(long struct, int index, short value) {
-        memPutShort(struct + StdVideoVP9Segmentation.FEATUREDATA + check(index, STD_VIDEO_VP9_SEG_LVL_MAX) * 2, value);
-    }
+    public static void nFeatureData(long struct, int index, short value) { memPutShort(struct + StdVideoVP9Segmentation.FEATUREDATA + check(index, STD_VIDEO_VP9_SEG_LVL_MAX) * 2, value); }
 
     // -----------------------------------
 
@@ -387,29 +369,21 @@ public class StdVideoVP9Segmentation extends Struct<StdVideoVP9Segmentation> imp
         /** @return a {@link StdVideoVP9SegmentationFlags} view of the {@code flags} field. */
         public StdVideoVP9SegmentationFlags flags() { return StdVideoVP9Segmentation.nflags(address()); }
         /** @return a {@link ByteBuffer} view of the {@code segmentation_tree_probs} field. */
-        @NativeType("uint8_t[STD_VIDEO_VP9_MAX_SEGMENTATION_TREE_PROBS]")
-        public ByteBuffer segmentation_tree_probs() { return StdVideoVP9Segmentation.nsegmentation_tree_probs(address()); }
+        public @NativeType("uint8_t[STD_VIDEO_VP9_MAX_SEGMENTATION_TREE_PROBS]") ByteBuffer segmentation_tree_probs() { return StdVideoVP9Segmentation.nsegmentation_tree_probs(address()); }
         /** @return the value at the specified index of the {@code segmentation_tree_probs} field. */
-        @NativeType("uint8_t")
-        public byte segmentation_tree_probs(int index) { return StdVideoVP9Segmentation.nsegmentation_tree_probs(address(), index); }
+        public @NativeType("uint8_t") byte segmentation_tree_probs(int index) { return StdVideoVP9Segmentation.nsegmentation_tree_probs(address(), index); }
         /** @return a {@link ByteBuffer} view of the {@code segmentation_pred_prob} field. */
-        @NativeType("uint8_t[STD_VIDEO_VP9_MAX_SEGMENTATION_PRED_PROB]")
-        public ByteBuffer segmentation_pred_prob() { return StdVideoVP9Segmentation.nsegmentation_pred_prob(address()); }
+        public @NativeType("uint8_t[STD_VIDEO_VP9_MAX_SEGMENTATION_PRED_PROB]") ByteBuffer segmentation_pred_prob() { return StdVideoVP9Segmentation.nsegmentation_pred_prob(address()); }
         /** @return the value at the specified index of the {@code segmentation_pred_prob} field. */
-        @NativeType("uint8_t")
-        public byte segmentation_pred_prob(int index) { return StdVideoVP9Segmentation.nsegmentation_pred_prob(address(), index); }
+        public @NativeType("uint8_t") byte segmentation_pred_prob(int index) { return StdVideoVP9Segmentation.nsegmentation_pred_prob(address(), index); }
         /** @return a {@link ByteBuffer} view of the {@code FeatureEnabled} field. */
-        @NativeType("uint8_t[STD_VIDEO_VP9_MAX_SEGMENTS]")
-        public ByteBuffer FeatureEnabled() { return StdVideoVP9Segmentation.nFeatureEnabled(address()); }
+        public @NativeType("uint8_t[STD_VIDEO_VP9_MAX_SEGMENTS]") ByteBuffer FeatureEnabled() { return StdVideoVP9Segmentation.nFeatureEnabled(address()); }
         /** @return the value at the specified index of the {@code FeatureEnabled} field. */
-        @NativeType("uint8_t")
-        public byte FeatureEnabled(int index) { return StdVideoVP9Segmentation.nFeatureEnabled(address(), index); }
+        public @NativeType("uint8_t") byte FeatureEnabled(int index) { return StdVideoVP9Segmentation.nFeatureEnabled(address(), index); }
         /** @return a {@link ShortBuffer} view of the {@code FeatureData} field. */
-        @NativeType("int16_t[STD_VIDEO_VP9_SEG_LVL_MAX]")
-        public ShortBuffer FeatureData() { return StdVideoVP9Segmentation.nFeatureData(address()); }
+        public @NativeType("int16_t[STD_VIDEO_VP9_SEG_LVL_MAX]") ShortBuffer FeatureData() { return StdVideoVP9Segmentation.nFeatureData(address()); }
         /** @return the value at the specified index of the {@code FeatureData} field. */
-        @NativeType("int16_t")
-        public short FeatureData(int index) { return StdVideoVP9Segmentation.nFeatureData(address(), index); }
+        public @NativeType("int16_t") short FeatureData(int index) { return StdVideoVP9Segmentation.nFeatureData(address(), index); }
 
         /** Copies the specified {@link StdVideoVP9SegmentationFlags} to the {@code flags} field. */
         public StdVideoVP9Segmentation.Buffer flags(StdVideoVP9SegmentationFlags value) { StdVideoVP9Segmentation.nflags(address(), value); return this; }

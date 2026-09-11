@@ -6,18 +6,18 @@
 #include "common_tools.h"
 #include "opengles.h"
 
-typedef void (APIENTRY *glExtGetTexturesQCOMPROC) (uintptr_t, jint, uintptr_t);
-typedef void (APIENTRY *glExtGetBuffersQCOMPROC) (uintptr_t, jint, uintptr_t);
-typedef void (APIENTRY *glExtGetRenderbuffersQCOMPROC) (uintptr_t, jint, uintptr_t);
-typedef void (APIENTRY *glExtGetFramebuffersQCOMPROC) (uintptr_t, jint, uintptr_t);
-typedef void (APIENTRY *glExtGetTexLevelParameterivQCOMPROC) (jint, jint, jint, jint, uintptr_t);
-typedef void (APIENTRY *glExtTexObjectStateOverrideiQCOMPROC) (jint, jint, jint);
-typedef void (APIENTRY *glExtGetTexSubImageQCOMPROC) (jint, jint, jint, jint, jint, jint, jint, jint, jint, jint, uintptr_t);
-typedef void (APIENTRY *glExtGetBufferPointervQCOMPROC) (jint, uintptr_t);
+typedef void (*glExtGetTexturesQCOMPROC) (uintptr_t, jint, uintptr_t);
+typedef void (*glExtGetBuffersQCOMPROC) (uintptr_t, jint, uintptr_t);
+typedef void (*glExtGetRenderbuffersQCOMPROC) (uintptr_t, jint, uintptr_t);
+typedef void (*glExtGetFramebuffersQCOMPROC) (uintptr_t, jint, uintptr_t);
+typedef void (*glExtGetTexLevelParameterivQCOMPROC) (jint, jint, jint, jint, uintptr_t);
+typedef void (*glExtTexObjectStateOverrideiQCOMPROC) (jint, jint, jint);
+typedef void (*glExtGetTexSubImageQCOMPROC) (jint, jint, jint, jint, jint, jint, jint, jint, jint, jint, uintptr_t);
+typedef void (*glExtGetBufferPointervQCOMPROC) (jint, uintptr_t);
 
 EXTERN_C_ENTER
 
-JNIEXPORT void JNICALL Java_org_lwjgl_opengles_QCOMExtendedGet_nglExtGetTexturesQCOM__JIJ(JNIEnv *__env, jclass clazz, jlong texturesAddress, jint maxTextures, jlong numTexturesAddress) {
+JNIEXPORT void JNICALL Java_org_lwjgl_opengles_QCOMExtendedGet_nglExtGetTexturesQCOM(JNIEnv *__env, jclass clazz, jlong texturesAddress, jint maxTextures, jlong numTexturesAddress) {
     glExtGetTexturesQCOMPROC glExtGetTexturesQCOM = (glExtGetTexturesQCOMPROC)tlsGetFunction(856);
     uintptr_t textures = (uintptr_t)texturesAddress;
     uintptr_t numTextures = (uintptr_t)numTexturesAddress;
@@ -25,7 +25,7 @@ JNIEXPORT void JNICALL Java_org_lwjgl_opengles_QCOMExtendedGet_nglExtGetTextures
     glExtGetTexturesQCOM(textures, maxTextures, numTextures);
 }
 
-JNIEXPORT void JNICALL Java_org_lwjgl_opengles_QCOMExtendedGet_nglExtGetBuffersQCOM__JIJ(JNIEnv *__env, jclass clazz, jlong buffersAddress, jint maxBuffers, jlong numBuffersAddress) {
+JNIEXPORT void JNICALL Java_org_lwjgl_opengles_QCOMExtendedGet_nglExtGetBuffersQCOM(JNIEnv *__env, jclass clazz, jlong buffersAddress, jint maxBuffers, jlong numBuffersAddress) {
     glExtGetBuffersQCOMPROC glExtGetBuffersQCOM = (glExtGetBuffersQCOMPROC)tlsGetFunction(857);
     uintptr_t buffers = (uintptr_t)buffersAddress;
     uintptr_t numBuffers = (uintptr_t)numBuffersAddress;
@@ -33,7 +33,7 @@ JNIEXPORT void JNICALL Java_org_lwjgl_opengles_QCOMExtendedGet_nglExtGetBuffersQ
     glExtGetBuffersQCOM(buffers, maxBuffers, numBuffers);
 }
 
-JNIEXPORT void JNICALL Java_org_lwjgl_opengles_QCOMExtendedGet_nglExtGetRenderbuffersQCOM__JIJ(JNIEnv *__env, jclass clazz, jlong renderbuffersAddress, jint maxRenderbuffers, jlong numRenderbuffersAddress) {
+JNIEXPORT void JNICALL Java_org_lwjgl_opengles_QCOMExtendedGet_nglExtGetRenderbuffersQCOM(JNIEnv *__env, jclass clazz, jlong renderbuffersAddress, jint maxRenderbuffers, jlong numRenderbuffersAddress) {
     glExtGetRenderbuffersQCOMPROC glExtGetRenderbuffersQCOM = (glExtGetRenderbuffersQCOMPROC)tlsGetFunction(858);
     uintptr_t renderbuffers = (uintptr_t)renderbuffersAddress;
     uintptr_t numRenderbuffers = (uintptr_t)numRenderbuffersAddress;
@@ -41,7 +41,7 @@ JNIEXPORT void JNICALL Java_org_lwjgl_opengles_QCOMExtendedGet_nglExtGetRenderbu
     glExtGetRenderbuffersQCOM(renderbuffers, maxRenderbuffers, numRenderbuffers);
 }
 
-JNIEXPORT void JNICALL Java_org_lwjgl_opengles_QCOMExtendedGet_nglExtGetFramebuffersQCOM__JIJ(JNIEnv *__env, jclass clazz, jlong framebuffersAddress, jint maxFramebuffers, jlong numFramebuffersAddress) {
+JNIEXPORT void JNICALL Java_org_lwjgl_opengles_QCOMExtendedGet_nglExtGetFramebuffersQCOM(JNIEnv *__env, jclass clazz, jlong framebuffersAddress, jint maxFramebuffers, jlong numFramebuffersAddress) {
     glExtGetFramebuffersQCOMPROC glExtGetFramebuffersQCOM = (glExtGetFramebuffersQCOMPROC)tlsGetFunction(859);
     uintptr_t framebuffers = (uintptr_t)framebuffersAddress;
     uintptr_t numFramebuffers = (uintptr_t)numFramebuffersAddress;
@@ -49,7 +49,7 @@ JNIEXPORT void JNICALL Java_org_lwjgl_opengles_QCOMExtendedGet_nglExtGetFramebuf
     glExtGetFramebuffersQCOM(framebuffers, maxFramebuffers, numFramebuffers);
 }
 
-JNIEXPORT void JNICALL Java_org_lwjgl_opengles_QCOMExtendedGet_nglExtGetTexLevelParameterivQCOM__IIIIJ(JNIEnv *__env, jclass clazz, jint texture, jint face, jint level, jint pname, jlong paramsAddress) {
+JNIEXPORT void JNICALL Java_org_lwjgl_opengles_QCOMExtendedGet_nglExtGetTexLevelParameterivQCOM(JNIEnv *__env, jclass clazz, jint texture, jint face, jint level, jint pname, jlong paramsAddress) {
     glExtGetTexLevelParameterivQCOMPROC glExtGetTexLevelParameterivQCOM = (glExtGetTexLevelParameterivQCOMPROC)tlsGetFunction(860);
     uintptr_t params = (uintptr_t)paramsAddress;
     UNUSED_PARAM(clazz)

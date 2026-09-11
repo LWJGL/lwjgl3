@@ -7,15 +7,27 @@ package org.lwjgl.egl;
 
 import org.jspecify.annotations.*;
 
-import org.lwjgl.*;
+import java.lang.foreign.*;
 
+import org.lwjgl.*;
 import org.lwjgl.system.*;
+import org.lwjgl.system.ffm.*;
 
 import static org.lwjgl.system.Checks.*;
-import static org.lwjgl.system.JNI.*;
 import static org.lwjgl.system.MemoryUtil.*;
+import static org.lwjgl.system.ffm.FFM.*;
 
 public class KHRDebug {
+
+    public static final Binding $ = ffmGenerate(Binding.class, EGL.LIBRARY_CONFIG);
+
+    @FFMFunctionAddress
+    @FFMPrefix("egl")
+    public interface Binding {
+        int DebugMessageControlKHR(MemorySegment __functionAddress, @FFMNullable @FFMPointer long callback, @FFMNullable @FFMPointer long attrib_list);
+        @FFMBooleanInt boolean QueryDebugKHR(MemorySegment __functionAddress, int attribute, @FFMPointer long value);
+        int LabelObjectKHR(MemorySegment __functionAddress, @FFMPointer long display, @FFMUnsigned int objectType, @FFMNullable @FFMPointer long object, @FFMNullable @FFMPointer long label);
+    }
 
     public static final int
         EGL_OBJECT_THREAD_KHR  = 0x33B0,
@@ -42,36 +54,28 @@ public class KHRDebug {
 
     /** {@code EGLint eglDebugMessageControlKHR(EGLDEBUGPROCKHR callback, EGLAttrib const * attrib_list)} */
     public static int neglDebugMessageControlKHR(long callback, long attrib_list) {
-        long __functionAddress = EGL.getCapabilities().eglDebugMessageControlKHR;
-        if (CHECKS) {
-            check(__functionAddress);
-        }
-        return callPPI(callback, attrib_list, __functionAddress);
+        var __functionAddress = EGL.getCapabilities().eglDebugMessageControlKHR;
+        return $.DebugMessageControlKHR(__functionAddress, callback, attrib_list);
     }
 
     /** {@code EGLint eglDebugMessageControlKHR(EGLDEBUGPROCKHR callback, EGLAttrib const * attrib_list)} */
-    @NativeType("EGLint")
-    public static int eglDebugMessageControlKHR(@NativeType("EGLDEBUGPROCKHR") EGLDebugMessageKHRCallbackI callback, @NativeType("EGLAttrib const *") @Nullable PointerBuffer attrib_list) {
+    public static @NativeType("EGLint") int eglDebugMessageControlKHR(@Nullable @NativeType("EGLDEBUGPROCKHR") EGLDebugMessageKHRCallback callback, @Nullable @NativeType("EGLAttrib const *") PointerBuffer attrib_list) {
         if (CHECKS) {
             checkNTSafe(attrib_list, EGL10.EGL_NONE);
         }
-        return neglDebugMessageControlKHR(callback.address(), memAddressSafe(attrib_list));
+        return neglDebugMessageControlKHR(memAddressSafe(callback), memAddressSafe(attrib_list));
     }
 
     // --- [ eglQueryDebugKHR ] ---
 
     /** {@code EGLBoolean eglQueryDebugKHR(EGLint attribute, EGLAttrib * value)} */
     public static int neglQueryDebugKHR(int attribute, long value) {
-        long __functionAddress = EGL.getCapabilities().eglQueryDebugKHR;
-        if (CHECKS) {
-            check(__functionAddress);
-        }
-        return callPI(attribute, value, __functionAddress);
+        var __functionAddress = EGL.getCapabilities().eglQueryDebugKHR;
+        return $.QueryDebugKHR(__functionAddress, attribute, value) ? 1 : 0;
     }
 
     /** {@code EGLBoolean eglQueryDebugKHR(EGLint attribute, EGLAttrib * value)} */
-    @NativeType("EGLBoolean")
-    public static boolean eglQueryDebugKHR(@NativeType("EGLint") int attribute, @NativeType("EGLAttrib *") PointerBuffer value) {
+    public static @NativeType("EGLBoolean") boolean eglQueryDebugKHR(@NativeType("EGLint") int attribute, @NativeType("EGLAttrib *") PointerBuffer value) {
         if (CHECKS) {
             check(value, 1);
         }
@@ -81,16 +85,9 @@ public class KHRDebug {
     // --- [ eglLabelObjectKHR ] ---
 
     /** {@code EGLint eglLabelObjectKHR(EGLDisplay display, EGLenum objectType, EGLObjectKHR object, EGLLabelKHR label)} */
-    @NativeType("EGLint")
-    public static int eglLabelObjectKHR(@NativeType("EGLDisplay") long display, @NativeType("EGLenum") int objectType, @NativeType("EGLObjectKHR") long object, @NativeType("EGLLabelKHR") long label) {
-        long __functionAddress = EGL.getCapabilities().eglLabelObjectKHR;
-        if (CHECKS) {
-            check(__functionAddress);
-            check(display);
-            check(object);
-            check(label);
-        }
-        return callPPPI(display, objectType, object, label, __functionAddress);
+    public static @NativeType("EGLint") int eglLabelObjectKHR(@NativeType("EGLDisplay") long display, @NativeType("EGLenum") int objectType, @NativeType("EGLObjectKHR") long object, @NativeType("EGLLabelKHR") long label) {
+        var __functionAddress = EGL.getCapabilities().eglLabelObjectKHR;
+        return $.LabelObjectKHR(__functionAddress, display, objectType, object, label);
     }
 
 }

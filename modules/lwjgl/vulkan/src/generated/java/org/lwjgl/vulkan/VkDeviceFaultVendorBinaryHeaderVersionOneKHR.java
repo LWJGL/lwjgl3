@@ -14,8 +14,6 @@ import org.lwjgl.system.*;
 
 import static org.lwjgl.system.Checks.*;
 import static org.lwjgl.system.MemoryUtil.*;
-import static org.lwjgl.system.MemoryStack.*;
-
 import static org.lwjgl.vulkan.VK10.*;
 
 /**
@@ -57,7 +55,7 @@ public class VkDeviceFaultVendorBinaryHeaderVersionOneKHR extends Struct<VkDevic
         APIVERSION;
 
     static {
-        Layout layout = __struct(
+        var layout = __struct(
             __member(4),
             __member(4),
             __member(4),
@@ -103,48 +101,37 @@ public class VkDeviceFaultVendorBinaryHeaderVersionOneKHR extends Struct<VkDevic
      * <p>The created instance holds a strong reference to the container object.</p>
      */
     public VkDeviceFaultVendorBinaryHeaderVersionOneKHR(ByteBuffer container) {
-        super(memAddress(container), __checkContainer(container, SIZEOF));
+        __checkContainer(container, SIZEOF);
+        super(memAddress(container), container);
     }
 
     @Override
     public int sizeof() { return SIZEOF; }
 
     /** @return the value of the {@code headerSize} field. */
-    @NativeType("uint32_t")
-    public int headerSize() { return nheaderSize(address()); }
+    public @NativeType("uint32_t") int headerSize() { return nheaderSize(address()); }
     /** @return the value of the {@code headerVersion} field. */
-    @NativeType("VkDeviceFaultVendorBinaryHeaderVersionKHR")
-    public int headerVersion() { return nheaderVersion(address()); }
+    public @NativeType("VkDeviceFaultVendorBinaryHeaderVersionKHR") int headerVersion() { return nheaderVersion(address()); }
     /** @return the value of the {@code vendorID} field. */
-    @NativeType("uint32_t")
-    public int vendorID() { return nvendorID(address()); }
+    public @NativeType("uint32_t") int vendorID() { return nvendorID(address()); }
     /** @return the value of the {@code deviceID} field. */
-    @NativeType("uint32_t")
-    public int deviceID() { return ndeviceID(address()); }
+    public @NativeType("uint32_t") int deviceID() { return ndeviceID(address()); }
     /** @return the value of the {@code driverVersion} field. */
-    @NativeType("uint32_t")
-    public int driverVersion() { return ndriverVersion(address()); }
+    public @NativeType("uint32_t") int driverVersion() { return ndriverVersion(address()); }
     /** @return a {@link ByteBuffer} view of the {@code pipelineCacheUUID} field. */
-    @NativeType("uint8_t[VK_UUID_SIZE]")
-    public ByteBuffer pipelineCacheUUID() { return npipelineCacheUUID(address()); }
+    public @NativeType("uint8_t[VK_UUID_SIZE]") ByteBuffer pipelineCacheUUID() { return npipelineCacheUUID(address()); }
     /** @return the value at the specified index of the {@code pipelineCacheUUID} field. */
-    @NativeType("uint8_t")
-    public byte pipelineCacheUUID(int index) { return npipelineCacheUUID(address(), index); }
+    public @NativeType("uint8_t") byte pipelineCacheUUID(int index) { return npipelineCacheUUID(address(), index); }
     /** @return the value of the {@code applicationNameOffset} field. */
-    @NativeType("uint32_t")
-    public int applicationNameOffset() { return napplicationNameOffset(address()); }
+    public @NativeType("uint32_t") int applicationNameOffset() { return napplicationNameOffset(address()); }
     /** @return the value of the {@code applicationVersion} field. */
-    @NativeType("uint32_t")
-    public int applicationVersion() { return napplicationVersion(address()); }
+    public @NativeType("uint32_t") int applicationVersion() { return napplicationVersion(address()); }
     /** @return the value of the {@code engineNameOffset} field. */
-    @NativeType("uint32_t")
-    public int engineNameOffset() { return nengineNameOffset(address()); }
+    public @NativeType("uint32_t") int engineNameOffset() { return nengineNameOffset(address()); }
     /** @return the value of the {@code engineVersion} field. */
-    @NativeType("uint32_t")
-    public int engineVersion() { return nengineVersion(address()); }
+    public @NativeType("uint32_t") int engineVersion() { return nengineVersion(address()); }
     /** @return the value of the {@code apiVersion} field. */
-    @NativeType("uint32_t")
-    public int apiVersion() { return napiVersion(address()); }
+    public @NativeType("uint32_t") int apiVersion() { return napiVersion(address()); }
 
     /** Sets the specified value to the {@code headerSize} field. */
     public VkDeviceFaultVendorBinaryHeaderVersionOneKHR headerSize(@NativeType("uint32_t") int value) { nheaderSize(address(), value); return this; }
@@ -196,7 +183,6 @@ public class VkDeviceFaultVendorBinaryHeaderVersionOneKHR extends Struct<VkDevic
         engineNameOffset(engineNameOffset);
         engineVersion(engineVersion);
         apiVersion(apiVersion);
-
         return this;
     }
 
@@ -226,7 +212,7 @@ public class VkDeviceFaultVendorBinaryHeaderVersionOneKHR extends Struct<VkDevic
 
     /** Returns a new {@code VkDeviceFaultVendorBinaryHeaderVersionOneKHR} instance allocated with {@link BufferUtils}. */
     public static VkDeviceFaultVendorBinaryHeaderVersionOneKHR create() {
-        ByteBuffer container = BufferUtils.createByteBuffer(SIZEOF);
+        var container = BufferUtils.createByteBuffer(SIZEOF);
         return new VkDeviceFaultVendorBinaryHeaderVersionOneKHR(memAddress(container), container);
     }
 
@@ -264,7 +250,7 @@ public class VkDeviceFaultVendorBinaryHeaderVersionOneKHR extends Struct<VkDevic
      * @param capacity the buffer capacity
      */
     public static VkDeviceFaultVendorBinaryHeaderVersionOneKHR.Buffer create(int capacity) {
-        ByteBuffer container = __create(capacity, SIZEOF);
+        var container = __create(capacity, SIZEOF);
         return new Buffer(memAddress(container), container, -1, 0, capacity, capacity);
     }
 
@@ -323,31 +309,29 @@ public class VkDeviceFaultVendorBinaryHeaderVersionOneKHR extends Struct<VkDevic
 
     // -----------------------------------
 
-    /** Unsafe version of {@link #headerSize}. */
+    /** Unsafe version of {@link #headerSize() headerSize}. */
     public static int nheaderSize(long struct) { return memGetInt(struct + VkDeviceFaultVendorBinaryHeaderVersionOneKHR.HEADERSIZE); }
-    /** Unsafe version of {@link #headerVersion}. */
+    /** Unsafe version of {@link #headerVersion() headerVersion}. */
     public static int nheaderVersion(long struct) { return memGetInt(struct + VkDeviceFaultVendorBinaryHeaderVersionOneKHR.HEADERVERSION); }
-    /** Unsafe version of {@link #vendorID}. */
+    /** Unsafe version of {@link #vendorID() vendorID}. */
     public static int nvendorID(long struct) { return memGetInt(struct + VkDeviceFaultVendorBinaryHeaderVersionOneKHR.VENDORID); }
-    /** Unsafe version of {@link #deviceID}. */
+    /** Unsafe version of {@link #deviceID() deviceID}. */
     public static int ndeviceID(long struct) { return memGetInt(struct + VkDeviceFaultVendorBinaryHeaderVersionOneKHR.DEVICEID); }
-    /** Unsafe version of {@link #driverVersion}. */
+    /** Unsafe version of {@link #driverVersion() driverVersion}. */
     public static int ndriverVersion(long struct) { return memGetInt(struct + VkDeviceFaultVendorBinaryHeaderVersionOneKHR.DRIVERVERSION); }
-    /** Unsafe version of {@link #pipelineCacheUUID}. */
+    /** Unsafe version of {@link #pipelineCacheUUID() pipelineCacheUUID}. */
     public static ByteBuffer npipelineCacheUUID(long struct) { return memByteBuffer(struct + VkDeviceFaultVendorBinaryHeaderVersionOneKHR.PIPELINECACHEUUID, VK_UUID_SIZE); }
     /** Unsafe version of {@link #pipelineCacheUUID(int) pipelineCacheUUID}. */
-    public static byte npipelineCacheUUID(long struct, int index) {
-        return memGetByte(struct + VkDeviceFaultVendorBinaryHeaderVersionOneKHR.PIPELINECACHEUUID + check(index, VK_UUID_SIZE) * 1);
-    }
-    /** Unsafe version of {@link #applicationNameOffset}. */
+    public static byte npipelineCacheUUID(long struct, int index) { return memGetByte(struct + VkDeviceFaultVendorBinaryHeaderVersionOneKHR.PIPELINECACHEUUID + check(index, VK_UUID_SIZE) * 1); }
+    /** Unsafe version of {@link #applicationNameOffset() applicationNameOffset}. */
     public static int napplicationNameOffset(long struct) { return memGetInt(struct + VkDeviceFaultVendorBinaryHeaderVersionOneKHR.APPLICATIONNAMEOFFSET); }
-    /** Unsafe version of {@link #applicationVersion}. */
+    /** Unsafe version of {@link #applicationVersion() applicationVersion}. */
     public static int napplicationVersion(long struct) { return memGetInt(struct + VkDeviceFaultVendorBinaryHeaderVersionOneKHR.APPLICATIONVERSION); }
-    /** Unsafe version of {@link #engineNameOffset}. */
+    /** Unsafe version of {@link #engineNameOffset() engineNameOffset}. */
     public static int nengineNameOffset(long struct) { return memGetInt(struct + VkDeviceFaultVendorBinaryHeaderVersionOneKHR.ENGINENAMEOFFSET); }
-    /** Unsafe version of {@link #engineVersion}. */
+    /** Unsafe version of {@link #engineVersion() engineVersion}. */
     public static int nengineVersion(long struct) { return memGetInt(struct + VkDeviceFaultVendorBinaryHeaderVersionOneKHR.ENGINEVERSION); }
-    /** Unsafe version of {@link #apiVersion}. */
+    /** Unsafe version of {@link #apiVersion() apiVersion}. */
     public static int napiVersion(long struct) { return memGetInt(struct + VkDeviceFaultVendorBinaryHeaderVersionOneKHR.APIVERSION); }
 
     /** Unsafe version of {@link #headerSize(int) headerSize}. */
@@ -362,13 +346,13 @@ public class VkDeviceFaultVendorBinaryHeaderVersionOneKHR extends Struct<VkDevic
     public static void ndriverVersion(long struct, int value) { memPutInt(struct + VkDeviceFaultVendorBinaryHeaderVersionOneKHR.DRIVERVERSION, value); }
     /** Unsafe version of {@link #pipelineCacheUUID(ByteBuffer) pipelineCacheUUID}. */
     public static void npipelineCacheUUID(long struct, ByteBuffer value) {
-        if (CHECKS) { checkGT(value, VK_UUID_SIZE); }
+        if (CHECKS) {
+            checkGT(value, VK_UUID_SIZE);
+        }
         memCopy(memAddress(value), struct + VkDeviceFaultVendorBinaryHeaderVersionOneKHR.PIPELINECACHEUUID, value.remaining() * 1);
     }
     /** Unsafe version of {@link #pipelineCacheUUID(int, byte) pipelineCacheUUID}. */
-    public static void npipelineCacheUUID(long struct, int index, byte value) {
-        memPutByte(struct + VkDeviceFaultVendorBinaryHeaderVersionOneKHR.PIPELINECACHEUUID + check(index, VK_UUID_SIZE) * 1, value);
-    }
+    public static void npipelineCacheUUID(long struct, int index, byte value) { memPutByte(struct + VkDeviceFaultVendorBinaryHeaderVersionOneKHR.PIPELINECACHEUUID + check(index, VK_UUID_SIZE) * 1, value); }
     /** Unsafe version of {@link #applicationNameOffset(int) applicationNameOffset}. */
     public static void napplicationNameOffset(long struct, int value) { memPutInt(struct + VkDeviceFaultVendorBinaryHeaderVersionOneKHR.APPLICATIONNAMEOFFSET, value); }
     /** Unsafe version of {@link #applicationVersion(int) applicationVersion}. */
@@ -424,41 +408,29 @@ public class VkDeviceFaultVendorBinaryHeaderVersionOneKHR extends Struct<VkDevic
         }
 
         /** @return the value of the {@code headerSize} field. */
-        @NativeType("uint32_t")
-        public int headerSize() { return VkDeviceFaultVendorBinaryHeaderVersionOneKHR.nheaderSize(address()); }
+        public @NativeType("uint32_t") int headerSize() { return VkDeviceFaultVendorBinaryHeaderVersionOneKHR.nheaderSize(address()); }
         /** @return the value of the {@code headerVersion} field. */
-        @NativeType("VkDeviceFaultVendorBinaryHeaderVersionKHR")
-        public int headerVersion() { return VkDeviceFaultVendorBinaryHeaderVersionOneKHR.nheaderVersion(address()); }
+        public @NativeType("VkDeviceFaultVendorBinaryHeaderVersionKHR") int headerVersion() { return VkDeviceFaultVendorBinaryHeaderVersionOneKHR.nheaderVersion(address()); }
         /** @return the value of the {@code vendorID} field. */
-        @NativeType("uint32_t")
-        public int vendorID() { return VkDeviceFaultVendorBinaryHeaderVersionOneKHR.nvendorID(address()); }
+        public @NativeType("uint32_t") int vendorID() { return VkDeviceFaultVendorBinaryHeaderVersionOneKHR.nvendorID(address()); }
         /** @return the value of the {@code deviceID} field. */
-        @NativeType("uint32_t")
-        public int deviceID() { return VkDeviceFaultVendorBinaryHeaderVersionOneKHR.ndeviceID(address()); }
+        public @NativeType("uint32_t") int deviceID() { return VkDeviceFaultVendorBinaryHeaderVersionOneKHR.ndeviceID(address()); }
         /** @return the value of the {@code driverVersion} field. */
-        @NativeType("uint32_t")
-        public int driverVersion() { return VkDeviceFaultVendorBinaryHeaderVersionOneKHR.ndriverVersion(address()); }
+        public @NativeType("uint32_t") int driverVersion() { return VkDeviceFaultVendorBinaryHeaderVersionOneKHR.ndriverVersion(address()); }
         /** @return a {@link ByteBuffer} view of the {@code pipelineCacheUUID} field. */
-        @NativeType("uint8_t[VK_UUID_SIZE]")
-        public ByteBuffer pipelineCacheUUID() { return VkDeviceFaultVendorBinaryHeaderVersionOneKHR.npipelineCacheUUID(address()); }
+        public @NativeType("uint8_t[VK_UUID_SIZE]") ByteBuffer pipelineCacheUUID() { return VkDeviceFaultVendorBinaryHeaderVersionOneKHR.npipelineCacheUUID(address()); }
         /** @return the value at the specified index of the {@code pipelineCacheUUID} field. */
-        @NativeType("uint8_t")
-        public byte pipelineCacheUUID(int index) { return VkDeviceFaultVendorBinaryHeaderVersionOneKHR.npipelineCacheUUID(address(), index); }
+        public @NativeType("uint8_t") byte pipelineCacheUUID(int index) { return VkDeviceFaultVendorBinaryHeaderVersionOneKHR.npipelineCacheUUID(address(), index); }
         /** @return the value of the {@code applicationNameOffset} field. */
-        @NativeType("uint32_t")
-        public int applicationNameOffset() { return VkDeviceFaultVendorBinaryHeaderVersionOneKHR.napplicationNameOffset(address()); }
+        public @NativeType("uint32_t") int applicationNameOffset() { return VkDeviceFaultVendorBinaryHeaderVersionOneKHR.napplicationNameOffset(address()); }
         /** @return the value of the {@code applicationVersion} field. */
-        @NativeType("uint32_t")
-        public int applicationVersion() { return VkDeviceFaultVendorBinaryHeaderVersionOneKHR.napplicationVersion(address()); }
+        public @NativeType("uint32_t") int applicationVersion() { return VkDeviceFaultVendorBinaryHeaderVersionOneKHR.napplicationVersion(address()); }
         /** @return the value of the {@code engineNameOffset} field. */
-        @NativeType("uint32_t")
-        public int engineNameOffset() { return VkDeviceFaultVendorBinaryHeaderVersionOneKHR.nengineNameOffset(address()); }
+        public @NativeType("uint32_t") int engineNameOffset() { return VkDeviceFaultVendorBinaryHeaderVersionOneKHR.nengineNameOffset(address()); }
         /** @return the value of the {@code engineVersion} field. */
-        @NativeType("uint32_t")
-        public int engineVersion() { return VkDeviceFaultVendorBinaryHeaderVersionOneKHR.nengineVersion(address()); }
+        public @NativeType("uint32_t") int engineVersion() { return VkDeviceFaultVendorBinaryHeaderVersionOneKHR.nengineVersion(address()); }
         /** @return the value of the {@code apiVersion} field. */
-        @NativeType("uint32_t")
-        public int apiVersion() { return VkDeviceFaultVendorBinaryHeaderVersionOneKHR.napiVersion(address()); }
+        public @NativeType("uint32_t") int apiVersion() { return VkDeviceFaultVendorBinaryHeaderVersionOneKHR.napiVersion(address()); }
 
         /** Sets the specified value to the {@code headerSize} field. */
         public VkDeviceFaultVendorBinaryHeaderVersionOneKHR.Buffer headerSize(@NativeType("uint32_t") int value) { VkDeviceFaultVendorBinaryHeaderVersionOneKHR.nheaderSize(address(), value); return this; }

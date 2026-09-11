@@ -14,7 +14,6 @@ import org.lwjgl.system.*;
 
 import static org.lwjgl.system.Checks.*;
 import static org.lwjgl.system.MemoryUtil.*;
-import static org.lwjgl.system.MemoryStack.*;
 
 /**
  * <pre><code>
@@ -41,7 +40,7 @@ public class XrBodyJointAccelerationsBD extends Struct<XrBodyJointAccelerationsB
         ACCELERATIONS;
 
     static {
-        Layout layout = __struct(
+        var layout = __struct(
             __member(4),
             __member(POINTER_SIZE),
             __member(4),
@@ -73,24 +72,21 @@ public class XrBodyJointAccelerationsBD extends Struct<XrBodyJointAccelerationsB
      * <p>The created instance holds a strong reference to the container object.</p>
      */
     public XrBodyJointAccelerationsBD(ByteBuffer container) {
-        super(memAddress(container), __checkContainer(container, SIZEOF));
+        __checkContainer(container, SIZEOF);
+        super(memAddress(container), container);
     }
 
     @Override
     public int sizeof() { return SIZEOF; }
 
     /** @return the value of the {@code type} field. */
-    @NativeType("XrStructureType")
-    public int type() { return ntype(address()); }
+    public @NativeType("XrStructureType") int type() { return ntype(address()); }
     /** @return the value of the {@code next} field. */
-    @NativeType("void *")
-    public long next() { return nnext(address()); }
+    public @NativeType("void *") long next() { return nnext(address()); }
     /** @return the value of the {@code accelerationCount} field. */
-    @NativeType("uint32_t")
-    public int accelerationCount() { return naccelerationCount(address()); }
+    public @NativeType("uint32_t") int accelerationCount() { return naccelerationCount(address()); }
     /** @return a {@link XrBodyJointAccelerationBD.Buffer} view of the struct array pointed to by the {@code accelerations} field. */
-    @NativeType("XrBodyJointAccelerationBD *")
-    public XrBodyJointAccelerationBD.Buffer accelerations() { return naccelerations(address()); }
+    public @NativeType("XrBodyJointAccelerationBD *") XrBodyJointAccelerationBD.Buffer accelerations() { return naccelerations(address()); }
 
     /** Sets the specified value to the {@code type} field. */
     public XrBodyJointAccelerationsBD type(@NativeType("XrStructureType") int value) { ntype(address(), value); return this; }
@@ -110,7 +106,6 @@ public class XrBodyJointAccelerationsBD extends Struct<XrBodyJointAccelerationsB
         type(type);
         next(next);
         accelerations(accelerations);
-
         return this;
     }
 
@@ -140,7 +135,7 @@ public class XrBodyJointAccelerationsBD extends Struct<XrBodyJointAccelerationsB
 
     /** Returns a new {@code XrBodyJointAccelerationsBD} instance allocated with {@link BufferUtils}. */
     public static XrBodyJointAccelerationsBD create() {
-        ByteBuffer container = BufferUtils.createByteBuffer(SIZEOF);
+        var container = BufferUtils.createByteBuffer(SIZEOF);
         return new XrBodyJointAccelerationsBD(memAddress(container), container);
     }
 
@@ -178,7 +173,7 @@ public class XrBodyJointAccelerationsBD extends Struct<XrBodyJointAccelerationsB
      * @param capacity the buffer capacity
      */
     public static XrBodyJointAccelerationsBD.Buffer create(int capacity) {
-        ByteBuffer container = __create(capacity, SIZEOF);
+        var container = __create(capacity, SIZEOF);
         return new Buffer(memAddress(container), container, -1, 0, capacity, capacity);
     }
 
@@ -237,13 +232,13 @@ public class XrBodyJointAccelerationsBD extends Struct<XrBodyJointAccelerationsB
 
     // -----------------------------------
 
-    /** Unsafe version of {@link #type}. */
+    /** Unsafe version of {@link #type() type}. */
     public static int ntype(long struct) { return memGetInt(struct + XrBodyJointAccelerationsBD.TYPE); }
-    /** Unsafe version of {@link #next}. */
+    /** Unsafe version of {@link #next() next}. */
     public static long nnext(long struct) { return memGetAddress(struct + XrBodyJointAccelerationsBD.NEXT); }
-    /** Unsafe version of {@link #accelerationCount}. */
+    /** Unsafe version of {@link #accelerationCount() accelerationCount}. */
     public static int naccelerationCount(long struct) { return memGetInt(struct + XrBodyJointAccelerationsBD.ACCELERATIONCOUNT); }
-    /** Unsafe version of {@link #accelerations}. */
+    /** Unsafe version of {@link #accelerations() accelerations}. */
     public static XrBodyJointAccelerationBD.Buffer naccelerations(long struct) { return XrBodyJointAccelerationBD.create(memGetAddress(struct + XrBodyJointAccelerationsBD.ACCELERATIONS), naccelerationCount(struct)); }
 
     /** Unsafe version of {@link #type(int) type}. */
@@ -253,7 +248,10 @@ public class XrBodyJointAccelerationsBD extends Struct<XrBodyJointAccelerationsB
     /** Sets the specified value to the {@code accelerationCount} field of the specified {@code struct}. */
     public static void naccelerationCount(long struct, int value) { memPutInt(struct + XrBodyJointAccelerationsBD.ACCELERATIONCOUNT, value); }
     /** Unsafe version of {@link #accelerations(XrBodyJointAccelerationBD.Buffer) accelerations}. */
-    public static void naccelerations(long struct, XrBodyJointAccelerationBD.Buffer value) { memPutAddress(struct + XrBodyJointAccelerationsBD.ACCELERATIONS, value.address()); naccelerationCount(struct, value.remaining()); }
+    public static void naccelerations(long struct, XrBodyJointAccelerationBD.Buffer value) {
+        memPutAddress(struct + XrBodyJointAccelerationsBD.ACCELERATIONS, value.address());
+        naccelerationCount(struct, value.remaining());
+    }
 
     /**
      * Validates pointer members that should not be {@code NULL}.
@@ -308,17 +306,13 @@ public class XrBodyJointAccelerationsBD extends Struct<XrBodyJointAccelerationsB
         }
 
         /** @return the value of the {@code type} field. */
-        @NativeType("XrStructureType")
-        public int type() { return XrBodyJointAccelerationsBD.ntype(address()); }
+        public @NativeType("XrStructureType") int type() { return XrBodyJointAccelerationsBD.ntype(address()); }
         /** @return the value of the {@code next} field. */
-        @NativeType("void *")
-        public long next() { return XrBodyJointAccelerationsBD.nnext(address()); }
+        public @NativeType("void *") long next() { return XrBodyJointAccelerationsBD.nnext(address()); }
         /** @return the value of the {@code accelerationCount} field. */
-        @NativeType("uint32_t")
-        public int accelerationCount() { return XrBodyJointAccelerationsBD.naccelerationCount(address()); }
+        public @NativeType("uint32_t") int accelerationCount() { return XrBodyJointAccelerationsBD.naccelerationCount(address()); }
         /** @return a {@link XrBodyJointAccelerationBD.Buffer} view of the struct array pointed to by the {@code accelerations} field. */
-        @NativeType("XrBodyJointAccelerationBD *")
-        public XrBodyJointAccelerationBD.Buffer accelerations() { return XrBodyJointAccelerationsBD.naccelerations(address()); }
+        public @NativeType("XrBodyJointAccelerationBD *") XrBodyJointAccelerationBD.Buffer accelerations() { return XrBodyJointAccelerationsBD.naccelerations(address()); }
 
         /** Sets the specified value to the {@code type} field. */
         public XrBodyJointAccelerationsBD.Buffer type(@NativeType("XrStructureType") int value) { XrBodyJointAccelerationsBD.ntype(address(), value); return this; }

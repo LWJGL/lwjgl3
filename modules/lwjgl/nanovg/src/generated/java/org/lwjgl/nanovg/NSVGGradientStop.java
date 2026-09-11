@@ -35,7 +35,7 @@ public class NSVGGradientStop extends Struct<NSVGGradientStop> {
         OFFSET;
 
     static {
-        Layout layout = __struct(
+        var layout = __struct(
             __member(4),
             __member(4)
         );
@@ -63,15 +63,15 @@ public class NSVGGradientStop extends Struct<NSVGGradientStop> {
      * <p>The created instance holds a strong reference to the container object.</p>
      */
     public NSVGGradientStop(ByteBuffer container) {
-        super(memAddress(container), __checkContainer(container, SIZEOF));
+        __checkContainer(container, SIZEOF);
+        super(memAddress(container), container);
     }
 
     @Override
     public int sizeof() { return SIZEOF; }
 
     /** @return the value of the {@code color} field. */
-    @NativeType("unsigned int")
-    public int color() { return ncolor(address()); }
+    public @NativeType("unsigned int") int color() { return ncolor(address()); }
     /** @return the value of the {@code offset} field. */
     public float offset() { return noffset(address()); }
 
@@ -104,9 +104,9 @@ public class NSVGGradientStop extends Struct<NSVGGradientStop> {
 
     // -----------------------------------
 
-    /** Unsafe version of {@link #color}. */
+    /** Unsafe version of {@link #color() color}. */
     public static int ncolor(long struct) { return memGetInt(struct + NSVGGradientStop.COLOR); }
-    /** Unsafe version of {@link #offset}. */
+    /** Unsafe version of {@link #offset() offset}. */
     public static float noffset(long struct) { return memGetFloat(struct + NSVGGradientStop.OFFSET); }
 
     // -----------------------------------
@@ -153,8 +153,7 @@ public class NSVGGradientStop extends Struct<NSVGGradientStop> {
         }
 
         /** @return the value of the {@code color} field. */
-        @NativeType("unsigned int")
-        public int color() { return NSVGGradientStop.ncolor(address()); }
+        public @NativeType("unsigned int") int color() { return NSVGGradientStop.ncolor(address()); }
         /** @return the value of the {@code offset} field. */
         public float offset() { return NSVGGradientStop.noffset(address()); }
 

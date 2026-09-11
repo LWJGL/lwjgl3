@@ -8,41 +8,31 @@ package org.lwjgl.nuklear;
 import org.jspecify.annotations.*;
 
 import org.lwjgl.system.*;
+import org.lwjgl.system.ffm.*;
 
 import static org.lwjgl.system.MemoryUtil.*;
+import static org.lwjgl.system.ffm.FFM.*;
 
 /** Callback function: {@link #invoke nk_plugin_copy} */
-public abstract class NkPluginCopy extends Callback implements NkPluginCopyI {
+@FunctionalInterface
+@NativeType("nk_plugin_copy")
+public interface NkPluginCopy extends Callback {
 
-    /**
-     * Creates a {@code NkPluginCopy} instance from the specified function pointer.
-     *
-     * @return the new {@code NkPluginCopy}
-     */
-    public static NkPluginCopy create(long functionPointer) { return create(Callback.get(functionPointer), functionPointer); }
+    UpcallBinder<NkPluginCopy> $ = ffmUpcall(NkPluginCopy.class, Nuklear.LazyInit.BINDER_CONFIG);
+
+    @Override
+    default UpcallBinder<NkPluginCopy> binder() { return $; }
+
+    /** Creates a {@code NkPluginCopy} instance from the specified function pointer. */
+    static NkPluginCopy create(long functionPointer) { return $.container(Upcalls.get(functionPointer), functionPointer); }
 
     /** Like {@link #create(long) create}, but returns {@code null} if {@code functionPointer} is {@code NULL}. */
-    public static @Nullable NkPluginCopy createSafe(long functionPointer) { return functionPointer == NULL ? null : create(functionPointer); }
+    static @Nullable NkPluginCopy createSafe(long functionPointer) { return functionPointer == NULL ? null : create(functionPointer); }
 
-    /** Creates a {@code NkPluginCopy} instance that delegates to the specified {@code NkPluginCopyI} instance. */
-    public static NkPluginCopy create(NkPluginCopyI instance) { return create(instance, instance.address()); }
+    /** Creates a {@code NkPluginCopy} instance that delegates to the specified callback. */
+    static NkPluginCopy create(NkPluginCopy instance) { return $.container(instance, instance.address()); }
 
-    private static NkPluginCopy create(NkPluginCopyI instance, long functionPointer) {
-        return instance instanceof NkPluginCopy
-            ? (NkPluginCopy)instance
-            : new NkPluginCopy(functionPointer) {
-                @Override public void invoke(long handle, long text, int len) {
-                    instance.invoke(handle, text, len);
-                }
-            };
-    }
-
-    protected NkPluginCopy() {
-        super(DESCRIPTOR);
-    }
-
-    NkPluginCopy(long functionPointer) {
-        super(functionPointer);
-    }
+    /** {@code void (* nk_plugin_copy) (nk_handle handle, char const * text, int len)} */
+    void invoke(@FFMPointer @NativeType("nk_handle") long handle, @FFMPointer @NativeType("char const *") long text, int len);
 
 }

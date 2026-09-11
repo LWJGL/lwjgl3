@@ -5,12 +5,23 @@
  */
 package org.lwjgl.openxr;
 
-import org.lwjgl.system.*;
+import java.lang.foreign.*;
 
-import static org.lwjgl.system.Checks.*;
-import static org.lwjgl.system.JNI.*;
+import org.lwjgl.system.*;
+import org.lwjgl.system.ffm.*;
+
+import static org.lwjgl.system.ffm.FFM.*;
 
 public class FBSwapchainUpdateState {
+
+    public static final Binding $ = ffmGenerate(Binding.class, XR.LIBRARY_CONFIG);
+
+    @FFMFunctionAddress
+    @FFMPrefix("xr")
+    public interface Binding {
+        int UpdateSwapchainFB(MemorySegment __functionAddress, @FFMPointer long swapchain, @FFMPointer long state);
+        int GetSwapchainStateFB(MemorySegment __functionAddress, @FFMPointer long swapchain, @FFMPointer long state);
+    }
 
     public static final int XR_FB_swapchain_update_state_SPEC_VERSION = 3;
 
@@ -24,16 +35,12 @@ public class FBSwapchainUpdateState {
 
     /** {@code XrResult xrUpdateSwapchainFB(XrSwapchain swapchain, XrSwapchainStateBaseHeaderFB const * state)} */
     public static int nxrUpdateSwapchainFB(XrSwapchain swapchain, long state) {
-        long __functionAddress = swapchain.getCapabilities().xrUpdateSwapchainFB;
-        if (CHECKS) {
-            check(__functionAddress);
-        }
-        return callPPI(swapchain.address(), state, __functionAddress);
+        var __functionAddress = swapchain.capabilities().xrUpdateSwapchainFB;
+        return $.UpdateSwapchainFB(__functionAddress, swapchain.address(), state);
     }
 
     /** {@code XrResult xrUpdateSwapchainFB(XrSwapchain swapchain, XrSwapchainStateBaseHeaderFB const * state)} */
-    @NativeType("XrResult")
-    public static int xrUpdateSwapchainFB(XrSwapchain swapchain, @NativeType("XrSwapchainStateBaseHeaderFB const *") XrSwapchainStateBaseHeaderFB state) {
+    public static @NativeType("XrResult") int xrUpdateSwapchainFB(XrSwapchain swapchain, @NativeType("XrSwapchainStateBaseHeaderFB const *") XrSwapchainStateBaseHeaderFB state) {
         return nxrUpdateSwapchainFB(swapchain, state.address());
     }
 
@@ -41,16 +48,12 @@ public class FBSwapchainUpdateState {
 
     /** {@code XrResult xrGetSwapchainStateFB(XrSwapchain swapchain, XrSwapchainStateBaseHeaderFB * state)} */
     public static int nxrGetSwapchainStateFB(XrSwapchain swapchain, long state) {
-        long __functionAddress = swapchain.getCapabilities().xrGetSwapchainStateFB;
-        if (CHECKS) {
-            check(__functionAddress);
-        }
-        return callPPI(swapchain.address(), state, __functionAddress);
+        var __functionAddress = swapchain.capabilities().xrGetSwapchainStateFB;
+        return $.GetSwapchainStateFB(__functionAddress, swapchain.address(), state);
     }
 
     /** {@code XrResult xrGetSwapchainStateFB(XrSwapchain swapchain, XrSwapchainStateBaseHeaderFB * state)} */
-    @NativeType("XrResult")
-    public static int xrGetSwapchainStateFB(XrSwapchain swapchain, @NativeType("XrSwapchainStateBaseHeaderFB *") XrSwapchainStateBaseHeaderFB state) {
+    public static @NativeType("XrResult") int xrGetSwapchainStateFB(XrSwapchain swapchain, @NativeType("XrSwapchainStateBaseHeaderFB *") XrSwapchainStateBaseHeaderFB state) {
         return nxrGetSwapchainStateFB(swapchain, state.address());
     }
 

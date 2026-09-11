@@ -5,12 +5,22 @@
  */
 package org.lwjgl.opengl;
 
-import org.lwjgl.system.*;
+import java.lang.foreign.*;
 
-import static org.lwjgl.system.Checks.*;
-import static org.lwjgl.system.JNI.*;
+import org.lwjgl.system.*;
+import org.lwjgl.system.ffm.*;
+
+import static org.lwjgl.system.ffm.FFM.*;
 
 public class GLXSGISwapControl {
+
+    public static final Binding $ = ffmGenerate(Binding.class, GL.LIBRARY_CONFIG);
+
+    @FFMFunctionAddress
+    @FFMPrefix("glX")
+    public interface Binding {
+        int SwapIntervalSGI(MemorySegment __functionAddress, int interval);
+    }
 
     protected GLXSGISwapControl() {
         throw new UnsupportedOperationException();
@@ -19,13 +29,9 @@ public class GLXSGISwapControl {
     // --- [ glXSwapIntervalSGI ] ---
 
     /** {@code GLint glXSwapIntervalSGI(int interval)} */
-    @NativeType("GLint")
-    public static int glXSwapIntervalSGI(int interval) {
-        long __functionAddress = GL.getCapabilitiesGLXClient().glXSwapIntervalSGI;
-        if (CHECKS) {
-            check(__functionAddress);
-        }
-        return callI(interval, __functionAddress);
+    public static @NativeType("GLint") int glXSwapIntervalSGI(int interval) {
+        var __functionAddress = GL.getCapabilitiesGLXClient().glXSwapIntervalSGI;
+        return $.SwapIntervalSGI(__functionAddress, interval);
     }
 
 }

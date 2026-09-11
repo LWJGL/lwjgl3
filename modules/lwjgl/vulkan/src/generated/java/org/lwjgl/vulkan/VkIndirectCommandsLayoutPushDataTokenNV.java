@@ -13,7 +13,6 @@ import org.lwjgl.*;
 import org.lwjgl.system.*;
 
 import static org.lwjgl.system.MemoryUtil.*;
-import static org.lwjgl.system.MemoryStack.*;
 
 /**
  * <pre>{@code
@@ -40,7 +39,7 @@ public class VkIndirectCommandsLayoutPushDataTokenNV extends Struct<VkIndirectCo
         PUSHDATASIZE;
 
     static {
-        Layout layout = __struct(
+        var layout = __struct(
             __member(4),
             __member(POINTER_SIZE),
             __member(4),
@@ -72,24 +71,21 @@ public class VkIndirectCommandsLayoutPushDataTokenNV extends Struct<VkIndirectCo
      * <p>The created instance holds a strong reference to the container object.</p>
      */
     public VkIndirectCommandsLayoutPushDataTokenNV(ByteBuffer container) {
-        super(memAddress(container), __checkContainer(container, SIZEOF));
+        __checkContainer(container, SIZEOF);
+        super(memAddress(container), container);
     }
 
     @Override
     public int sizeof() { return SIZEOF; }
 
     /** @return the value of the {@code sType} field. */
-    @NativeType("VkStructureType")
-    public int sType() { return nsType(address()); }
+    public @NativeType("VkStructureType") int sType() { return nsType(address()); }
     /** @return the value of the {@code pNext} field. */
-    @NativeType("void const *")
-    public long pNext() { return npNext(address()); }
+    public @NativeType("void const *") long pNext() { return npNext(address()); }
     /** @return the value of the {@code pushDataOffset} field. */
-    @NativeType("uint32_t")
-    public int pushDataOffset() { return npushDataOffset(address()); }
+    public @NativeType("uint32_t") int pushDataOffset() { return npushDataOffset(address()); }
     /** @return the value of the {@code pushDataSize} field. */
-    @NativeType("uint32_t")
-    public int pushDataSize() { return npushDataSize(address()); }
+    public @NativeType("uint32_t") int pushDataSize() { return npushDataSize(address()); }
 
     /** Sets the specified value to the {@code sType} field. */
     public VkIndirectCommandsLayoutPushDataTokenNV sType(@NativeType("VkStructureType") int value) { nsType(address(), value); return this; }
@@ -113,7 +109,6 @@ public class VkIndirectCommandsLayoutPushDataTokenNV extends Struct<VkIndirectCo
         pNext(pNext);
         pushDataOffset(pushDataOffset);
         pushDataSize(pushDataSize);
-
         return this;
     }
 
@@ -143,7 +138,7 @@ public class VkIndirectCommandsLayoutPushDataTokenNV extends Struct<VkIndirectCo
 
     /** Returns a new {@code VkIndirectCommandsLayoutPushDataTokenNV} instance allocated with {@link BufferUtils}. */
     public static VkIndirectCommandsLayoutPushDataTokenNV create() {
-        ByteBuffer container = BufferUtils.createByteBuffer(SIZEOF);
+        var container = BufferUtils.createByteBuffer(SIZEOF);
         return new VkIndirectCommandsLayoutPushDataTokenNV(memAddress(container), container);
     }
 
@@ -181,7 +176,7 @@ public class VkIndirectCommandsLayoutPushDataTokenNV extends Struct<VkIndirectCo
      * @param capacity the buffer capacity
      */
     public static VkIndirectCommandsLayoutPushDataTokenNV.Buffer create(int capacity) {
-        ByteBuffer container = __create(capacity, SIZEOF);
+        var container = __create(capacity, SIZEOF);
         return new Buffer(memAddress(container), container, -1, 0, capacity, capacity);
     }
 
@@ -240,13 +235,13 @@ public class VkIndirectCommandsLayoutPushDataTokenNV extends Struct<VkIndirectCo
 
     // -----------------------------------
 
-    /** Unsafe version of {@link #sType}. */
+    /** Unsafe version of {@link #sType() sType}. */
     public static int nsType(long struct) { return memGetInt(struct + VkIndirectCommandsLayoutPushDataTokenNV.STYPE); }
-    /** Unsafe version of {@link #pNext}. */
+    /** Unsafe version of {@link #pNext() pNext}. */
     public static long npNext(long struct) { return memGetAddress(struct + VkIndirectCommandsLayoutPushDataTokenNV.PNEXT); }
-    /** Unsafe version of {@link #pushDataOffset}. */
+    /** Unsafe version of {@link #pushDataOffset() pushDataOffset}. */
     public static int npushDataOffset(long struct) { return memGetInt(struct + VkIndirectCommandsLayoutPushDataTokenNV.PUSHDATAOFFSET); }
-    /** Unsafe version of {@link #pushDataSize}. */
+    /** Unsafe version of {@link #pushDataSize() pushDataSize}. */
     public static int npushDataSize(long struct) { return memGetInt(struct + VkIndirectCommandsLayoutPushDataTokenNV.PUSHDATASIZE); }
 
     /** Unsafe version of {@link #sType(int) sType}. */
@@ -302,17 +297,13 @@ public class VkIndirectCommandsLayoutPushDataTokenNV extends Struct<VkIndirectCo
         }
 
         /** @return the value of the {@code sType} field. */
-        @NativeType("VkStructureType")
-        public int sType() { return VkIndirectCommandsLayoutPushDataTokenNV.nsType(address()); }
+        public @NativeType("VkStructureType") int sType() { return VkIndirectCommandsLayoutPushDataTokenNV.nsType(address()); }
         /** @return the value of the {@code pNext} field. */
-        @NativeType("void const *")
-        public long pNext() { return VkIndirectCommandsLayoutPushDataTokenNV.npNext(address()); }
+        public @NativeType("void const *") long pNext() { return VkIndirectCommandsLayoutPushDataTokenNV.npNext(address()); }
         /** @return the value of the {@code pushDataOffset} field. */
-        @NativeType("uint32_t")
-        public int pushDataOffset() { return VkIndirectCommandsLayoutPushDataTokenNV.npushDataOffset(address()); }
+        public @NativeType("uint32_t") int pushDataOffset() { return VkIndirectCommandsLayoutPushDataTokenNV.npushDataOffset(address()); }
         /** @return the value of the {@code pushDataSize} field. */
-        @NativeType("uint32_t")
-        public int pushDataSize() { return VkIndirectCommandsLayoutPushDataTokenNV.npushDataSize(address()); }
+        public @NativeType("uint32_t") int pushDataSize() { return VkIndirectCommandsLayoutPushDataTokenNV.npushDataSize(address()); }
 
         /** Sets the specified value to the {@code sType} field. */
         public VkIndirectCommandsLayoutPushDataTokenNV.Buffer sType(@NativeType("VkStructureType") int value) { VkIndirectCommandsLayoutPushDataTokenNV.nsType(address(), value); return this; }

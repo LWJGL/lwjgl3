@@ -13,7 +13,6 @@ import org.lwjgl.*;
 import org.lwjgl.system.*;
 
 import static org.lwjgl.system.MemoryUtil.*;
-import static org.lwjgl.system.MemoryStack.*;
 
 /**
  * <pre>{@code
@@ -42,7 +41,7 @@ public class VkPipelineInputAssemblyStateCreateInfo extends Struct<VkPipelineInp
         PRIMITIVERESTARTENABLE;
 
     static {
-        Layout layout = __struct(
+        var layout = __struct(
             __member(4),
             __member(POINTER_SIZE),
             __member(4),
@@ -76,27 +75,23 @@ public class VkPipelineInputAssemblyStateCreateInfo extends Struct<VkPipelineInp
      * <p>The created instance holds a strong reference to the container object.</p>
      */
     public VkPipelineInputAssemblyStateCreateInfo(ByteBuffer container) {
-        super(memAddress(container), __checkContainer(container, SIZEOF));
+        __checkContainer(container, SIZEOF);
+        super(memAddress(container), container);
     }
 
     @Override
     public int sizeof() { return SIZEOF; }
 
     /** @return the value of the {@code sType} field. */
-    @NativeType("VkStructureType")
-    public int sType() { return nsType(address()); }
+    public @NativeType("VkStructureType") int sType() { return nsType(address()); }
     /** @return the value of the {@code pNext} field. */
-    @NativeType("void const *")
-    public long pNext() { return npNext(address()); }
+    public @NativeType("void const *") long pNext() { return npNext(address()); }
     /** @return the value of the {@code flags} field. */
-    @NativeType("VkPipelineInputAssemblyStateCreateFlags")
-    public int flags() { return nflags(address()); }
+    public @NativeType("VkPipelineInputAssemblyStateCreateFlags") int flags() { return nflags(address()); }
     /** @return the value of the {@code topology} field. */
-    @NativeType("VkPrimitiveTopology")
-    public int topology() { return ntopology(address()); }
+    public @NativeType("VkPrimitiveTopology") int topology() { return ntopology(address()); }
     /** @return the value of the {@code primitiveRestartEnable} field. */
-    @NativeType("VkBool32")
-    public boolean primitiveRestartEnable() { return nprimitiveRestartEnable(address()) != 0; }
+    public @NativeType("VkBool32") boolean primitiveRestartEnable() { return nprimitiveRestartEnable(address()) != 0; }
 
     /** Sets the specified value to the {@code sType} field. */
     public VkPipelineInputAssemblyStateCreateInfo sType(@NativeType("VkStructureType") int value) { nsType(address(), value); return this; }
@@ -124,7 +119,6 @@ public class VkPipelineInputAssemblyStateCreateInfo extends Struct<VkPipelineInp
         flags(flags);
         topology(topology);
         primitiveRestartEnable(primitiveRestartEnable);
-
         return this;
     }
 
@@ -154,7 +148,7 @@ public class VkPipelineInputAssemblyStateCreateInfo extends Struct<VkPipelineInp
 
     /** Returns a new {@code VkPipelineInputAssemblyStateCreateInfo} instance allocated with {@link BufferUtils}. */
     public static VkPipelineInputAssemblyStateCreateInfo create() {
-        ByteBuffer container = BufferUtils.createByteBuffer(SIZEOF);
+        var container = BufferUtils.createByteBuffer(SIZEOF);
         return new VkPipelineInputAssemblyStateCreateInfo(memAddress(container), container);
     }
 
@@ -192,7 +186,7 @@ public class VkPipelineInputAssemblyStateCreateInfo extends Struct<VkPipelineInp
      * @param capacity the buffer capacity
      */
     public static VkPipelineInputAssemblyStateCreateInfo.Buffer create(int capacity) {
-        ByteBuffer container = __create(capacity, SIZEOF);
+        var container = __create(capacity, SIZEOF);
         return new Buffer(memAddress(container), container, -1, 0, capacity, capacity);
     }
 
@@ -251,15 +245,15 @@ public class VkPipelineInputAssemblyStateCreateInfo extends Struct<VkPipelineInp
 
     // -----------------------------------
 
-    /** Unsafe version of {@link #sType}. */
+    /** Unsafe version of {@link #sType() sType}. */
     public static int nsType(long struct) { return memGetInt(struct + VkPipelineInputAssemblyStateCreateInfo.STYPE); }
-    /** Unsafe version of {@link #pNext}. */
+    /** Unsafe version of {@link #pNext() pNext}. */
     public static long npNext(long struct) { return memGetAddress(struct + VkPipelineInputAssemblyStateCreateInfo.PNEXT); }
-    /** Unsafe version of {@link #flags}. */
+    /** Unsafe version of {@link #flags() flags}. */
     public static int nflags(long struct) { return memGetInt(struct + VkPipelineInputAssemblyStateCreateInfo.FLAGS); }
-    /** Unsafe version of {@link #topology}. */
+    /** Unsafe version of {@link #topology() topology}. */
     public static int ntopology(long struct) { return memGetInt(struct + VkPipelineInputAssemblyStateCreateInfo.TOPOLOGY); }
-    /** Unsafe version of {@link #primitiveRestartEnable}. */
+    /** Unsafe version of {@link #primitiveRestartEnable() primitiveRestartEnable}. */
     public static int nprimitiveRestartEnable(long struct) { return memGetInt(struct + VkPipelineInputAssemblyStateCreateInfo.PRIMITIVERESTARTENABLE); }
 
     /** Unsafe version of {@link #sType(int) sType}. */
@@ -317,20 +311,15 @@ public class VkPipelineInputAssemblyStateCreateInfo extends Struct<VkPipelineInp
         }
 
         /** @return the value of the {@code sType} field. */
-        @NativeType("VkStructureType")
-        public int sType() { return VkPipelineInputAssemblyStateCreateInfo.nsType(address()); }
+        public @NativeType("VkStructureType") int sType() { return VkPipelineInputAssemblyStateCreateInfo.nsType(address()); }
         /** @return the value of the {@code pNext} field. */
-        @NativeType("void const *")
-        public long pNext() { return VkPipelineInputAssemblyStateCreateInfo.npNext(address()); }
+        public @NativeType("void const *") long pNext() { return VkPipelineInputAssemblyStateCreateInfo.npNext(address()); }
         /** @return the value of the {@code flags} field. */
-        @NativeType("VkPipelineInputAssemblyStateCreateFlags")
-        public int flags() { return VkPipelineInputAssemblyStateCreateInfo.nflags(address()); }
+        public @NativeType("VkPipelineInputAssemblyStateCreateFlags") int flags() { return VkPipelineInputAssemblyStateCreateInfo.nflags(address()); }
         /** @return the value of the {@code topology} field. */
-        @NativeType("VkPrimitiveTopology")
-        public int topology() { return VkPipelineInputAssemblyStateCreateInfo.ntopology(address()); }
+        public @NativeType("VkPrimitiveTopology") int topology() { return VkPipelineInputAssemblyStateCreateInfo.ntopology(address()); }
         /** @return the value of the {@code primitiveRestartEnable} field. */
-        @NativeType("VkBool32")
-        public boolean primitiveRestartEnable() { return VkPipelineInputAssemblyStateCreateInfo.nprimitiveRestartEnable(address()) != 0; }
+        public @NativeType("VkBool32") boolean primitiveRestartEnable() { return VkPipelineInputAssemblyStateCreateInfo.nprimitiveRestartEnable(address()) != 0; }
 
         /** Sets the specified value to the {@code sType} field. */
         public VkPipelineInputAssemblyStateCreateInfo.Buffer sType(@NativeType("VkStructureType") int value) { VkPipelineInputAssemblyStateCreateInfo.nsType(address(), value); return this; }

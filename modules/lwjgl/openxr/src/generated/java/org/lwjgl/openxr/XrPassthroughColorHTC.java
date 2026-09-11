@@ -13,7 +13,6 @@ import org.lwjgl.*;
 import org.lwjgl.system.*;
 
 import static org.lwjgl.system.MemoryUtil.*;
-import static org.lwjgl.system.MemoryStack.*;
 
 /**
  * <pre>{@code
@@ -38,7 +37,7 @@ public class XrPassthroughColorHTC extends Struct<XrPassthroughColorHTC> impleme
         ALPHA;
 
     static {
-        Layout layout = __struct(
+        var layout = __struct(
             __member(4),
             __member(POINTER_SIZE),
             __member(4)
@@ -68,18 +67,17 @@ public class XrPassthroughColorHTC extends Struct<XrPassthroughColorHTC> impleme
      * <p>The created instance holds a strong reference to the container object.</p>
      */
     public XrPassthroughColorHTC(ByteBuffer container) {
-        super(memAddress(container), __checkContainer(container, SIZEOF));
+        __checkContainer(container, SIZEOF);
+        super(memAddress(container), container);
     }
 
     @Override
     public int sizeof() { return SIZEOF; }
 
     /** @return the value of the {@code type} field. */
-    @NativeType("XrStructureType")
-    public int type() { return ntype(address()); }
+    public @NativeType("XrStructureType") int type() { return ntype(address()); }
     /** @return the value of the {@code next} field. */
-    @NativeType("void const *")
-    public long next() { return nnext(address()); }
+    public @NativeType("void const *") long next() { return nnext(address()); }
     /** @return the value of the {@code alpha} field. */
     public float alpha() { return nalpha(address()); }
 
@@ -101,7 +99,6 @@ public class XrPassthroughColorHTC extends Struct<XrPassthroughColorHTC> impleme
         type(type);
         next(next);
         alpha(alpha);
-
         return this;
     }
 
@@ -131,7 +128,7 @@ public class XrPassthroughColorHTC extends Struct<XrPassthroughColorHTC> impleme
 
     /** Returns a new {@code XrPassthroughColorHTC} instance allocated with {@link BufferUtils}. */
     public static XrPassthroughColorHTC create() {
-        ByteBuffer container = BufferUtils.createByteBuffer(SIZEOF);
+        var container = BufferUtils.createByteBuffer(SIZEOF);
         return new XrPassthroughColorHTC(memAddress(container), container);
     }
 
@@ -169,7 +166,7 @@ public class XrPassthroughColorHTC extends Struct<XrPassthroughColorHTC> impleme
      * @param capacity the buffer capacity
      */
     public static XrPassthroughColorHTC.Buffer create(int capacity) {
-        ByteBuffer container = __create(capacity, SIZEOF);
+        var container = __create(capacity, SIZEOF);
         return new Buffer(memAddress(container), container, -1, 0, capacity, capacity);
     }
 
@@ -228,11 +225,11 @@ public class XrPassthroughColorHTC extends Struct<XrPassthroughColorHTC> impleme
 
     // -----------------------------------
 
-    /** Unsafe version of {@link #type}. */
+    /** Unsafe version of {@link #type() type}. */
     public static int ntype(long struct) { return memGetInt(struct + XrPassthroughColorHTC.TYPE); }
-    /** Unsafe version of {@link #next}. */
+    /** Unsafe version of {@link #next() next}. */
     public static long nnext(long struct) { return memGetAddress(struct + XrPassthroughColorHTC.NEXT); }
-    /** Unsafe version of {@link #alpha}. */
+    /** Unsafe version of {@link #alpha() alpha}. */
     public static float nalpha(long struct) { return memGetFloat(struct + XrPassthroughColorHTC.ALPHA); }
 
     /** Unsafe version of {@link #type(int) type}. */
@@ -286,11 +283,9 @@ public class XrPassthroughColorHTC extends Struct<XrPassthroughColorHTC> impleme
         }
 
         /** @return the value of the {@code type} field. */
-        @NativeType("XrStructureType")
-        public int type() { return XrPassthroughColorHTC.ntype(address()); }
+        public @NativeType("XrStructureType") int type() { return XrPassthroughColorHTC.ntype(address()); }
         /** @return the value of the {@code next} field. */
-        @NativeType("void const *")
-        public long next() { return XrPassthroughColorHTC.nnext(address()); }
+        public @NativeType("void const *") long next() { return XrPassthroughColorHTC.nnext(address()); }
         /** @return the value of the {@code alpha} field. */
         public float alpha() { return XrPassthroughColorHTC.nalpha(address()); }
 

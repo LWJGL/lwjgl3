@@ -6,34 +6,29 @@
 package org.lwjgl.llvm;
 
 import org.lwjgl.system.*;
+import org.lwjgl.system.ffm.*;
 
-import static org.lwjgl.system.APIUtil.*;
-import static org.lwjgl.system.Checks.*;
-import static org.lwjgl.system.JNI.*;
+import static org.lwjgl.system.ffm.FFM.*;
 
 public class LLVMInitialization {
 
-    /** Contains the function pointers loaded from {@code LLVMCore.getLibrary()}. */
-    public static final class Functions {
+    public static final Binding $ = ffmGenerate(Binding.class, LLVMCore.LIBRARY_CONFIG);
 
-        private Functions() {}
-
-        /** Function address. */
-        public static final long
-            InitializeCore                   = apiGetFunctionAddress(LLVMCore.getLibrary(), "LLVMInitializeCore"),
-            InitializeTransformUtils         = apiGetFunctionAddress(LLVMCore.getLibrary(), "LLVMInitializeTransformUtils"),
-            InitializeScalarOpts             = apiGetFunctionAddress(LLVMCore.getLibrary(), "LLVMInitializeScalarOpts"),
-            InitializeObjCARCOpts            = apiGetFunctionAddressOptional(LLVMCore.getLibrary(), "LLVMInitializeObjCARCOpts"),
-            InitializeVectorization          = apiGetFunctionAddress(LLVMCore.getLibrary(), "LLVMInitializeVectorization"),
-            InitializeInstCombine            = apiGetFunctionAddressOptional(LLVMCore.getLibrary(), "LLVMInitializeInstCombine"),
-            InitializeAggressiveInstCombiner = apiGetFunctionAddressOptional(LLVMCore.getLibrary(), "LLVMInitializeAggressiveInstCombiner"),
-            InitializeIPO                    = apiGetFunctionAddress(LLVMCore.getLibrary(), "LLVMInitializeIPO"),
-            InitializeInstrumentation        = apiGetFunctionAddressOptional(LLVMCore.getLibrary(), "LLVMInitializeInstrumentation"),
-            InitializeAnalysis               = apiGetFunctionAddress(LLVMCore.getLibrary(), "LLVMInitializeAnalysis"),
-            InitializeIPA                    = apiGetFunctionAddress(LLVMCore.getLibrary(), "LLVMInitializeIPA"),
-            InitializeCodeGen                = apiGetFunctionAddress(LLVMCore.getLibrary(), "LLVMInitializeCodeGen"),
-            InitializeTarget                 = apiGetFunctionAddress(LLVMCore.getLibrary(), "LLVMInitializeTarget");
-
+    @FFMPrefix("LLVM")
+    public interface Binding {
+        void InitializeCore(@FFMPointer long R);
+        void InitializeTransformUtils(@FFMPointer long R);
+        void InitializeScalarOpts(@FFMPointer long R);
+        void InitializeObjCARCOpts(@FFMPointer long R);
+        void InitializeVectorization(@FFMPointer long R);
+        void InitializeInstCombine(@FFMPointer long R);
+        void InitializeAggressiveInstCombiner(@FFMPointer long R);
+        void InitializeIPO(@FFMPointer long R);
+        void InitializeInstrumentation(@FFMPointer long R);
+        void InitializeAnalysis(@FFMPointer long R);
+        void InitializeIPA(@FFMPointer long R);
+        void InitializeCodeGen(@FFMPointer long R);
+        void InitializeTarget(@FFMPointer long R);
     }
 
     protected LLVMInitialization() {
@@ -43,148 +38,105 @@ public class LLVMInitialization {
     // --- [ LLVMInitializeCore ] ---
 
     /** {@code void LLVMInitializeCore(LLVMPassRegistryRef R)} */
+    @Deprecated
     public static void LLVMInitializeCore(@NativeType("LLVMPassRegistryRef") long R) {
-        long __functionAddress = Functions.InitializeCore;
-        if (CHECKS) {
-            check(R);
-        }
-        invokePV(R, __functionAddress);
+        $.InitializeCore(R);
     }
 
     // --- [ LLVMInitializeTransformUtils ] ---
 
     /** {@code void LLVMInitializeTransformUtils(LLVMPassRegistryRef R)} */
+    @Deprecated
     public static void LLVMInitializeTransformUtils(@NativeType("LLVMPassRegistryRef") long R) {
-        long __functionAddress = Functions.InitializeTransformUtils;
-        if (CHECKS) {
-            check(R);
-        }
-        invokePV(R, __functionAddress);
+        $.InitializeTransformUtils(R);
     }
 
     // --- [ LLVMInitializeScalarOpts ] ---
 
     /** {@code void LLVMInitializeScalarOpts(LLVMPassRegistryRef R)} */
+    @Deprecated
     public static void LLVMInitializeScalarOpts(@NativeType("LLVMPassRegistryRef") long R) {
-        long __functionAddress = Functions.InitializeScalarOpts;
-        if (CHECKS) {
-            check(R);
-        }
-        invokePV(R, __functionAddress);
+        $.InitializeScalarOpts(R);
     }
 
     // --- [ LLVMInitializeObjCARCOpts ] ---
 
     /** {@code void LLVMInitializeObjCARCOpts(LLVMPassRegistryRef R)} */
+    @Deprecated
     public static void LLVMInitializeObjCARCOpts(@NativeType("LLVMPassRegistryRef") long R) {
-        long __functionAddress = Functions.InitializeObjCARCOpts;
-        if (CHECKS) {
-            check(__functionAddress);
-            check(R);
-        }
-        invokePV(R, __functionAddress);
+        $.InitializeObjCARCOpts(R);
     }
 
     // --- [ LLVMInitializeVectorization ] ---
 
     /** {@code void LLVMInitializeVectorization(LLVMPassRegistryRef R)} */
+    @Deprecated
     public static void LLVMInitializeVectorization(@NativeType("LLVMPassRegistryRef") long R) {
-        long __functionAddress = Functions.InitializeVectorization;
-        if (CHECKS) {
-            check(R);
-        }
-        invokePV(R, __functionAddress);
+        $.InitializeVectorization(R);
     }
 
     // --- [ LLVMInitializeInstCombine ] ---
 
     /** {@code void LLVMInitializeInstCombine(LLVMPassRegistryRef R)} */
+    @Deprecated
     public static void LLVMInitializeInstCombine(@NativeType("LLVMPassRegistryRef") long R) {
-        long __functionAddress = Functions.InitializeInstCombine;
-        if (CHECKS) {
-            check(__functionAddress);
-            check(R);
-        }
-        invokePV(R, __functionAddress);
+        $.InitializeInstCombine(R);
     }
 
     // --- [ LLVMInitializeAggressiveInstCombiner ] ---
 
     /** {@code void LLVMInitializeAggressiveInstCombiner(LLVMPassRegistryRef R)} */
+    @Deprecated
     public static void LLVMInitializeAggressiveInstCombiner(@NativeType("LLVMPassRegistryRef") long R) {
-        long __functionAddress = Functions.InitializeAggressiveInstCombiner;
-        if (CHECKS) {
-            check(__functionAddress);
-            check(R);
-        }
-        invokePV(R, __functionAddress);
+        $.InitializeAggressiveInstCombiner(R);
     }
 
     // --- [ LLVMInitializeIPO ] ---
 
     /** {@code void LLVMInitializeIPO(LLVMPassRegistryRef R)} */
+    @Deprecated
     public static void LLVMInitializeIPO(@NativeType("LLVMPassRegistryRef") long R) {
-        long __functionAddress = Functions.InitializeIPO;
-        if (CHECKS) {
-            check(R);
-        }
-        invokePV(R, __functionAddress);
+        $.InitializeIPO(R);
     }
 
     // --- [ LLVMInitializeInstrumentation ] ---
 
     /** {@code void LLVMInitializeInstrumentation(LLVMPassRegistryRef R)} */
+    @Deprecated
     public static void LLVMInitializeInstrumentation(@NativeType("LLVMPassRegistryRef") long R) {
-        long __functionAddress = Functions.InitializeInstrumentation;
-        if (CHECKS) {
-            check(__functionAddress);
-            check(R);
-        }
-        invokePV(R, __functionAddress);
+        $.InitializeInstrumentation(R);
     }
 
     // --- [ LLVMInitializeAnalysis ] ---
 
     /** {@code void LLVMInitializeAnalysis(LLVMPassRegistryRef R)} */
+    @Deprecated
     public static void LLVMInitializeAnalysis(@NativeType("LLVMPassRegistryRef") long R) {
-        long __functionAddress = Functions.InitializeAnalysis;
-        if (CHECKS) {
-            check(R);
-        }
-        invokePV(R, __functionAddress);
+        $.InitializeAnalysis(R);
     }
 
     // --- [ LLVMInitializeIPA ] ---
 
     /** {@code void LLVMInitializeIPA(LLVMPassRegistryRef R)} */
+    @Deprecated
     public static void LLVMInitializeIPA(@NativeType("LLVMPassRegistryRef") long R) {
-        long __functionAddress = Functions.InitializeIPA;
-        if (CHECKS) {
-            check(R);
-        }
-        invokePV(R, __functionAddress);
+        $.InitializeIPA(R);
     }
 
     // --- [ LLVMInitializeCodeGen ] ---
 
     /** {@code void LLVMInitializeCodeGen(LLVMPassRegistryRef R)} */
+    @Deprecated
     public static void LLVMInitializeCodeGen(@NativeType("LLVMPassRegistryRef") long R) {
-        long __functionAddress = Functions.InitializeCodeGen;
-        if (CHECKS) {
-            check(R);
-        }
-        invokePV(R, __functionAddress);
+        $.InitializeCodeGen(R);
     }
 
     // --- [ LLVMInitializeTarget ] ---
 
     /** {@code void LLVMInitializeTarget(LLVMPassRegistryRef R)} */
+    @Deprecated
     public static void LLVMInitializeTarget(@NativeType("LLVMPassRegistryRef") long R) {
-        long __functionAddress = Functions.InitializeTarget;
-        if (CHECKS) {
-            check(R);
-        }
-        invokePV(R, __functionAddress);
+        $.InitializeTarget(R);
     }
 
 }

@@ -13,7 +13,6 @@ import org.lwjgl.*;
 import org.lwjgl.system.*;
 
 import static org.lwjgl.system.MemoryUtil.*;
-import static org.lwjgl.system.MemoryStack.*;
 
 /**
  * <pre>{@code
@@ -42,7 +41,7 @@ public class XrSystemLightEstimationPropertiesBD extends Struct<XrSystemLightEst
         SUPPORTSSPHERICALHARMONICS;
 
     static {
-        Layout layout = __struct(
+        var layout = __struct(
             __member(4),
             __member(POINTER_SIZE),
             __member(4),
@@ -76,27 +75,23 @@ public class XrSystemLightEstimationPropertiesBD extends Struct<XrSystemLightEst
      * <p>The created instance holds a strong reference to the container object.</p>
      */
     public XrSystemLightEstimationPropertiesBD(ByteBuffer container) {
-        super(memAddress(container), __checkContainer(container, SIZEOF));
+        __checkContainer(container, SIZEOF);
+        super(memAddress(container), container);
     }
 
     @Override
     public int sizeof() { return SIZEOF; }
 
     /** @return the value of the {@code type} field. */
-    @NativeType("XrStructureType")
-    public int type() { return ntype(address()); }
+    public @NativeType("XrStructureType") int type() { return ntype(address()); }
     /** @return the value of the {@code next} field. */
-    @NativeType("void *")
-    public long next() { return nnext(address()); }
+    public @NativeType("void *") long next() { return nnext(address()); }
     /** @return the value of the {@code supportsLightEstimation} field. */
-    @NativeType("XrBool32")
-    public boolean supportsLightEstimation() { return nsupportsLightEstimation(address()) != 0; }
+    public @NativeType("XrBool32") boolean supportsLightEstimation() { return nsupportsLightEstimation(address()) != 0; }
     /** @return the value of the {@code supportsEnvironmentTexture} field. */
-    @NativeType("XrBool32")
-    public boolean supportsEnvironmentTexture() { return nsupportsEnvironmentTexture(address()) != 0; }
+    public @NativeType("XrBool32") boolean supportsEnvironmentTexture() { return nsupportsEnvironmentTexture(address()) != 0; }
     /** @return the value of the {@code supportsSphericalHarmonics} field. */
-    @NativeType("XrBool32")
-    public boolean supportsSphericalHarmonics() { return nsupportsSphericalHarmonics(address()) != 0; }
+    public @NativeType("XrBool32") boolean supportsSphericalHarmonics() { return nsupportsSphericalHarmonics(address()) != 0; }
 
     /** Sets the specified value to the {@code type} field. */
     public XrSystemLightEstimationPropertiesBD type(@NativeType("XrStructureType") int value) { ntype(address(), value); return this; }
@@ -112,7 +107,6 @@ public class XrSystemLightEstimationPropertiesBD extends Struct<XrSystemLightEst
     ) {
         type(type);
         next(next);
-
         return this;
     }
 
@@ -142,7 +136,7 @@ public class XrSystemLightEstimationPropertiesBD extends Struct<XrSystemLightEst
 
     /** Returns a new {@code XrSystemLightEstimationPropertiesBD} instance allocated with {@link BufferUtils}. */
     public static XrSystemLightEstimationPropertiesBD create() {
-        ByteBuffer container = BufferUtils.createByteBuffer(SIZEOF);
+        var container = BufferUtils.createByteBuffer(SIZEOF);
         return new XrSystemLightEstimationPropertiesBD(memAddress(container), container);
     }
 
@@ -180,7 +174,7 @@ public class XrSystemLightEstimationPropertiesBD extends Struct<XrSystemLightEst
      * @param capacity the buffer capacity
      */
     public static XrSystemLightEstimationPropertiesBD.Buffer create(int capacity) {
-        ByteBuffer container = __create(capacity, SIZEOF);
+        var container = __create(capacity, SIZEOF);
         return new Buffer(memAddress(container), container, -1, 0, capacity, capacity);
     }
 
@@ -239,15 +233,15 @@ public class XrSystemLightEstimationPropertiesBD extends Struct<XrSystemLightEst
 
     // -----------------------------------
 
-    /** Unsafe version of {@link #type}. */
+    /** Unsafe version of {@link #type() type}. */
     public static int ntype(long struct) { return memGetInt(struct + XrSystemLightEstimationPropertiesBD.TYPE); }
-    /** Unsafe version of {@link #next}. */
+    /** Unsafe version of {@link #next() next}. */
     public static long nnext(long struct) { return memGetAddress(struct + XrSystemLightEstimationPropertiesBD.NEXT); }
-    /** Unsafe version of {@link #supportsLightEstimation}. */
+    /** Unsafe version of {@link #supportsLightEstimation() supportsLightEstimation}. */
     public static int nsupportsLightEstimation(long struct) { return memGetInt(struct + XrSystemLightEstimationPropertiesBD.SUPPORTSLIGHTESTIMATION); }
-    /** Unsafe version of {@link #supportsEnvironmentTexture}. */
+    /** Unsafe version of {@link #supportsEnvironmentTexture() supportsEnvironmentTexture}. */
     public static int nsupportsEnvironmentTexture(long struct) { return memGetInt(struct + XrSystemLightEstimationPropertiesBD.SUPPORTSENVIRONMENTTEXTURE); }
-    /** Unsafe version of {@link #supportsSphericalHarmonics}. */
+    /** Unsafe version of {@link #supportsSphericalHarmonics() supportsSphericalHarmonics}. */
     public static int nsupportsSphericalHarmonics(long struct) { return memGetInt(struct + XrSystemLightEstimationPropertiesBD.SUPPORTSSPHERICALHARMONICS); }
 
     /** Unsafe version of {@link #type(int) type}. */
@@ -299,20 +293,15 @@ public class XrSystemLightEstimationPropertiesBD extends Struct<XrSystemLightEst
         }
 
         /** @return the value of the {@code type} field. */
-        @NativeType("XrStructureType")
-        public int type() { return XrSystemLightEstimationPropertiesBD.ntype(address()); }
+        public @NativeType("XrStructureType") int type() { return XrSystemLightEstimationPropertiesBD.ntype(address()); }
         /** @return the value of the {@code next} field. */
-        @NativeType("void *")
-        public long next() { return XrSystemLightEstimationPropertiesBD.nnext(address()); }
+        public @NativeType("void *") long next() { return XrSystemLightEstimationPropertiesBD.nnext(address()); }
         /** @return the value of the {@code supportsLightEstimation} field. */
-        @NativeType("XrBool32")
-        public boolean supportsLightEstimation() { return XrSystemLightEstimationPropertiesBD.nsupportsLightEstimation(address()) != 0; }
+        public @NativeType("XrBool32") boolean supportsLightEstimation() { return XrSystemLightEstimationPropertiesBD.nsupportsLightEstimation(address()) != 0; }
         /** @return the value of the {@code supportsEnvironmentTexture} field. */
-        @NativeType("XrBool32")
-        public boolean supportsEnvironmentTexture() { return XrSystemLightEstimationPropertiesBD.nsupportsEnvironmentTexture(address()) != 0; }
+        public @NativeType("XrBool32") boolean supportsEnvironmentTexture() { return XrSystemLightEstimationPropertiesBD.nsupportsEnvironmentTexture(address()) != 0; }
         /** @return the value of the {@code supportsSphericalHarmonics} field. */
-        @NativeType("XrBool32")
-        public boolean supportsSphericalHarmonics() { return XrSystemLightEstimationPropertiesBD.nsupportsSphericalHarmonics(address()) != 0; }
+        public @NativeType("XrBool32") boolean supportsSphericalHarmonics() { return XrSystemLightEstimationPropertiesBD.nsupportsSphericalHarmonics(address()) != 0; }
 
         /** Sets the specified value to the {@code type} field. */
         public XrSystemLightEstimationPropertiesBD.Buffer type(@NativeType("XrStructureType") int value) { XrSystemLightEstimationPropertiesBD.ntype(address(), value); return this; }

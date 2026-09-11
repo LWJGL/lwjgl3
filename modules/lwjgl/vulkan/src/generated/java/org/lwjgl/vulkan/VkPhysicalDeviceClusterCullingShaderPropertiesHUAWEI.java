@@ -14,7 +14,6 @@ import org.lwjgl.system.*;
 
 import static org.lwjgl.system.Checks.*;
 import static org.lwjgl.system.MemoryUtil.*;
-import static org.lwjgl.system.MemoryStack.*;
 
 /**
  * <pre>{@code
@@ -45,7 +44,7 @@ public class VkPhysicalDeviceClusterCullingShaderPropertiesHUAWEI extends Struct
         INDIRECTBUFFEROFFSETALIGNMENT;
 
     static {
-        Layout layout = __struct(
+        var layout = __struct(
             __member(4),
             __member(POINTER_SIZE),
             __array(4, 3),
@@ -81,36 +80,29 @@ public class VkPhysicalDeviceClusterCullingShaderPropertiesHUAWEI extends Struct
      * <p>The created instance holds a strong reference to the container object.</p>
      */
     public VkPhysicalDeviceClusterCullingShaderPropertiesHUAWEI(ByteBuffer container) {
-        super(memAddress(container), __checkContainer(container, SIZEOF));
+        __checkContainer(container, SIZEOF);
+        super(memAddress(container), container);
     }
 
     @Override
     public int sizeof() { return SIZEOF; }
 
     /** @return the value of the {@code sType} field. */
-    @NativeType("VkStructureType")
-    public int sType() { return nsType(address()); }
+    public @NativeType("VkStructureType") int sType() { return nsType(address()); }
     /** @return the value of the {@code pNext} field. */
-    @NativeType("void *")
-    public long pNext() { return npNext(address()); }
+    public @NativeType("void *") long pNext() { return npNext(address()); }
     /** @return a {@link IntBuffer} view of the {@code maxWorkGroupCount} field. */
-    @NativeType("uint32_t[3]")
-    public IntBuffer maxWorkGroupCount() { return nmaxWorkGroupCount(address()); }
+    public @NativeType("uint32_t[3]") IntBuffer maxWorkGroupCount() { return nmaxWorkGroupCount(address()); }
     /** @return the value at the specified index of the {@code maxWorkGroupCount} field. */
-    @NativeType("uint32_t")
-    public int maxWorkGroupCount(int index) { return nmaxWorkGroupCount(address(), index); }
+    public @NativeType("uint32_t") int maxWorkGroupCount(int index) { return nmaxWorkGroupCount(address(), index); }
     /** @return a {@link IntBuffer} view of the {@code maxWorkGroupSize} field. */
-    @NativeType("uint32_t[3]")
-    public IntBuffer maxWorkGroupSize() { return nmaxWorkGroupSize(address()); }
+    public @NativeType("uint32_t[3]") IntBuffer maxWorkGroupSize() { return nmaxWorkGroupSize(address()); }
     /** @return the value at the specified index of the {@code maxWorkGroupSize} field. */
-    @NativeType("uint32_t")
-    public int maxWorkGroupSize(int index) { return nmaxWorkGroupSize(address(), index); }
+    public @NativeType("uint32_t") int maxWorkGroupSize(int index) { return nmaxWorkGroupSize(address(), index); }
     /** @return the value of the {@code maxOutputClusterCount} field. */
-    @NativeType("uint32_t")
-    public int maxOutputClusterCount() { return nmaxOutputClusterCount(address()); }
+    public @NativeType("uint32_t") int maxOutputClusterCount() { return nmaxOutputClusterCount(address()); }
     /** @return the value of the {@code indirectBufferOffsetAlignment} field. */
-    @NativeType("VkDeviceSize")
-    public long indirectBufferOffsetAlignment() { return nindirectBufferOffsetAlignment(address()); }
+    public @NativeType("VkDeviceSize") long indirectBufferOffsetAlignment() { return nindirectBufferOffsetAlignment(address()); }
 
     /** Sets the specified value to the {@code sType} field. */
     public VkPhysicalDeviceClusterCullingShaderPropertiesHUAWEI sType(@NativeType("VkStructureType") int value) { nsType(address(), value); return this; }
@@ -126,7 +118,6 @@ public class VkPhysicalDeviceClusterCullingShaderPropertiesHUAWEI extends Struct
     ) {
         sType(sType);
         pNext(pNext);
-
         return this;
     }
 
@@ -156,7 +147,7 @@ public class VkPhysicalDeviceClusterCullingShaderPropertiesHUAWEI extends Struct
 
     /** Returns a new {@code VkPhysicalDeviceClusterCullingShaderPropertiesHUAWEI} instance allocated with {@link BufferUtils}. */
     public static VkPhysicalDeviceClusterCullingShaderPropertiesHUAWEI create() {
-        ByteBuffer container = BufferUtils.createByteBuffer(SIZEOF);
+        var container = BufferUtils.createByteBuffer(SIZEOF);
         return new VkPhysicalDeviceClusterCullingShaderPropertiesHUAWEI(memAddress(container), container);
     }
 
@@ -194,7 +185,7 @@ public class VkPhysicalDeviceClusterCullingShaderPropertiesHUAWEI extends Struct
      * @param capacity the buffer capacity
      */
     public static VkPhysicalDeviceClusterCullingShaderPropertiesHUAWEI.Buffer create(int capacity) {
-        ByteBuffer container = __create(capacity, SIZEOF);
+        var container = __create(capacity, SIZEOF);
         return new Buffer(memAddress(container), container, -1, 0, capacity, capacity);
     }
 
@@ -253,25 +244,21 @@ public class VkPhysicalDeviceClusterCullingShaderPropertiesHUAWEI extends Struct
 
     // -----------------------------------
 
-    /** Unsafe version of {@link #sType}. */
+    /** Unsafe version of {@link #sType() sType}. */
     public static int nsType(long struct) { return memGetInt(struct + VkPhysicalDeviceClusterCullingShaderPropertiesHUAWEI.STYPE); }
-    /** Unsafe version of {@link #pNext}. */
+    /** Unsafe version of {@link #pNext() pNext}. */
     public static long npNext(long struct) { return memGetAddress(struct + VkPhysicalDeviceClusterCullingShaderPropertiesHUAWEI.PNEXT); }
-    /** Unsafe version of {@link #maxWorkGroupCount}. */
+    /** Unsafe version of {@link #maxWorkGroupCount() maxWorkGroupCount}. */
     public static IntBuffer nmaxWorkGroupCount(long struct) { return memIntBuffer(struct + VkPhysicalDeviceClusterCullingShaderPropertiesHUAWEI.MAXWORKGROUPCOUNT, 3); }
     /** Unsafe version of {@link #maxWorkGroupCount(int) maxWorkGroupCount}. */
-    public static int nmaxWorkGroupCount(long struct, int index) {
-        return memGetInt(struct + VkPhysicalDeviceClusterCullingShaderPropertiesHUAWEI.MAXWORKGROUPCOUNT + check(index, 3) * 4);
-    }
-    /** Unsafe version of {@link #maxWorkGroupSize}. */
+    public static int nmaxWorkGroupCount(long struct, int index) { return memGetInt(struct + VkPhysicalDeviceClusterCullingShaderPropertiesHUAWEI.MAXWORKGROUPCOUNT + check(index, 3) * 4); }
+    /** Unsafe version of {@link #maxWorkGroupSize() maxWorkGroupSize}. */
     public static IntBuffer nmaxWorkGroupSize(long struct) { return memIntBuffer(struct + VkPhysicalDeviceClusterCullingShaderPropertiesHUAWEI.MAXWORKGROUPSIZE, 3); }
     /** Unsafe version of {@link #maxWorkGroupSize(int) maxWorkGroupSize}. */
-    public static int nmaxWorkGroupSize(long struct, int index) {
-        return memGetInt(struct + VkPhysicalDeviceClusterCullingShaderPropertiesHUAWEI.MAXWORKGROUPSIZE + check(index, 3) * 4);
-    }
-    /** Unsafe version of {@link #maxOutputClusterCount}. */
+    public static int nmaxWorkGroupSize(long struct, int index) { return memGetInt(struct + VkPhysicalDeviceClusterCullingShaderPropertiesHUAWEI.MAXWORKGROUPSIZE + check(index, 3) * 4); }
+    /** Unsafe version of {@link #maxOutputClusterCount() maxOutputClusterCount}. */
     public static int nmaxOutputClusterCount(long struct) { return memGetInt(struct + VkPhysicalDeviceClusterCullingShaderPropertiesHUAWEI.MAXOUTPUTCLUSTERCOUNT); }
-    /** Unsafe version of {@link #indirectBufferOffsetAlignment}. */
+    /** Unsafe version of {@link #indirectBufferOffsetAlignment() indirectBufferOffsetAlignment}. */
     public static long nindirectBufferOffsetAlignment(long struct) { return memGetLong(struct + VkPhysicalDeviceClusterCullingShaderPropertiesHUAWEI.INDIRECTBUFFEROFFSETALIGNMENT); }
 
     /** Unsafe version of {@link #sType(int) sType}. */
@@ -323,29 +310,21 @@ public class VkPhysicalDeviceClusterCullingShaderPropertiesHUAWEI extends Struct
         }
 
         /** @return the value of the {@code sType} field. */
-        @NativeType("VkStructureType")
-        public int sType() { return VkPhysicalDeviceClusterCullingShaderPropertiesHUAWEI.nsType(address()); }
+        public @NativeType("VkStructureType") int sType() { return VkPhysicalDeviceClusterCullingShaderPropertiesHUAWEI.nsType(address()); }
         /** @return the value of the {@code pNext} field. */
-        @NativeType("void *")
-        public long pNext() { return VkPhysicalDeviceClusterCullingShaderPropertiesHUAWEI.npNext(address()); }
+        public @NativeType("void *") long pNext() { return VkPhysicalDeviceClusterCullingShaderPropertiesHUAWEI.npNext(address()); }
         /** @return a {@link IntBuffer} view of the {@code maxWorkGroupCount} field. */
-        @NativeType("uint32_t[3]")
-        public IntBuffer maxWorkGroupCount() { return VkPhysicalDeviceClusterCullingShaderPropertiesHUAWEI.nmaxWorkGroupCount(address()); }
+        public @NativeType("uint32_t[3]") IntBuffer maxWorkGroupCount() { return VkPhysicalDeviceClusterCullingShaderPropertiesHUAWEI.nmaxWorkGroupCount(address()); }
         /** @return the value at the specified index of the {@code maxWorkGroupCount} field. */
-        @NativeType("uint32_t")
-        public int maxWorkGroupCount(int index) { return VkPhysicalDeviceClusterCullingShaderPropertiesHUAWEI.nmaxWorkGroupCount(address(), index); }
+        public @NativeType("uint32_t") int maxWorkGroupCount(int index) { return VkPhysicalDeviceClusterCullingShaderPropertiesHUAWEI.nmaxWorkGroupCount(address(), index); }
         /** @return a {@link IntBuffer} view of the {@code maxWorkGroupSize} field. */
-        @NativeType("uint32_t[3]")
-        public IntBuffer maxWorkGroupSize() { return VkPhysicalDeviceClusterCullingShaderPropertiesHUAWEI.nmaxWorkGroupSize(address()); }
+        public @NativeType("uint32_t[3]") IntBuffer maxWorkGroupSize() { return VkPhysicalDeviceClusterCullingShaderPropertiesHUAWEI.nmaxWorkGroupSize(address()); }
         /** @return the value at the specified index of the {@code maxWorkGroupSize} field. */
-        @NativeType("uint32_t")
-        public int maxWorkGroupSize(int index) { return VkPhysicalDeviceClusterCullingShaderPropertiesHUAWEI.nmaxWorkGroupSize(address(), index); }
+        public @NativeType("uint32_t") int maxWorkGroupSize(int index) { return VkPhysicalDeviceClusterCullingShaderPropertiesHUAWEI.nmaxWorkGroupSize(address(), index); }
         /** @return the value of the {@code maxOutputClusterCount} field. */
-        @NativeType("uint32_t")
-        public int maxOutputClusterCount() { return VkPhysicalDeviceClusterCullingShaderPropertiesHUAWEI.nmaxOutputClusterCount(address()); }
+        public @NativeType("uint32_t") int maxOutputClusterCount() { return VkPhysicalDeviceClusterCullingShaderPropertiesHUAWEI.nmaxOutputClusterCount(address()); }
         /** @return the value of the {@code indirectBufferOffsetAlignment} field. */
-        @NativeType("VkDeviceSize")
-        public long indirectBufferOffsetAlignment() { return VkPhysicalDeviceClusterCullingShaderPropertiesHUAWEI.nindirectBufferOffsetAlignment(address()); }
+        public @NativeType("VkDeviceSize") long indirectBufferOffsetAlignment() { return VkPhysicalDeviceClusterCullingShaderPropertiesHUAWEI.nindirectBufferOffsetAlignment(address()); }
 
         /** Sets the specified value to the {@code sType} field. */
         public VkPhysicalDeviceClusterCullingShaderPropertiesHUAWEI.Buffer sType(@NativeType("VkStructureType") int value) { VkPhysicalDeviceClusterCullingShaderPropertiesHUAWEI.nsType(address(), value); return this; }

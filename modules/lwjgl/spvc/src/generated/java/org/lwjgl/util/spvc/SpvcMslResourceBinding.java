@@ -13,7 +13,6 @@ import org.lwjgl.*;
 import org.lwjgl.system.*;
 
 import static org.lwjgl.system.MemoryUtil.*;
-import static org.lwjgl.system.MemoryStack.*;
 
 /**
  * <pre>{@code
@@ -45,7 +44,7 @@ public class SpvcMslResourceBinding extends Struct<SpvcMslResourceBinding> imple
         MSL_SAMPLER;
 
     static {
-        Layout layout = __struct(
+        var layout = __struct(
             __member(4),
             __member(4),
             __member(4),
@@ -81,30 +80,25 @@ public class SpvcMslResourceBinding extends Struct<SpvcMslResourceBinding> imple
      * <p>The created instance holds a strong reference to the container object.</p>
      */
     public SpvcMslResourceBinding(ByteBuffer container) {
-        super(memAddress(container), __checkContainer(container, SIZEOF));
+        __checkContainer(container, SIZEOF);
+        super(memAddress(container), container);
     }
 
     @Override
     public int sizeof() { return SIZEOF; }
 
     /** @return the value of the {@code stage} field. */
-    @NativeType("SpvExecutionModel")
-    public int stage() { return nstage(address()); }
+    public @NativeType("SpvExecutionModel") int stage() { return nstage(address()); }
     /** @return the value of the {@code desc_set} field. */
-    @NativeType("unsigned int")
-    public int desc_set() { return ndesc_set(address()); }
+    public @NativeType("unsigned int") int desc_set() { return ndesc_set(address()); }
     /** @return the value of the {@code binding} field. */
-    @NativeType("unsigned int")
-    public int binding() { return nbinding(address()); }
+    public @NativeType("unsigned int") int binding() { return nbinding(address()); }
     /** @return the value of the {@code msl_buffer} field. */
-    @NativeType("unsigned int")
-    public int msl_buffer() { return nmsl_buffer(address()); }
+    public @NativeType("unsigned int") int msl_buffer() { return nmsl_buffer(address()); }
     /** @return the value of the {@code msl_texture} field. */
-    @NativeType("unsigned int")
-    public int msl_texture() { return nmsl_texture(address()); }
+    public @NativeType("unsigned int") int msl_texture() { return nmsl_texture(address()); }
     /** @return the value of the {@code msl_sampler} field. */
-    @NativeType("unsigned int")
-    public int msl_sampler() { return nmsl_sampler(address()); }
+    public @NativeType("unsigned int") int msl_sampler() { return nmsl_sampler(address()); }
 
     /** Sets the specified value to the {@code stage} field. */
     public SpvcMslResourceBinding stage(@NativeType("SpvExecutionModel") int value) { nstage(address(), value); return this; }
@@ -134,7 +128,6 @@ public class SpvcMslResourceBinding extends Struct<SpvcMslResourceBinding> imple
         msl_buffer(msl_buffer);
         msl_texture(msl_texture);
         msl_sampler(msl_sampler);
-
         return this;
     }
 
@@ -164,7 +157,7 @@ public class SpvcMslResourceBinding extends Struct<SpvcMslResourceBinding> imple
 
     /** Returns a new {@code SpvcMslResourceBinding} instance allocated with {@link BufferUtils}. */
     public static SpvcMslResourceBinding create() {
-        ByteBuffer container = BufferUtils.createByteBuffer(SIZEOF);
+        var container = BufferUtils.createByteBuffer(SIZEOF);
         return new SpvcMslResourceBinding(memAddress(container), container);
     }
 
@@ -202,7 +195,7 @@ public class SpvcMslResourceBinding extends Struct<SpvcMslResourceBinding> imple
      * @param capacity the buffer capacity
      */
     public static SpvcMslResourceBinding.Buffer create(int capacity) {
-        ByteBuffer container = __create(capacity, SIZEOF);
+        var container = __create(capacity, SIZEOF);
         return new Buffer(memAddress(container), container, -1, 0, capacity, capacity);
     }
 
@@ -261,17 +254,17 @@ public class SpvcMslResourceBinding extends Struct<SpvcMslResourceBinding> imple
 
     // -----------------------------------
 
-    /** Unsafe version of {@link #stage}. */
+    /** Unsafe version of {@link #stage() stage}. */
     public static int nstage(long struct) { return memGetInt(struct + SpvcMslResourceBinding.STAGE); }
-    /** Unsafe version of {@link #desc_set}. */
+    /** Unsafe version of {@link #desc_set() desc_set}. */
     public static int ndesc_set(long struct) { return memGetInt(struct + SpvcMslResourceBinding.DESC_SET); }
-    /** Unsafe version of {@link #binding}. */
+    /** Unsafe version of {@link #binding() binding}. */
     public static int nbinding(long struct) { return memGetInt(struct + SpvcMslResourceBinding.BINDING); }
-    /** Unsafe version of {@link #msl_buffer}. */
+    /** Unsafe version of {@link #msl_buffer() msl_buffer}. */
     public static int nmsl_buffer(long struct) { return memGetInt(struct + SpvcMslResourceBinding.MSL_BUFFER); }
-    /** Unsafe version of {@link #msl_texture}. */
+    /** Unsafe version of {@link #msl_texture() msl_texture}. */
     public static int nmsl_texture(long struct) { return memGetInt(struct + SpvcMslResourceBinding.MSL_TEXTURE); }
-    /** Unsafe version of {@link #msl_sampler}. */
+    /** Unsafe version of {@link #msl_sampler() msl_sampler}. */
     public static int nmsl_sampler(long struct) { return memGetInt(struct + SpvcMslResourceBinding.MSL_SAMPLER); }
 
     /** Unsafe version of {@link #stage(int) stage}. */
@@ -331,23 +324,17 @@ public class SpvcMslResourceBinding extends Struct<SpvcMslResourceBinding> imple
         }
 
         /** @return the value of the {@code stage} field. */
-        @NativeType("SpvExecutionModel")
-        public int stage() { return SpvcMslResourceBinding.nstage(address()); }
+        public @NativeType("SpvExecutionModel") int stage() { return SpvcMslResourceBinding.nstage(address()); }
         /** @return the value of the {@code desc_set} field. */
-        @NativeType("unsigned int")
-        public int desc_set() { return SpvcMslResourceBinding.ndesc_set(address()); }
+        public @NativeType("unsigned int") int desc_set() { return SpvcMslResourceBinding.ndesc_set(address()); }
         /** @return the value of the {@code binding} field. */
-        @NativeType("unsigned int")
-        public int binding() { return SpvcMslResourceBinding.nbinding(address()); }
+        public @NativeType("unsigned int") int binding() { return SpvcMslResourceBinding.nbinding(address()); }
         /** @return the value of the {@code msl_buffer} field. */
-        @NativeType("unsigned int")
-        public int msl_buffer() { return SpvcMslResourceBinding.nmsl_buffer(address()); }
+        public @NativeType("unsigned int") int msl_buffer() { return SpvcMslResourceBinding.nmsl_buffer(address()); }
         /** @return the value of the {@code msl_texture} field. */
-        @NativeType("unsigned int")
-        public int msl_texture() { return SpvcMslResourceBinding.nmsl_texture(address()); }
+        public @NativeType("unsigned int") int msl_texture() { return SpvcMslResourceBinding.nmsl_texture(address()); }
         /** @return the value of the {@code msl_sampler} field. */
-        @NativeType("unsigned int")
-        public int msl_sampler() { return SpvcMslResourceBinding.nmsl_sampler(address()); }
+        public @NativeType("unsigned int") int msl_sampler() { return SpvcMslResourceBinding.nmsl_sampler(address()); }
 
         /** Sets the specified value to the {@code stage} field. */
         public SpvcMslResourceBinding.Buffer stage(@NativeType("SpvExecutionModel") int value) { SpvcMslResourceBinding.nstage(address(), value); return this; }

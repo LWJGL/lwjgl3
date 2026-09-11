@@ -14,7 +14,6 @@ import org.lwjgl.system.*;
 
 import static org.lwjgl.system.Checks.*;
 import static org.lwjgl.system.MemoryUtil.*;
-import static org.lwjgl.system.MemoryStack.*;
 
 /**
  * <pre><code>
@@ -37,7 +36,7 @@ public class XrBaseOutStructure extends Struct<XrBaseOutStructure> implements Na
         NEXT;
 
     static {
-        Layout layout = __struct(
+        var layout = __struct(
             __member(4),
             __member(POINTER_SIZE)
         );
@@ -65,18 +64,17 @@ public class XrBaseOutStructure extends Struct<XrBaseOutStructure> implements Na
      * <p>The created instance holds a strong reference to the container object.</p>
      */
     public XrBaseOutStructure(ByteBuffer container) {
-        super(memAddress(container), __checkContainer(container, SIZEOF));
+        __checkContainer(container, SIZEOF);
+        super(memAddress(container), container);
     }
 
     @Override
     public int sizeof() { return SIZEOF; }
 
     /** @return the value of the {@code type} field. */
-    @NativeType("XrStructureType")
-    public int type() { return ntype(address()); }
+    public @NativeType("XrStructureType") int type() { return ntype(address()); }
     /** @return a {@link XrBaseOutStructure} view of the struct pointed to by the {@code next} field. */
-    @NativeType("XrBaseOutStructure *")
-    public XrBaseOutStructure next() { return nnext(address()); }
+    public @NativeType("XrBaseOutStructure *") XrBaseOutStructure next() { return nnext(address()); }
 
     /** Sets the specified value to the {@code type} field. */
     public XrBaseOutStructure type(@NativeType("XrStructureType") int value) { ntype(address(), value); return this; }
@@ -90,7 +88,6 @@ public class XrBaseOutStructure extends Struct<XrBaseOutStructure> implements Na
     ) {
         type(type);
         next(next);
-
         return this;
     }
 
@@ -120,7 +117,7 @@ public class XrBaseOutStructure extends Struct<XrBaseOutStructure> implements Na
 
     /** Returns a new {@code XrBaseOutStructure} instance allocated with {@link BufferUtils}. */
     public static XrBaseOutStructure create() {
-        ByteBuffer container = BufferUtils.createByteBuffer(SIZEOF);
+        var container = BufferUtils.createByteBuffer(SIZEOF);
         return new XrBaseOutStructure(memAddress(container), container);
     }
 
@@ -158,7 +155,7 @@ public class XrBaseOutStructure extends Struct<XrBaseOutStructure> implements Na
      * @param capacity the buffer capacity
      */
     public static XrBaseOutStructure.Buffer create(int capacity) {
-        ByteBuffer container = __create(capacity, SIZEOF);
+        var container = __create(capacity, SIZEOF);
         return new Buffer(memAddress(container), container, -1, 0, capacity, capacity);
     }
 
@@ -217,9 +214,9 @@ public class XrBaseOutStructure extends Struct<XrBaseOutStructure> implements Na
 
     // -----------------------------------
 
-    /** Unsafe version of {@link #type}. */
+    /** Unsafe version of {@link #type() type}. */
     public static int ntype(long struct) { return memGetInt(struct + XrBaseOutStructure.TYPE); }
-    /** Unsafe version of {@link #next}. */
+    /** Unsafe version of {@link #next() next}. */
     public static XrBaseOutStructure nnext(long struct) { return XrBaseOutStructure.create(memGetAddress(struct + XrBaseOutStructure.NEXT)); }
 
     /** Unsafe version of {@link #type(int) type}. */
@@ -280,11 +277,9 @@ public class XrBaseOutStructure extends Struct<XrBaseOutStructure> implements Na
         }
 
         /** @return the value of the {@code type} field. */
-        @NativeType("XrStructureType")
-        public int type() { return XrBaseOutStructure.ntype(address()); }
+        public @NativeType("XrStructureType") int type() { return XrBaseOutStructure.ntype(address()); }
         /** @return a {@link XrBaseOutStructure} view of the struct pointed to by the {@code next} field. */
-        @NativeType("XrBaseOutStructure *")
-        public XrBaseOutStructure next() { return XrBaseOutStructure.nnext(address()); }
+        public @NativeType("XrBaseOutStructure *") XrBaseOutStructure next() { return XrBaseOutStructure.nnext(address()); }
 
         /** Sets the specified value to the {@code type} field. */
         public XrBaseOutStructure.Buffer type(@NativeType("XrStructureType") int value) { XrBaseOutStructure.ntype(address(), value); return this; }

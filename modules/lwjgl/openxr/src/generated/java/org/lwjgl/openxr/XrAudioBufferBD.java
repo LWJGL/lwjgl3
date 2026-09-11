@@ -14,7 +14,6 @@ import org.lwjgl.system.*;
 
 import static org.lwjgl.system.Checks.*;
 import static org.lwjgl.system.MemoryUtil.*;
-import static org.lwjgl.system.MemoryStack.*;
 
 /**
  * <pre>{@code
@@ -45,7 +44,7 @@ public class XrAudioBufferBD extends Struct<XrAudioBufferBD> implements NativeRe
         BUFFER;
 
     static {
-        Layout layout = __struct(
+        var layout = __struct(
             __member(4),
             __member(POINTER_SIZE),
             __member(4),
@@ -81,30 +80,25 @@ public class XrAudioBufferBD extends Struct<XrAudioBufferBD> implements NativeRe
      * <p>The created instance holds a strong reference to the container object.</p>
      */
     public XrAudioBufferBD(ByteBuffer container) {
-        super(memAddress(container), __checkContainer(container, SIZEOF));
+        __checkContainer(container, SIZEOF);
+        super(memAddress(container), container);
     }
 
     @Override
     public int sizeof() { return SIZEOF; }
 
     /** @return the value of the {@code type} field. */
-    @NativeType("XrStructureType")
-    public int type() { return ntype(address()); }
+    public @NativeType("XrStructureType") int type() { return ntype(address()); }
     /** @return the value of the {@code next} field. */
-    @NativeType("void const *")
-    public long next() { return nnext(address()); }
+    public @NativeType("void const *") long next() { return nnext(address()); }
     /** @return the value of the {@code channelLayout} field. */
-    @NativeType("XrAudioBufferChannelLayoutBD")
-    public int channelLayout() { return nchannelLayout(address()); }
+    public @NativeType("XrAudioBufferChannelLayoutBD") int channelLayout() { return nchannelLayout(address()); }
     /** @return the value of the {@code bufferChannels} field. */
-    @NativeType("uint32_t")
-    public int bufferChannels() { return nbufferChannels(address()); }
+    public @NativeType("uint32_t") int bufferChannels() { return nbufferChannels(address()); }
     /** @return the value of the {@code bufferLength} field. */
-    @NativeType("uint32_t")
-    public int bufferLength() { return nbufferLength(address()); }
+    public @NativeType("uint32_t") int bufferLength() { return nbufferLength(address()); }
     /** @return a {@link FloatBuffer} view of the data pointed to by the {@code buffer} field. */
-    @NativeType("float *")
-    public FloatBuffer buffer() { return nbuffer(address()); }
+    public @NativeType("float *") FloatBuffer buffer() { return nbuffer(address()); }
 
     /** Sets the specified value to the {@code type} field. */
     public XrAudioBufferBD type(@NativeType("XrStructureType") int value) { ntype(address(), value); return this; }
@@ -132,7 +126,6 @@ public class XrAudioBufferBD extends Struct<XrAudioBufferBD> implements NativeRe
         channelLayout(channelLayout);
         bufferChannels(bufferChannels);
         buffer(buffer);
-
         return this;
     }
 
@@ -162,7 +155,7 @@ public class XrAudioBufferBD extends Struct<XrAudioBufferBD> implements NativeRe
 
     /** Returns a new {@code XrAudioBufferBD} instance allocated with {@link BufferUtils}. */
     public static XrAudioBufferBD create() {
-        ByteBuffer container = BufferUtils.createByteBuffer(SIZEOF);
+        var container = BufferUtils.createByteBuffer(SIZEOF);
         return new XrAudioBufferBD(memAddress(container), container);
     }
 
@@ -200,7 +193,7 @@ public class XrAudioBufferBD extends Struct<XrAudioBufferBD> implements NativeRe
      * @param capacity the buffer capacity
      */
     public static XrAudioBufferBD.Buffer create(int capacity) {
-        ByteBuffer container = __create(capacity, SIZEOF);
+        var container = __create(capacity, SIZEOF);
         return new Buffer(memAddress(container), container, -1, 0, capacity, capacity);
     }
 
@@ -259,15 +252,15 @@ public class XrAudioBufferBD extends Struct<XrAudioBufferBD> implements NativeRe
 
     // -----------------------------------
 
-    /** Unsafe version of {@link #type}. */
+    /** Unsafe version of {@link #type() type}. */
     public static int ntype(long struct) { return memGetInt(struct + XrAudioBufferBD.TYPE); }
-    /** Unsafe version of {@link #next}. */
+    /** Unsafe version of {@link #next() next}. */
     public static long nnext(long struct) { return memGetAddress(struct + XrAudioBufferBD.NEXT); }
-    /** Unsafe version of {@link #channelLayout}. */
+    /** Unsafe version of {@link #channelLayout() channelLayout}. */
     public static int nchannelLayout(long struct) { return memGetInt(struct + XrAudioBufferBD.CHANNELLAYOUT); }
-    /** Unsafe version of {@link #bufferChannels}. */
+    /** Unsafe version of {@link #bufferChannels() bufferChannels}. */
     public static int nbufferChannels(long struct) { return memGetInt(struct + XrAudioBufferBD.BUFFERCHANNELS); }
-    /** Unsafe version of {@link #bufferLength}. */
+    /** Unsafe version of {@link #bufferLength() bufferLength}. */
     public static int nbufferLength(long struct) { return memGetInt(struct + XrAudioBufferBD.BUFFERLENGTH); }
     /** Unsafe version of {@link #buffer() buffer}. */
     public static FloatBuffer nbuffer(long struct) { return memFloatBuffer(memGetAddress(struct + XrAudioBufferBD.BUFFER), nbufferLength(struct)); }
@@ -283,7 +276,10 @@ public class XrAudioBufferBD extends Struct<XrAudioBufferBD> implements NativeRe
     /** Sets the specified value to the {@code bufferLength} field of the specified {@code struct}. */
     public static void nbufferLength(long struct, int value) { memPutInt(struct + XrAudioBufferBD.BUFFERLENGTH, value); }
     /** Unsafe version of {@link #buffer(FloatBuffer) buffer}. */
-    public static void nbuffer(long struct, FloatBuffer value) { memPutAddress(struct + XrAudioBufferBD.BUFFER, memAddress(value)); nbufferLength(struct, value.remaining()); }
+    public static void nbuffer(long struct, FloatBuffer value) {
+        memPutAddress(struct + XrAudioBufferBD.BUFFER, memAddress(value));
+        nbufferLength(struct, value.remaining());
+    }
 
     /**
      * Validates pointer members that should not be {@code NULL}.
@@ -338,23 +334,17 @@ public class XrAudioBufferBD extends Struct<XrAudioBufferBD> implements NativeRe
         }
 
         /** @return the value of the {@code type} field. */
-        @NativeType("XrStructureType")
-        public int type() { return XrAudioBufferBD.ntype(address()); }
+        public @NativeType("XrStructureType") int type() { return XrAudioBufferBD.ntype(address()); }
         /** @return the value of the {@code next} field. */
-        @NativeType("void const *")
-        public long next() { return XrAudioBufferBD.nnext(address()); }
+        public @NativeType("void const *") long next() { return XrAudioBufferBD.nnext(address()); }
         /** @return the value of the {@code channelLayout} field. */
-        @NativeType("XrAudioBufferChannelLayoutBD")
-        public int channelLayout() { return XrAudioBufferBD.nchannelLayout(address()); }
+        public @NativeType("XrAudioBufferChannelLayoutBD") int channelLayout() { return XrAudioBufferBD.nchannelLayout(address()); }
         /** @return the value of the {@code bufferChannels} field. */
-        @NativeType("uint32_t")
-        public int bufferChannels() { return XrAudioBufferBD.nbufferChannels(address()); }
+        public @NativeType("uint32_t") int bufferChannels() { return XrAudioBufferBD.nbufferChannels(address()); }
         /** @return the value of the {@code bufferLength} field. */
-        @NativeType("uint32_t")
-        public int bufferLength() { return XrAudioBufferBD.nbufferLength(address()); }
+        public @NativeType("uint32_t") int bufferLength() { return XrAudioBufferBD.nbufferLength(address()); }
         /** @return a {@link FloatBuffer} view of the data pointed to by the {@code buffer} field. */
-        @NativeType("float *")
-        public FloatBuffer buffer() { return XrAudioBufferBD.nbuffer(address()); }
+        public @NativeType("float *") FloatBuffer buffer() { return XrAudioBufferBD.nbuffer(address()); }
 
         /** Sets the specified value to the {@code type} field. */
         public XrAudioBufferBD.Buffer type(@NativeType("XrStructureType") int value) { XrAudioBufferBD.ntype(address(), value); return this; }

@@ -22,7 +22,7 @@ import static org.lwjgl.system.MemoryUtil.*;
  * }</code></pre>
  */
 @NativeType("struct nk_config_stack_user_font")
-class NkConfigStackUserFont extends Struct<NkConfigStackUserFont> {
+public class NkConfigStackUserFont extends Struct<NkConfigStackUserFont> {
 
     /** The struct size in bytes. */
     public static final int SIZEOF;
@@ -38,7 +38,7 @@ class NkConfigStackUserFont extends Struct<NkConfigStackUserFont> {
     static {
         NkConfigStackUserFontElement.createSafe(NULL);
 
-        Layout layout = __struct(
+        var layout = __struct(
             __member(4),
             __array(NkConfigStackUserFontElement.SIZEOF, NkConfigStackUserFontElement.ALIGNOF, 8)
         );
@@ -65,8 +65,9 @@ class NkConfigStackUserFont extends Struct<NkConfigStackUserFont> {
      *
      * <p>The created instance holds a strong reference to the container object.</p>
      */
-    NkConfigStackUserFont(ByteBuffer container) {
-        super(memAddress(container), __checkContainer(container, SIZEOF));
+    public NkConfigStackUserFont(ByteBuffer container) {
+        __checkContainer(container, SIZEOF);
+        super(memAddress(container), container);
     }
 
     @Override
@@ -75,11 +76,9 @@ class NkConfigStackUserFont extends Struct<NkConfigStackUserFont> {
     /** @return the value of the {@code head} field. */
     public int head() { return nhead(address()); }
     /** @return a {@link NkConfigStackUserFontElement}.Buffer view of the {@code elements} field. */
-    @NativeType("struct nk_config_stack_user_font_element[8]")
-    public NkConfigStackUserFontElement.Buffer elements() { return nelements(address()); }
+    public @NativeType("struct nk_config_stack_user_font_element[8]") NkConfigStackUserFontElement.Buffer elements() { return nelements(address()); }
     /** @return a {@link NkConfigStackUserFontElement} view of the struct at the specified index of the {@code elements} field. */
-    @NativeType("struct nk_config_stack_user_font_element")
-    public NkConfigStackUserFontElement elements(int index) { return nelements(address(), index); }
+    public @NativeType("struct nk_config_stack_user_font_element") NkConfigStackUserFontElement elements(int index) { return nelements(address(), index); }
 
     // -----------------------------------
 
@@ -110,14 +109,12 @@ class NkConfigStackUserFont extends Struct<NkConfigStackUserFont> {
 
     // -----------------------------------
 
-    /** Unsafe version of {@link #head}. */
+    /** Unsafe version of {@link #head() head}. */
     public static int nhead(long struct) { return memGetInt(struct + NkConfigStackUserFont.HEAD); }
-    /** Unsafe version of {@link #elements}. */
+    /** Unsafe version of {@link #elements() elements}. */
     public static NkConfigStackUserFontElement.Buffer nelements(long struct) { return NkConfigStackUserFontElement.create(struct + NkConfigStackUserFont.ELEMENTS, 8); }
     /** Unsafe version of {@link #elements(int) elements}. */
-    public static NkConfigStackUserFontElement nelements(long struct, int index) {
-        return NkConfigStackUserFontElement.create(struct + NkConfigStackUserFont.ELEMENTS + check(index, 8) * NkConfigStackUserFontElement.SIZEOF);
-    }
+    public static NkConfigStackUserFontElement nelements(long struct, int index) { return NkConfigStackUserFontElement.create(struct + NkConfigStackUserFont.ELEMENTS + check(index, 8) * NkConfigStackUserFontElement.SIZEOF); }
 
     // -----------------------------------
 
@@ -165,11 +162,9 @@ class NkConfigStackUserFont extends Struct<NkConfigStackUserFont> {
         /** @return the value of the {@code head} field. */
         public int head() { return NkConfigStackUserFont.nhead(address()); }
         /** @return a {@link NkConfigStackUserFontElement}.Buffer view of the {@code elements} field. */
-        @NativeType("struct nk_config_stack_user_font_element[8]")
-        public NkConfigStackUserFontElement.Buffer elements() { return NkConfigStackUserFont.nelements(address()); }
+        public @NativeType("struct nk_config_stack_user_font_element[8]") NkConfigStackUserFontElement.Buffer elements() { return NkConfigStackUserFont.nelements(address()); }
         /** @return a {@link NkConfigStackUserFontElement} view of the struct at the specified index of the {@code elements} field. */
-        @NativeType("struct nk_config_stack_user_font_element")
-        public NkConfigStackUserFontElement elements(int index) { return NkConfigStackUserFont.nelements(address(), index); }
+        public @NativeType("struct nk_config_stack_user_font_element") NkConfigStackUserFontElement elements(int index) { return NkConfigStackUserFont.nelements(address(), index); }
 
     }
 

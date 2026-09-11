@@ -13,7 +13,6 @@ import org.lwjgl.*;
 import org.lwjgl.system.*;
 
 import static org.lwjgl.system.MemoryUtil.*;
-import static org.lwjgl.system.MemoryStack.*;
 
 /**
  * <pre>{@code
@@ -38,7 +37,7 @@ public class XrSystemPassthroughCameraStatePropertiesANDROID extends Struct<XrSy
         SUPPORTSPASSTHROUGHCAMERASTATE;
 
     static {
-        Layout layout = __struct(
+        var layout = __struct(
             __member(4),
             __member(POINTER_SIZE),
             __member(4)
@@ -68,21 +67,19 @@ public class XrSystemPassthroughCameraStatePropertiesANDROID extends Struct<XrSy
      * <p>The created instance holds a strong reference to the container object.</p>
      */
     public XrSystemPassthroughCameraStatePropertiesANDROID(ByteBuffer container) {
-        super(memAddress(container), __checkContainer(container, SIZEOF));
+        __checkContainer(container, SIZEOF);
+        super(memAddress(container), container);
     }
 
     @Override
     public int sizeof() { return SIZEOF; }
 
     /** @return the value of the {@code type} field. */
-    @NativeType("XrStructureType")
-    public int type() { return ntype(address()); }
+    public @NativeType("XrStructureType") int type() { return ntype(address()); }
     /** @return the value of the {@code next} field. */
-    @NativeType("void *")
-    public long next() { return nnext(address()); }
+    public @NativeType("void *") long next() { return nnext(address()); }
     /** @return the value of the {@code supportsPassthroughCameraState} field. */
-    @NativeType("XrBool32")
-    public boolean supportsPassthroughCameraState() { return nsupportsPassthroughCameraState(address()) != 0; }
+    public @NativeType("XrBool32") boolean supportsPassthroughCameraState() { return nsupportsPassthroughCameraState(address()) != 0; }
 
     /** Sets the specified value to the {@code type} field. */
     public XrSystemPassthroughCameraStatePropertiesANDROID type(@NativeType("XrStructureType") int value) { ntype(address(), value); return this; }
@@ -98,7 +95,6 @@ public class XrSystemPassthroughCameraStatePropertiesANDROID extends Struct<XrSy
     ) {
         type(type);
         next(next);
-
         return this;
     }
 
@@ -128,7 +124,7 @@ public class XrSystemPassthroughCameraStatePropertiesANDROID extends Struct<XrSy
 
     /** Returns a new {@code XrSystemPassthroughCameraStatePropertiesANDROID} instance allocated with {@link BufferUtils}. */
     public static XrSystemPassthroughCameraStatePropertiesANDROID create() {
-        ByteBuffer container = BufferUtils.createByteBuffer(SIZEOF);
+        var container = BufferUtils.createByteBuffer(SIZEOF);
         return new XrSystemPassthroughCameraStatePropertiesANDROID(memAddress(container), container);
     }
 
@@ -166,7 +162,7 @@ public class XrSystemPassthroughCameraStatePropertiesANDROID extends Struct<XrSy
      * @param capacity the buffer capacity
      */
     public static XrSystemPassthroughCameraStatePropertiesANDROID.Buffer create(int capacity) {
-        ByteBuffer container = __create(capacity, SIZEOF);
+        var container = __create(capacity, SIZEOF);
         return new Buffer(memAddress(container), container, -1, 0, capacity, capacity);
     }
 
@@ -225,11 +221,11 @@ public class XrSystemPassthroughCameraStatePropertiesANDROID extends Struct<XrSy
 
     // -----------------------------------
 
-    /** Unsafe version of {@link #type}. */
+    /** Unsafe version of {@link #type() type}. */
     public static int ntype(long struct) { return memGetInt(struct + XrSystemPassthroughCameraStatePropertiesANDROID.TYPE); }
-    /** Unsafe version of {@link #next}. */
+    /** Unsafe version of {@link #next() next}. */
     public static long nnext(long struct) { return memGetAddress(struct + XrSystemPassthroughCameraStatePropertiesANDROID.NEXT); }
-    /** Unsafe version of {@link #supportsPassthroughCameraState}. */
+    /** Unsafe version of {@link #supportsPassthroughCameraState() supportsPassthroughCameraState}. */
     public static int nsupportsPassthroughCameraState(long struct) { return memGetInt(struct + XrSystemPassthroughCameraStatePropertiesANDROID.SUPPORTSPASSTHROUGHCAMERASTATE); }
 
     /** Unsafe version of {@link #type(int) type}. */
@@ -281,14 +277,11 @@ public class XrSystemPassthroughCameraStatePropertiesANDROID extends Struct<XrSy
         }
 
         /** @return the value of the {@code type} field. */
-        @NativeType("XrStructureType")
-        public int type() { return XrSystemPassthroughCameraStatePropertiesANDROID.ntype(address()); }
+        public @NativeType("XrStructureType") int type() { return XrSystemPassthroughCameraStatePropertiesANDROID.ntype(address()); }
         /** @return the value of the {@code next} field. */
-        @NativeType("void *")
-        public long next() { return XrSystemPassthroughCameraStatePropertiesANDROID.nnext(address()); }
+        public @NativeType("void *") long next() { return XrSystemPassthroughCameraStatePropertiesANDROID.nnext(address()); }
         /** @return the value of the {@code supportsPassthroughCameraState} field. */
-        @NativeType("XrBool32")
-        public boolean supportsPassthroughCameraState() { return XrSystemPassthroughCameraStatePropertiesANDROID.nsupportsPassthroughCameraState(address()) != 0; }
+        public @NativeType("XrBool32") boolean supportsPassthroughCameraState() { return XrSystemPassthroughCameraStatePropertiesANDROID.nsupportsPassthroughCameraState(address()) != 0; }
 
         /** Sets the specified value to the {@code type} field. */
         public XrSystemPassthroughCameraStatePropertiesANDROID.Buffer type(@NativeType("XrStructureType") int value) { XrSystemPassthroughCameraStatePropertiesANDROID.ntype(address(), value); return this; }

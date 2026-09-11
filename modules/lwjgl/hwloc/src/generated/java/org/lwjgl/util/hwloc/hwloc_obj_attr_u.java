@@ -13,7 +13,6 @@ import org.lwjgl.*;
 import org.lwjgl.system.*;
 
 import static org.lwjgl.system.MemoryUtil.*;
-import static org.lwjgl.system.MemoryStack.*;
 
 /**
  * <pre><code>
@@ -55,7 +54,7 @@ public class hwloc_obj_attr_u extends Struct<hwloc_obj_attr_u> implements Native
         hwloc_bridge_attr_s.createSafe(NULL);
         hwloc_osdev_attr_s.createSafe(NULL);
 
-        Layout layout = __union(
+        var layout = __union(
             __member(hwloc_core_attr_s.SIZEOF, hwloc_core_attr_s.ALIGNOF),
             __member(hwloc_numanode_attr_s.SIZEOF, hwloc_numanode_attr_s.ALIGNOF),
             __member(hwloc_cache_attr_s.SIZEOF, hwloc_cache_attr_s.ALIGNOF),
@@ -93,7 +92,8 @@ public class hwloc_obj_attr_u extends Struct<hwloc_obj_attr_u> implements Native
      * <p>The created instance holds a strong reference to the container object.</p>
      */
     public hwloc_obj_attr_u(ByteBuffer container) {
-        super(memAddress(container), __checkContainer(container, SIZEOF));
+        __checkContainer(container, SIZEOF);
+        super(memAddress(container), container);
     }
 
     @Override
@@ -128,7 +128,7 @@ public class hwloc_obj_attr_u extends Struct<hwloc_obj_attr_u> implements Native
 
     /** Returns a new {@code hwloc_obj_attr_u} instance allocated with {@link BufferUtils}. */
     public static hwloc_obj_attr_u create() {
-        ByteBuffer container = BufferUtils.createByteBuffer(SIZEOF);
+        var container = BufferUtils.createByteBuffer(SIZEOF);
         return new hwloc_obj_attr_u(memAddress(container), container);
     }
 
@@ -166,7 +166,7 @@ public class hwloc_obj_attr_u extends Struct<hwloc_obj_attr_u> implements Native
      * @param capacity the buffer capacity
      */
     public static hwloc_obj_attr_u.Buffer create(int capacity) {
-        ByteBuffer container = __create(capacity, SIZEOF);
+        var container = __create(capacity, SIZEOF);
         return new Buffer(memAddress(container), container, -1, 0, capacity, capacity);
     }
 
@@ -225,19 +225,19 @@ public class hwloc_obj_attr_u extends Struct<hwloc_obj_attr_u> implements Native
 
     // -----------------------------------
 
-    /** Unsafe version of {@link #core}. */
+    /** Unsafe version of {@link #core() core}. */
     public static hwloc_core_attr_s ncore(long struct) { return hwloc_core_attr_s.create(struct + hwloc_obj_attr_u.CORE); }
-    /** Unsafe version of {@link #numanode}. */
+    /** Unsafe version of {@link #numanode() numanode}. */
     public static hwloc_numanode_attr_s nnumanode(long struct) { return hwloc_numanode_attr_s.create(struct + hwloc_obj_attr_u.NUMANODE); }
-    /** Unsafe version of {@link #cache}. */
+    /** Unsafe version of {@link #cache() cache}. */
     public static hwloc_cache_attr_s ncache(long struct) { return hwloc_cache_attr_s.create(struct + hwloc_obj_attr_u.CACHE); }
-    /** Unsafe version of {@link #group}. */
+    /** Unsafe version of {@link #group() group}. */
     public static hwloc_group_attr_s ngroup(long struct) { return hwloc_group_attr_s.create(struct + hwloc_obj_attr_u.GROUP); }
-    /** Unsafe version of {@link #pcidev}. */
+    /** Unsafe version of {@link #pcidev() pcidev}. */
     public static hwloc_pcidev_attr_s npcidev(long struct) { return hwloc_pcidev_attr_s.create(struct + hwloc_obj_attr_u.PCIDEV); }
-    /** Unsafe version of {@link #bridge}. */
+    /** Unsafe version of {@link #bridge() bridge}. */
     public static hwloc_bridge_attr_s nbridge(long struct) { return hwloc_bridge_attr_s.create(struct + hwloc_obj_attr_u.BRIDGE); }
-    /** Unsafe version of {@link #osdev}. */
+    /** Unsafe version of {@link #osdev() osdev}. */
     public static hwloc_osdev_attr_s nosdev(long struct) { return hwloc_osdev_attr_s.create(struct + hwloc_obj_attr_u.OSDEV); }
 
     // -----------------------------------

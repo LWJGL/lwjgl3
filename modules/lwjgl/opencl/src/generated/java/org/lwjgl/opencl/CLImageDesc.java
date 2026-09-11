@@ -13,7 +13,6 @@ import org.lwjgl.*;
 import org.lwjgl.system.*;
 
 import static org.lwjgl.system.MemoryUtil.*;
-import static org.lwjgl.system.MemoryStack.*;
 
 /**
  * <pre>{@code
@@ -57,7 +56,7 @@ public class CLImageDesc extends Struct<CLImageDesc> implements NativeResource {
         MEM_OBJECT;
 
     static {
-        Layout layout = __struct(
+        var layout = __struct(
             __member(4),
             __member(POINTER_SIZE),
             __member(POINTER_SIZE),
@@ -105,45 +104,35 @@ public class CLImageDesc extends Struct<CLImageDesc> implements NativeResource {
      * <p>The created instance holds a strong reference to the container object.</p>
      */
     public CLImageDesc(ByteBuffer container) {
-        super(memAddress(container), __checkContainer(container, SIZEOF));
+        __checkContainer(container, SIZEOF);
+        super(memAddress(container), container);
     }
 
     @Override
     public int sizeof() { return SIZEOF; }
 
     /** @return the value of the {@code image_type} field. */
-    @NativeType("cl_mem_object_type")
-    public int image_type() { return nimage_type(address()); }
+    public @NativeType("cl_mem_object_type") int image_type() { return nimage_type(address()); }
     /** @return the value of the {@code image_width} field. */
-    @NativeType("size_t")
-    public long image_width() { return nimage_width(address()); }
+    public @NativeType("size_t") long image_width() { return nimage_width(address()); }
     /** @return the value of the {@code image_height} field. */
-    @NativeType("size_t")
-    public long image_height() { return nimage_height(address()); }
+    public @NativeType("size_t") long image_height() { return nimage_height(address()); }
     /** @return the value of the {@code image_depth} field. */
-    @NativeType("size_t")
-    public long image_depth() { return nimage_depth(address()); }
+    public @NativeType("size_t") long image_depth() { return nimage_depth(address()); }
     /** @return the value of the {@code image_array_size} field. */
-    @NativeType("size_t")
-    public long image_array_size() { return nimage_array_size(address()); }
+    public @NativeType("size_t") long image_array_size() { return nimage_array_size(address()); }
     /** @return the value of the {@code image_row_pitch} field. */
-    @NativeType("size_t")
-    public long image_row_pitch() { return nimage_row_pitch(address()); }
+    public @NativeType("size_t") long image_row_pitch() { return nimage_row_pitch(address()); }
     /** @return the value of the {@code image_slice_pitch} field. */
-    @NativeType("size_t")
-    public long image_slice_pitch() { return nimage_slice_pitch(address()); }
+    public @NativeType("size_t") long image_slice_pitch() { return nimage_slice_pitch(address()); }
     /** @return the value of the {@code num_mip_levels} field. */
-    @NativeType("cl_uint")
-    public int num_mip_levels() { return nnum_mip_levels(address()); }
+    public @NativeType("cl_uint") int num_mip_levels() { return nnum_mip_levels(address()); }
     /** @return the value of the {@code num_samples} field. */
-    @NativeType("cl_uint")
-    public int num_samples() { return nnum_samples(address()); }
+    public @NativeType("cl_uint") int num_samples() { return nnum_samples(address()); }
     /** @return the value of the {@code buffer} field. */
-    @NativeType("cl_mem")
-    public long buffer() { return nbuffer(address()); }
+    public @NativeType("cl_mem") long buffer() { return nbuffer(address()); }
     /** @return the value of the {@code mem_object} field. */
-    @NativeType("cl_mem")
-    public long mem_object() { return nmem_object(address()); }
+    public @NativeType("cl_mem") long mem_object() { return nmem_object(address()); }
 
     /** Sets the specified value to the {@code image_type} field. */
     public CLImageDesc image_type(@NativeType("cl_mem_object_type") int value) { nimage_type(address(), value); return this; }
@@ -194,7 +183,7 @@ public class CLImageDesc extends Struct<CLImageDesc> implements NativeResource {
 
     /** Returns a new {@code CLImageDesc} instance allocated with {@link BufferUtils}. */
     public static CLImageDesc create() {
-        ByteBuffer container = BufferUtils.createByteBuffer(SIZEOF);
+        var container = BufferUtils.createByteBuffer(SIZEOF);
         return new CLImageDesc(memAddress(container), container);
     }
 
@@ -232,7 +221,7 @@ public class CLImageDesc extends Struct<CLImageDesc> implements NativeResource {
      * @param capacity the buffer capacity
      */
     public static CLImageDesc.Buffer create(int capacity) {
-        ByteBuffer container = __create(capacity, SIZEOF);
+        var container = __create(capacity, SIZEOF);
         return new Buffer(memAddress(container), container, -1, 0, capacity, capacity);
     }
 
@@ -291,27 +280,27 @@ public class CLImageDesc extends Struct<CLImageDesc> implements NativeResource {
 
     // -----------------------------------
 
-    /** Unsafe version of {@link #image_type}. */
+    /** Unsafe version of {@link #image_type() image_type}. */
     public static int nimage_type(long struct) { return memGetInt(struct + CLImageDesc.IMAGE_TYPE); }
-    /** Unsafe version of {@link #image_width}. */
+    /** Unsafe version of {@link #image_width() image_width}. */
     public static long nimage_width(long struct) { return memGetAddress(struct + CLImageDesc.IMAGE_WIDTH); }
-    /** Unsafe version of {@link #image_height}. */
+    /** Unsafe version of {@link #image_height() image_height}. */
     public static long nimage_height(long struct) { return memGetAddress(struct + CLImageDesc.IMAGE_HEIGHT); }
-    /** Unsafe version of {@link #image_depth}. */
+    /** Unsafe version of {@link #image_depth() image_depth}. */
     public static long nimage_depth(long struct) { return memGetAddress(struct + CLImageDesc.IMAGE_DEPTH); }
-    /** Unsafe version of {@link #image_array_size}. */
+    /** Unsafe version of {@link #image_array_size() image_array_size}. */
     public static long nimage_array_size(long struct) { return memGetAddress(struct + CLImageDesc.IMAGE_ARRAY_SIZE); }
-    /** Unsafe version of {@link #image_row_pitch}. */
+    /** Unsafe version of {@link #image_row_pitch() image_row_pitch}. */
     public static long nimage_row_pitch(long struct) { return memGetAddress(struct + CLImageDesc.IMAGE_ROW_PITCH); }
-    /** Unsafe version of {@link #image_slice_pitch}. */
+    /** Unsafe version of {@link #image_slice_pitch() image_slice_pitch}. */
     public static long nimage_slice_pitch(long struct) { return memGetAddress(struct + CLImageDesc.IMAGE_SLICE_PITCH); }
-    /** Unsafe version of {@link #num_mip_levels}. */
+    /** Unsafe version of {@link #num_mip_levels() num_mip_levels}. */
     public static int nnum_mip_levels(long struct) { return memGetInt(struct + CLImageDesc.NUM_MIP_LEVELS); }
-    /** Unsafe version of {@link #num_samples}. */
+    /** Unsafe version of {@link #num_samples() num_samples}. */
     public static int nnum_samples(long struct) { return memGetInt(struct + CLImageDesc.NUM_SAMPLES); }
-    /** Unsafe version of {@link #buffer}. */
+    /** Unsafe version of {@link #buffer() buffer}. */
     public static long nbuffer(long struct) { return memGetAddress(struct + CLImageDesc.BUFFER); }
-    /** Unsafe version of {@link #mem_object}. */
+    /** Unsafe version of {@link #mem_object() mem_object}. */
     public static long nmem_object(long struct) { return memGetAddress(struct + CLImageDesc.MEM_OBJECT); }
 
     /** Unsafe version of {@link #image_type(int) image_type}. */
@@ -381,38 +370,27 @@ public class CLImageDesc extends Struct<CLImageDesc> implements NativeResource {
         }
 
         /** @return the value of the {@code image_type} field. */
-        @NativeType("cl_mem_object_type")
-        public int image_type() { return CLImageDesc.nimage_type(address()); }
+        public @NativeType("cl_mem_object_type") int image_type() { return CLImageDesc.nimage_type(address()); }
         /** @return the value of the {@code image_width} field. */
-        @NativeType("size_t")
-        public long image_width() { return CLImageDesc.nimage_width(address()); }
+        public @NativeType("size_t") long image_width() { return CLImageDesc.nimage_width(address()); }
         /** @return the value of the {@code image_height} field. */
-        @NativeType("size_t")
-        public long image_height() { return CLImageDesc.nimage_height(address()); }
+        public @NativeType("size_t") long image_height() { return CLImageDesc.nimage_height(address()); }
         /** @return the value of the {@code image_depth} field. */
-        @NativeType("size_t")
-        public long image_depth() { return CLImageDesc.nimage_depth(address()); }
+        public @NativeType("size_t") long image_depth() { return CLImageDesc.nimage_depth(address()); }
         /** @return the value of the {@code image_array_size} field. */
-        @NativeType("size_t")
-        public long image_array_size() { return CLImageDesc.nimage_array_size(address()); }
+        public @NativeType("size_t") long image_array_size() { return CLImageDesc.nimage_array_size(address()); }
         /** @return the value of the {@code image_row_pitch} field. */
-        @NativeType("size_t")
-        public long image_row_pitch() { return CLImageDesc.nimage_row_pitch(address()); }
+        public @NativeType("size_t") long image_row_pitch() { return CLImageDesc.nimage_row_pitch(address()); }
         /** @return the value of the {@code image_slice_pitch} field. */
-        @NativeType("size_t")
-        public long image_slice_pitch() { return CLImageDesc.nimage_slice_pitch(address()); }
+        public @NativeType("size_t") long image_slice_pitch() { return CLImageDesc.nimage_slice_pitch(address()); }
         /** @return the value of the {@code num_mip_levels} field. */
-        @NativeType("cl_uint")
-        public int num_mip_levels() { return CLImageDesc.nnum_mip_levels(address()); }
+        public @NativeType("cl_uint") int num_mip_levels() { return CLImageDesc.nnum_mip_levels(address()); }
         /** @return the value of the {@code num_samples} field. */
-        @NativeType("cl_uint")
-        public int num_samples() { return CLImageDesc.nnum_samples(address()); }
+        public @NativeType("cl_uint") int num_samples() { return CLImageDesc.nnum_samples(address()); }
         /** @return the value of the {@code buffer} field. */
-        @NativeType("cl_mem")
-        public long buffer() { return CLImageDesc.nbuffer(address()); }
+        public @NativeType("cl_mem") long buffer() { return CLImageDesc.nbuffer(address()); }
         /** @return the value of the {@code mem_object} field. */
-        @NativeType("cl_mem")
-        public long mem_object() { return CLImageDesc.nmem_object(address()); }
+        public @NativeType("cl_mem") long mem_object() { return CLImageDesc.nmem_object(address()); }
 
         /** Sets the specified value to the {@code image_type} field. */
         public CLImageDesc.Buffer image_type(@NativeType("cl_mem_object_type") int value) { CLImageDesc.nimage_type(address(), value); return this; }

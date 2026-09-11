@@ -13,7 +13,6 @@ import org.lwjgl.*;
 import org.lwjgl.system.*;
 
 import static org.lwjgl.system.MemoryUtil.*;
-import static org.lwjgl.system.MemoryStack.*;
 
 /**
  * <pre>{@code
@@ -38,7 +37,7 @@ public class VkMemoryGetAndroidHardwareBufferInfoANDROID extends Struct<VkMemory
         MEMORY;
 
     static {
-        Layout layout = __struct(
+        var layout = __struct(
             __member(4),
             __member(POINTER_SIZE),
             __member(8)
@@ -68,21 +67,19 @@ public class VkMemoryGetAndroidHardwareBufferInfoANDROID extends Struct<VkMemory
      * <p>The created instance holds a strong reference to the container object.</p>
      */
     public VkMemoryGetAndroidHardwareBufferInfoANDROID(ByteBuffer container) {
-        super(memAddress(container), __checkContainer(container, SIZEOF));
+        __checkContainer(container, SIZEOF);
+        super(memAddress(container), container);
     }
 
     @Override
     public int sizeof() { return SIZEOF; }
 
     /** @return the value of the {@code sType} field. */
-    @NativeType("VkStructureType")
-    public int sType() { return nsType(address()); }
+    public @NativeType("VkStructureType") int sType() { return nsType(address()); }
     /** @return the value of the {@code pNext} field. */
-    @NativeType("void const *")
-    public long pNext() { return npNext(address()); }
+    public @NativeType("void const *") long pNext() { return npNext(address()); }
     /** @return the value of the {@code memory} field. */
-    @NativeType("VkDeviceMemory")
-    public long memory() { return nmemory(address()); }
+    public @NativeType("VkDeviceMemory") long memory() { return nmemory(address()); }
 
     /** Sets the specified value to the {@code sType} field. */
     public VkMemoryGetAndroidHardwareBufferInfoANDROID sType(@NativeType("VkStructureType") int value) { nsType(address(), value); return this; }
@@ -102,7 +99,6 @@ public class VkMemoryGetAndroidHardwareBufferInfoANDROID extends Struct<VkMemory
         sType(sType);
         pNext(pNext);
         memory(memory);
-
         return this;
     }
 
@@ -132,7 +128,7 @@ public class VkMemoryGetAndroidHardwareBufferInfoANDROID extends Struct<VkMemory
 
     /** Returns a new {@code VkMemoryGetAndroidHardwareBufferInfoANDROID} instance allocated with {@link BufferUtils}. */
     public static VkMemoryGetAndroidHardwareBufferInfoANDROID create() {
-        ByteBuffer container = BufferUtils.createByteBuffer(SIZEOF);
+        var container = BufferUtils.createByteBuffer(SIZEOF);
         return new VkMemoryGetAndroidHardwareBufferInfoANDROID(memAddress(container), container);
     }
 
@@ -170,7 +166,7 @@ public class VkMemoryGetAndroidHardwareBufferInfoANDROID extends Struct<VkMemory
      * @param capacity the buffer capacity
      */
     public static VkMemoryGetAndroidHardwareBufferInfoANDROID.Buffer create(int capacity) {
-        ByteBuffer container = __create(capacity, SIZEOF);
+        var container = __create(capacity, SIZEOF);
         return new Buffer(memAddress(container), container, -1, 0, capacity, capacity);
     }
 
@@ -229,11 +225,11 @@ public class VkMemoryGetAndroidHardwareBufferInfoANDROID extends Struct<VkMemory
 
     // -----------------------------------
 
-    /** Unsafe version of {@link #sType}. */
+    /** Unsafe version of {@link #sType() sType}. */
     public static int nsType(long struct) { return memGetInt(struct + VkMemoryGetAndroidHardwareBufferInfoANDROID.STYPE); }
-    /** Unsafe version of {@link #pNext}. */
+    /** Unsafe version of {@link #pNext() pNext}. */
     public static long npNext(long struct) { return memGetAddress(struct + VkMemoryGetAndroidHardwareBufferInfoANDROID.PNEXT); }
-    /** Unsafe version of {@link #memory}. */
+    /** Unsafe version of {@link #memory() memory}. */
     public static long nmemory(long struct) { return memGetLong(struct + VkMemoryGetAndroidHardwareBufferInfoANDROID.MEMORY); }
 
     /** Unsafe version of {@link #sType(int) sType}. */
@@ -287,14 +283,11 @@ public class VkMemoryGetAndroidHardwareBufferInfoANDROID extends Struct<VkMemory
         }
 
         /** @return the value of the {@code sType} field. */
-        @NativeType("VkStructureType")
-        public int sType() { return VkMemoryGetAndroidHardwareBufferInfoANDROID.nsType(address()); }
+        public @NativeType("VkStructureType") int sType() { return VkMemoryGetAndroidHardwareBufferInfoANDROID.nsType(address()); }
         /** @return the value of the {@code pNext} field. */
-        @NativeType("void const *")
-        public long pNext() { return VkMemoryGetAndroidHardwareBufferInfoANDROID.npNext(address()); }
+        public @NativeType("void const *") long pNext() { return VkMemoryGetAndroidHardwareBufferInfoANDROID.npNext(address()); }
         /** @return the value of the {@code memory} field. */
-        @NativeType("VkDeviceMemory")
-        public long memory() { return VkMemoryGetAndroidHardwareBufferInfoANDROID.nmemory(address()); }
+        public @NativeType("VkDeviceMemory") long memory() { return VkMemoryGetAndroidHardwareBufferInfoANDROID.nmemory(address()); }
 
         /** Sets the specified value to the {@code sType} field. */
         public VkMemoryGetAndroidHardwareBufferInfoANDROID.Buffer sType(@NativeType("VkStructureType") int value) { VkMemoryGetAndroidHardwareBufferInfoANDROID.nsType(address(), value); return this; }

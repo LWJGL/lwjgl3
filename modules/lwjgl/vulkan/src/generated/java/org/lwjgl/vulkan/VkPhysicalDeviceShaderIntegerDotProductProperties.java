@@ -13,7 +13,6 @@ import org.lwjgl.*;
 import org.lwjgl.system.*;
 
 import static org.lwjgl.system.MemoryUtil.*;
-import static org.lwjgl.system.MemoryStack.*;
 
 /**
  * <pre>{@code
@@ -96,7 +95,7 @@ public class VkPhysicalDeviceShaderIntegerDotProductProperties extends Struct<Vk
         INTEGERDOTPRODUCTACCUMULATINGSATURATING64BITMIXEDSIGNEDNESSACCELERATED;
 
     static {
-        Layout layout = __struct(
+        var layout = __struct(
             __member(4),
             __member(POINTER_SIZE),
             __member(4),
@@ -184,108 +183,77 @@ public class VkPhysicalDeviceShaderIntegerDotProductProperties extends Struct<Vk
      * <p>The created instance holds a strong reference to the container object.</p>
      */
     public VkPhysicalDeviceShaderIntegerDotProductProperties(ByteBuffer container) {
-        super(memAddress(container), __checkContainer(container, SIZEOF));
+        __checkContainer(container, SIZEOF);
+        super(memAddress(container), container);
     }
 
     @Override
     public int sizeof() { return SIZEOF; }
 
     /** @return the value of the {@code sType} field. */
-    @NativeType("VkStructureType")
-    public int sType() { return nsType(address()); }
+    public @NativeType("VkStructureType") int sType() { return nsType(address()); }
     /** @return the value of the {@code pNext} field. */
-    @NativeType("void *")
-    public long pNext() { return npNext(address()); }
+    public @NativeType("void *") long pNext() { return npNext(address()); }
     /** @return the value of the {@code integerDotProduct8BitUnsignedAccelerated} field. */
-    @NativeType("VkBool32")
-    public boolean integerDotProduct8BitUnsignedAccelerated() { return nintegerDotProduct8BitUnsignedAccelerated(address()) != 0; }
+    public @NativeType("VkBool32") boolean integerDotProduct8BitUnsignedAccelerated() { return nintegerDotProduct8BitUnsignedAccelerated(address()) != 0; }
     /** @return the value of the {@code integerDotProduct8BitSignedAccelerated} field. */
-    @NativeType("VkBool32")
-    public boolean integerDotProduct8BitSignedAccelerated() { return nintegerDotProduct8BitSignedAccelerated(address()) != 0; }
+    public @NativeType("VkBool32") boolean integerDotProduct8BitSignedAccelerated() { return nintegerDotProduct8BitSignedAccelerated(address()) != 0; }
     /** @return the value of the {@code integerDotProduct8BitMixedSignednessAccelerated} field. */
-    @NativeType("VkBool32")
-    public boolean integerDotProduct8BitMixedSignednessAccelerated() { return nintegerDotProduct8BitMixedSignednessAccelerated(address()) != 0; }
+    public @NativeType("VkBool32") boolean integerDotProduct8BitMixedSignednessAccelerated() { return nintegerDotProduct8BitMixedSignednessAccelerated(address()) != 0; }
     /** @return the value of the {@code integerDotProduct4x8BitPackedUnsignedAccelerated} field. */
-    @NativeType("VkBool32")
-    public boolean integerDotProduct4x8BitPackedUnsignedAccelerated() { return nintegerDotProduct4x8BitPackedUnsignedAccelerated(address()) != 0; }
+    public @NativeType("VkBool32") boolean integerDotProduct4x8BitPackedUnsignedAccelerated() { return nintegerDotProduct4x8BitPackedUnsignedAccelerated(address()) != 0; }
     /** @return the value of the {@code integerDotProduct4x8BitPackedSignedAccelerated} field. */
-    @NativeType("VkBool32")
-    public boolean integerDotProduct4x8BitPackedSignedAccelerated() { return nintegerDotProduct4x8BitPackedSignedAccelerated(address()) != 0; }
+    public @NativeType("VkBool32") boolean integerDotProduct4x8BitPackedSignedAccelerated() { return nintegerDotProduct4x8BitPackedSignedAccelerated(address()) != 0; }
     /** @return the value of the {@code integerDotProduct4x8BitPackedMixedSignednessAccelerated} field. */
-    @NativeType("VkBool32")
-    public boolean integerDotProduct4x8BitPackedMixedSignednessAccelerated() { return nintegerDotProduct4x8BitPackedMixedSignednessAccelerated(address()) != 0; }
+    public @NativeType("VkBool32") boolean integerDotProduct4x8BitPackedMixedSignednessAccelerated() { return nintegerDotProduct4x8BitPackedMixedSignednessAccelerated(address()) != 0; }
     /** @return the value of the {@code integerDotProduct16BitUnsignedAccelerated} field. */
-    @NativeType("VkBool32")
-    public boolean integerDotProduct16BitUnsignedAccelerated() { return nintegerDotProduct16BitUnsignedAccelerated(address()) != 0; }
+    public @NativeType("VkBool32") boolean integerDotProduct16BitUnsignedAccelerated() { return nintegerDotProduct16BitUnsignedAccelerated(address()) != 0; }
     /** @return the value of the {@code integerDotProduct16BitSignedAccelerated} field. */
-    @NativeType("VkBool32")
-    public boolean integerDotProduct16BitSignedAccelerated() { return nintegerDotProduct16BitSignedAccelerated(address()) != 0; }
+    public @NativeType("VkBool32") boolean integerDotProduct16BitSignedAccelerated() { return nintegerDotProduct16BitSignedAccelerated(address()) != 0; }
     /** @return the value of the {@code integerDotProduct16BitMixedSignednessAccelerated} field. */
-    @NativeType("VkBool32")
-    public boolean integerDotProduct16BitMixedSignednessAccelerated() { return nintegerDotProduct16BitMixedSignednessAccelerated(address()) != 0; }
+    public @NativeType("VkBool32") boolean integerDotProduct16BitMixedSignednessAccelerated() { return nintegerDotProduct16BitMixedSignednessAccelerated(address()) != 0; }
     /** @return the value of the {@code integerDotProduct32BitUnsignedAccelerated} field. */
-    @NativeType("VkBool32")
-    public boolean integerDotProduct32BitUnsignedAccelerated() { return nintegerDotProduct32BitUnsignedAccelerated(address()) != 0; }
+    public @NativeType("VkBool32") boolean integerDotProduct32BitUnsignedAccelerated() { return nintegerDotProduct32BitUnsignedAccelerated(address()) != 0; }
     /** @return the value of the {@code integerDotProduct32BitSignedAccelerated} field. */
-    @NativeType("VkBool32")
-    public boolean integerDotProduct32BitSignedAccelerated() { return nintegerDotProduct32BitSignedAccelerated(address()) != 0; }
+    public @NativeType("VkBool32") boolean integerDotProduct32BitSignedAccelerated() { return nintegerDotProduct32BitSignedAccelerated(address()) != 0; }
     /** @return the value of the {@code integerDotProduct32BitMixedSignednessAccelerated} field. */
-    @NativeType("VkBool32")
-    public boolean integerDotProduct32BitMixedSignednessAccelerated() { return nintegerDotProduct32BitMixedSignednessAccelerated(address()) != 0; }
+    public @NativeType("VkBool32") boolean integerDotProduct32BitMixedSignednessAccelerated() { return nintegerDotProduct32BitMixedSignednessAccelerated(address()) != 0; }
     /** @return the value of the {@code integerDotProduct64BitUnsignedAccelerated} field. */
-    @NativeType("VkBool32")
-    public boolean integerDotProduct64BitUnsignedAccelerated() { return nintegerDotProduct64BitUnsignedAccelerated(address()) != 0; }
+    public @NativeType("VkBool32") boolean integerDotProduct64BitUnsignedAccelerated() { return nintegerDotProduct64BitUnsignedAccelerated(address()) != 0; }
     /** @return the value of the {@code integerDotProduct64BitSignedAccelerated} field. */
-    @NativeType("VkBool32")
-    public boolean integerDotProduct64BitSignedAccelerated() { return nintegerDotProduct64BitSignedAccelerated(address()) != 0; }
+    public @NativeType("VkBool32") boolean integerDotProduct64BitSignedAccelerated() { return nintegerDotProduct64BitSignedAccelerated(address()) != 0; }
     /** @return the value of the {@code integerDotProduct64BitMixedSignednessAccelerated} field. */
-    @NativeType("VkBool32")
-    public boolean integerDotProduct64BitMixedSignednessAccelerated() { return nintegerDotProduct64BitMixedSignednessAccelerated(address()) != 0; }
+    public @NativeType("VkBool32") boolean integerDotProduct64BitMixedSignednessAccelerated() { return nintegerDotProduct64BitMixedSignednessAccelerated(address()) != 0; }
     /** @return the value of the {@code integerDotProductAccumulatingSaturating8BitUnsignedAccelerated} field. */
-    @NativeType("VkBool32")
-    public boolean integerDotProductAccumulatingSaturating8BitUnsignedAccelerated() { return nintegerDotProductAccumulatingSaturating8BitUnsignedAccelerated(address()) != 0; }
+    public @NativeType("VkBool32") boolean integerDotProductAccumulatingSaturating8BitUnsignedAccelerated() { return nintegerDotProductAccumulatingSaturating8BitUnsignedAccelerated(address()) != 0; }
     /** @return the value of the {@code integerDotProductAccumulatingSaturating8BitSignedAccelerated} field. */
-    @NativeType("VkBool32")
-    public boolean integerDotProductAccumulatingSaturating8BitSignedAccelerated() { return nintegerDotProductAccumulatingSaturating8BitSignedAccelerated(address()) != 0; }
+    public @NativeType("VkBool32") boolean integerDotProductAccumulatingSaturating8BitSignedAccelerated() { return nintegerDotProductAccumulatingSaturating8BitSignedAccelerated(address()) != 0; }
     /** @return the value of the {@code integerDotProductAccumulatingSaturating8BitMixedSignednessAccelerated} field. */
-    @NativeType("VkBool32")
-    public boolean integerDotProductAccumulatingSaturating8BitMixedSignednessAccelerated() { return nintegerDotProductAccumulatingSaturating8BitMixedSignednessAccelerated(address()) != 0; }
+    public @NativeType("VkBool32") boolean integerDotProductAccumulatingSaturating8BitMixedSignednessAccelerated() { return nintegerDotProductAccumulatingSaturating8BitMixedSignednessAccelerated(address()) != 0; }
     /** @return the value of the {@code integerDotProductAccumulatingSaturating4x8BitPackedUnsignedAccelerated} field. */
-    @NativeType("VkBool32")
-    public boolean integerDotProductAccumulatingSaturating4x8BitPackedUnsignedAccelerated() { return nintegerDotProductAccumulatingSaturating4x8BitPackedUnsignedAccelerated(address()) != 0; }
+    public @NativeType("VkBool32") boolean integerDotProductAccumulatingSaturating4x8BitPackedUnsignedAccelerated() { return nintegerDotProductAccumulatingSaturating4x8BitPackedUnsignedAccelerated(address()) != 0; }
     /** @return the value of the {@code integerDotProductAccumulatingSaturating4x8BitPackedSignedAccelerated} field. */
-    @NativeType("VkBool32")
-    public boolean integerDotProductAccumulatingSaturating4x8BitPackedSignedAccelerated() { return nintegerDotProductAccumulatingSaturating4x8BitPackedSignedAccelerated(address()) != 0; }
+    public @NativeType("VkBool32") boolean integerDotProductAccumulatingSaturating4x8BitPackedSignedAccelerated() { return nintegerDotProductAccumulatingSaturating4x8BitPackedSignedAccelerated(address()) != 0; }
     /** @return the value of the {@code integerDotProductAccumulatingSaturating4x8BitPackedMixedSignednessAccelerated} field. */
-    @NativeType("VkBool32")
-    public boolean integerDotProductAccumulatingSaturating4x8BitPackedMixedSignednessAccelerated() { return nintegerDotProductAccumulatingSaturating4x8BitPackedMixedSignednessAccelerated(address()) != 0; }
+    public @NativeType("VkBool32") boolean integerDotProductAccumulatingSaturating4x8BitPackedMixedSignednessAccelerated() { return nintegerDotProductAccumulatingSaturating4x8BitPackedMixedSignednessAccelerated(address()) != 0; }
     /** @return the value of the {@code integerDotProductAccumulatingSaturating16BitUnsignedAccelerated} field. */
-    @NativeType("VkBool32")
-    public boolean integerDotProductAccumulatingSaturating16BitUnsignedAccelerated() { return nintegerDotProductAccumulatingSaturating16BitUnsignedAccelerated(address()) != 0; }
+    public @NativeType("VkBool32") boolean integerDotProductAccumulatingSaturating16BitUnsignedAccelerated() { return nintegerDotProductAccumulatingSaturating16BitUnsignedAccelerated(address()) != 0; }
     /** @return the value of the {@code integerDotProductAccumulatingSaturating16BitSignedAccelerated} field. */
-    @NativeType("VkBool32")
-    public boolean integerDotProductAccumulatingSaturating16BitSignedAccelerated() { return nintegerDotProductAccumulatingSaturating16BitSignedAccelerated(address()) != 0; }
+    public @NativeType("VkBool32") boolean integerDotProductAccumulatingSaturating16BitSignedAccelerated() { return nintegerDotProductAccumulatingSaturating16BitSignedAccelerated(address()) != 0; }
     /** @return the value of the {@code integerDotProductAccumulatingSaturating16BitMixedSignednessAccelerated} field. */
-    @NativeType("VkBool32")
-    public boolean integerDotProductAccumulatingSaturating16BitMixedSignednessAccelerated() { return nintegerDotProductAccumulatingSaturating16BitMixedSignednessAccelerated(address()) != 0; }
+    public @NativeType("VkBool32") boolean integerDotProductAccumulatingSaturating16BitMixedSignednessAccelerated() { return nintegerDotProductAccumulatingSaturating16BitMixedSignednessAccelerated(address()) != 0; }
     /** @return the value of the {@code integerDotProductAccumulatingSaturating32BitUnsignedAccelerated} field. */
-    @NativeType("VkBool32")
-    public boolean integerDotProductAccumulatingSaturating32BitUnsignedAccelerated() { return nintegerDotProductAccumulatingSaturating32BitUnsignedAccelerated(address()) != 0; }
+    public @NativeType("VkBool32") boolean integerDotProductAccumulatingSaturating32BitUnsignedAccelerated() { return nintegerDotProductAccumulatingSaturating32BitUnsignedAccelerated(address()) != 0; }
     /** @return the value of the {@code integerDotProductAccumulatingSaturating32BitSignedAccelerated} field. */
-    @NativeType("VkBool32")
-    public boolean integerDotProductAccumulatingSaturating32BitSignedAccelerated() { return nintegerDotProductAccumulatingSaturating32BitSignedAccelerated(address()) != 0; }
+    public @NativeType("VkBool32") boolean integerDotProductAccumulatingSaturating32BitSignedAccelerated() { return nintegerDotProductAccumulatingSaturating32BitSignedAccelerated(address()) != 0; }
     /** @return the value of the {@code integerDotProductAccumulatingSaturating32BitMixedSignednessAccelerated} field. */
-    @NativeType("VkBool32")
-    public boolean integerDotProductAccumulatingSaturating32BitMixedSignednessAccelerated() { return nintegerDotProductAccumulatingSaturating32BitMixedSignednessAccelerated(address()) != 0; }
+    public @NativeType("VkBool32") boolean integerDotProductAccumulatingSaturating32BitMixedSignednessAccelerated() { return nintegerDotProductAccumulatingSaturating32BitMixedSignednessAccelerated(address()) != 0; }
     /** @return the value of the {@code integerDotProductAccumulatingSaturating64BitUnsignedAccelerated} field. */
-    @NativeType("VkBool32")
-    public boolean integerDotProductAccumulatingSaturating64BitUnsignedAccelerated() { return nintegerDotProductAccumulatingSaturating64BitUnsignedAccelerated(address()) != 0; }
+    public @NativeType("VkBool32") boolean integerDotProductAccumulatingSaturating64BitUnsignedAccelerated() { return nintegerDotProductAccumulatingSaturating64BitUnsignedAccelerated(address()) != 0; }
     /** @return the value of the {@code integerDotProductAccumulatingSaturating64BitSignedAccelerated} field. */
-    @NativeType("VkBool32")
-    public boolean integerDotProductAccumulatingSaturating64BitSignedAccelerated() { return nintegerDotProductAccumulatingSaturating64BitSignedAccelerated(address()) != 0; }
+    public @NativeType("VkBool32") boolean integerDotProductAccumulatingSaturating64BitSignedAccelerated() { return nintegerDotProductAccumulatingSaturating64BitSignedAccelerated(address()) != 0; }
     /** @return the value of the {@code integerDotProductAccumulatingSaturating64BitMixedSignednessAccelerated} field. */
-    @NativeType("VkBool32")
-    public boolean integerDotProductAccumulatingSaturating64BitMixedSignednessAccelerated() { return nintegerDotProductAccumulatingSaturating64BitMixedSignednessAccelerated(address()) != 0; }
+    public @NativeType("VkBool32") boolean integerDotProductAccumulatingSaturating64BitMixedSignednessAccelerated() { return nintegerDotProductAccumulatingSaturating64BitMixedSignednessAccelerated(address()) != 0; }
 
     /** Sets the specified value to the {@code sType} field. */
     public VkPhysicalDeviceShaderIntegerDotProductProperties sType(@NativeType("VkStructureType") int value) { nsType(address(), value); return this; }
@@ -301,7 +269,6 @@ public class VkPhysicalDeviceShaderIntegerDotProductProperties extends Struct<Vk
     ) {
         sType(sType);
         pNext(pNext);
-
         return this;
     }
 
@@ -331,7 +298,7 @@ public class VkPhysicalDeviceShaderIntegerDotProductProperties extends Struct<Vk
 
     /** Returns a new {@code VkPhysicalDeviceShaderIntegerDotProductProperties} instance allocated with {@link BufferUtils}. */
     public static VkPhysicalDeviceShaderIntegerDotProductProperties create() {
-        ByteBuffer container = BufferUtils.createByteBuffer(SIZEOF);
+        var container = BufferUtils.createByteBuffer(SIZEOF);
         return new VkPhysicalDeviceShaderIntegerDotProductProperties(memAddress(container), container);
     }
 
@@ -369,7 +336,7 @@ public class VkPhysicalDeviceShaderIntegerDotProductProperties extends Struct<Vk
      * @param capacity the buffer capacity
      */
     public static VkPhysicalDeviceShaderIntegerDotProductProperties.Buffer create(int capacity) {
-        ByteBuffer container = __create(capacity, SIZEOF);
+        var container = __create(capacity, SIZEOF);
         return new Buffer(memAddress(container), container, -1, 0, capacity, capacity);
     }
 
@@ -428,69 +395,69 @@ public class VkPhysicalDeviceShaderIntegerDotProductProperties extends Struct<Vk
 
     // -----------------------------------
 
-    /** Unsafe version of {@link #sType}. */
+    /** Unsafe version of {@link #sType() sType}. */
     public static int nsType(long struct) { return memGetInt(struct + VkPhysicalDeviceShaderIntegerDotProductProperties.STYPE); }
-    /** Unsafe version of {@link #pNext}. */
+    /** Unsafe version of {@link #pNext() pNext}. */
     public static long npNext(long struct) { return memGetAddress(struct + VkPhysicalDeviceShaderIntegerDotProductProperties.PNEXT); }
-    /** Unsafe version of {@link #integerDotProduct8BitUnsignedAccelerated}. */
+    /** Unsafe version of {@link #integerDotProduct8BitUnsignedAccelerated() integerDotProduct8BitUnsignedAccelerated}. */
     public static int nintegerDotProduct8BitUnsignedAccelerated(long struct) { return memGetInt(struct + VkPhysicalDeviceShaderIntegerDotProductProperties.INTEGERDOTPRODUCT8BITUNSIGNEDACCELERATED); }
-    /** Unsafe version of {@link #integerDotProduct8BitSignedAccelerated}. */
+    /** Unsafe version of {@link #integerDotProduct8BitSignedAccelerated() integerDotProduct8BitSignedAccelerated}. */
     public static int nintegerDotProduct8BitSignedAccelerated(long struct) { return memGetInt(struct + VkPhysicalDeviceShaderIntegerDotProductProperties.INTEGERDOTPRODUCT8BITSIGNEDACCELERATED); }
-    /** Unsafe version of {@link #integerDotProduct8BitMixedSignednessAccelerated}. */
+    /** Unsafe version of {@link #integerDotProduct8BitMixedSignednessAccelerated() integerDotProduct8BitMixedSignednessAccelerated}. */
     public static int nintegerDotProduct8BitMixedSignednessAccelerated(long struct) { return memGetInt(struct + VkPhysicalDeviceShaderIntegerDotProductProperties.INTEGERDOTPRODUCT8BITMIXEDSIGNEDNESSACCELERATED); }
-    /** Unsafe version of {@link #integerDotProduct4x8BitPackedUnsignedAccelerated}. */
+    /** Unsafe version of {@link #integerDotProduct4x8BitPackedUnsignedAccelerated() integerDotProduct4x8BitPackedUnsignedAccelerated}. */
     public static int nintegerDotProduct4x8BitPackedUnsignedAccelerated(long struct) { return memGetInt(struct + VkPhysicalDeviceShaderIntegerDotProductProperties.INTEGERDOTPRODUCT4X8BITPACKEDUNSIGNEDACCELERATED); }
-    /** Unsafe version of {@link #integerDotProduct4x8BitPackedSignedAccelerated}. */
+    /** Unsafe version of {@link #integerDotProduct4x8BitPackedSignedAccelerated() integerDotProduct4x8BitPackedSignedAccelerated}. */
     public static int nintegerDotProduct4x8BitPackedSignedAccelerated(long struct) { return memGetInt(struct + VkPhysicalDeviceShaderIntegerDotProductProperties.INTEGERDOTPRODUCT4X8BITPACKEDSIGNEDACCELERATED); }
-    /** Unsafe version of {@link #integerDotProduct4x8BitPackedMixedSignednessAccelerated}. */
+    /** Unsafe version of {@link #integerDotProduct4x8BitPackedMixedSignednessAccelerated() integerDotProduct4x8BitPackedMixedSignednessAccelerated}. */
     public static int nintegerDotProduct4x8BitPackedMixedSignednessAccelerated(long struct) { return memGetInt(struct + VkPhysicalDeviceShaderIntegerDotProductProperties.INTEGERDOTPRODUCT4X8BITPACKEDMIXEDSIGNEDNESSACCELERATED); }
-    /** Unsafe version of {@link #integerDotProduct16BitUnsignedAccelerated}. */
+    /** Unsafe version of {@link #integerDotProduct16BitUnsignedAccelerated() integerDotProduct16BitUnsignedAccelerated}. */
     public static int nintegerDotProduct16BitUnsignedAccelerated(long struct) { return memGetInt(struct + VkPhysicalDeviceShaderIntegerDotProductProperties.INTEGERDOTPRODUCT16BITUNSIGNEDACCELERATED); }
-    /** Unsafe version of {@link #integerDotProduct16BitSignedAccelerated}. */
+    /** Unsafe version of {@link #integerDotProduct16BitSignedAccelerated() integerDotProduct16BitSignedAccelerated}. */
     public static int nintegerDotProduct16BitSignedAccelerated(long struct) { return memGetInt(struct + VkPhysicalDeviceShaderIntegerDotProductProperties.INTEGERDOTPRODUCT16BITSIGNEDACCELERATED); }
-    /** Unsafe version of {@link #integerDotProduct16BitMixedSignednessAccelerated}. */
+    /** Unsafe version of {@link #integerDotProduct16BitMixedSignednessAccelerated() integerDotProduct16BitMixedSignednessAccelerated}. */
     public static int nintegerDotProduct16BitMixedSignednessAccelerated(long struct) { return memGetInt(struct + VkPhysicalDeviceShaderIntegerDotProductProperties.INTEGERDOTPRODUCT16BITMIXEDSIGNEDNESSACCELERATED); }
-    /** Unsafe version of {@link #integerDotProduct32BitUnsignedAccelerated}. */
+    /** Unsafe version of {@link #integerDotProduct32BitUnsignedAccelerated() integerDotProduct32BitUnsignedAccelerated}. */
     public static int nintegerDotProduct32BitUnsignedAccelerated(long struct) { return memGetInt(struct + VkPhysicalDeviceShaderIntegerDotProductProperties.INTEGERDOTPRODUCT32BITUNSIGNEDACCELERATED); }
-    /** Unsafe version of {@link #integerDotProduct32BitSignedAccelerated}. */
+    /** Unsafe version of {@link #integerDotProduct32BitSignedAccelerated() integerDotProduct32BitSignedAccelerated}. */
     public static int nintegerDotProduct32BitSignedAccelerated(long struct) { return memGetInt(struct + VkPhysicalDeviceShaderIntegerDotProductProperties.INTEGERDOTPRODUCT32BITSIGNEDACCELERATED); }
-    /** Unsafe version of {@link #integerDotProduct32BitMixedSignednessAccelerated}. */
+    /** Unsafe version of {@link #integerDotProduct32BitMixedSignednessAccelerated() integerDotProduct32BitMixedSignednessAccelerated}. */
     public static int nintegerDotProduct32BitMixedSignednessAccelerated(long struct) { return memGetInt(struct + VkPhysicalDeviceShaderIntegerDotProductProperties.INTEGERDOTPRODUCT32BITMIXEDSIGNEDNESSACCELERATED); }
-    /** Unsafe version of {@link #integerDotProduct64BitUnsignedAccelerated}. */
+    /** Unsafe version of {@link #integerDotProduct64BitUnsignedAccelerated() integerDotProduct64BitUnsignedAccelerated}. */
     public static int nintegerDotProduct64BitUnsignedAccelerated(long struct) { return memGetInt(struct + VkPhysicalDeviceShaderIntegerDotProductProperties.INTEGERDOTPRODUCT64BITUNSIGNEDACCELERATED); }
-    /** Unsafe version of {@link #integerDotProduct64BitSignedAccelerated}. */
+    /** Unsafe version of {@link #integerDotProduct64BitSignedAccelerated() integerDotProduct64BitSignedAccelerated}. */
     public static int nintegerDotProduct64BitSignedAccelerated(long struct) { return memGetInt(struct + VkPhysicalDeviceShaderIntegerDotProductProperties.INTEGERDOTPRODUCT64BITSIGNEDACCELERATED); }
-    /** Unsafe version of {@link #integerDotProduct64BitMixedSignednessAccelerated}. */
+    /** Unsafe version of {@link #integerDotProduct64BitMixedSignednessAccelerated() integerDotProduct64BitMixedSignednessAccelerated}. */
     public static int nintegerDotProduct64BitMixedSignednessAccelerated(long struct) { return memGetInt(struct + VkPhysicalDeviceShaderIntegerDotProductProperties.INTEGERDOTPRODUCT64BITMIXEDSIGNEDNESSACCELERATED); }
-    /** Unsafe version of {@link #integerDotProductAccumulatingSaturating8BitUnsignedAccelerated}. */
+    /** Unsafe version of {@link #integerDotProductAccumulatingSaturating8BitUnsignedAccelerated() integerDotProductAccumulatingSaturating8BitUnsignedAccelerated}. */
     public static int nintegerDotProductAccumulatingSaturating8BitUnsignedAccelerated(long struct) { return memGetInt(struct + VkPhysicalDeviceShaderIntegerDotProductProperties.INTEGERDOTPRODUCTACCUMULATINGSATURATING8BITUNSIGNEDACCELERATED); }
-    /** Unsafe version of {@link #integerDotProductAccumulatingSaturating8BitSignedAccelerated}. */
+    /** Unsafe version of {@link #integerDotProductAccumulatingSaturating8BitSignedAccelerated() integerDotProductAccumulatingSaturating8BitSignedAccelerated}. */
     public static int nintegerDotProductAccumulatingSaturating8BitSignedAccelerated(long struct) { return memGetInt(struct + VkPhysicalDeviceShaderIntegerDotProductProperties.INTEGERDOTPRODUCTACCUMULATINGSATURATING8BITSIGNEDACCELERATED); }
-    /** Unsafe version of {@link #integerDotProductAccumulatingSaturating8BitMixedSignednessAccelerated}. */
+    /** Unsafe version of {@link #integerDotProductAccumulatingSaturating8BitMixedSignednessAccelerated() integerDotProductAccumulatingSaturating8BitMixedSignednessAccelerated}. */
     public static int nintegerDotProductAccumulatingSaturating8BitMixedSignednessAccelerated(long struct) { return memGetInt(struct + VkPhysicalDeviceShaderIntegerDotProductProperties.INTEGERDOTPRODUCTACCUMULATINGSATURATING8BITMIXEDSIGNEDNESSACCELERATED); }
-    /** Unsafe version of {@link #integerDotProductAccumulatingSaturating4x8BitPackedUnsignedAccelerated}. */
+    /** Unsafe version of {@link #integerDotProductAccumulatingSaturating4x8BitPackedUnsignedAccelerated() integerDotProductAccumulatingSaturating4x8BitPackedUnsignedAccelerated}. */
     public static int nintegerDotProductAccumulatingSaturating4x8BitPackedUnsignedAccelerated(long struct) { return memGetInt(struct + VkPhysicalDeviceShaderIntegerDotProductProperties.INTEGERDOTPRODUCTACCUMULATINGSATURATING4X8BITPACKEDUNSIGNEDACCELERATED); }
-    /** Unsafe version of {@link #integerDotProductAccumulatingSaturating4x8BitPackedSignedAccelerated}. */
+    /** Unsafe version of {@link #integerDotProductAccumulatingSaturating4x8BitPackedSignedAccelerated() integerDotProductAccumulatingSaturating4x8BitPackedSignedAccelerated}. */
     public static int nintegerDotProductAccumulatingSaturating4x8BitPackedSignedAccelerated(long struct) { return memGetInt(struct + VkPhysicalDeviceShaderIntegerDotProductProperties.INTEGERDOTPRODUCTACCUMULATINGSATURATING4X8BITPACKEDSIGNEDACCELERATED); }
-    /** Unsafe version of {@link #integerDotProductAccumulatingSaturating4x8BitPackedMixedSignednessAccelerated}. */
+    /** Unsafe version of {@link #integerDotProductAccumulatingSaturating4x8BitPackedMixedSignednessAccelerated() integerDotProductAccumulatingSaturating4x8BitPackedMixedSignednessAccelerated}. */
     public static int nintegerDotProductAccumulatingSaturating4x8BitPackedMixedSignednessAccelerated(long struct) { return memGetInt(struct + VkPhysicalDeviceShaderIntegerDotProductProperties.INTEGERDOTPRODUCTACCUMULATINGSATURATING4X8BITPACKEDMIXEDSIGNEDNESSACCELERATED); }
-    /** Unsafe version of {@link #integerDotProductAccumulatingSaturating16BitUnsignedAccelerated}. */
+    /** Unsafe version of {@link #integerDotProductAccumulatingSaturating16BitUnsignedAccelerated() integerDotProductAccumulatingSaturating16BitUnsignedAccelerated}. */
     public static int nintegerDotProductAccumulatingSaturating16BitUnsignedAccelerated(long struct) { return memGetInt(struct + VkPhysicalDeviceShaderIntegerDotProductProperties.INTEGERDOTPRODUCTACCUMULATINGSATURATING16BITUNSIGNEDACCELERATED); }
-    /** Unsafe version of {@link #integerDotProductAccumulatingSaturating16BitSignedAccelerated}. */
+    /** Unsafe version of {@link #integerDotProductAccumulatingSaturating16BitSignedAccelerated() integerDotProductAccumulatingSaturating16BitSignedAccelerated}. */
     public static int nintegerDotProductAccumulatingSaturating16BitSignedAccelerated(long struct) { return memGetInt(struct + VkPhysicalDeviceShaderIntegerDotProductProperties.INTEGERDOTPRODUCTACCUMULATINGSATURATING16BITSIGNEDACCELERATED); }
-    /** Unsafe version of {@link #integerDotProductAccumulatingSaturating16BitMixedSignednessAccelerated}. */
+    /** Unsafe version of {@link #integerDotProductAccumulatingSaturating16BitMixedSignednessAccelerated() integerDotProductAccumulatingSaturating16BitMixedSignednessAccelerated}. */
     public static int nintegerDotProductAccumulatingSaturating16BitMixedSignednessAccelerated(long struct) { return memGetInt(struct + VkPhysicalDeviceShaderIntegerDotProductProperties.INTEGERDOTPRODUCTACCUMULATINGSATURATING16BITMIXEDSIGNEDNESSACCELERATED); }
-    /** Unsafe version of {@link #integerDotProductAccumulatingSaturating32BitUnsignedAccelerated}. */
+    /** Unsafe version of {@link #integerDotProductAccumulatingSaturating32BitUnsignedAccelerated() integerDotProductAccumulatingSaturating32BitUnsignedAccelerated}. */
     public static int nintegerDotProductAccumulatingSaturating32BitUnsignedAccelerated(long struct) { return memGetInt(struct + VkPhysicalDeviceShaderIntegerDotProductProperties.INTEGERDOTPRODUCTACCUMULATINGSATURATING32BITUNSIGNEDACCELERATED); }
-    /** Unsafe version of {@link #integerDotProductAccumulatingSaturating32BitSignedAccelerated}. */
+    /** Unsafe version of {@link #integerDotProductAccumulatingSaturating32BitSignedAccelerated() integerDotProductAccumulatingSaturating32BitSignedAccelerated}. */
     public static int nintegerDotProductAccumulatingSaturating32BitSignedAccelerated(long struct) { return memGetInt(struct + VkPhysicalDeviceShaderIntegerDotProductProperties.INTEGERDOTPRODUCTACCUMULATINGSATURATING32BITSIGNEDACCELERATED); }
-    /** Unsafe version of {@link #integerDotProductAccumulatingSaturating32BitMixedSignednessAccelerated}. */
+    /** Unsafe version of {@link #integerDotProductAccumulatingSaturating32BitMixedSignednessAccelerated() integerDotProductAccumulatingSaturating32BitMixedSignednessAccelerated}. */
     public static int nintegerDotProductAccumulatingSaturating32BitMixedSignednessAccelerated(long struct) { return memGetInt(struct + VkPhysicalDeviceShaderIntegerDotProductProperties.INTEGERDOTPRODUCTACCUMULATINGSATURATING32BITMIXEDSIGNEDNESSACCELERATED); }
-    /** Unsafe version of {@link #integerDotProductAccumulatingSaturating64BitUnsignedAccelerated}. */
+    /** Unsafe version of {@link #integerDotProductAccumulatingSaturating64BitUnsignedAccelerated() integerDotProductAccumulatingSaturating64BitUnsignedAccelerated}. */
     public static int nintegerDotProductAccumulatingSaturating64BitUnsignedAccelerated(long struct) { return memGetInt(struct + VkPhysicalDeviceShaderIntegerDotProductProperties.INTEGERDOTPRODUCTACCUMULATINGSATURATING64BITUNSIGNEDACCELERATED); }
-    /** Unsafe version of {@link #integerDotProductAccumulatingSaturating64BitSignedAccelerated}. */
+    /** Unsafe version of {@link #integerDotProductAccumulatingSaturating64BitSignedAccelerated() integerDotProductAccumulatingSaturating64BitSignedAccelerated}. */
     public static int nintegerDotProductAccumulatingSaturating64BitSignedAccelerated(long struct) { return memGetInt(struct + VkPhysicalDeviceShaderIntegerDotProductProperties.INTEGERDOTPRODUCTACCUMULATINGSATURATING64BITSIGNEDACCELERATED); }
-    /** Unsafe version of {@link #integerDotProductAccumulatingSaturating64BitMixedSignednessAccelerated}. */
+    /** Unsafe version of {@link #integerDotProductAccumulatingSaturating64BitMixedSignednessAccelerated() integerDotProductAccumulatingSaturating64BitMixedSignednessAccelerated}. */
     public static int nintegerDotProductAccumulatingSaturating64BitMixedSignednessAccelerated(long struct) { return memGetInt(struct + VkPhysicalDeviceShaderIntegerDotProductProperties.INTEGERDOTPRODUCTACCUMULATINGSATURATING64BITMIXEDSIGNEDNESSACCELERATED); }
 
     /** Unsafe version of {@link #sType(int) sType}. */
@@ -542,101 +509,69 @@ public class VkPhysicalDeviceShaderIntegerDotProductProperties extends Struct<Vk
         }
 
         /** @return the value of the {@code sType} field. */
-        @NativeType("VkStructureType")
-        public int sType() { return VkPhysicalDeviceShaderIntegerDotProductProperties.nsType(address()); }
+        public @NativeType("VkStructureType") int sType() { return VkPhysicalDeviceShaderIntegerDotProductProperties.nsType(address()); }
         /** @return the value of the {@code pNext} field. */
-        @NativeType("void *")
-        public long pNext() { return VkPhysicalDeviceShaderIntegerDotProductProperties.npNext(address()); }
+        public @NativeType("void *") long pNext() { return VkPhysicalDeviceShaderIntegerDotProductProperties.npNext(address()); }
         /** @return the value of the {@code integerDotProduct8BitUnsignedAccelerated} field. */
-        @NativeType("VkBool32")
-        public boolean integerDotProduct8BitUnsignedAccelerated() { return VkPhysicalDeviceShaderIntegerDotProductProperties.nintegerDotProduct8BitUnsignedAccelerated(address()) != 0; }
+        public @NativeType("VkBool32") boolean integerDotProduct8BitUnsignedAccelerated() { return VkPhysicalDeviceShaderIntegerDotProductProperties.nintegerDotProduct8BitUnsignedAccelerated(address()) != 0; }
         /** @return the value of the {@code integerDotProduct8BitSignedAccelerated} field. */
-        @NativeType("VkBool32")
-        public boolean integerDotProduct8BitSignedAccelerated() { return VkPhysicalDeviceShaderIntegerDotProductProperties.nintegerDotProduct8BitSignedAccelerated(address()) != 0; }
+        public @NativeType("VkBool32") boolean integerDotProduct8BitSignedAccelerated() { return VkPhysicalDeviceShaderIntegerDotProductProperties.nintegerDotProduct8BitSignedAccelerated(address()) != 0; }
         /** @return the value of the {@code integerDotProduct8BitMixedSignednessAccelerated} field. */
-        @NativeType("VkBool32")
-        public boolean integerDotProduct8BitMixedSignednessAccelerated() { return VkPhysicalDeviceShaderIntegerDotProductProperties.nintegerDotProduct8BitMixedSignednessAccelerated(address()) != 0; }
+        public @NativeType("VkBool32") boolean integerDotProduct8BitMixedSignednessAccelerated() { return VkPhysicalDeviceShaderIntegerDotProductProperties.nintegerDotProduct8BitMixedSignednessAccelerated(address()) != 0; }
         /** @return the value of the {@code integerDotProduct4x8BitPackedUnsignedAccelerated} field. */
-        @NativeType("VkBool32")
-        public boolean integerDotProduct4x8BitPackedUnsignedAccelerated() { return VkPhysicalDeviceShaderIntegerDotProductProperties.nintegerDotProduct4x8BitPackedUnsignedAccelerated(address()) != 0; }
+        public @NativeType("VkBool32") boolean integerDotProduct4x8BitPackedUnsignedAccelerated() { return VkPhysicalDeviceShaderIntegerDotProductProperties.nintegerDotProduct4x8BitPackedUnsignedAccelerated(address()) != 0; }
         /** @return the value of the {@code integerDotProduct4x8BitPackedSignedAccelerated} field. */
-        @NativeType("VkBool32")
-        public boolean integerDotProduct4x8BitPackedSignedAccelerated() { return VkPhysicalDeviceShaderIntegerDotProductProperties.nintegerDotProduct4x8BitPackedSignedAccelerated(address()) != 0; }
+        public @NativeType("VkBool32") boolean integerDotProduct4x8BitPackedSignedAccelerated() { return VkPhysicalDeviceShaderIntegerDotProductProperties.nintegerDotProduct4x8BitPackedSignedAccelerated(address()) != 0; }
         /** @return the value of the {@code integerDotProduct4x8BitPackedMixedSignednessAccelerated} field. */
-        @NativeType("VkBool32")
-        public boolean integerDotProduct4x8BitPackedMixedSignednessAccelerated() { return VkPhysicalDeviceShaderIntegerDotProductProperties.nintegerDotProduct4x8BitPackedMixedSignednessAccelerated(address()) != 0; }
+        public @NativeType("VkBool32") boolean integerDotProduct4x8BitPackedMixedSignednessAccelerated() { return VkPhysicalDeviceShaderIntegerDotProductProperties.nintegerDotProduct4x8BitPackedMixedSignednessAccelerated(address()) != 0; }
         /** @return the value of the {@code integerDotProduct16BitUnsignedAccelerated} field. */
-        @NativeType("VkBool32")
-        public boolean integerDotProduct16BitUnsignedAccelerated() { return VkPhysicalDeviceShaderIntegerDotProductProperties.nintegerDotProduct16BitUnsignedAccelerated(address()) != 0; }
+        public @NativeType("VkBool32") boolean integerDotProduct16BitUnsignedAccelerated() { return VkPhysicalDeviceShaderIntegerDotProductProperties.nintegerDotProduct16BitUnsignedAccelerated(address()) != 0; }
         /** @return the value of the {@code integerDotProduct16BitSignedAccelerated} field. */
-        @NativeType("VkBool32")
-        public boolean integerDotProduct16BitSignedAccelerated() { return VkPhysicalDeviceShaderIntegerDotProductProperties.nintegerDotProduct16BitSignedAccelerated(address()) != 0; }
+        public @NativeType("VkBool32") boolean integerDotProduct16BitSignedAccelerated() { return VkPhysicalDeviceShaderIntegerDotProductProperties.nintegerDotProduct16BitSignedAccelerated(address()) != 0; }
         /** @return the value of the {@code integerDotProduct16BitMixedSignednessAccelerated} field. */
-        @NativeType("VkBool32")
-        public boolean integerDotProduct16BitMixedSignednessAccelerated() { return VkPhysicalDeviceShaderIntegerDotProductProperties.nintegerDotProduct16BitMixedSignednessAccelerated(address()) != 0; }
+        public @NativeType("VkBool32") boolean integerDotProduct16BitMixedSignednessAccelerated() { return VkPhysicalDeviceShaderIntegerDotProductProperties.nintegerDotProduct16BitMixedSignednessAccelerated(address()) != 0; }
         /** @return the value of the {@code integerDotProduct32BitUnsignedAccelerated} field. */
-        @NativeType("VkBool32")
-        public boolean integerDotProduct32BitUnsignedAccelerated() { return VkPhysicalDeviceShaderIntegerDotProductProperties.nintegerDotProduct32BitUnsignedAccelerated(address()) != 0; }
+        public @NativeType("VkBool32") boolean integerDotProduct32BitUnsignedAccelerated() { return VkPhysicalDeviceShaderIntegerDotProductProperties.nintegerDotProduct32BitUnsignedAccelerated(address()) != 0; }
         /** @return the value of the {@code integerDotProduct32BitSignedAccelerated} field. */
-        @NativeType("VkBool32")
-        public boolean integerDotProduct32BitSignedAccelerated() { return VkPhysicalDeviceShaderIntegerDotProductProperties.nintegerDotProduct32BitSignedAccelerated(address()) != 0; }
+        public @NativeType("VkBool32") boolean integerDotProduct32BitSignedAccelerated() { return VkPhysicalDeviceShaderIntegerDotProductProperties.nintegerDotProduct32BitSignedAccelerated(address()) != 0; }
         /** @return the value of the {@code integerDotProduct32BitMixedSignednessAccelerated} field. */
-        @NativeType("VkBool32")
-        public boolean integerDotProduct32BitMixedSignednessAccelerated() { return VkPhysicalDeviceShaderIntegerDotProductProperties.nintegerDotProduct32BitMixedSignednessAccelerated(address()) != 0; }
+        public @NativeType("VkBool32") boolean integerDotProduct32BitMixedSignednessAccelerated() { return VkPhysicalDeviceShaderIntegerDotProductProperties.nintegerDotProduct32BitMixedSignednessAccelerated(address()) != 0; }
         /** @return the value of the {@code integerDotProduct64BitUnsignedAccelerated} field. */
-        @NativeType("VkBool32")
-        public boolean integerDotProduct64BitUnsignedAccelerated() { return VkPhysicalDeviceShaderIntegerDotProductProperties.nintegerDotProduct64BitUnsignedAccelerated(address()) != 0; }
+        public @NativeType("VkBool32") boolean integerDotProduct64BitUnsignedAccelerated() { return VkPhysicalDeviceShaderIntegerDotProductProperties.nintegerDotProduct64BitUnsignedAccelerated(address()) != 0; }
         /** @return the value of the {@code integerDotProduct64BitSignedAccelerated} field. */
-        @NativeType("VkBool32")
-        public boolean integerDotProduct64BitSignedAccelerated() { return VkPhysicalDeviceShaderIntegerDotProductProperties.nintegerDotProduct64BitSignedAccelerated(address()) != 0; }
+        public @NativeType("VkBool32") boolean integerDotProduct64BitSignedAccelerated() { return VkPhysicalDeviceShaderIntegerDotProductProperties.nintegerDotProduct64BitSignedAccelerated(address()) != 0; }
         /** @return the value of the {@code integerDotProduct64BitMixedSignednessAccelerated} field. */
-        @NativeType("VkBool32")
-        public boolean integerDotProduct64BitMixedSignednessAccelerated() { return VkPhysicalDeviceShaderIntegerDotProductProperties.nintegerDotProduct64BitMixedSignednessAccelerated(address()) != 0; }
+        public @NativeType("VkBool32") boolean integerDotProduct64BitMixedSignednessAccelerated() { return VkPhysicalDeviceShaderIntegerDotProductProperties.nintegerDotProduct64BitMixedSignednessAccelerated(address()) != 0; }
         /** @return the value of the {@code integerDotProductAccumulatingSaturating8BitUnsignedAccelerated} field. */
-        @NativeType("VkBool32")
-        public boolean integerDotProductAccumulatingSaturating8BitUnsignedAccelerated() { return VkPhysicalDeviceShaderIntegerDotProductProperties.nintegerDotProductAccumulatingSaturating8BitUnsignedAccelerated(address()) != 0; }
+        public @NativeType("VkBool32") boolean integerDotProductAccumulatingSaturating8BitUnsignedAccelerated() { return VkPhysicalDeviceShaderIntegerDotProductProperties.nintegerDotProductAccumulatingSaturating8BitUnsignedAccelerated(address()) != 0; }
         /** @return the value of the {@code integerDotProductAccumulatingSaturating8BitSignedAccelerated} field. */
-        @NativeType("VkBool32")
-        public boolean integerDotProductAccumulatingSaturating8BitSignedAccelerated() { return VkPhysicalDeviceShaderIntegerDotProductProperties.nintegerDotProductAccumulatingSaturating8BitSignedAccelerated(address()) != 0; }
+        public @NativeType("VkBool32") boolean integerDotProductAccumulatingSaturating8BitSignedAccelerated() { return VkPhysicalDeviceShaderIntegerDotProductProperties.nintegerDotProductAccumulatingSaturating8BitSignedAccelerated(address()) != 0; }
         /** @return the value of the {@code integerDotProductAccumulatingSaturating8BitMixedSignednessAccelerated} field. */
-        @NativeType("VkBool32")
-        public boolean integerDotProductAccumulatingSaturating8BitMixedSignednessAccelerated() { return VkPhysicalDeviceShaderIntegerDotProductProperties.nintegerDotProductAccumulatingSaturating8BitMixedSignednessAccelerated(address()) != 0; }
+        public @NativeType("VkBool32") boolean integerDotProductAccumulatingSaturating8BitMixedSignednessAccelerated() { return VkPhysicalDeviceShaderIntegerDotProductProperties.nintegerDotProductAccumulatingSaturating8BitMixedSignednessAccelerated(address()) != 0; }
         /** @return the value of the {@code integerDotProductAccumulatingSaturating4x8BitPackedUnsignedAccelerated} field. */
-        @NativeType("VkBool32")
-        public boolean integerDotProductAccumulatingSaturating4x8BitPackedUnsignedAccelerated() { return VkPhysicalDeviceShaderIntegerDotProductProperties.nintegerDotProductAccumulatingSaturating4x8BitPackedUnsignedAccelerated(address()) != 0; }
+        public @NativeType("VkBool32") boolean integerDotProductAccumulatingSaturating4x8BitPackedUnsignedAccelerated() { return VkPhysicalDeviceShaderIntegerDotProductProperties.nintegerDotProductAccumulatingSaturating4x8BitPackedUnsignedAccelerated(address()) != 0; }
         /** @return the value of the {@code integerDotProductAccumulatingSaturating4x8BitPackedSignedAccelerated} field. */
-        @NativeType("VkBool32")
-        public boolean integerDotProductAccumulatingSaturating4x8BitPackedSignedAccelerated() { return VkPhysicalDeviceShaderIntegerDotProductProperties.nintegerDotProductAccumulatingSaturating4x8BitPackedSignedAccelerated(address()) != 0; }
+        public @NativeType("VkBool32") boolean integerDotProductAccumulatingSaturating4x8BitPackedSignedAccelerated() { return VkPhysicalDeviceShaderIntegerDotProductProperties.nintegerDotProductAccumulatingSaturating4x8BitPackedSignedAccelerated(address()) != 0; }
         /** @return the value of the {@code integerDotProductAccumulatingSaturating4x8BitPackedMixedSignednessAccelerated} field. */
-        @NativeType("VkBool32")
-        public boolean integerDotProductAccumulatingSaturating4x8BitPackedMixedSignednessAccelerated() { return VkPhysicalDeviceShaderIntegerDotProductProperties.nintegerDotProductAccumulatingSaturating4x8BitPackedMixedSignednessAccelerated(address()) != 0; }
+        public @NativeType("VkBool32") boolean integerDotProductAccumulatingSaturating4x8BitPackedMixedSignednessAccelerated() { return VkPhysicalDeviceShaderIntegerDotProductProperties.nintegerDotProductAccumulatingSaturating4x8BitPackedMixedSignednessAccelerated(address()) != 0; }
         /** @return the value of the {@code integerDotProductAccumulatingSaturating16BitUnsignedAccelerated} field. */
-        @NativeType("VkBool32")
-        public boolean integerDotProductAccumulatingSaturating16BitUnsignedAccelerated() { return VkPhysicalDeviceShaderIntegerDotProductProperties.nintegerDotProductAccumulatingSaturating16BitUnsignedAccelerated(address()) != 0; }
+        public @NativeType("VkBool32") boolean integerDotProductAccumulatingSaturating16BitUnsignedAccelerated() { return VkPhysicalDeviceShaderIntegerDotProductProperties.nintegerDotProductAccumulatingSaturating16BitUnsignedAccelerated(address()) != 0; }
         /** @return the value of the {@code integerDotProductAccumulatingSaturating16BitSignedAccelerated} field. */
-        @NativeType("VkBool32")
-        public boolean integerDotProductAccumulatingSaturating16BitSignedAccelerated() { return VkPhysicalDeviceShaderIntegerDotProductProperties.nintegerDotProductAccumulatingSaturating16BitSignedAccelerated(address()) != 0; }
+        public @NativeType("VkBool32") boolean integerDotProductAccumulatingSaturating16BitSignedAccelerated() { return VkPhysicalDeviceShaderIntegerDotProductProperties.nintegerDotProductAccumulatingSaturating16BitSignedAccelerated(address()) != 0; }
         /** @return the value of the {@code integerDotProductAccumulatingSaturating16BitMixedSignednessAccelerated} field. */
-        @NativeType("VkBool32")
-        public boolean integerDotProductAccumulatingSaturating16BitMixedSignednessAccelerated() { return VkPhysicalDeviceShaderIntegerDotProductProperties.nintegerDotProductAccumulatingSaturating16BitMixedSignednessAccelerated(address()) != 0; }
+        public @NativeType("VkBool32") boolean integerDotProductAccumulatingSaturating16BitMixedSignednessAccelerated() { return VkPhysicalDeviceShaderIntegerDotProductProperties.nintegerDotProductAccumulatingSaturating16BitMixedSignednessAccelerated(address()) != 0; }
         /** @return the value of the {@code integerDotProductAccumulatingSaturating32BitUnsignedAccelerated} field. */
-        @NativeType("VkBool32")
-        public boolean integerDotProductAccumulatingSaturating32BitUnsignedAccelerated() { return VkPhysicalDeviceShaderIntegerDotProductProperties.nintegerDotProductAccumulatingSaturating32BitUnsignedAccelerated(address()) != 0; }
+        public @NativeType("VkBool32") boolean integerDotProductAccumulatingSaturating32BitUnsignedAccelerated() { return VkPhysicalDeviceShaderIntegerDotProductProperties.nintegerDotProductAccumulatingSaturating32BitUnsignedAccelerated(address()) != 0; }
         /** @return the value of the {@code integerDotProductAccumulatingSaturating32BitSignedAccelerated} field. */
-        @NativeType("VkBool32")
-        public boolean integerDotProductAccumulatingSaturating32BitSignedAccelerated() { return VkPhysicalDeviceShaderIntegerDotProductProperties.nintegerDotProductAccumulatingSaturating32BitSignedAccelerated(address()) != 0; }
+        public @NativeType("VkBool32") boolean integerDotProductAccumulatingSaturating32BitSignedAccelerated() { return VkPhysicalDeviceShaderIntegerDotProductProperties.nintegerDotProductAccumulatingSaturating32BitSignedAccelerated(address()) != 0; }
         /** @return the value of the {@code integerDotProductAccumulatingSaturating32BitMixedSignednessAccelerated} field. */
-        @NativeType("VkBool32")
-        public boolean integerDotProductAccumulatingSaturating32BitMixedSignednessAccelerated() { return VkPhysicalDeviceShaderIntegerDotProductProperties.nintegerDotProductAccumulatingSaturating32BitMixedSignednessAccelerated(address()) != 0; }
+        public @NativeType("VkBool32") boolean integerDotProductAccumulatingSaturating32BitMixedSignednessAccelerated() { return VkPhysicalDeviceShaderIntegerDotProductProperties.nintegerDotProductAccumulatingSaturating32BitMixedSignednessAccelerated(address()) != 0; }
         /** @return the value of the {@code integerDotProductAccumulatingSaturating64BitUnsignedAccelerated} field. */
-        @NativeType("VkBool32")
-        public boolean integerDotProductAccumulatingSaturating64BitUnsignedAccelerated() { return VkPhysicalDeviceShaderIntegerDotProductProperties.nintegerDotProductAccumulatingSaturating64BitUnsignedAccelerated(address()) != 0; }
+        public @NativeType("VkBool32") boolean integerDotProductAccumulatingSaturating64BitUnsignedAccelerated() { return VkPhysicalDeviceShaderIntegerDotProductProperties.nintegerDotProductAccumulatingSaturating64BitUnsignedAccelerated(address()) != 0; }
         /** @return the value of the {@code integerDotProductAccumulatingSaturating64BitSignedAccelerated} field. */
-        @NativeType("VkBool32")
-        public boolean integerDotProductAccumulatingSaturating64BitSignedAccelerated() { return VkPhysicalDeviceShaderIntegerDotProductProperties.nintegerDotProductAccumulatingSaturating64BitSignedAccelerated(address()) != 0; }
+        public @NativeType("VkBool32") boolean integerDotProductAccumulatingSaturating64BitSignedAccelerated() { return VkPhysicalDeviceShaderIntegerDotProductProperties.nintegerDotProductAccumulatingSaturating64BitSignedAccelerated(address()) != 0; }
         /** @return the value of the {@code integerDotProductAccumulatingSaturating64BitMixedSignednessAccelerated} field. */
-        @NativeType("VkBool32")
-        public boolean integerDotProductAccumulatingSaturating64BitMixedSignednessAccelerated() { return VkPhysicalDeviceShaderIntegerDotProductProperties.nintegerDotProductAccumulatingSaturating64BitMixedSignednessAccelerated(address()) != 0; }
+        public @NativeType("VkBool32") boolean integerDotProductAccumulatingSaturating64BitMixedSignednessAccelerated() { return VkPhysicalDeviceShaderIntegerDotProductProperties.nintegerDotProductAccumulatingSaturating64BitMixedSignednessAccelerated(address()) != 0; }
 
         /** Sets the specified value to the {@code sType} field. */
         public VkPhysicalDeviceShaderIntegerDotProductProperties.Buffer sType(@NativeType("VkStructureType") int value) { VkPhysicalDeviceShaderIntegerDotProductProperties.nsType(address(), value); return this; }

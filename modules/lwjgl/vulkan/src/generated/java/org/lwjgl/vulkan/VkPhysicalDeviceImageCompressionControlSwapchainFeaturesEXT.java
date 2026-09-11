@@ -13,7 +13,6 @@ import org.lwjgl.*;
 import org.lwjgl.system.*;
 
 import static org.lwjgl.system.MemoryUtil.*;
-import static org.lwjgl.system.MemoryStack.*;
 
 /**
  * <pre>{@code
@@ -38,7 +37,7 @@ public class VkPhysicalDeviceImageCompressionControlSwapchainFeaturesEXT extends
         IMAGECOMPRESSIONCONTROLSWAPCHAIN;
 
     static {
-        Layout layout = __struct(
+        var layout = __struct(
             __member(4),
             __member(POINTER_SIZE),
             __member(4)
@@ -68,21 +67,19 @@ public class VkPhysicalDeviceImageCompressionControlSwapchainFeaturesEXT extends
      * <p>The created instance holds a strong reference to the container object.</p>
      */
     public VkPhysicalDeviceImageCompressionControlSwapchainFeaturesEXT(ByteBuffer container) {
-        super(memAddress(container), __checkContainer(container, SIZEOF));
+        __checkContainer(container, SIZEOF);
+        super(memAddress(container), container);
     }
 
     @Override
     public int sizeof() { return SIZEOF; }
 
     /** @return the value of the {@code sType} field. */
-    @NativeType("VkStructureType")
-    public int sType() { return nsType(address()); }
+    public @NativeType("VkStructureType") int sType() { return nsType(address()); }
     /** @return the value of the {@code pNext} field. */
-    @NativeType("void *")
-    public long pNext() { return npNext(address()); }
+    public @NativeType("void *") long pNext() { return npNext(address()); }
     /** @return the value of the {@code imageCompressionControlSwapchain} field. */
-    @NativeType("VkBool32")
-    public boolean imageCompressionControlSwapchain() { return nimageCompressionControlSwapchain(address()) != 0; }
+    public @NativeType("VkBool32") boolean imageCompressionControlSwapchain() { return nimageCompressionControlSwapchain(address()) != 0; }
 
     /** Sets the specified value to the {@code sType} field. */
     public VkPhysicalDeviceImageCompressionControlSwapchainFeaturesEXT sType(@NativeType("VkStructureType") int value) { nsType(address(), value); return this; }
@@ -102,7 +99,6 @@ public class VkPhysicalDeviceImageCompressionControlSwapchainFeaturesEXT extends
         sType(sType);
         pNext(pNext);
         imageCompressionControlSwapchain(imageCompressionControlSwapchain);
-
         return this;
     }
 
@@ -132,7 +128,7 @@ public class VkPhysicalDeviceImageCompressionControlSwapchainFeaturesEXT extends
 
     /** Returns a new {@code VkPhysicalDeviceImageCompressionControlSwapchainFeaturesEXT} instance allocated with {@link BufferUtils}. */
     public static VkPhysicalDeviceImageCompressionControlSwapchainFeaturesEXT create() {
-        ByteBuffer container = BufferUtils.createByteBuffer(SIZEOF);
+        var container = BufferUtils.createByteBuffer(SIZEOF);
         return new VkPhysicalDeviceImageCompressionControlSwapchainFeaturesEXT(memAddress(container), container);
     }
 
@@ -170,7 +166,7 @@ public class VkPhysicalDeviceImageCompressionControlSwapchainFeaturesEXT extends
      * @param capacity the buffer capacity
      */
     public static VkPhysicalDeviceImageCompressionControlSwapchainFeaturesEXT.Buffer create(int capacity) {
-        ByteBuffer container = __create(capacity, SIZEOF);
+        var container = __create(capacity, SIZEOF);
         return new Buffer(memAddress(container), container, -1, 0, capacity, capacity);
     }
 
@@ -229,11 +225,11 @@ public class VkPhysicalDeviceImageCompressionControlSwapchainFeaturesEXT extends
 
     // -----------------------------------
 
-    /** Unsafe version of {@link #sType}. */
+    /** Unsafe version of {@link #sType() sType}. */
     public static int nsType(long struct) { return memGetInt(struct + VkPhysicalDeviceImageCompressionControlSwapchainFeaturesEXT.STYPE); }
-    /** Unsafe version of {@link #pNext}. */
+    /** Unsafe version of {@link #pNext() pNext}. */
     public static long npNext(long struct) { return memGetAddress(struct + VkPhysicalDeviceImageCompressionControlSwapchainFeaturesEXT.PNEXT); }
-    /** Unsafe version of {@link #imageCompressionControlSwapchain}. */
+    /** Unsafe version of {@link #imageCompressionControlSwapchain() imageCompressionControlSwapchain}. */
     public static int nimageCompressionControlSwapchain(long struct) { return memGetInt(struct + VkPhysicalDeviceImageCompressionControlSwapchainFeaturesEXT.IMAGECOMPRESSIONCONTROLSWAPCHAIN); }
 
     /** Unsafe version of {@link #sType(int) sType}. */
@@ -287,14 +283,11 @@ public class VkPhysicalDeviceImageCompressionControlSwapchainFeaturesEXT extends
         }
 
         /** @return the value of the {@code sType} field. */
-        @NativeType("VkStructureType")
-        public int sType() { return VkPhysicalDeviceImageCompressionControlSwapchainFeaturesEXT.nsType(address()); }
+        public @NativeType("VkStructureType") int sType() { return VkPhysicalDeviceImageCompressionControlSwapchainFeaturesEXT.nsType(address()); }
         /** @return the value of the {@code pNext} field. */
-        @NativeType("void *")
-        public long pNext() { return VkPhysicalDeviceImageCompressionControlSwapchainFeaturesEXT.npNext(address()); }
+        public @NativeType("void *") long pNext() { return VkPhysicalDeviceImageCompressionControlSwapchainFeaturesEXT.npNext(address()); }
         /** @return the value of the {@code imageCompressionControlSwapchain} field. */
-        @NativeType("VkBool32")
-        public boolean imageCompressionControlSwapchain() { return VkPhysicalDeviceImageCompressionControlSwapchainFeaturesEXT.nimageCompressionControlSwapchain(address()) != 0; }
+        public @NativeType("VkBool32") boolean imageCompressionControlSwapchain() { return VkPhysicalDeviceImageCompressionControlSwapchainFeaturesEXT.nimageCompressionControlSwapchain(address()) != 0; }
 
         /** Sets the specified value to the {@code sType} field. */
         public VkPhysicalDeviceImageCompressionControlSwapchainFeaturesEXT.Buffer sType(@NativeType("VkStructureType") int value) { VkPhysicalDeviceImageCompressionControlSwapchainFeaturesEXT.nsType(address(), value); return this; }

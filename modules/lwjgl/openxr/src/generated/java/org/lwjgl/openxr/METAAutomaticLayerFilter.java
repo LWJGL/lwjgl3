@@ -11,7 +11,7 @@ public final class METAAutomaticLayerFilter {
 
     public static final String XR_META_AUTOMATIC_LAYER_FILTER_EXTENSION_NAME = "XR_META_automatic_layer_filter";
 
-    public static final int XR_COMPOSITION_LAYER_SETTINGS_AUTO_LAYER_FILTER_BIT_META = 0x20;
+    public static final long XR_COMPOSITION_LAYER_SETTINGS_AUTO_LAYER_FILTER_BIT_META = 0x20L;
 
     private METAAutomaticLayerFilter() {}
 

@@ -13,7 +13,6 @@ import org.lwjgl.*;
 import org.lwjgl.system.*;
 
 import static org.lwjgl.system.MemoryUtil.*;
-import static org.lwjgl.system.MemoryStack.*;
 
 /**
  * <pre>{@code
@@ -66,7 +65,7 @@ public class VkPhysicalDevicePortabilitySubsetFeaturesKHR extends Struct<VkPhysi
         VERTEXATTRIBUTEACCESSBEYONDSTRIDE;
 
     static {
-        Layout layout = __struct(
+        var layout = __struct(
             __member(4),
             __member(POINTER_SIZE),
             __member(4),
@@ -124,63 +123,47 @@ public class VkPhysicalDevicePortabilitySubsetFeaturesKHR extends Struct<VkPhysi
      * <p>The created instance holds a strong reference to the container object.</p>
      */
     public VkPhysicalDevicePortabilitySubsetFeaturesKHR(ByteBuffer container) {
-        super(memAddress(container), __checkContainer(container, SIZEOF));
+        __checkContainer(container, SIZEOF);
+        super(memAddress(container), container);
     }
 
     @Override
     public int sizeof() { return SIZEOF; }
 
     /** @return the value of the {@code sType} field. */
-    @NativeType("VkStructureType")
-    public int sType() { return nsType(address()); }
+    public @NativeType("VkStructureType") int sType() { return nsType(address()); }
     /** @return the value of the {@code pNext} field. */
-    @NativeType("void *")
-    public long pNext() { return npNext(address()); }
+    public @NativeType("void *") long pNext() { return npNext(address()); }
     /** @return the value of the {@code constantAlphaColorBlendFactors} field. */
-    @NativeType("VkBool32")
-    public boolean constantAlphaColorBlendFactors() { return nconstantAlphaColorBlendFactors(address()) != 0; }
+    public @NativeType("VkBool32") boolean constantAlphaColorBlendFactors() { return nconstantAlphaColorBlendFactors(address()) != 0; }
     /** @return the value of the {@code events} field. */
-    @NativeType("VkBool32")
-    public boolean events() { return nevents(address()) != 0; }
+    public @NativeType("VkBool32") boolean events() { return nevents(address()) != 0; }
     /** @return the value of the {@code imageViewFormatReinterpretation} field. */
-    @NativeType("VkBool32")
-    public boolean imageViewFormatReinterpretation() { return nimageViewFormatReinterpretation(address()) != 0; }
+    public @NativeType("VkBool32") boolean imageViewFormatReinterpretation() { return nimageViewFormatReinterpretation(address()) != 0; }
     /** @return the value of the {@code imageViewFormatSwizzle} field. */
-    @NativeType("VkBool32")
-    public boolean imageViewFormatSwizzle() { return nimageViewFormatSwizzle(address()) != 0; }
+    public @NativeType("VkBool32") boolean imageViewFormatSwizzle() { return nimageViewFormatSwizzle(address()) != 0; }
     /** @return the value of the {@code imageView2DOn3DImage} field. */
-    @NativeType("VkBool32")
-    public boolean imageView2DOn3DImage() { return nimageView2DOn3DImage(address()) != 0; }
+    public @NativeType("VkBool32") boolean imageView2DOn3DImage() { return nimageView2DOn3DImage(address()) != 0; }
     /** @return the value of the {@code multisampleArrayImage} field. */
-    @NativeType("VkBool32")
-    public boolean multisampleArrayImage() { return nmultisampleArrayImage(address()) != 0; }
+    public @NativeType("VkBool32") boolean multisampleArrayImage() { return nmultisampleArrayImage(address()) != 0; }
     /** @return the value of the {@code mutableComparisonSamplers} field. */
-    @NativeType("VkBool32")
-    public boolean mutableComparisonSamplers() { return nmutableComparisonSamplers(address()) != 0; }
+    public @NativeType("VkBool32") boolean mutableComparisonSamplers() { return nmutableComparisonSamplers(address()) != 0; }
     /** @return the value of the {@code pointPolygons} field. */
-    @NativeType("VkBool32")
-    public boolean pointPolygons() { return npointPolygons(address()) != 0; }
+    public @NativeType("VkBool32") boolean pointPolygons() { return npointPolygons(address()) != 0; }
     /** @return the value of the {@code samplerMipLodBias} field. */
-    @NativeType("VkBool32")
-    public boolean samplerMipLodBias() { return nsamplerMipLodBias(address()) != 0; }
+    public @NativeType("VkBool32") boolean samplerMipLodBias() { return nsamplerMipLodBias(address()) != 0; }
     /** @return the value of the {@code separateStencilMaskRef} field. */
-    @NativeType("VkBool32")
-    public boolean separateStencilMaskRef() { return nseparateStencilMaskRef(address()) != 0; }
+    public @NativeType("VkBool32") boolean separateStencilMaskRef() { return nseparateStencilMaskRef(address()) != 0; }
     /** @return the value of the {@code shaderSampleRateInterpolationFunctions} field. */
-    @NativeType("VkBool32")
-    public boolean shaderSampleRateInterpolationFunctions() { return nshaderSampleRateInterpolationFunctions(address()) != 0; }
+    public @NativeType("VkBool32") boolean shaderSampleRateInterpolationFunctions() { return nshaderSampleRateInterpolationFunctions(address()) != 0; }
     /** @return the value of the {@code tessellationIsolines} field. */
-    @NativeType("VkBool32")
-    public boolean tessellationIsolines() { return ntessellationIsolines(address()) != 0; }
+    public @NativeType("VkBool32") boolean tessellationIsolines() { return ntessellationIsolines(address()) != 0; }
     /** @return the value of the {@code tessellationPointMode} field. */
-    @NativeType("VkBool32")
-    public boolean tessellationPointMode() { return ntessellationPointMode(address()) != 0; }
+    public @NativeType("VkBool32") boolean tessellationPointMode() { return ntessellationPointMode(address()) != 0; }
     /** @return the value of the {@code triangleFans} field. */
-    @NativeType("VkBool32")
-    public boolean triangleFans() { return ntriangleFans(address()) != 0; }
+    public @NativeType("VkBool32") boolean triangleFans() { return ntriangleFans(address()) != 0; }
     /** @return the value of the {@code vertexAttributeAccessBeyondStride} field. */
-    @NativeType("VkBool32")
-    public boolean vertexAttributeAccessBeyondStride() { return nvertexAttributeAccessBeyondStride(address()) != 0; }
+    public @NativeType("VkBool32") boolean vertexAttributeAccessBeyondStride() { return nvertexAttributeAccessBeyondStride(address()) != 0; }
 
     /** Sets the specified value to the {@code sType} field. */
     public VkPhysicalDevicePortabilitySubsetFeaturesKHR sType(@NativeType("VkStructureType") int value) { nsType(address(), value); return this; }
@@ -256,7 +239,6 @@ public class VkPhysicalDevicePortabilitySubsetFeaturesKHR extends Struct<VkPhysi
         tessellationPointMode(tessellationPointMode);
         triangleFans(triangleFans);
         vertexAttributeAccessBeyondStride(vertexAttributeAccessBeyondStride);
-
         return this;
     }
 
@@ -286,7 +268,7 @@ public class VkPhysicalDevicePortabilitySubsetFeaturesKHR extends Struct<VkPhysi
 
     /** Returns a new {@code VkPhysicalDevicePortabilitySubsetFeaturesKHR} instance allocated with {@link BufferUtils}. */
     public static VkPhysicalDevicePortabilitySubsetFeaturesKHR create() {
-        ByteBuffer container = BufferUtils.createByteBuffer(SIZEOF);
+        var container = BufferUtils.createByteBuffer(SIZEOF);
         return new VkPhysicalDevicePortabilitySubsetFeaturesKHR(memAddress(container), container);
     }
 
@@ -324,7 +306,7 @@ public class VkPhysicalDevicePortabilitySubsetFeaturesKHR extends Struct<VkPhysi
      * @param capacity the buffer capacity
      */
     public static VkPhysicalDevicePortabilitySubsetFeaturesKHR.Buffer create(int capacity) {
-        ByteBuffer container = __create(capacity, SIZEOF);
+        var container = __create(capacity, SIZEOF);
         return new Buffer(memAddress(container), container, -1, 0, capacity, capacity);
     }
 
@@ -383,39 +365,39 @@ public class VkPhysicalDevicePortabilitySubsetFeaturesKHR extends Struct<VkPhysi
 
     // -----------------------------------
 
-    /** Unsafe version of {@link #sType}. */
+    /** Unsafe version of {@link #sType() sType}. */
     public static int nsType(long struct) { return memGetInt(struct + VkPhysicalDevicePortabilitySubsetFeaturesKHR.STYPE); }
-    /** Unsafe version of {@link #pNext}. */
+    /** Unsafe version of {@link #pNext() pNext}. */
     public static long npNext(long struct) { return memGetAddress(struct + VkPhysicalDevicePortabilitySubsetFeaturesKHR.PNEXT); }
-    /** Unsafe version of {@link #constantAlphaColorBlendFactors}. */
+    /** Unsafe version of {@link #constantAlphaColorBlendFactors() constantAlphaColorBlendFactors}. */
     public static int nconstantAlphaColorBlendFactors(long struct) { return memGetInt(struct + VkPhysicalDevicePortabilitySubsetFeaturesKHR.CONSTANTALPHACOLORBLENDFACTORS); }
-    /** Unsafe version of {@link #events}. */
+    /** Unsafe version of {@link #events() events}. */
     public static int nevents(long struct) { return memGetInt(struct + VkPhysicalDevicePortabilitySubsetFeaturesKHR.EVENTS); }
-    /** Unsafe version of {@link #imageViewFormatReinterpretation}. */
+    /** Unsafe version of {@link #imageViewFormatReinterpretation() imageViewFormatReinterpretation}. */
     public static int nimageViewFormatReinterpretation(long struct) { return memGetInt(struct + VkPhysicalDevicePortabilitySubsetFeaturesKHR.IMAGEVIEWFORMATREINTERPRETATION); }
-    /** Unsafe version of {@link #imageViewFormatSwizzle}. */
+    /** Unsafe version of {@link #imageViewFormatSwizzle() imageViewFormatSwizzle}. */
     public static int nimageViewFormatSwizzle(long struct) { return memGetInt(struct + VkPhysicalDevicePortabilitySubsetFeaturesKHR.IMAGEVIEWFORMATSWIZZLE); }
-    /** Unsafe version of {@link #imageView2DOn3DImage}. */
+    /** Unsafe version of {@link #imageView2DOn3DImage() imageView2DOn3DImage}. */
     public static int nimageView2DOn3DImage(long struct) { return memGetInt(struct + VkPhysicalDevicePortabilitySubsetFeaturesKHR.IMAGEVIEW2DON3DIMAGE); }
-    /** Unsafe version of {@link #multisampleArrayImage}. */
+    /** Unsafe version of {@link #multisampleArrayImage() multisampleArrayImage}. */
     public static int nmultisampleArrayImage(long struct) { return memGetInt(struct + VkPhysicalDevicePortabilitySubsetFeaturesKHR.MULTISAMPLEARRAYIMAGE); }
-    /** Unsafe version of {@link #mutableComparisonSamplers}. */
+    /** Unsafe version of {@link #mutableComparisonSamplers() mutableComparisonSamplers}. */
     public static int nmutableComparisonSamplers(long struct) { return memGetInt(struct + VkPhysicalDevicePortabilitySubsetFeaturesKHR.MUTABLECOMPARISONSAMPLERS); }
-    /** Unsafe version of {@link #pointPolygons}. */
+    /** Unsafe version of {@link #pointPolygons() pointPolygons}. */
     public static int npointPolygons(long struct) { return memGetInt(struct + VkPhysicalDevicePortabilitySubsetFeaturesKHR.POINTPOLYGONS); }
-    /** Unsafe version of {@link #samplerMipLodBias}. */
+    /** Unsafe version of {@link #samplerMipLodBias() samplerMipLodBias}. */
     public static int nsamplerMipLodBias(long struct) { return memGetInt(struct + VkPhysicalDevicePortabilitySubsetFeaturesKHR.SAMPLERMIPLODBIAS); }
-    /** Unsafe version of {@link #separateStencilMaskRef}. */
+    /** Unsafe version of {@link #separateStencilMaskRef() separateStencilMaskRef}. */
     public static int nseparateStencilMaskRef(long struct) { return memGetInt(struct + VkPhysicalDevicePortabilitySubsetFeaturesKHR.SEPARATESTENCILMASKREF); }
-    /** Unsafe version of {@link #shaderSampleRateInterpolationFunctions}. */
+    /** Unsafe version of {@link #shaderSampleRateInterpolationFunctions() shaderSampleRateInterpolationFunctions}. */
     public static int nshaderSampleRateInterpolationFunctions(long struct) { return memGetInt(struct + VkPhysicalDevicePortabilitySubsetFeaturesKHR.SHADERSAMPLERATEINTERPOLATIONFUNCTIONS); }
-    /** Unsafe version of {@link #tessellationIsolines}. */
+    /** Unsafe version of {@link #tessellationIsolines() tessellationIsolines}. */
     public static int ntessellationIsolines(long struct) { return memGetInt(struct + VkPhysicalDevicePortabilitySubsetFeaturesKHR.TESSELLATIONISOLINES); }
-    /** Unsafe version of {@link #tessellationPointMode}. */
+    /** Unsafe version of {@link #tessellationPointMode() tessellationPointMode}. */
     public static int ntessellationPointMode(long struct) { return memGetInt(struct + VkPhysicalDevicePortabilitySubsetFeaturesKHR.TESSELLATIONPOINTMODE); }
-    /** Unsafe version of {@link #triangleFans}. */
+    /** Unsafe version of {@link #triangleFans() triangleFans}. */
     public static int ntriangleFans(long struct) { return memGetInt(struct + VkPhysicalDevicePortabilitySubsetFeaturesKHR.TRIANGLEFANS); }
-    /** Unsafe version of {@link #vertexAttributeAccessBeyondStride}. */
+    /** Unsafe version of {@link #vertexAttributeAccessBeyondStride() vertexAttributeAccessBeyondStride}. */
     public static int nvertexAttributeAccessBeyondStride(long struct) { return memGetInt(struct + VkPhysicalDevicePortabilitySubsetFeaturesKHR.VERTEXATTRIBUTEACCESSBEYONDSTRIDE); }
 
     /** Unsafe version of {@link #sType(int) sType}. */
@@ -497,56 +479,39 @@ public class VkPhysicalDevicePortabilitySubsetFeaturesKHR extends Struct<VkPhysi
         }
 
         /** @return the value of the {@code sType} field. */
-        @NativeType("VkStructureType")
-        public int sType() { return VkPhysicalDevicePortabilitySubsetFeaturesKHR.nsType(address()); }
+        public @NativeType("VkStructureType") int sType() { return VkPhysicalDevicePortabilitySubsetFeaturesKHR.nsType(address()); }
         /** @return the value of the {@code pNext} field. */
-        @NativeType("void *")
-        public long pNext() { return VkPhysicalDevicePortabilitySubsetFeaturesKHR.npNext(address()); }
+        public @NativeType("void *") long pNext() { return VkPhysicalDevicePortabilitySubsetFeaturesKHR.npNext(address()); }
         /** @return the value of the {@code constantAlphaColorBlendFactors} field. */
-        @NativeType("VkBool32")
-        public boolean constantAlphaColorBlendFactors() { return VkPhysicalDevicePortabilitySubsetFeaturesKHR.nconstantAlphaColorBlendFactors(address()) != 0; }
+        public @NativeType("VkBool32") boolean constantAlphaColorBlendFactors() { return VkPhysicalDevicePortabilitySubsetFeaturesKHR.nconstantAlphaColorBlendFactors(address()) != 0; }
         /** @return the value of the {@code events} field. */
-        @NativeType("VkBool32")
-        public boolean events() { return VkPhysicalDevicePortabilitySubsetFeaturesKHR.nevents(address()) != 0; }
+        public @NativeType("VkBool32") boolean events() { return VkPhysicalDevicePortabilitySubsetFeaturesKHR.nevents(address()) != 0; }
         /** @return the value of the {@code imageViewFormatReinterpretation} field. */
-        @NativeType("VkBool32")
-        public boolean imageViewFormatReinterpretation() { return VkPhysicalDevicePortabilitySubsetFeaturesKHR.nimageViewFormatReinterpretation(address()) != 0; }
+        public @NativeType("VkBool32") boolean imageViewFormatReinterpretation() { return VkPhysicalDevicePortabilitySubsetFeaturesKHR.nimageViewFormatReinterpretation(address()) != 0; }
         /** @return the value of the {@code imageViewFormatSwizzle} field. */
-        @NativeType("VkBool32")
-        public boolean imageViewFormatSwizzle() { return VkPhysicalDevicePortabilitySubsetFeaturesKHR.nimageViewFormatSwizzle(address()) != 0; }
+        public @NativeType("VkBool32") boolean imageViewFormatSwizzle() { return VkPhysicalDevicePortabilitySubsetFeaturesKHR.nimageViewFormatSwizzle(address()) != 0; }
         /** @return the value of the {@code imageView2DOn3DImage} field. */
-        @NativeType("VkBool32")
-        public boolean imageView2DOn3DImage() { return VkPhysicalDevicePortabilitySubsetFeaturesKHR.nimageView2DOn3DImage(address()) != 0; }
+        public @NativeType("VkBool32") boolean imageView2DOn3DImage() { return VkPhysicalDevicePortabilitySubsetFeaturesKHR.nimageView2DOn3DImage(address()) != 0; }
         /** @return the value of the {@code multisampleArrayImage} field. */
-        @NativeType("VkBool32")
-        public boolean multisampleArrayImage() { return VkPhysicalDevicePortabilitySubsetFeaturesKHR.nmultisampleArrayImage(address()) != 0; }
+        public @NativeType("VkBool32") boolean multisampleArrayImage() { return VkPhysicalDevicePortabilitySubsetFeaturesKHR.nmultisampleArrayImage(address()) != 0; }
         /** @return the value of the {@code mutableComparisonSamplers} field. */
-        @NativeType("VkBool32")
-        public boolean mutableComparisonSamplers() { return VkPhysicalDevicePortabilitySubsetFeaturesKHR.nmutableComparisonSamplers(address()) != 0; }
+        public @NativeType("VkBool32") boolean mutableComparisonSamplers() { return VkPhysicalDevicePortabilitySubsetFeaturesKHR.nmutableComparisonSamplers(address()) != 0; }
         /** @return the value of the {@code pointPolygons} field. */
-        @NativeType("VkBool32")
-        public boolean pointPolygons() { return VkPhysicalDevicePortabilitySubsetFeaturesKHR.npointPolygons(address()) != 0; }
+        public @NativeType("VkBool32") boolean pointPolygons() { return VkPhysicalDevicePortabilitySubsetFeaturesKHR.npointPolygons(address()) != 0; }
         /** @return the value of the {@code samplerMipLodBias} field. */
-        @NativeType("VkBool32")
-        public boolean samplerMipLodBias() { return VkPhysicalDevicePortabilitySubsetFeaturesKHR.nsamplerMipLodBias(address()) != 0; }
+        public @NativeType("VkBool32") boolean samplerMipLodBias() { return VkPhysicalDevicePortabilitySubsetFeaturesKHR.nsamplerMipLodBias(address()) != 0; }
         /** @return the value of the {@code separateStencilMaskRef} field. */
-        @NativeType("VkBool32")
-        public boolean separateStencilMaskRef() { return VkPhysicalDevicePortabilitySubsetFeaturesKHR.nseparateStencilMaskRef(address()) != 0; }
+        public @NativeType("VkBool32") boolean separateStencilMaskRef() { return VkPhysicalDevicePortabilitySubsetFeaturesKHR.nseparateStencilMaskRef(address()) != 0; }
         /** @return the value of the {@code shaderSampleRateInterpolationFunctions} field. */
-        @NativeType("VkBool32")
-        public boolean shaderSampleRateInterpolationFunctions() { return VkPhysicalDevicePortabilitySubsetFeaturesKHR.nshaderSampleRateInterpolationFunctions(address()) != 0; }
+        public @NativeType("VkBool32") boolean shaderSampleRateInterpolationFunctions() { return VkPhysicalDevicePortabilitySubsetFeaturesKHR.nshaderSampleRateInterpolationFunctions(address()) != 0; }
         /** @return the value of the {@code tessellationIsolines} field. */
-        @NativeType("VkBool32")
-        public boolean tessellationIsolines() { return VkPhysicalDevicePortabilitySubsetFeaturesKHR.ntessellationIsolines(address()) != 0; }
+        public @NativeType("VkBool32") boolean tessellationIsolines() { return VkPhysicalDevicePortabilitySubsetFeaturesKHR.ntessellationIsolines(address()) != 0; }
         /** @return the value of the {@code tessellationPointMode} field. */
-        @NativeType("VkBool32")
-        public boolean tessellationPointMode() { return VkPhysicalDevicePortabilitySubsetFeaturesKHR.ntessellationPointMode(address()) != 0; }
+        public @NativeType("VkBool32") boolean tessellationPointMode() { return VkPhysicalDevicePortabilitySubsetFeaturesKHR.ntessellationPointMode(address()) != 0; }
         /** @return the value of the {@code triangleFans} field. */
-        @NativeType("VkBool32")
-        public boolean triangleFans() { return VkPhysicalDevicePortabilitySubsetFeaturesKHR.ntriangleFans(address()) != 0; }
+        public @NativeType("VkBool32") boolean triangleFans() { return VkPhysicalDevicePortabilitySubsetFeaturesKHR.ntriangleFans(address()) != 0; }
         /** @return the value of the {@code vertexAttributeAccessBeyondStride} field. */
-        @NativeType("VkBool32")
-        public boolean vertexAttributeAccessBeyondStride() { return VkPhysicalDevicePortabilitySubsetFeaturesKHR.nvertexAttributeAccessBeyondStride(address()) != 0; }
+        public @NativeType("VkBool32") boolean vertexAttributeAccessBeyondStride() { return VkPhysicalDevicePortabilitySubsetFeaturesKHR.nvertexAttributeAccessBeyondStride(address()) != 0; }
 
         /** Sets the specified value to the {@code sType} field. */
         public VkPhysicalDevicePortabilitySubsetFeaturesKHR.Buffer sType(@NativeType("VkStructureType") int value) { VkPhysicalDevicePortabilitySubsetFeaturesKHR.nsType(address(), value); return this; }

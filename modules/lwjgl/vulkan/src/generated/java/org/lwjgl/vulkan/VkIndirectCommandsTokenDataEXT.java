@@ -12,9 +12,7 @@ import java.nio.*;
 import org.lwjgl.*;
 import org.lwjgl.system.*;
 
-import static org.lwjgl.system.Checks.*;
 import static org.lwjgl.system.MemoryUtil.*;
-import static org.lwjgl.system.MemoryStack.*;
 
 /**
  * <pre><code>
@@ -41,7 +39,7 @@ public class VkIndirectCommandsTokenDataEXT extends Struct<VkIndirectCommandsTok
         PEXECUTIONSET;
 
     static {
-        Layout layout = __union(
+        var layout = __union(
             __member(POINTER_SIZE),
             __member(POINTER_SIZE),
             __member(POINTER_SIZE),
@@ -73,24 +71,21 @@ public class VkIndirectCommandsTokenDataEXT extends Struct<VkIndirectCommandsTok
      * <p>The created instance holds a strong reference to the container object.</p>
      */
     public VkIndirectCommandsTokenDataEXT(ByteBuffer container) {
-        super(memAddress(container), __checkContainer(container, SIZEOF));
+        __checkContainer(container, SIZEOF);
+        super(memAddress(container), container);
     }
 
     @Override
     public int sizeof() { return SIZEOF; }
 
     /** @return a {@link VkIndirectCommandsPushConstantTokenEXT} view of the struct pointed to by the {@code pPushConstant} field. */
-    @NativeType("VkIndirectCommandsPushConstantTokenEXT const *")
-    public VkIndirectCommandsPushConstantTokenEXT pPushConstant() { return npPushConstant(address()); }
+    public @NativeType("VkIndirectCommandsPushConstantTokenEXT const *") VkIndirectCommandsPushConstantTokenEXT pPushConstant() { return npPushConstant(address()); }
     /** @return a {@link VkIndirectCommandsVertexBufferTokenEXT} view of the struct pointed to by the {@code pVertexBuffer} field. */
-    @NativeType("VkIndirectCommandsVertexBufferTokenEXT const *")
-    public VkIndirectCommandsVertexBufferTokenEXT pVertexBuffer() { return npVertexBuffer(address()); }
+    public @NativeType("VkIndirectCommandsVertexBufferTokenEXT const *") VkIndirectCommandsVertexBufferTokenEXT pVertexBuffer() { return npVertexBuffer(address()); }
     /** @return a {@link VkIndirectCommandsIndexBufferTokenEXT} view of the struct pointed to by the {@code pIndexBuffer} field. */
-    @NativeType("VkIndirectCommandsIndexBufferTokenEXT const *")
-    public VkIndirectCommandsIndexBufferTokenEXT pIndexBuffer() { return npIndexBuffer(address()); }
+    public @NativeType("VkIndirectCommandsIndexBufferTokenEXT const *") VkIndirectCommandsIndexBufferTokenEXT pIndexBuffer() { return npIndexBuffer(address()); }
     /** @return a {@link VkIndirectCommandsExecutionSetTokenEXT} view of the struct pointed to by the {@code pExecutionSet} field. */
-    @NativeType("VkIndirectCommandsExecutionSetTokenEXT const *")
-    public VkIndirectCommandsExecutionSetTokenEXT pExecutionSet() { return npExecutionSet(address()); }
+    public @NativeType("VkIndirectCommandsExecutionSetTokenEXT const *") VkIndirectCommandsExecutionSetTokenEXT pExecutionSet() { return npExecutionSet(address()); }
 
     /** Sets the address of the specified {@link VkIndirectCommandsPushConstantTokenEXT} to the {@code pPushConstant} field. */
     public VkIndirectCommandsTokenDataEXT pPushConstant(@NativeType("VkIndirectCommandsPushConstantTokenEXT const *") VkIndirectCommandsPushConstantTokenEXT value) { npPushConstant(address(), value); return this; }
@@ -127,7 +122,7 @@ public class VkIndirectCommandsTokenDataEXT extends Struct<VkIndirectCommandsTok
 
     /** Returns a new {@code VkIndirectCommandsTokenDataEXT} instance allocated with {@link BufferUtils}. */
     public static VkIndirectCommandsTokenDataEXT create() {
-        ByteBuffer container = BufferUtils.createByteBuffer(SIZEOF);
+        var container = BufferUtils.createByteBuffer(SIZEOF);
         return new VkIndirectCommandsTokenDataEXT(memAddress(container), container);
     }
 
@@ -165,7 +160,7 @@ public class VkIndirectCommandsTokenDataEXT extends Struct<VkIndirectCommandsTok
      * @param capacity the buffer capacity
      */
     public static VkIndirectCommandsTokenDataEXT.Buffer create(int capacity) {
-        ByteBuffer container = __create(capacity, SIZEOF);
+        var container = __create(capacity, SIZEOF);
         return new Buffer(memAddress(container), container, -1, 0, capacity, capacity);
     }
 
@@ -224,13 +219,13 @@ public class VkIndirectCommandsTokenDataEXT extends Struct<VkIndirectCommandsTok
 
     // -----------------------------------
 
-    /** Unsafe version of {@link #pPushConstant}. */
+    /** Unsafe version of {@link #pPushConstant() pPushConstant}. */
     public static VkIndirectCommandsPushConstantTokenEXT npPushConstant(long struct) { return VkIndirectCommandsPushConstantTokenEXT.create(memGetAddress(struct + VkIndirectCommandsTokenDataEXT.PPUSHCONSTANT)); }
-    /** Unsafe version of {@link #pVertexBuffer}. */
+    /** Unsafe version of {@link #pVertexBuffer() pVertexBuffer}. */
     public static VkIndirectCommandsVertexBufferTokenEXT npVertexBuffer(long struct) { return VkIndirectCommandsVertexBufferTokenEXT.create(memGetAddress(struct + VkIndirectCommandsTokenDataEXT.PVERTEXBUFFER)); }
-    /** Unsafe version of {@link #pIndexBuffer}. */
+    /** Unsafe version of {@link #pIndexBuffer() pIndexBuffer}. */
     public static VkIndirectCommandsIndexBufferTokenEXT npIndexBuffer(long struct) { return VkIndirectCommandsIndexBufferTokenEXT.create(memGetAddress(struct + VkIndirectCommandsTokenDataEXT.PINDEXBUFFER)); }
-    /** Unsafe version of {@link #pExecutionSet}. */
+    /** Unsafe version of {@link #pExecutionSet() pExecutionSet}. */
     public static VkIndirectCommandsExecutionSetTokenEXT npExecutionSet(long struct) { return VkIndirectCommandsExecutionSetTokenEXT.create(memGetAddress(struct + VkIndirectCommandsTokenDataEXT.PEXECUTIONSET)); }
 
     /** Unsafe version of {@link #pPushConstant(VkIndirectCommandsPushConstantTokenEXT) pPushConstant}. */
@@ -286,17 +281,13 @@ public class VkIndirectCommandsTokenDataEXT extends Struct<VkIndirectCommandsTok
         }
 
         /** @return a {@link VkIndirectCommandsPushConstantTokenEXT} view of the struct pointed to by the {@code pPushConstant} field. */
-        @NativeType("VkIndirectCommandsPushConstantTokenEXT const *")
-        public VkIndirectCommandsPushConstantTokenEXT pPushConstant() { return VkIndirectCommandsTokenDataEXT.npPushConstant(address()); }
+        public @NativeType("VkIndirectCommandsPushConstantTokenEXT const *") VkIndirectCommandsPushConstantTokenEXT pPushConstant() { return VkIndirectCommandsTokenDataEXT.npPushConstant(address()); }
         /** @return a {@link VkIndirectCommandsVertexBufferTokenEXT} view of the struct pointed to by the {@code pVertexBuffer} field. */
-        @NativeType("VkIndirectCommandsVertexBufferTokenEXT const *")
-        public VkIndirectCommandsVertexBufferTokenEXT pVertexBuffer() { return VkIndirectCommandsTokenDataEXT.npVertexBuffer(address()); }
+        public @NativeType("VkIndirectCommandsVertexBufferTokenEXT const *") VkIndirectCommandsVertexBufferTokenEXT pVertexBuffer() { return VkIndirectCommandsTokenDataEXT.npVertexBuffer(address()); }
         /** @return a {@link VkIndirectCommandsIndexBufferTokenEXT} view of the struct pointed to by the {@code pIndexBuffer} field. */
-        @NativeType("VkIndirectCommandsIndexBufferTokenEXT const *")
-        public VkIndirectCommandsIndexBufferTokenEXT pIndexBuffer() { return VkIndirectCommandsTokenDataEXT.npIndexBuffer(address()); }
+        public @NativeType("VkIndirectCommandsIndexBufferTokenEXT const *") VkIndirectCommandsIndexBufferTokenEXT pIndexBuffer() { return VkIndirectCommandsTokenDataEXT.npIndexBuffer(address()); }
         /** @return a {@link VkIndirectCommandsExecutionSetTokenEXT} view of the struct pointed to by the {@code pExecutionSet} field. */
-        @NativeType("VkIndirectCommandsExecutionSetTokenEXT const *")
-        public VkIndirectCommandsExecutionSetTokenEXT pExecutionSet() { return VkIndirectCommandsTokenDataEXT.npExecutionSet(address()); }
+        public @NativeType("VkIndirectCommandsExecutionSetTokenEXT const *") VkIndirectCommandsExecutionSetTokenEXT pExecutionSet() { return VkIndirectCommandsTokenDataEXT.npExecutionSet(address()); }
 
         /** Sets the address of the specified {@link VkIndirectCommandsPushConstantTokenEXT} to the {@code pPushConstant} field. */
         public VkIndirectCommandsTokenDataEXT.Buffer pPushConstant(@NativeType("VkIndirectCommandsPushConstantTokenEXT const *") VkIndirectCommandsPushConstantTokenEXT value) { VkIndirectCommandsTokenDataEXT.npPushConstant(address(), value); return this; }

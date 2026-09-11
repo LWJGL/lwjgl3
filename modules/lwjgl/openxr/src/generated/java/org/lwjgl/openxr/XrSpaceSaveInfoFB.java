@@ -14,7 +14,6 @@ import org.lwjgl.system.*;
 
 import static org.lwjgl.system.Checks.*;
 import static org.lwjgl.system.MemoryUtil.*;
-import static org.lwjgl.system.MemoryStack.*;
 
 /**
  * <pre>{@code
@@ -43,7 +42,7 @@ public class XrSpaceSaveInfoFB extends Struct<XrSpaceSaveInfoFB> implements Nati
         PERSISTENCEMODE;
 
     static {
-        Layout layout = __struct(
+        var layout = __struct(
             __member(4),
             __member(POINTER_SIZE),
             __member(POINTER_SIZE),
@@ -77,27 +76,23 @@ public class XrSpaceSaveInfoFB extends Struct<XrSpaceSaveInfoFB> implements Nati
      * <p>The created instance holds a strong reference to the container object.</p>
      */
     public XrSpaceSaveInfoFB(ByteBuffer container) {
-        super(memAddress(container), __checkContainer(container, SIZEOF));
+        __checkContainer(container, SIZEOF);
+        super(memAddress(container), container);
     }
 
     @Override
     public int sizeof() { return SIZEOF; }
 
     /** @return the value of the {@code type} field. */
-    @NativeType("XrStructureType")
-    public int type() { return ntype(address()); }
+    public @NativeType("XrStructureType") int type() { return ntype(address()); }
     /** @return the value of the {@code next} field. */
-    @NativeType("void const *")
-    public long next() { return nnext(address()); }
+    public @NativeType("void const *") long next() { return nnext(address()); }
     /** @return the value of the {@code space} field. */
-    @NativeType("XrSpace")
-    public long space() { return nspace(address()); }
+    public @NativeType("XrSpace") long space() { return nspace(address()); }
     /** @return the value of the {@code location} field. */
-    @NativeType("XrSpaceStorageLocationFB")
-    public int location() { return nlocation(address()); }
+    public @NativeType("XrSpaceStorageLocationFB") int location() { return nlocation(address()); }
     /** @return the value of the {@code persistenceMode} field. */
-    @NativeType("XrSpacePersistenceModeFB")
-    public int persistenceMode() { return npersistenceMode(address()); }
+    public @NativeType("XrSpacePersistenceModeFB") int persistenceMode() { return npersistenceMode(address()); }
 
     /** Sets the specified value to the {@code type} field. */
     public XrSpaceSaveInfoFB type(@NativeType("XrStructureType") int value) { ntype(address(), value); return this; }
@@ -125,7 +120,6 @@ public class XrSpaceSaveInfoFB extends Struct<XrSpaceSaveInfoFB> implements Nati
         space(space);
         location(location);
         persistenceMode(persistenceMode);
-
         return this;
     }
 
@@ -155,7 +149,7 @@ public class XrSpaceSaveInfoFB extends Struct<XrSpaceSaveInfoFB> implements Nati
 
     /** Returns a new {@code XrSpaceSaveInfoFB} instance allocated with {@link BufferUtils}. */
     public static XrSpaceSaveInfoFB create() {
-        ByteBuffer container = BufferUtils.createByteBuffer(SIZEOF);
+        var container = BufferUtils.createByteBuffer(SIZEOF);
         return new XrSpaceSaveInfoFB(memAddress(container), container);
     }
 
@@ -193,7 +187,7 @@ public class XrSpaceSaveInfoFB extends Struct<XrSpaceSaveInfoFB> implements Nati
      * @param capacity the buffer capacity
      */
     public static XrSpaceSaveInfoFB.Buffer create(int capacity) {
-        ByteBuffer container = __create(capacity, SIZEOF);
+        var container = __create(capacity, SIZEOF);
         return new Buffer(memAddress(container), container, -1, 0, capacity, capacity);
     }
 
@@ -252,15 +246,15 @@ public class XrSpaceSaveInfoFB extends Struct<XrSpaceSaveInfoFB> implements Nati
 
     // -----------------------------------
 
-    /** Unsafe version of {@link #type}. */
+    /** Unsafe version of {@link #type() type}. */
     public static int ntype(long struct) { return memGetInt(struct + XrSpaceSaveInfoFB.TYPE); }
-    /** Unsafe version of {@link #next}. */
+    /** Unsafe version of {@link #next() next}. */
     public static long nnext(long struct) { return memGetAddress(struct + XrSpaceSaveInfoFB.NEXT); }
-    /** Unsafe version of {@link #space}. */
+    /** Unsafe version of {@link #space() space}. */
     public static long nspace(long struct) { return memGetAddress(struct + XrSpaceSaveInfoFB.SPACE); }
-    /** Unsafe version of {@link #location}. */
+    /** Unsafe version of {@link #location() location}. */
     public static int nlocation(long struct) { return memGetInt(struct + XrSpaceSaveInfoFB.LOCATION); }
-    /** Unsafe version of {@link #persistenceMode}. */
+    /** Unsafe version of {@link #persistenceMode() persistenceMode}. */
     public static int npersistenceMode(long struct) { return memGetInt(struct + XrSpaceSaveInfoFB.PERSISTENCEMODE); }
 
     /** Unsafe version of {@link #type(int) type}. */
@@ -327,20 +321,15 @@ public class XrSpaceSaveInfoFB extends Struct<XrSpaceSaveInfoFB> implements Nati
         }
 
         /** @return the value of the {@code type} field. */
-        @NativeType("XrStructureType")
-        public int type() { return XrSpaceSaveInfoFB.ntype(address()); }
+        public @NativeType("XrStructureType") int type() { return XrSpaceSaveInfoFB.ntype(address()); }
         /** @return the value of the {@code next} field. */
-        @NativeType("void const *")
-        public long next() { return XrSpaceSaveInfoFB.nnext(address()); }
+        public @NativeType("void const *") long next() { return XrSpaceSaveInfoFB.nnext(address()); }
         /** @return the value of the {@code space} field. */
-        @NativeType("XrSpace")
-        public long space() { return XrSpaceSaveInfoFB.nspace(address()); }
+        public @NativeType("XrSpace") long space() { return XrSpaceSaveInfoFB.nspace(address()); }
         /** @return the value of the {@code location} field. */
-        @NativeType("XrSpaceStorageLocationFB")
-        public int location() { return XrSpaceSaveInfoFB.nlocation(address()); }
+        public @NativeType("XrSpaceStorageLocationFB") int location() { return XrSpaceSaveInfoFB.nlocation(address()); }
         /** @return the value of the {@code persistenceMode} field. */
-        @NativeType("XrSpacePersistenceModeFB")
-        public int persistenceMode() { return XrSpaceSaveInfoFB.npersistenceMode(address()); }
+        public @NativeType("XrSpacePersistenceModeFB") int persistenceMode() { return XrSpaceSaveInfoFB.npersistenceMode(address()); }
 
         /** Sets the specified value to the {@code type} field. */
         public XrSpaceSaveInfoFB.Buffer type(@NativeType("XrStructureType") int value) { XrSpaceSaveInfoFB.ntype(address(), value); return this; }

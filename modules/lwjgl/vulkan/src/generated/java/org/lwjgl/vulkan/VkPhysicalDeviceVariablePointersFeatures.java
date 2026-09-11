@@ -13,7 +13,6 @@ import org.lwjgl.*;
 import org.lwjgl.system.*;
 
 import static org.lwjgl.system.MemoryUtil.*;
-import static org.lwjgl.system.MemoryStack.*;
 
 /**
  * <pre>{@code
@@ -40,7 +39,7 @@ public class VkPhysicalDeviceVariablePointersFeatures extends Struct<VkPhysicalD
         VARIABLEPOINTERS;
 
     static {
-        Layout layout = __struct(
+        var layout = __struct(
             __member(4),
             __member(POINTER_SIZE),
             __member(4),
@@ -72,24 +71,21 @@ public class VkPhysicalDeviceVariablePointersFeatures extends Struct<VkPhysicalD
      * <p>The created instance holds a strong reference to the container object.</p>
      */
     public VkPhysicalDeviceVariablePointersFeatures(ByteBuffer container) {
-        super(memAddress(container), __checkContainer(container, SIZEOF));
+        __checkContainer(container, SIZEOF);
+        super(memAddress(container), container);
     }
 
     @Override
     public int sizeof() { return SIZEOF; }
 
     /** @return the value of the {@code sType} field. */
-    @NativeType("VkStructureType")
-    public int sType() { return nsType(address()); }
+    public @NativeType("VkStructureType") int sType() { return nsType(address()); }
     /** @return the value of the {@code pNext} field. */
-    @NativeType("void *")
-    public long pNext() { return npNext(address()); }
+    public @NativeType("void *") long pNext() { return npNext(address()); }
     /** @return the value of the {@code variablePointersStorageBuffer} field. */
-    @NativeType("VkBool32")
-    public boolean variablePointersStorageBuffer() { return nvariablePointersStorageBuffer(address()) != 0; }
+    public @NativeType("VkBool32") boolean variablePointersStorageBuffer() { return nvariablePointersStorageBuffer(address()) != 0; }
     /** @return the value of the {@code variablePointers} field. */
-    @NativeType("VkBool32")
-    public boolean variablePointers() { return nvariablePointers(address()) != 0; }
+    public @NativeType("VkBool32") boolean variablePointers() { return nvariablePointers(address()) != 0; }
 
     /** Sets the specified value to the {@code sType} field. */
     public VkPhysicalDeviceVariablePointersFeatures sType(@NativeType("VkStructureType") int value) { nsType(address(), value); return this; }
@@ -113,7 +109,6 @@ public class VkPhysicalDeviceVariablePointersFeatures extends Struct<VkPhysicalD
         pNext(pNext);
         variablePointersStorageBuffer(variablePointersStorageBuffer);
         variablePointers(variablePointers);
-
         return this;
     }
 
@@ -143,7 +138,7 @@ public class VkPhysicalDeviceVariablePointersFeatures extends Struct<VkPhysicalD
 
     /** Returns a new {@code VkPhysicalDeviceVariablePointersFeatures} instance allocated with {@link BufferUtils}. */
     public static VkPhysicalDeviceVariablePointersFeatures create() {
-        ByteBuffer container = BufferUtils.createByteBuffer(SIZEOF);
+        var container = BufferUtils.createByteBuffer(SIZEOF);
         return new VkPhysicalDeviceVariablePointersFeatures(memAddress(container), container);
     }
 
@@ -181,7 +176,7 @@ public class VkPhysicalDeviceVariablePointersFeatures extends Struct<VkPhysicalD
      * @param capacity the buffer capacity
      */
     public static VkPhysicalDeviceVariablePointersFeatures.Buffer create(int capacity) {
-        ByteBuffer container = __create(capacity, SIZEOF);
+        var container = __create(capacity, SIZEOF);
         return new Buffer(memAddress(container), container, -1, 0, capacity, capacity);
     }
 
@@ -240,13 +235,13 @@ public class VkPhysicalDeviceVariablePointersFeatures extends Struct<VkPhysicalD
 
     // -----------------------------------
 
-    /** Unsafe version of {@link #sType}. */
+    /** Unsafe version of {@link #sType() sType}. */
     public static int nsType(long struct) { return memGetInt(struct + VkPhysicalDeviceVariablePointersFeatures.STYPE); }
-    /** Unsafe version of {@link #pNext}. */
+    /** Unsafe version of {@link #pNext() pNext}. */
     public static long npNext(long struct) { return memGetAddress(struct + VkPhysicalDeviceVariablePointersFeatures.PNEXT); }
-    /** Unsafe version of {@link #variablePointersStorageBuffer}. */
+    /** Unsafe version of {@link #variablePointersStorageBuffer() variablePointersStorageBuffer}. */
     public static int nvariablePointersStorageBuffer(long struct) { return memGetInt(struct + VkPhysicalDeviceVariablePointersFeatures.VARIABLEPOINTERSSTORAGEBUFFER); }
-    /** Unsafe version of {@link #variablePointers}. */
+    /** Unsafe version of {@link #variablePointers() variablePointers}. */
     public static int nvariablePointers(long struct) { return memGetInt(struct + VkPhysicalDeviceVariablePointersFeatures.VARIABLEPOINTERS); }
 
     /** Unsafe version of {@link #sType(int) sType}. */
@@ -302,17 +297,13 @@ public class VkPhysicalDeviceVariablePointersFeatures extends Struct<VkPhysicalD
         }
 
         /** @return the value of the {@code sType} field. */
-        @NativeType("VkStructureType")
-        public int sType() { return VkPhysicalDeviceVariablePointersFeatures.nsType(address()); }
+        public @NativeType("VkStructureType") int sType() { return VkPhysicalDeviceVariablePointersFeatures.nsType(address()); }
         /** @return the value of the {@code pNext} field. */
-        @NativeType("void *")
-        public long pNext() { return VkPhysicalDeviceVariablePointersFeatures.npNext(address()); }
+        public @NativeType("void *") long pNext() { return VkPhysicalDeviceVariablePointersFeatures.npNext(address()); }
         /** @return the value of the {@code variablePointersStorageBuffer} field. */
-        @NativeType("VkBool32")
-        public boolean variablePointersStorageBuffer() { return VkPhysicalDeviceVariablePointersFeatures.nvariablePointersStorageBuffer(address()) != 0; }
+        public @NativeType("VkBool32") boolean variablePointersStorageBuffer() { return VkPhysicalDeviceVariablePointersFeatures.nvariablePointersStorageBuffer(address()) != 0; }
         /** @return the value of the {@code variablePointers} field. */
-        @NativeType("VkBool32")
-        public boolean variablePointers() { return VkPhysicalDeviceVariablePointersFeatures.nvariablePointers(address()) != 0; }
+        public @NativeType("VkBool32") boolean variablePointers() { return VkPhysicalDeviceVariablePointersFeatures.nvariablePointers(address()) != 0; }
 
         /** Sets the specified value to the {@code sType} field. */
         public VkPhysicalDeviceVariablePointersFeatures.Buffer sType(@NativeType("VkStructureType") int value) { VkPhysicalDeviceVariablePointersFeatures.nsType(address(), value); return this; }

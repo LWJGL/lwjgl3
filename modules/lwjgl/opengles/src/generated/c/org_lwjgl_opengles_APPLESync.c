@@ -6,13 +6,13 @@
 #include "common_tools.h"
 #include "opengles.h"
 
-typedef uintptr_t (APIENTRY *glFenceSyncAPPLEPROC) (jint, jint);
-typedef jboolean (APIENTRY *glIsSyncAPPLEPROC) (uintptr_t);
-typedef void (APIENTRY *glDeleteSyncAPPLEPROC) (uintptr_t);
-typedef jint (APIENTRY *glClientWaitSyncAPPLEPROC) (uintptr_t, jint, jlong);
-typedef void (APIENTRY *glWaitSyncAPPLEPROC) (uintptr_t, jint, jlong);
-typedef void (APIENTRY *glGetInteger64vAPPLEPROC) (jint, uintptr_t);
-typedef void (APIENTRY *glGetSyncivAPPLEPROC) (uintptr_t, jint, jint, uintptr_t, uintptr_t);
+typedef uintptr_t (*glFenceSyncAPPLEPROC) (jint, jint);
+typedef jboolean (*glIsSyncAPPLEPROC) (uintptr_t);
+typedef void (*glDeleteSyncAPPLEPROC) (uintptr_t);
+typedef jint (*glClientWaitSyncAPPLEPROC) (uintptr_t, jint, jlong);
+typedef void (*glWaitSyncAPPLEPROC) (uintptr_t, jint, jlong);
+typedef void (*glGetInteger64vAPPLEPROC) (jint, uintptr_t);
+typedef void (*glGetSyncivAPPLEPROC) (uintptr_t, jint, jint, uintptr_t, uintptr_t);
 
 EXTERN_C_ENTER
 
@@ -50,14 +50,14 @@ JNIEXPORT void JNICALL Java_org_lwjgl_opengles_APPLESync_nglWaitSyncAPPLE(JNIEnv
     glWaitSyncAPPLE(sync, flags, timeout);
 }
 
-JNIEXPORT void JNICALL Java_org_lwjgl_opengles_APPLESync_nglGetInteger64vAPPLE__IJ(JNIEnv *__env, jclass clazz, jint pname, jlong paramsAddress) {
+JNIEXPORT void JNICALL Java_org_lwjgl_opengles_APPLESync_nglGetInteger64vAPPLE(JNIEnv *__env, jclass clazz, jint pname, jlong paramsAddress) {
     glGetInteger64vAPPLEPROC glGetInteger64vAPPLE = (glGetInteger64vAPPLEPROC)tlsGetFunction(385);
     uintptr_t params = (uintptr_t)paramsAddress;
     UNUSED_PARAM(clazz)
     glGetInteger64vAPPLE(pname, params);
 }
 
-JNIEXPORT void JNICALL Java_org_lwjgl_opengles_APPLESync_nglGetSyncivAPPLE__JIIJJ(JNIEnv *__env, jclass clazz, jlong syncAddress, jint pname, jint bufSize, jlong lengthAddress, jlong valuesAddress) {
+JNIEXPORT void JNICALL Java_org_lwjgl_opengles_APPLESync_nglGetSyncivAPPLE(JNIEnv *__env, jclass clazz, jlong syncAddress, jint pname, jint bufSize, jlong lengthAddress, jlong valuesAddress) {
     glGetSyncivAPPLEPROC glGetSyncivAPPLE = (glGetSyncivAPPLEPROC)tlsGetFunction(386);
     uintptr_t sync = (uintptr_t)syncAddress;
     uintptr_t length = (uintptr_t)lengthAddress;

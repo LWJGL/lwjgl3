@@ -13,9 +13,6 @@ import org.lwjgl.*;
 import org.lwjgl.system.*;
 
 import static org.lwjgl.system.MemoryUtil.*;
-import static org.lwjgl.system.MemoryStack.*;
-
-import org.lwjgl.vulkan.*;
 
 /**
  * <pre>{@code
@@ -44,7 +41,7 @@ public class XrSwapchainImageFoveationVulkanFB extends Struct<XrSwapchainImageFo
         HEIGHT;
 
     static {
-        Layout layout = __struct(
+        var layout = __struct(
             __member(4),
             __member(POINTER_SIZE),
             __member(8),
@@ -78,27 +75,23 @@ public class XrSwapchainImageFoveationVulkanFB extends Struct<XrSwapchainImageFo
      * <p>The created instance holds a strong reference to the container object.</p>
      */
     public XrSwapchainImageFoveationVulkanFB(ByteBuffer container) {
-        super(memAddress(container), __checkContainer(container, SIZEOF));
+        __checkContainer(container, SIZEOF);
+        super(memAddress(container), container);
     }
 
     @Override
     public int sizeof() { return SIZEOF; }
 
     /** @return the value of the {@code type} field. */
-    @NativeType("XrStructureType")
-    public int type() { return ntype(address()); }
+    public @NativeType("XrStructureType") int type() { return ntype(address()); }
     /** @return the value of the {@code next} field. */
-    @NativeType("void *")
-    public long next() { return nnext(address()); }
+    public @NativeType("void *") long next() { return nnext(address()); }
     /** @return the value of the {@code image} field. */
-    @NativeType("VkImage")
-    public long image() { return nimage(address()); }
+    public @NativeType("VkImage") long image() { return nimage(address()); }
     /** @return the value of the {@code width} field. */
-    @NativeType("uint32_t")
-    public int width() { return nwidth(address()); }
+    public @NativeType("uint32_t") int width() { return nwidth(address()); }
     /** @return the value of the {@code height} field. */
-    @NativeType("uint32_t")
-    public int height() { return nheight(address()); }
+    public @NativeType("uint32_t") int height() { return nheight(address()); }
 
     /** Sets the specified value to the {@code type} field. */
     public XrSwapchainImageFoveationVulkanFB type(@NativeType("XrStructureType") int value) { ntype(address(), value); return this; }
@@ -114,7 +107,6 @@ public class XrSwapchainImageFoveationVulkanFB extends Struct<XrSwapchainImageFo
     ) {
         type(type);
         next(next);
-
         return this;
     }
 
@@ -144,7 +136,7 @@ public class XrSwapchainImageFoveationVulkanFB extends Struct<XrSwapchainImageFo
 
     /** Returns a new {@code XrSwapchainImageFoveationVulkanFB} instance allocated with {@link BufferUtils}. */
     public static XrSwapchainImageFoveationVulkanFB create() {
-        ByteBuffer container = BufferUtils.createByteBuffer(SIZEOF);
+        var container = BufferUtils.createByteBuffer(SIZEOF);
         return new XrSwapchainImageFoveationVulkanFB(memAddress(container), container);
     }
 
@@ -182,7 +174,7 @@ public class XrSwapchainImageFoveationVulkanFB extends Struct<XrSwapchainImageFo
      * @param capacity the buffer capacity
      */
     public static XrSwapchainImageFoveationVulkanFB.Buffer create(int capacity) {
-        ByteBuffer container = __create(capacity, SIZEOF);
+        var container = __create(capacity, SIZEOF);
         return new Buffer(memAddress(container), container, -1, 0, capacity, capacity);
     }
 
@@ -241,15 +233,15 @@ public class XrSwapchainImageFoveationVulkanFB extends Struct<XrSwapchainImageFo
 
     // -----------------------------------
 
-    /** Unsafe version of {@link #type}. */
+    /** Unsafe version of {@link #type() type}. */
     public static int ntype(long struct) { return memGetInt(struct + XrSwapchainImageFoveationVulkanFB.TYPE); }
-    /** Unsafe version of {@link #next}. */
+    /** Unsafe version of {@link #next() next}. */
     public static long nnext(long struct) { return memGetAddress(struct + XrSwapchainImageFoveationVulkanFB.NEXT); }
-    /** Unsafe version of {@link #image}. */
+    /** Unsafe version of {@link #image() image}. */
     public static long nimage(long struct) { return memGetLong(struct + XrSwapchainImageFoveationVulkanFB.IMAGE); }
-    /** Unsafe version of {@link #width}. */
+    /** Unsafe version of {@link #width() width}. */
     public static int nwidth(long struct) { return memGetInt(struct + XrSwapchainImageFoveationVulkanFB.WIDTH); }
-    /** Unsafe version of {@link #height}. */
+    /** Unsafe version of {@link #height() height}. */
     public static int nheight(long struct) { return memGetInt(struct + XrSwapchainImageFoveationVulkanFB.HEIGHT); }
 
     /** Unsafe version of {@link #type(int) type}. */
@@ -301,20 +293,15 @@ public class XrSwapchainImageFoveationVulkanFB extends Struct<XrSwapchainImageFo
         }
 
         /** @return the value of the {@code type} field. */
-        @NativeType("XrStructureType")
-        public int type() { return XrSwapchainImageFoveationVulkanFB.ntype(address()); }
+        public @NativeType("XrStructureType") int type() { return XrSwapchainImageFoveationVulkanFB.ntype(address()); }
         /** @return the value of the {@code next} field. */
-        @NativeType("void *")
-        public long next() { return XrSwapchainImageFoveationVulkanFB.nnext(address()); }
+        public @NativeType("void *") long next() { return XrSwapchainImageFoveationVulkanFB.nnext(address()); }
         /** @return the value of the {@code image} field. */
-        @NativeType("VkImage")
-        public long image() { return XrSwapchainImageFoveationVulkanFB.nimage(address()); }
+        public @NativeType("VkImage") long image() { return XrSwapchainImageFoveationVulkanFB.nimage(address()); }
         /** @return the value of the {@code width} field. */
-        @NativeType("uint32_t")
-        public int width() { return XrSwapchainImageFoveationVulkanFB.nwidth(address()); }
+        public @NativeType("uint32_t") int width() { return XrSwapchainImageFoveationVulkanFB.nwidth(address()); }
         /** @return the value of the {@code height} field. */
-        @NativeType("uint32_t")
-        public int height() { return XrSwapchainImageFoveationVulkanFB.nheight(address()); }
+        public @NativeType("uint32_t") int height() { return XrSwapchainImageFoveationVulkanFB.nheight(address()); }
 
         /** Sets the specified value to the {@code type} field. */
         public XrSwapchainImageFoveationVulkanFB.Buffer type(@NativeType("XrStructureType") int value) { XrSwapchainImageFoveationVulkanFB.ntype(address(), value); return this; }

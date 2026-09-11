@@ -13,7 +13,6 @@ import org.lwjgl.*;
 import org.lwjgl.system.*;
 
 import static org.lwjgl.system.MemoryUtil.*;
-import static org.lwjgl.system.MemoryStack.*;
 
 /**
  * <pre><code>
@@ -63,7 +62,7 @@ public class FT_COLR_Paint extends Struct<FT_COLR_Paint> implements NativeResour
             U_COLR_GLYPH;
 
     static {
-        Layout layout = __struct(
+        var layout = __struct(
             __member(4),
             __union(
                 __member(FT_PaintColrLayers.SIZEOF, FT_PaintColrLayers.ALIGNOF),
@@ -118,15 +117,15 @@ public class FT_COLR_Paint extends Struct<FT_COLR_Paint> implements NativeResour
      * <p>The created instance holds a strong reference to the container object.</p>
      */
     public FT_COLR_Paint(ByteBuffer container) {
-        super(memAddress(container), __checkContainer(container, SIZEOF));
+        __checkContainer(container, SIZEOF);
+        super(memAddress(container), container);
     }
 
     @Override
     public int sizeof() { return SIZEOF; }
 
     /** @return the value of the {@code format} field. */
-    @NativeType("FT_PaintFormat")
-    public int format() { return nformat(address()); }
+    public @NativeType("FT_PaintFormat") int format() { return nformat(address()); }
     /** @return a {@link FT_PaintColrLayers} view of the {@code u.colr_layers} field. */
     public FT_PaintColrLayers u_colr_layers() { return nu_colr_layers(address()); }
     /** @return a {@link FT_PaintGlyph} view of the {@code u.glyph} field. */
@@ -168,7 +167,7 @@ public class FT_COLR_Paint extends Struct<FT_COLR_Paint> implements NativeResour
 
     /** Returns a new {@code FT_COLR_Paint} instance allocated with {@link BufferUtils}. */
     public static FT_COLR_Paint create() {
-        ByteBuffer container = BufferUtils.createByteBuffer(SIZEOF);
+        var container = BufferUtils.createByteBuffer(SIZEOF);
         return new FT_COLR_Paint(memAddress(container), container);
     }
 
@@ -206,7 +205,7 @@ public class FT_COLR_Paint extends Struct<FT_COLR_Paint> implements NativeResour
      * @param capacity the buffer capacity
      */
     public static FT_COLR_Paint.Buffer create(int capacity) {
-        ByteBuffer container = __create(capacity, SIZEOF);
+        var container = __create(capacity, SIZEOF);
         return new Buffer(memAddress(container), container, -1, 0, capacity, capacity);
     }
 
@@ -265,33 +264,33 @@ public class FT_COLR_Paint extends Struct<FT_COLR_Paint> implements NativeResour
 
     // -----------------------------------
 
-    /** Unsafe version of {@link #format}. */
+    /** Unsafe version of {@link #format() format}. */
     public static int nformat(long struct) { return memGetInt(struct + FT_COLR_Paint.FORMAT); }
-    /** Unsafe version of {@link #u_colr_layers}. */
+    /** Unsafe version of {@link #u_colr_layers() u_colr_layers}. */
     public static FT_PaintColrLayers nu_colr_layers(long struct) { return FT_PaintColrLayers.create(struct + FT_COLR_Paint.U_COLR_LAYERS); }
-    /** Unsafe version of {@link #u_glyph}. */
+    /** Unsafe version of {@link #u_glyph() u_glyph}. */
     public static FT_PaintGlyph nu_glyph(long struct) { return FT_PaintGlyph.create(struct + FT_COLR_Paint.U_GLYPH); }
-    /** Unsafe version of {@link #u_solid}. */
+    /** Unsafe version of {@link #u_solid() u_solid}. */
     public static FT_PaintSolid nu_solid(long struct) { return FT_PaintSolid.create(struct + FT_COLR_Paint.U_SOLID); }
-    /** Unsafe version of {@link #u_linear_gradient}. */
+    /** Unsafe version of {@link #u_linear_gradient() u_linear_gradient}. */
     public static FT_PaintLinearGradient nu_linear_gradient(long struct) { return FT_PaintLinearGradient.create(struct + FT_COLR_Paint.U_LINEAR_GRADIENT); }
-    /** Unsafe version of {@link #u_radial_gradient}. */
+    /** Unsafe version of {@link #u_radial_gradient() u_radial_gradient}. */
     public static FT_PaintRadialGradient nu_radial_gradient(long struct) { return FT_PaintRadialGradient.create(struct + FT_COLR_Paint.U_RADIAL_GRADIENT); }
-    /** Unsafe version of {@link #u_sweep_gradient}. */
+    /** Unsafe version of {@link #u_sweep_gradient() u_sweep_gradient}. */
     public static FT_PaintSweepGradient nu_sweep_gradient(long struct) { return FT_PaintSweepGradient.create(struct + FT_COLR_Paint.U_SWEEP_GRADIENT); }
-    /** Unsafe version of {@link #u_transform}. */
+    /** Unsafe version of {@link #u_transform() u_transform}. */
     public static FT_PaintTransform nu_transform(long struct) { return FT_PaintTransform.create(struct + FT_COLR_Paint.U_TRANSFORM); }
-    /** Unsafe version of {@link #u_translate}. */
+    /** Unsafe version of {@link #u_translate() u_translate}. */
     public static FT_PaintTranslate nu_translate(long struct) { return FT_PaintTranslate.create(struct + FT_COLR_Paint.U_TRANSLATE); }
-    /** Unsafe version of {@link #u_scale}. */
+    /** Unsafe version of {@link #u_scale() u_scale}. */
     public static FT_PaintScale nu_scale(long struct) { return FT_PaintScale.create(struct + FT_COLR_Paint.U_SCALE); }
-    /** Unsafe version of {@link #u_rotate}. */
+    /** Unsafe version of {@link #u_rotate() u_rotate}. */
     public static FT_PaintRotate nu_rotate(long struct) { return FT_PaintRotate.create(struct + FT_COLR_Paint.U_ROTATE); }
-    /** Unsafe version of {@link #u_skew}. */
+    /** Unsafe version of {@link #u_skew() u_skew}. */
     public static FT_PaintSkew nu_skew(long struct) { return FT_PaintSkew.create(struct + FT_COLR_Paint.U_SKEW); }
-    /** Unsafe version of {@link #u_composite}. */
+    /** Unsafe version of {@link #u_composite() u_composite}. */
     public static FT_PaintComposite nu_composite(long struct) { return FT_PaintComposite.create(struct + FT_COLR_Paint.U_COMPOSITE); }
-    /** Unsafe version of {@link #u_colr_glyph}. */
+    /** Unsafe version of {@link #u_colr_glyph() u_colr_glyph}. */
     public static FT_PaintColrGlyph nu_colr_glyph(long struct) { return FT_PaintColrGlyph.create(struct + FT_COLR_Paint.U_COLR_GLYPH); }
 
     // -----------------------------------
@@ -338,8 +337,7 @@ public class FT_COLR_Paint extends Struct<FT_COLR_Paint> implements NativeResour
         }
 
         /** @return the value of the {@code format} field. */
-        @NativeType("FT_PaintFormat")
-        public int format() { return FT_COLR_Paint.nformat(address()); }
+        public @NativeType("FT_PaintFormat") int format() { return FT_COLR_Paint.nformat(address()); }
         /** @return a {@link FT_PaintColrLayers} view of the {@code u.colr_layers} field. */
         public FT_PaintColrLayers u_colr_layers() { return FT_COLR_Paint.nu_colr_layers(address()); }
         /** @return a {@link FT_PaintGlyph} view of the {@code u.glyph} field. */

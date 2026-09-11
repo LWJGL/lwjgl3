@@ -13,7 +13,6 @@ import org.lwjgl.*;
 import org.lwjgl.system.*;
 
 import static org.lwjgl.system.MemoryUtil.*;
-import static org.lwjgl.system.MemoryStack.*;
 
 /**
  * <pre>{@code
@@ -38,7 +37,7 @@ public class XrColorSpacesEnumerateInfoSONY extends Struct<XrColorSpacesEnumerat
         FORMAT;
 
     static {
-        Layout layout = __struct(
+        var layout = __struct(
             __member(4),
             __member(POINTER_SIZE),
             __member(8)
@@ -68,21 +67,19 @@ public class XrColorSpacesEnumerateInfoSONY extends Struct<XrColorSpacesEnumerat
      * <p>The created instance holds a strong reference to the container object.</p>
      */
     public XrColorSpacesEnumerateInfoSONY(ByteBuffer container) {
-        super(memAddress(container), __checkContainer(container, SIZEOF));
+        __checkContainer(container, SIZEOF);
+        super(memAddress(container), container);
     }
 
     @Override
     public int sizeof() { return SIZEOF; }
 
     /** @return the value of the {@code type} field. */
-    @NativeType("XrStructureType")
-    public int type() { return ntype(address()); }
+    public @NativeType("XrStructureType") int type() { return ntype(address()); }
     /** @return the value of the {@code next} field. */
-    @NativeType("void const *")
-    public long next() { return nnext(address()); }
+    public @NativeType("void const *") long next() { return nnext(address()); }
     /** @return the value of the {@code format} field. */
-    @NativeType("int64_t")
-    public long format() { return nformat(address()); }
+    public @NativeType("int64_t") long format() { return nformat(address()); }
 
     /** Sets the specified value to the {@code type} field. */
     public XrColorSpacesEnumerateInfoSONY type(@NativeType("XrStructureType") int value) { ntype(address(), value); return this; }
@@ -102,7 +99,6 @@ public class XrColorSpacesEnumerateInfoSONY extends Struct<XrColorSpacesEnumerat
         type(type);
         next(next);
         format(format);
-
         return this;
     }
 
@@ -132,7 +128,7 @@ public class XrColorSpacesEnumerateInfoSONY extends Struct<XrColorSpacesEnumerat
 
     /** Returns a new {@code XrColorSpacesEnumerateInfoSONY} instance allocated with {@link BufferUtils}. */
     public static XrColorSpacesEnumerateInfoSONY create() {
-        ByteBuffer container = BufferUtils.createByteBuffer(SIZEOF);
+        var container = BufferUtils.createByteBuffer(SIZEOF);
         return new XrColorSpacesEnumerateInfoSONY(memAddress(container), container);
     }
 
@@ -170,7 +166,7 @@ public class XrColorSpacesEnumerateInfoSONY extends Struct<XrColorSpacesEnumerat
      * @param capacity the buffer capacity
      */
     public static XrColorSpacesEnumerateInfoSONY.Buffer create(int capacity) {
-        ByteBuffer container = __create(capacity, SIZEOF);
+        var container = __create(capacity, SIZEOF);
         return new Buffer(memAddress(container), container, -1, 0, capacity, capacity);
     }
 
@@ -229,11 +225,11 @@ public class XrColorSpacesEnumerateInfoSONY extends Struct<XrColorSpacesEnumerat
 
     // -----------------------------------
 
-    /** Unsafe version of {@link #type}. */
+    /** Unsafe version of {@link #type() type}. */
     public static int ntype(long struct) { return memGetInt(struct + XrColorSpacesEnumerateInfoSONY.TYPE); }
-    /** Unsafe version of {@link #next}. */
+    /** Unsafe version of {@link #next() next}. */
     public static long nnext(long struct) { return memGetAddress(struct + XrColorSpacesEnumerateInfoSONY.NEXT); }
-    /** Unsafe version of {@link #format}. */
+    /** Unsafe version of {@link #format() format}. */
     public static long nformat(long struct) { return memGetLong(struct + XrColorSpacesEnumerateInfoSONY.FORMAT); }
 
     /** Unsafe version of {@link #type(int) type}. */
@@ -287,14 +283,11 @@ public class XrColorSpacesEnumerateInfoSONY extends Struct<XrColorSpacesEnumerat
         }
 
         /** @return the value of the {@code type} field. */
-        @NativeType("XrStructureType")
-        public int type() { return XrColorSpacesEnumerateInfoSONY.ntype(address()); }
+        public @NativeType("XrStructureType") int type() { return XrColorSpacesEnumerateInfoSONY.ntype(address()); }
         /** @return the value of the {@code next} field. */
-        @NativeType("void const *")
-        public long next() { return XrColorSpacesEnumerateInfoSONY.nnext(address()); }
+        public @NativeType("void const *") long next() { return XrColorSpacesEnumerateInfoSONY.nnext(address()); }
         /** @return the value of the {@code format} field. */
-        @NativeType("int64_t")
-        public long format() { return XrColorSpacesEnumerateInfoSONY.nformat(address()); }
+        public @NativeType("int64_t") long format() { return XrColorSpacesEnumerateInfoSONY.nformat(address()); }
 
         /** Sets the specified value to the {@code type} field. */
         public XrColorSpacesEnumerateInfoSONY.Buffer type(@NativeType("XrStructureType") int value) { XrColorSpacesEnumerateInfoSONY.ntype(address(), value); return this; }

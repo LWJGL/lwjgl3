@@ -15,7 +15,7 @@ public final class FBSpaceWarp {
         XR_TYPE_COMPOSITION_LAYER_SPACE_WARP_INFO_FB = 1000171000,
         XR_TYPE_SYSTEM_SPACE_WARP_PROPERTIES_FB      = 1000171001;
 
-    public static final int XR_COMPOSITION_LAYER_SPACE_WARP_INFO_FRAME_SKIP_BIT_FB = 0x1;
+    public static final long XR_COMPOSITION_LAYER_SPACE_WARP_INFO_FRAME_SKIP_BIT_FB = 0x1L;
 
     private FBSpaceWarp() {}
 

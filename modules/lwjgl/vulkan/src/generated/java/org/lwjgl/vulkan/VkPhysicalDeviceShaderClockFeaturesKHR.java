@@ -13,7 +13,6 @@ import org.lwjgl.*;
 import org.lwjgl.system.*;
 
 import static org.lwjgl.system.MemoryUtil.*;
-import static org.lwjgl.system.MemoryStack.*;
 
 /**
  * <pre>{@code
@@ -40,7 +39,7 @@ public class VkPhysicalDeviceShaderClockFeaturesKHR extends Struct<VkPhysicalDev
         SHADERDEVICECLOCK;
 
     static {
-        Layout layout = __struct(
+        var layout = __struct(
             __member(4),
             __member(POINTER_SIZE),
             __member(4),
@@ -72,24 +71,21 @@ public class VkPhysicalDeviceShaderClockFeaturesKHR extends Struct<VkPhysicalDev
      * <p>The created instance holds a strong reference to the container object.</p>
      */
     public VkPhysicalDeviceShaderClockFeaturesKHR(ByteBuffer container) {
-        super(memAddress(container), __checkContainer(container, SIZEOF));
+        __checkContainer(container, SIZEOF);
+        super(memAddress(container), container);
     }
 
     @Override
     public int sizeof() { return SIZEOF; }
 
     /** @return the value of the {@code sType} field. */
-    @NativeType("VkStructureType")
-    public int sType() { return nsType(address()); }
+    public @NativeType("VkStructureType") int sType() { return nsType(address()); }
     /** @return the value of the {@code pNext} field. */
-    @NativeType("void *")
-    public long pNext() { return npNext(address()); }
+    public @NativeType("void *") long pNext() { return npNext(address()); }
     /** @return the value of the {@code shaderSubgroupClock} field. */
-    @NativeType("VkBool32")
-    public boolean shaderSubgroupClock() { return nshaderSubgroupClock(address()) != 0; }
+    public @NativeType("VkBool32") boolean shaderSubgroupClock() { return nshaderSubgroupClock(address()) != 0; }
     /** @return the value of the {@code shaderDeviceClock} field. */
-    @NativeType("VkBool32")
-    public boolean shaderDeviceClock() { return nshaderDeviceClock(address()) != 0; }
+    public @NativeType("VkBool32") boolean shaderDeviceClock() { return nshaderDeviceClock(address()) != 0; }
 
     /** Sets the specified value to the {@code sType} field. */
     public VkPhysicalDeviceShaderClockFeaturesKHR sType(@NativeType("VkStructureType") int value) { nsType(address(), value); return this; }
@@ -113,7 +109,6 @@ public class VkPhysicalDeviceShaderClockFeaturesKHR extends Struct<VkPhysicalDev
         pNext(pNext);
         shaderSubgroupClock(shaderSubgroupClock);
         shaderDeviceClock(shaderDeviceClock);
-
         return this;
     }
 
@@ -143,7 +138,7 @@ public class VkPhysicalDeviceShaderClockFeaturesKHR extends Struct<VkPhysicalDev
 
     /** Returns a new {@code VkPhysicalDeviceShaderClockFeaturesKHR} instance allocated with {@link BufferUtils}. */
     public static VkPhysicalDeviceShaderClockFeaturesKHR create() {
-        ByteBuffer container = BufferUtils.createByteBuffer(SIZEOF);
+        var container = BufferUtils.createByteBuffer(SIZEOF);
         return new VkPhysicalDeviceShaderClockFeaturesKHR(memAddress(container), container);
     }
 
@@ -181,7 +176,7 @@ public class VkPhysicalDeviceShaderClockFeaturesKHR extends Struct<VkPhysicalDev
      * @param capacity the buffer capacity
      */
     public static VkPhysicalDeviceShaderClockFeaturesKHR.Buffer create(int capacity) {
-        ByteBuffer container = __create(capacity, SIZEOF);
+        var container = __create(capacity, SIZEOF);
         return new Buffer(memAddress(container), container, -1, 0, capacity, capacity);
     }
 
@@ -240,13 +235,13 @@ public class VkPhysicalDeviceShaderClockFeaturesKHR extends Struct<VkPhysicalDev
 
     // -----------------------------------
 
-    /** Unsafe version of {@link #sType}. */
+    /** Unsafe version of {@link #sType() sType}. */
     public static int nsType(long struct) { return memGetInt(struct + VkPhysicalDeviceShaderClockFeaturesKHR.STYPE); }
-    /** Unsafe version of {@link #pNext}. */
+    /** Unsafe version of {@link #pNext() pNext}. */
     public static long npNext(long struct) { return memGetAddress(struct + VkPhysicalDeviceShaderClockFeaturesKHR.PNEXT); }
-    /** Unsafe version of {@link #shaderSubgroupClock}. */
+    /** Unsafe version of {@link #shaderSubgroupClock() shaderSubgroupClock}. */
     public static int nshaderSubgroupClock(long struct) { return memGetInt(struct + VkPhysicalDeviceShaderClockFeaturesKHR.SHADERSUBGROUPCLOCK); }
-    /** Unsafe version of {@link #shaderDeviceClock}. */
+    /** Unsafe version of {@link #shaderDeviceClock() shaderDeviceClock}. */
     public static int nshaderDeviceClock(long struct) { return memGetInt(struct + VkPhysicalDeviceShaderClockFeaturesKHR.SHADERDEVICECLOCK); }
 
     /** Unsafe version of {@link #sType(int) sType}. */
@@ -302,17 +297,13 @@ public class VkPhysicalDeviceShaderClockFeaturesKHR extends Struct<VkPhysicalDev
         }
 
         /** @return the value of the {@code sType} field. */
-        @NativeType("VkStructureType")
-        public int sType() { return VkPhysicalDeviceShaderClockFeaturesKHR.nsType(address()); }
+        public @NativeType("VkStructureType") int sType() { return VkPhysicalDeviceShaderClockFeaturesKHR.nsType(address()); }
         /** @return the value of the {@code pNext} field. */
-        @NativeType("void *")
-        public long pNext() { return VkPhysicalDeviceShaderClockFeaturesKHR.npNext(address()); }
+        public @NativeType("void *") long pNext() { return VkPhysicalDeviceShaderClockFeaturesKHR.npNext(address()); }
         /** @return the value of the {@code shaderSubgroupClock} field. */
-        @NativeType("VkBool32")
-        public boolean shaderSubgroupClock() { return VkPhysicalDeviceShaderClockFeaturesKHR.nshaderSubgroupClock(address()) != 0; }
+        public @NativeType("VkBool32") boolean shaderSubgroupClock() { return VkPhysicalDeviceShaderClockFeaturesKHR.nshaderSubgroupClock(address()) != 0; }
         /** @return the value of the {@code shaderDeviceClock} field. */
-        @NativeType("VkBool32")
-        public boolean shaderDeviceClock() { return VkPhysicalDeviceShaderClockFeaturesKHR.nshaderDeviceClock(address()) != 0; }
+        public @NativeType("VkBool32") boolean shaderDeviceClock() { return VkPhysicalDeviceShaderClockFeaturesKHR.nshaderDeviceClock(address()) != 0; }
 
         /** Sets the specified value to the {@code sType} field. */
         public VkPhysicalDeviceShaderClockFeaturesKHR.Buffer sType(@NativeType("VkStructureType") int value) { VkPhysicalDeviceShaderClockFeaturesKHR.nsType(address(), value); return this; }

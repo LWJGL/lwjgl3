@@ -13,7 +13,6 @@ import org.lwjgl.*;
 import org.lwjgl.system.*;
 
 import static org.lwjgl.system.MemoryUtil.*;
-import static org.lwjgl.system.MemoryStack.*;
 
 /**
  * <pre><code>
@@ -40,7 +39,7 @@ public class VkSparseImageFormatProperties extends Struct<VkSparseImageFormatPro
     static {
         VkExtent3D.createSafe(NULL);
 
-        Layout layout = __struct(
+        var layout = __struct(
             __member(4),
             __member(VkExtent3D.SIZEOF, VkExtent3D.ALIGNOF),
             __member(4)
@@ -70,20 +69,19 @@ public class VkSparseImageFormatProperties extends Struct<VkSparseImageFormatPro
      * <p>The created instance holds a strong reference to the container object.</p>
      */
     public VkSparseImageFormatProperties(ByteBuffer container) {
-        super(memAddress(container), __checkContainer(container, SIZEOF));
+        __checkContainer(container, SIZEOF);
+        super(memAddress(container), container);
     }
 
     @Override
     public int sizeof() { return SIZEOF; }
 
     /** @return the value of the {@code aspectMask} field. */
-    @NativeType("VkImageAspectFlags")
-    public int aspectMask() { return naspectMask(address()); }
+    public @NativeType("VkImageAspectFlags") int aspectMask() { return naspectMask(address()); }
     /** @return a {@link VkExtent3D} view of the {@code imageGranularity} field. */
     public VkExtent3D imageGranularity() { return nimageGranularity(address()); }
     /** @return the value of the {@code flags} field. */
-    @NativeType("VkSparseImageFormatFlags")
-    public int flags() { return nflags(address()); }
+    public @NativeType("VkSparseImageFormatFlags") int flags() { return nflags(address()); }
 
     // -----------------------------------
 
@@ -99,7 +97,7 @@ public class VkSparseImageFormatProperties extends Struct<VkSparseImageFormatPro
 
     /** Returns a new {@code VkSparseImageFormatProperties} instance allocated with {@link BufferUtils}. */
     public static VkSparseImageFormatProperties create() {
-        ByteBuffer container = BufferUtils.createByteBuffer(SIZEOF);
+        var container = BufferUtils.createByteBuffer(SIZEOF);
         return new VkSparseImageFormatProperties(memAddress(container), container);
     }
 
@@ -137,7 +135,7 @@ public class VkSparseImageFormatProperties extends Struct<VkSparseImageFormatPro
      * @param capacity the buffer capacity
      */
     public static VkSparseImageFormatProperties.Buffer create(int capacity) {
-        ByteBuffer container = __create(capacity, SIZEOF);
+        var container = __create(capacity, SIZEOF);
         return new Buffer(memAddress(container), container, -1, 0, capacity, capacity);
     }
 
@@ -196,11 +194,11 @@ public class VkSparseImageFormatProperties extends Struct<VkSparseImageFormatPro
 
     // -----------------------------------
 
-    /** Unsafe version of {@link #aspectMask}. */
+    /** Unsafe version of {@link #aspectMask() aspectMask}. */
     public static int naspectMask(long struct) { return memGetInt(struct + VkSparseImageFormatProperties.ASPECTMASK); }
-    /** Unsafe version of {@link #imageGranularity}. */
+    /** Unsafe version of {@link #imageGranularity() imageGranularity}. */
     public static VkExtent3D nimageGranularity(long struct) { return VkExtent3D.create(struct + VkSparseImageFormatProperties.IMAGEGRANULARITY); }
-    /** Unsafe version of {@link #flags}. */
+    /** Unsafe version of {@link #flags() flags}. */
     public static int nflags(long struct) { return memGetInt(struct + VkSparseImageFormatProperties.FLAGS); }
 
     // -----------------------------------
@@ -247,13 +245,11 @@ public class VkSparseImageFormatProperties extends Struct<VkSparseImageFormatPro
         }
 
         /** @return the value of the {@code aspectMask} field. */
-        @NativeType("VkImageAspectFlags")
-        public int aspectMask() { return VkSparseImageFormatProperties.naspectMask(address()); }
+        public @NativeType("VkImageAspectFlags") int aspectMask() { return VkSparseImageFormatProperties.naspectMask(address()); }
         /** @return a {@link VkExtent3D} view of the {@code imageGranularity} field. */
         public VkExtent3D imageGranularity() { return VkSparseImageFormatProperties.nimageGranularity(address()); }
         /** @return the value of the {@code flags} field. */
-        @NativeType("VkSparseImageFormatFlags")
-        public int flags() { return VkSparseImageFormatProperties.nflags(address()); }
+        public @NativeType("VkSparseImageFormatFlags") int flags() { return VkSparseImageFormatProperties.nflags(address()); }
 
     }
 

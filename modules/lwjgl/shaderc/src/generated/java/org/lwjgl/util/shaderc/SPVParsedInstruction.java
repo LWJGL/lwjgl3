@@ -14,7 +14,6 @@ import org.lwjgl.system.*;
 
 import static org.lwjgl.system.Checks.*;
 import static org.lwjgl.system.MemoryUtil.*;
-import static org.lwjgl.system.MemoryStack.*;
 
 /**
  * <pre><code>
@@ -50,7 +49,7 @@ public class SPVParsedInstruction extends Struct<SPVParsedInstruction> implement
         NUM_OPERANDS;
 
     static {
-        Layout layout = __struct(
+        var layout = __struct(
             __member(POINTER_SIZE),
             __member(2),
             __member(2),
@@ -90,36 +89,29 @@ public class SPVParsedInstruction extends Struct<SPVParsedInstruction> implement
      * <p>The created instance holds a strong reference to the container object.</p>
      */
     public SPVParsedInstruction(ByteBuffer container) {
-        super(memAddress(container), __checkContainer(container, SIZEOF));
+        __checkContainer(container, SIZEOF);
+        super(memAddress(container), container);
     }
 
     @Override
     public int sizeof() { return SIZEOF; }
 
     /** @return a {@link IntBuffer} view of the data pointed to by the {@code words} field. */
-    @NativeType("uint32_t const *")
-    public IntBuffer words() { return nwords(address()); }
+    public @NativeType("uint32_t const *") IntBuffer words() { return nwords(address()); }
     /** @return the value of the {@code num_words} field. */
-    @NativeType("uint16_t")
-    public short num_words() { return nnum_words(address()); }
+    public @NativeType("uint16_t") short num_words() { return nnum_words(address()); }
     /** @return the value of the {@code opcode} field. */
-    @NativeType("uint16_t")
-    public short opcode() { return nopcode(address()); }
+    public @NativeType("uint16_t") short opcode() { return nopcode(address()); }
     /** @return the value of the {@code ext_inst_type} field. */
-    @NativeType("spv_ext_inst_type_t")
-    public int ext_inst_type() { return next_inst_type(address()); }
+    public @NativeType("spv_ext_inst_type_t") int ext_inst_type() { return next_inst_type(address()); }
     /** @return the value of the {@code type_id} field. */
-    @NativeType("uint32_t")
-    public int type_id() { return ntype_id(address()); }
+    public @NativeType("uint32_t") int type_id() { return ntype_id(address()); }
     /** @return the value of the {@code result_id} field. */
-    @NativeType("uint32_t")
-    public int result_id() { return nresult_id(address()); }
+    public @NativeType("uint32_t") int result_id() { return nresult_id(address()); }
     /** @return a {@link SPVParsedOperand.Buffer} view of the struct array pointed to by the {@code operands} field. */
-    @NativeType("spv_parsed_operand_t const *")
-    public SPVParsedOperand.Buffer operands() { return noperands(address()); }
+    public @NativeType("spv_parsed_operand_t const *") SPVParsedOperand.Buffer operands() { return noperands(address()); }
     /** @return the value of the {@code num_operands} field. */
-    @NativeType("uint16_t")
-    public short num_operands() { return nnum_operands(address()); }
+    public @NativeType("uint16_t") short num_operands() { return nnum_operands(address()); }
 
     /** Sets the address of the specified {@link IntBuffer} to the {@code words} field. */
     public SPVParsedInstruction words(@NativeType("uint32_t const *") IntBuffer value) { nwords(address(), value); return this; }
@@ -149,7 +141,6 @@ public class SPVParsedInstruction extends Struct<SPVParsedInstruction> implement
         type_id(type_id);
         result_id(result_id);
         operands(operands);
-
         return this;
     }
 
@@ -179,7 +170,7 @@ public class SPVParsedInstruction extends Struct<SPVParsedInstruction> implement
 
     /** Returns a new {@code SPVParsedInstruction} instance allocated with {@link BufferUtils}. */
     public static SPVParsedInstruction create() {
-        ByteBuffer container = BufferUtils.createByteBuffer(SIZEOF);
+        var container = BufferUtils.createByteBuffer(SIZEOF);
         return new SPVParsedInstruction(memAddress(container), container);
     }
 
@@ -217,7 +208,7 @@ public class SPVParsedInstruction extends Struct<SPVParsedInstruction> implement
      * @param capacity the buffer capacity
      */
     public static SPVParsedInstruction.Buffer create(int capacity) {
-        ByteBuffer container = __create(capacity, SIZEOF);
+        var container = __create(capacity, SIZEOF);
         return new Buffer(memAddress(container), container, -1, 0, capacity, capacity);
     }
 
@@ -278,23 +269,26 @@ public class SPVParsedInstruction extends Struct<SPVParsedInstruction> implement
 
     /** Unsafe version of {@link #words() words}. */
     public static IntBuffer nwords(long struct) { return memIntBuffer(memGetAddress(struct + SPVParsedInstruction.WORDS), Short.toUnsignedInt(nnum_words(struct))); }
-    /** Unsafe version of {@link #num_words}. */
+    /** Unsafe version of {@link #num_words() num_words}. */
     public static short nnum_words(long struct) { return memGetShort(struct + SPVParsedInstruction.NUM_WORDS); }
-    /** Unsafe version of {@link #opcode}. */
+    /** Unsafe version of {@link #opcode() opcode}. */
     public static short nopcode(long struct) { return memGetShort(struct + SPVParsedInstruction.OPCODE); }
-    /** Unsafe version of {@link #ext_inst_type}. */
+    /** Unsafe version of {@link #ext_inst_type() ext_inst_type}. */
     public static int next_inst_type(long struct) { return memGetInt(struct + SPVParsedInstruction.EXT_INST_TYPE); }
-    /** Unsafe version of {@link #type_id}. */
+    /** Unsafe version of {@link #type_id() type_id}. */
     public static int ntype_id(long struct) { return memGetInt(struct + SPVParsedInstruction.TYPE_ID); }
-    /** Unsafe version of {@link #result_id}. */
+    /** Unsafe version of {@link #result_id() result_id}. */
     public static int nresult_id(long struct) { return memGetInt(struct + SPVParsedInstruction.RESULT_ID); }
-    /** Unsafe version of {@link #operands}. */
+    /** Unsafe version of {@link #operands() operands}. */
     public static SPVParsedOperand.Buffer noperands(long struct) { return SPVParsedOperand.create(memGetAddress(struct + SPVParsedInstruction.OPERANDS), Short.toUnsignedInt(nnum_operands(struct))); }
-    /** Unsafe version of {@link #num_operands}. */
+    /** Unsafe version of {@link #num_operands() num_operands}. */
     public static short nnum_operands(long struct) { return memGetShort(struct + SPVParsedInstruction.NUM_OPERANDS); }
 
     /** Unsafe version of {@link #words(IntBuffer) words}. */
-    public static void nwords(long struct, IntBuffer value) { memPutAddress(struct + SPVParsedInstruction.WORDS, memAddress(value)); nnum_words(struct, (short)value.remaining()); }
+    public static void nwords(long struct, IntBuffer value) {
+        memPutAddress(struct + SPVParsedInstruction.WORDS, memAddress(value));
+        nnum_words(struct, (short)value.remaining());
+    }
     /** Sets the specified value to the {@code num_words} field of the specified {@code struct}. */
     public static void nnum_words(long struct, short value) { memPutShort(struct + SPVParsedInstruction.NUM_WORDS, value); }
     /** Unsafe version of {@link #opcode(short) opcode}. */
@@ -306,7 +300,10 @@ public class SPVParsedInstruction extends Struct<SPVParsedInstruction> implement
     /** Unsafe version of {@link #result_id(int) result_id}. */
     public static void nresult_id(long struct, int value) { memPutInt(struct + SPVParsedInstruction.RESULT_ID, value); }
     /** Unsafe version of {@link #operands(SPVParsedOperand.Buffer) operands}. */
-    public static void noperands(long struct, SPVParsedOperand.Buffer value) { memPutAddress(struct + SPVParsedInstruction.OPERANDS, value.address()); nnum_operands(struct, (short)value.remaining()); }
+    public static void noperands(long struct, SPVParsedOperand.Buffer value) {
+        memPutAddress(struct + SPVParsedInstruction.OPERANDS, value.address());
+        nnum_operands(struct, (short)value.remaining());
+    }
     /** Sets the specified value to the {@code num_operands} field of the specified {@code struct}. */
     public static void nnum_operands(long struct, short value) { memPutShort(struct + SPVParsedInstruction.NUM_OPERANDS, value); }
 
@@ -364,29 +361,21 @@ public class SPVParsedInstruction extends Struct<SPVParsedInstruction> implement
         }
 
         /** @return a {@link IntBuffer} view of the data pointed to by the {@code words} field. */
-        @NativeType("uint32_t const *")
-        public IntBuffer words() { return SPVParsedInstruction.nwords(address()); }
+        public @NativeType("uint32_t const *") IntBuffer words() { return SPVParsedInstruction.nwords(address()); }
         /** @return the value of the {@code num_words} field. */
-        @NativeType("uint16_t")
-        public short num_words() { return SPVParsedInstruction.nnum_words(address()); }
+        public @NativeType("uint16_t") short num_words() { return SPVParsedInstruction.nnum_words(address()); }
         /** @return the value of the {@code opcode} field. */
-        @NativeType("uint16_t")
-        public short opcode() { return SPVParsedInstruction.nopcode(address()); }
+        public @NativeType("uint16_t") short opcode() { return SPVParsedInstruction.nopcode(address()); }
         /** @return the value of the {@code ext_inst_type} field. */
-        @NativeType("spv_ext_inst_type_t")
-        public int ext_inst_type() { return SPVParsedInstruction.next_inst_type(address()); }
+        public @NativeType("spv_ext_inst_type_t") int ext_inst_type() { return SPVParsedInstruction.next_inst_type(address()); }
         /** @return the value of the {@code type_id} field. */
-        @NativeType("uint32_t")
-        public int type_id() { return SPVParsedInstruction.ntype_id(address()); }
+        public @NativeType("uint32_t") int type_id() { return SPVParsedInstruction.ntype_id(address()); }
         /** @return the value of the {@code result_id} field. */
-        @NativeType("uint32_t")
-        public int result_id() { return SPVParsedInstruction.nresult_id(address()); }
+        public @NativeType("uint32_t") int result_id() { return SPVParsedInstruction.nresult_id(address()); }
         /** @return a {@link SPVParsedOperand.Buffer} view of the struct array pointed to by the {@code operands} field. */
-        @NativeType("spv_parsed_operand_t const *")
-        public SPVParsedOperand.Buffer operands() { return SPVParsedInstruction.noperands(address()); }
+        public @NativeType("spv_parsed_operand_t const *") SPVParsedOperand.Buffer operands() { return SPVParsedInstruction.noperands(address()); }
         /** @return the value of the {@code num_operands} field. */
-        @NativeType("uint16_t")
-        public short num_operands() { return SPVParsedInstruction.nnum_operands(address()); }
+        public @NativeType("uint16_t") short num_operands() { return SPVParsedInstruction.nnum_operands(address()); }
 
         /** Sets the address of the specified {@link IntBuffer} to the {@code words} field. */
         public SPVParsedInstruction.Buffer words(@NativeType("uint32_t const *") IntBuffer value) { SPVParsedInstruction.nwords(address(), value); return this; }

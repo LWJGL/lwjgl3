@@ -13,7 +13,6 @@ import org.lwjgl.*;
 import org.lwjgl.system.*;
 
 import static org.lwjgl.system.MemoryUtil.*;
-import static org.lwjgl.system.MemoryStack.*;
 
 /**
  * <pre><code>
@@ -40,7 +39,7 @@ public class XrSpatialEntityComponentDataBoundingBox3DBD extends Struct<XrSpatia
     static {
         XrBoxf.createSafe(NULL);
 
-        Layout layout = __struct(
+        var layout = __struct(
             __member(4),
             __member(POINTER_SIZE),
             __member(XrBoxf.SIZEOF, XrBoxf.ALIGNOF)
@@ -70,18 +69,17 @@ public class XrSpatialEntityComponentDataBoundingBox3DBD extends Struct<XrSpatia
      * <p>The created instance holds a strong reference to the container object.</p>
      */
     public XrSpatialEntityComponentDataBoundingBox3DBD(ByteBuffer container) {
-        super(memAddress(container), __checkContainer(container, SIZEOF));
+        __checkContainer(container, SIZEOF);
+        super(memAddress(container), container);
     }
 
     @Override
     public int sizeof() { return SIZEOF; }
 
     /** @return the value of the {@code type} field. */
-    @NativeType("XrStructureType")
-    public int type() { return ntype(address()); }
+    public @NativeType("XrStructureType") int type() { return ntype(address()); }
     /** @return the value of the {@code next} field. */
-    @NativeType("void *")
-    public long next() { return nnext(address()); }
+    public @NativeType("void *") long next() { return nnext(address()); }
     /** @return a {@link XrBoxf} view of the {@code boundingBox3D} field. */
     public XrBoxf boundingBox3D() { return nboundingBox3D(address()); }
 
@@ -105,7 +103,6 @@ public class XrSpatialEntityComponentDataBoundingBox3DBD extends Struct<XrSpatia
         type(type);
         next(next);
         boundingBox3D(boundingBox3D);
-
         return this;
     }
 
@@ -135,7 +132,7 @@ public class XrSpatialEntityComponentDataBoundingBox3DBD extends Struct<XrSpatia
 
     /** Returns a new {@code XrSpatialEntityComponentDataBoundingBox3DBD} instance allocated with {@link BufferUtils}. */
     public static XrSpatialEntityComponentDataBoundingBox3DBD create() {
-        ByteBuffer container = BufferUtils.createByteBuffer(SIZEOF);
+        var container = BufferUtils.createByteBuffer(SIZEOF);
         return new XrSpatialEntityComponentDataBoundingBox3DBD(memAddress(container), container);
     }
 
@@ -173,7 +170,7 @@ public class XrSpatialEntityComponentDataBoundingBox3DBD extends Struct<XrSpatia
      * @param capacity the buffer capacity
      */
     public static XrSpatialEntityComponentDataBoundingBox3DBD.Buffer create(int capacity) {
-        ByteBuffer container = __create(capacity, SIZEOF);
+        var container = __create(capacity, SIZEOF);
         return new Buffer(memAddress(container), container, -1, 0, capacity, capacity);
     }
 
@@ -232,11 +229,11 @@ public class XrSpatialEntityComponentDataBoundingBox3DBD extends Struct<XrSpatia
 
     // -----------------------------------
 
-    /** Unsafe version of {@link #type}. */
+    /** Unsafe version of {@link #type() type}. */
     public static int ntype(long struct) { return memGetInt(struct + XrSpatialEntityComponentDataBoundingBox3DBD.TYPE); }
-    /** Unsafe version of {@link #next}. */
+    /** Unsafe version of {@link #next() next}. */
     public static long nnext(long struct) { return memGetAddress(struct + XrSpatialEntityComponentDataBoundingBox3DBD.NEXT); }
-    /** Unsafe version of {@link #boundingBox3D}. */
+    /** Unsafe version of {@link #boundingBox3D() boundingBox3D}. */
     public static XrBoxf nboundingBox3D(long struct) { return XrBoxf.create(struct + XrSpatialEntityComponentDataBoundingBox3DBD.BOUNDINGBOX3D); }
 
     /** Unsafe version of {@link #type(int) type}. */
@@ -290,11 +287,9 @@ public class XrSpatialEntityComponentDataBoundingBox3DBD extends Struct<XrSpatia
         }
 
         /** @return the value of the {@code type} field. */
-        @NativeType("XrStructureType")
-        public int type() { return XrSpatialEntityComponentDataBoundingBox3DBD.ntype(address()); }
+        public @NativeType("XrStructureType") int type() { return XrSpatialEntityComponentDataBoundingBox3DBD.ntype(address()); }
         /** @return the value of the {@code next} field. */
-        @NativeType("void *")
-        public long next() { return XrSpatialEntityComponentDataBoundingBox3DBD.nnext(address()); }
+        public @NativeType("void *") long next() { return XrSpatialEntityComponentDataBoundingBox3DBD.nnext(address()); }
         /** @return a {@link XrBoxf} view of the {@code boundingBox3D} field. */
         public XrBoxf boundingBox3D() { return XrSpatialEntityComponentDataBoundingBox3DBD.nboundingBox3D(address()); }
 

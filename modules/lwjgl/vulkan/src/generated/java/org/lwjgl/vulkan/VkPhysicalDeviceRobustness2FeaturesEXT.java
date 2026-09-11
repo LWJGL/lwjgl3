@@ -13,7 +13,6 @@ import org.lwjgl.*;
 import org.lwjgl.system.*;
 
 import static org.lwjgl.system.MemoryUtil.*;
-import static org.lwjgl.system.MemoryStack.*;
 
 /**
  * <pre>{@code
@@ -79,7 +78,6 @@ public class VkPhysicalDeviceRobustness2FeaturesEXT extends VkPhysicalDeviceRobu
         robustBufferAccess2(robustBufferAccess2);
         robustImageAccess2(robustImageAccess2);
         nullDescriptor(nullDescriptor);
-
         return this;
     }
 
@@ -109,7 +107,7 @@ public class VkPhysicalDeviceRobustness2FeaturesEXT extends VkPhysicalDeviceRobu
 
     /** Returns a new {@code VkPhysicalDeviceRobustness2FeaturesEXT} instance allocated with {@link BufferUtils}. */
     public static VkPhysicalDeviceRobustness2FeaturesEXT create() {
-        ByteBuffer container = BufferUtils.createByteBuffer(SIZEOF);
+        var container = BufferUtils.createByteBuffer(SIZEOF);
         return new VkPhysicalDeviceRobustness2FeaturesEXT(memAddress(container), container);
     }
 
@@ -147,7 +145,7 @@ public class VkPhysicalDeviceRobustness2FeaturesEXT extends VkPhysicalDeviceRobu
      * @param capacity the buffer capacity
      */
     public static VkPhysicalDeviceRobustness2FeaturesEXT.Buffer create(int capacity) {
-        ByteBuffer container = __create(capacity, SIZEOF);
+        var container = __create(capacity, SIZEOF);
         return new Buffer(memAddress(container), container, -1, 0, capacity, capacity);
     }
 

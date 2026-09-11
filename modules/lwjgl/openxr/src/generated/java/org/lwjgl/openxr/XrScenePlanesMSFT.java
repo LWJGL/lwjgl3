@@ -13,7 +13,6 @@ import org.lwjgl.*;
 import org.lwjgl.system.*;
 
 import static org.lwjgl.system.MemoryUtil.*;
-import static org.lwjgl.system.MemoryStack.*;
 
 /**
  * <pre><code>
@@ -40,7 +39,7 @@ public class XrScenePlanesMSFT extends Struct<XrScenePlanesMSFT> implements Nati
         SCENEPLANES;
 
     static {
-        Layout layout = __struct(
+        var layout = __struct(
             __member(4),
             __member(POINTER_SIZE),
             __member(4),
@@ -72,24 +71,21 @@ public class XrScenePlanesMSFT extends Struct<XrScenePlanesMSFT> implements Nati
      * <p>The created instance holds a strong reference to the container object.</p>
      */
     public XrScenePlanesMSFT(ByteBuffer container) {
-        super(memAddress(container), __checkContainer(container, SIZEOF));
+        __checkContainer(container, SIZEOF);
+        super(memAddress(container), container);
     }
 
     @Override
     public int sizeof() { return SIZEOF; }
 
     /** @return the value of the {@code type} field. */
-    @NativeType("XrStructureType")
-    public int type() { return ntype(address()); }
+    public @NativeType("XrStructureType") int type() { return ntype(address()); }
     /** @return the value of the {@code next} field. */
-    @NativeType("void *")
-    public long next() { return nnext(address()); }
+    public @NativeType("void *") long next() { return nnext(address()); }
     /** @return the value of the {@code scenePlaneCount} field. */
-    @NativeType("uint32_t")
-    public int scenePlaneCount() { return nscenePlaneCount(address()); }
+    public @NativeType("uint32_t") int scenePlaneCount() { return nscenePlaneCount(address()); }
     /** @return a {@link XrScenePlaneMSFT.Buffer} view of the struct array pointed to by the {@code scenePlanes} field. */
-    @NativeType("XrScenePlaneMSFT *")
-    public XrScenePlaneMSFT.@Nullable Buffer scenePlanes() { return nscenePlanes(address()); }
+    public @NativeType("XrScenePlaneMSFT *") XrScenePlaneMSFT.@Nullable Buffer scenePlanes() { return nscenePlanes(address()); }
 
     /** Sets the specified value to the {@code type} field. */
     public XrScenePlanesMSFT type(@NativeType("XrStructureType") int value) { ntype(address(), value); return this; }
@@ -113,7 +109,6 @@ public class XrScenePlanesMSFT extends Struct<XrScenePlanesMSFT> implements Nati
         next(next);
         scenePlaneCount(scenePlaneCount);
         scenePlanes(scenePlanes);
-
         return this;
     }
 
@@ -143,7 +138,7 @@ public class XrScenePlanesMSFT extends Struct<XrScenePlanesMSFT> implements Nati
 
     /** Returns a new {@code XrScenePlanesMSFT} instance allocated with {@link BufferUtils}. */
     public static XrScenePlanesMSFT create() {
-        ByteBuffer container = BufferUtils.createByteBuffer(SIZEOF);
+        var container = BufferUtils.createByteBuffer(SIZEOF);
         return new XrScenePlanesMSFT(memAddress(container), container);
     }
 
@@ -181,7 +176,7 @@ public class XrScenePlanesMSFT extends Struct<XrScenePlanesMSFT> implements Nati
      * @param capacity the buffer capacity
      */
     public static XrScenePlanesMSFT.Buffer create(int capacity) {
-        ByteBuffer container = __create(capacity, SIZEOF);
+        var container = __create(capacity, SIZEOF);
         return new Buffer(memAddress(container), container, -1, 0, capacity, capacity);
     }
 
@@ -240,13 +235,13 @@ public class XrScenePlanesMSFT extends Struct<XrScenePlanesMSFT> implements Nati
 
     // -----------------------------------
 
-    /** Unsafe version of {@link #type}. */
+    /** Unsafe version of {@link #type() type}. */
     public static int ntype(long struct) { return memGetInt(struct + XrScenePlanesMSFT.TYPE); }
-    /** Unsafe version of {@link #next}. */
+    /** Unsafe version of {@link #next() next}. */
     public static long nnext(long struct) { return memGetAddress(struct + XrScenePlanesMSFT.NEXT); }
-    /** Unsafe version of {@link #scenePlaneCount}. */
+    /** Unsafe version of {@link #scenePlaneCount() scenePlaneCount}. */
     public static int nscenePlaneCount(long struct) { return memGetInt(struct + XrScenePlanesMSFT.SCENEPLANECOUNT); }
-    /** Unsafe version of {@link #scenePlanes}. */
+    /** Unsafe version of {@link #scenePlanes() scenePlanes}. */
     public static XrScenePlaneMSFT.@Nullable Buffer nscenePlanes(long struct) { return XrScenePlaneMSFT.createSafe(memGetAddress(struct + XrScenePlanesMSFT.SCENEPLANES), nscenePlaneCount(struct)); }
 
     /** Unsafe version of {@link #type(int) type}. */
@@ -256,7 +251,12 @@ public class XrScenePlanesMSFT extends Struct<XrScenePlanesMSFT> implements Nati
     /** Sets the specified value to the {@code scenePlaneCount} field of the specified {@code struct}. */
     public static void nscenePlaneCount(long struct, int value) { memPutInt(struct + XrScenePlanesMSFT.SCENEPLANECOUNT, value); }
     /** Unsafe version of {@link #scenePlanes(XrScenePlaneMSFT.Buffer) scenePlanes}. */
-    public static void nscenePlanes(long struct, XrScenePlaneMSFT.@Nullable Buffer value) { memPutAddress(struct + XrScenePlanesMSFT.SCENEPLANES, memAddressSafe(value)); if (value != null) { nscenePlaneCount(struct, value.remaining()); } }
+    public static void nscenePlanes(long struct, XrScenePlaneMSFT.@Nullable Buffer value) {
+        memPutAddress(struct + XrScenePlanesMSFT.SCENEPLANES, memAddressSafe(value));
+        if (value != null) {
+            nscenePlaneCount(struct, value.remaining());
+        }
+    }
 
     // -----------------------------------
 
@@ -302,17 +302,13 @@ public class XrScenePlanesMSFT extends Struct<XrScenePlanesMSFT> implements Nati
         }
 
         /** @return the value of the {@code type} field. */
-        @NativeType("XrStructureType")
-        public int type() { return XrScenePlanesMSFT.ntype(address()); }
+        public @NativeType("XrStructureType") int type() { return XrScenePlanesMSFT.ntype(address()); }
         /** @return the value of the {@code next} field. */
-        @NativeType("void *")
-        public long next() { return XrScenePlanesMSFT.nnext(address()); }
+        public @NativeType("void *") long next() { return XrScenePlanesMSFT.nnext(address()); }
         /** @return the value of the {@code scenePlaneCount} field. */
-        @NativeType("uint32_t")
-        public int scenePlaneCount() { return XrScenePlanesMSFT.nscenePlaneCount(address()); }
+        public @NativeType("uint32_t") int scenePlaneCount() { return XrScenePlanesMSFT.nscenePlaneCount(address()); }
         /** @return a {@link XrScenePlaneMSFT.Buffer} view of the struct array pointed to by the {@code scenePlanes} field. */
-        @NativeType("XrScenePlaneMSFT *")
-        public XrScenePlaneMSFT.@Nullable Buffer scenePlanes() { return XrScenePlanesMSFT.nscenePlanes(address()); }
+        public @NativeType("XrScenePlaneMSFT *") XrScenePlaneMSFT.@Nullable Buffer scenePlanes() { return XrScenePlanesMSFT.nscenePlanes(address()); }
 
         /** Sets the specified value to the {@code type} field. */
         public XrScenePlanesMSFT.Buffer type(@NativeType("XrStructureType") int value) { XrScenePlanesMSFT.ntype(address(), value); return this; }

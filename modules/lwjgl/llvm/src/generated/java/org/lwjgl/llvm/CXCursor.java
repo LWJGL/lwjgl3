@@ -11,10 +11,12 @@ import java.nio.*;
 
 import org.lwjgl.*;
 import org.lwjgl.system.*;
+import org.lwjgl.system.Struct;
+import org.lwjgl.system.ffm.*;
 
 import static org.lwjgl.system.Checks.*;
 import static org.lwjgl.system.MemoryUtil.*;
-import static org.lwjgl.system.MemoryStack.*;
+import static org.lwjgl.system.ffm.FFM.*;
 
 /**
  * <pre>{@code
@@ -39,7 +41,7 @@ public class CXCursor extends Struct<CXCursor> implements NativeResource {
         DATA;
 
     static {
-        Layout layout = __struct(
+        var layout = __struct(
             __member(4),
             __member(4),
             __array(POINTER_SIZE, 3)
@@ -52,6 +54,16 @@ public class CXCursor extends Struct<CXCursor> implements NativeResource {
         XDATA = layout.offsetof(1);
         DATA = layout.offsetof(2);
     }
+
+    /** Native layout model for by-value calls. */
+    public interface FFM {}
+
+    /** The FFM binder for this struct. */
+    public static final StructBinder<FFM> $ = ffmStruct(FFM.class, LLVMCore.LazyInit.BINDER_CONFIG)
+        .m("kind", uint32_t)
+        .m("xdata", int32_t)
+        .m("data", opaque.p().array(3))
+        .build();
 
     protected CXCursor(long address, @Nullable ByteBuffer container) {
         super(address, container);
@@ -69,23 +81,21 @@ public class CXCursor extends Struct<CXCursor> implements NativeResource {
      * <p>The created instance holds a strong reference to the container object.</p>
      */
     public CXCursor(ByteBuffer container) {
-        super(memAddress(container), __checkContainer(container, SIZEOF));
+        __checkContainer(container, SIZEOF);
+        super(memAddress(container), container);
     }
 
     @Override
     public int sizeof() { return SIZEOF; }
 
     /** @return the value of the {@code kind} field. */
-    @NativeType("enum CXCursorKind")
-    public int kind() { return nkind(address()); }
+    public @NativeType("enum CXCursorKind") int kind() { return nkind(address()); }
     /** @return the value of the {@code xdata} field. */
     public int xdata() { return nxdata(address()); }
     /** @return a {@link PointerBuffer} view of the {@code data} field. */
-    @NativeType("void const *[3]")
-    public PointerBuffer data() { return ndata(address()); }
+    public @NativeType("void const *[3]") PointerBuffer data() { return ndata(address()); }
     /** @return the value at the specified index of the {@code data} field. */
-    @NativeType("void const *")
-    public long data(int index) { return ndata(address(), index); }
+    public @NativeType("void const *") long data(int index) { return ndata(address(), index); }
 
     // -----------------------------------
 
@@ -101,7 +111,7 @@ public class CXCursor extends Struct<CXCursor> implements NativeResource {
 
     /** Returns a new {@code CXCursor} instance allocated with {@link BufferUtils}. */
     public static CXCursor create() {
-        ByteBuffer container = BufferUtils.createByteBuffer(SIZEOF);
+        var container = BufferUtils.createByteBuffer(SIZEOF);
         return new CXCursor(memAddress(container), container);
     }
 
@@ -139,7 +149,7 @@ public class CXCursor extends Struct<CXCursor> implements NativeResource {
      * @param capacity the buffer capacity
      */
     public static CXCursor.Buffer create(int capacity) {
-        ByteBuffer container = __create(capacity, SIZEOF);
+        var container = __create(capacity, SIZEOF);
         return new Buffer(memAddress(container), container, -1, 0, capacity, capacity);
     }
 
@@ -198,16 +208,14 @@ public class CXCursor extends Struct<CXCursor> implements NativeResource {
 
     // -----------------------------------
 
-    /** Unsafe version of {@link #kind}. */
+    /** Unsafe version of {@link #kind() kind}. */
     public static int nkind(long struct) { return memGetInt(struct + CXCursor.KIND); }
-    /** Unsafe version of {@link #xdata}. */
+    /** Unsafe version of {@link #xdata() xdata}. */
     public static int nxdata(long struct) { return memGetInt(struct + CXCursor.XDATA); }
-    /** Unsafe version of {@link #data}. */
+    /** Unsafe version of {@link #data() data}. */
     public static PointerBuffer ndata(long struct) { return memPointerBuffer(struct + CXCursor.DATA, 3); }
     /** Unsafe version of {@link #data(int) data}. */
-    public static long ndata(long struct, int index) {
-        return memGetAddress(struct + CXCursor.DATA + check(index, 3) * POINTER_SIZE);
-    }
+    public static long ndata(long struct, int index) { return memGetAddress(struct + CXCursor.DATA + check(index, 3) * POINTER_SIZE); }
 
     // -----------------------------------
 
@@ -253,16 +261,13 @@ public class CXCursor extends Struct<CXCursor> implements NativeResource {
         }
 
         /** @return the value of the {@code kind} field. */
-        @NativeType("enum CXCursorKind")
-        public int kind() { return CXCursor.nkind(address()); }
+        public @NativeType("enum CXCursorKind") int kind() { return CXCursor.nkind(address()); }
         /** @return the value of the {@code xdata} field. */
         public int xdata() { return CXCursor.nxdata(address()); }
         /** @return a {@link PointerBuffer} view of the {@code data} field. */
-        @NativeType("void const *[3]")
-        public PointerBuffer data() { return CXCursor.ndata(address()); }
+        public @NativeType("void const *[3]") PointerBuffer data() { return CXCursor.ndata(address()); }
         /** @return the value at the specified index of the {@code data} field. */
-        @NativeType("void const *")
-        public long data(int index) { return CXCursor.ndata(address(), index); }
+        public @NativeType("void const *") long data(int index) { return CXCursor.ndata(address(), index); }
 
     }
 

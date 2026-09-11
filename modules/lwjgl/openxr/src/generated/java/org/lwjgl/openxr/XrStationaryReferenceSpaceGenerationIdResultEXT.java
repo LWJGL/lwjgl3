@@ -13,7 +13,6 @@ import org.lwjgl.*;
 import org.lwjgl.system.*;
 
 import static org.lwjgl.system.MemoryUtil.*;
-import static org.lwjgl.system.MemoryStack.*;
 
 /**
  * <pre><code>
@@ -40,7 +39,7 @@ public class XrStationaryReferenceSpaceGenerationIdResultEXT extends Struct<XrSt
     static {
         XrUuid.createSafe(NULL);
 
-        Layout layout = __struct(
+        var layout = __struct(
             __member(4),
             __member(POINTER_SIZE),
             __member(XrUuid.SIZEOF, XrUuid.ALIGNOF)
@@ -70,18 +69,17 @@ public class XrStationaryReferenceSpaceGenerationIdResultEXT extends Struct<XrSt
      * <p>The created instance holds a strong reference to the container object.</p>
      */
     public XrStationaryReferenceSpaceGenerationIdResultEXT(ByteBuffer container) {
-        super(memAddress(container), __checkContainer(container, SIZEOF));
+        __checkContainer(container, SIZEOF);
+        super(memAddress(container), container);
     }
 
     @Override
     public int sizeof() { return SIZEOF; }
 
     /** @return the value of the {@code type} field. */
-    @NativeType("XrStructureType")
-    public int type() { return ntype(address()); }
+    public @NativeType("XrStructureType") int type() { return ntype(address()); }
     /** @return the value of the {@code next} field. */
-    @NativeType("void *")
-    public long next() { return nnext(address()); }
+    public @NativeType("void *") long next() { return nnext(address()); }
     /** @return a {@link XrUuid} view of the {@code generationId} field. */
     public XrUuid generationId() { return ngenerationId(address()); }
 
@@ -105,7 +103,6 @@ public class XrStationaryReferenceSpaceGenerationIdResultEXT extends Struct<XrSt
         type(type);
         next(next);
         generationId(generationId);
-
         return this;
     }
 
@@ -135,7 +132,7 @@ public class XrStationaryReferenceSpaceGenerationIdResultEXT extends Struct<XrSt
 
     /** Returns a new {@code XrStationaryReferenceSpaceGenerationIdResultEXT} instance allocated with {@link BufferUtils}. */
     public static XrStationaryReferenceSpaceGenerationIdResultEXT create() {
-        ByteBuffer container = BufferUtils.createByteBuffer(SIZEOF);
+        var container = BufferUtils.createByteBuffer(SIZEOF);
         return new XrStationaryReferenceSpaceGenerationIdResultEXT(memAddress(container), container);
     }
 
@@ -173,7 +170,7 @@ public class XrStationaryReferenceSpaceGenerationIdResultEXT extends Struct<XrSt
      * @param capacity the buffer capacity
      */
     public static XrStationaryReferenceSpaceGenerationIdResultEXT.Buffer create(int capacity) {
-        ByteBuffer container = __create(capacity, SIZEOF);
+        var container = __create(capacity, SIZEOF);
         return new Buffer(memAddress(container), container, -1, 0, capacity, capacity);
     }
 
@@ -232,11 +229,11 @@ public class XrStationaryReferenceSpaceGenerationIdResultEXT extends Struct<XrSt
 
     // -----------------------------------
 
-    /** Unsafe version of {@link #type}. */
+    /** Unsafe version of {@link #type() type}. */
     public static int ntype(long struct) { return memGetInt(struct + XrStationaryReferenceSpaceGenerationIdResultEXT.TYPE); }
-    /** Unsafe version of {@link #next}. */
+    /** Unsafe version of {@link #next() next}. */
     public static long nnext(long struct) { return memGetAddress(struct + XrStationaryReferenceSpaceGenerationIdResultEXT.NEXT); }
-    /** Unsafe version of {@link #generationId}. */
+    /** Unsafe version of {@link #generationId() generationId}. */
     public static XrUuid ngenerationId(long struct) { return XrUuid.create(struct + XrStationaryReferenceSpaceGenerationIdResultEXT.GENERATIONID); }
 
     /** Unsafe version of {@link #type(int) type}. */
@@ -290,11 +287,9 @@ public class XrStationaryReferenceSpaceGenerationIdResultEXT extends Struct<XrSt
         }
 
         /** @return the value of the {@code type} field. */
-        @NativeType("XrStructureType")
-        public int type() { return XrStationaryReferenceSpaceGenerationIdResultEXT.ntype(address()); }
+        public @NativeType("XrStructureType") int type() { return XrStationaryReferenceSpaceGenerationIdResultEXT.ntype(address()); }
         /** @return the value of the {@code next} field. */
-        @NativeType("void *")
-        public long next() { return XrStationaryReferenceSpaceGenerationIdResultEXT.nnext(address()); }
+        public @NativeType("void *") long next() { return XrStationaryReferenceSpaceGenerationIdResultEXT.nnext(address()); }
         /** @return a {@link XrUuid} view of the {@code generationId} field. */
         public XrUuid generationId() { return XrStationaryReferenceSpaceGenerationIdResultEXT.ngenerationId(address()); }
 

@@ -13,7 +13,6 @@ import org.lwjgl.*;
 import org.lwjgl.system.*;
 
 import static org.lwjgl.system.MemoryUtil.*;
-import static org.lwjgl.system.MemoryStack.*;
 
 /**
  * <pre>{@code
@@ -42,7 +41,7 @@ public class hb_segment_properties_t extends Struct<hb_segment_properties_t> imp
         RESERVED2;
 
     static {
-        Layout layout = __struct(
+        var layout = __struct(
             __member(4),
             __member(4),
             __member(POINTER_SIZE),
@@ -76,21 +75,19 @@ public class hb_segment_properties_t extends Struct<hb_segment_properties_t> imp
      * <p>The created instance holds a strong reference to the container object.</p>
      */
     public hb_segment_properties_t(ByteBuffer container) {
-        super(memAddress(container), __checkContainer(container, SIZEOF));
+        __checkContainer(container, SIZEOF);
+        super(memAddress(container), container);
     }
 
     @Override
     public int sizeof() { return SIZEOF; }
 
     /** @return the value of the {@code direction} field. */
-    @NativeType("hb_direction_t")
-    public int direction() { return ndirection(address()); }
+    public @NativeType("hb_direction_t") int direction() { return ndirection(address()); }
     /** @return the value of the {@code script} field. */
-    @NativeType("hb_script_t")
-    public int script() { return nscript(address()); }
+    public @NativeType("hb_script_t") int script() { return nscript(address()); }
     /** @return the value of the {@code language} field. */
-    @NativeType("hb_language_t")
-    public long language() { return nlanguage(address()); }
+    public @NativeType("hb_language_t") long language() { return nlanguage(address()); }
 
     /** Sets the specified value to the {@code direction} field. */
     public hb_segment_properties_t direction(@NativeType("hb_direction_t") int value) { ndirection(address(), value); return this; }
@@ -108,7 +105,6 @@ public class hb_segment_properties_t extends Struct<hb_segment_properties_t> imp
         direction(direction);
         script(script);
         language(language);
-
         return this;
     }
 
@@ -138,7 +134,7 @@ public class hb_segment_properties_t extends Struct<hb_segment_properties_t> imp
 
     /** Returns a new {@code hb_segment_properties_t} instance allocated with {@link BufferUtils}. */
     public static hb_segment_properties_t create() {
-        ByteBuffer container = BufferUtils.createByteBuffer(SIZEOF);
+        var container = BufferUtils.createByteBuffer(SIZEOF);
         return new hb_segment_properties_t(memAddress(container), container);
     }
 
@@ -176,7 +172,7 @@ public class hb_segment_properties_t extends Struct<hb_segment_properties_t> imp
      * @param capacity the buffer capacity
      */
     public static hb_segment_properties_t.Buffer create(int capacity) {
-        ByteBuffer container = __create(capacity, SIZEOF);
+        var container = __create(capacity, SIZEOF);
         return new Buffer(memAddress(container), container, -1, 0, capacity, capacity);
     }
 
@@ -235,11 +231,11 @@ public class hb_segment_properties_t extends Struct<hb_segment_properties_t> imp
 
     // -----------------------------------
 
-    /** Unsafe version of {@link #direction}. */
+    /** Unsafe version of {@link #direction() direction}. */
     public static int ndirection(long struct) { return memGetInt(struct + hb_segment_properties_t.DIRECTION); }
-    /** Unsafe version of {@link #script}. */
+    /** Unsafe version of {@link #script() script}. */
     public static int nscript(long struct) { return memGetInt(struct + hb_segment_properties_t.SCRIPT); }
-    /** Unsafe version of {@link #language}. */
+    /** Unsafe version of {@link #language() language}. */
     public static long nlanguage(long struct) { return memGetAddress(struct + hb_segment_properties_t.LANGUAGE); }
     static long nreserved1(long struct) { return memGetAddress(struct + hb_segment_properties_t.RESERVED1); }
     static long nreserved2(long struct) { return memGetAddress(struct + hb_segment_properties_t.RESERVED2); }
@@ -297,14 +293,11 @@ public class hb_segment_properties_t extends Struct<hb_segment_properties_t> imp
         }
 
         /** @return the value of the {@code direction} field. */
-        @NativeType("hb_direction_t")
-        public int direction() { return hb_segment_properties_t.ndirection(address()); }
+        public @NativeType("hb_direction_t") int direction() { return hb_segment_properties_t.ndirection(address()); }
         /** @return the value of the {@code script} field. */
-        @NativeType("hb_script_t")
-        public int script() { return hb_segment_properties_t.nscript(address()); }
+        public @NativeType("hb_script_t") int script() { return hb_segment_properties_t.nscript(address()); }
         /** @return the value of the {@code language} field. */
-        @NativeType("hb_language_t")
-        public long language() { return hb_segment_properties_t.nlanguage(address()); }
+        public @NativeType("hb_language_t") long language() { return hb_segment_properties_t.nlanguage(address()); }
 
         /** Sets the specified value to the {@code direction} field. */
         public hb_segment_properties_t.Buffer direction(@NativeType("hb_direction_t") int value) { hb_segment_properties_t.ndirection(address(), value); return this; }

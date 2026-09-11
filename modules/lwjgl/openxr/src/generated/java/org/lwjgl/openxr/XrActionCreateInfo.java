@@ -12,11 +12,9 @@ import java.nio.*;
 import org.lwjgl.*;
 import org.lwjgl.system.*;
 
+import static org.lwjgl.openxr.XR10.*;
 import static org.lwjgl.system.Checks.*;
 import static org.lwjgl.system.MemoryUtil.*;
-import static org.lwjgl.system.MemoryStack.*;
-
-import static org.lwjgl.openxr.XR10.*;
 
 /**
  * <pre>{@code
@@ -49,7 +47,7 @@ public class XrActionCreateInfo extends Struct<XrActionCreateInfo> implements Na
         LOCALIZEDACTIONNAME;
 
     static {
-        Layout layout = __struct(
+        var layout = __struct(
             __member(4),
             __member(POINTER_SIZE),
             __array(1, XR_MAX_ACTION_NAME_SIZE),
@@ -87,39 +85,31 @@ public class XrActionCreateInfo extends Struct<XrActionCreateInfo> implements Na
      * <p>The created instance holds a strong reference to the container object.</p>
      */
     public XrActionCreateInfo(ByteBuffer container) {
-        super(memAddress(container), __checkContainer(container, SIZEOF));
+        __checkContainer(container, SIZEOF);
+        super(memAddress(container), container);
     }
 
     @Override
     public int sizeof() { return SIZEOF; }
 
     /** @return the value of the {@code type} field. */
-    @NativeType("XrStructureType")
-    public int type() { return ntype(address()); }
+    public @NativeType("XrStructureType") int type() { return ntype(address()); }
     /** @return the value of the {@code next} field. */
-    @NativeType("void const *")
-    public long next() { return nnext(address()); }
+    public @NativeType("void const *") long next() { return nnext(address()); }
     /** @return a {@link ByteBuffer} view of the {@code actionName} field. */
-    @NativeType("char[XR_MAX_ACTION_NAME_SIZE]")
-    public ByteBuffer actionName() { return nactionName(address()); }
+    public @NativeType("char[XR_MAX_ACTION_NAME_SIZE]") ByteBuffer actionName() { return nactionName(address()); }
     /** @return the null-terminated string stored in the {@code actionName} field. */
-    @NativeType("char[XR_MAX_ACTION_NAME_SIZE]")
-    public String actionNameString() { return nactionNameString(address()); }
+    public @NativeType("char[XR_MAX_ACTION_NAME_SIZE]") String actionNameString() { return nactionNameString(address()); }
     /** @return the value of the {@code actionType} field. */
-    @NativeType("XrActionType")
-    public int actionType() { return nactionType(address()); }
+    public @NativeType("XrActionType") int actionType() { return nactionType(address()); }
     /** @return the value of the {@code countSubactionPaths} field. */
-    @NativeType("uint32_t")
-    public int countSubactionPaths() { return ncountSubactionPaths(address()); }
+    public @NativeType("uint32_t") int countSubactionPaths() { return ncountSubactionPaths(address()); }
     /** @return a {@link LongBuffer} view of the data pointed to by the {@code subactionPaths} field. */
-    @NativeType("XrPath const *")
-    public @Nullable LongBuffer subactionPaths() { return nsubactionPaths(address()); }
+    public @Nullable @NativeType("XrPath const *") LongBuffer subactionPaths() { return nsubactionPaths(address()); }
     /** @return a {@link ByteBuffer} view of the {@code localizedActionName} field. */
-    @NativeType("char[XR_MAX_LOCALIZED_ACTION_NAME_SIZE]")
-    public ByteBuffer localizedActionName() { return nlocalizedActionName(address()); }
+    public @NativeType("char[XR_MAX_LOCALIZED_ACTION_NAME_SIZE]") ByteBuffer localizedActionName() { return nlocalizedActionName(address()); }
     /** @return the null-terminated string stored in the {@code localizedActionName} field. */
-    @NativeType("char[XR_MAX_LOCALIZED_ACTION_NAME_SIZE]")
-    public String localizedActionNameString() { return nlocalizedActionNameString(address()); }
+    public @NativeType("char[XR_MAX_LOCALIZED_ACTION_NAME_SIZE]") String localizedActionNameString() { return nlocalizedActionNameString(address()); }
 
     /** Sets the specified value to the {@code type} field. */
     public XrActionCreateInfo type(@NativeType("XrStructureType") int value) { ntype(address(), value); return this; }
@@ -155,7 +145,6 @@ public class XrActionCreateInfo extends Struct<XrActionCreateInfo> implements Na
         countSubactionPaths(countSubactionPaths);
         subactionPaths(subactionPaths);
         localizedActionName(localizedActionName);
-
         return this;
     }
 
@@ -185,7 +174,7 @@ public class XrActionCreateInfo extends Struct<XrActionCreateInfo> implements Na
 
     /** Returns a new {@code XrActionCreateInfo} instance allocated with {@link BufferUtils}. */
     public static XrActionCreateInfo create() {
-        ByteBuffer container = BufferUtils.createByteBuffer(SIZEOF);
+        var container = BufferUtils.createByteBuffer(SIZEOF);
         return new XrActionCreateInfo(memAddress(container), container);
     }
 
@@ -223,7 +212,7 @@ public class XrActionCreateInfo extends Struct<XrActionCreateInfo> implements Na
      * @param capacity the buffer capacity
      */
     public static XrActionCreateInfo.Buffer create(int capacity) {
-        ByteBuffer container = __create(capacity, SIZEOF);
+        var container = __create(capacity, SIZEOF);
         return new Buffer(memAddress(container), container, -1, 0, capacity, capacity);
     }
 
@@ -282,23 +271,23 @@ public class XrActionCreateInfo extends Struct<XrActionCreateInfo> implements Na
 
     // -----------------------------------
 
-    /** Unsafe version of {@link #type}. */
+    /** Unsafe version of {@link #type() type}. */
     public static int ntype(long struct) { return memGetInt(struct + XrActionCreateInfo.TYPE); }
-    /** Unsafe version of {@link #next}. */
+    /** Unsafe version of {@link #next() next}. */
     public static long nnext(long struct) { return memGetAddress(struct + XrActionCreateInfo.NEXT); }
-    /** Unsafe version of {@link #actionName}. */
+    /** Unsafe version of {@link #actionName() actionName}. */
     public static ByteBuffer nactionName(long struct) { return memByteBuffer(struct + XrActionCreateInfo.ACTIONNAME, XR_MAX_ACTION_NAME_SIZE); }
-    /** Unsafe version of {@link #actionNameString}. */
+    /** Unsafe version of {@link #actionNameString() actionNameString}. */
     public static String nactionNameString(long struct) { return memUTF8(struct + XrActionCreateInfo.ACTIONNAME); }
-    /** Unsafe version of {@link #actionType}. */
+    /** Unsafe version of {@link #actionType() actionType}. */
     public static int nactionType(long struct) { return memGetInt(struct + XrActionCreateInfo.ACTIONTYPE); }
-    /** Unsafe version of {@link #countSubactionPaths}. */
+    /** Unsafe version of {@link #countSubactionPaths() countSubactionPaths}. */
     public static int ncountSubactionPaths(long struct) { return memGetInt(struct + XrActionCreateInfo.COUNTSUBACTIONPATHS); }
     /** Unsafe version of {@link #subactionPaths() subactionPaths}. */
     public static @Nullable LongBuffer nsubactionPaths(long struct) { return memLongBufferSafe(memGetAddress(struct + XrActionCreateInfo.SUBACTIONPATHS), ncountSubactionPaths(struct)); }
-    /** Unsafe version of {@link #localizedActionName}. */
+    /** Unsafe version of {@link #localizedActionName() localizedActionName}. */
     public static ByteBuffer nlocalizedActionName(long struct) { return memByteBuffer(struct + XrActionCreateInfo.LOCALIZEDACTIONNAME, XR_MAX_LOCALIZED_ACTION_NAME_SIZE); }
-    /** Unsafe version of {@link #localizedActionNameString}. */
+    /** Unsafe version of {@link #localizedActionNameString() localizedActionNameString}. */
     public static String nlocalizedActionNameString(long struct) { return memUTF8(struct + XrActionCreateInfo.LOCALIZEDACTIONNAME); }
 
     /** Unsafe version of {@link #type(int) type}. */
@@ -318,7 +307,12 @@ public class XrActionCreateInfo extends Struct<XrActionCreateInfo> implements Na
     /** Sets the specified value to the {@code countSubactionPaths} field of the specified {@code struct}. */
     public static void ncountSubactionPaths(long struct, int value) { memPutInt(struct + XrActionCreateInfo.COUNTSUBACTIONPATHS, value); }
     /** Unsafe version of {@link #subactionPaths(LongBuffer) subactionPaths}. */
-    public static void nsubactionPaths(long struct, @Nullable LongBuffer value) { memPutAddress(struct + XrActionCreateInfo.SUBACTIONPATHS, memAddressSafe(value)); if (value != null) { ncountSubactionPaths(struct, value.remaining()); } }
+    public static void nsubactionPaths(long struct, @Nullable LongBuffer value) {
+        memPutAddress(struct + XrActionCreateInfo.SUBACTIONPATHS, memAddressSafe(value));
+        if (value != null) {
+            ncountSubactionPaths(struct, value.remaining());
+        }
+    }
     /** Unsafe version of {@link #localizedActionName(ByteBuffer) localizedActionName}. */
     public static void nlocalizedActionName(long struct, ByteBuffer value) {
         if (CHECKS) {
@@ -372,32 +366,23 @@ public class XrActionCreateInfo extends Struct<XrActionCreateInfo> implements Na
         }
 
         /** @return the value of the {@code type} field. */
-        @NativeType("XrStructureType")
-        public int type() { return XrActionCreateInfo.ntype(address()); }
+        public @NativeType("XrStructureType") int type() { return XrActionCreateInfo.ntype(address()); }
         /** @return the value of the {@code next} field. */
-        @NativeType("void const *")
-        public long next() { return XrActionCreateInfo.nnext(address()); }
+        public @NativeType("void const *") long next() { return XrActionCreateInfo.nnext(address()); }
         /** @return a {@link ByteBuffer} view of the {@code actionName} field. */
-        @NativeType("char[XR_MAX_ACTION_NAME_SIZE]")
-        public ByteBuffer actionName() { return XrActionCreateInfo.nactionName(address()); }
+        public @NativeType("char[XR_MAX_ACTION_NAME_SIZE]") ByteBuffer actionName() { return XrActionCreateInfo.nactionName(address()); }
         /** @return the null-terminated string stored in the {@code actionName} field. */
-        @NativeType("char[XR_MAX_ACTION_NAME_SIZE]")
-        public String actionNameString() { return XrActionCreateInfo.nactionNameString(address()); }
+        public @NativeType("char[XR_MAX_ACTION_NAME_SIZE]") String actionNameString() { return XrActionCreateInfo.nactionNameString(address()); }
         /** @return the value of the {@code actionType} field. */
-        @NativeType("XrActionType")
-        public int actionType() { return XrActionCreateInfo.nactionType(address()); }
+        public @NativeType("XrActionType") int actionType() { return XrActionCreateInfo.nactionType(address()); }
         /** @return the value of the {@code countSubactionPaths} field. */
-        @NativeType("uint32_t")
-        public int countSubactionPaths() { return XrActionCreateInfo.ncountSubactionPaths(address()); }
+        public @NativeType("uint32_t") int countSubactionPaths() { return XrActionCreateInfo.ncountSubactionPaths(address()); }
         /** @return a {@link LongBuffer} view of the data pointed to by the {@code subactionPaths} field. */
-        @NativeType("XrPath const *")
-        public @Nullable LongBuffer subactionPaths() { return XrActionCreateInfo.nsubactionPaths(address()); }
+        public @Nullable @NativeType("XrPath const *") LongBuffer subactionPaths() { return XrActionCreateInfo.nsubactionPaths(address()); }
         /** @return a {@link ByteBuffer} view of the {@code localizedActionName} field. */
-        @NativeType("char[XR_MAX_LOCALIZED_ACTION_NAME_SIZE]")
-        public ByteBuffer localizedActionName() { return XrActionCreateInfo.nlocalizedActionName(address()); }
+        public @NativeType("char[XR_MAX_LOCALIZED_ACTION_NAME_SIZE]") ByteBuffer localizedActionName() { return XrActionCreateInfo.nlocalizedActionName(address()); }
         /** @return the null-terminated string stored in the {@code localizedActionName} field. */
-        @NativeType("char[XR_MAX_LOCALIZED_ACTION_NAME_SIZE]")
-        public String localizedActionNameString() { return XrActionCreateInfo.nlocalizedActionNameString(address()); }
+        public @NativeType("char[XR_MAX_LOCALIZED_ACTION_NAME_SIZE]") String localizedActionNameString() { return XrActionCreateInfo.nlocalizedActionNameString(address()); }
 
         /** Sets the specified value to the {@code type} field. */
         public XrActionCreateInfo.Buffer type(@NativeType("XrStructureType") int value) { XrActionCreateInfo.ntype(address(), value); return this; }

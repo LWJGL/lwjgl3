@@ -12,7 +12,6 @@ import java.nio.*;
 import org.lwjgl.system.*;
 
 import static org.lwjgl.system.Checks.*;
-import static org.lwjgl.system.JNI.*;
 import static org.lwjgl.system.MemoryStack.*;
 import static org.lwjgl.system.MemoryUtil.*;
 
@@ -246,11 +245,11 @@ public class ARBImaging {
     }
 
     /** {@code void glGetColorTableParameteriv(GLenum target, GLenum pname, GLint * params)} */
-    @NativeType("void")
-    public static int glGetColorTableParameteri(@NativeType("GLenum") int target, @NativeType("GLenum") int pname) {
-        MemoryStack stack = stackGet(); int stackPointer = stack.getPointer();
+    public static @NativeType("void") int glGetColorTableParameteri(@NativeType("GLenum") int target, @NativeType("GLenum") int pname) {
+        var stack = stackGet();
+        var stackPointer = stack.getPointer();
         try {
-            IntBuffer params = stack.callocInt(1);
+            var params = stack.callocInt(1);
             nglGetColorTableParameteriv(target, pname, memAddress(params));
             return params.get(0);
         } finally {
@@ -272,11 +271,11 @@ public class ARBImaging {
     }
 
     /** {@code void glGetColorTableParameterfv(GLenum target, GLenum pname, GLfloat * params)} */
-    @NativeType("void")
-    public static float glGetColorTableParameterf(@NativeType("GLenum") int target, @NativeType("GLenum") int pname) {
-        MemoryStack stack = stackGet(); int stackPointer = stack.getPointer();
+    public static @NativeType("void") float glGetColorTableParameterf(@NativeType("GLenum") int target, @NativeType("GLenum") int pname) {
+        var stack = stackGet();
+        var stackPointer = stack.getPointer();
         try {
-            FloatBuffer params = stack.callocFloat(1);
+            var params = stack.callocFloat(1);
             nglGetColorTableParameterfv(target, pname, memAddress(params));
             return params.get(0);
         } finally {
@@ -380,12 +379,12 @@ public class ARBImaging {
     public static native void nglGetSeparableFilter(int target, int format, int type, long row, long column, long span);
 
     /** {@code void glGetSeparableFilter(GLenum target, GLenum format, GLenum type, void * row, void * column, void * span)} */
-    public static void glGetSeparableFilter(@NativeType("GLenum") int target, @NativeType("GLenum") int format, @NativeType("GLenum") int type, @NativeType("void *") ByteBuffer row, @NativeType("void *") ByteBuffer column, @NativeType("void *") @Nullable ByteBuffer span) {
+    public static void glGetSeparableFilter(@NativeType("GLenum") int target, @NativeType("GLenum") int format, @NativeType("GLenum") int type, @NativeType("void *") ByteBuffer row, @NativeType("void *") ByteBuffer column, @Nullable @NativeType("void *") ByteBuffer span) {
         nglGetSeparableFilter(target, format, type, memAddress(row), memAddress(column), memAddressSafe(span));
     }
 
     /** {@code void glGetSeparableFilter(GLenum target, GLenum format, GLenum type, void * row, void * column, void * span)} */
-    public static void glGetSeparableFilter(@NativeType("GLenum") int target, @NativeType("GLenum") int format, @NativeType("GLenum") int type, @NativeType("void *") long row, @NativeType("void *") long column, @NativeType("void *") @Nullable ByteBuffer span) {
+    public static void glGetSeparableFilter(@NativeType("GLenum") int target, @NativeType("GLenum") int format, @NativeType("GLenum") int type, @NativeType("void *") long row, @NativeType("void *") long column, @Nullable @NativeType("void *") ByteBuffer span) {
         nglGetSeparableFilter(target, format, type, row, column, memAddressSafe(span));
     }
 
@@ -439,11 +438,11 @@ public class ARBImaging {
     }
 
     /** {@code void glGetConvolutionParameteriv(GLenum target, GLenum pname, GLint * params)} */
-    @NativeType("void")
-    public static int glGetConvolutionParameteri(@NativeType("GLenum") int target, @NativeType("GLenum") int pname) {
-        MemoryStack stack = stackGet(); int stackPointer = stack.getPointer();
+    public static @NativeType("void") int glGetConvolutionParameteri(@NativeType("GLenum") int target, @NativeType("GLenum") int pname) {
+        var stack = stackGet();
+        var stackPointer = stack.getPointer();
         try {
-            IntBuffer params = stack.callocInt(1);
+            var params = stack.callocInt(1);
             nglGetConvolutionParameteriv(target, pname, memAddress(params));
             return params.get(0);
         } finally {
@@ -465,11 +464,11 @@ public class ARBImaging {
     }
 
     /** {@code void glGetConvolutionParameterfv(GLenum target, GLenum pname, GLfloat * params)} */
-    @NativeType("void")
-    public static float glGetConvolutionParameterf(@NativeType("GLenum") int target, @NativeType("GLenum") int pname) {
-        MemoryStack stack = stackGet(); int stackPointer = stack.getPointer();
+    public static @NativeType("void") float glGetConvolutionParameterf(@NativeType("GLenum") int target, @NativeType("GLenum") int pname) {
+        var stack = stackGet();
+        var stackPointer = stack.getPointer();
         try {
-            FloatBuffer params = stack.callocFloat(1);
+            var params = stack.callocFloat(1);
             nglGetConvolutionParameterfv(target, pname, memAddress(params));
             return params.get(0);
         } finally {
@@ -516,11 +515,11 @@ public class ARBImaging {
     }
 
     /** {@code void glGetHistogramParameteriv(GLenum target, GLenum pname, GLint * params)} */
-    @NativeType("void")
-    public static int glGetHistogramParameteri(@NativeType("GLenum") int target, @NativeType("GLenum") int pname) {
-        MemoryStack stack = stackGet(); int stackPointer = stack.getPointer();
+    public static @NativeType("void") int glGetHistogramParameteri(@NativeType("GLenum") int target, @NativeType("GLenum") int pname) {
+        var stack = stackGet();
+        var stackPointer = stack.getPointer();
         try {
-            IntBuffer params = stack.callocInt(1);
+            var params = stack.callocInt(1);
             nglGetHistogramParameteriv(target, pname, memAddress(params));
             return params.get(0);
         } finally {
@@ -542,11 +541,11 @@ public class ARBImaging {
     }
 
     /** {@code void glGetHistogramParameterfv(GLenum target, GLenum pname, GLfloat * params)} */
-    @NativeType("void")
-    public static float glGetHistogramParameterf(@NativeType("GLenum") int target, @NativeType("GLenum") int pname) {
-        MemoryStack stack = stackGet(); int stackPointer = stack.getPointer();
+    public static @NativeType("void") float glGetHistogramParameterf(@NativeType("GLenum") int target, @NativeType("GLenum") int pname) {
+        var stack = stackGet();
+        var stackPointer = stack.getPointer();
         try {
-            FloatBuffer params = stack.callocFloat(1);
+            var params = stack.callocFloat(1);
             nglGetHistogramParameterfv(target, pname, memAddress(params));
             return params.get(0);
         } finally {
@@ -593,11 +592,11 @@ public class ARBImaging {
     }
 
     /** {@code void glGetMinmaxParameteriv(GLenum target, GLenum pname, GLint * params)} */
-    @NativeType("void")
-    public static int glGetMinmaxParameteri(@NativeType("GLenum") int target, @NativeType("GLenum") int pname) {
-        MemoryStack stack = stackGet(); int stackPointer = stack.getPointer();
+    public static @NativeType("void") int glGetMinmaxParameteri(@NativeType("GLenum") int target, @NativeType("GLenum") int pname) {
+        var stack = stackGet();
+        var stackPointer = stack.getPointer();
         try {
-            IntBuffer params = stack.callocInt(1);
+            var params = stack.callocInt(1);
             nglGetMinmaxParameteriv(target, pname, memAddress(params));
             return params.get(0);
         } finally {
@@ -619,11 +618,11 @@ public class ARBImaging {
     }
 
     /** {@code void glGetMinmaxParameterfv(GLenum target, GLenum pname, GLfloat * params)} */
-    @NativeType("void")
-    public static float glGetMinmaxParameterf(@NativeType("GLenum") int target, @NativeType("GLenum") int pname) {
-        MemoryStack stack = stackGet(); int stackPointer = stack.getPointer();
+    public static @NativeType("void") float glGetMinmaxParameterf(@NativeType("GLenum") int target, @NativeType("GLenum") int pname) {
+        var stack = stackGet();
+        var stackPointer = stack.getPointer();
         try {
-            FloatBuffer params = stack.callocFloat(1);
+            var params = stack.callocFloat(1);
             nglGetMinmaxParameterfv(target, pname, memAddress(params));
             return params.get(0);
         } finally {
@@ -643,180 +642,6 @@ public class ARBImaging {
     /** {@code void glBlendEquation(GLenum mode)} */
     public static void glBlendEquation(@NativeType("GLenum") int mode) {
         GL14C.glBlendEquation(mode);
-    }
-
-    /** {@code void glColorTable(GLenum target, GLenum internalformat, GLsizei width, GLenum format, GLenum type, void const * table)} */
-    public static void glColorTable(@NativeType("GLenum") int target, @NativeType("GLenum") int internalformat, @NativeType("GLsizei") int width, @NativeType("GLenum") int format, @NativeType("GLenum") int type, @NativeType("void const *") short[] table) {
-        long __functionAddress = GL.getICD().glColorTable;
-        if (CHECKS) {
-            check(__functionAddress);
-        }
-        callPV(target, internalformat, width, format, type, table, __functionAddress);
-    }
-
-    /** {@code void glColorTable(GLenum target, GLenum internalformat, GLsizei width, GLenum format, GLenum type, void const * table)} */
-    public static void glColorTable(@NativeType("GLenum") int target, @NativeType("GLenum") int internalformat, @NativeType("GLsizei") int width, @NativeType("GLenum") int format, @NativeType("GLenum") int type, @NativeType("void const *") int[] table) {
-        long __functionAddress = GL.getICD().glColorTable;
-        if (CHECKS) {
-            check(__functionAddress);
-        }
-        callPV(target, internalformat, width, format, type, table, __functionAddress);
-    }
-
-    /** {@code void glColorTable(GLenum target, GLenum internalformat, GLsizei width, GLenum format, GLenum type, void const * table)} */
-    public static void glColorTable(@NativeType("GLenum") int target, @NativeType("GLenum") int internalformat, @NativeType("GLsizei") int width, @NativeType("GLenum") int format, @NativeType("GLenum") int type, @NativeType("void const *") float[] table) {
-        long __functionAddress = GL.getICD().glColorTable;
-        if (CHECKS) {
-            check(__functionAddress);
-        }
-        callPV(target, internalformat, width, format, type, table, __functionAddress);
-    }
-
-    /** {@code void glColorTableParameteriv(GLenum target, GLenum pname, GLint const * params)} */
-    public static void glColorTableParameteriv(@NativeType("GLenum") int target, @NativeType("GLenum") int pname, @NativeType("GLint const *") int[] params) {
-        long __functionAddress = GL.getICD().glColorTableParameteriv;
-        if (CHECKS) {
-            check(__functionAddress);
-            check(params, 4);
-        }
-        callPV(target, pname, params, __functionAddress);
-    }
-
-    /** {@code void glColorTableParameterfv(GLenum target, GLenum pname, GLfloat const * params)} */
-    public static void glColorTableParameterfv(@NativeType("GLenum") int target, @NativeType("GLenum") int pname, @NativeType("GLfloat const *") float[] params) {
-        long __functionAddress = GL.getICD().glColorTableParameterfv;
-        if (CHECKS) {
-            check(__functionAddress);
-            check(params, 4);
-        }
-        callPV(target, pname, params, __functionAddress);
-    }
-
-    /** {@code void glGetColorTable(GLenum target, GLenum format, GLenum type, void * table)} */
-    public static void glGetColorTable(@NativeType("GLenum") int target, @NativeType("GLenum") int format, @NativeType("GLenum") int type, @NativeType("void *") short[] table) {
-        long __functionAddress = GL.getICD().glGetColorTable;
-        if (CHECKS) {
-            check(__functionAddress);
-        }
-        callPV(target, format, type, table, __functionAddress);
-    }
-
-    /** {@code void glGetColorTable(GLenum target, GLenum format, GLenum type, void * table)} */
-    public static void glGetColorTable(@NativeType("GLenum") int target, @NativeType("GLenum") int format, @NativeType("GLenum") int type, @NativeType("void *") int[] table) {
-        long __functionAddress = GL.getICD().glGetColorTable;
-        if (CHECKS) {
-            check(__functionAddress);
-        }
-        callPV(target, format, type, table, __functionAddress);
-    }
-
-    /** {@code void glGetColorTable(GLenum target, GLenum format, GLenum type, void * table)} */
-    public static void glGetColorTable(@NativeType("GLenum") int target, @NativeType("GLenum") int format, @NativeType("GLenum") int type, @NativeType("void *") float[] table) {
-        long __functionAddress = GL.getICD().glGetColorTable;
-        if (CHECKS) {
-            check(__functionAddress);
-        }
-        callPV(target, format, type, table, __functionAddress);
-    }
-
-    /** {@code void glGetColorTableParameteriv(GLenum target, GLenum pname, GLint * params)} */
-    public static void glGetColorTableParameteriv(@NativeType("GLenum") int target, @NativeType("GLenum") int pname, @NativeType("GLint *") int[] params) {
-        long __functionAddress = GL.getICD().glGetColorTableParameteriv;
-        if (CHECKS) {
-            check(__functionAddress);
-            check(params, 4);
-        }
-        callPV(target, pname, params, __functionAddress);
-    }
-
-    /** {@code void glGetColorTableParameterfv(GLenum target, GLenum pname, GLfloat * params)} */
-    public static void glGetColorTableParameterfv(@NativeType("GLenum") int target, @NativeType("GLenum") int pname, @NativeType("GLfloat *") float[] params) {
-        long __functionAddress = GL.getICD().glGetColorTableParameterfv;
-        if (CHECKS) {
-            check(__functionAddress);
-            check(params, 4);
-        }
-        callPV(target, pname, params, __functionAddress);
-    }
-
-    /** {@code void glConvolutionParameteriv(GLenum target, GLenum pname, GLint const * params)} */
-    public static void glConvolutionParameteriv(@NativeType("GLenum") int target, @NativeType("GLenum") int pname, @NativeType("GLint const *") int[] params) {
-        long __functionAddress = GL.getICD().glConvolutionParameteriv;
-        if (CHECKS) {
-            check(__functionAddress);
-            check(params, 4);
-        }
-        callPV(target, pname, params, __functionAddress);
-    }
-
-    /** {@code void glConvolutionParameterfv(GLenum target, GLenum pname, GLfloat const * params)} */
-    public static void glConvolutionParameterfv(@NativeType("GLenum") int target, @NativeType("GLenum") int pname, @NativeType("GLfloat const *") float[] params) {
-        long __functionAddress = GL.getICD().glConvolutionParameterfv;
-        if (CHECKS) {
-            check(__functionAddress);
-            check(params, 4);
-        }
-        callPV(target, pname, params, __functionAddress);
-    }
-
-    /** {@code void glGetConvolutionParameteriv(GLenum target, GLenum pname, GLint * params)} */
-    public static void glGetConvolutionParameteriv(@NativeType("GLenum") int target, @NativeType("GLenum") int pname, @NativeType("GLint *") int[] params) {
-        long __functionAddress = GL.getICD().glGetConvolutionParameteriv;
-        if (CHECKS) {
-            check(__functionAddress);
-            check(params, 4);
-        }
-        callPV(target, pname, params, __functionAddress);
-    }
-
-    /** {@code void glGetConvolutionParameterfv(GLenum target, GLenum pname, GLfloat * params)} */
-    public static void glGetConvolutionParameterfv(@NativeType("GLenum") int target, @NativeType("GLenum") int pname, @NativeType("GLfloat *") float[] params) {
-        long __functionAddress = GL.getICD().glGetConvolutionParameterfv;
-        if (CHECKS) {
-            check(__functionAddress);
-            check(params, 4);
-        }
-        callPV(target, pname, params, __functionAddress);
-    }
-
-    /** {@code void glGetHistogramParameteriv(GLenum target, GLenum pname, GLint * params)} */
-    public static void glGetHistogramParameteriv(@NativeType("GLenum") int target, @NativeType("GLenum") int pname, @NativeType("GLint *") int[] params) {
-        long __functionAddress = GL.getICD().glGetHistogramParameteriv;
-        if (CHECKS) {
-            check(__functionAddress);
-            check(params, 1);
-        }
-        callPV(target, pname, params, __functionAddress);
-    }
-
-    /** {@code void glGetHistogramParameterfv(GLenum target, GLenum pname, GLfloat * params)} */
-    public static void glGetHistogramParameterfv(@NativeType("GLenum") int target, @NativeType("GLenum") int pname, @NativeType("GLfloat *") float[] params) {
-        long __functionAddress = GL.getICD().glGetHistogramParameterfv;
-        if (CHECKS) {
-            check(__functionAddress);
-            check(params, 1);
-        }
-        callPV(target, pname, params, __functionAddress);
-    }
-
-    /** {@code void glGetMinmaxParameteriv(GLenum target, GLenum pname, GLint * params)} */
-    public static void glGetMinmaxParameteriv(@NativeType("GLenum") int target, @NativeType("GLenum") int pname, @NativeType("GLint *") int[] params) {
-        long __functionAddress = GL.getICD().glGetMinmaxParameteriv;
-        if (CHECKS) {
-            check(__functionAddress);
-            check(params, 1);
-        }
-        callPV(target, pname, params, __functionAddress);
-    }
-
-    /** {@code void glGetMinmaxParameterfv(GLenum target, GLenum pname, GLfloat * params)} */
-    public static void glGetMinmaxParameterfv(@NativeType("GLenum") int target, @NativeType("GLenum") int pname, @NativeType("GLfloat *") float[] params) {
-        long __functionAddress = GL.getICD().glGetMinmaxParameterfv;
-        if (CHECKS) {
-            check(__functionAddress);
-            check(params, 1);
-        }
-        callPV(target, pname, params, __functionAddress);
     }
 
 }

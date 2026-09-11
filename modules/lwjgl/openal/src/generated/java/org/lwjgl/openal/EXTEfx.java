@@ -5,16 +5,91 @@
  */
 package org.lwjgl.openal;
 
+import java.lang.foreign.*;
 import java.nio.*;
 
 import org.lwjgl.system.*;
+import org.lwjgl.system.ffm.*;
 
 import static org.lwjgl.system.Checks.*;
-import static org.lwjgl.system.JNI.*;
 import static org.lwjgl.system.MemoryStack.*;
 import static org.lwjgl.system.MemoryUtil.*;
+import static org.lwjgl.system.ffm.FFM.*;
 
 public class EXTEfx {
+
+    public static final Binding $ = ffmGenerate(Binding.class, ALC.LIBRARY_CONFIG);
+
+    @FFMFunctionAddress
+    @FFMPrefix("al")
+    public interface Binding {
+        void GenEffects(MemorySegment __functionAddress, int n, @FFMPointer long effects);
+        void GenEffectsDirect(MemorySegment __functionAddress, @FFMPointer long context, int n, @FFMPointer long effects);
+        void DeleteEffects(MemorySegment __functionAddress, int n, @FFMPointer long effects);
+        void DeleteEffectsDirect(MemorySegment __functionAddress, @FFMPointer long context, int n, @FFMPointer long effects);
+        boolean IsEffect(MemorySegment __functionAddress, @FFMUnsigned int effect);
+        boolean IsEffectDirect(MemorySegment __functionAddress, @FFMPointer long context, @FFMUnsigned int effect);
+        void Effecti(MemorySegment __functionAddress, @FFMUnsigned int effect, int param, int value);
+        void EffectiDirect(MemorySegment __functionAddress, @FFMPointer long context, @FFMUnsigned int effect, int param, int value);
+        void Effectiv(MemorySegment __functionAddress, @FFMUnsigned int effect, int param, @FFMPointer long values);
+        void EffectivDirect(MemorySegment __functionAddress, @FFMPointer long context, @FFMUnsigned int effect, int param, @FFMPointer long values);
+        void Effectf(MemorySegment __functionAddress, @FFMUnsigned int effect, int param, float value);
+        void EffectfDirect(MemorySegment __functionAddress, @FFMPointer long context, @FFMUnsigned int effect, int param, float value);
+        void Effectfv(MemorySegment __functionAddress, @FFMUnsigned int effect, int param, @FFMPointer long values);
+        void EffectfvDirect(MemorySegment __functionAddress, @FFMPointer long context, @FFMUnsigned int effect, int param, @FFMPointer long values);
+        void GetEffecti(MemorySegment __functionAddress, @FFMUnsigned int effect, int param, @FFMPointer long value);
+        void GetEffectiDirect(MemorySegment __functionAddress, @FFMPointer long context, @FFMUnsigned int effect, int param, @FFMPointer long value);
+        void GetEffectiv(MemorySegment __functionAddress, @FFMUnsigned int effect, int param, @FFMPointer long values);
+        void GetEffectivDirect(MemorySegment __functionAddress, @FFMPointer long context, @FFMUnsigned int effect, int param, @FFMPointer long values);
+        void GetEffectf(MemorySegment __functionAddress, @FFMUnsigned int effect, int param, @FFMPointer long value);
+        void GetEffectfDirect(MemorySegment __functionAddress, @FFMPointer long context, @FFMUnsigned int effect, int param, @FFMPointer long value);
+        void GetEffectfv(MemorySegment __functionAddress, @FFMUnsigned int effect, int param, @FFMPointer long values);
+        void GetEffectfvDirect(MemorySegment __functionAddress, @FFMPointer long context, @FFMUnsigned int effect, int param, @FFMPointer long values);
+        void GenFilters(MemorySegment __functionAddress, int n, @FFMPointer long filters);
+        void GenFiltersDirect(MemorySegment __functionAddress, @FFMPointer long context, int n, @FFMPointer long filters);
+        void DeleteFilters(MemorySegment __functionAddress, int n, @FFMPointer long filters);
+        void DeleteFiltersDirect(MemorySegment __functionAddress, @FFMPointer long context, int n, @FFMPointer long filters);
+        boolean IsFilter(MemorySegment __functionAddress, @FFMUnsigned int filter);
+        boolean IsFilterDirect(MemorySegment __functionAddress, @FFMPointer long context, @FFMUnsigned int filter);
+        void Filteri(MemorySegment __functionAddress, @FFMUnsigned int filter, int param, int value);
+        void FilteriDirect(MemorySegment __functionAddress, @FFMPointer long context, @FFMUnsigned int filter, int param, int value);
+        void Filteriv(MemorySegment __functionAddress, @FFMUnsigned int filter, int param, @FFMPointer long values);
+        void FilterivDirect(MemorySegment __functionAddress, @FFMPointer long context, @FFMUnsigned int filter, int param, @FFMPointer long values);
+        void Filterf(MemorySegment __functionAddress, @FFMUnsigned int filter, int param, float value);
+        void FilterfDirect(MemorySegment __functionAddress, @FFMPointer long context, @FFMUnsigned int filter, int param, float value);
+        void Filterfv(MemorySegment __functionAddress, @FFMUnsigned int filter, int param, @FFMPointer long values);
+        void FilterfvDirect(MemorySegment __functionAddress, @FFMPointer long context, @FFMUnsigned int filter, int param, @FFMPointer long values);
+        void GetFilteri(MemorySegment __functionAddress, @FFMUnsigned int filter, int param, @FFMPointer long value);
+        void GetFilteriDirect(MemorySegment __functionAddress, @FFMPointer long context, @FFMUnsigned int filter, int param, @FFMPointer long value);
+        void GetFilteriv(MemorySegment __functionAddress, @FFMUnsigned int filter, int param, @FFMPointer long values);
+        void GetFilterivDirect(MemorySegment __functionAddress, @FFMPointer long context, @FFMUnsigned int filter, int param, @FFMPointer long values);
+        void GetFilterf(MemorySegment __functionAddress, @FFMUnsigned int filter, int param, @FFMPointer long value);
+        void GetFilterfDirect(MemorySegment __functionAddress, @FFMPointer long context, @FFMUnsigned int filter, int param, @FFMPointer long value);
+        void GetFilterfv(MemorySegment __functionAddress, @FFMUnsigned int filter, int param, @FFMPointer long values);
+        void GetFilterfvDirect(MemorySegment __functionAddress, @FFMPointer long context, @FFMUnsigned int filter, int param, @FFMPointer long values);
+        void GenAuxiliaryEffectSlots(MemorySegment __functionAddress, int n, @FFMPointer long effectSlots);
+        void GenAuxiliaryEffectSlotsDirect(MemorySegment __functionAddress, @FFMPointer long context, int n, @FFMPointer long effectSlots);
+        void DeleteAuxiliaryEffectSlots(MemorySegment __functionAddress, int n, @FFMPointer long effectSlots);
+        void DeleteAuxiliaryEffectSlotsDirect(MemorySegment __functionAddress, @FFMPointer long context, int n, @FFMPointer long effectSlots);
+        boolean IsAuxiliaryEffectSlot(MemorySegment __functionAddress, @FFMUnsigned int effectSlot);
+        boolean IsAuxiliaryEffectSlotDirect(MemorySegment __functionAddress, @FFMPointer long context, @FFMUnsigned int effectSlot);
+        void AuxiliaryEffectSloti(MemorySegment __functionAddress, @FFMUnsigned int effectSlot, int param, int value);
+        void AuxiliaryEffectSlotiDirect(MemorySegment __functionAddress, @FFMPointer long context, @FFMUnsigned int effectSlot, int param, int value);
+        void AuxiliaryEffectSlotiv(MemorySegment __functionAddress, @FFMUnsigned int effectSlot, int param, @FFMPointer long values);
+        void AuxiliaryEffectSlotivDirect(MemorySegment __functionAddress, @FFMPointer long context, @FFMUnsigned int effectSlot, int param, @FFMPointer long values);
+        void AuxiliaryEffectSlotf(MemorySegment __functionAddress, @FFMUnsigned int effectSlot, int param, float value);
+        void AuxiliaryEffectSlotfDirect(MemorySegment __functionAddress, @FFMPointer long context, @FFMUnsigned int effectSlot, int param, float value);
+        void AuxiliaryEffectSlotfv(MemorySegment __functionAddress, @FFMUnsigned int effectSlot, int param, @FFMPointer long values);
+        void AuxiliaryEffectSlotfvDirect(MemorySegment __functionAddress, @FFMPointer long context, @FFMUnsigned int effectSlot, int param, @FFMPointer long values);
+        void GetAuxiliaryEffectSloti(MemorySegment __functionAddress, @FFMUnsigned int effectSlot, int param, @FFMPointer long value);
+        void GetAuxiliaryEffectSlotiDirect(MemorySegment __functionAddress, @FFMPointer long context, @FFMUnsigned int effectSlot, int param, @FFMPointer long value);
+        void GetAuxiliaryEffectSlotiv(MemorySegment __functionAddress, @FFMUnsigned int effectSlot, int param, @FFMPointer long values);
+        void GetAuxiliaryEffectSlotivDirect(MemorySegment __functionAddress, @FFMPointer long context, @FFMUnsigned int effectSlot, int param, @FFMPointer long values);
+        void GetAuxiliaryEffectSlotf(MemorySegment __functionAddress, @FFMUnsigned int effectSlot, int param, @FFMPointer long value);
+        void GetAuxiliaryEffectSlotfDirect(MemorySegment __functionAddress, @FFMPointer long context, @FFMUnsigned int effectSlot, int param, @FFMPointer long value);
+        void GetAuxiliaryEffectSlotfv(MemorySegment __functionAddress, @FFMUnsigned int effectSlot, int param, @FFMPointer long values);
+        void GetAuxiliaryEffectSlotfvDirect(MemorySegment __functionAddress, @FFMPointer long context, @FFMUnsigned int effectSlot, int param, @FFMPointer long values);
+    }
 
     public static final int
         ALC_EFX_MAJOR_VERSION   = 0x20001,
@@ -598,25 +673,21 @@ public class EXTEfx {
 
     /** {@code ALvoid alGenEffects(ALsizei n, ALuint * effects)} */
     public static void nalGenEffects(int n, long effects) {
-        long __functionAddress = AL.getICD().alGenEffects;
-        if (CHECKS) {
-            check(__functionAddress);
-        }
-        invokePV(n, effects, __functionAddress);
+        var __functionAddress = AL.getICD().alGenEffects;
+        $.GenEffects(__functionAddress, n, effects);
     }
 
     /** {@code ALvoid alGenEffects(ALsizei n, ALuint * effects)} */
-    @NativeType("ALvoid")
-    public static void alGenEffects(@NativeType("ALuint *") IntBuffer effects) {
+    public static @NativeType("ALvoid") void alGenEffects(@NativeType("ALuint *") IntBuffer effects) {
         nalGenEffects(effects.remaining(), memAddress(effects));
     }
 
     /** {@code ALvoid alGenEffects(ALsizei n, ALuint * effects)} */
-    @NativeType("ALvoid")
-    public static int alGenEffects() {
-        MemoryStack stack = stackGet(); int stackPointer = stack.getPointer();
+    public static @NativeType("ALvoid") int alGenEffects() {
+        var stack = stackGet();
+        var stackPointer = stack.getPointer();
         try {
-            IntBuffer effects = stack.callocInt(1);
+            var effects = stack.callocInt(1);
             nalGenEffects(1, memAddress(effects));
             return effects.get(0);
         } finally {
@@ -628,26 +699,21 @@ public class EXTEfx {
 
     /** {@code ALvoid alGenEffectsDirect(ALCcontext * context, ALsizei n, ALuint * effects)} */
     public static void nalGenEffectsDirect(long context, int n, long effects) {
-        long __functionAddress = AL.getICD().alGenEffectsDirect;
-        if (CHECKS) {
-            check(__functionAddress);
-            check(context);
-        }
-        invokePPV(context, n, effects, __functionAddress);
+        var __functionAddress = AL.getICD().alGenEffectsDirect;
+        $.GenEffectsDirect(__functionAddress, context, n, effects);
     }
 
     /** {@code ALvoid alGenEffectsDirect(ALCcontext * context, ALsizei n, ALuint * effects)} */
-    @NativeType("ALvoid")
-    public static void alGenEffectsDirect(@NativeType("ALCcontext *") long context, @NativeType("ALuint *") IntBuffer effects) {
+    public static @NativeType("ALvoid") void alGenEffectsDirect(@NativeType("ALCcontext *") long context, @NativeType("ALuint *") IntBuffer effects) {
         nalGenEffectsDirect(context, effects.remaining(), memAddress(effects));
     }
 
     /** {@code ALvoid alGenEffectsDirect(ALCcontext * context, ALsizei n, ALuint * effects)} */
-    @NativeType("ALvoid")
-    public static int alGenEffectsDirect(@NativeType("ALCcontext *") long context) {
-        MemoryStack stack = stackGet(); int stackPointer = stack.getPointer();
+    public static @NativeType("ALvoid") int alGenEffectsDirect(@NativeType("ALCcontext *") long context) {
+        var stack = stackGet();
+        var stackPointer = stack.getPointer();
         try {
-            IntBuffer effects = stack.callocInt(1);
+            var effects = stack.callocInt(1);
             nalGenEffectsDirect(context, 1, memAddress(effects));
             return effects.get(0);
         } finally {
@@ -659,25 +725,21 @@ public class EXTEfx {
 
     /** {@code ALvoid alDeleteEffects(ALsizei n, ALuint * effects)} */
     public static void nalDeleteEffects(int n, long effects) {
-        long __functionAddress = AL.getICD().alDeleteEffects;
-        if (CHECKS) {
-            check(__functionAddress);
-        }
-        invokePV(n, effects, __functionAddress);
+        var __functionAddress = AL.getICD().alDeleteEffects;
+        $.DeleteEffects(__functionAddress, n, effects);
     }
 
     /** {@code ALvoid alDeleteEffects(ALsizei n, ALuint * effects)} */
-    @NativeType("ALvoid")
-    public static void alDeleteEffects(@NativeType("ALuint *") IntBuffer effects) {
+    public static @NativeType("ALvoid") void alDeleteEffects(@NativeType("ALuint *") IntBuffer effects) {
         nalDeleteEffects(effects.remaining(), memAddress(effects));
     }
 
     /** {@code ALvoid alDeleteEffects(ALsizei n, ALuint * effects)} */
-    @NativeType("ALvoid")
-    public static void alDeleteEffects(@NativeType("ALuint *") int effect) {
-        MemoryStack stack = stackGet(); int stackPointer = stack.getPointer();
+    public static @NativeType("ALvoid") void alDeleteEffects(@NativeType("ALuint *") int effect) {
+        var stack = stackGet();
+        var stackPointer = stack.getPointer();
         try {
-            IntBuffer effects = stack.ints(effect);
+            var effects = stack.ints(effect);
             nalDeleteEffects(1, memAddress(effects));
         } finally {
             stack.setPointer(stackPointer);
@@ -688,26 +750,21 @@ public class EXTEfx {
 
     /** {@code ALvoid alDeleteEffectsDirect(ALCcontext * context, ALsizei n, ALuint * effects)} */
     public static void nalDeleteEffectsDirect(long context, int n, long effects) {
-        long __functionAddress = AL.getICD().alDeleteEffectsDirect;
-        if (CHECKS) {
-            check(__functionAddress);
-            check(context);
-        }
-        invokePPV(context, n, effects, __functionAddress);
+        var __functionAddress = AL.getICD().alDeleteEffectsDirect;
+        $.DeleteEffectsDirect(__functionAddress, context, n, effects);
     }
 
     /** {@code ALvoid alDeleteEffectsDirect(ALCcontext * context, ALsizei n, ALuint * effects)} */
-    @NativeType("ALvoid")
-    public static void alDeleteEffectsDirect(@NativeType("ALCcontext *") long context, @NativeType("ALuint *") IntBuffer effects) {
+    public static @NativeType("ALvoid") void alDeleteEffectsDirect(@NativeType("ALCcontext *") long context, @NativeType("ALuint *") IntBuffer effects) {
         nalDeleteEffectsDirect(context, effects.remaining(), memAddress(effects));
     }
 
     /** {@code ALvoid alDeleteEffectsDirect(ALCcontext * context, ALsizei n, ALuint * effects)} */
-    @NativeType("ALvoid")
-    public static void alDeleteEffectsDirect(@NativeType("ALCcontext *") long context, @NativeType("ALuint *") int effect) {
-        MemoryStack stack = stackGet(); int stackPointer = stack.getPointer();
+    public static @NativeType("ALvoid") void alDeleteEffectsDirect(@NativeType("ALCcontext *") long context, @NativeType("ALuint *") int effect) {
+        var stack = stackGet();
+        var stackPointer = stack.getPointer();
         try {
-            IntBuffer effects = stack.ints(effect);
+            var effects = stack.ints(effect);
             nalDeleteEffectsDirect(context, 1, memAddress(effects));
         } finally {
             stack.setPointer(stackPointer);
@@ -717,67 +774,45 @@ public class EXTEfx {
     // --- [ alIsEffect ] ---
 
     /** {@code ALboolean alIsEffect(ALuint effect)} */
-    @NativeType("ALboolean")
-    public static boolean alIsEffect(@NativeType("ALuint") int effect) {
-        long __functionAddress = AL.getICD().alIsEffect;
-        if (CHECKS) {
-            check(__functionAddress);
-        }
-        return invokeZ(effect, __functionAddress);
+    public static @NativeType("ALboolean") boolean alIsEffect(@NativeType("ALuint") int effect) {
+        var __functionAddress = AL.getICD().alIsEffect;
+        return $.IsEffect(__functionAddress, effect);
     }
 
     // --- [ alIsEffectDirect ] ---
 
     /** {@code ALboolean alIsEffectDirect(ALCcontext * context, ALuint effect)} */
-    @NativeType("ALboolean")
-    public static boolean alIsEffectDirect(@NativeType("ALCcontext *") long context, @NativeType("ALuint") int effect) {
-        long __functionAddress = AL.getICD().alIsEffectDirect;
-        if (CHECKS) {
-            check(__functionAddress);
-            check(context);
-        }
-        return invokePZ(context, effect, __functionAddress);
+    public static @NativeType("ALboolean") boolean alIsEffectDirect(@NativeType("ALCcontext *") long context, @NativeType("ALuint") int effect) {
+        var __functionAddress = AL.getICD().alIsEffectDirect;
+        return $.IsEffectDirect(__functionAddress, context, effect);
     }
 
     // --- [ alEffecti ] ---
 
     /** {@code ALvoid alEffecti(ALuint effect, ALenum param, ALint value)} */
-    @NativeType("ALvoid")
-    public static void alEffecti(@NativeType("ALuint") int effect, @NativeType("ALenum") int param, @NativeType("ALint") int value) {
-        long __functionAddress = AL.getICD().alEffecti;
-        if (CHECKS) {
-            check(__functionAddress);
-        }
-        invokeV(effect, param, value, __functionAddress);
+    public static @NativeType("ALvoid") void alEffecti(@NativeType("ALuint") int effect, @NativeType("ALenum") int param, @NativeType("ALint") int value) {
+        var __functionAddress = AL.getICD().alEffecti;
+        $.Effecti(__functionAddress, effect, param, value);
     }
 
     // --- [ alEffectiDirect ] ---
 
     /** {@code ALvoid alEffectiDirect(ALCcontext * context, ALuint effect, ALenum param, ALint value)} */
-    @NativeType("ALvoid")
-    public static void alEffectiDirect(@NativeType("ALCcontext *") long context, @NativeType("ALuint") int effect, @NativeType("ALenum") int param, @NativeType("ALint") int value) {
-        long __functionAddress = AL.getICD().alEffectiDirect;
-        if (CHECKS) {
-            check(__functionAddress);
-            check(context);
-        }
-        invokePV(context, effect, param, value, __functionAddress);
+    public static @NativeType("ALvoid") void alEffectiDirect(@NativeType("ALCcontext *") long context, @NativeType("ALuint") int effect, @NativeType("ALenum") int param, @NativeType("ALint") int value) {
+        var __functionAddress = AL.getICD().alEffectiDirect;
+        $.EffectiDirect(__functionAddress, context, effect, param, value);
     }
 
     // --- [ alEffectiv ] ---
 
     /** {@code ALvoid alEffectiv(ALuint effect, ALenum param, ALint const * values)} */
     public static void nalEffectiv(int effect, int param, long values) {
-        long __functionAddress = AL.getICD().alEffectiv;
-        if (CHECKS) {
-            check(__functionAddress);
-        }
-        invokePV(effect, param, values, __functionAddress);
+        var __functionAddress = AL.getICD().alEffectiv;
+        $.Effectiv(__functionAddress, effect, param, values);
     }
 
     /** {@code ALvoid alEffectiv(ALuint effect, ALenum param, ALint const * values)} */
-    @NativeType("ALvoid")
-    public static void alEffectiv(@NativeType("ALuint") int effect, @NativeType("ALenum") int param, @NativeType("ALint const *") IntBuffer values) {
+    public static @NativeType("ALvoid") void alEffectiv(@NativeType("ALuint") int effect, @NativeType("ALenum") int param, @NativeType("ALint const *") IntBuffer values) {
         if (CHECKS) {
             check(values, 1);
         }
@@ -788,17 +823,12 @@ public class EXTEfx {
 
     /** {@code ALvoid alEffectivDirect(ALCcontext * context, ALuint effect, ALenum param, ALint const * values)} */
     public static void nalEffectivDirect(long context, int effect, int param, long values) {
-        long __functionAddress = AL.getICD().alEffectivDirect;
-        if (CHECKS) {
-            check(__functionAddress);
-            check(context);
-        }
-        invokePPV(context, effect, param, values, __functionAddress);
+        var __functionAddress = AL.getICD().alEffectivDirect;
+        $.EffectivDirect(__functionAddress, context, effect, param, values);
     }
 
     /** {@code ALvoid alEffectivDirect(ALCcontext * context, ALuint effect, ALenum param, ALint const * values)} */
-    @NativeType("ALvoid")
-    public static void alEffectivDirect(@NativeType("ALCcontext *") long context, @NativeType("ALuint") int effect, @NativeType("ALenum") int param, @NativeType("ALint const *") IntBuffer values) {
+    public static @NativeType("ALvoid") void alEffectivDirect(@NativeType("ALCcontext *") long context, @NativeType("ALuint") int effect, @NativeType("ALenum") int param, @NativeType("ALint const *") IntBuffer values) {
         if (CHECKS) {
             check(values, 1);
         }
@@ -808,42 +838,29 @@ public class EXTEfx {
     // --- [ alEffectf ] ---
 
     /** {@code ALvoid alEffectf(ALuint effect, ALenum param, ALfloat value)} */
-    @NativeType("ALvoid")
-    public static void alEffectf(@NativeType("ALuint") int effect, @NativeType("ALenum") int param, @NativeType("ALfloat") float value) {
-        long __functionAddress = AL.getICD().alEffectf;
-        if (CHECKS) {
-            check(__functionAddress);
-        }
-        invokeV(effect, param, value, __functionAddress);
+    public static @NativeType("ALvoid") void alEffectf(@NativeType("ALuint") int effect, @NativeType("ALenum") int param, @NativeType("ALfloat") float value) {
+        var __functionAddress = AL.getICD().alEffectf;
+        $.Effectf(__functionAddress, effect, param, value);
     }
 
     // --- [ alEffectfDirect ] ---
 
     /** {@code ALvoid alEffectfDirect(ALCcontext * context, ALuint effect, ALenum param, ALfloat value)} */
-    @NativeType("ALvoid")
-    public static void alEffectfDirect(@NativeType("ALCcontext *") long context, @NativeType("ALuint") int effect, @NativeType("ALenum") int param, @NativeType("ALfloat") float value) {
-        long __functionAddress = AL.getICD().alEffectfDirect;
-        if (CHECKS) {
-            check(__functionAddress);
-            check(context);
-        }
-        invokePV(context, effect, param, value, __functionAddress);
+    public static @NativeType("ALvoid") void alEffectfDirect(@NativeType("ALCcontext *") long context, @NativeType("ALuint") int effect, @NativeType("ALenum") int param, @NativeType("ALfloat") float value) {
+        var __functionAddress = AL.getICD().alEffectfDirect;
+        $.EffectfDirect(__functionAddress, context, effect, param, value);
     }
 
     // --- [ alEffectfv ] ---
 
     /** {@code ALvoid alEffectfv(ALuint effect, ALenum param, ALfloat const * values)} */
     public static void nalEffectfv(int effect, int param, long values) {
-        long __functionAddress = AL.getICD().alEffectfv;
-        if (CHECKS) {
-            check(__functionAddress);
-        }
-        invokePV(effect, param, values, __functionAddress);
+        var __functionAddress = AL.getICD().alEffectfv;
+        $.Effectfv(__functionAddress, effect, param, values);
     }
 
     /** {@code ALvoid alEffectfv(ALuint effect, ALenum param, ALfloat const * values)} */
-    @NativeType("ALvoid")
-    public static void alEffectfv(@NativeType("ALuint") int effect, @NativeType("ALenum") int param, @NativeType("ALfloat const *") FloatBuffer values) {
+    public static @NativeType("ALvoid") void alEffectfv(@NativeType("ALuint") int effect, @NativeType("ALenum") int param, @NativeType("ALfloat const *") FloatBuffer values) {
         if (CHECKS) {
             check(values, 1);
         }
@@ -854,17 +871,12 @@ public class EXTEfx {
 
     /** {@code ALvoid alEffectfvDirect(ALCcontext * context, ALuint effect, ALenum param, ALfloat const * values)} */
     public static void nalEffectfvDirect(long context, int effect, int param, long values) {
-        long __functionAddress = AL.getICD().alEffectfvDirect;
-        if (CHECKS) {
-            check(__functionAddress);
-            check(context);
-        }
-        invokePPV(context, effect, param, values, __functionAddress);
+        var __functionAddress = AL.getICD().alEffectfvDirect;
+        $.EffectfvDirect(__functionAddress, context, effect, param, values);
     }
 
     /** {@code ALvoid alEffectfvDirect(ALCcontext * context, ALuint effect, ALenum param, ALfloat const * values)} */
-    @NativeType("ALvoid")
-    public static void alEffectfvDirect(@NativeType("ALCcontext *") long context, @NativeType("ALuint") int effect, @NativeType("ALenum") int param, @NativeType("ALfloat const *") FloatBuffer values) {
+    public static @NativeType("ALvoid") void alEffectfvDirect(@NativeType("ALCcontext *") long context, @NativeType("ALuint") int effect, @NativeType("ALenum") int param, @NativeType("ALfloat const *") FloatBuffer values) {
         if (CHECKS) {
             check(values, 1);
         }
@@ -875,16 +887,12 @@ public class EXTEfx {
 
     /** {@code ALvoid alGetEffecti(ALuint effect, ALenum param, ALint * value)} */
     public static void nalGetEffecti(int effect, int param, long value) {
-        long __functionAddress = AL.getICD().alGetEffecti;
-        if (CHECKS) {
-            check(__functionAddress);
-        }
-        invokePV(effect, param, value, __functionAddress);
+        var __functionAddress = AL.getICD().alGetEffecti;
+        $.GetEffecti(__functionAddress, effect, param, value);
     }
 
     /** {@code ALvoid alGetEffecti(ALuint effect, ALenum param, ALint * value)} */
-    @NativeType("ALvoid")
-    public static void alGetEffecti(@NativeType("ALuint") int effect, @NativeType("ALenum") int param, @NativeType("ALint *") IntBuffer value) {
+    public static @NativeType("ALvoid") void alGetEffecti(@NativeType("ALuint") int effect, @NativeType("ALenum") int param, @NativeType("ALint *") IntBuffer value) {
         if (CHECKS) {
             check(value, 1);
         }
@@ -892,11 +900,11 @@ public class EXTEfx {
     }
 
     /** {@code ALvoid alGetEffecti(ALuint effect, ALenum param, ALint * value)} */
-    @NativeType("ALvoid")
-    public static int alGetEffecti(@NativeType("ALuint") int effect, @NativeType("ALenum") int param) {
-        MemoryStack stack = stackGet(); int stackPointer = stack.getPointer();
+    public static @NativeType("ALvoid") int alGetEffecti(@NativeType("ALuint") int effect, @NativeType("ALenum") int param) {
+        var stack = stackGet();
+        var stackPointer = stack.getPointer();
         try {
-            IntBuffer value = stack.callocInt(1);
+            var value = stack.callocInt(1);
             nalGetEffecti(effect, param, memAddress(value));
             return value.get(0);
         } finally {
@@ -908,17 +916,12 @@ public class EXTEfx {
 
     /** {@code ALvoid alGetEffectiDirect(ALCcontext * context, ALuint effect, ALenum param, ALint * value)} */
     public static void nalGetEffectiDirect(long context, int effect, int param, long value) {
-        long __functionAddress = AL.getICD().alGetEffectiDirect;
-        if (CHECKS) {
-            check(__functionAddress);
-            check(context);
-        }
-        invokePPV(context, effect, param, value, __functionAddress);
+        var __functionAddress = AL.getICD().alGetEffectiDirect;
+        $.GetEffectiDirect(__functionAddress, context, effect, param, value);
     }
 
     /** {@code ALvoid alGetEffectiDirect(ALCcontext * context, ALuint effect, ALenum param, ALint * value)} */
-    @NativeType("ALvoid")
-    public static void alGetEffectiDirect(@NativeType("ALCcontext *") long context, @NativeType("ALuint") int effect, @NativeType("ALenum") int param, @NativeType("ALint *") IntBuffer value) {
+    public static @NativeType("ALvoid") void alGetEffectiDirect(@NativeType("ALCcontext *") long context, @NativeType("ALuint") int effect, @NativeType("ALenum") int param, @NativeType("ALint *") IntBuffer value) {
         if (CHECKS) {
             check(value, 1);
         }
@@ -926,11 +929,11 @@ public class EXTEfx {
     }
 
     /** {@code ALvoid alGetEffectiDirect(ALCcontext * context, ALuint effect, ALenum param, ALint * value)} */
-    @NativeType("ALvoid")
-    public static int alGetEffectiDirect(@NativeType("ALCcontext *") long context, @NativeType("ALuint") int effect, @NativeType("ALenum") int param) {
-        MemoryStack stack = stackGet(); int stackPointer = stack.getPointer();
+    public static @NativeType("ALvoid") int alGetEffectiDirect(@NativeType("ALCcontext *") long context, @NativeType("ALuint") int effect, @NativeType("ALenum") int param) {
+        var stack = stackGet();
+        var stackPointer = stack.getPointer();
         try {
-            IntBuffer value = stack.callocInt(1);
+            var value = stack.callocInt(1);
             nalGetEffectiDirect(context, effect, param, memAddress(value));
             return value.get(0);
         } finally {
@@ -942,16 +945,12 @@ public class EXTEfx {
 
     /** {@code ALvoid alGetEffectiv(ALuint effect, ALenum param, ALint * values)} */
     public static void nalGetEffectiv(int effect, int param, long values) {
-        long __functionAddress = AL.getICD().alGetEffectiv;
-        if (CHECKS) {
-            check(__functionAddress);
-        }
-        invokePV(effect, param, values, __functionAddress);
+        var __functionAddress = AL.getICD().alGetEffectiv;
+        $.GetEffectiv(__functionAddress, effect, param, values);
     }
 
     /** {@code ALvoid alGetEffectiv(ALuint effect, ALenum param, ALint * values)} */
-    @NativeType("ALvoid")
-    public static void alGetEffectiv(@NativeType("ALuint") int effect, @NativeType("ALenum") int param, @NativeType("ALint *") IntBuffer values) {
+    public static @NativeType("ALvoid") void alGetEffectiv(@NativeType("ALuint") int effect, @NativeType("ALenum") int param, @NativeType("ALint *") IntBuffer values) {
         if (CHECKS) {
             check(values, 1);
         }
@@ -962,17 +961,12 @@ public class EXTEfx {
 
     /** {@code ALvoid alGetEffectivDirect(ALCcontext * context, ALuint effect, ALenum param, ALint * values)} */
     public static void nalGetEffectivDirect(long context, int effect, int param, long values) {
-        long __functionAddress = AL.getICD().alGetEffectivDirect;
-        if (CHECKS) {
-            check(__functionAddress);
-            check(context);
-        }
-        invokePPV(context, effect, param, values, __functionAddress);
+        var __functionAddress = AL.getICD().alGetEffectivDirect;
+        $.GetEffectivDirect(__functionAddress, context, effect, param, values);
     }
 
     /** {@code ALvoid alGetEffectivDirect(ALCcontext * context, ALuint effect, ALenum param, ALint * values)} */
-    @NativeType("ALvoid")
-    public static void alGetEffectivDirect(@NativeType("ALCcontext *") long context, @NativeType("ALuint") int effect, @NativeType("ALenum") int param, @NativeType("ALint *") IntBuffer values) {
+    public static @NativeType("ALvoid") void alGetEffectivDirect(@NativeType("ALCcontext *") long context, @NativeType("ALuint") int effect, @NativeType("ALenum") int param, @NativeType("ALint *") IntBuffer values) {
         if (CHECKS) {
             check(values, 1);
         }
@@ -983,16 +977,12 @@ public class EXTEfx {
 
     /** {@code ALvoid alGetEffectf(ALuint effect, ALenum param, ALfloat * value)} */
     public static void nalGetEffectf(int effect, int param, long value) {
-        long __functionAddress = AL.getICD().alGetEffectf;
-        if (CHECKS) {
-            check(__functionAddress);
-        }
-        invokePV(effect, param, value, __functionAddress);
+        var __functionAddress = AL.getICD().alGetEffectf;
+        $.GetEffectf(__functionAddress, effect, param, value);
     }
 
     /** {@code ALvoid alGetEffectf(ALuint effect, ALenum param, ALfloat * value)} */
-    @NativeType("ALvoid")
-    public static void alGetEffectf(@NativeType("ALuint") int effect, @NativeType("ALenum") int param, @NativeType("ALfloat *") FloatBuffer value) {
+    public static @NativeType("ALvoid") void alGetEffectf(@NativeType("ALuint") int effect, @NativeType("ALenum") int param, @NativeType("ALfloat *") FloatBuffer value) {
         if (CHECKS) {
             check(value, 1);
         }
@@ -1000,11 +990,11 @@ public class EXTEfx {
     }
 
     /** {@code ALvoid alGetEffectf(ALuint effect, ALenum param, ALfloat * value)} */
-    @NativeType("ALvoid")
-    public static float alGetEffectf(@NativeType("ALuint") int effect, @NativeType("ALenum") int param) {
-        MemoryStack stack = stackGet(); int stackPointer = stack.getPointer();
+    public static @NativeType("ALvoid") float alGetEffectf(@NativeType("ALuint") int effect, @NativeType("ALenum") int param) {
+        var stack = stackGet();
+        var stackPointer = stack.getPointer();
         try {
-            FloatBuffer value = stack.callocFloat(1);
+            var value = stack.callocFloat(1);
             nalGetEffectf(effect, param, memAddress(value));
             return value.get(0);
         } finally {
@@ -1016,17 +1006,12 @@ public class EXTEfx {
 
     /** {@code ALvoid alGetEffectfDirect(ALCcontext * context, ALuint effect, ALenum param, ALfloat * value)} */
     public static void nalGetEffectfDirect(long context, int effect, int param, long value) {
-        long __functionAddress = AL.getICD().alGetEffectfDirect;
-        if (CHECKS) {
-            check(__functionAddress);
-            check(context);
-        }
-        invokePPV(context, effect, param, value, __functionAddress);
+        var __functionAddress = AL.getICD().alGetEffectfDirect;
+        $.GetEffectfDirect(__functionAddress, context, effect, param, value);
     }
 
     /** {@code ALvoid alGetEffectfDirect(ALCcontext * context, ALuint effect, ALenum param, ALfloat * value)} */
-    @NativeType("ALvoid")
-    public static void alGetEffectfDirect(@NativeType("ALCcontext *") long context, @NativeType("ALuint") int effect, @NativeType("ALenum") int param, @NativeType("ALfloat *") FloatBuffer value) {
+    public static @NativeType("ALvoid") void alGetEffectfDirect(@NativeType("ALCcontext *") long context, @NativeType("ALuint") int effect, @NativeType("ALenum") int param, @NativeType("ALfloat *") FloatBuffer value) {
         if (CHECKS) {
             check(value, 1);
         }
@@ -1034,11 +1019,11 @@ public class EXTEfx {
     }
 
     /** {@code ALvoid alGetEffectfDirect(ALCcontext * context, ALuint effect, ALenum param, ALfloat * value)} */
-    @NativeType("ALvoid")
-    public static float alGetEffectfDirect(@NativeType("ALCcontext *") long context, @NativeType("ALuint") int effect, @NativeType("ALenum") int param) {
-        MemoryStack stack = stackGet(); int stackPointer = stack.getPointer();
+    public static @NativeType("ALvoid") float alGetEffectfDirect(@NativeType("ALCcontext *") long context, @NativeType("ALuint") int effect, @NativeType("ALenum") int param) {
+        var stack = stackGet();
+        var stackPointer = stack.getPointer();
         try {
-            FloatBuffer value = stack.callocFloat(1);
+            var value = stack.callocFloat(1);
             nalGetEffectfDirect(context, effect, param, memAddress(value));
             return value.get(0);
         } finally {
@@ -1050,16 +1035,12 @@ public class EXTEfx {
 
     /** {@code ALvoid alGetEffectfv(ALuint effect, ALenum param, ALfloat * values)} */
     public static void nalGetEffectfv(int effect, int param, long values) {
-        long __functionAddress = AL.getICD().alGetEffectfv;
-        if (CHECKS) {
-            check(__functionAddress);
-        }
-        invokePV(effect, param, values, __functionAddress);
+        var __functionAddress = AL.getICD().alGetEffectfv;
+        $.GetEffectfv(__functionAddress, effect, param, values);
     }
 
     /** {@code ALvoid alGetEffectfv(ALuint effect, ALenum param, ALfloat * values)} */
-    @NativeType("ALvoid")
-    public static void alGetEffectfv(@NativeType("ALuint") int effect, @NativeType("ALenum") int param, @NativeType("ALfloat *") FloatBuffer values) {
+    public static @NativeType("ALvoid") void alGetEffectfv(@NativeType("ALuint") int effect, @NativeType("ALenum") int param, @NativeType("ALfloat *") FloatBuffer values) {
         if (CHECKS) {
             check(values, 1);
         }
@@ -1070,17 +1051,12 @@ public class EXTEfx {
 
     /** {@code ALvoid alGetEffectfvDirect(ALCcontext * context, ALuint effect, ALenum param, ALfloat * values)} */
     public static void nalGetEffectfvDirect(long context, int effect, int param, long values) {
-        long __functionAddress = AL.getICD().alGetEffectfvDirect;
-        if (CHECKS) {
-            check(__functionAddress);
-            check(context);
-        }
-        invokePPV(context, effect, param, values, __functionAddress);
+        var __functionAddress = AL.getICD().alGetEffectfvDirect;
+        $.GetEffectfvDirect(__functionAddress, context, effect, param, values);
     }
 
     /** {@code ALvoid alGetEffectfvDirect(ALCcontext * context, ALuint effect, ALenum param, ALfloat * values)} */
-    @NativeType("ALvoid")
-    public static void alGetEffectfvDirect(@NativeType("ALCcontext *") long context, @NativeType("ALuint") int effect, @NativeType("ALenum") int param, @NativeType("ALfloat *") FloatBuffer values) {
+    public static @NativeType("ALvoid") void alGetEffectfvDirect(@NativeType("ALCcontext *") long context, @NativeType("ALuint") int effect, @NativeType("ALenum") int param, @NativeType("ALfloat *") FloatBuffer values) {
         if (CHECKS) {
             check(values, 1);
         }
@@ -1091,25 +1067,21 @@ public class EXTEfx {
 
     /** {@code ALvoid alGenFilters(ALsizei n, ALuint * filters)} */
     public static void nalGenFilters(int n, long filters) {
-        long __functionAddress = AL.getICD().alGenFilters;
-        if (CHECKS) {
-            check(__functionAddress);
-        }
-        invokePV(n, filters, __functionAddress);
+        var __functionAddress = AL.getICD().alGenFilters;
+        $.GenFilters(__functionAddress, n, filters);
     }
 
     /** {@code ALvoid alGenFilters(ALsizei n, ALuint * filters)} */
-    @NativeType("ALvoid")
-    public static void alGenFilters(@NativeType("ALuint *") IntBuffer filters) {
+    public static @NativeType("ALvoid") void alGenFilters(@NativeType("ALuint *") IntBuffer filters) {
         nalGenFilters(filters.remaining(), memAddress(filters));
     }
 
     /** {@code ALvoid alGenFilters(ALsizei n, ALuint * filters)} */
-    @NativeType("ALvoid")
-    public static int alGenFilters() {
-        MemoryStack stack = stackGet(); int stackPointer = stack.getPointer();
+    public static @NativeType("ALvoid") int alGenFilters() {
+        var stack = stackGet();
+        var stackPointer = stack.getPointer();
         try {
-            IntBuffer filters = stack.callocInt(1);
+            var filters = stack.callocInt(1);
             nalGenFilters(1, memAddress(filters));
             return filters.get(0);
         } finally {
@@ -1121,26 +1093,21 @@ public class EXTEfx {
 
     /** {@code ALvoid alGenFiltersDirect(ALCcontext * context, ALsizei n, ALuint * filters)} */
     public static void nalGenFiltersDirect(long context, int n, long filters) {
-        long __functionAddress = AL.getICD().alGenFiltersDirect;
-        if (CHECKS) {
-            check(__functionAddress);
-            check(context);
-        }
-        invokePPV(context, n, filters, __functionAddress);
+        var __functionAddress = AL.getICD().alGenFiltersDirect;
+        $.GenFiltersDirect(__functionAddress, context, n, filters);
     }
 
     /** {@code ALvoid alGenFiltersDirect(ALCcontext * context, ALsizei n, ALuint * filters)} */
-    @NativeType("ALvoid")
-    public static void alGenFiltersDirect(@NativeType("ALCcontext *") long context, @NativeType("ALuint *") IntBuffer filters) {
+    public static @NativeType("ALvoid") void alGenFiltersDirect(@NativeType("ALCcontext *") long context, @NativeType("ALuint *") IntBuffer filters) {
         nalGenFiltersDirect(context, filters.remaining(), memAddress(filters));
     }
 
     /** {@code ALvoid alGenFiltersDirect(ALCcontext * context, ALsizei n, ALuint * filters)} */
-    @NativeType("ALvoid")
-    public static int alGenFiltersDirect(@NativeType("ALCcontext *") long context) {
-        MemoryStack stack = stackGet(); int stackPointer = stack.getPointer();
+    public static @NativeType("ALvoid") int alGenFiltersDirect(@NativeType("ALCcontext *") long context) {
+        var stack = stackGet();
+        var stackPointer = stack.getPointer();
         try {
-            IntBuffer filters = stack.callocInt(1);
+            var filters = stack.callocInt(1);
             nalGenFiltersDirect(context, 1, memAddress(filters));
             return filters.get(0);
         } finally {
@@ -1152,25 +1119,21 @@ public class EXTEfx {
 
     /** {@code ALvoid alDeleteFilters(ALsizei n, ALuint * filters)} */
     public static void nalDeleteFilters(int n, long filters) {
-        long __functionAddress = AL.getICD().alDeleteFilters;
-        if (CHECKS) {
-            check(__functionAddress);
-        }
-        invokePV(n, filters, __functionAddress);
+        var __functionAddress = AL.getICD().alDeleteFilters;
+        $.DeleteFilters(__functionAddress, n, filters);
     }
 
     /** {@code ALvoid alDeleteFilters(ALsizei n, ALuint * filters)} */
-    @NativeType("ALvoid")
-    public static void alDeleteFilters(@NativeType("ALuint *") IntBuffer filters) {
+    public static @NativeType("ALvoid") void alDeleteFilters(@NativeType("ALuint *") IntBuffer filters) {
         nalDeleteFilters(filters.remaining(), memAddress(filters));
     }
 
     /** {@code ALvoid alDeleteFilters(ALsizei n, ALuint * filters)} */
-    @NativeType("ALvoid")
-    public static void alDeleteFilters(@NativeType("ALuint *") int filter) {
-        MemoryStack stack = stackGet(); int stackPointer = stack.getPointer();
+    public static @NativeType("ALvoid") void alDeleteFilters(@NativeType("ALuint *") int filter) {
+        var stack = stackGet();
+        var stackPointer = stack.getPointer();
         try {
-            IntBuffer filters = stack.ints(filter);
+            var filters = stack.ints(filter);
             nalDeleteFilters(1, memAddress(filters));
         } finally {
             stack.setPointer(stackPointer);
@@ -1181,26 +1144,21 @@ public class EXTEfx {
 
     /** {@code ALvoid alDeleteFiltersDirect(ALCcontext * context, ALsizei n, ALuint * filters)} */
     public static void nalDeleteFiltersDirect(long context, int n, long filters) {
-        long __functionAddress = AL.getICD().alDeleteFiltersDirect;
-        if (CHECKS) {
-            check(__functionAddress);
-            check(context);
-        }
-        invokePPV(context, n, filters, __functionAddress);
+        var __functionAddress = AL.getICD().alDeleteFiltersDirect;
+        $.DeleteFiltersDirect(__functionAddress, context, n, filters);
     }
 
     /** {@code ALvoid alDeleteFiltersDirect(ALCcontext * context, ALsizei n, ALuint * filters)} */
-    @NativeType("ALvoid")
-    public static void alDeleteFiltersDirect(@NativeType("ALCcontext *") long context, @NativeType("ALuint *") IntBuffer filters) {
+    public static @NativeType("ALvoid") void alDeleteFiltersDirect(@NativeType("ALCcontext *") long context, @NativeType("ALuint *") IntBuffer filters) {
         nalDeleteFiltersDirect(context, filters.remaining(), memAddress(filters));
     }
 
     /** {@code ALvoid alDeleteFiltersDirect(ALCcontext * context, ALsizei n, ALuint * filters)} */
-    @NativeType("ALvoid")
-    public static void alDeleteFiltersDirect(@NativeType("ALCcontext *") long context, @NativeType("ALuint *") int filter) {
-        MemoryStack stack = stackGet(); int stackPointer = stack.getPointer();
+    public static @NativeType("ALvoid") void alDeleteFiltersDirect(@NativeType("ALCcontext *") long context, @NativeType("ALuint *") int filter) {
+        var stack = stackGet();
+        var stackPointer = stack.getPointer();
         try {
-            IntBuffer filters = stack.ints(filter);
+            var filters = stack.ints(filter);
             nalDeleteFiltersDirect(context, 1, memAddress(filters));
         } finally {
             stack.setPointer(stackPointer);
@@ -1210,67 +1168,45 @@ public class EXTEfx {
     // --- [ alIsFilter ] ---
 
     /** {@code ALboolean alIsFilter(ALuint filter)} */
-    @NativeType("ALboolean")
-    public static boolean alIsFilter(@NativeType("ALuint") int filter) {
-        long __functionAddress = AL.getICD().alIsFilter;
-        if (CHECKS) {
-            check(__functionAddress);
-        }
-        return invokeZ(filter, __functionAddress);
+    public static @NativeType("ALboolean") boolean alIsFilter(@NativeType("ALuint") int filter) {
+        var __functionAddress = AL.getICD().alIsFilter;
+        return $.IsFilter(__functionAddress, filter);
     }
 
     // --- [ alIsFilterDirect ] ---
 
     /** {@code ALboolean alIsFilterDirect(ALCcontext * context, ALuint filter)} */
-    @NativeType("ALboolean")
-    public static boolean alIsFilterDirect(@NativeType("ALCcontext *") long context, @NativeType("ALuint") int filter) {
-        long __functionAddress = AL.getICD().alIsFilterDirect;
-        if (CHECKS) {
-            check(__functionAddress);
-            check(context);
-        }
-        return invokePZ(context, filter, __functionAddress);
+    public static @NativeType("ALboolean") boolean alIsFilterDirect(@NativeType("ALCcontext *") long context, @NativeType("ALuint") int filter) {
+        var __functionAddress = AL.getICD().alIsFilterDirect;
+        return $.IsFilterDirect(__functionAddress, context, filter);
     }
 
     // --- [ alFilteri ] ---
 
     /** {@code ALvoid alFilteri(ALuint filter, ALenum param, ALint value)} */
-    @NativeType("ALvoid")
-    public static void alFilteri(@NativeType("ALuint") int filter, @NativeType("ALenum") int param, @NativeType("ALint") int value) {
-        long __functionAddress = AL.getICD().alFilteri;
-        if (CHECKS) {
-            check(__functionAddress);
-        }
-        invokeV(filter, param, value, __functionAddress);
+    public static @NativeType("ALvoid") void alFilteri(@NativeType("ALuint") int filter, @NativeType("ALenum") int param, @NativeType("ALint") int value) {
+        var __functionAddress = AL.getICD().alFilteri;
+        $.Filteri(__functionAddress, filter, param, value);
     }
 
     // --- [ alFilteriDirect ] ---
 
     /** {@code ALvoid alFilteriDirect(ALCcontext * context, ALuint filter, ALenum param, ALint value)} */
-    @NativeType("ALvoid")
-    public static void alFilteriDirect(@NativeType("ALCcontext *") long context, @NativeType("ALuint") int filter, @NativeType("ALenum") int param, @NativeType("ALint") int value) {
-        long __functionAddress = AL.getICD().alFilteriDirect;
-        if (CHECKS) {
-            check(__functionAddress);
-            check(context);
-        }
-        invokePV(context, filter, param, value, __functionAddress);
+    public static @NativeType("ALvoid") void alFilteriDirect(@NativeType("ALCcontext *") long context, @NativeType("ALuint") int filter, @NativeType("ALenum") int param, @NativeType("ALint") int value) {
+        var __functionAddress = AL.getICD().alFilteriDirect;
+        $.FilteriDirect(__functionAddress, context, filter, param, value);
     }
 
     // --- [ alFilteriv ] ---
 
     /** {@code ALvoid alFilteriv(ALuint filter, ALenum param, ALint const * values)} */
     public static void nalFilteriv(int filter, int param, long values) {
-        long __functionAddress = AL.getICD().alFilteriv;
-        if (CHECKS) {
-            check(__functionAddress);
-        }
-        invokePV(filter, param, values, __functionAddress);
+        var __functionAddress = AL.getICD().alFilteriv;
+        $.Filteriv(__functionAddress, filter, param, values);
     }
 
     /** {@code ALvoid alFilteriv(ALuint filter, ALenum param, ALint const * values)} */
-    @NativeType("ALvoid")
-    public static void alFilteriv(@NativeType("ALuint") int filter, @NativeType("ALenum") int param, @NativeType("ALint const *") IntBuffer values) {
+    public static @NativeType("ALvoid") void alFilteriv(@NativeType("ALuint") int filter, @NativeType("ALenum") int param, @NativeType("ALint const *") IntBuffer values) {
         if (CHECKS) {
             check(values, 1);
         }
@@ -1281,17 +1217,12 @@ public class EXTEfx {
 
     /** {@code ALvoid alFilterivDirect(ALCcontext * context, ALuint filter, ALenum param, ALint const * values)} */
     public static void nalFilterivDirect(long context, int filter, int param, long values) {
-        long __functionAddress = AL.getICD().alFilterivDirect;
-        if (CHECKS) {
-            check(__functionAddress);
-            check(context);
-        }
-        invokePPV(context, filter, param, values, __functionAddress);
+        var __functionAddress = AL.getICD().alFilterivDirect;
+        $.FilterivDirect(__functionAddress, context, filter, param, values);
     }
 
     /** {@code ALvoid alFilterivDirect(ALCcontext * context, ALuint filter, ALenum param, ALint const * values)} */
-    @NativeType("ALvoid")
-    public static void alFilterivDirect(@NativeType("ALCcontext *") long context, @NativeType("ALuint") int filter, @NativeType("ALenum") int param, @NativeType("ALint const *") IntBuffer values) {
+    public static @NativeType("ALvoid") void alFilterivDirect(@NativeType("ALCcontext *") long context, @NativeType("ALuint") int filter, @NativeType("ALenum") int param, @NativeType("ALint const *") IntBuffer values) {
         if (CHECKS) {
             check(values, 1);
         }
@@ -1301,42 +1232,29 @@ public class EXTEfx {
     // --- [ alFilterf ] ---
 
     /** {@code ALvoid alFilterf(ALuint filter, ALenum param, ALfloat value)} */
-    @NativeType("ALvoid")
-    public static void alFilterf(@NativeType("ALuint") int filter, @NativeType("ALenum") int param, @NativeType("ALfloat") float value) {
-        long __functionAddress = AL.getICD().alFilterf;
-        if (CHECKS) {
-            check(__functionAddress);
-        }
-        invokeV(filter, param, value, __functionAddress);
+    public static @NativeType("ALvoid") void alFilterf(@NativeType("ALuint") int filter, @NativeType("ALenum") int param, @NativeType("ALfloat") float value) {
+        var __functionAddress = AL.getICD().alFilterf;
+        $.Filterf(__functionAddress, filter, param, value);
     }
 
     // --- [ alFilterfDirect ] ---
 
     /** {@code ALvoid alFilterfDirect(ALCcontext * context, ALuint filter, ALenum param, ALfloat value)} */
-    @NativeType("ALvoid")
-    public static void alFilterfDirect(@NativeType("ALCcontext *") long context, @NativeType("ALuint") int filter, @NativeType("ALenum") int param, @NativeType("ALfloat") float value) {
-        long __functionAddress = AL.getICD().alFilterfDirect;
-        if (CHECKS) {
-            check(__functionAddress);
-            check(context);
-        }
-        invokePV(context, filter, param, value, __functionAddress);
+    public static @NativeType("ALvoid") void alFilterfDirect(@NativeType("ALCcontext *") long context, @NativeType("ALuint") int filter, @NativeType("ALenum") int param, @NativeType("ALfloat") float value) {
+        var __functionAddress = AL.getICD().alFilterfDirect;
+        $.FilterfDirect(__functionAddress, context, filter, param, value);
     }
 
     // --- [ alFilterfv ] ---
 
     /** {@code ALvoid alFilterfv(ALuint filter, ALenum param, ALfloat const * values)} */
     public static void nalFilterfv(int filter, int param, long values) {
-        long __functionAddress = AL.getICD().alFilterfv;
-        if (CHECKS) {
-            check(__functionAddress);
-        }
-        invokePV(filter, param, values, __functionAddress);
+        var __functionAddress = AL.getICD().alFilterfv;
+        $.Filterfv(__functionAddress, filter, param, values);
     }
 
     /** {@code ALvoid alFilterfv(ALuint filter, ALenum param, ALfloat const * values)} */
-    @NativeType("ALvoid")
-    public static void alFilterfv(@NativeType("ALuint") int filter, @NativeType("ALenum") int param, @NativeType("ALfloat const *") FloatBuffer values) {
+    public static @NativeType("ALvoid") void alFilterfv(@NativeType("ALuint") int filter, @NativeType("ALenum") int param, @NativeType("ALfloat const *") FloatBuffer values) {
         if (CHECKS) {
             check(values, 1);
         }
@@ -1347,17 +1265,12 @@ public class EXTEfx {
 
     /** {@code ALvoid alFilterfvDirect(ALCcontext * context, ALuint filter, ALenum param, ALfloat const * values)} */
     public static void nalFilterfvDirect(long context, int filter, int param, long values) {
-        long __functionAddress = AL.getICD().alFilterfvDirect;
-        if (CHECKS) {
-            check(__functionAddress);
-            check(context);
-        }
-        invokePPV(context, filter, param, values, __functionAddress);
+        var __functionAddress = AL.getICD().alFilterfvDirect;
+        $.FilterfvDirect(__functionAddress, context, filter, param, values);
     }
 
     /** {@code ALvoid alFilterfvDirect(ALCcontext * context, ALuint filter, ALenum param, ALfloat const * values)} */
-    @NativeType("ALvoid")
-    public static void alFilterfvDirect(@NativeType("ALCcontext *") long context, @NativeType("ALuint") int filter, @NativeType("ALenum") int param, @NativeType("ALfloat const *") FloatBuffer values) {
+    public static @NativeType("ALvoid") void alFilterfvDirect(@NativeType("ALCcontext *") long context, @NativeType("ALuint") int filter, @NativeType("ALenum") int param, @NativeType("ALfloat const *") FloatBuffer values) {
         if (CHECKS) {
             check(values, 1);
         }
@@ -1368,16 +1281,12 @@ public class EXTEfx {
 
     /** {@code ALvoid alGetFilteri(ALuint filter, ALenum param, ALint * value)} */
     public static void nalGetFilteri(int filter, int param, long value) {
-        long __functionAddress = AL.getICD().alGetFilteri;
-        if (CHECKS) {
-            check(__functionAddress);
-        }
-        invokePV(filter, param, value, __functionAddress);
+        var __functionAddress = AL.getICD().alGetFilteri;
+        $.GetFilteri(__functionAddress, filter, param, value);
     }
 
     /** {@code ALvoid alGetFilteri(ALuint filter, ALenum param, ALint * value)} */
-    @NativeType("ALvoid")
-    public static void alGetFilteri(@NativeType("ALuint") int filter, @NativeType("ALenum") int param, @NativeType("ALint *") IntBuffer value) {
+    public static @NativeType("ALvoid") void alGetFilteri(@NativeType("ALuint") int filter, @NativeType("ALenum") int param, @NativeType("ALint *") IntBuffer value) {
         if (CHECKS) {
             check(value, 1);
         }
@@ -1385,11 +1294,11 @@ public class EXTEfx {
     }
 
     /** {@code ALvoid alGetFilteri(ALuint filter, ALenum param, ALint * value)} */
-    @NativeType("ALvoid")
-    public static int alGetFilteri(@NativeType("ALuint") int filter, @NativeType("ALenum") int param) {
-        MemoryStack stack = stackGet(); int stackPointer = stack.getPointer();
+    public static @NativeType("ALvoid") int alGetFilteri(@NativeType("ALuint") int filter, @NativeType("ALenum") int param) {
+        var stack = stackGet();
+        var stackPointer = stack.getPointer();
         try {
-            IntBuffer value = stack.callocInt(1);
+            var value = stack.callocInt(1);
             nalGetFilteri(filter, param, memAddress(value));
             return value.get(0);
         } finally {
@@ -1401,17 +1310,12 @@ public class EXTEfx {
 
     /** {@code ALvoid alGetFilteriDirect(ALCcontext * context, ALuint filter, ALenum param, ALint * value)} */
     public static void nalGetFilteriDirect(long context, int filter, int param, long value) {
-        long __functionAddress = AL.getICD().alGetFilteriDirect;
-        if (CHECKS) {
-            check(__functionAddress);
-            check(context);
-        }
-        invokePPV(context, filter, param, value, __functionAddress);
+        var __functionAddress = AL.getICD().alGetFilteriDirect;
+        $.GetFilteriDirect(__functionAddress, context, filter, param, value);
     }
 
     /** {@code ALvoid alGetFilteriDirect(ALCcontext * context, ALuint filter, ALenum param, ALint * value)} */
-    @NativeType("ALvoid")
-    public static void alGetFilteriDirect(@NativeType("ALCcontext *") long context, @NativeType("ALuint") int filter, @NativeType("ALenum") int param, @NativeType("ALint *") IntBuffer value) {
+    public static @NativeType("ALvoid") void alGetFilteriDirect(@NativeType("ALCcontext *") long context, @NativeType("ALuint") int filter, @NativeType("ALenum") int param, @NativeType("ALint *") IntBuffer value) {
         if (CHECKS) {
             check(value, 1);
         }
@@ -1419,11 +1323,11 @@ public class EXTEfx {
     }
 
     /** {@code ALvoid alGetFilteriDirect(ALCcontext * context, ALuint filter, ALenum param, ALint * value)} */
-    @NativeType("ALvoid")
-    public static int alGetFilteriDirect(@NativeType("ALCcontext *") long context, @NativeType("ALuint") int filter, @NativeType("ALenum") int param) {
-        MemoryStack stack = stackGet(); int stackPointer = stack.getPointer();
+    public static @NativeType("ALvoid") int alGetFilteriDirect(@NativeType("ALCcontext *") long context, @NativeType("ALuint") int filter, @NativeType("ALenum") int param) {
+        var stack = stackGet();
+        var stackPointer = stack.getPointer();
         try {
-            IntBuffer value = stack.callocInt(1);
+            var value = stack.callocInt(1);
             nalGetFilteriDirect(context, filter, param, memAddress(value));
             return value.get(0);
         } finally {
@@ -1435,16 +1339,12 @@ public class EXTEfx {
 
     /** {@code ALvoid alGetFilteriv(ALuint filter, ALenum param, ALint * values)} */
     public static void nalGetFilteriv(int filter, int param, long values) {
-        long __functionAddress = AL.getICD().alGetFilteriv;
-        if (CHECKS) {
-            check(__functionAddress);
-        }
-        invokePV(filter, param, values, __functionAddress);
+        var __functionAddress = AL.getICD().alGetFilteriv;
+        $.GetFilteriv(__functionAddress, filter, param, values);
     }
 
     /** {@code ALvoid alGetFilteriv(ALuint filter, ALenum param, ALint * values)} */
-    @NativeType("ALvoid")
-    public static void alGetFilteriv(@NativeType("ALuint") int filter, @NativeType("ALenum") int param, @NativeType("ALint *") IntBuffer values) {
+    public static @NativeType("ALvoid") void alGetFilteriv(@NativeType("ALuint") int filter, @NativeType("ALenum") int param, @NativeType("ALint *") IntBuffer values) {
         if (CHECKS) {
             check(values, 1);
         }
@@ -1455,17 +1355,12 @@ public class EXTEfx {
 
     /** {@code ALvoid alGetFilterivDirect(ALCcontext * context, ALuint filter, ALenum param, ALint * values)} */
     public static void nalGetFilterivDirect(long context, int filter, int param, long values) {
-        long __functionAddress = AL.getICD().alGetFilterivDirect;
-        if (CHECKS) {
-            check(__functionAddress);
-            check(context);
-        }
-        invokePPV(context, filter, param, values, __functionAddress);
+        var __functionAddress = AL.getICD().alGetFilterivDirect;
+        $.GetFilterivDirect(__functionAddress, context, filter, param, values);
     }
 
     /** {@code ALvoid alGetFilterivDirect(ALCcontext * context, ALuint filter, ALenum param, ALint * values)} */
-    @NativeType("ALvoid")
-    public static void alGetFilterivDirect(@NativeType("ALCcontext *") long context, @NativeType("ALuint") int filter, @NativeType("ALenum") int param, @NativeType("ALint *") IntBuffer values) {
+    public static @NativeType("ALvoid") void alGetFilterivDirect(@NativeType("ALCcontext *") long context, @NativeType("ALuint") int filter, @NativeType("ALenum") int param, @NativeType("ALint *") IntBuffer values) {
         if (CHECKS) {
             check(values, 1);
         }
@@ -1476,16 +1371,12 @@ public class EXTEfx {
 
     /** {@code ALvoid alGetFilterf(ALuint filter, ALenum param, ALfloat * value)} */
     public static void nalGetFilterf(int filter, int param, long value) {
-        long __functionAddress = AL.getICD().alGetFilterf;
-        if (CHECKS) {
-            check(__functionAddress);
-        }
-        invokePV(filter, param, value, __functionAddress);
+        var __functionAddress = AL.getICD().alGetFilterf;
+        $.GetFilterf(__functionAddress, filter, param, value);
     }
 
     /** {@code ALvoid alGetFilterf(ALuint filter, ALenum param, ALfloat * value)} */
-    @NativeType("ALvoid")
-    public static void alGetFilterf(@NativeType("ALuint") int filter, @NativeType("ALenum") int param, @NativeType("ALfloat *") FloatBuffer value) {
+    public static @NativeType("ALvoid") void alGetFilterf(@NativeType("ALuint") int filter, @NativeType("ALenum") int param, @NativeType("ALfloat *") FloatBuffer value) {
         if (CHECKS) {
             check(value, 1);
         }
@@ -1493,11 +1384,11 @@ public class EXTEfx {
     }
 
     /** {@code ALvoid alGetFilterf(ALuint filter, ALenum param, ALfloat * value)} */
-    @NativeType("ALvoid")
-    public static float alGetFilterf(@NativeType("ALuint") int filter, @NativeType("ALenum") int param) {
-        MemoryStack stack = stackGet(); int stackPointer = stack.getPointer();
+    public static @NativeType("ALvoid") float alGetFilterf(@NativeType("ALuint") int filter, @NativeType("ALenum") int param) {
+        var stack = stackGet();
+        var stackPointer = stack.getPointer();
         try {
-            FloatBuffer value = stack.callocFloat(1);
+            var value = stack.callocFloat(1);
             nalGetFilterf(filter, param, memAddress(value));
             return value.get(0);
         } finally {
@@ -1509,17 +1400,12 @@ public class EXTEfx {
 
     /** {@code ALvoid alGetFilterfDirect(ALCcontext * context, ALuint filter, ALenum param, ALfloat * value)} */
     public static void nalGetFilterfDirect(long context, int filter, int param, long value) {
-        long __functionAddress = AL.getICD().alGetFilterfDirect;
-        if (CHECKS) {
-            check(__functionAddress);
-            check(context);
-        }
-        invokePPV(context, filter, param, value, __functionAddress);
+        var __functionAddress = AL.getICD().alGetFilterfDirect;
+        $.GetFilterfDirect(__functionAddress, context, filter, param, value);
     }
 
     /** {@code ALvoid alGetFilterfDirect(ALCcontext * context, ALuint filter, ALenum param, ALfloat * value)} */
-    @NativeType("ALvoid")
-    public static void alGetFilterfDirect(@NativeType("ALCcontext *") long context, @NativeType("ALuint") int filter, @NativeType("ALenum") int param, @NativeType("ALfloat *") FloatBuffer value) {
+    public static @NativeType("ALvoid") void alGetFilterfDirect(@NativeType("ALCcontext *") long context, @NativeType("ALuint") int filter, @NativeType("ALenum") int param, @NativeType("ALfloat *") FloatBuffer value) {
         if (CHECKS) {
             check(value, 1);
         }
@@ -1527,11 +1413,11 @@ public class EXTEfx {
     }
 
     /** {@code ALvoid alGetFilterfDirect(ALCcontext * context, ALuint filter, ALenum param, ALfloat * value)} */
-    @NativeType("ALvoid")
-    public static float alGetFilterfDirect(@NativeType("ALCcontext *") long context, @NativeType("ALuint") int filter, @NativeType("ALenum") int param) {
-        MemoryStack stack = stackGet(); int stackPointer = stack.getPointer();
+    public static @NativeType("ALvoid") float alGetFilterfDirect(@NativeType("ALCcontext *") long context, @NativeType("ALuint") int filter, @NativeType("ALenum") int param) {
+        var stack = stackGet();
+        var stackPointer = stack.getPointer();
         try {
-            FloatBuffer value = stack.callocFloat(1);
+            var value = stack.callocFloat(1);
             nalGetFilterfDirect(context, filter, param, memAddress(value));
             return value.get(0);
         } finally {
@@ -1543,16 +1429,12 @@ public class EXTEfx {
 
     /** {@code ALvoid alGetFilterfv(ALuint filter, ALenum param, ALfloat * values)} */
     public static void nalGetFilterfv(int filter, int param, long values) {
-        long __functionAddress = AL.getICD().alGetFilterfv;
-        if (CHECKS) {
-            check(__functionAddress);
-        }
-        invokePV(filter, param, values, __functionAddress);
+        var __functionAddress = AL.getICD().alGetFilterfv;
+        $.GetFilterfv(__functionAddress, filter, param, values);
     }
 
     /** {@code ALvoid alGetFilterfv(ALuint filter, ALenum param, ALfloat * values)} */
-    @NativeType("ALvoid")
-    public static void alGetFilterfv(@NativeType("ALuint") int filter, @NativeType("ALenum") int param, @NativeType("ALfloat *") FloatBuffer values) {
+    public static @NativeType("ALvoid") void alGetFilterfv(@NativeType("ALuint") int filter, @NativeType("ALenum") int param, @NativeType("ALfloat *") FloatBuffer values) {
         if (CHECKS) {
             check(values, 1);
         }
@@ -1563,17 +1445,12 @@ public class EXTEfx {
 
     /** {@code ALvoid alGetFilterfvDirect(ALCcontext * context, ALuint filter, ALenum param, ALfloat * values)} */
     public static void nalGetFilterfvDirect(long context, int filter, int param, long values) {
-        long __functionAddress = AL.getICD().alGetFilterfvDirect;
-        if (CHECKS) {
-            check(__functionAddress);
-            check(context);
-        }
-        invokePPV(context, filter, param, values, __functionAddress);
+        var __functionAddress = AL.getICD().alGetFilterfvDirect;
+        $.GetFilterfvDirect(__functionAddress, context, filter, param, values);
     }
 
     /** {@code ALvoid alGetFilterfvDirect(ALCcontext * context, ALuint filter, ALenum param, ALfloat * values)} */
-    @NativeType("ALvoid")
-    public static void alGetFilterfvDirect(@NativeType("ALCcontext *") long context, @NativeType("ALuint") int filter, @NativeType("ALenum") int param, @NativeType("ALfloat *") FloatBuffer values) {
+    public static @NativeType("ALvoid") void alGetFilterfvDirect(@NativeType("ALCcontext *") long context, @NativeType("ALuint") int filter, @NativeType("ALenum") int param, @NativeType("ALfloat *") FloatBuffer values) {
         if (CHECKS) {
             check(values, 1);
         }
@@ -1584,25 +1461,21 @@ public class EXTEfx {
 
     /** {@code ALvoid alGenAuxiliaryEffectSlots(ALsizei n, ALuint * effectSlots)} */
     public static void nalGenAuxiliaryEffectSlots(int n, long effectSlots) {
-        long __functionAddress = AL.getICD().alGenAuxiliaryEffectSlots;
-        if (CHECKS) {
-            check(__functionAddress);
-        }
-        invokePV(n, effectSlots, __functionAddress);
+        var __functionAddress = AL.getICD().alGenAuxiliaryEffectSlots;
+        $.GenAuxiliaryEffectSlots(__functionAddress, n, effectSlots);
     }
 
     /** {@code ALvoid alGenAuxiliaryEffectSlots(ALsizei n, ALuint * effectSlots)} */
-    @NativeType("ALvoid")
-    public static void alGenAuxiliaryEffectSlots(@NativeType("ALuint *") IntBuffer effectSlots) {
+    public static @NativeType("ALvoid") void alGenAuxiliaryEffectSlots(@NativeType("ALuint *") IntBuffer effectSlots) {
         nalGenAuxiliaryEffectSlots(effectSlots.remaining(), memAddress(effectSlots));
     }
 
     /** {@code ALvoid alGenAuxiliaryEffectSlots(ALsizei n, ALuint * effectSlots)} */
-    @NativeType("ALvoid")
-    public static int alGenAuxiliaryEffectSlots() {
-        MemoryStack stack = stackGet(); int stackPointer = stack.getPointer();
+    public static @NativeType("ALvoid") int alGenAuxiliaryEffectSlots() {
+        var stack = stackGet();
+        var stackPointer = stack.getPointer();
         try {
-            IntBuffer effectSlots = stack.callocInt(1);
+            var effectSlots = stack.callocInt(1);
             nalGenAuxiliaryEffectSlots(1, memAddress(effectSlots));
             return effectSlots.get(0);
         } finally {
@@ -1614,26 +1487,21 @@ public class EXTEfx {
 
     /** {@code ALvoid alGenAuxiliaryEffectSlotsDirect(ALCcontext * context, ALsizei n, ALuint * effectSlots)} */
     public static void nalGenAuxiliaryEffectSlotsDirect(long context, int n, long effectSlots) {
-        long __functionAddress = AL.getICD().alGenAuxiliaryEffectSlotsDirect;
-        if (CHECKS) {
-            check(__functionAddress);
-            check(context);
-        }
-        invokePPV(context, n, effectSlots, __functionAddress);
+        var __functionAddress = AL.getICD().alGenAuxiliaryEffectSlotsDirect;
+        $.GenAuxiliaryEffectSlotsDirect(__functionAddress, context, n, effectSlots);
     }
 
     /** {@code ALvoid alGenAuxiliaryEffectSlotsDirect(ALCcontext * context, ALsizei n, ALuint * effectSlots)} */
-    @NativeType("ALvoid")
-    public static void alGenAuxiliaryEffectSlotsDirect(@NativeType("ALCcontext *") long context, @NativeType("ALuint *") IntBuffer effectSlots) {
+    public static @NativeType("ALvoid") void alGenAuxiliaryEffectSlotsDirect(@NativeType("ALCcontext *") long context, @NativeType("ALuint *") IntBuffer effectSlots) {
         nalGenAuxiliaryEffectSlotsDirect(context, effectSlots.remaining(), memAddress(effectSlots));
     }
 
     /** {@code ALvoid alGenAuxiliaryEffectSlotsDirect(ALCcontext * context, ALsizei n, ALuint * effectSlots)} */
-    @NativeType("ALvoid")
-    public static int alGenAuxiliaryEffectSlotsDirect(@NativeType("ALCcontext *") long context) {
-        MemoryStack stack = stackGet(); int stackPointer = stack.getPointer();
+    public static @NativeType("ALvoid") int alGenAuxiliaryEffectSlotsDirect(@NativeType("ALCcontext *") long context) {
+        var stack = stackGet();
+        var stackPointer = stack.getPointer();
         try {
-            IntBuffer effectSlots = stack.callocInt(1);
+            var effectSlots = stack.callocInt(1);
             nalGenAuxiliaryEffectSlotsDirect(context, 1, memAddress(effectSlots));
             return effectSlots.get(0);
         } finally {
@@ -1645,25 +1513,21 @@ public class EXTEfx {
 
     /** {@code ALvoid alDeleteAuxiliaryEffectSlots(ALsizei n, ALuint * effectSlots)} */
     public static void nalDeleteAuxiliaryEffectSlots(int n, long effectSlots) {
-        long __functionAddress = AL.getICD().alDeleteAuxiliaryEffectSlots;
-        if (CHECKS) {
-            check(__functionAddress);
-        }
-        invokePV(n, effectSlots, __functionAddress);
+        var __functionAddress = AL.getICD().alDeleteAuxiliaryEffectSlots;
+        $.DeleteAuxiliaryEffectSlots(__functionAddress, n, effectSlots);
     }
 
     /** {@code ALvoid alDeleteAuxiliaryEffectSlots(ALsizei n, ALuint * effectSlots)} */
-    @NativeType("ALvoid")
-    public static void alDeleteAuxiliaryEffectSlots(@NativeType("ALuint *") IntBuffer effectSlots) {
+    public static @NativeType("ALvoid") void alDeleteAuxiliaryEffectSlots(@NativeType("ALuint *") IntBuffer effectSlots) {
         nalDeleteAuxiliaryEffectSlots(effectSlots.remaining(), memAddress(effectSlots));
     }
 
     /** {@code ALvoid alDeleteAuxiliaryEffectSlots(ALsizei n, ALuint * effectSlots)} */
-    @NativeType("ALvoid")
-    public static void alDeleteAuxiliaryEffectSlots(@NativeType("ALuint *") int effectSlot) {
-        MemoryStack stack = stackGet(); int stackPointer = stack.getPointer();
+    public static @NativeType("ALvoid") void alDeleteAuxiliaryEffectSlots(@NativeType("ALuint *") int effectSlot) {
+        var stack = stackGet();
+        var stackPointer = stack.getPointer();
         try {
-            IntBuffer effectSlots = stack.ints(effectSlot);
+            var effectSlots = stack.ints(effectSlot);
             nalDeleteAuxiliaryEffectSlots(1, memAddress(effectSlots));
         } finally {
             stack.setPointer(stackPointer);
@@ -1674,26 +1538,21 @@ public class EXTEfx {
 
     /** {@code ALvoid alDeleteAuxiliaryEffectSlotsDirect(ALCcontext * context, ALsizei n, ALuint * effectSlots)} */
     public static void nalDeleteAuxiliaryEffectSlotsDirect(long context, int n, long effectSlots) {
-        long __functionAddress = AL.getICD().alDeleteAuxiliaryEffectSlotsDirect;
-        if (CHECKS) {
-            check(__functionAddress);
-            check(context);
-        }
-        invokePPV(context, n, effectSlots, __functionAddress);
+        var __functionAddress = AL.getICD().alDeleteAuxiliaryEffectSlotsDirect;
+        $.DeleteAuxiliaryEffectSlotsDirect(__functionAddress, context, n, effectSlots);
     }
 
     /** {@code ALvoid alDeleteAuxiliaryEffectSlotsDirect(ALCcontext * context, ALsizei n, ALuint * effectSlots)} */
-    @NativeType("ALvoid")
-    public static void alDeleteAuxiliaryEffectSlotsDirect(@NativeType("ALCcontext *") long context, @NativeType("ALuint *") IntBuffer effectSlots) {
+    public static @NativeType("ALvoid") void alDeleteAuxiliaryEffectSlotsDirect(@NativeType("ALCcontext *") long context, @NativeType("ALuint *") IntBuffer effectSlots) {
         nalDeleteAuxiliaryEffectSlotsDirect(context, effectSlots.remaining(), memAddress(effectSlots));
     }
 
     /** {@code ALvoid alDeleteAuxiliaryEffectSlotsDirect(ALCcontext * context, ALsizei n, ALuint * effectSlots)} */
-    @NativeType("ALvoid")
-    public static void alDeleteAuxiliaryEffectSlotsDirect(@NativeType("ALCcontext *") long context, @NativeType("ALuint *") int effectSlot) {
-        MemoryStack stack = stackGet(); int stackPointer = stack.getPointer();
+    public static @NativeType("ALvoid") void alDeleteAuxiliaryEffectSlotsDirect(@NativeType("ALCcontext *") long context, @NativeType("ALuint *") int effectSlot) {
+        var stack = stackGet();
+        var stackPointer = stack.getPointer();
         try {
-            IntBuffer effectSlots = stack.ints(effectSlot);
+            var effectSlots = stack.ints(effectSlot);
             nalDeleteAuxiliaryEffectSlotsDirect(context, 1, memAddress(effectSlots));
         } finally {
             stack.setPointer(stackPointer);
@@ -1703,67 +1562,45 @@ public class EXTEfx {
     // --- [ alIsAuxiliaryEffectSlot ] ---
 
     /** {@code ALboolean alIsAuxiliaryEffectSlot(ALuint effectSlot)} */
-    @NativeType("ALboolean")
-    public static boolean alIsAuxiliaryEffectSlot(@NativeType("ALuint") int effectSlot) {
-        long __functionAddress = AL.getICD().alIsAuxiliaryEffectSlot;
-        if (CHECKS) {
-            check(__functionAddress);
-        }
-        return invokeZ(effectSlot, __functionAddress);
+    public static @NativeType("ALboolean") boolean alIsAuxiliaryEffectSlot(@NativeType("ALuint") int effectSlot) {
+        var __functionAddress = AL.getICD().alIsAuxiliaryEffectSlot;
+        return $.IsAuxiliaryEffectSlot(__functionAddress, effectSlot);
     }
 
     // --- [ alIsAuxiliaryEffectSlotDirect ] ---
 
     /** {@code ALboolean alIsAuxiliaryEffectSlotDirect(ALCcontext * context, ALuint effectSlot)} */
-    @NativeType("ALboolean")
-    public static boolean alIsAuxiliaryEffectSlotDirect(@NativeType("ALCcontext *") long context, @NativeType("ALuint") int effectSlot) {
-        long __functionAddress = AL.getICD().alIsAuxiliaryEffectSlotDirect;
-        if (CHECKS) {
-            check(__functionAddress);
-            check(context);
-        }
-        return invokePZ(context, effectSlot, __functionAddress);
+    public static @NativeType("ALboolean") boolean alIsAuxiliaryEffectSlotDirect(@NativeType("ALCcontext *") long context, @NativeType("ALuint") int effectSlot) {
+        var __functionAddress = AL.getICD().alIsAuxiliaryEffectSlotDirect;
+        return $.IsAuxiliaryEffectSlotDirect(__functionAddress, context, effectSlot);
     }
 
     // --- [ alAuxiliaryEffectSloti ] ---
 
     /** {@code ALvoid alAuxiliaryEffectSloti(ALuint effectSlot, ALenum param, ALint value)} */
-    @NativeType("ALvoid")
-    public static void alAuxiliaryEffectSloti(@NativeType("ALuint") int effectSlot, @NativeType("ALenum") int param, @NativeType("ALint") int value) {
-        long __functionAddress = AL.getICD().alAuxiliaryEffectSloti;
-        if (CHECKS) {
-            check(__functionAddress);
-        }
-        invokeV(effectSlot, param, value, __functionAddress);
+    public static @NativeType("ALvoid") void alAuxiliaryEffectSloti(@NativeType("ALuint") int effectSlot, @NativeType("ALenum") int param, @NativeType("ALint") int value) {
+        var __functionAddress = AL.getICD().alAuxiliaryEffectSloti;
+        $.AuxiliaryEffectSloti(__functionAddress, effectSlot, param, value);
     }
 
     // --- [ alAuxiliaryEffectSlotiDirect ] ---
 
     /** {@code ALvoid alAuxiliaryEffectSlotiDirect(ALCcontext * context, ALuint effectSlot, ALenum param, ALint value)} */
-    @NativeType("ALvoid")
-    public static void alAuxiliaryEffectSlotiDirect(@NativeType("ALCcontext *") long context, @NativeType("ALuint") int effectSlot, @NativeType("ALenum") int param, @NativeType("ALint") int value) {
-        long __functionAddress = AL.getICD().alAuxiliaryEffectSlotiDirect;
-        if (CHECKS) {
-            check(__functionAddress);
-            check(context);
-        }
-        invokePV(context, effectSlot, param, value, __functionAddress);
+    public static @NativeType("ALvoid") void alAuxiliaryEffectSlotiDirect(@NativeType("ALCcontext *") long context, @NativeType("ALuint") int effectSlot, @NativeType("ALenum") int param, @NativeType("ALint") int value) {
+        var __functionAddress = AL.getICD().alAuxiliaryEffectSlotiDirect;
+        $.AuxiliaryEffectSlotiDirect(__functionAddress, context, effectSlot, param, value);
     }
 
     // --- [ alAuxiliaryEffectSlotiv ] ---
 
     /** {@code ALvoid alAuxiliaryEffectSlotiv(ALuint effectSlot, ALenum param, ALint const * values)} */
     public static void nalAuxiliaryEffectSlotiv(int effectSlot, int param, long values) {
-        long __functionAddress = AL.getICD().alAuxiliaryEffectSlotiv;
-        if (CHECKS) {
-            check(__functionAddress);
-        }
-        invokePV(effectSlot, param, values, __functionAddress);
+        var __functionAddress = AL.getICD().alAuxiliaryEffectSlotiv;
+        $.AuxiliaryEffectSlotiv(__functionAddress, effectSlot, param, values);
     }
 
     /** {@code ALvoid alAuxiliaryEffectSlotiv(ALuint effectSlot, ALenum param, ALint const * values)} */
-    @NativeType("ALvoid")
-    public static void alAuxiliaryEffectSlotiv(@NativeType("ALuint") int effectSlot, @NativeType("ALenum") int param, @NativeType("ALint const *") IntBuffer values) {
+    public static @NativeType("ALvoid") void alAuxiliaryEffectSlotiv(@NativeType("ALuint") int effectSlot, @NativeType("ALenum") int param, @NativeType("ALint const *") IntBuffer values) {
         if (CHECKS) {
             check(values, 1);
         }
@@ -1774,17 +1611,12 @@ public class EXTEfx {
 
     /** {@code ALvoid alAuxiliaryEffectSlotivDirect(ALCcontext * context, ALuint effectSlot, ALenum param, ALint const * values)} */
     public static void nalAuxiliaryEffectSlotivDirect(long context, int effectSlot, int param, long values) {
-        long __functionAddress = AL.getICD().alAuxiliaryEffectSlotivDirect;
-        if (CHECKS) {
-            check(__functionAddress);
-            check(context);
-        }
-        invokePPV(context, effectSlot, param, values, __functionAddress);
+        var __functionAddress = AL.getICD().alAuxiliaryEffectSlotivDirect;
+        $.AuxiliaryEffectSlotivDirect(__functionAddress, context, effectSlot, param, values);
     }
 
     /** {@code ALvoid alAuxiliaryEffectSlotivDirect(ALCcontext * context, ALuint effectSlot, ALenum param, ALint const * values)} */
-    @NativeType("ALvoid")
-    public static void alAuxiliaryEffectSlotivDirect(@NativeType("ALCcontext *") long context, @NativeType("ALuint") int effectSlot, @NativeType("ALenum") int param, @NativeType("ALint const *") IntBuffer values) {
+    public static @NativeType("ALvoid") void alAuxiliaryEffectSlotivDirect(@NativeType("ALCcontext *") long context, @NativeType("ALuint") int effectSlot, @NativeType("ALenum") int param, @NativeType("ALint const *") IntBuffer values) {
         if (CHECKS) {
             check(values, 1);
         }
@@ -1794,42 +1626,29 @@ public class EXTEfx {
     // --- [ alAuxiliaryEffectSlotf ] ---
 
     /** {@code ALvoid alAuxiliaryEffectSlotf(ALuint effectSlot, ALenum param, ALfloat value)} */
-    @NativeType("ALvoid")
-    public static void alAuxiliaryEffectSlotf(@NativeType("ALuint") int effectSlot, @NativeType("ALenum") int param, @NativeType("ALfloat") float value) {
-        long __functionAddress = AL.getICD().alAuxiliaryEffectSlotf;
-        if (CHECKS) {
-            check(__functionAddress);
-        }
-        invokeV(effectSlot, param, value, __functionAddress);
+    public static @NativeType("ALvoid") void alAuxiliaryEffectSlotf(@NativeType("ALuint") int effectSlot, @NativeType("ALenum") int param, @NativeType("ALfloat") float value) {
+        var __functionAddress = AL.getICD().alAuxiliaryEffectSlotf;
+        $.AuxiliaryEffectSlotf(__functionAddress, effectSlot, param, value);
     }
 
     // --- [ alAuxiliaryEffectSlotfDirect ] ---
 
     /** {@code ALvoid alAuxiliaryEffectSlotfDirect(ALCcontext * context, ALuint effectSlot, ALenum param, ALfloat value)} */
-    @NativeType("ALvoid")
-    public static void alAuxiliaryEffectSlotfDirect(@NativeType("ALCcontext *") long context, @NativeType("ALuint") int effectSlot, @NativeType("ALenum") int param, @NativeType("ALfloat") float value) {
-        long __functionAddress = AL.getICD().alAuxiliaryEffectSlotfDirect;
-        if (CHECKS) {
-            check(__functionAddress);
-            check(context);
-        }
-        invokePV(context, effectSlot, param, value, __functionAddress);
+    public static @NativeType("ALvoid") void alAuxiliaryEffectSlotfDirect(@NativeType("ALCcontext *") long context, @NativeType("ALuint") int effectSlot, @NativeType("ALenum") int param, @NativeType("ALfloat") float value) {
+        var __functionAddress = AL.getICD().alAuxiliaryEffectSlotfDirect;
+        $.AuxiliaryEffectSlotfDirect(__functionAddress, context, effectSlot, param, value);
     }
 
     // --- [ alAuxiliaryEffectSlotfv ] ---
 
     /** {@code ALvoid alAuxiliaryEffectSlotfv(ALuint effectSlot, ALenum param, ALfloat const * values)} */
     public static void nalAuxiliaryEffectSlotfv(int effectSlot, int param, long values) {
-        long __functionAddress = AL.getICD().alAuxiliaryEffectSlotfv;
-        if (CHECKS) {
-            check(__functionAddress);
-        }
-        invokePV(effectSlot, param, values, __functionAddress);
+        var __functionAddress = AL.getICD().alAuxiliaryEffectSlotfv;
+        $.AuxiliaryEffectSlotfv(__functionAddress, effectSlot, param, values);
     }
 
     /** {@code ALvoid alAuxiliaryEffectSlotfv(ALuint effectSlot, ALenum param, ALfloat const * values)} */
-    @NativeType("ALvoid")
-    public static void alAuxiliaryEffectSlotfv(@NativeType("ALuint") int effectSlot, @NativeType("ALenum") int param, @NativeType("ALfloat const *") FloatBuffer values) {
+    public static @NativeType("ALvoid") void alAuxiliaryEffectSlotfv(@NativeType("ALuint") int effectSlot, @NativeType("ALenum") int param, @NativeType("ALfloat const *") FloatBuffer values) {
         if (CHECKS) {
             check(values, 1);
         }
@@ -1840,17 +1659,12 @@ public class EXTEfx {
 
     /** {@code ALvoid alAuxiliaryEffectSlotfvDirect(ALCcontext * context, ALuint effectSlot, ALenum param, ALfloat const * values)} */
     public static void nalAuxiliaryEffectSlotfvDirect(long context, int effectSlot, int param, long values) {
-        long __functionAddress = AL.getICD().alAuxiliaryEffectSlotfvDirect;
-        if (CHECKS) {
-            check(__functionAddress);
-            check(context);
-        }
-        invokePPV(context, effectSlot, param, values, __functionAddress);
+        var __functionAddress = AL.getICD().alAuxiliaryEffectSlotfvDirect;
+        $.AuxiliaryEffectSlotfvDirect(__functionAddress, context, effectSlot, param, values);
     }
 
     /** {@code ALvoid alAuxiliaryEffectSlotfvDirect(ALCcontext * context, ALuint effectSlot, ALenum param, ALfloat const * values)} */
-    @NativeType("ALvoid")
-    public static void alAuxiliaryEffectSlotfvDirect(@NativeType("ALCcontext *") long context, @NativeType("ALuint") int effectSlot, @NativeType("ALenum") int param, @NativeType("ALfloat const *") FloatBuffer values) {
+    public static @NativeType("ALvoid") void alAuxiliaryEffectSlotfvDirect(@NativeType("ALCcontext *") long context, @NativeType("ALuint") int effectSlot, @NativeType("ALenum") int param, @NativeType("ALfloat const *") FloatBuffer values) {
         if (CHECKS) {
             check(values, 1);
         }
@@ -1861,16 +1675,12 @@ public class EXTEfx {
 
     /** {@code ALvoid alGetAuxiliaryEffectSloti(ALuint effectSlot, ALenum param, ALint * value)} */
     public static void nalGetAuxiliaryEffectSloti(int effectSlot, int param, long value) {
-        long __functionAddress = AL.getICD().alGetAuxiliaryEffectSloti;
-        if (CHECKS) {
-            check(__functionAddress);
-        }
-        invokePV(effectSlot, param, value, __functionAddress);
+        var __functionAddress = AL.getICD().alGetAuxiliaryEffectSloti;
+        $.GetAuxiliaryEffectSloti(__functionAddress, effectSlot, param, value);
     }
 
     /** {@code ALvoid alGetAuxiliaryEffectSloti(ALuint effectSlot, ALenum param, ALint * value)} */
-    @NativeType("ALvoid")
-    public static void alGetAuxiliaryEffectSloti(@NativeType("ALuint") int effectSlot, @NativeType("ALenum") int param, @NativeType("ALint *") IntBuffer value) {
+    public static @NativeType("ALvoid") void alGetAuxiliaryEffectSloti(@NativeType("ALuint") int effectSlot, @NativeType("ALenum") int param, @NativeType("ALint *") IntBuffer value) {
         if (CHECKS) {
             check(value, 1);
         }
@@ -1878,11 +1688,11 @@ public class EXTEfx {
     }
 
     /** {@code ALvoid alGetAuxiliaryEffectSloti(ALuint effectSlot, ALenum param, ALint * value)} */
-    @NativeType("ALvoid")
-    public static int alGetAuxiliaryEffectSloti(@NativeType("ALuint") int effectSlot, @NativeType("ALenum") int param) {
-        MemoryStack stack = stackGet(); int stackPointer = stack.getPointer();
+    public static @NativeType("ALvoid") int alGetAuxiliaryEffectSloti(@NativeType("ALuint") int effectSlot, @NativeType("ALenum") int param) {
+        var stack = stackGet();
+        var stackPointer = stack.getPointer();
         try {
-            IntBuffer value = stack.callocInt(1);
+            var value = stack.callocInt(1);
             nalGetAuxiliaryEffectSloti(effectSlot, param, memAddress(value));
             return value.get(0);
         } finally {
@@ -1894,17 +1704,12 @@ public class EXTEfx {
 
     /** {@code ALvoid alGetAuxiliaryEffectSlotiDirect(ALCcontext * context, ALuint effectSlot, ALenum param, ALint * value)} */
     public static void nalGetAuxiliaryEffectSlotiDirect(long context, int effectSlot, int param, long value) {
-        long __functionAddress = AL.getICD().alGetAuxiliaryEffectSlotiDirect;
-        if (CHECKS) {
-            check(__functionAddress);
-            check(context);
-        }
-        invokePPV(context, effectSlot, param, value, __functionAddress);
+        var __functionAddress = AL.getICD().alGetAuxiliaryEffectSlotiDirect;
+        $.GetAuxiliaryEffectSlotiDirect(__functionAddress, context, effectSlot, param, value);
     }
 
     /** {@code ALvoid alGetAuxiliaryEffectSlotiDirect(ALCcontext * context, ALuint effectSlot, ALenum param, ALint * value)} */
-    @NativeType("ALvoid")
-    public static void alGetAuxiliaryEffectSlotiDirect(@NativeType("ALCcontext *") long context, @NativeType("ALuint") int effectSlot, @NativeType("ALenum") int param, @NativeType("ALint *") IntBuffer value) {
+    public static @NativeType("ALvoid") void alGetAuxiliaryEffectSlotiDirect(@NativeType("ALCcontext *") long context, @NativeType("ALuint") int effectSlot, @NativeType("ALenum") int param, @NativeType("ALint *") IntBuffer value) {
         if (CHECKS) {
             check(value, 1);
         }
@@ -1912,11 +1717,11 @@ public class EXTEfx {
     }
 
     /** {@code ALvoid alGetAuxiliaryEffectSlotiDirect(ALCcontext * context, ALuint effectSlot, ALenum param, ALint * value)} */
-    @NativeType("ALvoid")
-    public static int alGetAuxiliaryEffectSlotiDirect(@NativeType("ALCcontext *") long context, @NativeType("ALuint") int effectSlot, @NativeType("ALenum") int param) {
-        MemoryStack stack = stackGet(); int stackPointer = stack.getPointer();
+    public static @NativeType("ALvoid") int alGetAuxiliaryEffectSlotiDirect(@NativeType("ALCcontext *") long context, @NativeType("ALuint") int effectSlot, @NativeType("ALenum") int param) {
+        var stack = stackGet();
+        var stackPointer = stack.getPointer();
         try {
-            IntBuffer value = stack.callocInt(1);
+            var value = stack.callocInt(1);
             nalGetAuxiliaryEffectSlotiDirect(context, effectSlot, param, memAddress(value));
             return value.get(0);
         } finally {
@@ -1928,16 +1733,12 @@ public class EXTEfx {
 
     /** {@code ALvoid alGetAuxiliaryEffectSlotiv(ALuint effectSlot, ALenum param, ALint * values)} */
     public static void nalGetAuxiliaryEffectSlotiv(int effectSlot, int param, long values) {
-        long __functionAddress = AL.getICD().alGetAuxiliaryEffectSlotiv;
-        if (CHECKS) {
-            check(__functionAddress);
-        }
-        invokePV(effectSlot, param, values, __functionAddress);
+        var __functionAddress = AL.getICD().alGetAuxiliaryEffectSlotiv;
+        $.GetAuxiliaryEffectSlotiv(__functionAddress, effectSlot, param, values);
     }
 
     /** {@code ALvoid alGetAuxiliaryEffectSlotiv(ALuint effectSlot, ALenum param, ALint * values)} */
-    @NativeType("ALvoid")
-    public static void alGetAuxiliaryEffectSlotiv(@NativeType("ALuint") int effectSlot, @NativeType("ALenum") int param, @NativeType("ALint *") IntBuffer values) {
+    public static @NativeType("ALvoid") void alGetAuxiliaryEffectSlotiv(@NativeType("ALuint") int effectSlot, @NativeType("ALenum") int param, @NativeType("ALint *") IntBuffer values) {
         if (CHECKS) {
             check(values, 1);
         }
@@ -1948,17 +1749,12 @@ public class EXTEfx {
 
     /** {@code ALvoid alGetAuxiliaryEffectSlotivDirect(ALCcontext * context, ALuint effectSlot, ALenum param, ALint * values)} */
     public static void nalGetAuxiliaryEffectSlotivDirect(long context, int effectSlot, int param, long values) {
-        long __functionAddress = AL.getICD().alGetAuxiliaryEffectSlotivDirect;
-        if (CHECKS) {
-            check(__functionAddress);
-            check(context);
-        }
-        invokePPV(context, effectSlot, param, values, __functionAddress);
+        var __functionAddress = AL.getICD().alGetAuxiliaryEffectSlotivDirect;
+        $.GetAuxiliaryEffectSlotivDirect(__functionAddress, context, effectSlot, param, values);
     }
 
     /** {@code ALvoid alGetAuxiliaryEffectSlotivDirect(ALCcontext * context, ALuint effectSlot, ALenum param, ALint * values)} */
-    @NativeType("ALvoid")
-    public static void alGetAuxiliaryEffectSlotivDirect(@NativeType("ALCcontext *") long context, @NativeType("ALuint") int effectSlot, @NativeType("ALenum") int param, @NativeType("ALint *") IntBuffer values) {
+    public static @NativeType("ALvoid") void alGetAuxiliaryEffectSlotivDirect(@NativeType("ALCcontext *") long context, @NativeType("ALuint") int effectSlot, @NativeType("ALenum") int param, @NativeType("ALint *") IntBuffer values) {
         if (CHECKS) {
             check(values, 1);
         }
@@ -1969,16 +1765,12 @@ public class EXTEfx {
 
     /** {@code ALvoid alGetAuxiliaryEffectSlotf(ALuint effectSlot, ALenum param, ALfloat * value)} */
     public static void nalGetAuxiliaryEffectSlotf(int effectSlot, int param, long value) {
-        long __functionAddress = AL.getICD().alGetAuxiliaryEffectSlotf;
-        if (CHECKS) {
-            check(__functionAddress);
-        }
-        invokePV(effectSlot, param, value, __functionAddress);
+        var __functionAddress = AL.getICD().alGetAuxiliaryEffectSlotf;
+        $.GetAuxiliaryEffectSlotf(__functionAddress, effectSlot, param, value);
     }
 
     /** {@code ALvoid alGetAuxiliaryEffectSlotf(ALuint effectSlot, ALenum param, ALfloat * value)} */
-    @NativeType("ALvoid")
-    public static void alGetAuxiliaryEffectSlotf(@NativeType("ALuint") int effectSlot, @NativeType("ALenum") int param, @NativeType("ALfloat *") FloatBuffer value) {
+    public static @NativeType("ALvoid") void alGetAuxiliaryEffectSlotf(@NativeType("ALuint") int effectSlot, @NativeType("ALenum") int param, @NativeType("ALfloat *") FloatBuffer value) {
         if (CHECKS) {
             check(value, 1);
         }
@@ -1986,11 +1778,11 @@ public class EXTEfx {
     }
 
     /** {@code ALvoid alGetAuxiliaryEffectSlotf(ALuint effectSlot, ALenum param, ALfloat * value)} */
-    @NativeType("ALvoid")
-    public static float alGetAuxiliaryEffectSlotf(@NativeType("ALuint") int effectSlot, @NativeType("ALenum") int param) {
-        MemoryStack stack = stackGet(); int stackPointer = stack.getPointer();
+    public static @NativeType("ALvoid") float alGetAuxiliaryEffectSlotf(@NativeType("ALuint") int effectSlot, @NativeType("ALenum") int param) {
+        var stack = stackGet();
+        var stackPointer = stack.getPointer();
         try {
-            FloatBuffer value = stack.callocFloat(1);
+            var value = stack.callocFloat(1);
             nalGetAuxiliaryEffectSlotf(effectSlot, param, memAddress(value));
             return value.get(0);
         } finally {
@@ -2002,17 +1794,12 @@ public class EXTEfx {
 
     /** {@code ALvoid alGetAuxiliaryEffectSlotfDirect(ALCcontext * context, ALuint effectSlot, ALenum param, ALfloat * value)} */
     public static void nalGetAuxiliaryEffectSlotfDirect(long context, int effectSlot, int param, long value) {
-        long __functionAddress = AL.getICD().alGetAuxiliaryEffectSlotfDirect;
-        if (CHECKS) {
-            check(__functionAddress);
-            check(context);
-        }
-        invokePPV(context, effectSlot, param, value, __functionAddress);
+        var __functionAddress = AL.getICD().alGetAuxiliaryEffectSlotfDirect;
+        $.GetAuxiliaryEffectSlotfDirect(__functionAddress, context, effectSlot, param, value);
     }
 
     /** {@code ALvoid alGetAuxiliaryEffectSlotfDirect(ALCcontext * context, ALuint effectSlot, ALenum param, ALfloat * value)} */
-    @NativeType("ALvoid")
-    public static void alGetAuxiliaryEffectSlotfDirect(@NativeType("ALCcontext *") long context, @NativeType("ALuint") int effectSlot, @NativeType("ALenum") int param, @NativeType("ALfloat *") FloatBuffer value) {
+    public static @NativeType("ALvoid") void alGetAuxiliaryEffectSlotfDirect(@NativeType("ALCcontext *") long context, @NativeType("ALuint") int effectSlot, @NativeType("ALenum") int param, @NativeType("ALfloat *") FloatBuffer value) {
         if (CHECKS) {
             check(value, 1);
         }
@@ -2020,11 +1807,11 @@ public class EXTEfx {
     }
 
     /** {@code ALvoid alGetAuxiliaryEffectSlotfDirect(ALCcontext * context, ALuint effectSlot, ALenum param, ALfloat * value)} */
-    @NativeType("ALvoid")
-    public static float alGetAuxiliaryEffectSlotfDirect(@NativeType("ALCcontext *") long context, @NativeType("ALuint") int effectSlot, @NativeType("ALenum") int param) {
-        MemoryStack stack = stackGet(); int stackPointer = stack.getPointer();
+    public static @NativeType("ALvoid") float alGetAuxiliaryEffectSlotfDirect(@NativeType("ALCcontext *") long context, @NativeType("ALuint") int effectSlot, @NativeType("ALenum") int param) {
+        var stack = stackGet();
+        var stackPointer = stack.getPointer();
         try {
-            FloatBuffer value = stack.callocFloat(1);
+            var value = stack.callocFloat(1);
             nalGetAuxiliaryEffectSlotfDirect(context, effectSlot, param, memAddress(value));
             return value.get(0);
         } finally {
@@ -2036,16 +1823,12 @@ public class EXTEfx {
 
     /** {@code ALvoid alGetAuxiliaryEffectSlotfv(ALuint effectSlot, ALenum param, ALfloat * values)} */
     public static void nalGetAuxiliaryEffectSlotfv(int effectSlot, int param, long values) {
-        long __functionAddress = AL.getICD().alGetAuxiliaryEffectSlotfv;
-        if (CHECKS) {
-            check(__functionAddress);
-        }
-        invokePV(effectSlot, param, values, __functionAddress);
+        var __functionAddress = AL.getICD().alGetAuxiliaryEffectSlotfv;
+        $.GetAuxiliaryEffectSlotfv(__functionAddress, effectSlot, param, values);
     }
 
     /** {@code ALvoid alGetAuxiliaryEffectSlotfv(ALuint effectSlot, ALenum param, ALfloat * values)} */
-    @NativeType("ALvoid")
-    public static void alGetAuxiliaryEffectSlotfv(@NativeType("ALuint") int effectSlot, @NativeType("ALenum") int param, @NativeType("ALfloat *") FloatBuffer values) {
+    public static @NativeType("ALvoid") void alGetAuxiliaryEffectSlotfv(@NativeType("ALuint") int effectSlot, @NativeType("ALenum") int param, @NativeType("ALfloat *") FloatBuffer values) {
         if (CHECKS) {
             check(values, 1);
         }
@@ -2056,561 +1839,16 @@ public class EXTEfx {
 
     /** {@code ALvoid alGetAuxiliaryEffectSlotfvDirect(ALCcontext * context, ALuint effectSlot, ALenum param, ALfloat * values)} */
     public static void nalGetAuxiliaryEffectSlotfvDirect(long context, int effectSlot, int param, long values) {
-        long __functionAddress = AL.getICD().alGetAuxiliaryEffectSlotfvDirect;
-        if (CHECKS) {
-            check(__functionAddress);
-            check(context);
-        }
-        invokePPV(context, effectSlot, param, values, __functionAddress);
+        var __functionAddress = AL.getICD().alGetAuxiliaryEffectSlotfvDirect;
+        $.GetAuxiliaryEffectSlotfvDirect(__functionAddress, context, effectSlot, param, values);
     }
 
     /** {@code ALvoid alGetAuxiliaryEffectSlotfvDirect(ALCcontext * context, ALuint effectSlot, ALenum param, ALfloat * values)} */
-    @NativeType("ALvoid")
-    public static void alGetAuxiliaryEffectSlotfvDirect(@NativeType("ALCcontext *") long context, @NativeType("ALuint") int effectSlot, @NativeType("ALenum") int param, @NativeType("ALfloat *") FloatBuffer values) {
+    public static @NativeType("ALvoid") void alGetAuxiliaryEffectSlotfvDirect(@NativeType("ALCcontext *") long context, @NativeType("ALuint") int effectSlot, @NativeType("ALenum") int param, @NativeType("ALfloat *") FloatBuffer values) {
         if (CHECKS) {
             check(values, 1);
         }
         nalGetAuxiliaryEffectSlotfvDirect(context, effectSlot, param, memAddress(values));
-    }
-
-    /** {@code ALvoid alGenEffects(ALsizei n, ALuint * effects)} */
-    @NativeType("ALvoid")
-    public static void alGenEffects(@NativeType("ALuint *") int[] effects) {
-        long __functionAddress = AL.getICD().alGenEffects;
-        if (CHECKS) {
-            check(__functionAddress);
-        }
-        invokePV(effects.length, effects, __functionAddress);
-    }
-
-    /** {@code ALvoid alGenEffectsDirect(ALCcontext * context, ALsizei n, ALuint * effects)} */
-    @NativeType("ALvoid")
-    public static void alGenEffectsDirect(@NativeType("ALCcontext *") long context, @NativeType("ALuint *") int[] effects) {
-        long __functionAddress = AL.getICD().alGenEffectsDirect;
-        if (CHECKS) {
-            check(__functionAddress);
-            check(context);
-        }
-        invokePPV(context, effects.length, effects, __functionAddress);
-    }
-
-    /** {@code ALvoid alDeleteEffects(ALsizei n, ALuint * effects)} */
-    @NativeType("ALvoid")
-    public static void alDeleteEffects(@NativeType("ALuint *") int[] effects) {
-        long __functionAddress = AL.getICD().alDeleteEffects;
-        if (CHECKS) {
-            check(__functionAddress);
-        }
-        invokePV(effects.length, effects, __functionAddress);
-    }
-
-    /** {@code ALvoid alDeleteEffectsDirect(ALCcontext * context, ALsizei n, ALuint * effects)} */
-    @NativeType("ALvoid")
-    public static void alDeleteEffectsDirect(@NativeType("ALCcontext *") long context, @NativeType("ALuint *") int[] effects) {
-        long __functionAddress = AL.getICD().alDeleteEffectsDirect;
-        if (CHECKS) {
-            check(__functionAddress);
-            check(context);
-        }
-        invokePPV(context, effects.length, effects, __functionAddress);
-    }
-
-    /** {@code ALvoid alEffectiv(ALuint effect, ALenum param, ALint const * values)} */
-    @NativeType("ALvoid")
-    public static void alEffectiv(@NativeType("ALuint") int effect, @NativeType("ALenum") int param, @NativeType("ALint const *") int[] values) {
-        long __functionAddress = AL.getICD().alEffectiv;
-        if (CHECKS) {
-            check(__functionAddress);
-            check(values, 1);
-        }
-        invokePV(effect, param, values, __functionAddress);
-    }
-
-    /** {@code ALvoid alEffectivDirect(ALCcontext * context, ALuint effect, ALenum param, ALint const * values)} */
-    @NativeType("ALvoid")
-    public static void alEffectivDirect(@NativeType("ALCcontext *") long context, @NativeType("ALuint") int effect, @NativeType("ALenum") int param, @NativeType("ALint const *") int[] values) {
-        long __functionAddress = AL.getICD().alEffectivDirect;
-        if (CHECKS) {
-            check(__functionAddress);
-            check(context);
-            check(values, 1);
-        }
-        invokePPV(context, effect, param, values, __functionAddress);
-    }
-
-    /** {@code ALvoid alEffectfv(ALuint effect, ALenum param, ALfloat const * values)} */
-    @NativeType("ALvoid")
-    public static void alEffectfv(@NativeType("ALuint") int effect, @NativeType("ALenum") int param, @NativeType("ALfloat const *") float[] values) {
-        long __functionAddress = AL.getICD().alEffectfv;
-        if (CHECKS) {
-            check(__functionAddress);
-            check(values, 1);
-        }
-        invokePV(effect, param, values, __functionAddress);
-    }
-
-    /** {@code ALvoid alEffectfvDirect(ALCcontext * context, ALuint effect, ALenum param, ALfloat const * values)} */
-    @NativeType("ALvoid")
-    public static void alEffectfvDirect(@NativeType("ALCcontext *") long context, @NativeType("ALuint") int effect, @NativeType("ALenum") int param, @NativeType("ALfloat const *") float[] values) {
-        long __functionAddress = AL.getICD().alEffectfvDirect;
-        if (CHECKS) {
-            check(__functionAddress);
-            check(context);
-            check(values, 1);
-        }
-        invokePPV(context, effect, param, values, __functionAddress);
-    }
-
-    /** {@code ALvoid alGetEffecti(ALuint effect, ALenum param, ALint * value)} */
-    @NativeType("ALvoid")
-    public static void alGetEffecti(@NativeType("ALuint") int effect, @NativeType("ALenum") int param, @NativeType("ALint *") int[] value) {
-        long __functionAddress = AL.getICD().alGetEffecti;
-        if (CHECKS) {
-            check(__functionAddress);
-            check(value, 1);
-        }
-        invokePV(effect, param, value, __functionAddress);
-    }
-
-    /** {@code ALvoid alGetEffectiDirect(ALCcontext * context, ALuint effect, ALenum param, ALint * value)} */
-    @NativeType("ALvoid")
-    public static void alGetEffectiDirect(@NativeType("ALCcontext *") long context, @NativeType("ALuint") int effect, @NativeType("ALenum") int param, @NativeType("ALint *") int[] value) {
-        long __functionAddress = AL.getICD().alGetEffectiDirect;
-        if (CHECKS) {
-            check(__functionAddress);
-            check(context);
-            check(value, 1);
-        }
-        invokePPV(context, effect, param, value, __functionAddress);
-    }
-
-    /** {@code ALvoid alGetEffectiv(ALuint effect, ALenum param, ALint * values)} */
-    @NativeType("ALvoid")
-    public static void alGetEffectiv(@NativeType("ALuint") int effect, @NativeType("ALenum") int param, @NativeType("ALint *") int[] values) {
-        long __functionAddress = AL.getICD().alGetEffectiv;
-        if (CHECKS) {
-            check(__functionAddress);
-            check(values, 1);
-        }
-        invokePV(effect, param, values, __functionAddress);
-    }
-
-    /** {@code ALvoid alGetEffectivDirect(ALCcontext * context, ALuint effect, ALenum param, ALint * values)} */
-    @NativeType("ALvoid")
-    public static void alGetEffectivDirect(@NativeType("ALCcontext *") long context, @NativeType("ALuint") int effect, @NativeType("ALenum") int param, @NativeType("ALint *") int[] values) {
-        long __functionAddress = AL.getICD().alGetEffectivDirect;
-        if (CHECKS) {
-            check(__functionAddress);
-            check(context);
-            check(values, 1);
-        }
-        invokePPV(context, effect, param, values, __functionAddress);
-    }
-
-    /** {@code ALvoid alGetEffectf(ALuint effect, ALenum param, ALfloat * value)} */
-    @NativeType("ALvoid")
-    public static void alGetEffectf(@NativeType("ALuint") int effect, @NativeType("ALenum") int param, @NativeType("ALfloat *") float[] value) {
-        long __functionAddress = AL.getICD().alGetEffectf;
-        if (CHECKS) {
-            check(__functionAddress);
-            check(value, 1);
-        }
-        invokePV(effect, param, value, __functionAddress);
-    }
-
-    /** {@code ALvoid alGetEffectfDirect(ALCcontext * context, ALuint effect, ALenum param, ALfloat * value)} */
-    @NativeType("ALvoid")
-    public static void alGetEffectfDirect(@NativeType("ALCcontext *") long context, @NativeType("ALuint") int effect, @NativeType("ALenum") int param, @NativeType("ALfloat *") float[] value) {
-        long __functionAddress = AL.getICD().alGetEffectfDirect;
-        if (CHECKS) {
-            check(__functionAddress);
-            check(context);
-            check(value, 1);
-        }
-        invokePPV(context, effect, param, value, __functionAddress);
-    }
-
-    /** {@code ALvoid alGetEffectfv(ALuint effect, ALenum param, ALfloat * values)} */
-    @NativeType("ALvoid")
-    public static void alGetEffectfv(@NativeType("ALuint") int effect, @NativeType("ALenum") int param, @NativeType("ALfloat *") float[] values) {
-        long __functionAddress = AL.getICD().alGetEffectfv;
-        if (CHECKS) {
-            check(__functionAddress);
-            check(values, 1);
-        }
-        invokePV(effect, param, values, __functionAddress);
-    }
-
-    /** {@code ALvoid alGetEffectfvDirect(ALCcontext * context, ALuint effect, ALenum param, ALfloat * values)} */
-    @NativeType("ALvoid")
-    public static void alGetEffectfvDirect(@NativeType("ALCcontext *") long context, @NativeType("ALuint") int effect, @NativeType("ALenum") int param, @NativeType("ALfloat *") float[] values) {
-        long __functionAddress = AL.getICD().alGetEffectfvDirect;
-        if (CHECKS) {
-            check(__functionAddress);
-            check(context);
-            check(values, 1);
-        }
-        invokePPV(context, effect, param, values, __functionAddress);
-    }
-
-    /** {@code ALvoid alGenFilters(ALsizei n, ALuint * filters)} */
-    @NativeType("ALvoid")
-    public static void alGenFilters(@NativeType("ALuint *") int[] filters) {
-        long __functionAddress = AL.getICD().alGenFilters;
-        if (CHECKS) {
-            check(__functionAddress);
-        }
-        invokePV(filters.length, filters, __functionAddress);
-    }
-
-    /** {@code ALvoid alGenFiltersDirect(ALCcontext * context, ALsizei n, ALuint * filters)} */
-    @NativeType("ALvoid")
-    public static void alGenFiltersDirect(@NativeType("ALCcontext *") long context, @NativeType("ALuint *") int[] filters) {
-        long __functionAddress = AL.getICD().alGenFiltersDirect;
-        if (CHECKS) {
-            check(__functionAddress);
-            check(context);
-        }
-        invokePPV(context, filters.length, filters, __functionAddress);
-    }
-
-    /** {@code ALvoid alDeleteFilters(ALsizei n, ALuint * filters)} */
-    @NativeType("ALvoid")
-    public static void alDeleteFilters(@NativeType("ALuint *") int[] filters) {
-        long __functionAddress = AL.getICD().alDeleteFilters;
-        if (CHECKS) {
-            check(__functionAddress);
-        }
-        invokePV(filters.length, filters, __functionAddress);
-    }
-
-    /** {@code ALvoid alDeleteFiltersDirect(ALCcontext * context, ALsizei n, ALuint * filters)} */
-    @NativeType("ALvoid")
-    public static void alDeleteFiltersDirect(@NativeType("ALCcontext *") long context, @NativeType("ALuint *") int[] filters) {
-        long __functionAddress = AL.getICD().alDeleteFiltersDirect;
-        if (CHECKS) {
-            check(__functionAddress);
-            check(context);
-        }
-        invokePPV(context, filters.length, filters, __functionAddress);
-    }
-
-    /** {@code ALvoid alFilteriv(ALuint filter, ALenum param, ALint const * values)} */
-    @NativeType("ALvoid")
-    public static void alFilteriv(@NativeType("ALuint") int filter, @NativeType("ALenum") int param, @NativeType("ALint const *") int[] values) {
-        long __functionAddress = AL.getICD().alFilteriv;
-        if (CHECKS) {
-            check(__functionAddress);
-            check(values, 1);
-        }
-        invokePV(filter, param, values, __functionAddress);
-    }
-
-    /** {@code ALvoid alFilterivDirect(ALCcontext * context, ALuint filter, ALenum param, ALint const * values)} */
-    @NativeType("ALvoid")
-    public static void alFilterivDirect(@NativeType("ALCcontext *") long context, @NativeType("ALuint") int filter, @NativeType("ALenum") int param, @NativeType("ALint const *") int[] values) {
-        long __functionAddress = AL.getICD().alFilterivDirect;
-        if (CHECKS) {
-            check(__functionAddress);
-            check(context);
-            check(values, 1);
-        }
-        invokePPV(context, filter, param, values, __functionAddress);
-    }
-
-    /** {@code ALvoid alFilterfv(ALuint filter, ALenum param, ALfloat const * values)} */
-    @NativeType("ALvoid")
-    public static void alFilterfv(@NativeType("ALuint") int filter, @NativeType("ALenum") int param, @NativeType("ALfloat const *") float[] values) {
-        long __functionAddress = AL.getICD().alFilterfv;
-        if (CHECKS) {
-            check(__functionAddress);
-            check(values, 1);
-        }
-        invokePV(filter, param, values, __functionAddress);
-    }
-
-    /** {@code ALvoid alFilterfvDirect(ALCcontext * context, ALuint filter, ALenum param, ALfloat const * values)} */
-    @NativeType("ALvoid")
-    public static void alFilterfvDirect(@NativeType("ALCcontext *") long context, @NativeType("ALuint") int filter, @NativeType("ALenum") int param, @NativeType("ALfloat const *") float[] values) {
-        long __functionAddress = AL.getICD().alFilterfvDirect;
-        if (CHECKS) {
-            check(__functionAddress);
-            check(context);
-            check(values, 1);
-        }
-        invokePPV(context, filter, param, values, __functionAddress);
-    }
-
-    /** {@code ALvoid alGetFilteri(ALuint filter, ALenum param, ALint * value)} */
-    @NativeType("ALvoid")
-    public static void alGetFilteri(@NativeType("ALuint") int filter, @NativeType("ALenum") int param, @NativeType("ALint *") int[] value) {
-        long __functionAddress = AL.getICD().alGetFilteri;
-        if (CHECKS) {
-            check(__functionAddress);
-            check(value, 1);
-        }
-        invokePV(filter, param, value, __functionAddress);
-    }
-
-    /** {@code ALvoid alGetFilteriDirect(ALCcontext * context, ALuint filter, ALenum param, ALint * value)} */
-    @NativeType("ALvoid")
-    public static void alGetFilteriDirect(@NativeType("ALCcontext *") long context, @NativeType("ALuint") int filter, @NativeType("ALenum") int param, @NativeType("ALint *") int[] value) {
-        long __functionAddress = AL.getICD().alGetFilteriDirect;
-        if (CHECKS) {
-            check(__functionAddress);
-            check(context);
-            check(value, 1);
-        }
-        invokePPV(context, filter, param, value, __functionAddress);
-    }
-
-    /** {@code ALvoid alGetFilteriv(ALuint filter, ALenum param, ALint * values)} */
-    @NativeType("ALvoid")
-    public static void alGetFilteriv(@NativeType("ALuint") int filter, @NativeType("ALenum") int param, @NativeType("ALint *") int[] values) {
-        long __functionAddress = AL.getICD().alGetFilteriv;
-        if (CHECKS) {
-            check(__functionAddress);
-            check(values, 1);
-        }
-        invokePV(filter, param, values, __functionAddress);
-    }
-
-    /** {@code ALvoid alGetFilterivDirect(ALCcontext * context, ALuint filter, ALenum param, ALint * values)} */
-    @NativeType("ALvoid")
-    public static void alGetFilterivDirect(@NativeType("ALCcontext *") long context, @NativeType("ALuint") int filter, @NativeType("ALenum") int param, @NativeType("ALint *") int[] values) {
-        long __functionAddress = AL.getICD().alGetFilterivDirect;
-        if (CHECKS) {
-            check(__functionAddress);
-            check(context);
-            check(values, 1);
-        }
-        invokePPV(context, filter, param, values, __functionAddress);
-    }
-
-    /** {@code ALvoid alGetFilterf(ALuint filter, ALenum param, ALfloat * value)} */
-    @NativeType("ALvoid")
-    public static void alGetFilterf(@NativeType("ALuint") int filter, @NativeType("ALenum") int param, @NativeType("ALfloat *") float[] value) {
-        long __functionAddress = AL.getICD().alGetFilterf;
-        if (CHECKS) {
-            check(__functionAddress);
-            check(value, 1);
-        }
-        invokePV(filter, param, value, __functionAddress);
-    }
-
-    /** {@code ALvoid alGetFilterfDirect(ALCcontext * context, ALuint filter, ALenum param, ALfloat * value)} */
-    @NativeType("ALvoid")
-    public static void alGetFilterfDirect(@NativeType("ALCcontext *") long context, @NativeType("ALuint") int filter, @NativeType("ALenum") int param, @NativeType("ALfloat *") float[] value) {
-        long __functionAddress = AL.getICD().alGetFilterfDirect;
-        if (CHECKS) {
-            check(__functionAddress);
-            check(context);
-            check(value, 1);
-        }
-        invokePPV(context, filter, param, value, __functionAddress);
-    }
-
-    /** {@code ALvoid alGetFilterfv(ALuint filter, ALenum param, ALfloat * values)} */
-    @NativeType("ALvoid")
-    public static void alGetFilterfv(@NativeType("ALuint") int filter, @NativeType("ALenum") int param, @NativeType("ALfloat *") float[] values) {
-        long __functionAddress = AL.getICD().alGetFilterfv;
-        if (CHECKS) {
-            check(__functionAddress);
-            check(values, 1);
-        }
-        invokePV(filter, param, values, __functionAddress);
-    }
-
-    /** {@code ALvoid alGetFilterfvDirect(ALCcontext * context, ALuint filter, ALenum param, ALfloat * values)} */
-    @NativeType("ALvoid")
-    public static void alGetFilterfvDirect(@NativeType("ALCcontext *") long context, @NativeType("ALuint") int filter, @NativeType("ALenum") int param, @NativeType("ALfloat *") float[] values) {
-        long __functionAddress = AL.getICD().alGetFilterfvDirect;
-        if (CHECKS) {
-            check(__functionAddress);
-            check(context);
-            check(values, 1);
-        }
-        invokePPV(context, filter, param, values, __functionAddress);
-    }
-
-    /** {@code ALvoid alGenAuxiliaryEffectSlots(ALsizei n, ALuint * effectSlots)} */
-    @NativeType("ALvoid")
-    public static void alGenAuxiliaryEffectSlots(@NativeType("ALuint *") int[] effectSlots) {
-        long __functionAddress = AL.getICD().alGenAuxiliaryEffectSlots;
-        if (CHECKS) {
-            check(__functionAddress);
-        }
-        invokePV(effectSlots.length, effectSlots, __functionAddress);
-    }
-
-    /** {@code ALvoid alGenAuxiliaryEffectSlotsDirect(ALCcontext * context, ALsizei n, ALuint * effectSlots)} */
-    @NativeType("ALvoid")
-    public static void alGenAuxiliaryEffectSlotsDirect(@NativeType("ALCcontext *") long context, @NativeType("ALuint *") int[] effectSlots) {
-        long __functionAddress = AL.getICD().alGenAuxiliaryEffectSlotsDirect;
-        if (CHECKS) {
-            check(__functionAddress);
-            check(context);
-        }
-        invokePPV(context, effectSlots.length, effectSlots, __functionAddress);
-    }
-
-    /** {@code ALvoid alDeleteAuxiliaryEffectSlots(ALsizei n, ALuint * effectSlots)} */
-    @NativeType("ALvoid")
-    public static void alDeleteAuxiliaryEffectSlots(@NativeType("ALuint *") int[] effectSlots) {
-        long __functionAddress = AL.getICD().alDeleteAuxiliaryEffectSlots;
-        if (CHECKS) {
-            check(__functionAddress);
-        }
-        invokePV(effectSlots.length, effectSlots, __functionAddress);
-    }
-
-    /** {@code ALvoid alDeleteAuxiliaryEffectSlotsDirect(ALCcontext * context, ALsizei n, ALuint * effectSlots)} */
-    @NativeType("ALvoid")
-    public static void alDeleteAuxiliaryEffectSlotsDirect(@NativeType("ALCcontext *") long context, @NativeType("ALuint *") int[] effectSlots) {
-        long __functionAddress = AL.getICD().alDeleteAuxiliaryEffectSlotsDirect;
-        if (CHECKS) {
-            check(__functionAddress);
-            check(context);
-        }
-        invokePPV(context, effectSlots.length, effectSlots, __functionAddress);
-    }
-
-    /** {@code ALvoid alAuxiliaryEffectSlotiv(ALuint effectSlot, ALenum param, ALint const * values)} */
-    @NativeType("ALvoid")
-    public static void alAuxiliaryEffectSlotiv(@NativeType("ALuint") int effectSlot, @NativeType("ALenum") int param, @NativeType("ALint const *") int[] values) {
-        long __functionAddress = AL.getICD().alAuxiliaryEffectSlotiv;
-        if (CHECKS) {
-            check(__functionAddress);
-            check(values, 1);
-        }
-        invokePV(effectSlot, param, values, __functionAddress);
-    }
-
-    /** {@code ALvoid alAuxiliaryEffectSlotivDirect(ALCcontext * context, ALuint effectSlot, ALenum param, ALint const * values)} */
-    @NativeType("ALvoid")
-    public static void alAuxiliaryEffectSlotivDirect(@NativeType("ALCcontext *") long context, @NativeType("ALuint") int effectSlot, @NativeType("ALenum") int param, @NativeType("ALint const *") int[] values) {
-        long __functionAddress = AL.getICD().alAuxiliaryEffectSlotivDirect;
-        if (CHECKS) {
-            check(__functionAddress);
-            check(context);
-            check(values, 1);
-        }
-        invokePPV(context, effectSlot, param, values, __functionAddress);
-    }
-
-    /** {@code ALvoid alAuxiliaryEffectSlotfv(ALuint effectSlot, ALenum param, ALfloat const * values)} */
-    @NativeType("ALvoid")
-    public static void alAuxiliaryEffectSlotfv(@NativeType("ALuint") int effectSlot, @NativeType("ALenum") int param, @NativeType("ALfloat const *") float[] values) {
-        long __functionAddress = AL.getICD().alAuxiliaryEffectSlotfv;
-        if (CHECKS) {
-            check(__functionAddress);
-            check(values, 1);
-        }
-        invokePV(effectSlot, param, values, __functionAddress);
-    }
-
-    /** {@code ALvoid alAuxiliaryEffectSlotfvDirect(ALCcontext * context, ALuint effectSlot, ALenum param, ALfloat const * values)} */
-    @NativeType("ALvoid")
-    public static void alAuxiliaryEffectSlotfvDirect(@NativeType("ALCcontext *") long context, @NativeType("ALuint") int effectSlot, @NativeType("ALenum") int param, @NativeType("ALfloat const *") float[] values) {
-        long __functionAddress = AL.getICD().alAuxiliaryEffectSlotfvDirect;
-        if (CHECKS) {
-            check(__functionAddress);
-            check(context);
-            check(values, 1);
-        }
-        invokePPV(context, effectSlot, param, values, __functionAddress);
-    }
-
-    /** {@code ALvoid alGetAuxiliaryEffectSloti(ALuint effectSlot, ALenum param, ALint * value)} */
-    @NativeType("ALvoid")
-    public static void alGetAuxiliaryEffectSloti(@NativeType("ALuint") int effectSlot, @NativeType("ALenum") int param, @NativeType("ALint *") int[] value) {
-        long __functionAddress = AL.getICD().alGetAuxiliaryEffectSloti;
-        if (CHECKS) {
-            check(__functionAddress);
-            check(value, 1);
-        }
-        invokePV(effectSlot, param, value, __functionAddress);
-    }
-
-    /** {@code ALvoid alGetAuxiliaryEffectSlotiDirect(ALCcontext * context, ALuint effectSlot, ALenum param, ALint * value)} */
-    @NativeType("ALvoid")
-    public static void alGetAuxiliaryEffectSlotiDirect(@NativeType("ALCcontext *") long context, @NativeType("ALuint") int effectSlot, @NativeType("ALenum") int param, @NativeType("ALint *") int[] value) {
-        long __functionAddress = AL.getICD().alGetAuxiliaryEffectSlotiDirect;
-        if (CHECKS) {
-            check(__functionAddress);
-            check(context);
-            check(value, 1);
-        }
-        invokePPV(context, effectSlot, param, value, __functionAddress);
-    }
-
-    /** {@code ALvoid alGetAuxiliaryEffectSlotiv(ALuint effectSlot, ALenum param, ALint * values)} */
-    @NativeType("ALvoid")
-    public static void alGetAuxiliaryEffectSlotiv(@NativeType("ALuint") int effectSlot, @NativeType("ALenum") int param, @NativeType("ALint *") int[] values) {
-        long __functionAddress = AL.getICD().alGetAuxiliaryEffectSlotiv;
-        if (CHECKS) {
-            check(__functionAddress);
-            check(values, 1);
-        }
-        invokePV(effectSlot, param, values, __functionAddress);
-    }
-
-    /** {@code ALvoid alGetAuxiliaryEffectSlotivDirect(ALCcontext * context, ALuint effectSlot, ALenum param, ALint * values)} */
-    @NativeType("ALvoid")
-    public static void alGetAuxiliaryEffectSlotivDirect(@NativeType("ALCcontext *") long context, @NativeType("ALuint") int effectSlot, @NativeType("ALenum") int param, @NativeType("ALint *") int[] values) {
-        long __functionAddress = AL.getICD().alGetAuxiliaryEffectSlotivDirect;
-        if (CHECKS) {
-            check(__functionAddress);
-            check(context);
-            check(values, 1);
-        }
-        invokePPV(context, effectSlot, param, values, __functionAddress);
-    }
-
-    /** {@code ALvoid alGetAuxiliaryEffectSlotf(ALuint effectSlot, ALenum param, ALfloat * value)} */
-    @NativeType("ALvoid")
-    public static void alGetAuxiliaryEffectSlotf(@NativeType("ALuint") int effectSlot, @NativeType("ALenum") int param, @NativeType("ALfloat *") float[] value) {
-        long __functionAddress = AL.getICD().alGetAuxiliaryEffectSlotf;
-        if (CHECKS) {
-            check(__functionAddress);
-            check(value, 1);
-        }
-        invokePV(effectSlot, param, value, __functionAddress);
-    }
-
-    /** {@code ALvoid alGetAuxiliaryEffectSlotfDirect(ALCcontext * context, ALuint effectSlot, ALenum param, ALfloat * value)} */
-    @NativeType("ALvoid")
-    public static void alGetAuxiliaryEffectSlotfDirect(@NativeType("ALCcontext *") long context, @NativeType("ALuint") int effectSlot, @NativeType("ALenum") int param, @NativeType("ALfloat *") float[] value) {
-        long __functionAddress = AL.getICD().alGetAuxiliaryEffectSlotfDirect;
-        if (CHECKS) {
-            check(__functionAddress);
-            check(context);
-            check(value, 1);
-        }
-        invokePPV(context, effectSlot, param, value, __functionAddress);
-    }
-
-    /** {@code ALvoid alGetAuxiliaryEffectSlotfv(ALuint effectSlot, ALenum param, ALfloat * values)} */
-    @NativeType("ALvoid")
-    public static void alGetAuxiliaryEffectSlotfv(@NativeType("ALuint") int effectSlot, @NativeType("ALenum") int param, @NativeType("ALfloat *") float[] values) {
-        long __functionAddress = AL.getICD().alGetAuxiliaryEffectSlotfv;
-        if (CHECKS) {
-            check(__functionAddress);
-            check(values, 1);
-        }
-        invokePV(effectSlot, param, values, __functionAddress);
-    }
-
-    /** {@code ALvoid alGetAuxiliaryEffectSlotfvDirect(ALCcontext * context, ALuint effectSlot, ALenum param, ALfloat * values)} */
-    @NativeType("ALvoid")
-    public static void alGetAuxiliaryEffectSlotfvDirect(@NativeType("ALCcontext *") long context, @NativeType("ALuint") int effectSlot, @NativeType("ALenum") int param, @NativeType("ALfloat *") float[] values) {
-        long __functionAddress = AL.getICD().alGetAuxiliaryEffectSlotfvDirect;
-        if (CHECKS) {
-            check(__functionAddress);
-            check(context);
-            check(values, 1);
-        }
-        invokePPV(context, effectSlot, param, values, __functionAddress);
     }
 
 }

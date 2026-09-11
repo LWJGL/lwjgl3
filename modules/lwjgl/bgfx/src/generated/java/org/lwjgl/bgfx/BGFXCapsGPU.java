@@ -35,7 +35,7 @@ public class BGFXCapsGPU extends Struct<BGFXCapsGPU> {
         DEVICEID;
 
     static {
-        Layout layout = __struct(
+        var layout = __struct(
             __member(2),
             __member(2)
         );
@@ -63,18 +63,17 @@ public class BGFXCapsGPU extends Struct<BGFXCapsGPU> {
      * <p>The created instance holds a strong reference to the container object.</p>
      */
     public BGFXCapsGPU(ByteBuffer container) {
-        super(memAddress(container), __checkContainer(container, SIZEOF));
+        __checkContainer(container, SIZEOF);
+        super(memAddress(container), container);
     }
 
     @Override
     public int sizeof() { return SIZEOF; }
 
     /** @return the value of the {@code vendorId} field. */
-    @NativeType("uint16_t")
-    public short vendorId() { return nvendorId(address()); }
+    public @NativeType("uint16_t") short vendorId() { return nvendorId(address()); }
     /** @return the value of the {@code deviceId} field. */
-    @NativeType("uint16_t")
-    public short deviceId() { return ndeviceId(address()); }
+    public @NativeType("uint16_t") short deviceId() { return ndeviceId(address()); }
 
     // -----------------------------------
 
@@ -105,9 +104,9 @@ public class BGFXCapsGPU extends Struct<BGFXCapsGPU> {
 
     // -----------------------------------
 
-    /** Unsafe version of {@link #vendorId}. */
+    /** Unsafe version of {@link #vendorId() vendorId}. */
     public static short nvendorId(long struct) { return memGetShort(struct + BGFXCapsGPU.VENDORID); }
-    /** Unsafe version of {@link #deviceId}. */
+    /** Unsafe version of {@link #deviceId() deviceId}. */
     public static short ndeviceId(long struct) { return memGetShort(struct + BGFXCapsGPU.DEVICEID); }
 
     // -----------------------------------
@@ -154,11 +153,9 @@ public class BGFXCapsGPU extends Struct<BGFXCapsGPU> {
         }
 
         /** @return the value of the {@code vendorId} field. */
-        @NativeType("uint16_t")
-        public short vendorId() { return BGFXCapsGPU.nvendorId(address()); }
+        public @NativeType("uint16_t") short vendorId() { return BGFXCapsGPU.nvendorId(address()); }
         /** @return the value of the {@code deviceId} field. */
-        @NativeType("uint16_t")
-        public short deviceId() { return BGFXCapsGPU.ndeviceId(address()); }
+        public @NativeType("uint16_t") short deviceId() { return BGFXCapsGPU.ndeviceId(address()); }
 
     }
 

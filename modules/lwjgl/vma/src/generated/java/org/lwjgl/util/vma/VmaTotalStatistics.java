@@ -14,7 +14,6 @@ import org.lwjgl.system.*;
 
 import static org.lwjgl.system.Checks.*;
 import static org.lwjgl.system.MemoryUtil.*;
-import static org.lwjgl.system.MemoryStack.*;
 
 /**
  * <pre><code>
@@ -41,7 +40,7 @@ public class VmaTotalStatistics extends Struct<VmaTotalStatistics> implements Na
     static {
         VmaDetailedStatistics.createSafe(NULL);
 
-        Layout layout = __struct(
+        var layout = __struct(
             __array(VmaDetailedStatistics.SIZEOF, VmaDetailedStatistics.ALIGNOF, 32),
             __array(VmaDetailedStatistics.SIZEOF, VmaDetailedStatistics.ALIGNOF, 16),
             __member(VmaDetailedStatistics.SIZEOF, VmaDetailedStatistics.ALIGNOF)
@@ -71,20 +70,19 @@ public class VmaTotalStatistics extends Struct<VmaTotalStatistics> implements Na
      * <p>The created instance holds a strong reference to the container object.</p>
      */
     public VmaTotalStatistics(ByteBuffer container) {
-        super(memAddress(container), __checkContainer(container, SIZEOF));
+        __checkContainer(container, SIZEOF);
+        super(memAddress(container), container);
     }
 
     @Override
     public int sizeof() { return SIZEOF; }
 
     /** @return a {@link VmaDetailedStatistics}.Buffer view of the {@code memoryType} field. */
-    @NativeType("VmaDetailedStatistics[32]")
-    public VmaDetailedStatistics.Buffer memoryType() { return nmemoryType(address()); }
+    public @NativeType("VmaDetailedStatistics[32]") VmaDetailedStatistics.Buffer memoryType() { return nmemoryType(address()); }
     /** @return a {@link VmaDetailedStatistics} view of the struct at the specified index of the {@code memoryType} field. */
     public VmaDetailedStatistics memoryType(int index) { return nmemoryType(address(), index); }
     /** @return a {@link VmaDetailedStatistics}.Buffer view of the {@code memoryHeap} field. */
-    @NativeType("VmaDetailedStatistics[16]")
-    public VmaDetailedStatistics.Buffer memoryHeap() { return nmemoryHeap(address()); }
+    public @NativeType("VmaDetailedStatistics[16]") VmaDetailedStatistics.Buffer memoryHeap() { return nmemoryHeap(address()); }
     /** @return a {@link VmaDetailedStatistics} view of the struct at the specified index of the {@code memoryHeap} field. */
     public VmaDetailedStatistics memoryHeap(int index) { return nmemoryHeap(address(), index); }
     /** @return a {@link VmaDetailedStatistics} view of the {@code total} field. */
@@ -104,7 +102,7 @@ public class VmaTotalStatistics extends Struct<VmaTotalStatistics> implements Na
 
     /** Returns a new {@code VmaTotalStatistics} instance allocated with {@link BufferUtils}. */
     public static VmaTotalStatistics create() {
-        ByteBuffer container = BufferUtils.createByteBuffer(SIZEOF);
+        var container = BufferUtils.createByteBuffer(SIZEOF);
         return new VmaTotalStatistics(memAddress(container), container);
     }
 
@@ -142,7 +140,7 @@ public class VmaTotalStatistics extends Struct<VmaTotalStatistics> implements Na
      * @param capacity the buffer capacity
      */
     public static VmaTotalStatistics.Buffer create(int capacity) {
-        ByteBuffer container = __create(capacity, SIZEOF);
+        var container = __create(capacity, SIZEOF);
         return new Buffer(memAddress(container), container, -1, 0, capacity, capacity);
     }
 
@@ -201,19 +199,15 @@ public class VmaTotalStatistics extends Struct<VmaTotalStatistics> implements Na
 
     // -----------------------------------
 
-    /** Unsafe version of {@link #memoryType}. */
+    /** Unsafe version of {@link #memoryType() memoryType}. */
     public static VmaDetailedStatistics.Buffer nmemoryType(long struct) { return VmaDetailedStatistics.create(struct + VmaTotalStatistics.MEMORYTYPE, 32); }
     /** Unsafe version of {@link #memoryType(int) memoryType}. */
-    public static VmaDetailedStatistics nmemoryType(long struct, int index) {
-        return VmaDetailedStatistics.create(struct + VmaTotalStatistics.MEMORYTYPE + check(index, 32) * VmaDetailedStatistics.SIZEOF);
-    }
-    /** Unsafe version of {@link #memoryHeap}. */
+    public static VmaDetailedStatistics nmemoryType(long struct, int index) { return VmaDetailedStatistics.create(struct + VmaTotalStatistics.MEMORYTYPE + check(index, 32) * VmaDetailedStatistics.SIZEOF); }
+    /** Unsafe version of {@link #memoryHeap() memoryHeap}. */
     public static VmaDetailedStatistics.Buffer nmemoryHeap(long struct) { return VmaDetailedStatistics.create(struct + VmaTotalStatistics.MEMORYHEAP, 16); }
     /** Unsafe version of {@link #memoryHeap(int) memoryHeap}. */
-    public static VmaDetailedStatistics nmemoryHeap(long struct, int index) {
-        return VmaDetailedStatistics.create(struct + VmaTotalStatistics.MEMORYHEAP + check(index, 16) * VmaDetailedStatistics.SIZEOF);
-    }
-    /** Unsafe version of {@link #total}. */
+    public static VmaDetailedStatistics nmemoryHeap(long struct, int index) { return VmaDetailedStatistics.create(struct + VmaTotalStatistics.MEMORYHEAP + check(index, 16) * VmaDetailedStatistics.SIZEOF); }
+    /** Unsafe version of {@link #total() total}. */
     public static VmaDetailedStatistics ntotal(long struct) { return VmaDetailedStatistics.create(struct + VmaTotalStatistics.TOTAL); }
 
     // -----------------------------------
@@ -260,13 +254,11 @@ public class VmaTotalStatistics extends Struct<VmaTotalStatistics> implements Na
         }
 
         /** @return a {@link VmaDetailedStatistics}.Buffer view of the {@code memoryType} field. */
-        @NativeType("VmaDetailedStatistics[32]")
-        public VmaDetailedStatistics.Buffer memoryType() { return VmaTotalStatistics.nmemoryType(address()); }
+        public @NativeType("VmaDetailedStatistics[32]") VmaDetailedStatistics.Buffer memoryType() { return VmaTotalStatistics.nmemoryType(address()); }
         /** @return a {@link VmaDetailedStatistics} view of the struct at the specified index of the {@code memoryType} field. */
         public VmaDetailedStatistics memoryType(int index) { return VmaTotalStatistics.nmemoryType(address(), index); }
         /** @return a {@link VmaDetailedStatistics}.Buffer view of the {@code memoryHeap} field. */
-        @NativeType("VmaDetailedStatistics[16]")
-        public VmaDetailedStatistics.Buffer memoryHeap() { return VmaTotalStatistics.nmemoryHeap(address()); }
+        public @NativeType("VmaDetailedStatistics[16]") VmaDetailedStatistics.Buffer memoryHeap() { return VmaTotalStatistics.nmemoryHeap(address()); }
         /** @return a {@link VmaDetailedStatistics} view of the struct at the specified index of the {@code memoryHeap} field. */
         public VmaDetailedStatistics memoryHeap(int index) { return VmaTotalStatistics.nmemoryHeap(address(), index); }
         /** @return a {@link VmaDetailedStatistics} view of the {@code total} field. */

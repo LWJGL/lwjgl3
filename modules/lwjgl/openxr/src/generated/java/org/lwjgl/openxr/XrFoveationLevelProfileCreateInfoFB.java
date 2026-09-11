@@ -13,7 +13,6 @@ import org.lwjgl.*;
 import org.lwjgl.system.*;
 
 import static org.lwjgl.system.MemoryUtil.*;
-import static org.lwjgl.system.MemoryStack.*;
 
 /**
  * <pre>{@code
@@ -42,7 +41,7 @@ public class XrFoveationLevelProfileCreateInfoFB extends Struct<XrFoveationLevel
         DYNAMIC;
 
     static {
-        Layout layout = __struct(
+        var layout = __struct(
             __member(4),
             __member(POINTER_SIZE),
             __member(4),
@@ -76,26 +75,23 @@ public class XrFoveationLevelProfileCreateInfoFB extends Struct<XrFoveationLevel
      * <p>The created instance holds a strong reference to the container object.</p>
      */
     public XrFoveationLevelProfileCreateInfoFB(ByteBuffer container) {
-        super(memAddress(container), __checkContainer(container, SIZEOF));
+        __checkContainer(container, SIZEOF);
+        super(memAddress(container), container);
     }
 
     @Override
     public int sizeof() { return SIZEOF; }
 
     /** @return the value of the {@code type} field. */
-    @NativeType("XrStructureType")
-    public int type() { return ntype(address()); }
+    public @NativeType("XrStructureType") int type() { return ntype(address()); }
     /** @return the value of the {@code next} field. */
-    @NativeType("void *")
-    public long next() { return nnext(address()); }
+    public @NativeType("void *") long next() { return nnext(address()); }
     /** @return the value of the {@code level} field. */
-    @NativeType("XrFoveationLevelFB")
-    public int level() { return nlevel(address()); }
+    public @NativeType("XrFoveationLevelFB") int level() { return nlevel(address()); }
     /** @return the value of the {@code verticalOffset} field. */
     public float verticalOffset() { return nverticalOffset(address()); }
     /** @return the value of the {@code dynamic} field. */
-    @NativeType("XrFoveationDynamicFB")
-    public int dynamic() { return ndynamic(address()); }
+    public @NativeType("XrFoveationDynamicFB") int dynamic() { return ndynamic(address()); }
 
     /** Sets the specified value to the {@code type} field. */
     public XrFoveationLevelProfileCreateInfoFB type(@NativeType("XrStructureType") int value) { ntype(address(), value); return this; }
@@ -125,7 +121,6 @@ public class XrFoveationLevelProfileCreateInfoFB extends Struct<XrFoveationLevel
         level(level);
         verticalOffset(verticalOffset);
         dynamic(dynamic);
-
         return this;
     }
 
@@ -155,7 +150,7 @@ public class XrFoveationLevelProfileCreateInfoFB extends Struct<XrFoveationLevel
 
     /** Returns a new {@code XrFoveationLevelProfileCreateInfoFB} instance allocated with {@link BufferUtils}. */
     public static XrFoveationLevelProfileCreateInfoFB create() {
-        ByteBuffer container = BufferUtils.createByteBuffer(SIZEOF);
+        var container = BufferUtils.createByteBuffer(SIZEOF);
         return new XrFoveationLevelProfileCreateInfoFB(memAddress(container), container);
     }
 
@@ -193,7 +188,7 @@ public class XrFoveationLevelProfileCreateInfoFB extends Struct<XrFoveationLevel
      * @param capacity the buffer capacity
      */
     public static XrFoveationLevelProfileCreateInfoFB.Buffer create(int capacity) {
-        ByteBuffer container = __create(capacity, SIZEOF);
+        var container = __create(capacity, SIZEOF);
         return new Buffer(memAddress(container), container, -1, 0, capacity, capacity);
     }
 
@@ -252,15 +247,15 @@ public class XrFoveationLevelProfileCreateInfoFB extends Struct<XrFoveationLevel
 
     // -----------------------------------
 
-    /** Unsafe version of {@link #type}. */
+    /** Unsafe version of {@link #type() type}. */
     public static int ntype(long struct) { return memGetInt(struct + XrFoveationLevelProfileCreateInfoFB.TYPE); }
-    /** Unsafe version of {@link #next}. */
+    /** Unsafe version of {@link #next() next}. */
     public static long nnext(long struct) { return memGetAddress(struct + XrFoveationLevelProfileCreateInfoFB.NEXT); }
-    /** Unsafe version of {@link #level}. */
+    /** Unsafe version of {@link #level() level}. */
     public static int nlevel(long struct) { return memGetInt(struct + XrFoveationLevelProfileCreateInfoFB.LEVEL); }
-    /** Unsafe version of {@link #verticalOffset}. */
+    /** Unsafe version of {@link #verticalOffset() verticalOffset}. */
     public static float nverticalOffset(long struct) { return memGetFloat(struct + XrFoveationLevelProfileCreateInfoFB.VERTICALOFFSET); }
-    /** Unsafe version of {@link #dynamic}. */
+    /** Unsafe version of {@link #dynamic() dynamic}. */
     public static int ndynamic(long struct) { return memGetInt(struct + XrFoveationLevelProfileCreateInfoFB.DYNAMIC); }
 
     /** Unsafe version of {@link #type(int) type}. */
@@ -318,19 +313,15 @@ public class XrFoveationLevelProfileCreateInfoFB extends Struct<XrFoveationLevel
         }
 
         /** @return the value of the {@code type} field. */
-        @NativeType("XrStructureType")
-        public int type() { return XrFoveationLevelProfileCreateInfoFB.ntype(address()); }
+        public @NativeType("XrStructureType") int type() { return XrFoveationLevelProfileCreateInfoFB.ntype(address()); }
         /** @return the value of the {@code next} field. */
-        @NativeType("void *")
-        public long next() { return XrFoveationLevelProfileCreateInfoFB.nnext(address()); }
+        public @NativeType("void *") long next() { return XrFoveationLevelProfileCreateInfoFB.nnext(address()); }
         /** @return the value of the {@code level} field. */
-        @NativeType("XrFoveationLevelFB")
-        public int level() { return XrFoveationLevelProfileCreateInfoFB.nlevel(address()); }
+        public @NativeType("XrFoveationLevelFB") int level() { return XrFoveationLevelProfileCreateInfoFB.nlevel(address()); }
         /** @return the value of the {@code verticalOffset} field. */
         public float verticalOffset() { return XrFoveationLevelProfileCreateInfoFB.nverticalOffset(address()); }
         /** @return the value of the {@code dynamic} field. */
-        @NativeType("XrFoveationDynamicFB")
-        public int dynamic() { return XrFoveationLevelProfileCreateInfoFB.ndynamic(address()); }
+        public @NativeType("XrFoveationDynamicFB") int dynamic() { return XrFoveationLevelProfileCreateInfoFB.ndynamic(address()); }
 
         /** Sets the specified value to the {@code type} field. */
         public XrFoveationLevelProfileCreateInfoFB.Buffer type(@NativeType("XrStructureType") int value) { XrFoveationLevelProfileCreateInfoFB.ntype(address(), value); return this; }

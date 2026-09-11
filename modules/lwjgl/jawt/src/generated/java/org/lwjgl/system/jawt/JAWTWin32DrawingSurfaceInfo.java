@@ -13,8 +13,6 @@ import org.lwjgl.system.*;
 
 import static org.lwjgl.system.MemoryUtil.*;
 
-import org.lwjgl.system.windows.User32;
-
 /**
  * <pre>{@code
  * struct JAWT_Win32DrawingSurfaceInfo {
@@ -45,7 +43,7 @@ public class JAWTWin32DrawingSurfaceInfo extends Struct<JAWTWin32DrawingSurfaceI
         HPALETTE;
 
     static {
-        Layout layout = __struct(
+        var layout = __struct(
             __union(
                 __member(POINTER_SIZE),
                 __member(POINTER_SIZE),
@@ -81,27 +79,23 @@ public class JAWTWin32DrawingSurfaceInfo extends Struct<JAWTWin32DrawingSurfaceI
      * <p>The created instance holds a strong reference to the container object.</p>
      */
     public JAWTWin32DrawingSurfaceInfo(ByteBuffer container) {
-        super(memAddress(container), __checkContainer(container, SIZEOF));
+        __checkContainer(container, SIZEOF);
+        super(memAddress(container), container);
     }
 
     @Override
     public int sizeof() { return SIZEOF; }
 
     /** @return the value of the {@code hwnd} field. */
-    @NativeType("HWND")
-    public long hwnd() { return nhwnd(address()); }
+    public @NativeType("HWND") long hwnd() { return nhwnd(address()); }
     /** @return the value of the {@code hbitmap} field. */
-    @NativeType("HBITMAP")
-    public long hbitmap() { return nhbitmap(address()); }
+    public @NativeType("HBITMAP") long hbitmap() { return nhbitmap(address()); }
     /** @return a {@link ByteBuffer} view of the data pointed to by the {@code pbits} field. */
-    @NativeType("void *")
-    public ByteBuffer pbits(int capacity) { return npbits(address(), capacity); }
+    public @NativeType("void *") ByteBuffer pbits(int capacity) { return npbits(address(), capacity); }
     /** @return the value of the {@code hdc} field. */
-    @NativeType("HDC")
-    public long hdc() { return nhdc(address()); }
+    public @NativeType("HDC") long hdc() { return nhdc(address()); }
     /** @return the value of the {@code hpalette} field. */
-    @NativeType("HPALETTE")
-    public long hpalette() { return nhpalette(address()); }
+    public @NativeType("HPALETTE") long hpalette() { return nhpalette(address()); }
 
     // -----------------------------------
 
@@ -132,15 +126,15 @@ public class JAWTWin32DrawingSurfaceInfo extends Struct<JAWTWin32DrawingSurfaceI
 
     // -----------------------------------
 
-    /** Unsafe version of {@link #hwnd}. */
+    /** Unsafe version of {@link #hwnd() hwnd}. */
     public static long nhwnd(long struct) { return memGetAddress(struct + JAWTWin32DrawingSurfaceInfo.HWND); }
-    /** Unsafe version of {@link #hbitmap}. */
+    /** Unsafe version of {@link #hbitmap() hbitmap}. */
     public static long nhbitmap(long struct) { return memGetAddress(struct + JAWTWin32DrawingSurfaceInfo.HBITMAP); }
     /** Unsafe version of {@link #pbits(int) pbits}. */
     public static ByteBuffer npbits(long struct, int capacity) { return memByteBuffer(memGetAddress(struct + JAWTWin32DrawingSurfaceInfo.PBITS), capacity); }
-    /** Unsafe version of {@link #hdc}. */
+    /** Unsafe version of {@link #hdc() hdc}. */
     public static long nhdc(long struct) { return memGetAddress(struct + JAWTWin32DrawingSurfaceInfo.HDC); }
-    /** Unsafe version of {@link #hpalette}. */
+    /** Unsafe version of {@link #hpalette() hpalette}. */
     public static long nhpalette(long struct) { return memGetAddress(struct + JAWTWin32DrawingSurfaceInfo.HPALETTE); }
 
     // -----------------------------------
@@ -187,20 +181,15 @@ public class JAWTWin32DrawingSurfaceInfo extends Struct<JAWTWin32DrawingSurfaceI
         }
 
         /** @return the value of the {@code hwnd} field. */
-        @NativeType("HWND")
-        public long hwnd() { return JAWTWin32DrawingSurfaceInfo.nhwnd(address()); }
+        public @NativeType("HWND") long hwnd() { return JAWTWin32DrawingSurfaceInfo.nhwnd(address()); }
         /** @return the value of the {@code hbitmap} field. */
-        @NativeType("HBITMAP")
-        public long hbitmap() { return JAWTWin32DrawingSurfaceInfo.nhbitmap(address()); }
+        public @NativeType("HBITMAP") long hbitmap() { return JAWTWin32DrawingSurfaceInfo.nhbitmap(address()); }
         /** @return a {@link ByteBuffer} view of the data pointed to by the {@code pbits} field. */
-        @NativeType("void *")
-        public ByteBuffer pbits(int capacity) { return JAWTWin32DrawingSurfaceInfo.npbits(address(), capacity); }
+        public @NativeType("void *") ByteBuffer pbits(int capacity) { return JAWTWin32DrawingSurfaceInfo.npbits(address(), capacity); }
         /** @return the value of the {@code hdc} field. */
-        @NativeType("HDC")
-        public long hdc() { return JAWTWin32DrawingSurfaceInfo.nhdc(address()); }
+        public @NativeType("HDC") long hdc() { return JAWTWin32DrawingSurfaceInfo.nhdc(address()); }
         /** @return the value of the {@code hpalette} field. */
-        @NativeType("HPALETTE")
-        public long hpalette() { return JAWTWin32DrawingSurfaceInfo.nhpalette(address()); }
+        public @NativeType("HPALETTE") long hpalette() { return JAWTWin32DrawingSurfaceInfo.nhpalette(address()); }
 
     }
 

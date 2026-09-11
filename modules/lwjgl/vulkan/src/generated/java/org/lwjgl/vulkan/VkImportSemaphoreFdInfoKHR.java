@@ -13,7 +13,6 @@ import org.lwjgl.*;
 import org.lwjgl.system.*;
 
 import static org.lwjgl.system.MemoryUtil.*;
-import static org.lwjgl.system.MemoryStack.*;
 
 /**
  * <pre>{@code
@@ -44,7 +43,7 @@ public class VkImportSemaphoreFdInfoKHR extends Struct<VkImportSemaphoreFdInfoKH
         FD;
 
     static {
-        Layout layout = __struct(
+        var layout = __struct(
             __member(4),
             __member(POINTER_SIZE),
             __member(8),
@@ -80,27 +79,23 @@ public class VkImportSemaphoreFdInfoKHR extends Struct<VkImportSemaphoreFdInfoKH
      * <p>The created instance holds a strong reference to the container object.</p>
      */
     public VkImportSemaphoreFdInfoKHR(ByteBuffer container) {
-        super(memAddress(container), __checkContainer(container, SIZEOF));
+        __checkContainer(container, SIZEOF);
+        super(memAddress(container), container);
     }
 
     @Override
     public int sizeof() { return SIZEOF; }
 
     /** @return the value of the {@code sType} field. */
-    @NativeType("VkStructureType")
-    public int sType() { return nsType(address()); }
+    public @NativeType("VkStructureType") int sType() { return nsType(address()); }
     /** @return the value of the {@code pNext} field. */
-    @NativeType("void const *")
-    public long pNext() { return npNext(address()); }
+    public @NativeType("void const *") long pNext() { return npNext(address()); }
     /** @return the value of the {@code semaphore} field. */
-    @NativeType("VkSemaphore")
-    public long semaphore() { return nsemaphore(address()); }
+    public @NativeType("VkSemaphore") long semaphore() { return nsemaphore(address()); }
     /** @return the value of the {@code flags} field. */
-    @NativeType("VkSemaphoreImportFlags")
-    public int flags() { return nflags(address()); }
+    public @NativeType("VkSemaphoreImportFlags") int flags() { return nflags(address()); }
     /** @return the value of the {@code handleType} field. */
-    @NativeType("VkExternalSemaphoreHandleTypeFlagBits")
-    public int handleType() { return nhandleType(address()); }
+    public @NativeType("VkExternalSemaphoreHandleTypeFlagBits") int handleType() { return nhandleType(address()); }
     /** @return the value of the {@code fd} field. */
     public int fd() { return nfd(address()); }
 
@@ -134,7 +129,6 @@ public class VkImportSemaphoreFdInfoKHR extends Struct<VkImportSemaphoreFdInfoKH
         flags(flags);
         handleType(handleType);
         fd(fd);
-
         return this;
     }
 
@@ -164,7 +158,7 @@ public class VkImportSemaphoreFdInfoKHR extends Struct<VkImportSemaphoreFdInfoKH
 
     /** Returns a new {@code VkImportSemaphoreFdInfoKHR} instance allocated with {@link BufferUtils}. */
     public static VkImportSemaphoreFdInfoKHR create() {
-        ByteBuffer container = BufferUtils.createByteBuffer(SIZEOF);
+        var container = BufferUtils.createByteBuffer(SIZEOF);
         return new VkImportSemaphoreFdInfoKHR(memAddress(container), container);
     }
 
@@ -202,7 +196,7 @@ public class VkImportSemaphoreFdInfoKHR extends Struct<VkImportSemaphoreFdInfoKH
      * @param capacity the buffer capacity
      */
     public static VkImportSemaphoreFdInfoKHR.Buffer create(int capacity) {
-        ByteBuffer container = __create(capacity, SIZEOF);
+        var container = __create(capacity, SIZEOF);
         return new Buffer(memAddress(container), container, -1, 0, capacity, capacity);
     }
 
@@ -261,17 +255,17 @@ public class VkImportSemaphoreFdInfoKHR extends Struct<VkImportSemaphoreFdInfoKH
 
     // -----------------------------------
 
-    /** Unsafe version of {@link #sType}. */
+    /** Unsafe version of {@link #sType() sType}. */
     public static int nsType(long struct) { return memGetInt(struct + VkImportSemaphoreFdInfoKHR.STYPE); }
-    /** Unsafe version of {@link #pNext}. */
+    /** Unsafe version of {@link #pNext() pNext}. */
     public static long npNext(long struct) { return memGetAddress(struct + VkImportSemaphoreFdInfoKHR.PNEXT); }
-    /** Unsafe version of {@link #semaphore}. */
+    /** Unsafe version of {@link #semaphore() semaphore}. */
     public static long nsemaphore(long struct) { return memGetLong(struct + VkImportSemaphoreFdInfoKHR.SEMAPHORE); }
-    /** Unsafe version of {@link #flags}. */
+    /** Unsafe version of {@link #flags() flags}. */
     public static int nflags(long struct) { return memGetInt(struct + VkImportSemaphoreFdInfoKHR.FLAGS); }
-    /** Unsafe version of {@link #handleType}. */
+    /** Unsafe version of {@link #handleType() handleType}. */
     public static int nhandleType(long struct) { return memGetInt(struct + VkImportSemaphoreFdInfoKHR.HANDLETYPE); }
-    /** Unsafe version of {@link #fd}. */
+    /** Unsafe version of {@link #fd() fd}. */
     public static int nfd(long struct) { return memGetInt(struct + VkImportSemaphoreFdInfoKHR.FD); }
 
     /** Unsafe version of {@link #sType(int) sType}. */
@@ -331,20 +325,15 @@ public class VkImportSemaphoreFdInfoKHR extends Struct<VkImportSemaphoreFdInfoKH
         }
 
         /** @return the value of the {@code sType} field. */
-        @NativeType("VkStructureType")
-        public int sType() { return VkImportSemaphoreFdInfoKHR.nsType(address()); }
+        public @NativeType("VkStructureType") int sType() { return VkImportSemaphoreFdInfoKHR.nsType(address()); }
         /** @return the value of the {@code pNext} field. */
-        @NativeType("void const *")
-        public long pNext() { return VkImportSemaphoreFdInfoKHR.npNext(address()); }
+        public @NativeType("void const *") long pNext() { return VkImportSemaphoreFdInfoKHR.npNext(address()); }
         /** @return the value of the {@code semaphore} field. */
-        @NativeType("VkSemaphore")
-        public long semaphore() { return VkImportSemaphoreFdInfoKHR.nsemaphore(address()); }
+        public @NativeType("VkSemaphore") long semaphore() { return VkImportSemaphoreFdInfoKHR.nsemaphore(address()); }
         /** @return the value of the {@code flags} field. */
-        @NativeType("VkSemaphoreImportFlags")
-        public int flags() { return VkImportSemaphoreFdInfoKHR.nflags(address()); }
+        public @NativeType("VkSemaphoreImportFlags") int flags() { return VkImportSemaphoreFdInfoKHR.nflags(address()); }
         /** @return the value of the {@code handleType} field. */
-        @NativeType("VkExternalSemaphoreHandleTypeFlagBits")
-        public int handleType() { return VkImportSemaphoreFdInfoKHR.nhandleType(address()); }
+        public @NativeType("VkExternalSemaphoreHandleTypeFlagBits") int handleType() { return VkImportSemaphoreFdInfoKHR.nhandleType(address()); }
         /** @return the value of the {@code fd} field. */
         public int fd() { return VkImportSemaphoreFdInfoKHR.nfd(address()); }
 

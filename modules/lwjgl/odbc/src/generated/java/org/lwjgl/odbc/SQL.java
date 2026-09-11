@@ -7,96 +7,128 @@ package org.lwjgl.odbc;
 
 import org.jspecify.annotations.*;
 
+import java.lang.invoke.*;
 import java.nio.*;
 
 import org.lwjgl.*;
-
 import org.lwjgl.system.*;
+import org.lwjgl.system.ffm.*;
 
 import static org.lwjgl.system.APIUtil.*;
 import static org.lwjgl.system.Checks.*;
-import static org.lwjgl.system.JNI.*;
 import static org.lwjgl.system.MemoryStack.*;
 import static org.lwjgl.system.MemoryUtil.*;
+import static org.lwjgl.system.ffm.FFM.*;
 
 public class SQL {
 
     private static final SharedLibrary ODBC = Library.loadNative(SQL.class, "org.lwjgl.odbc", Configuration.ODBC_LIBRARY_NAME, "odbc32", "odbc");
 
-    /** Contains the function pointers loaded from the odbc {@link SharedLibrary}. */
-    public static final class Functions {
+    static final FFMConfig LIBRARY_CONFIG = apiGetFFMConfig(ODBC, MethodHandles.lookup());
 
-        private Functions() {}
+    public static final Binding $ = ffmGenerate(Binding.class, LIBRARY_CONFIG);
 
-        /** Function address. */
-        public static final long
-            AllocHandle      = apiGetFunctionAddress(ODBC, "SQLAllocHandle"),
-            Connect          = apiGetFunctionAddress(ODBC, "SQLConnectW"),
-            DataSources      = apiGetFunctionAddressOptional(ODBC, "SQLDataSourcesW"),
-            GetInfo          = apiGetFunctionAddress(ODBC, "SQLGetInfoW"),
-            GetFunctions     = apiGetFunctionAddress(ODBC, "SQLGetFunctions"),
-            GetTypeInfo      = apiGetFunctionAddress(ODBC, "SQLGetTypeInfoW"),
-            SetConnectAttr   = apiGetFunctionAddress(ODBC, "SQLSetConnectAttrW"),
-            GetConnectAttr   = apiGetFunctionAddress(ODBC, "SQLGetConnectAttrW"),
-            SetEnvAttr       = apiGetFunctionAddress(ODBC, "SQLSetEnvAttr"),
-            GetEnvAttr       = apiGetFunctionAddress(ODBC, "SQLGetEnvAttr"),
-            SetStmtAttr      = apiGetFunctionAddress(ODBC, "SQLSetStmtAttrW"),
-            GetStmtAttr      = apiGetFunctionAddress(ODBC, "SQLGetStmtAttrW"),
-            GetDescField     = apiGetFunctionAddress(ODBC, "SQLGetDescFieldW"),
-            GetDescRec       = apiGetFunctionAddress(ODBC, "SQLGetDescRecW"),
-            SetDescField     = apiGetFunctionAddress(ODBC, "SQLSetDescFieldW"),
-            SetDescRec       = apiGetFunctionAddress(ODBC, "SQLSetDescRec"),
-            CopyDesc         = apiGetFunctionAddress(ODBC, "SQLCopyDesc"),
-            Prepare          = apiGetFunctionAddress(ODBC, "SQLPrepareW"),
-            GetCursorName    = apiGetFunctionAddress(ODBC, "SQLGetCursorNameW"),
-            SetCursorName    = apiGetFunctionAddress(ODBC, "SQLSetCursorNameW"),
-            Execute          = apiGetFunctionAddress(ODBC, "SQLExecute"),
-            ExecDirect       = apiGetFunctionAddress(ODBC, "SQLExecDirectW"),
-            ParamData        = apiGetFunctionAddress(ODBC, "SQLParamData"),
-            PutData          = apiGetFunctionAddress(ODBC, "SQLPutData"),
-            RowCount         = apiGetFunctionAddress(ODBC, "SQLRowCount"),
-            NumResultCols    = apiGetFunctionAddress(ODBC, "SQLNumResultCols"),
-            DescribeCol      = apiGetFunctionAddress(ODBC, "SQLDescribeColW"),
-            ColAttribute     = apiGetFunctionAddress(ODBC, "SQLColAttributeW"),
-            BindCol          = apiGetFunctionAddress(ODBC, "SQLBindCol"),
-            Fetch            = apiGetFunctionAddress(ODBC, "SQLFetch"),
-            FetchScroll      = apiGetFunctionAddress(ODBC, "SQLFetchScroll"),
-            GetData          = apiGetFunctionAddress(ODBC, "SQLGetData"),
-            GetDiagField     = apiGetFunctionAddress(ODBC, "SQLGetDiagFieldW"),
-            GetDiagRec       = apiGetFunctionAddress(ODBC, "SQLGetDiagRecW"),
-            FreeStmt         = apiGetFunctionAddress(ODBC, "SQLFreeStmt"),
-            CloseCursor      = apiGetFunctionAddress(ODBC, "SQLCloseCursor"),
-            Cancel           = apiGetFunctionAddress(ODBC, "SQLCancel"),
-            CancelHandle     = apiGetFunctionAddressOptional(ODBC, "SQLCancelHandle"),
-            EndTran          = apiGetFunctionAddress(ODBC, "SQLEndTran"),
-            Disconnect       = apiGetFunctionAddress(ODBC, "SQLDisconnect"),
-            FreeHandle       = apiGetFunctionAddress(ODBC, "SQLFreeHandle"),
-            CompleteAsync    = apiGetFunctionAddressOptional(ODBC, "SQLCompleteAsync"),
-            Columns          = apiGetFunctionAddress(ODBC, "SQLColumnsW"),
-            SpecialColumns   = apiGetFunctionAddress(ODBC, "SQLSpecialColumnsW"),
-            Statistics       = apiGetFunctionAddress(ODBC, "SQLStatisticsW"),
-            Tables           = apiGetFunctionAddress(ODBC, "SQLTablesW"),
-            Transact         = apiGetFunctionAddressOptional(ODBC, "SQLTransact"),
-            DriverConnect    = apiGetFunctionAddress(ODBC, "SQLDriverConnectW"),
-            BrowseConnect    = apiGetFunctionAddress(ODBC, "SQLBrowseConnectW"),
-            BulkOperations   = apiGetFunctionAddress(ODBC, "SQLBulkOperations"),
-            ColumnPrivileges = apiGetFunctionAddress(ODBC, "SQLColumnPrivilegesW"),
-            DescribeParam    = apiGetFunctionAddress(ODBC, "SQLDescribeParam"),
-            ExtendedFetch    = apiGetFunctionAddress(ODBC, "SQLExtendedFetch"),
-            ForeignKeys      = apiGetFunctionAddress(ODBC, "SQLForeignKeysW"),
-            MoreResults      = apiGetFunctionAddress(ODBC, "SQLMoreResults"),
-            NativeSql        = apiGetFunctionAddress(ODBC, "SQLNativeSqlW"),
-            NumParams        = apiGetFunctionAddress(ODBC, "SQLNumParams"),
-            ParamOptions     = apiGetFunctionAddress(ODBC, "SQLParamOptions"),
-            PrimaryKeys      = apiGetFunctionAddress(ODBC, "SQLPrimaryKeysW"),
-            ProcedureColumns = apiGetFunctionAddress(ODBC, "SQLProcedureColumnsW"),
-            Procedures       = apiGetFunctionAddress(ODBC, "SQLProceduresW"),
-            SetPos           = apiGetFunctionAddress(ODBC, "SQLSetPos"),
-            TablePrivileges  = apiGetFunctionAddress(ODBC, "SQLTablePrivilegesW"),
-            Drivers          = apiGetFunctionAddressOptional(ODBC, "SQLDriversW"),
-            BindParameter    = apiGetFunctionAddress(ODBC, "SQLBindParameter"),
-            AllocHandleStd   = apiGetFunctionAddressOptional(ODBC, "SQLAllocHandleStd");
-
+    @FFMPrefix("SQL")
+    public interface Binding {
+        short AllocHandle(short HandleType, @FFMNullable @FFMPointer long InputHandle, @FFMPointer long OutputHandle);
+        @FFMName("SQLConnectW")
+        short Connect(@FFMPointer long ConnectionHandle, @FFMPointer long ServerName, short NameLength1, @FFMPointer long UserName, short NameLength2, @FFMPointer long Authentication, short NameLength3);
+        @FFMName("SQLDataSourcesW")
+        short DataSources(@FFMPointer long EnvironmentHandle, @FFMUnsigned short Direction, @FFMNullable @FFMPointer long ServerName, short BufferLength1, @FFMPointer long NameLength1Ptr, @FFMNullable @FFMPointer long Description, short BufferLength2, @FFMPointer long NameLength2Ptr);
+        @FFMName("SQLGetInfoW")
+        short GetInfo(@FFMPointer long ConnectionHandle, @FFMUnsigned short InfoType, @FFMNullable @FFMPointer long InfoValuePtr, short BufferLength, @FFMNullable @FFMPointer long StringLengthPtr);
+        short GetFunctions(@FFMPointer long ConnectionHandle, @FFMUnsigned short FunctionId, @FFMPointer long SupportedPtr);
+        @FFMName("SQLGetTypeInfoW")
+        short GetTypeInfo(@FFMPointer long StatementHandle, short DataType);
+        @FFMName("SQLSetConnectAttrW")
+        short SetConnectAttr(@FFMPointer long ConnectionHandle, int Attribute, @FFMNullable @FFMPointer long Value, int StringLength);
+        @FFMName("SQLGetConnectAttrW")
+        short GetConnectAttr(@FFMPointer long ConnectionHandle, int Attribute, @FFMNullable @FFMPointer long ValuePtr, int BufferLength, @FFMPointer long StringLengthPtr);
+        short SetEnvAttr(@FFMNullable @FFMPointer long EnvironmentHandle, int Attribute, @FFMNullable @FFMPointer long Value, int StringLength);
+        short GetEnvAttr(@FFMPointer long EnvironmentHandle, int Attribute, @FFMNullable @FFMPointer long ValuePtr, int BufferLength, @FFMPointer long StringLengthPtr);
+        @FFMName("SQLSetStmtAttrW")
+        short SetStmtAttr(@FFMPointer long StatementHandle, int Attribute, @FFMNullable @FFMPointer long Value, int StringLength);
+        @FFMName("SQLGetStmtAttrW")
+        short GetStmtAttr(@FFMPointer long StatementHandle, int Attribute, @FFMNullable @FFMPointer long ValuePtr, int BufferLength, @FFMNullable @FFMPointer long StringLengthPtr);
+        @FFMName("SQLGetDescFieldW")
+        short GetDescField(@FFMPointer long DescriptorHandle, short RecNumber, short FieldIdentifier, @FFMNullable @FFMPointer long ValuePtr, int BufferLength, @FFMNullable @FFMPointer long StringLengthPtr);
+        @FFMName("SQLGetDescRecW")
+        short GetDescRec(@FFMPointer long DescriptorHandle, short RecNumber, @FFMNullable @FFMPointer long Name, short BufferLength, @FFMNullable @FFMPointer long StringLengthPtr, @FFMNullable @FFMPointer long TypePtr, @FFMNullable @FFMPointer long SubTypePtr, @FFMNullable @FFMPointer long LengthPtr, @FFMNullable @FFMPointer long PrecisionPtr, @FFMNullable @FFMPointer long ScalePtr, @FFMNullable @FFMPointer long NullablePtr);
+        @FFMName("SQLSetDescFieldW")
+        short SetDescField(@FFMPointer long DescriptorHandle, short RecNumber, short FieldIdentifier, @FFMPointer long ValuePtr, int BufferLength);
+        short SetDescRec(@FFMPointer long DescriptorHandle, short RecNumber, short Type, short SubType, long Length, short Precision, short Scale, @FFMNullable @FFMPointer long DataPtr, @FFMNullable @FFMPointer long StringLengthPtr, @FFMNullable @FFMPointer long IndicatorPtr);
+        short CopyDesc(@FFMPointer long SourceDescHandle, @FFMPointer long TargetDescHandle);
+        @FFMName("SQLPrepareW")
+        short Prepare(@FFMPointer long StatementHandle, @FFMPointer long StatementText, int TextLength);
+        @FFMName("SQLGetCursorNameW")
+        short GetCursorName(@FFMPointer long StatementHandle, @FFMNullable @FFMPointer long CursorName, short BufferLength, @FFMPointer long NameLengthPtr);
+        @FFMName("SQLSetCursorNameW")
+        short SetCursorName(@FFMPointer long StatementHandle, @FFMPointer long CursorName, short NameLength);
+        short Execute(@FFMPointer long StatementHandle);
+        @FFMName("SQLExecDirectW")
+        short ExecDirect(@FFMPointer long StatementHandle, @FFMPointer long StatementText, int TextLength);
+        short ParamData(@FFMPointer long StatementHandle, @FFMPointer long ValuePtrPtr);
+        short PutData(@FFMPointer long StatementHandle, @FFMPointer long DataPtr, long StrLen_or_Ind);
+        short RowCount(@FFMPointer long StatementHandle, @FFMPointer long RowCountPtr);
+        short NumResultCols(@FFMPointer long StatementHandle, @FFMPointer long ColumnCountPtr);
+        @FFMName("SQLDescribeColW")
+        short DescribeCol(@FFMPointer long StatementHandle, @FFMUnsigned short ColumnNumber, @FFMNullable @FFMPointer long ColumnName, short BufferLength, @FFMPointer long NameLengthPtr, @FFMPointer long DataTypePtr, @FFMPointer long ColumnSizePtr, @FFMPointer long DecimalDigitsPtr, @FFMPointer long NullablePtr);
+        @FFMName("SQLColAttributeW")
+        short ColAttribute(@FFMPointer long StatementHandle, @FFMUnsigned short ColumnNumber, @FFMUnsigned short FieldIdentifier, @FFMNullable @FFMPointer long CharacterAttributePtr, short BufferLength, @FFMPointer long StringLengthPtr, @FFMPointer long NumericAttributePtr);
+        short BindCol(@FFMPointer long StatementHandle, @FFMUnsigned short ColumnNumber, short TargetType, @FFMNullable @FFMPointer long TargetValuePtr, long BufferLength, @FFMNullable @FFMPointer long StrLen_or_Ind);
+        short Fetch(@FFMPointer long StatementHandle);
+        short FetchScroll(@FFMPointer long StatementHandle, short FetchOrientation, long FetchOffset);
+        short GetData(@FFMPointer long StatementHandle, @FFMUnsigned short Col_or_Param_Num, short TargetType, @FFMPointer long TargetValuePtr, long BufferLength, @FFMPointer long StrLen_or_IndPtr);
+        @FFMName("SQLGetDiagFieldW")
+        short GetDiagField(short HandleType, @FFMPointer long Handle, short RecNumber, short DiagIdentifier, @FFMNullable @FFMPointer long DiagInfoPtr, short BufferLength, @FFMPointer long StringLengthPtr);
+        @FFMName("SQLGetDiagRecW")
+        short GetDiagRec(short HandleType, @FFMPointer long Handle, short RecNumber, @FFMPointer long SQLState, @FFMPointer long NativeErrorPtr, @FFMNullable @FFMPointer long MessageText, short BufferLength, @FFMPointer long TextLengthPtr);
+        short FreeStmt(@FFMPointer long StatementHandle, @FFMUnsigned short Option);
+        short CloseCursor(@FFMPointer long StatementHandle);
+        short Cancel(@FFMPointer long StatementHandle);
+        short CancelHandle(short HandleType, @FFMPointer long Handle);
+        short EndTran(short HandleType, @FFMPointer long Handle, short CompletionType);
+        short Disconnect(@FFMPointer long ConnectionHandle);
+        short FreeHandle(short HandleType, @FFMPointer long Handle);
+        short CompleteAsync(short HandleType, @FFMPointer long Handle, @FFMPointer long AsyncRetCodePtr);
+        @FFMName("SQLColumnsW")
+        short Columns(@FFMPointer long StatementHandle, @FFMNullable @FFMPointer long CatalogName, short NameLength1, @FFMNullable @FFMPointer long SchemaName, short NameLength2, @FFMNullable @FFMPointer long TableName, short NameLength3, @FFMNullable @FFMPointer long ColumnName, short NameLength4);
+        @FFMName("SQLSpecialColumnsW")
+        short SpecialColumns(@FFMPointer long StatementHandle, @FFMUnsigned short IdentifierType, @FFMNullable @FFMPointer long CatalogName, short NameLength1, @FFMNullable @FFMPointer long SchemaName, short NameLength2, @FFMNullable @FFMPointer long TableName, short NameLength3, @FFMUnsigned short Scope, @FFMUnsigned short Nullable);
+        @FFMName("SQLStatisticsW")
+        short Statistics(@FFMPointer long StatementHandle, @FFMNullable @FFMPointer long CatalogName, short NameLength1, @FFMNullable @FFMPointer long SchemaName, short NameLength2, @FFMNullable @FFMPointer long TableName, short NameLength3, @FFMUnsigned short Unique, @FFMUnsigned short Reserved);
+        @FFMName("SQLTablesW")
+        short Tables(@FFMPointer long StatementHandle, @FFMNullable @FFMPointer long CatalogName, short NameLength1, @FFMNullable @FFMPointer long SchemaName, short NameLength2, @FFMNullable @FFMPointer long TableName, short NameLength3, @FFMNullable @FFMPointer long TableType, short NameLength4);
+        short Transact(@FFMPointer long EnvironmentHandle, @FFMPointer long ConnectionHandle, @FFMUnsigned short CompletionType);
+        @FFMName("SQLDriverConnectW")
+        short DriverConnect(@FFMPointer long ConnectionHandle, @FFMNullable @FFMPointer long WindowHandle, @FFMPointer long InConnectionString, short StringLength1, @FFMNullable @FFMPointer long OutConnectionString, short BufferLength, @FFMNullable @FFMPointer long StringLength2Ptr, @FFMUnsigned short DriverCompletion);
+        @FFMName("SQLBrowseConnectW")
+        short BrowseConnect(@FFMPointer long ConnectionHandle, @FFMPointer long InConnectionString, short StringLength1, @FFMNullable @FFMPointer long OutConnectionString, short BufferLength, @FFMNullable @FFMPointer long StringLength2Ptr);
+        short BulkOperations(@FFMPointer long StatementHandle, @FFMUnsigned short Operation);
+        @FFMName("SQLColumnPrivilegesW")
+        short ColumnPrivileges(@FFMPointer long hstmt, @FFMNullable @FFMPointer long szCatalogName, short cchCatalogName, @FFMNullable @FFMPointer long szSchemaName, short cchSchemaName, @FFMNullable @FFMPointer long szTableName, short cchTableName, @FFMNullable @FFMPointer long szColumnName, short cchColumnName);
+        short DescribeParam(@FFMPointer long StatementHandle, @FFMUnsigned short ParameterNumber, @FFMNullable @FFMPointer long DataTypePtr, @FFMNullable @FFMPointer long ParameterSizePtr, @FFMNullable @FFMPointer long DecimalDigitsPtr, @FFMNullable @FFMPointer long NullablePtr);
+        short ExtendedFetch(@FFMPointer long hstmt, @FFMUnsigned short fFetchType, long irow, @FFMNullable @FFMPointer long pcrow, @FFMNullable @FFMPointer long rgfRowStatus);
+        @FFMName("SQLForeignKeysW")
+        short ForeignKeys(@FFMPointer long hstmt, @FFMNullable @FFMPointer long szPkCatalogName, short cchPkCatalogName, @FFMNullable @FFMPointer long szPkSchemaName, short cchPkSchemaName, @FFMNullable @FFMPointer long szPkTableName, short cchPkTableName, @FFMNullable @FFMPointer long szFkCatalogName, short cchFkCatalogName, @FFMNullable @FFMPointer long szFkSchemaName, short cchFkSchemaName, @FFMNullable @FFMPointer long szFkTableName, short cchFkTableName);
+        short MoreResults(@FFMPointer long StatementHandle);
+        @FFMName("SQLNativeSqlW")
+        short NativeSql(@FFMPointer long ConnectionHandle, @FFMPointer long InStatementText, int TextLength1, @FFMNullable @FFMPointer long OutStatementText, int BufferLength, @FFMPointer long TextLength2Ptr);
+        short NumParams(@FFMPointer long StatementHandle, @FFMNullable @FFMPointer long ParameterCountPtr);
+        short ParamOptions(@FFMPointer long hstmt, long crow, @FFMPointer long pirow);
+        @FFMName("SQLPrimaryKeysW")
+        short PrimaryKeys(@FFMPointer long hstmt, @FFMNullable @FFMPointer long szCatalogName, short cchCatalogName, @FFMNullable @FFMPointer long szSchemaName, short cchSchemaName, @FFMNullable @FFMPointer long szTableName, short cchTableName);
+        @FFMName("SQLProcedureColumnsW")
+        short ProcedureColumns(@FFMPointer long hstmt, @FFMNullable @FFMPointer long szCatalogName, short cchCatalogName, @FFMNullable @FFMPointer long szSchemaName, short cchSchemaName, @FFMNullable @FFMPointer long szProcName, short cchProcName, @FFMNullable @FFMPointer long szColumnName, short cchColumnName);
+        @FFMName("SQLProceduresW")
+        short Procedures(@FFMPointer long hstmt, @FFMNullable @FFMPointer long szCatalogName, short cchCatalogName, @FFMNullable @FFMPointer long szSchemaName, short cchSchemaName, @FFMNullable @FFMPointer long szProcName, short cchProcName);
+        short SetPos(@FFMPointer long StatementHandle, long RowNumber, @FFMUnsigned short Operation, @FFMUnsigned short LockType);
+        @FFMName("SQLTablePrivilegesW")
+        short TablePrivileges(@FFMPointer long hstmt, @FFMNullable @FFMPointer long szCatalogName, short cchCatalogName, @FFMNullable @FFMPointer long szSchemaName, short cchSchemaName, @FFMNullable @FFMPointer long szTableName, short cchTableName);
+        @FFMName("SQLDriversW")
+        short Drivers(@FFMPointer long EnvironmentHandle, @FFMUnsigned short Direction, @FFMNullable @FFMPointer long DriverDescription, short BufferLength1, @FFMNullable @FFMPointer long DescriptionLengthPtr, @FFMNullable @FFMPointer long DriverAttributes, short BufferLength2, @FFMNullable @FFMPointer long AttributesLengthPtr);
+        short BindParameter(@FFMPointer long StatementHandle, @FFMUnsigned short ParameterNumber, short InputOutputType, short ValueType, short ParameterType, long ColumnSize, short DecimalDigits, @FFMNullable @FFMPointer long ParameterValuePtr, long BufferLength, @FFMNullable @FFMPointer long StrLen_or_IndPtr);
+        short AllocHandleStd(short fHandleType, @FFMPointer long hInput, @FFMPointer long phOutput);
     }
 
     /** Returns the odbc {@link SharedLibrary}. */
@@ -1855,49 +1887,32 @@ public class SQL {
     // --- [ SQLAllocHandle ] ---
 
     /** {@code SQLRETURN SQLAllocHandle(SQLSMALLINT HandleType, SQLHANDLE InputHandle, SQLHANDLE * OutputHandle)} */
-    public static short nSQLAllocHandle(short HandleType, long InputHandle, long OutputHandle) {
-        long __functionAddress = Functions.AllocHandle;
-        return callSPPS(HandleType, InputHandle, OutputHandle, __functionAddress);
-    }
-
-    /** {@code SQLRETURN SQLAllocHandle(SQLSMALLINT HandleType, SQLHANDLE InputHandle, SQLHANDLE * OutputHandle)} */
-    @NativeType("SQLRETURN")
-    public static short SQLAllocHandle(@NativeType("SQLSMALLINT") short HandleType, @NativeType("SQLHANDLE") long InputHandle, @NativeType("SQLHANDLE *") PointerBuffer OutputHandle) {
+    public static @NativeType("SQLRETURN") short SQLAllocHandle(@NativeType("SQLSMALLINT") short HandleType, @NativeType("SQLHANDLE") long InputHandle, @NativeType("SQLHANDLE *") PointerBuffer OutputHandle) {
         if (CHECKS) {
             check(OutputHandle, 1);
         }
-        return nSQLAllocHandle(HandleType, InputHandle, memAddress(OutputHandle));
+        return $.AllocHandle(HandleType, InputHandle, memAddress(OutputHandle));
     }
 
     // --- [ SQLConnect ] ---
 
     /** {@code SQLRETURN SQLConnect(SQLHDBC ConnectionHandle, SQLWCHAR * ServerName, SQLSMALLINT NameLength1, SQLWCHAR * UserName, SQLSMALLINT NameLength2, SQLWCHAR * Authentication, SQLSMALLINT NameLength3)} */
-    public static short nSQLConnect(long ConnectionHandle, long ServerName, short NameLength1, long UserName, short NameLength2, long Authentication, short NameLength3) {
-        long __functionAddress = Functions.Connect;
-        if (CHECKS) {
-            check(ConnectionHandle);
-        }
-        return callPPSPSPSS(ConnectionHandle, ServerName, NameLength1, UserName, NameLength2, Authentication, NameLength3, __functionAddress);
+    public static @NativeType("SQLRETURN") short SQLConnect(@NativeType("SQLHDBC") long ConnectionHandle, @NativeType("SQLWCHAR *") ByteBuffer ServerName, @NativeType("SQLWCHAR *") ByteBuffer UserName, @NativeType("SQLWCHAR *") ByteBuffer Authentication) {
+        return $.Connect(ConnectionHandle, memAddress(ServerName), (short)(ServerName.remaining() >> 1), memAddress(UserName), (short)(UserName.remaining() >> 1), memAddress(Authentication), (short)(Authentication.remaining() >> 1));
     }
 
     /** {@code SQLRETURN SQLConnect(SQLHDBC ConnectionHandle, SQLWCHAR * ServerName, SQLSMALLINT NameLength1, SQLWCHAR * UserName, SQLSMALLINT NameLength2, SQLWCHAR * Authentication, SQLSMALLINT NameLength3)} */
-    @NativeType("SQLRETURN")
-    public static short SQLConnect(@NativeType("SQLHDBC") long ConnectionHandle, @NativeType("SQLWCHAR *") ByteBuffer ServerName, @NativeType("SQLWCHAR *") ByteBuffer UserName, @NativeType("SQLWCHAR *") ByteBuffer Authentication) {
-        return nSQLConnect(ConnectionHandle, memAddress(ServerName), (short)(ServerName.remaining() >> 1), memAddress(UserName), (short)(UserName.remaining() >> 1), memAddress(Authentication), (short)(Authentication.remaining() >> 1));
-    }
-
-    /** {@code SQLRETURN SQLConnect(SQLHDBC ConnectionHandle, SQLWCHAR * ServerName, SQLSMALLINT NameLength1, SQLWCHAR * UserName, SQLSMALLINT NameLength2, SQLWCHAR * Authentication, SQLSMALLINT NameLength3)} */
-    @NativeType("SQLRETURN")
-    public static short SQLConnect(@NativeType("SQLHDBC") long ConnectionHandle, @NativeType("SQLWCHAR *") CharSequence ServerName, @NativeType("SQLWCHAR *") CharSequence UserName, @NativeType("SQLWCHAR *") CharSequence Authentication) {
-        MemoryStack stack = stackGet(); int stackPointer = stack.getPointer();
+    public static @NativeType("SQLRETURN") short SQLConnect(@NativeType("SQLHDBC") long ConnectionHandle, @NativeType("SQLWCHAR *") CharSequence ServerName, @NativeType("SQLWCHAR *") CharSequence UserName, @NativeType("SQLWCHAR *") CharSequence Authentication) {
+        var stack = stackGet();
+        var stackPointer = stack.getPointer();
         try {
-            int ServerNameEncodedLength = stack.nUTF16(ServerName, false);
-            long ServerNameEncoded = stack.getPointerAddress();
-            int UserNameEncodedLength = stack.nUTF16(UserName, false);
-            long UserNameEncoded = stack.getPointerAddress();
-            int AuthenticationEncodedLength = stack.nUTF16(Authentication, false);
-            long AuthenticationEncoded = stack.getPointerAddress();
-            return nSQLConnect(ConnectionHandle, ServerNameEncoded, (short)(ServerNameEncodedLength >> 1), UserNameEncoded, (short)(UserNameEncodedLength >> 1), AuthenticationEncoded, (short)(AuthenticationEncodedLength >> 1));
+            var ServerNameEncodedLength = stack.nUTF16(ServerName, false);
+            var ServerNameEncoded = stack.getPointerAddress();
+            var UserNameEncodedLength = stack.nUTF16(UserName, false);
+            var UserNameEncoded = stack.getPointerAddress();
+            var AuthenticationEncodedLength = stack.nUTF16(Authentication, false);
+            var AuthenticationEncoded = stack.getPointerAddress();
+            return $.Connect(ConnectionHandle, ServerNameEncoded, (short)(ServerNameEncodedLength >> 1), UserNameEncoded, (short)(UserNameEncodedLength >> 1), AuthenticationEncoded, (short)(AuthenticationEncodedLength >> 1));
         } finally {
             stack.setPointer(stackPointer);
         }
@@ -1906,246 +1921,130 @@ public class SQL {
     // --- [ SQLDataSources ] ---
 
     /** {@code SQLRETURN SQLDataSources(SQLHENV EnvironmentHandle, SQLUSMALLINT Direction, SQLWCHAR * ServerName, SQLSMALLINT BufferLength1, SQLSMALLINT * NameLength1Ptr, SQLWCHAR * Description, SQLSMALLINT BufferLength2, SQLSMALLINT * NameLength2Ptr)} */
-    public static short nSQLDataSources(long EnvironmentHandle, short Direction, long ServerName, short BufferLength1, long NameLength1Ptr, long Description, short BufferLength2, long NameLength2Ptr) {
-        long __functionAddress = Functions.DataSources;
-        if (CHECKS) {
-            check(__functionAddress);
-            check(EnvironmentHandle);
-        }
-        return callPCPSPPSPS(EnvironmentHandle, Direction, ServerName, BufferLength1, NameLength1Ptr, Description, BufferLength2, NameLength2Ptr, __functionAddress);
-    }
-
-    /** {@code SQLRETURN SQLDataSources(SQLHENV EnvironmentHandle, SQLUSMALLINT Direction, SQLWCHAR * ServerName, SQLSMALLINT BufferLength1, SQLSMALLINT * NameLength1Ptr, SQLWCHAR * Description, SQLSMALLINT BufferLength2, SQLSMALLINT * NameLength2Ptr)} */
-    @NativeType("SQLRETURN")
-    public static short SQLDataSources(@NativeType("SQLHENV") long EnvironmentHandle, @NativeType("SQLUSMALLINT") short Direction, @NativeType("SQLWCHAR *") @Nullable ByteBuffer ServerName, @NativeType("SQLSMALLINT *") ShortBuffer NameLength1Ptr, @NativeType("SQLWCHAR *") @Nullable ByteBuffer Description, @NativeType("SQLSMALLINT *") ShortBuffer NameLength2Ptr) {
+    public static @NativeType("SQLRETURN") short SQLDataSources(@NativeType("SQLHENV") long EnvironmentHandle, @NativeType("SQLUSMALLINT") short Direction, @Nullable @NativeType("SQLWCHAR *") ByteBuffer ServerName, @NativeType("SQLSMALLINT *") ShortBuffer NameLength1Ptr, @Nullable @NativeType("SQLWCHAR *") ByteBuffer Description, @NativeType("SQLSMALLINT *") ShortBuffer NameLength2Ptr) {
         if (CHECKS) {
             check(NameLength1Ptr, 1);
             check(NameLength2Ptr, 1);
         }
-        return nSQLDataSources(EnvironmentHandle, Direction, memAddressSafe(ServerName), (short)(remainingSafe(ServerName) >> 1), memAddress(NameLength1Ptr), memAddressSafe(Description), (short)(remainingSafe(Description) >> 1), memAddress(NameLength2Ptr));
+        return $.DataSources(EnvironmentHandle, Direction, memAddressSafe(ServerName), (short)(remainingSafe(ServerName) >> 1), memAddress(NameLength1Ptr), memAddressSafe(Description), (short)(remainingSafe(Description) >> 1), memAddress(NameLength2Ptr));
     }
 
     // --- [ SQLGetInfo ] ---
 
     /** {@code SQLRETURN SQLGetInfo(SQLHDBC ConnectionHandle, SQLUSMALLINT InfoType, SQLPOINTER InfoValuePtr, SQLSMALLINT BufferLength, SQLSMALLINT * StringLengthPtr)} */
-    public static short nSQLGetInfo(long ConnectionHandle, short InfoType, long InfoValuePtr, short BufferLength, long StringLengthPtr) {
-        long __functionAddress = Functions.GetInfo;
-        if (CHECKS) {
-            check(ConnectionHandle);
-        }
-        return callPCPSPS(ConnectionHandle, InfoType, InfoValuePtr, BufferLength, StringLengthPtr, __functionAddress);
-    }
-
-    /** {@code SQLRETURN SQLGetInfo(SQLHDBC ConnectionHandle, SQLUSMALLINT InfoType, SQLPOINTER InfoValuePtr, SQLSMALLINT BufferLength, SQLSMALLINT * StringLengthPtr)} */
-    @NativeType("SQLRETURN")
-    public static short SQLGetInfo(@NativeType("SQLHDBC") long ConnectionHandle, @NativeType("SQLUSMALLINT") short InfoType, @NativeType("SQLPOINTER") @Nullable ByteBuffer InfoValuePtr, @NativeType("SQLSMALLINT *") @Nullable ShortBuffer StringLengthPtr) {
+    public static @NativeType("SQLRETURN") short SQLGetInfo(@NativeType("SQLHDBC") long ConnectionHandle, @NativeType("SQLUSMALLINT") short InfoType, @Nullable @NativeType("SQLPOINTER") ByteBuffer InfoValuePtr, @Nullable @NativeType("SQLSMALLINT *") ShortBuffer StringLengthPtr) {
         if (CHECKS) {
             checkSafe(StringLengthPtr, 1);
         }
-        return nSQLGetInfo(ConnectionHandle, InfoType, memAddressSafe(InfoValuePtr), (short)remainingSafe(InfoValuePtr), memAddressSafe(StringLengthPtr));
+        return $.GetInfo(ConnectionHandle, InfoType, memAddressSafe(InfoValuePtr), (short)remainingSafe(InfoValuePtr), memAddressSafe(StringLengthPtr));
     }
 
     /** {@code SQLRETURN SQLGetInfo(SQLHDBC ConnectionHandle, SQLUSMALLINT InfoType, SQLPOINTER InfoValuePtr, SQLSMALLINT BufferLength, SQLSMALLINT * StringLengthPtr)} */
-    @NativeType("SQLRETURN")
-    public static short SQLGetInfo(@NativeType("SQLHDBC") long ConnectionHandle, @NativeType("SQLUSMALLINT") short InfoType, @NativeType("SQLPOINTER") @Nullable ShortBuffer InfoValuePtr, @NativeType("SQLSMALLINT *") @Nullable ShortBuffer StringLengthPtr) {
+    public static @NativeType("SQLRETURN") short SQLGetInfo(@NativeType("SQLHDBC") long ConnectionHandle, @NativeType("SQLUSMALLINT") short InfoType, @Nullable @NativeType("SQLPOINTER") ShortBuffer InfoValuePtr, @Nullable @NativeType("SQLSMALLINT *") ShortBuffer StringLengthPtr) {
         if (CHECKS) {
             checkSafe(StringLengthPtr, 1);
         }
-        return nSQLGetInfo(ConnectionHandle, InfoType, memAddressSafe(InfoValuePtr), (short)(remainingSafe(InfoValuePtr) << 1), memAddressSafe(StringLengthPtr));
+        return $.GetInfo(ConnectionHandle, InfoType, memAddressSafe(InfoValuePtr), (short)(remainingSafe(InfoValuePtr) << 1), memAddressSafe(StringLengthPtr));
     }
 
     /** {@code SQLRETURN SQLGetInfo(SQLHDBC ConnectionHandle, SQLUSMALLINT InfoType, SQLPOINTER InfoValuePtr, SQLSMALLINT BufferLength, SQLSMALLINT * StringLengthPtr)} */
-    @NativeType("SQLRETURN")
-    public static short SQLGetInfo(@NativeType("SQLHDBC") long ConnectionHandle, @NativeType("SQLUSMALLINT") short InfoType, @NativeType("SQLPOINTER") @Nullable IntBuffer InfoValuePtr, @NativeType("SQLSMALLINT *") @Nullable ShortBuffer StringLengthPtr) {
+    public static @NativeType("SQLRETURN") short SQLGetInfo(@NativeType("SQLHDBC") long ConnectionHandle, @NativeType("SQLUSMALLINT") short InfoType, @Nullable @NativeType("SQLPOINTER") IntBuffer InfoValuePtr, @Nullable @NativeType("SQLSMALLINT *") ShortBuffer StringLengthPtr) {
         if (CHECKS) {
             checkSafe(StringLengthPtr, 1);
         }
-        return nSQLGetInfo(ConnectionHandle, InfoType, memAddressSafe(InfoValuePtr), (short)(remainingSafe(InfoValuePtr) << 2), memAddressSafe(StringLengthPtr));
+        return $.GetInfo(ConnectionHandle, InfoType, memAddressSafe(InfoValuePtr), (short)(remainingSafe(InfoValuePtr) << 2), memAddressSafe(StringLengthPtr));
     }
 
     /** {@code SQLRETURN SQLGetInfo(SQLHDBC ConnectionHandle, SQLUSMALLINT InfoType, SQLPOINTER InfoValuePtr, SQLSMALLINT BufferLength, SQLSMALLINT * StringLengthPtr)} */
-    @NativeType("SQLRETURN")
-    public static short SQLGetInfo(@NativeType("SQLHDBC") long ConnectionHandle, @NativeType("SQLUSMALLINT") short InfoType, @NativeType("SQLPOINTER") @Nullable PointerBuffer InfoValuePtr, @NativeType("SQLSMALLINT *") @Nullable ShortBuffer StringLengthPtr) {
+    public static @NativeType("SQLRETURN") short SQLGetInfo(@NativeType("SQLHDBC") long ConnectionHandle, @NativeType("SQLUSMALLINT") short InfoType, @Nullable @NativeType("SQLPOINTER") PointerBuffer InfoValuePtr, @Nullable @NativeType("SQLSMALLINT *") ShortBuffer StringLengthPtr) {
         if (CHECKS) {
             checkSafe(StringLengthPtr, 1);
         }
-        return nSQLGetInfo(ConnectionHandle, InfoType, memAddressSafe(InfoValuePtr), (short)(remainingSafe(InfoValuePtr) << POINTER_SHIFT), memAddressSafe(StringLengthPtr));
+        return $.GetInfo(ConnectionHandle, InfoType, memAddressSafe(InfoValuePtr), (short)(remainingSafe(InfoValuePtr) << POINTER_SHIFT), memAddressSafe(StringLengthPtr));
     }
 
     // --- [ SQLGetFunctions ] ---
 
     /** {@code SQLRETURN SQLGetFunctions(SQLHDBC ConnectionHandle, SQLUSMALLINT FunctionId, SQLUSMALLINT * SupportedPtr)} */
-    public static short nSQLGetFunctions(long ConnectionHandle, short FunctionId, long SupportedPtr) {
-        long __functionAddress = Functions.GetFunctions;
-        if (CHECKS) {
-            check(ConnectionHandle);
-        }
-        return callPCPS(ConnectionHandle, FunctionId, SupportedPtr, __functionAddress);
-    }
-
-    /** {@code SQLRETURN SQLGetFunctions(SQLHDBC ConnectionHandle, SQLUSMALLINT FunctionId, SQLUSMALLINT * SupportedPtr)} */
-    @NativeType("SQLRETURN")
-    public static short SQLGetFunctions(@NativeType("SQLHDBC") long ConnectionHandle, @NativeType("SQLUSMALLINT") short FunctionId, @NativeType("SQLUSMALLINT *") ShortBuffer SupportedPtr) {
+    public static @NativeType("SQLRETURN") short SQLGetFunctions(@NativeType("SQLHDBC") long ConnectionHandle, @NativeType("SQLUSMALLINT") short FunctionId, @NativeType("SQLUSMALLINT *") ShortBuffer SupportedPtr) {
         if (CHECKS) {
             check(SupportedPtr, 1);
         }
-        return nSQLGetFunctions(ConnectionHandle, FunctionId, memAddress(SupportedPtr));
+        return $.GetFunctions(ConnectionHandle, FunctionId, memAddress(SupportedPtr));
     }
 
     // --- [ SQLGetTypeInfo ] ---
 
     /** {@code SQLRETURN SQLGetTypeInfo(SQLHSTMT StatementHandle, SQLSMALLINT DataType)} */
-    @NativeType("SQLRETURN")
-    public static short SQLGetTypeInfo(@NativeType("SQLHSTMT") long StatementHandle, @NativeType("SQLSMALLINT") short DataType) {
-        long __functionAddress = Functions.GetTypeInfo;
-        if (CHECKS) {
-            check(StatementHandle);
-        }
-        return callPSS(StatementHandle, DataType, __functionAddress);
+    public static @NativeType("SQLRETURN") short SQLGetTypeInfo(@NativeType("SQLHSTMT") long StatementHandle, @NativeType("SQLSMALLINT") short DataType) {
+        return $.GetTypeInfo(StatementHandle, DataType);
     }
 
     // --- [ SQLSetConnectAttr ] ---
 
     /** {@code SQLRETURN SQLSetConnectAttr(SQLHDBC ConnectionHandle, SQLINTEGER Attribute, SQLPOINTER Value, SQLINTEGER StringLength)} */
-    public static short nSQLSetConnectAttr(long ConnectionHandle, int Attribute, long Value, int StringLength) {
-        long __functionAddress = Functions.SetConnectAttr;
-        if (CHECKS) {
-            check(ConnectionHandle);
-        }
-        return callPPS(ConnectionHandle, Attribute, Value, StringLength, __functionAddress);
-    }
-
-    /** {@code SQLRETURN SQLSetConnectAttr(SQLHDBC ConnectionHandle, SQLINTEGER Attribute, SQLPOINTER Value, SQLINTEGER StringLength)} */
-    @NativeType("SQLRETURN")
-    public static short SQLSetConnectAttr(@NativeType("SQLHDBC") long ConnectionHandle, @NativeType("SQLINTEGER") int Attribute, @NativeType("SQLPOINTER") @Nullable ByteBuffer Value) {
-        return nSQLSetConnectAttr(ConnectionHandle, Attribute, memAddressSafe(Value), remainingSafe(Value));
+    public static @NativeType("SQLRETURN") short SQLSetConnectAttr(@NativeType("SQLHDBC") long ConnectionHandle, @NativeType("SQLINTEGER") int Attribute, @Nullable @NativeType("SQLPOINTER") ByteBuffer Value) {
+        return $.SetConnectAttr(ConnectionHandle, Attribute, memAddressSafe(Value), remainingSafe(Value));
     }
 
     // --- [ SQLGetConnectAttr ] ---
 
     /** {@code SQLRETURN SQLGetConnectAttr(SQLHDBC ConnectionHandle, SQLINTEGER Attribute, SQLPOINTER ValuePtr, SQLINTEGER BufferLength, SQLINTEGER * StringLengthPtr)} */
-    public static short nSQLGetConnectAttr(long ConnectionHandle, int Attribute, long ValuePtr, int BufferLength, long StringLengthPtr) {
-        long __functionAddress = Functions.GetConnectAttr;
-        if (CHECKS) {
-            check(ConnectionHandle);
-        }
-        return callPPPS(ConnectionHandle, Attribute, ValuePtr, BufferLength, StringLengthPtr, __functionAddress);
-    }
-
-    /** {@code SQLRETURN SQLGetConnectAttr(SQLHDBC ConnectionHandle, SQLINTEGER Attribute, SQLPOINTER ValuePtr, SQLINTEGER BufferLength, SQLINTEGER * StringLengthPtr)} */
-    @NativeType("SQLRETURN")
-    public static short SQLGetConnectAttr(@NativeType("SQLHDBC") long ConnectionHandle, @NativeType("SQLINTEGER") int Attribute, @NativeType("SQLPOINTER") @Nullable ByteBuffer ValuePtr, @NativeType("SQLINTEGER *") IntBuffer StringLengthPtr) {
+    public static @NativeType("SQLRETURN") short SQLGetConnectAttr(@NativeType("SQLHDBC") long ConnectionHandle, @NativeType("SQLINTEGER") int Attribute, @Nullable @NativeType("SQLPOINTER") ByteBuffer ValuePtr, @NativeType("SQLINTEGER *") IntBuffer StringLengthPtr) {
         if (CHECKS) {
             check(StringLengthPtr, 1);
         }
-        return nSQLGetConnectAttr(ConnectionHandle, Attribute, memAddressSafe(ValuePtr), remainingSafe(ValuePtr), memAddress(StringLengthPtr));
+        return $.GetConnectAttr(ConnectionHandle, Attribute, memAddressSafe(ValuePtr), remainingSafe(ValuePtr), memAddress(StringLengthPtr));
     }
 
     // --- [ SQLSetEnvAttr ] ---
 
     /** {@code SQLRETURN SQLSetEnvAttr(SQLHENV EnvironmentHandle, SQLINTEGER Attribute, SQLPOINTER Value, SQLINTEGER StringLength)} */
-    public static short nSQLSetEnvAttr(long EnvironmentHandle, int Attribute, long Value, int StringLength) {
-        long __functionAddress = Functions.SetEnvAttr;
-        return callPPS(EnvironmentHandle, Attribute, Value, StringLength, __functionAddress);
-    }
-
-    /** {@code SQLRETURN SQLSetEnvAttr(SQLHENV EnvironmentHandle, SQLINTEGER Attribute, SQLPOINTER Value, SQLINTEGER StringLength)} */
-    @NativeType("SQLRETURN")
-    public static short SQLSetEnvAttr(@NativeType("SQLHENV") long EnvironmentHandle, @NativeType("SQLINTEGER") int Attribute, @NativeType("SQLPOINTER") @Nullable ByteBuffer Value) {
-        return nSQLSetEnvAttr(EnvironmentHandle, Attribute, memAddressSafe(Value), remainingSafe(Value));
+    public static @NativeType("SQLRETURN") short SQLSetEnvAttr(@NativeType("SQLHENV") long EnvironmentHandle, @NativeType("SQLINTEGER") int Attribute, @Nullable @NativeType("SQLPOINTER") ByteBuffer Value) {
+        return $.SetEnvAttr(EnvironmentHandle, Attribute, memAddressSafe(Value), remainingSafe(Value));
     }
 
     // --- [ SQLGetEnvAttr ] ---
 
     /** {@code SQLRETURN SQLGetEnvAttr(SQLHENV EnvironmentHandle, SQLINTEGER Attribute, SQLPOINTER ValuePtr, SQLINTEGER BufferLength, SQLINTEGER * StringLengthPtr)} */
-    public static short nSQLGetEnvAttr(long EnvironmentHandle, int Attribute, long ValuePtr, int BufferLength, long StringLengthPtr) {
-        long __functionAddress = Functions.GetEnvAttr;
-        if (CHECKS) {
-            check(EnvironmentHandle);
-        }
-        return callPPPS(EnvironmentHandle, Attribute, ValuePtr, BufferLength, StringLengthPtr, __functionAddress);
-    }
-
-    /** {@code SQLRETURN SQLGetEnvAttr(SQLHENV EnvironmentHandle, SQLINTEGER Attribute, SQLPOINTER ValuePtr, SQLINTEGER BufferLength, SQLINTEGER * StringLengthPtr)} */
-    @NativeType("SQLRETURN")
-    public static short SQLGetEnvAttr(@NativeType("SQLHENV") long EnvironmentHandle, @NativeType("SQLINTEGER") int Attribute, @NativeType("SQLPOINTER") @Nullable ByteBuffer ValuePtr, @NativeType("SQLINTEGER *") IntBuffer StringLengthPtr) {
+    public static @NativeType("SQLRETURN") short SQLGetEnvAttr(@NativeType("SQLHENV") long EnvironmentHandle, @NativeType("SQLINTEGER") int Attribute, @Nullable @NativeType("SQLPOINTER") ByteBuffer ValuePtr, @NativeType("SQLINTEGER *") IntBuffer StringLengthPtr) {
         if (CHECKS) {
             check(StringLengthPtr, 1);
         }
-        return nSQLGetEnvAttr(EnvironmentHandle, Attribute, memAddressSafe(ValuePtr), remainingSafe(ValuePtr), memAddress(StringLengthPtr));
+        return $.GetEnvAttr(EnvironmentHandle, Attribute, memAddressSafe(ValuePtr), remainingSafe(ValuePtr), memAddress(StringLengthPtr));
     }
 
     // --- [ SQLSetStmtAttr ] ---
 
     /** {@code SQLRETURN SQLSetStmtAttr(SQLHSTMT StatementHandle, SQLINTEGER Attribute, SQLPOINTER Value, SQLINTEGER StringLength)} */
-    public static short nSQLSetStmtAttr(long StatementHandle, int Attribute, long Value, int StringLength) {
-        long __functionAddress = Functions.SetStmtAttr;
-        if (CHECKS) {
-            check(StatementHandle);
-        }
-        return callPPS(StatementHandle, Attribute, Value, StringLength, __functionAddress);
-    }
-
-    /** {@code SQLRETURN SQLSetStmtAttr(SQLHSTMT StatementHandle, SQLINTEGER Attribute, SQLPOINTER Value, SQLINTEGER StringLength)} */
-    @NativeType("SQLRETURN")
-    public static short SQLSetStmtAttr(@NativeType("SQLHSTMT") long StatementHandle, @NativeType("SQLINTEGER") int Attribute, @NativeType("SQLPOINTER") @Nullable ByteBuffer Value) {
-        return nSQLSetStmtAttr(StatementHandle, Attribute, memAddressSafe(Value), remainingSafe(Value));
+    public static @NativeType("SQLRETURN") short SQLSetStmtAttr(@NativeType("SQLHSTMT") long StatementHandle, @NativeType("SQLINTEGER") int Attribute, @Nullable @NativeType("SQLPOINTER") ByteBuffer Value) {
+        return $.SetStmtAttr(StatementHandle, Attribute, memAddressSafe(Value), remainingSafe(Value));
     }
 
     // --- [ SQLGetStmtAttr ] ---
 
     /** {@code SQLRETURN SQLGetStmtAttr(SQLHSTMT StatementHandle, SQLINTEGER Attribute, SQLPOINTER ValuePtr, SQLINTEGER BufferLength, SQLINTEGER * StringLengthPtr)} */
-    public static short nSQLGetStmtAttr(long StatementHandle, int Attribute, long ValuePtr, int BufferLength, long StringLengthPtr) {
-        long __functionAddress = Functions.GetStmtAttr;
-        if (CHECKS) {
-            check(StatementHandle);
-        }
-        return callPPPS(StatementHandle, Attribute, ValuePtr, BufferLength, StringLengthPtr, __functionAddress);
-    }
-
-    /** {@code SQLRETURN SQLGetStmtAttr(SQLHSTMT StatementHandle, SQLINTEGER Attribute, SQLPOINTER ValuePtr, SQLINTEGER BufferLength, SQLINTEGER * StringLengthPtr)} */
-    @NativeType("SQLRETURN")
-    public static short SQLGetStmtAttr(@NativeType("SQLHSTMT") long StatementHandle, @NativeType("SQLINTEGER") int Attribute, @NativeType("SQLPOINTER") @Nullable ByteBuffer ValuePtr, @NativeType("SQLINTEGER *") @Nullable IntBuffer StringLengthPtr) {
+    public static @NativeType("SQLRETURN") short SQLGetStmtAttr(@NativeType("SQLHSTMT") long StatementHandle, @NativeType("SQLINTEGER") int Attribute, @Nullable @NativeType("SQLPOINTER") ByteBuffer ValuePtr, @Nullable @NativeType("SQLINTEGER *") IntBuffer StringLengthPtr) {
         if (CHECKS) {
             checkSafe(StringLengthPtr, 1);
         }
-        return nSQLGetStmtAttr(StatementHandle, Attribute, memAddressSafe(ValuePtr), remainingSafe(ValuePtr), memAddressSafe(StringLengthPtr));
+        return $.GetStmtAttr(StatementHandle, Attribute, memAddressSafe(ValuePtr), remainingSafe(ValuePtr), memAddressSafe(StringLengthPtr));
     }
 
     // --- [ SQLGetDescField ] ---
 
     /** {@code SQLRETURN SQLGetDescField(SQLHDESC DescriptorHandle, SQLSMALLINT RecNumber, SQLSMALLINT FieldIdentifier, SQLPOINTER ValuePtr, SQLINTEGER BufferLength, SQLINTEGER * StringLengthPtr)} */
-    public static short nSQLGetDescField(long DescriptorHandle, short RecNumber, short FieldIdentifier, long ValuePtr, int BufferLength, long StringLengthPtr) {
-        long __functionAddress = Functions.GetDescField;
-        if (CHECKS) {
-            check(DescriptorHandle);
-        }
-        return callPSSPPS(DescriptorHandle, RecNumber, FieldIdentifier, ValuePtr, BufferLength, StringLengthPtr, __functionAddress);
-    }
-
-    /** {@code SQLRETURN SQLGetDescField(SQLHDESC DescriptorHandle, SQLSMALLINT RecNumber, SQLSMALLINT FieldIdentifier, SQLPOINTER ValuePtr, SQLINTEGER BufferLength, SQLINTEGER * StringLengthPtr)} */
-    @NativeType("SQLRETURN")
-    public static short SQLGetDescField(@NativeType("SQLHDESC") long DescriptorHandle, @NativeType("SQLSMALLINT") short RecNumber, @NativeType("SQLSMALLINT") short FieldIdentifier, @NativeType("SQLPOINTER") @Nullable ByteBuffer ValuePtr, @NativeType("SQLINTEGER *") @Nullable IntBuffer StringLengthPtr) {
+    public static @NativeType("SQLRETURN") short SQLGetDescField(@NativeType("SQLHDESC") long DescriptorHandle, @NativeType("SQLSMALLINT") short RecNumber, @NativeType("SQLSMALLINT") short FieldIdentifier, @Nullable @NativeType("SQLPOINTER") ByteBuffer ValuePtr, @Nullable @NativeType("SQLINTEGER *") IntBuffer StringLengthPtr) {
         if (CHECKS) {
             checkSafe(StringLengthPtr, 1);
         }
-        return nSQLGetDescField(DescriptorHandle, RecNumber, FieldIdentifier, memAddressSafe(ValuePtr), remainingSafe(ValuePtr), memAddressSafe(StringLengthPtr));
+        return $.GetDescField(DescriptorHandle, RecNumber, FieldIdentifier, memAddressSafe(ValuePtr), remainingSafe(ValuePtr), memAddressSafe(StringLengthPtr));
     }
 
     // --- [ SQLGetDescRec ] ---
 
     /** {@code SQLRETURN SQLGetDescRec(SQLHDESC DescriptorHandle, SQLSMALLINT RecNumber, SQLWCHAR * Name, SQLSMALLINT BufferLength, SQLSMALLINT * StringLengthPtr, SQLSMALLINT * TypePtr, SQLSMALLINT * SubTypePtr, SQLLEN * LengthPtr, SQLSMALLINT * PrecisionPtr, SQLSMALLINT * ScalePtr, SQLSMALLINT * NullablePtr)} */
-    public static short nSQLGetDescRec(long DescriptorHandle, short RecNumber, long Name, short BufferLength, long StringLengthPtr, long TypePtr, long SubTypePtr, long LengthPtr, long PrecisionPtr, long ScalePtr, long NullablePtr) {
-        long __functionAddress = Functions.GetDescRec;
-        if (CHECKS) {
-            check(DescriptorHandle);
-        }
-        return callPSPSPPPPPPPS(DescriptorHandle, RecNumber, Name, BufferLength, StringLengthPtr, TypePtr, SubTypePtr, LengthPtr, PrecisionPtr, ScalePtr, NullablePtr, __functionAddress);
-    }
-
-    /** {@code SQLRETURN SQLGetDescRec(SQLHDESC DescriptorHandle, SQLSMALLINT RecNumber, SQLWCHAR * Name, SQLSMALLINT BufferLength, SQLSMALLINT * StringLengthPtr, SQLSMALLINT * TypePtr, SQLSMALLINT * SubTypePtr, SQLLEN * LengthPtr, SQLSMALLINT * PrecisionPtr, SQLSMALLINT * ScalePtr, SQLSMALLINT * NullablePtr)} */
-    @NativeType("SQLRETURN")
-    public static short SQLGetDescRec(@NativeType("SQLHDESC") long DescriptorHandle, @NativeType("SQLSMALLINT") short RecNumber, @NativeType("SQLWCHAR *") @Nullable ByteBuffer Name, @NativeType("SQLSMALLINT *") @Nullable ShortBuffer StringLengthPtr, @NativeType("SQLSMALLINT *") @Nullable ShortBuffer TypePtr, @NativeType("SQLSMALLINT *") @Nullable ShortBuffer SubTypePtr, @NativeType("SQLLEN *") @Nullable PointerBuffer LengthPtr, @NativeType("SQLSMALLINT *") @Nullable ShortBuffer PrecisionPtr, @NativeType("SQLSMALLINT *") @Nullable ShortBuffer ScalePtr, @NativeType("SQLSMALLINT *") @Nullable ShortBuffer NullablePtr) {
+    public static @NativeType("SQLRETURN") short SQLGetDescRec(@NativeType("SQLHDESC") long DescriptorHandle, @NativeType("SQLSMALLINT") short RecNumber, @Nullable @NativeType("SQLWCHAR *") ByteBuffer Name, @Nullable @NativeType("SQLSMALLINT *") ShortBuffer StringLengthPtr, @Nullable @NativeType("SQLSMALLINT *") ShortBuffer TypePtr, @Nullable @NativeType("SQLSMALLINT *") ShortBuffer SubTypePtr, @Nullable @NativeType("SQLLEN *") PointerBuffer LengthPtr, @Nullable @NativeType("SQLSMALLINT *") ShortBuffer PrecisionPtr, @Nullable @NativeType("SQLSMALLINT *") ShortBuffer ScalePtr, @Nullable @NativeType("SQLSMALLINT *") ShortBuffer NullablePtr) {
         if (CHECKS) {
             checkSafe(StringLengthPtr, 1);
             checkSafe(TypePtr, 1);
@@ -2155,86 +2054,50 @@ public class SQL {
             checkSafe(ScalePtr, 1);
             checkSafe(NullablePtr, 1);
         }
-        return nSQLGetDescRec(DescriptorHandle, RecNumber, memAddressSafe(Name), (short)(remainingSafe(Name) >> 1), memAddressSafe(StringLengthPtr), memAddressSafe(TypePtr), memAddressSafe(SubTypePtr), memAddressSafe(LengthPtr), memAddressSafe(PrecisionPtr), memAddressSafe(ScalePtr), memAddressSafe(NullablePtr));
+        return $.GetDescRec(DescriptorHandle, RecNumber, memAddressSafe(Name), (short)(remainingSafe(Name) >> 1), memAddressSafe(StringLengthPtr), memAddressSafe(TypePtr), memAddressSafe(SubTypePtr), memAddressSafe(LengthPtr), memAddressSafe(PrecisionPtr), memAddressSafe(ScalePtr), memAddressSafe(NullablePtr));
     }
 
     // --- [ SQLSetDescField ] ---
 
     /** {@code SQLRETURN SQLSetDescField(SQLHDESC DescriptorHandle, SQLSMALLINT RecNumber, SQLSMALLINT FieldIdentifier, SQLPOINTER ValuePtr, SQLINTEGER BufferLength)} */
-    public static short nSQLSetDescField(long DescriptorHandle, short RecNumber, short FieldIdentifier, long ValuePtr, int BufferLength) {
-        long __functionAddress = Functions.SetDescField;
-        if (CHECKS) {
-            check(DescriptorHandle);
-        }
-        return callPSSPS(DescriptorHandle, RecNumber, FieldIdentifier, ValuePtr, BufferLength, __functionAddress);
-    }
-
-    /** {@code SQLRETURN SQLSetDescField(SQLHDESC DescriptorHandle, SQLSMALLINT RecNumber, SQLSMALLINT FieldIdentifier, SQLPOINTER ValuePtr, SQLINTEGER BufferLength)} */
-    @NativeType("SQLRETURN")
-    public static short SQLSetDescField(@NativeType("SQLHDESC") long DescriptorHandle, @NativeType("SQLSMALLINT") short RecNumber, @NativeType("SQLSMALLINT") short FieldIdentifier, @NativeType("SQLPOINTER") ByteBuffer ValuePtr) {
-        return nSQLSetDescField(DescriptorHandle, RecNumber, FieldIdentifier, memAddress(ValuePtr), ValuePtr.remaining());
+    public static @NativeType("SQLRETURN") short SQLSetDescField(@NativeType("SQLHDESC") long DescriptorHandle, @NativeType("SQLSMALLINT") short RecNumber, @NativeType("SQLSMALLINT") short FieldIdentifier, @NativeType("SQLPOINTER") ByteBuffer ValuePtr) {
+        return $.SetDescField(DescriptorHandle, RecNumber, FieldIdentifier, memAddress(ValuePtr), ValuePtr.remaining());
     }
 
     // --- [ SQLSetDescRec ] ---
 
     /** {@code SQLRETURN SQLSetDescRec(SQLHDESC DescriptorHandle, SQLSMALLINT RecNumber, SQLSMALLINT Type, SQLSMALLINT SubType, SQLLEN Length, SQLSMALLINT Precision, SQLSMALLINT Scale, SQLPOINTER DataPtr, SQLLEN * StringLengthPtr, SQLLEN * IndicatorPtr)} */
-    public static short nSQLSetDescRec(long DescriptorHandle, short RecNumber, short Type, short SubType, long Length, short Precision, short Scale, long DataPtr, long StringLengthPtr, long IndicatorPtr) {
-        long __functionAddress = Functions.SetDescRec;
-        if (CHECKS) {
-            check(DescriptorHandle);
-        }
-        return callPSSSPSSPPPS(DescriptorHandle, RecNumber, Type, SubType, Length, Precision, Scale, DataPtr, StringLengthPtr, IndicatorPtr, __functionAddress);
-    }
-
-    /** {@code SQLRETURN SQLSetDescRec(SQLHDESC DescriptorHandle, SQLSMALLINT RecNumber, SQLSMALLINT Type, SQLSMALLINT SubType, SQLLEN Length, SQLSMALLINT Precision, SQLSMALLINT Scale, SQLPOINTER DataPtr, SQLLEN * StringLengthPtr, SQLLEN * IndicatorPtr)} */
-    @NativeType("SQLRETURN")
-    public static short SQLSetDescRec(@NativeType("SQLHDESC") long DescriptorHandle, @NativeType("SQLSMALLINT") short RecNumber, @NativeType("SQLSMALLINT") short Type, @NativeType("SQLSMALLINT") short SubType, @NativeType("SQLLEN") long Length, @NativeType("SQLSMALLINT") short Precision, @NativeType("SQLSMALLINT") short Scale, @NativeType("SQLPOINTER") @Nullable ByteBuffer DataPtr, @NativeType("SQLLEN *") @Nullable PointerBuffer StringLengthPtr, @NativeType("SQLLEN *") @Nullable PointerBuffer IndicatorPtr) {
+    public static @NativeType("SQLRETURN") short SQLSetDescRec(@NativeType("SQLHDESC") long DescriptorHandle, @NativeType("SQLSMALLINT") short RecNumber, @NativeType("SQLSMALLINT") short Type, @NativeType("SQLSMALLINT") short SubType, @NativeType("SQLLEN") long Length, @NativeType("SQLSMALLINT") short Precision, @NativeType("SQLSMALLINT") short Scale, @Nullable @NativeType("SQLPOINTER") ByteBuffer DataPtr, @Nullable @NativeType("SQLLEN *") PointerBuffer StringLengthPtr, @Nullable @NativeType("SQLLEN *") PointerBuffer IndicatorPtr) {
         if (CHECKS) {
             checkSafe(DataPtr, 1);
             checkSafe(StringLengthPtr, 1);
             checkSafe(IndicatorPtr, 1);
         }
-        return nSQLSetDescRec(DescriptorHandle, RecNumber, Type, SubType, Length, Precision, Scale, memAddressSafe(DataPtr), memAddressSafe(StringLengthPtr), memAddressSafe(IndicatorPtr));
+        return $.SetDescRec(DescriptorHandle, RecNumber, Type, SubType, Length, Precision, Scale, memAddressSafe(DataPtr), memAddressSafe(StringLengthPtr), memAddressSafe(IndicatorPtr));
     }
 
     // --- [ SQLCopyDesc ] ---
 
     /** {@code SQLRETURN SQLCopyDesc(SQLHDESC SourceDescHandle, SQLHDESC TargetDescHandle)} */
-    @NativeType("SQLRETURN")
-    public static short SQLCopyDesc(@NativeType("SQLHDESC") long SourceDescHandle, @NativeType("SQLHDESC") long TargetDescHandle) {
-        long __functionAddress = Functions.CopyDesc;
-        if (CHECKS) {
-            check(SourceDescHandle);
-            check(TargetDescHandle);
-        }
-        return callPPS(SourceDescHandle, TargetDescHandle, __functionAddress);
+    public static @NativeType("SQLRETURN") short SQLCopyDesc(@NativeType("SQLHDESC") long SourceDescHandle, @NativeType("SQLHDESC") long TargetDescHandle) {
+        return $.CopyDesc(SourceDescHandle, TargetDescHandle);
     }
 
     // --- [ SQLPrepare ] ---
 
     /** {@code SQLRETURN SQLPrepare(SQLHSTMT StatementHandle, SQLWCHAR * StatementText, SQLINTEGER TextLength)} */
-    public static short nSQLPrepare(long StatementHandle, long StatementText, int TextLength) {
-        long __functionAddress = Functions.Prepare;
-        if (CHECKS) {
-            check(StatementHandle);
-        }
-        return callPPS(StatementHandle, StatementText, TextLength, __functionAddress);
+    public static @NativeType("SQLRETURN") short SQLPrepare(@NativeType("SQLHSTMT") long StatementHandle, @NativeType("SQLWCHAR *") ByteBuffer StatementText) {
+        return $.Prepare(StatementHandle, memAddress(StatementText), StatementText.remaining() >> 1);
     }
 
     /** {@code SQLRETURN SQLPrepare(SQLHSTMT StatementHandle, SQLWCHAR * StatementText, SQLINTEGER TextLength)} */
-    @NativeType("SQLRETURN")
-    public static short SQLPrepare(@NativeType("SQLHSTMT") long StatementHandle, @NativeType("SQLWCHAR *") ByteBuffer StatementText) {
-        return nSQLPrepare(StatementHandle, memAddress(StatementText), StatementText.remaining() >> 1);
-    }
-
-    /** {@code SQLRETURN SQLPrepare(SQLHSTMT StatementHandle, SQLWCHAR * StatementText, SQLINTEGER TextLength)} */
-    @NativeType("SQLRETURN")
-    public static short SQLPrepare(@NativeType("SQLHSTMT") long StatementHandle, @NativeType("SQLWCHAR *") CharSequence StatementText) {
-        MemoryStack stack = stackGet(); int stackPointer = stack.getPointer();
+    public static @NativeType("SQLRETURN") short SQLPrepare(@NativeType("SQLHSTMT") long StatementHandle, @NativeType("SQLWCHAR *") CharSequence StatementText) {
+        var stack = stackGet();
+        var stackPointer = stack.getPointer();
         try {
-            int StatementTextEncodedLength = stack.nUTF16(StatementText, false);
-            long StatementTextEncoded = stack.getPointerAddress();
-            return nSQLPrepare(StatementHandle, StatementTextEncoded, StatementTextEncodedLength >> 1);
+            var StatementTextEncodedLength = stack.nUTF16(StatementText, false);
+            var StatementTextEncoded = stack.getPointerAddress();
+            return $.Prepare(StatementHandle, StatementTextEncoded, StatementTextEncodedLength >> 1);
         } finally {
             stack.setPointer(stackPointer);
         }
@@ -2243,77 +2106,42 @@ public class SQL {
     // --- [ SQLGetCursorName ] ---
 
     /** {@code SQLRETURN SQLGetCursorName(SQLHSTMT StatementHandle, SQLWCHAR * CursorName, SQLSMALLINT BufferLength, SQLSMALLINT * NameLengthPtr)} */
-    public static short nSQLGetCursorName(long StatementHandle, long CursorName, short BufferLength, long NameLengthPtr) {
-        long __functionAddress = Functions.GetCursorName;
-        if (CHECKS) {
-            check(StatementHandle);
-        }
-        return callPPSPS(StatementHandle, CursorName, BufferLength, NameLengthPtr, __functionAddress);
-    }
-
-    /** {@code SQLRETURN SQLGetCursorName(SQLHSTMT StatementHandle, SQLWCHAR * CursorName, SQLSMALLINT BufferLength, SQLSMALLINT * NameLengthPtr)} */
-    @NativeType("SQLRETURN")
-    public static short SQLGetCursorName(@NativeType("SQLHSTMT") long StatementHandle, @NativeType("SQLWCHAR *") @Nullable ByteBuffer CursorName, @NativeType("SQLSMALLINT *") ShortBuffer NameLengthPtr) {
+    public static @NativeType("SQLRETURN") short SQLGetCursorName(@NativeType("SQLHSTMT") long StatementHandle, @Nullable @NativeType("SQLWCHAR *") ByteBuffer CursorName, @NativeType("SQLSMALLINT *") ShortBuffer NameLengthPtr) {
         if (CHECKS) {
             check(NameLengthPtr, 1);
         }
-        return nSQLGetCursorName(StatementHandle, memAddressSafe(CursorName), (short)(remainingSafe(CursorName) >> 1), memAddress(NameLengthPtr));
+        return $.GetCursorName(StatementHandle, memAddressSafe(CursorName), (short)(remainingSafe(CursorName) >> 1), memAddress(NameLengthPtr));
     }
 
     // --- [ SQLSetCursorName ] ---
 
     /** {@code SQLRETURN SQLSetCursorName(SQLHSTMT StatementHandle, SQLWCHAR * CursorName, SQLSMALLINT NameLength)} */
-    public static short nSQLSetCursorName(long StatementHandle, long CursorName, short NameLength) {
-        long __functionAddress = Functions.SetCursorName;
-        if (CHECKS) {
-            check(StatementHandle);
-        }
-        return callPPSS(StatementHandle, CursorName, NameLength, __functionAddress);
-    }
-
-    /** {@code SQLRETURN SQLSetCursorName(SQLHSTMT StatementHandle, SQLWCHAR * CursorName, SQLSMALLINT NameLength)} */
-    @NativeType("SQLRETURN")
-    public static short SQLSetCursorName(@NativeType("SQLHSTMT") long StatementHandle, @NativeType("SQLWCHAR *") ByteBuffer CursorName) {
-        return nSQLSetCursorName(StatementHandle, memAddress(CursorName), (short)(CursorName.remaining() >> 1));
+    public static @NativeType("SQLRETURN") short SQLSetCursorName(@NativeType("SQLHSTMT") long StatementHandle, @NativeType("SQLWCHAR *") ByteBuffer CursorName) {
+        return $.SetCursorName(StatementHandle, memAddress(CursorName), (short)(CursorName.remaining() >> 1));
     }
 
     // --- [ SQLExecute ] ---
 
     /** {@code SQLRETURN SQLExecute(SQLHSTMT StatementHandle)} */
-    @NativeType("SQLRETURN")
-    public static short SQLExecute(@NativeType("SQLHSTMT") long StatementHandle) {
-        long __functionAddress = Functions.Execute;
-        if (CHECKS) {
-            check(StatementHandle);
-        }
-        return callPS(StatementHandle, __functionAddress);
+    public static @NativeType("SQLRETURN") short SQLExecute(@NativeType("SQLHSTMT") long StatementHandle) {
+        return $.Execute(StatementHandle);
     }
 
     // --- [ SQLExecDirect ] ---
 
     /** {@code SQLRETURN SQLExecDirect(SQLHSTMT StatementHandle, SQLWCHAR * StatementText, SQLINTEGER TextLength)} */
-    public static short nSQLExecDirect(long StatementHandle, long StatementText, int TextLength) {
-        long __functionAddress = Functions.ExecDirect;
-        if (CHECKS) {
-            check(StatementHandle);
-        }
-        return callPPS(StatementHandle, StatementText, TextLength, __functionAddress);
+    public static @NativeType("SQLRETURN") short SQLExecDirect(@NativeType("SQLHSTMT") long StatementHandle, @NativeType("SQLWCHAR *") ByteBuffer StatementText) {
+        return $.ExecDirect(StatementHandle, memAddress(StatementText), StatementText.remaining() >> 1);
     }
 
     /** {@code SQLRETURN SQLExecDirect(SQLHSTMT StatementHandle, SQLWCHAR * StatementText, SQLINTEGER TextLength)} */
-    @NativeType("SQLRETURN")
-    public static short SQLExecDirect(@NativeType("SQLHSTMT") long StatementHandle, @NativeType("SQLWCHAR *") ByteBuffer StatementText) {
-        return nSQLExecDirect(StatementHandle, memAddress(StatementText), StatementText.remaining() >> 1);
-    }
-
-    /** {@code SQLRETURN SQLExecDirect(SQLHSTMT StatementHandle, SQLWCHAR * StatementText, SQLINTEGER TextLength)} */
-    @NativeType("SQLRETURN")
-    public static short SQLExecDirect(@NativeType("SQLHSTMT") long StatementHandle, @NativeType("SQLWCHAR *") CharSequence StatementText) {
-        MemoryStack stack = stackGet(); int stackPointer = stack.getPointer();
+    public static @NativeType("SQLRETURN") short SQLExecDirect(@NativeType("SQLHSTMT") long StatementHandle, @NativeType("SQLWCHAR *") CharSequence StatementText) {
+        var stack = stackGet();
+        var stackPointer = stack.getPointer();
         try {
-            int StatementTextEncodedLength = stack.nUTF16(StatementText, false);
-            long StatementTextEncoded = stack.getPointerAddress();
-            return nSQLExecDirect(StatementHandle, StatementTextEncoded, StatementTextEncodedLength >> 1);
+            var StatementTextEncodedLength = stack.nUTF16(StatementText, false);
+            var StatementTextEncoded = stack.getPointerAddress();
+            return $.ExecDirect(StatementHandle, StatementTextEncoded, StatementTextEncodedLength >> 1);
         } finally {
             stack.setPointer(stackPointer);
         }
@@ -2322,94 +2150,44 @@ public class SQL {
     // --- [ SQLParamData ] ---
 
     /** {@code SQLRETURN SQLParamData(SQLHSTMT StatementHandle, SQLPOINTER * ValuePtrPtr)} */
-    public static short nSQLParamData(long StatementHandle, long ValuePtrPtr) {
-        long __functionAddress = Functions.ParamData;
-        if (CHECKS) {
-            check(StatementHandle);
-        }
-        return callPPS(StatementHandle, ValuePtrPtr, __functionAddress);
-    }
-
-    /** {@code SQLRETURN SQLParamData(SQLHSTMT StatementHandle, SQLPOINTER * ValuePtrPtr)} */
-    @NativeType("SQLRETURN")
-    public static short SQLParamData(@NativeType("SQLHSTMT") long StatementHandle, @NativeType("SQLPOINTER *") PointerBuffer ValuePtrPtr) {
+    public static @NativeType("SQLRETURN") short SQLParamData(@NativeType("SQLHSTMT") long StatementHandle, @NativeType("SQLPOINTER *") PointerBuffer ValuePtrPtr) {
         if (CHECKS) {
             check(ValuePtrPtr, 1);
         }
-        return nSQLParamData(StatementHandle, memAddress(ValuePtrPtr));
+        return $.ParamData(StatementHandle, memAddress(ValuePtrPtr));
     }
 
     // --- [ SQLPutData ] ---
 
     /** {@code SQLRETURN SQLPutData(SQLHSTMT StatementHandle, SQLPOINTER DataPtr, SQLLEN StrLen_or_Ind)} */
-    public static short nSQLPutData(long StatementHandle, long DataPtr, long StrLen_or_Ind) {
-        long __functionAddress = Functions.PutData;
-        if (CHECKS) {
-            check(StatementHandle);
-        }
-        return callPPPS(StatementHandle, DataPtr, StrLen_or_Ind, __functionAddress);
-    }
-
-    /** {@code SQLRETURN SQLPutData(SQLHSTMT StatementHandle, SQLPOINTER DataPtr, SQLLEN StrLen_or_Ind)} */
-    @NativeType("SQLRETURN")
-    public static short SQLPutData(@NativeType("SQLHSTMT") long StatementHandle, @NativeType("SQLPOINTER") ByteBuffer DataPtr) {
-        return nSQLPutData(StatementHandle, memAddress(DataPtr), DataPtr.remaining());
+    public static @NativeType("SQLRETURN") short SQLPutData(@NativeType("SQLHSTMT") long StatementHandle, @NativeType("SQLPOINTER") ByteBuffer DataPtr) {
+        return $.PutData(StatementHandle, memAddress(DataPtr), (long)DataPtr.remaining());
     }
 
     // --- [ SQLRowCount ] ---
 
     /** {@code SQLRETURN SQLRowCount(SQLHSTMT StatementHandle, SQLLEN * RowCountPtr)} */
-    public static short nSQLRowCount(long StatementHandle, long RowCountPtr) {
-        long __functionAddress = Functions.RowCount;
-        if (CHECKS) {
-            check(StatementHandle);
-        }
-        return callPPS(StatementHandle, RowCountPtr, __functionAddress);
-    }
-
-    /** {@code SQLRETURN SQLRowCount(SQLHSTMT StatementHandle, SQLLEN * RowCountPtr)} */
-    @NativeType("SQLRETURN")
-    public static short SQLRowCount(@NativeType("SQLHSTMT") long StatementHandle, @NativeType("SQLLEN *") PointerBuffer RowCountPtr) {
+    public static @NativeType("SQLRETURN") short SQLRowCount(@NativeType("SQLHSTMT") long StatementHandle, @NativeType("SQLLEN *") PointerBuffer RowCountPtr) {
         if (CHECKS) {
             check(RowCountPtr, 1);
         }
-        return nSQLRowCount(StatementHandle, memAddress(RowCountPtr));
+        return $.RowCount(StatementHandle, memAddress(RowCountPtr));
     }
 
     // --- [ SQLNumResultCols ] ---
 
     /** {@code SQLRETURN SQLNumResultCols(SQLHSTMT StatementHandle, SQLSMALLINT * ColumnCountPtr)} */
-    public static short nSQLNumResultCols(long StatementHandle, long ColumnCountPtr) {
-        long __functionAddress = Functions.NumResultCols;
-        if (CHECKS) {
-            check(StatementHandle);
-        }
-        return callPPS(StatementHandle, ColumnCountPtr, __functionAddress);
-    }
-
-    /** {@code SQLRETURN SQLNumResultCols(SQLHSTMT StatementHandle, SQLSMALLINT * ColumnCountPtr)} */
-    @NativeType("SQLRETURN")
-    public static short SQLNumResultCols(@NativeType("SQLHSTMT") long StatementHandle, @NativeType("SQLSMALLINT *") ShortBuffer ColumnCountPtr) {
+    public static @NativeType("SQLRETURN") short SQLNumResultCols(@NativeType("SQLHSTMT") long StatementHandle, @NativeType("SQLSMALLINT *") ShortBuffer ColumnCountPtr) {
         if (CHECKS) {
             check(ColumnCountPtr, 1);
         }
-        return nSQLNumResultCols(StatementHandle, memAddress(ColumnCountPtr));
+        return $.NumResultCols(StatementHandle, memAddress(ColumnCountPtr));
     }
 
     // --- [ SQLDescribeCol ] ---
 
     /** {@code SQLRETURN SQLDescribeCol(SQLHSTMT StatementHandle, SQLUSMALLINT ColumnNumber, SQLWCHAR * ColumnName, SQLSMALLINT BufferLength, SQLSMALLINT * NameLengthPtr, SQLSMALLINT * DataTypePtr, SQLULEN * ColumnSizePtr, SQLSMALLINT * DecimalDigitsPtr, SQLSMALLINT * NullablePtr)} */
-    public static short nSQLDescribeCol(long StatementHandle, short ColumnNumber, long ColumnName, short BufferLength, long NameLengthPtr, long DataTypePtr, long ColumnSizePtr, long DecimalDigitsPtr, long NullablePtr) {
-        long __functionAddress = Functions.DescribeCol;
-        if (CHECKS) {
-            check(StatementHandle);
-        }
-        return callPCPSPPPPPS(StatementHandle, ColumnNumber, ColumnName, BufferLength, NameLengthPtr, DataTypePtr, ColumnSizePtr, DecimalDigitsPtr, NullablePtr, __functionAddress);
-    }
-
-    /** {@code SQLRETURN SQLDescribeCol(SQLHSTMT StatementHandle, SQLUSMALLINT ColumnNumber, SQLWCHAR * ColumnName, SQLSMALLINT BufferLength, SQLSMALLINT * NameLengthPtr, SQLSMALLINT * DataTypePtr, SQLULEN * ColumnSizePtr, SQLSMALLINT * DecimalDigitsPtr, SQLSMALLINT * NullablePtr)} */
-    @NativeType("SQLRETURN")
-    public static short SQLDescribeCol(@NativeType("SQLHSTMT") long StatementHandle, @NativeType("SQLUSMALLINT") short ColumnNumber, @NativeType("SQLWCHAR *") @Nullable ByteBuffer ColumnName, @NativeType("SQLSMALLINT *") ShortBuffer NameLengthPtr, @NativeType("SQLSMALLINT *") ShortBuffer DataTypePtr, @NativeType("SQLULEN *") PointerBuffer ColumnSizePtr, @NativeType("SQLSMALLINT *") ShortBuffer DecimalDigitsPtr, @NativeType("SQLSMALLINT *") ShortBuffer NullablePtr) {
+    public static @NativeType("SQLRETURN") short SQLDescribeCol(@NativeType("SQLHSTMT") long StatementHandle, @NativeType("SQLUSMALLINT") short ColumnNumber, @Nullable @NativeType("SQLWCHAR *") ByteBuffer ColumnName, @NativeType("SQLSMALLINT *") ShortBuffer NameLengthPtr, @NativeType("SQLSMALLINT *") ShortBuffer DataTypePtr, @NativeType("SQLULEN *") PointerBuffer ColumnSizePtr, @NativeType("SQLSMALLINT *") ShortBuffer DecimalDigitsPtr, @NativeType("SQLSMALLINT *") ShortBuffer NullablePtr) {
         if (CHECKS) {
             check(NameLengthPtr, 1);
             check(DataTypePtr, 1);
@@ -2417,400 +2195,231 @@ public class SQL {
             check(DecimalDigitsPtr, 1);
             check(NullablePtr, 1);
         }
-        return nSQLDescribeCol(StatementHandle, ColumnNumber, memAddressSafe(ColumnName), (short)(remainingSafe(ColumnName) >> 1), memAddress(NameLengthPtr), memAddress(DataTypePtr), memAddress(ColumnSizePtr), memAddress(DecimalDigitsPtr), memAddress(NullablePtr));
+        return $.DescribeCol(StatementHandle, ColumnNumber, memAddressSafe(ColumnName), (short)(remainingSafe(ColumnName) >> 1), memAddress(NameLengthPtr), memAddress(DataTypePtr), memAddress(ColumnSizePtr), memAddress(DecimalDigitsPtr), memAddress(NullablePtr));
     }
 
     // --- [ SQLColAttribute ] ---
 
     /** {@code SQLRETURN SQLColAttribute(SQLHSTMT StatementHandle, SQLUSMALLINT ColumnNumber, SQLUSMALLINT FieldIdentifier, SQLPOINTER CharacterAttributePtr, SQLSMALLINT BufferLength, SQLSMALLINT * StringLengthPtr, SQLLEN * NumericAttributePtr)} */
-    public static short nSQLColAttribute(long StatementHandle, short ColumnNumber, short FieldIdentifier, long CharacterAttributePtr, short BufferLength, long StringLengthPtr, long NumericAttributePtr) {
-        long __functionAddress = Functions.ColAttribute;
-        if (CHECKS) {
-            check(StatementHandle);
-        }
-        return callPCCPSPPS(StatementHandle, ColumnNumber, FieldIdentifier, CharacterAttributePtr, BufferLength, StringLengthPtr, NumericAttributePtr, __functionAddress);
-    }
-
-    /** {@code SQLRETURN SQLColAttribute(SQLHSTMT StatementHandle, SQLUSMALLINT ColumnNumber, SQLUSMALLINT FieldIdentifier, SQLPOINTER CharacterAttributePtr, SQLSMALLINT BufferLength, SQLSMALLINT * StringLengthPtr, SQLLEN * NumericAttributePtr)} */
-    @NativeType("SQLRETURN")
-    public static short SQLColAttribute(@NativeType("SQLHSTMT") long StatementHandle, @NativeType("SQLUSMALLINT") short ColumnNumber, @NativeType("SQLUSMALLINT") short FieldIdentifier, @NativeType("SQLPOINTER") @Nullable ByteBuffer CharacterAttributePtr, @NativeType("SQLSMALLINT *") ShortBuffer StringLengthPtr, @NativeType("SQLLEN *") PointerBuffer NumericAttributePtr) {
+    public static @NativeType("SQLRETURN") short SQLColAttribute(@NativeType("SQLHSTMT") long StatementHandle, @NativeType("SQLUSMALLINT") short ColumnNumber, @NativeType("SQLUSMALLINT") short FieldIdentifier, @Nullable @NativeType("SQLPOINTER") ByteBuffer CharacterAttributePtr, @NativeType("SQLSMALLINT *") ShortBuffer StringLengthPtr, @NativeType("SQLLEN *") PointerBuffer NumericAttributePtr) {
         if (CHECKS) {
             check(StringLengthPtr, 1);
             check(NumericAttributePtr, 1);
         }
-        return nSQLColAttribute(StatementHandle, ColumnNumber, FieldIdentifier, memAddressSafe(CharacterAttributePtr), (short)remainingSafe(CharacterAttributePtr), memAddress(StringLengthPtr), memAddress(NumericAttributePtr));
+        return $.ColAttribute(StatementHandle, ColumnNumber, FieldIdentifier, memAddressSafe(CharacterAttributePtr), (short)remainingSafe(CharacterAttributePtr), memAddress(StringLengthPtr), memAddress(NumericAttributePtr));
     }
 
     // --- [ SQLBindCol ] ---
 
     /** {@code SQLRETURN SQLBindCol(SQLHSTMT StatementHandle, SQLUSMALLINT ColumnNumber, SQLSMALLINT TargetType, SQLPOINTER TargetValuePtr, SQLLEN BufferLength, SQLLEN * StrLen_or_Ind)} */
-    public static short nSQLBindCol(long StatementHandle, short ColumnNumber, short TargetType, long TargetValuePtr, long BufferLength, long StrLen_or_Ind) {
-        long __functionAddress = Functions.BindCol;
-        if (CHECKS) {
-            check(StatementHandle);
-        }
-        return callPCSPPPS(StatementHandle, ColumnNumber, TargetType, TargetValuePtr, BufferLength, StrLen_or_Ind, __functionAddress);
-    }
-
-    /** {@code SQLRETURN SQLBindCol(SQLHSTMT StatementHandle, SQLUSMALLINT ColumnNumber, SQLSMALLINT TargetType, SQLPOINTER TargetValuePtr, SQLLEN BufferLength, SQLLEN * StrLen_or_Ind)} */
-    @NativeType("SQLRETURN")
-    public static short SQLBindCol(@NativeType("SQLHSTMT") long StatementHandle, @NativeType("SQLUSMALLINT") short ColumnNumber, @NativeType("SQLSMALLINT") short TargetType, @NativeType("SQLPOINTER") @Nullable ByteBuffer TargetValuePtr, @NativeType("SQLLEN *") @Nullable PointerBuffer StrLen_or_Ind) {
+    public static @NativeType("SQLRETURN") short SQLBindCol(@NativeType("SQLHSTMT") long StatementHandle, @NativeType("SQLUSMALLINT") short ColumnNumber, @NativeType("SQLSMALLINT") short TargetType, @Nullable @NativeType("SQLPOINTER") ByteBuffer TargetValuePtr, @Nullable @NativeType("SQLLEN *") PointerBuffer StrLen_or_Ind) {
         if (CHECKS) {
             checkSafe(StrLen_or_Ind, 1);
         }
-        return nSQLBindCol(StatementHandle, ColumnNumber, TargetType, memAddressSafe(TargetValuePtr), remainingSafe(TargetValuePtr), memAddressSafe(StrLen_or_Ind));
+        return $.BindCol(StatementHandle, ColumnNumber, TargetType, memAddressSafe(TargetValuePtr), (long)remainingSafe(TargetValuePtr), memAddressSafe(StrLen_or_Ind));
     }
 
     /** {@code SQLRETURN SQLBindCol(SQLHSTMT StatementHandle, SQLUSMALLINT ColumnNumber, SQLSMALLINT TargetType, SQLPOINTER TargetValuePtr, SQLLEN BufferLength, SQLLEN * StrLen_or_Ind)} */
-    @NativeType("SQLRETURN")
-    public static short SQLBindCol(@NativeType("SQLHSTMT") long StatementHandle, @NativeType("SQLUSMALLINT") short ColumnNumber, @NativeType("SQLSMALLINT") short TargetType, @NativeType("SQLPOINTER") @Nullable ShortBuffer TargetValuePtr, @NativeType("SQLLEN *") @Nullable PointerBuffer StrLen_or_Ind) {
+    public static @NativeType("SQLRETURN") short SQLBindCol(@NativeType("SQLHSTMT") long StatementHandle, @NativeType("SQLUSMALLINT") short ColumnNumber, @NativeType("SQLSMALLINT") short TargetType, @Nullable @NativeType("SQLPOINTER") ShortBuffer TargetValuePtr, @Nullable @NativeType("SQLLEN *") PointerBuffer StrLen_or_Ind) {
         if (CHECKS) {
             checkSafe(StrLen_or_Ind, 1);
         }
-        return nSQLBindCol(StatementHandle, ColumnNumber, TargetType, memAddressSafe(TargetValuePtr), Integer.toUnsignedLong(remainingSafe(TargetValuePtr)) << 1, memAddressSafe(StrLen_or_Ind));
+        return $.BindCol(StatementHandle, ColumnNumber, TargetType, memAddressSafe(TargetValuePtr), Integer.toUnsignedLong(remainingSafe(TargetValuePtr)) << 1, memAddressSafe(StrLen_or_Ind));
     }
 
     /** {@code SQLRETURN SQLBindCol(SQLHSTMT StatementHandle, SQLUSMALLINT ColumnNumber, SQLSMALLINT TargetType, SQLPOINTER TargetValuePtr, SQLLEN BufferLength, SQLLEN * StrLen_or_Ind)} */
-    @NativeType("SQLRETURN")
-    public static short SQLBindCol(@NativeType("SQLHSTMT") long StatementHandle, @NativeType("SQLUSMALLINT") short ColumnNumber, @NativeType("SQLSMALLINT") short TargetType, @NativeType("SQLPOINTER") @Nullable IntBuffer TargetValuePtr, @NativeType("SQLLEN *") @Nullable PointerBuffer StrLen_or_Ind) {
+    public static @NativeType("SQLRETURN") short SQLBindCol(@NativeType("SQLHSTMT") long StatementHandle, @NativeType("SQLUSMALLINT") short ColumnNumber, @NativeType("SQLSMALLINT") short TargetType, @Nullable @NativeType("SQLPOINTER") IntBuffer TargetValuePtr, @Nullable @NativeType("SQLLEN *") PointerBuffer StrLen_or_Ind) {
         if (CHECKS) {
             checkSafe(StrLen_or_Ind, 1);
         }
-        return nSQLBindCol(StatementHandle, ColumnNumber, TargetType, memAddressSafe(TargetValuePtr), Integer.toUnsignedLong(remainingSafe(TargetValuePtr)) << 2, memAddressSafe(StrLen_or_Ind));
+        return $.BindCol(StatementHandle, ColumnNumber, TargetType, memAddressSafe(TargetValuePtr), Integer.toUnsignedLong(remainingSafe(TargetValuePtr)) << 2, memAddressSafe(StrLen_or_Ind));
     }
 
     /** {@code SQLRETURN SQLBindCol(SQLHSTMT StatementHandle, SQLUSMALLINT ColumnNumber, SQLSMALLINT TargetType, SQLPOINTER TargetValuePtr, SQLLEN BufferLength, SQLLEN * StrLen_or_Ind)} */
-    @NativeType("SQLRETURN")
-    public static short SQLBindCol(@NativeType("SQLHSTMT") long StatementHandle, @NativeType("SQLUSMALLINT") short ColumnNumber, @NativeType("SQLSMALLINT") short TargetType, @NativeType("SQLPOINTER") @Nullable LongBuffer TargetValuePtr, @NativeType("SQLLEN *") @Nullable PointerBuffer StrLen_or_Ind) {
+    public static @NativeType("SQLRETURN") short SQLBindCol(@NativeType("SQLHSTMT") long StatementHandle, @NativeType("SQLUSMALLINT") short ColumnNumber, @NativeType("SQLSMALLINT") short TargetType, @Nullable @NativeType("SQLPOINTER") LongBuffer TargetValuePtr, @Nullable @NativeType("SQLLEN *") PointerBuffer StrLen_or_Ind) {
         if (CHECKS) {
             checkSafe(StrLen_or_Ind, 1);
         }
-        return nSQLBindCol(StatementHandle, ColumnNumber, TargetType, memAddressSafe(TargetValuePtr), Integer.toUnsignedLong(remainingSafe(TargetValuePtr)) << 3, memAddressSafe(StrLen_or_Ind));
+        return $.BindCol(StatementHandle, ColumnNumber, TargetType, memAddressSafe(TargetValuePtr), Integer.toUnsignedLong(remainingSafe(TargetValuePtr)) << 3, memAddressSafe(StrLen_or_Ind));
     }
 
     /** {@code SQLRETURN SQLBindCol(SQLHSTMT StatementHandle, SQLUSMALLINT ColumnNumber, SQLSMALLINT TargetType, SQLPOINTER TargetValuePtr, SQLLEN BufferLength, SQLLEN * StrLen_or_Ind)} */
-    @NativeType("SQLRETURN")
-    public static short SQLBindCol(@NativeType("SQLHSTMT") long StatementHandle, @NativeType("SQLUSMALLINT") short ColumnNumber, @NativeType("SQLSMALLINT") short TargetType, @NativeType("SQLPOINTER") @Nullable FloatBuffer TargetValuePtr, @NativeType("SQLLEN *") @Nullable PointerBuffer StrLen_or_Ind) {
+    public static @NativeType("SQLRETURN") short SQLBindCol(@NativeType("SQLHSTMT") long StatementHandle, @NativeType("SQLUSMALLINT") short ColumnNumber, @NativeType("SQLSMALLINT") short TargetType, @Nullable @NativeType("SQLPOINTER") FloatBuffer TargetValuePtr, @Nullable @NativeType("SQLLEN *") PointerBuffer StrLen_or_Ind) {
         if (CHECKS) {
             checkSafe(StrLen_or_Ind, 1);
         }
-        return nSQLBindCol(StatementHandle, ColumnNumber, TargetType, memAddressSafe(TargetValuePtr), Integer.toUnsignedLong(remainingSafe(TargetValuePtr)) << 2, memAddressSafe(StrLen_or_Ind));
+        return $.BindCol(StatementHandle, ColumnNumber, TargetType, memAddressSafe(TargetValuePtr), Integer.toUnsignedLong(remainingSafe(TargetValuePtr)) << 2, memAddressSafe(StrLen_or_Ind));
     }
 
     /** {@code SQLRETURN SQLBindCol(SQLHSTMT StatementHandle, SQLUSMALLINT ColumnNumber, SQLSMALLINT TargetType, SQLPOINTER TargetValuePtr, SQLLEN BufferLength, SQLLEN * StrLen_or_Ind)} */
-    @NativeType("SQLRETURN")
-    public static short SQLBindCol(@NativeType("SQLHSTMT") long StatementHandle, @NativeType("SQLUSMALLINT") short ColumnNumber, @NativeType("SQLSMALLINT") short TargetType, @NativeType("SQLPOINTER") @Nullable DoubleBuffer TargetValuePtr, @NativeType("SQLLEN *") @Nullable PointerBuffer StrLen_or_Ind) {
+    public static @NativeType("SQLRETURN") short SQLBindCol(@NativeType("SQLHSTMT") long StatementHandle, @NativeType("SQLUSMALLINT") short ColumnNumber, @NativeType("SQLSMALLINT") short TargetType, @Nullable @NativeType("SQLPOINTER") DoubleBuffer TargetValuePtr, @Nullable @NativeType("SQLLEN *") PointerBuffer StrLen_or_Ind) {
         if (CHECKS) {
             checkSafe(StrLen_or_Ind, 1);
         }
-        return nSQLBindCol(StatementHandle, ColumnNumber, TargetType, memAddressSafe(TargetValuePtr), Integer.toUnsignedLong(remainingSafe(TargetValuePtr)) << 3, memAddressSafe(StrLen_or_Ind));
+        return $.BindCol(StatementHandle, ColumnNumber, TargetType, memAddressSafe(TargetValuePtr), Integer.toUnsignedLong(remainingSafe(TargetValuePtr)) << 3, memAddressSafe(StrLen_or_Ind));
     }
 
     // --- [ SQLFetch ] ---
 
     /** {@code SQLRETURN SQLFetch(SQLHSTMT StatementHandle)} */
-    @NativeType("SQLRETURN")
-    public static short SQLFetch(@NativeType("SQLHSTMT") long StatementHandle) {
-        long __functionAddress = Functions.Fetch;
-        if (CHECKS) {
-            check(StatementHandle);
-        }
-        return callPS(StatementHandle, __functionAddress);
+    public static @NativeType("SQLRETURN") short SQLFetch(@NativeType("SQLHSTMT") long StatementHandle) {
+        return $.Fetch(StatementHandle);
     }
 
     // --- [ SQLFetchScroll ] ---
 
     /** {@code SQLRETURN SQLFetchScroll(SQLHSTMT StatementHandle, SQLSMALLINT FetchOrientation, SQLLEN FetchOffset)} */
-    @NativeType("SQLRETURN")
-    public static short SQLFetchScroll(@NativeType("SQLHSTMT") long StatementHandle, @NativeType("SQLSMALLINT") short FetchOrientation, @NativeType("SQLLEN") long FetchOffset) {
-        long __functionAddress = Functions.FetchScroll;
-        if (CHECKS) {
-            check(StatementHandle);
-        }
-        return callPSPS(StatementHandle, FetchOrientation, FetchOffset, __functionAddress);
+    public static @NativeType("SQLRETURN") short SQLFetchScroll(@NativeType("SQLHSTMT") long StatementHandle, @NativeType("SQLSMALLINT") short FetchOrientation, @NativeType("SQLLEN") long FetchOffset) {
+        return $.FetchScroll(StatementHandle, FetchOrientation, FetchOffset);
     }
 
     // --- [ SQLGetData ] ---
 
     /** {@code SQLRETURN SQLGetData(SQLHSTMT StatementHandle, SQLUSMALLINT Col_or_Param_Num, SQLSMALLINT TargetType, SQLPOINTER TargetValuePtr, SQLLEN BufferLength, SQLLEN * StrLen_or_IndPtr)} */
-    public static short nSQLGetData(long StatementHandle, short Col_or_Param_Num, short TargetType, long TargetValuePtr, long BufferLength, long StrLen_or_IndPtr) {
-        long __functionAddress = Functions.GetData;
-        if (CHECKS) {
-            check(StatementHandle);
-        }
-        return callPCSPPPS(StatementHandle, Col_or_Param_Num, TargetType, TargetValuePtr, BufferLength, StrLen_or_IndPtr, __functionAddress);
-    }
-
-    /** {@code SQLRETURN SQLGetData(SQLHSTMT StatementHandle, SQLUSMALLINT Col_or_Param_Num, SQLSMALLINT TargetType, SQLPOINTER TargetValuePtr, SQLLEN BufferLength, SQLLEN * StrLen_or_IndPtr)} */
-    @NativeType("SQLRETURN")
-    public static short SQLGetData(@NativeType("SQLHSTMT") long StatementHandle, @NativeType("SQLUSMALLINT") short Col_or_Param_Num, @NativeType("SQLSMALLINT") short TargetType, @NativeType("SQLPOINTER") ByteBuffer TargetValuePtr, @NativeType("SQLLEN *") PointerBuffer StrLen_or_IndPtr) {
+    public static @NativeType("SQLRETURN") short SQLGetData(@NativeType("SQLHSTMT") long StatementHandle, @NativeType("SQLUSMALLINT") short Col_or_Param_Num, @NativeType("SQLSMALLINT") short TargetType, @NativeType("SQLPOINTER") ByteBuffer TargetValuePtr, @NativeType("SQLLEN *") PointerBuffer StrLen_or_IndPtr) {
         if (CHECKS) {
             check(StrLen_or_IndPtr, 1);
         }
-        return nSQLGetData(StatementHandle, Col_or_Param_Num, TargetType, memAddress(TargetValuePtr), TargetValuePtr.remaining(), memAddress(StrLen_or_IndPtr));
+        return $.GetData(StatementHandle, Col_or_Param_Num, TargetType, memAddress(TargetValuePtr), (long)TargetValuePtr.remaining(), memAddress(StrLen_or_IndPtr));
     }
 
     // --- [ SQLGetDiagField ] ---
 
     /** {@code SQLRETURN SQLGetDiagField(SQLSMALLINT HandleType, SQLHANDLE Handle, SQLSMALLINT RecNumber, SQLSMALLINT DiagIdentifier, SQLPOINTER DiagInfoPtr, SQLSMALLINT BufferLength, SQLSMALLINT * StringLengthPtr)} */
-    public static short nSQLGetDiagField(short HandleType, long Handle, short RecNumber, short DiagIdentifier, long DiagInfoPtr, short BufferLength, long StringLengthPtr) {
-        long __functionAddress = Functions.GetDiagField;
-        if (CHECKS) {
-            check(Handle);
-        }
-        return callSPSSPSPS(HandleType, Handle, RecNumber, DiagIdentifier, DiagInfoPtr, BufferLength, StringLengthPtr, __functionAddress);
-    }
-
-    /** {@code SQLRETURN SQLGetDiagField(SQLSMALLINT HandleType, SQLHANDLE Handle, SQLSMALLINT RecNumber, SQLSMALLINT DiagIdentifier, SQLPOINTER DiagInfoPtr, SQLSMALLINT BufferLength, SQLSMALLINT * StringLengthPtr)} */
-    @NativeType("SQLRETURN")
-    public static short SQLGetDiagField(@NativeType("SQLSMALLINT") short HandleType, @NativeType("SQLHANDLE") long Handle, @NativeType("SQLSMALLINT") short RecNumber, @NativeType("SQLSMALLINT") short DiagIdentifier, @NativeType("SQLPOINTER") @Nullable ByteBuffer DiagInfoPtr, @NativeType("SQLSMALLINT *") ShortBuffer StringLengthPtr) {
+    public static @NativeType("SQLRETURN") short SQLGetDiagField(@NativeType("SQLSMALLINT") short HandleType, @NativeType("SQLHANDLE") long Handle, @NativeType("SQLSMALLINT") short RecNumber, @NativeType("SQLSMALLINT") short DiagIdentifier, @Nullable @NativeType("SQLPOINTER") ByteBuffer DiagInfoPtr, @NativeType("SQLSMALLINT *") ShortBuffer StringLengthPtr) {
         if (CHECKS) {
             check(StringLengthPtr, 1);
         }
-        return nSQLGetDiagField(HandleType, Handle, RecNumber, DiagIdentifier, memAddressSafe(DiagInfoPtr), (short)remainingSafe(DiagInfoPtr), memAddress(StringLengthPtr));
+        return $.GetDiagField(HandleType, Handle, RecNumber, DiagIdentifier, memAddressSafe(DiagInfoPtr), (short)remainingSafe(DiagInfoPtr), memAddress(StringLengthPtr));
     }
 
     // --- [ SQLGetDiagRec ] ---
 
     /** {@code SQLRETURN SQLGetDiagRec(SQLSMALLINT HandleType, SQLHANDLE Handle, SQLSMALLINT RecNumber, SQLWCHAR * SQLState, SQLINTEGER * NativeErrorPtr, SQLWCHAR * MessageText, SQLSMALLINT BufferLength, SQLSMALLINT * TextLengthPtr)} */
-    public static short nSQLGetDiagRec(short HandleType, long Handle, short RecNumber, long SQLState, long NativeErrorPtr, long MessageText, short BufferLength, long TextLengthPtr) {
-        long __functionAddress = Functions.GetDiagRec;
-        if (CHECKS) {
-            check(Handle);
-        }
-        return callSPSPPPSPS(HandleType, Handle, RecNumber, SQLState, NativeErrorPtr, MessageText, BufferLength, TextLengthPtr, __functionAddress);
-    }
-
-    /** {@code SQLRETURN SQLGetDiagRec(SQLSMALLINT HandleType, SQLHANDLE Handle, SQLSMALLINT RecNumber, SQLWCHAR * SQLState, SQLINTEGER * NativeErrorPtr, SQLWCHAR * MessageText, SQLSMALLINT BufferLength, SQLSMALLINT * TextLengthPtr)} */
-    @NativeType("SQLRETURN")
-    public static short SQLGetDiagRec(@NativeType("SQLSMALLINT") short HandleType, @NativeType("SQLHANDLE") long Handle, @NativeType("SQLSMALLINT") short RecNumber, @NativeType("SQLWCHAR *") ByteBuffer SQLState, @NativeType("SQLINTEGER *") IntBuffer NativeErrorPtr, @NativeType("SQLWCHAR *") @Nullable ByteBuffer MessageText, @NativeType("SQLSMALLINT *") ShortBuffer TextLengthPtr) {
+    public static @NativeType("SQLRETURN") short SQLGetDiagRec(@NativeType("SQLSMALLINT") short HandleType, @NativeType("SQLHANDLE") long Handle, @NativeType("SQLSMALLINT") short RecNumber, @NativeType("SQLWCHAR *") ByteBuffer SQLState, @NativeType("SQLINTEGER *") IntBuffer NativeErrorPtr, @Nullable @NativeType("SQLWCHAR *") ByteBuffer MessageText, @NativeType("SQLSMALLINT *") ShortBuffer TextLengthPtr) {
         if (CHECKS) {
             check(SQLState, 6);
             check(NativeErrorPtr, 1);
             check(TextLengthPtr, 1);
         }
-        return nSQLGetDiagRec(HandleType, Handle, RecNumber, memAddress(SQLState), memAddress(NativeErrorPtr), memAddressSafe(MessageText), (short)(remainingSafe(MessageText) >> 1), memAddress(TextLengthPtr));
+        return $.GetDiagRec(HandleType, Handle, RecNumber, memAddress(SQLState), memAddress(NativeErrorPtr), memAddressSafe(MessageText), (short)(remainingSafe(MessageText) >> 1), memAddress(TextLengthPtr));
     }
 
     // --- [ SQLFreeStmt ] ---
 
     /** {@code SQLRETURN SQLFreeStmt(SQLHSTMT StatementHandle, SQLUSMALLINT Option)} */
-    @NativeType("SQLRETURN")
-    public static short SQLFreeStmt(@NativeType("SQLHSTMT") long StatementHandle, @NativeType("SQLUSMALLINT") short Option) {
-        long __functionAddress = Functions.FreeStmt;
-        if (CHECKS) {
-            check(StatementHandle);
-        }
-        return callPCS(StatementHandle, Option, __functionAddress);
+    public static @NativeType("SQLRETURN") short SQLFreeStmt(@NativeType("SQLHSTMT") long StatementHandle, @NativeType("SQLUSMALLINT") short Option) {
+        return $.FreeStmt(StatementHandle, Option);
     }
 
     // --- [ SQLCloseCursor ] ---
 
     /** {@code SQLRETURN SQLCloseCursor(SQLHSTMT StatementHandle)} */
-    @NativeType("SQLRETURN")
-    public static short SQLCloseCursor(@NativeType("SQLHSTMT") long StatementHandle) {
-        long __functionAddress = Functions.CloseCursor;
-        if (CHECKS) {
-            check(StatementHandle);
-        }
-        return callPS(StatementHandle, __functionAddress);
+    public static @NativeType("SQLRETURN") short SQLCloseCursor(@NativeType("SQLHSTMT") long StatementHandle) {
+        return $.CloseCursor(StatementHandle);
     }
 
     // --- [ SQLCancel ] ---
 
     /** {@code SQLRETURN SQLCancel(SQLHSTMT StatementHandle)} */
-    @NativeType("SQLRETURN")
-    public static short SQLCancel(@NativeType("SQLHSTMT") long StatementHandle) {
-        long __functionAddress = Functions.Cancel;
-        if (CHECKS) {
-            check(StatementHandle);
-        }
-        return callPS(StatementHandle, __functionAddress);
+    public static @NativeType("SQLRETURN") short SQLCancel(@NativeType("SQLHSTMT") long StatementHandle) {
+        return $.Cancel(StatementHandle);
     }
 
     // --- [ SQLCancelHandle ] ---
 
     /** {@code SQLRETURN SQLCancelHandle(SQLSMALLINT HandleType, SQLHANDLE Handle)} */
-    @NativeType("SQLRETURN")
-    public static short SQLCancelHandle(@NativeType("SQLSMALLINT") short HandleType, @NativeType("SQLHANDLE") long Handle) {
-        long __functionAddress = Functions.CancelHandle;
-        if (CHECKS) {
-            check(__functionAddress);
-            check(Handle);
-        }
-        return callSPS(HandleType, Handle, __functionAddress);
+    public static @NativeType("SQLRETURN") short SQLCancelHandle(@NativeType("SQLSMALLINT") short HandleType, @NativeType("SQLHANDLE") long Handle) {
+        return $.CancelHandle(HandleType, Handle);
     }
 
     // --- [ SQLEndTran ] ---
 
     /** {@code SQLRETURN SQLEndTran(SQLSMALLINT HandleType, SQLHANDLE Handle, SQLSMALLINT CompletionType)} */
-    @NativeType("SQLRETURN")
-    public static short SQLEndTran(@NativeType("SQLSMALLINT") short HandleType, @NativeType("SQLHANDLE") long Handle, @NativeType("SQLSMALLINT") short CompletionType) {
-        long __functionAddress = Functions.EndTran;
-        if (CHECKS) {
-            check(Handle);
-        }
-        return callSPSS(HandleType, Handle, CompletionType, __functionAddress);
+    public static @NativeType("SQLRETURN") short SQLEndTran(@NativeType("SQLSMALLINT") short HandleType, @NativeType("SQLHANDLE") long Handle, @NativeType("SQLSMALLINT") short CompletionType) {
+        return $.EndTran(HandleType, Handle, CompletionType);
     }
 
     // --- [ SQLDisconnect ] ---
 
     /** {@code SQLRETURN SQLDisconnect(SQLHDBC ConnectionHandle)} */
-    @NativeType("SQLRETURN")
-    public static short SQLDisconnect(@NativeType("SQLHDBC") long ConnectionHandle) {
-        long __functionAddress = Functions.Disconnect;
-        if (CHECKS) {
-            check(ConnectionHandle);
-        }
-        return callPS(ConnectionHandle, __functionAddress);
+    public static @NativeType("SQLRETURN") short SQLDisconnect(@NativeType("SQLHDBC") long ConnectionHandle) {
+        return $.Disconnect(ConnectionHandle);
     }
 
     // --- [ SQLFreeHandle ] ---
 
     /** {@code SQLRETURN SQLFreeHandle(SQLSMALLINT HandleType, SQLHANDLE Handle)} */
-    @NativeType("SQLRETURN")
-    public static short SQLFreeHandle(@NativeType("SQLSMALLINT") short HandleType, @NativeType("SQLHANDLE") long Handle) {
-        long __functionAddress = Functions.FreeHandle;
-        if (CHECKS) {
-            check(Handle);
-        }
-        return callSPS(HandleType, Handle, __functionAddress);
+    public static @NativeType("SQLRETURN") short SQLFreeHandle(@NativeType("SQLSMALLINT") short HandleType, @NativeType("SQLHANDLE") long Handle) {
+        return $.FreeHandle(HandleType, Handle);
     }
 
     // --- [ SQLCompleteAsync ] ---
 
     /** {@code SQLRETURN SQLCompleteAsync(SQLSMALLINT HandleType, SQLHANDLE Handle, RETCODE * AsyncRetCodePtr)} */
-    public static short nSQLCompleteAsync(short HandleType, long Handle, long AsyncRetCodePtr) {
-        long __functionAddress = Functions.CompleteAsync;
-        if (CHECKS) {
-            check(__functionAddress);
-            check(Handle);
-        }
-        return callSPPS(HandleType, Handle, AsyncRetCodePtr, __functionAddress);
-    }
-
-    /** {@code SQLRETURN SQLCompleteAsync(SQLSMALLINT HandleType, SQLHANDLE Handle, RETCODE * AsyncRetCodePtr)} */
-    @NativeType("SQLRETURN")
-    public static short SQLCompleteAsync(@NativeType("SQLSMALLINT") short HandleType, @NativeType("SQLHANDLE") long Handle, @NativeType("RETCODE *") ShortBuffer AsyncRetCodePtr) {
+    public static @NativeType("SQLRETURN") short SQLCompleteAsync(@NativeType("SQLSMALLINT") short HandleType, @NativeType("SQLHANDLE") long Handle, @NativeType("RETCODE *") ShortBuffer AsyncRetCodePtr) {
         if (CHECKS) {
             check(AsyncRetCodePtr, 1);
         }
-        return nSQLCompleteAsync(HandleType, Handle, memAddress(AsyncRetCodePtr));
+        return $.CompleteAsync(HandleType, Handle, memAddress(AsyncRetCodePtr));
     }
 
     // --- [ SQLColumns ] ---
 
     /** {@code SQLRETURN SQLColumns(SQLHSTMT StatementHandle, SQLWCHAR * CatalogName, SQLSMALLINT NameLength1, SQLWCHAR * SchemaName, SQLSMALLINT NameLength2, SQLWCHAR * TableName, SQLSMALLINT NameLength3, SQLWCHAR * ColumnName, SQLSMALLINT NameLength4)} */
-    public static short nSQLColumns(long StatementHandle, long CatalogName, short NameLength1, long SchemaName, short NameLength2, long TableName, short NameLength3, long ColumnName, short NameLength4) {
-        long __functionAddress = Functions.Columns;
-        if (CHECKS) {
-            check(StatementHandle);
-        }
-        return callPPSPSPSPSS(StatementHandle, CatalogName, NameLength1, SchemaName, NameLength2, TableName, NameLength3, ColumnName, NameLength4, __functionAddress);
-    }
-
-    /** {@code SQLRETURN SQLColumns(SQLHSTMT StatementHandle, SQLWCHAR * CatalogName, SQLSMALLINT NameLength1, SQLWCHAR * SchemaName, SQLSMALLINT NameLength2, SQLWCHAR * TableName, SQLSMALLINT NameLength3, SQLWCHAR * ColumnName, SQLSMALLINT NameLength4)} */
-    @NativeType("SQLRETURN")
-    public static short SQLColumns(@NativeType("SQLHSTMT") long StatementHandle, @NativeType("SQLWCHAR *") @Nullable ByteBuffer CatalogName, @NativeType("SQLWCHAR *") @Nullable ByteBuffer SchemaName, @NativeType("SQLWCHAR *") @Nullable ByteBuffer TableName, @NativeType("SQLWCHAR *") @Nullable ByteBuffer ColumnName) {
-        return nSQLColumns(StatementHandle, memAddressSafe(CatalogName), (short)(remainingSafe(CatalogName) >> 1), memAddressSafe(SchemaName), (short)(remainingSafe(SchemaName) >> 1), memAddressSafe(TableName), (short)(remainingSafe(TableName) >> 1), memAddressSafe(ColumnName), (short)(remainingSafe(ColumnName) >> 1));
+    public static @NativeType("SQLRETURN") short SQLColumns(@NativeType("SQLHSTMT") long StatementHandle, @Nullable @NativeType("SQLWCHAR *") ByteBuffer CatalogName, @Nullable @NativeType("SQLWCHAR *") ByteBuffer SchemaName, @Nullable @NativeType("SQLWCHAR *") ByteBuffer TableName, @Nullable @NativeType("SQLWCHAR *") ByteBuffer ColumnName) {
+        return $.Columns(StatementHandle, memAddressSafe(CatalogName), (short)(remainingSafe(CatalogName) >> 1), memAddressSafe(SchemaName), (short)(remainingSafe(SchemaName) >> 1), memAddressSafe(TableName), (short)(remainingSafe(TableName) >> 1), memAddressSafe(ColumnName), (short)(remainingSafe(ColumnName) >> 1));
     }
 
     // --- [ SQLSpecialColumns ] ---
 
     /** {@code SQLRETURN SQLSpecialColumns(SQLHSTMT StatementHandle, SQLUSMALLINT IdentifierType, SQLWCHAR * CatalogName, SQLSMALLINT NameLength1, SQLWCHAR * SchemaName, SQLSMALLINT NameLength2, SQLWCHAR * TableName, SQLSMALLINT NameLength3, SQLUSMALLINT Scope, SQLUSMALLINT Nullable)} */
-    public static short nSQLSpecialColumns(long StatementHandle, short IdentifierType, long CatalogName, short NameLength1, long SchemaName, short NameLength2, long TableName, short NameLength3, short Scope, short Nullable) {
-        long __functionAddress = Functions.SpecialColumns;
-        if (CHECKS) {
-            check(StatementHandle);
-        }
-        return callPCPSPSPSCCS(StatementHandle, IdentifierType, CatalogName, NameLength1, SchemaName, NameLength2, TableName, NameLength3, Scope, Nullable, __functionAddress);
-    }
-
-    /** {@code SQLRETURN SQLSpecialColumns(SQLHSTMT StatementHandle, SQLUSMALLINT IdentifierType, SQLWCHAR * CatalogName, SQLSMALLINT NameLength1, SQLWCHAR * SchemaName, SQLSMALLINT NameLength2, SQLWCHAR * TableName, SQLSMALLINT NameLength3, SQLUSMALLINT Scope, SQLUSMALLINT Nullable)} */
-    @NativeType("SQLRETURN")
-    public static short SQLSpecialColumns(@NativeType("SQLHSTMT") long StatementHandle, @NativeType("SQLUSMALLINT") short IdentifierType, @NativeType("SQLWCHAR *") @Nullable ByteBuffer CatalogName, @NativeType("SQLWCHAR *") @Nullable ByteBuffer SchemaName, @NativeType("SQLWCHAR *") @Nullable ByteBuffer TableName, @NativeType("SQLUSMALLINT") short Scope, @NativeType("SQLUSMALLINT") short Nullable) {
-        return nSQLSpecialColumns(StatementHandle, IdentifierType, memAddressSafe(CatalogName), (short)(remainingSafe(CatalogName) >> 1), memAddressSafe(SchemaName), (short)(remainingSafe(SchemaName) >> 1), memAddressSafe(TableName), (short)(remainingSafe(TableName) >> 1), Scope, Nullable);
+    public static @NativeType("SQLRETURN") short SQLSpecialColumns(@NativeType("SQLHSTMT") long StatementHandle, @NativeType("SQLUSMALLINT") short IdentifierType, @Nullable @NativeType("SQLWCHAR *") ByteBuffer CatalogName, @Nullable @NativeType("SQLWCHAR *") ByteBuffer SchemaName, @Nullable @NativeType("SQLWCHAR *") ByteBuffer TableName, @NativeType("SQLUSMALLINT") short Scope, @NativeType("SQLUSMALLINT") short Nullable) {
+        return $.SpecialColumns(StatementHandle, IdentifierType, memAddressSafe(CatalogName), (short)(remainingSafe(CatalogName) >> 1), memAddressSafe(SchemaName), (short)(remainingSafe(SchemaName) >> 1), memAddressSafe(TableName), (short)(remainingSafe(TableName) >> 1), Scope, Nullable);
     }
 
     // --- [ SQLStatistics ] ---
 
     /** {@code SQLRETURN SQLStatistics(SQLHSTMT StatementHandle, SQLWCHAR * CatalogName, SQLSMALLINT NameLength1, SQLWCHAR * SchemaName, SQLSMALLINT NameLength2, SQLWCHAR * TableName, SQLSMALLINT NameLength3, SQLUSMALLINT Unique, SQLUSMALLINT Reserved)} */
-    public static short nSQLStatistics(long StatementHandle, long CatalogName, short NameLength1, long SchemaName, short NameLength2, long TableName, short NameLength3, short Unique, short Reserved) {
-        long __functionAddress = Functions.Statistics;
-        if (CHECKS) {
-            check(StatementHandle);
-        }
-        return callPPSPSPSCCS(StatementHandle, CatalogName, NameLength1, SchemaName, NameLength2, TableName, NameLength3, Unique, Reserved, __functionAddress);
-    }
-
-    /** {@code SQLRETURN SQLStatistics(SQLHSTMT StatementHandle, SQLWCHAR * CatalogName, SQLSMALLINT NameLength1, SQLWCHAR * SchemaName, SQLSMALLINT NameLength2, SQLWCHAR * TableName, SQLSMALLINT NameLength3, SQLUSMALLINT Unique, SQLUSMALLINT Reserved)} */
-    @NativeType("SQLRETURN")
-    public static short SQLStatistics(@NativeType("SQLHSTMT") long StatementHandle, @NativeType("SQLWCHAR *") @Nullable ByteBuffer CatalogName, @NativeType("SQLWCHAR *") @Nullable ByteBuffer SchemaName, @NativeType("SQLWCHAR *") @Nullable ByteBuffer TableName, @NativeType("SQLUSMALLINT") short Unique, @NativeType("SQLUSMALLINT") short Reserved) {
-        return nSQLStatistics(StatementHandle, memAddressSafe(CatalogName), (short)(remainingSafe(CatalogName) >> 1), memAddressSafe(SchemaName), (short)(remainingSafe(SchemaName) >> 1), memAddressSafe(TableName), (short)(remainingSafe(TableName) >> 1), Unique, Reserved);
+    public static @NativeType("SQLRETURN") short SQLStatistics(@NativeType("SQLHSTMT") long StatementHandle, @Nullable @NativeType("SQLWCHAR *") ByteBuffer CatalogName, @Nullable @NativeType("SQLWCHAR *") ByteBuffer SchemaName, @Nullable @NativeType("SQLWCHAR *") ByteBuffer TableName, @NativeType("SQLUSMALLINT") short Unique, @NativeType("SQLUSMALLINT") short Reserved) {
+        return $.Statistics(StatementHandle, memAddressSafe(CatalogName), (short)(remainingSafe(CatalogName) >> 1), memAddressSafe(SchemaName), (short)(remainingSafe(SchemaName) >> 1), memAddressSafe(TableName), (short)(remainingSafe(TableName) >> 1), Unique, Reserved);
     }
 
     // --- [ SQLTables ] ---
 
     /** {@code SQLRETURN SQLTables(SQLHSTMT StatementHandle, SQLWCHAR * CatalogName, SQLSMALLINT NameLength1, SQLWCHAR * SchemaName, SQLSMALLINT NameLength2, SQLWCHAR * TableName, SQLSMALLINT NameLength3, SQLWCHAR * TableType, SQLSMALLINT NameLength4)} */
-    public static short nSQLTables(long StatementHandle, long CatalogName, short NameLength1, long SchemaName, short NameLength2, long TableName, short NameLength3, long TableType, short NameLength4) {
-        long __functionAddress = Functions.Tables;
-        if (CHECKS) {
-            check(StatementHandle);
-        }
-        return callPPSPSPSPSS(StatementHandle, CatalogName, NameLength1, SchemaName, NameLength2, TableName, NameLength3, TableType, NameLength4, __functionAddress);
-    }
-
-    /** {@code SQLRETURN SQLTables(SQLHSTMT StatementHandle, SQLWCHAR * CatalogName, SQLSMALLINT NameLength1, SQLWCHAR * SchemaName, SQLSMALLINT NameLength2, SQLWCHAR * TableName, SQLSMALLINT NameLength3, SQLWCHAR * TableType, SQLSMALLINT NameLength4)} */
-    @NativeType("SQLRETURN")
-    public static short SQLTables(@NativeType("SQLHSTMT") long StatementHandle, @NativeType("SQLWCHAR *") @Nullable ByteBuffer CatalogName, @NativeType("SQLWCHAR *") @Nullable ByteBuffer SchemaName, @NativeType("SQLWCHAR *") @Nullable ByteBuffer TableName, @NativeType("SQLWCHAR *") @Nullable ByteBuffer TableType) {
-        return nSQLTables(StatementHandle, memAddressSafe(CatalogName), (short)(remainingSafe(CatalogName) >> 1), memAddressSafe(SchemaName), (short)(remainingSafe(SchemaName) >> 1), memAddressSafe(TableName), (short)(remainingSafe(TableName) >> 1), memAddressSafe(TableType), (short)(remainingSafe(TableType) >> 1));
+    public static @NativeType("SQLRETURN") short SQLTables(@NativeType("SQLHSTMT") long StatementHandle, @Nullable @NativeType("SQLWCHAR *") ByteBuffer CatalogName, @Nullable @NativeType("SQLWCHAR *") ByteBuffer SchemaName, @Nullable @NativeType("SQLWCHAR *") ByteBuffer TableName, @Nullable @NativeType("SQLWCHAR *") ByteBuffer TableType) {
+        return $.Tables(StatementHandle, memAddressSafe(CatalogName), (short)(remainingSafe(CatalogName) >> 1), memAddressSafe(SchemaName), (short)(remainingSafe(SchemaName) >> 1), memAddressSafe(TableName), (short)(remainingSafe(TableName) >> 1), memAddressSafe(TableType), (short)(remainingSafe(TableType) >> 1));
     }
 
     // --- [ SQLTransact ] ---
 
     /** {@code SQLRETURN SQLTransact(SQLHENV EnvironmentHandle, SQLHDBC ConnectionHandle, SQLUSMALLINT CompletionType)} */
-    @NativeType("SQLRETURN")
-    public static short SQLTransact(@NativeType("SQLHENV") long EnvironmentHandle, @NativeType("SQLHDBC") long ConnectionHandle, @NativeType("SQLUSMALLINT") short CompletionType) {
-        long __functionAddress = Functions.Transact;
-        if (CHECKS) {
-            check(__functionAddress);
-            check(EnvironmentHandle);
-            check(ConnectionHandle);
-        }
-        return callPPCS(EnvironmentHandle, ConnectionHandle, CompletionType, __functionAddress);
+    public static @NativeType("SQLRETURN") short SQLTransact(@NativeType("SQLHENV") long EnvironmentHandle, @NativeType("SQLHDBC") long ConnectionHandle, @NativeType("SQLUSMALLINT") short CompletionType) {
+        return $.Transact(EnvironmentHandle, ConnectionHandle, CompletionType);
     }
 
     // --- [ SQLDriverConnect ] ---
 
     /** {@code SQLRETURN SQLDriverConnect(SQLHDBC ConnectionHandle, SQLHWND WindowHandle, SQLWCHAR * InConnectionString, SQLSMALLINT StringLength1, SQLWCHAR * OutConnectionString, SQLSMALLINT BufferLength, SQLSMALLINT * StringLength2Ptr, SQLUSMALLINT DriverCompletion)} */
-    public static short nSQLDriverConnect(long ConnectionHandle, long WindowHandle, long InConnectionString, short StringLength1, long OutConnectionString, short BufferLength, long StringLength2Ptr, short DriverCompletion) {
-        long __functionAddress = Functions.DriverConnect;
-        if (CHECKS) {
-            check(ConnectionHandle);
-        }
-        return callPPPSPSPCS(ConnectionHandle, WindowHandle, InConnectionString, StringLength1, OutConnectionString, BufferLength, StringLength2Ptr, DriverCompletion, __functionAddress);
-    }
-
-    /** {@code SQLRETURN SQLDriverConnect(SQLHDBC ConnectionHandle, SQLHWND WindowHandle, SQLWCHAR * InConnectionString, SQLSMALLINT StringLength1, SQLWCHAR * OutConnectionString, SQLSMALLINT BufferLength, SQLSMALLINT * StringLength2Ptr, SQLUSMALLINT DriverCompletion)} */
-    @NativeType("SQLRETURN")
-    public static short SQLDriverConnect(@NativeType("SQLHDBC") long ConnectionHandle, @NativeType("SQLHWND") long WindowHandle, @NativeType("SQLWCHAR *") ByteBuffer InConnectionString, @NativeType("SQLWCHAR *") @Nullable ByteBuffer OutConnectionString, @NativeType("SQLSMALLINT *") @Nullable ShortBuffer StringLength2Ptr, @NativeType("SQLUSMALLINT") short DriverCompletion) {
+    public static @NativeType("SQLRETURN") short SQLDriverConnect(@NativeType("SQLHDBC") long ConnectionHandle, @NativeType("SQLHWND") long WindowHandle, @NativeType("SQLWCHAR *") ByteBuffer InConnectionString, @Nullable @NativeType("SQLWCHAR *") ByteBuffer OutConnectionString, @Nullable @NativeType("SQLSMALLINT *") ShortBuffer StringLength2Ptr, @NativeType("SQLUSMALLINT") short DriverCompletion) {
         if (CHECKS) {
             checkSafe(StringLength2Ptr, 1);
         }
-        return nSQLDriverConnect(ConnectionHandle, WindowHandle, memAddress(InConnectionString), (short)(InConnectionString.remaining() >> 1), memAddressSafe(OutConnectionString), (short)(remainingSafe(OutConnectionString) >> 1), memAddressSafe(StringLength2Ptr), DriverCompletion);
+        return $.DriverConnect(ConnectionHandle, WindowHandle, memAddress(InConnectionString), (short)(InConnectionString.remaining() >> 1), memAddressSafe(OutConnectionString), (short)(remainingSafe(OutConnectionString) >> 1), memAddressSafe(StringLength2Ptr), DriverCompletion);
     }
 
     /** {@code SQLRETURN SQLDriverConnect(SQLHDBC ConnectionHandle, SQLHWND WindowHandle, SQLWCHAR * InConnectionString, SQLSMALLINT StringLength1, SQLWCHAR * OutConnectionString, SQLSMALLINT BufferLength, SQLSMALLINT * StringLength2Ptr, SQLUSMALLINT DriverCompletion)} */
-    @NativeType("SQLRETURN")
-    public static short SQLDriverConnect(@NativeType("SQLHDBC") long ConnectionHandle, @NativeType("SQLHWND") long WindowHandle, @NativeType("SQLWCHAR *") CharSequence InConnectionString, @NativeType("SQLWCHAR *") @Nullable ByteBuffer OutConnectionString, @NativeType("SQLSMALLINT *") @Nullable ShortBuffer StringLength2Ptr, @NativeType("SQLUSMALLINT") short DriverCompletion) {
+    public static @NativeType("SQLRETURN") short SQLDriverConnect(@NativeType("SQLHDBC") long ConnectionHandle, @NativeType("SQLHWND") long WindowHandle, @NativeType("SQLWCHAR *") CharSequence InConnectionString, @Nullable @NativeType("SQLWCHAR *") ByteBuffer OutConnectionString, @Nullable @NativeType("SQLSMALLINT *") ShortBuffer StringLength2Ptr, @NativeType("SQLUSMALLINT") short DriverCompletion) {
         if (CHECKS) {
             checkSafe(StringLength2Ptr, 1);
         }
-        MemoryStack stack = stackGet(); int stackPointer = stack.getPointer();
+        var stack = stackGet();
+        var stackPointer = stack.getPointer();
         try {
-            int InConnectionStringEncodedLength = stack.nUTF16(InConnectionString, false);
-            long InConnectionStringEncoded = stack.getPointerAddress();
-            return nSQLDriverConnect(ConnectionHandle, WindowHandle, InConnectionStringEncoded, (short)(InConnectionStringEncodedLength >> 1), memAddressSafe(OutConnectionString), (short)(remainingSafe(OutConnectionString) >> 1), memAddressSafe(StringLength2Ptr), DriverCompletion);
+            var InConnectionStringEncodedLength = stack.nUTF16(InConnectionString, false);
+            var InConnectionStringEncoded = stack.getPointerAddress();
+            return $.DriverConnect(ConnectionHandle, WindowHandle, InConnectionStringEncoded, (short)(InConnectionStringEncodedLength >> 1), memAddressSafe(OutConnectionString), (short)(remainingSafe(OutConnectionString) >> 1), memAddressSafe(StringLength2Ptr), DriverCompletion);
         } finally {
             stack.setPointer(stackPointer);
         }
@@ -2819,34 +2428,24 @@ public class SQL {
     // --- [ SQLBrowseConnect ] ---
 
     /** {@code SQLRETURN SQLBrowseConnect(SQLHDBC ConnectionHandle, SQLWCHAR * InConnectionString, SQLSMALLINT StringLength1, SQLWCHAR * OutConnectionString, SQLSMALLINT BufferLength, SQLSMALLINT * StringLength2Ptr)} */
-    public static short nSQLBrowseConnect(long ConnectionHandle, long InConnectionString, short StringLength1, long OutConnectionString, short BufferLength, long StringLength2Ptr) {
-        long __functionAddress = Functions.BrowseConnect;
-        if (CHECKS) {
-            check(ConnectionHandle);
-        }
-        return callPPSPSPS(ConnectionHandle, InConnectionString, StringLength1, OutConnectionString, BufferLength, StringLength2Ptr, __functionAddress);
-    }
-
-    /** {@code SQLRETURN SQLBrowseConnect(SQLHDBC ConnectionHandle, SQLWCHAR * InConnectionString, SQLSMALLINT StringLength1, SQLWCHAR * OutConnectionString, SQLSMALLINT BufferLength, SQLSMALLINT * StringLength2Ptr)} */
-    @NativeType("SQLRETURN")
-    public static short SQLBrowseConnect(@NativeType("SQLHDBC") long ConnectionHandle, @NativeType("SQLWCHAR *") ByteBuffer InConnectionString, @NativeType("SQLWCHAR *") @Nullable ByteBuffer OutConnectionString, @NativeType("SQLSMALLINT *") @Nullable ShortBuffer StringLength2Ptr) {
+    public static @NativeType("SQLRETURN") short SQLBrowseConnect(@NativeType("SQLHDBC") long ConnectionHandle, @NativeType("SQLWCHAR *") ByteBuffer InConnectionString, @Nullable @NativeType("SQLWCHAR *") ByteBuffer OutConnectionString, @Nullable @NativeType("SQLSMALLINT *") ShortBuffer StringLength2Ptr) {
         if (CHECKS) {
             checkSafe(StringLength2Ptr, 1);
         }
-        return nSQLBrowseConnect(ConnectionHandle, memAddress(InConnectionString), (short)(InConnectionString.remaining() >> 1), memAddressSafe(OutConnectionString), (short)(remainingSafe(OutConnectionString) >> 1), memAddressSafe(StringLength2Ptr));
+        return $.BrowseConnect(ConnectionHandle, memAddress(InConnectionString), (short)(InConnectionString.remaining() >> 1), memAddressSafe(OutConnectionString), (short)(remainingSafe(OutConnectionString) >> 1), memAddressSafe(StringLength2Ptr));
     }
 
     /** {@code SQLRETURN SQLBrowseConnect(SQLHDBC ConnectionHandle, SQLWCHAR * InConnectionString, SQLSMALLINT StringLength1, SQLWCHAR * OutConnectionString, SQLSMALLINT BufferLength, SQLSMALLINT * StringLength2Ptr)} */
-    @NativeType("SQLRETURN")
-    public static short SQLBrowseConnect(@NativeType("SQLHDBC") long ConnectionHandle, @NativeType("SQLWCHAR *") CharSequence InConnectionString, @NativeType("SQLWCHAR *") @Nullable ByteBuffer OutConnectionString, @NativeType("SQLSMALLINT *") @Nullable ShortBuffer StringLength2Ptr) {
+    public static @NativeType("SQLRETURN") short SQLBrowseConnect(@NativeType("SQLHDBC") long ConnectionHandle, @NativeType("SQLWCHAR *") CharSequence InConnectionString, @Nullable @NativeType("SQLWCHAR *") ByteBuffer OutConnectionString, @Nullable @NativeType("SQLSMALLINT *") ShortBuffer StringLength2Ptr) {
         if (CHECKS) {
             checkSafe(StringLength2Ptr, 1);
         }
-        MemoryStack stack = stackGet(); int stackPointer = stack.getPointer();
+        var stack = stackGet();
+        var stackPointer = stack.getPointer();
         try {
-            int InConnectionStringEncodedLength = stack.nUTF16(InConnectionString, false);
-            long InConnectionStringEncoded = stack.getPointerAddress();
-            return nSQLBrowseConnect(ConnectionHandle, InConnectionStringEncoded, (short)(InConnectionStringEncodedLength >> 1), memAddressSafe(OutConnectionString), (short)(remainingSafe(OutConnectionString) >> 1), memAddressSafe(StringLength2Ptr));
+            var InConnectionStringEncodedLength = stack.nUTF16(InConnectionString, false);
+            var InConnectionStringEncoded = stack.getPointerAddress();
+            return $.BrowseConnect(ConnectionHandle, InConnectionStringEncoded, (short)(InConnectionStringEncodedLength >> 1), memAddressSafe(OutConnectionString), (short)(remainingSafe(OutConnectionString) >> 1), memAddressSafe(StringLength2Ptr));
         } finally {
             stack.setPointer(stackPointer);
         }
@@ -2855,136 +2454,76 @@ public class SQL {
     // --- [ SQLBulkOperations ] ---
 
     /** {@code SQLRETURN SQLBulkOperations(SQLHSTMT StatementHandle, SQLUSMALLINT Operation)} */
-    @NativeType("SQLRETURN")
-    public static short SQLBulkOperations(@NativeType("SQLHSTMT") long StatementHandle, @NativeType("SQLUSMALLINT") short Operation) {
-        long __functionAddress = Functions.BulkOperations;
-        if (CHECKS) {
-            check(StatementHandle);
-        }
-        return callPCS(StatementHandle, Operation, __functionAddress);
+    public static @NativeType("SQLRETURN") short SQLBulkOperations(@NativeType("SQLHSTMT") long StatementHandle, @NativeType("SQLUSMALLINT") short Operation) {
+        return $.BulkOperations(StatementHandle, Operation);
     }
 
     // --- [ SQLColumnPrivileges ] ---
 
     /** {@code SQLRETURN SQLColumnPrivileges(SQLHSTMT hstmt, SQLWCHAR * szCatalogName, SQLSMALLINT cchCatalogName, SQLWCHAR * szSchemaName, SQLSMALLINT cchSchemaName, SQLWCHAR * szTableName, SQLSMALLINT cchTableName, SQLWCHAR * szColumnName, SQLSMALLINT cchColumnName)} */
-    public static short nSQLColumnPrivileges(long hstmt, long szCatalogName, short cchCatalogName, long szSchemaName, short cchSchemaName, long szTableName, short cchTableName, long szColumnName, short cchColumnName) {
-        long __functionAddress = Functions.ColumnPrivileges;
-        if (CHECKS) {
-            check(hstmt);
-        }
-        return callPPSPSPSPSS(hstmt, szCatalogName, cchCatalogName, szSchemaName, cchSchemaName, szTableName, cchTableName, szColumnName, cchColumnName, __functionAddress);
-    }
-
-    /** {@code SQLRETURN SQLColumnPrivileges(SQLHSTMT hstmt, SQLWCHAR * szCatalogName, SQLSMALLINT cchCatalogName, SQLWCHAR * szSchemaName, SQLSMALLINT cchSchemaName, SQLWCHAR * szTableName, SQLSMALLINT cchTableName, SQLWCHAR * szColumnName, SQLSMALLINT cchColumnName)} */
-    @NativeType("SQLRETURN")
-    public static short SQLColumnPrivileges(@NativeType("SQLHSTMT") long hstmt, @NativeType("SQLWCHAR *") @Nullable ByteBuffer szCatalogName, @NativeType("SQLWCHAR *") @Nullable ByteBuffer szSchemaName, @NativeType("SQLWCHAR *") @Nullable ByteBuffer szTableName, @NativeType("SQLWCHAR *") @Nullable ByteBuffer szColumnName) {
-        return nSQLColumnPrivileges(hstmt, memAddressSafe(szCatalogName), (short)(remainingSafe(szCatalogName) >> 1), memAddressSafe(szSchemaName), (short)(remainingSafe(szSchemaName) >> 1), memAddressSafe(szTableName), (short)(remainingSafe(szTableName) >> 1), memAddressSafe(szColumnName), (short)(remainingSafe(szColumnName) >> 1));
+    public static @NativeType("SQLRETURN") short SQLColumnPrivileges(@NativeType("SQLHSTMT") long hstmt, @Nullable @NativeType("SQLWCHAR *") ByteBuffer szCatalogName, @Nullable @NativeType("SQLWCHAR *") ByteBuffer szSchemaName, @Nullable @NativeType("SQLWCHAR *") ByteBuffer szTableName, @Nullable @NativeType("SQLWCHAR *") ByteBuffer szColumnName) {
+        return $.ColumnPrivileges(hstmt, memAddressSafe(szCatalogName), (short)(remainingSafe(szCatalogName) >> 1), memAddressSafe(szSchemaName), (short)(remainingSafe(szSchemaName) >> 1), memAddressSafe(szTableName), (short)(remainingSafe(szTableName) >> 1), memAddressSafe(szColumnName), (short)(remainingSafe(szColumnName) >> 1));
     }
 
     // --- [ SQLDescribeParam ] ---
 
     /** {@code SQLRETURN SQLDescribeParam(SQLHSTMT StatementHandle, SQLUSMALLINT ParameterNumber, SQLSMALLINT * DataTypePtr, SQLULEN * ParameterSizePtr, SQLSMALLINT * DecimalDigitsPtr, SQLSMALLINT * NullablePtr)} */
-    public static short nSQLDescribeParam(long StatementHandle, short ParameterNumber, long DataTypePtr, long ParameterSizePtr, long DecimalDigitsPtr, long NullablePtr) {
-        long __functionAddress = Functions.DescribeParam;
-        if (CHECKS) {
-            check(StatementHandle);
-        }
-        return callPCPPPPS(StatementHandle, ParameterNumber, DataTypePtr, ParameterSizePtr, DecimalDigitsPtr, NullablePtr, __functionAddress);
-    }
-
-    /** {@code SQLRETURN SQLDescribeParam(SQLHSTMT StatementHandle, SQLUSMALLINT ParameterNumber, SQLSMALLINT * DataTypePtr, SQLULEN * ParameterSizePtr, SQLSMALLINT * DecimalDigitsPtr, SQLSMALLINT * NullablePtr)} */
-    @NativeType("SQLRETURN")
-    public static short SQLDescribeParam(@NativeType("SQLHSTMT") long StatementHandle, @NativeType("SQLUSMALLINT") short ParameterNumber, @NativeType("SQLSMALLINT *") @Nullable ShortBuffer DataTypePtr, @NativeType("SQLULEN *") @Nullable PointerBuffer ParameterSizePtr, @NativeType("SQLSMALLINT *") @Nullable ShortBuffer DecimalDigitsPtr, @NativeType("SQLSMALLINT *") @Nullable ShortBuffer NullablePtr) {
+    public static @NativeType("SQLRETURN") short SQLDescribeParam(@NativeType("SQLHSTMT") long StatementHandle, @NativeType("SQLUSMALLINT") short ParameterNumber, @Nullable @NativeType("SQLSMALLINT *") ShortBuffer DataTypePtr, @Nullable @NativeType("SQLULEN *") PointerBuffer ParameterSizePtr, @Nullable @NativeType("SQLSMALLINT *") ShortBuffer DecimalDigitsPtr, @Nullable @NativeType("SQLSMALLINT *") ShortBuffer NullablePtr) {
         if (CHECKS) {
             checkSafe(DataTypePtr, 1);
             checkSafe(ParameterSizePtr, 1);
             checkSafe(DecimalDigitsPtr, 1);
             checkSafe(NullablePtr, 1);
         }
-        return nSQLDescribeParam(StatementHandle, ParameterNumber, memAddressSafe(DataTypePtr), memAddressSafe(ParameterSizePtr), memAddressSafe(DecimalDigitsPtr), memAddressSafe(NullablePtr));
+        return $.DescribeParam(StatementHandle, ParameterNumber, memAddressSafe(DataTypePtr), memAddressSafe(ParameterSizePtr), memAddressSafe(DecimalDigitsPtr), memAddressSafe(NullablePtr));
     }
 
     // --- [ SQLExtendedFetch ] ---
 
     /** {@code SQLRETURN SQLExtendedFetch(SQLHSTMT hstmt, SQLUSMALLINT fFetchType, SQLLEN irow, SQLULEN * pcrow, SQLUSMALLINT * rgfRowStatus)} */
-    public static short nSQLExtendedFetch(long hstmt, short fFetchType, long irow, long pcrow, long rgfRowStatus) {
-        long __functionAddress = Functions.ExtendedFetch;
-        if (CHECKS) {
-            check(hstmt);
-        }
-        return callPCPPPS(hstmt, fFetchType, irow, pcrow, rgfRowStatus, __functionAddress);
-    }
-
-    /** {@code SQLRETURN SQLExtendedFetch(SQLHSTMT hstmt, SQLUSMALLINT fFetchType, SQLLEN irow, SQLULEN * pcrow, SQLUSMALLINT * rgfRowStatus)} */
-    @NativeType("SQLRETURN")
-    public static short SQLExtendedFetch(@NativeType("SQLHSTMT") long hstmt, @NativeType("SQLUSMALLINT") short fFetchType, @NativeType("SQLLEN") long irow, @NativeType("SQLULEN *") @Nullable PointerBuffer pcrow, @NativeType("SQLUSMALLINT *") @Nullable ShortBuffer rgfRowStatus) {
+    public static @NativeType("SQLRETURN") short SQLExtendedFetch(@NativeType("SQLHSTMT") long hstmt, @NativeType("SQLUSMALLINT") short fFetchType, @NativeType("SQLLEN") long irow, @Nullable @NativeType("SQLULEN *") PointerBuffer pcrow, @Nullable @NativeType("SQLUSMALLINT *") ShortBuffer rgfRowStatus) {
         if (CHECKS) {
             checkSafe(pcrow, 1);
             checkSafe(rgfRowStatus, 1);
         }
-        return nSQLExtendedFetch(hstmt, fFetchType, irow, memAddressSafe(pcrow), memAddressSafe(rgfRowStatus));
+        return $.ExtendedFetch(hstmt, fFetchType, irow, memAddressSafe(pcrow), memAddressSafe(rgfRowStatus));
     }
 
     // --- [ SQLForeignKeys ] ---
 
     /** {@code SQLRETURN SQLForeignKeys(SQLHSTMT hstmt, SQLWCHAR * szPkCatalogName, SQLSMALLINT cchPkCatalogName, SQLWCHAR * szPkSchemaName, SQLSMALLINT cchPkSchemaName, SQLWCHAR * szPkTableName, SQLSMALLINT cchPkTableName, SQLWCHAR * szFkCatalogName, SQLSMALLINT cchFkCatalogName, SQLWCHAR * szFkSchemaName, SQLSMALLINT cchFkSchemaName, SQLWCHAR * szFkTableName, SQLSMALLINT cchFkTableName)} */
-    public static short nSQLForeignKeys(long hstmt, long szPkCatalogName, short cchPkCatalogName, long szPkSchemaName, short cchPkSchemaName, long szPkTableName, short cchPkTableName, long szFkCatalogName, short cchFkCatalogName, long szFkSchemaName, short cchFkSchemaName, long szFkTableName, short cchFkTableName) {
-        long __functionAddress = Functions.ForeignKeys;
-        if (CHECKS) {
-            check(hstmt);
-        }
-        return callPPSPSPSPSPSPSS(hstmt, szPkCatalogName, cchPkCatalogName, szPkSchemaName, cchPkSchemaName, szPkTableName, cchPkTableName, szFkCatalogName, cchFkCatalogName, szFkSchemaName, cchFkSchemaName, szFkTableName, cchFkTableName, __functionAddress);
-    }
-
-    /** {@code SQLRETURN SQLForeignKeys(SQLHSTMT hstmt, SQLWCHAR * szPkCatalogName, SQLSMALLINT cchPkCatalogName, SQLWCHAR * szPkSchemaName, SQLSMALLINT cchPkSchemaName, SQLWCHAR * szPkTableName, SQLSMALLINT cchPkTableName, SQLWCHAR * szFkCatalogName, SQLSMALLINT cchFkCatalogName, SQLWCHAR * szFkSchemaName, SQLSMALLINT cchFkSchemaName, SQLWCHAR * szFkTableName, SQLSMALLINT cchFkTableName)} */
-    @NativeType("SQLRETURN")
-    public static short SQLForeignKeys(@NativeType("SQLHSTMT") long hstmt, @NativeType("SQLWCHAR *") @Nullable ByteBuffer szPkCatalogName, @NativeType("SQLWCHAR *") @Nullable ByteBuffer szPkSchemaName, @NativeType("SQLWCHAR *") @Nullable ByteBuffer szPkTableName, @NativeType("SQLWCHAR *") @Nullable ByteBuffer szFkCatalogName, @NativeType("SQLWCHAR *") @Nullable ByteBuffer szFkSchemaName, @NativeType("SQLWCHAR *") @Nullable ByteBuffer szFkTableName) {
-        return nSQLForeignKeys(hstmt, memAddressSafe(szPkCatalogName), (short)(remainingSafe(szPkCatalogName) >> 1), memAddressSafe(szPkSchemaName), (short)(remainingSafe(szPkSchemaName) >> 1), memAddressSafe(szPkTableName), (short)(remainingSafe(szPkTableName) >> 1), memAddressSafe(szFkCatalogName), (short)(remainingSafe(szFkCatalogName) >> 1), memAddressSafe(szFkSchemaName), (short)(remainingSafe(szFkSchemaName) >> 1), memAddressSafe(szFkTableName), (short)(remainingSafe(szFkTableName) >> 1));
+    public static @NativeType("SQLRETURN") short SQLForeignKeys(@NativeType("SQLHSTMT") long hstmt, @Nullable @NativeType("SQLWCHAR *") ByteBuffer szPkCatalogName, @Nullable @NativeType("SQLWCHAR *") ByteBuffer szPkSchemaName, @Nullable @NativeType("SQLWCHAR *") ByteBuffer szPkTableName, @Nullable @NativeType("SQLWCHAR *") ByteBuffer szFkCatalogName, @Nullable @NativeType("SQLWCHAR *") ByteBuffer szFkSchemaName, @Nullable @NativeType("SQLWCHAR *") ByteBuffer szFkTableName) {
+        return $.ForeignKeys(hstmt, memAddressSafe(szPkCatalogName), (short)(remainingSafe(szPkCatalogName) >> 1), memAddressSafe(szPkSchemaName), (short)(remainingSafe(szPkSchemaName) >> 1), memAddressSafe(szPkTableName), (short)(remainingSafe(szPkTableName) >> 1), memAddressSafe(szFkCatalogName), (short)(remainingSafe(szFkCatalogName) >> 1), memAddressSafe(szFkSchemaName), (short)(remainingSafe(szFkSchemaName) >> 1), memAddressSafe(szFkTableName), (short)(remainingSafe(szFkTableName) >> 1));
     }
 
     // --- [ SQLMoreResults ] ---
 
     /** {@code SQLRETURN SQLMoreResults(SQLHSTMT StatementHandle)} */
-    @NativeType("SQLRETURN")
-    public static short SQLMoreResults(@NativeType("SQLHSTMT") long StatementHandle) {
-        long __functionAddress = Functions.MoreResults;
-        if (CHECKS) {
-            check(StatementHandle);
-        }
-        return callPS(StatementHandle, __functionAddress);
+    public static @NativeType("SQLRETURN") short SQLMoreResults(@NativeType("SQLHSTMT") long StatementHandle) {
+        return $.MoreResults(StatementHandle);
     }
 
     // --- [ SQLNativeSql ] ---
 
     /** {@code SQLRETURN SQLNativeSql(SQLHDBC ConnectionHandle, SQLWCHAR * InStatementText, SQLINTEGER TextLength1, SQLWCHAR * OutStatementText, SQLINTEGER BufferLength, SQLINTEGER * TextLength2Ptr)} */
-    public static short nSQLNativeSql(long ConnectionHandle, long InStatementText, int TextLength1, long OutStatementText, int BufferLength, long TextLength2Ptr) {
-        long __functionAddress = Functions.NativeSql;
-        if (CHECKS) {
-            check(ConnectionHandle);
-        }
-        return callPPPPS(ConnectionHandle, InStatementText, TextLength1, OutStatementText, BufferLength, TextLength2Ptr, __functionAddress);
-    }
-
-    /** {@code SQLRETURN SQLNativeSql(SQLHDBC ConnectionHandle, SQLWCHAR * InStatementText, SQLINTEGER TextLength1, SQLWCHAR * OutStatementText, SQLINTEGER BufferLength, SQLINTEGER * TextLength2Ptr)} */
-    @NativeType("SQLRETURN")
-    public static short SQLNativeSql(@NativeType("SQLHDBC") long ConnectionHandle, @NativeType("SQLWCHAR *") ByteBuffer InStatementText, @NativeType("SQLWCHAR *") @Nullable ByteBuffer OutStatementText, @NativeType("SQLINTEGER *") IntBuffer TextLength2Ptr) {
+    public static @NativeType("SQLRETURN") short SQLNativeSql(@NativeType("SQLHDBC") long ConnectionHandle, @NativeType("SQLWCHAR *") ByteBuffer InStatementText, @Nullable @NativeType("SQLWCHAR *") ByteBuffer OutStatementText, @NativeType("SQLINTEGER *") IntBuffer TextLength2Ptr) {
         if (CHECKS) {
             check(TextLength2Ptr, 1);
         }
-        return nSQLNativeSql(ConnectionHandle, memAddress(InStatementText), InStatementText.remaining() >> 1, memAddressSafe(OutStatementText), remainingSafe(OutStatementText) >> 1, memAddress(TextLength2Ptr));
+        return $.NativeSql(ConnectionHandle, memAddress(InStatementText), InStatementText.remaining() >> 1, memAddressSafe(OutStatementText), remainingSafe(OutStatementText) >> 1, memAddress(TextLength2Ptr));
     }
 
     /** {@code SQLRETURN SQLNativeSql(SQLHDBC ConnectionHandle, SQLWCHAR * InStatementText, SQLINTEGER TextLength1, SQLWCHAR * OutStatementText, SQLINTEGER BufferLength, SQLINTEGER * TextLength2Ptr)} */
-    @NativeType("SQLRETURN")
-    public static short SQLNativeSql(@NativeType("SQLHDBC") long ConnectionHandle, @NativeType("SQLWCHAR *") CharSequence InStatementText, @NativeType("SQLWCHAR *") @Nullable ByteBuffer OutStatementText, @NativeType("SQLINTEGER *") IntBuffer TextLength2Ptr) {
+    public static @NativeType("SQLRETURN") short SQLNativeSql(@NativeType("SQLHDBC") long ConnectionHandle, @NativeType("SQLWCHAR *") CharSequence InStatementText, @Nullable @NativeType("SQLWCHAR *") ByteBuffer OutStatementText, @NativeType("SQLINTEGER *") IntBuffer TextLength2Ptr) {
         if (CHECKS) {
             check(TextLength2Ptr, 1);
         }
-        MemoryStack stack = stackGet(); int stackPointer = stack.getPointer();
+        var stack = stackGet();
+        var stackPointer = stack.getPointer();
         try {
-            int InStatementTextEncodedLength = stack.nUTF16(InStatementText, false);
-            long InStatementTextEncoded = stack.getPointerAddress();
-            return nSQLNativeSql(ConnectionHandle, InStatementTextEncoded, InStatementTextEncodedLength >> 1, memAddressSafe(OutStatementText), remainingSafe(OutStatementText) >> 1, memAddress(TextLength2Ptr));
+            var InStatementTextEncodedLength = stack.nUTF16(InStatementText, false);
+            var InStatementTextEncoded = stack.getPointerAddress();
+            return $.NativeSql(ConnectionHandle, InStatementTextEncoded, InStatementTextEncodedLength >> 1, memAddressSafe(OutStatementText), remainingSafe(OutStatementText) >> 1, memAddress(TextLength2Ptr));
         } finally {
             stack.setPointer(stackPointer);
         }
@@ -2993,184 +2532,87 @@ public class SQL {
     // --- [ SQLNumParams ] ---
 
     /** {@code SQLRETURN SQLNumParams(SQLHSTMT StatementHandle, SQLSMALLINT * ParameterCountPtr)} */
-    public static short nSQLNumParams(long StatementHandle, long ParameterCountPtr) {
-        long __functionAddress = Functions.NumParams;
-        if (CHECKS) {
-            check(StatementHandle);
-        }
-        return callPPS(StatementHandle, ParameterCountPtr, __functionAddress);
-    }
-
-    /** {@code SQLRETURN SQLNumParams(SQLHSTMT StatementHandle, SQLSMALLINT * ParameterCountPtr)} */
-    @NativeType("SQLRETURN")
-    public static short SQLNumParams(@NativeType("SQLHSTMT") long StatementHandle, @NativeType("SQLSMALLINT *") @Nullable ShortBuffer ParameterCountPtr) {
+    public static @NativeType("SQLRETURN") short SQLNumParams(@NativeType("SQLHSTMT") long StatementHandle, @Nullable @NativeType("SQLSMALLINT *") ShortBuffer ParameterCountPtr) {
         if (CHECKS) {
             checkSafe(ParameterCountPtr, 1);
         }
-        return nSQLNumParams(StatementHandle, memAddressSafe(ParameterCountPtr));
+        return $.NumParams(StatementHandle, memAddressSafe(ParameterCountPtr));
     }
 
     // --- [ SQLParamOptions ] ---
 
     /** {@code SQLRETURN SQLParamOptions(SQLHSTMT hstmt, SQLULEN crow, SQLULEN * pirow)} */
-    public static short nSQLParamOptions(long hstmt, long crow, long pirow) {
-        long __functionAddress = Functions.ParamOptions;
-        if (CHECKS) {
-            check(hstmt);
-        }
-        return callPPPS(hstmt, crow, pirow, __functionAddress);
-    }
-
-    /** {@code SQLRETURN SQLParamOptions(SQLHSTMT hstmt, SQLULEN crow, SQLULEN * pirow)} */
-    @NativeType("SQLRETURN")
-    public static short SQLParamOptions(@NativeType("SQLHSTMT") long hstmt, @NativeType("SQLULEN") long crow, @NativeType("SQLULEN *") PointerBuffer pirow) {
+    public static @NativeType("SQLRETURN") short SQLParamOptions(@NativeType("SQLHSTMT") long hstmt, @NativeType("SQLULEN") long crow, @NativeType("SQLULEN *") PointerBuffer pirow) {
         if (CHECKS) {
             check(pirow, 1);
         }
-        return nSQLParamOptions(hstmt, crow, memAddress(pirow));
+        return $.ParamOptions(hstmt, crow, memAddress(pirow));
     }
 
     // --- [ SQLPrimaryKeys ] ---
 
     /** {@code SQLRETURN SQLPrimaryKeys(SQLHSTMT hstmt, SQLWCHAR * szCatalogName, SQLSMALLINT cchCatalogName, SQLWCHAR * szSchemaName, SQLSMALLINT cchSchemaName, SQLWCHAR * szTableName, SQLSMALLINT cchTableName)} */
-    public static short nSQLPrimaryKeys(long hstmt, long szCatalogName, short cchCatalogName, long szSchemaName, short cchSchemaName, long szTableName, short cchTableName) {
-        long __functionAddress = Functions.PrimaryKeys;
-        if (CHECKS) {
-            check(hstmt);
-        }
-        return callPPSPSPSS(hstmt, szCatalogName, cchCatalogName, szSchemaName, cchSchemaName, szTableName, cchTableName, __functionAddress);
-    }
-
-    /** {@code SQLRETURN SQLPrimaryKeys(SQLHSTMT hstmt, SQLWCHAR * szCatalogName, SQLSMALLINT cchCatalogName, SQLWCHAR * szSchemaName, SQLSMALLINT cchSchemaName, SQLWCHAR * szTableName, SQLSMALLINT cchTableName)} */
-    @NativeType("SQLRETURN")
-    public static short SQLPrimaryKeys(@NativeType("SQLHSTMT") long hstmt, @NativeType("SQLWCHAR *") @Nullable ByteBuffer szCatalogName, @NativeType("SQLWCHAR *") @Nullable ByteBuffer szSchemaName, @NativeType("SQLWCHAR *") @Nullable ByteBuffer szTableName) {
-        return nSQLPrimaryKeys(hstmt, memAddressSafe(szCatalogName), (short)(remainingSafe(szCatalogName) >> 1), memAddressSafe(szSchemaName), (short)(remainingSafe(szSchemaName) >> 1), memAddressSafe(szTableName), (short)(remainingSafe(szTableName) >> 1));
+    public static @NativeType("SQLRETURN") short SQLPrimaryKeys(@NativeType("SQLHSTMT") long hstmt, @Nullable @NativeType("SQLWCHAR *") ByteBuffer szCatalogName, @Nullable @NativeType("SQLWCHAR *") ByteBuffer szSchemaName, @Nullable @NativeType("SQLWCHAR *") ByteBuffer szTableName) {
+        return $.PrimaryKeys(hstmt, memAddressSafe(szCatalogName), (short)(remainingSafe(szCatalogName) >> 1), memAddressSafe(szSchemaName), (short)(remainingSafe(szSchemaName) >> 1), memAddressSafe(szTableName), (short)(remainingSafe(szTableName) >> 1));
     }
 
     // --- [ SQLProcedureColumns ] ---
 
     /** {@code SQLRETURN SQLProcedureColumns(SQLHSTMT hstmt, SQLWCHAR * szCatalogName, SQLSMALLINT cchCatalogName, SQLWCHAR * szSchemaName, SQLSMALLINT cchSchemaName, SQLWCHAR * szProcName, SQLSMALLINT cchProcName, SQLWCHAR * szColumnName, SQLSMALLINT cchColumnName)} */
-    public static short nSQLProcedureColumns(long hstmt, long szCatalogName, short cchCatalogName, long szSchemaName, short cchSchemaName, long szProcName, short cchProcName, long szColumnName, short cchColumnName) {
-        long __functionAddress = Functions.ProcedureColumns;
-        if (CHECKS) {
-            check(hstmt);
-        }
-        return callPPSPSPSPSS(hstmt, szCatalogName, cchCatalogName, szSchemaName, cchSchemaName, szProcName, cchProcName, szColumnName, cchColumnName, __functionAddress);
-    }
-
-    /** {@code SQLRETURN SQLProcedureColumns(SQLHSTMT hstmt, SQLWCHAR * szCatalogName, SQLSMALLINT cchCatalogName, SQLWCHAR * szSchemaName, SQLSMALLINT cchSchemaName, SQLWCHAR * szProcName, SQLSMALLINT cchProcName, SQLWCHAR * szColumnName, SQLSMALLINT cchColumnName)} */
-    @NativeType("SQLRETURN")
-    public static short SQLProcedureColumns(@NativeType("SQLHSTMT") long hstmt, @NativeType("SQLWCHAR *") @Nullable ByteBuffer szCatalogName, @NativeType("SQLWCHAR *") @Nullable ByteBuffer szSchemaName, @NativeType("SQLWCHAR *") @Nullable ByteBuffer szProcName, @NativeType("SQLWCHAR *") @Nullable ByteBuffer szColumnName) {
-        return nSQLProcedureColumns(hstmt, memAddressSafe(szCatalogName), (short)(remainingSafe(szCatalogName) >> 1), memAddressSafe(szSchemaName), (short)(remainingSafe(szSchemaName) >> 1), memAddressSafe(szProcName), (short)(remainingSafe(szProcName) >> 1), memAddressSafe(szColumnName), (short)(remainingSafe(szColumnName) >> 1));
+    public static @NativeType("SQLRETURN") short SQLProcedureColumns(@NativeType("SQLHSTMT") long hstmt, @Nullable @NativeType("SQLWCHAR *") ByteBuffer szCatalogName, @Nullable @NativeType("SQLWCHAR *") ByteBuffer szSchemaName, @Nullable @NativeType("SQLWCHAR *") ByteBuffer szProcName, @Nullable @NativeType("SQLWCHAR *") ByteBuffer szColumnName) {
+        return $.ProcedureColumns(hstmt, memAddressSafe(szCatalogName), (short)(remainingSafe(szCatalogName) >> 1), memAddressSafe(szSchemaName), (short)(remainingSafe(szSchemaName) >> 1), memAddressSafe(szProcName), (short)(remainingSafe(szProcName) >> 1), memAddressSafe(szColumnName), (short)(remainingSafe(szColumnName) >> 1));
     }
 
     // --- [ SQLProcedures ] ---
 
     /** {@code SQLRETURN SQLProcedures(SQLHSTMT hstmt, SQLWCHAR * szCatalogName, SQLSMALLINT cchCatalogName, SQLWCHAR * szSchemaName, SQLSMALLINT cchSchemaName, SQLWCHAR * szProcName, SQLSMALLINT cchProcName)} */
-    public static short nSQLProcedures(long hstmt, long szCatalogName, short cchCatalogName, long szSchemaName, short cchSchemaName, long szProcName, short cchProcName) {
-        long __functionAddress = Functions.Procedures;
-        if (CHECKS) {
-            check(hstmt);
-        }
-        return callPPSPSPSS(hstmt, szCatalogName, cchCatalogName, szSchemaName, cchSchemaName, szProcName, cchProcName, __functionAddress);
-    }
-
-    /** {@code SQLRETURN SQLProcedures(SQLHSTMT hstmt, SQLWCHAR * szCatalogName, SQLSMALLINT cchCatalogName, SQLWCHAR * szSchemaName, SQLSMALLINT cchSchemaName, SQLWCHAR * szProcName, SQLSMALLINT cchProcName)} */
-    @NativeType("SQLRETURN")
-    public static short SQLProcedures(@NativeType("SQLHSTMT") long hstmt, @NativeType("SQLWCHAR *") @Nullable ByteBuffer szCatalogName, @NativeType("SQLWCHAR *") @Nullable ByteBuffer szSchemaName, @NativeType("SQLWCHAR *") @Nullable ByteBuffer szProcName) {
-        return nSQLProcedures(hstmt, memAddressSafe(szCatalogName), (short)(remainingSafe(szCatalogName) >> 1), memAddressSafe(szSchemaName), (short)(remainingSafe(szSchemaName) >> 1), memAddressSafe(szProcName), (short)(remainingSafe(szProcName) >> 1));
+    public static @NativeType("SQLRETURN") short SQLProcedures(@NativeType("SQLHSTMT") long hstmt, @Nullable @NativeType("SQLWCHAR *") ByteBuffer szCatalogName, @Nullable @NativeType("SQLWCHAR *") ByteBuffer szSchemaName, @Nullable @NativeType("SQLWCHAR *") ByteBuffer szProcName) {
+        return $.Procedures(hstmt, memAddressSafe(szCatalogName), (short)(remainingSafe(szCatalogName) >> 1), memAddressSafe(szSchemaName), (short)(remainingSafe(szSchemaName) >> 1), memAddressSafe(szProcName), (short)(remainingSafe(szProcName) >> 1));
     }
 
     // --- [ SQLSetPos ] ---
 
     /** {@code SQLRETURN SQLSetPos(SQLHSTMT StatementHandle, SQLSETPOSIROW RowNumber, SQLUSMALLINT Operation, SQLUSMALLINT LockType)} */
-    @NativeType("SQLRETURN")
-    public static short SQLSetPos(@NativeType("SQLHSTMT") long StatementHandle, @NativeType("SQLSETPOSIROW") long RowNumber, @NativeType("SQLUSMALLINT") short Operation, @NativeType("SQLUSMALLINT") short LockType) {
-        long __functionAddress = Functions.SetPos;
-        if (CHECKS) {
-            check(StatementHandle);
-        }
-        return callPJCCS(StatementHandle, RowNumber, Operation, LockType, __functionAddress);
+    public static @NativeType("SQLRETURN") short SQLSetPos(@NativeType("SQLHSTMT") long StatementHandle, @NativeType("SQLSETPOSIROW") long RowNumber, @NativeType("SQLUSMALLINT") short Operation, @NativeType("SQLUSMALLINT") short LockType) {
+        return $.SetPos(StatementHandle, RowNumber, Operation, LockType);
     }
 
     // --- [ SQLTablePrivileges ] ---
 
     /** {@code SQLRETURN SQLTablePrivileges(SQLHSTMT hstmt, SQLWCHAR * szCatalogName, SQLSMALLINT cchCatalogName, SQLWCHAR * szSchemaName, SQLSMALLINT cchSchemaName, SQLWCHAR * szTableName, SQLSMALLINT cchTableName)} */
-    public static short nSQLTablePrivileges(long hstmt, long szCatalogName, short cchCatalogName, long szSchemaName, short cchSchemaName, long szTableName, short cchTableName) {
-        long __functionAddress = Functions.TablePrivileges;
-        if (CHECKS) {
-            check(hstmt);
-        }
-        return callPPSPSPSS(hstmt, szCatalogName, cchCatalogName, szSchemaName, cchSchemaName, szTableName, cchTableName, __functionAddress);
-    }
-
-    /** {@code SQLRETURN SQLTablePrivileges(SQLHSTMT hstmt, SQLWCHAR * szCatalogName, SQLSMALLINT cchCatalogName, SQLWCHAR * szSchemaName, SQLSMALLINT cchSchemaName, SQLWCHAR * szTableName, SQLSMALLINT cchTableName)} */
-    @NativeType("SQLRETURN")
-    public static short SQLTablePrivileges(@NativeType("SQLHSTMT") long hstmt, @NativeType("SQLWCHAR *") @Nullable ByteBuffer szCatalogName, @NativeType("SQLWCHAR *") @Nullable ByteBuffer szSchemaName, @NativeType("SQLWCHAR *") @Nullable ByteBuffer szTableName) {
-        return nSQLTablePrivileges(hstmt, memAddressSafe(szCatalogName), (short)(remainingSafe(szCatalogName) >> 1), memAddressSafe(szSchemaName), (short)(remainingSafe(szSchemaName) >> 1), memAddressSafe(szTableName), (short)(remainingSafe(szTableName) >> 1));
+    public static @NativeType("SQLRETURN") short SQLTablePrivileges(@NativeType("SQLHSTMT") long hstmt, @Nullable @NativeType("SQLWCHAR *") ByteBuffer szCatalogName, @Nullable @NativeType("SQLWCHAR *") ByteBuffer szSchemaName, @Nullable @NativeType("SQLWCHAR *") ByteBuffer szTableName) {
+        return $.TablePrivileges(hstmt, memAddressSafe(szCatalogName), (short)(remainingSafe(szCatalogName) >> 1), memAddressSafe(szSchemaName), (short)(remainingSafe(szSchemaName) >> 1), memAddressSafe(szTableName), (short)(remainingSafe(szTableName) >> 1));
     }
 
     // --- [ SQLDrivers ] ---
 
     /** {@code SQLRETURN SQLDrivers(SQLHENV EnvironmentHandle, SQLUSMALLINT Direction, SQLWCHAR * DriverDescription, SQLSMALLINT BufferLength1, SQLSMALLINT * DescriptionLengthPtr, SQLWCHAR * DriverAttributes, SQLSMALLINT BufferLength2, SQLSMALLINT * AttributesLengthPtr)} */
-    public static short nSQLDrivers(long EnvironmentHandle, short Direction, long DriverDescription, short BufferLength1, long DescriptionLengthPtr, long DriverAttributes, short BufferLength2, long AttributesLengthPtr) {
-        long __functionAddress = Functions.Drivers;
-        if (CHECKS) {
-            check(__functionAddress);
-            check(EnvironmentHandle);
-        }
-        return callPCPSPPSPS(EnvironmentHandle, Direction, DriverDescription, BufferLength1, DescriptionLengthPtr, DriverAttributes, BufferLength2, AttributesLengthPtr, __functionAddress);
-    }
-
-    /** {@code SQLRETURN SQLDrivers(SQLHENV EnvironmentHandle, SQLUSMALLINT Direction, SQLWCHAR * DriverDescription, SQLSMALLINT BufferLength1, SQLSMALLINT * DescriptionLengthPtr, SQLWCHAR * DriverAttributes, SQLSMALLINT BufferLength2, SQLSMALLINT * AttributesLengthPtr)} */
-    @NativeType("SQLRETURN")
-    public static short SQLDrivers(@NativeType("SQLHENV") long EnvironmentHandle, @NativeType("SQLUSMALLINT") short Direction, @NativeType("SQLWCHAR *") @Nullable ByteBuffer DriverDescription, @NativeType("SQLSMALLINT *") @Nullable ShortBuffer DescriptionLengthPtr, @NativeType("SQLWCHAR *") @Nullable ByteBuffer DriverAttributes, @NativeType("SQLSMALLINT *") @Nullable ShortBuffer AttributesLengthPtr) {
+    public static @NativeType("SQLRETURN") short SQLDrivers(@NativeType("SQLHENV") long EnvironmentHandle, @NativeType("SQLUSMALLINT") short Direction, @Nullable @NativeType("SQLWCHAR *") ByteBuffer DriverDescription, @Nullable @NativeType("SQLSMALLINT *") ShortBuffer DescriptionLengthPtr, @Nullable @NativeType("SQLWCHAR *") ByteBuffer DriverAttributes, @Nullable @NativeType("SQLSMALLINT *") ShortBuffer AttributesLengthPtr) {
         if (CHECKS) {
             checkSafe(DescriptionLengthPtr, 1);
             checkSafe(AttributesLengthPtr, 1);
         }
-        return nSQLDrivers(EnvironmentHandle, Direction, memAddressSafe(DriverDescription), (short)(remainingSafe(DriverDescription) >> 1), memAddressSafe(DescriptionLengthPtr), memAddressSafe(DriverAttributes), (short)(remainingSafe(DriverAttributes) >> 1), memAddressSafe(AttributesLengthPtr));
+        return $.Drivers(EnvironmentHandle, Direction, memAddressSafe(DriverDescription), (short)(remainingSafe(DriverDescription) >> 1), memAddressSafe(DescriptionLengthPtr), memAddressSafe(DriverAttributes), (short)(remainingSafe(DriverAttributes) >> 1), memAddressSafe(AttributesLengthPtr));
     }
 
     // --- [ SQLBindParameter ] ---
 
     /** {@code SQLRETURN SQLBindParameter(SQLHSTMT StatementHandle, SQLUSMALLINT ParameterNumber, SQLSMALLINT InputOutputType, SQLSMALLINT ValueType, SQLSMALLINT ParameterType, SQLULEN ColumnSize, SQLSMALLINT DecimalDigits, SQLPOINTER ParameterValuePtr, SQLLEN BufferLength, SQLLEN * StrLen_or_IndPtr)} */
-    public static short nSQLBindParameter(long StatementHandle, short ParameterNumber, short InputOutputType, short ValueType, short ParameterType, long ColumnSize, short DecimalDigits, long ParameterValuePtr, long BufferLength, long StrLen_or_IndPtr) {
-        long __functionAddress = Functions.BindParameter;
-        if (CHECKS) {
-            check(StatementHandle);
-        }
-        return callPCSSSPSPPPS(StatementHandle, ParameterNumber, InputOutputType, ValueType, ParameterType, ColumnSize, DecimalDigits, ParameterValuePtr, BufferLength, StrLen_or_IndPtr, __functionAddress);
-    }
-
-    /** {@code SQLRETURN SQLBindParameter(SQLHSTMT StatementHandle, SQLUSMALLINT ParameterNumber, SQLSMALLINT InputOutputType, SQLSMALLINT ValueType, SQLSMALLINT ParameterType, SQLULEN ColumnSize, SQLSMALLINT DecimalDigits, SQLPOINTER ParameterValuePtr, SQLLEN BufferLength, SQLLEN * StrLen_or_IndPtr)} */
-    @NativeType("SQLRETURN")
-    public static short SQLBindParameter(@NativeType("SQLHSTMT") long StatementHandle, @NativeType("SQLUSMALLINT") short ParameterNumber, @NativeType("SQLSMALLINT") short InputOutputType, @NativeType("SQLSMALLINT") short ValueType, @NativeType("SQLSMALLINT") short ParameterType, @NativeType("SQLULEN") long ColumnSize, @NativeType("SQLSMALLINT") short DecimalDigits, @NativeType("SQLPOINTER") @Nullable ByteBuffer ParameterValuePtr, @NativeType("SQLLEN *") @Nullable PointerBuffer StrLen_or_IndPtr) {
+    public static @NativeType("SQLRETURN") short SQLBindParameter(@NativeType("SQLHSTMT") long StatementHandle, @NativeType("SQLUSMALLINT") short ParameterNumber, @NativeType("SQLSMALLINT") short InputOutputType, @NativeType("SQLSMALLINT") short ValueType, @NativeType("SQLSMALLINT") short ParameterType, @NativeType("SQLULEN") long ColumnSize, @NativeType("SQLSMALLINT") short DecimalDigits, @Nullable @NativeType("SQLPOINTER") ByteBuffer ParameterValuePtr, @Nullable @NativeType("SQLLEN *") PointerBuffer StrLen_or_IndPtr) {
         if (CHECKS) {
             checkSafe(StrLen_or_IndPtr, 1);
         }
-        return nSQLBindParameter(StatementHandle, ParameterNumber, InputOutputType, ValueType, ParameterType, ColumnSize, DecimalDigits, memAddressSafe(ParameterValuePtr), remainingSafe(ParameterValuePtr), memAddressSafe(StrLen_or_IndPtr));
+        return $.BindParameter(StatementHandle, ParameterNumber, InputOutputType, ValueType, ParameterType, ColumnSize, DecimalDigits, memAddressSafe(ParameterValuePtr), (long)remainingSafe(ParameterValuePtr), memAddressSafe(StrLen_or_IndPtr));
     }
 
     // --- [ SQLAllocHandleStd ] ---
 
     /** {@code SQLRETURN SQLAllocHandleStd(SQLSMALLINT fHandleType, SQLHANDLE hInput, SQLHANDLE * phOutput)} */
-    public static short nSQLAllocHandleStd(short fHandleType, long hInput, long phOutput) {
-        long __functionAddress = Functions.AllocHandleStd;
-        if (CHECKS) {
-            check(__functionAddress);
-            check(hInput);
-        }
-        return callSPPS(fHandleType, hInput, phOutput, __functionAddress);
-    }
-
-    /** {@code SQLRETURN SQLAllocHandleStd(SQLSMALLINT fHandleType, SQLHANDLE hInput, SQLHANDLE * phOutput)} */
-    @NativeType("SQLRETURN")
-    public static short SQLAllocHandleStd(@NativeType("SQLSMALLINT") short fHandleType, @NativeType("SQLHANDLE") long hInput, @NativeType("SQLHANDLE *") PointerBuffer phOutput) {
+    public static @NativeType("SQLRETURN") short SQLAllocHandleStd(@NativeType("SQLSMALLINT") short fHandleType, @NativeType("SQLHANDLE") long hInput, @NativeType("SQLHANDLE *") PointerBuffer phOutput) {
         if (CHECKS) {
             check(phOutput, 1);
         }
-        return nSQLAllocHandleStd(fHandleType, hInput, memAddress(phOutput));
+        return $.AllocHandleStd(fHandleType, hInput, memAddress(phOutput));
     }
 
 }

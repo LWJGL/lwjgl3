@@ -14,7 +14,6 @@ import org.lwjgl.system.*;
 
 import static org.lwjgl.system.Checks.*;
 import static org.lwjgl.system.MemoryUtil.*;
-import static org.lwjgl.system.MemoryStack.*;
 
 /**
  * <pre><code>
@@ -57,7 +56,7 @@ public class VkVideoSessionCreateInfoKHR extends Struct<VkVideoSessionCreateInfo
     static {
         VkExtent2D.createSafe(NULL);
 
-        Layout layout = __struct(
+        var layout = __struct(
             __member(4),
             __member(POINTER_SIZE),
             __member(4),
@@ -103,44 +102,35 @@ public class VkVideoSessionCreateInfoKHR extends Struct<VkVideoSessionCreateInfo
      * <p>The created instance holds a strong reference to the container object.</p>
      */
     public VkVideoSessionCreateInfoKHR(ByteBuffer container) {
-        super(memAddress(container), __checkContainer(container, SIZEOF));
+        __checkContainer(container, SIZEOF);
+        super(memAddress(container), container);
     }
 
     @Override
     public int sizeof() { return SIZEOF; }
 
     /** @return the value of the {@code sType} field. */
-    @NativeType("VkStructureType")
-    public int sType() { return nsType(address()); }
+    public @NativeType("VkStructureType") int sType() { return nsType(address()); }
     /** @return the value of the {@code pNext} field. */
-    @NativeType("void const *")
-    public long pNext() { return npNext(address()); }
+    public @NativeType("void const *") long pNext() { return npNext(address()); }
     /** @return the value of the {@code queueFamilyIndex} field. */
-    @NativeType("uint32_t")
-    public int queueFamilyIndex() { return nqueueFamilyIndex(address()); }
+    public @NativeType("uint32_t") int queueFamilyIndex() { return nqueueFamilyIndex(address()); }
     /** @return the value of the {@code flags} field. */
-    @NativeType("VkVideoSessionCreateFlagsKHR")
-    public int flags() { return nflags(address()); }
+    public @NativeType("VkVideoSessionCreateFlagsKHR") int flags() { return nflags(address()); }
     /** @return a {@link VkVideoProfileInfoKHR} view of the struct pointed to by the {@code pVideoProfile} field. */
-    @NativeType("VkVideoProfileInfoKHR const *")
-    public VkVideoProfileInfoKHR pVideoProfile() { return npVideoProfile(address()); }
+    public @NativeType("VkVideoProfileInfoKHR const *") VkVideoProfileInfoKHR pVideoProfile() { return npVideoProfile(address()); }
     /** @return the value of the {@code pictureFormat} field. */
-    @NativeType("VkFormat")
-    public int pictureFormat() { return npictureFormat(address()); }
+    public @NativeType("VkFormat") int pictureFormat() { return npictureFormat(address()); }
     /** @return a {@link VkExtent2D} view of the {@code maxCodedExtent} field. */
     public VkExtent2D maxCodedExtent() { return nmaxCodedExtent(address()); }
     /** @return the value of the {@code referencePictureFormat} field. */
-    @NativeType("VkFormat")
-    public int referencePictureFormat() { return nreferencePictureFormat(address()); }
+    public @NativeType("VkFormat") int referencePictureFormat() { return nreferencePictureFormat(address()); }
     /** @return the value of the {@code maxDpbSlots} field. */
-    @NativeType("uint32_t")
-    public int maxDpbSlots() { return nmaxDpbSlots(address()); }
+    public @NativeType("uint32_t") int maxDpbSlots() { return nmaxDpbSlots(address()); }
     /** @return the value of the {@code maxActiveReferencePictures} field. */
-    @NativeType("uint32_t")
-    public int maxActiveReferencePictures() { return nmaxActiveReferencePictures(address()); }
+    public @NativeType("uint32_t") int maxActiveReferencePictures() { return nmaxActiveReferencePictures(address()); }
     /** @return a {@link VkExtensionProperties} view of the struct pointed to by the {@code pStdHeaderVersion} field. */
-    @NativeType("VkExtensionProperties const *")
-    public VkExtensionProperties pStdHeaderVersion() { return npStdHeaderVersion(address()); }
+    public @NativeType("VkExtensionProperties const *") VkExtensionProperties pStdHeaderVersion() { return npStdHeaderVersion(address()); }
 
     /** Sets the specified value to the {@code sType} field. */
     public VkVideoSessionCreateInfoKHR sType(@NativeType("VkStructureType") int value) { nsType(address(), value); return this; }
@@ -204,7 +194,6 @@ public class VkVideoSessionCreateInfoKHR extends Struct<VkVideoSessionCreateInfo
         maxDpbSlots(maxDpbSlots);
         maxActiveReferencePictures(maxActiveReferencePictures);
         pStdHeaderVersion(pStdHeaderVersion);
-
         return this;
     }
 
@@ -234,7 +223,7 @@ public class VkVideoSessionCreateInfoKHR extends Struct<VkVideoSessionCreateInfo
 
     /** Returns a new {@code VkVideoSessionCreateInfoKHR} instance allocated with {@link BufferUtils}. */
     public static VkVideoSessionCreateInfoKHR create() {
-        ByteBuffer container = BufferUtils.createByteBuffer(SIZEOF);
+        var container = BufferUtils.createByteBuffer(SIZEOF);
         return new VkVideoSessionCreateInfoKHR(memAddress(container), container);
     }
 
@@ -272,7 +261,7 @@ public class VkVideoSessionCreateInfoKHR extends Struct<VkVideoSessionCreateInfo
      * @param capacity the buffer capacity
      */
     public static VkVideoSessionCreateInfoKHR.Buffer create(int capacity) {
-        ByteBuffer container = __create(capacity, SIZEOF);
+        var container = __create(capacity, SIZEOF);
         return new Buffer(memAddress(container), container, -1, 0, capacity, capacity);
     }
 
@@ -331,27 +320,27 @@ public class VkVideoSessionCreateInfoKHR extends Struct<VkVideoSessionCreateInfo
 
     // -----------------------------------
 
-    /** Unsafe version of {@link #sType}. */
+    /** Unsafe version of {@link #sType() sType}. */
     public static int nsType(long struct) { return memGetInt(struct + VkVideoSessionCreateInfoKHR.STYPE); }
-    /** Unsafe version of {@link #pNext}. */
+    /** Unsafe version of {@link #pNext() pNext}. */
     public static long npNext(long struct) { return memGetAddress(struct + VkVideoSessionCreateInfoKHR.PNEXT); }
-    /** Unsafe version of {@link #queueFamilyIndex}. */
+    /** Unsafe version of {@link #queueFamilyIndex() queueFamilyIndex}. */
     public static int nqueueFamilyIndex(long struct) { return memGetInt(struct + VkVideoSessionCreateInfoKHR.QUEUEFAMILYINDEX); }
-    /** Unsafe version of {@link #flags}. */
+    /** Unsafe version of {@link #flags() flags}. */
     public static int nflags(long struct) { return memGetInt(struct + VkVideoSessionCreateInfoKHR.FLAGS); }
-    /** Unsafe version of {@link #pVideoProfile}. */
+    /** Unsafe version of {@link #pVideoProfile() pVideoProfile}. */
     public static VkVideoProfileInfoKHR npVideoProfile(long struct) { return VkVideoProfileInfoKHR.create(memGetAddress(struct + VkVideoSessionCreateInfoKHR.PVIDEOPROFILE)); }
-    /** Unsafe version of {@link #pictureFormat}. */
+    /** Unsafe version of {@link #pictureFormat() pictureFormat}. */
     public static int npictureFormat(long struct) { return memGetInt(struct + VkVideoSessionCreateInfoKHR.PICTUREFORMAT); }
-    /** Unsafe version of {@link #maxCodedExtent}. */
+    /** Unsafe version of {@link #maxCodedExtent() maxCodedExtent}. */
     public static VkExtent2D nmaxCodedExtent(long struct) { return VkExtent2D.create(struct + VkVideoSessionCreateInfoKHR.MAXCODEDEXTENT); }
-    /** Unsafe version of {@link #referencePictureFormat}. */
+    /** Unsafe version of {@link #referencePictureFormat() referencePictureFormat}. */
     public static int nreferencePictureFormat(long struct) { return memGetInt(struct + VkVideoSessionCreateInfoKHR.REFERENCEPICTUREFORMAT); }
-    /** Unsafe version of {@link #maxDpbSlots}. */
+    /** Unsafe version of {@link #maxDpbSlots() maxDpbSlots}. */
     public static int nmaxDpbSlots(long struct) { return memGetInt(struct + VkVideoSessionCreateInfoKHR.MAXDPBSLOTS); }
-    /** Unsafe version of {@link #maxActiveReferencePictures}. */
+    /** Unsafe version of {@link #maxActiveReferencePictures() maxActiveReferencePictures}. */
     public static int nmaxActiveReferencePictures(long struct) { return memGetInt(struct + VkVideoSessionCreateInfoKHR.MAXACTIVEREFERENCEPICTURES); }
-    /** Unsafe version of {@link #pStdHeaderVersion}. */
+    /** Unsafe version of {@link #pStdHeaderVersion() pStdHeaderVersion}. */
     public static VkExtensionProperties npStdHeaderVersion(long struct) { return VkExtensionProperties.create(memGetAddress(struct + VkVideoSessionCreateInfoKHR.PSTDHEADERVERSION)); }
 
     /** Unsafe version of {@link #sType(int) sType}. */
@@ -431,37 +420,27 @@ public class VkVideoSessionCreateInfoKHR extends Struct<VkVideoSessionCreateInfo
         }
 
         /** @return the value of the {@code sType} field. */
-        @NativeType("VkStructureType")
-        public int sType() { return VkVideoSessionCreateInfoKHR.nsType(address()); }
+        public @NativeType("VkStructureType") int sType() { return VkVideoSessionCreateInfoKHR.nsType(address()); }
         /** @return the value of the {@code pNext} field. */
-        @NativeType("void const *")
-        public long pNext() { return VkVideoSessionCreateInfoKHR.npNext(address()); }
+        public @NativeType("void const *") long pNext() { return VkVideoSessionCreateInfoKHR.npNext(address()); }
         /** @return the value of the {@code queueFamilyIndex} field. */
-        @NativeType("uint32_t")
-        public int queueFamilyIndex() { return VkVideoSessionCreateInfoKHR.nqueueFamilyIndex(address()); }
+        public @NativeType("uint32_t") int queueFamilyIndex() { return VkVideoSessionCreateInfoKHR.nqueueFamilyIndex(address()); }
         /** @return the value of the {@code flags} field. */
-        @NativeType("VkVideoSessionCreateFlagsKHR")
-        public int flags() { return VkVideoSessionCreateInfoKHR.nflags(address()); }
+        public @NativeType("VkVideoSessionCreateFlagsKHR") int flags() { return VkVideoSessionCreateInfoKHR.nflags(address()); }
         /** @return a {@link VkVideoProfileInfoKHR} view of the struct pointed to by the {@code pVideoProfile} field. */
-        @NativeType("VkVideoProfileInfoKHR const *")
-        public VkVideoProfileInfoKHR pVideoProfile() { return VkVideoSessionCreateInfoKHR.npVideoProfile(address()); }
+        public @NativeType("VkVideoProfileInfoKHR const *") VkVideoProfileInfoKHR pVideoProfile() { return VkVideoSessionCreateInfoKHR.npVideoProfile(address()); }
         /** @return the value of the {@code pictureFormat} field. */
-        @NativeType("VkFormat")
-        public int pictureFormat() { return VkVideoSessionCreateInfoKHR.npictureFormat(address()); }
+        public @NativeType("VkFormat") int pictureFormat() { return VkVideoSessionCreateInfoKHR.npictureFormat(address()); }
         /** @return a {@link VkExtent2D} view of the {@code maxCodedExtent} field. */
         public VkExtent2D maxCodedExtent() { return VkVideoSessionCreateInfoKHR.nmaxCodedExtent(address()); }
         /** @return the value of the {@code referencePictureFormat} field. */
-        @NativeType("VkFormat")
-        public int referencePictureFormat() { return VkVideoSessionCreateInfoKHR.nreferencePictureFormat(address()); }
+        public @NativeType("VkFormat") int referencePictureFormat() { return VkVideoSessionCreateInfoKHR.nreferencePictureFormat(address()); }
         /** @return the value of the {@code maxDpbSlots} field. */
-        @NativeType("uint32_t")
-        public int maxDpbSlots() { return VkVideoSessionCreateInfoKHR.nmaxDpbSlots(address()); }
+        public @NativeType("uint32_t") int maxDpbSlots() { return VkVideoSessionCreateInfoKHR.nmaxDpbSlots(address()); }
         /** @return the value of the {@code maxActiveReferencePictures} field. */
-        @NativeType("uint32_t")
-        public int maxActiveReferencePictures() { return VkVideoSessionCreateInfoKHR.nmaxActiveReferencePictures(address()); }
+        public @NativeType("uint32_t") int maxActiveReferencePictures() { return VkVideoSessionCreateInfoKHR.nmaxActiveReferencePictures(address()); }
         /** @return a {@link VkExtensionProperties} view of the struct pointed to by the {@code pStdHeaderVersion} field. */
-        @NativeType("VkExtensionProperties const *")
-        public VkExtensionProperties pStdHeaderVersion() { return VkVideoSessionCreateInfoKHR.npStdHeaderVersion(address()); }
+        public @NativeType("VkExtensionProperties const *") VkExtensionProperties pStdHeaderVersion() { return VkVideoSessionCreateInfoKHR.npStdHeaderVersion(address()); }
 
         /** Sets the specified value to the {@code sType} field. */
         public VkVideoSessionCreateInfoKHR.Buffer sType(@NativeType("VkStructureType") int value) { VkVideoSessionCreateInfoKHR.nsType(address(), value); return this; }

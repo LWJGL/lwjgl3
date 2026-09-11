@@ -13,7 +13,6 @@ import org.lwjgl.*;
 import org.lwjgl.system.*;
 
 import static org.lwjgl.system.MemoryUtil.*;
-import static org.lwjgl.system.MemoryStack.*;
 
 /**
  * <pre><code>
@@ -40,7 +39,7 @@ public class SDL_GPUVertexInputState extends Struct<SDL_GPUVertexInputState> imp
         NUM_VERTEX_ATTRIBUTES;
 
     static {
-        Layout layout = __struct(
+        var layout = __struct(
             __member(POINTER_SIZE),
             __member(4),
             __member(POINTER_SIZE),
@@ -72,24 +71,21 @@ public class SDL_GPUVertexInputState extends Struct<SDL_GPUVertexInputState> imp
      * <p>The created instance holds a strong reference to the container object.</p>
      */
     public SDL_GPUVertexInputState(ByteBuffer container) {
-        super(memAddress(container), __checkContainer(container, SIZEOF));
+        __checkContainer(container, SIZEOF);
+        super(memAddress(container), container);
     }
 
     @Override
     public int sizeof() { return SIZEOF; }
 
     /** @return a {@link SDL_GPUVertexBufferDescription.Buffer} view of the struct array pointed to by the {@code vertex_buffer_descriptions} field. */
-    @NativeType("SDL_GPUVertexBufferDescription const *")
-    public SDL_GPUVertexBufferDescription.@Nullable Buffer vertex_buffer_descriptions() { return nvertex_buffer_descriptions(address()); }
+    public @NativeType("SDL_GPUVertexBufferDescription const *") SDL_GPUVertexBufferDescription.@Nullable Buffer vertex_buffer_descriptions() { return nvertex_buffer_descriptions(address()); }
     /** @return the value of the {@code num_vertex_buffers} field. */
-    @NativeType("Uint32")
-    public int num_vertex_buffers() { return nnum_vertex_buffers(address()); }
+    public @NativeType("Uint32") int num_vertex_buffers() { return nnum_vertex_buffers(address()); }
     /** @return a {@link SDL_GPUVertexAttribute.Buffer} view of the struct array pointed to by the {@code vertex_attributes} field. */
-    @NativeType("SDL_GPUVertexAttribute const *")
-    public SDL_GPUVertexAttribute.@Nullable Buffer vertex_attributes() { return nvertex_attributes(address()); }
+    public @NativeType("SDL_GPUVertexAttribute const *") SDL_GPUVertexAttribute.@Nullable Buffer vertex_attributes() { return nvertex_attributes(address()); }
     /** @return the value of the {@code num_vertex_attributes} field. */
-    @NativeType("Uint32")
-    public int num_vertex_attributes() { return nnum_vertex_attributes(address()); }
+    public @NativeType("Uint32") int num_vertex_attributes() { return nnum_vertex_attributes(address()); }
 
     /** Sets the address of the specified {@link SDL_GPUVertexBufferDescription.Buffer} to the {@code vertex_buffer_descriptions} field. */
     public SDL_GPUVertexInputState vertex_buffer_descriptions(@NativeType("SDL_GPUVertexBufferDescription const *") SDL_GPUVertexBufferDescription.@Nullable Buffer value) { nvertex_buffer_descriptions(address(), value); return this; }
@@ -111,7 +107,6 @@ public class SDL_GPUVertexInputState extends Struct<SDL_GPUVertexInputState> imp
         num_vertex_buffers(num_vertex_buffers);
         vertex_attributes(vertex_attributes);
         num_vertex_attributes(num_vertex_attributes);
-
         return this;
     }
 
@@ -141,7 +136,7 @@ public class SDL_GPUVertexInputState extends Struct<SDL_GPUVertexInputState> imp
 
     /** Returns a new {@code SDL_GPUVertexInputState} instance allocated with {@link BufferUtils}. */
     public static SDL_GPUVertexInputState create() {
-        ByteBuffer container = BufferUtils.createByteBuffer(SIZEOF);
+        var container = BufferUtils.createByteBuffer(SIZEOF);
         return new SDL_GPUVertexInputState(memAddress(container), container);
     }
 
@@ -179,7 +174,7 @@ public class SDL_GPUVertexInputState extends Struct<SDL_GPUVertexInputState> imp
      * @param capacity the buffer capacity
      */
     public static SDL_GPUVertexInputState.Buffer create(int capacity) {
-        ByteBuffer container = __create(capacity, SIZEOF);
+        var container = __create(capacity, SIZEOF);
         return new Buffer(memAddress(container), container, -1, 0, capacity, capacity);
     }
 
@@ -238,21 +233,27 @@ public class SDL_GPUVertexInputState extends Struct<SDL_GPUVertexInputState> imp
 
     // -----------------------------------
 
-    /** Unsafe version of {@link #vertex_buffer_descriptions}. */
+    /** Unsafe version of {@link #vertex_buffer_descriptions() vertex_buffer_descriptions}. */
     public static SDL_GPUVertexBufferDescription.@Nullable Buffer nvertex_buffer_descriptions(long struct) { return SDL_GPUVertexBufferDescription.createSafe(memGetAddress(struct + SDL_GPUVertexInputState.VERTEX_BUFFER_DESCRIPTIONS), nnum_vertex_buffers(struct)); }
-    /** Unsafe version of {@link #num_vertex_buffers}. */
+    /** Unsafe version of {@link #num_vertex_buffers() num_vertex_buffers}. */
     public static int nnum_vertex_buffers(long struct) { return memGetInt(struct + SDL_GPUVertexInputState.NUM_VERTEX_BUFFERS); }
-    /** Unsafe version of {@link #vertex_attributes}. */
+    /** Unsafe version of {@link #vertex_attributes() vertex_attributes}. */
     public static SDL_GPUVertexAttribute.@Nullable Buffer nvertex_attributes(long struct) { return SDL_GPUVertexAttribute.createSafe(memGetAddress(struct + SDL_GPUVertexInputState.VERTEX_ATTRIBUTES), nnum_vertex_attributes(struct)); }
-    /** Unsafe version of {@link #num_vertex_attributes}. */
+    /** Unsafe version of {@link #num_vertex_attributes() num_vertex_attributes}. */
     public static int nnum_vertex_attributes(long struct) { return memGetInt(struct + SDL_GPUVertexInputState.NUM_VERTEX_ATTRIBUTES); }
 
     /** Unsafe version of {@link #vertex_buffer_descriptions(SDL_GPUVertexBufferDescription.Buffer) vertex_buffer_descriptions}. */
-    public static void nvertex_buffer_descriptions(long struct, SDL_GPUVertexBufferDescription.@Nullable Buffer value) { memPutAddress(struct + SDL_GPUVertexInputState.VERTEX_BUFFER_DESCRIPTIONS, memAddressSafe(value)); nnum_vertex_buffers(struct, value == null ? 0 : value.remaining()); }
+    public static void nvertex_buffer_descriptions(long struct, SDL_GPUVertexBufferDescription.@Nullable Buffer value) {
+        memPutAddress(struct + SDL_GPUVertexInputState.VERTEX_BUFFER_DESCRIPTIONS, memAddressSafe(value));
+        nnum_vertex_buffers(struct, value == null ? 0 : value.remaining());
+    }
     /** Sets the specified value to the {@code num_vertex_buffers} field of the specified {@code struct}. */
     public static void nnum_vertex_buffers(long struct, int value) { memPutInt(struct + SDL_GPUVertexInputState.NUM_VERTEX_BUFFERS, value); }
     /** Unsafe version of {@link #vertex_attributes(SDL_GPUVertexAttribute.Buffer) vertex_attributes}. */
-    public static void nvertex_attributes(long struct, SDL_GPUVertexAttribute.@Nullable Buffer value) { memPutAddress(struct + SDL_GPUVertexInputState.VERTEX_ATTRIBUTES, memAddressSafe(value)); nnum_vertex_attributes(struct, value == null ? 0 : value.remaining()); }
+    public static void nvertex_attributes(long struct, SDL_GPUVertexAttribute.@Nullable Buffer value) {
+        memPutAddress(struct + SDL_GPUVertexInputState.VERTEX_ATTRIBUTES, memAddressSafe(value));
+        nnum_vertex_attributes(struct, value == null ? 0 : value.remaining());
+    }
     /** Sets the specified value to the {@code num_vertex_attributes} field of the specified {@code struct}. */
     public static void nnum_vertex_attributes(long struct, int value) { memPutInt(struct + SDL_GPUVertexInputState.NUM_VERTEX_ATTRIBUTES, value); }
 
@@ -300,17 +301,13 @@ public class SDL_GPUVertexInputState extends Struct<SDL_GPUVertexInputState> imp
         }
 
         /** @return a {@link SDL_GPUVertexBufferDescription.Buffer} view of the struct array pointed to by the {@code vertex_buffer_descriptions} field. */
-        @NativeType("SDL_GPUVertexBufferDescription const *")
-        public SDL_GPUVertexBufferDescription.@Nullable Buffer vertex_buffer_descriptions() { return SDL_GPUVertexInputState.nvertex_buffer_descriptions(address()); }
+        public @NativeType("SDL_GPUVertexBufferDescription const *") SDL_GPUVertexBufferDescription.@Nullable Buffer vertex_buffer_descriptions() { return SDL_GPUVertexInputState.nvertex_buffer_descriptions(address()); }
         /** @return the value of the {@code num_vertex_buffers} field. */
-        @NativeType("Uint32")
-        public int num_vertex_buffers() { return SDL_GPUVertexInputState.nnum_vertex_buffers(address()); }
+        public @NativeType("Uint32") int num_vertex_buffers() { return SDL_GPUVertexInputState.nnum_vertex_buffers(address()); }
         /** @return a {@link SDL_GPUVertexAttribute.Buffer} view of the struct array pointed to by the {@code vertex_attributes} field. */
-        @NativeType("SDL_GPUVertexAttribute const *")
-        public SDL_GPUVertexAttribute.@Nullable Buffer vertex_attributes() { return SDL_GPUVertexInputState.nvertex_attributes(address()); }
+        public @NativeType("SDL_GPUVertexAttribute const *") SDL_GPUVertexAttribute.@Nullable Buffer vertex_attributes() { return SDL_GPUVertexInputState.nvertex_attributes(address()); }
         /** @return the value of the {@code num_vertex_attributes} field. */
-        @NativeType("Uint32")
-        public int num_vertex_attributes() { return SDL_GPUVertexInputState.nnum_vertex_attributes(address()); }
+        public @NativeType("Uint32") int num_vertex_attributes() { return SDL_GPUVertexInputState.nnum_vertex_attributes(address()); }
 
         /** Sets the address of the specified {@link SDL_GPUVertexBufferDescription.Buffer} to the {@code vertex_buffer_descriptions} field. */
         public SDL_GPUVertexInputState.Buffer vertex_buffer_descriptions(@NativeType("SDL_GPUVertexBufferDescription const *") SDL_GPUVertexBufferDescription.@Nullable Buffer value) { SDL_GPUVertexInputState.nvertex_buffer_descriptions(address(), value); return this; }

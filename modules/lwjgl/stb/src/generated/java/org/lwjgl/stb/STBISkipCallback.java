@@ -8,41 +8,31 @@ package org.lwjgl.stb;
 import org.jspecify.annotations.*;
 
 import org.lwjgl.system.*;
+import org.lwjgl.system.ffm.*;
 
 import static org.lwjgl.system.MemoryUtil.*;
+import static org.lwjgl.system.ffm.FFM.*;
 
 /** Callback function: {@link #invoke (* anonymous)} */
-public abstract class STBISkipCallback extends Callback implements STBISkipCallbackI {
+@FunctionalInterface
+@NativeType("void (*) (void *, int)")
+public interface STBISkipCallback extends Callback {
 
-    /**
-     * Creates a {@code STBISkipCallback} instance from the specified function pointer.
-     *
-     * @return the new {@code STBISkipCallback}
-     */
-    public static STBISkipCallback create(long functionPointer) { return create(Callback.get(functionPointer), functionPointer); }
+    UpcallBinder<STBISkipCallback> $ = ffmUpcall(STBISkipCallback.class, STB.LazyInit.BINDER_CONFIG);
+
+    @Override
+    default UpcallBinder<STBISkipCallback> binder() { return $; }
+
+    /** Creates a {@code STBISkipCallback} instance from the specified function pointer. */
+    static STBISkipCallback create(long functionPointer) { return $.container(Upcalls.get(functionPointer), functionPointer); }
 
     /** Like {@link #create(long) create}, but returns {@code null} if {@code functionPointer} is {@code NULL}. */
-    public static @Nullable STBISkipCallback createSafe(long functionPointer) { return functionPointer == NULL ? null : create(functionPointer); }
+    static @Nullable STBISkipCallback createSafe(long functionPointer) { return functionPointer == NULL ? null : create(functionPointer); }
 
-    /** Creates a {@code STBISkipCallback} instance that delegates to the specified {@code STBISkipCallbackI} instance. */
-    public static STBISkipCallback create(STBISkipCallbackI instance) { return create(instance, instance.address()); }
+    /** Creates a {@code STBISkipCallback} instance that delegates to the specified callback. */
+    static STBISkipCallback create(STBISkipCallback instance) { return $.container(instance, instance.address()); }
 
-    private static STBISkipCallback create(STBISkipCallbackI instance, long functionPointer) {
-        return instance instanceof STBISkipCallback
-            ? (STBISkipCallback)instance
-            : new STBISkipCallback(functionPointer) {
-                @Override public void invoke(long user, int n) {
-                    instance.invoke(user, n);
-                }
-            };
-    }
-
-    protected STBISkipCallback() {
-        super(DESCRIPTOR);
-    }
-
-    STBISkipCallback(long functionPointer) {
-        super(functionPointer);
-    }
+    /** {@code void (*) (void * user, int n)} */
+    void invoke(@FFMPointer @NativeType("void *") long user, int n);
 
 }

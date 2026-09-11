@@ -5,15 +5,26 @@
  */
 package org.lwjgl.vulkan;
 
+import java.lang.foreign.*;
 import java.nio.*;
 
 import org.lwjgl.system.*;
+import org.lwjgl.system.ffm.*;
 
 import static org.lwjgl.system.Checks.*;
-import static org.lwjgl.system.JNI.*;
 import static org.lwjgl.system.MemoryUtil.*;
+import static org.lwjgl.system.ffm.FFM.*;
 
 public class KHRExternalFenceFd {
+
+    public static final Binding $ = ffmGenerate(Binding.class, VK.LIBRARY_CONFIG);
+
+    @FFMFunctionAddress
+    @FFMPrefix("vk")
+    public interface Binding {
+        int ImportFenceFdKHR(MemorySegment __functionAddress, @FFMPointer long device, @FFMPointer long pImportFenceFdInfo);
+        int GetFenceFdKHR(MemorySegment __functionAddress, @FFMPointer long device, @FFMPointer long pGetFdInfo, @FFMPointer long pFd);
+    }
 
     public static final int VK_KHR_EXTERNAL_FENCE_FD_SPEC_VERSION = 1;
 
@@ -31,16 +42,12 @@ public class KHRExternalFenceFd {
 
     /** {@code VkResult vkImportFenceFdKHR(VkDevice device, VkImportFenceFdInfoKHR const * pImportFenceFdInfo)} */
     public static int nvkImportFenceFdKHR(VkDevice device, long pImportFenceFdInfo) {
-        long __functionAddress = device.getCapabilities().vkImportFenceFdKHR;
-        if (CHECKS) {
-            check(__functionAddress);
-        }
-        return callPPI(device.address(), pImportFenceFdInfo, __functionAddress);
+        var __functionAddress = device.capabilities().vkImportFenceFdKHR;
+        return $.ImportFenceFdKHR(__functionAddress, device.address(), pImportFenceFdInfo);
     }
 
     /** {@code VkResult vkImportFenceFdKHR(VkDevice device, VkImportFenceFdInfoKHR const * pImportFenceFdInfo)} */
-    @NativeType("VkResult")
-    public static int vkImportFenceFdKHR(VkDevice device, @NativeType("VkImportFenceFdInfoKHR const *") VkImportFenceFdInfoKHR pImportFenceFdInfo) {
+    public static @NativeType("VkResult") int vkImportFenceFdKHR(VkDevice device, @NativeType("VkImportFenceFdInfoKHR const *") VkImportFenceFdInfoKHR pImportFenceFdInfo) {
         return nvkImportFenceFdKHR(device, pImportFenceFdInfo.address());
     }
 
@@ -48,31 +55,16 @@ public class KHRExternalFenceFd {
 
     /** {@code VkResult vkGetFenceFdKHR(VkDevice device, VkFenceGetFdInfoKHR const * pGetFdInfo, int * pFd)} */
     public static int nvkGetFenceFdKHR(VkDevice device, long pGetFdInfo, long pFd) {
-        long __functionAddress = device.getCapabilities().vkGetFenceFdKHR;
-        if (CHECKS) {
-            check(__functionAddress);
-        }
-        return callPPPI(device.address(), pGetFdInfo, pFd, __functionAddress);
+        var __functionAddress = device.capabilities().vkGetFenceFdKHR;
+        return $.GetFenceFdKHR(__functionAddress, device.address(), pGetFdInfo, pFd);
     }
 
     /** {@code VkResult vkGetFenceFdKHR(VkDevice device, VkFenceGetFdInfoKHR const * pGetFdInfo, int * pFd)} */
-    @NativeType("VkResult")
-    public static int vkGetFenceFdKHR(VkDevice device, @NativeType("VkFenceGetFdInfoKHR const *") VkFenceGetFdInfoKHR pGetFdInfo, @NativeType("int *") IntBuffer pFd) {
+    public static @NativeType("VkResult") int vkGetFenceFdKHR(VkDevice device, @NativeType("VkFenceGetFdInfoKHR const *") VkFenceGetFdInfoKHR pGetFdInfo, @NativeType("int *") IntBuffer pFd) {
         if (CHECKS) {
             check(pFd, 1);
         }
         return nvkGetFenceFdKHR(device, pGetFdInfo.address(), memAddress(pFd));
-    }
-
-    /** {@code VkResult vkGetFenceFdKHR(VkDevice device, VkFenceGetFdInfoKHR const * pGetFdInfo, int * pFd)} */
-    @NativeType("VkResult")
-    public static int vkGetFenceFdKHR(VkDevice device, @NativeType("VkFenceGetFdInfoKHR const *") VkFenceGetFdInfoKHR pGetFdInfo, @NativeType("int *") int[] pFd) {
-        long __functionAddress = device.getCapabilities().vkGetFenceFdKHR;
-        if (CHECKS) {
-            check(__functionAddress);
-            check(pFd, 1);
-        }
-        return callPPPI(device.address(), pGetFdInfo.address(), pFd, __functionAddress);
     }
 
 }

@@ -11,9 +11,11 @@ import java.nio.*;
 
 import org.lwjgl.*;
 import org.lwjgl.system.*;
+import org.lwjgl.system.Struct;
+import org.lwjgl.system.ffm.*;
 
 import static org.lwjgl.system.MemoryUtil.*;
-import static org.lwjgl.system.MemoryStack.*;
+import static org.lwjgl.system.ffm.FFM.*;
 
 /**
  * <pre><code>
@@ -49,7 +51,7 @@ public class ParSLConfig extends Struct<ParSLConfig> implements NativeResource {
     static {
         ParSLViewport.createSafe(NULL);
 
-        Layout layout = __struct(
+        var layout = __struct(
             __member(4),
             __member(4),
             __member(4),
@@ -71,6 +73,20 @@ public class ParSLConfig extends Struct<ParSLConfig> implements NativeResource {
         MITER_LIMIT = layout.offsetof(6);
     }
 
+    /** Native layout model for by-value calls. */
+    public interface FFM {}
+
+    /** The FFM binder for this struct. */
+    public static final StructBinder<FFM> $ = ffmStruct(FFM.class, ParShapes.LazyInit.BINDER_CONFIG)
+        .m("thickness", float32)
+        .m("flags", uint32_t)
+        .m("u_mode", int32_t)
+        .m("curves_max_flatness", float32)
+        .m("streamlines_seed_spacing", float32)
+        .m("streamlines_seed_viewport", ParSLViewport.$)
+        .m("miter_limit", float32)
+        .build();
+
     protected ParSLConfig(long address, @Nullable ByteBuffer container) {
         super(address, container);
     }
@@ -87,7 +103,8 @@ public class ParSLConfig extends Struct<ParSLConfig> implements NativeResource {
      * <p>The created instance holds a strong reference to the container object.</p>
      */
     public ParSLConfig(ByteBuffer container) {
-        super(memAddress(container), __checkContainer(container, SIZEOF));
+        __checkContainer(container, SIZEOF);
+        super(memAddress(container), container);
     }
 
     @Override
@@ -96,8 +113,7 @@ public class ParSLConfig extends Struct<ParSLConfig> implements NativeResource {
     /** @return the value of the {@code thickness} field. */
     public float thickness() { return nthickness(address()); }
     /** @return the value of the {@code flags} field. */
-    @NativeType("uint32_t")
-    public int flags() { return nflags(address()); }
+    public @NativeType("uint32_t") int flags() { return nflags(address()); }
     /** @return the value of the {@code u_mode} field. */
     public int u_mode() { return nu_mode(address()); }
     /** @return the value of the {@code curves_max_flatness} field. */
@@ -105,8 +121,7 @@ public class ParSLConfig extends Struct<ParSLConfig> implements NativeResource {
     /** @return the value of the {@code streamlines_seed_spacing} field. */
     public float streamlines_seed_spacing() { return nstreamlines_seed_spacing(address()); }
     /** @return a {@link ParSLViewport} view of the {@code streamlines_seed_viewport} field. */
-    @NativeType("parsl_viewport")
-    public ParSLViewport streamlines_seed_viewport() { return nstreamlines_seed_viewport(address()); }
+    public @NativeType("parsl_viewport") ParSLViewport streamlines_seed_viewport() { return nstreamlines_seed_viewport(address()); }
     /** @return the value of the {@code miter_limit} field. */
     public float miter_limit() { return nmiter_limit(address()); }
 
@@ -144,7 +159,6 @@ public class ParSLConfig extends Struct<ParSLConfig> implements NativeResource {
         streamlines_seed_spacing(streamlines_seed_spacing);
         streamlines_seed_viewport(streamlines_seed_viewport);
         miter_limit(miter_limit);
-
         return this;
     }
 
@@ -174,7 +188,7 @@ public class ParSLConfig extends Struct<ParSLConfig> implements NativeResource {
 
     /** Returns a new {@code ParSLConfig} instance allocated with {@link BufferUtils}. */
     public static ParSLConfig create() {
-        ByteBuffer container = BufferUtils.createByteBuffer(SIZEOF);
+        var container = BufferUtils.createByteBuffer(SIZEOF);
         return new ParSLConfig(memAddress(container), container);
     }
 
@@ -212,7 +226,7 @@ public class ParSLConfig extends Struct<ParSLConfig> implements NativeResource {
      * @param capacity the buffer capacity
      */
     public static ParSLConfig.Buffer create(int capacity) {
-        ByteBuffer container = __create(capacity, SIZEOF);
+        var container = __create(capacity, SIZEOF);
         return new Buffer(memAddress(container), container, -1, 0, capacity, capacity);
     }
 
@@ -271,19 +285,19 @@ public class ParSLConfig extends Struct<ParSLConfig> implements NativeResource {
 
     // -----------------------------------
 
-    /** Unsafe version of {@link #thickness}. */
+    /** Unsafe version of {@link #thickness() thickness}. */
     public static float nthickness(long struct) { return memGetFloat(struct + ParSLConfig.THICKNESS); }
-    /** Unsafe version of {@link #flags}. */
+    /** Unsafe version of {@link #flags() flags}. */
     public static int nflags(long struct) { return memGetInt(struct + ParSLConfig.FLAGS); }
-    /** Unsafe version of {@link #u_mode}. */
+    /** Unsafe version of {@link #u_mode() u_mode}. */
     public static int nu_mode(long struct) { return memGetInt(struct + ParSLConfig.U_MODE); }
-    /** Unsafe version of {@link #curves_max_flatness}. */
+    /** Unsafe version of {@link #curves_max_flatness() curves_max_flatness}. */
     public static float ncurves_max_flatness(long struct) { return memGetFloat(struct + ParSLConfig.CURVES_MAX_FLATNESS); }
-    /** Unsafe version of {@link #streamlines_seed_spacing}. */
+    /** Unsafe version of {@link #streamlines_seed_spacing() streamlines_seed_spacing}. */
     public static float nstreamlines_seed_spacing(long struct) { return memGetFloat(struct + ParSLConfig.STREAMLINES_SEED_SPACING); }
-    /** Unsafe version of {@link #streamlines_seed_viewport}. */
+    /** Unsafe version of {@link #streamlines_seed_viewport() streamlines_seed_viewport}. */
     public static ParSLViewport nstreamlines_seed_viewport(long struct) { return ParSLViewport.create(struct + ParSLConfig.STREAMLINES_SEED_VIEWPORT); }
-    /** Unsafe version of {@link #miter_limit}. */
+    /** Unsafe version of {@link #miter_limit() miter_limit}. */
     public static float nmiter_limit(long struct) { return memGetFloat(struct + ParSLConfig.MITER_LIMIT); }
 
     /** Unsafe version of {@link #thickness(float) thickness}. */
@@ -347,8 +361,7 @@ public class ParSLConfig extends Struct<ParSLConfig> implements NativeResource {
         /** @return the value of the {@code thickness} field. */
         public float thickness() { return ParSLConfig.nthickness(address()); }
         /** @return the value of the {@code flags} field. */
-        @NativeType("uint32_t")
-        public int flags() { return ParSLConfig.nflags(address()); }
+        public @NativeType("uint32_t") int flags() { return ParSLConfig.nflags(address()); }
         /** @return the value of the {@code u_mode} field. */
         public int u_mode() { return ParSLConfig.nu_mode(address()); }
         /** @return the value of the {@code curves_max_flatness} field. */
@@ -356,8 +369,7 @@ public class ParSLConfig extends Struct<ParSLConfig> implements NativeResource {
         /** @return the value of the {@code streamlines_seed_spacing} field. */
         public float streamlines_seed_spacing() { return ParSLConfig.nstreamlines_seed_spacing(address()); }
         /** @return a {@link ParSLViewport} view of the {@code streamlines_seed_viewport} field. */
-        @NativeType("parsl_viewport")
-        public ParSLViewport streamlines_seed_viewport() { return ParSLConfig.nstreamlines_seed_viewport(address()); }
+        public @NativeType("parsl_viewport") ParSLViewport streamlines_seed_viewport() { return ParSLConfig.nstreamlines_seed_viewport(address()); }
         /** @return the value of the {@code miter_limit} field. */
         public float miter_limit() { return ParSLConfig.nmiter_limit(address()); }
 

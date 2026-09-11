@@ -13,9 +13,6 @@ import org.lwjgl.*;
 import org.lwjgl.system.*;
 
 import static org.lwjgl.system.MemoryUtil.*;
-import static org.lwjgl.system.MemoryStack.*;
-
-import org.lwjgl.system.linux.*;
 
 /**
  * <pre>{@code
@@ -44,7 +41,7 @@ public class VkXlibSurfaceCreateInfoKHR extends Struct<VkXlibSurfaceCreateInfoKH
         WINDOW;
 
     static {
-        Layout layout = __struct(
+        var layout = __struct(
             __member(4),
             __member(POINTER_SIZE),
             __member(4),
@@ -78,27 +75,23 @@ public class VkXlibSurfaceCreateInfoKHR extends Struct<VkXlibSurfaceCreateInfoKH
      * <p>The created instance holds a strong reference to the container object.</p>
      */
     public VkXlibSurfaceCreateInfoKHR(ByteBuffer container) {
-        super(memAddress(container), __checkContainer(container, SIZEOF));
+        __checkContainer(container, SIZEOF);
+        super(memAddress(container), container);
     }
 
     @Override
     public int sizeof() { return SIZEOF; }
 
     /** @return the value of the {@code sType} field. */
-    @NativeType("VkStructureType")
-    public int sType() { return nsType(address()); }
+    public @NativeType("VkStructureType") int sType() { return nsType(address()); }
     /** @return the value of the {@code pNext} field. */
-    @NativeType("void const *")
-    public long pNext() { return npNext(address()); }
+    public @NativeType("void const *") long pNext() { return npNext(address()); }
     /** @return the value of the {@code flags} field. */
-    @NativeType("VkXlibSurfaceCreateFlagsKHR")
-    public int flags() { return nflags(address()); }
+    public @NativeType("VkXlibSurfaceCreateFlagsKHR") int flags() { return nflags(address()); }
     /** @return the value of the {@code dpy} field. */
-    @NativeType("Display *")
-    public long dpy() { return ndpy(address()); }
+    public @NativeType("Display *") long dpy() { return ndpy(address()); }
     /** @return the value of the {@code window} field. */
-    @NativeType("Window")
-    public long window() { return nwindow(address()); }
+    public @NativeType("Window") long window() { return nwindow(address()); }
 
     /** Sets the specified value to the {@code sType} field. */
     public VkXlibSurfaceCreateInfoKHR sType(@NativeType("VkStructureType") int value) { nsType(address(), value); return this; }
@@ -126,7 +119,6 @@ public class VkXlibSurfaceCreateInfoKHR extends Struct<VkXlibSurfaceCreateInfoKH
         flags(flags);
         dpy(dpy);
         window(window);
-
         return this;
     }
 
@@ -156,7 +148,7 @@ public class VkXlibSurfaceCreateInfoKHR extends Struct<VkXlibSurfaceCreateInfoKH
 
     /** Returns a new {@code VkXlibSurfaceCreateInfoKHR} instance allocated with {@link BufferUtils}. */
     public static VkXlibSurfaceCreateInfoKHR create() {
-        ByteBuffer container = BufferUtils.createByteBuffer(SIZEOF);
+        var container = BufferUtils.createByteBuffer(SIZEOF);
         return new VkXlibSurfaceCreateInfoKHR(memAddress(container), container);
     }
 
@@ -194,7 +186,7 @@ public class VkXlibSurfaceCreateInfoKHR extends Struct<VkXlibSurfaceCreateInfoKH
      * @param capacity the buffer capacity
      */
     public static VkXlibSurfaceCreateInfoKHR.Buffer create(int capacity) {
-        ByteBuffer container = __create(capacity, SIZEOF);
+        var container = __create(capacity, SIZEOF);
         return new Buffer(memAddress(container), container, -1, 0, capacity, capacity);
     }
 
@@ -253,16 +245,16 @@ public class VkXlibSurfaceCreateInfoKHR extends Struct<VkXlibSurfaceCreateInfoKH
 
     // -----------------------------------
 
-    /** Unsafe version of {@link #sType}. */
+    /** Unsafe version of {@link #sType() sType}. */
     public static int nsType(long struct) { return memGetInt(struct + VkXlibSurfaceCreateInfoKHR.STYPE); }
-    /** Unsafe version of {@link #pNext}. */
+    /** Unsafe version of {@link #pNext() pNext}. */
     public static long npNext(long struct) { return memGetAddress(struct + VkXlibSurfaceCreateInfoKHR.PNEXT); }
-    /** Unsafe version of {@link #flags}. */
+    /** Unsafe version of {@link #flags() flags}. */
     public static int nflags(long struct) { return memGetInt(struct + VkXlibSurfaceCreateInfoKHR.FLAGS); }
-    /** Unsafe version of {@link #dpy}. */
+    /** Unsafe version of {@link #dpy() dpy}. */
     public static long ndpy(long struct) { return memGetAddress(struct + VkXlibSurfaceCreateInfoKHR.DPY); }
-    /** Unsafe version of {@link #window}. */
-    public static long nwindow(long struct) { return memGetCLong(struct + VkXlibSurfaceCreateInfoKHR.WINDOW); }
+    /** Unsafe version of {@link #window() window}. */
+    public static long nwindow(long struct) { return memGetCULong(struct + VkXlibSurfaceCreateInfoKHR.WINDOW); }
 
     /** Unsafe version of {@link #sType(int) sType}. */
     public static void nsType(long struct, int value) { memPutInt(struct + VkXlibSurfaceCreateInfoKHR.STYPE, value); }
@@ -319,20 +311,15 @@ public class VkXlibSurfaceCreateInfoKHR extends Struct<VkXlibSurfaceCreateInfoKH
         }
 
         /** @return the value of the {@code sType} field. */
-        @NativeType("VkStructureType")
-        public int sType() { return VkXlibSurfaceCreateInfoKHR.nsType(address()); }
+        public @NativeType("VkStructureType") int sType() { return VkXlibSurfaceCreateInfoKHR.nsType(address()); }
         /** @return the value of the {@code pNext} field. */
-        @NativeType("void const *")
-        public long pNext() { return VkXlibSurfaceCreateInfoKHR.npNext(address()); }
+        public @NativeType("void const *") long pNext() { return VkXlibSurfaceCreateInfoKHR.npNext(address()); }
         /** @return the value of the {@code flags} field. */
-        @NativeType("VkXlibSurfaceCreateFlagsKHR")
-        public int flags() { return VkXlibSurfaceCreateInfoKHR.nflags(address()); }
+        public @NativeType("VkXlibSurfaceCreateFlagsKHR") int flags() { return VkXlibSurfaceCreateInfoKHR.nflags(address()); }
         /** @return the value of the {@code dpy} field. */
-        @NativeType("Display *")
-        public long dpy() { return VkXlibSurfaceCreateInfoKHR.ndpy(address()); }
+        public @NativeType("Display *") long dpy() { return VkXlibSurfaceCreateInfoKHR.ndpy(address()); }
         /** @return the value of the {@code window} field. */
-        @NativeType("Window")
-        public long window() { return VkXlibSurfaceCreateInfoKHR.nwindow(address()); }
+        public @NativeType("Window") long window() { return VkXlibSurfaceCreateInfoKHR.nwindow(address()); }
 
         /** Sets the specified value to the {@code sType} field. */
         public VkXlibSurfaceCreateInfoKHR.Buffer sType(@NativeType("VkStructureType") int value) { VkXlibSurfaceCreateInfoKHR.nsType(address(), value); return this; }

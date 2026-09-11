@@ -5,12 +5,23 @@
  */
 package org.lwjgl.vulkan;
 
-import org.lwjgl.system.*;
+import java.lang.foreign.*;
 
-import static org.lwjgl.system.Checks.*;
-import static org.lwjgl.system.JNI.*;
+import org.lwjgl.system.*;
+import org.lwjgl.system.ffm.*;
+
+import static org.lwjgl.system.ffm.FFM.*;
 
 public class AMDDrawIndirectCount {
+
+    public static final Binding $ = ffmGenerate(Binding.class, VK.LIBRARY_CONFIG);
+
+    @FFMFunctionAddress
+    @FFMPrefix("vk")
+    public interface Binding {
+        void CmdDrawIndirectCountAMD(MemorySegment __functionAddress, @FFMPointer long commandBuffer, long buffer, long offset, long countBuffer, long countBufferOffset, @FFMUnsigned int maxDrawCount, @FFMUnsigned int stride);
+        void CmdDrawIndexedIndirectCountAMD(MemorySegment __functionAddress, @FFMPointer long commandBuffer, long buffer, long offset, long countBuffer, long countBufferOffset, @FFMUnsigned int maxDrawCount, @FFMUnsigned int stride);
+    }
 
     public static final int VK_AMD_DRAW_INDIRECT_COUNT_SPEC_VERSION = 2;
 
@@ -24,22 +35,16 @@ public class AMDDrawIndirectCount {
 
     /** {@code void vkCmdDrawIndirectCountAMD(VkCommandBuffer commandBuffer, VkBuffer buffer, VkDeviceSize offset, VkBuffer countBuffer, VkDeviceSize countBufferOffset, uint32_t maxDrawCount, uint32_t stride)} */
     public static void vkCmdDrawIndirectCountAMD(VkCommandBuffer commandBuffer, @NativeType("VkBuffer") long buffer, @NativeType("VkDeviceSize") long offset, @NativeType("VkBuffer") long countBuffer, @NativeType("VkDeviceSize") long countBufferOffset, @NativeType("uint32_t") int maxDrawCount, @NativeType("uint32_t") int stride) {
-        long __functionAddress = commandBuffer.getCapabilities().vkCmdDrawIndirectCountAMD;
-        if (CHECKS) {
-            check(__functionAddress);
-        }
-        callPJJJJV(commandBuffer.address(), buffer, offset, countBuffer, countBufferOffset, maxDrawCount, stride, __functionAddress);
+        var __functionAddress = commandBuffer.capabilities().vkCmdDrawIndirectCountAMD;
+        $.CmdDrawIndirectCountAMD(__functionAddress, commandBuffer.address(), buffer, offset, countBuffer, countBufferOffset, maxDrawCount, stride);
     }
 
     // --- [ vkCmdDrawIndexedIndirectCountAMD ] ---
 
     /** {@code void vkCmdDrawIndexedIndirectCountAMD(VkCommandBuffer commandBuffer, VkBuffer buffer, VkDeviceSize offset, VkBuffer countBuffer, VkDeviceSize countBufferOffset, uint32_t maxDrawCount, uint32_t stride)} */
     public static void vkCmdDrawIndexedIndirectCountAMD(VkCommandBuffer commandBuffer, @NativeType("VkBuffer") long buffer, @NativeType("VkDeviceSize") long offset, @NativeType("VkBuffer") long countBuffer, @NativeType("VkDeviceSize") long countBufferOffset, @NativeType("uint32_t") int maxDrawCount, @NativeType("uint32_t") int stride) {
-        long __functionAddress = commandBuffer.getCapabilities().vkCmdDrawIndexedIndirectCountAMD;
-        if (CHECKS) {
-            check(__functionAddress);
-        }
-        callPJJJJV(commandBuffer.address(), buffer, offset, countBuffer, countBufferOffset, maxDrawCount, stride, __functionAddress);
+        var __functionAddress = commandBuffer.capabilities().vkCmdDrawIndexedIndirectCountAMD;
+        $.CmdDrawIndexedIndirectCountAMD(__functionAddress, commandBuffer.address(), buffer, offset, countBuffer, countBufferOffset, maxDrawCount, stride);
     }
 
 }

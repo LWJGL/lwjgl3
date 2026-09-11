@@ -8,41 +8,31 @@ package org.lwjgl.util.spng;
 import org.jspecify.annotations.*;
 
 import org.lwjgl.system.*;
+import org.lwjgl.system.ffm.*;
 
 import static org.lwjgl.system.MemoryUtil.*;
+import static org.lwjgl.system.ffm.FFM.*;
 
 /** Callback function: {@link #invoke spng_realloc_fn} */
-public abstract class spng_realloc_fn extends Callback implements spng_realloc_fnI {
+@FunctionalInterface
+@NativeType("spng_realloc_fn")
+public interface spng_realloc_fn extends Callback {
 
-    /**
-     * Creates a {@code spng_realloc_fn} instance from the specified function pointer.
-     *
-     * @return the new {@code spng_realloc_fn}
-     */
-    public static spng_realloc_fn create(long functionPointer) { return create(Callback.get(functionPointer), functionPointer); }
+    UpcallBinder<spng_realloc_fn> $ = ffmUpcall(spng_realloc_fn.class, SPNG.LazyInit.BINDER_CONFIG);
+
+    @Override
+    default UpcallBinder<spng_realloc_fn> binder() { return $; }
+
+    /** Creates a {@code spng_realloc_fn} instance from the specified function pointer. */
+    static spng_realloc_fn create(long functionPointer) { return $.container(Upcalls.get(functionPointer), functionPointer); }
 
     /** Like {@link #create(long) create}, but returns {@code null} if {@code functionPointer} is {@code NULL}. */
-    public static @Nullable spng_realloc_fn createSafe(long functionPointer) { return functionPointer == NULL ? null : create(functionPointer); }
+    static @Nullable spng_realloc_fn createSafe(long functionPointer) { return functionPointer == NULL ? null : create(functionPointer); }
 
-    /** Creates a {@code spng_realloc_fn} instance that delegates to the specified {@code spng_realloc_fnI} instance. */
-    public static spng_realloc_fn create(spng_realloc_fnI instance) { return create(instance, instance.address()); }
+    /** Creates a {@code spng_realloc_fn} instance that delegates to the specified callback. */
+    static spng_realloc_fn create(spng_realloc_fn instance) { return $.container(instance, instance.address()); }
 
-    private static spng_realloc_fn create(spng_realloc_fnI instance, long functionPointer) {
-        return instance instanceof spng_realloc_fn
-            ? (spng_realloc_fn)instance
-            : new spng_realloc_fn(functionPointer) {
-                @Override public long invoke(long ptr, long size) {
-                    return instance.invoke(ptr, size);
-                }
-            };
-    }
-
-    protected spng_realloc_fn() {
-        super(DESCRIPTOR);
-    }
-
-    spng_realloc_fn(long functionPointer) {
-        super(functionPointer);
-    }
+    /** {@code void * (* spng_realloc_fn) (void * ptr, size_t size)} */
+    @FFMPointer @NativeType("void *") long invoke(@FFMPointer @NativeType("void *") long ptr, @FFMPointer @NativeType("size_t") long size);
 
 }

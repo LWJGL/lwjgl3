@@ -13,7 +13,6 @@ import org.lwjgl.*;
 import org.lwjgl.system.*;
 
 import static org.lwjgl.system.MemoryUtil.*;
-import static org.lwjgl.system.MemoryStack.*;
 
 /**
  * <pre>{@code
@@ -47,7 +46,7 @@ public class STBTTVertex extends Struct<STBTTVertex> implements NativeResource {
         TYPE;
 
     static {
-        Layout layout = __struct(
+        var layout = __struct(
             __member(2),
             __member(2),
             __member(2),
@@ -85,33 +84,27 @@ public class STBTTVertex extends Struct<STBTTVertex> implements NativeResource {
      * <p>The created instance holds a strong reference to the container object.</p>
      */
     public STBTTVertex(ByteBuffer container) {
-        super(memAddress(container), __checkContainer(container, SIZEOF));
+        __checkContainer(container, SIZEOF);
+        super(memAddress(container), container);
     }
 
     @Override
     public int sizeof() { return SIZEOF; }
 
     /** @return the value of the {@code x} field. */
-    @NativeType("stbtt_vertex_type")
-    public short x() { return nx(address()); }
+    public @NativeType("stbtt_vertex_type") short x() { return nx(address()); }
     /** @return the value of the {@code y} field. */
-    @NativeType("stbtt_vertex_type")
-    public short y() { return ny(address()); }
+    public @NativeType("stbtt_vertex_type") short y() { return ny(address()); }
     /** @return the value of the {@code cx} field. */
-    @NativeType("stbtt_vertex_type")
-    public short cx() { return ncx(address()); }
+    public @NativeType("stbtt_vertex_type") short cx() { return ncx(address()); }
     /** @return the value of the {@code cy} field. */
-    @NativeType("stbtt_vertex_type")
-    public short cy() { return ncy(address()); }
+    public @NativeType("stbtt_vertex_type") short cy() { return ncy(address()); }
     /** @return the value of the {@code cx1} field. */
-    @NativeType("stbtt_vertex_type")
-    public short cx1() { return ncx1(address()); }
+    public @NativeType("stbtt_vertex_type") short cx1() { return ncx1(address()); }
     /** @return the value of the {@code cy1} field. */
-    @NativeType("stbtt_vertex_type")
-    public short cy1() { return ncy1(address()); }
+    public @NativeType("stbtt_vertex_type") short cy1() { return ncy1(address()); }
     /** @return the value of the {@code type} field. */
-    @NativeType("unsigned char")
-    public byte type() { return ntype(address()); }
+    public @NativeType("unsigned char") byte type() { return ntype(address()); }
 
     // -----------------------------------
 
@@ -127,7 +120,7 @@ public class STBTTVertex extends Struct<STBTTVertex> implements NativeResource {
 
     /** Returns a new {@code STBTTVertex} instance allocated with {@link BufferUtils}. */
     public static STBTTVertex create() {
-        ByteBuffer container = BufferUtils.createByteBuffer(SIZEOF);
+        var container = BufferUtils.createByteBuffer(SIZEOF);
         return new STBTTVertex(memAddress(container), container);
     }
 
@@ -165,7 +158,7 @@ public class STBTTVertex extends Struct<STBTTVertex> implements NativeResource {
      * @param capacity the buffer capacity
      */
     public static STBTTVertex.Buffer create(int capacity) {
-        ByteBuffer container = __create(capacity, SIZEOF);
+        var container = __create(capacity, SIZEOF);
         return new Buffer(memAddress(container), container, -1, 0, capacity, capacity);
     }
 
@@ -224,19 +217,19 @@ public class STBTTVertex extends Struct<STBTTVertex> implements NativeResource {
 
     // -----------------------------------
 
-    /** Unsafe version of {@link #x}. */
+    /** Unsafe version of {@link #x() x}. */
     public static short nx(long struct) { return memGetShort(struct + STBTTVertex.X); }
-    /** Unsafe version of {@link #y}. */
+    /** Unsafe version of {@link #y() y}. */
     public static short ny(long struct) { return memGetShort(struct + STBTTVertex.Y); }
-    /** Unsafe version of {@link #cx}. */
+    /** Unsafe version of {@link #cx() cx}. */
     public static short ncx(long struct) { return memGetShort(struct + STBTTVertex.CX); }
-    /** Unsafe version of {@link #cy}. */
+    /** Unsafe version of {@link #cy() cy}. */
     public static short ncy(long struct) { return memGetShort(struct + STBTTVertex.CY); }
-    /** Unsafe version of {@link #cx1}. */
+    /** Unsafe version of {@link #cx1() cx1}. */
     public static short ncx1(long struct) { return memGetShort(struct + STBTTVertex.CX1); }
-    /** Unsafe version of {@link #cy1}. */
+    /** Unsafe version of {@link #cy1() cy1}. */
     public static short ncy1(long struct) { return memGetShort(struct + STBTTVertex.CY1); }
-    /** Unsafe version of {@link #type}. */
+    /** Unsafe version of {@link #type() type}. */
     public static byte ntype(long struct) { return memGetByte(struct + STBTTVertex.TYPE); }
 
     // -----------------------------------
@@ -283,26 +276,19 @@ public class STBTTVertex extends Struct<STBTTVertex> implements NativeResource {
         }
 
         /** @return the value of the {@code x} field. */
-        @NativeType("stbtt_vertex_type")
-        public short x() { return STBTTVertex.nx(address()); }
+        public @NativeType("stbtt_vertex_type") short x() { return STBTTVertex.nx(address()); }
         /** @return the value of the {@code y} field. */
-        @NativeType("stbtt_vertex_type")
-        public short y() { return STBTTVertex.ny(address()); }
+        public @NativeType("stbtt_vertex_type") short y() { return STBTTVertex.ny(address()); }
         /** @return the value of the {@code cx} field. */
-        @NativeType("stbtt_vertex_type")
-        public short cx() { return STBTTVertex.ncx(address()); }
+        public @NativeType("stbtt_vertex_type") short cx() { return STBTTVertex.ncx(address()); }
         /** @return the value of the {@code cy} field. */
-        @NativeType("stbtt_vertex_type")
-        public short cy() { return STBTTVertex.ncy(address()); }
+        public @NativeType("stbtt_vertex_type") short cy() { return STBTTVertex.ncy(address()); }
         /** @return the value of the {@code cx1} field. */
-        @NativeType("stbtt_vertex_type")
-        public short cx1() { return STBTTVertex.ncx1(address()); }
+        public @NativeType("stbtt_vertex_type") short cx1() { return STBTTVertex.ncx1(address()); }
         /** @return the value of the {@code cy1} field. */
-        @NativeType("stbtt_vertex_type")
-        public short cy1() { return STBTTVertex.ncy1(address()); }
+        public @NativeType("stbtt_vertex_type") short cy1() { return STBTTVertex.ncy1(address()); }
         /** @return the value of the {@code type} field. */
-        @NativeType("unsigned char")
-        public byte type() { return STBTTVertex.ntype(address()); }
+        public @NativeType("unsigned char") byte type() { return STBTTVertex.ntype(address()); }
 
     }
 

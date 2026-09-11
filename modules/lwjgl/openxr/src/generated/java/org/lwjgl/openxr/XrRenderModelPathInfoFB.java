@@ -13,7 +13,6 @@ import org.lwjgl.*;
 import org.lwjgl.system.*;
 
 import static org.lwjgl.system.MemoryUtil.*;
-import static org.lwjgl.system.MemoryStack.*;
 
 /**
  * <pre>{@code
@@ -38,7 +37,7 @@ public class XrRenderModelPathInfoFB extends Struct<XrRenderModelPathInfoFB> imp
         PATH;
 
     static {
-        Layout layout = __struct(
+        var layout = __struct(
             __member(4),
             __member(POINTER_SIZE),
             __member(8)
@@ -68,21 +67,19 @@ public class XrRenderModelPathInfoFB extends Struct<XrRenderModelPathInfoFB> imp
      * <p>The created instance holds a strong reference to the container object.</p>
      */
     public XrRenderModelPathInfoFB(ByteBuffer container) {
-        super(memAddress(container), __checkContainer(container, SIZEOF));
+        __checkContainer(container, SIZEOF);
+        super(memAddress(container), container);
     }
 
     @Override
     public int sizeof() { return SIZEOF; }
 
     /** @return the value of the {@code type} field. */
-    @NativeType("XrStructureType")
-    public int type() { return ntype(address()); }
+    public @NativeType("XrStructureType") int type() { return ntype(address()); }
     /** @return the value of the {@code next} field. */
-    @NativeType("void *")
-    public long next() { return nnext(address()); }
+    public @NativeType("void *") long next() { return nnext(address()); }
     /** @return the value of the {@code path} field. */
-    @NativeType("XrPath")
-    public long path() { return npath(address()); }
+    public @NativeType("XrPath") long path() { return npath(address()); }
 
     /** Sets the specified value to the {@code type} field. */
     public XrRenderModelPathInfoFB type(@NativeType("XrStructureType") int value) { ntype(address(), value); return this; }
@@ -102,7 +99,6 @@ public class XrRenderModelPathInfoFB extends Struct<XrRenderModelPathInfoFB> imp
         type(type);
         next(next);
         path(path);
-
         return this;
     }
 
@@ -132,7 +128,7 @@ public class XrRenderModelPathInfoFB extends Struct<XrRenderModelPathInfoFB> imp
 
     /** Returns a new {@code XrRenderModelPathInfoFB} instance allocated with {@link BufferUtils}. */
     public static XrRenderModelPathInfoFB create() {
-        ByteBuffer container = BufferUtils.createByteBuffer(SIZEOF);
+        var container = BufferUtils.createByteBuffer(SIZEOF);
         return new XrRenderModelPathInfoFB(memAddress(container), container);
     }
 
@@ -170,7 +166,7 @@ public class XrRenderModelPathInfoFB extends Struct<XrRenderModelPathInfoFB> imp
      * @param capacity the buffer capacity
      */
     public static XrRenderModelPathInfoFB.Buffer create(int capacity) {
-        ByteBuffer container = __create(capacity, SIZEOF);
+        var container = __create(capacity, SIZEOF);
         return new Buffer(memAddress(container), container, -1, 0, capacity, capacity);
     }
 
@@ -229,11 +225,11 @@ public class XrRenderModelPathInfoFB extends Struct<XrRenderModelPathInfoFB> imp
 
     // -----------------------------------
 
-    /** Unsafe version of {@link #type}. */
+    /** Unsafe version of {@link #type() type}. */
     public static int ntype(long struct) { return memGetInt(struct + XrRenderModelPathInfoFB.TYPE); }
-    /** Unsafe version of {@link #next}. */
+    /** Unsafe version of {@link #next() next}. */
     public static long nnext(long struct) { return memGetAddress(struct + XrRenderModelPathInfoFB.NEXT); }
-    /** Unsafe version of {@link #path}. */
+    /** Unsafe version of {@link #path() path}. */
     public static long npath(long struct) { return memGetLong(struct + XrRenderModelPathInfoFB.PATH); }
 
     /** Unsafe version of {@link #type(int) type}. */
@@ -287,14 +283,11 @@ public class XrRenderModelPathInfoFB extends Struct<XrRenderModelPathInfoFB> imp
         }
 
         /** @return the value of the {@code type} field. */
-        @NativeType("XrStructureType")
-        public int type() { return XrRenderModelPathInfoFB.ntype(address()); }
+        public @NativeType("XrStructureType") int type() { return XrRenderModelPathInfoFB.ntype(address()); }
         /** @return the value of the {@code next} field. */
-        @NativeType("void *")
-        public long next() { return XrRenderModelPathInfoFB.nnext(address()); }
+        public @NativeType("void *") long next() { return XrRenderModelPathInfoFB.nnext(address()); }
         /** @return the value of the {@code path} field. */
-        @NativeType("XrPath")
-        public long path() { return XrRenderModelPathInfoFB.npath(address()); }
+        public @NativeType("XrPath") long path() { return XrRenderModelPathInfoFB.npath(address()); }
 
         /** Sets the specified value to the {@code type} field. */
         public XrRenderModelPathInfoFB.Buffer type(@NativeType("XrStructureType") int value) { XrRenderModelPathInfoFB.ntype(address(), value); return this; }

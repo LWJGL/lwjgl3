@@ -8,41 +8,31 @@ package org.lwjgl.util.lmdb;
 import org.jspecify.annotations.*;
 
 import org.lwjgl.system.*;
+import org.lwjgl.system.ffm.*;
 
 import static org.lwjgl.system.MemoryUtil.*;
+import static org.lwjgl.system.ffm.FFM.*;
 
 /** Callback function: {@link #invoke MDB_cmp_func *} */
-public abstract class MDBCmpFunc extends Callback implements MDBCmpFuncI {
+@FunctionalInterface
+@NativeType("MDB_cmp_func *")
+public interface MDBCmpFunc extends Callback {
 
-    /**
-     * Creates a {@code MDBCmpFunc} instance from the specified function pointer.
-     *
-     * @return the new {@code MDBCmpFunc}
-     */
-    public static MDBCmpFunc create(long functionPointer) { return create(Callback.get(functionPointer), functionPointer); }
+    UpcallBinder<MDBCmpFunc> $ = ffmUpcall(MDBCmpFunc.class, LMDB.LazyInit.BINDER_CONFIG);
+
+    @Override
+    default UpcallBinder<MDBCmpFunc> binder() { return $; }
+
+    /** Creates a {@code MDBCmpFunc} instance from the specified function pointer. */
+    static MDBCmpFunc create(long functionPointer) { return $.container(Upcalls.get(functionPointer), functionPointer); }
 
     /** Like {@link #create(long) create}, but returns {@code null} if {@code functionPointer} is {@code NULL}. */
-    public static @Nullable MDBCmpFunc createSafe(long functionPointer) { return functionPointer == NULL ? null : create(functionPointer); }
+    static @Nullable MDBCmpFunc createSafe(long functionPointer) { return functionPointer == NULL ? null : create(functionPointer); }
 
-    /** Creates a {@code MDBCmpFunc} instance that delegates to the specified {@code MDBCmpFuncI} instance. */
-    public static MDBCmpFunc create(MDBCmpFuncI instance) { return create(instance, instance.address()); }
+    /** Creates a {@code MDBCmpFunc} instance that delegates to the specified callback. */
+    static MDBCmpFunc create(MDBCmpFunc instance) { return $.container(instance, instance.address()); }
 
-    private static MDBCmpFunc create(MDBCmpFuncI instance, long functionPointer) {
-        return instance instanceof MDBCmpFunc
-            ? (MDBCmpFunc)instance
-            : new MDBCmpFunc(functionPointer) {
-                @Override public int invoke(long a, long b) {
-                    return instance.invoke(a, b);
-                }
-            };
-    }
-
-    protected MDBCmpFunc() {
-        super(DESCRIPTOR);
-    }
-
-    MDBCmpFunc(long functionPointer) {
-        super(functionPointer);
-    }
+    /** {@code int (* MDB_cmp_func *) (MDB_val const * a, MDB_val const * b)} */
+    int invoke(@FFMPointer @NativeType("MDB_val const *") long a, @FFMPointer @NativeType("MDB_val const *") long b);
 
 }

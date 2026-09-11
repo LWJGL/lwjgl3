@@ -14,7 +14,6 @@ import org.lwjgl.system.*;
 
 import static org.lwjgl.system.Checks.*;
 import static org.lwjgl.system.MemoryUtil.*;
-import static org.lwjgl.system.MemoryStack.*;
 
 /**
  * <pre>{@code
@@ -41,7 +40,7 @@ public class VkDebugUtilsLabelEXT extends Struct<VkDebugUtilsLabelEXT> implement
         COLOR;
 
     static {
-        Layout layout = __struct(
+        var layout = __struct(
             __member(4),
             __member(POINTER_SIZE),
             __member(POINTER_SIZE),
@@ -73,27 +72,23 @@ public class VkDebugUtilsLabelEXT extends Struct<VkDebugUtilsLabelEXT> implement
      * <p>The created instance holds a strong reference to the container object.</p>
      */
     public VkDebugUtilsLabelEXT(ByteBuffer container) {
-        super(memAddress(container), __checkContainer(container, SIZEOF));
+        __checkContainer(container, SIZEOF);
+        super(memAddress(container), container);
     }
 
     @Override
     public int sizeof() { return SIZEOF; }
 
     /** @return the value of the {@code sType} field. */
-    @NativeType("VkStructureType")
-    public int sType() { return nsType(address()); }
+    public @NativeType("VkStructureType") int sType() { return nsType(address()); }
     /** @return the value of the {@code pNext} field. */
-    @NativeType("void const *")
-    public long pNext() { return npNext(address()); }
+    public @NativeType("void const *") long pNext() { return npNext(address()); }
     /** @return a {@link ByteBuffer} view of the null-terminated string pointed to by the {@code pLabelName} field. */
-    @NativeType("char const *")
-    public ByteBuffer pLabelName() { return npLabelName(address()); }
+    public @NativeType("char const *") ByteBuffer pLabelName() { return npLabelName(address()); }
     /** @return the null-terminated string pointed to by the {@code pLabelName} field. */
-    @NativeType("char const *")
-    public String pLabelNameString() { return npLabelNameString(address()); }
+    public @NativeType("char const *") String pLabelNameString() { return npLabelNameString(address()); }
     /** @return a {@link FloatBuffer} view of the {@code color} field. */
-    @NativeType("float[4]")
-    public FloatBuffer color() { return ncolor(address()); }
+    public @NativeType("float[4]") FloatBuffer color() { return ncolor(address()); }
     /** @return the value at the specified index of the {@code color} field. */
     public float color(int index) { return ncolor(address(), index); }
 
@@ -121,7 +116,6 @@ public class VkDebugUtilsLabelEXT extends Struct<VkDebugUtilsLabelEXT> implement
         pNext(pNext);
         pLabelName(pLabelName);
         color(color);
-
         return this;
     }
 
@@ -151,7 +145,7 @@ public class VkDebugUtilsLabelEXT extends Struct<VkDebugUtilsLabelEXT> implement
 
     /** Returns a new {@code VkDebugUtilsLabelEXT} instance allocated with {@link BufferUtils}. */
     public static VkDebugUtilsLabelEXT create() {
-        ByteBuffer container = BufferUtils.createByteBuffer(SIZEOF);
+        var container = BufferUtils.createByteBuffer(SIZEOF);
         return new VkDebugUtilsLabelEXT(memAddress(container), container);
     }
 
@@ -189,7 +183,7 @@ public class VkDebugUtilsLabelEXT extends Struct<VkDebugUtilsLabelEXT> implement
      * @param capacity the buffer capacity
      */
     public static VkDebugUtilsLabelEXT.Buffer create(int capacity) {
-        ByteBuffer container = __create(capacity, SIZEOF);
+        var container = __create(capacity, SIZEOF);
         return new Buffer(memAddress(container), container, -1, 0, capacity, capacity);
     }
 
@@ -248,20 +242,18 @@ public class VkDebugUtilsLabelEXT extends Struct<VkDebugUtilsLabelEXT> implement
 
     // -----------------------------------
 
-    /** Unsafe version of {@link #sType}. */
+    /** Unsafe version of {@link #sType() sType}. */
     public static int nsType(long struct) { return memGetInt(struct + VkDebugUtilsLabelEXT.STYPE); }
-    /** Unsafe version of {@link #pNext}. */
+    /** Unsafe version of {@link #pNext() pNext}. */
     public static long npNext(long struct) { return memGetAddress(struct + VkDebugUtilsLabelEXT.PNEXT); }
-    /** Unsafe version of {@link #pLabelName}. */
+    /** Unsafe version of {@link #pLabelName() pLabelName}. */
     public static ByteBuffer npLabelName(long struct) { return memByteBufferNT1(memGetAddress(struct + VkDebugUtilsLabelEXT.PLABELNAME)); }
-    /** Unsafe version of {@link #pLabelNameString}. */
+    /** Unsafe version of {@link #pLabelNameString() pLabelNameString}. */
     public static String npLabelNameString(long struct) { return memUTF8(memGetAddress(struct + VkDebugUtilsLabelEXT.PLABELNAME)); }
-    /** Unsafe version of {@link #color}. */
+    /** Unsafe version of {@link #color() color}. */
     public static FloatBuffer ncolor(long struct) { return memFloatBuffer(struct + VkDebugUtilsLabelEXT.COLOR, 4); }
     /** Unsafe version of {@link #color(int) color}. */
-    public static float ncolor(long struct, int index) {
-        return memGetFloat(struct + VkDebugUtilsLabelEXT.COLOR + check(index, 4) * 4);
-    }
+    public static float ncolor(long struct, int index) { return memGetFloat(struct + VkDebugUtilsLabelEXT.COLOR + check(index, 4) * 4); }
 
     /** Unsafe version of {@link #sType(int) sType}. */
     public static void nsType(long struct, int value) { memPutInt(struct + VkDebugUtilsLabelEXT.STYPE, value); }
@@ -269,18 +261,20 @@ public class VkDebugUtilsLabelEXT extends Struct<VkDebugUtilsLabelEXT> implement
     public static void npNext(long struct, long value) { memPutAddress(struct + VkDebugUtilsLabelEXT.PNEXT, value); }
     /** Unsafe version of {@link #pLabelName(ByteBuffer) pLabelName}. */
     public static void npLabelName(long struct, ByteBuffer value) {
-        if (CHECKS) { checkNT1(value); }
+        if (CHECKS) {
+            checkNT1(value);
+        }
         memPutAddress(struct + VkDebugUtilsLabelEXT.PLABELNAME, memAddress(value));
     }
     /** Unsafe version of {@link #color(FloatBuffer) color}. */
     public static void ncolor(long struct, FloatBuffer value) {
-        if (CHECKS) { checkGT(value, 4); }
+        if (CHECKS) {
+            checkGT(value, 4);
+        }
         memCopy(memAddress(value), struct + VkDebugUtilsLabelEXT.COLOR, value.remaining() * 4);
     }
     /** Unsafe version of {@link #color(int, float) color}. */
-    public static void ncolor(long struct, int index, float value) {
-        memPutFloat(struct + VkDebugUtilsLabelEXT.COLOR + check(index, 4) * 4, value);
-    }
+    public static void ncolor(long struct, int index, float value) { memPutFloat(struct + VkDebugUtilsLabelEXT.COLOR + check(index, 4) * 4, value); }
 
     /**
      * Validates pointer members that should not be {@code NULL}.
@@ -335,20 +329,15 @@ public class VkDebugUtilsLabelEXT extends Struct<VkDebugUtilsLabelEXT> implement
         }
 
         /** @return the value of the {@code sType} field. */
-        @NativeType("VkStructureType")
-        public int sType() { return VkDebugUtilsLabelEXT.nsType(address()); }
+        public @NativeType("VkStructureType") int sType() { return VkDebugUtilsLabelEXT.nsType(address()); }
         /** @return the value of the {@code pNext} field. */
-        @NativeType("void const *")
-        public long pNext() { return VkDebugUtilsLabelEXT.npNext(address()); }
+        public @NativeType("void const *") long pNext() { return VkDebugUtilsLabelEXT.npNext(address()); }
         /** @return a {@link ByteBuffer} view of the null-terminated string pointed to by the {@code pLabelName} field. */
-        @NativeType("char const *")
-        public ByteBuffer pLabelName() { return VkDebugUtilsLabelEXT.npLabelName(address()); }
+        public @NativeType("char const *") ByteBuffer pLabelName() { return VkDebugUtilsLabelEXT.npLabelName(address()); }
         /** @return the null-terminated string pointed to by the {@code pLabelName} field. */
-        @NativeType("char const *")
-        public String pLabelNameString() { return VkDebugUtilsLabelEXT.npLabelNameString(address()); }
+        public @NativeType("char const *") String pLabelNameString() { return VkDebugUtilsLabelEXT.npLabelNameString(address()); }
         /** @return a {@link FloatBuffer} view of the {@code color} field. */
-        @NativeType("float[4]")
-        public FloatBuffer color() { return VkDebugUtilsLabelEXT.ncolor(address()); }
+        public @NativeType("float[4]") FloatBuffer color() { return VkDebugUtilsLabelEXT.ncolor(address()); }
         /** @return the value at the specified index of the {@code color} field. */
         public float color(int index) { return VkDebugUtilsLabelEXT.ncolor(address(), index); }
 

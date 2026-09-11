@@ -8,47 +8,36 @@ package org.lwjgl.glfw;
 import org.jspecify.annotations.*;
 
 import org.lwjgl.system.*;
-
-import static org.lwjgl.system.MemoryUtil.*;
+import org.lwjgl.system.ffm.*;
 
 import static org.lwjgl.glfw.GLFW.*;
+import static org.lwjgl.system.MemoryUtil.*;
+import static org.lwjgl.system.ffm.FFM.*;
 
 /** Callback function: {@link #invoke GLFWcharfun} */
-public abstract class GLFWCharCallback extends Callback implements GLFWCharCallbackI {
+@FunctionalInterface
+@NativeType("GLFWcharfun")
+public interface GLFWCharCallback extends Callback {
 
-    /**
-     * Creates a {@code GLFWCharCallback} instance from the specified function pointer.
-     *
-     * @return the new {@code GLFWCharCallback}
-     */
-    public static GLFWCharCallback create(long functionPointer) { return create(Callback.get(functionPointer), functionPointer); }
+    UpcallBinder<GLFWCharCallback> $ = ffmUpcall(GLFWCharCallback.class, GLFW.LazyInit.BINDER_CONFIG);
+
+    @Override
+    default UpcallBinder<GLFWCharCallback> binder() { return $; }
+
+    /** Creates a {@code GLFWCharCallback} instance from the specified function pointer. */
+    static GLFWCharCallback create(long functionPointer) { return $.container(Upcalls.get(functionPointer), functionPointer); }
 
     /** Like {@link #create(long) create}, but returns {@code null} if {@code functionPointer} is {@code NULL}. */
-    public static @Nullable GLFWCharCallback createSafe(long functionPointer) { return functionPointer == NULL ? null : create(functionPointer); }
+    static @Nullable GLFWCharCallback createSafe(long functionPointer) { return functionPointer == NULL ? null : create(functionPointer); }
 
-    /** Creates a {@code GLFWCharCallback} instance that delegates to the specified {@code GLFWCharCallbackI} instance. */
-    public static GLFWCharCallback create(GLFWCharCallbackI instance) { return create(instance, instance.address()); }
+    /** Creates a {@code GLFWCharCallback} instance that delegates to the specified callback. */
+    static GLFWCharCallback create(GLFWCharCallback instance) { return $.container(instance, instance.address()); }
 
-    private static GLFWCharCallback create(GLFWCharCallbackI instance, long functionPointer) {
-        return instance instanceof GLFWCharCallback
-            ? (GLFWCharCallback)instance
-            : new GLFWCharCallback(functionPointer) {
-                @Override public void invoke(long window, int codepoint) {
-                    instance.invoke(window, codepoint);
-                }
-            };
-    }
-
-    protected GLFWCharCallback() {
-        super(DESCRIPTOR);
-    }
-
-    GLFWCharCallback(long functionPointer) {
-        super(functionPointer);
-    }
+    /** {@code void (* GLFWcharfun) (GLFWwindow * window, unsigned int codepoint)} */
+    void invoke(@FFMPointer @NativeType("GLFWwindow *") long window, @NativeType("unsigned int") int codepoint);
 
     /** See {@link GLFW#glfwSetCharCallback SetCharCallback}. */
-    public GLFWCharCallback set(long window) {
+    default GLFWCharCallback set(long window) {
         glfwSetCharCallback(window, this);
         return this;
     }

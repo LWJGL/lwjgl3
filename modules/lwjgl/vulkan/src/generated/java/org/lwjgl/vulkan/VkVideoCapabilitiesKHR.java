@@ -13,7 +13,6 @@ import org.lwjgl.*;
 import org.lwjgl.system.*;
 
 import static org.lwjgl.system.MemoryUtil.*;
-import static org.lwjgl.system.MemoryStack.*;
 
 /**
  * <pre><code>
@@ -57,7 +56,7 @@ public class VkVideoCapabilitiesKHR extends Struct<VkVideoCapabilitiesKHR> imple
         VkExtent2D.createSafe(NULL);
         VkExtensionProperties.createSafe(NULL);
 
-        Layout layout = __struct(
+        var layout = __struct(
             __member(4),
             __member(POINTER_SIZE),
             __member(4),
@@ -103,27 +102,23 @@ public class VkVideoCapabilitiesKHR extends Struct<VkVideoCapabilitiesKHR> imple
      * <p>The created instance holds a strong reference to the container object.</p>
      */
     public VkVideoCapabilitiesKHR(ByteBuffer container) {
-        super(memAddress(container), __checkContainer(container, SIZEOF));
+        __checkContainer(container, SIZEOF);
+        super(memAddress(container), container);
     }
 
     @Override
     public int sizeof() { return SIZEOF; }
 
     /** @return the value of the {@code sType} field. */
-    @NativeType("VkStructureType")
-    public int sType() { return nsType(address()); }
+    public @NativeType("VkStructureType") int sType() { return nsType(address()); }
     /** @return the value of the {@code pNext} field. */
-    @NativeType("void *")
-    public long pNext() { return npNext(address()); }
+    public @NativeType("void *") long pNext() { return npNext(address()); }
     /** @return the value of the {@code flags} field. */
-    @NativeType("VkVideoCapabilityFlagsKHR")
-    public int flags() { return nflags(address()); }
+    public @NativeType("VkVideoCapabilityFlagsKHR") int flags() { return nflags(address()); }
     /** @return the value of the {@code minBitstreamBufferOffsetAlignment} field. */
-    @NativeType("VkDeviceSize")
-    public long minBitstreamBufferOffsetAlignment() { return nminBitstreamBufferOffsetAlignment(address()); }
+    public @NativeType("VkDeviceSize") long minBitstreamBufferOffsetAlignment() { return nminBitstreamBufferOffsetAlignment(address()); }
     /** @return the value of the {@code minBitstreamBufferSizeAlignment} field. */
-    @NativeType("VkDeviceSize")
-    public long minBitstreamBufferSizeAlignment() { return nminBitstreamBufferSizeAlignment(address()); }
+    public @NativeType("VkDeviceSize") long minBitstreamBufferSizeAlignment() { return nminBitstreamBufferSizeAlignment(address()); }
     /** @return a {@link VkExtent2D} view of the {@code pictureAccessGranularity} field. */
     public VkExtent2D pictureAccessGranularity() { return npictureAccessGranularity(address()); }
     /** @return a {@link VkExtent2D} view of the {@code minCodedExtent} field. */
@@ -131,11 +126,9 @@ public class VkVideoCapabilitiesKHR extends Struct<VkVideoCapabilitiesKHR> imple
     /** @return a {@link VkExtent2D} view of the {@code maxCodedExtent} field. */
     public VkExtent2D maxCodedExtent() { return nmaxCodedExtent(address()); }
     /** @return the value of the {@code maxDpbSlots} field. */
-    @NativeType("uint32_t")
-    public int maxDpbSlots() { return nmaxDpbSlots(address()); }
+    public @NativeType("uint32_t") int maxDpbSlots() { return nmaxDpbSlots(address()); }
     /** @return the value of the {@code maxActiveReferencePictures} field. */
-    @NativeType("uint32_t")
-    public int maxActiveReferencePictures() { return nmaxActiveReferencePictures(address()); }
+    public @NativeType("uint32_t") int maxActiveReferencePictures() { return nmaxActiveReferencePictures(address()); }
     /** @return a {@link VkExtensionProperties} view of the {@code stdHeaderVersion} field. */
     public VkExtensionProperties stdHeaderVersion() { return nstdHeaderVersion(address()); }
 
@@ -185,7 +178,6 @@ public class VkVideoCapabilitiesKHR extends Struct<VkVideoCapabilitiesKHR> imple
     ) {
         sType(sType);
         pNext(pNext);
-
         return this;
     }
 
@@ -215,7 +207,7 @@ public class VkVideoCapabilitiesKHR extends Struct<VkVideoCapabilitiesKHR> imple
 
     /** Returns a new {@code VkVideoCapabilitiesKHR} instance allocated with {@link BufferUtils}. */
     public static VkVideoCapabilitiesKHR create() {
-        ByteBuffer container = BufferUtils.createByteBuffer(SIZEOF);
+        var container = BufferUtils.createByteBuffer(SIZEOF);
         return new VkVideoCapabilitiesKHR(memAddress(container), container);
     }
 
@@ -253,7 +245,7 @@ public class VkVideoCapabilitiesKHR extends Struct<VkVideoCapabilitiesKHR> imple
      * @param capacity the buffer capacity
      */
     public static VkVideoCapabilitiesKHR.Buffer create(int capacity) {
-        ByteBuffer container = __create(capacity, SIZEOF);
+        var container = __create(capacity, SIZEOF);
         return new Buffer(memAddress(container), container, -1, 0, capacity, capacity);
     }
 
@@ -312,27 +304,27 @@ public class VkVideoCapabilitiesKHR extends Struct<VkVideoCapabilitiesKHR> imple
 
     // -----------------------------------
 
-    /** Unsafe version of {@link #sType}. */
+    /** Unsafe version of {@link #sType() sType}. */
     public static int nsType(long struct) { return memGetInt(struct + VkVideoCapabilitiesKHR.STYPE); }
-    /** Unsafe version of {@link #pNext}. */
+    /** Unsafe version of {@link #pNext() pNext}. */
     public static long npNext(long struct) { return memGetAddress(struct + VkVideoCapabilitiesKHR.PNEXT); }
-    /** Unsafe version of {@link #flags}. */
+    /** Unsafe version of {@link #flags() flags}. */
     public static int nflags(long struct) { return memGetInt(struct + VkVideoCapabilitiesKHR.FLAGS); }
-    /** Unsafe version of {@link #minBitstreamBufferOffsetAlignment}. */
+    /** Unsafe version of {@link #minBitstreamBufferOffsetAlignment() minBitstreamBufferOffsetAlignment}. */
     public static long nminBitstreamBufferOffsetAlignment(long struct) { return memGetLong(struct + VkVideoCapabilitiesKHR.MINBITSTREAMBUFFEROFFSETALIGNMENT); }
-    /** Unsafe version of {@link #minBitstreamBufferSizeAlignment}. */
+    /** Unsafe version of {@link #minBitstreamBufferSizeAlignment() minBitstreamBufferSizeAlignment}. */
     public static long nminBitstreamBufferSizeAlignment(long struct) { return memGetLong(struct + VkVideoCapabilitiesKHR.MINBITSTREAMBUFFERSIZEALIGNMENT); }
-    /** Unsafe version of {@link #pictureAccessGranularity}. */
+    /** Unsafe version of {@link #pictureAccessGranularity() pictureAccessGranularity}. */
     public static VkExtent2D npictureAccessGranularity(long struct) { return VkExtent2D.create(struct + VkVideoCapabilitiesKHR.PICTUREACCESSGRANULARITY); }
-    /** Unsafe version of {@link #minCodedExtent}. */
+    /** Unsafe version of {@link #minCodedExtent() minCodedExtent}. */
     public static VkExtent2D nminCodedExtent(long struct) { return VkExtent2D.create(struct + VkVideoCapabilitiesKHR.MINCODEDEXTENT); }
-    /** Unsafe version of {@link #maxCodedExtent}. */
+    /** Unsafe version of {@link #maxCodedExtent() maxCodedExtent}. */
     public static VkExtent2D nmaxCodedExtent(long struct) { return VkExtent2D.create(struct + VkVideoCapabilitiesKHR.MAXCODEDEXTENT); }
-    /** Unsafe version of {@link #maxDpbSlots}. */
+    /** Unsafe version of {@link #maxDpbSlots() maxDpbSlots}. */
     public static int nmaxDpbSlots(long struct) { return memGetInt(struct + VkVideoCapabilitiesKHR.MAXDPBSLOTS); }
-    /** Unsafe version of {@link #maxActiveReferencePictures}. */
+    /** Unsafe version of {@link #maxActiveReferencePictures() maxActiveReferencePictures}. */
     public static int nmaxActiveReferencePictures(long struct) { return memGetInt(struct + VkVideoCapabilitiesKHR.MAXACTIVEREFERENCEPICTURES); }
-    /** Unsafe version of {@link #stdHeaderVersion}. */
+    /** Unsafe version of {@link #stdHeaderVersion() stdHeaderVersion}. */
     public static VkExtensionProperties nstdHeaderVersion(long struct) { return VkExtensionProperties.create(struct + VkVideoCapabilitiesKHR.STDHEADERVERSION); }
 
     /** Unsafe version of {@link #sType(int) sType}. */
@@ -384,20 +376,15 @@ public class VkVideoCapabilitiesKHR extends Struct<VkVideoCapabilitiesKHR> imple
         }
 
         /** @return the value of the {@code sType} field. */
-        @NativeType("VkStructureType")
-        public int sType() { return VkVideoCapabilitiesKHR.nsType(address()); }
+        public @NativeType("VkStructureType") int sType() { return VkVideoCapabilitiesKHR.nsType(address()); }
         /** @return the value of the {@code pNext} field. */
-        @NativeType("void *")
-        public long pNext() { return VkVideoCapabilitiesKHR.npNext(address()); }
+        public @NativeType("void *") long pNext() { return VkVideoCapabilitiesKHR.npNext(address()); }
         /** @return the value of the {@code flags} field. */
-        @NativeType("VkVideoCapabilityFlagsKHR")
-        public int flags() { return VkVideoCapabilitiesKHR.nflags(address()); }
+        public @NativeType("VkVideoCapabilityFlagsKHR") int flags() { return VkVideoCapabilitiesKHR.nflags(address()); }
         /** @return the value of the {@code minBitstreamBufferOffsetAlignment} field. */
-        @NativeType("VkDeviceSize")
-        public long minBitstreamBufferOffsetAlignment() { return VkVideoCapabilitiesKHR.nminBitstreamBufferOffsetAlignment(address()); }
+        public @NativeType("VkDeviceSize") long minBitstreamBufferOffsetAlignment() { return VkVideoCapabilitiesKHR.nminBitstreamBufferOffsetAlignment(address()); }
         /** @return the value of the {@code minBitstreamBufferSizeAlignment} field. */
-        @NativeType("VkDeviceSize")
-        public long minBitstreamBufferSizeAlignment() { return VkVideoCapabilitiesKHR.nminBitstreamBufferSizeAlignment(address()); }
+        public @NativeType("VkDeviceSize") long minBitstreamBufferSizeAlignment() { return VkVideoCapabilitiesKHR.nminBitstreamBufferSizeAlignment(address()); }
         /** @return a {@link VkExtent2D} view of the {@code pictureAccessGranularity} field. */
         public VkExtent2D pictureAccessGranularity() { return VkVideoCapabilitiesKHR.npictureAccessGranularity(address()); }
         /** @return a {@link VkExtent2D} view of the {@code minCodedExtent} field. */
@@ -405,11 +392,9 @@ public class VkVideoCapabilitiesKHR extends Struct<VkVideoCapabilitiesKHR> imple
         /** @return a {@link VkExtent2D} view of the {@code maxCodedExtent} field. */
         public VkExtent2D maxCodedExtent() { return VkVideoCapabilitiesKHR.nmaxCodedExtent(address()); }
         /** @return the value of the {@code maxDpbSlots} field. */
-        @NativeType("uint32_t")
-        public int maxDpbSlots() { return VkVideoCapabilitiesKHR.nmaxDpbSlots(address()); }
+        public @NativeType("uint32_t") int maxDpbSlots() { return VkVideoCapabilitiesKHR.nmaxDpbSlots(address()); }
         /** @return the value of the {@code maxActiveReferencePictures} field. */
-        @NativeType("uint32_t")
-        public int maxActiveReferencePictures() { return VkVideoCapabilitiesKHR.nmaxActiveReferencePictures(address()); }
+        public @NativeType("uint32_t") int maxActiveReferencePictures() { return VkVideoCapabilitiesKHR.nmaxActiveReferencePictures(address()); }
         /** @return a {@link VkExtensionProperties} view of the {@code stdHeaderVersion} field. */
         public VkExtensionProperties stdHeaderVersion() { return VkVideoCapabilitiesKHR.nstdHeaderVersion(address()); }
 

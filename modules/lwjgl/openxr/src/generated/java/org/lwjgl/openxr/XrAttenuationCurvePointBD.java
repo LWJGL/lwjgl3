@@ -13,7 +13,6 @@ import org.lwjgl.*;
 import org.lwjgl.system.*;
 
 import static org.lwjgl.system.MemoryUtil.*;
-import static org.lwjgl.system.MemoryStack.*;
 
 /**
  * <pre>{@code
@@ -36,7 +35,7 @@ public class XrAttenuationCurvePointBD extends Struct<XrAttenuationCurvePointBD>
         GAIN;
 
     static {
-        Layout layout = __struct(
+        var layout = __struct(
             __member(4),
             __member(4)
         );
@@ -64,7 +63,8 @@ public class XrAttenuationCurvePointBD extends Struct<XrAttenuationCurvePointBD>
      * <p>The created instance holds a strong reference to the container object.</p>
      */
     public XrAttenuationCurvePointBD(ByteBuffer container) {
-        super(memAddress(container), __checkContainer(container, SIZEOF));
+        __checkContainer(container, SIZEOF);
+        super(memAddress(container), container);
     }
 
     @Override
@@ -87,7 +87,6 @@ public class XrAttenuationCurvePointBD extends Struct<XrAttenuationCurvePointBD>
     ) {
         distance(distance);
         gain(gain);
-
         return this;
     }
 
@@ -117,7 +116,7 @@ public class XrAttenuationCurvePointBD extends Struct<XrAttenuationCurvePointBD>
 
     /** Returns a new {@code XrAttenuationCurvePointBD} instance allocated with {@link BufferUtils}. */
     public static XrAttenuationCurvePointBD create() {
-        ByteBuffer container = BufferUtils.createByteBuffer(SIZEOF);
+        var container = BufferUtils.createByteBuffer(SIZEOF);
         return new XrAttenuationCurvePointBD(memAddress(container), container);
     }
 
@@ -155,7 +154,7 @@ public class XrAttenuationCurvePointBD extends Struct<XrAttenuationCurvePointBD>
      * @param capacity the buffer capacity
      */
     public static XrAttenuationCurvePointBD.Buffer create(int capacity) {
-        ByteBuffer container = __create(capacity, SIZEOF);
+        var container = __create(capacity, SIZEOF);
         return new Buffer(memAddress(container), container, -1, 0, capacity, capacity);
     }
 
@@ -214,9 +213,9 @@ public class XrAttenuationCurvePointBD extends Struct<XrAttenuationCurvePointBD>
 
     // -----------------------------------
 
-    /** Unsafe version of {@link #distance}. */
+    /** Unsafe version of {@link #distance() distance}. */
     public static float ndistance(long struct) { return memGetFloat(struct + XrAttenuationCurvePointBD.DISTANCE); }
-    /** Unsafe version of {@link #gain}. */
+    /** Unsafe version of {@link #gain() gain}. */
     public static float ngain(long struct) { return memGetFloat(struct + XrAttenuationCurvePointBD.GAIN); }
 
     /** Unsafe version of {@link #distance(float) distance}. */

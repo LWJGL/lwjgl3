@@ -14,7 +14,6 @@ import org.lwjgl.system.*;
 
 import static org.lwjgl.system.Checks.*;
 import static org.lwjgl.system.MemoryUtil.*;
-import static org.lwjgl.system.MemoryStack.*;
 
 /**
  * <pre><code>
@@ -87,7 +86,7 @@ public class StdVideoH265SequenceParameterSetVui extends Struct<StdVideoH265Sequ
     static {
         StdVideoH265SpsVuiFlags.createSafe(NULL);
 
-        Layout layout = __struct(
+        var layout = __struct(
             __member(StdVideoH265SpsVuiFlags.SIZEOF, StdVideoH265SpsVuiFlags.ALIGNOF),
             __member(4),
             __member(2),
@@ -163,7 +162,8 @@ public class StdVideoH265SequenceParameterSetVui extends Struct<StdVideoH265Sequ
      * <p>The created instance holds a strong reference to the container object.</p>
      */
     public StdVideoH265SequenceParameterSetVui(ByteBuffer container) {
-        super(memAddress(container), __checkContainer(container, SIZEOF));
+        __checkContainer(container, SIZEOF);
+        super(memAddress(container), container);
     }
 
     @Override
@@ -172,71 +172,49 @@ public class StdVideoH265SequenceParameterSetVui extends Struct<StdVideoH265Sequ
     /** @return a {@link StdVideoH265SpsVuiFlags} view of the {@code flags} field. */
     public StdVideoH265SpsVuiFlags flags() { return nflags(address()); }
     /** @return the value of the {@code aspect_ratio_idc} field. */
-    @NativeType("StdVideoH265AspectRatioIdc")
-    public int aspect_ratio_idc() { return naspect_ratio_idc(address()); }
+    public @NativeType("StdVideoH265AspectRatioIdc") int aspect_ratio_idc() { return naspect_ratio_idc(address()); }
     /** @return the value of the {@code sar_width} field. */
-    @NativeType("uint16_t")
-    public short sar_width() { return nsar_width(address()); }
+    public @NativeType("uint16_t") short sar_width() { return nsar_width(address()); }
     /** @return the value of the {@code sar_height} field. */
-    @NativeType("uint16_t")
-    public short sar_height() { return nsar_height(address()); }
+    public @NativeType("uint16_t") short sar_height() { return nsar_height(address()); }
     /** @return the value of the {@code video_format} field. */
-    @NativeType("uint8_t")
-    public byte video_format() { return nvideo_format(address()); }
+    public @NativeType("uint8_t") byte video_format() { return nvideo_format(address()); }
     /** @return the value of the {@code colour_primaries} field. */
-    @NativeType("uint8_t")
-    public byte colour_primaries() { return ncolour_primaries(address()); }
+    public @NativeType("uint8_t") byte colour_primaries() { return ncolour_primaries(address()); }
     /** @return the value of the {@code transfer_characteristics} field. */
-    @NativeType("uint8_t")
-    public byte transfer_characteristics() { return ntransfer_characteristics(address()); }
+    public @NativeType("uint8_t") byte transfer_characteristics() { return ntransfer_characteristics(address()); }
     /** @return the value of the {@code matrix_coeffs} field. */
-    @NativeType("uint8_t")
-    public byte matrix_coeffs() { return nmatrix_coeffs(address()); }
+    public @NativeType("uint8_t") byte matrix_coeffs() { return nmatrix_coeffs(address()); }
     /** @return the value of the {@code chroma_sample_loc_type_top_field} field. */
-    @NativeType("uint8_t")
-    public byte chroma_sample_loc_type_top_field() { return nchroma_sample_loc_type_top_field(address()); }
+    public @NativeType("uint8_t") byte chroma_sample_loc_type_top_field() { return nchroma_sample_loc_type_top_field(address()); }
     /** @return the value of the {@code chroma_sample_loc_type_bottom_field} field. */
-    @NativeType("uint8_t")
-    public byte chroma_sample_loc_type_bottom_field() { return nchroma_sample_loc_type_bottom_field(address()); }
+    public @NativeType("uint8_t") byte chroma_sample_loc_type_bottom_field() { return nchroma_sample_loc_type_bottom_field(address()); }
     /** @return the value of the {@code def_disp_win_left_offset} field. */
-    @NativeType("uint16_t")
-    public short def_disp_win_left_offset() { return ndef_disp_win_left_offset(address()); }
+    public @NativeType("uint16_t") short def_disp_win_left_offset() { return ndef_disp_win_left_offset(address()); }
     /** @return the value of the {@code def_disp_win_right_offset} field. */
-    @NativeType("uint16_t")
-    public short def_disp_win_right_offset() { return ndef_disp_win_right_offset(address()); }
+    public @NativeType("uint16_t") short def_disp_win_right_offset() { return ndef_disp_win_right_offset(address()); }
     /** @return the value of the {@code def_disp_win_top_offset} field. */
-    @NativeType("uint16_t")
-    public short def_disp_win_top_offset() { return ndef_disp_win_top_offset(address()); }
+    public @NativeType("uint16_t") short def_disp_win_top_offset() { return ndef_disp_win_top_offset(address()); }
     /** @return the value of the {@code def_disp_win_bottom_offset} field. */
-    @NativeType("uint16_t")
-    public short def_disp_win_bottom_offset() { return ndef_disp_win_bottom_offset(address()); }
+    public @NativeType("uint16_t") short def_disp_win_bottom_offset() { return ndef_disp_win_bottom_offset(address()); }
     /** @return the value of the {@code vui_num_units_in_tick} field. */
-    @NativeType("uint32_t")
-    public int vui_num_units_in_tick() { return nvui_num_units_in_tick(address()); }
+    public @NativeType("uint32_t") int vui_num_units_in_tick() { return nvui_num_units_in_tick(address()); }
     /** @return the value of the {@code vui_time_scale} field. */
-    @NativeType("uint32_t")
-    public int vui_time_scale() { return nvui_time_scale(address()); }
+    public @NativeType("uint32_t") int vui_time_scale() { return nvui_time_scale(address()); }
     /** @return the value of the {@code vui_num_ticks_poc_diff_one_minus1} field. */
-    @NativeType("uint32_t")
-    public int vui_num_ticks_poc_diff_one_minus1() { return nvui_num_ticks_poc_diff_one_minus1(address()); }
+    public @NativeType("uint32_t") int vui_num_ticks_poc_diff_one_minus1() { return nvui_num_ticks_poc_diff_one_minus1(address()); }
     /** @return the value of the {@code min_spatial_segmentation_idc} field. */
-    @NativeType("uint16_t")
-    public short min_spatial_segmentation_idc() { return nmin_spatial_segmentation_idc(address()); }
+    public @NativeType("uint16_t") short min_spatial_segmentation_idc() { return nmin_spatial_segmentation_idc(address()); }
     /** @return the value of the {@code max_bytes_per_pic_denom} field. */
-    @NativeType("uint8_t")
-    public byte max_bytes_per_pic_denom() { return nmax_bytes_per_pic_denom(address()); }
+    public @NativeType("uint8_t") byte max_bytes_per_pic_denom() { return nmax_bytes_per_pic_denom(address()); }
     /** @return the value of the {@code max_bits_per_min_cu_denom} field. */
-    @NativeType("uint8_t")
-    public byte max_bits_per_min_cu_denom() { return nmax_bits_per_min_cu_denom(address()); }
+    public @NativeType("uint8_t") byte max_bits_per_min_cu_denom() { return nmax_bits_per_min_cu_denom(address()); }
     /** @return the value of the {@code log2_max_mv_length_horizontal} field. */
-    @NativeType("uint8_t")
-    public byte log2_max_mv_length_horizontal() { return nlog2_max_mv_length_horizontal(address()); }
+    public @NativeType("uint8_t") byte log2_max_mv_length_horizontal() { return nlog2_max_mv_length_horizontal(address()); }
     /** @return the value of the {@code log2_max_mv_length_vertical} field. */
-    @NativeType("uint8_t")
-    public byte log2_max_mv_length_vertical() { return nlog2_max_mv_length_vertical(address()); }
+    public @NativeType("uint8_t") byte log2_max_mv_length_vertical() { return nlog2_max_mv_length_vertical(address()); }
     /** @return a {@link StdVideoH265HrdParameters} view of the struct pointed to by the {@code pHrdParameters} field. */
-    @NativeType("StdVideoH265HrdParameters const *")
-    public StdVideoH265HrdParameters pHrdParameters() { return npHrdParameters(address()); }
+    public @NativeType("StdVideoH265HrdParameters const *") StdVideoH265HrdParameters pHrdParameters() { return npHrdParameters(address()); }
 
     /** Copies the specified {@link StdVideoH265SpsVuiFlags} to the {@code flags} field. */
     public StdVideoH265SequenceParameterSetVui flags(StdVideoH265SpsVuiFlags value) { nflags(address(), value); return this; }
@@ -336,7 +314,6 @@ public class StdVideoH265SequenceParameterSetVui extends Struct<StdVideoH265Sequ
         log2_max_mv_length_horizontal(log2_max_mv_length_horizontal);
         log2_max_mv_length_vertical(log2_max_mv_length_vertical);
         pHrdParameters(pHrdParameters);
-
         return this;
     }
 
@@ -366,7 +343,7 @@ public class StdVideoH265SequenceParameterSetVui extends Struct<StdVideoH265Sequ
 
     /** Returns a new {@code StdVideoH265SequenceParameterSetVui} instance allocated with {@link BufferUtils}. */
     public static StdVideoH265SequenceParameterSetVui create() {
-        ByteBuffer container = BufferUtils.createByteBuffer(SIZEOF);
+        var container = BufferUtils.createByteBuffer(SIZEOF);
         return new StdVideoH265SequenceParameterSetVui(memAddress(container), container);
     }
 
@@ -404,7 +381,7 @@ public class StdVideoH265SequenceParameterSetVui extends Struct<StdVideoH265Sequ
      * @param capacity the buffer capacity
      */
     public static StdVideoH265SequenceParameterSetVui.Buffer create(int capacity) {
-        ByteBuffer container = __create(capacity, SIZEOF);
+        var container = __create(capacity, SIZEOF);
         return new Buffer(memAddress(container), container, -1, 0, capacity, capacity);
     }
 
@@ -463,54 +440,54 @@ public class StdVideoH265SequenceParameterSetVui extends Struct<StdVideoH265Sequ
 
     // -----------------------------------
 
-    /** Unsafe version of {@link #flags}. */
+    /** Unsafe version of {@link #flags() flags}. */
     public static StdVideoH265SpsVuiFlags nflags(long struct) { return StdVideoH265SpsVuiFlags.create(struct + StdVideoH265SequenceParameterSetVui.FLAGS); }
-    /** Unsafe version of {@link #aspect_ratio_idc}. */
+    /** Unsafe version of {@link #aspect_ratio_idc() aspect_ratio_idc}. */
     public static int naspect_ratio_idc(long struct) { return memGetInt(struct + StdVideoH265SequenceParameterSetVui.ASPECT_RATIO_IDC); }
-    /** Unsafe version of {@link #sar_width}. */
+    /** Unsafe version of {@link #sar_width() sar_width}. */
     public static short nsar_width(long struct) { return memGetShort(struct + StdVideoH265SequenceParameterSetVui.SAR_WIDTH); }
-    /** Unsafe version of {@link #sar_height}. */
+    /** Unsafe version of {@link #sar_height() sar_height}. */
     public static short nsar_height(long struct) { return memGetShort(struct + StdVideoH265SequenceParameterSetVui.SAR_HEIGHT); }
-    /** Unsafe version of {@link #video_format}. */
+    /** Unsafe version of {@link #video_format() video_format}. */
     public static byte nvideo_format(long struct) { return memGetByte(struct + StdVideoH265SequenceParameterSetVui.VIDEO_FORMAT); }
-    /** Unsafe version of {@link #colour_primaries}. */
+    /** Unsafe version of {@link #colour_primaries() colour_primaries}. */
     public static byte ncolour_primaries(long struct) { return memGetByte(struct + StdVideoH265SequenceParameterSetVui.COLOUR_PRIMARIES); }
-    /** Unsafe version of {@link #transfer_characteristics}. */
+    /** Unsafe version of {@link #transfer_characteristics() transfer_characteristics}. */
     public static byte ntransfer_characteristics(long struct) { return memGetByte(struct + StdVideoH265SequenceParameterSetVui.TRANSFER_CHARACTERISTICS); }
-    /** Unsafe version of {@link #matrix_coeffs}. */
+    /** Unsafe version of {@link #matrix_coeffs() matrix_coeffs}. */
     public static byte nmatrix_coeffs(long struct) { return memGetByte(struct + StdVideoH265SequenceParameterSetVui.MATRIX_COEFFS); }
-    /** Unsafe version of {@link #chroma_sample_loc_type_top_field}. */
+    /** Unsafe version of {@link #chroma_sample_loc_type_top_field() chroma_sample_loc_type_top_field}. */
     public static byte nchroma_sample_loc_type_top_field(long struct) { return memGetByte(struct + StdVideoH265SequenceParameterSetVui.CHROMA_SAMPLE_LOC_TYPE_TOP_FIELD); }
-    /** Unsafe version of {@link #chroma_sample_loc_type_bottom_field}. */
+    /** Unsafe version of {@link #chroma_sample_loc_type_bottom_field() chroma_sample_loc_type_bottom_field}. */
     public static byte nchroma_sample_loc_type_bottom_field(long struct) { return memGetByte(struct + StdVideoH265SequenceParameterSetVui.CHROMA_SAMPLE_LOC_TYPE_BOTTOM_FIELD); }
     static byte nreserved1(long struct) { return memGetByte(struct + StdVideoH265SequenceParameterSetVui.RESERVED1); }
     static byte nreserved2(long struct) { return memGetByte(struct + StdVideoH265SequenceParameterSetVui.RESERVED2); }
-    /** Unsafe version of {@link #def_disp_win_left_offset}. */
+    /** Unsafe version of {@link #def_disp_win_left_offset() def_disp_win_left_offset}. */
     public static short ndef_disp_win_left_offset(long struct) { return memGetShort(struct + StdVideoH265SequenceParameterSetVui.DEF_DISP_WIN_LEFT_OFFSET); }
-    /** Unsafe version of {@link #def_disp_win_right_offset}. */
+    /** Unsafe version of {@link #def_disp_win_right_offset() def_disp_win_right_offset}. */
     public static short ndef_disp_win_right_offset(long struct) { return memGetShort(struct + StdVideoH265SequenceParameterSetVui.DEF_DISP_WIN_RIGHT_OFFSET); }
-    /** Unsafe version of {@link #def_disp_win_top_offset}. */
+    /** Unsafe version of {@link #def_disp_win_top_offset() def_disp_win_top_offset}. */
     public static short ndef_disp_win_top_offset(long struct) { return memGetShort(struct + StdVideoH265SequenceParameterSetVui.DEF_DISP_WIN_TOP_OFFSET); }
-    /** Unsafe version of {@link #def_disp_win_bottom_offset}. */
+    /** Unsafe version of {@link #def_disp_win_bottom_offset() def_disp_win_bottom_offset}. */
     public static short ndef_disp_win_bottom_offset(long struct) { return memGetShort(struct + StdVideoH265SequenceParameterSetVui.DEF_DISP_WIN_BOTTOM_OFFSET); }
-    /** Unsafe version of {@link #vui_num_units_in_tick}. */
+    /** Unsafe version of {@link #vui_num_units_in_tick() vui_num_units_in_tick}. */
     public static int nvui_num_units_in_tick(long struct) { return memGetInt(struct + StdVideoH265SequenceParameterSetVui.VUI_NUM_UNITS_IN_TICK); }
-    /** Unsafe version of {@link #vui_time_scale}. */
+    /** Unsafe version of {@link #vui_time_scale() vui_time_scale}. */
     public static int nvui_time_scale(long struct) { return memGetInt(struct + StdVideoH265SequenceParameterSetVui.VUI_TIME_SCALE); }
-    /** Unsafe version of {@link #vui_num_ticks_poc_diff_one_minus1}. */
+    /** Unsafe version of {@link #vui_num_ticks_poc_diff_one_minus1() vui_num_ticks_poc_diff_one_minus1}. */
     public static int nvui_num_ticks_poc_diff_one_minus1(long struct) { return memGetInt(struct + StdVideoH265SequenceParameterSetVui.VUI_NUM_TICKS_POC_DIFF_ONE_MINUS1); }
-    /** Unsafe version of {@link #min_spatial_segmentation_idc}. */
+    /** Unsafe version of {@link #min_spatial_segmentation_idc() min_spatial_segmentation_idc}. */
     public static short nmin_spatial_segmentation_idc(long struct) { return memGetShort(struct + StdVideoH265SequenceParameterSetVui.MIN_SPATIAL_SEGMENTATION_IDC); }
     static short nreserved3(long struct) { return memGetShort(struct + StdVideoH265SequenceParameterSetVui.RESERVED3); }
-    /** Unsafe version of {@link #max_bytes_per_pic_denom}. */
+    /** Unsafe version of {@link #max_bytes_per_pic_denom() max_bytes_per_pic_denom}. */
     public static byte nmax_bytes_per_pic_denom(long struct) { return memGetByte(struct + StdVideoH265SequenceParameterSetVui.MAX_BYTES_PER_PIC_DENOM); }
-    /** Unsafe version of {@link #max_bits_per_min_cu_denom}. */
+    /** Unsafe version of {@link #max_bits_per_min_cu_denom() max_bits_per_min_cu_denom}. */
     public static byte nmax_bits_per_min_cu_denom(long struct) { return memGetByte(struct + StdVideoH265SequenceParameterSetVui.MAX_BITS_PER_MIN_CU_DENOM); }
-    /** Unsafe version of {@link #log2_max_mv_length_horizontal}. */
+    /** Unsafe version of {@link #log2_max_mv_length_horizontal() log2_max_mv_length_horizontal}. */
     public static byte nlog2_max_mv_length_horizontal(long struct) { return memGetByte(struct + StdVideoH265SequenceParameterSetVui.LOG2_MAX_MV_LENGTH_HORIZONTAL); }
-    /** Unsafe version of {@link #log2_max_mv_length_vertical}. */
+    /** Unsafe version of {@link #log2_max_mv_length_vertical() log2_max_mv_length_vertical}. */
     public static byte nlog2_max_mv_length_vertical(long struct) { return memGetByte(struct + StdVideoH265SequenceParameterSetVui.LOG2_MAX_MV_LENGTH_VERTICAL); }
-    /** Unsafe version of {@link #pHrdParameters}. */
+    /** Unsafe version of {@link #pHrdParameters() pHrdParameters}. */
     public static StdVideoH265HrdParameters npHrdParameters(long struct) { return StdVideoH265HrdParameters.create(memGetAddress(struct + StdVideoH265SequenceParameterSetVui.PHRDPARAMETERS)); }
 
     /** Unsafe version of {@link #flags(StdVideoH265SpsVuiFlags) flags}. */
@@ -569,7 +546,7 @@ public class StdVideoH265SequenceParameterSetVui extends Struct<StdVideoH265Sequ
      * @param struct the struct to validate
      */
     public static void validate(long struct) {
-        long pHrdParameters = memGetAddress(struct + StdVideoH265SequenceParameterSetVui.PHRDPARAMETERS);
+        var pHrdParameters = memGetAddress(struct + StdVideoH265SequenceParameterSetVui.PHRDPARAMETERS);
         check(pHrdParameters);
         StdVideoH265HrdParameters.validate(pHrdParameters);
     }
@@ -620,71 +597,49 @@ public class StdVideoH265SequenceParameterSetVui extends Struct<StdVideoH265Sequ
         /** @return a {@link StdVideoH265SpsVuiFlags} view of the {@code flags} field. */
         public StdVideoH265SpsVuiFlags flags() { return StdVideoH265SequenceParameterSetVui.nflags(address()); }
         /** @return the value of the {@code aspect_ratio_idc} field. */
-        @NativeType("StdVideoH265AspectRatioIdc")
-        public int aspect_ratio_idc() { return StdVideoH265SequenceParameterSetVui.naspect_ratio_idc(address()); }
+        public @NativeType("StdVideoH265AspectRatioIdc") int aspect_ratio_idc() { return StdVideoH265SequenceParameterSetVui.naspect_ratio_idc(address()); }
         /** @return the value of the {@code sar_width} field. */
-        @NativeType("uint16_t")
-        public short sar_width() { return StdVideoH265SequenceParameterSetVui.nsar_width(address()); }
+        public @NativeType("uint16_t") short sar_width() { return StdVideoH265SequenceParameterSetVui.nsar_width(address()); }
         /** @return the value of the {@code sar_height} field. */
-        @NativeType("uint16_t")
-        public short sar_height() { return StdVideoH265SequenceParameterSetVui.nsar_height(address()); }
+        public @NativeType("uint16_t") short sar_height() { return StdVideoH265SequenceParameterSetVui.nsar_height(address()); }
         /** @return the value of the {@code video_format} field. */
-        @NativeType("uint8_t")
-        public byte video_format() { return StdVideoH265SequenceParameterSetVui.nvideo_format(address()); }
+        public @NativeType("uint8_t") byte video_format() { return StdVideoH265SequenceParameterSetVui.nvideo_format(address()); }
         /** @return the value of the {@code colour_primaries} field. */
-        @NativeType("uint8_t")
-        public byte colour_primaries() { return StdVideoH265SequenceParameterSetVui.ncolour_primaries(address()); }
+        public @NativeType("uint8_t") byte colour_primaries() { return StdVideoH265SequenceParameterSetVui.ncolour_primaries(address()); }
         /** @return the value of the {@code transfer_characteristics} field. */
-        @NativeType("uint8_t")
-        public byte transfer_characteristics() { return StdVideoH265SequenceParameterSetVui.ntransfer_characteristics(address()); }
+        public @NativeType("uint8_t") byte transfer_characteristics() { return StdVideoH265SequenceParameterSetVui.ntransfer_characteristics(address()); }
         /** @return the value of the {@code matrix_coeffs} field. */
-        @NativeType("uint8_t")
-        public byte matrix_coeffs() { return StdVideoH265SequenceParameterSetVui.nmatrix_coeffs(address()); }
+        public @NativeType("uint8_t") byte matrix_coeffs() { return StdVideoH265SequenceParameterSetVui.nmatrix_coeffs(address()); }
         /** @return the value of the {@code chroma_sample_loc_type_top_field} field. */
-        @NativeType("uint8_t")
-        public byte chroma_sample_loc_type_top_field() { return StdVideoH265SequenceParameterSetVui.nchroma_sample_loc_type_top_field(address()); }
+        public @NativeType("uint8_t") byte chroma_sample_loc_type_top_field() { return StdVideoH265SequenceParameterSetVui.nchroma_sample_loc_type_top_field(address()); }
         /** @return the value of the {@code chroma_sample_loc_type_bottom_field} field. */
-        @NativeType("uint8_t")
-        public byte chroma_sample_loc_type_bottom_field() { return StdVideoH265SequenceParameterSetVui.nchroma_sample_loc_type_bottom_field(address()); }
+        public @NativeType("uint8_t") byte chroma_sample_loc_type_bottom_field() { return StdVideoH265SequenceParameterSetVui.nchroma_sample_loc_type_bottom_field(address()); }
         /** @return the value of the {@code def_disp_win_left_offset} field. */
-        @NativeType("uint16_t")
-        public short def_disp_win_left_offset() { return StdVideoH265SequenceParameterSetVui.ndef_disp_win_left_offset(address()); }
+        public @NativeType("uint16_t") short def_disp_win_left_offset() { return StdVideoH265SequenceParameterSetVui.ndef_disp_win_left_offset(address()); }
         /** @return the value of the {@code def_disp_win_right_offset} field. */
-        @NativeType("uint16_t")
-        public short def_disp_win_right_offset() { return StdVideoH265SequenceParameterSetVui.ndef_disp_win_right_offset(address()); }
+        public @NativeType("uint16_t") short def_disp_win_right_offset() { return StdVideoH265SequenceParameterSetVui.ndef_disp_win_right_offset(address()); }
         /** @return the value of the {@code def_disp_win_top_offset} field. */
-        @NativeType("uint16_t")
-        public short def_disp_win_top_offset() { return StdVideoH265SequenceParameterSetVui.ndef_disp_win_top_offset(address()); }
+        public @NativeType("uint16_t") short def_disp_win_top_offset() { return StdVideoH265SequenceParameterSetVui.ndef_disp_win_top_offset(address()); }
         /** @return the value of the {@code def_disp_win_bottom_offset} field. */
-        @NativeType("uint16_t")
-        public short def_disp_win_bottom_offset() { return StdVideoH265SequenceParameterSetVui.ndef_disp_win_bottom_offset(address()); }
+        public @NativeType("uint16_t") short def_disp_win_bottom_offset() { return StdVideoH265SequenceParameterSetVui.ndef_disp_win_bottom_offset(address()); }
         /** @return the value of the {@code vui_num_units_in_tick} field. */
-        @NativeType("uint32_t")
-        public int vui_num_units_in_tick() { return StdVideoH265SequenceParameterSetVui.nvui_num_units_in_tick(address()); }
+        public @NativeType("uint32_t") int vui_num_units_in_tick() { return StdVideoH265SequenceParameterSetVui.nvui_num_units_in_tick(address()); }
         /** @return the value of the {@code vui_time_scale} field. */
-        @NativeType("uint32_t")
-        public int vui_time_scale() { return StdVideoH265SequenceParameterSetVui.nvui_time_scale(address()); }
+        public @NativeType("uint32_t") int vui_time_scale() { return StdVideoH265SequenceParameterSetVui.nvui_time_scale(address()); }
         /** @return the value of the {@code vui_num_ticks_poc_diff_one_minus1} field. */
-        @NativeType("uint32_t")
-        public int vui_num_ticks_poc_diff_one_minus1() { return StdVideoH265SequenceParameterSetVui.nvui_num_ticks_poc_diff_one_minus1(address()); }
+        public @NativeType("uint32_t") int vui_num_ticks_poc_diff_one_minus1() { return StdVideoH265SequenceParameterSetVui.nvui_num_ticks_poc_diff_one_minus1(address()); }
         /** @return the value of the {@code min_spatial_segmentation_idc} field. */
-        @NativeType("uint16_t")
-        public short min_spatial_segmentation_idc() { return StdVideoH265SequenceParameterSetVui.nmin_spatial_segmentation_idc(address()); }
+        public @NativeType("uint16_t") short min_spatial_segmentation_idc() { return StdVideoH265SequenceParameterSetVui.nmin_spatial_segmentation_idc(address()); }
         /** @return the value of the {@code max_bytes_per_pic_denom} field. */
-        @NativeType("uint8_t")
-        public byte max_bytes_per_pic_denom() { return StdVideoH265SequenceParameterSetVui.nmax_bytes_per_pic_denom(address()); }
+        public @NativeType("uint8_t") byte max_bytes_per_pic_denom() { return StdVideoH265SequenceParameterSetVui.nmax_bytes_per_pic_denom(address()); }
         /** @return the value of the {@code max_bits_per_min_cu_denom} field. */
-        @NativeType("uint8_t")
-        public byte max_bits_per_min_cu_denom() { return StdVideoH265SequenceParameterSetVui.nmax_bits_per_min_cu_denom(address()); }
+        public @NativeType("uint8_t") byte max_bits_per_min_cu_denom() { return StdVideoH265SequenceParameterSetVui.nmax_bits_per_min_cu_denom(address()); }
         /** @return the value of the {@code log2_max_mv_length_horizontal} field. */
-        @NativeType("uint8_t")
-        public byte log2_max_mv_length_horizontal() { return StdVideoH265SequenceParameterSetVui.nlog2_max_mv_length_horizontal(address()); }
+        public @NativeType("uint8_t") byte log2_max_mv_length_horizontal() { return StdVideoH265SequenceParameterSetVui.nlog2_max_mv_length_horizontal(address()); }
         /** @return the value of the {@code log2_max_mv_length_vertical} field. */
-        @NativeType("uint8_t")
-        public byte log2_max_mv_length_vertical() { return StdVideoH265SequenceParameterSetVui.nlog2_max_mv_length_vertical(address()); }
+        public @NativeType("uint8_t") byte log2_max_mv_length_vertical() { return StdVideoH265SequenceParameterSetVui.nlog2_max_mv_length_vertical(address()); }
         /** @return a {@link StdVideoH265HrdParameters} view of the struct pointed to by the {@code pHrdParameters} field. */
-        @NativeType("StdVideoH265HrdParameters const *")
-        public StdVideoH265HrdParameters pHrdParameters() { return StdVideoH265SequenceParameterSetVui.npHrdParameters(address()); }
+        public @NativeType("StdVideoH265HrdParameters const *") StdVideoH265HrdParameters pHrdParameters() { return StdVideoH265SequenceParameterSetVui.npHrdParameters(address()); }
 
         /** Copies the specified {@link StdVideoH265SpsVuiFlags} to the {@code flags} field. */
         public StdVideoH265SequenceParameterSetVui.Buffer flags(StdVideoH265SpsVuiFlags value) { StdVideoH265SequenceParameterSetVui.nflags(address(), value); return this; }

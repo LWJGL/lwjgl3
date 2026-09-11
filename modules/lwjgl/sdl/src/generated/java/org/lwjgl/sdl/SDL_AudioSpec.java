@@ -13,7 +13,6 @@ import org.lwjgl.*;
 import org.lwjgl.system.*;
 
 import static org.lwjgl.system.MemoryUtil.*;
-import static org.lwjgl.system.MemoryStack.*;
 
 /**
  * <pre>{@code
@@ -38,7 +37,7 @@ public class SDL_AudioSpec extends Struct<SDL_AudioSpec> implements NativeResour
         FREQ;
 
     static {
-        Layout layout = __struct(
+        var layout = __struct(
             __member(4),
             __member(4),
             __member(4)
@@ -68,15 +67,15 @@ public class SDL_AudioSpec extends Struct<SDL_AudioSpec> implements NativeResour
      * <p>The created instance holds a strong reference to the container object.</p>
      */
     public SDL_AudioSpec(ByteBuffer container) {
-        super(memAddress(container), __checkContainer(container, SIZEOF));
+        __checkContainer(container, SIZEOF);
+        super(memAddress(container), container);
     }
 
     @Override
     public int sizeof() { return SIZEOF; }
 
     /** @return the value of the {@code format} field. */
-    @NativeType("SDL_AudioFormat")
-    public int format() { return nformat(address()); }
+    public @NativeType("SDL_AudioFormat") int format() { return nformat(address()); }
     /** @return the value of the {@code channels} field. */
     public int channels() { return nchannels(address()); }
     /** @return the value of the {@code freq} field. */
@@ -98,7 +97,6 @@ public class SDL_AudioSpec extends Struct<SDL_AudioSpec> implements NativeResour
         format(format);
         channels(channels);
         freq(freq);
-
         return this;
     }
 
@@ -128,7 +126,7 @@ public class SDL_AudioSpec extends Struct<SDL_AudioSpec> implements NativeResour
 
     /** Returns a new {@code SDL_AudioSpec} instance allocated with {@link BufferUtils}. */
     public static SDL_AudioSpec create() {
-        ByteBuffer container = BufferUtils.createByteBuffer(SIZEOF);
+        var container = BufferUtils.createByteBuffer(SIZEOF);
         return new SDL_AudioSpec(memAddress(container), container);
     }
 
@@ -166,7 +164,7 @@ public class SDL_AudioSpec extends Struct<SDL_AudioSpec> implements NativeResour
      * @param capacity the buffer capacity
      */
     public static SDL_AudioSpec.Buffer create(int capacity) {
-        ByteBuffer container = __create(capacity, SIZEOF);
+        var container = __create(capacity, SIZEOF);
         return new Buffer(memAddress(container), container, -1, 0, capacity, capacity);
     }
 
@@ -225,11 +223,11 @@ public class SDL_AudioSpec extends Struct<SDL_AudioSpec> implements NativeResour
 
     // -----------------------------------
 
-    /** Unsafe version of {@link #format}. */
+    /** Unsafe version of {@link #format() format}. */
     public static int nformat(long struct) { return memGetInt(struct + SDL_AudioSpec.FORMAT); }
-    /** Unsafe version of {@link #channels}. */
+    /** Unsafe version of {@link #channels() channels}. */
     public static int nchannels(long struct) { return memGetInt(struct + SDL_AudioSpec.CHANNELS); }
-    /** Unsafe version of {@link #freq}. */
+    /** Unsafe version of {@link #freq() freq}. */
     public static int nfreq(long struct) { return memGetInt(struct + SDL_AudioSpec.FREQ); }
 
     /** Unsafe version of {@link #format(int) format}. */
@@ -283,8 +281,7 @@ public class SDL_AudioSpec extends Struct<SDL_AudioSpec> implements NativeResour
         }
 
         /** @return the value of the {@code format} field. */
-        @NativeType("SDL_AudioFormat")
-        public int format() { return SDL_AudioSpec.nformat(address()); }
+        public @NativeType("SDL_AudioFormat") int format() { return SDL_AudioSpec.nformat(address()); }
         /** @return the value of the {@code channels} field. */
         public int channels() { return SDL_AudioSpec.nchannels(address()); }
         /** @return the value of the {@code freq} field. */

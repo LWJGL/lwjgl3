@@ -13,7 +13,6 @@ import org.lwjgl.*;
 import org.lwjgl.system.*;
 
 import static org.lwjgl.system.MemoryUtil.*;
-import static org.lwjgl.system.MemoryStack.*;
 
 /**
  * <pre><code>
@@ -42,7 +41,7 @@ public class XrSpaceDiscoveryResultsMETA extends Struct<XrSpaceDiscoveryResultsM
         RESULTS;
 
     static {
-        Layout layout = __struct(
+        var layout = __struct(
             __member(4),
             __member(POINTER_SIZE),
             __member(4),
@@ -76,27 +75,23 @@ public class XrSpaceDiscoveryResultsMETA extends Struct<XrSpaceDiscoveryResultsM
      * <p>The created instance holds a strong reference to the container object.</p>
      */
     public XrSpaceDiscoveryResultsMETA(ByteBuffer container) {
-        super(memAddress(container), __checkContainer(container, SIZEOF));
+        __checkContainer(container, SIZEOF);
+        super(memAddress(container), container);
     }
 
     @Override
     public int sizeof() { return SIZEOF; }
 
     /** @return the value of the {@code type} field. */
-    @NativeType("XrStructureType")
-    public int type() { return ntype(address()); }
+    public @NativeType("XrStructureType") int type() { return ntype(address()); }
     /** @return the value of the {@code next} field. */
-    @NativeType("void const *")
-    public long next() { return nnext(address()); }
+    public @NativeType("void const *") long next() { return nnext(address()); }
     /** @return the value of the {@code resultCapacityInput} field. */
-    @NativeType("uint32_t")
-    public int resultCapacityInput() { return nresultCapacityInput(address()); }
+    public @NativeType("uint32_t") int resultCapacityInput() { return nresultCapacityInput(address()); }
     /** @return the value of the {@code resultCountOutput} field. */
-    @NativeType("uint32_t")
-    public int resultCountOutput() { return nresultCountOutput(address()); }
+    public @NativeType("uint32_t") int resultCountOutput() { return nresultCountOutput(address()); }
     /** @return a {@link XrSpaceDiscoveryResultMETA.Buffer} view of the struct array pointed to by the {@code results} field. */
-    @NativeType("XrSpaceDiscoveryResultMETA *")
-    public XrSpaceDiscoveryResultMETA.@Nullable Buffer results() { return nresults(address()); }
+    public @NativeType("XrSpaceDiscoveryResultMETA *") XrSpaceDiscoveryResultMETA.@Nullable Buffer results() { return nresults(address()); }
 
     /** Sets the specified value to the {@code type} field. */
     public XrSpaceDiscoveryResultsMETA type(@NativeType("XrStructureType") int value) { ntype(address(), value); return this; }
@@ -124,7 +119,6 @@ public class XrSpaceDiscoveryResultsMETA extends Struct<XrSpaceDiscoveryResultsM
         resultCapacityInput(resultCapacityInput);
         resultCountOutput(resultCountOutput);
         results(results);
-
         return this;
     }
 
@@ -154,7 +148,7 @@ public class XrSpaceDiscoveryResultsMETA extends Struct<XrSpaceDiscoveryResultsM
 
     /** Returns a new {@code XrSpaceDiscoveryResultsMETA} instance allocated with {@link BufferUtils}. */
     public static XrSpaceDiscoveryResultsMETA create() {
-        ByteBuffer container = BufferUtils.createByteBuffer(SIZEOF);
+        var container = BufferUtils.createByteBuffer(SIZEOF);
         return new XrSpaceDiscoveryResultsMETA(memAddress(container), container);
     }
 
@@ -192,7 +186,7 @@ public class XrSpaceDiscoveryResultsMETA extends Struct<XrSpaceDiscoveryResultsM
      * @param capacity the buffer capacity
      */
     public static XrSpaceDiscoveryResultsMETA.Buffer create(int capacity) {
-        ByteBuffer container = __create(capacity, SIZEOF);
+        var container = __create(capacity, SIZEOF);
         return new Buffer(memAddress(container), container, -1, 0, capacity, capacity);
     }
 
@@ -251,15 +245,15 @@ public class XrSpaceDiscoveryResultsMETA extends Struct<XrSpaceDiscoveryResultsM
 
     // -----------------------------------
 
-    /** Unsafe version of {@link #type}. */
+    /** Unsafe version of {@link #type() type}. */
     public static int ntype(long struct) { return memGetInt(struct + XrSpaceDiscoveryResultsMETA.TYPE); }
-    /** Unsafe version of {@link #next}. */
+    /** Unsafe version of {@link #next() next}. */
     public static long nnext(long struct) { return memGetAddress(struct + XrSpaceDiscoveryResultsMETA.NEXT); }
-    /** Unsafe version of {@link #resultCapacityInput}. */
+    /** Unsafe version of {@link #resultCapacityInput() resultCapacityInput}. */
     public static int nresultCapacityInput(long struct) { return memGetInt(struct + XrSpaceDiscoveryResultsMETA.RESULTCAPACITYINPUT); }
-    /** Unsafe version of {@link #resultCountOutput}. */
+    /** Unsafe version of {@link #resultCountOutput() resultCountOutput}. */
     public static int nresultCountOutput(long struct) { return memGetInt(struct + XrSpaceDiscoveryResultsMETA.RESULTCOUNTOUTPUT); }
-    /** Unsafe version of {@link #results}. */
+    /** Unsafe version of {@link #results() results}. */
     public static XrSpaceDiscoveryResultMETA.@Nullable Buffer nresults(long struct) { return XrSpaceDiscoveryResultMETA.createSafe(memGetAddress(struct + XrSpaceDiscoveryResultsMETA.RESULTS), nresultCapacityInput(struct)); }
 
     /** Unsafe version of {@link #type(int) type}. */
@@ -271,7 +265,12 @@ public class XrSpaceDiscoveryResultsMETA extends Struct<XrSpaceDiscoveryResultsM
     /** Unsafe version of {@link #resultCountOutput(int) resultCountOutput}. */
     public static void nresultCountOutput(long struct, int value) { memPutInt(struct + XrSpaceDiscoveryResultsMETA.RESULTCOUNTOUTPUT, value); }
     /** Unsafe version of {@link #results(XrSpaceDiscoveryResultMETA.Buffer) results}. */
-    public static void nresults(long struct, XrSpaceDiscoveryResultMETA.@Nullable Buffer value) { memPutAddress(struct + XrSpaceDiscoveryResultsMETA.RESULTS, memAddressSafe(value)); if (value != null) { nresultCapacityInput(struct, value.remaining()); } }
+    public static void nresults(long struct, XrSpaceDiscoveryResultMETA.@Nullable Buffer value) {
+        memPutAddress(struct + XrSpaceDiscoveryResultsMETA.RESULTS, memAddressSafe(value));
+        if (value != null) {
+            nresultCapacityInput(struct, value.remaining());
+        }
+    }
 
     // -----------------------------------
 
@@ -317,20 +316,15 @@ public class XrSpaceDiscoveryResultsMETA extends Struct<XrSpaceDiscoveryResultsM
         }
 
         /** @return the value of the {@code type} field. */
-        @NativeType("XrStructureType")
-        public int type() { return XrSpaceDiscoveryResultsMETA.ntype(address()); }
+        public @NativeType("XrStructureType") int type() { return XrSpaceDiscoveryResultsMETA.ntype(address()); }
         /** @return the value of the {@code next} field. */
-        @NativeType("void const *")
-        public long next() { return XrSpaceDiscoveryResultsMETA.nnext(address()); }
+        public @NativeType("void const *") long next() { return XrSpaceDiscoveryResultsMETA.nnext(address()); }
         /** @return the value of the {@code resultCapacityInput} field. */
-        @NativeType("uint32_t")
-        public int resultCapacityInput() { return XrSpaceDiscoveryResultsMETA.nresultCapacityInput(address()); }
+        public @NativeType("uint32_t") int resultCapacityInput() { return XrSpaceDiscoveryResultsMETA.nresultCapacityInput(address()); }
         /** @return the value of the {@code resultCountOutput} field. */
-        @NativeType("uint32_t")
-        public int resultCountOutput() { return XrSpaceDiscoveryResultsMETA.nresultCountOutput(address()); }
+        public @NativeType("uint32_t") int resultCountOutput() { return XrSpaceDiscoveryResultsMETA.nresultCountOutput(address()); }
         /** @return a {@link XrSpaceDiscoveryResultMETA.Buffer} view of the struct array pointed to by the {@code results} field. */
-        @NativeType("XrSpaceDiscoveryResultMETA *")
-        public XrSpaceDiscoveryResultMETA.@Nullable Buffer results() { return XrSpaceDiscoveryResultsMETA.nresults(address()); }
+        public @NativeType("XrSpaceDiscoveryResultMETA *") XrSpaceDiscoveryResultMETA.@Nullable Buffer results() { return XrSpaceDiscoveryResultsMETA.nresults(address()); }
 
         /** Sets the specified value to the {@code type} field. */
         public XrSpaceDiscoveryResultsMETA.Buffer type(@NativeType("XrStructureType") int value) { XrSpaceDiscoveryResultsMETA.ntype(address(), value); return this; }

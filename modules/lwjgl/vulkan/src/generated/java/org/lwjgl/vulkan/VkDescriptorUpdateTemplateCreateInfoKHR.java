@@ -12,9 +12,7 @@ import java.nio.*;
 import org.lwjgl.*;
 import org.lwjgl.system.*;
 
-import static org.lwjgl.system.Checks.*;
 import static org.lwjgl.system.MemoryUtil.*;
-import static org.lwjgl.system.MemoryStack.*;
 
 /**
  * <pre><code>
@@ -105,7 +103,6 @@ public class VkDescriptorUpdateTemplateCreateInfoKHR extends VkDescriptorUpdateT
         pipelineBindPoint(pipelineBindPoint);
         pipelineLayout(pipelineLayout);
         set(set);
-
         return this;
     }
 
@@ -135,7 +132,7 @@ public class VkDescriptorUpdateTemplateCreateInfoKHR extends VkDescriptorUpdateT
 
     /** Returns a new {@code VkDescriptorUpdateTemplateCreateInfoKHR} instance allocated with {@link BufferUtils}. */
     public static VkDescriptorUpdateTemplateCreateInfoKHR create() {
-        ByteBuffer container = BufferUtils.createByteBuffer(SIZEOF);
+        var container = BufferUtils.createByteBuffer(SIZEOF);
         return new VkDescriptorUpdateTemplateCreateInfoKHR(memAddress(container), container);
     }
 
@@ -173,7 +170,7 @@ public class VkDescriptorUpdateTemplateCreateInfoKHR extends VkDescriptorUpdateT
      * @param capacity the buffer capacity
      */
     public static VkDescriptorUpdateTemplateCreateInfoKHR.Buffer create(int capacity) {
-        ByteBuffer container = __create(capacity, SIZEOF);
+        var container = __create(capacity, SIZEOF);
         return new Buffer(memAddress(container), container, -1, 0, capacity, capacity);
     }
 

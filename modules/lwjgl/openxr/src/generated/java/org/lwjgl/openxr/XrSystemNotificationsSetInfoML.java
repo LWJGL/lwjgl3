@@ -13,7 +13,6 @@ import org.lwjgl.*;
 import org.lwjgl.system.*;
 
 import static org.lwjgl.system.MemoryUtil.*;
-import static org.lwjgl.system.MemoryStack.*;
 
 /**
  * <pre>{@code
@@ -38,7 +37,7 @@ public class XrSystemNotificationsSetInfoML extends Struct<XrSystemNotifications
         SUPPRESSNOTIFICATIONS;
 
     static {
-        Layout layout = __struct(
+        var layout = __struct(
             __member(4),
             __member(POINTER_SIZE),
             __member(4)
@@ -68,21 +67,19 @@ public class XrSystemNotificationsSetInfoML extends Struct<XrSystemNotifications
      * <p>The created instance holds a strong reference to the container object.</p>
      */
     public XrSystemNotificationsSetInfoML(ByteBuffer container) {
-        super(memAddress(container), __checkContainer(container, SIZEOF));
+        __checkContainer(container, SIZEOF);
+        super(memAddress(container), container);
     }
 
     @Override
     public int sizeof() { return SIZEOF; }
 
     /** @return the value of the {@code type} field. */
-    @NativeType("XrStructureType")
-    public int type() { return ntype(address()); }
+    public @NativeType("XrStructureType") int type() { return ntype(address()); }
     /** @return the value of the {@code next} field. */
-    @NativeType("void const *")
-    public long next() { return nnext(address()); }
+    public @NativeType("void const *") long next() { return nnext(address()); }
     /** @return the value of the {@code suppressNotifications} field. */
-    @NativeType("XrBool32")
-    public boolean suppressNotifications() { return nsuppressNotifications(address()) != 0; }
+    public @NativeType("XrBool32") boolean suppressNotifications() { return nsuppressNotifications(address()) != 0; }
 
     /** Sets the specified value to the {@code type} field. */
     public XrSystemNotificationsSetInfoML type(@NativeType("XrStructureType") int value) { ntype(address(), value); return this; }
@@ -102,7 +99,6 @@ public class XrSystemNotificationsSetInfoML extends Struct<XrSystemNotifications
         type(type);
         next(next);
         suppressNotifications(suppressNotifications);
-
         return this;
     }
 
@@ -132,7 +128,7 @@ public class XrSystemNotificationsSetInfoML extends Struct<XrSystemNotifications
 
     /** Returns a new {@code XrSystemNotificationsSetInfoML} instance allocated with {@link BufferUtils}. */
     public static XrSystemNotificationsSetInfoML create() {
-        ByteBuffer container = BufferUtils.createByteBuffer(SIZEOF);
+        var container = BufferUtils.createByteBuffer(SIZEOF);
         return new XrSystemNotificationsSetInfoML(memAddress(container), container);
     }
 
@@ -170,7 +166,7 @@ public class XrSystemNotificationsSetInfoML extends Struct<XrSystemNotifications
      * @param capacity the buffer capacity
      */
     public static XrSystemNotificationsSetInfoML.Buffer create(int capacity) {
-        ByteBuffer container = __create(capacity, SIZEOF);
+        var container = __create(capacity, SIZEOF);
         return new Buffer(memAddress(container), container, -1, 0, capacity, capacity);
     }
 
@@ -229,11 +225,11 @@ public class XrSystemNotificationsSetInfoML extends Struct<XrSystemNotifications
 
     // -----------------------------------
 
-    /** Unsafe version of {@link #type}. */
+    /** Unsafe version of {@link #type() type}. */
     public static int ntype(long struct) { return memGetInt(struct + XrSystemNotificationsSetInfoML.TYPE); }
-    /** Unsafe version of {@link #next}. */
+    /** Unsafe version of {@link #next() next}. */
     public static long nnext(long struct) { return memGetAddress(struct + XrSystemNotificationsSetInfoML.NEXT); }
-    /** Unsafe version of {@link #suppressNotifications}. */
+    /** Unsafe version of {@link #suppressNotifications() suppressNotifications}. */
     public static int nsuppressNotifications(long struct) { return memGetInt(struct + XrSystemNotificationsSetInfoML.SUPPRESSNOTIFICATIONS); }
 
     /** Unsafe version of {@link #type(int) type}. */
@@ -287,14 +283,11 @@ public class XrSystemNotificationsSetInfoML extends Struct<XrSystemNotifications
         }
 
         /** @return the value of the {@code type} field. */
-        @NativeType("XrStructureType")
-        public int type() { return XrSystemNotificationsSetInfoML.ntype(address()); }
+        public @NativeType("XrStructureType") int type() { return XrSystemNotificationsSetInfoML.ntype(address()); }
         /** @return the value of the {@code next} field. */
-        @NativeType("void const *")
-        public long next() { return XrSystemNotificationsSetInfoML.nnext(address()); }
+        public @NativeType("void const *") long next() { return XrSystemNotificationsSetInfoML.nnext(address()); }
         /** @return the value of the {@code suppressNotifications} field. */
-        @NativeType("XrBool32")
-        public boolean suppressNotifications() { return XrSystemNotificationsSetInfoML.nsuppressNotifications(address()) != 0; }
+        public @NativeType("XrBool32") boolean suppressNotifications() { return XrSystemNotificationsSetInfoML.nsuppressNotifications(address()) != 0; }
 
         /** Sets the specified value to the {@code type} field. */
         public XrSystemNotificationsSetInfoML.Buffer type(@NativeType("XrStructureType") int value) { XrSystemNotificationsSetInfoML.ntype(address(), value); return this; }

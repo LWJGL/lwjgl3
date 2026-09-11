@@ -14,7 +14,6 @@ import org.lwjgl.system.*;
 
 import static org.lwjgl.system.Checks.*;
 import static org.lwjgl.system.MemoryUtil.*;
-import static org.lwjgl.system.MemoryStack.*;
 
 /**
  * <pre><code>
@@ -41,7 +40,7 @@ public class XrTrackableImageDatabaseCreateInfoANDROID extends Struct<XrTrackabl
         ENTRIES;
 
     static {
-        Layout layout = __struct(
+        var layout = __struct(
             __member(4),
             __member(POINTER_SIZE),
             __member(4),
@@ -73,24 +72,21 @@ public class XrTrackableImageDatabaseCreateInfoANDROID extends Struct<XrTrackabl
      * <p>The created instance holds a strong reference to the container object.</p>
      */
     public XrTrackableImageDatabaseCreateInfoANDROID(ByteBuffer container) {
-        super(memAddress(container), __checkContainer(container, SIZEOF));
+        __checkContainer(container, SIZEOF);
+        super(memAddress(container), container);
     }
 
     @Override
     public int sizeof() { return SIZEOF; }
 
     /** @return the value of the {@code type} field. */
-    @NativeType("XrStructureType")
-    public int type() { return ntype(address()); }
+    public @NativeType("XrStructureType") int type() { return ntype(address()); }
     /** @return the value of the {@code next} field. */
-    @NativeType("void const *")
-    public long next() { return nnext(address()); }
+    public @NativeType("void const *") long next() { return nnext(address()); }
     /** @return the value of the {@code entryCount} field. */
-    @NativeType("uint32_t")
-    public int entryCount() { return nentryCount(address()); }
+    public @NativeType("uint32_t") int entryCount() { return nentryCount(address()); }
     /** @return a {@link XrTrackableImageDatabaseEntryANDROID.Buffer} view of the struct array pointed to by the {@code entries} field. */
-    @NativeType("XrTrackableImageDatabaseEntryANDROID const *")
-    public XrTrackableImageDatabaseEntryANDROID.Buffer entries() { return nentries(address()); }
+    public @NativeType("XrTrackableImageDatabaseEntryANDROID const *") XrTrackableImageDatabaseEntryANDROID.Buffer entries() { return nentries(address()); }
 
     /** Sets the specified value to the {@code type} field. */
     public XrTrackableImageDatabaseCreateInfoANDROID type(@NativeType("XrStructureType") int value) { ntype(address(), value); return this; }
@@ -110,7 +106,6 @@ public class XrTrackableImageDatabaseCreateInfoANDROID extends Struct<XrTrackabl
         type(type);
         next(next);
         entries(entries);
-
         return this;
     }
 
@@ -140,7 +135,7 @@ public class XrTrackableImageDatabaseCreateInfoANDROID extends Struct<XrTrackabl
 
     /** Returns a new {@code XrTrackableImageDatabaseCreateInfoANDROID} instance allocated with {@link BufferUtils}. */
     public static XrTrackableImageDatabaseCreateInfoANDROID create() {
-        ByteBuffer container = BufferUtils.createByteBuffer(SIZEOF);
+        var container = BufferUtils.createByteBuffer(SIZEOF);
         return new XrTrackableImageDatabaseCreateInfoANDROID(memAddress(container), container);
     }
 
@@ -178,7 +173,7 @@ public class XrTrackableImageDatabaseCreateInfoANDROID extends Struct<XrTrackabl
      * @param capacity the buffer capacity
      */
     public static XrTrackableImageDatabaseCreateInfoANDROID.Buffer create(int capacity) {
-        ByteBuffer container = __create(capacity, SIZEOF);
+        var container = __create(capacity, SIZEOF);
         return new Buffer(memAddress(container), container, -1, 0, capacity, capacity);
     }
 
@@ -237,13 +232,13 @@ public class XrTrackableImageDatabaseCreateInfoANDROID extends Struct<XrTrackabl
 
     // -----------------------------------
 
-    /** Unsafe version of {@link #type}. */
+    /** Unsafe version of {@link #type() type}. */
     public static int ntype(long struct) { return memGetInt(struct + XrTrackableImageDatabaseCreateInfoANDROID.TYPE); }
-    /** Unsafe version of {@link #next}. */
+    /** Unsafe version of {@link #next() next}. */
     public static long nnext(long struct) { return memGetAddress(struct + XrTrackableImageDatabaseCreateInfoANDROID.NEXT); }
-    /** Unsafe version of {@link #entryCount}. */
+    /** Unsafe version of {@link #entryCount() entryCount}. */
     public static int nentryCount(long struct) { return memGetInt(struct + XrTrackableImageDatabaseCreateInfoANDROID.ENTRYCOUNT); }
-    /** Unsafe version of {@link #entries}. */
+    /** Unsafe version of {@link #entries() entries}. */
     public static XrTrackableImageDatabaseEntryANDROID.Buffer nentries(long struct) { return XrTrackableImageDatabaseEntryANDROID.create(memGetAddress(struct + XrTrackableImageDatabaseCreateInfoANDROID.ENTRIES), nentryCount(struct)); }
 
     /** Unsafe version of {@link #type(int) type}. */
@@ -253,7 +248,10 @@ public class XrTrackableImageDatabaseCreateInfoANDROID extends Struct<XrTrackabl
     /** Sets the specified value to the {@code entryCount} field of the specified {@code struct}. */
     public static void nentryCount(long struct, int value) { memPutInt(struct + XrTrackableImageDatabaseCreateInfoANDROID.ENTRYCOUNT, value); }
     /** Unsafe version of {@link #entries(XrTrackableImageDatabaseEntryANDROID.Buffer) entries}. */
-    public static void nentries(long struct, XrTrackableImageDatabaseEntryANDROID.Buffer value) { memPutAddress(struct + XrTrackableImageDatabaseCreateInfoANDROID.ENTRIES, value.address()); nentryCount(struct, value.remaining()); }
+    public static void nentries(long struct, XrTrackableImageDatabaseEntryANDROID.Buffer value) {
+        memPutAddress(struct + XrTrackableImageDatabaseCreateInfoANDROID.ENTRIES, value.address());
+        nentryCount(struct, value.remaining());
+    }
 
     /**
      * Validates pointer members that should not be {@code NULL}.
@@ -262,7 +260,7 @@ public class XrTrackableImageDatabaseCreateInfoANDROID extends Struct<XrTrackabl
      */
     public static void validate(long struct) {
         int entryCount = nentryCount(struct);
-        long entries = memGetAddress(struct + XrTrackableImageDatabaseCreateInfoANDROID.ENTRIES);
+        var entries = memGetAddress(struct + XrTrackableImageDatabaseCreateInfoANDROID.ENTRIES);
         check(entries);
         validate(entries, entryCount, XrTrackableImageDatabaseEntryANDROID.SIZEOF, XrTrackableImageDatabaseEntryANDROID::validate);
     }
@@ -311,17 +309,13 @@ public class XrTrackableImageDatabaseCreateInfoANDROID extends Struct<XrTrackabl
         }
 
         /** @return the value of the {@code type} field. */
-        @NativeType("XrStructureType")
-        public int type() { return XrTrackableImageDatabaseCreateInfoANDROID.ntype(address()); }
+        public @NativeType("XrStructureType") int type() { return XrTrackableImageDatabaseCreateInfoANDROID.ntype(address()); }
         /** @return the value of the {@code next} field. */
-        @NativeType("void const *")
-        public long next() { return XrTrackableImageDatabaseCreateInfoANDROID.nnext(address()); }
+        public @NativeType("void const *") long next() { return XrTrackableImageDatabaseCreateInfoANDROID.nnext(address()); }
         /** @return the value of the {@code entryCount} field. */
-        @NativeType("uint32_t")
-        public int entryCount() { return XrTrackableImageDatabaseCreateInfoANDROID.nentryCount(address()); }
+        public @NativeType("uint32_t") int entryCount() { return XrTrackableImageDatabaseCreateInfoANDROID.nentryCount(address()); }
         /** @return a {@link XrTrackableImageDatabaseEntryANDROID.Buffer} view of the struct array pointed to by the {@code entries} field. */
-        @NativeType("XrTrackableImageDatabaseEntryANDROID const *")
-        public XrTrackableImageDatabaseEntryANDROID.Buffer entries() { return XrTrackableImageDatabaseCreateInfoANDROID.nentries(address()); }
+        public @NativeType("XrTrackableImageDatabaseEntryANDROID const *") XrTrackableImageDatabaseEntryANDROID.Buffer entries() { return XrTrackableImageDatabaseCreateInfoANDROID.nentries(address()); }
 
         /** Sets the specified value to the {@code type} field. */
         public XrTrackableImageDatabaseCreateInfoANDROID.Buffer type(@NativeType("XrStructureType") int value) { XrTrackableImageDatabaseCreateInfoANDROID.ntype(address(), value); return this; }

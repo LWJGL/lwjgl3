@@ -5,12 +5,23 @@
  */
 package org.lwjgl.openal;
 
-import org.lwjgl.system.*;
+import java.lang.foreign.*;
 
-import static org.lwjgl.system.Checks.*;
-import static org.lwjgl.system.JNI.*;
+import org.lwjgl.system.*;
+import org.lwjgl.system.ffm.*;
+
+import static org.lwjgl.system.ffm.FFM.*;
 
 public class EXTThreadLocalContext {
+
+    public static final Binding $ = ffmGenerate(Binding.class, ALC.LIBRARY_CONFIG);
+
+    @FFMFunctionAddress
+    @FFMPrefix("alc")
+    public interface Binding {
+        boolean SetThreadContext(MemorySegment __functionAddress, @FFMNullable @FFMPointer long context);
+        @FFMPointer long GetThreadContext(MemorySegment __functionAddress);
+    }
 
     protected EXTThreadLocalContext() {
         throw new UnsupportedOperationException();
@@ -19,25 +30,17 @@ public class EXTThreadLocalContext {
     // --- [ alcSetThreadContext ] ---
 
     /** {@code ALCboolean alcSetThreadContext(ALCcontext * context)} */
-    @NativeType("ALCboolean")
-    public static boolean alcSetThreadContext(@NativeType("ALCcontext *") long context) {
-		long __functionAddress = ALC.getICD().alcSetThreadContext;
-        if (CHECKS) {
-            check(__functionAddress);
-        }
-        return invokePZ(context, __functionAddress);
+    public static @NativeType("ALCboolean") boolean alcSetThreadContext(@NativeType("ALCcontext *") long context) {
+        var __functionAddress = ALC.getICD().alcSetThreadContext;
+        return $.SetThreadContext(__functionAddress, context);
     }
 
     // --- [ alcGetThreadContext ] ---
 
     /** {@code ALCcontext * alcGetThreadContext(void)} */
-    @NativeType("ALCcontext *")
-    public static long alcGetThreadContext() {
-		long __functionAddress = ALC.getICD().alcGetThreadContext;
-        if (CHECKS) {
-            check(__functionAddress);
-        }
-        return invokeP(__functionAddress);
+    public static @NativeType("ALCcontext *") long alcGetThreadContext() {
+        var __functionAddress = ALC.getICD().alcGetThreadContext;
+        return $.GetThreadContext(__functionAddress);
     }
 
 }

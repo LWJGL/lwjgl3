@@ -14,7 +14,6 @@ import org.lwjgl.system.*;
 
 import static org.lwjgl.system.Checks.*;
 import static org.lwjgl.system.MemoryUtil.*;
-import static org.lwjgl.system.MemoryStack.*;
 
 /**
  * <pre><code>
@@ -42,7 +41,7 @@ public class AISkeleton extends Struct<AISkeleton> implements NativeResource {
     static {
         AIString.createSafe(NULL);
 
-        Layout layout = __struct(
+        var layout = __struct(
             __member(AIString.SIZEOF, AIString.ALIGNOF),
             __member(4),
             __member(POINTER_SIZE)
@@ -72,21 +71,19 @@ public class AISkeleton extends Struct<AISkeleton> implements NativeResource {
      * <p>The created instance holds a strong reference to the container object.</p>
      */
     public AISkeleton(ByteBuffer container) {
-        super(memAddress(container), __checkContainer(container, SIZEOF));
+        __checkContainer(container, SIZEOF);
+        super(memAddress(container), container);
     }
 
     @Override
     public int sizeof() { return SIZEOF; }
 
     /** @return a {@link AIString} view of the {@code mName} field. */
-    @NativeType("struct aiString")
-    public AIString mName() { return nmName(address()); }
+    public @NativeType("struct aiString") AIString mName() { return nmName(address()); }
     /** @return the value of the {@code mNumBones} field. */
-    @NativeType("unsigned int")
-    public int mNumBones() { return nmNumBones(address()); }
+    public @NativeType("unsigned int") int mNumBones() { return nmNumBones(address()); }
     /** @return a {@link PointerBuffer} view of the data pointed to by the {@code mBones} field. */
-    @NativeType("struct aiSkeletonBone **")
-    public PointerBuffer mBones() { return nmBones(address()); }
+    public @NativeType("struct aiSkeletonBone **") PointerBuffer mBones() { return nmBones(address()); }
 
     /** Copies the specified {@link AIString} to the {@code mName} field. */
     public AISkeleton mName(@NativeType("struct aiString") AIString value) { nmName(address(), value); return this; }
@@ -102,7 +99,6 @@ public class AISkeleton extends Struct<AISkeleton> implements NativeResource {
     ) {
         mName(mName);
         mBones(mBones);
-
         return this;
     }
 
@@ -132,7 +128,7 @@ public class AISkeleton extends Struct<AISkeleton> implements NativeResource {
 
     /** Returns a new {@code AISkeleton} instance allocated with {@link BufferUtils}. */
     public static AISkeleton create() {
-        ByteBuffer container = BufferUtils.createByteBuffer(SIZEOF);
+        var container = BufferUtils.createByteBuffer(SIZEOF);
         return new AISkeleton(memAddress(container), container);
     }
 
@@ -170,7 +166,7 @@ public class AISkeleton extends Struct<AISkeleton> implements NativeResource {
      * @param capacity the buffer capacity
      */
     public static AISkeleton.Buffer create(int capacity) {
-        ByteBuffer container = __create(capacity, SIZEOF);
+        var container = __create(capacity, SIZEOF);
         return new Buffer(memAddress(container), container, -1, 0, capacity, capacity);
     }
 
@@ -229,9 +225,9 @@ public class AISkeleton extends Struct<AISkeleton> implements NativeResource {
 
     // -----------------------------------
 
-    /** Unsafe version of {@link #mName}. */
+    /** Unsafe version of {@link #mName() mName}. */
     public static AIString nmName(long struct) { return AIString.create(struct + AISkeleton.MNAME); }
-    /** Unsafe version of {@link #mNumBones}. */
+    /** Unsafe version of {@link #mNumBones() mNumBones}. */
     public static int nmNumBones(long struct) { return memGetInt(struct + AISkeleton.MNUMBONES); }
     /** Unsafe version of {@link #mBones() mBones}. */
     public static PointerBuffer nmBones(long struct) { return memPointerBuffer(memGetAddress(struct + AISkeleton.MBONES), nmNumBones(struct)); }
@@ -241,7 +237,10 @@ public class AISkeleton extends Struct<AISkeleton> implements NativeResource {
     /** Sets the specified value to the {@code mNumBones} field of the specified {@code struct}. */
     public static void nmNumBones(long struct, int value) { memPutInt(struct + AISkeleton.MNUMBONES, value); }
     /** Unsafe version of {@link #mBones(PointerBuffer) mBones}. */
-    public static void nmBones(long struct, PointerBuffer value) { memPutAddress(struct + AISkeleton.MBONES, memAddress(value)); nmNumBones(struct, value.remaining()); }
+    public static void nmBones(long struct, PointerBuffer value) {
+        memPutAddress(struct + AISkeleton.MBONES, memAddress(value));
+        nmNumBones(struct, value.remaining());
+    }
 
     /**
      * Validates pointer members that should not be {@code NULL}.
@@ -296,14 +295,11 @@ public class AISkeleton extends Struct<AISkeleton> implements NativeResource {
         }
 
         /** @return a {@link AIString} view of the {@code mName} field. */
-        @NativeType("struct aiString")
-        public AIString mName() { return AISkeleton.nmName(address()); }
+        public @NativeType("struct aiString") AIString mName() { return AISkeleton.nmName(address()); }
         /** @return the value of the {@code mNumBones} field. */
-        @NativeType("unsigned int")
-        public int mNumBones() { return AISkeleton.nmNumBones(address()); }
+        public @NativeType("unsigned int") int mNumBones() { return AISkeleton.nmNumBones(address()); }
         /** @return a {@link PointerBuffer} view of the data pointed to by the {@code mBones} field. */
-        @NativeType("struct aiSkeletonBone **")
-        public PointerBuffer mBones() { return AISkeleton.nmBones(address()); }
+        public @NativeType("struct aiSkeletonBone **") PointerBuffer mBones() { return AISkeleton.nmBones(address()); }
 
         /** Copies the specified {@link AIString} to the {@code mName} field. */
         public AISkeleton.Buffer mName(@NativeType("struct aiString") AIString value) { AISkeleton.nmName(address(), value); return this; }

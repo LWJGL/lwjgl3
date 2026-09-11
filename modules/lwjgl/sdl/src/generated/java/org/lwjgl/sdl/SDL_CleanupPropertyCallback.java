@@ -8,41 +8,31 @@ package org.lwjgl.sdl;
 import org.jspecify.annotations.*;
 
 import org.lwjgl.system.*;
+import org.lwjgl.system.ffm.*;
 
 import static org.lwjgl.system.MemoryUtil.*;
+import static org.lwjgl.system.ffm.FFM.*;
 
 /** Callback function: {@link #invoke SDL_CleanupPropertyCallback} */
-public abstract class SDL_CleanupPropertyCallback extends Callback implements SDL_CleanupPropertyCallbackI {
+@FunctionalInterface
+@NativeType("SDL_CleanupPropertyCallback")
+public interface SDL_CleanupPropertyCallback extends Callback {
 
-    /**
-     * Creates a {@code SDL_CleanupPropertyCallback} instance from the specified function pointer.
-     *
-     * @return the new {@code SDL_CleanupPropertyCallback}
-     */
-    public static SDL_CleanupPropertyCallback create(long functionPointer) { return create(Callback.get(functionPointer), functionPointer); }
+    UpcallBinder<SDL_CleanupPropertyCallback> $ = ffmUpcall(SDL_CleanupPropertyCallback.class, SDL.LazyInit.BINDER_CONFIG);
+
+    @Override
+    default UpcallBinder<SDL_CleanupPropertyCallback> binder() { return $; }
+
+    /** Creates a {@code SDL_CleanupPropertyCallback} instance from the specified function pointer. */
+    static SDL_CleanupPropertyCallback create(long functionPointer) { return $.container(Upcalls.get(functionPointer), functionPointer); }
 
     /** Like {@link #create(long) create}, but returns {@code null} if {@code functionPointer} is {@code NULL}. */
-    public static @Nullable SDL_CleanupPropertyCallback createSafe(long functionPointer) { return functionPointer == NULL ? null : create(functionPointer); }
+    static @Nullable SDL_CleanupPropertyCallback createSafe(long functionPointer) { return functionPointer == NULL ? null : create(functionPointer); }
 
-    /** Creates a {@code SDL_CleanupPropertyCallback} instance that delegates to the specified {@code SDL_CleanupPropertyCallbackI} instance. */
-    public static SDL_CleanupPropertyCallback create(SDL_CleanupPropertyCallbackI instance) { return create(instance, instance.address()); }
+    /** Creates a {@code SDL_CleanupPropertyCallback} instance that delegates to the specified callback. */
+    static SDL_CleanupPropertyCallback create(SDL_CleanupPropertyCallback instance) { return $.container(instance, instance.address()); }
 
-    private static SDL_CleanupPropertyCallback create(SDL_CleanupPropertyCallbackI instance, long functionPointer) {
-        return instance instanceof SDL_CleanupPropertyCallback
-            ? (SDL_CleanupPropertyCallback)instance
-            : new SDL_CleanupPropertyCallback(functionPointer) {
-                @Override public void invoke(long userdata, long value) {
-                    instance.invoke(userdata, value);
-                }
-            };
-    }
-
-    protected SDL_CleanupPropertyCallback() {
-        super(DESCRIPTOR);
-    }
-
-    SDL_CleanupPropertyCallback(long functionPointer) {
-        super(functionPointer);
-    }
+    /** {@code void (* SDL_CleanupPropertyCallback) (void * userdata, void * value)} */
+    void invoke(@FFMPointer @NativeType("void *") long userdata, @FFMPointer @NativeType("void *") long value);
 
 }

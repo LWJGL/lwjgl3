@@ -38,7 +38,7 @@ public class XrSpaceVelocityData extends Struct<XrSpaceVelocityData> {
     static {
         XrVector3f.createSafe(NULL);
 
-        Layout layout = __struct(
+        var layout = __struct(
             __member(8),
             __member(XrVector3f.SIZEOF, XrVector3f.ALIGNOF),
             __member(XrVector3f.SIZEOF, XrVector3f.ALIGNOF)
@@ -68,15 +68,15 @@ public class XrSpaceVelocityData extends Struct<XrSpaceVelocityData> {
      * <p>The created instance holds a strong reference to the container object.</p>
      */
     public XrSpaceVelocityData(ByteBuffer container) {
-        super(memAddress(container), __checkContainer(container, SIZEOF));
+        __checkContainer(container, SIZEOF);
+        super(memAddress(container), container);
     }
 
     @Override
     public int sizeof() { return SIZEOF; }
 
     /** @return the value of the {@code velocityFlags} field. */
-    @NativeType("XrSpaceVelocityFlags")
-    public long velocityFlags() { return nvelocityFlags(address()); }
+    public @NativeType("XrSpaceVelocityFlags") long velocityFlags() { return nvelocityFlags(address()); }
     /** @return a {@link XrVector3f} view of the {@code linearVelocity} field. */
     public XrVector3f linearVelocity() { return nlinearVelocity(address()); }
     /** @return a {@link XrVector3f} view of the {@code angularVelocity} field. */
@@ -111,11 +111,11 @@ public class XrSpaceVelocityData extends Struct<XrSpaceVelocityData> {
 
     // -----------------------------------
 
-    /** Unsafe version of {@link #velocityFlags}. */
+    /** Unsafe version of {@link #velocityFlags() velocityFlags}. */
     public static long nvelocityFlags(long struct) { return memGetLong(struct + XrSpaceVelocityData.VELOCITYFLAGS); }
-    /** Unsafe version of {@link #linearVelocity}. */
+    /** Unsafe version of {@link #linearVelocity() linearVelocity}. */
     public static XrVector3f nlinearVelocity(long struct) { return XrVector3f.create(struct + XrSpaceVelocityData.LINEARVELOCITY); }
-    /** Unsafe version of {@link #angularVelocity}. */
+    /** Unsafe version of {@link #angularVelocity() angularVelocity}. */
     public static XrVector3f nangularVelocity(long struct) { return XrVector3f.create(struct + XrSpaceVelocityData.ANGULARVELOCITY); }
 
     // -----------------------------------
@@ -162,8 +162,7 @@ public class XrSpaceVelocityData extends Struct<XrSpaceVelocityData> {
         }
 
         /** @return the value of the {@code velocityFlags} field. */
-        @NativeType("XrSpaceVelocityFlags")
-        public long velocityFlags() { return XrSpaceVelocityData.nvelocityFlags(address()); }
+        public @NativeType("XrSpaceVelocityFlags") long velocityFlags() { return XrSpaceVelocityData.nvelocityFlags(address()); }
         /** @return a {@link XrVector3f} view of the {@code linearVelocity} field. */
         public XrVector3f linearVelocity() { return XrSpaceVelocityData.nlinearVelocity(address()); }
         /** @return a {@link XrVector3f} view of the {@code angularVelocity} field. */

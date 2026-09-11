@@ -5,12 +5,26 @@
  */
 package org.lwjgl.vulkan;
 
-import org.lwjgl.system.*;
+import java.lang.foreign.*;
 
-import static org.lwjgl.system.Checks.*;
-import static org.lwjgl.system.JNI.*;
+import org.lwjgl.system.*;
+import org.lwjgl.system.ffm.*;
+
+import static org.lwjgl.system.ffm.FFM.*;
 
 public class NVLowLatency2 {
+
+    public static final Binding $ = ffmGenerate(Binding.class, VK.LIBRARY_CONFIG);
+
+    @FFMFunctionAddress
+    @FFMPrefix("vk")
+    public interface Binding {
+        int SetLatencySleepModeNV(MemorySegment __functionAddress, @FFMPointer long device, long swapchain, @FFMPointer long pSleepModeInfo);
+        int LatencySleepNV(MemorySegment __functionAddress, @FFMPointer long device, long swapchain, @FFMPointer long pSleepInfo);
+        void SetLatencyMarkerNV(MemorySegment __functionAddress, @FFMPointer long device, long swapchain, @FFMPointer long pLatencyMarkerInfo);
+        void GetLatencyTimingsNV(MemorySegment __functionAddress, @FFMPointer long device, long swapchain, @FFMPointer long pLatencyMarkerInfo);
+        void QueueNotifyOutOfBandNV(MemorySegment __functionAddress, @FFMPointer long queue, @FFMPointer long pQueueTypeInfo);
+    }
 
     public static final int VK_NV_LOW_LATENCY_2_SPEC_VERSION = 3;
 
@@ -53,16 +67,12 @@ public class NVLowLatency2 {
 
     /** {@code VkResult vkSetLatencySleepModeNV(VkDevice device, VkSwapchainKHR swapchain, VkLatencySleepModeInfoNV const * pSleepModeInfo)} */
     public static int nvkSetLatencySleepModeNV(VkDevice device, long swapchain, long pSleepModeInfo) {
-        long __functionAddress = device.getCapabilities().vkSetLatencySleepModeNV;
-        if (CHECKS) {
-            check(__functionAddress);
-        }
-        return callPJPI(device.address(), swapchain, pSleepModeInfo, __functionAddress);
+        var __functionAddress = device.capabilities().vkSetLatencySleepModeNV;
+        return $.SetLatencySleepModeNV(__functionAddress, device.address(), swapchain, pSleepModeInfo);
     }
 
     /** {@code VkResult vkSetLatencySleepModeNV(VkDevice device, VkSwapchainKHR swapchain, VkLatencySleepModeInfoNV const * pSleepModeInfo)} */
-    @NativeType("VkResult")
-    public static int vkSetLatencySleepModeNV(VkDevice device, @NativeType("VkSwapchainKHR") long swapchain, @NativeType("VkLatencySleepModeInfoNV const *") VkLatencySleepModeInfoNV pSleepModeInfo) {
+    public static @NativeType("VkResult") int vkSetLatencySleepModeNV(VkDevice device, @NativeType("VkSwapchainKHR") long swapchain, @NativeType("VkLatencySleepModeInfoNV const *") VkLatencySleepModeInfoNV pSleepModeInfo) {
         return nvkSetLatencySleepModeNV(device, swapchain, pSleepModeInfo.address());
     }
 
@@ -70,16 +80,12 @@ public class NVLowLatency2 {
 
     /** {@code VkResult vkLatencySleepNV(VkDevice device, VkSwapchainKHR swapchain, VkLatencySleepInfoNV const * pSleepInfo)} */
     public static int nvkLatencySleepNV(VkDevice device, long swapchain, long pSleepInfo) {
-        long __functionAddress = device.getCapabilities().vkLatencySleepNV;
-        if (CHECKS) {
-            check(__functionAddress);
-        }
-        return callPJPI(device.address(), swapchain, pSleepInfo, __functionAddress);
+        var __functionAddress = device.capabilities().vkLatencySleepNV;
+        return $.LatencySleepNV(__functionAddress, device.address(), swapchain, pSleepInfo);
     }
 
     /** {@code VkResult vkLatencySleepNV(VkDevice device, VkSwapchainKHR swapchain, VkLatencySleepInfoNV const * pSleepInfo)} */
-    @NativeType("VkResult")
-    public static int vkLatencySleepNV(VkDevice device, @NativeType("VkSwapchainKHR") long swapchain, @NativeType("VkLatencySleepInfoNV const *") VkLatencySleepInfoNV pSleepInfo) {
+    public static @NativeType("VkResult") int vkLatencySleepNV(VkDevice device, @NativeType("VkSwapchainKHR") long swapchain, @NativeType("VkLatencySleepInfoNV const *") VkLatencySleepInfoNV pSleepInfo) {
         return nvkLatencySleepNV(device, swapchain, pSleepInfo.address());
     }
 
@@ -87,11 +93,8 @@ public class NVLowLatency2 {
 
     /** {@code void vkSetLatencyMarkerNV(VkDevice device, VkSwapchainKHR swapchain, VkSetLatencyMarkerInfoNV const * pLatencyMarkerInfo)} */
     public static void nvkSetLatencyMarkerNV(VkDevice device, long swapchain, long pLatencyMarkerInfo) {
-        long __functionAddress = device.getCapabilities().vkSetLatencyMarkerNV;
-        if (CHECKS) {
-            check(__functionAddress);
-        }
-        callPJPV(device.address(), swapchain, pLatencyMarkerInfo, __functionAddress);
+        var __functionAddress = device.capabilities().vkSetLatencyMarkerNV;
+        $.SetLatencyMarkerNV(__functionAddress, device.address(), swapchain, pLatencyMarkerInfo);
     }
 
     /** {@code void vkSetLatencyMarkerNV(VkDevice device, VkSwapchainKHR swapchain, VkSetLatencyMarkerInfoNV const * pLatencyMarkerInfo)} */
@@ -103,11 +106,8 @@ public class NVLowLatency2 {
 
     /** {@code void vkGetLatencyTimingsNV(VkDevice device, VkSwapchainKHR swapchain, VkGetLatencyMarkerInfoNV * pLatencyMarkerInfo)} */
     public static void nvkGetLatencyTimingsNV(VkDevice device, long swapchain, long pLatencyMarkerInfo) {
-        long __functionAddress = device.getCapabilities().vkGetLatencyTimingsNV;
-        if (CHECKS) {
-            check(__functionAddress);
-        }
-        callPJPV(device.address(), swapchain, pLatencyMarkerInfo, __functionAddress);
+        var __functionAddress = device.capabilities().vkGetLatencyTimingsNV;
+        $.GetLatencyTimingsNV(__functionAddress, device.address(), swapchain, pLatencyMarkerInfo);
     }
 
     /** {@code void vkGetLatencyTimingsNV(VkDevice device, VkSwapchainKHR swapchain, VkGetLatencyMarkerInfoNV * pLatencyMarkerInfo)} */
@@ -119,11 +119,8 @@ public class NVLowLatency2 {
 
     /** {@code void vkQueueNotifyOutOfBandNV(VkQueue queue, VkOutOfBandQueueTypeInfoNV const * pQueueTypeInfo)} */
     public static void nvkQueueNotifyOutOfBandNV(VkQueue queue, long pQueueTypeInfo) {
-        long __functionAddress = queue.getCapabilities().vkQueueNotifyOutOfBandNV;
-        if (CHECKS) {
-            check(__functionAddress);
-        }
-        callPPV(queue.address(), pQueueTypeInfo, __functionAddress);
+        var __functionAddress = queue.capabilities().vkQueueNotifyOutOfBandNV;
+        $.QueueNotifyOutOfBandNV(__functionAddress, queue.address(), pQueueTypeInfo);
     }
 
     /** {@code void vkQueueNotifyOutOfBandNV(VkQueue queue, VkOutOfBandQueueTypeInfoNV const * pQueueTypeInfo)} */

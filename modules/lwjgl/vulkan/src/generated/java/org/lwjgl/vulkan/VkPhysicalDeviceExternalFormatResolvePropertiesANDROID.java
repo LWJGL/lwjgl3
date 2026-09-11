@@ -13,7 +13,6 @@ import org.lwjgl.*;
 import org.lwjgl.system.*;
 
 import static org.lwjgl.system.MemoryUtil.*;
-import static org.lwjgl.system.MemoryStack.*;
 
 /**
  * <pre>{@code
@@ -42,7 +41,7 @@ public class VkPhysicalDeviceExternalFormatResolvePropertiesANDROID extends Stru
         EXTERNALFORMATRESOLVECHROMAOFFSETY;
 
     static {
-        Layout layout = __struct(
+        var layout = __struct(
             __member(4),
             __member(POINTER_SIZE),
             __member(4),
@@ -76,27 +75,23 @@ public class VkPhysicalDeviceExternalFormatResolvePropertiesANDROID extends Stru
      * <p>The created instance holds a strong reference to the container object.</p>
      */
     public VkPhysicalDeviceExternalFormatResolvePropertiesANDROID(ByteBuffer container) {
-        super(memAddress(container), __checkContainer(container, SIZEOF));
+        __checkContainer(container, SIZEOF);
+        super(memAddress(container), container);
     }
 
     @Override
     public int sizeof() { return SIZEOF; }
 
     /** @return the value of the {@code sType} field. */
-    @NativeType("VkStructureType")
-    public int sType() { return nsType(address()); }
+    public @NativeType("VkStructureType") int sType() { return nsType(address()); }
     /** @return the value of the {@code pNext} field. */
-    @NativeType("void *")
-    public long pNext() { return npNext(address()); }
+    public @NativeType("void *") long pNext() { return npNext(address()); }
     /** @return the value of the {@code nullColorAttachmentWithExternalFormatResolve} field. */
-    @NativeType("VkBool32")
-    public boolean nullColorAttachmentWithExternalFormatResolve() { return nnullColorAttachmentWithExternalFormatResolve(address()) != 0; }
+    public @NativeType("VkBool32") boolean nullColorAttachmentWithExternalFormatResolve() { return nnullColorAttachmentWithExternalFormatResolve(address()) != 0; }
     /** @return the value of the {@code externalFormatResolveChromaOffsetX} field. */
-    @NativeType("VkChromaLocation")
-    public int externalFormatResolveChromaOffsetX() { return nexternalFormatResolveChromaOffsetX(address()); }
+    public @NativeType("VkChromaLocation") int externalFormatResolveChromaOffsetX() { return nexternalFormatResolveChromaOffsetX(address()); }
     /** @return the value of the {@code externalFormatResolveChromaOffsetY} field. */
-    @NativeType("VkChromaLocation")
-    public int externalFormatResolveChromaOffsetY() { return nexternalFormatResolveChromaOffsetY(address()); }
+    public @NativeType("VkChromaLocation") int externalFormatResolveChromaOffsetY() { return nexternalFormatResolveChromaOffsetY(address()); }
 
     /** Sets the specified value to the {@code sType} field. */
     public VkPhysicalDeviceExternalFormatResolvePropertiesANDROID sType(@NativeType("VkStructureType") int value) { nsType(address(), value); return this; }
@@ -112,7 +107,6 @@ public class VkPhysicalDeviceExternalFormatResolvePropertiesANDROID extends Stru
     ) {
         sType(sType);
         pNext(pNext);
-
         return this;
     }
 
@@ -142,7 +136,7 @@ public class VkPhysicalDeviceExternalFormatResolvePropertiesANDROID extends Stru
 
     /** Returns a new {@code VkPhysicalDeviceExternalFormatResolvePropertiesANDROID} instance allocated with {@link BufferUtils}. */
     public static VkPhysicalDeviceExternalFormatResolvePropertiesANDROID create() {
-        ByteBuffer container = BufferUtils.createByteBuffer(SIZEOF);
+        var container = BufferUtils.createByteBuffer(SIZEOF);
         return new VkPhysicalDeviceExternalFormatResolvePropertiesANDROID(memAddress(container), container);
     }
 
@@ -180,7 +174,7 @@ public class VkPhysicalDeviceExternalFormatResolvePropertiesANDROID extends Stru
      * @param capacity the buffer capacity
      */
     public static VkPhysicalDeviceExternalFormatResolvePropertiesANDROID.Buffer create(int capacity) {
-        ByteBuffer container = __create(capacity, SIZEOF);
+        var container = __create(capacity, SIZEOF);
         return new Buffer(memAddress(container), container, -1, 0, capacity, capacity);
     }
 
@@ -239,15 +233,15 @@ public class VkPhysicalDeviceExternalFormatResolvePropertiesANDROID extends Stru
 
     // -----------------------------------
 
-    /** Unsafe version of {@link #sType}. */
+    /** Unsafe version of {@link #sType() sType}. */
     public static int nsType(long struct) { return memGetInt(struct + VkPhysicalDeviceExternalFormatResolvePropertiesANDROID.STYPE); }
-    /** Unsafe version of {@link #pNext}. */
+    /** Unsafe version of {@link #pNext() pNext}. */
     public static long npNext(long struct) { return memGetAddress(struct + VkPhysicalDeviceExternalFormatResolvePropertiesANDROID.PNEXT); }
-    /** Unsafe version of {@link #nullColorAttachmentWithExternalFormatResolve}. */
+    /** Unsafe version of {@link #nullColorAttachmentWithExternalFormatResolve() nullColorAttachmentWithExternalFormatResolve}. */
     public static int nnullColorAttachmentWithExternalFormatResolve(long struct) { return memGetInt(struct + VkPhysicalDeviceExternalFormatResolvePropertiesANDROID.NULLCOLORATTACHMENTWITHEXTERNALFORMATRESOLVE); }
-    /** Unsafe version of {@link #externalFormatResolveChromaOffsetX}. */
+    /** Unsafe version of {@link #externalFormatResolveChromaOffsetX() externalFormatResolveChromaOffsetX}. */
     public static int nexternalFormatResolveChromaOffsetX(long struct) { return memGetInt(struct + VkPhysicalDeviceExternalFormatResolvePropertiesANDROID.EXTERNALFORMATRESOLVECHROMAOFFSETX); }
-    /** Unsafe version of {@link #externalFormatResolveChromaOffsetY}. */
+    /** Unsafe version of {@link #externalFormatResolveChromaOffsetY() externalFormatResolveChromaOffsetY}. */
     public static int nexternalFormatResolveChromaOffsetY(long struct) { return memGetInt(struct + VkPhysicalDeviceExternalFormatResolvePropertiesANDROID.EXTERNALFORMATRESOLVECHROMAOFFSETY); }
 
     /** Unsafe version of {@link #sType(int) sType}. */
@@ -299,20 +293,15 @@ public class VkPhysicalDeviceExternalFormatResolvePropertiesANDROID extends Stru
         }
 
         /** @return the value of the {@code sType} field. */
-        @NativeType("VkStructureType")
-        public int sType() { return VkPhysicalDeviceExternalFormatResolvePropertiesANDROID.nsType(address()); }
+        public @NativeType("VkStructureType") int sType() { return VkPhysicalDeviceExternalFormatResolvePropertiesANDROID.nsType(address()); }
         /** @return the value of the {@code pNext} field. */
-        @NativeType("void *")
-        public long pNext() { return VkPhysicalDeviceExternalFormatResolvePropertiesANDROID.npNext(address()); }
+        public @NativeType("void *") long pNext() { return VkPhysicalDeviceExternalFormatResolvePropertiesANDROID.npNext(address()); }
         /** @return the value of the {@code nullColorAttachmentWithExternalFormatResolve} field. */
-        @NativeType("VkBool32")
-        public boolean nullColorAttachmentWithExternalFormatResolve() { return VkPhysicalDeviceExternalFormatResolvePropertiesANDROID.nnullColorAttachmentWithExternalFormatResolve(address()) != 0; }
+        public @NativeType("VkBool32") boolean nullColorAttachmentWithExternalFormatResolve() { return VkPhysicalDeviceExternalFormatResolvePropertiesANDROID.nnullColorAttachmentWithExternalFormatResolve(address()) != 0; }
         /** @return the value of the {@code externalFormatResolveChromaOffsetX} field. */
-        @NativeType("VkChromaLocation")
-        public int externalFormatResolveChromaOffsetX() { return VkPhysicalDeviceExternalFormatResolvePropertiesANDROID.nexternalFormatResolveChromaOffsetX(address()); }
+        public @NativeType("VkChromaLocation") int externalFormatResolveChromaOffsetX() { return VkPhysicalDeviceExternalFormatResolvePropertiesANDROID.nexternalFormatResolveChromaOffsetX(address()); }
         /** @return the value of the {@code externalFormatResolveChromaOffsetY} field. */
-        @NativeType("VkChromaLocation")
-        public int externalFormatResolveChromaOffsetY() { return VkPhysicalDeviceExternalFormatResolvePropertiesANDROID.nexternalFormatResolveChromaOffsetY(address()); }
+        public @NativeType("VkChromaLocation") int externalFormatResolveChromaOffsetY() { return VkPhysicalDeviceExternalFormatResolvePropertiesANDROID.nexternalFormatResolveChromaOffsetY(address()); }
 
         /** Sets the specified value to the {@code sType} field. */
         public VkPhysicalDeviceExternalFormatResolvePropertiesANDROID.Buffer sType(@NativeType("VkStructureType") int value) { VkPhysicalDeviceExternalFormatResolvePropertiesANDROID.nsType(address(), value); return this; }

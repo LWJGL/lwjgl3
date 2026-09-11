@@ -14,7 +14,6 @@ import org.lwjgl.system.*;
 
 import static org.lwjgl.system.Checks.*;
 import static org.lwjgl.system.MemoryUtil.*;
-import static org.lwjgl.system.MemoryStack.*;
 
 /**
  * <pre>{@code
@@ -43,7 +42,7 @@ public class VkValidationCacheCreateInfoEXT extends Struct<VkValidationCacheCrea
         PINITIALDATA;
 
     static {
-        Layout layout = __struct(
+        var layout = __struct(
             __member(4),
             __member(POINTER_SIZE),
             __member(4),
@@ -77,27 +76,23 @@ public class VkValidationCacheCreateInfoEXT extends Struct<VkValidationCacheCrea
      * <p>The created instance holds a strong reference to the container object.</p>
      */
     public VkValidationCacheCreateInfoEXT(ByteBuffer container) {
-        super(memAddress(container), __checkContainer(container, SIZEOF));
+        __checkContainer(container, SIZEOF);
+        super(memAddress(container), container);
     }
 
     @Override
     public int sizeof() { return SIZEOF; }
 
     /** @return the value of the {@code sType} field. */
-    @NativeType("VkStructureType")
-    public int sType() { return nsType(address()); }
+    public @NativeType("VkStructureType") int sType() { return nsType(address()); }
     /** @return the value of the {@code pNext} field. */
-    @NativeType("void const *")
-    public long pNext() { return npNext(address()); }
+    public @NativeType("void const *") long pNext() { return npNext(address()); }
     /** @return the value of the {@code flags} field. */
-    @NativeType("VkValidationCacheCreateFlagsEXT")
-    public int flags() { return nflags(address()); }
+    public @NativeType("VkValidationCacheCreateFlagsEXT") int flags() { return nflags(address()); }
     /** @return the value of the {@code initialDataSize} field. */
-    @NativeType("size_t")
-    public long initialDataSize() { return ninitialDataSize(address()); }
+    public @NativeType("size_t") long initialDataSize() { return ninitialDataSize(address()); }
     /** @return a {@link ByteBuffer} view of the data pointed to by the {@code pInitialData} field. */
-    @NativeType("void const *")
-    public @Nullable ByteBuffer pInitialData() { return npInitialData(address()); }
+    public @Nullable @NativeType("void const *") ByteBuffer pInitialData() { return npInitialData(address()); }
 
     /** Sets the specified value to the {@code sType} field. */
     public VkValidationCacheCreateInfoEXT sType(@NativeType("VkStructureType") int value) { nsType(address(), value); return this; }
@@ -121,7 +116,6 @@ public class VkValidationCacheCreateInfoEXT extends Struct<VkValidationCacheCrea
         pNext(pNext);
         flags(flags);
         pInitialData(pInitialData);
-
         return this;
     }
 
@@ -151,7 +145,7 @@ public class VkValidationCacheCreateInfoEXT extends Struct<VkValidationCacheCrea
 
     /** Returns a new {@code VkValidationCacheCreateInfoEXT} instance allocated with {@link BufferUtils}. */
     public static VkValidationCacheCreateInfoEXT create() {
-        ByteBuffer container = BufferUtils.createByteBuffer(SIZEOF);
+        var container = BufferUtils.createByteBuffer(SIZEOF);
         return new VkValidationCacheCreateInfoEXT(memAddress(container), container);
     }
 
@@ -189,7 +183,7 @@ public class VkValidationCacheCreateInfoEXT extends Struct<VkValidationCacheCrea
      * @param capacity the buffer capacity
      */
     public static VkValidationCacheCreateInfoEXT.Buffer create(int capacity) {
-        ByteBuffer container = __create(capacity, SIZEOF);
+        var container = __create(capacity, SIZEOF);
         return new Buffer(memAddress(container), container, -1, 0, capacity, capacity);
     }
 
@@ -248,13 +242,13 @@ public class VkValidationCacheCreateInfoEXT extends Struct<VkValidationCacheCrea
 
     // -----------------------------------
 
-    /** Unsafe version of {@link #sType}. */
+    /** Unsafe version of {@link #sType() sType}. */
     public static int nsType(long struct) { return memGetInt(struct + VkValidationCacheCreateInfoEXT.STYPE); }
-    /** Unsafe version of {@link #pNext}. */
+    /** Unsafe version of {@link #pNext() pNext}. */
     public static long npNext(long struct) { return memGetAddress(struct + VkValidationCacheCreateInfoEXT.PNEXT); }
-    /** Unsafe version of {@link #flags}. */
+    /** Unsafe version of {@link #flags() flags}. */
     public static int nflags(long struct) { return memGetInt(struct + VkValidationCacheCreateInfoEXT.FLAGS); }
-    /** Unsafe version of {@link #initialDataSize}. */
+    /** Unsafe version of {@link #initialDataSize() initialDataSize}. */
     public static long ninitialDataSize(long struct) { return memGetAddress(struct + VkValidationCacheCreateInfoEXT.INITIALDATASIZE); }
     /** Unsafe version of {@link #pInitialData() pInitialData}. */
     public static @Nullable ByteBuffer npInitialData(long struct) { return memByteBufferSafe(memGetAddress(struct + VkValidationCacheCreateInfoEXT.PINITIALDATA), (int)ninitialDataSize(struct)); }
@@ -268,7 +262,10 @@ public class VkValidationCacheCreateInfoEXT extends Struct<VkValidationCacheCrea
     /** Sets the specified value to the {@code initialDataSize} field of the specified {@code struct}. */
     public static void ninitialDataSize(long struct, long value) { memPutAddress(struct + VkValidationCacheCreateInfoEXT.INITIALDATASIZE, value); }
     /** Unsafe version of {@link #pInitialData(ByteBuffer) pInitialData}. */
-    public static void npInitialData(long struct, @Nullable ByteBuffer value) { memPutAddress(struct + VkValidationCacheCreateInfoEXT.PINITIALDATA, memAddressSafe(value)); ninitialDataSize(struct, value == null ? 0 : value.remaining()); }
+    public static void npInitialData(long struct, @Nullable ByteBuffer value) {
+        memPutAddress(struct + VkValidationCacheCreateInfoEXT.PINITIALDATA, memAddressSafe(value));
+        ninitialDataSize(struct, value == null ? 0 : value.remaining());
+    }
 
     /**
      * Validates pointer members that should not be {@code NULL}.
@@ -325,20 +322,15 @@ public class VkValidationCacheCreateInfoEXT extends Struct<VkValidationCacheCrea
         }
 
         /** @return the value of the {@code sType} field. */
-        @NativeType("VkStructureType")
-        public int sType() { return VkValidationCacheCreateInfoEXT.nsType(address()); }
+        public @NativeType("VkStructureType") int sType() { return VkValidationCacheCreateInfoEXT.nsType(address()); }
         /** @return the value of the {@code pNext} field. */
-        @NativeType("void const *")
-        public long pNext() { return VkValidationCacheCreateInfoEXT.npNext(address()); }
+        public @NativeType("void const *") long pNext() { return VkValidationCacheCreateInfoEXT.npNext(address()); }
         /** @return the value of the {@code flags} field. */
-        @NativeType("VkValidationCacheCreateFlagsEXT")
-        public int flags() { return VkValidationCacheCreateInfoEXT.nflags(address()); }
+        public @NativeType("VkValidationCacheCreateFlagsEXT") int flags() { return VkValidationCacheCreateInfoEXT.nflags(address()); }
         /** @return the value of the {@code initialDataSize} field. */
-        @NativeType("size_t")
-        public long initialDataSize() { return VkValidationCacheCreateInfoEXT.ninitialDataSize(address()); }
+        public @NativeType("size_t") long initialDataSize() { return VkValidationCacheCreateInfoEXT.ninitialDataSize(address()); }
         /** @return a {@link ByteBuffer} view of the data pointed to by the {@code pInitialData} field. */
-        @NativeType("void const *")
-        public @Nullable ByteBuffer pInitialData() { return VkValidationCacheCreateInfoEXT.npInitialData(address()); }
+        public @Nullable @NativeType("void const *") ByteBuffer pInitialData() { return VkValidationCacheCreateInfoEXT.npInitialData(address()); }
 
         /** Sets the specified value to the {@code sType} field. */
         public VkValidationCacheCreateInfoEXT.Buffer sType(@NativeType("VkStructureType") int value) { VkValidationCacheCreateInfoEXT.nsType(address(), value); return this; }

@@ -13,7 +13,6 @@ import org.lwjgl.*;
 import org.lwjgl.system.*;
 
 import static org.lwjgl.system.MemoryUtil.*;
-import static org.lwjgl.system.MemoryStack.*;
 
 /**
  * <pre>{@code
@@ -38,7 +37,7 @@ public class XrSpatialContainerBoundsModeRequestInfoEXT extends Struct<XrSpatial
         BOUNDSMODE;
 
     static {
-        Layout layout = __struct(
+        var layout = __struct(
             __member(4),
             __member(POINTER_SIZE),
             __member(4)
@@ -68,21 +67,19 @@ public class XrSpatialContainerBoundsModeRequestInfoEXT extends Struct<XrSpatial
      * <p>The created instance holds a strong reference to the container object.</p>
      */
     public XrSpatialContainerBoundsModeRequestInfoEXT(ByteBuffer container) {
-        super(memAddress(container), __checkContainer(container, SIZEOF));
+        __checkContainer(container, SIZEOF);
+        super(memAddress(container), container);
     }
 
     @Override
     public int sizeof() { return SIZEOF; }
 
     /** @return the value of the {@code type} field. */
-    @NativeType("XrStructureType")
-    public int type() { return ntype(address()); }
+    public @NativeType("XrStructureType") int type() { return ntype(address()); }
     /** @return the value of the {@code next} field. */
-    @NativeType("void const *")
-    public long next() { return nnext(address()); }
+    public @NativeType("void const *") long next() { return nnext(address()); }
     /** @return the value of the {@code boundsMode} field. */
-    @NativeType("XrSpatialContainerBoundsModeEXT")
-    public int boundsMode() { return nboundsMode(address()); }
+    public @NativeType("XrSpatialContainerBoundsModeEXT") int boundsMode() { return nboundsMode(address()); }
 
     /** Sets the specified value to the {@code type} field. */
     public XrSpatialContainerBoundsModeRequestInfoEXT type(@NativeType("XrStructureType") int value) { ntype(address(), value); return this; }
@@ -102,7 +99,6 @@ public class XrSpatialContainerBoundsModeRequestInfoEXT extends Struct<XrSpatial
         type(type);
         next(next);
         boundsMode(boundsMode);
-
         return this;
     }
 
@@ -132,7 +128,7 @@ public class XrSpatialContainerBoundsModeRequestInfoEXT extends Struct<XrSpatial
 
     /** Returns a new {@code XrSpatialContainerBoundsModeRequestInfoEXT} instance allocated with {@link BufferUtils}. */
     public static XrSpatialContainerBoundsModeRequestInfoEXT create() {
-        ByteBuffer container = BufferUtils.createByteBuffer(SIZEOF);
+        var container = BufferUtils.createByteBuffer(SIZEOF);
         return new XrSpatialContainerBoundsModeRequestInfoEXT(memAddress(container), container);
     }
 
@@ -170,7 +166,7 @@ public class XrSpatialContainerBoundsModeRequestInfoEXT extends Struct<XrSpatial
      * @param capacity the buffer capacity
      */
     public static XrSpatialContainerBoundsModeRequestInfoEXT.Buffer create(int capacity) {
-        ByteBuffer container = __create(capacity, SIZEOF);
+        var container = __create(capacity, SIZEOF);
         return new Buffer(memAddress(container), container, -1, 0, capacity, capacity);
     }
 
@@ -229,11 +225,11 @@ public class XrSpatialContainerBoundsModeRequestInfoEXT extends Struct<XrSpatial
 
     // -----------------------------------
 
-    /** Unsafe version of {@link #type}. */
+    /** Unsafe version of {@link #type() type}. */
     public static int ntype(long struct) { return memGetInt(struct + XrSpatialContainerBoundsModeRequestInfoEXT.TYPE); }
-    /** Unsafe version of {@link #next}. */
+    /** Unsafe version of {@link #next() next}. */
     public static long nnext(long struct) { return memGetAddress(struct + XrSpatialContainerBoundsModeRequestInfoEXT.NEXT); }
-    /** Unsafe version of {@link #boundsMode}. */
+    /** Unsafe version of {@link #boundsMode() boundsMode}. */
     public static int nboundsMode(long struct) { return memGetInt(struct + XrSpatialContainerBoundsModeRequestInfoEXT.BOUNDSMODE); }
 
     /** Unsafe version of {@link #type(int) type}. */
@@ -287,14 +283,11 @@ public class XrSpatialContainerBoundsModeRequestInfoEXT extends Struct<XrSpatial
         }
 
         /** @return the value of the {@code type} field. */
-        @NativeType("XrStructureType")
-        public int type() { return XrSpatialContainerBoundsModeRequestInfoEXT.ntype(address()); }
+        public @NativeType("XrStructureType") int type() { return XrSpatialContainerBoundsModeRequestInfoEXT.ntype(address()); }
         /** @return the value of the {@code next} field. */
-        @NativeType("void const *")
-        public long next() { return XrSpatialContainerBoundsModeRequestInfoEXT.nnext(address()); }
+        public @NativeType("void const *") long next() { return XrSpatialContainerBoundsModeRequestInfoEXT.nnext(address()); }
         /** @return the value of the {@code boundsMode} field. */
-        @NativeType("XrSpatialContainerBoundsModeEXT")
-        public int boundsMode() { return XrSpatialContainerBoundsModeRequestInfoEXT.nboundsMode(address()); }
+        public @NativeType("XrSpatialContainerBoundsModeEXT") int boundsMode() { return XrSpatialContainerBoundsModeRequestInfoEXT.nboundsMode(address()); }
 
         /** Sets the specified value to the {@code type} field. */
         public XrSpatialContainerBoundsModeRequestInfoEXT.Buffer type(@NativeType("XrStructureType") int value) { XrSpatialContainerBoundsModeRequestInfoEXT.ntype(address(), value); return this; }

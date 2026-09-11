@@ -5,12 +5,26 @@
  */
 package org.lwjgl.vulkan;
 
+import java.lang.foreign.*;
+
 import org.lwjgl.system.*;
+import org.lwjgl.system.ffm.*;
 
 import static org.lwjgl.system.Checks.*;
-import static org.lwjgl.system.JNI.*;
+import static org.lwjgl.system.ffm.FFM.*;
 
 public class KHRMaintenance5 {
+
+    public static final Binding $ = ffmGenerate(Binding.class, VK.LIBRARY_CONFIG);
+
+    @FFMFunctionAddress
+    @FFMPrefix("vk")
+    public interface Binding {
+        void CmdBindIndexBuffer2KHR(MemorySegment __functionAddress, @FFMPointer long commandBuffer, long buffer, long offset, long size, @FFMUnsigned int indexType);
+        void GetRenderingAreaGranularityKHR(MemorySegment __functionAddress, @FFMPointer long device, @FFMPointer long pRenderingAreaInfo, @FFMPointer long pGranularity);
+        void GetDeviceImageSubresourceLayoutKHR(MemorySegment __functionAddress, @FFMPointer long device, @FFMPointer long pInfo, @FFMPointer long pLayout);
+        void GetImageSubresourceLayout2KHR(MemorySegment __functionAddress, @FFMPointer long device, long image, @FFMPointer long pSubresource, @FFMPointer long pLayout);
+    }
 
     public static final int VK_KHR_MAINTENANCE_5_SPEC_VERSION = 1;
 
@@ -100,22 +114,16 @@ public class KHRMaintenance5 {
 
     /** {@code void vkCmdBindIndexBuffer2KHR(VkCommandBuffer commandBuffer, VkBuffer buffer, VkDeviceSize offset, VkDeviceSize size, VkIndexType indexType)} */
     public static void vkCmdBindIndexBuffer2KHR(VkCommandBuffer commandBuffer, @NativeType("VkBuffer") long buffer, @NativeType("VkDeviceSize") long offset, @NativeType("VkDeviceSize") long size, @NativeType("VkIndexType") int indexType) {
-        long __functionAddress = commandBuffer.getCapabilities().vkCmdBindIndexBuffer2KHR;
-        if (CHECKS) {
-            check(__functionAddress);
-        }
-        callPJJJV(commandBuffer.address(), buffer, offset, size, indexType, __functionAddress);
+        var __functionAddress = commandBuffer.capabilities().vkCmdBindIndexBuffer2KHR;
+        $.CmdBindIndexBuffer2KHR(__functionAddress, commandBuffer.address(), buffer, offset, size, indexType);
     }
 
     // --- [ vkGetRenderingAreaGranularityKHR ] ---
 
     /** {@code void vkGetRenderingAreaGranularityKHR(VkDevice device, VkRenderingAreaInfo const * pRenderingAreaInfo, VkExtent2D * pGranularity)} */
     public static void nvkGetRenderingAreaGranularityKHR(VkDevice device, long pRenderingAreaInfo, long pGranularity) {
-        long __functionAddress = device.getCapabilities().vkGetRenderingAreaGranularityKHR;
-        if (CHECKS) {
-            check(__functionAddress);
-        }
-        callPPPV(device.address(), pRenderingAreaInfo, pGranularity, __functionAddress);
+        var __functionAddress = device.capabilities().vkGetRenderingAreaGranularityKHR;
+        $.GetRenderingAreaGranularityKHR(__functionAddress, device.address(), pRenderingAreaInfo, pGranularity);
     }
 
     /** {@code void vkGetRenderingAreaGranularityKHR(VkDevice device, VkRenderingAreaInfo const * pRenderingAreaInfo, VkExtent2D * pGranularity)} */
@@ -127,12 +135,11 @@ public class KHRMaintenance5 {
 
     /** {@code void vkGetDeviceImageSubresourceLayoutKHR(VkDevice device, VkDeviceImageSubresourceInfo const * pInfo, VkSubresourceLayout2 * pLayout)} */
     public static void nvkGetDeviceImageSubresourceLayoutKHR(VkDevice device, long pInfo, long pLayout) {
-        long __functionAddress = device.getCapabilities().vkGetDeviceImageSubresourceLayoutKHR;
+        var __functionAddress = device.capabilities().vkGetDeviceImageSubresourceLayoutKHR;
         if (CHECKS) {
-            check(__functionAddress);
             VkDeviceImageSubresourceInfo.validate(pInfo);
         }
-        callPPPV(device.address(), pInfo, pLayout, __functionAddress);
+        $.GetDeviceImageSubresourceLayoutKHR(__functionAddress, device.address(), pInfo, pLayout);
     }
 
     /** {@code void vkGetDeviceImageSubresourceLayoutKHR(VkDevice device, VkDeviceImageSubresourceInfo const * pInfo, VkSubresourceLayout2 * pLayout)} */
@@ -144,11 +151,8 @@ public class KHRMaintenance5 {
 
     /** {@code void vkGetImageSubresourceLayout2KHR(VkDevice device, VkImage image, VkImageSubresource2 const * pSubresource, VkSubresourceLayout2 * pLayout)} */
     public static void nvkGetImageSubresourceLayout2KHR(VkDevice device, long image, long pSubresource, long pLayout) {
-        long __functionAddress = device.getCapabilities().vkGetImageSubresourceLayout2KHR;
-        if (CHECKS) {
-            check(__functionAddress);
-        }
-        callPJPPV(device.address(), image, pSubresource, pLayout, __functionAddress);
+        var __functionAddress = device.capabilities().vkGetImageSubresourceLayout2KHR;
+        $.GetImageSubresourceLayout2KHR(__functionAddress, device.address(), image, pSubresource, pLayout);
     }
 
     /** {@code void vkGetImageSubresourceLayout2KHR(VkDevice device, VkImage image, VkImageSubresource2 const * pSubresource, VkSubresourceLayout2 * pLayout)} */

@@ -13,7 +13,6 @@ import org.lwjgl.*;
 import org.lwjgl.system.*;
 
 import static org.lwjgl.system.MemoryUtil.*;
-import static org.lwjgl.system.MemoryStack.*;
 
 /**
  * <pre>{@code
@@ -40,7 +39,7 @@ public class VkDrawIndirectCommand extends Struct<VkDrawIndirectCommand> impleme
         FIRSTINSTANCE;
 
     static {
-        Layout layout = __struct(
+        var layout = __struct(
             __member(4),
             __member(4),
             __member(4),
@@ -72,24 +71,21 @@ public class VkDrawIndirectCommand extends Struct<VkDrawIndirectCommand> impleme
      * <p>The created instance holds a strong reference to the container object.</p>
      */
     public VkDrawIndirectCommand(ByteBuffer container) {
-        super(memAddress(container), __checkContainer(container, SIZEOF));
+        __checkContainer(container, SIZEOF);
+        super(memAddress(container), container);
     }
 
     @Override
     public int sizeof() { return SIZEOF; }
 
     /** @return the value of the {@code vertexCount} field. */
-    @NativeType("uint32_t")
-    public int vertexCount() { return nvertexCount(address()); }
+    public @NativeType("uint32_t") int vertexCount() { return nvertexCount(address()); }
     /** @return the value of the {@code instanceCount} field. */
-    @NativeType("uint32_t")
-    public int instanceCount() { return ninstanceCount(address()); }
+    public @NativeType("uint32_t") int instanceCount() { return ninstanceCount(address()); }
     /** @return the value of the {@code firstVertex} field. */
-    @NativeType("uint32_t")
-    public int firstVertex() { return nfirstVertex(address()); }
+    public @NativeType("uint32_t") int firstVertex() { return nfirstVertex(address()); }
     /** @return the value of the {@code firstInstance} field. */
-    @NativeType("uint32_t")
-    public int firstInstance() { return nfirstInstance(address()); }
+    public @NativeType("uint32_t") int firstInstance() { return nfirstInstance(address()); }
 
     /** Sets the specified value to the {@code vertexCount} field. */
     public VkDrawIndirectCommand vertexCount(@NativeType("uint32_t") int value) { nvertexCount(address(), value); return this; }
@@ -111,7 +107,6 @@ public class VkDrawIndirectCommand extends Struct<VkDrawIndirectCommand> impleme
         instanceCount(instanceCount);
         firstVertex(firstVertex);
         firstInstance(firstInstance);
-
         return this;
     }
 
@@ -141,7 +136,7 @@ public class VkDrawIndirectCommand extends Struct<VkDrawIndirectCommand> impleme
 
     /** Returns a new {@code VkDrawIndirectCommand} instance allocated with {@link BufferUtils}. */
     public static VkDrawIndirectCommand create() {
-        ByteBuffer container = BufferUtils.createByteBuffer(SIZEOF);
+        var container = BufferUtils.createByteBuffer(SIZEOF);
         return new VkDrawIndirectCommand(memAddress(container), container);
     }
 
@@ -179,7 +174,7 @@ public class VkDrawIndirectCommand extends Struct<VkDrawIndirectCommand> impleme
      * @param capacity the buffer capacity
      */
     public static VkDrawIndirectCommand.Buffer create(int capacity) {
-        ByteBuffer container = __create(capacity, SIZEOF);
+        var container = __create(capacity, SIZEOF);
         return new Buffer(memAddress(container), container, -1, 0, capacity, capacity);
     }
 
@@ -238,13 +233,13 @@ public class VkDrawIndirectCommand extends Struct<VkDrawIndirectCommand> impleme
 
     // -----------------------------------
 
-    /** Unsafe version of {@link #vertexCount}. */
+    /** Unsafe version of {@link #vertexCount() vertexCount}. */
     public static int nvertexCount(long struct) { return memGetInt(struct + VkDrawIndirectCommand.VERTEXCOUNT); }
-    /** Unsafe version of {@link #instanceCount}. */
+    /** Unsafe version of {@link #instanceCount() instanceCount}. */
     public static int ninstanceCount(long struct) { return memGetInt(struct + VkDrawIndirectCommand.INSTANCECOUNT); }
-    /** Unsafe version of {@link #firstVertex}. */
+    /** Unsafe version of {@link #firstVertex() firstVertex}. */
     public static int nfirstVertex(long struct) { return memGetInt(struct + VkDrawIndirectCommand.FIRSTVERTEX); }
-    /** Unsafe version of {@link #firstInstance}. */
+    /** Unsafe version of {@link #firstInstance() firstInstance}. */
     public static int nfirstInstance(long struct) { return memGetInt(struct + VkDrawIndirectCommand.FIRSTINSTANCE); }
 
     /** Unsafe version of {@link #vertexCount(int) vertexCount}. */
@@ -300,17 +295,13 @@ public class VkDrawIndirectCommand extends Struct<VkDrawIndirectCommand> impleme
         }
 
         /** @return the value of the {@code vertexCount} field. */
-        @NativeType("uint32_t")
-        public int vertexCount() { return VkDrawIndirectCommand.nvertexCount(address()); }
+        public @NativeType("uint32_t") int vertexCount() { return VkDrawIndirectCommand.nvertexCount(address()); }
         /** @return the value of the {@code instanceCount} field. */
-        @NativeType("uint32_t")
-        public int instanceCount() { return VkDrawIndirectCommand.ninstanceCount(address()); }
+        public @NativeType("uint32_t") int instanceCount() { return VkDrawIndirectCommand.ninstanceCount(address()); }
         /** @return the value of the {@code firstVertex} field. */
-        @NativeType("uint32_t")
-        public int firstVertex() { return VkDrawIndirectCommand.nfirstVertex(address()); }
+        public @NativeType("uint32_t") int firstVertex() { return VkDrawIndirectCommand.nfirstVertex(address()); }
         /** @return the value of the {@code firstInstance} field. */
-        @NativeType("uint32_t")
-        public int firstInstance() { return VkDrawIndirectCommand.nfirstInstance(address()); }
+        public @NativeType("uint32_t") int firstInstance() { return VkDrawIndirectCommand.nfirstInstance(address()); }
 
         /** Sets the specified value to the {@code vertexCount} field. */
         public VkDrawIndirectCommand.Buffer vertexCount(@NativeType("uint32_t") int value) { VkDrawIndirectCommand.nvertexCount(address(), value); return this; }

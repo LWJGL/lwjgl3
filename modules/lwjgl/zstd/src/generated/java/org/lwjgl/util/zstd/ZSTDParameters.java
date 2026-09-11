@@ -11,9 +11,11 @@ import java.nio.*;
 
 import org.lwjgl.*;
 import org.lwjgl.system.*;
+import org.lwjgl.system.Struct;
+import org.lwjgl.system.ffm.*;
 
 import static org.lwjgl.system.MemoryUtil.*;
-import static org.lwjgl.system.MemoryStack.*;
+import static org.lwjgl.system.ffm.FFM.*;
 
 /**
  * <pre><code>
@@ -40,7 +42,7 @@ public class ZSTDParameters extends Struct<ZSTDParameters> implements NativeReso
         ZSTDCompressionParameters.createSafe(NULL);
         ZSTDFrameParameters.createSafe(NULL);
 
-        Layout layout = __struct(
+        var layout = __struct(
             __member(ZSTDCompressionParameters.SIZEOF, ZSTDCompressionParameters.ALIGNOF),
             __member(ZSTDFrameParameters.SIZEOF, ZSTDFrameParameters.ALIGNOF)
         );
@@ -51,6 +53,15 @@ public class ZSTDParameters extends Struct<ZSTDParameters> implements NativeReso
         CPARAMS = layout.offsetof(0);
         FPARAMS = layout.offsetof(1);
     }
+
+    /** Native layout model for by-value calls. */
+    public interface FFM {}
+
+    /** The FFM binder for this struct. */
+    public static final StructBinder<FFM> $ = ffmStruct(FFM.class, Zstd.LazyInit.BINDER_CONFIG)
+        .m("cParams", ZSTDCompressionParameters.$)
+        .m("fParams", ZSTDFrameParameters.$)
+        .build();
 
     protected ZSTDParameters(long address, @Nullable ByteBuffer container) {
         super(address, container);
@@ -68,18 +79,17 @@ public class ZSTDParameters extends Struct<ZSTDParameters> implements NativeReso
      * <p>The created instance holds a strong reference to the container object.</p>
      */
     public ZSTDParameters(ByteBuffer container) {
-        super(memAddress(container), __checkContainer(container, SIZEOF));
+        __checkContainer(container, SIZEOF);
+        super(memAddress(container), container);
     }
 
     @Override
     public int sizeof() { return SIZEOF; }
 
     /** @return a {@link ZSTDCompressionParameters} view of the {@code cParams} field. */
-    @NativeType("ZSTD_compressionParameters")
-    public ZSTDCompressionParameters cParams() { return ncParams(address()); }
+    public @NativeType("ZSTD_compressionParameters") ZSTDCompressionParameters cParams() { return ncParams(address()); }
     /** @return a {@link ZSTDFrameParameters} view of the {@code fParams} field. */
-    @NativeType("ZSTD_frameParameters")
-    public ZSTDFrameParameters fParams() { return nfParams(address()); }
+    public @NativeType("ZSTD_frameParameters") ZSTDFrameParameters fParams() { return nfParams(address()); }
 
     /** Copies the specified {@link ZSTDCompressionParameters} to the {@code cParams} field. */
     public ZSTDParameters cParams(@NativeType("ZSTD_compressionParameters") ZSTDCompressionParameters value) { ncParams(address(), value); return this; }
@@ -97,7 +107,6 @@ public class ZSTDParameters extends Struct<ZSTDParameters> implements NativeReso
     ) {
         cParams(cParams);
         fParams(fParams);
-
         return this;
     }
 
@@ -127,7 +136,7 @@ public class ZSTDParameters extends Struct<ZSTDParameters> implements NativeReso
 
     /** Returns a new {@code ZSTDParameters} instance allocated with {@link BufferUtils}. */
     public static ZSTDParameters create() {
-        ByteBuffer container = BufferUtils.createByteBuffer(SIZEOF);
+        var container = BufferUtils.createByteBuffer(SIZEOF);
         return new ZSTDParameters(memAddress(container), container);
     }
 
@@ -165,7 +174,7 @@ public class ZSTDParameters extends Struct<ZSTDParameters> implements NativeReso
      * @param capacity the buffer capacity
      */
     public static ZSTDParameters.Buffer create(int capacity) {
-        ByteBuffer container = __create(capacity, SIZEOF);
+        var container = __create(capacity, SIZEOF);
         return new Buffer(memAddress(container), container, -1, 0, capacity, capacity);
     }
 
@@ -224,9 +233,9 @@ public class ZSTDParameters extends Struct<ZSTDParameters> implements NativeReso
 
     // -----------------------------------
 
-    /** Unsafe version of {@link #cParams}. */
+    /** Unsafe version of {@link #cParams() cParams}. */
     public static ZSTDCompressionParameters ncParams(long struct) { return ZSTDCompressionParameters.create(struct + ZSTDParameters.CPARAMS); }
-    /** Unsafe version of {@link #fParams}. */
+    /** Unsafe version of {@link #fParams() fParams}. */
     public static ZSTDFrameParameters nfParams(long struct) { return ZSTDFrameParameters.create(struct + ZSTDParameters.FPARAMS); }
 
     /** Unsafe version of {@link #cParams(ZSTDCompressionParameters) cParams}. */
@@ -278,11 +287,9 @@ public class ZSTDParameters extends Struct<ZSTDParameters> implements NativeReso
         }
 
         /** @return a {@link ZSTDCompressionParameters} view of the {@code cParams} field. */
-        @NativeType("ZSTD_compressionParameters")
-        public ZSTDCompressionParameters cParams() { return ZSTDParameters.ncParams(address()); }
+        public @NativeType("ZSTD_compressionParameters") ZSTDCompressionParameters cParams() { return ZSTDParameters.ncParams(address()); }
         /** @return a {@link ZSTDFrameParameters} view of the {@code fParams} field. */
-        @NativeType("ZSTD_frameParameters")
-        public ZSTDFrameParameters fParams() { return ZSTDParameters.nfParams(address()); }
+        public @NativeType("ZSTD_frameParameters") ZSTDFrameParameters fParams() { return ZSTDParameters.nfParams(address()); }
 
         /** Copies the specified {@link ZSTDCompressionParameters} to the {@code cParams} field. */
         public ZSTDParameters.Buffer cParams(@NativeType("ZSTD_compressionParameters") ZSTDCompressionParameters value) { ZSTDParameters.ncParams(address(), value); return this; }

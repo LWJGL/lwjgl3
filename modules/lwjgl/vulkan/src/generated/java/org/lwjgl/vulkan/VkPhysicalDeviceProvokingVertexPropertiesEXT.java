@@ -13,7 +13,6 @@ import org.lwjgl.*;
 import org.lwjgl.system.*;
 
 import static org.lwjgl.system.MemoryUtil.*;
-import static org.lwjgl.system.MemoryStack.*;
 
 /**
  * <pre>{@code
@@ -40,7 +39,7 @@ public class VkPhysicalDeviceProvokingVertexPropertiesEXT extends Struct<VkPhysi
         TRANSFORMFEEDBACKPRESERVESTRIANGLEFANPROVOKINGVERTEX;
 
     static {
-        Layout layout = __struct(
+        var layout = __struct(
             __member(4),
             __member(POINTER_SIZE),
             __member(4),
@@ -72,24 +71,21 @@ public class VkPhysicalDeviceProvokingVertexPropertiesEXT extends Struct<VkPhysi
      * <p>The created instance holds a strong reference to the container object.</p>
      */
     public VkPhysicalDeviceProvokingVertexPropertiesEXT(ByteBuffer container) {
-        super(memAddress(container), __checkContainer(container, SIZEOF));
+        __checkContainer(container, SIZEOF);
+        super(memAddress(container), container);
     }
 
     @Override
     public int sizeof() { return SIZEOF; }
 
     /** @return the value of the {@code sType} field. */
-    @NativeType("VkStructureType")
-    public int sType() { return nsType(address()); }
+    public @NativeType("VkStructureType") int sType() { return nsType(address()); }
     /** @return the value of the {@code pNext} field. */
-    @NativeType("void *")
-    public long pNext() { return npNext(address()); }
+    public @NativeType("void *") long pNext() { return npNext(address()); }
     /** @return the value of the {@code provokingVertexModePerPipeline} field. */
-    @NativeType("VkBool32")
-    public boolean provokingVertexModePerPipeline() { return nprovokingVertexModePerPipeline(address()) != 0; }
+    public @NativeType("VkBool32") boolean provokingVertexModePerPipeline() { return nprovokingVertexModePerPipeline(address()) != 0; }
     /** @return the value of the {@code transformFeedbackPreservesTriangleFanProvokingVertex} field. */
-    @NativeType("VkBool32")
-    public boolean transformFeedbackPreservesTriangleFanProvokingVertex() { return ntransformFeedbackPreservesTriangleFanProvokingVertex(address()) != 0; }
+    public @NativeType("VkBool32") boolean transformFeedbackPreservesTriangleFanProvokingVertex() { return ntransformFeedbackPreservesTriangleFanProvokingVertex(address()) != 0; }
 
     /** Sets the specified value to the {@code sType} field. */
     public VkPhysicalDeviceProvokingVertexPropertiesEXT sType(@NativeType("VkStructureType") int value) { nsType(address(), value); return this; }
@@ -105,7 +101,6 @@ public class VkPhysicalDeviceProvokingVertexPropertiesEXT extends Struct<VkPhysi
     ) {
         sType(sType);
         pNext(pNext);
-
         return this;
     }
 
@@ -135,7 +130,7 @@ public class VkPhysicalDeviceProvokingVertexPropertiesEXT extends Struct<VkPhysi
 
     /** Returns a new {@code VkPhysicalDeviceProvokingVertexPropertiesEXT} instance allocated with {@link BufferUtils}. */
     public static VkPhysicalDeviceProvokingVertexPropertiesEXT create() {
-        ByteBuffer container = BufferUtils.createByteBuffer(SIZEOF);
+        var container = BufferUtils.createByteBuffer(SIZEOF);
         return new VkPhysicalDeviceProvokingVertexPropertiesEXT(memAddress(container), container);
     }
 
@@ -173,7 +168,7 @@ public class VkPhysicalDeviceProvokingVertexPropertiesEXT extends Struct<VkPhysi
      * @param capacity the buffer capacity
      */
     public static VkPhysicalDeviceProvokingVertexPropertiesEXT.Buffer create(int capacity) {
-        ByteBuffer container = __create(capacity, SIZEOF);
+        var container = __create(capacity, SIZEOF);
         return new Buffer(memAddress(container), container, -1, 0, capacity, capacity);
     }
 
@@ -232,13 +227,13 @@ public class VkPhysicalDeviceProvokingVertexPropertiesEXT extends Struct<VkPhysi
 
     // -----------------------------------
 
-    /** Unsafe version of {@link #sType}. */
+    /** Unsafe version of {@link #sType() sType}. */
     public static int nsType(long struct) { return memGetInt(struct + VkPhysicalDeviceProvokingVertexPropertiesEXT.STYPE); }
-    /** Unsafe version of {@link #pNext}. */
+    /** Unsafe version of {@link #pNext() pNext}. */
     public static long npNext(long struct) { return memGetAddress(struct + VkPhysicalDeviceProvokingVertexPropertiesEXT.PNEXT); }
-    /** Unsafe version of {@link #provokingVertexModePerPipeline}. */
+    /** Unsafe version of {@link #provokingVertexModePerPipeline() provokingVertexModePerPipeline}. */
     public static int nprovokingVertexModePerPipeline(long struct) { return memGetInt(struct + VkPhysicalDeviceProvokingVertexPropertiesEXT.PROVOKINGVERTEXMODEPERPIPELINE); }
-    /** Unsafe version of {@link #transformFeedbackPreservesTriangleFanProvokingVertex}. */
+    /** Unsafe version of {@link #transformFeedbackPreservesTriangleFanProvokingVertex() transformFeedbackPreservesTriangleFanProvokingVertex}. */
     public static int ntransformFeedbackPreservesTriangleFanProvokingVertex(long struct) { return memGetInt(struct + VkPhysicalDeviceProvokingVertexPropertiesEXT.TRANSFORMFEEDBACKPRESERVESTRIANGLEFANPROVOKINGVERTEX); }
 
     /** Unsafe version of {@link #sType(int) sType}. */
@@ -290,17 +285,13 @@ public class VkPhysicalDeviceProvokingVertexPropertiesEXT extends Struct<VkPhysi
         }
 
         /** @return the value of the {@code sType} field. */
-        @NativeType("VkStructureType")
-        public int sType() { return VkPhysicalDeviceProvokingVertexPropertiesEXT.nsType(address()); }
+        public @NativeType("VkStructureType") int sType() { return VkPhysicalDeviceProvokingVertexPropertiesEXT.nsType(address()); }
         /** @return the value of the {@code pNext} field. */
-        @NativeType("void *")
-        public long pNext() { return VkPhysicalDeviceProvokingVertexPropertiesEXT.npNext(address()); }
+        public @NativeType("void *") long pNext() { return VkPhysicalDeviceProvokingVertexPropertiesEXT.npNext(address()); }
         /** @return the value of the {@code provokingVertexModePerPipeline} field. */
-        @NativeType("VkBool32")
-        public boolean provokingVertexModePerPipeline() { return VkPhysicalDeviceProvokingVertexPropertiesEXT.nprovokingVertexModePerPipeline(address()) != 0; }
+        public @NativeType("VkBool32") boolean provokingVertexModePerPipeline() { return VkPhysicalDeviceProvokingVertexPropertiesEXT.nprovokingVertexModePerPipeline(address()) != 0; }
         /** @return the value of the {@code transformFeedbackPreservesTriangleFanProvokingVertex} field. */
-        @NativeType("VkBool32")
-        public boolean transformFeedbackPreservesTriangleFanProvokingVertex() { return VkPhysicalDeviceProvokingVertexPropertiesEXT.ntransformFeedbackPreservesTriangleFanProvokingVertex(address()) != 0; }
+        public @NativeType("VkBool32") boolean transformFeedbackPreservesTriangleFanProvokingVertex() { return VkPhysicalDeviceProvokingVertexPropertiesEXT.ntransformFeedbackPreservesTriangleFanProvokingVertex(address()) != 0; }
 
         /** Sets the specified value to the {@code sType} field. */
         public VkPhysicalDeviceProvokingVertexPropertiesEXT.Buffer sType(@NativeType("VkStructureType") int value) { VkPhysicalDeviceProvokingVertexPropertiesEXT.nsType(address(), value); return this; }

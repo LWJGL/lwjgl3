@@ -13,7 +13,6 @@ import org.lwjgl.*;
 import org.lwjgl.system.*;
 
 import static org.lwjgl.system.MemoryUtil.*;
-import static org.lwjgl.system.MemoryStack.*;
 
 /**
  * <pre>{@code
@@ -42,7 +41,7 @@ public class VkMappedMemoryRange extends Struct<VkMappedMemoryRange> implements 
         SIZE;
 
     static {
-        Layout layout = __struct(
+        var layout = __struct(
             __member(4),
             __member(POINTER_SIZE),
             __member(8),
@@ -76,27 +75,23 @@ public class VkMappedMemoryRange extends Struct<VkMappedMemoryRange> implements 
      * <p>The created instance holds a strong reference to the container object.</p>
      */
     public VkMappedMemoryRange(ByteBuffer container) {
-        super(memAddress(container), __checkContainer(container, SIZEOF));
+        __checkContainer(container, SIZEOF);
+        super(memAddress(container), container);
     }
 
     @Override
     public int sizeof() { return SIZEOF; }
 
     /** @return the value of the {@code sType} field. */
-    @NativeType("VkStructureType")
-    public int sType() { return nsType(address()); }
+    public @NativeType("VkStructureType") int sType() { return nsType(address()); }
     /** @return the value of the {@code pNext} field. */
-    @NativeType("void const *")
-    public long pNext() { return npNext(address()); }
+    public @NativeType("void const *") long pNext() { return npNext(address()); }
     /** @return the value of the {@code memory} field. */
-    @NativeType("VkDeviceMemory")
-    public long memory() { return nmemory(address()); }
+    public @NativeType("VkDeviceMemory") long memory() { return nmemory(address()); }
     /** @return the value of the {@code offset} field. */
-    @NativeType("VkDeviceSize")
-    public long offset() { return noffset(address()); }
+    public @NativeType("VkDeviceSize") long offset() { return noffset(address()); }
     /** @return the value of the {@code size} field. */
-    @NativeType("VkDeviceSize")
-    public long size() { return nsize(address()); }
+    public @NativeType("VkDeviceSize") long size() { return nsize(address()); }
 
     /** Sets the specified value to the {@code sType} field. */
     public VkMappedMemoryRange sType(@NativeType("VkStructureType") int value) { nsType(address(), value); return this; }
@@ -124,7 +119,6 @@ public class VkMappedMemoryRange extends Struct<VkMappedMemoryRange> implements 
         memory(memory);
         offset(offset);
         size(size);
-
         return this;
     }
 
@@ -154,7 +148,7 @@ public class VkMappedMemoryRange extends Struct<VkMappedMemoryRange> implements 
 
     /** Returns a new {@code VkMappedMemoryRange} instance allocated with {@link BufferUtils}. */
     public static VkMappedMemoryRange create() {
-        ByteBuffer container = BufferUtils.createByteBuffer(SIZEOF);
+        var container = BufferUtils.createByteBuffer(SIZEOF);
         return new VkMappedMemoryRange(memAddress(container), container);
     }
 
@@ -192,7 +186,7 @@ public class VkMappedMemoryRange extends Struct<VkMappedMemoryRange> implements 
      * @param capacity the buffer capacity
      */
     public static VkMappedMemoryRange.Buffer create(int capacity) {
-        ByteBuffer container = __create(capacity, SIZEOF);
+        var container = __create(capacity, SIZEOF);
         return new Buffer(memAddress(container), container, -1, 0, capacity, capacity);
     }
 
@@ -251,15 +245,15 @@ public class VkMappedMemoryRange extends Struct<VkMappedMemoryRange> implements 
 
     // -----------------------------------
 
-    /** Unsafe version of {@link #sType}. */
+    /** Unsafe version of {@link #sType() sType}. */
     public static int nsType(long struct) { return memGetInt(struct + VkMappedMemoryRange.STYPE); }
-    /** Unsafe version of {@link #pNext}. */
+    /** Unsafe version of {@link #pNext() pNext}. */
     public static long npNext(long struct) { return memGetAddress(struct + VkMappedMemoryRange.PNEXT); }
-    /** Unsafe version of {@link #memory}. */
+    /** Unsafe version of {@link #memory() memory}. */
     public static long nmemory(long struct) { return memGetLong(struct + VkMappedMemoryRange.MEMORY); }
-    /** Unsafe version of {@link #offset}. */
+    /** Unsafe version of {@link #offset() offset}. */
     public static long noffset(long struct) { return memGetLong(struct + VkMappedMemoryRange.OFFSET); }
-    /** Unsafe version of {@link #size}. */
+    /** Unsafe version of {@link #size() size}. */
     public static long nsize(long struct) { return memGetLong(struct + VkMappedMemoryRange.SIZE); }
 
     /** Unsafe version of {@link #sType(int) sType}. */
@@ -317,20 +311,15 @@ public class VkMappedMemoryRange extends Struct<VkMappedMemoryRange> implements 
         }
 
         /** @return the value of the {@code sType} field. */
-        @NativeType("VkStructureType")
-        public int sType() { return VkMappedMemoryRange.nsType(address()); }
+        public @NativeType("VkStructureType") int sType() { return VkMappedMemoryRange.nsType(address()); }
         /** @return the value of the {@code pNext} field. */
-        @NativeType("void const *")
-        public long pNext() { return VkMappedMemoryRange.npNext(address()); }
+        public @NativeType("void const *") long pNext() { return VkMappedMemoryRange.npNext(address()); }
         /** @return the value of the {@code memory} field. */
-        @NativeType("VkDeviceMemory")
-        public long memory() { return VkMappedMemoryRange.nmemory(address()); }
+        public @NativeType("VkDeviceMemory") long memory() { return VkMappedMemoryRange.nmemory(address()); }
         /** @return the value of the {@code offset} field. */
-        @NativeType("VkDeviceSize")
-        public long offset() { return VkMappedMemoryRange.noffset(address()); }
+        public @NativeType("VkDeviceSize") long offset() { return VkMappedMemoryRange.noffset(address()); }
         /** @return the value of the {@code size} field. */
-        @NativeType("VkDeviceSize")
-        public long size() { return VkMappedMemoryRange.nsize(address()); }
+        public @NativeType("VkDeviceSize") long size() { return VkMappedMemoryRange.nsize(address()); }
 
         /** Sets the specified value to the {@code sType} field. */
         public VkMappedMemoryRange.Buffer sType(@NativeType("VkStructureType") int value) { VkMappedMemoryRange.nsType(address(), value); return this; }

@@ -14,7 +14,6 @@ import org.lwjgl.system.*;
 
 import static org.lwjgl.system.Checks.*;
 import static org.lwjgl.system.MemoryUtil.*;
-import static org.lwjgl.system.MemoryStack.*;
 
 /**
  * <pre>{@code
@@ -38,7 +37,7 @@ public class AIFace extends Struct<AIFace> implements NativeResource {
         MINDICES;
 
     static {
-        Layout layout = __struct(
+        var layout = __struct(
             __member(4),
             __member(POINTER_SIZE)
         );
@@ -66,18 +65,17 @@ public class AIFace extends Struct<AIFace> implements NativeResource {
      * <p>The created instance holds a strong reference to the container object.</p>
      */
     public AIFace(ByteBuffer container) {
-        super(memAddress(container), __checkContainer(container, SIZEOF));
+        __checkContainer(container, SIZEOF);
+        super(memAddress(container), container);
     }
 
     @Override
     public int sizeof() { return SIZEOF; }
 
     /** @return the value of the {@code mNumIndices} field. */
-    @NativeType("unsigned int")
-    public int mNumIndices() { return nmNumIndices(address()); }
+    public @NativeType("unsigned int") int mNumIndices() { return nmNumIndices(address()); }
     /** @return a {@link IntBuffer} view of the data pointed to by the {@code mIndices} field. */
-    @NativeType("unsigned int *")
-    public IntBuffer mIndices() { return nmIndices(address()); }
+    public @NativeType("unsigned int *") IntBuffer mIndices() { return nmIndices(address()); }
 
     /** Sets the address of the specified {@link IntBuffer} to the {@code mIndices} field. */
     public AIFace mIndices(@NativeType("unsigned int *") IntBuffer value) { nmIndices(address(), value); return this; }
@@ -108,7 +106,7 @@ public class AIFace extends Struct<AIFace> implements NativeResource {
 
     /** Returns a new {@code AIFace} instance allocated with {@link BufferUtils}. */
     public static AIFace create() {
-        ByteBuffer container = BufferUtils.createByteBuffer(SIZEOF);
+        var container = BufferUtils.createByteBuffer(SIZEOF);
         return new AIFace(memAddress(container), container);
     }
 
@@ -146,7 +144,7 @@ public class AIFace extends Struct<AIFace> implements NativeResource {
      * @param capacity the buffer capacity
      */
     public static AIFace.Buffer create(int capacity) {
-        ByteBuffer container = __create(capacity, SIZEOF);
+        var container = __create(capacity, SIZEOF);
         return new Buffer(memAddress(container), container, -1, 0, capacity, capacity);
     }
 
@@ -205,7 +203,7 @@ public class AIFace extends Struct<AIFace> implements NativeResource {
 
     // -----------------------------------
 
-    /** Unsafe version of {@link #mNumIndices}. */
+    /** Unsafe version of {@link #mNumIndices() mNumIndices}. */
     public static int nmNumIndices(long struct) { return memGetInt(struct + AIFace.MNUMINDICES); }
     /** Unsafe version of {@link #mIndices() mIndices}. */
     public static IntBuffer nmIndices(long struct) { return memIntBuffer(memGetAddress(struct + AIFace.MINDICES), nmNumIndices(struct)); }
@@ -213,7 +211,10 @@ public class AIFace extends Struct<AIFace> implements NativeResource {
     /** Sets the specified value to the {@code mNumIndices} field of the specified {@code struct}. */
     public static void nmNumIndices(long struct, int value) { memPutInt(struct + AIFace.MNUMINDICES, value); }
     /** Unsafe version of {@link #mIndices(IntBuffer) mIndices}. */
-    public static void nmIndices(long struct, IntBuffer value) { memPutAddress(struct + AIFace.MINDICES, memAddress(value)); nmNumIndices(struct, value.remaining()); }
+    public static void nmIndices(long struct, IntBuffer value) {
+        memPutAddress(struct + AIFace.MINDICES, memAddress(value));
+        nmNumIndices(struct, value.remaining());
+    }
 
     /**
      * Validates pointer members that should not be {@code NULL}.
@@ -268,11 +269,9 @@ public class AIFace extends Struct<AIFace> implements NativeResource {
         }
 
         /** @return the value of the {@code mNumIndices} field. */
-        @NativeType("unsigned int")
-        public int mNumIndices() { return AIFace.nmNumIndices(address()); }
+        public @NativeType("unsigned int") int mNumIndices() { return AIFace.nmNumIndices(address()); }
         /** @return a {@link IntBuffer} view of the data pointed to by the {@code mIndices} field. */
-        @NativeType("unsigned int *")
-        public IntBuffer mIndices() { return AIFace.nmIndices(address()); }
+        public @NativeType("unsigned int *") IntBuffer mIndices() { return AIFace.nmIndices(address()); }
 
         /** Sets the address of the specified {@link IntBuffer} to the {@code mIndices} field. */
         public AIFace.Buffer mIndices(@NativeType("unsigned int *") IntBuffer value) { AIFace.nmIndices(address(), value); return this; }

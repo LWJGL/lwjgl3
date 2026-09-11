@@ -14,7 +14,6 @@ import org.lwjgl.system.*;
 
 import static org.lwjgl.system.Checks.*;
 import static org.lwjgl.system.MemoryUtil.*;
-import static org.lwjgl.system.MemoryStack.*;
 
 /**
  * <pre><code>
@@ -41,7 +40,7 @@ public class VkPipelineVertexInputDivisorStateCreateInfo extends Struct<VkPipeli
         PVERTEXBINDINGDIVISORS;
 
     static {
-        Layout layout = __struct(
+        var layout = __struct(
             __member(4),
             __member(POINTER_SIZE),
             __member(4),
@@ -73,24 +72,21 @@ public class VkPipelineVertexInputDivisorStateCreateInfo extends Struct<VkPipeli
      * <p>The created instance holds a strong reference to the container object.</p>
      */
     public VkPipelineVertexInputDivisorStateCreateInfo(ByteBuffer container) {
-        super(memAddress(container), __checkContainer(container, SIZEOF));
+        __checkContainer(container, SIZEOF);
+        super(memAddress(container), container);
     }
 
     @Override
     public int sizeof() { return SIZEOF; }
 
     /** @return the value of the {@code sType} field. */
-    @NativeType("VkStructureType")
-    public int sType() { return nsType(address()); }
+    public @NativeType("VkStructureType") int sType() { return nsType(address()); }
     /** @return the value of the {@code pNext} field. */
-    @NativeType("void const *")
-    public long pNext() { return npNext(address()); }
+    public @NativeType("void const *") long pNext() { return npNext(address()); }
     /** @return the value of the {@code vertexBindingDivisorCount} field. */
-    @NativeType("uint32_t")
-    public int vertexBindingDivisorCount() { return nvertexBindingDivisorCount(address()); }
+    public @NativeType("uint32_t") int vertexBindingDivisorCount() { return nvertexBindingDivisorCount(address()); }
     /** @return a {@link VkVertexInputBindingDivisorDescription.Buffer} view of the struct array pointed to by the {@code pVertexBindingDivisors} field. */
-    @NativeType("VkVertexInputBindingDivisorDescription const *")
-    public VkVertexInputBindingDivisorDescription.Buffer pVertexBindingDivisors() { return npVertexBindingDivisors(address()); }
+    public @NativeType("VkVertexInputBindingDivisorDescription const *") VkVertexInputBindingDivisorDescription.Buffer pVertexBindingDivisors() { return npVertexBindingDivisors(address()); }
 
     /** Sets the specified value to the {@code sType} field. */
     public VkPipelineVertexInputDivisorStateCreateInfo sType(@NativeType("VkStructureType") int value) { nsType(address(), value); return this; }
@@ -110,7 +106,6 @@ public class VkPipelineVertexInputDivisorStateCreateInfo extends Struct<VkPipeli
         sType(sType);
         pNext(pNext);
         pVertexBindingDivisors(pVertexBindingDivisors);
-
         return this;
     }
 
@@ -140,7 +135,7 @@ public class VkPipelineVertexInputDivisorStateCreateInfo extends Struct<VkPipeli
 
     /** Returns a new {@code VkPipelineVertexInputDivisorStateCreateInfo} instance allocated with {@link BufferUtils}. */
     public static VkPipelineVertexInputDivisorStateCreateInfo create() {
-        ByteBuffer container = BufferUtils.createByteBuffer(SIZEOF);
+        var container = BufferUtils.createByteBuffer(SIZEOF);
         return new VkPipelineVertexInputDivisorStateCreateInfo(memAddress(container), container);
     }
 
@@ -178,7 +173,7 @@ public class VkPipelineVertexInputDivisorStateCreateInfo extends Struct<VkPipeli
      * @param capacity the buffer capacity
      */
     public static VkPipelineVertexInputDivisorStateCreateInfo.Buffer create(int capacity) {
-        ByteBuffer container = __create(capacity, SIZEOF);
+        var container = __create(capacity, SIZEOF);
         return new Buffer(memAddress(container), container, -1, 0, capacity, capacity);
     }
 
@@ -237,13 +232,13 @@ public class VkPipelineVertexInputDivisorStateCreateInfo extends Struct<VkPipeli
 
     // -----------------------------------
 
-    /** Unsafe version of {@link #sType}. */
+    /** Unsafe version of {@link #sType() sType}. */
     public static int nsType(long struct) { return memGetInt(struct + VkPipelineVertexInputDivisorStateCreateInfo.STYPE); }
-    /** Unsafe version of {@link #pNext}. */
+    /** Unsafe version of {@link #pNext() pNext}. */
     public static long npNext(long struct) { return memGetAddress(struct + VkPipelineVertexInputDivisorStateCreateInfo.PNEXT); }
-    /** Unsafe version of {@link #vertexBindingDivisorCount}. */
+    /** Unsafe version of {@link #vertexBindingDivisorCount() vertexBindingDivisorCount}. */
     public static int nvertexBindingDivisorCount(long struct) { return memGetInt(struct + VkPipelineVertexInputDivisorStateCreateInfo.VERTEXBINDINGDIVISORCOUNT); }
-    /** Unsafe version of {@link #pVertexBindingDivisors}. */
+    /** Unsafe version of {@link #pVertexBindingDivisors() pVertexBindingDivisors}. */
     public static VkVertexInputBindingDivisorDescription.Buffer npVertexBindingDivisors(long struct) { return VkVertexInputBindingDivisorDescription.create(memGetAddress(struct + VkPipelineVertexInputDivisorStateCreateInfo.PVERTEXBINDINGDIVISORS), nvertexBindingDivisorCount(struct)); }
 
     /** Unsafe version of {@link #sType(int) sType}. */
@@ -253,7 +248,10 @@ public class VkPipelineVertexInputDivisorStateCreateInfo extends Struct<VkPipeli
     /** Sets the specified value to the {@code vertexBindingDivisorCount} field of the specified {@code struct}. */
     public static void nvertexBindingDivisorCount(long struct, int value) { memPutInt(struct + VkPipelineVertexInputDivisorStateCreateInfo.VERTEXBINDINGDIVISORCOUNT, value); }
     /** Unsafe version of {@link #pVertexBindingDivisors(VkVertexInputBindingDivisorDescription.Buffer) pVertexBindingDivisors}. */
-    public static void npVertexBindingDivisors(long struct, VkVertexInputBindingDivisorDescription.Buffer value) { memPutAddress(struct + VkPipelineVertexInputDivisorStateCreateInfo.PVERTEXBINDINGDIVISORS, value.address()); nvertexBindingDivisorCount(struct, value.remaining()); }
+    public static void npVertexBindingDivisors(long struct, VkVertexInputBindingDivisorDescription.Buffer value) {
+        memPutAddress(struct + VkPipelineVertexInputDivisorStateCreateInfo.PVERTEXBINDINGDIVISORS, value.address());
+        nvertexBindingDivisorCount(struct, value.remaining());
+    }
 
     /**
      * Validates pointer members that should not be {@code NULL}.
@@ -308,17 +306,13 @@ public class VkPipelineVertexInputDivisorStateCreateInfo extends Struct<VkPipeli
         }
 
         /** @return the value of the {@code sType} field. */
-        @NativeType("VkStructureType")
-        public int sType() { return VkPipelineVertexInputDivisorStateCreateInfo.nsType(address()); }
+        public @NativeType("VkStructureType") int sType() { return VkPipelineVertexInputDivisorStateCreateInfo.nsType(address()); }
         /** @return the value of the {@code pNext} field. */
-        @NativeType("void const *")
-        public long pNext() { return VkPipelineVertexInputDivisorStateCreateInfo.npNext(address()); }
+        public @NativeType("void const *") long pNext() { return VkPipelineVertexInputDivisorStateCreateInfo.npNext(address()); }
         /** @return the value of the {@code vertexBindingDivisorCount} field. */
-        @NativeType("uint32_t")
-        public int vertexBindingDivisorCount() { return VkPipelineVertexInputDivisorStateCreateInfo.nvertexBindingDivisorCount(address()); }
+        public @NativeType("uint32_t") int vertexBindingDivisorCount() { return VkPipelineVertexInputDivisorStateCreateInfo.nvertexBindingDivisorCount(address()); }
         /** @return a {@link VkVertexInputBindingDivisorDescription.Buffer} view of the struct array pointed to by the {@code pVertexBindingDivisors} field. */
-        @NativeType("VkVertexInputBindingDivisorDescription const *")
-        public VkVertexInputBindingDivisorDescription.Buffer pVertexBindingDivisors() { return VkPipelineVertexInputDivisorStateCreateInfo.npVertexBindingDivisors(address()); }
+        public @NativeType("VkVertexInputBindingDivisorDescription const *") VkVertexInputBindingDivisorDescription.Buffer pVertexBindingDivisors() { return VkPipelineVertexInputDivisorStateCreateInfo.npVertexBindingDivisors(address()); }
 
         /** Sets the specified value to the {@code sType} field. */
         public VkPipelineVertexInputDivisorStateCreateInfo.Buffer sType(@NativeType("VkStructureType") int value) { VkPipelineVertexInputDivisorStateCreateInfo.nsType(address(), value); return this; }

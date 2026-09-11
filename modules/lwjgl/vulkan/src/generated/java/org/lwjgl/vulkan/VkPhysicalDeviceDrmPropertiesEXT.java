@@ -13,7 +13,6 @@ import org.lwjgl.*;
 import org.lwjgl.system.*;
 
 import static org.lwjgl.system.MemoryUtil.*;
-import static org.lwjgl.system.MemoryStack.*;
 
 /**
  * <pre>{@code
@@ -48,7 +47,7 @@ public class VkPhysicalDeviceDrmPropertiesEXT extends Struct<VkPhysicalDeviceDrm
         RENDERMINOR;
 
     static {
-        Layout layout = __struct(
+        var layout = __struct(
             __member(4),
             __member(POINTER_SIZE),
             __member(4),
@@ -88,36 +87,29 @@ public class VkPhysicalDeviceDrmPropertiesEXT extends Struct<VkPhysicalDeviceDrm
      * <p>The created instance holds a strong reference to the container object.</p>
      */
     public VkPhysicalDeviceDrmPropertiesEXT(ByteBuffer container) {
-        super(memAddress(container), __checkContainer(container, SIZEOF));
+        __checkContainer(container, SIZEOF);
+        super(memAddress(container), container);
     }
 
     @Override
     public int sizeof() { return SIZEOF; }
 
     /** @return the value of the {@code sType} field. */
-    @NativeType("VkStructureType")
-    public int sType() { return nsType(address()); }
+    public @NativeType("VkStructureType") int sType() { return nsType(address()); }
     /** @return the value of the {@code pNext} field. */
-    @NativeType("void *")
-    public long pNext() { return npNext(address()); }
+    public @NativeType("void *") long pNext() { return npNext(address()); }
     /** @return the value of the {@code hasPrimary} field. */
-    @NativeType("VkBool32")
-    public boolean hasPrimary() { return nhasPrimary(address()) != 0; }
+    public @NativeType("VkBool32") boolean hasPrimary() { return nhasPrimary(address()) != 0; }
     /** @return the value of the {@code hasRender} field. */
-    @NativeType("VkBool32")
-    public boolean hasRender() { return nhasRender(address()) != 0; }
+    public @NativeType("VkBool32") boolean hasRender() { return nhasRender(address()) != 0; }
     /** @return the value of the {@code primaryMajor} field. */
-    @NativeType("int64_t")
-    public long primaryMajor() { return nprimaryMajor(address()); }
+    public @NativeType("int64_t") long primaryMajor() { return nprimaryMajor(address()); }
     /** @return the value of the {@code primaryMinor} field. */
-    @NativeType("int64_t")
-    public long primaryMinor() { return nprimaryMinor(address()); }
+    public @NativeType("int64_t") long primaryMinor() { return nprimaryMinor(address()); }
     /** @return the value of the {@code renderMajor} field. */
-    @NativeType("int64_t")
-    public long renderMajor() { return nrenderMajor(address()); }
+    public @NativeType("int64_t") long renderMajor() { return nrenderMajor(address()); }
     /** @return the value of the {@code renderMinor} field. */
-    @NativeType("int64_t")
-    public long renderMinor() { return nrenderMinor(address()); }
+    public @NativeType("int64_t") long renderMinor() { return nrenderMinor(address()); }
 
     /** Sets the specified value to the {@code sType} field. */
     public VkPhysicalDeviceDrmPropertiesEXT sType(@NativeType("VkStructureType") int value) { nsType(address(), value); return this; }
@@ -133,7 +125,6 @@ public class VkPhysicalDeviceDrmPropertiesEXT extends Struct<VkPhysicalDeviceDrm
     ) {
         sType(sType);
         pNext(pNext);
-
         return this;
     }
 
@@ -163,7 +154,7 @@ public class VkPhysicalDeviceDrmPropertiesEXT extends Struct<VkPhysicalDeviceDrm
 
     /** Returns a new {@code VkPhysicalDeviceDrmPropertiesEXT} instance allocated with {@link BufferUtils}. */
     public static VkPhysicalDeviceDrmPropertiesEXT create() {
-        ByteBuffer container = BufferUtils.createByteBuffer(SIZEOF);
+        var container = BufferUtils.createByteBuffer(SIZEOF);
         return new VkPhysicalDeviceDrmPropertiesEXT(memAddress(container), container);
     }
 
@@ -201,7 +192,7 @@ public class VkPhysicalDeviceDrmPropertiesEXT extends Struct<VkPhysicalDeviceDrm
      * @param capacity the buffer capacity
      */
     public static VkPhysicalDeviceDrmPropertiesEXT.Buffer create(int capacity) {
-        ByteBuffer container = __create(capacity, SIZEOF);
+        var container = __create(capacity, SIZEOF);
         return new Buffer(memAddress(container), container, -1, 0, capacity, capacity);
     }
 
@@ -260,21 +251,21 @@ public class VkPhysicalDeviceDrmPropertiesEXT extends Struct<VkPhysicalDeviceDrm
 
     // -----------------------------------
 
-    /** Unsafe version of {@link #sType}. */
+    /** Unsafe version of {@link #sType() sType}. */
     public static int nsType(long struct) { return memGetInt(struct + VkPhysicalDeviceDrmPropertiesEXT.STYPE); }
-    /** Unsafe version of {@link #pNext}. */
+    /** Unsafe version of {@link #pNext() pNext}. */
     public static long npNext(long struct) { return memGetAddress(struct + VkPhysicalDeviceDrmPropertiesEXT.PNEXT); }
-    /** Unsafe version of {@link #hasPrimary}. */
+    /** Unsafe version of {@link #hasPrimary() hasPrimary}. */
     public static int nhasPrimary(long struct) { return memGetInt(struct + VkPhysicalDeviceDrmPropertiesEXT.HASPRIMARY); }
-    /** Unsafe version of {@link #hasRender}. */
+    /** Unsafe version of {@link #hasRender() hasRender}. */
     public static int nhasRender(long struct) { return memGetInt(struct + VkPhysicalDeviceDrmPropertiesEXT.HASRENDER); }
-    /** Unsafe version of {@link #primaryMajor}. */
+    /** Unsafe version of {@link #primaryMajor() primaryMajor}. */
     public static long nprimaryMajor(long struct) { return memGetLong(struct + VkPhysicalDeviceDrmPropertiesEXT.PRIMARYMAJOR); }
-    /** Unsafe version of {@link #primaryMinor}. */
+    /** Unsafe version of {@link #primaryMinor() primaryMinor}. */
     public static long nprimaryMinor(long struct) { return memGetLong(struct + VkPhysicalDeviceDrmPropertiesEXT.PRIMARYMINOR); }
-    /** Unsafe version of {@link #renderMajor}. */
+    /** Unsafe version of {@link #renderMajor() renderMajor}. */
     public static long nrenderMajor(long struct) { return memGetLong(struct + VkPhysicalDeviceDrmPropertiesEXT.RENDERMAJOR); }
-    /** Unsafe version of {@link #renderMinor}. */
+    /** Unsafe version of {@link #renderMinor() renderMinor}. */
     public static long nrenderMinor(long struct) { return memGetLong(struct + VkPhysicalDeviceDrmPropertiesEXT.RENDERMINOR); }
 
     /** Unsafe version of {@link #sType(int) sType}. */
@@ -326,29 +317,21 @@ public class VkPhysicalDeviceDrmPropertiesEXT extends Struct<VkPhysicalDeviceDrm
         }
 
         /** @return the value of the {@code sType} field. */
-        @NativeType("VkStructureType")
-        public int sType() { return VkPhysicalDeviceDrmPropertiesEXT.nsType(address()); }
+        public @NativeType("VkStructureType") int sType() { return VkPhysicalDeviceDrmPropertiesEXT.nsType(address()); }
         /** @return the value of the {@code pNext} field. */
-        @NativeType("void *")
-        public long pNext() { return VkPhysicalDeviceDrmPropertiesEXT.npNext(address()); }
+        public @NativeType("void *") long pNext() { return VkPhysicalDeviceDrmPropertiesEXT.npNext(address()); }
         /** @return the value of the {@code hasPrimary} field. */
-        @NativeType("VkBool32")
-        public boolean hasPrimary() { return VkPhysicalDeviceDrmPropertiesEXT.nhasPrimary(address()) != 0; }
+        public @NativeType("VkBool32") boolean hasPrimary() { return VkPhysicalDeviceDrmPropertiesEXT.nhasPrimary(address()) != 0; }
         /** @return the value of the {@code hasRender} field. */
-        @NativeType("VkBool32")
-        public boolean hasRender() { return VkPhysicalDeviceDrmPropertiesEXT.nhasRender(address()) != 0; }
+        public @NativeType("VkBool32") boolean hasRender() { return VkPhysicalDeviceDrmPropertiesEXT.nhasRender(address()) != 0; }
         /** @return the value of the {@code primaryMajor} field. */
-        @NativeType("int64_t")
-        public long primaryMajor() { return VkPhysicalDeviceDrmPropertiesEXT.nprimaryMajor(address()); }
+        public @NativeType("int64_t") long primaryMajor() { return VkPhysicalDeviceDrmPropertiesEXT.nprimaryMajor(address()); }
         /** @return the value of the {@code primaryMinor} field. */
-        @NativeType("int64_t")
-        public long primaryMinor() { return VkPhysicalDeviceDrmPropertiesEXT.nprimaryMinor(address()); }
+        public @NativeType("int64_t") long primaryMinor() { return VkPhysicalDeviceDrmPropertiesEXT.nprimaryMinor(address()); }
         /** @return the value of the {@code renderMajor} field. */
-        @NativeType("int64_t")
-        public long renderMajor() { return VkPhysicalDeviceDrmPropertiesEXT.nrenderMajor(address()); }
+        public @NativeType("int64_t") long renderMajor() { return VkPhysicalDeviceDrmPropertiesEXT.nrenderMajor(address()); }
         /** @return the value of the {@code renderMinor} field. */
-        @NativeType("int64_t")
-        public long renderMinor() { return VkPhysicalDeviceDrmPropertiesEXT.nrenderMinor(address()); }
+        public @NativeType("int64_t") long renderMinor() { return VkPhysicalDeviceDrmPropertiesEXT.nrenderMinor(address()); }
 
         /** Sets the specified value to the {@code sType} field. */
         public VkPhysicalDeviceDrmPropertiesEXT.Buffer sType(@NativeType("VkStructureType") int value) { VkPhysicalDeviceDrmPropertiesEXT.nsType(address(), value); return this; }

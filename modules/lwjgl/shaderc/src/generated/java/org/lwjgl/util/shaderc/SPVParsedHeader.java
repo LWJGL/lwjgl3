@@ -41,7 +41,7 @@ public class SPVParsedHeader extends Struct<SPVParsedHeader> {
         RESERVED;
 
     static {
-        Layout layout = __struct(
+        var layout = __struct(
             __member(4),
             __member(4),
             __member(4),
@@ -75,24 +75,21 @@ public class SPVParsedHeader extends Struct<SPVParsedHeader> {
      * <p>The created instance holds a strong reference to the container object.</p>
      */
     public SPVParsedHeader(ByteBuffer container) {
-        super(memAddress(container), __checkContainer(container, SIZEOF));
+        __checkContainer(container, SIZEOF);
+        super(memAddress(container), container);
     }
 
     @Override
     public int sizeof() { return SIZEOF; }
 
     /** @return the value of the {@code magic} field. */
-    @NativeType("uint32_t")
-    public int magic() { return nmagic(address()); }
+    public @NativeType("uint32_t") int magic() { return nmagic(address()); }
     /** @return the value of the {@code version} field. */
-    @NativeType("uint32_t")
-    public int version() { return nversion(address()); }
+    public @NativeType("uint32_t") int version() { return nversion(address()); }
     /** @return the value of the {@code generator} field. */
-    @NativeType("uint32_t")
-    public int generator() { return ngenerator(address()); }
+    public @NativeType("uint32_t") int generator() { return ngenerator(address()); }
     /** @return the value of the {@code bound} field. */
-    @NativeType("uint32_t")
-    public int bound() { return nbound(address()); }
+    public @NativeType("uint32_t") int bound() { return nbound(address()); }
 
     // -----------------------------------
 
@@ -123,13 +120,13 @@ public class SPVParsedHeader extends Struct<SPVParsedHeader> {
 
     // -----------------------------------
 
-    /** Unsafe version of {@link #magic}. */
+    /** Unsafe version of {@link #magic() magic}. */
     public static int nmagic(long struct) { return memGetInt(struct + SPVParsedHeader.MAGIC); }
-    /** Unsafe version of {@link #version}. */
+    /** Unsafe version of {@link #version() version}. */
     public static int nversion(long struct) { return memGetInt(struct + SPVParsedHeader.VERSION); }
-    /** Unsafe version of {@link #generator}. */
+    /** Unsafe version of {@link #generator() generator}. */
     public static int ngenerator(long struct) { return memGetInt(struct + SPVParsedHeader.GENERATOR); }
-    /** Unsafe version of {@link #bound}. */
+    /** Unsafe version of {@link #bound() bound}. */
     public static int nbound(long struct) { return memGetInt(struct + SPVParsedHeader.BOUND); }
     static int nreserved(long struct) { return memGetInt(struct + SPVParsedHeader.RESERVED); }
 
@@ -177,17 +174,13 @@ public class SPVParsedHeader extends Struct<SPVParsedHeader> {
         }
 
         /** @return the value of the {@code magic} field. */
-        @NativeType("uint32_t")
-        public int magic() { return SPVParsedHeader.nmagic(address()); }
+        public @NativeType("uint32_t") int magic() { return SPVParsedHeader.nmagic(address()); }
         /** @return the value of the {@code version} field. */
-        @NativeType("uint32_t")
-        public int version() { return SPVParsedHeader.nversion(address()); }
+        public @NativeType("uint32_t") int version() { return SPVParsedHeader.nversion(address()); }
         /** @return the value of the {@code generator} field. */
-        @NativeType("uint32_t")
-        public int generator() { return SPVParsedHeader.ngenerator(address()); }
+        public @NativeType("uint32_t") int generator() { return SPVParsedHeader.ngenerator(address()); }
         /** @return the value of the {@code bound} field. */
-        @NativeType("uint32_t")
-        public int bound() { return SPVParsedHeader.nbound(address()); }
+        public @NativeType("uint32_t") int bound() { return SPVParsedHeader.nbound(address()); }
 
     }
 

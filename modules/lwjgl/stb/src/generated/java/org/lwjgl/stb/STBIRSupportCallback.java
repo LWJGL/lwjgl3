@@ -8,41 +8,31 @@ package org.lwjgl.stb;
 import org.jspecify.annotations.*;
 
 import org.lwjgl.system.*;
+import org.lwjgl.system.ffm.*;
 
 import static org.lwjgl.system.MemoryUtil.*;
+import static org.lwjgl.system.ffm.FFM.*;
 
 /** Callback function: {@link #invoke stbir__support_callback *} */
-public abstract class STBIRSupportCallback extends Callback implements STBIRSupportCallbackI {
+@FunctionalInterface
+@NativeType("stbir__support_callback *")
+public interface STBIRSupportCallback extends Callback {
 
-    /**
-     * Creates a {@code STBIRSupportCallback} instance from the specified function pointer.
-     *
-     * @return the new {@code STBIRSupportCallback}
-     */
-    public static STBIRSupportCallback create(long functionPointer) { return create(Callback.get(functionPointer), functionPointer); }
+    UpcallBinder<STBIRSupportCallback> $ = ffmUpcall(STBIRSupportCallback.class, STB.LazyInit.BINDER_CONFIG);
+
+    @Override
+    default UpcallBinder<STBIRSupportCallback> binder() { return $; }
+
+    /** Creates a {@code STBIRSupportCallback} instance from the specified function pointer. */
+    static STBIRSupportCallback create(long functionPointer) { return $.container(Upcalls.get(functionPointer), functionPointer); }
 
     /** Like {@link #create(long) create}, but returns {@code null} if {@code functionPointer} is {@code NULL}. */
-    public static @Nullable STBIRSupportCallback createSafe(long functionPointer) { return functionPointer == NULL ? null : create(functionPointer); }
+    static @Nullable STBIRSupportCallback createSafe(long functionPointer) { return functionPointer == NULL ? null : create(functionPointer); }
 
-    /** Creates a {@code STBIRSupportCallback} instance that delegates to the specified {@code STBIRSupportCallbackI} instance. */
-    public static STBIRSupportCallback create(STBIRSupportCallbackI instance) { return create(instance, instance.address()); }
+    /** Creates a {@code STBIRSupportCallback} instance that delegates to the specified callback. */
+    static STBIRSupportCallback create(STBIRSupportCallback instance) { return $.container(instance, instance.address()); }
 
-    private static STBIRSupportCallback create(STBIRSupportCallbackI instance, long functionPointer) {
-        return instance instanceof STBIRSupportCallback
-            ? (STBIRSupportCallback)instance
-            : new STBIRSupportCallback(functionPointer) {
-                @Override public float invoke(float scale, long user_data) {
-                    return instance.invoke(scale, user_data);
-                }
-            };
-    }
-
-    protected STBIRSupportCallback() {
-        super(DESCRIPTOR);
-    }
-
-    STBIRSupportCallback(long functionPointer) {
-        super(functionPointer);
-    }
+    /** {@code float (* stbir__support_callback *) (float scale, void * user_data)} */
+    float invoke(float scale, @FFMPointer @NativeType("void *") long user_data);
 
 }

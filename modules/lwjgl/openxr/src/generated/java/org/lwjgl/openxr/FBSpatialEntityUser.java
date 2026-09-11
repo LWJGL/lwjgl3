@@ -5,17 +5,28 @@
  */
 package org.lwjgl.openxr;
 
+import java.lang.foreign.*;
 import java.nio.*;
 
 import org.lwjgl.*;
-
 import org.lwjgl.system.*;
+import org.lwjgl.system.ffm.*;
 
 import static org.lwjgl.system.Checks.*;
-import static org.lwjgl.system.JNI.*;
 import static org.lwjgl.system.MemoryUtil.*;
+import static org.lwjgl.system.ffm.FFM.*;
 
 public class FBSpatialEntityUser {
+
+    public static final Binding $ = ffmGenerate(Binding.class, XR.LIBRARY_CONFIG);
+
+    @FFMFunctionAddress
+    @FFMPrefix("xr")
+    public interface Binding {
+        int CreateSpaceUserFB(MemorySegment __functionAddress, @FFMPointer long session, @FFMPointer long info, @FFMPointer long user);
+        int GetSpaceUserIdFB(MemorySegment __functionAddress, @FFMPointer long user, @FFMPointer long userId);
+        int DestroySpaceUserFB(MemorySegment __functionAddress, @FFMPointer long user);
+    }
 
     public static final int XR_FB_spatial_entity_user_SPEC_VERSION = 1;
 
@@ -33,16 +44,12 @@ public class FBSpatialEntityUser {
 
     /** {@code XrResult xrCreateSpaceUserFB(XrSession session, XrSpaceUserCreateInfoFB const * info, XrSpaceUserFB * user)} */
     public static int nxrCreateSpaceUserFB(XrSession session, long info, long user) {
-        long __functionAddress = session.getCapabilities().xrCreateSpaceUserFB;
-        if (CHECKS) {
-            check(__functionAddress);
-        }
-        return callPPPI(session.address(), info, user, __functionAddress);
+        var __functionAddress = session.capabilities().xrCreateSpaceUserFB;
+        return $.CreateSpaceUserFB(__functionAddress, session.address(), info, user);
     }
 
     /** {@code XrResult xrCreateSpaceUserFB(XrSession session, XrSpaceUserCreateInfoFB const * info, XrSpaceUserFB * user)} */
-    @NativeType("XrResult")
-    public static int xrCreateSpaceUserFB(XrSession session, @NativeType("XrSpaceUserCreateInfoFB const *") XrSpaceUserCreateInfoFB info, @NativeType("XrSpaceUserFB *") PointerBuffer user) {
+    public static @NativeType("XrResult") int xrCreateSpaceUserFB(XrSession session, @NativeType("XrSpaceUserCreateInfoFB const *") XrSpaceUserCreateInfoFB info, @NativeType("XrSpaceUserFB *") PointerBuffer user) {
         if (CHECKS) {
             check(user, 1);
         }
@@ -53,16 +60,12 @@ public class FBSpatialEntityUser {
 
     /** {@code XrResult xrGetSpaceUserIdFB(XrSpaceUserFB user, XrSpaceUserIdFB * userId)} */
     public static int nxrGetSpaceUserIdFB(XrSpaceUserFB user, long userId) {
-        long __functionAddress = user.getCapabilities().xrGetSpaceUserIdFB;
-        if (CHECKS) {
-            check(__functionAddress);
-        }
-        return callPPI(user.address(), userId, __functionAddress);
+        var __functionAddress = user.capabilities().xrGetSpaceUserIdFB;
+        return $.GetSpaceUserIdFB(__functionAddress, user.address(), userId);
     }
 
     /** {@code XrResult xrGetSpaceUserIdFB(XrSpaceUserFB user, XrSpaceUserIdFB * userId)} */
-    @NativeType("XrResult")
-    public static int xrGetSpaceUserIdFB(XrSpaceUserFB user, @NativeType("XrSpaceUserIdFB *") LongBuffer userId) {
+    public static @NativeType("XrResult") int xrGetSpaceUserIdFB(XrSpaceUserFB user, @NativeType("XrSpaceUserIdFB *") LongBuffer userId) {
         if (CHECKS) {
             check(userId, 1);
         }
@@ -72,13 +75,9 @@ public class FBSpatialEntityUser {
     // --- [ xrDestroySpaceUserFB ] ---
 
     /** {@code XrResult xrDestroySpaceUserFB(XrSpaceUserFB user)} */
-    @NativeType("XrResult")
-    public static int xrDestroySpaceUserFB(XrSpaceUserFB user) {
-        long __functionAddress = user.getCapabilities().xrDestroySpaceUserFB;
-        if (CHECKS) {
-            check(__functionAddress);
-        }
-        return callPI(user.address(), __functionAddress);
+    public static @NativeType("XrResult") int xrDestroySpaceUserFB(XrSpaceUserFB user) {
+        var __functionAddress = user.capabilities().xrDestroySpaceUserFB;
+        return $.DestroySpaceUserFB(__functionAddress, user.address());
     }
 
 }

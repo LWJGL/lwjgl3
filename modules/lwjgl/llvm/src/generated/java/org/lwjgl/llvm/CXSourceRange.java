@@ -11,10 +11,12 @@ import java.nio.*;
 
 import org.lwjgl.*;
 import org.lwjgl.system.*;
+import org.lwjgl.system.Struct;
+import org.lwjgl.system.ffm.*;
 
 import static org.lwjgl.system.Checks.*;
 import static org.lwjgl.system.MemoryUtil.*;
-import static org.lwjgl.system.MemoryStack.*;
+import static org.lwjgl.system.ffm.FFM.*;
 
 /**
  * <pre>{@code
@@ -39,7 +41,7 @@ public class CXSourceRange extends Struct<CXSourceRange> implements NativeResour
         END_INT_DATA;
 
     static {
-        Layout layout = __struct(
+        var layout = __struct(
             __array(POINTER_SIZE, 2),
             __member(4),
             __member(4)
@@ -52,6 +54,16 @@ public class CXSourceRange extends Struct<CXSourceRange> implements NativeResour
         BEGIN_INT_DATA = layout.offsetof(1);
         END_INT_DATA = layout.offsetof(2);
     }
+
+    /** Native layout model for by-value calls. */
+    public interface FFM {}
+
+    /** The FFM binder for this struct. */
+    public static final StructBinder<FFM> $ = ffmStruct(FFM.class, LLVMCore.LazyInit.BINDER_CONFIG)
+        .m("ptr_data", opaque.p().array(2))
+        .m("begin_int_data", uint32_t)
+        .m("end_int_data", uint32_t)
+        .build();
 
     protected CXSourceRange(long address, @Nullable ByteBuffer container) {
         super(address, container);
@@ -69,24 +81,21 @@ public class CXSourceRange extends Struct<CXSourceRange> implements NativeResour
      * <p>The created instance holds a strong reference to the container object.</p>
      */
     public CXSourceRange(ByteBuffer container) {
-        super(memAddress(container), __checkContainer(container, SIZEOF));
+        __checkContainer(container, SIZEOF);
+        super(memAddress(container), container);
     }
 
     @Override
     public int sizeof() { return SIZEOF; }
 
     /** @return a {@link PointerBuffer} view of the {@code ptr_data} field. */
-    @NativeType("void const *[2]")
-    public PointerBuffer ptr_data() { return nptr_data(address()); }
+    public @NativeType("void const *[2]") PointerBuffer ptr_data() { return nptr_data(address()); }
     /** @return the value at the specified index of the {@code ptr_data} field. */
-    @NativeType("void const *")
-    public long ptr_data(int index) { return nptr_data(address(), index); }
+    public @NativeType("void const *") long ptr_data(int index) { return nptr_data(address(), index); }
     /** @return the value of the {@code begin_int_data} field. */
-    @NativeType("unsigned")
-    public int begin_int_data() { return nbegin_int_data(address()); }
+    public @NativeType("unsigned") int begin_int_data() { return nbegin_int_data(address()); }
     /** @return the value of the {@code end_int_data} field. */
-    @NativeType("unsigned")
-    public int end_int_data() { return nend_int_data(address()); }
+    public @NativeType("unsigned") int end_int_data() { return nend_int_data(address()); }
 
     // -----------------------------------
 
@@ -102,7 +111,7 @@ public class CXSourceRange extends Struct<CXSourceRange> implements NativeResour
 
     /** Returns a new {@code CXSourceRange} instance allocated with {@link BufferUtils}. */
     public static CXSourceRange create() {
-        ByteBuffer container = BufferUtils.createByteBuffer(SIZEOF);
+        var container = BufferUtils.createByteBuffer(SIZEOF);
         return new CXSourceRange(memAddress(container), container);
     }
 
@@ -140,7 +149,7 @@ public class CXSourceRange extends Struct<CXSourceRange> implements NativeResour
      * @param capacity the buffer capacity
      */
     public static CXSourceRange.Buffer create(int capacity) {
-        ByteBuffer container = __create(capacity, SIZEOF);
+        var container = __create(capacity, SIZEOF);
         return new Buffer(memAddress(container), container, -1, 0, capacity, capacity);
     }
 
@@ -199,15 +208,13 @@ public class CXSourceRange extends Struct<CXSourceRange> implements NativeResour
 
     // -----------------------------------
 
-    /** Unsafe version of {@link #ptr_data}. */
+    /** Unsafe version of {@link #ptr_data() ptr_data}. */
     public static PointerBuffer nptr_data(long struct) { return memPointerBuffer(struct + CXSourceRange.PTR_DATA, 2); }
     /** Unsafe version of {@link #ptr_data(int) ptr_data}. */
-    public static long nptr_data(long struct, int index) {
-        return memGetAddress(struct + CXSourceRange.PTR_DATA + check(index, 2) * POINTER_SIZE);
-    }
-    /** Unsafe version of {@link #begin_int_data}. */
+    public static long nptr_data(long struct, int index) { return memGetAddress(struct + CXSourceRange.PTR_DATA + check(index, 2) * POINTER_SIZE); }
+    /** Unsafe version of {@link #begin_int_data() begin_int_data}. */
     public static int nbegin_int_data(long struct) { return memGetInt(struct + CXSourceRange.BEGIN_INT_DATA); }
-    /** Unsafe version of {@link #end_int_data}. */
+    /** Unsafe version of {@link #end_int_data() end_int_data}. */
     public static int nend_int_data(long struct) { return memGetInt(struct + CXSourceRange.END_INT_DATA); }
 
     // -----------------------------------
@@ -254,17 +261,13 @@ public class CXSourceRange extends Struct<CXSourceRange> implements NativeResour
         }
 
         /** @return a {@link PointerBuffer} view of the {@code ptr_data} field. */
-        @NativeType("void const *[2]")
-        public PointerBuffer ptr_data() { return CXSourceRange.nptr_data(address()); }
+        public @NativeType("void const *[2]") PointerBuffer ptr_data() { return CXSourceRange.nptr_data(address()); }
         /** @return the value at the specified index of the {@code ptr_data} field. */
-        @NativeType("void const *")
-        public long ptr_data(int index) { return CXSourceRange.nptr_data(address(), index); }
+        public @NativeType("void const *") long ptr_data(int index) { return CXSourceRange.nptr_data(address(), index); }
         /** @return the value of the {@code begin_int_data} field. */
-        @NativeType("unsigned")
-        public int begin_int_data() { return CXSourceRange.nbegin_int_data(address()); }
+        public @NativeType("unsigned") int begin_int_data() { return CXSourceRange.nbegin_int_data(address()); }
         /** @return the value of the {@code end_int_data} field. */
-        @NativeType("unsigned")
-        public int end_int_data() { return CXSourceRange.nend_int_data(address()); }
+        public @NativeType("unsigned") int end_int_data() { return CXSourceRange.nend_int_data(address()); }
 
     }
 

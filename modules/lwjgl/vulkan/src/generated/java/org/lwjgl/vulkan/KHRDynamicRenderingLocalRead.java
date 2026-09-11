@@ -5,12 +5,23 @@
  */
 package org.lwjgl.vulkan;
 
-import org.lwjgl.system.*;
+import java.lang.foreign.*;
 
-import static org.lwjgl.system.Checks.*;
-import static org.lwjgl.system.JNI.*;
+import org.lwjgl.system.*;
+import org.lwjgl.system.ffm.*;
+
+import static org.lwjgl.system.ffm.FFM.*;
 
 public class KHRDynamicRenderingLocalRead {
+
+    public static final Binding $ = ffmGenerate(Binding.class, VK.LIBRARY_CONFIG);
+
+    @FFMFunctionAddress
+    @FFMPrefix("vk")
+    public interface Binding {
+        void CmdSetRenderingAttachmentLocationsKHR(MemorySegment __functionAddress, @FFMPointer long commandBuffer, @FFMPointer long pLocationInfo);
+        void CmdSetRenderingInputAttachmentIndicesKHR(MemorySegment __functionAddress, @FFMPointer long commandBuffer, @FFMPointer long pInputAttachmentIndexInfo);
+    }
 
     public static final int VK_KHR_DYNAMIC_RENDERING_LOCAL_READ_SPEC_VERSION = 1;
 
@@ -31,11 +42,8 @@ public class KHRDynamicRenderingLocalRead {
 
     /** {@code void vkCmdSetRenderingAttachmentLocationsKHR(VkCommandBuffer commandBuffer, VkRenderingAttachmentLocationInfo const * pLocationInfo)} */
     public static void nvkCmdSetRenderingAttachmentLocationsKHR(VkCommandBuffer commandBuffer, long pLocationInfo) {
-        long __functionAddress = commandBuffer.getCapabilities().vkCmdSetRenderingAttachmentLocationsKHR;
-        if (CHECKS) {
-            check(__functionAddress);
-        }
-        callPPV(commandBuffer.address(), pLocationInfo, __functionAddress);
+        var __functionAddress = commandBuffer.capabilities().vkCmdSetRenderingAttachmentLocationsKHR;
+        $.CmdSetRenderingAttachmentLocationsKHR(__functionAddress, commandBuffer.address(), pLocationInfo);
     }
 
     /** {@code void vkCmdSetRenderingAttachmentLocationsKHR(VkCommandBuffer commandBuffer, VkRenderingAttachmentLocationInfo const * pLocationInfo)} */
@@ -47,11 +55,8 @@ public class KHRDynamicRenderingLocalRead {
 
     /** {@code void vkCmdSetRenderingInputAttachmentIndicesKHR(VkCommandBuffer commandBuffer, VkRenderingInputAttachmentIndexInfo const * pInputAttachmentIndexInfo)} */
     public static void nvkCmdSetRenderingInputAttachmentIndicesKHR(VkCommandBuffer commandBuffer, long pInputAttachmentIndexInfo) {
-        long __functionAddress = commandBuffer.getCapabilities().vkCmdSetRenderingInputAttachmentIndicesKHR;
-        if (CHECKS) {
-            check(__functionAddress);
-        }
-        callPPV(commandBuffer.address(), pInputAttachmentIndexInfo, __functionAddress);
+        var __functionAddress = commandBuffer.capabilities().vkCmdSetRenderingInputAttachmentIndicesKHR;
+        $.CmdSetRenderingInputAttachmentIndicesKHR(__functionAddress, commandBuffer.address(), pInputAttachmentIndexInfo);
     }
 
     /** {@code void vkCmdSetRenderingInputAttachmentIndicesKHR(VkCommandBuffer commandBuffer, VkRenderingInputAttachmentIndexInfo const * pInputAttachmentIndexInfo)} */

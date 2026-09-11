@@ -10,7 +10,6 @@ import java.nio.*;
 import org.lwjgl.system.*;
 
 import static org.lwjgl.system.Checks.*;
-import static org.lwjgl.system.JNI.*;
 import static org.lwjgl.system.MemoryStack.*;
 import static org.lwjgl.system.MemoryUtil.*;
 
@@ -43,11 +42,11 @@ public class ARBOcclusionQuery {
     }
 
     /** {@code void glGenQueriesARB(GLsizei n, GLuint * ids)} */
-    @NativeType("void")
-    public static int glGenQueriesARB() {
-        MemoryStack stack = stackGet(); int stackPointer = stack.getPointer();
+    public static @NativeType("void") int glGenQueriesARB() {
+        var stack = stackGet();
+        var stackPointer = stack.getPointer();
         try {
-            IntBuffer ids = stack.callocInt(1);
+            var ids = stack.callocInt(1);
             nglGenQueriesARB(1, memAddress(ids));
             return ids.get(0);
         } finally {
@@ -67,9 +66,10 @@ public class ARBOcclusionQuery {
 
     /** {@code void glDeleteQueriesARB(GLsizei n, GLuint const * ids)} */
     public static void glDeleteQueriesARB(@NativeType("GLuint const *") int id) {
-        MemoryStack stack = stackGet(); int stackPointer = stack.getPointer();
+        var stack = stackGet();
+        var stackPointer = stack.getPointer();
         try {
-            IntBuffer ids = stack.ints(id);
+            var ids = stack.ints(id);
             nglDeleteQueriesARB(1, memAddress(ids));
         } finally {
             stack.setPointer(stackPointer);
@@ -79,8 +79,7 @@ public class ARBOcclusionQuery {
     // --- [ glIsQueryARB ] ---
 
     /** {@code GLboolean glIsQueryARB(GLuint id)} */
-    @NativeType("GLboolean")
-    public static native boolean glIsQueryARB(@NativeType("GLuint") int id);
+    public static native @NativeType("GLboolean") boolean glIsQueryARB(@NativeType("GLuint") int id);
 
     // --- [ glBeginQueryARB ] ---
 
@@ -106,11 +105,11 @@ public class ARBOcclusionQuery {
     }
 
     /** {@code void glGetQueryivARB(GLenum target, GLenum pname, GLint * params)} */
-    @NativeType("void")
-    public static int glGetQueryiARB(@NativeType("GLenum") int target, @NativeType("GLenum") int pname) {
-        MemoryStack stack = stackGet(); int stackPointer = stack.getPointer();
+    public static @NativeType("void") int glGetQueryiARB(@NativeType("GLenum") int target, @NativeType("GLenum") int pname) {
+        var stack = stackGet();
+        var stackPointer = stack.getPointer();
         try {
-            IntBuffer params = stack.callocInt(1);
+            var params = stack.callocInt(1);
             nglGetQueryivARB(target, pname, memAddress(params));
             return params.get(0);
         } finally {
@@ -137,11 +136,11 @@ public class ARBOcclusionQuery {
     }
 
     /** {@code void glGetQueryObjectivARB(GLuint id, GLenum pname, GLint * params)} */
-    @NativeType("void")
-    public static int glGetQueryObjectiARB(@NativeType("GLuint") int id, @NativeType("GLenum") int pname) {
-        MemoryStack stack = stackGet(); int stackPointer = stack.getPointer();
+    public static @NativeType("void") int glGetQueryObjectiARB(@NativeType("GLuint") int id, @NativeType("GLenum") int pname) {
+        var stack = stackGet();
+        var stackPointer = stack.getPointer();
         try {
-            IntBuffer params = stack.callocInt(1);
+            var params = stack.callocInt(1);
             nglGetQueryObjectivARB(id, pname, memAddress(params));
             return params.get(0);
         } finally {
@@ -168,64 +167,16 @@ public class ARBOcclusionQuery {
     }
 
     /** {@code void glGetQueryObjectuivARB(GLuint id, GLenum pname, GLuint * params)} */
-    @NativeType("void")
-    public static int glGetQueryObjectuiARB(@NativeType("GLuint") int id, @NativeType("GLenum") int pname) {
-        MemoryStack stack = stackGet(); int stackPointer = stack.getPointer();
+    public static @NativeType("void") int glGetQueryObjectuiARB(@NativeType("GLuint") int id, @NativeType("GLenum") int pname) {
+        var stack = stackGet();
+        var stackPointer = stack.getPointer();
         try {
-            IntBuffer params = stack.callocInt(1);
+            var params = stack.callocInt(1);
             nglGetQueryObjectuivARB(id, pname, memAddress(params));
             return params.get(0);
         } finally {
             stack.setPointer(stackPointer);
         }
-    }
-
-    /** {@code void glGenQueriesARB(GLsizei n, GLuint * ids)} */
-    public static void glGenQueriesARB(@NativeType("GLuint *") int[] ids) {
-        long __functionAddress = GL.getICD().glGenQueriesARB;
-        if (CHECKS) {
-            check(__functionAddress);
-        }
-        callPV(ids.length, ids, __functionAddress);
-    }
-
-    /** {@code void glDeleteQueriesARB(GLsizei n, GLuint const * ids)} */
-    public static void glDeleteQueriesARB(@NativeType("GLuint const *") int[] ids) {
-        long __functionAddress = GL.getICD().glDeleteQueriesARB;
-        if (CHECKS) {
-            check(__functionAddress);
-        }
-        callPV(ids.length, ids, __functionAddress);
-    }
-
-    /** {@code void glGetQueryivARB(GLenum target, GLenum pname, GLint * params)} */
-    public static void glGetQueryivARB(@NativeType("GLenum") int target, @NativeType("GLenum") int pname, @NativeType("GLint *") int[] params) {
-        long __functionAddress = GL.getICD().glGetQueryivARB;
-        if (CHECKS) {
-            check(__functionAddress);
-            check(params, 1);
-        }
-        callPV(target, pname, params, __functionAddress);
-    }
-
-    /** {@code void glGetQueryObjectivARB(GLuint id, GLenum pname, GLint * params)} */
-    public static void glGetQueryObjectivARB(@NativeType("GLuint") int id, @NativeType("GLenum") int pname, @NativeType("GLint *") int[] params) {
-        long __functionAddress = GL.getICD().glGetQueryObjectivARB;
-        if (CHECKS) {
-            check(__functionAddress);
-            check(params, 1);
-        }
-        callPV(id, pname, params, __functionAddress);
-    }
-
-    /** {@code void glGetQueryObjectuivARB(GLuint id, GLenum pname, GLuint * params)} */
-    public static void glGetQueryObjectuivARB(@NativeType("GLuint") int id, @NativeType("GLenum") int pname, @NativeType("GLuint *") int[] params) {
-        long __functionAddress = GL.getICD().glGetQueryObjectuivARB;
-        if (CHECKS) {
-            check(__functionAddress);
-            check(params, 1);
-        }
-        callPV(id, pname, params, __functionAddress);
     }
 
 }

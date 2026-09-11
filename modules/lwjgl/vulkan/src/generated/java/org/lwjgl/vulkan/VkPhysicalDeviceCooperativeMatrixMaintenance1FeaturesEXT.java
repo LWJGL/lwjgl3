@@ -13,7 +13,6 @@ import org.lwjgl.*;
 import org.lwjgl.system.*;
 
 import static org.lwjgl.system.MemoryUtil.*;
-import static org.lwjgl.system.MemoryStack.*;
 
 /**
  * <pre>{@code
@@ -46,7 +45,7 @@ public class VkPhysicalDeviceCooperativeMatrixMaintenance1FeaturesEXT extends St
         COOPERATIVEMATRIXGETCOORDINATE;
 
     static {
-        Layout layout = __struct(
+        var layout = __struct(
             __member(4),
             __member(POINTER_SIZE),
             __member(4),
@@ -84,33 +83,27 @@ public class VkPhysicalDeviceCooperativeMatrixMaintenance1FeaturesEXT extends St
      * <p>The created instance holds a strong reference to the container object.</p>
      */
     public VkPhysicalDeviceCooperativeMatrixMaintenance1FeaturesEXT(ByteBuffer container) {
-        super(memAddress(container), __checkContainer(container, SIZEOF));
+        __checkContainer(container, SIZEOF);
+        super(memAddress(container), container);
     }
 
     @Override
     public int sizeof() { return SIZEOF; }
 
     /** @return the value of the {@code sType} field. */
-    @NativeType("VkStructureType")
-    public int sType() { return nsType(address()); }
+    public @NativeType("VkStructureType") int sType() { return nsType(address()); }
     /** @return the value of the {@code pNext} field. */
-    @NativeType("void *")
-    public long pNext() { return npNext(address()); }
+    public @NativeType("void *") long pNext() { return npNext(address()); }
     /** @return the value of the {@code cooperativeMatrixProperties2} field. */
-    @NativeType("VkBool32")
-    public boolean cooperativeMatrixProperties2() { return ncooperativeMatrixProperties2(address()) != 0; }
+    public @NativeType("VkBool32") boolean cooperativeMatrixProperties2() { return ncooperativeMatrixProperties2(address()) != 0; }
     /** @return the value of the {@code cooperativeMatrixReductions} field. */
-    @NativeType("VkBool32")
-    public boolean cooperativeMatrixReductions() { return ncooperativeMatrixReductions(address()) != 0; }
+    public @NativeType("VkBool32") boolean cooperativeMatrixReductions() { return ncooperativeMatrixReductions(address()) != 0; }
     /** @return the value of the {@code cooperativeMatrixConversions} field. */
-    @NativeType("VkBool32")
-    public boolean cooperativeMatrixConversions() { return ncooperativeMatrixConversions(address()) != 0; }
+    public @NativeType("VkBool32") boolean cooperativeMatrixConversions() { return ncooperativeMatrixConversions(address()) != 0; }
     /** @return the value of the {@code cooperativeMatrixPerElementOperations} field. */
-    @NativeType("VkBool32")
-    public boolean cooperativeMatrixPerElementOperations() { return ncooperativeMatrixPerElementOperations(address()) != 0; }
+    public @NativeType("VkBool32") boolean cooperativeMatrixPerElementOperations() { return ncooperativeMatrixPerElementOperations(address()) != 0; }
     /** @return the value of the {@code cooperativeMatrixGetCoordinate} field. */
-    @NativeType("VkBool32")
-    public boolean cooperativeMatrixGetCoordinate() { return ncooperativeMatrixGetCoordinate(address()) != 0; }
+    public @NativeType("VkBool32") boolean cooperativeMatrixGetCoordinate() { return ncooperativeMatrixGetCoordinate(address()) != 0; }
 
     /** Sets the specified value to the {@code sType} field. */
     public VkPhysicalDeviceCooperativeMatrixMaintenance1FeaturesEXT sType(@NativeType("VkStructureType") int value) { nsType(address(), value); return this; }
@@ -146,7 +139,6 @@ public class VkPhysicalDeviceCooperativeMatrixMaintenance1FeaturesEXT extends St
         cooperativeMatrixConversions(cooperativeMatrixConversions);
         cooperativeMatrixPerElementOperations(cooperativeMatrixPerElementOperations);
         cooperativeMatrixGetCoordinate(cooperativeMatrixGetCoordinate);
-
         return this;
     }
 
@@ -176,7 +168,7 @@ public class VkPhysicalDeviceCooperativeMatrixMaintenance1FeaturesEXT extends St
 
     /** Returns a new {@code VkPhysicalDeviceCooperativeMatrixMaintenance1FeaturesEXT} instance allocated with {@link BufferUtils}. */
     public static VkPhysicalDeviceCooperativeMatrixMaintenance1FeaturesEXT create() {
-        ByteBuffer container = BufferUtils.createByteBuffer(SIZEOF);
+        var container = BufferUtils.createByteBuffer(SIZEOF);
         return new VkPhysicalDeviceCooperativeMatrixMaintenance1FeaturesEXT(memAddress(container), container);
     }
 
@@ -214,7 +206,7 @@ public class VkPhysicalDeviceCooperativeMatrixMaintenance1FeaturesEXT extends St
      * @param capacity the buffer capacity
      */
     public static VkPhysicalDeviceCooperativeMatrixMaintenance1FeaturesEXT.Buffer create(int capacity) {
-        ByteBuffer container = __create(capacity, SIZEOF);
+        var container = __create(capacity, SIZEOF);
         return new Buffer(memAddress(container), container, -1, 0, capacity, capacity);
     }
 
@@ -273,19 +265,19 @@ public class VkPhysicalDeviceCooperativeMatrixMaintenance1FeaturesEXT extends St
 
     // -----------------------------------
 
-    /** Unsafe version of {@link #sType}. */
+    /** Unsafe version of {@link #sType() sType}. */
     public static int nsType(long struct) { return memGetInt(struct + VkPhysicalDeviceCooperativeMatrixMaintenance1FeaturesEXT.STYPE); }
-    /** Unsafe version of {@link #pNext}. */
+    /** Unsafe version of {@link #pNext() pNext}. */
     public static long npNext(long struct) { return memGetAddress(struct + VkPhysicalDeviceCooperativeMatrixMaintenance1FeaturesEXT.PNEXT); }
-    /** Unsafe version of {@link #cooperativeMatrixProperties2}. */
+    /** Unsafe version of {@link #cooperativeMatrixProperties2() cooperativeMatrixProperties2}. */
     public static int ncooperativeMatrixProperties2(long struct) { return memGetInt(struct + VkPhysicalDeviceCooperativeMatrixMaintenance1FeaturesEXT.COOPERATIVEMATRIXPROPERTIES2); }
-    /** Unsafe version of {@link #cooperativeMatrixReductions}. */
+    /** Unsafe version of {@link #cooperativeMatrixReductions() cooperativeMatrixReductions}. */
     public static int ncooperativeMatrixReductions(long struct) { return memGetInt(struct + VkPhysicalDeviceCooperativeMatrixMaintenance1FeaturesEXT.COOPERATIVEMATRIXREDUCTIONS); }
-    /** Unsafe version of {@link #cooperativeMatrixConversions}. */
+    /** Unsafe version of {@link #cooperativeMatrixConversions() cooperativeMatrixConversions}. */
     public static int ncooperativeMatrixConversions(long struct) { return memGetInt(struct + VkPhysicalDeviceCooperativeMatrixMaintenance1FeaturesEXT.COOPERATIVEMATRIXCONVERSIONS); }
-    /** Unsafe version of {@link #cooperativeMatrixPerElementOperations}. */
+    /** Unsafe version of {@link #cooperativeMatrixPerElementOperations() cooperativeMatrixPerElementOperations}. */
     public static int ncooperativeMatrixPerElementOperations(long struct) { return memGetInt(struct + VkPhysicalDeviceCooperativeMatrixMaintenance1FeaturesEXT.COOPERATIVEMATRIXPERELEMENTOPERATIONS); }
-    /** Unsafe version of {@link #cooperativeMatrixGetCoordinate}. */
+    /** Unsafe version of {@link #cooperativeMatrixGetCoordinate() cooperativeMatrixGetCoordinate}. */
     public static int ncooperativeMatrixGetCoordinate(long struct) { return memGetInt(struct + VkPhysicalDeviceCooperativeMatrixMaintenance1FeaturesEXT.COOPERATIVEMATRIXGETCOORDINATE); }
 
     /** Unsafe version of {@link #sType(int) sType}. */
@@ -347,26 +339,19 @@ public class VkPhysicalDeviceCooperativeMatrixMaintenance1FeaturesEXT extends St
         }
 
         /** @return the value of the {@code sType} field. */
-        @NativeType("VkStructureType")
-        public int sType() { return VkPhysicalDeviceCooperativeMatrixMaintenance1FeaturesEXT.nsType(address()); }
+        public @NativeType("VkStructureType") int sType() { return VkPhysicalDeviceCooperativeMatrixMaintenance1FeaturesEXT.nsType(address()); }
         /** @return the value of the {@code pNext} field. */
-        @NativeType("void *")
-        public long pNext() { return VkPhysicalDeviceCooperativeMatrixMaintenance1FeaturesEXT.npNext(address()); }
+        public @NativeType("void *") long pNext() { return VkPhysicalDeviceCooperativeMatrixMaintenance1FeaturesEXT.npNext(address()); }
         /** @return the value of the {@code cooperativeMatrixProperties2} field. */
-        @NativeType("VkBool32")
-        public boolean cooperativeMatrixProperties2() { return VkPhysicalDeviceCooperativeMatrixMaintenance1FeaturesEXT.ncooperativeMatrixProperties2(address()) != 0; }
+        public @NativeType("VkBool32") boolean cooperativeMatrixProperties2() { return VkPhysicalDeviceCooperativeMatrixMaintenance1FeaturesEXT.ncooperativeMatrixProperties2(address()) != 0; }
         /** @return the value of the {@code cooperativeMatrixReductions} field. */
-        @NativeType("VkBool32")
-        public boolean cooperativeMatrixReductions() { return VkPhysicalDeviceCooperativeMatrixMaintenance1FeaturesEXT.ncooperativeMatrixReductions(address()) != 0; }
+        public @NativeType("VkBool32") boolean cooperativeMatrixReductions() { return VkPhysicalDeviceCooperativeMatrixMaintenance1FeaturesEXT.ncooperativeMatrixReductions(address()) != 0; }
         /** @return the value of the {@code cooperativeMatrixConversions} field. */
-        @NativeType("VkBool32")
-        public boolean cooperativeMatrixConversions() { return VkPhysicalDeviceCooperativeMatrixMaintenance1FeaturesEXT.ncooperativeMatrixConversions(address()) != 0; }
+        public @NativeType("VkBool32") boolean cooperativeMatrixConversions() { return VkPhysicalDeviceCooperativeMatrixMaintenance1FeaturesEXT.ncooperativeMatrixConversions(address()) != 0; }
         /** @return the value of the {@code cooperativeMatrixPerElementOperations} field. */
-        @NativeType("VkBool32")
-        public boolean cooperativeMatrixPerElementOperations() { return VkPhysicalDeviceCooperativeMatrixMaintenance1FeaturesEXT.ncooperativeMatrixPerElementOperations(address()) != 0; }
+        public @NativeType("VkBool32") boolean cooperativeMatrixPerElementOperations() { return VkPhysicalDeviceCooperativeMatrixMaintenance1FeaturesEXT.ncooperativeMatrixPerElementOperations(address()) != 0; }
         /** @return the value of the {@code cooperativeMatrixGetCoordinate} field. */
-        @NativeType("VkBool32")
-        public boolean cooperativeMatrixGetCoordinate() { return VkPhysicalDeviceCooperativeMatrixMaintenance1FeaturesEXT.ncooperativeMatrixGetCoordinate(address()) != 0; }
+        public @NativeType("VkBool32") boolean cooperativeMatrixGetCoordinate() { return VkPhysicalDeviceCooperativeMatrixMaintenance1FeaturesEXT.ncooperativeMatrixGetCoordinate(address()) != 0; }
 
         /** Sets the specified value to the {@code sType} field. */
         public VkPhysicalDeviceCooperativeMatrixMaintenance1FeaturesEXT.Buffer sType(@NativeType("VkStructureType") int value) { VkPhysicalDeviceCooperativeMatrixMaintenance1FeaturesEXT.nsType(address(), value); return this; }

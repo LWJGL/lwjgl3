@@ -13,7 +13,6 @@ import org.lwjgl.*;
 import org.lwjgl.system.*;
 
 import static org.lwjgl.system.MemoryUtil.*;
-import static org.lwjgl.system.MemoryStack.*;
 
 /**
  * <pre>{@code
@@ -37,7 +36,7 @@ public class StdVideoAV1QuantizationFlags extends Struct<StdVideoAV1Quantization
         BITFIELD1;
 
     static {
-        Layout layout = __struct(
+        var layout = __struct(
             __member(4),
             __member(4)
         );
@@ -65,18 +64,17 @@ public class StdVideoAV1QuantizationFlags extends Struct<StdVideoAV1Quantization
      * <p>The created instance holds a strong reference to the container object.</p>
      */
     public StdVideoAV1QuantizationFlags(ByteBuffer container) {
-        super(memAddress(container), __checkContainer(container, SIZEOF));
+        __checkContainer(container, SIZEOF);
+        super(memAddress(container), container);
     }
 
     @Override
     public int sizeof() { return SIZEOF; }
 
     /** @return the value of the {@code using_qmatrix} field. */
-    @NativeType("uint32_t")
-    public boolean using_qmatrix() { return nusing_qmatrix(address()) != 0; }
+    public @NativeType("uint32_t") boolean using_qmatrix() { return nusing_qmatrix(address()) != 0; }
     /** @return the value of the {@code diff_uv_delta} field. */
-    @NativeType("uint32_t")
-    public boolean diff_uv_delta() { return ndiff_uv_delta(address()) != 0; }
+    public @NativeType("uint32_t") boolean diff_uv_delta() { return ndiff_uv_delta(address()) != 0; }
 
     /** Sets the specified value to the {@code using_qmatrix} field. */
     public StdVideoAV1QuantizationFlags using_qmatrix(@NativeType("uint32_t") boolean value) { nusing_qmatrix(address(), value ? 1 : 0); return this; }
@@ -90,7 +88,6 @@ public class StdVideoAV1QuantizationFlags extends Struct<StdVideoAV1Quantization
     ) {
         using_qmatrix(using_qmatrix);
         diff_uv_delta(diff_uv_delta);
-
         return this;
     }
 
@@ -120,7 +117,7 @@ public class StdVideoAV1QuantizationFlags extends Struct<StdVideoAV1Quantization
 
     /** Returns a new {@code StdVideoAV1QuantizationFlags} instance allocated with {@link BufferUtils}. */
     public static StdVideoAV1QuantizationFlags create() {
-        ByteBuffer container = BufferUtils.createByteBuffer(SIZEOF);
+        var container = BufferUtils.createByteBuffer(SIZEOF);
         return new StdVideoAV1QuantizationFlags(memAddress(container), container);
     }
 
@@ -158,7 +155,7 @@ public class StdVideoAV1QuantizationFlags extends Struct<StdVideoAV1Quantization
      * @param capacity the buffer capacity
      */
     public static StdVideoAV1QuantizationFlags.Buffer create(int capacity) {
-        ByteBuffer container = __create(capacity, SIZEOF);
+        var container = __create(capacity, SIZEOF);
         return new Buffer(memAddress(container), container, -1, 0, capacity, capacity);
     }
 
@@ -218,9 +215,9 @@ public class StdVideoAV1QuantizationFlags extends Struct<StdVideoAV1Quantization
     // -----------------------------------
 
     static int nbitfield0(long struct) { return memGetInt(struct + StdVideoAV1QuantizationFlags.BITFIELD0); }
-    /** Unsafe version of {@link #using_qmatrix}. */
+    /** Unsafe version of {@link #using_qmatrix() using_qmatrix}. */
     public static int nusing_qmatrix(long struct) { return nbitfield0(struct) & 0x00_00_00_01; }
-    /** Unsafe version of {@link #diff_uv_delta}. */
+    /** Unsafe version of {@link #diff_uv_delta() diff_uv_delta}. */
     public static int ndiff_uv_delta(long struct) { return (nbitfield0(struct) & 0x00_00_00_02) >>> 1; }
     static int nbitfield1(long struct) { return memGetInt(struct + StdVideoAV1QuantizationFlags.BITFIELD1); }
     static int nreserved(long struct) { return nbitfield1(struct) & 0x3F_FF_FF_FF; }
@@ -277,11 +274,9 @@ public class StdVideoAV1QuantizationFlags extends Struct<StdVideoAV1Quantization
         }
 
         /** @return the value of the {@code using_qmatrix} field. */
-        @NativeType("uint32_t")
-        public boolean using_qmatrix() { return StdVideoAV1QuantizationFlags.nusing_qmatrix(address()) != 0; }
+        public @NativeType("uint32_t") boolean using_qmatrix() { return StdVideoAV1QuantizationFlags.nusing_qmatrix(address()) != 0; }
         /** @return the value of the {@code diff_uv_delta} field. */
-        @NativeType("uint32_t")
-        public boolean diff_uv_delta() { return StdVideoAV1QuantizationFlags.ndiff_uv_delta(address()) != 0; }
+        public @NativeType("uint32_t") boolean diff_uv_delta() { return StdVideoAV1QuantizationFlags.ndiff_uv_delta(address()) != 0; }
 
         /** Sets the specified value to the {@code using_qmatrix} field. */
         public StdVideoAV1QuantizationFlags.Buffer using_qmatrix(@NativeType("uint32_t") boolean value) { StdVideoAV1QuantizationFlags.nusing_qmatrix(address(), value ? 1 : 0); return this; }

@@ -13,7 +13,6 @@ import org.lwjgl.*;
 import org.lwjgl.system.*;
 
 import static org.lwjgl.system.MemoryUtil.*;
-import static org.lwjgl.system.MemoryStack.*;
 
 /**
  * <pre>{@code
@@ -44,7 +43,7 @@ public class VkPhysicalDeviceShaderOCPMicroscalingTypesFeaturesEXT extends Struc
         SHADERMXINT8;
 
     static {
-        Layout layout = __struct(
+        var layout = __struct(
             __member(4),
             __member(POINTER_SIZE),
             __member(4),
@@ -80,30 +79,25 @@ public class VkPhysicalDeviceShaderOCPMicroscalingTypesFeaturesEXT extends Struc
      * <p>The created instance holds a strong reference to the container object.</p>
      */
     public VkPhysicalDeviceShaderOCPMicroscalingTypesFeaturesEXT(ByteBuffer container) {
-        super(memAddress(container), __checkContainer(container, SIZEOF));
+        __checkContainer(container, SIZEOF);
+        super(memAddress(container), container);
     }
 
     @Override
     public int sizeof() { return SIZEOF; }
 
     /** @return the value of the {@code sType} field. */
-    @NativeType("VkStructureType")
-    public int sType() { return nsType(address()); }
+    public @NativeType("VkStructureType") int sType() { return nsType(address()); }
     /** @return the value of the {@code pNext} field. */
-    @NativeType("void *")
-    public long pNext() { return npNext(address()); }
+    public @NativeType("void *") long pNext() { return npNext(address()); }
     /** @return the value of the {@code shaderFloat4} field. */
-    @NativeType("VkBool32")
-    public boolean shaderFloat4() { return nshaderFloat4(address()) != 0; }
+    public @NativeType("VkBool32") boolean shaderFloat4() { return nshaderFloat4(address()) != 0; }
     /** @return the value of the {@code shaderFloat6} field. */
-    @NativeType("VkBool32")
-    public boolean shaderFloat6() { return nshaderFloat6(address()) != 0; }
+    public @NativeType("VkBool32") boolean shaderFloat6() { return nshaderFloat6(address()) != 0; }
     /** @return the value of the {@code shaderFloat8UnsignedE8M0} field. */
-    @NativeType("VkBool32")
-    public boolean shaderFloat8UnsignedE8M0() { return nshaderFloat8UnsignedE8M0(address()) != 0; }
+    public @NativeType("VkBool32") boolean shaderFloat8UnsignedE8M0() { return nshaderFloat8UnsignedE8M0(address()) != 0; }
     /** @return the value of the {@code shaderMXInt8} field. */
-    @NativeType("VkBool32")
-    public boolean shaderMXInt8() { return nshaderMXInt8(address()) != 0; }
+    public @NativeType("VkBool32") boolean shaderMXInt8() { return nshaderMXInt8(address()) != 0; }
 
     /** Sets the specified value to the {@code sType} field. */
     public VkPhysicalDeviceShaderOCPMicroscalingTypesFeaturesEXT sType(@NativeType("VkStructureType") int value) { nsType(address(), value); return this; }
@@ -135,7 +129,6 @@ public class VkPhysicalDeviceShaderOCPMicroscalingTypesFeaturesEXT extends Struc
         shaderFloat6(shaderFloat6);
         shaderFloat8UnsignedE8M0(shaderFloat8UnsignedE8M0);
         shaderMXInt8(shaderMXInt8);
-
         return this;
     }
 
@@ -165,7 +158,7 @@ public class VkPhysicalDeviceShaderOCPMicroscalingTypesFeaturesEXT extends Struc
 
     /** Returns a new {@code VkPhysicalDeviceShaderOCPMicroscalingTypesFeaturesEXT} instance allocated with {@link BufferUtils}. */
     public static VkPhysicalDeviceShaderOCPMicroscalingTypesFeaturesEXT create() {
-        ByteBuffer container = BufferUtils.createByteBuffer(SIZEOF);
+        var container = BufferUtils.createByteBuffer(SIZEOF);
         return new VkPhysicalDeviceShaderOCPMicroscalingTypesFeaturesEXT(memAddress(container), container);
     }
 
@@ -203,7 +196,7 @@ public class VkPhysicalDeviceShaderOCPMicroscalingTypesFeaturesEXT extends Struc
      * @param capacity the buffer capacity
      */
     public static VkPhysicalDeviceShaderOCPMicroscalingTypesFeaturesEXT.Buffer create(int capacity) {
-        ByteBuffer container = __create(capacity, SIZEOF);
+        var container = __create(capacity, SIZEOF);
         return new Buffer(memAddress(container), container, -1, 0, capacity, capacity);
     }
 
@@ -262,17 +255,17 @@ public class VkPhysicalDeviceShaderOCPMicroscalingTypesFeaturesEXT extends Struc
 
     // -----------------------------------
 
-    /** Unsafe version of {@link #sType}. */
+    /** Unsafe version of {@link #sType() sType}. */
     public static int nsType(long struct) { return memGetInt(struct + VkPhysicalDeviceShaderOCPMicroscalingTypesFeaturesEXT.STYPE); }
-    /** Unsafe version of {@link #pNext}. */
+    /** Unsafe version of {@link #pNext() pNext}. */
     public static long npNext(long struct) { return memGetAddress(struct + VkPhysicalDeviceShaderOCPMicroscalingTypesFeaturesEXT.PNEXT); }
-    /** Unsafe version of {@link #shaderFloat4}. */
+    /** Unsafe version of {@link #shaderFloat4() shaderFloat4}. */
     public static int nshaderFloat4(long struct) { return memGetInt(struct + VkPhysicalDeviceShaderOCPMicroscalingTypesFeaturesEXT.SHADERFLOAT4); }
-    /** Unsafe version of {@link #shaderFloat6}. */
+    /** Unsafe version of {@link #shaderFloat6() shaderFloat6}. */
     public static int nshaderFloat6(long struct) { return memGetInt(struct + VkPhysicalDeviceShaderOCPMicroscalingTypesFeaturesEXT.SHADERFLOAT6); }
-    /** Unsafe version of {@link #shaderFloat8UnsignedE8M0}. */
+    /** Unsafe version of {@link #shaderFloat8UnsignedE8M0() shaderFloat8UnsignedE8M0}. */
     public static int nshaderFloat8UnsignedE8M0(long struct) { return memGetInt(struct + VkPhysicalDeviceShaderOCPMicroscalingTypesFeaturesEXT.SHADERFLOAT8UNSIGNEDE8M0); }
-    /** Unsafe version of {@link #shaderMXInt8}. */
+    /** Unsafe version of {@link #shaderMXInt8() shaderMXInt8}. */
     public static int nshaderMXInt8(long struct) { return memGetInt(struct + VkPhysicalDeviceShaderOCPMicroscalingTypesFeaturesEXT.SHADERMXINT8); }
 
     /** Unsafe version of {@link #sType(int) sType}. */
@@ -332,23 +325,17 @@ public class VkPhysicalDeviceShaderOCPMicroscalingTypesFeaturesEXT extends Struc
         }
 
         /** @return the value of the {@code sType} field. */
-        @NativeType("VkStructureType")
-        public int sType() { return VkPhysicalDeviceShaderOCPMicroscalingTypesFeaturesEXT.nsType(address()); }
+        public @NativeType("VkStructureType") int sType() { return VkPhysicalDeviceShaderOCPMicroscalingTypesFeaturesEXT.nsType(address()); }
         /** @return the value of the {@code pNext} field. */
-        @NativeType("void *")
-        public long pNext() { return VkPhysicalDeviceShaderOCPMicroscalingTypesFeaturesEXT.npNext(address()); }
+        public @NativeType("void *") long pNext() { return VkPhysicalDeviceShaderOCPMicroscalingTypesFeaturesEXT.npNext(address()); }
         /** @return the value of the {@code shaderFloat4} field. */
-        @NativeType("VkBool32")
-        public boolean shaderFloat4() { return VkPhysicalDeviceShaderOCPMicroscalingTypesFeaturesEXT.nshaderFloat4(address()) != 0; }
+        public @NativeType("VkBool32") boolean shaderFloat4() { return VkPhysicalDeviceShaderOCPMicroscalingTypesFeaturesEXT.nshaderFloat4(address()) != 0; }
         /** @return the value of the {@code shaderFloat6} field. */
-        @NativeType("VkBool32")
-        public boolean shaderFloat6() { return VkPhysicalDeviceShaderOCPMicroscalingTypesFeaturesEXT.nshaderFloat6(address()) != 0; }
+        public @NativeType("VkBool32") boolean shaderFloat6() { return VkPhysicalDeviceShaderOCPMicroscalingTypesFeaturesEXT.nshaderFloat6(address()) != 0; }
         /** @return the value of the {@code shaderFloat8UnsignedE8M0} field. */
-        @NativeType("VkBool32")
-        public boolean shaderFloat8UnsignedE8M0() { return VkPhysicalDeviceShaderOCPMicroscalingTypesFeaturesEXT.nshaderFloat8UnsignedE8M0(address()) != 0; }
+        public @NativeType("VkBool32") boolean shaderFloat8UnsignedE8M0() { return VkPhysicalDeviceShaderOCPMicroscalingTypesFeaturesEXT.nshaderFloat8UnsignedE8M0(address()) != 0; }
         /** @return the value of the {@code shaderMXInt8} field. */
-        @NativeType("VkBool32")
-        public boolean shaderMXInt8() { return VkPhysicalDeviceShaderOCPMicroscalingTypesFeaturesEXT.nshaderMXInt8(address()) != 0; }
+        public @NativeType("VkBool32") boolean shaderMXInt8() { return VkPhysicalDeviceShaderOCPMicroscalingTypesFeaturesEXT.nshaderMXInt8(address()) != 0; }
 
         /** Sets the specified value to the {@code sType} field. */
         public VkPhysicalDeviceShaderOCPMicroscalingTypesFeaturesEXT.Buffer sType(@NativeType("VkStructureType") int value) { VkPhysicalDeviceShaderOCPMicroscalingTypesFeaturesEXT.nsType(address(), value); return this; }

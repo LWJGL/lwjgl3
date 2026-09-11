@@ -13,7 +13,6 @@ import org.lwjgl.*;
 import org.lwjgl.system.*;
 
 import static org.lwjgl.system.MemoryUtil.*;
-import static org.lwjgl.system.MemoryStack.*;
 
 /**
  * <pre>{@code
@@ -67,7 +66,6 @@ public class VkPipelineCreateFlags2CreateInfoKHR extends VkPipelineCreateFlags2C
         sType(sType);
         pNext(pNext);
         flags(flags);
-
         return this;
     }
 
@@ -97,7 +95,7 @@ public class VkPipelineCreateFlags2CreateInfoKHR extends VkPipelineCreateFlags2C
 
     /** Returns a new {@code VkPipelineCreateFlags2CreateInfoKHR} instance allocated with {@link BufferUtils}. */
     public static VkPipelineCreateFlags2CreateInfoKHR create() {
-        ByteBuffer container = BufferUtils.createByteBuffer(SIZEOF);
+        var container = BufferUtils.createByteBuffer(SIZEOF);
         return new VkPipelineCreateFlags2CreateInfoKHR(memAddress(container), container);
     }
 
@@ -135,7 +133,7 @@ public class VkPipelineCreateFlags2CreateInfoKHR extends VkPipelineCreateFlags2C
      * @param capacity the buffer capacity
      */
     public static VkPipelineCreateFlags2CreateInfoKHR.Buffer create(int capacity) {
-        ByteBuffer container = __create(capacity, SIZEOF);
+        var container = __create(capacity, SIZEOF);
         return new Buffer(memAddress(container), container, -1, 0, capacity, capacity);
     }
 

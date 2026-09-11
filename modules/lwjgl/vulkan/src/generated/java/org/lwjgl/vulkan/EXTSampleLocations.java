@@ -5,12 +5,24 @@
  */
 package org.lwjgl.vulkan;
 
+import java.lang.foreign.*;
+
 import org.lwjgl.system.*;
+import org.lwjgl.system.ffm.*;
 
 import static org.lwjgl.system.Checks.*;
-import static org.lwjgl.system.JNI.*;
+import static org.lwjgl.system.ffm.FFM.*;
 
 public class EXTSampleLocations {
+
+    public static final Binding $ = ffmGenerate(Binding.class, VK.LIBRARY_CONFIG);
+
+    @FFMFunctionAddress
+    @FFMPrefix("vk")
+    public interface Binding {
+        void CmdSetSampleLocationsEXT(MemorySegment __functionAddress, @FFMPointer long commandBuffer, @FFMPointer long pSampleLocationsInfo);
+        void GetPhysicalDeviceMultisamplePropertiesEXT(MemorySegment __functionAddress, @FFMPointer long physicalDevice, @FFMUnsigned int samples, @FFMPointer long pMultisampleProperties);
+    }
 
     public static final int VK_EXT_SAMPLE_LOCATIONS_SPEC_VERSION = 1;
 
@@ -35,12 +47,11 @@ public class EXTSampleLocations {
 
     /** {@code void vkCmdSetSampleLocationsEXT(VkCommandBuffer commandBuffer, VkSampleLocationsInfoEXT const * pSampleLocationsInfo)} */
     public static void nvkCmdSetSampleLocationsEXT(VkCommandBuffer commandBuffer, long pSampleLocationsInfo) {
-        long __functionAddress = commandBuffer.getCapabilities().vkCmdSetSampleLocationsEXT;
+        var __functionAddress = commandBuffer.capabilities().vkCmdSetSampleLocationsEXT;
         if (CHECKS) {
-            check(__functionAddress);
             VkSampleLocationsInfoEXT.validate(pSampleLocationsInfo);
         }
-        callPPV(commandBuffer.address(), pSampleLocationsInfo, __functionAddress);
+        $.CmdSetSampleLocationsEXT(__functionAddress, commandBuffer.address(), pSampleLocationsInfo);
     }
 
     /** {@code void vkCmdSetSampleLocationsEXT(VkCommandBuffer commandBuffer, VkSampleLocationsInfoEXT const * pSampleLocationsInfo)} */
@@ -52,11 +63,8 @@ public class EXTSampleLocations {
 
     /** {@code void vkGetPhysicalDeviceMultisamplePropertiesEXT(VkPhysicalDevice physicalDevice, VkSampleCountFlagBits samples, VkMultisamplePropertiesEXT * pMultisampleProperties)} */
     public static void nvkGetPhysicalDeviceMultisamplePropertiesEXT(VkPhysicalDevice physicalDevice, int samples, long pMultisampleProperties) {
-        long __functionAddress = physicalDevice.getCapabilities().vkGetPhysicalDeviceMultisamplePropertiesEXT;
-        if (CHECKS) {
-            check(__functionAddress);
-        }
-        callPPV(physicalDevice.address(), samples, pMultisampleProperties, __functionAddress);
+        var __functionAddress = physicalDevice.capabilities().vkGetPhysicalDeviceMultisamplePropertiesEXT;
+        $.GetPhysicalDeviceMultisamplePropertiesEXT(__functionAddress, physicalDevice.address(), samples, pMultisampleProperties);
     }
 
     /** {@code void vkGetPhysicalDeviceMultisamplePropertiesEXT(VkPhysicalDevice physicalDevice, VkSampleCountFlagBits samples, VkMultisamplePropertiesEXT * pMultisampleProperties)} */

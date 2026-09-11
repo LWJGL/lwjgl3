@@ -13,7 +13,6 @@ import org.lwjgl.*;
 import org.lwjgl.system.*;
 
 import static org.lwjgl.system.MemoryUtil.*;
-import static org.lwjgl.system.MemoryStack.*;
 
 /**
  * <pre>{@code
@@ -40,7 +39,7 @@ public class FT_BBox extends Struct<FT_BBox> implements NativeResource {
         YMAX;
 
     static {
-        Layout layout = __struct(
+        var layout = __struct(
             __member(CLONG_SIZE),
             __member(CLONG_SIZE),
             __member(CLONG_SIZE),
@@ -72,24 +71,21 @@ public class FT_BBox extends Struct<FT_BBox> implements NativeResource {
      * <p>The created instance holds a strong reference to the container object.</p>
      */
     public FT_BBox(ByteBuffer container) {
-        super(memAddress(container), __checkContainer(container, SIZEOF));
+        __checkContainer(container, SIZEOF);
+        super(memAddress(container), container);
     }
 
     @Override
     public int sizeof() { return SIZEOF; }
 
     /** @return the value of the {@code xMin} field. */
-    @NativeType("FT_Pos")
-    public long xMin() { return nxMin(address()); }
+    public @NativeType("FT_Pos") long xMin() { return nxMin(address()); }
     /** @return the value of the {@code yMin} field. */
-    @NativeType("FT_Pos")
-    public long yMin() { return nyMin(address()); }
+    public @NativeType("FT_Pos") long yMin() { return nyMin(address()); }
     /** @return the value of the {@code xMax} field. */
-    @NativeType("FT_Pos")
-    public long xMax() { return nxMax(address()); }
+    public @NativeType("FT_Pos") long xMax() { return nxMax(address()); }
     /** @return the value of the {@code yMax} field. */
-    @NativeType("FT_Pos")
-    public long yMax() { return nyMax(address()); }
+    public @NativeType("FT_Pos") long yMax() { return nyMax(address()); }
 
     /** Sets the specified value to the {@code xMin} field. */
     public FT_BBox xMin(@NativeType("FT_Pos") long value) { nxMin(address(), value); return this; }
@@ -111,7 +107,6 @@ public class FT_BBox extends Struct<FT_BBox> implements NativeResource {
         yMin(yMin);
         xMax(xMax);
         yMax(yMax);
-
         return this;
     }
 
@@ -141,7 +136,7 @@ public class FT_BBox extends Struct<FT_BBox> implements NativeResource {
 
     /** Returns a new {@code FT_BBox} instance allocated with {@link BufferUtils}. */
     public static FT_BBox create() {
-        ByteBuffer container = BufferUtils.createByteBuffer(SIZEOF);
+        var container = BufferUtils.createByteBuffer(SIZEOF);
         return new FT_BBox(memAddress(container), container);
     }
 
@@ -179,7 +174,7 @@ public class FT_BBox extends Struct<FT_BBox> implements NativeResource {
      * @param capacity the buffer capacity
      */
     public static FT_BBox.Buffer create(int capacity) {
-        ByteBuffer container = __create(capacity, SIZEOF);
+        var container = __create(capacity, SIZEOF);
         return new Buffer(memAddress(container), container, -1, 0, capacity, capacity);
     }
 
@@ -238,13 +233,13 @@ public class FT_BBox extends Struct<FT_BBox> implements NativeResource {
 
     // -----------------------------------
 
-    /** Unsafe version of {@link #xMin}. */
+    /** Unsafe version of {@link #xMin() xMin}. */
     public static long nxMin(long struct) { return memGetCLong(struct + FT_BBox.XMIN); }
-    /** Unsafe version of {@link #yMin}. */
+    /** Unsafe version of {@link #yMin() yMin}. */
     public static long nyMin(long struct) { return memGetCLong(struct + FT_BBox.YMIN); }
-    /** Unsafe version of {@link #xMax}. */
+    /** Unsafe version of {@link #xMax() xMax}. */
     public static long nxMax(long struct) { return memGetCLong(struct + FT_BBox.XMAX); }
-    /** Unsafe version of {@link #yMax}. */
+    /** Unsafe version of {@link #yMax() yMax}. */
     public static long nyMax(long struct) { return memGetCLong(struct + FT_BBox.YMAX); }
 
     /** Unsafe version of {@link #xMin(long) xMin}. */
@@ -300,17 +295,13 @@ public class FT_BBox extends Struct<FT_BBox> implements NativeResource {
         }
 
         /** @return the value of the {@code xMin} field. */
-        @NativeType("FT_Pos")
-        public long xMin() { return FT_BBox.nxMin(address()); }
+        public @NativeType("FT_Pos") long xMin() { return FT_BBox.nxMin(address()); }
         /** @return the value of the {@code yMin} field. */
-        @NativeType("FT_Pos")
-        public long yMin() { return FT_BBox.nyMin(address()); }
+        public @NativeType("FT_Pos") long yMin() { return FT_BBox.nyMin(address()); }
         /** @return the value of the {@code xMax} field. */
-        @NativeType("FT_Pos")
-        public long xMax() { return FT_BBox.nxMax(address()); }
+        public @NativeType("FT_Pos") long xMax() { return FT_BBox.nxMax(address()); }
         /** @return the value of the {@code yMax} field. */
-        @NativeType("FT_Pos")
-        public long yMax() { return FT_BBox.nyMax(address()); }
+        public @NativeType("FT_Pos") long yMax() { return FT_BBox.nyMax(address()); }
 
         /** Sets the specified value to the {@code xMin} field. */
         public FT_BBox.Buffer xMin(@NativeType("FT_Pos") long value) { FT_BBox.nxMin(address(), value); return this; }

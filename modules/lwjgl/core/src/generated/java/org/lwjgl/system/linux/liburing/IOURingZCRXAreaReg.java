@@ -14,7 +14,6 @@ import org.lwjgl.system.*;
 
 import static org.lwjgl.system.Checks.*;
 import static org.lwjgl.system.MemoryUtil.*;
-import static org.lwjgl.system.MemoryStack.*;
 
 /**
  * <pre>{@code
@@ -46,7 +45,7 @@ public class IOURingZCRXAreaReg extends Struct<IOURingZCRXAreaReg> implements Na
         __RESV2;
 
     static {
-        Layout layout = __struct(
+        var layout = __struct(
             __member(8),
             __member(8),
             __member(8),
@@ -82,27 +81,23 @@ public class IOURingZCRXAreaReg extends Struct<IOURingZCRXAreaReg> implements Na
      * <p>The created instance holds a strong reference to the container object.</p>
      */
     public IOURingZCRXAreaReg(ByteBuffer container) {
-        super(memAddress(container), __checkContainer(container, SIZEOF));
+        __checkContainer(container, SIZEOF);
+        super(memAddress(container), container);
     }
 
     @Override
     public int sizeof() { return SIZEOF; }
 
     /** @return the value of the {@code addr} field. */
-    @NativeType("__u64")
-    public long addr() { return naddr(address()); }
+    public @NativeType("__u64") long addr() { return naddr(address()); }
     /** @return the value of the {@code len} field. */
-    @NativeType("__u64")
-    public long len() { return nlen(address()); }
+    public @NativeType("__u64") long len() { return nlen(address()); }
     /** @return the value of the {@code rq_area_token} field. */
-    @NativeType("__u64")
-    public long rq_area_token() { return nrq_area_token(address()); }
+    public @NativeType("__u64") long rq_area_token() { return nrq_area_token(address()); }
     /** @return the value of the {@code flags} field. */
-    @NativeType("__u32")
-    public int flags() { return nflags(address()); }
+    public @NativeType("__u32") int flags() { return nflags(address()); }
     /** @return the value of the {@code dmabuf_fd} field. */
-    @NativeType("__u32")
-    public int dmabuf_fd() { return ndmabuf_fd(address()); }
+    public @NativeType("__u32") int dmabuf_fd() { return ndmabuf_fd(address()); }
 
     /** Sets the specified value to the {@code addr} field. */
     public IOURingZCRXAreaReg addr(@NativeType("__u64") long value) { naddr(address(), value); return this; }
@@ -128,7 +123,6 @@ public class IOURingZCRXAreaReg extends Struct<IOURingZCRXAreaReg> implements Na
         rq_area_token(rq_area_token);
         flags(flags);
         dmabuf_fd(dmabuf_fd);
-
         return this;
     }
 
@@ -158,7 +152,7 @@ public class IOURingZCRXAreaReg extends Struct<IOURingZCRXAreaReg> implements Na
 
     /** Returns a new {@code IOURingZCRXAreaReg} instance allocated with {@link BufferUtils}. */
     public static IOURingZCRXAreaReg create() {
-        ByteBuffer container = BufferUtils.createByteBuffer(SIZEOF);
+        var container = BufferUtils.createByteBuffer(SIZEOF);
         return new IOURingZCRXAreaReg(memAddress(container), container);
     }
 
@@ -196,7 +190,7 @@ public class IOURingZCRXAreaReg extends Struct<IOURingZCRXAreaReg> implements Na
      * @param capacity the buffer capacity
      */
     public static IOURingZCRXAreaReg.Buffer create(int capacity) {
-        ByteBuffer container = __create(capacity, SIZEOF);
+        var container = __create(capacity, SIZEOF);
         return new Buffer(memAddress(container), container, -1, 0, capacity, capacity);
     }
 
@@ -255,20 +249,18 @@ public class IOURingZCRXAreaReg extends Struct<IOURingZCRXAreaReg> implements Na
 
     // -----------------------------------
 
-    /** Unsafe version of {@link #addr}. */
+    /** Unsafe version of {@link #addr() addr}. */
     public static long naddr(long struct) { return memGetLong(struct + IOURingZCRXAreaReg.ADDR); }
-    /** Unsafe version of {@link #len}. */
+    /** Unsafe version of {@link #len() len}. */
     public static long nlen(long struct) { return memGetLong(struct + IOURingZCRXAreaReg.LEN); }
-    /** Unsafe version of {@link #rq_area_token}. */
+    /** Unsafe version of {@link #rq_area_token() rq_area_token}. */
     public static long nrq_area_token(long struct) { return memGetLong(struct + IOURingZCRXAreaReg.RQ_AREA_TOKEN); }
-    /** Unsafe version of {@link #flags}. */
+    /** Unsafe version of {@link #flags() flags}. */
     public static int nflags(long struct) { return memGetInt(struct + IOURingZCRXAreaReg.FLAGS); }
-    /** Unsafe version of {@link #dmabuf_fd}. */
+    /** Unsafe version of {@link #dmabuf_fd() dmabuf_fd}. */
     public static int ndmabuf_fd(long struct) { return memGetInt(struct + IOURingZCRXAreaReg.DMABUF_FD); }
     static LongBuffer n__resv2(long struct) { return memLongBuffer(struct + IOURingZCRXAreaReg.__RESV2, 2); }
-    static long n__resv2(long struct, int index) {
-        return memGetLong(struct + IOURingZCRXAreaReg.__RESV2 + check(index, 2) * 8);
-    }
+    static long n__resv2(long struct, int index) { return memGetLong(struct + IOURingZCRXAreaReg.__RESV2 + check(index, 2) * 8); }
 
     /** Unsafe version of {@link #addr(long) addr}. */
     public static void naddr(long struct, long value) { memPutLong(struct + IOURingZCRXAreaReg.ADDR, value); }
@@ -281,12 +273,12 @@ public class IOURingZCRXAreaReg extends Struct<IOURingZCRXAreaReg> implements Na
     /** Unsafe version of {@link #dmabuf_fd(int) dmabuf_fd}. */
     public static void ndmabuf_fd(long struct, int value) { memPutInt(struct + IOURingZCRXAreaReg.DMABUF_FD, value); }
     static void n__resv2(long struct, LongBuffer value) {
-        if (CHECKS) { checkGT(value, 2); }
+        if (CHECKS) {
+            checkGT(value, 2);
+        }
         memCopy(memAddress(value), struct + IOURingZCRXAreaReg.__RESV2, value.remaining() * 8);
     }
-    static void n__resv2(long struct, int index, long value) {
-        memPutLong(struct + IOURingZCRXAreaReg.__RESV2 + check(index, 2) * 8, value);
-    }
+    static void n__resv2(long struct, int index, long value) { memPutLong(struct + IOURingZCRXAreaReg.__RESV2 + check(index, 2) * 8, value); }
 
     // -----------------------------------
 
@@ -332,20 +324,15 @@ public class IOURingZCRXAreaReg extends Struct<IOURingZCRXAreaReg> implements Na
         }
 
         /** @return the value of the {@code addr} field. */
-        @NativeType("__u64")
-        public long addr() { return IOURingZCRXAreaReg.naddr(address()); }
+        public @NativeType("__u64") long addr() { return IOURingZCRXAreaReg.naddr(address()); }
         /** @return the value of the {@code len} field. */
-        @NativeType("__u64")
-        public long len() { return IOURingZCRXAreaReg.nlen(address()); }
+        public @NativeType("__u64") long len() { return IOURingZCRXAreaReg.nlen(address()); }
         /** @return the value of the {@code rq_area_token} field. */
-        @NativeType("__u64")
-        public long rq_area_token() { return IOURingZCRXAreaReg.nrq_area_token(address()); }
+        public @NativeType("__u64") long rq_area_token() { return IOURingZCRXAreaReg.nrq_area_token(address()); }
         /** @return the value of the {@code flags} field. */
-        @NativeType("__u32")
-        public int flags() { return IOURingZCRXAreaReg.nflags(address()); }
+        public @NativeType("__u32") int flags() { return IOURingZCRXAreaReg.nflags(address()); }
         /** @return the value of the {@code dmabuf_fd} field. */
-        @NativeType("__u32")
-        public int dmabuf_fd() { return IOURingZCRXAreaReg.ndmabuf_fd(address()); }
+        public @NativeType("__u32") int dmabuf_fd() { return IOURingZCRXAreaReg.ndmabuf_fd(address()); }
 
         /** Sets the specified value to the {@code addr} field. */
         public IOURingZCRXAreaReg.Buffer addr(@NativeType("__u64") long value) { IOURingZCRXAreaReg.naddr(address(), value); return this; }

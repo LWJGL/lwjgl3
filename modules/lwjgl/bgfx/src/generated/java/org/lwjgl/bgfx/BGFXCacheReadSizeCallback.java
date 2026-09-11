@@ -8,41 +8,31 @@ package org.lwjgl.bgfx;
 import org.jspecify.annotations.*;
 
 import org.lwjgl.system.*;
+import org.lwjgl.system.ffm.*;
 
 import static org.lwjgl.system.MemoryUtil.*;
+import static org.lwjgl.system.ffm.FFM.*;
 
 /** Callback function: {@link #invoke (* anonymous)} */
-public abstract class BGFXCacheReadSizeCallback extends Callback implements BGFXCacheReadSizeCallbackI {
+@FunctionalInterface
+@NativeType("uint32_t (*) (bgfx_callback_interface_t *, uint64_t)")
+public interface BGFXCacheReadSizeCallback extends Callback {
 
-    /**
-     * Creates a {@code BGFXCacheReadSizeCallback} instance from the specified function pointer.
-     *
-     * @return the new {@code BGFXCacheReadSizeCallback}
-     */
-    public static BGFXCacheReadSizeCallback create(long functionPointer) { return create(Callback.get(functionPointer), functionPointer); }
+    UpcallBinder<BGFXCacheReadSizeCallback> $ = ffmUpcall(BGFXCacheReadSizeCallback.class, BGFX.LazyInit.BINDER_CONFIG);
+
+    @Override
+    default UpcallBinder<BGFXCacheReadSizeCallback> binder() { return $; }
+
+    /** Creates a {@code BGFXCacheReadSizeCallback} instance from the specified function pointer. */
+    static BGFXCacheReadSizeCallback create(long functionPointer) { return $.container(Upcalls.get(functionPointer), functionPointer); }
 
     /** Like {@link #create(long) create}, but returns {@code null} if {@code functionPointer} is {@code NULL}. */
-    public static @Nullable BGFXCacheReadSizeCallback createSafe(long functionPointer) { return functionPointer == NULL ? null : create(functionPointer); }
+    static @Nullable BGFXCacheReadSizeCallback createSafe(long functionPointer) { return functionPointer == NULL ? null : create(functionPointer); }
 
-    /** Creates a {@code BGFXCacheReadSizeCallback} instance that delegates to the specified {@code BGFXCacheReadSizeCallbackI} instance. */
-    public static BGFXCacheReadSizeCallback create(BGFXCacheReadSizeCallbackI instance) { return create(instance, instance.address()); }
+    /** Creates a {@code BGFXCacheReadSizeCallback} instance that delegates to the specified callback. */
+    static BGFXCacheReadSizeCallback create(BGFXCacheReadSizeCallback instance) { return $.container(instance, instance.address()); }
 
-    private static BGFXCacheReadSizeCallback create(BGFXCacheReadSizeCallbackI instance, long functionPointer) {
-        return instance instanceof BGFXCacheReadSizeCallback
-            ? (BGFXCacheReadSizeCallback)instance
-            : new BGFXCacheReadSizeCallback(functionPointer) {
-                @Override public int invoke(long _this, long _id) {
-                    return instance.invoke(_this, _id);
-                }
-            };
-    }
-
-    protected BGFXCacheReadSizeCallback() {
-        super(DESCRIPTOR);
-    }
-
-    BGFXCacheReadSizeCallback(long functionPointer) {
-        super(functionPointer);
-    }
+    /** {@code uint32_t (*) (bgfx_callback_interface_t * _this, uint64_t _id)} */
+    @FFMUnsigned @NativeType("uint32_t") int invoke(@FFMPointer @NativeType("bgfx_callback_interface_t *") long _this, @NativeType("uint64_t") long _id);
 
 }

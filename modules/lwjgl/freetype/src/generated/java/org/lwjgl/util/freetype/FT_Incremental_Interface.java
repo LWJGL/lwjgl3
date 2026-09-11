@@ -14,7 +14,6 @@ import org.lwjgl.system.*;
 
 import static org.lwjgl.system.Checks.*;
 import static org.lwjgl.system.MemoryUtil.*;
-import static org.lwjgl.system.MemoryStack.*;
 
 /**
  * <pre><code>
@@ -38,7 +37,7 @@ public class FT_Incremental_Interface extends Struct<FT_Incremental_Interface> i
         OBJECT;
 
     static {
-        Layout layout = __struct(
+        var layout = __struct(
             __member(POINTER_SIZE),
             __member(POINTER_SIZE)
         );
@@ -66,18 +65,17 @@ public class FT_Incremental_Interface extends Struct<FT_Incremental_Interface> i
      * <p>The created instance holds a strong reference to the container object.</p>
      */
     public FT_Incremental_Interface(ByteBuffer container) {
-        super(memAddress(container), __checkContainer(container, SIZEOF));
+        __checkContainer(container, SIZEOF);
+        super(memAddress(container), container);
     }
 
     @Override
     public int sizeof() { return SIZEOF; }
 
     /** @return a {@link FT_Incremental_Funcs} view of the struct pointed to by the {@code funcs} field. */
-    @NativeType("FT_Incremental_FuncsRec const *")
-    public FT_Incremental_Funcs funcs() { return nfuncs(address()); }
+    public @NativeType("FT_Incremental_FuncsRec const *") FT_Incremental_Funcs funcs() { return nfuncs(address()); }
     /** @return the value of the {@code object} field. */
-    @NativeType("FT_Incremental")
-    public long object() { return nobject(address()); }
+    public @NativeType("FT_Incremental") long object() { return nobject(address()); }
 
     /** Sets the address of the specified {@link FT_Incremental_Funcs} to the {@code funcs} field. */
     public FT_Incremental_Interface funcs(@NativeType("FT_Incremental_FuncsRec const *") FT_Incremental_Funcs value) { nfuncs(address(), value); return this; }
@@ -91,7 +89,6 @@ public class FT_Incremental_Interface extends Struct<FT_Incremental_Interface> i
     ) {
         funcs(funcs);
         object(object);
-
         return this;
     }
 
@@ -121,7 +118,7 @@ public class FT_Incremental_Interface extends Struct<FT_Incremental_Interface> i
 
     /** Returns a new {@code FT_Incremental_Interface} instance allocated with {@link BufferUtils}. */
     public static FT_Incremental_Interface create() {
-        ByteBuffer container = BufferUtils.createByteBuffer(SIZEOF);
+        var container = BufferUtils.createByteBuffer(SIZEOF);
         return new FT_Incremental_Interface(memAddress(container), container);
     }
 
@@ -159,7 +156,7 @@ public class FT_Incremental_Interface extends Struct<FT_Incremental_Interface> i
      * @param capacity the buffer capacity
      */
     public static FT_Incremental_Interface.Buffer create(int capacity) {
-        ByteBuffer container = __create(capacity, SIZEOF);
+        var container = __create(capacity, SIZEOF);
         return new Buffer(memAddress(container), container, -1, 0, capacity, capacity);
     }
 
@@ -218,9 +215,9 @@ public class FT_Incremental_Interface extends Struct<FT_Incremental_Interface> i
 
     // -----------------------------------
 
-    /** Unsafe version of {@link #funcs}. */
+    /** Unsafe version of {@link #funcs() funcs}. */
     public static FT_Incremental_Funcs nfuncs(long struct) { return FT_Incremental_Funcs.create(memGetAddress(struct + FT_Incremental_Interface.FUNCS)); }
-    /** Unsafe version of {@link #object}. */
+    /** Unsafe version of {@link #object() object}. */
     public static long nobject(long struct) { return memGetAddress(struct + FT_Incremental_Interface.OBJECT); }
 
     /** Unsafe version of {@link #funcs(FT_Incremental_Funcs) funcs}. */
@@ -234,7 +231,7 @@ public class FT_Incremental_Interface extends Struct<FT_Incremental_Interface> i
      * @param struct the struct to validate
      */
     public static void validate(long struct) {
-        long funcs = memGetAddress(struct + FT_Incremental_Interface.FUNCS);
+        var funcs = memGetAddress(struct + FT_Incremental_Interface.FUNCS);
         check(funcs);
         FT_Incremental_Funcs.validate(funcs);
     }
@@ -283,11 +280,9 @@ public class FT_Incremental_Interface extends Struct<FT_Incremental_Interface> i
         }
 
         /** @return a {@link FT_Incremental_Funcs} view of the struct pointed to by the {@code funcs} field. */
-        @NativeType("FT_Incremental_FuncsRec const *")
-        public FT_Incremental_Funcs funcs() { return FT_Incremental_Interface.nfuncs(address()); }
+        public @NativeType("FT_Incremental_FuncsRec const *") FT_Incremental_Funcs funcs() { return FT_Incremental_Interface.nfuncs(address()); }
         /** @return the value of the {@code object} field. */
-        @NativeType("FT_Incremental")
-        public long object() { return FT_Incremental_Interface.nobject(address()); }
+        public @NativeType("FT_Incremental") long object() { return FT_Incremental_Interface.nobject(address()); }
 
         /** Sets the address of the specified {@link FT_Incremental_Funcs} to the {@code funcs} field. */
         public FT_Incremental_Interface.Buffer funcs(@NativeType("FT_Incremental_FuncsRec const *") FT_Incremental_Funcs value) { FT_Incremental_Interface.nfuncs(address(), value); return this; }

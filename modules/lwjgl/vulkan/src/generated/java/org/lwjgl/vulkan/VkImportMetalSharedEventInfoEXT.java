@@ -14,7 +14,6 @@ import org.lwjgl.system.*;
 
 import static org.lwjgl.system.Checks.*;
 import static org.lwjgl.system.MemoryUtil.*;
-import static org.lwjgl.system.MemoryStack.*;
 
 /**
  * <pre>{@code
@@ -39,7 +38,7 @@ public class VkImportMetalSharedEventInfoEXT extends Struct<VkImportMetalSharedE
         MTLSHAREDEVENT;
 
     static {
-        Layout layout = __struct(
+        var layout = __struct(
             __member(4),
             __member(POINTER_SIZE),
             __member(POINTER_SIZE)
@@ -69,21 +68,19 @@ public class VkImportMetalSharedEventInfoEXT extends Struct<VkImportMetalSharedE
      * <p>The created instance holds a strong reference to the container object.</p>
      */
     public VkImportMetalSharedEventInfoEXT(ByteBuffer container) {
-        super(memAddress(container), __checkContainer(container, SIZEOF));
+        __checkContainer(container, SIZEOF);
+        super(memAddress(container), container);
     }
 
     @Override
     public int sizeof() { return SIZEOF; }
 
     /** @return the value of the {@code sType} field. */
-    @NativeType("VkStructureType")
-    public int sType() { return nsType(address()); }
+    public @NativeType("VkStructureType") int sType() { return nsType(address()); }
     /** @return the value of the {@code pNext} field. */
-    @NativeType("void const *")
-    public long pNext() { return npNext(address()); }
+    public @NativeType("void const *") long pNext() { return npNext(address()); }
     /** @return the value of the {@code mtlSharedEvent} field. */
-    @NativeType("MTLSharedEvent_id")
-    public long mtlSharedEvent() { return nmtlSharedEvent(address()); }
+    public @NativeType("MTLSharedEvent_id") long mtlSharedEvent() { return nmtlSharedEvent(address()); }
 
     /** Sets the specified value to the {@code sType} field. */
     public VkImportMetalSharedEventInfoEXT sType(@NativeType("VkStructureType") int value) { nsType(address(), value); return this; }
@@ -103,7 +100,6 @@ public class VkImportMetalSharedEventInfoEXT extends Struct<VkImportMetalSharedE
         sType(sType);
         pNext(pNext);
         mtlSharedEvent(mtlSharedEvent);
-
         return this;
     }
 
@@ -133,7 +129,7 @@ public class VkImportMetalSharedEventInfoEXT extends Struct<VkImportMetalSharedE
 
     /** Returns a new {@code VkImportMetalSharedEventInfoEXT} instance allocated with {@link BufferUtils}. */
     public static VkImportMetalSharedEventInfoEXT create() {
-        ByteBuffer container = BufferUtils.createByteBuffer(SIZEOF);
+        var container = BufferUtils.createByteBuffer(SIZEOF);
         return new VkImportMetalSharedEventInfoEXT(memAddress(container), container);
     }
 
@@ -171,7 +167,7 @@ public class VkImportMetalSharedEventInfoEXT extends Struct<VkImportMetalSharedE
      * @param capacity the buffer capacity
      */
     public static VkImportMetalSharedEventInfoEXT.Buffer create(int capacity) {
-        ByteBuffer container = __create(capacity, SIZEOF);
+        var container = __create(capacity, SIZEOF);
         return new Buffer(memAddress(container), container, -1, 0, capacity, capacity);
     }
 
@@ -230,11 +226,11 @@ public class VkImportMetalSharedEventInfoEXT extends Struct<VkImportMetalSharedE
 
     // -----------------------------------
 
-    /** Unsafe version of {@link #sType}. */
+    /** Unsafe version of {@link #sType() sType}. */
     public static int nsType(long struct) { return memGetInt(struct + VkImportMetalSharedEventInfoEXT.STYPE); }
-    /** Unsafe version of {@link #pNext}. */
+    /** Unsafe version of {@link #pNext() pNext}. */
     public static long npNext(long struct) { return memGetAddress(struct + VkImportMetalSharedEventInfoEXT.PNEXT); }
-    /** Unsafe version of {@link #mtlSharedEvent}. */
+    /** Unsafe version of {@link #mtlSharedEvent() mtlSharedEvent}. */
     public static long nmtlSharedEvent(long struct) { return memGetAddress(struct + VkImportMetalSharedEventInfoEXT.MTLSHAREDEVENT); }
 
     /** Unsafe version of {@link #sType(int) sType}. */
@@ -297,14 +293,11 @@ public class VkImportMetalSharedEventInfoEXT extends Struct<VkImportMetalSharedE
         }
 
         /** @return the value of the {@code sType} field. */
-        @NativeType("VkStructureType")
-        public int sType() { return VkImportMetalSharedEventInfoEXT.nsType(address()); }
+        public @NativeType("VkStructureType") int sType() { return VkImportMetalSharedEventInfoEXT.nsType(address()); }
         /** @return the value of the {@code pNext} field. */
-        @NativeType("void const *")
-        public long pNext() { return VkImportMetalSharedEventInfoEXT.npNext(address()); }
+        public @NativeType("void const *") long pNext() { return VkImportMetalSharedEventInfoEXT.npNext(address()); }
         /** @return the value of the {@code mtlSharedEvent} field. */
-        @NativeType("MTLSharedEvent_id")
-        public long mtlSharedEvent() { return VkImportMetalSharedEventInfoEXT.nmtlSharedEvent(address()); }
+        public @NativeType("MTLSharedEvent_id") long mtlSharedEvent() { return VkImportMetalSharedEventInfoEXT.nmtlSharedEvent(address()); }
 
         /** Sets the specified value to the {@code sType} field. */
         public VkImportMetalSharedEventInfoEXT.Buffer sType(@NativeType("VkStructureType") int value) { VkImportMetalSharedEventInfoEXT.nsType(address(), value); return this; }

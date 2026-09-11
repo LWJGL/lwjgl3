@@ -13,7 +13,6 @@ import org.lwjgl.*;
 import org.lwjgl.system.*;
 
 import static org.lwjgl.system.MemoryUtil.*;
-import static org.lwjgl.system.MemoryStack.*;
 
 /**
  * <pre>{@code
@@ -46,7 +45,7 @@ public class VkStencilOpState extends Struct<VkStencilOpState> implements Native
         REFERENCE;
 
     static {
-        Layout layout = __struct(
+        var layout = __struct(
             __member(4),
             __member(4),
             __member(4),
@@ -84,33 +83,27 @@ public class VkStencilOpState extends Struct<VkStencilOpState> implements Native
      * <p>The created instance holds a strong reference to the container object.</p>
      */
     public VkStencilOpState(ByteBuffer container) {
-        super(memAddress(container), __checkContainer(container, SIZEOF));
+        __checkContainer(container, SIZEOF);
+        super(memAddress(container), container);
     }
 
     @Override
     public int sizeof() { return SIZEOF; }
 
     /** @return the value of the {@code failOp} field. */
-    @NativeType("VkStencilOp")
-    public int failOp() { return nfailOp(address()); }
+    public @NativeType("VkStencilOp") int failOp() { return nfailOp(address()); }
     /** @return the value of the {@code passOp} field. */
-    @NativeType("VkStencilOp")
-    public int passOp() { return npassOp(address()); }
+    public @NativeType("VkStencilOp") int passOp() { return npassOp(address()); }
     /** @return the value of the {@code depthFailOp} field. */
-    @NativeType("VkStencilOp")
-    public int depthFailOp() { return ndepthFailOp(address()); }
+    public @NativeType("VkStencilOp") int depthFailOp() { return ndepthFailOp(address()); }
     /** @return the value of the {@code compareOp} field. */
-    @NativeType("VkCompareOp")
-    public int compareOp() { return ncompareOp(address()); }
+    public @NativeType("VkCompareOp") int compareOp() { return ncompareOp(address()); }
     /** @return the value of the {@code compareMask} field. */
-    @NativeType("uint32_t")
-    public int compareMask() { return ncompareMask(address()); }
+    public @NativeType("uint32_t") int compareMask() { return ncompareMask(address()); }
     /** @return the value of the {@code writeMask} field. */
-    @NativeType("uint32_t")
-    public int writeMask() { return nwriteMask(address()); }
+    public @NativeType("uint32_t") int writeMask() { return nwriteMask(address()); }
     /** @return the value of the {@code reference} field. */
-    @NativeType("uint32_t")
-    public int reference() { return nreference(address()); }
+    public @NativeType("uint32_t") int reference() { return nreference(address()); }
 
     /** Sets the specified value to the {@code failOp} field. */
     public VkStencilOpState failOp(@NativeType("VkStencilOp") int value) { nfailOp(address(), value); return this; }
@@ -144,7 +137,6 @@ public class VkStencilOpState extends Struct<VkStencilOpState> implements Native
         compareMask(compareMask);
         writeMask(writeMask);
         reference(reference);
-
         return this;
     }
 
@@ -174,7 +166,7 @@ public class VkStencilOpState extends Struct<VkStencilOpState> implements Native
 
     /** Returns a new {@code VkStencilOpState} instance allocated with {@link BufferUtils}. */
     public static VkStencilOpState create() {
-        ByteBuffer container = BufferUtils.createByteBuffer(SIZEOF);
+        var container = BufferUtils.createByteBuffer(SIZEOF);
         return new VkStencilOpState(memAddress(container), container);
     }
 
@@ -212,7 +204,7 @@ public class VkStencilOpState extends Struct<VkStencilOpState> implements Native
      * @param capacity the buffer capacity
      */
     public static VkStencilOpState.Buffer create(int capacity) {
-        ByteBuffer container = __create(capacity, SIZEOF);
+        var container = __create(capacity, SIZEOF);
         return new Buffer(memAddress(container), container, -1, 0, capacity, capacity);
     }
 
@@ -271,19 +263,19 @@ public class VkStencilOpState extends Struct<VkStencilOpState> implements Native
 
     // -----------------------------------
 
-    /** Unsafe version of {@link #failOp}. */
+    /** Unsafe version of {@link #failOp() failOp}. */
     public static int nfailOp(long struct) { return memGetInt(struct + VkStencilOpState.FAILOP); }
-    /** Unsafe version of {@link #passOp}. */
+    /** Unsafe version of {@link #passOp() passOp}. */
     public static int npassOp(long struct) { return memGetInt(struct + VkStencilOpState.PASSOP); }
-    /** Unsafe version of {@link #depthFailOp}. */
+    /** Unsafe version of {@link #depthFailOp() depthFailOp}. */
     public static int ndepthFailOp(long struct) { return memGetInt(struct + VkStencilOpState.DEPTHFAILOP); }
-    /** Unsafe version of {@link #compareOp}. */
+    /** Unsafe version of {@link #compareOp() compareOp}. */
     public static int ncompareOp(long struct) { return memGetInt(struct + VkStencilOpState.COMPAREOP); }
-    /** Unsafe version of {@link #compareMask}. */
+    /** Unsafe version of {@link #compareMask() compareMask}. */
     public static int ncompareMask(long struct) { return memGetInt(struct + VkStencilOpState.COMPAREMASK); }
-    /** Unsafe version of {@link #writeMask}. */
+    /** Unsafe version of {@link #writeMask() writeMask}. */
     public static int nwriteMask(long struct) { return memGetInt(struct + VkStencilOpState.WRITEMASK); }
-    /** Unsafe version of {@link #reference}. */
+    /** Unsafe version of {@link #reference() reference}. */
     public static int nreference(long struct) { return memGetInt(struct + VkStencilOpState.REFERENCE); }
 
     /** Unsafe version of {@link #failOp(int) failOp}. */
@@ -345,26 +337,19 @@ public class VkStencilOpState extends Struct<VkStencilOpState> implements Native
         }
 
         /** @return the value of the {@code failOp} field. */
-        @NativeType("VkStencilOp")
-        public int failOp() { return VkStencilOpState.nfailOp(address()); }
+        public @NativeType("VkStencilOp") int failOp() { return VkStencilOpState.nfailOp(address()); }
         /** @return the value of the {@code passOp} field. */
-        @NativeType("VkStencilOp")
-        public int passOp() { return VkStencilOpState.npassOp(address()); }
+        public @NativeType("VkStencilOp") int passOp() { return VkStencilOpState.npassOp(address()); }
         /** @return the value of the {@code depthFailOp} field. */
-        @NativeType("VkStencilOp")
-        public int depthFailOp() { return VkStencilOpState.ndepthFailOp(address()); }
+        public @NativeType("VkStencilOp") int depthFailOp() { return VkStencilOpState.ndepthFailOp(address()); }
         /** @return the value of the {@code compareOp} field. */
-        @NativeType("VkCompareOp")
-        public int compareOp() { return VkStencilOpState.ncompareOp(address()); }
+        public @NativeType("VkCompareOp") int compareOp() { return VkStencilOpState.ncompareOp(address()); }
         /** @return the value of the {@code compareMask} field. */
-        @NativeType("uint32_t")
-        public int compareMask() { return VkStencilOpState.ncompareMask(address()); }
+        public @NativeType("uint32_t") int compareMask() { return VkStencilOpState.ncompareMask(address()); }
         /** @return the value of the {@code writeMask} field. */
-        @NativeType("uint32_t")
-        public int writeMask() { return VkStencilOpState.nwriteMask(address()); }
+        public @NativeType("uint32_t") int writeMask() { return VkStencilOpState.nwriteMask(address()); }
         /** @return the value of the {@code reference} field. */
-        @NativeType("uint32_t")
-        public int reference() { return VkStencilOpState.nreference(address()); }
+        public @NativeType("uint32_t") int reference() { return VkStencilOpState.nreference(address()); }
 
         /** Sets the specified value to the {@code failOp} field. */
         public VkStencilOpState.Buffer failOp(@NativeType("VkStencilOp") int value) { VkStencilOpState.nfailOp(address(), value); return this; }

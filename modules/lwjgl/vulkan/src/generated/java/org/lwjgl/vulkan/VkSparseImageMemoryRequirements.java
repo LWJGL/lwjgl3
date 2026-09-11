@@ -13,7 +13,6 @@ import org.lwjgl.*;
 import org.lwjgl.system.*;
 
 import static org.lwjgl.system.MemoryUtil.*;
-import static org.lwjgl.system.MemoryStack.*;
 
 /**
  * <pre><code>
@@ -44,7 +43,7 @@ public class VkSparseImageMemoryRequirements extends Struct<VkSparseImageMemoryR
     static {
         VkSparseImageFormatProperties.createSafe(NULL);
 
-        Layout layout = __struct(
+        var layout = __struct(
             __member(VkSparseImageFormatProperties.SIZEOF, VkSparseImageFormatProperties.ALIGNOF),
             __member(4),
             __member(8),
@@ -78,7 +77,8 @@ public class VkSparseImageMemoryRequirements extends Struct<VkSparseImageMemoryR
      * <p>The created instance holds a strong reference to the container object.</p>
      */
     public VkSparseImageMemoryRequirements(ByteBuffer container) {
-        super(memAddress(container), __checkContainer(container, SIZEOF));
+        __checkContainer(container, SIZEOF);
+        super(memAddress(container), container);
     }
 
     @Override
@@ -87,17 +87,13 @@ public class VkSparseImageMemoryRequirements extends Struct<VkSparseImageMemoryR
     /** @return a {@link VkSparseImageFormatProperties} view of the {@code formatProperties} field. */
     public VkSparseImageFormatProperties formatProperties() { return nformatProperties(address()); }
     /** @return the value of the {@code imageMipTailFirstLod} field. */
-    @NativeType("uint32_t")
-    public int imageMipTailFirstLod() { return nimageMipTailFirstLod(address()); }
+    public @NativeType("uint32_t") int imageMipTailFirstLod() { return nimageMipTailFirstLod(address()); }
     /** @return the value of the {@code imageMipTailSize} field. */
-    @NativeType("VkDeviceSize")
-    public long imageMipTailSize() { return nimageMipTailSize(address()); }
+    public @NativeType("VkDeviceSize") long imageMipTailSize() { return nimageMipTailSize(address()); }
     /** @return the value of the {@code imageMipTailOffset} field. */
-    @NativeType("VkDeviceSize")
-    public long imageMipTailOffset() { return nimageMipTailOffset(address()); }
+    public @NativeType("VkDeviceSize") long imageMipTailOffset() { return nimageMipTailOffset(address()); }
     /** @return the value of the {@code imageMipTailStride} field. */
-    @NativeType("VkDeviceSize")
-    public long imageMipTailStride() { return nimageMipTailStride(address()); }
+    public @NativeType("VkDeviceSize") long imageMipTailStride() { return nimageMipTailStride(address()); }
 
     // -----------------------------------
 
@@ -113,7 +109,7 @@ public class VkSparseImageMemoryRequirements extends Struct<VkSparseImageMemoryR
 
     /** Returns a new {@code VkSparseImageMemoryRequirements} instance allocated with {@link BufferUtils}. */
     public static VkSparseImageMemoryRequirements create() {
-        ByteBuffer container = BufferUtils.createByteBuffer(SIZEOF);
+        var container = BufferUtils.createByteBuffer(SIZEOF);
         return new VkSparseImageMemoryRequirements(memAddress(container), container);
     }
 
@@ -151,7 +147,7 @@ public class VkSparseImageMemoryRequirements extends Struct<VkSparseImageMemoryR
      * @param capacity the buffer capacity
      */
     public static VkSparseImageMemoryRequirements.Buffer create(int capacity) {
-        ByteBuffer container = __create(capacity, SIZEOF);
+        var container = __create(capacity, SIZEOF);
         return new Buffer(memAddress(container), container, -1, 0, capacity, capacity);
     }
 
@@ -210,15 +206,15 @@ public class VkSparseImageMemoryRequirements extends Struct<VkSparseImageMemoryR
 
     // -----------------------------------
 
-    /** Unsafe version of {@link #formatProperties}. */
+    /** Unsafe version of {@link #formatProperties() formatProperties}. */
     public static VkSparseImageFormatProperties nformatProperties(long struct) { return VkSparseImageFormatProperties.create(struct + VkSparseImageMemoryRequirements.FORMATPROPERTIES); }
-    /** Unsafe version of {@link #imageMipTailFirstLod}. */
+    /** Unsafe version of {@link #imageMipTailFirstLod() imageMipTailFirstLod}. */
     public static int nimageMipTailFirstLod(long struct) { return memGetInt(struct + VkSparseImageMemoryRequirements.IMAGEMIPTAILFIRSTLOD); }
-    /** Unsafe version of {@link #imageMipTailSize}. */
+    /** Unsafe version of {@link #imageMipTailSize() imageMipTailSize}. */
     public static long nimageMipTailSize(long struct) { return memGetLong(struct + VkSparseImageMemoryRequirements.IMAGEMIPTAILSIZE); }
-    /** Unsafe version of {@link #imageMipTailOffset}. */
+    /** Unsafe version of {@link #imageMipTailOffset() imageMipTailOffset}. */
     public static long nimageMipTailOffset(long struct) { return memGetLong(struct + VkSparseImageMemoryRequirements.IMAGEMIPTAILOFFSET); }
-    /** Unsafe version of {@link #imageMipTailStride}. */
+    /** Unsafe version of {@link #imageMipTailStride() imageMipTailStride}. */
     public static long nimageMipTailStride(long struct) { return memGetLong(struct + VkSparseImageMemoryRequirements.IMAGEMIPTAILSTRIDE); }
 
     // -----------------------------------
@@ -267,17 +263,13 @@ public class VkSparseImageMemoryRequirements extends Struct<VkSparseImageMemoryR
         /** @return a {@link VkSparseImageFormatProperties} view of the {@code formatProperties} field. */
         public VkSparseImageFormatProperties formatProperties() { return VkSparseImageMemoryRequirements.nformatProperties(address()); }
         /** @return the value of the {@code imageMipTailFirstLod} field. */
-        @NativeType("uint32_t")
-        public int imageMipTailFirstLod() { return VkSparseImageMemoryRequirements.nimageMipTailFirstLod(address()); }
+        public @NativeType("uint32_t") int imageMipTailFirstLod() { return VkSparseImageMemoryRequirements.nimageMipTailFirstLod(address()); }
         /** @return the value of the {@code imageMipTailSize} field. */
-        @NativeType("VkDeviceSize")
-        public long imageMipTailSize() { return VkSparseImageMemoryRequirements.nimageMipTailSize(address()); }
+        public @NativeType("VkDeviceSize") long imageMipTailSize() { return VkSparseImageMemoryRequirements.nimageMipTailSize(address()); }
         /** @return the value of the {@code imageMipTailOffset} field. */
-        @NativeType("VkDeviceSize")
-        public long imageMipTailOffset() { return VkSparseImageMemoryRequirements.nimageMipTailOffset(address()); }
+        public @NativeType("VkDeviceSize") long imageMipTailOffset() { return VkSparseImageMemoryRequirements.nimageMipTailOffset(address()); }
         /** @return the value of the {@code imageMipTailStride} field. */
-        @NativeType("VkDeviceSize")
-        public long imageMipTailStride() { return VkSparseImageMemoryRequirements.nimageMipTailStride(address()); }
+        public @NativeType("VkDeviceSize") long imageMipTailStride() { return VkSparseImageMemoryRequirements.nimageMipTailStride(address()); }
 
     }
 

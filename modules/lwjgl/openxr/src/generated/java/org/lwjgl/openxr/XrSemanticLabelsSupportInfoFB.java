@@ -14,7 +14,6 @@ import org.lwjgl.system.*;
 
 import static org.lwjgl.system.Checks.*;
 import static org.lwjgl.system.MemoryUtil.*;
-import static org.lwjgl.system.MemoryStack.*;
 
 /**
  * <pre>{@code
@@ -41,7 +40,7 @@ public class XrSemanticLabelsSupportInfoFB extends Struct<XrSemanticLabelsSuppor
         RECOGNIZEDLABELS;
 
     static {
-        Layout layout = __struct(
+        var layout = __struct(
             __member(4),
             __member(POINTER_SIZE),
             __member(8),
@@ -73,27 +72,23 @@ public class XrSemanticLabelsSupportInfoFB extends Struct<XrSemanticLabelsSuppor
      * <p>The created instance holds a strong reference to the container object.</p>
      */
     public XrSemanticLabelsSupportInfoFB(ByteBuffer container) {
-        super(memAddress(container), __checkContainer(container, SIZEOF));
+        __checkContainer(container, SIZEOF);
+        super(memAddress(container), container);
     }
 
     @Override
     public int sizeof() { return SIZEOF; }
 
     /** @return the value of the {@code type} field. */
-    @NativeType("XrStructureType")
-    public int type() { return ntype(address()); }
+    public @NativeType("XrStructureType") int type() { return ntype(address()); }
     /** @return the value of the {@code next} field. */
-    @NativeType("void const *")
-    public long next() { return nnext(address()); }
+    public @NativeType("void const *") long next() { return nnext(address()); }
     /** @return the value of the {@code flags} field. */
-    @NativeType("XrSemanticLabelsSupportFlagsFB")
-    public long flags() { return nflags(address()); }
+    public @NativeType("XrSemanticLabelsSupportFlagsFB") long flags() { return nflags(address()); }
     /** @return a {@link ByteBuffer} view of the null-terminated string pointed to by the {@code recognizedLabels} field. */
-    @NativeType("char const *")
-    public ByteBuffer recognizedLabels() { return nrecognizedLabels(address()); }
+    public @NativeType("char const *") ByteBuffer recognizedLabels() { return nrecognizedLabels(address()); }
     /** @return the null-terminated string pointed to by the {@code recognizedLabels} field. */
-    @NativeType("char const *")
-    public String recognizedLabelsString() { return nrecognizedLabelsString(address()); }
+    public @NativeType("char const *") String recognizedLabelsString() { return nrecognizedLabelsString(address()); }
 
     /** Sets the specified value to the {@code type} field. */
     public XrSemanticLabelsSupportInfoFB type(@NativeType("XrStructureType") int value) { ntype(address(), value); return this; }
@@ -117,7 +112,6 @@ public class XrSemanticLabelsSupportInfoFB extends Struct<XrSemanticLabelsSuppor
         next(next);
         flags(flags);
         recognizedLabels(recognizedLabels);
-
         return this;
     }
 
@@ -147,7 +141,7 @@ public class XrSemanticLabelsSupportInfoFB extends Struct<XrSemanticLabelsSuppor
 
     /** Returns a new {@code XrSemanticLabelsSupportInfoFB} instance allocated with {@link BufferUtils}. */
     public static XrSemanticLabelsSupportInfoFB create() {
-        ByteBuffer container = BufferUtils.createByteBuffer(SIZEOF);
+        var container = BufferUtils.createByteBuffer(SIZEOF);
         return new XrSemanticLabelsSupportInfoFB(memAddress(container), container);
     }
 
@@ -185,7 +179,7 @@ public class XrSemanticLabelsSupportInfoFB extends Struct<XrSemanticLabelsSuppor
      * @param capacity the buffer capacity
      */
     public static XrSemanticLabelsSupportInfoFB.Buffer create(int capacity) {
-        ByteBuffer container = __create(capacity, SIZEOF);
+        var container = __create(capacity, SIZEOF);
         return new Buffer(memAddress(container), container, -1, 0, capacity, capacity);
     }
 
@@ -244,15 +238,15 @@ public class XrSemanticLabelsSupportInfoFB extends Struct<XrSemanticLabelsSuppor
 
     // -----------------------------------
 
-    /** Unsafe version of {@link #type}. */
+    /** Unsafe version of {@link #type() type}. */
     public static int ntype(long struct) { return memGetInt(struct + XrSemanticLabelsSupportInfoFB.TYPE); }
-    /** Unsafe version of {@link #next}. */
+    /** Unsafe version of {@link #next() next}. */
     public static long nnext(long struct) { return memGetAddress(struct + XrSemanticLabelsSupportInfoFB.NEXT); }
-    /** Unsafe version of {@link #flags}. */
+    /** Unsafe version of {@link #flags() flags}. */
     public static long nflags(long struct) { return memGetLong(struct + XrSemanticLabelsSupportInfoFB.FLAGS); }
-    /** Unsafe version of {@link #recognizedLabels}. */
+    /** Unsafe version of {@link #recognizedLabels() recognizedLabels}. */
     public static ByteBuffer nrecognizedLabels(long struct) { return memByteBufferNT1(memGetAddress(struct + XrSemanticLabelsSupportInfoFB.RECOGNIZEDLABELS)); }
-    /** Unsafe version of {@link #recognizedLabelsString}. */
+    /** Unsafe version of {@link #recognizedLabelsString() recognizedLabelsString}. */
     public static String nrecognizedLabelsString(long struct) { return memUTF8(memGetAddress(struct + XrSemanticLabelsSupportInfoFB.RECOGNIZEDLABELS)); }
 
     /** Unsafe version of {@link #type(int) type}. */
@@ -263,7 +257,9 @@ public class XrSemanticLabelsSupportInfoFB extends Struct<XrSemanticLabelsSuppor
     public static void nflags(long struct, long value) { memPutLong(struct + XrSemanticLabelsSupportInfoFB.FLAGS, value); }
     /** Unsafe version of {@link #recognizedLabels(ByteBuffer) recognizedLabels}. */
     public static void nrecognizedLabels(long struct, ByteBuffer value) {
-        if (CHECKS) { checkNT1(value); }
+        if (CHECKS) {
+            checkNT1(value);
+        }
         memPutAddress(struct + XrSemanticLabelsSupportInfoFB.RECOGNIZEDLABELS, memAddress(value));
     }
 
@@ -320,20 +316,15 @@ public class XrSemanticLabelsSupportInfoFB extends Struct<XrSemanticLabelsSuppor
         }
 
         /** @return the value of the {@code type} field. */
-        @NativeType("XrStructureType")
-        public int type() { return XrSemanticLabelsSupportInfoFB.ntype(address()); }
+        public @NativeType("XrStructureType") int type() { return XrSemanticLabelsSupportInfoFB.ntype(address()); }
         /** @return the value of the {@code next} field. */
-        @NativeType("void const *")
-        public long next() { return XrSemanticLabelsSupportInfoFB.nnext(address()); }
+        public @NativeType("void const *") long next() { return XrSemanticLabelsSupportInfoFB.nnext(address()); }
         /** @return the value of the {@code flags} field. */
-        @NativeType("XrSemanticLabelsSupportFlagsFB")
-        public long flags() { return XrSemanticLabelsSupportInfoFB.nflags(address()); }
+        public @NativeType("XrSemanticLabelsSupportFlagsFB") long flags() { return XrSemanticLabelsSupportInfoFB.nflags(address()); }
         /** @return a {@link ByteBuffer} view of the null-terminated string pointed to by the {@code recognizedLabels} field. */
-        @NativeType("char const *")
-        public ByteBuffer recognizedLabels() { return XrSemanticLabelsSupportInfoFB.nrecognizedLabels(address()); }
+        public @NativeType("char const *") ByteBuffer recognizedLabels() { return XrSemanticLabelsSupportInfoFB.nrecognizedLabels(address()); }
         /** @return the null-terminated string pointed to by the {@code recognizedLabels} field. */
-        @NativeType("char const *")
-        public String recognizedLabelsString() { return XrSemanticLabelsSupportInfoFB.nrecognizedLabelsString(address()); }
+        public @NativeType("char const *") String recognizedLabelsString() { return XrSemanticLabelsSupportInfoFB.nrecognizedLabelsString(address()); }
 
         /** Sets the specified value to the {@code type} field. */
         public XrSemanticLabelsSupportInfoFB.Buffer type(@NativeType("XrStructureType") int value) { XrSemanticLabelsSupportInfoFB.ntype(address(), value); return this; }

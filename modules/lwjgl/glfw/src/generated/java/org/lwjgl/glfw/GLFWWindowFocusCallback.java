@@ -8,47 +8,36 @@ package org.lwjgl.glfw;
 import org.jspecify.annotations.*;
 
 import org.lwjgl.system.*;
-
-import static org.lwjgl.system.MemoryUtil.*;
+import org.lwjgl.system.ffm.*;
 
 import static org.lwjgl.glfw.GLFW.*;
+import static org.lwjgl.system.MemoryUtil.*;
+import static org.lwjgl.system.ffm.FFM.*;
 
 /** Callback function: {@link #invoke GLFWwindowfocusfun} */
-public abstract class GLFWWindowFocusCallback extends Callback implements GLFWWindowFocusCallbackI {
+@FunctionalInterface
+@NativeType("GLFWwindowfocusfun")
+public interface GLFWWindowFocusCallback extends Callback {
 
-    /**
-     * Creates a {@code GLFWWindowFocusCallback} instance from the specified function pointer.
-     *
-     * @return the new {@code GLFWWindowFocusCallback}
-     */
-    public static GLFWWindowFocusCallback create(long functionPointer) { return create(Callback.get(functionPointer), functionPointer); }
+    UpcallBinder<GLFWWindowFocusCallback> $ = ffmUpcall(GLFWWindowFocusCallback.class, GLFW.LazyInit.BINDER_CONFIG);
+
+    @Override
+    default UpcallBinder<GLFWWindowFocusCallback> binder() { return $; }
+
+    /** Creates a {@code GLFWWindowFocusCallback} instance from the specified function pointer. */
+    static GLFWWindowFocusCallback create(long functionPointer) { return $.container(Upcalls.get(functionPointer), functionPointer); }
 
     /** Like {@link #create(long) create}, but returns {@code null} if {@code functionPointer} is {@code NULL}. */
-    public static @Nullable GLFWWindowFocusCallback createSafe(long functionPointer) { return functionPointer == NULL ? null : create(functionPointer); }
+    static @Nullable GLFWWindowFocusCallback createSafe(long functionPointer) { return functionPointer == NULL ? null : create(functionPointer); }
 
-    /** Creates a {@code GLFWWindowFocusCallback} instance that delegates to the specified {@code GLFWWindowFocusCallbackI} instance. */
-    public static GLFWWindowFocusCallback create(GLFWWindowFocusCallbackI instance) { return create(instance, instance.address()); }
+    /** Creates a {@code GLFWWindowFocusCallback} instance that delegates to the specified callback. */
+    static GLFWWindowFocusCallback create(GLFWWindowFocusCallback instance) { return $.container(instance, instance.address()); }
 
-    private static GLFWWindowFocusCallback create(GLFWWindowFocusCallbackI instance, long functionPointer) {
-        return instance instanceof GLFWWindowFocusCallback
-            ? (GLFWWindowFocusCallback)instance
-            : new GLFWWindowFocusCallback(functionPointer) {
-                @Override public void invoke(long window, boolean focused) {
-                    instance.invoke(window, focused);
-                }
-            };
-    }
-
-    protected GLFWWindowFocusCallback() {
-        super(DESCRIPTOR);
-    }
-
-    GLFWWindowFocusCallback(long functionPointer) {
-        super(functionPointer);
-    }
+    /** {@code void (* GLFWwindowfocusfun) (GLFWwindow * window, int focused)} */
+    void invoke(@FFMPointer @NativeType("GLFWwindow *") long window, @FFMBooleanInt @NativeType("int") boolean focused);
 
     /** See {@link GLFW#glfwSetWindowFocusCallback SetWindowFocusCallback}. */
-    public GLFWWindowFocusCallback set(long window) {
+    default GLFWWindowFocusCallback set(long window) {
         glfwSetWindowFocusCallback(window, this);
         return this;
     }

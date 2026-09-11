@@ -6,74 +6,74 @@
 #include "common_tools.h"
 #include "opengles.h"
 
-typedef void (APIENTRY *glDispatchComputePROC) (jint, jint, jint);
-typedef void (APIENTRY *glDispatchComputeIndirectPROC) (uintptr_t);
-typedef void (APIENTRY *glDrawArraysIndirectPROC) (jint, uintptr_t);
-typedef void (APIENTRY *glDrawElementsIndirectPROC) (jint, jint, uintptr_t);
-typedef void (APIENTRY *glFramebufferParameteriPROC) (jint, jint, jint);
-typedef void (APIENTRY *glGetFramebufferParameterivPROC) (jint, jint, uintptr_t);
-typedef void (APIENTRY *glGetProgramInterfaceivPROC) (jint, jint, jint, uintptr_t);
-typedef jint (APIENTRY *glGetProgramResourceIndexPROC) (jint, jint, uintptr_t);
-typedef void (APIENTRY *glGetProgramResourceNamePROC) (jint, jint, jint, jint, uintptr_t, uintptr_t);
-typedef void (APIENTRY *glGetProgramResourceivPROC) (jint, jint, jint, jint, uintptr_t, jint, uintptr_t, uintptr_t);
-typedef jint (APIENTRY *glGetProgramResourceLocationPROC) (jint, jint, uintptr_t);
-typedef void (APIENTRY *glUseProgramStagesPROC) (jint, jint, jint);
-typedef void (APIENTRY *glActiveShaderProgramPROC) (jint, jint);
-typedef jint (APIENTRY *glCreateShaderProgramvPROC) (jint, jint, uintptr_t);
-typedef void (APIENTRY *glBindProgramPipelinePROC) (jint);
-typedef void (APIENTRY *glDeleteProgramPipelinesPROC) (jint, uintptr_t);
-typedef void (APIENTRY *glGenProgramPipelinesPROC) (jint, uintptr_t);
-typedef jboolean (APIENTRY *glIsProgramPipelinePROC) (jint);
-typedef void (APIENTRY *glGetProgramPipelineivPROC) (jint, jint, uintptr_t);
-typedef void (APIENTRY *glProgramUniform1iPROC) (jint, jint, jint);
-typedef void (APIENTRY *glProgramUniform2iPROC) (jint, jint, jint, jint);
-typedef void (APIENTRY *glProgramUniform3iPROC) (jint, jint, jint, jint, jint);
-typedef void (APIENTRY *glProgramUniform4iPROC) (jint, jint, jint, jint, jint, jint);
-typedef void (APIENTRY *glProgramUniform1uiPROC) (jint, jint, jint);
-typedef void (APIENTRY *glProgramUniform2uiPROC) (jint, jint, jint, jint);
-typedef void (APIENTRY *glProgramUniform3uiPROC) (jint, jint, jint, jint, jint);
-typedef void (APIENTRY *glProgramUniform4uiPROC) (jint, jint, jint, jint, jint, jint);
-typedef void (APIENTRY *glProgramUniform1fPROC) (jint, jint, jfloat);
-typedef void (APIENTRY *glProgramUniform2fPROC) (jint, jint, jfloat, jfloat);
-typedef void (APIENTRY *glProgramUniform3fPROC) (jint, jint, jfloat, jfloat, jfloat);
-typedef void (APIENTRY *glProgramUniform4fPROC) (jint, jint, jfloat, jfloat, jfloat, jfloat);
-typedef void (APIENTRY *glProgramUniform1ivPROC) (jint, jint, jint, uintptr_t);
-typedef void (APIENTRY *glProgramUniform2ivPROC) (jint, jint, jint, uintptr_t);
-typedef void (APIENTRY *glProgramUniform3ivPROC) (jint, jint, jint, uintptr_t);
-typedef void (APIENTRY *glProgramUniform4ivPROC) (jint, jint, jint, uintptr_t);
-typedef void (APIENTRY *glProgramUniform1uivPROC) (jint, jint, jint, uintptr_t);
-typedef void (APIENTRY *glProgramUniform2uivPROC) (jint, jint, jint, uintptr_t);
-typedef void (APIENTRY *glProgramUniform3uivPROC) (jint, jint, jint, uintptr_t);
-typedef void (APIENTRY *glProgramUniform4uivPROC) (jint, jint, jint, uintptr_t);
-typedef void (APIENTRY *glProgramUniform1fvPROC) (jint, jint, jint, uintptr_t);
-typedef void (APIENTRY *glProgramUniform2fvPROC) (jint, jint, jint, uintptr_t);
-typedef void (APIENTRY *glProgramUniform3fvPROC) (jint, jint, jint, uintptr_t);
-typedef void (APIENTRY *glProgramUniform4fvPROC) (jint, jint, jint, uintptr_t);
-typedef void (APIENTRY *glProgramUniformMatrix2fvPROC) (jint, jint, jint, jboolean, uintptr_t);
-typedef void (APIENTRY *glProgramUniformMatrix3fvPROC) (jint, jint, jint, jboolean, uintptr_t);
-typedef void (APIENTRY *glProgramUniformMatrix4fvPROC) (jint, jint, jint, jboolean, uintptr_t);
-typedef void (APIENTRY *glProgramUniformMatrix2x3fvPROC) (jint, jint, jint, jboolean, uintptr_t);
-typedef void (APIENTRY *glProgramUniformMatrix3x2fvPROC) (jint, jint, jint, jboolean, uintptr_t);
-typedef void (APIENTRY *glProgramUniformMatrix2x4fvPROC) (jint, jint, jint, jboolean, uintptr_t);
-typedef void (APIENTRY *glProgramUniformMatrix4x2fvPROC) (jint, jint, jint, jboolean, uintptr_t);
-typedef void (APIENTRY *glProgramUniformMatrix3x4fvPROC) (jint, jint, jint, jboolean, uintptr_t);
-typedef void (APIENTRY *glProgramUniformMatrix4x3fvPROC) (jint, jint, jint, jboolean, uintptr_t);
-typedef void (APIENTRY *glValidateProgramPipelinePROC) (jint);
-typedef void (APIENTRY *glGetProgramPipelineInfoLogPROC) (jint, jint, uintptr_t, uintptr_t);
-typedef void (APIENTRY *glBindImageTexturePROC) (jint, jint, jint, jboolean, jint, jint, jint);
-typedef void (APIENTRY *glGetBooleani_vPROC) (jint, jint, uintptr_t);
-typedef void (APIENTRY *glMemoryBarrierPROC) (jint);
-typedef void (APIENTRY *glMemoryBarrierByRegionPROC) (jint);
-typedef void (APIENTRY *glTexStorage2DMultisamplePROC) (jint, jint, jint, jint, jint, jboolean);
-typedef void (APIENTRY *glGetMultisamplefvPROC) (jint, jint, uintptr_t);
-typedef void (APIENTRY *glSampleMaskiPROC) (jint, jint);
-typedef void (APIENTRY *glGetTexLevelParameterivPROC) (jint, jint, jint, uintptr_t);
-typedef void (APIENTRY *glGetTexLevelParameterfvPROC) (jint, jint, jint, uintptr_t);
-typedef void (APIENTRY *glBindVertexBufferPROC) (jint, jint, uintptr_t, jint);
-typedef void (APIENTRY *glVertexAttribFormatPROC) (jint, jint, jint, jboolean, jint);
-typedef void (APIENTRY *glVertexAttribIFormatPROC) (jint, jint, jint, jint);
-typedef void (APIENTRY *glVertexAttribBindingPROC) (jint, jint);
-typedef void (APIENTRY *glVertexBindingDivisorPROC) (jint, jint);
+typedef void (*glDispatchComputePROC) (jint, jint, jint);
+typedef void (*glDispatchComputeIndirectPROC) (uintptr_t);
+typedef void (*glDrawArraysIndirectPROC) (jint, uintptr_t);
+typedef void (*glDrawElementsIndirectPROC) (jint, jint, uintptr_t);
+typedef void (*glFramebufferParameteriPROC) (jint, jint, jint);
+typedef void (*glGetFramebufferParameterivPROC) (jint, jint, uintptr_t);
+typedef void (*glGetProgramInterfaceivPROC) (jint, jint, jint, uintptr_t);
+typedef jint (*glGetProgramResourceIndexPROC) (jint, jint, uintptr_t);
+typedef void (*glGetProgramResourceNamePROC) (jint, jint, jint, jint, uintptr_t, uintptr_t);
+typedef void (*glGetProgramResourceivPROC) (jint, jint, jint, jint, uintptr_t, jint, uintptr_t, uintptr_t);
+typedef jint (*glGetProgramResourceLocationPROC) (jint, jint, uintptr_t);
+typedef void (*glUseProgramStagesPROC) (jint, jint, jint);
+typedef void (*glActiveShaderProgramPROC) (jint, jint);
+typedef jint (*glCreateShaderProgramvPROC) (jint, jint, uintptr_t);
+typedef void (*glBindProgramPipelinePROC) (jint);
+typedef void (*glDeleteProgramPipelinesPROC) (jint, uintptr_t);
+typedef void (*glGenProgramPipelinesPROC) (jint, uintptr_t);
+typedef jboolean (*glIsProgramPipelinePROC) (jint);
+typedef void (*glGetProgramPipelineivPROC) (jint, jint, uintptr_t);
+typedef void (*glProgramUniform1iPROC) (jint, jint, jint);
+typedef void (*glProgramUniform2iPROC) (jint, jint, jint, jint);
+typedef void (*glProgramUniform3iPROC) (jint, jint, jint, jint, jint);
+typedef void (*glProgramUniform4iPROC) (jint, jint, jint, jint, jint, jint);
+typedef void (*glProgramUniform1uiPROC) (jint, jint, jint);
+typedef void (*glProgramUniform2uiPROC) (jint, jint, jint, jint);
+typedef void (*glProgramUniform3uiPROC) (jint, jint, jint, jint, jint);
+typedef void (*glProgramUniform4uiPROC) (jint, jint, jint, jint, jint, jint);
+typedef void (*glProgramUniform1fPROC) (jint, jint, jfloat);
+typedef void (*glProgramUniform2fPROC) (jint, jint, jfloat, jfloat);
+typedef void (*glProgramUniform3fPROC) (jint, jint, jfloat, jfloat, jfloat);
+typedef void (*glProgramUniform4fPROC) (jint, jint, jfloat, jfloat, jfloat, jfloat);
+typedef void (*glProgramUniform1ivPROC) (jint, jint, jint, uintptr_t);
+typedef void (*glProgramUniform2ivPROC) (jint, jint, jint, uintptr_t);
+typedef void (*glProgramUniform3ivPROC) (jint, jint, jint, uintptr_t);
+typedef void (*glProgramUniform4ivPROC) (jint, jint, jint, uintptr_t);
+typedef void (*glProgramUniform1uivPROC) (jint, jint, jint, uintptr_t);
+typedef void (*glProgramUniform2uivPROC) (jint, jint, jint, uintptr_t);
+typedef void (*glProgramUniform3uivPROC) (jint, jint, jint, uintptr_t);
+typedef void (*glProgramUniform4uivPROC) (jint, jint, jint, uintptr_t);
+typedef void (*glProgramUniform1fvPROC) (jint, jint, jint, uintptr_t);
+typedef void (*glProgramUniform2fvPROC) (jint, jint, jint, uintptr_t);
+typedef void (*glProgramUniform3fvPROC) (jint, jint, jint, uintptr_t);
+typedef void (*glProgramUniform4fvPROC) (jint, jint, jint, uintptr_t);
+typedef void (*glProgramUniformMatrix2fvPROC) (jint, jint, jint, jboolean, uintptr_t);
+typedef void (*glProgramUniformMatrix3fvPROC) (jint, jint, jint, jboolean, uintptr_t);
+typedef void (*glProgramUniformMatrix4fvPROC) (jint, jint, jint, jboolean, uintptr_t);
+typedef void (*glProgramUniformMatrix2x3fvPROC) (jint, jint, jint, jboolean, uintptr_t);
+typedef void (*glProgramUniformMatrix3x2fvPROC) (jint, jint, jint, jboolean, uintptr_t);
+typedef void (*glProgramUniformMatrix2x4fvPROC) (jint, jint, jint, jboolean, uintptr_t);
+typedef void (*glProgramUniformMatrix4x2fvPROC) (jint, jint, jint, jboolean, uintptr_t);
+typedef void (*glProgramUniformMatrix3x4fvPROC) (jint, jint, jint, jboolean, uintptr_t);
+typedef void (*glProgramUniformMatrix4x3fvPROC) (jint, jint, jint, jboolean, uintptr_t);
+typedef void (*glValidateProgramPipelinePROC) (jint);
+typedef void (*glGetProgramPipelineInfoLogPROC) (jint, jint, uintptr_t, uintptr_t);
+typedef void (*glBindImageTexturePROC) (jint, jint, jint, jboolean, jint, jint, jint);
+typedef void (*glGetBooleani_vPROC) (jint, jint, uintptr_t);
+typedef void (*glMemoryBarrierPROC) (jint);
+typedef void (*glMemoryBarrierByRegionPROC) (jint);
+typedef void (*glTexStorage2DMultisamplePROC) (jint, jint, jint, jint, jint, jboolean);
+typedef void (*glGetMultisamplefvPROC) (jint, jint, uintptr_t);
+typedef void (*glSampleMaskiPROC) (jint, jint);
+typedef void (*glGetTexLevelParameterivPROC) (jint, jint, jint, uintptr_t);
+typedef void (*glGetTexLevelParameterfvPROC) (jint, jint, jint, uintptr_t);
+typedef void (*glBindVertexBufferPROC) (jint, jint, uintptr_t, jint);
+typedef void (*glVertexAttribFormatPROC) (jint, jint, jint, jboolean, jint);
+typedef void (*glVertexAttribIFormatPROC) (jint, jint, jint, jint);
+typedef void (*glVertexAttribBindingPROC) (jint, jint);
+typedef void (*glVertexBindingDivisorPROC) (jint, jint);
 
 EXTERN_C_ENTER
 
@@ -89,14 +89,14 @@ JNIEXPORT void JNICALL Java_org_lwjgl_opengles_GLES31_glDispatchComputeIndirect(
     glDispatchComputeIndirect((uintptr_t)indirect);
 }
 
-JNIEXPORT void JNICALL Java_org_lwjgl_opengles_GLES31_nglDrawArraysIndirect__IJ(JNIEnv *__env, jclass clazz, jint mode, jlong indirectAddress) {
+JNIEXPORT void JNICALL Java_org_lwjgl_opengles_GLES31_nglDrawArraysIndirect(JNIEnv *__env, jclass clazz, jint mode, jlong indirectAddress) {
     glDrawArraysIndirectPROC glDrawArraysIndirect = (glDrawArraysIndirectPROC)tlsGetFunction(248);
     uintptr_t indirect = (uintptr_t)indirectAddress;
     UNUSED_PARAM(clazz)
     glDrawArraysIndirect(mode, indirect);
 }
 
-JNIEXPORT void JNICALL Java_org_lwjgl_opengles_GLES31_nglDrawElementsIndirect__IIJ(JNIEnv *__env, jclass clazz, jint mode, jint type, jlong indirectAddress) {
+JNIEXPORT void JNICALL Java_org_lwjgl_opengles_GLES31_nglDrawElementsIndirect(JNIEnv *__env, jclass clazz, jint mode, jint type, jlong indirectAddress) {
     glDrawElementsIndirectPROC glDrawElementsIndirect = (glDrawElementsIndirectPROC)tlsGetFunction(249);
     uintptr_t indirect = (uintptr_t)indirectAddress;
     UNUSED_PARAM(clazz)
@@ -109,14 +109,14 @@ JNIEXPORT void JNICALL Java_org_lwjgl_opengles_GLES31_glFramebufferParameteri(JN
     glFramebufferParameteri(target, pname, param);
 }
 
-JNIEXPORT void JNICALL Java_org_lwjgl_opengles_GLES31_nglGetFramebufferParameteriv__IIJ(JNIEnv *__env, jclass clazz, jint target, jint pname, jlong paramsAddress) {
+JNIEXPORT void JNICALL Java_org_lwjgl_opengles_GLES31_nglGetFramebufferParameteriv(JNIEnv *__env, jclass clazz, jint target, jint pname, jlong paramsAddress) {
     glGetFramebufferParameterivPROC glGetFramebufferParameteriv = (glGetFramebufferParameterivPROC)tlsGetFunction(251);
     uintptr_t params = (uintptr_t)paramsAddress;
     UNUSED_PARAM(clazz)
     glGetFramebufferParameteriv(target, pname, params);
 }
 
-JNIEXPORT void JNICALL Java_org_lwjgl_opengles_GLES31_nglGetProgramInterfaceiv__IIIJ(JNIEnv *__env, jclass clazz, jint program, jint programInterface, jint pname, jlong paramsAddress) {
+JNIEXPORT void JNICALL Java_org_lwjgl_opengles_GLES31_nglGetProgramInterfaceiv(JNIEnv *__env, jclass clazz, jint program, jint programInterface, jint pname, jlong paramsAddress) {
     glGetProgramInterfaceivPROC glGetProgramInterfaceiv = (glGetProgramInterfaceivPROC)tlsGetFunction(252);
     uintptr_t params = (uintptr_t)paramsAddress;
     UNUSED_PARAM(clazz)
@@ -130,7 +130,7 @@ JNIEXPORT jint JNICALL Java_org_lwjgl_opengles_GLES31_nglGetProgramResourceIndex
     return glGetProgramResourceIndex(program, programInterface, name);
 }
 
-JNIEXPORT void JNICALL Java_org_lwjgl_opengles_GLES31_nglGetProgramResourceName__IIIIJJ(JNIEnv *__env, jclass clazz, jint program, jint programInterface, jint index, jint bufSize, jlong lengthAddress, jlong nameAddress) {
+JNIEXPORT void JNICALL Java_org_lwjgl_opengles_GLES31_nglGetProgramResourceName(JNIEnv *__env, jclass clazz, jint program, jint programInterface, jint index, jint bufSize, jlong lengthAddress, jlong nameAddress) {
     glGetProgramResourceNamePROC glGetProgramResourceName = (glGetProgramResourceNamePROC)tlsGetFunction(254);
     uintptr_t length = (uintptr_t)lengthAddress;
     uintptr_t name = (uintptr_t)nameAddress;
@@ -138,7 +138,7 @@ JNIEXPORT void JNICALL Java_org_lwjgl_opengles_GLES31_nglGetProgramResourceName_
     glGetProgramResourceName(program, programInterface, index, bufSize, length, name);
 }
 
-JNIEXPORT void JNICALL Java_org_lwjgl_opengles_GLES31_nglGetProgramResourceiv__IIIIJIJJ(JNIEnv *__env, jclass clazz, jint program, jint programInterface, jint index, jint propCount, jlong propsAddress, jint bufSize, jlong lengthAddress, jlong paramsAddress) {
+JNIEXPORT void JNICALL Java_org_lwjgl_opengles_GLES31_nglGetProgramResourceiv(JNIEnv *__env, jclass clazz, jint program, jint programInterface, jint index, jint propCount, jlong propsAddress, jint bufSize, jlong lengthAddress, jlong paramsAddress) {
     glGetProgramResourceivPROC glGetProgramResourceiv = (glGetProgramResourceivPROC)tlsGetFunction(255);
     uintptr_t props = (uintptr_t)propsAddress;
     uintptr_t length = (uintptr_t)lengthAddress;
@@ -179,14 +179,14 @@ JNIEXPORT void JNICALL Java_org_lwjgl_opengles_GLES31_glBindProgramPipeline(JNIE
     glBindProgramPipeline(pipeline);
 }
 
-JNIEXPORT void JNICALL Java_org_lwjgl_opengles_GLES31_nglDeleteProgramPipelines__IJ(JNIEnv *__env, jclass clazz, jint n, jlong pipelinesAddress) {
+JNIEXPORT void JNICALL Java_org_lwjgl_opengles_GLES31_nglDeleteProgramPipelines(JNIEnv *__env, jclass clazz, jint n, jlong pipelinesAddress) {
     glDeleteProgramPipelinesPROC glDeleteProgramPipelines = (glDeleteProgramPipelinesPROC)tlsGetFunction(261);
     uintptr_t pipelines = (uintptr_t)pipelinesAddress;
     UNUSED_PARAM(clazz)
     glDeleteProgramPipelines(n, pipelines);
 }
 
-JNIEXPORT void JNICALL Java_org_lwjgl_opengles_GLES31_nglGenProgramPipelines__IJ(JNIEnv *__env, jclass clazz, jint n, jlong pipelinesAddress) {
+JNIEXPORT void JNICALL Java_org_lwjgl_opengles_GLES31_nglGenProgramPipelines(JNIEnv *__env, jclass clazz, jint n, jlong pipelinesAddress) {
     glGenProgramPipelinesPROC glGenProgramPipelines = (glGenProgramPipelinesPROC)tlsGetFunction(262);
     uintptr_t pipelines = (uintptr_t)pipelinesAddress;
     UNUSED_PARAM(clazz)
@@ -199,7 +199,7 @@ JNIEXPORT jboolean JNICALL Java_org_lwjgl_opengles_GLES31_glIsProgramPipeline(JN
     return glIsProgramPipeline(pipeline);
 }
 
-JNIEXPORT void JNICALL Java_org_lwjgl_opengles_GLES31_nglGetProgramPipelineiv__IIJ(JNIEnv *__env, jclass clazz, jint pipeline, jint pname, jlong paramsAddress) {
+JNIEXPORT void JNICALL Java_org_lwjgl_opengles_GLES31_nglGetProgramPipelineiv(JNIEnv *__env, jclass clazz, jint pipeline, jint pname, jlong paramsAddress) {
     glGetProgramPipelineivPROC glGetProgramPipelineiv = (glGetProgramPipelineivPROC)tlsGetFunction(264);
     uintptr_t params = (uintptr_t)paramsAddress;
     UNUSED_PARAM(clazz)
@@ -278,147 +278,147 @@ JNIEXPORT void JNICALL Java_org_lwjgl_opengles_GLES31_glProgramUniform4f(JNIEnv 
     glProgramUniform4f(program, location, v0, v1, v2, v3);
 }
 
-JNIEXPORT void JNICALL Java_org_lwjgl_opengles_GLES31_nglProgramUniform1iv__IIIJ(JNIEnv *__env, jclass clazz, jint program, jint location, jint count, jlong valueAddress) {
+JNIEXPORT void JNICALL Java_org_lwjgl_opengles_GLES31_nglProgramUniform1iv(JNIEnv *__env, jclass clazz, jint program, jint location, jint count, jlong valueAddress) {
     glProgramUniform1ivPROC glProgramUniform1iv = (glProgramUniform1ivPROC)tlsGetFunction(277);
     uintptr_t value = (uintptr_t)valueAddress;
     UNUSED_PARAM(clazz)
     glProgramUniform1iv(program, location, count, value);
 }
 
-JNIEXPORT void JNICALL Java_org_lwjgl_opengles_GLES31_nglProgramUniform2iv__IIIJ(JNIEnv *__env, jclass clazz, jint program, jint location, jint count, jlong valueAddress) {
+JNIEXPORT void JNICALL Java_org_lwjgl_opengles_GLES31_nglProgramUniform2iv(JNIEnv *__env, jclass clazz, jint program, jint location, jint count, jlong valueAddress) {
     glProgramUniform2ivPROC glProgramUniform2iv = (glProgramUniform2ivPROC)tlsGetFunction(278);
     uintptr_t value = (uintptr_t)valueAddress;
     UNUSED_PARAM(clazz)
     glProgramUniform2iv(program, location, count, value);
 }
 
-JNIEXPORT void JNICALL Java_org_lwjgl_opengles_GLES31_nglProgramUniform3iv__IIIJ(JNIEnv *__env, jclass clazz, jint program, jint location, jint count, jlong valueAddress) {
+JNIEXPORT void JNICALL Java_org_lwjgl_opengles_GLES31_nglProgramUniform3iv(JNIEnv *__env, jclass clazz, jint program, jint location, jint count, jlong valueAddress) {
     glProgramUniform3ivPROC glProgramUniform3iv = (glProgramUniform3ivPROC)tlsGetFunction(279);
     uintptr_t value = (uintptr_t)valueAddress;
     UNUSED_PARAM(clazz)
     glProgramUniform3iv(program, location, count, value);
 }
 
-JNIEXPORT void JNICALL Java_org_lwjgl_opengles_GLES31_nglProgramUniform4iv__IIIJ(JNIEnv *__env, jclass clazz, jint program, jint location, jint count, jlong valueAddress) {
+JNIEXPORT void JNICALL Java_org_lwjgl_opengles_GLES31_nglProgramUniform4iv(JNIEnv *__env, jclass clazz, jint program, jint location, jint count, jlong valueAddress) {
     glProgramUniform4ivPROC glProgramUniform4iv = (glProgramUniform4ivPROC)tlsGetFunction(280);
     uintptr_t value = (uintptr_t)valueAddress;
     UNUSED_PARAM(clazz)
     glProgramUniform4iv(program, location, count, value);
 }
 
-JNIEXPORT void JNICALL Java_org_lwjgl_opengles_GLES31_nglProgramUniform1uiv__IIIJ(JNIEnv *__env, jclass clazz, jint program, jint location, jint count, jlong valueAddress) {
+JNIEXPORT void JNICALL Java_org_lwjgl_opengles_GLES31_nglProgramUniform1uiv(JNIEnv *__env, jclass clazz, jint program, jint location, jint count, jlong valueAddress) {
     glProgramUniform1uivPROC glProgramUniform1uiv = (glProgramUniform1uivPROC)tlsGetFunction(281);
     uintptr_t value = (uintptr_t)valueAddress;
     UNUSED_PARAM(clazz)
     glProgramUniform1uiv(program, location, count, value);
 }
 
-JNIEXPORT void JNICALL Java_org_lwjgl_opengles_GLES31_nglProgramUniform2uiv__IIIJ(JNIEnv *__env, jclass clazz, jint program, jint location, jint count, jlong valueAddress) {
+JNIEXPORT void JNICALL Java_org_lwjgl_opengles_GLES31_nglProgramUniform2uiv(JNIEnv *__env, jclass clazz, jint program, jint location, jint count, jlong valueAddress) {
     glProgramUniform2uivPROC glProgramUniform2uiv = (glProgramUniform2uivPROC)tlsGetFunction(282);
     uintptr_t value = (uintptr_t)valueAddress;
     UNUSED_PARAM(clazz)
     glProgramUniform2uiv(program, location, count, value);
 }
 
-JNIEXPORT void JNICALL Java_org_lwjgl_opengles_GLES31_nglProgramUniform3uiv__IIIJ(JNIEnv *__env, jclass clazz, jint program, jint location, jint count, jlong valueAddress) {
+JNIEXPORT void JNICALL Java_org_lwjgl_opengles_GLES31_nglProgramUniform3uiv(JNIEnv *__env, jclass clazz, jint program, jint location, jint count, jlong valueAddress) {
     glProgramUniform3uivPROC glProgramUniform3uiv = (glProgramUniform3uivPROC)tlsGetFunction(283);
     uintptr_t value = (uintptr_t)valueAddress;
     UNUSED_PARAM(clazz)
     glProgramUniform3uiv(program, location, count, value);
 }
 
-JNIEXPORT void JNICALL Java_org_lwjgl_opengles_GLES31_nglProgramUniform4uiv__IIIJ(JNIEnv *__env, jclass clazz, jint program, jint location, jint count, jlong valueAddress) {
+JNIEXPORT void JNICALL Java_org_lwjgl_opengles_GLES31_nglProgramUniform4uiv(JNIEnv *__env, jclass clazz, jint program, jint location, jint count, jlong valueAddress) {
     glProgramUniform4uivPROC glProgramUniform4uiv = (glProgramUniform4uivPROC)tlsGetFunction(284);
     uintptr_t value = (uintptr_t)valueAddress;
     UNUSED_PARAM(clazz)
     glProgramUniform4uiv(program, location, count, value);
 }
 
-JNIEXPORT void JNICALL Java_org_lwjgl_opengles_GLES31_nglProgramUniform1fv__IIIJ(JNIEnv *__env, jclass clazz, jint program, jint location, jint count, jlong valueAddress) {
+JNIEXPORT void JNICALL Java_org_lwjgl_opengles_GLES31_nglProgramUniform1fv(JNIEnv *__env, jclass clazz, jint program, jint location, jint count, jlong valueAddress) {
     glProgramUniform1fvPROC glProgramUniform1fv = (glProgramUniform1fvPROC)tlsGetFunction(285);
     uintptr_t value = (uintptr_t)valueAddress;
     UNUSED_PARAM(clazz)
     glProgramUniform1fv(program, location, count, value);
 }
 
-JNIEXPORT void JNICALL Java_org_lwjgl_opengles_GLES31_nglProgramUniform2fv__IIIJ(JNIEnv *__env, jclass clazz, jint program, jint location, jint count, jlong valueAddress) {
+JNIEXPORT void JNICALL Java_org_lwjgl_opengles_GLES31_nglProgramUniform2fv(JNIEnv *__env, jclass clazz, jint program, jint location, jint count, jlong valueAddress) {
     glProgramUniform2fvPROC glProgramUniform2fv = (glProgramUniform2fvPROC)tlsGetFunction(286);
     uintptr_t value = (uintptr_t)valueAddress;
     UNUSED_PARAM(clazz)
     glProgramUniform2fv(program, location, count, value);
 }
 
-JNIEXPORT void JNICALL Java_org_lwjgl_opengles_GLES31_nglProgramUniform3fv__IIIJ(JNIEnv *__env, jclass clazz, jint program, jint location, jint count, jlong valueAddress) {
+JNIEXPORT void JNICALL Java_org_lwjgl_opengles_GLES31_nglProgramUniform3fv(JNIEnv *__env, jclass clazz, jint program, jint location, jint count, jlong valueAddress) {
     glProgramUniform3fvPROC glProgramUniform3fv = (glProgramUniform3fvPROC)tlsGetFunction(287);
     uintptr_t value = (uintptr_t)valueAddress;
     UNUSED_PARAM(clazz)
     glProgramUniform3fv(program, location, count, value);
 }
 
-JNIEXPORT void JNICALL Java_org_lwjgl_opengles_GLES31_nglProgramUniform4fv__IIIJ(JNIEnv *__env, jclass clazz, jint program, jint location, jint count, jlong valueAddress) {
+JNIEXPORT void JNICALL Java_org_lwjgl_opengles_GLES31_nglProgramUniform4fv(JNIEnv *__env, jclass clazz, jint program, jint location, jint count, jlong valueAddress) {
     glProgramUniform4fvPROC glProgramUniform4fv = (glProgramUniform4fvPROC)tlsGetFunction(288);
     uintptr_t value = (uintptr_t)valueAddress;
     UNUSED_PARAM(clazz)
     glProgramUniform4fv(program, location, count, value);
 }
 
-JNIEXPORT void JNICALL Java_org_lwjgl_opengles_GLES31_nglProgramUniformMatrix2fv__IIIZJ(JNIEnv *__env, jclass clazz, jint program, jint location, jint count, jboolean transpose, jlong valueAddress) {
+JNIEXPORT void JNICALL Java_org_lwjgl_opengles_GLES31_nglProgramUniformMatrix2fv(JNIEnv *__env, jclass clazz, jint program, jint location, jint count, jboolean transpose, jlong valueAddress) {
     glProgramUniformMatrix2fvPROC glProgramUniformMatrix2fv = (glProgramUniformMatrix2fvPROC)tlsGetFunction(289);
     uintptr_t value = (uintptr_t)valueAddress;
     UNUSED_PARAM(clazz)
     glProgramUniformMatrix2fv(program, location, count, transpose, value);
 }
 
-JNIEXPORT void JNICALL Java_org_lwjgl_opengles_GLES31_nglProgramUniformMatrix3fv__IIIZJ(JNIEnv *__env, jclass clazz, jint program, jint location, jint count, jboolean transpose, jlong valueAddress) {
+JNIEXPORT void JNICALL Java_org_lwjgl_opengles_GLES31_nglProgramUniformMatrix3fv(JNIEnv *__env, jclass clazz, jint program, jint location, jint count, jboolean transpose, jlong valueAddress) {
     glProgramUniformMatrix3fvPROC glProgramUniformMatrix3fv = (glProgramUniformMatrix3fvPROC)tlsGetFunction(290);
     uintptr_t value = (uintptr_t)valueAddress;
     UNUSED_PARAM(clazz)
     glProgramUniformMatrix3fv(program, location, count, transpose, value);
 }
 
-JNIEXPORT void JNICALL Java_org_lwjgl_opengles_GLES31_nglProgramUniformMatrix4fv__IIIZJ(JNIEnv *__env, jclass clazz, jint program, jint location, jint count, jboolean transpose, jlong valueAddress) {
+JNIEXPORT void JNICALL Java_org_lwjgl_opengles_GLES31_nglProgramUniformMatrix4fv(JNIEnv *__env, jclass clazz, jint program, jint location, jint count, jboolean transpose, jlong valueAddress) {
     glProgramUniformMatrix4fvPROC glProgramUniformMatrix4fv = (glProgramUniformMatrix4fvPROC)tlsGetFunction(291);
     uintptr_t value = (uintptr_t)valueAddress;
     UNUSED_PARAM(clazz)
     glProgramUniformMatrix4fv(program, location, count, transpose, value);
 }
 
-JNIEXPORT void JNICALL Java_org_lwjgl_opengles_GLES31_nglProgramUniformMatrix2x3fv__IIIZJ(JNIEnv *__env, jclass clazz, jint program, jint location, jint count, jboolean transpose, jlong valueAddress) {
+JNIEXPORT void JNICALL Java_org_lwjgl_opengles_GLES31_nglProgramUniformMatrix2x3fv(JNIEnv *__env, jclass clazz, jint program, jint location, jint count, jboolean transpose, jlong valueAddress) {
     glProgramUniformMatrix2x3fvPROC glProgramUniformMatrix2x3fv = (glProgramUniformMatrix2x3fvPROC)tlsGetFunction(292);
     uintptr_t value = (uintptr_t)valueAddress;
     UNUSED_PARAM(clazz)
     glProgramUniformMatrix2x3fv(program, location, count, transpose, value);
 }
 
-JNIEXPORT void JNICALL Java_org_lwjgl_opengles_GLES31_nglProgramUniformMatrix3x2fv__IIIZJ(JNIEnv *__env, jclass clazz, jint program, jint location, jint count, jboolean transpose, jlong valueAddress) {
+JNIEXPORT void JNICALL Java_org_lwjgl_opengles_GLES31_nglProgramUniformMatrix3x2fv(JNIEnv *__env, jclass clazz, jint program, jint location, jint count, jboolean transpose, jlong valueAddress) {
     glProgramUniformMatrix3x2fvPROC glProgramUniformMatrix3x2fv = (glProgramUniformMatrix3x2fvPROC)tlsGetFunction(293);
     uintptr_t value = (uintptr_t)valueAddress;
     UNUSED_PARAM(clazz)
     glProgramUniformMatrix3x2fv(program, location, count, transpose, value);
 }
 
-JNIEXPORT void JNICALL Java_org_lwjgl_opengles_GLES31_nglProgramUniformMatrix2x4fv__IIIZJ(JNIEnv *__env, jclass clazz, jint program, jint location, jint count, jboolean transpose, jlong valueAddress) {
+JNIEXPORT void JNICALL Java_org_lwjgl_opengles_GLES31_nglProgramUniformMatrix2x4fv(JNIEnv *__env, jclass clazz, jint program, jint location, jint count, jboolean transpose, jlong valueAddress) {
     glProgramUniformMatrix2x4fvPROC glProgramUniformMatrix2x4fv = (glProgramUniformMatrix2x4fvPROC)tlsGetFunction(294);
     uintptr_t value = (uintptr_t)valueAddress;
     UNUSED_PARAM(clazz)
     glProgramUniformMatrix2x4fv(program, location, count, transpose, value);
 }
 
-JNIEXPORT void JNICALL Java_org_lwjgl_opengles_GLES31_nglProgramUniformMatrix4x2fv__IIIZJ(JNIEnv *__env, jclass clazz, jint program, jint location, jint count, jboolean transpose, jlong valueAddress) {
+JNIEXPORT void JNICALL Java_org_lwjgl_opengles_GLES31_nglProgramUniformMatrix4x2fv(JNIEnv *__env, jclass clazz, jint program, jint location, jint count, jboolean transpose, jlong valueAddress) {
     glProgramUniformMatrix4x2fvPROC glProgramUniformMatrix4x2fv = (glProgramUniformMatrix4x2fvPROC)tlsGetFunction(295);
     uintptr_t value = (uintptr_t)valueAddress;
     UNUSED_PARAM(clazz)
     glProgramUniformMatrix4x2fv(program, location, count, transpose, value);
 }
 
-JNIEXPORT void JNICALL Java_org_lwjgl_opengles_GLES31_nglProgramUniformMatrix3x4fv__IIIZJ(JNIEnv *__env, jclass clazz, jint program, jint location, jint count, jboolean transpose, jlong valueAddress) {
+JNIEXPORT void JNICALL Java_org_lwjgl_opengles_GLES31_nglProgramUniformMatrix3x4fv(JNIEnv *__env, jclass clazz, jint program, jint location, jint count, jboolean transpose, jlong valueAddress) {
     glProgramUniformMatrix3x4fvPROC glProgramUniformMatrix3x4fv = (glProgramUniformMatrix3x4fvPROC)tlsGetFunction(296);
     uintptr_t value = (uintptr_t)valueAddress;
     UNUSED_PARAM(clazz)
     glProgramUniformMatrix3x4fv(program, location, count, transpose, value);
 }
 
-JNIEXPORT void JNICALL Java_org_lwjgl_opengles_GLES31_nglProgramUniformMatrix4x3fv__IIIZJ(JNIEnv *__env, jclass clazz, jint program, jint location, jint count, jboolean transpose, jlong valueAddress) {
+JNIEXPORT void JNICALL Java_org_lwjgl_opengles_GLES31_nglProgramUniformMatrix4x3fv(JNIEnv *__env, jclass clazz, jint program, jint location, jint count, jboolean transpose, jlong valueAddress) {
     glProgramUniformMatrix4x3fvPROC glProgramUniformMatrix4x3fv = (glProgramUniformMatrix4x3fvPROC)tlsGetFunction(297);
     uintptr_t value = (uintptr_t)valueAddress;
     UNUSED_PARAM(clazz)
@@ -431,7 +431,7 @@ JNIEXPORT void JNICALL Java_org_lwjgl_opengles_GLES31_glValidateProgramPipeline(
     glValidateProgramPipeline(pipeline);
 }
 
-JNIEXPORT void JNICALL Java_org_lwjgl_opengles_GLES31_nglGetProgramPipelineInfoLog__IIJJ(JNIEnv *__env, jclass clazz, jint pipeline, jint bufSize, jlong lengthAddress, jlong infoLogAddress) {
+JNIEXPORT void JNICALL Java_org_lwjgl_opengles_GLES31_nglGetProgramPipelineInfoLog(JNIEnv *__env, jclass clazz, jint pipeline, jint bufSize, jlong lengthAddress, jlong infoLogAddress) {
     glGetProgramPipelineInfoLogPROC glGetProgramPipelineInfoLog = (glGetProgramPipelineInfoLogPROC)tlsGetFunction(299);
     uintptr_t length = (uintptr_t)lengthAddress;
     uintptr_t infoLog = (uintptr_t)infoLogAddress;
@@ -470,7 +470,7 @@ JNIEXPORT void JNICALL Java_org_lwjgl_opengles_GLES31_glTexStorage2DMultisample(
     glTexStorage2DMultisample(target, samples, internalformat, width, height, fixedsamplelocations);
 }
 
-JNIEXPORT void JNICALL Java_org_lwjgl_opengles_GLES31_nglGetMultisamplefv__IIJ(JNIEnv *__env, jclass clazz, jint pname, jint index, jlong valAddress) {
+JNIEXPORT void JNICALL Java_org_lwjgl_opengles_GLES31_nglGetMultisamplefv(JNIEnv *__env, jclass clazz, jint pname, jint index, jlong valAddress) {
     glGetMultisamplefvPROC glGetMultisamplefv = (glGetMultisamplefvPROC)tlsGetFunction(305);
     uintptr_t val = (uintptr_t)valAddress;
     UNUSED_PARAM(clazz)
@@ -483,14 +483,14 @@ JNIEXPORT void JNICALL Java_org_lwjgl_opengles_GLES31_glSampleMaski(JNIEnv *__en
     glSampleMaski(maskNumber, mask);
 }
 
-JNIEXPORT void JNICALL Java_org_lwjgl_opengles_GLES31_nglGetTexLevelParameteriv__IIIJ(JNIEnv *__env, jclass clazz, jint target, jint level, jint pname, jlong paramsAddress) {
+JNIEXPORT void JNICALL Java_org_lwjgl_opengles_GLES31_nglGetTexLevelParameteriv(JNIEnv *__env, jclass clazz, jint target, jint level, jint pname, jlong paramsAddress) {
     glGetTexLevelParameterivPROC glGetTexLevelParameteriv = (glGetTexLevelParameterivPROC)tlsGetFunction(307);
     uintptr_t params = (uintptr_t)paramsAddress;
     UNUSED_PARAM(clazz)
     glGetTexLevelParameteriv(target, level, pname, params);
 }
 
-JNIEXPORT void JNICALL Java_org_lwjgl_opengles_GLES31_nglGetTexLevelParameterfv__IIIJ(JNIEnv *__env, jclass clazz, jint target, jint level, jint pname, jlong paramsAddress) {
+JNIEXPORT void JNICALL Java_org_lwjgl_opengles_GLES31_nglGetTexLevelParameterfv(JNIEnv *__env, jclass clazz, jint target, jint level, jint pname, jlong paramsAddress) {
     glGetTexLevelParameterfvPROC glGetTexLevelParameterfv = (glGetTexLevelParameterfvPROC)tlsGetFunction(308);
     uintptr_t params = (uintptr_t)paramsAddress;
     UNUSED_PARAM(clazz)

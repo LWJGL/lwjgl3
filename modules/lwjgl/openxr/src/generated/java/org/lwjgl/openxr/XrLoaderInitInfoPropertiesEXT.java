@@ -14,7 +14,6 @@ import org.lwjgl.system.*;
 
 import static org.lwjgl.system.Checks.*;
 import static org.lwjgl.system.MemoryUtil.*;
-import static org.lwjgl.system.MemoryStack.*;
 
 /**
  * <pre><code>
@@ -41,7 +40,7 @@ public class XrLoaderInitInfoPropertiesEXT extends Struct<XrLoaderInitInfoProper
         PROPERTYVALUES;
 
     static {
-        Layout layout = __struct(
+        var layout = __struct(
             __member(4),
             __member(POINTER_SIZE),
             __member(4),
@@ -73,24 +72,21 @@ public class XrLoaderInitInfoPropertiesEXT extends Struct<XrLoaderInitInfoProper
      * <p>The created instance holds a strong reference to the container object.</p>
      */
     public XrLoaderInitInfoPropertiesEXT(ByteBuffer container) {
-        super(memAddress(container), __checkContainer(container, SIZEOF));
+        __checkContainer(container, SIZEOF);
+        super(memAddress(container), container);
     }
 
     @Override
     public int sizeof() { return SIZEOF; }
 
     /** @return the value of the {@code type} field. */
-    @NativeType("XrStructureType")
-    public int type() { return ntype(address()); }
+    public @NativeType("XrStructureType") int type() { return ntype(address()); }
     /** @return the value of the {@code next} field. */
-    @NativeType("void const *")
-    public long next() { return nnext(address()); }
+    public @NativeType("void const *") long next() { return nnext(address()); }
     /** @return the value of the {@code propertyValueCount} field. */
-    @NativeType("uint32_t")
-    public int propertyValueCount() { return npropertyValueCount(address()); }
+    public @NativeType("uint32_t") int propertyValueCount() { return npropertyValueCount(address()); }
     /** @return a {@link XrLoaderInitPropertyValueEXT.Buffer} view of the struct array pointed to by the {@code propertyValues} field. */
-    @NativeType("XrLoaderInitPropertyValueEXT const *")
-    public XrLoaderInitPropertyValueEXT.Buffer propertyValues() { return npropertyValues(address()); }
+    public @NativeType("XrLoaderInitPropertyValueEXT const *") XrLoaderInitPropertyValueEXT.Buffer propertyValues() { return npropertyValues(address()); }
 
     /** Sets the specified value to the {@code type} field. */
     public XrLoaderInitInfoPropertiesEXT type(@NativeType("XrStructureType") int value) { ntype(address(), value); return this; }
@@ -110,7 +106,6 @@ public class XrLoaderInitInfoPropertiesEXT extends Struct<XrLoaderInitInfoProper
         type(type);
         next(next);
         propertyValues(propertyValues);
-
         return this;
     }
 
@@ -140,7 +135,7 @@ public class XrLoaderInitInfoPropertiesEXT extends Struct<XrLoaderInitInfoProper
 
     /** Returns a new {@code XrLoaderInitInfoPropertiesEXT} instance allocated with {@link BufferUtils}. */
     public static XrLoaderInitInfoPropertiesEXT create() {
-        ByteBuffer container = BufferUtils.createByteBuffer(SIZEOF);
+        var container = BufferUtils.createByteBuffer(SIZEOF);
         return new XrLoaderInitInfoPropertiesEXT(memAddress(container), container);
     }
 
@@ -183,7 +178,7 @@ public class XrLoaderInitInfoPropertiesEXT extends Struct<XrLoaderInitInfoProper
      * @param capacity the buffer capacity
      */
     public static XrLoaderInitInfoPropertiesEXT.Buffer create(int capacity) {
-        ByteBuffer container = __create(capacity, SIZEOF);
+        var container = __create(capacity, SIZEOF);
         return new Buffer(memAddress(container), container, -1, 0, capacity, capacity);
     }
 
@@ -247,13 +242,13 @@ public class XrLoaderInitInfoPropertiesEXT extends Struct<XrLoaderInitInfoProper
 
     // -----------------------------------
 
-    /** Unsafe version of {@link #type}. */
+    /** Unsafe version of {@link #type() type}. */
     public static int ntype(long struct) { return memGetInt(struct + XrLoaderInitInfoPropertiesEXT.TYPE); }
-    /** Unsafe version of {@link #next}. */
+    /** Unsafe version of {@link #next() next}. */
     public static long nnext(long struct) { return memGetAddress(struct + XrLoaderInitInfoPropertiesEXT.NEXT); }
-    /** Unsafe version of {@link #propertyValueCount}. */
+    /** Unsafe version of {@link #propertyValueCount() propertyValueCount}. */
     public static int npropertyValueCount(long struct) { return memGetInt(struct + XrLoaderInitInfoPropertiesEXT.PROPERTYVALUECOUNT); }
-    /** Unsafe version of {@link #propertyValues}. */
+    /** Unsafe version of {@link #propertyValues() propertyValues}. */
     public static XrLoaderInitPropertyValueEXT.Buffer npropertyValues(long struct) { return XrLoaderInitPropertyValueEXT.create(memGetAddress(struct + XrLoaderInitInfoPropertiesEXT.PROPERTYVALUES), npropertyValueCount(struct)); }
 
     /** Unsafe version of {@link #type(int) type}. */
@@ -263,7 +258,10 @@ public class XrLoaderInitInfoPropertiesEXT extends Struct<XrLoaderInitInfoProper
     /** Sets the specified value to the {@code propertyValueCount} field of the specified {@code struct}. */
     public static void npropertyValueCount(long struct, int value) { memPutInt(struct + XrLoaderInitInfoPropertiesEXT.PROPERTYVALUECOUNT, value); }
     /** Unsafe version of {@link #propertyValues(XrLoaderInitPropertyValueEXT.Buffer) propertyValues}. */
-    public static void npropertyValues(long struct, XrLoaderInitPropertyValueEXT.Buffer value) { memPutAddress(struct + XrLoaderInitInfoPropertiesEXT.PROPERTYVALUES, value.address()); npropertyValueCount(struct, value.remaining()); }
+    public static void npropertyValues(long struct, XrLoaderInitPropertyValueEXT.Buffer value) {
+        memPutAddress(struct + XrLoaderInitInfoPropertiesEXT.PROPERTYVALUES, value.address());
+        npropertyValueCount(struct, value.remaining());
+    }
 
     /**
      * Validates pointer members that should not be {@code NULL}.
@@ -272,7 +270,7 @@ public class XrLoaderInitInfoPropertiesEXT extends Struct<XrLoaderInitInfoProper
      */
     public static void validate(long struct) {
         int propertyValueCount = npropertyValueCount(struct);
-        long propertyValues = memGetAddress(struct + XrLoaderInitInfoPropertiesEXT.PROPERTYVALUES);
+        var propertyValues = memGetAddress(struct + XrLoaderInitInfoPropertiesEXT.PROPERTYVALUES);
         check(propertyValues);
         validate(propertyValues, propertyValueCount, XrLoaderInitPropertyValueEXT.SIZEOF, XrLoaderInitPropertyValueEXT::validate);
     }
@@ -321,17 +319,13 @@ public class XrLoaderInitInfoPropertiesEXT extends Struct<XrLoaderInitInfoProper
         }
 
         /** @return the value of the {@code type} field. */
-        @NativeType("XrStructureType")
-        public int type() { return XrLoaderInitInfoPropertiesEXT.ntype(address()); }
+        public @NativeType("XrStructureType") int type() { return XrLoaderInitInfoPropertiesEXT.ntype(address()); }
         /** @return the value of the {@code next} field. */
-        @NativeType("void const *")
-        public long next() { return XrLoaderInitInfoPropertiesEXT.nnext(address()); }
+        public @NativeType("void const *") long next() { return XrLoaderInitInfoPropertiesEXT.nnext(address()); }
         /** @return the value of the {@code propertyValueCount} field. */
-        @NativeType("uint32_t")
-        public int propertyValueCount() { return XrLoaderInitInfoPropertiesEXT.npropertyValueCount(address()); }
+        public @NativeType("uint32_t") int propertyValueCount() { return XrLoaderInitInfoPropertiesEXT.npropertyValueCount(address()); }
         /** @return a {@link XrLoaderInitPropertyValueEXT.Buffer} view of the struct array pointed to by the {@code propertyValues} field. */
-        @NativeType("XrLoaderInitPropertyValueEXT const *")
-        public XrLoaderInitPropertyValueEXT.Buffer propertyValues() { return XrLoaderInitInfoPropertiesEXT.npropertyValues(address()); }
+        public @NativeType("XrLoaderInitPropertyValueEXT const *") XrLoaderInitPropertyValueEXT.Buffer propertyValues() { return XrLoaderInitInfoPropertiesEXT.npropertyValues(address()); }
 
         /** Sets the specified value to the {@code type} field. */
         public XrLoaderInitInfoPropertiesEXT.Buffer type(@NativeType("XrStructureType") int value) { XrLoaderInitInfoPropertiesEXT.ntype(address(), value); return this; }

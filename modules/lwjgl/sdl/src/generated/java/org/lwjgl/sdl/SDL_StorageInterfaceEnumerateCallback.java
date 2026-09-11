@@ -8,41 +8,31 @@ package org.lwjgl.sdl;
 import org.jspecify.annotations.*;
 
 import org.lwjgl.system.*;
+import org.lwjgl.system.ffm.*;
 
 import static org.lwjgl.system.MemoryUtil.*;
+import static org.lwjgl.system.ffm.FFM.*;
 
 /** Callback function: {@link #invoke (* anonymous)} */
-public abstract class SDL_StorageInterfaceEnumerateCallback extends Callback implements SDL_StorageInterfaceEnumerateCallbackI {
+@FunctionalInterface
+@NativeType("bool (*) (void *, char const *, SDL_EnumerateDirectoryCallback, void *)")
+public interface SDL_StorageInterfaceEnumerateCallback extends Callback {
 
-    /**
-     * Creates a {@code SDL_StorageInterfaceEnumerateCallback} instance from the specified function pointer.
-     *
-     * @return the new {@code SDL_StorageInterfaceEnumerateCallback}
-     */
-    public static SDL_StorageInterfaceEnumerateCallback create(long functionPointer) { return create(Callback.get(functionPointer), functionPointer); }
+    UpcallBinder<SDL_StorageInterfaceEnumerateCallback> $ = ffmUpcall(SDL_StorageInterfaceEnumerateCallback.class, SDL.LazyInit.BINDER_CONFIG);
+
+    @Override
+    default UpcallBinder<SDL_StorageInterfaceEnumerateCallback> binder() { return $; }
+
+    /** Creates a {@code SDL_StorageInterfaceEnumerateCallback} instance from the specified function pointer. */
+    static SDL_StorageInterfaceEnumerateCallback create(long functionPointer) { return $.container(Upcalls.get(functionPointer), functionPointer); }
 
     /** Like {@link #create(long) create}, but returns {@code null} if {@code functionPointer} is {@code NULL}. */
-    public static @Nullable SDL_StorageInterfaceEnumerateCallback createSafe(long functionPointer) { return functionPointer == NULL ? null : create(functionPointer); }
+    static @Nullable SDL_StorageInterfaceEnumerateCallback createSafe(long functionPointer) { return functionPointer == NULL ? null : create(functionPointer); }
 
-    /** Creates a {@code SDL_StorageInterfaceEnumerateCallback} instance that delegates to the specified {@code SDL_StorageInterfaceEnumerateCallbackI} instance. */
-    public static SDL_StorageInterfaceEnumerateCallback create(SDL_StorageInterfaceEnumerateCallbackI instance) { return create(instance, instance.address()); }
+    /** Creates a {@code SDL_StorageInterfaceEnumerateCallback} instance that delegates to the specified callback. */
+    static SDL_StorageInterfaceEnumerateCallback create(SDL_StorageInterfaceEnumerateCallback instance) { return $.container(instance, instance.address()); }
 
-    private static SDL_StorageInterfaceEnumerateCallback create(SDL_StorageInterfaceEnumerateCallbackI instance, long functionPointer) {
-        return instance instanceof SDL_StorageInterfaceEnumerateCallback
-            ? (SDL_StorageInterfaceEnumerateCallback)instance
-            : new SDL_StorageInterfaceEnumerateCallback(functionPointer) {
-                @Override public boolean invoke(long userdata, long path, long callback, long callback_userdata) {
-                    return instance.invoke(userdata, path, callback, callback_userdata);
-                }
-            };
-    }
-
-    protected SDL_StorageInterfaceEnumerateCallback() {
-        super(DESCRIPTOR);
-    }
-
-    SDL_StorageInterfaceEnumerateCallback(long functionPointer) {
-        super(functionPointer);
-    }
+    /** {@code bool (*) (void * userdata, char const * path, SDL_EnumerateDirectoryCallback callback, void * callback_userdata)} */
+    @NativeType("bool") boolean invoke(@FFMPointer @NativeType("void *") long userdata, @FFMPointer @NativeType("char const *") long path, @FFMPointer @NativeType("SDL_EnumerateDirectoryCallback") long callback, @FFMPointer @NativeType("void *") long callback_userdata);
 
 }

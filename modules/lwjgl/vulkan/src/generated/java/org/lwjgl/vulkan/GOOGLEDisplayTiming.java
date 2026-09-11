@@ -7,15 +7,26 @@ package org.lwjgl.vulkan;
 
 import org.jspecify.annotations.*;
 
+import java.lang.foreign.*;
 import java.nio.*;
 
 import org.lwjgl.system.*;
+import org.lwjgl.system.ffm.*;
 
 import static org.lwjgl.system.Checks.*;
-import static org.lwjgl.system.JNI.*;
 import static org.lwjgl.system.MemoryUtil.*;
+import static org.lwjgl.system.ffm.FFM.*;
 
 public class GOOGLEDisplayTiming {
+
+    public static final Binding $ = ffmGenerate(Binding.class, VK.LIBRARY_CONFIG);
+
+    @FFMFunctionAddress
+    @FFMPrefix("vk")
+    public interface Binding {
+        int GetRefreshCycleDurationGOOGLE(MemorySegment __functionAddress, @FFMPointer long device, long swapchain, @FFMPointer long pDisplayTimingProperties);
+        int GetPastPresentationTimingGOOGLE(MemorySegment __functionAddress, @FFMPointer long device, long swapchain, @FFMPointer long pPresentationTimingCount, @FFMNullable @FFMPointer long pPresentationTimings);
+    }
 
     public static final int VK_GOOGLE_DISPLAY_TIMING_SPEC_VERSION = 1;
 
@@ -31,16 +42,12 @@ public class GOOGLEDisplayTiming {
 
     /** {@code VkResult vkGetRefreshCycleDurationGOOGLE(VkDevice device, VkSwapchainKHR swapchain, VkRefreshCycleDurationGOOGLE * pDisplayTimingProperties)} */
     public static int nvkGetRefreshCycleDurationGOOGLE(VkDevice device, long swapchain, long pDisplayTimingProperties) {
-        long __functionAddress = device.getCapabilities().vkGetRefreshCycleDurationGOOGLE;
-        if (CHECKS) {
-            check(__functionAddress);
-        }
-        return callPJPI(device.address(), swapchain, pDisplayTimingProperties, __functionAddress);
+        var __functionAddress = device.capabilities().vkGetRefreshCycleDurationGOOGLE;
+        return $.GetRefreshCycleDurationGOOGLE(__functionAddress, device.address(), swapchain, pDisplayTimingProperties);
     }
 
     /** {@code VkResult vkGetRefreshCycleDurationGOOGLE(VkDevice device, VkSwapchainKHR swapchain, VkRefreshCycleDurationGOOGLE * pDisplayTimingProperties)} */
-    @NativeType("VkResult")
-    public static int vkGetRefreshCycleDurationGOOGLE(VkDevice device, @NativeType("VkSwapchainKHR") long swapchain, @NativeType("VkRefreshCycleDurationGOOGLE *") VkRefreshCycleDurationGOOGLE pDisplayTimingProperties) {
+    public static @NativeType("VkResult") int vkGetRefreshCycleDurationGOOGLE(VkDevice device, @NativeType("VkSwapchainKHR") long swapchain, @NativeType("VkRefreshCycleDurationGOOGLE *") VkRefreshCycleDurationGOOGLE pDisplayTimingProperties) {
         return nvkGetRefreshCycleDurationGOOGLE(device, swapchain, pDisplayTimingProperties.address());
     }
 
@@ -48,33 +55,17 @@ public class GOOGLEDisplayTiming {
 
     /** {@code VkResult vkGetPastPresentationTimingGOOGLE(VkDevice device, VkSwapchainKHR swapchain, uint32_t * pPresentationTimingCount, VkPastPresentationTimingGOOGLE * pPresentationTimings)} */
     public static int nvkGetPastPresentationTimingGOOGLE(VkDevice device, long swapchain, long pPresentationTimingCount, long pPresentationTimings) {
-        long __functionAddress = device.getCapabilities().vkGetPastPresentationTimingGOOGLE;
-        if (CHECKS) {
-            check(__functionAddress);
-        }
-        return callPJPPI(device.address(), swapchain, pPresentationTimingCount, pPresentationTimings, __functionAddress);
+        var __functionAddress = device.capabilities().vkGetPastPresentationTimingGOOGLE;
+        return $.GetPastPresentationTimingGOOGLE(__functionAddress, device.address(), swapchain, pPresentationTimingCount, pPresentationTimings);
     }
 
     /** {@code VkResult vkGetPastPresentationTimingGOOGLE(VkDevice device, VkSwapchainKHR swapchain, uint32_t * pPresentationTimingCount, VkPastPresentationTimingGOOGLE * pPresentationTimings)} */
-    @NativeType("VkResult")
-    public static int vkGetPastPresentationTimingGOOGLE(VkDevice device, @NativeType("VkSwapchainKHR") long swapchain, @NativeType("uint32_t *") IntBuffer pPresentationTimingCount, @NativeType("VkPastPresentationTimingGOOGLE *") VkPastPresentationTimingGOOGLE.@Nullable Buffer pPresentationTimings) {
+    public static @NativeType("VkResult") int vkGetPastPresentationTimingGOOGLE(VkDevice device, @NativeType("VkSwapchainKHR") long swapchain, @NativeType("uint32_t *") IntBuffer pPresentationTimingCount, @NativeType("VkPastPresentationTimingGOOGLE *") VkPastPresentationTimingGOOGLE.@Nullable Buffer pPresentationTimings) {
         if (CHECKS) {
             check(pPresentationTimingCount, 1);
             checkSafe(pPresentationTimings, pPresentationTimingCount.get(pPresentationTimingCount.position()));
         }
         return nvkGetPastPresentationTimingGOOGLE(device, swapchain, memAddress(pPresentationTimingCount), memAddressSafe(pPresentationTimings));
-    }
-
-    /** {@code VkResult vkGetPastPresentationTimingGOOGLE(VkDevice device, VkSwapchainKHR swapchain, uint32_t * pPresentationTimingCount, VkPastPresentationTimingGOOGLE * pPresentationTimings)} */
-    @NativeType("VkResult")
-    public static int vkGetPastPresentationTimingGOOGLE(VkDevice device, @NativeType("VkSwapchainKHR") long swapchain, @NativeType("uint32_t *") int[] pPresentationTimingCount, @NativeType("VkPastPresentationTimingGOOGLE *") VkPastPresentationTimingGOOGLE.@Nullable Buffer pPresentationTimings) {
-        long __functionAddress = device.getCapabilities().vkGetPastPresentationTimingGOOGLE;
-        if (CHECKS) {
-            check(__functionAddress);
-            check(pPresentationTimingCount, 1);
-            checkSafe(pPresentationTimings, pPresentationTimingCount[0]);
-        }
-        return callPJPPI(device.address(), swapchain, pPresentationTimingCount, memAddressSafe(pPresentationTimings), __functionAddress);
     }
 
 }

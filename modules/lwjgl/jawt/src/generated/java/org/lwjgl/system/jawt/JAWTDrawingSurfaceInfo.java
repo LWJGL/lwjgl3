@@ -43,7 +43,7 @@ public class JAWTDrawingSurfaceInfo extends Struct<JAWTDrawingSurfaceInfo> {
     static {
         JAWTRectangle.createSafe(NULL);
 
-        Layout layout = __struct(
+        var layout = __struct(
             __member(POINTER_SIZE),
             __member(POINTER_SIZE),
             __member(JAWTRectangle.SIZEOF, JAWTRectangle.ALIGNOF),
@@ -77,27 +77,23 @@ public class JAWTDrawingSurfaceInfo extends Struct<JAWTDrawingSurfaceInfo> {
      * <p>The created instance holds a strong reference to the container object.</p>
      */
     public JAWTDrawingSurfaceInfo(ByteBuffer container) {
-        super(memAddress(container), __checkContainer(container, SIZEOF));
+        __checkContainer(container, SIZEOF);
+        super(memAddress(container), container);
     }
 
     @Override
     public int sizeof() { return SIZEOF; }
 
     /** @return the value of the {@code platformInfo} field. */
-    @NativeType("void *")
-    public long platformInfo() { return nplatformInfo(address()); }
+    public @NativeType("void *") long platformInfo() { return nplatformInfo(address()); }
     /** @return a {@link JAWTDrawingSurface} view of the struct pointed to by the {@code ds} field. */
-    @NativeType("JAWT_DrawingSurface *")
-    public JAWTDrawingSurface ds() { return nds(address()); }
+    public @NativeType("JAWT_DrawingSurface *") JAWTDrawingSurface ds() { return nds(address()); }
     /** @return a {@link JAWTRectangle} view of the {@code bounds} field. */
-    @NativeType("JAWT_Rectangle")
-    public JAWTRectangle bounds() { return nbounds(address()); }
+    public @NativeType("JAWT_Rectangle") JAWTRectangle bounds() { return nbounds(address()); }
     /** @return the value of the {@code clipSize} field. */
-    @NativeType("jint")
-    public int clipSize() { return nclipSize(address()); }
+    public @NativeType("jint") int clipSize() { return nclipSize(address()); }
     /** @return a {@link JAWTRectangle.Buffer} view of the struct array pointed to by the {@code clip} field. */
-    @NativeType("JAWT_Rectangle *")
-    public JAWTRectangle.Buffer clip() { return nclip(address()); }
+    public @NativeType("JAWT_Rectangle *") JAWTRectangle.Buffer clip() { return nclip(address()); }
 
     // -----------------------------------
 
@@ -128,15 +124,15 @@ public class JAWTDrawingSurfaceInfo extends Struct<JAWTDrawingSurfaceInfo> {
 
     // -----------------------------------
 
-    /** Unsafe version of {@link #platformInfo}. */
+    /** Unsafe version of {@link #platformInfo() platformInfo}. */
     public static long nplatformInfo(long struct) { return memGetAddress(struct + JAWTDrawingSurfaceInfo.PLATFORMINFO); }
-    /** Unsafe version of {@link #ds}. */
+    /** Unsafe version of {@link #ds() ds}. */
     public static JAWTDrawingSurface nds(long struct) { return JAWTDrawingSurface.create(memGetAddress(struct + JAWTDrawingSurfaceInfo.DS)); }
-    /** Unsafe version of {@link #bounds}. */
+    /** Unsafe version of {@link #bounds() bounds}. */
     public static JAWTRectangle nbounds(long struct) { return JAWTRectangle.create(struct + JAWTDrawingSurfaceInfo.BOUNDS); }
-    /** Unsafe version of {@link #clipSize}. */
+    /** Unsafe version of {@link #clipSize() clipSize}. */
     public static int nclipSize(long struct) { return memGetInt(struct + JAWTDrawingSurfaceInfo.CLIPSIZE); }
-    /** Unsafe version of {@link #clip}. */
+    /** Unsafe version of {@link #clip() clip}. */
     public static JAWTRectangle.Buffer nclip(long struct) { return JAWTRectangle.create(memGetAddress(struct + JAWTDrawingSurfaceInfo.CLIP), nclipSize(struct)); }
 
     // -----------------------------------
@@ -183,20 +179,15 @@ public class JAWTDrawingSurfaceInfo extends Struct<JAWTDrawingSurfaceInfo> {
         }
 
         /** @return the value of the {@code platformInfo} field. */
-        @NativeType("void *")
-        public long platformInfo() { return JAWTDrawingSurfaceInfo.nplatformInfo(address()); }
+        public @NativeType("void *") long platformInfo() { return JAWTDrawingSurfaceInfo.nplatformInfo(address()); }
         /** @return a {@link JAWTDrawingSurface} view of the struct pointed to by the {@code ds} field. */
-        @NativeType("JAWT_DrawingSurface *")
-        public JAWTDrawingSurface ds() { return JAWTDrawingSurfaceInfo.nds(address()); }
+        public @NativeType("JAWT_DrawingSurface *") JAWTDrawingSurface ds() { return JAWTDrawingSurfaceInfo.nds(address()); }
         /** @return a {@link JAWTRectangle} view of the {@code bounds} field. */
-        @NativeType("JAWT_Rectangle")
-        public JAWTRectangle bounds() { return JAWTDrawingSurfaceInfo.nbounds(address()); }
+        public @NativeType("JAWT_Rectangle") JAWTRectangle bounds() { return JAWTDrawingSurfaceInfo.nbounds(address()); }
         /** @return the value of the {@code clipSize} field. */
-        @NativeType("jint")
-        public int clipSize() { return JAWTDrawingSurfaceInfo.nclipSize(address()); }
+        public @NativeType("jint") int clipSize() { return JAWTDrawingSurfaceInfo.nclipSize(address()); }
         /** @return a {@link JAWTRectangle.Buffer} view of the struct array pointed to by the {@code clip} field. */
-        @NativeType("JAWT_Rectangle *")
-        public JAWTRectangle.Buffer clip() { return JAWTDrawingSurfaceInfo.nclip(address()); }
+        public @NativeType("JAWT_Rectangle *") JAWTRectangle.Buffer clip() { return JAWTDrawingSurfaceInfo.nclip(address()); }
 
     }
 

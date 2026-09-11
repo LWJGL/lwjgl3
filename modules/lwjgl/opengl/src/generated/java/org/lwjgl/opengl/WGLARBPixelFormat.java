@@ -7,16 +7,28 @@ package org.lwjgl.opengl;
 
 import org.jspecify.annotations.*;
 
+import java.lang.foreign.*;
 import java.nio.*;
 
 import org.lwjgl.system.*;
+import org.lwjgl.system.ffm.*;
 
 import static org.lwjgl.system.Checks.*;
-import static org.lwjgl.system.JNI.*;
 import static org.lwjgl.system.MemoryStack.*;
 import static org.lwjgl.system.MemoryUtil.*;
+import static org.lwjgl.system.ffm.FFM.*;
 
 public class WGLARBPixelFormat {
+
+    public static final Binding $ = ffmGenerate(Binding.class, GL.LIBRARY_CONFIG);
+
+    @FFMFunctionAddress
+    @FFMPrefix("wgl")
+    public interface Binding {
+        @FFMBooleanInt boolean GetPixelFormatAttribivARB(MemorySegment __functionAddress, @FFMPointer long hdc, int pixelFormat, int layerPlane, @FFMUnsigned int n, @FFMPointer long attributes, @FFMPointer long values);
+        @FFMBooleanInt boolean GetPixelFormatAttribfvARB(MemorySegment __functionAddress, @FFMPointer long hdc, int pixelFormat, int layerPlane, @FFMUnsigned int n, @FFMPointer long attributes, @FFMPointer long values);
+        @FFMBooleanInt boolean ChoosePixelFormatARB(MemorySegment __functionAddress, @FFMPointer long hdc, @FFMNullable @FFMPointer long attribIList, @FFMNullable @FFMPointer long attribFList, @FFMUnsigned int maxFormats, @FFMPointer long formats, @FFMPointer long numFormats);
+    }
 
     public static final int
         WGL_NUMBER_PIXEL_FORMATS_ARB    = 0x2000,
@@ -79,17 +91,12 @@ public class WGLARBPixelFormat {
 
     /** {@code BOOL wglGetPixelFormatAttribivARB(HDC hdc, int pixelFormat, int layerPlane, UINT n, int const * attributes, int * values)} */
     public static int nwglGetPixelFormatAttribivARB(long hdc, int pixelFormat, int layerPlane, int n, long attributes, long values) {
-        long __functionAddress = GL.getCapabilitiesWGL().wglGetPixelFormatAttribivARB;
-        if (CHECKS) {
-            check(__functionAddress);
-            check(hdc);
-        }
-        return callPPPI(hdc, pixelFormat, layerPlane, n, attributes, values, __functionAddress);
+        var __functionAddress = GL.getCapabilitiesWGL().wglGetPixelFormatAttribivARB;
+        return $.GetPixelFormatAttribivARB(__functionAddress, hdc, pixelFormat, layerPlane, n, attributes, values) ? 1 : 0;
     }
 
     /** {@code BOOL wglGetPixelFormatAttribivARB(HDC hdc, int pixelFormat, int layerPlane, UINT n, int const * attributes, int * values)} */
-    @NativeType("BOOL")
-    public static boolean wglGetPixelFormatAttribivARB(@NativeType("HDC") long hdc, int pixelFormat, int layerPlane, @NativeType("int const *") IntBuffer attributes, @NativeType("int *") IntBuffer values) {
+    public static @NativeType("BOOL") boolean wglGetPixelFormatAttribivARB(@NativeType("HDC") long hdc, int pixelFormat, int layerPlane, @NativeType("int const *") IntBuffer attributes, @NativeType("int *") IntBuffer values) {
         if (CHECKS) {
             check(values, attributes.remaining());
         }
@@ -97,14 +104,14 @@ public class WGLARBPixelFormat {
     }
 
     /** {@code BOOL wglGetPixelFormatAttribivARB(HDC hdc, int pixelFormat, int layerPlane, UINT n, int const * attributes, int * values)} */
-    @NativeType("BOOL")
-    public static boolean wglGetPixelFormatAttribiARB(@NativeType("HDC") long hdc, int pixelFormat, int layerPlane, @NativeType("int const *") int attribute, @NativeType("int *") IntBuffer values) {
+    public static @NativeType("BOOL") boolean wglGetPixelFormatAttribiARB(@NativeType("HDC") long hdc, int pixelFormat, int layerPlane, @NativeType("int const *") int attribute, @NativeType("int *") IntBuffer values) {
         if (CHECKS) {
             check(values, 1);
         }
-        MemoryStack stack = stackGet(); int stackPointer = stack.getPointer();
+        var stack = stackGet();
+        var stackPointer = stack.getPointer();
         try {
-            IntBuffer attributes = stack.ints(attribute);
+            var attributes = stack.ints(attribute);
             return nwglGetPixelFormatAttribivARB(hdc, pixelFormat, layerPlane, 1, memAddress(attributes), memAddress(values)) != 0;
         } finally {
             stack.setPointer(stackPointer);
@@ -115,17 +122,12 @@ public class WGLARBPixelFormat {
 
     /** {@code BOOL wglGetPixelFormatAttribfvARB(HDC hdc, int pixelFormat, int layerPlane, UINT n, int const * attributes, FLOAT * values)} */
     public static int nwglGetPixelFormatAttribfvARB(long hdc, int pixelFormat, int layerPlane, int n, long attributes, long values) {
-        long __functionAddress = GL.getCapabilitiesWGL().wglGetPixelFormatAttribfvARB;
-        if (CHECKS) {
-            check(__functionAddress);
-            check(hdc);
-        }
-        return callPPPI(hdc, pixelFormat, layerPlane, n, attributes, values, __functionAddress);
+        var __functionAddress = GL.getCapabilitiesWGL().wglGetPixelFormatAttribfvARB;
+        return $.GetPixelFormatAttribfvARB(__functionAddress, hdc, pixelFormat, layerPlane, n, attributes, values) ? 1 : 0;
     }
 
     /** {@code BOOL wglGetPixelFormatAttribfvARB(HDC hdc, int pixelFormat, int layerPlane, UINT n, int const * attributes, FLOAT * values)} */
-    @NativeType("BOOL")
-    public static boolean wglGetPixelFormatAttribfvARB(@NativeType("HDC") long hdc, int pixelFormat, int layerPlane, @NativeType("int const *") IntBuffer attributes, @NativeType("FLOAT *") FloatBuffer values) {
+    public static @NativeType("BOOL") boolean wglGetPixelFormatAttribfvARB(@NativeType("HDC") long hdc, int pixelFormat, int layerPlane, @NativeType("int const *") IntBuffer attributes, @NativeType("FLOAT *") FloatBuffer values) {
         if (CHECKS) {
             check(values, attributes.remaining());
         }
@@ -133,14 +135,14 @@ public class WGLARBPixelFormat {
     }
 
     /** {@code BOOL wglGetPixelFormatAttribfvARB(HDC hdc, int pixelFormat, int layerPlane, UINT n, int const * attributes, FLOAT * values)} */
-    @NativeType("BOOL")
-    public static boolean wglGetPixelFormatAttribfARB(@NativeType("HDC") long hdc, int pixelFormat, int layerPlane, @NativeType("int const *") int attribute, @NativeType("FLOAT *") FloatBuffer values) {
+    public static @NativeType("BOOL") boolean wglGetPixelFormatAttribfARB(@NativeType("HDC") long hdc, int pixelFormat, int layerPlane, @NativeType("int const *") int attribute, @NativeType("FLOAT *") FloatBuffer values) {
         if (CHECKS) {
             check(values, 1);
         }
-        MemoryStack stack = stackGet(); int stackPointer = stack.getPointer();
+        var stack = stackGet();
+        var stackPointer = stack.getPointer();
         try {
-            IntBuffer attributes = stack.ints(attribute);
+            var attributes = stack.ints(attribute);
             return nwglGetPixelFormatAttribfvARB(hdc, pixelFormat, layerPlane, 1, memAddress(attributes), memAddress(values)) != 0;
         } finally {
             stack.setPointer(stackPointer);
@@ -151,61 +153,18 @@ public class WGLARBPixelFormat {
 
     /** {@code BOOL wglChoosePixelFormatARB(HDC hdc, int const * attribIList, FLOAT const * attribFList, UINT maxFormats, int * formats, UINT * numFormats)} */
     public static int nwglChoosePixelFormatARB(long hdc, long attribIList, long attribFList, int maxFormats, long formats, long numFormats) {
-        long __functionAddress = GL.getCapabilitiesWGL().wglChoosePixelFormatARB;
-        if (CHECKS) {
-            check(__functionAddress);
-            check(hdc);
-        }
-        return callPPPPPI(hdc, attribIList, attribFList, maxFormats, formats, numFormats, __functionAddress);
+        var __functionAddress = GL.getCapabilitiesWGL().wglChoosePixelFormatARB;
+        return $.ChoosePixelFormatARB(__functionAddress, hdc, attribIList, attribFList, maxFormats, formats, numFormats) ? 1 : 0;
     }
 
     /** {@code BOOL wglChoosePixelFormatARB(HDC hdc, int const * attribIList, FLOAT const * attribFList, UINT maxFormats, int * formats, UINT * numFormats)} */
-    @NativeType("BOOL")
-    public static boolean wglChoosePixelFormatARB(@NativeType("HDC") long hdc, @NativeType("int const *") @Nullable IntBuffer attribIList, @NativeType("FLOAT const *") @Nullable FloatBuffer attribFList, @NativeType("int *") IntBuffer formats, @NativeType("UINT *") IntBuffer numFormats) {
+    public static @NativeType("BOOL") boolean wglChoosePixelFormatARB(@NativeType("HDC") long hdc, @Nullable @NativeType("int const *") IntBuffer attribIList, @Nullable @NativeType("FLOAT const *") FloatBuffer attribFList, @NativeType("int *") IntBuffer formats, @NativeType("UINT *") IntBuffer numFormats) {
         if (CHECKS) {
             checkNTSafe(attribIList);
             checkNTSafe(attribFList);
             check(numFormats, 1);
         }
         return nwglChoosePixelFormatARB(hdc, memAddressSafe(attribIList), memAddressSafe(attribFList), formats.remaining(), memAddress(formats), memAddress(numFormats)) != 0;
-    }
-
-    /** {@code BOOL wglGetPixelFormatAttribivARB(HDC hdc, int pixelFormat, int layerPlane, UINT n, int const * attributes, int * values)} */
-    @NativeType("BOOL")
-    public static boolean wglGetPixelFormatAttribivARB(@NativeType("HDC") long hdc, int pixelFormat, int layerPlane, @NativeType("int const *") int[] attributes, @NativeType("int *") int[] values) {
-        long __functionAddress = GL.getCapabilitiesWGL().wglGetPixelFormatAttribivARB;
-        if (CHECKS) {
-            check(__functionAddress);
-            check(hdc);
-            check(values, attributes.length);
-        }
-        return callPPPI(hdc, pixelFormat, layerPlane, attributes.length, attributes, values, __functionAddress) != 0;
-    }
-
-    /** {@code BOOL wglGetPixelFormatAttribfvARB(HDC hdc, int pixelFormat, int layerPlane, UINT n, int const * attributes, FLOAT * values)} */
-    @NativeType("BOOL")
-    public static boolean wglGetPixelFormatAttribfvARB(@NativeType("HDC") long hdc, int pixelFormat, int layerPlane, @NativeType("int const *") int[] attributes, @NativeType("FLOAT *") float[] values) {
-        long __functionAddress = GL.getCapabilitiesWGL().wglGetPixelFormatAttribfvARB;
-        if (CHECKS) {
-            check(__functionAddress);
-            check(hdc);
-            check(values, attributes.length);
-        }
-        return callPPPI(hdc, pixelFormat, layerPlane, attributes.length, attributes, values, __functionAddress) != 0;
-    }
-
-    /** {@code BOOL wglChoosePixelFormatARB(HDC hdc, int const * attribIList, FLOAT const * attribFList, UINT maxFormats, int * formats, UINT * numFormats)} */
-    @NativeType("BOOL")
-    public static boolean wglChoosePixelFormatARB(@NativeType("HDC") long hdc, @NativeType("int const *") int @Nullable [] attribIList, @NativeType("FLOAT const *") float @Nullable [] attribFList, @NativeType("int *") int[] formats, @NativeType("UINT *") int[] numFormats) {
-        long __functionAddress = GL.getCapabilitiesWGL().wglChoosePixelFormatARB;
-        if (CHECKS) {
-            check(__functionAddress);
-            check(hdc);
-            checkNTSafe(attribIList);
-            checkNTSafe(attribFList);
-            check(numFormats, 1);
-        }
-        return callPPPPPI(hdc, attribIList, attribFList, formats.length, formats, numFormats, __functionAddress) != 0;
     }
 
 }

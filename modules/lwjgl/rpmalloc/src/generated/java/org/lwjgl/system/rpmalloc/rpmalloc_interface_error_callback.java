@@ -8,41 +8,31 @@ package org.lwjgl.system.rpmalloc;
 import org.jspecify.annotations.*;
 
 import org.lwjgl.system.*;
+import org.lwjgl.system.ffm.*;
 
 import static org.lwjgl.system.MemoryUtil.*;
+import static org.lwjgl.system.ffm.FFM.*;
 
 /** Callback function: {@link #invoke (* anonymous)} */
-public abstract class rpmalloc_interface_error_callback extends Callback implements rpmalloc_interface_error_callbackI {
+@FunctionalInterface
+@NativeType("void (*) (char const *)")
+public interface rpmalloc_interface_error_callback extends Callback {
 
-    /**
-     * Creates a {@code rpmalloc_interface_error_callback} instance from the specified function pointer.
-     *
-     * @return the new {@code rpmalloc_interface_error_callback}
-     */
-    public static rpmalloc_interface_error_callback create(long functionPointer) { return create(Callback.get(functionPointer), functionPointer); }
+    UpcallBinder<rpmalloc_interface_error_callback> $ = ffmUpcall(rpmalloc_interface_error_callback.class, RPmalloc.LazyInit.BINDER_CONFIG);
+
+    @Override
+    default UpcallBinder<rpmalloc_interface_error_callback> binder() { return $; }
+
+    /** Creates a {@code rpmalloc_interface_error_callback} instance from the specified function pointer. */
+    static rpmalloc_interface_error_callback create(long functionPointer) { return $.container(Upcalls.get(functionPointer), functionPointer); }
 
     /** Like {@link #create(long) create}, but returns {@code null} if {@code functionPointer} is {@code NULL}. */
-    public static @Nullable rpmalloc_interface_error_callback createSafe(long functionPointer) { return functionPointer == NULL ? null : create(functionPointer); }
+    static @Nullable rpmalloc_interface_error_callback createSafe(long functionPointer) { return functionPointer == NULL ? null : create(functionPointer); }
 
-    /** Creates a {@code rpmalloc_interface_error_callback} instance that delegates to the specified {@code rpmalloc_interface_error_callbackI} instance. */
-    public static rpmalloc_interface_error_callback create(rpmalloc_interface_error_callbackI instance) { return create(instance, instance.address()); }
+    /** Creates a {@code rpmalloc_interface_error_callback} instance that delegates to the specified callback. */
+    static rpmalloc_interface_error_callback create(rpmalloc_interface_error_callback instance) { return $.container(instance, instance.address()); }
 
-    private static rpmalloc_interface_error_callback create(rpmalloc_interface_error_callbackI instance, long functionPointer) {
-        return instance instanceof rpmalloc_interface_error_callback
-            ? (rpmalloc_interface_error_callback)instance
-            : new rpmalloc_interface_error_callback(functionPointer) {
-                @Override public void invoke(long message) {
-                    instance.invoke(message);
-                }
-            };
-    }
-
-    protected rpmalloc_interface_error_callback() {
-        super(DESCRIPTOR);
-    }
-
-    rpmalloc_interface_error_callback(long functionPointer) {
-        super(functionPointer);
-    }
+    /** {@code void (*) (char const * message)} */
+    void invoke(@FFMPointer @NativeType("char const *") long message);
 
 }

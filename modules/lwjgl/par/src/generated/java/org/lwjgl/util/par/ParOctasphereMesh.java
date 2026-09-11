@@ -14,7 +14,6 @@ import org.lwjgl.system.*;
 
 import static org.lwjgl.system.Checks.*;
 import static org.lwjgl.system.MemoryUtil.*;
-import static org.lwjgl.system.MemoryStack.*;
 
 /**
  * <pre>{@code
@@ -46,7 +45,7 @@ public class ParOctasphereMesh extends Struct<ParOctasphereMesh> implements Nati
         NUM_VERTICES;
 
     static {
-        Layout layout = __struct(
+        var layout = __struct(
             __member(POINTER_SIZE),
             __member(POINTER_SIZE),
             __member(POINTER_SIZE),
@@ -82,30 +81,25 @@ public class ParOctasphereMesh extends Struct<ParOctasphereMesh> implements Nati
      * <p>The created instance holds a strong reference to the container object.</p>
      */
     public ParOctasphereMesh(ByteBuffer container) {
-        super(memAddress(container), __checkContainer(container, SIZEOF));
+        __checkContainer(container, SIZEOF);
+        super(memAddress(container), container);
     }
 
     @Override
     public int sizeof() { return SIZEOF; }
 
     /** @return a {@link FloatBuffer} view of the data pointed to by the {@code positions} field. */
-    @NativeType("float *")
-    public FloatBuffer positions(int capacity) { return npositions(address(), capacity); }
+    public @NativeType("float *") FloatBuffer positions(int capacity) { return npositions(address(), capacity); }
     /** @return a {@link FloatBuffer} view of the data pointed to by the {@code normals} field. */
-    @NativeType("float *")
-    public @Nullable FloatBuffer normals(int capacity) { return nnormals(address(), capacity); }
+    public @Nullable @NativeType("float *") FloatBuffer normals(int capacity) { return nnormals(address(), capacity); }
     /** @return a {@link FloatBuffer} view of the data pointed to by the {@code texcoords} field. */
-    @NativeType("float *")
-    public @Nullable FloatBuffer texcoords(int capacity) { return ntexcoords(address(), capacity); }
+    public @Nullable @NativeType("float *") FloatBuffer texcoords(int capacity) { return ntexcoords(address(), capacity); }
     /** @return a {@link ShortBuffer} view of the data pointed to by the {@code indices} field. */
-    @NativeType("uint16_t *")
-    public ShortBuffer indices(int capacity) { return nindices(address(), capacity); }
+    public @NativeType("uint16_t *") ShortBuffer indices(int capacity) { return nindices(address(), capacity); }
     /** @return the value of the {@code num_indices} field. */
-    @NativeType("uint32_t")
-    public int num_indices() { return nnum_indices(address()); }
+    public @NativeType("uint32_t") int num_indices() { return nnum_indices(address()); }
     /** @return the value of the {@code num_vertices} field. */
-    @NativeType("uint32_t")
-    public int num_vertices() { return nnum_vertices(address()); }
+    public @NativeType("uint32_t") int num_vertices() { return nnum_vertices(address()); }
 
     /** Sets the address of the specified {@link FloatBuffer} to the {@code positions} field. */
     public ParOctasphereMesh positions(@NativeType("float *") FloatBuffer value) { npositions(address(), value); return this; }
@@ -127,7 +121,6 @@ public class ParOctasphereMesh extends Struct<ParOctasphereMesh> implements Nati
         normals(normals);
         texcoords(texcoords);
         indices(indices);
-
         return this;
     }
 
@@ -157,7 +150,7 @@ public class ParOctasphereMesh extends Struct<ParOctasphereMesh> implements Nati
 
     /** Returns a new {@code ParOctasphereMesh} instance allocated with {@link BufferUtils}. */
     public static ParOctasphereMesh create() {
-        ByteBuffer container = BufferUtils.createByteBuffer(SIZEOF);
+        var container = BufferUtils.createByteBuffer(SIZEOF);
         return new ParOctasphereMesh(memAddress(container), container);
     }
 
@@ -195,7 +188,7 @@ public class ParOctasphereMesh extends Struct<ParOctasphereMesh> implements Nati
      * @param capacity the buffer capacity
      */
     public static ParOctasphereMesh.Buffer create(int capacity) {
-        ByteBuffer container = __create(capacity, SIZEOF);
+        var container = __create(capacity, SIZEOF);
         return new Buffer(memAddress(container), container, -1, 0, capacity, capacity);
     }
 
@@ -262,9 +255,9 @@ public class ParOctasphereMesh extends Struct<ParOctasphereMesh> implements Nati
     public static @Nullable FloatBuffer ntexcoords(long struct, int capacity) { return memFloatBufferSafe(memGetAddress(struct + ParOctasphereMesh.TEXCOORDS), capacity); }
     /** Unsafe version of {@link #indices(int) indices}. */
     public static ShortBuffer nindices(long struct, int capacity) { return memShortBuffer(memGetAddress(struct + ParOctasphereMesh.INDICES), capacity); }
-    /** Unsafe version of {@link #num_indices}. */
+    /** Unsafe version of {@link #num_indices() num_indices}. */
     public static int nnum_indices(long struct) { return memGetInt(struct + ParOctasphereMesh.NUM_INDICES); }
-    /** Unsafe version of {@link #num_vertices}. */
+    /** Unsafe version of {@link #num_vertices() num_vertices}. */
     public static int nnum_vertices(long struct) { return memGetInt(struct + ParOctasphereMesh.NUM_VERTICES); }
 
     /** Unsafe version of {@link #positions(FloatBuffer) positions}. */
@@ -330,23 +323,17 @@ public class ParOctasphereMesh extends Struct<ParOctasphereMesh> implements Nati
         }
 
         /** @return a {@link FloatBuffer} view of the data pointed to by the {@code positions} field. */
-        @NativeType("float *")
-        public FloatBuffer positions(int capacity) { return ParOctasphereMesh.npositions(address(), capacity); }
+        public @NativeType("float *") FloatBuffer positions(int capacity) { return ParOctasphereMesh.npositions(address(), capacity); }
         /** @return a {@link FloatBuffer} view of the data pointed to by the {@code normals} field. */
-        @NativeType("float *")
-        public @Nullable FloatBuffer normals(int capacity) { return ParOctasphereMesh.nnormals(address(), capacity); }
+        public @Nullable @NativeType("float *") FloatBuffer normals(int capacity) { return ParOctasphereMesh.nnormals(address(), capacity); }
         /** @return a {@link FloatBuffer} view of the data pointed to by the {@code texcoords} field. */
-        @NativeType("float *")
-        public @Nullable FloatBuffer texcoords(int capacity) { return ParOctasphereMesh.ntexcoords(address(), capacity); }
+        public @Nullable @NativeType("float *") FloatBuffer texcoords(int capacity) { return ParOctasphereMesh.ntexcoords(address(), capacity); }
         /** @return a {@link ShortBuffer} view of the data pointed to by the {@code indices} field. */
-        @NativeType("uint16_t *")
-        public ShortBuffer indices(int capacity) { return ParOctasphereMesh.nindices(address(), capacity); }
+        public @NativeType("uint16_t *") ShortBuffer indices(int capacity) { return ParOctasphereMesh.nindices(address(), capacity); }
         /** @return the value of the {@code num_indices} field. */
-        @NativeType("uint32_t")
-        public int num_indices() { return ParOctasphereMesh.nnum_indices(address()); }
+        public @NativeType("uint32_t") int num_indices() { return ParOctasphereMesh.nnum_indices(address()); }
         /** @return the value of the {@code num_vertices} field. */
-        @NativeType("uint32_t")
-        public int num_vertices() { return ParOctasphereMesh.nnum_vertices(address()); }
+        public @NativeType("uint32_t") int num_vertices() { return ParOctasphereMesh.nnum_vertices(address()); }
 
         /** Sets the address of the specified {@link FloatBuffer} to the {@code positions} field. */
         public ParOctasphereMesh.Buffer positions(@NativeType("float *") FloatBuffer value) { ParOctasphereMesh.npositions(address(), value); return this; }

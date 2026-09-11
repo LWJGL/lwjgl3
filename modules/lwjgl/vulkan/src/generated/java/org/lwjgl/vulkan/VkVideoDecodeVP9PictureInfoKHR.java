@@ -11,13 +11,10 @@ import java.nio.*;
 
 import org.lwjgl.*;
 import org.lwjgl.system.*;
+import org.lwjgl.vulkan.video.*;
 
 import static org.lwjgl.system.Checks.*;
 import static org.lwjgl.system.MemoryUtil.*;
-import static org.lwjgl.system.MemoryStack.*;
-
-import org.lwjgl.vulkan.video.*;
-
 import static org.lwjgl.vulkan.KHRVideoDecodeVP9.*;
 
 /**
@@ -51,7 +48,7 @@ public class VkVideoDecodeVP9PictureInfoKHR extends Struct<VkVideoDecodeVP9Pictu
         TILESOFFSET;
 
     static {
-        Layout layout = __struct(
+        var layout = __struct(
             __member(4),
             __member(POINTER_SIZE),
             __member(POINTER_SIZE),
@@ -89,36 +86,29 @@ public class VkVideoDecodeVP9PictureInfoKHR extends Struct<VkVideoDecodeVP9Pictu
      * <p>The created instance holds a strong reference to the container object.</p>
      */
     public VkVideoDecodeVP9PictureInfoKHR(ByteBuffer container) {
-        super(memAddress(container), __checkContainer(container, SIZEOF));
+        __checkContainer(container, SIZEOF);
+        super(memAddress(container), container);
     }
 
     @Override
     public int sizeof() { return SIZEOF; }
 
     /** @return the value of the {@code sType} field. */
-    @NativeType("VkStructureType")
-    public int sType() { return nsType(address()); }
+    public @NativeType("VkStructureType") int sType() { return nsType(address()); }
     /** @return the value of the {@code pNext} field. */
-    @NativeType("void const *")
-    public long pNext() { return npNext(address()); }
+    public @NativeType("void const *") long pNext() { return npNext(address()); }
     /** @return a {@link StdVideoDecodeVP9PictureInfo} view of the struct pointed to by the {@code pStdPictureInfo} field. */
-    @NativeType("StdVideoDecodeVP9PictureInfo const *")
-    public StdVideoDecodeVP9PictureInfo pStdPictureInfo() { return npStdPictureInfo(address()); }
+    public @NativeType("StdVideoDecodeVP9PictureInfo const *") StdVideoDecodeVP9PictureInfo pStdPictureInfo() { return npStdPictureInfo(address()); }
     /** @return a {@link IntBuffer} view of the {@code referenceNameSlotIndices} field. */
-    @NativeType("int32_t[VK_MAX_VIDEO_VP9_REFERENCES_PER_FRAME_KHR]")
-    public IntBuffer referenceNameSlotIndices() { return nreferenceNameSlotIndices(address()); }
+    public @NativeType("int32_t[VK_MAX_VIDEO_VP9_REFERENCES_PER_FRAME_KHR]") IntBuffer referenceNameSlotIndices() { return nreferenceNameSlotIndices(address()); }
     /** @return the value at the specified index of the {@code referenceNameSlotIndices} field. */
-    @NativeType("int32_t")
-    public int referenceNameSlotIndices(int index) { return nreferenceNameSlotIndices(address(), index); }
+    public @NativeType("int32_t") int referenceNameSlotIndices(int index) { return nreferenceNameSlotIndices(address(), index); }
     /** @return the value of the {@code uncompressedHeaderOffset} field. */
-    @NativeType("uint32_t")
-    public int uncompressedHeaderOffset() { return nuncompressedHeaderOffset(address()); }
+    public @NativeType("uint32_t") int uncompressedHeaderOffset() { return nuncompressedHeaderOffset(address()); }
     /** @return the value of the {@code compressedHeaderOffset} field. */
-    @NativeType("uint32_t")
-    public int compressedHeaderOffset() { return ncompressedHeaderOffset(address()); }
+    public @NativeType("uint32_t") int compressedHeaderOffset() { return ncompressedHeaderOffset(address()); }
     /** @return the value of the {@code tilesOffset} field. */
-    @NativeType("uint32_t")
-    public int tilesOffset() { return ntilesOffset(address()); }
+    public @NativeType("uint32_t") int tilesOffset() { return ntilesOffset(address()); }
 
     /** Sets the specified value to the {@code sType} field. */
     public VkVideoDecodeVP9PictureInfoKHR sType(@NativeType("VkStructureType") int value) { nsType(address(), value); return this; }
@@ -156,7 +146,6 @@ public class VkVideoDecodeVP9PictureInfoKHR extends Struct<VkVideoDecodeVP9Pictu
         uncompressedHeaderOffset(uncompressedHeaderOffset);
         compressedHeaderOffset(compressedHeaderOffset);
         tilesOffset(tilesOffset);
-
         return this;
     }
 
@@ -186,7 +175,7 @@ public class VkVideoDecodeVP9PictureInfoKHR extends Struct<VkVideoDecodeVP9Pictu
 
     /** Returns a new {@code VkVideoDecodeVP9PictureInfoKHR} instance allocated with {@link BufferUtils}. */
     public static VkVideoDecodeVP9PictureInfoKHR create() {
-        ByteBuffer container = BufferUtils.createByteBuffer(SIZEOF);
+        var container = BufferUtils.createByteBuffer(SIZEOF);
         return new VkVideoDecodeVP9PictureInfoKHR(memAddress(container), container);
     }
 
@@ -224,7 +213,7 @@ public class VkVideoDecodeVP9PictureInfoKHR extends Struct<VkVideoDecodeVP9Pictu
      * @param capacity the buffer capacity
      */
     public static VkVideoDecodeVP9PictureInfoKHR.Buffer create(int capacity) {
-        ByteBuffer container = __create(capacity, SIZEOF);
+        var container = __create(capacity, SIZEOF);
         return new Buffer(memAddress(container), container, -1, 0, capacity, capacity);
     }
 
@@ -283,23 +272,21 @@ public class VkVideoDecodeVP9PictureInfoKHR extends Struct<VkVideoDecodeVP9Pictu
 
     // -----------------------------------
 
-    /** Unsafe version of {@link #sType}. */
+    /** Unsafe version of {@link #sType() sType}. */
     public static int nsType(long struct) { return memGetInt(struct + VkVideoDecodeVP9PictureInfoKHR.STYPE); }
-    /** Unsafe version of {@link #pNext}. */
+    /** Unsafe version of {@link #pNext() pNext}. */
     public static long npNext(long struct) { return memGetAddress(struct + VkVideoDecodeVP9PictureInfoKHR.PNEXT); }
-    /** Unsafe version of {@link #pStdPictureInfo}. */
+    /** Unsafe version of {@link #pStdPictureInfo() pStdPictureInfo}. */
     public static StdVideoDecodeVP9PictureInfo npStdPictureInfo(long struct) { return StdVideoDecodeVP9PictureInfo.create(memGetAddress(struct + VkVideoDecodeVP9PictureInfoKHR.PSTDPICTUREINFO)); }
-    /** Unsafe version of {@link #referenceNameSlotIndices}. */
+    /** Unsafe version of {@link #referenceNameSlotIndices() referenceNameSlotIndices}. */
     public static IntBuffer nreferenceNameSlotIndices(long struct) { return memIntBuffer(struct + VkVideoDecodeVP9PictureInfoKHR.REFERENCENAMESLOTINDICES, VK_MAX_VIDEO_VP9_REFERENCES_PER_FRAME_KHR); }
     /** Unsafe version of {@link #referenceNameSlotIndices(int) referenceNameSlotIndices}. */
-    public static int nreferenceNameSlotIndices(long struct, int index) {
-        return memGetInt(struct + VkVideoDecodeVP9PictureInfoKHR.REFERENCENAMESLOTINDICES + check(index, VK_MAX_VIDEO_VP9_REFERENCES_PER_FRAME_KHR) * 4);
-    }
-    /** Unsafe version of {@link #uncompressedHeaderOffset}. */
+    public static int nreferenceNameSlotIndices(long struct, int index) { return memGetInt(struct + VkVideoDecodeVP9PictureInfoKHR.REFERENCENAMESLOTINDICES + check(index, VK_MAX_VIDEO_VP9_REFERENCES_PER_FRAME_KHR) * 4); }
+    /** Unsafe version of {@link #uncompressedHeaderOffset() uncompressedHeaderOffset}. */
     public static int nuncompressedHeaderOffset(long struct) { return memGetInt(struct + VkVideoDecodeVP9PictureInfoKHR.UNCOMPRESSEDHEADEROFFSET); }
-    /** Unsafe version of {@link #compressedHeaderOffset}. */
+    /** Unsafe version of {@link #compressedHeaderOffset() compressedHeaderOffset}. */
     public static int ncompressedHeaderOffset(long struct) { return memGetInt(struct + VkVideoDecodeVP9PictureInfoKHR.COMPRESSEDHEADEROFFSET); }
-    /** Unsafe version of {@link #tilesOffset}. */
+    /** Unsafe version of {@link #tilesOffset() tilesOffset}. */
     public static int ntilesOffset(long struct) { return memGetInt(struct + VkVideoDecodeVP9PictureInfoKHR.TILESOFFSET); }
 
     /** Unsafe version of {@link #sType(int) sType}. */
@@ -310,13 +297,13 @@ public class VkVideoDecodeVP9PictureInfoKHR extends Struct<VkVideoDecodeVP9Pictu
     public static void npStdPictureInfo(long struct, StdVideoDecodeVP9PictureInfo value) { memPutAddress(struct + VkVideoDecodeVP9PictureInfoKHR.PSTDPICTUREINFO, value.address()); }
     /** Unsafe version of {@link #referenceNameSlotIndices(IntBuffer) referenceNameSlotIndices}. */
     public static void nreferenceNameSlotIndices(long struct, IntBuffer value) {
-        if (CHECKS) { checkGT(value, VK_MAX_VIDEO_VP9_REFERENCES_PER_FRAME_KHR); }
+        if (CHECKS) {
+            checkGT(value, VK_MAX_VIDEO_VP9_REFERENCES_PER_FRAME_KHR);
+        }
         memCopy(memAddress(value), struct + VkVideoDecodeVP9PictureInfoKHR.REFERENCENAMESLOTINDICES, value.remaining() * 4);
     }
     /** Unsafe version of {@link #referenceNameSlotIndices(int, int) referenceNameSlotIndices}. */
-    public static void nreferenceNameSlotIndices(long struct, int index, int value) {
-        memPutInt(struct + VkVideoDecodeVP9PictureInfoKHR.REFERENCENAMESLOTINDICES + check(index, VK_MAX_VIDEO_VP9_REFERENCES_PER_FRAME_KHR) * 4, value);
-    }
+    public static void nreferenceNameSlotIndices(long struct, int index, int value) { memPutInt(struct + VkVideoDecodeVP9PictureInfoKHR.REFERENCENAMESLOTINDICES + check(index, VK_MAX_VIDEO_VP9_REFERENCES_PER_FRAME_KHR) * 4, value); }
     /** Unsafe version of {@link #uncompressedHeaderOffset(int) uncompressedHeaderOffset}. */
     public static void nuncompressedHeaderOffset(long struct, int value) { memPutInt(struct + VkVideoDecodeVP9PictureInfoKHR.UNCOMPRESSEDHEADEROFFSET, value); }
     /** Unsafe version of {@link #compressedHeaderOffset(int) compressedHeaderOffset}. */
@@ -330,7 +317,7 @@ public class VkVideoDecodeVP9PictureInfoKHR extends Struct<VkVideoDecodeVP9Pictu
      * @param struct the struct to validate
      */
     public static void validate(long struct) {
-        long pStdPictureInfo = memGetAddress(struct + VkVideoDecodeVP9PictureInfoKHR.PSTDPICTUREINFO);
+        var pStdPictureInfo = memGetAddress(struct + VkVideoDecodeVP9PictureInfoKHR.PSTDPICTUREINFO);
         check(pStdPictureInfo);
         StdVideoDecodeVP9PictureInfo.validate(pStdPictureInfo);
     }
@@ -379,29 +366,21 @@ public class VkVideoDecodeVP9PictureInfoKHR extends Struct<VkVideoDecodeVP9Pictu
         }
 
         /** @return the value of the {@code sType} field. */
-        @NativeType("VkStructureType")
-        public int sType() { return VkVideoDecodeVP9PictureInfoKHR.nsType(address()); }
+        public @NativeType("VkStructureType") int sType() { return VkVideoDecodeVP9PictureInfoKHR.nsType(address()); }
         /** @return the value of the {@code pNext} field. */
-        @NativeType("void const *")
-        public long pNext() { return VkVideoDecodeVP9PictureInfoKHR.npNext(address()); }
+        public @NativeType("void const *") long pNext() { return VkVideoDecodeVP9PictureInfoKHR.npNext(address()); }
         /** @return a {@link StdVideoDecodeVP9PictureInfo} view of the struct pointed to by the {@code pStdPictureInfo} field. */
-        @NativeType("StdVideoDecodeVP9PictureInfo const *")
-        public StdVideoDecodeVP9PictureInfo pStdPictureInfo() { return VkVideoDecodeVP9PictureInfoKHR.npStdPictureInfo(address()); }
+        public @NativeType("StdVideoDecodeVP9PictureInfo const *") StdVideoDecodeVP9PictureInfo pStdPictureInfo() { return VkVideoDecodeVP9PictureInfoKHR.npStdPictureInfo(address()); }
         /** @return a {@link IntBuffer} view of the {@code referenceNameSlotIndices} field. */
-        @NativeType("int32_t[VK_MAX_VIDEO_VP9_REFERENCES_PER_FRAME_KHR]")
-        public IntBuffer referenceNameSlotIndices() { return VkVideoDecodeVP9PictureInfoKHR.nreferenceNameSlotIndices(address()); }
+        public @NativeType("int32_t[VK_MAX_VIDEO_VP9_REFERENCES_PER_FRAME_KHR]") IntBuffer referenceNameSlotIndices() { return VkVideoDecodeVP9PictureInfoKHR.nreferenceNameSlotIndices(address()); }
         /** @return the value at the specified index of the {@code referenceNameSlotIndices} field. */
-        @NativeType("int32_t")
-        public int referenceNameSlotIndices(int index) { return VkVideoDecodeVP9PictureInfoKHR.nreferenceNameSlotIndices(address(), index); }
+        public @NativeType("int32_t") int referenceNameSlotIndices(int index) { return VkVideoDecodeVP9PictureInfoKHR.nreferenceNameSlotIndices(address(), index); }
         /** @return the value of the {@code uncompressedHeaderOffset} field. */
-        @NativeType("uint32_t")
-        public int uncompressedHeaderOffset() { return VkVideoDecodeVP9PictureInfoKHR.nuncompressedHeaderOffset(address()); }
+        public @NativeType("uint32_t") int uncompressedHeaderOffset() { return VkVideoDecodeVP9PictureInfoKHR.nuncompressedHeaderOffset(address()); }
         /** @return the value of the {@code compressedHeaderOffset} field. */
-        @NativeType("uint32_t")
-        public int compressedHeaderOffset() { return VkVideoDecodeVP9PictureInfoKHR.ncompressedHeaderOffset(address()); }
+        public @NativeType("uint32_t") int compressedHeaderOffset() { return VkVideoDecodeVP9PictureInfoKHR.ncompressedHeaderOffset(address()); }
         /** @return the value of the {@code tilesOffset} field. */
-        @NativeType("uint32_t")
-        public int tilesOffset() { return VkVideoDecodeVP9PictureInfoKHR.ntilesOffset(address()); }
+        public @NativeType("uint32_t") int tilesOffset() { return VkVideoDecodeVP9PictureInfoKHR.ntilesOffset(address()); }
 
         /** Sets the specified value to the {@code sType} field. */
         public VkVideoDecodeVP9PictureInfoKHR.Buffer sType(@NativeType("VkStructureType") int value) { VkVideoDecodeVP9PictureInfoKHR.nsType(address(), value); return this; }

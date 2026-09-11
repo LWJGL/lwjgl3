@@ -13,7 +13,6 @@ import org.lwjgl.*;
 import org.lwjgl.system.*;
 
 import static org.lwjgl.system.MemoryUtil.*;
-import static org.lwjgl.system.MemoryStack.*;
 
 /**
  * <pre>{@code
@@ -41,7 +40,7 @@ public class hwloc_distances_s extends Struct<hwloc_distances_s> implements Nati
         VALUES;
 
     static {
-        Layout layout = __struct(
+        var layout = __struct(
             __member(4),
             __member(POINTER_SIZE),
             __member(CLONG_SIZE),
@@ -73,24 +72,21 @@ public class hwloc_distances_s extends Struct<hwloc_distances_s> implements Nati
      * <p>The created instance holds a strong reference to the container object.</p>
      */
     public hwloc_distances_s(ByteBuffer container) {
-        super(memAddress(container), __checkContainer(container, SIZEOF));
+        __checkContainer(container, SIZEOF);
+        super(memAddress(container), container);
     }
 
     @Override
     public int sizeof() { return SIZEOF; }
 
     /** @return the value of the {@code nbobjs} field. */
-    @NativeType("unsigned int")
-    public int nbobjs() { return nnbobjs(address()); }
+    public @NativeType("unsigned int") int nbobjs() { return nnbobjs(address()); }
     /** @return a {@link PointerBuffer} view of the data pointed to by the {@code objs} field. */
-    @NativeType("hwloc_obj_t *")
-    public PointerBuffer objs() { return nobjs(address()); }
+    public @NativeType("hwloc_obj_t *") PointerBuffer objs() { return nobjs(address()); }
     /** @return the value of the {@code kind} field. */
-    @NativeType("unsigned long")
-    public long kind() { return nkind(address()); }
+    public @NativeType("unsigned long") long kind() { return nkind(address()); }
     /** @return a {@link LongBuffer} view of the data pointed to by the {@code values} field. */
-    @NativeType("hwloc_uint64_t *")
-    public LongBuffer values() { return nvalues(address()); }
+    public @NativeType("hwloc_uint64_t *") LongBuffer values() { return nvalues(address()); }
 
     // -----------------------------------
 
@@ -106,7 +102,7 @@ public class hwloc_distances_s extends Struct<hwloc_distances_s> implements Nati
 
     /** Returns a new {@code hwloc_distances_s} instance allocated with {@link BufferUtils}. */
     public static hwloc_distances_s create() {
-        ByteBuffer container = BufferUtils.createByteBuffer(SIZEOF);
+        var container = BufferUtils.createByteBuffer(SIZEOF);
         return new hwloc_distances_s(memAddress(container), container);
     }
 
@@ -144,7 +140,7 @@ public class hwloc_distances_s extends Struct<hwloc_distances_s> implements Nati
      * @param capacity the buffer capacity
      */
     public static hwloc_distances_s.Buffer create(int capacity) {
-        ByteBuffer container = __create(capacity, SIZEOF);
+        var container = __create(capacity, SIZEOF);
         return new Buffer(memAddress(container), container, -1, 0, capacity, capacity);
     }
 
@@ -203,12 +199,12 @@ public class hwloc_distances_s extends Struct<hwloc_distances_s> implements Nati
 
     // -----------------------------------
 
-    /** Unsafe version of {@link #nbobjs}. */
+    /** Unsafe version of {@link #nbobjs() nbobjs}. */
     public static int nnbobjs(long struct) { return memGetInt(struct + hwloc_distances_s.NBOBJS); }
     /** Unsafe version of {@link #objs() objs}. */
     public static PointerBuffer nobjs(long struct) { return memPointerBuffer(memGetAddress(struct + hwloc_distances_s.OBJS), nnbobjs(struct)); }
-    /** Unsafe version of {@link #kind}. */
-    public static long nkind(long struct) { return memGetCLong(struct + hwloc_distances_s.KIND); }
+    /** Unsafe version of {@link #kind() kind}. */
+    public static long nkind(long struct) { return memGetCULong(struct + hwloc_distances_s.KIND); }
     /** Unsafe version of {@link #values() values}. */
     public static LongBuffer nvalues(long struct) { return memLongBuffer(memGetAddress(struct + hwloc_distances_s.VALUES), nnbobjs(struct) * nnbobjs(struct)); }
 
@@ -256,17 +252,13 @@ public class hwloc_distances_s extends Struct<hwloc_distances_s> implements Nati
         }
 
         /** @return the value of the {@code nbobjs} field. */
-        @NativeType("unsigned int")
-        public int nbobjs() { return hwloc_distances_s.nnbobjs(address()); }
+        public @NativeType("unsigned int") int nbobjs() { return hwloc_distances_s.nnbobjs(address()); }
         /** @return a {@link PointerBuffer} view of the data pointed to by the {@code objs} field. */
-        @NativeType("hwloc_obj_t *")
-        public PointerBuffer objs() { return hwloc_distances_s.nobjs(address()); }
+        public @NativeType("hwloc_obj_t *") PointerBuffer objs() { return hwloc_distances_s.nobjs(address()); }
         /** @return the value of the {@code kind} field. */
-        @NativeType("unsigned long")
-        public long kind() { return hwloc_distances_s.nkind(address()); }
+        public @NativeType("unsigned long") long kind() { return hwloc_distances_s.nkind(address()); }
         /** @return a {@link LongBuffer} view of the data pointed to by the {@code values} field. */
-        @NativeType("hwloc_uint64_t *")
-        public LongBuffer values() { return hwloc_distances_s.nvalues(address()); }
+        public @NativeType("hwloc_uint64_t *") LongBuffer values() { return hwloc_distances_s.nvalues(address()); }
 
     }
 

@@ -35,7 +35,7 @@ public class BGFXEncoderStats extends Struct<BGFXEncoderStats> {
         CPUTIMEEND;
 
     static {
-        Layout layout = __struct(
+        var layout = __struct(
             __member(8),
             __member(8)
         );
@@ -63,18 +63,17 @@ public class BGFXEncoderStats extends Struct<BGFXEncoderStats> {
      * <p>The created instance holds a strong reference to the container object.</p>
      */
     public BGFXEncoderStats(ByteBuffer container) {
-        super(memAddress(container), __checkContainer(container, SIZEOF));
+        __checkContainer(container, SIZEOF);
+        super(memAddress(container), container);
     }
 
     @Override
     public int sizeof() { return SIZEOF; }
 
     /** @return the value of the {@code cpuTimeBegin} field. */
-    @NativeType("int64_t")
-    public long cpuTimeBegin() { return ncpuTimeBegin(address()); }
+    public @NativeType("int64_t") long cpuTimeBegin() { return ncpuTimeBegin(address()); }
     /** @return the value of the {@code cpuTimeEnd} field. */
-    @NativeType("int64_t")
-    public long cpuTimeEnd() { return ncpuTimeEnd(address()); }
+    public @NativeType("int64_t") long cpuTimeEnd() { return ncpuTimeEnd(address()); }
 
     // -----------------------------------
 
@@ -105,9 +104,9 @@ public class BGFXEncoderStats extends Struct<BGFXEncoderStats> {
 
     // -----------------------------------
 
-    /** Unsafe version of {@link #cpuTimeBegin}. */
+    /** Unsafe version of {@link #cpuTimeBegin() cpuTimeBegin}. */
     public static long ncpuTimeBegin(long struct) { return memGetLong(struct + BGFXEncoderStats.CPUTIMEBEGIN); }
-    /** Unsafe version of {@link #cpuTimeEnd}. */
+    /** Unsafe version of {@link #cpuTimeEnd() cpuTimeEnd}. */
     public static long ncpuTimeEnd(long struct) { return memGetLong(struct + BGFXEncoderStats.CPUTIMEEND); }
 
     // -----------------------------------
@@ -154,11 +153,9 @@ public class BGFXEncoderStats extends Struct<BGFXEncoderStats> {
         }
 
         /** @return the value of the {@code cpuTimeBegin} field. */
-        @NativeType("int64_t")
-        public long cpuTimeBegin() { return BGFXEncoderStats.ncpuTimeBegin(address()); }
+        public @NativeType("int64_t") long cpuTimeBegin() { return BGFXEncoderStats.ncpuTimeBegin(address()); }
         /** @return the value of the {@code cpuTimeEnd} field. */
-        @NativeType("int64_t")
-        public long cpuTimeEnd() { return BGFXEncoderStats.ncpuTimeEnd(address()); }
+        public @NativeType("int64_t") long cpuTimeEnd() { return BGFXEncoderStats.ncpuTimeEnd(address()); }
 
     }
 

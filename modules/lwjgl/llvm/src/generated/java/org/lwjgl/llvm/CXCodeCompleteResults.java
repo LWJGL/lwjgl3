@@ -13,7 +13,6 @@ import org.lwjgl.*;
 import org.lwjgl.system.*;
 
 import static org.lwjgl.system.MemoryUtil.*;
-import static org.lwjgl.system.MemoryStack.*;
 
 /**
  * <pre><code>
@@ -36,7 +35,7 @@ public class CXCodeCompleteResults extends Struct<CXCodeCompleteResults> impleme
         NUMRESULTS;
 
     static {
-        Layout layout = __struct(
+        var layout = __struct(
             __member(POINTER_SIZE),
             __member(4)
         );
@@ -64,18 +63,17 @@ public class CXCodeCompleteResults extends Struct<CXCodeCompleteResults> impleme
      * <p>The created instance holds a strong reference to the container object.</p>
      */
     public CXCodeCompleteResults(ByteBuffer container) {
-        super(memAddress(container), __checkContainer(container, SIZEOF));
+        __checkContainer(container, SIZEOF);
+        super(memAddress(container), container);
     }
 
     @Override
     public int sizeof() { return SIZEOF; }
 
     /** @return a {@link CXCompletionResult.Buffer} view of the struct array pointed to by the {@code Results} field. */
-    @NativeType("CXCompletionResult *")
-    public CXCompletionResult.Buffer Results() { return nResults(address()); }
+    public @NativeType("CXCompletionResult *") CXCompletionResult.Buffer Results() { return nResults(address()); }
     /** @return the value of the {@code NumResults} field. */
-    @NativeType("unsigned")
-    public int NumResults() { return nNumResults(address()); }
+    public @NativeType("unsigned") int NumResults() { return nNumResults(address()); }
 
     // -----------------------------------
 
@@ -91,7 +89,7 @@ public class CXCodeCompleteResults extends Struct<CXCodeCompleteResults> impleme
 
     /** Returns a new {@code CXCodeCompleteResults} instance allocated with {@link BufferUtils}. */
     public static CXCodeCompleteResults create() {
-        ByteBuffer container = BufferUtils.createByteBuffer(SIZEOF);
+        var container = BufferUtils.createByteBuffer(SIZEOF);
         return new CXCodeCompleteResults(memAddress(container), container);
     }
 
@@ -129,7 +127,7 @@ public class CXCodeCompleteResults extends Struct<CXCodeCompleteResults> impleme
      * @param capacity the buffer capacity
      */
     public static CXCodeCompleteResults.Buffer create(int capacity) {
-        ByteBuffer container = __create(capacity, SIZEOF);
+        var container = __create(capacity, SIZEOF);
         return new Buffer(memAddress(container), container, -1, 0, capacity, capacity);
     }
 
@@ -188,9 +186,9 @@ public class CXCodeCompleteResults extends Struct<CXCodeCompleteResults> impleme
 
     // -----------------------------------
 
-    /** Unsafe version of {@link #Results}. */
+    /** Unsafe version of {@link #Results() Results}. */
     public static CXCompletionResult.Buffer nResults(long struct) { return CXCompletionResult.create(memGetAddress(struct + CXCodeCompleteResults.RESULTS), nNumResults(struct)); }
-    /** Unsafe version of {@link #NumResults}. */
+    /** Unsafe version of {@link #NumResults() NumResults}. */
     public static int nNumResults(long struct) { return memGetInt(struct + CXCodeCompleteResults.NUMRESULTS); }
 
     // -----------------------------------
@@ -237,11 +235,9 @@ public class CXCodeCompleteResults extends Struct<CXCodeCompleteResults> impleme
         }
 
         /** @return a {@link CXCompletionResult.Buffer} view of the struct array pointed to by the {@code Results} field. */
-        @NativeType("CXCompletionResult *")
-        public CXCompletionResult.Buffer Results() { return CXCodeCompleteResults.nResults(address()); }
+        public @NativeType("CXCompletionResult *") CXCompletionResult.Buffer Results() { return CXCodeCompleteResults.nResults(address()); }
         /** @return the value of the {@code NumResults} field. */
-        @NativeType("unsigned")
-        public int NumResults() { return CXCodeCompleteResults.nNumResults(address()); }
+        public @NativeType("unsigned") int NumResults() { return CXCodeCompleteResults.nNumResults(address()); }
 
     }
 

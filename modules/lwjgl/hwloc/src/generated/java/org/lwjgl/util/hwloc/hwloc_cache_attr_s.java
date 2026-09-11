@@ -42,7 +42,7 @@ public class hwloc_cache_attr_s extends Struct<hwloc_cache_attr_s> {
         INCLUSIVE;
 
     static {
-        Layout layout = __struct(
+        var layout = __struct(
             __member(8),
             __member(4),
             __member(4),
@@ -78,24 +78,21 @@ public class hwloc_cache_attr_s extends Struct<hwloc_cache_attr_s> {
      * <p>The created instance holds a strong reference to the container object.</p>
      */
     public hwloc_cache_attr_s(ByteBuffer container) {
-        super(memAddress(container), __checkContainer(container, SIZEOF));
+        __checkContainer(container, SIZEOF);
+        super(memAddress(container), container);
     }
 
     @Override
     public int sizeof() { return SIZEOF; }
 
     /** @return the value of the {@code size} field. */
-    @NativeType("hwloc_uint64_t")
-    public long size() { return nsize(address()); }
+    public @NativeType("hwloc_uint64_t") long size() { return nsize(address()); }
     /** @return the value of the {@code type} field. */
-    @NativeType("hwloc_obj_cache_type_t")
-    public int type() { return ntype(address()); }
+    public @NativeType("hwloc_obj_cache_type_t") int type() { return ntype(address()); }
     /** @return the value of the {@code depth} field. */
-    @NativeType("unsigned")
-    public int depth() { return ndepth(address()); }
+    public @NativeType("unsigned") int depth() { return ndepth(address()); }
     /** @return the value of the {@code linesize} field. */
-    @NativeType("unsigned")
-    public int linesize() { return nlinesize(address()); }
+    public @NativeType("unsigned") int linesize() { return nlinesize(address()); }
     /** @return the value of the {@code associativity} field. */
     public int associativity() { return nassociativity(address()); }
     /** @return the value of the {@code inclusive} field. */
@@ -130,17 +127,17 @@ public class hwloc_cache_attr_s extends Struct<hwloc_cache_attr_s> {
 
     // -----------------------------------
 
-    /** Unsafe version of {@link #size}. */
+    /** Unsafe version of {@link #size() size}. */
     public static long nsize(long struct) { return memGetLong(struct + hwloc_cache_attr_s.SIZE); }
-    /** Unsafe version of {@link #type}. */
+    /** Unsafe version of {@link #type() type}. */
     public static int ntype(long struct) { return memGetInt(struct + hwloc_cache_attr_s.TYPE); }
-    /** Unsafe version of {@link #depth}. */
+    /** Unsafe version of {@link #depth() depth}. */
     public static int ndepth(long struct) { return memGetInt(struct + hwloc_cache_attr_s.DEPTH); }
-    /** Unsafe version of {@link #linesize}. */
+    /** Unsafe version of {@link #linesize() linesize}. */
     public static int nlinesize(long struct) { return memGetInt(struct + hwloc_cache_attr_s.LINESIZE); }
-    /** Unsafe version of {@link #associativity}. */
+    /** Unsafe version of {@link #associativity() associativity}. */
     public static int nassociativity(long struct) { return memGetInt(struct + hwloc_cache_attr_s.ASSOCIATIVITY); }
-    /** Unsafe version of {@link #inclusive}. */
+    /** Unsafe version of {@link #inclusive() inclusive}. */
     public static int ninclusive(long struct) { return memGetInt(struct + hwloc_cache_attr_s.INCLUSIVE); }
 
     // -----------------------------------
@@ -187,17 +184,13 @@ public class hwloc_cache_attr_s extends Struct<hwloc_cache_attr_s> {
         }
 
         /** @return the value of the {@code size} field. */
-        @NativeType("hwloc_uint64_t")
-        public long size() { return hwloc_cache_attr_s.nsize(address()); }
+        public @NativeType("hwloc_uint64_t") long size() { return hwloc_cache_attr_s.nsize(address()); }
         /** @return the value of the {@code type} field. */
-        @NativeType("hwloc_obj_cache_type_t")
-        public int type() { return hwloc_cache_attr_s.ntype(address()); }
+        public @NativeType("hwloc_obj_cache_type_t") int type() { return hwloc_cache_attr_s.ntype(address()); }
         /** @return the value of the {@code depth} field. */
-        @NativeType("unsigned")
-        public int depth() { return hwloc_cache_attr_s.ndepth(address()); }
+        public @NativeType("unsigned") int depth() { return hwloc_cache_attr_s.ndepth(address()); }
         /** @return the value of the {@code linesize} field. */
-        @NativeType("unsigned")
-        public int linesize() { return hwloc_cache_attr_s.nlinesize(address()); }
+        public @NativeType("unsigned") int linesize() { return hwloc_cache_attr_s.nlinesize(address()); }
         /** @return the value of the {@code associativity} field. */
         public int associativity() { return hwloc_cache_attr_s.nassociativity(address()); }
         /** @return the value of the {@code inclusive} field. */

@@ -6,22 +6,22 @@
 #include "common_tools.h"
 #include "opengles.h"
 
-typedef void (APIENTRY *glViewportArrayvNVPROC) (jint, jint, uintptr_t);
-typedef void (APIENTRY *glViewportIndexedfNVPROC) (jint, jfloat, jfloat, jfloat, jfloat);
-typedef void (APIENTRY *glViewportIndexedfvNVPROC) (jint, uintptr_t);
-typedef void (APIENTRY *glScissorArrayvNVPROC) (jint, jint, uintptr_t);
-typedef void (APIENTRY *glScissorIndexedNVPROC) (jint, jint, jint, jint, jint);
-typedef void (APIENTRY *glScissorIndexedvNVPROC) (jint, uintptr_t);
-typedef void (APIENTRY *glDepthRangeArrayfvNVPROC) (jint, jint, uintptr_t);
-typedef void (APIENTRY *glDepthRangeIndexedfNVPROC) (jint, jfloat, jfloat);
-typedef void (APIENTRY *glGetFloati_vNVPROC) (jint, jint, uintptr_t);
-typedef void (APIENTRY *glEnableiNVPROC) (jint, jint);
-typedef void (APIENTRY *glDisableiNVPROC) (jint, jint);
-typedef jboolean (APIENTRY *glIsEnablediNVPROC) (jint, jint);
+typedef void (*glViewportArrayvNVPROC) (jint, jint, uintptr_t);
+typedef void (*glViewportIndexedfNVPROC) (jint, jfloat, jfloat, jfloat, jfloat);
+typedef void (*glViewportIndexedfvNVPROC) (jint, uintptr_t);
+typedef void (*glScissorArrayvNVPROC) (jint, jint, uintptr_t);
+typedef void (*glScissorIndexedNVPROC) (jint, jint, jint, jint, jint);
+typedef void (*glScissorIndexedvNVPROC) (jint, uintptr_t);
+typedef void (*glDepthRangeArrayfvNVPROC) (jint, jint, uintptr_t);
+typedef void (*glDepthRangeIndexedfNVPROC) (jint, jfloat, jfloat);
+typedef void (*glGetFloati_vNVPROC) (jint, jint, uintptr_t);
+typedef void (*glEnableiNVPROC) (jint, jint);
+typedef void (*glDisableiNVPROC) (jint, jint);
+typedef jboolean (*glIsEnablediNVPROC) (jint, jint);
 
 EXTERN_C_ENTER
 
-JNIEXPORT void JNICALL Java_org_lwjgl_opengles_NVViewportArray_nglViewportArrayvNV__IIJ(JNIEnv *__env, jclass clazz, jint first, jint count, jlong vAddress) {
+JNIEXPORT void JNICALL Java_org_lwjgl_opengles_NVViewportArray_nglViewportArrayvNV(JNIEnv *__env, jclass clazz, jint first, jint count, jlong vAddress) {
     glViewportArrayvNVPROC glViewportArrayvNV = (glViewportArrayvNVPROC)tlsGetFunction(780);
     uintptr_t v = (uintptr_t)vAddress;
     UNUSED_PARAM(clazz)
@@ -34,14 +34,14 @@ JNIEXPORT void JNICALL Java_org_lwjgl_opengles_NVViewportArray_glViewportIndexed
     glViewportIndexedfNV(index, x, y, w, h);
 }
 
-JNIEXPORT void JNICALL Java_org_lwjgl_opengles_NVViewportArray_nglViewportIndexedfvNV__IJ(JNIEnv *__env, jclass clazz, jint index, jlong vAddress) {
+JNIEXPORT void JNICALL Java_org_lwjgl_opengles_NVViewportArray_nglViewportIndexedfvNV(JNIEnv *__env, jclass clazz, jint index, jlong vAddress) {
     glViewportIndexedfvNVPROC glViewportIndexedfvNV = (glViewportIndexedfvNVPROC)tlsGetFunction(782);
     uintptr_t v = (uintptr_t)vAddress;
     UNUSED_PARAM(clazz)
     glViewportIndexedfvNV(index, v);
 }
 
-JNIEXPORT void JNICALL Java_org_lwjgl_opengles_NVViewportArray_nglScissorArrayvNV__IIJ(JNIEnv *__env, jclass clazz, jint first, jint count, jlong vAddress) {
+JNIEXPORT void JNICALL Java_org_lwjgl_opengles_NVViewportArray_nglScissorArrayvNV(JNIEnv *__env, jclass clazz, jint first, jint count, jlong vAddress) {
     glScissorArrayvNVPROC glScissorArrayvNV = (glScissorArrayvNVPROC)tlsGetFunction(783);
     uintptr_t v = (uintptr_t)vAddress;
     UNUSED_PARAM(clazz)
@@ -54,14 +54,14 @@ JNIEXPORT void JNICALL Java_org_lwjgl_opengles_NVViewportArray_glScissorIndexedN
     glScissorIndexedNV(index, left, bottom, width, height);
 }
 
-JNIEXPORT void JNICALL Java_org_lwjgl_opengles_NVViewportArray_nglScissorIndexedvNV__IJ(JNIEnv *__env, jclass clazz, jint index, jlong vAddress) {
+JNIEXPORT void JNICALL Java_org_lwjgl_opengles_NVViewportArray_nglScissorIndexedvNV(JNIEnv *__env, jclass clazz, jint index, jlong vAddress) {
     glScissorIndexedvNVPROC glScissorIndexedvNV = (glScissorIndexedvNVPROC)tlsGetFunction(785);
     uintptr_t v = (uintptr_t)vAddress;
     UNUSED_PARAM(clazz)
     glScissorIndexedvNV(index, v);
 }
 
-JNIEXPORT void JNICALL Java_org_lwjgl_opengles_NVViewportArray_nglDepthRangeArrayfvNV__IIJ(JNIEnv *__env, jclass clazz, jint first, jint count, jlong vAddress) {
+JNIEXPORT void JNICALL Java_org_lwjgl_opengles_NVViewportArray_nglDepthRangeArrayfvNV(JNIEnv *__env, jclass clazz, jint first, jint count, jlong vAddress) {
     glDepthRangeArrayfvNVPROC glDepthRangeArrayfvNV = (glDepthRangeArrayfvNVPROC)tlsGetFunction(786);
     uintptr_t v = (uintptr_t)vAddress;
     UNUSED_PARAM(clazz)
@@ -74,7 +74,7 @@ JNIEXPORT void JNICALL Java_org_lwjgl_opengles_NVViewportArray_glDepthRangeIndex
     glDepthRangeIndexedfNV(index, n, f);
 }
 
-JNIEXPORT void JNICALL Java_org_lwjgl_opengles_NVViewportArray_nglGetFloati_1vNV__IIJ(JNIEnv *__env, jclass clazz, jint target, jint index, jlong dataAddress) {
+JNIEXPORT void JNICALL Java_org_lwjgl_opengles_NVViewportArray_nglGetFloati_1vNV(JNIEnv *__env, jclass clazz, jint target, jint index, jlong dataAddress) {
     glGetFloati_vNVPROC glGetFloati_vNV = (glGetFloati_vNVPROC)tlsGetFunction(788);
     uintptr_t data = (uintptr_t)dataAddress;
     UNUSED_PARAM(clazz)

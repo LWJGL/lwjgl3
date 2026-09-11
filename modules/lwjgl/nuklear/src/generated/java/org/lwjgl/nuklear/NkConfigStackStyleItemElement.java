@@ -21,7 +21,7 @@ import static org.lwjgl.system.MemoryUtil.*;
  * }</code></pre>
  */
 @NativeType("struct nk_config_stack_style_item_element")
-class NkConfigStackStyleItemElement extends Struct<NkConfigStackStyleItemElement> {
+public class NkConfigStackStyleItemElement extends Struct<NkConfigStackStyleItemElement> {
 
     /** The struct size in bytes. */
     public static final int SIZEOF;
@@ -37,7 +37,7 @@ class NkConfigStackStyleItemElement extends Struct<NkConfigStackStyleItemElement
     static {
         NkStyleItem.createSafe(NULL);
 
-        Layout layout = __struct(
+        var layout = __struct(
             __member(POINTER_SIZE),
             __member(NkStyleItem.SIZEOF, NkStyleItem.ALIGNOF)
         );
@@ -64,19 +64,18 @@ class NkConfigStackStyleItemElement extends Struct<NkConfigStackStyleItemElement
      *
      * <p>The created instance holds a strong reference to the container object.</p>
      */
-    NkConfigStackStyleItemElement(ByteBuffer container) {
-        super(memAddress(container), __checkContainer(container, SIZEOF));
+    public NkConfigStackStyleItemElement(ByteBuffer container) {
+        __checkContainer(container, SIZEOF);
+        super(memAddress(container), container);
     }
 
     @Override
     public int sizeof() { return SIZEOF; }
 
     /** @return a {@link NkStyleItem} view of the struct pointed to by the {@code pValues} field. */
-    @NativeType("struct nk_style_item *")
-    public NkStyleItem pValues() { return npValues(address()); }
+    public @NativeType("struct nk_style_item *") NkStyleItem pValues() { return npValues(address()); }
     /** @return a {@link NkStyleItem} view of the {@code old_value} field. */
-    @NativeType("struct nk_style_item")
-    public NkStyleItem old_value() { return nold_value(address()); }
+    public @NativeType("struct nk_style_item") NkStyleItem old_value() { return nold_value(address()); }
 
     // -----------------------------------
 
@@ -107,9 +106,9 @@ class NkConfigStackStyleItemElement extends Struct<NkConfigStackStyleItemElement
 
     // -----------------------------------
 
-    /** Unsafe version of {@link #pValues}. */
+    /** Unsafe version of {@link #pValues() pValues}. */
     public static NkStyleItem npValues(long struct) { return NkStyleItem.create(memGetAddress(struct + NkConfigStackStyleItemElement.PVALUES)); }
-    /** Unsafe version of {@link #old_value}. */
+    /** Unsafe version of {@link #old_value() old_value}. */
     public static NkStyleItem nold_value(long struct) { return NkStyleItem.create(struct + NkConfigStackStyleItemElement.OLD_VALUE); }
 
     // -----------------------------------
@@ -156,11 +155,9 @@ class NkConfigStackStyleItemElement extends Struct<NkConfigStackStyleItemElement
         }
 
         /** @return a {@link NkStyleItem} view of the struct pointed to by the {@code pValues} field. */
-        @NativeType("struct nk_style_item *")
-        public NkStyleItem pValues() { return NkConfigStackStyleItemElement.npValues(address()); }
+        public @NativeType("struct nk_style_item *") NkStyleItem pValues() { return NkConfigStackStyleItemElement.npValues(address()); }
         /** @return a {@link NkStyleItem} view of the {@code old_value} field. */
-        @NativeType("struct nk_style_item")
-        public NkStyleItem old_value() { return NkConfigStackStyleItemElement.nold_value(address()); }
+        public @NativeType("struct nk_style_item") NkStyleItem old_value() { return NkConfigStackStyleItemElement.nold_value(address()); }
 
     }
 

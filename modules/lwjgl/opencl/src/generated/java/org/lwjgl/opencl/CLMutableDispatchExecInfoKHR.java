@@ -13,7 +13,6 @@ import org.lwjgl.*;
 import org.lwjgl.system.*;
 
 import static org.lwjgl.system.MemoryUtil.*;
-import static org.lwjgl.system.MemoryStack.*;
 
 /**
  * <pre>{@code
@@ -39,7 +38,7 @@ public class CLMutableDispatchExecInfoKHR extends Struct<CLMutableDispatchExecIn
         PARAM_VALUE;
 
     static {
-        Layout layout = __struct(
+        var layout = __struct(
             __member(4),
             __member(POINTER_SIZE),
             __member(POINTER_SIZE)
@@ -69,21 +68,19 @@ public class CLMutableDispatchExecInfoKHR extends Struct<CLMutableDispatchExecIn
      * <p>The created instance holds a strong reference to the container object.</p>
      */
     public CLMutableDispatchExecInfoKHR(ByteBuffer container) {
-        super(memAddress(container), __checkContainer(container, SIZEOF));
+        __checkContainer(container, SIZEOF);
+        super(memAddress(container), container);
     }
 
     @Override
     public int sizeof() { return SIZEOF; }
 
     /** @return the value of the {@code param_name} field. */
-    @NativeType("cl_uint")
-    public int param_name() { return nparam_name(address()); }
+    public @NativeType("cl_uint") int param_name() { return nparam_name(address()); }
     /** @return the value of the {@code param_value_size} field. */
-    @NativeType("size_t")
-    public long param_value_size() { return nparam_value_size(address()); }
+    public @NativeType("size_t") long param_value_size() { return nparam_value_size(address()); }
     /** @return a {@link ByteBuffer} view of the data pointed to by the {@code param_value} field. */
-    @NativeType("void const *")
-    public @Nullable ByteBuffer param_value() { return nparam_value(address()); }
+    public @Nullable @NativeType("void const *") ByteBuffer param_value() { return nparam_value(address()); }
 
     /** Sets the specified value to the {@code param_name} field. */
     public CLMutableDispatchExecInfoKHR param_name(@NativeType("cl_uint") int value) { nparam_name(address(), value); return this; }
@@ -101,7 +98,6 @@ public class CLMutableDispatchExecInfoKHR extends Struct<CLMutableDispatchExecIn
         param_name(param_name);
         param_value_size(param_value_size);
         param_value(param_value);
-
         return this;
     }
 
@@ -131,7 +127,7 @@ public class CLMutableDispatchExecInfoKHR extends Struct<CLMutableDispatchExecIn
 
     /** Returns a new {@code CLMutableDispatchExecInfoKHR} instance allocated with {@link BufferUtils}. */
     public static CLMutableDispatchExecInfoKHR create() {
-        ByteBuffer container = BufferUtils.createByteBuffer(SIZEOF);
+        var container = BufferUtils.createByteBuffer(SIZEOF);
         return new CLMutableDispatchExecInfoKHR(memAddress(container), container);
     }
 
@@ -169,7 +165,7 @@ public class CLMutableDispatchExecInfoKHR extends Struct<CLMutableDispatchExecIn
      * @param capacity the buffer capacity
      */
     public static CLMutableDispatchExecInfoKHR.Buffer create(int capacity) {
-        ByteBuffer container = __create(capacity, SIZEOF);
+        var container = __create(capacity, SIZEOF);
         return new Buffer(memAddress(container), container, -1, 0, capacity, capacity);
     }
 
@@ -228,9 +224,9 @@ public class CLMutableDispatchExecInfoKHR extends Struct<CLMutableDispatchExecIn
 
     // -----------------------------------
 
-    /** Unsafe version of {@link #param_name}. */
+    /** Unsafe version of {@link #param_name() param_name}. */
     public static int nparam_name(long struct) { return memGetInt(struct + CLMutableDispatchExecInfoKHR.PARAM_NAME); }
-    /** Unsafe version of {@link #param_value_size}. */
+    /** Unsafe version of {@link #param_value_size() param_value_size}. */
     public static long nparam_value_size(long struct) { return memGetAddress(struct + CLMutableDispatchExecInfoKHR.PARAM_VALUE_SIZE); }
     /** Unsafe version of {@link #param_value() param_value}. */
     public static @Nullable ByteBuffer nparam_value(long struct) { return memByteBufferSafe(memGetAddress(struct + CLMutableDispatchExecInfoKHR.PARAM_VALUE), (int)nparam_value_size(struct)); }
@@ -240,7 +236,10 @@ public class CLMutableDispatchExecInfoKHR extends Struct<CLMutableDispatchExecIn
     /** Sets the specified value to the {@code param_value_size} field of the specified {@code struct}. */
     public static void nparam_value_size(long struct, long value) { memPutAddress(struct + CLMutableDispatchExecInfoKHR.PARAM_VALUE_SIZE, value); }
     /** Unsafe version of {@link #param_value(ByteBuffer) param_value}. */
-    public static void nparam_value(long struct, @Nullable ByteBuffer value) { memPutAddress(struct + CLMutableDispatchExecInfoKHR.PARAM_VALUE, memAddressSafe(value)); nparam_value_size(struct, value == null ? 0 : value.remaining()); }
+    public static void nparam_value(long struct, @Nullable ByteBuffer value) {
+        memPutAddress(struct + CLMutableDispatchExecInfoKHR.PARAM_VALUE, memAddressSafe(value));
+        nparam_value_size(struct, value == null ? 0 : value.remaining());
+    }
 
     // -----------------------------------
 
@@ -286,14 +285,11 @@ public class CLMutableDispatchExecInfoKHR extends Struct<CLMutableDispatchExecIn
         }
 
         /** @return the value of the {@code param_name} field. */
-        @NativeType("cl_uint")
-        public int param_name() { return CLMutableDispatchExecInfoKHR.nparam_name(address()); }
+        public @NativeType("cl_uint") int param_name() { return CLMutableDispatchExecInfoKHR.nparam_name(address()); }
         /** @return the value of the {@code param_value_size} field. */
-        @NativeType("size_t")
-        public long param_value_size() { return CLMutableDispatchExecInfoKHR.nparam_value_size(address()); }
+        public @NativeType("size_t") long param_value_size() { return CLMutableDispatchExecInfoKHR.nparam_value_size(address()); }
         /** @return a {@link ByteBuffer} view of the data pointed to by the {@code param_value} field. */
-        @NativeType("void const *")
-        public @Nullable ByteBuffer param_value() { return CLMutableDispatchExecInfoKHR.nparam_value(address()); }
+        public @Nullable @NativeType("void const *") ByteBuffer param_value() { return CLMutableDispatchExecInfoKHR.nparam_value(address()); }
 
         /** Sets the specified value to the {@code param_name} field. */
         public CLMutableDispatchExecInfoKHR.Buffer param_name(@NativeType("cl_uint") int value) { CLMutableDispatchExecInfoKHR.nparam_name(address(), value); return this; }

@@ -8,41 +8,31 @@ package org.lwjgl.sdl;
 import org.jspecify.annotations.*;
 
 import org.lwjgl.system.*;
+import org.lwjgl.system.ffm.*;
 
 import static org.lwjgl.system.MemoryUtil.*;
+import static org.lwjgl.system.ffm.FFM.*;
 
 /** Callback function: {@link #invoke (* anonymous)} */
-public abstract class SDL_StorageInterfaceReadyCallback extends Callback implements SDL_StorageInterfaceReadyCallbackI {
+@FunctionalInterface
+@NativeType("bool (*) (void *)")
+public interface SDL_StorageInterfaceReadyCallback extends Callback {
 
-    /**
-     * Creates a {@code SDL_StorageInterfaceReadyCallback} instance from the specified function pointer.
-     *
-     * @return the new {@code SDL_StorageInterfaceReadyCallback}
-     */
-    public static SDL_StorageInterfaceReadyCallback create(long functionPointer) { return create(Callback.get(functionPointer), functionPointer); }
+    UpcallBinder<SDL_StorageInterfaceReadyCallback> $ = ffmUpcall(SDL_StorageInterfaceReadyCallback.class, SDL.LazyInit.BINDER_CONFIG);
+
+    @Override
+    default UpcallBinder<SDL_StorageInterfaceReadyCallback> binder() { return $; }
+
+    /** Creates a {@code SDL_StorageInterfaceReadyCallback} instance from the specified function pointer. */
+    static SDL_StorageInterfaceReadyCallback create(long functionPointer) { return $.container(Upcalls.get(functionPointer), functionPointer); }
 
     /** Like {@link #create(long) create}, but returns {@code null} if {@code functionPointer} is {@code NULL}. */
-    public static @Nullable SDL_StorageInterfaceReadyCallback createSafe(long functionPointer) { return functionPointer == NULL ? null : create(functionPointer); }
+    static @Nullable SDL_StorageInterfaceReadyCallback createSafe(long functionPointer) { return functionPointer == NULL ? null : create(functionPointer); }
 
-    /** Creates a {@code SDL_StorageInterfaceReadyCallback} instance that delegates to the specified {@code SDL_StorageInterfaceReadyCallbackI} instance. */
-    public static SDL_StorageInterfaceReadyCallback create(SDL_StorageInterfaceReadyCallbackI instance) { return create(instance, instance.address()); }
+    /** Creates a {@code SDL_StorageInterfaceReadyCallback} instance that delegates to the specified callback. */
+    static SDL_StorageInterfaceReadyCallback create(SDL_StorageInterfaceReadyCallback instance) { return $.container(instance, instance.address()); }
 
-    private static SDL_StorageInterfaceReadyCallback create(SDL_StorageInterfaceReadyCallbackI instance, long functionPointer) {
-        return instance instanceof SDL_StorageInterfaceReadyCallback
-            ? (SDL_StorageInterfaceReadyCallback)instance
-            : new SDL_StorageInterfaceReadyCallback(functionPointer) {
-                @Override public boolean invoke(long userdata) {
-                    return instance.invoke(userdata);
-                }
-            };
-    }
-
-    protected SDL_StorageInterfaceReadyCallback() {
-        super(DESCRIPTOR);
-    }
-
-    SDL_StorageInterfaceReadyCallback(long functionPointer) {
-        super(functionPointer);
-    }
+    /** {@code bool (*) (void * userdata)} */
+    @NativeType("bool") boolean invoke(@FFMPointer @NativeType("void *") long userdata);
 
 }

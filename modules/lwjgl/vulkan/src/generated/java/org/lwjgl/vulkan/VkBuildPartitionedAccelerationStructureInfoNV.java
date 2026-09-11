@@ -13,7 +13,6 @@ import org.lwjgl.*;
 import org.lwjgl.system.*;
 
 import static org.lwjgl.system.MemoryUtil.*;
-import static org.lwjgl.system.MemoryStack.*;
 
 /**
  * <pre><code>
@@ -50,7 +49,7 @@ public class VkBuildPartitionedAccelerationStructureInfoNV extends Struct<VkBuil
     static {
         VkPartitionedAccelerationStructureInstancesInputNV.createSafe(NULL);
 
-        Layout layout = __struct(
+        var layout = __struct(
             __member(4),
             __member(POINTER_SIZE),
             __member(VkPartitionedAccelerationStructureInstancesInputNV.SIZEOF, VkPartitionedAccelerationStructureInstancesInputNV.ALIGNOF),
@@ -90,35 +89,29 @@ public class VkBuildPartitionedAccelerationStructureInfoNV extends Struct<VkBuil
      * <p>The created instance holds a strong reference to the container object.</p>
      */
     public VkBuildPartitionedAccelerationStructureInfoNV(ByteBuffer container) {
-        super(memAddress(container), __checkContainer(container, SIZEOF));
+        __checkContainer(container, SIZEOF);
+        super(memAddress(container), container);
     }
 
     @Override
     public int sizeof() { return SIZEOF; }
 
     /** @return the value of the {@code sType} field. */
-    @NativeType("VkStructureType")
-    public int sType() { return nsType(address()); }
+    public @NativeType("VkStructureType") int sType() { return nsType(address()); }
     /** @return the value of the {@code pNext} field. */
-    @NativeType("void *")
-    public long pNext() { return npNext(address()); }
+    public @NativeType("void *") long pNext() { return npNext(address()); }
     /** @return a {@link VkPartitionedAccelerationStructureInstancesInputNV} view of the {@code input} field. */
     public VkPartitionedAccelerationStructureInstancesInputNV input() { return ninput(address()); }
     /** @return the value of the {@code srcAccelerationStructureData} field. */
-    @NativeType("VkDeviceAddress")
-    public long srcAccelerationStructureData() { return nsrcAccelerationStructureData(address()); }
+    public @NativeType("VkDeviceAddress") long srcAccelerationStructureData() { return nsrcAccelerationStructureData(address()); }
     /** @return the value of the {@code dstAccelerationStructureData} field. */
-    @NativeType("VkDeviceAddress")
-    public long dstAccelerationStructureData() { return ndstAccelerationStructureData(address()); }
+    public @NativeType("VkDeviceAddress") long dstAccelerationStructureData() { return ndstAccelerationStructureData(address()); }
     /** @return the value of the {@code scratchData} field. */
-    @NativeType("VkDeviceAddress")
-    public long scratchData() { return nscratchData(address()); }
+    public @NativeType("VkDeviceAddress") long scratchData() { return nscratchData(address()); }
     /** @return the value of the {@code srcInfos} field. */
-    @NativeType("VkDeviceAddress")
-    public long srcInfos() { return nsrcInfos(address()); }
+    public @NativeType("VkDeviceAddress") long srcInfos() { return nsrcInfos(address()); }
     /** @return the value of the {@code srcInfosCount} field. */
-    @NativeType("VkDeviceAddress")
-    public long srcInfosCount() { return nsrcInfosCount(address()); }
+    public @NativeType("VkDeviceAddress") long srcInfosCount() { return nsrcInfosCount(address()); }
 
     /** Sets the specified value to the {@code sType} field. */
     public VkBuildPartitionedAccelerationStructureInfoNV sType(@NativeType("VkStructureType") int value) { nsType(address(), value); return this; }
@@ -160,7 +153,6 @@ public class VkBuildPartitionedAccelerationStructureInfoNV extends Struct<VkBuil
         scratchData(scratchData);
         srcInfos(srcInfos);
         srcInfosCount(srcInfosCount);
-
         return this;
     }
 
@@ -190,7 +182,7 @@ public class VkBuildPartitionedAccelerationStructureInfoNV extends Struct<VkBuil
 
     /** Returns a new {@code VkBuildPartitionedAccelerationStructureInfoNV} instance allocated with {@link BufferUtils}. */
     public static VkBuildPartitionedAccelerationStructureInfoNV create() {
-        ByteBuffer container = BufferUtils.createByteBuffer(SIZEOF);
+        var container = BufferUtils.createByteBuffer(SIZEOF);
         return new VkBuildPartitionedAccelerationStructureInfoNV(memAddress(container), container);
     }
 
@@ -228,7 +220,7 @@ public class VkBuildPartitionedAccelerationStructureInfoNV extends Struct<VkBuil
      * @param capacity the buffer capacity
      */
     public static VkBuildPartitionedAccelerationStructureInfoNV.Buffer create(int capacity) {
-        ByteBuffer container = __create(capacity, SIZEOF);
+        var container = __create(capacity, SIZEOF);
         return new Buffer(memAddress(container), container, -1, 0, capacity, capacity);
     }
 
@@ -287,21 +279,21 @@ public class VkBuildPartitionedAccelerationStructureInfoNV extends Struct<VkBuil
 
     // -----------------------------------
 
-    /** Unsafe version of {@link #sType}. */
+    /** Unsafe version of {@link #sType() sType}. */
     public static int nsType(long struct) { return memGetInt(struct + VkBuildPartitionedAccelerationStructureInfoNV.STYPE); }
-    /** Unsafe version of {@link #pNext}. */
+    /** Unsafe version of {@link #pNext() pNext}. */
     public static long npNext(long struct) { return memGetAddress(struct + VkBuildPartitionedAccelerationStructureInfoNV.PNEXT); }
-    /** Unsafe version of {@link #input}. */
+    /** Unsafe version of {@link #input() input}. */
     public static VkPartitionedAccelerationStructureInstancesInputNV ninput(long struct) { return VkPartitionedAccelerationStructureInstancesInputNV.create(struct + VkBuildPartitionedAccelerationStructureInfoNV.INPUT); }
-    /** Unsafe version of {@link #srcAccelerationStructureData}. */
+    /** Unsafe version of {@link #srcAccelerationStructureData() srcAccelerationStructureData}. */
     public static long nsrcAccelerationStructureData(long struct) { return memGetLong(struct + VkBuildPartitionedAccelerationStructureInfoNV.SRCACCELERATIONSTRUCTUREDATA); }
-    /** Unsafe version of {@link #dstAccelerationStructureData}. */
+    /** Unsafe version of {@link #dstAccelerationStructureData() dstAccelerationStructureData}. */
     public static long ndstAccelerationStructureData(long struct) { return memGetLong(struct + VkBuildPartitionedAccelerationStructureInfoNV.DSTACCELERATIONSTRUCTUREDATA); }
-    /** Unsafe version of {@link #scratchData}. */
+    /** Unsafe version of {@link #scratchData() scratchData}. */
     public static long nscratchData(long struct) { return memGetLong(struct + VkBuildPartitionedAccelerationStructureInfoNV.SCRATCHDATA); }
-    /** Unsafe version of {@link #srcInfos}. */
+    /** Unsafe version of {@link #srcInfos() srcInfos}. */
     public static long nsrcInfos(long struct) { return memGetLong(struct + VkBuildPartitionedAccelerationStructureInfoNV.SRCINFOS); }
-    /** Unsafe version of {@link #srcInfosCount}. */
+    /** Unsafe version of {@link #srcInfosCount() srcInfosCount}. */
     public static long nsrcInfosCount(long struct) { return memGetLong(struct + VkBuildPartitionedAccelerationStructureInfoNV.SRCINFOSCOUNT); }
 
     /** Unsafe version of {@link #sType(int) sType}. */
@@ -365,28 +357,21 @@ public class VkBuildPartitionedAccelerationStructureInfoNV extends Struct<VkBuil
         }
 
         /** @return the value of the {@code sType} field. */
-        @NativeType("VkStructureType")
-        public int sType() { return VkBuildPartitionedAccelerationStructureInfoNV.nsType(address()); }
+        public @NativeType("VkStructureType") int sType() { return VkBuildPartitionedAccelerationStructureInfoNV.nsType(address()); }
         /** @return the value of the {@code pNext} field. */
-        @NativeType("void *")
-        public long pNext() { return VkBuildPartitionedAccelerationStructureInfoNV.npNext(address()); }
+        public @NativeType("void *") long pNext() { return VkBuildPartitionedAccelerationStructureInfoNV.npNext(address()); }
         /** @return a {@link VkPartitionedAccelerationStructureInstancesInputNV} view of the {@code input} field. */
         public VkPartitionedAccelerationStructureInstancesInputNV input() { return VkBuildPartitionedAccelerationStructureInfoNV.ninput(address()); }
         /** @return the value of the {@code srcAccelerationStructureData} field. */
-        @NativeType("VkDeviceAddress")
-        public long srcAccelerationStructureData() { return VkBuildPartitionedAccelerationStructureInfoNV.nsrcAccelerationStructureData(address()); }
+        public @NativeType("VkDeviceAddress") long srcAccelerationStructureData() { return VkBuildPartitionedAccelerationStructureInfoNV.nsrcAccelerationStructureData(address()); }
         /** @return the value of the {@code dstAccelerationStructureData} field. */
-        @NativeType("VkDeviceAddress")
-        public long dstAccelerationStructureData() { return VkBuildPartitionedAccelerationStructureInfoNV.ndstAccelerationStructureData(address()); }
+        public @NativeType("VkDeviceAddress") long dstAccelerationStructureData() { return VkBuildPartitionedAccelerationStructureInfoNV.ndstAccelerationStructureData(address()); }
         /** @return the value of the {@code scratchData} field. */
-        @NativeType("VkDeviceAddress")
-        public long scratchData() { return VkBuildPartitionedAccelerationStructureInfoNV.nscratchData(address()); }
+        public @NativeType("VkDeviceAddress") long scratchData() { return VkBuildPartitionedAccelerationStructureInfoNV.nscratchData(address()); }
         /** @return the value of the {@code srcInfos} field. */
-        @NativeType("VkDeviceAddress")
-        public long srcInfos() { return VkBuildPartitionedAccelerationStructureInfoNV.nsrcInfos(address()); }
+        public @NativeType("VkDeviceAddress") long srcInfos() { return VkBuildPartitionedAccelerationStructureInfoNV.nsrcInfos(address()); }
         /** @return the value of the {@code srcInfosCount} field. */
-        @NativeType("VkDeviceAddress")
-        public long srcInfosCount() { return VkBuildPartitionedAccelerationStructureInfoNV.nsrcInfosCount(address()); }
+        public @NativeType("VkDeviceAddress") long srcInfosCount() { return VkBuildPartitionedAccelerationStructureInfoNV.nsrcInfosCount(address()); }
 
         /** Sets the specified value to the {@code sType} field. */
         public VkBuildPartitionedAccelerationStructureInfoNV.Buffer sType(@NativeType("VkStructureType") int value) { VkBuildPartitionedAccelerationStructureInfoNV.nsType(address(), value); return this; }

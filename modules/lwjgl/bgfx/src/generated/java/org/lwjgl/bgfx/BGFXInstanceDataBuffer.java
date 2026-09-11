@@ -14,7 +14,6 @@ import org.lwjgl.system.*;
 
 import static org.lwjgl.system.Checks.*;
 import static org.lwjgl.system.MemoryUtil.*;
-import static org.lwjgl.system.MemoryStack.*;
 
 /**
  * <pre>{@code
@@ -46,7 +45,7 @@ public class BGFXInstanceDataBuffer extends Struct<BGFXInstanceDataBuffer> imple
         HANDLE;
 
     static {
-        Layout layout = __struct(
+        var layout = __struct(
             __member(POINTER_SIZE),
             __member(4),
             __member(4),
@@ -82,30 +81,25 @@ public class BGFXInstanceDataBuffer extends Struct<BGFXInstanceDataBuffer> imple
      * <p>The created instance holds a strong reference to the container object.</p>
      */
     public BGFXInstanceDataBuffer(ByteBuffer container) {
-        super(memAddress(container), __checkContainer(container, SIZEOF));
+        __checkContainer(container, SIZEOF);
+        super(memAddress(container), container);
     }
 
     @Override
     public int sizeof() { return SIZEOF; }
 
     /** @return a {@link ByteBuffer} view of the data pointed to by the {@code data} field. */
-    @NativeType("uint8_t *")
-    public ByteBuffer data() { return ndata(address()); }
+    public @NativeType("uint8_t *") ByteBuffer data() { return ndata(address()); }
     /** @return the value of the {@code size} field. */
-    @NativeType("uint32_t")
-    public int size() { return nsize(address()); }
+    public @NativeType("uint32_t") int size() { return nsize(address()); }
     /** @return the value of the {@code offset} field. */
-    @NativeType("uint32_t")
-    public int offset() { return noffset(address()); }
+    public @NativeType("uint32_t") int offset() { return noffset(address()); }
     /** @return the value of the {@code num} field. */
-    @NativeType("uint32_t")
-    public int num() { return nnum(address()); }
+    public @NativeType("uint32_t") int num() { return nnum(address()); }
     /** @return the value of the {@code stride} field. */
-    @NativeType("uint16_t")
-    public short stride() { return nstride(address()); }
+    public @NativeType("uint16_t") short stride() { return nstride(address()); }
     /** @return the value of the {@code handle} field. */
-    @NativeType("bgfx_vertex_buffer_handle_t")
-    public short handle() { return nhandle(address()); }
+    public @NativeType("bgfx_vertex_buffer_handle_t") short handle() { return nhandle(address()); }
 
     /** Sets the address of the specified {@link ByteBuffer} to the {@code data} field. */
     public BGFXInstanceDataBuffer data(@NativeType("uint8_t *") ByteBuffer value) { ndata(address(), value); return this; }
@@ -131,7 +125,6 @@ public class BGFXInstanceDataBuffer extends Struct<BGFXInstanceDataBuffer> imple
         num(num);
         stride(stride);
         handle(handle);
-
         return this;
     }
 
@@ -161,7 +154,7 @@ public class BGFXInstanceDataBuffer extends Struct<BGFXInstanceDataBuffer> imple
 
     /** Returns a new {@code BGFXInstanceDataBuffer} instance allocated with {@link BufferUtils}. */
     public static BGFXInstanceDataBuffer create() {
-        ByteBuffer container = BufferUtils.createByteBuffer(SIZEOF);
+        var container = BufferUtils.createByteBuffer(SIZEOF);
         return new BGFXInstanceDataBuffer(memAddress(container), container);
     }
 
@@ -199,7 +192,7 @@ public class BGFXInstanceDataBuffer extends Struct<BGFXInstanceDataBuffer> imple
      * @param capacity the buffer capacity
      */
     public static BGFXInstanceDataBuffer.Buffer create(int capacity) {
-        ByteBuffer container = __create(capacity, SIZEOF);
+        var container = __create(capacity, SIZEOF);
         return new Buffer(memAddress(container), container, -1, 0, capacity, capacity);
     }
 
@@ -260,19 +253,22 @@ public class BGFXInstanceDataBuffer extends Struct<BGFXInstanceDataBuffer> imple
 
     /** Unsafe version of {@link #data() data}. */
     public static ByteBuffer ndata(long struct) { return memByteBuffer(memGetAddress(struct + BGFXInstanceDataBuffer.DATA), nsize(struct)); }
-    /** Unsafe version of {@link #size}. */
+    /** Unsafe version of {@link #size() size}. */
     public static int nsize(long struct) { return memGetInt(struct + BGFXInstanceDataBuffer.SIZE); }
-    /** Unsafe version of {@link #offset}. */
+    /** Unsafe version of {@link #offset() offset}. */
     public static int noffset(long struct) { return memGetInt(struct + BGFXInstanceDataBuffer.OFFSET); }
-    /** Unsafe version of {@link #num}. */
+    /** Unsafe version of {@link #num() num}. */
     public static int nnum(long struct) { return memGetInt(struct + BGFXInstanceDataBuffer.NUM); }
-    /** Unsafe version of {@link #stride}. */
+    /** Unsafe version of {@link #stride() stride}. */
     public static short nstride(long struct) { return memGetShort(struct + BGFXInstanceDataBuffer.STRIDE); }
-    /** Unsafe version of {@link #handle}. */
+    /** Unsafe version of {@link #handle() handle}. */
     public static short nhandle(long struct) { return memGetShort(struct + BGFXInstanceDataBuffer.HANDLE); }
 
     /** Unsafe version of {@link #data(ByteBuffer) data}. */
-    public static void ndata(long struct, ByteBuffer value) { memPutAddress(struct + BGFXInstanceDataBuffer.DATA, memAddress(value)); nsize(struct, value.remaining()); }
+    public static void ndata(long struct, ByteBuffer value) {
+        memPutAddress(struct + BGFXInstanceDataBuffer.DATA, memAddress(value));
+        nsize(struct, value.remaining());
+    }
     /** Sets the specified value to the {@code size} field of the specified {@code struct}. */
     public static void nsize(long struct, int value) { memPutInt(struct + BGFXInstanceDataBuffer.SIZE, value); }
     /** Unsafe version of {@link #offset(int) offset}. */
@@ -337,23 +333,17 @@ public class BGFXInstanceDataBuffer extends Struct<BGFXInstanceDataBuffer> imple
         }
 
         /** @return a {@link ByteBuffer} view of the data pointed to by the {@code data} field. */
-        @NativeType("uint8_t *")
-        public ByteBuffer data() { return BGFXInstanceDataBuffer.ndata(address()); }
+        public @NativeType("uint8_t *") ByteBuffer data() { return BGFXInstanceDataBuffer.ndata(address()); }
         /** @return the value of the {@code size} field. */
-        @NativeType("uint32_t")
-        public int size() { return BGFXInstanceDataBuffer.nsize(address()); }
+        public @NativeType("uint32_t") int size() { return BGFXInstanceDataBuffer.nsize(address()); }
         /** @return the value of the {@code offset} field. */
-        @NativeType("uint32_t")
-        public int offset() { return BGFXInstanceDataBuffer.noffset(address()); }
+        public @NativeType("uint32_t") int offset() { return BGFXInstanceDataBuffer.noffset(address()); }
         /** @return the value of the {@code num} field. */
-        @NativeType("uint32_t")
-        public int num() { return BGFXInstanceDataBuffer.nnum(address()); }
+        public @NativeType("uint32_t") int num() { return BGFXInstanceDataBuffer.nnum(address()); }
         /** @return the value of the {@code stride} field. */
-        @NativeType("uint16_t")
-        public short stride() { return BGFXInstanceDataBuffer.nstride(address()); }
+        public @NativeType("uint16_t") short stride() { return BGFXInstanceDataBuffer.nstride(address()); }
         /** @return the value of the {@code handle} field. */
-        @NativeType("bgfx_vertex_buffer_handle_t")
-        public short handle() { return BGFXInstanceDataBuffer.nhandle(address()); }
+        public @NativeType("bgfx_vertex_buffer_handle_t") short handle() { return BGFXInstanceDataBuffer.nhandle(address()); }
 
         /** Sets the address of the specified {@link ByteBuffer} to the {@code data} field. */
         public BGFXInstanceDataBuffer.Buffer data(@NativeType("uint8_t *") ByteBuffer value) { BGFXInstanceDataBuffer.ndata(address(), value); return this; }

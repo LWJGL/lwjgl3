@@ -13,7 +13,6 @@ import org.lwjgl.*;
 import org.lwjgl.system.*;
 
 import static org.lwjgl.system.MemoryUtil.*;
-import static org.lwjgl.system.MemoryStack.*;
 
 /**
  * <pre>{@code
@@ -54,7 +53,7 @@ public class VkFrameBoundaryEXT extends Struct<VkFrameBoundaryEXT> implements Na
         PTAG;
 
     static {
-        Layout layout = __struct(
+        var layout = __struct(
             __member(4),
             __member(POINTER_SIZE),
             __member(4),
@@ -100,45 +99,35 @@ public class VkFrameBoundaryEXT extends Struct<VkFrameBoundaryEXT> implements Na
      * <p>The created instance holds a strong reference to the container object.</p>
      */
     public VkFrameBoundaryEXT(ByteBuffer container) {
-        super(memAddress(container), __checkContainer(container, SIZEOF));
+        __checkContainer(container, SIZEOF);
+        super(memAddress(container), container);
     }
 
     @Override
     public int sizeof() { return SIZEOF; }
 
     /** @return the value of the {@code sType} field. */
-    @NativeType("VkStructureType")
-    public int sType() { return nsType(address()); }
+    public @NativeType("VkStructureType") int sType() { return nsType(address()); }
     /** @return the value of the {@code pNext} field. */
-    @NativeType("void const *")
-    public long pNext() { return npNext(address()); }
+    public @NativeType("void const *") long pNext() { return npNext(address()); }
     /** @return the value of the {@code flags} field. */
-    @NativeType("VkFrameBoundaryFlagsEXT")
-    public int flags() { return nflags(address()); }
+    public @NativeType("VkFrameBoundaryFlagsEXT") int flags() { return nflags(address()); }
     /** @return the value of the {@code frameID} field. */
-    @NativeType("uint64_t")
-    public long frameID() { return nframeID(address()); }
+    public @NativeType("uint64_t") long frameID() { return nframeID(address()); }
     /** @return the value of the {@code imageCount} field. */
-    @NativeType("uint32_t")
-    public int imageCount() { return nimageCount(address()); }
+    public @NativeType("uint32_t") int imageCount() { return nimageCount(address()); }
     /** @return a {@link LongBuffer} view of the data pointed to by the {@code pImages} field. */
-    @NativeType("VkImage const *")
-    public @Nullable LongBuffer pImages() { return npImages(address()); }
+    public @Nullable @NativeType("VkImage const *") LongBuffer pImages() { return npImages(address()); }
     /** @return the value of the {@code bufferCount} field. */
-    @NativeType("uint32_t")
-    public int bufferCount() { return nbufferCount(address()); }
+    public @NativeType("uint32_t") int bufferCount() { return nbufferCount(address()); }
     /** @return a {@link LongBuffer} view of the data pointed to by the {@code pBuffers} field. */
-    @NativeType("VkBuffer const *")
-    public @Nullable LongBuffer pBuffers() { return npBuffers(address()); }
+    public @Nullable @NativeType("VkBuffer const *") LongBuffer pBuffers() { return npBuffers(address()); }
     /** @return the value of the {@code tagName} field. */
-    @NativeType("uint64_t")
-    public long tagName() { return ntagName(address()); }
+    public @NativeType("uint64_t") long tagName() { return ntagName(address()); }
     /** @return the value of the {@code tagSize} field. */
-    @NativeType("size_t")
-    public long tagSize() { return ntagSize(address()); }
+    public @NativeType("size_t") long tagSize() { return ntagSize(address()); }
     /** @return a {@link ByteBuffer} view of the data pointed to by the {@code pTag} field. */
-    @NativeType("void const *")
-    public @Nullable ByteBuffer pTag() { return npTag(address()); }
+    public @Nullable @NativeType("void const *") ByteBuffer pTag() { return npTag(address()); }
 
     /** Sets the specified value to the {@code sType} field. */
     public VkFrameBoundaryEXT sType(@NativeType("VkStructureType") int value) { nsType(address(), value); return this; }
@@ -190,7 +179,6 @@ public class VkFrameBoundaryEXT extends Struct<VkFrameBoundaryEXT> implements Na
         tagName(tagName);
         tagSize(tagSize);
         pTag(pTag);
-
         return this;
     }
 
@@ -220,7 +208,7 @@ public class VkFrameBoundaryEXT extends Struct<VkFrameBoundaryEXT> implements Na
 
     /** Returns a new {@code VkFrameBoundaryEXT} instance allocated with {@link BufferUtils}. */
     public static VkFrameBoundaryEXT create() {
-        ByteBuffer container = BufferUtils.createByteBuffer(SIZEOF);
+        var container = BufferUtils.createByteBuffer(SIZEOF);
         return new VkFrameBoundaryEXT(memAddress(container), container);
     }
 
@@ -258,7 +246,7 @@ public class VkFrameBoundaryEXT extends Struct<VkFrameBoundaryEXT> implements Na
      * @param capacity the buffer capacity
      */
     public static VkFrameBoundaryEXT.Buffer create(int capacity) {
-        ByteBuffer container = __create(capacity, SIZEOF);
+        var container = __create(capacity, SIZEOF);
         return new Buffer(memAddress(container), container, -1, 0, capacity, capacity);
     }
 
@@ -317,25 +305,25 @@ public class VkFrameBoundaryEXT extends Struct<VkFrameBoundaryEXT> implements Na
 
     // -----------------------------------
 
-    /** Unsafe version of {@link #sType}. */
+    /** Unsafe version of {@link #sType() sType}. */
     public static int nsType(long struct) { return memGetInt(struct + VkFrameBoundaryEXT.STYPE); }
-    /** Unsafe version of {@link #pNext}. */
+    /** Unsafe version of {@link #pNext() pNext}. */
     public static long npNext(long struct) { return memGetAddress(struct + VkFrameBoundaryEXT.PNEXT); }
-    /** Unsafe version of {@link #flags}. */
+    /** Unsafe version of {@link #flags() flags}. */
     public static int nflags(long struct) { return memGetInt(struct + VkFrameBoundaryEXT.FLAGS); }
-    /** Unsafe version of {@link #frameID}. */
+    /** Unsafe version of {@link #frameID() frameID}. */
     public static long nframeID(long struct) { return memGetLong(struct + VkFrameBoundaryEXT.FRAMEID); }
-    /** Unsafe version of {@link #imageCount}. */
+    /** Unsafe version of {@link #imageCount() imageCount}. */
     public static int nimageCount(long struct) { return memGetInt(struct + VkFrameBoundaryEXT.IMAGECOUNT); }
     /** Unsafe version of {@link #pImages() pImages}. */
     public static @Nullable LongBuffer npImages(long struct) { return memLongBufferSafe(memGetAddress(struct + VkFrameBoundaryEXT.PIMAGES), nimageCount(struct)); }
-    /** Unsafe version of {@link #bufferCount}. */
+    /** Unsafe version of {@link #bufferCount() bufferCount}. */
     public static int nbufferCount(long struct) { return memGetInt(struct + VkFrameBoundaryEXT.BUFFERCOUNT); }
     /** Unsafe version of {@link #pBuffers() pBuffers}. */
     public static @Nullable LongBuffer npBuffers(long struct) { return memLongBufferSafe(memGetAddress(struct + VkFrameBoundaryEXT.PBUFFERS), nbufferCount(struct)); }
-    /** Unsafe version of {@link #tagName}. */
+    /** Unsafe version of {@link #tagName() tagName}. */
     public static long ntagName(long struct) { return memGetLong(struct + VkFrameBoundaryEXT.TAGNAME); }
-    /** Unsafe version of {@link #tagSize}. */
+    /** Unsafe version of {@link #tagSize() tagSize}. */
     public static long ntagSize(long struct) { return memGetAddress(struct + VkFrameBoundaryEXT.TAGSIZE); }
     /** Unsafe version of {@link #pTag() pTag}. */
     public static @Nullable ByteBuffer npTag(long struct) { return memByteBufferSafe(memGetAddress(struct + VkFrameBoundaryEXT.PTAG), (int)ntagSize(struct)); }
@@ -351,17 +339,32 @@ public class VkFrameBoundaryEXT extends Struct<VkFrameBoundaryEXT> implements Na
     /** Sets the specified value to the {@code imageCount} field of the specified {@code struct}. */
     public static void nimageCount(long struct, int value) { memPutInt(struct + VkFrameBoundaryEXT.IMAGECOUNT, value); }
     /** Unsafe version of {@link #pImages(LongBuffer) pImages}. */
-    public static void npImages(long struct, @Nullable LongBuffer value) { memPutAddress(struct + VkFrameBoundaryEXT.PIMAGES, memAddressSafe(value)); if (value != null) { nimageCount(struct, value.remaining()); } }
+    public static void npImages(long struct, @Nullable LongBuffer value) {
+        memPutAddress(struct + VkFrameBoundaryEXT.PIMAGES, memAddressSafe(value));
+        if (value != null) {
+            nimageCount(struct, value.remaining());
+        }
+    }
     /** Sets the specified value to the {@code bufferCount} field of the specified {@code struct}. */
     public static void nbufferCount(long struct, int value) { memPutInt(struct + VkFrameBoundaryEXT.BUFFERCOUNT, value); }
     /** Unsafe version of {@link #pBuffers(LongBuffer) pBuffers}. */
-    public static void npBuffers(long struct, @Nullable LongBuffer value) { memPutAddress(struct + VkFrameBoundaryEXT.PBUFFERS, memAddressSafe(value)); if (value != null) { nbufferCount(struct, value.remaining()); } }
+    public static void npBuffers(long struct, @Nullable LongBuffer value) {
+        memPutAddress(struct + VkFrameBoundaryEXT.PBUFFERS, memAddressSafe(value));
+        if (value != null) {
+            nbufferCount(struct, value.remaining());
+        }
+    }
     /** Unsafe version of {@link #tagName(long) tagName}. */
     public static void ntagName(long struct, long value) { memPutLong(struct + VkFrameBoundaryEXT.TAGNAME, value); }
     /** Sets the specified value to the {@code tagSize} field of the specified {@code struct}. */
     public static void ntagSize(long struct, long value) { memPutAddress(struct + VkFrameBoundaryEXT.TAGSIZE, value); }
     /** Unsafe version of {@link #pTag(ByteBuffer) pTag}. */
-    public static void npTag(long struct, @Nullable ByteBuffer value) { memPutAddress(struct + VkFrameBoundaryEXT.PTAG, memAddressSafe(value)); if (value != null) { ntagSize(struct, value.remaining()); } }
+    public static void npTag(long struct, @Nullable ByteBuffer value) {
+        memPutAddress(struct + VkFrameBoundaryEXT.PTAG, memAddressSafe(value));
+        if (value != null) {
+            ntagSize(struct, value.remaining());
+        }
+    }
 
     // -----------------------------------
 
@@ -407,38 +410,27 @@ public class VkFrameBoundaryEXT extends Struct<VkFrameBoundaryEXT> implements Na
         }
 
         /** @return the value of the {@code sType} field. */
-        @NativeType("VkStructureType")
-        public int sType() { return VkFrameBoundaryEXT.nsType(address()); }
+        public @NativeType("VkStructureType") int sType() { return VkFrameBoundaryEXT.nsType(address()); }
         /** @return the value of the {@code pNext} field. */
-        @NativeType("void const *")
-        public long pNext() { return VkFrameBoundaryEXT.npNext(address()); }
+        public @NativeType("void const *") long pNext() { return VkFrameBoundaryEXT.npNext(address()); }
         /** @return the value of the {@code flags} field. */
-        @NativeType("VkFrameBoundaryFlagsEXT")
-        public int flags() { return VkFrameBoundaryEXT.nflags(address()); }
+        public @NativeType("VkFrameBoundaryFlagsEXT") int flags() { return VkFrameBoundaryEXT.nflags(address()); }
         /** @return the value of the {@code frameID} field. */
-        @NativeType("uint64_t")
-        public long frameID() { return VkFrameBoundaryEXT.nframeID(address()); }
+        public @NativeType("uint64_t") long frameID() { return VkFrameBoundaryEXT.nframeID(address()); }
         /** @return the value of the {@code imageCount} field. */
-        @NativeType("uint32_t")
-        public int imageCount() { return VkFrameBoundaryEXT.nimageCount(address()); }
+        public @NativeType("uint32_t") int imageCount() { return VkFrameBoundaryEXT.nimageCount(address()); }
         /** @return a {@link LongBuffer} view of the data pointed to by the {@code pImages} field. */
-        @NativeType("VkImage const *")
-        public @Nullable LongBuffer pImages() { return VkFrameBoundaryEXT.npImages(address()); }
+        public @Nullable @NativeType("VkImage const *") LongBuffer pImages() { return VkFrameBoundaryEXT.npImages(address()); }
         /** @return the value of the {@code bufferCount} field. */
-        @NativeType("uint32_t")
-        public int bufferCount() { return VkFrameBoundaryEXT.nbufferCount(address()); }
+        public @NativeType("uint32_t") int bufferCount() { return VkFrameBoundaryEXT.nbufferCount(address()); }
         /** @return a {@link LongBuffer} view of the data pointed to by the {@code pBuffers} field. */
-        @NativeType("VkBuffer const *")
-        public @Nullable LongBuffer pBuffers() { return VkFrameBoundaryEXT.npBuffers(address()); }
+        public @Nullable @NativeType("VkBuffer const *") LongBuffer pBuffers() { return VkFrameBoundaryEXT.npBuffers(address()); }
         /** @return the value of the {@code tagName} field. */
-        @NativeType("uint64_t")
-        public long tagName() { return VkFrameBoundaryEXT.ntagName(address()); }
+        public @NativeType("uint64_t") long tagName() { return VkFrameBoundaryEXT.ntagName(address()); }
         /** @return the value of the {@code tagSize} field. */
-        @NativeType("size_t")
-        public long tagSize() { return VkFrameBoundaryEXT.ntagSize(address()); }
+        public @NativeType("size_t") long tagSize() { return VkFrameBoundaryEXT.ntagSize(address()); }
         /** @return a {@link ByteBuffer} view of the data pointed to by the {@code pTag} field. */
-        @NativeType("void const *")
-        public @Nullable ByteBuffer pTag() { return VkFrameBoundaryEXT.npTag(address()); }
+        public @Nullable @NativeType("void const *") ByteBuffer pTag() { return VkFrameBoundaryEXT.npTag(address()); }
 
         /** Sets the specified value to the {@code sType} field. */
         public VkFrameBoundaryEXT.Buffer sType(@NativeType("VkStructureType") int value) { VkFrameBoundaryEXT.nsType(address(), value); return this; }

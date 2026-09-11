@@ -22,7 +22,7 @@ import static org.lwjgl.system.MemoryUtil.*;
  * }</code></pre>
  */
 @NativeType("struct nk_config_stack_float")
-class NkConfigStackFloat extends Struct<NkConfigStackFloat> {
+public class NkConfigStackFloat extends Struct<NkConfigStackFloat> {
 
     /** The struct size in bytes. */
     public static final int SIZEOF;
@@ -38,7 +38,7 @@ class NkConfigStackFloat extends Struct<NkConfigStackFloat> {
     static {
         NkConfigStackFloatElement.createSafe(NULL);
 
-        Layout layout = __struct(
+        var layout = __struct(
             __member(4),
             __array(NkConfigStackFloatElement.SIZEOF, NkConfigStackFloatElement.ALIGNOF, 32)
         );
@@ -65,8 +65,9 @@ class NkConfigStackFloat extends Struct<NkConfigStackFloat> {
      *
      * <p>The created instance holds a strong reference to the container object.</p>
      */
-    NkConfigStackFloat(ByteBuffer container) {
-        super(memAddress(container), __checkContainer(container, SIZEOF));
+    public NkConfigStackFloat(ByteBuffer container) {
+        __checkContainer(container, SIZEOF);
+        super(memAddress(container), container);
     }
 
     @Override
@@ -75,11 +76,9 @@ class NkConfigStackFloat extends Struct<NkConfigStackFloat> {
     /** @return the value of the {@code head} field. */
     public int head() { return nhead(address()); }
     /** @return a {@link NkConfigStackFloatElement}.Buffer view of the {@code elements} field. */
-    @NativeType("struct nk_config_stack_float_element[32]")
-    public NkConfigStackFloatElement.Buffer elements() { return nelements(address()); }
+    public @NativeType("struct nk_config_stack_float_element[32]") NkConfigStackFloatElement.Buffer elements() { return nelements(address()); }
     /** @return a {@link NkConfigStackFloatElement} view of the struct at the specified index of the {@code elements} field. */
-    @NativeType("struct nk_config_stack_float_element")
-    public NkConfigStackFloatElement elements(int index) { return nelements(address(), index); }
+    public @NativeType("struct nk_config_stack_float_element") NkConfigStackFloatElement elements(int index) { return nelements(address(), index); }
 
     // -----------------------------------
 
@@ -110,14 +109,12 @@ class NkConfigStackFloat extends Struct<NkConfigStackFloat> {
 
     // -----------------------------------
 
-    /** Unsafe version of {@link #head}. */
+    /** Unsafe version of {@link #head() head}. */
     public static int nhead(long struct) { return memGetInt(struct + NkConfigStackFloat.HEAD); }
-    /** Unsafe version of {@link #elements}. */
+    /** Unsafe version of {@link #elements() elements}. */
     public static NkConfigStackFloatElement.Buffer nelements(long struct) { return NkConfigStackFloatElement.create(struct + NkConfigStackFloat.ELEMENTS, 32); }
     /** Unsafe version of {@link #elements(int) elements}. */
-    public static NkConfigStackFloatElement nelements(long struct, int index) {
-        return NkConfigStackFloatElement.create(struct + NkConfigStackFloat.ELEMENTS + check(index, 32) * NkConfigStackFloatElement.SIZEOF);
-    }
+    public static NkConfigStackFloatElement nelements(long struct, int index) { return NkConfigStackFloatElement.create(struct + NkConfigStackFloat.ELEMENTS + check(index, 32) * NkConfigStackFloatElement.SIZEOF); }
 
     // -----------------------------------
 
@@ -165,11 +162,9 @@ class NkConfigStackFloat extends Struct<NkConfigStackFloat> {
         /** @return the value of the {@code head} field. */
         public int head() { return NkConfigStackFloat.nhead(address()); }
         /** @return a {@link NkConfigStackFloatElement}.Buffer view of the {@code elements} field. */
-        @NativeType("struct nk_config_stack_float_element[32]")
-        public NkConfigStackFloatElement.Buffer elements() { return NkConfigStackFloat.nelements(address()); }
+        public @NativeType("struct nk_config_stack_float_element[32]") NkConfigStackFloatElement.Buffer elements() { return NkConfigStackFloat.nelements(address()); }
         /** @return a {@link NkConfigStackFloatElement} view of the struct at the specified index of the {@code elements} field. */
-        @NativeType("struct nk_config_stack_float_element")
-        public NkConfigStackFloatElement elements(int index) { return NkConfigStackFloat.nelements(address(), index); }
+        public @NativeType("struct nk_config_stack_float_element") NkConfigStackFloatElement elements(int index) { return NkConfigStackFloat.nelements(address(), index); }
 
     }
 

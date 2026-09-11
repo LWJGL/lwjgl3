@@ -5,12 +5,22 @@
  */
 package org.lwjgl.openxr;
 
-import org.lwjgl.system.*;
+import java.lang.foreign.*;
 
-import static org.lwjgl.system.Checks.*;
-import static org.lwjgl.system.JNI.*;
+import org.lwjgl.system.*;
+import org.lwjgl.system.ffm.*;
+
+import static org.lwjgl.system.ffm.FFM.*;
 
 public class METASpatialEntityMesh {
+
+    public static final Binding $ = ffmGenerate(Binding.class, XR.LIBRARY_CONFIG);
+
+    @FFMFunctionAddress
+    @FFMPrefix("xr")
+    public interface Binding {
+        int GetSpaceTriangleMeshMETA(MemorySegment __functionAddress, @FFMPointer long space, @FFMPointer long getInfo, @FFMPointer long triangleMeshOutput);
+    }
 
     public static final int XR_META_spatial_entity_mesh_SPEC_VERSION = 1;
 
@@ -30,16 +40,12 @@ public class METASpatialEntityMesh {
 
     /** {@code XrResult xrGetSpaceTriangleMeshMETA(XrSpace space, XrSpaceTriangleMeshGetInfoMETA const * getInfo, XrSpaceTriangleMeshMETA * triangleMeshOutput)} */
     public static int nxrGetSpaceTriangleMeshMETA(XrSpace space, long getInfo, long triangleMeshOutput) {
-        long __functionAddress = space.getCapabilities().xrGetSpaceTriangleMeshMETA;
-        if (CHECKS) {
-            check(__functionAddress);
-        }
-        return callPPPI(space.address(), getInfo, triangleMeshOutput, __functionAddress);
+        var __functionAddress = space.capabilities().xrGetSpaceTriangleMeshMETA;
+        return $.GetSpaceTriangleMeshMETA(__functionAddress, space.address(), getInfo, triangleMeshOutput);
     }
 
     /** {@code XrResult xrGetSpaceTriangleMeshMETA(XrSpace space, XrSpaceTriangleMeshGetInfoMETA const * getInfo, XrSpaceTriangleMeshMETA * triangleMeshOutput)} */
-    @NativeType("XrResult")
-    public static int xrGetSpaceTriangleMeshMETA(XrSpace space, @NativeType("XrSpaceTriangleMeshGetInfoMETA const *") XrSpaceTriangleMeshGetInfoMETA getInfo, @NativeType("XrSpaceTriangleMeshMETA *") XrSpaceTriangleMeshMETA triangleMeshOutput) {
+    public static @NativeType("XrResult") int xrGetSpaceTriangleMeshMETA(XrSpace space, @NativeType("XrSpaceTriangleMeshGetInfoMETA const *") XrSpaceTriangleMeshGetInfoMETA getInfo, @NativeType("XrSpaceTriangleMeshMETA *") XrSpaceTriangleMeshMETA triangleMeshOutput) {
         return nxrGetSpaceTriangleMeshMETA(space, getInfo.address(), triangleMeshOutput.address());
     }
 

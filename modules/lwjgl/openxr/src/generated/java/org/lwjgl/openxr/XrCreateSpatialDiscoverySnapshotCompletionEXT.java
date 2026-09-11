@@ -13,7 +13,6 @@ import org.lwjgl.*;
 import org.lwjgl.system.*;
 
 import static org.lwjgl.system.MemoryUtil.*;
-import static org.lwjgl.system.MemoryStack.*;
 
 /**
  * <pre>{@code
@@ -40,7 +39,7 @@ public class XrCreateSpatialDiscoverySnapshotCompletionEXT extends Struct<XrCrea
         SNAPSHOT;
 
     static {
-        Layout layout = __struct(
+        var layout = __struct(
             __member(4),
             __member(POINTER_SIZE),
             __member(4),
@@ -72,24 +71,21 @@ public class XrCreateSpatialDiscoverySnapshotCompletionEXT extends Struct<XrCrea
      * <p>The created instance holds a strong reference to the container object.</p>
      */
     public XrCreateSpatialDiscoverySnapshotCompletionEXT(ByteBuffer container) {
-        super(memAddress(container), __checkContainer(container, SIZEOF));
+        __checkContainer(container, SIZEOF);
+        super(memAddress(container), container);
     }
 
     @Override
     public int sizeof() { return SIZEOF; }
 
     /** @return the value of the {@code type} field. */
-    @NativeType("XrStructureType")
-    public int type() { return ntype(address()); }
+    public @NativeType("XrStructureType") int type() { return ntype(address()); }
     /** @return the value of the {@code next} field. */
-    @NativeType("void *")
-    public long next() { return nnext(address()); }
+    public @NativeType("void *") long next() { return nnext(address()); }
     /** @return the value of the {@code futureResult} field. */
-    @NativeType("XrResult")
-    public int futureResult() { return nfutureResult(address()); }
+    public @NativeType("XrResult") int futureResult() { return nfutureResult(address()); }
     /** @return the value of the {@code snapshot} field. */
-    @NativeType("XrSpatialSnapshotEXT")
-    public long snapshot() { return nsnapshot(address()); }
+    public @NativeType("XrSpatialSnapshotEXT") long snapshot() { return nsnapshot(address()); }
 
     /** Sets the specified value to the {@code type} field. */
     public XrCreateSpatialDiscoverySnapshotCompletionEXT type(@NativeType("XrStructureType") int value) { ntype(address(), value); return this; }
@@ -107,13 +103,12 @@ public class XrCreateSpatialDiscoverySnapshotCompletionEXT extends Struct<XrCrea
         int type,
         long next,
         int futureResult,
-        XrSpatialSnapshotEXT snapshot
+        @Nullable XrSpatialSnapshotEXT snapshot
     ) {
         type(type);
         next(next);
         futureResult(futureResult);
         snapshot(snapshot);
-
         return this;
     }
 
@@ -143,7 +138,7 @@ public class XrCreateSpatialDiscoverySnapshotCompletionEXT extends Struct<XrCrea
 
     /** Returns a new {@code XrCreateSpatialDiscoverySnapshotCompletionEXT} instance allocated with {@link BufferUtils}. */
     public static XrCreateSpatialDiscoverySnapshotCompletionEXT create() {
-        ByteBuffer container = BufferUtils.createByteBuffer(SIZEOF);
+        var container = BufferUtils.createByteBuffer(SIZEOF);
         return new XrCreateSpatialDiscoverySnapshotCompletionEXT(memAddress(container), container);
     }
 
@@ -186,7 +181,7 @@ public class XrCreateSpatialDiscoverySnapshotCompletionEXT extends Struct<XrCrea
      * @param capacity the buffer capacity
      */
     public static XrCreateSpatialDiscoverySnapshotCompletionEXT.Buffer create(int capacity) {
-        ByteBuffer container = __create(capacity, SIZEOF);
+        var container = __create(capacity, SIZEOF);
         return new Buffer(memAddress(container), container, -1, 0, capacity, capacity);
     }
 
@@ -250,13 +245,13 @@ public class XrCreateSpatialDiscoverySnapshotCompletionEXT extends Struct<XrCrea
 
     // -----------------------------------
 
-    /** Unsafe version of {@link #type}. */
+    /** Unsafe version of {@link #type() type}. */
     public static int ntype(long struct) { return memGetInt(struct + XrCreateSpatialDiscoverySnapshotCompletionEXT.TYPE); }
-    /** Unsafe version of {@link #next}. */
+    /** Unsafe version of {@link #next() next}. */
     public static long nnext(long struct) { return memGetAddress(struct + XrCreateSpatialDiscoverySnapshotCompletionEXT.NEXT); }
-    /** Unsafe version of {@link #futureResult}. */
+    /** Unsafe version of {@link #futureResult() futureResult}. */
     public static int nfutureResult(long struct) { return memGetInt(struct + XrCreateSpatialDiscoverySnapshotCompletionEXT.FUTURERESULT); }
-    /** Unsafe version of {@link #snapshot}. */
+    /** Unsafe version of {@link #snapshot() snapshot}. */
     public static long nsnapshot(long struct) { return memGetAddress(struct + XrCreateSpatialDiscoverySnapshotCompletionEXT.SNAPSHOT); }
 
     /** Unsafe version of {@link #type(int) type}. */
@@ -312,17 +307,13 @@ public class XrCreateSpatialDiscoverySnapshotCompletionEXT extends Struct<XrCrea
         }
 
         /** @return the value of the {@code type} field. */
-        @NativeType("XrStructureType")
-        public int type() { return XrCreateSpatialDiscoverySnapshotCompletionEXT.ntype(address()); }
+        public @NativeType("XrStructureType") int type() { return XrCreateSpatialDiscoverySnapshotCompletionEXT.ntype(address()); }
         /** @return the value of the {@code next} field. */
-        @NativeType("void *")
-        public long next() { return XrCreateSpatialDiscoverySnapshotCompletionEXT.nnext(address()); }
+        public @NativeType("void *") long next() { return XrCreateSpatialDiscoverySnapshotCompletionEXT.nnext(address()); }
         /** @return the value of the {@code futureResult} field. */
-        @NativeType("XrResult")
-        public int futureResult() { return XrCreateSpatialDiscoverySnapshotCompletionEXT.nfutureResult(address()); }
+        public @NativeType("XrResult") int futureResult() { return XrCreateSpatialDiscoverySnapshotCompletionEXT.nfutureResult(address()); }
         /** @return the value of the {@code snapshot} field. */
-        @NativeType("XrSpatialSnapshotEXT")
-        public long snapshot() { return XrCreateSpatialDiscoverySnapshotCompletionEXT.nsnapshot(address()); }
+        public @NativeType("XrSpatialSnapshotEXT") long snapshot() { return XrCreateSpatialDiscoverySnapshotCompletionEXT.nsnapshot(address()); }
 
         /** Sets the specified value to the {@code type} field. */
         public XrCreateSpatialDiscoverySnapshotCompletionEXT.Buffer type(@NativeType("XrStructureType") int value) { XrCreateSpatialDiscoverySnapshotCompletionEXT.ntype(address(), value); return this; }

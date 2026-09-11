@@ -13,7 +13,6 @@ import org.lwjgl.*;
 import org.lwjgl.system.*;
 
 import static org.lwjgl.system.MemoryUtil.*;
-import static org.lwjgl.system.MemoryStack.*;
 
 /**
  * <pre>{@code
@@ -38,7 +37,7 @@ public class XrSystemFacialExpressionPropertiesML extends Struct<XrSystemFacialE
         SUPPORTSFACIALEXPRESSION;
 
     static {
-        Layout layout = __struct(
+        var layout = __struct(
             __member(4),
             __member(POINTER_SIZE),
             __member(4)
@@ -68,21 +67,19 @@ public class XrSystemFacialExpressionPropertiesML extends Struct<XrSystemFacialE
      * <p>The created instance holds a strong reference to the container object.</p>
      */
     public XrSystemFacialExpressionPropertiesML(ByteBuffer container) {
-        super(memAddress(container), __checkContainer(container, SIZEOF));
+        __checkContainer(container, SIZEOF);
+        super(memAddress(container), container);
     }
 
     @Override
     public int sizeof() { return SIZEOF; }
 
     /** @return the value of the {@code type} field. */
-    @NativeType("XrStructureType")
-    public int type() { return ntype(address()); }
+    public @NativeType("XrStructureType") int type() { return ntype(address()); }
     /** @return the value of the {@code next} field. */
-    @NativeType("void *")
-    public long next() { return nnext(address()); }
+    public @NativeType("void *") long next() { return nnext(address()); }
     /** @return the value of the {@code supportsFacialExpression} field. */
-    @NativeType("XrBool32")
-    public boolean supportsFacialExpression() { return nsupportsFacialExpression(address()) != 0; }
+    public @NativeType("XrBool32") boolean supportsFacialExpression() { return nsupportsFacialExpression(address()) != 0; }
 
     /** Sets the specified value to the {@code type} field. */
     public XrSystemFacialExpressionPropertiesML type(@NativeType("XrStructureType") int value) { ntype(address(), value); return this; }
@@ -98,7 +95,6 @@ public class XrSystemFacialExpressionPropertiesML extends Struct<XrSystemFacialE
     ) {
         type(type);
         next(next);
-
         return this;
     }
 
@@ -128,7 +124,7 @@ public class XrSystemFacialExpressionPropertiesML extends Struct<XrSystemFacialE
 
     /** Returns a new {@code XrSystemFacialExpressionPropertiesML} instance allocated with {@link BufferUtils}. */
     public static XrSystemFacialExpressionPropertiesML create() {
-        ByteBuffer container = BufferUtils.createByteBuffer(SIZEOF);
+        var container = BufferUtils.createByteBuffer(SIZEOF);
         return new XrSystemFacialExpressionPropertiesML(memAddress(container), container);
     }
 
@@ -166,7 +162,7 @@ public class XrSystemFacialExpressionPropertiesML extends Struct<XrSystemFacialE
      * @param capacity the buffer capacity
      */
     public static XrSystemFacialExpressionPropertiesML.Buffer create(int capacity) {
-        ByteBuffer container = __create(capacity, SIZEOF);
+        var container = __create(capacity, SIZEOF);
         return new Buffer(memAddress(container), container, -1, 0, capacity, capacity);
     }
 
@@ -225,11 +221,11 @@ public class XrSystemFacialExpressionPropertiesML extends Struct<XrSystemFacialE
 
     // -----------------------------------
 
-    /** Unsafe version of {@link #type}. */
+    /** Unsafe version of {@link #type() type}. */
     public static int ntype(long struct) { return memGetInt(struct + XrSystemFacialExpressionPropertiesML.TYPE); }
-    /** Unsafe version of {@link #next}. */
+    /** Unsafe version of {@link #next() next}. */
     public static long nnext(long struct) { return memGetAddress(struct + XrSystemFacialExpressionPropertiesML.NEXT); }
-    /** Unsafe version of {@link #supportsFacialExpression}. */
+    /** Unsafe version of {@link #supportsFacialExpression() supportsFacialExpression}. */
     public static int nsupportsFacialExpression(long struct) { return memGetInt(struct + XrSystemFacialExpressionPropertiesML.SUPPORTSFACIALEXPRESSION); }
 
     /** Unsafe version of {@link #type(int) type}. */
@@ -281,14 +277,11 @@ public class XrSystemFacialExpressionPropertiesML extends Struct<XrSystemFacialE
         }
 
         /** @return the value of the {@code type} field. */
-        @NativeType("XrStructureType")
-        public int type() { return XrSystemFacialExpressionPropertiesML.ntype(address()); }
+        public @NativeType("XrStructureType") int type() { return XrSystemFacialExpressionPropertiesML.ntype(address()); }
         /** @return the value of the {@code next} field. */
-        @NativeType("void *")
-        public long next() { return XrSystemFacialExpressionPropertiesML.nnext(address()); }
+        public @NativeType("void *") long next() { return XrSystemFacialExpressionPropertiesML.nnext(address()); }
         /** @return the value of the {@code supportsFacialExpression} field. */
-        @NativeType("XrBool32")
-        public boolean supportsFacialExpression() { return XrSystemFacialExpressionPropertiesML.nsupportsFacialExpression(address()) != 0; }
+        public @NativeType("XrBool32") boolean supportsFacialExpression() { return XrSystemFacialExpressionPropertiesML.nsupportsFacialExpression(address()) != 0; }
 
         /** Sets the specified value to the {@code type} field. */
         public XrSystemFacialExpressionPropertiesML.Buffer type(@NativeType("XrStructureType") int value) { XrSystemFacialExpressionPropertiesML.ntype(address(), value); return this; }

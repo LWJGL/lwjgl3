@@ -48,7 +48,7 @@ public class NkCommandBuffer extends Struct<NkCommandBuffer> {
         NkRect.createSafe(NULL);
         NkHandle.createSafe(NULL);
 
-        Layout layout = __struct(
+        var layout = __struct(
             __member(POINTER_SIZE),
             __member(NkRect.SIZEOF, NkRect.ALIGNOF),
             __member(4),
@@ -86,32 +86,27 @@ public class NkCommandBuffer extends Struct<NkCommandBuffer> {
      * <p>The created instance holds a strong reference to the container object.</p>
      */
     public NkCommandBuffer(ByteBuffer container) {
-        super(memAddress(container), __checkContainer(container, SIZEOF));
+        __checkContainer(container, SIZEOF);
+        super(memAddress(container), container);
     }
 
     @Override
     public int sizeof() { return SIZEOF; }
 
     /** @return a {@link NkBuffer} view of the struct pointed to by the {@code base} field. */
-    @NativeType("struct nk_buffer *")
-    public @Nullable NkBuffer base() { return nbase(address()); }
+    public @Nullable @NativeType("struct nk_buffer *") NkBuffer base() { return nbase(address()); }
     /** @return a {@link NkRect} view of the {@code clip} field. */
-    @NativeType("struct nk_rect")
-    public NkRect clip() { return nclip(address()); }
+    public @NativeType("struct nk_rect") NkRect clip() { return nclip(address()); }
     /** @return the value of the {@code use_clipping} field. */
     public int use_clipping() { return nuse_clipping(address()); }
     /** @return a {@link NkHandle} view of the {@code userdata} field. */
-    @NativeType("nk_handle")
-    public NkHandle userdata() { return nuserdata(address()); }
+    public @NativeType("nk_handle") NkHandle userdata() { return nuserdata(address()); }
     /** @return the value of the {@code begin} field. */
-    @NativeType("nk_size")
-    public long begin() { return nbegin(address()); }
+    public @NativeType("nk_size") long begin() { return nbegin(address()); }
     /** @return the value of the {@code end} field. */
-    @NativeType("nk_size")
-    public long end() { return nend(address()); }
+    public @NativeType("nk_size") long end() { return nend(address()); }
     /** @return the value of the {@code last} field. */
-    @NativeType("nk_size")
-    public long last() { return nlast(address()); }
+    public @NativeType("nk_size") long last() { return nlast(address()); }
 
     // -----------------------------------
 
@@ -142,19 +137,19 @@ public class NkCommandBuffer extends Struct<NkCommandBuffer> {
 
     // -----------------------------------
 
-    /** Unsafe version of {@link #base}. */
+    /** Unsafe version of {@link #base() base}. */
     public static @Nullable NkBuffer nbase(long struct) { return NkBuffer.createSafe(memGetAddress(struct + NkCommandBuffer.BASE)); }
-    /** Unsafe version of {@link #clip}. */
+    /** Unsafe version of {@link #clip() clip}. */
     public static NkRect nclip(long struct) { return NkRect.create(struct + NkCommandBuffer.CLIP); }
-    /** Unsafe version of {@link #use_clipping}. */
+    /** Unsafe version of {@link #use_clipping() use_clipping}. */
     public static int nuse_clipping(long struct) { return memGetInt(struct + NkCommandBuffer.USE_CLIPPING); }
-    /** Unsafe version of {@link #userdata}. */
+    /** Unsafe version of {@link #userdata() userdata}. */
     public static NkHandle nuserdata(long struct) { return NkHandle.create(struct + NkCommandBuffer.USERDATA); }
-    /** Unsafe version of {@link #begin}. */
+    /** Unsafe version of {@link #begin() begin}. */
     public static long nbegin(long struct) { return memGetAddress(struct + NkCommandBuffer.BEGIN); }
-    /** Unsafe version of {@link #end}. */
+    /** Unsafe version of {@link #end() end}. */
     public static long nend(long struct) { return memGetAddress(struct + NkCommandBuffer.END); }
-    /** Unsafe version of {@link #last}. */
+    /** Unsafe version of {@link #last() last}. */
     public static long nlast(long struct) { return memGetAddress(struct + NkCommandBuffer.LAST); }
 
     // -----------------------------------
@@ -201,25 +196,19 @@ public class NkCommandBuffer extends Struct<NkCommandBuffer> {
         }
 
         /** @return a {@link NkBuffer} view of the struct pointed to by the {@code base} field. */
-        @NativeType("struct nk_buffer *")
-        public @Nullable NkBuffer base() { return NkCommandBuffer.nbase(address()); }
+        public @Nullable @NativeType("struct nk_buffer *") NkBuffer base() { return NkCommandBuffer.nbase(address()); }
         /** @return a {@link NkRect} view of the {@code clip} field. */
-        @NativeType("struct nk_rect")
-        public NkRect clip() { return NkCommandBuffer.nclip(address()); }
+        public @NativeType("struct nk_rect") NkRect clip() { return NkCommandBuffer.nclip(address()); }
         /** @return the value of the {@code use_clipping} field. */
         public int use_clipping() { return NkCommandBuffer.nuse_clipping(address()); }
         /** @return a {@link NkHandle} view of the {@code userdata} field. */
-        @NativeType("nk_handle")
-        public NkHandle userdata() { return NkCommandBuffer.nuserdata(address()); }
+        public @NativeType("nk_handle") NkHandle userdata() { return NkCommandBuffer.nuserdata(address()); }
         /** @return the value of the {@code begin} field. */
-        @NativeType("nk_size")
-        public long begin() { return NkCommandBuffer.nbegin(address()); }
+        public @NativeType("nk_size") long begin() { return NkCommandBuffer.nbegin(address()); }
         /** @return the value of the {@code end} field. */
-        @NativeType("nk_size")
-        public long end() { return NkCommandBuffer.nend(address()); }
+        public @NativeType("nk_size") long end() { return NkCommandBuffer.nend(address()); }
         /** @return the value of the {@code last} field. */
-        @NativeType("nk_size")
-        public long last() { return NkCommandBuffer.nlast(address()); }
+        public @NativeType("nk_size") long last() { return NkCommandBuffer.nlast(address()); }
 
     }
 

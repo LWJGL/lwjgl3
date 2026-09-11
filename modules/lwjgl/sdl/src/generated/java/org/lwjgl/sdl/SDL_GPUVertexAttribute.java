@@ -13,7 +13,6 @@ import org.lwjgl.*;
 import org.lwjgl.system.*;
 
 import static org.lwjgl.system.MemoryUtil.*;
-import static org.lwjgl.system.MemoryStack.*;
 
 /**
  * <pre>{@code
@@ -40,7 +39,7 @@ public class SDL_GPUVertexAttribute extends Struct<SDL_GPUVertexAttribute> imple
         OFFSET;
 
     static {
-        Layout layout = __struct(
+        var layout = __struct(
             __member(4),
             __member(4),
             __member(4),
@@ -72,24 +71,21 @@ public class SDL_GPUVertexAttribute extends Struct<SDL_GPUVertexAttribute> imple
      * <p>The created instance holds a strong reference to the container object.</p>
      */
     public SDL_GPUVertexAttribute(ByteBuffer container) {
-        super(memAddress(container), __checkContainer(container, SIZEOF));
+        __checkContainer(container, SIZEOF);
+        super(memAddress(container), container);
     }
 
     @Override
     public int sizeof() { return SIZEOF; }
 
     /** @return the value of the {@code location} field. */
-    @NativeType("Uint32")
-    public int location() { return nlocation(address()); }
+    public @NativeType("Uint32") int location() { return nlocation(address()); }
     /** @return the value of the {@code buffer_slot} field. */
-    @NativeType("Uint32")
-    public int buffer_slot() { return nbuffer_slot(address()); }
+    public @NativeType("Uint32") int buffer_slot() { return nbuffer_slot(address()); }
     /** @return the value of the {@code format} field. */
-    @NativeType("SDL_GPUVertexElementFormat")
-    public int format() { return nformat(address()); }
+    public @NativeType("SDL_GPUVertexElementFormat") int format() { return nformat(address()); }
     /** @return the value of the {@code offset} field. */
-    @NativeType("Uint32")
-    public int offset() { return noffset(address()); }
+    public @NativeType("Uint32") int offset() { return noffset(address()); }
 
     /** Sets the specified value to the {@code location} field. */
     public SDL_GPUVertexAttribute location(@NativeType("Uint32") int value) { nlocation(address(), value); return this; }
@@ -111,7 +107,6 @@ public class SDL_GPUVertexAttribute extends Struct<SDL_GPUVertexAttribute> imple
         buffer_slot(buffer_slot);
         format(format);
         offset(offset);
-
         return this;
     }
 
@@ -141,7 +136,7 @@ public class SDL_GPUVertexAttribute extends Struct<SDL_GPUVertexAttribute> imple
 
     /** Returns a new {@code SDL_GPUVertexAttribute} instance allocated with {@link BufferUtils}. */
     public static SDL_GPUVertexAttribute create() {
-        ByteBuffer container = BufferUtils.createByteBuffer(SIZEOF);
+        var container = BufferUtils.createByteBuffer(SIZEOF);
         return new SDL_GPUVertexAttribute(memAddress(container), container);
     }
 
@@ -179,7 +174,7 @@ public class SDL_GPUVertexAttribute extends Struct<SDL_GPUVertexAttribute> imple
      * @param capacity the buffer capacity
      */
     public static SDL_GPUVertexAttribute.Buffer create(int capacity) {
-        ByteBuffer container = __create(capacity, SIZEOF);
+        var container = __create(capacity, SIZEOF);
         return new Buffer(memAddress(container), container, -1, 0, capacity, capacity);
     }
 
@@ -238,13 +233,13 @@ public class SDL_GPUVertexAttribute extends Struct<SDL_GPUVertexAttribute> imple
 
     // -----------------------------------
 
-    /** Unsafe version of {@link #location}. */
+    /** Unsafe version of {@link #location() location}. */
     public static int nlocation(long struct) { return memGetInt(struct + SDL_GPUVertexAttribute.LOCATION); }
-    /** Unsafe version of {@link #buffer_slot}. */
+    /** Unsafe version of {@link #buffer_slot() buffer_slot}. */
     public static int nbuffer_slot(long struct) { return memGetInt(struct + SDL_GPUVertexAttribute.BUFFER_SLOT); }
-    /** Unsafe version of {@link #format}. */
+    /** Unsafe version of {@link #format() format}. */
     public static int nformat(long struct) { return memGetInt(struct + SDL_GPUVertexAttribute.FORMAT); }
-    /** Unsafe version of {@link #offset}. */
+    /** Unsafe version of {@link #offset() offset}. */
     public static int noffset(long struct) { return memGetInt(struct + SDL_GPUVertexAttribute.OFFSET); }
 
     /** Unsafe version of {@link #location(int) location}. */
@@ -300,17 +295,13 @@ public class SDL_GPUVertexAttribute extends Struct<SDL_GPUVertexAttribute> imple
         }
 
         /** @return the value of the {@code location} field. */
-        @NativeType("Uint32")
-        public int location() { return SDL_GPUVertexAttribute.nlocation(address()); }
+        public @NativeType("Uint32") int location() { return SDL_GPUVertexAttribute.nlocation(address()); }
         /** @return the value of the {@code buffer_slot} field. */
-        @NativeType("Uint32")
-        public int buffer_slot() { return SDL_GPUVertexAttribute.nbuffer_slot(address()); }
+        public @NativeType("Uint32") int buffer_slot() { return SDL_GPUVertexAttribute.nbuffer_slot(address()); }
         /** @return the value of the {@code format} field. */
-        @NativeType("SDL_GPUVertexElementFormat")
-        public int format() { return SDL_GPUVertexAttribute.nformat(address()); }
+        public @NativeType("SDL_GPUVertexElementFormat") int format() { return SDL_GPUVertexAttribute.nformat(address()); }
         /** @return the value of the {@code offset} field. */
-        @NativeType("Uint32")
-        public int offset() { return SDL_GPUVertexAttribute.noffset(address()); }
+        public @NativeType("Uint32") int offset() { return SDL_GPUVertexAttribute.noffset(address()); }
 
         /** Sets the specified value to the {@code location} field. */
         public SDL_GPUVertexAttribute.Buffer location(@NativeType("Uint32") int value) { SDL_GPUVertexAttribute.nlocation(address(), value); return this; }

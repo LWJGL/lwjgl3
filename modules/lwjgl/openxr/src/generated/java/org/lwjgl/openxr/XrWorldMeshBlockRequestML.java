@@ -13,7 +13,6 @@ import org.lwjgl.*;
 import org.lwjgl.system.*;
 
 import static org.lwjgl.system.MemoryUtil.*;
-import static org.lwjgl.system.MemoryStack.*;
 
 /**
  * <pre><code>
@@ -42,7 +41,7 @@ public class XrWorldMeshBlockRequestML extends Struct<XrWorldMeshBlockRequestML>
     static {
         XrUuidEXT.createSafe(NULL);
 
-        Layout layout = __struct(
+        var layout = __struct(
             __member(4),
             __member(POINTER_SIZE),
             __member(XrUuidEXT.SIZEOF, XrUuidEXT.ALIGNOF),
@@ -74,23 +73,21 @@ public class XrWorldMeshBlockRequestML extends Struct<XrWorldMeshBlockRequestML>
      * <p>The created instance holds a strong reference to the container object.</p>
      */
     public XrWorldMeshBlockRequestML(ByteBuffer container) {
-        super(memAddress(container), __checkContainer(container, SIZEOF));
+        __checkContainer(container, SIZEOF);
+        super(memAddress(container), container);
     }
 
     @Override
     public int sizeof() { return SIZEOF; }
 
     /** @return the value of the {@code type} field. */
-    @NativeType("XrStructureType")
-    public int type() { return ntype(address()); }
+    public @NativeType("XrStructureType") int type() { return ntype(address()); }
     /** @return the value of the {@code next} field. */
-    @NativeType("void *")
-    public long next() { return nnext(address()); }
+    public @NativeType("void *") long next() { return nnext(address()); }
     /** @return a {@link XrUuidEXT} view of the {@code uuid} field. */
     public XrUuidEXT uuid() { return nuuid(address()); }
     /** @return the value of the {@code lod} field. */
-    @NativeType("XrWorldMeshDetectorLodML")
-    public int lod() { return nlod(address()); }
+    public @NativeType("XrWorldMeshDetectorLodML") int lod() { return nlod(address()); }
 
     /** Sets the specified value to the {@code type} field. */
     public XrWorldMeshBlockRequestML type(@NativeType("XrStructureType") int value) { ntype(address(), value); return this; }
@@ -116,7 +113,6 @@ public class XrWorldMeshBlockRequestML extends Struct<XrWorldMeshBlockRequestML>
         next(next);
         uuid(uuid);
         lod(lod);
-
         return this;
     }
 
@@ -146,7 +142,7 @@ public class XrWorldMeshBlockRequestML extends Struct<XrWorldMeshBlockRequestML>
 
     /** Returns a new {@code XrWorldMeshBlockRequestML} instance allocated with {@link BufferUtils}. */
     public static XrWorldMeshBlockRequestML create() {
-        ByteBuffer container = BufferUtils.createByteBuffer(SIZEOF);
+        var container = BufferUtils.createByteBuffer(SIZEOF);
         return new XrWorldMeshBlockRequestML(memAddress(container), container);
     }
 
@@ -184,7 +180,7 @@ public class XrWorldMeshBlockRequestML extends Struct<XrWorldMeshBlockRequestML>
      * @param capacity the buffer capacity
      */
     public static XrWorldMeshBlockRequestML.Buffer create(int capacity) {
-        ByteBuffer container = __create(capacity, SIZEOF);
+        var container = __create(capacity, SIZEOF);
         return new Buffer(memAddress(container), container, -1, 0, capacity, capacity);
     }
 
@@ -243,13 +239,13 @@ public class XrWorldMeshBlockRequestML extends Struct<XrWorldMeshBlockRequestML>
 
     // -----------------------------------
 
-    /** Unsafe version of {@link #type}. */
+    /** Unsafe version of {@link #type() type}. */
     public static int ntype(long struct) { return memGetInt(struct + XrWorldMeshBlockRequestML.TYPE); }
-    /** Unsafe version of {@link #next}. */
+    /** Unsafe version of {@link #next() next}. */
     public static long nnext(long struct) { return memGetAddress(struct + XrWorldMeshBlockRequestML.NEXT); }
-    /** Unsafe version of {@link #uuid}. */
+    /** Unsafe version of {@link #uuid() uuid}. */
     public static XrUuidEXT nuuid(long struct) { return XrUuidEXT.create(struct + XrWorldMeshBlockRequestML.UUID); }
-    /** Unsafe version of {@link #lod}. */
+    /** Unsafe version of {@link #lod() lod}. */
     public static int nlod(long struct) { return memGetInt(struct + XrWorldMeshBlockRequestML.LOD); }
 
     /** Unsafe version of {@link #type(int) type}. */
@@ -305,16 +301,13 @@ public class XrWorldMeshBlockRequestML extends Struct<XrWorldMeshBlockRequestML>
         }
 
         /** @return the value of the {@code type} field. */
-        @NativeType("XrStructureType")
-        public int type() { return XrWorldMeshBlockRequestML.ntype(address()); }
+        public @NativeType("XrStructureType") int type() { return XrWorldMeshBlockRequestML.ntype(address()); }
         /** @return the value of the {@code next} field. */
-        @NativeType("void *")
-        public long next() { return XrWorldMeshBlockRequestML.nnext(address()); }
+        public @NativeType("void *") long next() { return XrWorldMeshBlockRequestML.nnext(address()); }
         /** @return a {@link XrUuidEXT} view of the {@code uuid} field. */
         public XrUuidEXT uuid() { return XrWorldMeshBlockRequestML.nuuid(address()); }
         /** @return the value of the {@code lod} field. */
-        @NativeType("XrWorldMeshDetectorLodML")
-        public int lod() { return XrWorldMeshBlockRequestML.nlod(address()); }
+        public @NativeType("XrWorldMeshDetectorLodML") int lod() { return XrWorldMeshBlockRequestML.nlod(address()); }
 
         /** Sets the specified value to the {@code type} field. */
         public XrWorldMeshBlockRequestML.Buffer type(@NativeType("XrStructureType") int value) { XrWorldMeshBlockRequestML.ntype(address(), value); return this; }

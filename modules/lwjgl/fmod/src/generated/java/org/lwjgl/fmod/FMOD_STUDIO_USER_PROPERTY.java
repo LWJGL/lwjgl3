@@ -14,7 +14,6 @@ import org.lwjgl.system.*;
 
 import static org.lwjgl.system.Checks.*;
 import static org.lwjgl.system.MemoryUtil.*;
-import static org.lwjgl.system.MemoryStack.*;
 
 /**
  * <pre>{@code
@@ -47,7 +46,7 @@ public class FMOD_STUDIO_USER_PROPERTY extends Struct<FMOD_STUDIO_USER_PROPERTY>
         STRINGVALUE;
 
     static {
-        Layout layout = __struct(
+        var layout = __struct(
             __member(POINTER_SIZE),
             __member(4),
             __union(
@@ -85,34 +84,29 @@ public class FMOD_STUDIO_USER_PROPERTY extends Struct<FMOD_STUDIO_USER_PROPERTY>
      * <p>The created instance holds a strong reference to the container object.</p>
      */
     public FMOD_STUDIO_USER_PROPERTY(ByteBuffer container) {
-        super(memAddress(container), __checkContainer(container, SIZEOF));
+        __checkContainer(container, SIZEOF);
+        super(memAddress(container), container);
     }
 
     @Override
     public int sizeof() { return SIZEOF; }
 
     /** @return a {@link ByteBuffer} view of the null-terminated string pointed to by the {@code name} field. */
-    @NativeType("char const *")
-    public ByteBuffer name() { return nname(address()); }
+    public @NativeType("char const *") ByteBuffer name() { return nname(address()); }
     /** @return the null-terminated string pointed to by the {@code name} field. */
-    @NativeType("char const *")
-    public String nameString() { return nnameString(address()); }
+    public @NativeType("char const *") String nameString() { return nnameString(address()); }
     /** @return the value of the {@code type} field. */
-    @NativeType("FMOD_STUDIO_USER_PROPERTY_TYPE")
-    public int type() { return ntype(address()); }
+    public @NativeType("FMOD_STUDIO_USER_PROPERTY_TYPE") int type() { return ntype(address()); }
     /** @return the value of the {@code intvalue} field. */
     public int intvalue() { return nintvalue(address()); }
     /** @return the value of the {@code boolvalue} field. */
-    @NativeType("FMOD_BOOL")
-    public int boolvalue() { return nboolvalue(address()); }
+    public @NativeType("FMOD_BOOL") int boolvalue() { return nboolvalue(address()); }
     /** @return the value of the {@code floatvalue} field. */
     public float floatvalue() { return nfloatvalue(address()); }
     /** @return a {@link ByteBuffer} view of the null-terminated string pointed to by the {@code stringvalue} field. */
-    @NativeType("char const *")
-    public @Nullable ByteBuffer stringvalue() { return nstringvalue(address()); }
+    public @Nullable @NativeType("char const *") ByteBuffer stringvalue() { return nstringvalue(address()); }
     /** @return the null-terminated string pointed to by the {@code stringvalue} field. */
-    @NativeType("char const *")
-    public @Nullable String stringvalueString() { return nstringvalueString(address()); }
+    public @Nullable @NativeType("char const *") String stringvalueString() { return nstringvalueString(address()); }
 
     /** Sets the address of the specified encoded string to the {@code name} field. */
     public FMOD_STUDIO_USER_PROPERTY name(@NativeType("char const *") ByteBuffer value) { nname(address(), value); return this; }
@@ -153,7 +147,7 @@ public class FMOD_STUDIO_USER_PROPERTY extends Struct<FMOD_STUDIO_USER_PROPERTY>
 
     /** Returns a new {@code FMOD_STUDIO_USER_PROPERTY} instance allocated with {@link BufferUtils}. */
     public static FMOD_STUDIO_USER_PROPERTY create() {
-        ByteBuffer container = BufferUtils.createByteBuffer(SIZEOF);
+        var container = BufferUtils.createByteBuffer(SIZEOF);
         return new FMOD_STUDIO_USER_PROPERTY(memAddress(container), container);
     }
 
@@ -191,7 +185,7 @@ public class FMOD_STUDIO_USER_PROPERTY extends Struct<FMOD_STUDIO_USER_PROPERTY>
      * @param capacity the buffer capacity
      */
     public static FMOD_STUDIO_USER_PROPERTY.Buffer create(int capacity) {
-        ByteBuffer container = __create(capacity, SIZEOF);
+        var container = __create(capacity, SIZEOF);
         return new Buffer(memAddress(container), container, -1, 0, capacity, capacity);
     }
 
@@ -250,26 +244,28 @@ public class FMOD_STUDIO_USER_PROPERTY extends Struct<FMOD_STUDIO_USER_PROPERTY>
 
     // -----------------------------------
 
-    /** Unsafe version of {@link #name}. */
+    /** Unsafe version of {@link #name() name}. */
     public static ByteBuffer nname(long struct) { return memByteBufferNT1(memGetAddress(struct + FMOD_STUDIO_USER_PROPERTY.NAME)); }
-    /** Unsafe version of {@link #nameString}. */
+    /** Unsafe version of {@link #nameString() nameString}. */
     public static String nnameString(long struct) { return memUTF8(memGetAddress(struct + FMOD_STUDIO_USER_PROPERTY.NAME)); }
-    /** Unsafe version of {@link #type}. */
+    /** Unsafe version of {@link #type() type}. */
     public static int ntype(long struct) { return memGetInt(struct + FMOD_STUDIO_USER_PROPERTY.TYPE); }
-    /** Unsafe version of {@link #intvalue}. */
+    /** Unsafe version of {@link #intvalue() intvalue}. */
     public static int nintvalue(long struct) { return memGetInt(struct + FMOD_STUDIO_USER_PROPERTY.INTVALUE); }
-    /** Unsafe version of {@link #boolvalue}. */
+    /** Unsafe version of {@link #boolvalue() boolvalue}. */
     public static int nboolvalue(long struct) { return memGetInt(struct + FMOD_STUDIO_USER_PROPERTY.BOOLVALUE); }
-    /** Unsafe version of {@link #floatvalue}. */
+    /** Unsafe version of {@link #floatvalue() floatvalue}. */
     public static float nfloatvalue(long struct) { return memGetFloat(struct + FMOD_STUDIO_USER_PROPERTY.FLOATVALUE); }
-    /** Unsafe version of {@link #stringvalue}. */
+    /** Unsafe version of {@link #stringvalue() stringvalue}. */
     public static @Nullable ByteBuffer nstringvalue(long struct) { return memByteBufferNT1Safe(memGetAddress(struct + FMOD_STUDIO_USER_PROPERTY.STRINGVALUE)); }
-    /** Unsafe version of {@link #stringvalueString}. */
+    /** Unsafe version of {@link #stringvalueString() stringvalueString}. */
     public static @Nullable String nstringvalueString(long struct) { return memUTF8Safe(memGetAddress(struct + FMOD_STUDIO_USER_PROPERTY.STRINGVALUE)); }
 
     /** Unsafe version of {@link #name(ByteBuffer) name}. */
     public static void nname(long struct, ByteBuffer value) {
-        if (CHECKS) { checkNT1(value); }
+        if (CHECKS) {
+            checkNT1(value);
+        }
         memPutAddress(struct + FMOD_STUDIO_USER_PROPERTY.NAME, memAddress(value));
     }
     /** Unsafe version of {@link #type(int) type}. */
@@ -282,7 +278,9 @@ public class FMOD_STUDIO_USER_PROPERTY extends Struct<FMOD_STUDIO_USER_PROPERTY>
     public static void nfloatvalue(long struct, float value) { memPutFloat(struct + FMOD_STUDIO_USER_PROPERTY.FLOATVALUE, value); }
     /** Unsafe version of {@link #stringvalue(ByteBuffer) stringvalue}. */
     public static void nstringvalue(long struct, @Nullable ByteBuffer value) {
-        if (CHECKS) { checkNT1Safe(value); }
+        if (CHECKS) {
+            checkNT1Safe(value);
+        }
         memPutAddress(struct + FMOD_STUDIO_USER_PROPERTY.STRINGVALUE, memAddressSafe(value));
     }
 
@@ -339,27 +337,21 @@ public class FMOD_STUDIO_USER_PROPERTY extends Struct<FMOD_STUDIO_USER_PROPERTY>
         }
 
         /** @return a {@link ByteBuffer} view of the null-terminated string pointed to by the {@code name} field. */
-        @NativeType("char const *")
-        public ByteBuffer name() { return FMOD_STUDIO_USER_PROPERTY.nname(address()); }
+        public @NativeType("char const *") ByteBuffer name() { return FMOD_STUDIO_USER_PROPERTY.nname(address()); }
         /** @return the null-terminated string pointed to by the {@code name} field. */
-        @NativeType("char const *")
-        public String nameString() { return FMOD_STUDIO_USER_PROPERTY.nnameString(address()); }
+        public @NativeType("char const *") String nameString() { return FMOD_STUDIO_USER_PROPERTY.nnameString(address()); }
         /** @return the value of the {@code type} field. */
-        @NativeType("FMOD_STUDIO_USER_PROPERTY_TYPE")
-        public int type() { return FMOD_STUDIO_USER_PROPERTY.ntype(address()); }
+        public @NativeType("FMOD_STUDIO_USER_PROPERTY_TYPE") int type() { return FMOD_STUDIO_USER_PROPERTY.ntype(address()); }
         /** @return the value of the {@code intvalue} field. */
         public int intvalue() { return FMOD_STUDIO_USER_PROPERTY.nintvalue(address()); }
         /** @return the value of the {@code boolvalue} field. */
-        @NativeType("FMOD_BOOL")
-        public int boolvalue() { return FMOD_STUDIO_USER_PROPERTY.nboolvalue(address()); }
+        public @NativeType("FMOD_BOOL") int boolvalue() { return FMOD_STUDIO_USER_PROPERTY.nboolvalue(address()); }
         /** @return the value of the {@code floatvalue} field. */
         public float floatvalue() { return FMOD_STUDIO_USER_PROPERTY.nfloatvalue(address()); }
         /** @return a {@link ByteBuffer} view of the null-terminated string pointed to by the {@code stringvalue} field. */
-        @NativeType("char const *")
-        public @Nullable ByteBuffer stringvalue() { return FMOD_STUDIO_USER_PROPERTY.nstringvalue(address()); }
+        public @Nullable @NativeType("char const *") ByteBuffer stringvalue() { return FMOD_STUDIO_USER_PROPERTY.nstringvalue(address()); }
         /** @return the null-terminated string pointed to by the {@code stringvalue} field. */
-        @NativeType("char const *")
-        public @Nullable String stringvalueString() { return FMOD_STUDIO_USER_PROPERTY.nstringvalueString(address()); }
+        public @Nullable @NativeType("char const *") String stringvalueString() { return FMOD_STUDIO_USER_PROPERTY.nstringvalueString(address()); }
 
         /** Sets the address of the specified encoded string to the {@code name} field. */
         public FMOD_STUDIO_USER_PROPERTY.Buffer name(@NativeType("char const *") ByteBuffer value) { FMOD_STUDIO_USER_PROPERTY.nname(address(), value); return this; }

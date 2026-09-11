@@ -13,7 +13,6 @@ import org.lwjgl.*;
 import org.lwjgl.system.*;
 
 import static org.lwjgl.system.MemoryUtil.*;
-import static org.lwjgl.system.MemoryStack.*;
 
 /**
  * <pre><code>
@@ -42,7 +41,7 @@ public class VkIndirectExecutionSetCreateInfoEXT extends Struct<VkIndirectExecut
     static {
         VkIndirectExecutionSetInfoEXT.createSafe(NULL);
 
-        Layout layout = __struct(
+        var layout = __struct(
             __member(4),
             __member(POINTER_SIZE),
             __member(4),
@@ -74,21 +73,19 @@ public class VkIndirectExecutionSetCreateInfoEXT extends Struct<VkIndirectExecut
      * <p>The created instance holds a strong reference to the container object.</p>
      */
     public VkIndirectExecutionSetCreateInfoEXT(ByteBuffer container) {
-        super(memAddress(container), __checkContainer(container, SIZEOF));
+        __checkContainer(container, SIZEOF);
+        super(memAddress(container), container);
     }
 
     @Override
     public int sizeof() { return SIZEOF; }
 
     /** @return the value of the {@code sType} field. */
-    @NativeType("VkStructureType")
-    public int sType() { return nsType(address()); }
+    public @NativeType("VkStructureType") int sType() { return nsType(address()); }
     /** @return the value of the {@code pNext} field. */
-    @NativeType("void const *")
-    public long pNext() { return npNext(address()); }
+    public @NativeType("void const *") long pNext() { return npNext(address()); }
     /** @return the value of the {@code type} field. */
-    @NativeType("VkIndirectExecutionSetInfoTypeEXT")
-    public int type() { return ntype(address()); }
+    public @NativeType("VkIndirectExecutionSetInfoTypeEXT") int type() { return ntype(address()); }
     /** @return a {@link VkIndirectExecutionSetInfoEXT} view of the {@code info} field. */
     public VkIndirectExecutionSetInfoEXT info() { return ninfo(address()); }
 
@@ -116,7 +113,6 @@ public class VkIndirectExecutionSetCreateInfoEXT extends Struct<VkIndirectExecut
         pNext(pNext);
         type(type);
         info(info);
-
         return this;
     }
 
@@ -146,7 +142,7 @@ public class VkIndirectExecutionSetCreateInfoEXT extends Struct<VkIndirectExecut
 
     /** Returns a new {@code VkIndirectExecutionSetCreateInfoEXT} instance allocated with {@link BufferUtils}. */
     public static VkIndirectExecutionSetCreateInfoEXT create() {
-        ByteBuffer container = BufferUtils.createByteBuffer(SIZEOF);
+        var container = BufferUtils.createByteBuffer(SIZEOF);
         return new VkIndirectExecutionSetCreateInfoEXT(memAddress(container), container);
     }
 
@@ -184,7 +180,7 @@ public class VkIndirectExecutionSetCreateInfoEXT extends Struct<VkIndirectExecut
      * @param capacity the buffer capacity
      */
     public static VkIndirectExecutionSetCreateInfoEXT.Buffer create(int capacity) {
-        ByteBuffer container = __create(capacity, SIZEOF);
+        var container = __create(capacity, SIZEOF);
         return new Buffer(memAddress(container), container, -1, 0, capacity, capacity);
     }
 
@@ -243,13 +239,13 @@ public class VkIndirectExecutionSetCreateInfoEXT extends Struct<VkIndirectExecut
 
     // -----------------------------------
 
-    /** Unsafe version of {@link #sType}. */
+    /** Unsafe version of {@link #sType() sType}. */
     public static int nsType(long struct) { return memGetInt(struct + VkIndirectExecutionSetCreateInfoEXT.STYPE); }
-    /** Unsafe version of {@link #pNext}. */
+    /** Unsafe version of {@link #pNext() pNext}. */
     public static long npNext(long struct) { return memGetAddress(struct + VkIndirectExecutionSetCreateInfoEXT.PNEXT); }
-    /** Unsafe version of {@link #type}. */
+    /** Unsafe version of {@link #type() type}. */
     public static int ntype(long struct) { return memGetInt(struct + VkIndirectExecutionSetCreateInfoEXT.TYPE); }
-    /** Unsafe version of {@link #info}. */
+    /** Unsafe version of {@link #info() info}. */
     public static VkIndirectExecutionSetInfoEXT ninfo(long struct) { return VkIndirectExecutionSetInfoEXT.create(struct + VkIndirectExecutionSetCreateInfoEXT.INFO); }
 
     /** Unsafe version of {@link #sType(int) sType}. */
@@ -305,14 +301,11 @@ public class VkIndirectExecutionSetCreateInfoEXT extends Struct<VkIndirectExecut
         }
 
         /** @return the value of the {@code sType} field. */
-        @NativeType("VkStructureType")
-        public int sType() { return VkIndirectExecutionSetCreateInfoEXT.nsType(address()); }
+        public @NativeType("VkStructureType") int sType() { return VkIndirectExecutionSetCreateInfoEXT.nsType(address()); }
         /** @return the value of the {@code pNext} field. */
-        @NativeType("void const *")
-        public long pNext() { return VkIndirectExecutionSetCreateInfoEXT.npNext(address()); }
+        public @NativeType("void const *") long pNext() { return VkIndirectExecutionSetCreateInfoEXT.npNext(address()); }
         /** @return the value of the {@code type} field. */
-        @NativeType("VkIndirectExecutionSetInfoTypeEXT")
-        public int type() { return VkIndirectExecutionSetCreateInfoEXT.ntype(address()); }
+        public @NativeType("VkIndirectExecutionSetInfoTypeEXT") int type() { return VkIndirectExecutionSetCreateInfoEXT.ntype(address()); }
         /** @return a {@link VkIndirectExecutionSetInfoEXT} view of the {@code info} field. */
         public VkIndirectExecutionSetInfoEXT info() { return VkIndirectExecutionSetCreateInfoEXT.ninfo(address()); }
 

@@ -13,14 +13,13 @@ import org.lwjgl.*;
 import org.lwjgl.system.*;
 
 import static org.lwjgl.system.MemoryUtil.*;
-import static org.lwjgl.system.MemoryStack.*;
 
 /**
  * <pre><code>
  * struct aiVectorKey {
  *     double mTime;
  *     {@link AIVector3D struct aiVector3D} mValue;
- *     aiAnimInterpolation mInterpolation;
+ *     enum aiAnimInterpolation mInterpolation;
  * }</code></pre>
  */
 @NativeType("struct aiVectorKey")
@@ -41,7 +40,7 @@ public class AIVectorKey extends Struct<AIVectorKey> implements NativeResource {
     static {
         AIVector3D.createSafe(NULL);
 
-        Layout layout = __struct(
+        var layout = __struct(
             __member(8),
             __member(AIVector3D.SIZEOF, AIVector3D.ALIGNOF),
             __member(4)
@@ -71,7 +70,8 @@ public class AIVectorKey extends Struct<AIVectorKey> implements NativeResource {
      * <p>The created instance holds a strong reference to the container object.</p>
      */
     public AIVectorKey(ByteBuffer container) {
-        super(memAddress(container), __checkContainer(container, SIZEOF));
+        __checkContainer(container, SIZEOF);
+        super(memAddress(container), container);
     }
 
     @Override
@@ -80,11 +80,9 @@ public class AIVectorKey extends Struct<AIVectorKey> implements NativeResource {
     /** @return the value of the {@code mTime} field. */
     public double mTime() { return nmTime(address()); }
     /** @return a {@link AIVector3D} view of the {@code mValue} field. */
-    @NativeType("struct aiVector3D")
-    public AIVector3D mValue() { return nmValue(address()); }
+    public @NativeType("struct aiVector3D") AIVector3D mValue() { return nmValue(address()); }
     /** @return the value of the {@code mInterpolation} field. */
-    @NativeType("aiAnimInterpolation")
-    public int mInterpolation() { return nmInterpolation(address()); }
+    public @NativeType("enum aiAnimInterpolation") int mInterpolation() { return nmInterpolation(address()); }
 
     /** Sets the specified value to the {@code mTime} field. */
     public AIVectorKey mTime(double value) { nmTime(address(), value); return this; }
@@ -93,7 +91,7 @@ public class AIVectorKey extends Struct<AIVectorKey> implements NativeResource {
     /** Passes the {@code mValue} field to the specified {@link java.util.function.Consumer Consumer}. */
     public AIVectorKey mValue(java.util.function.Consumer<AIVector3D> consumer) { consumer.accept(mValue()); return this; }
     /** Sets the specified value to the {@code mInterpolation} field. */
-    public AIVectorKey mInterpolation(@NativeType("aiAnimInterpolation") int value) { nmInterpolation(address(), value); return this; }
+    public AIVectorKey mInterpolation(@NativeType("enum aiAnimInterpolation") int value) { nmInterpolation(address(), value); return this; }
 
     /** Initializes this struct with the specified values. */
     public AIVectorKey set(
@@ -104,7 +102,6 @@ public class AIVectorKey extends Struct<AIVectorKey> implements NativeResource {
         mTime(mTime);
         mValue(mValue);
         mInterpolation(mInterpolation);
-
         return this;
     }
 
@@ -134,7 +131,7 @@ public class AIVectorKey extends Struct<AIVectorKey> implements NativeResource {
 
     /** Returns a new {@code AIVectorKey} instance allocated with {@link BufferUtils}. */
     public static AIVectorKey create() {
-        ByteBuffer container = BufferUtils.createByteBuffer(SIZEOF);
+        var container = BufferUtils.createByteBuffer(SIZEOF);
         return new AIVectorKey(memAddress(container), container);
     }
 
@@ -172,7 +169,7 @@ public class AIVectorKey extends Struct<AIVectorKey> implements NativeResource {
      * @param capacity the buffer capacity
      */
     public static AIVectorKey.Buffer create(int capacity) {
-        ByteBuffer container = __create(capacity, SIZEOF);
+        var container = __create(capacity, SIZEOF);
         return new Buffer(memAddress(container), container, -1, 0, capacity, capacity);
     }
 
@@ -231,11 +228,11 @@ public class AIVectorKey extends Struct<AIVectorKey> implements NativeResource {
 
     // -----------------------------------
 
-    /** Unsafe version of {@link #mTime}. */
+    /** Unsafe version of {@link #mTime() mTime}. */
     public static double nmTime(long struct) { return memGetDouble(struct + AIVectorKey.MTIME); }
-    /** Unsafe version of {@link #mValue}. */
+    /** Unsafe version of {@link #mValue() mValue}. */
     public static AIVector3D nmValue(long struct) { return AIVector3D.create(struct + AIVectorKey.MVALUE); }
-    /** Unsafe version of {@link #mInterpolation}. */
+    /** Unsafe version of {@link #mInterpolation() mInterpolation}. */
     public static int nmInterpolation(long struct) { return memGetInt(struct + AIVectorKey.MINTERPOLATION); }
 
     /** Unsafe version of {@link #mTime(double) mTime}. */
@@ -291,11 +288,9 @@ public class AIVectorKey extends Struct<AIVectorKey> implements NativeResource {
         /** @return the value of the {@code mTime} field. */
         public double mTime() { return AIVectorKey.nmTime(address()); }
         /** @return a {@link AIVector3D} view of the {@code mValue} field. */
-        @NativeType("struct aiVector3D")
-        public AIVector3D mValue() { return AIVectorKey.nmValue(address()); }
+        public @NativeType("struct aiVector3D") AIVector3D mValue() { return AIVectorKey.nmValue(address()); }
         /** @return the value of the {@code mInterpolation} field. */
-        @NativeType("aiAnimInterpolation")
-        public int mInterpolation() { return AIVectorKey.nmInterpolation(address()); }
+        public @NativeType("enum aiAnimInterpolation") int mInterpolation() { return AIVectorKey.nmInterpolation(address()); }
 
         /** Sets the specified value to the {@code mTime} field. */
         public AIVectorKey.Buffer mTime(double value) { AIVectorKey.nmTime(address(), value); return this; }
@@ -304,7 +299,7 @@ public class AIVectorKey extends Struct<AIVectorKey> implements NativeResource {
         /** Passes the {@code mValue} field to the specified {@link java.util.function.Consumer Consumer}. */
         public AIVectorKey.Buffer mValue(java.util.function.Consumer<AIVector3D> consumer) { consumer.accept(mValue()); return this; }
         /** Sets the specified value to the {@code mInterpolation} field. */
-        public AIVectorKey.Buffer mInterpolation(@NativeType("aiAnimInterpolation") int value) { AIVectorKey.nmInterpolation(address(), value); return this; }
+        public AIVectorKey.Buffer mInterpolation(@NativeType("enum aiAnimInterpolation") int value) { AIVectorKey.nmInterpolation(address(), value); return this; }
 
     }
 

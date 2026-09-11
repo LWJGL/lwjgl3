@@ -14,7 +14,6 @@ import org.lwjgl.system.*;
 
 import static org.lwjgl.system.Checks.*;
 import static org.lwjgl.system.MemoryUtil.*;
-import static org.lwjgl.system.MemoryStack.*;
 
 /**
  * <pre>{@code
@@ -47,7 +46,7 @@ public class RENDERDOC_AnnotationVectorValue extends Struct<RENDERDOC_Annotation
         FLOAT64;
 
     static {
-        Layout layout = __union(
+        var layout = __union(
             __array(1, 4),
             __array(4, 4),
             __array(8, 4),
@@ -85,50 +84,39 @@ public class RENDERDOC_AnnotationVectorValue extends Struct<RENDERDOC_Annotation
      * <p>The created instance holds a strong reference to the container object.</p>
      */
     public RENDERDOC_AnnotationVectorValue(ByteBuffer container) {
-        super(memAddress(container), __checkContainer(container, SIZEOF));
+        __checkContainer(container, SIZEOF);
+        super(memAddress(container), container);
     }
 
     @Override
     public int sizeof() { return SIZEOF; }
 
     /** @return a {@link ByteBuffer} view of the {@code boolean} field. */
-    @NativeType("bool[4]")
-    public ByteBuffer boolean$() { return nboolean$(address()); }
+    public @NativeType("bool[4]") ByteBuffer boolean$() { return nboolean$(address()); }
     /** @return the value at the specified index of the {@code boolean} field. */
-    @NativeType("bool")
-    public boolean boolean$(int index) { return nboolean$(address(), index); }
+    public @NativeType("bool") boolean boolean$(int index) { return nboolean$(address(), index); }
     /** @return a {@link IntBuffer} view of the {@code int32} field. */
-    @NativeType("int32_t[4]")
-    public IntBuffer int32() { return nint32(address()); }
+    public @NativeType("int32_t[4]") IntBuffer int32() { return nint32(address()); }
     /** @return the value at the specified index of the {@code int32} field. */
-    @NativeType("int32_t")
-    public int int32(int index) { return nint32(address(), index); }
+    public @NativeType("int32_t") int int32(int index) { return nint32(address(), index); }
     /** @return a {@link LongBuffer} view of the {@code int64} field. */
-    @NativeType("int64_t[4]")
-    public LongBuffer int64() { return nint64(address()); }
+    public @NativeType("int64_t[4]") LongBuffer int64() { return nint64(address()); }
     /** @return the value at the specified index of the {@code int64} field. */
-    @NativeType("int64_t")
-    public long int64(int index) { return nint64(address(), index); }
+    public @NativeType("int64_t") long int64(int index) { return nint64(address(), index); }
     /** @return a {@link IntBuffer} view of the {@code uint32} field. */
-    @NativeType("uint32_t[4]")
-    public IntBuffer uint32() { return nuint32(address()); }
+    public @NativeType("uint32_t[4]") IntBuffer uint32() { return nuint32(address()); }
     /** @return the value at the specified index of the {@code uint32} field. */
-    @NativeType("uint32_t")
-    public int uint32(int index) { return nuint32(address(), index); }
+    public @NativeType("uint32_t") int uint32(int index) { return nuint32(address(), index); }
     /** @return a {@link LongBuffer} view of the {@code uint64} field. */
-    @NativeType("uint64_t[4]")
-    public LongBuffer uint64() { return nuint64(address()); }
+    public @NativeType("uint64_t[4]") LongBuffer uint64() { return nuint64(address()); }
     /** @return the value at the specified index of the {@code uint64} field. */
-    @NativeType("uint64_t")
-    public long uint64(int index) { return nuint64(address(), index); }
+    public @NativeType("uint64_t") long uint64(int index) { return nuint64(address(), index); }
     /** @return a {@link FloatBuffer} view of the {@code float32} field. */
-    @NativeType("float[4]")
-    public FloatBuffer float32() { return nfloat32(address()); }
+    public @NativeType("float[4]") FloatBuffer float32() { return nfloat32(address()); }
     /** @return the value at the specified index of the {@code float32} field. */
     public float float32(int index) { return nfloat32(address(), index); }
     /** @return a {@link DoubleBuffer} view of the {@code float64} field. */
-    @NativeType("double[4]")
-    public DoubleBuffer float64() { return nfloat64(address()); }
+    public @NativeType("double[4]") DoubleBuffer float64() { return nfloat64(address()); }
     /** @return the value at the specified index of the {@code float64} field. */
     public double float64(int index) { return nfloat64(address(), index); }
 
@@ -187,7 +175,7 @@ public class RENDERDOC_AnnotationVectorValue extends Struct<RENDERDOC_Annotation
 
     /** Returns a new {@code RENDERDOC_AnnotationVectorValue} instance allocated with {@link BufferUtils}. */
     public static RENDERDOC_AnnotationVectorValue create() {
-        ByteBuffer container = BufferUtils.createByteBuffer(SIZEOF);
+        var container = BufferUtils.createByteBuffer(SIZEOF);
         return new RENDERDOC_AnnotationVectorValue(memAddress(container), container);
     }
 
@@ -225,7 +213,7 @@ public class RENDERDOC_AnnotationVectorValue extends Struct<RENDERDOC_Annotation
      * @param capacity the buffer capacity
      */
     public static RENDERDOC_AnnotationVectorValue.Buffer create(int capacity) {
-        ByteBuffer container = __create(capacity, SIZEOF);
+        var container = __create(capacity, SIZEOF);
         return new Buffer(memAddress(container), container, -1, 0, capacity, capacity);
     }
 
@@ -284,112 +272,98 @@ public class RENDERDOC_AnnotationVectorValue extends Struct<RENDERDOC_Annotation
 
     // -----------------------------------
 
-    /** Unsafe version of {@link #boolean$}. */
+    /** Unsafe version of {@link #boolean$() boolean$}. */
     public static ByteBuffer nboolean$(long struct) { return memByteBuffer(struct + RENDERDOC_AnnotationVectorValue.BOOLEAN, 4); }
     /** Unsafe version of {@link #boolean$(int) boolean$}. */
-    public static boolean nboolean$(long struct, int index) {
-        return memGetByte(struct + RENDERDOC_AnnotationVectorValue.BOOLEAN + check(index, 4) * 1) != 0;
-    }
-    /** Unsafe version of {@link #int32}. */
+    public static boolean nboolean$(long struct, int index) { return memGetByte(struct + RENDERDOC_AnnotationVectorValue.BOOLEAN + check(index, 4) * 1) != 0; }
+    /** Unsafe version of {@link #int32() int32}. */
     public static IntBuffer nint32(long struct) { return memIntBuffer(struct + RENDERDOC_AnnotationVectorValue.INT32, 4); }
     /** Unsafe version of {@link #int32(int) int32}. */
-    public static int nint32(long struct, int index) {
-        return memGetInt(struct + RENDERDOC_AnnotationVectorValue.INT32 + check(index, 4) * 4);
-    }
-    /** Unsafe version of {@link #int64}. */
+    public static int nint32(long struct, int index) { return memGetInt(struct + RENDERDOC_AnnotationVectorValue.INT32 + check(index, 4) * 4); }
+    /** Unsafe version of {@link #int64() int64}. */
     public static LongBuffer nint64(long struct) { return memLongBuffer(struct + RENDERDOC_AnnotationVectorValue.INT64, 4); }
     /** Unsafe version of {@link #int64(int) int64}. */
-    public static long nint64(long struct, int index) {
-        return memGetLong(struct + RENDERDOC_AnnotationVectorValue.INT64 + check(index, 4) * 8);
-    }
-    /** Unsafe version of {@link #uint32}. */
+    public static long nint64(long struct, int index) { return memGetLong(struct + RENDERDOC_AnnotationVectorValue.INT64 + check(index, 4) * 8); }
+    /** Unsafe version of {@link #uint32() uint32}. */
     public static IntBuffer nuint32(long struct) { return memIntBuffer(struct + RENDERDOC_AnnotationVectorValue.UINT32, 4); }
     /** Unsafe version of {@link #uint32(int) uint32}. */
-    public static int nuint32(long struct, int index) {
-        return memGetInt(struct + RENDERDOC_AnnotationVectorValue.UINT32 + check(index, 4) * 4);
-    }
-    /** Unsafe version of {@link #uint64}. */
+    public static int nuint32(long struct, int index) { return memGetInt(struct + RENDERDOC_AnnotationVectorValue.UINT32 + check(index, 4) * 4); }
+    /** Unsafe version of {@link #uint64() uint64}. */
     public static LongBuffer nuint64(long struct) { return memLongBuffer(struct + RENDERDOC_AnnotationVectorValue.UINT64, 4); }
     /** Unsafe version of {@link #uint64(int) uint64}. */
-    public static long nuint64(long struct, int index) {
-        return memGetLong(struct + RENDERDOC_AnnotationVectorValue.UINT64 + check(index, 4) * 8);
-    }
-    /** Unsafe version of {@link #float32}. */
+    public static long nuint64(long struct, int index) { return memGetLong(struct + RENDERDOC_AnnotationVectorValue.UINT64 + check(index, 4) * 8); }
+    /** Unsafe version of {@link #float32() float32}. */
     public static FloatBuffer nfloat32(long struct) { return memFloatBuffer(struct + RENDERDOC_AnnotationVectorValue.FLOAT32, 4); }
     /** Unsafe version of {@link #float32(int) float32}. */
-    public static float nfloat32(long struct, int index) {
-        return memGetFloat(struct + RENDERDOC_AnnotationVectorValue.FLOAT32 + check(index, 4) * 4);
-    }
-    /** Unsafe version of {@link #float64}. */
+    public static float nfloat32(long struct, int index) { return memGetFloat(struct + RENDERDOC_AnnotationVectorValue.FLOAT32 + check(index, 4) * 4); }
+    /** Unsafe version of {@link #float64() float64}. */
     public static DoubleBuffer nfloat64(long struct) { return memDoubleBuffer(struct + RENDERDOC_AnnotationVectorValue.FLOAT64, 4); }
     /** Unsafe version of {@link #float64(int) float64}. */
-    public static double nfloat64(long struct, int index) {
-        return memGetDouble(struct + RENDERDOC_AnnotationVectorValue.FLOAT64 + check(index, 4) * 8);
-    }
+    public static double nfloat64(long struct, int index) { return memGetDouble(struct + RENDERDOC_AnnotationVectorValue.FLOAT64 + check(index, 4) * 8); }
 
     /** Unsafe version of {@link #boolean$(ByteBuffer) boolean$}. */
     public static void nboolean$(long struct, ByteBuffer value) {
-        if (CHECKS) { checkGT(value, 4); }
+        if (CHECKS) {
+            checkGT(value, 4);
+        }
         memCopy(memAddress(value), struct + RENDERDOC_AnnotationVectorValue.BOOLEAN, value.remaining() * 1);
     }
     /** Unsafe version of {@link #boolean$(int, boolean) boolean$}. */
-    public static void nboolean$(long struct, int index, boolean value) {
-        memPutByte(struct + RENDERDOC_AnnotationVectorValue.BOOLEAN + check(index, 4) * 1, value ? (byte)1 : (byte)0);
-    }
+    public static void nboolean$(long struct, int index, boolean value) { memPutByte(struct + RENDERDOC_AnnotationVectorValue.BOOLEAN + check(index, 4) * 1, value ? (byte)1 : (byte)0); }
     /** Unsafe version of {@link #int32(IntBuffer) int32}. */
     public static void nint32(long struct, IntBuffer value) {
-        if (CHECKS) { checkGT(value, 4); }
+        if (CHECKS) {
+            checkGT(value, 4);
+        }
         memCopy(memAddress(value), struct + RENDERDOC_AnnotationVectorValue.INT32, value.remaining() * 4);
     }
     /** Unsafe version of {@link #int32(int, int) int32}. */
-    public static void nint32(long struct, int index, int value) {
-        memPutInt(struct + RENDERDOC_AnnotationVectorValue.INT32 + check(index, 4) * 4, value);
-    }
+    public static void nint32(long struct, int index, int value) { memPutInt(struct + RENDERDOC_AnnotationVectorValue.INT32 + check(index, 4) * 4, value); }
     /** Unsafe version of {@link #int64(LongBuffer) int64}. */
     public static void nint64(long struct, LongBuffer value) {
-        if (CHECKS) { checkGT(value, 4); }
+        if (CHECKS) {
+            checkGT(value, 4);
+        }
         memCopy(memAddress(value), struct + RENDERDOC_AnnotationVectorValue.INT64, value.remaining() * 8);
     }
     /** Unsafe version of {@link #int64(int, long) int64}. */
-    public static void nint64(long struct, int index, long value) {
-        memPutLong(struct + RENDERDOC_AnnotationVectorValue.INT64 + check(index, 4) * 8, value);
-    }
+    public static void nint64(long struct, int index, long value) { memPutLong(struct + RENDERDOC_AnnotationVectorValue.INT64 + check(index, 4) * 8, value); }
     /** Unsafe version of {@link #uint32(IntBuffer) uint32}. */
     public static void nuint32(long struct, IntBuffer value) {
-        if (CHECKS) { checkGT(value, 4); }
+        if (CHECKS) {
+            checkGT(value, 4);
+        }
         memCopy(memAddress(value), struct + RENDERDOC_AnnotationVectorValue.UINT32, value.remaining() * 4);
     }
     /** Unsafe version of {@link #uint32(int, int) uint32}. */
-    public static void nuint32(long struct, int index, int value) {
-        memPutInt(struct + RENDERDOC_AnnotationVectorValue.UINT32 + check(index, 4) * 4, value);
-    }
+    public static void nuint32(long struct, int index, int value) { memPutInt(struct + RENDERDOC_AnnotationVectorValue.UINT32 + check(index, 4) * 4, value); }
     /** Unsafe version of {@link #uint64(LongBuffer) uint64}. */
     public static void nuint64(long struct, LongBuffer value) {
-        if (CHECKS) { checkGT(value, 4); }
+        if (CHECKS) {
+            checkGT(value, 4);
+        }
         memCopy(memAddress(value), struct + RENDERDOC_AnnotationVectorValue.UINT64, value.remaining() * 8);
     }
     /** Unsafe version of {@link #uint64(int, long) uint64}. */
-    public static void nuint64(long struct, int index, long value) {
-        memPutLong(struct + RENDERDOC_AnnotationVectorValue.UINT64 + check(index, 4) * 8, value);
-    }
+    public static void nuint64(long struct, int index, long value) { memPutLong(struct + RENDERDOC_AnnotationVectorValue.UINT64 + check(index, 4) * 8, value); }
     /** Unsafe version of {@link #float32(FloatBuffer) float32}. */
     public static void nfloat32(long struct, FloatBuffer value) {
-        if (CHECKS) { checkGT(value, 4); }
+        if (CHECKS) {
+            checkGT(value, 4);
+        }
         memCopy(memAddress(value), struct + RENDERDOC_AnnotationVectorValue.FLOAT32, value.remaining() * 4);
     }
     /** Unsafe version of {@link #float32(int, float) float32}. */
-    public static void nfloat32(long struct, int index, float value) {
-        memPutFloat(struct + RENDERDOC_AnnotationVectorValue.FLOAT32 + check(index, 4) * 4, value);
-    }
+    public static void nfloat32(long struct, int index, float value) { memPutFloat(struct + RENDERDOC_AnnotationVectorValue.FLOAT32 + check(index, 4) * 4, value); }
     /** Unsafe version of {@link #float64(DoubleBuffer) float64}. */
     public static void nfloat64(long struct, DoubleBuffer value) {
-        if (CHECKS) { checkGT(value, 4); }
+        if (CHECKS) {
+            checkGT(value, 4);
+        }
         memCopy(memAddress(value), struct + RENDERDOC_AnnotationVectorValue.FLOAT64, value.remaining() * 8);
     }
     /** Unsafe version of {@link #float64(int, double) float64}. */
-    public static void nfloat64(long struct, int index, double value) {
-        memPutDouble(struct + RENDERDOC_AnnotationVectorValue.FLOAT64 + check(index, 4) * 8, value);
-    }
+    public static void nfloat64(long struct, int index, double value) { memPutDouble(struct + RENDERDOC_AnnotationVectorValue.FLOAT64 + check(index, 4) * 8, value); }
 
     // -----------------------------------
 
@@ -435,43 +409,31 @@ public class RENDERDOC_AnnotationVectorValue extends Struct<RENDERDOC_Annotation
         }
 
         /** @return a {@link ByteBuffer} view of the {@code boolean} field. */
-        @NativeType("bool[4]")
-        public ByteBuffer boolean$() { return RENDERDOC_AnnotationVectorValue.nboolean$(address()); }
+        public @NativeType("bool[4]") ByteBuffer boolean$() { return RENDERDOC_AnnotationVectorValue.nboolean$(address()); }
         /** @return the value at the specified index of the {@code boolean} field. */
-        @NativeType("bool")
-        public boolean boolean$(int index) { return RENDERDOC_AnnotationVectorValue.nboolean$(address(), index); }
+        public @NativeType("bool") boolean boolean$(int index) { return RENDERDOC_AnnotationVectorValue.nboolean$(address(), index); }
         /** @return a {@link IntBuffer} view of the {@code int32} field. */
-        @NativeType("int32_t[4]")
-        public IntBuffer int32() { return RENDERDOC_AnnotationVectorValue.nint32(address()); }
+        public @NativeType("int32_t[4]") IntBuffer int32() { return RENDERDOC_AnnotationVectorValue.nint32(address()); }
         /** @return the value at the specified index of the {@code int32} field. */
-        @NativeType("int32_t")
-        public int int32(int index) { return RENDERDOC_AnnotationVectorValue.nint32(address(), index); }
+        public @NativeType("int32_t") int int32(int index) { return RENDERDOC_AnnotationVectorValue.nint32(address(), index); }
         /** @return a {@link LongBuffer} view of the {@code int64} field. */
-        @NativeType("int64_t[4]")
-        public LongBuffer int64() { return RENDERDOC_AnnotationVectorValue.nint64(address()); }
+        public @NativeType("int64_t[4]") LongBuffer int64() { return RENDERDOC_AnnotationVectorValue.nint64(address()); }
         /** @return the value at the specified index of the {@code int64} field. */
-        @NativeType("int64_t")
-        public long int64(int index) { return RENDERDOC_AnnotationVectorValue.nint64(address(), index); }
+        public @NativeType("int64_t") long int64(int index) { return RENDERDOC_AnnotationVectorValue.nint64(address(), index); }
         /** @return a {@link IntBuffer} view of the {@code uint32} field. */
-        @NativeType("uint32_t[4]")
-        public IntBuffer uint32() { return RENDERDOC_AnnotationVectorValue.nuint32(address()); }
+        public @NativeType("uint32_t[4]") IntBuffer uint32() { return RENDERDOC_AnnotationVectorValue.nuint32(address()); }
         /** @return the value at the specified index of the {@code uint32} field. */
-        @NativeType("uint32_t")
-        public int uint32(int index) { return RENDERDOC_AnnotationVectorValue.nuint32(address(), index); }
+        public @NativeType("uint32_t") int uint32(int index) { return RENDERDOC_AnnotationVectorValue.nuint32(address(), index); }
         /** @return a {@link LongBuffer} view of the {@code uint64} field. */
-        @NativeType("uint64_t[4]")
-        public LongBuffer uint64() { return RENDERDOC_AnnotationVectorValue.nuint64(address()); }
+        public @NativeType("uint64_t[4]") LongBuffer uint64() { return RENDERDOC_AnnotationVectorValue.nuint64(address()); }
         /** @return the value at the specified index of the {@code uint64} field. */
-        @NativeType("uint64_t")
-        public long uint64(int index) { return RENDERDOC_AnnotationVectorValue.nuint64(address(), index); }
+        public @NativeType("uint64_t") long uint64(int index) { return RENDERDOC_AnnotationVectorValue.nuint64(address(), index); }
         /** @return a {@link FloatBuffer} view of the {@code float32} field. */
-        @NativeType("float[4]")
-        public FloatBuffer float32() { return RENDERDOC_AnnotationVectorValue.nfloat32(address()); }
+        public @NativeType("float[4]") FloatBuffer float32() { return RENDERDOC_AnnotationVectorValue.nfloat32(address()); }
         /** @return the value at the specified index of the {@code float32} field. */
         public float float32(int index) { return RENDERDOC_AnnotationVectorValue.nfloat32(address(), index); }
         /** @return a {@link DoubleBuffer} view of the {@code float64} field. */
-        @NativeType("double[4]")
-        public DoubleBuffer float64() { return RENDERDOC_AnnotationVectorValue.nfloat64(address()); }
+        public @NativeType("double[4]") DoubleBuffer float64() { return RENDERDOC_AnnotationVectorValue.nfloat64(address()); }
         /** @return the value at the specified index of the {@code float64} field. */
         public double float64(int index) { return RENDERDOC_AnnotationVectorValue.nfloat64(address(), index); }
 

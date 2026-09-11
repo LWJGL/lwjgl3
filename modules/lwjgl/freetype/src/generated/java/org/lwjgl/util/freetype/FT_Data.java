@@ -14,7 +14,6 @@ import org.lwjgl.system.*;
 
 import static org.lwjgl.system.Checks.*;
 import static org.lwjgl.system.MemoryUtil.*;
-import static org.lwjgl.system.MemoryStack.*;
 
 /**
  * <pre>{@code
@@ -37,7 +36,7 @@ public class FT_Data extends Struct<FT_Data> implements NativeResource {
         LENGTH;
 
     static {
-        Layout layout = __struct(
+        var layout = __struct(
             __member(POINTER_SIZE),
             __member(4)
         );
@@ -65,18 +64,17 @@ public class FT_Data extends Struct<FT_Data> implements NativeResource {
      * <p>The created instance holds a strong reference to the container object.</p>
      */
     public FT_Data(ByteBuffer container) {
-        super(memAddress(container), __checkContainer(container, SIZEOF));
+        __checkContainer(container, SIZEOF);
+        super(memAddress(container), container);
     }
 
     @Override
     public int sizeof() { return SIZEOF; }
 
     /** @return a {@link ByteBuffer} view of the data pointed to by the {@code pointer} field. */
-    @NativeType("FT_Byte const *")
-    public ByteBuffer pointer() { return npointer(address()); }
+    public @NativeType("FT_Byte const *") ByteBuffer pointer() { return npointer(address()); }
     /** @return the value of the {@code length} field. */
-    @NativeType("FT_UInt")
-    public int length() { return nlength(address()); }
+    public @NativeType("FT_UInt") int length() { return nlength(address()); }
 
     /** Sets the address of the specified {@link ByteBuffer} to the {@code pointer} field. */
     public FT_Data pointer(@NativeType("FT_Byte const *") ByteBuffer value) { npointer(address(), value); return this; }
@@ -107,7 +105,7 @@ public class FT_Data extends Struct<FT_Data> implements NativeResource {
 
     /** Returns a new {@code FT_Data} instance allocated with {@link BufferUtils}. */
     public static FT_Data create() {
-        ByteBuffer container = BufferUtils.createByteBuffer(SIZEOF);
+        var container = BufferUtils.createByteBuffer(SIZEOF);
         return new FT_Data(memAddress(container), container);
     }
 
@@ -145,7 +143,7 @@ public class FT_Data extends Struct<FT_Data> implements NativeResource {
      * @param capacity the buffer capacity
      */
     public static FT_Data.Buffer create(int capacity) {
-        ByteBuffer container = __create(capacity, SIZEOF);
+        var container = __create(capacity, SIZEOF);
         return new Buffer(memAddress(container), container, -1, 0, capacity, capacity);
     }
 
@@ -206,11 +204,14 @@ public class FT_Data extends Struct<FT_Data> implements NativeResource {
 
     /** Unsafe version of {@link #pointer() pointer}. */
     public static ByteBuffer npointer(long struct) { return memByteBuffer(memGetAddress(struct + FT_Data.POINTER), nlength(struct)); }
-    /** Unsafe version of {@link #length}. */
+    /** Unsafe version of {@link #length() length}. */
     public static int nlength(long struct) { return memGetInt(struct + FT_Data.LENGTH); }
 
     /** Unsafe version of {@link #pointer(ByteBuffer) pointer}. */
-    public static void npointer(long struct, ByteBuffer value) { memPutAddress(struct + FT_Data.POINTER, memAddress(value)); nlength(struct, value.remaining()); }
+    public static void npointer(long struct, ByteBuffer value) {
+        memPutAddress(struct + FT_Data.POINTER, memAddress(value));
+        nlength(struct, value.remaining());
+    }
     /** Sets the specified value to the {@code length} field of the specified {@code struct}. */
     public static void nlength(long struct, int value) { memPutInt(struct + FT_Data.LENGTH, value); }
 
@@ -267,11 +268,9 @@ public class FT_Data extends Struct<FT_Data> implements NativeResource {
         }
 
         /** @return a {@link ByteBuffer} view of the data pointed to by the {@code pointer} field. */
-        @NativeType("FT_Byte const *")
-        public ByteBuffer pointer() { return FT_Data.npointer(address()); }
+        public @NativeType("FT_Byte const *") ByteBuffer pointer() { return FT_Data.npointer(address()); }
         /** @return the value of the {@code length} field. */
-        @NativeType("FT_UInt")
-        public int length() { return FT_Data.nlength(address()); }
+        public @NativeType("FT_UInt") int length() { return FT_Data.nlength(address()); }
 
         /** Sets the address of the specified {@link ByteBuffer} to the {@code pointer} field. */
         public FT_Data.Buffer pointer(@NativeType("FT_Byte const *") ByteBuffer value) { FT_Data.npointer(address(), value); return this; }

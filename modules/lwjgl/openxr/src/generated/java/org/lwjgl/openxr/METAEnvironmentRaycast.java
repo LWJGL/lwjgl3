@@ -7,15 +7,28 @@ package org.lwjgl.openxr;
 
 import org.jspecify.annotations.*;
 
+import java.lang.foreign.*;
 import java.nio.*;
 
 import org.lwjgl.system.*;
+import org.lwjgl.system.ffm.*;
 
 import static org.lwjgl.system.Checks.*;
-import static org.lwjgl.system.JNI.*;
 import static org.lwjgl.system.MemoryUtil.*;
+import static org.lwjgl.system.ffm.FFM.*;
 
 public class METAEnvironmentRaycast {
+
+    public static final Binding $ = ffmGenerate(Binding.class, XR.LIBRARY_CONFIG);
+
+    @FFMFunctionAddress
+    @FFMPrefix("xr")
+    public interface Binding {
+        int CreateEnvironmentRaycasterAsyncMETA(MemorySegment __functionAddress, @FFMPointer long session, @FFMNullable @FFMPointer long info, @FFMPointer long future);
+        int CreateEnvironmentRaycasterCompleteMETA(MemorySegment __functionAddress, @FFMPointer long session, long future, @FFMPointer long completion);
+        int DestroyEnvironmentRaycasterMETA(MemorySegment __functionAddress, @FFMPointer long environmentRaycaster);
+        int PerformEnvironmentRaycastMETA(MemorySegment __functionAddress, @FFMPointer long environmentRaycaster, @FFMPointer long info, @FFMPointer long hitPoint);
+    }
 
     public static final int XR_META_environment_raycast_SPEC_VERSION = 1;
 
@@ -47,16 +60,12 @@ public class METAEnvironmentRaycast {
 
     /** {@code XrResult xrCreateEnvironmentRaycasterAsyncMETA(XrSession session, XrEnvironmentRaycasterCreateInfoMETA const * info, XrFutureEXT * future)} */
     public static int nxrCreateEnvironmentRaycasterAsyncMETA(XrSession session, long info, long future) {
-        long __functionAddress = session.getCapabilities().xrCreateEnvironmentRaycasterAsyncMETA;
-        if (CHECKS) {
-            check(__functionAddress);
-        }
-        return callPPPI(session.address(), info, future, __functionAddress);
+        var __functionAddress = session.capabilities().xrCreateEnvironmentRaycasterAsyncMETA;
+        return $.CreateEnvironmentRaycasterAsyncMETA(__functionAddress, session.address(), info, future);
     }
 
     /** {@code XrResult xrCreateEnvironmentRaycasterAsyncMETA(XrSession session, XrEnvironmentRaycasterCreateInfoMETA const * info, XrFutureEXT * future)} */
-    @NativeType("XrResult")
-    public static int xrCreateEnvironmentRaycasterAsyncMETA(XrSession session, @NativeType("XrEnvironmentRaycasterCreateInfoMETA const *") @Nullable XrEnvironmentRaycasterCreateInfoMETA info, @NativeType("XrFutureEXT *") LongBuffer future) {
+    public static @NativeType("XrResult") int xrCreateEnvironmentRaycasterAsyncMETA(XrSession session, @Nullable @NativeType("XrEnvironmentRaycasterCreateInfoMETA const *") XrEnvironmentRaycasterCreateInfoMETA info, @NativeType("XrFutureEXT *") LongBuffer future) {
         if (CHECKS) {
             check(future, 1);
         }
@@ -67,46 +76,36 @@ public class METAEnvironmentRaycast {
 
     /** {@code XrResult xrCreateEnvironmentRaycasterCompleteMETA(XrSession session, XrFutureEXT future, XrEnvironmentRaycasterCreateCompletionMETA * completion)} */
     public static int nxrCreateEnvironmentRaycasterCompleteMETA(XrSession session, long future, long completion) {
-        long __functionAddress = session.getCapabilities().xrCreateEnvironmentRaycasterCompleteMETA;
-        if (CHECKS) {
-            check(__functionAddress);
-        }
-        return callPJPI(session.address(), future, completion, __functionAddress);
+        var __functionAddress = session.capabilities().xrCreateEnvironmentRaycasterCompleteMETA;
+        return $.CreateEnvironmentRaycasterCompleteMETA(__functionAddress, session.address(), future, completion);
     }
 
     /** {@code XrResult xrCreateEnvironmentRaycasterCompleteMETA(XrSession session, XrFutureEXT future, XrEnvironmentRaycasterCreateCompletionMETA * completion)} */
-    @NativeType("XrResult")
-    public static int xrCreateEnvironmentRaycasterCompleteMETA(XrSession session, @NativeType("XrFutureEXT") long future, @NativeType("XrEnvironmentRaycasterCreateCompletionMETA *") XrEnvironmentRaycasterCreateCompletionMETA completion) {
+    public static @NativeType("XrResult") int xrCreateEnvironmentRaycasterCompleteMETA(XrSession session, @NativeType("XrFutureEXT") long future, @NativeType("XrEnvironmentRaycasterCreateCompletionMETA *") XrEnvironmentRaycasterCreateCompletionMETA completion) {
         return nxrCreateEnvironmentRaycasterCompleteMETA(session, future, completion.address());
     }
 
     // --- [ xrDestroyEnvironmentRaycasterMETA ] ---
 
     /** {@code XrResult xrDestroyEnvironmentRaycasterMETA(XrEnvironmentRaycasterMETA environmentRaycaster)} */
-    @NativeType("XrResult")
-    public static int xrDestroyEnvironmentRaycasterMETA(XrEnvironmentRaycasterMETA environmentRaycaster) {
-        long __functionAddress = environmentRaycaster.getCapabilities().xrDestroyEnvironmentRaycasterMETA;
-        if (CHECKS) {
-            check(__functionAddress);
-        }
-        return callPI(environmentRaycaster.address(), __functionAddress);
+    public static @NativeType("XrResult") int xrDestroyEnvironmentRaycasterMETA(XrEnvironmentRaycasterMETA environmentRaycaster) {
+        var __functionAddress = environmentRaycaster.capabilities().xrDestroyEnvironmentRaycasterMETA;
+        return $.DestroyEnvironmentRaycasterMETA(__functionAddress, environmentRaycaster.address());
     }
 
     // --- [ xrPerformEnvironmentRaycastMETA ] ---
 
     /** {@code XrResult xrPerformEnvironmentRaycastMETA(XrEnvironmentRaycasterMETA environmentRaycaster, XrEnvironmentRaycastHitGetInfoMETA const * info, XrEnvironmentRaycastHitMETA * hitPoint)} */
     public static int nxrPerformEnvironmentRaycastMETA(XrEnvironmentRaycasterMETA environmentRaycaster, long info, long hitPoint) {
-        long __functionAddress = environmentRaycaster.getCapabilities().xrPerformEnvironmentRaycastMETA;
+        var __functionAddress = environmentRaycaster.capabilities().xrPerformEnvironmentRaycastMETA;
         if (CHECKS) {
-            check(__functionAddress);
             XrEnvironmentRaycastHitGetInfoMETA.validate(info);
         }
-        return callPPPI(environmentRaycaster.address(), info, hitPoint, __functionAddress);
+        return $.PerformEnvironmentRaycastMETA(__functionAddress, environmentRaycaster.address(), info, hitPoint);
     }
 
     /** {@code XrResult xrPerformEnvironmentRaycastMETA(XrEnvironmentRaycasterMETA environmentRaycaster, XrEnvironmentRaycastHitGetInfoMETA const * info, XrEnvironmentRaycastHitMETA * hitPoint)} */
-    @NativeType("XrResult")
-    public static int xrPerformEnvironmentRaycastMETA(XrEnvironmentRaycasterMETA environmentRaycaster, @NativeType("XrEnvironmentRaycastHitGetInfoMETA const *") XrEnvironmentRaycastHitGetInfoMETA info, @NativeType("XrEnvironmentRaycastHitMETA *") XrEnvironmentRaycastHitMETA hitPoint) {
+    public static @NativeType("XrResult") int xrPerformEnvironmentRaycastMETA(XrEnvironmentRaycasterMETA environmentRaycaster, @NativeType("XrEnvironmentRaycastHitGetInfoMETA const *") XrEnvironmentRaycastHitGetInfoMETA info, @NativeType("XrEnvironmentRaycastHitMETA *") XrEnvironmentRaycastHitMETA hitPoint) {
         return nxrPerformEnvironmentRaycastMETA(environmentRaycaster, info.address(), hitPoint.address());
     }
 

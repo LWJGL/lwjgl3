@@ -14,7 +14,6 @@ import org.lwjgl.system.*;
 
 import static org.lwjgl.system.Checks.*;
 import static org.lwjgl.system.MemoryUtil.*;
-import static org.lwjgl.system.MemoryStack.*;
 
 /**
  * <pre><code>
@@ -41,7 +40,7 @@ public class VkMemoryRangeBarriersInfoKHR extends Struct<VkMemoryRangeBarriersIn
         PMEMORYRANGEBARRIERS;
 
     static {
-        Layout layout = __struct(
+        var layout = __struct(
             __member(4),
             __member(POINTER_SIZE),
             __member(4),
@@ -73,24 +72,21 @@ public class VkMemoryRangeBarriersInfoKHR extends Struct<VkMemoryRangeBarriersIn
      * <p>The created instance holds a strong reference to the container object.</p>
      */
     public VkMemoryRangeBarriersInfoKHR(ByteBuffer container) {
-        super(memAddress(container), __checkContainer(container, SIZEOF));
+        __checkContainer(container, SIZEOF);
+        super(memAddress(container), container);
     }
 
     @Override
     public int sizeof() { return SIZEOF; }
 
     /** @return the value of the {@code sType} field. */
-    @NativeType("VkStructureType")
-    public int sType() { return nsType(address()); }
+    public @NativeType("VkStructureType") int sType() { return nsType(address()); }
     /** @return the value of the {@code pNext} field. */
-    @NativeType("void const *")
-    public long pNext() { return npNext(address()); }
+    public @NativeType("void const *") long pNext() { return npNext(address()); }
     /** @return the value of the {@code memoryRangeBarrierCount} field. */
-    @NativeType("uint32_t")
-    public int memoryRangeBarrierCount() { return nmemoryRangeBarrierCount(address()); }
+    public @NativeType("uint32_t") int memoryRangeBarrierCount() { return nmemoryRangeBarrierCount(address()); }
     /** @return a {@link VkMemoryRangeBarrierKHR.Buffer} view of the struct array pointed to by the {@code pMemoryRangeBarriers} field. */
-    @NativeType("VkMemoryRangeBarrierKHR const *")
-    public VkMemoryRangeBarrierKHR.@Nullable Buffer pMemoryRangeBarriers() { return npMemoryRangeBarriers(address()); }
+    public @NativeType("VkMemoryRangeBarrierKHR const *") VkMemoryRangeBarrierKHR.@Nullable Buffer pMemoryRangeBarriers() { return npMemoryRangeBarriers(address()); }
 
     /** Sets the specified value to the {@code sType} field. */
     public VkMemoryRangeBarriersInfoKHR sType(@NativeType("VkStructureType") int value) { nsType(address(), value); return this; }
@@ -112,7 +108,6 @@ public class VkMemoryRangeBarriersInfoKHR extends Struct<VkMemoryRangeBarriersIn
         sType(sType);
         pNext(pNext);
         pMemoryRangeBarriers(pMemoryRangeBarriers);
-
         return this;
     }
 
@@ -142,7 +137,7 @@ public class VkMemoryRangeBarriersInfoKHR extends Struct<VkMemoryRangeBarriersIn
 
     /** Returns a new {@code VkMemoryRangeBarriersInfoKHR} instance allocated with {@link BufferUtils}. */
     public static VkMemoryRangeBarriersInfoKHR create() {
-        ByteBuffer container = BufferUtils.createByteBuffer(SIZEOF);
+        var container = BufferUtils.createByteBuffer(SIZEOF);
         return new VkMemoryRangeBarriersInfoKHR(memAddress(container), container);
     }
 
@@ -180,7 +175,7 @@ public class VkMemoryRangeBarriersInfoKHR extends Struct<VkMemoryRangeBarriersIn
      * @param capacity the buffer capacity
      */
     public static VkMemoryRangeBarriersInfoKHR.Buffer create(int capacity) {
-        ByteBuffer container = __create(capacity, SIZEOF);
+        var container = __create(capacity, SIZEOF);
         return new Buffer(memAddress(container), container, -1, 0, capacity, capacity);
     }
 
@@ -239,13 +234,13 @@ public class VkMemoryRangeBarriersInfoKHR extends Struct<VkMemoryRangeBarriersIn
 
     // -----------------------------------
 
-    /** Unsafe version of {@link #sType}. */
+    /** Unsafe version of {@link #sType() sType}. */
     public static int nsType(long struct) { return memGetInt(struct + VkMemoryRangeBarriersInfoKHR.STYPE); }
-    /** Unsafe version of {@link #pNext}. */
+    /** Unsafe version of {@link #pNext() pNext}. */
     public static long npNext(long struct) { return memGetAddress(struct + VkMemoryRangeBarriersInfoKHR.PNEXT); }
-    /** Unsafe version of {@link #memoryRangeBarrierCount}. */
+    /** Unsafe version of {@link #memoryRangeBarrierCount() memoryRangeBarrierCount}. */
     public static int nmemoryRangeBarrierCount(long struct) { return memGetInt(struct + VkMemoryRangeBarriersInfoKHR.MEMORYRANGEBARRIERCOUNT); }
-    /** Unsafe version of {@link #pMemoryRangeBarriers}. */
+    /** Unsafe version of {@link #pMemoryRangeBarriers() pMemoryRangeBarriers}. */
     public static VkMemoryRangeBarrierKHR.@Nullable Buffer npMemoryRangeBarriers(long struct) { return VkMemoryRangeBarrierKHR.createSafe(memGetAddress(struct + VkMemoryRangeBarriersInfoKHR.PMEMORYRANGEBARRIERS), nmemoryRangeBarrierCount(struct)); }
 
     /** Unsafe version of {@link #sType(int) sType}. */
@@ -255,7 +250,10 @@ public class VkMemoryRangeBarriersInfoKHR extends Struct<VkMemoryRangeBarriersIn
     /** Sets the specified value to the {@code memoryRangeBarrierCount} field of the specified {@code struct}. */
     public static void nmemoryRangeBarrierCount(long struct, int value) { memPutInt(struct + VkMemoryRangeBarriersInfoKHR.MEMORYRANGEBARRIERCOUNT, value); }
     /** Unsafe version of {@link #pMemoryRangeBarriers(VkMemoryRangeBarrierKHR.Buffer) pMemoryRangeBarriers}. */
-    public static void npMemoryRangeBarriers(long struct, VkMemoryRangeBarrierKHR.@Nullable Buffer value) { memPutAddress(struct + VkMemoryRangeBarriersInfoKHR.PMEMORYRANGEBARRIERS, memAddressSafe(value)); nmemoryRangeBarrierCount(struct, value == null ? 0 : value.remaining()); }
+    public static void npMemoryRangeBarriers(long struct, VkMemoryRangeBarrierKHR.@Nullable Buffer value) {
+        memPutAddress(struct + VkMemoryRangeBarriersInfoKHR.PMEMORYRANGEBARRIERS, memAddressSafe(value));
+        nmemoryRangeBarrierCount(struct, value == null ? 0 : value.remaining());
+    }
 
     /**
      * Validates pointer members that should not be {@code NULL}.
@@ -312,17 +310,13 @@ public class VkMemoryRangeBarriersInfoKHR extends Struct<VkMemoryRangeBarriersIn
         }
 
         /** @return the value of the {@code sType} field. */
-        @NativeType("VkStructureType")
-        public int sType() { return VkMemoryRangeBarriersInfoKHR.nsType(address()); }
+        public @NativeType("VkStructureType") int sType() { return VkMemoryRangeBarriersInfoKHR.nsType(address()); }
         /** @return the value of the {@code pNext} field. */
-        @NativeType("void const *")
-        public long pNext() { return VkMemoryRangeBarriersInfoKHR.npNext(address()); }
+        public @NativeType("void const *") long pNext() { return VkMemoryRangeBarriersInfoKHR.npNext(address()); }
         /** @return the value of the {@code memoryRangeBarrierCount} field. */
-        @NativeType("uint32_t")
-        public int memoryRangeBarrierCount() { return VkMemoryRangeBarriersInfoKHR.nmemoryRangeBarrierCount(address()); }
+        public @NativeType("uint32_t") int memoryRangeBarrierCount() { return VkMemoryRangeBarriersInfoKHR.nmemoryRangeBarrierCount(address()); }
         /** @return a {@link VkMemoryRangeBarrierKHR.Buffer} view of the struct array pointed to by the {@code pMemoryRangeBarriers} field. */
-        @NativeType("VkMemoryRangeBarrierKHR const *")
-        public VkMemoryRangeBarrierKHR.@Nullable Buffer pMemoryRangeBarriers() { return VkMemoryRangeBarriersInfoKHR.npMemoryRangeBarriers(address()); }
+        public @NativeType("VkMemoryRangeBarrierKHR const *") VkMemoryRangeBarrierKHR.@Nullable Buffer pMemoryRangeBarriers() { return VkMemoryRangeBarriersInfoKHR.npMemoryRangeBarriers(address()); }
 
         /** Sets the specified value to the {@code sType} field. */
         public VkMemoryRangeBarriersInfoKHR.Buffer sType(@NativeType("VkStructureType") int value) { VkMemoryRangeBarriersInfoKHR.nsType(address(), value); return this; }

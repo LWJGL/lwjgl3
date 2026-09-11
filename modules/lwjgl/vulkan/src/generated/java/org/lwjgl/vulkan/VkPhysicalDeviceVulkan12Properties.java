@@ -13,8 +13,6 @@ import org.lwjgl.*;
 import org.lwjgl.system.*;
 
 import static org.lwjgl.system.MemoryUtil.*;
-import static org.lwjgl.system.MemoryStack.*;
-
 import static org.lwjgl.vulkan.VK12.*;
 
 /**
@@ -144,7 +142,7 @@ public class VkPhysicalDeviceVulkan12Properties extends Struct<VkPhysicalDeviceV
     static {
         VkConformanceVersion.createSafe(NULL);
 
-        Layout layout = __struct(
+        var layout = __struct(
             __member(4),
             __member(POINTER_SIZE),
             __member(4),
@@ -276,179 +274,125 @@ public class VkPhysicalDeviceVulkan12Properties extends Struct<VkPhysicalDeviceV
      * <p>The created instance holds a strong reference to the container object.</p>
      */
     public VkPhysicalDeviceVulkan12Properties(ByteBuffer container) {
-        super(memAddress(container), __checkContainer(container, SIZEOF));
+        __checkContainer(container, SIZEOF);
+        super(memAddress(container), container);
     }
 
     @Override
     public int sizeof() { return SIZEOF; }
 
     /** @return the value of the {@code sType} field. */
-    @NativeType("VkStructureType")
-    public int sType() { return nsType(address()); }
+    public @NativeType("VkStructureType") int sType() { return nsType(address()); }
     /** @return the value of the {@code pNext} field. */
-    @NativeType("void *")
-    public long pNext() { return npNext(address()); }
+    public @NativeType("void *") long pNext() { return npNext(address()); }
     /** @return the value of the {@code driverID} field. */
-    @NativeType("VkDriverId")
-    public int driverID() { return ndriverID(address()); }
+    public @NativeType("VkDriverId") int driverID() { return ndriverID(address()); }
     /** @return a {@link ByteBuffer} view of the {@code driverName} field. */
-    @NativeType("char[VK_MAX_DRIVER_NAME_SIZE]")
-    public ByteBuffer driverName() { return ndriverName(address()); }
+    public @NativeType("char[VK_MAX_DRIVER_NAME_SIZE]") ByteBuffer driverName() { return ndriverName(address()); }
     /** @return the null-terminated string stored in the {@code driverName} field. */
-    @NativeType("char[VK_MAX_DRIVER_NAME_SIZE]")
-    public String driverNameString() { return ndriverNameString(address()); }
+    public @NativeType("char[VK_MAX_DRIVER_NAME_SIZE]") String driverNameString() { return ndriverNameString(address()); }
     /** @return a {@link ByteBuffer} view of the {@code driverInfo} field. */
-    @NativeType("char[VK_MAX_DRIVER_INFO_SIZE]")
-    public ByteBuffer driverInfo() { return ndriverInfo(address()); }
+    public @NativeType("char[VK_MAX_DRIVER_INFO_SIZE]") ByteBuffer driverInfo() { return ndriverInfo(address()); }
     /** @return the null-terminated string stored in the {@code driverInfo} field. */
-    @NativeType("char[VK_MAX_DRIVER_INFO_SIZE]")
-    public String driverInfoString() { return ndriverInfoString(address()); }
+    public @NativeType("char[VK_MAX_DRIVER_INFO_SIZE]") String driverInfoString() { return ndriverInfoString(address()); }
     /** @return a {@link VkConformanceVersion} view of the {@code conformanceVersion} field. */
     public VkConformanceVersion conformanceVersion() { return nconformanceVersion(address()); }
     /** @return the value of the {@code denormBehaviorIndependence} field. */
-    @NativeType("VkShaderFloatControlsIndependence")
-    public int denormBehaviorIndependence() { return ndenormBehaviorIndependence(address()); }
+    public @NativeType("VkShaderFloatControlsIndependence") int denormBehaviorIndependence() { return ndenormBehaviorIndependence(address()); }
     /** @return the value of the {@code roundingModeIndependence} field. */
-    @NativeType("VkShaderFloatControlsIndependence")
-    public int roundingModeIndependence() { return nroundingModeIndependence(address()); }
+    public @NativeType("VkShaderFloatControlsIndependence") int roundingModeIndependence() { return nroundingModeIndependence(address()); }
     /** @return the value of the {@code shaderSignedZeroInfNanPreserveFloat16} field. */
-    @NativeType("VkBool32")
-    public boolean shaderSignedZeroInfNanPreserveFloat16() { return nshaderSignedZeroInfNanPreserveFloat16(address()) != 0; }
+    public @NativeType("VkBool32") boolean shaderSignedZeroInfNanPreserveFloat16() { return nshaderSignedZeroInfNanPreserveFloat16(address()) != 0; }
     /** @return the value of the {@code shaderSignedZeroInfNanPreserveFloat32} field. */
-    @NativeType("VkBool32")
-    public boolean shaderSignedZeroInfNanPreserveFloat32() { return nshaderSignedZeroInfNanPreserveFloat32(address()) != 0; }
+    public @NativeType("VkBool32") boolean shaderSignedZeroInfNanPreserveFloat32() { return nshaderSignedZeroInfNanPreserveFloat32(address()) != 0; }
     /** @return the value of the {@code shaderSignedZeroInfNanPreserveFloat64} field. */
-    @NativeType("VkBool32")
-    public boolean shaderSignedZeroInfNanPreserveFloat64() { return nshaderSignedZeroInfNanPreserveFloat64(address()) != 0; }
+    public @NativeType("VkBool32") boolean shaderSignedZeroInfNanPreserveFloat64() { return nshaderSignedZeroInfNanPreserveFloat64(address()) != 0; }
     /** @return the value of the {@code shaderDenormPreserveFloat16} field. */
-    @NativeType("VkBool32")
-    public boolean shaderDenormPreserveFloat16() { return nshaderDenormPreserveFloat16(address()) != 0; }
+    public @NativeType("VkBool32") boolean shaderDenormPreserveFloat16() { return nshaderDenormPreserveFloat16(address()) != 0; }
     /** @return the value of the {@code shaderDenormPreserveFloat32} field. */
-    @NativeType("VkBool32")
-    public boolean shaderDenormPreserveFloat32() { return nshaderDenormPreserveFloat32(address()) != 0; }
+    public @NativeType("VkBool32") boolean shaderDenormPreserveFloat32() { return nshaderDenormPreserveFloat32(address()) != 0; }
     /** @return the value of the {@code shaderDenormPreserveFloat64} field. */
-    @NativeType("VkBool32")
-    public boolean shaderDenormPreserveFloat64() { return nshaderDenormPreserveFloat64(address()) != 0; }
+    public @NativeType("VkBool32") boolean shaderDenormPreserveFloat64() { return nshaderDenormPreserveFloat64(address()) != 0; }
     /** @return the value of the {@code shaderDenormFlushToZeroFloat16} field. */
-    @NativeType("VkBool32")
-    public boolean shaderDenormFlushToZeroFloat16() { return nshaderDenormFlushToZeroFloat16(address()) != 0; }
+    public @NativeType("VkBool32") boolean shaderDenormFlushToZeroFloat16() { return nshaderDenormFlushToZeroFloat16(address()) != 0; }
     /** @return the value of the {@code shaderDenormFlushToZeroFloat32} field. */
-    @NativeType("VkBool32")
-    public boolean shaderDenormFlushToZeroFloat32() { return nshaderDenormFlushToZeroFloat32(address()) != 0; }
+    public @NativeType("VkBool32") boolean shaderDenormFlushToZeroFloat32() { return nshaderDenormFlushToZeroFloat32(address()) != 0; }
     /** @return the value of the {@code shaderDenormFlushToZeroFloat64} field. */
-    @NativeType("VkBool32")
-    public boolean shaderDenormFlushToZeroFloat64() { return nshaderDenormFlushToZeroFloat64(address()) != 0; }
+    public @NativeType("VkBool32") boolean shaderDenormFlushToZeroFloat64() { return nshaderDenormFlushToZeroFloat64(address()) != 0; }
     /** @return the value of the {@code shaderRoundingModeRTEFloat16} field. */
-    @NativeType("VkBool32")
-    public boolean shaderRoundingModeRTEFloat16() { return nshaderRoundingModeRTEFloat16(address()) != 0; }
+    public @NativeType("VkBool32") boolean shaderRoundingModeRTEFloat16() { return nshaderRoundingModeRTEFloat16(address()) != 0; }
     /** @return the value of the {@code shaderRoundingModeRTEFloat32} field. */
-    @NativeType("VkBool32")
-    public boolean shaderRoundingModeRTEFloat32() { return nshaderRoundingModeRTEFloat32(address()) != 0; }
+    public @NativeType("VkBool32") boolean shaderRoundingModeRTEFloat32() { return nshaderRoundingModeRTEFloat32(address()) != 0; }
     /** @return the value of the {@code shaderRoundingModeRTEFloat64} field. */
-    @NativeType("VkBool32")
-    public boolean shaderRoundingModeRTEFloat64() { return nshaderRoundingModeRTEFloat64(address()) != 0; }
+    public @NativeType("VkBool32") boolean shaderRoundingModeRTEFloat64() { return nshaderRoundingModeRTEFloat64(address()) != 0; }
     /** @return the value of the {@code shaderRoundingModeRTZFloat16} field. */
-    @NativeType("VkBool32")
-    public boolean shaderRoundingModeRTZFloat16() { return nshaderRoundingModeRTZFloat16(address()) != 0; }
+    public @NativeType("VkBool32") boolean shaderRoundingModeRTZFloat16() { return nshaderRoundingModeRTZFloat16(address()) != 0; }
     /** @return the value of the {@code shaderRoundingModeRTZFloat32} field. */
-    @NativeType("VkBool32")
-    public boolean shaderRoundingModeRTZFloat32() { return nshaderRoundingModeRTZFloat32(address()) != 0; }
+    public @NativeType("VkBool32") boolean shaderRoundingModeRTZFloat32() { return nshaderRoundingModeRTZFloat32(address()) != 0; }
     /** @return the value of the {@code shaderRoundingModeRTZFloat64} field. */
-    @NativeType("VkBool32")
-    public boolean shaderRoundingModeRTZFloat64() { return nshaderRoundingModeRTZFloat64(address()) != 0; }
+    public @NativeType("VkBool32") boolean shaderRoundingModeRTZFloat64() { return nshaderRoundingModeRTZFloat64(address()) != 0; }
     /** @return the value of the {@code maxUpdateAfterBindDescriptorsInAllPools} field. */
-    @NativeType("uint32_t")
-    public int maxUpdateAfterBindDescriptorsInAllPools() { return nmaxUpdateAfterBindDescriptorsInAllPools(address()); }
+    public @NativeType("uint32_t") int maxUpdateAfterBindDescriptorsInAllPools() { return nmaxUpdateAfterBindDescriptorsInAllPools(address()); }
     /** @return the value of the {@code shaderUniformBufferArrayNonUniformIndexingNative} field. */
-    @NativeType("VkBool32")
-    public boolean shaderUniformBufferArrayNonUniformIndexingNative() { return nshaderUniformBufferArrayNonUniformIndexingNative(address()) != 0; }
+    public @NativeType("VkBool32") boolean shaderUniformBufferArrayNonUniformIndexingNative() { return nshaderUniformBufferArrayNonUniformIndexingNative(address()) != 0; }
     /** @return the value of the {@code shaderSampledImageArrayNonUniformIndexingNative} field. */
-    @NativeType("VkBool32")
-    public boolean shaderSampledImageArrayNonUniformIndexingNative() { return nshaderSampledImageArrayNonUniformIndexingNative(address()) != 0; }
+    public @NativeType("VkBool32") boolean shaderSampledImageArrayNonUniformIndexingNative() { return nshaderSampledImageArrayNonUniformIndexingNative(address()) != 0; }
     /** @return the value of the {@code shaderStorageBufferArrayNonUniformIndexingNative} field. */
-    @NativeType("VkBool32")
-    public boolean shaderStorageBufferArrayNonUniformIndexingNative() { return nshaderStorageBufferArrayNonUniformIndexingNative(address()) != 0; }
+    public @NativeType("VkBool32") boolean shaderStorageBufferArrayNonUniformIndexingNative() { return nshaderStorageBufferArrayNonUniformIndexingNative(address()) != 0; }
     /** @return the value of the {@code shaderStorageImageArrayNonUniformIndexingNative} field. */
-    @NativeType("VkBool32")
-    public boolean shaderStorageImageArrayNonUniformIndexingNative() { return nshaderStorageImageArrayNonUniformIndexingNative(address()) != 0; }
+    public @NativeType("VkBool32") boolean shaderStorageImageArrayNonUniformIndexingNative() { return nshaderStorageImageArrayNonUniformIndexingNative(address()) != 0; }
     /** @return the value of the {@code shaderInputAttachmentArrayNonUniformIndexingNative} field. */
-    @NativeType("VkBool32")
-    public boolean shaderInputAttachmentArrayNonUniformIndexingNative() { return nshaderInputAttachmentArrayNonUniformIndexingNative(address()) != 0; }
+    public @NativeType("VkBool32") boolean shaderInputAttachmentArrayNonUniformIndexingNative() { return nshaderInputAttachmentArrayNonUniformIndexingNative(address()) != 0; }
     /** @return the value of the {@code robustBufferAccessUpdateAfterBind} field. */
-    @NativeType("VkBool32")
-    public boolean robustBufferAccessUpdateAfterBind() { return nrobustBufferAccessUpdateAfterBind(address()) != 0; }
+    public @NativeType("VkBool32") boolean robustBufferAccessUpdateAfterBind() { return nrobustBufferAccessUpdateAfterBind(address()) != 0; }
     /** @return the value of the {@code quadDivergentImplicitLod} field. */
-    @NativeType("VkBool32")
-    public boolean quadDivergentImplicitLod() { return nquadDivergentImplicitLod(address()) != 0; }
+    public @NativeType("VkBool32") boolean quadDivergentImplicitLod() { return nquadDivergentImplicitLod(address()) != 0; }
     /** @return the value of the {@code maxPerStageDescriptorUpdateAfterBindSamplers} field. */
-    @NativeType("uint32_t")
-    public int maxPerStageDescriptorUpdateAfterBindSamplers() { return nmaxPerStageDescriptorUpdateAfterBindSamplers(address()); }
+    public @NativeType("uint32_t") int maxPerStageDescriptorUpdateAfterBindSamplers() { return nmaxPerStageDescriptorUpdateAfterBindSamplers(address()); }
     /** @return the value of the {@code maxPerStageDescriptorUpdateAfterBindUniformBuffers} field. */
-    @NativeType("uint32_t")
-    public int maxPerStageDescriptorUpdateAfterBindUniformBuffers() { return nmaxPerStageDescriptorUpdateAfterBindUniformBuffers(address()); }
+    public @NativeType("uint32_t") int maxPerStageDescriptorUpdateAfterBindUniformBuffers() { return nmaxPerStageDescriptorUpdateAfterBindUniformBuffers(address()); }
     /** @return the value of the {@code maxPerStageDescriptorUpdateAfterBindStorageBuffers} field. */
-    @NativeType("uint32_t")
-    public int maxPerStageDescriptorUpdateAfterBindStorageBuffers() { return nmaxPerStageDescriptorUpdateAfterBindStorageBuffers(address()); }
+    public @NativeType("uint32_t") int maxPerStageDescriptorUpdateAfterBindStorageBuffers() { return nmaxPerStageDescriptorUpdateAfterBindStorageBuffers(address()); }
     /** @return the value of the {@code maxPerStageDescriptorUpdateAfterBindSampledImages} field. */
-    @NativeType("uint32_t")
-    public int maxPerStageDescriptorUpdateAfterBindSampledImages() { return nmaxPerStageDescriptorUpdateAfterBindSampledImages(address()); }
+    public @NativeType("uint32_t") int maxPerStageDescriptorUpdateAfterBindSampledImages() { return nmaxPerStageDescriptorUpdateAfterBindSampledImages(address()); }
     /** @return the value of the {@code maxPerStageDescriptorUpdateAfterBindStorageImages} field. */
-    @NativeType("uint32_t")
-    public int maxPerStageDescriptorUpdateAfterBindStorageImages() { return nmaxPerStageDescriptorUpdateAfterBindStorageImages(address()); }
+    public @NativeType("uint32_t") int maxPerStageDescriptorUpdateAfterBindStorageImages() { return nmaxPerStageDescriptorUpdateAfterBindStorageImages(address()); }
     /** @return the value of the {@code maxPerStageDescriptorUpdateAfterBindInputAttachments} field. */
-    @NativeType("uint32_t")
-    public int maxPerStageDescriptorUpdateAfterBindInputAttachments() { return nmaxPerStageDescriptorUpdateAfterBindInputAttachments(address()); }
+    public @NativeType("uint32_t") int maxPerStageDescriptorUpdateAfterBindInputAttachments() { return nmaxPerStageDescriptorUpdateAfterBindInputAttachments(address()); }
     /** @return the value of the {@code maxPerStageUpdateAfterBindResources} field. */
-    @NativeType("uint32_t")
-    public int maxPerStageUpdateAfterBindResources() { return nmaxPerStageUpdateAfterBindResources(address()); }
+    public @NativeType("uint32_t") int maxPerStageUpdateAfterBindResources() { return nmaxPerStageUpdateAfterBindResources(address()); }
     /** @return the value of the {@code maxDescriptorSetUpdateAfterBindSamplers} field. */
-    @NativeType("uint32_t")
-    public int maxDescriptorSetUpdateAfterBindSamplers() { return nmaxDescriptorSetUpdateAfterBindSamplers(address()); }
+    public @NativeType("uint32_t") int maxDescriptorSetUpdateAfterBindSamplers() { return nmaxDescriptorSetUpdateAfterBindSamplers(address()); }
     /** @return the value of the {@code maxDescriptorSetUpdateAfterBindUniformBuffers} field. */
-    @NativeType("uint32_t")
-    public int maxDescriptorSetUpdateAfterBindUniformBuffers() { return nmaxDescriptorSetUpdateAfterBindUniformBuffers(address()); }
+    public @NativeType("uint32_t") int maxDescriptorSetUpdateAfterBindUniformBuffers() { return nmaxDescriptorSetUpdateAfterBindUniformBuffers(address()); }
     /** @return the value of the {@code maxDescriptorSetUpdateAfterBindUniformBuffersDynamic} field. */
-    @NativeType("uint32_t")
-    public int maxDescriptorSetUpdateAfterBindUniformBuffersDynamic() { return nmaxDescriptorSetUpdateAfterBindUniformBuffersDynamic(address()); }
+    public @NativeType("uint32_t") int maxDescriptorSetUpdateAfterBindUniformBuffersDynamic() { return nmaxDescriptorSetUpdateAfterBindUniformBuffersDynamic(address()); }
     /** @return the value of the {@code maxDescriptorSetUpdateAfterBindStorageBuffers} field. */
-    @NativeType("uint32_t")
-    public int maxDescriptorSetUpdateAfterBindStorageBuffers() { return nmaxDescriptorSetUpdateAfterBindStorageBuffers(address()); }
+    public @NativeType("uint32_t") int maxDescriptorSetUpdateAfterBindStorageBuffers() { return nmaxDescriptorSetUpdateAfterBindStorageBuffers(address()); }
     /** @return the value of the {@code maxDescriptorSetUpdateAfterBindStorageBuffersDynamic} field. */
-    @NativeType("uint32_t")
-    public int maxDescriptorSetUpdateAfterBindStorageBuffersDynamic() { return nmaxDescriptorSetUpdateAfterBindStorageBuffersDynamic(address()); }
+    public @NativeType("uint32_t") int maxDescriptorSetUpdateAfterBindStorageBuffersDynamic() { return nmaxDescriptorSetUpdateAfterBindStorageBuffersDynamic(address()); }
     /** @return the value of the {@code maxDescriptorSetUpdateAfterBindSampledImages} field. */
-    @NativeType("uint32_t")
-    public int maxDescriptorSetUpdateAfterBindSampledImages() { return nmaxDescriptorSetUpdateAfterBindSampledImages(address()); }
+    public @NativeType("uint32_t") int maxDescriptorSetUpdateAfterBindSampledImages() { return nmaxDescriptorSetUpdateAfterBindSampledImages(address()); }
     /** @return the value of the {@code maxDescriptorSetUpdateAfterBindStorageImages} field. */
-    @NativeType("uint32_t")
-    public int maxDescriptorSetUpdateAfterBindStorageImages() { return nmaxDescriptorSetUpdateAfterBindStorageImages(address()); }
+    public @NativeType("uint32_t") int maxDescriptorSetUpdateAfterBindStorageImages() { return nmaxDescriptorSetUpdateAfterBindStorageImages(address()); }
     /** @return the value of the {@code maxDescriptorSetUpdateAfterBindInputAttachments} field. */
-    @NativeType("uint32_t")
-    public int maxDescriptorSetUpdateAfterBindInputAttachments() { return nmaxDescriptorSetUpdateAfterBindInputAttachments(address()); }
+    public @NativeType("uint32_t") int maxDescriptorSetUpdateAfterBindInputAttachments() { return nmaxDescriptorSetUpdateAfterBindInputAttachments(address()); }
     /** @return the value of the {@code supportedDepthResolveModes} field. */
-    @NativeType("VkResolveModeFlags")
-    public int supportedDepthResolveModes() { return nsupportedDepthResolveModes(address()); }
+    public @NativeType("VkResolveModeFlags") int supportedDepthResolveModes() { return nsupportedDepthResolveModes(address()); }
     /** @return the value of the {@code supportedStencilResolveModes} field. */
-    @NativeType("VkResolveModeFlags")
-    public int supportedStencilResolveModes() { return nsupportedStencilResolveModes(address()); }
+    public @NativeType("VkResolveModeFlags") int supportedStencilResolveModes() { return nsupportedStencilResolveModes(address()); }
     /** @return the value of the {@code independentResolveNone} field. */
-    @NativeType("VkBool32")
-    public boolean independentResolveNone() { return nindependentResolveNone(address()) != 0; }
+    public @NativeType("VkBool32") boolean independentResolveNone() { return nindependentResolveNone(address()) != 0; }
     /** @return the value of the {@code independentResolve} field. */
-    @NativeType("VkBool32")
-    public boolean independentResolve() { return nindependentResolve(address()) != 0; }
+    public @NativeType("VkBool32") boolean independentResolve() { return nindependentResolve(address()) != 0; }
     /** @return the value of the {@code filterMinmaxSingleComponentFormats} field. */
-    @NativeType("VkBool32")
-    public boolean filterMinmaxSingleComponentFormats() { return nfilterMinmaxSingleComponentFormats(address()) != 0; }
+    public @NativeType("VkBool32") boolean filterMinmaxSingleComponentFormats() { return nfilterMinmaxSingleComponentFormats(address()) != 0; }
     /** @return the value of the {@code filterMinmaxImageComponentMapping} field. */
-    @NativeType("VkBool32")
-    public boolean filterMinmaxImageComponentMapping() { return nfilterMinmaxImageComponentMapping(address()) != 0; }
+    public @NativeType("VkBool32") boolean filterMinmaxImageComponentMapping() { return nfilterMinmaxImageComponentMapping(address()) != 0; }
     /** @return the value of the {@code maxTimelineSemaphoreValueDifference} field. */
-    @NativeType("uint64_t")
-    public long maxTimelineSemaphoreValueDifference() { return nmaxTimelineSemaphoreValueDifference(address()); }
+    public @NativeType("uint64_t") long maxTimelineSemaphoreValueDifference() { return nmaxTimelineSemaphoreValueDifference(address()); }
     /** @return the value of the {@code framebufferIntegerColorSampleCounts} field. */
-    @NativeType("VkSampleCountFlags")
-    public int framebufferIntegerColorSampleCounts() { return nframebufferIntegerColorSampleCounts(address()); }
+    public @NativeType("VkSampleCountFlags") int framebufferIntegerColorSampleCounts() { return nframebufferIntegerColorSampleCounts(address()); }
 
     /** Sets the specified value to the {@code sType} field. */
     public VkPhysicalDeviceVulkan12Properties sType(@NativeType("VkStructureType") int value) { nsType(address(), value); return this; }
@@ -464,7 +408,6 @@ public class VkPhysicalDeviceVulkan12Properties extends Struct<VkPhysicalDeviceV
     ) {
         sType(sType);
         pNext(pNext);
-
         return this;
     }
 
@@ -494,7 +437,7 @@ public class VkPhysicalDeviceVulkan12Properties extends Struct<VkPhysicalDeviceV
 
     /** Returns a new {@code VkPhysicalDeviceVulkan12Properties} instance allocated with {@link BufferUtils}. */
     public static VkPhysicalDeviceVulkan12Properties create() {
-        ByteBuffer container = BufferUtils.createByteBuffer(SIZEOF);
+        var container = BufferUtils.createByteBuffer(SIZEOF);
         return new VkPhysicalDeviceVulkan12Properties(memAddress(container), container);
     }
 
@@ -532,7 +475,7 @@ public class VkPhysicalDeviceVulkan12Properties extends Struct<VkPhysicalDeviceV
      * @param capacity the buffer capacity
      */
     public static VkPhysicalDeviceVulkan12Properties.Buffer create(int capacity) {
-        ByteBuffer container = __create(capacity, SIZEOF);
+        var container = __create(capacity, SIZEOF);
         return new Buffer(memAddress(container), container, -1, 0, capacity, capacity);
     }
 
@@ -591,117 +534,117 @@ public class VkPhysicalDeviceVulkan12Properties extends Struct<VkPhysicalDeviceV
 
     // -----------------------------------
 
-    /** Unsafe version of {@link #sType}. */
+    /** Unsafe version of {@link #sType() sType}. */
     public static int nsType(long struct) { return memGetInt(struct + VkPhysicalDeviceVulkan12Properties.STYPE); }
-    /** Unsafe version of {@link #pNext}. */
+    /** Unsafe version of {@link #pNext() pNext}. */
     public static long npNext(long struct) { return memGetAddress(struct + VkPhysicalDeviceVulkan12Properties.PNEXT); }
-    /** Unsafe version of {@link #driverID}. */
+    /** Unsafe version of {@link #driverID() driverID}. */
     public static int ndriverID(long struct) { return memGetInt(struct + VkPhysicalDeviceVulkan12Properties.DRIVERID); }
-    /** Unsafe version of {@link #driverName}. */
+    /** Unsafe version of {@link #driverName() driverName}. */
     public static ByteBuffer ndriverName(long struct) { return memByteBuffer(struct + VkPhysicalDeviceVulkan12Properties.DRIVERNAME, VK_MAX_DRIVER_NAME_SIZE); }
-    /** Unsafe version of {@link #driverNameString}. */
+    /** Unsafe version of {@link #driverNameString() driverNameString}. */
     public static String ndriverNameString(long struct) { return memUTF8(struct + VkPhysicalDeviceVulkan12Properties.DRIVERNAME); }
-    /** Unsafe version of {@link #driverInfo}. */
+    /** Unsafe version of {@link #driverInfo() driverInfo}. */
     public static ByteBuffer ndriverInfo(long struct) { return memByteBuffer(struct + VkPhysicalDeviceVulkan12Properties.DRIVERINFO, VK_MAX_DRIVER_INFO_SIZE); }
-    /** Unsafe version of {@link #driverInfoString}. */
+    /** Unsafe version of {@link #driverInfoString() driverInfoString}. */
     public static String ndriverInfoString(long struct) { return memUTF8(struct + VkPhysicalDeviceVulkan12Properties.DRIVERINFO); }
-    /** Unsafe version of {@link #conformanceVersion}. */
+    /** Unsafe version of {@link #conformanceVersion() conformanceVersion}. */
     public static VkConformanceVersion nconformanceVersion(long struct) { return VkConformanceVersion.create(struct + VkPhysicalDeviceVulkan12Properties.CONFORMANCEVERSION); }
-    /** Unsafe version of {@link #denormBehaviorIndependence}. */
+    /** Unsafe version of {@link #denormBehaviorIndependence() denormBehaviorIndependence}. */
     public static int ndenormBehaviorIndependence(long struct) { return memGetInt(struct + VkPhysicalDeviceVulkan12Properties.DENORMBEHAVIORINDEPENDENCE); }
-    /** Unsafe version of {@link #roundingModeIndependence}. */
+    /** Unsafe version of {@link #roundingModeIndependence() roundingModeIndependence}. */
     public static int nroundingModeIndependence(long struct) { return memGetInt(struct + VkPhysicalDeviceVulkan12Properties.ROUNDINGMODEINDEPENDENCE); }
-    /** Unsafe version of {@link #shaderSignedZeroInfNanPreserveFloat16}. */
+    /** Unsafe version of {@link #shaderSignedZeroInfNanPreserveFloat16() shaderSignedZeroInfNanPreserveFloat16}. */
     public static int nshaderSignedZeroInfNanPreserveFloat16(long struct) { return memGetInt(struct + VkPhysicalDeviceVulkan12Properties.SHADERSIGNEDZEROINFNANPRESERVEFLOAT16); }
-    /** Unsafe version of {@link #shaderSignedZeroInfNanPreserveFloat32}. */
+    /** Unsafe version of {@link #shaderSignedZeroInfNanPreserveFloat32() shaderSignedZeroInfNanPreserveFloat32}. */
     public static int nshaderSignedZeroInfNanPreserveFloat32(long struct) { return memGetInt(struct + VkPhysicalDeviceVulkan12Properties.SHADERSIGNEDZEROINFNANPRESERVEFLOAT32); }
-    /** Unsafe version of {@link #shaderSignedZeroInfNanPreserveFloat64}. */
+    /** Unsafe version of {@link #shaderSignedZeroInfNanPreserveFloat64() shaderSignedZeroInfNanPreserveFloat64}. */
     public static int nshaderSignedZeroInfNanPreserveFloat64(long struct) { return memGetInt(struct + VkPhysicalDeviceVulkan12Properties.SHADERSIGNEDZEROINFNANPRESERVEFLOAT64); }
-    /** Unsafe version of {@link #shaderDenormPreserveFloat16}. */
+    /** Unsafe version of {@link #shaderDenormPreserveFloat16() shaderDenormPreserveFloat16}. */
     public static int nshaderDenormPreserveFloat16(long struct) { return memGetInt(struct + VkPhysicalDeviceVulkan12Properties.SHADERDENORMPRESERVEFLOAT16); }
-    /** Unsafe version of {@link #shaderDenormPreserveFloat32}. */
+    /** Unsafe version of {@link #shaderDenormPreserveFloat32() shaderDenormPreserveFloat32}. */
     public static int nshaderDenormPreserveFloat32(long struct) { return memGetInt(struct + VkPhysicalDeviceVulkan12Properties.SHADERDENORMPRESERVEFLOAT32); }
-    /** Unsafe version of {@link #shaderDenormPreserveFloat64}. */
+    /** Unsafe version of {@link #shaderDenormPreserveFloat64() shaderDenormPreserveFloat64}. */
     public static int nshaderDenormPreserveFloat64(long struct) { return memGetInt(struct + VkPhysicalDeviceVulkan12Properties.SHADERDENORMPRESERVEFLOAT64); }
-    /** Unsafe version of {@link #shaderDenormFlushToZeroFloat16}. */
+    /** Unsafe version of {@link #shaderDenormFlushToZeroFloat16() shaderDenormFlushToZeroFloat16}. */
     public static int nshaderDenormFlushToZeroFloat16(long struct) { return memGetInt(struct + VkPhysicalDeviceVulkan12Properties.SHADERDENORMFLUSHTOZEROFLOAT16); }
-    /** Unsafe version of {@link #shaderDenormFlushToZeroFloat32}. */
+    /** Unsafe version of {@link #shaderDenormFlushToZeroFloat32() shaderDenormFlushToZeroFloat32}. */
     public static int nshaderDenormFlushToZeroFloat32(long struct) { return memGetInt(struct + VkPhysicalDeviceVulkan12Properties.SHADERDENORMFLUSHTOZEROFLOAT32); }
-    /** Unsafe version of {@link #shaderDenormFlushToZeroFloat64}. */
+    /** Unsafe version of {@link #shaderDenormFlushToZeroFloat64() shaderDenormFlushToZeroFloat64}. */
     public static int nshaderDenormFlushToZeroFloat64(long struct) { return memGetInt(struct + VkPhysicalDeviceVulkan12Properties.SHADERDENORMFLUSHTOZEROFLOAT64); }
-    /** Unsafe version of {@link #shaderRoundingModeRTEFloat16}. */
+    /** Unsafe version of {@link #shaderRoundingModeRTEFloat16() shaderRoundingModeRTEFloat16}. */
     public static int nshaderRoundingModeRTEFloat16(long struct) { return memGetInt(struct + VkPhysicalDeviceVulkan12Properties.SHADERROUNDINGMODERTEFLOAT16); }
-    /** Unsafe version of {@link #shaderRoundingModeRTEFloat32}. */
+    /** Unsafe version of {@link #shaderRoundingModeRTEFloat32() shaderRoundingModeRTEFloat32}. */
     public static int nshaderRoundingModeRTEFloat32(long struct) { return memGetInt(struct + VkPhysicalDeviceVulkan12Properties.SHADERROUNDINGMODERTEFLOAT32); }
-    /** Unsafe version of {@link #shaderRoundingModeRTEFloat64}. */
+    /** Unsafe version of {@link #shaderRoundingModeRTEFloat64() shaderRoundingModeRTEFloat64}. */
     public static int nshaderRoundingModeRTEFloat64(long struct) { return memGetInt(struct + VkPhysicalDeviceVulkan12Properties.SHADERROUNDINGMODERTEFLOAT64); }
-    /** Unsafe version of {@link #shaderRoundingModeRTZFloat16}. */
+    /** Unsafe version of {@link #shaderRoundingModeRTZFloat16() shaderRoundingModeRTZFloat16}. */
     public static int nshaderRoundingModeRTZFloat16(long struct) { return memGetInt(struct + VkPhysicalDeviceVulkan12Properties.SHADERROUNDINGMODERTZFLOAT16); }
-    /** Unsafe version of {@link #shaderRoundingModeRTZFloat32}. */
+    /** Unsafe version of {@link #shaderRoundingModeRTZFloat32() shaderRoundingModeRTZFloat32}. */
     public static int nshaderRoundingModeRTZFloat32(long struct) { return memGetInt(struct + VkPhysicalDeviceVulkan12Properties.SHADERROUNDINGMODERTZFLOAT32); }
-    /** Unsafe version of {@link #shaderRoundingModeRTZFloat64}. */
+    /** Unsafe version of {@link #shaderRoundingModeRTZFloat64() shaderRoundingModeRTZFloat64}. */
     public static int nshaderRoundingModeRTZFloat64(long struct) { return memGetInt(struct + VkPhysicalDeviceVulkan12Properties.SHADERROUNDINGMODERTZFLOAT64); }
-    /** Unsafe version of {@link #maxUpdateAfterBindDescriptorsInAllPools}. */
+    /** Unsafe version of {@link #maxUpdateAfterBindDescriptorsInAllPools() maxUpdateAfterBindDescriptorsInAllPools}. */
     public static int nmaxUpdateAfterBindDescriptorsInAllPools(long struct) { return memGetInt(struct + VkPhysicalDeviceVulkan12Properties.MAXUPDATEAFTERBINDDESCRIPTORSINALLPOOLS); }
-    /** Unsafe version of {@link #shaderUniformBufferArrayNonUniformIndexingNative}. */
+    /** Unsafe version of {@link #shaderUniformBufferArrayNonUniformIndexingNative() shaderUniformBufferArrayNonUniformIndexingNative}. */
     public static int nshaderUniformBufferArrayNonUniformIndexingNative(long struct) { return memGetInt(struct + VkPhysicalDeviceVulkan12Properties.SHADERUNIFORMBUFFERARRAYNONUNIFORMINDEXINGNATIVE); }
-    /** Unsafe version of {@link #shaderSampledImageArrayNonUniformIndexingNative}. */
+    /** Unsafe version of {@link #shaderSampledImageArrayNonUniformIndexingNative() shaderSampledImageArrayNonUniformIndexingNative}. */
     public static int nshaderSampledImageArrayNonUniformIndexingNative(long struct) { return memGetInt(struct + VkPhysicalDeviceVulkan12Properties.SHADERSAMPLEDIMAGEARRAYNONUNIFORMINDEXINGNATIVE); }
-    /** Unsafe version of {@link #shaderStorageBufferArrayNonUniformIndexingNative}. */
+    /** Unsafe version of {@link #shaderStorageBufferArrayNonUniformIndexingNative() shaderStorageBufferArrayNonUniformIndexingNative}. */
     public static int nshaderStorageBufferArrayNonUniformIndexingNative(long struct) { return memGetInt(struct + VkPhysicalDeviceVulkan12Properties.SHADERSTORAGEBUFFERARRAYNONUNIFORMINDEXINGNATIVE); }
-    /** Unsafe version of {@link #shaderStorageImageArrayNonUniformIndexingNative}. */
+    /** Unsafe version of {@link #shaderStorageImageArrayNonUniformIndexingNative() shaderStorageImageArrayNonUniformIndexingNative}. */
     public static int nshaderStorageImageArrayNonUniformIndexingNative(long struct) { return memGetInt(struct + VkPhysicalDeviceVulkan12Properties.SHADERSTORAGEIMAGEARRAYNONUNIFORMINDEXINGNATIVE); }
-    /** Unsafe version of {@link #shaderInputAttachmentArrayNonUniformIndexingNative}. */
+    /** Unsafe version of {@link #shaderInputAttachmentArrayNonUniformIndexingNative() shaderInputAttachmentArrayNonUniformIndexingNative}. */
     public static int nshaderInputAttachmentArrayNonUniformIndexingNative(long struct) { return memGetInt(struct + VkPhysicalDeviceVulkan12Properties.SHADERINPUTATTACHMENTARRAYNONUNIFORMINDEXINGNATIVE); }
-    /** Unsafe version of {@link #robustBufferAccessUpdateAfterBind}. */
+    /** Unsafe version of {@link #robustBufferAccessUpdateAfterBind() robustBufferAccessUpdateAfterBind}. */
     public static int nrobustBufferAccessUpdateAfterBind(long struct) { return memGetInt(struct + VkPhysicalDeviceVulkan12Properties.ROBUSTBUFFERACCESSUPDATEAFTERBIND); }
-    /** Unsafe version of {@link #quadDivergentImplicitLod}. */
+    /** Unsafe version of {@link #quadDivergentImplicitLod() quadDivergentImplicitLod}. */
     public static int nquadDivergentImplicitLod(long struct) { return memGetInt(struct + VkPhysicalDeviceVulkan12Properties.QUADDIVERGENTIMPLICITLOD); }
-    /** Unsafe version of {@link #maxPerStageDescriptorUpdateAfterBindSamplers}. */
+    /** Unsafe version of {@link #maxPerStageDescriptorUpdateAfterBindSamplers() maxPerStageDescriptorUpdateAfterBindSamplers}. */
     public static int nmaxPerStageDescriptorUpdateAfterBindSamplers(long struct) { return memGetInt(struct + VkPhysicalDeviceVulkan12Properties.MAXPERSTAGEDESCRIPTORUPDATEAFTERBINDSAMPLERS); }
-    /** Unsafe version of {@link #maxPerStageDescriptorUpdateAfterBindUniformBuffers}. */
+    /** Unsafe version of {@link #maxPerStageDescriptorUpdateAfterBindUniformBuffers() maxPerStageDescriptorUpdateAfterBindUniformBuffers}. */
     public static int nmaxPerStageDescriptorUpdateAfterBindUniformBuffers(long struct) { return memGetInt(struct + VkPhysicalDeviceVulkan12Properties.MAXPERSTAGEDESCRIPTORUPDATEAFTERBINDUNIFORMBUFFERS); }
-    /** Unsafe version of {@link #maxPerStageDescriptorUpdateAfterBindStorageBuffers}. */
+    /** Unsafe version of {@link #maxPerStageDescriptorUpdateAfterBindStorageBuffers() maxPerStageDescriptorUpdateAfterBindStorageBuffers}. */
     public static int nmaxPerStageDescriptorUpdateAfterBindStorageBuffers(long struct) { return memGetInt(struct + VkPhysicalDeviceVulkan12Properties.MAXPERSTAGEDESCRIPTORUPDATEAFTERBINDSTORAGEBUFFERS); }
-    /** Unsafe version of {@link #maxPerStageDescriptorUpdateAfterBindSampledImages}. */
+    /** Unsafe version of {@link #maxPerStageDescriptorUpdateAfterBindSampledImages() maxPerStageDescriptorUpdateAfterBindSampledImages}. */
     public static int nmaxPerStageDescriptorUpdateAfterBindSampledImages(long struct) { return memGetInt(struct + VkPhysicalDeviceVulkan12Properties.MAXPERSTAGEDESCRIPTORUPDATEAFTERBINDSAMPLEDIMAGES); }
-    /** Unsafe version of {@link #maxPerStageDescriptorUpdateAfterBindStorageImages}. */
+    /** Unsafe version of {@link #maxPerStageDescriptorUpdateAfterBindStorageImages() maxPerStageDescriptorUpdateAfterBindStorageImages}. */
     public static int nmaxPerStageDescriptorUpdateAfterBindStorageImages(long struct) { return memGetInt(struct + VkPhysicalDeviceVulkan12Properties.MAXPERSTAGEDESCRIPTORUPDATEAFTERBINDSTORAGEIMAGES); }
-    /** Unsafe version of {@link #maxPerStageDescriptorUpdateAfterBindInputAttachments}. */
+    /** Unsafe version of {@link #maxPerStageDescriptorUpdateAfterBindInputAttachments() maxPerStageDescriptorUpdateAfterBindInputAttachments}. */
     public static int nmaxPerStageDescriptorUpdateAfterBindInputAttachments(long struct) { return memGetInt(struct + VkPhysicalDeviceVulkan12Properties.MAXPERSTAGEDESCRIPTORUPDATEAFTERBINDINPUTATTACHMENTS); }
-    /** Unsafe version of {@link #maxPerStageUpdateAfterBindResources}. */
+    /** Unsafe version of {@link #maxPerStageUpdateAfterBindResources() maxPerStageUpdateAfterBindResources}. */
     public static int nmaxPerStageUpdateAfterBindResources(long struct) { return memGetInt(struct + VkPhysicalDeviceVulkan12Properties.MAXPERSTAGEUPDATEAFTERBINDRESOURCES); }
-    /** Unsafe version of {@link #maxDescriptorSetUpdateAfterBindSamplers}. */
+    /** Unsafe version of {@link #maxDescriptorSetUpdateAfterBindSamplers() maxDescriptorSetUpdateAfterBindSamplers}. */
     public static int nmaxDescriptorSetUpdateAfterBindSamplers(long struct) { return memGetInt(struct + VkPhysicalDeviceVulkan12Properties.MAXDESCRIPTORSETUPDATEAFTERBINDSAMPLERS); }
-    /** Unsafe version of {@link #maxDescriptorSetUpdateAfterBindUniformBuffers}. */
+    /** Unsafe version of {@link #maxDescriptorSetUpdateAfterBindUniformBuffers() maxDescriptorSetUpdateAfterBindUniformBuffers}. */
     public static int nmaxDescriptorSetUpdateAfterBindUniformBuffers(long struct) { return memGetInt(struct + VkPhysicalDeviceVulkan12Properties.MAXDESCRIPTORSETUPDATEAFTERBINDUNIFORMBUFFERS); }
-    /** Unsafe version of {@link #maxDescriptorSetUpdateAfterBindUniformBuffersDynamic}. */
+    /** Unsafe version of {@link #maxDescriptorSetUpdateAfterBindUniformBuffersDynamic() maxDescriptorSetUpdateAfterBindUniformBuffersDynamic}. */
     public static int nmaxDescriptorSetUpdateAfterBindUniformBuffersDynamic(long struct) { return memGetInt(struct + VkPhysicalDeviceVulkan12Properties.MAXDESCRIPTORSETUPDATEAFTERBINDUNIFORMBUFFERSDYNAMIC); }
-    /** Unsafe version of {@link #maxDescriptorSetUpdateAfterBindStorageBuffers}. */
+    /** Unsafe version of {@link #maxDescriptorSetUpdateAfterBindStorageBuffers() maxDescriptorSetUpdateAfterBindStorageBuffers}. */
     public static int nmaxDescriptorSetUpdateAfterBindStorageBuffers(long struct) { return memGetInt(struct + VkPhysicalDeviceVulkan12Properties.MAXDESCRIPTORSETUPDATEAFTERBINDSTORAGEBUFFERS); }
-    /** Unsafe version of {@link #maxDescriptorSetUpdateAfterBindStorageBuffersDynamic}. */
+    /** Unsafe version of {@link #maxDescriptorSetUpdateAfterBindStorageBuffersDynamic() maxDescriptorSetUpdateAfterBindStorageBuffersDynamic}. */
     public static int nmaxDescriptorSetUpdateAfterBindStorageBuffersDynamic(long struct) { return memGetInt(struct + VkPhysicalDeviceVulkan12Properties.MAXDESCRIPTORSETUPDATEAFTERBINDSTORAGEBUFFERSDYNAMIC); }
-    /** Unsafe version of {@link #maxDescriptorSetUpdateAfterBindSampledImages}. */
+    /** Unsafe version of {@link #maxDescriptorSetUpdateAfterBindSampledImages() maxDescriptorSetUpdateAfterBindSampledImages}. */
     public static int nmaxDescriptorSetUpdateAfterBindSampledImages(long struct) { return memGetInt(struct + VkPhysicalDeviceVulkan12Properties.MAXDESCRIPTORSETUPDATEAFTERBINDSAMPLEDIMAGES); }
-    /** Unsafe version of {@link #maxDescriptorSetUpdateAfterBindStorageImages}. */
+    /** Unsafe version of {@link #maxDescriptorSetUpdateAfterBindStorageImages() maxDescriptorSetUpdateAfterBindStorageImages}. */
     public static int nmaxDescriptorSetUpdateAfterBindStorageImages(long struct) { return memGetInt(struct + VkPhysicalDeviceVulkan12Properties.MAXDESCRIPTORSETUPDATEAFTERBINDSTORAGEIMAGES); }
-    /** Unsafe version of {@link #maxDescriptorSetUpdateAfterBindInputAttachments}. */
+    /** Unsafe version of {@link #maxDescriptorSetUpdateAfterBindInputAttachments() maxDescriptorSetUpdateAfterBindInputAttachments}. */
     public static int nmaxDescriptorSetUpdateAfterBindInputAttachments(long struct) { return memGetInt(struct + VkPhysicalDeviceVulkan12Properties.MAXDESCRIPTORSETUPDATEAFTERBINDINPUTATTACHMENTS); }
-    /** Unsafe version of {@link #supportedDepthResolveModes}. */
+    /** Unsafe version of {@link #supportedDepthResolveModes() supportedDepthResolveModes}. */
     public static int nsupportedDepthResolveModes(long struct) { return memGetInt(struct + VkPhysicalDeviceVulkan12Properties.SUPPORTEDDEPTHRESOLVEMODES); }
-    /** Unsafe version of {@link #supportedStencilResolveModes}. */
+    /** Unsafe version of {@link #supportedStencilResolveModes() supportedStencilResolveModes}. */
     public static int nsupportedStencilResolveModes(long struct) { return memGetInt(struct + VkPhysicalDeviceVulkan12Properties.SUPPORTEDSTENCILRESOLVEMODES); }
-    /** Unsafe version of {@link #independentResolveNone}. */
+    /** Unsafe version of {@link #independentResolveNone() independentResolveNone}. */
     public static int nindependentResolveNone(long struct) { return memGetInt(struct + VkPhysicalDeviceVulkan12Properties.INDEPENDENTRESOLVENONE); }
-    /** Unsafe version of {@link #independentResolve}. */
+    /** Unsafe version of {@link #independentResolve() independentResolve}. */
     public static int nindependentResolve(long struct) { return memGetInt(struct + VkPhysicalDeviceVulkan12Properties.INDEPENDENTRESOLVE); }
-    /** Unsafe version of {@link #filterMinmaxSingleComponentFormats}. */
+    /** Unsafe version of {@link #filterMinmaxSingleComponentFormats() filterMinmaxSingleComponentFormats}. */
     public static int nfilterMinmaxSingleComponentFormats(long struct) { return memGetInt(struct + VkPhysicalDeviceVulkan12Properties.FILTERMINMAXSINGLECOMPONENTFORMATS); }
-    /** Unsafe version of {@link #filterMinmaxImageComponentMapping}. */
+    /** Unsafe version of {@link #filterMinmaxImageComponentMapping() filterMinmaxImageComponentMapping}. */
     public static int nfilterMinmaxImageComponentMapping(long struct) { return memGetInt(struct + VkPhysicalDeviceVulkan12Properties.FILTERMINMAXIMAGECOMPONENTMAPPING); }
-    /** Unsafe version of {@link #maxTimelineSemaphoreValueDifference}. */
+    /** Unsafe version of {@link #maxTimelineSemaphoreValueDifference() maxTimelineSemaphoreValueDifference}. */
     public static long nmaxTimelineSemaphoreValueDifference(long struct) { return memGetLong(struct + VkPhysicalDeviceVulkan12Properties.MAXTIMELINESEMAPHOREVALUEDIFFERENCE); }
-    /** Unsafe version of {@link #framebufferIntegerColorSampleCounts}. */
+    /** Unsafe version of {@link #framebufferIntegerColorSampleCounts() framebufferIntegerColorSampleCounts}. */
     public static int nframebufferIntegerColorSampleCounts(long struct) { return memGetInt(struct + VkPhysicalDeviceVulkan12Properties.FRAMEBUFFERINTEGERCOLORSAMPLECOUNTS); }
 
     /** Unsafe version of {@link #sType(int) sType}. */
@@ -753,172 +696,117 @@ public class VkPhysicalDeviceVulkan12Properties extends Struct<VkPhysicalDeviceV
         }
 
         /** @return the value of the {@code sType} field. */
-        @NativeType("VkStructureType")
-        public int sType() { return VkPhysicalDeviceVulkan12Properties.nsType(address()); }
+        public @NativeType("VkStructureType") int sType() { return VkPhysicalDeviceVulkan12Properties.nsType(address()); }
         /** @return the value of the {@code pNext} field. */
-        @NativeType("void *")
-        public long pNext() { return VkPhysicalDeviceVulkan12Properties.npNext(address()); }
+        public @NativeType("void *") long pNext() { return VkPhysicalDeviceVulkan12Properties.npNext(address()); }
         /** @return the value of the {@code driverID} field. */
-        @NativeType("VkDriverId")
-        public int driverID() { return VkPhysicalDeviceVulkan12Properties.ndriverID(address()); }
+        public @NativeType("VkDriverId") int driverID() { return VkPhysicalDeviceVulkan12Properties.ndriverID(address()); }
         /** @return a {@link ByteBuffer} view of the {@code driverName} field. */
-        @NativeType("char[VK_MAX_DRIVER_NAME_SIZE]")
-        public ByteBuffer driverName() { return VkPhysicalDeviceVulkan12Properties.ndriverName(address()); }
+        public @NativeType("char[VK_MAX_DRIVER_NAME_SIZE]") ByteBuffer driverName() { return VkPhysicalDeviceVulkan12Properties.ndriverName(address()); }
         /** @return the null-terminated string stored in the {@code driverName} field. */
-        @NativeType("char[VK_MAX_DRIVER_NAME_SIZE]")
-        public String driverNameString() { return VkPhysicalDeviceVulkan12Properties.ndriverNameString(address()); }
+        public @NativeType("char[VK_MAX_DRIVER_NAME_SIZE]") String driverNameString() { return VkPhysicalDeviceVulkan12Properties.ndriverNameString(address()); }
         /** @return a {@link ByteBuffer} view of the {@code driverInfo} field. */
-        @NativeType("char[VK_MAX_DRIVER_INFO_SIZE]")
-        public ByteBuffer driverInfo() { return VkPhysicalDeviceVulkan12Properties.ndriverInfo(address()); }
+        public @NativeType("char[VK_MAX_DRIVER_INFO_SIZE]") ByteBuffer driverInfo() { return VkPhysicalDeviceVulkan12Properties.ndriverInfo(address()); }
         /** @return the null-terminated string stored in the {@code driverInfo} field. */
-        @NativeType("char[VK_MAX_DRIVER_INFO_SIZE]")
-        public String driverInfoString() { return VkPhysicalDeviceVulkan12Properties.ndriverInfoString(address()); }
+        public @NativeType("char[VK_MAX_DRIVER_INFO_SIZE]") String driverInfoString() { return VkPhysicalDeviceVulkan12Properties.ndriverInfoString(address()); }
         /** @return a {@link VkConformanceVersion} view of the {@code conformanceVersion} field. */
         public VkConformanceVersion conformanceVersion() { return VkPhysicalDeviceVulkan12Properties.nconformanceVersion(address()); }
         /** @return the value of the {@code denormBehaviorIndependence} field. */
-        @NativeType("VkShaderFloatControlsIndependence")
-        public int denormBehaviorIndependence() { return VkPhysicalDeviceVulkan12Properties.ndenormBehaviorIndependence(address()); }
+        public @NativeType("VkShaderFloatControlsIndependence") int denormBehaviorIndependence() { return VkPhysicalDeviceVulkan12Properties.ndenormBehaviorIndependence(address()); }
         /** @return the value of the {@code roundingModeIndependence} field. */
-        @NativeType("VkShaderFloatControlsIndependence")
-        public int roundingModeIndependence() { return VkPhysicalDeviceVulkan12Properties.nroundingModeIndependence(address()); }
+        public @NativeType("VkShaderFloatControlsIndependence") int roundingModeIndependence() { return VkPhysicalDeviceVulkan12Properties.nroundingModeIndependence(address()); }
         /** @return the value of the {@code shaderSignedZeroInfNanPreserveFloat16} field. */
-        @NativeType("VkBool32")
-        public boolean shaderSignedZeroInfNanPreserveFloat16() { return VkPhysicalDeviceVulkan12Properties.nshaderSignedZeroInfNanPreserveFloat16(address()) != 0; }
+        public @NativeType("VkBool32") boolean shaderSignedZeroInfNanPreserveFloat16() { return VkPhysicalDeviceVulkan12Properties.nshaderSignedZeroInfNanPreserveFloat16(address()) != 0; }
         /** @return the value of the {@code shaderSignedZeroInfNanPreserveFloat32} field. */
-        @NativeType("VkBool32")
-        public boolean shaderSignedZeroInfNanPreserveFloat32() { return VkPhysicalDeviceVulkan12Properties.nshaderSignedZeroInfNanPreserveFloat32(address()) != 0; }
+        public @NativeType("VkBool32") boolean shaderSignedZeroInfNanPreserveFloat32() { return VkPhysicalDeviceVulkan12Properties.nshaderSignedZeroInfNanPreserveFloat32(address()) != 0; }
         /** @return the value of the {@code shaderSignedZeroInfNanPreserveFloat64} field. */
-        @NativeType("VkBool32")
-        public boolean shaderSignedZeroInfNanPreserveFloat64() { return VkPhysicalDeviceVulkan12Properties.nshaderSignedZeroInfNanPreserveFloat64(address()) != 0; }
+        public @NativeType("VkBool32") boolean shaderSignedZeroInfNanPreserveFloat64() { return VkPhysicalDeviceVulkan12Properties.nshaderSignedZeroInfNanPreserveFloat64(address()) != 0; }
         /** @return the value of the {@code shaderDenormPreserveFloat16} field. */
-        @NativeType("VkBool32")
-        public boolean shaderDenormPreserveFloat16() { return VkPhysicalDeviceVulkan12Properties.nshaderDenormPreserveFloat16(address()) != 0; }
+        public @NativeType("VkBool32") boolean shaderDenormPreserveFloat16() { return VkPhysicalDeviceVulkan12Properties.nshaderDenormPreserveFloat16(address()) != 0; }
         /** @return the value of the {@code shaderDenormPreserveFloat32} field. */
-        @NativeType("VkBool32")
-        public boolean shaderDenormPreserveFloat32() { return VkPhysicalDeviceVulkan12Properties.nshaderDenormPreserveFloat32(address()) != 0; }
+        public @NativeType("VkBool32") boolean shaderDenormPreserveFloat32() { return VkPhysicalDeviceVulkan12Properties.nshaderDenormPreserveFloat32(address()) != 0; }
         /** @return the value of the {@code shaderDenormPreserveFloat64} field. */
-        @NativeType("VkBool32")
-        public boolean shaderDenormPreserveFloat64() { return VkPhysicalDeviceVulkan12Properties.nshaderDenormPreserveFloat64(address()) != 0; }
+        public @NativeType("VkBool32") boolean shaderDenormPreserveFloat64() { return VkPhysicalDeviceVulkan12Properties.nshaderDenormPreserveFloat64(address()) != 0; }
         /** @return the value of the {@code shaderDenormFlushToZeroFloat16} field. */
-        @NativeType("VkBool32")
-        public boolean shaderDenormFlushToZeroFloat16() { return VkPhysicalDeviceVulkan12Properties.nshaderDenormFlushToZeroFloat16(address()) != 0; }
+        public @NativeType("VkBool32") boolean shaderDenormFlushToZeroFloat16() { return VkPhysicalDeviceVulkan12Properties.nshaderDenormFlushToZeroFloat16(address()) != 0; }
         /** @return the value of the {@code shaderDenormFlushToZeroFloat32} field. */
-        @NativeType("VkBool32")
-        public boolean shaderDenormFlushToZeroFloat32() { return VkPhysicalDeviceVulkan12Properties.nshaderDenormFlushToZeroFloat32(address()) != 0; }
+        public @NativeType("VkBool32") boolean shaderDenormFlushToZeroFloat32() { return VkPhysicalDeviceVulkan12Properties.nshaderDenormFlushToZeroFloat32(address()) != 0; }
         /** @return the value of the {@code shaderDenormFlushToZeroFloat64} field. */
-        @NativeType("VkBool32")
-        public boolean shaderDenormFlushToZeroFloat64() { return VkPhysicalDeviceVulkan12Properties.nshaderDenormFlushToZeroFloat64(address()) != 0; }
+        public @NativeType("VkBool32") boolean shaderDenormFlushToZeroFloat64() { return VkPhysicalDeviceVulkan12Properties.nshaderDenormFlushToZeroFloat64(address()) != 0; }
         /** @return the value of the {@code shaderRoundingModeRTEFloat16} field. */
-        @NativeType("VkBool32")
-        public boolean shaderRoundingModeRTEFloat16() { return VkPhysicalDeviceVulkan12Properties.nshaderRoundingModeRTEFloat16(address()) != 0; }
+        public @NativeType("VkBool32") boolean shaderRoundingModeRTEFloat16() { return VkPhysicalDeviceVulkan12Properties.nshaderRoundingModeRTEFloat16(address()) != 0; }
         /** @return the value of the {@code shaderRoundingModeRTEFloat32} field. */
-        @NativeType("VkBool32")
-        public boolean shaderRoundingModeRTEFloat32() { return VkPhysicalDeviceVulkan12Properties.nshaderRoundingModeRTEFloat32(address()) != 0; }
+        public @NativeType("VkBool32") boolean shaderRoundingModeRTEFloat32() { return VkPhysicalDeviceVulkan12Properties.nshaderRoundingModeRTEFloat32(address()) != 0; }
         /** @return the value of the {@code shaderRoundingModeRTEFloat64} field. */
-        @NativeType("VkBool32")
-        public boolean shaderRoundingModeRTEFloat64() { return VkPhysicalDeviceVulkan12Properties.nshaderRoundingModeRTEFloat64(address()) != 0; }
+        public @NativeType("VkBool32") boolean shaderRoundingModeRTEFloat64() { return VkPhysicalDeviceVulkan12Properties.nshaderRoundingModeRTEFloat64(address()) != 0; }
         /** @return the value of the {@code shaderRoundingModeRTZFloat16} field. */
-        @NativeType("VkBool32")
-        public boolean shaderRoundingModeRTZFloat16() { return VkPhysicalDeviceVulkan12Properties.nshaderRoundingModeRTZFloat16(address()) != 0; }
+        public @NativeType("VkBool32") boolean shaderRoundingModeRTZFloat16() { return VkPhysicalDeviceVulkan12Properties.nshaderRoundingModeRTZFloat16(address()) != 0; }
         /** @return the value of the {@code shaderRoundingModeRTZFloat32} field. */
-        @NativeType("VkBool32")
-        public boolean shaderRoundingModeRTZFloat32() { return VkPhysicalDeviceVulkan12Properties.nshaderRoundingModeRTZFloat32(address()) != 0; }
+        public @NativeType("VkBool32") boolean shaderRoundingModeRTZFloat32() { return VkPhysicalDeviceVulkan12Properties.nshaderRoundingModeRTZFloat32(address()) != 0; }
         /** @return the value of the {@code shaderRoundingModeRTZFloat64} field. */
-        @NativeType("VkBool32")
-        public boolean shaderRoundingModeRTZFloat64() { return VkPhysicalDeviceVulkan12Properties.nshaderRoundingModeRTZFloat64(address()) != 0; }
+        public @NativeType("VkBool32") boolean shaderRoundingModeRTZFloat64() { return VkPhysicalDeviceVulkan12Properties.nshaderRoundingModeRTZFloat64(address()) != 0; }
         /** @return the value of the {@code maxUpdateAfterBindDescriptorsInAllPools} field. */
-        @NativeType("uint32_t")
-        public int maxUpdateAfterBindDescriptorsInAllPools() { return VkPhysicalDeviceVulkan12Properties.nmaxUpdateAfterBindDescriptorsInAllPools(address()); }
+        public @NativeType("uint32_t") int maxUpdateAfterBindDescriptorsInAllPools() { return VkPhysicalDeviceVulkan12Properties.nmaxUpdateAfterBindDescriptorsInAllPools(address()); }
         /** @return the value of the {@code shaderUniformBufferArrayNonUniformIndexingNative} field. */
-        @NativeType("VkBool32")
-        public boolean shaderUniformBufferArrayNonUniformIndexingNative() { return VkPhysicalDeviceVulkan12Properties.nshaderUniformBufferArrayNonUniformIndexingNative(address()) != 0; }
+        public @NativeType("VkBool32") boolean shaderUniformBufferArrayNonUniformIndexingNative() { return VkPhysicalDeviceVulkan12Properties.nshaderUniformBufferArrayNonUniformIndexingNative(address()) != 0; }
         /** @return the value of the {@code shaderSampledImageArrayNonUniformIndexingNative} field. */
-        @NativeType("VkBool32")
-        public boolean shaderSampledImageArrayNonUniformIndexingNative() { return VkPhysicalDeviceVulkan12Properties.nshaderSampledImageArrayNonUniformIndexingNative(address()) != 0; }
+        public @NativeType("VkBool32") boolean shaderSampledImageArrayNonUniformIndexingNative() { return VkPhysicalDeviceVulkan12Properties.nshaderSampledImageArrayNonUniformIndexingNative(address()) != 0; }
         /** @return the value of the {@code shaderStorageBufferArrayNonUniformIndexingNative} field. */
-        @NativeType("VkBool32")
-        public boolean shaderStorageBufferArrayNonUniformIndexingNative() { return VkPhysicalDeviceVulkan12Properties.nshaderStorageBufferArrayNonUniformIndexingNative(address()) != 0; }
+        public @NativeType("VkBool32") boolean shaderStorageBufferArrayNonUniformIndexingNative() { return VkPhysicalDeviceVulkan12Properties.nshaderStorageBufferArrayNonUniformIndexingNative(address()) != 0; }
         /** @return the value of the {@code shaderStorageImageArrayNonUniformIndexingNative} field. */
-        @NativeType("VkBool32")
-        public boolean shaderStorageImageArrayNonUniformIndexingNative() { return VkPhysicalDeviceVulkan12Properties.nshaderStorageImageArrayNonUniformIndexingNative(address()) != 0; }
+        public @NativeType("VkBool32") boolean shaderStorageImageArrayNonUniformIndexingNative() { return VkPhysicalDeviceVulkan12Properties.nshaderStorageImageArrayNonUniformIndexingNative(address()) != 0; }
         /** @return the value of the {@code shaderInputAttachmentArrayNonUniformIndexingNative} field. */
-        @NativeType("VkBool32")
-        public boolean shaderInputAttachmentArrayNonUniformIndexingNative() { return VkPhysicalDeviceVulkan12Properties.nshaderInputAttachmentArrayNonUniformIndexingNative(address()) != 0; }
+        public @NativeType("VkBool32") boolean shaderInputAttachmentArrayNonUniformIndexingNative() { return VkPhysicalDeviceVulkan12Properties.nshaderInputAttachmentArrayNonUniformIndexingNative(address()) != 0; }
         /** @return the value of the {@code robustBufferAccessUpdateAfterBind} field. */
-        @NativeType("VkBool32")
-        public boolean robustBufferAccessUpdateAfterBind() { return VkPhysicalDeviceVulkan12Properties.nrobustBufferAccessUpdateAfterBind(address()) != 0; }
+        public @NativeType("VkBool32") boolean robustBufferAccessUpdateAfterBind() { return VkPhysicalDeviceVulkan12Properties.nrobustBufferAccessUpdateAfterBind(address()) != 0; }
         /** @return the value of the {@code quadDivergentImplicitLod} field. */
-        @NativeType("VkBool32")
-        public boolean quadDivergentImplicitLod() { return VkPhysicalDeviceVulkan12Properties.nquadDivergentImplicitLod(address()) != 0; }
+        public @NativeType("VkBool32") boolean quadDivergentImplicitLod() { return VkPhysicalDeviceVulkan12Properties.nquadDivergentImplicitLod(address()) != 0; }
         /** @return the value of the {@code maxPerStageDescriptorUpdateAfterBindSamplers} field. */
-        @NativeType("uint32_t")
-        public int maxPerStageDescriptorUpdateAfterBindSamplers() { return VkPhysicalDeviceVulkan12Properties.nmaxPerStageDescriptorUpdateAfterBindSamplers(address()); }
+        public @NativeType("uint32_t") int maxPerStageDescriptorUpdateAfterBindSamplers() { return VkPhysicalDeviceVulkan12Properties.nmaxPerStageDescriptorUpdateAfterBindSamplers(address()); }
         /** @return the value of the {@code maxPerStageDescriptorUpdateAfterBindUniformBuffers} field. */
-        @NativeType("uint32_t")
-        public int maxPerStageDescriptorUpdateAfterBindUniformBuffers() { return VkPhysicalDeviceVulkan12Properties.nmaxPerStageDescriptorUpdateAfterBindUniformBuffers(address()); }
+        public @NativeType("uint32_t") int maxPerStageDescriptorUpdateAfterBindUniformBuffers() { return VkPhysicalDeviceVulkan12Properties.nmaxPerStageDescriptorUpdateAfterBindUniformBuffers(address()); }
         /** @return the value of the {@code maxPerStageDescriptorUpdateAfterBindStorageBuffers} field. */
-        @NativeType("uint32_t")
-        public int maxPerStageDescriptorUpdateAfterBindStorageBuffers() { return VkPhysicalDeviceVulkan12Properties.nmaxPerStageDescriptorUpdateAfterBindStorageBuffers(address()); }
+        public @NativeType("uint32_t") int maxPerStageDescriptorUpdateAfterBindStorageBuffers() { return VkPhysicalDeviceVulkan12Properties.nmaxPerStageDescriptorUpdateAfterBindStorageBuffers(address()); }
         /** @return the value of the {@code maxPerStageDescriptorUpdateAfterBindSampledImages} field. */
-        @NativeType("uint32_t")
-        public int maxPerStageDescriptorUpdateAfterBindSampledImages() { return VkPhysicalDeviceVulkan12Properties.nmaxPerStageDescriptorUpdateAfterBindSampledImages(address()); }
+        public @NativeType("uint32_t") int maxPerStageDescriptorUpdateAfterBindSampledImages() { return VkPhysicalDeviceVulkan12Properties.nmaxPerStageDescriptorUpdateAfterBindSampledImages(address()); }
         /** @return the value of the {@code maxPerStageDescriptorUpdateAfterBindStorageImages} field. */
-        @NativeType("uint32_t")
-        public int maxPerStageDescriptorUpdateAfterBindStorageImages() { return VkPhysicalDeviceVulkan12Properties.nmaxPerStageDescriptorUpdateAfterBindStorageImages(address()); }
+        public @NativeType("uint32_t") int maxPerStageDescriptorUpdateAfterBindStorageImages() { return VkPhysicalDeviceVulkan12Properties.nmaxPerStageDescriptorUpdateAfterBindStorageImages(address()); }
         /** @return the value of the {@code maxPerStageDescriptorUpdateAfterBindInputAttachments} field. */
-        @NativeType("uint32_t")
-        public int maxPerStageDescriptorUpdateAfterBindInputAttachments() { return VkPhysicalDeviceVulkan12Properties.nmaxPerStageDescriptorUpdateAfterBindInputAttachments(address()); }
+        public @NativeType("uint32_t") int maxPerStageDescriptorUpdateAfterBindInputAttachments() { return VkPhysicalDeviceVulkan12Properties.nmaxPerStageDescriptorUpdateAfterBindInputAttachments(address()); }
         /** @return the value of the {@code maxPerStageUpdateAfterBindResources} field. */
-        @NativeType("uint32_t")
-        public int maxPerStageUpdateAfterBindResources() { return VkPhysicalDeviceVulkan12Properties.nmaxPerStageUpdateAfterBindResources(address()); }
+        public @NativeType("uint32_t") int maxPerStageUpdateAfterBindResources() { return VkPhysicalDeviceVulkan12Properties.nmaxPerStageUpdateAfterBindResources(address()); }
         /** @return the value of the {@code maxDescriptorSetUpdateAfterBindSamplers} field. */
-        @NativeType("uint32_t")
-        public int maxDescriptorSetUpdateAfterBindSamplers() { return VkPhysicalDeviceVulkan12Properties.nmaxDescriptorSetUpdateAfterBindSamplers(address()); }
+        public @NativeType("uint32_t") int maxDescriptorSetUpdateAfterBindSamplers() { return VkPhysicalDeviceVulkan12Properties.nmaxDescriptorSetUpdateAfterBindSamplers(address()); }
         /** @return the value of the {@code maxDescriptorSetUpdateAfterBindUniformBuffers} field. */
-        @NativeType("uint32_t")
-        public int maxDescriptorSetUpdateAfterBindUniformBuffers() { return VkPhysicalDeviceVulkan12Properties.nmaxDescriptorSetUpdateAfterBindUniformBuffers(address()); }
+        public @NativeType("uint32_t") int maxDescriptorSetUpdateAfterBindUniformBuffers() { return VkPhysicalDeviceVulkan12Properties.nmaxDescriptorSetUpdateAfterBindUniformBuffers(address()); }
         /** @return the value of the {@code maxDescriptorSetUpdateAfterBindUniformBuffersDynamic} field. */
-        @NativeType("uint32_t")
-        public int maxDescriptorSetUpdateAfterBindUniformBuffersDynamic() { return VkPhysicalDeviceVulkan12Properties.nmaxDescriptorSetUpdateAfterBindUniformBuffersDynamic(address()); }
+        public @NativeType("uint32_t") int maxDescriptorSetUpdateAfterBindUniformBuffersDynamic() { return VkPhysicalDeviceVulkan12Properties.nmaxDescriptorSetUpdateAfterBindUniformBuffersDynamic(address()); }
         /** @return the value of the {@code maxDescriptorSetUpdateAfterBindStorageBuffers} field. */
-        @NativeType("uint32_t")
-        public int maxDescriptorSetUpdateAfterBindStorageBuffers() { return VkPhysicalDeviceVulkan12Properties.nmaxDescriptorSetUpdateAfterBindStorageBuffers(address()); }
+        public @NativeType("uint32_t") int maxDescriptorSetUpdateAfterBindStorageBuffers() { return VkPhysicalDeviceVulkan12Properties.nmaxDescriptorSetUpdateAfterBindStorageBuffers(address()); }
         /** @return the value of the {@code maxDescriptorSetUpdateAfterBindStorageBuffersDynamic} field. */
-        @NativeType("uint32_t")
-        public int maxDescriptorSetUpdateAfterBindStorageBuffersDynamic() { return VkPhysicalDeviceVulkan12Properties.nmaxDescriptorSetUpdateAfterBindStorageBuffersDynamic(address()); }
+        public @NativeType("uint32_t") int maxDescriptorSetUpdateAfterBindStorageBuffersDynamic() { return VkPhysicalDeviceVulkan12Properties.nmaxDescriptorSetUpdateAfterBindStorageBuffersDynamic(address()); }
         /** @return the value of the {@code maxDescriptorSetUpdateAfterBindSampledImages} field. */
-        @NativeType("uint32_t")
-        public int maxDescriptorSetUpdateAfterBindSampledImages() { return VkPhysicalDeviceVulkan12Properties.nmaxDescriptorSetUpdateAfterBindSampledImages(address()); }
+        public @NativeType("uint32_t") int maxDescriptorSetUpdateAfterBindSampledImages() { return VkPhysicalDeviceVulkan12Properties.nmaxDescriptorSetUpdateAfterBindSampledImages(address()); }
         /** @return the value of the {@code maxDescriptorSetUpdateAfterBindStorageImages} field. */
-        @NativeType("uint32_t")
-        public int maxDescriptorSetUpdateAfterBindStorageImages() { return VkPhysicalDeviceVulkan12Properties.nmaxDescriptorSetUpdateAfterBindStorageImages(address()); }
+        public @NativeType("uint32_t") int maxDescriptorSetUpdateAfterBindStorageImages() { return VkPhysicalDeviceVulkan12Properties.nmaxDescriptorSetUpdateAfterBindStorageImages(address()); }
         /** @return the value of the {@code maxDescriptorSetUpdateAfterBindInputAttachments} field. */
-        @NativeType("uint32_t")
-        public int maxDescriptorSetUpdateAfterBindInputAttachments() { return VkPhysicalDeviceVulkan12Properties.nmaxDescriptorSetUpdateAfterBindInputAttachments(address()); }
+        public @NativeType("uint32_t") int maxDescriptorSetUpdateAfterBindInputAttachments() { return VkPhysicalDeviceVulkan12Properties.nmaxDescriptorSetUpdateAfterBindInputAttachments(address()); }
         /** @return the value of the {@code supportedDepthResolveModes} field. */
-        @NativeType("VkResolveModeFlags")
-        public int supportedDepthResolveModes() { return VkPhysicalDeviceVulkan12Properties.nsupportedDepthResolveModes(address()); }
+        public @NativeType("VkResolveModeFlags") int supportedDepthResolveModes() { return VkPhysicalDeviceVulkan12Properties.nsupportedDepthResolveModes(address()); }
         /** @return the value of the {@code supportedStencilResolveModes} field. */
-        @NativeType("VkResolveModeFlags")
-        public int supportedStencilResolveModes() { return VkPhysicalDeviceVulkan12Properties.nsupportedStencilResolveModes(address()); }
+        public @NativeType("VkResolveModeFlags") int supportedStencilResolveModes() { return VkPhysicalDeviceVulkan12Properties.nsupportedStencilResolveModes(address()); }
         /** @return the value of the {@code independentResolveNone} field. */
-        @NativeType("VkBool32")
-        public boolean independentResolveNone() { return VkPhysicalDeviceVulkan12Properties.nindependentResolveNone(address()) != 0; }
+        public @NativeType("VkBool32") boolean independentResolveNone() { return VkPhysicalDeviceVulkan12Properties.nindependentResolveNone(address()) != 0; }
         /** @return the value of the {@code independentResolve} field. */
-        @NativeType("VkBool32")
-        public boolean independentResolve() { return VkPhysicalDeviceVulkan12Properties.nindependentResolve(address()) != 0; }
+        public @NativeType("VkBool32") boolean independentResolve() { return VkPhysicalDeviceVulkan12Properties.nindependentResolve(address()) != 0; }
         /** @return the value of the {@code filterMinmaxSingleComponentFormats} field. */
-        @NativeType("VkBool32")
-        public boolean filterMinmaxSingleComponentFormats() { return VkPhysicalDeviceVulkan12Properties.nfilterMinmaxSingleComponentFormats(address()) != 0; }
+        public @NativeType("VkBool32") boolean filterMinmaxSingleComponentFormats() { return VkPhysicalDeviceVulkan12Properties.nfilterMinmaxSingleComponentFormats(address()) != 0; }
         /** @return the value of the {@code filterMinmaxImageComponentMapping} field. */
-        @NativeType("VkBool32")
-        public boolean filterMinmaxImageComponentMapping() { return VkPhysicalDeviceVulkan12Properties.nfilterMinmaxImageComponentMapping(address()) != 0; }
+        public @NativeType("VkBool32") boolean filterMinmaxImageComponentMapping() { return VkPhysicalDeviceVulkan12Properties.nfilterMinmaxImageComponentMapping(address()) != 0; }
         /** @return the value of the {@code maxTimelineSemaphoreValueDifference} field. */
-        @NativeType("uint64_t")
-        public long maxTimelineSemaphoreValueDifference() { return VkPhysicalDeviceVulkan12Properties.nmaxTimelineSemaphoreValueDifference(address()); }
+        public @NativeType("uint64_t") long maxTimelineSemaphoreValueDifference() { return VkPhysicalDeviceVulkan12Properties.nmaxTimelineSemaphoreValueDifference(address()); }
         /** @return the value of the {@code framebufferIntegerColorSampleCounts} field. */
-        @NativeType("VkSampleCountFlags")
-        public int framebufferIntegerColorSampleCounts() { return VkPhysicalDeviceVulkan12Properties.nframebufferIntegerColorSampleCounts(address()); }
+        public @NativeType("VkSampleCountFlags") int framebufferIntegerColorSampleCounts() { return VkPhysicalDeviceVulkan12Properties.nframebufferIntegerColorSampleCounts(address()); }
 
         /** Sets the specified value to the {@code sType} field. */
         public VkPhysicalDeviceVulkan12Properties.Buffer sType(@NativeType("VkStructureType") int value) { VkPhysicalDeviceVulkan12Properties.nsType(address(), value); return this; }

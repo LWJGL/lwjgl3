@@ -13,7 +13,6 @@ import org.lwjgl.*;
 import org.lwjgl.system.*;
 
 import static org.lwjgl.system.MemoryUtil.*;
-import static org.lwjgl.system.MemoryStack.*;
 
 /**
  * <pre>{@code
@@ -38,7 +37,7 @@ public class XrHapticParametricTransientEXT extends Struct<XrHapticParametricTra
         FREQUENCY;
 
     static {
-        Layout layout = __struct(
+        var layout = __struct(
             __member(8),
             __member(4),
             __member(4)
@@ -68,15 +67,15 @@ public class XrHapticParametricTransientEXT extends Struct<XrHapticParametricTra
      * <p>The created instance holds a strong reference to the container object.</p>
      */
     public XrHapticParametricTransientEXT(ByteBuffer container) {
-        super(memAddress(container), __checkContainer(container, SIZEOF));
+        __checkContainer(container, SIZEOF);
+        super(memAddress(container), container);
     }
 
     @Override
     public int sizeof() { return SIZEOF; }
 
     /** @return the value of the {@code time} field. */
-    @NativeType("XrDuration")
-    public long time() { return ntime(address()); }
+    public @NativeType("XrDuration") long time() { return ntime(address()); }
     /** @return the value of the {@code amplitude} field. */
     public float amplitude() { return namplitude(address()); }
     /** @return the value of the {@code frequency} field. */
@@ -98,7 +97,6 @@ public class XrHapticParametricTransientEXT extends Struct<XrHapticParametricTra
         time(time);
         amplitude(amplitude);
         frequency(frequency);
-
         return this;
     }
 
@@ -128,7 +126,7 @@ public class XrHapticParametricTransientEXT extends Struct<XrHapticParametricTra
 
     /** Returns a new {@code XrHapticParametricTransientEXT} instance allocated with {@link BufferUtils}. */
     public static XrHapticParametricTransientEXT create() {
-        ByteBuffer container = BufferUtils.createByteBuffer(SIZEOF);
+        var container = BufferUtils.createByteBuffer(SIZEOF);
         return new XrHapticParametricTransientEXT(memAddress(container), container);
     }
 
@@ -166,7 +164,7 @@ public class XrHapticParametricTransientEXT extends Struct<XrHapticParametricTra
      * @param capacity the buffer capacity
      */
     public static XrHapticParametricTransientEXT.Buffer create(int capacity) {
-        ByteBuffer container = __create(capacity, SIZEOF);
+        var container = __create(capacity, SIZEOF);
         return new Buffer(memAddress(container), container, -1, 0, capacity, capacity);
     }
 
@@ -225,11 +223,11 @@ public class XrHapticParametricTransientEXT extends Struct<XrHapticParametricTra
 
     // -----------------------------------
 
-    /** Unsafe version of {@link #time}. */
+    /** Unsafe version of {@link #time() time}. */
     public static long ntime(long struct) { return memGetLong(struct + XrHapticParametricTransientEXT.TIME); }
-    /** Unsafe version of {@link #amplitude}. */
+    /** Unsafe version of {@link #amplitude() amplitude}. */
     public static float namplitude(long struct) { return memGetFloat(struct + XrHapticParametricTransientEXT.AMPLITUDE); }
-    /** Unsafe version of {@link #frequency}. */
+    /** Unsafe version of {@link #frequency() frequency}. */
     public static float nfrequency(long struct) { return memGetFloat(struct + XrHapticParametricTransientEXT.FREQUENCY); }
 
     /** Unsafe version of {@link #time(long) time}. */
@@ -283,8 +281,7 @@ public class XrHapticParametricTransientEXT extends Struct<XrHapticParametricTra
         }
 
         /** @return the value of the {@code time} field. */
-        @NativeType("XrDuration")
-        public long time() { return XrHapticParametricTransientEXT.ntime(address()); }
+        public @NativeType("XrDuration") long time() { return XrHapticParametricTransientEXT.ntime(address()); }
         /** @return the value of the {@code amplitude} field. */
         public float amplitude() { return XrHapticParametricTransientEXT.namplitude(address()); }
         /** @return the value of the {@code frequency} field. */

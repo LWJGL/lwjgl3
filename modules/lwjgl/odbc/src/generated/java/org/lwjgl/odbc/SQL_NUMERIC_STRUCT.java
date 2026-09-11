@@ -12,11 +12,9 @@ import java.nio.*;
 import org.lwjgl.*;
 import org.lwjgl.system.*;
 
+import static org.lwjgl.odbc.SQL.*;
 import static org.lwjgl.system.Checks.*;
 import static org.lwjgl.system.MemoryUtil.*;
-import static org.lwjgl.system.MemoryStack.*;
-
-import static org.lwjgl.odbc.SQL.*;
 
 /**
  * <pre>{@code
@@ -43,7 +41,7 @@ public class SQL_NUMERIC_STRUCT extends Struct<SQL_NUMERIC_STRUCT> implements Na
         VAL;
 
     static {
-        Layout layout = __struct(
+        var layout = __struct(
             __member(1),
             __member(1),
             __member(1),
@@ -75,27 +73,23 @@ public class SQL_NUMERIC_STRUCT extends Struct<SQL_NUMERIC_STRUCT> implements Na
      * <p>The created instance holds a strong reference to the container object.</p>
      */
     public SQL_NUMERIC_STRUCT(ByteBuffer container) {
-        super(memAddress(container), __checkContainer(container, SIZEOF));
+        __checkContainer(container, SIZEOF);
+        super(memAddress(container), container);
     }
 
     @Override
     public int sizeof() { return SIZEOF; }
 
     /** @return the value of the {@code precision} field. */
-    @NativeType("SQLCHAR")
-    public byte precision() { return nprecision(address()); }
+    public @NativeType("SQLCHAR") byte precision() { return nprecision(address()); }
     /** @return the value of the {@code scale} field. */
-    @NativeType("SQLSCHAR")
-    public byte scale() { return nscale(address()); }
+    public @NativeType("SQLSCHAR") byte scale() { return nscale(address()); }
     /** @return the value of the {@code sign} field. */
-    @NativeType("SQLCHAR")
-    public byte sign() { return nsign(address()); }
+    public @NativeType("SQLCHAR") byte sign() { return nsign(address()); }
     /** @return a {@link ByteBuffer} view of the {@code val} field. */
-    @NativeType("SQLCHAR[SQL_MAX_NUMERIC_LEN]")
-    public ByteBuffer val() { return nval(address()); }
+    public @NativeType("SQLCHAR[SQL_MAX_NUMERIC_LEN]") ByteBuffer val() { return nval(address()); }
     /** @return the value at the specified index of the {@code val} field. */
-    @NativeType("SQLCHAR")
-    public byte val(int index) { return nval(address(), index); }
+    public @NativeType("SQLCHAR") byte val(int index) { return nval(address(), index); }
 
     /** Sets the specified value to the {@code precision} field. */
     public SQL_NUMERIC_STRUCT precision(@NativeType("SQLCHAR") byte value) { nprecision(address(), value); return this; }
@@ -119,7 +113,6 @@ public class SQL_NUMERIC_STRUCT extends Struct<SQL_NUMERIC_STRUCT> implements Na
         scale(scale);
         sign(sign);
         val(val);
-
         return this;
     }
 
@@ -149,7 +142,7 @@ public class SQL_NUMERIC_STRUCT extends Struct<SQL_NUMERIC_STRUCT> implements Na
 
     /** Returns a new {@code SQL_NUMERIC_STRUCT} instance allocated with {@link BufferUtils}. */
     public static SQL_NUMERIC_STRUCT create() {
-        ByteBuffer container = BufferUtils.createByteBuffer(SIZEOF);
+        var container = BufferUtils.createByteBuffer(SIZEOF);
         return new SQL_NUMERIC_STRUCT(memAddress(container), container);
     }
 
@@ -187,7 +180,7 @@ public class SQL_NUMERIC_STRUCT extends Struct<SQL_NUMERIC_STRUCT> implements Na
      * @param capacity the buffer capacity
      */
     public static SQL_NUMERIC_STRUCT.Buffer create(int capacity) {
-        ByteBuffer container = __create(capacity, SIZEOF);
+        var container = __create(capacity, SIZEOF);
         return new Buffer(memAddress(container), container, -1, 0, capacity, capacity);
     }
 
@@ -246,18 +239,16 @@ public class SQL_NUMERIC_STRUCT extends Struct<SQL_NUMERIC_STRUCT> implements Na
 
     // -----------------------------------
 
-    /** Unsafe version of {@link #precision}. */
+    /** Unsafe version of {@link #precision() precision}. */
     public static byte nprecision(long struct) { return memGetByte(struct + SQL_NUMERIC_STRUCT.PRECISION); }
-    /** Unsafe version of {@link #scale}. */
+    /** Unsafe version of {@link #scale() scale}. */
     public static byte nscale(long struct) { return memGetByte(struct + SQL_NUMERIC_STRUCT.SCALE); }
-    /** Unsafe version of {@link #sign}. */
+    /** Unsafe version of {@link #sign() sign}. */
     public static byte nsign(long struct) { return memGetByte(struct + SQL_NUMERIC_STRUCT.SIGN); }
-    /** Unsafe version of {@link #val}. */
+    /** Unsafe version of {@link #val() val}. */
     public static ByteBuffer nval(long struct) { return memByteBuffer(struct + SQL_NUMERIC_STRUCT.VAL, SQL_MAX_NUMERIC_LEN); }
     /** Unsafe version of {@link #val(int) val}. */
-    public static byte nval(long struct, int index) {
-        return memGetByte(struct + SQL_NUMERIC_STRUCT.VAL + check(index, SQL_MAX_NUMERIC_LEN) * 1);
-    }
+    public static byte nval(long struct, int index) { return memGetByte(struct + SQL_NUMERIC_STRUCT.VAL + check(index, SQL_MAX_NUMERIC_LEN) * 1); }
 
     /** Unsafe version of {@link #precision(byte) precision}. */
     public static void nprecision(long struct, byte value) { memPutByte(struct + SQL_NUMERIC_STRUCT.PRECISION, value); }
@@ -267,13 +258,13 @@ public class SQL_NUMERIC_STRUCT extends Struct<SQL_NUMERIC_STRUCT> implements Na
     public static void nsign(long struct, byte value) { memPutByte(struct + SQL_NUMERIC_STRUCT.SIGN, value); }
     /** Unsafe version of {@link #val(ByteBuffer) val}. */
     public static void nval(long struct, ByteBuffer value) {
-        if (CHECKS) { checkGT(value, SQL_MAX_NUMERIC_LEN); }
+        if (CHECKS) {
+            checkGT(value, SQL_MAX_NUMERIC_LEN);
+        }
         memCopy(memAddress(value), struct + SQL_NUMERIC_STRUCT.VAL, value.remaining() * 1);
     }
     /** Unsafe version of {@link #val(int, byte) val}. */
-    public static void nval(long struct, int index, byte value) {
-        memPutByte(struct + SQL_NUMERIC_STRUCT.VAL + check(index, SQL_MAX_NUMERIC_LEN) * 1, value);
-    }
+    public static void nval(long struct, int index, byte value) { memPutByte(struct + SQL_NUMERIC_STRUCT.VAL + check(index, SQL_MAX_NUMERIC_LEN) * 1, value); }
 
     // -----------------------------------
 
@@ -319,20 +310,15 @@ public class SQL_NUMERIC_STRUCT extends Struct<SQL_NUMERIC_STRUCT> implements Na
         }
 
         /** @return the value of the {@code precision} field. */
-        @NativeType("SQLCHAR")
-        public byte precision() { return SQL_NUMERIC_STRUCT.nprecision(address()); }
+        public @NativeType("SQLCHAR") byte precision() { return SQL_NUMERIC_STRUCT.nprecision(address()); }
         /** @return the value of the {@code scale} field. */
-        @NativeType("SQLSCHAR")
-        public byte scale() { return SQL_NUMERIC_STRUCT.nscale(address()); }
+        public @NativeType("SQLSCHAR") byte scale() { return SQL_NUMERIC_STRUCT.nscale(address()); }
         /** @return the value of the {@code sign} field. */
-        @NativeType("SQLCHAR")
-        public byte sign() { return SQL_NUMERIC_STRUCT.nsign(address()); }
+        public @NativeType("SQLCHAR") byte sign() { return SQL_NUMERIC_STRUCT.nsign(address()); }
         /** @return a {@link ByteBuffer} view of the {@code val} field. */
-        @NativeType("SQLCHAR[SQL_MAX_NUMERIC_LEN]")
-        public ByteBuffer val() { return SQL_NUMERIC_STRUCT.nval(address()); }
+        public @NativeType("SQLCHAR[SQL_MAX_NUMERIC_LEN]") ByteBuffer val() { return SQL_NUMERIC_STRUCT.nval(address()); }
         /** @return the value at the specified index of the {@code val} field. */
-        @NativeType("SQLCHAR")
-        public byte val(int index) { return SQL_NUMERIC_STRUCT.nval(address(), index); }
+        public @NativeType("SQLCHAR") byte val(int index) { return SQL_NUMERIC_STRUCT.nval(address(), index); }
 
         /** Sets the specified value to the {@code precision} field. */
         public SQL_NUMERIC_STRUCT.Buffer precision(@NativeType("SQLCHAR") byte value) { SQL_NUMERIC_STRUCT.nprecision(address(), value); return this; }

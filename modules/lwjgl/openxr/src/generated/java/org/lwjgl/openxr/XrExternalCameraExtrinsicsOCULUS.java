@@ -13,7 +13,6 @@ import org.lwjgl.*;
 import org.lwjgl.system.*;
 
 import static org.lwjgl.system.MemoryUtil.*;
-import static org.lwjgl.system.MemoryStack.*;
 
 /**
  * <pre><code>
@@ -42,7 +41,7 @@ public class XrExternalCameraExtrinsicsOCULUS extends Struct<XrExternalCameraExt
     static {
         XrPosef.createSafe(NULL);
 
-        Layout layout = __struct(
+        var layout = __struct(
             __member(8),
             __member(8),
             __member(4),
@@ -74,21 +73,19 @@ public class XrExternalCameraExtrinsicsOCULUS extends Struct<XrExternalCameraExt
      * <p>The created instance holds a strong reference to the container object.</p>
      */
     public XrExternalCameraExtrinsicsOCULUS(ByteBuffer container) {
-        super(memAddress(container), __checkContainer(container, SIZEOF));
+        __checkContainer(container, SIZEOF);
+        super(memAddress(container), container);
     }
 
     @Override
     public int sizeof() { return SIZEOF; }
 
     /** @return the value of the {@code lastChangeTime} field. */
-    @NativeType("XrTime")
-    public long lastChangeTime() { return nlastChangeTime(address()); }
+    public @NativeType("XrTime") long lastChangeTime() { return nlastChangeTime(address()); }
     /** @return the value of the {@code cameraStatusFlags} field. */
-    @NativeType("XrExternalCameraStatusFlagsOCULUS")
-    public long cameraStatusFlags() { return ncameraStatusFlags(address()); }
+    public @NativeType("XrExternalCameraStatusFlagsOCULUS") long cameraStatusFlags() { return ncameraStatusFlags(address()); }
     /** @return the value of the {@code attachedToDevice} field. */
-    @NativeType("XrExternalCameraAttachedToDeviceOCULUS")
-    public int attachedToDevice() { return nattachedToDevice(address()); }
+    public @NativeType("XrExternalCameraAttachedToDeviceOCULUS") int attachedToDevice() { return nattachedToDevice(address()); }
     /** @return a {@link XrPosef} view of the {@code relativePose} field. */
     public XrPosef relativePose() { return nrelativePose(address()); }
 
@@ -114,7 +111,6 @@ public class XrExternalCameraExtrinsicsOCULUS extends Struct<XrExternalCameraExt
         cameraStatusFlags(cameraStatusFlags);
         attachedToDevice(attachedToDevice);
         relativePose(relativePose);
-
         return this;
     }
 
@@ -144,7 +140,7 @@ public class XrExternalCameraExtrinsicsOCULUS extends Struct<XrExternalCameraExt
 
     /** Returns a new {@code XrExternalCameraExtrinsicsOCULUS} instance allocated with {@link BufferUtils}. */
     public static XrExternalCameraExtrinsicsOCULUS create() {
-        ByteBuffer container = BufferUtils.createByteBuffer(SIZEOF);
+        var container = BufferUtils.createByteBuffer(SIZEOF);
         return new XrExternalCameraExtrinsicsOCULUS(memAddress(container), container);
     }
 
@@ -182,7 +178,7 @@ public class XrExternalCameraExtrinsicsOCULUS extends Struct<XrExternalCameraExt
      * @param capacity the buffer capacity
      */
     public static XrExternalCameraExtrinsicsOCULUS.Buffer create(int capacity) {
-        ByteBuffer container = __create(capacity, SIZEOF);
+        var container = __create(capacity, SIZEOF);
         return new Buffer(memAddress(container), container, -1, 0, capacity, capacity);
     }
 
@@ -241,13 +237,13 @@ public class XrExternalCameraExtrinsicsOCULUS extends Struct<XrExternalCameraExt
 
     // -----------------------------------
 
-    /** Unsafe version of {@link #lastChangeTime}. */
+    /** Unsafe version of {@link #lastChangeTime() lastChangeTime}. */
     public static long nlastChangeTime(long struct) { return memGetLong(struct + XrExternalCameraExtrinsicsOCULUS.LASTCHANGETIME); }
-    /** Unsafe version of {@link #cameraStatusFlags}. */
+    /** Unsafe version of {@link #cameraStatusFlags() cameraStatusFlags}. */
     public static long ncameraStatusFlags(long struct) { return memGetLong(struct + XrExternalCameraExtrinsicsOCULUS.CAMERASTATUSFLAGS); }
-    /** Unsafe version of {@link #attachedToDevice}. */
+    /** Unsafe version of {@link #attachedToDevice() attachedToDevice}. */
     public static int nattachedToDevice(long struct) { return memGetInt(struct + XrExternalCameraExtrinsicsOCULUS.ATTACHEDTODEVICE); }
-    /** Unsafe version of {@link #relativePose}. */
+    /** Unsafe version of {@link #relativePose() relativePose}. */
     public static XrPosef nrelativePose(long struct) { return XrPosef.create(struct + XrExternalCameraExtrinsicsOCULUS.RELATIVEPOSE); }
 
     /** Unsafe version of {@link #lastChangeTime(long) lastChangeTime}. */
@@ -303,14 +299,11 @@ public class XrExternalCameraExtrinsicsOCULUS extends Struct<XrExternalCameraExt
         }
 
         /** @return the value of the {@code lastChangeTime} field. */
-        @NativeType("XrTime")
-        public long lastChangeTime() { return XrExternalCameraExtrinsicsOCULUS.nlastChangeTime(address()); }
+        public @NativeType("XrTime") long lastChangeTime() { return XrExternalCameraExtrinsicsOCULUS.nlastChangeTime(address()); }
         /** @return the value of the {@code cameraStatusFlags} field. */
-        @NativeType("XrExternalCameraStatusFlagsOCULUS")
-        public long cameraStatusFlags() { return XrExternalCameraExtrinsicsOCULUS.ncameraStatusFlags(address()); }
+        public @NativeType("XrExternalCameraStatusFlagsOCULUS") long cameraStatusFlags() { return XrExternalCameraExtrinsicsOCULUS.ncameraStatusFlags(address()); }
         /** @return the value of the {@code attachedToDevice} field. */
-        @NativeType("XrExternalCameraAttachedToDeviceOCULUS")
-        public int attachedToDevice() { return XrExternalCameraExtrinsicsOCULUS.nattachedToDevice(address()); }
+        public @NativeType("XrExternalCameraAttachedToDeviceOCULUS") int attachedToDevice() { return XrExternalCameraExtrinsicsOCULUS.nattachedToDevice(address()); }
         /** @return a {@link XrPosef} view of the {@code relativePose} field. */
         public XrPosef relativePose() { return XrExternalCameraExtrinsicsOCULUS.nrelativePose(address()); }
 

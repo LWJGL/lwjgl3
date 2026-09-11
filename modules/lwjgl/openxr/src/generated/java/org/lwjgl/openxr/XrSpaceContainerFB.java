@@ -13,7 +13,6 @@ import org.lwjgl.*;
 import org.lwjgl.system.*;
 
 import static org.lwjgl.system.MemoryUtil.*;
-import static org.lwjgl.system.MemoryStack.*;
 
 /**
  * <pre><code>
@@ -42,7 +41,7 @@ public class XrSpaceContainerFB extends Struct<XrSpaceContainerFB> implements Na
         UUIDS;
 
     static {
-        Layout layout = __struct(
+        var layout = __struct(
             __member(4),
             __member(POINTER_SIZE),
             __member(4),
@@ -76,27 +75,23 @@ public class XrSpaceContainerFB extends Struct<XrSpaceContainerFB> implements Na
      * <p>The created instance holds a strong reference to the container object.</p>
      */
     public XrSpaceContainerFB(ByteBuffer container) {
-        super(memAddress(container), __checkContainer(container, SIZEOF));
+        __checkContainer(container, SIZEOF);
+        super(memAddress(container), container);
     }
 
     @Override
     public int sizeof() { return SIZEOF; }
 
     /** @return the value of the {@code type} field. */
-    @NativeType("XrStructureType")
-    public int type() { return ntype(address()); }
+    public @NativeType("XrStructureType") int type() { return ntype(address()); }
     /** @return the value of the {@code next} field. */
-    @NativeType("void const *")
-    public long next() { return nnext(address()); }
+    public @NativeType("void const *") long next() { return nnext(address()); }
     /** @return the value of the {@code uuidCapacityInput} field. */
-    @NativeType("uint32_t")
-    public int uuidCapacityInput() { return nuuidCapacityInput(address()); }
+    public @NativeType("uint32_t") int uuidCapacityInput() { return nuuidCapacityInput(address()); }
     /** @return the value of the {@code uuidCountOutput} field. */
-    @NativeType("uint32_t")
-    public int uuidCountOutput() { return nuuidCountOutput(address()); }
+    public @NativeType("uint32_t") int uuidCountOutput() { return nuuidCountOutput(address()); }
     /** @return a {@link XrUuidEXT.Buffer} view of the struct array pointed to by the {@code uuids} field. */
-    @NativeType("XrUuidEXT *")
-    public XrUuidEXT.@Nullable Buffer uuids() { return nuuids(address()); }
+    public @NativeType("XrUuidEXT *") XrUuidEXT.@Nullable Buffer uuids() { return nuuids(address()); }
 
     /** Sets the specified value to the {@code type} field. */
     public XrSpaceContainerFB type(@NativeType("XrStructureType") int value) { ntype(address(), value); return this; }
@@ -124,7 +119,6 @@ public class XrSpaceContainerFB extends Struct<XrSpaceContainerFB> implements Na
         uuidCapacityInput(uuidCapacityInput);
         uuidCountOutput(uuidCountOutput);
         uuids(uuids);
-
         return this;
     }
 
@@ -154,7 +148,7 @@ public class XrSpaceContainerFB extends Struct<XrSpaceContainerFB> implements Na
 
     /** Returns a new {@code XrSpaceContainerFB} instance allocated with {@link BufferUtils}. */
     public static XrSpaceContainerFB create() {
-        ByteBuffer container = BufferUtils.createByteBuffer(SIZEOF);
+        var container = BufferUtils.createByteBuffer(SIZEOF);
         return new XrSpaceContainerFB(memAddress(container), container);
     }
 
@@ -192,7 +186,7 @@ public class XrSpaceContainerFB extends Struct<XrSpaceContainerFB> implements Na
      * @param capacity the buffer capacity
      */
     public static XrSpaceContainerFB.Buffer create(int capacity) {
-        ByteBuffer container = __create(capacity, SIZEOF);
+        var container = __create(capacity, SIZEOF);
         return new Buffer(memAddress(container), container, -1, 0, capacity, capacity);
     }
 
@@ -251,15 +245,15 @@ public class XrSpaceContainerFB extends Struct<XrSpaceContainerFB> implements Na
 
     // -----------------------------------
 
-    /** Unsafe version of {@link #type}. */
+    /** Unsafe version of {@link #type() type}. */
     public static int ntype(long struct) { return memGetInt(struct + XrSpaceContainerFB.TYPE); }
-    /** Unsafe version of {@link #next}. */
+    /** Unsafe version of {@link #next() next}. */
     public static long nnext(long struct) { return memGetAddress(struct + XrSpaceContainerFB.NEXT); }
-    /** Unsafe version of {@link #uuidCapacityInput}. */
+    /** Unsafe version of {@link #uuidCapacityInput() uuidCapacityInput}. */
     public static int nuuidCapacityInput(long struct) { return memGetInt(struct + XrSpaceContainerFB.UUIDCAPACITYINPUT); }
-    /** Unsafe version of {@link #uuidCountOutput}. */
+    /** Unsafe version of {@link #uuidCountOutput() uuidCountOutput}. */
     public static int nuuidCountOutput(long struct) { return memGetInt(struct + XrSpaceContainerFB.UUIDCOUNTOUTPUT); }
-    /** Unsafe version of {@link #uuids}. */
+    /** Unsafe version of {@link #uuids() uuids}. */
     public static XrUuidEXT.@Nullable Buffer nuuids(long struct) { return XrUuidEXT.createSafe(memGetAddress(struct + XrSpaceContainerFB.UUIDS), nuuidCapacityInput(struct)); }
 
     /** Unsafe version of {@link #type(int) type}. */
@@ -271,7 +265,12 @@ public class XrSpaceContainerFB extends Struct<XrSpaceContainerFB> implements Na
     /** Unsafe version of {@link #uuidCountOutput(int) uuidCountOutput}. */
     public static void nuuidCountOutput(long struct, int value) { memPutInt(struct + XrSpaceContainerFB.UUIDCOUNTOUTPUT, value); }
     /** Unsafe version of {@link #uuids(XrUuidEXT.Buffer) uuids}. */
-    public static void nuuids(long struct, XrUuidEXT.@Nullable Buffer value) { memPutAddress(struct + XrSpaceContainerFB.UUIDS, memAddressSafe(value)); if (value != null) { nuuidCapacityInput(struct, value.remaining()); } }
+    public static void nuuids(long struct, XrUuidEXT.@Nullable Buffer value) {
+        memPutAddress(struct + XrSpaceContainerFB.UUIDS, memAddressSafe(value));
+        if (value != null) {
+            nuuidCapacityInput(struct, value.remaining());
+        }
+    }
 
     // -----------------------------------
 
@@ -317,20 +316,15 @@ public class XrSpaceContainerFB extends Struct<XrSpaceContainerFB> implements Na
         }
 
         /** @return the value of the {@code type} field. */
-        @NativeType("XrStructureType")
-        public int type() { return XrSpaceContainerFB.ntype(address()); }
+        public @NativeType("XrStructureType") int type() { return XrSpaceContainerFB.ntype(address()); }
         /** @return the value of the {@code next} field. */
-        @NativeType("void const *")
-        public long next() { return XrSpaceContainerFB.nnext(address()); }
+        public @NativeType("void const *") long next() { return XrSpaceContainerFB.nnext(address()); }
         /** @return the value of the {@code uuidCapacityInput} field. */
-        @NativeType("uint32_t")
-        public int uuidCapacityInput() { return XrSpaceContainerFB.nuuidCapacityInput(address()); }
+        public @NativeType("uint32_t") int uuidCapacityInput() { return XrSpaceContainerFB.nuuidCapacityInput(address()); }
         /** @return the value of the {@code uuidCountOutput} field. */
-        @NativeType("uint32_t")
-        public int uuidCountOutput() { return XrSpaceContainerFB.nuuidCountOutput(address()); }
+        public @NativeType("uint32_t") int uuidCountOutput() { return XrSpaceContainerFB.nuuidCountOutput(address()); }
         /** @return a {@link XrUuidEXT.Buffer} view of the struct array pointed to by the {@code uuids} field. */
-        @NativeType("XrUuidEXT *")
-        public XrUuidEXT.@Nullable Buffer uuids() { return XrSpaceContainerFB.nuuids(address()); }
+        public @NativeType("XrUuidEXT *") XrUuidEXT.@Nullable Buffer uuids() { return XrSpaceContainerFB.nuuids(address()); }
 
         /** Sets the specified value to the {@code type} field. */
         public XrSpaceContainerFB.Buffer type(@NativeType("XrStructureType") int value) { XrSpaceContainerFB.ntype(address(), value); return this; }

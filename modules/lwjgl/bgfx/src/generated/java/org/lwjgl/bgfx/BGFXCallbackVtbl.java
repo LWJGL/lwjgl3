@@ -14,7 +14,6 @@ import org.lwjgl.system.*;
 
 import static org.lwjgl.system.Checks.*;
 import static org.lwjgl.system.MemoryUtil.*;
-import static org.lwjgl.system.MemoryStack.*;
 
 /**
  * <pre>{@code
@@ -58,20 +57,20 @@ public class BGFXCallbackVtbl extends Struct<BGFXCallbackVtbl> implements Native
         CAPTURE_FRAME;
 
     static {
-        java.util.Objects.requireNonNull(BGFXFatalCallbackI.DESCRIPTOR);
-        java.util.Objects.requireNonNull(BGFXTraceVarArgsCallbackI.DESCRIPTOR);
-        java.util.Objects.requireNonNull(BGFXProfilerBeginI.DESCRIPTOR);
-        java.util.Objects.requireNonNull(BGFXProfilerBeginLiteralI.DESCRIPTOR);
-        java.util.Objects.requireNonNull(BGFXProfilerEndI.DESCRIPTOR);
-        java.util.Objects.requireNonNull(BGFXCacheReadSizeCallbackI.DESCRIPTOR);
-        java.util.Objects.requireNonNull(BGFXCacheReadCallbackI.DESCRIPTOR);
-        java.util.Objects.requireNonNull(BGFXCacheWriteCallbackI.DESCRIPTOR);
-        java.util.Objects.requireNonNull(BGFXScreenShotCallbackI.DESCRIPTOR);
-        java.util.Objects.requireNonNull(BGFXCaptureBeginCallbackI.DESCRIPTOR);
-        java.util.Objects.requireNonNull(BGFXCaptureEndCallbackI.DESCRIPTOR);
-        java.util.Objects.requireNonNull(BGFXCaptureFrameCallbackI.DESCRIPTOR);
+        java.util.Objects.requireNonNull(BGFXFatalCallback.$);
+        java.util.Objects.requireNonNull(BGFXTraceVarArgsCallback.$);
+        java.util.Objects.requireNonNull(BGFXProfilerBegin.$);
+        java.util.Objects.requireNonNull(BGFXProfilerBeginLiteral.$);
+        java.util.Objects.requireNonNull(BGFXProfilerEnd.$);
+        java.util.Objects.requireNonNull(BGFXCacheReadSizeCallback.$);
+        java.util.Objects.requireNonNull(BGFXCacheReadCallback.$);
+        java.util.Objects.requireNonNull(BGFXCacheWriteCallback.$);
+        java.util.Objects.requireNonNull(BGFXScreenShotCallback.$);
+        java.util.Objects.requireNonNull(BGFXCaptureBeginCallback.$);
+        java.util.Objects.requireNonNull(BGFXCaptureEndCallback.$);
+        java.util.Objects.requireNonNull(BGFXCaptureFrameCallback.$);
 
-        Layout layout = __struct(
+        var layout = __struct(
             __member(POINTER_SIZE),
             __member(POINTER_SIZE),
             __member(POINTER_SIZE),
@@ -119,88 +118,77 @@ public class BGFXCallbackVtbl extends Struct<BGFXCallbackVtbl> implements Native
      * <p>The created instance holds a strong reference to the container object.</p>
      */
     public BGFXCallbackVtbl(ByteBuffer container) {
-        super(memAddress(container), __checkContainer(container, SIZEOF));
+        __checkContainer(container, SIZEOF);
+        super(memAddress(container), container);
     }
 
     @Override
     public int sizeof() { return SIZEOF; }
 
     /** @return the value of the {@code fatal} field. */
-    @NativeType("void (*) (bgfx_callback_interface_t *, char const *, uint16_t, bgfx_fatal_t, char const *)")
-    public @Nullable BGFXFatalCallback fatal() { return nfatal(address()); }
+    public @Nullable @NativeType("void (*) (bgfx_callback_interface_t *, char const *, uint16_t, bgfx_fatal_t, char const *)") BGFXFatalCallback fatal() { return nfatal(address()); }
     /** @return the value of the {@code trace_vargs} field. */
-    @NativeType("void (*) (bgfx_callback_interface_t *, char const *, uint16_t, char const *, va_list)")
-    public @Nullable BGFXTraceVarArgsCallback trace_vargs() { return ntrace_vargs(address()); }
+    public @Nullable @NativeType("void (*) (bgfx_callback_interface_t *, char const *, uint16_t, char const *, va_list)") BGFXTraceVarArgsCallback trace_vargs() { return ntrace_vargs(address()); }
     /** @return the value of the {@code profiler_begin} field. */
-    @NativeType("void (*) (bgfx_callback_interface_t *, char const *, uint32_t, char const *, uint16_t)")
-    public @Nullable BGFXProfilerBegin profiler_begin() { return nprofiler_begin(address()); }
+    public @Nullable @NativeType("void (*) (bgfx_callback_interface_t *, char const *, uint32_t, char const *, uint16_t)") BGFXProfilerBegin profiler_begin() { return nprofiler_begin(address()); }
     /** @return the value of the {@code profiler_begin_literal} field. */
-    @NativeType("void (*) (bgfx_callback_interface_t *, char const *, uint32_t, char const *, uint16_t)")
-    public @Nullable BGFXProfilerBeginLiteral profiler_begin_literal() { return nprofiler_begin_literal(address()); }
+    public @Nullable @NativeType("void (*) (bgfx_callback_interface_t *, char const *, uint32_t, char const *, uint16_t)") BGFXProfilerBeginLiteral profiler_begin_literal() { return nprofiler_begin_literal(address()); }
     /** @return the value of the {@code profiler_end} field. */
-    @NativeType("void (*) (bgfx_callback_interface_t *)")
-    public @Nullable BGFXProfilerEnd profiler_end() { return nprofiler_end(address()); }
+    public @Nullable @NativeType("void (*) (bgfx_callback_interface_t *)") BGFXProfilerEnd profiler_end() { return nprofiler_end(address()); }
     /** @return the value of the {@code cache_read_size} field. */
-    @NativeType("uint32_t (*) (bgfx_callback_interface_t *, uint64_t)")
-    public BGFXCacheReadSizeCallback cache_read_size() { return ncache_read_size(address()); }
+    public @NativeType("uint32_t (*) (bgfx_callback_interface_t *, uint64_t)") BGFXCacheReadSizeCallback cache_read_size() { return ncache_read_size(address()); }
     /** @return the value of the {@code cache_read} field. */
-    @NativeType("bool (*) (bgfx_callback_interface_t *, uint64_t, void *, uint32_t)")
-    public BGFXCacheReadCallback cache_read() { return ncache_read(address()); }
+    public @NativeType("bool (*) (bgfx_callback_interface_t *, uint64_t, void *, uint32_t)") BGFXCacheReadCallback cache_read() { return ncache_read(address()); }
     /** @return the value of the {@code cache_write} field. */
-    @NativeType("void (*) (bgfx_callback_interface_t *, uint64_t, void const *, uint32_t)")
-    public BGFXCacheWriteCallback cache_write() { return ncache_write(address()); }
+    public @NativeType("void (*) (bgfx_callback_interface_t *, uint64_t, void const *, uint32_t)") BGFXCacheWriteCallback cache_write() { return ncache_write(address()); }
     /** @return the value of the {@code screen_shot} field. */
-    @NativeType("void (*) (bgfx_callback_interface_t *, char const *, uint32_t, uint32_t, uint32_t, bgfx_texture_format_t, void const *, uint32_t, bool)")
-    public BGFXScreenShotCallback screen_shot() { return nscreen_shot(address()); }
+    public @NativeType("void (*) (bgfx_callback_interface_t *, char const *, uint32_t, uint32_t, uint32_t, bgfx_texture_format_t, void const *, uint32_t, bool)") BGFXScreenShotCallback screen_shot() { return nscreen_shot(address()); }
     /** @return the value of the {@code capture_begin} field. */
-    @NativeType("void (*) (bgfx_callback_interface_t *, uint32_t, uint32_t, uint32_t, bgfx_texture_format_t, bool)")
-    public BGFXCaptureBeginCallback capture_begin() { return ncapture_begin(address()); }
+    public @NativeType("void (*) (bgfx_callback_interface_t *, uint32_t, uint32_t, uint32_t, bgfx_texture_format_t, bool)") BGFXCaptureBeginCallback capture_begin() { return ncapture_begin(address()); }
     /** @return the value of the {@code capture_end} field. */
-    @NativeType("void (*) (bgfx_callback_interface_t *)")
-    public BGFXCaptureEndCallback capture_end() { return ncapture_end(address()); }
+    public @NativeType("void (*) (bgfx_callback_interface_t *)") BGFXCaptureEndCallback capture_end() { return ncapture_end(address()); }
     /** @return the value of the {@code capture_frame} field. */
-    @NativeType("void (*) (bgfx_callback_interface_t *, void const *, uint32_t)")
-    public BGFXCaptureFrameCallback capture_frame() { return ncapture_frame(address()); }
+    public @NativeType("void (*) (bgfx_callback_interface_t *, void const *, uint32_t)") BGFXCaptureFrameCallback capture_frame() { return ncapture_frame(address()); }
 
     /** Sets the specified value to the {@code fatal} field. */
-    public BGFXCallbackVtbl fatal(@Nullable @NativeType("void (*) (bgfx_callback_interface_t *, char const *, uint16_t, bgfx_fatal_t, char const *)") BGFXFatalCallbackI value) { nfatal(address(), value); return this; }
+    public BGFXCallbackVtbl fatal(@Nullable @NativeType("void (*) (bgfx_callback_interface_t *, char const *, uint16_t, bgfx_fatal_t, char const *)") BGFXFatalCallback value) { nfatal(address(), value); return this; }
     /** Sets the specified value to the {@code trace_vargs} field. */
-    public BGFXCallbackVtbl trace_vargs(@Nullable @NativeType("void (*) (bgfx_callback_interface_t *, char const *, uint16_t, char const *, va_list)") BGFXTraceVarArgsCallbackI value) { ntrace_vargs(address(), value); return this; }
+    public BGFXCallbackVtbl trace_vargs(@Nullable @NativeType("void (*) (bgfx_callback_interface_t *, char const *, uint16_t, char const *, va_list)") BGFXTraceVarArgsCallback value) { ntrace_vargs(address(), value); return this; }
     /** Sets the specified value to the {@code profiler_begin} field. */
-    public BGFXCallbackVtbl profiler_begin(@Nullable @NativeType("void (*) (bgfx_callback_interface_t *, char const *, uint32_t, char const *, uint16_t)") BGFXProfilerBeginI value) { nprofiler_begin(address(), value); return this; }
+    public BGFXCallbackVtbl profiler_begin(@Nullable @NativeType("void (*) (bgfx_callback_interface_t *, char const *, uint32_t, char const *, uint16_t)") BGFXProfilerBegin value) { nprofiler_begin(address(), value); return this; }
     /** Sets the specified value to the {@code profiler_begin_literal} field. */
-    public BGFXCallbackVtbl profiler_begin_literal(@Nullable @NativeType("void (*) (bgfx_callback_interface_t *, char const *, uint32_t, char const *, uint16_t)") BGFXProfilerBeginLiteralI value) { nprofiler_begin_literal(address(), value); return this; }
+    public BGFXCallbackVtbl profiler_begin_literal(@Nullable @NativeType("void (*) (bgfx_callback_interface_t *, char const *, uint32_t, char const *, uint16_t)") BGFXProfilerBeginLiteral value) { nprofiler_begin_literal(address(), value); return this; }
     /** Sets the specified value to the {@code profiler_end} field. */
-    public BGFXCallbackVtbl profiler_end(@Nullable @NativeType("void (*) (bgfx_callback_interface_t *)") BGFXProfilerEndI value) { nprofiler_end(address(), value); return this; }
+    public BGFXCallbackVtbl profiler_end(@Nullable @NativeType("void (*) (bgfx_callback_interface_t *)") BGFXProfilerEnd value) { nprofiler_end(address(), value); return this; }
     /** Sets the specified value to the {@code cache_read_size} field. */
-    public BGFXCallbackVtbl cache_read_size(@NativeType("uint32_t (*) (bgfx_callback_interface_t *, uint64_t)") BGFXCacheReadSizeCallbackI value) { ncache_read_size(address(), value); return this; }
+    public BGFXCallbackVtbl cache_read_size(@NativeType("uint32_t (*) (bgfx_callback_interface_t *, uint64_t)") BGFXCacheReadSizeCallback value) { ncache_read_size(address(), value); return this; }
     /** Sets the specified value to the {@code cache_read} field. */
-    public BGFXCallbackVtbl cache_read(@NativeType("bool (*) (bgfx_callback_interface_t *, uint64_t, void *, uint32_t)") BGFXCacheReadCallbackI value) { ncache_read(address(), value); return this; }
+    public BGFXCallbackVtbl cache_read(@NativeType("bool (*) (bgfx_callback_interface_t *, uint64_t, void *, uint32_t)") BGFXCacheReadCallback value) { ncache_read(address(), value); return this; }
     /** Sets the specified value to the {@code cache_write} field. */
-    public BGFXCallbackVtbl cache_write(@NativeType("void (*) (bgfx_callback_interface_t *, uint64_t, void const *, uint32_t)") BGFXCacheWriteCallbackI value) { ncache_write(address(), value); return this; }
+    public BGFXCallbackVtbl cache_write(@NativeType("void (*) (bgfx_callback_interface_t *, uint64_t, void const *, uint32_t)") BGFXCacheWriteCallback value) { ncache_write(address(), value); return this; }
     /** Sets the specified value to the {@code screen_shot} field. */
-    public BGFXCallbackVtbl screen_shot(@NativeType("void (*) (bgfx_callback_interface_t *, char const *, uint32_t, uint32_t, uint32_t, bgfx_texture_format_t, void const *, uint32_t, bool)") BGFXScreenShotCallbackI value) { nscreen_shot(address(), value); return this; }
+    public BGFXCallbackVtbl screen_shot(@NativeType("void (*) (bgfx_callback_interface_t *, char const *, uint32_t, uint32_t, uint32_t, bgfx_texture_format_t, void const *, uint32_t, bool)") BGFXScreenShotCallback value) { nscreen_shot(address(), value); return this; }
     /** Sets the specified value to the {@code capture_begin} field. */
-    public BGFXCallbackVtbl capture_begin(@NativeType("void (*) (bgfx_callback_interface_t *, uint32_t, uint32_t, uint32_t, bgfx_texture_format_t, bool)") BGFXCaptureBeginCallbackI value) { ncapture_begin(address(), value); return this; }
+    public BGFXCallbackVtbl capture_begin(@NativeType("void (*) (bgfx_callback_interface_t *, uint32_t, uint32_t, uint32_t, bgfx_texture_format_t, bool)") BGFXCaptureBeginCallback value) { ncapture_begin(address(), value); return this; }
     /** Sets the specified value to the {@code capture_end} field. */
-    public BGFXCallbackVtbl capture_end(@NativeType("void (*) (bgfx_callback_interface_t *)") BGFXCaptureEndCallbackI value) { ncapture_end(address(), value); return this; }
+    public BGFXCallbackVtbl capture_end(@NativeType("void (*) (bgfx_callback_interface_t *)") BGFXCaptureEndCallback value) { ncapture_end(address(), value); return this; }
     /** Sets the specified value to the {@code capture_frame} field. */
-    public BGFXCallbackVtbl capture_frame(@NativeType("void (*) (bgfx_callback_interface_t *, void const *, uint32_t)") BGFXCaptureFrameCallbackI value) { ncapture_frame(address(), value); return this; }
+    public BGFXCallbackVtbl capture_frame(@NativeType("void (*) (bgfx_callback_interface_t *, void const *, uint32_t)") BGFXCaptureFrameCallback value) { ncapture_frame(address(), value); return this; }
 
     /** Initializes this struct with the specified values. */
     public BGFXCallbackVtbl set(
-        BGFXFatalCallbackI fatal,
-        BGFXTraceVarArgsCallbackI trace_vargs,
-        BGFXProfilerBeginI profiler_begin,
-        BGFXProfilerBeginLiteralI profiler_begin_literal,
-        BGFXProfilerEndI profiler_end,
-        BGFXCacheReadSizeCallbackI cache_read_size,
-        BGFXCacheReadCallbackI cache_read,
-        BGFXCacheWriteCallbackI cache_write,
-        BGFXScreenShotCallbackI screen_shot,
-        BGFXCaptureBeginCallbackI capture_begin,
-        BGFXCaptureEndCallbackI capture_end,
-        BGFXCaptureFrameCallbackI capture_frame
+        @Nullable BGFXFatalCallback fatal,
+        @Nullable BGFXTraceVarArgsCallback trace_vargs,
+        @Nullable BGFXProfilerBegin profiler_begin,
+        @Nullable BGFXProfilerBeginLiteral profiler_begin_literal,
+        @Nullable BGFXProfilerEnd profiler_end,
+        BGFXCacheReadSizeCallback cache_read_size,
+        BGFXCacheReadCallback cache_read,
+        BGFXCacheWriteCallback cache_write,
+        BGFXScreenShotCallback screen_shot,
+        BGFXCaptureBeginCallback capture_begin,
+        BGFXCaptureEndCallback capture_end,
+        BGFXCaptureFrameCallback capture_frame
     ) {
         fatal(fatal);
         trace_vargs(trace_vargs);
@@ -214,7 +202,6 @@ public class BGFXCallbackVtbl extends Struct<BGFXCallbackVtbl> implements Native
         capture_begin(capture_begin);
         capture_end(capture_end);
         capture_frame(capture_frame);
-
         return this;
     }
 
@@ -244,7 +231,7 @@ public class BGFXCallbackVtbl extends Struct<BGFXCallbackVtbl> implements Native
 
     /** Returns a new {@code BGFXCallbackVtbl} instance allocated with {@link BufferUtils}. */
     public static BGFXCallbackVtbl create() {
-        ByteBuffer container = BufferUtils.createByteBuffer(SIZEOF);
+        var container = BufferUtils.createByteBuffer(SIZEOF);
         return new BGFXCallbackVtbl(memAddress(container), container);
     }
 
@@ -278,55 +265,55 @@ public class BGFXCallbackVtbl extends Struct<BGFXCallbackVtbl> implements Native
 
     // -----------------------------------
 
-    /** Unsafe version of {@link #fatal}. */
+    /** Unsafe version of {@link #fatal() fatal}. */
     public static @Nullable BGFXFatalCallback nfatal(long struct) { return BGFXFatalCallback.createSafe(memGetAddress(struct + BGFXCallbackVtbl.FATAL)); }
-    /** Unsafe version of {@link #trace_vargs}. */
+    /** Unsafe version of {@link #trace_vargs() trace_vargs}. */
     public static @Nullable BGFXTraceVarArgsCallback ntrace_vargs(long struct) { return BGFXTraceVarArgsCallback.createSafe(memGetAddress(struct + BGFXCallbackVtbl.TRACE_VARGS)); }
-    /** Unsafe version of {@link #profiler_begin}. */
+    /** Unsafe version of {@link #profiler_begin() profiler_begin}. */
     public static @Nullable BGFXProfilerBegin nprofiler_begin(long struct) { return BGFXProfilerBegin.createSafe(memGetAddress(struct + BGFXCallbackVtbl.PROFILER_BEGIN)); }
-    /** Unsafe version of {@link #profiler_begin_literal}. */
+    /** Unsafe version of {@link #profiler_begin_literal() profiler_begin_literal}. */
     public static @Nullable BGFXProfilerBeginLiteral nprofiler_begin_literal(long struct) { return BGFXProfilerBeginLiteral.createSafe(memGetAddress(struct + BGFXCallbackVtbl.PROFILER_BEGIN_LITERAL)); }
-    /** Unsafe version of {@link #profiler_end}. */
+    /** Unsafe version of {@link #profiler_end() profiler_end}. */
     public static @Nullable BGFXProfilerEnd nprofiler_end(long struct) { return BGFXProfilerEnd.createSafe(memGetAddress(struct + BGFXCallbackVtbl.PROFILER_END)); }
-    /** Unsafe version of {@link #cache_read_size}. */
+    /** Unsafe version of {@link #cache_read_size() cache_read_size}. */
     public static BGFXCacheReadSizeCallback ncache_read_size(long struct) { return BGFXCacheReadSizeCallback.create(memGetAddress(struct + BGFXCallbackVtbl.CACHE_READ_SIZE)); }
-    /** Unsafe version of {@link #cache_read}. */
+    /** Unsafe version of {@link #cache_read() cache_read}. */
     public static BGFXCacheReadCallback ncache_read(long struct) { return BGFXCacheReadCallback.create(memGetAddress(struct + BGFXCallbackVtbl.CACHE_READ)); }
-    /** Unsafe version of {@link #cache_write}. */
+    /** Unsafe version of {@link #cache_write() cache_write}. */
     public static BGFXCacheWriteCallback ncache_write(long struct) { return BGFXCacheWriteCallback.create(memGetAddress(struct + BGFXCallbackVtbl.CACHE_WRITE)); }
-    /** Unsafe version of {@link #screen_shot}. */
+    /** Unsafe version of {@link #screen_shot() screen_shot}. */
     public static BGFXScreenShotCallback nscreen_shot(long struct) { return BGFXScreenShotCallback.create(memGetAddress(struct + BGFXCallbackVtbl.SCREEN_SHOT)); }
-    /** Unsafe version of {@link #capture_begin}. */
+    /** Unsafe version of {@link #capture_begin() capture_begin}. */
     public static BGFXCaptureBeginCallback ncapture_begin(long struct) { return BGFXCaptureBeginCallback.create(memGetAddress(struct + BGFXCallbackVtbl.CAPTURE_BEGIN)); }
-    /** Unsafe version of {@link #capture_end}. */
+    /** Unsafe version of {@link #capture_end() capture_end}. */
     public static BGFXCaptureEndCallback ncapture_end(long struct) { return BGFXCaptureEndCallback.create(memGetAddress(struct + BGFXCallbackVtbl.CAPTURE_END)); }
-    /** Unsafe version of {@link #capture_frame}. */
+    /** Unsafe version of {@link #capture_frame() capture_frame}. */
     public static BGFXCaptureFrameCallback ncapture_frame(long struct) { return BGFXCaptureFrameCallback.create(memGetAddress(struct + BGFXCallbackVtbl.CAPTURE_FRAME)); }
 
-    /** Unsafe version of {@link #fatal(BGFXFatalCallbackI) fatal}. */
-    public static void nfatal(long struct, @Nullable BGFXFatalCallbackI value) { memPutAddress(struct + BGFXCallbackVtbl.FATAL, memAddressSafe(value)); }
-    /** Unsafe version of {@link #trace_vargs(BGFXTraceVarArgsCallbackI) trace_vargs}. */
-    public static void ntrace_vargs(long struct, @Nullable BGFXTraceVarArgsCallbackI value) { memPutAddress(struct + BGFXCallbackVtbl.TRACE_VARGS, memAddressSafe(value)); }
-    /** Unsafe version of {@link #profiler_begin(BGFXProfilerBeginI) profiler_begin}. */
-    public static void nprofiler_begin(long struct, @Nullable BGFXProfilerBeginI value) { memPutAddress(struct + BGFXCallbackVtbl.PROFILER_BEGIN, memAddressSafe(value)); }
-    /** Unsafe version of {@link #profiler_begin_literal(BGFXProfilerBeginLiteralI) profiler_begin_literal}. */
-    public static void nprofiler_begin_literal(long struct, @Nullable BGFXProfilerBeginLiteralI value) { memPutAddress(struct + BGFXCallbackVtbl.PROFILER_BEGIN_LITERAL, memAddressSafe(value)); }
-    /** Unsafe version of {@link #profiler_end(BGFXProfilerEndI) profiler_end}. */
-    public static void nprofiler_end(long struct, @Nullable BGFXProfilerEndI value) { memPutAddress(struct + BGFXCallbackVtbl.PROFILER_END, memAddressSafe(value)); }
-    /** Unsafe version of {@link #cache_read_size(BGFXCacheReadSizeCallbackI) cache_read_size}. */
-    public static void ncache_read_size(long struct, BGFXCacheReadSizeCallbackI value) { memPutAddress(struct + BGFXCallbackVtbl.CACHE_READ_SIZE, value.address()); }
-    /** Unsafe version of {@link #cache_read(BGFXCacheReadCallbackI) cache_read}. */
-    public static void ncache_read(long struct, BGFXCacheReadCallbackI value) { memPutAddress(struct + BGFXCallbackVtbl.CACHE_READ, value.address()); }
-    /** Unsafe version of {@link #cache_write(BGFXCacheWriteCallbackI) cache_write}. */
-    public static void ncache_write(long struct, BGFXCacheWriteCallbackI value) { memPutAddress(struct + BGFXCallbackVtbl.CACHE_WRITE, value.address()); }
-    /** Unsafe version of {@link #screen_shot(BGFXScreenShotCallbackI) screen_shot}. */
-    public static void nscreen_shot(long struct, BGFXScreenShotCallbackI value) { memPutAddress(struct + BGFXCallbackVtbl.SCREEN_SHOT, value.address()); }
-    /** Unsafe version of {@link #capture_begin(BGFXCaptureBeginCallbackI) capture_begin}. */
-    public static void ncapture_begin(long struct, BGFXCaptureBeginCallbackI value) { memPutAddress(struct + BGFXCallbackVtbl.CAPTURE_BEGIN, value.address()); }
-    /** Unsafe version of {@link #capture_end(BGFXCaptureEndCallbackI) capture_end}. */
-    public static void ncapture_end(long struct, BGFXCaptureEndCallbackI value) { memPutAddress(struct + BGFXCallbackVtbl.CAPTURE_END, value.address()); }
-    /** Unsafe version of {@link #capture_frame(BGFXCaptureFrameCallbackI) capture_frame}. */
-    public static void ncapture_frame(long struct, BGFXCaptureFrameCallbackI value) { memPutAddress(struct + BGFXCallbackVtbl.CAPTURE_FRAME, value.address()); }
+    /** Unsafe version of {@link #fatal(BGFXFatalCallback) fatal}. */
+    public static void nfatal(long struct, @Nullable BGFXFatalCallback value) { memPutAddress(struct + BGFXCallbackVtbl.FATAL, memAddressSafe(value)); }
+    /** Unsafe version of {@link #trace_vargs(BGFXTraceVarArgsCallback) trace_vargs}. */
+    public static void ntrace_vargs(long struct, @Nullable BGFXTraceVarArgsCallback value) { memPutAddress(struct + BGFXCallbackVtbl.TRACE_VARGS, memAddressSafe(value)); }
+    /** Unsafe version of {@link #profiler_begin(BGFXProfilerBegin) profiler_begin}. */
+    public static void nprofiler_begin(long struct, @Nullable BGFXProfilerBegin value) { memPutAddress(struct + BGFXCallbackVtbl.PROFILER_BEGIN, memAddressSafe(value)); }
+    /** Unsafe version of {@link #profiler_begin_literal(BGFXProfilerBeginLiteral) profiler_begin_literal}. */
+    public static void nprofiler_begin_literal(long struct, @Nullable BGFXProfilerBeginLiteral value) { memPutAddress(struct + BGFXCallbackVtbl.PROFILER_BEGIN_LITERAL, memAddressSafe(value)); }
+    /** Unsafe version of {@link #profiler_end(BGFXProfilerEnd) profiler_end}. */
+    public static void nprofiler_end(long struct, @Nullable BGFXProfilerEnd value) { memPutAddress(struct + BGFXCallbackVtbl.PROFILER_END, memAddressSafe(value)); }
+    /** Unsafe version of {@link #cache_read_size(BGFXCacheReadSizeCallback) cache_read_size}. */
+    public static void ncache_read_size(long struct, BGFXCacheReadSizeCallback value) { memPutAddress(struct + BGFXCallbackVtbl.CACHE_READ_SIZE, value.address()); }
+    /** Unsafe version of {@link #cache_read(BGFXCacheReadCallback) cache_read}. */
+    public static void ncache_read(long struct, BGFXCacheReadCallback value) { memPutAddress(struct + BGFXCallbackVtbl.CACHE_READ, value.address()); }
+    /** Unsafe version of {@link #cache_write(BGFXCacheWriteCallback) cache_write}. */
+    public static void ncache_write(long struct, BGFXCacheWriteCallback value) { memPutAddress(struct + BGFXCallbackVtbl.CACHE_WRITE, value.address()); }
+    /** Unsafe version of {@link #screen_shot(BGFXScreenShotCallback) screen_shot}. */
+    public static void nscreen_shot(long struct, BGFXScreenShotCallback value) { memPutAddress(struct + BGFXCallbackVtbl.SCREEN_SHOT, value.address()); }
+    /** Unsafe version of {@link #capture_begin(BGFXCaptureBeginCallback) capture_begin}. */
+    public static void ncapture_begin(long struct, BGFXCaptureBeginCallback value) { memPutAddress(struct + BGFXCallbackVtbl.CAPTURE_BEGIN, value.address()); }
+    /** Unsafe version of {@link #capture_end(BGFXCaptureEndCallback) capture_end}. */
+    public static void ncapture_end(long struct, BGFXCaptureEndCallback value) { memPutAddress(struct + BGFXCallbackVtbl.CAPTURE_END, value.address()); }
+    /** Unsafe version of {@link #capture_frame(BGFXCaptureFrameCallback) capture_frame}. */
+    public static void ncapture_frame(long struct, BGFXCaptureFrameCallback value) { memPutAddress(struct + BGFXCallbackVtbl.CAPTURE_FRAME, value.address()); }
 
     /**
      * Validates pointer members that should not be {@code NULL}.

@@ -13,9 +13,6 @@ import org.lwjgl.*;
 import org.lwjgl.system.*;
 
 import static org.lwjgl.system.MemoryUtil.*;
-import static org.lwjgl.system.MemoryStack.*;
-
-import org.lwjgl.vulkan.*;
 
 /**
  * <pre><code>
@@ -62,7 +59,7 @@ public class XrSwapchainStateSamplerVulkanFB extends Struct<XrSwapchainStateSamp
     static {
         XrColor4f.createSafe(NULL);
 
-        Layout layout = __struct(
+        var layout = __struct(
             __member(4),
             __member(POINTER_SIZE),
             __member(4),
@@ -112,45 +109,35 @@ public class XrSwapchainStateSamplerVulkanFB extends Struct<XrSwapchainStateSamp
      * <p>The created instance holds a strong reference to the container object.</p>
      */
     public XrSwapchainStateSamplerVulkanFB(ByteBuffer container) {
-        super(memAddress(container), __checkContainer(container, SIZEOF));
+        __checkContainer(container, SIZEOF);
+        super(memAddress(container), container);
     }
 
     @Override
     public int sizeof() { return SIZEOF; }
 
     /** @return the value of the {@code type} field. */
-    @NativeType("XrStructureType")
-    public int type() { return ntype(address()); }
+    public @NativeType("XrStructureType") int type() { return ntype(address()); }
     /** @return the value of the {@code next} field. */
-    @NativeType("void *")
-    public long next() { return nnext(address()); }
+    public @NativeType("void *") long next() { return nnext(address()); }
     /** @return the value of the {@code minFilter} field. */
-    @NativeType("VkFilter")
-    public int minFilter() { return nminFilter(address()); }
+    public @NativeType("VkFilter") int minFilter() { return nminFilter(address()); }
     /** @return the value of the {@code magFilter} field. */
-    @NativeType("VkFilter")
-    public int magFilter() { return nmagFilter(address()); }
+    public @NativeType("VkFilter") int magFilter() { return nmagFilter(address()); }
     /** @return the value of the {@code mipmapMode} field. */
-    @NativeType("VkSamplerMipmapMode")
-    public int mipmapMode() { return nmipmapMode(address()); }
+    public @NativeType("VkSamplerMipmapMode") int mipmapMode() { return nmipmapMode(address()); }
     /** @return the value of the {@code wrapModeS} field. */
-    @NativeType("VkSamplerAddressMode")
-    public int wrapModeS() { return nwrapModeS(address()); }
+    public @NativeType("VkSamplerAddressMode") int wrapModeS() { return nwrapModeS(address()); }
     /** @return the value of the {@code wrapModeT} field. */
-    @NativeType("VkSamplerAddressMode")
-    public int wrapModeT() { return nwrapModeT(address()); }
+    public @NativeType("VkSamplerAddressMode") int wrapModeT() { return nwrapModeT(address()); }
     /** @return the value of the {@code swizzleRed} field. */
-    @NativeType("VkComponentSwizzle")
-    public int swizzleRed() { return nswizzleRed(address()); }
+    public @NativeType("VkComponentSwizzle") int swizzleRed() { return nswizzleRed(address()); }
     /** @return the value of the {@code swizzleGreen} field. */
-    @NativeType("VkComponentSwizzle")
-    public int swizzleGreen() { return nswizzleGreen(address()); }
+    public @NativeType("VkComponentSwizzle") int swizzleGreen() { return nswizzleGreen(address()); }
     /** @return the value of the {@code swizzleBlue} field. */
-    @NativeType("VkComponentSwizzle")
-    public int swizzleBlue() { return nswizzleBlue(address()); }
+    public @NativeType("VkComponentSwizzle") int swizzleBlue() { return nswizzleBlue(address()); }
     /** @return the value of the {@code swizzleAlpha} field. */
-    @NativeType("VkComponentSwizzle")
-    public int swizzleAlpha() { return nswizzleAlpha(address()); }
+    public @NativeType("VkComponentSwizzle") int swizzleAlpha() { return nswizzleAlpha(address()); }
     /** @return the value of the {@code maxAnisotropy} field. */
     public float maxAnisotropy() { return nmaxAnisotropy(address()); }
     /** @return a {@link XrColor4f} view of the {@code borderColor} field. */
@@ -216,7 +203,6 @@ public class XrSwapchainStateSamplerVulkanFB extends Struct<XrSwapchainStateSamp
         swizzleAlpha(swizzleAlpha);
         maxAnisotropy(maxAnisotropy);
         borderColor(borderColor);
-
         return this;
     }
 
@@ -246,7 +232,7 @@ public class XrSwapchainStateSamplerVulkanFB extends Struct<XrSwapchainStateSamp
 
     /** Returns a new {@code XrSwapchainStateSamplerVulkanFB} instance allocated with {@link BufferUtils}. */
     public static XrSwapchainStateSamplerVulkanFB create() {
-        ByteBuffer container = BufferUtils.createByteBuffer(SIZEOF);
+        var container = BufferUtils.createByteBuffer(SIZEOF);
         return new XrSwapchainStateSamplerVulkanFB(memAddress(container), container);
     }
 
@@ -289,7 +275,7 @@ public class XrSwapchainStateSamplerVulkanFB extends Struct<XrSwapchainStateSamp
      * @param capacity the buffer capacity
      */
     public static XrSwapchainStateSamplerVulkanFB.Buffer create(int capacity) {
-        ByteBuffer container = __create(capacity, SIZEOF);
+        var container = __create(capacity, SIZEOF);
         return new Buffer(memAddress(container), container, -1, 0, capacity, capacity);
     }
 
@@ -353,31 +339,31 @@ public class XrSwapchainStateSamplerVulkanFB extends Struct<XrSwapchainStateSamp
 
     // -----------------------------------
 
-    /** Unsafe version of {@link #type}. */
+    /** Unsafe version of {@link #type() type}. */
     public static int ntype(long struct) { return memGetInt(struct + XrSwapchainStateSamplerVulkanFB.TYPE); }
-    /** Unsafe version of {@link #next}. */
+    /** Unsafe version of {@link #next() next}. */
     public static long nnext(long struct) { return memGetAddress(struct + XrSwapchainStateSamplerVulkanFB.NEXT); }
-    /** Unsafe version of {@link #minFilter}. */
+    /** Unsafe version of {@link #minFilter() minFilter}. */
     public static int nminFilter(long struct) { return memGetInt(struct + XrSwapchainStateSamplerVulkanFB.MINFILTER); }
-    /** Unsafe version of {@link #magFilter}. */
+    /** Unsafe version of {@link #magFilter() magFilter}. */
     public static int nmagFilter(long struct) { return memGetInt(struct + XrSwapchainStateSamplerVulkanFB.MAGFILTER); }
-    /** Unsafe version of {@link #mipmapMode}. */
+    /** Unsafe version of {@link #mipmapMode() mipmapMode}. */
     public static int nmipmapMode(long struct) { return memGetInt(struct + XrSwapchainStateSamplerVulkanFB.MIPMAPMODE); }
-    /** Unsafe version of {@link #wrapModeS}. */
+    /** Unsafe version of {@link #wrapModeS() wrapModeS}. */
     public static int nwrapModeS(long struct) { return memGetInt(struct + XrSwapchainStateSamplerVulkanFB.WRAPMODES); }
-    /** Unsafe version of {@link #wrapModeT}. */
+    /** Unsafe version of {@link #wrapModeT() wrapModeT}. */
     public static int nwrapModeT(long struct) { return memGetInt(struct + XrSwapchainStateSamplerVulkanFB.WRAPMODET); }
-    /** Unsafe version of {@link #swizzleRed}. */
+    /** Unsafe version of {@link #swizzleRed() swizzleRed}. */
     public static int nswizzleRed(long struct) { return memGetInt(struct + XrSwapchainStateSamplerVulkanFB.SWIZZLERED); }
-    /** Unsafe version of {@link #swizzleGreen}. */
+    /** Unsafe version of {@link #swizzleGreen() swizzleGreen}. */
     public static int nswizzleGreen(long struct) { return memGetInt(struct + XrSwapchainStateSamplerVulkanFB.SWIZZLEGREEN); }
-    /** Unsafe version of {@link #swizzleBlue}. */
+    /** Unsafe version of {@link #swizzleBlue() swizzleBlue}. */
     public static int nswizzleBlue(long struct) { return memGetInt(struct + XrSwapchainStateSamplerVulkanFB.SWIZZLEBLUE); }
-    /** Unsafe version of {@link #swizzleAlpha}. */
+    /** Unsafe version of {@link #swizzleAlpha() swizzleAlpha}. */
     public static int nswizzleAlpha(long struct) { return memGetInt(struct + XrSwapchainStateSamplerVulkanFB.SWIZZLEALPHA); }
-    /** Unsafe version of {@link #maxAnisotropy}. */
+    /** Unsafe version of {@link #maxAnisotropy() maxAnisotropy}. */
     public static float nmaxAnisotropy(long struct) { return memGetFloat(struct + XrSwapchainStateSamplerVulkanFB.MAXANISOTROPY); }
-    /** Unsafe version of {@link #borderColor}. */
+    /** Unsafe version of {@link #borderColor() borderColor}. */
     public static XrColor4f nborderColor(long struct) { return XrColor4f.create(struct + XrSwapchainStateSamplerVulkanFB.BORDERCOLOR); }
 
     /** Unsafe version of {@link #type(int) type}. */
@@ -451,38 +437,27 @@ public class XrSwapchainStateSamplerVulkanFB extends Struct<XrSwapchainStateSamp
         }
 
         /** @return the value of the {@code type} field. */
-        @NativeType("XrStructureType")
-        public int type() { return XrSwapchainStateSamplerVulkanFB.ntype(address()); }
+        public @NativeType("XrStructureType") int type() { return XrSwapchainStateSamplerVulkanFB.ntype(address()); }
         /** @return the value of the {@code next} field. */
-        @NativeType("void *")
-        public long next() { return XrSwapchainStateSamplerVulkanFB.nnext(address()); }
+        public @NativeType("void *") long next() { return XrSwapchainStateSamplerVulkanFB.nnext(address()); }
         /** @return the value of the {@code minFilter} field. */
-        @NativeType("VkFilter")
-        public int minFilter() { return XrSwapchainStateSamplerVulkanFB.nminFilter(address()); }
+        public @NativeType("VkFilter") int minFilter() { return XrSwapchainStateSamplerVulkanFB.nminFilter(address()); }
         /** @return the value of the {@code magFilter} field. */
-        @NativeType("VkFilter")
-        public int magFilter() { return XrSwapchainStateSamplerVulkanFB.nmagFilter(address()); }
+        public @NativeType("VkFilter") int magFilter() { return XrSwapchainStateSamplerVulkanFB.nmagFilter(address()); }
         /** @return the value of the {@code mipmapMode} field. */
-        @NativeType("VkSamplerMipmapMode")
-        public int mipmapMode() { return XrSwapchainStateSamplerVulkanFB.nmipmapMode(address()); }
+        public @NativeType("VkSamplerMipmapMode") int mipmapMode() { return XrSwapchainStateSamplerVulkanFB.nmipmapMode(address()); }
         /** @return the value of the {@code wrapModeS} field. */
-        @NativeType("VkSamplerAddressMode")
-        public int wrapModeS() { return XrSwapchainStateSamplerVulkanFB.nwrapModeS(address()); }
+        public @NativeType("VkSamplerAddressMode") int wrapModeS() { return XrSwapchainStateSamplerVulkanFB.nwrapModeS(address()); }
         /** @return the value of the {@code wrapModeT} field. */
-        @NativeType("VkSamplerAddressMode")
-        public int wrapModeT() { return XrSwapchainStateSamplerVulkanFB.nwrapModeT(address()); }
+        public @NativeType("VkSamplerAddressMode") int wrapModeT() { return XrSwapchainStateSamplerVulkanFB.nwrapModeT(address()); }
         /** @return the value of the {@code swizzleRed} field. */
-        @NativeType("VkComponentSwizzle")
-        public int swizzleRed() { return XrSwapchainStateSamplerVulkanFB.nswizzleRed(address()); }
+        public @NativeType("VkComponentSwizzle") int swizzleRed() { return XrSwapchainStateSamplerVulkanFB.nswizzleRed(address()); }
         /** @return the value of the {@code swizzleGreen} field. */
-        @NativeType("VkComponentSwizzle")
-        public int swizzleGreen() { return XrSwapchainStateSamplerVulkanFB.nswizzleGreen(address()); }
+        public @NativeType("VkComponentSwizzle") int swizzleGreen() { return XrSwapchainStateSamplerVulkanFB.nswizzleGreen(address()); }
         /** @return the value of the {@code swizzleBlue} field. */
-        @NativeType("VkComponentSwizzle")
-        public int swizzleBlue() { return XrSwapchainStateSamplerVulkanFB.nswizzleBlue(address()); }
+        public @NativeType("VkComponentSwizzle") int swizzleBlue() { return XrSwapchainStateSamplerVulkanFB.nswizzleBlue(address()); }
         /** @return the value of the {@code swizzleAlpha} field. */
-        @NativeType("VkComponentSwizzle")
-        public int swizzleAlpha() { return XrSwapchainStateSamplerVulkanFB.nswizzleAlpha(address()); }
+        public @NativeType("VkComponentSwizzle") int swizzleAlpha() { return XrSwapchainStateSamplerVulkanFB.nswizzleAlpha(address()); }
         /** @return the value of the {@code maxAnisotropy} field. */
         public float maxAnisotropy() { return XrSwapchainStateSamplerVulkanFB.nmaxAnisotropy(address()); }
         /** @return a {@link XrColor4f} view of the {@code borderColor} field. */

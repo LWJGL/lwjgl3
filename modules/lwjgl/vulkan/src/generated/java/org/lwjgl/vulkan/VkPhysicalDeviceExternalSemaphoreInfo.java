@@ -13,7 +13,6 @@ import org.lwjgl.*;
 import org.lwjgl.system.*;
 
 import static org.lwjgl.system.MemoryUtil.*;
-import static org.lwjgl.system.MemoryStack.*;
 
 /**
  * <pre>{@code
@@ -38,7 +37,7 @@ public class VkPhysicalDeviceExternalSemaphoreInfo extends Struct<VkPhysicalDevi
         HANDLETYPE;
 
     static {
-        Layout layout = __struct(
+        var layout = __struct(
             __member(4),
             __member(POINTER_SIZE),
             __member(4)
@@ -68,21 +67,19 @@ public class VkPhysicalDeviceExternalSemaphoreInfo extends Struct<VkPhysicalDevi
      * <p>The created instance holds a strong reference to the container object.</p>
      */
     public VkPhysicalDeviceExternalSemaphoreInfo(ByteBuffer container) {
-        super(memAddress(container), __checkContainer(container, SIZEOF));
+        __checkContainer(container, SIZEOF);
+        super(memAddress(container), container);
     }
 
     @Override
     public int sizeof() { return SIZEOF; }
 
     /** @return the value of the {@code sType} field. */
-    @NativeType("VkStructureType")
-    public int sType() { return nsType(address()); }
+    public @NativeType("VkStructureType") int sType() { return nsType(address()); }
     /** @return the value of the {@code pNext} field. */
-    @NativeType("void const *")
-    public long pNext() { return npNext(address()); }
+    public @NativeType("void const *") long pNext() { return npNext(address()); }
     /** @return the value of the {@code handleType} field. */
-    @NativeType("VkExternalSemaphoreHandleTypeFlagBits")
-    public int handleType() { return nhandleType(address()); }
+    public @NativeType("VkExternalSemaphoreHandleTypeFlagBits") int handleType() { return nhandleType(address()); }
 
     /** Sets the specified value to the {@code sType} field. */
     public VkPhysicalDeviceExternalSemaphoreInfo sType(@NativeType("VkStructureType") int value) { nsType(address(), value); return this; }
@@ -106,7 +103,6 @@ public class VkPhysicalDeviceExternalSemaphoreInfo extends Struct<VkPhysicalDevi
         sType(sType);
         pNext(pNext);
         handleType(handleType);
-
         return this;
     }
 
@@ -136,7 +132,7 @@ public class VkPhysicalDeviceExternalSemaphoreInfo extends Struct<VkPhysicalDevi
 
     /** Returns a new {@code VkPhysicalDeviceExternalSemaphoreInfo} instance allocated with {@link BufferUtils}. */
     public static VkPhysicalDeviceExternalSemaphoreInfo create() {
-        ByteBuffer container = BufferUtils.createByteBuffer(SIZEOF);
+        var container = BufferUtils.createByteBuffer(SIZEOF);
         return new VkPhysicalDeviceExternalSemaphoreInfo(memAddress(container), container);
     }
 
@@ -174,7 +170,7 @@ public class VkPhysicalDeviceExternalSemaphoreInfo extends Struct<VkPhysicalDevi
      * @param capacity the buffer capacity
      */
     public static VkPhysicalDeviceExternalSemaphoreInfo.Buffer create(int capacity) {
-        ByteBuffer container = __create(capacity, SIZEOF);
+        var container = __create(capacity, SIZEOF);
         return new Buffer(memAddress(container), container, -1, 0, capacity, capacity);
     }
 
@@ -233,11 +229,11 @@ public class VkPhysicalDeviceExternalSemaphoreInfo extends Struct<VkPhysicalDevi
 
     // -----------------------------------
 
-    /** Unsafe version of {@link #sType}. */
+    /** Unsafe version of {@link #sType() sType}. */
     public static int nsType(long struct) { return memGetInt(struct + VkPhysicalDeviceExternalSemaphoreInfo.STYPE); }
-    /** Unsafe version of {@link #pNext}. */
+    /** Unsafe version of {@link #pNext() pNext}. */
     public static long npNext(long struct) { return memGetAddress(struct + VkPhysicalDeviceExternalSemaphoreInfo.PNEXT); }
-    /** Unsafe version of {@link #handleType}. */
+    /** Unsafe version of {@link #handleType() handleType}. */
     public static int nhandleType(long struct) { return memGetInt(struct + VkPhysicalDeviceExternalSemaphoreInfo.HANDLETYPE); }
 
     /** Unsafe version of {@link #sType(int) sType}. */
@@ -291,14 +287,11 @@ public class VkPhysicalDeviceExternalSemaphoreInfo extends Struct<VkPhysicalDevi
         }
 
         /** @return the value of the {@code sType} field. */
-        @NativeType("VkStructureType")
-        public int sType() { return VkPhysicalDeviceExternalSemaphoreInfo.nsType(address()); }
+        public @NativeType("VkStructureType") int sType() { return VkPhysicalDeviceExternalSemaphoreInfo.nsType(address()); }
         /** @return the value of the {@code pNext} field. */
-        @NativeType("void const *")
-        public long pNext() { return VkPhysicalDeviceExternalSemaphoreInfo.npNext(address()); }
+        public @NativeType("void const *") long pNext() { return VkPhysicalDeviceExternalSemaphoreInfo.npNext(address()); }
         /** @return the value of the {@code handleType} field. */
-        @NativeType("VkExternalSemaphoreHandleTypeFlagBits")
-        public int handleType() { return VkPhysicalDeviceExternalSemaphoreInfo.nhandleType(address()); }
+        public @NativeType("VkExternalSemaphoreHandleTypeFlagBits") int handleType() { return VkPhysicalDeviceExternalSemaphoreInfo.nhandleType(address()); }
 
         /** Sets the specified value to the {@code sType} field. */
         public VkPhysicalDeviceExternalSemaphoreInfo.Buffer sType(@NativeType("VkStructureType") int value) { VkPhysicalDeviceExternalSemaphoreInfo.nsType(address(), value); return this; }

@@ -13,7 +13,6 @@ import org.lwjgl.*;
 import org.lwjgl.system.*;
 
 import static org.lwjgl.system.MemoryUtil.*;
-import static org.lwjgl.system.MemoryStack.*;
 
 /**
  * <pre>{@code
@@ -38,7 +37,7 @@ public class VkCoarseSampleLocationNV extends Struct<VkCoarseSampleLocationNV> i
         SAMPLE;
 
     static {
-        Layout layout = __struct(
+        var layout = __struct(
             __member(4),
             __member(4),
             __member(4)
@@ -68,21 +67,19 @@ public class VkCoarseSampleLocationNV extends Struct<VkCoarseSampleLocationNV> i
      * <p>The created instance holds a strong reference to the container object.</p>
      */
     public VkCoarseSampleLocationNV(ByteBuffer container) {
-        super(memAddress(container), __checkContainer(container, SIZEOF));
+        __checkContainer(container, SIZEOF);
+        super(memAddress(container), container);
     }
 
     @Override
     public int sizeof() { return SIZEOF; }
 
     /** @return the value of the {@code pixelX} field. */
-    @NativeType("uint32_t")
-    public int pixelX() { return npixelX(address()); }
+    public @NativeType("uint32_t") int pixelX() { return npixelX(address()); }
     /** @return the value of the {@code pixelY} field. */
-    @NativeType("uint32_t")
-    public int pixelY() { return npixelY(address()); }
+    public @NativeType("uint32_t") int pixelY() { return npixelY(address()); }
     /** @return the value of the {@code sample} field. */
-    @NativeType("uint32_t")
-    public int sample() { return nsample(address()); }
+    public @NativeType("uint32_t") int sample() { return nsample(address()); }
 
     /** Sets the specified value to the {@code pixelX} field. */
     public VkCoarseSampleLocationNV pixelX(@NativeType("uint32_t") int value) { npixelX(address(), value); return this; }
@@ -100,7 +97,6 @@ public class VkCoarseSampleLocationNV extends Struct<VkCoarseSampleLocationNV> i
         pixelX(pixelX);
         pixelY(pixelY);
         sample(sample);
-
         return this;
     }
 
@@ -130,7 +126,7 @@ public class VkCoarseSampleLocationNV extends Struct<VkCoarseSampleLocationNV> i
 
     /** Returns a new {@code VkCoarseSampleLocationNV} instance allocated with {@link BufferUtils}. */
     public static VkCoarseSampleLocationNV create() {
-        ByteBuffer container = BufferUtils.createByteBuffer(SIZEOF);
+        var container = BufferUtils.createByteBuffer(SIZEOF);
         return new VkCoarseSampleLocationNV(memAddress(container), container);
     }
 
@@ -168,7 +164,7 @@ public class VkCoarseSampleLocationNV extends Struct<VkCoarseSampleLocationNV> i
      * @param capacity the buffer capacity
      */
     public static VkCoarseSampleLocationNV.Buffer create(int capacity) {
-        ByteBuffer container = __create(capacity, SIZEOF);
+        var container = __create(capacity, SIZEOF);
         return new Buffer(memAddress(container), container, -1, 0, capacity, capacity);
     }
 
@@ -227,11 +223,11 @@ public class VkCoarseSampleLocationNV extends Struct<VkCoarseSampleLocationNV> i
 
     // -----------------------------------
 
-    /** Unsafe version of {@link #pixelX}. */
+    /** Unsafe version of {@link #pixelX() pixelX}. */
     public static int npixelX(long struct) { return memGetInt(struct + VkCoarseSampleLocationNV.PIXELX); }
-    /** Unsafe version of {@link #pixelY}. */
+    /** Unsafe version of {@link #pixelY() pixelY}. */
     public static int npixelY(long struct) { return memGetInt(struct + VkCoarseSampleLocationNV.PIXELY); }
-    /** Unsafe version of {@link #sample}. */
+    /** Unsafe version of {@link #sample() sample}. */
     public static int nsample(long struct) { return memGetInt(struct + VkCoarseSampleLocationNV.SAMPLE); }
 
     /** Unsafe version of {@link #pixelX(int) pixelX}. */
@@ -285,14 +281,11 @@ public class VkCoarseSampleLocationNV extends Struct<VkCoarseSampleLocationNV> i
         }
 
         /** @return the value of the {@code pixelX} field. */
-        @NativeType("uint32_t")
-        public int pixelX() { return VkCoarseSampleLocationNV.npixelX(address()); }
+        public @NativeType("uint32_t") int pixelX() { return VkCoarseSampleLocationNV.npixelX(address()); }
         /** @return the value of the {@code pixelY} field. */
-        @NativeType("uint32_t")
-        public int pixelY() { return VkCoarseSampleLocationNV.npixelY(address()); }
+        public @NativeType("uint32_t") int pixelY() { return VkCoarseSampleLocationNV.npixelY(address()); }
         /** @return the value of the {@code sample} field. */
-        @NativeType("uint32_t")
-        public int sample() { return VkCoarseSampleLocationNV.nsample(address()); }
+        public @NativeType("uint32_t") int sample() { return VkCoarseSampleLocationNV.nsample(address()); }
 
         /** Sets the specified value to the {@code pixelX} field. */
         public VkCoarseSampleLocationNV.Buffer pixelX(@NativeType("uint32_t") int value) { VkCoarseSampleLocationNV.npixelX(address(), value); return this; }

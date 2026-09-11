@@ -13,7 +13,6 @@ import org.lwjgl.*;
 import org.lwjgl.system.*;
 
 import static org.lwjgl.system.MemoryUtil.*;
-import static org.lwjgl.system.MemoryStack.*;
 
 /**
  * <pre>{@code
@@ -52,7 +51,7 @@ public class SDL_PenTouchEvent extends Struct<SDL_PenTouchEvent> implements Nati
         DOWN;
 
     static {
-        Layout layout = __struct(
+        var layout = __struct(
             __member(4),
             __member(4),
             __member(8),
@@ -96,37 +95,31 @@ public class SDL_PenTouchEvent extends Struct<SDL_PenTouchEvent> implements Nati
      * <p>The created instance holds a strong reference to the container object.</p>
      */
     public SDL_PenTouchEvent(ByteBuffer container) {
-        super(memAddress(container), __checkContainer(container, SIZEOF));
+        __checkContainer(container, SIZEOF);
+        super(memAddress(container), container);
     }
 
     @Override
     public int sizeof() { return SIZEOF; }
 
     /** @return the value of the {@code type} field. */
-    @NativeType("SDL_EventType")
-    public int type() { return ntype(address()); }
+    public @NativeType("SDL_EventType") int type() { return ntype(address()); }
     /** @return the value of the {@code timestamp} field. */
-    @NativeType("Uint64")
-    public long timestamp() { return ntimestamp(address()); }
+    public @NativeType("Uint64") long timestamp() { return ntimestamp(address()); }
     /** @return the value of the {@code windowID} field. */
-    @NativeType("SDL_WindowID")
-    public int windowID() { return nwindowID(address()); }
+    public @NativeType("SDL_WindowID") int windowID() { return nwindowID(address()); }
     /** @return the value of the {@code which} field. */
-    @NativeType("SDL_PenID")
-    public int which() { return nwhich(address()); }
+    public @NativeType("SDL_PenID") int which() { return nwhich(address()); }
     /** @return the value of the {@code pen_state} field. */
-    @NativeType("SDL_PenInputFlags")
-    public int pen_state() { return npen_state(address()); }
+    public @NativeType("SDL_PenInputFlags") int pen_state() { return npen_state(address()); }
     /** @return the value of the {@code x} field. */
     public float x() { return nx(address()); }
     /** @return the value of the {@code y} field. */
     public float y() { return ny(address()); }
     /** @return the value of the {@code eraser} field. */
-    @NativeType("bool")
-    public boolean eraser() { return neraser(address()); }
+    public @NativeType("bool") boolean eraser() { return neraser(address()); }
     /** @return the value of the {@code down} field. */
-    @NativeType("bool")
-    public boolean down() { return ndown(address()); }
+    public @NativeType("bool") boolean down() { return ndown(address()); }
 
     /** Sets the specified value to the {@code type} field. */
     public SDL_PenTouchEvent type(@NativeType("SDL_EventType") int value) { ntype(address(), value); return this; }
@@ -168,7 +161,6 @@ public class SDL_PenTouchEvent extends Struct<SDL_PenTouchEvent> implements Nati
         y(y);
         eraser(eraser);
         down(down);
-
         return this;
     }
 
@@ -198,7 +190,7 @@ public class SDL_PenTouchEvent extends Struct<SDL_PenTouchEvent> implements Nati
 
     /** Returns a new {@code SDL_PenTouchEvent} instance allocated with {@link BufferUtils}. */
     public static SDL_PenTouchEvent create() {
-        ByteBuffer container = BufferUtils.createByteBuffer(SIZEOF);
+        var container = BufferUtils.createByteBuffer(SIZEOF);
         return new SDL_PenTouchEvent(memAddress(container), container);
     }
 
@@ -236,7 +228,7 @@ public class SDL_PenTouchEvent extends Struct<SDL_PenTouchEvent> implements Nati
      * @param capacity the buffer capacity
      */
     public static SDL_PenTouchEvent.Buffer create(int capacity) {
-        ByteBuffer container = __create(capacity, SIZEOF);
+        var container = __create(capacity, SIZEOF);
         return new Buffer(memAddress(container), container, -1, 0, capacity, capacity);
     }
 
@@ -295,24 +287,24 @@ public class SDL_PenTouchEvent extends Struct<SDL_PenTouchEvent> implements Nati
 
     // -----------------------------------
 
-    /** Unsafe version of {@link #type}. */
+    /** Unsafe version of {@link #type() type}. */
     public static int ntype(long struct) { return memGetInt(struct + SDL_PenTouchEvent.TYPE); }
     static int nreserved(long struct) { return memGetInt(struct + SDL_PenTouchEvent.RESERVED); }
-    /** Unsafe version of {@link #timestamp}. */
+    /** Unsafe version of {@link #timestamp() timestamp}. */
     public static long ntimestamp(long struct) { return memGetLong(struct + SDL_PenTouchEvent.TIMESTAMP); }
-    /** Unsafe version of {@link #windowID}. */
+    /** Unsafe version of {@link #windowID() windowID}. */
     public static int nwindowID(long struct) { return memGetInt(struct + SDL_PenTouchEvent.WINDOWID); }
-    /** Unsafe version of {@link #which}. */
+    /** Unsafe version of {@link #which() which}. */
     public static int nwhich(long struct) { return memGetInt(struct + SDL_PenTouchEvent.WHICH); }
-    /** Unsafe version of {@link #pen_state}. */
+    /** Unsafe version of {@link #pen_state() pen_state}. */
     public static int npen_state(long struct) { return memGetInt(struct + SDL_PenTouchEvent.PEN_STATE); }
-    /** Unsafe version of {@link #x}. */
+    /** Unsafe version of {@link #x() x}. */
     public static float nx(long struct) { return memGetFloat(struct + SDL_PenTouchEvent.X); }
-    /** Unsafe version of {@link #y}. */
+    /** Unsafe version of {@link #y() y}. */
     public static float ny(long struct) { return memGetFloat(struct + SDL_PenTouchEvent.Y); }
-    /** Unsafe version of {@link #eraser}. */
+    /** Unsafe version of {@link #eraser() eraser}. */
     public static boolean neraser(long struct) { return memGetByte(struct + SDL_PenTouchEvent.ERASER) != 0; }
-    /** Unsafe version of {@link #down}. */
+    /** Unsafe version of {@link #down() down}. */
     public static boolean ndown(long struct) { return memGetByte(struct + SDL_PenTouchEvent.DOWN) != 0; }
 
     /** Unsafe version of {@link #type(int) type}. */
@@ -379,30 +371,23 @@ public class SDL_PenTouchEvent extends Struct<SDL_PenTouchEvent> implements Nati
         }
 
         /** @return the value of the {@code type} field. */
-        @NativeType("SDL_EventType")
-        public int type() { return SDL_PenTouchEvent.ntype(address()); }
+        public @NativeType("SDL_EventType") int type() { return SDL_PenTouchEvent.ntype(address()); }
         /** @return the value of the {@code timestamp} field. */
-        @NativeType("Uint64")
-        public long timestamp() { return SDL_PenTouchEvent.ntimestamp(address()); }
+        public @NativeType("Uint64") long timestamp() { return SDL_PenTouchEvent.ntimestamp(address()); }
         /** @return the value of the {@code windowID} field. */
-        @NativeType("SDL_WindowID")
-        public int windowID() { return SDL_PenTouchEvent.nwindowID(address()); }
+        public @NativeType("SDL_WindowID") int windowID() { return SDL_PenTouchEvent.nwindowID(address()); }
         /** @return the value of the {@code which} field. */
-        @NativeType("SDL_PenID")
-        public int which() { return SDL_PenTouchEvent.nwhich(address()); }
+        public @NativeType("SDL_PenID") int which() { return SDL_PenTouchEvent.nwhich(address()); }
         /** @return the value of the {@code pen_state} field. */
-        @NativeType("SDL_PenInputFlags")
-        public int pen_state() { return SDL_PenTouchEvent.npen_state(address()); }
+        public @NativeType("SDL_PenInputFlags") int pen_state() { return SDL_PenTouchEvent.npen_state(address()); }
         /** @return the value of the {@code x} field. */
         public float x() { return SDL_PenTouchEvent.nx(address()); }
         /** @return the value of the {@code y} field. */
         public float y() { return SDL_PenTouchEvent.ny(address()); }
         /** @return the value of the {@code eraser} field. */
-        @NativeType("bool")
-        public boolean eraser() { return SDL_PenTouchEvent.neraser(address()); }
+        public @NativeType("bool") boolean eraser() { return SDL_PenTouchEvent.neraser(address()); }
         /** @return the value of the {@code down} field. */
-        @NativeType("bool")
-        public boolean down() { return SDL_PenTouchEvent.ndown(address()); }
+        public @NativeType("bool") boolean down() { return SDL_PenTouchEvent.ndown(address()); }
 
         /** Sets the specified value to the {@code type} field. */
         public SDL_PenTouchEvent.Buffer type(@NativeType("SDL_EventType") int value) { SDL_PenTouchEvent.ntype(address(), value); return this; }

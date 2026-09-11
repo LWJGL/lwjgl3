@@ -13,7 +13,6 @@ import org.lwjgl.*;
 import org.lwjgl.system.*;
 
 import static org.lwjgl.system.MemoryUtil.*;
-import static org.lwjgl.system.MemoryStack.*;
 
 /**
  * <pre>{@code
@@ -40,7 +39,7 @@ public class VkMemoryBarrier extends Struct<VkMemoryBarrier> implements NativeRe
         DSTACCESSMASK;
 
     static {
-        Layout layout = __struct(
+        var layout = __struct(
             __member(4),
             __member(POINTER_SIZE),
             __member(4),
@@ -72,24 +71,21 @@ public class VkMemoryBarrier extends Struct<VkMemoryBarrier> implements NativeRe
      * <p>The created instance holds a strong reference to the container object.</p>
      */
     public VkMemoryBarrier(ByteBuffer container) {
-        super(memAddress(container), __checkContainer(container, SIZEOF));
+        __checkContainer(container, SIZEOF);
+        super(memAddress(container), container);
     }
 
     @Override
     public int sizeof() { return SIZEOF; }
 
     /** @return the value of the {@code sType} field. */
-    @NativeType("VkStructureType")
-    public int sType() { return nsType(address()); }
+    public @NativeType("VkStructureType") int sType() { return nsType(address()); }
     /** @return the value of the {@code pNext} field. */
-    @NativeType("void const *")
-    public long pNext() { return npNext(address()); }
+    public @NativeType("void const *") long pNext() { return npNext(address()); }
     /** @return the value of the {@code srcAccessMask} field. */
-    @NativeType("VkAccessFlags")
-    public int srcAccessMask() { return nsrcAccessMask(address()); }
+    public @NativeType("VkAccessFlags") int srcAccessMask() { return nsrcAccessMask(address()); }
     /** @return the value of the {@code dstAccessMask} field. */
-    @NativeType("VkAccessFlags")
-    public int dstAccessMask() { return ndstAccessMask(address()); }
+    public @NativeType("VkAccessFlags") int dstAccessMask() { return ndstAccessMask(address()); }
 
     /** Sets the specified value to the {@code sType} field. */
     public VkMemoryBarrier sType(@NativeType("VkStructureType") int value) { nsType(address(), value); return this; }
@@ -113,7 +109,6 @@ public class VkMemoryBarrier extends Struct<VkMemoryBarrier> implements NativeRe
         pNext(pNext);
         srcAccessMask(srcAccessMask);
         dstAccessMask(dstAccessMask);
-
         return this;
     }
 
@@ -143,7 +138,7 @@ public class VkMemoryBarrier extends Struct<VkMemoryBarrier> implements NativeRe
 
     /** Returns a new {@code VkMemoryBarrier} instance allocated with {@link BufferUtils}. */
     public static VkMemoryBarrier create() {
-        ByteBuffer container = BufferUtils.createByteBuffer(SIZEOF);
+        var container = BufferUtils.createByteBuffer(SIZEOF);
         return new VkMemoryBarrier(memAddress(container), container);
     }
 
@@ -181,7 +176,7 @@ public class VkMemoryBarrier extends Struct<VkMemoryBarrier> implements NativeRe
      * @param capacity the buffer capacity
      */
     public static VkMemoryBarrier.Buffer create(int capacity) {
-        ByteBuffer container = __create(capacity, SIZEOF);
+        var container = __create(capacity, SIZEOF);
         return new Buffer(memAddress(container), container, -1, 0, capacity, capacity);
     }
 
@@ -240,13 +235,13 @@ public class VkMemoryBarrier extends Struct<VkMemoryBarrier> implements NativeRe
 
     // -----------------------------------
 
-    /** Unsafe version of {@link #sType}. */
+    /** Unsafe version of {@link #sType() sType}. */
     public static int nsType(long struct) { return memGetInt(struct + VkMemoryBarrier.STYPE); }
-    /** Unsafe version of {@link #pNext}. */
+    /** Unsafe version of {@link #pNext() pNext}. */
     public static long npNext(long struct) { return memGetAddress(struct + VkMemoryBarrier.PNEXT); }
-    /** Unsafe version of {@link #srcAccessMask}. */
+    /** Unsafe version of {@link #srcAccessMask() srcAccessMask}. */
     public static int nsrcAccessMask(long struct) { return memGetInt(struct + VkMemoryBarrier.SRCACCESSMASK); }
-    /** Unsafe version of {@link #dstAccessMask}. */
+    /** Unsafe version of {@link #dstAccessMask() dstAccessMask}. */
     public static int ndstAccessMask(long struct) { return memGetInt(struct + VkMemoryBarrier.DSTACCESSMASK); }
 
     /** Unsafe version of {@link #sType(int) sType}. */
@@ -302,17 +297,13 @@ public class VkMemoryBarrier extends Struct<VkMemoryBarrier> implements NativeRe
         }
 
         /** @return the value of the {@code sType} field. */
-        @NativeType("VkStructureType")
-        public int sType() { return VkMemoryBarrier.nsType(address()); }
+        public @NativeType("VkStructureType") int sType() { return VkMemoryBarrier.nsType(address()); }
         /** @return the value of the {@code pNext} field. */
-        @NativeType("void const *")
-        public long pNext() { return VkMemoryBarrier.npNext(address()); }
+        public @NativeType("void const *") long pNext() { return VkMemoryBarrier.npNext(address()); }
         /** @return the value of the {@code srcAccessMask} field. */
-        @NativeType("VkAccessFlags")
-        public int srcAccessMask() { return VkMemoryBarrier.nsrcAccessMask(address()); }
+        public @NativeType("VkAccessFlags") int srcAccessMask() { return VkMemoryBarrier.nsrcAccessMask(address()); }
         /** @return the value of the {@code dstAccessMask} field. */
-        @NativeType("VkAccessFlags")
-        public int dstAccessMask() { return VkMemoryBarrier.ndstAccessMask(address()); }
+        public @NativeType("VkAccessFlags") int dstAccessMask() { return VkMemoryBarrier.ndstAccessMask(address()); }
 
         /** Sets the specified value to the {@code sType} field. */
         public VkMemoryBarrier.Buffer sType(@NativeType("VkStructureType") int value) { VkMemoryBarrier.nsType(address(), value); return this; }

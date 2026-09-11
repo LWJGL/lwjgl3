@@ -14,13 +14,12 @@ import org.lwjgl.system.*;
 
 import static org.lwjgl.system.Checks.*;
 import static org.lwjgl.system.MemoryUtil.*;
-import static org.lwjgl.system.MemoryStack.*;
 
 /**
  * <pre><code>
  * struct FT_Generic {
  *     void * data;
- *     {@link FT_Generic_FinalizerI FT_Generic_Finalizer} finalizer;
+ *     {@link FT_Generic_Finalizer FT_Generic_Finalizer} finalizer;
  * }</code></pre>
  */
 public class FT_Generic extends Struct<FT_Generic> implements NativeResource {
@@ -37,9 +36,9 @@ public class FT_Generic extends Struct<FT_Generic> implements NativeResource {
         FINALIZER;
 
     static {
-        java.util.Objects.requireNonNull(FT_Generic_FinalizerI.DESCRIPTOR);
+        java.util.Objects.requireNonNull(FT_Generic_Finalizer.$);
 
-        Layout layout = __struct(
+        var layout = __struct(
             __member(POINTER_SIZE),
             __member(POINTER_SIZE)
         );
@@ -67,31 +66,30 @@ public class FT_Generic extends Struct<FT_Generic> implements NativeResource {
      * <p>The created instance holds a strong reference to the container object.</p>
      */
     public FT_Generic(ByteBuffer container) {
-        super(memAddress(container), __checkContainer(container, SIZEOF));
+        __checkContainer(container, SIZEOF);
+        super(memAddress(container), container);
     }
 
     @Override
     public int sizeof() { return SIZEOF; }
 
     /** @return the value of the {@code data} field. */
-    @NativeType("void *")
-    public long data() { return ndata(address()); }
+    public @NativeType("void *") long data() { return ndata(address()); }
     /** @return the value of the {@code finalizer} field. */
     public FT_Generic_Finalizer finalizer() { return nfinalizer(address()); }
 
     /** Sets the specified value to the {@code data} field. */
     public FT_Generic data(@NativeType("void *") long value) { ndata(address(), value); return this; }
     /** Sets the specified value to the {@code finalizer} field. */
-    public FT_Generic finalizer(@NativeType("FT_Generic_Finalizer") FT_Generic_FinalizerI value) { nfinalizer(address(), value); return this; }
+    public FT_Generic finalizer(FT_Generic_Finalizer value) { nfinalizer(address(), value); return this; }
 
     /** Initializes this struct with the specified values. */
     public FT_Generic set(
         long data,
-        FT_Generic_FinalizerI finalizer
+        FT_Generic_Finalizer finalizer
     ) {
         data(data);
         finalizer(finalizer);
-
         return this;
     }
 
@@ -121,7 +119,7 @@ public class FT_Generic extends Struct<FT_Generic> implements NativeResource {
 
     /** Returns a new {@code FT_Generic} instance allocated with {@link BufferUtils}. */
     public static FT_Generic create() {
-        ByteBuffer container = BufferUtils.createByteBuffer(SIZEOF);
+        var container = BufferUtils.createByteBuffer(SIZEOF);
         return new FT_Generic(memAddress(container), container);
     }
 
@@ -159,7 +157,7 @@ public class FT_Generic extends Struct<FT_Generic> implements NativeResource {
      * @param capacity the buffer capacity
      */
     public static FT_Generic.Buffer create(int capacity) {
-        ByteBuffer container = __create(capacity, SIZEOF);
+        var container = __create(capacity, SIZEOF);
         return new Buffer(memAddress(container), container, -1, 0, capacity, capacity);
     }
 
@@ -218,15 +216,15 @@ public class FT_Generic extends Struct<FT_Generic> implements NativeResource {
 
     // -----------------------------------
 
-    /** Unsafe version of {@link #data}. */
+    /** Unsafe version of {@link #data() data}. */
     public static long ndata(long struct) { return memGetAddress(struct + FT_Generic.DATA); }
-    /** Unsafe version of {@link #finalizer}. */
+    /** Unsafe version of {@link #finalizer() finalizer}. */
     public static FT_Generic_Finalizer nfinalizer(long struct) { return FT_Generic_Finalizer.create(memGetAddress(struct + FT_Generic.FINALIZER)); }
 
     /** Unsafe version of {@link #data(long) data}. */
     public static void ndata(long struct, long value) { memPutAddress(struct + FT_Generic.DATA, value); }
-    /** Unsafe version of {@link #finalizer(FT_Generic_FinalizerI) finalizer}. */
-    public static void nfinalizer(long struct, FT_Generic_FinalizerI value) { memPutAddress(struct + FT_Generic.FINALIZER, value.address()); }
+    /** Unsafe version of {@link #finalizer(FT_Generic_Finalizer) finalizer}. */
+    public static void nfinalizer(long struct, FT_Generic_Finalizer value) { memPutAddress(struct + FT_Generic.FINALIZER, value.address()); }
 
     /**
      * Validates pointer members that should not be {@code NULL}.
@@ -281,15 +279,14 @@ public class FT_Generic extends Struct<FT_Generic> implements NativeResource {
         }
 
         /** @return the value of the {@code data} field. */
-        @NativeType("void *")
-        public long data() { return FT_Generic.ndata(address()); }
+        public @NativeType("void *") long data() { return FT_Generic.ndata(address()); }
         /** @return the value of the {@code finalizer} field. */
         public FT_Generic_Finalizer finalizer() { return FT_Generic.nfinalizer(address()); }
 
         /** Sets the specified value to the {@code data} field. */
         public FT_Generic.Buffer data(@NativeType("void *") long value) { FT_Generic.ndata(address(), value); return this; }
         /** Sets the specified value to the {@code finalizer} field. */
-        public FT_Generic.Buffer finalizer(@NativeType("FT_Generic_Finalizer") FT_Generic_FinalizerI value) { FT_Generic.nfinalizer(address(), value); return this; }
+        public FT_Generic.Buffer finalizer(FT_Generic_Finalizer value) { FT_Generic.nfinalizer(address(), value); return this; }
 
     }
 

@@ -13,7 +13,6 @@ import org.lwjgl.*;
 import org.lwjgl.system.*;
 
 import static org.lwjgl.system.MemoryUtil.*;
-import static org.lwjgl.system.MemoryStack.*;
 
 /**
  * <pre>{@code
@@ -37,7 +36,7 @@ public class MSDFGenRange extends Struct<MSDFGenRange> implements NativeResource
         UPPER;
 
     static {
-        Layout layout = __struct(
+        var layout = __struct(
             __member(8),
             __member(8)
         );
@@ -65,7 +64,8 @@ public class MSDFGenRange extends Struct<MSDFGenRange> implements NativeResource
      * <p>The created instance holds a strong reference to the container object.</p>
      */
     public MSDFGenRange(ByteBuffer container) {
-        super(memAddress(container), __checkContainer(container, SIZEOF));
+        __checkContainer(container, SIZEOF);
+        super(memAddress(container), container);
     }
 
     @Override
@@ -88,7 +88,6 @@ public class MSDFGenRange extends Struct<MSDFGenRange> implements NativeResource
     ) {
         lower(lower);
         upper(upper);
-
         return this;
     }
 
@@ -118,7 +117,7 @@ public class MSDFGenRange extends Struct<MSDFGenRange> implements NativeResource
 
     /** Returns a new {@code MSDFGenRange} instance allocated with {@link BufferUtils}. */
     public static MSDFGenRange create() {
-        ByteBuffer container = BufferUtils.createByteBuffer(SIZEOF);
+        var container = BufferUtils.createByteBuffer(SIZEOF);
         return new MSDFGenRange(memAddress(container), container);
     }
 
@@ -156,7 +155,7 @@ public class MSDFGenRange extends Struct<MSDFGenRange> implements NativeResource
      * @param capacity the buffer capacity
      */
     public static MSDFGenRange.Buffer create(int capacity) {
-        ByteBuffer container = __create(capacity, SIZEOF);
+        var container = __create(capacity, SIZEOF);
         return new Buffer(memAddress(container), container, -1, 0, capacity, capacity);
     }
 
@@ -215,9 +214,9 @@ public class MSDFGenRange extends Struct<MSDFGenRange> implements NativeResource
 
     // -----------------------------------
 
-    /** Unsafe version of {@link #lower}. */
+    /** Unsafe version of {@link #lower() lower}. */
     public static double nlower(long struct) { return memGetDouble(struct + MSDFGenRange.LOWER); }
-    /** Unsafe version of {@link #upper}. */
+    /** Unsafe version of {@link #upper() upper}. */
     public static double nupper(long struct) { return memGetDouble(struct + MSDFGenRange.UPPER); }
 
     /** Unsafe version of {@link #lower(double) lower}. */

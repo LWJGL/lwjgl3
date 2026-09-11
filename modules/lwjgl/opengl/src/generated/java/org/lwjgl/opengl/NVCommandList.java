@@ -8,11 +8,9 @@ package org.lwjgl.opengl;
 import java.nio.*;
 
 import org.lwjgl.*;
-
 import org.lwjgl.system.*;
 
 import static org.lwjgl.system.Checks.*;
-import static org.lwjgl.system.JNI.*;
 import static org.lwjgl.system.MemoryStack.*;
 import static org.lwjgl.system.MemoryUtil.*;
 
@@ -56,11 +54,11 @@ public class NVCommandList {
     }
 
     /** {@code void glCreateStatesNV(GLsizei n, GLuint * states)} */
-    @NativeType("void")
-    public static int glCreateStatesNV() {
-        MemoryStack stack = stackGet(); int stackPointer = stack.getPointer();
+    public static @NativeType("void") int glCreateStatesNV() {
+        var stack = stackGet();
+        var stackPointer = stack.getPointer();
         try {
-            IntBuffer states = stack.callocInt(1);
+            var states = stack.callocInt(1);
             nglCreateStatesNV(1, memAddress(states));
             return states.get(0);
         } finally {
@@ -80,9 +78,10 @@ public class NVCommandList {
 
     /** {@code void glDeleteStatesNV(GLsizei n, GLuint const * states)} */
     public static void glDeleteStatesNV(@NativeType("GLuint const *") int state) {
-        MemoryStack stack = stackGet(); int stackPointer = stack.getPointer();
+        var stack = stackGet();
+        var stackPointer = stack.getPointer();
         try {
-            IntBuffer states = stack.ints(state);
+            var states = stack.ints(state);
             nglDeleteStatesNV(1, memAddress(states));
         } finally {
             stack.setPointer(stackPointer);
@@ -92,8 +91,7 @@ public class NVCommandList {
     // --- [ glIsStateNV ] ---
 
     /** {@code GLboolean glIsStateNV(GLuint state)} */
-    @NativeType("GLboolean")
-    public static native boolean glIsStateNV(@NativeType("GLuint") int state);
+    public static native @NativeType("GLboolean") boolean glIsStateNV(@NativeType("GLuint") int state);
 
     // --- [ glStateCaptureNV ] ---
 
@@ -103,14 +101,12 @@ public class NVCommandList {
     // --- [ glGetCommandHeaderNV ] ---
 
     /** {@code GLuint glGetCommandHeaderNV(GLenum tokenID, GLuint size)} */
-    @NativeType("GLuint")
-    public static native int glGetCommandHeaderNV(@NativeType("GLenum") int tokenID, @NativeType("GLuint") int size);
+    public static native @NativeType("GLuint") int glGetCommandHeaderNV(@NativeType("GLenum") int tokenID, @NativeType("GLuint") int size);
 
     // --- [ glGetStageIndexNV ] ---
 
     /** {@code GLushort glGetStageIndexNV(GLenum shadertype)} */
-    @NativeType("GLushort")
-    public static native short glGetStageIndexNV(@NativeType("GLenum") int shadertype);
+    public static native @NativeType("GLushort") short glGetStageIndexNV(@NativeType("GLenum") int shadertype);
 
     // --- [ glDrawCommandsNV ] ---
 
@@ -179,11 +175,11 @@ public class NVCommandList {
     }
 
     /** {@code void glCreateCommandListsNV(GLsizei n, GLuint * lists)} */
-    @NativeType("void")
-    public static int glCreateCommandListsNV() {
-        MemoryStack stack = stackGet(); int stackPointer = stack.getPointer();
+    public static @NativeType("void") int glCreateCommandListsNV() {
+        var stack = stackGet();
+        var stackPointer = stack.getPointer();
         try {
-            IntBuffer lists = stack.callocInt(1);
+            var lists = stack.callocInt(1);
             nglCreateCommandListsNV(1, memAddress(lists));
             return lists.get(0);
         } finally {
@@ -203,9 +199,10 @@ public class NVCommandList {
 
     /** {@code void glDeleteCommandListsNV(GLsizei n, GLuint const * lists)} */
     public static void glDeleteCommandListsNV(@NativeType("GLuint const *") int list) {
-        MemoryStack stack = stackGet(); int stackPointer = stack.getPointer();
+        var stack = stackGet();
+        var stackPointer = stack.getPointer();
         try {
-            IntBuffer lists = stack.ints(list);
+            var lists = stack.ints(list);
             nglDeleteCommandListsNV(1, memAddress(lists));
         } finally {
             stack.setPointer(stackPointer);
@@ -215,8 +212,7 @@ public class NVCommandList {
     // --- [ glIsCommandListNV ] ---
 
     /** {@code GLboolean glIsCommandListNV(GLuint list)} */
-    @NativeType("GLboolean")
-    public static native boolean glIsCommandListNV(@NativeType("GLuint") int list);
+    public static native @NativeType("GLboolean") boolean glIsCommandListNV(@NativeType("GLuint") int list);
 
     // --- [ glListDrawCommandsStatesClientNV ] ---
 
@@ -247,97 +243,5 @@ public class NVCommandList {
 
     /** {@code void glCallCommandListNV(GLuint list)} */
     public static native void glCallCommandListNV(@NativeType("GLuint") int list);
-
-    /** {@code void glCreateStatesNV(GLsizei n, GLuint * states)} */
-    public static void glCreateStatesNV(@NativeType("GLuint *") int[] states) {
-        long __functionAddress = GL.getICD().glCreateStatesNV;
-        if (CHECKS) {
-            check(__functionAddress);
-        }
-        callPV(states.length, states, __functionAddress);
-    }
-
-    /** {@code void glDeleteStatesNV(GLsizei n, GLuint const * states)} */
-    public static void glDeleteStatesNV(@NativeType("GLuint const *") int[] states) {
-        long __functionAddress = GL.getICD().glDeleteStatesNV;
-        if (CHECKS) {
-            check(__functionAddress);
-        }
-        callPV(states.length, states, __functionAddress);
-    }
-
-    /** {@code void glDrawCommandsNV(GLenum primitiveMode, GLuint buffer, GLintptr const * indirects, GLsizei const * sizes, GLuint count)} */
-    public static void glDrawCommandsNV(@NativeType("GLenum") int primitiveMode, @NativeType("GLuint") int buffer, @NativeType("GLintptr const *") PointerBuffer indirects, @NativeType("GLsizei const *") int[] sizes) {
-        long __functionAddress = GL.getICD().glDrawCommandsNV;
-        if (CHECKS) {
-            check(__functionAddress);
-            check(sizes, indirects.remaining());
-        }
-        callPPV(primitiveMode, buffer, memAddress(indirects), sizes, indirects.remaining(), __functionAddress);
-    }
-
-    /** {@code void glDrawCommandsAddressNV(GLenum primitiveMode, GLuint64 const * indirects, GLsizei const * sizes, GLuint count)} */
-    public static void glDrawCommandsAddressNV(@NativeType("GLenum") int primitiveMode, @NativeType("GLuint64 const *") long[] indirects, @NativeType("GLsizei const *") int[] sizes) {
-        long __functionAddress = GL.getICD().glDrawCommandsAddressNV;
-        if (CHECKS) {
-            check(__functionAddress);
-            check(sizes, indirects.length);
-        }
-        callPPV(primitiveMode, indirects, sizes, indirects.length, __functionAddress);
-    }
-
-    /** {@code void glDrawCommandsStatesNV(GLuint buffer, GLintptr const * indirects, GLsizei const * sizes, GLuint const * states, GLuint const * fbos, GLuint count)} */
-    public static void glDrawCommandsStatesNV(@NativeType("GLuint") int buffer, @NativeType("GLintptr const *") PointerBuffer indirects, @NativeType("GLsizei const *") int[] sizes, @NativeType("GLuint const *") int[] states, @NativeType("GLuint const *") int[] fbos) {
-        long __functionAddress = GL.getICD().glDrawCommandsStatesNV;
-        if (CHECKS) {
-            check(__functionAddress);
-            check(sizes, indirects.remaining());
-            check(states, indirects.remaining());
-            check(fbos, indirects.remaining());
-        }
-        callPPPPV(buffer, memAddress(indirects), sizes, states, fbos, indirects.remaining(), __functionAddress);
-    }
-
-    /** {@code void glDrawCommandsStatesAddressNV(GLuint64 const * indirects, GLsizei const * sizes, GLuint const * states, GLuint const * fbos, GLuint count)} */
-    public static void glDrawCommandsStatesAddressNV(@NativeType("GLuint64 const *") long[] indirects, @NativeType("GLsizei const *") int[] sizes, @NativeType("GLuint const *") int[] states, @NativeType("GLuint const *") int[] fbos) {
-        long __functionAddress = GL.getICD().glDrawCommandsStatesAddressNV;
-        if (CHECKS) {
-            check(__functionAddress);
-            check(sizes, indirects.length);
-            check(states, indirects.length);
-            check(fbos, indirects.length);
-        }
-        callPPPPV(indirects, sizes, states, fbos, indirects.length, __functionAddress);
-    }
-
-    /** {@code void glCreateCommandListsNV(GLsizei n, GLuint * lists)} */
-    public static void glCreateCommandListsNV(@NativeType("GLuint *") int[] lists) {
-        long __functionAddress = GL.getICD().glCreateCommandListsNV;
-        if (CHECKS) {
-            check(__functionAddress);
-        }
-        callPV(lists.length, lists, __functionAddress);
-    }
-
-    /** {@code void glDeleteCommandListsNV(GLsizei n, GLuint const * lists)} */
-    public static void glDeleteCommandListsNV(@NativeType("GLuint const *") int[] lists) {
-        long __functionAddress = GL.getICD().glDeleteCommandListsNV;
-        if (CHECKS) {
-            check(__functionAddress);
-        }
-        callPV(lists.length, lists, __functionAddress);
-    }
-
-    /** {@code void glListDrawCommandsStatesClientNV(GLuint list, GLuint segment, void const ** indirects, GLsizei const * sizes, GLuint const * states, GLuint const * fbos, GLuint count)} */
-    public static void glListDrawCommandsStatesClientNV(@NativeType("GLuint") int list, @NativeType("GLuint") int segment, @NativeType("void const **") PointerBuffer indirects, @NativeType("GLsizei const *") int[] sizes, @NativeType("GLuint const *") int[] states, @NativeType("GLuint const *") int[] fbos) {
-        long __functionAddress = GL.getICD().glListDrawCommandsStatesClientNV;
-        if (CHECKS) {
-            check(__functionAddress);
-            check(sizes, indirects.remaining());
-            check(states, indirects.remaining());
-            check(fbos, indirects.remaining());
-        }
-        callPPPPV(list, segment, memAddress(indirects), sizes, states, fbos, indirects.remaining(), __functionAddress);
-    }
 
 }

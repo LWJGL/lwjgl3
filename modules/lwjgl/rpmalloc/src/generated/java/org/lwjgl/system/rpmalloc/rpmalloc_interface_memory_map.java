@@ -8,41 +8,31 @@ package org.lwjgl.system.rpmalloc;
 import org.jspecify.annotations.*;
 
 import org.lwjgl.system.*;
+import org.lwjgl.system.ffm.*;
 
 import static org.lwjgl.system.MemoryUtil.*;
+import static org.lwjgl.system.ffm.FFM.*;
 
 /** Callback function: {@link #invoke (* anonymous)} */
-public abstract class rpmalloc_interface_memory_map extends Callback implements rpmalloc_interface_memory_mapI {
+@FunctionalInterface
+@NativeType("void * (*) (size_t, size_t, size_t *, size_t *)")
+public interface rpmalloc_interface_memory_map extends Callback {
 
-    /**
-     * Creates a {@code rpmalloc_interface_memory_map} instance from the specified function pointer.
-     *
-     * @return the new {@code rpmalloc_interface_memory_map}
-     */
-    public static rpmalloc_interface_memory_map create(long functionPointer) { return create(Callback.get(functionPointer), functionPointer); }
+    UpcallBinder<rpmalloc_interface_memory_map> $ = ffmUpcall(rpmalloc_interface_memory_map.class, RPmalloc.LazyInit.BINDER_CONFIG);
+
+    @Override
+    default UpcallBinder<rpmalloc_interface_memory_map> binder() { return $; }
+
+    /** Creates a {@code rpmalloc_interface_memory_map} instance from the specified function pointer. */
+    static rpmalloc_interface_memory_map create(long functionPointer) { return $.container(Upcalls.get(functionPointer), functionPointer); }
 
     /** Like {@link #create(long) create}, but returns {@code null} if {@code functionPointer} is {@code NULL}. */
-    public static @Nullable rpmalloc_interface_memory_map createSafe(long functionPointer) { return functionPointer == NULL ? null : create(functionPointer); }
+    static @Nullable rpmalloc_interface_memory_map createSafe(long functionPointer) { return functionPointer == NULL ? null : create(functionPointer); }
 
-    /** Creates a {@code rpmalloc_interface_memory_map} instance that delegates to the specified {@code rpmalloc_interface_memory_mapI} instance. */
-    public static rpmalloc_interface_memory_map create(rpmalloc_interface_memory_mapI instance) { return create(instance, instance.address()); }
+    /** Creates a {@code rpmalloc_interface_memory_map} instance that delegates to the specified callback. */
+    static rpmalloc_interface_memory_map create(rpmalloc_interface_memory_map instance) { return $.container(instance, instance.address()); }
 
-    private static rpmalloc_interface_memory_map create(rpmalloc_interface_memory_mapI instance, long functionPointer) {
-        return instance instanceof rpmalloc_interface_memory_map
-            ? (rpmalloc_interface_memory_map)instance
-            : new rpmalloc_interface_memory_map(functionPointer) {
-                @Override public long invoke(long size, long alignment, long offset, long mapped_size) {
-                    return instance.invoke(size, alignment, offset, mapped_size);
-                }
-            };
-    }
-
-    protected rpmalloc_interface_memory_map() {
-        super(DESCRIPTOR);
-    }
-
-    rpmalloc_interface_memory_map(long functionPointer) {
-        super(functionPointer);
-    }
+    /** {@code void * (*) (size_t size, size_t alignment, size_t * offset, size_t * mapped_size)} */
+    @FFMPointer @NativeType("void *") long invoke(@FFMPointer @NativeType("size_t") long size, @FFMPointer @NativeType("size_t") long alignment, @FFMPointer @NativeType("size_t *") long offset, @FFMPointer @NativeType("size_t *") long mapped_size);
 
 }

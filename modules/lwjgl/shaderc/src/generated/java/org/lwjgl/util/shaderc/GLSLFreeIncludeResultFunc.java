@@ -8,41 +8,31 @@ package org.lwjgl.util.shaderc;
 import org.jspecify.annotations.*;
 
 import org.lwjgl.system.*;
+import org.lwjgl.system.ffm.*;
 
 import static org.lwjgl.system.MemoryUtil.*;
+import static org.lwjgl.system.ffm.FFM.*;
 
 /** Callback function: {@link #invoke glsl_free_include_result_func} */
-public abstract class GLSLFreeIncludeResultFunc extends Callback implements GLSLFreeIncludeResultFuncI {
+@FunctionalInterface
+@NativeType("glsl_free_include_result_func")
+public interface GLSLFreeIncludeResultFunc extends Callback {
 
-    /**
-     * Creates a {@code GLSLFreeIncludeResultFunc} instance from the specified function pointer.
-     *
-     * @return the new {@code GLSLFreeIncludeResultFunc}
-     */
-    public static GLSLFreeIncludeResultFunc create(long functionPointer) { return create(Callback.get(functionPointer), functionPointer); }
+    UpcallBinder<GLSLFreeIncludeResultFunc> $ = ffmUpcall(GLSLFreeIncludeResultFunc.class, Shaderc.LazyInit.BINDER_CONFIG);
+
+    @Override
+    default UpcallBinder<GLSLFreeIncludeResultFunc> binder() { return $; }
+
+    /** Creates a {@code GLSLFreeIncludeResultFunc} instance from the specified function pointer. */
+    static GLSLFreeIncludeResultFunc create(long functionPointer) { return $.container(Upcalls.get(functionPointer), functionPointer); }
 
     /** Like {@link #create(long) create}, but returns {@code null} if {@code functionPointer} is {@code NULL}. */
-    public static @Nullable GLSLFreeIncludeResultFunc createSafe(long functionPointer) { return functionPointer == NULL ? null : create(functionPointer); }
+    static @Nullable GLSLFreeIncludeResultFunc createSafe(long functionPointer) { return functionPointer == NULL ? null : create(functionPointer); }
 
-    /** Creates a {@code GLSLFreeIncludeResultFunc} instance that delegates to the specified {@code GLSLFreeIncludeResultFuncI} instance. */
-    public static GLSLFreeIncludeResultFunc create(GLSLFreeIncludeResultFuncI instance) { return create(instance, instance.address()); }
+    /** Creates a {@code GLSLFreeIncludeResultFunc} instance that delegates to the specified callback. */
+    static GLSLFreeIncludeResultFunc create(GLSLFreeIncludeResultFunc instance) { return $.container(instance, instance.address()); }
 
-    private static GLSLFreeIncludeResultFunc create(GLSLFreeIncludeResultFuncI instance, long functionPointer) {
-        return instance instanceof GLSLFreeIncludeResultFunc
-            ? (GLSLFreeIncludeResultFunc)instance
-            : new GLSLFreeIncludeResultFunc(functionPointer) {
-                @Override public int invoke(long ctx, long result) {
-                    return instance.invoke(ctx, result);
-                }
-            };
-    }
-
-    protected GLSLFreeIncludeResultFunc() {
-        super(DESCRIPTOR);
-    }
-
-    GLSLFreeIncludeResultFunc(long functionPointer) {
-        super(functionPointer);
-    }
+    /** {@code int (* glsl_free_include_result_func) (void * ctx, glsl_include_result_t * result)} */
+    int invoke(@FFMPointer @NativeType("void *") long ctx, @FFMPointer @NativeType("glsl_include_result_t *") long result);
 
 }

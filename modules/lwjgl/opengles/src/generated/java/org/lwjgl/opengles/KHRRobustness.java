@@ -9,8 +9,6 @@ import java.nio.*;
 
 import org.lwjgl.system.*;
 
-import static org.lwjgl.system.Checks.*;
-import static org.lwjgl.system.JNI.*;
 import static org.lwjgl.system.MemoryStack.*;
 import static org.lwjgl.system.MemoryUtil.*;
 
@@ -40,8 +38,7 @@ public class KHRRobustness {
     // --- [ glGetGraphicsResetStatusKHR ] ---
 
     /** {@code GLenum glGetGraphicsResetStatusKHR(void)} */
-    @NativeType("GLenum")
-    public static native int glGetGraphicsResetStatusKHR();
+    public static native @NativeType("GLenum") int glGetGraphicsResetStatusKHR();
 
     // --- [ glReadnPixelsKHR ] ---
 
@@ -80,16 +77,16 @@ public class KHRRobustness {
 
     /** {@code void glGetnUniformfvKHR(GLuint program, GLint location, GLsizei bufSize, GLfloat * params)} */
     public static void glGetnUniformfvKHR(@NativeType("GLuint") int program, @NativeType("GLint") int location, @NativeType("GLfloat *") FloatBuffer params) {
-        nglGetnUniformfvKHR(program, location, params.remaining(), memAddress(params));
+        nglGetnUniformfvKHR(program, location, params.remaining() << 2, memAddress(params));
     }
 
     /** {@code void glGetnUniformfvKHR(GLuint program, GLint location, GLsizei bufSize, GLfloat * params)} */
-    @NativeType("void")
-    public static float glGetnUniformfKHR(@NativeType("GLuint") int program, @NativeType("GLint") int location) {
-        MemoryStack stack = stackGet(); int stackPointer = stack.getPointer();
+    public static @NativeType("void") float glGetnUniformfKHR(@NativeType("GLuint") int program, @NativeType("GLint") int location) {
+        var stack = stackGet();
+        var stackPointer = stack.getPointer();
         try {
-            FloatBuffer params = stack.callocFloat(1);
-            nglGetnUniformfvKHR(program, location, 1, memAddress(params));
+            var params = stack.callocFloat(1);
+            nglGetnUniformfvKHR(program, location, 1 << 2, memAddress(params));
             return params.get(0);
         } finally {
             stack.setPointer(stackPointer);
@@ -98,21 +95,21 @@ public class KHRRobustness {
 
     // --- [ glGetnUniformivKHR ] ---
 
-    /** {@code void glGetnUniformivKHR(GLuint program, GLint location, GLsizei bufSize, GLfloat * params)} */
+    /** {@code void glGetnUniformivKHR(GLuint program, GLint location, GLsizei bufSize, GLint * params)} */
     public static native void nglGetnUniformivKHR(int program, int location, int bufSize, long params);
 
-    /** {@code void glGetnUniformivKHR(GLuint program, GLint location, GLsizei bufSize, GLfloat * params)} */
-    public static void glGetnUniformivKHR(@NativeType("GLuint") int program, @NativeType("GLint") int location, @NativeType("GLfloat *") FloatBuffer params) {
-        nglGetnUniformivKHR(program, location, params.remaining(), memAddress(params));
+    /** {@code void glGetnUniformivKHR(GLuint program, GLint location, GLsizei bufSize, GLint * params)} */
+    public static void glGetnUniformivKHR(@NativeType("GLuint") int program, @NativeType("GLint") int location, @NativeType("GLint *") IntBuffer params) {
+        nglGetnUniformivKHR(program, location, params.remaining() << 2, memAddress(params));
     }
 
-    /** {@code void glGetnUniformivKHR(GLuint program, GLint location, GLsizei bufSize, GLfloat * params)} */
-    @NativeType("void")
-    public static float glGetnUniformiKHR(@NativeType("GLuint") int program, @NativeType("GLint") int location) {
-        MemoryStack stack = stackGet(); int stackPointer = stack.getPointer();
+    /** {@code void glGetnUniformivKHR(GLuint program, GLint location, GLsizei bufSize, GLint * params)} */
+    public static @NativeType("void") int glGetnUniformiKHR(@NativeType("GLuint") int program, @NativeType("GLint") int location) {
+        var stack = stackGet();
+        var stackPointer = stack.getPointer();
         try {
-            FloatBuffer params = stack.callocFloat(1);
-            nglGetnUniformivKHR(program, location, 1, memAddress(params));
+            var params = stack.callocInt(1);
+            nglGetnUniformivKHR(program, location, 1 << 2, memAddress(params));
             return params.get(0);
         } finally {
             stack.setPointer(stackPointer);
@@ -121,79 +118,25 @@ public class KHRRobustness {
 
     // --- [ glGetnUniformuivKHR ] ---
 
-    /** {@code void glGetnUniformuivKHR(GLuint program, GLint location, GLsizei bufSize, GLfloat * params)} */
+    /** {@code void glGetnUniformuivKHR(GLuint program, GLint location, GLsizei bufSize, GLuint * params)} */
     public static native void nglGetnUniformuivKHR(int program, int location, int bufSize, long params);
 
-    /** {@code void glGetnUniformuivKHR(GLuint program, GLint location, GLsizei bufSize, GLfloat * params)} */
-    public static void glGetnUniformuivKHR(@NativeType("GLuint") int program, @NativeType("GLint") int location, @NativeType("GLfloat *") FloatBuffer params) {
-        nglGetnUniformuivKHR(program, location, params.remaining(), memAddress(params));
+    /** {@code void glGetnUniformuivKHR(GLuint program, GLint location, GLsizei bufSize, GLuint * params)} */
+    public static void glGetnUniformuivKHR(@NativeType("GLuint") int program, @NativeType("GLint") int location, @NativeType("GLuint *") IntBuffer params) {
+        nglGetnUniformuivKHR(program, location, params.remaining() << 2, memAddress(params));
     }
 
-    /** {@code void glGetnUniformuivKHR(GLuint program, GLint location, GLsizei bufSize, GLfloat * params)} */
-    @NativeType("void")
-    public static float glGetnUniformuiKHR(@NativeType("GLuint") int program, @NativeType("GLint") int location) {
-        MemoryStack stack = stackGet(); int stackPointer = stack.getPointer();
+    /** {@code void glGetnUniformuivKHR(GLuint program, GLint location, GLsizei bufSize, GLuint * params)} */
+    public static @NativeType("void") int glGetnUniformuiKHR(@NativeType("GLuint") int program, @NativeType("GLint") int location) {
+        var stack = stackGet();
+        var stackPointer = stack.getPointer();
         try {
-            FloatBuffer params = stack.callocFloat(1);
-            nglGetnUniformuivKHR(program, location, 1, memAddress(params));
+            var params = stack.callocInt(1);
+            nglGetnUniformuivKHR(program, location, 1 << 2, memAddress(params));
             return params.get(0);
         } finally {
             stack.setPointer(stackPointer);
         }
-    }
-
-    /** {@code void glReadnPixelsKHR(GLint x, GLint y, GLsizei width, GLsizei height, GLenum format, GLenum type, GLsizei bufSize, void * pixels)} */
-    public static void glReadnPixelsKHR(@NativeType("GLint") int x, @NativeType("GLint") int y, @NativeType("GLsizei") int width, @NativeType("GLsizei") int height, @NativeType("GLenum") int format, @NativeType("GLenum") int type, @NativeType("void *") short[] pixels) {
-        long __functionAddress = GLES.getICD().glReadnPixelsKHR;
-        if (CHECKS) {
-            check(__functionAddress);
-        }
-        callPV(x, y, width, height, format, type, pixels.length << 1, pixels, __functionAddress);
-    }
-
-    /** {@code void glReadnPixelsKHR(GLint x, GLint y, GLsizei width, GLsizei height, GLenum format, GLenum type, GLsizei bufSize, void * pixels)} */
-    public static void glReadnPixelsKHR(@NativeType("GLint") int x, @NativeType("GLint") int y, @NativeType("GLsizei") int width, @NativeType("GLsizei") int height, @NativeType("GLenum") int format, @NativeType("GLenum") int type, @NativeType("void *") int[] pixels) {
-        long __functionAddress = GLES.getICD().glReadnPixelsKHR;
-        if (CHECKS) {
-            check(__functionAddress);
-        }
-        callPV(x, y, width, height, format, type, pixels.length << 2, pixels, __functionAddress);
-    }
-
-    /** {@code void glReadnPixelsKHR(GLint x, GLint y, GLsizei width, GLsizei height, GLenum format, GLenum type, GLsizei bufSize, void * pixels)} */
-    public static void glReadnPixelsKHR(@NativeType("GLint") int x, @NativeType("GLint") int y, @NativeType("GLsizei") int width, @NativeType("GLsizei") int height, @NativeType("GLenum") int format, @NativeType("GLenum") int type, @NativeType("void *") float[] pixels) {
-        long __functionAddress = GLES.getICD().glReadnPixelsKHR;
-        if (CHECKS) {
-            check(__functionAddress);
-        }
-        callPV(x, y, width, height, format, type, pixels.length << 2, pixels, __functionAddress);
-    }
-
-    /** {@code void glGetnUniformfvKHR(GLuint program, GLint location, GLsizei bufSize, GLfloat * params)} */
-    public static void glGetnUniformfvKHR(@NativeType("GLuint") int program, @NativeType("GLint") int location, @NativeType("GLfloat *") float[] params) {
-        long __functionAddress = GLES.getICD().glGetnUniformfvKHR;
-        if (CHECKS) {
-            check(__functionAddress);
-        }
-        callPV(program, location, params.length, params, __functionAddress);
-    }
-
-    /** {@code void glGetnUniformivKHR(GLuint program, GLint location, GLsizei bufSize, GLfloat * params)} */
-    public static void glGetnUniformivKHR(@NativeType("GLuint") int program, @NativeType("GLint") int location, @NativeType("GLfloat *") float[] params) {
-        long __functionAddress = GLES.getICD().glGetnUniformivKHR;
-        if (CHECKS) {
-            check(__functionAddress);
-        }
-        callPV(program, location, params.length, params, __functionAddress);
-    }
-
-    /** {@code void glGetnUniformuivKHR(GLuint program, GLint location, GLsizei bufSize, GLfloat * params)} */
-    public static void glGetnUniformuivKHR(@NativeType("GLuint") int program, @NativeType("GLint") int location, @NativeType("GLfloat *") float[] params) {
-        long __functionAddress = GLES.getICD().glGetnUniformuivKHR;
-        if (CHECKS) {
-            check(__functionAddress);
-        }
-        callPV(program, location, params.length, params, __functionAddress);
     }
 
 }

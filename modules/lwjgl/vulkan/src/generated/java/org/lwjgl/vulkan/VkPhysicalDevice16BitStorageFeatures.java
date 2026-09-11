@@ -13,7 +13,6 @@ import org.lwjgl.*;
 import org.lwjgl.system.*;
 
 import static org.lwjgl.system.MemoryUtil.*;
-import static org.lwjgl.system.MemoryStack.*;
 
 /**
  * <pre>{@code
@@ -44,7 +43,7 @@ public class VkPhysicalDevice16BitStorageFeatures extends Struct<VkPhysicalDevic
         STORAGEINPUTOUTPUT16;
 
     static {
-        Layout layout = __struct(
+        var layout = __struct(
             __member(4),
             __member(POINTER_SIZE),
             __member(4),
@@ -80,30 +79,25 @@ public class VkPhysicalDevice16BitStorageFeatures extends Struct<VkPhysicalDevic
      * <p>The created instance holds a strong reference to the container object.</p>
      */
     public VkPhysicalDevice16BitStorageFeatures(ByteBuffer container) {
-        super(memAddress(container), __checkContainer(container, SIZEOF));
+        __checkContainer(container, SIZEOF);
+        super(memAddress(container), container);
     }
 
     @Override
     public int sizeof() { return SIZEOF; }
 
     /** @return the value of the {@code sType} field. */
-    @NativeType("VkStructureType")
-    public int sType() { return nsType(address()); }
+    public @NativeType("VkStructureType") int sType() { return nsType(address()); }
     /** @return the value of the {@code pNext} field. */
-    @NativeType("void *")
-    public long pNext() { return npNext(address()); }
+    public @NativeType("void *") long pNext() { return npNext(address()); }
     /** @return the value of the {@code storageBuffer16BitAccess} field. */
-    @NativeType("VkBool32")
-    public boolean storageBuffer16BitAccess() { return nstorageBuffer16BitAccess(address()) != 0; }
+    public @NativeType("VkBool32") boolean storageBuffer16BitAccess() { return nstorageBuffer16BitAccess(address()) != 0; }
     /** @return the value of the {@code uniformAndStorageBuffer16BitAccess} field. */
-    @NativeType("VkBool32")
-    public boolean uniformAndStorageBuffer16BitAccess() { return nuniformAndStorageBuffer16BitAccess(address()) != 0; }
+    public @NativeType("VkBool32") boolean uniformAndStorageBuffer16BitAccess() { return nuniformAndStorageBuffer16BitAccess(address()) != 0; }
     /** @return the value of the {@code storagePushConstant16} field. */
-    @NativeType("VkBool32")
-    public boolean storagePushConstant16() { return nstoragePushConstant16(address()) != 0; }
+    public @NativeType("VkBool32") boolean storagePushConstant16() { return nstoragePushConstant16(address()) != 0; }
     /** @return the value of the {@code storageInputOutput16} field. */
-    @NativeType("VkBool32")
-    public boolean storageInputOutput16() { return nstorageInputOutput16(address()) != 0; }
+    public @NativeType("VkBool32") boolean storageInputOutput16() { return nstorageInputOutput16(address()) != 0; }
 
     /** Sets the specified value to the {@code sType} field. */
     public VkPhysicalDevice16BitStorageFeatures sType(@NativeType("VkStructureType") int value) { nsType(address(), value); return this; }
@@ -135,7 +129,6 @@ public class VkPhysicalDevice16BitStorageFeatures extends Struct<VkPhysicalDevic
         uniformAndStorageBuffer16BitAccess(uniformAndStorageBuffer16BitAccess);
         storagePushConstant16(storagePushConstant16);
         storageInputOutput16(storageInputOutput16);
-
         return this;
     }
 
@@ -165,7 +158,7 @@ public class VkPhysicalDevice16BitStorageFeatures extends Struct<VkPhysicalDevic
 
     /** Returns a new {@code VkPhysicalDevice16BitStorageFeatures} instance allocated with {@link BufferUtils}. */
     public static VkPhysicalDevice16BitStorageFeatures create() {
-        ByteBuffer container = BufferUtils.createByteBuffer(SIZEOF);
+        var container = BufferUtils.createByteBuffer(SIZEOF);
         return new VkPhysicalDevice16BitStorageFeatures(memAddress(container), container);
     }
 
@@ -203,7 +196,7 @@ public class VkPhysicalDevice16BitStorageFeatures extends Struct<VkPhysicalDevic
      * @param capacity the buffer capacity
      */
     public static VkPhysicalDevice16BitStorageFeatures.Buffer create(int capacity) {
-        ByteBuffer container = __create(capacity, SIZEOF);
+        var container = __create(capacity, SIZEOF);
         return new Buffer(memAddress(container), container, -1, 0, capacity, capacity);
     }
 
@@ -262,17 +255,17 @@ public class VkPhysicalDevice16BitStorageFeatures extends Struct<VkPhysicalDevic
 
     // -----------------------------------
 
-    /** Unsafe version of {@link #sType}. */
+    /** Unsafe version of {@link #sType() sType}. */
     public static int nsType(long struct) { return memGetInt(struct + VkPhysicalDevice16BitStorageFeatures.STYPE); }
-    /** Unsafe version of {@link #pNext}. */
+    /** Unsafe version of {@link #pNext() pNext}. */
     public static long npNext(long struct) { return memGetAddress(struct + VkPhysicalDevice16BitStorageFeatures.PNEXT); }
-    /** Unsafe version of {@link #storageBuffer16BitAccess}. */
+    /** Unsafe version of {@link #storageBuffer16BitAccess() storageBuffer16BitAccess}. */
     public static int nstorageBuffer16BitAccess(long struct) { return memGetInt(struct + VkPhysicalDevice16BitStorageFeatures.STORAGEBUFFER16BITACCESS); }
-    /** Unsafe version of {@link #uniformAndStorageBuffer16BitAccess}. */
+    /** Unsafe version of {@link #uniformAndStorageBuffer16BitAccess() uniformAndStorageBuffer16BitAccess}. */
     public static int nuniformAndStorageBuffer16BitAccess(long struct) { return memGetInt(struct + VkPhysicalDevice16BitStorageFeatures.UNIFORMANDSTORAGEBUFFER16BITACCESS); }
-    /** Unsafe version of {@link #storagePushConstant16}. */
+    /** Unsafe version of {@link #storagePushConstant16() storagePushConstant16}. */
     public static int nstoragePushConstant16(long struct) { return memGetInt(struct + VkPhysicalDevice16BitStorageFeatures.STORAGEPUSHCONSTANT16); }
-    /** Unsafe version of {@link #storageInputOutput16}. */
+    /** Unsafe version of {@link #storageInputOutput16() storageInputOutput16}. */
     public static int nstorageInputOutput16(long struct) { return memGetInt(struct + VkPhysicalDevice16BitStorageFeatures.STORAGEINPUTOUTPUT16); }
 
     /** Unsafe version of {@link #sType(int) sType}. */
@@ -332,23 +325,17 @@ public class VkPhysicalDevice16BitStorageFeatures extends Struct<VkPhysicalDevic
         }
 
         /** @return the value of the {@code sType} field. */
-        @NativeType("VkStructureType")
-        public int sType() { return VkPhysicalDevice16BitStorageFeatures.nsType(address()); }
+        public @NativeType("VkStructureType") int sType() { return VkPhysicalDevice16BitStorageFeatures.nsType(address()); }
         /** @return the value of the {@code pNext} field. */
-        @NativeType("void *")
-        public long pNext() { return VkPhysicalDevice16BitStorageFeatures.npNext(address()); }
+        public @NativeType("void *") long pNext() { return VkPhysicalDevice16BitStorageFeatures.npNext(address()); }
         /** @return the value of the {@code storageBuffer16BitAccess} field. */
-        @NativeType("VkBool32")
-        public boolean storageBuffer16BitAccess() { return VkPhysicalDevice16BitStorageFeatures.nstorageBuffer16BitAccess(address()) != 0; }
+        public @NativeType("VkBool32") boolean storageBuffer16BitAccess() { return VkPhysicalDevice16BitStorageFeatures.nstorageBuffer16BitAccess(address()) != 0; }
         /** @return the value of the {@code uniformAndStorageBuffer16BitAccess} field. */
-        @NativeType("VkBool32")
-        public boolean uniformAndStorageBuffer16BitAccess() { return VkPhysicalDevice16BitStorageFeatures.nuniformAndStorageBuffer16BitAccess(address()) != 0; }
+        public @NativeType("VkBool32") boolean uniformAndStorageBuffer16BitAccess() { return VkPhysicalDevice16BitStorageFeatures.nuniformAndStorageBuffer16BitAccess(address()) != 0; }
         /** @return the value of the {@code storagePushConstant16} field. */
-        @NativeType("VkBool32")
-        public boolean storagePushConstant16() { return VkPhysicalDevice16BitStorageFeatures.nstoragePushConstant16(address()) != 0; }
+        public @NativeType("VkBool32") boolean storagePushConstant16() { return VkPhysicalDevice16BitStorageFeatures.nstoragePushConstant16(address()) != 0; }
         /** @return the value of the {@code storageInputOutput16} field. */
-        @NativeType("VkBool32")
-        public boolean storageInputOutput16() { return VkPhysicalDevice16BitStorageFeatures.nstorageInputOutput16(address()) != 0; }
+        public @NativeType("VkBool32") boolean storageInputOutput16() { return VkPhysicalDevice16BitStorageFeatures.nstorageInputOutput16(address()) != 0; }
 
         /** Sets the specified value to the {@code sType} field. */
         public VkPhysicalDevice16BitStorageFeatures.Buffer sType(@NativeType("VkStructureType") int value) { VkPhysicalDevice16BitStorageFeatures.nsType(address(), value); return this; }

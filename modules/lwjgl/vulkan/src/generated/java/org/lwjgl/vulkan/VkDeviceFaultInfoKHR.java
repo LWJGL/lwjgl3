@@ -13,8 +13,6 @@ import org.lwjgl.*;
 import org.lwjgl.system.*;
 
 import static org.lwjgl.system.MemoryUtil.*;
-import static org.lwjgl.system.MemoryStack.*;
-
 import static org.lwjgl.vulkan.VK10.*;
 
 /**
@@ -53,7 +51,7 @@ public class VkDeviceFaultInfoKHR extends Struct<VkDeviceFaultInfoKHR> implement
         VkDeviceFaultAddressInfoKHR.createSafe(NULL);
         VkDeviceFaultVendorInfoKHR.createSafe(NULL);
 
-        Layout layout = __struct(
+        var layout = __struct(
             __member(4),
             __member(POINTER_SIZE),
             __member(4),
@@ -93,30 +91,25 @@ public class VkDeviceFaultInfoKHR extends Struct<VkDeviceFaultInfoKHR> implement
      * <p>The created instance holds a strong reference to the container object.</p>
      */
     public VkDeviceFaultInfoKHR(ByteBuffer container) {
-        super(memAddress(container), __checkContainer(container, SIZEOF));
+        __checkContainer(container, SIZEOF);
+        super(memAddress(container), container);
     }
 
     @Override
     public int sizeof() { return SIZEOF; }
 
     /** @return the value of the {@code sType} field. */
-    @NativeType("VkStructureType")
-    public int sType() { return nsType(address()); }
+    public @NativeType("VkStructureType") int sType() { return nsType(address()); }
     /** @return the value of the {@code pNext} field. */
-    @NativeType("void *")
-    public long pNext() { return npNext(address()); }
+    public @NativeType("void *") long pNext() { return npNext(address()); }
     /** @return the value of the {@code flags} field. */
-    @NativeType("VkDeviceFaultFlagsKHR")
-    public int flags() { return nflags(address()); }
+    public @NativeType("VkDeviceFaultFlagsKHR") int flags() { return nflags(address()); }
     /** @return the value of the {@code groupId} field. */
-    @NativeType("uint64_t")
-    public long groupId() { return ngroupId(address()); }
+    public @NativeType("uint64_t") long groupId() { return ngroupId(address()); }
     /** @return a {@link ByteBuffer} view of the {@code description} field. */
-    @NativeType("char[VK_MAX_DESCRIPTION_SIZE]")
-    public ByteBuffer description() { return ndescription(address()); }
+    public @NativeType("char[VK_MAX_DESCRIPTION_SIZE]") ByteBuffer description() { return ndescription(address()); }
     /** @return the null-terminated string stored in the {@code description} field. */
-    @NativeType("char[VK_MAX_DESCRIPTION_SIZE]")
-    public String descriptionString() { return ndescriptionString(address()); }
+    public @NativeType("char[VK_MAX_DESCRIPTION_SIZE]") String descriptionString() { return ndescriptionString(address()); }
     /** @return a {@link VkDeviceFaultAddressInfoKHR} view of the {@code faultAddressInfo} field. */
     public VkDeviceFaultAddressInfoKHR faultAddressInfo() { return nfaultAddressInfo(address()); }
     /** @return a {@link VkDeviceFaultAddressInfoKHR} view of the {@code instructionAddressInfo} field. */
@@ -138,7 +131,6 @@ public class VkDeviceFaultInfoKHR extends Struct<VkDeviceFaultInfoKHR> implement
     ) {
         sType(sType);
         pNext(pNext);
-
         return this;
     }
 
@@ -168,7 +160,7 @@ public class VkDeviceFaultInfoKHR extends Struct<VkDeviceFaultInfoKHR> implement
 
     /** Returns a new {@code VkDeviceFaultInfoKHR} instance allocated with {@link BufferUtils}. */
     public static VkDeviceFaultInfoKHR create() {
-        ByteBuffer container = BufferUtils.createByteBuffer(SIZEOF);
+        var container = BufferUtils.createByteBuffer(SIZEOF);
         return new VkDeviceFaultInfoKHR(memAddress(container), container);
     }
 
@@ -206,7 +198,7 @@ public class VkDeviceFaultInfoKHR extends Struct<VkDeviceFaultInfoKHR> implement
      * @param capacity the buffer capacity
      */
     public static VkDeviceFaultInfoKHR.Buffer create(int capacity) {
-        ByteBuffer container = __create(capacity, SIZEOF);
+        var container = __create(capacity, SIZEOF);
         return new Buffer(memAddress(container), container, -1, 0, capacity, capacity);
     }
 
@@ -265,23 +257,23 @@ public class VkDeviceFaultInfoKHR extends Struct<VkDeviceFaultInfoKHR> implement
 
     // -----------------------------------
 
-    /** Unsafe version of {@link #sType}. */
+    /** Unsafe version of {@link #sType() sType}. */
     public static int nsType(long struct) { return memGetInt(struct + VkDeviceFaultInfoKHR.STYPE); }
-    /** Unsafe version of {@link #pNext}. */
+    /** Unsafe version of {@link #pNext() pNext}. */
     public static long npNext(long struct) { return memGetAddress(struct + VkDeviceFaultInfoKHR.PNEXT); }
-    /** Unsafe version of {@link #flags}. */
+    /** Unsafe version of {@link #flags() flags}. */
     public static int nflags(long struct) { return memGetInt(struct + VkDeviceFaultInfoKHR.FLAGS); }
-    /** Unsafe version of {@link #groupId}. */
+    /** Unsafe version of {@link #groupId() groupId}. */
     public static long ngroupId(long struct) { return memGetLong(struct + VkDeviceFaultInfoKHR.GROUPID); }
-    /** Unsafe version of {@link #description}. */
+    /** Unsafe version of {@link #description() description}. */
     public static ByteBuffer ndescription(long struct) { return memByteBuffer(struct + VkDeviceFaultInfoKHR.DESCRIPTION, VK_MAX_DESCRIPTION_SIZE); }
-    /** Unsafe version of {@link #descriptionString}. */
+    /** Unsafe version of {@link #descriptionString() descriptionString}. */
     public static String ndescriptionString(long struct) { return memUTF8(struct + VkDeviceFaultInfoKHR.DESCRIPTION); }
-    /** Unsafe version of {@link #faultAddressInfo}. */
+    /** Unsafe version of {@link #faultAddressInfo() faultAddressInfo}. */
     public static VkDeviceFaultAddressInfoKHR nfaultAddressInfo(long struct) { return VkDeviceFaultAddressInfoKHR.create(struct + VkDeviceFaultInfoKHR.FAULTADDRESSINFO); }
-    /** Unsafe version of {@link #instructionAddressInfo}. */
+    /** Unsafe version of {@link #instructionAddressInfo() instructionAddressInfo}. */
     public static VkDeviceFaultAddressInfoKHR ninstructionAddressInfo(long struct) { return VkDeviceFaultAddressInfoKHR.create(struct + VkDeviceFaultInfoKHR.INSTRUCTIONADDRESSINFO); }
-    /** Unsafe version of {@link #vendorInfo}. */
+    /** Unsafe version of {@link #vendorInfo() vendorInfo}. */
     public static VkDeviceFaultVendorInfoKHR nvendorInfo(long struct) { return VkDeviceFaultVendorInfoKHR.create(struct + VkDeviceFaultInfoKHR.VENDORINFO); }
 
     /** Unsafe version of {@link #sType(int) sType}. */
@@ -333,23 +325,17 @@ public class VkDeviceFaultInfoKHR extends Struct<VkDeviceFaultInfoKHR> implement
         }
 
         /** @return the value of the {@code sType} field. */
-        @NativeType("VkStructureType")
-        public int sType() { return VkDeviceFaultInfoKHR.nsType(address()); }
+        public @NativeType("VkStructureType") int sType() { return VkDeviceFaultInfoKHR.nsType(address()); }
         /** @return the value of the {@code pNext} field. */
-        @NativeType("void *")
-        public long pNext() { return VkDeviceFaultInfoKHR.npNext(address()); }
+        public @NativeType("void *") long pNext() { return VkDeviceFaultInfoKHR.npNext(address()); }
         /** @return the value of the {@code flags} field. */
-        @NativeType("VkDeviceFaultFlagsKHR")
-        public int flags() { return VkDeviceFaultInfoKHR.nflags(address()); }
+        public @NativeType("VkDeviceFaultFlagsKHR") int flags() { return VkDeviceFaultInfoKHR.nflags(address()); }
         /** @return the value of the {@code groupId} field. */
-        @NativeType("uint64_t")
-        public long groupId() { return VkDeviceFaultInfoKHR.ngroupId(address()); }
+        public @NativeType("uint64_t") long groupId() { return VkDeviceFaultInfoKHR.ngroupId(address()); }
         /** @return a {@link ByteBuffer} view of the {@code description} field. */
-        @NativeType("char[VK_MAX_DESCRIPTION_SIZE]")
-        public ByteBuffer description() { return VkDeviceFaultInfoKHR.ndescription(address()); }
+        public @NativeType("char[VK_MAX_DESCRIPTION_SIZE]") ByteBuffer description() { return VkDeviceFaultInfoKHR.ndescription(address()); }
         /** @return the null-terminated string stored in the {@code description} field. */
-        @NativeType("char[VK_MAX_DESCRIPTION_SIZE]")
-        public String descriptionString() { return VkDeviceFaultInfoKHR.ndescriptionString(address()); }
+        public @NativeType("char[VK_MAX_DESCRIPTION_SIZE]") String descriptionString() { return VkDeviceFaultInfoKHR.ndescriptionString(address()); }
         /** @return a {@link VkDeviceFaultAddressInfoKHR} view of the {@code faultAddressInfo} field. */
         public VkDeviceFaultAddressInfoKHR faultAddressInfo() { return VkDeviceFaultInfoKHR.nfaultAddressInfo(address()); }
         /** @return a {@link VkDeviceFaultAddressInfoKHR} view of the {@code instructionAddressInfo} field. */

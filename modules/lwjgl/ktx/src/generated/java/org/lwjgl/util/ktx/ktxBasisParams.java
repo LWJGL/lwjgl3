@@ -14,7 +14,6 @@ import org.lwjgl.system.*;
 
 import static org.lwjgl.system.Checks.*;
 import static org.lwjgl.system.MemoryUtil.*;
-import static org.lwjgl.system.MemoryStack.*;
 
 /**
  * <pre>{@code
@@ -95,7 +94,7 @@ public class ktxBasisParams extends Struct<ktxBasisParams> implements NativeReso
         UASTCHDRLEVEL;
 
     static {
-        Layout layout = __struct(
+        var layout = __struct(
             __member(4),
             __member(4),
             __member(1),
@@ -181,102 +180,77 @@ public class ktxBasisParams extends Struct<ktxBasisParams> implements NativeReso
      * <p>The created instance holds a strong reference to the container object.</p>
      */
     public ktxBasisParams(ByteBuffer container) {
-        super(memAddress(container), __checkContainer(container, SIZEOF));
+        __checkContainer(container, SIZEOF);
+        super(memAddress(container), container);
     }
 
     @Override
     public int sizeof() { return SIZEOF; }
 
     /** @return the value of the {@code structSize} field. */
-    @NativeType("ktx_uint32_t")
-    public int structSize() { return nstructSize(address()); }
+    public @NativeType("ktx_uint32_t") int structSize() { return nstructSize(address()); }
     /** @return the value of the {@code codec} field. */
-    @NativeType("ktx_basis_codec")
-    public int codec() { return ncodec(address()); }
+    public @NativeType("ktx_basis_codec") int codec() { return ncodec(address()); }
     /** @return the value of the {@code verbose} field. */
-    @NativeType("ktx_bool_t")
-    public boolean verbose() { return nverbose(address()); }
+    public @NativeType("ktx_bool_t") boolean verbose() { return nverbose(address()); }
     /** @return the value of the {@code noSSE} field. */
-    @NativeType("ktx_bool_t")
-    public boolean noSSE() { return nnoSSE(address()); }
+    public @NativeType("ktx_bool_t") boolean noSSE() { return nnoSSE(address()); }
     /** @return the value of the {@code threadCount} field. */
-    @NativeType("ktx_uint32_t")
-    public int threadCount() { return nthreadCount(address()); }
+    public @NativeType("ktx_uint32_t") int threadCount() { return nthreadCount(address()); }
     /** @return the value of the {@code etc1sCompressionLevel} field. */
-    @NativeType("ktx_uint32_t")
-    public int etc1sCompressionLevel() { return netc1sCompressionLevel(address()); }
+    public @NativeType("ktx_uint32_t") int etc1sCompressionLevel() { return netc1sCompressionLevel(address()); }
     /** @return the value of the {@code qualityLevel} field. */
-    @NativeType("ktx_uint32_t")
-    public int qualityLevel() { return nqualityLevel(address()); }
+    public @NativeType("ktx_uint32_t") int qualityLevel() { return nqualityLevel(address()); }
     /** @return the value of the {@code maxEndpoints} field. */
-    @NativeType("ktx_uint32_t")
-    public int maxEndpoints() { return nmaxEndpoints(address()); }
+    public @NativeType("ktx_uint32_t") int maxEndpoints() { return nmaxEndpoints(address()); }
     /** @return the value of the {@code endpointRDOThreshold} field. */
     public float endpointRDOThreshold() { return nendpointRDOThreshold(address()); }
     /** @return the value of the {@code maxSelectors} field. */
-    @NativeType("ktx_uint32_t")
-    public int maxSelectors() { return nmaxSelectors(address()); }
+    public @NativeType("ktx_uint32_t") int maxSelectors() { return nmaxSelectors(address()); }
     /** @return the value of the {@code selectorRDOThreshold} field. */
     public float selectorRDOThreshold() { return nselectorRDOThreshold(address()); }
     /** @return a {@link ByteBuffer} view of the {@code inputSwizzle} field. */
-    @NativeType("char[4]")
-    public ByteBuffer inputSwizzle() { return ninputSwizzle(address()); }
+    public @NativeType("char[4]") ByteBuffer inputSwizzle() { return ninputSwizzle(address()); }
     /** @return the value at the specified index of the {@code inputSwizzle} field. */
-    @NativeType("char")
-    public byte inputSwizzle(int index) { return ninputSwizzle(address(), index); }
+    public @NativeType("char") byte inputSwizzle(int index) { return ninputSwizzle(address(), index); }
     /** @return the value of the {@code normalMap} field. */
-    @NativeType("ktx_bool_t")
-    public boolean normalMap() { return nnormalMap(address()); }
+    public @NativeType("ktx_bool_t") boolean normalMap() { return nnormalMap(address()); }
     /** @return the value of the {@code separateRGToRGB_A} field. */
-    @NativeType("ktx_bool_t")
-    public boolean separateRGToRGB_A() { return nseparateRGToRGB_A(address()); }
+    public @NativeType("ktx_bool_t") boolean separateRGToRGB_A() { return nseparateRGToRGB_A(address()); }
     /** @return the value of the {@code preSwizzle} field. */
-    @NativeType("ktx_bool_t")
-    public boolean preSwizzle() { return npreSwizzle(address()); }
+    public @NativeType("ktx_bool_t") boolean preSwizzle() { return npreSwizzle(address()); }
     /** @return the value of the {@code noEndpointRDO} field. */
-    @NativeType("ktx_bool_t")
-    public boolean noEndpointRDO() { return nnoEndpointRDO(address()); }
+    public @NativeType("ktx_bool_t") boolean noEndpointRDO() { return nnoEndpointRDO(address()); }
     /** @return the value of the {@code noSelectorRDO} field. */
-    @NativeType("ktx_bool_t")
-    public boolean noSelectorRDO() { return nnoSelectorRDO(address()); }
+    public @NativeType("ktx_bool_t") boolean noSelectorRDO() { return nnoSelectorRDO(address()); }
     /** @return the value of the {@code uastcFlags} field. */
-    @NativeType("ktx_pack_uastc_flags")
-    public int uastcFlags() { return nuastcFlags(address()); }
+    public @NativeType("ktx_pack_uastc_flags") int uastcFlags() { return nuastcFlags(address()); }
     /** @return the value of the {@code uastcRDO} field. */
-    @NativeType("ktx_bool_t")
-    public boolean uastcRDO() { return nuastcRDO(address()); }
+    public @NativeType("ktx_bool_t") boolean uastcRDO() { return nuastcRDO(address()); }
     /** @return the value of the {@code uastcRDOQualityScalar} field. */
     public float uastcRDOQualityScalar() { return nuastcRDOQualityScalar(address()); }
     /** @return the value of the {@code uastcRDODictSize} field. */
-    @NativeType("ktx_uint32_t")
-    public int uastcRDODictSize() { return nuastcRDODictSize(address()); }
+    public @NativeType("ktx_uint32_t") int uastcRDODictSize() { return nuastcRDODictSize(address()); }
     /** @return the value of the {@code uastcRDOMaxSmoothBlockErrorScale} field. */
     public float uastcRDOMaxSmoothBlockErrorScale() { return nuastcRDOMaxSmoothBlockErrorScale(address()); }
     /** @return the value of the {@code uastcRDOMaxSmoothBlockStdDev} field. */
     public float uastcRDOMaxSmoothBlockStdDev() { return nuastcRDOMaxSmoothBlockStdDev(address()); }
     /** @return the value of the {@code uastcRDODontFavorSimplerModes} field. */
-    @NativeType("ktx_bool_t")
-    public boolean uastcRDODontFavorSimplerModes() { return nuastcRDODontFavorSimplerModes(address()); }
+    public @NativeType("ktx_bool_t") boolean uastcRDODontFavorSimplerModes() { return nuastcRDODontFavorSimplerModes(address()); }
     /** @return the value of the {@code uastcRDONoMultithreading} field. */
-    @NativeType("ktx_bool_t")
-    public boolean uastcRDONoMultithreading() { return nuastcRDONoMultithreading(address()); }
+    public @NativeType("ktx_bool_t") boolean uastcRDONoMultithreading() { return nuastcRDONoMultithreading(address()); }
     /** @return the value of the {@code uastcHDRQuality} field. */
-    @NativeType("ktx_uint32_t")
-    public int uastcHDRQuality() { return nuastcHDRQuality(address()); }
+    public @NativeType("ktx_uint32_t") int uastcHDRQuality() { return nuastcHDRQuality(address()); }
     /** @return the value of the {@code uastcHDRUberMode} field. */
-    @NativeType("ktx_bool_t")
-    public boolean uastcHDRUberMode() { return nuastcHDRUberMode(address()); }
+    public @NativeType("ktx_bool_t") boolean uastcHDRUberMode() { return nuastcHDRUberMode(address()); }
     /** @return the value of the {@code uastcHDRUltraQuant} field. */
-    @NativeType("ktx_bool_t")
-    public boolean uastcHDRUltraQuant() { return nuastcHDRUltraQuant(address()); }
+    public @NativeType("ktx_bool_t") boolean uastcHDRUltraQuant() { return nuastcHDRUltraQuant(address()); }
     /** @return the value of the {@code uastcHDRFavorAstc} field. */
-    @NativeType("ktx_bool_t")
-    public boolean uastcHDRFavorAstc() { return nuastcHDRFavorAstc(address()); }
+    public @NativeType("ktx_bool_t") boolean uastcHDRFavorAstc() { return nuastcHDRFavorAstc(address()); }
     /** @return the value of the {@code uastcHDRLambda} field. */
     public float uastcHDRLambda() { return nuastcHDRLambda(address()); }
     /** @return the value of the {@code uastcHDRLevel} field. */
-    @NativeType("ktx_uint32_t")
-    public int uastcHDRLevel() { return nuastcHDRLevel(address()); }
+    public @NativeType("ktx_uint32_t") int uastcHDRLevel() { return nuastcHDRLevel(address()); }
 
     /** Sets the specified value to the {@code structSize} field. */
     public ktxBasisParams structSize(@NativeType("ktx_uint32_t") int value) { nstructSize(address(), value); return this; }
@@ -408,7 +382,6 @@ public class ktxBasisParams extends Struct<ktxBasisParams> implements NativeReso
         uastcHDRFavorAstc(uastcHDRFavorAstc);
         uastcHDRLambda(uastcHDRLambda);
         uastcHDRLevel(uastcHDRLevel);
-
         return this;
     }
 
@@ -438,7 +411,7 @@ public class ktxBasisParams extends Struct<ktxBasisParams> implements NativeReso
 
     /** Returns a new {@code ktxBasisParams} instance allocated with {@link BufferUtils}. */
     public static ktxBasisParams create() {
-        ByteBuffer container = BufferUtils.createByteBuffer(SIZEOF);
+        var container = BufferUtils.createByteBuffer(SIZEOF);
         return new ktxBasisParams(memAddress(container), container);
     }
 
@@ -476,7 +449,7 @@ public class ktxBasisParams extends Struct<ktxBasisParams> implements NativeReso
      * @param capacity the buffer capacity
      */
     public static ktxBasisParams.Buffer create(int capacity) {
-        ByteBuffer container = __create(capacity, SIZEOF);
+        var container = __create(capacity, SIZEOF);
         return new Buffer(memAddress(container), container, -1, 0, capacity, capacity);
     }
 
@@ -535,71 +508,69 @@ public class ktxBasisParams extends Struct<ktxBasisParams> implements NativeReso
 
     // -----------------------------------
 
-    /** Unsafe version of {@link #structSize}. */
+    /** Unsafe version of {@link #structSize() structSize}. */
     public static int nstructSize(long struct) { return memGetInt(struct + ktxBasisParams.STRUCTSIZE); }
-    /** Unsafe version of {@link #codec}. */
+    /** Unsafe version of {@link #codec() codec}. */
     public static int ncodec(long struct) { return memGetInt(struct + ktxBasisParams.CODEC); }
-    /** Unsafe version of {@link #verbose}. */
+    /** Unsafe version of {@link #verbose() verbose}. */
     public static boolean nverbose(long struct) { return memGetByte(struct + ktxBasisParams.VERBOSE) != 0; }
-    /** Unsafe version of {@link #noSSE}. */
+    /** Unsafe version of {@link #noSSE() noSSE}. */
     public static boolean nnoSSE(long struct) { return memGetByte(struct + ktxBasisParams.NOSSE) != 0; }
-    /** Unsafe version of {@link #threadCount}. */
+    /** Unsafe version of {@link #threadCount() threadCount}. */
     public static int nthreadCount(long struct) { return memGetInt(struct + ktxBasisParams.THREADCOUNT); }
-    /** Unsafe version of {@link #etc1sCompressionLevel}. */
+    /** Unsafe version of {@link #etc1sCompressionLevel() etc1sCompressionLevel}. */
     public static int netc1sCompressionLevel(long struct) { return memGetInt(struct + ktxBasisParams.ETC1SCOMPRESSIONLEVEL); }
-    /** Unsafe version of {@link #qualityLevel}. */
+    /** Unsafe version of {@link #qualityLevel() qualityLevel}. */
     public static int nqualityLevel(long struct) { return memGetInt(struct + ktxBasisParams.QUALITYLEVEL); }
-    /** Unsafe version of {@link #maxEndpoints}. */
+    /** Unsafe version of {@link #maxEndpoints() maxEndpoints}. */
     public static int nmaxEndpoints(long struct) { return memGetInt(struct + ktxBasisParams.MAXENDPOINTS); }
-    /** Unsafe version of {@link #endpointRDOThreshold}. */
+    /** Unsafe version of {@link #endpointRDOThreshold() endpointRDOThreshold}. */
     public static float nendpointRDOThreshold(long struct) { return memGetFloat(struct + ktxBasisParams.ENDPOINTRDOTHRESHOLD); }
-    /** Unsafe version of {@link #maxSelectors}. */
+    /** Unsafe version of {@link #maxSelectors() maxSelectors}. */
     public static int nmaxSelectors(long struct) { return memGetInt(struct + ktxBasisParams.MAXSELECTORS); }
-    /** Unsafe version of {@link #selectorRDOThreshold}. */
+    /** Unsafe version of {@link #selectorRDOThreshold() selectorRDOThreshold}. */
     public static float nselectorRDOThreshold(long struct) { return memGetFloat(struct + ktxBasisParams.SELECTORRDOTHRESHOLD); }
-    /** Unsafe version of {@link #inputSwizzle}. */
+    /** Unsafe version of {@link #inputSwizzle() inputSwizzle}. */
     public static ByteBuffer ninputSwizzle(long struct) { return memByteBuffer(struct + ktxBasisParams.INPUTSWIZZLE, 4); }
     /** Unsafe version of {@link #inputSwizzle(int) inputSwizzle}. */
-    public static byte ninputSwizzle(long struct, int index) {
-        return memGetByte(struct + ktxBasisParams.INPUTSWIZZLE + check(index, 4) * 1);
-    }
-    /** Unsafe version of {@link #normalMap}. */
+    public static byte ninputSwizzle(long struct, int index) { return memGetByte(struct + ktxBasisParams.INPUTSWIZZLE + check(index, 4) * 1); }
+    /** Unsafe version of {@link #normalMap() normalMap}. */
     public static boolean nnormalMap(long struct) { return memGetByte(struct + ktxBasisParams.NORMALMAP) != 0; }
-    /** Unsafe version of {@link #separateRGToRGB_A}. */
+    /** Unsafe version of {@link #separateRGToRGB_A() separateRGToRGB_A}. */
     public static boolean nseparateRGToRGB_A(long struct) { return memGetByte(struct + ktxBasisParams.SEPARATERGTORGB_A) != 0; }
-    /** Unsafe version of {@link #preSwizzle}. */
+    /** Unsafe version of {@link #preSwizzle() preSwizzle}. */
     public static boolean npreSwizzle(long struct) { return memGetByte(struct + ktxBasisParams.PRESWIZZLE) != 0; }
-    /** Unsafe version of {@link #noEndpointRDO}. */
+    /** Unsafe version of {@link #noEndpointRDO() noEndpointRDO}. */
     public static boolean nnoEndpointRDO(long struct) { return memGetByte(struct + ktxBasisParams.NOENDPOINTRDO) != 0; }
-    /** Unsafe version of {@link #noSelectorRDO}. */
+    /** Unsafe version of {@link #noSelectorRDO() noSelectorRDO}. */
     public static boolean nnoSelectorRDO(long struct) { return memGetByte(struct + ktxBasisParams.NOSELECTORRDO) != 0; }
-    /** Unsafe version of {@link #uastcFlags}. */
+    /** Unsafe version of {@link #uastcFlags() uastcFlags}. */
     public static int nuastcFlags(long struct) { return memGetInt(struct + ktxBasisParams.UASTCFLAGS); }
-    /** Unsafe version of {@link #uastcRDO}. */
+    /** Unsafe version of {@link #uastcRDO() uastcRDO}. */
     public static boolean nuastcRDO(long struct) { return memGetByte(struct + ktxBasisParams.UASTCRDO) != 0; }
-    /** Unsafe version of {@link #uastcRDOQualityScalar}. */
+    /** Unsafe version of {@link #uastcRDOQualityScalar() uastcRDOQualityScalar}. */
     public static float nuastcRDOQualityScalar(long struct) { return memGetFloat(struct + ktxBasisParams.UASTCRDOQUALITYSCALAR); }
-    /** Unsafe version of {@link #uastcRDODictSize}. */
+    /** Unsafe version of {@link #uastcRDODictSize() uastcRDODictSize}. */
     public static int nuastcRDODictSize(long struct) { return memGetInt(struct + ktxBasisParams.UASTCRDODICTSIZE); }
-    /** Unsafe version of {@link #uastcRDOMaxSmoothBlockErrorScale}. */
+    /** Unsafe version of {@link #uastcRDOMaxSmoothBlockErrorScale() uastcRDOMaxSmoothBlockErrorScale}. */
     public static float nuastcRDOMaxSmoothBlockErrorScale(long struct) { return memGetFloat(struct + ktxBasisParams.UASTCRDOMAXSMOOTHBLOCKERRORSCALE); }
-    /** Unsafe version of {@link #uastcRDOMaxSmoothBlockStdDev}. */
+    /** Unsafe version of {@link #uastcRDOMaxSmoothBlockStdDev() uastcRDOMaxSmoothBlockStdDev}. */
     public static float nuastcRDOMaxSmoothBlockStdDev(long struct) { return memGetFloat(struct + ktxBasisParams.UASTCRDOMAXSMOOTHBLOCKSTDDEV); }
-    /** Unsafe version of {@link #uastcRDODontFavorSimplerModes}. */
+    /** Unsafe version of {@link #uastcRDODontFavorSimplerModes() uastcRDODontFavorSimplerModes}. */
     public static boolean nuastcRDODontFavorSimplerModes(long struct) { return memGetByte(struct + ktxBasisParams.UASTCRDODONTFAVORSIMPLERMODES) != 0; }
-    /** Unsafe version of {@link #uastcRDONoMultithreading}. */
+    /** Unsafe version of {@link #uastcRDONoMultithreading() uastcRDONoMultithreading}. */
     public static boolean nuastcRDONoMultithreading(long struct) { return memGetByte(struct + ktxBasisParams.UASTCRDONOMULTITHREADING) != 0; }
-    /** Unsafe version of {@link #uastcHDRQuality}. */
+    /** Unsafe version of {@link #uastcHDRQuality() uastcHDRQuality}. */
     public static int nuastcHDRQuality(long struct) { return memGetInt(struct + ktxBasisParams.UASTCHDRQUALITY); }
-    /** Unsafe version of {@link #uastcHDRUberMode}. */
+    /** Unsafe version of {@link #uastcHDRUberMode() uastcHDRUberMode}. */
     public static boolean nuastcHDRUberMode(long struct) { return memGetByte(struct + ktxBasisParams.UASTCHDRUBERMODE) != 0; }
-    /** Unsafe version of {@link #uastcHDRUltraQuant}. */
+    /** Unsafe version of {@link #uastcHDRUltraQuant() uastcHDRUltraQuant}. */
     public static boolean nuastcHDRUltraQuant(long struct) { return memGetByte(struct + ktxBasisParams.UASTCHDRULTRAQUANT) != 0; }
-    /** Unsafe version of {@link #uastcHDRFavorAstc}. */
+    /** Unsafe version of {@link #uastcHDRFavorAstc() uastcHDRFavorAstc}. */
     public static boolean nuastcHDRFavorAstc(long struct) { return memGetByte(struct + ktxBasisParams.UASTCHDRFAVORASTC) != 0; }
-    /** Unsafe version of {@link #uastcHDRLambda}. */
+    /** Unsafe version of {@link #uastcHDRLambda() uastcHDRLambda}. */
     public static float nuastcHDRLambda(long struct) { return memGetFloat(struct + ktxBasisParams.UASTCHDRLAMBDA); }
-    /** Unsafe version of {@link #uastcHDRLevel}. */
+    /** Unsafe version of {@link #uastcHDRLevel() uastcHDRLevel}. */
     public static int nuastcHDRLevel(long struct) { return memGetInt(struct + ktxBasisParams.UASTCHDRLEVEL); }
 
     /** Unsafe version of {@link #structSize(int) structSize}. */
@@ -626,13 +597,13 @@ public class ktxBasisParams extends Struct<ktxBasisParams> implements NativeReso
     public static void nselectorRDOThreshold(long struct, float value) { memPutFloat(struct + ktxBasisParams.SELECTORRDOTHRESHOLD, value); }
     /** Unsafe version of {@link #inputSwizzle(ByteBuffer) inputSwizzle}. */
     public static void ninputSwizzle(long struct, ByteBuffer value) {
-        if (CHECKS) { checkGT(value, 4); }
+        if (CHECKS) {
+            checkGT(value, 4);
+        }
         memCopy(memAddress(value), struct + ktxBasisParams.INPUTSWIZZLE, value.remaining() * 1);
     }
     /** Unsafe version of {@link #inputSwizzle(int, byte) inputSwizzle}. */
-    public static void ninputSwizzle(long struct, int index, byte value) {
-        memPutByte(struct + ktxBasisParams.INPUTSWIZZLE + check(index, 4) * 1, value);
-    }
+    public static void ninputSwizzle(long struct, int index, byte value) { memPutByte(struct + ktxBasisParams.INPUTSWIZZLE + check(index, 4) * 1, value); }
     /** Unsafe version of {@link #normalMap(boolean) normalMap}. */
     public static void nnormalMap(long struct, boolean value) { memPutByte(struct + ktxBasisParams.NORMALMAP, value ? (byte)1 : (byte)0); }
     /** Unsafe version of {@link #separateRGToRGB_A(boolean) separateRGToRGB_A}. */
@@ -716,95 +687,69 @@ public class ktxBasisParams extends Struct<ktxBasisParams> implements NativeReso
         }
 
         /** @return the value of the {@code structSize} field. */
-        @NativeType("ktx_uint32_t")
-        public int structSize() { return ktxBasisParams.nstructSize(address()); }
+        public @NativeType("ktx_uint32_t") int structSize() { return ktxBasisParams.nstructSize(address()); }
         /** @return the value of the {@code codec} field. */
-        @NativeType("ktx_basis_codec")
-        public int codec() { return ktxBasisParams.ncodec(address()); }
+        public @NativeType("ktx_basis_codec") int codec() { return ktxBasisParams.ncodec(address()); }
         /** @return the value of the {@code verbose} field. */
-        @NativeType("ktx_bool_t")
-        public boolean verbose() { return ktxBasisParams.nverbose(address()); }
+        public @NativeType("ktx_bool_t") boolean verbose() { return ktxBasisParams.nverbose(address()); }
         /** @return the value of the {@code noSSE} field. */
-        @NativeType("ktx_bool_t")
-        public boolean noSSE() { return ktxBasisParams.nnoSSE(address()); }
+        public @NativeType("ktx_bool_t") boolean noSSE() { return ktxBasisParams.nnoSSE(address()); }
         /** @return the value of the {@code threadCount} field. */
-        @NativeType("ktx_uint32_t")
-        public int threadCount() { return ktxBasisParams.nthreadCount(address()); }
+        public @NativeType("ktx_uint32_t") int threadCount() { return ktxBasisParams.nthreadCount(address()); }
         /** @return the value of the {@code etc1sCompressionLevel} field. */
-        @NativeType("ktx_uint32_t")
-        public int etc1sCompressionLevel() { return ktxBasisParams.netc1sCompressionLevel(address()); }
+        public @NativeType("ktx_uint32_t") int etc1sCompressionLevel() { return ktxBasisParams.netc1sCompressionLevel(address()); }
         /** @return the value of the {@code qualityLevel} field. */
-        @NativeType("ktx_uint32_t")
-        public int qualityLevel() { return ktxBasisParams.nqualityLevel(address()); }
+        public @NativeType("ktx_uint32_t") int qualityLevel() { return ktxBasisParams.nqualityLevel(address()); }
         /** @return the value of the {@code maxEndpoints} field. */
-        @NativeType("ktx_uint32_t")
-        public int maxEndpoints() { return ktxBasisParams.nmaxEndpoints(address()); }
+        public @NativeType("ktx_uint32_t") int maxEndpoints() { return ktxBasisParams.nmaxEndpoints(address()); }
         /** @return the value of the {@code endpointRDOThreshold} field. */
         public float endpointRDOThreshold() { return ktxBasisParams.nendpointRDOThreshold(address()); }
         /** @return the value of the {@code maxSelectors} field. */
-        @NativeType("ktx_uint32_t")
-        public int maxSelectors() { return ktxBasisParams.nmaxSelectors(address()); }
+        public @NativeType("ktx_uint32_t") int maxSelectors() { return ktxBasisParams.nmaxSelectors(address()); }
         /** @return the value of the {@code selectorRDOThreshold} field. */
         public float selectorRDOThreshold() { return ktxBasisParams.nselectorRDOThreshold(address()); }
         /** @return a {@link ByteBuffer} view of the {@code inputSwizzle} field. */
-        @NativeType("char[4]")
-        public ByteBuffer inputSwizzle() { return ktxBasisParams.ninputSwizzle(address()); }
+        public @NativeType("char[4]") ByteBuffer inputSwizzle() { return ktxBasisParams.ninputSwizzle(address()); }
         /** @return the value at the specified index of the {@code inputSwizzle} field. */
-        @NativeType("char")
-        public byte inputSwizzle(int index) { return ktxBasisParams.ninputSwizzle(address(), index); }
+        public @NativeType("char") byte inputSwizzle(int index) { return ktxBasisParams.ninputSwizzle(address(), index); }
         /** @return the value of the {@code normalMap} field. */
-        @NativeType("ktx_bool_t")
-        public boolean normalMap() { return ktxBasisParams.nnormalMap(address()); }
+        public @NativeType("ktx_bool_t") boolean normalMap() { return ktxBasisParams.nnormalMap(address()); }
         /** @return the value of the {@code separateRGToRGB_A} field. */
-        @NativeType("ktx_bool_t")
-        public boolean separateRGToRGB_A() { return ktxBasisParams.nseparateRGToRGB_A(address()); }
+        public @NativeType("ktx_bool_t") boolean separateRGToRGB_A() { return ktxBasisParams.nseparateRGToRGB_A(address()); }
         /** @return the value of the {@code preSwizzle} field. */
-        @NativeType("ktx_bool_t")
-        public boolean preSwizzle() { return ktxBasisParams.npreSwizzle(address()); }
+        public @NativeType("ktx_bool_t") boolean preSwizzle() { return ktxBasisParams.npreSwizzle(address()); }
         /** @return the value of the {@code noEndpointRDO} field. */
-        @NativeType("ktx_bool_t")
-        public boolean noEndpointRDO() { return ktxBasisParams.nnoEndpointRDO(address()); }
+        public @NativeType("ktx_bool_t") boolean noEndpointRDO() { return ktxBasisParams.nnoEndpointRDO(address()); }
         /** @return the value of the {@code noSelectorRDO} field. */
-        @NativeType("ktx_bool_t")
-        public boolean noSelectorRDO() { return ktxBasisParams.nnoSelectorRDO(address()); }
+        public @NativeType("ktx_bool_t") boolean noSelectorRDO() { return ktxBasisParams.nnoSelectorRDO(address()); }
         /** @return the value of the {@code uastcFlags} field. */
-        @NativeType("ktx_pack_uastc_flags")
-        public int uastcFlags() { return ktxBasisParams.nuastcFlags(address()); }
+        public @NativeType("ktx_pack_uastc_flags") int uastcFlags() { return ktxBasisParams.nuastcFlags(address()); }
         /** @return the value of the {@code uastcRDO} field. */
-        @NativeType("ktx_bool_t")
-        public boolean uastcRDO() { return ktxBasisParams.nuastcRDO(address()); }
+        public @NativeType("ktx_bool_t") boolean uastcRDO() { return ktxBasisParams.nuastcRDO(address()); }
         /** @return the value of the {@code uastcRDOQualityScalar} field. */
         public float uastcRDOQualityScalar() { return ktxBasisParams.nuastcRDOQualityScalar(address()); }
         /** @return the value of the {@code uastcRDODictSize} field. */
-        @NativeType("ktx_uint32_t")
-        public int uastcRDODictSize() { return ktxBasisParams.nuastcRDODictSize(address()); }
+        public @NativeType("ktx_uint32_t") int uastcRDODictSize() { return ktxBasisParams.nuastcRDODictSize(address()); }
         /** @return the value of the {@code uastcRDOMaxSmoothBlockErrorScale} field. */
         public float uastcRDOMaxSmoothBlockErrorScale() { return ktxBasisParams.nuastcRDOMaxSmoothBlockErrorScale(address()); }
         /** @return the value of the {@code uastcRDOMaxSmoothBlockStdDev} field. */
         public float uastcRDOMaxSmoothBlockStdDev() { return ktxBasisParams.nuastcRDOMaxSmoothBlockStdDev(address()); }
         /** @return the value of the {@code uastcRDODontFavorSimplerModes} field. */
-        @NativeType("ktx_bool_t")
-        public boolean uastcRDODontFavorSimplerModes() { return ktxBasisParams.nuastcRDODontFavorSimplerModes(address()); }
+        public @NativeType("ktx_bool_t") boolean uastcRDODontFavorSimplerModes() { return ktxBasisParams.nuastcRDODontFavorSimplerModes(address()); }
         /** @return the value of the {@code uastcRDONoMultithreading} field. */
-        @NativeType("ktx_bool_t")
-        public boolean uastcRDONoMultithreading() { return ktxBasisParams.nuastcRDONoMultithreading(address()); }
+        public @NativeType("ktx_bool_t") boolean uastcRDONoMultithreading() { return ktxBasisParams.nuastcRDONoMultithreading(address()); }
         /** @return the value of the {@code uastcHDRQuality} field. */
-        @NativeType("ktx_uint32_t")
-        public int uastcHDRQuality() { return ktxBasisParams.nuastcHDRQuality(address()); }
+        public @NativeType("ktx_uint32_t") int uastcHDRQuality() { return ktxBasisParams.nuastcHDRQuality(address()); }
         /** @return the value of the {@code uastcHDRUberMode} field. */
-        @NativeType("ktx_bool_t")
-        public boolean uastcHDRUberMode() { return ktxBasisParams.nuastcHDRUberMode(address()); }
+        public @NativeType("ktx_bool_t") boolean uastcHDRUberMode() { return ktxBasisParams.nuastcHDRUberMode(address()); }
         /** @return the value of the {@code uastcHDRUltraQuant} field. */
-        @NativeType("ktx_bool_t")
-        public boolean uastcHDRUltraQuant() { return ktxBasisParams.nuastcHDRUltraQuant(address()); }
+        public @NativeType("ktx_bool_t") boolean uastcHDRUltraQuant() { return ktxBasisParams.nuastcHDRUltraQuant(address()); }
         /** @return the value of the {@code uastcHDRFavorAstc} field. */
-        @NativeType("ktx_bool_t")
-        public boolean uastcHDRFavorAstc() { return ktxBasisParams.nuastcHDRFavorAstc(address()); }
+        public @NativeType("ktx_bool_t") boolean uastcHDRFavorAstc() { return ktxBasisParams.nuastcHDRFavorAstc(address()); }
         /** @return the value of the {@code uastcHDRLambda} field. */
         public float uastcHDRLambda() { return ktxBasisParams.nuastcHDRLambda(address()); }
         /** @return the value of the {@code uastcHDRLevel} field. */
-        @NativeType("ktx_uint32_t")
-        public int uastcHDRLevel() { return ktxBasisParams.nuastcHDRLevel(address()); }
+        public @NativeType("ktx_uint32_t") int uastcHDRLevel() { return ktxBasisParams.nuastcHDRLevel(address()); }
 
         /** Sets the specified value to the {@code structSize} field. */
         public ktxBasisParams.Buffer structSize(@NativeType("ktx_uint32_t") int value) { ktxBasisParams.nstructSize(address(), value); return this; }

@@ -13,7 +13,6 @@ import org.lwjgl.*;
 import org.lwjgl.system.*;
 
 import static org.lwjgl.system.MemoryUtil.*;
-import static org.lwjgl.system.MemoryStack.*;
 
 /**
  * <pre><code>
@@ -42,7 +41,7 @@ public class XrSpatialEntityComponentDataPolygonBD extends Struct<XrSpatialEntit
         VERTICES;
 
     static {
-        Layout layout = __struct(
+        var layout = __struct(
             __member(4),
             __member(POINTER_SIZE),
             __member(4),
@@ -76,27 +75,23 @@ public class XrSpatialEntityComponentDataPolygonBD extends Struct<XrSpatialEntit
      * <p>The created instance holds a strong reference to the container object.</p>
      */
     public XrSpatialEntityComponentDataPolygonBD(ByteBuffer container) {
-        super(memAddress(container), __checkContainer(container, SIZEOF));
+        __checkContainer(container, SIZEOF);
+        super(memAddress(container), container);
     }
 
     @Override
     public int sizeof() { return SIZEOF; }
 
     /** @return the value of the {@code type} field. */
-    @NativeType("XrStructureType")
-    public int type() { return ntype(address()); }
+    public @NativeType("XrStructureType") int type() { return ntype(address()); }
     /** @return the value of the {@code next} field. */
-    @NativeType("void *")
-    public long next() { return nnext(address()); }
+    public @NativeType("void *") long next() { return nnext(address()); }
     /** @return the value of the {@code vertexCapacityInput} field. */
-    @NativeType("uint32_t")
-    public int vertexCapacityInput() { return nvertexCapacityInput(address()); }
+    public @NativeType("uint32_t") int vertexCapacityInput() { return nvertexCapacityInput(address()); }
     /** @return the value of the {@code vertexCountOutput} field. */
-    @NativeType("uint32_t")
-    public int vertexCountOutput() { return nvertexCountOutput(address()); }
+    public @NativeType("uint32_t") int vertexCountOutput() { return nvertexCountOutput(address()); }
     /** @return a {@link XrVector2f.Buffer} view of the struct array pointed to by the {@code vertices} field. */
-    @NativeType("XrVector2f *")
-    public XrVector2f.@Nullable Buffer vertices() { return nvertices(address()); }
+    public @NativeType("XrVector2f *") XrVector2f.@Nullable Buffer vertices() { return nvertices(address()); }
 
     /** Sets the specified value to the {@code type} field. */
     public XrSpatialEntityComponentDataPolygonBD type(@NativeType("XrStructureType") int value) { ntype(address(), value); return this; }
@@ -124,7 +119,6 @@ public class XrSpatialEntityComponentDataPolygonBD extends Struct<XrSpatialEntit
         vertexCapacityInput(vertexCapacityInput);
         vertexCountOutput(vertexCountOutput);
         vertices(vertices);
-
         return this;
     }
 
@@ -154,7 +148,7 @@ public class XrSpatialEntityComponentDataPolygonBD extends Struct<XrSpatialEntit
 
     /** Returns a new {@code XrSpatialEntityComponentDataPolygonBD} instance allocated with {@link BufferUtils}. */
     public static XrSpatialEntityComponentDataPolygonBD create() {
-        ByteBuffer container = BufferUtils.createByteBuffer(SIZEOF);
+        var container = BufferUtils.createByteBuffer(SIZEOF);
         return new XrSpatialEntityComponentDataPolygonBD(memAddress(container), container);
     }
 
@@ -192,7 +186,7 @@ public class XrSpatialEntityComponentDataPolygonBD extends Struct<XrSpatialEntit
      * @param capacity the buffer capacity
      */
     public static XrSpatialEntityComponentDataPolygonBD.Buffer create(int capacity) {
-        ByteBuffer container = __create(capacity, SIZEOF);
+        var container = __create(capacity, SIZEOF);
         return new Buffer(memAddress(container), container, -1, 0, capacity, capacity);
     }
 
@@ -251,15 +245,15 @@ public class XrSpatialEntityComponentDataPolygonBD extends Struct<XrSpatialEntit
 
     // -----------------------------------
 
-    /** Unsafe version of {@link #type}. */
+    /** Unsafe version of {@link #type() type}. */
     public static int ntype(long struct) { return memGetInt(struct + XrSpatialEntityComponentDataPolygonBD.TYPE); }
-    /** Unsafe version of {@link #next}. */
+    /** Unsafe version of {@link #next() next}. */
     public static long nnext(long struct) { return memGetAddress(struct + XrSpatialEntityComponentDataPolygonBD.NEXT); }
-    /** Unsafe version of {@link #vertexCapacityInput}. */
+    /** Unsafe version of {@link #vertexCapacityInput() vertexCapacityInput}. */
     public static int nvertexCapacityInput(long struct) { return memGetInt(struct + XrSpatialEntityComponentDataPolygonBD.VERTEXCAPACITYINPUT); }
-    /** Unsafe version of {@link #vertexCountOutput}. */
+    /** Unsafe version of {@link #vertexCountOutput() vertexCountOutput}. */
     public static int nvertexCountOutput(long struct) { return memGetInt(struct + XrSpatialEntityComponentDataPolygonBD.VERTEXCOUNTOUTPUT); }
-    /** Unsafe version of {@link #vertices}. */
+    /** Unsafe version of {@link #vertices() vertices}. */
     public static XrVector2f.@Nullable Buffer nvertices(long struct) { return XrVector2f.createSafe(memGetAddress(struct + XrSpatialEntityComponentDataPolygonBD.VERTICES), nvertexCapacityInput(struct)); }
 
     /** Unsafe version of {@link #type(int) type}. */
@@ -271,7 +265,12 @@ public class XrSpatialEntityComponentDataPolygonBD extends Struct<XrSpatialEntit
     /** Unsafe version of {@link #vertexCountOutput(int) vertexCountOutput}. */
     public static void nvertexCountOutput(long struct, int value) { memPutInt(struct + XrSpatialEntityComponentDataPolygonBD.VERTEXCOUNTOUTPUT, value); }
     /** Unsafe version of {@link #vertices(XrVector2f.Buffer) vertices}. */
-    public static void nvertices(long struct, XrVector2f.@Nullable Buffer value) { memPutAddress(struct + XrSpatialEntityComponentDataPolygonBD.VERTICES, memAddressSafe(value)); if (value != null) { nvertexCapacityInput(struct, value.remaining()); } }
+    public static void nvertices(long struct, XrVector2f.@Nullable Buffer value) {
+        memPutAddress(struct + XrSpatialEntityComponentDataPolygonBD.VERTICES, memAddressSafe(value));
+        if (value != null) {
+            nvertexCapacityInput(struct, value.remaining());
+        }
+    }
 
     // -----------------------------------
 
@@ -317,20 +316,15 @@ public class XrSpatialEntityComponentDataPolygonBD extends Struct<XrSpatialEntit
         }
 
         /** @return the value of the {@code type} field. */
-        @NativeType("XrStructureType")
-        public int type() { return XrSpatialEntityComponentDataPolygonBD.ntype(address()); }
+        public @NativeType("XrStructureType") int type() { return XrSpatialEntityComponentDataPolygonBD.ntype(address()); }
         /** @return the value of the {@code next} field. */
-        @NativeType("void *")
-        public long next() { return XrSpatialEntityComponentDataPolygonBD.nnext(address()); }
+        public @NativeType("void *") long next() { return XrSpatialEntityComponentDataPolygonBD.nnext(address()); }
         /** @return the value of the {@code vertexCapacityInput} field. */
-        @NativeType("uint32_t")
-        public int vertexCapacityInput() { return XrSpatialEntityComponentDataPolygonBD.nvertexCapacityInput(address()); }
+        public @NativeType("uint32_t") int vertexCapacityInput() { return XrSpatialEntityComponentDataPolygonBD.nvertexCapacityInput(address()); }
         /** @return the value of the {@code vertexCountOutput} field. */
-        @NativeType("uint32_t")
-        public int vertexCountOutput() { return XrSpatialEntityComponentDataPolygonBD.nvertexCountOutput(address()); }
+        public @NativeType("uint32_t") int vertexCountOutput() { return XrSpatialEntityComponentDataPolygonBD.nvertexCountOutput(address()); }
         /** @return a {@link XrVector2f.Buffer} view of the struct array pointed to by the {@code vertices} field. */
-        @NativeType("XrVector2f *")
-        public XrVector2f.@Nullable Buffer vertices() { return XrSpatialEntityComponentDataPolygonBD.nvertices(address()); }
+        public @NativeType("XrVector2f *") XrVector2f.@Nullable Buffer vertices() { return XrSpatialEntityComponentDataPolygonBD.nvertices(address()); }
 
         /** Sets the specified value to the {@code type} field. */
         public XrSpatialEntityComponentDataPolygonBD.Buffer type(@NativeType("XrStructureType") int value) { XrSpatialEntityComponentDataPolygonBD.ntype(address(), value); return this; }

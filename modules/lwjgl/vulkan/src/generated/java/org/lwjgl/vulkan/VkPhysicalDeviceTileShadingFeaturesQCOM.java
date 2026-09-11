@@ -13,7 +13,6 @@ import org.lwjgl.*;
 import org.lwjgl.system.*;
 
 import static org.lwjgl.system.MemoryUtil.*;
-import static org.lwjgl.system.MemoryStack.*;
 
 /**
  * <pre>{@code
@@ -64,7 +63,7 @@ public class VkPhysicalDeviceTileShadingFeaturesQCOM extends Struct<VkPhysicalDe
         TILESHADINGIMAGEPROCESSING;
 
     static {
-        Layout layout = __struct(
+        var layout = __struct(
             __member(4),
             __member(POINTER_SIZE),
             __member(4),
@@ -120,60 +119,45 @@ public class VkPhysicalDeviceTileShadingFeaturesQCOM extends Struct<VkPhysicalDe
      * <p>The created instance holds a strong reference to the container object.</p>
      */
     public VkPhysicalDeviceTileShadingFeaturesQCOM(ByteBuffer container) {
-        super(memAddress(container), __checkContainer(container, SIZEOF));
+        __checkContainer(container, SIZEOF);
+        super(memAddress(container), container);
     }
 
     @Override
     public int sizeof() { return SIZEOF; }
 
     /** @return the value of the {@code sType} field. */
-    @NativeType("VkStructureType")
-    public int sType() { return nsType(address()); }
+    public @NativeType("VkStructureType") int sType() { return nsType(address()); }
     /** @return the value of the {@code pNext} field. */
-    @NativeType("void *")
-    public long pNext() { return npNext(address()); }
+    public @NativeType("void *") long pNext() { return npNext(address()); }
     /** @return the value of the {@code tileShading} field. */
-    @NativeType("VkBool32")
-    public boolean tileShading() { return ntileShading(address()) != 0; }
+    public @NativeType("VkBool32") boolean tileShading() { return ntileShading(address()) != 0; }
     /** @return the value of the {@code tileShadingFragmentStage} field. */
-    @NativeType("VkBool32")
-    public boolean tileShadingFragmentStage() { return ntileShadingFragmentStage(address()) != 0; }
+    public @NativeType("VkBool32") boolean tileShadingFragmentStage() { return ntileShadingFragmentStage(address()) != 0; }
     /** @return the value of the {@code tileShadingColorAttachments} field. */
-    @NativeType("VkBool32")
-    public boolean tileShadingColorAttachments() { return ntileShadingColorAttachments(address()) != 0; }
+    public @NativeType("VkBool32") boolean tileShadingColorAttachments() { return ntileShadingColorAttachments(address()) != 0; }
     /** @return the value of the {@code tileShadingDepthAttachments} field. */
-    @NativeType("VkBool32")
-    public boolean tileShadingDepthAttachments() { return ntileShadingDepthAttachments(address()) != 0; }
+    public @NativeType("VkBool32") boolean tileShadingDepthAttachments() { return ntileShadingDepthAttachments(address()) != 0; }
     /** @return the value of the {@code tileShadingStencilAttachments} field. */
-    @NativeType("VkBool32")
-    public boolean tileShadingStencilAttachments() { return ntileShadingStencilAttachments(address()) != 0; }
+    public @NativeType("VkBool32") boolean tileShadingStencilAttachments() { return ntileShadingStencilAttachments(address()) != 0; }
     /** @return the value of the {@code tileShadingInputAttachments} field. */
-    @NativeType("VkBool32")
-    public boolean tileShadingInputAttachments() { return ntileShadingInputAttachments(address()) != 0; }
+    public @NativeType("VkBool32") boolean tileShadingInputAttachments() { return ntileShadingInputAttachments(address()) != 0; }
     /** @return the value of the {@code tileShadingSampledAttachments} field. */
-    @NativeType("VkBool32")
-    public boolean tileShadingSampledAttachments() { return ntileShadingSampledAttachments(address()) != 0; }
+    public @NativeType("VkBool32") boolean tileShadingSampledAttachments() { return ntileShadingSampledAttachments(address()) != 0; }
     /** @return the value of the {@code tileShadingPerTileDraw} field. */
-    @NativeType("VkBool32")
-    public boolean tileShadingPerTileDraw() { return ntileShadingPerTileDraw(address()) != 0; }
+    public @NativeType("VkBool32") boolean tileShadingPerTileDraw() { return ntileShadingPerTileDraw(address()) != 0; }
     /** @return the value of the {@code tileShadingPerTileDispatch} field. */
-    @NativeType("VkBool32")
-    public boolean tileShadingPerTileDispatch() { return ntileShadingPerTileDispatch(address()) != 0; }
+    public @NativeType("VkBool32") boolean tileShadingPerTileDispatch() { return ntileShadingPerTileDispatch(address()) != 0; }
     /** @return the value of the {@code tileShadingDispatchTile} field. */
-    @NativeType("VkBool32")
-    public boolean tileShadingDispatchTile() { return ntileShadingDispatchTile(address()) != 0; }
+    public @NativeType("VkBool32") boolean tileShadingDispatchTile() { return ntileShadingDispatchTile(address()) != 0; }
     /** @return the value of the {@code tileShadingApron} field. */
-    @NativeType("VkBool32")
-    public boolean tileShadingApron() { return ntileShadingApron(address()) != 0; }
+    public @NativeType("VkBool32") boolean tileShadingApron() { return ntileShadingApron(address()) != 0; }
     /** @return the value of the {@code tileShadingAnisotropicApron} field. */
-    @NativeType("VkBool32")
-    public boolean tileShadingAnisotropicApron() { return ntileShadingAnisotropicApron(address()) != 0; }
+    public @NativeType("VkBool32") boolean tileShadingAnisotropicApron() { return ntileShadingAnisotropicApron(address()) != 0; }
     /** @return the value of the {@code tileShadingAtomicOps} field. */
-    @NativeType("VkBool32")
-    public boolean tileShadingAtomicOps() { return ntileShadingAtomicOps(address()) != 0; }
+    public @NativeType("VkBool32") boolean tileShadingAtomicOps() { return ntileShadingAtomicOps(address()) != 0; }
     /** @return the value of the {@code tileShadingImageProcessing} field. */
-    @NativeType("VkBool32")
-    public boolean tileShadingImageProcessing() { return ntileShadingImageProcessing(address()) != 0; }
+    public @NativeType("VkBool32") boolean tileShadingImageProcessing() { return ntileShadingImageProcessing(address()) != 0; }
 
     /** Sets the specified value to the {@code sType} field. */
     public VkPhysicalDeviceTileShadingFeaturesQCOM sType(@NativeType("VkStructureType") int value) { nsType(address(), value); return this; }
@@ -245,7 +229,6 @@ public class VkPhysicalDeviceTileShadingFeaturesQCOM extends Struct<VkPhysicalDe
         tileShadingAnisotropicApron(tileShadingAnisotropicApron);
         tileShadingAtomicOps(tileShadingAtomicOps);
         tileShadingImageProcessing(tileShadingImageProcessing);
-
         return this;
     }
 
@@ -275,7 +258,7 @@ public class VkPhysicalDeviceTileShadingFeaturesQCOM extends Struct<VkPhysicalDe
 
     /** Returns a new {@code VkPhysicalDeviceTileShadingFeaturesQCOM} instance allocated with {@link BufferUtils}. */
     public static VkPhysicalDeviceTileShadingFeaturesQCOM create() {
-        ByteBuffer container = BufferUtils.createByteBuffer(SIZEOF);
+        var container = BufferUtils.createByteBuffer(SIZEOF);
         return new VkPhysicalDeviceTileShadingFeaturesQCOM(memAddress(container), container);
     }
 
@@ -313,7 +296,7 @@ public class VkPhysicalDeviceTileShadingFeaturesQCOM extends Struct<VkPhysicalDe
      * @param capacity the buffer capacity
      */
     public static VkPhysicalDeviceTileShadingFeaturesQCOM.Buffer create(int capacity) {
-        ByteBuffer container = __create(capacity, SIZEOF);
+        var container = __create(capacity, SIZEOF);
         return new Buffer(memAddress(container), container, -1, 0, capacity, capacity);
     }
 
@@ -372,37 +355,37 @@ public class VkPhysicalDeviceTileShadingFeaturesQCOM extends Struct<VkPhysicalDe
 
     // -----------------------------------
 
-    /** Unsafe version of {@link #sType}. */
+    /** Unsafe version of {@link #sType() sType}. */
     public static int nsType(long struct) { return memGetInt(struct + VkPhysicalDeviceTileShadingFeaturesQCOM.STYPE); }
-    /** Unsafe version of {@link #pNext}. */
+    /** Unsafe version of {@link #pNext() pNext}. */
     public static long npNext(long struct) { return memGetAddress(struct + VkPhysicalDeviceTileShadingFeaturesQCOM.PNEXT); }
-    /** Unsafe version of {@link #tileShading}. */
+    /** Unsafe version of {@link #tileShading() tileShading}. */
     public static int ntileShading(long struct) { return memGetInt(struct + VkPhysicalDeviceTileShadingFeaturesQCOM.TILESHADING); }
-    /** Unsafe version of {@link #tileShadingFragmentStage}. */
+    /** Unsafe version of {@link #tileShadingFragmentStage() tileShadingFragmentStage}. */
     public static int ntileShadingFragmentStage(long struct) { return memGetInt(struct + VkPhysicalDeviceTileShadingFeaturesQCOM.TILESHADINGFRAGMENTSTAGE); }
-    /** Unsafe version of {@link #tileShadingColorAttachments}. */
+    /** Unsafe version of {@link #tileShadingColorAttachments() tileShadingColorAttachments}. */
     public static int ntileShadingColorAttachments(long struct) { return memGetInt(struct + VkPhysicalDeviceTileShadingFeaturesQCOM.TILESHADINGCOLORATTACHMENTS); }
-    /** Unsafe version of {@link #tileShadingDepthAttachments}. */
+    /** Unsafe version of {@link #tileShadingDepthAttachments() tileShadingDepthAttachments}. */
     public static int ntileShadingDepthAttachments(long struct) { return memGetInt(struct + VkPhysicalDeviceTileShadingFeaturesQCOM.TILESHADINGDEPTHATTACHMENTS); }
-    /** Unsafe version of {@link #tileShadingStencilAttachments}. */
+    /** Unsafe version of {@link #tileShadingStencilAttachments() tileShadingStencilAttachments}. */
     public static int ntileShadingStencilAttachments(long struct) { return memGetInt(struct + VkPhysicalDeviceTileShadingFeaturesQCOM.TILESHADINGSTENCILATTACHMENTS); }
-    /** Unsafe version of {@link #tileShadingInputAttachments}. */
+    /** Unsafe version of {@link #tileShadingInputAttachments() tileShadingInputAttachments}. */
     public static int ntileShadingInputAttachments(long struct) { return memGetInt(struct + VkPhysicalDeviceTileShadingFeaturesQCOM.TILESHADINGINPUTATTACHMENTS); }
-    /** Unsafe version of {@link #tileShadingSampledAttachments}. */
+    /** Unsafe version of {@link #tileShadingSampledAttachments() tileShadingSampledAttachments}. */
     public static int ntileShadingSampledAttachments(long struct) { return memGetInt(struct + VkPhysicalDeviceTileShadingFeaturesQCOM.TILESHADINGSAMPLEDATTACHMENTS); }
-    /** Unsafe version of {@link #tileShadingPerTileDraw}. */
+    /** Unsafe version of {@link #tileShadingPerTileDraw() tileShadingPerTileDraw}. */
     public static int ntileShadingPerTileDraw(long struct) { return memGetInt(struct + VkPhysicalDeviceTileShadingFeaturesQCOM.TILESHADINGPERTILEDRAW); }
-    /** Unsafe version of {@link #tileShadingPerTileDispatch}. */
+    /** Unsafe version of {@link #tileShadingPerTileDispatch() tileShadingPerTileDispatch}. */
     public static int ntileShadingPerTileDispatch(long struct) { return memGetInt(struct + VkPhysicalDeviceTileShadingFeaturesQCOM.TILESHADINGPERTILEDISPATCH); }
-    /** Unsafe version of {@link #tileShadingDispatchTile}. */
+    /** Unsafe version of {@link #tileShadingDispatchTile() tileShadingDispatchTile}. */
     public static int ntileShadingDispatchTile(long struct) { return memGetInt(struct + VkPhysicalDeviceTileShadingFeaturesQCOM.TILESHADINGDISPATCHTILE); }
-    /** Unsafe version of {@link #tileShadingApron}. */
+    /** Unsafe version of {@link #tileShadingApron() tileShadingApron}. */
     public static int ntileShadingApron(long struct) { return memGetInt(struct + VkPhysicalDeviceTileShadingFeaturesQCOM.TILESHADINGAPRON); }
-    /** Unsafe version of {@link #tileShadingAnisotropicApron}. */
+    /** Unsafe version of {@link #tileShadingAnisotropicApron() tileShadingAnisotropicApron}. */
     public static int ntileShadingAnisotropicApron(long struct) { return memGetInt(struct + VkPhysicalDeviceTileShadingFeaturesQCOM.TILESHADINGANISOTROPICAPRON); }
-    /** Unsafe version of {@link #tileShadingAtomicOps}. */
+    /** Unsafe version of {@link #tileShadingAtomicOps() tileShadingAtomicOps}. */
     public static int ntileShadingAtomicOps(long struct) { return memGetInt(struct + VkPhysicalDeviceTileShadingFeaturesQCOM.TILESHADINGATOMICOPS); }
-    /** Unsafe version of {@link #tileShadingImageProcessing}. */
+    /** Unsafe version of {@link #tileShadingImageProcessing() tileShadingImageProcessing}. */
     public static int ntileShadingImageProcessing(long struct) { return memGetInt(struct + VkPhysicalDeviceTileShadingFeaturesQCOM.TILESHADINGIMAGEPROCESSING); }
 
     /** Unsafe version of {@link #sType(int) sType}. */
@@ -482,53 +465,37 @@ public class VkPhysicalDeviceTileShadingFeaturesQCOM extends Struct<VkPhysicalDe
         }
 
         /** @return the value of the {@code sType} field. */
-        @NativeType("VkStructureType")
-        public int sType() { return VkPhysicalDeviceTileShadingFeaturesQCOM.nsType(address()); }
+        public @NativeType("VkStructureType") int sType() { return VkPhysicalDeviceTileShadingFeaturesQCOM.nsType(address()); }
         /** @return the value of the {@code pNext} field. */
-        @NativeType("void *")
-        public long pNext() { return VkPhysicalDeviceTileShadingFeaturesQCOM.npNext(address()); }
+        public @NativeType("void *") long pNext() { return VkPhysicalDeviceTileShadingFeaturesQCOM.npNext(address()); }
         /** @return the value of the {@code tileShading} field. */
-        @NativeType("VkBool32")
-        public boolean tileShading() { return VkPhysicalDeviceTileShadingFeaturesQCOM.ntileShading(address()) != 0; }
+        public @NativeType("VkBool32") boolean tileShading() { return VkPhysicalDeviceTileShadingFeaturesQCOM.ntileShading(address()) != 0; }
         /** @return the value of the {@code tileShadingFragmentStage} field. */
-        @NativeType("VkBool32")
-        public boolean tileShadingFragmentStage() { return VkPhysicalDeviceTileShadingFeaturesQCOM.ntileShadingFragmentStage(address()) != 0; }
+        public @NativeType("VkBool32") boolean tileShadingFragmentStage() { return VkPhysicalDeviceTileShadingFeaturesQCOM.ntileShadingFragmentStage(address()) != 0; }
         /** @return the value of the {@code tileShadingColorAttachments} field. */
-        @NativeType("VkBool32")
-        public boolean tileShadingColorAttachments() { return VkPhysicalDeviceTileShadingFeaturesQCOM.ntileShadingColorAttachments(address()) != 0; }
+        public @NativeType("VkBool32") boolean tileShadingColorAttachments() { return VkPhysicalDeviceTileShadingFeaturesQCOM.ntileShadingColorAttachments(address()) != 0; }
         /** @return the value of the {@code tileShadingDepthAttachments} field. */
-        @NativeType("VkBool32")
-        public boolean tileShadingDepthAttachments() { return VkPhysicalDeviceTileShadingFeaturesQCOM.ntileShadingDepthAttachments(address()) != 0; }
+        public @NativeType("VkBool32") boolean tileShadingDepthAttachments() { return VkPhysicalDeviceTileShadingFeaturesQCOM.ntileShadingDepthAttachments(address()) != 0; }
         /** @return the value of the {@code tileShadingStencilAttachments} field. */
-        @NativeType("VkBool32")
-        public boolean tileShadingStencilAttachments() { return VkPhysicalDeviceTileShadingFeaturesQCOM.ntileShadingStencilAttachments(address()) != 0; }
+        public @NativeType("VkBool32") boolean tileShadingStencilAttachments() { return VkPhysicalDeviceTileShadingFeaturesQCOM.ntileShadingStencilAttachments(address()) != 0; }
         /** @return the value of the {@code tileShadingInputAttachments} field. */
-        @NativeType("VkBool32")
-        public boolean tileShadingInputAttachments() { return VkPhysicalDeviceTileShadingFeaturesQCOM.ntileShadingInputAttachments(address()) != 0; }
+        public @NativeType("VkBool32") boolean tileShadingInputAttachments() { return VkPhysicalDeviceTileShadingFeaturesQCOM.ntileShadingInputAttachments(address()) != 0; }
         /** @return the value of the {@code tileShadingSampledAttachments} field. */
-        @NativeType("VkBool32")
-        public boolean tileShadingSampledAttachments() { return VkPhysicalDeviceTileShadingFeaturesQCOM.ntileShadingSampledAttachments(address()) != 0; }
+        public @NativeType("VkBool32") boolean tileShadingSampledAttachments() { return VkPhysicalDeviceTileShadingFeaturesQCOM.ntileShadingSampledAttachments(address()) != 0; }
         /** @return the value of the {@code tileShadingPerTileDraw} field. */
-        @NativeType("VkBool32")
-        public boolean tileShadingPerTileDraw() { return VkPhysicalDeviceTileShadingFeaturesQCOM.ntileShadingPerTileDraw(address()) != 0; }
+        public @NativeType("VkBool32") boolean tileShadingPerTileDraw() { return VkPhysicalDeviceTileShadingFeaturesQCOM.ntileShadingPerTileDraw(address()) != 0; }
         /** @return the value of the {@code tileShadingPerTileDispatch} field. */
-        @NativeType("VkBool32")
-        public boolean tileShadingPerTileDispatch() { return VkPhysicalDeviceTileShadingFeaturesQCOM.ntileShadingPerTileDispatch(address()) != 0; }
+        public @NativeType("VkBool32") boolean tileShadingPerTileDispatch() { return VkPhysicalDeviceTileShadingFeaturesQCOM.ntileShadingPerTileDispatch(address()) != 0; }
         /** @return the value of the {@code tileShadingDispatchTile} field. */
-        @NativeType("VkBool32")
-        public boolean tileShadingDispatchTile() { return VkPhysicalDeviceTileShadingFeaturesQCOM.ntileShadingDispatchTile(address()) != 0; }
+        public @NativeType("VkBool32") boolean tileShadingDispatchTile() { return VkPhysicalDeviceTileShadingFeaturesQCOM.ntileShadingDispatchTile(address()) != 0; }
         /** @return the value of the {@code tileShadingApron} field. */
-        @NativeType("VkBool32")
-        public boolean tileShadingApron() { return VkPhysicalDeviceTileShadingFeaturesQCOM.ntileShadingApron(address()) != 0; }
+        public @NativeType("VkBool32") boolean tileShadingApron() { return VkPhysicalDeviceTileShadingFeaturesQCOM.ntileShadingApron(address()) != 0; }
         /** @return the value of the {@code tileShadingAnisotropicApron} field. */
-        @NativeType("VkBool32")
-        public boolean tileShadingAnisotropicApron() { return VkPhysicalDeviceTileShadingFeaturesQCOM.ntileShadingAnisotropicApron(address()) != 0; }
+        public @NativeType("VkBool32") boolean tileShadingAnisotropicApron() { return VkPhysicalDeviceTileShadingFeaturesQCOM.ntileShadingAnisotropicApron(address()) != 0; }
         /** @return the value of the {@code tileShadingAtomicOps} field. */
-        @NativeType("VkBool32")
-        public boolean tileShadingAtomicOps() { return VkPhysicalDeviceTileShadingFeaturesQCOM.ntileShadingAtomicOps(address()) != 0; }
+        public @NativeType("VkBool32") boolean tileShadingAtomicOps() { return VkPhysicalDeviceTileShadingFeaturesQCOM.ntileShadingAtomicOps(address()) != 0; }
         /** @return the value of the {@code tileShadingImageProcessing} field. */
-        @NativeType("VkBool32")
-        public boolean tileShadingImageProcessing() { return VkPhysicalDeviceTileShadingFeaturesQCOM.ntileShadingImageProcessing(address()) != 0; }
+        public @NativeType("VkBool32") boolean tileShadingImageProcessing() { return VkPhysicalDeviceTileShadingFeaturesQCOM.ntileShadingImageProcessing(address()) != 0; }
 
         /** Sets the specified value to the {@code sType} field. */
         public VkPhysicalDeviceTileShadingFeaturesQCOM.Buffer sType(@NativeType("VkStructureType") int value) { VkPhysicalDeviceTileShadingFeaturesQCOM.nsType(address(), value); return this; }

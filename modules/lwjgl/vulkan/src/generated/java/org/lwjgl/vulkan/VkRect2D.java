@@ -13,7 +13,6 @@ import org.lwjgl.*;
 import org.lwjgl.system.*;
 
 import static org.lwjgl.system.MemoryUtil.*;
-import static org.lwjgl.system.MemoryStack.*;
 
 /**
  * <pre><code>
@@ -39,7 +38,7 @@ public class VkRect2D extends Struct<VkRect2D> implements NativeResource {
         VkOffset2D.createSafe(NULL);
         VkExtent2D.createSafe(NULL);
 
-        Layout layout = __struct(
+        var layout = __struct(
             __member(VkOffset2D.SIZEOF, VkOffset2D.ALIGNOF),
             __member(VkExtent2D.SIZEOF, VkExtent2D.ALIGNOF)
         );
@@ -67,7 +66,8 @@ public class VkRect2D extends Struct<VkRect2D> implements NativeResource {
      * <p>The created instance holds a strong reference to the container object.</p>
      */
     public VkRect2D(ByteBuffer container) {
-        super(memAddress(container), __checkContainer(container, SIZEOF));
+        __checkContainer(container, SIZEOF);
+        super(memAddress(container), container);
     }
 
     @Override
@@ -94,7 +94,6 @@ public class VkRect2D extends Struct<VkRect2D> implements NativeResource {
     ) {
         offset(offset);
         extent(extent);
-
         return this;
     }
 
@@ -124,7 +123,7 @@ public class VkRect2D extends Struct<VkRect2D> implements NativeResource {
 
     /** Returns a new {@code VkRect2D} instance allocated with {@link BufferUtils}. */
     public static VkRect2D create() {
-        ByteBuffer container = BufferUtils.createByteBuffer(SIZEOF);
+        var container = BufferUtils.createByteBuffer(SIZEOF);
         return new VkRect2D(memAddress(container), container);
     }
 
@@ -162,7 +161,7 @@ public class VkRect2D extends Struct<VkRect2D> implements NativeResource {
      * @param capacity the buffer capacity
      */
     public static VkRect2D.Buffer create(int capacity) {
-        ByteBuffer container = __create(capacity, SIZEOF);
+        var container = __create(capacity, SIZEOF);
         return new Buffer(memAddress(container), container, -1, 0, capacity, capacity);
     }
 
@@ -221,9 +220,9 @@ public class VkRect2D extends Struct<VkRect2D> implements NativeResource {
 
     // -----------------------------------
 
-    /** Unsafe version of {@link #offset}. */
+    /** Unsafe version of {@link #offset() offset}. */
     public static VkOffset2D noffset(long struct) { return VkOffset2D.create(struct + VkRect2D.OFFSET); }
-    /** Unsafe version of {@link #extent}. */
+    /** Unsafe version of {@link #extent() extent}. */
     public static VkExtent2D nextent(long struct) { return VkExtent2D.create(struct + VkRect2D.EXTENT); }
 
     /** Unsafe version of {@link #offset(VkOffset2D) offset}. */

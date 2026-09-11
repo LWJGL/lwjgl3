@@ -13,7 +13,6 @@ import org.lwjgl.*;
 import org.lwjgl.system.*;
 
 import static org.lwjgl.system.MemoryUtil.*;
-import static org.lwjgl.system.MemoryStack.*;
 
 /**
  * <pre><code>
@@ -44,7 +43,7 @@ public class XrCameraIntrinsicsBD extends Struct<XrCameraIntrinsicsBD> implement
     static {
         XrVector2f.createSafe(NULL);
 
-        Layout layout = __struct(
+        var layout = __struct(
             __member(4),
             __member(POINTER_SIZE),
             __member(XrVector2f.SIZEOF, XrVector2f.ALIGNOF),
@@ -78,18 +77,17 @@ public class XrCameraIntrinsicsBD extends Struct<XrCameraIntrinsicsBD> implement
      * <p>The created instance holds a strong reference to the container object.</p>
      */
     public XrCameraIntrinsicsBD(ByteBuffer container) {
-        super(memAddress(container), __checkContainer(container, SIZEOF));
+        __checkContainer(container, SIZEOF);
+        super(memAddress(container), container);
     }
 
     @Override
     public int sizeof() { return SIZEOF; }
 
     /** @return the value of the {@code type} field. */
-    @NativeType("XrStructureType")
-    public int type() { return ntype(address()); }
+    public @NativeType("XrStructureType") int type() { return ntype(address()); }
     /** @return the value of the {@code next} field. */
-    @NativeType("void *")
-    public long next() { return nnext(address()); }
+    public @NativeType("void *") long next() { return nnext(address()); }
     /** @return a {@link XrVector2f} view of the {@code focalLength} field. */
     public XrVector2f focalLength() { return nfocalLength(address()); }
     /** @return a {@link XrVector2f} view of the {@code principalPoint} field. */
@@ -129,7 +127,6 @@ public class XrCameraIntrinsicsBD extends Struct<XrCameraIntrinsicsBD> implement
         focalLength(focalLength);
         principalPoint(principalPoint);
         fov(fov);
-
         return this;
     }
 
@@ -159,7 +156,7 @@ public class XrCameraIntrinsicsBD extends Struct<XrCameraIntrinsicsBD> implement
 
     /** Returns a new {@code XrCameraIntrinsicsBD} instance allocated with {@link BufferUtils}. */
     public static XrCameraIntrinsicsBD create() {
-        ByteBuffer container = BufferUtils.createByteBuffer(SIZEOF);
+        var container = BufferUtils.createByteBuffer(SIZEOF);
         return new XrCameraIntrinsicsBD(memAddress(container), container);
     }
 
@@ -197,7 +194,7 @@ public class XrCameraIntrinsicsBD extends Struct<XrCameraIntrinsicsBD> implement
      * @param capacity the buffer capacity
      */
     public static XrCameraIntrinsicsBD.Buffer create(int capacity) {
-        ByteBuffer container = __create(capacity, SIZEOF);
+        var container = __create(capacity, SIZEOF);
         return new Buffer(memAddress(container), container, -1, 0, capacity, capacity);
     }
 
@@ -256,15 +253,15 @@ public class XrCameraIntrinsicsBD extends Struct<XrCameraIntrinsicsBD> implement
 
     // -----------------------------------
 
-    /** Unsafe version of {@link #type}. */
+    /** Unsafe version of {@link #type() type}. */
     public static int ntype(long struct) { return memGetInt(struct + XrCameraIntrinsicsBD.TYPE); }
-    /** Unsafe version of {@link #next}. */
+    /** Unsafe version of {@link #next() next}. */
     public static long nnext(long struct) { return memGetAddress(struct + XrCameraIntrinsicsBD.NEXT); }
-    /** Unsafe version of {@link #focalLength}. */
+    /** Unsafe version of {@link #focalLength() focalLength}. */
     public static XrVector2f nfocalLength(long struct) { return XrVector2f.create(struct + XrCameraIntrinsicsBD.FOCALLENGTH); }
-    /** Unsafe version of {@link #principalPoint}. */
+    /** Unsafe version of {@link #principalPoint() principalPoint}. */
     public static XrVector2f nprincipalPoint(long struct) { return XrVector2f.create(struct + XrCameraIntrinsicsBD.PRINCIPALPOINT); }
-    /** Unsafe version of {@link #fov}. */
+    /** Unsafe version of {@link #fov() fov}. */
     public static XrVector2f nfov(long struct) { return XrVector2f.create(struct + XrCameraIntrinsicsBD.FOV); }
 
     /** Unsafe version of {@link #type(int) type}. */
@@ -322,11 +319,9 @@ public class XrCameraIntrinsicsBD extends Struct<XrCameraIntrinsicsBD> implement
         }
 
         /** @return the value of the {@code type} field. */
-        @NativeType("XrStructureType")
-        public int type() { return XrCameraIntrinsicsBD.ntype(address()); }
+        public @NativeType("XrStructureType") int type() { return XrCameraIntrinsicsBD.ntype(address()); }
         /** @return the value of the {@code next} field. */
-        @NativeType("void *")
-        public long next() { return XrCameraIntrinsicsBD.nnext(address()); }
+        public @NativeType("void *") long next() { return XrCameraIntrinsicsBD.nnext(address()); }
         /** @return a {@link XrVector2f} view of the {@code focalLength} field. */
         public XrVector2f focalLength() { return XrCameraIntrinsicsBD.nfocalLength(address()); }
         /** @return a {@link XrVector2f} view of the {@code principalPoint} field. */

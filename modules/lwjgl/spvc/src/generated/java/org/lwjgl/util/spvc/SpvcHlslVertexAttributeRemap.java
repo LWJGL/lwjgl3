@@ -14,7 +14,6 @@ import org.lwjgl.system.*;
 
 import static org.lwjgl.system.Checks.*;
 import static org.lwjgl.system.MemoryUtil.*;
-import static org.lwjgl.system.MemoryStack.*;
 
 /**
  * <pre>{@code
@@ -38,7 +37,7 @@ public class SpvcHlslVertexAttributeRemap extends Struct<SpvcHlslVertexAttribute
         SEMANTIC;
 
     static {
-        Layout layout = __struct(
+        var layout = __struct(
             __member(4),
             __member(POINTER_SIZE)
         );
@@ -66,21 +65,19 @@ public class SpvcHlslVertexAttributeRemap extends Struct<SpvcHlslVertexAttribute
      * <p>The created instance holds a strong reference to the container object.</p>
      */
     public SpvcHlslVertexAttributeRemap(ByteBuffer container) {
-        super(memAddress(container), __checkContainer(container, SIZEOF));
+        __checkContainer(container, SIZEOF);
+        super(memAddress(container), container);
     }
 
     @Override
     public int sizeof() { return SIZEOF; }
 
     /** @return the value of the {@code location} field. */
-    @NativeType("unsigned int")
-    public int location() { return nlocation(address()); }
+    public @NativeType("unsigned int") int location() { return nlocation(address()); }
     /** @return a {@link ByteBuffer} view of the null-terminated string pointed to by the {@code semantic} field. */
-    @NativeType("char const *")
-    public ByteBuffer semantic() { return nsemantic(address()); }
+    public @NativeType("char const *") ByteBuffer semantic() { return nsemantic(address()); }
     /** @return the null-terminated string pointed to by the {@code semantic} field. */
-    @NativeType("char const *")
-    public String semanticString() { return nsemanticString(address()); }
+    public @NativeType("char const *") String semanticString() { return nsemanticString(address()); }
 
     /** Sets the specified value to the {@code location} field. */
     public SpvcHlslVertexAttributeRemap location(@NativeType("unsigned int") int value) { nlocation(address(), value); return this; }
@@ -94,7 +91,6 @@ public class SpvcHlslVertexAttributeRemap extends Struct<SpvcHlslVertexAttribute
     ) {
         location(location);
         semantic(semantic);
-
         return this;
     }
 
@@ -124,7 +120,7 @@ public class SpvcHlslVertexAttributeRemap extends Struct<SpvcHlslVertexAttribute
 
     /** Returns a new {@code SpvcHlslVertexAttributeRemap} instance allocated with {@link BufferUtils}. */
     public static SpvcHlslVertexAttributeRemap create() {
-        ByteBuffer container = BufferUtils.createByteBuffer(SIZEOF);
+        var container = BufferUtils.createByteBuffer(SIZEOF);
         return new SpvcHlslVertexAttributeRemap(memAddress(container), container);
     }
 
@@ -162,7 +158,7 @@ public class SpvcHlslVertexAttributeRemap extends Struct<SpvcHlslVertexAttribute
      * @param capacity the buffer capacity
      */
     public static SpvcHlslVertexAttributeRemap.Buffer create(int capacity) {
-        ByteBuffer container = __create(capacity, SIZEOF);
+        var container = __create(capacity, SIZEOF);
         return new Buffer(memAddress(container), container, -1, 0, capacity, capacity);
     }
 
@@ -221,18 +217,20 @@ public class SpvcHlslVertexAttributeRemap extends Struct<SpvcHlslVertexAttribute
 
     // -----------------------------------
 
-    /** Unsafe version of {@link #location}. */
+    /** Unsafe version of {@link #location() location}. */
     public static int nlocation(long struct) { return memGetInt(struct + SpvcHlslVertexAttributeRemap.LOCATION); }
-    /** Unsafe version of {@link #semantic}. */
+    /** Unsafe version of {@link #semantic() semantic}. */
     public static ByteBuffer nsemantic(long struct) { return memByteBufferNT1(memGetAddress(struct + SpvcHlslVertexAttributeRemap.SEMANTIC)); }
-    /** Unsafe version of {@link #semanticString}. */
+    /** Unsafe version of {@link #semanticString() semanticString}. */
     public static String nsemanticString(long struct) { return memUTF8(memGetAddress(struct + SpvcHlslVertexAttributeRemap.SEMANTIC)); }
 
     /** Unsafe version of {@link #location(int) location}. */
     public static void nlocation(long struct, int value) { memPutInt(struct + SpvcHlslVertexAttributeRemap.LOCATION, value); }
     /** Unsafe version of {@link #semantic(ByteBuffer) semantic}. */
     public static void nsemantic(long struct, ByteBuffer value) {
-        if (CHECKS) { checkNT1(value); }
+        if (CHECKS) {
+            checkNT1(value);
+        }
         memPutAddress(struct + SpvcHlslVertexAttributeRemap.SEMANTIC, memAddress(value));
     }
 
@@ -289,14 +287,11 @@ public class SpvcHlslVertexAttributeRemap extends Struct<SpvcHlslVertexAttribute
         }
 
         /** @return the value of the {@code location} field. */
-        @NativeType("unsigned int")
-        public int location() { return SpvcHlslVertexAttributeRemap.nlocation(address()); }
+        public @NativeType("unsigned int") int location() { return SpvcHlslVertexAttributeRemap.nlocation(address()); }
         /** @return a {@link ByteBuffer} view of the null-terminated string pointed to by the {@code semantic} field. */
-        @NativeType("char const *")
-        public ByteBuffer semantic() { return SpvcHlslVertexAttributeRemap.nsemantic(address()); }
+        public @NativeType("char const *") ByteBuffer semantic() { return SpvcHlslVertexAttributeRemap.nsemantic(address()); }
         /** @return the null-terminated string pointed to by the {@code semantic} field. */
-        @NativeType("char const *")
-        public String semanticString() { return SpvcHlslVertexAttributeRemap.nsemanticString(address()); }
+        public @NativeType("char const *") String semanticString() { return SpvcHlslVertexAttributeRemap.nsemanticString(address()); }
 
         /** Sets the specified value to the {@code location} field. */
         public SpvcHlslVertexAttributeRemap.Buffer location(@NativeType("unsigned int") int value) { SpvcHlslVertexAttributeRemap.nlocation(address(), value); return this; }

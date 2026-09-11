@@ -7,16 +7,40 @@ package org.lwjgl.openal;
 
 import org.jspecify.annotations.*;
 
+import java.lang.foreign.*;
 import java.nio.*;
 
 import org.lwjgl.system.*;
+import org.lwjgl.system.ffm.*;
 
 import static org.lwjgl.system.Checks.*;
-import static org.lwjgl.system.JNI.*;
 import static org.lwjgl.system.MemoryStack.*;
 import static org.lwjgl.system.MemoryUtil.*;
+import static org.lwjgl.system.ffm.FFM.*;
 
 public class ALC10 {
+
+    public static final Binding $ = ffmGenerate(Binding.class, ALC.LIBRARY_CONFIG);
+
+    @FFMFunctionAddress
+    @FFMPrefix("alc")
+    public interface Binding {
+        @FFMPointer long OpenDevice(MemorySegment __functionAddress, @FFMNullable @FFMPointer long deviceSpecifier);
+        boolean CloseDevice(MemorySegment __functionAddress, @FFMPointer long deviceHandle);
+        @FFMPointer long CreateContext(MemorySegment __functionAddress, @FFMPointer long deviceHandle, @FFMNullable @FFMPointer long attrList);
+        boolean MakeContextCurrent(MemorySegment __functionAddress, @FFMNullable @FFMPointer long context);
+        void ProcessContext(MemorySegment __functionAddress, @FFMPointer long context);
+        void SuspendContext(MemorySegment __functionAddress, @FFMPointer long context);
+        void DestroyContext(MemorySegment __functionAddress, @FFMPointer long context);
+        @FFMPointer long GetCurrentContext(MemorySegment __functionAddress);
+        @FFMPointer long GetContextsDevice(MemorySegment __functionAddress, @FFMPointer long context);
+        boolean IsExtensionPresent(MemorySegment __functionAddress, @FFMNullable @FFMPointer long deviceHandle, @FFMPointer long extName);
+        @FFMPointer long GetProcAddress(MemorySegment __functionAddress, @FFMNullable @FFMPointer long deviceHandle, @FFMPointer long funcName);
+        int GetEnumValue(MemorySegment __functionAddress, @FFMNullable @FFMPointer long deviceHandle, @FFMPointer long enumName);
+        int GetError(MemorySegment __functionAddress, @FFMNullable @FFMPointer long deviceHandle);
+        @FFMPointer long GetString(MemorySegment __functionAddress, @FFMNullable @FFMPointer long deviceHandle, int token);
+        void GetIntegerv(MemorySegment __functionAddress, @FFMNullable @FFMPointer long deviceHandle, int token, int size, @FFMPointer long dest);
+    }
 
     public static final int
         ALC_INVALID = 0xFFFFFFFF,
@@ -55,13 +79,12 @@ public class ALC10 {
 
     /** {@code ALCdevice * alcOpenDevice(ALCchar const * deviceSpecifier)} */
     public static long nalcOpenDevice(long deviceSpecifier) {
-		long __functionAddress = ALC.getICD().alcOpenDevice;
-        return invokePP(deviceSpecifier, __functionAddress);
+        var __functionAddress = ALC.getICD().alcOpenDevice;
+        return $.OpenDevice(__functionAddress, deviceSpecifier);
     }
 
     /** {@code ALCdevice * alcOpenDevice(ALCchar const * deviceSpecifier)} */
-    @NativeType("ALCdevice *")
-    public static long alcOpenDevice(@NativeType("ALCchar const *") @Nullable ByteBuffer deviceSpecifier) {
+    public static @NativeType("ALCdevice *") long alcOpenDevice(@Nullable @NativeType("ALCchar const *") ByteBuffer deviceSpecifier) {
         if (CHECKS) {
             checkNT1Safe(deviceSpecifier);
         }
@@ -69,12 +92,12 @@ public class ALC10 {
     }
 
     /** {@code ALCdevice * alcOpenDevice(ALCchar const * deviceSpecifier)} */
-    @NativeType("ALCdevice *")
-    public static long alcOpenDevice(@NativeType("ALCchar const *") @Nullable CharSequence deviceSpecifier) {
-        MemoryStack stack = stackGet(); int stackPointer = stack.getPointer();
+    public static @NativeType("ALCdevice *") long alcOpenDevice(@Nullable @NativeType("ALCchar const *") CharSequence deviceSpecifier) {
+        var stack = stackGet();
+        var stackPointer = stack.getPointer();
         try {
             stack.nUTF8Safe(deviceSpecifier, true);
-            long deviceSpecifierEncoded = deviceSpecifier == null ? NULL : stack.getPointerAddress();
+            var deviceSpecifierEncoded = deviceSpecifier == null ? NULL : stack.getPointerAddress();
             return nalcOpenDevice(deviceSpecifierEncoded);
         } finally {
             stack.setPointer(stackPointer);
@@ -84,29 +107,21 @@ public class ALC10 {
     // --- [ alcCloseDevice ] ---
 
     /** {@code ALCboolean alcCloseDevice(ALCdevice const * deviceHandle)} */
-    @NativeType("ALCboolean")
-    public static boolean alcCloseDevice(@NativeType("ALCdevice const *") long deviceHandle) {
-		long __functionAddress = ALC.getICD().alcCloseDevice;
-        if (CHECKS) {
-            check(deviceHandle);
-        }
-        return invokePZ(deviceHandle, __functionAddress);
+    public static @NativeType("ALCboolean") boolean alcCloseDevice(@NativeType("ALCdevice const *") long deviceHandle) {
+        var __functionAddress = ALC.getICD().alcCloseDevice;
+        return $.CloseDevice(__functionAddress, deviceHandle);
     }
 
     // --- [ alcCreateContext ] ---
 
     /** {@code ALCcontext * alcCreateContext(ALCdevice const * deviceHandle, ALCint const * attrList)} */
     public static long nalcCreateContext(long deviceHandle, long attrList) {
-		long __functionAddress = ALC.getICD().alcCreateContext;
-        if (CHECKS) {
-            check(deviceHandle);
-        }
-        return invokePPP(deviceHandle, attrList, __functionAddress);
+        var __functionAddress = ALC.getICD().alcCreateContext;
+        return $.CreateContext(__functionAddress, deviceHandle, attrList);
     }
 
     /** {@code ALCcontext * alcCreateContext(ALCdevice const * deviceHandle, ALCint const * attrList)} */
-    @NativeType("ALCcontext *")
-    public static long alcCreateContext(@NativeType("ALCdevice const *") long deviceHandle, @NativeType("ALCint const *") @Nullable IntBuffer attrList) {
+    public static @NativeType("ALCcontext *") long alcCreateContext(@NativeType("ALCdevice const *") long deviceHandle, @Nullable @NativeType("ALCint const *") IntBuffer attrList) {
         if (CHECKS) {
             checkNTSafe(attrList);
         }
@@ -116,80 +131,61 @@ public class ALC10 {
     // --- [ alcMakeContextCurrent ] ---
 
     /** {@code ALCboolean alcMakeContextCurrent(ALCcontext * context)} */
-    @NativeType("ALCboolean")
-    public static boolean alcMakeContextCurrent(@NativeType("ALCcontext *") long context) {
-		long __functionAddress = ALC.getICD().alcMakeContextCurrent;
-        return invokePZ(context, __functionAddress);
+    public static @NativeType("ALCboolean") boolean alcMakeContextCurrent(@NativeType("ALCcontext *") long context) {
+        var __functionAddress = ALC.getICD().alcMakeContextCurrent;
+        return $.MakeContextCurrent(__functionAddress, context);
     }
 
     // --- [ alcProcessContext ] ---
 
     /** {@code ALCvoid alcProcessContext(ALCcontext * context)} */
-    @NativeType("ALCvoid")
-    public static void alcProcessContext(@NativeType("ALCcontext *") long context) {
-		long __functionAddress = ALC.getICD().alcProcessContext;
-        if (CHECKS) {
-            check(context);
-        }
-        invokePV(context, __functionAddress);
+    public static @NativeType("ALCvoid") void alcProcessContext(@NativeType("ALCcontext *") long context) {
+        var __functionAddress = ALC.getICD().alcProcessContext;
+        $.ProcessContext(__functionAddress, context);
     }
 
     // --- [ alcSuspendContext ] ---
 
     /** {@code ALCvoid alcSuspendContext(ALCcontext * context)} */
-    @NativeType("ALCvoid")
-    public static void alcSuspendContext(@NativeType("ALCcontext *") long context) {
-		long __functionAddress = ALC.getICD().alcSuspendContext;
-        if (CHECKS) {
-            check(context);
-        }
-        invokePV(context, __functionAddress);
+    public static @NativeType("ALCvoid") void alcSuspendContext(@NativeType("ALCcontext *") long context) {
+        var __functionAddress = ALC.getICD().alcSuspendContext;
+        $.SuspendContext(__functionAddress, context);
     }
 
     // --- [ alcDestroyContext ] ---
 
     /** {@code ALCvoid alcDestroyContext(ALCcontext * context)} */
-    @NativeType("ALCvoid")
-    public static void alcDestroyContext(@NativeType("ALCcontext *") long context) {
-		long __functionAddress = ALC.getICD().alcDestroyContext;
-        if (CHECKS) {
-            check(context);
-        }
-        invokePV(context, __functionAddress);
+    public static @NativeType("ALCvoid") void alcDestroyContext(@NativeType("ALCcontext *") long context) {
+        var __functionAddress = ALC.getICD().alcDestroyContext;
+        $.DestroyContext(__functionAddress, context);
     }
 
     // --- [ alcGetCurrentContext ] ---
 
     /** {@code ALCcontext * alcGetCurrentContext(void)} */
-    @NativeType("ALCcontext *")
-    public static long alcGetCurrentContext() {
-		long __functionAddress = ALC.getICD().alcGetCurrentContext;
-        return invokeP(__functionAddress);
+    public static @NativeType("ALCcontext *") long alcGetCurrentContext() {
+        var __functionAddress = ALC.getICD().alcGetCurrentContext;
+        return $.GetCurrentContext(__functionAddress);
     }
 
     // --- [ alcGetContextsDevice ] ---
 
     /** {@code ALCdevice * alcGetContextsDevice(ALCcontext * context)} */
-    @NativeType("ALCdevice *")
-    public static long alcGetContextsDevice(@NativeType("ALCcontext *") long context) {
-		long __functionAddress = ALC.getICD().alcGetContextsDevice;
-        if (CHECKS) {
-            check(context);
-        }
-        return invokePP(context, __functionAddress);
+    public static @NativeType("ALCdevice *") long alcGetContextsDevice(@NativeType("ALCcontext *") long context) {
+        var __functionAddress = ALC.getICD().alcGetContextsDevice;
+        return $.GetContextsDevice(__functionAddress, context);
     }
 
     // --- [ alcIsExtensionPresent ] ---
 
     /** {@code ALCboolean alcIsExtensionPresent(ALCdevice const * deviceHandle, ALCchar const * extName)} */
     public static boolean nalcIsExtensionPresent(long deviceHandle, long extName) {
-		long __functionAddress = ALC.getICD().alcIsExtensionPresent;
-        return invokePPZ(deviceHandle, extName, __functionAddress);
+        var __functionAddress = ALC.getICD().alcIsExtensionPresent;
+        return $.IsExtensionPresent(__functionAddress, deviceHandle, extName);
     }
 
     /** {@code ALCboolean alcIsExtensionPresent(ALCdevice const * deviceHandle, ALCchar const * extName)} */
-    @NativeType("ALCboolean")
-    public static boolean alcIsExtensionPresent(@NativeType("ALCdevice const *") long deviceHandle, @NativeType("ALCchar const *") ByteBuffer extName) {
+    public static @NativeType("ALCboolean") boolean alcIsExtensionPresent(@NativeType("ALCdevice const *") long deviceHandle, @NativeType("ALCchar const *") ByteBuffer extName) {
         if (CHECKS) {
             checkNT1(extName);
         }
@@ -197,12 +193,12 @@ public class ALC10 {
     }
 
     /** {@code ALCboolean alcIsExtensionPresent(ALCdevice const * deviceHandle, ALCchar const * extName)} */
-    @NativeType("ALCboolean")
-    public static boolean alcIsExtensionPresent(@NativeType("ALCdevice const *") long deviceHandle, @NativeType("ALCchar const *") CharSequence extName) {
-        MemoryStack stack = stackGet(); int stackPointer = stack.getPointer();
+    public static @NativeType("ALCboolean") boolean alcIsExtensionPresent(@NativeType("ALCdevice const *") long deviceHandle, @NativeType("ALCchar const *") CharSequence extName) {
+        var stack = stackGet();
+        var stackPointer = stack.getPointer();
         try {
             stack.nASCII(extName, true);
-            long extNameEncoded = stack.getPointerAddress();
+            var extNameEncoded = stack.getPointerAddress();
             return nalcIsExtensionPresent(deviceHandle, extNameEncoded);
         } finally {
             stack.setPointer(stackPointer);
@@ -213,13 +209,12 @@ public class ALC10 {
 
     /** {@code ALCvoid * alcGetProcAddress(ALCdevice const * deviceHandle, ALchar const * funcName)} */
     public static long nalcGetProcAddress(long deviceHandle, long funcName) {
-		long __functionAddress = ALC.getICD().alcGetProcAddress;
-        return invokePPP(deviceHandle, funcName, __functionAddress);
+        var __functionAddress = ALC.getICD().alcGetProcAddress;
+        return $.GetProcAddress(__functionAddress, deviceHandle, funcName);
     }
 
     /** {@code ALCvoid * alcGetProcAddress(ALCdevice const * deviceHandle, ALchar const * funcName)} */
-    @NativeType("ALCvoid *")
-    public static long alcGetProcAddress(@NativeType("ALCdevice const *") long deviceHandle, @NativeType("ALchar const *") ByteBuffer funcName) {
+    public static @NativeType("ALCvoid *") long alcGetProcAddress(@NativeType("ALCdevice const *") long deviceHandle, @NativeType("ALchar const *") ByteBuffer funcName) {
         if (CHECKS) {
             checkNT1(funcName);
         }
@@ -227,12 +222,12 @@ public class ALC10 {
     }
 
     /** {@code ALCvoid * alcGetProcAddress(ALCdevice const * deviceHandle, ALchar const * funcName)} */
-    @NativeType("ALCvoid *")
-    public static long alcGetProcAddress(@NativeType("ALCdevice const *") long deviceHandle, @NativeType("ALchar const *") CharSequence funcName) {
-        MemoryStack stack = stackGet(); int stackPointer = stack.getPointer();
+    public static @NativeType("ALCvoid *") long alcGetProcAddress(@NativeType("ALCdevice const *") long deviceHandle, @NativeType("ALchar const *") CharSequence funcName) {
+        var stack = stackGet();
+        var stackPointer = stack.getPointer();
         try {
             stack.nASCII(funcName, true);
-            long funcNameEncoded = stack.getPointerAddress();
+            var funcNameEncoded = stack.getPointerAddress();
             return nalcGetProcAddress(deviceHandle, funcNameEncoded);
         } finally {
             stack.setPointer(stackPointer);
@@ -243,13 +238,12 @@ public class ALC10 {
 
     /** {@code ALCenum alcGetEnumValue(ALCdevice const * deviceHandle, ALCchar const * enumName)} */
     public static int nalcGetEnumValue(long deviceHandle, long enumName) {
-		long __functionAddress = ALC.getICD().alcGetEnumValue;
-        return invokePPI(deviceHandle, enumName, __functionAddress);
+        var __functionAddress = ALC.getICD().alcGetEnumValue;
+        return $.GetEnumValue(__functionAddress, deviceHandle, enumName);
     }
 
     /** {@code ALCenum alcGetEnumValue(ALCdevice const * deviceHandle, ALCchar const * enumName)} */
-    @NativeType("ALCenum")
-    public static int alcGetEnumValue(@NativeType("ALCdevice const *") long deviceHandle, @NativeType("ALCchar const *") ByteBuffer enumName) {
+    public static @NativeType("ALCenum") int alcGetEnumValue(@NativeType("ALCdevice const *") long deviceHandle, @NativeType("ALCchar const *") ByteBuffer enumName) {
         if (CHECKS) {
             checkNT1(enumName);
         }
@@ -257,12 +251,12 @@ public class ALC10 {
     }
 
     /** {@code ALCenum alcGetEnumValue(ALCdevice const * deviceHandle, ALCchar const * enumName)} */
-    @NativeType("ALCenum")
-    public static int alcGetEnumValue(@NativeType("ALCdevice const *") long deviceHandle, @NativeType("ALCchar const *") CharSequence enumName) {
-        MemoryStack stack = stackGet(); int stackPointer = stack.getPointer();
+    public static @NativeType("ALCenum") int alcGetEnumValue(@NativeType("ALCdevice const *") long deviceHandle, @NativeType("ALCchar const *") CharSequence enumName) {
+        var stack = stackGet();
+        var stackPointer = stack.getPointer();
         try {
             stack.nASCII(enumName, true);
-            long enumNameEncoded = stack.getPointerAddress();
+            var enumNameEncoded = stack.getPointerAddress();
             return nalcGetEnumValue(deviceHandle, enumNameEncoded);
         } finally {
             stack.setPointer(stackPointer);
@@ -272,24 +266,22 @@ public class ALC10 {
     // --- [ alcGetError ] ---
 
     /** {@code ALCenum alcGetError(ALCdevice * deviceHandle)} */
-    @NativeType("ALCenum")
-    public static int alcGetError(@NativeType("ALCdevice *") long deviceHandle) {
-		long __functionAddress = ALC.getICD().alcGetError;
-        return invokePI(deviceHandle, __functionAddress);
+    public static @NativeType("ALCenum") int alcGetError(@NativeType("ALCdevice *") long deviceHandle) {
+        var __functionAddress = ALC.getICD().alcGetError;
+        return $.GetError(__functionAddress, deviceHandle);
     }
 
     // --- [ alcGetString ] ---
 
     /** {@code ALCchar const * alcGetString(ALCdevice * deviceHandle, ALCenum token)} */
     public static long nalcGetString(long deviceHandle, int token) {
-		long __functionAddress = ALC.getICD().alcGetString;
-        return invokePP(deviceHandle, token, __functionAddress);
+        var __functionAddress = ALC.getICD().alcGetString;
+        return $.GetString(__functionAddress, deviceHandle, token);
     }
 
     /** {@code ALCchar const * alcGetString(ALCdevice * deviceHandle, ALCenum token)} */
-    @NativeType("ALCchar const *")
-    public static @Nullable String alcGetString(@NativeType("ALCdevice *") long deviceHandle, @NativeType("ALCenum") int token) {
-        long __result = nalcGetString(deviceHandle, token);
+    public static @Nullable @NativeType("ALCchar const *") String alcGetString(@NativeType("ALCdevice *") long deviceHandle, @NativeType("ALCenum") int token) {
+        var __result = nalcGetString(deviceHandle, token);
         return memUTF8Safe(__result);
     }
 
@@ -297,45 +289,26 @@ public class ALC10 {
 
     /** {@code ALCvoid alcGetIntegerv(ALCdevice * deviceHandle, ALCenum token, ALCsizei size, ALCint * dest)} */
     public static void nalcGetIntegerv(long deviceHandle, int token, int size, long dest) {
-		long __functionAddress = ALC.getICD().alcGetIntegerv;
-        invokePPV(deviceHandle, token, size, dest, __functionAddress);
+        var __functionAddress = ALC.getICD().alcGetIntegerv;
+        $.GetIntegerv(__functionAddress, deviceHandle, token, size, dest);
     }
 
     /** {@code ALCvoid alcGetIntegerv(ALCdevice * deviceHandle, ALCenum token, ALCsizei size, ALCint * dest)} */
-    @NativeType("ALCvoid")
-    public static void alcGetIntegerv(@NativeType("ALCdevice *") long deviceHandle, @NativeType("ALCenum") int token, @NativeType("ALCint *") IntBuffer dest) {
+    public static @NativeType("ALCvoid") void alcGetIntegerv(@NativeType("ALCdevice *") long deviceHandle, @NativeType("ALCenum") int token, @NativeType("ALCint *") IntBuffer dest) {
         nalcGetIntegerv(deviceHandle, token, dest.remaining(), memAddress(dest));
     }
 
     /** {@code ALCvoid alcGetIntegerv(ALCdevice * deviceHandle, ALCenum token, ALCsizei size, ALCint * dest)} */
-    @NativeType("ALCvoid")
-    public static int alcGetInteger(@NativeType("ALCdevice *") long deviceHandle, @NativeType("ALCenum") int token) {
-        MemoryStack stack = stackGet(); int stackPointer = stack.getPointer();
+    public static @NativeType("ALCvoid") int alcGetInteger(@NativeType("ALCdevice *") long deviceHandle, @NativeType("ALCenum") int token) {
+        var stack = stackGet();
+        var stackPointer = stack.getPointer();
         try {
-            IntBuffer dest = stack.callocInt(1);
+            var dest = stack.callocInt(1);
             nalcGetIntegerv(deviceHandle, token, 1, memAddress(dest));
             return dest.get(0);
         } finally {
             stack.setPointer(stackPointer);
         }
-    }
-
-    /** {@code ALCcontext * alcCreateContext(ALCdevice const * deviceHandle, ALCint const * attrList)} */
-    @NativeType("ALCcontext *")
-    public static long alcCreateContext(@NativeType("ALCdevice const *") long deviceHandle, @NativeType("ALCint const *") int @Nullable [] attrList) {
-		long __functionAddress = ALC.getICD().alcCreateContext;
-        if (CHECKS) {
-            check(deviceHandle);
-            checkNTSafe(attrList);
-        }
-        return invokePPP(deviceHandle, attrList, __functionAddress);
-    }
-
-    /** {@code ALCvoid alcGetIntegerv(ALCdevice * deviceHandle, ALCenum token, ALCsizei size, ALCint * dest)} */
-    @NativeType("ALCvoid")
-    public static void alcGetIntegerv(@NativeType("ALCdevice *") long deviceHandle, @NativeType("ALCenum") int token, @NativeType("ALCint *") int[] dest) {
-		long __functionAddress = ALC.getICD().alcGetIntegerv;
-        invokePPV(deviceHandle, token, dest.length, dest, __functionAddress);
     }
 
 }

@@ -42,7 +42,7 @@ public class FT_BitmapGlyph extends Struct<FT_BitmapGlyph> {
         FT_Glyph.createSafe(NULL);
         FT_Bitmap.createSafe(NULL);
 
-        Layout layout = __struct(
+        var layout = __struct(
             __member(FT_Glyph.SIZEOF, FT_Glyph.ALIGNOF),
             __member(4),
             __member(4),
@@ -74,21 +74,19 @@ public class FT_BitmapGlyph extends Struct<FT_BitmapGlyph> {
      * <p>The created instance holds a strong reference to the container object.</p>
      */
     public FT_BitmapGlyph(ByteBuffer container) {
-        super(memAddress(container), __checkContainer(container, SIZEOF));
+        __checkContainer(container, SIZEOF);
+        super(memAddress(container), container);
     }
 
     @Override
     public int sizeof() { return SIZEOF; }
 
     /** @return a {@link FT_Glyph} view of the {@code root} field. */
-    @NativeType("FT_GlyphRec")
-    public FT_Glyph root() { return nroot(address()); }
+    public @NativeType("FT_GlyphRec") FT_Glyph root() { return nroot(address()); }
     /** @return the value of the {@code left} field. */
-    @NativeType("FT_Int")
-    public int left() { return nleft(address()); }
+    public @NativeType("FT_Int") int left() { return nleft(address()); }
     /** @return the value of the {@code top} field. */
-    @NativeType("FT_Int")
-    public int top() { return ntop(address()); }
+    public @NativeType("FT_Int") int top() { return ntop(address()); }
     /** @return a {@link FT_Bitmap} view of the {@code bitmap} field. */
     public FT_Bitmap bitmap() { return nbitmap(address()); }
 
@@ -121,13 +119,13 @@ public class FT_BitmapGlyph extends Struct<FT_BitmapGlyph> {
 
     // -----------------------------------
 
-    /** Unsafe version of {@link #root}. */
+    /** Unsafe version of {@link #root() root}. */
     public static FT_Glyph nroot(long struct) { return FT_Glyph.create(struct + FT_BitmapGlyph.ROOT); }
-    /** Unsafe version of {@link #left}. */
+    /** Unsafe version of {@link #left() left}. */
     public static int nleft(long struct) { return memGetInt(struct + FT_BitmapGlyph.LEFT); }
-    /** Unsafe version of {@link #top}. */
+    /** Unsafe version of {@link #top() top}. */
     public static int ntop(long struct) { return memGetInt(struct + FT_BitmapGlyph.TOP); }
-    /** Unsafe version of {@link #bitmap}. */
+    /** Unsafe version of {@link #bitmap() bitmap}. */
     public static FT_Bitmap nbitmap(long struct) { return FT_Bitmap.create(struct + FT_BitmapGlyph.BITMAP); }
 
     // -----------------------------------
@@ -174,14 +172,11 @@ public class FT_BitmapGlyph extends Struct<FT_BitmapGlyph> {
         }
 
         /** @return a {@link FT_Glyph} view of the {@code root} field. */
-        @NativeType("FT_GlyphRec")
-        public FT_Glyph root() { return FT_BitmapGlyph.nroot(address()); }
+        public @NativeType("FT_GlyphRec") FT_Glyph root() { return FT_BitmapGlyph.nroot(address()); }
         /** @return the value of the {@code left} field. */
-        @NativeType("FT_Int")
-        public int left() { return FT_BitmapGlyph.nleft(address()); }
+        public @NativeType("FT_Int") int left() { return FT_BitmapGlyph.nleft(address()); }
         /** @return the value of the {@code top} field. */
-        @NativeType("FT_Int")
-        public int top() { return FT_BitmapGlyph.ntop(address()); }
+        public @NativeType("FT_Int") int top() { return FT_BitmapGlyph.ntop(address()); }
         /** @return a {@link FT_Bitmap} view of the {@code bitmap} field. */
         public FT_Bitmap bitmap() { return FT_BitmapGlyph.nbitmap(address()); }
 

@@ -13,7 +13,6 @@ import org.lwjgl.*;
 import org.lwjgl.system.*;
 
 import static org.lwjgl.system.MemoryUtil.*;
-import static org.lwjgl.system.MemoryStack.*;
 
 /**
  * <pre><code>
@@ -40,7 +39,7 @@ public class XrBodyJointAccelerationBD extends Struct<XrBodyJointAccelerationBD>
     static {
         XrVector3f.createSafe(NULL);
 
-        Layout layout = __struct(
+        var layout = __struct(
             __member(8),
             __member(XrVector3f.SIZEOF, XrVector3f.ALIGNOF),
             __member(XrVector3f.SIZEOF, XrVector3f.ALIGNOF)
@@ -70,15 +69,15 @@ public class XrBodyJointAccelerationBD extends Struct<XrBodyJointAccelerationBD>
      * <p>The created instance holds a strong reference to the container object.</p>
      */
     public XrBodyJointAccelerationBD(ByteBuffer container) {
-        super(memAddress(container), __checkContainer(container, SIZEOF));
+        __checkContainer(container, SIZEOF);
+        super(memAddress(container), container);
     }
 
     @Override
     public int sizeof() { return SIZEOF; }
 
     /** @return the value of the {@code accelerationFlags} field. */
-    @NativeType("XrSpaceAccelerationFlagsBD")
-    public long accelerationFlags() { return naccelerationFlags(address()); }
+    public @NativeType("XrSpaceAccelerationFlagsBD") long accelerationFlags() { return naccelerationFlags(address()); }
     /** @return a {@link XrVector3f} view of the {@code linearAcceleration} field. */
     public XrVector3f linearAcceleration() { return nlinearAcceleration(address()); }
     /** @return a {@link XrVector3f} view of the {@code angularAcceleration} field. */
@@ -104,7 +103,6 @@ public class XrBodyJointAccelerationBD extends Struct<XrBodyJointAccelerationBD>
         accelerationFlags(accelerationFlags);
         linearAcceleration(linearAcceleration);
         angularAcceleration(angularAcceleration);
-
         return this;
     }
 
@@ -134,7 +132,7 @@ public class XrBodyJointAccelerationBD extends Struct<XrBodyJointAccelerationBD>
 
     /** Returns a new {@code XrBodyJointAccelerationBD} instance allocated with {@link BufferUtils}. */
     public static XrBodyJointAccelerationBD create() {
-        ByteBuffer container = BufferUtils.createByteBuffer(SIZEOF);
+        var container = BufferUtils.createByteBuffer(SIZEOF);
         return new XrBodyJointAccelerationBD(memAddress(container), container);
     }
 
@@ -172,7 +170,7 @@ public class XrBodyJointAccelerationBD extends Struct<XrBodyJointAccelerationBD>
      * @param capacity the buffer capacity
      */
     public static XrBodyJointAccelerationBD.Buffer create(int capacity) {
-        ByteBuffer container = __create(capacity, SIZEOF);
+        var container = __create(capacity, SIZEOF);
         return new Buffer(memAddress(container), container, -1, 0, capacity, capacity);
     }
 
@@ -231,11 +229,11 @@ public class XrBodyJointAccelerationBD extends Struct<XrBodyJointAccelerationBD>
 
     // -----------------------------------
 
-    /** Unsafe version of {@link #accelerationFlags}. */
+    /** Unsafe version of {@link #accelerationFlags() accelerationFlags}. */
     public static long naccelerationFlags(long struct) { return memGetLong(struct + XrBodyJointAccelerationBD.ACCELERATIONFLAGS); }
-    /** Unsafe version of {@link #linearAcceleration}. */
+    /** Unsafe version of {@link #linearAcceleration() linearAcceleration}. */
     public static XrVector3f nlinearAcceleration(long struct) { return XrVector3f.create(struct + XrBodyJointAccelerationBD.LINEARACCELERATION); }
-    /** Unsafe version of {@link #angularAcceleration}. */
+    /** Unsafe version of {@link #angularAcceleration() angularAcceleration}. */
     public static XrVector3f nangularAcceleration(long struct) { return XrVector3f.create(struct + XrBodyJointAccelerationBD.ANGULARACCELERATION); }
 
     /** Unsafe version of {@link #accelerationFlags(long) accelerationFlags}. */
@@ -289,8 +287,7 @@ public class XrBodyJointAccelerationBD extends Struct<XrBodyJointAccelerationBD>
         }
 
         /** @return the value of the {@code accelerationFlags} field. */
-        @NativeType("XrSpaceAccelerationFlagsBD")
-        public long accelerationFlags() { return XrBodyJointAccelerationBD.naccelerationFlags(address()); }
+        public @NativeType("XrSpaceAccelerationFlagsBD") long accelerationFlags() { return XrBodyJointAccelerationBD.naccelerationFlags(address()); }
         /** @return a {@link XrVector3f} view of the {@code linearAcceleration} field. */
         public XrVector3f linearAcceleration() { return XrBodyJointAccelerationBD.nlinearAcceleration(address()); }
         /** @return a {@link XrVector3f} view of the {@code angularAcceleration} field. */

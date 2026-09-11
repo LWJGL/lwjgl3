@@ -14,7 +14,6 @@ import org.lwjgl.system.*;
 
 import static org.lwjgl.system.Checks.*;
 import static org.lwjgl.system.MemoryUtil.*;
-import static org.lwjgl.system.MemoryStack.*;
 
 /**
  * <pre>{@code
@@ -37,7 +36,7 @@ public class LLVMOrcCLookupSetElement extends Struct<LLVMOrcCLookupSetElement> i
         LOOKUPFLAGS;
 
     static {
-        Layout layout = __struct(
+        var layout = __struct(
             __member(POINTER_SIZE),
             __member(4)
         );
@@ -65,18 +64,17 @@ public class LLVMOrcCLookupSetElement extends Struct<LLVMOrcCLookupSetElement> i
      * <p>The created instance holds a strong reference to the container object.</p>
      */
     public LLVMOrcCLookupSetElement(ByteBuffer container) {
-        super(memAddress(container), __checkContainer(container, SIZEOF));
+        __checkContainer(container, SIZEOF);
+        super(memAddress(container), container);
     }
 
     @Override
     public int sizeof() { return SIZEOF; }
 
     /** @return the value of the {@code Name} field. */
-    @NativeType("LLVMOrcSymbolStringPoolEntryRef")
-    public long Name() { return nName(address()); }
+    public @NativeType("LLVMOrcSymbolStringPoolEntryRef") long Name() { return nName(address()); }
     /** @return the value of the {@code LookupFlags} field. */
-    @NativeType("LLVMOrcSymbolLookupFlags")
-    public int LookupFlags() { return nLookupFlags(address()); }
+    public @NativeType("LLVMOrcSymbolLookupFlags") int LookupFlags() { return nLookupFlags(address()); }
 
     /** Sets the specified value to the {@code Name} field. */
     public LLVMOrcCLookupSetElement Name(@NativeType("LLVMOrcSymbolStringPoolEntryRef") long value) { nName(address(), value); return this; }
@@ -90,7 +88,6 @@ public class LLVMOrcCLookupSetElement extends Struct<LLVMOrcCLookupSetElement> i
     ) {
         Name(Name);
         LookupFlags(LookupFlags);
-
         return this;
     }
 
@@ -120,7 +117,7 @@ public class LLVMOrcCLookupSetElement extends Struct<LLVMOrcCLookupSetElement> i
 
     /** Returns a new {@code LLVMOrcCLookupSetElement} instance allocated with {@link BufferUtils}. */
     public static LLVMOrcCLookupSetElement create() {
-        ByteBuffer container = BufferUtils.createByteBuffer(SIZEOF);
+        var container = BufferUtils.createByteBuffer(SIZEOF);
         return new LLVMOrcCLookupSetElement(memAddress(container), container);
     }
 
@@ -158,7 +155,7 @@ public class LLVMOrcCLookupSetElement extends Struct<LLVMOrcCLookupSetElement> i
      * @param capacity the buffer capacity
      */
     public static LLVMOrcCLookupSetElement.Buffer create(int capacity) {
-        ByteBuffer container = __create(capacity, SIZEOF);
+        var container = __create(capacity, SIZEOF);
         return new Buffer(memAddress(container), container, -1, 0, capacity, capacity);
     }
 
@@ -217,9 +214,9 @@ public class LLVMOrcCLookupSetElement extends Struct<LLVMOrcCLookupSetElement> i
 
     // -----------------------------------
 
-    /** Unsafe version of {@link #Name}. */
+    /** Unsafe version of {@link #Name() Name}. */
     public static long nName(long struct) { return memGetAddress(struct + LLVMOrcCLookupSetElement.NAME); }
-    /** Unsafe version of {@link #LookupFlags}. */
+    /** Unsafe version of {@link #LookupFlags() LookupFlags}. */
     public static int nLookupFlags(long struct) { return memGetInt(struct + LLVMOrcCLookupSetElement.LOOKUPFLAGS); }
 
     /** Unsafe version of {@link #Name(long) Name}. */
@@ -280,11 +277,9 @@ public class LLVMOrcCLookupSetElement extends Struct<LLVMOrcCLookupSetElement> i
         }
 
         /** @return the value of the {@code Name} field. */
-        @NativeType("LLVMOrcSymbolStringPoolEntryRef")
-        public long Name() { return LLVMOrcCLookupSetElement.nName(address()); }
+        public @NativeType("LLVMOrcSymbolStringPoolEntryRef") long Name() { return LLVMOrcCLookupSetElement.nName(address()); }
         /** @return the value of the {@code LookupFlags} field. */
-        @NativeType("LLVMOrcSymbolLookupFlags")
-        public int LookupFlags() { return LLVMOrcCLookupSetElement.nLookupFlags(address()); }
+        public @NativeType("LLVMOrcSymbolLookupFlags") int LookupFlags() { return LLVMOrcCLookupSetElement.nLookupFlags(address()); }
 
         /** Sets the specified value to the {@code Name} field. */
         public LLVMOrcCLookupSetElement.Buffer Name(@NativeType("LLVMOrcSymbolStringPoolEntryRef") long value) { LLVMOrcCLookupSetElement.nName(address(), value); return this; }

@@ -14,7 +14,6 @@ import org.lwjgl.system.*;
 
 import static org.lwjgl.system.Checks.*;
 import static org.lwjgl.system.MemoryUtil.*;
-import static org.lwjgl.system.MemoryStack.*;
 
 /**
  * <pre>{@code
@@ -49,7 +48,7 @@ public class SDL_DropEvent extends Struct<SDL_DropEvent> implements NativeResour
         DATA;
 
     static {
-        Layout layout = __struct(
+        var layout = __struct(
             __member(4),
             __member(4),
             __member(8),
@@ -89,37 +88,31 @@ public class SDL_DropEvent extends Struct<SDL_DropEvent> implements NativeResour
      * <p>The created instance holds a strong reference to the container object.</p>
      */
     public SDL_DropEvent(ByteBuffer container) {
-        super(memAddress(container), __checkContainer(container, SIZEOF));
+        __checkContainer(container, SIZEOF);
+        super(memAddress(container), container);
     }
 
     @Override
     public int sizeof() { return SIZEOF; }
 
     /** @return the value of the {@code type} field. */
-    @NativeType("SDL_EventType")
-    public int type() { return ntype(address()); }
+    public @NativeType("SDL_EventType") int type() { return ntype(address()); }
     /** @return the value of the {@code timestamp} field. */
-    @NativeType("Uint64")
-    public long timestamp() { return ntimestamp(address()); }
+    public @NativeType("Uint64") long timestamp() { return ntimestamp(address()); }
     /** @return the value of the {@code windowID} field. */
-    @NativeType("SDL_WindowID")
-    public int windowID() { return nwindowID(address()); }
+    public @NativeType("SDL_WindowID") int windowID() { return nwindowID(address()); }
     /** @return the value of the {@code x} field. */
     public float x() { return nx(address()); }
     /** @return the value of the {@code y} field. */
     public float y() { return ny(address()); }
     /** @return a {@link ByteBuffer} view of the null-terminated string pointed to by the {@code source} field. */
-    @NativeType("char const *")
-    public @Nullable ByteBuffer source() { return nsource(address()); }
+    public @Nullable @NativeType("char const *") ByteBuffer source() { return nsource(address()); }
     /** @return the null-terminated string pointed to by the {@code source} field. */
-    @NativeType("char const *")
-    public @Nullable String sourceString() { return nsourceString(address()); }
+    public @Nullable @NativeType("char const *") String sourceString() { return nsourceString(address()); }
     /** @return a {@link ByteBuffer} view of the null-terminated string pointed to by the {@code data} field. */
-    @NativeType("char const *")
-    public @Nullable ByteBuffer data() { return ndata(address()); }
+    public @Nullable @NativeType("char const *") ByteBuffer data() { return ndata(address()); }
     /** @return the null-terminated string pointed to by the {@code data} field. */
-    @NativeType("char const *")
-    public @Nullable String dataString() { return ndataString(address()); }
+    public @Nullable @NativeType("char const *") String dataString() { return ndataString(address()); }
 
     /** Sets the specified value to the {@code type} field. */
     public SDL_DropEvent type(@NativeType("SDL_EventType") int value) { ntype(address(), value); return this; }
@@ -153,7 +146,6 @@ public class SDL_DropEvent extends Struct<SDL_DropEvent> implements NativeResour
         y(y);
         source(source);
         data(data);
-
         return this;
     }
 
@@ -183,7 +175,7 @@ public class SDL_DropEvent extends Struct<SDL_DropEvent> implements NativeResour
 
     /** Returns a new {@code SDL_DropEvent} instance allocated with {@link BufferUtils}. */
     public static SDL_DropEvent create() {
-        ByteBuffer container = BufferUtils.createByteBuffer(SIZEOF);
+        var container = BufferUtils.createByteBuffer(SIZEOF);
         return new SDL_DropEvent(memAddress(container), container);
     }
 
@@ -221,7 +213,7 @@ public class SDL_DropEvent extends Struct<SDL_DropEvent> implements NativeResour
      * @param capacity the buffer capacity
      */
     public static SDL_DropEvent.Buffer create(int capacity) {
-        ByteBuffer container = __create(capacity, SIZEOF);
+        var container = __create(capacity, SIZEOF);
         return new Buffer(memAddress(container), container, -1, 0, capacity, capacity);
     }
 
@@ -280,24 +272,24 @@ public class SDL_DropEvent extends Struct<SDL_DropEvent> implements NativeResour
 
     // -----------------------------------
 
-    /** Unsafe version of {@link #type}. */
+    /** Unsafe version of {@link #type() type}. */
     public static int ntype(long struct) { return memGetInt(struct + SDL_DropEvent.TYPE); }
     static int nreserved(long struct) { return memGetInt(struct + SDL_DropEvent.RESERVED); }
-    /** Unsafe version of {@link #timestamp}. */
+    /** Unsafe version of {@link #timestamp() timestamp}. */
     public static long ntimestamp(long struct) { return memGetLong(struct + SDL_DropEvent.TIMESTAMP); }
-    /** Unsafe version of {@link #windowID}. */
+    /** Unsafe version of {@link #windowID() windowID}. */
     public static int nwindowID(long struct) { return memGetInt(struct + SDL_DropEvent.WINDOWID); }
-    /** Unsafe version of {@link #x}. */
+    /** Unsafe version of {@link #x() x}. */
     public static float nx(long struct) { return memGetFloat(struct + SDL_DropEvent.X); }
-    /** Unsafe version of {@link #y}. */
+    /** Unsafe version of {@link #y() y}. */
     public static float ny(long struct) { return memGetFloat(struct + SDL_DropEvent.Y); }
-    /** Unsafe version of {@link #source}. */
+    /** Unsafe version of {@link #source() source}. */
     public static @Nullable ByteBuffer nsource(long struct) { return memByteBufferNT1Safe(memGetAddress(struct + SDL_DropEvent.SOURCE)); }
-    /** Unsafe version of {@link #sourceString}. */
+    /** Unsafe version of {@link #sourceString() sourceString}. */
     public static @Nullable String nsourceString(long struct) { return memUTF8Safe(memGetAddress(struct + SDL_DropEvent.SOURCE)); }
-    /** Unsafe version of {@link #data}. */
+    /** Unsafe version of {@link #data() data}. */
     public static @Nullable ByteBuffer ndata(long struct) { return memByteBufferNT1Safe(memGetAddress(struct + SDL_DropEvent.DATA)); }
-    /** Unsafe version of {@link #dataString}. */
+    /** Unsafe version of {@link #dataString() dataString}. */
     public static @Nullable String ndataString(long struct) { return memUTF8Safe(memGetAddress(struct + SDL_DropEvent.DATA)); }
 
     /** Unsafe version of {@link #type(int) type}. */
@@ -313,12 +305,16 @@ public class SDL_DropEvent extends Struct<SDL_DropEvent> implements NativeResour
     public static void ny(long struct, float value) { memPutFloat(struct + SDL_DropEvent.Y, value); }
     /** Unsafe version of {@link #source(ByteBuffer) source}. */
     public static void nsource(long struct, @Nullable ByteBuffer value) {
-        if (CHECKS) { checkNT1Safe(value); }
+        if (CHECKS) {
+            checkNT1Safe(value);
+        }
         memPutAddress(struct + SDL_DropEvent.SOURCE, memAddressSafe(value));
     }
     /** Unsafe version of {@link #data(ByteBuffer) data}. */
     public static void ndata(long struct, @Nullable ByteBuffer value) {
-        if (CHECKS) { checkNT1Safe(value); }
+        if (CHECKS) {
+            checkNT1Safe(value);
+        }
         memPutAddress(struct + SDL_DropEvent.DATA, memAddressSafe(value));
     }
 
@@ -366,30 +362,23 @@ public class SDL_DropEvent extends Struct<SDL_DropEvent> implements NativeResour
         }
 
         /** @return the value of the {@code type} field. */
-        @NativeType("SDL_EventType")
-        public int type() { return SDL_DropEvent.ntype(address()); }
+        public @NativeType("SDL_EventType") int type() { return SDL_DropEvent.ntype(address()); }
         /** @return the value of the {@code timestamp} field. */
-        @NativeType("Uint64")
-        public long timestamp() { return SDL_DropEvent.ntimestamp(address()); }
+        public @NativeType("Uint64") long timestamp() { return SDL_DropEvent.ntimestamp(address()); }
         /** @return the value of the {@code windowID} field. */
-        @NativeType("SDL_WindowID")
-        public int windowID() { return SDL_DropEvent.nwindowID(address()); }
+        public @NativeType("SDL_WindowID") int windowID() { return SDL_DropEvent.nwindowID(address()); }
         /** @return the value of the {@code x} field. */
         public float x() { return SDL_DropEvent.nx(address()); }
         /** @return the value of the {@code y} field. */
         public float y() { return SDL_DropEvent.ny(address()); }
         /** @return a {@link ByteBuffer} view of the null-terminated string pointed to by the {@code source} field. */
-        @NativeType("char const *")
-        public @Nullable ByteBuffer source() { return SDL_DropEvent.nsource(address()); }
+        public @Nullable @NativeType("char const *") ByteBuffer source() { return SDL_DropEvent.nsource(address()); }
         /** @return the null-terminated string pointed to by the {@code source} field. */
-        @NativeType("char const *")
-        public @Nullable String sourceString() { return SDL_DropEvent.nsourceString(address()); }
+        public @Nullable @NativeType("char const *") String sourceString() { return SDL_DropEvent.nsourceString(address()); }
         /** @return a {@link ByteBuffer} view of the null-terminated string pointed to by the {@code data} field. */
-        @NativeType("char const *")
-        public @Nullable ByteBuffer data() { return SDL_DropEvent.ndata(address()); }
+        public @Nullable @NativeType("char const *") ByteBuffer data() { return SDL_DropEvent.ndata(address()); }
         /** @return the null-terminated string pointed to by the {@code data} field. */
-        @NativeType("char const *")
-        public @Nullable String dataString() { return SDL_DropEvent.ndataString(address()); }
+        public @Nullable @NativeType("char const *") String dataString() { return SDL_DropEvent.ndataString(address()); }
 
         /** Sets the specified value to the {@code type} field. */
         public SDL_DropEvent.Buffer type(@NativeType("SDL_EventType") int value) { SDL_DropEvent.ntype(address(), value); return this; }

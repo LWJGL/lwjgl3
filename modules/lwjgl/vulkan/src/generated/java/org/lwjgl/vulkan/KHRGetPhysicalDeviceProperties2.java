@@ -7,15 +7,31 @@ package org.lwjgl.vulkan;
 
 import org.jspecify.annotations.*;
 
+import java.lang.foreign.*;
 import java.nio.*;
 
 import org.lwjgl.system.*;
+import org.lwjgl.system.ffm.*;
 
 import static org.lwjgl.system.Checks.*;
-import static org.lwjgl.system.JNI.*;
 import static org.lwjgl.system.MemoryUtil.*;
+import static org.lwjgl.system.ffm.FFM.*;
 
 public class KHRGetPhysicalDeviceProperties2 {
+
+    public static final Binding $ = ffmGenerate(Binding.class, VK.LIBRARY_CONFIG);
+
+    @FFMFunctionAddress
+    @FFMPrefix("vk")
+    public interface Binding {
+        void GetPhysicalDeviceFeatures2KHR(MemorySegment __functionAddress, @FFMPointer long physicalDevice, @FFMPointer long pFeatures);
+        void GetPhysicalDeviceProperties2KHR(MemorySegment __functionAddress, @FFMPointer long physicalDevice, @FFMPointer long pProperties);
+        void GetPhysicalDeviceFormatProperties2KHR(MemorySegment __functionAddress, @FFMPointer long physicalDevice, @FFMUnsigned int format, @FFMPointer long pFormatProperties);
+        int GetPhysicalDeviceImageFormatProperties2KHR(MemorySegment __functionAddress, @FFMPointer long physicalDevice, @FFMPointer long pImageFormatInfo, @FFMPointer long pImageFormatProperties);
+        void GetPhysicalDeviceQueueFamilyProperties2KHR(MemorySegment __functionAddress, @FFMPointer long physicalDevice, @FFMPointer long pQueueFamilyPropertyCount, @FFMNullable @FFMPointer long pQueueFamilyProperties);
+        void GetPhysicalDeviceMemoryProperties2KHR(MemorySegment __functionAddress, @FFMPointer long physicalDevice, @FFMPointer long pMemoryProperties);
+        void GetPhysicalDeviceSparseImageFormatProperties2KHR(MemorySegment __functionAddress, @FFMPointer long physicalDevice, @FFMPointer long pFormatInfo, @FFMPointer long pPropertyCount, @FFMNullable @FFMPointer long pProperties);
+    }
 
     public static final int VK_KHR_GET_PHYSICAL_DEVICE_PROPERTIES_2_SPEC_VERSION = 2;
 
@@ -40,11 +56,8 @@ public class KHRGetPhysicalDeviceProperties2 {
 
     /** {@code void vkGetPhysicalDeviceFeatures2KHR(VkPhysicalDevice physicalDevice, VkPhysicalDeviceFeatures2 * pFeatures)} */
     public static void nvkGetPhysicalDeviceFeatures2KHR(VkPhysicalDevice physicalDevice, long pFeatures) {
-        long __functionAddress = physicalDevice.getCapabilities().vkGetPhysicalDeviceFeatures2KHR;
-        if (CHECKS) {
-            check(__functionAddress);
-        }
-        callPPV(physicalDevice.address(), pFeatures, __functionAddress);
+        var __functionAddress = physicalDevice.capabilities().vkGetPhysicalDeviceFeatures2KHR;
+        $.GetPhysicalDeviceFeatures2KHR(__functionAddress, physicalDevice.address(), pFeatures);
     }
 
     /** {@code void vkGetPhysicalDeviceFeatures2KHR(VkPhysicalDevice physicalDevice, VkPhysicalDeviceFeatures2 * pFeatures)} */
@@ -56,11 +69,8 @@ public class KHRGetPhysicalDeviceProperties2 {
 
     /** {@code void vkGetPhysicalDeviceProperties2KHR(VkPhysicalDevice physicalDevice, VkPhysicalDeviceProperties2 * pProperties)} */
     public static void nvkGetPhysicalDeviceProperties2KHR(VkPhysicalDevice physicalDevice, long pProperties) {
-        long __functionAddress = physicalDevice.getCapabilities().vkGetPhysicalDeviceProperties2KHR;
-        if (CHECKS) {
-            check(__functionAddress);
-        }
-        callPPV(physicalDevice.address(), pProperties, __functionAddress);
+        var __functionAddress = physicalDevice.capabilities().vkGetPhysicalDeviceProperties2KHR;
+        $.GetPhysicalDeviceProperties2KHR(__functionAddress, physicalDevice.address(), pProperties);
     }
 
     /** {@code void vkGetPhysicalDeviceProperties2KHR(VkPhysicalDevice physicalDevice, VkPhysicalDeviceProperties2 * pProperties)} */
@@ -72,11 +82,8 @@ public class KHRGetPhysicalDeviceProperties2 {
 
     /** {@code void vkGetPhysicalDeviceFormatProperties2KHR(VkPhysicalDevice physicalDevice, VkFormat format, VkFormatProperties2 * pFormatProperties)} */
     public static void nvkGetPhysicalDeviceFormatProperties2KHR(VkPhysicalDevice physicalDevice, int format, long pFormatProperties) {
-        long __functionAddress = physicalDevice.getCapabilities().vkGetPhysicalDeviceFormatProperties2KHR;
-        if (CHECKS) {
-            check(__functionAddress);
-        }
-        callPPV(physicalDevice.address(), format, pFormatProperties, __functionAddress);
+        var __functionAddress = physicalDevice.capabilities().vkGetPhysicalDeviceFormatProperties2KHR;
+        $.GetPhysicalDeviceFormatProperties2KHR(__functionAddress, physicalDevice.address(), format, pFormatProperties);
     }
 
     /** {@code void vkGetPhysicalDeviceFormatProperties2KHR(VkPhysicalDevice physicalDevice, VkFormat format, VkFormatProperties2 * pFormatProperties)} */
@@ -88,16 +95,12 @@ public class KHRGetPhysicalDeviceProperties2 {
 
     /** {@code VkResult vkGetPhysicalDeviceImageFormatProperties2KHR(VkPhysicalDevice physicalDevice, VkPhysicalDeviceImageFormatInfo2 const * pImageFormatInfo, VkImageFormatProperties2 * pImageFormatProperties)} */
     public static int nvkGetPhysicalDeviceImageFormatProperties2KHR(VkPhysicalDevice physicalDevice, long pImageFormatInfo, long pImageFormatProperties) {
-        long __functionAddress = physicalDevice.getCapabilities().vkGetPhysicalDeviceImageFormatProperties2KHR;
-        if (CHECKS) {
-            check(__functionAddress);
-        }
-        return callPPPI(physicalDevice.address(), pImageFormatInfo, pImageFormatProperties, __functionAddress);
+        var __functionAddress = physicalDevice.capabilities().vkGetPhysicalDeviceImageFormatProperties2KHR;
+        return $.GetPhysicalDeviceImageFormatProperties2KHR(__functionAddress, physicalDevice.address(), pImageFormatInfo, pImageFormatProperties);
     }
 
     /** {@code VkResult vkGetPhysicalDeviceImageFormatProperties2KHR(VkPhysicalDevice physicalDevice, VkPhysicalDeviceImageFormatInfo2 const * pImageFormatInfo, VkImageFormatProperties2 * pImageFormatProperties)} */
-    @NativeType("VkResult")
-    public static int vkGetPhysicalDeviceImageFormatProperties2KHR(VkPhysicalDevice physicalDevice, @NativeType("VkPhysicalDeviceImageFormatInfo2 const *") VkPhysicalDeviceImageFormatInfo2 pImageFormatInfo, @NativeType("VkImageFormatProperties2 *") VkImageFormatProperties2 pImageFormatProperties) {
+    public static @NativeType("VkResult") int vkGetPhysicalDeviceImageFormatProperties2KHR(VkPhysicalDevice physicalDevice, @NativeType("VkPhysicalDeviceImageFormatInfo2 const *") VkPhysicalDeviceImageFormatInfo2 pImageFormatInfo, @NativeType("VkImageFormatProperties2 *") VkImageFormatProperties2 pImageFormatProperties) {
         return nvkGetPhysicalDeviceImageFormatProperties2KHR(physicalDevice, pImageFormatInfo.address(), pImageFormatProperties.address());
     }
 
@@ -105,11 +108,8 @@ public class KHRGetPhysicalDeviceProperties2 {
 
     /** {@code void vkGetPhysicalDeviceQueueFamilyProperties2KHR(VkPhysicalDevice physicalDevice, uint32_t * pQueueFamilyPropertyCount, VkQueueFamilyProperties2 * pQueueFamilyProperties)} */
     public static void nvkGetPhysicalDeviceQueueFamilyProperties2KHR(VkPhysicalDevice physicalDevice, long pQueueFamilyPropertyCount, long pQueueFamilyProperties) {
-        long __functionAddress = physicalDevice.getCapabilities().vkGetPhysicalDeviceQueueFamilyProperties2KHR;
-        if (CHECKS) {
-            check(__functionAddress);
-        }
-        callPPPV(physicalDevice.address(), pQueueFamilyPropertyCount, pQueueFamilyProperties, __functionAddress);
+        var __functionAddress = physicalDevice.capabilities().vkGetPhysicalDeviceQueueFamilyProperties2KHR;
+        $.GetPhysicalDeviceQueueFamilyProperties2KHR(__functionAddress, physicalDevice.address(), pQueueFamilyPropertyCount, pQueueFamilyProperties);
     }
 
     /** {@code void vkGetPhysicalDeviceQueueFamilyProperties2KHR(VkPhysicalDevice physicalDevice, uint32_t * pQueueFamilyPropertyCount, VkQueueFamilyProperties2 * pQueueFamilyProperties)} */
@@ -125,11 +125,8 @@ public class KHRGetPhysicalDeviceProperties2 {
 
     /** {@code void vkGetPhysicalDeviceMemoryProperties2KHR(VkPhysicalDevice physicalDevice, VkPhysicalDeviceMemoryProperties2 * pMemoryProperties)} */
     public static void nvkGetPhysicalDeviceMemoryProperties2KHR(VkPhysicalDevice physicalDevice, long pMemoryProperties) {
-        long __functionAddress = physicalDevice.getCapabilities().vkGetPhysicalDeviceMemoryProperties2KHR;
-        if (CHECKS) {
-            check(__functionAddress);
-        }
-        callPPV(physicalDevice.address(), pMemoryProperties, __functionAddress);
+        var __functionAddress = physicalDevice.capabilities().vkGetPhysicalDeviceMemoryProperties2KHR;
+        $.GetPhysicalDeviceMemoryProperties2KHR(__functionAddress, physicalDevice.address(), pMemoryProperties);
     }
 
     /** {@code void vkGetPhysicalDeviceMemoryProperties2KHR(VkPhysicalDevice physicalDevice, VkPhysicalDeviceMemoryProperties2 * pMemoryProperties)} */
@@ -141,11 +138,8 @@ public class KHRGetPhysicalDeviceProperties2 {
 
     /** {@code void vkGetPhysicalDeviceSparseImageFormatProperties2KHR(VkPhysicalDevice physicalDevice, VkPhysicalDeviceSparseImageFormatInfo2 const * pFormatInfo, uint32_t * pPropertyCount, VkSparseImageFormatProperties2 * pProperties)} */
     public static void nvkGetPhysicalDeviceSparseImageFormatProperties2KHR(VkPhysicalDevice physicalDevice, long pFormatInfo, long pPropertyCount, long pProperties) {
-        long __functionAddress = physicalDevice.getCapabilities().vkGetPhysicalDeviceSparseImageFormatProperties2KHR;
-        if (CHECKS) {
-            check(__functionAddress);
-        }
-        callPPPPV(physicalDevice.address(), pFormatInfo, pPropertyCount, pProperties, __functionAddress);
+        var __functionAddress = physicalDevice.capabilities().vkGetPhysicalDeviceSparseImageFormatProperties2KHR;
+        $.GetPhysicalDeviceSparseImageFormatProperties2KHR(__functionAddress, physicalDevice.address(), pFormatInfo, pPropertyCount, pProperties);
     }
 
     /** {@code void vkGetPhysicalDeviceSparseImageFormatProperties2KHR(VkPhysicalDevice physicalDevice, VkPhysicalDeviceSparseImageFormatInfo2 const * pFormatInfo, uint32_t * pPropertyCount, VkSparseImageFormatProperties2 * pProperties)} */
@@ -155,28 +149,6 @@ public class KHRGetPhysicalDeviceProperties2 {
             checkSafe(pProperties, pPropertyCount.get(pPropertyCount.position()));
         }
         nvkGetPhysicalDeviceSparseImageFormatProperties2KHR(physicalDevice, pFormatInfo.address(), memAddress(pPropertyCount), memAddressSafe(pProperties));
-    }
-
-    /** {@code void vkGetPhysicalDeviceQueueFamilyProperties2KHR(VkPhysicalDevice physicalDevice, uint32_t * pQueueFamilyPropertyCount, VkQueueFamilyProperties2 * pQueueFamilyProperties)} */
-    public static void vkGetPhysicalDeviceQueueFamilyProperties2KHR(VkPhysicalDevice physicalDevice, @NativeType("uint32_t *") int[] pQueueFamilyPropertyCount, @NativeType("VkQueueFamilyProperties2 *") VkQueueFamilyProperties2.@Nullable Buffer pQueueFamilyProperties) {
-        long __functionAddress = physicalDevice.getCapabilities().vkGetPhysicalDeviceQueueFamilyProperties2KHR;
-        if (CHECKS) {
-            check(__functionAddress);
-            check(pQueueFamilyPropertyCount, 1);
-            checkSafe(pQueueFamilyProperties, pQueueFamilyPropertyCount[0]);
-        }
-        callPPPV(physicalDevice.address(), pQueueFamilyPropertyCount, memAddressSafe(pQueueFamilyProperties), __functionAddress);
-    }
-
-    /** {@code void vkGetPhysicalDeviceSparseImageFormatProperties2KHR(VkPhysicalDevice physicalDevice, VkPhysicalDeviceSparseImageFormatInfo2 const * pFormatInfo, uint32_t * pPropertyCount, VkSparseImageFormatProperties2 * pProperties)} */
-    public static void vkGetPhysicalDeviceSparseImageFormatProperties2KHR(VkPhysicalDevice physicalDevice, @NativeType("VkPhysicalDeviceSparseImageFormatInfo2 const *") VkPhysicalDeviceSparseImageFormatInfo2 pFormatInfo, @NativeType("uint32_t *") int[] pPropertyCount, @NativeType("VkSparseImageFormatProperties2 *") VkSparseImageFormatProperties2.@Nullable Buffer pProperties) {
-        long __functionAddress = physicalDevice.getCapabilities().vkGetPhysicalDeviceSparseImageFormatProperties2KHR;
-        if (CHECKS) {
-            check(__functionAddress);
-            check(pPropertyCount, 1);
-            checkSafe(pProperties, pPropertyCount[0]);
-        }
-        callPPPPV(physicalDevice.address(), pFormatInfo.address(), pPropertyCount, memAddressSafe(pProperties), __functionAddress);
     }
 
 }

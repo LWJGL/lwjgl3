@@ -13,7 +13,6 @@ import org.lwjgl.*;
 import org.lwjgl.system.*;
 
 import static org.lwjgl.system.MemoryUtil.*;
-import static org.lwjgl.system.MemoryStack.*;
 
 /**
  * <pre>{@code
@@ -38,7 +37,7 @@ public class VkPhysicalDeviceHdrVividFeaturesHUAWEI extends Struct<VkPhysicalDev
         HDRVIVID;
 
     static {
-        Layout layout = __struct(
+        var layout = __struct(
             __member(4),
             __member(POINTER_SIZE),
             __member(4)
@@ -68,21 +67,19 @@ public class VkPhysicalDeviceHdrVividFeaturesHUAWEI extends Struct<VkPhysicalDev
      * <p>The created instance holds a strong reference to the container object.</p>
      */
     public VkPhysicalDeviceHdrVividFeaturesHUAWEI(ByteBuffer container) {
-        super(memAddress(container), __checkContainer(container, SIZEOF));
+        __checkContainer(container, SIZEOF);
+        super(memAddress(container), container);
     }
 
     @Override
     public int sizeof() { return SIZEOF; }
 
     /** @return the value of the {@code sType} field. */
-    @NativeType("VkStructureType")
-    public int sType() { return nsType(address()); }
+    public @NativeType("VkStructureType") int sType() { return nsType(address()); }
     /** @return the value of the {@code pNext} field. */
-    @NativeType("void *")
-    public long pNext() { return npNext(address()); }
+    public @NativeType("void *") long pNext() { return npNext(address()); }
     /** @return the value of the {@code hdrVivid} field. */
-    @NativeType("VkBool32")
-    public boolean hdrVivid() { return nhdrVivid(address()) != 0; }
+    public @NativeType("VkBool32") boolean hdrVivid() { return nhdrVivid(address()) != 0; }
 
     /** Sets the specified value to the {@code sType} field. */
     public VkPhysicalDeviceHdrVividFeaturesHUAWEI sType(@NativeType("VkStructureType") int value) { nsType(address(), value); return this; }
@@ -102,7 +99,6 @@ public class VkPhysicalDeviceHdrVividFeaturesHUAWEI extends Struct<VkPhysicalDev
         sType(sType);
         pNext(pNext);
         hdrVivid(hdrVivid);
-
         return this;
     }
 
@@ -132,7 +128,7 @@ public class VkPhysicalDeviceHdrVividFeaturesHUAWEI extends Struct<VkPhysicalDev
 
     /** Returns a new {@code VkPhysicalDeviceHdrVividFeaturesHUAWEI} instance allocated with {@link BufferUtils}. */
     public static VkPhysicalDeviceHdrVividFeaturesHUAWEI create() {
-        ByteBuffer container = BufferUtils.createByteBuffer(SIZEOF);
+        var container = BufferUtils.createByteBuffer(SIZEOF);
         return new VkPhysicalDeviceHdrVividFeaturesHUAWEI(memAddress(container), container);
     }
 
@@ -170,7 +166,7 @@ public class VkPhysicalDeviceHdrVividFeaturesHUAWEI extends Struct<VkPhysicalDev
      * @param capacity the buffer capacity
      */
     public static VkPhysicalDeviceHdrVividFeaturesHUAWEI.Buffer create(int capacity) {
-        ByteBuffer container = __create(capacity, SIZEOF);
+        var container = __create(capacity, SIZEOF);
         return new Buffer(memAddress(container), container, -1, 0, capacity, capacity);
     }
 
@@ -229,11 +225,11 @@ public class VkPhysicalDeviceHdrVividFeaturesHUAWEI extends Struct<VkPhysicalDev
 
     // -----------------------------------
 
-    /** Unsafe version of {@link #sType}. */
+    /** Unsafe version of {@link #sType() sType}. */
     public static int nsType(long struct) { return memGetInt(struct + VkPhysicalDeviceHdrVividFeaturesHUAWEI.STYPE); }
-    /** Unsafe version of {@link #pNext}. */
+    /** Unsafe version of {@link #pNext() pNext}. */
     public static long npNext(long struct) { return memGetAddress(struct + VkPhysicalDeviceHdrVividFeaturesHUAWEI.PNEXT); }
-    /** Unsafe version of {@link #hdrVivid}. */
+    /** Unsafe version of {@link #hdrVivid() hdrVivid}. */
     public static int nhdrVivid(long struct) { return memGetInt(struct + VkPhysicalDeviceHdrVividFeaturesHUAWEI.HDRVIVID); }
 
     /** Unsafe version of {@link #sType(int) sType}. */
@@ -287,14 +283,11 @@ public class VkPhysicalDeviceHdrVividFeaturesHUAWEI extends Struct<VkPhysicalDev
         }
 
         /** @return the value of the {@code sType} field. */
-        @NativeType("VkStructureType")
-        public int sType() { return VkPhysicalDeviceHdrVividFeaturesHUAWEI.nsType(address()); }
+        public @NativeType("VkStructureType") int sType() { return VkPhysicalDeviceHdrVividFeaturesHUAWEI.nsType(address()); }
         /** @return the value of the {@code pNext} field. */
-        @NativeType("void *")
-        public long pNext() { return VkPhysicalDeviceHdrVividFeaturesHUAWEI.npNext(address()); }
+        public @NativeType("void *") long pNext() { return VkPhysicalDeviceHdrVividFeaturesHUAWEI.npNext(address()); }
         /** @return the value of the {@code hdrVivid} field. */
-        @NativeType("VkBool32")
-        public boolean hdrVivid() { return VkPhysicalDeviceHdrVividFeaturesHUAWEI.nhdrVivid(address()) != 0; }
+        public @NativeType("VkBool32") boolean hdrVivid() { return VkPhysicalDeviceHdrVividFeaturesHUAWEI.nhdrVivid(address()) != 0; }
 
         /** Sets the specified value to the {@code sType} field. */
         public VkPhysicalDeviceHdrVividFeaturesHUAWEI.Buffer sType(@NativeType("VkStructureType") int value) { VkPhysicalDeviceHdrVividFeaturesHUAWEI.nsType(address(), value); return this; }

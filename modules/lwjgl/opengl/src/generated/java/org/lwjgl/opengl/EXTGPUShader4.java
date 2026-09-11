@@ -10,7 +10,6 @@ import java.nio.*;
 import org.lwjgl.system.*;
 
 import static org.lwjgl.system.Checks.*;
-import static org.lwjgl.system.JNI.*;
 import static org.lwjgl.system.MemoryStack.*;
 import static org.lwjgl.system.MemoryUtil.*;
 
@@ -290,11 +289,11 @@ public class EXTGPUShader4 {
     }
 
     /** {@code void glGetVertexAttribIivEXT(GLuint index, GLenum pname, GLint * params)} */
-    @NativeType("void")
-    public static int glGetVertexAttribIiEXT(@NativeType("GLuint") int index, @NativeType("GLenum") int pname) {
-        MemoryStack stack = stackGet(); int stackPointer = stack.getPointer();
+    public static @NativeType("void") int glGetVertexAttribIiEXT(@NativeType("GLuint") int index, @NativeType("GLenum") int pname) {
+        var stack = stackGet();
+        var stackPointer = stack.getPointer();
         try {
-            IntBuffer params = stack.callocInt(1);
+            var params = stack.callocInt(1);
             nglGetVertexAttribIivEXT(index, pname, memAddress(params));
             return params.get(0);
         } finally {
@@ -316,11 +315,11 @@ public class EXTGPUShader4 {
     }
 
     /** {@code void glGetVertexAttribIuivEXT(GLuint index, GLenum pname, GLuint * params)} */
-    @NativeType("void")
-    public static int glGetVertexAttribIuiEXT(@NativeType("GLuint") int index, @NativeType("GLenum") int pname) {
-        MemoryStack stack = stackGet(); int stackPointer = stack.getPointer();
+    public static @NativeType("void") int glGetVertexAttribIuiEXT(@NativeType("GLuint") int index, @NativeType("GLenum") int pname) {
+        var stack = stackGet();
+        var stackPointer = stack.getPointer();
         try {
-            IntBuffer params = stack.callocInt(1);
+            var params = stack.callocInt(1);
             nglGetVertexAttribIuivEXT(index, pname, memAddress(params));
             return params.get(0);
         } finally {
@@ -342,11 +341,11 @@ public class EXTGPUShader4 {
     }
 
     /** {@code void glGetUniformuivEXT(GLuint program, GLint location, GLuint * params)} */
-    @NativeType("void")
-    public static int glGetUniformuiEXT(@NativeType("GLuint") int program, @NativeType("GLint") int location) {
-        MemoryStack stack = stackGet(); int stackPointer = stack.getPointer();
+    public static @NativeType("void") int glGetUniformuiEXT(@NativeType("GLuint") int program, @NativeType("GLint") int location) {
+        var stack = stackGet();
+        var stackPointer = stack.getPointer();
         try {
-            IntBuffer params = stack.callocInt(1);
+            var params = stack.callocInt(1);
             nglGetUniformuivEXT(program, location, memAddress(params));
             return params.get(0);
         } finally {
@@ -369,10 +368,11 @@ public class EXTGPUShader4 {
 
     /** {@code void glBindFragDataLocationEXT(GLuint program, GLuint color, GLchar const * name)} */
     public static void glBindFragDataLocationEXT(@NativeType("GLuint") int program, @NativeType("GLuint") int color, @NativeType("GLchar const *") CharSequence name) {
-        MemoryStack stack = stackGet(); int stackPointer = stack.getPointer();
+        var stack = stackGet();
+        var stackPointer = stack.getPointer();
         try {
             stack.nASCII(name, true);
-            long nameEncoded = stack.getPointerAddress();
+            var nameEncoded = stack.getPointerAddress();
             nglBindFragDataLocationEXT(program, color, nameEncoded);
         } finally {
             stack.setPointer(stackPointer);
@@ -385,8 +385,7 @@ public class EXTGPUShader4 {
     public static native int nglGetFragDataLocationEXT(int program, long name);
 
     /** {@code GLint glGetFragDataLocationEXT(GLuint program, GLchar const * name)} */
-    @NativeType("GLint")
-    public static int glGetFragDataLocationEXT(@NativeType("GLuint") int program, @NativeType("GLchar const *") ByteBuffer name) {
+    public static @NativeType("GLint") int glGetFragDataLocationEXT(@NativeType("GLuint") int program, @NativeType("GLchar const *") ByteBuffer name) {
         if (CHECKS) {
             checkNT1(name);
         }
@@ -394,12 +393,12 @@ public class EXTGPUShader4 {
     }
 
     /** {@code GLint glGetFragDataLocationEXT(GLuint program, GLchar const * name)} */
-    @NativeType("GLint")
-    public static int glGetFragDataLocationEXT(@NativeType("GLuint") int program, @NativeType("GLchar const *") CharSequence name) {
-        MemoryStack stack = stackGet(); int stackPointer = stack.getPointer();
+    public static @NativeType("GLint") int glGetFragDataLocationEXT(@NativeType("GLuint") int program, @NativeType("GLchar const *") CharSequence name) {
+        var stack = stackGet();
+        var stackPointer = stack.getPointer();
         try {
             stack.nASCII(name, true);
-            long nameEncoded = stack.getPointerAddress();
+            var nameEncoded = stack.getPointerAddress();
             return nglGetFragDataLocationEXT(program, nameEncoded);
         } finally {
             stack.setPointer(stackPointer);
@@ -464,190 +463,6 @@ public class EXTGPUShader4 {
     /** {@code void glUniform4uivEXT(GLint location, GLsizei count, GLuint const * value)} */
     public static void glUniform4uivEXT(@NativeType("GLint") int location, @NativeType("GLuint const *") IntBuffer value) {
         nglUniform4uivEXT(location, value.remaining() >> 2, memAddress(value));
-    }
-
-    /** {@code void glVertexAttribI1ivEXT(GLuint index, GLint const * v)} */
-    public static void glVertexAttribI1ivEXT(@NativeType("GLuint") int index, @NativeType("GLint const *") int[] v) {
-        long __functionAddress = GL.getICD().glVertexAttribI1ivEXT;
-        if (CHECKS) {
-            check(__functionAddress);
-            check(v, 1);
-        }
-        callPV(index, v, __functionAddress);
-    }
-
-    /** {@code void glVertexAttribI2ivEXT(GLuint index, GLint const * v)} */
-    public static void glVertexAttribI2ivEXT(@NativeType("GLuint") int index, @NativeType("GLint const *") int[] v) {
-        long __functionAddress = GL.getICD().glVertexAttribI2ivEXT;
-        if (CHECKS) {
-            check(__functionAddress);
-            check(v, 2);
-        }
-        callPV(index, v, __functionAddress);
-    }
-
-    /** {@code void glVertexAttribI3ivEXT(GLuint index, GLint const * v)} */
-    public static void glVertexAttribI3ivEXT(@NativeType("GLuint") int index, @NativeType("GLint const *") int[] v) {
-        long __functionAddress = GL.getICD().glVertexAttribI3ivEXT;
-        if (CHECKS) {
-            check(__functionAddress);
-            check(v, 3);
-        }
-        callPV(index, v, __functionAddress);
-    }
-
-    /** {@code void glVertexAttribI4ivEXT(GLuint index, GLint const * v)} */
-    public static void glVertexAttribI4ivEXT(@NativeType("GLuint") int index, @NativeType("GLint const *") int[] v) {
-        long __functionAddress = GL.getICD().glVertexAttribI4ivEXT;
-        if (CHECKS) {
-            check(__functionAddress);
-            check(v, 4);
-        }
-        callPV(index, v, __functionAddress);
-    }
-
-    /** {@code void glVertexAttribI1uivEXT(GLuint index, GLuint const * v)} */
-    public static void glVertexAttribI1uivEXT(@NativeType("GLuint") int index, @NativeType("GLuint const *") int[] v) {
-        long __functionAddress = GL.getICD().glVertexAttribI1uivEXT;
-        if (CHECKS) {
-            check(__functionAddress);
-            check(v, 1);
-        }
-        callPV(index, v, __functionAddress);
-    }
-
-    /** {@code void glVertexAttribI2uivEXT(GLuint index, GLuint const * v)} */
-    public static void glVertexAttribI2uivEXT(@NativeType("GLuint") int index, @NativeType("GLuint const *") int[] v) {
-        long __functionAddress = GL.getICD().glVertexAttribI2uivEXT;
-        if (CHECKS) {
-            check(__functionAddress);
-            check(v, 2);
-        }
-        callPV(index, v, __functionAddress);
-    }
-
-    /** {@code void glVertexAttribI3uivEXT(GLuint index, GLuint const * v)} */
-    public static void glVertexAttribI3uivEXT(@NativeType("GLuint") int index, @NativeType("GLuint const *") int[] v) {
-        long __functionAddress = GL.getICD().glVertexAttribI3uivEXT;
-        if (CHECKS) {
-            check(__functionAddress);
-            check(v, 3);
-        }
-        callPV(index, v, __functionAddress);
-    }
-
-    /** {@code void glVertexAttribI4uivEXT(GLuint index, GLuint const * v)} */
-    public static void glVertexAttribI4uivEXT(@NativeType("GLuint") int index, @NativeType("GLuint const *") int[] v) {
-        long __functionAddress = GL.getICD().glVertexAttribI4uivEXT;
-        if (CHECKS) {
-            check(__functionAddress);
-            check(v, 4);
-        }
-        callPV(index, v, __functionAddress);
-    }
-
-    /** {@code void glVertexAttribI4svEXT(GLuint index, GLshort const * v)} */
-    public static void glVertexAttribI4svEXT(@NativeType("GLuint") int index, @NativeType("GLshort const *") short[] v) {
-        long __functionAddress = GL.getICD().glVertexAttribI4svEXT;
-        if (CHECKS) {
-            check(__functionAddress);
-            check(v, 4);
-        }
-        callPV(index, v, __functionAddress);
-    }
-
-    /** {@code void glVertexAttribI4usvEXT(GLuint index, GLshort const * v)} */
-    public static void glVertexAttribI4usvEXT(@NativeType("GLuint") int index, @NativeType("GLshort const *") short[] v) {
-        long __functionAddress = GL.getICD().glVertexAttribI4usvEXT;
-        if (CHECKS) {
-            check(__functionAddress);
-            check(v, 4);
-        }
-        callPV(index, v, __functionAddress);
-    }
-
-    /** {@code void glVertexAttribIPointerEXT(GLuint index, GLint size, GLenum type, GLsizei stride, void const * pointer)} */
-    public static void glVertexAttribIPointerEXT(@NativeType("GLuint") int index, @NativeType("GLint") int size, @NativeType("GLenum") int type, @NativeType("GLsizei") int stride, @NativeType("void const *") short[] pointer) {
-        long __functionAddress = GL.getICD().glVertexAttribIPointerEXT;
-        if (CHECKS) {
-            check(__functionAddress);
-        }
-        callPV(index, size, type, stride, pointer, __functionAddress);
-    }
-
-    /** {@code void glVertexAttribIPointerEXT(GLuint index, GLint size, GLenum type, GLsizei stride, void const * pointer)} */
-    public static void glVertexAttribIPointerEXT(@NativeType("GLuint") int index, @NativeType("GLint") int size, @NativeType("GLenum") int type, @NativeType("GLsizei") int stride, @NativeType("void const *") int[] pointer) {
-        long __functionAddress = GL.getICD().glVertexAttribIPointerEXT;
-        if (CHECKS) {
-            check(__functionAddress);
-        }
-        callPV(index, size, type, stride, pointer, __functionAddress);
-    }
-
-    /** {@code void glGetVertexAttribIivEXT(GLuint index, GLenum pname, GLint * params)} */
-    public static void glGetVertexAttribIivEXT(@NativeType("GLuint") int index, @NativeType("GLenum") int pname, @NativeType("GLint *") int[] params) {
-        long __functionAddress = GL.getICD().glGetVertexAttribIivEXT;
-        if (CHECKS) {
-            check(__functionAddress);
-            check(params, 4);
-        }
-        callPV(index, pname, params, __functionAddress);
-    }
-
-    /** {@code void glGetVertexAttribIuivEXT(GLuint index, GLenum pname, GLuint * params)} */
-    public static void glGetVertexAttribIuivEXT(@NativeType("GLuint") int index, @NativeType("GLenum") int pname, @NativeType("GLuint *") int[] params) {
-        long __functionAddress = GL.getICD().glGetVertexAttribIuivEXT;
-        if (CHECKS) {
-            check(__functionAddress);
-            check(params, 4);
-        }
-        callPV(index, pname, params, __functionAddress);
-    }
-
-    /** {@code void glGetUniformuivEXT(GLuint program, GLint location, GLuint * params)} */
-    public static void glGetUniformuivEXT(@NativeType("GLuint") int program, @NativeType("GLint") int location, @NativeType("GLuint *") int[] params) {
-        long __functionAddress = GL.getICD().glGetUniformuivEXT;
-        if (CHECKS) {
-            check(__functionAddress);
-            check(params, 1);
-        }
-        callPV(program, location, params, __functionAddress);
-    }
-
-    /** {@code void glUniform1uivEXT(GLint location, GLsizei count, GLuint const * value)} */
-    public static void glUniform1uivEXT(@NativeType("GLint") int location, @NativeType("GLuint const *") int[] value) {
-        long __functionAddress = GL.getICD().glUniform1uivEXT;
-        if (CHECKS) {
-            check(__functionAddress);
-        }
-        callPV(location, value.length, value, __functionAddress);
-    }
-
-    /** {@code void glUniform2uivEXT(GLint location, GLsizei count, GLuint const * value)} */
-    public static void glUniform2uivEXT(@NativeType("GLint") int location, @NativeType("GLuint const *") int[] value) {
-        long __functionAddress = GL.getICD().glUniform2uivEXT;
-        if (CHECKS) {
-            check(__functionAddress);
-        }
-        callPV(location, value.length >> 1, value, __functionAddress);
-    }
-
-    /** {@code void glUniform3uivEXT(GLint location, GLsizei count, GLuint const * value)} */
-    public static void glUniform3uivEXT(@NativeType("GLint") int location, @NativeType("GLuint const *") int[] value) {
-        long __functionAddress = GL.getICD().glUniform3uivEXT;
-        if (CHECKS) {
-            check(__functionAddress);
-        }
-        callPV(location, value.length / 3, value, __functionAddress);
-    }
-
-    /** {@code void glUniform4uivEXT(GLint location, GLsizei count, GLuint const * value)} */
-    public static void glUniform4uivEXT(@NativeType("GLint") int location, @NativeType("GLuint const *") int[] value) {
-        long __functionAddress = GL.getICD().glUniform4uivEXT;
-        if (CHECKS) {
-            check(__functionAddress);
-        }
-        callPV(location, value.length >> 2, value, __functionAddress);
     }
 
 }

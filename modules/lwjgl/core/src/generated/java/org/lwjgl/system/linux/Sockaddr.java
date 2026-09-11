@@ -14,7 +14,6 @@ import org.lwjgl.system.*;
 
 import static org.lwjgl.system.Checks.*;
 import static org.lwjgl.system.MemoryUtil.*;
-import static org.lwjgl.system.MemoryStack.*;
 
 /**
  * <pre>{@code
@@ -38,7 +37,7 @@ public class Sockaddr extends Struct<Sockaddr> implements NativeResource {
         SA_DATA;
 
     static {
-        Layout layout = __struct(
+        var layout = __struct(
             __member(2),
             __array(1, 14)
         );
@@ -66,21 +65,19 @@ public class Sockaddr extends Struct<Sockaddr> implements NativeResource {
      * <p>The created instance holds a strong reference to the container object.</p>
      */
     public Sockaddr(ByteBuffer container) {
-        super(memAddress(container), __checkContainer(container, SIZEOF));
+        __checkContainer(container, SIZEOF);
+        super(memAddress(container), container);
     }
 
     @Override
     public int sizeof() { return SIZEOF; }
 
     /** @return the value of the {@code sa_family} field. */
-    @NativeType("sa_family_t")
-    public short sa_family() { return nsa_family(address()); }
+    public @NativeType("sa_family_t") short sa_family() { return nsa_family(address()); }
     /** @return a {@link ByteBuffer} view of the {@code sa_data} field. */
-    @NativeType("char[14]")
-    public ByteBuffer sa_data() { return nsa_data(address()); }
+    public @NativeType("char[14]") ByteBuffer sa_data() { return nsa_data(address()); }
     /** @return the value at the specified index of the {@code sa_data} field. */
-    @NativeType("char")
-    public byte sa_data(int index) { return nsa_data(address(), index); }
+    public @NativeType("char") byte sa_data(int index) { return nsa_data(address(), index); }
 
     /** Sets the specified value to the {@code sa_family} field. */
     public Sockaddr sa_family(@NativeType("sa_family_t") short value) { nsa_family(address(), value); return this; }
@@ -96,7 +93,6 @@ public class Sockaddr extends Struct<Sockaddr> implements NativeResource {
     ) {
         sa_family(sa_family);
         sa_data(sa_data);
-
         return this;
     }
 
@@ -126,7 +122,7 @@ public class Sockaddr extends Struct<Sockaddr> implements NativeResource {
 
     /** Returns a new {@code Sockaddr} instance allocated with {@link BufferUtils}. */
     public static Sockaddr create() {
-        ByteBuffer container = BufferUtils.createByteBuffer(SIZEOF);
+        var container = BufferUtils.createByteBuffer(SIZEOF);
         return new Sockaddr(memAddress(container), container);
     }
 
@@ -164,7 +160,7 @@ public class Sockaddr extends Struct<Sockaddr> implements NativeResource {
      * @param capacity the buffer capacity
      */
     public static Sockaddr.Buffer create(int capacity) {
-        ByteBuffer container = __create(capacity, SIZEOF);
+        var container = __create(capacity, SIZEOF);
         return new Buffer(memAddress(container), container, -1, 0, capacity, capacity);
     }
 
@@ -223,26 +219,24 @@ public class Sockaddr extends Struct<Sockaddr> implements NativeResource {
 
     // -----------------------------------
 
-    /** Unsafe version of {@link #sa_family}. */
+    /** Unsafe version of {@link #sa_family() sa_family}. */
     public static short nsa_family(long struct) { return memGetShort(struct + Sockaddr.SA_FAMILY); }
-    /** Unsafe version of {@link #sa_data}. */
+    /** Unsafe version of {@link #sa_data() sa_data}. */
     public static ByteBuffer nsa_data(long struct) { return memByteBuffer(struct + Sockaddr.SA_DATA, 14); }
     /** Unsafe version of {@link #sa_data(int) sa_data}. */
-    public static byte nsa_data(long struct, int index) {
-        return memGetByte(struct + Sockaddr.SA_DATA + check(index, 14) * 1);
-    }
+    public static byte nsa_data(long struct, int index) { return memGetByte(struct + Sockaddr.SA_DATA + check(index, 14) * 1); }
 
     /** Unsafe version of {@link #sa_family(short) sa_family}. */
     public static void nsa_family(long struct, short value) { memPutShort(struct + Sockaddr.SA_FAMILY, value); }
     /** Unsafe version of {@link #sa_data(ByteBuffer) sa_data}. */
     public static void nsa_data(long struct, ByteBuffer value) {
-        if (CHECKS) { checkGT(value, 14); }
+        if (CHECKS) {
+            checkGT(value, 14);
+        }
         memCopy(memAddress(value), struct + Sockaddr.SA_DATA, value.remaining() * 1);
     }
     /** Unsafe version of {@link #sa_data(int, byte) sa_data}. */
-    public static void nsa_data(long struct, int index, byte value) {
-        memPutByte(struct + Sockaddr.SA_DATA + check(index, 14) * 1, value);
-    }
+    public static void nsa_data(long struct, int index, byte value) { memPutByte(struct + Sockaddr.SA_DATA + check(index, 14) * 1, value); }
 
     // -----------------------------------
 
@@ -288,14 +282,11 @@ public class Sockaddr extends Struct<Sockaddr> implements NativeResource {
         }
 
         /** @return the value of the {@code sa_family} field. */
-        @NativeType("sa_family_t")
-        public short sa_family() { return Sockaddr.nsa_family(address()); }
+        public @NativeType("sa_family_t") short sa_family() { return Sockaddr.nsa_family(address()); }
         /** @return a {@link ByteBuffer} view of the {@code sa_data} field. */
-        @NativeType("char[14]")
-        public ByteBuffer sa_data() { return Sockaddr.nsa_data(address()); }
+        public @NativeType("char[14]") ByteBuffer sa_data() { return Sockaddr.nsa_data(address()); }
         /** @return the value at the specified index of the {@code sa_data} field. */
-        @NativeType("char")
-        public byte sa_data(int index) { return Sockaddr.nsa_data(address(), index); }
+        public @NativeType("char") byte sa_data(int index) { return Sockaddr.nsa_data(address(), index); }
 
         /** Sets the specified value to the {@code sa_family} field. */
         public Sockaddr.Buffer sa_family(@NativeType("sa_family_t") short value) { Sockaddr.nsa_family(address(), value); return this; }

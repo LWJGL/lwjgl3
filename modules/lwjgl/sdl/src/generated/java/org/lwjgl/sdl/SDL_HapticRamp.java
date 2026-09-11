@@ -13,7 +13,6 @@ import org.lwjgl.*;
 import org.lwjgl.system.*;
 
 import static org.lwjgl.system.MemoryUtil.*;
-import static org.lwjgl.system.MemoryStack.*;
 
 /**
  * <pre><code>
@@ -58,7 +57,7 @@ public class SDL_HapticRamp extends Struct<SDL_HapticRamp> implements NativeReso
     static {
         SDL_HapticDirection.createSafe(NULL);
 
-        Layout layout = __struct(
+        var layout = __struct(
             __member(2),
             __member(SDL_HapticDirection.SIZEOF, SDL_HapticDirection.ALIGNOF),
             __member(4),
@@ -106,47 +105,37 @@ public class SDL_HapticRamp extends Struct<SDL_HapticRamp> implements NativeReso
      * <p>The created instance holds a strong reference to the container object.</p>
      */
     public SDL_HapticRamp(ByteBuffer container) {
-        super(memAddress(container), __checkContainer(container, SIZEOF));
+        __checkContainer(container, SIZEOF);
+        super(memAddress(container), container);
     }
 
     @Override
     public int sizeof() { return SIZEOF; }
 
     /** @return the value of the {@code type} field. */
-    @NativeType("SDL_HapticEffectType")
-    public short type() { return ntype(address()); }
+    public @NativeType("SDL_HapticEffectType") short type() { return ntype(address()); }
     /** @return a {@link SDL_HapticDirection} view of the {@code direction} field. */
     public SDL_HapticDirection direction() { return ndirection(address()); }
     /** @return the value of the {@code length} field. */
-    @NativeType("Uint32")
-    public int length() { return nlength(address()); }
+    public @NativeType("Uint32") int length() { return nlength(address()); }
     /** @return the value of the {@code delay} field. */
-    @NativeType("Uint16")
-    public short delay() { return ndelay(address()); }
+    public @NativeType("Uint16") short delay() { return ndelay(address()); }
     /** @return the value of the {@code button} field. */
-    @NativeType("Uint16")
-    public short button() { return nbutton(address()); }
+    public @NativeType("Uint16") short button() { return nbutton(address()); }
     /** @return the value of the {@code interval} field. */
-    @NativeType("Uint16")
-    public short interval() { return ninterval(address()); }
+    public @NativeType("Uint16") short interval() { return ninterval(address()); }
     /** @return the value of the {@code start} field. */
-    @NativeType("Sint16")
-    public short start() { return nstart(address()); }
+    public @NativeType("Sint16") short start() { return nstart(address()); }
     /** @return the value of the {@code end} field. */
-    @NativeType("Sint16")
-    public short end() { return nend(address()); }
+    public @NativeType("Sint16") short end() { return nend(address()); }
     /** @return the value of the {@code attack_length} field. */
-    @NativeType("Uint16")
-    public short attack_length() { return nattack_length(address()); }
+    public @NativeType("Uint16") short attack_length() { return nattack_length(address()); }
     /** @return the value of the {@code attack_level} field. */
-    @NativeType("Uint16")
-    public short attack_level() { return nattack_level(address()); }
+    public @NativeType("Uint16") short attack_level() { return nattack_level(address()); }
     /** @return the value of the {@code fade_length} field. */
-    @NativeType("Uint16")
-    public short fade_length() { return nfade_length(address()); }
+    public @NativeType("Uint16") short fade_length() { return nfade_length(address()); }
     /** @return the value of the {@code fade_level} field. */
-    @NativeType("Uint16")
-    public short fade_level() { return nfade_level(address()); }
+    public @NativeType("Uint16") short fade_level() { return nfade_level(address()); }
 
     /** Sets the specified value to the {@code type} field. */
     public SDL_HapticRamp type(@NativeType("SDL_HapticEffectType") short value) { ntype(address(), value); return this; }
@@ -202,7 +191,6 @@ public class SDL_HapticRamp extends Struct<SDL_HapticRamp> implements NativeReso
         attack_level(attack_level);
         fade_length(fade_length);
         fade_level(fade_level);
-
         return this;
     }
 
@@ -232,7 +220,7 @@ public class SDL_HapticRamp extends Struct<SDL_HapticRamp> implements NativeReso
 
     /** Returns a new {@code SDL_HapticRamp} instance allocated with {@link BufferUtils}. */
     public static SDL_HapticRamp create() {
-        ByteBuffer container = BufferUtils.createByteBuffer(SIZEOF);
+        var container = BufferUtils.createByteBuffer(SIZEOF);
         return new SDL_HapticRamp(memAddress(container), container);
     }
 
@@ -270,7 +258,7 @@ public class SDL_HapticRamp extends Struct<SDL_HapticRamp> implements NativeReso
      * @param capacity the buffer capacity
      */
     public static SDL_HapticRamp.Buffer create(int capacity) {
-        ByteBuffer container = __create(capacity, SIZEOF);
+        var container = __create(capacity, SIZEOF);
         return new Buffer(memAddress(container), container, -1, 0, capacity, capacity);
     }
 
@@ -329,29 +317,29 @@ public class SDL_HapticRamp extends Struct<SDL_HapticRamp> implements NativeReso
 
     // -----------------------------------
 
-    /** Unsafe version of {@link #type}. */
+    /** Unsafe version of {@link #type() type}. */
     public static short ntype(long struct) { return memGetShort(struct + SDL_HapticRamp.TYPE); }
-    /** Unsafe version of {@link #direction}. */
+    /** Unsafe version of {@link #direction() direction}. */
     public static SDL_HapticDirection ndirection(long struct) { return SDL_HapticDirection.create(struct + SDL_HapticRamp.DIRECTION); }
-    /** Unsafe version of {@link #length}. */
+    /** Unsafe version of {@link #length() length}. */
     public static int nlength(long struct) { return memGetInt(struct + SDL_HapticRamp.LENGTH); }
-    /** Unsafe version of {@link #delay}. */
+    /** Unsafe version of {@link #delay() delay}. */
     public static short ndelay(long struct) { return memGetShort(struct + SDL_HapticRamp.DELAY); }
-    /** Unsafe version of {@link #button}. */
+    /** Unsafe version of {@link #button() button}. */
     public static short nbutton(long struct) { return memGetShort(struct + SDL_HapticRamp.BUTTON); }
-    /** Unsafe version of {@link #interval}. */
+    /** Unsafe version of {@link #interval() interval}. */
     public static short ninterval(long struct) { return memGetShort(struct + SDL_HapticRamp.INTERVAL); }
-    /** Unsafe version of {@link #start}. */
+    /** Unsafe version of {@link #start() start}. */
     public static short nstart(long struct) { return memGetShort(struct + SDL_HapticRamp.START); }
-    /** Unsafe version of {@link #end}. */
+    /** Unsafe version of {@link #end() end}. */
     public static short nend(long struct) { return memGetShort(struct + SDL_HapticRamp.END); }
-    /** Unsafe version of {@link #attack_length}. */
+    /** Unsafe version of {@link #attack_length() attack_length}. */
     public static short nattack_length(long struct) { return memGetShort(struct + SDL_HapticRamp.ATTACK_LENGTH); }
-    /** Unsafe version of {@link #attack_level}. */
+    /** Unsafe version of {@link #attack_level() attack_level}. */
     public static short nattack_level(long struct) { return memGetShort(struct + SDL_HapticRamp.ATTACK_LEVEL); }
-    /** Unsafe version of {@link #fade_length}. */
+    /** Unsafe version of {@link #fade_length() fade_length}. */
     public static short nfade_length(long struct) { return memGetShort(struct + SDL_HapticRamp.FADE_LENGTH); }
-    /** Unsafe version of {@link #fade_level}. */
+    /** Unsafe version of {@link #fade_level() fade_level}. */
     public static short nfade_level(long struct) { return memGetShort(struct + SDL_HapticRamp.FADE_LEVEL); }
 
     /** Unsafe version of {@link #type(short) type}. */
@@ -423,40 +411,29 @@ public class SDL_HapticRamp extends Struct<SDL_HapticRamp> implements NativeReso
         }
 
         /** @return the value of the {@code type} field. */
-        @NativeType("SDL_HapticEffectType")
-        public short type() { return SDL_HapticRamp.ntype(address()); }
+        public @NativeType("SDL_HapticEffectType") short type() { return SDL_HapticRamp.ntype(address()); }
         /** @return a {@link SDL_HapticDirection} view of the {@code direction} field. */
         public SDL_HapticDirection direction() { return SDL_HapticRamp.ndirection(address()); }
         /** @return the value of the {@code length} field. */
-        @NativeType("Uint32")
-        public int length() { return SDL_HapticRamp.nlength(address()); }
+        public @NativeType("Uint32") int length() { return SDL_HapticRamp.nlength(address()); }
         /** @return the value of the {@code delay} field. */
-        @NativeType("Uint16")
-        public short delay() { return SDL_HapticRamp.ndelay(address()); }
+        public @NativeType("Uint16") short delay() { return SDL_HapticRamp.ndelay(address()); }
         /** @return the value of the {@code button} field. */
-        @NativeType("Uint16")
-        public short button() { return SDL_HapticRamp.nbutton(address()); }
+        public @NativeType("Uint16") short button() { return SDL_HapticRamp.nbutton(address()); }
         /** @return the value of the {@code interval} field. */
-        @NativeType("Uint16")
-        public short interval() { return SDL_HapticRamp.ninterval(address()); }
+        public @NativeType("Uint16") short interval() { return SDL_HapticRamp.ninterval(address()); }
         /** @return the value of the {@code start} field. */
-        @NativeType("Sint16")
-        public short start() { return SDL_HapticRamp.nstart(address()); }
+        public @NativeType("Sint16") short start() { return SDL_HapticRamp.nstart(address()); }
         /** @return the value of the {@code end} field. */
-        @NativeType("Sint16")
-        public short end() { return SDL_HapticRamp.nend(address()); }
+        public @NativeType("Sint16") short end() { return SDL_HapticRamp.nend(address()); }
         /** @return the value of the {@code attack_length} field. */
-        @NativeType("Uint16")
-        public short attack_length() { return SDL_HapticRamp.nattack_length(address()); }
+        public @NativeType("Uint16") short attack_length() { return SDL_HapticRamp.nattack_length(address()); }
         /** @return the value of the {@code attack_level} field. */
-        @NativeType("Uint16")
-        public short attack_level() { return SDL_HapticRamp.nattack_level(address()); }
+        public @NativeType("Uint16") short attack_level() { return SDL_HapticRamp.nattack_level(address()); }
         /** @return the value of the {@code fade_length} field. */
-        @NativeType("Uint16")
-        public short fade_length() { return SDL_HapticRamp.nfade_length(address()); }
+        public @NativeType("Uint16") short fade_length() { return SDL_HapticRamp.nfade_length(address()); }
         /** @return the value of the {@code fade_level} field. */
-        @NativeType("Uint16")
-        public short fade_level() { return SDL_HapticRamp.nfade_level(address()); }
+        public @NativeType("Uint16") short fade_level() { return SDL_HapticRamp.nfade_level(address()); }
 
         /** Sets the specified value to the {@code type} field. */
         public SDL_HapticRamp.Buffer type(@NativeType("SDL_HapticEffectType") short value) { SDL_HapticRamp.ntype(address(), value); return this; }

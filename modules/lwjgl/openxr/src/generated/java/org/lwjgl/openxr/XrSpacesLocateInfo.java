@@ -14,7 +14,6 @@ import org.lwjgl.system.*;
 
 import static org.lwjgl.system.Checks.*;
 import static org.lwjgl.system.MemoryUtil.*;
-import static org.lwjgl.system.MemoryStack.*;
 
 /**
  * <pre>{@code
@@ -45,7 +44,7 @@ public class XrSpacesLocateInfo extends Struct<XrSpacesLocateInfo> implements Na
         SPACES;
 
     static {
-        Layout layout = __struct(
+        var layout = __struct(
             __member(4),
             __member(POINTER_SIZE),
             __member(POINTER_SIZE),
@@ -81,30 +80,25 @@ public class XrSpacesLocateInfo extends Struct<XrSpacesLocateInfo> implements Na
      * <p>The created instance holds a strong reference to the container object.</p>
      */
     public XrSpacesLocateInfo(ByteBuffer container) {
-        super(memAddress(container), __checkContainer(container, SIZEOF));
+        __checkContainer(container, SIZEOF);
+        super(memAddress(container), container);
     }
 
     @Override
     public int sizeof() { return SIZEOF; }
 
     /** @return the value of the {@code type} field. */
-    @NativeType("XrStructureType")
-    public int type() { return ntype(address()); }
+    public @NativeType("XrStructureType") int type() { return ntype(address()); }
     /** @return the value of the {@code next} field. */
-    @NativeType("void const *")
-    public long next() { return nnext(address()); }
+    public @NativeType("void const *") long next() { return nnext(address()); }
     /** @return the value of the {@code baseSpace} field. */
-    @NativeType("XrSpace")
-    public long baseSpace() { return nbaseSpace(address()); }
+    public @NativeType("XrSpace") long baseSpace() { return nbaseSpace(address()); }
     /** @return the value of the {@code time} field. */
-    @NativeType("XrTime")
-    public long time() { return ntime(address()); }
+    public @NativeType("XrTime") long time() { return ntime(address()); }
     /** @return the value of the {@code spaceCount} field. */
-    @NativeType("uint32_t")
-    public int spaceCount() { return nspaceCount(address()); }
+    public @NativeType("uint32_t") int spaceCount() { return nspaceCount(address()); }
     /** @return a {@link PointerBuffer} view of the data pointed to by the {@code spaces} field. */
-    @NativeType("XrSpace const *")
-    public PointerBuffer spaces() { return nspaces(address()); }
+    public @NativeType("XrSpace const *") PointerBuffer spaces() { return nspaces(address()); }
 
     /** Sets the specified value to the {@code type} field. */
     public XrSpacesLocateInfo type(@NativeType("XrStructureType") int value) { ntype(address(), value); return this; }
@@ -132,7 +126,6 @@ public class XrSpacesLocateInfo extends Struct<XrSpacesLocateInfo> implements Na
         baseSpace(baseSpace);
         time(time);
         spaces(spaces);
-
         return this;
     }
 
@@ -162,7 +155,7 @@ public class XrSpacesLocateInfo extends Struct<XrSpacesLocateInfo> implements Na
 
     /** Returns a new {@code XrSpacesLocateInfo} instance allocated with {@link BufferUtils}. */
     public static XrSpacesLocateInfo create() {
-        ByteBuffer container = BufferUtils.createByteBuffer(SIZEOF);
+        var container = BufferUtils.createByteBuffer(SIZEOF);
         return new XrSpacesLocateInfo(memAddress(container), container);
     }
 
@@ -200,7 +193,7 @@ public class XrSpacesLocateInfo extends Struct<XrSpacesLocateInfo> implements Na
      * @param capacity the buffer capacity
      */
     public static XrSpacesLocateInfo.Buffer create(int capacity) {
-        ByteBuffer container = __create(capacity, SIZEOF);
+        var container = __create(capacity, SIZEOF);
         return new Buffer(memAddress(container), container, -1, 0, capacity, capacity);
     }
 
@@ -259,15 +252,15 @@ public class XrSpacesLocateInfo extends Struct<XrSpacesLocateInfo> implements Na
 
     // -----------------------------------
 
-    /** Unsafe version of {@link #type}. */
+    /** Unsafe version of {@link #type() type}. */
     public static int ntype(long struct) { return memGetInt(struct + XrSpacesLocateInfo.TYPE); }
-    /** Unsafe version of {@link #next}. */
+    /** Unsafe version of {@link #next() next}. */
     public static long nnext(long struct) { return memGetAddress(struct + XrSpacesLocateInfo.NEXT); }
-    /** Unsafe version of {@link #baseSpace}. */
+    /** Unsafe version of {@link #baseSpace() baseSpace}. */
     public static long nbaseSpace(long struct) { return memGetAddress(struct + XrSpacesLocateInfo.BASESPACE); }
-    /** Unsafe version of {@link #time}. */
+    /** Unsafe version of {@link #time() time}. */
     public static long ntime(long struct) { return memGetLong(struct + XrSpacesLocateInfo.TIME); }
-    /** Unsafe version of {@link #spaceCount}. */
+    /** Unsafe version of {@link #spaceCount() spaceCount}. */
     public static int nspaceCount(long struct) { return memGetInt(struct + XrSpacesLocateInfo.SPACECOUNT); }
     /** Unsafe version of {@link #spaces() spaces}. */
     public static PointerBuffer nspaces(long struct) { return memPointerBuffer(memGetAddress(struct + XrSpacesLocateInfo.SPACES), nspaceCount(struct)); }
@@ -283,7 +276,10 @@ public class XrSpacesLocateInfo extends Struct<XrSpacesLocateInfo> implements Na
     /** Sets the specified value to the {@code spaceCount} field of the specified {@code struct}. */
     public static void nspaceCount(long struct, int value) { memPutInt(struct + XrSpacesLocateInfo.SPACECOUNT, value); }
     /** Unsafe version of {@link #spaces(PointerBuffer) spaces}. */
-    public static void nspaces(long struct, PointerBuffer value) { memPutAddress(struct + XrSpacesLocateInfo.SPACES, memAddress(value)); nspaceCount(struct, value.remaining()); }
+    public static void nspaces(long struct, PointerBuffer value) {
+        memPutAddress(struct + XrSpacesLocateInfo.SPACES, memAddress(value));
+        nspaceCount(struct, value.remaining());
+    }
 
     /**
      * Validates pointer members that should not be {@code NULL}.
@@ -339,23 +335,17 @@ public class XrSpacesLocateInfo extends Struct<XrSpacesLocateInfo> implements Na
         }
 
         /** @return the value of the {@code type} field. */
-        @NativeType("XrStructureType")
-        public int type() { return XrSpacesLocateInfo.ntype(address()); }
+        public @NativeType("XrStructureType") int type() { return XrSpacesLocateInfo.ntype(address()); }
         /** @return the value of the {@code next} field. */
-        @NativeType("void const *")
-        public long next() { return XrSpacesLocateInfo.nnext(address()); }
+        public @NativeType("void const *") long next() { return XrSpacesLocateInfo.nnext(address()); }
         /** @return the value of the {@code baseSpace} field. */
-        @NativeType("XrSpace")
-        public long baseSpace() { return XrSpacesLocateInfo.nbaseSpace(address()); }
+        public @NativeType("XrSpace") long baseSpace() { return XrSpacesLocateInfo.nbaseSpace(address()); }
         /** @return the value of the {@code time} field. */
-        @NativeType("XrTime")
-        public long time() { return XrSpacesLocateInfo.ntime(address()); }
+        public @NativeType("XrTime") long time() { return XrSpacesLocateInfo.ntime(address()); }
         /** @return the value of the {@code spaceCount} field. */
-        @NativeType("uint32_t")
-        public int spaceCount() { return XrSpacesLocateInfo.nspaceCount(address()); }
+        public @NativeType("uint32_t") int spaceCount() { return XrSpacesLocateInfo.nspaceCount(address()); }
         /** @return a {@link PointerBuffer} view of the data pointed to by the {@code spaces} field. */
-        @NativeType("XrSpace const *")
-        public PointerBuffer spaces() { return XrSpacesLocateInfo.nspaces(address()); }
+        public @NativeType("XrSpace const *") PointerBuffer spaces() { return XrSpacesLocateInfo.nspaces(address()); }
 
         /** Sets the specified value to the {@code type} field. */
         public XrSpacesLocateInfo.Buffer type(@NativeType("XrStructureType") int value) { XrSpacesLocateInfo.ntype(address(), value); return this; }

@@ -7,155 +7,159 @@ package org.lwjgl.glfw;
 
 import org.jspecify.annotations.*;
 
+import java.lang.invoke.*;
 import java.nio.*;
 
 import org.lwjgl.*;
-
 import org.lwjgl.system.*;
+import org.lwjgl.system.Struct;
+import org.lwjgl.system.ffm.*;
 
 import static org.lwjgl.system.APIUtil.*;
 import static org.lwjgl.system.Checks.*;
-import static org.lwjgl.system.JNI.*;
 import static org.lwjgl.system.MemoryStack.*;
 import static org.lwjgl.system.MemoryUtil.*;
+import static org.lwjgl.system.ffm.FFM.*;
 
 public class GLFW {
 
+    static final class LazyInit {
+        static final FFMConfig BINDER_CONFIG = ffmConfigBuilder(MethodHandles.lookup()).build();
+    }
+
     private static final SharedLibrary GLFW = Library.loadNative(GLFW.class, "org.lwjgl.glfw", Configuration.GLFW_LIBRARY_NAME.get(Platform.mapLibraryNameBundled("glfw")), true);
 
-    /** Contains the function pointers loaded from the glfw {@link SharedLibrary}. */
-    public static final class Functions {
+    static final FFMConfig LIBRARY_CONFIG = apiGetFFMConfig(GLFW, LazyInit.BINDER_CONFIG);
 
-        private Functions() {}
+    public static final Binding $ = ffmGenerate(Binding.class, LIBRARY_CONFIG);
 
-        /** Function address. */
-        public static final long
-            Init                          = apiGetFunctionAddress(GLFW, "glfwInit"),
-            Terminate                     = apiGetFunctionAddress(GLFW, "glfwTerminate"),
-            InitHint                      = apiGetFunctionAddress(GLFW, "glfwInitHint"),
-            InitAllocator                 = apiGetFunctionAddress(GLFW, "glfwInitAllocator"),
-            GetVersion                    = apiGetFunctionAddress(GLFW, "glfwGetVersion"),
-            GetVersionString              = apiGetFunctionAddress(GLFW, "glfwGetVersionString"),
-            GetError                      = apiGetFunctionAddress(GLFW, "glfwGetError"),
-            SetErrorCallback              = apiGetFunctionAddress(GLFW, "glfwSetErrorCallback"),
-            GetPlatform                   = apiGetFunctionAddress(GLFW, "glfwGetPlatform"),
-            PlatformSupported             = apiGetFunctionAddress(GLFW, "glfwPlatformSupported"),
-            GetMonitors                   = apiGetFunctionAddress(GLFW, "glfwGetMonitors"),
-            GetPrimaryMonitor             = apiGetFunctionAddress(GLFW, "glfwGetPrimaryMonitor"),
-            GetMonitorPos                 = apiGetFunctionAddress(GLFW, "glfwGetMonitorPos"),
-            GetMonitorWorkarea            = apiGetFunctionAddress(GLFW, "glfwGetMonitorWorkarea"),
-            GetMonitorPhysicalSize        = apiGetFunctionAddress(GLFW, "glfwGetMonitorPhysicalSize"),
-            GetMonitorContentScale        = apiGetFunctionAddress(GLFW, "glfwGetMonitorContentScale"),
-            GetMonitorName                = apiGetFunctionAddress(GLFW, "glfwGetMonitorName"),
-            SetMonitorUserPointer         = apiGetFunctionAddress(GLFW, "glfwSetMonitorUserPointer"),
-            GetMonitorUserPointer         = apiGetFunctionAddress(GLFW, "glfwGetMonitorUserPointer"),
-            SetMonitorCallback            = apiGetFunctionAddress(GLFW, "glfwSetMonitorCallback"),
-            GetVideoModes                 = apiGetFunctionAddress(GLFW, "glfwGetVideoModes"),
-            GetVideoMode                  = apiGetFunctionAddress(GLFW, "glfwGetVideoMode"),
-            SetGamma                      = apiGetFunctionAddress(GLFW, "glfwSetGamma"),
-            GetGammaRamp                  = apiGetFunctionAddress(GLFW, "glfwGetGammaRamp"),
-            SetGammaRamp                  = apiGetFunctionAddress(GLFW, "glfwSetGammaRamp"),
-            DefaultWindowHints            = apiGetFunctionAddress(GLFW, "glfwDefaultWindowHints"),
-            WindowHint                    = apiGetFunctionAddress(GLFW, "glfwWindowHint"),
-            WindowHintString              = apiGetFunctionAddress(GLFW, "glfwWindowHintString"),
-            CreateWindow                  = apiGetFunctionAddress(GLFW, "glfwCreateWindow"),
-            DestroyWindow                 = apiGetFunctionAddress(GLFW, "glfwDestroyWindow"),
-            WindowShouldClose             = apiGetFunctionAddress(GLFW, "glfwWindowShouldClose"),
-            SetWindowShouldClose          = apiGetFunctionAddress(GLFW, "glfwSetWindowShouldClose"),
-            GetWindowTitle                = apiGetFunctionAddress(GLFW, "glfwGetWindowTitle"),
-            SetWindowTitle                = apiGetFunctionAddress(GLFW, "glfwSetWindowTitle"),
-            SetWindowIcon                 = apiGetFunctionAddress(GLFW, "glfwSetWindowIcon"),
-            GetWindowPos                  = apiGetFunctionAddress(GLFW, "glfwGetWindowPos"),
-            SetWindowPos                  = apiGetFunctionAddress(GLFW, "glfwSetWindowPos"),
-            GetWindowSize                 = apiGetFunctionAddress(GLFW, "glfwGetWindowSize"),
-            SetWindowSizeLimits           = apiGetFunctionAddress(GLFW, "glfwSetWindowSizeLimits"),
-            SetWindowAspectRatio          = apiGetFunctionAddress(GLFW, "glfwSetWindowAspectRatio"),
-            SetWindowSize                 = apiGetFunctionAddress(GLFW, "glfwSetWindowSize"),
-            GetFramebufferSize            = apiGetFunctionAddress(GLFW, "glfwGetFramebufferSize"),
-            GetWindowFrameSize            = apiGetFunctionAddress(GLFW, "glfwGetWindowFrameSize"),
-            GetWindowContentScale         = apiGetFunctionAddress(GLFW, "glfwGetWindowContentScale"),
-            GetWindowOpacity              = apiGetFunctionAddress(GLFW, "glfwGetWindowOpacity"),
-            SetWindowOpacity              = apiGetFunctionAddress(GLFW, "glfwSetWindowOpacity"),
-            IconifyWindow                 = apiGetFunctionAddress(GLFW, "glfwIconifyWindow"),
-            RestoreWindow                 = apiGetFunctionAddress(GLFW, "glfwRestoreWindow"),
-            MaximizeWindow                = apiGetFunctionAddress(GLFW, "glfwMaximizeWindow"),
-            ShowWindow                    = apiGetFunctionAddress(GLFW, "glfwShowWindow"),
-            HideWindow                    = apiGetFunctionAddress(GLFW, "glfwHideWindow"),
-            FocusWindow                   = apiGetFunctionAddress(GLFW, "glfwFocusWindow"),
-            RequestWindowAttention        = apiGetFunctionAddress(GLFW, "glfwRequestWindowAttention"),
-            GetWindowMonitor              = apiGetFunctionAddress(GLFW, "glfwGetWindowMonitor"),
-            SetWindowMonitor              = apiGetFunctionAddress(GLFW, "glfwSetWindowMonitor"),
-            GetWindowAttrib               = apiGetFunctionAddress(GLFW, "glfwGetWindowAttrib"),
-            SetWindowAttrib               = apiGetFunctionAddress(GLFW, "glfwSetWindowAttrib"),
-            SetWindowUserPointer          = apiGetFunctionAddress(GLFW, "glfwSetWindowUserPointer"),
-            GetWindowUserPointer          = apiGetFunctionAddress(GLFW, "glfwGetWindowUserPointer"),
-            SetWindowPosCallback          = apiGetFunctionAddress(GLFW, "glfwSetWindowPosCallback"),
-            SetWindowSizeCallback         = apiGetFunctionAddress(GLFW, "glfwSetWindowSizeCallback"),
-            SetWindowCloseCallback        = apiGetFunctionAddress(GLFW, "glfwSetWindowCloseCallback"),
-            SetWindowRefreshCallback      = apiGetFunctionAddress(GLFW, "glfwSetWindowRefreshCallback"),
-            SetWindowFocusCallback        = apiGetFunctionAddress(GLFW, "glfwSetWindowFocusCallback"),
-            SetWindowIconifyCallback      = apiGetFunctionAddress(GLFW, "glfwSetWindowIconifyCallback"),
-            SetWindowMaximizeCallback     = apiGetFunctionAddress(GLFW, "glfwSetWindowMaximizeCallback"),
-            SetFramebufferSizeCallback    = apiGetFunctionAddress(GLFW, "glfwSetFramebufferSizeCallback"),
-            SetWindowContentScaleCallback = apiGetFunctionAddress(GLFW, "glfwSetWindowContentScaleCallback"),
-            PollEvents                    = apiGetFunctionAddress(GLFW, "glfwPollEvents"),
-            WaitEvents                    = apiGetFunctionAddress(GLFW, "glfwWaitEvents"),
-            WaitEventsTimeout             = apiGetFunctionAddress(GLFW, "glfwWaitEventsTimeout"),
-            PostEmptyEvent                = apiGetFunctionAddress(GLFW, "glfwPostEmptyEvent"),
-            GetInputMode                  = apiGetFunctionAddress(GLFW, "glfwGetInputMode"),
-            SetInputMode                  = apiGetFunctionAddress(GLFW, "glfwSetInputMode"),
-            RawMouseMotionSupported       = apiGetFunctionAddress(GLFW, "glfwRawMouseMotionSupported"),
-            GetKeyName                    = apiGetFunctionAddress(GLFW, "glfwGetKeyName"),
-            GetKeyScancode                = apiGetFunctionAddress(GLFW, "glfwGetKeyScancode"),
-            GetKey                        = apiGetFunctionAddress(GLFW, "glfwGetKey"),
-            GetMouseButton                = apiGetFunctionAddress(GLFW, "glfwGetMouseButton"),
-            GetCursorPos                  = apiGetFunctionAddress(GLFW, "glfwGetCursorPos"),
-            SetCursorPos                  = apiGetFunctionAddress(GLFW, "glfwSetCursorPos"),
-            CreateCursor                  = apiGetFunctionAddress(GLFW, "glfwCreateCursor"),
-            CreateStandardCursor          = apiGetFunctionAddress(GLFW, "glfwCreateStandardCursor"),
-            DestroyCursor                 = apiGetFunctionAddress(GLFW, "glfwDestroyCursor"),
-            SetCursor                     = apiGetFunctionAddress(GLFW, "glfwSetCursor"),
-            GetPreeditCursorRectangle     = apiGetFunctionAddressOptional(GLFW, "glfwGetPreeditCursorRectangle"),
-            SetPreeditCursorRectangle     = apiGetFunctionAddressOptional(GLFW, "glfwSetPreeditCursorRectangle"),
-            ResetPreeditText              = apiGetFunctionAddressOptional(GLFW, "glfwResetPreeditText"),
-            GetPreeditCandidate           = apiGetFunctionAddressOptional(GLFW, "glfwGetPreeditCandidate"),
-            SetKeyCallback                = apiGetFunctionAddress(GLFW, "glfwSetKeyCallback"),
-            SetCharCallback               = apiGetFunctionAddress(GLFW, "glfwSetCharCallback"),
-            SetCharModsCallback           = apiGetFunctionAddress(GLFW, "glfwSetCharModsCallback"),
-            SetPreeditCallback            = apiGetFunctionAddressOptional(GLFW, "glfwSetPreeditCallback"),
-            SetIMEStatusCallback          = apiGetFunctionAddressOptional(GLFW, "glfwSetIMEStatusCallback"),
-            SetPreeditCandidateCallback   = apiGetFunctionAddressOptional(GLFW, "glfwSetPreeditCandidateCallback"),
-            SetMouseButtonCallback        = apiGetFunctionAddress(GLFW, "glfwSetMouseButtonCallback"),
-            SetCursorPosCallback          = apiGetFunctionAddress(GLFW, "glfwSetCursorPosCallback"),
-            SetCursorEnterCallback        = apiGetFunctionAddress(GLFW, "glfwSetCursorEnterCallback"),
-            SetScrollCallback             = apiGetFunctionAddress(GLFW, "glfwSetScrollCallback"),
-            SetDropCallback               = apiGetFunctionAddress(GLFW, "glfwSetDropCallback"),
-            JoystickPresent               = apiGetFunctionAddress(GLFW, "glfwJoystickPresent"),
-            GetJoystickAxes               = apiGetFunctionAddress(GLFW, "glfwGetJoystickAxes"),
-            GetJoystickButtons            = apiGetFunctionAddress(GLFW, "glfwGetJoystickButtons"),
-            GetJoystickHats               = apiGetFunctionAddress(GLFW, "glfwGetJoystickHats"),
-            GetJoystickName               = apiGetFunctionAddress(GLFW, "glfwGetJoystickName"),
-            GetJoystickGUID               = apiGetFunctionAddress(GLFW, "glfwGetJoystickGUID"),
-            SetJoystickUserPointer        = apiGetFunctionAddress(GLFW, "glfwSetJoystickUserPointer"),
-            GetJoystickUserPointer        = apiGetFunctionAddress(GLFW, "glfwGetJoystickUserPointer"),
-            JoystickIsGamepad             = apiGetFunctionAddress(GLFW, "glfwJoystickIsGamepad"),
-            SetJoystickCallback           = apiGetFunctionAddress(GLFW, "glfwSetJoystickCallback"),
-            UpdateGamepadMappings         = apiGetFunctionAddress(GLFW, "glfwUpdateGamepadMappings"),
-            GetGamepadName                = apiGetFunctionAddress(GLFW, "glfwGetGamepadName"),
-            GetGamepadState               = apiGetFunctionAddress(GLFW, "glfwGetGamepadState"),
-            SetClipboardString            = apiGetFunctionAddress(GLFW, "glfwSetClipboardString"),
-            GetClipboardString            = apiGetFunctionAddress(GLFW, "glfwGetClipboardString"),
-            GetTime                       = apiGetFunctionAddress(GLFW, "glfwGetTime"),
-            SetTime                       = apiGetFunctionAddress(GLFW, "glfwSetTime"),
-            GetTimerValue                 = apiGetFunctionAddress(GLFW, "glfwGetTimerValue"),
-            GetTimerFrequency             = apiGetFunctionAddress(GLFW, "glfwGetTimerFrequency"),
-            MakeContextCurrent            = apiGetFunctionAddress(GLFW, "glfwMakeContextCurrent"),
-            GetCurrentContext             = apiGetFunctionAddress(GLFW, "glfwGetCurrentContext"),
-            SwapBuffers                   = apiGetFunctionAddress(GLFW, "glfwSwapBuffers"),
-            SwapInterval                  = apiGetFunctionAddress(GLFW, "glfwSwapInterval"),
-            ExtensionSupported            = apiGetFunctionAddress(GLFW, "glfwExtensionSupported"),
-            GetProcAddress                = apiGetFunctionAddress(GLFW, "glfwGetProcAddress");
-
+    @FFMPrefix("glfw")
+    public interface Binding {
+        @FFMBooleanInt boolean Init();
+        void Terminate();
+        void InitHint(int hint, int value);
+        void InitAllocator(@FFMNullable @FFMPointer long allocator);
+        void GetVersion(@FFMNullable @FFMPointer long major, @FFMNullable @FFMPointer long minor, @FFMNullable @FFMPointer long rev);
+        @FFMPointer long GetVersionString();
+        int GetError(@FFMNullable @FFMPointer long description);
+        @FFMPointer long SetErrorCallback(@FFMNullable @FFMPointer long cbfun);
+        int GetPlatform();
+        @FFMBooleanInt boolean PlatformSupported(int platform);
+        @FFMPointer long GetMonitors(@FFMPointer long count);
+        @FFMPointer long GetPrimaryMonitor();
+        void GetMonitorPos(@FFMPointer long monitor, @FFMNullable @FFMPointer long xpos, @FFMNullable @FFMPointer long ypos);
+        void GetMonitorWorkarea(@FFMPointer long monitor, @FFMNullable @FFMPointer long xpos, @FFMNullable @FFMPointer long ypos, @FFMNullable @FFMPointer long width, @FFMNullable @FFMPointer long height);
+        void GetMonitorPhysicalSize(@FFMPointer long monitor, @FFMNullable @FFMPointer long widthMM, @FFMNullable @FFMPointer long heightMM);
+        void GetMonitorContentScale(@FFMPointer long monitor, @FFMNullable @FFMPointer long xscale, @FFMNullable @FFMPointer long yscale);
+        @FFMPointer long GetMonitorName(@FFMPointer long monitor);
+        void SetMonitorUserPointer(@FFMPointer long monitor, @FFMPointer long pointer);
+        @FFMPointer long GetMonitorUserPointer(@FFMPointer long monitor);
+        @FFMPointer long SetMonitorCallback(@FFMNullable @FFMPointer long cbfun);
+        @FFMPointer long GetVideoModes(@FFMPointer long monitor, @FFMPointer long count);
+        @FFMPointer long GetVideoMode(@FFMPointer long monitor);
+        void SetGamma(@FFMPointer long monitor, float gamma);
+        @FFMPointer long GetGammaRamp(@FFMPointer long monitor);
+        void SetGammaRamp(@FFMPointer long monitor, @FFMPointer long ramp);
+        void DefaultWindowHints();
+        void WindowHint(int hint, int value);
+        void WindowHintString(int hint, @FFMPointer long value);
+        @FFMPointer long CreateWindow(int width, int height, @FFMPointer long title, @FFMNullable @FFMPointer long monitor, @FFMNullable @FFMPointer long share);
+        void DestroyWindow(@FFMNullable @FFMPointer long window);
+        @FFMBooleanInt boolean WindowShouldClose(@FFMPointer long window);
+        void SetWindowShouldClose(@FFMPointer long window, @FFMBooleanInt boolean value);
+        @FFMPointer long GetWindowTitle(@FFMPointer long window);
+        void SetWindowTitle(@FFMPointer long window, @FFMPointer long title);
+        void SetWindowIcon(@FFMPointer long window, int count, @FFMNullable @FFMPointer long images);
+        void GetWindowPos(@FFMPointer long window, @FFMNullable @FFMPointer long xpos, @FFMNullable @FFMPointer long ypos);
+        void SetWindowPos(@FFMPointer long window, int xpos, int ypos);
+        void GetWindowSize(@FFMPointer long window, @FFMNullable @FFMPointer long width, @FFMNullable @FFMPointer long height);
+        void SetWindowSizeLimits(@FFMPointer long window, int minwidth, int minheight, int maxwidth, int maxheight);
+        void SetWindowAspectRatio(@FFMPointer long window, int numer, int denom);
+        void SetWindowSize(@FFMPointer long window, int width, int height);
+        void GetFramebufferSize(@FFMPointer long window, @FFMNullable @FFMPointer long width, @FFMNullable @FFMPointer long height);
+        void GetWindowFrameSize(@FFMPointer long window, @FFMNullable @FFMPointer long left, @FFMNullable @FFMPointer long top, @FFMNullable @FFMPointer long right, @FFMNullable @FFMPointer long bottom);
+        void GetWindowContentScale(@FFMPointer long window, @FFMNullable @FFMPointer long xscale, @FFMNullable @FFMPointer long yscale);
+        float GetWindowOpacity(@FFMPointer long window);
+        void SetWindowOpacity(@FFMPointer long window, float opacity);
+        void IconifyWindow(@FFMPointer long window);
+        void RestoreWindow(@FFMPointer long window);
+        void MaximizeWindow(@FFMPointer long window);
+        void ShowWindow(@FFMPointer long window);
+        void HideWindow(@FFMPointer long window);
+        void FocusWindow(@FFMPointer long window);
+        void RequestWindowAttention(@FFMPointer long window);
+        @FFMPointer long GetWindowMonitor(@FFMPointer long window);
+        void SetWindowMonitor(@FFMPointer long window, @FFMNullable @FFMPointer long monitor, int xpos, int ypos, int width, int height, int refreshRate);
+        int GetWindowAttrib(@FFMPointer long window, int attrib);
+        void SetWindowAttrib(@FFMPointer long window, int attrib, int value);
+        void SetWindowUserPointer(@FFMPointer long window, @FFMNullable @FFMPointer long pointer);
+        @FFMPointer long GetWindowUserPointer(@FFMPointer long window);
+        @FFMPointer long SetWindowPosCallback(@FFMPointer long window, @FFMNullable @FFMPointer long cbfun);
+        @FFMPointer long SetWindowSizeCallback(@FFMPointer long window, @FFMNullable @FFMPointer long cbfun);
+        @FFMPointer long SetWindowCloseCallback(@FFMPointer long window, @FFMNullable @FFMPointer long cbfun);
+        @FFMPointer long SetWindowRefreshCallback(@FFMPointer long window, @FFMNullable @FFMPointer long cbfun);
+        @FFMPointer long SetWindowFocusCallback(@FFMPointer long window, @FFMNullable @FFMPointer long cbfun);
+        @FFMPointer long SetWindowIconifyCallback(@FFMPointer long window, @FFMNullable @FFMPointer long cbfun);
+        @FFMPointer long SetWindowMaximizeCallback(@FFMPointer long window, @FFMNullable @FFMPointer long cbfun);
+        @FFMPointer long SetFramebufferSizeCallback(@FFMPointer long window, @FFMNullable @FFMPointer long cbfun);
+        @FFMPointer long SetWindowContentScaleCallback(@FFMPointer long window, @FFMNullable @FFMPointer long cbfun);
+        void PollEvents();
+        void WaitEvents();
+        void WaitEventsTimeout(double timeout);
+        void PostEmptyEvent();
+        int GetInputMode(@FFMPointer long window, int mode);
+        void SetInputMode(@FFMPointer long window, int mode, int value);
+        @FFMBooleanInt boolean RawMouseMotionSupported();
+        @FFMPointer long GetKeyName(int key, int scancode);
+        int GetKeyScancode(int key);
+        int GetKey(@FFMPointer long window, int key);
+        int GetMouseButton(@FFMPointer long window, int button);
+        void GetCursorPos(@FFMPointer long window, @FFMNullable @FFMPointer long xpos, @FFMNullable @FFMPointer long ypos);
+        void SetCursorPos(@FFMPointer long window, double xpos, double ypos);
+        @FFMPointer long CreateCursor(@FFMPointer long image, int xhot, int yhot);
+        @FFMPointer long CreateStandardCursor(int shape);
+        void DestroyCursor(@FFMPointer long cursor);
+        void SetCursor(@FFMPointer long window, @FFMNullable @FFMPointer long cursor);
+        void GetPreeditCursorRectangle(@FFMPointer long window, @FFMNullable @FFMPointer long x, @FFMNullable @FFMPointer long y, @FFMNullable @FFMPointer long w, @FFMNullable @FFMPointer long h);
+        void SetPreeditCursorRectangle(@FFMPointer long window, int x, int y, int w, int h);
+        void ResetPreeditText(@FFMPointer long window);
+        @FFMPointer long GetPreeditCandidate(@FFMPointer long window, int index, @FFMPointer long textCount);
+        @FFMPointer long SetKeyCallback(@FFMPointer long window, @FFMNullable @FFMPointer long cbfun);
+        @FFMPointer long SetCharCallback(@FFMPointer long window, @FFMNullable @FFMPointer long cbfun);
+        @FFMPointer long SetCharModsCallback(@FFMPointer long window, @FFMNullable @FFMPointer long cbfun);
+        @FFMPointer long SetPreeditCallback(@FFMPointer long window, @FFMNullable @FFMPointer long cbfun);
+        @FFMPointer long SetIMEStatusCallback(@FFMPointer long window, @FFMNullable @FFMPointer long cbfun);
+        @FFMPointer long SetPreeditCandidateCallback(@FFMPointer long window, @FFMNullable @FFMPointer long cbfun);
+        @FFMPointer long SetMouseButtonCallback(@FFMPointer long window, @FFMNullable @FFMPointer long cbfun);
+        @FFMPointer long SetCursorPosCallback(@FFMPointer long window, @FFMNullable @FFMPointer long cbfun);
+        @FFMPointer long SetCursorEnterCallback(@FFMPointer long window, @FFMNullable @FFMPointer long cbfun);
+        @FFMPointer long SetScrollCallback(@FFMPointer long window, @FFMNullable @FFMPointer long cbfun);
+        @FFMPointer long SetDropCallback(@FFMPointer long window, @FFMNullable @FFMPointer long cbfun);
+        @FFMBooleanInt boolean JoystickPresent(int jid);
+        @FFMPointer long GetJoystickAxes(int jid, @FFMPointer long count);
+        @FFMPointer long GetJoystickButtons(int jid, @FFMPointer long count);
+        @FFMPointer long GetJoystickHats(int jid, @FFMPointer long count);
+        @FFMPointer long GetJoystickName(int jid);
+        @FFMPointer long GetJoystickGUID(int jid);
+        void SetJoystickUserPointer(int jid, @FFMPointer long pointer);
+        @FFMPointer long GetJoystickUserPointer(int jid);
+        @FFMBooleanInt boolean JoystickIsGamepad(int jid);
+        @FFMPointer long SetJoystickCallback(@FFMNullable @FFMPointer long cbfun);
+        @FFMBooleanInt boolean UpdateGamepadMappings(@FFMPointer long string);
+        @FFMPointer long GetGamepadName(int jid);
+        @FFMBooleanInt boolean GetGamepadState(int jid, @FFMPointer long state);
+        void SetClipboardString(@FFMNullable @FFMPointer long window, @FFMPointer long string);
+        @FFMPointer long GetClipboardString(@FFMNullable @FFMPointer long window);
+        double GetTime();
+        void SetTime(double time);
+        long GetTimerValue();
+        long GetTimerFrequency();
+        void MakeContextCurrent(@FFMNullable @FFMPointer long window);
+        @FFMPointer long GetCurrentContext();
+        void SwapBuffers(@FFMPointer long window);
+        void SwapInterval(int interval);
+        @FFMBooleanInt boolean ExtensionSupported(@FFMPointer long extension);
+        @FFMPointer long GetProcAddress(@FFMPointer long procname);
     }
 
     /** Returns the glfw {@link SharedLibrary}. */
@@ -580,140 +584,102 @@ public class GLFW {
     // --- [ glfwInit ] ---
 
     /** {@code int glfwInit(void)} */
-    @NativeType("int")
-    public static boolean glfwInit() {
-        long __functionAddress = Functions.Init;
+    public static @NativeType("int") boolean glfwInit() {
         EventLoop.check();
-        return invokeI(__functionAddress) != 0;
+        return $.Init();
     }
 
     // --- [ glfwTerminate ] ---
 
     /** {@code void glfwTerminate(void)} */
     public static void glfwTerminate() {
-        long __functionAddress = Functions.Terminate;
-        invokeV(__functionAddress);
+        $.Terminate();
     }
 
     // --- [ glfwInitHint ] ---
 
     /** {@code void glfwInitHint(int hint, int value)} */
     public static void glfwInitHint(int hint, int value) {
-        long __functionAddress = Functions.InitHint;
-        invokeV(hint, value, __functionAddress);
+        $.InitHint(hint, value);
     }
 
     // --- [ glfwInitAllocator ] ---
 
     /** {@code void glfwInitAllocator(GLFWallocator const * allocator)} */
     public static void nglfwInitAllocator(long allocator) {
-        long __functionAddress = Functions.InitAllocator;
         if (CHECKS) {
-            if (allocator != NULL) { GLFWAllocator.validate(allocator); }
+            if (allocator != NULL) {
+                GLFWAllocator.validate(allocator);
+            }
         }
-        invokePV(allocator, __functionAddress);
+        $.InitAllocator(allocator);
     }
 
     /** {@code void glfwInitAllocator(GLFWallocator const * allocator)} */
-    public static void glfwInitAllocator(@NativeType("GLFWallocator const *") @Nullable GLFWAllocator allocator) {
+    public static void glfwInitAllocator(@Nullable @NativeType("GLFWallocator const *") GLFWAllocator allocator) {
         nglfwInitAllocator(memAddressSafe(allocator));
     }
 
     // --- [ glfwGetVersion ] ---
 
     /** {@code void glfwGetVersion(int * major, int * minor, int * rev)} */
-    public static void nglfwGetVersion(long major, long minor, long rev) {
-        long __functionAddress = Functions.GetVersion;
-        invokePPPV(major, minor, rev, __functionAddress);
-    }
-
-    /** {@code void glfwGetVersion(int * major, int * minor, int * rev)} */
-    public static void glfwGetVersion(@NativeType("int *") @Nullable IntBuffer major, @NativeType("int *") @Nullable IntBuffer minor, @NativeType("int *") @Nullable IntBuffer rev) {
+    public static void glfwGetVersion(@Nullable @NativeType("int *") IntBuffer major, @Nullable @NativeType("int *") IntBuffer minor, @Nullable @NativeType("int *") IntBuffer rev) {
         if (CHECKS) {
             checkSafe(major, 1);
             checkSafe(minor, 1);
             checkSafe(rev, 1);
         }
-        nglfwGetVersion(memAddressSafe(major), memAddressSafe(minor), memAddressSafe(rev));
+        $.GetVersion(memAddressSafe(major), memAddressSafe(minor), memAddressSafe(rev));
     }
 
     // --- [ glfwGetVersionString ] ---
 
     /** {@code char const * glfwGetVersionString(void)} */
-    public static long nglfwGetVersionString() {
-        long __functionAddress = Functions.GetVersionString;
-        return invokeP(__functionAddress);
-    }
-
-    /** {@code char const * glfwGetVersionString(void)} */
-    @NativeType("char const *")
-    public static String glfwGetVersionString() {
-        long __result = nglfwGetVersionString();
+    public static @NativeType("char const *") String glfwGetVersionString() {
+        var __result = $.GetVersionString();
         return memASCII(__result);
     }
 
     // --- [ glfwGetError ] ---
 
     /** {@code int glfwGetError(char const ** description)} */
-    public static int nglfwGetError(long description) {
-        long __functionAddress = Functions.GetError;
-        return invokePI(description, __functionAddress);
-    }
-
-    /** {@code int glfwGetError(char const ** description)} */
-    public static int glfwGetError(@NativeType("char const **") @Nullable PointerBuffer description) {
+    public static int glfwGetError(@Nullable @NativeType("char const **") PointerBuffer description) {
         if (CHECKS) {
             checkSafe(description, 1);
         }
-        return nglfwGetError(memAddressSafe(description));
+        return $.GetError(memAddressSafe(description));
     }
 
     // --- [ glfwSetErrorCallback ] ---
 
     /** {@code GLFWerrorfun glfwSetErrorCallback(GLFWerrorfun cbfun)} */
-    public static long nglfwSetErrorCallback(long cbfun) {
-        long __functionAddress = Functions.SetErrorCallback;
-        return invokePP(cbfun, __functionAddress);
-    }
-
-    /** {@code GLFWerrorfun glfwSetErrorCallback(GLFWerrorfun cbfun)} */
-    @NativeType("GLFWerrorfun")
-    public static @Nullable GLFWErrorCallback glfwSetErrorCallback(@NativeType("GLFWerrorfun") @Nullable GLFWErrorCallbackI cbfun) {
-        return GLFWErrorCallback.createSafe(nglfwSetErrorCallback(memAddressSafe(cbfun)));
+    public static @Nullable @NativeType("GLFWerrorfun") GLFWErrorCallback glfwSetErrorCallback(@Nullable @NativeType("GLFWerrorfun") GLFWErrorCallback cbfun) {
+        return GLFWErrorCallback.createSafe($.SetErrorCallback(memAddressSafe(cbfun)));
     }
 
     // --- [ glfwGetPlatform ] ---
 
     /** {@code int glfwGetPlatform(void)} */
     public static int glfwGetPlatform() {
-        long __functionAddress = Functions.GetPlatform;
-        return invokeI(__functionAddress);
+        return $.GetPlatform();
     }
 
     // --- [ glfwPlatformSupported ] ---
 
     /** {@code int glfwPlatformSupported(int platform)} */
-    @NativeType("int")
-    public static boolean glfwPlatformSupported(int platform) {
-        long __functionAddress = Functions.PlatformSupported;
-        return invokeI(platform, __functionAddress) != 0;
+    public static @NativeType("int") boolean glfwPlatformSupported(int platform) {
+        return $.PlatformSupported(platform);
     }
 
     // --- [ glfwGetMonitors ] ---
 
     /** {@code GLFWmonitor ** glfwGetMonitors(int * count)} */
-    public static long nglfwGetMonitors(long count) {
-        long __functionAddress = Functions.GetMonitors;
-        return invokePP(count, __functionAddress);
-    }
-
-    /** {@code GLFWmonitor ** glfwGetMonitors(int * count)} */
-    @NativeType("GLFWmonitor **")
-    public static @Nullable PointerBuffer glfwGetMonitors() {
-        MemoryStack stack = stackGet(); int stackPointer = stack.getPointer();
-        IntBuffer count = stack.callocInt(1);
+    public static @Nullable @NativeType("GLFWmonitor **") PointerBuffer glfwGetMonitors() {
+        var stack = stackGet();
+        var stackPointer = stack.getPointer();
+        var count = stack.callocInt(1);
         try {
-            long __result = nglfwGetMonitors(memAddress(count));
+            var __result = $.GetMonitors(memAddress(count));
             return memPointerBufferSafe(__result, count.get(0));
         } finally {
             stack.setPointer(stackPointer);
@@ -723,109 +689,61 @@ public class GLFW {
     // --- [ glfwGetPrimaryMonitor ] ---
 
     /** {@code GLFWmonitor * glfwGetPrimaryMonitor(void)} */
-    @NativeType("GLFWmonitor *")
-    public static long glfwGetPrimaryMonitor() {
-        long __functionAddress = Functions.GetPrimaryMonitor;
-        return invokeP(__functionAddress);
+    public static @NativeType("GLFWmonitor *") long glfwGetPrimaryMonitor() {
+        return $.GetPrimaryMonitor();
     }
 
     // --- [ glfwGetMonitorPos ] ---
 
     /** {@code void glfwGetMonitorPos(GLFWmonitor * monitor, int * xpos, int * ypos)} */
-    public static void nglfwGetMonitorPos(long monitor, long xpos, long ypos) {
-        long __functionAddress = Functions.GetMonitorPos;
-        if (CHECKS) {
-            check(monitor);
-        }
-        invokePPPV(monitor, xpos, ypos, __functionAddress);
-    }
-
-    /** {@code void glfwGetMonitorPos(GLFWmonitor * monitor, int * xpos, int * ypos)} */
-    public static void glfwGetMonitorPos(@NativeType("GLFWmonitor *") long monitor, @NativeType("int *") @Nullable IntBuffer xpos, @NativeType("int *") @Nullable IntBuffer ypos) {
+    public static void glfwGetMonitorPos(@NativeType("GLFWmonitor *") long monitor, @Nullable @NativeType("int *") IntBuffer xpos, @Nullable @NativeType("int *") IntBuffer ypos) {
         if (CHECKS) {
             checkSafe(xpos, 1);
             checkSafe(ypos, 1);
         }
-        nglfwGetMonitorPos(monitor, memAddressSafe(xpos), memAddressSafe(ypos));
+        $.GetMonitorPos(monitor, memAddressSafe(xpos), memAddressSafe(ypos));
     }
 
     // --- [ glfwGetMonitorWorkarea ] ---
 
     /** {@code void glfwGetMonitorWorkarea(GLFWmonitor * monitor, int * xpos, int * ypos, int * width, int * height)} */
-    public static void nglfwGetMonitorWorkarea(long monitor, long xpos, long ypos, long width, long height) {
-        long __functionAddress = Functions.GetMonitorWorkarea;
-        if (CHECKS) {
-            check(monitor);
-        }
-        invokePPPPPV(monitor, xpos, ypos, width, height, __functionAddress);
-    }
-
-    /** {@code void glfwGetMonitorWorkarea(GLFWmonitor * monitor, int * xpos, int * ypos, int * width, int * height)} */
-    public static void glfwGetMonitorWorkarea(@NativeType("GLFWmonitor *") long monitor, @NativeType("int *") @Nullable IntBuffer xpos, @NativeType("int *") @Nullable IntBuffer ypos, @NativeType("int *") @Nullable IntBuffer width, @NativeType("int *") @Nullable IntBuffer height) {
+    public static void glfwGetMonitorWorkarea(@NativeType("GLFWmonitor *") long monitor, @Nullable @NativeType("int *") IntBuffer xpos, @Nullable @NativeType("int *") IntBuffer ypos, @Nullable @NativeType("int *") IntBuffer width, @Nullable @NativeType("int *") IntBuffer height) {
         if (CHECKS) {
             checkSafe(xpos, 1);
             checkSafe(ypos, 1);
             checkSafe(width, 1);
             checkSafe(height, 1);
         }
-        nglfwGetMonitorWorkarea(monitor, memAddressSafe(xpos), memAddressSafe(ypos), memAddressSafe(width), memAddressSafe(height));
+        $.GetMonitorWorkarea(monitor, memAddressSafe(xpos), memAddressSafe(ypos), memAddressSafe(width), memAddressSafe(height));
     }
 
     // --- [ glfwGetMonitorPhysicalSize ] ---
 
     /** {@code void glfwGetMonitorPhysicalSize(GLFWmonitor * monitor, int * widthMM, int * heightMM)} */
-    public static void nglfwGetMonitorPhysicalSize(long monitor, long widthMM, long heightMM) {
-        long __functionAddress = Functions.GetMonitorPhysicalSize;
-        if (CHECKS) {
-            check(monitor);
-        }
-        invokePPPV(monitor, widthMM, heightMM, __functionAddress);
-    }
-
-    /** {@code void glfwGetMonitorPhysicalSize(GLFWmonitor * monitor, int * widthMM, int * heightMM)} */
-    public static void glfwGetMonitorPhysicalSize(@NativeType("GLFWmonitor *") long monitor, @NativeType("int *") @Nullable IntBuffer widthMM, @NativeType("int *") @Nullable IntBuffer heightMM) {
+    public static void glfwGetMonitorPhysicalSize(@NativeType("GLFWmonitor *") long monitor, @Nullable @NativeType("int *") IntBuffer widthMM, @Nullable @NativeType("int *") IntBuffer heightMM) {
         if (CHECKS) {
             checkSafe(widthMM, 1);
             checkSafe(heightMM, 1);
         }
-        nglfwGetMonitorPhysicalSize(monitor, memAddressSafe(widthMM), memAddressSafe(heightMM));
+        $.GetMonitorPhysicalSize(monitor, memAddressSafe(widthMM), memAddressSafe(heightMM));
     }
 
     // --- [ glfwGetMonitorContentScale ] ---
 
     /** {@code void glfwGetMonitorContentScale(GLFWmonitor * monitor, float * xscale, float * yscale)} */
-    public static void nglfwGetMonitorContentScale(long monitor, long xscale, long yscale) {
-        long __functionAddress = Functions.GetMonitorContentScale;
-        if (CHECKS) {
-            check(monitor);
-        }
-        invokePPPV(monitor, xscale, yscale, __functionAddress);
-    }
-
-    /** {@code void glfwGetMonitorContentScale(GLFWmonitor * monitor, float * xscale, float * yscale)} */
-    public static void glfwGetMonitorContentScale(@NativeType("GLFWmonitor *") long monitor, @NativeType("float *") @Nullable FloatBuffer xscale, @NativeType("float *") @Nullable FloatBuffer yscale) {
+    public static void glfwGetMonitorContentScale(@NativeType("GLFWmonitor *") long monitor, @Nullable @NativeType("float *") FloatBuffer xscale, @Nullable @NativeType("float *") FloatBuffer yscale) {
         if (CHECKS) {
             checkSafe(xscale, 1);
             checkSafe(yscale, 1);
         }
-        nglfwGetMonitorContentScale(monitor, memAddressSafe(xscale), memAddressSafe(yscale));
+        $.GetMonitorContentScale(monitor, memAddressSafe(xscale), memAddressSafe(yscale));
     }
 
     // --- [ glfwGetMonitorName ] ---
 
     /** {@code char const * glfwGetMonitorName(GLFWmonitor * monitor)} */
-    public static long nglfwGetMonitorName(long monitor) {
-        long __functionAddress = Functions.GetMonitorName;
-        if (CHECKS) {
-            check(monitor);
-        }
-        return invokePP(monitor, __functionAddress);
-    }
-
-    /** {@code char const * glfwGetMonitorName(GLFWmonitor * monitor)} */
-    @NativeType("char const *")
-    public static @Nullable String glfwGetMonitorName(@NativeType("GLFWmonitor *") long monitor) {
-        long __result = nglfwGetMonitorName(monitor);
+    public static @Nullable @NativeType("char const *") String glfwGetMonitorName(@NativeType("GLFWmonitor *") long monitor) {
+        var __result = $.GetMonitorName(monitor);
         return memUTF8Safe(__result);
     }
 
@@ -833,58 +751,32 @@ public class GLFW {
 
     /** {@code void glfwSetMonitorUserPointer(GLFWmonitor * monitor, void * pointer)} */
     public static void glfwSetMonitorUserPointer(@NativeType("GLFWmonitor *") long monitor, @NativeType("void *") long pointer) {
-        long __functionAddress = Functions.SetMonitorUserPointer;
-        if (CHECKS) {
-            check(monitor);
-            check(pointer);
-        }
-        invokePPV(monitor, pointer, __functionAddress);
+        $.SetMonitorUserPointer(monitor, pointer);
     }
 
     // --- [ glfwGetMonitorUserPointer ] ---
 
     /** {@code void * glfwGetMonitorUserPointer(GLFWmonitor * monitor)} */
-    @NativeType("void *")
-    public static long glfwGetMonitorUserPointer(@NativeType("GLFWmonitor *") long monitor) {
-        long __functionAddress = Functions.GetMonitorUserPointer;
-        if (CHECKS) {
-            check(monitor);
-        }
-        return invokePP(monitor, __functionAddress);
+    public static @NativeType("void *") long glfwGetMonitorUserPointer(@NativeType("GLFWmonitor *") long monitor) {
+        return $.GetMonitorUserPointer(monitor);
     }
 
     // --- [ glfwSetMonitorCallback ] ---
 
     /** {@code GLFWmonitorfun glfwSetMonitorCallback(GLFWmonitorfun cbfun)} */
-    public static long nglfwSetMonitorCallback(long cbfun) {
-        long __functionAddress = Functions.SetMonitorCallback;
-        return invokePP(cbfun, __functionAddress);
-    }
-
-    /** {@code GLFWmonitorfun glfwSetMonitorCallback(GLFWmonitorfun cbfun)} */
-    @NativeType("GLFWmonitorfun")
-    public static @Nullable GLFWMonitorCallback glfwSetMonitorCallback(@NativeType("GLFWmonitorfun") @Nullable GLFWMonitorCallbackI cbfun) {
-        return GLFWMonitorCallback.createSafe(nglfwSetMonitorCallback(memAddressSafe(cbfun)));
+    public static @Nullable @NativeType("GLFWmonitorfun") GLFWMonitorCallback glfwSetMonitorCallback(@Nullable @NativeType("GLFWmonitorfun") GLFWMonitorCallback cbfun) {
+        return GLFWMonitorCallback.createSafe($.SetMonitorCallback(memAddressSafe(cbfun)));
     }
 
     // --- [ glfwGetVideoModes ] ---
 
     /** {@code GLFWvidmode const * glfwGetVideoModes(GLFWmonitor * monitor, int * count)} */
-    public static long nglfwGetVideoModes(long monitor, long count) {
-        long __functionAddress = Functions.GetVideoModes;
-        if (CHECKS) {
-            check(monitor);
-        }
-        return invokePPP(monitor, count, __functionAddress);
-    }
-
-    /** {@code GLFWvidmode const * glfwGetVideoModes(GLFWmonitor * monitor, int * count)} */
-    @NativeType("GLFWvidmode const *")
-    public static GLFWVidMode.@Nullable Buffer glfwGetVideoModes(@NativeType("GLFWmonitor *") long monitor) {
-        MemoryStack stack = stackGet(); int stackPointer = stack.getPointer();
-        IntBuffer count = stack.callocInt(1);
+    public static @NativeType("GLFWvidmode const *") GLFWVidMode.@Nullable Buffer glfwGetVideoModes(@NativeType("GLFWmonitor *") long monitor) {
+        var stack = stackGet();
+        var stackPointer = stack.getPointer();
+        var count = stack.callocInt(1);
         try {
-            long __result = nglfwGetVideoModes(monitor, memAddress(count));
+            var __result = $.GetVideoModes(monitor, memAddress(count));
             return GLFWVidMode.createSafe(__result, count.get(0));
         } finally {
             stack.setPointer(stackPointer);
@@ -894,18 +786,8 @@ public class GLFW {
     // --- [ glfwGetVideoMode ] ---
 
     /** {@code GLFWvidmode const * glfwGetVideoMode(GLFWmonitor * monitor)} */
-    public static long nglfwGetVideoMode(long monitor) {
-        long __functionAddress = Functions.GetVideoMode;
-        if (CHECKS) {
-            check(monitor);
-        }
-        return invokePP(monitor, __functionAddress);
-    }
-
-    /** {@code GLFWvidmode const * glfwGetVideoMode(GLFWmonitor * monitor)} */
-    @NativeType("GLFWvidmode const *")
-    public static @Nullable GLFWVidMode glfwGetVideoMode(@NativeType("GLFWmonitor *") long monitor) {
-        long __result = nglfwGetVideoMode(monitor);
+    public static @Nullable @NativeType("GLFWvidmode const *") GLFWVidMode glfwGetVideoMode(@NativeType("GLFWmonitor *") long monitor) {
+        var __result = $.GetVideoMode(monitor);
         return GLFWVidMode.createSafe(__result);
     }
 
@@ -913,28 +795,14 @@ public class GLFW {
 
     /** {@code void glfwSetGamma(GLFWmonitor * monitor, float gamma)} */
     public static void glfwSetGamma(@NativeType("GLFWmonitor *") long monitor, float gamma) {
-        long __functionAddress = Functions.SetGamma;
-        if (CHECKS) {
-            check(monitor);
-        }
-        invokePV(monitor, gamma, __functionAddress);
+        $.SetGamma(monitor, gamma);
     }
 
     // --- [ glfwGetGammaRamp ] ---
 
     /** {@code GLFWgammaramp const * glfwGetGammaRamp(GLFWmonitor * monitor)} */
-    public static long nglfwGetGammaRamp(long monitor) {
-        long __functionAddress = Functions.GetGammaRamp;
-        if (CHECKS) {
-            check(monitor);
-        }
-        return invokePP(monitor, __functionAddress);
-    }
-
-    /** {@code GLFWgammaramp const * glfwGetGammaRamp(GLFWmonitor * monitor)} */
-    @NativeType("GLFWgammaramp const *")
-    public static @Nullable GLFWGammaRamp glfwGetGammaRamp(@NativeType("GLFWmonitor *") long monitor) {
-        long __result = nglfwGetGammaRamp(monitor);
+    public static @Nullable @NativeType("GLFWgammaramp const *") GLFWGammaRamp glfwGetGammaRamp(@NativeType("GLFWmonitor *") long monitor) {
+        var __result = $.GetGammaRamp(monitor);
         return GLFWGammaRamp.createSafe(__result);
     }
 
@@ -942,12 +810,10 @@ public class GLFW {
 
     /** {@code void glfwSetGammaRamp(GLFWmonitor * monitor, GLFWgammaramp const * ramp)} */
     public static void nglfwSetGammaRamp(long monitor, long ramp) {
-        long __functionAddress = Functions.SetGammaRamp;
         if (CHECKS) {
-            check(monitor);
             GLFWGammaRamp.validate(ramp);
         }
-        invokePPV(monitor, ramp, __functionAddress);
+        $.SetGammaRamp(monitor, ramp);
     }
 
     /** {@code void glfwSetGammaRamp(GLFWmonitor * monitor, GLFWgammaramp const * ramp)} */
@@ -959,41 +825,34 @@ public class GLFW {
 
     /** {@code void glfwDefaultWindowHints(void)} */
     public static void glfwDefaultWindowHints() {
-        long __functionAddress = Functions.DefaultWindowHints;
-        invokeV(__functionAddress);
+        $.DefaultWindowHints();
     }
 
     // --- [ glfwWindowHint ] ---
 
     /** {@code void glfwWindowHint(int hint, int value)} */
     public static void glfwWindowHint(int hint, int value) {
-        long __functionAddress = Functions.WindowHint;
-        invokeV(hint, value, __functionAddress);
+        $.WindowHint(hint, value);
     }
 
     // --- [ glfwWindowHintString ] ---
-
-    /** {@code void glfwWindowHintString(int hint, char const * value)} */
-    public static void nglfwWindowHintString(int hint, long value) {
-        long __functionAddress = Functions.WindowHintString;
-        invokePV(hint, value, __functionAddress);
-    }
 
     /** {@code void glfwWindowHintString(int hint, char const * value)} */
     public static void glfwWindowHintString(int hint, @NativeType("char const *") ByteBuffer value) {
         if (CHECKS) {
             checkNT1(value);
         }
-        nglfwWindowHintString(hint, memAddress(value));
+        $.WindowHintString(hint, memAddress(value));
     }
 
     /** {@code void glfwWindowHintString(int hint, char const * value)} */
     public static void glfwWindowHintString(int hint, @NativeType("char const *") CharSequence value) {
-        MemoryStack stack = stackGet(); int stackPointer = stack.getPointer();
+        var stack = stackGet();
+        var stackPointer = stack.getPointer();
         try {
             stack.nUTF8(value, true);
-            long valueEncoded = stack.getPointerAddress();
-            nglfwWindowHintString(hint, valueEncoded);
+            var valueEncoded = stack.getPointerAddress();
+            $.WindowHintString(hint, valueEncoded);
         } finally {
             stack.setPointer(stackPointer);
         }
@@ -1002,28 +861,21 @@ public class GLFW {
     // --- [ glfwCreateWindow ] ---
 
     /** {@code GLFWwindow * glfwCreateWindow(int width, int height, char const * title, GLFWmonitor * monitor, GLFWwindow * share)} */
-    public static long nglfwCreateWindow(int width, int height, long title, long monitor, long share) {
-        long __functionAddress = Functions.CreateWindow;
-        return invokePPPP(width, height, title, monitor, share, __functionAddress);
-    }
-
-    /** {@code GLFWwindow * glfwCreateWindow(int width, int height, char const * title, GLFWmonitor * monitor, GLFWwindow * share)} */
-    @NativeType("GLFWwindow *")
-    public static long glfwCreateWindow(int width, int height, @NativeType("char const *") ByteBuffer title, @NativeType("GLFWmonitor *") long monitor, @NativeType("GLFWwindow *") long share) {
+    public static @NativeType("GLFWwindow *") long glfwCreateWindow(int width, int height, @NativeType("char const *") ByteBuffer title, @NativeType("GLFWmonitor *") long monitor, @NativeType("GLFWwindow *") long share) {
         if (CHECKS) {
             checkNT1(title);
         }
-        return nglfwCreateWindow(width, height, memAddress(title), monitor, share);
+        return $.CreateWindow(width, height, memAddress(title), monitor, share);
     }
 
     /** {@code GLFWwindow * glfwCreateWindow(int width, int height, char const * title, GLFWmonitor * monitor, GLFWwindow * share)} */
-    @NativeType("GLFWwindow *")
-    public static long glfwCreateWindow(int width, int height, @NativeType("char const *") CharSequence title, @NativeType("GLFWmonitor *") long monitor, @NativeType("GLFWwindow *") long share) {
-        MemoryStack stack = stackGet(); int stackPointer = stack.getPointer();
+    public static @NativeType("GLFWwindow *") long glfwCreateWindow(int width, int height, @NativeType("char const *") CharSequence title, @NativeType("GLFWmonitor *") long monitor, @NativeType("GLFWwindow *") long share) {
+        var stack = stackGet();
+        var stackPointer = stack.getPointer();
         try {
             stack.nUTF8(title, true);
-            long titleEncoded = stack.getPointerAddress();
-            return nglfwCreateWindow(width, height, titleEncoded, monitor, share);
+            var titleEncoded = stack.getPointerAddress();
+            return $.CreateWindow(width, height, titleEncoded, monitor, share);
         } finally {
             stack.setPointer(stackPointer);
         }
@@ -1033,77 +885,49 @@ public class GLFW {
 
     /** {@code void glfwDestroyWindow(GLFWwindow * window)} */
     public static void glfwDestroyWindow(@NativeType("GLFWwindow *") long window) {
-        long __functionAddress = Functions.DestroyWindow;
-        invokePV(window, __functionAddress);
+        $.DestroyWindow(window);
     }
 
     // --- [ glfwWindowShouldClose ] ---
 
     /** {@code int glfwWindowShouldClose(GLFWwindow * window)} */
-    @NativeType("int")
-    public static boolean glfwWindowShouldClose(@NativeType("GLFWwindow *") long window) {
-        long __functionAddress = Functions.WindowShouldClose;
-        if (CHECKS) {
-            check(window);
-        }
-        return invokePI(window, __functionAddress) != 0;
+    public static @NativeType("int") boolean glfwWindowShouldClose(@NativeType("GLFWwindow *") long window) {
+        return $.WindowShouldClose(window);
     }
 
     // --- [ glfwSetWindowShouldClose ] ---
 
     /** {@code void glfwSetWindowShouldClose(GLFWwindow * window, int value)} */
     public static void glfwSetWindowShouldClose(@NativeType("GLFWwindow *") long window, @NativeType("int") boolean value) {
-        long __functionAddress = Functions.SetWindowShouldClose;
-        if (CHECKS) {
-            check(window);
-        }
-        invokePV(window, value ? 1 : 0, __functionAddress);
+        $.SetWindowShouldClose(window, value);
     }
 
     // --- [ glfwGetWindowTitle ] ---
 
     /** {@code char const * glfwGetWindowTitle(GLFWwindow * window)} */
-    public static long nglfwGetWindowTitle(long window) {
-        long __functionAddress = Functions.GetWindowTitle;
-        if (CHECKS) {
-            check(window);
-        }
-        return invokePP(window, __functionAddress);
-    }
-
-    /** {@code char const * glfwGetWindowTitle(GLFWwindow * window)} */
-    @NativeType("char const *")
-    public static @Nullable String glfwGetWindowTitle(@NativeType("GLFWwindow *") long window) {
-        long __result = nglfwGetWindowTitle(window);
+    public static @Nullable @NativeType("char const *") String glfwGetWindowTitle(@NativeType("GLFWwindow *") long window) {
+        var __result = $.GetWindowTitle(window);
         return memUTF8Safe(__result);
     }
 
     // --- [ glfwSetWindowTitle ] ---
 
     /** {@code void glfwSetWindowTitle(GLFWwindow * window, char const * title)} */
-    public static void nglfwSetWindowTitle(long window, long title) {
-        long __functionAddress = Functions.SetWindowTitle;
-        if (CHECKS) {
-            check(window);
-        }
-        invokePPV(window, title, __functionAddress);
-    }
-
-    /** {@code void glfwSetWindowTitle(GLFWwindow * window, char const * title)} */
     public static void glfwSetWindowTitle(@NativeType("GLFWwindow *") long window, @NativeType("char const *") ByteBuffer title) {
         if (CHECKS) {
             checkNT1(title);
         }
-        nglfwSetWindowTitle(window, memAddress(title));
+        $.SetWindowTitle(window, memAddress(title));
     }
 
     /** {@code void glfwSetWindowTitle(GLFWwindow * window, char const * title)} */
     public static void glfwSetWindowTitle(@NativeType("GLFWwindow *") long window, @NativeType("char const *") CharSequence title) {
-        MemoryStack stack = stackGet(); int stackPointer = stack.getPointer();
+        var stack = stackGet();
+        var stackPointer = stack.getPointer();
         try {
             stack.nUTF8(title, true);
-            long titleEncoded = stack.getPointerAddress();
-            nglfwSetWindowTitle(window, titleEncoded);
+            var titleEncoded = stack.getPointerAddress();
+            $.SetWindowTitle(window, titleEncoded);
         } finally {
             stack.setPointer(stackPointer);
         }
@@ -1113,12 +937,12 @@ public class GLFW {
 
     /** {@code void glfwSetWindowIcon(GLFWwindow * window, int count, GLFWimage const * images)} */
     public static void nglfwSetWindowIcon(long window, int count, long images) {
-        long __functionAddress = Functions.SetWindowIcon;
         if (CHECKS) {
-            check(window);
-            if (images != NULL) { Struct.validate(images, count, GLFWImage.SIZEOF, GLFWImage::validate); }
+            if (images != NULL) {
+                Struct.validate(images, count, GLFWImage.SIZEOF, GLFWImage::validate);
+            }
         }
-        invokePPV(window, count, images, __functionAddress);
+        $.SetWindowIcon(window, count, images);
     }
 
     /** {@code void glfwSetWindowIcon(GLFWwindow * window, int count, GLFWimage const * images)} */
@@ -1129,544 +953,310 @@ public class GLFW {
     // --- [ glfwGetWindowPos ] ---
 
     /** {@code void glfwGetWindowPos(GLFWwindow * window, int * xpos, int * ypos)} */
-    public static void nglfwGetWindowPos(long window, long xpos, long ypos) {
-        long __functionAddress = Functions.GetWindowPos;
-        if (CHECKS) {
-            check(window);
-        }
-        invokePPPV(window, xpos, ypos, __functionAddress);
-    }
-
-    /** {@code void glfwGetWindowPos(GLFWwindow * window, int * xpos, int * ypos)} */
-    public static void glfwGetWindowPos(@NativeType("GLFWwindow *") long window, @NativeType("int *") @Nullable IntBuffer xpos, @NativeType("int *") @Nullable IntBuffer ypos) {
+    public static void glfwGetWindowPos(@NativeType("GLFWwindow *") long window, @Nullable @NativeType("int *") IntBuffer xpos, @Nullable @NativeType("int *") IntBuffer ypos) {
         if (CHECKS) {
             checkSafe(xpos, 1);
             checkSafe(ypos, 1);
         }
-        nglfwGetWindowPos(window, memAddressSafe(xpos), memAddressSafe(ypos));
+        $.GetWindowPos(window, memAddressSafe(xpos), memAddressSafe(ypos));
     }
 
     // --- [ glfwSetWindowPos ] ---
 
     /** {@code void glfwSetWindowPos(GLFWwindow * window, int xpos, int ypos)} */
     public static void glfwSetWindowPos(@NativeType("GLFWwindow *") long window, int xpos, int ypos) {
-        long __functionAddress = Functions.SetWindowPos;
-        if (CHECKS) {
-            check(window);
-        }
-        invokePV(window, xpos, ypos, __functionAddress);
+        $.SetWindowPos(window, xpos, ypos);
     }
 
     // --- [ glfwGetWindowSize ] ---
 
     /** {@code void glfwGetWindowSize(GLFWwindow * window, int * width, int * height)} */
-    public static void nglfwGetWindowSize(long window, long width, long height) {
-        long __functionAddress = Functions.GetWindowSize;
-        if (CHECKS) {
-            check(window);
-        }
-        invokePPPV(window, width, height, __functionAddress);
-    }
-
-    /** {@code void glfwGetWindowSize(GLFWwindow * window, int * width, int * height)} */
-    public static void glfwGetWindowSize(@NativeType("GLFWwindow *") long window, @NativeType("int *") @Nullable IntBuffer width, @NativeType("int *") @Nullable IntBuffer height) {
+    public static void glfwGetWindowSize(@NativeType("GLFWwindow *") long window, @Nullable @NativeType("int *") IntBuffer width, @Nullable @NativeType("int *") IntBuffer height) {
         if (CHECKS) {
             checkSafe(width, 1);
             checkSafe(height, 1);
         }
-        nglfwGetWindowSize(window, memAddressSafe(width), memAddressSafe(height));
+        $.GetWindowSize(window, memAddressSafe(width), memAddressSafe(height));
     }
 
     // --- [ glfwSetWindowSizeLimits ] ---
 
     /** {@code void glfwSetWindowSizeLimits(GLFWwindow * window, int minwidth, int minheight, int maxwidth, int maxheight)} */
     public static void glfwSetWindowSizeLimits(@NativeType("GLFWwindow *") long window, int minwidth, int minheight, int maxwidth, int maxheight) {
-        long __functionAddress = Functions.SetWindowSizeLimits;
-        if (CHECKS) {
-            check(window);
-        }
-        invokePV(window, minwidth, minheight, maxwidth, maxheight, __functionAddress);
+        $.SetWindowSizeLimits(window, minwidth, minheight, maxwidth, maxheight);
     }
 
     // --- [ glfwSetWindowAspectRatio ] ---
 
     /** {@code void glfwSetWindowAspectRatio(GLFWwindow * window, int numer, int denom)} */
     public static void glfwSetWindowAspectRatio(@NativeType("GLFWwindow *") long window, int numer, int denom) {
-        long __functionAddress = Functions.SetWindowAspectRatio;
-        if (CHECKS) {
-            check(window);
-        }
-        invokePV(window, numer, denom, __functionAddress);
+        $.SetWindowAspectRatio(window, numer, denom);
     }
 
     // --- [ glfwSetWindowSize ] ---
 
     /** {@code void glfwSetWindowSize(GLFWwindow * window, int width, int height)} */
     public static void glfwSetWindowSize(@NativeType("GLFWwindow *") long window, int width, int height) {
-        long __functionAddress = Functions.SetWindowSize;
-        if (CHECKS) {
-            check(window);
-        }
-        invokePV(window, width, height, __functionAddress);
+        $.SetWindowSize(window, width, height);
     }
 
     // --- [ glfwGetFramebufferSize ] ---
 
     /** {@code void glfwGetFramebufferSize(GLFWwindow * window, int * width, int * height)} */
-    public static void nglfwGetFramebufferSize(long window, long width, long height) {
-        long __functionAddress = Functions.GetFramebufferSize;
-        if (CHECKS) {
-            check(window);
-        }
-        invokePPPV(window, width, height, __functionAddress);
-    }
-
-    /** {@code void glfwGetFramebufferSize(GLFWwindow * window, int * width, int * height)} */
-    public static void glfwGetFramebufferSize(@NativeType("GLFWwindow *") long window, @NativeType("int *") @Nullable IntBuffer width, @NativeType("int *") @Nullable IntBuffer height) {
+    public static void glfwGetFramebufferSize(@NativeType("GLFWwindow *") long window, @Nullable @NativeType("int *") IntBuffer width, @Nullable @NativeType("int *") IntBuffer height) {
         if (CHECKS) {
             checkSafe(width, 1);
             checkSafe(height, 1);
         }
-        nglfwGetFramebufferSize(window, memAddressSafe(width), memAddressSafe(height));
+        $.GetFramebufferSize(window, memAddressSafe(width), memAddressSafe(height));
     }
 
     // --- [ glfwGetWindowFrameSize ] ---
 
     /** {@code void glfwGetWindowFrameSize(GLFWwindow * window, int * left, int * top, int * right, int * bottom)} */
-    public static void nglfwGetWindowFrameSize(long window, long left, long top, long right, long bottom) {
-        long __functionAddress = Functions.GetWindowFrameSize;
-        if (CHECKS) {
-            check(window);
-        }
-        invokePPPPPV(window, left, top, right, bottom, __functionAddress);
-    }
-
-    /** {@code void glfwGetWindowFrameSize(GLFWwindow * window, int * left, int * top, int * right, int * bottom)} */
-    public static void glfwGetWindowFrameSize(@NativeType("GLFWwindow *") long window, @NativeType("int *") @Nullable IntBuffer left, @NativeType("int *") @Nullable IntBuffer top, @NativeType("int *") @Nullable IntBuffer right, @NativeType("int *") @Nullable IntBuffer bottom) {
+    public static void glfwGetWindowFrameSize(@NativeType("GLFWwindow *") long window, @Nullable @NativeType("int *") IntBuffer left, @Nullable @NativeType("int *") IntBuffer top, @Nullable @NativeType("int *") IntBuffer right, @Nullable @NativeType("int *") IntBuffer bottom) {
         if (CHECKS) {
             checkSafe(left, 1);
             checkSafe(top, 1);
             checkSafe(right, 1);
             checkSafe(bottom, 1);
         }
-        nglfwGetWindowFrameSize(window, memAddressSafe(left), memAddressSafe(top), memAddressSafe(right), memAddressSafe(bottom));
+        $.GetWindowFrameSize(window, memAddressSafe(left), memAddressSafe(top), memAddressSafe(right), memAddressSafe(bottom));
     }
 
     // --- [ glfwGetWindowContentScale ] ---
 
     /** {@code void glfwGetWindowContentScale(GLFWwindow * window, float * xscale, float * yscale)} */
-    public static void nglfwGetWindowContentScale(long window, long xscale, long yscale) {
-        long __functionAddress = Functions.GetWindowContentScale;
-        if (CHECKS) {
-            check(window);
-        }
-        invokePPPV(window, xscale, yscale, __functionAddress);
-    }
-
-    /** {@code void glfwGetWindowContentScale(GLFWwindow * window, float * xscale, float * yscale)} */
-    public static void glfwGetWindowContentScale(@NativeType("GLFWwindow *") long window, @NativeType("float *") @Nullable FloatBuffer xscale, @NativeType("float *") @Nullable FloatBuffer yscale) {
+    public static void glfwGetWindowContentScale(@NativeType("GLFWwindow *") long window, @Nullable @NativeType("float *") FloatBuffer xscale, @Nullable @NativeType("float *") FloatBuffer yscale) {
         if (CHECKS) {
             checkSafe(xscale, 1);
             checkSafe(yscale, 1);
         }
-        nglfwGetWindowContentScale(window, memAddressSafe(xscale), memAddressSafe(yscale));
+        $.GetWindowContentScale(window, memAddressSafe(xscale), memAddressSafe(yscale));
     }
 
     // --- [ glfwGetWindowOpacity ] ---
 
     /** {@code float glfwGetWindowOpacity(GLFWwindow * window)} */
     public static float glfwGetWindowOpacity(@NativeType("GLFWwindow *") long window) {
-        long __functionAddress = Functions.GetWindowOpacity;
-        if (CHECKS) {
-            check(window);
-        }
-        return invokePF(window, __functionAddress);
+        return $.GetWindowOpacity(window);
     }
 
     // --- [ glfwSetWindowOpacity ] ---
 
     /** {@code void glfwSetWindowOpacity(GLFWwindow * window, float opacity)} */
     public static void glfwSetWindowOpacity(@NativeType("GLFWwindow *") long window, float opacity) {
-        long __functionAddress = Functions.SetWindowOpacity;
-        if (CHECKS) {
-            check(window);
-        }
-        invokePV(window, opacity, __functionAddress);
+        $.SetWindowOpacity(window, opacity);
     }
 
     // --- [ glfwIconifyWindow ] ---
 
     /** {@code void glfwIconifyWindow(GLFWwindow * window)} */
     public static void glfwIconifyWindow(@NativeType("GLFWwindow *") long window) {
-        long __functionAddress = Functions.IconifyWindow;
-        if (CHECKS) {
-            check(window);
-        }
-        invokePV(window, __functionAddress);
+        $.IconifyWindow(window);
     }
 
     // --- [ glfwRestoreWindow ] ---
 
     /** {@code void glfwRestoreWindow(GLFWwindow * window)} */
     public static void glfwRestoreWindow(@NativeType("GLFWwindow *") long window) {
-        long __functionAddress = Functions.RestoreWindow;
-        if (CHECKS) {
-            check(window);
-        }
-        invokePV(window, __functionAddress);
+        $.RestoreWindow(window);
     }
 
     // --- [ glfwMaximizeWindow ] ---
 
     /** {@code void glfwMaximizeWindow(GLFWwindow * window)} */
     public static void glfwMaximizeWindow(@NativeType("GLFWwindow *") long window) {
-        long __functionAddress = Functions.MaximizeWindow;
-        if (CHECKS) {
-            check(window);
-        }
-        invokePV(window, __functionAddress);
+        $.MaximizeWindow(window);
     }
 
     // --- [ glfwShowWindow ] ---
 
     /** {@code void glfwShowWindow(GLFWwindow * window)} */
     public static void glfwShowWindow(@NativeType("GLFWwindow *") long window) {
-        long __functionAddress = Functions.ShowWindow;
-        if (CHECKS) {
-            check(window);
-        }
-        invokePV(window, __functionAddress);
+        $.ShowWindow(window);
     }
 
     // --- [ glfwHideWindow ] ---
 
     /** {@code void glfwHideWindow(GLFWwindow * window)} */
     public static void glfwHideWindow(@NativeType("GLFWwindow *") long window) {
-        long __functionAddress = Functions.HideWindow;
-        if (CHECKS) {
-            check(window);
-        }
-        invokePV(window, __functionAddress);
+        $.HideWindow(window);
     }
 
     // --- [ glfwFocusWindow ] ---
 
     /** {@code void glfwFocusWindow(GLFWwindow * window)} */
     public static void glfwFocusWindow(@NativeType("GLFWwindow *") long window) {
-        long __functionAddress = Functions.FocusWindow;
-        if (CHECKS) {
-            check(window);
-        }
-        invokePV(window, __functionAddress);
+        $.FocusWindow(window);
     }
 
     // --- [ glfwRequestWindowAttention ] ---
 
     /** {@code void glfwRequestWindowAttention(GLFWwindow * window)} */
     public static void glfwRequestWindowAttention(@NativeType("GLFWwindow *") long window) {
-        long __functionAddress = Functions.RequestWindowAttention;
-        if (CHECKS) {
-            check(window);
-        }
-        invokePV(window, __functionAddress);
+        $.RequestWindowAttention(window);
     }
 
     // --- [ glfwGetWindowMonitor ] ---
 
     /** {@code GLFWmonitor * glfwGetWindowMonitor(GLFWwindow * window)} */
-    @NativeType("GLFWmonitor *")
-    public static long glfwGetWindowMonitor(@NativeType("GLFWwindow *") long window) {
-        long __functionAddress = Functions.GetWindowMonitor;
-        if (CHECKS) {
-            check(window);
-        }
-        return invokePP(window, __functionAddress);
+    public static @NativeType("GLFWmonitor *") long glfwGetWindowMonitor(@NativeType("GLFWwindow *") long window) {
+        return $.GetWindowMonitor(window);
     }
 
     // --- [ glfwSetWindowMonitor ] ---
 
     /** {@code void glfwSetWindowMonitor(GLFWwindow * window, GLFWmonitor * monitor, int xpos, int ypos, int width, int height, int refreshRate)} */
     public static void glfwSetWindowMonitor(@NativeType("GLFWwindow *") long window, @NativeType("GLFWmonitor *") long monitor, int xpos, int ypos, int width, int height, int refreshRate) {
-        long __functionAddress = Functions.SetWindowMonitor;
-        if (CHECKS) {
-            check(window);
-        }
-        invokePPV(window, monitor, xpos, ypos, width, height, refreshRate, __functionAddress);
+        $.SetWindowMonitor(window, monitor, xpos, ypos, width, height, refreshRate);
     }
 
     // --- [ glfwGetWindowAttrib ] ---
 
     /** {@code int glfwGetWindowAttrib(GLFWwindow * window, int attrib)} */
     public static int glfwGetWindowAttrib(@NativeType("GLFWwindow *") long window, int attrib) {
-        long __functionAddress = Functions.GetWindowAttrib;
-        if (CHECKS) {
-            check(window);
-        }
-        return invokePI(window, attrib, __functionAddress);
+        return $.GetWindowAttrib(window, attrib);
     }
 
     // --- [ glfwSetWindowAttrib ] ---
 
     /** {@code void glfwSetWindowAttrib(GLFWwindow * window, int attrib, int value)} */
     public static void glfwSetWindowAttrib(@NativeType("GLFWwindow *") long window, int attrib, int value) {
-        long __functionAddress = Functions.SetWindowAttrib;
-        if (CHECKS) {
-            check(window);
-        }
-        invokePV(window, attrib, value, __functionAddress);
+        $.SetWindowAttrib(window, attrib, value);
     }
 
     // --- [ glfwSetWindowUserPointer ] ---
 
     /** {@code void glfwSetWindowUserPointer(GLFWwindow * window, void * pointer)} */
     public static void glfwSetWindowUserPointer(@NativeType("GLFWwindow *") long window, @NativeType("void *") long pointer) {
-        long __functionAddress = Functions.SetWindowUserPointer;
-        if (CHECKS) {
-            check(window);
-        }
-        invokePPV(window, pointer, __functionAddress);
+        $.SetWindowUserPointer(window, pointer);
     }
 
     // --- [ glfwGetWindowUserPointer ] ---
 
     /** {@code void * glfwGetWindowUserPointer(GLFWwindow * window)} */
-    @NativeType("void *")
-    public static long glfwGetWindowUserPointer(@NativeType("GLFWwindow *") long window) {
-        long __functionAddress = Functions.GetWindowUserPointer;
-        if (CHECKS) {
-            check(window);
-        }
-        return invokePP(window, __functionAddress);
+    public static @NativeType("void *") long glfwGetWindowUserPointer(@NativeType("GLFWwindow *") long window) {
+        return $.GetWindowUserPointer(window);
     }
 
     // --- [ glfwSetWindowPosCallback ] ---
 
     /** {@code GLFWwindowposfun glfwSetWindowPosCallback(GLFWwindow * window, GLFWwindowposfun cbfun)} */
-    public static long nglfwSetWindowPosCallback(long window, long cbfun) {
-        long __functionAddress = Functions.SetWindowPosCallback;
-        if (CHECKS) {
-            check(window);
-        }
-        return invokePPP(window, cbfun, __functionAddress);
-    }
-
-    /** {@code GLFWwindowposfun glfwSetWindowPosCallback(GLFWwindow * window, GLFWwindowposfun cbfun)} */
-    @NativeType("GLFWwindowposfun")
-    public static @Nullable GLFWWindowPosCallback glfwSetWindowPosCallback(@NativeType("GLFWwindow *") long window, @NativeType("GLFWwindowposfun") @Nullable GLFWWindowPosCallbackI cbfun) {
-        return GLFWWindowPosCallback.createSafe(nglfwSetWindowPosCallback(window, memAddressSafe(cbfun)));
+    public static @Nullable @NativeType("GLFWwindowposfun") GLFWWindowPosCallback glfwSetWindowPosCallback(@NativeType("GLFWwindow *") long window, @Nullable @NativeType("GLFWwindowposfun") GLFWWindowPosCallback cbfun) {
+        return GLFWWindowPosCallback.createSafe($.SetWindowPosCallback(window, memAddressSafe(cbfun)));
     }
 
     // --- [ glfwSetWindowSizeCallback ] ---
 
     /** {@code GLFWwindowsizefun glfwSetWindowSizeCallback(GLFWwindow * window, GLFWwindowsizefun cbfun)} */
-    public static long nglfwSetWindowSizeCallback(long window, long cbfun) {
-        long __functionAddress = Functions.SetWindowSizeCallback;
-        if (CHECKS) {
-            check(window);
-        }
-        return invokePPP(window, cbfun, __functionAddress);
-    }
-
-    /** {@code GLFWwindowsizefun glfwSetWindowSizeCallback(GLFWwindow * window, GLFWwindowsizefun cbfun)} */
-    @NativeType("GLFWwindowsizefun")
-    public static @Nullable GLFWWindowSizeCallback glfwSetWindowSizeCallback(@NativeType("GLFWwindow *") long window, @NativeType("GLFWwindowsizefun") @Nullable GLFWWindowSizeCallbackI cbfun) {
-        return GLFWWindowSizeCallback.createSafe(nglfwSetWindowSizeCallback(window, memAddressSafe(cbfun)));
+    public static @Nullable @NativeType("GLFWwindowsizefun") GLFWWindowSizeCallback glfwSetWindowSizeCallback(@NativeType("GLFWwindow *") long window, @Nullable @NativeType("GLFWwindowsizefun") GLFWWindowSizeCallback cbfun) {
+        return GLFWWindowSizeCallback.createSafe($.SetWindowSizeCallback(window, memAddressSafe(cbfun)));
     }
 
     // --- [ glfwSetWindowCloseCallback ] ---
 
     /** {@code GLFWwindowclosefun glfwSetWindowCloseCallback(GLFWwindow * window, GLFWwindowclosefun cbfun)} */
-    public static long nglfwSetWindowCloseCallback(long window, long cbfun) {
-        long __functionAddress = Functions.SetWindowCloseCallback;
-        if (CHECKS) {
-            check(window);
-        }
-        return invokePPP(window, cbfun, __functionAddress);
-    }
-
-    /** {@code GLFWwindowclosefun glfwSetWindowCloseCallback(GLFWwindow * window, GLFWwindowclosefun cbfun)} */
-    @NativeType("GLFWwindowclosefun")
-    public static @Nullable GLFWWindowCloseCallback glfwSetWindowCloseCallback(@NativeType("GLFWwindow *") long window, @NativeType("GLFWwindowclosefun") @Nullable GLFWWindowCloseCallbackI cbfun) {
-        return GLFWWindowCloseCallback.createSafe(nglfwSetWindowCloseCallback(window, memAddressSafe(cbfun)));
+    public static @Nullable @NativeType("GLFWwindowclosefun") GLFWWindowCloseCallback glfwSetWindowCloseCallback(@NativeType("GLFWwindow *") long window, @Nullable @NativeType("GLFWwindowclosefun") GLFWWindowCloseCallback cbfun) {
+        return GLFWWindowCloseCallback.createSafe($.SetWindowCloseCallback(window, memAddressSafe(cbfun)));
     }
 
     // --- [ glfwSetWindowRefreshCallback ] ---
 
     /** {@code GLFWwindowrefreshfun glfwSetWindowRefreshCallback(GLFWwindow * window, GLFWwindowrefreshfun cbfun)} */
-    public static long nglfwSetWindowRefreshCallback(long window, long cbfun) {
-        long __functionAddress = Functions.SetWindowRefreshCallback;
-        if (CHECKS) {
-            check(window);
-        }
-        return invokePPP(window, cbfun, __functionAddress);
-    }
-
-    /** {@code GLFWwindowrefreshfun glfwSetWindowRefreshCallback(GLFWwindow * window, GLFWwindowrefreshfun cbfun)} */
-    @NativeType("GLFWwindowrefreshfun")
-    public static @Nullable GLFWWindowRefreshCallback glfwSetWindowRefreshCallback(@NativeType("GLFWwindow *") long window, @NativeType("GLFWwindowrefreshfun") @Nullable GLFWWindowRefreshCallbackI cbfun) {
-        return GLFWWindowRefreshCallback.createSafe(nglfwSetWindowRefreshCallback(window, memAddressSafe(cbfun)));
+    public static @Nullable @NativeType("GLFWwindowrefreshfun") GLFWWindowRefreshCallback glfwSetWindowRefreshCallback(@NativeType("GLFWwindow *") long window, @Nullable @NativeType("GLFWwindowrefreshfun") GLFWWindowRefreshCallback cbfun) {
+        return GLFWWindowRefreshCallback.createSafe($.SetWindowRefreshCallback(window, memAddressSafe(cbfun)));
     }
 
     // --- [ glfwSetWindowFocusCallback ] ---
 
     /** {@code GLFWwindowfocusfun glfwSetWindowFocusCallback(GLFWwindow * window, GLFWwindowfocusfun cbfun)} */
-    public static long nglfwSetWindowFocusCallback(long window, long cbfun) {
-        long __functionAddress = Functions.SetWindowFocusCallback;
-        if (CHECKS) {
-            check(window);
-        }
-        return invokePPP(window, cbfun, __functionAddress);
-    }
-
-    /** {@code GLFWwindowfocusfun glfwSetWindowFocusCallback(GLFWwindow * window, GLFWwindowfocusfun cbfun)} */
-    @NativeType("GLFWwindowfocusfun")
-    public static @Nullable GLFWWindowFocusCallback glfwSetWindowFocusCallback(@NativeType("GLFWwindow *") long window, @NativeType("GLFWwindowfocusfun") @Nullable GLFWWindowFocusCallbackI cbfun) {
-        return GLFWWindowFocusCallback.createSafe(nglfwSetWindowFocusCallback(window, memAddressSafe(cbfun)));
+    public static @Nullable @NativeType("GLFWwindowfocusfun") GLFWWindowFocusCallback glfwSetWindowFocusCallback(@NativeType("GLFWwindow *") long window, @Nullable @NativeType("GLFWwindowfocusfun") GLFWWindowFocusCallback cbfun) {
+        return GLFWWindowFocusCallback.createSafe($.SetWindowFocusCallback(window, memAddressSafe(cbfun)));
     }
 
     // --- [ glfwSetWindowIconifyCallback ] ---
 
     /** {@code GLFWwindowiconifyfun glfwSetWindowIconifyCallback(GLFWwindow * window, GLFWwindowiconifyfun cbfun)} */
-    public static long nglfwSetWindowIconifyCallback(long window, long cbfun) {
-        long __functionAddress = Functions.SetWindowIconifyCallback;
-        if (CHECKS) {
-            check(window);
-        }
-        return invokePPP(window, cbfun, __functionAddress);
-    }
-
-    /** {@code GLFWwindowiconifyfun glfwSetWindowIconifyCallback(GLFWwindow * window, GLFWwindowiconifyfun cbfun)} */
-    @NativeType("GLFWwindowiconifyfun")
-    public static @Nullable GLFWWindowIconifyCallback glfwSetWindowIconifyCallback(@NativeType("GLFWwindow *") long window, @NativeType("GLFWwindowiconifyfun") @Nullable GLFWWindowIconifyCallbackI cbfun) {
-        return GLFWWindowIconifyCallback.createSafe(nglfwSetWindowIconifyCallback(window, memAddressSafe(cbfun)));
+    public static @Nullable @NativeType("GLFWwindowiconifyfun") GLFWWindowIconifyCallback glfwSetWindowIconifyCallback(@NativeType("GLFWwindow *") long window, @Nullable @NativeType("GLFWwindowiconifyfun") GLFWWindowIconifyCallback cbfun) {
+        return GLFWWindowIconifyCallback.createSafe($.SetWindowIconifyCallback(window, memAddressSafe(cbfun)));
     }
 
     // --- [ glfwSetWindowMaximizeCallback ] ---
 
     /** {@code GLFWwindowmaximizefun glfwSetWindowMaximizeCallback(GLFWwindow * window, GLFWwindowmaximizefun cbfun)} */
-    public static long nglfwSetWindowMaximizeCallback(long window, long cbfun) {
-        long __functionAddress = Functions.SetWindowMaximizeCallback;
-        if (CHECKS) {
-            check(window);
-        }
-        return invokePPP(window, cbfun, __functionAddress);
-    }
-
-    /** {@code GLFWwindowmaximizefun glfwSetWindowMaximizeCallback(GLFWwindow * window, GLFWwindowmaximizefun cbfun)} */
-    @NativeType("GLFWwindowmaximizefun")
-    public static @Nullable GLFWWindowMaximizeCallback glfwSetWindowMaximizeCallback(@NativeType("GLFWwindow *") long window, @NativeType("GLFWwindowmaximizefun") @Nullable GLFWWindowMaximizeCallbackI cbfun) {
-        return GLFWWindowMaximizeCallback.createSafe(nglfwSetWindowMaximizeCallback(window, memAddressSafe(cbfun)));
+    public static @Nullable @NativeType("GLFWwindowmaximizefun") GLFWWindowMaximizeCallback glfwSetWindowMaximizeCallback(@NativeType("GLFWwindow *") long window, @Nullable @NativeType("GLFWwindowmaximizefun") GLFWWindowMaximizeCallback cbfun) {
+        return GLFWWindowMaximizeCallback.createSafe($.SetWindowMaximizeCallback(window, memAddressSafe(cbfun)));
     }
 
     // --- [ glfwSetFramebufferSizeCallback ] ---
 
     /** {@code GLFWframebuffersizefun glfwSetFramebufferSizeCallback(GLFWwindow * window, GLFWframebuffersizefun cbfun)} */
-    public static long nglfwSetFramebufferSizeCallback(long window, long cbfun) {
-        long __functionAddress = Functions.SetFramebufferSizeCallback;
-        if (CHECKS) {
-            check(window);
-        }
-        return invokePPP(window, cbfun, __functionAddress);
-    }
-
-    /** {@code GLFWframebuffersizefun glfwSetFramebufferSizeCallback(GLFWwindow * window, GLFWframebuffersizefun cbfun)} */
-    @NativeType("GLFWframebuffersizefun")
-    public static @Nullable GLFWFramebufferSizeCallback glfwSetFramebufferSizeCallback(@NativeType("GLFWwindow *") long window, @NativeType("GLFWframebuffersizefun") @Nullable GLFWFramebufferSizeCallbackI cbfun) {
-        return GLFWFramebufferSizeCallback.createSafe(nglfwSetFramebufferSizeCallback(window, memAddressSafe(cbfun)));
+    public static @Nullable @NativeType("GLFWframebuffersizefun") GLFWFramebufferSizeCallback glfwSetFramebufferSizeCallback(@NativeType("GLFWwindow *") long window, @Nullable @NativeType("GLFWframebuffersizefun") GLFWFramebufferSizeCallback cbfun) {
+        return GLFWFramebufferSizeCallback.createSafe($.SetFramebufferSizeCallback(window, memAddressSafe(cbfun)));
     }
 
     // --- [ glfwSetWindowContentScaleCallback ] ---
 
     /** {@code GLFWwindowcontentscalefun glfwSetWindowContentScaleCallback(GLFWwindow * window, GLFWwindowcontentscalefun cbfun)} */
-    public static long nglfwSetWindowContentScaleCallback(long window, long cbfun) {
-        long __functionAddress = Functions.SetWindowContentScaleCallback;
-        if (CHECKS) {
-            check(window);
-        }
-        return invokePPP(window, cbfun, __functionAddress);
-    }
-
-    /** {@code GLFWwindowcontentscalefun glfwSetWindowContentScaleCallback(GLFWwindow * window, GLFWwindowcontentscalefun cbfun)} */
-    @NativeType("GLFWwindowcontentscalefun")
-    public static @Nullable GLFWWindowContentScaleCallback glfwSetWindowContentScaleCallback(@NativeType("GLFWwindow *") long window, @NativeType("GLFWwindowcontentscalefun") @Nullable GLFWWindowContentScaleCallbackI cbfun) {
-        return GLFWWindowContentScaleCallback.createSafe(nglfwSetWindowContentScaleCallback(window, memAddressSafe(cbfun)));
+    public static @Nullable @NativeType("GLFWwindowcontentscalefun") GLFWWindowContentScaleCallback glfwSetWindowContentScaleCallback(@NativeType("GLFWwindow *") long window, @Nullable @NativeType("GLFWwindowcontentscalefun") GLFWWindowContentScaleCallback cbfun) {
+        return GLFWWindowContentScaleCallback.createSafe($.SetWindowContentScaleCallback(window, memAddressSafe(cbfun)));
     }
 
     // --- [ glfwPollEvents ] ---
 
     /** {@code void glfwPollEvents(void)} */
     public static void glfwPollEvents() {
-        long __functionAddress = Functions.PollEvents;
-        invokeV(__functionAddress);
+        $.PollEvents();
     }
 
     // --- [ glfwWaitEvents ] ---
 
     /** {@code void glfwWaitEvents(void)} */
     public static void glfwWaitEvents() {
-        long __functionAddress = Functions.WaitEvents;
-        invokeV(__functionAddress);
+        $.WaitEvents();
     }
 
     // --- [ glfwWaitEventsTimeout ] ---
 
     /** {@code void glfwWaitEventsTimeout(double timeout)} */
     public static void glfwWaitEventsTimeout(double timeout) {
-        long __functionAddress = Functions.WaitEventsTimeout;
-        invokeV(timeout, __functionAddress);
+        $.WaitEventsTimeout(timeout);
     }
 
     // --- [ glfwPostEmptyEvent ] ---
 
     /** {@code void glfwPostEmptyEvent(void)} */
     public static void glfwPostEmptyEvent() {
-        long __functionAddress = Functions.PostEmptyEvent;
-        invokeV(__functionAddress);
+        $.PostEmptyEvent();
     }
 
     // --- [ glfwGetInputMode ] ---
 
     /** {@code int glfwGetInputMode(GLFWwindow * window, int mode)} */
     public static int glfwGetInputMode(@NativeType("GLFWwindow *") long window, int mode) {
-        long __functionAddress = Functions.GetInputMode;
-        if (CHECKS) {
-            check(window);
-        }
-        return invokePI(window, mode, __functionAddress);
+        return $.GetInputMode(window, mode);
     }
 
     // --- [ glfwSetInputMode ] ---
 
     /** {@code void glfwSetInputMode(GLFWwindow * window, int mode, int value)} */
     public static void glfwSetInputMode(@NativeType("GLFWwindow *") long window, int mode, int value) {
-        long __functionAddress = Functions.SetInputMode;
-        if (CHECKS) {
-            check(window);
-        }
-        invokePV(window, mode, value, __functionAddress);
+        $.SetInputMode(window, mode, value);
     }
 
     // --- [ glfwRawMouseMotionSupported ] ---
 
     /** {@code int glfwRawMouseMotionSupported(void)} */
-    @NativeType("int")
-    public static boolean glfwRawMouseMotionSupported() {
-        long __functionAddress = Functions.RawMouseMotionSupported;
-        return invokeI(__functionAddress) != 0;
+    public static @NativeType("int") boolean glfwRawMouseMotionSupported() {
+        return $.RawMouseMotionSupported();
     }
 
     // --- [ glfwGetKeyName ] ---
 
     /** {@code char const * glfwGetKeyName(int key, int scancode)} */
-    public static long nglfwGetKeyName(int key, int scancode) {
-        long __functionAddress = Functions.GetKeyName;
-        return invokeP(key, scancode, __functionAddress);
-    }
-
-    /** {@code char const * glfwGetKeyName(int key, int scancode)} */
-    @NativeType("char const *")
-    public static @Nullable String glfwGetKeyName(int key, int scancode) {
-        long __result = nglfwGetKeyName(key, scancode);
+    public static @Nullable @NativeType("char const *") String glfwGetKeyName(int key, int scancode) {
+        var __result = $.GetKeyName(key, scancode);
         return memUTF8Safe(__result);
     }
 
@@ -1674,177 +1264,113 @@ public class GLFW {
 
     /** {@code int glfwGetKeyScancode(int key)} */
     public static int glfwGetKeyScancode(int key) {
-        long __functionAddress = Functions.GetKeyScancode;
-        return invokeI(key, __functionAddress);
+        return $.GetKeyScancode(key);
     }
 
     // --- [ glfwGetKey ] ---
 
     /** {@code int glfwGetKey(GLFWwindow * window, int key)} */
     public static int glfwGetKey(@NativeType("GLFWwindow *") long window, int key) {
-        long __functionAddress = Functions.GetKey;
-        if (CHECKS) {
-            check(window);
-        }
-        return invokePI(window, key, __functionAddress);
+        return $.GetKey(window, key);
     }
 
     // --- [ glfwGetMouseButton ] ---
 
     /** {@code int glfwGetMouseButton(GLFWwindow * window, int button)} */
     public static int glfwGetMouseButton(@NativeType("GLFWwindow *") long window, int button) {
-        long __functionAddress = Functions.GetMouseButton;
-        if (CHECKS) {
-            check(window);
-        }
-        return invokePI(window, button, __functionAddress);
+        return $.GetMouseButton(window, button);
     }
 
     // --- [ glfwGetCursorPos ] ---
 
     /** {@code void glfwGetCursorPos(GLFWwindow * window, double * xpos, double * ypos)} */
-    public static void nglfwGetCursorPos(long window, long xpos, long ypos) {
-        long __functionAddress = Functions.GetCursorPos;
-        if (CHECKS) {
-            check(window);
-        }
-        invokePPPV(window, xpos, ypos, __functionAddress);
-    }
-
-    /** {@code void glfwGetCursorPos(GLFWwindow * window, double * xpos, double * ypos)} */
-    public static void glfwGetCursorPos(@NativeType("GLFWwindow *") long window, @NativeType("double *") @Nullable DoubleBuffer xpos, @NativeType("double *") @Nullable DoubleBuffer ypos) {
+    public static void glfwGetCursorPos(@NativeType("GLFWwindow *") long window, @Nullable @NativeType("double *") DoubleBuffer xpos, @Nullable @NativeType("double *") DoubleBuffer ypos) {
         if (CHECKS) {
             checkSafe(xpos, 1);
             checkSafe(ypos, 1);
         }
-        nglfwGetCursorPos(window, memAddressSafe(xpos), memAddressSafe(ypos));
+        $.GetCursorPos(window, memAddressSafe(xpos), memAddressSafe(ypos));
     }
 
     // --- [ glfwSetCursorPos ] ---
 
     /** {@code void glfwSetCursorPos(GLFWwindow * window, double xpos, double ypos)} */
     public static void glfwSetCursorPos(@NativeType("GLFWwindow *") long window, double xpos, double ypos) {
-        long __functionAddress = Functions.SetCursorPos;
-        if (CHECKS) {
-            check(window);
-        }
-        invokePV(window, xpos, ypos, __functionAddress);
+        $.SetCursorPos(window, xpos, ypos);
     }
 
     // --- [ glfwCreateCursor ] ---
 
     /** {@code GLFWcursor * glfwCreateCursor(GLFWimage const * image, int xhot, int yhot)} */
     public static long nglfwCreateCursor(long image, int xhot, int yhot) {
-        long __functionAddress = Functions.CreateCursor;
         if (CHECKS) {
             GLFWImage.validate(image);
         }
-        return invokePP(image, xhot, yhot, __functionAddress);
+        return $.CreateCursor(image, xhot, yhot);
     }
 
     /** {@code GLFWcursor * glfwCreateCursor(GLFWimage const * image, int xhot, int yhot)} */
-    @NativeType("GLFWcursor *")
-    public static long glfwCreateCursor(@NativeType("GLFWimage const *") GLFWImage image, int xhot, int yhot) {
+    public static @NativeType("GLFWcursor *") long glfwCreateCursor(@NativeType("GLFWimage const *") GLFWImage image, int xhot, int yhot) {
         return nglfwCreateCursor(image.address(), xhot, yhot);
     }
 
     // --- [ glfwCreateStandardCursor ] ---
 
     /** {@code GLFWcursor * glfwCreateStandardCursor(int shape)} */
-    @NativeType("GLFWcursor *")
-    public static long glfwCreateStandardCursor(int shape) {
-        long __functionAddress = Functions.CreateStandardCursor;
-        return invokeP(shape, __functionAddress);
+    public static @NativeType("GLFWcursor *") long glfwCreateStandardCursor(int shape) {
+        return $.CreateStandardCursor(shape);
     }
 
     // --- [ glfwDestroyCursor ] ---
 
     /** {@code void glfwDestroyCursor(GLFWcursor * cursor)} */
     public static void glfwDestroyCursor(@NativeType("GLFWcursor *") long cursor) {
-        long __functionAddress = Functions.DestroyCursor;
-        if (CHECKS) {
-            check(cursor);
-        }
-        invokePV(cursor, __functionAddress);
+        $.DestroyCursor(cursor);
     }
 
     // --- [ glfwSetCursor ] ---
 
     /** {@code void glfwSetCursor(GLFWwindow * window, GLFWcursor * cursor)} */
     public static void glfwSetCursor(@NativeType("GLFWwindow *") long window, @NativeType("GLFWcursor *") long cursor) {
-        long __functionAddress = Functions.SetCursor;
-        if (CHECKS) {
-            check(window);
-        }
-        invokePPV(window, cursor, __functionAddress);
+        $.SetCursor(window, cursor);
     }
 
     // --- [ glfwGetPreeditCursorRectangle ] ---
 
     /** {@code void glfwGetPreeditCursorRectangle(GLFWwindow * window, int * x, int * y, int * w, int * h)} */
-    public static void nglfwGetPreeditCursorRectangle(long window, long x, long y, long w, long h) {
-        long __functionAddress = Functions.GetPreeditCursorRectangle;
-        if (CHECKS) {
-            check(__functionAddress);
-            check(window);
-        }
-        invokePPPPPV(window, x, y, w, h, __functionAddress);
-    }
-
-    /** {@code void glfwGetPreeditCursorRectangle(GLFWwindow * window, int * x, int * y, int * w, int * h)} */
-    public static void glfwGetPreeditCursorRectangle(@NativeType("GLFWwindow *") long window, @NativeType("int *") @Nullable IntBuffer x, @NativeType("int *") @Nullable IntBuffer y, @NativeType("int *") @Nullable IntBuffer w, @NativeType("int *") @Nullable IntBuffer h) {
+    public static void glfwGetPreeditCursorRectangle(@NativeType("GLFWwindow *") long window, @Nullable @NativeType("int *") IntBuffer x, @Nullable @NativeType("int *") IntBuffer y, @Nullable @NativeType("int *") IntBuffer w, @Nullable @NativeType("int *") IntBuffer h) {
         if (CHECKS) {
             checkSafe(x, 1);
             checkSafe(y, 1);
             checkSafe(w, 1);
             checkSafe(h, 1);
         }
-        nglfwGetPreeditCursorRectangle(window, memAddressSafe(x), memAddressSafe(y), memAddressSafe(w), memAddressSafe(h));
+        $.GetPreeditCursorRectangle(window, memAddressSafe(x), memAddressSafe(y), memAddressSafe(w), memAddressSafe(h));
     }
 
     // --- [ glfwSetPreeditCursorRectangle ] ---
 
     /** {@code void glfwSetPreeditCursorRectangle(GLFWwindow * window, int x, int y, int w, int h)} */
     public static void glfwSetPreeditCursorRectangle(@NativeType("GLFWwindow *") long window, int x, int y, int w, int h) {
-        long __functionAddress = Functions.SetPreeditCursorRectangle;
-        if (CHECKS) {
-            check(__functionAddress);
-            check(window);
-        }
-        invokePV(window, x, y, w, h, __functionAddress);
+        $.SetPreeditCursorRectangle(window, x, y, w, h);
     }
 
     // --- [ glfwResetPreeditText ] ---
 
     /** {@code void glfwResetPreeditText(GLFWwindow * window)} */
     public static void glfwResetPreeditText(@NativeType("GLFWwindow *") long window) {
-        long __functionAddress = Functions.ResetPreeditText;
-        if (CHECKS) {
-            check(__functionAddress);
-            check(window);
-        }
-        invokePV(window, __functionAddress);
+        $.ResetPreeditText(window);
     }
 
     // --- [ glfwGetPreeditCandidate ] ---
 
     /** {@code unsigned int * glfwGetPreeditCandidate(GLFWwindow * window, int index, int * textCount)} */
-    public static long nglfwGetPreeditCandidate(long window, int index, long textCount) {
-        long __functionAddress = Functions.GetPreeditCandidate;
-        if (CHECKS) {
-            check(__functionAddress);
-            check(window);
-        }
-        return invokePPP(window, index, textCount, __functionAddress);
-    }
-
-    /** {@code unsigned int * glfwGetPreeditCandidate(GLFWwindow * window, int index, int * textCount)} */
-    @NativeType("unsigned int *")
-    public static @Nullable IntBuffer glfwGetPreeditCandidate(@NativeType("GLFWwindow *") long window, int index) {
-        MemoryStack stack = stackGet(); int stackPointer = stack.getPointer();
-        IntBuffer textCount = stack.callocInt(1);
+    public static @Nullable @NativeType("unsigned int *") IntBuffer glfwGetPreeditCandidate(@NativeType("GLFWwindow *") long window, int index) {
+        var stack = stackGet();
+        var stackPointer = stack.getPointer();
+        var textCount = stack.callocInt(1);
         try {
-            long __result = nglfwGetPreeditCandidate(window, index, memAddress(textCount));
+            var __result = $.GetPreeditCandidate(window, index, memAddress(textCount));
             return memIntBufferSafe(__result, textCount.get(0));
         } finally {
             stack.setPointer(stackPointer);
@@ -1854,217 +1380,96 @@ public class GLFW {
     // --- [ glfwSetKeyCallback ] ---
 
     /** {@code GLFWkeyfun glfwSetKeyCallback(GLFWwindow * window, GLFWkeyfun cbfun)} */
-    public static long nglfwSetKeyCallback(long window, long cbfun) {
-        long __functionAddress = Functions.SetKeyCallback;
-        if (CHECKS) {
-            check(window);
-        }
-        return invokePPP(window, cbfun, __functionAddress);
-    }
-
-    /** {@code GLFWkeyfun glfwSetKeyCallback(GLFWwindow * window, GLFWkeyfun cbfun)} */
-    @NativeType("GLFWkeyfun")
-    public static @Nullable GLFWKeyCallback glfwSetKeyCallback(@NativeType("GLFWwindow *") long window, @NativeType("GLFWkeyfun") @Nullable GLFWKeyCallbackI cbfun) {
-        return GLFWKeyCallback.createSafe(nglfwSetKeyCallback(window, memAddressSafe(cbfun)));
+    public static @Nullable @NativeType("GLFWkeyfun") GLFWKeyCallback glfwSetKeyCallback(@NativeType("GLFWwindow *") long window, @Nullable @NativeType("GLFWkeyfun") GLFWKeyCallback cbfun) {
+        return GLFWKeyCallback.createSafe($.SetKeyCallback(window, memAddressSafe(cbfun)));
     }
 
     // --- [ glfwSetCharCallback ] ---
 
     /** {@code GLFWcharfun glfwSetCharCallback(GLFWwindow * window, GLFWcharfun cbfun)} */
-    public static long nglfwSetCharCallback(long window, long cbfun) {
-        long __functionAddress = Functions.SetCharCallback;
-        if (CHECKS) {
-            check(window);
-        }
-        return invokePPP(window, cbfun, __functionAddress);
-    }
-
-    /** {@code GLFWcharfun glfwSetCharCallback(GLFWwindow * window, GLFWcharfun cbfun)} */
-    @NativeType("GLFWcharfun")
-    public static @Nullable GLFWCharCallback glfwSetCharCallback(@NativeType("GLFWwindow *") long window, @NativeType("GLFWcharfun") @Nullable GLFWCharCallbackI cbfun) {
-        return GLFWCharCallback.createSafe(nglfwSetCharCallback(window, memAddressSafe(cbfun)));
+    public static @Nullable @NativeType("GLFWcharfun") GLFWCharCallback glfwSetCharCallback(@NativeType("GLFWwindow *") long window, @Nullable @NativeType("GLFWcharfun") GLFWCharCallback cbfun) {
+        return GLFWCharCallback.createSafe($.SetCharCallback(window, memAddressSafe(cbfun)));
     }
 
     // --- [ glfwSetCharModsCallback ] ---
 
     /** {@code GLFWcharmodsfun glfwSetCharModsCallback(GLFWwindow * window, GLFWcharmodsfun cbfun)} */
-    public static long nglfwSetCharModsCallback(long window, long cbfun) {
-        long __functionAddress = Functions.SetCharModsCallback;
-        if (CHECKS) {
-            check(window);
-        }
-        return invokePPP(window, cbfun, __functionAddress);
-    }
-
-    /** {@code GLFWcharmodsfun glfwSetCharModsCallback(GLFWwindow * window, GLFWcharmodsfun cbfun)} */
-    @NativeType("GLFWcharmodsfun")
-    public static @Nullable GLFWCharModsCallback glfwSetCharModsCallback(@NativeType("GLFWwindow *") long window, @NativeType("GLFWcharmodsfun") @Nullable GLFWCharModsCallbackI cbfun) {
-        return GLFWCharModsCallback.createSafe(nglfwSetCharModsCallback(window, memAddressSafe(cbfun)));
+    public static @Nullable @NativeType("GLFWcharmodsfun") GLFWCharModsCallback glfwSetCharModsCallback(@NativeType("GLFWwindow *") long window, @Nullable @NativeType("GLFWcharmodsfun") GLFWCharModsCallback cbfun) {
+        return GLFWCharModsCallback.createSafe($.SetCharModsCallback(window, memAddressSafe(cbfun)));
     }
 
     // --- [ glfwSetPreeditCallback ] ---
 
     /** {@code GLFWpreeditfun glfwSetPreeditCallback(GLFWwindow * window, GLFWpreeditfun cbfun)} */
-    public static long nglfwSetPreeditCallback(long window, long cbfun) {
-        long __functionAddress = Functions.SetPreeditCallback;
-        if (CHECKS) {
-            check(__functionAddress);
-            check(window);
-        }
-        return invokePPP(window, cbfun, __functionAddress);
-    }
-
-    /** {@code GLFWpreeditfun glfwSetPreeditCallback(GLFWwindow * window, GLFWpreeditfun cbfun)} */
-    @NativeType("GLFWpreeditfun")
-    public static @Nullable GLFWPreeditCallback glfwSetPreeditCallback(@NativeType("GLFWwindow *") long window, @NativeType("GLFWpreeditfun") @Nullable GLFWPreeditCallbackI cbfun) {
-        return GLFWPreeditCallback.createSafe(nglfwSetPreeditCallback(window, memAddressSafe(cbfun)));
+    public static @Nullable @NativeType("GLFWpreeditfun") GLFWPreeditCallback glfwSetPreeditCallback(@NativeType("GLFWwindow *") long window, @Nullable @NativeType("GLFWpreeditfun") GLFWPreeditCallback cbfun) {
+        return GLFWPreeditCallback.createSafe($.SetPreeditCallback(window, memAddressSafe(cbfun)));
     }
 
     // --- [ glfwSetIMEStatusCallback ] ---
 
     /** {@code GLFWimestatusfun glfwSetIMEStatusCallback(GLFWwindow * window, GLFWimestatusfun cbfun)} */
-    public static long nglfwSetIMEStatusCallback(long window, long cbfun) {
-        long __functionAddress = Functions.SetIMEStatusCallback;
-        if (CHECKS) {
-            check(__functionAddress);
-            check(window);
-        }
-        return invokePPP(window, cbfun, __functionAddress);
-    }
-
-    /** {@code GLFWimestatusfun glfwSetIMEStatusCallback(GLFWwindow * window, GLFWimestatusfun cbfun)} */
-    @NativeType("GLFWimestatusfun")
-    public static @Nullable GLFWIMEStatusCallback glfwSetIMEStatusCallback(@NativeType("GLFWwindow *") long window, @NativeType("GLFWimestatusfun") @Nullable GLFWIMEStatusCallbackI cbfun) {
-        return GLFWIMEStatusCallback.createSafe(nglfwSetIMEStatusCallback(window, memAddressSafe(cbfun)));
+    public static @Nullable @NativeType("GLFWimestatusfun") GLFWIMEStatusCallback glfwSetIMEStatusCallback(@NativeType("GLFWwindow *") long window, @Nullable @NativeType("GLFWimestatusfun") GLFWIMEStatusCallback cbfun) {
+        return GLFWIMEStatusCallback.createSafe($.SetIMEStatusCallback(window, memAddressSafe(cbfun)));
     }
 
     // --- [ glfwSetPreeditCandidateCallback ] ---
 
     /** {@code GLFWpreeditcandidatefun glfwSetPreeditCandidateCallback(GLFWwindow * window, GLFWpreeditcandidatefun cbfun)} */
-    public static long nglfwSetPreeditCandidateCallback(long window, long cbfun) {
-        long __functionAddress = Functions.SetPreeditCandidateCallback;
-        if (CHECKS) {
-            check(__functionAddress);
-            check(window);
-        }
-        return invokePPP(window, cbfun, __functionAddress);
-    }
-
-    /** {@code GLFWpreeditcandidatefun glfwSetPreeditCandidateCallback(GLFWwindow * window, GLFWpreeditcandidatefun cbfun)} */
-    @NativeType("GLFWpreeditcandidatefun")
-    public static @Nullable GLFWPreeditCandidateCallback glfwSetPreeditCandidateCallback(@NativeType("GLFWwindow *") long window, @NativeType("GLFWpreeditcandidatefun") @Nullable GLFWPreeditCandidateCallbackI cbfun) {
-        return GLFWPreeditCandidateCallback.createSafe(nglfwSetPreeditCandidateCallback(window, memAddressSafe(cbfun)));
+    public static @Nullable @NativeType("GLFWpreeditcandidatefun") GLFWPreeditCandidateCallback glfwSetPreeditCandidateCallback(@NativeType("GLFWwindow *") long window, @Nullable @NativeType("GLFWpreeditcandidatefun") GLFWPreeditCandidateCallback cbfun) {
+        return GLFWPreeditCandidateCallback.createSafe($.SetPreeditCandidateCallback(window, memAddressSafe(cbfun)));
     }
 
     // --- [ glfwSetMouseButtonCallback ] ---
 
     /** {@code GLFWmousebuttonfun glfwSetMouseButtonCallback(GLFWwindow * window, GLFWmousebuttonfun cbfun)} */
-    public static long nglfwSetMouseButtonCallback(long window, long cbfun) {
-        long __functionAddress = Functions.SetMouseButtonCallback;
-        if (CHECKS) {
-            check(window);
-        }
-        return invokePPP(window, cbfun, __functionAddress);
-    }
-
-    /** {@code GLFWmousebuttonfun glfwSetMouseButtonCallback(GLFWwindow * window, GLFWmousebuttonfun cbfun)} */
-    @NativeType("GLFWmousebuttonfun")
-    public static @Nullable GLFWMouseButtonCallback glfwSetMouseButtonCallback(@NativeType("GLFWwindow *") long window, @NativeType("GLFWmousebuttonfun") @Nullable GLFWMouseButtonCallbackI cbfun) {
-        return GLFWMouseButtonCallback.createSafe(nglfwSetMouseButtonCallback(window, memAddressSafe(cbfun)));
+    public static @Nullable @NativeType("GLFWmousebuttonfun") GLFWMouseButtonCallback glfwSetMouseButtonCallback(@NativeType("GLFWwindow *") long window, @Nullable @NativeType("GLFWmousebuttonfun") GLFWMouseButtonCallback cbfun) {
+        return GLFWMouseButtonCallback.createSafe($.SetMouseButtonCallback(window, memAddressSafe(cbfun)));
     }
 
     // --- [ glfwSetCursorPosCallback ] ---
 
     /** {@code GLFWcursorposfun glfwSetCursorPosCallback(GLFWwindow * window, GLFWcursorposfun cbfun)} */
-    public static long nglfwSetCursorPosCallback(long window, long cbfun) {
-        long __functionAddress = Functions.SetCursorPosCallback;
-        if (CHECKS) {
-            check(window);
-        }
-        return invokePPP(window, cbfun, __functionAddress);
-    }
-
-    /** {@code GLFWcursorposfun glfwSetCursorPosCallback(GLFWwindow * window, GLFWcursorposfun cbfun)} */
-    @NativeType("GLFWcursorposfun")
-    public static @Nullable GLFWCursorPosCallback glfwSetCursorPosCallback(@NativeType("GLFWwindow *") long window, @NativeType("GLFWcursorposfun") @Nullable GLFWCursorPosCallbackI cbfun) {
-        return GLFWCursorPosCallback.createSafe(nglfwSetCursorPosCallback(window, memAddressSafe(cbfun)));
+    public static @Nullable @NativeType("GLFWcursorposfun") GLFWCursorPosCallback glfwSetCursorPosCallback(@NativeType("GLFWwindow *") long window, @Nullable @NativeType("GLFWcursorposfun") GLFWCursorPosCallback cbfun) {
+        return GLFWCursorPosCallback.createSafe($.SetCursorPosCallback(window, memAddressSafe(cbfun)));
     }
 
     // --- [ glfwSetCursorEnterCallback ] ---
 
     /** {@code GLFWcursorenterfun glfwSetCursorEnterCallback(GLFWwindow * window, GLFWcursorenterfun cbfun)} */
-    public static long nglfwSetCursorEnterCallback(long window, long cbfun) {
-        long __functionAddress = Functions.SetCursorEnterCallback;
-        if (CHECKS) {
-            check(window);
-        }
-        return invokePPP(window, cbfun, __functionAddress);
-    }
-
-    /** {@code GLFWcursorenterfun glfwSetCursorEnterCallback(GLFWwindow * window, GLFWcursorenterfun cbfun)} */
-    @NativeType("GLFWcursorenterfun")
-    public static @Nullable GLFWCursorEnterCallback glfwSetCursorEnterCallback(@NativeType("GLFWwindow *") long window, @NativeType("GLFWcursorenterfun") @Nullable GLFWCursorEnterCallbackI cbfun) {
-        return GLFWCursorEnterCallback.createSafe(nglfwSetCursorEnterCallback(window, memAddressSafe(cbfun)));
+    public static @Nullable @NativeType("GLFWcursorenterfun") GLFWCursorEnterCallback glfwSetCursorEnterCallback(@NativeType("GLFWwindow *") long window, @Nullable @NativeType("GLFWcursorenterfun") GLFWCursorEnterCallback cbfun) {
+        return GLFWCursorEnterCallback.createSafe($.SetCursorEnterCallback(window, memAddressSafe(cbfun)));
     }
 
     // --- [ glfwSetScrollCallback ] ---
 
     /** {@code GLFWscrollfun glfwSetScrollCallback(GLFWwindow * window, GLFWscrollfun cbfun)} */
-    public static long nglfwSetScrollCallback(long window, long cbfun) {
-        long __functionAddress = Functions.SetScrollCallback;
-        if (CHECKS) {
-            check(window);
-        }
-        return invokePPP(window, cbfun, __functionAddress);
-    }
-
-    /** {@code GLFWscrollfun glfwSetScrollCallback(GLFWwindow * window, GLFWscrollfun cbfun)} */
-    @NativeType("GLFWscrollfun")
-    public static @Nullable GLFWScrollCallback glfwSetScrollCallback(@NativeType("GLFWwindow *") long window, @NativeType("GLFWscrollfun") @Nullable GLFWScrollCallbackI cbfun) {
-        return GLFWScrollCallback.createSafe(nglfwSetScrollCallback(window, memAddressSafe(cbfun)));
+    public static @Nullable @NativeType("GLFWscrollfun") GLFWScrollCallback glfwSetScrollCallback(@NativeType("GLFWwindow *") long window, @Nullable @NativeType("GLFWscrollfun") GLFWScrollCallback cbfun) {
+        return GLFWScrollCallback.createSafe($.SetScrollCallback(window, memAddressSafe(cbfun)));
     }
 
     // --- [ glfwSetDropCallback ] ---
 
     /** {@code GLFWdropfun glfwSetDropCallback(GLFWwindow * window, GLFWdropfun cbfun)} */
-    public static long nglfwSetDropCallback(long window, long cbfun) {
-        long __functionAddress = Functions.SetDropCallback;
-        if (CHECKS) {
-            check(window);
-        }
-        return invokePPP(window, cbfun, __functionAddress);
-    }
-
-    /** {@code GLFWdropfun glfwSetDropCallback(GLFWwindow * window, GLFWdropfun cbfun)} */
-    @NativeType("GLFWdropfun")
-    public static @Nullable GLFWDropCallback glfwSetDropCallback(@NativeType("GLFWwindow *") long window, @NativeType("GLFWdropfun") @Nullable GLFWDropCallbackI cbfun) {
-        return GLFWDropCallback.createSafe(nglfwSetDropCallback(window, memAddressSafe(cbfun)));
+    public static @Nullable @NativeType("GLFWdropfun") GLFWDropCallback glfwSetDropCallback(@NativeType("GLFWwindow *") long window, @Nullable @NativeType("GLFWdropfun") GLFWDropCallback cbfun) {
+        return GLFWDropCallback.createSafe($.SetDropCallback(window, memAddressSafe(cbfun)));
     }
 
     // --- [ glfwJoystickPresent ] ---
 
     /** {@code int glfwJoystickPresent(int jid)} */
-    @NativeType("int")
-    public static boolean glfwJoystickPresent(int jid) {
-        long __functionAddress = Functions.JoystickPresent;
-        return invokeI(jid, __functionAddress) != 0;
+    public static @NativeType("int") boolean glfwJoystickPresent(int jid) {
+        return $.JoystickPresent(jid);
     }
 
     // --- [ glfwGetJoystickAxes ] ---
 
     /** {@code float const * glfwGetJoystickAxes(int jid, int * count)} */
-    public static long nglfwGetJoystickAxes(int jid, long count) {
-        long __functionAddress = Functions.GetJoystickAxes;
-        return invokePP(jid, count, __functionAddress);
-    }
-
-    /** {@code float const * glfwGetJoystickAxes(int jid, int * count)} */
-    @NativeType("float const *")
-    public static @Nullable FloatBuffer glfwGetJoystickAxes(int jid) {
-        MemoryStack stack = stackGet(); int stackPointer = stack.getPointer();
-        IntBuffer count = stack.callocInt(1);
+    public static @Nullable @NativeType("float const *") FloatBuffer glfwGetJoystickAxes(int jid) {
+        var stack = stackGet();
+        var stackPointer = stack.getPointer();
+        var count = stack.callocInt(1);
         try {
-            long __result = nglfwGetJoystickAxes(jid, memAddress(count));
+            var __result = $.GetJoystickAxes(jid, memAddress(count));
             return memFloatBufferSafe(__result, count.get(0));
         } finally {
             stack.setPointer(stackPointer);
@@ -2074,18 +1479,12 @@ public class GLFW {
     // --- [ glfwGetJoystickButtons ] ---
 
     /** {@code unsigned char const * glfwGetJoystickButtons(int jid, int * count)} */
-    public static long nglfwGetJoystickButtons(int jid, long count) {
-        long __functionAddress = Functions.GetJoystickButtons;
-        return invokePP(jid, count, __functionAddress);
-    }
-
-    /** {@code unsigned char const * glfwGetJoystickButtons(int jid, int * count)} */
-    @NativeType("unsigned char const *")
-    public static @Nullable ByteBuffer glfwGetJoystickButtons(int jid) {
-        MemoryStack stack = stackGet(); int stackPointer = stack.getPointer();
-        IntBuffer count = stack.callocInt(1);
+    public static @Nullable @NativeType("unsigned char const *") ByteBuffer glfwGetJoystickButtons(int jid) {
+        var stack = stackGet();
+        var stackPointer = stack.getPointer();
+        var count = stack.callocInt(1);
         try {
-            long __result = nglfwGetJoystickButtons(jid, memAddress(count));
+            var __result = $.GetJoystickButtons(jid, memAddress(count));
             return memByteBufferSafe(__result, count.get(0));
         } finally {
             stack.setPointer(stackPointer);
@@ -2095,18 +1494,12 @@ public class GLFW {
     // --- [ glfwGetJoystickHats ] ---
 
     /** {@code unsigned char const * glfwGetJoystickHats(int jid, int * count)} */
-    public static long nglfwGetJoystickHats(int jid, long count) {
-        long __functionAddress = Functions.GetJoystickHats;
-        return invokePP(jid, count, __functionAddress);
-    }
-
-    /** {@code unsigned char const * glfwGetJoystickHats(int jid, int * count)} */
-    @NativeType("unsigned char const *")
-    public static @Nullable ByteBuffer glfwGetJoystickHats(int jid) {
-        MemoryStack stack = stackGet(); int stackPointer = stack.getPointer();
-        IntBuffer count = stack.callocInt(1);
+    public static @Nullable @NativeType("unsigned char const *") ByteBuffer glfwGetJoystickHats(int jid) {
+        var stack = stackGet();
+        var stackPointer = stack.getPointer();
+        var count = stack.callocInt(1);
         try {
-            long __result = nglfwGetJoystickHats(jid, memAddress(count));
+            var __result = $.GetJoystickHats(jid, memAddress(count));
             return memByteBufferSafe(__result, count.get(0));
         } finally {
             stack.setPointer(stackPointer);
@@ -2116,30 +1509,16 @@ public class GLFW {
     // --- [ glfwGetJoystickName ] ---
 
     /** {@code char const * glfwGetJoystickName(int jid)} */
-    public static long nglfwGetJoystickName(int jid) {
-        long __functionAddress = Functions.GetJoystickName;
-        return invokeP(jid, __functionAddress);
-    }
-
-    /** {@code char const * glfwGetJoystickName(int jid)} */
-    @NativeType("char const *")
-    public static @Nullable String glfwGetJoystickName(int jid) {
-        long __result = nglfwGetJoystickName(jid);
+    public static @Nullable @NativeType("char const *") String glfwGetJoystickName(int jid) {
+        var __result = $.GetJoystickName(jid);
         return memUTF8Safe(__result);
     }
 
     // --- [ glfwGetJoystickGUID ] ---
 
     /** {@code char const * glfwGetJoystickGUID(int jid)} */
-    public static long nglfwGetJoystickGUID(int jid) {
-        long __functionAddress = Functions.GetJoystickGUID;
-        return invokeP(jid, __functionAddress);
-    }
-
-    /** {@code char const * glfwGetJoystickGUID(int jid)} */
-    @NativeType("char const *")
-    public static @Nullable String glfwGetJoystickGUID(int jid) {
-        long __result = nglfwGetJoystickGUID(jid);
+    public static @Nullable @NativeType("char const *") String glfwGetJoystickGUID(int jid) {
+        var __result = $.GetJoystickGUID(jid);
         return memUTF8Safe(__result);
     }
 
@@ -2147,114 +1526,73 @@ public class GLFW {
 
     /** {@code void glfwSetJoystickUserPointer(int jid, void * pointer)} */
     public static void glfwSetJoystickUserPointer(int jid, @NativeType("void *") long pointer) {
-        long __functionAddress = Functions.SetJoystickUserPointer;
-        if (CHECKS) {
-            check(pointer);
-        }
-        invokePV(jid, pointer, __functionAddress);
+        $.SetJoystickUserPointer(jid, pointer);
     }
 
     // --- [ glfwGetJoystickUserPointer ] ---
 
     /** {@code void * glfwGetJoystickUserPointer(int jid)} */
-    @NativeType("void *")
-    public static long glfwGetJoystickUserPointer(int jid) {
-        long __functionAddress = Functions.GetJoystickUserPointer;
-        return invokeP(jid, __functionAddress);
+    public static @NativeType("void *") long glfwGetJoystickUserPointer(int jid) {
+        return $.GetJoystickUserPointer(jid);
     }
 
     // --- [ glfwJoystickIsGamepad ] ---
 
     /** {@code int glfwJoystickIsGamepad(int jid)} */
-    @NativeType("int")
-    public static boolean glfwJoystickIsGamepad(int jid) {
-        long __functionAddress = Functions.JoystickIsGamepad;
-        return invokeI(jid, __functionAddress) != 0;
+    public static @NativeType("int") boolean glfwJoystickIsGamepad(int jid) {
+        return $.JoystickIsGamepad(jid);
     }
 
     // --- [ glfwSetJoystickCallback ] ---
 
     /** {@code GLFWjoystickfun glfwSetJoystickCallback(GLFWjoystickfun cbfun)} */
-    public static long nglfwSetJoystickCallback(long cbfun) {
-        long __functionAddress = Functions.SetJoystickCallback;
-        return invokePP(cbfun, __functionAddress);
-    }
-
-    /** {@code GLFWjoystickfun glfwSetJoystickCallback(GLFWjoystickfun cbfun)} */
-    @NativeType("GLFWjoystickfun")
-    public static @Nullable GLFWJoystickCallback glfwSetJoystickCallback(@NativeType("GLFWjoystickfun") @Nullable GLFWJoystickCallbackI cbfun) {
-        return GLFWJoystickCallback.createSafe(nglfwSetJoystickCallback(memAddressSafe(cbfun)));
+    public static @Nullable @NativeType("GLFWjoystickfun") GLFWJoystickCallback glfwSetJoystickCallback(@Nullable @NativeType("GLFWjoystickfun") GLFWJoystickCallback cbfun) {
+        return GLFWJoystickCallback.createSafe($.SetJoystickCallback(memAddressSafe(cbfun)));
     }
 
     // --- [ glfwUpdateGamepadMappings ] ---
 
     /** {@code int glfwUpdateGamepadMappings(char const * string)} */
-    public static int nglfwUpdateGamepadMappings(long string) {
-        long __functionAddress = Functions.UpdateGamepadMappings;
-        return invokePI(string, __functionAddress);
-    }
-
-    /** {@code int glfwUpdateGamepadMappings(char const * string)} */
-    @NativeType("int")
-    public static boolean glfwUpdateGamepadMappings(@NativeType("char const *") ByteBuffer string) {
+    public static @NativeType("int") boolean glfwUpdateGamepadMappings(@NativeType("char const *") ByteBuffer string) {
         if (CHECKS) {
             checkNT1(string);
         }
-        return nglfwUpdateGamepadMappings(memAddress(string)) != 0;
+        return $.UpdateGamepadMappings(memAddress(string));
     }
 
     // --- [ glfwGetGamepadName ] ---
 
     /** {@code char const * glfwGetGamepadName(int jid)} */
-    public static long nglfwGetGamepadName(int jid) {
-        long __functionAddress = Functions.GetGamepadName;
-        return invokeP(jid, __functionAddress);
-    }
-
-    /** {@code char const * glfwGetGamepadName(int jid)} */
-    @NativeType("char const *")
-    public static @Nullable String glfwGetGamepadName(int jid) {
-        long __result = nglfwGetGamepadName(jid);
+    public static @Nullable @NativeType("char const *") String glfwGetGamepadName(int jid) {
+        var __result = $.GetGamepadName(jid);
         return memUTF8Safe(__result);
     }
 
     // --- [ glfwGetGamepadState ] ---
 
     /** {@code int glfwGetGamepadState(int jid, GLFWgamepadstate * state)} */
-    public static int nglfwGetGamepadState(int jid, long state) {
-        long __functionAddress = Functions.GetGamepadState;
-        return invokePI(jid, state, __functionAddress);
-    }
-
-    /** {@code int glfwGetGamepadState(int jid, GLFWgamepadstate * state)} */
-    @NativeType("int")
-    public static boolean glfwGetGamepadState(int jid, @NativeType("GLFWgamepadstate *") GLFWGamepadState state) {
-        return nglfwGetGamepadState(jid, state.address()) != 0;
+    public static @NativeType("int") boolean glfwGetGamepadState(int jid, @NativeType("GLFWgamepadstate *") GLFWGamepadState state) {
+        return $.GetGamepadState(jid, state.address());
     }
 
     // --- [ glfwSetClipboardString ] ---
-
-    /** {@code void glfwSetClipboardString(GLFWwindow * window, char const * string)} */
-    public static void nglfwSetClipboardString(long window, long string) {
-        long __functionAddress = Functions.SetClipboardString;
-        invokePPV(window, string, __functionAddress);
-    }
 
     /** {@code void glfwSetClipboardString(GLFWwindow * window, char const * string)} */
     public static void glfwSetClipboardString(@NativeType("GLFWwindow *") long window, @NativeType("char const *") ByteBuffer string) {
         if (CHECKS) {
             checkNT1(string);
         }
-        nglfwSetClipboardString(window, memAddress(string));
+        $.SetClipboardString(window, memAddress(string));
     }
 
     /** {@code void glfwSetClipboardString(GLFWwindow * window, char const * string)} */
     public static void glfwSetClipboardString(@NativeType("GLFWwindow *") long window, @NativeType("char const *") CharSequence string) {
-        MemoryStack stack = stackGet(); int stackPointer = stack.getPointer();
+        var stack = stackGet();
+        var stackPointer = stack.getPointer();
         try {
             stack.nUTF8(string, true);
-            long stringEncoded = stack.getPointerAddress();
-            nglfwSetClipboardString(window, stringEncoded);
+            var stringEncoded = stack.getPointerAddress();
+            $.SetClipboardString(window, stringEncoded);
         } finally {
             stack.setPointer(stackPointer);
         }
@@ -2263,15 +1601,8 @@ public class GLFW {
     // --- [ glfwGetClipboardString ] ---
 
     /** {@code char const * glfwGetClipboardString(GLFWwindow * window)} */
-    public static long nglfwGetClipboardString(long window) {
-        long __functionAddress = Functions.GetClipboardString;
-        return invokePP(window, __functionAddress);
-    }
-
-    /** {@code char const * glfwGetClipboardString(GLFWwindow * window)} */
-    @NativeType("char const *")
-    public static @Nullable String glfwGetClipboardString(@NativeType("GLFWwindow *") long window) {
-        long __result = nglfwGetClipboardString(window);
+    public static @Nullable @NativeType("char const *") String glfwGetClipboardString(@NativeType("GLFWwindow *") long window) {
+        var __result = $.GetClipboardString(window);
         return memUTF8Safe(__result);
     }
 
@@ -2279,97 +1610,76 @@ public class GLFW {
 
     /** {@code double glfwGetTime(void)} */
     public static double glfwGetTime() {
-        long __functionAddress = Functions.GetTime;
-        return invokeD(__functionAddress);
+        return $.GetTime();
     }
 
     // --- [ glfwSetTime ] ---
 
     /** {@code void glfwSetTime(double time)} */
     public static void glfwSetTime(double time) {
-        long __functionAddress = Functions.SetTime;
-        invokeV(time, __functionAddress);
+        $.SetTime(time);
     }
 
     // --- [ glfwGetTimerValue ] ---
 
     /** {@code uint64_t glfwGetTimerValue(void)} */
-    @NativeType("uint64_t")
-    public static long glfwGetTimerValue() {
-        long __functionAddress = Functions.GetTimerValue;
-        return invokeJ(__functionAddress);
+    public static @NativeType("uint64_t") long glfwGetTimerValue() {
+        return $.GetTimerValue();
     }
 
     // --- [ glfwGetTimerFrequency ] ---
 
     /** {@code uint64_t glfwGetTimerFrequency(void)} */
-    @NativeType("uint64_t")
-    public static long glfwGetTimerFrequency() {
-        long __functionAddress = Functions.GetTimerFrequency;
-        return invokeJ(__functionAddress);
+    public static @NativeType("uint64_t") long glfwGetTimerFrequency() {
+        return $.GetTimerFrequency();
     }
 
     // --- [ glfwMakeContextCurrent ] ---
 
     /** {@code void glfwMakeContextCurrent(GLFWwindow * window)} */
     public static void glfwMakeContextCurrent(@NativeType("GLFWwindow *") long window) {
-        long __functionAddress = Functions.MakeContextCurrent;
-        invokePV(window, __functionAddress);
+        $.MakeContextCurrent(window);
     }
 
     // --- [ glfwGetCurrentContext ] ---
 
     /** {@code GLFWwindow * glfwGetCurrentContext(void)} */
-    @NativeType("GLFWwindow *")
-    public static long glfwGetCurrentContext() {
-        long __functionAddress = Functions.GetCurrentContext;
-        return invokeP(__functionAddress);
+    public static @NativeType("GLFWwindow *") long glfwGetCurrentContext() {
+        return $.GetCurrentContext();
     }
 
     // --- [ glfwSwapBuffers ] ---
 
     /** {@code void glfwSwapBuffers(GLFWwindow * window)} */
     public static void glfwSwapBuffers(@NativeType("GLFWwindow *") long window) {
-        long __functionAddress = Functions.SwapBuffers;
-        if (CHECKS) {
-            check(window);
-        }
-        invokePV(window, __functionAddress);
+        $.SwapBuffers(window);
     }
 
     // --- [ glfwSwapInterval ] ---
 
     /** {@code void glfwSwapInterval(int interval)} */
     public static void glfwSwapInterval(int interval) {
-        long __functionAddress = Functions.SwapInterval;
-        invokeV(interval, __functionAddress);
+        $.SwapInterval(interval);
     }
 
     // --- [ glfwExtensionSupported ] ---
 
     /** {@code int glfwExtensionSupported(char const * extension)} */
-    public static int nglfwExtensionSupported(long extension) {
-        long __functionAddress = Functions.ExtensionSupported;
-        return invokePI(extension, __functionAddress);
-    }
-
-    /** {@code int glfwExtensionSupported(char const * extension)} */
-    @NativeType("int")
-    public static boolean glfwExtensionSupported(@NativeType("char const *") ByteBuffer extension) {
+    public static @NativeType("int") boolean glfwExtensionSupported(@NativeType("char const *") ByteBuffer extension) {
         if (CHECKS) {
             checkNT1(extension);
         }
-        return nglfwExtensionSupported(memAddress(extension)) != 0;
+        return $.ExtensionSupported(memAddress(extension));
     }
 
     /** {@code int glfwExtensionSupported(char const * extension)} */
-    @NativeType("int")
-    public static boolean glfwExtensionSupported(@NativeType("char const *") CharSequence extension) {
-        MemoryStack stack = stackGet(); int stackPointer = stack.getPointer();
+    public static @NativeType("int") boolean glfwExtensionSupported(@NativeType("char const *") CharSequence extension) {
+        var stack = stackGet();
+        var stackPointer = stack.getPointer();
         try {
             stack.nASCII(extension, true);
-            long extensionEncoded = stack.getPointerAddress();
-            return nglfwExtensionSupported(extensionEncoded) != 0;
+            var extensionEncoded = stack.getPointerAddress();
+            return $.ExtensionSupported(extensionEncoded);
         } finally {
             stack.setPointer(stackPointer);
         }
@@ -2378,170 +1688,24 @@ public class GLFW {
     // --- [ glfwGetProcAddress ] ---
 
     /** {@code GLFWglproc glfwGetProcAddress(char const * procname)} */
-    public static long nglfwGetProcAddress(long procname) {
-        long __functionAddress = Functions.GetProcAddress;
-        return invokePP(procname, __functionAddress);
-    }
-
-    /** {@code GLFWglproc glfwGetProcAddress(char const * procname)} */
-    @NativeType("GLFWglproc")
-    public static long glfwGetProcAddress(@NativeType("char const *") ByteBuffer procname) {
+    public static @NativeType("GLFWglproc") long glfwGetProcAddress(@NativeType("char const *") ByteBuffer procname) {
         if (CHECKS) {
             checkNT1(procname);
         }
-        return nglfwGetProcAddress(memAddress(procname));
+        return $.GetProcAddress(memAddress(procname));
     }
 
     /** {@code GLFWglproc glfwGetProcAddress(char const * procname)} */
-    @NativeType("GLFWglproc")
-    public static long glfwGetProcAddress(@NativeType("char const *") CharSequence procname) {
-        MemoryStack stack = stackGet(); int stackPointer = stack.getPointer();
+    public static @NativeType("GLFWglproc") long glfwGetProcAddress(@NativeType("char const *") CharSequence procname) {
+        var stack = stackGet();
+        var stackPointer = stack.getPointer();
         try {
             stack.nASCII(procname, true);
-            long procnameEncoded = stack.getPointerAddress();
-            return nglfwGetProcAddress(procnameEncoded);
+            var procnameEncoded = stack.getPointerAddress();
+            return $.GetProcAddress(procnameEncoded);
         } finally {
             stack.setPointer(stackPointer);
         }
-    }
-
-    /** {@code void glfwGetVersion(int * major, int * minor, int * rev)} */
-    public static void glfwGetVersion(@NativeType("int *") int @Nullable [] major, @NativeType("int *") int @Nullable [] minor, @NativeType("int *") int @Nullable [] rev) {
-        long __functionAddress = Functions.GetVersion;
-        if (CHECKS) {
-            checkSafe(major, 1);
-            checkSafe(minor, 1);
-            checkSafe(rev, 1);
-        }
-        invokePPPV(major, minor, rev, __functionAddress);
-    }
-
-    /** {@code void glfwGetMonitorPos(GLFWmonitor * monitor, int * xpos, int * ypos)} */
-    public static void glfwGetMonitorPos(@NativeType("GLFWmonitor *") long monitor, @NativeType("int *") int @Nullable [] xpos, @NativeType("int *") int @Nullable [] ypos) {
-        long __functionAddress = Functions.GetMonitorPos;
-        if (CHECKS) {
-            check(monitor);
-            checkSafe(xpos, 1);
-            checkSafe(ypos, 1);
-        }
-        invokePPPV(monitor, xpos, ypos, __functionAddress);
-    }
-
-    /** {@code void glfwGetMonitorWorkarea(GLFWmonitor * monitor, int * xpos, int * ypos, int * width, int * height)} */
-    public static void glfwGetMonitorWorkarea(@NativeType("GLFWmonitor *") long monitor, @NativeType("int *") int @Nullable [] xpos, @NativeType("int *") int @Nullable [] ypos, @NativeType("int *") int @Nullable [] width, @NativeType("int *") int @Nullable [] height) {
-        long __functionAddress = Functions.GetMonitorWorkarea;
-        if (CHECKS) {
-            check(monitor);
-            checkSafe(xpos, 1);
-            checkSafe(ypos, 1);
-            checkSafe(width, 1);
-            checkSafe(height, 1);
-        }
-        invokePPPPPV(monitor, xpos, ypos, width, height, __functionAddress);
-    }
-
-    /** {@code void glfwGetMonitorPhysicalSize(GLFWmonitor * monitor, int * widthMM, int * heightMM)} */
-    public static void glfwGetMonitorPhysicalSize(@NativeType("GLFWmonitor *") long monitor, @NativeType("int *") int @Nullable [] widthMM, @NativeType("int *") int @Nullable [] heightMM) {
-        long __functionAddress = Functions.GetMonitorPhysicalSize;
-        if (CHECKS) {
-            check(monitor);
-            checkSafe(widthMM, 1);
-            checkSafe(heightMM, 1);
-        }
-        invokePPPV(monitor, widthMM, heightMM, __functionAddress);
-    }
-
-    /** {@code void glfwGetMonitorContentScale(GLFWmonitor * monitor, float * xscale, float * yscale)} */
-    public static void glfwGetMonitorContentScale(@NativeType("GLFWmonitor *") long monitor, @NativeType("float *") float @Nullable [] xscale, @NativeType("float *") float @Nullable [] yscale) {
-        long __functionAddress = Functions.GetMonitorContentScale;
-        if (CHECKS) {
-            check(monitor);
-            checkSafe(xscale, 1);
-            checkSafe(yscale, 1);
-        }
-        invokePPPV(monitor, xscale, yscale, __functionAddress);
-    }
-
-    /** {@code void glfwGetWindowPos(GLFWwindow * window, int * xpos, int * ypos)} */
-    public static void glfwGetWindowPos(@NativeType("GLFWwindow *") long window, @NativeType("int *") int @Nullable [] xpos, @NativeType("int *") int @Nullable [] ypos) {
-        long __functionAddress = Functions.GetWindowPos;
-        if (CHECKS) {
-            check(window);
-            checkSafe(xpos, 1);
-            checkSafe(ypos, 1);
-        }
-        invokePPPV(window, xpos, ypos, __functionAddress);
-    }
-
-    /** {@code void glfwGetWindowSize(GLFWwindow * window, int * width, int * height)} */
-    public static void glfwGetWindowSize(@NativeType("GLFWwindow *") long window, @NativeType("int *") int @Nullable [] width, @NativeType("int *") int @Nullable [] height) {
-        long __functionAddress = Functions.GetWindowSize;
-        if (CHECKS) {
-            check(window);
-            checkSafe(width, 1);
-            checkSafe(height, 1);
-        }
-        invokePPPV(window, width, height, __functionAddress);
-    }
-
-    /** {@code void glfwGetFramebufferSize(GLFWwindow * window, int * width, int * height)} */
-    public static void glfwGetFramebufferSize(@NativeType("GLFWwindow *") long window, @NativeType("int *") int @Nullable [] width, @NativeType("int *") int @Nullable [] height) {
-        long __functionAddress = Functions.GetFramebufferSize;
-        if (CHECKS) {
-            check(window);
-            checkSafe(width, 1);
-            checkSafe(height, 1);
-        }
-        invokePPPV(window, width, height, __functionAddress);
-    }
-
-    /** {@code void glfwGetWindowFrameSize(GLFWwindow * window, int * left, int * top, int * right, int * bottom)} */
-    public static void glfwGetWindowFrameSize(@NativeType("GLFWwindow *") long window, @NativeType("int *") int @Nullable [] left, @NativeType("int *") int @Nullable [] top, @NativeType("int *") int @Nullable [] right, @NativeType("int *") int @Nullable [] bottom) {
-        long __functionAddress = Functions.GetWindowFrameSize;
-        if (CHECKS) {
-            check(window);
-            checkSafe(left, 1);
-            checkSafe(top, 1);
-            checkSafe(right, 1);
-            checkSafe(bottom, 1);
-        }
-        invokePPPPPV(window, left, top, right, bottom, __functionAddress);
-    }
-
-    /** {@code void glfwGetWindowContentScale(GLFWwindow * window, float * xscale, float * yscale)} */
-    public static void glfwGetWindowContentScale(@NativeType("GLFWwindow *") long window, @NativeType("float *") float @Nullable [] xscale, @NativeType("float *") float @Nullable [] yscale) {
-        long __functionAddress = Functions.GetWindowContentScale;
-        if (CHECKS) {
-            check(window);
-            checkSafe(xscale, 1);
-            checkSafe(yscale, 1);
-        }
-        invokePPPV(window, xscale, yscale, __functionAddress);
-    }
-
-    /** {@code void glfwGetCursorPos(GLFWwindow * window, double * xpos, double * ypos)} */
-    public static void glfwGetCursorPos(@NativeType("GLFWwindow *") long window, @NativeType("double *") double @Nullable [] xpos, @NativeType("double *") double @Nullable [] ypos) {
-        long __functionAddress = Functions.GetCursorPos;
-        if (CHECKS) {
-            check(window);
-            checkSafe(xpos, 1);
-            checkSafe(ypos, 1);
-        }
-        invokePPPV(window, xpos, ypos, __functionAddress);
-    }
-
-    /** {@code void glfwGetPreeditCursorRectangle(GLFWwindow * window, int * x, int * y, int * w, int * h)} */
-    public static void glfwGetPreeditCursorRectangle(@NativeType("GLFWwindow *") long window, @NativeType("int *") int @Nullable [] x, @NativeType("int *") int @Nullable [] y, @NativeType("int *") int @Nullable [] w, @NativeType("int *") int @Nullable [] h) {
-        long __functionAddress = Functions.GetPreeditCursorRectangle;
-        if (CHECKS) {
-            check(__functionAddress);
-            check(window);
-            checkSafe(x, 1);
-            checkSafe(y, 1);
-            checkSafe(w, 1);
-            checkSafe(h, 1);
-        }
-        invokePPPPPV(window, x, y, w, h, __functionAddress);
     }
 
 }

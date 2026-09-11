@@ -14,7 +14,6 @@ import org.lwjgl.system.*;
 
 import static org.lwjgl.system.Checks.*;
 import static org.lwjgl.system.MemoryUtil.*;
-import static org.lwjgl.system.MemoryStack.*;
 
 /**
  * <pre>{@code
@@ -49,7 +48,7 @@ public class VkSetDescriptorBufferOffsetsInfoEXT extends Struct<VkSetDescriptorB
         POFFSETS;
 
     static {
-        Layout layout = __struct(
+        var layout = __struct(
             __member(4),
             __member(POINTER_SIZE),
             __member(4),
@@ -89,36 +88,29 @@ public class VkSetDescriptorBufferOffsetsInfoEXT extends Struct<VkSetDescriptorB
      * <p>The created instance holds a strong reference to the container object.</p>
      */
     public VkSetDescriptorBufferOffsetsInfoEXT(ByteBuffer container) {
-        super(memAddress(container), __checkContainer(container, SIZEOF));
+        __checkContainer(container, SIZEOF);
+        super(memAddress(container), container);
     }
 
     @Override
     public int sizeof() { return SIZEOF; }
 
     /** @return the value of the {@code sType} field. */
-    @NativeType("VkStructureType")
-    public int sType() { return nsType(address()); }
+    public @NativeType("VkStructureType") int sType() { return nsType(address()); }
     /** @return the value of the {@code pNext} field. */
-    @NativeType("void const *")
-    public long pNext() { return npNext(address()); }
+    public @NativeType("void const *") long pNext() { return npNext(address()); }
     /** @return the value of the {@code stageFlags} field. */
-    @NativeType("VkShaderStageFlags")
-    public int stageFlags() { return nstageFlags(address()); }
+    public @NativeType("VkShaderStageFlags") int stageFlags() { return nstageFlags(address()); }
     /** @return the value of the {@code layout} field. */
-    @NativeType("VkPipelineLayout")
-    public long layout() { return nlayout(address()); }
+    public @NativeType("VkPipelineLayout") long layout() { return nlayout(address()); }
     /** @return the value of the {@code firstSet} field. */
-    @NativeType("uint32_t")
-    public int firstSet() { return nfirstSet(address()); }
+    public @NativeType("uint32_t") int firstSet() { return nfirstSet(address()); }
     /** @return the value of the {@code setCount} field. */
-    @NativeType("uint32_t")
-    public int setCount() { return nsetCount(address()); }
+    public @NativeType("uint32_t") int setCount() { return nsetCount(address()); }
     /** @return a {@link IntBuffer} view of the data pointed to by the {@code pBufferIndices} field. */
-    @NativeType("uint32_t const *")
-    public IntBuffer pBufferIndices() { return npBufferIndices(address()); }
+    public @NativeType("uint32_t const *") IntBuffer pBufferIndices() { return npBufferIndices(address()); }
     /** @return a {@link LongBuffer} view of the data pointed to by the {@code pOffsets} field. */
-    @NativeType("VkDeviceSize const *")
-    public LongBuffer pOffsets() { return npOffsets(address()); }
+    public @NativeType("VkDeviceSize const *") LongBuffer pOffsets() { return npOffsets(address()); }
 
     /** Sets the specified value to the {@code sType} field. */
     public VkSetDescriptorBufferOffsetsInfoEXT sType(@NativeType("VkStructureType") int value) { nsType(address(), value); return this; }
@@ -160,7 +152,6 @@ public class VkSetDescriptorBufferOffsetsInfoEXT extends Struct<VkSetDescriptorB
         setCount(setCount);
         pBufferIndices(pBufferIndices);
         pOffsets(pOffsets);
-
         return this;
     }
 
@@ -190,7 +181,7 @@ public class VkSetDescriptorBufferOffsetsInfoEXT extends Struct<VkSetDescriptorB
 
     /** Returns a new {@code VkSetDescriptorBufferOffsetsInfoEXT} instance allocated with {@link BufferUtils}. */
     public static VkSetDescriptorBufferOffsetsInfoEXT create() {
-        ByteBuffer container = BufferUtils.createByteBuffer(SIZEOF);
+        var container = BufferUtils.createByteBuffer(SIZEOF);
         return new VkSetDescriptorBufferOffsetsInfoEXT(memAddress(container), container);
     }
 
@@ -228,7 +219,7 @@ public class VkSetDescriptorBufferOffsetsInfoEXT extends Struct<VkSetDescriptorB
      * @param capacity the buffer capacity
      */
     public static VkSetDescriptorBufferOffsetsInfoEXT.Buffer create(int capacity) {
-        ByteBuffer container = __create(capacity, SIZEOF);
+        var container = __create(capacity, SIZEOF);
         return new Buffer(memAddress(container), container, -1, 0, capacity, capacity);
     }
 
@@ -287,17 +278,17 @@ public class VkSetDescriptorBufferOffsetsInfoEXT extends Struct<VkSetDescriptorB
 
     // -----------------------------------
 
-    /** Unsafe version of {@link #sType}. */
+    /** Unsafe version of {@link #sType() sType}. */
     public static int nsType(long struct) { return memGetInt(struct + VkSetDescriptorBufferOffsetsInfoEXT.STYPE); }
-    /** Unsafe version of {@link #pNext}. */
+    /** Unsafe version of {@link #pNext() pNext}. */
     public static long npNext(long struct) { return memGetAddress(struct + VkSetDescriptorBufferOffsetsInfoEXT.PNEXT); }
-    /** Unsafe version of {@link #stageFlags}. */
+    /** Unsafe version of {@link #stageFlags() stageFlags}. */
     public static int nstageFlags(long struct) { return memGetInt(struct + VkSetDescriptorBufferOffsetsInfoEXT.STAGEFLAGS); }
-    /** Unsafe version of {@link #layout}. */
+    /** Unsafe version of {@link #layout() layout}. */
     public static long nlayout(long struct) { return memGetLong(struct + VkSetDescriptorBufferOffsetsInfoEXT.LAYOUT); }
-    /** Unsafe version of {@link #firstSet}. */
+    /** Unsafe version of {@link #firstSet() firstSet}. */
     public static int nfirstSet(long struct) { return memGetInt(struct + VkSetDescriptorBufferOffsetsInfoEXT.FIRSTSET); }
-    /** Unsafe version of {@link #setCount}. */
+    /** Unsafe version of {@link #setCount() setCount}. */
     public static int nsetCount(long struct) { return memGetInt(struct + VkSetDescriptorBufferOffsetsInfoEXT.SETCOUNT); }
     /** Unsafe version of {@link #pBufferIndices() pBufferIndices}. */
     public static IntBuffer npBufferIndices(long struct) { return memIntBuffer(memGetAddress(struct + VkSetDescriptorBufferOffsetsInfoEXT.PBUFFERINDICES), nsetCount(struct)); }
@@ -375,29 +366,21 @@ public class VkSetDescriptorBufferOffsetsInfoEXT extends Struct<VkSetDescriptorB
         }
 
         /** @return the value of the {@code sType} field. */
-        @NativeType("VkStructureType")
-        public int sType() { return VkSetDescriptorBufferOffsetsInfoEXT.nsType(address()); }
+        public @NativeType("VkStructureType") int sType() { return VkSetDescriptorBufferOffsetsInfoEXT.nsType(address()); }
         /** @return the value of the {@code pNext} field. */
-        @NativeType("void const *")
-        public long pNext() { return VkSetDescriptorBufferOffsetsInfoEXT.npNext(address()); }
+        public @NativeType("void const *") long pNext() { return VkSetDescriptorBufferOffsetsInfoEXT.npNext(address()); }
         /** @return the value of the {@code stageFlags} field. */
-        @NativeType("VkShaderStageFlags")
-        public int stageFlags() { return VkSetDescriptorBufferOffsetsInfoEXT.nstageFlags(address()); }
+        public @NativeType("VkShaderStageFlags") int stageFlags() { return VkSetDescriptorBufferOffsetsInfoEXT.nstageFlags(address()); }
         /** @return the value of the {@code layout} field. */
-        @NativeType("VkPipelineLayout")
-        public long layout() { return VkSetDescriptorBufferOffsetsInfoEXT.nlayout(address()); }
+        public @NativeType("VkPipelineLayout") long layout() { return VkSetDescriptorBufferOffsetsInfoEXT.nlayout(address()); }
         /** @return the value of the {@code firstSet} field. */
-        @NativeType("uint32_t")
-        public int firstSet() { return VkSetDescriptorBufferOffsetsInfoEXT.nfirstSet(address()); }
+        public @NativeType("uint32_t") int firstSet() { return VkSetDescriptorBufferOffsetsInfoEXT.nfirstSet(address()); }
         /** @return the value of the {@code setCount} field. */
-        @NativeType("uint32_t")
-        public int setCount() { return VkSetDescriptorBufferOffsetsInfoEXT.nsetCount(address()); }
+        public @NativeType("uint32_t") int setCount() { return VkSetDescriptorBufferOffsetsInfoEXT.nsetCount(address()); }
         /** @return a {@link IntBuffer} view of the data pointed to by the {@code pBufferIndices} field. */
-        @NativeType("uint32_t const *")
-        public IntBuffer pBufferIndices() { return VkSetDescriptorBufferOffsetsInfoEXT.npBufferIndices(address()); }
+        public @NativeType("uint32_t const *") IntBuffer pBufferIndices() { return VkSetDescriptorBufferOffsetsInfoEXT.npBufferIndices(address()); }
         /** @return a {@link LongBuffer} view of the data pointed to by the {@code pOffsets} field. */
-        @NativeType("VkDeviceSize const *")
-        public LongBuffer pOffsets() { return VkSetDescriptorBufferOffsetsInfoEXT.npOffsets(address()); }
+        public @NativeType("VkDeviceSize const *") LongBuffer pOffsets() { return VkSetDescriptorBufferOffsetsInfoEXT.npOffsets(address()); }
 
         /** Sets the specified value to the {@code sType} field. */
         public VkSetDescriptorBufferOffsetsInfoEXT.Buffer sType(@NativeType("VkStructureType") int value) { VkSetDescriptorBufferOffsetsInfoEXT.nsType(address(), value); return this; }

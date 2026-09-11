@@ -13,7 +13,6 @@ import org.lwjgl.*;
 import org.lwjgl.system.*;
 
 import static org.lwjgl.system.MemoryUtil.*;
-import static org.lwjgl.system.MemoryStack.*;
 
 /**
  * <pre>{@code
@@ -38,7 +37,7 @@ public class VkSwapchainLatencyCreateInfoNV extends Struct<VkSwapchainLatencyCre
         LATENCYMODEENABLE;
 
     static {
-        Layout layout = __struct(
+        var layout = __struct(
             __member(4),
             __member(POINTER_SIZE),
             __member(4)
@@ -68,21 +67,19 @@ public class VkSwapchainLatencyCreateInfoNV extends Struct<VkSwapchainLatencyCre
      * <p>The created instance holds a strong reference to the container object.</p>
      */
     public VkSwapchainLatencyCreateInfoNV(ByteBuffer container) {
-        super(memAddress(container), __checkContainer(container, SIZEOF));
+        __checkContainer(container, SIZEOF);
+        super(memAddress(container), container);
     }
 
     @Override
     public int sizeof() { return SIZEOF; }
 
     /** @return the value of the {@code sType} field. */
-    @NativeType("VkStructureType")
-    public int sType() { return nsType(address()); }
+    public @NativeType("VkStructureType") int sType() { return nsType(address()); }
     /** @return the value of the {@code pNext} field. */
-    @NativeType("void const *")
-    public long pNext() { return npNext(address()); }
+    public @NativeType("void const *") long pNext() { return npNext(address()); }
     /** @return the value of the {@code latencyModeEnable} field. */
-    @NativeType("VkBool32")
-    public boolean latencyModeEnable() { return nlatencyModeEnable(address()) != 0; }
+    public @NativeType("VkBool32") boolean latencyModeEnable() { return nlatencyModeEnable(address()) != 0; }
 
     /** Sets the specified value to the {@code sType} field. */
     public VkSwapchainLatencyCreateInfoNV sType(@NativeType("VkStructureType") int value) { nsType(address(), value); return this; }
@@ -102,7 +99,6 @@ public class VkSwapchainLatencyCreateInfoNV extends Struct<VkSwapchainLatencyCre
         sType(sType);
         pNext(pNext);
         latencyModeEnable(latencyModeEnable);
-
         return this;
     }
 
@@ -132,7 +128,7 @@ public class VkSwapchainLatencyCreateInfoNV extends Struct<VkSwapchainLatencyCre
 
     /** Returns a new {@code VkSwapchainLatencyCreateInfoNV} instance allocated with {@link BufferUtils}. */
     public static VkSwapchainLatencyCreateInfoNV create() {
-        ByteBuffer container = BufferUtils.createByteBuffer(SIZEOF);
+        var container = BufferUtils.createByteBuffer(SIZEOF);
         return new VkSwapchainLatencyCreateInfoNV(memAddress(container), container);
     }
 
@@ -170,7 +166,7 @@ public class VkSwapchainLatencyCreateInfoNV extends Struct<VkSwapchainLatencyCre
      * @param capacity the buffer capacity
      */
     public static VkSwapchainLatencyCreateInfoNV.Buffer create(int capacity) {
-        ByteBuffer container = __create(capacity, SIZEOF);
+        var container = __create(capacity, SIZEOF);
         return new Buffer(memAddress(container), container, -1, 0, capacity, capacity);
     }
 
@@ -229,11 +225,11 @@ public class VkSwapchainLatencyCreateInfoNV extends Struct<VkSwapchainLatencyCre
 
     // -----------------------------------
 
-    /** Unsafe version of {@link #sType}. */
+    /** Unsafe version of {@link #sType() sType}. */
     public static int nsType(long struct) { return memGetInt(struct + VkSwapchainLatencyCreateInfoNV.STYPE); }
-    /** Unsafe version of {@link #pNext}. */
+    /** Unsafe version of {@link #pNext() pNext}. */
     public static long npNext(long struct) { return memGetAddress(struct + VkSwapchainLatencyCreateInfoNV.PNEXT); }
-    /** Unsafe version of {@link #latencyModeEnable}. */
+    /** Unsafe version of {@link #latencyModeEnable() latencyModeEnable}. */
     public static int nlatencyModeEnable(long struct) { return memGetInt(struct + VkSwapchainLatencyCreateInfoNV.LATENCYMODEENABLE); }
 
     /** Unsafe version of {@link #sType(int) sType}. */
@@ -287,14 +283,11 @@ public class VkSwapchainLatencyCreateInfoNV extends Struct<VkSwapchainLatencyCre
         }
 
         /** @return the value of the {@code sType} field. */
-        @NativeType("VkStructureType")
-        public int sType() { return VkSwapchainLatencyCreateInfoNV.nsType(address()); }
+        public @NativeType("VkStructureType") int sType() { return VkSwapchainLatencyCreateInfoNV.nsType(address()); }
         /** @return the value of the {@code pNext} field. */
-        @NativeType("void const *")
-        public long pNext() { return VkSwapchainLatencyCreateInfoNV.npNext(address()); }
+        public @NativeType("void const *") long pNext() { return VkSwapchainLatencyCreateInfoNV.npNext(address()); }
         /** @return the value of the {@code latencyModeEnable} field. */
-        @NativeType("VkBool32")
-        public boolean latencyModeEnable() { return VkSwapchainLatencyCreateInfoNV.nlatencyModeEnable(address()) != 0; }
+        public @NativeType("VkBool32") boolean latencyModeEnable() { return VkSwapchainLatencyCreateInfoNV.nlatencyModeEnable(address()) != 0; }
 
         /** Sets the specified value to the {@code sType} field. */
         public VkSwapchainLatencyCreateInfoNV.Buffer sType(@NativeType("VkStructureType") int value) { VkSwapchainLatencyCreateInfoNV.nsType(address(), value); return this; }

@@ -5,15 +5,25 @@
  */
 package org.lwjgl.openxr;
 
+import java.lang.foreign.*;
 import java.nio.*;
 
 import org.lwjgl.system.*;
+import org.lwjgl.system.ffm.*;
 
 import static org.lwjgl.system.Checks.*;
-import static org.lwjgl.system.JNI.*;
 import static org.lwjgl.system.MemoryUtil.*;
+import static org.lwjgl.system.ffm.FFM.*;
 
 public class KHRExtendedStructNameLengths {
+
+    public static final Binding $ = ffmGenerate(Binding.class, XR.LIBRARY_CONFIG);
+
+    @FFMFunctionAddress
+    @FFMPrefix("xr")
+    public interface Binding {
+        int StructureTypeToString2KHR(MemorySegment __functionAddress, @FFMPointer long instance, @FFMUnsigned int value, @FFMPointer long buffer);
+    }
 
     public static final int XR_KHR_extended_struct_name_lengths_SPEC_VERSION = 2;
 
@@ -29,16 +39,12 @@ public class KHRExtendedStructNameLengths {
 
     /** {@code XrResult xrStructureTypeToString2KHR(XrInstance instance, XrStructureType value, char * buffer)} */
     public static int nxrStructureTypeToString2KHR(XrInstance instance, int value, long buffer) {
-        long __functionAddress = instance.getCapabilities().xrStructureTypeToString2KHR;
-        if (CHECKS) {
-            check(__functionAddress);
-        }
-        return callPPI(instance.address(), value, buffer, __functionAddress);
+        var __functionAddress = instance.capabilities().xrStructureTypeToString2KHR;
+        return $.StructureTypeToString2KHR(__functionAddress, instance.address(), value, buffer);
     }
 
     /** {@code XrResult xrStructureTypeToString2KHR(XrInstance instance, XrStructureType value, char * buffer)} */
-    @NativeType("XrResult")
-    public static int xrStructureTypeToString2KHR(XrInstance instance, @NativeType("XrStructureType") int value, @NativeType("char *") ByteBuffer buffer) {
+    public static @NativeType("XrResult") int xrStructureTypeToString2KHR(XrInstance instance, @NativeType("XrStructureType") int value, @NativeType("char *") ByteBuffer buffer) {
         if (CHECKS) {
             check(buffer, XR_MAX_STRUCTURE_NAME_SIZE_EXTENDED_KHR);
         }

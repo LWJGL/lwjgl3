@@ -13,7 +13,6 @@ import org.lwjgl.*;
 import org.lwjgl.system.*;
 
 import static org.lwjgl.system.MemoryUtil.*;
-import static org.lwjgl.system.MemoryStack.*;
 
 /**
  * <pre>{@code
@@ -36,7 +35,7 @@ public class VkDeviceOrHostAddressKHR extends Struct<VkDeviceOrHostAddressKHR> i
         HOSTADDRESS;
 
     static {
-        Layout layout = __union(
+        var layout = __union(
             __member(8),
             __member(POINTER_SIZE)
         );
@@ -64,18 +63,17 @@ public class VkDeviceOrHostAddressKHR extends Struct<VkDeviceOrHostAddressKHR> i
      * <p>The created instance holds a strong reference to the container object.</p>
      */
     public VkDeviceOrHostAddressKHR(ByteBuffer container) {
-        super(memAddress(container), __checkContainer(container, SIZEOF));
+        __checkContainer(container, SIZEOF);
+        super(memAddress(container), container);
     }
 
     @Override
     public int sizeof() { return SIZEOF; }
 
     /** @return the value of the {@code deviceAddress} field. */
-    @NativeType("VkDeviceAddress")
-    public long deviceAddress() { return ndeviceAddress(address()); }
+    public @NativeType("VkDeviceAddress") long deviceAddress() { return ndeviceAddress(address()); }
     /** @return the value of the {@code hostAddress} field. */
-    @NativeType("void *")
-    public long hostAddress() { return nhostAddress(address()); }
+    public @NativeType("void *") long hostAddress() { return nhostAddress(address()); }
 
     /** Sets the specified value to the {@code deviceAddress} field. */
     public VkDeviceOrHostAddressKHR deviceAddress(@NativeType("VkDeviceAddress") long value) { ndeviceAddress(address(), value); return this; }
@@ -108,7 +106,7 @@ public class VkDeviceOrHostAddressKHR extends Struct<VkDeviceOrHostAddressKHR> i
 
     /** Returns a new {@code VkDeviceOrHostAddressKHR} instance allocated with {@link BufferUtils}. */
     public static VkDeviceOrHostAddressKHR create() {
-        ByteBuffer container = BufferUtils.createByteBuffer(SIZEOF);
+        var container = BufferUtils.createByteBuffer(SIZEOF);
         return new VkDeviceOrHostAddressKHR(memAddress(container), container);
     }
 
@@ -146,7 +144,7 @@ public class VkDeviceOrHostAddressKHR extends Struct<VkDeviceOrHostAddressKHR> i
      * @param capacity the buffer capacity
      */
     public static VkDeviceOrHostAddressKHR.Buffer create(int capacity) {
-        ByteBuffer container = __create(capacity, SIZEOF);
+        var container = __create(capacity, SIZEOF);
         return new Buffer(memAddress(container), container, -1, 0, capacity, capacity);
     }
 
@@ -205,9 +203,9 @@ public class VkDeviceOrHostAddressKHR extends Struct<VkDeviceOrHostAddressKHR> i
 
     // -----------------------------------
 
-    /** Unsafe version of {@link #deviceAddress}. */
+    /** Unsafe version of {@link #deviceAddress() deviceAddress}. */
     public static long ndeviceAddress(long struct) { return memGetLong(struct + VkDeviceOrHostAddressKHR.DEVICEADDRESS); }
-    /** Unsafe version of {@link #hostAddress}. */
+    /** Unsafe version of {@link #hostAddress() hostAddress}. */
     public static long nhostAddress(long struct) { return memGetAddress(struct + VkDeviceOrHostAddressKHR.HOSTADDRESS); }
 
     /** Unsafe version of {@link #deviceAddress(long) deviceAddress}. */
@@ -259,11 +257,9 @@ public class VkDeviceOrHostAddressKHR extends Struct<VkDeviceOrHostAddressKHR> i
         }
 
         /** @return the value of the {@code deviceAddress} field. */
-        @NativeType("VkDeviceAddress")
-        public long deviceAddress() { return VkDeviceOrHostAddressKHR.ndeviceAddress(address()); }
+        public @NativeType("VkDeviceAddress") long deviceAddress() { return VkDeviceOrHostAddressKHR.ndeviceAddress(address()); }
         /** @return the value of the {@code hostAddress} field. */
-        @NativeType("void *")
-        public long hostAddress() { return VkDeviceOrHostAddressKHR.nhostAddress(address()); }
+        public @NativeType("void *") long hostAddress() { return VkDeviceOrHostAddressKHR.nhostAddress(address()); }
 
         /** Sets the specified value to the {@code deviceAddress} field. */
         public VkDeviceOrHostAddressKHR.Buffer deviceAddress(@NativeType("VkDeviceAddress") long value) { VkDeviceOrHostAddressKHR.ndeviceAddress(address(), value); return this; }

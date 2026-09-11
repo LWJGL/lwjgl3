@@ -13,7 +13,6 @@ import org.lwjgl.*;
 import org.lwjgl.system.*;
 
 import static org.lwjgl.system.MemoryUtil.*;
-import static org.lwjgl.system.MemoryStack.*;
 
 /**
  * <pre>{@code
@@ -73,7 +72,6 @@ public class VkSemaphoreSignalInfoKHR extends VkSemaphoreSignalInfo {
         pNext(pNext);
         semaphore(semaphore);
         value(value);
-
         return this;
     }
 
@@ -103,7 +101,7 @@ public class VkSemaphoreSignalInfoKHR extends VkSemaphoreSignalInfo {
 
     /** Returns a new {@code VkSemaphoreSignalInfoKHR} instance allocated with {@link BufferUtils}. */
     public static VkSemaphoreSignalInfoKHR create() {
-        ByteBuffer container = BufferUtils.createByteBuffer(SIZEOF);
+        var container = BufferUtils.createByteBuffer(SIZEOF);
         return new VkSemaphoreSignalInfoKHR(memAddress(container), container);
     }
 
@@ -141,7 +139,7 @@ public class VkSemaphoreSignalInfoKHR extends VkSemaphoreSignalInfo {
      * @param capacity the buffer capacity
      */
     public static VkSemaphoreSignalInfoKHR.Buffer create(int capacity) {
-        ByteBuffer container = __create(capacity, SIZEOF);
+        var container = __create(capacity, SIZEOF);
         return new Buffer(memAddress(container), container, -1, 0, capacity, capacity);
     }
 

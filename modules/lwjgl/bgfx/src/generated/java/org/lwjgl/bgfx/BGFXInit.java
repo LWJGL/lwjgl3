@@ -13,7 +13,6 @@ import org.lwjgl.*;
 import org.lwjgl.system.*;
 
 import static org.lwjgl.system.MemoryUtil.*;
-import static org.lwjgl.system.MemoryStack.*;
 
 /**
  * <pre><code>
@@ -63,7 +62,7 @@ public class BGFXInit extends Struct<BGFXInit> implements NativeResource {
         BGFXResolution.createSafe(NULL);
         BGFXInitLimits.createSafe(NULL);
 
-        Layout layout = __struct(
+        var layout = __struct(
             __member(4),
             __member(2),
             __member(2),
@@ -113,51 +112,39 @@ public class BGFXInit extends Struct<BGFXInit> implements NativeResource {
      * <p>The created instance holds a strong reference to the container object.</p>
      */
     public BGFXInit(ByteBuffer container) {
-        super(memAddress(container), __checkContainer(container, SIZEOF));
+        __checkContainer(container, SIZEOF);
+        super(memAddress(container), container);
     }
 
     @Override
     public int sizeof() { return SIZEOF; }
 
     /** @return the value of the {@code type} field. */
-    @NativeType("bgfx_renderer_type_t")
-    public int type() { return ntype(address()); }
+    public @NativeType("bgfx_renderer_type_t") int type() { return ntype(address()); }
     /** @return the value of the {@code vendorId} field. */
-    @NativeType("uint16_t")
-    public short vendorId() { return nvendorId(address()); }
+    public @NativeType("uint16_t") short vendorId() { return nvendorId(address()); }
     /** @return the value of the {@code deviceId} field. */
-    @NativeType("uint16_t")
-    public short deviceId() { return ndeviceId(address()); }
+    public @NativeType("uint16_t") short deviceId() { return ndeviceId(address()); }
     /** @return the value of the {@code capabilities} field. */
-    @NativeType("uint64_t")
-    public long capabilities() { return ncapabilities(address()); }
+    public @NativeType("uint64_t") long capabilities() { return ncapabilities(address()); }
     /** @return the value of the {@code debug} field. */
-    @NativeType("bool")
-    public boolean debug() { return ndebug(address()); }
+    public @NativeType("bool") boolean debug() { return ndebug(address()); }
     /** @return the value of the {@code profile} field. */
-    @NativeType("bool")
-    public boolean profile() { return nprofile(address()); }
+    public @NativeType("bool") boolean profile() { return nprofile(address()); }
     /** @return the value of the {@code fallback} field. */
-    @NativeType("bool")
-    public boolean fallback() { return nfallback(address()); }
+    public @NativeType("bool") boolean fallback() { return nfallback(address()); }
     /** @return the value of the {@code videoDecode} field. */
-    @NativeType("bool")
-    public boolean videoDecode() { return nvideoDecode(address()); }
+    public @NativeType("bool") boolean videoDecode() { return nvideoDecode(address()); }
     /** @return a {@link BGFXPlatformData} view of the {@code platformData} field. */
-    @NativeType("bgfx_platform_data_t")
-    public BGFXPlatformData platformData() { return nplatformData(address()); }
+    public @NativeType("bgfx_platform_data_t") BGFXPlatformData platformData() { return nplatformData(address()); }
     /** @return a {@link BGFXResolution} view of the {@code resolution} field. */
-    @NativeType("bgfx_resolution_t")
-    public BGFXResolution resolution() { return nresolution(address()); }
+    public @NativeType("bgfx_resolution_t") BGFXResolution resolution() { return nresolution(address()); }
     /** @return a {@link BGFXInitLimits} view of the {@code limits} field. */
-    @NativeType("bgfx_init_limits_t")
-    public BGFXInitLimits limits() { return nlimits(address()); }
+    public @NativeType("bgfx_init_limits_t") BGFXInitLimits limits() { return nlimits(address()); }
     /** @return a {@link BGFXCallbackInterface} view of the struct pointed to by the {@code callback} field. */
-    @NativeType("bgfx_callback_interface_t *")
-    public @Nullable BGFXCallbackInterface callback() { return ncallback(address()); }
+    public @Nullable @NativeType("bgfx_callback_interface_t *") BGFXCallbackInterface callback() { return ncallback(address()); }
     /** @return a {@link BGFXAllocatorInterface} view of the struct pointed to by the {@code allocator} field. */
-    @NativeType("bgfx_allocator_interface_t *")
-    public @Nullable BGFXAllocatorInterface allocator() { return nallocator(address()); }
+    public @Nullable @NativeType("bgfx_allocator_interface_t *") BGFXAllocatorInterface allocator() { return nallocator(address()); }
 
     /** Sets the specified value to the {@code type} field. */
     public BGFXInit type(@NativeType("bgfx_renderer_type_t") int value) { ntype(address(), value); return this; }
@@ -221,7 +208,6 @@ public class BGFXInit extends Struct<BGFXInit> implements NativeResource {
         limits(limits);
         callback(callback);
         allocator(allocator);
-
         return this;
     }
 
@@ -251,7 +237,7 @@ public class BGFXInit extends Struct<BGFXInit> implements NativeResource {
 
     /** Returns a new {@code BGFXInit} instance allocated with {@link BufferUtils}. */
     public static BGFXInit create() {
-        ByteBuffer container = BufferUtils.createByteBuffer(SIZEOF);
+        var container = BufferUtils.createByteBuffer(SIZEOF);
         return new BGFXInit(memAddress(container), container);
     }
 
@@ -285,31 +271,31 @@ public class BGFXInit extends Struct<BGFXInit> implements NativeResource {
 
     // -----------------------------------
 
-    /** Unsafe version of {@link #type}. */
+    /** Unsafe version of {@link #type() type}. */
     public static int ntype(long struct) { return memGetInt(struct + BGFXInit.TYPE); }
-    /** Unsafe version of {@link #vendorId}. */
+    /** Unsafe version of {@link #vendorId() vendorId}. */
     public static short nvendorId(long struct) { return memGetShort(struct + BGFXInit.VENDORID); }
-    /** Unsafe version of {@link #deviceId}. */
+    /** Unsafe version of {@link #deviceId() deviceId}. */
     public static short ndeviceId(long struct) { return memGetShort(struct + BGFXInit.DEVICEID); }
-    /** Unsafe version of {@link #capabilities}. */
+    /** Unsafe version of {@link #capabilities() capabilities}. */
     public static long ncapabilities(long struct) { return memGetLong(struct + BGFXInit.CAPABILITIES); }
-    /** Unsafe version of {@link #debug}. */
+    /** Unsafe version of {@link #debug() debug}. */
     public static boolean ndebug(long struct) { return memGetByte(struct + BGFXInit.DEBUG) != 0; }
-    /** Unsafe version of {@link #profile}. */
+    /** Unsafe version of {@link #profile() profile}. */
     public static boolean nprofile(long struct) { return memGetByte(struct + BGFXInit.PROFILE) != 0; }
-    /** Unsafe version of {@link #fallback}. */
+    /** Unsafe version of {@link #fallback() fallback}. */
     public static boolean nfallback(long struct) { return memGetByte(struct + BGFXInit.FALLBACK) != 0; }
-    /** Unsafe version of {@link #videoDecode}. */
+    /** Unsafe version of {@link #videoDecode() videoDecode}. */
     public static boolean nvideoDecode(long struct) { return memGetByte(struct + BGFXInit.VIDEODECODE) != 0; }
-    /** Unsafe version of {@link #platformData}. */
+    /** Unsafe version of {@link #platformData() platformData}. */
     public static BGFXPlatformData nplatformData(long struct) { return BGFXPlatformData.create(struct + BGFXInit.PLATFORMDATA); }
-    /** Unsafe version of {@link #resolution}. */
+    /** Unsafe version of {@link #resolution() resolution}. */
     public static BGFXResolution nresolution(long struct) { return BGFXResolution.create(struct + BGFXInit.RESOLUTION); }
-    /** Unsafe version of {@link #limits}. */
+    /** Unsafe version of {@link #limits() limits}. */
     public static BGFXInitLimits nlimits(long struct) { return BGFXInitLimits.create(struct + BGFXInit.LIMITS); }
-    /** Unsafe version of {@link #callback}. */
+    /** Unsafe version of {@link #callback() callback}. */
     public static @Nullable BGFXCallbackInterface ncallback(long struct) { return BGFXCallbackInterface.createSafe(memGetAddress(struct + BGFXInit.CALLBACK)); }
-    /** Unsafe version of {@link #allocator}. */
+    /** Unsafe version of {@link #allocator() allocator}. */
     public static @Nullable BGFXAllocatorInterface nallocator(long struct) { return BGFXAllocatorInterface.createSafe(memGetAddress(struct + BGFXInit.ALLOCATOR)); }
 
     /** Unsafe version of {@link #type(int) type}. */
@@ -345,11 +331,11 @@ public class BGFXInit extends Struct<BGFXInit> implements NativeResource {
      * @param struct the struct to validate
      */
     public static void validate(long struct) {
-        long callback = memGetAddress(struct + BGFXInit.CALLBACK);
+        var callback = memGetAddress(struct + BGFXInit.CALLBACK);
         if (callback != NULL) {
             BGFXCallbackInterface.validate(callback);
         }
-        long allocator = memGetAddress(struct + BGFXInit.ALLOCATOR);
+        var allocator = memGetAddress(struct + BGFXInit.ALLOCATOR);
         if (allocator != NULL) {
             BGFXAllocatorInterface.validate(allocator);
         }

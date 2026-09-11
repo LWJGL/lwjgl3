@@ -8,47 +8,36 @@ package org.lwjgl.glfw;
 import org.jspecify.annotations.*;
 
 import org.lwjgl.system.*;
-
-import static org.lwjgl.system.MemoryUtil.*;
+import org.lwjgl.system.ffm.*;
 
 import static org.lwjgl.glfw.GLFW.*;
+import static org.lwjgl.system.MemoryUtil.*;
+import static org.lwjgl.system.ffm.FFM.*;
 
 /** Callback function: {@link #invoke GLFWwindowsizefun} */
-public abstract class GLFWWindowSizeCallback extends Callback implements GLFWWindowSizeCallbackI {
+@FunctionalInterface
+@NativeType("GLFWwindowsizefun")
+public interface GLFWWindowSizeCallback extends Callback {
 
-    /**
-     * Creates a {@code GLFWWindowSizeCallback} instance from the specified function pointer.
-     *
-     * @return the new {@code GLFWWindowSizeCallback}
-     */
-    public static GLFWWindowSizeCallback create(long functionPointer) { return create(Callback.get(functionPointer), functionPointer); }
+    UpcallBinder<GLFWWindowSizeCallback> $ = ffmUpcall(GLFWWindowSizeCallback.class, GLFW.LazyInit.BINDER_CONFIG);
+
+    @Override
+    default UpcallBinder<GLFWWindowSizeCallback> binder() { return $; }
+
+    /** Creates a {@code GLFWWindowSizeCallback} instance from the specified function pointer. */
+    static GLFWWindowSizeCallback create(long functionPointer) { return $.container(Upcalls.get(functionPointer), functionPointer); }
 
     /** Like {@link #create(long) create}, but returns {@code null} if {@code functionPointer} is {@code NULL}. */
-    public static @Nullable GLFWWindowSizeCallback createSafe(long functionPointer) { return functionPointer == NULL ? null : create(functionPointer); }
+    static @Nullable GLFWWindowSizeCallback createSafe(long functionPointer) { return functionPointer == NULL ? null : create(functionPointer); }
 
-    /** Creates a {@code GLFWWindowSizeCallback} instance that delegates to the specified {@code GLFWWindowSizeCallbackI} instance. */
-    public static GLFWWindowSizeCallback create(GLFWWindowSizeCallbackI instance) { return create(instance, instance.address()); }
+    /** Creates a {@code GLFWWindowSizeCallback} instance that delegates to the specified callback. */
+    static GLFWWindowSizeCallback create(GLFWWindowSizeCallback instance) { return $.container(instance, instance.address()); }
 
-    private static GLFWWindowSizeCallback create(GLFWWindowSizeCallbackI instance, long functionPointer) {
-        return instance instanceof GLFWWindowSizeCallback
-            ? (GLFWWindowSizeCallback)instance
-            : new GLFWWindowSizeCallback(functionPointer) {
-                @Override public void invoke(long window, int width, int height) {
-                    instance.invoke(window, width, height);
-                }
-            };
-    }
-
-    protected GLFWWindowSizeCallback() {
-        super(DESCRIPTOR);
-    }
-
-    GLFWWindowSizeCallback(long functionPointer) {
-        super(functionPointer);
-    }
+    /** {@code void (* GLFWwindowsizefun) (GLFWwindow * window, int width, int height)} */
+    void invoke(@FFMPointer @NativeType("GLFWwindow *") long window, int width, int height);
 
     /** See {@link GLFW#glfwSetWindowSizeCallback SetWindowSizeCallback}. */
-    public GLFWWindowSizeCallback set(long window) {
+    default GLFWWindowSizeCallback set(long window) {
         glfwSetWindowSizeCallback(window, this);
         return this;
     }

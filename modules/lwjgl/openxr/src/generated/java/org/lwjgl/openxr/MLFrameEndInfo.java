@@ -13,9 +13,9 @@ public final class MLFrameEndInfo {
 
     public static final int XR_TYPE_FRAME_END_INFO_ML = 1000135000;
 
-    public static final int
-        XR_FRAME_END_INFO_PROTECTED_BIT_ML = 0x1,
-        XR_FRAME_END_INFO_VIGNETTE_BIT_ML  = 0x2;
+    public static final long
+        XR_FRAME_END_INFO_PROTECTED_BIT_ML = 0x1L,
+        XR_FRAME_END_INFO_VIGNETTE_BIT_ML  = 0x2L;
 
     private MLFrameEndInfo() {}
 

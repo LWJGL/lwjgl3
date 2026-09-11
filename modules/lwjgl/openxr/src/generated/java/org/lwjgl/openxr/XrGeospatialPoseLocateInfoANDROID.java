@@ -14,7 +14,6 @@ import org.lwjgl.system.*;
 
 import static org.lwjgl.system.Checks.*;
 import static org.lwjgl.system.MemoryUtil.*;
-import static org.lwjgl.system.MemoryStack.*;
 
 /**
  * <pre><code>
@@ -45,7 +44,7 @@ public class XrGeospatialPoseLocateInfoANDROID extends Struct<XrGeospatialPoseLo
     static {
         XrGeospatialPoseANDROID.createSafe(NULL);
 
-        Layout layout = __struct(
+        var layout = __struct(
             __member(4),
             __member(POINTER_SIZE),
             __member(POINTER_SIZE),
@@ -79,24 +78,21 @@ public class XrGeospatialPoseLocateInfoANDROID extends Struct<XrGeospatialPoseLo
      * <p>The created instance holds a strong reference to the container object.</p>
      */
     public XrGeospatialPoseLocateInfoANDROID(ByteBuffer container) {
-        super(memAddress(container), __checkContainer(container, SIZEOF));
+        __checkContainer(container, SIZEOF);
+        super(memAddress(container), container);
     }
 
     @Override
     public int sizeof() { return SIZEOF; }
 
     /** @return the value of the {@code type} field. */
-    @NativeType("XrStructureType")
-    public int type() { return ntype(address()); }
+    public @NativeType("XrStructureType") int type() { return ntype(address()); }
     /** @return the value of the {@code next} field. */
-    @NativeType("void const *")
-    public long next() { return nnext(address()); }
+    public @NativeType("void const *") long next() { return nnext(address()); }
     /** @return the value of the {@code space} field. */
-    @NativeType("XrSpace")
-    public long space() { return nspace(address()); }
+    public @NativeType("XrSpace") long space() { return nspace(address()); }
     /** @return the value of the {@code time} field. */
-    @NativeType("XrTime")
-    public long time() { return ntime(address()); }
+    public @NativeType("XrTime") long time() { return ntime(address()); }
     /** @return a {@link XrGeospatialPoseANDROID} view of the {@code geospatialPose} field. */
     public XrGeospatialPoseANDROID geospatialPose() { return ngeospatialPose(address()); }
 
@@ -128,7 +124,6 @@ public class XrGeospatialPoseLocateInfoANDROID extends Struct<XrGeospatialPoseLo
         space(space);
         time(time);
         geospatialPose(geospatialPose);
-
         return this;
     }
 
@@ -158,7 +153,7 @@ public class XrGeospatialPoseLocateInfoANDROID extends Struct<XrGeospatialPoseLo
 
     /** Returns a new {@code XrGeospatialPoseLocateInfoANDROID} instance allocated with {@link BufferUtils}. */
     public static XrGeospatialPoseLocateInfoANDROID create() {
-        ByteBuffer container = BufferUtils.createByteBuffer(SIZEOF);
+        var container = BufferUtils.createByteBuffer(SIZEOF);
         return new XrGeospatialPoseLocateInfoANDROID(memAddress(container), container);
     }
 
@@ -196,7 +191,7 @@ public class XrGeospatialPoseLocateInfoANDROID extends Struct<XrGeospatialPoseLo
      * @param capacity the buffer capacity
      */
     public static XrGeospatialPoseLocateInfoANDROID.Buffer create(int capacity) {
-        ByteBuffer container = __create(capacity, SIZEOF);
+        var container = __create(capacity, SIZEOF);
         return new Buffer(memAddress(container), container, -1, 0, capacity, capacity);
     }
 
@@ -255,15 +250,15 @@ public class XrGeospatialPoseLocateInfoANDROID extends Struct<XrGeospatialPoseLo
 
     // -----------------------------------
 
-    /** Unsafe version of {@link #type}. */
+    /** Unsafe version of {@link #type() type}. */
     public static int ntype(long struct) { return memGetInt(struct + XrGeospatialPoseLocateInfoANDROID.TYPE); }
-    /** Unsafe version of {@link #next}. */
+    /** Unsafe version of {@link #next() next}. */
     public static long nnext(long struct) { return memGetAddress(struct + XrGeospatialPoseLocateInfoANDROID.NEXT); }
-    /** Unsafe version of {@link #space}. */
+    /** Unsafe version of {@link #space() space}. */
     public static long nspace(long struct) { return memGetAddress(struct + XrGeospatialPoseLocateInfoANDROID.SPACE); }
-    /** Unsafe version of {@link #time}. */
+    /** Unsafe version of {@link #time() time}. */
     public static long ntime(long struct) { return memGetLong(struct + XrGeospatialPoseLocateInfoANDROID.TIME); }
-    /** Unsafe version of {@link #geospatialPose}. */
+    /** Unsafe version of {@link #geospatialPose() geospatialPose}. */
     public static XrGeospatialPoseANDROID ngeospatialPose(long struct) { return XrGeospatialPoseANDROID.create(struct + XrGeospatialPoseLocateInfoANDROID.GEOSPATIALPOSE); }
 
     /** Unsafe version of {@link #type(int) type}. */
@@ -330,17 +325,13 @@ public class XrGeospatialPoseLocateInfoANDROID extends Struct<XrGeospatialPoseLo
         }
 
         /** @return the value of the {@code type} field. */
-        @NativeType("XrStructureType")
-        public int type() { return XrGeospatialPoseLocateInfoANDROID.ntype(address()); }
+        public @NativeType("XrStructureType") int type() { return XrGeospatialPoseLocateInfoANDROID.ntype(address()); }
         /** @return the value of the {@code next} field. */
-        @NativeType("void const *")
-        public long next() { return XrGeospatialPoseLocateInfoANDROID.nnext(address()); }
+        public @NativeType("void const *") long next() { return XrGeospatialPoseLocateInfoANDROID.nnext(address()); }
         /** @return the value of the {@code space} field. */
-        @NativeType("XrSpace")
-        public long space() { return XrGeospatialPoseLocateInfoANDROID.nspace(address()); }
+        public @NativeType("XrSpace") long space() { return XrGeospatialPoseLocateInfoANDROID.nspace(address()); }
         /** @return the value of the {@code time} field. */
-        @NativeType("XrTime")
-        public long time() { return XrGeospatialPoseLocateInfoANDROID.ntime(address()); }
+        public @NativeType("XrTime") long time() { return XrGeospatialPoseLocateInfoANDROID.ntime(address()); }
         /** @return a {@link XrGeospatialPoseANDROID} view of the {@code geospatialPose} field. */
         public XrGeospatialPoseANDROID geospatialPose() { return XrGeospatialPoseLocateInfoANDROID.ngeospatialPose(address()); }
 

@@ -34,7 +34,7 @@ public class hwloc_location_u extends Struct<hwloc_location_u> {
         OBJECT;
 
     static {
-        Layout layout = __union(
+        var layout = __union(
             __member(POINTER_SIZE),
             __member(POINTER_SIZE)
         );
@@ -62,18 +62,17 @@ public class hwloc_location_u extends Struct<hwloc_location_u> {
      * <p>The created instance holds a strong reference to the container object.</p>
      */
     public hwloc_location_u(ByteBuffer container) {
-        super(memAddress(container), __checkContainer(container, SIZEOF));
+        __checkContainer(container, SIZEOF);
+        super(memAddress(container), container);
     }
 
     @Override
     public int sizeof() { return SIZEOF; }
 
     /** @return the value of the {@code cpuset} field. */
-    @NativeType("hwloc_cpuset_t")
-    public long cpuset() { return ncpuset(address()); }
+    public @NativeType("hwloc_cpuset_t") long cpuset() { return ncpuset(address()); }
     /** @return a {@link hwloc_obj} view of the struct pointed to by the {@code object} field. */
-    @NativeType("hwloc_obj_t")
-    public hwloc_obj object() { return nobject(address()); }
+    public @NativeType("hwloc_obj_t") hwloc_obj object() { return nobject(address()); }
 
     // -----------------------------------
 
@@ -104,9 +103,9 @@ public class hwloc_location_u extends Struct<hwloc_location_u> {
 
     // -----------------------------------
 
-    /** Unsafe version of {@link #cpuset}. */
+    /** Unsafe version of {@link #cpuset() cpuset}. */
     public static long ncpuset(long struct) { return memGetAddress(struct + hwloc_location_u.CPUSET); }
-    /** Unsafe version of {@link #object}. */
+    /** Unsafe version of {@link #object() object}. */
     public static hwloc_obj nobject(long struct) { return hwloc_obj.create(memGetAddress(struct + hwloc_location_u.OBJECT)); }
 
     // -----------------------------------
@@ -153,11 +152,9 @@ public class hwloc_location_u extends Struct<hwloc_location_u> {
         }
 
         /** @return the value of the {@code cpuset} field. */
-        @NativeType("hwloc_cpuset_t")
-        public long cpuset() { return hwloc_location_u.ncpuset(address()); }
+        public @NativeType("hwloc_cpuset_t") long cpuset() { return hwloc_location_u.ncpuset(address()); }
         /** @return a {@link hwloc_obj} view of the struct pointed to by the {@code object} field. */
-        @NativeType("hwloc_obj_t")
-        public hwloc_obj object() { return hwloc_location_u.nobject(address()); }
+        public @NativeType("hwloc_obj_t") hwloc_obj object() { return hwloc_location_u.nobject(address()); }
 
     }
 

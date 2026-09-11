@@ -8,41 +8,31 @@ package org.lwjgl.opencl;
 import org.jspecify.annotations.*;
 
 import org.lwjgl.system.*;
+import org.lwjgl.system.ffm.*;
 
 import static org.lwjgl.system.MemoryUtil.*;
+import static org.lwjgl.system.ffm.FFM.*;
 
 /** Callback function: {@link #invoke (* anonymous)} */
-public abstract class CLProgramReleaseCallback extends Callback implements CLProgramReleaseCallbackI {
+@FunctionalInterface
+@NativeType("void (*) (cl_program, void *)")
+public interface CLProgramReleaseCallback extends Callback {
 
-    /**
-     * Creates a {@code CLProgramReleaseCallback} instance from the specified function pointer.
-     *
-     * @return the new {@code CLProgramReleaseCallback}
-     */
-    public static CLProgramReleaseCallback create(long functionPointer) { return create(Callback.get(functionPointer), functionPointer); }
+    UpcallBinder<CLProgramReleaseCallback> $ = ffmUpcall(CLProgramReleaseCallback.class, CL.LazyInit.BINDER_CONFIG);
+
+    @Override
+    default UpcallBinder<CLProgramReleaseCallback> binder() { return $; }
+
+    /** Creates a {@code CLProgramReleaseCallback} instance from the specified function pointer. */
+    static CLProgramReleaseCallback create(long functionPointer) { return $.container(Upcalls.get(functionPointer), functionPointer); }
 
     /** Like {@link #create(long) create}, but returns {@code null} if {@code functionPointer} is {@code NULL}. */
-    public static @Nullable CLProgramReleaseCallback createSafe(long functionPointer) { return functionPointer == NULL ? null : create(functionPointer); }
+    static @Nullable CLProgramReleaseCallback createSafe(long functionPointer) { return functionPointer == NULL ? null : create(functionPointer); }
 
-    /** Creates a {@code CLProgramReleaseCallback} instance that delegates to the specified {@code CLProgramReleaseCallbackI} instance. */
-    public static CLProgramReleaseCallback create(CLProgramReleaseCallbackI instance) { return create(instance, instance.address()); }
+    /** Creates a {@code CLProgramReleaseCallback} instance that delegates to the specified callback. */
+    static CLProgramReleaseCallback create(CLProgramReleaseCallback instance) { return $.container(instance, instance.address()); }
 
-    private static CLProgramReleaseCallback create(CLProgramReleaseCallbackI instance, long functionPointer) {
-        return instance instanceof CLProgramReleaseCallback
-            ? (CLProgramReleaseCallback)instance
-            : new CLProgramReleaseCallback(functionPointer) {
-                @Override public void invoke(long program, long user_data) {
-                    instance.invoke(program, user_data);
-                }
-            };
-    }
-
-    protected CLProgramReleaseCallback() {
-        super(DESCRIPTOR);
-    }
-
-    CLProgramReleaseCallback(long functionPointer) {
-        super(functionPointer);
-    }
+    /** {@code void (*) (cl_program program, void * user_data)} */
+    void invoke(@FFMPointer @NativeType("cl_program") long program, @FFMPointer @NativeType("void *") long user_data);
 
 }

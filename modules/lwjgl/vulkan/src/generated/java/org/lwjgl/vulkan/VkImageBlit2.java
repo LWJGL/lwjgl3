@@ -14,7 +14,6 @@ import org.lwjgl.system.*;
 
 import static org.lwjgl.system.Checks.*;
 import static org.lwjgl.system.MemoryUtil.*;
-import static org.lwjgl.system.MemoryStack.*;
 
 /**
  * <pre><code>
@@ -48,7 +47,7 @@ public class VkImageBlit2 extends Struct<VkImageBlit2> implements NativeResource
         VkImageSubresourceLayers.createSafe(NULL);
         VkOffset3D.createSafe(NULL);
 
-        Layout layout = __struct(
+        var layout = __struct(
             __member(4),
             __member(POINTER_SIZE),
             __member(VkImageSubresourceLayers.SIZEOF, VkImageSubresourceLayers.ALIGNOF),
@@ -84,30 +83,27 @@ public class VkImageBlit2 extends Struct<VkImageBlit2> implements NativeResource
      * <p>The created instance holds a strong reference to the container object.</p>
      */
     public VkImageBlit2(ByteBuffer container) {
-        super(memAddress(container), __checkContainer(container, SIZEOF));
+        __checkContainer(container, SIZEOF);
+        super(memAddress(container), container);
     }
 
     @Override
     public int sizeof() { return SIZEOF; }
 
     /** @return the value of the {@code sType} field. */
-    @NativeType("VkStructureType")
-    public int sType() { return nsType(address()); }
+    public @NativeType("VkStructureType") int sType() { return nsType(address()); }
     /** @return the value of the {@code pNext} field. */
-    @NativeType("void const *")
-    public long pNext() { return npNext(address()); }
+    public @NativeType("void const *") long pNext() { return npNext(address()); }
     /** @return a {@link VkImageSubresourceLayers} view of the {@code srcSubresource} field. */
     public VkImageSubresourceLayers srcSubresource() { return nsrcSubresource(address()); }
     /** @return a {@link VkOffset3D}.Buffer view of the {@code srcOffsets} field. */
-    @NativeType("VkOffset3D[2]")
-    public VkOffset3D.Buffer srcOffsets() { return nsrcOffsets(address()); }
+    public @NativeType("VkOffset3D[2]") VkOffset3D.Buffer srcOffsets() { return nsrcOffsets(address()); }
     /** @return a {@link VkOffset3D} view of the struct at the specified index of the {@code srcOffsets} field. */
     public VkOffset3D srcOffsets(int index) { return nsrcOffsets(address(), index); }
     /** @return a {@link VkImageSubresourceLayers} view of the {@code dstSubresource} field. */
     public VkImageSubresourceLayers dstSubresource() { return ndstSubresource(address()); }
     /** @return a {@link VkOffset3D}.Buffer view of the {@code dstOffsets} field. */
-    @NativeType("VkOffset3D[2]")
-    public VkOffset3D.Buffer dstOffsets() { return ndstOffsets(address()); }
+    public @NativeType("VkOffset3D[2]") VkOffset3D.Buffer dstOffsets() { return ndstOffsets(address()); }
     /** @return a {@link VkOffset3D} view of the struct at the specified index of the {@code dstOffsets} field. */
     public VkOffset3D dstOffsets(int index) { return ndstOffsets(address(), index); }
 
@@ -159,7 +155,6 @@ public class VkImageBlit2 extends Struct<VkImageBlit2> implements NativeResource
         srcOffsets(srcOffsets);
         dstSubresource(dstSubresource);
         dstOffsets(dstOffsets);
-
         return this;
     }
 
@@ -189,7 +184,7 @@ public class VkImageBlit2 extends Struct<VkImageBlit2> implements NativeResource
 
     /** Returns a new {@code VkImageBlit2} instance allocated with {@link BufferUtils}. */
     public static VkImageBlit2 create() {
-        ByteBuffer container = BufferUtils.createByteBuffer(SIZEOF);
+        var container = BufferUtils.createByteBuffer(SIZEOF);
         return new VkImageBlit2(memAddress(container), container);
     }
 
@@ -227,7 +222,7 @@ public class VkImageBlit2 extends Struct<VkImageBlit2> implements NativeResource
      * @param capacity the buffer capacity
      */
     public static VkImageBlit2.Buffer create(int capacity) {
-        ByteBuffer container = __create(capacity, SIZEOF);
+        var container = __create(capacity, SIZEOF);
         return new Buffer(memAddress(container), container, -1, 0, capacity, capacity);
     }
 
@@ -286,26 +281,22 @@ public class VkImageBlit2 extends Struct<VkImageBlit2> implements NativeResource
 
     // -----------------------------------
 
-    /** Unsafe version of {@link #sType}. */
+    /** Unsafe version of {@link #sType() sType}. */
     public static int nsType(long struct) { return memGetInt(struct + VkImageBlit2.STYPE); }
-    /** Unsafe version of {@link #pNext}. */
+    /** Unsafe version of {@link #pNext() pNext}. */
     public static long npNext(long struct) { return memGetAddress(struct + VkImageBlit2.PNEXT); }
-    /** Unsafe version of {@link #srcSubresource}. */
+    /** Unsafe version of {@link #srcSubresource() srcSubresource}. */
     public static VkImageSubresourceLayers nsrcSubresource(long struct) { return VkImageSubresourceLayers.create(struct + VkImageBlit2.SRCSUBRESOURCE); }
-    /** Unsafe version of {@link #srcOffsets}. */
+    /** Unsafe version of {@link #srcOffsets() srcOffsets}. */
     public static VkOffset3D.Buffer nsrcOffsets(long struct) { return VkOffset3D.create(struct + VkImageBlit2.SRCOFFSETS, 2); }
     /** Unsafe version of {@link #srcOffsets(int) srcOffsets}. */
-    public static VkOffset3D nsrcOffsets(long struct, int index) {
-        return VkOffset3D.create(struct + VkImageBlit2.SRCOFFSETS + check(index, 2) * VkOffset3D.SIZEOF);
-    }
-    /** Unsafe version of {@link #dstSubresource}. */
+    public static VkOffset3D nsrcOffsets(long struct, int index) { return VkOffset3D.create(struct + VkImageBlit2.SRCOFFSETS + check(index, 2) * VkOffset3D.SIZEOF); }
+    /** Unsafe version of {@link #dstSubresource() dstSubresource}. */
     public static VkImageSubresourceLayers ndstSubresource(long struct) { return VkImageSubresourceLayers.create(struct + VkImageBlit2.DSTSUBRESOURCE); }
-    /** Unsafe version of {@link #dstOffsets}. */
+    /** Unsafe version of {@link #dstOffsets() dstOffsets}. */
     public static VkOffset3D.Buffer ndstOffsets(long struct) { return VkOffset3D.create(struct + VkImageBlit2.DSTOFFSETS, 2); }
     /** Unsafe version of {@link #dstOffsets(int) dstOffsets}. */
-    public static VkOffset3D ndstOffsets(long struct, int index) {
-        return VkOffset3D.create(struct + VkImageBlit2.DSTOFFSETS + check(index, 2) * VkOffset3D.SIZEOF);
-    }
+    public static VkOffset3D ndstOffsets(long struct, int index) { return VkOffset3D.create(struct + VkImageBlit2.DSTOFFSETS + check(index, 2) * VkOffset3D.SIZEOF); }
 
     /** Unsafe version of {@link #sType(int) sType}. */
     public static void nsType(long struct, int value) { memPutInt(struct + VkImageBlit2.STYPE, value); }
@@ -315,24 +306,24 @@ public class VkImageBlit2 extends Struct<VkImageBlit2> implements NativeResource
     public static void nsrcSubresource(long struct, VkImageSubresourceLayers value) { memCopy(value.address(), struct + VkImageBlit2.SRCSUBRESOURCE, VkImageSubresourceLayers.SIZEOF); }
     /** Unsafe version of {@link #srcOffsets(VkOffset3D.Buffer) srcOffsets}. */
     public static void nsrcOffsets(long struct, VkOffset3D.Buffer value) {
-        if (CHECKS) { checkGT(value, 2); }
+        if (CHECKS) {
+            checkGT(value, 2);
+        }
         memCopy(value.address(), struct + VkImageBlit2.SRCOFFSETS, value.remaining() * VkOffset3D.SIZEOF);
     }
     /** Unsafe version of {@link #srcOffsets(int, VkOffset3D) srcOffsets}. */
-    public static void nsrcOffsets(long struct, int index, VkOffset3D value) {
-        memCopy(value.address(), struct + VkImageBlit2.SRCOFFSETS + check(index, 2) * VkOffset3D.SIZEOF, VkOffset3D.SIZEOF);
-    }
+    public static void nsrcOffsets(long struct, int index, VkOffset3D value) { memCopy(value.address(), struct + VkImageBlit2.SRCOFFSETS + check(index, 2) * VkOffset3D.SIZEOF, VkOffset3D.SIZEOF); }
     /** Unsafe version of {@link #dstSubresource(VkImageSubresourceLayers) dstSubresource}. */
     public static void ndstSubresource(long struct, VkImageSubresourceLayers value) { memCopy(value.address(), struct + VkImageBlit2.DSTSUBRESOURCE, VkImageSubresourceLayers.SIZEOF); }
     /** Unsafe version of {@link #dstOffsets(VkOffset3D.Buffer) dstOffsets}. */
     public static void ndstOffsets(long struct, VkOffset3D.Buffer value) {
-        if (CHECKS) { checkGT(value, 2); }
+        if (CHECKS) {
+            checkGT(value, 2);
+        }
         memCopy(value.address(), struct + VkImageBlit2.DSTOFFSETS, value.remaining() * VkOffset3D.SIZEOF);
     }
     /** Unsafe version of {@link #dstOffsets(int, VkOffset3D) dstOffsets}. */
-    public static void ndstOffsets(long struct, int index, VkOffset3D value) {
-        memCopy(value.address(), struct + VkImageBlit2.DSTOFFSETS + check(index, 2) * VkOffset3D.SIZEOF, VkOffset3D.SIZEOF);
-    }
+    public static void ndstOffsets(long struct, int index, VkOffset3D value) { memCopy(value.address(), struct + VkImageBlit2.DSTOFFSETS + check(index, 2) * VkOffset3D.SIZEOF, VkOffset3D.SIZEOF); }
 
     // -----------------------------------
 
@@ -378,23 +369,19 @@ public class VkImageBlit2 extends Struct<VkImageBlit2> implements NativeResource
         }
 
         /** @return the value of the {@code sType} field. */
-        @NativeType("VkStructureType")
-        public int sType() { return VkImageBlit2.nsType(address()); }
+        public @NativeType("VkStructureType") int sType() { return VkImageBlit2.nsType(address()); }
         /** @return the value of the {@code pNext} field. */
-        @NativeType("void const *")
-        public long pNext() { return VkImageBlit2.npNext(address()); }
+        public @NativeType("void const *") long pNext() { return VkImageBlit2.npNext(address()); }
         /** @return a {@link VkImageSubresourceLayers} view of the {@code srcSubresource} field. */
         public VkImageSubresourceLayers srcSubresource() { return VkImageBlit2.nsrcSubresource(address()); }
         /** @return a {@link VkOffset3D}.Buffer view of the {@code srcOffsets} field. */
-        @NativeType("VkOffset3D[2]")
-        public VkOffset3D.Buffer srcOffsets() { return VkImageBlit2.nsrcOffsets(address()); }
+        public @NativeType("VkOffset3D[2]") VkOffset3D.Buffer srcOffsets() { return VkImageBlit2.nsrcOffsets(address()); }
         /** @return a {@link VkOffset3D} view of the struct at the specified index of the {@code srcOffsets} field. */
         public VkOffset3D srcOffsets(int index) { return VkImageBlit2.nsrcOffsets(address(), index); }
         /** @return a {@link VkImageSubresourceLayers} view of the {@code dstSubresource} field. */
         public VkImageSubresourceLayers dstSubresource() { return VkImageBlit2.ndstSubresource(address()); }
         /** @return a {@link VkOffset3D}.Buffer view of the {@code dstOffsets} field. */
-        @NativeType("VkOffset3D[2]")
-        public VkOffset3D.Buffer dstOffsets() { return VkImageBlit2.ndstOffsets(address()); }
+        public @NativeType("VkOffset3D[2]") VkOffset3D.Buffer dstOffsets() { return VkImageBlit2.ndstOffsets(address()); }
         /** @return a {@link VkOffset3D} view of the struct at the specified index of the {@code dstOffsets} field. */
         public VkOffset3D dstOffsets(int index) { return VkImageBlit2.ndstOffsets(address(), index); }
 

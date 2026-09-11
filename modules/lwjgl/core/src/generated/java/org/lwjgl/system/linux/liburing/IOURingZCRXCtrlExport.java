@@ -14,7 +14,6 @@ import org.lwjgl.system.*;
 
 import static org.lwjgl.system.Checks.*;
 import static org.lwjgl.system.MemoryUtil.*;
-import static org.lwjgl.system.MemoryStack.*;
 
 /**
  * <pre>{@code
@@ -38,7 +37,7 @@ public class IOURingZCRXCtrlExport extends Struct<IOURingZCRXCtrlExport> impleme
         __RESV1;
 
     static {
-        Layout layout = __struct(
+        var layout = __struct(
             __member(4),
             __array(4, 11)
         );
@@ -66,15 +65,15 @@ public class IOURingZCRXCtrlExport extends Struct<IOURingZCRXCtrlExport> impleme
      * <p>The created instance holds a strong reference to the container object.</p>
      */
     public IOURingZCRXCtrlExport(ByteBuffer container) {
-        super(memAddress(container), __checkContainer(container, SIZEOF));
+        __checkContainer(container, SIZEOF);
+        super(memAddress(container), container);
     }
 
     @Override
     public int sizeof() { return SIZEOF; }
 
     /** @return the value of the {@code zcrx_fd} field. */
-    @NativeType("__u32")
-    public int zcrx_fd() { return nzcrx_fd(address()); }
+    public @NativeType("__u32") int zcrx_fd() { return nzcrx_fd(address()); }
 
     /** Sets the specified value to the {@code zcrx_fd} field. */
     public IOURingZCRXCtrlExport zcrx_fd(@NativeType("__u32") int value) { nzcrx_fd(address(), value); return this; }
@@ -105,7 +104,7 @@ public class IOURingZCRXCtrlExport extends Struct<IOURingZCRXCtrlExport> impleme
 
     /** Returns a new {@code IOURingZCRXCtrlExport} instance allocated with {@link BufferUtils}. */
     public static IOURingZCRXCtrlExport create() {
-        ByteBuffer container = BufferUtils.createByteBuffer(SIZEOF);
+        var container = BufferUtils.createByteBuffer(SIZEOF);
         return new IOURingZCRXCtrlExport(memAddress(container), container);
     }
 
@@ -143,7 +142,7 @@ public class IOURingZCRXCtrlExport extends Struct<IOURingZCRXCtrlExport> impleme
      * @param capacity the buffer capacity
      */
     public static IOURingZCRXCtrlExport.Buffer create(int capacity) {
-        ByteBuffer container = __create(capacity, SIZEOF);
+        var container = __create(capacity, SIZEOF);
         return new Buffer(memAddress(container), container, -1, 0, capacity, capacity);
     }
 
@@ -202,22 +201,20 @@ public class IOURingZCRXCtrlExport extends Struct<IOURingZCRXCtrlExport> impleme
 
     // -----------------------------------
 
-    /** Unsafe version of {@link #zcrx_fd}. */
+    /** Unsafe version of {@link #zcrx_fd() zcrx_fd}. */
     public static int nzcrx_fd(long struct) { return memGetInt(struct + IOURingZCRXCtrlExport.ZCRX_FD); }
     static IntBuffer n__resv1(long struct) { return memIntBuffer(struct + IOURingZCRXCtrlExport.__RESV1, 11); }
-    static int n__resv1(long struct, int index) {
-        return memGetInt(struct + IOURingZCRXCtrlExport.__RESV1 + check(index, 11) * 4);
-    }
+    static int n__resv1(long struct, int index) { return memGetInt(struct + IOURingZCRXCtrlExport.__RESV1 + check(index, 11) * 4); }
 
     /** Unsafe version of {@link #zcrx_fd(int) zcrx_fd}. */
     public static void nzcrx_fd(long struct, int value) { memPutInt(struct + IOURingZCRXCtrlExport.ZCRX_FD, value); }
     static void n__resv1(long struct, IntBuffer value) {
-        if (CHECKS) { checkGT(value, 11); }
+        if (CHECKS) {
+            checkGT(value, 11);
+        }
         memCopy(memAddress(value), struct + IOURingZCRXCtrlExport.__RESV1, value.remaining() * 4);
     }
-    static void n__resv1(long struct, int index, int value) {
-        memPutInt(struct + IOURingZCRXCtrlExport.__RESV1 + check(index, 11) * 4, value);
-    }
+    static void n__resv1(long struct, int index, int value) { memPutInt(struct + IOURingZCRXCtrlExport.__RESV1 + check(index, 11) * 4, value); }
 
     // -----------------------------------
 
@@ -263,8 +260,7 @@ public class IOURingZCRXCtrlExport extends Struct<IOURingZCRXCtrlExport> impleme
         }
 
         /** @return the value of the {@code zcrx_fd} field. */
-        @NativeType("__u32")
-        public int zcrx_fd() { return IOURingZCRXCtrlExport.nzcrx_fd(address()); }
+        public @NativeType("__u32") int zcrx_fd() { return IOURingZCRXCtrlExport.nzcrx_fd(address()); }
 
         /** Sets the specified value to the {@code zcrx_fd} field. */
         public IOURingZCRXCtrlExport.Buffer zcrx_fd(@NativeType("__u32") int value) { IOURingZCRXCtrlExport.nzcrx_fd(address(), value); return this; }

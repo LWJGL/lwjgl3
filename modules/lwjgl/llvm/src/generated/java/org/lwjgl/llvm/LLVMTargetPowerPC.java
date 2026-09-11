@@ -5,27 +5,22 @@
  */
 package org.lwjgl.llvm;
 
-import org.lwjgl.system.*;
+import org.lwjgl.system.ffm.*;
 
-import static org.lwjgl.system.APIUtil.*;
-import static org.lwjgl.system.JNI.*;
+import static org.lwjgl.system.ffm.FFM.*;
 
 public class LLVMTargetPowerPC {
 
-    /** Contains the function pointers loaded from {@code LLVMCore.getLibrary()}. */
-    public static final class Functions {
+    public static final Binding $ = ffmGenerate(Binding.class, LLVMCore.LIBRARY_CONFIG);
 
-        private Functions() {}
-
-        /** Function address. */
-        public static final long
-            InitializePowerPCTargetInfo   = apiGetFunctionAddress(LLVMCore.getLibrary(), "LLVMInitializePowerPCTargetInfo"),
-            InitializePowerPCTarget       = apiGetFunctionAddress(LLVMCore.getLibrary(), "LLVMInitializePowerPCTarget"),
-            InitializePowerPCTargetMC     = apiGetFunctionAddress(LLVMCore.getLibrary(), "LLVMInitializePowerPCTargetMC"),
-            InitializePowerPCAsmPrinter   = apiGetFunctionAddress(LLVMCore.getLibrary(), "LLVMInitializePowerPCAsmPrinter"),
-            InitializePowerPCAsmParser    = apiGetFunctionAddress(LLVMCore.getLibrary(), "LLVMInitializePowerPCAsmParser"),
-            InitializePowerPCDisassembler = apiGetFunctionAddress(LLVMCore.getLibrary(), "LLVMInitializePowerPCDisassembler");
-
+    @FFMPrefix("LLVM")
+    public interface Binding {
+        void InitializePowerPCTargetInfo();
+        void InitializePowerPCTarget();
+        void InitializePowerPCTargetMC();
+        void InitializePowerPCAsmPrinter();
+        void InitializePowerPCAsmParser();
+        void InitializePowerPCDisassembler();
     }
 
     protected LLVMTargetPowerPC() {
@@ -36,48 +31,42 @@ public class LLVMTargetPowerPC {
 
     /** {@code void LLVMInitializePowerPCTargetInfo(void)} */
     public static void LLVMInitializePowerPCTargetInfo() {
-        long __functionAddress = Functions.InitializePowerPCTargetInfo;
-        invokeV(__functionAddress);
+        $.InitializePowerPCTargetInfo();
     }
 
     // --- [ LLVMInitializePowerPCTarget ] ---
 
     /** {@code void LLVMInitializePowerPCTarget(void)} */
     public static void LLVMInitializePowerPCTarget() {
-        long __functionAddress = Functions.InitializePowerPCTarget;
-        invokeV(__functionAddress);
+        $.InitializePowerPCTarget();
     }
 
     // --- [ LLVMInitializePowerPCTargetMC ] ---
 
     /** {@code void LLVMInitializePowerPCTargetMC(void)} */
     public static void LLVMInitializePowerPCTargetMC() {
-        long __functionAddress = Functions.InitializePowerPCTargetMC;
-        invokeV(__functionAddress);
+        $.InitializePowerPCTargetMC();
     }
 
     // --- [ LLVMInitializePowerPCAsmPrinter ] ---
 
     /** {@code void LLVMInitializePowerPCAsmPrinter(void)} */
     public static void LLVMInitializePowerPCAsmPrinter() {
-        long __functionAddress = Functions.InitializePowerPCAsmPrinter;
-        invokeV(__functionAddress);
+        $.InitializePowerPCAsmPrinter();
     }
 
     // --- [ LLVMInitializePowerPCAsmParser ] ---
 
     /** {@code void LLVMInitializePowerPCAsmParser(void)} */
     public static void LLVMInitializePowerPCAsmParser() {
-        long __functionAddress = Functions.InitializePowerPCAsmParser;
-        invokeV(__functionAddress);
+        $.InitializePowerPCAsmParser();
     }
 
     // --- [ LLVMInitializePowerPCDisassembler ] ---
 
     /** {@code void LLVMInitializePowerPCDisassembler(void)} */
     public static void LLVMInitializePowerPCDisassembler() {
-        long __functionAddress = Functions.InitializePowerPCDisassembler;
-        invokeV(__functionAddress);
+        $.InitializePowerPCDisassembler();
     }
 
 }

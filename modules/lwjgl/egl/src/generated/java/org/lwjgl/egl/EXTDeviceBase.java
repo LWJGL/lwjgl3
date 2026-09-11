@@ -10,10 +10,7 @@ import org.jspecify.annotations.*;
 import java.nio.*;
 
 import org.lwjgl.*;
-
 import org.lwjgl.system.*;
-
-import static org.lwjgl.system.Checks.*;
 
 public class EXTDeviceBase {
 
@@ -35,8 +32,7 @@ public class EXTDeviceBase {
     }
 
     /** {@code EGLBoolean eglQueryDeviceAttribEXT(EGLDeviceEXT device, EGLint attribute, EGLAttrib * value)} */
-    @NativeType("EGLBoolean")
-    public static boolean eglQueryDeviceAttribEXT(@NativeType("EGLDeviceEXT") long device, @NativeType("EGLint") int attribute, @NativeType("EGLAttrib *") PointerBuffer value) {
+    public static @NativeType("EGLBoolean") boolean eglQueryDeviceAttribEXT(@NativeType("EGLDeviceEXT") long device, @NativeType("EGLint") int attribute, @NativeType("EGLAttrib *") PointerBuffer value) {
         return EXTDeviceQuery.eglQueryDeviceAttribEXT(device, attribute, value);
     }
 
@@ -48,8 +44,7 @@ public class EXTDeviceBase {
     }
 
     /** {@code char * eglQueryDeviceStringEXT(EGLDeviceEXT device, EGLint name)} */
-    @NativeType("char *")
-    public static @Nullable String eglQueryDeviceStringEXT(@NativeType("EGLDeviceEXT") long device, @NativeType("EGLint") int name) {
+    public static @Nullable @NativeType("char *") String eglQueryDeviceStringEXT(@NativeType("EGLDeviceEXT") long device, @NativeType("EGLint") int name) {
         return EXTDeviceQuery.eglQueryDeviceStringEXT(device, name);
     }
 
@@ -61,8 +56,7 @@ public class EXTDeviceBase {
     }
 
     /** {@code EGLBoolean eglQueryDisplayAttribEXT(EGLDisplay dpy, EGLint attribute, EGLAttrib * value)} */
-    @NativeType("EGLBoolean")
-    public static boolean eglQueryDisplayAttribEXT(@NativeType("EGLDisplay") long dpy, @NativeType("EGLint") int attribute, @NativeType("EGLAttrib *") PointerBuffer value) {
+    public static @NativeType("EGLBoolean") boolean eglQueryDisplayAttribEXT(@NativeType("EGLDisplay") long dpy, @NativeType("EGLint") int attribute, @NativeType("EGLAttrib *") PointerBuffer value) {
         return EXTDeviceQuery.eglQueryDisplayAttribEXT(dpy, attribute, value);
     }
 
@@ -74,14 +68,7 @@ public class EXTDeviceBase {
     }
 
     /** {@code EGLBoolean eglQueryDevicesEXT(EGLint max_devices, EGLDeviceEXT * devices, EGLint * num_devices)} */
-    @NativeType("EGLBoolean")
-    public static boolean eglQueryDevicesEXT(@NativeType("EGLDeviceEXT *") @Nullable PointerBuffer devices, @NativeType("EGLint *") IntBuffer num_devices) {
-        return EXTDeviceEnumeration.eglQueryDevicesEXT(devices, num_devices);
-    }
-
-    /** {@code EGLBoolean eglQueryDevicesEXT(EGLint max_devices, EGLDeviceEXT * devices, EGLint * num_devices)} */
-    @NativeType("EGLBoolean")
-    public static boolean eglQueryDevicesEXT(@NativeType("EGLDeviceEXT *") @Nullable PointerBuffer devices, @NativeType("EGLint *") int[] num_devices) {
+    public static @NativeType("EGLBoolean") boolean eglQueryDevicesEXT(@Nullable @NativeType("EGLDeviceEXT *") PointerBuffer devices, @NativeType("EGLint *") IntBuffer num_devices) {
         return EXTDeviceEnumeration.eglQueryDevicesEXT(devices, num_devices);
     }
 

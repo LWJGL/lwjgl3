@@ -13,7 +13,6 @@ import org.lwjgl.*;
 import org.lwjgl.system.*;
 
 import static org.lwjgl.system.MemoryUtil.*;
-import static org.lwjgl.system.MemoryStack.*;
 
 /**
  * <pre>{@code
@@ -40,7 +39,7 @@ public class XrSceneCaptureRequestInfoFB extends Struct<XrSceneCaptureRequestInf
         REQUEST;
 
     static {
-        Layout layout = __struct(
+        var layout = __struct(
             __member(4),
             __member(POINTER_SIZE),
             __member(4),
@@ -72,24 +71,21 @@ public class XrSceneCaptureRequestInfoFB extends Struct<XrSceneCaptureRequestInf
      * <p>The created instance holds a strong reference to the container object.</p>
      */
     public XrSceneCaptureRequestInfoFB(ByteBuffer container) {
-        super(memAddress(container), __checkContainer(container, SIZEOF));
+        __checkContainer(container, SIZEOF);
+        super(memAddress(container), container);
     }
 
     @Override
     public int sizeof() { return SIZEOF; }
 
     /** @return the value of the {@code type} field. */
-    @NativeType("XrStructureType")
-    public int type() { return ntype(address()); }
+    public @NativeType("XrStructureType") int type() { return ntype(address()); }
     /** @return the value of the {@code next} field. */
-    @NativeType("void const *")
-    public long next() { return nnext(address()); }
+    public @NativeType("void const *") long next() { return nnext(address()); }
     /** @return the value of the {@code requestByteCount} field. */
-    @NativeType("uint32_t")
-    public int requestByteCount() { return nrequestByteCount(address()); }
+    public @NativeType("uint32_t") int requestByteCount() { return nrequestByteCount(address()); }
     /** @return a {@link ByteBuffer} view of the data pointed to by the {@code request} field. */
-    @NativeType("char const *")
-    public @Nullable ByteBuffer request() { return nrequest(address()); }
+    public @Nullable @NativeType("char const *") ByteBuffer request() { return nrequest(address()); }
 
     /** Sets the specified value to the {@code type} field. */
     public XrSceneCaptureRequestInfoFB type(@NativeType("XrStructureType") int value) { ntype(address(), value); return this; }
@@ -113,7 +109,6 @@ public class XrSceneCaptureRequestInfoFB extends Struct<XrSceneCaptureRequestInf
         next(next);
         requestByteCount(requestByteCount);
         request(request);
-
         return this;
     }
 
@@ -143,7 +138,7 @@ public class XrSceneCaptureRequestInfoFB extends Struct<XrSceneCaptureRequestInf
 
     /** Returns a new {@code XrSceneCaptureRequestInfoFB} instance allocated with {@link BufferUtils}. */
     public static XrSceneCaptureRequestInfoFB create() {
-        ByteBuffer container = BufferUtils.createByteBuffer(SIZEOF);
+        var container = BufferUtils.createByteBuffer(SIZEOF);
         return new XrSceneCaptureRequestInfoFB(memAddress(container), container);
     }
 
@@ -181,7 +176,7 @@ public class XrSceneCaptureRequestInfoFB extends Struct<XrSceneCaptureRequestInf
      * @param capacity the buffer capacity
      */
     public static XrSceneCaptureRequestInfoFB.Buffer create(int capacity) {
-        ByteBuffer container = __create(capacity, SIZEOF);
+        var container = __create(capacity, SIZEOF);
         return new Buffer(memAddress(container), container, -1, 0, capacity, capacity);
     }
 
@@ -240,11 +235,11 @@ public class XrSceneCaptureRequestInfoFB extends Struct<XrSceneCaptureRequestInf
 
     // -----------------------------------
 
-    /** Unsafe version of {@link #type}. */
+    /** Unsafe version of {@link #type() type}. */
     public static int ntype(long struct) { return memGetInt(struct + XrSceneCaptureRequestInfoFB.TYPE); }
-    /** Unsafe version of {@link #next}. */
+    /** Unsafe version of {@link #next() next}. */
     public static long nnext(long struct) { return memGetAddress(struct + XrSceneCaptureRequestInfoFB.NEXT); }
-    /** Unsafe version of {@link #requestByteCount}. */
+    /** Unsafe version of {@link #requestByteCount() requestByteCount}. */
     public static int nrequestByteCount(long struct) { return memGetInt(struct + XrSceneCaptureRequestInfoFB.REQUESTBYTECOUNT); }
     /** Unsafe version of {@link #request() request}. */
     public static @Nullable ByteBuffer nrequest(long struct) { return memByteBufferSafe(memGetAddress(struct + XrSceneCaptureRequestInfoFB.REQUEST), nrequestByteCount(struct)); }
@@ -256,7 +251,12 @@ public class XrSceneCaptureRequestInfoFB extends Struct<XrSceneCaptureRequestInf
     /** Sets the specified value to the {@code requestByteCount} field of the specified {@code struct}. */
     public static void nrequestByteCount(long struct, int value) { memPutInt(struct + XrSceneCaptureRequestInfoFB.REQUESTBYTECOUNT, value); }
     /** Unsafe version of {@link #request(ByteBuffer) request}. */
-    public static void nrequest(long struct, @Nullable ByteBuffer value) { memPutAddress(struct + XrSceneCaptureRequestInfoFB.REQUEST, memAddressSafe(value)); if (value != null) { nrequestByteCount(struct, value.remaining()); } }
+    public static void nrequest(long struct, @Nullable ByteBuffer value) {
+        memPutAddress(struct + XrSceneCaptureRequestInfoFB.REQUEST, memAddressSafe(value));
+        if (value != null) {
+            nrequestByteCount(struct, value.remaining());
+        }
+    }
 
     // -----------------------------------
 
@@ -302,17 +302,13 @@ public class XrSceneCaptureRequestInfoFB extends Struct<XrSceneCaptureRequestInf
         }
 
         /** @return the value of the {@code type} field. */
-        @NativeType("XrStructureType")
-        public int type() { return XrSceneCaptureRequestInfoFB.ntype(address()); }
+        public @NativeType("XrStructureType") int type() { return XrSceneCaptureRequestInfoFB.ntype(address()); }
         /** @return the value of the {@code next} field. */
-        @NativeType("void const *")
-        public long next() { return XrSceneCaptureRequestInfoFB.nnext(address()); }
+        public @NativeType("void const *") long next() { return XrSceneCaptureRequestInfoFB.nnext(address()); }
         /** @return the value of the {@code requestByteCount} field. */
-        @NativeType("uint32_t")
-        public int requestByteCount() { return XrSceneCaptureRequestInfoFB.nrequestByteCount(address()); }
+        public @NativeType("uint32_t") int requestByteCount() { return XrSceneCaptureRequestInfoFB.nrequestByteCount(address()); }
         /** @return a {@link ByteBuffer} view of the data pointed to by the {@code request} field. */
-        @NativeType("char const *")
-        public @Nullable ByteBuffer request() { return XrSceneCaptureRequestInfoFB.nrequest(address()); }
+        public @Nullable @NativeType("char const *") ByteBuffer request() { return XrSceneCaptureRequestInfoFB.nrequest(address()); }
 
         /** Sets the specified value to the {@code type} field. */
         public XrSceneCaptureRequestInfoFB.Buffer type(@NativeType("XrStructureType") int value) { XrSceneCaptureRequestInfoFB.ntype(address(), value); return this; }

@@ -13,7 +13,6 @@ import org.lwjgl.*;
 import org.lwjgl.system.*;
 
 import static org.lwjgl.system.MemoryUtil.*;
-import static org.lwjgl.system.MemoryStack.*;
 
 /**
  * <pre>{@code
@@ -38,7 +37,7 @@ public class XrSessionBeginInfo extends Struct<XrSessionBeginInfo> implements Na
         PRIMARYVIEWCONFIGURATIONTYPE;
 
     static {
-        Layout layout = __struct(
+        var layout = __struct(
             __member(4),
             __member(POINTER_SIZE),
             __member(4)
@@ -68,21 +67,19 @@ public class XrSessionBeginInfo extends Struct<XrSessionBeginInfo> implements Na
      * <p>The created instance holds a strong reference to the container object.</p>
      */
     public XrSessionBeginInfo(ByteBuffer container) {
-        super(memAddress(container), __checkContainer(container, SIZEOF));
+        __checkContainer(container, SIZEOF);
+        super(memAddress(container), container);
     }
 
     @Override
     public int sizeof() { return SIZEOF; }
 
     /** @return the value of the {@code type} field. */
-    @NativeType("XrStructureType")
-    public int type() { return ntype(address()); }
+    public @NativeType("XrStructureType") int type() { return ntype(address()); }
     /** @return the value of the {@code next} field. */
-    @NativeType("void const *")
-    public long next() { return nnext(address()); }
+    public @NativeType("void const *") long next() { return nnext(address()); }
     /** @return the value of the {@code primaryViewConfigurationType} field. */
-    @NativeType("XrViewConfigurationType")
-    public int primaryViewConfigurationType() { return nprimaryViewConfigurationType(address()); }
+    public @NativeType("XrViewConfigurationType") int primaryViewConfigurationType() { return nprimaryViewConfigurationType(address()); }
 
     /** Sets the specified value to the {@code type} field. */
     public XrSessionBeginInfo type(@NativeType("XrStructureType") int value) { ntype(address(), value); return this; }
@@ -104,7 +101,6 @@ public class XrSessionBeginInfo extends Struct<XrSessionBeginInfo> implements Na
         type(type);
         next(next);
         primaryViewConfigurationType(primaryViewConfigurationType);
-
         return this;
     }
 
@@ -134,7 +130,7 @@ public class XrSessionBeginInfo extends Struct<XrSessionBeginInfo> implements Na
 
     /** Returns a new {@code XrSessionBeginInfo} instance allocated with {@link BufferUtils}. */
     public static XrSessionBeginInfo create() {
-        ByteBuffer container = BufferUtils.createByteBuffer(SIZEOF);
+        var container = BufferUtils.createByteBuffer(SIZEOF);
         return new XrSessionBeginInfo(memAddress(container), container);
     }
 
@@ -172,7 +168,7 @@ public class XrSessionBeginInfo extends Struct<XrSessionBeginInfo> implements Na
      * @param capacity the buffer capacity
      */
     public static XrSessionBeginInfo.Buffer create(int capacity) {
-        ByteBuffer container = __create(capacity, SIZEOF);
+        var container = __create(capacity, SIZEOF);
         return new Buffer(memAddress(container), container, -1, 0, capacity, capacity);
     }
 
@@ -231,11 +227,11 @@ public class XrSessionBeginInfo extends Struct<XrSessionBeginInfo> implements Na
 
     // -----------------------------------
 
-    /** Unsafe version of {@link #type}. */
+    /** Unsafe version of {@link #type() type}. */
     public static int ntype(long struct) { return memGetInt(struct + XrSessionBeginInfo.TYPE); }
-    /** Unsafe version of {@link #next}. */
+    /** Unsafe version of {@link #next() next}. */
     public static long nnext(long struct) { return memGetAddress(struct + XrSessionBeginInfo.NEXT); }
-    /** Unsafe version of {@link #primaryViewConfigurationType}. */
+    /** Unsafe version of {@link #primaryViewConfigurationType() primaryViewConfigurationType}. */
     public static int nprimaryViewConfigurationType(long struct) { return memGetInt(struct + XrSessionBeginInfo.PRIMARYVIEWCONFIGURATIONTYPE); }
 
     /** Unsafe version of {@link #type(int) type}. */
@@ -289,14 +285,11 @@ public class XrSessionBeginInfo extends Struct<XrSessionBeginInfo> implements Na
         }
 
         /** @return the value of the {@code type} field. */
-        @NativeType("XrStructureType")
-        public int type() { return XrSessionBeginInfo.ntype(address()); }
+        public @NativeType("XrStructureType") int type() { return XrSessionBeginInfo.ntype(address()); }
         /** @return the value of the {@code next} field. */
-        @NativeType("void const *")
-        public long next() { return XrSessionBeginInfo.nnext(address()); }
+        public @NativeType("void const *") long next() { return XrSessionBeginInfo.nnext(address()); }
         /** @return the value of the {@code primaryViewConfigurationType} field. */
-        @NativeType("XrViewConfigurationType")
-        public int primaryViewConfigurationType() { return XrSessionBeginInfo.nprimaryViewConfigurationType(address()); }
+        public @NativeType("XrViewConfigurationType") int primaryViewConfigurationType() { return XrSessionBeginInfo.nprimaryViewConfigurationType(address()); }
 
         /** Sets the specified value to the {@code type} field. */
         public XrSessionBeginInfo.Buffer type(@NativeType("XrStructureType") int value) { XrSessionBeginInfo.ntype(address(), value); return this; }

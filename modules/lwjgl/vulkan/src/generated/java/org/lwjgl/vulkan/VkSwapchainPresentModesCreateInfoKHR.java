@@ -14,7 +14,6 @@ import org.lwjgl.system.*;
 
 import static org.lwjgl.system.Checks.*;
 import static org.lwjgl.system.MemoryUtil.*;
-import static org.lwjgl.system.MemoryStack.*;
 
 /**
  * <pre>{@code
@@ -41,7 +40,7 @@ public class VkSwapchainPresentModesCreateInfoKHR extends Struct<VkSwapchainPres
         PPRESENTMODES;
 
     static {
-        Layout layout = __struct(
+        var layout = __struct(
             __member(4),
             __member(POINTER_SIZE),
             __member(4),
@@ -73,24 +72,21 @@ public class VkSwapchainPresentModesCreateInfoKHR extends Struct<VkSwapchainPres
      * <p>The created instance holds a strong reference to the container object.</p>
      */
     public VkSwapchainPresentModesCreateInfoKHR(ByteBuffer container) {
-        super(memAddress(container), __checkContainer(container, SIZEOF));
+        __checkContainer(container, SIZEOF);
+        super(memAddress(container), container);
     }
 
     @Override
     public int sizeof() { return SIZEOF; }
 
     /** @return the value of the {@code sType} field. */
-    @NativeType("VkStructureType")
-    public int sType() { return nsType(address()); }
+    public @NativeType("VkStructureType") int sType() { return nsType(address()); }
     /** @return the value of the {@code pNext} field. */
-    @NativeType("void const *")
-    public long pNext() { return npNext(address()); }
+    public @NativeType("void const *") long pNext() { return npNext(address()); }
     /** @return the value of the {@code presentModeCount} field. */
-    @NativeType("uint32_t")
-    public int presentModeCount() { return npresentModeCount(address()); }
+    public @NativeType("uint32_t") int presentModeCount() { return npresentModeCount(address()); }
     /** @return a {@link IntBuffer} view of the data pointed to by the {@code pPresentModes} field. */
-    @NativeType("VkPresentModeKHR const *")
-    public IntBuffer pPresentModes() { return npPresentModes(address()); }
+    public @NativeType("VkPresentModeKHR const *") IntBuffer pPresentModes() { return npPresentModes(address()); }
 
     /** Sets the specified value to the {@code sType} field. */
     public VkSwapchainPresentModesCreateInfoKHR sType(@NativeType("VkStructureType") int value) { nsType(address(), value); return this; }
@@ -110,7 +106,6 @@ public class VkSwapchainPresentModesCreateInfoKHR extends Struct<VkSwapchainPres
         sType(sType);
         pNext(pNext);
         pPresentModes(pPresentModes);
-
         return this;
     }
 
@@ -140,7 +135,7 @@ public class VkSwapchainPresentModesCreateInfoKHR extends Struct<VkSwapchainPres
 
     /** Returns a new {@code VkSwapchainPresentModesCreateInfoKHR} instance allocated with {@link BufferUtils}. */
     public static VkSwapchainPresentModesCreateInfoKHR create() {
-        ByteBuffer container = BufferUtils.createByteBuffer(SIZEOF);
+        var container = BufferUtils.createByteBuffer(SIZEOF);
         return new VkSwapchainPresentModesCreateInfoKHR(memAddress(container), container);
     }
 
@@ -178,7 +173,7 @@ public class VkSwapchainPresentModesCreateInfoKHR extends Struct<VkSwapchainPres
      * @param capacity the buffer capacity
      */
     public static VkSwapchainPresentModesCreateInfoKHR.Buffer create(int capacity) {
-        ByteBuffer container = __create(capacity, SIZEOF);
+        var container = __create(capacity, SIZEOF);
         return new Buffer(memAddress(container), container, -1, 0, capacity, capacity);
     }
 
@@ -237,11 +232,11 @@ public class VkSwapchainPresentModesCreateInfoKHR extends Struct<VkSwapchainPres
 
     // -----------------------------------
 
-    /** Unsafe version of {@link #sType}. */
+    /** Unsafe version of {@link #sType() sType}. */
     public static int nsType(long struct) { return memGetInt(struct + VkSwapchainPresentModesCreateInfoKHR.STYPE); }
-    /** Unsafe version of {@link #pNext}. */
+    /** Unsafe version of {@link #pNext() pNext}. */
     public static long npNext(long struct) { return memGetAddress(struct + VkSwapchainPresentModesCreateInfoKHR.PNEXT); }
-    /** Unsafe version of {@link #presentModeCount}. */
+    /** Unsafe version of {@link #presentModeCount() presentModeCount}. */
     public static int npresentModeCount(long struct) { return memGetInt(struct + VkSwapchainPresentModesCreateInfoKHR.PRESENTMODECOUNT); }
     /** Unsafe version of {@link #pPresentModes() pPresentModes}. */
     public static IntBuffer npPresentModes(long struct) { return memIntBuffer(memGetAddress(struct + VkSwapchainPresentModesCreateInfoKHR.PPRESENTMODES), npresentModeCount(struct)); }
@@ -253,7 +248,10 @@ public class VkSwapchainPresentModesCreateInfoKHR extends Struct<VkSwapchainPres
     /** Sets the specified value to the {@code presentModeCount} field of the specified {@code struct}. */
     public static void npresentModeCount(long struct, int value) { memPutInt(struct + VkSwapchainPresentModesCreateInfoKHR.PRESENTMODECOUNT, value); }
     /** Unsafe version of {@link #pPresentModes(IntBuffer) pPresentModes}. */
-    public static void npPresentModes(long struct, IntBuffer value) { memPutAddress(struct + VkSwapchainPresentModesCreateInfoKHR.PPRESENTMODES, memAddress(value)); npresentModeCount(struct, value.remaining()); }
+    public static void npPresentModes(long struct, IntBuffer value) {
+        memPutAddress(struct + VkSwapchainPresentModesCreateInfoKHR.PPRESENTMODES, memAddress(value));
+        npresentModeCount(struct, value.remaining());
+    }
 
     /**
      * Validates pointer members that should not be {@code NULL}.
@@ -308,17 +306,13 @@ public class VkSwapchainPresentModesCreateInfoKHR extends Struct<VkSwapchainPres
         }
 
         /** @return the value of the {@code sType} field. */
-        @NativeType("VkStructureType")
-        public int sType() { return VkSwapchainPresentModesCreateInfoKHR.nsType(address()); }
+        public @NativeType("VkStructureType") int sType() { return VkSwapchainPresentModesCreateInfoKHR.nsType(address()); }
         /** @return the value of the {@code pNext} field. */
-        @NativeType("void const *")
-        public long pNext() { return VkSwapchainPresentModesCreateInfoKHR.npNext(address()); }
+        public @NativeType("void const *") long pNext() { return VkSwapchainPresentModesCreateInfoKHR.npNext(address()); }
         /** @return the value of the {@code presentModeCount} field. */
-        @NativeType("uint32_t")
-        public int presentModeCount() { return VkSwapchainPresentModesCreateInfoKHR.npresentModeCount(address()); }
+        public @NativeType("uint32_t") int presentModeCount() { return VkSwapchainPresentModesCreateInfoKHR.npresentModeCount(address()); }
         /** @return a {@link IntBuffer} view of the data pointed to by the {@code pPresentModes} field. */
-        @NativeType("VkPresentModeKHR const *")
-        public IntBuffer pPresentModes() { return VkSwapchainPresentModesCreateInfoKHR.npPresentModes(address()); }
+        public @NativeType("VkPresentModeKHR const *") IntBuffer pPresentModes() { return VkSwapchainPresentModesCreateInfoKHR.npPresentModes(address()); }
 
         /** Sets the specified value to the {@code sType} field. */
         public VkSwapchainPresentModesCreateInfoKHR.Buffer sType(@NativeType("VkStructureType") int value) { VkSwapchainPresentModesCreateInfoKHR.nsType(address(), value); return this; }

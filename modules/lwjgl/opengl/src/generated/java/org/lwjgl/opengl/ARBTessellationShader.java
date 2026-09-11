@@ -83,9 +83,4 @@ public class ARBTessellationShader {
         GL40C.glPatchParameterfv(pname, values);
     }
 
-    /** {@code void glPatchParameterfv(GLenum pname, GLfloat const * values)} */
-    public static void glPatchParameterfv(@NativeType("GLenum") int pname, @NativeType("GLfloat const *") float[] values) {
-        GL40C.glPatchParameterfv(pname, values);
-    }
-
 }

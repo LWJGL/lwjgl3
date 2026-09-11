@@ -13,7 +13,6 @@ import org.lwjgl.*;
 import org.lwjgl.system.*;
 
 import static org.lwjgl.system.MemoryUtil.*;
-import static org.lwjgl.system.MemoryStack.*;
 
 /**
  * <pre><code>
@@ -39,7 +38,7 @@ public class XrBoxf extends Struct<XrBoxf> implements NativeResource {
         XrPosef.createSafe(NULL);
         XrExtent3Df.createSafe(NULL);
 
-        Layout layout = __struct(
+        var layout = __struct(
             __member(XrPosef.SIZEOF, XrPosef.ALIGNOF),
             __member(XrExtent3Df.SIZEOF, XrExtent3Df.ALIGNOF)
         );
@@ -67,7 +66,8 @@ public class XrBoxf extends Struct<XrBoxf> implements NativeResource {
      * <p>The created instance holds a strong reference to the container object.</p>
      */
     public XrBoxf(ByteBuffer container) {
-        super(memAddress(container), __checkContainer(container, SIZEOF));
+        __checkContainer(container, SIZEOF);
+        super(memAddress(container), container);
     }
 
     @Override
@@ -94,7 +94,6 @@ public class XrBoxf extends Struct<XrBoxf> implements NativeResource {
     ) {
         center(center);
         extents(extents);
-
         return this;
     }
 
@@ -124,7 +123,7 @@ public class XrBoxf extends Struct<XrBoxf> implements NativeResource {
 
     /** Returns a new {@code XrBoxf} instance allocated with {@link BufferUtils}. */
     public static XrBoxf create() {
-        ByteBuffer container = BufferUtils.createByteBuffer(SIZEOF);
+        var container = BufferUtils.createByteBuffer(SIZEOF);
         return new XrBoxf(memAddress(container), container);
     }
 
@@ -162,7 +161,7 @@ public class XrBoxf extends Struct<XrBoxf> implements NativeResource {
      * @param capacity the buffer capacity
      */
     public static XrBoxf.Buffer create(int capacity) {
-        ByteBuffer container = __create(capacity, SIZEOF);
+        var container = __create(capacity, SIZEOF);
         return new Buffer(memAddress(container), container, -1, 0, capacity, capacity);
     }
 
@@ -221,9 +220,9 @@ public class XrBoxf extends Struct<XrBoxf> implements NativeResource {
 
     // -----------------------------------
 
-    /** Unsafe version of {@link #center}. */
+    /** Unsafe version of {@link #center() center}. */
     public static XrPosef ncenter(long struct) { return XrPosef.create(struct + XrBoxf.CENTER); }
-    /** Unsafe version of {@link #extents}. */
+    /** Unsafe version of {@link #extents() extents}. */
     public static XrExtent3Df nextents(long struct) { return XrExtent3Df.create(struct + XrBoxf.EXTENTS); }
 
     /** Unsafe version of {@link #center(XrPosef) center}. */

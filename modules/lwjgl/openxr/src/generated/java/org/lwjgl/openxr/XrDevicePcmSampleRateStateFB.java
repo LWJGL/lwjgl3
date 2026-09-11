@@ -13,7 +13,6 @@ import org.lwjgl.*;
 import org.lwjgl.system.*;
 
 import static org.lwjgl.system.MemoryUtil.*;
-import static org.lwjgl.system.MemoryStack.*;
 
 /**
  * <pre>{@code
@@ -38,7 +37,7 @@ public class XrDevicePcmSampleRateStateFB extends Struct<XrDevicePcmSampleRateSt
         SAMPLERATE;
 
     static {
-        Layout layout = __struct(
+        var layout = __struct(
             __member(4),
             __member(POINTER_SIZE),
             __member(4)
@@ -68,18 +67,17 @@ public class XrDevicePcmSampleRateStateFB extends Struct<XrDevicePcmSampleRateSt
      * <p>The created instance holds a strong reference to the container object.</p>
      */
     public XrDevicePcmSampleRateStateFB(ByteBuffer container) {
-        super(memAddress(container), __checkContainer(container, SIZEOF));
+        __checkContainer(container, SIZEOF);
+        super(memAddress(container), container);
     }
 
     @Override
     public int sizeof() { return SIZEOF; }
 
     /** @return the value of the {@code type} field. */
-    @NativeType("XrStructureType")
-    public int type() { return ntype(address()); }
+    public @NativeType("XrStructureType") int type() { return ntype(address()); }
     /** @return the value of the {@code next} field. */
-    @NativeType("void *")
-    public long next() { return nnext(address()); }
+    public @NativeType("void *") long next() { return nnext(address()); }
     /** @return the value of the {@code sampleRate} field. */
     public float sampleRate() { return nsampleRate(address()); }
 
@@ -101,7 +99,6 @@ public class XrDevicePcmSampleRateStateFB extends Struct<XrDevicePcmSampleRateSt
         type(type);
         next(next);
         sampleRate(sampleRate);
-
         return this;
     }
 
@@ -131,7 +128,7 @@ public class XrDevicePcmSampleRateStateFB extends Struct<XrDevicePcmSampleRateSt
 
     /** Returns a new {@code XrDevicePcmSampleRateStateFB} instance allocated with {@link BufferUtils}. */
     public static XrDevicePcmSampleRateStateFB create() {
-        ByteBuffer container = BufferUtils.createByteBuffer(SIZEOF);
+        var container = BufferUtils.createByteBuffer(SIZEOF);
         return new XrDevicePcmSampleRateStateFB(memAddress(container), container);
     }
 
@@ -169,7 +166,7 @@ public class XrDevicePcmSampleRateStateFB extends Struct<XrDevicePcmSampleRateSt
      * @param capacity the buffer capacity
      */
     public static XrDevicePcmSampleRateStateFB.Buffer create(int capacity) {
-        ByteBuffer container = __create(capacity, SIZEOF);
+        var container = __create(capacity, SIZEOF);
         return new Buffer(memAddress(container), container, -1, 0, capacity, capacity);
     }
 
@@ -228,11 +225,11 @@ public class XrDevicePcmSampleRateStateFB extends Struct<XrDevicePcmSampleRateSt
 
     // -----------------------------------
 
-    /** Unsafe version of {@link #type}. */
+    /** Unsafe version of {@link #type() type}. */
     public static int ntype(long struct) { return memGetInt(struct + XrDevicePcmSampleRateStateFB.TYPE); }
-    /** Unsafe version of {@link #next}. */
+    /** Unsafe version of {@link #next() next}. */
     public static long nnext(long struct) { return memGetAddress(struct + XrDevicePcmSampleRateStateFB.NEXT); }
-    /** Unsafe version of {@link #sampleRate}. */
+    /** Unsafe version of {@link #sampleRate() sampleRate}. */
     public static float nsampleRate(long struct) { return memGetFloat(struct + XrDevicePcmSampleRateStateFB.SAMPLERATE); }
 
     /** Unsafe version of {@link #type(int) type}. */
@@ -286,11 +283,9 @@ public class XrDevicePcmSampleRateStateFB extends Struct<XrDevicePcmSampleRateSt
         }
 
         /** @return the value of the {@code type} field. */
-        @NativeType("XrStructureType")
-        public int type() { return XrDevicePcmSampleRateStateFB.ntype(address()); }
+        public @NativeType("XrStructureType") int type() { return XrDevicePcmSampleRateStateFB.ntype(address()); }
         /** @return the value of the {@code next} field. */
-        @NativeType("void *")
-        public long next() { return XrDevicePcmSampleRateStateFB.nnext(address()); }
+        public @NativeType("void *") long next() { return XrDevicePcmSampleRateStateFB.nnext(address()); }
         /** @return the value of the {@code sampleRate} field. */
         public float sampleRate() { return XrDevicePcmSampleRateStateFB.nsampleRate(address()); }
 

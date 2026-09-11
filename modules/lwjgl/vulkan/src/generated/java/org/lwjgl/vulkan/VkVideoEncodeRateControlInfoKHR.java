@@ -14,7 +14,6 @@ import org.lwjgl.system.*;
 
 import static org.lwjgl.system.Checks.*;
 import static org.lwjgl.system.MemoryUtil.*;
-import static org.lwjgl.system.MemoryStack.*;
 
 /**
  * <pre><code>
@@ -49,7 +48,7 @@ public class VkVideoEncodeRateControlInfoKHR extends Struct<VkVideoEncodeRateCon
         INITIALVIRTUALBUFFERSIZEINMS;
 
     static {
-        Layout layout = __struct(
+        var layout = __struct(
             __member(4),
             __member(POINTER_SIZE),
             __member(4),
@@ -89,36 +88,29 @@ public class VkVideoEncodeRateControlInfoKHR extends Struct<VkVideoEncodeRateCon
      * <p>The created instance holds a strong reference to the container object.</p>
      */
     public VkVideoEncodeRateControlInfoKHR(ByteBuffer container) {
-        super(memAddress(container), __checkContainer(container, SIZEOF));
+        __checkContainer(container, SIZEOF);
+        super(memAddress(container), container);
     }
 
     @Override
     public int sizeof() { return SIZEOF; }
 
     /** @return the value of the {@code sType} field. */
-    @NativeType("VkStructureType")
-    public int sType() { return nsType(address()); }
+    public @NativeType("VkStructureType") int sType() { return nsType(address()); }
     /** @return the value of the {@code pNext} field. */
-    @NativeType("void const *")
-    public long pNext() { return npNext(address()); }
+    public @NativeType("void const *") long pNext() { return npNext(address()); }
     /** @return the value of the {@code flags} field. */
-    @NativeType("VkVideoEncodeRateControlFlagsKHR")
-    public int flags() { return nflags(address()); }
+    public @NativeType("VkVideoEncodeRateControlFlagsKHR") int flags() { return nflags(address()); }
     /** @return the value of the {@code rateControlMode} field. */
-    @NativeType("VkVideoEncodeRateControlModeFlagBitsKHR")
-    public int rateControlMode() { return nrateControlMode(address()); }
+    public @NativeType("VkVideoEncodeRateControlModeFlagBitsKHR") int rateControlMode() { return nrateControlMode(address()); }
     /** @return the value of the {@code layerCount} field. */
-    @NativeType("uint32_t")
-    public int layerCount() { return nlayerCount(address()); }
+    public @NativeType("uint32_t") int layerCount() { return nlayerCount(address()); }
     /** @return a {@link VkVideoEncodeRateControlLayerInfoKHR.Buffer} view of the struct array pointed to by the {@code pLayers} field. */
-    @NativeType("VkVideoEncodeRateControlLayerInfoKHR const *")
-    public VkVideoEncodeRateControlLayerInfoKHR.@Nullable Buffer pLayers() { return npLayers(address()); }
+    public @NativeType("VkVideoEncodeRateControlLayerInfoKHR const *") VkVideoEncodeRateControlLayerInfoKHR.@Nullable Buffer pLayers() { return npLayers(address()); }
     /** @return the value of the {@code virtualBufferSizeInMs} field. */
-    @NativeType("uint32_t")
-    public int virtualBufferSizeInMs() { return nvirtualBufferSizeInMs(address()); }
+    public @NativeType("uint32_t") int virtualBufferSizeInMs() { return nvirtualBufferSizeInMs(address()); }
     /** @return the value of the {@code initialVirtualBufferSizeInMs} field. */
-    @NativeType("uint32_t")
-    public int initialVirtualBufferSizeInMs() { return ninitialVirtualBufferSizeInMs(address()); }
+    public @NativeType("uint32_t") int initialVirtualBufferSizeInMs() { return ninitialVirtualBufferSizeInMs(address()); }
 
     /** Sets the specified value to the {@code sType} field. */
     public VkVideoEncodeRateControlInfoKHR sType(@NativeType("VkStructureType") int value) { nsType(address(), value); return this; }
@@ -154,7 +146,6 @@ public class VkVideoEncodeRateControlInfoKHR extends Struct<VkVideoEncodeRateCon
         pLayers(pLayers);
         virtualBufferSizeInMs(virtualBufferSizeInMs);
         initialVirtualBufferSizeInMs(initialVirtualBufferSizeInMs);
-
         return this;
     }
 
@@ -184,7 +175,7 @@ public class VkVideoEncodeRateControlInfoKHR extends Struct<VkVideoEncodeRateCon
 
     /** Returns a new {@code VkVideoEncodeRateControlInfoKHR} instance allocated with {@link BufferUtils}. */
     public static VkVideoEncodeRateControlInfoKHR create() {
-        ByteBuffer container = BufferUtils.createByteBuffer(SIZEOF);
+        var container = BufferUtils.createByteBuffer(SIZEOF);
         return new VkVideoEncodeRateControlInfoKHR(memAddress(container), container);
     }
 
@@ -222,7 +213,7 @@ public class VkVideoEncodeRateControlInfoKHR extends Struct<VkVideoEncodeRateCon
      * @param capacity the buffer capacity
      */
     public static VkVideoEncodeRateControlInfoKHR.Buffer create(int capacity) {
-        ByteBuffer container = __create(capacity, SIZEOF);
+        var container = __create(capacity, SIZEOF);
         return new Buffer(memAddress(container), container, -1, 0, capacity, capacity);
     }
 
@@ -281,21 +272,21 @@ public class VkVideoEncodeRateControlInfoKHR extends Struct<VkVideoEncodeRateCon
 
     // -----------------------------------
 
-    /** Unsafe version of {@link #sType}. */
+    /** Unsafe version of {@link #sType() sType}. */
     public static int nsType(long struct) { return memGetInt(struct + VkVideoEncodeRateControlInfoKHR.STYPE); }
-    /** Unsafe version of {@link #pNext}. */
+    /** Unsafe version of {@link #pNext() pNext}. */
     public static long npNext(long struct) { return memGetAddress(struct + VkVideoEncodeRateControlInfoKHR.PNEXT); }
-    /** Unsafe version of {@link #flags}. */
+    /** Unsafe version of {@link #flags() flags}. */
     public static int nflags(long struct) { return memGetInt(struct + VkVideoEncodeRateControlInfoKHR.FLAGS); }
-    /** Unsafe version of {@link #rateControlMode}. */
+    /** Unsafe version of {@link #rateControlMode() rateControlMode}. */
     public static int nrateControlMode(long struct) { return memGetInt(struct + VkVideoEncodeRateControlInfoKHR.RATECONTROLMODE); }
-    /** Unsafe version of {@link #layerCount}. */
+    /** Unsafe version of {@link #layerCount() layerCount}. */
     public static int nlayerCount(long struct) { return memGetInt(struct + VkVideoEncodeRateControlInfoKHR.LAYERCOUNT); }
-    /** Unsafe version of {@link #pLayers}. */
+    /** Unsafe version of {@link #pLayers() pLayers}. */
     public static VkVideoEncodeRateControlLayerInfoKHR.@Nullable Buffer npLayers(long struct) { return VkVideoEncodeRateControlLayerInfoKHR.createSafe(memGetAddress(struct + VkVideoEncodeRateControlInfoKHR.PLAYERS), nlayerCount(struct)); }
-    /** Unsafe version of {@link #virtualBufferSizeInMs}. */
+    /** Unsafe version of {@link #virtualBufferSizeInMs() virtualBufferSizeInMs}. */
     public static int nvirtualBufferSizeInMs(long struct) { return memGetInt(struct + VkVideoEncodeRateControlInfoKHR.VIRTUALBUFFERSIZEINMS); }
-    /** Unsafe version of {@link #initialVirtualBufferSizeInMs}. */
+    /** Unsafe version of {@link #initialVirtualBufferSizeInMs() initialVirtualBufferSizeInMs}. */
     public static int ninitialVirtualBufferSizeInMs(long struct) { return memGetInt(struct + VkVideoEncodeRateControlInfoKHR.INITIALVIRTUALBUFFERSIZEINMS); }
 
     /** Unsafe version of {@link #sType(int) sType}. */
@@ -309,7 +300,10 @@ public class VkVideoEncodeRateControlInfoKHR extends Struct<VkVideoEncodeRateCon
     /** Sets the specified value to the {@code layerCount} field of the specified {@code struct}. */
     public static void nlayerCount(long struct, int value) { memPutInt(struct + VkVideoEncodeRateControlInfoKHR.LAYERCOUNT, value); }
     /** Unsafe version of {@link #pLayers(VkVideoEncodeRateControlLayerInfoKHR.Buffer) pLayers}. */
-    public static void npLayers(long struct, VkVideoEncodeRateControlLayerInfoKHR.@Nullable Buffer value) { memPutAddress(struct + VkVideoEncodeRateControlInfoKHR.PLAYERS, memAddressSafe(value)); nlayerCount(struct, value == null ? 0 : value.remaining()); }
+    public static void npLayers(long struct, VkVideoEncodeRateControlLayerInfoKHR.@Nullable Buffer value) {
+        memPutAddress(struct + VkVideoEncodeRateControlInfoKHR.PLAYERS, memAddressSafe(value));
+        nlayerCount(struct, value == null ? 0 : value.remaining());
+    }
     /** Unsafe version of {@link #virtualBufferSizeInMs(int) virtualBufferSizeInMs}. */
     public static void nvirtualBufferSizeInMs(long struct, int value) { memPutInt(struct + VkVideoEncodeRateControlInfoKHR.VIRTUALBUFFERSIZEINMS, value); }
     /** Unsafe version of {@link #initialVirtualBufferSizeInMs(int) initialVirtualBufferSizeInMs}. */
@@ -370,29 +364,21 @@ public class VkVideoEncodeRateControlInfoKHR extends Struct<VkVideoEncodeRateCon
         }
 
         /** @return the value of the {@code sType} field. */
-        @NativeType("VkStructureType")
-        public int sType() { return VkVideoEncodeRateControlInfoKHR.nsType(address()); }
+        public @NativeType("VkStructureType") int sType() { return VkVideoEncodeRateControlInfoKHR.nsType(address()); }
         /** @return the value of the {@code pNext} field. */
-        @NativeType("void const *")
-        public long pNext() { return VkVideoEncodeRateControlInfoKHR.npNext(address()); }
+        public @NativeType("void const *") long pNext() { return VkVideoEncodeRateControlInfoKHR.npNext(address()); }
         /** @return the value of the {@code flags} field. */
-        @NativeType("VkVideoEncodeRateControlFlagsKHR")
-        public int flags() { return VkVideoEncodeRateControlInfoKHR.nflags(address()); }
+        public @NativeType("VkVideoEncodeRateControlFlagsKHR") int flags() { return VkVideoEncodeRateControlInfoKHR.nflags(address()); }
         /** @return the value of the {@code rateControlMode} field. */
-        @NativeType("VkVideoEncodeRateControlModeFlagBitsKHR")
-        public int rateControlMode() { return VkVideoEncodeRateControlInfoKHR.nrateControlMode(address()); }
+        public @NativeType("VkVideoEncodeRateControlModeFlagBitsKHR") int rateControlMode() { return VkVideoEncodeRateControlInfoKHR.nrateControlMode(address()); }
         /** @return the value of the {@code layerCount} field. */
-        @NativeType("uint32_t")
-        public int layerCount() { return VkVideoEncodeRateControlInfoKHR.nlayerCount(address()); }
+        public @NativeType("uint32_t") int layerCount() { return VkVideoEncodeRateControlInfoKHR.nlayerCount(address()); }
         /** @return a {@link VkVideoEncodeRateControlLayerInfoKHR.Buffer} view of the struct array pointed to by the {@code pLayers} field. */
-        @NativeType("VkVideoEncodeRateControlLayerInfoKHR const *")
-        public VkVideoEncodeRateControlLayerInfoKHR.@Nullable Buffer pLayers() { return VkVideoEncodeRateControlInfoKHR.npLayers(address()); }
+        public @NativeType("VkVideoEncodeRateControlLayerInfoKHR const *") VkVideoEncodeRateControlLayerInfoKHR.@Nullable Buffer pLayers() { return VkVideoEncodeRateControlInfoKHR.npLayers(address()); }
         /** @return the value of the {@code virtualBufferSizeInMs} field. */
-        @NativeType("uint32_t")
-        public int virtualBufferSizeInMs() { return VkVideoEncodeRateControlInfoKHR.nvirtualBufferSizeInMs(address()); }
+        public @NativeType("uint32_t") int virtualBufferSizeInMs() { return VkVideoEncodeRateControlInfoKHR.nvirtualBufferSizeInMs(address()); }
         /** @return the value of the {@code initialVirtualBufferSizeInMs} field. */
-        @NativeType("uint32_t")
-        public int initialVirtualBufferSizeInMs() { return VkVideoEncodeRateControlInfoKHR.ninitialVirtualBufferSizeInMs(address()); }
+        public @NativeType("uint32_t") int initialVirtualBufferSizeInMs() { return VkVideoEncodeRateControlInfoKHR.ninitialVirtualBufferSizeInMs(address()); }
 
         /** Sets the specified value to the {@code sType} field. */
         public VkVideoEncodeRateControlInfoKHR.Buffer sType(@NativeType("VkStructureType") int value) { VkVideoEncodeRateControlInfoKHR.nsType(address(), value); return this; }

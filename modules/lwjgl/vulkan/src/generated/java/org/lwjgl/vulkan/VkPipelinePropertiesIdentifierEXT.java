@@ -14,8 +14,6 @@ import org.lwjgl.system.*;
 
 import static org.lwjgl.system.Checks.*;
 import static org.lwjgl.system.MemoryUtil.*;
-import static org.lwjgl.system.MemoryStack.*;
-
 import static org.lwjgl.vulkan.VK10.*;
 
 /**
@@ -41,7 +39,7 @@ public class VkPipelinePropertiesIdentifierEXT extends Struct<VkPipelineProperti
         PIPELINEIDENTIFIER;
 
     static {
-        Layout layout = __struct(
+        var layout = __struct(
             __member(4),
             __member(POINTER_SIZE),
             __array(1, VK_UUID_SIZE)
@@ -71,24 +69,21 @@ public class VkPipelinePropertiesIdentifierEXT extends Struct<VkPipelineProperti
      * <p>The created instance holds a strong reference to the container object.</p>
      */
     public VkPipelinePropertiesIdentifierEXT(ByteBuffer container) {
-        super(memAddress(container), __checkContainer(container, SIZEOF));
+        __checkContainer(container, SIZEOF);
+        super(memAddress(container), container);
     }
 
     @Override
     public int sizeof() { return SIZEOF; }
 
     /** @return the value of the {@code sType} field. */
-    @NativeType("VkStructureType")
-    public int sType() { return nsType(address()); }
+    public @NativeType("VkStructureType") int sType() { return nsType(address()); }
     /** @return the value of the {@code pNext} field. */
-    @NativeType("void *")
-    public long pNext() { return npNext(address()); }
+    public @NativeType("void *") long pNext() { return npNext(address()); }
     /** @return a {@link ByteBuffer} view of the {@code pipelineIdentifier} field. */
-    @NativeType("uint8_t[VK_UUID_SIZE]")
-    public ByteBuffer pipelineIdentifier() { return npipelineIdentifier(address()); }
+    public @NativeType("uint8_t[VK_UUID_SIZE]") ByteBuffer pipelineIdentifier() { return npipelineIdentifier(address()); }
     /** @return the value at the specified index of the {@code pipelineIdentifier} field. */
-    @NativeType("uint8_t")
-    public byte pipelineIdentifier(int index) { return npipelineIdentifier(address(), index); }
+    public @NativeType("uint8_t") byte pipelineIdentifier(int index) { return npipelineIdentifier(address(), index); }
 
     /** Sets the specified value to the {@code sType} field. */
     public VkPipelinePropertiesIdentifierEXT sType(@NativeType("VkStructureType") int value) { nsType(address(), value); return this; }
@@ -104,7 +99,6 @@ public class VkPipelinePropertiesIdentifierEXT extends Struct<VkPipelineProperti
     ) {
         sType(sType);
         pNext(pNext);
-
         return this;
     }
 
@@ -134,7 +128,7 @@ public class VkPipelinePropertiesIdentifierEXT extends Struct<VkPipelineProperti
 
     /** Returns a new {@code VkPipelinePropertiesIdentifierEXT} instance allocated with {@link BufferUtils}. */
     public static VkPipelinePropertiesIdentifierEXT create() {
-        ByteBuffer container = BufferUtils.createByteBuffer(SIZEOF);
+        var container = BufferUtils.createByteBuffer(SIZEOF);
         return new VkPipelinePropertiesIdentifierEXT(memAddress(container), container);
     }
 
@@ -172,7 +166,7 @@ public class VkPipelinePropertiesIdentifierEXT extends Struct<VkPipelineProperti
      * @param capacity the buffer capacity
      */
     public static VkPipelinePropertiesIdentifierEXT.Buffer create(int capacity) {
-        ByteBuffer container = __create(capacity, SIZEOF);
+        var container = __create(capacity, SIZEOF);
         return new Buffer(memAddress(container), container, -1, 0, capacity, capacity);
     }
 
@@ -231,16 +225,14 @@ public class VkPipelinePropertiesIdentifierEXT extends Struct<VkPipelineProperti
 
     // -----------------------------------
 
-    /** Unsafe version of {@link #sType}. */
+    /** Unsafe version of {@link #sType() sType}. */
     public static int nsType(long struct) { return memGetInt(struct + VkPipelinePropertiesIdentifierEXT.STYPE); }
-    /** Unsafe version of {@link #pNext}. */
+    /** Unsafe version of {@link #pNext() pNext}. */
     public static long npNext(long struct) { return memGetAddress(struct + VkPipelinePropertiesIdentifierEXT.PNEXT); }
-    /** Unsafe version of {@link #pipelineIdentifier}. */
+    /** Unsafe version of {@link #pipelineIdentifier() pipelineIdentifier}. */
     public static ByteBuffer npipelineIdentifier(long struct) { return memByteBuffer(struct + VkPipelinePropertiesIdentifierEXT.PIPELINEIDENTIFIER, VK_UUID_SIZE); }
     /** Unsafe version of {@link #pipelineIdentifier(int) pipelineIdentifier}. */
-    public static byte npipelineIdentifier(long struct, int index) {
-        return memGetByte(struct + VkPipelinePropertiesIdentifierEXT.PIPELINEIDENTIFIER + check(index, VK_UUID_SIZE) * 1);
-    }
+    public static byte npipelineIdentifier(long struct, int index) { return memGetByte(struct + VkPipelinePropertiesIdentifierEXT.PIPELINEIDENTIFIER + check(index, VK_UUID_SIZE) * 1); }
 
     /** Unsafe version of {@link #sType(int) sType}. */
     public static void nsType(long struct, int value) { memPutInt(struct + VkPipelinePropertiesIdentifierEXT.STYPE, value); }
@@ -291,17 +283,13 @@ public class VkPipelinePropertiesIdentifierEXT extends Struct<VkPipelineProperti
         }
 
         /** @return the value of the {@code sType} field. */
-        @NativeType("VkStructureType")
-        public int sType() { return VkPipelinePropertiesIdentifierEXT.nsType(address()); }
+        public @NativeType("VkStructureType") int sType() { return VkPipelinePropertiesIdentifierEXT.nsType(address()); }
         /** @return the value of the {@code pNext} field. */
-        @NativeType("void *")
-        public long pNext() { return VkPipelinePropertiesIdentifierEXT.npNext(address()); }
+        public @NativeType("void *") long pNext() { return VkPipelinePropertiesIdentifierEXT.npNext(address()); }
         /** @return a {@link ByteBuffer} view of the {@code pipelineIdentifier} field. */
-        @NativeType("uint8_t[VK_UUID_SIZE]")
-        public ByteBuffer pipelineIdentifier() { return VkPipelinePropertiesIdentifierEXT.npipelineIdentifier(address()); }
+        public @NativeType("uint8_t[VK_UUID_SIZE]") ByteBuffer pipelineIdentifier() { return VkPipelinePropertiesIdentifierEXT.npipelineIdentifier(address()); }
         /** @return the value at the specified index of the {@code pipelineIdentifier} field. */
-        @NativeType("uint8_t")
-        public byte pipelineIdentifier(int index) { return VkPipelinePropertiesIdentifierEXT.npipelineIdentifier(address(), index); }
+        public @NativeType("uint8_t") byte pipelineIdentifier(int index) { return VkPipelinePropertiesIdentifierEXT.npipelineIdentifier(address(), index); }
 
         /** Sets the specified value to the {@code sType} field. */
         public VkPipelinePropertiesIdentifierEXT.Buffer sType(@NativeType("VkStructureType") int value) { VkPipelinePropertiesIdentifierEXT.nsType(address(), value); return this; }

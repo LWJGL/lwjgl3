@@ -6,19 +6,19 @@
 #include "common_tools.h"
 #include "opengl.h"
 
-typedef void (APIENTRY *glPointParameterfEXTPROC) (jint, jfloat);
-typedef void (APIENTRY *glPointParameterfvEXTPROC) (jint, uintptr_t);
+typedef void (*glPointParameterfEXTPROC) (jint, jfloat);
+typedef void (*glPointParameterfvEXTPROC) (jint, uintptr_t);
 
 EXTERN_C_ENTER
 
 JNIEXPORT void JNICALL Java_org_lwjgl_opengl_EXTPointParameters_glPointParameterfEXT(JNIEnv *__env, jclass clazz, jint pname, jfloat param) {
-    glPointParameterfEXTPROC glPointParameterfEXT = (glPointParameterfEXTPROC)tlsGetFunction(1857);
+    glPointParameterfEXTPROC glPointParameterfEXT = (glPointParameterfEXTPROC)tlsGetFunction(1861);
     UNUSED_PARAM(clazz)
     glPointParameterfEXT(pname, param);
 }
 
-JNIEXPORT void JNICALL Java_org_lwjgl_opengl_EXTPointParameters_nglPointParameterfvEXT__IJ(JNIEnv *__env, jclass clazz, jint pname, jlong paramsAddress) {
-    glPointParameterfvEXTPROC glPointParameterfvEXT = (glPointParameterfvEXTPROC)tlsGetFunction(1858);
+JNIEXPORT void JNICALL Java_org_lwjgl_opengl_EXTPointParameters_nglPointParameterfvEXT(JNIEnv *__env, jclass clazz, jint pname, jlong paramsAddress) {
+    glPointParameterfvEXTPROC glPointParameterfvEXT = (glPointParameterfvEXTPROC)tlsGetFunction(1862);
     uintptr_t params = (uintptr_t)paramsAddress;
     UNUSED_PARAM(clazz)
     glPointParameterfvEXT(pname, params);

@@ -14,7 +14,6 @@ import org.lwjgl.system.*;
 
 import static org.lwjgl.system.Checks.*;
 import static org.lwjgl.system.MemoryUtil.*;
-import static org.lwjgl.system.MemoryStack.*;
 
 /**
  * <pre>{@code
@@ -48,7 +47,7 @@ public class CXIndexOptions extends Struct<CXIndexOptions> implements NativeReso
         INVOCATIONEMISSIONPATH;
 
     static {
-        Layout layout = __struct(
+        var layout = __struct(
             __member(4),
             __member(1),
             __member(1),
@@ -84,42 +83,33 @@ public class CXIndexOptions extends Struct<CXIndexOptions> implements NativeReso
      * <p>The created instance holds a strong reference to the container object.</p>
      */
     public CXIndexOptions(ByteBuffer container) {
-        super(memAddress(container), __checkContainer(container, SIZEOF));
+        __checkContainer(container, SIZEOF);
+        super(memAddress(container), container);
     }
 
     @Override
     public int sizeof() { return SIZEOF; }
 
     /** @return the value of the {@code Size} field. */
-    @NativeType("unsigned")
-    public int Size() { return nSize(address()); }
+    public @NativeType("unsigned") int Size() { return nSize(address()); }
     /** @return the value of the {@code ThreadBackgroundPriorityForIndexing} field. */
-    @NativeType("unsigned char")
-    public byte ThreadBackgroundPriorityForIndexing() { return nThreadBackgroundPriorityForIndexing(address()); }
+    public @NativeType("unsigned char") byte ThreadBackgroundPriorityForIndexing() { return nThreadBackgroundPriorityForIndexing(address()); }
     /** @return the value of the {@code ThreadBackgroundPriorityForEditing} field. */
-    @NativeType("unsigned char")
-    public byte ThreadBackgroundPriorityForEditing() { return nThreadBackgroundPriorityForEditing(address()); }
+    public @NativeType("unsigned char") byte ThreadBackgroundPriorityForEditing() { return nThreadBackgroundPriorityForEditing(address()); }
     /** @return the value of the {@code ExcludeDeclarationsFromPCH} field. */
-    @NativeType("unsigned")
-    public boolean ExcludeDeclarationsFromPCH() { return nExcludeDeclarationsFromPCH(address()) != 0; }
+    public @NativeType("unsigned") boolean ExcludeDeclarationsFromPCH() { return nExcludeDeclarationsFromPCH(address()) != 0; }
     /** @return the value of the {@code DisplayDiagnostics} field. */
-    @NativeType("unsigned")
-    public boolean DisplayDiagnostics() { return nDisplayDiagnostics(address()) != 0; }
+    public @NativeType("unsigned") boolean DisplayDiagnostics() { return nDisplayDiagnostics(address()) != 0; }
     /** @return the value of the {@code StorePreamblesInMemory} field. */
-    @NativeType("unsigned")
-    public boolean StorePreamblesInMemory() { return nStorePreamblesInMemory(address()) != 0; }
+    public @NativeType("unsigned") boolean StorePreamblesInMemory() { return nStorePreamblesInMemory(address()) != 0; }
     /** @return a {@link ByteBuffer} view of the null-terminated string pointed to by the {@code PreambleStoragePath} field. */
-    @NativeType("char const *")
-    public @Nullable ByteBuffer PreambleStoragePath() { return nPreambleStoragePath(address()); }
+    public @Nullable @NativeType("char const *") ByteBuffer PreambleStoragePath() { return nPreambleStoragePath(address()); }
     /** @return the null-terminated string pointed to by the {@code PreambleStoragePath} field. */
-    @NativeType("char const *")
-    public @Nullable String PreambleStoragePathString() { return nPreambleStoragePathString(address()); }
+    public @Nullable @NativeType("char const *") String PreambleStoragePathString() { return nPreambleStoragePathString(address()); }
     /** @return a {@link ByteBuffer} view of the null-terminated string pointed to by the {@code InvocationEmissionPath} field. */
-    @NativeType("char const *")
-    public @Nullable ByteBuffer InvocationEmissionPath() { return nInvocationEmissionPath(address()); }
+    public @Nullable @NativeType("char const *") ByteBuffer InvocationEmissionPath() { return nInvocationEmissionPath(address()); }
     /** @return the null-terminated string pointed to by the {@code InvocationEmissionPath} field. */
-    @NativeType("char const *")
-    public @Nullable String InvocationEmissionPathString() { return nInvocationEmissionPathString(address()); }
+    public @Nullable @NativeType("char const *") String InvocationEmissionPathString() { return nInvocationEmissionPathString(address()); }
 
     /** Sets the specified value to the {@code Size} field. */
     public CXIndexOptions Size(@NativeType("unsigned") int value) { nSize(address(), value); return this; }
@@ -159,7 +149,6 @@ public class CXIndexOptions extends Struct<CXIndexOptions> implements NativeReso
         StorePreamblesInMemory(StorePreamblesInMemory);
         PreambleStoragePath(PreambleStoragePath);
         InvocationEmissionPath(InvocationEmissionPath);
-
         return this;
     }
 
@@ -189,7 +178,7 @@ public class CXIndexOptions extends Struct<CXIndexOptions> implements NativeReso
 
     /** Returns a new {@code CXIndexOptions} instance allocated with {@link BufferUtils}. */
     public static CXIndexOptions create() {
-        ByteBuffer container = BufferUtils.createByteBuffer(SIZEOF);
+        var container = BufferUtils.createByteBuffer(SIZEOF);
         return new CXIndexOptions(memAddress(container), container);
     }
 
@@ -227,7 +216,7 @@ public class CXIndexOptions extends Struct<CXIndexOptions> implements NativeReso
      * @param capacity the buffer capacity
      */
     public static CXIndexOptions.Buffer create(int capacity) {
-        ByteBuffer container = __create(capacity, SIZEOF);
+        var container = __create(capacity, SIZEOF);
         return new Buffer(memAddress(container), container, -1, 0, capacity, capacity);
     }
 
@@ -286,27 +275,27 @@ public class CXIndexOptions extends Struct<CXIndexOptions> implements NativeReso
 
     // -----------------------------------
 
-    /** Unsafe version of {@link #Size}. */
+    /** Unsafe version of {@link #Size() Size}. */
     public static int nSize(long struct) { return memGetInt(struct + CXIndexOptions.SIZE); }
-    /** Unsafe version of {@link #ThreadBackgroundPriorityForIndexing}. */
+    /** Unsafe version of {@link #ThreadBackgroundPriorityForIndexing() ThreadBackgroundPriorityForIndexing}. */
     public static byte nThreadBackgroundPriorityForIndexing(long struct) { return memGetByte(struct + CXIndexOptions.THREADBACKGROUNDPRIORITYFORINDEXING); }
-    /** Unsafe version of {@link #ThreadBackgroundPriorityForEditing}. */
+    /** Unsafe version of {@link #ThreadBackgroundPriorityForEditing() ThreadBackgroundPriorityForEditing}. */
     public static byte nThreadBackgroundPriorityForEditing(long struct) { return memGetByte(struct + CXIndexOptions.THREADBACKGROUNDPRIORITYFOREDITING); }
     static int nbitfield0(long struct) { return memGetInt(struct + CXIndexOptions.BITFIELD0); }
-    /** Unsafe version of {@link #ExcludeDeclarationsFromPCH}. */
+    /** Unsafe version of {@link #ExcludeDeclarationsFromPCH() ExcludeDeclarationsFromPCH}. */
     public static int nExcludeDeclarationsFromPCH(long struct) { return nbitfield0(struct) & 0x00_00_00_01; }
-    /** Unsafe version of {@link #DisplayDiagnostics}. */
+    /** Unsafe version of {@link #DisplayDiagnostics() DisplayDiagnostics}. */
     public static int nDisplayDiagnostics(long struct) { return (nbitfield0(struct) & 0x00_00_00_02) >>> 1; }
-    /** Unsafe version of {@link #StorePreamblesInMemory}. */
+    /** Unsafe version of {@link #StorePreamblesInMemory() StorePreamblesInMemory}. */
     public static int nStorePreamblesInMemory(long struct) { return (nbitfield0(struct) & 0x00_00_00_04) >>> 2; }
     static int nReserved(long struct) { return (nbitfield0(struct) & 0x00_00_FF_F8) >>> 3; }
-    /** Unsafe version of {@link #PreambleStoragePath}. */
+    /** Unsafe version of {@link #PreambleStoragePath() PreambleStoragePath}. */
     public static @Nullable ByteBuffer nPreambleStoragePath(long struct) { return memByteBufferNT1Safe(memGetAddress(struct + CXIndexOptions.PREAMBLESTORAGEPATH)); }
-    /** Unsafe version of {@link #PreambleStoragePathString}. */
+    /** Unsafe version of {@link #PreambleStoragePathString() PreambleStoragePathString}. */
     public static @Nullable String nPreambleStoragePathString(long struct) { return memUTF8Safe(memGetAddress(struct + CXIndexOptions.PREAMBLESTORAGEPATH)); }
-    /** Unsafe version of {@link #InvocationEmissionPath}. */
+    /** Unsafe version of {@link #InvocationEmissionPath() InvocationEmissionPath}. */
     public static @Nullable ByteBuffer nInvocationEmissionPath(long struct) { return memByteBufferNT1Safe(memGetAddress(struct + CXIndexOptions.INVOCATIONEMISSIONPATH)); }
-    /** Unsafe version of {@link #InvocationEmissionPathString}. */
+    /** Unsafe version of {@link #InvocationEmissionPathString() InvocationEmissionPathString}. */
     public static @Nullable String nInvocationEmissionPathString(long struct) { return memUTF8Safe(memGetAddress(struct + CXIndexOptions.INVOCATIONEMISSIONPATH)); }
 
     /** Unsafe version of {@link #Size(int) Size}. */
@@ -325,12 +314,16 @@ public class CXIndexOptions extends Struct<CXIndexOptions> implements NativeReso
     static void nReserved(long struct, int value) { nbitfield0(struct, ((value << 3) & 0x00_00_FF_F8) | (nbitfield0(struct) & 0xFF_FF_00_07)); }
     /** Unsafe version of {@link #PreambleStoragePath(ByteBuffer) PreambleStoragePath}. */
     public static void nPreambleStoragePath(long struct, @Nullable ByteBuffer value) {
-        if (CHECKS) { checkNT1Safe(value); }
+        if (CHECKS) {
+            checkNT1Safe(value);
+        }
         memPutAddress(struct + CXIndexOptions.PREAMBLESTORAGEPATH, memAddressSafe(value));
     }
     /** Unsafe version of {@link #InvocationEmissionPath(ByteBuffer) InvocationEmissionPath}. */
     public static void nInvocationEmissionPath(long struct, @Nullable ByteBuffer value) {
-        if (CHECKS) { checkNT1Safe(value); }
+        if (CHECKS) {
+            checkNT1Safe(value);
+        }
         memPutAddress(struct + CXIndexOptions.INVOCATIONEMISSIONPATH, memAddressSafe(value));
     }
 
@@ -378,35 +371,25 @@ public class CXIndexOptions extends Struct<CXIndexOptions> implements NativeReso
         }
 
         /** @return the value of the {@code Size} field. */
-        @NativeType("unsigned")
-        public int Size() { return CXIndexOptions.nSize(address()); }
+        public @NativeType("unsigned") int Size() { return CXIndexOptions.nSize(address()); }
         /** @return the value of the {@code ThreadBackgroundPriorityForIndexing} field. */
-        @NativeType("unsigned char")
-        public byte ThreadBackgroundPriorityForIndexing() { return CXIndexOptions.nThreadBackgroundPriorityForIndexing(address()); }
+        public @NativeType("unsigned char") byte ThreadBackgroundPriorityForIndexing() { return CXIndexOptions.nThreadBackgroundPriorityForIndexing(address()); }
         /** @return the value of the {@code ThreadBackgroundPriorityForEditing} field. */
-        @NativeType("unsigned char")
-        public byte ThreadBackgroundPriorityForEditing() { return CXIndexOptions.nThreadBackgroundPriorityForEditing(address()); }
+        public @NativeType("unsigned char") byte ThreadBackgroundPriorityForEditing() { return CXIndexOptions.nThreadBackgroundPriorityForEditing(address()); }
         /** @return the value of the {@code ExcludeDeclarationsFromPCH} field. */
-        @NativeType("unsigned")
-        public boolean ExcludeDeclarationsFromPCH() { return CXIndexOptions.nExcludeDeclarationsFromPCH(address()) != 0; }
+        public @NativeType("unsigned") boolean ExcludeDeclarationsFromPCH() { return CXIndexOptions.nExcludeDeclarationsFromPCH(address()) != 0; }
         /** @return the value of the {@code DisplayDiagnostics} field. */
-        @NativeType("unsigned")
-        public boolean DisplayDiagnostics() { return CXIndexOptions.nDisplayDiagnostics(address()) != 0; }
+        public @NativeType("unsigned") boolean DisplayDiagnostics() { return CXIndexOptions.nDisplayDiagnostics(address()) != 0; }
         /** @return the value of the {@code StorePreamblesInMemory} field. */
-        @NativeType("unsigned")
-        public boolean StorePreamblesInMemory() { return CXIndexOptions.nStorePreamblesInMemory(address()) != 0; }
+        public @NativeType("unsigned") boolean StorePreamblesInMemory() { return CXIndexOptions.nStorePreamblesInMemory(address()) != 0; }
         /** @return a {@link ByteBuffer} view of the null-terminated string pointed to by the {@code PreambleStoragePath} field. */
-        @NativeType("char const *")
-        public @Nullable ByteBuffer PreambleStoragePath() { return CXIndexOptions.nPreambleStoragePath(address()); }
+        public @Nullable @NativeType("char const *") ByteBuffer PreambleStoragePath() { return CXIndexOptions.nPreambleStoragePath(address()); }
         /** @return the null-terminated string pointed to by the {@code PreambleStoragePath} field. */
-        @NativeType("char const *")
-        public @Nullable String PreambleStoragePathString() { return CXIndexOptions.nPreambleStoragePathString(address()); }
+        public @Nullable @NativeType("char const *") String PreambleStoragePathString() { return CXIndexOptions.nPreambleStoragePathString(address()); }
         /** @return a {@link ByteBuffer} view of the null-terminated string pointed to by the {@code InvocationEmissionPath} field. */
-        @NativeType("char const *")
-        public @Nullable ByteBuffer InvocationEmissionPath() { return CXIndexOptions.nInvocationEmissionPath(address()); }
+        public @Nullable @NativeType("char const *") ByteBuffer InvocationEmissionPath() { return CXIndexOptions.nInvocationEmissionPath(address()); }
         /** @return the null-terminated string pointed to by the {@code InvocationEmissionPath} field. */
-        @NativeType("char const *")
-        public @Nullable String InvocationEmissionPathString() { return CXIndexOptions.nInvocationEmissionPathString(address()); }
+        public @Nullable @NativeType("char const *") String InvocationEmissionPathString() { return CXIndexOptions.nInvocationEmissionPathString(address()); }
 
         /** Sets the specified value to the {@code Size} field. */
         public CXIndexOptions.Buffer Size(@NativeType("unsigned") int value) { CXIndexOptions.nSize(address(), value); return this; }

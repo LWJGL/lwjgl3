@@ -14,7 +14,6 @@ import org.lwjgl.system.*;
 
 import static org.lwjgl.system.Checks.*;
 import static org.lwjgl.system.MemoryUtil.*;
-import static org.lwjgl.system.MemoryStack.*;
 
 /**
  * <pre>{@code
@@ -46,7 +45,7 @@ public class XXH64State extends Struct<XXH64State> implements NativeResource {
         RESERVED64;
 
     static {
-        Layout layout = __struct(
+        var layout = __struct(
             __member(8),
             __array(8, 4),
             __array(1, 32),
@@ -82,36 +81,29 @@ public class XXH64State extends Struct<XXH64State> implements NativeResource {
      * <p>The created instance holds a strong reference to the container object.</p>
      */
     public XXH64State(ByteBuffer container) {
-        super(memAddress(container), __checkContainer(container, SIZEOF));
+        __checkContainer(container, SIZEOF);
+        super(memAddress(container), container);
     }
 
     @Override
     public int sizeof() { return SIZEOF; }
 
     /** @return the value of the {@code total_len} field. */
-    @NativeType("XXH64_hash_t")
-    public long total_len() { return ntotal_len(address()); }
+    public @NativeType("XXH64_hash_t") long total_len() { return ntotal_len(address()); }
     /** @return a {@link LongBuffer} view of the {@code acc} field. */
-    @NativeType("XXH64_hash_t[4]")
-    public LongBuffer acc() { return nacc(address()); }
+    public @NativeType("XXH64_hash_t[4]") LongBuffer acc() { return nacc(address()); }
     /** @return the value at the specified index of the {@code acc} field. */
-    @NativeType("XXH64_hash_t")
-    public long acc(int index) { return nacc(address(), index); }
+    public @NativeType("XXH64_hash_t") long acc(int index) { return nacc(address(), index); }
     /** @return a {@link ByteBuffer} view of the {@code buffer} field. */
-    @NativeType("unsigned char[32]")
-    public ByteBuffer buffer() { return nbuffer(address()); }
+    public @NativeType("unsigned char[32]") ByteBuffer buffer() { return nbuffer(address()); }
     /** @return the value at the specified index of the {@code buffer} field. */
-    @NativeType("unsigned char")
-    public byte buffer(int index) { return nbuffer(address(), index); }
+    public @NativeType("unsigned char") byte buffer(int index) { return nbuffer(address(), index); }
     /** @return the value of the {@code bufferedSize} field. */
-    @NativeType("XXH32_hash_t")
-    public int bufferedSize() { return nbufferedSize(address()); }
+    public @NativeType("XXH32_hash_t") int bufferedSize() { return nbufferedSize(address()); }
     /** @return the value of the {@code reserved32} field. */
-    @NativeType("XXH32_hash_t")
-    public int reserved32() { return nreserved32(address()); }
+    public @NativeType("XXH32_hash_t") int reserved32() { return nreserved32(address()); }
     /** @return the value of the {@code reserved64} field. */
-    @NativeType("XXH64_hash_t")
-    public long reserved64() { return nreserved64(address()); }
+    public @NativeType("XXH64_hash_t") long reserved64() { return nreserved64(address()); }
 
     // -----------------------------------
 
@@ -127,7 +119,7 @@ public class XXH64State extends Struct<XXH64State> implements NativeResource {
 
     /** Returns a new {@code XXH64State} instance allocated with {@link BufferUtils}. */
     public static XXH64State create() {
-        ByteBuffer container = BufferUtils.createByteBuffer(SIZEOF);
+        var container = BufferUtils.createByteBuffer(SIZEOF);
         return new XXH64State(memAddress(container), container);
     }
 
@@ -165,7 +157,7 @@ public class XXH64State extends Struct<XXH64State> implements NativeResource {
      * @param capacity the buffer capacity
      */
     public static XXH64State.Buffer create(int capacity) {
-        ByteBuffer container = __create(capacity, SIZEOF);
+        var container = __create(capacity, SIZEOF);
         return new Buffer(memAddress(container), container, -1, 0, capacity, capacity);
     }
 
@@ -224,25 +216,21 @@ public class XXH64State extends Struct<XXH64State> implements NativeResource {
 
     // -----------------------------------
 
-    /** Unsafe version of {@link #total_len}. */
+    /** Unsafe version of {@link #total_len() total_len}. */
     public static long ntotal_len(long struct) { return memGetLong(struct + XXH64State.TOTAL_LEN); }
-    /** Unsafe version of {@link #acc}. */
+    /** Unsafe version of {@link #acc() acc}. */
     public static LongBuffer nacc(long struct) { return memLongBuffer(struct + XXH64State.ACC, 4); }
     /** Unsafe version of {@link #acc(int) acc}. */
-    public static long nacc(long struct, int index) {
-        return memGetLong(struct + XXH64State.ACC + check(index, 4) * 8);
-    }
-    /** Unsafe version of {@link #buffer}. */
+    public static long nacc(long struct, int index) { return memGetLong(struct + XXH64State.ACC + check(index, 4) * 8); }
+    /** Unsafe version of {@link #buffer() buffer}. */
     public static ByteBuffer nbuffer(long struct) { return memByteBuffer(struct + XXH64State.BUFFER, 32); }
     /** Unsafe version of {@link #buffer(int) buffer}. */
-    public static byte nbuffer(long struct, int index) {
-        return memGetByte(struct + XXH64State.BUFFER + check(index, 32) * 1);
-    }
-    /** Unsafe version of {@link #bufferedSize}. */
+    public static byte nbuffer(long struct, int index) { return memGetByte(struct + XXH64State.BUFFER + check(index, 32) * 1); }
+    /** Unsafe version of {@link #bufferedSize() bufferedSize}. */
     public static int nbufferedSize(long struct) { return memGetInt(struct + XXH64State.BUFFEREDSIZE); }
-    /** Unsafe version of {@link #reserved32}. */
+    /** Unsafe version of {@link #reserved32() reserved32}. */
     public static int nreserved32(long struct) { return memGetInt(struct + XXH64State.RESERVED32); }
-    /** Unsafe version of {@link #reserved64}. */
+    /** Unsafe version of {@link #reserved64() reserved64}. */
     public static long nreserved64(long struct) { return memGetLong(struct + XXH64State.RESERVED64); }
 
     // -----------------------------------
@@ -289,29 +277,21 @@ public class XXH64State extends Struct<XXH64State> implements NativeResource {
         }
 
         /** @return the value of the {@code total_len} field. */
-        @NativeType("XXH64_hash_t")
-        public long total_len() { return XXH64State.ntotal_len(address()); }
+        public @NativeType("XXH64_hash_t") long total_len() { return XXH64State.ntotal_len(address()); }
         /** @return a {@link LongBuffer} view of the {@code acc} field. */
-        @NativeType("XXH64_hash_t[4]")
-        public LongBuffer acc() { return XXH64State.nacc(address()); }
+        public @NativeType("XXH64_hash_t[4]") LongBuffer acc() { return XXH64State.nacc(address()); }
         /** @return the value at the specified index of the {@code acc} field. */
-        @NativeType("XXH64_hash_t")
-        public long acc(int index) { return XXH64State.nacc(address(), index); }
+        public @NativeType("XXH64_hash_t") long acc(int index) { return XXH64State.nacc(address(), index); }
         /** @return a {@link ByteBuffer} view of the {@code buffer} field. */
-        @NativeType("unsigned char[32]")
-        public ByteBuffer buffer() { return XXH64State.nbuffer(address()); }
+        public @NativeType("unsigned char[32]") ByteBuffer buffer() { return XXH64State.nbuffer(address()); }
         /** @return the value at the specified index of the {@code buffer} field. */
-        @NativeType("unsigned char")
-        public byte buffer(int index) { return XXH64State.nbuffer(address(), index); }
+        public @NativeType("unsigned char") byte buffer(int index) { return XXH64State.nbuffer(address(), index); }
         /** @return the value of the {@code bufferedSize} field. */
-        @NativeType("XXH32_hash_t")
-        public int bufferedSize() { return XXH64State.nbufferedSize(address()); }
+        public @NativeType("XXH32_hash_t") int bufferedSize() { return XXH64State.nbufferedSize(address()); }
         /** @return the value of the {@code reserved32} field. */
-        @NativeType("XXH32_hash_t")
-        public int reserved32() { return XXH64State.nreserved32(address()); }
+        public @NativeType("XXH32_hash_t") int reserved32() { return XXH64State.nreserved32(address()); }
         /** @return the value of the {@code reserved64} field. */
-        @NativeType("XXH64_hash_t")
-        public long reserved64() { return XXH64State.nreserved64(address()); }
+        public @NativeType("XXH64_hash_t") long reserved64() { return XXH64State.nreserved64(address()); }
 
     }
 

@@ -14,7 +14,6 @@ import org.lwjgl.system.*;
 
 import static org.lwjgl.system.Checks.*;
 import static org.lwjgl.system.MemoryUtil.*;
-import static org.lwjgl.system.MemoryStack.*;
 
 /**
  * <pre><code>
@@ -45,7 +44,7 @@ public class XrSceneMeshSnapshotCreateInfoANDROID extends Struct<XrSceneMeshSnap
     static {
         XrBoxf.createSafe(NULL);
 
-        Layout layout = __struct(
+        var layout = __struct(
             __member(4),
             __member(POINTER_SIZE),
             __member(POINTER_SIZE),
@@ -79,24 +78,21 @@ public class XrSceneMeshSnapshotCreateInfoANDROID extends Struct<XrSceneMeshSnap
      * <p>The created instance holds a strong reference to the container object.</p>
      */
     public XrSceneMeshSnapshotCreateInfoANDROID(ByteBuffer container) {
-        super(memAddress(container), __checkContainer(container, SIZEOF));
+        __checkContainer(container, SIZEOF);
+        super(memAddress(container), container);
     }
 
     @Override
     public int sizeof() { return SIZEOF; }
 
     /** @return the value of the {@code type} field. */
-    @NativeType("XrStructureType")
-    public int type() { return ntype(address()); }
+    public @NativeType("XrStructureType") int type() { return ntype(address()); }
     /** @return the value of the {@code next} field. */
-    @NativeType("void const *")
-    public long next() { return nnext(address()); }
+    public @NativeType("void const *") long next() { return nnext(address()); }
     /** @return the value of the {@code baseSpace} field. */
-    @NativeType("XrSpace")
-    public long baseSpace() { return nbaseSpace(address()); }
+    public @NativeType("XrSpace") long baseSpace() { return nbaseSpace(address()); }
     /** @return the value of the {@code time} field. */
-    @NativeType("XrTime")
-    public long time() { return ntime(address()); }
+    public @NativeType("XrTime") long time() { return ntime(address()); }
     /** @return a {@link XrBoxf} view of the {@code boundingBox} field. */
     public XrBoxf boundingBox() { return nboundingBox(address()); }
 
@@ -128,7 +124,6 @@ public class XrSceneMeshSnapshotCreateInfoANDROID extends Struct<XrSceneMeshSnap
         baseSpace(baseSpace);
         time(time);
         boundingBox(boundingBox);
-
         return this;
     }
 
@@ -158,7 +153,7 @@ public class XrSceneMeshSnapshotCreateInfoANDROID extends Struct<XrSceneMeshSnap
 
     /** Returns a new {@code XrSceneMeshSnapshotCreateInfoANDROID} instance allocated with {@link BufferUtils}. */
     public static XrSceneMeshSnapshotCreateInfoANDROID create() {
-        ByteBuffer container = BufferUtils.createByteBuffer(SIZEOF);
+        var container = BufferUtils.createByteBuffer(SIZEOF);
         return new XrSceneMeshSnapshotCreateInfoANDROID(memAddress(container), container);
     }
 
@@ -196,7 +191,7 @@ public class XrSceneMeshSnapshotCreateInfoANDROID extends Struct<XrSceneMeshSnap
      * @param capacity the buffer capacity
      */
     public static XrSceneMeshSnapshotCreateInfoANDROID.Buffer create(int capacity) {
-        ByteBuffer container = __create(capacity, SIZEOF);
+        var container = __create(capacity, SIZEOF);
         return new Buffer(memAddress(container), container, -1, 0, capacity, capacity);
     }
 
@@ -255,15 +250,15 @@ public class XrSceneMeshSnapshotCreateInfoANDROID extends Struct<XrSceneMeshSnap
 
     // -----------------------------------
 
-    /** Unsafe version of {@link #type}. */
+    /** Unsafe version of {@link #type() type}. */
     public static int ntype(long struct) { return memGetInt(struct + XrSceneMeshSnapshotCreateInfoANDROID.TYPE); }
-    /** Unsafe version of {@link #next}. */
+    /** Unsafe version of {@link #next() next}. */
     public static long nnext(long struct) { return memGetAddress(struct + XrSceneMeshSnapshotCreateInfoANDROID.NEXT); }
-    /** Unsafe version of {@link #baseSpace}. */
+    /** Unsafe version of {@link #baseSpace() baseSpace}. */
     public static long nbaseSpace(long struct) { return memGetAddress(struct + XrSceneMeshSnapshotCreateInfoANDROID.BASESPACE); }
-    /** Unsafe version of {@link #time}. */
+    /** Unsafe version of {@link #time() time}. */
     public static long ntime(long struct) { return memGetLong(struct + XrSceneMeshSnapshotCreateInfoANDROID.TIME); }
-    /** Unsafe version of {@link #boundingBox}. */
+    /** Unsafe version of {@link #boundingBox() boundingBox}. */
     public static XrBoxf nboundingBox(long struct) { return XrBoxf.create(struct + XrSceneMeshSnapshotCreateInfoANDROID.BOUNDINGBOX); }
 
     /** Unsafe version of {@link #type(int) type}. */
@@ -330,17 +325,13 @@ public class XrSceneMeshSnapshotCreateInfoANDROID extends Struct<XrSceneMeshSnap
         }
 
         /** @return the value of the {@code type} field. */
-        @NativeType("XrStructureType")
-        public int type() { return XrSceneMeshSnapshotCreateInfoANDROID.ntype(address()); }
+        public @NativeType("XrStructureType") int type() { return XrSceneMeshSnapshotCreateInfoANDROID.ntype(address()); }
         /** @return the value of the {@code next} field. */
-        @NativeType("void const *")
-        public long next() { return XrSceneMeshSnapshotCreateInfoANDROID.nnext(address()); }
+        public @NativeType("void const *") long next() { return XrSceneMeshSnapshotCreateInfoANDROID.nnext(address()); }
         /** @return the value of the {@code baseSpace} field. */
-        @NativeType("XrSpace")
-        public long baseSpace() { return XrSceneMeshSnapshotCreateInfoANDROID.nbaseSpace(address()); }
+        public @NativeType("XrSpace") long baseSpace() { return XrSceneMeshSnapshotCreateInfoANDROID.nbaseSpace(address()); }
         /** @return the value of the {@code time} field. */
-        @NativeType("XrTime")
-        public long time() { return XrSceneMeshSnapshotCreateInfoANDROID.ntime(address()); }
+        public @NativeType("XrTime") long time() { return XrSceneMeshSnapshotCreateInfoANDROID.ntime(address()); }
         /** @return a {@link XrBoxf} view of the {@code boundingBox} field. */
         public XrBoxf boundingBox() { return XrSceneMeshSnapshotCreateInfoANDROID.nboundingBox(address()); }
 

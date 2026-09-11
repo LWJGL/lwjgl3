@@ -13,7 +13,6 @@ import org.lwjgl.*;
 import org.lwjgl.system.*;
 
 import static org.lwjgl.system.MemoryUtil.*;
-import static org.lwjgl.system.MemoryStack.*;
 
 /**
  * <pre>{@code
@@ -38,7 +37,7 @@ public class VkSubsampledImageFormatPropertiesEXT extends Struct<VkSubsampledIma
         SUBSAMPLEDIMAGEDESCRIPTORCOUNT;
 
     static {
-        Layout layout = __struct(
+        var layout = __struct(
             __member(4),
             __member(POINTER_SIZE),
             __member(4)
@@ -68,21 +67,19 @@ public class VkSubsampledImageFormatPropertiesEXT extends Struct<VkSubsampledIma
      * <p>The created instance holds a strong reference to the container object.</p>
      */
     public VkSubsampledImageFormatPropertiesEXT(ByteBuffer container) {
-        super(memAddress(container), __checkContainer(container, SIZEOF));
+        __checkContainer(container, SIZEOF);
+        super(memAddress(container), container);
     }
 
     @Override
     public int sizeof() { return SIZEOF; }
 
     /** @return the value of the {@code sType} field. */
-    @NativeType("VkStructureType")
-    public int sType() { return nsType(address()); }
+    public @NativeType("VkStructureType") int sType() { return nsType(address()); }
     /** @return the value of the {@code pNext} field. */
-    @NativeType("void const *")
-    public long pNext() { return npNext(address()); }
+    public @NativeType("void const *") long pNext() { return npNext(address()); }
     /** @return the value of the {@code subsampledImageDescriptorCount} field. */
-    @NativeType("uint32_t")
-    public int subsampledImageDescriptorCount() { return nsubsampledImageDescriptorCount(address()); }
+    public @NativeType("uint32_t") int subsampledImageDescriptorCount() { return nsubsampledImageDescriptorCount(address()); }
 
     /** Sets the specified value to the {@code sType} field. */
     public VkSubsampledImageFormatPropertiesEXT sType(@NativeType("VkStructureType") int value) { nsType(address(), value); return this; }
@@ -102,7 +99,6 @@ public class VkSubsampledImageFormatPropertiesEXT extends Struct<VkSubsampledIma
         sType(sType);
         pNext(pNext);
         subsampledImageDescriptorCount(subsampledImageDescriptorCount);
-
         return this;
     }
 
@@ -132,7 +128,7 @@ public class VkSubsampledImageFormatPropertiesEXT extends Struct<VkSubsampledIma
 
     /** Returns a new {@code VkSubsampledImageFormatPropertiesEXT} instance allocated with {@link BufferUtils}. */
     public static VkSubsampledImageFormatPropertiesEXT create() {
-        ByteBuffer container = BufferUtils.createByteBuffer(SIZEOF);
+        var container = BufferUtils.createByteBuffer(SIZEOF);
         return new VkSubsampledImageFormatPropertiesEXT(memAddress(container), container);
     }
 
@@ -170,7 +166,7 @@ public class VkSubsampledImageFormatPropertiesEXT extends Struct<VkSubsampledIma
      * @param capacity the buffer capacity
      */
     public static VkSubsampledImageFormatPropertiesEXT.Buffer create(int capacity) {
-        ByteBuffer container = __create(capacity, SIZEOF);
+        var container = __create(capacity, SIZEOF);
         return new Buffer(memAddress(container), container, -1, 0, capacity, capacity);
     }
 
@@ -229,11 +225,11 @@ public class VkSubsampledImageFormatPropertiesEXT extends Struct<VkSubsampledIma
 
     // -----------------------------------
 
-    /** Unsafe version of {@link #sType}. */
+    /** Unsafe version of {@link #sType() sType}. */
     public static int nsType(long struct) { return memGetInt(struct + VkSubsampledImageFormatPropertiesEXT.STYPE); }
-    /** Unsafe version of {@link #pNext}. */
+    /** Unsafe version of {@link #pNext() pNext}. */
     public static long npNext(long struct) { return memGetAddress(struct + VkSubsampledImageFormatPropertiesEXT.PNEXT); }
-    /** Unsafe version of {@link #subsampledImageDescriptorCount}. */
+    /** Unsafe version of {@link #subsampledImageDescriptorCount() subsampledImageDescriptorCount}. */
     public static int nsubsampledImageDescriptorCount(long struct) { return memGetInt(struct + VkSubsampledImageFormatPropertiesEXT.SUBSAMPLEDIMAGEDESCRIPTORCOUNT); }
 
     /** Unsafe version of {@link #sType(int) sType}. */
@@ -287,14 +283,11 @@ public class VkSubsampledImageFormatPropertiesEXT extends Struct<VkSubsampledIma
         }
 
         /** @return the value of the {@code sType} field. */
-        @NativeType("VkStructureType")
-        public int sType() { return VkSubsampledImageFormatPropertiesEXT.nsType(address()); }
+        public @NativeType("VkStructureType") int sType() { return VkSubsampledImageFormatPropertiesEXT.nsType(address()); }
         /** @return the value of the {@code pNext} field. */
-        @NativeType("void const *")
-        public long pNext() { return VkSubsampledImageFormatPropertiesEXT.npNext(address()); }
+        public @NativeType("void const *") long pNext() { return VkSubsampledImageFormatPropertiesEXT.npNext(address()); }
         /** @return the value of the {@code subsampledImageDescriptorCount} field. */
-        @NativeType("uint32_t")
-        public int subsampledImageDescriptorCount() { return VkSubsampledImageFormatPropertiesEXT.nsubsampledImageDescriptorCount(address()); }
+        public @NativeType("uint32_t") int subsampledImageDescriptorCount() { return VkSubsampledImageFormatPropertiesEXT.nsubsampledImageDescriptorCount(address()); }
 
         /** Sets the specified value to the {@code sType} field. */
         public VkSubsampledImageFormatPropertiesEXT.Buffer sType(@NativeType("VkStructureType") int value) { VkSubsampledImageFormatPropertiesEXT.nsType(address(), value); return this; }

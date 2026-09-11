@@ -14,7 +14,6 @@ import org.lwjgl.system.*;
 
 import static org.lwjgl.system.Checks.*;
 import static org.lwjgl.system.MemoryUtil.*;
-import static org.lwjgl.system.MemoryStack.*;
 
 /**
  * <pre><code>
@@ -49,7 +48,7 @@ public class FT_Open_Args extends Struct<FT_Open_Args> implements NativeResource
         PARAMS;
 
     static {
-        Layout layout = __struct(
+        var layout = __struct(
             __member(4),
             __member(POINTER_SIZE),
             __member(CLONG_SIZE),
@@ -89,38 +88,31 @@ public class FT_Open_Args extends Struct<FT_Open_Args> implements NativeResource
      * <p>The created instance holds a strong reference to the container object.</p>
      */
     public FT_Open_Args(ByteBuffer container) {
-        super(memAddress(container), __checkContainer(container, SIZEOF));
+        __checkContainer(container, SIZEOF);
+        super(memAddress(container), container);
     }
 
     @Override
     public int sizeof() { return SIZEOF; }
 
     /** @return the value of the {@code flags} field. */
-    @NativeType("FT_UInt")
-    public int flags() { return nflags(address()); }
+    public @NativeType("FT_UInt") int flags() { return nflags(address()); }
     /** @return a {@link ByteBuffer} view of the data pointed to by the {@code memory_base} field. */
-    @NativeType("FT_Byte const *")
-    public @Nullable ByteBuffer memory_base() { return nmemory_base(address()); }
+    public @Nullable @NativeType("FT_Byte const *") ByteBuffer memory_base() { return nmemory_base(address()); }
     /** @return the value of the {@code memory_size} field. */
-    @NativeType("FT_Long")
-    public long memory_size() { return nmemory_size(address()); }
+    public @NativeType("FT_Long") long memory_size() { return nmemory_size(address()); }
     /** @return a {@link ByteBuffer} view of the null-terminated string pointed to by the {@code pathname} field. */
-    @NativeType("FT_String *")
-    public @Nullable ByteBuffer pathname() { return npathname(address()); }
+    public @Nullable @NativeType("FT_String *") ByteBuffer pathname() { return npathname(address()); }
     /** @return the null-terminated string pointed to by the {@code pathname} field. */
-    @NativeType("FT_String *")
-    public @Nullable String pathnameString() { return npathnameString(address()); }
+    public @Nullable @NativeType("FT_String *") String pathnameString() { return npathnameString(address()); }
     /** @return a {@link FT_Stream} view of the struct pointed to by the {@code stream} field. */
     public @Nullable FT_Stream stream$() { return nstream$(address()); }
     /** @return the value of the {@code driver} field. */
-    @NativeType("FT_Module")
-    public long driver() { return ndriver(address()); }
+    public @NativeType("FT_Module") long driver() { return ndriver(address()); }
     /** @return the value of the {@code num_params} field. */
-    @NativeType("FT_Int")
-    public int num_params() { return nnum_params(address()); }
+    public @NativeType("FT_Int") int num_params() { return nnum_params(address()); }
     /** @return a {@link FT_Parameter.Buffer} view of the struct array pointed to by the {@code params} field. */
-    @NativeType("FT_Parameter *")
-    public FT_Parameter.@Nullable Buffer params() { return nparams(address()); }
+    public @NativeType("FT_Parameter *") FT_Parameter.@Nullable Buffer params() { return nparams(address()); }
 
     /** Sets the specified value to the {@code flags} field. */
     public FT_Open_Args flags(@NativeType("FT_UInt") int value) { nflags(address(), value); return this; }
@@ -158,7 +150,6 @@ public class FT_Open_Args extends Struct<FT_Open_Args> implements NativeResource
         driver(driver);
         num_params(num_params);
         params(params);
-
         return this;
     }
 
@@ -188,7 +179,7 @@ public class FT_Open_Args extends Struct<FT_Open_Args> implements NativeResource
 
     /** Returns a new {@code FT_Open_Args} instance allocated with {@link BufferUtils}. */
     public static FT_Open_Args create() {
-        ByteBuffer container = BufferUtils.createByteBuffer(SIZEOF);
+        var container = BufferUtils.createByteBuffer(SIZEOF);
         return new FT_Open_Args(memAddress(container), container);
     }
 
@@ -226,7 +217,7 @@ public class FT_Open_Args extends Struct<FT_Open_Args> implements NativeResource
      * @param capacity the buffer capacity
      */
     public static FT_Open_Args.Buffer create(int capacity) {
-        ByteBuffer container = __create(capacity, SIZEOF);
+        var container = __create(capacity, SIZEOF);
         return new Buffer(memAddress(container), container, -1, 0, capacity, capacity);
     }
 
@@ -285,34 +276,39 @@ public class FT_Open_Args extends Struct<FT_Open_Args> implements NativeResource
 
     // -----------------------------------
 
-    /** Unsafe version of {@link #flags}. */
+    /** Unsafe version of {@link #flags() flags}. */
     public static int nflags(long struct) { return memGetInt(struct + FT_Open_Args.FLAGS); }
     /** Unsafe version of {@link #memory_base() memory_base}. */
     public static @Nullable ByteBuffer nmemory_base(long struct) { return memByteBufferSafe(memGetAddress(struct + FT_Open_Args.MEMORY_BASE), (int)nmemory_size(struct)); }
-    /** Unsafe version of {@link #memory_size}. */
+    /** Unsafe version of {@link #memory_size() memory_size}. */
     public static long nmemory_size(long struct) { return memGetCLong(struct + FT_Open_Args.MEMORY_SIZE); }
-    /** Unsafe version of {@link #pathname}. */
+    /** Unsafe version of {@link #pathname() pathname}. */
     public static @Nullable ByteBuffer npathname(long struct) { return memByteBufferNT1Safe(memGetAddress(struct + FT_Open_Args.PATHNAME)); }
-    /** Unsafe version of {@link #pathnameString}. */
+    /** Unsafe version of {@link #pathnameString() pathnameString}. */
     public static @Nullable String npathnameString(long struct) { return memUTF8Safe(memGetAddress(struct + FT_Open_Args.PATHNAME)); }
-    /** Unsafe version of {@link #stream$}. */
+    /** Unsafe version of {@link #stream$() stream$}. */
     public static @Nullable FT_Stream nstream$(long struct) { return FT_Stream.createSafe(memGetAddress(struct + FT_Open_Args.STREAM)); }
-    /** Unsafe version of {@link #driver}. */
+    /** Unsafe version of {@link #driver() driver}. */
     public static long ndriver(long struct) { return memGetAddress(struct + FT_Open_Args.DRIVER); }
-    /** Unsafe version of {@link #num_params}. */
+    /** Unsafe version of {@link #num_params() num_params}. */
     public static int nnum_params(long struct) { return memGetInt(struct + FT_Open_Args.NUM_PARAMS); }
-    /** Unsafe version of {@link #params}. */
+    /** Unsafe version of {@link #params() params}. */
     public static FT_Parameter.@Nullable Buffer nparams(long struct) { return FT_Parameter.createSafe(memGetAddress(struct + FT_Open_Args.PARAMS), nnum_params(struct)); }
 
     /** Unsafe version of {@link #flags(int) flags}. */
     public static void nflags(long struct, int value) { memPutInt(struct + FT_Open_Args.FLAGS, value); }
     /** Unsafe version of {@link #memory_base(ByteBuffer) memory_base}. */
-    public static void nmemory_base(long struct, @Nullable ByteBuffer value) { memPutAddress(struct + FT_Open_Args.MEMORY_BASE, memAddressSafe(value)); nmemory_size(struct, value == null ? 0 : value.remaining()); }
+    public static void nmemory_base(long struct, @Nullable ByteBuffer value) {
+        memPutAddress(struct + FT_Open_Args.MEMORY_BASE, memAddressSafe(value));
+        nmemory_size(struct, value == null ? 0 : value.remaining());
+    }
     /** Sets the specified value to the {@code memory_size} field of the specified {@code struct}. */
     public static void nmemory_size(long struct, long value) { memPutCLong(struct + FT_Open_Args.MEMORY_SIZE, value); }
     /** Unsafe version of {@link #pathname(ByteBuffer) pathname}. */
     public static void npathname(long struct, @Nullable ByteBuffer value) {
-        if (CHECKS) { checkNT1Safe(value); }
+        if (CHECKS) {
+            checkNT1Safe(value);
+        }
         memPutAddress(struct + FT_Open_Args.PATHNAME, memAddressSafe(value));
     }
     /** Unsafe version of {@link #stream$(FT_Stream) stream$}. */
@@ -322,7 +318,10 @@ public class FT_Open_Args extends Struct<FT_Open_Args> implements NativeResource
     /** Sets the specified value to the {@code num_params} field of the specified {@code struct}. */
     public static void nnum_params(long struct, int value) { memPutInt(struct + FT_Open_Args.NUM_PARAMS, value); }
     /** Unsafe version of {@link #params(FT_Parameter.Buffer) params}. */
-    public static void nparams(long struct, FT_Parameter.@Nullable Buffer value) { memPutAddress(struct + FT_Open_Args.PARAMS, memAddressSafe(value)); nnum_params(struct, value == null ? 0 : value.remaining()); }
+    public static void nparams(long struct, FT_Parameter.@Nullable Buffer value) {
+        memPutAddress(struct + FT_Open_Args.PARAMS, memAddressSafe(value));
+        nnum_params(struct, value == null ? 0 : value.remaining());
+    }
 
     // -----------------------------------
 
@@ -368,31 +367,23 @@ public class FT_Open_Args extends Struct<FT_Open_Args> implements NativeResource
         }
 
         /** @return the value of the {@code flags} field. */
-        @NativeType("FT_UInt")
-        public int flags() { return FT_Open_Args.nflags(address()); }
+        public @NativeType("FT_UInt") int flags() { return FT_Open_Args.nflags(address()); }
         /** @return a {@link ByteBuffer} view of the data pointed to by the {@code memory_base} field. */
-        @NativeType("FT_Byte const *")
-        public @Nullable ByteBuffer memory_base() { return FT_Open_Args.nmemory_base(address()); }
+        public @Nullable @NativeType("FT_Byte const *") ByteBuffer memory_base() { return FT_Open_Args.nmemory_base(address()); }
         /** @return the value of the {@code memory_size} field. */
-        @NativeType("FT_Long")
-        public long memory_size() { return FT_Open_Args.nmemory_size(address()); }
+        public @NativeType("FT_Long") long memory_size() { return FT_Open_Args.nmemory_size(address()); }
         /** @return a {@link ByteBuffer} view of the null-terminated string pointed to by the {@code pathname} field. */
-        @NativeType("FT_String *")
-        public @Nullable ByteBuffer pathname() { return FT_Open_Args.npathname(address()); }
+        public @Nullable @NativeType("FT_String *") ByteBuffer pathname() { return FT_Open_Args.npathname(address()); }
         /** @return the null-terminated string pointed to by the {@code pathname} field. */
-        @NativeType("FT_String *")
-        public @Nullable String pathnameString() { return FT_Open_Args.npathnameString(address()); }
+        public @Nullable @NativeType("FT_String *") String pathnameString() { return FT_Open_Args.npathnameString(address()); }
         /** @return a {@link FT_Stream} view of the struct pointed to by the {@code stream} field. */
         public @Nullable FT_Stream stream$() { return FT_Open_Args.nstream$(address()); }
         /** @return the value of the {@code driver} field. */
-        @NativeType("FT_Module")
-        public long driver() { return FT_Open_Args.ndriver(address()); }
+        public @NativeType("FT_Module") long driver() { return FT_Open_Args.ndriver(address()); }
         /** @return the value of the {@code num_params} field. */
-        @NativeType("FT_Int")
-        public int num_params() { return FT_Open_Args.nnum_params(address()); }
+        public @NativeType("FT_Int") int num_params() { return FT_Open_Args.nnum_params(address()); }
         /** @return a {@link FT_Parameter.Buffer} view of the struct array pointed to by the {@code params} field. */
-        @NativeType("FT_Parameter *")
-        public FT_Parameter.@Nullable Buffer params() { return FT_Open_Args.nparams(address()); }
+        public @NativeType("FT_Parameter *") FT_Parameter.@Nullable Buffer params() { return FT_Open_Args.nparams(address()); }
 
         /** Sets the specified value to the {@code flags} field. */
         public FT_Open_Args.Buffer flags(@NativeType("FT_UInt") int value) { FT_Open_Args.nflags(address(), value); return this; }

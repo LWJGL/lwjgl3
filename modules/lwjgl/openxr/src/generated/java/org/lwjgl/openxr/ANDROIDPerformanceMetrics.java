@@ -7,15 +7,28 @@ package org.lwjgl.openxr;
 
 import org.jspecify.annotations.*;
 
+import java.lang.foreign.*;
 import java.nio.*;
 
 import org.lwjgl.system.*;
+import org.lwjgl.system.ffm.*;
 
 import static org.lwjgl.system.Checks.*;
-import static org.lwjgl.system.JNI.*;
 import static org.lwjgl.system.MemoryUtil.*;
+import static org.lwjgl.system.ffm.FFM.*;
 
 public class ANDROIDPerformanceMetrics {
+
+    public static final Binding $ = ffmGenerate(Binding.class, XR.LIBRARY_CONFIG);
+
+    @FFMFunctionAddress
+    @FFMPrefix("xr")
+    public interface Binding {
+        int EnumeratePerformanceMetricsCounterPathsANDROID(MemorySegment __functionAddress, @FFMPointer long instance, @FFMUnsigned int counterPathCapacityInput, @FFMPointer long counterPathCountOutput, @FFMNullable @FFMPointer long counterPaths);
+        int SetPerformanceMetricsStateANDROID(MemorySegment __functionAddress, @FFMPointer long session, @FFMPointer long state);
+        int GetPerformanceMetricsStateANDROID(MemorySegment __functionAddress, @FFMPointer long session, @FFMPointer long state);
+        int QueryPerformanceMetricsCounterANDROID(MemorySegment __functionAddress, @FFMPointer long session, long counterPath, @FFMPointer long counter);
+    }
 
     public static final int XR_ANDROID_performance_metrics_SPEC_VERSION = 1;
 
@@ -32,10 +45,10 @@ public class ANDROIDPerformanceMetrics {
         XR_PERFORMANCE_METRICS_COUNTER_UNIT_BYTES_ANDROID        = 3,
         XR_PERFORMANCE_METRICS_COUNTER_UNIT_HERTZ_ANDROID        = 4;
 
-    public static final int
-        XR_PERFORMANCE_METRICS_COUNTER_ANY_VALUE_VALID_BIT_ANDROID   = 0x1,
-        XR_PERFORMANCE_METRICS_COUNTER_UINT_VALUE_VALID_BIT_ANDROID  = 0x2,
-        XR_PERFORMANCE_METRICS_COUNTER_FLOAT_VALUE_VALID_BIT_ANDROID = 0x4;
+    public static final long
+        XR_PERFORMANCE_METRICS_COUNTER_ANY_VALUE_VALID_BIT_ANDROID   = 0x1L,
+        XR_PERFORMANCE_METRICS_COUNTER_UINT_VALUE_VALID_BIT_ANDROID  = 0x2L,
+        XR_PERFORMANCE_METRICS_COUNTER_FLOAT_VALUE_VALID_BIT_ANDROID = 0x4L;
 
     protected ANDROIDPerformanceMetrics() {
         throw new UnsupportedOperationException();
@@ -45,16 +58,12 @@ public class ANDROIDPerformanceMetrics {
 
     /** {@code XrResult xrEnumeratePerformanceMetricsCounterPathsANDROID(XrInstance instance, uint32_t counterPathCapacityInput, uint32_t * counterPathCountOutput, XrPath * counterPaths)} */
     public static int nxrEnumeratePerformanceMetricsCounterPathsANDROID(XrInstance instance, int counterPathCapacityInput, long counterPathCountOutput, long counterPaths) {
-        long __functionAddress = instance.getCapabilities().xrEnumeratePerformanceMetricsCounterPathsANDROID;
-        if (CHECKS) {
-            check(__functionAddress);
-        }
-        return callPPPI(instance.address(), counterPathCapacityInput, counterPathCountOutput, counterPaths, __functionAddress);
+        var __functionAddress = instance.capabilities().xrEnumeratePerformanceMetricsCounterPathsANDROID;
+        return $.EnumeratePerformanceMetricsCounterPathsANDROID(__functionAddress, instance.address(), counterPathCapacityInput, counterPathCountOutput, counterPaths);
     }
 
     /** {@code XrResult xrEnumeratePerformanceMetricsCounterPathsANDROID(XrInstance instance, uint32_t counterPathCapacityInput, uint32_t * counterPathCountOutput, XrPath * counterPaths)} */
-    @NativeType("XrResult")
-    public static int xrEnumeratePerformanceMetricsCounterPathsANDROID(XrInstance instance, @NativeType("uint32_t *") IntBuffer counterPathCountOutput, @NativeType("XrPath *") @Nullable LongBuffer counterPaths) {
+    public static @NativeType("XrResult") int xrEnumeratePerformanceMetricsCounterPathsANDROID(XrInstance instance, @NativeType("uint32_t *") IntBuffer counterPathCountOutput, @Nullable @NativeType("XrPath *") LongBuffer counterPaths) {
         if (CHECKS) {
             check(counterPathCountOutput, 1);
         }
@@ -65,16 +74,12 @@ public class ANDROIDPerformanceMetrics {
 
     /** {@code XrResult xrSetPerformanceMetricsStateANDROID(XrSession session, XrPerformanceMetricsStateANDROID const * state)} */
     public static int nxrSetPerformanceMetricsStateANDROID(XrSession session, long state) {
-        long __functionAddress = session.getCapabilities().xrSetPerformanceMetricsStateANDROID;
-        if (CHECKS) {
-            check(__functionAddress);
-        }
-        return callPPI(session.address(), state, __functionAddress);
+        var __functionAddress = session.capabilities().xrSetPerformanceMetricsStateANDROID;
+        return $.SetPerformanceMetricsStateANDROID(__functionAddress, session.address(), state);
     }
 
     /** {@code XrResult xrSetPerformanceMetricsStateANDROID(XrSession session, XrPerformanceMetricsStateANDROID const * state)} */
-    @NativeType("XrResult")
-    public static int xrSetPerformanceMetricsStateANDROID(XrSession session, @NativeType("XrPerformanceMetricsStateANDROID const *") XrPerformanceMetricsStateANDROID state) {
+    public static @NativeType("XrResult") int xrSetPerformanceMetricsStateANDROID(XrSession session, @NativeType("XrPerformanceMetricsStateANDROID const *") XrPerformanceMetricsStateANDROID state) {
         return nxrSetPerformanceMetricsStateANDROID(session, state.address());
     }
 
@@ -82,16 +87,12 @@ public class ANDROIDPerformanceMetrics {
 
     /** {@code XrResult xrGetPerformanceMetricsStateANDROID(XrSession session, XrPerformanceMetricsStateANDROID * state)} */
     public static int nxrGetPerformanceMetricsStateANDROID(XrSession session, long state) {
-        long __functionAddress = session.getCapabilities().xrGetPerformanceMetricsStateANDROID;
-        if (CHECKS) {
-            check(__functionAddress);
-        }
-        return callPPI(session.address(), state, __functionAddress);
+        var __functionAddress = session.capabilities().xrGetPerformanceMetricsStateANDROID;
+        return $.GetPerformanceMetricsStateANDROID(__functionAddress, session.address(), state);
     }
 
     /** {@code XrResult xrGetPerformanceMetricsStateANDROID(XrSession session, XrPerformanceMetricsStateANDROID * state)} */
-    @NativeType("XrResult")
-    public static int xrGetPerformanceMetricsStateANDROID(XrSession session, @NativeType("XrPerformanceMetricsStateANDROID *") XrPerformanceMetricsStateANDROID state) {
+    public static @NativeType("XrResult") int xrGetPerformanceMetricsStateANDROID(XrSession session, @NativeType("XrPerformanceMetricsStateANDROID *") XrPerformanceMetricsStateANDROID state) {
         return nxrGetPerformanceMetricsStateANDROID(session, state.address());
     }
 
@@ -99,16 +100,12 @@ public class ANDROIDPerformanceMetrics {
 
     /** {@code XrResult xrQueryPerformanceMetricsCounterANDROID(XrSession session, XrPath counterPath, XrPerformanceMetricsCounterANDROID * counter)} */
     public static int nxrQueryPerformanceMetricsCounterANDROID(XrSession session, long counterPath, long counter) {
-        long __functionAddress = session.getCapabilities().xrQueryPerformanceMetricsCounterANDROID;
-        if (CHECKS) {
-            check(__functionAddress);
-        }
-        return callPJPI(session.address(), counterPath, counter, __functionAddress);
+        var __functionAddress = session.capabilities().xrQueryPerformanceMetricsCounterANDROID;
+        return $.QueryPerformanceMetricsCounterANDROID(__functionAddress, session.address(), counterPath, counter);
     }
 
     /** {@code XrResult xrQueryPerformanceMetricsCounterANDROID(XrSession session, XrPath counterPath, XrPerformanceMetricsCounterANDROID * counter)} */
-    @NativeType("XrResult")
-    public static int xrQueryPerformanceMetricsCounterANDROID(XrSession session, @NativeType("XrPath") long counterPath, @NativeType("XrPerformanceMetricsCounterANDROID *") XrPerformanceMetricsCounterANDROID counter) {
+    public static @NativeType("XrResult") int xrQueryPerformanceMetricsCounterANDROID(XrSession session, @NativeType("XrPath") long counterPath, @NativeType("XrPerformanceMetricsCounterANDROID *") XrPerformanceMetricsCounterANDROID counter) {
         return nxrQueryPerformanceMetricsCounterANDROID(session, counterPath, counter.address());
     }
 

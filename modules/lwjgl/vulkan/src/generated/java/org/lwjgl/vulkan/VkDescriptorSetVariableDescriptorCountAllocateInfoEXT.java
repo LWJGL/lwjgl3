@@ -12,9 +12,7 @@ import java.nio.*;
 import org.lwjgl.*;
 import org.lwjgl.system.*;
 
-import static org.lwjgl.system.Checks.*;
 import static org.lwjgl.system.MemoryUtil.*;
-import static org.lwjgl.system.MemoryStack.*;
 
 /**
  * <pre>{@code
@@ -69,7 +67,6 @@ public class VkDescriptorSetVariableDescriptorCountAllocateInfoEXT extends VkDes
         sType(sType);
         pNext(pNext);
         pDescriptorCounts(pDescriptorCounts);
-
         return this;
     }
 
@@ -99,7 +96,7 @@ public class VkDescriptorSetVariableDescriptorCountAllocateInfoEXT extends VkDes
 
     /** Returns a new {@code VkDescriptorSetVariableDescriptorCountAllocateInfoEXT} instance allocated with {@link BufferUtils}. */
     public static VkDescriptorSetVariableDescriptorCountAllocateInfoEXT create() {
-        ByteBuffer container = BufferUtils.createByteBuffer(SIZEOF);
+        var container = BufferUtils.createByteBuffer(SIZEOF);
         return new VkDescriptorSetVariableDescriptorCountAllocateInfoEXT(memAddress(container), container);
     }
 
@@ -137,7 +134,7 @@ public class VkDescriptorSetVariableDescriptorCountAllocateInfoEXT extends VkDes
      * @param capacity the buffer capacity
      */
     public static VkDescriptorSetVariableDescriptorCountAllocateInfoEXT.Buffer create(int capacity) {
-        ByteBuffer container = __create(capacity, SIZEOF);
+        var container = __create(capacity, SIZEOF);
         return new Buffer(memAddress(container), container, -1, 0, capacity, capacity);
     }
 

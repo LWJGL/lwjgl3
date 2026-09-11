@@ -7,15 +7,27 @@ package org.lwjgl.openal;
 
 import org.jspecify.annotations.*;
 
+import java.lang.foreign.*;
 import java.nio.*;
 
 import org.lwjgl.system.*;
+import org.lwjgl.system.ffm.*;
 
 import static org.lwjgl.system.Checks.*;
-import static org.lwjgl.system.JNI.*;
 import static org.lwjgl.system.MemoryUtil.*;
+import static org.lwjgl.system.ffm.FFM.*;
 
 public class SOFTSystemEvents {
+
+    public static final Binding $ = ffmGenerate(Binding.class, ALC.LIBRARY_CONFIG);
+
+    @FFMFunctionAddress
+    @FFMPrefix("alc")
+    public interface Binding {
+        int EventIsSupportedSOFT(MemorySegment __functionAddress, int eventType, int deviceType);
+        boolean EventControlSOFT(MemorySegment __functionAddress, int count, @FFMNullable @FFMPointer long events, boolean enable);
+        void EventCallbackSOFT(MemorySegment __functionAddress, @FFMNullable @FFMPointer long callback, @FFMNullable @FFMPointer long userParam);
+    }
 
     public static final int
         ALC_EVENT_TYPE_DEFAULT_DEVICE_CHANGED_SOFT = 0x19D6,
@@ -37,29 +49,21 @@ public class SOFTSystemEvents {
     // --- [ alcEventIsSupportedSOFT ] ---
 
     /** {@code ALCenum alcEventIsSupportedSOFT(ALCenum eventType, ALCenum deviceType)} */
-    @NativeType("ALCenum")
-    public static int alcEventIsSupportedSOFT(@NativeType("ALCenum") int eventType, @NativeType("ALCenum") int deviceType) {
-		long __functionAddress = ALC.getICD().alcEventIsSupportedSOFT;
-        if (CHECKS) {
-            check(__functionAddress);
-        }
-        return invokeI(eventType, deviceType, __functionAddress);
+    public static @NativeType("ALCenum") int alcEventIsSupportedSOFT(@NativeType("ALCenum") int eventType, @NativeType("ALCenum") int deviceType) {
+        var __functionAddress = ALC.getICD().alcEventIsSupportedSOFT;
+        return $.EventIsSupportedSOFT(__functionAddress, eventType, deviceType);
     }
 
     // --- [ alcEventControlSOFT ] ---
 
     /** {@code ALCboolean alcEventControlSOFT(ALCsizei count, ALCenum const * events, ALCboolean enable)} */
     public static boolean nalcEventControlSOFT(int count, long events, boolean enable) {
-		long __functionAddress = ALC.getICD().alcEventControlSOFT;
-        if (CHECKS) {
-            check(__functionAddress);
-        }
-        return invokePZ(count, events, enable, __functionAddress);
+        var __functionAddress = ALC.getICD().alcEventControlSOFT;
+        return $.EventControlSOFT(__functionAddress, count, events, enable);
     }
 
     /** {@code ALCboolean alcEventControlSOFT(ALCsizei count, ALCenum const * events, ALCboolean enable)} */
-    @NativeType("ALCboolean")
-    public static boolean alcEventControlSOFT(@NativeType("ALCenum const *") @Nullable IntBuffer events, @NativeType("ALCboolean") boolean enable) {
+    public static @NativeType("ALCboolean") boolean alcEventControlSOFT(@Nullable @NativeType("ALCenum const *") IntBuffer events, @NativeType("ALCboolean") boolean enable) {
         return nalcEventControlSOFT(remainingSafe(events), memAddressSafe(events), enable);
     }
 
@@ -67,27 +71,13 @@ public class SOFTSystemEvents {
 
     /** {@code ALCvoid alcEventCallbackSOFT(ALCEVENTPROCTYPESOFT callback, ALCvoid * userParam)} */
     public static void nalcEventCallbackSOFT(long callback, long userParam) {
-		long __functionAddress = ALC.getICD().alcEventCallbackSOFT;
-        if (CHECKS) {
-            check(__functionAddress);
-        }
-        invokePPV(callback, userParam, __functionAddress);
+        var __functionAddress = ALC.getICD().alcEventCallbackSOFT;
+        $.EventCallbackSOFT(__functionAddress, callback, userParam);
     }
 
     /** {@code ALCvoid alcEventCallbackSOFT(ALCEVENTPROCTYPESOFT callback, ALCvoid * userParam)} */
-    @NativeType("ALCvoid")
-    public static void alcEventCallbackSOFT(@NativeType("ALCEVENTPROCTYPESOFT") @Nullable SOFTSystemEventProcI callback, @NativeType("ALCvoid *") long userParam) {
+    public static @NativeType("ALCvoid") void alcEventCallbackSOFT(@Nullable @NativeType("ALCEVENTPROCTYPESOFT") SOFTSystemEventProc callback, @NativeType("ALCvoid *") long userParam) {
         nalcEventCallbackSOFT(memAddressSafe(callback), userParam);
-    }
-
-    /** {@code ALCboolean alcEventControlSOFT(ALCsizei count, ALCenum const * events, ALCboolean enable)} */
-    @NativeType("ALCboolean")
-    public static boolean alcEventControlSOFT(@NativeType("ALCenum const *") int @Nullable [] events, @NativeType("ALCboolean") boolean enable) {
-		long __functionAddress = ALC.getICD().alcEventControlSOFT;
-        if (CHECKS) {
-            check(__functionAddress);
-        }
-        return invokePZ(lengthSafe(events), events, enable, __functionAddress);
     }
 
 }

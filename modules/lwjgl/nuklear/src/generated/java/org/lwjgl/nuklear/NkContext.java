@@ -13,7 +13,6 @@ import org.lwjgl.*;
 import org.lwjgl.system.*;
 
 import static org.lwjgl.system.MemoryUtil.*;
-import static org.lwjgl.system.MemoryStack.*;
 
 /**
  * <pre><code>
@@ -88,7 +87,7 @@ public class NkContext extends Struct<NkContext> implements NativeResource {
         NkCommandBuffer.createSafe(NULL);
         NkPool.createSafe(NULL);
 
-        Layout layout = __struct(
+        var layout = __struct(
             __member(NkInput.SIZEOF, NkInput.ALIGNOF),
             __member(NkStyle.SIZEOF, NkStyle.ALIGNOF),
             __member(NkBuffer.SIZEOF, NkBuffer.ALIGNOF),
@@ -156,33 +155,27 @@ public class NkContext extends Struct<NkContext> implements NativeResource {
      * <p>The created instance holds a strong reference to the container object.</p>
      */
     public NkContext(ByteBuffer container) {
-        super(memAddress(container), __checkContainer(container, SIZEOF));
+        __checkContainer(container, SIZEOF);
+        super(memAddress(container), container);
     }
 
     @Override
     public int sizeof() { return SIZEOF; }
 
     /** @return a {@link NkInput} view of the {@code input} field. */
-    @NativeType("struct nk_input")
-    public NkInput input() { return ninput(address()); }
+    public @NativeType("struct nk_input") NkInput input() { return ninput(address()); }
     /** @return a {@link NkStyle} view of the {@code style} field. */
-    @NativeType("struct nk_style")
-    public NkStyle style() { return nstyle(address()); }
+    public @NativeType("struct nk_style") NkStyle style() { return nstyle(address()); }
     /** @return a {@link NkBuffer} view of the {@code memory} field. */
-    @NativeType("struct nk_buffer")
-    public NkBuffer memory() { return nmemory(address()); }
+    public @NativeType("struct nk_buffer") NkBuffer memory() { return nmemory(address()); }
     /** @return a {@link NkClipboard} view of the {@code clip} field. */
-    @NativeType("struct nk_clipboard")
-    public NkClipboard clip() { return nclip(address()); }
+    public @NativeType("struct nk_clipboard") NkClipboard clip() { return nclip(address()); }
     /** @return the value of the {@code last_widget_state} field. */
-    @NativeType("nk_flags")
-    public int last_widget_state() { return nlast_widget_state(address()); }
+    public @NativeType("nk_flags") int last_widget_state() { return nlast_widget_state(address()); }
     /** @return the value of the {@code button_behavior} field. */
-    @NativeType("enum nk_button_behavior")
-    public int button_behavior() { return nbutton_behavior(address()); }
+    public @NativeType("enum nk_button_behavior") int button_behavior() { return nbutton_behavior(address()); }
     /** @return a {@link NkConfigurationStacks} view of the {@code stacks} field. */
-    @NativeType("struct nk_configuration_stacks")
-    public NkConfigurationStacks stacks() { return nstacks(address()); }
+    public @NativeType("struct nk_configuration_stacks") NkConfigurationStacks stacks() { return nstacks(address()); }
     /** @return the value of the {@code delta_time_seconds} field. */
     public float delta_time_seconds() { return ndelta_time_seconds(address()); }
 
@@ -200,7 +193,7 @@ public class NkContext extends Struct<NkContext> implements NativeResource {
 
     /** Returns a new {@code NkContext} instance allocated with {@link BufferUtils}. */
     public static NkContext create() {
-        ByteBuffer container = BufferUtils.createByteBuffer(SIZEOF);
+        var container = BufferUtils.createByteBuffer(SIZEOF);
         return new NkContext(memAddress(container), container);
     }
 
@@ -234,21 +227,21 @@ public class NkContext extends Struct<NkContext> implements NativeResource {
 
     // -----------------------------------
 
-    /** Unsafe version of {@link #input}. */
+    /** Unsafe version of {@link #input() input}. */
     public static NkInput ninput(long struct) { return NkInput.create(struct + NkContext.INPUT); }
-    /** Unsafe version of {@link #style}. */
+    /** Unsafe version of {@link #style() style}. */
     public static NkStyle nstyle(long struct) { return NkStyle.create(struct + NkContext.STYLE); }
-    /** Unsafe version of {@link #memory}. */
+    /** Unsafe version of {@link #memory() memory}. */
     public static NkBuffer nmemory(long struct) { return NkBuffer.create(struct + NkContext.MEMORY); }
-    /** Unsafe version of {@link #clip}. */
+    /** Unsafe version of {@link #clip() clip}. */
     public static NkClipboard nclip(long struct) { return NkClipboard.create(struct + NkContext.CLIP); }
-    /** Unsafe version of {@link #last_widget_state}. */
+    /** Unsafe version of {@link #last_widget_state() last_widget_state}. */
     public static int nlast_widget_state(long struct) { return memGetInt(struct + NkContext.LAST_WIDGET_STATE); }
-    /** Unsafe version of {@link #button_behavior}. */
+    /** Unsafe version of {@link #button_behavior() button_behavior}. */
     public static int nbutton_behavior(long struct) { return memGetInt(struct + NkContext.BUTTON_BEHAVIOR); }
-    /** Unsafe version of {@link #stacks}. */
+    /** Unsafe version of {@link #stacks() stacks}. */
     public static NkConfigurationStacks nstacks(long struct) { return NkConfigurationStacks.create(struct + NkContext.STACKS); }
-    /** Unsafe version of {@link #delta_time_seconds}. */
+    /** Unsafe version of {@link #delta_time_seconds() delta_time_seconds}. */
     public static float ndelta_time_seconds(long struct) { return memGetFloat(struct + NkContext.DELTA_TIME_SECONDS); }
     static NkDrawList ndraw_list(long struct) { return NkDrawList.create(struct + NkContext.DRAW_LIST); }
     static NkHandle nuserdata(long struct) { return NkHandle.create(struct + NkContext.USERDATA); }

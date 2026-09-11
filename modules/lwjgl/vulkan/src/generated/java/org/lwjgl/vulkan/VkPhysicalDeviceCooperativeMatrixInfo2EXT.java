@@ -13,7 +13,6 @@ import org.lwjgl.*;
 import org.lwjgl.system.*;
 
 import static org.lwjgl.system.MemoryUtil.*;
-import static org.lwjgl.system.MemoryStack.*;
 
 /**
  * <pre>{@code
@@ -44,7 +43,7 @@ public class VkPhysicalDeviceCooperativeMatrixInfo2EXT extends Struct<VkPhysical
         FLAGS;
 
     static {
-        Layout layout = __struct(
+        var layout = __struct(
             __member(4),
             __member(POINTER_SIZE),
             __member(4),
@@ -80,30 +79,25 @@ public class VkPhysicalDeviceCooperativeMatrixInfo2EXT extends Struct<VkPhysical
      * <p>The created instance holds a strong reference to the container object.</p>
      */
     public VkPhysicalDeviceCooperativeMatrixInfo2EXT(ByteBuffer container) {
-        super(memAddress(container), __checkContainer(container, SIZEOF));
+        __checkContainer(container, SIZEOF);
+        super(memAddress(container), container);
     }
 
     @Override
     public int sizeof() { return SIZEOF; }
 
     /** @return the value of the {@code sType} field. */
-    @NativeType("VkStructureType")
-    public int sType() { return nsType(address()); }
+    public @NativeType("VkStructureType") int sType() { return nsType(address()); }
     /** @return the value of the {@code pNext} field. */
-    @NativeType("void const *")
-    public long pNext() { return npNext(address()); }
+    public @NativeType("void const *") long pNext() { return npNext(address()); }
     /** @return the value of the {@code scope} field. */
-    @NativeType("VkScopeKHR")
-    public int scope() { return nscope(address()); }
+    public @NativeType("VkScopeKHR") int scope() { return nscope(address()); }
     /** @return the value of the {@code invocations} field. */
-    @NativeType("uint32_t")
-    public int invocations() { return ninvocations(address()); }
+    public @NativeType("uint32_t") int invocations() { return ninvocations(address()); }
     /** @return the value of the {@code subgroupSize} field. */
-    @NativeType("uint32_t")
-    public int subgroupSize() { return nsubgroupSize(address()); }
+    public @NativeType("uint32_t") int subgroupSize() { return nsubgroupSize(address()); }
     /** @return the value of the {@code flags} field. */
-    @NativeType("VkCooperativeMatrixFlagsEXT")
-    public int flags() { return nflags(address()); }
+    public @NativeType("VkCooperativeMatrixFlagsEXT") int flags() { return nflags(address()); }
 
     /** Sets the specified value to the {@code sType} field. */
     public VkPhysicalDeviceCooperativeMatrixInfo2EXT sType(@NativeType("VkStructureType") int value) { nsType(address(), value); return this; }
@@ -135,7 +129,6 @@ public class VkPhysicalDeviceCooperativeMatrixInfo2EXT extends Struct<VkPhysical
         invocations(invocations);
         subgroupSize(subgroupSize);
         flags(flags);
-
         return this;
     }
 
@@ -165,7 +158,7 @@ public class VkPhysicalDeviceCooperativeMatrixInfo2EXT extends Struct<VkPhysical
 
     /** Returns a new {@code VkPhysicalDeviceCooperativeMatrixInfo2EXT} instance allocated with {@link BufferUtils}. */
     public static VkPhysicalDeviceCooperativeMatrixInfo2EXT create() {
-        ByteBuffer container = BufferUtils.createByteBuffer(SIZEOF);
+        var container = BufferUtils.createByteBuffer(SIZEOF);
         return new VkPhysicalDeviceCooperativeMatrixInfo2EXT(memAddress(container), container);
     }
 
@@ -203,7 +196,7 @@ public class VkPhysicalDeviceCooperativeMatrixInfo2EXT extends Struct<VkPhysical
      * @param capacity the buffer capacity
      */
     public static VkPhysicalDeviceCooperativeMatrixInfo2EXT.Buffer create(int capacity) {
-        ByteBuffer container = __create(capacity, SIZEOF);
+        var container = __create(capacity, SIZEOF);
         return new Buffer(memAddress(container), container, -1, 0, capacity, capacity);
     }
 
@@ -262,17 +255,17 @@ public class VkPhysicalDeviceCooperativeMatrixInfo2EXT extends Struct<VkPhysical
 
     // -----------------------------------
 
-    /** Unsafe version of {@link #sType}. */
+    /** Unsafe version of {@link #sType() sType}. */
     public static int nsType(long struct) { return memGetInt(struct + VkPhysicalDeviceCooperativeMatrixInfo2EXT.STYPE); }
-    /** Unsafe version of {@link #pNext}. */
+    /** Unsafe version of {@link #pNext() pNext}. */
     public static long npNext(long struct) { return memGetAddress(struct + VkPhysicalDeviceCooperativeMatrixInfo2EXT.PNEXT); }
-    /** Unsafe version of {@link #scope}. */
+    /** Unsafe version of {@link #scope() scope}. */
     public static int nscope(long struct) { return memGetInt(struct + VkPhysicalDeviceCooperativeMatrixInfo2EXT.SCOPE); }
-    /** Unsafe version of {@link #invocations}. */
+    /** Unsafe version of {@link #invocations() invocations}. */
     public static int ninvocations(long struct) { return memGetInt(struct + VkPhysicalDeviceCooperativeMatrixInfo2EXT.INVOCATIONS); }
-    /** Unsafe version of {@link #subgroupSize}. */
+    /** Unsafe version of {@link #subgroupSize() subgroupSize}. */
     public static int nsubgroupSize(long struct) { return memGetInt(struct + VkPhysicalDeviceCooperativeMatrixInfo2EXT.SUBGROUPSIZE); }
-    /** Unsafe version of {@link #flags}. */
+    /** Unsafe version of {@link #flags() flags}. */
     public static int nflags(long struct) { return memGetInt(struct + VkPhysicalDeviceCooperativeMatrixInfo2EXT.FLAGS); }
 
     /** Unsafe version of {@link #sType(int) sType}. */
@@ -332,23 +325,17 @@ public class VkPhysicalDeviceCooperativeMatrixInfo2EXT extends Struct<VkPhysical
         }
 
         /** @return the value of the {@code sType} field. */
-        @NativeType("VkStructureType")
-        public int sType() { return VkPhysicalDeviceCooperativeMatrixInfo2EXT.nsType(address()); }
+        public @NativeType("VkStructureType") int sType() { return VkPhysicalDeviceCooperativeMatrixInfo2EXT.nsType(address()); }
         /** @return the value of the {@code pNext} field. */
-        @NativeType("void const *")
-        public long pNext() { return VkPhysicalDeviceCooperativeMatrixInfo2EXT.npNext(address()); }
+        public @NativeType("void const *") long pNext() { return VkPhysicalDeviceCooperativeMatrixInfo2EXT.npNext(address()); }
         /** @return the value of the {@code scope} field. */
-        @NativeType("VkScopeKHR")
-        public int scope() { return VkPhysicalDeviceCooperativeMatrixInfo2EXT.nscope(address()); }
+        public @NativeType("VkScopeKHR") int scope() { return VkPhysicalDeviceCooperativeMatrixInfo2EXT.nscope(address()); }
         /** @return the value of the {@code invocations} field. */
-        @NativeType("uint32_t")
-        public int invocations() { return VkPhysicalDeviceCooperativeMatrixInfo2EXT.ninvocations(address()); }
+        public @NativeType("uint32_t") int invocations() { return VkPhysicalDeviceCooperativeMatrixInfo2EXT.ninvocations(address()); }
         /** @return the value of the {@code subgroupSize} field. */
-        @NativeType("uint32_t")
-        public int subgroupSize() { return VkPhysicalDeviceCooperativeMatrixInfo2EXT.nsubgroupSize(address()); }
+        public @NativeType("uint32_t") int subgroupSize() { return VkPhysicalDeviceCooperativeMatrixInfo2EXT.nsubgroupSize(address()); }
         /** @return the value of the {@code flags} field. */
-        @NativeType("VkCooperativeMatrixFlagsEXT")
-        public int flags() { return VkPhysicalDeviceCooperativeMatrixInfo2EXT.nflags(address()); }
+        public @NativeType("VkCooperativeMatrixFlagsEXT") int flags() { return VkPhysicalDeviceCooperativeMatrixInfo2EXT.nflags(address()); }
 
         /** Sets the specified value to the {@code sType} field. */
         public VkPhysicalDeviceCooperativeMatrixInfo2EXT.Buffer sType(@NativeType("VkStructureType") int value) { VkPhysicalDeviceCooperativeMatrixInfo2EXT.nsType(address(), value); return this; }

@@ -13,7 +13,6 @@ import org.lwjgl.*;
 import org.lwjgl.system.*;
 
 import static org.lwjgl.system.MemoryUtil.*;
-import static org.lwjgl.system.MemoryStack.*;
 
 /**
  * <pre>{@code
@@ -38,7 +37,7 @@ public class VkImageAlignmentControlCreateInfoMESA extends Struct<VkImageAlignme
         MAXIMUMREQUESTEDALIGNMENT;
 
     static {
-        Layout layout = __struct(
+        var layout = __struct(
             __member(4),
             __member(POINTER_SIZE),
             __member(4)
@@ -68,21 +67,19 @@ public class VkImageAlignmentControlCreateInfoMESA extends Struct<VkImageAlignme
      * <p>The created instance holds a strong reference to the container object.</p>
      */
     public VkImageAlignmentControlCreateInfoMESA(ByteBuffer container) {
-        super(memAddress(container), __checkContainer(container, SIZEOF));
+        __checkContainer(container, SIZEOF);
+        super(memAddress(container), container);
     }
 
     @Override
     public int sizeof() { return SIZEOF; }
 
     /** @return the value of the {@code sType} field. */
-    @NativeType("VkStructureType")
-    public int sType() { return nsType(address()); }
+    public @NativeType("VkStructureType") int sType() { return nsType(address()); }
     /** @return the value of the {@code pNext} field. */
-    @NativeType("void const *")
-    public long pNext() { return npNext(address()); }
+    public @NativeType("void const *") long pNext() { return npNext(address()); }
     /** @return the value of the {@code maximumRequestedAlignment} field. */
-    @NativeType("uint32_t")
-    public int maximumRequestedAlignment() { return nmaximumRequestedAlignment(address()); }
+    public @NativeType("uint32_t") int maximumRequestedAlignment() { return nmaximumRequestedAlignment(address()); }
 
     /** Sets the specified value to the {@code sType} field. */
     public VkImageAlignmentControlCreateInfoMESA sType(@NativeType("VkStructureType") int value) { nsType(address(), value); return this; }
@@ -102,7 +99,6 @@ public class VkImageAlignmentControlCreateInfoMESA extends Struct<VkImageAlignme
         sType(sType);
         pNext(pNext);
         maximumRequestedAlignment(maximumRequestedAlignment);
-
         return this;
     }
 
@@ -132,7 +128,7 @@ public class VkImageAlignmentControlCreateInfoMESA extends Struct<VkImageAlignme
 
     /** Returns a new {@code VkImageAlignmentControlCreateInfoMESA} instance allocated with {@link BufferUtils}. */
     public static VkImageAlignmentControlCreateInfoMESA create() {
-        ByteBuffer container = BufferUtils.createByteBuffer(SIZEOF);
+        var container = BufferUtils.createByteBuffer(SIZEOF);
         return new VkImageAlignmentControlCreateInfoMESA(memAddress(container), container);
     }
 
@@ -170,7 +166,7 @@ public class VkImageAlignmentControlCreateInfoMESA extends Struct<VkImageAlignme
      * @param capacity the buffer capacity
      */
     public static VkImageAlignmentControlCreateInfoMESA.Buffer create(int capacity) {
-        ByteBuffer container = __create(capacity, SIZEOF);
+        var container = __create(capacity, SIZEOF);
         return new Buffer(memAddress(container), container, -1, 0, capacity, capacity);
     }
 
@@ -229,11 +225,11 @@ public class VkImageAlignmentControlCreateInfoMESA extends Struct<VkImageAlignme
 
     // -----------------------------------
 
-    /** Unsafe version of {@link #sType}. */
+    /** Unsafe version of {@link #sType() sType}. */
     public static int nsType(long struct) { return memGetInt(struct + VkImageAlignmentControlCreateInfoMESA.STYPE); }
-    /** Unsafe version of {@link #pNext}. */
+    /** Unsafe version of {@link #pNext() pNext}. */
     public static long npNext(long struct) { return memGetAddress(struct + VkImageAlignmentControlCreateInfoMESA.PNEXT); }
-    /** Unsafe version of {@link #maximumRequestedAlignment}. */
+    /** Unsafe version of {@link #maximumRequestedAlignment() maximumRequestedAlignment}. */
     public static int nmaximumRequestedAlignment(long struct) { return memGetInt(struct + VkImageAlignmentControlCreateInfoMESA.MAXIMUMREQUESTEDALIGNMENT); }
 
     /** Unsafe version of {@link #sType(int) sType}. */
@@ -287,14 +283,11 @@ public class VkImageAlignmentControlCreateInfoMESA extends Struct<VkImageAlignme
         }
 
         /** @return the value of the {@code sType} field. */
-        @NativeType("VkStructureType")
-        public int sType() { return VkImageAlignmentControlCreateInfoMESA.nsType(address()); }
+        public @NativeType("VkStructureType") int sType() { return VkImageAlignmentControlCreateInfoMESA.nsType(address()); }
         /** @return the value of the {@code pNext} field. */
-        @NativeType("void const *")
-        public long pNext() { return VkImageAlignmentControlCreateInfoMESA.npNext(address()); }
+        public @NativeType("void const *") long pNext() { return VkImageAlignmentControlCreateInfoMESA.npNext(address()); }
         /** @return the value of the {@code maximumRequestedAlignment} field. */
-        @NativeType("uint32_t")
-        public int maximumRequestedAlignment() { return VkImageAlignmentControlCreateInfoMESA.nmaximumRequestedAlignment(address()); }
+        public @NativeType("uint32_t") int maximumRequestedAlignment() { return VkImageAlignmentControlCreateInfoMESA.nmaximumRequestedAlignment(address()); }
 
         /** Sets the specified value to the {@code sType} field. */
         public VkImageAlignmentControlCreateInfoMESA.Buffer sType(@NativeType("VkStructureType") int value) { VkImageAlignmentControlCreateInfoMESA.nsType(address(), value); return this; }

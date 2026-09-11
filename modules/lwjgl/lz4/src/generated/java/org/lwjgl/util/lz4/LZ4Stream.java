@@ -9,18 +9,16 @@ import org.jspecify.annotations.*;
 
 import java.nio.*;
 
-import org.lwjgl.*;
 import org.lwjgl.system.*;
 
 import static org.lwjgl.system.Checks.*;
 import static org.lwjgl.system.MemoryUtil.*;
-
 import static org.lwjgl.util.lz4.LZ4.LZ4_STREAM_MINSIZE;
 
 /**
  * <pre><code>
  * union LZ4_stream_t {
- *     void * table[LZ4_STREAM_MINSIZE];
+ *     char minStateSize[LZ4_STREAM_MINSIZE];
  *     {@link LZ4StreamInternal struct LZ4_stream_t_internal} internal_donotuse;
  * }</code></pre>
  */
@@ -35,21 +33,21 @@ public class LZ4Stream extends Struct<LZ4Stream> {
 
     /** The struct member offsets. */
     public static final int
-        TABLE,
+        MINSTATESIZE,
         INTERNAL_DONOTUSE;
 
     static {
         LZ4StreamInternal.createSafe(NULL);
 
-        Layout layout = __union(
-            __array(POINTER_SIZE, LZ4_STREAM_MINSIZE),
+        var layout = __union(
+            __array(1, LZ4_STREAM_MINSIZE),
             __member(LZ4StreamInternal.SIZEOF, LZ4StreamInternal.ALIGNOF)
         );
 
         SIZEOF = layout.getSize();
         ALIGNOF = layout.getAlignment();
 
-        TABLE = layout.offsetof(0);
+        MINSTATESIZE = layout.offsetof(0);
         INTERNAL_DONOTUSE = layout.offsetof(1);
     }
 
@@ -69,21 +67,19 @@ public class LZ4Stream extends Struct<LZ4Stream> {
      * <p>The created instance holds a strong reference to the container object.</p>
      */
     public LZ4Stream(ByteBuffer container) {
-        super(memAddress(container), __checkContainer(container, SIZEOF));
+        __checkContainer(container, SIZEOF);
+        super(memAddress(container), container);
     }
 
     @Override
     public int sizeof() { return SIZEOF; }
 
-    /** @return a {@link PointerBuffer} view of the {@code table} field. */
-    @NativeType("void *[LZ4_STREAM_MINSIZE]")
-    public PointerBuffer table() { return ntable(address()); }
-    /** @return the value at the specified index of the {@code table} field. */
-    @NativeType("void *")
-    public long table(int index) { return ntable(address(), index); }
+    /** @return a {@link ByteBuffer} view of the {@code minStateSize} field. */
+    public @NativeType("char[LZ4_STREAM_MINSIZE]") ByteBuffer minStateSize() { return nminStateSize(address()); }
+    /** @return the value at the specified index of the {@code minStateSize} field. */
+    public @NativeType("char") byte minStateSize(int index) { return nminStateSize(address(), index); }
     /** @return a {@link LZ4StreamInternal} view of the {@code internal_donotuse} field. */
-    @NativeType("struct LZ4_stream_t_internal")
-    public LZ4StreamInternal internal_donotuse() { return ninternal_donotuse(address()); }
+    public @NativeType("struct LZ4_stream_t_internal") LZ4StreamInternal internal_donotuse() { return ninternal_donotuse(address()); }
 
     // -----------------------------------
 
@@ -114,13 +110,11 @@ public class LZ4Stream extends Struct<LZ4Stream> {
 
     // -----------------------------------
 
-    /** Unsafe version of {@link #table}. */
-    public static PointerBuffer ntable(long struct) { return memPointerBuffer(struct + LZ4Stream.TABLE, LZ4_STREAM_MINSIZE); }
-    /** Unsafe version of {@link #table(int) table}. */
-    public static long ntable(long struct, int index) {
-        return memGetAddress(struct + LZ4Stream.TABLE + check(index, LZ4_STREAM_MINSIZE) * POINTER_SIZE);
-    }
-    /** Unsafe version of {@link #internal_donotuse}. */
+    /** Unsafe version of {@link #minStateSize() minStateSize}. */
+    public static ByteBuffer nminStateSize(long struct) { return memByteBuffer(struct + LZ4Stream.MINSTATESIZE, LZ4_STREAM_MINSIZE); }
+    /** Unsafe version of {@link #minStateSize(int) minStateSize}. */
+    public static byte nminStateSize(long struct, int index) { return memGetByte(struct + LZ4Stream.MINSTATESIZE + check(index, LZ4_STREAM_MINSIZE) * 1); }
+    /** Unsafe version of {@link #internal_donotuse() internal_donotuse}. */
     public static LZ4StreamInternal ninternal_donotuse(long struct) { return LZ4StreamInternal.create(struct + LZ4Stream.INTERNAL_DONOTUSE); }
 
     // -----------------------------------
@@ -166,15 +160,12 @@ public class LZ4Stream extends Struct<LZ4Stream> {
             return ELEMENT_FACTORY;
         }
 
-        /** @return a {@link PointerBuffer} view of the {@code table} field. */
-        @NativeType("void *[LZ4_STREAM_MINSIZE]")
-        public PointerBuffer table() { return LZ4Stream.ntable(address()); }
-        /** @return the value at the specified index of the {@code table} field. */
-        @NativeType("void *")
-        public long table(int index) { return LZ4Stream.ntable(address(), index); }
+        /** @return a {@link ByteBuffer} view of the {@code minStateSize} field. */
+        public @NativeType("char[LZ4_STREAM_MINSIZE]") ByteBuffer minStateSize() { return LZ4Stream.nminStateSize(address()); }
+        /** @return the value at the specified index of the {@code minStateSize} field. */
+        public @NativeType("char") byte minStateSize(int index) { return LZ4Stream.nminStateSize(address(), index); }
         /** @return a {@link LZ4StreamInternal} view of the {@code internal_donotuse} field. */
-        @NativeType("struct LZ4_stream_t_internal")
-        public LZ4StreamInternal internal_donotuse() { return LZ4Stream.ninternal_donotuse(address()); }
+        public @NativeType("struct LZ4_stream_t_internal") LZ4StreamInternal internal_donotuse() { return LZ4Stream.ninternal_donotuse(address()); }
 
     }
 

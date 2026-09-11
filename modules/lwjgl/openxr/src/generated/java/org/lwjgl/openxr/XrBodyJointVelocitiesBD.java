@@ -14,7 +14,6 @@ import org.lwjgl.system.*;
 
 import static org.lwjgl.system.Checks.*;
 import static org.lwjgl.system.MemoryUtil.*;
-import static org.lwjgl.system.MemoryStack.*;
 
 /**
  * <pre><code>
@@ -41,7 +40,7 @@ public class XrBodyJointVelocitiesBD extends Struct<XrBodyJointVelocitiesBD> imp
         VELOCITIES;
 
     static {
-        Layout layout = __struct(
+        var layout = __struct(
             __member(4),
             __member(POINTER_SIZE),
             __member(4),
@@ -73,24 +72,21 @@ public class XrBodyJointVelocitiesBD extends Struct<XrBodyJointVelocitiesBD> imp
      * <p>The created instance holds a strong reference to the container object.</p>
      */
     public XrBodyJointVelocitiesBD(ByteBuffer container) {
-        super(memAddress(container), __checkContainer(container, SIZEOF));
+        __checkContainer(container, SIZEOF);
+        super(memAddress(container), container);
     }
 
     @Override
     public int sizeof() { return SIZEOF; }
 
     /** @return the value of the {@code type} field. */
-    @NativeType("XrStructureType")
-    public int type() { return ntype(address()); }
+    public @NativeType("XrStructureType") int type() { return ntype(address()); }
     /** @return the value of the {@code next} field. */
-    @NativeType("void *")
-    public long next() { return nnext(address()); }
+    public @NativeType("void *") long next() { return nnext(address()); }
     /** @return the value of the {@code velocityCount} field. */
-    @NativeType("uint32_t")
-    public int velocityCount() { return nvelocityCount(address()); }
+    public @NativeType("uint32_t") int velocityCount() { return nvelocityCount(address()); }
     /** @return a {@link XrBodyJointVelocityBD.Buffer} view of the struct array pointed to by the {@code velocities} field. */
-    @NativeType("XrBodyJointVelocityBD *")
-    public XrBodyJointVelocityBD.Buffer velocities() { return nvelocities(address()); }
+    public @NativeType("XrBodyJointVelocityBD *") XrBodyJointVelocityBD.Buffer velocities() { return nvelocities(address()); }
 
     /** Sets the specified value to the {@code type} field. */
     public XrBodyJointVelocitiesBD type(@NativeType("XrStructureType") int value) { ntype(address(), value); return this; }
@@ -110,7 +106,6 @@ public class XrBodyJointVelocitiesBD extends Struct<XrBodyJointVelocitiesBD> imp
         type(type);
         next(next);
         velocities(velocities);
-
         return this;
     }
 
@@ -140,7 +135,7 @@ public class XrBodyJointVelocitiesBD extends Struct<XrBodyJointVelocitiesBD> imp
 
     /** Returns a new {@code XrBodyJointVelocitiesBD} instance allocated with {@link BufferUtils}. */
     public static XrBodyJointVelocitiesBD create() {
-        ByteBuffer container = BufferUtils.createByteBuffer(SIZEOF);
+        var container = BufferUtils.createByteBuffer(SIZEOF);
         return new XrBodyJointVelocitiesBD(memAddress(container), container);
     }
 
@@ -178,7 +173,7 @@ public class XrBodyJointVelocitiesBD extends Struct<XrBodyJointVelocitiesBD> imp
      * @param capacity the buffer capacity
      */
     public static XrBodyJointVelocitiesBD.Buffer create(int capacity) {
-        ByteBuffer container = __create(capacity, SIZEOF);
+        var container = __create(capacity, SIZEOF);
         return new Buffer(memAddress(container), container, -1, 0, capacity, capacity);
     }
 
@@ -237,13 +232,13 @@ public class XrBodyJointVelocitiesBD extends Struct<XrBodyJointVelocitiesBD> imp
 
     // -----------------------------------
 
-    /** Unsafe version of {@link #type}. */
+    /** Unsafe version of {@link #type() type}. */
     public static int ntype(long struct) { return memGetInt(struct + XrBodyJointVelocitiesBD.TYPE); }
-    /** Unsafe version of {@link #next}. */
+    /** Unsafe version of {@link #next() next}. */
     public static long nnext(long struct) { return memGetAddress(struct + XrBodyJointVelocitiesBD.NEXT); }
-    /** Unsafe version of {@link #velocityCount}. */
+    /** Unsafe version of {@link #velocityCount() velocityCount}. */
     public static int nvelocityCount(long struct) { return memGetInt(struct + XrBodyJointVelocitiesBD.VELOCITYCOUNT); }
-    /** Unsafe version of {@link #velocities}. */
+    /** Unsafe version of {@link #velocities() velocities}. */
     public static XrBodyJointVelocityBD.Buffer nvelocities(long struct) { return XrBodyJointVelocityBD.create(memGetAddress(struct + XrBodyJointVelocitiesBD.VELOCITIES), nvelocityCount(struct)); }
 
     /** Unsafe version of {@link #type(int) type}. */
@@ -253,7 +248,10 @@ public class XrBodyJointVelocitiesBD extends Struct<XrBodyJointVelocitiesBD> imp
     /** Sets the specified value to the {@code velocityCount} field of the specified {@code struct}. */
     public static void nvelocityCount(long struct, int value) { memPutInt(struct + XrBodyJointVelocitiesBD.VELOCITYCOUNT, value); }
     /** Unsafe version of {@link #velocities(XrBodyJointVelocityBD.Buffer) velocities}. */
-    public static void nvelocities(long struct, XrBodyJointVelocityBD.Buffer value) { memPutAddress(struct + XrBodyJointVelocitiesBD.VELOCITIES, value.address()); nvelocityCount(struct, value.remaining()); }
+    public static void nvelocities(long struct, XrBodyJointVelocityBD.Buffer value) {
+        memPutAddress(struct + XrBodyJointVelocitiesBD.VELOCITIES, value.address());
+        nvelocityCount(struct, value.remaining());
+    }
 
     /**
      * Validates pointer members that should not be {@code NULL}.
@@ -308,17 +306,13 @@ public class XrBodyJointVelocitiesBD extends Struct<XrBodyJointVelocitiesBD> imp
         }
 
         /** @return the value of the {@code type} field. */
-        @NativeType("XrStructureType")
-        public int type() { return XrBodyJointVelocitiesBD.ntype(address()); }
+        public @NativeType("XrStructureType") int type() { return XrBodyJointVelocitiesBD.ntype(address()); }
         /** @return the value of the {@code next} field. */
-        @NativeType("void *")
-        public long next() { return XrBodyJointVelocitiesBD.nnext(address()); }
+        public @NativeType("void *") long next() { return XrBodyJointVelocitiesBD.nnext(address()); }
         /** @return the value of the {@code velocityCount} field. */
-        @NativeType("uint32_t")
-        public int velocityCount() { return XrBodyJointVelocitiesBD.nvelocityCount(address()); }
+        public @NativeType("uint32_t") int velocityCount() { return XrBodyJointVelocitiesBD.nvelocityCount(address()); }
         /** @return a {@link XrBodyJointVelocityBD.Buffer} view of the struct array pointed to by the {@code velocities} field. */
-        @NativeType("XrBodyJointVelocityBD *")
-        public XrBodyJointVelocityBD.Buffer velocities() { return XrBodyJointVelocitiesBD.nvelocities(address()); }
+        public @NativeType("XrBodyJointVelocityBD *") XrBodyJointVelocityBD.Buffer velocities() { return XrBodyJointVelocitiesBD.nvelocities(address()); }
 
         /** Sets the specified value to the {@code type} field. */
         public XrBodyJointVelocitiesBD.Buffer type(@NativeType("XrStructureType") int value) { XrBodyJointVelocitiesBD.ntype(address(), value); return this; }

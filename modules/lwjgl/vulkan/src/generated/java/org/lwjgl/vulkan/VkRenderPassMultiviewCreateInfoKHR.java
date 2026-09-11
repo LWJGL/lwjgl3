@@ -12,9 +12,7 @@ import java.nio.*;
 import org.lwjgl.*;
 import org.lwjgl.system.*;
 
-import static org.lwjgl.system.Checks.*;
 import static org.lwjgl.system.MemoryUtil.*;
-import static org.lwjgl.system.MemoryStack.*;
 
 /**
  * <pre>{@code
@@ -83,7 +81,6 @@ public class VkRenderPassMultiviewCreateInfoKHR extends VkRenderPassMultiviewCre
         pViewMasks(pViewMasks);
         pViewOffsets(pViewOffsets);
         pCorrelationMasks(pCorrelationMasks);
-
         return this;
     }
 
@@ -113,7 +110,7 @@ public class VkRenderPassMultiviewCreateInfoKHR extends VkRenderPassMultiviewCre
 
     /** Returns a new {@code VkRenderPassMultiviewCreateInfoKHR} instance allocated with {@link BufferUtils}. */
     public static VkRenderPassMultiviewCreateInfoKHR create() {
-        ByteBuffer container = BufferUtils.createByteBuffer(SIZEOF);
+        var container = BufferUtils.createByteBuffer(SIZEOF);
         return new VkRenderPassMultiviewCreateInfoKHR(memAddress(container), container);
     }
 
@@ -151,7 +148,7 @@ public class VkRenderPassMultiviewCreateInfoKHR extends VkRenderPassMultiviewCre
      * @param capacity the buffer capacity
      */
     public static VkRenderPassMultiviewCreateInfoKHR.Buffer create(int capacity) {
-        ByteBuffer container = __create(capacity, SIZEOF);
+        var container = __create(capacity, SIZEOF);
         return new Buffer(memAddress(container), container, -1, 0, capacity, capacity);
     }
 

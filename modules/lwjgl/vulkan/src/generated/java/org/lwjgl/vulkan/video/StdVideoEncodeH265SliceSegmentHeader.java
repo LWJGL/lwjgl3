@@ -14,9 +14,6 @@ import org.lwjgl.system.*;
 
 import static org.lwjgl.system.Checks.*;
 import static org.lwjgl.system.MemoryUtil.*;
-import static org.lwjgl.system.MemoryStack.*;
-
-import static org.lwjgl.vulkan.video.STDVulkanVideoCodecH265.*;
 
 /**
  * <pre><code>
@@ -67,7 +64,7 @@ public class StdVideoEncodeH265SliceSegmentHeader extends Struct<StdVideoEncodeH
     static {
         StdVideoEncodeH265SliceSegmentHeaderFlags.createSafe(NULL);
 
-        Layout layout = __struct(
+        var layout = __struct(
             __member(StdVideoEncodeH265SliceSegmentHeaderFlags.SIZEOF, StdVideoEncodeH265SliceSegmentHeaderFlags.ALIGNOF),
             __member(4),
             __member(4),
@@ -121,7 +118,8 @@ public class StdVideoEncodeH265SliceSegmentHeader extends Struct<StdVideoEncodeH
      * <p>The created instance holds a strong reference to the container object.</p>
      */
     public StdVideoEncodeH265SliceSegmentHeader(ByteBuffer container) {
-        super(memAddress(container), __checkContainer(container, SIZEOF));
+        __checkContainer(container, SIZEOF);
+        super(memAddress(container), container);
     }
 
     @Override
@@ -130,44 +128,31 @@ public class StdVideoEncodeH265SliceSegmentHeader extends Struct<StdVideoEncodeH
     /** @return a {@link StdVideoEncodeH265SliceSegmentHeaderFlags} view of the {@code flags} field. */
     public StdVideoEncodeH265SliceSegmentHeaderFlags flags() { return nflags(address()); }
     /** @return the value of the {@code slice_type} field. */
-    @NativeType("StdVideoH265SliceType")
-    public int slice_type() { return nslice_type(address()); }
+    public @NativeType("StdVideoH265SliceType") int slice_type() { return nslice_type(address()); }
     /** @return the value of the {@code slice_segment_address} field. */
-    @NativeType("uint32_t")
-    public int slice_segment_address() { return nslice_segment_address(address()); }
+    public @NativeType("uint32_t") int slice_segment_address() { return nslice_segment_address(address()); }
     /** @return the value of the {@code collocated_ref_idx} field. */
-    @NativeType("uint8_t")
-    public byte collocated_ref_idx() { return ncollocated_ref_idx(address()); }
+    public @NativeType("uint8_t") byte collocated_ref_idx() { return ncollocated_ref_idx(address()); }
     /** @return the value of the {@code MaxNumMergeCand} field. */
-    @NativeType("uint8_t")
-    public byte MaxNumMergeCand() { return nMaxNumMergeCand(address()); }
+    public @NativeType("uint8_t") byte MaxNumMergeCand() { return nMaxNumMergeCand(address()); }
     /** @return the value of the {@code slice_cb_qp_offset} field. */
-    @NativeType("int8_t")
-    public byte slice_cb_qp_offset() { return nslice_cb_qp_offset(address()); }
+    public @NativeType("int8_t") byte slice_cb_qp_offset() { return nslice_cb_qp_offset(address()); }
     /** @return the value of the {@code slice_cr_qp_offset} field. */
-    @NativeType("int8_t")
-    public byte slice_cr_qp_offset() { return nslice_cr_qp_offset(address()); }
+    public @NativeType("int8_t") byte slice_cr_qp_offset() { return nslice_cr_qp_offset(address()); }
     /** @return the value of the {@code slice_beta_offset_div2} field. */
-    @NativeType("int8_t")
-    public byte slice_beta_offset_div2() { return nslice_beta_offset_div2(address()); }
+    public @NativeType("int8_t") byte slice_beta_offset_div2() { return nslice_beta_offset_div2(address()); }
     /** @return the value of the {@code slice_tc_offset_div2} field. */
-    @NativeType("int8_t")
-    public byte slice_tc_offset_div2() { return nslice_tc_offset_div2(address()); }
+    public @NativeType("int8_t") byte slice_tc_offset_div2() { return nslice_tc_offset_div2(address()); }
     /** @return the value of the {@code slice_act_y_qp_offset} field. */
-    @NativeType("int8_t")
-    public byte slice_act_y_qp_offset() { return nslice_act_y_qp_offset(address()); }
+    public @NativeType("int8_t") byte slice_act_y_qp_offset() { return nslice_act_y_qp_offset(address()); }
     /** @return the value of the {@code slice_act_cb_qp_offset} field. */
-    @NativeType("int8_t")
-    public byte slice_act_cb_qp_offset() { return nslice_act_cb_qp_offset(address()); }
+    public @NativeType("int8_t") byte slice_act_cb_qp_offset() { return nslice_act_cb_qp_offset(address()); }
     /** @return the value of the {@code slice_act_cr_qp_offset} field. */
-    @NativeType("int8_t")
-    public byte slice_act_cr_qp_offset() { return nslice_act_cr_qp_offset(address()); }
+    public @NativeType("int8_t") byte slice_act_cr_qp_offset() { return nslice_act_cr_qp_offset(address()); }
     /** @return the value of the {@code slice_qp_delta} field. */
-    @NativeType("int8_t")
-    public byte slice_qp_delta() { return nslice_qp_delta(address()); }
+    public @NativeType("int8_t") byte slice_qp_delta() { return nslice_qp_delta(address()); }
     /** @return a {@link StdVideoEncodeH265WeightTable} view of the struct pointed to by the {@code pWeightTable} field. */
-    @NativeType("StdVideoEncodeH265WeightTable const *")
-    public StdVideoEncodeH265WeightTable pWeightTable() { return npWeightTable(address()); }
+    public @NativeType("StdVideoEncodeH265WeightTable const *") StdVideoEncodeH265WeightTable pWeightTable() { return npWeightTable(address()); }
 
     /** Copies the specified {@link StdVideoEncodeH265SliceSegmentHeaderFlags} to the {@code flags} field. */
     public StdVideoEncodeH265SliceSegmentHeader flags(StdVideoEncodeH265SliceSegmentHeaderFlags value) { nflags(address(), value); return this; }
@@ -231,7 +216,6 @@ public class StdVideoEncodeH265SliceSegmentHeader extends Struct<StdVideoEncodeH
         slice_act_cr_qp_offset(slice_act_cr_qp_offset);
         slice_qp_delta(slice_qp_delta);
         pWeightTable(pWeightTable);
-
         return this;
     }
 
@@ -261,7 +245,7 @@ public class StdVideoEncodeH265SliceSegmentHeader extends Struct<StdVideoEncodeH
 
     /** Returns a new {@code StdVideoEncodeH265SliceSegmentHeader} instance allocated with {@link BufferUtils}. */
     public static StdVideoEncodeH265SliceSegmentHeader create() {
-        ByteBuffer container = BufferUtils.createByteBuffer(SIZEOF);
+        var container = BufferUtils.createByteBuffer(SIZEOF);
         return new StdVideoEncodeH265SliceSegmentHeader(memAddress(container), container);
     }
 
@@ -299,7 +283,7 @@ public class StdVideoEncodeH265SliceSegmentHeader extends Struct<StdVideoEncodeH
      * @param capacity the buffer capacity
      */
     public static StdVideoEncodeH265SliceSegmentHeader.Buffer create(int capacity) {
-        ByteBuffer container = __create(capacity, SIZEOF);
+        var container = __create(capacity, SIZEOF);
         return new Buffer(memAddress(container), container, -1, 0, capacity, capacity);
     }
 
@@ -358,34 +342,34 @@ public class StdVideoEncodeH265SliceSegmentHeader extends Struct<StdVideoEncodeH
 
     // -----------------------------------
 
-    /** Unsafe version of {@link #flags}. */
+    /** Unsafe version of {@link #flags() flags}. */
     public static StdVideoEncodeH265SliceSegmentHeaderFlags nflags(long struct) { return StdVideoEncodeH265SliceSegmentHeaderFlags.create(struct + StdVideoEncodeH265SliceSegmentHeader.FLAGS); }
-    /** Unsafe version of {@link #slice_type}. */
+    /** Unsafe version of {@link #slice_type() slice_type}. */
     public static int nslice_type(long struct) { return memGetInt(struct + StdVideoEncodeH265SliceSegmentHeader.SLICE_TYPE); }
-    /** Unsafe version of {@link #slice_segment_address}. */
+    /** Unsafe version of {@link #slice_segment_address() slice_segment_address}. */
     public static int nslice_segment_address(long struct) { return memGetInt(struct + StdVideoEncodeH265SliceSegmentHeader.SLICE_SEGMENT_ADDRESS); }
-    /** Unsafe version of {@link #collocated_ref_idx}. */
+    /** Unsafe version of {@link #collocated_ref_idx() collocated_ref_idx}. */
     public static byte ncollocated_ref_idx(long struct) { return memGetByte(struct + StdVideoEncodeH265SliceSegmentHeader.COLLOCATED_REF_IDX); }
-    /** Unsafe version of {@link #MaxNumMergeCand}. */
+    /** Unsafe version of {@link #MaxNumMergeCand() MaxNumMergeCand}. */
     public static byte nMaxNumMergeCand(long struct) { return memGetByte(struct + StdVideoEncodeH265SliceSegmentHeader.MAXNUMMERGECAND); }
-    /** Unsafe version of {@link #slice_cb_qp_offset}. */
+    /** Unsafe version of {@link #slice_cb_qp_offset() slice_cb_qp_offset}. */
     public static byte nslice_cb_qp_offset(long struct) { return memGetByte(struct + StdVideoEncodeH265SliceSegmentHeader.SLICE_CB_QP_OFFSET); }
-    /** Unsafe version of {@link #slice_cr_qp_offset}. */
+    /** Unsafe version of {@link #slice_cr_qp_offset() slice_cr_qp_offset}. */
     public static byte nslice_cr_qp_offset(long struct) { return memGetByte(struct + StdVideoEncodeH265SliceSegmentHeader.SLICE_CR_QP_OFFSET); }
-    /** Unsafe version of {@link #slice_beta_offset_div2}. */
+    /** Unsafe version of {@link #slice_beta_offset_div2() slice_beta_offset_div2}. */
     public static byte nslice_beta_offset_div2(long struct) { return memGetByte(struct + StdVideoEncodeH265SliceSegmentHeader.SLICE_BETA_OFFSET_DIV2); }
-    /** Unsafe version of {@link #slice_tc_offset_div2}. */
+    /** Unsafe version of {@link #slice_tc_offset_div2() slice_tc_offset_div2}. */
     public static byte nslice_tc_offset_div2(long struct) { return memGetByte(struct + StdVideoEncodeH265SliceSegmentHeader.SLICE_TC_OFFSET_DIV2); }
-    /** Unsafe version of {@link #slice_act_y_qp_offset}. */
+    /** Unsafe version of {@link #slice_act_y_qp_offset() slice_act_y_qp_offset}. */
     public static byte nslice_act_y_qp_offset(long struct) { return memGetByte(struct + StdVideoEncodeH265SliceSegmentHeader.SLICE_ACT_Y_QP_OFFSET); }
-    /** Unsafe version of {@link #slice_act_cb_qp_offset}. */
+    /** Unsafe version of {@link #slice_act_cb_qp_offset() slice_act_cb_qp_offset}. */
     public static byte nslice_act_cb_qp_offset(long struct) { return memGetByte(struct + StdVideoEncodeH265SliceSegmentHeader.SLICE_ACT_CB_QP_OFFSET); }
-    /** Unsafe version of {@link #slice_act_cr_qp_offset}. */
+    /** Unsafe version of {@link #slice_act_cr_qp_offset() slice_act_cr_qp_offset}. */
     public static byte nslice_act_cr_qp_offset(long struct) { return memGetByte(struct + StdVideoEncodeH265SliceSegmentHeader.SLICE_ACT_CR_QP_OFFSET); }
-    /** Unsafe version of {@link #slice_qp_delta}. */
+    /** Unsafe version of {@link #slice_qp_delta() slice_qp_delta}. */
     public static byte nslice_qp_delta(long struct) { return memGetByte(struct + StdVideoEncodeH265SliceSegmentHeader.SLICE_QP_DELTA); }
     static short nreserved1(long struct) { return memGetShort(struct + StdVideoEncodeH265SliceSegmentHeader.RESERVED1); }
-    /** Unsafe version of {@link #pWeightTable}. */
+    /** Unsafe version of {@link #pWeightTable() pWeightTable}. */
     public static StdVideoEncodeH265WeightTable npWeightTable(long struct) { return StdVideoEncodeH265WeightTable.create(memGetAddress(struct + StdVideoEncodeH265SliceSegmentHeader.PWEIGHTTABLE)); }
 
     /** Unsafe version of {@link #flags(StdVideoEncodeH265SliceSegmentHeaderFlags) flags}. */
@@ -473,44 +457,31 @@ public class StdVideoEncodeH265SliceSegmentHeader extends Struct<StdVideoEncodeH
         /** @return a {@link StdVideoEncodeH265SliceSegmentHeaderFlags} view of the {@code flags} field. */
         public StdVideoEncodeH265SliceSegmentHeaderFlags flags() { return StdVideoEncodeH265SliceSegmentHeader.nflags(address()); }
         /** @return the value of the {@code slice_type} field. */
-        @NativeType("StdVideoH265SliceType")
-        public int slice_type() { return StdVideoEncodeH265SliceSegmentHeader.nslice_type(address()); }
+        public @NativeType("StdVideoH265SliceType") int slice_type() { return StdVideoEncodeH265SliceSegmentHeader.nslice_type(address()); }
         /** @return the value of the {@code slice_segment_address} field. */
-        @NativeType("uint32_t")
-        public int slice_segment_address() { return StdVideoEncodeH265SliceSegmentHeader.nslice_segment_address(address()); }
+        public @NativeType("uint32_t") int slice_segment_address() { return StdVideoEncodeH265SliceSegmentHeader.nslice_segment_address(address()); }
         /** @return the value of the {@code collocated_ref_idx} field. */
-        @NativeType("uint8_t")
-        public byte collocated_ref_idx() { return StdVideoEncodeH265SliceSegmentHeader.ncollocated_ref_idx(address()); }
+        public @NativeType("uint8_t") byte collocated_ref_idx() { return StdVideoEncodeH265SliceSegmentHeader.ncollocated_ref_idx(address()); }
         /** @return the value of the {@code MaxNumMergeCand} field. */
-        @NativeType("uint8_t")
-        public byte MaxNumMergeCand() { return StdVideoEncodeH265SliceSegmentHeader.nMaxNumMergeCand(address()); }
+        public @NativeType("uint8_t") byte MaxNumMergeCand() { return StdVideoEncodeH265SliceSegmentHeader.nMaxNumMergeCand(address()); }
         /** @return the value of the {@code slice_cb_qp_offset} field. */
-        @NativeType("int8_t")
-        public byte slice_cb_qp_offset() { return StdVideoEncodeH265SliceSegmentHeader.nslice_cb_qp_offset(address()); }
+        public @NativeType("int8_t") byte slice_cb_qp_offset() { return StdVideoEncodeH265SliceSegmentHeader.nslice_cb_qp_offset(address()); }
         /** @return the value of the {@code slice_cr_qp_offset} field. */
-        @NativeType("int8_t")
-        public byte slice_cr_qp_offset() { return StdVideoEncodeH265SliceSegmentHeader.nslice_cr_qp_offset(address()); }
+        public @NativeType("int8_t") byte slice_cr_qp_offset() { return StdVideoEncodeH265SliceSegmentHeader.nslice_cr_qp_offset(address()); }
         /** @return the value of the {@code slice_beta_offset_div2} field. */
-        @NativeType("int8_t")
-        public byte slice_beta_offset_div2() { return StdVideoEncodeH265SliceSegmentHeader.nslice_beta_offset_div2(address()); }
+        public @NativeType("int8_t") byte slice_beta_offset_div2() { return StdVideoEncodeH265SliceSegmentHeader.nslice_beta_offset_div2(address()); }
         /** @return the value of the {@code slice_tc_offset_div2} field. */
-        @NativeType("int8_t")
-        public byte slice_tc_offset_div2() { return StdVideoEncodeH265SliceSegmentHeader.nslice_tc_offset_div2(address()); }
+        public @NativeType("int8_t") byte slice_tc_offset_div2() { return StdVideoEncodeH265SliceSegmentHeader.nslice_tc_offset_div2(address()); }
         /** @return the value of the {@code slice_act_y_qp_offset} field. */
-        @NativeType("int8_t")
-        public byte slice_act_y_qp_offset() { return StdVideoEncodeH265SliceSegmentHeader.nslice_act_y_qp_offset(address()); }
+        public @NativeType("int8_t") byte slice_act_y_qp_offset() { return StdVideoEncodeH265SliceSegmentHeader.nslice_act_y_qp_offset(address()); }
         /** @return the value of the {@code slice_act_cb_qp_offset} field. */
-        @NativeType("int8_t")
-        public byte slice_act_cb_qp_offset() { return StdVideoEncodeH265SliceSegmentHeader.nslice_act_cb_qp_offset(address()); }
+        public @NativeType("int8_t") byte slice_act_cb_qp_offset() { return StdVideoEncodeH265SliceSegmentHeader.nslice_act_cb_qp_offset(address()); }
         /** @return the value of the {@code slice_act_cr_qp_offset} field. */
-        @NativeType("int8_t")
-        public byte slice_act_cr_qp_offset() { return StdVideoEncodeH265SliceSegmentHeader.nslice_act_cr_qp_offset(address()); }
+        public @NativeType("int8_t") byte slice_act_cr_qp_offset() { return StdVideoEncodeH265SliceSegmentHeader.nslice_act_cr_qp_offset(address()); }
         /** @return the value of the {@code slice_qp_delta} field. */
-        @NativeType("int8_t")
-        public byte slice_qp_delta() { return StdVideoEncodeH265SliceSegmentHeader.nslice_qp_delta(address()); }
+        public @NativeType("int8_t") byte slice_qp_delta() { return StdVideoEncodeH265SliceSegmentHeader.nslice_qp_delta(address()); }
         /** @return a {@link StdVideoEncodeH265WeightTable} view of the struct pointed to by the {@code pWeightTable} field. */
-        @NativeType("StdVideoEncodeH265WeightTable const *")
-        public StdVideoEncodeH265WeightTable pWeightTable() { return StdVideoEncodeH265SliceSegmentHeader.npWeightTable(address()); }
+        public @NativeType("StdVideoEncodeH265WeightTable const *") StdVideoEncodeH265WeightTable pWeightTable() { return StdVideoEncodeH265SliceSegmentHeader.npWeightTable(address()); }
 
         /** Copies the specified {@link StdVideoEncodeH265SliceSegmentHeaderFlags} to the {@code flags} field. */
         public StdVideoEncodeH265SliceSegmentHeader.Buffer flags(StdVideoEncodeH265SliceSegmentHeaderFlags value) { StdVideoEncodeH265SliceSegmentHeader.nflags(address(), value); return this; }

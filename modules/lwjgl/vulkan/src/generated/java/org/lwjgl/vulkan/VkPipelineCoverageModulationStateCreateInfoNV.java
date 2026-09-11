@@ -13,7 +13,6 @@ import org.lwjgl.*;
 import org.lwjgl.system.*;
 
 import static org.lwjgl.system.MemoryUtil.*;
-import static org.lwjgl.system.MemoryStack.*;
 
 /**
  * <pre>{@code
@@ -46,7 +45,7 @@ public class VkPipelineCoverageModulationStateCreateInfoNV extends Struct<VkPipe
         PCOVERAGEMODULATIONTABLE;
 
     static {
-        Layout layout = __struct(
+        var layout = __struct(
             __member(4),
             __member(POINTER_SIZE),
             __member(4),
@@ -84,33 +83,27 @@ public class VkPipelineCoverageModulationStateCreateInfoNV extends Struct<VkPipe
      * <p>The created instance holds a strong reference to the container object.</p>
      */
     public VkPipelineCoverageModulationStateCreateInfoNV(ByteBuffer container) {
-        super(memAddress(container), __checkContainer(container, SIZEOF));
+        __checkContainer(container, SIZEOF);
+        super(memAddress(container), container);
     }
 
     @Override
     public int sizeof() { return SIZEOF; }
 
     /** @return the value of the {@code sType} field. */
-    @NativeType("VkStructureType")
-    public int sType() { return nsType(address()); }
+    public @NativeType("VkStructureType") int sType() { return nsType(address()); }
     /** @return the value of the {@code pNext} field. */
-    @NativeType("void const *")
-    public long pNext() { return npNext(address()); }
+    public @NativeType("void const *") long pNext() { return npNext(address()); }
     /** @return the value of the {@code flags} field. */
-    @NativeType("VkPipelineCoverageModulationStateCreateFlagsNV")
-    public int flags() { return nflags(address()); }
+    public @NativeType("VkPipelineCoverageModulationStateCreateFlagsNV") int flags() { return nflags(address()); }
     /** @return the value of the {@code coverageModulationMode} field. */
-    @NativeType("VkCoverageModulationModeNV")
-    public int coverageModulationMode() { return ncoverageModulationMode(address()); }
+    public @NativeType("VkCoverageModulationModeNV") int coverageModulationMode() { return ncoverageModulationMode(address()); }
     /** @return the value of the {@code coverageModulationTableEnable} field. */
-    @NativeType("VkBool32")
-    public boolean coverageModulationTableEnable() { return ncoverageModulationTableEnable(address()) != 0; }
+    public @NativeType("VkBool32") boolean coverageModulationTableEnable() { return ncoverageModulationTableEnable(address()) != 0; }
     /** @return the value of the {@code coverageModulationTableCount} field. */
-    @NativeType("uint32_t")
-    public int coverageModulationTableCount() { return ncoverageModulationTableCount(address()); }
+    public @NativeType("uint32_t") int coverageModulationTableCount() { return ncoverageModulationTableCount(address()); }
     /** @return a {@link FloatBuffer} view of the data pointed to by the {@code pCoverageModulationTable} field. */
-    @NativeType("float const *")
-    public @Nullable FloatBuffer pCoverageModulationTable() { return npCoverageModulationTable(address()); }
+    public @Nullable @NativeType("float const *") FloatBuffer pCoverageModulationTable() { return npCoverageModulationTable(address()); }
 
     /** Sets the specified value to the {@code sType} field. */
     public VkPipelineCoverageModulationStateCreateInfoNV sType(@NativeType("VkStructureType") int value) { nsType(address(), value); return this; }
@@ -146,7 +139,6 @@ public class VkPipelineCoverageModulationStateCreateInfoNV extends Struct<VkPipe
         coverageModulationTableEnable(coverageModulationTableEnable);
         coverageModulationTableCount(coverageModulationTableCount);
         pCoverageModulationTable(pCoverageModulationTable);
-
         return this;
     }
 
@@ -176,7 +168,7 @@ public class VkPipelineCoverageModulationStateCreateInfoNV extends Struct<VkPipe
 
     /** Returns a new {@code VkPipelineCoverageModulationStateCreateInfoNV} instance allocated with {@link BufferUtils}. */
     public static VkPipelineCoverageModulationStateCreateInfoNV create() {
-        ByteBuffer container = BufferUtils.createByteBuffer(SIZEOF);
+        var container = BufferUtils.createByteBuffer(SIZEOF);
         return new VkPipelineCoverageModulationStateCreateInfoNV(memAddress(container), container);
     }
 
@@ -214,7 +206,7 @@ public class VkPipelineCoverageModulationStateCreateInfoNV extends Struct<VkPipe
      * @param capacity the buffer capacity
      */
     public static VkPipelineCoverageModulationStateCreateInfoNV.Buffer create(int capacity) {
-        ByteBuffer container = __create(capacity, SIZEOF);
+        var container = __create(capacity, SIZEOF);
         return new Buffer(memAddress(container), container, -1, 0, capacity, capacity);
     }
 
@@ -273,17 +265,17 @@ public class VkPipelineCoverageModulationStateCreateInfoNV extends Struct<VkPipe
 
     // -----------------------------------
 
-    /** Unsafe version of {@link #sType}. */
+    /** Unsafe version of {@link #sType() sType}. */
     public static int nsType(long struct) { return memGetInt(struct + VkPipelineCoverageModulationStateCreateInfoNV.STYPE); }
-    /** Unsafe version of {@link #pNext}. */
+    /** Unsafe version of {@link #pNext() pNext}. */
     public static long npNext(long struct) { return memGetAddress(struct + VkPipelineCoverageModulationStateCreateInfoNV.PNEXT); }
-    /** Unsafe version of {@link #flags}. */
+    /** Unsafe version of {@link #flags() flags}. */
     public static int nflags(long struct) { return memGetInt(struct + VkPipelineCoverageModulationStateCreateInfoNV.FLAGS); }
-    /** Unsafe version of {@link #coverageModulationMode}. */
+    /** Unsafe version of {@link #coverageModulationMode() coverageModulationMode}. */
     public static int ncoverageModulationMode(long struct) { return memGetInt(struct + VkPipelineCoverageModulationStateCreateInfoNV.COVERAGEMODULATIONMODE); }
-    /** Unsafe version of {@link #coverageModulationTableEnable}. */
+    /** Unsafe version of {@link #coverageModulationTableEnable() coverageModulationTableEnable}. */
     public static int ncoverageModulationTableEnable(long struct) { return memGetInt(struct + VkPipelineCoverageModulationStateCreateInfoNV.COVERAGEMODULATIONTABLEENABLE); }
-    /** Unsafe version of {@link #coverageModulationTableCount}. */
+    /** Unsafe version of {@link #coverageModulationTableCount() coverageModulationTableCount}. */
     public static int ncoverageModulationTableCount(long struct) { return memGetInt(struct + VkPipelineCoverageModulationStateCreateInfoNV.COVERAGEMODULATIONTABLECOUNT); }
     /** Unsafe version of {@link #pCoverageModulationTable() pCoverageModulationTable}. */
     public static @Nullable FloatBuffer npCoverageModulationTable(long struct) { return memFloatBufferSafe(memGetAddress(struct + VkPipelineCoverageModulationStateCreateInfoNV.PCOVERAGEMODULATIONTABLE), ncoverageModulationTableCount(struct)); }
@@ -301,7 +293,12 @@ public class VkPipelineCoverageModulationStateCreateInfoNV extends Struct<VkPipe
     /** Sets the specified value to the {@code coverageModulationTableCount} field of the specified {@code struct}. */
     public static void ncoverageModulationTableCount(long struct, int value) { memPutInt(struct + VkPipelineCoverageModulationStateCreateInfoNV.COVERAGEMODULATIONTABLECOUNT, value); }
     /** Unsafe version of {@link #pCoverageModulationTable(FloatBuffer) pCoverageModulationTable}. */
-    public static void npCoverageModulationTable(long struct, @Nullable FloatBuffer value) { memPutAddress(struct + VkPipelineCoverageModulationStateCreateInfoNV.PCOVERAGEMODULATIONTABLE, memAddressSafe(value)); if (value != null) { ncoverageModulationTableCount(struct, value.remaining()); } }
+    public static void npCoverageModulationTable(long struct, @Nullable FloatBuffer value) {
+        memPutAddress(struct + VkPipelineCoverageModulationStateCreateInfoNV.PCOVERAGEMODULATIONTABLE, memAddressSafe(value));
+        if (value != null) {
+            ncoverageModulationTableCount(struct, value.remaining());
+        }
+    }
 
     // -----------------------------------
 
@@ -347,26 +344,19 @@ public class VkPipelineCoverageModulationStateCreateInfoNV extends Struct<VkPipe
         }
 
         /** @return the value of the {@code sType} field. */
-        @NativeType("VkStructureType")
-        public int sType() { return VkPipelineCoverageModulationStateCreateInfoNV.nsType(address()); }
+        public @NativeType("VkStructureType") int sType() { return VkPipelineCoverageModulationStateCreateInfoNV.nsType(address()); }
         /** @return the value of the {@code pNext} field. */
-        @NativeType("void const *")
-        public long pNext() { return VkPipelineCoverageModulationStateCreateInfoNV.npNext(address()); }
+        public @NativeType("void const *") long pNext() { return VkPipelineCoverageModulationStateCreateInfoNV.npNext(address()); }
         /** @return the value of the {@code flags} field. */
-        @NativeType("VkPipelineCoverageModulationStateCreateFlagsNV")
-        public int flags() { return VkPipelineCoverageModulationStateCreateInfoNV.nflags(address()); }
+        public @NativeType("VkPipelineCoverageModulationStateCreateFlagsNV") int flags() { return VkPipelineCoverageModulationStateCreateInfoNV.nflags(address()); }
         /** @return the value of the {@code coverageModulationMode} field. */
-        @NativeType("VkCoverageModulationModeNV")
-        public int coverageModulationMode() { return VkPipelineCoverageModulationStateCreateInfoNV.ncoverageModulationMode(address()); }
+        public @NativeType("VkCoverageModulationModeNV") int coverageModulationMode() { return VkPipelineCoverageModulationStateCreateInfoNV.ncoverageModulationMode(address()); }
         /** @return the value of the {@code coverageModulationTableEnable} field. */
-        @NativeType("VkBool32")
-        public boolean coverageModulationTableEnable() { return VkPipelineCoverageModulationStateCreateInfoNV.ncoverageModulationTableEnable(address()) != 0; }
+        public @NativeType("VkBool32") boolean coverageModulationTableEnable() { return VkPipelineCoverageModulationStateCreateInfoNV.ncoverageModulationTableEnable(address()) != 0; }
         /** @return the value of the {@code coverageModulationTableCount} field. */
-        @NativeType("uint32_t")
-        public int coverageModulationTableCount() { return VkPipelineCoverageModulationStateCreateInfoNV.ncoverageModulationTableCount(address()); }
+        public @NativeType("uint32_t") int coverageModulationTableCount() { return VkPipelineCoverageModulationStateCreateInfoNV.ncoverageModulationTableCount(address()); }
         /** @return a {@link FloatBuffer} view of the data pointed to by the {@code pCoverageModulationTable} field. */
-        @NativeType("float const *")
-        public @Nullable FloatBuffer pCoverageModulationTable() { return VkPipelineCoverageModulationStateCreateInfoNV.npCoverageModulationTable(address()); }
+        public @Nullable @NativeType("float const *") FloatBuffer pCoverageModulationTable() { return VkPipelineCoverageModulationStateCreateInfoNV.npCoverageModulationTable(address()); }
 
         /** Sets the specified value to the {@code sType} field. */
         public VkPipelineCoverageModulationStateCreateInfoNV.Buffer sType(@NativeType("VkStructureType") int value) { VkPipelineCoverageModulationStateCreateInfoNV.nsType(address(), value); return this; }

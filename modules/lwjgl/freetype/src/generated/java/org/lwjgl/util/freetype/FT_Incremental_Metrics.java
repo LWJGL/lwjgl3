@@ -39,7 +39,7 @@ public class FT_Incremental_Metrics extends Struct<FT_Incremental_Metrics> {
         ADVANCE_V;
 
     static {
-        Layout layout = __struct(
+        var layout = __struct(
             __member(CLONG_SIZE),
             __member(CLONG_SIZE),
             __member(CLONG_SIZE),
@@ -71,24 +71,21 @@ public class FT_Incremental_Metrics extends Struct<FT_Incremental_Metrics> {
      * <p>The created instance holds a strong reference to the container object.</p>
      */
     public FT_Incremental_Metrics(ByteBuffer container) {
-        super(memAddress(container), __checkContainer(container, SIZEOF));
+        __checkContainer(container, SIZEOF);
+        super(memAddress(container), container);
     }
 
     @Override
     public int sizeof() { return SIZEOF; }
 
     /** @return the value of the {@code bearing_x} field. */
-    @NativeType("FT_Long")
-    public long bearing_x() { return nbearing_x(address()); }
+    public @NativeType("FT_Long") long bearing_x() { return nbearing_x(address()); }
     /** @return the value of the {@code bearing_y} field. */
-    @NativeType("FT_Long")
-    public long bearing_y() { return nbearing_y(address()); }
+    public @NativeType("FT_Long") long bearing_y() { return nbearing_y(address()); }
     /** @return the value of the {@code advance} field. */
-    @NativeType("FT_Long")
-    public long advance() { return nadvance(address()); }
+    public @NativeType("FT_Long") long advance() { return nadvance(address()); }
     /** @return the value of the {@code advance_v} field. */
-    @NativeType("FT_Long")
-    public long advance_v() { return nadvance_v(address()); }
+    public @NativeType("FT_Long") long advance_v() { return nadvance_v(address()); }
 
     // -----------------------------------
 
@@ -119,13 +116,13 @@ public class FT_Incremental_Metrics extends Struct<FT_Incremental_Metrics> {
 
     // -----------------------------------
 
-    /** Unsafe version of {@link #bearing_x}. */
+    /** Unsafe version of {@link #bearing_x() bearing_x}. */
     public static long nbearing_x(long struct) { return memGetCLong(struct + FT_Incremental_Metrics.BEARING_X); }
-    /** Unsafe version of {@link #bearing_y}. */
+    /** Unsafe version of {@link #bearing_y() bearing_y}. */
     public static long nbearing_y(long struct) { return memGetCLong(struct + FT_Incremental_Metrics.BEARING_Y); }
-    /** Unsafe version of {@link #advance}. */
+    /** Unsafe version of {@link #advance() advance}. */
     public static long nadvance(long struct) { return memGetCLong(struct + FT_Incremental_Metrics.ADVANCE); }
-    /** Unsafe version of {@link #advance_v}. */
+    /** Unsafe version of {@link #advance_v() advance_v}. */
     public static long nadvance_v(long struct) { return memGetCLong(struct + FT_Incremental_Metrics.ADVANCE_V); }
 
     // -----------------------------------
@@ -172,17 +169,13 @@ public class FT_Incremental_Metrics extends Struct<FT_Incremental_Metrics> {
         }
 
         /** @return the value of the {@code bearing_x} field. */
-        @NativeType("FT_Long")
-        public long bearing_x() { return FT_Incremental_Metrics.nbearing_x(address()); }
+        public @NativeType("FT_Long") long bearing_x() { return FT_Incremental_Metrics.nbearing_x(address()); }
         /** @return the value of the {@code bearing_y} field. */
-        @NativeType("FT_Long")
-        public long bearing_y() { return FT_Incremental_Metrics.nbearing_y(address()); }
+        public @NativeType("FT_Long") long bearing_y() { return FT_Incremental_Metrics.nbearing_y(address()); }
         /** @return the value of the {@code advance} field. */
-        @NativeType("FT_Long")
-        public long advance() { return FT_Incremental_Metrics.nadvance(address()); }
+        public @NativeType("FT_Long") long advance() { return FT_Incremental_Metrics.nadvance(address()); }
         /** @return the value of the {@code advance_v} field. */
-        @NativeType("FT_Long")
-        public long advance_v() { return FT_Incremental_Metrics.nadvance_v(address()); }
+        public @NativeType("FT_Long") long advance_v() { return FT_Incremental_Metrics.nadvance_v(address()); }
 
     }
 

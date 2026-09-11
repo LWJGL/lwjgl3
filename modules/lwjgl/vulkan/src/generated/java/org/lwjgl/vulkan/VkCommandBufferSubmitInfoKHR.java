@@ -12,9 +12,7 @@ import java.nio.*;
 import org.lwjgl.*;
 import org.lwjgl.system.*;
 
-import static org.lwjgl.system.Checks.*;
 import static org.lwjgl.system.MemoryUtil.*;
-import static org.lwjgl.system.MemoryStack.*;
 
 /**
  * <pre>{@code
@@ -74,7 +72,6 @@ public class VkCommandBufferSubmitInfoKHR extends VkCommandBufferSubmitInfo {
         pNext(pNext);
         commandBuffer(commandBuffer);
         deviceMask(deviceMask);
-
         return this;
     }
 
@@ -104,7 +101,7 @@ public class VkCommandBufferSubmitInfoKHR extends VkCommandBufferSubmitInfo {
 
     /** Returns a new {@code VkCommandBufferSubmitInfoKHR} instance allocated with {@link BufferUtils}. */
     public static VkCommandBufferSubmitInfoKHR create() {
-        ByteBuffer container = BufferUtils.createByteBuffer(SIZEOF);
+        var container = BufferUtils.createByteBuffer(SIZEOF);
         return new VkCommandBufferSubmitInfoKHR(memAddress(container), container);
     }
 
@@ -142,7 +139,7 @@ public class VkCommandBufferSubmitInfoKHR extends VkCommandBufferSubmitInfo {
      * @param capacity the buffer capacity
      */
     public static VkCommandBufferSubmitInfoKHR.Buffer create(int capacity) {
-        ByteBuffer container = __create(capacity, SIZEOF);
+        var container = __create(capacity, SIZEOF);
         return new Buffer(memAddress(container), container, -1, 0, capacity, capacity);
     }
 

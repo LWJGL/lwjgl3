@@ -10,31 +10,27 @@ import org.jspecify.annotations.*;
 import java.nio.*;
 
 import org.lwjgl.system.*;
+import org.lwjgl.system.ffm.*;
 
-import static org.lwjgl.system.APIUtil.*;
 import static org.lwjgl.system.Checks.*;
-import static org.lwjgl.system.JNI.*;
 import static org.lwjgl.system.MemoryStack.*;
 import static org.lwjgl.system.MemoryUtil.*;
+import static org.lwjgl.system.ffm.FFM.*;
 
 public class SDLHints {
 
-    /** Contains the function pointers loaded from {@code SDL.getLibrary()}. */
-    public static final class Functions {
+    public static final Binding $ = ffmGenerate(Binding.class, SDL.LIBRARY_CONFIG);
 
-        private Functions() {}
-
-        /** Function address. */
-        public static final long
-            SetHintWithPriority = apiGetFunctionAddress(SDL.getLibrary(), "SDL_SetHintWithPriority"),
-            SetHint             = apiGetFunctionAddress(SDL.getLibrary(), "SDL_SetHint"),
-            ResetHint           = apiGetFunctionAddress(SDL.getLibrary(), "SDL_ResetHint"),
-            ResetHints          = apiGetFunctionAddress(SDL.getLibrary(), "SDL_ResetHints"),
-            GetHint             = apiGetFunctionAddress(SDL.getLibrary(), "SDL_GetHint"),
-            GetHintBoolean      = apiGetFunctionAddress(SDL.getLibrary(), "SDL_GetHintBoolean"),
-            AddHintCallback     = apiGetFunctionAddress(SDL.getLibrary(), "SDL_AddHintCallback"),
-            RemoveHintCallback  = apiGetFunctionAddress(SDL.getLibrary(), "SDL_RemoveHintCallback");
-
+    @FFMPrefix("SDL_")
+    public interface Binding {
+        boolean SetHintWithPriority(@FFMPointer long name, @FFMNullable @FFMPointer long value, @FFMUnsigned int priority);
+        boolean SetHint(@FFMPointer long name, @FFMNullable @FFMPointer long value);
+        boolean ResetHint(@FFMPointer long name);
+        void ResetHints();
+        @FFMPointer long GetHint(@FFMPointer long name);
+        boolean GetHintBoolean(@FFMPointer long name, boolean default_value);
+        boolean AddHintCallback(@FFMPointer long name, @FFMPointer long callback, @FFMNullable @FFMPointer long userdata);
+        void RemoveHintCallback(@FFMPointer long name, @FFMPointer long callback, @FFMNullable @FFMPointer long userdata);
     }
 
     public static final String
@@ -317,31 +313,24 @@ public class SDLHints {
     // --- [ SDL_SetHintWithPriority ] ---
 
     /** {@code bool SDL_SetHintWithPriority(char const * name, char const * value, SDL_HintPriority priority)} */
-    public static boolean nSDL_SetHintWithPriority(long name, long value, int priority) {
-        long __functionAddress = Functions.SetHintWithPriority;
-        return invokePPZ(name, value, priority, __functionAddress);
-    }
-
-    /** {@code bool SDL_SetHintWithPriority(char const * name, char const * value, SDL_HintPriority priority)} */
-    @NativeType("bool")
-    public static boolean SDL_SetHintWithPriority(@NativeType("char const *") ByteBuffer name, @NativeType("char const *") @Nullable ByteBuffer value, @NativeType("SDL_HintPriority") int priority) {
+    public static @NativeType("bool") boolean SDL_SetHintWithPriority(@NativeType("char const *") ByteBuffer name, @Nullable @NativeType("char const *") ByteBuffer value, @NativeType("SDL_HintPriority") int priority) {
         if (CHECKS) {
             checkNT1(name);
             checkNT1Safe(value);
         }
-        return nSDL_SetHintWithPriority(memAddress(name), memAddressSafe(value), priority);
+        return $.SetHintWithPriority(memAddress(name), memAddressSafe(value), priority);
     }
 
     /** {@code bool SDL_SetHintWithPriority(char const * name, char const * value, SDL_HintPriority priority)} */
-    @NativeType("bool")
-    public static boolean SDL_SetHintWithPriority(@NativeType("char const *") CharSequence name, @NativeType("char const *") @Nullable CharSequence value, @NativeType("SDL_HintPriority") int priority) {
-        MemoryStack stack = stackGet(); int stackPointer = stack.getPointer();
+    public static @NativeType("bool") boolean SDL_SetHintWithPriority(@NativeType("char const *") CharSequence name, @Nullable @NativeType("char const *") CharSequence value, @NativeType("SDL_HintPriority") int priority) {
+        var stack = stackGet();
+        var stackPointer = stack.getPointer();
         try {
             stack.nASCII(name, true);
-            long nameEncoded = stack.getPointerAddress();
+            var nameEncoded = stack.getPointerAddress();
             stack.nUTF8Safe(value, true);
-            long valueEncoded = value == null ? NULL : stack.getPointerAddress();
-            return nSDL_SetHintWithPriority(nameEncoded, valueEncoded, priority);
+            var valueEncoded = value == null ? NULL : stack.getPointerAddress();
+            return $.SetHintWithPriority(nameEncoded, valueEncoded, priority);
         } finally {
             stack.setPointer(stackPointer);
         }
@@ -350,31 +339,24 @@ public class SDLHints {
     // --- [ SDL_SetHint ] ---
 
     /** {@code bool SDL_SetHint(char const * name, char const * value)} */
-    public static boolean nSDL_SetHint(long name, long value) {
-        long __functionAddress = Functions.SetHint;
-        return invokePPZ(name, value, __functionAddress);
-    }
-
-    /** {@code bool SDL_SetHint(char const * name, char const * value)} */
-    @NativeType("bool")
-    public static boolean SDL_SetHint(@NativeType("char const *") ByteBuffer name, @NativeType("char const *") @Nullable ByteBuffer value) {
+    public static @NativeType("bool") boolean SDL_SetHint(@NativeType("char const *") ByteBuffer name, @Nullable @NativeType("char const *") ByteBuffer value) {
         if (CHECKS) {
             checkNT1(name);
             checkNT1Safe(value);
         }
-        return nSDL_SetHint(memAddress(name), memAddressSafe(value));
+        return $.SetHint(memAddress(name), memAddressSafe(value));
     }
 
     /** {@code bool SDL_SetHint(char const * name, char const * value)} */
-    @NativeType("bool")
-    public static boolean SDL_SetHint(@NativeType("char const *") CharSequence name, @NativeType("char const *") @Nullable CharSequence value) {
-        MemoryStack stack = stackGet(); int stackPointer = stack.getPointer();
+    public static @NativeType("bool") boolean SDL_SetHint(@NativeType("char const *") CharSequence name, @Nullable @NativeType("char const *") CharSequence value) {
+        var stack = stackGet();
+        var stackPointer = stack.getPointer();
         try {
             stack.nASCII(name, true);
-            long nameEncoded = stack.getPointerAddress();
+            var nameEncoded = stack.getPointerAddress();
             stack.nUTF8Safe(value, true);
-            long valueEncoded = value == null ? NULL : stack.getPointerAddress();
-            return nSDL_SetHint(nameEncoded, valueEncoded);
+            var valueEncoded = value == null ? NULL : stack.getPointerAddress();
+            return $.SetHint(nameEncoded, valueEncoded);
         } finally {
             stack.setPointer(stackPointer);
         }
@@ -383,28 +365,21 @@ public class SDLHints {
     // --- [ SDL_ResetHint ] ---
 
     /** {@code bool SDL_ResetHint(char const * name)} */
-    public static boolean nSDL_ResetHint(long name) {
-        long __functionAddress = Functions.ResetHint;
-        return invokePZ(name, __functionAddress);
-    }
-
-    /** {@code bool SDL_ResetHint(char const * name)} */
-    @NativeType("bool")
-    public static boolean SDL_ResetHint(@NativeType("char const *") ByteBuffer name) {
+    public static @NativeType("bool") boolean SDL_ResetHint(@NativeType("char const *") ByteBuffer name) {
         if (CHECKS) {
             checkNT1(name);
         }
-        return nSDL_ResetHint(memAddress(name));
+        return $.ResetHint(memAddress(name));
     }
 
     /** {@code bool SDL_ResetHint(char const * name)} */
-    @NativeType("bool")
-    public static boolean SDL_ResetHint(@NativeType("char const *") CharSequence name) {
-        MemoryStack stack = stackGet(); int stackPointer = stack.getPointer();
+    public static @NativeType("bool") boolean SDL_ResetHint(@NativeType("char const *") CharSequence name) {
+        var stack = stackGet();
+        var stackPointer = stack.getPointer();
         try {
             stack.nASCII(name, true);
-            long nameEncoded = stack.getPointerAddress();
-            return nSDL_ResetHint(nameEncoded);
+            var nameEncoded = stack.getPointerAddress();
+            return $.ResetHint(nameEncoded);
         } finally {
             stack.setPointer(stackPointer);
         }
@@ -414,36 +389,28 @@ public class SDLHints {
 
     /** {@code void SDL_ResetHints(void)} */
     public static void SDL_ResetHints() {
-        long __functionAddress = Functions.ResetHints;
-        invokeV(__functionAddress);
+        $.ResetHints();
     }
 
     // --- [ SDL_GetHint ] ---
 
     /** {@code char const * SDL_GetHint(char const * name)} */
-    public static long nSDL_GetHint(long name) {
-        long __functionAddress = Functions.GetHint;
-        return invokePP(name, __functionAddress);
-    }
-
-    /** {@code char const * SDL_GetHint(char const * name)} */
-    @NativeType("char const *")
-    public static @Nullable String SDL_GetHint(@NativeType("char const *") ByteBuffer name) {
+    public static @Nullable @NativeType("char const *") String SDL_GetHint(@NativeType("char const *") ByteBuffer name) {
         if (CHECKS) {
             checkNT1(name);
         }
-        long __result = nSDL_GetHint(memAddress(name));
+        var __result = $.GetHint(memAddress(name));
         return memUTF8Safe(__result);
     }
 
     /** {@code char const * SDL_GetHint(char const * name)} */
-    @NativeType("char const *")
-    public static @Nullable String SDL_GetHint(@NativeType("char const *") CharSequence name) {
-        MemoryStack stack = stackGet(); int stackPointer = stack.getPointer();
+    public static @Nullable @NativeType("char const *") String SDL_GetHint(@NativeType("char const *") CharSequence name) {
+        var stack = stackGet();
+        var stackPointer = stack.getPointer();
         try {
             stack.nASCII(name, true);
-            long nameEncoded = stack.getPointerAddress();
-            long __result = nSDL_GetHint(nameEncoded);
+            var nameEncoded = stack.getPointerAddress();
+            var __result = $.GetHint(nameEncoded);
             return memUTF8Safe(__result);
         } finally {
             stack.setPointer(stackPointer);
@@ -453,28 +420,21 @@ public class SDLHints {
     // --- [ SDL_GetHintBoolean ] ---
 
     /** {@code bool SDL_GetHintBoolean(char const * name, bool default_value)} */
-    public static boolean nSDL_GetHintBoolean(long name, boolean default_value) {
-        long __functionAddress = Functions.GetHintBoolean;
-        return invokePZ(name, default_value, __functionAddress);
-    }
-
-    /** {@code bool SDL_GetHintBoolean(char const * name, bool default_value)} */
-    @NativeType("bool")
-    public static boolean SDL_GetHintBoolean(@NativeType("char const *") ByteBuffer name, @NativeType("bool") boolean default_value) {
+    public static @NativeType("bool") boolean SDL_GetHintBoolean(@NativeType("char const *") ByteBuffer name, @NativeType("bool") boolean default_value) {
         if (CHECKS) {
             checkNT1(name);
         }
-        return nSDL_GetHintBoolean(memAddress(name), default_value);
+        return $.GetHintBoolean(memAddress(name), default_value);
     }
 
     /** {@code bool SDL_GetHintBoolean(char const * name, bool default_value)} */
-    @NativeType("bool")
-    public static boolean SDL_GetHintBoolean(@NativeType("char const *") CharSequence name, @NativeType("bool") boolean default_value) {
-        MemoryStack stack = stackGet(); int stackPointer = stack.getPointer();
+    public static @NativeType("bool") boolean SDL_GetHintBoolean(@NativeType("char const *") CharSequence name, @NativeType("bool") boolean default_value) {
+        var stack = stackGet();
+        var stackPointer = stack.getPointer();
         try {
             stack.nASCII(name, true);
-            long nameEncoded = stack.getPointerAddress();
-            return nSDL_GetHintBoolean(nameEncoded, default_value);
+            var nameEncoded = stack.getPointerAddress();
+            return $.GetHintBoolean(nameEncoded, default_value);
         } finally {
             stack.setPointer(stackPointer);
         }
@@ -483,28 +443,21 @@ public class SDLHints {
     // --- [ SDL_AddHintCallback ] ---
 
     /** {@code bool SDL_AddHintCallback(char const * name, SDL_HintCallback callback, void * userdata)} */
-    public static boolean nSDL_AddHintCallback(long name, long callback, long userdata) {
-        long __functionAddress = Functions.AddHintCallback;
-        return invokePPPZ(name, callback, userdata, __functionAddress);
-    }
-
-    /** {@code bool SDL_AddHintCallback(char const * name, SDL_HintCallback callback, void * userdata)} */
-    @NativeType("bool")
-    public static boolean SDL_AddHintCallback(@NativeType("char const *") ByteBuffer name, @NativeType("SDL_HintCallback") SDL_HintCallbackI callback, @NativeType("void *") long userdata) {
+    public static @NativeType("bool") boolean SDL_AddHintCallback(@NativeType("char const *") ByteBuffer name, SDL_HintCallback callback, @NativeType("void *") long userdata) {
         if (CHECKS) {
             checkNT1(name);
         }
-        return nSDL_AddHintCallback(memAddress(name), callback.address(), userdata);
+        return $.AddHintCallback(memAddress(name), callback.address(), userdata);
     }
 
     /** {@code bool SDL_AddHintCallback(char const * name, SDL_HintCallback callback, void * userdata)} */
-    @NativeType("bool")
-    public static boolean SDL_AddHintCallback(@NativeType("char const *") CharSequence name, @NativeType("SDL_HintCallback") SDL_HintCallbackI callback, @NativeType("void *") long userdata) {
-        MemoryStack stack = stackGet(); int stackPointer = stack.getPointer();
+    public static @NativeType("bool") boolean SDL_AddHintCallback(@NativeType("char const *") CharSequence name, SDL_HintCallback callback, @NativeType("void *") long userdata) {
+        var stack = stackGet();
+        var stackPointer = stack.getPointer();
         try {
             stack.nASCII(name, true);
-            long nameEncoded = stack.getPointerAddress();
-            return nSDL_AddHintCallback(nameEncoded, callback.address(), userdata);
+            var nameEncoded = stack.getPointerAddress();
+            return $.AddHintCallback(nameEncoded, callback.address(), userdata);
         } finally {
             stack.setPointer(stackPointer);
         }
@@ -513,26 +466,21 @@ public class SDLHints {
     // --- [ SDL_RemoveHintCallback ] ---
 
     /** {@code void SDL_RemoveHintCallback(char const * name, SDL_HintCallback callback, void * userdata)} */
-    public static void nSDL_RemoveHintCallback(long name, long callback, long userdata) {
-        long __functionAddress = Functions.RemoveHintCallback;
-        invokePPPV(name, callback, userdata, __functionAddress);
-    }
-
-    /** {@code void SDL_RemoveHintCallback(char const * name, SDL_HintCallback callback, void * userdata)} */
-    public static void SDL_RemoveHintCallback(@NativeType("char const *") ByteBuffer name, @NativeType("SDL_HintCallback") SDL_HintCallbackI callback, @NativeType("void *") long userdata) {
+    public static void SDL_RemoveHintCallback(@NativeType("char const *") ByteBuffer name, SDL_HintCallback callback, @NativeType("void *") long userdata) {
         if (CHECKS) {
             checkNT1(name);
         }
-        nSDL_RemoveHintCallback(memAddress(name), callback.address(), userdata);
+        $.RemoveHintCallback(memAddress(name), callback.address(), userdata);
     }
 
     /** {@code void SDL_RemoveHintCallback(char const * name, SDL_HintCallback callback, void * userdata)} */
-    public static void SDL_RemoveHintCallback(@NativeType("char const *") CharSequence name, @NativeType("SDL_HintCallback") SDL_HintCallbackI callback, @NativeType("void *") long userdata) {
-        MemoryStack stack = stackGet(); int stackPointer = stack.getPointer();
+    public static void SDL_RemoveHintCallback(@NativeType("char const *") CharSequence name, SDL_HintCallback callback, @NativeType("void *") long userdata) {
+        var stack = stackGet();
+        var stackPointer = stack.getPointer();
         try {
             stack.nASCII(name, true);
-            long nameEncoded = stack.getPointerAddress();
-            nSDL_RemoveHintCallback(nameEncoded, callback.address(), userdata);
+            var nameEncoded = stack.getPointerAddress();
+            $.RemoveHintCallback(nameEncoded, callback.address(), userdata);
         } finally {
             stack.setPointer(stackPointer);
         }

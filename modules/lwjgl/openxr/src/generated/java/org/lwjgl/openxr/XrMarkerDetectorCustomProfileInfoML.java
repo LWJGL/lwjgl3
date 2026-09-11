@@ -13,7 +13,6 @@ import org.lwjgl.*;
 import org.lwjgl.system.*;
 
 import static org.lwjgl.system.MemoryUtil.*;
-import static org.lwjgl.system.MemoryStack.*;
 
 /**
  * <pre>{@code
@@ -48,7 +47,7 @@ public class XrMarkerDetectorCustomProfileInfoML extends Struct<XrMarkerDetector
         FULLANALYSISINTERVALHINT;
 
     static {
-        Layout layout = __struct(
+        var layout = __struct(
             __member(4),
             __member(POINTER_SIZE),
             __member(4),
@@ -88,36 +87,29 @@ public class XrMarkerDetectorCustomProfileInfoML extends Struct<XrMarkerDetector
      * <p>The created instance holds a strong reference to the container object.</p>
      */
     public XrMarkerDetectorCustomProfileInfoML(ByteBuffer container) {
-        super(memAddress(container), __checkContainer(container, SIZEOF));
+        __checkContainer(container, SIZEOF);
+        super(memAddress(container), container);
     }
 
     @Override
     public int sizeof() { return SIZEOF; }
 
     /** @return the value of the {@code type} field. */
-    @NativeType("XrStructureType")
-    public int type() { return ntype(address()); }
+    public @NativeType("XrStructureType") int type() { return ntype(address()); }
     /** @return the value of the {@code next} field. */
-    @NativeType("void const *")
-    public long next() { return nnext(address()); }
+    public @NativeType("void const *") long next() { return nnext(address()); }
     /** @return the value of the {@code fpsHint} field. */
-    @NativeType("XrMarkerDetectorFpsML")
-    public int fpsHint() { return nfpsHint(address()); }
+    public @NativeType("XrMarkerDetectorFpsML") int fpsHint() { return nfpsHint(address()); }
     /** @return the value of the {@code resolutionHint} field. */
-    @NativeType("XrMarkerDetectorResolutionML")
-    public int resolutionHint() { return nresolutionHint(address()); }
+    public @NativeType("XrMarkerDetectorResolutionML") int resolutionHint() { return nresolutionHint(address()); }
     /** @return the value of the {@code cameraHint} field. */
-    @NativeType("XrMarkerDetectorCameraML")
-    public int cameraHint() { return ncameraHint(address()); }
+    public @NativeType("XrMarkerDetectorCameraML") int cameraHint() { return ncameraHint(address()); }
     /** @return the value of the {@code cornerRefineMethod} field. */
-    @NativeType("XrMarkerDetectorCornerRefineMethodML")
-    public int cornerRefineMethod() { return ncornerRefineMethod(address()); }
+    public @NativeType("XrMarkerDetectorCornerRefineMethodML") int cornerRefineMethod() { return ncornerRefineMethod(address()); }
     /** @return the value of the {@code useEdgeRefinement} field. */
-    @NativeType("XrBool32")
-    public boolean useEdgeRefinement() { return nuseEdgeRefinement(address()) != 0; }
+    public @NativeType("XrBool32") boolean useEdgeRefinement() { return nuseEdgeRefinement(address()) != 0; }
     /** @return the value of the {@code fullAnalysisIntervalHint} field. */
-    @NativeType("XrMarkerDetectorFullAnalysisIntervalML")
-    public int fullAnalysisIntervalHint() { return nfullAnalysisIntervalHint(address()); }
+    public @NativeType("XrMarkerDetectorFullAnalysisIntervalML") int fullAnalysisIntervalHint() { return nfullAnalysisIntervalHint(address()); }
 
     /** Sets the specified value to the {@code type} field. */
     public XrMarkerDetectorCustomProfileInfoML type(@NativeType("XrStructureType") int value) { ntype(address(), value); return this; }
@@ -157,7 +149,6 @@ public class XrMarkerDetectorCustomProfileInfoML extends Struct<XrMarkerDetector
         cornerRefineMethod(cornerRefineMethod);
         useEdgeRefinement(useEdgeRefinement);
         fullAnalysisIntervalHint(fullAnalysisIntervalHint);
-
         return this;
     }
 
@@ -187,7 +178,7 @@ public class XrMarkerDetectorCustomProfileInfoML extends Struct<XrMarkerDetector
 
     /** Returns a new {@code XrMarkerDetectorCustomProfileInfoML} instance allocated with {@link BufferUtils}. */
     public static XrMarkerDetectorCustomProfileInfoML create() {
-        ByteBuffer container = BufferUtils.createByteBuffer(SIZEOF);
+        var container = BufferUtils.createByteBuffer(SIZEOF);
         return new XrMarkerDetectorCustomProfileInfoML(memAddress(container), container);
     }
 
@@ -225,7 +216,7 @@ public class XrMarkerDetectorCustomProfileInfoML extends Struct<XrMarkerDetector
      * @param capacity the buffer capacity
      */
     public static XrMarkerDetectorCustomProfileInfoML.Buffer create(int capacity) {
-        ByteBuffer container = __create(capacity, SIZEOF);
+        var container = __create(capacity, SIZEOF);
         return new Buffer(memAddress(container), container, -1, 0, capacity, capacity);
     }
 
@@ -284,21 +275,21 @@ public class XrMarkerDetectorCustomProfileInfoML extends Struct<XrMarkerDetector
 
     // -----------------------------------
 
-    /** Unsafe version of {@link #type}. */
+    /** Unsafe version of {@link #type() type}. */
     public static int ntype(long struct) { return memGetInt(struct + XrMarkerDetectorCustomProfileInfoML.TYPE); }
-    /** Unsafe version of {@link #next}. */
+    /** Unsafe version of {@link #next() next}. */
     public static long nnext(long struct) { return memGetAddress(struct + XrMarkerDetectorCustomProfileInfoML.NEXT); }
-    /** Unsafe version of {@link #fpsHint}. */
+    /** Unsafe version of {@link #fpsHint() fpsHint}. */
     public static int nfpsHint(long struct) { return memGetInt(struct + XrMarkerDetectorCustomProfileInfoML.FPSHINT); }
-    /** Unsafe version of {@link #resolutionHint}. */
+    /** Unsafe version of {@link #resolutionHint() resolutionHint}. */
     public static int nresolutionHint(long struct) { return memGetInt(struct + XrMarkerDetectorCustomProfileInfoML.RESOLUTIONHINT); }
-    /** Unsafe version of {@link #cameraHint}. */
+    /** Unsafe version of {@link #cameraHint() cameraHint}. */
     public static int ncameraHint(long struct) { return memGetInt(struct + XrMarkerDetectorCustomProfileInfoML.CAMERAHINT); }
-    /** Unsafe version of {@link #cornerRefineMethod}. */
+    /** Unsafe version of {@link #cornerRefineMethod() cornerRefineMethod}. */
     public static int ncornerRefineMethod(long struct) { return memGetInt(struct + XrMarkerDetectorCustomProfileInfoML.CORNERREFINEMETHOD); }
-    /** Unsafe version of {@link #useEdgeRefinement}. */
+    /** Unsafe version of {@link #useEdgeRefinement() useEdgeRefinement}. */
     public static int nuseEdgeRefinement(long struct) { return memGetInt(struct + XrMarkerDetectorCustomProfileInfoML.USEEDGEREFINEMENT); }
-    /** Unsafe version of {@link #fullAnalysisIntervalHint}. */
+    /** Unsafe version of {@link #fullAnalysisIntervalHint() fullAnalysisIntervalHint}. */
     public static int nfullAnalysisIntervalHint(long struct) { return memGetInt(struct + XrMarkerDetectorCustomProfileInfoML.FULLANALYSISINTERVALHINT); }
 
     /** Unsafe version of {@link #type(int) type}. */
@@ -362,29 +353,21 @@ public class XrMarkerDetectorCustomProfileInfoML extends Struct<XrMarkerDetector
         }
 
         /** @return the value of the {@code type} field. */
-        @NativeType("XrStructureType")
-        public int type() { return XrMarkerDetectorCustomProfileInfoML.ntype(address()); }
+        public @NativeType("XrStructureType") int type() { return XrMarkerDetectorCustomProfileInfoML.ntype(address()); }
         /** @return the value of the {@code next} field. */
-        @NativeType("void const *")
-        public long next() { return XrMarkerDetectorCustomProfileInfoML.nnext(address()); }
+        public @NativeType("void const *") long next() { return XrMarkerDetectorCustomProfileInfoML.nnext(address()); }
         /** @return the value of the {@code fpsHint} field. */
-        @NativeType("XrMarkerDetectorFpsML")
-        public int fpsHint() { return XrMarkerDetectorCustomProfileInfoML.nfpsHint(address()); }
+        public @NativeType("XrMarkerDetectorFpsML") int fpsHint() { return XrMarkerDetectorCustomProfileInfoML.nfpsHint(address()); }
         /** @return the value of the {@code resolutionHint} field. */
-        @NativeType("XrMarkerDetectorResolutionML")
-        public int resolutionHint() { return XrMarkerDetectorCustomProfileInfoML.nresolutionHint(address()); }
+        public @NativeType("XrMarkerDetectorResolutionML") int resolutionHint() { return XrMarkerDetectorCustomProfileInfoML.nresolutionHint(address()); }
         /** @return the value of the {@code cameraHint} field. */
-        @NativeType("XrMarkerDetectorCameraML")
-        public int cameraHint() { return XrMarkerDetectorCustomProfileInfoML.ncameraHint(address()); }
+        public @NativeType("XrMarkerDetectorCameraML") int cameraHint() { return XrMarkerDetectorCustomProfileInfoML.ncameraHint(address()); }
         /** @return the value of the {@code cornerRefineMethod} field. */
-        @NativeType("XrMarkerDetectorCornerRefineMethodML")
-        public int cornerRefineMethod() { return XrMarkerDetectorCustomProfileInfoML.ncornerRefineMethod(address()); }
+        public @NativeType("XrMarkerDetectorCornerRefineMethodML") int cornerRefineMethod() { return XrMarkerDetectorCustomProfileInfoML.ncornerRefineMethod(address()); }
         /** @return the value of the {@code useEdgeRefinement} field. */
-        @NativeType("XrBool32")
-        public boolean useEdgeRefinement() { return XrMarkerDetectorCustomProfileInfoML.nuseEdgeRefinement(address()) != 0; }
+        public @NativeType("XrBool32") boolean useEdgeRefinement() { return XrMarkerDetectorCustomProfileInfoML.nuseEdgeRefinement(address()) != 0; }
         /** @return the value of the {@code fullAnalysisIntervalHint} field. */
-        @NativeType("XrMarkerDetectorFullAnalysisIntervalML")
-        public int fullAnalysisIntervalHint() { return XrMarkerDetectorCustomProfileInfoML.nfullAnalysisIntervalHint(address()); }
+        public @NativeType("XrMarkerDetectorFullAnalysisIntervalML") int fullAnalysisIntervalHint() { return XrMarkerDetectorCustomProfileInfoML.nfullAnalysisIntervalHint(address()); }
 
         /** Sets the specified value to the {@code type} field. */
         public XrMarkerDetectorCustomProfileInfoML.Buffer type(@NativeType("XrStructureType") int value) { XrMarkerDetectorCustomProfileInfoML.ntype(address(), value); return this; }

@@ -13,7 +13,6 @@ import org.lwjgl.*;
 import org.lwjgl.system.*;
 
 import static org.lwjgl.system.MemoryUtil.*;
-import static org.lwjgl.system.MemoryStack.*;
 
 /**
  * <pre>{@code
@@ -40,7 +39,7 @@ public class XrSessionCreateInfo extends Struct<XrSessionCreateInfo> implements 
         SYSTEMID;
 
     static {
-        Layout layout = __struct(
+        var layout = __struct(
             __member(4),
             __member(POINTER_SIZE),
             __member(8),
@@ -72,24 +71,21 @@ public class XrSessionCreateInfo extends Struct<XrSessionCreateInfo> implements 
      * <p>The created instance holds a strong reference to the container object.</p>
      */
     public XrSessionCreateInfo(ByteBuffer container) {
-        super(memAddress(container), __checkContainer(container, SIZEOF));
+        __checkContainer(container, SIZEOF);
+        super(memAddress(container), container);
     }
 
     @Override
     public int sizeof() { return SIZEOF; }
 
     /** @return the value of the {@code type} field. */
-    @NativeType("XrStructureType")
-    public int type() { return ntype(address()); }
+    public @NativeType("XrStructureType") int type() { return ntype(address()); }
     /** @return the value of the {@code next} field. */
-    @NativeType("void const *")
-    public long next() { return nnext(address()); }
+    public @NativeType("void const *") long next() { return nnext(address()); }
     /** @return the value of the {@code createFlags} field. */
-    @NativeType("XrSessionCreateFlags")
-    public long createFlags() { return ncreateFlags(address()); }
+    public @NativeType("XrSessionCreateFlags") long createFlags() { return ncreateFlags(address()); }
     /** @return the value of the {@code systemId} field. */
-    @NativeType("XrSystemId")
-    public long systemId() { return nsystemId(address()); }
+    public @NativeType("XrSystemId") long systemId() { return nsystemId(address()); }
 
     /** Sets the specified value to the {@code type} field. */
     public XrSessionCreateInfo type(@NativeType("XrStructureType") int value) { ntype(address(), value); return this; }
@@ -133,7 +129,6 @@ public class XrSessionCreateInfo extends Struct<XrSessionCreateInfo> implements 
         next(next);
         createFlags(createFlags);
         systemId(systemId);
-
         return this;
     }
 
@@ -163,7 +158,7 @@ public class XrSessionCreateInfo extends Struct<XrSessionCreateInfo> implements 
 
     /** Returns a new {@code XrSessionCreateInfo} instance allocated with {@link BufferUtils}. */
     public static XrSessionCreateInfo create() {
-        ByteBuffer container = BufferUtils.createByteBuffer(SIZEOF);
+        var container = BufferUtils.createByteBuffer(SIZEOF);
         return new XrSessionCreateInfo(memAddress(container), container);
     }
 
@@ -201,7 +196,7 @@ public class XrSessionCreateInfo extends Struct<XrSessionCreateInfo> implements 
      * @param capacity the buffer capacity
      */
     public static XrSessionCreateInfo.Buffer create(int capacity) {
-        ByteBuffer container = __create(capacity, SIZEOF);
+        var container = __create(capacity, SIZEOF);
         return new Buffer(memAddress(container), container, -1, 0, capacity, capacity);
     }
 
@@ -260,13 +255,13 @@ public class XrSessionCreateInfo extends Struct<XrSessionCreateInfo> implements 
 
     // -----------------------------------
 
-    /** Unsafe version of {@link #type}. */
+    /** Unsafe version of {@link #type() type}. */
     public static int ntype(long struct) { return memGetInt(struct + XrSessionCreateInfo.TYPE); }
-    /** Unsafe version of {@link #next}. */
+    /** Unsafe version of {@link #next() next}. */
     public static long nnext(long struct) { return memGetAddress(struct + XrSessionCreateInfo.NEXT); }
-    /** Unsafe version of {@link #createFlags}. */
+    /** Unsafe version of {@link #createFlags() createFlags}. */
     public static long ncreateFlags(long struct) { return memGetLong(struct + XrSessionCreateInfo.CREATEFLAGS); }
-    /** Unsafe version of {@link #systemId}. */
+    /** Unsafe version of {@link #systemId() systemId}. */
     public static long nsystemId(long struct) { return memGetLong(struct + XrSessionCreateInfo.SYSTEMID); }
 
     /** Unsafe version of {@link #type(int) type}. */
@@ -322,17 +317,13 @@ public class XrSessionCreateInfo extends Struct<XrSessionCreateInfo> implements 
         }
 
         /** @return the value of the {@code type} field. */
-        @NativeType("XrStructureType")
-        public int type() { return XrSessionCreateInfo.ntype(address()); }
+        public @NativeType("XrStructureType") int type() { return XrSessionCreateInfo.ntype(address()); }
         /** @return the value of the {@code next} field. */
-        @NativeType("void const *")
-        public long next() { return XrSessionCreateInfo.nnext(address()); }
+        public @NativeType("void const *") long next() { return XrSessionCreateInfo.nnext(address()); }
         /** @return the value of the {@code createFlags} field. */
-        @NativeType("XrSessionCreateFlags")
-        public long createFlags() { return XrSessionCreateInfo.ncreateFlags(address()); }
+        public @NativeType("XrSessionCreateFlags") long createFlags() { return XrSessionCreateInfo.ncreateFlags(address()); }
         /** @return the value of the {@code systemId} field. */
-        @NativeType("XrSystemId")
-        public long systemId() { return XrSessionCreateInfo.nsystemId(address()); }
+        public @NativeType("XrSystemId") long systemId() { return XrSessionCreateInfo.nsystemId(address()); }
 
         /** Sets the specified value to the {@code type} field. */
         public XrSessionCreateInfo.Buffer type(@NativeType("XrStructureType") int value) { XrSessionCreateInfo.ntype(address(), value); return this; }

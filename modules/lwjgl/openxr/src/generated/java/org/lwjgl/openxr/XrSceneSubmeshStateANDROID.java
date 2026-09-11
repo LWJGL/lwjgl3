@@ -13,7 +13,6 @@ import org.lwjgl.*;
 import org.lwjgl.system.*;
 
 import static org.lwjgl.system.MemoryUtil.*;
-import static org.lwjgl.system.MemoryStack.*;
 
 /**
  * <pre><code>
@@ -48,7 +47,7 @@ public class XrSceneSubmeshStateANDROID extends Struct<XrSceneSubmeshStateANDROI
         XrPosef.createSafe(NULL);
         XrExtent3Df.createSafe(NULL);
 
-        Layout layout = __struct(
+        var layout = __struct(
             __member(4),
             __member(POINTER_SIZE),
             __member(XrUuid.SIZEOF, XrUuid.ALIGNOF),
@@ -84,23 +83,21 @@ public class XrSceneSubmeshStateANDROID extends Struct<XrSceneSubmeshStateANDROI
      * <p>The created instance holds a strong reference to the container object.</p>
      */
     public XrSceneSubmeshStateANDROID(ByteBuffer container) {
-        super(memAddress(container), __checkContainer(container, SIZEOF));
+        __checkContainer(container, SIZEOF);
+        super(memAddress(container), container);
     }
 
     @Override
     public int sizeof() { return SIZEOF; }
 
     /** @return the value of the {@code type} field. */
-    @NativeType("XrStructureType")
-    public int type() { return ntype(address()); }
+    public @NativeType("XrStructureType") int type() { return ntype(address()); }
     /** @return the value of the {@code next} field. */
-    @NativeType("void *")
-    public long next() { return nnext(address()); }
+    public @NativeType("void *") long next() { return nnext(address()); }
     /** @return a {@link XrUuid} view of the {@code submeshId} field. */
     public XrUuid submeshId() { return nsubmeshId(address()); }
     /** @return the value of the {@code lastUpdatedTime} field. */
-    @NativeType("XrTime")
-    public long lastUpdatedTime() { return nlastUpdatedTime(address()); }
+    public @NativeType("XrTime") long lastUpdatedTime() { return nlastUpdatedTime(address()); }
     /** @return a {@link XrPosef} view of the {@code submeshPoseInBaseSpace} field. */
     public XrPosef submeshPoseInBaseSpace() { return nsubmeshPoseInBaseSpace(address()); }
     /** @return a {@link XrExtent3Df} view of the {@code bounds} field. */
@@ -142,7 +139,6 @@ public class XrSceneSubmeshStateANDROID extends Struct<XrSceneSubmeshStateANDROI
         lastUpdatedTime(lastUpdatedTime);
         submeshPoseInBaseSpace(submeshPoseInBaseSpace);
         bounds(bounds);
-
         return this;
     }
 
@@ -172,7 +168,7 @@ public class XrSceneSubmeshStateANDROID extends Struct<XrSceneSubmeshStateANDROI
 
     /** Returns a new {@code XrSceneSubmeshStateANDROID} instance allocated with {@link BufferUtils}. */
     public static XrSceneSubmeshStateANDROID create() {
-        ByteBuffer container = BufferUtils.createByteBuffer(SIZEOF);
+        var container = BufferUtils.createByteBuffer(SIZEOF);
         return new XrSceneSubmeshStateANDROID(memAddress(container), container);
     }
 
@@ -210,7 +206,7 @@ public class XrSceneSubmeshStateANDROID extends Struct<XrSceneSubmeshStateANDROI
      * @param capacity the buffer capacity
      */
     public static XrSceneSubmeshStateANDROID.Buffer create(int capacity) {
-        ByteBuffer container = __create(capacity, SIZEOF);
+        var container = __create(capacity, SIZEOF);
         return new Buffer(memAddress(container), container, -1, 0, capacity, capacity);
     }
 
@@ -269,17 +265,17 @@ public class XrSceneSubmeshStateANDROID extends Struct<XrSceneSubmeshStateANDROI
 
     // -----------------------------------
 
-    /** Unsafe version of {@link #type}. */
+    /** Unsafe version of {@link #type() type}. */
     public static int ntype(long struct) { return memGetInt(struct + XrSceneSubmeshStateANDROID.TYPE); }
-    /** Unsafe version of {@link #next}. */
+    /** Unsafe version of {@link #next() next}. */
     public static long nnext(long struct) { return memGetAddress(struct + XrSceneSubmeshStateANDROID.NEXT); }
-    /** Unsafe version of {@link #submeshId}. */
+    /** Unsafe version of {@link #submeshId() submeshId}. */
     public static XrUuid nsubmeshId(long struct) { return XrUuid.create(struct + XrSceneSubmeshStateANDROID.SUBMESHID); }
-    /** Unsafe version of {@link #lastUpdatedTime}. */
+    /** Unsafe version of {@link #lastUpdatedTime() lastUpdatedTime}. */
     public static long nlastUpdatedTime(long struct) { return memGetLong(struct + XrSceneSubmeshStateANDROID.LASTUPDATEDTIME); }
-    /** Unsafe version of {@link #submeshPoseInBaseSpace}. */
+    /** Unsafe version of {@link #submeshPoseInBaseSpace() submeshPoseInBaseSpace}. */
     public static XrPosef nsubmeshPoseInBaseSpace(long struct) { return XrPosef.create(struct + XrSceneSubmeshStateANDROID.SUBMESHPOSEINBASESPACE); }
-    /** Unsafe version of {@link #bounds}. */
+    /** Unsafe version of {@link #bounds() bounds}. */
     public static XrExtent3Df nbounds(long struct) { return XrExtent3Df.create(struct + XrSceneSubmeshStateANDROID.BOUNDS); }
 
     /** Unsafe version of {@link #type(int) type}. */
@@ -339,16 +335,13 @@ public class XrSceneSubmeshStateANDROID extends Struct<XrSceneSubmeshStateANDROI
         }
 
         /** @return the value of the {@code type} field. */
-        @NativeType("XrStructureType")
-        public int type() { return XrSceneSubmeshStateANDROID.ntype(address()); }
+        public @NativeType("XrStructureType") int type() { return XrSceneSubmeshStateANDROID.ntype(address()); }
         /** @return the value of the {@code next} field. */
-        @NativeType("void *")
-        public long next() { return XrSceneSubmeshStateANDROID.nnext(address()); }
+        public @NativeType("void *") long next() { return XrSceneSubmeshStateANDROID.nnext(address()); }
         /** @return a {@link XrUuid} view of the {@code submeshId} field. */
         public XrUuid submeshId() { return XrSceneSubmeshStateANDROID.nsubmeshId(address()); }
         /** @return the value of the {@code lastUpdatedTime} field. */
-        @NativeType("XrTime")
-        public long lastUpdatedTime() { return XrSceneSubmeshStateANDROID.nlastUpdatedTime(address()); }
+        public @NativeType("XrTime") long lastUpdatedTime() { return XrSceneSubmeshStateANDROID.nlastUpdatedTime(address()); }
         /** @return a {@link XrPosef} view of the {@code submeshPoseInBaseSpace} field. */
         public XrPosef submeshPoseInBaseSpace() { return XrSceneSubmeshStateANDROID.nsubmeshPoseInBaseSpace(address()); }
         /** @return a {@link XrExtent3Df} view of the {@code bounds} field. */

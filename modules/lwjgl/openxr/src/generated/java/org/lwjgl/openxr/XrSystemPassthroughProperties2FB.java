@@ -13,7 +13,6 @@ import org.lwjgl.*;
 import org.lwjgl.system.*;
 
 import static org.lwjgl.system.MemoryUtil.*;
-import static org.lwjgl.system.MemoryStack.*;
 
 /**
  * <pre>{@code
@@ -38,7 +37,7 @@ public class XrSystemPassthroughProperties2FB extends Struct<XrSystemPassthrough
         CAPABILITIES;
 
     static {
-        Layout layout = __struct(
+        var layout = __struct(
             __member(4),
             __member(POINTER_SIZE),
             __member(8)
@@ -68,21 +67,19 @@ public class XrSystemPassthroughProperties2FB extends Struct<XrSystemPassthrough
      * <p>The created instance holds a strong reference to the container object.</p>
      */
     public XrSystemPassthroughProperties2FB(ByteBuffer container) {
-        super(memAddress(container), __checkContainer(container, SIZEOF));
+        __checkContainer(container, SIZEOF);
+        super(memAddress(container), container);
     }
 
     @Override
     public int sizeof() { return SIZEOF; }
 
     /** @return the value of the {@code type} field. */
-    @NativeType("XrStructureType")
-    public int type() { return ntype(address()); }
+    public @NativeType("XrStructureType") int type() { return ntype(address()); }
     /** @return the value of the {@code next} field. */
-    @NativeType("void const *")
-    public long next() { return nnext(address()); }
+    public @NativeType("void const *") long next() { return nnext(address()); }
     /** @return the value of the {@code capabilities} field. */
-    @NativeType("XrPassthroughCapabilityFlagsFB")
-    public long capabilities() { return ncapabilities(address()); }
+    public @NativeType("XrPassthroughCapabilityFlagsFB") long capabilities() { return ncapabilities(address()); }
 
     /** Sets the specified value to the {@code type} field. */
     public XrSystemPassthroughProperties2FB type(@NativeType("XrStructureType") int value) { ntype(address(), value); return this; }
@@ -98,7 +95,6 @@ public class XrSystemPassthroughProperties2FB extends Struct<XrSystemPassthrough
     ) {
         type(type);
         next(next);
-
         return this;
     }
 
@@ -128,7 +124,7 @@ public class XrSystemPassthroughProperties2FB extends Struct<XrSystemPassthrough
 
     /** Returns a new {@code XrSystemPassthroughProperties2FB} instance allocated with {@link BufferUtils}. */
     public static XrSystemPassthroughProperties2FB create() {
-        ByteBuffer container = BufferUtils.createByteBuffer(SIZEOF);
+        var container = BufferUtils.createByteBuffer(SIZEOF);
         return new XrSystemPassthroughProperties2FB(memAddress(container), container);
     }
 
@@ -166,7 +162,7 @@ public class XrSystemPassthroughProperties2FB extends Struct<XrSystemPassthrough
      * @param capacity the buffer capacity
      */
     public static XrSystemPassthroughProperties2FB.Buffer create(int capacity) {
-        ByteBuffer container = __create(capacity, SIZEOF);
+        var container = __create(capacity, SIZEOF);
         return new Buffer(memAddress(container), container, -1, 0, capacity, capacity);
     }
 
@@ -225,11 +221,11 @@ public class XrSystemPassthroughProperties2FB extends Struct<XrSystemPassthrough
 
     // -----------------------------------
 
-    /** Unsafe version of {@link #type}. */
+    /** Unsafe version of {@link #type() type}. */
     public static int ntype(long struct) { return memGetInt(struct + XrSystemPassthroughProperties2FB.TYPE); }
-    /** Unsafe version of {@link #next}. */
+    /** Unsafe version of {@link #next() next}. */
     public static long nnext(long struct) { return memGetAddress(struct + XrSystemPassthroughProperties2FB.NEXT); }
-    /** Unsafe version of {@link #capabilities}. */
+    /** Unsafe version of {@link #capabilities() capabilities}. */
     public static long ncapabilities(long struct) { return memGetLong(struct + XrSystemPassthroughProperties2FB.CAPABILITIES); }
 
     /** Unsafe version of {@link #type(int) type}. */
@@ -281,14 +277,11 @@ public class XrSystemPassthroughProperties2FB extends Struct<XrSystemPassthrough
         }
 
         /** @return the value of the {@code type} field. */
-        @NativeType("XrStructureType")
-        public int type() { return XrSystemPassthroughProperties2FB.ntype(address()); }
+        public @NativeType("XrStructureType") int type() { return XrSystemPassthroughProperties2FB.ntype(address()); }
         /** @return the value of the {@code next} field. */
-        @NativeType("void const *")
-        public long next() { return XrSystemPassthroughProperties2FB.nnext(address()); }
+        public @NativeType("void const *") long next() { return XrSystemPassthroughProperties2FB.nnext(address()); }
         /** @return the value of the {@code capabilities} field. */
-        @NativeType("XrPassthroughCapabilityFlagsFB")
-        public long capabilities() { return XrSystemPassthroughProperties2FB.ncapabilities(address()); }
+        public @NativeType("XrPassthroughCapabilityFlagsFB") long capabilities() { return XrSystemPassthroughProperties2FB.ncapabilities(address()); }
 
         /** Sets the specified value to the {@code type} field. */
         public XrSystemPassthroughProperties2FB.Buffer type(@NativeType("XrStructureType") int value) { XrSystemPassthroughProperties2FB.ntype(address(), value); return this; }

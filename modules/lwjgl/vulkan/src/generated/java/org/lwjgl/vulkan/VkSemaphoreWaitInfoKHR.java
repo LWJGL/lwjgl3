@@ -12,9 +12,7 @@ import java.nio.*;
 import org.lwjgl.*;
 import org.lwjgl.system.*;
 
-import static org.lwjgl.system.Checks.*;
 import static org.lwjgl.system.MemoryUtil.*;
-import static org.lwjgl.system.MemoryStack.*;
 
 /**
  * <pre>{@code
@@ -86,7 +84,6 @@ public class VkSemaphoreWaitInfoKHR extends VkSemaphoreWaitInfo {
         semaphoreCount(semaphoreCount);
         pSemaphores(pSemaphores);
         pValues(pValues);
-
         return this;
     }
 
@@ -116,7 +113,7 @@ public class VkSemaphoreWaitInfoKHR extends VkSemaphoreWaitInfo {
 
     /** Returns a new {@code VkSemaphoreWaitInfoKHR} instance allocated with {@link BufferUtils}. */
     public static VkSemaphoreWaitInfoKHR create() {
-        ByteBuffer container = BufferUtils.createByteBuffer(SIZEOF);
+        var container = BufferUtils.createByteBuffer(SIZEOF);
         return new VkSemaphoreWaitInfoKHR(memAddress(container), container);
     }
 
@@ -154,7 +151,7 @@ public class VkSemaphoreWaitInfoKHR extends VkSemaphoreWaitInfo {
      * @param capacity the buffer capacity
      */
     public static VkSemaphoreWaitInfoKHR.Buffer create(int capacity) {
-        ByteBuffer container = __create(capacity, SIZEOF);
+        var container = __create(capacity, SIZEOF);
         return new Buffer(memAddress(container), container, -1, 0, capacity, capacity);
     }
 

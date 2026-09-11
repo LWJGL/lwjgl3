@@ -7,15 +7,26 @@ package org.lwjgl.openxr;
 
 import org.jspecify.annotations.*;
 
+import java.lang.foreign.*;
 import java.nio.*;
 
 import org.lwjgl.system.*;
+import org.lwjgl.system.ffm.*;
 
 import static org.lwjgl.system.Checks.*;
-import static org.lwjgl.system.JNI.*;
 import static org.lwjgl.system.MemoryUtil.*;
+import static org.lwjgl.system.ffm.FFM.*;
 
 public class MSFTSceneUnderstandingSerialization {
+
+    public static final Binding $ = ffmGenerate(Binding.class, XR.LIBRARY_CONFIG);
+
+    @FFMFunctionAddress
+    @FFMPrefix("xr")
+    public interface Binding {
+        int DeserializeSceneMSFT(MemorySegment __functionAddress, @FFMPointer long sceneObserver, @FFMPointer long deserializeInfo);
+        int GetSerializedSceneFragmentDataMSFT(MemorySegment __functionAddress, @FFMPointer long scene, @FFMPointer long getInfo, @FFMUnsigned int countInput, @FFMPointer long readOutput, @FFMNullable @FFMPointer long buffer);
+    }
 
     public static final int XR_MSFT_scene_understanding_serialization_SPEC_VERSION = 2;
 
@@ -37,16 +48,12 @@ public class MSFTSceneUnderstandingSerialization {
 
     /** {@code XrResult xrDeserializeSceneMSFT(XrSceneObserverMSFT sceneObserver, XrSceneDeserializeInfoMSFT const * deserializeInfo)} */
     public static int nxrDeserializeSceneMSFT(XrSceneObserverMSFT sceneObserver, long deserializeInfo) {
-        long __functionAddress = sceneObserver.getCapabilities().xrDeserializeSceneMSFT;
-        if (CHECKS) {
-            check(__functionAddress);
-        }
-        return callPPI(sceneObserver.address(), deserializeInfo, __functionAddress);
+        var __functionAddress = sceneObserver.capabilities().xrDeserializeSceneMSFT;
+        return $.DeserializeSceneMSFT(__functionAddress, sceneObserver.address(), deserializeInfo);
     }
 
     /** {@code XrResult xrDeserializeSceneMSFT(XrSceneObserverMSFT sceneObserver, XrSceneDeserializeInfoMSFT const * deserializeInfo)} */
-    @NativeType("XrResult")
-    public static int xrDeserializeSceneMSFT(XrSceneObserverMSFT sceneObserver, @NativeType("XrSceneDeserializeInfoMSFT const *") XrSceneDeserializeInfoMSFT deserializeInfo) {
+    public static @NativeType("XrResult") int xrDeserializeSceneMSFT(XrSceneObserverMSFT sceneObserver, @NativeType("XrSceneDeserializeInfoMSFT const *") XrSceneDeserializeInfoMSFT deserializeInfo) {
         return nxrDeserializeSceneMSFT(sceneObserver, deserializeInfo.address());
     }
 
@@ -54,16 +61,12 @@ public class MSFTSceneUnderstandingSerialization {
 
     /** {@code XrResult xrGetSerializedSceneFragmentDataMSFT(XrSceneMSFT scene, XrSerializedSceneFragmentDataGetInfoMSFT const * getInfo, uint32_t countInput, uint32_t * readOutput, uint8_t * buffer)} */
     public static int nxrGetSerializedSceneFragmentDataMSFT(XrSceneMSFT scene, long getInfo, int countInput, long readOutput, long buffer) {
-        long __functionAddress = scene.getCapabilities().xrGetSerializedSceneFragmentDataMSFT;
-        if (CHECKS) {
-            check(__functionAddress);
-        }
-        return callPPPPI(scene.address(), getInfo, countInput, readOutput, buffer, __functionAddress);
+        var __functionAddress = scene.capabilities().xrGetSerializedSceneFragmentDataMSFT;
+        return $.GetSerializedSceneFragmentDataMSFT(__functionAddress, scene.address(), getInfo, countInput, readOutput, buffer);
     }
 
     /** {@code XrResult xrGetSerializedSceneFragmentDataMSFT(XrSceneMSFT scene, XrSerializedSceneFragmentDataGetInfoMSFT const * getInfo, uint32_t countInput, uint32_t * readOutput, uint8_t * buffer)} */
-    @NativeType("XrResult")
-    public static int xrGetSerializedSceneFragmentDataMSFT(XrSceneMSFT scene, @NativeType("XrSerializedSceneFragmentDataGetInfoMSFT const *") XrSerializedSceneFragmentDataGetInfoMSFT getInfo, @NativeType("uint32_t *") IntBuffer readOutput, @NativeType("uint8_t *") @Nullable ByteBuffer buffer) {
+    public static @NativeType("XrResult") int xrGetSerializedSceneFragmentDataMSFT(XrSceneMSFT scene, @NativeType("XrSerializedSceneFragmentDataGetInfoMSFT const *") XrSerializedSceneFragmentDataGetInfoMSFT getInfo, @NativeType("uint32_t *") IntBuffer readOutput, @Nullable @NativeType("uint8_t *") ByteBuffer buffer) {
         if (CHECKS) {
             check(readOutput, 1);
         }

@@ -11,11 +11,9 @@ import java.nio.*;
 
 import org.lwjgl.*;
 import org.lwjgl.system.*;
+import org.lwjgl.system.windows.*;
 
 import static org.lwjgl.system.MemoryUtil.*;
-import static org.lwjgl.system.MemoryStack.*;
-
-import org.lwjgl.system.windows.*;
 
 /**
  * <pre><code>
@@ -46,7 +44,7 @@ public class GPU_DEVICE extends Struct<GPU_DEVICE> implements NativeResource {
     static {
         RECT.createSafe(NULL);
 
-        Layout layout = __struct(
+        var layout = __struct(
             __member(4),
             __array(1, 32),
             __array(1, 128),
@@ -80,30 +78,25 @@ public class GPU_DEVICE extends Struct<GPU_DEVICE> implements NativeResource {
      * <p>The created instance holds a strong reference to the container object.</p>
      */
     public GPU_DEVICE(ByteBuffer container) {
-        super(memAddress(container), __checkContainer(container, SIZEOF));
+        __checkContainer(container, SIZEOF);
+        super(memAddress(container), container);
     }
 
     @Override
     public int sizeof() { return SIZEOF; }
 
     /** @return the value of the {@code cb} field. */
-    @NativeType("DWORD")
-    public int cb() { return ncb(address()); }
+    public @NativeType("DWORD") int cb() { return ncb(address()); }
     /** @return a {@link ByteBuffer} view of the {@code DeviceName} field. */
-    @NativeType("CHAR[32]")
-    public ByteBuffer DeviceName() { return nDeviceName(address()); }
+    public @NativeType("CHAR[32]") ByteBuffer DeviceName() { return nDeviceName(address()); }
     /** @return the null-terminated string stored in the {@code DeviceName} field. */
-    @NativeType("CHAR[32]")
-    public String DeviceNameString() { return nDeviceNameString(address()); }
+    public @NativeType("CHAR[32]") String DeviceNameString() { return nDeviceNameString(address()); }
     /** @return a {@link ByteBuffer} view of the {@code DeviceString} field. */
-    @NativeType("CHAR[128]")
-    public ByteBuffer DeviceString() { return nDeviceString(address()); }
+    public @NativeType("CHAR[128]") ByteBuffer DeviceString() { return nDeviceString(address()); }
     /** @return the null-terminated string stored in the {@code DeviceString} field. */
-    @NativeType("CHAR[128]")
-    public String DeviceStringString() { return nDeviceStringString(address()); }
+    public @NativeType("CHAR[128]") String DeviceStringString() { return nDeviceStringString(address()); }
     /** @return the value of the {@code Flags} field. */
-    @NativeType("DWORD")
-    public int Flags() { return nFlags(address()); }
+    public @NativeType("DWORD") int Flags() { return nFlags(address()); }
     /** @return a {@link RECT} view of the {@code rcVirtualScreen} field. */
     public RECT rcVirtualScreen() { return nrcVirtualScreen(address()); }
 
@@ -121,7 +114,7 @@ public class GPU_DEVICE extends Struct<GPU_DEVICE> implements NativeResource {
 
     /** Returns a new {@code GPU_DEVICE} instance allocated with {@link BufferUtils}. */
     public static GPU_DEVICE create() {
-        ByteBuffer container = BufferUtils.createByteBuffer(SIZEOF);
+        var container = BufferUtils.createByteBuffer(SIZEOF);
         return new GPU_DEVICE(memAddress(container), container);
     }
 
@@ -159,7 +152,7 @@ public class GPU_DEVICE extends Struct<GPU_DEVICE> implements NativeResource {
      * @param capacity the buffer capacity
      */
     public static GPU_DEVICE.Buffer create(int capacity) {
-        ByteBuffer container = __create(capacity, SIZEOF);
+        var container = __create(capacity, SIZEOF);
         return new Buffer(memAddress(container), container, -1, 0, capacity, capacity);
     }
 
@@ -218,19 +211,19 @@ public class GPU_DEVICE extends Struct<GPU_DEVICE> implements NativeResource {
 
     // -----------------------------------
 
-    /** Unsafe version of {@link #cb}. */
+    /** Unsafe version of {@link #cb() cb}. */
     public static int ncb(long struct) { return memGetInt(struct + GPU_DEVICE.CB); }
-    /** Unsafe version of {@link #DeviceName}. */
+    /** Unsafe version of {@link #DeviceName() DeviceName}. */
     public static ByteBuffer nDeviceName(long struct) { return memByteBuffer(struct + GPU_DEVICE.DEVICENAME, 32); }
-    /** Unsafe version of {@link #DeviceNameString}. */
+    /** Unsafe version of {@link #DeviceNameString() DeviceNameString}. */
     public static String nDeviceNameString(long struct) { return memASCII(struct + GPU_DEVICE.DEVICENAME); }
-    /** Unsafe version of {@link #DeviceString}. */
+    /** Unsafe version of {@link #DeviceString() DeviceString}. */
     public static ByteBuffer nDeviceString(long struct) { return memByteBuffer(struct + GPU_DEVICE.DEVICESTRING, 128); }
-    /** Unsafe version of {@link #DeviceStringString}. */
+    /** Unsafe version of {@link #DeviceStringString() DeviceStringString}. */
     public static String nDeviceStringString(long struct) { return memASCII(struct + GPU_DEVICE.DEVICESTRING); }
-    /** Unsafe version of {@link #Flags}. */
+    /** Unsafe version of {@link #Flags() Flags}. */
     public static int nFlags(long struct) { return memGetInt(struct + GPU_DEVICE.FLAGS); }
-    /** Unsafe version of {@link #rcVirtualScreen}. */
+    /** Unsafe version of {@link #rcVirtualScreen() rcVirtualScreen}. */
     public static RECT nrcVirtualScreen(long struct) { return RECT.create(struct + GPU_DEVICE.RCVIRTUALSCREEN); }
 
     // -----------------------------------
@@ -277,23 +270,17 @@ public class GPU_DEVICE extends Struct<GPU_DEVICE> implements NativeResource {
         }
 
         /** @return the value of the {@code cb} field. */
-        @NativeType("DWORD")
-        public int cb() { return GPU_DEVICE.ncb(address()); }
+        public @NativeType("DWORD") int cb() { return GPU_DEVICE.ncb(address()); }
         /** @return a {@link ByteBuffer} view of the {@code DeviceName} field. */
-        @NativeType("CHAR[32]")
-        public ByteBuffer DeviceName() { return GPU_DEVICE.nDeviceName(address()); }
+        public @NativeType("CHAR[32]") ByteBuffer DeviceName() { return GPU_DEVICE.nDeviceName(address()); }
         /** @return the null-terminated string stored in the {@code DeviceName} field. */
-        @NativeType("CHAR[32]")
-        public String DeviceNameString() { return GPU_DEVICE.nDeviceNameString(address()); }
+        public @NativeType("CHAR[32]") String DeviceNameString() { return GPU_DEVICE.nDeviceNameString(address()); }
         /** @return a {@link ByteBuffer} view of the {@code DeviceString} field. */
-        @NativeType("CHAR[128]")
-        public ByteBuffer DeviceString() { return GPU_DEVICE.nDeviceString(address()); }
+        public @NativeType("CHAR[128]") ByteBuffer DeviceString() { return GPU_DEVICE.nDeviceString(address()); }
         /** @return the null-terminated string stored in the {@code DeviceString} field. */
-        @NativeType("CHAR[128]")
-        public String DeviceStringString() { return GPU_DEVICE.nDeviceStringString(address()); }
+        public @NativeType("CHAR[128]") String DeviceStringString() { return GPU_DEVICE.nDeviceStringString(address()); }
         /** @return the value of the {@code Flags} field. */
-        @NativeType("DWORD")
-        public int Flags() { return GPU_DEVICE.nFlags(address()); }
+        public @NativeType("DWORD") int Flags() { return GPU_DEVICE.nFlags(address()); }
         /** @return a {@link RECT} view of the {@code rcVirtualScreen} field. */
         public RECT rcVirtualScreen() { return GPU_DEVICE.nrcVirtualScreen(address()); }
 

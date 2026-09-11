@@ -10,82 +10,80 @@ import org.jspecify.annotations.*;
 import java.nio.*;
 
 import org.lwjgl.*;
-
 import org.lwjgl.system.*;
+import org.lwjgl.system.ffm.*;
 
 import static org.lwjgl.system.APIUtil.*;
 import static org.lwjgl.system.Checks.*;
-import static org.lwjgl.system.JNI.*;
 import static org.lwjgl.system.MemoryStack.*;
 import static org.lwjgl.system.MemoryUtil.*;
+import static org.lwjgl.system.ffm.FFM.*;
 
 public class SPV {
 
     private static final SharedLibrary SHADERC = Library.loadNative(SPV.class, "org.lwjgl.shaderc", Configuration.SPIRV_TOOLS_LIBRARY_NAME, Shaderc::getLibrary);
 
-    /** Contains the function pointers loaded from the shaderc {@link SharedLibrary}. */
-    public static final class Functions {
+    static final FFMConfig LIBRARY_CONFIG = apiGetFFMConfig(SHADERC, Shaderc.LazyInit.BINDER_CONFIG);
 
-        private Functions() {}
+    public static final Binding $ = ffmGenerate(Binding.class, LIBRARY_CONFIG);
 
-        /** Function address. */
-        public static final long
-            SoftwareVersionString                          = apiGetFunctionAddress(SHADERC, "spvSoftwareVersionString"),
-            SoftwareVersionDetailsString                   = apiGetFunctionAddress(SHADERC, "spvSoftwareVersionDetailsString"),
-            TargetEnvDescription                           = apiGetFunctionAddress(SHADERC, "spvTargetEnvDescription"),
-            ParseTargetEnv                                 = apiGetFunctionAddress(SHADERC, "spvParseTargetEnv"),
-            ParseVulkanEnv                                 = apiGetFunctionAddress(SHADERC, "spvParseVulkanEnv"),
-            ContextCreate                                  = apiGetFunctionAddress(SHADERC, "spvContextCreate"),
-            ContextDestroy                                 = apiGetFunctionAddress(SHADERC, "spvContextDestroy"),
-            ValidatorOptionsCreate                         = apiGetFunctionAddress(SHADERC, "spvValidatorOptionsCreate"),
-            ValidatorOptionsDestroy                        = apiGetFunctionAddress(SHADERC, "spvValidatorOptionsDestroy"),
-            ValidatorOptionsSetUniversalLimit              = apiGetFunctionAddress(SHADERC, "spvValidatorOptionsSetUniversalLimit"),
-            ValidatorOptionsSetRelaxStoreStruct            = apiGetFunctionAddress(SHADERC, "spvValidatorOptionsSetRelaxStoreStruct"),
-            ValidatorOptionsSetRelaxLogicalPointer         = apiGetFunctionAddress(SHADERC, "spvValidatorOptionsSetRelaxLogicalPointer"),
-            ValidatorOptionsSetBeforeHlslLegalization      = apiGetFunctionAddress(SHADERC, "spvValidatorOptionsSetBeforeHlslLegalization"),
-            ValidatorOptionsSetRelaxBlockLayout            = apiGetFunctionAddress(SHADERC, "spvValidatorOptionsSetRelaxBlockLayout"),
-            ValidatorOptionsSetUniformBufferStandardLayout = apiGetFunctionAddress(SHADERC, "spvValidatorOptionsSetUniformBufferStandardLayout"),
-            ValidatorOptionsSetScalarBlockLayout           = apiGetFunctionAddress(SHADERC, "spvValidatorOptionsSetScalarBlockLayout"),
-            ValidatorOptionsSetWorkgroupScalarBlockLayout  = apiGetFunctionAddress(SHADERC, "spvValidatorOptionsSetWorkgroupScalarBlockLayout"),
-            ValidatorOptionsSetSkipBlockLayout             = apiGetFunctionAddress(SHADERC, "spvValidatorOptionsSetSkipBlockLayout"),
-            ValidatorOptionsSetAllowLocalSizeId            = apiGetFunctionAddress(SHADERC, "spvValidatorOptionsSetAllowLocalSizeId"),
-            ValidatorOptionsSetAllowOffsetTextureOperand   = apiGetFunctionAddress(SHADERC, "spvValidatorOptionsSetAllowOffsetTextureOperand"),
-            ValidatorOptionsSetAllowVulkan32BitBitwise     = apiGetFunctionAddress(SHADERC, "spvValidatorOptionsSetAllowVulkan32BitBitwise"),
-            ValidatorOptionsSetFriendlyNames               = apiGetFunctionAddress(SHADERC, "spvValidatorOptionsSetFriendlyNames"),
-            OptimizerOptionsCreate                         = apiGetFunctionAddress(SHADERC, "spvOptimizerOptionsCreate"),
-            OptimizerOptionsDestroy                        = apiGetFunctionAddress(SHADERC, "spvOptimizerOptionsDestroy"),
-            OptimizerOptionsSetRunValidator                = apiGetFunctionAddress(SHADERC, "spvOptimizerOptionsSetRunValidator"),
-            OptimizerOptionsSetValidatorOptions            = apiGetFunctionAddress(SHADERC, "spvOptimizerOptionsSetValidatorOptions"),
-            OptimizerOptionsSetMaxIdBound                  = apiGetFunctionAddress(SHADERC, "spvOptimizerOptionsSetMaxIdBound"),
-            OptimizerOptionsSetPreserveBindings            = apiGetFunctionAddress(SHADERC, "spvOptimizerOptionsSetPreserveBindings"),
-            OptimizerOptionsSetPreserveSpecConstants       = apiGetFunctionAddress(SHADERC, "spvOptimizerOptionsSetPreserveSpecConstants"),
-            ReducerOptionsCreate                           = apiGetFunctionAddress(SHADERC, "spvReducerOptionsCreate"),
-            ReducerOptionsDestroy                          = apiGetFunctionAddress(SHADERC, "spvReducerOptionsDestroy"),
-            ReducerOptionsSetStepLimit                     = apiGetFunctionAddress(SHADERC, "spvReducerOptionsSetStepLimit"),
-            ReducerOptionsSetFailOnValidationError         = apiGetFunctionAddress(SHADERC, "spvReducerOptionsSetFailOnValidationError"),
-            ReducerOptionsSetTargetFunction                = apiGetFunctionAddress(SHADERC, "spvReducerOptionsSetTargetFunction"),
-            FuzzerOptionsCreate                            = apiGetFunctionAddress(SHADERC, "spvFuzzerOptionsCreate"),
-            FuzzerOptionsDestroy                           = apiGetFunctionAddress(SHADERC, "spvFuzzerOptionsDestroy"),
-            FuzzerOptionsEnableReplayValidation            = apiGetFunctionAddress(SHADERC, "spvFuzzerOptionsEnableReplayValidation"),
-            FuzzerOptionsSetRandomSeed                     = apiGetFunctionAddress(SHADERC, "spvFuzzerOptionsSetRandomSeed"),
-            FuzzerOptionsSetReplayRange                    = apiGetFunctionAddress(SHADERC, "spvFuzzerOptionsSetReplayRange"),
-            FuzzerOptionsSetShrinkerStepLimit              = apiGetFunctionAddress(SHADERC, "spvFuzzerOptionsSetShrinkerStepLimit"),
-            FuzzerOptionsEnableFuzzerPassValidation        = apiGetFunctionAddress(SHADERC, "spvFuzzerOptionsEnableFuzzerPassValidation"),
-            FuzzerOptionsEnableAllPasses                   = apiGetFunctionAddress(SHADERC, "spvFuzzerOptionsEnableAllPasses"),
-            TextToBinary                                   = apiGetFunctionAddress(SHADERC, "spvTextToBinary"),
-            TextToBinaryWithOptions                        = apiGetFunctionAddress(SHADERC, "spvTextToBinaryWithOptions"),
-            TextDestroy                                    = apiGetFunctionAddress(SHADERC, "spvTextDestroy"),
-            BinaryToText                                   = apiGetFunctionAddress(SHADERC, "spvBinaryToText"),
-            BinaryDestroy                                  = apiGetFunctionAddress(SHADERC, "spvBinaryDestroy"),
-            Validate                                       = apiGetFunctionAddress(SHADERC, "spvValidate"),
-            ValidateWithOptions                            = apiGetFunctionAddress(SHADERC, "spvValidateWithOptions"),
-            ValidateBinary                                 = apiGetFunctionAddress(SHADERC, "spvValidateBinary"),
-            DiagnosticCreate                               = apiGetFunctionAddress(SHADERC, "spvDiagnosticCreate"),
-            DiagnosticDestroy                              = apiGetFunctionAddress(SHADERC, "spvDiagnosticDestroy"),
-            DiagnosticPrint                                = apiGetFunctionAddress(SHADERC, "spvDiagnosticPrint"),
-            OpcodeString                                   = apiGetFunctionAddress(SHADERC, "spvOpcodeString"),
-            BinaryParse                                    = apiGetFunctionAddress(SHADERC, "spvBinaryParse");
-
+    @FFMPrefix("spv")
+    public interface Binding {
+        @FFMPointer long SoftwareVersionString();
+        @FFMPointer long SoftwareVersionDetailsString();
+        @FFMPointer long TargetEnvDescription(@FFMUnsigned int env);
+        boolean ParseTargetEnv(@FFMPointer long s, @FFMPointer long env);
+        boolean ParseVulkanEnv(@FFMUnsigned int vulkan_ver, @FFMUnsigned int spirv_ver, @FFMPointer long env);
+        @FFMPointer long ContextCreate(@FFMUnsigned int env);
+        void ContextDestroy(@FFMPointer long context);
+        @FFMPointer long ValidatorOptionsCreate();
+        void ValidatorOptionsDestroy(@FFMPointer long options);
+        void ValidatorOptionsSetUniversalLimit(@FFMPointer long options, @FFMUnsigned int limit_type, @FFMUnsigned int limit);
+        void ValidatorOptionsSetRelaxStoreStruct(@FFMPointer long options, boolean val);
+        void ValidatorOptionsSetRelaxLogicalPointer(@FFMPointer long options, boolean val);
+        void ValidatorOptionsSetBeforeHlslLegalization(@FFMPointer long options, boolean val);
+        void ValidatorOptionsSetRelaxBlockLayout(@FFMPointer long options, boolean val);
+        void ValidatorOptionsSetUniformBufferStandardLayout(@FFMPointer long options, boolean val);
+        void ValidatorOptionsSetScalarBlockLayout(@FFMPointer long options, boolean val);
+        void ValidatorOptionsSetWorkgroupScalarBlockLayout(@FFMPointer long options, boolean val);
+        void ValidatorOptionsSetSkipBlockLayout(@FFMPointer long options, boolean val);
+        void ValidatorOptionsSetAllowLocalSizeId(@FFMPointer long options, boolean val);
+        void ValidatorOptionsSetAllowOffsetTextureOperand(@FFMPointer long options, boolean val);
+        void ValidatorOptionsSetAllowVulkan32BitBitwise(@FFMPointer long options, boolean val);
+        void ValidatorOptionsSetFriendlyNames(@FFMPointer long options, boolean val);
+        @FFMPointer long OptimizerOptionsCreate();
+        void OptimizerOptionsDestroy(@FFMPointer long options);
+        void OptimizerOptionsSetRunValidator(@FFMPointer long options, boolean val);
+        void OptimizerOptionsSetValidatorOptions(@FFMPointer long options, @FFMPointer long val);
+        void OptimizerOptionsSetMaxIdBound(@FFMPointer long options, @FFMUnsigned int val);
+        void OptimizerOptionsSetPreserveBindings(@FFMPointer long options, boolean val);
+        void OptimizerOptionsSetPreserveSpecConstants(@FFMPointer long options, boolean val);
+        @FFMPointer long ReducerOptionsCreate();
+        void ReducerOptionsDestroy(@FFMPointer long options);
+        void ReducerOptionsSetStepLimit(@FFMPointer long options, @FFMUnsigned int step_limit);
+        void ReducerOptionsSetFailOnValidationError(@FFMPointer long options, boolean fail_on_validation_error);
+        void ReducerOptionsSetTargetFunction(@FFMPointer long options, @FFMUnsigned int target_function);
+        @FFMPointer long FuzzerOptionsCreate();
+        void FuzzerOptionsDestroy(@FFMPointer long options);
+        void FuzzerOptionsEnableReplayValidation(@FFMPointer long options);
+        void FuzzerOptionsSetRandomSeed(@FFMPointer long options, @FFMUnsigned int seed);
+        void FuzzerOptionsSetReplayRange(@FFMPointer long options, int replay_range);
+        void FuzzerOptionsSetShrinkerStepLimit(@FFMPointer long options, @FFMUnsigned int shrinker_step_limit);
+        void FuzzerOptionsEnableFuzzerPassValidation(@FFMPointer long options);
+        void FuzzerOptionsEnableAllPasses(@FFMPointer long options);
+        int TextToBinary(@FFMPointer long context, @FFMPointer long text, long length, @FFMPointer long binary, @FFMNullable @FFMPointer long diagnostic);
+        int TextToBinaryWithOptions(@FFMPointer long context, @FFMPointer long text, long length, @FFMUnsigned int options, @FFMPointer long binary, @FFMNullable @FFMPointer long diagnostic);
+        void TextDestroy(@FFMNullable @FFMPointer long text);
+        int BinaryToText(@FFMPointer long context, @FFMPointer long binary, long word_count, @FFMUnsigned int options, @FFMPointer long text, @FFMNullable @FFMPointer long diagnostic);
+        void BinaryDestroy(@FFMPointer long binary);
+        int Validate(@FFMPointer long context, @FFMPointer long binary, @FFMNullable @FFMPointer long diagnostic);
+        int ValidateWithOptions(@FFMPointer long context, @FFMPointer long options, @FFMPointer long binary, @FFMNullable @FFMPointer long diagnostic);
+        int ValidateBinary(@FFMPointer long context, @FFMPointer long words, long num_words, @FFMNullable @FFMPointer long diagnostic);
+        @FFMPointer long DiagnosticCreate(@FFMPointer long position, @FFMPointer long message);
+        void DiagnosticDestroy(@FFMPointer long diagnostic);
+        int DiagnosticPrint(@FFMPointer long diagnostic);
+        @FFMPointer long OpcodeString(@FFMUnsigned int opcode);
+        int BinaryParse(@FFMPointer long context, @FFMNullable @FFMPointer long user_data, @FFMPointer long words, long num_words, @FFMNullable @FFMPointer long parse_header, @FFMNullable @FFMPointer long parse_instruction, @FFMNullable @FFMPointer long diagnostic);
     }
 
     /** Returns the shaderc {@link SharedLibrary}. */
@@ -346,77 +344,49 @@ public class SPV {
     // --- [ spvSoftwareVersionString ] ---
 
     /** {@code char const * spvSoftwareVersionString(void)} */
-    public static long nspvSoftwareVersionString() {
-        long __functionAddress = Functions.SoftwareVersionString;
-        return invokeP(__functionAddress);
-    }
-
-    /** {@code char const * spvSoftwareVersionString(void)} */
-    @NativeType("char const *")
-    public static @Nullable String spvSoftwareVersionString() {
-        long __result = nspvSoftwareVersionString();
+    public static @Nullable @NativeType("char const *") String spvSoftwareVersionString() {
+        var __result = $.SoftwareVersionString();
         return memASCIISafe(__result);
     }
 
     // --- [ spvSoftwareVersionDetailsString ] ---
 
     /** {@code char const * spvSoftwareVersionDetailsString(void)} */
-    public static long nspvSoftwareVersionDetailsString() {
-        long __functionAddress = Functions.SoftwareVersionDetailsString;
-        return invokeP(__functionAddress);
-    }
-
-    /** {@code char const * spvSoftwareVersionDetailsString(void)} */
-    @NativeType("char const *")
-    public static @Nullable String spvSoftwareVersionDetailsString() {
-        long __result = nspvSoftwareVersionDetailsString();
+    public static @Nullable @NativeType("char const *") String spvSoftwareVersionDetailsString() {
+        var __result = $.SoftwareVersionDetailsString();
         return memASCIISafe(__result);
     }
 
     // --- [ spvTargetEnvDescription ] ---
 
     /** {@code char const * spvTargetEnvDescription(spv_target_env env)} */
-    public static long nspvTargetEnvDescription(int env) {
-        long __functionAddress = Functions.TargetEnvDescription;
-        return invokeP(env, __functionAddress);
-    }
-
-    /** {@code char const * spvTargetEnvDescription(spv_target_env env)} */
-    @NativeType("char const *")
-    public static @Nullable String spvTargetEnvDescription(@NativeType("spv_target_env") int env) {
-        long __result = nspvTargetEnvDescription(env);
+    public static @Nullable @NativeType("char const *") String spvTargetEnvDescription(@NativeType("spv_target_env") int env) {
+        var __result = $.TargetEnvDescription(env);
         return memASCIISafe(__result);
     }
 
     // --- [ spvParseTargetEnv ] ---
 
     /** {@code bool spvParseTargetEnv(char const * s, spv_target_env * env)} */
-    public static boolean nspvParseTargetEnv(long s, long env) {
-        long __functionAddress = Functions.ParseTargetEnv;
-        return invokePPZ(s, env, __functionAddress);
-    }
-
-    /** {@code bool spvParseTargetEnv(char const * s, spv_target_env * env)} */
-    @NativeType("bool")
-    public static boolean spvParseTargetEnv(@NativeType("char const *") ByteBuffer s, @NativeType("spv_target_env *") IntBuffer env) {
+    public static @NativeType("bool") boolean spvParseTargetEnv(@NativeType("char const *") ByteBuffer s, @NativeType("spv_target_env *") IntBuffer env) {
         if (CHECKS) {
             checkNT1(s);
             check(env, 1);
         }
-        return nspvParseTargetEnv(memAddress(s), memAddress(env));
+        return $.ParseTargetEnv(memAddress(s), memAddress(env));
     }
 
     /** {@code bool spvParseTargetEnv(char const * s, spv_target_env * env)} */
-    @NativeType("bool")
-    public static boolean spvParseTargetEnv(@NativeType("char const *") CharSequence s, @NativeType("spv_target_env *") IntBuffer env) {
+    public static @NativeType("bool") boolean spvParseTargetEnv(@NativeType("char const *") CharSequence s, @NativeType("spv_target_env *") IntBuffer env) {
         if (CHECKS) {
             check(env, 1);
         }
-        MemoryStack stack = stackGet(); int stackPointer = stack.getPointer();
+        var stack = stackGet();
+        var stackPointer = stack.getPointer();
         try {
             stack.nASCII(s, true);
-            long sEncoded = stack.getPointerAddress();
-            return nspvParseTargetEnv(sEncoded, memAddress(env));
+            var sEncoded = stack.getPointerAddress();
+            return $.ParseTargetEnv(sEncoded, memAddress(env));
         } finally {
             stack.setPointer(stackPointer);
         }
@@ -425,451 +395,295 @@ public class SPV {
     // --- [ spvParseVulkanEnv ] ---
 
     /** {@code bool spvParseVulkanEnv(uint32_t vulkan_ver, uint32_t spirv_ver, spv_target_env * env)} */
-    public static boolean nspvParseVulkanEnv(int vulkan_ver, int spirv_ver, long env) {
-        long __functionAddress = Functions.ParseVulkanEnv;
-        return invokePZ(vulkan_ver, spirv_ver, env, __functionAddress);
-    }
-
-    /** {@code bool spvParseVulkanEnv(uint32_t vulkan_ver, uint32_t spirv_ver, spv_target_env * env)} */
-    @NativeType("bool")
-    public static boolean spvParseVulkanEnv(@NativeType("uint32_t") int vulkan_ver, @NativeType("uint32_t") int spirv_ver, @NativeType("spv_target_env *") IntBuffer env) {
+    public static @NativeType("bool") boolean spvParseVulkanEnv(@NativeType("uint32_t") int vulkan_ver, @NativeType("uint32_t") int spirv_ver, @NativeType("spv_target_env *") IntBuffer env) {
         if (CHECKS) {
             check(env, 1);
         }
-        return nspvParseVulkanEnv(vulkan_ver, spirv_ver, memAddress(env));
+        return $.ParseVulkanEnv(vulkan_ver, spirv_ver, memAddress(env));
     }
 
     // --- [ spvContextCreate ] ---
 
     /** {@code spv_context spvContextCreate(spv_target_env env)} */
-    @NativeType("spv_context")
-    public static long spvContextCreate(@NativeType("spv_target_env") int env) {
-        long __functionAddress = Functions.ContextCreate;
-        return invokeP(env, __functionAddress);
+    public static @NativeType("spv_context") long spvContextCreate(@NativeType("spv_target_env") int env) {
+        return $.ContextCreate(env);
     }
 
     // --- [ spvContextDestroy ] ---
 
     /** {@code void spvContextDestroy(spv_context context)} */
     public static void spvContextDestroy(@NativeType("spv_context") long context) {
-        long __functionAddress = Functions.ContextDestroy;
-        if (CHECKS) {
-            check(context);
-        }
-        invokePV(context, __functionAddress);
+        $.ContextDestroy(context);
     }
 
     // --- [ spvValidatorOptionsCreate ] ---
 
     /** {@code spv_validator_options spvValidatorOptionsCreate(void)} */
-    @NativeType("spv_validator_options")
-    public static long spvValidatorOptionsCreate() {
-        long __functionAddress = Functions.ValidatorOptionsCreate;
-        return invokeP(__functionAddress);
+    public static @NativeType("spv_validator_options") long spvValidatorOptionsCreate() {
+        return $.ValidatorOptionsCreate();
     }
 
     // --- [ spvValidatorOptionsDestroy ] ---
 
     /** {@code void spvValidatorOptionsDestroy(spv_validator_options options)} */
     public static void spvValidatorOptionsDestroy(@NativeType("spv_validator_options") long options) {
-        long __functionAddress = Functions.ValidatorOptionsDestroy;
-        if (CHECKS) {
-            check(options);
-        }
-        invokePV(options, __functionAddress);
+        $.ValidatorOptionsDestroy(options);
     }
 
     // --- [ spvValidatorOptionsSetUniversalLimit ] ---
 
     /** {@code void spvValidatorOptionsSetUniversalLimit(spv_validator_options options, spv_validator_limit limit_type, uint32_t limit)} */
     public static void spvValidatorOptionsSetUniversalLimit(@NativeType("spv_validator_options") long options, @NativeType("spv_validator_limit") int limit_type, @NativeType("uint32_t") int limit) {
-        long __functionAddress = Functions.ValidatorOptionsSetUniversalLimit;
-        if (CHECKS) {
-            check(options);
-        }
-        invokePV(options, limit_type, limit, __functionAddress);
+        $.ValidatorOptionsSetUniversalLimit(options, limit_type, limit);
     }
 
     // --- [ spvValidatorOptionsSetRelaxStoreStruct ] ---
 
     /** {@code void spvValidatorOptionsSetRelaxStoreStruct(spv_validator_options options, bool val)} */
     public static void spvValidatorOptionsSetRelaxStoreStruct(@NativeType("spv_validator_options") long options, @NativeType("bool") boolean val) {
-        long __functionAddress = Functions.ValidatorOptionsSetRelaxStoreStruct;
-        if (CHECKS) {
-            check(options);
-        }
-        invokePV(options, val, __functionAddress);
+        $.ValidatorOptionsSetRelaxStoreStruct(options, val);
     }
 
     // --- [ spvValidatorOptionsSetRelaxLogicalPointer ] ---
 
     /** {@code void spvValidatorOptionsSetRelaxLogicalPointer(spv_validator_options options, bool val)} */
     public static void spvValidatorOptionsSetRelaxLogicalPointer(@NativeType("spv_validator_options") long options, @NativeType("bool") boolean val) {
-        long __functionAddress = Functions.ValidatorOptionsSetRelaxLogicalPointer;
-        if (CHECKS) {
-            check(options);
-        }
-        invokePV(options, val, __functionAddress);
+        $.ValidatorOptionsSetRelaxLogicalPointer(options, val);
     }
 
     // --- [ spvValidatorOptionsSetBeforeHlslLegalization ] ---
 
     /** {@code void spvValidatorOptionsSetBeforeHlslLegalization(spv_validator_options options, bool val)} */
     public static void spvValidatorOptionsSetBeforeHlslLegalization(@NativeType("spv_validator_options") long options, @NativeType("bool") boolean val) {
-        long __functionAddress = Functions.ValidatorOptionsSetBeforeHlslLegalization;
-        if (CHECKS) {
-            check(options);
-        }
-        invokePV(options, val, __functionAddress);
+        $.ValidatorOptionsSetBeforeHlslLegalization(options, val);
     }
 
     // --- [ spvValidatorOptionsSetRelaxBlockLayout ] ---
 
     /** {@code void spvValidatorOptionsSetRelaxBlockLayout(spv_validator_options options, bool val)} */
     public static void spvValidatorOptionsSetRelaxBlockLayout(@NativeType("spv_validator_options") long options, @NativeType("bool") boolean val) {
-        long __functionAddress = Functions.ValidatorOptionsSetRelaxBlockLayout;
-        if (CHECKS) {
-            check(options);
-        }
-        invokePV(options, val, __functionAddress);
+        $.ValidatorOptionsSetRelaxBlockLayout(options, val);
     }
 
     // --- [ spvValidatorOptionsSetUniformBufferStandardLayout ] ---
 
     /** {@code void spvValidatorOptionsSetUniformBufferStandardLayout(spv_validator_options options, bool val)} */
     public static void spvValidatorOptionsSetUniformBufferStandardLayout(@NativeType("spv_validator_options") long options, @NativeType("bool") boolean val) {
-        long __functionAddress = Functions.ValidatorOptionsSetUniformBufferStandardLayout;
-        if (CHECKS) {
-            check(options);
-        }
-        invokePV(options, val, __functionAddress);
+        $.ValidatorOptionsSetUniformBufferStandardLayout(options, val);
     }
 
     // --- [ spvValidatorOptionsSetScalarBlockLayout ] ---
 
     /** {@code void spvValidatorOptionsSetScalarBlockLayout(spv_validator_options options, bool val)} */
     public static void spvValidatorOptionsSetScalarBlockLayout(@NativeType("spv_validator_options") long options, @NativeType("bool") boolean val) {
-        long __functionAddress = Functions.ValidatorOptionsSetScalarBlockLayout;
-        if (CHECKS) {
-            check(options);
-        }
-        invokePV(options, val, __functionAddress);
+        $.ValidatorOptionsSetScalarBlockLayout(options, val);
     }
 
     // --- [ spvValidatorOptionsSetWorkgroupScalarBlockLayout ] ---
 
     /** {@code void spvValidatorOptionsSetWorkgroupScalarBlockLayout(spv_validator_options options, bool val)} */
     public static void spvValidatorOptionsSetWorkgroupScalarBlockLayout(@NativeType("spv_validator_options") long options, @NativeType("bool") boolean val) {
-        long __functionAddress = Functions.ValidatorOptionsSetWorkgroupScalarBlockLayout;
-        if (CHECKS) {
-            check(options);
-        }
-        invokePV(options, val, __functionAddress);
+        $.ValidatorOptionsSetWorkgroupScalarBlockLayout(options, val);
     }
 
     // --- [ spvValidatorOptionsSetSkipBlockLayout ] ---
 
     /** {@code void spvValidatorOptionsSetSkipBlockLayout(spv_validator_options options, bool val)} */
     public static void spvValidatorOptionsSetSkipBlockLayout(@NativeType("spv_validator_options") long options, @NativeType("bool") boolean val) {
-        long __functionAddress = Functions.ValidatorOptionsSetSkipBlockLayout;
-        if (CHECKS) {
-            check(options);
-        }
-        invokePV(options, val, __functionAddress);
+        $.ValidatorOptionsSetSkipBlockLayout(options, val);
     }
 
     // --- [ spvValidatorOptionsSetAllowLocalSizeId ] ---
 
     /** {@code void spvValidatorOptionsSetAllowLocalSizeId(spv_validator_options options, bool val)} */
     public static void spvValidatorOptionsSetAllowLocalSizeId(@NativeType("spv_validator_options") long options, @NativeType("bool") boolean val) {
-        long __functionAddress = Functions.ValidatorOptionsSetAllowLocalSizeId;
-        if (CHECKS) {
-            check(options);
-        }
-        invokePV(options, val, __functionAddress);
+        $.ValidatorOptionsSetAllowLocalSizeId(options, val);
     }
 
     // --- [ spvValidatorOptionsSetAllowOffsetTextureOperand ] ---
 
     /** {@code void spvValidatorOptionsSetAllowOffsetTextureOperand(spv_validator_options options, bool val)} */
     public static void spvValidatorOptionsSetAllowOffsetTextureOperand(@NativeType("spv_validator_options") long options, @NativeType("bool") boolean val) {
-        long __functionAddress = Functions.ValidatorOptionsSetAllowOffsetTextureOperand;
-        if (CHECKS) {
-            check(options);
-        }
-        invokePV(options, val, __functionAddress);
+        $.ValidatorOptionsSetAllowOffsetTextureOperand(options, val);
     }
 
     // --- [ spvValidatorOptionsSetAllowVulkan32BitBitwise ] ---
 
     /** {@code void spvValidatorOptionsSetAllowVulkan32BitBitwise(spv_validator_options options, bool val)} */
     public static void spvValidatorOptionsSetAllowVulkan32BitBitwise(@NativeType("spv_validator_options") long options, @NativeType("bool") boolean val) {
-        long __functionAddress = Functions.ValidatorOptionsSetAllowVulkan32BitBitwise;
-        if (CHECKS) {
-            check(options);
-        }
-        invokePV(options, val, __functionAddress);
+        $.ValidatorOptionsSetAllowVulkan32BitBitwise(options, val);
     }
 
     // --- [ spvValidatorOptionsSetFriendlyNames ] ---
 
     /** {@code void spvValidatorOptionsSetFriendlyNames(spv_validator_options options, bool val)} */
     public static void spvValidatorOptionsSetFriendlyNames(@NativeType("spv_validator_options") long options, @NativeType("bool") boolean val) {
-        long __functionAddress = Functions.ValidatorOptionsSetFriendlyNames;
-        if (CHECKS) {
-            check(options);
-        }
-        invokePV(options, val, __functionAddress);
+        $.ValidatorOptionsSetFriendlyNames(options, val);
     }
 
     // --- [ spvOptimizerOptionsCreate ] ---
 
     /** {@code spv_optimizer_options spvOptimizerOptionsCreate(void)} */
-    @NativeType("spv_optimizer_options")
-    public static long spvOptimizerOptionsCreate() {
-        long __functionAddress = Functions.OptimizerOptionsCreate;
-        return invokeP(__functionAddress);
+    public static @NativeType("spv_optimizer_options") long spvOptimizerOptionsCreate() {
+        return $.OptimizerOptionsCreate();
     }
 
     // --- [ spvOptimizerOptionsDestroy ] ---
 
     /** {@code void spvOptimizerOptionsDestroy(spv_optimizer_options options)} */
     public static void spvOptimizerOptionsDestroy(@NativeType("spv_optimizer_options") long options) {
-        long __functionAddress = Functions.OptimizerOptionsDestroy;
-        if (CHECKS) {
-            check(options);
-        }
-        invokePV(options, __functionAddress);
+        $.OptimizerOptionsDestroy(options);
     }
 
     // --- [ spvOptimizerOptionsSetRunValidator ] ---
 
     /** {@code void spvOptimizerOptionsSetRunValidator(spv_optimizer_options options, bool val)} */
     public static void spvOptimizerOptionsSetRunValidator(@NativeType("spv_optimizer_options") long options, @NativeType("bool") boolean val) {
-        long __functionAddress = Functions.OptimizerOptionsSetRunValidator;
-        if (CHECKS) {
-            check(options);
-        }
-        invokePV(options, val, __functionAddress);
+        $.OptimizerOptionsSetRunValidator(options, val);
     }
 
     // --- [ spvOptimizerOptionsSetValidatorOptions ] ---
 
     /** {@code void spvOptimizerOptionsSetValidatorOptions(spv_optimizer_options options, spv_validator_options val)} */
     public static void spvOptimizerOptionsSetValidatorOptions(@NativeType("spv_optimizer_options") long options, @NativeType("spv_validator_options") long val) {
-        long __functionAddress = Functions.OptimizerOptionsSetValidatorOptions;
-        if (CHECKS) {
-            check(options);
-            check(val);
-        }
-        invokePPV(options, val, __functionAddress);
+        $.OptimizerOptionsSetValidatorOptions(options, val);
     }
 
     // --- [ spvOptimizerOptionsSetMaxIdBound ] ---
 
     /** {@code void spvOptimizerOptionsSetMaxIdBound(spv_optimizer_options options, uint32_t val)} */
     public static void spvOptimizerOptionsSetMaxIdBound(@NativeType("spv_optimizer_options") long options, @NativeType("uint32_t") int val) {
-        long __functionAddress = Functions.OptimizerOptionsSetMaxIdBound;
-        if (CHECKS) {
-            check(options);
-        }
-        invokePV(options, val, __functionAddress);
+        $.OptimizerOptionsSetMaxIdBound(options, val);
     }
 
     // --- [ spvOptimizerOptionsSetPreserveBindings ] ---
 
     /** {@code void spvOptimizerOptionsSetPreserveBindings(spv_optimizer_options options, bool val)} */
     public static void spvOptimizerOptionsSetPreserveBindings(@NativeType("spv_optimizer_options") long options, @NativeType("bool") boolean val) {
-        long __functionAddress = Functions.OptimizerOptionsSetPreserveBindings;
-        if (CHECKS) {
-            check(options);
-        }
-        invokePV(options, val, __functionAddress);
+        $.OptimizerOptionsSetPreserveBindings(options, val);
     }
 
     // --- [ spvOptimizerOptionsSetPreserveSpecConstants ] ---
 
     /** {@code void spvOptimizerOptionsSetPreserveSpecConstants(spv_optimizer_options options, bool val)} */
     public static void spvOptimizerOptionsSetPreserveSpecConstants(@NativeType("spv_optimizer_options") long options, @NativeType("bool") boolean val) {
-        long __functionAddress = Functions.OptimizerOptionsSetPreserveSpecConstants;
-        if (CHECKS) {
-            check(options);
-        }
-        invokePV(options, val, __functionAddress);
+        $.OptimizerOptionsSetPreserveSpecConstants(options, val);
     }
 
     // --- [ spvReducerOptionsCreate ] ---
 
     /** {@code spv_reducer_options spvReducerOptionsCreate(void)} */
-    @NativeType("spv_reducer_options")
-    public static long spvReducerOptionsCreate() {
-        long __functionAddress = Functions.ReducerOptionsCreate;
-        return invokeP(__functionAddress);
+    public static @NativeType("spv_reducer_options") long spvReducerOptionsCreate() {
+        return $.ReducerOptionsCreate();
     }
 
     // --- [ spvReducerOptionsDestroy ] ---
 
     /** {@code void spvReducerOptionsDestroy(spv_reducer_options options)} */
     public static void spvReducerOptionsDestroy(@NativeType("spv_reducer_options") long options) {
-        long __functionAddress = Functions.ReducerOptionsDestroy;
-        if (CHECKS) {
-            check(options);
-        }
-        invokePV(options, __functionAddress);
+        $.ReducerOptionsDestroy(options);
     }
 
     // --- [ spvReducerOptionsSetStepLimit ] ---
 
     /** {@code void spvReducerOptionsSetStepLimit(spv_reducer_options options, uint32_t step_limit)} */
     public static void spvReducerOptionsSetStepLimit(@NativeType("spv_reducer_options") long options, @NativeType("uint32_t") int step_limit) {
-        long __functionAddress = Functions.ReducerOptionsSetStepLimit;
-        if (CHECKS) {
-            check(options);
-        }
-        invokePV(options, step_limit, __functionAddress);
+        $.ReducerOptionsSetStepLimit(options, step_limit);
     }
 
     // --- [ spvReducerOptionsSetFailOnValidationError ] ---
 
     /** {@code void spvReducerOptionsSetFailOnValidationError(spv_reducer_options options, bool fail_on_validation_error)} */
     public static void spvReducerOptionsSetFailOnValidationError(@NativeType("spv_reducer_options") long options, @NativeType("bool") boolean fail_on_validation_error) {
-        long __functionAddress = Functions.ReducerOptionsSetFailOnValidationError;
-        if (CHECKS) {
-            check(options);
-        }
-        invokePV(options, fail_on_validation_error, __functionAddress);
+        $.ReducerOptionsSetFailOnValidationError(options, fail_on_validation_error);
     }
 
     // --- [ spvReducerOptionsSetTargetFunction ] ---
 
     /** {@code void spvReducerOptionsSetTargetFunction(spv_reducer_options options, uint32_t target_function)} */
     public static void spvReducerOptionsSetTargetFunction(@NativeType("spv_reducer_options") long options, @NativeType("uint32_t") int target_function) {
-        long __functionAddress = Functions.ReducerOptionsSetTargetFunction;
-        if (CHECKS) {
-            check(options);
-        }
-        invokePV(options, target_function, __functionAddress);
+        $.ReducerOptionsSetTargetFunction(options, target_function);
     }
 
     // --- [ spvFuzzerOptionsCreate ] ---
 
     /** {@code spv_fuzzer_options spvFuzzerOptionsCreate(void)} */
-    @NativeType("spv_fuzzer_options")
-    public static long spvFuzzerOptionsCreate() {
-        long __functionAddress = Functions.FuzzerOptionsCreate;
-        return invokeP(__functionAddress);
+    public static @NativeType("spv_fuzzer_options") long spvFuzzerOptionsCreate() {
+        return $.FuzzerOptionsCreate();
     }
 
     // --- [ spvFuzzerOptionsDestroy ] ---
 
     /** {@code void spvFuzzerOptionsDestroy(spv_fuzzer_options options)} */
     public static void spvFuzzerOptionsDestroy(@NativeType("spv_fuzzer_options") long options) {
-        long __functionAddress = Functions.FuzzerOptionsDestroy;
-        if (CHECKS) {
-            check(options);
-        }
-        invokePV(options, __functionAddress);
+        $.FuzzerOptionsDestroy(options);
     }
 
     // --- [ spvFuzzerOptionsEnableReplayValidation ] ---
 
     /** {@code void spvFuzzerOptionsEnableReplayValidation(spv_fuzzer_options options)} */
     public static void spvFuzzerOptionsEnableReplayValidation(@NativeType("spv_fuzzer_options") long options) {
-        long __functionAddress = Functions.FuzzerOptionsEnableReplayValidation;
-        if (CHECKS) {
-            check(options);
-        }
-        invokePV(options, __functionAddress);
+        $.FuzzerOptionsEnableReplayValidation(options);
     }
 
     // --- [ spvFuzzerOptionsSetRandomSeed ] ---
 
     /** {@code void spvFuzzerOptionsSetRandomSeed(spv_fuzzer_options options, uint32_t seed)} */
     public static void spvFuzzerOptionsSetRandomSeed(@NativeType("spv_fuzzer_options") long options, @NativeType("uint32_t") int seed) {
-        long __functionAddress = Functions.FuzzerOptionsSetRandomSeed;
-        if (CHECKS) {
-            check(options);
-        }
-        invokePV(options, seed, __functionAddress);
+        $.FuzzerOptionsSetRandomSeed(options, seed);
     }
 
     // --- [ spvFuzzerOptionsSetReplayRange ] ---
 
     /** {@code void spvFuzzerOptionsSetReplayRange(spv_fuzzer_options options, int32_t replay_range)} */
     public static void spvFuzzerOptionsSetReplayRange(@NativeType("spv_fuzzer_options") long options, @NativeType("int32_t") int replay_range) {
-        long __functionAddress = Functions.FuzzerOptionsSetReplayRange;
-        if (CHECKS) {
-            check(options);
-        }
-        invokePV(options, replay_range, __functionAddress);
+        $.FuzzerOptionsSetReplayRange(options, replay_range);
     }
 
     // --- [ spvFuzzerOptionsSetShrinkerStepLimit ] ---
 
     /** {@code void spvFuzzerOptionsSetShrinkerStepLimit(spv_fuzzer_options options, uint32_t shrinker_step_limit)} */
     public static void spvFuzzerOptionsSetShrinkerStepLimit(@NativeType("spv_fuzzer_options") long options, @NativeType("uint32_t") int shrinker_step_limit) {
-        long __functionAddress = Functions.FuzzerOptionsSetShrinkerStepLimit;
-        if (CHECKS) {
-            check(options);
-        }
-        invokePV(options, shrinker_step_limit, __functionAddress);
+        $.FuzzerOptionsSetShrinkerStepLimit(options, shrinker_step_limit);
     }
 
     // --- [ spvFuzzerOptionsEnableFuzzerPassValidation ] ---
 
     /** {@code void spvFuzzerOptionsEnableFuzzerPassValidation(spv_fuzzer_options options)} */
     public static void spvFuzzerOptionsEnableFuzzerPassValidation(@NativeType("spv_fuzzer_options") long options) {
-        long __functionAddress = Functions.FuzzerOptionsEnableFuzzerPassValidation;
-        if (CHECKS) {
-            check(options);
-        }
-        invokePV(options, __functionAddress);
+        $.FuzzerOptionsEnableFuzzerPassValidation(options);
     }
 
     // --- [ spvFuzzerOptionsEnableAllPasses ] ---
 
     /** {@code void spvFuzzerOptionsEnableAllPasses(spv_fuzzer_options options)} */
     public static void spvFuzzerOptionsEnableAllPasses(@NativeType("spv_fuzzer_options") long options) {
-        long __functionAddress = Functions.FuzzerOptionsEnableAllPasses;
-        if (CHECKS) {
-            check(options);
-        }
-        invokePV(options, __functionAddress);
+        $.FuzzerOptionsEnableAllPasses(options);
     }
 
     // --- [ spvTextToBinary ] ---
 
     /** {@code spv_result_t spvTextToBinary(spv_const_context const context, char const * text, size_t const length, spv_binary * binary, spv_diagnostic * diagnostic)} */
-    public static int nspvTextToBinary(long context, long text, long length, long binary, long diagnostic) {
-        long __functionAddress = Functions.TextToBinary;
-        if (CHECKS) {
-            check(context);
-        }
-        return invokePPPPPI(context, text, length, binary, diagnostic, __functionAddress);
-    }
-
-    /** {@code spv_result_t spvTextToBinary(spv_const_context const context, char const * text, size_t const length, spv_binary * binary, spv_diagnostic * diagnostic)} */
-    @NativeType("spv_result_t")
-    public static int spvTextToBinary(@NativeType("spv_const_context const") long context, @NativeType("char const *") ByteBuffer text, @NativeType("spv_binary *") PointerBuffer binary, @NativeType("spv_diagnostic *") @Nullable PointerBuffer diagnostic) {
+    public static @NativeType("spv_result_t") int spvTextToBinary(@NativeType("spv_const_context const") long context, @NativeType("char const *") ByteBuffer text, @NativeType("spv_binary *") PointerBuffer binary, @Nullable @NativeType("spv_diagnostic *") PointerBuffer diagnostic) {
         if (CHECKS) {
             check(binary, 1);
             checkSafe(diagnostic, 1);
         }
-        return nspvTextToBinary(context, memAddress(text), text.remaining(), memAddress(binary), memAddressSafe(diagnostic));
+        return $.TextToBinary(context, memAddress(text), (long)text.remaining(), memAddress(binary), memAddressSafe(diagnostic));
     }
 
     /** {@code spv_result_t spvTextToBinary(spv_const_context const context, char const * text, size_t const length, spv_binary * binary, spv_diagnostic * diagnostic)} */
-    @NativeType("spv_result_t")
-    public static int spvTextToBinary(@NativeType("spv_const_context const") long context, @NativeType("char const *") CharSequence text, @NativeType("spv_binary *") PointerBuffer binary, @NativeType("spv_diagnostic *") @Nullable PointerBuffer diagnostic) {
+    public static @NativeType("spv_result_t") int spvTextToBinary(@NativeType("spv_const_context const") long context, @NativeType("char const *") CharSequence text, @NativeType("spv_binary *") PointerBuffer binary, @Nullable @NativeType("spv_diagnostic *") PointerBuffer diagnostic) {
         if (CHECKS) {
             check(binary, 1);
             checkSafe(diagnostic, 1);
         }
-        MemoryStack stack = stackGet(); int stackPointer = stack.getPointer();
+        var stack = stackGet();
+        var stackPointer = stack.getPointer();
         try {
-            int textEncodedLength = stack.nUTF8(text, false);
-            long textEncoded = stack.getPointerAddress();
-            return nspvTextToBinary(context, textEncoded, textEncodedLength, memAddress(binary), memAddressSafe(diagnostic));
+            var textEncodedLength = stack.nUTF8(text, false);
+            var textEncoded = stack.getPointerAddress();
+            return $.TextToBinary(context, textEncoded, textEncodedLength, memAddress(binary), memAddressSafe(diagnostic));
         } finally {
             stack.setPointer(stackPointer);
         }
@@ -878,36 +692,26 @@ public class SPV {
     // --- [ spvTextToBinaryWithOptions ] ---
 
     /** {@code spv_result_t spvTextToBinaryWithOptions(spv_const_context const context, char const * text, size_t const length, uint32_t options, spv_binary * binary, spv_diagnostic * diagnostic)} */
-    public static int nspvTextToBinaryWithOptions(long context, long text, long length, int options, long binary, long diagnostic) {
-        long __functionAddress = Functions.TextToBinaryWithOptions;
-        if (CHECKS) {
-            check(context);
-        }
-        return invokePPPPPI(context, text, length, options, binary, diagnostic, __functionAddress);
-    }
-
-    /** {@code spv_result_t spvTextToBinaryWithOptions(spv_const_context const context, char const * text, size_t const length, uint32_t options, spv_binary * binary, spv_diagnostic * diagnostic)} */
-    @NativeType("spv_result_t")
-    public static int spvTextToBinaryWithOptions(@NativeType("spv_const_context const") long context, @NativeType("char const *") ByteBuffer text, @NativeType("uint32_t") int options, @NativeType("spv_binary *") PointerBuffer binary, @NativeType("spv_diagnostic *") @Nullable PointerBuffer diagnostic) {
+    public static @NativeType("spv_result_t") int spvTextToBinaryWithOptions(@NativeType("spv_const_context const") long context, @NativeType("char const *") ByteBuffer text, @NativeType("uint32_t") int options, @NativeType("spv_binary *") PointerBuffer binary, @Nullable @NativeType("spv_diagnostic *") PointerBuffer diagnostic) {
         if (CHECKS) {
             check(binary, 1);
             checkSafe(diagnostic, 1);
         }
-        return nspvTextToBinaryWithOptions(context, memAddress(text), text.remaining(), options, memAddress(binary), memAddressSafe(diagnostic));
+        return $.TextToBinaryWithOptions(context, memAddress(text), (long)text.remaining(), options, memAddress(binary), memAddressSafe(diagnostic));
     }
 
     /** {@code spv_result_t spvTextToBinaryWithOptions(spv_const_context const context, char const * text, size_t const length, uint32_t options, spv_binary * binary, spv_diagnostic * diagnostic)} */
-    @NativeType("spv_result_t")
-    public static int spvTextToBinaryWithOptions(@NativeType("spv_const_context const") long context, @NativeType("char const *") CharSequence text, @NativeType("uint32_t") int options, @NativeType("spv_binary *") PointerBuffer binary, @NativeType("spv_diagnostic *") @Nullable PointerBuffer diagnostic) {
+    public static @NativeType("spv_result_t") int spvTextToBinaryWithOptions(@NativeType("spv_const_context const") long context, @NativeType("char const *") CharSequence text, @NativeType("uint32_t") int options, @NativeType("spv_binary *") PointerBuffer binary, @Nullable @NativeType("spv_diagnostic *") PointerBuffer diagnostic) {
         if (CHECKS) {
             check(binary, 1);
             checkSafe(diagnostic, 1);
         }
-        MemoryStack stack = stackGet(); int stackPointer = stack.getPointer();
+        var stack = stackGet();
+        var stackPointer = stack.getPointer();
         try {
-            int textEncodedLength = stack.nUTF8(text, false);
-            long textEncoded = stack.getPointerAddress();
-            return nspvTextToBinaryWithOptions(context, textEncoded, textEncodedLength, options, memAddress(binary), memAddressSafe(diagnostic));
+            var textEncodedLength = stack.nUTF8(text, false);
+            var textEncoded = stack.getPointerAddress();
+            return $.TextToBinaryWithOptions(context, textEncoded, textEncodedLength, options, memAddress(binary), memAddressSafe(diagnostic));
         } finally {
             stack.setPointer(stackPointer);
         }
@@ -916,137 +720,77 @@ public class SPV {
     // --- [ spvTextDestroy ] ---
 
     /** {@code void spvTextDestroy(spv_text text)} */
-    public static void nspvTextDestroy(long text) {
-        long __functionAddress = Functions.TextDestroy;
-        invokePV(text, __functionAddress);
-    }
-
-    /** {@code void spvTextDestroy(spv_text text)} */
-    public static void spvTextDestroy(@NativeType("spv_text") @Nullable SPVText text) {
-        nspvTextDestroy(memAddressSafe(text));
+    public static void spvTextDestroy(@Nullable @NativeType("spv_text") SPVText text) {
+        $.TextDestroy(memAddressSafe(text));
     }
 
     // --- [ spvBinaryToText ] ---
 
     /** {@code spv_result_t spvBinaryToText(spv_const_context const context, uint32_t const * binary, size_t const word_count, uint32_t options, spv_text * text, spv_diagnostic * diagnostic)} */
-    public static int nspvBinaryToText(long context, long binary, long word_count, int options, long text, long diagnostic) {
-        long __functionAddress = Functions.BinaryToText;
-        if (CHECKS) {
-            check(context);
-        }
-        return invokePPPPPI(context, binary, word_count, options, text, diagnostic, __functionAddress);
-    }
-
-    /** {@code spv_result_t spvBinaryToText(spv_const_context const context, uint32_t const * binary, size_t const word_count, uint32_t options, spv_text * text, spv_diagnostic * diagnostic)} */
-    @NativeType("spv_result_t")
-    public static int spvBinaryToText(@NativeType("spv_const_context const") long context, @NativeType("uint32_t const *") IntBuffer binary, @NativeType("uint32_t") int options, @NativeType("spv_text *") PointerBuffer text, @NativeType("spv_diagnostic *") @Nullable PointerBuffer diagnostic) {
+    public static @NativeType("spv_result_t") int spvBinaryToText(@NativeType("spv_const_context const") long context, @NativeType("uint32_t const *") IntBuffer binary, @NativeType("uint32_t") int options, @NativeType("spv_text *") PointerBuffer text, @Nullable @NativeType("spv_diagnostic *") PointerBuffer diagnostic) {
         if (CHECKS) {
             check(text, 1);
             checkSafe(diagnostic, 1);
         }
-        return nspvBinaryToText(context, memAddress(binary), binary.remaining(), options, memAddress(text), memAddressSafe(diagnostic));
+        return $.BinaryToText(context, memAddress(binary), (long)binary.remaining(), options, memAddress(text), memAddressSafe(diagnostic));
     }
 
     // --- [ spvBinaryDestroy ] ---
 
     /** {@code void spvBinaryDestroy(spv_binary binary)} */
-    public static void nspvBinaryDestroy(long binary) {
-        long __functionAddress = Functions.BinaryDestroy;
-        invokePV(binary, __functionAddress);
-    }
-
-    /** {@code void spvBinaryDestroy(spv_binary binary)} */
     public static void spvBinaryDestroy(@NativeType("spv_binary") SPVBinary binary) {
-        nspvBinaryDestroy(binary.address());
+        $.BinaryDestroy(binary.address());
     }
 
     // --- [ spvValidate ] ---
 
     /** {@code spv_result_t spvValidate(spv_const_context const context, spv_const_binary const binary, spv_diagnostic * diagnostic)} */
-    public static int nspvValidate(long context, long binary, long diagnostic) {
-        long __functionAddress = Functions.Validate;
-        if (CHECKS) {
-            check(context);
-        }
-        return invokePPPI(context, binary, diagnostic, __functionAddress);
-    }
-
-    /** {@code spv_result_t spvValidate(spv_const_context const context, spv_const_binary const binary, spv_diagnostic * diagnostic)} */
-    @NativeType("spv_result_t")
-    public static int spvValidate(@NativeType("spv_const_context const") long context, @NativeType("spv_const_binary const") SPVBinary binary, @NativeType("spv_diagnostic *") @Nullable PointerBuffer diagnostic) {
+    public static @NativeType("spv_result_t") int spvValidate(@NativeType("spv_const_context const") long context, @NativeType("spv_const_binary const") SPVBinary binary, @Nullable @NativeType("spv_diagnostic *") PointerBuffer diagnostic) {
         if (CHECKS) {
             checkSafe(diagnostic, 1);
         }
-        return nspvValidate(context, binary.address(), memAddressSafe(diagnostic));
+        return $.Validate(context, binary.address(), memAddressSafe(diagnostic));
     }
 
     // --- [ spvValidateWithOptions ] ---
 
     /** {@code spv_result_t spvValidateWithOptions(spv_const_context const context, spv_const_validator_options const options, spv_const_binary const binary, spv_diagnostic * diagnostic)} */
-    public static int nspvValidateWithOptions(long context, long options, long binary, long diagnostic) {
-        long __functionAddress = Functions.ValidateWithOptions;
-        if (CHECKS) {
-            check(context);
-            check(options);
-        }
-        return invokePPPPI(context, options, binary, diagnostic, __functionAddress);
-    }
-
-    /** {@code spv_result_t spvValidateWithOptions(spv_const_context const context, spv_const_validator_options const options, spv_const_binary const binary, spv_diagnostic * diagnostic)} */
-    @NativeType("spv_result_t")
-    public static int spvValidateWithOptions(@NativeType("spv_const_context const") long context, @NativeType("spv_const_validator_options const") long options, @NativeType("spv_const_binary const") SPVBinary binary, @NativeType("spv_diagnostic *") @Nullable PointerBuffer diagnostic) {
+    public static @NativeType("spv_result_t") int spvValidateWithOptions(@NativeType("spv_const_context const") long context, @NativeType("spv_const_validator_options const") long options, @NativeType("spv_const_binary const") SPVBinary binary, @Nullable @NativeType("spv_diagnostic *") PointerBuffer diagnostic) {
         if (CHECKS) {
             checkSafe(diagnostic, 1);
         }
-        return nspvValidateWithOptions(context, options, binary.address(), memAddressSafe(diagnostic));
+        return $.ValidateWithOptions(context, options, binary.address(), memAddressSafe(diagnostic));
     }
 
     // --- [ spvValidateBinary ] ---
 
     /** {@code spv_result_t spvValidateBinary(spv_const_context const context, uint32_t const * words, size_t const num_words, spv_diagnostic * diagnostic)} */
-    public static int nspvValidateBinary(long context, long words, long num_words, long diagnostic) {
-        long __functionAddress = Functions.ValidateBinary;
-        if (CHECKS) {
-            check(context);
-        }
-        return invokePPPPI(context, words, num_words, diagnostic, __functionAddress);
-    }
-
-    /** {@code spv_result_t spvValidateBinary(spv_const_context const context, uint32_t const * words, size_t const num_words, spv_diagnostic * diagnostic)} */
-    @NativeType("spv_result_t")
-    public static int spvValidateBinary(@NativeType("spv_const_context const") long context, @NativeType("uint32_t const *") IntBuffer words, @NativeType("spv_diagnostic *") @Nullable PointerBuffer diagnostic) {
+    public static @NativeType("spv_result_t") int spvValidateBinary(@NativeType("spv_const_context const") long context, @NativeType("uint32_t const *") IntBuffer words, @Nullable @NativeType("spv_diagnostic *") PointerBuffer diagnostic) {
         if (CHECKS) {
             checkSafe(diagnostic, 1);
         }
-        return nspvValidateBinary(context, memAddress(words), words.remaining(), memAddressSafe(diagnostic));
+        return $.ValidateBinary(context, memAddress(words), (long)words.remaining(), memAddressSafe(diagnostic));
     }
 
     // --- [ spvDiagnosticCreate ] ---
 
     /** {@code spv_diagnostic spvDiagnosticCreate(spv_position const position, char const * message)} */
-    public static long nspvDiagnosticCreate(long position, long message) {
-        long __functionAddress = Functions.DiagnosticCreate;
-        return invokePPP(position, message, __functionAddress);
-    }
-
-    /** {@code spv_diagnostic spvDiagnosticCreate(spv_position const position, char const * message)} */
-    @NativeType("spv_diagnostic")
-    public static @Nullable SPVDiagnostic spvDiagnosticCreate(@NativeType("spv_position const") SPVPosition position, @NativeType("char const *") ByteBuffer message) {
+    public static @Nullable @NativeType("spv_diagnostic") SPVDiagnostic spvDiagnosticCreate(@NativeType("spv_position const") SPVPosition position, @NativeType("char const *") ByteBuffer message) {
         if (CHECKS) {
             checkNT1(message);
         }
-        long __result = nspvDiagnosticCreate(position.address(), memAddress(message));
+        var __result = $.DiagnosticCreate(position.address(), memAddress(message));
         return SPVDiagnostic.createSafe(__result);
     }
 
     /** {@code spv_diagnostic spvDiagnosticCreate(spv_position const position, char const * message)} */
-    @NativeType("spv_diagnostic")
-    public static @Nullable SPVDiagnostic spvDiagnosticCreate(@NativeType("spv_position const") SPVPosition position, @NativeType("char const *") CharSequence message) {
-        MemoryStack stack = stackGet(); int stackPointer = stack.getPointer();
+    public static @Nullable @NativeType("spv_diagnostic") SPVDiagnostic spvDiagnosticCreate(@NativeType("spv_position const") SPVPosition position, @NativeType("char const *") CharSequence message) {
+        var stack = stackGet();
+        var stackPointer = stack.getPointer();
         try {
             stack.nUTF8(message, true);
-            long messageEncoded = stack.getPointerAddress();
-            long __result = nspvDiagnosticCreate(position.address(), messageEncoded);
+            var messageEncoded = stack.getPointerAddress();
+            var __result = $.DiagnosticCreate(position.address(), messageEncoded);
             return SPVDiagnostic.createSafe(__result);
         } finally {
             stack.setPointer(stackPointer);
@@ -1056,63 +800,33 @@ public class SPV {
     // --- [ spvDiagnosticDestroy ] ---
 
     /** {@code void spvDiagnosticDestroy(spv_diagnostic diagnostic)} */
-    public static void nspvDiagnosticDestroy(long diagnostic) {
-        long __functionAddress = Functions.DiagnosticDestroy;
-        invokePV(diagnostic, __functionAddress);
-    }
-
-    /** {@code void spvDiagnosticDestroy(spv_diagnostic diagnostic)} */
     public static void spvDiagnosticDestroy(@NativeType("spv_diagnostic") SPVDiagnostic diagnostic) {
-        nspvDiagnosticDestroy(diagnostic.address());
+        $.DiagnosticDestroy(diagnostic.address());
     }
 
     // --- [ spvDiagnosticPrint ] ---
 
     /** {@code spv_result_t spvDiagnosticPrint(spv_diagnostic const diagnostic)} */
-    public static int nspvDiagnosticPrint(long diagnostic) {
-        long __functionAddress = Functions.DiagnosticPrint;
-        return invokePI(diagnostic, __functionAddress);
-    }
-
-    /** {@code spv_result_t spvDiagnosticPrint(spv_diagnostic const diagnostic)} */
-    @NativeType("spv_result_t")
-    public static int spvDiagnosticPrint(@NativeType("spv_diagnostic const") SPVDiagnostic diagnostic) {
-        return nspvDiagnosticPrint(diagnostic.address());
+    public static @NativeType("spv_result_t") int spvDiagnosticPrint(@NativeType("spv_diagnostic const") SPVDiagnostic diagnostic) {
+        return $.DiagnosticPrint(diagnostic.address());
     }
 
     // --- [ spvOpcodeString ] ---
 
     /** {@code char const * spvOpcodeString(uint32_t const opcode)} */
-    public static long nspvOpcodeString(int opcode) {
-        long __functionAddress = Functions.OpcodeString;
-        return invokeP(opcode, __functionAddress);
-    }
-
-    /** {@code char const * spvOpcodeString(uint32_t const opcode)} */
-    @NativeType("char const *")
-    public static @Nullable String spvOpcodeString(@NativeType("uint32_t const") int opcode) {
-        long __result = nspvOpcodeString(opcode);
+    public static @Nullable @NativeType("char const *") String spvOpcodeString(@NativeType("uint32_t const") int opcode) {
+        var __result = $.OpcodeString(opcode);
         return memASCIISafe(__result);
     }
 
     // --- [ spvBinaryParse ] ---
 
     /** {@code spv_result_t spvBinaryParse(spv_const_context const context, void * user_data, uint32_t const * words, size_t const num_words, spv_parsed_header_fn_t parse_header, spv_parsed_instruction_fn_t parse_instruction, spv_diagnostic * diagnostic)} */
-    public static int nspvBinaryParse(long context, long user_data, long words, long num_words, long parse_header, long parse_instruction, long diagnostic) {
-        long __functionAddress = Functions.BinaryParse;
-        if (CHECKS) {
-            check(context);
-        }
-        return invokePPPPPPPI(context, user_data, words, num_words, parse_header, parse_instruction, diagnostic, __functionAddress);
-    }
-
-    /** {@code spv_result_t spvBinaryParse(spv_const_context const context, void * user_data, uint32_t const * words, size_t const num_words, spv_parsed_header_fn_t parse_header, spv_parsed_instruction_fn_t parse_instruction, spv_diagnostic * diagnostic)} */
-    @NativeType("spv_result_t")
-    public static int spvBinaryParse(@NativeType("spv_const_context const") long context, @NativeType("void *") long user_data, @NativeType("uint32_t const *") IntBuffer words, @NativeType("spv_parsed_header_fn_t") @Nullable SPVParsedHeaderFnI parse_header, @NativeType("spv_parsed_instruction_fn_t") @Nullable SPVParsedInstructionFnI parse_instruction, @NativeType("spv_diagnostic *") @Nullable PointerBuffer diagnostic) {
+    public static @NativeType("spv_result_t") int spvBinaryParse(@NativeType("spv_const_context const") long context, @NativeType("void *") long user_data, @NativeType("uint32_t const *") IntBuffer words, @Nullable @NativeType("spv_parsed_header_fn_t") SPVParsedHeaderFn parse_header, @Nullable @NativeType("spv_parsed_instruction_fn_t") SPVParsedInstructionFn parse_instruction, @Nullable @NativeType("spv_diagnostic *") PointerBuffer diagnostic) {
         if (CHECKS) {
             checkSafe(diagnostic, 1);
         }
-        return nspvBinaryParse(context, user_data, memAddress(words), words.remaining(), memAddressSafe(parse_header), memAddressSafe(parse_instruction), memAddressSafe(diagnostic));
+        return $.BinaryParse(context, user_data, memAddress(words), (long)words.remaining(), memAddressSafe(parse_header), memAddressSafe(parse_instruction), memAddressSafe(diagnostic));
     }
 
 }

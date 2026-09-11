@@ -13,7 +13,6 @@ import org.lwjgl.*;
 import org.lwjgl.system.*;
 
 import static org.lwjgl.system.MemoryUtil.*;
-import static org.lwjgl.system.MemoryStack.*;
 
 /**
  * <pre>{@code
@@ -41,7 +40,7 @@ public class MSDFGenBounds extends Struct<MSDFGenBounds> implements NativeResour
         T;
 
     static {
-        Layout layout = __struct(
+        var layout = __struct(
             __member(8),
             __member(8),
             __member(8),
@@ -73,7 +72,8 @@ public class MSDFGenBounds extends Struct<MSDFGenBounds> implements NativeResour
      * <p>The created instance holds a strong reference to the container object.</p>
      */
     public MSDFGenBounds(ByteBuffer container) {
-        super(memAddress(container), __checkContainer(container, SIZEOF));
+        __checkContainer(container, SIZEOF);
+        super(memAddress(container), container);
     }
 
     @Override
@@ -108,7 +108,6 @@ public class MSDFGenBounds extends Struct<MSDFGenBounds> implements NativeResour
         b(b);
         r(r);
         t(t);
-
         return this;
     }
 
@@ -138,7 +137,7 @@ public class MSDFGenBounds extends Struct<MSDFGenBounds> implements NativeResour
 
     /** Returns a new {@code MSDFGenBounds} instance allocated with {@link BufferUtils}. */
     public static MSDFGenBounds create() {
-        ByteBuffer container = BufferUtils.createByteBuffer(SIZEOF);
+        var container = BufferUtils.createByteBuffer(SIZEOF);
         return new MSDFGenBounds(memAddress(container), container);
     }
 
@@ -176,7 +175,7 @@ public class MSDFGenBounds extends Struct<MSDFGenBounds> implements NativeResour
      * @param capacity the buffer capacity
      */
     public static MSDFGenBounds.Buffer create(int capacity) {
-        ByteBuffer container = __create(capacity, SIZEOF);
+        var container = __create(capacity, SIZEOF);
         return new Buffer(memAddress(container), container, -1, 0, capacity, capacity);
     }
 
@@ -235,13 +234,13 @@ public class MSDFGenBounds extends Struct<MSDFGenBounds> implements NativeResour
 
     // -----------------------------------
 
-    /** Unsafe version of {@link #l}. */
+    /** Unsafe version of {@link #l() l}. */
     public static double nl(long struct) { return memGetDouble(struct + MSDFGenBounds.L); }
-    /** Unsafe version of {@link #b}. */
+    /** Unsafe version of {@link #b() b}. */
     public static double nb(long struct) { return memGetDouble(struct + MSDFGenBounds.B); }
-    /** Unsafe version of {@link #r}. */
+    /** Unsafe version of {@link #r() r}. */
     public static double nr(long struct) { return memGetDouble(struct + MSDFGenBounds.R); }
-    /** Unsafe version of {@link #t}. */
+    /** Unsafe version of {@link #t() t}. */
     public static double nt(long struct) { return memGetDouble(struct + MSDFGenBounds.T); }
 
     /** Unsafe version of {@link #l(double) l}. */

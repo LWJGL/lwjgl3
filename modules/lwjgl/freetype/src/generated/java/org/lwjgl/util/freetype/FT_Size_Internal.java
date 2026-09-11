@@ -38,7 +38,7 @@ public class FT_Size_Internal extends Struct<FT_Size_Internal> {
     static {
         FT_Size_Metrics.createSafe(NULL);
 
-        Layout layout = __struct(
+        var layout = __struct(
             __member(POINTER_SIZE),
             __member(4),
             __member(FT_Size_Metrics.SIZEOF, FT_Size_Metrics.ALIGNOF)
@@ -68,18 +68,17 @@ public class FT_Size_Internal extends Struct<FT_Size_Internal> {
      * <p>The created instance holds a strong reference to the container object.</p>
      */
     public FT_Size_Internal(ByteBuffer container) {
-        super(memAddress(container), __checkContainer(container, SIZEOF));
+        __checkContainer(container, SIZEOF);
+        super(memAddress(container), container);
     }
 
     @Override
     public int sizeof() { return SIZEOF; }
 
     /** @return the value of the {@code module_data} field. */
-    @NativeType("void *")
-    public long module_data() { return nmodule_data(address()); }
+    public @NativeType("void *") long module_data() { return nmodule_data(address()); }
     /** @return the value of the {@code autohint_mode} field. */
-    @NativeType("FT_Render_Mode")
-    public int autohint_mode() { return nautohint_mode(address()); }
+    public @NativeType("FT_Render_Mode") int autohint_mode() { return nautohint_mode(address()); }
     /** @return a {@link FT_Size_Metrics} view of the {@code autohint_metrics} field. */
     public FT_Size_Metrics autohint_metrics() { return nautohint_metrics(address()); }
 
@@ -112,11 +111,11 @@ public class FT_Size_Internal extends Struct<FT_Size_Internal> {
 
     // -----------------------------------
 
-    /** Unsafe version of {@link #module_data}. */
+    /** Unsafe version of {@link #module_data() module_data}. */
     public static long nmodule_data(long struct) { return memGetAddress(struct + FT_Size_Internal.MODULE_DATA); }
-    /** Unsafe version of {@link #autohint_mode}. */
+    /** Unsafe version of {@link #autohint_mode() autohint_mode}. */
     public static int nautohint_mode(long struct) { return memGetInt(struct + FT_Size_Internal.AUTOHINT_MODE); }
-    /** Unsafe version of {@link #autohint_metrics}. */
+    /** Unsafe version of {@link #autohint_metrics() autohint_metrics}. */
     public static FT_Size_Metrics nautohint_metrics(long struct) { return FT_Size_Metrics.create(struct + FT_Size_Internal.AUTOHINT_METRICS); }
 
     // -----------------------------------
@@ -163,11 +162,9 @@ public class FT_Size_Internal extends Struct<FT_Size_Internal> {
         }
 
         /** @return the value of the {@code module_data} field. */
-        @NativeType("void *")
-        public long module_data() { return FT_Size_Internal.nmodule_data(address()); }
+        public @NativeType("void *") long module_data() { return FT_Size_Internal.nmodule_data(address()); }
         /** @return the value of the {@code autohint_mode} field. */
-        @NativeType("FT_Render_Mode")
-        public int autohint_mode() { return FT_Size_Internal.nautohint_mode(address()); }
+        public @NativeType("FT_Render_Mode") int autohint_mode() { return FT_Size_Internal.nautohint_mode(address()); }
         /** @return a {@link FT_Size_Metrics} view of the {@code autohint_metrics} field. */
         public FT_Size_Metrics autohint_metrics() { return FT_Size_Internal.nautohint_metrics(address()); }
 

@@ -14,7 +14,6 @@ import org.lwjgl.system.*;
 
 import static org.lwjgl.system.Checks.*;
 import static org.lwjgl.system.MemoryUtil.*;
-import static org.lwjgl.system.MemoryStack.*;
 
 /**
  * <pre>{@code
@@ -47,7 +46,7 @@ public class XrSpatialCapabilityConfigurationObjectTrackingANDROID extends Struc
         ACTIVESEMANTICLABELS;
 
     static {
-        Layout layout = __struct(
+        var layout = __struct(
             __member(4),
             __member(POINTER_SIZE),
             __member(4),
@@ -85,33 +84,27 @@ public class XrSpatialCapabilityConfigurationObjectTrackingANDROID extends Struc
      * <p>The created instance holds a strong reference to the container object.</p>
      */
     public XrSpatialCapabilityConfigurationObjectTrackingANDROID(ByteBuffer container) {
-        super(memAddress(container), __checkContainer(container, SIZEOF));
+        __checkContainer(container, SIZEOF);
+        super(memAddress(container), container);
     }
 
     @Override
     public int sizeof() { return SIZEOF; }
 
     /** @return the value of the {@code type} field. */
-    @NativeType("XrStructureType")
-    public int type() { return ntype(address()); }
+    public @NativeType("XrStructureType") int type() { return ntype(address()); }
     /** @return the value of the {@code next} field. */
-    @NativeType("void const *")
-    public long next() { return nnext(address()); }
+    public @NativeType("void const *") long next() { return nnext(address()); }
     /** @return the value of the {@code capability} field. */
-    @NativeType("XrSpatialCapabilityEXT")
-    public int capability() { return ncapability(address()); }
+    public @NativeType("XrSpatialCapabilityEXT") int capability() { return ncapability(address()); }
     /** @return the value of the {@code enabledComponentCount} field. */
-    @NativeType("uint32_t")
-    public int enabledComponentCount() { return nenabledComponentCount(address()); }
+    public @NativeType("uint32_t") int enabledComponentCount() { return nenabledComponentCount(address()); }
     /** @return a {@link IntBuffer} view of the data pointed to by the {@code enabledComponents} field. */
-    @NativeType("XrSpatialComponentTypeEXT const *")
-    public IntBuffer enabledComponents() { return nenabledComponents(address()); }
+    public @NativeType("XrSpatialComponentTypeEXT const *") IntBuffer enabledComponents() { return nenabledComponents(address()); }
     /** @return the value of the {@code activeSemanticLabelCount} field. */
-    @NativeType("uint32_t")
-    public int activeSemanticLabelCount() { return nactiveSemanticLabelCount(address()); }
+    public @NativeType("uint32_t") int activeSemanticLabelCount() { return nactiveSemanticLabelCount(address()); }
     /** @return a {@link IntBuffer} view of the data pointed to by the {@code activeSemanticLabels} field. */
-    @NativeType("XrSpatialObjectSemanticLabelANDROID const *")
-    public IntBuffer activeSemanticLabels() { return nactiveSemanticLabels(address()); }
+    public @NativeType("XrSpatialObjectSemanticLabelANDROID const *") IntBuffer activeSemanticLabels() { return nactiveSemanticLabels(address()); }
 
     /** Sets the specified value to the {@code type} field. */
     public XrSpatialCapabilityConfigurationObjectTrackingANDROID type(@NativeType("XrStructureType") int value) { ntype(address(), value); return this; }
@@ -139,7 +132,6 @@ public class XrSpatialCapabilityConfigurationObjectTrackingANDROID extends Struc
         capability(capability);
         enabledComponents(enabledComponents);
         activeSemanticLabels(activeSemanticLabels);
-
         return this;
     }
 
@@ -169,7 +161,7 @@ public class XrSpatialCapabilityConfigurationObjectTrackingANDROID extends Struc
 
     /** Returns a new {@code XrSpatialCapabilityConfigurationObjectTrackingANDROID} instance allocated with {@link BufferUtils}. */
     public static XrSpatialCapabilityConfigurationObjectTrackingANDROID create() {
-        ByteBuffer container = BufferUtils.createByteBuffer(SIZEOF);
+        var container = BufferUtils.createByteBuffer(SIZEOF);
         return new XrSpatialCapabilityConfigurationObjectTrackingANDROID(memAddress(container), container);
     }
 
@@ -212,7 +204,7 @@ public class XrSpatialCapabilityConfigurationObjectTrackingANDROID extends Struc
      * @param capacity the buffer capacity
      */
     public static XrSpatialCapabilityConfigurationObjectTrackingANDROID.Buffer create(int capacity) {
-        ByteBuffer container = __create(capacity, SIZEOF);
+        var container = __create(capacity, SIZEOF);
         return new Buffer(memAddress(container), container, -1, 0, capacity, capacity);
     }
 
@@ -276,17 +268,17 @@ public class XrSpatialCapabilityConfigurationObjectTrackingANDROID extends Struc
 
     // -----------------------------------
 
-    /** Unsafe version of {@link #type}. */
+    /** Unsafe version of {@link #type() type}. */
     public static int ntype(long struct) { return memGetInt(struct + XrSpatialCapabilityConfigurationObjectTrackingANDROID.TYPE); }
-    /** Unsafe version of {@link #next}. */
+    /** Unsafe version of {@link #next() next}. */
     public static long nnext(long struct) { return memGetAddress(struct + XrSpatialCapabilityConfigurationObjectTrackingANDROID.NEXT); }
-    /** Unsafe version of {@link #capability}. */
+    /** Unsafe version of {@link #capability() capability}. */
     public static int ncapability(long struct) { return memGetInt(struct + XrSpatialCapabilityConfigurationObjectTrackingANDROID.CAPABILITY); }
-    /** Unsafe version of {@link #enabledComponentCount}. */
+    /** Unsafe version of {@link #enabledComponentCount() enabledComponentCount}. */
     public static int nenabledComponentCount(long struct) { return memGetInt(struct + XrSpatialCapabilityConfigurationObjectTrackingANDROID.ENABLEDCOMPONENTCOUNT); }
     /** Unsafe version of {@link #enabledComponents() enabledComponents}. */
     public static IntBuffer nenabledComponents(long struct) { return memIntBuffer(memGetAddress(struct + XrSpatialCapabilityConfigurationObjectTrackingANDROID.ENABLEDCOMPONENTS), nenabledComponentCount(struct)); }
-    /** Unsafe version of {@link #activeSemanticLabelCount}. */
+    /** Unsafe version of {@link #activeSemanticLabelCount() activeSemanticLabelCount}. */
     public static int nactiveSemanticLabelCount(long struct) { return memGetInt(struct + XrSpatialCapabilityConfigurationObjectTrackingANDROID.ACTIVESEMANTICLABELCOUNT); }
     /** Unsafe version of {@link #activeSemanticLabels() activeSemanticLabels}. */
     public static IntBuffer nactiveSemanticLabels(long struct) { return memIntBuffer(memGetAddress(struct + XrSpatialCapabilityConfigurationObjectTrackingANDROID.ACTIVESEMANTICLABELS), nactiveSemanticLabelCount(struct)); }
@@ -300,11 +292,17 @@ public class XrSpatialCapabilityConfigurationObjectTrackingANDROID extends Struc
     /** Sets the specified value to the {@code enabledComponentCount} field of the specified {@code struct}. */
     public static void nenabledComponentCount(long struct, int value) { memPutInt(struct + XrSpatialCapabilityConfigurationObjectTrackingANDROID.ENABLEDCOMPONENTCOUNT, value); }
     /** Unsafe version of {@link #enabledComponents(IntBuffer) enabledComponents}. */
-    public static void nenabledComponents(long struct, IntBuffer value) { memPutAddress(struct + XrSpatialCapabilityConfigurationObjectTrackingANDROID.ENABLEDCOMPONENTS, memAddress(value)); nenabledComponentCount(struct, value.remaining()); }
+    public static void nenabledComponents(long struct, IntBuffer value) {
+        memPutAddress(struct + XrSpatialCapabilityConfigurationObjectTrackingANDROID.ENABLEDCOMPONENTS, memAddress(value));
+        nenabledComponentCount(struct, value.remaining());
+    }
     /** Sets the specified value to the {@code activeSemanticLabelCount} field of the specified {@code struct}. */
     public static void nactiveSemanticLabelCount(long struct, int value) { memPutInt(struct + XrSpatialCapabilityConfigurationObjectTrackingANDROID.ACTIVESEMANTICLABELCOUNT, value); }
     /** Unsafe version of {@link #activeSemanticLabels(IntBuffer) activeSemanticLabels}. */
-    public static void nactiveSemanticLabels(long struct, IntBuffer value) { memPutAddress(struct + XrSpatialCapabilityConfigurationObjectTrackingANDROID.ACTIVESEMANTICLABELS, memAddress(value)); nactiveSemanticLabelCount(struct, value.remaining()); }
+    public static void nactiveSemanticLabels(long struct, IntBuffer value) {
+        memPutAddress(struct + XrSpatialCapabilityConfigurationObjectTrackingANDROID.ACTIVESEMANTICLABELS, memAddress(value));
+        nactiveSemanticLabelCount(struct, value.remaining());
+    }
 
     /**
      * Validates pointer members that should not be {@code NULL}.
@@ -360,26 +358,19 @@ public class XrSpatialCapabilityConfigurationObjectTrackingANDROID extends Struc
         }
 
         /** @return the value of the {@code type} field. */
-        @NativeType("XrStructureType")
-        public int type() { return XrSpatialCapabilityConfigurationObjectTrackingANDROID.ntype(address()); }
+        public @NativeType("XrStructureType") int type() { return XrSpatialCapabilityConfigurationObjectTrackingANDROID.ntype(address()); }
         /** @return the value of the {@code next} field. */
-        @NativeType("void const *")
-        public long next() { return XrSpatialCapabilityConfigurationObjectTrackingANDROID.nnext(address()); }
+        public @NativeType("void const *") long next() { return XrSpatialCapabilityConfigurationObjectTrackingANDROID.nnext(address()); }
         /** @return the value of the {@code capability} field. */
-        @NativeType("XrSpatialCapabilityEXT")
-        public int capability() { return XrSpatialCapabilityConfigurationObjectTrackingANDROID.ncapability(address()); }
+        public @NativeType("XrSpatialCapabilityEXT") int capability() { return XrSpatialCapabilityConfigurationObjectTrackingANDROID.ncapability(address()); }
         /** @return the value of the {@code enabledComponentCount} field. */
-        @NativeType("uint32_t")
-        public int enabledComponentCount() { return XrSpatialCapabilityConfigurationObjectTrackingANDROID.nenabledComponentCount(address()); }
+        public @NativeType("uint32_t") int enabledComponentCount() { return XrSpatialCapabilityConfigurationObjectTrackingANDROID.nenabledComponentCount(address()); }
         /** @return a {@link IntBuffer} view of the data pointed to by the {@code enabledComponents} field. */
-        @NativeType("XrSpatialComponentTypeEXT const *")
-        public IntBuffer enabledComponents() { return XrSpatialCapabilityConfigurationObjectTrackingANDROID.nenabledComponents(address()); }
+        public @NativeType("XrSpatialComponentTypeEXT const *") IntBuffer enabledComponents() { return XrSpatialCapabilityConfigurationObjectTrackingANDROID.nenabledComponents(address()); }
         /** @return the value of the {@code activeSemanticLabelCount} field. */
-        @NativeType("uint32_t")
-        public int activeSemanticLabelCount() { return XrSpatialCapabilityConfigurationObjectTrackingANDROID.nactiveSemanticLabelCount(address()); }
+        public @NativeType("uint32_t") int activeSemanticLabelCount() { return XrSpatialCapabilityConfigurationObjectTrackingANDROID.nactiveSemanticLabelCount(address()); }
         /** @return a {@link IntBuffer} view of the data pointed to by the {@code activeSemanticLabels} field. */
-        @NativeType("XrSpatialObjectSemanticLabelANDROID const *")
-        public IntBuffer activeSemanticLabels() { return XrSpatialCapabilityConfigurationObjectTrackingANDROID.nactiveSemanticLabels(address()); }
+        public @NativeType("XrSpatialObjectSemanticLabelANDROID const *") IntBuffer activeSemanticLabels() { return XrSpatialCapabilityConfigurationObjectTrackingANDROID.nactiveSemanticLabels(address()); }
 
         /** Sets the specified value to the {@code type} field. */
         public XrSpatialCapabilityConfigurationObjectTrackingANDROID.Buffer type(@NativeType("XrStructureType") int value) { XrSpatialCapabilityConfigurationObjectTrackingANDROID.ntype(address(), value); return this; }

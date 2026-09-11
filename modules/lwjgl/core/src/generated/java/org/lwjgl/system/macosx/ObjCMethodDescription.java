@@ -11,9 +11,11 @@ import java.nio.*;
 
 import org.lwjgl.*;
 import org.lwjgl.system.*;
+import org.lwjgl.system.Struct;
+import org.lwjgl.system.ffm.*;
 
 import static org.lwjgl.system.MemoryUtil.*;
-import static org.lwjgl.system.MemoryStack.*;
+import static org.lwjgl.system.ffm.FFM.*;
 
 /**
  * <pre>{@code
@@ -37,7 +39,7 @@ public class ObjCMethodDescription extends Struct<ObjCMethodDescription> impleme
         TYPES;
 
     static {
-        Layout layout = __struct(
+        var layout = __struct(
             __member(POINTER_SIZE),
             __member(POINTER_SIZE)
         );
@@ -48,6 +50,15 @@ public class ObjCMethodDescription extends Struct<ObjCMethodDescription> impleme
         NAME = layout.offsetof(0);
         TYPES = layout.offsetof(1);
     }
+
+    /** Native layout model for by-value calls. */
+    public interface FFM {}
+
+    /** The FFM binder for this struct. */
+    public static final StructBinder<FFM> $ = ffmStruct(FFM.class, ObjCRuntime.LazyInit.BINDER_CONFIG)
+        .m("name", opaque.p())
+        .m("types", opaque.p())
+        .build();
 
     protected ObjCMethodDescription(long address, @Nullable ByteBuffer container) {
         super(address, container);
@@ -65,21 +76,19 @@ public class ObjCMethodDescription extends Struct<ObjCMethodDescription> impleme
      * <p>The created instance holds a strong reference to the container object.</p>
      */
     public ObjCMethodDescription(ByteBuffer container) {
-        super(memAddress(container), __checkContainer(container, SIZEOF));
+        __checkContainer(container, SIZEOF);
+        super(memAddress(container), container);
     }
 
     @Override
     public int sizeof() { return SIZEOF; }
 
     /** @return the value of the {@code name} field. */
-    @NativeType("SEL")
-    public long name() { return nname(address()); }
+    public @NativeType("SEL") long name() { return nname(address()); }
     /** @return a {@link ByteBuffer} view of the null-terminated string pointed to by the {@code types} field. */
-    @NativeType("char *")
-    public ByteBuffer types() { return ntypes(address()); }
+    public @Nullable @NativeType("char *") ByteBuffer types() { return ntypes(address()); }
     /** @return the null-terminated string pointed to by the {@code types} field. */
-    @NativeType("char *")
-    public String typesString() { return ntypesString(address()); }
+    public @Nullable @NativeType("char *") String typesString() { return ntypesString(address()); }
 
     // -----------------------------------
 
@@ -95,7 +104,7 @@ public class ObjCMethodDescription extends Struct<ObjCMethodDescription> impleme
 
     /** Returns a new {@code ObjCMethodDescription} instance allocated with {@link BufferUtils}. */
     public static ObjCMethodDescription create() {
-        ByteBuffer container = BufferUtils.createByteBuffer(SIZEOF);
+        var container = BufferUtils.createByteBuffer(SIZEOF);
         return new ObjCMethodDescription(memAddress(container), container);
     }
 
@@ -133,7 +142,7 @@ public class ObjCMethodDescription extends Struct<ObjCMethodDescription> impleme
      * @param capacity the buffer capacity
      */
     public static ObjCMethodDescription.Buffer create(int capacity) {
-        ByteBuffer container = __create(capacity, SIZEOF);
+        var container = __create(capacity, SIZEOF);
         return new Buffer(memAddress(container), container, -1, 0, capacity, capacity);
     }
 
@@ -192,12 +201,12 @@ public class ObjCMethodDescription extends Struct<ObjCMethodDescription> impleme
 
     // -----------------------------------
 
-    /** Unsafe version of {@link #name}. */
+    /** Unsafe version of {@link #name() name}. */
     public static long nname(long struct) { return memGetAddress(struct + ObjCMethodDescription.NAME); }
-    /** Unsafe version of {@link #types}. */
-    public static ByteBuffer ntypes(long struct) { return memByteBufferNT1(memGetAddress(struct + ObjCMethodDescription.TYPES)); }
-    /** Unsafe version of {@link #typesString}. */
-    public static String ntypesString(long struct) { return memUTF8(memGetAddress(struct + ObjCMethodDescription.TYPES)); }
+    /** Unsafe version of {@link #types() types}. */
+    public static @Nullable ByteBuffer ntypes(long struct) { return memByteBufferNT1Safe(memGetAddress(struct + ObjCMethodDescription.TYPES)); }
+    /** Unsafe version of {@link #typesString() typesString}. */
+    public static @Nullable String ntypesString(long struct) { return memUTF8Safe(memGetAddress(struct + ObjCMethodDescription.TYPES)); }
 
     // -----------------------------------
 
@@ -243,14 +252,11 @@ public class ObjCMethodDescription extends Struct<ObjCMethodDescription> impleme
         }
 
         /** @return the value of the {@code name} field. */
-        @NativeType("SEL")
-        public long name() { return ObjCMethodDescription.nname(address()); }
+        public @NativeType("SEL") long name() { return ObjCMethodDescription.nname(address()); }
         /** @return a {@link ByteBuffer} view of the null-terminated string pointed to by the {@code types} field. */
-        @NativeType("char *")
-        public ByteBuffer types() { return ObjCMethodDescription.ntypes(address()); }
+        public @Nullable @NativeType("char *") ByteBuffer types() { return ObjCMethodDescription.ntypes(address()); }
         /** @return the null-terminated string pointed to by the {@code types} field. */
-        @NativeType("char *")
-        public String typesString() { return ObjCMethodDescription.ntypesString(address()); }
+        public @Nullable @NativeType("char *") String typesString() { return ObjCMethodDescription.ntypesString(address()); }
 
     }
 

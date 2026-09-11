@@ -13,7 +13,6 @@ import org.lwjgl.*;
 import org.lwjgl.system.*;
 
 import static org.lwjgl.system.MemoryUtil.*;
-import static org.lwjgl.system.MemoryStack.*;
 
 /**
  * <pre><code>
@@ -40,7 +39,7 @@ public class VkClearRect extends Struct<VkClearRect> implements NativeResource {
     static {
         VkRect2D.createSafe(NULL);
 
-        Layout layout = __struct(
+        var layout = __struct(
             __member(VkRect2D.SIZEOF, VkRect2D.ALIGNOF),
             __member(4),
             __member(4)
@@ -70,7 +69,8 @@ public class VkClearRect extends Struct<VkClearRect> implements NativeResource {
      * <p>The created instance holds a strong reference to the container object.</p>
      */
     public VkClearRect(ByteBuffer container) {
-        super(memAddress(container), __checkContainer(container, SIZEOF));
+        __checkContainer(container, SIZEOF);
+        super(memAddress(container), container);
     }
 
     @Override
@@ -79,11 +79,9 @@ public class VkClearRect extends Struct<VkClearRect> implements NativeResource {
     /** @return a {@link VkRect2D} view of the {@code rect} field. */
     public VkRect2D rect() { return nrect(address()); }
     /** @return the value of the {@code baseArrayLayer} field. */
-    @NativeType("uint32_t")
-    public int baseArrayLayer() { return nbaseArrayLayer(address()); }
+    public @NativeType("uint32_t") int baseArrayLayer() { return nbaseArrayLayer(address()); }
     /** @return the value of the {@code layerCount} field. */
-    @NativeType("uint32_t")
-    public int layerCount() { return nlayerCount(address()); }
+    public @NativeType("uint32_t") int layerCount() { return nlayerCount(address()); }
 
     /** Copies the specified {@link VkRect2D} to the {@code rect} field. */
     public VkClearRect rect(VkRect2D value) { nrect(address(), value); return this; }
@@ -103,7 +101,6 @@ public class VkClearRect extends Struct<VkClearRect> implements NativeResource {
         rect(rect);
         baseArrayLayer(baseArrayLayer);
         layerCount(layerCount);
-
         return this;
     }
 
@@ -133,7 +130,7 @@ public class VkClearRect extends Struct<VkClearRect> implements NativeResource {
 
     /** Returns a new {@code VkClearRect} instance allocated with {@link BufferUtils}. */
     public static VkClearRect create() {
-        ByteBuffer container = BufferUtils.createByteBuffer(SIZEOF);
+        var container = BufferUtils.createByteBuffer(SIZEOF);
         return new VkClearRect(memAddress(container), container);
     }
 
@@ -171,7 +168,7 @@ public class VkClearRect extends Struct<VkClearRect> implements NativeResource {
      * @param capacity the buffer capacity
      */
     public static VkClearRect.Buffer create(int capacity) {
-        ByteBuffer container = __create(capacity, SIZEOF);
+        var container = __create(capacity, SIZEOF);
         return new Buffer(memAddress(container), container, -1, 0, capacity, capacity);
     }
 
@@ -230,11 +227,11 @@ public class VkClearRect extends Struct<VkClearRect> implements NativeResource {
 
     // -----------------------------------
 
-    /** Unsafe version of {@link #rect}. */
+    /** Unsafe version of {@link #rect() rect}. */
     public static VkRect2D nrect(long struct) { return VkRect2D.create(struct + VkClearRect.RECT); }
-    /** Unsafe version of {@link #baseArrayLayer}. */
+    /** Unsafe version of {@link #baseArrayLayer() baseArrayLayer}. */
     public static int nbaseArrayLayer(long struct) { return memGetInt(struct + VkClearRect.BASEARRAYLAYER); }
-    /** Unsafe version of {@link #layerCount}. */
+    /** Unsafe version of {@link #layerCount() layerCount}. */
     public static int nlayerCount(long struct) { return memGetInt(struct + VkClearRect.LAYERCOUNT); }
 
     /** Unsafe version of {@link #rect(VkRect2D) rect}. */
@@ -290,11 +287,9 @@ public class VkClearRect extends Struct<VkClearRect> implements NativeResource {
         /** @return a {@link VkRect2D} view of the {@code rect} field. */
         public VkRect2D rect() { return VkClearRect.nrect(address()); }
         /** @return the value of the {@code baseArrayLayer} field. */
-        @NativeType("uint32_t")
-        public int baseArrayLayer() { return VkClearRect.nbaseArrayLayer(address()); }
+        public @NativeType("uint32_t") int baseArrayLayer() { return VkClearRect.nbaseArrayLayer(address()); }
         /** @return the value of the {@code layerCount} field. */
-        @NativeType("uint32_t")
-        public int layerCount() { return VkClearRect.nlayerCount(address()); }
+        public @NativeType("uint32_t") int layerCount() { return VkClearRect.nlayerCount(address()); }
 
         /** Copies the specified {@link VkRect2D} to the {@code rect} field. */
         public VkClearRect.Buffer rect(VkRect2D value) { VkClearRect.nrect(address(), value); return this; }

@@ -13,7 +13,6 @@ import org.lwjgl.*;
 import org.lwjgl.system.*;
 
 import static org.lwjgl.system.MemoryUtil.*;
-import static org.lwjgl.system.MemoryStack.*;
 
 /**
  * <pre><code>
@@ -42,7 +41,7 @@ public class VkPipelineSampleLocationsStateCreateInfoEXT extends Struct<VkPipeli
     static {
         VkSampleLocationsInfoEXT.createSafe(NULL);
 
-        Layout layout = __struct(
+        var layout = __struct(
             __member(4),
             __member(POINTER_SIZE),
             __member(4),
@@ -74,21 +73,19 @@ public class VkPipelineSampleLocationsStateCreateInfoEXT extends Struct<VkPipeli
      * <p>The created instance holds a strong reference to the container object.</p>
      */
     public VkPipelineSampleLocationsStateCreateInfoEXT(ByteBuffer container) {
-        super(memAddress(container), __checkContainer(container, SIZEOF));
+        __checkContainer(container, SIZEOF);
+        super(memAddress(container), container);
     }
 
     @Override
     public int sizeof() { return SIZEOF; }
 
     /** @return the value of the {@code sType} field. */
-    @NativeType("VkStructureType")
-    public int sType() { return nsType(address()); }
+    public @NativeType("VkStructureType") int sType() { return nsType(address()); }
     /** @return the value of the {@code pNext} field. */
-    @NativeType("void const *")
-    public long pNext() { return npNext(address()); }
+    public @NativeType("void const *") long pNext() { return npNext(address()); }
     /** @return the value of the {@code sampleLocationsEnable} field. */
-    @NativeType("VkBool32")
-    public boolean sampleLocationsEnable() { return nsampleLocationsEnable(address()) != 0; }
+    public @NativeType("VkBool32") boolean sampleLocationsEnable() { return nsampleLocationsEnable(address()) != 0; }
     /** @return a {@link VkSampleLocationsInfoEXT} view of the {@code sampleLocationsInfo} field. */
     public VkSampleLocationsInfoEXT sampleLocationsInfo() { return nsampleLocationsInfo(address()); }
 
@@ -116,7 +113,6 @@ public class VkPipelineSampleLocationsStateCreateInfoEXT extends Struct<VkPipeli
         pNext(pNext);
         sampleLocationsEnable(sampleLocationsEnable);
         sampleLocationsInfo(sampleLocationsInfo);
-
         return this;
     }
 
@@ -146,7 +142,7 @@ public class VkPipelineSampleLocationsStateCreateInfoEXT extends Struct<VkPipeli
 
     /** Returns a new {@code VkPipelineSampleLocationsStateCreateInfoEXT} instance allocated with {@link BufferUtils}. */
     public static VkPipelineSampleLocationsStateCreateInfoEXT create() {
-        ByteBuffer container = BufferUtils.createByteBuffer(SIZEOF);
+        var container = BufferUtils.createByteBuffer(SIZEOF);
         return new VkPipelineSampleLocationsStateCreateInfoEXT(memAddress(container), container);
     }
 
@@ -184,7 +180,7 @@ public class VkPipelineSampleLocationsStateCreateInfoEXT extends Struct<VkPipeli
      * @param capacity the buffer capacity
      */
     public static VkPipelineSampleLocationsStateCreateInfoEXT.Buffer create(int capacity) {
-        ByteBuffer container = __create(capacity, SIZEOF);
+        var container = __create(capacity, SIZEOF);
         return new Buffer(memAddress(container), container, -1, 0, capacity, capacity);
     }
 
@@ -243,13 +239,13 @@ public class VkPipelineSampleLocationsStateCreateInfoEXT extends Struct<VkPipeli
 
     // -----------------------------------
 
-    /** Unsafe version of {@link #sType}. */
+    /** Unsafe version of {@link #sType() sType}. */
     public static int nsType(long struct) { return memGetInt(struct + VkPipelineSampleLocationsStateCreateInfoEXT.STYPE); }
-    /** Unsafe version of {@link #pNext}. */
+    /** Unsafe version of {@link #pNext() pNext}. */
     public static long npNext(long struct) { return memGetAddress(struct + VkPipelineSampleLocationsStateCreateInfoEXT.PNEXT); }
-    /** Unsafe version of {@link #sampleLocationsEnable}. */
+    /** Unsafe version of {@link #sampleLocationsEnable() sampleLocationsEnable}. */
     public static int nsampleLocationsEnable(long struct) { return memGetInt(struct + VkPipelineSampleLocationsStateCreateInfoEXT.SAMPLELOCATIONSENABLE); }
-    /** Unsafe version of {@link #sampleLocationsInfo}. */
+    /** Unsafe version of {@link #sampleLocationsInfo() sampleLocationsInfo}. */
     public static VkSampleLocationsInfoEXT nsampleLocationsInfo(long struct) { return VkSampleLocationsInfoEXT.create(struct + VkPipelineSampleLocationsStateCreateInfoEXT.SAMPLELOCATIONSINFO); }
 
     /** Unsafe version of {@link #sType(int) sType}. */
@@ -314,14 +310,11 @@ public class VkPipelineSampleLocationsStateCreateInfoEXT extends Struct<VkPipeli
         }
 
         /** @return the value of the {@code sType} field. */
-        @NativeType("VkStructureType")
-        public int sType() { return VkPipelineSampleLocationsStateCreateInfoEXT.nsType(address()); }
+        public @NativeType("VkStructureType") int sType() { return VkPipelineSampleLocationsStateCreateInfoEXT.nsType(address()); }
         /** @return the value of the {@code pNext} field. */
-        @NativeType("void const *")
-        public long pNext() { return VkPipelineSampleLocationsStateCreateInfoEXT.npNext(address()); }
+        public @NativeType("void const *") long pNext() { return VkPipelineSampleLocationsStateCreateInfoEXT.npNext(address()); }
         /** @return the value of the {@code sampleLocationsEnable} field. */
-        @NativeType("VkBool32")
-        public boolean sampleLocationsEnable() { return VkPipelineSampleLocationsStateCreateInfoEXT.nsampleLocationsEnable(address()) != 0; }
+        public @NativeType("VkBool32") boolean sampleLocationsEnable() { return VkPipelineSampleLocationsStateCreateInfoEXT.nsampleLocationsEnable(address()) != 0; }
         /** @return a {@link VkSampleLocationsInfoEXT} view of the {@code sampleLocationsInfo} field. */
         public VkSampleLocationsInfoEXT sampleLocationsInfo() { return VkPipelineSampleLocationsStateCreateInfoEXT.nsampleLocationsInfo(address()); }
 

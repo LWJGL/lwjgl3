@@ -13,7 +13,6 @@ import org.lwjgl.*;
 import org.lwjgl.system.*;
 
 import static org.lwjgl.system.MemoryUtil.*;
-import static org.lwjgl.system.MemoryStack.*;
 
 /**
  * <pre>{@code
@@ -52,7 +51,7 @@ public class VkCooperativeMatrixPropertiesNV extends Struct<VkCooperativeMatrixP
         SCOPE;
 
     static {
-        Layout layout = __struct(
+        var layout = __struct(
             __member(4),
             __member(POINTER_SIZE),
             __member(4),
@@ -96,42 +95,33 @@ public class VkCooperativeMatrixPropertiesNV extends Struct<VkCooperativeMatrixP
      * <p>The created instance holds a strong reference to the container object.</p>
      */
     public VkCooperativeMatrixPropertiesNV(ByteBuffer container) {
-        super(memAddress(container), __checkContainer(container, SIZEOF));
+        __checkContainer(container, SIZEOF);
+        super(memAddress(container), container);
     }
 
     @Override
     public int sizeof() { return SIZEOF; }
 
     /** @return the value of the {@code sType} field. */
-    @NativeType("VkStructureType")
-    public int sType() { return nsType(address()); }
+    public @NativeType("VkStructureType") int sType() { return nsType(address()); }
     /** @return the value of the {@code pNext} field. */
-    @NativeType("void *")
-    public long pNext() { return npNext(address()); }
+    public @NativeType("void *") long pNext() { return npNext(address()); }
     /** @return the value of the {@code MSize} field. */
-    @NativeType("uint32_t")
-    public int MSize() { return nMSize(address()); }
+    public @NativeType("uint32_t") int MSize() { return nMSize(address()); }
     /** @return the value of the {@code NSize} field. */
-    @NativeType("uint32_t")
-    public int NSize() { return nNSize(address()); }
+    public @NativeType("uint32_t") int NSize() { return nNSize(address()); }
     /** @return the value of the {@code KSize} field. */
-    @NativeType("uint32_t")
-    public int KSize() { return nKSize(address()); }
+    public @NativeType("uint32_t") int KSize() { return nKSize(address()); }
     /** @return the value of the {@code AType} field. */
-    @NativeType("VkComponentTypeNV")
-    public int AType() { return nAType(address()); }
+    public @NativeType("VkComponentTypeNV") int AType() { return nAType(address()); }
     /** @return the value of the {@code BType} field. */
-    @NativeType("VkComponentTypeNV")
-    public int BType() { return nBType(address()); }
+    public @NativeType("VkComponentTypeNV") int BType() { return nBType(address()); }
     /** @return the value of the {@code CType} field. */
-    @NativeType("VkComponentTypeNV")
-    public int CType() { return nCType(address()); }
+    public @NativeType("VkComponentTypeNV") int CType() { return nCType(address()); }
     /** @return the value of the {@code DType} field. */
-    @NativeType("VkComponentTypeNV")
-    public int DType() { return nDType(address()); }
+    public @NativeType("VkComponentTypeNV") int DType() { return nDType(address()); }
     /** @return the value of the {@code scope} field. */
-    @NativeType("VkScopeNV")
-    public int scope() { return nscope(address()); }
+    public @NativeType("VkScopeNV") int scope() { return nscope(address()); }
 
     /** Sets the specified value to the {@code sType} field. */
     public VkCooperativeMatrixPropertiesNV sType(@NativeType("VkStructureType") int value) { nsType(address(), value); return this; }
@@ -147,7 +137,6 @@ public class VkCooperativeMatrixPropertiesNV extends Struct<VkCooperativeMatrixP
     ) {
         sType(sType);
         pNext(pNext);
-
         return this;
     }
 
@@ -177,7 +166,7 @@ public class VkCooperativeMatrixPropertiesNV extends Struct<VkCooperativeMatrixP
 
     /** Returns a new {@code VkCooperativeMatrixPropertiesNV} instance allocated with {@link BufferUtils}. */
     public static VkCooperativeMatrixPropertiesNV create() {
-        ByteBuffer container = BufferUtils.createByteBuffer(SIZEOF);
+        var container = BufferUtils.createByteBuffer(SIZEOF);
         return new VkCooperativeMatrixPropertiesNV(memAddress(container), container);
     }
 
@@ -215,7 +204,7 @@ public class VkCooperativeMatrixPropertiesNV extends Struct<VkCooperativeMatrixP
      * @param capacity the buffer capacity
      */
     public static VkCooperativeMatrixPropertiesNV.Buffer create(int capacity) {
-        ByteBuffer container = __create(capacity, SIZEOF);
+        var container = __create(capacity, SIZEOF);
         return new Buffer(memAddress(container), container, -1, 0, capacity, capacity);
     }
 
@@ -274,25 +263,25 @@ public class VkCooperativeMatrixPropertiesNV extends Struct<VkCooperativeMatrixP
 
     // -----------------------------------
 
-    /** Unsafe version of {@link #sType}. */
+    /** Unsafe version of {@link #sType() sType}. */
     public static int nsType(long struct) { return memGetInt(struct + VkCooperativeMatrixPropertiesNV.STYPE); }
-    /** Unsafe version of {@link #pNext}. */
+    /** Unsafe version of {@link #pNext() pNext}. */
     public static long npNext(long struct) { return memGetAddress(struct + VkCooperativeMatrixPropertiesNV.PNEXT); }
-    /** Unsafe version of {@link #MSize}. */
+    /** Unsafe version of {@link #MSize() MSize}. */
     public static int nMSize(long struct) { return memGetInt(struct + VkCooperativeMatrixPropertiesNV.MSIZE); }
-    /** Unsafe version of {@link #NSize}. */
+    /** Unsafe version of {@link #NSize() NSize}. */
     public static int nNSize(long struct) { return memGetInt(struct + VkCooperativeMatrixPropertiesNV.NSIZE); }
-    /** Unsafe version of {@link #KSize}. */
+    /** Unsafe version of {@link #KSize() KSize}. */
     public static int nKSize(long struct) { return memGetInt(struct + VkCooperativeMatrixPropertiesNV.KSIZE); }
-    /** Unsafe version of {@link #AType}. */
+    /** Unsafe version of {@link #AType() AType}. */
     public static int nAType(long struct) { return memGetInt(struct + VkCooperativeMatrixPropertiesNV.ATYPE); }
-    /** Unsafe version of {@link #BType}. */
+    /** Unsafe version of {@link #BType() BType}. */
     public static int nBType(long struct) { return memGetInt(struct + VkCooperativeMatrixPropertiesNV.BTYPE); }
-    /** Unsafe version of {@link #CType}. */
+    /** Unsafe version of {@link #CType() CType}. */
     public static int nCType(long struct) { return memGetInt(struct + VkCooperativeMatrixPropertiesNV.CTYPE); }
-    /** Unsafe version of {@link #DType}. */
+    /** Unsafe version of {@link #DType() DType}. */
     public static int nDType(long struct) { return memGetInt(struct + VkCooperativeMatrixPropertiesNV.DTYPE); }
-    /** Unsafe version of {@link #scope}. */
+    /** Unsafe version of {@link #scope() scope}. */
     public static int nscope(long struct) { return memGetInt(struct + VkCooperativeMatrixPropertiesNV.SCOPE); }
 
     /** Unsafe version of {@link #sType(int) sType}. */
@@ -344,35 +333,25 @@ public class VkCooperativeMatrixPropertiesNV extends Struct<VkCooperativeMatrixP
         }
 
         /** @return the value of the {@code sType} field. */
-        @NativeType("VkStructureType")
-        public int sType() { return VkCooperativeMatrixPropertiesNV.nsType(address()); }
+        public @NativeType("VkStructureType") int sType() { return VkCooperativeMatrixPropertiesNV.nsType(address()); }
         /** @return the value of the {@code pNext} field. */
-        @NativeType("void *")
-        public long pNext() { return VkCooperativeMatrixPropertiesNV.npNext(address()); }
+        public @NativeType("void *") long pNext() { return VkCooperativeMatrixPropertiesNV.npNext(address()); }
         /** @return the value of the {@code MSize} field. */
-        @NativeType("uint32_t")
-        public int MSize() { return VkCooperativeMatrixPropertiesNV.nMSize(address()); }
+        public @NativeType("uint32_t") int MSize() { return VkCooperativeMatrixPropertiesNV.nMSize(address()); }
         /** @return the value of the {@code NSize} field. */
-        @NativeType("uint32_t")
-        public int NSize() { return VkCooperativeMatrixPropertiesNV.nNSize(address()); }
+        public @NativeType("uint32_t") int NSize() { return VkCooperativeMatrixPropertiesNV.nNSize(address()); }
         /** @return the value of the {@code KSize} field. */
-        @NativeType("uint32_t")
-        public int KSize() { return VkCooperativeMatrixPropertiesNV.nKSize(address()); }
+        public @NativeType("uint32_t") int KSize() { return VkCooperativeMatrixPropertiesNV.nKSize(address()); }
         /** @return the value of the {@code AType} field. */
-        @NativeType("VkComponentTypeNV")
-        public int AType() { return VkCooperativeMatrixPropertiesNV.nAType(address()); }
+        public @NativeType("VkComponentTypeNV") int AType() { return VkCooperativeMatrixPropertiesNV.nAType(address()); }
         /** @return the value of the {@code BType} field. */
-        @NativeType("VkComponentTypeNV")
-        public int BType() { return VkCooperativeMatrixPropertiesNV.nBType(address()); }
+        public @NativeType("VkComponentTypeNV") int BType() { return VkCooperativeMatrixPropertiesNV.nBType(address()); }
         /** @return the value of the {@code CType} field. */
-        @NativeType("VkComponentTypeNV")
-        public int CType() { return VkCooperativeMatrixPropertiesNV.nCType(address()); }
+        public @NativeType("VkComponentTypeNV") int CType() { return VkCooperativeMatrixPropertiesNV.nCType(address()); }
         /** @return the value of the {@code DType} field. */
-        @NativeType("VkComponentTypeNV")
-        public int DType() { return VkCooperativeMatrixPropertiesNV.nDType(address()); }
+        public @NativeType("VkComponentTypeNV") int DType() { return VkCooperativeMatrixPropertiesNV.nDType(address()); }
         /** @return the value of the {@code scope} field. */
-        @NativeType("VkScopeNV")
-        public int scope() { return VkCooperativeMatrixPropertiesNV.nscope(address()); }
+        public @NativeType("VkScopeNV") int scope() { return VkCooperativeMatrixPropertiesNV.nscope(address()); }
 
         /** Sets the specified value to the {@code sType} field. */
         public VkCooperativeMatrixPropertiesNV.Buffer sType(@NativeType("VkStructureType") int value) { VkCooperativeMatrixPropertiesNV.nsType(address(), value); return this; }

@@ -13,7 +13,6 @@ import org.lwjgl.*;
 import org.lwjgl.system.*;
 
 import static org.lwjgl.system.MemoryUtil.*;
-import static org.lwjgl.system.MemoryStack.*;
 
 /**
  * <pre>{@code
@@ -52,7 +51,7 @@ public class VkClusterAccelerationStructureTriangleClusterInputNV extends Struct
         MINPOSITIONTRUNCATEBITCOUNT;
 
     static {
-        Layout layout = __struct(
+        var layout = __struct(
             __member(4),
             __member(POINTER_SIZE),
             __member(4),
@@ -96,42 +95,33 @@ public class VkClusterAccelerationStructureTriangleClusterInputNV extends Struct
      * <p>The created instance holds a strong reference to the container object.</p>
      */
     public VkClusterAccelerationStructureTriangleClusterInputNV(ByteBuffer container) {
-        super(memAddress(container), __checkContainer(container, SIZEOF));
+        __checkContainer(container, SIZEOF);
+        super(memAddress(container), container);
     }
 
     @Override
     public int sizeof() { return SIZEOF; }
 
     /** @return the value of the {@code sType} field. */
-    @NativeType("VkStructureType")
-    public int sType() { return nsType(address()); }
+    public @NativeType("VkStructureType") int sType() { return nsType(address()); }
     /** @return the value of the {@code pNext} field. */
-    @NativeType("void *")
-    public long pNext() { return npNext(address()); }
+    public @NativeType("void *") long pNext() { return npNext(address()); }
     /** @return the value of the {@code vertexFormat} field. */
-    @NativeType("VkFormat")
-    public int vertexFormat() { return nvertexFormat(address()); }
+    public @NativeType("VkFormat") int vertexFormat() { return nvertexFormat(address()); }
     /** @return the value of the {@code maxGeometryIndexValue} field. */
-    @NativeType("uint32_t")
-    public int maxGeometryIndexValue() { return nmaxGeometryIndexValue(address()); }
+    public @NativeType("uint32_t") int maxGeometryIndexValue() { return nmaxGeometryIndexValue(address()); }
     /** @return the value of the {@code maxClusterUniqueGeometryCount} field. */
-    @NativeType("uint32_t")
-    public int maxClusterUniqueGeometryCount() { return nmaxClusterUniqueGeometryCount(address()); }
+    public @NativeType("uint32_t") int maxClusterUniqueGeometryCount() { return nmaxClusterUniqueGeometryCount(address()); }
     /** @return the value of the {@code maxClusterTriangleCount} field. */
-    @NativeType("uint32_t")
-    public int maxClusterTriangleCount() { return nmaxClusterTriangleCount(address()); }
+    public @NativeType("uint32_t") int maxClusterTriangleCount() { return nmaxClusterTriangleCount(address()); }
     /** @return the value of the {@code maxClusterVertexCount} field. */
-    @NativeType("uint32_t")
-    public int maxClusterVertexCount() { return nmaxClusterVertexCount(address()); }
+    public @NativeType("uint32_t") int maxClusterVertexCount() { return nmaxClusterVertexCount(address()); }
     /** @return the value of the {@code maxTotalTriangleCount} field. */
-    @NativeType("uint32_t")
-    public int maxTotalTriangleCount() { return nmaxTotalTriangleCount(address()); }
+    public @NativeType("uint32_t") int maxTotalTriangleCount() { return nmaxTotalTriangleCount(address()); }
     /** @return the value of the {@code maxTotalVertexCount} field. */
-    @NativeType("uint32_t")
-    public int maxTotalVertexCount() { return nmaxTotalVertexCount(address()); }
+    public @NativeType("uint32_t") int maxTotalVertexCount() { return nmaxTotalVertexCount(address()); }
     /** @return the value of the {@code minPositionTruncateBitCount} field. */
-    @NativeType("uint32_t")
-    public int minPositionTruncateBitCount() { return nminPositionTruncateBitCount(address()); }
+    public @NativeType("uint32_t") int minPositionTruncateBitCount() { return nminPositionTruncateBitCount(address()); }
 
     /** Sets the specified value to the {@code sType} field. */
     public VkClusterAccelerationStructureTriangleClusterInputNV sType(@NativeType("VkStructureType") int value) { nsType(address(), value); return this; }
@@ -179,7 +169,6 @@ public class VkClusterAccelerationStructureTriangleClusterInputNV extends Struct
         maxTotalTriangleCount(maxTotalTriangleCount);
         maxTotalVertexCount(maxTotalVertexCount);
         minPositionTruncateBitCount(minPositionTruncateBitCount);
-
         return this;
     }
 
@@ -209,7 +198,7 @@ public class VkClusterAccelerationStructureTriangleClusterInputNV extends Struct
 
     /** Returns a new {@code VkClusterAccelerationStructureTriangleClusterInputNV} instance allocated with {@link BufferUtils}. */
     public static VkClusterAccelerationStructureTriangleClusterInputNV create() {
-        ByteBuffer container = BufferUtils.createByteBuffer(SIZEOF);
+        var container = BufferUtils.createByteBuffer(SIZEOF);
         return new VkClusterAccelerationStructureTriangleClusterInputNV(memAddress(container), container);
     }
 
@@ -247,7 +236,7 @@ public class VkClusterAccelerationStructureTriangleClusterInputNV extends Struct
      * @param capacity the buffer capacity
      */
     public static VkClusterAccelerationStructureTriangleClusterInputNV.Buffer create(int capacity) {
-        ByteBuffer container = __create(capacity, SIZEOF);
+        var container = __create(capacity, SIZEOF);
         return new Buffer(memAddress(container), container, -1, 0, capacity, capacity);
     }
 
@@ -306,25 +295,25 @@ public class VkClusterAccelerationStructureTriangleClusterInputNV extends Struct
 
     // -----------------------------------
 
-    /** Unsafe version of {@link #sType}. */
+    /** Unsafe version of {@link #sType() sType}. */
     public static int nsType(long struct) { return memGetInt(struct + VkClusterAccelerationStructureTriangleClusterInputNV.STYPE); }
-    /** Unsafe version of {@link #pNext}. */
+    /** Unsafe version of {@link #pNext() pNext}. */
     public static long npNext(long struct) { return memGetAddress(struct + VkClusterAccelerationStructureTriangleClusterInputNV.PNEXT); }
-    /** Unsafe version of {@link #vertexFormat}. */
+    /** Unsafe version of {@link #vertexFormat() vertexFormat}. */
     public static int nvertexFormat(long struct) { return memGetInt(struct + VkClusterAccelerationStructureTriangleClusterInputNV.VERTEXFORMAT); }
-    /** Unsafe version of {@link #maxGeometryIndexValue}. */
+    /** Unsafe version of {@link #maxGeometryIndexValue() maxGeometryIndexValue}. */
     public static int nmaxGeometryIndexValue(long struct) { return memGetInt(struct + VkClusterAccelerationStructureTriangleClusterInputNV.MAXGEOMETRYINDEXVALUE); }
-    /** Unsafe version of {@link #maxClusterUniqueGeometryCount}. */
+    /** Unsafe version of {@link #maxClusterUniqueGeometryCount() maxClusterUniqueGeometryCount}. */
     public static int nmaxClusterUniqueGeometryCount(long struct) { return memGetInt(struct + VkClusterAccelerationStructureTriangleClusterInputNV.MAXCLUSTERUNIQUEGEOMETRYCOUNT); }
-    /** Unsafe version of {@link #maxClusterTriangleCount}. */
+    /** Unsafe version of {@link #maxClusterTriangleCount() maxClusterTriangleCount}. */
     public static int nmaxClusterTriangleCount(long struct) { return memGetInt(struct + VkClusterAccelerationStructureTriangleClusterInputNV.MAXCLUSTERTRIANGLECOUNT); }
-    /** Unsafe version of {@link #maxClusterVertexCount}. */
+    /** Unsafe version of {@link #maxClusterVertexCount() maxClusterVertexCount}. */
     public static int nmaxClusterVertexCount(long struct) { return memGetInt(struct + VkClusterAccelerationStructureTriangleClusterInputNV.MAXCLUSTERVERTEXCOUNT); }
-    /** Unsafe version of {@link #maxTotalTriangleCount}. */
+    /** Unsafe version of {@link #maxTotalTriangleCount() maxTotalTriangleCount}. */
     public static int nmaxTotalTriangleCount(long struct) { return memGetInt(struct + VkClusterAccelerationStructureTriangleClusterInputNV.MAXTOTALTRIANGLECOUNT); }
-    /** Unsafe version of {@link #maxTotalVertexCount}. */
+    /** Unsafe version of {@link #maxTotalVertexCount() maxTotalVertexCount}. */
     public static int nmaxTotalVertexCount(long struct) { return memGetInt(struct + VkClusterAccelerationStructureTriangleClusterInputNV.MAXTOTALVERTEXCOUNT); }
-    /** Unsafe version of {@link #minPositionTruncateBitCount}. */
+    /** Unsafe version of {@link #minPositionTruncateBitCount() minPositionTruncateBitCount}. */
     public static int nminPositionTruncateBitCount(long struct) { return memGetInt(struct + VkClusterAccelerationStructureTriangleClusterInputNV.MINPOSITIONTRUNCATEBITCOUNT); }
 
     /** Unsafe version of {@link #sType(int) sType}. */
@@ -392,35 +381,25 @@ public class VkClusterAccelerationStructureTriangleClusterInputNV extends Struct
         }
 
         /** @return the value of the {@code sType} field. */
-        @NativeType("VkStructureType")
-        public int sType() { return VkClusterAccelerationStructureTriangleClusterInputNV.nsType(address()); }
+        public @NativeType("VkStructureType") int sType() { return VkClusterAccelerationStructureTriangleClusterInputNV.nsType(address()); }
         /** @return the value of the {@code pNext} field. */
-        @NativeType("void *")
-        public long pNext() { return VkClusterAccelerationStructureTriangleClusterInputNV.npNext(address()); }
+        public @NativeType("void *") long pNext() { return VkClusterAccelerationStructureTriangleClusterInputNV.npNext(address()); }
         /** @return the value of the {@code vertexFormat} field. */
-        @NativeType("VkFormat")
-        public int vertexFormat() { return VkClusterAccelerationStructureTriangleClusterInputNV.nvertexFormat(address()); }
+        public @NativeType("VkFormat") int vertexFormat() { return VkClusterAccelerationStructureTriangleClusterInputNV.nvertexFormat(address()); }
         /** @return the value of the {@code maxGeometryIndexValue} field. */
-        @NativeType("uint32_t")
-        public int maxGeometryIndexValue() { return VkClusterAccelerationStructureTriangleClusterInputNV.nmaxGeometryIndexValue(address()); }
+        public @NativeType("uint32_t") int maxGeometryIndexValue() { return VkClusterAccelerationStructureTriangleClusterInputNV.nmaxGeometryIndexValue(address()); }
         /** @return the value of the {@code maxClusterUniqueGeometryCount} field. */
-        @NativeType("uint32_t")
-        public int maxClusterUniqueGeometryCount() { return VkClusterAccelerationStructureTriangleClusterInputNV.nmaxClusterUniqueGeometryCount(address()); }
+        public @NativeType("uint32_t") int maxClusterUniqueGeometryCount() { return VkClusterAccelerationStructureTriangleClusterInputNV.nmaxClusterUniqueGeometryCount(address()); }
         /** @return the value of the {@code maxClusterTriangleCount} field. */
-        @NativeType("uint32_t")
-        public int maxClusterTriangleCount() { return VkClusterAccelerationStructureTriangleClusterInputNV.nmaxClusterTriangleCount(address()); }
+        public @NativeType("uint32_t") int maxClusterTriangleCount() { return VkClusterAccelerationStructureTriangleClusterInputNV.nmaxClusterTriangleCount(address()); }
         /** @return the value of the {@code maxClusterVertexCount} field. */
-        @NativeType("uint32_t")
-        public int maxClusterVertexCount() { return VkClusterAccelerationStructureTriangleClusterInputNV.nmaxClusterVertexCount(address()); }
+        public @NativeType("uint32_t") int maxClusterVertexCount() { return VkClusterAccelerationStructureTriangleClusterInputNV.nmaxClusterVertexCount(address()); }
         /** @return the value of the {@code maxTotalTriangleCount} field. */
-        @NativeType("uint32_t")
-        public int maxTotalTriangleCount() { return VkClusterAccelerationStructureTriangleClusterInputNV.nmaxTotalTriangleCount(address()); }
+        public @NativeType("uint32_t") int maxTotalTriangleCount() { return VkClusterAccelerationStructureTriangleClusterInputNV.nmaxTotalTriangleCount(address()); }
         /** @return the value of the {@code maxTotalVertexCount} field. */
-        @NativeType("uint32_t")
-        public int maxTotalVertexCount() { return VkClusterAccelerationStructureTriangleClusterInputNV.nmaxTotalVertexCount(address()); }
+        public @NativeType("uint32_t") int maxTotalVertexCount() { return VkClusterAccelerationStructureTriangleClusterInputNV.nmaxTotalVertexCount(address()); }
         /** @return the value of the {@code minPositionTruncateBitCount} field. */
-        @NativeType("uint32_t")
-        public int minPositionTruncateBitCount() { return VkClusterAccelerationStructureTriangleClusterInputNV.nminPositionTruncateBitCount(address()); }
+        public @NativeType("uint32_t") int minPositionTruncateBitCount() { return VkClusterAccelerationStructureTriangleClusterInputNV.nminPositionTruncateBitCount(address()); }
 
         /** Sets the specified value to the {@code sType} field. */
         public VkClusterAccelerationStructureTriangleClusterInputNV.Buffer sType(@NativeType("VkStructureType") int value) { VkClusterAccelerationStructureTriangleClusterInputNV.nsType(address(), value); return this; }

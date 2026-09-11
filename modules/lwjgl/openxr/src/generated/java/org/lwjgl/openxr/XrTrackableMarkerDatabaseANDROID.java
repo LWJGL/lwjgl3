@@ -14,7 +14,6 @@ import org.lwjgl.system.*;
 
 import static org.lwjgl.system.Checks.*;
 import static org.lwjgl.system.MemoryUtil.*;
-import static org.lwjgl.system.MemoryStack.*;
 
 /**
  * <pre><code>
@@ -39,7 +38,7 @@ public class XrTrackableMarkerDatabaseANDROID extends Struct<XrTrackableMarkerDa
         ENTRIES;
 
     static {
-        Layout layout = __struct(
+        var layout = __struct(
             __member(4),
             __member(4),
             __member(POINTER_SIZE)
@@ -69,21 +68,19 @@ public class XrTrackableMarkerDatabaseANDROID extends Struct<XrTrackableMarkerDa
      * <p>The created instance holds a strong reference to the container object.</p>
      */
     public XrTrackableMarkerDatabaseANDROID(ByteBuffer container) {
-        super(memAddress(container), __checkContainer(container, SIZEOF));
+        __checkContainer(container, SIZEOF);
+        super(memAddress(container), container);
     }
 
     @Override
     public int sizeof() { return SIZEOF; }
 
     /** @return the value of the {@code dictionary} field. */
-    @NativeType("XrTrackableMarkerDictionaryANDROID")
-    public int dictionary() { return ndictionary(address()); }
+    public @NativeType("XrTrackableMarkerDictionaryANDROID") int dictionary() { return ndictionary(address()); }
     /** @return the value of the {@code entryCount} field. */
-    @NativeType("uint32_t")
-    public int entryCount() { return nentryCount(address()); }
+    public @NativeType("uint32_t") int entryCount() { return nentryCount(address()); }
     /** @return a {@link XrTrackableMarkerDatabaseEntryANDROID.Buffer} view of the struct array pointed to by the {@code entries} field. */
-    @NativeType("XrTrackableMarkerDatabaseEntryANDROID const *")
-    public XrTrackableMarkerDatabaseEntryANDROID.@Nullable Buffer entries() { return nentries(address()); }
+    public @NativeType("XrTrackableMarkerDatabaseEntryANDROID const *") XrTrackableMarkerDatabaseEntryANDROID.@Nullable Buffer entries() { return nentries(address()); }
 
     /** Sets the specified value to the {@code dictionary} field. */
     public XrTrackableMarkerDatabaseANDROID dictionary(@NativeType("XrTrackableMarkerDictionaryANDROID") int value) { ndictionary(address(), value); return this; }
@@ -97,7 +94,6 @@ public class XrTrackableMarkerDatabaseANDROID extends Struct<XrTrackableMarkerDa
     ) {
         dictionary(dictionary);
         entries(entries);
-
         return this;
     }
 
@@ -127,7 +123,7 @@ public class XrTrackableMarkerDatabaseANDROID extends Struct<XrTrackableMarkerDa
 
     /** Returns a new {@code XrTrackableMarkerDatabaseANDROID} instance allocated with {@link BufferUtils}. */
     public static XrTrackableMarkerDatabaseANDROID create() {
-        ByteBuffer container = BufferUtils.createByteBuffer(SIZEOF);
+        var container = BufferUtils.createByteBuffer(SIZEOF);
         return new XrTrackableMarkerDatabaseANDROID(memAddress(container), container);
     }
 
@@ -165,7 +161,7 @@ public class XrTrackableMarkerDatabaseANDROID extends Struct<XrTrackableMarkerDa
      * @param capacity the buffer capacity
      */
     public static XrTrackableMarkerDatabaseANDROID.Buffer create(int capacity) {
-        ByteBuffer container = __create(capacity, SIZEOF);
+        var container = __create(capacity, SIZEOF);
         return new Buffer(memAddress(container), container, -1, 0, capacity, capacity);
     }
 
@@ -224,11 +220,11 @@ public class XrTrackableMarkerDatabaseANDROID extends Struct<XrTrackableMarkerDa
 
     // -----------------------------------
 
-    /** Unsafe version of {@link #dictionary}. */
+    /** Unsafe version of {@link #dictionary() dictionary}. */
     public static int ndictionary(long struct) { return memGetInt(struct + XrTrackableMarkerDatabaseANDROID.DICTIONARY); }
-    /** Unsafe version of {@link #entryCount}. */
+    /** Unsafe version of {@link #entryCount() entryCount}. */
     public static int nentryCount(long struct) { return memGetInt(struct + XrTrackableMarkerDatabaseANDROID.ENTRYCOUNT); }
-    /** Unsafe version of {@link #entries}. */
+    /** Unsafe version of {@link #entries() entries}. */
     public static XrTrackableMarkerDatabaseEntryANDROID.@Nullable Buffer nentries(long struct) { return XrTrackableMarkerDatabaseEntryANDROID.createSafe(memGetAddress(struct + XrTrackableMarkerDatabaseANDROID.ENTRIES), nentryCount(struct)); }
 
     /** Unsafe version of {@link #dictionary(int) dictionary}. */
@@ -236,7 +232,10 @@ public class XrTrackableMarkerDatabaseANDROID extends Struct<XrTrackableMarkerDa
     /** Sets the specified value to the {@code entryCount} field of the specified {@code struct}. */
     public static void nentryCount(long struct, int value) { memPutInt(struct + XrTrackableMarkerDatabaseANDROID.ENTRYCOUNT, value); }
     /** Unsafe version of {@link #entries(XrTrackableMarkerDatabaseEntryANDROID.Buffer) entries}. */
-    public static void nentries(long struct, XrTrackableMarkerDatabaseEntryANDROID.@Nullable Buffer value) { memPutAddress(struct + XrTrackableMarkerDatabaseANDROID.ENTRIES, memAddressSafe(value)); nentryCount(struct, value == null ? 0 : value.remaining()); }
+    public static void nentries(long struct, XrTrackableMarkerDatabaseEntryANDROID.@Nullable Buffer value) {
+        memPutAddress(struct + XrTrackableMarkerDatabaseANDROID.ENTRIES, memAddressSafe(value));
+        nentryCount(struct, value == null ? 0 : value.remaining());
+    }
 
     /**
      * Validates pointer members that should not be {@code NULL}.
@@ -293,14 +292,11 @@ public class XrTrackableMarkerDatabaseANDROID extends Struct<XrTrackableMarkerDa
         }
 
         /** @return the value of the {@code dictionary} field. */
-        @NativeType("XrTrackableMarkerDictionaryANDROID")
-        public int dictionary() { return XrTrackableMarkerDatabaseANDROID.ndictionary(address()); }
+        public @NativeType("XrTrackableMarkerDictionaryANDROID") int dictionary() { return XrTrackableMarkerDatabaseANDROID.ndictionary(address()); }
         /** @return the value of the {@code entryCount} field. */
-        @NativeType("uint32_t")
-        public int entryCount() { return XrTrackableMarkerDatabaseANDROID.nentryCount(address()); }
+        public @NativeType("uint32_t") int entryCount() { return XrTrackableMarkerDatabaseANDROID.nentryCount(address()); }
         /** @return a {@link XrTrackableMarkerDatabaseEntryANDROID.Buffer} view of the struct array pointed to by the {@code entries} field. */
-        @NativeType("XrTrackableMarkerDatabaseEntryANDROID const *")
-        public XrTrackableMarkerDatabaseEntryANDROID.@Nullable Buffer entries() { return XrTrackableMarkerDatabaseANDROID.nentries(address()); }
+        public @NativeType("XrTrackableMarkerDatabaseEntryANDROID const *") XrTrackableMarkerDatabaseEntryANDROID.@Nullable Buffer entries() { return XrTrackableMarkerDatabaseANDROID.nentries(address()); }
 
         /** Sets the specified value to the {@code dictionary} field. */
         public XrTrackableMarkerDatabaseANDROID.Buffer dictionary(@NativeType("XrTrackableMarkerDictionaryANDROID") int value) { XrTrackableMarkerDatabaseANDROID.ndictionary(address(), value); return this; }

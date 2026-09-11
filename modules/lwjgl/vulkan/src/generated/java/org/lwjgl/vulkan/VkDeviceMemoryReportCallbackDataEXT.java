@@ -13,7 +13,6 @@ import org.lwjgl.*;
 import org.lwjgl.system.*;
 
 import static org.lwjgl.system.MemoryUtil.*;
-import static org.lwjgl.system.MemoryStack.*;
 
 /**
  * <pre>{@code
@@ -50,7 +49,7 @@ public class VkDeviceMemoryReportCallbackDataEXT extends Struct<VkDeviceMemoryRe
         HEAPINDEX;
 
     static {
-        Layout layout = __struct(
+        var layout = __struct(
             __member(4),
             __member(POINTER_SIZE),
             __member(4),
@@ -92,39 +91,31 @@ public class VkDeviceMemoryReportCallbackDataEXT extends Struct<VkDeviceMemoryRe
      * <p>The created instance holds a strong reference to the container object.</p>
      */
     public VkDeviceMemoryReportCallbackDataEXT(ByteBuffer container) {
-        super(memAddress(container), __checkContainer(container, SIZEOF));
+        __checkContainer(container, SIZEOF);
+        super(memAddress(container), container);
     }
 
     @Override
     public int sizeof() { return SIZEOF; }
 
     /** @return the value of the {@code sType} field. */
-    @NativeType("VkStructureType")
-    public int sType() { return nsType(address()); }
+    public @NativeType("VkStructureType") int sType() { return nsType(address()); }
     /** @return the value of the {@code pNext} field. */
-    @NativeType("void *")
-    public long pNext() { return npNext(address()); }
+    public @NativeType("void *") long pNext() { return npNext(address()); }
     /** @return the value of the {@code flags} field. */
-    @NativeType("VkDeviceMemoryReportFlagsEXT")
-    public int flags() { return nflags(address()); }
+    public @NativeType("VkDeviceMemoryReportFlagsEXT") int flags() { return nflags(address()); }
     /** @return the value of the {@code type} field. */
-    @NativeType("VkDeviceMemoryReportEventTypeEXT")
-    public int type() { return ntype(address()); }
+    public @NativeType("VkDeviceMemoryReportEventTypeEXT") int type() { return ntype(address()); }
     /** @return the value of the {@code memoryObjectId} field. */
-    @NativeType("uint64_t")
-    public long memoryObjectId() { return nmemoryObjectId(address()); }
+    public @NativeType("uint64_t") long memoryObjectId() { return nmemoryObjectId(address()); }
     /** @return the value of the {@code size} field. */
-    @NativeType("VkDeviceSize")
-    public long size() { return nsize(address()); }
+    public @NativeType("VkDeviceSize") long size() { return nsize(address()); }
     /** @return the value of the {@code objectType} field. */
-    @NativeType("VkObjectType")
-    public int objectType() { return nobjectType(address()); }
+    public @NativeType("VkObjectType") int objectType() { return nobjectType(address()); }
     /** @return the value of the {@code objectHandle} field. */
-    @NativeType("uint64_t")
-    public long objectHandle() { return nobjectHandle(address()); }
+    public @NativeType("uint64_t") long objectHandle() { return nobjectHandle(address()); }
     /** @return the value of the {@code heapIndex} field. */
-    @NativeType("uint32_t")
-    public int heapIndex() { return nheapIndex(address()); }
+    public @NativeType("uint32_t") int heapIndex() { return nheapIndex(address()); }
 
     /** Sets the specified value to the {@code sType} field. */
     public VkDeviceMemoryReportCallbackDataEXT sType(@NativeType("VkStructureType") int value) { nsType(address(), value); return this; }
@@ -140,7 +131,6 @@ public class VkDeviceMemoryReportCallbackDataEXT extends Struct<VkDeviceMemoryRe
     ) {
         sType(sType);
         pNext(pNext);
-
         return this;
     }
 
@@ -170,7 +160,7 @@ public class VkDeviceMemoryReportCallbackDataEXT extends Struct<VkDeviceMemoryRe
 
     /** Returns a new {@code VkDeviceMemoryReportCallbackDataEXT} instance allocated with {@link BufferUtils}. */
     public static VkDeviceMemoryReportCallbackDataEXT create() {
-        ByteBuffer container = BufferUtils.createByteBuffer(SIZEOF);
+        var container = BufferUtils.createByteBuffer(SIZEOF);
         return new VkDeviceMemoryReportCallbackDataEXT(memAddress(container), container);
     }
 
@@ -208,7 +198,7 @@ public class VkDeviceMemoryReportCallbackDataEXT extends Struct<VkDeviceMemoryRe
      * @param capacity the buffer capacity
      */
     public static VkDeviceMemoryReportCallbackDataEXT.Buffer create(int capacity) {
-        ByteBuffer container = __create(capacity, SIZEOF);
+        var container = __create(capacity, SIZEOF);
         return new Buffer(memAddress(container), container, -1, 0, capacity, capacity);
     }
 
@@ -267,23 +257,23 @@ public class VkDeviceMemoryReportCallbackDataEXT extends Struct<VkDeviceMemoryRe
 
     // -----------------------------------
 
-    /** Unsafe version of {@link #sType}. */
+    /** Unsafe version of {@link #sType() sType}. */
     public static int nsType(long struct) { return memGetInt(struct + VkDeviceMemoryReportCallbackDataEXT.STYPE); }
-    /** Unsafe version of {@link #pNext}. */
+    /** Unsafe version of {@link #pNext() pNext}. */
     public static long npNext(long struct) { return memGetAddress(struct + VkDeviceMemoryReportCallbackDataEXT.PNEXT); }
-    /** Unsafe version of {@link #flags}. */
+    /** Unsafe version of {@link #flags() flags}. */
     public static int nflags(long struct) { return memGetInt(struct + VkDeviceMemoryReportCallbackDataEXT.FLAGS); }
-    /** Unsafe version of {@link #type}. */
+    /** Unsafe version of {@link #type() type}. */
     public static int ntype(long struct) { return memGetInt(struct + VkDeviceMemoryReportCallbackDataEXT.TYPE); }
-    /** Unsafe version of {@link #memoryObjectId}. */
+    /** Unsafe version of {@link #memoryObjectId() memoryObjectId}. */
     public static long nmemoryObjectId(long struct) { return memGetLong(struct + VkDeviceMemoryReportCallbackDataEXT.MEMORYOBJECTID); }
-    /** Unsafe version of {@link #size}. */
+    /** Unsafe version of {@link #size() size}. */
     public static long nsize(long struct) { return memGetLong(struct + VkDeviceMemoryReportCallbackDataEXT.SIZE); }
-    /** Unsafe version of {@link #objectType}. */
+    /** Unsafe version of {@link #objectType() objectType}. */
     public static int nobjectType(long struct) { return memGetInt(struct + VkDeviceMemoryReportCallbackDataEXT.OBJECTTYPE); }
-    /** Unsafe version of {@link #objectHandle}. */
+    /** Unsafe version of {@link #objectHandle() objectHandle}. */
     public static long nobjectHandle(long struct) { return memGetLong(struct + VkDeviceMemoryReportCallbackDataEXT.OBJECTHANDLE); }
-    /** Unsafe version of {@link #heapIndex}. */
+    /** Unsafe version of {@link #heapIndex() heapIndex}. */
     public static int nheapIndex(long struct) { return memGetInt(struct + VkDeviceMemoryReportCallbackDataEXT.HEAPINDEX); }
 
     /** Unsafe version of {@link #sType(int) sType}. */
@@ -335,32 +325,23 @@ public class VkDeviceMemoryReportCallbackDataEXT extends Struct<VkDeviceMemoryRe
         }
 
         /** @return the value of the {@code sType} field. */
-        @NativeType("VkStructureType")
-        public int sType() { return VkDeviceMemoryReportCallbackDataEXT.nsType(address()); }
+        public @NativeType("VkStructureType") int sType() { return VkDeviceMemoryReportCallbackDataEXT.nsType(address()); }
         /** @return the value of the {@code pNext} field. */
-        @NativeType("void *")
-        public long pNext() { return VkDeviceMemoryReportCallbackDataEXT.npNext(address()); }
+        public @NativeType("void *") long pNext() { return VkDeviceMemoryReportCallbackDataEXT.npNext(address()); }
         /** @return the value of the {@code flags} field. */
-        @NativeType("VkDeviceMemoryReportFlagsEXT")
-        public int flags() { return VkDeviceMemoryReportCallbackDataEXT.nflags(address()); }
+        public @NativeType("VkDeviceMemoryReportFlagsEXT") int flags() { return VkDeviceMemoryReportCallbackDataEXT.nflags(address()); }
         /** @return the value of the {@code type} field. */
-        @NativeType("VkDeviceMemoryReportEventTypeEXT")
-        public int type() { return VkDeviceMemoryReportCallbackDataEXT.ntype(address()); }
+        public @NativeType("VkDeviceMemoryReportEventTypeEXT") int type() { return VkDeviceMemoryReportCallbackDataEXT.ntype(address()); }
         /** @return the value of the {@code memoryObjectId} field. */
-        @NativeType("uint64_t")
-        public long memoryObjectId() { return VkDeviceMemoryReportCallbackDataEXT.nmemoryObjectId(address()); }
+        public @NativeType("uint64_t") long memoryObjectId() { return VkDeviceMemoryReportCallbackDataEXT.nmemoryObjectId(address()); }
         /** @return the value of the {@code size} field. */
-        @NativeType("VkDeviceSize")
-        public long size() { return VkDeviceMemoryReportCallbackDataEXT.nsize(address()); }
+        public @NativeType("VkDeviceSize") long size() { return VkDeviceMemoryReportCallbackDataEXT.nsize(address()); }
         /** @return the value of the {@code objectType} field. */
-        @NativeType("VkObjectType")
-        public int objectType() { return VkDeviceMemoryReportCallbackDataEXT.nobjectType(address()); }
+        public @NativeType("VkObjectType") int objectType() { return VkDeviceMemoryReportCallbackDataEXT.nobjectType(address()); }
         /** @return the value of the {@code objectHandle} field. */
-        @NativeType("uint64_t")
-        public long objectHandle() { return VkDeviceMemoryReportCallbackDataEXT.nobjectHandle(address()); }
+        public @NativeType("uint64_t") long objectHandle() { return VkDeviceMemoryReportCallbackDataEXT.nobjectHandle(address()); }
         /** @return the value of the {@code heapIndex} field. */
-        @NativeType("uint32_t")
-        public int heapIndex() { return VkDeviceMemoryReportCallbackDataEXT.nheapIndex(address()); }
+        public @NativeType("uint32_t") int heapIndex() { return VkDeviceMemoryReportCallbackDataEXT.nheapIndex(address()); }
 
         /** Sets the specified value to the {@code sType} field. */
         public VkDeviceMemoryReportCallbackDataEXT.Buffer sType(@NativeType("VkStructureType") int value) { VkDeviceMemoryReportCallbackDataEXT.nsType(address(), value); return this; }

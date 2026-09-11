@@ -11,12 +11,10 @@ import java.nio.*;
 
 import org.lwjgl.*;
 import org.lwjgl.system.*;
+import org.lwjgl.system.linux.*;
 
 import static org.lwjgl.system.Checks.*;
 import static org.lwjgl.system.MemoryUtil.*;
-import static org.lwjgl.system.MemoryStack.*;
-
-import org.lwjgl.system.linux.*;
 
 /**
  * <pre><code>
@@ -52,7 +50,7 @@ public class IOURingRegWait extends Struct<IOURingRegWait> implements NativeReso
     static {
         KernelTimespec.createSafe(NULL);
 
-        Layout layout = __struct(
+        var layout = __struct(
             __member(KernelTimespec.SIZEOF, KernelTimespec.ALIGNOF),
             __member(4),
             __member(4),
@@ -90,27 +88,23 @@ public class IOURingRegWait extends Struct<IOURingRegWait> implements NativeReso
      * <p>The created instance holds a strong reference to the container object.</p>
      */
     public IOURingRegWait(ByteBuffer container) {
-        super(memAddress(container), __checkContainer(container, SIZEOF));
+        __checkContainer(container, SIZEOF);
+        super(memAddress(container), container);
     }
 
     @Override
     public int sizeof() { return SIZEOF; }
 
     /** @return a {@link KernelTimespec} view of the {@code ts} field. */
-    @NativeType("struct __kernel_timespec")
-    public KernelTimespec ts() { return nts(address()); }
+    public @NativeType("struct __kernel_timespec") KernelTimespec ts() { return nts(address()); }
     /** @return the value of the {@code min_wait_usec} field. */
-    @NativeType("__u32")
-    public int min_wait_usec() { return nmin_wait_usec(address()); }
+    public @NativeType("__u32") int min_wait_usec() { return nmin_wait_usec(address()); }
     /** @return the value of the {@code flags} field. */
-    @NativeType("__u32")
-    public int flags() { return nflags(address()); }
+    public @NativeType("__u32") int flags() { return nflags(address()); }
     /** @return the value of the {@code sigmask} field. */
-    @NativeType("__u64")
-    public long sigmask() { return nsigmask(address()); }
+    public @NativeType("__u64") long sigmask() { return nsigmask(address()); }
     /** @return the value of the {@code sigmask_sz} field. */
-    @NativeType("__u32")
-    public int sigmask_sz() { return nsigmask_sz(address()); }
+    public @NativeType("__u32") int sigmask_sz() { return nsigmask_sz(address()); }
 
     /** Copies the specified {@link KernelTimespec} to the {@code ts} field. */
     public IOURingRegWait ts(@NativeType("struct __kernel_timespec") KernelTimespec value) { nts(address(), value); return this; }
@@ -138,7 +132,6 @@ public class IOURingRegWait extends Struct<IOURingRegWait> implements NativeReso
         flags(flags);
         sigmask(sigmask);
         sigmask_sz(sigmask_sz);
-
         return this;
     }
 
@@ -168,7 +161,7 @@ public class IOURingRegWait extends Struct<IOURingRegWait> implements NativeReso
 
     /** Returns a new {@code IOURingRegWait} instance allocated with {@link BufferUtils}. */
     public static IOURingRegWait create() {
-        ByteBuffer container = BufferUtils.createByteBuffer(SIZEOF);
+        var container = BufferUtils.createByteBuffer(SIZEOF);
         return new IOURingRegWait(memAddress(container), container);
     }
 
@@ -206,7 +199,7 @@ public class IOURingRegWait extends Struct<IOURingRegWait> implements NativeReso
      * @param capacity the buffer capacity
      */
     public static IOURingRegWait.Buffer create(int capacity) {
-        ByteBuffer container = __create(capacity, SIZEOF);
+        var container = __create(capacity, SIZEOF);
         return new Buffer(memAddress(container), container, -1, 0, capacity, capacity);
     }
 
@@ -265,24 +258,20 @@ public class IOURingRegWait extends Struct<IOURingRegWait> implements NativeReso
 
     // -----------------------------------
 
-    /** Unsafe version of {@link #ts}. */
+    /** Unsafe version of {@link #ts() ts}. */
     public static KernelTimespec nts(long struct) { return KernelTimespec.create(struct + IOURingRegWait.TS); }
-    /** Unsafe version of {@link #min_wait_usec}. */
+    /** Unsafe version of {@link #min_wait_usec() min_wait_usec}. */
     public static int nmin_wait_usec(long struct) { return memGetInt(struct + IOURingRegWait.MIN_WAIT_USEC); }
-    /** Unsafe version of {@link #flags}. */
+    /** Unsafe version of {@link #flags() flags}. */
     public static int nflags(long struct) { return memGetInt(struct + IOURingRegWait.FLAGS); }
-    /** Unsafe version of {@link #sigmask}. */
+    /** Unsafe version of {@link #sigmask() sigmask}. */
     public static long nsigmask(long struct) { return memGetLong(struct + IOURingRegWait.SIGMASK); }
-    /** Unsafe version of {@link #sigmask_sz}. */
+    /** Unsafe version of {@link #sigmask_sz() sigmask_sz}. */
     public static int nsigmask_sz(long struct) { return memGetInt(struct + IOURingRegWait.SIGMASK_SZ); }
     static IntBuffer npad(long struct) { return memIntBuffer(struct + IOURingRegWait.PAD, 3); }
-    static int npad(long struct, int index) {
-        return memGetInt(struct + IOURingRegWait.PAD + check(index, 3) * 4);
-    }
+    static int npad(long struct, int index) { return memGetInt(struct + IOURingRegWait.PAD + check(index, 3) * 4); }
     static LongBuffer npad2(long struct) { return memLongBuffer(struct + IOURingRegWait.PAD2, 2); }
-    static long npad2(long struct, int index) {
-        return memGetLong(struct + IOURingRegWait.PAD2 + check(index, 2) * 8);
-    }
+    static long npad2(long struct, int index) { return memGetLong(struct + IOURingRegWait.PAD2 + check(index, 2) * 8); }
 
     /** Unsafe version of {@link #ts(KernelTimespec) ts}. */
     public static void nts(long struct, KernelTimespec value) { memCopy(value.address(), struct + IOURingRegWait.TS, KernelTimespec.SIZEOF); }
@@ -295,19 +284,19 @@ public class IOURingRegWait extends Struct<IOURingRegWait> implements NativeReso
     /** Unsafe version of {@link #sigmask_sz(int) sigmask_sz}. */
     public static void nsigmask_sz(long struct, int value) { memPutInt(struct + IOURingRegWait.SIGMASK_SZ, value); }
     static void npad(long struct, IntBuffer value) {
-        if (CHECKS) { checkGT(value, 3); }
+        if (CHECKS) {
+            checkGT(value, 3);
+        }
         memCopy(memAddress(value), struct + IOURingRegWait.PAD, value.remaining() * 4);
     }
-    static void npad(long struct, int index, int value) {
-        memPutInt(struct + IOURingRegWait.PAD + check(index, 3) * 4, value);
-    }
+    static void npad(long struct, int index, int value) { memPutInt(struct + IOURingRegWait.PAD + check(index, 3) * 4, value); }
     static void npad2(long struct, LongBuffer value) {
-        if (CHECKS) { checkGT(value, 2); }
+        if (CHECKS) {
+            checkGT(value, 2);
+        }
         memCopy(memAddress(value), struct + IOURingRegWait.PAD2, value.remaining() * 8);
     }
-    static void npad2(long struct, int index, long value) {
-        memPutLong(struct + IOURingRegWait.PAD2 + check(index, 2) * 8, value);
-    }
+    static void npad2(long struct, int index, long value) { memPutLong(struct + IOURingRegWait.PAD2 + check(index, 2) * 8, value); }
 
     // -----------------------------------
 
@@ -353,20 +342,15 @@ public class IOURingRegWait extends Struct<IOURingRegWait> implements NativeReso
         }
 
         /** @return a {@link KernelTimespec} view of the {@code ts} field. */
-        @NativeType("struct __kernel_timespec")
-        public KernelTimespec ts() { return IOURingRegWait.nts(address()); }
+        public @NativeType("struct __kernel_timespec") KernelTimespec ts() { return IOURingRegWait.nts(address()); }
         /** @return the value of the {@code min_wait_usec} field. */
-        @NativeType("__u32")
-        public int min_wait_usec() { return IOURingRegWait.nmin_wait_usec(address()); }
+        public @NativeType("__u32") int min_wait_usec() { return IOURingRegWait.nmin_wait_usec(address()); }
         /** @return the value of the {@code flags} field. */
-        @NativeType("__u32")
-        public int flags() { return IOURingRegWait.nflags(address()); }
+        public @NativeType("__u32") int flags() { return IOURingRegWait.nflags(address()); }
         /** @return the value of the {@code sigmask} field. */
-        @NativeType("__u64")
-        public long sigmask() { return IOURingRegWait.nsigmask(address()); }
+        public @NativeType("__u64") long sigmask() { return IOURingRegWait.nsigmask(address()); }
         /** @return the value of the {@code sigmask_sz} field. */
-        @NativeType("__u32")
-        public int sigmask_sz() { return IOURingRegWait.nsigmask_sz(address()); }
+        public @NativeType("__u32") int sigmask_sz() { return IOURingRegWait.nsigmask_sz(address()); }
 
         /** Copies the specified {@link KernelTimespec} to the {@code ts} field. */
         public IOURingRegWait.Buffer ts(@NativeType("struct __kernel_timespec") KernelTimespec value) { IOURingRegWait.nts(address(), value); return this; }

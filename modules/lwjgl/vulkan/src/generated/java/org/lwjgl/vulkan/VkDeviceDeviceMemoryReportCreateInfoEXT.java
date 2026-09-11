@@ -14,7 +14,6 @@ import org.lwjgl.system.*;
 
 import static org.lwjgl.system.Checks.*;
 import static org.lwjgl.system.MemoryUtil.*;
-import static org.lwjgl.system.MemoryStack.*;
 
 /**
  * <pre><code>
@@ -22,7 +21,7 @@ import static org.lwjgl.system.MemoryStack.*;
  *     VkStructureType sType;
  *     void const * pNext;
  *     VkDeviceMemoryReportFlagsEXT flags;
- *     {@link VkDeviceMemoryReportCallbackEXTI PFN_vkDeviceMemoryReportCallbackEXT} pfnUserCallback;
+ *     {@link VkDeviceMemoryReportCallbackEXT PFN_vkDeviceMemoryReportCallbackEXT} pfnUserCallback;
  *     void * pUserData;
  * }</code></pre>
  */
@@ -43,9 +42,9 @@ public class VkDeviceDeviceMemoryReportCreateInfoEXT extends Struct<VkDeviceDevi
         PUSERDATA;
 
     static {
-        java.util.Objects.requireNonNull(VkDeviceMemoryReportCallbackEXTI.DESCRIPTOR);
+        java.util.Objects.requireNonNull(VkDeviceMemoryReportCallbackEXT.$);
 
-        Layout layout = __struct(
+        var layout = __struct(
             __member(4),
             __member(POINTER_SIZE),
             __member(4),
@@ -79,27 +78,23 @@ public class VkDeviceDeviceMemoryReportCreateInfoEXT extends Struct<VkDeviceDevi
      * <p>The created instance holds a strong reference to the container object.</p>
      */
     public VkDeviceDeviceMemoryReportCreateInfoEXT(ByteBuffer container) {
-        super(memAddress(container), __checkContainer(container, SIZEOF));
+        __checkContainer(container, SIZEOF);
+        super(memAddress(container), container);
     }
 
     @Override
     public int sizeof() { return SIZEOF; }
 
     /** @return the value of the {@code sType} field. */
-    @NativeType("VkStructureType")
-    public int sType() { return nsType(address()); }
+    public @NativeType("VkStructureType") int sType() { return nsType(address()); }
     /** @return the value of the {@code pNext} field. */
-    @NativeType("void const *")
-    public long pNext() { return npNext(address()); }
+    public @NativeType("void const *") long pNext() { return npNext(address()); }
     /** @return the value of the {@code flags} field. */
-    @NativeType("VkDeviceMemoryReportFlagsEXT")
-    public int flags() { return nflags(address()); }
+    public @NativeType("VkDeviceMemoryReportFlagsEXT") int flags() { return nflags(address()); }
     /** @return the value of the {@code pfnUserCallback} field. */
-    @NativeType("PFN_vkDeviceMemoryReportCallbackEXT")
-    public VkDeviceMemoryReportCallbackEXT pfnUserCallback() { return npfnUserCallback(address()); }
+    public @NativeType("PFN_vkDeviceMemoryReportCallbackEXT") VkDeviceMemoryReportCallbackEXT pfnUserCallback() { return npfnUserCallback(address()); }
     /** @return the value of the {@code pUserData} field. */
-    @NativeType("void *")
-    public long pUserData() { return npUserData(address()); }
+    public @NativeType("void *") long pUserData() { return npUserData(address()); }
 
     /** Sets the specified value to the {@code sType} field. */
     public VkDeviceDeviceMemoryReportCreateInfoEXT sType(@NativeType("VkStructureType") int value) { nsType(address(), value); return this; }
@@ -110,7 +105,7 @@ public class VkDeviceDeviceMemoryReportCreateInfoEXT extends Struct<VkDeviceDevi
     /** Sets the specified value to the {@code flags} field. */
     public VkDeviceDeviceMemoryReportCreateInfoEXT flags(@NativeType("VkDeviceMemoryReportFlagsEXT") int value) { nflags(address(), value); return this; }
     /** Sets the specified value to the {@code pfnUserCallback} field. */
-    public VkDeviceDeviceMemoryReportCreateInfoEXT pfnUserCallback(@NativeType("PFN_vkDeviceMemoryReportCallbackEXT") VkDeviceMemoryReportCallbackEXTI value) { npfnUserCallback(address(), value); return this; }
+    public VkDeviceDeviceMemoryReportCreateInfoEXT pfnUserCallback(@NativeType("PFN_vkDeviceMemoryReportCallbackEXT") VkDeviceMemoryReportCallbackEXT value) { npfnUserCallback(address(), value); return this; }
     /** Sets the specified value to the {@code pUserData} field. */
     public VkDeviceDeviceMemoryReportCreateInfoEXT pUserData(@NativeType("void *") long value) { npUserData(address(), value); return this; }
 
@@ -119,7 +114,7 @@ public class VkDeviceDeviceMemoryReportCreateInfoEXT extends Struct<VkDeviceDevi
         int sType,
         long pNext,
         int flags,
-        VkDeviceMemoryReportCallbackEXTI pfnUserCallback,
+        VkDeviceMemoryReportCallbackEXT pfnUserCallback,
         long pUserData
     ) {
         sType(sType);
@@ -127,7 +122,6 @@ public class VkDeviceDeviceMemoryReportCreateInfoEXT extends Struct<VkDeviceDevi
         flags(flags);
         pfnUserCallback(pfnUserCallback);
         pUserData(pUserData);
-
         return this;
     }
 
@@ -157,7 +151,7 @@ public class VkDeviceDeviceMemoryReportCreateInfoEXT extends Struct<VkDeviceDevi
 
     /** Returns a new {@code VkDeviceDeviceMemoryReportCreateInfoEXT} instance allocated with {@link BufferUtils}. */
     public static VkDeviceDeviceMemoryReportCreateInfoEXT create() {
-        ByteBuffer container = BufferUtils.createByteBuffer(SIZEOF);
+        var container = BufferUtils.createByteBuffer(SIZEOF);
         return new VkDeviceDeviceMemoryReportCreateInfoEXT(memAddress(container), container);
     }
 
@@ -195,7 +189,7 @@ public class VkDeviceDeviceMemoryReportCreateInfoEXT extends Struct<VkDeviceDevi
      * @param capacity the buffer capacity
      */
     public static VkDeviceDeviceMemoryReportCreateInfoEXT.Buffer create(int capacity) {
-        ByteBuffer container = __create(capacity, SIZEOF);
+        var container = __create(capacity, SIZEOF);
         return new Buffer(memAddress(container), container, -1, 0, capacity, capacity);
     }
 
@@ -254,15 +248,15 @@ public class VkDeviceDeviceMemoryReportCreateInfoEXT extends Struct<VkDeviceDevi
 
     // -----------------------------------
 
-    /** Unsafe version of {@link #sType}. */
+    /** Unsafe version of {@link #sType() sType}. */
     public static int nsType(long struct) { return memGetInt(struct + VkDeviceDeviceMemoryReportCreateInfoEXT.STYPE); }
-    /** Unsafe version of {@link #pNext}. */
+    /** Unsafe version of {@link #pNext() pNext}. */
     public static long npNext(long struct) { return memGetAddress(struct + VkDeviceDeviceMemoryReportCreateInfoEXT.PNEXT); }
-    /** Unsafe version of {@link #flags}. */
+    /** Unsafe version of {@link #flags() flags}. */
     public static int nflags(long struct) { return memGetInt(struct + VkDeviceDeviceMemoryReportCreateInfoEXT.FLAGS); }
-    /** Unsafe version of {@link #pfnUserCallback}. */
+    /** Unsafe version of {@link #pfnUserCallback() pfnUserCallback}. */
     public static VkDeviceMemoryReportCallbackEXT npfnUserCallback(long struct) { return VkDeviceMemoryReportCallbackEXT.create(memGetAddress(struct + VkDeviceDeviceMemoryReportCreateInfoEXT.PFNUSERCALLBACK)); }
-    /** Unsafe version of {@link #pUserData}. */
+    /** Unsafe version of {@link #pUserData() pUserData}. */
     public static long npUserData(long struct) { return memGetAddress(struct + VkDeviceDeviceMemoryReportCreateInfoEXT.PUSERDATA); }
 
     /** Unsafe version of {@link #sType(int) sType}. */
@@ -271,8 +265,8 @@ public class VkDeviceDeviceMemoryReportCreateInfoEXT extends Struct<VkDeviceDevi
     public static void npNext(long struct, long value) { memPutAddress(struct + VkDeviceDeviceMemoryReportCreateInfoEXT.PNEXT, value); }
     /** Unsafe version of {@link #flags(int) flags}. */
     public static void nflags(long struct, int value) { memPutInt(struct + VkDeviceDeviceMemoryReportCreateInfoEXT.FLAGS, value); }
-    /** Unsafe version of {@link #pfnUserCallback(VkDeviceMemoryReportCallbackEXTI) pfnUserCallback}. */
-    public static void npfnUserCallback(long struct, VkDeviceMemoryReportCallbackEXTI value) { memPutAddress(struct + VkDeviceDeviceMemoryReportCreateInfoEXT.PFNUSERCALLBACK, value.address()); }
+    /** Unsafe version of {@link #pfnUserCallback(VkDeviceMemoryReportCallbackEXT) pfnUserCallback}. */
+    public static void npfnUserCallback(long struct, VkDeviceMemoryReportCallbackEXT value) { memPutAddress(struct + VkDeviceDeviceMemoryReportCreateInfoEXT.PFNUSERCALLBACK, value.address()); }
     /** Unsafe version of {@link #pUserData(long) pUserData}. */
     public static void npUserData(long struct, long value) { memPutAddress(struct + VkDeviceDeviceMemoryReportCreateInfoEXT.PUSERDATA, value); }
 
@@ -329,20 +323,15 @@ public class VkDeviceDeviceMemoryReportCreateInfoEXT extends Struct<VkDeviceDevi
         }
 
         /** @return the value of the {@code sType} field. */
-        @NativeType("VkStructureType")
-        public int sType() { return VkDeviceDeviceMemoryReportCreateInfoEXT.nsType(address()); }
+        public @NativeType("VkStructureType") int sType() { return VkDeviceDeviceMemoryReportCreateInfoEXT.nsType(address()); }
         /** @return the value of the {@code pNext} field. */
-        @NativeType("void const *")
-        public long pNext() { return VkDeviceDeviceMemoryReportCreateInfoEXT.npNext(address()); }
+        public @NativeType("void const *") long pNext() { return VkDeviceDeviceMemoryReportCreateInfoEXT.npNext(address()); }
         /** @return the value of the {@code flags} field. */
-        @NativeType("VkDeviceMemoryReportFlagsEXT")
-        public int flags() { return VkDeviceDeviceMemoryReportCreateInfoEXT.nflags(address()); }
+        public @NativeType("VkDeviceMemoryReportFlagsEXT") int flags() { return VkDeviceDeviceMemoryReportCreateInfoEXT.nflags(address()); }
         /** @return the value of the {@code pfnUserCallback} field. */
-        @NativeType("PFN_vkDeviceMemoryReportCallbackEXT")
-        public VkDeviceMemoryReportCallbackEXT pfnUserCallback() { return VkDeviceDeviceMemoryReportCreateInfoEXT.npfnUserCallback(address()); }
+        public @NativeType("PFN_vkDeviceMemoryReportCallbackEXT") VkDeviceMemoryReportCallbackEXT pfnUserCallback() { return VkDeviceDeviceMemoryReportCreateInfoEXT.npfnUserCallback(address()); }
         /** @return the value of the {@code pUserData} field. */
-        @NativeType("void *")
-        public long pUserData() { return VkDeviceDeviceMemoryReportCreateInfoEXT.npUserData(address()); }
+        public @NativeType("void *") long pUserData() { return VkDeviceDeviceMemoryReportCreateInfoEXT.npUserData(address()); }
 
         /** Sets the specified value to the {@code sType} field. */
         public VkDeviceDeviceMemoryReportCreateInfoEXT.Buffer sType(@NativeType("VkStructureType") int value) { VkDeviceDeviceMemoryReportCreateInfoEXT.nsType(address(), value); return this; }
@@ -353,7 +342,7 @@ public class VkDeviceDeviceMemoryReportCreateInfoEXT extends Struct<VkDeviceDevi
         /** Sets the specified value to the {@code flags} field. */
         public VkDeviceDeviceMemoryReportCreateInfoEXT.Buffer flags(@NativeType("VkDeviceMemoryReportFlagsEXT") int value) { VkDeviceDeviceMemoryReportCreateInfoEXT.nflags(address(), value); return this; }
         /** Sets the specified value to the {@code pfnUserCallback} field. */
-        public VkDeviceDeviceMemoryReportCreateInfoEXT.Buffer pfnUserCallback(@NativeType("PFN_vkDeviceMemoryReportCallbackEXT") VkDeviceMemoryReportCallbackEXTI value) { VkDeviceDeviceMemoryReportCreateInfoEXT.npfnUserCallback(address(), value); return this; }
+        public VkDeviceDeviceMemoryReportCreateInfoEXT.Buffer pfnUserCallback(@NativeType("PFN_vkDeviceMemoryReportCallbackEXT") VkDeviceMemoryReportCallbackEXT value) { VkDeviceDeviceMemoryReportCreateInfoEXT.npfnUserCallback(address(), value); return this; }
         /** Sets the specified value to the {@code pUserData} field. */
         public VkDeviceDeviceMemoryReportCreateInfoEXT.Buffer pUserData(@NativeType("void *") long value) { VkDeviceDeviceMemoryReportCreateInfoEXT.npUserData(address(), value); return this; }
 

@@ -13,7 +13,6 @@ import org.lwjgl.*;
 import org.lwjgl.system.*;
 
 import static org.lwjgl.system.MemoryUtil.*;
-import static org.lwjgl.system.MemoryStack.*;
 
 /**
  * <pre><code>
@@ -42,7 +41,7 @@ public class FMOD_3D_ATTRIBUTES extends Struct<FMOD_3D_ATTRIBUTES> implements Na
     static {
         FMOD_VECTOR.createSafe(NULL);
 
-        Layout layout = __struct(
+        var layout = __struct(
             __member(FMOD_VECTOR.SIZEOF, FMOD_VECTOR.ALIGNOF),
             __member(FMOD_VECTOR.SIZEOF, FMOD_VECTOR.ALIGNOF),
             __member(FMOD_VECTOR.SIZEOF, FMOD_VECTOR.ALIGNOF),
@@ -74,7 +73,8 @@ public class FMOD_3D_ATTRIBUTES extends Struct<FMOD_3D_ATTRIBUTES> implements Na
      * <p>The created instance holds a strong reference to the container object.</p>
      */
     public FMOD_3D_ATTRIBUTES(ByteBuffer container) {
-        super(memAddress(container), __checkContainer(container, SIZEOF));
+        __checkContainer(container, SIZEOF);
+        super(memAddress(container), container);
     }
 
     @Override
@@ -117,7 +117,6 @@ public class FMOD_3D_ATTRIBUTES extends Struct<FMOD_3D_ATTRIBUTES> implements Na
         velocity(velocity);
         forward(forward);
         up(up);
-
         return this;
     }
 
@@ -147,7 +146,7 @@ public class FMOD_3D_ATTRIBUTES extends Struct<FMOD_3D_ATTRIBUTES> implements Na
 
     /** Returns a new {@code FMOD_3D_ATTRIBUTES} instance allocated with {@link BufferUtils}. */
     public static FMOD_3D_ATTRIBUTES create() {
-        ByteBuffer container = BufferUtils.createByteBuffer(SIZEOF);
+        var container = BufferUtils.createByteBuffer(SIZEOF);
         return new FMOD_3D_ATTRIBUTES(memAddress(container), container);
     }
 
@@ -185,7 +184,7 @@ public class FMOD_3D_ATTRIBUTES extends Struct<FMOD_3D_ATTRIBUTES> implements Na
      * @param capacity the buffer capacity
      */
     public static FMOD_3D_ATTRIBUTES.Buffer create(int capacity) {
-        ByteBuffer container = __create(capacity, SIZEOF);
+        var container = __create(capacity, SIZEOF);
         return new Buffer(memAddress(container), container, -1, 0, capacity, capacity);
     }
 
@@ -244,13 +243,13 @@ public class FMOD_3D_ATTRIBUTES extends Struct<FMOD_3D_ATTRIBUTES> implements Na
 
     // -----------------------------------
 
-    /** Unsafe version of {@link #position$}. */
+    /** Unsafe version of {@link #position$() position$}. */
     public static FMOD_VECTOR nposition$(long struct) { return FMOD_VECTOR.create(struct + FMOD_3D_ATTRIBUTES.POSITION); }
-    /** Unsafe version of {@link #velocity}. */
+    /** Unsafe version of {@link #velocity() velocity}. */
     public static FMOD_VECTOR nvelocity(long struct) { return FMOD_VECTOR.create(struct + FMOD_3D_ATTRIBUTES.VELOCITY); }
-    /** Unsafe version of {@link #forward}. */
+    /** Unsafe version of {@link #forward() forward}. */
     public static FMOD_VECTOR nforward(long struct) { return FMOD_VECTOR.create(struct + FMOD_3D_ATTRIBUTES.FORWARD); }
-    /** Unsafe version of {@link #up}. */
+    /** Unsafe version of {@link #up() up}. */
     public static FMOD_VECTOR nup(long struct) { return FMOD_VECTOR.create(struct + FMOD_3D_ATTRIBUTES.UP); }
 
     /** Unsafe version of {@link #position$(FMOD_VECTOR) position$}. */

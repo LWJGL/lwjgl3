@@ -13,7 +13,6 @@ import org.lwjgl.*;
 import org.lwjgl.system.*;
 
 import static org.lwjgl.system.MemoryUtil.*;
-import static org.lwjgl.system.MemoryStack.*;
 
 /**
  * <pre>{@code
@@ -38,7 +37,7 @@ public class VkDispatchIndirectCommand extends Struct<VkDispatchIndirectCommand>
         Z;
 
     static {
-        Layout layout = __struct(
+        var layout = __struct(
             __member(4),
             __member(4),
             __member(4)
@@ -68,21 +67,19 @@ public class VkDispatchIndirectCommand extends Struct<VkDispatchIndirectCommand>
      * <p>The created instance holds a strong reference to the container object.</p>
      */
     public VkDispatchIndirectCommand(ByteBuffer container) {
-        super(memAddress(container), __checkContainer(container, SIZEOF));
+        __checkContainer(container, SIZEOF);
+        super(memAddress(container), container);
     }
 
     @Override
     public int sizeof() { return SIZEOF; }
 
     /** @return the value of the {@code x} field. */
-    @NativeType("uint32_t")
-    public int x() { return nx(address()); }
+    public @NativeType("uint32_t") int x() { return nx(address()); }
     /** @return the value of the {@code y} field. */
-    @NativeType("uint32_t")
-    public int y() { return ny(address()); }
+    public @NativeType("uint32_t") int y() { return ny(address()); }
     /** @return the value of the {@code z} field. */
-    @NativeType("uint32_t")
-    public int z() { return nz(address()); }
+    public @NativeType("uint32_t") int z() { return nz(address()); }
 
     /** Sets the specified value to the {@code x} field. */
     public VkDispatchIndirectCommand x(@NativeType("uint32_t") int value) { nx(address(), value); return this; }
@@ -100,7 +97,6 @@ public class VkDispatchIndirectCommand extends Struct<VkDispatchIndirectCommand>
         x(x);
         y(y);
         z(z);
-
         return this;
     }
 
@@ -130,7 +126,7 @@ public class VkDispatchIndirectCommand extends Struct<VkDispatchIndirectCommand>
 
     /** Returns a new {@code VkDispatchIndirectCommand} instance allocated with {@link BufferUtils}. */
     public static VkDispatchIndirectCommand create() {
-        ByteBuffer container = BufferUtils.createByteBuffer(SIZEOF);
+        var container = BufferUtils.createByteBuffer(SIZEOF);
         return new VkDispatchIndirectCommand(memAddress(container), container);
     }
 
@@ -168,7 +164,7 @@ public class VkDispatchIndirectCommand extends Struct<VkDispatchIndirectCommand>
      * @param capacity the buffer capacity
      */
     public static VkDispatchIndirectCommand.Buffer create(int capacity) {
-        ByteBuffer container = __create(capacity, SIZEOF);
+        var container = __create(capacity, SIZEOF);
         return new Buffer(memAddress(container), container, -1, 0, capacity, capacity);
     }
 
@@ -227,11 +223,11 @@ public class VkDispatchIndirectCommand extends Struct<VkDispatchIndirectCommand>
 
     // -----------------------------------
 
-    /** Unsafe version of {@link #x}. */
+    /** Unsafe version of {@link #x() x}. */
     public static int nx(long struct) { return memGetInt(struct + VkDispatchIndirectCommand.X); }
-    /** Unsafe version of {@link #y}. */
+    /** Unsafe version of {@link #y() y}. */
     public static int ny(long struct) { return memGetInt(struct + VkDispatchIndirectCommand.Y); }
-    /** Unsafe version of {@link #z}. */
+    /** Unsafe version of {@link #z() z}. */
     public static int nz(long struct) { return memGetInt(struct + VkDispatchIndirectCommand.Z); }
 
     /** Unsafe version of {@link #x(int) x}. */
@@ -285,14 +281,11 @@ public class VkDispatchIndirectCommand extends Struct<VkDispatchIndirectCommand>
         }
 
         /** @return the value of the {@code x} field. */
-        @NativeType("uint32_t")
-        public int x() { return VkDispatchIndirectCommand.nx(address()); }
+        public @NativeType("uint32_t") int x() { return VkDispatchIndirectCommand.nx(address()); }
         /** @return the value of the {@code y} field. */
-        @NativeType("uint32_t")
-        public int y() { return VkDispatchIndirectCommand.ny(address()); }
+        public @NativeType("uint32_t") int y() { return VkDispatchIndirectCommand.ny(address()); }
         /** @return the value of the {@code z} field. */
-        @NativeType("uint32_t")
-        public int z() { return VkDispatchIndirectCommand.nz(address()); }
+        public @NativeType("uint32_t") int z() { return VkDispatchIndirectCommand.nz(address()); }
 
         /** Sets the specified value to the {@code x} field. */
         public VkDispatchIndirectCommand.Buffer x(@NativeType("uint32_t") int value) { VkDispatchIndirectCommand.nx(address(), value); return this; }

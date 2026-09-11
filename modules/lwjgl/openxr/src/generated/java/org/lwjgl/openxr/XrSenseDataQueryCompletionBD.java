@@ -14,7 +14,6 @@ import org.lwjgl.system.*;
 
 import static org.lwjgl.system.Checks.*;
 import static org.lwjgl.system.MemoryUtil.*;
-import static org.lwjgl.system.MemoryStack.*;
 
 /**
  * <pre>{@code
@@ -41,7 +40,7 @@ public class XrSenseDataQueryCompletionBD extends Struct<XrSenseDataQueryComplet
         SNAPSHOT;
 
     static {
-        Layout layout = __struct(
+        var layout = __struct(
             __member(4),
             __member(POINTER_SIZE),
             __member(4),
@@ -73,24 +72,21 @@ public class XrSenseDataQueryCompletionBD extends Struct<XrSenseDataQueryComplet
      * <p>The created instance holds a strong reference to the container object.</p>
      */
     public XrSenseDataQueryCompletionBD(ByteBuffer container) {
-        super(memAddress(container), __checkContainer(container, SIZEOF));
+        __checkContainer(container, SIZEOF);
+        super(memAddress(container), container);
     }
 
     @Override
     public int sizeof() { return SIZEOF; }
 
     /** @return the value of the {@code type} field. */
-    @NativeType("XrStructureType")
-    public int type() { return ntype(address()); }
+    public @NativeType("XrStructureType") int type() { return ntype(address()); }
     /** @return the value of the {@code next} field. */
-    @NativeType("void *")
-    public long next() { return nnext(address()); }
+    public @NativeType("void *") long next() { return nnext(address()); }
     /** @return the value of the {@code futureResult} field. */
-    @NativeType("XrResult")
-    public int futureResult() { return nfutureResult(address()); }
+    public @NativeType("XrResult") int futureResult() { return nfutureResult(address()); }
     /** @return the value of the {@code snapshot} field. */
-    @NativeType("XrSenseDataSnapshotBD")
-    public long snapshot() { return nsnapshot(address()); }
+    public @NativeType("XrSenseDataSnapshotBD") long snapshot() { return nsnapshot(address()); }
 
     /** Sets the specified value to the {@code type} field. */
     public XrSenseDataQueryCompletionBD type(@NativeType("XrStructureType") int value) { ntype(address(), value); return this; }
@@ -114,7 +110,6 @@ public class XrSenseDataQueryCompletionBD extends Struct<XrSenseDataQueryComplet
         next(next);
         futureResult(futureResult);
         snapshot(snapshot);
-
         return this;
     }
 
@@ -144,7 +139,7 @@ public class XrSenseDataQueryCompletionBD extends Struct<XrSenseDataQueryComplet
 
     /** Returns a new {@code XrSenseDataQueryCompletionBD} instance allocated with {@link BufferUtils}. */
     public static XrSenseDataQueryCompletionBD create() {
-        ByteBuffer container = BufferUtils.createByteBuffer(SIZEOF);
+        var container = BufferUtils.createByteBuffer(SIZEOF);
         return new XrSenseDataQueryCompletionBD(memAddress(container), container);
     }
 
@@ -187,7 +182,7 @@ public class XrSenseDataQueryCompletionBD extends Struct<XrSenseDataQueryComplet
      * @param capacity the buffer capacity
      */
     public static XrSenseDataQueryCompletionBD.Buffer create(int capacity) {
-        ByteBuffer container = __create(capacity, SIZEOF);
+        var container = __create(capacity, SIZEOF);
         return new Buffer(memAddress(container), container, -1, 0, capacity, capacity);
     }
 
@@ -251,13 +246,13 @@ public class XrSenseDataQueryCompletionBD extends Struct<XrSenseDataQueryComplet
 
     // -----------------------------------
 
-    /** Unsafe version of {@link #type}. */
+    /** Unsafe version of {@link #type() type}. */
     public static int ntype(long struct) { return memGetInt(struct + XrSenseDataQueryCompletionBD.TYPE); }
-    /** Unsafe version of {@link #next}. */
+    /** Unsafe version of {@link #next() next}. */
     public static long nnext(long struct) { return memGetAddress(struct + XrSenseDataQueryCompletionBD.NEXT); }
-    /** Unsafe version of {@link #futureResult}. */
+    /** Unsafe version of {@link #futureResult() futureResult}. */
     public static int nfutureResult(long struct) { return memGetInt(struct + XrSenseDataQueryCompletionBD.FUTURERESULT); }
-    /** Unsafe version of {@link #snapshot}. */
+    /** Unsafe version of {@link #snapshot() snapshot}. */
     public static long nsnapshot(long struct) { return memGetAddress(struct + XrSenseDataQueryCompletionBD.SNAPSHOT); }
 
     /** Unsafe version of {@link #type(int) type}. */
@@ -322,17 +317,13 @@ public class XrSenseDataQueryCompletionBD extends Struct<XrSenseDataQueryComplet
         }
 
         /** @return the value of the {@code type} field. */
-        @NativeType("XrStructureType")
-        public int type() { return XrSenseDataQueryCompletionBD.ntype(address()); }
+        public @NativeType("XrStructureType") int type() { return XrSenseDataQueryCompletionBD.ntype(address()); }
         /** @return the value of the {@code next} field. */
-        @NativeType("void *")
-        public long next() { return XrSenseDataQueryCompletionBD.nnext(address()); }
+        public @NativeType("void *") long next() { return XrSenseDataQueryCompletionBD.nnext(address()); }
         /** @return the value of the {@code futureResult} field. */
-        @NativeType("XrResult")
-        public int futureResult() { return XrSenseDataQueryCompletionBD.nfutureResult(address()); }
+        public @NativeType("XrResult") int futureResult() { return XrSenseDataQueryCompletionBD.nfutureResult(address()); }
         /** @return the value of the {@code snapshot} field. */
-        @NativeType("XrSenseDataSnapshotBD")
-        public long snapshot() { return XrSenseDataQueryCompletionBD.nsnapshot(address()); }
+        public @NativeType("XrSenseDataSnapshotBD") long snapshot() { return XrSenseDataQueryCompletionBD.nsnapshot(address()); }
 
         /** Sets the specified value to the {@code type} field. */
         public XrSenseDataQueryCompletionBD.Buffer type(@NativeType("XrStructureType") int value) { XrSenseDataQueryCompletionBD.ntype(address(), value); return this; }

@@ -14,7 +14,6 @@ import org.lwjgl.system.*;
 
 import static org.lwjgl.system.Checks.*;
 import static org.lwjgl.system.MemoryUtil.*;
-import static org.lwjgl.system.MemoryStack.*;
 
 /**
  * <pre>{@code
@@ -35,7 +34,7 @@ public class VkTransformMatrixKHR extends Struct<VkTransformMatrixKHR> implement
         MATRIX;
 
     static {
-        Layout layout = __struct(
+        var layout = __struct(
             __array(4, 3 * 4)
         );
 
@@ -61,15 +60,15 @@ public class VkTransformMatrixKHR extends Struct<VkTransformMatrixKHR> implement
      * <p>The created instance holds a strong reference to the container object.</p>
      */
     public VkTransformMatrixKHR(ByteBuffer container) {
-        super(memAddress(container), __checkContainer(container, SIZEOF));
+        __checkContainer(container, SIZEOF);
+        super(memAddress(container), container);
     }
 
     @Override
     public int sizeof() { return SIZEOF; }
 
     /** @return a {@link FloatBuffer} view of the {@code matrix} field. */
-    @NativeType("float[3][4]")
-    public FloatBuffer matrix() { return nmatrix(address()); }
+    public @NativeType("float[3][4]") FloatBuffer matrix() { return nmatrix(address()); }
     /** @return the value at the specified index of the {@code matrix} field. */
     public float matrix(int index) { return nmatrix(address(), index); }
 
@@ -104,7 +103,7 @@ public class VkTransformMatrixKHR extends Struct<VkTransformMatrixKHR> implement
 
     /** Returns a new {@code VkTransformMatrixKHR} instance allocated with {@link BufferUtils}. */
     public static VkTransformMatrixKHR create() {
-        ByteBuffer container = BufferUtils.createByteBuffer(SIZEOF);
+        var container = BufferUtils.createByteBuffer(SIZEOF);
         return new VkTransformMatrixKHR(memAddress(container), container);
     }
 
@@ -142,7 +141,7 @@ public class VkTransformMatrixKHR extends Struct<VkTransformMatrixKHR> implement
      * @param capacity the buffer capacity
      */
     public static VkTransformMatrixKHR.Buffer create(int capacity) {
-        ByteBuffer container = __create(capacity, SIZEOF);
+        var container = __create(capacity, SIZEOF);
         return new Buffer(memAddress(container), container, -1, 0, capacity, capacity);
     }
 
@@ -201,22 +200,20 @@ public class VkTransformMatrixKHR extends Struct<VkTransformMatrixKHR> implement
 
     // -----------------------------------
 
-    /** Unsafe version of {@link #matrix}. */
+    /** Unsafe version of {@link #matrix() matrix}. */
     public static FloatBuffer nmatrix(long struct) { return memFloatBuffer(struct + VkTransformMatrixKHR.MATRIX, 3 * 4); }
     /** Unsafe version of {@link #matrix(int) matrix}. */
-    public static float nmatrix(long struct, int index) {
-        return memGetFloat(struct + VkTransformMatrixKHR.MATRIX + check(index, 3 * 4) * 4);
-    }
+    public static float nmatrix(long struct, int index) { return memGetFloat(struct + VkTransformMatrixKHR.MATRIX + check(index, 3 * 4) * 4); }
 
     /** Unsafe version of {@link #matrix(FloatBuffer) matrix}. */
     public static void nmatrix(long struct, FloatBuffer value) {
-        if (CHECKS) { checkGT(value, 3 * 4); }
+        if (CHECKS) {
+            checkGT(value, 3 * 4);
+        }
         memCopy(memAddress(value), struct + VkTransformMatrixKHR.MATRIX, value.remaining() * 4);
     }
     /** Unsafe version of {@link #matrix(int, float) matrix}. */
-    public static void nmatrix(long struct, int index, float value) {
-        memPutFloat(struct + VkTransformMatrixKHR.MATRIX + check(index, 3 * 4) * 4, value);
-    }
+    public static void nmatrix(long struct, int index, float value) { memPutFloat(struct + VkTransformMatrixKHR.MATRIX + check(index, 3 * 4) * 4, value); }
 
     // -----------------------------------
 
@@ -262,8 +259,7 @@ public class VkTransformMatrixKHR extends Struct<VkTransformMatrixKHR> implement
         }
 
         /** @return a {@link FloatBuffer} view of the {@code matrix} field. */
-        @NativeType("float[3][4]")
-        public FloatBuffer matrix() { return VkTransformMatrixKHR.nmatrix(address()); }
+        public @NativeType("float[3][4]") FloatBuffer matrix() { return VkTransformMatrixKHR.nmatrix(address()); }
         /** @return the value at the specified index of the {@code matrix} field. */
         public float matrix(int index) { return VkTransformMatrixKHR.nmatrix(address(), index); }
 

@@ -13,7 +13,6 @@ import org.lwjgl.*;
 import org.lwjgl.system.*;
 
 import static org.lwjgl.system.MemoryUtil.*;
-import static org.lwjgl.system.MemoryStack.*;
 
 /**
  * <pre>{@code
@@ -47,7 +46,7 @@ public class LZ4FFrameInfo extends Struct<LZ4FFrameInfo> implements NativeResour
         BLOCKCHECKSUMFLAG;
 
     static {
-        Layout layout = __struct(
+        var layout = __struct(
             __member(4),
             __member(4),
             __member(4),
@@ -85,33 +84,27 @@ public class LZ4FFrameInfo extends Struct<LZ4FFrameInfo> implements NativeResour
      * <p>The created instance holds a strong reference to the container object.</p>
      */
     public LZ4FFrameInfo(ByteBuffer container) {
-        super(memAddress(container), __checkContainer(container, SIZEOF));
+        __checkContainer(container, SIZEOF);
+        super(memAddress(container), container);
     }
 
     @Override
     public int sizeof() { return SIZEOF; }
 
     /** @return the value of the {@code blockSizeID} field. */
-    @NativeType("LZ4F_blockSizeID_t")
-    public int blockSizeID() { return nblockSizeID(address()); }
+    public @NativeType("LZ4F_blockSizeID_t") int blockSizeID() { return nblockSizeID(address()); }
     /** @return the value of the {@code blockMode} field. */
-    @NativeType("LZ4F_blockMode_t")
-    public int blockMode() { return nblockMode(address()); }
+    public @NativeType("LZ4F_blockMode_t") int blockMode() { return nblockMode(address()); }
     /** @return the value of the {@code contentChecksumFlag} field. */
-    @NativeType("LZ4F_contentChecksum_t")
-    public int contentChecksumFlag() { return ncontentChecksumFlag(address()); }
+    public @NativeType("LZ4F_contentChecksum_t") int contentChecksumFlag() { return ncontentChecksumFlag(address()); }
     /** @return the value of the {@code frameType} field. */
-    @NativeType("LZ4F_frameType_t")
-    public int frameType() { return nframeType(address()); }
+    public @NativeType("LZ4F_frameType_t") int frameType() { return nframeType(address()); }
     /** @return the value of the {@code contentSize} field. */
-    @NativeType("unsigned long long")
-    public long contentSize() { return ncontentSize(address()); }
+    public @NativeType("unsigned long long") long contentSize() { return ncontentSize(address()); }
     /** @return the value of the {@code dictID} field. */
-    @NativeType("unsigned")
-    public int dictID() { return ndictID(address()); }
+    public @NativeType("unsigned") int dictID() { return ndictID(address()); }
     /** @return the value of the {@code blockChecksumFlag} field. */
-    @NativeType("LZ4F_blockChecksum_t")
-    public int blockChecksumFlag() { return nblockChecksumFlag(address()); }
+    public @NativeType("LZ4F_blockChecksum_t") int blockChecksumFlag() { return nblockChecksumFlag(address()); }
 
     /** Sets the specified value to the {@code blockSizeID} field. */
     public LZ4FFrameInfo blockSizeID(@NativeType("LZ4F_blockSizeID_t") int value) { nblockSizeID(address(), value); return this; }
@@ -145,7 +138,6 @@ public class LZ4FFrameInfo extends Struct<LZ4FFrameInfo> implements NativeResour
         contentSize(contentSize);
         dictID(dictID);
         blockChecksumFlag(blockChecksumFlag);
-
         return this;
     }
 
@@ -175,7 +167,7 @@ public class LZ4FFrameInfo extends Struct<LZ4FFrameInfo> implements NativeResour
 
     /** Returns a new {@code LZ4FFrameInfo} instance allocated with {@link BufferUtils}. */
     public static LZ4FFrameInfo create() {
-        ByteBuffer container = BufferUtils.createByteBuffer(SIZEOF);
+        var container = BufferUtils.createByteBuffer(SIZEOF);
         return new LZ4FFrameInfo(memAddress(container), container);
     }
 
@@ -213,7 +205,7 @@ public class LZ4FFrameInfo extends Struct<LZ4FFrameInfo> implements NativeResour
      * @param capacity the buffer capacity
      */
     public static LZ4FFrameInfo.Buffer create(int capacity) {
-        ByteBuffer container = __create(capacity, SIZEOF);
+        var container = __create(capacity, SIZEOF);
         return new Buffer(memAddress(container), container, -1, 0, capacity, capacity);
     }
 
@@ -272,19 +264,19 @@ public class LZ4FFrameInfo extends Struct<LZ4FFrameInfo> implements NativeResour
 
     // -----------------------------------
 
-    /** Unsafe version of {@link #blockSizeID}. */
+    /** Unsafe version of {@link #blockSizeID() blockSizeID}. */
     public static int nblockSizeID(long struct) { return memGetInt(struct + LZ4FFrameInfo.BLOCKSIZEID); }
-    /** Unsafe version of {@link #blockMode}. */
+    /** Unsafe version of {@link #blockMode() blockMode}. */
     public static int nblockMode(long struct) { return memGetInt(struct + LZ4FFrameInfo.BLOCKMODE); }
-    /** Unsafe version of {@link #contentChecksumFlag}. */
+    /** Unsafe version of {@link #contentChecksumFlag() contentChecksumFlag}. */
     public static int ncontentChecksumFlag(long struct) { return memGetInt(struct + LZ4FFrameInfo.CONTENTCHECKSUMFLAG); }
-    /** Unsafe version of {@link #frameType}. */
+    /** Unsafe version of {@link #frameType() frameType}. */
     public static int nframeType(long struct) { return memGetInt(struct + LZ4FFrameInfo.FRAMETYPE); }
-    /** Unsafe version of {@link #contentSize}. */
+    /** Unsafe version of {@link #contentSize() contentSize}. */
     public static long ncontentSize(long struct) { return memGetLong(struct + LZ4FFrameInfo.CONTENTSIZE); }
-    /** Unsafe version of {@link #dictID}. */
+    /** Unsafe version of {@link #dictID() dictID}. */
     public static int ndictID(long struct) { return memGetInt(struct + LZ4FFrameInfo.DICTID); }
-    /** Unsafe version of {@link #blockChecksumFlag}. */
+    /** Unsafe version of {@link #blockChecksumFlag() blockChecksumFlag}. */
     public static int nblockChecksumFlag(long struct) { return memGetInt(struct + LZ4FFrameInfo.BLOCKCHECKSUMFLAG); }
 
     /** Unsafe version of {@link #blockSizeID(int) blockSizeID}. */
@@ -346,26 +338,19 @@ public class LZ4FFrameInfo extends Struct<LZ4FFrameInfo> implements NativeResour
         }
 
         /** @return the value of the {@code blockSizeID} field. */
-        @NativeType("LZ4F_blockSizeID_t")
-        public int blockSizeID() { return LZ4FFrameInfo.nblockSizeID(address()); }
+        public @NativeType("LZ4F_blockSizeID_t") int blockSizeID() { return LZ4FFrameInfo.nblockSizeID(address()); }
         /** @return the value of the {@code blockMode} field. */
-        @NativeType("LZ4F_blockMode_t")
-        public int blockMode() { return LZ4FFrameInfo.nblockMode(address()); }
+        public @NativeType("LZ4F_blockMode_t") int blockMode() { return LZ4FFrameInfo.nblockMode(address()); }
         /** @return the value of the {@code contentChecksumFlag} field. */
-        @NativeType("LZ4F_contentChecksum_t")
-        public int contentChecksumFlag() { return LZ4FFrameInfo.ncontentChecksumFlag(address()); }
+        public @NativeType("LZ4F_contentChecksum_t") int contentChecksumFlag() { return LZ4FFrameInfo.ncontentChecksumFlag(address()); }
         /** @return the value of the {@code frameType} field. */
-        @NativeType("LZ4F_frameType_t")
-        public int frameType() { return LZ4FFrameInfo.nframeType(address()); }
+        public @NativeType("LZ4F_frameType_t") int frameType() { return LZ4FFrameInfo.nframeType(address()); }
         /** @return the value of the {@code contentSize} field. */
-        @NativeType("unsigned long long")
-        public long contentSize() { return LZ4FFrameInfo.ncontentSize(address()); }
+        public @NativeType("unsigned long long") long contentSize() { return LZ4FFrameInfo.ncontentSize(address()); }
         /** @return the value of the {@code dictID} field. */
-        @NativeType("unsigned")
-        public int dictID() { return LZ4FFrameInfo.ndictID(address()); }
+        public @NativeType("unsigned") int dictID() { return LZ4FFrameInfo.ndictID(address()); }
         /** @return the value of the {@code blockChecksumFlag} field. */
-        @NativeType("LZ4F_blockChecksum_t")
-        public int blockChecksumFlag() { return LZ4FFrameInfo.nblockChecksumFlag(address()); }
+        public @NativeType("LZ4F_blockChecksum_t") int blockChecksumFlag() { return LZ4FFrameInfo.nblockChecksumFlag(address()); }
 
         /** Sets the specified value to the {@code blockSizeID} field. */
         public LZ4FFrameInfo.Buffer blockSizeID(@NativeType("LZ4F_blockSizeID_t") int value) { LZ4FFrameInfo.nblockSizeID(address(), value); return this; }

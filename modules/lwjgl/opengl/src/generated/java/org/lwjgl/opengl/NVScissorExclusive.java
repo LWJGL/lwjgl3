@@ -9,8 +9,6 @@ import java.nio.*;
 
 import org.lwjgl.system.*;
 
-import static org.lwjgl.system.Checks.*;
-import static org.lwjgl.system.JNI.*;
 import static org.lwjgl.system.MemoryUtil.*;
 
 public class NVScissorExclusive {
@@ -39,14 +37,5 @@ public class NVScissorExclusive {
 
     /** {@code void glScissorExclusiveNV(GLint x, GLint y, GLsizei width, GLsizei height)} */
     public static native void glScissorExclusiveNV(@NativeType("GLint") int x, @NativeType("GLint") int y, @NativeType("GLsizei") int width, @NativeType("GLsizei") int height);
-
-    /** {@code void glScissorExclusiveArrayvNV(GLuint first, GLsizei count, GLint const * v)} */
-    public static void glScissorExclusiveArrayvNV(@NativeType("GLuint") int first, @NativeType("GLint const *") int[] v) {
-        long __functionAddress = GL.getICD().glScissorExclusiveArrayvNV;
-        if (CHECKS) {
-            check(__functionAddress);
-        }
-        callPV(first, v.length >> 2, v, __functionAddress);
-    }
 
 }

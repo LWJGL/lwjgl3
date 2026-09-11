@@ -13,7 +13,6 @@ import org.lwjgl.*;
 import org.lwjgl.system.*;
 
 import static org.lwjgl.system.MemoryUtil.*;
-import static org.lwjgl.system.MemoryStack.*;
 
 /**
  * <pre>{@code
@@ -42,7 +41,7 @@ public class VkLatencySleepModeInfoNV extends Struct<VkLatencySleepModeInfoNV> i
         MINIMUMINTERVALUS;
 
     static {
-        Layout layout = __struct(
+        var layout = __struct(
             __member(4),
             __member(POINTER_SIZE),
             __member(4),
@@ -76,27 +75,23 @@ public class VkLatencySleepModeInfoNV extends Struct<VkLatencySleepModeInfoNV> i
      * <p>The created instance holds a strong reference to the container object.</p>
      */
     public VkLatencySleepModeInfoNV(ByteBuffer container) {
-        super(memAddress(container), __checkContainer(container, SIZEOF));
+        __checkContainer(container, SIZEOF);
+        super(memAddress(container), container);
     }
 
     @Override
     public int sizeof() { return SIZEOF; }
 
     /** @return the value of the {@code sType} field. */
-    @NativeType("VkStructureType")
-    public int sType() { return nsType(address()); }
+    public @NativeType("VkStructureType") int sType() { return nsType(address()); }
     /** @return the value of the {@code pNext} field. */
-    @NativeType("void const *")
-    public long pNext() { return npNext(address()); }
+    public @NativeType("void const *") long pNext() { return npNext(address()); }
     /** @return the value of the {@code lowLatencyMode} field. */
-    @NativeType("VkBool32")
-    public boolean lowLatencyMode() { return nlowLatencyMode(address()) != 0; }
+    public @NativeType("VkBool32") boolean lowLatencyMode() { return nlowLatencyMode(address()) != 0; }
     /** @return the value of the {@code lowLatencyBoost} field. */
-    @NativeType("VkBool32")
-    public boolean lowLatencyBoost() { return nlowLatencyBoost(address()) != 0; }
+    public @NativeType("VkBool32") boolean lowLatencyBoost() { return nlowLatencyBoost(address()) != 0; }
     /** @return the value of the {@code minimumIntervalUs} field. */
-    @NativeType("uint32_t")
-    public int minimumIntervalUs() { return nminimumIntervalUs(address()); }
+    public @NativeType("uint32_t") int minimumIntervalUs() { return nminimumIntervalUs(address()); }
 
     /** Sets the specified value to the {@code sType} field. */
     public VkLatencySleepModeInfoNV sType(@NativeType("VkStructureType") int value) { nsType(address(), value); return this; }
@@ -124,7 +119,6 @@ public class VkLatencySleepModeInfoNV extends Struct<VkLatencySleepModeInfoNV> i
         lowLatencyMode(lowLatencyMode);
         lowLatencyBoost(lowLatencyBoost);
         minimumIntervalUs(minimumIntervalUs);
-
         return this;
     }
 
@@ -154,7 +148,7 @@ public class VkLatencySleepModeInfoNV extends Struct<VkLatencySleepModeInfoNV> i
 
     /** Returns a new {@code VkLatencySleepModeInfoNV} instance allocated with {@link BufferUtils}. */
     public static VkLatencySleepModeInfoNV create() {
-        ByteBuffer container = BufferUtils.createByteBuffer(SIZEOF);
+        var container = BufferUtils.createByteBuffer(SIZEOF);
         return new VkLatencySleepModeInfoNV(memAddress(container), container);
     }
 
@@ -192,7 +186,7 @@ public class VkLatencySleepModeInfoNV extends Struct<VkLatencySleepModeInfoNV> i
      * @param capacity the buffer capacity
      */
     public static VkLatencySleepModeInfoNV.Buffer create(int capacity) {
-        ByteBuffer container = __create(capacity, SIZEOF);
+        var container = __create(capacity, SIZEOF);
         return new Buffer(memAddress(container), container, -1, 0, capacity, capacity);
     }
 
@@ -251,15 +245,15 @@ public class VkLatencySleepModeInfoNV extends Struct<VkLatencySleepModeInfoNV> i
 
     // -----------------------------------
 
-    /** Unsafe version of {@link #sType}. */
+    /** Unsafe version of {@link #sType() sType}. */
     public static int nsType(long struct) { return memGetInt(struct + VkLatencySleepModeInfoNV.STYPE); }
-    /** Unsafe version of {@link #pNext}. */
+    /** Unsafe version of {@link #pNext() pNext}. */
     public static long npNext(long struct) { return memGetAddress(struct + VkLatencySleepModeInfoNV.PNEXT); }
-    /** Unsafe version of {@link #lowLatencyMode}. */
+    /** Unsafe version of {@link #lowLatencyMode() lowLatencyMode}. */
     public static int nlowLatencyMode(long struct) { return memGetInt(struct + VkLatencySleepModeInfoNV.LOWLATENCYMODE); }
-    /** Unsafe version of {@link #lowLatencyBoost}. */
+    /** Unsafe version of {@link #lowLatencyBoost() lowLatencyBoost}. */
     public static int nlowLatencyBoost(long struct) { return memGetInt(struct + VkLatencySleepModeInfoNV.LOWLATENCYBOOST); }
-    /** Unsafe version of {@link #minimumIntervalUs}. */
+    /** Unsafe version of {@link #minimumIntervalUs() minimumIntervalUs}. */
     public static int nminimumIntervalUs(long struct) { return memGetInt(struct + VkLatencySleepModeInfoNV.MINIMUMINTERVALUS); }
 
     /** Unsafe version of {@link #sType(int) sType}. */
@@ -317,20 +311,15 @@ public class VkLatencySleepModeInfoNV extends Struct<VkLatencySleepModeInfoNV> i
         }
 
         /** @return the value of the {@code sType} field. */
-        @NativeType("VkStructureType")
-        public int sType() { return VkLatencySleepModeInfoNV.nsType(address()); }
+        public @NativeType("VkStructureType") int sType() { return VkLatencySleepModeInfoNV.nsType(address()); }
         /** @return the value of the {@code pNext} field. */
-        @NativeType("void const *")
-        public long pNext() { return VkLatencySleepModeInfoNV.npNext(address()); }
+        public @NativeType("void const *") long pNext() { return VkLatencySleepModeInfoNV.npNext(address()); }
         /** @return the value of the {@code lowLatencyMode} field. */
-        @NativeType("VkBool32")
-        public boolean lowLatencyMode() { return VkLatencySleepModeInfoNV.nlowLatencyMode(address()) != 0; }
+        public @NativeType("VkBool32") boolean lowLatencyMode() { return VkLatencySleepModeInfoNV.nlowLatencyMode(address()) != 0; }
         /** @return the value of the {@code lowLatencyBoost} field. */
-        @NativeType("VkBool32")
-        public boolean lowLatencyBoost() { return VkLatencySleepModeInfoNV.nlowLatencyBoost(address()) != 0; }
+        public @NativeType("VkBool32") boolean lowLatencyBoost() { return VkLatencySleepModeInfoNV.nlowLatencyBoost(address()) != 0; }
         /** @return the value of the {@code minimumIntervalUs} field. */
-        @NativeType("uint32_t")
-        public int minimumIntervalUs() { return VkLatencySleepModeInfoNV.nminimumIntervalUs(address()); }
+        public @NativeType("uint32_t") int minimumIntervalUs() { return VkLatencySleepModeInfoNV.nminimumIntervalUs(address()); }
 
         /** Sets the specified value to the {@code sType} field. */
         public VkLatencySleepModeInfoNV.Buffer sType(@NativeType("VkStructureType") int value) { VkLatencySleepModeInfoNV.nsType(address(), value); return this; }

@@ -20,7 +20,6 @@ public class EXTX11SyncObject {
     // --- [ glImportSyncEXT ] ---
 
     /** {@code GLsync glImportSyncEXT(GLenum external_sync_type, GLintptr external_sync, GLbitfield flags)} */
-    @NativeType("GLsync")
-    public static native long glImportSyncEXT(@NativeType("GLenum") int external_sync_type, @NativeType("GLintptr") long external_sync, @NativeType("GLbitfield") int flags);
+    public static native @NativeType("GLsync") long glImportSyncEXT(@NativeType("GLenum") int external_sync_type, @NativeType("GLintptr") long external_sync, @NativeType("GLbitfield") int flags);
 
 }

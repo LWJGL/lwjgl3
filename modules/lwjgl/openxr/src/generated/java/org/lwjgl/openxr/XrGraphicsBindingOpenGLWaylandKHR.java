@@ -14,7 +14,6 @@ import org.lwjgl.system.*;
 
 import static org.lwjgl.system.Checks.*;
 import static org.lwjgl.system.MemoryUtil.*;
-import static org.lwjgl.system.MemoryStack.*;
 
 /**
  * <pre>{@code
@@ -39,7 +38,7 @@ public class XrGraphicsBindingOpenGLWaylandKHR extends Struct<XrGraphicsBindingO
         DISPLAY;
 
     static {
-        Layout layout = __struct(
+        var layout = __struct(
             __member(4),
             __member(POINTER_SIZE),
             __member(POINTER_SIZE)
@@ -69,21 +68,19 @@ public class XrGraphicsBindingOpenGLWaylandKHR extends Struct<XrGraphicsBindingO
      * <p>The created instance holds a strong reference to the container object.</p>
      */
     public XrGraphicsBindingOpenGLWaylandKHR(ByteBuffer container) {
-        super(memAddress(container), __checkContainer(container, SIZEOF));
+        __checkContainer(container, SIZEOF);
+        super(memAddress(container), container);
     }
 
     @Override
     public int sizeof() { return SIZEOF; }
 
     /** @return the value of the {@code type} field. */
-    @NativeType("XrStructureType")
-    public int type() { return ntype(address()); }
+    public @NativeType("XrStructureType") int type() { return ntype(address()); }
     /** @return the value of the {@code next} field. */
-    @NativeType("void const *")
-    public long next() { return nnext(address()); }
+    public @NativeType("void const *") long next() { return nnext(address()); }
     /** @return the value of the {@code display} field. */
-    @NativeType("struct wl_display *")
-    public long display() { return ndisplay(address()); }
+    public @NativeType("struct wl_display *") long display() { return ndisplay(address()); }
 
     /** Sets the specified value to the {@code type} field. */
     public XrGraphicsBindingOpenGLWaylandKHR type(@NativeType("XrStructureType") int value) { ntype(address(), value); return this; }
@@ -103,7 +100,6 @@ public class XrGraphicsBindingOpenGLWaylandKHR extends Struct<XrGraphicsBindingO
         type(type);
         next(next);
         display(display);
-
         return this;
     }
 
@@ -133,7 +129,7 @@ public class XrGraphicsBindingOpenGLWaylandKHR extends Struct<XrGraphicsBindingO
 
     /** Returns a new {@code XrGraphicsBindingOpenGLWaylandKHR} instance allocated with {@link BufferUtils}. */
     public static XrGraphicsBindingOpenGLWaylandKHR create() {
-        ByteBuffer container = BufferUtils.createByteBuffer(SIZEOF);
+        var container = BufferUtils.createByteBuffer(SIZEOF);
         return new XrGraphicsBindingOpenGLWaylandKHR(memAddress(container), container);
     }
 
@@ -171,7 +167,7 @@ public class XrGraphicsBindingOpenGLWaylandKHR extends Struct<XrGraphicsBindingO
      * @param capacity the buffer capacity
      */
     public static XrGraphicsBindingOpenGLWaylandKHR.Buffer create(int capacity) {
-        ByteBuffer container = __create(capacity, SIZEOF);
+        var container = __create(capacity, SIZEOF);
         return new Buffer(memAddress(container), container, -1, 0, capacity, capacity);
     }
 
@@ -230,11 +226,11 @@ public class XrGraphicsBindingOpenGLWaylandKHR extends Struct<XrGraphicsBindingO
 
     // -----------------------------------
 
-    /** Unsafe version of {@link #type}. */
+    /** Unsafe version of {@link #type() type}. */
     public static int ntype(long struct) { return memGetInt(struct + XrGraphicsBindingOpenGLWaylandKHR.TYPE); }
-    /** Unsafe version of {@link #next}. */
+    /** Unsafe version of {@link #next() next}. */
     public static long nnext(long struct) { return memGetAddress(struct + XrGraphicsBindingOpenGLWaylandKHR.NEXT); }
-    /** Unsafe version of {@link #display}. */
+    /** Unsafe version of {@link #display() display}. */
     public static long ndisplay(long struct) { return memGetAddress(struct + XrGraphicsBindingOpenGLWaylandKHR.DISPLAY); }
 
     /** Unsafe version of {@link #type(int) type}. */
@@ -297,14 +293,11 @@ public class XrGraphicsBindingOpenGLWaylandKHR extends Struct<XrGraphicsBindingO
         }
 
         /** @return the value of the {@code type} field. */
-        @NativeType("XrStructureType")
-        public int type() { return XrGraphicsBindingOpenGLWaylandKHR.ntype(address()); }
+        public @NativeType("XrStructureType") int type() { return XrGraphicsBindingOpenGLWaylandKHR.ntype(address()); }
         /** @return the value of the {@code next} field. */
-        @NativeType("void const *")
-        public long next() { return XrGraphicsBindingOpenGLWaylandKHR.nnext(address()); }
+        public @NativeType("void const *") long next() { return XrGraphicsBindingOpenGLWaylandKHR.nnext(address()); }
         /** @return the value of the {@code display} field. */
-        @NativeType("struct wl_display *")
-        public long display() { return XrGraphicsBindingOpenGLWaylandKHR.ndisplay(address()); }
+        public @NativeType("struct wl_display *") long display() { return XrGraphicsBindingOpenGLWaylandKHR.ndisplay(address()); }
 
         /** Sets the specified value to the {@code type} field. */
         public XrGraphicsBindingOpenGLWaylandKHR.Buffer type(@NativeType("XrStructureType") int value) { XrGraphicsBindingOpenGLWaylandKHR.ntype(address(), value); return this; }

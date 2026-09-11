@@ -13,7 +13,6 @@ import org.lwjgl.*;
 import org.lwjgl.system.*;
 
 import static org.lwjgl.system.MemoryUtil.*;
-import static org.lwjgl.system.MemoryStack.*;
 
 /**
  * <pre><code>
@@ -51,7 +50,7 @@ public class XrTrackableMarkerANDROID extends Struct<XrTrackableMarkerANDROID> i
         XrPosef.createSafe(NULL);
         XrExtent2Df.createSafe(NULL);
 
-        Layout layout = __struct(
+        var layout = __struct(
             __member(4),
             __member(POINTER_SIZE),
             __member(4),
@@ -91,30 +90,25 @@ public class XrTrackableMarkerANDROID extends Struct<XrTrackableMarkerANDROID> i
      * <p>The created instance holds a strong reference to the container object.</p>
      */
     public XrTrackableMarkerANDROID(ByteBuffer container) {
-        super(memAddress(container), __checkContainer(container, SIZEOF));
+        __checkContainer(container, SIZEOF);
+        super(memAddress(container), container);
     }
 
     @Override
     public int sizeof() { return SIZEOF; }
 
     /** @return the value of the {@code type} field. */
-    @NativeType("XrStructureType")
-    public int type() { return ntype(address()); }
+    public @NativeType("XrStructureType") int type() { return ntype(address()); }
     /** @return the value of the {@code next} field. */
-    @NativeType("void *")
-    public long next() { return nnext(address()); }
+    public @NativeType("void *") long next() { return nnext(address()); }
     /** @return the value of the {@code trackingState} field. */
-    @NativeType("XrTrackingStateANDROID")
-    public int trackingState() { return ntrackingState(address()); }
+    public @NativeType("XrTrackingStateANDROID") int trackingState() { return ntrackingState(address()); }
     /** @return the value of the {@code lastUpdatedTime} field. */
-    @NativeType("XrTime")
-    public long lastUpdatedTime() { return nlastUpdatedTime(address()); }
+    public @NativeType("XrTime") long lastUpdatedTime() { return nlastUpdatedTime(address()); }
     /** @return the value of the {@code dictionary} field. */
-    @NativeType("XrTrackableMarkerDictionaryANDROID")
-    public int dictionary() { return ndictionary(address()); }
+    public @NativeType("XrTrackableMarkerDictionaryANDROID") int dictionary() { return ndictionary(address()); }
     /** @return the value of the {@code markerId} field. */
-    @NativeType("int32_t")
-    public int markerId() { return nmarkerId(address()); }
+    public @NativeType("int32_t") int markerId() { return nmarkerId(address()); }
     /** @return a {@link XrPosef} view of the {@code centerPose} field. */
     public XrPosef centerPose() { return ncenterPose(address()); }
     /** @return a {@link XrExtent2Df} view of the {@code extents} field. */
@@ -162,7 +156,6 @@ public class XrTrackableMarkerANDROID extends Struct<XrTrackableMarkerANDROID> i
         markerId(markerId);
         centerPose(centerPose);
         extents(extents);
-
         return this;
     }
 
@@ -192,7 +185,7 @@ public class XrTrackableMarkerANDROID extends Struct<XrTrackableMarkerANDROID> i
 
     /** Returns a new {@code XrTrackableMarkerANDROID} instance allocated with {@link BufferUtils}. */
     public static XrTrackableMarkerANDROID create() {
-        ByteBuffer container = BufferUtils.createByteBuffer(SIZEOF);
+        var container = BufferUtils.createByteBuffer(SIZEOF);
         return new XrTrackableMarkerANDROID(memAddress(container), container);
     }
 
@@ -230,7 +223,7 @@ public class XrTrackableMarkerANDROID extends Struct<XrTrackableMarkerANDROID> i
      * @param capacity the buffer capacity
      */
     public static XrTrackableMarkerANDROID.Buffer create(int capacity) {
-        ByteBuffer container = __create(capacity, SIZEOF);
+        var container = __create(capacity, SIZEOF);
         return new Buffer(memAddress(container), container, -1, 0, capacity, capacity);
     }
 
@@ -289,21 +282,21 @@ public class XrTrackableMarkerANDROID extends Struct<XrTrackableMarkerANDROID> i
 
     // -----------------------------------
 
-    /** Unsafe version of {@link #type}. */
+    /** Unsafe version of {@link #type() type}. */
     public static int ntype(long struct) { return memGetInt(struct + XrTrackableMarkerANDROID.TYPE); }
-    /** Unsafe version of {@link #next}. */
+    /** Unsafe version of {@link #next() next}. */
     public static long nnext(long struct) { return memGetAddress(struct + XrTrackableMarkerANDROID.NEXT); }
-    /** Unsafe version of {@link #trackingState}. */
+    /** Unsafe version of {@link #trackingState() trackingState}. */
     public static int ntrackingState(long struct) { return memGetInt(struct + XrTrackableMarkerANDROID.TRACKINGSTATE); }
-    /** Unsafe version of {@link #lastUpdatedTime}. */
+    /** Unsafe version of {@link #lastUpdatedTime() lastUpdatedTime}. */
     public static long nlastUpdatedTime(long struct) { return memGetLong(struct + XrTrackableMarkerANDROID.LASTUPDATEDTIME); }
-    /** Unsafe version of {@link #dictionary}. */
+    /** Unsafe version of {@link #dictionary() dictionary}. */
     public static int ndictionary(long struct) { return memGetInt(struct + XrTrackableMarkerANDROID.DICTIONARY); }
-    /** Unsafe version of {@link #markerId}. */
+    /** Unsafe version of {@link #markerId() markerId}. */
     public static int nmarkerId(long struct) { return memGetInt(struct + XrTrackableMarkerANDROID.MARKERID); }
-    /** Unsafe version of {@link #centerPose}. */
+    /** Unsafe version of {@link #centerPose() centerPose}. */
     public static XrPosef ncenterPose(long struct) { return XrPosef.create(struct + XrTrackableMarkerANDROID.CENTERPOSE); }
-    /** Unsafe version of {@link #extents}. */
+    /** Unsafe version of {@link #extents() extents}. */
     public static XrExtent2Df nextents(long struct) { return XrExtent2Df.create(struct + XrTrackableMarkerANDROID.EXTENTS); }
 
     /** Unsafe version of {@link #type(int) type}. */
@@ -367,23 +360,17 @@ public class XrTrackableMarkerANDROID extends Struct<XrTrackableMarkerANDROID> i
         }
 
         /** @return the value of the {@code type} field. */
-        @NativeType("XrStructureType")
-        public int type() { return XrTrackableMarkerANDROID.ntype(address()); }
+        public @NativeType("XrStructureType") int type() { return XrTrackableMarkerANDROID.ntype(address()); }
         /** @return the value of the {@code next} field. */
-        @NativeType("void *")
-        public long next() { return XrTrackableMarkerANDROID.nnext(address()); }
+        public @NativeType("void *") long next() { return XrTrackableMarkerANDROID.nnext(address()); }
         /** @return the value of the {@code trackingState} field. */
-        @NativeType("XrTrackingStateANDROID")
-        public int trackingState() { return XrTrackableMarkerANDROID.ntrackingState(address()); }
+        public @NativeType("XrTrackingStateANDROID") int trackingState() { return XrTrackableMarkerANDROID.ntrackingState(address()); }
         /** @return the value of the {@code lastUpdatedTime} field. */
-        @NativeType("XrTime")
-        public long lastUpdatedTime() { return XrTrackableMarkerANDROID.nlastUpdatedTime(address()); }
+        public @NativeType("XrTime") long lastUpdatedTime() { return XrTrackableMarkerANDROID.nlastUpdatedTime(address()); }
         /** @return the value of the {@code dictionary} field. */
-        @NativeType("XrTrackableMarkerDictionaryANDROID")
-        public int dictionary() { return XrTrackableMarkerANDROID.ndictionary(address()); }
+        public @NativeType("XrTrackableMarkerDictionaryANDROID") int dictionary() { return XrTrackableMarkerANDROID.ndictionary(address()); }
         /** @return the value of the {@code markerId} field. */
-        @NativeType("int32_t")
-        public int markerId() { return XrTrackableMarkerANDROID.nmarkerId(address()); }
+        public @NativeType("int32_t") int markerId() { return XrTrackableMarkerANDROID.nmarkerId(address()); }
         /** @return a {@link XrPosef} view of the {@code centerPose} field. */
         public XrPosef centerPose() { return XrTrackableMarkerANDROID.ncenterPose(address()); }
         /** @return a {@link XrExtent2Df} view of the {@code extents} field. */

@@ -13,7 +13,6 @@ import org.lwjgl.*;
 import org.lwjgl.system.*;
 
 import static org.lwjgl.system.MemoryUtil.*;
-import static org.lwjgl.system.MemoryStack.*;
 
 /**
  * <pre>{@code
@@ -38,7 +37,7 @@ public class XrSystemPropertiesBodyTrackingFullBodyMETA extends Struct<XrSystemP
         SUPPORTSFULLBODYTRACKING;
 
     static {
-        Layout layout = __struct(
+        var layout = __struct(
             __member(4),
             __member(POINTER_SIZE),
             __member(4)
@@ -68,21 +67,19 @@ public class XrSystemPropertiesBodyTrackingFullBodyMETA extends Struct<XrSystemP
      * <p>The created instance holds a strong reference to the container object.</p>
      */
     public XrSystemPropertiesBodyTrackingFullBodyMETA(ByteBuffer container) {
-        super(memAddress(container), __checkContainer(container, SIZEOF));
+        __checkContainer(container, SIZEOF);
+        super(memAddress(container), container);
     }
 
     @Override
     public int sizeof() { return SIZEOF; }
 
     /** @return the value of the {@code type} field. */
-    @NativeType("XrStructureType")
-    public int type() { return ntype(address()); }
+    public @NativeType("XrStructureType") int type() { return ntype(address()); }
     /** @return the value of the {@code next} field. */
-    @NativeType("void *")
-    public long next() { return nnext(address()); }
+    public @NativeType("void *") long next() { return nnext(address()); }
     /** @return the value of the {@code supportsFullBodyTracking} field. */
-    @NativeType("XrBool32")
-    public boolean supportsFullBodyTracking() { return nsupportsFullBodyTracking(address()) != 0; }
+    public @NativeType("XrBool32") boolean supportsFullBodyTracking() { return nsupportsFullBodyTracking(address()) != 0; }
 
     /** Sets the specified value to the {@code type} field. */
     public XrSystemPropertiesBodyTrackingFullBodyMETA type(@NativeType("XrStructureType") int value) { ntype(address(), value); return this; }
@@ -98,7 +95,6 @@ public class XrSystemPropertiesBodyTrackingFullBodyMETA extends Struct<XrSystemP
     ) {
         type(type);
         next(next);
-
         return this;
     }
 
@@ -128,7 +124,7 @@ public class XrSystemPropertiesBodyTrackingFullBodyMETA extends Struct<XrSystemP
 
     /** Returns a new {@code XrSystemPropertiesBodyTrackingFullBodyMETA} instance allocated with {@link BufferUtils}. */
     public static XrSystemPropertiesBodyTrackingFullBodyMETA create() {
-        ByteBuffer container = BufferUtils.createByteBuffer(SIZEOF);
+        var container = BufferUtils.createByteBuffer(SIZEOF);
         return new XrSystemPropertiesBodyTrackingFullBodyMETA(memAddress(container), container);
     }
 
@@ -166,7 +162,7 @@ public class XrSystemPropertiesBodyTrackingFullBodyMETA extends Struct<XrSystemP
      * @param capacity the buffer capacity
      */
     public static XrSystemPropertiesBodyTrackingFullBodyMETA.Buffer create(int capacity) {
-        ByteBuffer container = __create(capacity, SIZEOF);
+        var container = __create(capacity, SIZEOF);
         return new Buffer(memAddress(container), container, -1, 0, capacity, capacity);
     }
 
@@ -225,11 +221,11 @@ public class XrSystemPropertiesBodyTrackingFullBodyMETA extends Struct<XrSystemP
 
     // -----------------------------------
 
-    /** Unsafe version of {@link #type}. */
+    /** Unsafe version of {@link #type() type}. */
     public static int ntype(long struct) { return memGetInt(struct + XrSystemPropertiesBodyTrackingFullBodyMETA.TYPE); }
-    /** Unsafe version of {@link #next}. */
+    /** Unsafe version of {@link #next() next}. */
     public static long nnext(long struct) { return memGetAddress(struct + XrSystemPropertiesBodyTrackingFullBodyMETA.NEXT); }
-    /** Unsafe version of {@link #supportsFullBodyTracking}. */
+    /** Unsafe version of {@link #supportsFullBodyTracking() supportsFullBodyTracking}. */
     public static int nsupportsFullBodyTracking(long struct) { return memGetInt(struct + XrSystemPropertiesBodyTrackingFullBodyMETA.SUPPORTSFULLBODYTRACKING); }
 
     /** Unsafe version of {@link #type(int) type}. */
@@ -281,14 +277,11 @@ public class XrSystemPropertiesBodyTrackingFullBodyMETA extends Struct<XrSystemP
         }
 
         /** @return the value of the {@code type} field. */
-        @NativeType("XrStructureType")
-        public int type() { return XrSystemPropertiesBodyTrackingFullBodyMETA.ntype(address()); }
+        public @NativeType("XrStructureType") int type() { return XrSystemPropertiesBodyTrackingFullBodyMETA.ntype(address()); }
         /** @return the value of the {@code next} field. */
-        @NativeType("void *")
-        public long next() { return XrSystemPropertiesBodyTrackingFullBodyMETA.nnext(address()); }
+        public @NativeType("void *") long next() { return XrSystemPropertiesBodyTrackingFullBodyMETA.nnext(address()); }
         /** @return the value of the {@code supportsFullBodyTracking} field. */
-        @NativeType("XrBool32")
-        public boolean supportsFullBodyTracking() { return XrSystemPropertiesBodyTrackingFullBodyMETA.nsupportsFullBodyTracking(address()) != 0; }
+        public @NativeType("XrBool32") boolean supportsFullBodyTracking() { return XrSystemPropertiesBodyTrackingFullBodyMETA.nsupportsFullBodyTracking(address()) != 0; }
 
         /** Sets the specified value to the {@code type} field. */
         public XrSystemPropertiesBodyTrackingFullBodyMETA.Buffer type(@NativeType("XrStructureType") int value) { XrSystemPropertiesBodyTrackingFullBodyMETA.ntype(address(), value); return this; }

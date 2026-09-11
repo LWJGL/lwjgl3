@@ -14,7 +14,6 @@ import org.lwjgl.system.*;
 
 import static org.lwjgl.system.Checks.*;
 import static org.lwjgl.system.MemoryUtil.*;
-import static org.lwjgl.system.MemoryStack.*;
 
 /**
  * <pre>{@code
@@ -43,7 +42,7 @@ public class XrCompositionLayerPassthroughFB extends Struct<XrCompositionLayerPa
         LAYERHANDLE;
 
     static {
-        Layout layout = __struct(
+        var layout = __struct(
             __member(4),
             __member(POINTER_SIZE),
             __member(8),
@@ -77,27 +76,23 @@ public class XrCompositionLayerPassthroughFB extends Struct<XrCompositionLayerPa
      * <p>The created instance holds a strong reference to the container object.</p>
      */
     public XrCompositionLayerPassthroughFB(ByteBuffer container) {
-        super(memAddress(container), __checkContainer(container, SIZEOF));
+        __checkContainer(container, SIZEOF);
+        super(memAddress(container), container);
     }
 
     @Override
     public int sizeof() { return SIZEOF; }
 
     /** @return the value of the {@code type} field. */
-    @NativeType("XrStructureType")
-    public int type() { return ntype(address()); }
+    public @NativeType("XrStructureType") int type() { return ntype(address()); }
     /** @return the value of the {@code next} field. */
-    @NativeType("void const *")
-    public long next() { return nnext(address()); }
+    public @NativeType("void const *") long next() { return nnext(address()); }
     /** @return the value of the {@code flags} field. */
-    @NativeType("XrCompositionLayerFlags")
-    public long flags() { return nflags(address()); }
+    public @NativeType("XrCompositionLayerFlags") long flags() { return nflags(address()); }
     /** @return the value of the {@code space} field. */
-    @NativeType("XrSpace")
-    public long space() { return nspace(address()); }
+    public @NativeType("XrSpace") long space() { return nspace(address()); }
     /** @return the value of the {@code layerHandle} field. */
-    @NativeType("XrPassthroughLayerFB")
-    public long layerHandle() { return nlayerHandle(address()); }
+    public @NativeType("XrPassthroughLayerFB") long layerHandle() { return nlayerHandle(address()); }
 
     /** Sets the specified value to the {@code type} field. */
     public XrCompositionLayerPassthroughFB type(@NativeType("XrStructureType") int value) { ntype(address(), value); return this; }
@@ -117,7 +112,7 @@ public class XrCompositionLayerPassthroughFB extends Struct<XrCompositionLayerPa
         int type,
         long next,
         long flags,
-        XrSpace space,
+        @Nullable XrSpace space,
         XrPassthroughLayerFB layerHandle
     ) {
         type(type);
@@ -125,7 +120,6 @@ public class XrCompositionLayerPassthroughFB extends Struct<XrCompositionLayerPa
         flags(flags);
         space(space);
         layerHandle(layerHandle);
-
         return this;
     }
 
@@ -155,7 +149,7 @@ public class XrCompositionLayerPassthroughFB extends Struct<XrCompositionLayerPa
 
     /** Returns a new {@code XrCompositionLayerPassthroughFB} instance allocated with {@link BufferUtils}. */
     public static XrCompositionLayerPassthroughFB create() {
-        ByteBuffer container = BufferUtils.createByteBuffer(SIZEOF);
+        var container = BufferUtils.createByteBuffer(SIZEOF);
         return new XrCompositionLayerPassthroughFB(memAddress(container), container);
     }
 
@@ -198,7 +192,7 @@ public class XrCompositionLayerPassthroughFB extends Struct<XrCompositionLayerPa
      * @param capacity the buffer capacity
      */
     public static XrCompositionLayerPassthroughFB.Buffer create(int capacity) {
-        ByteBuffer container = __create(capacity, SIZEOF);
+        var container = __create(capacity, SIZEOF);
         return new Buffer(memAddress(container), container, -1, 0, capacity, capacity);
     }
 
@@ -262,15 +256,15 @@ public class XrCompositionLayerPassthroughFB extends Struct<XrCompositionLayerPa
 
     // -----------------------------------
 
-    /** Unsafe version of {@link #type}. */
+    /** Unsafe version of {@link #type() type}. */
     public static int ntype(long struct) { return memGetInt(struct + XrCompositionLayerPassthroughFB.TYPE); }
-    /** Unsafe version of {@link #next}. */
+    /** Unsafe version of {@link #next() next}. */
     public static long nnext(long struct) { return memGetAddress(struct + XrCompositionLayerPassthroughFB.NEXT); }
-    /** Unsafe version of {@link #flags}. */
+    /** Unsafe version of {@link #flags() flags}. */
     public static long nflags(long struct) { return memGetLong(struct + XrCompositionLayerPassthroughFB.FLAGS); }
-    /** Unsafe version of {@link #space}. */
+    /** Unsafe version of {@link #space() space}. */
     public static long nspace(long struct) { return memGetAddress(struct + XrCompositionLayerPassthroughFB.SPACE); }
-    /** Unsafe version of {@link #layerHandle}. */
+    /** Unsafe version of {@link #layerHandle() layerHandle}. */
     public static long nlayerHandle(long struct) { return memGetAddress(struct + XrCompositionLayerPassthroughFB.LAYERHANDLE); }
 
     /** Unsafe version of {@link #type(int) type}. */
@@ -337,20 +331,15 @@ public class XrCompositionLayerPassthroughFB extends Struct<XrCompositionLayerPa
         }
 
         /** @return the value of the {@code type} field. */
-        @NativeType("XrStructureType")
-        public int type() { return XrCompositionLayerPassthroughFB.ntype(address()); }
+        public @NativeType("XrStructureType") int type() { return XrCompositionLayerPassthroughFB.ntype(address()); }
         /** @return the value of the {@code next} field. */
-        @NativeType("void const *")
-        public long next() { return XrCompositionLayerPassthroughFB.nnext(address()); }
+        public @NativeType("void const *") long next() { return XrCompositionLayerPassthroughFB.nnext(address()); }
         /** @return the value of the {@code flags} field. */
-        @NativeType("XrCompositionLayerFlags")
-        public long flags() { return XrCompositionLayerPassthroughFB.nflags(address()); }
+        public @NativeType("XrCompositionLayerFlags") long flags() { return XrCompositionLayerPassthroughFB.nflags(address()); }
         /** @return the value of the {@code space} field. */
-        @NativeType("XrSpace")
-        public long space() { return XrCompositionLayerPassthroughFB.nspace(address()); }
+        public @NativeType("XrSpace") long space() { return XrCompositionLayerPassthroughFB.nspace(address()); }
         /** @return the value of the {@code layerHandle} field. */
-        @NativeType("XrPassthroughLayerFB")
-        public long layerHandle() { return XrCompositionLayerPassthroughFB.nlayerHandle(address()); }
+        public @NativeType("XrPassthroughLayerFB") long layerHandle() { return XrCompositionLayerPassthroughFB.nlayerHandle(address()); }
 
         /** Sets the specified value to the {@code type} field. */
         public XrCompositionLayerPassthroughFB.Buffer type(@NativeType("XrStructureType") int value) { XrCompositionLayerPassthroughFB.ntype(address(), value); return this; }

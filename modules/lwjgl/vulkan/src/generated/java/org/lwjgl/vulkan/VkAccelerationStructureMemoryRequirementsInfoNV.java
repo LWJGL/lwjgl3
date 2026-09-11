@@ -13,7 +13,6 @@ import org.lwjgl.*;
 import org.lwjgl.system.*;
 
 import static org.lwjgl.system.MemoryUtil.*;
-import static org.lwjgl.system.MemoryStack.*;
 
 /**
  * <pre>{@code
@@ -40,7 +39,7 @@ public class VkAccelerationStructureMemoryRequirementsInfoNV extends Struct<VkAc
         ACCELERATIONSTRUCTURE;
 
     static {
-        Layout layout = __struct(
+        var layout = __struct(
             __member(4),
             __member(POINTER_SIZE),
             __member(4),
@@ -72,24 +71,21 @@ public class VkAccelerationStructureMemoryRequirementsInfoNV extends Struct<VkAc
      * <p>The created instance holds a strong reference to the container object.</p>
      */
     public VkAccelerationStructureMemoryRequirementsInfoNV(ByteBuffer container) {
-        super(memAddress(container), __checkContainer(container, SIZEOF));
+        __checkContainer(container, SIZEOF);
+        super(memAddress(container), container);
     }
 
     @Override
     public int sizeof() { return SIZEOF; }
 
     /** @return the value of the {@code sType} field. */
-    @NativeType("VkStructureType")
-    public int sType() { return nsType(address()); }
+    public @NativeType("VkStructureType") int sType() { return nsType(address()); }
     /** @return the value of the {@code pNext} field. */
-    @NativeType("void const *")
-    public long pNext() { return npNext(address()); }
+    public @NativeType("void const *") long pNext() { return npNext(address()); }
     /** @return the value of the {@code type} field. */
-    @NativeType("VkAccelerationStructureMemoryRequirementsTypeNV")
-    public int type() { return ntype(address()); }
+    public @NativeType("VkAccelerationStructureMemoryRequirementsTypeNV") int type() { return ntype(address()); }
     /** @return the value of the {@code accelerationStructure} field. */
-    @NativeType("VkAccelerationStructureNV")
-    public long accelerationStructure() { return naccelerationStructure(address()); }
+    public @NativeType("VkAccelerationStructureNV") long accelerationStructure() { return naccelerationStructure(address()); }
 
     /** Sets the specified value to the {@code sType} field. */
     public VkAccelerationStructureMemoryRequirementsInfoNV sType(@NativeType("VkStructureType") int value) { nsType(address(), value); return this; }
@@ -113,7 +109,6 @@ public class VkAccelerationStructureMemoryRequirementsInfoNV extends Struct<VkAc
         pNext(pNext);
         type(type);
         accelerationStructure(accelerationStructure);
-
         return this;
     }
 
@@ -143,7 +138,7 @@ public class VkAccelerationStructureMemoryRequirementsInfoNV extends Struct<VkAc
 
     /** Returns a new {@code VkAccelerationStructureMemoryRequirementsInfoNV} instance allocated with {@link BufferUtils}. */
     public static VkAccelerationStructureMemoryRequirementsInfoNV create() {
-        ByteBuffer container = BufferUtils.createByteBuffer(SIZEOF);
+        var container = BufferUtils.createByteBuffer(SIZEOF);
         return new VkAccelerationStructureMemoryRequirementsInfoNV(memAddress(container), container);
     }
 
@@ -181,7 +176,7 @@ public class VkAccelerationStructureMemoryRequirementsInfoNV extends Struct<VkAc
      * @param capacity the buffer capacity
      */
     public static VkAccelerationStructureMemoryRequirementsInfoNV.Buffer create(int capacity) {
-        ByteBuffer container = __create(capacity, SIZEOF);
+        var container = __create(capacity, SIZEOF);
         return new Buffer(memAddress(container), container, -1, 0, capacity, capacity);
     }
 
@@ -240,13 +235,13 @@ public class VkAccelerationStructureMemoryRequirementsInfoNV extends Struct<VkAc
 
     // -----------------------------------
 
-    /** Unsafe version of {@link #sType}. */
+    /** Unsafe version of {@link #sType() sType}. */
     public static int nsType(long struct) { return memGetInt(struct + VkAccelerationStructureMemoryRequirementsInfoNV.STYPE); }
-    /** Unsafe version of {@link #pNext}. */
+    /** Unsafe version of {@link #pNext() pNext}. */
     public static long npNext(long struct) { return memGetAddress(struct + VkAccelerationStructureMemoryRequirementsInfoNV.PNEXT); }
-    /** Unsafe version of {@link #type}. */
+    /** Unsafe version of {@link #type() type}. */
     public static int ntype(long struct) { return memGetInt(struct + VkAccelerationStructureMemoryRequirementsInfoNV.TYPE); }
-    /** Unsafe version of {@link #accelerationStructure}. */
+    /** Unsafe version of {@link #accelerationStructure() accelerationStructure}. */
     public static long naccelerationStructure(long struct) { return memGetLong(struct + VkAccelerationStructureMemoryRequirementsInfoNV.ACCELERATIONSTRUCTURE); }
 
     /** Unsafe version of {@link #sType(int) sType}. */
@@ -302,17 +297,13 @@ public class VkAccelerationStructureMemoryRequirementsInfoNV extends Struct<VkAc
         }
 
         /** @return the value of the {@code sType} field. */
-        @NativeType("VkStructureType")
-        public int sType() { return VkAccelerationStructureMemoryRequirementsInfoNV.nsType(address()); }
+        public @NativeType("VkStructureType") int sType() { return VkAccelerationStructureMemoryRequirementsInfoNV.nsType(address()); }
         /** @return the value of the {@code pNext} field. */
-        @NativeType("void const *")
-        public long pNext() { return VkAccelerationStructureMemoryRequirementsInfoNV.npNext(address()); }
+        public @NativeType("void const *") long pNext() { return VkAccelerationStructureMemoryRequirementsInfoNV.npNext(address()); }
         /** @return the value of the {@code type} field. */
-        @NativeType("VkAccelerationStructureMemoryRequirementsTypeNV")
-        public int type() { return VkAccelerationStructureMemoryRequirementsInfoNV.ntype(address()); }
+        public @NativeType("VkAccelerationStructureMemoryRequirementsTypeNV") int type() { return VkAccelerationStructureMemoryRequirementsInfoNV.ntype(address()); }
         /** @return the value of the {@code accelerationStructure} field. */
-        @NativeType("VkAccelerationStructureNV")
-        public long accelerationStructure() { return VkAccelerationStructureMemoryRequirementsInfoNV.naccelerationStructure(address()); }
+        public @NativeType("VkAccelerationStructureNV") long accelerationStructure() { return VkAccelerationStructureMemoryRequirementsInfoNV.naccelerationStructure(address()); }
 
         /** Sets the specified value to the {@code sType} field. */
         public VkAccelerationStructureMemoryRequirementsInfoNV.Buffer sType(@NativeType("VkStructureType") int value) { VkAccelerationStructureMemoryRequirementsInfoNV.nsType(address(), value); return this; }

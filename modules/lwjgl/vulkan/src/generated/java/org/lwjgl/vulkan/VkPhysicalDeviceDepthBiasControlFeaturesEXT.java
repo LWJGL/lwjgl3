@@ -13,7 +13,6 @@ import org.lwjgl.*;
 import org.lwjgl.system.*;
 
 import static org.lwjgl.system.MemoryUtil.*;
-import static org.lwjgl.system.MemoryStack.*;
 
 /**
  * <pre>{@code
@@ -44,7 +43,7 @@ public class VkPhysicalDeviceDepthBiasControlFeaturesEXT extends Struct<VkPhysic
         DEPTHBIASEXACT;
 
     static {
-        Layout layout = __struct(
+        var layout = __struct(
             __member(4),
             __member(POINTER_SIZE),
             __member(4),
@@ -80,30 +79,25 @@ public class VkPhysicalDeviceDepthBiasControlFeaturesEXT extends Struct<VkPhysic
      * <p>The created instance holds a strong reference to the container object.</p>
      */
     public VkPhysicalDeviceDepthBiasControlFeaturesEXT(ByteBuffer container) {
-        super(memAddress(container), __checkContainer(container, SIZEOF));
+        __checkContainer(container, SIZEOF);
+        super(memAddress(container), container);
     }
 
     @Override
     public int sizeof() { return SIZEOF; }
 
     /** @return the value of the {@code sType} field. */
-    @NativeType("VkStructureType")
-    public int sType() { return nsType(address()); }
+    public @NativeType("VkStructureType") int sType() { return nsType(address()); }
     /** @return the value of the {@code pNext} field. */
-    @NativeType("void *")
-    public long pNext() { return npNext(address()); }
+    public @NativeType("void *") long pNext() { return npNext(address()); }
     /** @return the value of the {@code depthBiasControl} field. */
-    @NativeType("VkBool32")
-    public boolean depthBiasControl() { return ndepthBiasControl(address()) != 0; }
+    public @NativeType("VkBool32") boolean depthBiasControl() { return ndepthBiasControl(address()) != 0; }
     /** @return the value of the {@code leastRepresentableValueForceUnormRepresentation} field. */
-    @NativeType("VkBool32")
-    public boolean leastRepresentableValueForceUnormRepresentation() { return nleastRepresentableValueForceUnormRepresentation(address()) != 0; }
+    public @NativeType("VkBool32") boolean leastRepresentableValueForceUnormRepresentation() { return nleastRepresentableValueForceUnormRepresentation(address()) != 0; }
     /** @return the value of the {@code floatRepresentation} field. */
-    @NativeType("VkBool32")
-    public boolean floatRepresentation() { return nfloatRepresentation(address()) != 0; }
+    public @NativeType("VkBool32") boolean floatRepresentation() { return nfloatRepresentation(address()) != 0; }
     /** @return the value of the {@code depthBiasExact} field. */
-    @NativeType("VkBool32")
-    public boolean depthBiasExact() { return ndepthBiasExact(address()) != 0; }
+    public @NativeType("VkBool32") boolean depthBiasExact() { return ndepthBiasExact(address()) != 0; }
 
     /** Sets the specified value to the {@code sType} field. */
     public VkPhysicalDeviceDepthBiasControlFeaturesEXT sType(@NativeType("VkStructureType") int value) { nsType(address(), value); return this; }
@@ -135,7 +129,6 @@ public class VkPhysicalDeviceDepthBiasControlFeaturesEXT extends Struct<VkPhysic
         leastRepresentableValueForceUnormRepresentation(leastRepresentableValueForceUnormRepresentation);
         floatRepresentation(floatRepresentation);
         depthBiasExact(depthBiasExact);
-
         return this;
     }
 
@@ -165,7 +158,7 @@ public class VkPhysicalDeviceDepthBiasControlFeaturesEXT extends Struct<VkPhysic
 
     /** Returns a new {@code VkPhysicalDeviceDepthBiasControlFeaturesEXT} instance allocated with {@link BufferUtils}. */
     public static VkPhysicalDeviceDepthBiasControlFeaturesEXT create() {
-        ByteBuffer container = BufferUtils.createByteBuffer(SIZEOF);
+        var container = BufferUtils.createByteBuffer(SIZEOF);
         return new VkPhysicalDeviceDepthBiasControlFeaturesEXT(memAddress(container), container);
     }
 
@@ -203,7 +196,7 @@ public class VkPhysicalDeviceDepthBiasControlFeaturesEXT extends Struct<VkPhysic
      * @param capacity the buffer capacity
      */
     public static VkPhysicalDeviceDepthBiasControlFeaturesEXT.Buffer create(int capacity) {
-        ByteBuffer container = __create(capacity, SIZEOF);
+        var container = __create(capacity, SIZEOF);
         return new Buffer(memAddress(container), container, -1, 0, capacity, capacity);
     }
 
@@ -262,17 +255,17 @@ public class VkPhysicalDeviceDepthBiasControlFeaturesEXT extends Struct<VkPhysic
 
     // -----------------------------------
 
-    /** Unsafe version of {@link #sType}. */
+    /** Unsafe version of {@link #sType() sType}. */
     public static int nsType(long struct) { return memGetInt(struct + VkPhysicalDeviceDepthBiasControlFeaturesEXT.STYPE); }
-    /** Unsafe version of {@link #pNext}. */
+    /** Unsafe version of {@link #pNext() pNext}. */
     public static long npNext(long struct) { return memGetAddress(struct + VkPhysicalDeviceDepthBiasControlFeaturesEXT.PNEXT); }
-    /** Unsafe version of {@link #depthBiasControl}. */
+    /** Unsafe version of {@link #depthBiasControl() depthBiasControl}. */
     public static int ndepthBiasControl(long struct) { return memGetInt(struct + VkPhysicalDeviceDepthBiasControlFeaturesEXT.DEPTHBIASCONTROL); }
-    /** Unsafe version of {@link #leastRepresentableValueForceUnormRepresentation}. */
+    /** Unsafe version of {@link #leastRepresentableValueForceUnormRepresentation() leastRepresentableValueForceUnormRepresentation}. */
     public static int nleastRepresentableValueForceUnormRepresentation(long struct) { return memGetInt(struct + VkPhysicalDeviceDepthBiasControlFeaturesEXT.LEASTREPRESENTABLEVALUEFORCEUNORMREPRESENTATION); }
-    /** Unsafe version of {@link #floatRepresentation}. */
+    /** Unsafe version of {@link #floatRepresentation() floatRepresentation}. */
     public static int nfloatRepresentation(long struct) { return memGetInt(struct + VkPhysicalDeviceDepthBiasControlFeaturesEXT.FLOATREPRESENTATION); }
-    /** Unsafe version of {@link #depthBiasExact}. */
+    /** Unsafe version of {@link #depthBiasExact() depthBiasExact}. */
     public static int ndepthBiasExact(long struct) { return memGetInt(struct + VkPhysicalDeviceDepthBiasControlFeaturesEXT.DEPTHBIASEXACT); }
 
     /** Unsafe version of {@link #sType(int) sType}. */
@@ -332,23 +325,17 @@ public class VkPhysicalDeviceDepthBiasControlFeaturesEXT extends Struct<VkPhysic
         }
 
         /** @return the value of the {@code sType} field. */
-        @NativeType("VkStructureType")
-        public int sType() { return VkPhysicalDeviceDepthBiasControlFeaturesEXT.nsType(address()); }
+        public @NativeType("VkStructureType") int sType() { return VkPhysicalDeviceDepthBiasControlFeaturesEXT.nsType(address()); }
         /** @return the value of the {@code pNext} field. */
-        @NativeType("void *")
-        public long pNext() { return VkPhysicalDeviceDepthBiasControlFeaturesEXT.npNext(address()); }
+        public @NativeType("void *") long pNext() { return VkPhysicalDeviceDepthBiasControlFeaturesEXT.npNext(address()); }
         /** @return the value of the {@code depthBiasControl} field. */
-        @NativeType("VkBool32")
-        public boolean depthBiasControl() { return VkPhysicalDeviceDepthBiasControlFeaturesEXT.ndepthBiasControl(address()) != 0; }
+        public @NativeType("VkBool32") boolean depthBiasControl() { return VkPhysicalDeviceDepthBiasControlFeaturesEXT.ndepthBiasControl(address()) != 0; }
         /** @return the value of the {@code leastRepresentableValueForceUnormRepresentation} field. */
-        @NativeType("VkBool32")
-        public boolean leastRepresentableValueForceUnormRepresentation() { return VkPhysicalDeviceDepthBiasControlFeaturesEXT.nleastRepresentableValueForceUnormRepresentation(address()) != 0; }
+        public @NativeType("VkBool32") boolean leastRepresentableValueForceUnormRepresentation() { return VkPhysicalDeviceDepthBiasControlFeaturesEXT.nleastRepresentableValueForceUnormRepresentation(address()) != 0; }
         /** @return the value of the {@code floatRepresentation} field. */
-        @NativeType("VkBool32")
-        public boolean floatRepresentation() { return VkPhysicalDeviceDepthBiasControlFeaturesEXT.nfloatRepresentation(address()) != 0; }
+        public @NativeType("VkBool32") boolean floatRepresentation() { return VkPhysicalDeviceDepthBiasControlFeaturesEXT.nfloatRepresentation(address()) != 0; }
         /** @return the value of the {@code depthBiasExact} field. */
-        @NativeType("VkBool32")
-        public boolean depthBiasExact() { return VkPhysicalDeviceDepthBiasControlFeaturesEXT.ndepthBiasExact(address()) != 0; }
+        public @NativeType("VkBool32") boolean depthBiasExact() { return VkPhysicalDeviceDepthBiasControlFeaturesEXT.ndepthBiasExact(address()) != 0; }
 
         /** Sets the specified value to the {@code sType} field. */
         public VkPhysicalDeviceDepthBiasControlFeaturesEXT.Buffer sType(@NativeType("VkStructureType") int value) { VkPhysicalDeviceDepthBiasControlFeaturesEXT.nsType(address(), value); return this; }

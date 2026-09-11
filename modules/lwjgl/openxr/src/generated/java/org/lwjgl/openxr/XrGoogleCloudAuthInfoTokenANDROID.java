@@ -14,7 +14,6 @@ import org.lwjgl.system.*;
 
 import static org.lwjgl.system.Checks.*;
 import static org.lwjgl.system.MemoryUtil.*;
-import static org.lwjgl.system.MemoryStack.*;
 
 /**
  * <pre>{@code
@@ -39,7 +38,7 @@ public class XrGoogleCloudAuthInfoTokenANDROID extends Struct<XrGoogleCloudAuthI
         AUTHTOKEN;
 
     static {
-        Layout layout = __struct(
+        var layout = __struct(
             __member(4),
             __member(POINTER_SIZE),
             __member(POINTER_SIZE)
@@ -69,24 +68,21 @@ public class XrGoogleCloudAuthInfoTokenANDROID extends Struct<XrGoogleCloudAuthI
      * <p>The created instance holds a strong reference to the container object.</p>
      */
     public XrGoogleCloudAuthInfoTokenANDROID(ByteBuffer container) {
-        super(memAddress(container), __checkContainer(container, SIZEOF));
+        __checkContainer(container, SIZEOF);
+        super(memAddress(container), container);
     }
 
     @Override
     public int sizeof() { return SIZEOF; }
 
     /** @return the value of the {@code type} field. */
-    @NativeType("XrStructureType")
-    public int type() { return ntype(address()); }
+    public @NativeType("XrStructureType") int type() { return ntype(address()); }
     /** @return the value of the {@code next} field. */
-    @NativeType("void const *")
-    public long next() { return nnext(address()); }
+    public @NativeType("void const *") long next() { return nnext(address()); }
     /** @return a {@link ByteBuffer} view of the null-terminated string pointed to by the {@code authToken} field. */
-    @NativeType("char const *")
-    public ByteBuffer authToken() { return nauthToken(address()); }
+    public @NativeType("char const *") ByteBuffer authToken() { return nauthToken(address()); }
     /** @return the null-terminated string pointed to by the {@code authToken} field. */
-    @NativeType("char const *")
-    public String authTokenString() { return nauthTokenString(address()); }
+    public @NativeType("char const *") String authTokenString() { return nauthTokenString(address()); }
 
     /** Sets the specified value to the {@code type} field. */
     public XrGoogleCloudAuthInfoTokenANDROID type(@NativeType("XrStructureType") int value) { ntype(address(), value); return this; }
@@ -106,7 +102,6 @@ public class XrGoogleCloudAuthInfoTokenANDROID extends Struct<XrGoogleCloudAuthI
         type(type);
         next(next);
         authToken(authToken);
-
         return this;
     }
 
@@ -136,7 +131,7 @@ public class XrGoogleCloudAuthInfoTokenANDROID extends Struct<XrGoogleCloudAuthI
 
     /** Returns a new {@code XrGoogleCloudAuthInfoTokenANDROID} instance allocated with {@link BufferUtils}. */
     public static XrGoogleCloudAuthInfoTokenANDROID create() {
-        ByteBuffer container = BufferUtils.createByteBuffer(SIZEOF);
+        var container = BufferUtils.createByteBuffer(SIZEOF);
         return new XrGoogleCloudAuthInfoTokenANDROID(memAddress(container), container);
     }
 
@@ -179,7 +174,7 @@ public class XrGoogleCloudAuthInfoTokenANDROID extends Struct<XrGoogleCloudAuthI
      * @param capacity the buffer capacity
      */
     public static XrGoogleCloudAuthInfoTokenANDROID.Buffer create(int capacity) {
-        ByteBuffer container = __create(capacity, SIZEOF);
+        var container = __create(capacity, SIZEOF);
         return new Buffer(memAddress(container), container, -1, 0, capacity, capacity);
     }
 
@@ -243,13 +238,13 @@ public class XrGoogleCloudAuthInfoTokenANDROID extends Struct<XrGoogleCloudAuthI
 
     // -----------------------------------
 
-    /** Unsafe version of {@link #type}. */
+    /** Unsafe version of {@link #type() type}. */
     public static int ntype(long struct) { return memGetInt(struct + XrGoogleCloudAuthInfoTokenANDROID.TYPE); }
-    /** Unsafe version of {@link #next}. */
+    /** Unsafe version of {@link #next() next}. */
     public static long nnext(long struct) { return memGetAddress(struct + XrGoogleCloudAuthInfoTokenANDROID.NEXT); }
-    /** Unsafe version of {@link #authToken}. */
+    /** Unsafe version of {@link #authToken() authToken}. */
     public static ByteBuffer nauthToken(long struct) { return memByteBufferNT1(memGetAddress(struct + XrGoogleCloudAuthInfoTokenANDROID.AUTHTOKEN)); }
-    /** Unsafe version of {@link #authTokenString}. */
+    /** Unsafe version of {@link #authTokenString() authTokenString}. */
     public static String nauthTokenString(long struct) { return memUTF8(memGetAddress(struct + XrGoogleCloudAuthInfoTokenANDROID.AUTHTOKEN)); }
 
     /** Unsafe version of {@link #type(int) type}. */
@@ -258,7 +253,9 @@ public class XrGoogleCloudAuthInfoTokenANDROID extends Struct<XrGoogleCloudAuthI
     public static void nnext(long struct, long value) { memPutAddress(struct + XrGoogleCloudAuthInfoTokenANDROID.NEXT, value); }
     /** Unsafe version of {@link #authToken(ByteBuffer) authToken}. */
     public static void nauthToken(long struct, ByteBuffer value) {
-        if (CHECKS) { checkNT1(value); }
+        if (CHECKS) {
+            checkNT1(value);
+        }
         memPutAddress(struct + XrGoogleCloudAuthInfoTokenANDROID.AUTHTOKEN, memAddress(value));
     }
 
@@ -315,17 +312,13 @@ public class XrGoogleCloudAuthInfoTokenANDROID extends Struct<XrGoogleCloudAuthI
         }
 
         /** @return the value of the {@code type} field. */
-        @NativeType("XrStructureType")
-        public int type() { return XrGoogleCloudAuthInfoTokenANDROID.ntype(address()); }
+        public @NativeType("XrStructureType") int type() { return XrGoogleCloudAuthInfoTokenANDROID.ntype(address()); }
         /** @return the value of the {@code next} field. */
-        @NativeType("void const *")
-        public long next() { return XrGoogleCloudAuthInfoTokenANDROID.nnext(address()); }
+        public @NativeType("void const *") long next() { return XrGoogleCloudAuthInfoTokenANDROID.nnext(address()); }
         /** @return a {@link ByteBuffer} view of the null-terminated string pointed to by the {@code authToken} field. */
-        @NativeType("char const *")
-        public ByteBuffer authToken() { return XrGoogleCloudAuthInfoTokenANDROID.nauthToken(address()); }
+        public @NativeType("char const *") ByteBuffer authToken() { return XrGoogleCloudAuthInfoTokenANDROID.nauthToken(address()); }
         /** @return the null-terminated string pointed to by the {@code authToken} field. */
-        @NativeType("char const *")
-        public String authTokenString() { return XrGoogleCloudAuthInfoTokenANDROID.nauthTokenString(address()); }
+        public @NativeType("char const *") String authTokenString() { return XrGoogleCloudAuthInfoTokenANDROID.nauthTokenString(address()); }
 
         /** Sets the specified value to the {@code type} field. */
         public XrGoogleCloudAuthInfoTokenANDROID.Buffer type(@NativeType("XrStructureType") int value) { XrGoogleCloudAuthInfoTokenANDROID.ntype(address(), value); return this; }

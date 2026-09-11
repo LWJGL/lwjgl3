@@ -13,7 +13,6 @@ import org.lwjgl.*;
 import org.lwjgl.system.*;
 
 import static org.lwjgl.system.MemoryUtil.*;
-import static org.lwjgl.system.MemoryStack.*;
 
 /**
  * <pre>{@code
@@ -38,7 +37,7 @@ public class VkImageSwapchainCreateInfoKHR extends Struct<VkImageSwapchainCreate
         SWAPCHAIN;
 
     static {
-        Layout layout = __struct(
+        var layout = __struct(
             __member(4),
             __member(POINTER_SIZE),
             __member(8)
@@ -68,21 +67,19 @@ public class VkImageSwapchainCreateInfoKHR extends Struct<VkImageSwapchainCreate
      * <p>The created instance holds a strong reference to the container object.</p>
      */
     public VkImageSwapchainCreateInfoKHR(ByteBuffer container) {
-        super(memAddress(container), __checkContainer(container, SIZEOF));
+        __checkContainer(container, SIZEOF);
+        super(memAddress(container), container);
     }
 
     @Override
     public int sizeof() { return SIZEOF; }
 
     /** @return the value of the {@code sType} field. */
-    @NativeType("VkStructureType")
-    public int sType() { return nsType(address()); }
+    public @NativeType("VkStructureType") int sType() { return nsType(address()); }
     /** @return the value of the {@code pNext} field. */
-    @NativeType("void const *")
-    public long pNext() { return npNext(address()); }
+    public @NativeType("void const *") long pNext() { return npNext(address()); }
     /** @return the value of the {@code swapchain} field. */
-    @NativeType("VkSwapchainKHR")
-    public long swapchain() { return nswapchain(address()); }
+    public @NativeType("VkSwapchainKHR") long swapchain() { return nswapchain(address()); }
 
     /** Sets the specified value to the {@code sType} field. */
     public VkImageSwapchainCreateInfoKHR sType(@NativeType("VkStructureType") int value) { nsType(address(), value); return this; }
@@ -102,7 +99,6 @@ public class VkImageSwapchainCreateInfoKHR extends Struct<VkImageSwapchainCreate
         sType(sType);
         pNext(pNext);
         swapchain(swapchain);
-
         return this;
     }
 
@@ -132,7 +128,7 @@ public class VkImageSwapchainCreateInfoKHR extends Struct<VkImageSwapchainCreate
 
     /** Returns a new {@code VkImageSwapchainCreateInfoKHR} instance allocated with {@link BufferUtils}. */
     public static VkImageSwapchainCreateInfoKHR create() {
-        ByteBuffer container = BufferUtils.createByteBuffer(SIZEOF);
+        var container = BufferUtils.createByteBuffer(SIZEOF);
         return new VkImageSwapchainCreateInfoKHR(memAddress(container), container);
     }
 
@@ -170,7 +166,7 @@ public class VkImageSwapchainCreateInfoKHR extends Struct<VkImageSwapchainCreate
      * @param capacity the buffer capacity
      */
     public static VkImageSwapchainCreateInfoKHR.Buffer create(int capacity) {
-        ByteBuffer container = __create(capacity, SIZEOF);
+        var container = __create(capacity, SIZEOF);
         return new Buffer(memAddress(container), container, -1, 0, capacity, capacity);
     }
 
@@ -229,11 +225,11 @@ public class VkImageSwapchainCreateInfoKHR extends Struct<VkImageSwapchainCreate
 
     // -----------------------------------
 
-    /** Unsafe version of {@link #sType}. */
+    /** Unsafe version of {@link #sType() sType}. */
     public static int nsType(long struct) { return memGetInt(struct + VkImageSwapchainCreateInfoKHR.STYPE); }
-    /** Unsafe version of {@link #pNext}. */
+    /** Unsafe version of {@link #pNext() pNext}. */
     public static long npNext(long struct) { return memGetAddress(struct + VkImageSwapchainCreateInfoKHR.PNEXT); }
-    /** Unsafe version of {@link #swapchain}. */
+    /** Unsafe version of {@link #swapchain() swapchain}. */
     public static long nswapchain(long struct) { return memGetLong(struct + VkImageSwapchainCreateInfoKHR.SWAPCHAIN); }
 
     /** Unsafe version of {@link #sType(int) sType}. */
@@ -287,14 +283,11 @@ public class VkImageSwapchainCreateInfoKHR extends Struct<VkImageSwapchainCreate
         }
 
         /** @return the value of the {@code sType} field. */
-        @NativeType("VkStructureType")
-        public int sType() { return VkImageSwapchainCreateInfoKHR.nsType(address()); }
+        public @NativeType("VkStructureType") int sType() { return VkImageSwapchainCreateInfoKHR.nsType(address()); }
         /** @return the value of the {@code pNext} field. */
-        @NativeType("void const *")
-        public long pNext() { return VkImageSwapchainCreateInfoKHR.npNext(address()); }
+        public @NativeType("void const *") long pNext() { return VkImageSwapchainCreateInfoKHR.npNext(address()); }
         /** @return the value of the {@code swapchain} field. */
-        @NativeType("VkSwapchainKHR")
-        public long swapchain() { return VkImageSwapchainCreateInfoKHR.nswapchain(address()); }
+        public @NativeType("VkSwapchainKHR") long swapchain() { return VkImageSwapchainCreateInfoKHR.nswapchain(address()); }
 
         /** Sets the specified value to the {@code sType} field. */
         public VkImageSwapchainCreateInfoKHR.Buffer sType(@NativeType("VkStructureType") int value) { VkImageSwapchainCreateInfoKHR.nsType(address(), value); return this; }

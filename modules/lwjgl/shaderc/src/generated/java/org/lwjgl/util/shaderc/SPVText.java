@@ -13,7 +13,6 @@ import org.lwjgl.*;
 import org.lwjgl.system.*;
 
 import static org.lwjgl.system.MemoryUtil.*;
-import static org.lwjgl.system.MemoryStack.*;
 
 /**
  * <pre>{@code
@@ -37,7 +36,7 @@ public class SPVText extends Struct<SPVText> implements NativeResource {
         LENGTH;
 
     static {
-        Layout layout = __struct(
+        var layout = __struct(
             __member(POINTER_SIZE),
             __member(POINTER_SIZE)
         );
@@ -65,21 +64,19 @@ public class SPVText extends Struct<SPVText> implements NativeResource {
      * <p>The created instance holds a strong reference to the container object.</p>
      */
     public SPVText(ByteBuffer container) {
-        super(memAddress(container), __checkContainer(container, SIZEOF));
+        __checkContainer(container, SIZEOF);
+        super(memAddress(container), container);
     }
 
     @Override
     public int sizeof() { return SIZEOF; }
 
     /** @return a {@link ByteBuffer} view of the null-terminated string pointed to by the {@code str} field. */
-    @NativeType("char const *")
-    public ByteBuffer str() { return nstr(address()); }
+    public @NativeType("char const *") ByteBuffer str() { return nstr(address()); }
     /** @return the null-terminated string pointed to by the {@code str} field. */
-    @NativeType("char const *")
-    public String strString() { return nstrString(address()); }
+    public @NativeType("char const *") String strString() { return nstrString(address()); }
     /** @return the value of the {@code length} field. */
-    @NativeType("size_t")
-    public long length() { return nlength(address()); }
+    public @NativeType("size_t") long length() { return nlength(address()); }
 
     // -----------------------------------
 
@@ -95,7 +92,7 @@ public class SPVText extends Struct<SPVText> implements NativeResource {
 
     /** Returns a new {@code SPVText} instance allocated with {@link BufferUtils}. */
     public static SPVText create() {
-        ByteBuffer container = BufferUtils.createByteBuffer(SIZEOF);
+        var container = BufferUtils.createByteBuffer(SIZEOF);
         return new SPVText(memAddress(container), container);
     }
 
@@ -133,7 +130,7 @@ public class SPVText extends Struct<SPVText> implements NativeResource {
      * @param capacity the buffer capacity
      */
     public static SPVText.Buffer create(int capacity) {
-        ByteBuffer container = __create(capacity, SIZEOF);
+        var container = __create(capacity, SIZEOF);
         return new Buffer(memAddress(container), container, -1, 0, capacity, capacity);
     }
 
@@ -192,11 +189,11 @@ public class SPVText extends Struct<SPVText> implements NativeResource {
 
     // -----------------------------------
 
-    /** Unsafe version of {@link #str}. */
-    public static ByteBuffer nstr(long struct) { return memByteBufferNT1(memGetAddress(struct + SPVText.STR)); }
-    /** Unsafe version of {@link #strString}. */
-    public static String nstrString(long struct) { return memUTF8(memGetAddress(struct + SPVText.STR)); }
-    /** Unsafe version of {@link #length}. */
+    /** Unsafe version of {@link #str() str}. */
+    public static ByteBuffer nstr(long struct) { return memByteBuffer(memGetAddress(struct + SPVText.STR), (int)nlength(struct)); }
+    /** Unsafe version of {@link #strString() strString}. */
+    public static String nstrString(long struct) { return memUTF8(memGetAddress(struct + SPVText.STR), (int)nlength(struct)); }
+    /** Unsafe version of {@link #length() length}. */
     public static long nlength(long struct) { return memGetAddress(struct + SPVText.LENGTH); }
 
     // -----------------------------------
@@ -243,14 +240,11 @@ public class SPVText extends Struct<SPVText> implements NativeResource {
         }
 
         /** @return a {@link ByteBuffer} view of the null-terminated string pointed to by the {@code str} field. */
-        @NativeType("char const *")
-        public ByteBuffer str() { return SPVText.nstr(address()); }
+        public @NativeType("char const *") ByteBuffer str() { return SPVText.nstr(address()); }
         /** @return the null-terminated string pointed to by the {@code str} field. */
-        @NativeType("char const *")
-        public String strString() { return SPVText.nstrString(address()); }
+        public @NativeType("char const *") String strString() { return SPVText.nstrString(address()); }
         /** @return the value of the {@code length} field. */
-        @NativeType("size_t")
-        public long length() { return SPVText.nlength(address()); }
+        public @NativeType("size_t") long length() { return SPVText.nlength(address()); }
 
     }
 

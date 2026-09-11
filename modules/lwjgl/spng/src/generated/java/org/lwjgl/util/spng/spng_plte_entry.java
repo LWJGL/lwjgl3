@@ -13,7 +13,6 @@ import org.lwjgl.*;
 import org.lwjgl.system.*;
 
 import static org.lwjgl.system.MemoryUtil.*;
-import static org.lwjgl.system.MemoryStack.*;
 
 /**
  * <pre>{@code
@@ -41,7 +40,7 @@ public class spng_plte_entry extends Struct<spng_plte_entry> implements NativeRe
         ALPHA;
 
     static {
-        Layout layout = __struct(
+        var layout = __struct(
             __member(1),
             __member(1),
             __member(1),
@@ -73,24 +72,21 @@ public class spng_plte_entry extends Struct<spng_plte_entry> implements NativeRe
      * <p>The created instance holds a strong reference to the container object.</p>
      */
     public spng_plte_entry(ByteBuffer container) {
-        super(memAddress(container), __checkContainer(container, SIZEOF));
+        __checkContainer(container, SIZEOF);
+        super(memAddress(container), container);
     }
 
     @Override
     public int sizeof() { return SIZEOF; }
 
     /** @return the value of the {@code red} field. */
-    @NativeType("uint8_t")
-    public byte red() { return nred(address()); }
+    public @NativeType("uint8_t") byte red() { return nred(address()); }
     /** @return the value of the {@code green} field. */
-    @NativeType("uint8_t")
-    public byte green() { return ngreen(address()); }
+    public @NativeType("uint8_t") byte green() { return ngreen(address()); }
     /** @return the value of the {@code blue} field. */
-    @NativeType("uint8_t")
-    public byte blue() { return nblue(address()); }
+    public @NativeType("uint8_t") byte blue() { return nblue(address()); }
     /** @return the value of the {@code alpha} field. */
-    @NativeType("uint8_t")
-    public byte alpha() { return nalpha(address()); }
+    public @NativeType("uint8_t") byte alpha() { return nalpha(address()); }
 
     /** Sets the specified value to the {@code red} field. */
     public spng_plte_entry red(@NativeType("uint8_t") byte value) { nred(address(), value); return this; }
@@ -112,7 +108,6 @@ public class spng_plte_entry extends Struct<spng_plte_entry> implements NativeRe
         green(green);
         blue(blue);
         alpha(alpha);
-
         return this;
     }
 
@@ -142,7 +137,7 @@ public class spng_plte_entry extends Struct<spng_plte_entry> implements NativeRe
 
     /** Returns a new {@code spng_plte_entry} instance allocated with {@link BufferUtils}. */
     public static spng_plte_entry create() {
-        ByteBuffer container = BufferUtils.createByteBuffer(SIZEOF);
+        var container = BufferUtils.createByteBuffer(SIZEOF);
         return new spng_plte_entry(memAddress(container), container);
     }
 
@@ -180,7 +175,7 @@ public class spng_plte_entry extends Struct<spng_plte_entry> implements NativeRe
      * @param capacity the buffer capacity
      */
     public static spng_plte_entry.Buffer create(int capacity) {
-        ByteBuffer container = __create(capacity, SIZEOF);
+        var container = __create(capacity, SIZEOF);
         return new Buffer(memAddress(container), container, -1, 0, capacity, capacity);
     }
 
@@ -239,13 +234,13 @@ public class spng_plte_entry extends Struct<spng_plte_entry> implements NativeRe
 
     // -----------------------------------
 
-    /** Unsafe version of {@link #red}. */
+    /** Unsafe version of {@link #red() red}. */
     public static byte nred(long struct) { return memGetByte(struct + spng_plte_entry.RED); }
-    /** Unsafe version of {@link #green}. */
+    /** Unsafe version of {@link #green() green}. */
     public static byte ngreen(long struct) { return memGetByte(struct + spng_plte_entry.GREEN); }
-    /** Unsafe version of {@link #blue}. */
+    /** Unsafe version of {@link #blue() blue}. */
     public static byte nblue(long struct) { return memGetByte(struct + spng_plte_entry.BLUE); }
-    /** Unsafe version of {@link #alpha}. */
+    /** Unsafe version of {@link #alpha() alpha}. */
     public static byte nalpha(long struct) { return memGetByte(struct + spng_plte_entry.ALPHA); }
 
     /** Unsafe version of {@link #red(byte) red}. */
@@ -301,17 +296,13 @@ public class spng_plte_entry extends Struct<spng_plte_entry> implements NativeRe
         }
 
         /** @return the value of the {@code red} field. */
-        @NativeType("uint8_t")
-        public byte red() { return spng_plte_entry.nred(address()); }
+        public @NativeType("uint8_t") byte red() { return spng_plte_entry.nred(address()); }
         /** @return the value of the {@code green} field. */
-        @NativeType("uint8_t")
-        public byte green() { return spng_plte_entry.ngreen(address()); }
+        public @NativeType("uint8_t") byte green() { return spng_plte_entry.ngreen(address()); }
         /** @return the value of the {@code blue} field. */
-        @NativeType("uint8_t")
-        public byte blue() { return spng_plte_entry.nblue(address()); }
+        public @NativeType("uint8_t") byte blue() { return spng_plte_entry.nblue(address()); }
         /** @return the value of the {@code alpha} field. */
-        @NativeType("uint8_t")
-        public byte alpha() { return spng_plte_entry.nalpha(address()); }
+        public @NativeType("uint8_t") byte alpha() { return spng_plte_entry.nalpha(address()); }
 
         /** Sets the specified value to the {@code red} field. */
         public spng_plte_entry.Buffer red(@NativeType("uint8_t") byte value) { spng_plte_entry.nred(address(), value); return this; }

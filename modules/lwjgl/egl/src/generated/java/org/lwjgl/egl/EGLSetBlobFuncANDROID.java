@@ -8,41 +8,31 @@ package org.lwjgl.egl;
 import org.jspecify.annotations.*;
 
 import org.lwjgl.system.*;
+import org.lwjgl.system.ffm.*;
 
 import static org.lwjgl.system.MemoryUtil.*;
+import static org.lwjgl.system.ffm.FFM.*;
 
 /** Callback function: {@link #invoke EGLSetBlobFuncANDROID} */
-public abstract class EGLSetBlobFuncANDROID extends Callback implements EGLSetBlobFuncANDROIDI {
+@FunctionalInterface
+@NativeType("EGLSetBlobFuncANDROID")
+public interface EGLSetBlobFuncANDROID extends Callback {
 
-    /**
-     * Creates a {@code EGLSetBlobFuncANDROID} instance from the specified function pointer.
-     *
-     * @return the new {@code EGLSetBlobFuncANDROID}
-     */
-    public static EGLSetBlobFuncANDROID create(long functionPointer) { return create(Callback.get(functionPointer), functionPointer); }
+    UpcallBinder<EGLSetBlobFuncANDROID> $ = ffmUpcall(EGLSetBlobFuncANDROID.class, EGL.LazyInit.BINDER_CONFIG);
+
+    @Override
+    default UpcallBinder<EGLSetBlobFuncANDROID> binder() { return $; }
+
+    /** Creates a {@code EGLSetBlobFuncANDROID} instance from the specified function pointer. */
+    static EGLSetBlobFuncANDROID create(long functionPointer) { return $.container(Upcalls.get(functionPointer), functionPointer); }
 
     /** Like {@link #create(long) create}, but returns {@code null} if {@code functionPointer} is {@code NULL}. */
-    public static @Nullable EGLSetBlobFuncANDROID createSafe(long functionPointer) { return functionPointer == NULL ? null : create(functionPointer); }
+    static @Nullable EGLSetBlobFuncANDROID createSafe(long functionPointer) { return functionPointer == NULL ? null : create(functionPointer); }
 
-    /** Creates a {@code EGLSetBlobFuncANDROID} instance that delegates to the specified {@code EGLSetBlobFuncANDROIDI} instance. */
-    public static EGLSetBlobFuncANDROID create(EGLSetBlobFuncANDROIDI instance) { return create(instance, instance.address()); }
+    /** Creates a {@code EGLSetBlobFuncANDROID} instance that delegates to the specified callback. */
+    static EGLSetBlobFuncANDROID create(EGLSetBlobFuncANDROID instance) { return $.container(instance, instance.address()); }
 
-    private static EGLSetBlobFuncANDROID create(EGLSetBlobFuncANDROIDI instance, long functionPointer) {
-        return instance instanceof EGLSetBlobFuncANDROID
-            ? (EGLSetBlobFuncANDROID)instance
-            : new EGLSetBlobFuncANDROID(functionPointer) {
-                @Override public void invoke(long key, long keySize, long value, long valueSize) {
-                    instance.invoke(key, keySize, value, valueSize);
-                }
-            };
-    }
-
-    protected EGLSetBlobFuncANDROID() {
-        super(DESCRIPTOR);
-    }
-
-    EGLSetBlobFuncANDROID(long functionPointer) {
-        super(functionPointer);
-    }
+    /** {@code void (* EGLSetBlobFuncANDROID) (void const * key, EGLsizeiANDROID keySize, void const * value, EGLsizeiANDROID valueSize)} */
+    void invoke(@FFMPointer @NativeType("void const *") long key, @FFMPointer @NativeType("EGLsizeiANDROID") long keySize, @FFMPointer @NativeType("void const *") long value, @FFMPointer @NativeType("EGLsizeiANDROID") long valueSize);
 
 }

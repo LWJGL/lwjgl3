@@ -14,7 +14,6 @@ import org.lwjgl.system.*;
 
 import static org.lwjgl.system.Checks.*;
 import static org.lwjgl.system.MemoryUtil.*;
-import static org.lwjgl.system.MemoryStack.*;
 
 /**
  * <pre>{@code
@@ -45,7 +44,7 @@ public class XVisibilityEvent extends Struct<XVisibilityEvent> implements Native
         STATE;
 
     static {
-        Layout layout = __struct(
+        var layout = __struct(
             __member(4),
             __member(CLONG_SIZE),
             __member(4),
@@ -81,7 +80,8 @@ public class XVisibilityEvent extends Struct<XVisibilityEvent> implements Native
      * <p>The created instance holds a strong reference to the container object.</p>
      */
     public XVisibilityEvent(ByteBuffer container) {
-        super(memAddress(container), __checkContainer(container, SIZEOF));
+        __checkContainer(container, SIZEOF);
+        super(memAddress(container), container);
     }
 
     @Override
@@ -90,17 +90,13 @@ public class XVisibilityEvent extends Struct<XVisibilityEvent> implements Native
     /** @return the value of the {@code type} field. */
     public int type() { return ntype(address()); }
     /** @return the value of the {@code serial} field. */
-    @NativeType("unsigned long")
-    public long serial() { return nserial(address()); }
+    public @NativeType("unsigned long") long serial() { return nserial(address()); }
     /** @return the value of the {@code send_event} field. */
-    @NativeType("Bool")
-    public boolean send_event() { return nsend_event(address()) != 0; }
+    public @NativeType("Bool") boolean send_event() { return nsend_event(address()) != 0; }
     /** @return the value of the {@code display} field. */
-    @NativeType("Display *")
-    public long display() { return ndisplay(address()); }
+    public @NativeType("Display *") long display() { return ndisplay(address()); }
     /** @return the value of the {@code window} field. */
-    @NativeType("Window")
-    public long window() { return nwindow(address()); }
+    public @NativeType("Window") long window() { return nwindow(address()); }
     /** @return the value of the {@code state} field. */
     public int state() { return nstate(address()); }
 
@@ -132,7 +128,6 @@ public class XVisibilityEvent extends Struct<XVisibilityEvent> implements Native
         display(display);
         window(window);
         state(state);
-
         return this;
     }
 
@@ -162,7 +157,7 @@ public class XVisibilityEvent extends Struct<XVisibilityEvent> implements Native
 
     /** Returns a new {@code XVisibilityEvent} instance allocated with {@link BufferUtils}. */
     public static XVisibilityEvent create() {
-        ByteBuffer container = BufferUtils.createByteBuffer(SIZEOF);
+        var container = BufferUtils.createByteBuffer(SIZEOF);
         return new XVisibilityEvent(memAddress(container), container);
     }
 
@@ -200,7 +195,7 @@ public class XVisibilityEvent extends Struct<XVisibilityEvent> implements Native
      * @param capacity the buffer capacity
      */
     public static XVisibilityEvent.Buffer create(int capacity) {
-        ByteBuffer container = __create(capacity, SIZEOF);
+        var container = __create(capacity, SIZEOF);
         return new Buffer(memAddress(container), container, -1, 0, capacity, capacity);
     }
 
@@ -259,17 +254,17 @@ public class XVisibilityEvent extends Struct<XVisibilityEvent> implements Native
 
     // -----------------------------------
 
-    /** Unsafe version of {@link #type}. */
+    /** Unsafe version of {@link #type() type}. */
     public static int ntype(long struct) { return memGetInt(struct + XVisibilityEvent.TYPE); }
-    /** Unsafe version of {@link #serial}. */
-    public static long nserial(long struct) { return memGetCLong(struct + XVisibilityEvent.SERIAL); }
-    /** Unsafe version of {@link #send_event}. */
+    /** Unsafe version of {@link #serial() serial}. */
+    public static long nserial(long struct) { return memGetCULong(struct + XVisibilityEvent.SERIAL); }
+    /** Unsafe version of {@link #send_event() send_event}. */
     public static int nsend_event(long struct) { return memGetInt(struct + XVisibilityEvent.SEND_EVENT); }
-    /** Unsafe version of {@link #display}. */
+    /** Unsafe version of {@link #display() display}. */
     public static long ndisplay(long struct) { return memGetAddress(struct + XVisibilityEvent.DISPLAY); }
-    /** Unsafe version of {@link #window}. */
-    public static long nwindow(long struct) { return memGetCLong(struct + XVisibilityEvent.WINDOW); }
-    /** Unsafe version of {@link #state}. */
+    /** Unsafe version of {@link #window() window}. */
+    public static long nwindow(long struct) { return memGetCULong(struct + XVisibilityEvent.WINDOW); }
+    /** Unsafe version of {@link #state() state}. */
     public static int nstate(long struct) { return memGetInt(struct + XVisibilityEvent.STATE); }
 
     /** Unsafe version of {@link #type(int) type}. */
@@ -340,17 +335,13 @@ public class XVisibilityEvent extends Struct<XVisibilityEvent> implements Native
         /** @return the value of the {@code type} field. */
         public int type() { return XVisibilityEvent.ntype(address()); }
         /** @return the value of the {@code serial} field. */
-        @NativeType("unsigned long")
-        public long serial() { return XVisibilityEvent.nserial(address()); }
+        public @NativeType("unsigned long") long serial() { return XVisibilityEvent.nserial(address()); }
         /** @return the value of the {@code send_event} field. */
-        @NativeType("Bool")
-        public boolean send_event() { return XVisibilityEvent.nsend_event(address()) != 0; }
+        public @NativeType("Bool") boolean send_event() { return XVisibilityEvent.nsend_event(address()) != 0; }
         /** @return the value of the {@code display} field. */
-        @NativeType("Display *")
-        public long display() { return XVisibilityEvent.ndisplay(address()); }
+        public @NativeType("Display *") long display() { return XVisibilityEvent.ndisplay(address()); }
         /** @return the value of the {@code window} field. */
-        @NativeType("Window")
-        public long window() { return XVisibilityEvent.nwindow(address()); }
+        public @NativeType("Window") long window() { return XVisibilityEvent.nwindow(address()); }
         /** @return the value of the {@code state} field. */
         public int state() { return XVisibilityEvent.nstate(address()); }
 

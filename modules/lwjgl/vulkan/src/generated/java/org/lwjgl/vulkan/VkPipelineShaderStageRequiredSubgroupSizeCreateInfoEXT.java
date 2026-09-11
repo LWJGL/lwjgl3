@@ -13,7 +13,6 @@ import org.lwjgl.*;
 import org.lwjgl.system.*;
 
 import static org.lwjgl.system.MemoryUtil.*;
-import static org.lwjgl.system.MemoryStack.*;
 
 /**
  * <pre>{@code
@@ -67,7 +66,6 @@ public class VkPipelineShaderStageRequiredSubgroupSizeCreateInfoEXT extends VkPi
         sType(sType);
         pNext(pNext);
         requiredSubgroupSize(requiredSubgroupSize);
-
         return this;
     }
 
@@ -97,7 +95,7 @@ public class VkPipelineShaderStageRequiredSubgroupSizeCreateInfoEXT extends VkPi
 
     /** Returns a new {@code VkPipelineShaderStageRequiredSubgroupSizeCreateInfoEXT} instance allocated with {@link BufferUtils}. */
     public static VkPipelineShaderStageRequiredSubgroupSizeCreateInfoEXT create() {
-        ByteBuffer container = BufferUtils.createByteBuffer(SIZEOF);
+        var container = BufferUtils.createByteBuffer(SIZEOF);
         return new VkPipelineShaderStageRequiredSubgroupSizeCreateInfoEXT(memAddress(container), container);
     }
 
@@ -135,7 +133,7 @@ public class VkPipelineShaderStageRequiredSubgroupSizeCreateInfoEXT extends VkPi
      * @param capacity the buffer capacity
      */
     public static VkPipelineShaderStageRequiredSubgroupSizeCreateInfoEXT.Buffer create(int capacity) {
-        ByteBuffer container = __create(capacity, SIZEOF);
+        var container = __create(capacity, SIZEOF);
         return new Buffer(memAddress(container), container, -1, 0, capacity, capacity);
     }
 

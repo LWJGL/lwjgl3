@@ -14,7 +14,6 @@ import org.lwjgl.system.*;
 
 import static org.lwjgl.system.Checks.*;
 import static org.lwjgl.system.MemoryUtil.*;
-import static org.lwjgl.system.MemoryStack.*;
 
 /**
  * <pre>{@code
@@ -63,7 +62,7 @@ public class VkIndirectCommandsLayoutTokenNV extends Struct<VkIndirectCommandsLa
         PINDEXTYPEVALUES;
 
     static {
-        Layout layout = __struct(
+        var layout = __struct(
             __member(4),
             __member(POINTER_SIZE),
             __member(4),
@@ -117,57 +116,43 @@ public class VkIndirectCommandsLayoutTokenNV extends Struct<VkIndirectCommandsLa
      * <p>The created instance holds a strong reference to the container object.</p>
      */
     public VkIndirectCommandsLayoutTokenNV(ByteBuffer container) {
-        super(memAddress(container), __checkContainer(container, SIZEOF));
+        __checkContainer(container, SIZEOF);
+        super(memAddress(container), container);
     }
 
     @Override
     public int sizeof() { return SIZEOF; }
 
     /** @return the value of the {@code sType} field. */
-    @NativeType("VkStructureType")
-    public int sType() { return nsType(address()); }
+    public @NativeType("VkStructureType") int sType() { return nsType(address()); }
     /** @return the value of the {@code pNext} field. */
-    @NativeType("void const *")
-    public long pNext() { return npNext(address()); }
+    public @NativeType("void const *") long pNext() { return npNext(address()); }
     /** @return the value of the {@code tokenType} field. */
-    @NativeType("VkIndirectCommandsTokenTypeNV")
-    public int tokenType() { return ntokenType(address()); }
+    public @NativeType("VkIndirectCommandsTokenTypeNV") int tokenType() { return ntokenType(address()); }
     /** @return the value of the {@code stream} field. */
-    @NativeType("uint32_t")
-    public int stream$() { return nstream$(address()); }
+    public @NativeType("uint32_t") int stream$() { return nstream$(address()); }
     /** @return the value of the {@code offset} field. */
-    @NativeType("uint32_t")
-    public int offset() { return noffset(address()); }
+    public @NativeType("uint32_t") int offset() { return noffset(address()); }
     /** @return the value of the {@code vertexBindingUnit} field. */
-    @NativeType("uint32_t")
-    public int vertexBindingUnit() { return nvertexBindingUnit(address()); }
+    public @NativeType("uint32_t") int vertexBindingUnit() { return nvertexBindingUnit(address()); }
     /** @return the value of the {@code vertexDynamicStride} field. */
-    @NativeType("VkBool32")
-    public boolean vertexDynamicStride() { return nvertexDynamicStride(address()) != 0; }
+    public @NativeType("VkBool32") boolean vertexDynamicStride() { return nvertexDynamicStride(address()) != 0; }
     /** @return the value of the {@code pushconstantPipelineLayout} field. */
-    @NativeType("VkPipelineLayout")
-    public long pushconstantPipelineLayout() { return npushconstantPipelineLayout(address()); }
+    public @NativeType("VkPipelineLayout") long pushconstantPipelineLayout() { return npushconstantPipelineLayout(address()); }
     /** @return the value of the {@code pushconstantShaderStageFlags} field. */
-    @NativeType("VkShaderStageFlags")
-    public int pushconstantShaderStageFlags() { return npushconstantShaderStageFlags(address()); }
+    public @NativeType("VkShaderStageFlags") int pushconstantShaderStageFlags() { return npushconstantShaderStageFlags(address()); }
     /** @return the value of the {@code pushconstantOffset} field. */
-    @NativeType("uint32_t")
-    public int pushconstantOffset() { return npushconstantOffset(address()); }
+    public @NativeType("uint32_t") int pushconstantOffset() { return npushconstantOffset(address()); }
     /** @return the value of the {@code pushconstantSize} field. */
-    @NativeType("uint32_t")
-    public int pushconstantSize() { return npushconstantSize(address()); }
+    public @NativeType("uint32_t") int pushconstantSize() { return npushconstantSize(address()); }
     /** @return the value of the {@code indirectStateFlags} field. */
-    @NativeType("VkIndirectStateFlagsNV")
-    public int indirectStateFlags() { return nindirectStateFlags(address()); }
+    public @NativeType("VkIndirectStateFlagsNV") int indirectStateFlags() { return nindirectStateFlags(address()); }
     /** @return the value of the {@code indexTypeCount} field. */
-    @NativeType("uint32_t")
-    public int indexTypeCount() { return nindexTypeCount(address()); }
+    public @NativeType("uint32_t") int indexTypeCount() { return nindexTypeCount(address()); }
     /** @return a {@link IntBuffer} view of the data pointed to by the {@code pIndexTypes} field. */
-    @NativeType("VkIndexType const *")
-    public @Nullable IntBuffer pIndexTypes() { return npIndexTypes(address()); }
+    public @Nullable @NativeType("VkIndexType const *") IntBuffer pIndexTypes() { return npIndexTypes(address()); }
     /** @return a {@link IntBuffer} view of the data pointed to by the {@code pIndexTypeValues} field. */
-    @NativeType("uint32_t const *")
-    public @Nullable IntBuffer pIndexTypeValues() { return npIndexTypeValues(address()); }
+    public @Nullable @NativeType("uint32_t const *") IntBuffer pIndexTypeValues() { return npIndexTypeValues(address()); }
 
     /** Sets the specified value to the {@code sType} field. */
     public VkIndirectCommandsLayoutTokenNV sType(@NativeType("VkStructureType") int value) { nsType(address(), value); return this; }
@@ -237,7 +222,6 @@ public class VkIndirectCommandsLayoutTokenNV extends Struct<VkIndirectCommandsLa
         indexTypeCount(indexTypeCount);
         pIndexTypes(pIndexTypes);
         pIndexTypeValues(pIndexTypeValues);
-
         return this;
     }
 
@@ -267,7 +251,7 @@ public class VkIndirectCommandsLayoutTokenNV extends Struct<VkIndirectCommandsLa
 
     /** Returns a new {@code VkIndirectCommandsLayoutTokenNV} instance allocated with {@link BufferUtils}. */
     public static VkIndirectCommandsLayoutTokenNV create() {
-        ByteBuffer container = BufferUtils.createByteBuffer(SIZEOF);
+        var container = BufferUtils.createByteBuffer(SIZEOF);
         return new VkIndirectCommandsLayoutTokenNV(memAddress(container), container);
     }
 
@@ -305,7 +289,7 @@ public class VkIndirectCommandsLayoutTokenNV extends Struct<VkIndirectCommandsLa
      * @param capacity the buffer capacity
      */
     public static VkIndirectCommandsLayoutTokenNV.Buffer create(int capacity) {
-        ByteBuffer container = __create(capacity, SIZEOF);
+        var container = __create(capacity, SIZEOF);
         return new Buffer(memAddress(container), container, -1, 0, capacity, capacity);
     }
 
@@ -364,31 +348,31 @@ public class VkIndirectCommandsLayoutTokenNV extends Struct<VkIndirectCommandsLa
 
     // -----------------------------------
 
-    /** Unsafe version of {@link #sType}. */
+    /** Unsafe version of {@link #sType() sType}. */
     public static int nsType(long struct) { return memGetInt(struct + VkIndirectCommandsLayoutTokenNV.STYPE); }
-    /** Unsafe version of {@link #pNext}. */
+    /** Unsafe version of {@link #pNext() pNext}. */
     public static long npNext(long struct) { return memGetAddress(struct + VkIndirectCommandsLayoutTokenNV.PNEXT); }
-    /** Unsafe version of {@link #tokenType}. */
+    /** Unsafe version of {@link #tokenType() tokenType}. */
     public static int ntokenType(long struct) { return memGetInt(struct + VkIndirectCommandsLayoutTokenNV.TOKENTYPE); }
-    /** Unsafe version of {@link #stream$}. */
+    /** Unsafe version of {@link #stream$() stream$}. */
     public static int nstream$(long struct) { return memGetInt(struct + VkIndirectCommandsLayoutTokenNV.STREAM); }
-    /** Unsafe version of {@link #offset}. */
+    /** Unsafe version of {@link #offset() offset}. */
     public static int noffset(long struct) { return memGetInt(struct + VkIndirectCommandsLayoutTokenNV.OFFSET); }
-    /** Unsafe version of {@link #vertexBindingUnit}. */
+    /** Unsafe version of {@link #vertexBindingUnit() vertexBindingUnit}. */
     public static int nvertexBindingUnit(long struct) { return memGetInt(struct + VkIndirectCommandsLayoutTokenNV.VERTEXBINDINGUNIT); }
-    /** Unsafe version of {@link #vertexDynamicStride}. */
+    /** Unsafe version of {@link #vertexDynamicStride() vertexDynamicStride}. */
     public static int nvertexDynamicStride(long struct) { return memGetInt(struct + VkIndirectCommandsLayoutTokenNV.VERTEXDYNAMICSTRIDE); }
-    /** Unsafe version of {@link #pushconstantPipelineLayout}. */
+    /** Unsafe version of {@link #pushconstantPipelineLayout() pushconstantPipelineLayout}. */
     public static long npushconstantPipelineLayout(long struct) { return memGetLong(struct + VkIndirectCommandsLayoutTokenNV.PUSHCONSTANTPIPELINELAYOUT); }
-    /** Unsafe version of {@link #pushconstantShaderStageFlags}. */
+    /** Unsafe version of {@link #pushconstantShaderStageFlags() pushconstantShaderStageFlags}. */
     public static int npushconstantShaderStageFlags(long struct) { return memGetInt(struct + VkIndirectCommandsLayoutTokenNV.PUSHCONSTANTSHADERSTAGEFLAGS); }
-    /** Unsafe version of {@link #pushconstantOffset}. */
+    /** Unsafe version of {@link #pushconstantOffset() pushconstantOffset}. */
     public static int npushconstantOffset(long struct) { return memGetInt(struct + VkIndirectCommandsLayoutTokenNV.PUSHCONSTANTOFFSET); }
-    /** Unsafe version of {@link #pushconstantSize}. */
+    /** Unsafe version of {@link #pushconstantSize() pushconstantSize}. */
     public static int npushconstantSize(long struct) { return memGetInt(struct + VkIndirectCommandsLayoutTokenNV.PUSHCONSTANTSIZE); }
-    /** Unsafe version of {@link #indirectStateFlags}. */
+    /** Unsafe version of {@link #indirectStateFlags() indirectStateFlags}. */
     public static int nindirectStateFlags(long struct) { return memGetInt(struct + VkIndirectCommandsLayoutTokenNV.INDIRECTSTATEFLAGS); }
-    /** Unsafe version of {@link #indexTypeCount}. */
+    /** Unsafe version of {@link #indexTypeCount() indexTypeCount}. */
     public static int nindexTypeCount(long struct) { return memGetInt(struct + VkIndirectCommandsLayoutTokenNV.INDEXTYPECOUNT); }
     /** Unsafe version of {@link #pIndexTypes() pIndexTypes}. */
     public static @Nullable IntBuffer npIndexTypes(long struct) { return memIntBufferSafe(memGetAddress(struct + VkIndirectCommandsLayoutTokenNV.PINDEXTYPES), nindexTypeCount(struct)); }
@@ -482,50 +466,35 @@ public class VkIndirectCommandsLayoutTokenNV extends Struct<VkIndirectCommandsLa
         }
 
         /** @return the value of the {@code sType} field. */
-        @NativeType("VkStructureType")
-        public int sType() { return VkIndirectCommandsLayoutTokenNV.nsType(address()); }
+        public @NativeType("VkStructureType") int sType() { return VkIndirectCommandsLayoutTokenNV.nsType(address()); }
         /** @return the value of the {@code pNext} field. */
-        @NativeType("void const *")
-        public long pNext() { return VkIndirectCommandsLayoutTokenNV.npNext(address()); }
+        public @NativeType("void const *") long pNext() { return VkIndirectCommandsLayoutTokenNV.npNext(address()); }
         /** @return the value of the {@code tokenType} field. */
-        @NativeType("VkIndirectCommandsTokenTypeNV")
-        public int tokenType() { return VkIndirectCommandsLayoutTokenNV.ntokenType(address()); }
+        public @NativeType("VkIndirectCommandsTokenTypeNV") int tokenType() { return VkIndirectCommandsLayoutTokenNV.ntokenType(address()); }
         /** @return the value of the {@code stream} field. */
-        @NativeType("uint32_t")
-        public int stream$() { return VkIndirectCommandsLayoutTokenNV.nstream$(address()); }
+        public @NativeType("uint32_t") int stream$() { return VkIndirectCommandsLayoutTokenNV.nstream$(address()); }
         /** @return the value of the {@code offset} field. */
-        @NativeType("uint32_t")
-        public int offset() { return VkIndirectCommandsLayoutTokenNV.noffset(address()); }
+        public @NativeType("uint32_t") int offset() { return VkIndirectCommandsLayoutTokenNV.noffset(address()); }
         /** @return the value of the {@code vertexBindingUnit} field. */
-        @NativeType("uint32_t")
-        public int vertexBindingUnit() { return VkIndirectCommandsLayoutTokenNV.nvertexBindingUnit(address()); }
+        public @NativeType("uint32_t") int vertexBindingUnit() { return VkIndirectCommandsLayoutTokenNV.nvertexBindingUnit(address()); }
         /** @return the value of the {@code vertexDynamicStride} field. */
-        @NativeType("VkBool32")
-        public boolean vertexDynamicStride() { return VkIndirectCommandsLayoutTokenNV.nvertexDynamicStride(address()) != 0; }
+        public @NativeType("VkBool32") boolean vertexDynamicStride() { return VkIndirectCommandsLayoutTokenNV.nvertexDynamicStride(address()) != 0; }
         /** @return the value of the {@code pushconstantPipelineLayout} field. */
-        @NativeType("VkPipelineLayout")
-        public long pushconstantPipelineLayout() { return VkIndirectCommandsLayoutTokenNV.npushconstantPipelineLayout(address()); }
+        public @NativeType("VkPipelineLayout") long pushconstantPipelineLayout() { return VkIndirectCommandsLayoutTokenNV.npushconstantPipelineLayout(address()); }
         /** @return the value of the {@code pushconstantShaderStageFlags} field. */
-        @NativeType("VkShaderStageFlags")
-        public int pushconstantShaderStageFlags() { return VkIndirectCommandsLayoutTokenNV.npushconstantShaderStageFlags(address()); }
+        public @NativeType("VkShaderStageFlags") int pushconstantShaderStageFlags() { return VkIndirectCommandsLayoutTokenNV.npushconstantShaderStageFlags(address()); }
         /** @return the value of the {@code pushconstantOffset} field. */
-        @NativeType("uint32_t")
-        public int pushconstantOffset() { return VkIndirectCommandsLayoutTokenNV.npushconstantOffset(address()); }
+        public @NativeType("uint32_t") int pushconstantOffset() { return VkIndirectCommandsLayoutTokenNV.npushconstantOffset(address()); }
         /** @return the value of the {@code pushconstantSize} field. */
-        @NativeType("uint32_t")
-        public int pushconstantSize() { return VkIndirectCommandsLayoutTokenNV.npushconstantSize(address()); }
+        public @NativeType("uint32_t") int pushconstantSize() { return VkIndirectCommandsLayoutTokenNV.npushconstantSize(address()); }
         /** @return the value of the {@code indirectStateFlags} field. */
-        @NativeType("VkIndirectStateFlagsNV")
-        public int indirectStateFlags() { return VkIndirectCommandsLayoutTokenNV.nindirectStateFlags(address()); }
+        public @NativeType("VkIndirectStateFlagsNV") int indirectStateFlags() { return VkIndirectCommandsLayoutTokenNV.nindirectStateFlags(address()); }
         /** @return the value of the {@code indexTypeCount} field. */
-        @NativeType("uint32_t")
-        public int indexTypeCount() { return VkIndirectCommandsLayoutTokenNV.nindexTypeCount(address()); }
+        public @NativeType("uint32_t") int indexTypeCount() { return VkIndirectCommandsLayoutTokenNV.nindexTypeCount(address()); }
         /** @return a {@link IntBuffer} view of the data pointed to by the {@code pIndexTypes} field. */
-        @NativeType("VkIndexType const *")
-        public @Nullable IntBuffer pIndexTypes() { return VkIndirectCommandsLayoutTokenNV.npIndexTypes(address()); }
+        public @Nullable @NativeType("VkIndexType const *") IntBuffer pIndexTypes() { return VkIndirectCommandsLayoutTokenNV.npIndexTypes(address()); }
         /** @return a {@link IntBuffer} view of the data pointed to by the {@code pIndexTypeValues} field. */
-        @NativeType("uint32_t const *")
-        public @Nullable IntBuffer pIndexTypeValues() { return VkIndirectCommandsLayoutTokenNV.npIndexTypeValues(address()); }
+        public @Nullable @NativeType("uint32_t const *") IntBuffer pIndexTypeValues() { return VkIndirectCommandsLayoutTokenNV.npIndexTypeValues(address()); }
 
         /** Sets the specified value to the {@code sType} field. */
         public VkIndirectCommandsLayoutTokenNV.Buffer sType(@NativeType("VkStructureType") int value) { VkIndirectCommandsLayoutTokenNV.nsType(address(), value); return this; }

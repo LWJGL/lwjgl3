@@ -7,15 +7,27 @@ package org.lwjgl.vulkan;
 
 import org.jspecify.annotations.*;
 
+import java.lang.foreign.*;
 import java.nio.*;
 
 import org.lwjgl.system.*;
+import org.lwjgl.system.ffm.*;
 
 import static org.lwjgl.system.Checks.*;
-import static org.lwjgl.system.JNI.*;
 import static org.lwjgl.system.MemoryUtil.*;
+import static org.lwjgl.system.ffm.FFM.*;
 
 public class NVCooperativeVector {
+
+    public static final Binding $ = ffmGenerate(Binding.class, VK.LIBRARY_CONFIG);
+
+    @FFMFunctionAddress
+    @FFMPrefix("vk")
+    public interface Binding {
+        int GetPhysicalDeviceCooperativeVectorPropertiesNV(MemorySegment __functionAddress, @FFMPointer long physicalDevice, @FFMPointer long pPropertyCount, @FFMNullable @FFMPointer long pProperties);
+        int ConvertCooperativeVectorMatrixNV(MemorySegment __functionAddress, @FFMPointer long device, @FFMPointer long pInfo);
+        void CmdConvertCooperativeVectorMatrixNV(MemorySegment __functionAddress, @FFMPointer long commandBuffer, @FFMUnsigned int infoCount, @FFMPointer long pInfos);
+    }
 
     public static final int VK_NV_COOPERATIVE_VECTOR_SPEC_VERSION = 4;
 
@@ -60,16 +72,12 @@ public class NVCooperativeVector {
 
     /** {@code VkResult vkGetPhysicalDeviceCooperativeVectorPropertiesNV(VkPhysicalDevice physicalDevice, uint32_t * pPropertyCount, VkCooperativeVectorPropertiesNV * pProperties)} */
     public static int nvkGetPhysicalDeviceCooperativeVectorPropertiesNV(VkPhysicalDevice physicalDevice, long pPropertyCount, long pProperties) {
-        long __functionAddress = physicalDevice.getCapabilities().vkGetPhysicalDeviceCooperativeVectorPropertiesNV;
-        if (CHECKS) {
-            check(__functionAddress);
-        }
-        return callPPPI(physicalDevice.address(), pPropertyCount, pProperties, __functionAddress);
+        var __functionAddress = physicalDevice.capabilities().vkGetPhysicalDeviceCooperativeVectorPropertiesNV;
+        return $.GetPhysicalDeviceCooperativeVectorPropertiesNV(__functionAddress, physicalDevice.address(), pPropertyCount, pProperties);
     }
 
     /** {@code VkResult vkGetPhysicalDeviceCooperativeVectorPropertiesNV(VkPhysicalDevice physicalDevice, uint32_t * pPropertyCount, VkCooperativeVectorPropertiesNV * pProperties)} */
-    @NativeType("VkResult")
-    public static int vkGetPhysicalDeviceCooperativeVectorPropertiesNV(VkPhysicalDevice physicalDevice, @NativeType("uint32_t *") IntBuffer pPropertyCount, @NativeType("VkCooperativeVectorPropertiesNV *") VkCooperativeVectorPropertiesNV.@Nullable Buffer pProperties) {
+    public static @NativeType("VkResult") int vkGetPhysicalDeviceCooperativeVectorPropertiesNV(VkPhysicalDevice physicalDevice, @NativeType("uint32_t *") IntBuffer pPropertyCount, @NativeType("VkCooperativeVectorPropertiesNV *") VkCooperativeVectorPropertiesNV.@Nullable Buffer pProperties) {
         if (CHECKS) {
             check(pPropertyCount, 1);
             checkSafe(pProperties, pPropertyCount.get(pPropertyCount.position()));
@@ -81,16 +89,12 @@ public class NVCooperativeVector {
 
     /** {@code VkResult vkConvertCooperativeVectorMatrixNV(VkDevice device, VkConvertCooperativeVectorMatrixInfoNV const * pInfo)} */
     public static int nvkConvertCooperativeVectorMatrixNV(VkDevice device, long pInfo) {
-        long __functionAddress = device.getCapabilities().vkConvertCooperativeVectorMatrixNV;
-        if (CHECKS) {
-            check(__functionAddress);
-        }
-        return callPPI(device.address(), pInfo, __functionAddress);
+        var __functionAddress = device.capabilities().vkConvertCooperativeVectorMatrixNV;
+        return $.ConvertCooperativeVectorMatrixNV(__functionAddress, device.address(), pInfo);
     }
 
     /** {@code VkResult vkConvertCooperativeVectorMatrixNV(VkDevice device, VkConvertCooperativeVectorMatrixInfoNV const * pInfo)} */
-    @NativeType("VkResult")
-    public static int vkConvertCooperativeVectorMatrixNV(VkDevice device, @NativeType("VkConvertCooperativeVectorMatrixInfoNV const *") VkConvertCooperativeVectorMatrixInfoNV pInfo) {
+    public static @NativeType("VkResult") int vkConvertCooperativeVectorMatrixNV(VkDevice device, @NativeType("VkConvertCooperativeVectorMatrixInfoNV const *") VkConvertCooperativeVectorMatrixInfoNV pInfo) {
         return nvkConvertCooperativeVectorMatrixNV(device, pInfo.address());
     }
 
@@ -98,28 +102,13 @@ public class NVCooperativeVector {
 
     /** {@code void vkCmdConvertCooperativeVectorMatrixNV(VkCommandBuffer commandBuffer, uint32_t infoCount, VkConvertCooperativeVectorMatrixInfoNV const * pInfos)} */
     public static void nvkCmdConvertCooperativeVectorMatrixNV(VkCommandBuffer commandBuffer, int infoCount, long pInfos) {
-        long __functionAddress = commandBuffer.getCapabilities().vkCmdConvertCooperativeVectorMatrixNV;
-        if (CHECKS) {
-            check(__functionAddress);
-        }
-        callPPV(commandBuffer.address(), infoCount, pInfos, __functionAddress);
+        var __functionAddress = commandBuffer.capabilities().vkCmdConvertCooperativeVectorMatrixNV;
+        $.CmdConvertCooperativeVectorMatrixNV(__functionAddress, commandBuffer.address(), infoCount, pInfos);
     }
 
     /** {@code void vkCmdConvertCooperativeVectorMatrixNV(VkCommandBuffer commandBuffer, uint32_t infoCount, VkConvertCooperativeVectorMatrixInfoNV const * pInfos)} */
     public static void vkCmdConvertCooperativeVectorMatrixNV(VkCommandBuffer commandBuffer, @NativeType("VkConvertCooperativeVectorMatrixInfoNV const *") VkConvertCooperativeVectorMatrixInfoNV.Buffer pInfos) {
         nvkCmdConvertCooperativeVectorMatrixNV(commandBuffer, pInfos.remaining(), pInfos.address());
-    }
-
-    /** {@code VkResult vkGetPhysicalDeviceCooperativeVectorPropertiesNV(VkPhysicalDevice physicalDevice, uint32_t * pPropertyCount, VkCooperativeVectorPropertiesNV * pProperties)} */
-    @NativeType("VkResult")
-    public static int vkGetPhysicalDeviceCooperativeVectorPropertiesNV(VkPhysicalDevice physicalDevice, @NativeType("uint32_t *") int[] pPropertyCount, @NativeType("VkCooperativeVectorPropertiesNV *") VkCooperativeVectorPropertiesNV.@Nullable Buffer pProperties) {
-        long __functionAddress = physicalDevice.getCapabilities().vkGetPhysicalDeviceCooperativeVectorPropertiesNV;
-        if (CHECKS) {
-            check(__functionAddress);
-            check(pPropertyCount, 1);
-            checkSafe(pProperties, pPropertyCount[0]);
-        }
-        return callPPPI(physicalDevice.address(), pPropertyCount, memAddressSafe(pProperties), __functionAddress);
     }
 
 }

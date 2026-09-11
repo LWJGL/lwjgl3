@@ -5,12 +5,24 @@
  */
 package org.lwjgl.openxr;
 
+import java.lang.foreign.*;
+
 import org.lwjgl.system.*;
+import org.lwjgl.system.ffm.*;
 
 import static org.lwjgl.system.Checks.*;
-import static org.lwjgl.system.JNI.*;
+import static org.lwjgl.system.ffm.FFM.*;
 
 public class ANDROIDAnchorSharingExport {
+
+    public static final Binding $ = ffmGenerate(Binding.class, XR.LIBRARY_CONFIG);
+
+    @FFMFunctionAddress
+    @FFMPrefix("xr")
+    public interface Binding {
+        int ShareAnchorANDROID(MemorySegment __functionAddress, @FFMPointer long session, @FFMPointer long sharingInfo, @FFMPointer long anchorToken);
+        int UnshareAnchorANDROID(MemorySegment __functionAddress, @FFMPointer long session, @FFMPointer long anchor);
+    }
 
     public static final int XR_ANDROID_anchor_sharing_export_SPEC_VERSION = 1;
 
@@ -31,30 +43,24 @@ public class ANDROIDAnchorSharingExport {
 
     /** {@code XrResult xrShareAnchorANDROID(XrSession session, XrAnchorSharingInfoANDROID const * sharingInfo, XrAnchorSharingTokenANDROID * anchorToken)} */
     public static int nxrShareAnchorANDROID(XrSession session, long sharingInfo, long anchorToken) {
-        long __functionAddress = session.getCapabilities().xrShareAnchorANDROID;
+        var __functionAddress = session.capabilities().xrShareAnchorANDROID;
         if (CHECKS) {
-            check(__functionAddress);
             XrAnchorSharingInfoANDROID.validate(sharingInfo);
         }
-        return callPPPI(session.address(), sharingInfo, anchorToken, __functionAddress);
+        return $.ShareAnchorANDROID(__functionAddress, session.address(), sharingInfo, anchorToken);
     }
 
     /** {@code XrResult xrShareAnchorANDROID(XrSession session, XrAnchorSharingInfoANDROID const * sharingInfo, XrAnchorSharingTokenANDROID * anchorToken)} */
-    @NativeType("XrResult")
-    public static int xrShareAnchorANDROID(XrSession session, @NativeType("XrAnchorSharingInfoANDROID const *") XrAnchorSharingInfoANDROID sharingInfo, @NativeType("XrAnchorSharingTokenANDROID *") XrAnchorSharingTokenANDROID anchorToken) {
+    public static @NativeType("XrResult") int xrShareAnchorANDROID(XrSession session, @NativeType("XrAnchorSharingInfoANDROID const *") XrAnchorSharingInfoANDROID sharingInfo, @NativeType("XrAnchorSharingTokenANDROID *") XrAnchorSharingTokenANDROID anchorToken) {
         return nxrShareAnchorANDROID(session, sharingInfo.address(), anchorToken.address());
     }
 
     // --- [ xrUnshareAnchorANDROID ] ---
 
     /** {@code XrResult xrUnshareAnchorANDROID(XrSession session, XrSpace anchor)} */
-    @NativeType("XrResult")
-    public static int xrUnshareAnchorANDROID(XrSession session, XrSpace anchor) {
-        long __functionAddress = session.getCapabilities().xrUnshareAnchorANDROID;
-        if (CHECKS) {
-            check(__functionAddress);
-        }
-        return callPPI(session.address(), anchor.address(), __functionAddress);
+    public static @NativeType("XrResult") int xrUnshareAnchorANDROID(XrSession session, XrSpace anchor) {
+        var __functionAddress = session.capabilities().xrUnshareAnchorANDROID;
+        return $.UnshareAnchorANDROID(__functionAddress, session.address(), anchor.address());
     }
 
 }

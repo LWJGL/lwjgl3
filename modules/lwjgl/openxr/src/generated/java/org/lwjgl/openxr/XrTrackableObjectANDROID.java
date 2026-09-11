@@ -13,7 +13,6 @@ import org.lwjgl.*;
 import org.lwjgl.system.*;
 
 import static org.lwjgl.system.MemoryUtil.*;
-import static org.lwjgl.system.MemoryStack.*;
 
 /**
  * <pre><code>
@@ -49,7 +48,7 @@ public class XrTrackableObjectANDROID extends Struct<XrTrackableObjectANDROID> i
         XrPosef.createSafe(NULL);
         XrExtent3DfEXT.createSafe(NULL);
 
-        Layout layout = __struct(
+        var layout = __struct(
             __member(4),
             __member(POINTER_SIZE),
             __member(4),
@@ -87,31 +86,27 @@ public class XrTrackableObjectANDROID extends Struct<XrTrackableObjectANDROID> i
      * <p>The created instance holds a strong reference to the container object.</p>
      */
     public XrTrackableObjectANDROID(ByteBuffer container) {
-        super(memAddress(container), __checkContainer(container, SIZEOF));
+        __checkContainer(container, SIZEOF);
+        super(memAddress(container), container);
     }
 
     @Override
     public int sizeof() { return SIZEOF; }
 
     /** @return the value of the {@code type} field. */
-    @NativeType("XrStructureType")
-    public int type() { return ntype(address()); }
+    public @NativeType("XrStructureType") int type() { return ntype(address()); }
     /** @return the value of the {@code next} field. */
-    @NativeType("void *")
-    public long next() { return nnext(address()); }
+    public @NativeType("void *") long next() { return nnext(address()); }
     /** @return the value of the {@code trackingState} field. */
-    @NativeType("XrTrackingStateANDROID")
-    public int trackingState() { return ntrackingState(address()); }
+    public @NativeType("XrTrackingStateANDROID") int trackingState() { return ntrackingState(address()); }
     /** @return a {@link XrPosef} view of the {@code centerPose} field. */
     public XrPosef centerPose() { return ncenterPose(address()); }
     /** @return a {@link XrExtent3DfEXT} view of the {@code extents} field. */
     public XrExtent3DfEXT extents() { return nextents(address()); }
     /** @return the value of the {@code objectLabel} field. */
-    @NativeType("XrObjectLabelANDROID")
-    public int objectLabel() { return nobjectLabel(address()); }
+    public @NativeType("XrObjectLabelANDROID") int objectLabel() { return nobjectLabel(address()); }
     /** @return the value of the {@code lastUpdatedTime} field. */
-    @NativeType("XrTime")
-    public long lastUpdatedTime() { return nlastUpdatedTime(address()); }
+    public @NativeType("XrTime") long lastUpdatedTime() { return nlastUpdatedTime(address()); }
 
     /** Sets the specified value to the {@code type} field. */
     public XrTrackableObjectANDROID type(@NativeType("XrStructureType") int value) { ntype(address(), value); return this; }
@@ -151,7 +146,6 @@ public class XrTrackableObjectANDROID extends Struct<XrTrackableObjectANDROID> i
         extents(extents);
         objectLabel(objectLabel);
         lastUpdatedTime(lastUpdatedTime);
-
         return this;
     }
 
@@ -181,7 +175,7 @@ public class XrTrackableObjectANDROID extends Struct<XrTrackableObjectANDROID> i
 
     /** Returns a new {@code XrTrackableObjectANDROID} instance allocated with {@link BufferUtils}. */
     public static XrTrackableObjectANDROID create() {
-        ByteBuffer container = BufferUtils.createByteBuffer(SIZEOF);
+        var container = BufferUtils.createByteBuffer(SIZEOF);
         return new XrTrackableObjectANDROID(memAddress(container), container);
     }
 
@@ -219,7 +213,7 @@ public class XrTrackableObjectANDROID extends Struct<XrTrackableObjectANDROID> i
      * @param capacity the buffer capacity
      */
     public static XrTrackableObjectANDROID.Buffer create(int capacity) {
-        ByteBuffer container = __create(capacity, SIZEOF);
+        var container = __create(capacity, SIZEOF);
         return new Buffer(memAddress(container), container, -1, 0, capacity, capacity);
     }
 
@@ -278,19 +272,19 @@ public class XrTrackableObjectANDROID extends Struct<XrTrackableObjectANDROID> i
 
     // -----------------------------------
 
-    /** Unsafe version of {@link #type}. */
+    /** Unsafe version of {@link #type() type}. */
     public static int ntype(long struct) { return memGetInt(struct + XrTrackableObjectANDROID.TYPE); }
-    /** Unsafe version of {@link #next}. */
+    /** Unsafe version of {@link #next() next}. */
     public static long nnext(long struct) { return memGetAddress(struct + XrTrackableObjectANDROID.NEXT); }
-    /** Unsafe version of {@link #trackingState}. */
+    /** Unsafe version of {@link #trackingState() trackingState}. */
     public static int ntrackingState(long struct) { return memGetInt(struct + XrTrackableObjectANDROID.TRACKINGSTATE); }
-    /** Unsafe version of {@link #centerPose}. */
+    /** Unsafe version of {@link #centerPose() centerPose}. */
     public static XrPosef ncenterPose(long struct) { return XrPosef.create(struct + XrTrackableObjectANDROID.CENTERPOSE); }
-    /** Unsafe version of {@link #extents}. */
+    /** Unsafe version of {@link #extents() extents}. */
     public static XrExtent3DfEXT nextents(long struct) { return XrExtent3DfEXT.create(struct + XrTrackableObjectANDROID.EXTENTS); }
-    /** Unsafe version of {@link #objectLabel}. */
+    /** Unsafe version of {@link #objectLabel() objectLabel}. */
     public static int nobjectLabel(long struct) { return memGetInt(struct + XrTrackableObjectANDROID.OBJECTLABEL); }
-    /** Unsafe version of {@link #lastUpdatedTime}. */
+    /** Unsafe version of {@link #lastUpdatedTime() lastUpdatedTime}. */
     public static long nlastUpdatedTime(long struct) { return memGetLong(struct + XrTrackableObjectANDROID.LASTUPDATEDTIME); }
 
     /** Unsafe version of {@link #type(int) type}. */
@@ -352,24 +346,19 @@ public class XrTrackableObjectANDROID extends Struct<XrTrackableObjectANDROID> i
         }
 
         /** @return the value of the {@code type} field. */
-        @NativeType("XrStructureType")
-        public int type() { return XrTrackableObjectANDROID.ntype(address()); }
+        public @NativeType("XrStructureType") int type() { return XrTrackableObjectANDROID.ntype(address()); }
         /** @return the value of the {@code next} field. */
-        @NativeType("void *")
-        public long next() { return XrTrackableObjectANDROID.nnext(address()); }
+        public @NativeType("void *") long next() { return XrTrackableObjectANDROID.nnext(address()); }
         /** @return the value of the {@code trackingState} field. */
-        @NativeType("XrTrackingStateANDROID")
-        public int trackingState() { return XrTrackableObjectANDROID.ntrackingState(address()); }
+        public @NativeType("XrTrackingStateANDROID") int trackingState() { return XrTrackableObjectANDROID.ntrackingState(address()); }
         /** @return a {@link XrPosef} view of the {@code centerPose} field. */
         public XrPosef centerPose() { return XrTrackableObjectANDROID.ncenterPose(address()); }
         /** @return a {@link XrExtent3DfEXT} view of the {@code extents} field. */
         public XrExtent3DfEXT extents() { return XrTrackableObjectANDROID.nextents(address()); }
         /** @return the value of the {@code objectLabel} field. */
-        @NativeType("XrObjectLabelANDROID")
-        public int objectLabel() { return XrTrackableObjectANDROID.nobjectLabel(address()); }
+        public @NativeType("XrObjectLabelANDROID") int objectLabel() { return XrTrackableObjectANDROID.nobjectLabel(address()); }
         /** @return the value of the {@code lastUpdatedTime} field. */
-        @NativeType("XrTime")
-        public long lastUpdatedTime() { return XrTrackableObjectANDROID.nlastUpdatedTime(address()); }
+        public @NativeType("XrTime") long lastUpdatedTime() { return XrTrackableObjectANDROID.nlastUpdatedTime(address()); }
 
         /** Sets the specified value to the {@code type} field. */
         public XrTrackableObjectANDROID.Buffer type(@NativeType("XrStructureType") int value) { XrTrackableObjectANDROID.ntype(address(), value); return this; }

@@ -8,41 +8,31 @@ package org.lwjgl.fmod;
 import org.jspecify.annotations.*;
 
 import org.lwjgl.system.*;
+import org.lwjgl.system.ffm.*;
 
 import static org.lwjgl.system.MemoryUtil.*;
+import static org.lwjgl.system.ffm.FFM.*;
 
 /** Callback function: {@link #invoke FMOD_OUTPUT_OPENPORT_CALLBACK} */
-public abstract class FMOD_OUTPUT_OPENPORT_CALLBACK extends Callback implements FMOD_OUTPUT_OPENPORT_CALLBACKI {
+@FunctionalInterface
+@NativeType("FMOD_OUTPUT_OPENPORT_CALLBACK")
+public interface FMOD_OUTPUT_OPENPORT_CALLBACK extends Callback {
 
-    /**
-     * Creates a {@code FMOD_OUTPUT_OPENPORT_CALLBACK} instance from the specified function pointer.
-     *
-     * @return the new {@code FMOD_OUTPUT_OPENPORT_CALLBACK}
-     */
-    public static FMOD_OUTPUT_OPENPORT_CALLBACK create(long functionPointer) { return create(Callback.get(functionPointer), functionPointer); }
+    UpcallBinder<FMOD_OUTPUT_OPENPORT_CALLBACK> $ = ffmUpcall(FMOD_OUTPUT_OPENPORT_CALLBACK.class, FMODStudio.LazyInit.BINDER_CONFIG);
+
+    @Override
+    default UpcallBinder<FMOD_OUTPUT_OPENPORT_CALLBACK> binder() { return $; }
+
+    /** Creates a {@code FMOD_OUTPUT_OPENPORT_CALLBACK} instance from the specified function pointer. */
+    static FMOD_OUTPUT_OPENPORT_CALLBACK create(long functionPointer) { return $.container(Upcalls.get(functionPointer), functionPointer); }
 
     /** Like {@link #create(long) create}, but returns {@code null} if {@code functionPointer} is {@code NULL}. */
-    public static @Nullable FMOD_OUTPUT_OPENPORT_CALLBACK createSafe(long functionPointer) { return functionPointer == NULL ? null : create(functionPointer); }
+    static @Nullable FMOD_OUTPUT_OPENPORT_CALLBACK createSafe(long functionPointer) { return functionPointer == NULL ? null : create(functionPointer); }
 
-    /** Creates a {@code FMOD_OUTPUT_OPENPORT_CALLBACK} instance that delegates to the specified {@code FMOD_OUTPUT_OPENPORT_CALLBACKI} instance. */
-    public static FMOD_OUTPUT_OPENPORT_CALLBACK create(FMOD_OUTPUT_OPENPORT_CALLBACKI instance) { return create(instance, instance.address()); }
+    /** Creates a {@code FMOD_OUTPUT_OPENPORT_CALLBACK} instance that delegates to the specified callback. */
+    static FMOD_OUTPUT_OPENPORT_CALLBACK create(FMOD_OUTPUT_OPENPORT_CALLBACK instance) { return $.container(instance, instance.address()); }
 
-    private static FMOD_OUTPUT_OPENPORT_CALLBACK create(FMOD_OUTPUT_OPENPORT_CALLBACKI instance, long functionPointer) {
-        return instance instanceof FMOD_OUTPUT_OPENPORT_CALLBACK
-            ? (FMOD_OUTPUT_OPENPORT_CALLBACK)instance
-            : new FMOD_OUTPUT_OPENPORT_CALLBACK(functionPointer) {
-                @Override public int invoke(long output_state, int portType, long portIndex, long portId, long portRate, long portChannels, long portFormat) {
-                    return instance.invoke(output_state, portType, portIndex, portId, portRate, portChannels, portFormat);
-                }
-            };
-    }
-
-    protected FMOD_OUTPUT_OPENPORT_CALLBACK() {
-        super(DESCRIPTOR);
-    }
-
-    FMOD_OUTPUT_OPENPORT_CALLBACK(long functionPointer) {
-        super(functionPointer);
-    }
+    /** {@code FMOD_RESULT (* FMOD_OUTPUT_OPENPORT_CALLBACK) (struct FMOD_OUTPUT_STATE * output_state, FMOD_PORT_TYPE portType, FMOD_PORT_INDEX portIndex, int * portId, int * portRate, int * portChannels, FMOD_SOUND_FORMAT * portFormat)} */
+    @FFMUnsigned @NativeType("FMOD_RESULT") int invoke(@FFMPointer @NativeType("struct FMOD_OUTPUT_STATE *") long output_state, @NativeType("FMOD_PORT_TYPE") int portType, @NativeType("FMOD_PORT_INDEX") long portIndex, @FFMPointer @NativeType("int *") long portId, @FFMPointer @NativeType("int *") long portRate, @FFMPointer @NativeType("int *") long portChannels, @FFMPointer @NativeType("FMOD_SOUND_FORMAT *") long portFormat);
 
 }

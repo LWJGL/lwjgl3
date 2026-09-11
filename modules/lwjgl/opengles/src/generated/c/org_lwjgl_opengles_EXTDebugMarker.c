@@ -6,9 +6,9 @@
 #include "common_tools.h"
 #include "opengles.h"
 
-typedef void (APIENTRY *glInsertEventMarkerEXTPROC) (jint, uintptr_t);
-typedef void (APIENTRY *glPushGroupMarkerEXTPROC) (jint, uintptr_t);
-typedef void (APIENTRY *glPopGroupMarkerEXTPROC) (void);
+typedef void (*glInsertEventMarkerEXTPROC) (jint, uintptr_t);
+typedef void (*glPushGroupMarkerEXTPROC) (jint, uintptr_t);
+typedef void (*glPopGroupMarkerEXTPROC) (void);
 
 EXTERN_C_ENTER
 

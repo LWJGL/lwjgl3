@@ -5,12 +5,23 @@
  */
 package org.lwjgl.openxr;
 
+import java.lang.foreign.*;
+
 import org.lwjgl.system.*;
+import org.lwjgl.system.ffm.*;
 
 import static org.lwjgl.system.Checks.*;
-import static org.lwjgl.system.JNI.*;
+import static org.lwjgl.system.ffm.FFM.*;
 
 public class KHRLocateSpaces {
+
+    public static final Binding $ = ffmGenerate(Binding.class, XR.LIBRARY_CONFIG);
+
+    @FFMFunctionAddress
+    @FFMPrefix("xr")
+    public interface Binding {
+        int LocateSpacesKHR(MemorySegment __functionAddress, @FFMPointer long session, @FFMPointer long locateInfo, @FFMPointer long spaceLocations);
+    }
 
     public static final int XR_KHR_locate_spaces_SPEC_VERSION = 1;
 
@@ -29,17 +40,15 @@ public class KHRLocateSpaces {
 
     /** {@code XrResult xrLocateSpacesKHR(XrSession session, XrSpacesLocateInfo const * locateInfo, XrSpaceLocations * spaceLocations)} */
     public static int nxrLocateSpacesKHR(XrSession session, long locateInfo, long spaceLocations) {
-        long __functionAddress = session.getCapabilities().xrLocateSpacesKHR;
+        var __functionAddress = session.capabilities().xrLocateSpacesKHR;
         if (CHECKS) {
-            check(__functionAddress);
             XrSpacesLocateInfo.validate(locateInfo);
         }
-        return callPPPI(session.address(), locateInfo, spaceLocations, __functionAddress);
+        return $.LocateSpacesKHR(__functionAddress, session.address(), locateInfo, spaceLocations);
     }
 
     /** {@code XrResult xrLocateSpacesKHR(XrSession session, XrSpacesLocateInfo const * locateInfo, XrSpaceLocations * spaceLocations)} */
-    @NativeType("XrResult")
-    public static int xrLocateSpacesKHR(XrSession session, @NativeType("XrSpacesLocateInfo const *") XrSpacesLocateInfo locateInfo, @NativeType("XrSpaceLocations *") XrSpaceLocations spaceLocations) {
+    public static @NativeType("XrResult") int xrLocateSpacesKHR(XrSession session, @NativeType("XrSpacesLocateInfo const *") XrSpacesLocateInfo locateInfo, @NativeType("XrSpaceLocations *") XrSpaceLocations spaceLocations) {
         return nxrLocateSpacesKHR(session, locateInfo.address(), spaceLocations.address());
     }
 

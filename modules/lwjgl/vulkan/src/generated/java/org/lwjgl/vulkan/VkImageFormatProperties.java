@@ -13,7 +13,6 @@ import org.lwjgl.*;
 import org.lwjgl.system.*;
 
 import static org.lwjgl.system.MemoryUtil.*;
-import static org.lwjgl.system.MemoryStack.*;
 
 /**
  * <pre><code>
@@ -44,7 +43,7 @@ public class VkImageFormatProperties extends Struct<VkImageFormatProperties> imp
     static {
         VkExtent3D.createSafe(NULL);
 
-        Layout layout = __struct(
+        var layout = __struct(
             __member(VkExtent3D.SIZEOF, VkExtent3D.ALIGNOF),
             __member(4),
             __member(4),
@@ -78,7 +77,8 @@ public class VkImageFormatProperties extends Struct<VkImageFormatProperties> imp
      * <p>The created instance holds a strong reference to the container object.</p>
      */
     public VkImageFormatProperties(ByteBuffer container) {
-        super(memAddress(container), __checkContainer(container, SIZEOF));
+        __checkContainer(container, SIZEOF);
+        super(memAddress(container), container);
     }
 
     @Override
@@ -87,17 +87,13 @@ public class VkImageFormatProperties extends Struct<VkImageFormatProperties> imp
     /** @return a {@link VkExtent3D} view of the {@code maxExtent} field. */
     public VkExtent3D maxExtent() { return nmaxExtent(address()); }
     /** @return the value of the {@code maxMipLevels} field. */
-    @NativeType("uint32_t")
-    public int maxMipLevels() { return nmaxMipLevels(address()); }
+    public @NativeType("uint32_t") int maxMipLevels() { return nmaxMipLevels(address()); }
     /** @return the value of the {@code maxArrayLayers} field. */
-    @NativeType("uint32_t")
-    public int maxArrayLayers() { return nmaxArrayLayers(address()); }
+    public @NativeType("uint32_t") int maxArrayLayers() { return nmaxArrayLayers(address()); }
     /** @return the value of the {@code sampleCounts} field. */
-    @NativeType("VkSampleCountFlags")
-    public int sampleCounts() { return nsampleCounts(address()); }
+    public @NativeType("VkSampleCountFlags") int sampleCounts() { return nsampleCounts(address()); }
     /** @return the value of the {@code maxResourceSize} field. */
-    @NativeType("VkDeviceSize")
-    public long maxResourceSize() { return nmaxResourceSize(address()); }
+    public @NativeType("VkDeviceSize") long maxResourceSize() { return nmaxResourceSize(address()); }
 
     // -----------------------------------
 
@@ -113,7 +109,7 @@ public class VkImageFormatProperties extends Struct<VkImageFormatProperties> imp
 
     /** Returns a new {@code VkImageFormatProperties} instance allocated with {@link BufferUtils}. */
     public static VkImageFormatProperties create() {
-        ByteBuffer container = BufferUtils.createByteBuffer(SIZEOF);
+        var container = BufferUtils.createByteBuffer(SIZEOF);
         return new VkImageFormatProperties(memAddress(container), container);
     }
 
@@ -151,7 +147,7 @@ public class VkImageFormatProperties extends Struct<VkImageFormatProperties> imp
      * @param capacity the buffer capacity
      */
     public static VkImageFormatProperties.Buffer create(int capacity) {
-        ByteBuffer container = __create(capacity, SIZEOF);
+        var container = __create(capacity, SIZEOF);
         return new Buffer(memAddress(container), container, -1, 0, capacity, capacity);
     }
 
@@ -210,15 +206,15 @@ public class VkImageFormatProperties extends Struct<VkImageFormatProperties> imp
 
     // -----------------------------------
 
-    /** Unsafe version of {@link #maxExtent}. */
+    /** Unsafe version of {@link #maxExtent() maxExtent}. */
     public static VkExtent3D nmaxExtent(long struct) { return VkExtent3D.create(struct + VkImageFormatProperties.MAXEXTENT); }
-    /** Unsafe version of {@link #maxMipLevels}. */
+    /** Unsafe version of {@link #maxMipLevels() maxMipLevels}. */
     public static int nmaxMipLevels(long struct) { return memGetInt(struct + VkImageFormatProperties.MAXMIPLEVELS); }
-    /** Unsafe version of {@link #maxArrayLayers}. */
+    /** Unsafe version of {@link #maxArrayLayers() maxArrayLayers}. */
     public static int nmaxArrayLayers(long struct) { return memGetInt(struct + VkImageFormatProperties.MAXARRAYLAYERS); }
-    /** Unsafe version of {@link #sampleCounts}. */
+    /** Unsafe version of {@link #sampleCounts() sampleCounts}. */
     public static int nsampleCounts(long struct) { return memGetInt(struct + VkImageFormatProperties.SAMPLECOUNTS); }
-    /** Unsafe version of {@link #maxResourceSize}. */
+    /** Unsafe version of {@link #maxResourceSize() maxResourceSize}. */
     public static long nmaxResourceSize(long struct) { return memGetLong(struct + VkImageFormatProperties.MAXRESOURCESIZE); }
 
     // -----------------------------------
@@ -267,17 +263,13 @@ public class VkImageFormatProperties extends Struct<VkImageFormatProperties> imp
         /** @return a {@link VkExtent3D} view of the {@code maxExtent} field. */
         public VkExtent3D maxExtent() { return VkImageFormatProperties.nmaxExtent(address()); }
         /** @return the value of the {@code maxMipLevels} field. */
-        @NativeType("uint32_t")
-        public int maxMipLevels() { return VkImageFormatProperties.nmaxMipLevels(address()); }
+        public @NativeType("uint32_t") int maxMipLevels() { return VkImageFormatProperties.nmaxMipLevels(address()); }
         /** @return the value of the {@code maxArrayLayers} field. */
-        @NativeType("uint32_t")
-        public int maxArrayLayers() { return VkImageFormatProperties.nmaxArrayLayers(address()); }
+        public @NativeType("uint32_t") int maxArrayLayers() { return VkImageFormatProperties.nmaxArrayLayers(address()); }
         /** @return the value of the {@code sampleCounts} field. */
-        @NativeType("VkSampleCountFlags")
-        public int sampleCounts() { return VkImageFormatProperties.nsampleCounts(address()); }
+        public @NativeType("VkSampleCountFlags") int sampleCounts() { return VkImageFormatProperties.nsampleCounts(address()); }
         /** @return the value of the {@code maxResourceSize} field. */
-        @NativeType("VkDeviceSize")
-        public long maxResourceSize() { return VkImageFormatProperties.nmaxResourceSize(address()); }
+        public @NativeType("VkDeviceSize") long maxResourceSize() { return VkImageFormatProperties.nmaxResourceSize(address()); }
 
     }
 

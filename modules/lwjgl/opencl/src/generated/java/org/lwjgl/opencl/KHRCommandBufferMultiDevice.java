@@ -7,17 +7,26 @@ package org.lwjgl.opencl;
 
 import org.jspecify.annotations.*;
 
+import java.lang.foreign.*;
 import java.nio.*;
 
 import org.lwjgl.*;
-
 import org.lwjgl.system.*;
+import org.lwjgl.system.ffm.*;
 
 import static org.lwjgl.system.Checks.*;
-import static org.lwjgl.system.JNI.*;
 import static org.lwjgl.system.MemoryUtil.*;
+import static org.lwjgl.system.ffm.FFM.*;
 
 public class KHRCommandBufferMultiDevice {
+
+    public static final Binding $ = ffmGenerate(Binding.class, CL.LIBRARY_CONFIG);
+
+    @FFMFunctionAddress
+    @FFMPrefix("cl")
+    public interface Binding {
+        @FFMPointer long RemapCommandBufferKHR(MemorySegment __functionAddress, @FFMPointer long command_buffer, @FFMBooleanInt boolean automatic, @FFMUnsigned int num_queues, @FFMPointer long queues, @FFMUnsigned int num_handles, @FFMNullable @FFMPointer long handles, @FFMNullable @FFMPointer long handles_ret, @FFMNullable @FFMPointer long errcode_ret);
+    }
 
     public static final int CL_PLATFORM_COMMAND_BUFFER_CAPABILITIES_KHR = 0x908;
 
@@ -42,35 +51,17 @@ public class KHRCommandBufferMultiDevice {
 
     /** {@code cl_command_buffer_khr clRemapCommandBufferKHR(cl_command_buffer_khr command_buffer, cl_bool automatic, cl_uint num_queues, cl_command_queue const * queues, cl_uint num_handles, cl_mutable_command_khr const * handles, cl_mutable_command_khr * handles_ret, cl_int * errcode_ret)} */
     public static long nclRemapCommandBufferKHR(long command_buffer, int automatic, int num_queues, long queues, int num_handles, long handles, long handles_ret, long errcode_ret) {
-        long __functionAddress = CL.getICD().clRemapCommandBufferKHR;
-        if (CHECKS) {
-            check(__functionAddress);
-            check(command_buffer);
-        }
-        return callPPPPPP(command_buffer, automatic, num_queues, queues, num_handles, handles, handles_ret, errcode_ret, __functionAddress);
+        var __functionAddress = CL.getICD().clRemapCommandBufferKHR;
+        return $.RemapCommandBufferKHR(__functionAddress, command_buffer, automatic != 0, num_queues, queues, num_handles, handles, handles_ret, errcode_ret);
     }
 
     /** {@code cl_command_buffer_khr clRemapCommandBufferKHR(cl_command_buffer_khr command_buffer, cl_bool automatic, cl_uint num_queues, cl_command_queue const * queues, cl_uint num_handles, cl_mutable_command_khr const * handles, cl_mutable_command_khr * handles_ret, cl_int * errcode_ret)} */
-    @NativeType("cl_command_buffer_khr")
-    public static long clRemapCommandBufferKHR(@NativeType("cl_command_buffer_khr") long command_buffer, @NativeType("cl_bool") boolean automatic, @NativeType("cl_command_queue const *") PointerBuffer queues, @NativeType("cl_mutable_command_khr const *") @Nullable PointerBuffer handles, @NativeType("cl_mutable_command_khr *") @Nullable PointerBuffer handles_ret, @NativeType("cl_int *") @Nullable IntBuffer errcode_ret) {
+    public static @NativeType("cl_command_buffer_khr") long clRemapCommandBufferKHR(@NativeType("cl_command_buffer_khr") long command_buffer, @NativeType("cl_bool") boolean automatic, @NativeType("cl_command_queue const *") PointerBuffer queues, @Nullable @NativeType("cl_mutable_command_khr const *") PointerBuffer handles, @Nullable @NativeType("cl_mutable_command_khr *") PointerBuffer handles_ret, @Nullable @NativeType("cl_int *") IntBuffer errcode_ret) {
         if (CHECKS) {
             checkSafe(handles_ret, remainingSafe(handles));
             checkSafe(errcode_ret, 1);
         }
         return nclRemapCommandBufferKHR(command_buffer, automatic ? 1 : 0, queues.remaining(), memAddress(queues), remainingSafe(handles), memAddressSafe(handles), memAddressSafe(handles_ret), memAddressSafe(errcode_ret));
-    }
-
-    /** {@code cl_command_buffer_khr clRemapCommandBufferKHR(cl_command_buffer_khr command_buffer, cl_bool automatic, cl_uint num_queues, cl_command_queue const * queues, cl_uint num_handles, cl_mutable_command_khr const * handles, cl_mutable_command_khr * handles_ret, cl_int * errcode_ret)} */
-    @NativeType("cl_command_buffer_khr")
-    public static long clRemapCommandBufferKHR(@NativeType("cl_command_buffer_khr") long command_buffer, @NativeType("cl_bool") boolean automatic, @NativeType("cl_command_queue const *") PointerBuffer queues, @NativeType("cl_mutable_command_khr const *") @Nullable PointerBuffer handles, @NativeType("cl_mutable_command_khr *") @Nullable PointerBuffer handles_ret, @NativeType("cl_int *") int @Nullable [] errcode_ret) {
-        long __functionAddress = CL.getICD().clRemapCommandBufferKHR;
-        if (CHECKS) {
-            check(__functionAddress);
-            check(command_buffer);
-            checkSafe(handles_ret, remainingSafe(handles));
-            checkSafe(errcode_ret, 1);
-        }
-        return callPPPPPP(command_buffer, automatic ? 1 : 0, queues.remaining(), memAddress(queues), remainingSafe(handles), memAddressSafe(handles), memAddressSafe(handles_ret), errcode_ret, __functionAddress);
     }
 
 }

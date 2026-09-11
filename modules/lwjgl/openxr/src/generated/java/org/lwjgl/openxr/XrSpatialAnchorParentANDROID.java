@@ -13,7 +13,6 @@ import org.lwjgl.*;
 import org.lwjgl.system.*;
 
 import static org.lwjgl.system.MemoryUtil.*;
-import static org.lwjgl.system.MemoryStack.*;
 
 /**
  * <pre>{@code
@@ -38,7 +37,7 @@ public class XrSpatialAnchorParentANDROID extends Struct<XrSpatialAnchorParentAN
         PARENTID;
 
     static {
-        Layout layout = __struct(
+        var layout = __struct(
             __member(4),
             __member(POINTER_SIZE),
             __member(8)
@@ -68,21 +67,19 @@ public class XrSpatialAnchorParentANDROID extends Struct<XrSpatialAnchorParentAN
      * <p>The created instance holds a strong reference to the container object.</p>
      */
     public XrSpatialAnchorParentANDROID(ByteBuffer container) {
-        super(memAddress(container), __checkContainer(container, SIZEOF));
+        __checkContainer(container, SIZEOF);
+        super(memAddress(container), container);
     }
 
     @Override
     public int sizeof() { return SIZEOF; }
 
     /** @return the value of the {@code type} field. */
-    @NativeType("XrStructureType")
-    public int type() { return ntype(address()); }
+    public @NativeType("XrStructureType") int type() { return ntype(address()); }
     /** @return the value of the {@code next} field. */
-    @NativeType("void const *")
-    public long next() { return nnext(address()); }
+    public @NativeType("void const *") long next() { return nnext(address()); }
     /** @return the value of the {@code parentId} field. */
-    @NativeType("XrSpatialEntityIdEXT")
-    public long parentId() { return nparentId(address()); }
+    public @NativeType("XrSpatialEntityIdEXT") long parentId() { return nparentId(address()); }
 
     /** Sets the specified value to the {@code type} field. */
     public XrSpatialAnchorParentANDROID type(@NativeType("XrStructureType") int value) { ntype(address(), value); return this; }
@@ -102,7 +99,6 @@ public class XrSpatialAnchorParentANDROID extends Struct<XrSpatialAnchorParentAN
         type(type);
         next(next);
         parentId(parentId);
-
         return this;
     }
 
@@ -132,7 +128,7 @@ public class XrSpatialAnchorParentANDROID extends Struct<XrSpatialAnchorParentAN
 
     /** Returns a new {@code XrSpatialAnchorParentANDROID} instance allocated with {@link BufferUtils}. */
     public static XrSpatialAnchorParentANDROID create() {
-        ByteBuffer container = BufferUtils.createByteBuffer(SIZEOF);
+        var container = BufferUtils.createByteBuffer(SIZEOF);
         return new XrSpatialAnchorParentANDROID(memAddress(container), container);
     }
 
@@ -170,7 +166,7 @@ public class XrSpatialAnchorParentANDROID extends Struct<XrSpatialAnchorParentAN
      * @param capacity the buffer capacity
      */
     public static XrSpatialAnchorParentANDROID.Buffer create(int capacity) {
-        ByteBuffer container = __create(capacity, SIZEOF);
+        var container = __create(capacity, SIZEOF);
         return new Buffer(memAddress(container), container, -1, 0, capacity, capacity);
     }
 
@@ -229,11 +225,11 @@ public class XrSpatialAnchorParentANDROID extends Struct<XrSpatialAnchorParentAN
 
     // -----------------------------------
 
-    /** Unsafe version of {@link #type}. */
+    /** Unsafe version of {@link #type() type}. */
     public static int ntype(long struct) { return memGetInt(struct + XrSpatialAnchorParentANDROID.TYPE); }
-    /** Unsafe version of {@link #next}. */
+    /** Unsafe version of {@link #next() next}. */
     public static long nnext(long struct) { return memGetAddress(struct + XrSpatialAnchorParentANDROID.NEXT); }
-    /** Unsafe version of {@link #parentId}. */
+    /** Unsafe version of {@link #parentId() parentId}. */
     public static long nparentId(long struct) { return memGetLong(struct + XrSpatialAnchorParentANDROID.PARENTID); }
 
     /** Unsafe version of {@link #type(int) type}. */
@@ -287,14 +283,11 @@ public class XrSpatialAnchorParentANDROID extends Struct<XrSpatialAnchorParentAN
         }
 
         /** @return the value of the {@code type} field. */
-        @NativeType("XrStructureType")
-        public int type() { return XrSpatialAnchorParentANDROID.ntype(address()); }
+        public @NativeType("XrStructureType") int type() { return XrSpatialAnchorParentANDROID.ntype(address()); }
         /** @return the value of the {@code next} field. */
-        @NativeType("void const *")
-        public long next() { return XrSpatialAnchorParentANDROID.nnext(address()); }
+        public @NativeType("void const *") long next() { return XrSpatialAnchorParentANDROID.nnext(address()); }
         /** @return the value of the {@code parentId} field. */
-        @NativeType("XrSpatialEntityIdEXT")
-        public long parentId() { return XrSpatialAnchorParentANDROID.nparentId(address()); }
+        public @NativeType("XrSpatialEntityIdEXT") long parentId() { return XrSpatialAnchorParentANDROID.nparentId(address()); }
 
         /** Sets the specified value to the {@code type} field. */
         public XrSpatialAnchorParentANDROID.Buffer type(@NativeType("XrStructureType") int value) { XrSpatialAnchorParentANDROID.ntype(address(), value); return this; }

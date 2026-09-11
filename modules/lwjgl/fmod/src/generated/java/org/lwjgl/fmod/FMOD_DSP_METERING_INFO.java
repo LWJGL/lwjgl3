@@ -14,7 +14,6 @@ import org.lwjgl.system.*;
 
 import static org.lwjgl.system.Checks.*;
 import static org.lwjgl.system.MemoryUtil.*;
-import static org.lwjgl.system.MemoryStack.*;
 
 /**
  * <pre>{@code
@@ -41,7 +40,7 @@ public class FMOD_DSP_METERING_INFO extends Struct<FMOD_DSP_METERING_INFO> imple
         NUMCHANNELS;
 
     static {
-        Layout layout = __struct(
+        var layout = __struct(
             __member(4),
             __array(4, 32),
             __array(4, 32),
@@ -73,7 +72,8 @@ public class FMOD_DSP_METERING_INFO extends Struct<FMOD_DSP_METERING_INFO> imple
      * <p>The created instance holds a strong reference to the container object.</p>
      */
     public FMOD_DSP_METERING_INFO(ByteBuffer container) {
-        super(memAddress(container), __checkContainer(container, SIZEOF));
+        __checkContainer(container, SIZEOF);
+        super(memAddress(container), container);
     }
 
     @Override
@@ -82,13 +82,11 @@ public class FMOD_DSP_METERING_INFO extends Struct<FMOD_DSP_METERING_INFO> imple
     /** @return the value of the {@code numsamples} field. */
     public int numsamples() { return nnumsamples(address()); }
     /** @return a {@link FloatBuffer} view of the {@code peaklevel} field. */
-    @NativeType("float[32]")
-    public FloatBuffer peaklevel() { return npeaklevel(address()); }
+    public @NativeType("float[32]") FloatBuffer peaklevel() { return npeaklevel(address()); }
     /** @return the value at the specified index of the {@code peaklevel} field. */
     public float peaklevel(int index) { return npeaklevel(address(), index); }
     /** @return a {@link FloatBuffer} view of the {@code rmslevel} field. */
-    @NativeType("float[32]")
-    public FloatBuffer rmslevel() { return nrmslevel(address()); }
+    public @NativeType("float[32]") FloatBuffer rmslevel() { return nrmslevel(address()); }
     /** @return the value at the specified index of the {@code rmslevel} field. */
     public float rmslevel(int index) { return nrmslevel(address(), index); }
     /** @return the value of the {@code numchannels} field. */
@@ -118,7 +116,6 @@ public class FMOD_DSP_METERING_INFO extends Struct<FMOD_DSP_METERING_INFO> imple
         peaklevel(peaklevel);
         rmslevel(rmslevel);
         numchannels(numchannels);
-
         return this;
     }
 
@@ -148,7 +145,7 @@ public class FMOD_DSP_METERING_INFO extends Struct<FMOD_DSP_METERING_INFO> imple
 
     /** Returns a new {@code FMOD_DSP_METERING_INFO} instance allocated with {@link BufferUtils}. */
     public static FMOD_DSP_METERING_INFO create() {
-        ByteBuffer container = BufferUtils.createByteBuffer(SIZEOF);
+        var container = BufferUtils.createByteBuffer(SIZEOF);
         return new FMOD_DSP_METERING_INFO(memAddress(container), container);
     }
 
@@ -186,7 +183,7 @@ public class FMOD_DSP_METERING_INFO extends Struct<FMOD_DSP_METERING_INFO> imple
      * @param capacity the buffer capacity
      */
     public static FMOD_DSP_METERING_INFO.Buffer create(int capacity) {
-        ByteBuffer container = __create(capacity, SIZEOF);
+        var container = __create(capacity, SIZEOF);
         return new Buffer(memAddress(container), container, -1, 0, capacity, capacity);
     }
 
@@ -245,43 +242,39 @@ public class FMOD_DSP_METERING_INFO extends Struct<FMOD_DSP_METERING_INFO> imple
 
     // -----------------------------------
 
-    /** Unsafe version of {@link #numsamples}. */
+    /** Unsafe version of {@link #numsamples() numsamples}. */
     public static int nnumsamples(long struct) { return memGetInt(struct + FMOD_DSP_METERING_INFO.NUMSAMPLES); }
-    /** Unsafe version of {@link #peaklevel}. */
+    /** Unsafe version of {@link #peaklevel() peaklevel}. */
     public static FloatBuffer npeaklevel(long struct) { return memFloatBuffer(struct + FMOD_DSP_METERING_INFO.PEAKLEVEL, 32); }
     /** Unsafe version of {@link #peaklevel(int) peaklevel}. */
-    public static float npeaklevel(long struct, int index) {
-        return memGetFloat(struct + FMOD_DSP_METERING_INFO.PEAKLEVEL + check(index, 32) * 4);
-    }
-    /** Unsafe version of {@link #rmslevel}. */
+    public static float npeaklevel(long struct, int index) { return memGetFloat(struct + FMOD_DSP_METERING_INFO.PEAKLEVEL + check(index, 32) * 4); }
+    /** Unsafe version of {@link #rmslevel() rmslevel}. */
     public static FloatBuffer nrmslevel(long struct) { return memFloatBuffer(struct + FMOD_DSP_METERING_INFO.RMSLEVEL, 32); }
     /** Unsafe version of {@link #rmslevel(int) rmslevel}. */
-    public static float nrmslevel(long struct, int index) {
-        return memGetFloat(struct + FMOD_DSP_METERING_INFO.RMSLEVEL + check(index, 32) * 4);
-    }
-    /** Unsafe version of {@link #numchannels}. */
+    public static float nrmslevel(long struct, int index) { return memGetFloat(struct + FMOD_DSP_METERING_INFO.RMSLEVEL + check(index, 32) * 4); }
+    /** Unsafe version of {@link #numchannels() numchannels}. */
     public static short nnumchannels(long struct) { return memGetShort(struct + FMOD_DSP_METERING_INFO.NUMCHANNELS); }
 
     /** Unsafe version of {@link #numsamples(int) numsamples}. */
     public static void nnumsamples(long struct, int value) { memPutInt(struct + FMOD_DSP_METERING_INFO.NUMSAMPLES, value); }
     /** Unsafe version of {@link #peaklevel(FloatBuffer) peaklevel}. */
     public static void npeaklevel(long struct, FloatBuffer value) {
-        if (CHECKS) { checkGT(value, 32); }
+        if (CHECKS) {
+            checkGT(value, 32);
+        }
         memCopy(memAddress(value), struct + FMOD_DSP_METERING_INFO.PEAKLEVEL, value.remaining() * 4);
     }
     /** Unsafe version of {@link #peaklevel(int, float) peaklevel}. */
-    public static void npeaklevel(long struct, int index, float value) {
-        memPutFloat(struct + FMOD_DSP_METERING_INFO.PEAKLEVEL + check(index, 32) * 4, value);
-    }
+    public static void npeaklevel(long struct, int index, float value) { memPutFloat(struct + FMOD_DSP_METERING_INFO.PEAKLEVEL + check(index, 32) * 4, value); }
     /** Unsafe version of {@link #rmslevel(FloatBuffer) rmslevel}. */
     public static void nrmslevel(long struct, FloatBuffer value) {
-        if (CHECKS) { checkGT(value, 32); }
+        if (CHECKS) {
+            checkGT(value, 32);
+        }
         memCopy(memAddress(value), struct + FMOD_DSP_METERING_INFO.RMSLEVEL, value.remaining() * 4);
     }
     /** Unsafe version of {@link #rmslevel(int, float) rmslevel}. */
-    public static void nrmslevel(long struct, int index, float value) {
-        memPutFloat(struct + FMOD_DSP_METERING_INFO.RMSLEVEL + check(index, 32) * 4, value);
-    }
+    public static void nrmslevel(long struct, int index, float value) { memPutFloat(struct + FMOD_DSP_METERING_INFO.RMSLEVEL + check(index, 32) * 4, value); }
     /** Unsafe version of {@link #numchannels(short) numchannels}. */
     public static void nnumchannels(long struct, short value) { memPutShort(struct + FMOD_DSP_METERING_INFO.NUMCHANNELS, value); }
 
@@ -331,13 +324,11 @@ public class FMOD_DSP_METERING_INFO extends Struct<FMOD_DSP_METERING_INFO> imple
         /** @return the value of the {@code numsamples} field. */
         public int numsamples() { return FMOD_DSP_METERING_INFO.nnumsamples(address()); }
         /** @return a {@link FloatBuffer} view of the {@code peaklevel} field. */
-        @NativeType("float[32]")
-        public FloatBuffer peaklevel() { return FMOD_DSP_METERING_INFO.npeaklevel(address()); }
+        public @NativeType("float[32]") FloatBuffer peaklevel() { return FMOD_DSP_METERING_INFO.npeaklevel(address()); }
         /** @return the value at the specified index of the {@code peaklevel} field. */
         public float peaklevel(int index) { return FMOD_DSP_METERING_INFO.npeaklevel(address(), index); }
         /** @return a {@link FloatBuffer} view of the {@code rmslevel} field. */
-        @NativeType("float[32]")
-        public FloatBuffer rmslevel() { return FMOD_DSP_METERING_INFO.nrmslevel(address()); }
+        public @NativeType("float[32]") FloatBuffer rmslevel() { return FMOD_DSP_METERING_INFO.nrmslevel(address()); }
         /** @return the value at the specified index of the {@code rmslevel} field. */
         public float rmslevel(int index) { return FMOD_DSP_METERING_INFO.nrmslevel(address(), index); }
         /** @return the value of the {@code numchannels} field. */

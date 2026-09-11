@@ -21,7 +21,7 @@ import static org.lwjgl.system.MemoryUtil.*;
  * }}</pre>
  */
 @NativeType("struct nk_config_stack_float_element")
-class NkConfigStackFloatElement extends Struct<NkConfigStackFloatElement> {
+public class NkConfigStackFloatElement extends Struct<NkConfigStackFloatElement> {
 
     /** The struct size in bytes. */
     public static final int SIZEOF;
@@ -35,7 +35,7 @@ class NkConfigStackFloatElement extends Struct<NkConfigStackFloatElement> {
         OLD_VALUE;
 
     static {
-        Layout layout = __struct(
+        var layout = __struct(
             __member(POINTER_SIZE),
             __member(4)
         );
@@ -62,16 +62,16 @@ class NkConfigStackFloatElement extends Struct<NkConfigStackFloatElement> {
      *
      * <p>The created instance holds a strong reference to the container object.</p>
      */
-    NkConfigStackFloatElement(ByteBuffer container) {
-        super(memAddress(container), __checkContainer(container, SIZEOF));
+    public NkConfigStackFloatElement(ByteBuffer container) {
+        __checkContainer(container, SIZEOF);
+        super(memAddress(container), container);
     }
 
     @Override
     public int sizeof() { return SIZEOF; }
 
     /** @return a {@link FloatBuffer} view of the data pointed to by the {@code pValues} field. */
-    @NativeType("float *")
-    public FloatBuffer pValues(int capacity) { return npValues(address(), capacity); }
+    public @NativeType("float *") FloatBuffer pValues(int capacity) { return npValues(address(), capacity); }
     /** @return the value of the {@code old_value} field. */
     public float old_value() { return nold_value(address()); }
 
@@ -106,7 +106,7 @@ class NkConfigStackFloatElement extends Struct<NkConfigStackFloatElement> {
 
     /** Unsafe version of {@link #pValues(int) pValues}. */
     public static FloatBuffer npValues(long struct, int capacity) { return memFloatBuffer(memGetAddress(struct + NkConfigStackFloatElement.PVALUES), capacity); }
-    /** Unsafe version of {@link #old_value}. */
+    /** Unsafe version of {@link #old_value() old_value}. */
     public static float nold_value(long struct) { return memGetFloat(struct + NkConfigStackFloatElement.OLD_VALUE); }
 
     // -----------------------------------
@@ -153,8 +153,7 @@ class NkConfigStackFloatElement extends Struct<NkConfigStackFloatElement> {
         }
 
         /** @return a {@link FloatBuffer} view of the data pointed to by the {@code pValues} field. */
-        @NativeType("float *")
-        public FloatBuffer pValues(int capacity) { return NkConfigStackFloatElement.npValues(address(), capacity); }
+        public @NativeType("float *") FloatBuffer pValues(int capacity) { return NkConfigStackFloatElement.npValues(address(), capacity); }
         /** @return the value of the {@code old_value} field. */
         public float old_value() { return NkConfigStackFloatElement.nold_value(address()); }
 

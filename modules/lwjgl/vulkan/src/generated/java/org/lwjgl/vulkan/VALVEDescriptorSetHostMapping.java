@@ -5,15 +5,26 @@
  */
 package org.lwjgl.vulkan;
 
-import org.lwjgl.*;
+import java.lang.foreign.*;
 
+import org.lwjgl.*;
 import org.lwjgl.system.*;
+import org.lwjgl.system.ffm.*;
 
 import static org.lwjgl.system.Checks.*;
-import static org.lwjgl.system.JNI.*;
 import static org.lwjgl.system.MemoryUtil.*;
+import static org.lwjgl.system.ffm.FFM.*;
 
 public class VALVEDescriptorSetHostMapping {
+
+    public static final Binding $ = ffmGenerate(Binding.class, VK.LIBRARY_CONFIG);
+
+    @FFMFunctionAddress
+    @FFMPrefix("vk")
+    public interface Binding {
+        void GetDescriptorSetLayoutHostMappingInfoVALVE(MemorySegment __functionAddress, @FFMPointer long device, @FFMPointer long pBindingReference, @FFMPointer long pHostMapping);
+        void GetDescriptorSetHostMappingVALVE(MemorySegment __functionAddress, @FFMPointer long device, long descriptorSet, @FFMPointer long ppData);
+    }
 
     public static final int VK_VALVE_DESCRIPTOR_SET_HOST_MAPPING_SPEC_VERSION = 1;
 
@@ -32,11 +43,8 @@ public class VALVEDescriptorSetHostMapping {
 
     /** {@code void vkGetDescriptorSetLayoutHostMappingInfoVALVE(VkDevice device, VkDescriptorSetBindingReferenceVALVE const * pBindingReference, VkDescriptorSetLayoutHostMappingInfoVALVE * pHostMapping)} */
     public static void nvkGetDescriptorSetLayoutHostMappingInfoVALVE(VkDevice device, long pBindingReference, long pHostMapping) {
-        long __functionAddress = device.getCapabilities().vkGetDescriptorSetLayoutHostMappingInfoVALVE;
-        if (CHECKS) {
-            check(__functionAddress);
-        }
-        callPPPV(device.address(), pBindingReference, pHostMapping, __functionAddress);
+        var __functionAddress = device.capabilities().vkGetDescriptorSetLayoutHostMappingInfoVALVE;
+        $.GetDescriptorSetLayoutHostMappingInfoVALVE(__functionAddress, device.address(), pBindingReference, pHostMapping);
     }
 
     /** {@code void vkGetDescriptorSetLayoutHostMappingInfoVALVE(VkDevice device, VkDescriptorSetBindingReferenceVALVE const * pBindingReference, VkDescriptorSetLayoutHostMappingInfoVALVE * pHostMapping)} */
@@ -48,11 +56,8 @@ public class VALVEDescriptorSetHostMapping {
 
     /** {@code void vkGetDescriptorSetHostMappingVALVE(VkDevice device, VkDescriptorSet descriptorSet, void ** ppData)} */
     public static void nvkGetDescriptorSetHostMappingVALVE(VkDevice device, long descriptorSet, long ppData) {
-        long __functionAddress = device.getCapabilities().vkGetDescriptorSetHostMappingVALVE;
-        if (CHECKS) {
-            check(__functionAddress);
-        }
-        callPJPV(device.address(), descriptorSet, ppData, __functionAddress);
+        var __functionAddress = device.capabilities().vkGetDescriptorSetHostMappingVALVE;
+        $.GetDescriptorSetHostMappingVALVE(__functionAddress, device.address(), descriptorSet, ppData);
     }
 
     /** {@code void vkGetDescriptorSetHostMappingVALVE(VkDevice device, VkDescriptorSet descriptorSet, void ** ppData)} */

@@ -7,13 +7,23 @@ package org.lwjgl.openxr;
 
 import org.jspecify.annotations.*;
 
-import org.lwjgl.system.*;
+import java.lang.foreign.*;
 
-import static org.lwjgl.system.Checks.*;
-import static org.lwjgl.system.JNI.*;
+import org.lwjgl.system.*;
+import org.lwjgl.system.ffm.*;
+
 import static org.lwjgl.system.MemoryUtil.*;
+import static org.lwjgl.system.ffm.FFM.*;
 
 public class EXTStationaryReferenceSpace {
+
+    public static final Binding $ = ffmGenerate(Binding.class, XR.LIBRARY_CONFIG);
+
+    @FFMFunctionAddress
+    @FFMPrefix("xr")
+    public interface Binding {
+        int GetStationaryReferenceSpaceGenerationIdEXT(MemorySegment __functionAddress, @FFMPointer long session, @FFMNullable @FFMPointer long getInfo, @FFMPointer long generationIdResult);
+    }
 
     public static final int XR_EXT_stationary_reference_space_SPEC_VERSION = 1;
 
@@ -33,16 +43,12 @@ public class EXTStationaryReferenceSpace {
 
     /** {@code XrResult xrGetStationaryReferenceSpaceGenerationIdEXT(XrSession session, XrStationaryReferenceSpaceGenerationIdGetInfoEXT const * getInfo, XrStationaryReferenceSpaceGenerationIdResultEXT * generationIdResult)} */
     public static int nxrGetStationaryReferenceSpaceGenerationIdEXT(XrSession session, long getInfo, long generationIdResult) {
-        long __functionAddress = session.getCapabilities().xrGetStationaryReferenceSpaceGenerationIdEXT;
-        if (CHECKS) {
-            check(__functionAddress);
-        }
-        return callPPPI(session.address(), getInfo, generationIdResult, __functionAddress);
+        var __functionAddress = session.capabilities().xrGetStationaryReferenceSpaceGenerationIdEXT;
+        return $.GetStationaryReferenceSpaceGenerationIdEXT(__functionAddress, session.address(), getInfo, generationIdResult);
     }
 
     /** {@code XrResult xrGetStationaryReferenceSpaceGenerationIdEXT(XrSession session, XrStationaryReferenceSpaceGenerationIdGetInfoEXT const * getInfo, XrStationaryReferenceSpaceGenerationIdResultEXT * generationIdResult)} */
-    @NativeType("XrResult")
-    public static int xrGetStationaryReferenceSpaceGenerationIdEXT(XrSession session, @NativeType("XrStationaryReferenceSpaceGenerationIdGetInfoEXT const *") @Nullable XrStationaryReferenceSpaceGenerationIdGetInfoEXT getInfo, @NativeType("XrStationaryReferenceSpaceGenerationIdResultEXT *") XrStationaryReferenceSpaceGenerationIdResultEXT generationIdResult) {
+    public static @NativeType("XrResult") int xrGetStationaryReferenceSpaceGenerationIdEXT(XrSession session, @Nullable @NativeType("XrStationaryReferenceSpaceGenerationIdGetInfoEXT const *") XrStationaryReferenceSpaceGenerationIdGetInfoEXT getInfo, @NativeType("XrStationaryReferenceSpaceGenerationIdResultEXT *") XrStationaryReferenceSpaceGenerationIdResultEXT generationIdResult) {
         return nxrGetStationaryReferenceSpaceGenerationIdEXT(session, memAddressSafe(getInfo), generationIdResult.address());
     }
 

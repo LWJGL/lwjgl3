@@ -13,7 +13,6 @@ import org.lwjgl.*;
 import org.lwjgl.system.*;
 
 import static org.lwjgl.system.MemoryUtil.*;
-import static org.lwjgl.system.MemoryStack.*;
 
 /**
  * <pre>{@code
@@ -37,7 +36,7 @@ public class MSDFGenVector2 extends Struct<MSDFGenVector2> implements NativeReso
         Y;
 
     static {
-        Layout layout = __struct(
+        var layout = __struct(
             __member(8),
             __member(8)
         );
@@ -65,7 +64,8 @@ public class MSDFGenVector2 extends Struct<MSDFGenVector2> implements NativeReso
      * <p>The created instance holds a strong reference to the container object.</p>
      */
     public MSDFGenVector2(ByteBuffer container) {
-        super(memAddress(container), __checkContainer(container, SIZEOF));
+        __checkContainer(container, SIZEOF);
+        super(memAddress(container), container);
     }
 
     @Override
@@ -88,7 +88,6 @@ public class MSDFGenVector2 extends Struct<MSDFGenVector2> implements NativeReso
     ) {
         x(x);
         y(y);
-
         return this;
     }
 
@@ -118,7 +117,7 @@ public class MSDFGenVector2 extends Struct<MSDFGenVector2> implements NativeReso
 
     /** Returns a new {@code MSDFGenVector2} instance allocated with {@link BufferUtils}. */
     public static MSDFGenVector2 create() {
-        ByteBuffer container = BufferUtils.createByteBuffer(SIZEOF);
+        var container = BufferUtils.createByteBuffer(SIZEOF);
         return new MSDFGenVector2(memAddress(container), container);
     }
 
@@ -156,7 +155,7 @@ public class MSDFGenVector2 extends Struct<MSDFGenVector2> implements NativeReso
      * @param capacity the buffer capacity
      */
     public static MSDFGenVector2.Buffer create(int capacity) {
-        ByteBuffer container = __create(capacity, SIZEOF);
+        var container = __create(capacity, SIZEOF);
         return new Buffer(memAddress(container), container, -1, 0, capacity, capacity);
     }
 
@@ -215,9 +214,9 @@ public class MSDFGenVector2 extends Struct<MSDFGenVector2> implements NativeReso
 
     // -----------------------------------
 
-    /** Unsafe version of {@link #x}. */
+    /** Unsafe version of {@link #x() x}. */
     public static double nx(long struct) { return memGetDouble(struct + MSDFGenVector2.X); }
-    /** Unsafe version of {@link #y}. */
+    /** Unsafe version of {@link #y() y}. */
     public static double ny(long struct) { return memGetDouble(struct + MSDFGenVector2.Y); }
 
     /** Unsafe version of {@link #x(double) x}. */

@@ -10,7 +10,6 @@ import java.nio.*;
 import org.lwjgl.system.*;
 
 import static org.lwjgl.system.Checks.*;
-import static org.lwjgl.system.JNI.*;
 import static org.lwjgl.system.MemoryStack.*;
 import static org.lwjgl.system.MemoryUtil.*;
 
@@ -66,10 +65,11 @@ public class GL33C extends GL32C {
 
     /** {@code void glBindFragDataLocationIndexed(GLuint program, GLuint colorNumber, GLuint index, GLchar const * name)} */
     public static void glBindFragDataLocationIndexed(@NativeType("GLuint") int program, @NativeType("GLuint") int colorNumber, @NativeType("GLuint") int index, @NativeType("GLchar const *") CharSequence name) {
-        MemoryStack stack = stackGet(); int stackPointer = stack.getPointer();
+        var stack = stackGet();
+        var stackPointer = stack.getPointer();
         try {
             stack.nASCII(name, true);
-            long nameEncoded = stack.getPointerAddress();
+            var nameEncoded = stack.getPointerAddress();
             nglBindFragDataLocationIndexed(program, colorNumber, index, nameEncoded);
         } finally {
             stack.setPointer(stackPointer);
@@ -82,8 +82,7 @@ public class GL33C extends GL32C {
     public static native int nglGetFragDataIndex(int program, long name);
 
     /** {@code GLint glGetFragDataIndex(GLuint program, GLchar const * name)} */
-    @NativeType("GLint")
-    public static int glGetFragDataIndex(@NativeType("GLuint") int program, @NativeType("GLchar const *") ByteBuffer name) {
+    public static @NativeType("GLint") int glGetFragDataIndex(@NativeType("GLuint") int program, @NativeType("GLchar const *") ByteBuffer name) {
         if (CHECKS) {
             checkNT1(name);
         }
@@ -91,12 +90,12 @@ public class GL33C extends GL32C {
     }
 
     /** {@code GLint glGetFragDataIndex(GLuint program, GLchar const * name)} */
-    @NativeType("GLint")
-    public static int glGetFragDataIndex(@NativeType("GLuint") int program, @NativeType("GLchar const *") CharSequence name) {
-        MemoryStack stack = stackGet(); int stackPointer = stack.getPointer();
+    public static @NativeType("GLint") int glGetFragDataIndex(@NativeType("GLuint") int program, @NativeType("GLchar const *") CharSequence name) {
+        var stack = stackGet();
+        var stackPointer = stack.getPointer();
         try {
             stack.nASCII(name, true);
-            long nameEncoded = stack.getPointerAddress();
+            var nameEncoded = stack.getPointerAddress();
             return nglGetFragDataIndex(program, nameEncoded);
         } finally {
             stack.setPointer(stackPointer);
@@ -114,11 +113,11 @@ public class GL33C extends GL32C {
     }
 
     /** {@code void glGenSamplers(GLsizei count, GLuint * samplers)} */
-    @NativeType("void")
-    public static int glGenSamplers() {
-        MemoryStack stack = stackGet(); int stackPointer = stack.getPointer();
+    public static @NativeType("void") int glGenSamplers() {
+        var stack = stackGet();
+        var stackPointer = stack.getPointer();
         try {
-            IntBuffer samplers = stack.callocInt(1);
+            var samplers = stack.callocInt(1);
             nglGenSamplers(1, memAddress(samplers));
             return samplers.get(0);
         } finally {
@@ -138,9 +137,10 @@ public class GL33C extends GL32C {
 
     /** {@code void glDeleteSamplers(GLsizei count, GLuint const * samplers)} */
     public static void glDeleteSamplers(@NativeType("GLuint const *") int sampler) {
-        MemoryStack stack = stackGet(); int stackPointer = stack.getPointer();
+        var stack = stackGet();
+        var stackPointer = stack.getPointer();
         try {
-            IntBuffer samplers = stack.ints(sampler);
+            var samplers = stack.ints(sampler);
             nglDeleteSamplers(1, memAddress(samplers));
         } finally {
             stack.setPointer(stackPointer);
@@ -150,8 +150,7 @@ public class GL33C extends GL32C {
     // --- [ glIsSampler ] ---
 
     /** {@code GLboolean glIsSampler(GLuint sampler)} */
-    @NativeType("GLboolean")
-    public static native boolean glIsSampler(@NativeType("GLuint") int sampler);
+    public static native @NativeType("GLboolean") boolean glIsSampler(@NativeType("GLuint") int sampler);
 
     // --- [ glBindSampler ] ---
 
@@ -234,11 +233,11 @@ public class GL33C extends GL32C {
     }
 
     /** {@code void glGetSamplerParameteriv(GLuint sampler, GLenum pname, GLint * params)} */
-    @NativeType("void")
-    public static int glGetSamplerParameteri(@NativeType("GLuint") int sampler, @NativeType("GLenum") int pname) {
-        MemoryStack stack = stackGet(); int stackPointer = stack.getPointer();
+    public static @NativeType("void") int glGetSamplerParameteri(@NativeType("GLuint") int sampler, @NativeType("GLenum") int pname) {
+        var stack = stackGet();
+        var stackPointer = stack.getPointer();
         try {
-            IntBuffer params = stack.callocInt(1);
+            var params = stack.callocInt(1);
             nglGetSamplerParameteriv(sampler, pname, memAddress(params));
             return params.get(0);
         } finally {
@@ -260,11 +259,11 @@ public class GL33C extends GL32C {
     }
 
     /** {@code void glGetSamplerParameterfv(GLuint sampler, GLenum pname, GLfloat * params)} */
-    @NativeType("void")
-    public static float glGetSamplerParameterf(@NativeType("GLuint") int sampler, @NativeType("GLenum") int pname) {
-        MemoryStack stack = stackGet(); int stackPointer = stack.getPointer();
+    public static @NativeType("void") float glGetSamplerParameterf(@NativeType("GLuint") int sampler, @NativeType("GLenum") int pname) {
+        var stack = stackGet();
+        var stackPointer = stack.getPointer();
         try {
-            FloatBuffer params = stack.callocFloat(1);
+            var params = stack.callocFloat(1);
             nglGetSamplerParameterfv(sampler, pname, memAddress(params));
             return params.get(0);
         } finally {
@@ -286,11 +285,11 @@ public class GL33C extends GL32C {
     }
 
     /** {@code void glGetSamplerParameterIiv(GLuint sampler, GLenum pname, GLint * params)} */
-    @NativeType("void")
-    public static int glGetSamplerParameterIi(@NativeType("GLuint") int sampler, @NativeType("GLenum") int pname) {
-        MemoryStack stack = stackGet(); int stackPointer = stack.getPointer();
+    public static @NativeType("void") int glGetSamplerParameterIi(@NativeType("GLuint") int sampler, @NativeType("GLenum") int pname) {
+        var stack = stackGet();
+        var stackPointer = stack.getPointer();
         try {
-            IntBuffer params = stack.callocInt(1);
+            var params = stack.callocInt(1);
             nglGetSamplerParameterIiv(sampler, pname, memAddress(params));
             return params.get(0);
         } finally {
@@ -312,11 +311,11 @@ public class GL33C extends GL32C {
     }
 
     /** {@code void glGetSamplerParameterIuiv(GLuint sampler, GLenum pname, GLuint * params)} */
-    @NativeType("void")
-    public static int glGetSamplerParameterIui(@NativeType("GLuint") int sampler, @NativeType("GLenum") int pname) {
-        MemoryStack stack = stackGet(); int stackPointer = stack.getPointer();
+    public static @NativeType("void") int glGetSamplerParameterIui(@NativeType("GLuint") int sampler, @NativeType("GLenum") int pname) {
+        var stack = stackGet();
+        var stackPointer = stack.getPointer();
         try {
-            IntBuffer params = stack.callocInt(1);
+            var params = stack.callocInt(1);
             nglGetSamplerParameterIuiv(sampler, pname, memAddress(params));
             return params.get(0);
         } finally {
@@ -348,11 +347,11 @@ public class GL33C extends GL32C {
     }
 
     /** {@code void glGetQueryObjecti64v(GLuint id, GLenum pname, GLint64 * params)} */
-    @NativeType("void")
-    public static long glGetQueryObjecti64(@NativeType("GLuint") int id, @NativeType("GLenum") int pname) {
-        MemoryStack stack = stackGet(); int stackPointer = stack.getPointer();
+    public static @NativeType("void") long glGetQueryObjecti64(@NativeType("GLuint") int id, @NativeType("GLenum") int pname) {
+        var stack = stackGet();
+        var stackPointer = stack.getPointer();
         try {
-            LongBuffer params = stack.callocLong(1);
+            var params = stack.callocLong(1);
             nglGetQueryObjecti64v(id, pname, memAddress(params));
             return params.get(0);
         } finally {
@@ -379,11 +378,11 @@ public class GL33C extends GL32C {
     }
 
     /** {@code void glGetQueryObjectui64v(GLuint id, GLenum pname, GLuint64 * params)} */
-    @NativeType("void")
-    public static long glGetQueryObjectui64(@NativeType("GLuint") int id, @NativeType("GLenum") int pname) {
-        MemoryStack stack = stackGet(); int stackPointer = stack.getPointer();
+    public static @NativeType("void") long glGetQueryObjectui64(@NativeType("GLuint") int id, @NativeType("GLenum") int pname) {
+        var stack = stackGet();
+        var stackPointer = stack.getPointer();
         try {
-            LongBuffer params = stack.callocLong(1);
+            var params = stack.callocLong(1);
             nglGetQueryObjectui64v(id, pname, memAddress(params));
             return params.get(0);
         } finally {
@@ -466,164 +465,6 @@ public class GL33C extends GL32C {
             check(value, 1);
         }
         nglVertexAttribP4uiv(index, type, normalized, memAddress(value));
-    }
-
-    /** {@code void glGenSamplers(GLsizei count, GLuint * samplers)} */
-    public static void glGenSamplers(@NativeType("GLuint *") int[] samplers) {
-        long __functionAddress = GL.getICD().glGenSamplers;
-        if (CHECKS) {
-            check(__functionAddress);
-        }
-        callPV(samplers.length, samplers, __functionAddress);
-    }
-
-    /** {@code void glDeleteSamplers(GLsizei count, GLuint const * samplers)} */
-    public static void glDeleteSamplers(@NativeType("GLuint const *") int[] samplers) {
-        long __functionAddress = GL.getICD().glDeleteSamplers;
-        if (CHECKS) {
-            check(__functionAddress);
-        }
-        callPV(samplers.length, samplers, __functionAddress);
-    }
-
-    /** {@code void glSamplerParameteriv(GLuint sampler, GLenum pname, GLint const * params)} */
-    public static void glSamplerParameteriv(@NativeType("GLuint") int sampler, @NativeType("GLenum") int pname, @NativeType("GLint const *") int[] params) {
-        long __functionAddress = GL.getICD().glSamplerParameteriv;
-        if (CHECKS) {
-            check(__functionAddress);
-            check(params, 1);
-        }
-        callPV(sampler, pname, params, __functionAddress);
-    }
-
-    /** {@code void glSamplerParameterfv(GLuint sampler, GLenum pname, GLfloat const * params)} */
-    public static void glSamplerParameterfv(@NativeType("GLuint") int sampler, @NativeType("GLenum") int pname, @NativeType("GLfloat const *") float[] params) {
-        long __functionAddress = GL.getICD().glSamplerParameterfv;
-        if (CHECKS) {
-            check(__functionAddress);
-            check(params, 1);
-        }
-        callPV(sampler, pname, params, __functionAddress);
-    }
-
-    /** {@code void glSamplerParameterIiv(GLuint sampler, GLenum pname, GLint const * params)} */
-    public static void glSamplerParameterIiv(@NativeType("GLuint") int sampler, @NativeType("GLenum") int pname, @NativeType("GLint const *") int[] params) {
-        long __functionAddress = GL.getICD().glSamplerParameterIiv;
-        if (CHECKS) {
-            check(__functionAddress);
-            check(params, 1);
-        }
-        callPV(sampler, pname, params, __functionAddress);
-    }
-
-    /** {@code void glSamplerParameterIuiv(GLuint sampler, GLenum pname, GLuint const * params)} */
-    public static void glSamplerParameterIuiv(@NativeType("GLuint") int sampler, @NativeType("GLenum") int pname, @NativeType("GLuint const *") int[] params) {
-        long __functionAddress = GL.getICD().glSamplerParameterIuiv;
-        if (CHECKS) {
-            check(__functionAddress);
-            check(params, 1);
-        }
-        callPV(sampler, pname, params, __functionAddress);
-    }
-
-    /** {@code void glGetSamplerParameteriv(GLuint sampler, GLenum pname, GLint * params)} */
-    public static void glGetSamplerParameteriv(@NativeType("GLuint") int sampler, @NativeType("GLenum") int pname, @NativeType("GLint *") int[] params) {
-        long __functionAddress = GL.getICD().glGetSamplerParameteriv;
-        if (CHECKS) {
-            check(__functionAddress);
-            check(params, 1);
-        }
-        callPV(sampler, pname, params, __functionAddress);
-    }
-
-    /** {@code void glGetSamplerParameterfv(GLuint sampler, GLenum pname, GLfloat * params)} */
-    public static void glGetSamplerParameterfv(@NativeType("GLuint") int sampler, @NativeType("GLenum") int pname, @NativeType("GLfloat *") float[] params) {
-        long __functionAddress = GL.getICD().glGetSamplerParameterfv;
-        if (CHECKS) {
-            check(__functionAddress);
-            check(params, 1);
-        }
-        callPV(sampler, pname, params, __functionAddress);
-    }
-
-    /** {@code void glGetSamplerParameterIiv(GLuint sampler, GLenum pname, GLint * params)} */
-    public static void glGetSamplerParameterIiv(@NativeType("GLuint") int sampler, @NativeType("GLenum") int pname, @NativeType("GLint *") int[] params) {
-        long __functionAddress = GL.getICD().glGetSamplerParameterIiv;
-        if (CHECKS) {
-            check(__functionAddress);
-            check(params, 1);
-        }
-        callPV(sampler, pname, params, __functionAddress);
-    }
-
-    /** {@code void glGetSamplerParameterIuiv(GLuint sampler, GLenum pname, GLuint * params)} */
-    public static void glGetSamplerParameterIuiv(@NativeType("GLuint") int sampler, @NativeType("GLenum") int pname, @NativeType("GLuint *") int[] params) {
-        long __functionAddress = GL.getICD().glGetSamplerParameterIuiv;
-        if (CHECKS) {
-            check(__functionAddress);
-            check(params, 1);
-        }
-        callPV(sampler, pname, params, __functionAddress);
-    }
-
-    /** {@code void glGetQueryObjecti64v(GLuint id, GLenum pname, GLint64 * params)} */
-    public static void glGetQueryObjecti64v(@NativeType("GLuint") int id, @NativeType("GLenum") int pname, @NativeType("GLint64 *") long[] params) {
-        long __functionAddress = GL.getICD().glGetQueryObjecti64v;
-        if (CHECKS) {
-            check(__functionAddress);
-            check(params, 1);
-        }
-        callPV(id, pname, params, __functionAddress);
-    }
-
-    /** {@code void glGetQueryObjectui64v(GLuint id, GLenum pname, GLuint64 * params)} */
-    public static void glGetQueryObjectui64v(@NativeType("GLuint") int id, @NativeType("GLenum") int pname, @NativeType("GLuint64 *") long[] params) {
-        long __functionAddress = GL.getICD().glGetQueryObjectui64v;
-        if (CHECKS) {
-            check(__functionAddress);
-            check(params, 1);
-        }
-        callPV(id, pname, params, __functionAddress);
-    }
-
-    /** {@code void glVertexAttribP1uiv(GLuint index, GLenum type, GLboolean normalized, GLuint const * value)} */
-    public static void glVertexAttribP1uiv(@NativeType("GLuint") int index, @NativeType("GLenum") int type, @NativeType("GLboolean") boolean normalized, @NativeType("GLuint const *") int[] value) {
-        long __functionAddress = GL.getICD().glVertexAttribP1uiv;
-        if (CHECKS) {
-            check(__functionAddress);
-            check(value, 1);
-        }
-        callPV(index, type, normalized, value, __functionAddress);
-    }
-
-    /** {@code void glVertexAttribP2uiv(GLuint index, GLenum type, GLboolean normalized, GLuint const * value)} */
-    public static void glVertexAttribP2uiv(@NativeType("GLuint") int index, @NativeType("GLenum") int type, @NativeType("GLboolean") boolean normalized, @NativeType("GLuint const *") int[] value) {
-        long __functionAddress = GL.getICD().glVertexAttribP2uiv;
-        if (CHECKS) {
-            check(__functionAddress);
-            check(value, 1);
-        }
-        callPV(index, type, normalized, value, __functionAddress);
-    }
-
-    /** {@code void glVertexAttribP3uiv(GLuint index, GLenum type, GLboolean normalized, GLuint const * value)} */
-    public static void glVertexAttribP3uiv(@NativeType("GLuint") int index, @NativeType("GLenum") int type, @NativeType("GLboolean") boolean normalized, @NativeType("GLuint const *") int[] value) {
-        long __functionAddress = GL.getICD().glVertexAttribP3uiv;
-        if (CHECKS) {
-            check(__functionAddress);
-            check(value, 1);
-        }
-        callPV(index, type, normalized, value, __functionAddress);
-    }
-
-    /** {@code void glVertexAttribP4uiv(GLuint index, GLenum type, GLboolean normalized, GLuint const * value)} */
-    public static void glVertexAttribP4uiv(@NativeType("GLuint") int index, @NativeType("GLenum") int type, @NativeType("GLboolean") boolean normalized, @NativeType("GLuint const *") int[] value) {
-        long __functionAddress = GL.getICD().glVertexAttribP4uiv;
-        if (CHECKS) {
-            check(__functionAddress);
-            check(value, 1);
-        }
-        callPV(index, type, normalized, value, __functionAddress);
     }
 
 }

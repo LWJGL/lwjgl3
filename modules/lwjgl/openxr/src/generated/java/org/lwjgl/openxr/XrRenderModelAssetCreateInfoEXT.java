@@ -13,7 +13,6 @@ import org.lwjgl.*;
 import org.lwjgl.system.*;
 
 import static org.lwjgl.system.MemoryUtil.*;
-import static org.lwjgl.system.MemoryStack.*;
 
 /**
  * <pre><code>
@@ -40,7 +39,7 @@ public class XrRenderModelAssetCreateInfoEXT extends Struct<XrRenderModelAssetCr
     static {
         XrUuidEXT.createSafe(NULL);
 
-        Layout layout = __struct(
+        var layout = __struct(
             __member(4),
             __member(POINTER_SIZE),
             __member(XrUuidEXT.SIZEOF, XrUuidEXT.ALIGNOF)
@@ -70,18 +69,17 @@ public class XrRenderModelAssetCreateInfoEXT extends Struct<XrRenderModelAssetCr
      * <p>The created instance holds a strong reference to the container object.</p>
      */
     public XrRenderModelAssetCreateInfoEXT(ByteBuffer container) {
-        super(memAddress(container), __checkContainer(container, SIZEOF));
+        __checkContainer(container, SIZEOF);
+        super(memAddress(container), container);
     }
 
     @Override
     public int sizeof() { return SIZEOF; }
 
     /** @return the value of the {@code type} field. */
-    @NativeType("XrStructureType")
-    public int type() { return ntype(address()); }
+    public @NativeType("XrStructureType") int type() { return ntype(address()); }
     /** @return the value of the {@code next} field. */
-    @NativeType("void const *")
-    public long next() { return nnext(address()); }
+    public @NativeType("void const *") long next() { return nnext(address()); }
     /** @return a {@link XrUuidEXT} view of the {@code cacheId} field. */
     public XrUuidEXT cacheId() { return ncacheId(address()); }
 
@@ -105,7 +103,6 @@ public class XrRenderModelAssetCreateInfoEXT extends Struct<XrRenderModelAssetCr
         type(type);
         next(next);
         cacheId(cacheId);
-
         return this;
     }
 
@@ -135,7 +132,7 @@ public class XrRenderModelAssetCreateInfoEXT extends Struct<XrRenderModelAssetCr
 
     /** Returns a new {@code XrRenderModelAssetCreateInfoEXT} instance allocated with {@link BufferUtils}. */
     public static XrRenderModelAssetCreateInfoEXT create() {
-        ByteBuffer container = BufferUtils.createByteBuffer(SIZEOF);
+        var container = BufferUtils.createByteBuffer(SIZEOF);
         return new XrRenderModelAssetCreateInfoEXT(memAddress(container), container);
     }
 
@@ -173,7 +170,7 @@ public class XrRenderModelAssetCreateInfoEXT extends Struct<XrRenderModelAssetCr
      * @param capacity the buffer capacity
      */
     public static XrRenderModelAssetCreateInfoEXT.Buffer create(int capacity) {
-        ByteBuffer container = __create(capacity, SIZEOF);
+        var container = __create(capacity, SIZEOF);
         return new Buffer(memAddress(container), container, -1, 0, capacity, capacity);
     }
 
@@ -232,11 +229,11 @@ public class XrRenderModelAssetCreateInfoEXT extends Struct<XrRenderModelAssetCr
 
     // -----------------------------------
 
-    /** Unsafe version of {@link #type}. */
+    /** Unsafe version of {@link #type() type}. */
     public static int ntype(long struct) { return memGetInt(struct + XrRenderModelAssetCreateInfoEXT.TYPE); }
-    /** Unsafe version of {@link #next}. */
+    /** Unsafe version of {@link #next() next}. */
     public static long nnext(long struct) { return memGetAddress(struct + XrRenderModelAssetCreateInfoEXT.NEXT); }
-    /** Unsafe version of {@link #cacheId}. */
+    /** Unsafe version of {@link #cacheId() cacheId}. */
     public static XrUuidEXT ncacheId(long struct) { return XrUuidEXT.create(struct + XrRenderModelAssetCreateInfoEXT.CACHEID); }
 
     /** Unsafe version of {@link #type(int) type}. */
@@ -290,11 +287,9 @@ public class XrRenderModelAssetCreateInfoEXT extends Struct<XrRenderModelAssetCr
         }
 
         /** @return the value of the {@code type} field. */
-        @NativeType("XrStructureType")
-        public int type() { return XrRenderModelAssetCreateInfoEXT.ntype(address()); }
+        public @NativeType("XrStructureType") int type() { return XrRenderModelAssetCreateInfoEXT.ntype(address()); }
         /** @return the value of the {@code next} field. */
-        @NativeType("void const *")
-        public long next() { return XrRenderModelAssetCreateInfoEXT.nnext(address()); }
+        public @NativeType("void const *") long next() { return XrRenderModelAssetCreateInfoEXT.nnext(address()); }
         /** @return a {@link XrUuidEXT} view of the {@code cacheId} field. */
         public XrUuidEXT cacheId() { return XrRenderModelAssetCreateInfoEXT.ncacheId(address()); }
 

@@ -34,7 +34,7 @@ public class FT_Prop_IncreaseXHeight extends Struct<FT_Prop_IncreaseXHeight> {
         LIMIT;
 
     static {
-        Layout layout = __struct(
+        var layout = __struct(
             __member(POINTER_SIZE),
             __member(4)
         );
@@ -62,7 +62,8 @@ public class FT_Prop_IncreaseXHeight extends Struct<FT_Prop_IncreaseXHeight> {
      * <p>The created instance holds a strong reference to the container object.</p>
      */
     public FT_Prop_IncreaseXHeight(ByteBuffer container) {
-        super(memAddress(container), __checkContainer(container, SIZEOF));
+        __checkContainer(container, SIZEOF);
+        super(memAddress(container), container);
     }
 
     @Override
@@ -71,8 +72,7 @@ public class FT_Prop_IncreaseXHeight extends Struct<FT_Prop_IncreaseXHeight> {
     /** @return a {@link FT_Face} view of the struct pointed to by the {@code face} field. */
     public FT_Face face() { return nface(address()); }
     /** @return the value of the {@code limit} field. */
-    @NativeType("FT_UInt")
-    public int limit$() { return nlimit$(address()); }
+    public @NativeType("FT_UInt") int limit$() { return nlimit$(address()); }
 
     // -----------------------------------
 
@@ -103,9 +103,9 @@ public class FT_Prop_IncreaseXHeight extends Struct<FT_Prop_IncreaseXHeight> {
 
     // -----------------------------------
 
-    /** Unsafe version of {@link #face}. */
+    /** Unsafe version of {@link #face() face}. */
     public static FT_Face nface(long struct) { return FT_Face.create(memGetAddress(struct + FT_Prop_IncreaseXHeight.FACE)); }
-    /** Unsafe version of {@link #limit$}. */
+    /** Unsafe version of {@link #limit$() limit$}. */
     public static int nlimit$(long struct) { return memGetInt(struct + FT_Prop_IncreaseXHeight.LIMIT); }
 
     // -----------------------------------
@@ -154,8 +154,7 @@ public class FT_Prop_IncreaseXHeight extends Struct<FT_Prop_IncreaseXHeight> {
         /** @return a {@link FT_Face} view of the struct pointed to by the {@code face} field. */
         public FT_Face face() { return FT_Prop_IncreaseXHeight.nface(address()); }
         /** @return the value of the {@code limit} field. */
-        @NativeType("FT_UInt")
-        public int limit$() { return FT_Prop_IncreaseXHeight.nlimit$(address()); }
+        public @NativeType("FT_UInt") int limit$() { return FT_Prop_IncreaseXHeight.nlimit$(address()); }
 
     }
 

@@ -13,7 +13,6 @@ import org.lwjgl.*;
 import org.lwjgl.system.*;
 
 import static org.lwjgl.system.MemoryUtil.*;
-import static org.lwjgl.system.MemoryStack.*;
 
 /**
  * <pre>{@code
@@ -38,7 +37,7 @@ public class VkQueryPoolVideoEncodeFeedbackCreateInfoKHR extends Struct<VkQueryP
         ENCODEFEEDBACKFLAGS;
 
     static {
-        Layout layout = __struct(
+        var layout = __struct(
             __member(4),
             __member(POINTER_SIZE),
             __member(4)
@@ -68,21 +67,19 @@ public class VkQueryPoolVideoEncodeFeedbackCreateInfoKHR extends Struct<VkQueryP
      * <p>The created instance holds a strong reference to the container object.</p>
      */
     public VkQueryPoolVideoEncodeFeedbackCreateInfoKHR(ByteBuffer container) {
-        super(memAddress(container), __checkContainer(container, SIZEOF));
+        __checkContainer(container, SIZEOF);
+        super(memAddress(container), container);
     }
 
     @Override
     public int sizeof() { return SIZEOF; }
 
     /** @return the value of the {@code sType} field. */
-    @NativeType("VkStructureType")
-    public int sType() { return nsType(address()); }
+    public @NativeType("VkStructureType") int sType() { return nsType(address()); }
     /** @return the value of the {@code pNext} field. */
-    @NativeType("void const *")
-    public long pNext() { return npNext(address()); }
+    public @NativeType("void const *") long pNext() { return npNext(address()); }
     /** @return the value of the {@code encodeFeedbackFlags} field. */
-    @NativeType("VkVideoEncodeFeedbackFlagsKHR")
-    public int encodeFeedbackFlags() { return nencodeFeedbackFlags(address()); }
+    public @NativeType("VkVideoEncodeFeedbackFlagsKHR") int encodeFeedbackFlags() { return nencodeFeedbackFlags(address()); }
 
     /** Sets the specified value to the {@code sType} field. */
     public VkQueryPoolVideoEncodeFeedbackCreateInfoKHR sType(@NativeType("VkStructureType") int value) { nsType(address(), value); return this; }
@@ -102,7 +99,6 @@ public class VkQueryPoolVideoEncodeFeedbackCreateInfoKHR extends Struct<VkQueryP
         sType(sType);
         pNext(pNext);
         encodeFeedbackFlags(encodeFeedbackFlags);
-
         return this;
     }
 
@@ -132,7 +128,7 @@ public class VkQueryPoolVideoEncodeFeedbackCreateInfoKHR extends Struct<VkQueryP
 
     /** Returns a new {@code VkQueryPoolVideoEncodeFeedbackCreateInfoKHR} instance allocated with {@link BufferUtils}. */
     public static VkQueryPoolVideoEncodeFeedbackCreateInfoKHR create() {
-        ByteBuffer container = BufferUtils.createByteBuffer(SIZEOF);
+        var container = BufferUtils.createByteBuffer(SIZEOF);
         return new VkQueryPoolVideoEncodeFeedbackCreateInfoKHR(memAddress(container), container);
     }
 
@@ -170,7 +166,7 @@ public class VkQueryPoolVideoEncodeFeedbackCreateInfoKHR extends Struct<VkQueryP
      * @param capacity the buffer capacity
      */
     public static VkQueryPoolVideoEncodeFeedbackCreateInfoKHR.Buffer create(int capacity) {
-        ByteBuffer container = __create(capacity, SIZEOF);
+        var container = __create(capacity, SIZEOF);
         return new Buffer(memAddress(container), container, -1, 0, capacity, capacity);
     }
 
@@ -229,11 +225,11 @@ public class VkQueryPoolVideoEncodeFeedbackCreateInfoKHR extends Struct<VkQueryP
 
     // -----------------------------------
 
-    /** Unsafe version of {@link #sType}. */
+    /** Unsafe version of {@link #sType() sType}. */
     public static int nsType(long struct) { return memGetInt(struct + VkQueryPoolVideoEncodeFeedbackCreateInfoKHR.STYPE); }
-    /** Unsafe version of {@link #pNext}. */
+    /** Unsafe version of {@link #pNext() pNext}. */
     public static long npNext(long struct) { return memGetAddress(struct + VkQueryPoolVideoEncodeFeedbackCreateInfoKHR.PNEXT); }
-    /** Unsafe version of {@link #encodeFeedbackFlags}. */
+    /** Unsafe version of {@link #encodeFeedbackFlags() encodeFeedbackFlags}. */
     public static int nencodeFeedbackFlags(long struct) { return memGetInt(struct + VkQueryPoolVideoEncodeFeedbackCreateInfoKHR.ENCODEFEEDBACKFLAGS); }
 
     /** Unsafe version of {@link #sType(int) sType}. */
@@ -287,14 +283,11 @@ public class VkQueryPoolVideoEncodeFeedbackCreateInfoKHR extends Struct<VkQueryP
         }
 
         /** @return the value of the {@code sType} field. */
-        @NativeType("VkStructureType")
-        public int sType() { return VkQueryPoolVideoEncodeFeedbackCreateInfoKHR.nsType(address()); }
+        public @NativeType("VkStructureType") int sType() { return VkQueryPoolVideoEncodeFeedbackCreateInfoKHR.nsType(address()); }
         /** @return the value of the {@code pNext} field. */
-        @NativeType("void const *")
-        public long pNext() { return VkQueryPoolVideoEncodeFeedbackCreateInfoKHR.npNext(address()); }
+        public @NativeType("void const *") long pNext() { return VkQueryPoolVideoEncodeFeedbackCreateInfoKHR.npNext(address()); }
         /** @return the value of the {@code encodeFeedbackFlags} field. */
-        @NativeType("VkVideoEncodeFeedbackFlagsKHR")
-        public int encodeFeedbackFlags() { return VkQueryPoolVideoEncodeFeedbackCreateInfoKHR.nencodeFeedbackFlags(address()); }
+        public @NativeType("VkVideoEncodeFeedbackFlagsKHR") int encodeFeedbackFlags() { return VkQueryPoolVideoEncodeFeedbackCreateInfoKHR.nencodeFeedbackFlags(address()); }
 
         /** Sets the specified value to the {@code sType} field. */
         public VkQueryPoolVideoEncodeFeedbackCreateInfoKHR.Buffer sType(@NativeType("VkStructureType") int value) { VkQueryPoolVideoEncodeFeedbackCreateInfoKHR.nsType(address(), value); return this; }

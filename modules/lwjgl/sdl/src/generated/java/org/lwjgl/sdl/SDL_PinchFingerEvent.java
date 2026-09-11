@@ -13,7 +13,6 @@ import org.lwjgl.*;
 import org.lwjgl.system.*;
 
 import static org.lwjgl.system.MemoryUtil.*;
-import static org.lwjgl.system.MemoryStack.*;
 
 /**
  * <pre>{@code
@@ -42,7 +41,7 @@ public class SDL_PinchFingerEvent extends Struct<SDL_PinchFingerEvent> implement
         WINDOWID;
 
     static {
-        Layout layout = __struct(
+        var layout = __struct(
             __member(4),
             __member(4),
             __member(8),
@@ -76,23 +75,21 @@ public class SDL_PinchFingerEvent extends Struct<SDL_PinchFingerEvent> implement
      * <p>The created instance holds a strong reference to the container object.</p>
      */
     public SDL_PinchFingerEvent(ByteBuffer container) {
-        super(memAddress(container), __checkContainer(container, SIZEOF));
+        __checkContainer(container, SIZEOF);
+        super(memAddress(container), container);
     }
 
     @Override
     public int sizeof() { return SIZEOF; }
 
     /** @return the value of the {@code type} field. */
-    @NativeType("SDL_EventType")
-    public int type() { return ntype(address()); }
+    public @NativeType("SDL_EventType") int type() { return ntype(address()); }
     /** @return the value of the {@code timestamp} field. */
-    @NativeType("Uint64")
-    public long timestamp() { return ntimestamp(address()); }
+    public @NativeType("Uint64") long timestamp() { return ntimestamp(address()); }
     /** @return the value of the {@code scale} field. */
     public float scale() { return nscale(address()); }
     /** @return the value of the {@code windowID} field. */
-    @NativeType("SDL_WindowID")
-    public int windowID() { return nwindowID(address()); }
+    public @NativeType("SDL_WindowID") int windowID() { return nwindowID(address()); }
 
     /** Sets the specified value to the {@code type} field. */
     public SDL_PinchFingerEvent type(@NativeType("SDL_EventType") int value) { ntype(address(), value); return this; }
@@ -114,7 +111,6 @@ public class SDL_PinchFingerEvent extends Struct<SDL_PinchFingerEvent> implement
         timestamp(timestamp);
         scale(scale);
         windowID(windowID);
-
         return this;
     }
 
@@ -144,7 +140,7 @@ public class SDL_PinchFingerEvent extends Struct<SDL_PinchFingerEvent> implement
 
     /** Returns a new {@code SDL_PinchFingerEvent} instance allocated with {@link BufferUtils}. */
     public static SDL_PinchFingerEvent create() {
-        ByteBuffer container = BufferUtils.createByteBuffer(SIZEOF);
+        var container = BufferUtils.createByteBuffer(SIZEOF);
         return new SDL_PinchFingerEvent(memAddress(container), container);
     }
 
@@ -182,7 +178,7 @@ public class SDL_PinchFingerEvent extends Struct<SDL_PinchFingerEvent> implement
      * @param capacity the buffer capacity
      */
     public static SDL_PinchFingerEvent.Buffer create(int capacity) {
-        ByteBuffer container = __create(capacity, SIZEOF);
+        var container = __create(capacity, SIZEOF);
         return new Buffer(memAddress(container), container, -1, 0, capacity, capacity);
     }
 
@@ -241,14 +237,14 @@ public class SDL_PinchFingerEvent extends Struct<SDL_PinchFingerEvent> implement
 
     // -----------------------------------
 
-    /** Unsafe version of {@link #type}. */
+    /** Unsafe version of {@link #type() type}. */
     public static int ntype(long struct) { return memGetInt(struct + SDL_PinchFingerEvent.TYPE); }
     static int nreserved(long struct) { return memGetInt(struct + SDL_PinchFingerEvent.RESERVED); }
-    /** Unsafe version of {@link #timestamp}. */
+    /** Unsafe version of {@link #timestamp() timestamp}. */
     public static long ntimestamp(long struct) { return memGetLong(struct + SDL_PinchFingerEvent.TIMESTAMP); }
-    /** Unsafe version of {@link #scale}. */
+    /** Unsafe version of {@link #scale() scale}. */
     public static float nscale(long struct) { return memGetFloat(struct + SDL_PinchFingerEvent.SCALE); }
-    /** Unsafe version of {@link #windowID}. */
+    /** Unsafe version of {@link #windowID() windowID}. */
     public static int nwindowID(long struct) { return memGetInt(struct + SDL_PinchFingerEvent.WINDOWID); }
 
     /** Unsafe version of {@link #type(int) type}. */
@@ -305,16 +301,13 @@ public class SDL_PinchFingerEvent extends Struct<SDL_PinchFingerEvent> implement
         }
 
         /** @return the value of the {@code type} field. */
-        @NativeType("SDL_EventType")
-        public int type() { return SDL_PinchFingerEvent.ntype(address()); }
+        public @NativeType("SDL_EventType") int type() { return SDL_PinchFingerEvent.ntype(address()); }
         /** @return the value of the {@code timestamp} field. */
-        @NativeType("Uint64")
-        public long timestamp() { return SDL_PinchFingerEvent.ntimestamp(address()); }
+        public @NativeType("Uint64") long timestamp() { return SDL_PinchFingerEvent.ntimestamp(address()); }
         /** @return the value of the {@code scale} field. */
         public float scale() { return SDL_PinchFingerEvent.nscale(address()); }
         /** @return the value of the {@code windowID} field. */
-        @NativeType("SDL_WindowID")
-        public int windowID() { return SDL_PinchFingerEvent.nwindowID(address()); }
+        public @NativeType("SDL_WindowID") int windowID() { return SDL_PinchFingerEvent.nwindowID(address()); }
 
         /** Sets the specified value to the {@code type} field. */
         public SDL_PinchFingerEvent.Buffer type(@NativeType("SDL_EventType") int value) { SDL_PinchFingerEvent.ntype(address(), value); return this; }

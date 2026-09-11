@@ -5,12 +5,22 @@
  */
 package org.lwjgl.vulkan;
 
-import org.lwjgl.system.*;
+import java.lang.foreign.*;
 
-import static org.lwjgl.system.Checks.*;
-import static org.lwjgl.system.JNI.*;
+import org.lwjgl.system.*;
+import org.lwjgl.system.ffm.*;
+
+import static org.lwjgl.system.ffm.FFM.*;
 
 public class EXTAttachmentFeedbackLoopDynamicState {
+
+    public static final Binding $ = ffmGenerate(Binding.class, VK.LIBRARY_CONFIG);
+
+    @FFMFunctionAddress
+    @FFMPrefix("vk")
+    public interface Binding {
+        void CmdSetAttachmentFeedbackLoopEnableEXT(MemorySegment __functionAddress, @FFMPointer long commandBuffer, @FFMUnsigned int aspectMask);
+    }
 
     public static final int VK_EXT_ATTACHMENT_FEEDBACK_LOOP_DYNAMIC_STATE_SPEC_VERSION = 1;
 
@@ -28,11 +38,8 @@ public class EXTAttachmentFeedbackLoopDynamicState {
 
     /** {@code void vkCmdSetAttachmentFeedbackLoopEnableEXT(VkCommandBuffer commandBuffer, VkImageAspectFlags aspectMask)} */
     public static void vkCmdSetAttachmentFeedbackLoopEnableEXT(VkCommandBuffer commandBuffer, @NativeType("VkImageAspectFlags") int aspectMask) {
-        long __functionAddress = commandBuffer.getCapabilities().vkCmdSetAttachmentFeedbackLoopEnableEXT;
-        if (CHECKS) {
-            check(__functionAddress);
-        }
-        callPV(commandBuffer.address(), aspectMask, __functionAddress);
+        var __functionAddress = commandBuffer.capabilities().vkCmdSetAttachmentFeedbackLoopEnableEXT;
+        $.CmdSetAttachmentFeedbackLoopEnableEXT(__functionAddress, commandBuffer.address(), aspectMask);
     }
 
 }

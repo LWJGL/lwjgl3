@@ -12,7 +12,6 @@ import java.nio.*;
 import org.lwjgl.system.*;
 
 import static org.lwjgl.system.Checks.*;
-import static org.lwjgl.system.JNI.*;
 import static org.lwjgl.system.MemoryUtil.*;
 
 public class EXTEGLImageStorage {
@@ -29,7 +28,7 @@ public class EXTEGLImageStorage {
     public static native void nglEGLImageTargetTexStorageEXT(int target, long image, long attrib_list);
 
     /** {@code void glEGLImageTargetTexStorageEXT(GLenum target, GLeglImageOES image, int const * attrib_list)} */
-    public static void glEGLImageTargetTexStorageEXT(@NativeType("GLenum") int target, @NativeType("GLeglImageOES") long image, @NativeType("int const *") @Nullable IntBuffer attrib_list) {
+    public static void glEGLImageTargetTexStorageEXT(@NativeType("GLenum") int target, @NativeType("GLeglImageOES") long image, @Nullable @NativeType("int const *") IntBuffer attrib_list) {
         if (CHECKS) {
             check(image);
             checkNTSafe(attrib_list);
@@ -43,34 +42,12 @@ public class EXTEGLImageStorage {
     public static native void nglEGLImageTargetTextureStorageEXT(int texture, long image, long attrib_list);
 
     /** {@code void glEGLImageTargetTextureStorageEXT(GLuint texture, GLeglImageOES image, int const * attrib_list)} */
-    public static void glEGLImageTargetTextureStorageEXT(@NativeType("GLuint") int texture, @NativeType("GLeglImageOES") long image, @NativeType("int const *") @Nullable IntBuffer attrib_list) {
+    public static void glEGLImageTargetTextureStorageEXT(@NativeType("GLuint") int texture, @NativeType("GLeglImageOES") long image, @Nullable @NativeType("int const *") IntBuffer attrib_list) {
         if (CHECKS) {
             check(image);
             checkNTSafe(attrib_list);
         }
         nglEGLImageTargetTextureStorageEXT(texture, image, memAddressSafe(attrib_list));
-    }
-
-    /** {@code void glEGLImageTargetTexStorageEXT(GLenum target, GLeglImageOES image, int const * attrib_list)} */
-    public static void glEGLImageTargetTexStorageEXT(@NativeType("GLenum") int target, @NativeType("GLeglImageOES") long image, @NativeType("int const *") int @Nullable [] attrib_list) {
-        long __functionAddress = GL.getICD().glEGLImageTargetTexStorageEXT;
-        if (CHECKS) {
-            check(__functionAddress);
-            check(image);
-            checkNTSafe(attrib_list);
-        }
-        callPPV(target, image, attrib_list, __functionAddress);
-    }
-
-    /** {@code void glEGLImageTargetTextureStorageEXT(GLuint texture, GLeglImageOES image, int const * attrib_list)} */
-    public static void glEGLImageTargetTextureStorageEXT(@NativeType("GLuint") int texture, @NativeType("GLeglImageOES") long image, @NativeType("int const *") int @Nullable [] attrib_list) {
-        long __functionAddress = GL.getICD().glEGLImageTargetTextureStorageEXT;
-        if (CHECKS) {
-            check(__functionAddress);
-            check(image);
-            checkNTSafe(attrib_list);
-        }
-        callPPV(texture, image, attrib_list, __functionAddress);
     }
 
 }

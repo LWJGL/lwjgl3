@@ -14,7 +14,6 @@ import org.lwjgl.system.*;
 
 import static org.lwjgl.system.Checks.*;
 import static org.lwjgl.system.MemoryUtil.*;
-import static org.lwjgl.system.MemoryStack.*;
 
 /**
  * <pre>{@code
@@ -37,7 +36,7 @@ public class SDL_DialogFileFilter extends Struct<SDL_DialogFileFilter> implement
         PATTERN;
 
     static {
-        Layout layout = __struct(
+        var layout = __struct(
             __member(POINTER_SIZE),
             __member(POINTER_SIZE)
         );
@@ -65,24 +64,21 @@ public class SDL_DialogFileFilter extends Struct<SDL_DialogFileFilter> implement
      * <p>The created instance holds a strong reference to the container object.</p>
      */
     public SDL_DialogFileFilter(ByteBuffer container) {
-        super(memAddress(container), __checkContainer(container, SIZEOF));
+        __checkContainer(container, SIZEOF);
+        super(memAddress(container), container);
     }
 
     @Override
     public int sizeof() { return SIZEOF; }
 
     /** @return a {@link ByteBuffer} view of the null-terminated string pointed to by the {@code name} field. */
-    @NativeType("char const *")
-    public ByteBuffer name() { return nname(address()); }
+    public @NativeType("char const *") ByteBuffer name() { return nname(address()); }
     /** @return the null-terminated string pointed to by the {@code name} field. */
-    @NativeType("char const *")
-    public String nameString() { return nnameString(address()); }
+    public @NativeType("char const *") String nameString() { return nnameString(address()); }
     /** @return a {@link ByteBuffer} view of the null-terminated string pointed to by the {@code pattern} field. */
-    @NativeType("char const *")
-    public ByteBuffer pattern() { return npattern(address()); }
+    public @NativeType("char const *") ByteBuffer pattern() { return npattern(address()); }
     /** @return the null-terminated string pointed to by the {@code pattern} field. */
-    @NativeType("char const *")
-    public String patternString() { return npatternString(address()); }
+    public @NativeType("char const *") String patternString() { return npatternString(address()); }
 
     /** Sets the address of the specified encoded string to the {@code name} field. */
     public SDL_DialogFileFilter name(@NativeType("char const *") ByteBuffer value) { nname(address(), value); return this; }
@@ -96,7 +92,6 @@ public class SDL_DialogFileFilter extends Struct<SDL_DialogFileFilter> implement
     ) {
         name(name);
         pattern(pattern);
-
         return this;
     }
 
@@ -126,7 +121,7 @@ public class SDL_DialogFileFilter extends Struct<SDL_DialogFileFilter> implement
 
     /** Returns a new {@code SDL_DialogFileFilter} instance allocated with {@link BufferUtils}. */
     public static SDL_DialogFileFilter create() {
-        ByteBuffer container = BufferUtils.createByteBuffer(SIZEOF);
+        var container = BufferUtils.createByteBuffer(SIZEOF);
         return new SDL_DialogFileFilter(memAddress(container), container);
     }
 
@@ -164,7 +159,7 @@ public class SDL_DialogFileFilter extends Struct<SDL_DialogFileFilter> implement
      * @param capacity the buffer capacity
      */
     public static SDL_DialogFileFilter.Buffer create(int capacity) {
-        ByteBuffer container = __create(capacity, SIZEOF);
+        var container = __create(capacity, SIZEOF);
         return new Buffer(memAddress(container), container, -1, 0, capacity, capacity);
     }
 
@@ -223,23 +218,27 @@ public class SDL_DialogFileFilter extends Struct<SDL_DialogFileFilter> implement
 
     // -----------------------------------
 
-    /** Unsafe version of {@link #name}. */
+    /** Unsafe version of {@link #name() name}. */
     public static ByteBuffer nname(long struct) { return memByteBufferNT1(memGetAddress(struct + SDL_DialogFileFilter.NAME)); }
-    /** Unsafe version of {@link #nameString}. */
+    /** Unsafe version of {@link #nameString() nameString}. */
     public static String nnameString(long struct) { return memUTF8(memGetAddress(struct + SDL_DialogFileFilter.NAME)); }
-    /** Unsafe version of {@link #pattern}. */
+    /** Unsafe version of {@link #pattern() pattern}. */
     public static ByteBuffer npattern(long struct) { return memByteBufferNT1(memGetAddress(struct + SDL_DialogFileFilter.PATTERN)); }
-    /** Unsafe version of {@link #patternString}. */
+    /** Unsafe version of {@link #patternString() patternString}. */
     public static String npatternString(long struct) { return memUTF8(memGetAddress(struct + SDL_DialogFileFilter.PATTERN)); }
 
     /** Unsafe version of {@link #name(ByteBuffer) name}. */
     public static void nname(long struct, ByteBuffer value) {
-        if (CHECKS) { checkNT1(value); }
+        if (CHECKS) {
+            checkNT1(value);
+        }
         memPutAddress(struct + SDL_DialogFileFilter.NAME, memAddress(value));
     }
     /** Unsafe version of {@link #pattern(ByteBuffer) pattern}. */
     public static void npattern(long struct, ByteBuffer value) {
-        if (CHECKS) { checkNT1(value); }
+        if (CHECKS) {
+            checkNT1(value);
+        }
         memPutAddress(struct + SDL_DialogFileFilter.PATTERN, memAddress(value));
     }
 
@@ -297,17 +296,13 @@ public class SDL_DialogFileFilter extends Struct<SDL_DialogFileFilter> implement
         }
 
         /** @return a {@link ByteBuffer} view of the null-terminated string pointed to by the {@code name} field. */
-        @NativeType("char const *")
-        public ByteBuffer name() { return SDL_DialogFileFilter.nname(address()); }
+        public @NativeType("char const *") ByteBuffer name() { return SDL_DialogFileFilter.nname(address()); }
         /** @return the null-terminated string pointed to by the {@code name} field. */
-        @NativeType("char const *")
-        public String nameString() { return SDL_DialogFileFilter.nnameString(address()); }
+        public @NativeType("char const *") String nameString() { return SDL_DialogFileFilter.nnameString(address()); }
         /** @return a {@link ByteBuffer} view of the null-terminated string pointed to by the {@code pattern} field. */
-        @NativeType("char const *")
-        public ByteBuffer pattern() { return SDL_DialogFileFilter.npattern(address()); }
+        public @NativeType("char const *") ByteBuffer pattern() { return SDL_DialogFileFilter.npattern(address()); }
         /** @return the null-terminated string pointed to by the {@code pattern} field. */
-        @NativeType("char const *")
-        public String patternString() { return SDL_DialogFileFilter.npatternString(address()); }
+        public @NativeType("char const *") String patternString() { return SDL_DialogFileFilter.npatternString(address()); }
 
         /** Sets the address of the specified encoded string to the {@code name} field. */
         public SDL_DialogFileFilter.Buffer name(@NativeType("char const *") ByteBuffer value) { SDL_DialogFileFilter.nname(address(), value); return this; }

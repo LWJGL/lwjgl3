@@ -6,50 +6,50 @@
 #include "common_tools.h"
 #include "opengles.h"
 
-typedef void (APIENTRY *glBlendBarrierPROC) (void);
-typedef void (APIENTRY *glCopyImageSubDataPROC) (jint, jint, jint, jint, jint, jint, jint, jint, jint, jint, jint, jint, jint, jint, jint);
-typedef void (APIENTRY *glDebugMessageControlPROC) (jint, jint, jint, jint, uintptr_t, jboolean);
-typedef void (APIENTRY *glDebugMessageInsertPROC) (jint, jint, jint, jint, jint, uintptr_t);
-typedef void (APIENTRY *glDebugMessageCallbackPROC) (uintptr_t, uintptr_t);
-typedef jint (APIENTRY *glGetDebugMessageLogPROC) (jint, jint, uintptr_t, uintptr_t, uintptr_t, uintptr_t, uintptr_t, uintptr_t);
-typedef void (APIENTRY *glGetPointervPROC) (jint, uintptr_t);
-typedef void (APIENTRY *glPushDebugGroupPROC) (jint, jint, jint, uintptr_t);
-typedef void (APIENTRY *glPopDebugGroupPROC) (void);
-typedef void (APIENTRY *glObjectLabelPROC) (jint, jint, jint, uintptr_t);
-typedef void (APIENTRY *glGetObjectLabelPROC) (jint, jint, jint, uintptr_t, uintptr_t);
-typedef void (APIENTRY *glObjectPtrLabelPROC) (uintptr_t, jint, uintptr_t);
-typedef void (APIENTRY *glGetObjectPtrLabelPROC) (uintptr_t, jint, uintptr_t, uintptr_t);
-typedef void (APIENTRY *glEnableiPROC) (jint, jint);
-typedef void (APIENTRY *glDisableiPROC) (jint, jint);
-typedef void (APIENTRY *glBlendEquationiPROC) (jint, jint);
-typedef void (APIENTRY *glBlendEquationSeparateiPROC) (jint, jint, jint);
-typedef void (APIENTRY *glBlendFunciPROC) (jint, jint, jint);
-typedef void (APIENTRY *glBlendFuncSeparateiPROC) (jint, jint, jint, jint, jint);
-typedef void (APIENTRY *glColorMaskiPROC) (jint, jboolean, jboolean, jboolean, jboolean);
-typedef jboolean (APIENTRY *glIsEnablediPROC) (jint, jint);
-typedef void (APIENTRY *glDrawElementsBaseVertexPROC) (jint, jint, jint, uintptr_t, jint);
-typedef void (APIENTRY *glDrawRangeElementsBaseVertexPROC) (jint, jint, jint, jint, jint, uintptr_t, jint);
-typedef void (APIENTRY *glDrawElementsInstancedBaseVertexPROC) (jint, jint, jint, uintptr_t, jint, jint);
-typedef void (APIENTRY *glFramebufferTexturePROC) (jint, jint, jint, jint);
-typedef void (APIENTRY *glPrimitiveBoundingBoxPROC) (jfloat, jfloat, jfloat, jfloat, jfloat, jfloat, jfloat, jfloat);
-typedef jint (APIENTRY *glGetGraphicsResetStatusPROC) (void);
-typedef void (APIENTRY *glReadnPixelsPROC) (jint, jint, jint, jint, jint, jint, jint, uintptr_t);
-typedef void (APIENTRY *glGetnUniformfvPROC) (jint, jint, jint, uintptr_t);
-typedef void (APIENTRY *glGetnUniformivPROC) (jint, jint, jint, uintptr_t);
-typedef void (APIENTRY *glGetnUniformuivPROC) (jint, jint, jint, uintptr_t);
-typedef void (APIENTRY *glMinSampleShadingPROC) (jfloat);
-typedef void (APIENTRY *glPatchParameteriPROC) (jint, jint);
-typedef void (APIENTRY *glTexParameterIivPROC) (jint, jint, uintptr_t);
-typedef void (APIENTRY *glTexParameterIuivPROC) (jint, jint, uintptr_t);
-typedef void (APIENTRY *glGetTexParameterIivPROC) (jint, jint, uintptr_t);
-typedef void (APIENTRY *glGetTexParameterIuivPROC) (jint, jint, uintptr_t);
-typedef void (APIENTRY *glSamplerParameterIivPROC) (jint, jint, uintptr_t);
-typedef void (APIENTRY *glSamplerParameterIuivPROC) (jint, jint, uintptr_t);
-typedef void (APIENTRY *glGetSamplerParameterIivPROC) (jint, jint, uintptr_t);
-typedef void (APIENTRY *glGetSamplerParameterIuivPROC) (jint, jint, uintptr_t);
-typedef void (APIENTRY *glTexBufferPROC) (jint, jint, jint);
-typedef void (APIENTRY *glTexBufferRangePROC) (jint, jint, jint, uintptr_t, uintptr_t);
-typedef void (APIENTRY *glTexStorage3DMultisamplePROC) (jint, jint, jint, jint, jint, jint, jboolean);
+typedef void (*glBlendBarrierPROC) (void);
+typedef void (*glCopyImageSubDataPROC) (jint, jint, jint, jint, jint, jint, jint, jint, jint, jint, jint, jint, jint, jint, jint);
+typedef void (*glDebugMessageControlPROC) (jint, jint, jint, jint, uintptr_t, jboolean);
+typedef void (*glDebugMessageInsertPROC) (jint, jint, jint, jint, jint, uintptr_t);
+typedef void (*glDebugMessageCallbackPROC) (uintptr_t, uintptr_t);
+typedef jint (*glGetDebugMessageLogPROC) (jint, jint, uintptr_t, uintptr_t, uintptr_t, uintptr_t, uintptr_t, uintptr_t);
+typedef void (*glGetPointervPROC) (jint, uintptr_t);
+typedef void (*glPushDebugGroupPROC) (jint, jint, jint, uintptr_t);
+typedef void (*glPopDebugGroupPROC) (void);
+typedef void (*glObjectLabelPROC) (jint, jint, jint, uintptr_t);
+typedef void (*glGetObjectLabelPROC) (jint, jint, jint, uintptr_t, uintptr_t);
+typedef void (*glObjectPtrLabelPROC) (uintptr_t, jint, uintptr_t);
+typedef void (*glGetObjectPtrLabelPROC) (uintptr_t, jint, uintptr_t, uintptr_t);
+typedef void (*glEnableiPROC) (jint, jint);
+typedef void (*glDisableiPROC) (jint, jint);
+typedef void (*glBlendEquationiPROC) (jint, jint);
+typedef void (*glBlendEquationSeparateiPROC) (jint, jint, jint);
+typedef void (*glBlendFunciPROC) (jint, jint, jint);
+typedef void (*glBlendFuncSeparateiPROC) (jint, jint, jint, jint, jint);
+typedef void (*glColorMaskiPROC) (jint, jboolean, jboolean, jboolean, jboolean);
+typedef jboolean (*glIsEnablediPROC) (jint, jint);
+typedef void (*glDrawElementsBaseVertexPROC) (jint, jint, jint, uintptr_t, jint);
+typedef void (*glDrawRangeElementsBaseVertexPROC) (jint, jint, jint, jint, jint, uintptr_t, jint);
+typedef void (*glDrawElementsInstancedBaseVertexPROC) (jint, jint, jint, uintptr_t, jint, jint);
+typedef void (*glFramebufferTexturePROC) (jint, jint, jint, jint);
+typedef void (*glPrimitiveBoundingBoxPROC) (jfloat, jfloat, jfloat, jfloat, jfloat, jfloat, jfloat, jfloat);
+typedef jint (*glGetGraphicsResetStatusPROC) (void);
+typedef void (*glReadnPixelsPROC) (jint, jint, jint, jint, jint, jint, jint, uintptr_t);
+typedef void (*glGetnUniformfvPROC) (jint, jint, jint, uintptr_t);
+typedef void (*glGetnUniformivPROC) (jint, jint, jint, uintptr_t);
+typedef void (*glGetnUniformuivPROC) (jint, jint, jint, uintptr_t);
+typedef void (*glMinSampleShadingPROC) (jfloat);
+typedef void (*glPatchParameteriPROC) (jint, jint);
+typedef void (*glTexParameterIivPROC) (jint, jint, uintptr_t);
+typedef void (*glTexParameterIuivPROC) (jint, jint, uintptr_t);
+typedef void (*glGetTexParameterIivPROC) (jint, jint, uintptr_t);
+typedef void (*glGetTexParameterIuivPROC) (jint, jint, uintptr_t);
+typedef void (*glSamplerParameterIivPROC) (jint, jint, uintptr_t);
+typedef void (*glSamplerParameterIuivPROC) (jint, jint, uintptr_t);
+typedef void (*glGetSamplerParameterIivPROC) (jint, jint, uintptr_t);
+typedef void (*glGetSamplerParameterIuivPROC) (jint, jint, uintptr_t);
+typedef void (*glTexBufferPROC) (jint, jint, jint);
+typedef void (*glTexBufferRangePROC) (jint, jint, jint, uintptr_t, uintptr_t);
+typedef void (*glTexStorage3DMultisamplePROC) (jint, jint, jint, jint, jint, jint, jboolean);
 
 EXTERN_C_ENTER
 
@@ -65,7 +65,7 @@ JNIEXPORT void JNICALL Java_org_lwjgl_opengles_GLES32_glCopyImageSubData(JNIEnv 
     glCopyImageSubData(srcName, srcTarget, srcLevel, srcX, srcY, srcZ, dstName, dstTarget, dstLevel, dstX, dstY, dstZ, srcWidth, srcHeight, srcDepth);
 }
 
-JNIEXPORT void JNICALL Java_org_lwjgl_opengles_GLES32_nglDebugMessageControl__IIIIJZ(JNIEnv *__env, jclass clazz, jint source, jint type, jint severity, jint count, jlong idsAddress, jboolean enabled) {
+JNIEXPORT void JNICALL Java_org_lwjgl_opengles_GLES32_nglDebugMessageControl(JNIEnv *__env, jclass clazz, jint source, jint type, jint severity, jint count, jlong idsAddress, jboolean enabled) {
     glDebugMessageControlPROC glDebugMessageControl = (glDebugMessageControlPROC)tlsGetFunction(316);
     uintptr_t ids = (uintptr_t)idsAddress;
     UNUSED_PARAM(clazz)
@@ -87,7 +87,7 @@ JNIEXPORT void JNICALL Java_org_lwjgl_opengles_GLES32_nglDebugMessageCallback(JN
     glDebugMessageCallback(callback, userParam);
 }
 
-JNIEXPORT jint JNICALL Java_org_lwjgl_opengles_GLES32_nglGetDebugMessageLog__IIJJJJJJ(JNIEnv *__env, jclass clazz, jint count, jint bufsize, jlong sourcesAddress, jlong typesAddress, jlong idsAddress, jlong severitiesAddress, jlong lengthsAddress, jlong messageLogAddress) {
+JNIEXPORT jint JNICALL Java_org_lwjgl_opengles_GLES32_nglGetDebugMessageLog(JNIEnv *__env, jclass clazz, jint count, jint bufsize, jlong sourcesAddress, jlong typesAddress, jlong idsAddress, jlong severitiesAddress, jlong lengthsAddress, jlong messageLogAddress) {
     glGetDebugMessageLogPROC glGetDebugMessageLog = (glGetDebugMessageLogPROC)tlsGetFunction(319);
     uintptr_t sources = (uintptr_t)sourcesAddress;
     uintptr_t types = (uintptr_t)typesAddress;
@@ -126,7 +126,7 @@ JNIEXPORT void JNICALL Java_org_lwjgl_opengles_GLES32_nglObjectLabel(JNIEnv *__e
     glObjectLabel(identifier, name, length, label);
 }
 
-JNIEXPORT void JNICALL Java_org_lwjgl_opengles_GLES32_nglGetObjectLabel__IIIJJ(JNIEnv *__env, jclass clazz, jint identifier, jint name, jint bufSize, jlong lengthAddress, jlong labelAddress) {
+JNIEXPORT void JNICALL Java_org_lwjgl_opengles_GLES32_nglGetObjectLabel(JNIEnv *__env, jclass clazz, jint identifier, jint name, jint bufSize, jlong lengthAddress, jlong labelAddress) {
     glGetObjectLabelPROC glGetObjectLabel = (glGetObjectLabelPROC)tlsGetFunction(324);
     uintptr_t length = (uintptr_t)lengthAddress;
     uintptr_t label = (uintptr_t)labelAddress;
@@ -142,7 +142,7 @@ JNIEXPORT void JNICALL Java_org_lwjgl_opengles_GLES32_nglObjectPtrLabel(JNIEnv *
     glObjectPtrLabel(ptr, length, label);
 }
 
-JNIEXPORT void JNICALL Java_org_lwjgl_opengles_GLES32_nglGetObjectPtrLabel__JIJJ(JNIEnv *__env, jclass clazz, jlong ptrAddress, jint bufSize, jlong lengthAddress, jlong labelAddress) {
+JNIEXPORT void JNICALL Java_org_lwjgl_opengles_GLES32_nglGetObjectPtrLabel(JNIEnv *__env, jclass clazz, jlong ptrAddress, jint bufSize, jlong lengthAddress, jlong labelAddress) {
     glGetObjectPtrLabelPROC glGetObjectPtrLabel = (glGetObjectPtrLabelPROC)tlsGetFunction(326);
     uintptr_t ptr = (uintptr_t)ptrAddress;
     uintptr_t length = (uintptr_t)lengthAddress;
@@ -238,28 +238,28 @@ JNIEXPORT jint JNICALL Java_org_lwjgl_opengles_GLES32_glGetGraphicsResetStatus(J
     return glGetGraphicsResetStatus();
 }
 
-JNIEXPORT void JNICALL Java_org_lwjgl_opengles_GLES32_nglReadnPixels__IIIIIIIJ(JNIEnv *__env, jclass clazz, jint x, jint y, jint width, jint height, jint format, jint type, jint bufSize, jlong pixelsAddress) {
+JNIEXPORT void JNICALL Java_org_lwjgl_opengles_GLES32_nglReadnPixels(JNIEnv *__env, jclass clazz, jint x, jint y, jint width, jint height, jint format, jint type, jint bufSize, jlong pixelsAddress) {
     glReadnPixelsPROC glReadnPixels = (glReadnPixelsPROC)tlsGetFunction(341);
     uintptr_t pixels = (uintptr_t)pixelsAddress;
     UNUSED_PARAM(clazz)
     glReadnPixels(x, y, width, height, format, type, bufSize, pixels);
 }
 
-JNIEXPORT void JNICALL Java_org_lwjgl_opengles_GLES32_nglGetnUniformfv__IIIJ(JNIEnv *__env, jclass clazz, jint program, jint location, jint bufSize, jlong paramsAddress) {
+JNIEXPORT void JNICALL Java_org_lwjgl_opengles_GLES32_nglGetnUniformfv(JNIEnv *__env, jclass clazz, jint program, jint location, jint bufSize, jlong paramsAddress) {
     glGetnUniformfvPROC glGetnUniformfv = (glGetnUniformfvPROC)tlsGetFunction(342);
     uintptr_t params = (uintptr_t)paramsAddress;
     UNUSED_PARAM(clazz)
     glGetnUniformfv(program, location, bufSize, params);
 }
 
-JNIEXPORT void JNICALL Java_org_lwjgl_opengles_GLES32_nglGetnUniformiv__IIIJ(JNIEnv *__env, jclass clazz, jint program, jint location, jint bufSize, jlong paramsAddress) {
+JNIEXPORT void JNICALL Java_org_lwjgl_opengles_GLES32_nglGetnUniformiv(JNIEnv *__env, jclass clazz, jint program, jint location, jint bufSize, jlong paramsAddress) {
     glGetnUniformivPROC glGetnUniformiv = (glGetnUniformivPROC)tlsGetFunction(343);
     uintptr_t params = (uintptr_t)paramsAddress;
     UNUSED_PARAM(clazz)
     glGetnUniformiv(program, location, bufSize, params);
 }
 
-JNIEXPORT void JNICALL Java_org_lwjgl_opengles_GLES32_nglGetnUniformuiv__IIIJ(JNIEnv *__env, jclass clazz, jint program, jint location, jint bufSize, jlong paramsAddress) {
+JNIEXPORT void JNICALL Java_org_lwjgl_opengles_GLES32_nglGetnUniformuiv(JNIEnv *__env, jclass clazz, jint program, jint location, jint bufSize, jlong paramsAddress) {
     glGetnUniformuivPROC glGetnUniformuiv = (glGetnUniformuivPROC)tlsGetFunction(344);
     uintptr_t params = (uintptr_t)paramsAddress;
     UNUSED_PARAM(clazz)
@@ -278,56 +278,56 @@ JNIEXPORT void JNICALL Java_org_lwjgl_opengles_GLES32_glPatchParameteri(JNIEnv *
     glPatchParameteri(pname, value);
 }
 
-JNIEXPORT void JNICALL Java_org_lwjgl_opengles_GLES32_nglTexParameterIiv__IIJ(JNIEnv *__env, jclass clazz, jint target, jint pname, jlong paramsAddress) {
+JNIEXPORT void JNICALL Java_org_lwjgl_opengles_GLES32_nglTexParameterIiv(JNIEnv *__env, jclass clazz, jint target, jint pname, jlong paramsAddress) {
     glTexParameterIivPROC glTexParameterIiv = (glTexParameterIivPROC)tlsGetFunction(347);
     uintptr_t params = (uintptr_t)paramsAddress;
     UNUSED_PARAM(clazz)
     glTexParameterIiv(target, pname, params);
 }
 
-JNIEXPORT void JNICALL Java_org_lwjgl_opengles_GLES32_nglTexParameterIuiv__IIJ(JNIEnv *__env, jclass clazz, jint target, jint pname, jlong paramsAddress) {
+JNIEXPORT void JNICALL Java_org_lwjgl_opengles_GLES32_nglTexParameterIuiv(JNIEnv *__env, jclass clazz, jint target, jint pname, jlong paramsAddress) {
     glTexParameterIuivPROC glTexParameterIuiv = (glTexParameterIuivPROC)tlsGetFunction(348);
     uintptr_t params = (uintptr_t)paramsAddress;
     UNUSED_PARAM(clazz)
     glTexParameterIuiv(target, pname, params);
 }
 
-JNIEXPORT void JNICALL Java_org_lwjgl_opengles_GLES32_nglGetTexParameterIiv__IIJ(JNIEnv *__env, jclass clazz, jint target, jint pname, jlong paramsAddress) {
+JNIEXPORT void JNICALL Java_org_lwjgl_opengles_GLES32_nglGetTexParameterIiv(JNIEnv *__env, jclass clazz, jint target, jint pname, jlong paramsAddress) {
     glGetTexParameterIivPROC glGetTexParameterIiv = (glGetTexParameterIivPROC)tlsGetFunction(349);
     uintptr_t params = (uintptr_t)paramsAddress;
     UNUSED_PARAM(clazz)
     glGetTexParameterIiv(target, pname, params);
 }
 
-JNIEXPORT void JNICALL Java_org_lwjgl_opengles_GLES32_nglGetTexParameterIuiv__IIJ(JNIEnv *__env, jclass clazz, jint target, jint pname, jlong paramsAddress) {
+JNIEXPORT void JNICALL Java_org_lwjgl_opengles_GLES32_nglGetTexParameterIuiv(JNIEnv *__env, jclass clazz, jint target, jint pname, jlong paramsAddress) {
     glGetTexParameterIuivPROC glGetTexParameterIuiv = (glGetTexParameterIuivPROC)tlsGetFunction(350);
     uintptr_t params = (uintptr_t)paramsAddress;
     UNUSED_PARAM(clazz)
     glGetTexParameterIuiv(target, pname, params);
 }
 
-JNIEXPORT void JNICALL Java_org_lwjgl_opengles_GLES32_nglSamplerParameterIiv__IIJ(JNIEnv *__env, jclass clazz, jint sampler, jint pname, jlong paramsAddress) {
+JNIEXPORT void JNICALL Java_org_lwjgl_opengles_GLES32_nglSamplerParameterIiv(JNIEnv *__env, jclass clazz, jint sampler, jint pname, jlong paramsAddress) {
     glSamplerParameterIivPROC glSamplerParameterIiv = (glSamplerParameterIivPROC)tlsGetFunction(351);
     uintptr_t params = (uintptr_t)paramsAddress;
     UNUSED_PARAM(clazz)
     glSamplerParameterIiv(sampler, pname, params);
 }
 
-JNIEXPORT void JNICALL Java_org_lwjgl_opengles_GLES32_nglSamplerParameterIuiv__IIJ(JNIEnv *__env, jclass clazz, jint sampler, jint pname, jlong paramsAddress) {
+JNIEXPORT void JNICALL Java_org_lwjgl_opengles_GLES32_nglSamplerParameterIuiv(JNIEnv *__env, jclass clazz, jint sampler, jint pname, jlong paramsAddress) {
     glSamplerParameterIuivPROC glSamplerParameterIuiv = (glSamplerParameterIuivPROC)tlsGetFunction(352);
     uintptr_t params = (uintptr_t)paramsAddress;
     UNUSED_PARAM(clazz)
     glSamplerParameterIuiv(sampler, pname, params);
 }
 
-JNIEXPORT void JNICALL Java_org_lwjgl_opengles_GLES32_nglGetSamplerParameterIiv__IIJ(JNIEnv *__env, jclass clazz, jint sampler, jint pname, jlong paramsAddress) {
+JNIEXPORT void JNICALL Java_org_lwjgl_opengles_GLES32_nglGetSamplerParameterIiv(JNIEnv *__env, jclass clazz, jint sampler, jint pname, jlong paramsAddress) {
     glGetSamplerParameterIivPROC glGetSamplerParameterIiv = (glGetSamplerParameterIivPROC)tlsGetFunction(353);
     uintptr_t params = (uintptr_t)paramsAddress;
     UNUSED_PARAM(clazz)
     glGetSamplerParameterIiv(sampler, pname, params);
 }
 
-JNIEXPORT void JNICALL Java_org_lwjgl_opengles_GLES32_nglGetSamplerParameterIuiv__IIJ(JNIEnv *__env, jclass clazz, jint sampler, jint pname, jlong paramsAddress) {
+JNIEXPORT void JNICALL Java_org_lwjgl_opengles_GLES32_nglGetSamplerParameterIuiv(JNIEnv *__env, jclass clazz, jint sampler, jint pname, jlong paramsAddress) {
     glGetSamplerParameterIuivPROC glGetSamplerParameterIuiv = (glGetSamplerParameterIuivPROC)tlsGetFunction(354);
     uintptr_t params = (uintptr_t)paramsAddress;
     UNUSED_PARAM(clazz)

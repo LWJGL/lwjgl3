@@ -14,7 +14,6 @@ import org.lwjgl.system.*;
 
 import static org.lwjgl.system.Checks.*;
 import static org.lwjgl.system.MemoryUtil.*;
-import static org.lwjgl.system.MemoryStack.*;
 
 /**
  * <pre><code>
@@ -85,16 +84,16 @@ public class SDL_VirtualJoystickDesc extends Struct<SDL_VirtualJoystickDesc> imp
         CLEANUP;
 
     static {
-        java.util.Objects.requireNonNull(SDL_VirtualJoystickDescUpdateCallbackI.DESCRIPTOR);
-        java.util.Objects.requireNonNull(SDL_VirtualJoystickDescSetPlayerIndexCallbackI.DESCRIPTOR);
-        java.util.Objects.requireNonNull(SDL_VirtualJoystickDescRumbleCallbackI.DESCRIPTOR);
-        java.util.Objects.requireNonNull(SDL_VirtualJoystickDescRumbleTriggersCallbackI.DESCRIPTOR);
-        java.util.Objects.requireNonNull(SDL_VirtualJoystickDescSetLEDCallbackI.DESCRIPTOR);
-        java.util.Objects.requireNonNull(SDL_VirtualJoystickDescSendEffectCallbackI.DESCRIPTOR);
-        java.util.Objects.requireNonNull(SDL_VirtualJoystickDescSetSensorsEnabledCallbackI.DESCRIPTOR);
-        java.util.Objects.requireNonNull(SDL_VirtualJoystickDescCleanupCallbackI.DESCRIPTOR);
+        java.util.Objects.requireNonNull(SDL_VirtualJoystickDescUpdateCallback.$);
+        java.util.Objects.requireNonNull(SDL_VirtualJoystickDescSetPlayerIndexCallback.$);
+        java.util.Objects.requireNonNull(SDL_VirtualJoystickDescRumbleCallback.$);
+        java.util.Objects.requireNonNull(SDL_VirtualJoystickDescRumbleTriggersCallback.$);
+        java.util.Objects.requireNonNull(SDL_VirtualJoystickDescSetLEDCallback.$);
+        java.util.Objects.requireNonNull(SDL_VirtualJoystickDescSendEffectCallback.$);
+        java.util.Objects.requireNonNull(SDL_VirtualJoystickDescSetSensorsEnabledCallback.$);
+        java.util.Objects.requireNonNull(SDL_VirtualJoystickDescCleanupCallback.$);
 
-        Layout layout = __struct(
+        var layout = __struct(
             __member(4),
             __member(2),
             __member(2),
@@ -170,87 +169,63 @@ public class SDL_VirtualJoystickDesc extends Struct<SDL_VirtualJoystickDesc> imp
      * <p>The created instance holds a strong reference to the container object.</p>
      */
     public SDL_VirtualJoystickDesc(ByteBuffer container) {
-        super(memAddress(container), __checkContainer(container, SIZEOF));
+        __checkContainer(container, SIZEOF);
+        super(memAddress(container), container);
     }
 
     @Override
     public int sizeof() { return SIZEOF; }
 
     /** @return the value of the {@code version} field. */
-    @NativeType("Uint32")
-    public int version() { return nversion(address()); }
+    public @NativeType("Uint32") int version() { return nversion(address()); }
     /** @return the value of the {@code type} field. */
-    @NativeType("Uint16")
-    public short type() { return ntype(address()); }
+    public @NativeType("Uint16") short type() { return ntype(address()); }
     /** @return the value of the {@code vendor_id} field. */
-    @NativeType("Uint16")
-    public short vendor_id() { return nvendor_id(address()); }
+    public @NativeType("Uint16") short vendor_id() { return nvendor_id(address()); }
     /** @return the value of the {@code product_id} field. */
-    @NativeType("Uint16")
-    public short product_id() { return nproduct_id(address()); }
+    public @NativeType("Uint16") short product_id() { return nproduct_id(address()); }
     /** @return the value of the {@code naxes} field. */
-    @NativeType("Uint16")
-    public short naxes() { return nnaxes(address()); }
+    public @NativeType("Uint16") short naxes() { return nnaxes(address()); }
     /** @return the value of the {@code nbuttons} field. */
-    @NativeType("Uint16")
-    public short nbuttons() { return nnbuttons(address()); }
+    public @NativeType("Uint16") short nbuttons() { return nnbuttons(address()); }
     /** @return the value of the {@code nballs} field. */
-    @NativeType("Uint16")
-    public short nballs() { return nnballs(address()); }
+    public @NativeType("Uint16") short nballs() { return nnballs(address()); }
     /** @return the value of the {@code nhats} field. */
-    @NativeType("Uint16")
-    public short nhats() { return nnhats(address()); }
+    public @NativeType("Uint16") short nhats() { return nnhats(address()); }
     /** @return the value of the {@code ntouchpads} field. */
-    @NativeType("Uint16")
-    public short ntouchpads() { return nntouchpads(address()); }
+    public @NativeType("Uint16") short ntouchpads() { return nntouchpads(address()); }
     /** @return the value of the {@code nsensors} field. */
-    @NativeType("Uint16")
-    public short nsensors() { return nnsensors(address()); }
+    public @NativeType("Uint16") short nsensors() { return nnsensors(address()); }
     /** @return the value of the {@code button_mask} field. */
-    @NativeType("Uint32")
-    public int button_mask() { return nbutton_mask(address()); }
+    public @NativeType("Uint32") int button_mask() { return nbutton_mask(address()); }
     /** @return the value of the {@code axis_mask} field. */
-    @NativeType("Uint32")
-    public int axis_mask() { return naxis_mask(address()); }
+    public @NativeType("Uint32") int axis_mask() { return naxis_mask(address()); }
     /** @return a {@link ByteBuffer} view of the null-terminated string pointed to by the {@code name} field. */
-    @NativeType("char const *")
-    public ByteBuffer name() { return nname(address()); }
+    public @NativeType("char const *") ByteBuffer name() { return nname(address()); }
     /** @return the null-terminated string pointed to by the {@code name} field. */
-    @NativeType("char const *")
-    public String nameString() { return nnameString(address()); }
+    public @NativeType("char const *") String nameString() { return nnameString(address()); }
     /** @return a {@link SDL_VirtualJoystickTouchpadDesc.Buffer} view of the struct array pointed to by the {@code touchpads} field. */
-    @NativeType("SDL_VirtualJoystickTouchpadDesc const *")
-    public SDL_VirtualJoystickTouchpadDesc.@Nullable Buffer touchpads() { return ntouchpads(address()); }
+    public @NativeType("SDL_VirtualJoystickTouchpadDesc const *") SDL_VirtualJoystickTouchpadDesc.@Nullable Buffer touchpads() { return ntouchpads(address()); }
     /** @return a {@link SDL_VirtualJoystickSensorDesc.Buffer} view of the struct array pointed to by the {@code sensors} field. */
-    @NativeType("SDL_VirtualJoystickSensorDesc const *")
-    public SDL_VirtualJoystickSensorDesc.@Nullable Buffer sensors() { return nsensors(address()); }
+    public @NativeType("SDL_VirtualJoystickSensorDesc const *") SDL_VirtualJoystickSensorDesc.@Nullable Buffer sensors() { return nsensors(address()); }
     /** @return the value of the {@code userdata} field. */
-    @NativeType("void *")
-    public long userdata() { return nuserdata(address()); }
+    public @NativeType("void *") long userdata() { return nuserdata(address()); }
     /** @return the value of the {@code Update} field. */
-    @NativeType("void (*) (void *)")
-    public @Nullable SDL_VirtualJoystickDescUpdateCallback Update() { return nUpdate(address()); }
+    public @Nullable @NativeType("void (*) (void *)") SDL_VirtualJoystickDescUpdateCallback Update() { return nUpdate(address()); }
     /** @return the value of the {@code SetPlayerIndex} field. */
-    @NativeType("void (*) (void *, int)")
-    public @Nullable SDL_VirtualJoystickDescSetPlayerIndexCallback SetPlayerIndex() { return nSetPlayerIndex(address()); }
+    public @Nullable @NativeType("void (*) (void *, int)") SDL_VirtualJoystickDescSetPlayerIndexCallback SetPlayerIndex() { return nSetPlayerIndex(address()); }
     /** @return the value of the {@code Rumble} field. */
-    @NativeType("bool (*) (void *, Uint16, Uint16)")
-    public @Nullable SDL_VirtualJoystickDescRumbleCallback Rumble() { return nRumble(address()); }
+    public @Nullable @NativeType("bool (*) (void *, Uint16, Uint16)") SDL_VirtualJoystickDescRumbleCallback Rumble() { return nRumble(address()); }
     /** @return the value of the {@code RumbleTriggers} field. */
-    @NativeType("bool (*) (void *, Uint16, Uint16)")
-    public @Nullable SDL_VirtualJoystickDescRumbleTriggersCallback RumbleTriggers() { return nRumbleTriggers(address()); }
+    public @Nullable @NativeType("bool (*) (void *, Uint16, Uint16)") SDL_VirtualJoystickDescRumbleTriggersCallback RumbleTriggers() { return nRumbleTriggers(address()); }
     /** @return the value of the {@code SetLED} field. */
-    @NativeType("bool (*) (void *, Uint8, Uint8, Uint8)")
-    public @Nullable SDL_VirtualJoystickDescSetLEDCallback SetLED() { return nSetLED(address()); }
+    public @Nullable @NativeType("bool (*) (void *, Uint8, Uint8, Uint8)") SDL_VirtualJoystickDescSetLEDCallback SetLED() { return nSetLED(address()); }
     /** @return the value of the {@code SendEffect} field. */
-    @NativeType("bool (*) (void *, void const *, int)")
-    public @Nullable SDL_VirtualJoystickDescSendEffectCallback SendEffect() { return nSendEffect(address()); }
+    public @Nullable @NativeType("bool (*) (void *, void const *, int)") SDL_VirtualJoystickDescSendEffectCallback SendEffect() { return nSendEffect(address()); }
     /** @return the value of the {@code SetSensorsEnabled} field. */
-    @NativeType("bool (*) (void *, bool)")
-    public @Nullable SDL_VirtualJoystickDescSetSensorsEnabledCallback SetSensorsEnabled() { return nSetSensorsEnabled(address()); }
+    public @Nullable @NativeType("bool (*) (void *, bool)") SDL_VirtualJoystickDescSetSensorsEnabledCallback SetSensorsEnabled() { return nSetSensorsEnabled(address()); }
     /** @return the value of the {@code Cleanup} field. */
-    @NativeType("void (*) (void *)")
-    public @Nullable SDL_VirtualJoystickDescCleanupCallback Cleanup() { return nCleanup(address()); }
+    public @Nullable @NativeType("void (*) (void *)") SDL_VirtualJoystickDescCleanupCallback Cleanup() { return nCleanup(address()); }
 
     /** Sets the specified value to the {@code version} field. */
     public SDL_VirtualJoystickDesc version(@NativeType("Uint32") int value) { nversion(address(), value); return this; }
@@ -285,21 +260,21 @@ public class SDL_VirtualJoystickDesc extends Struct<SDL_VirtualJoystickDesc> imp
     /** Sets the specified value to the {@code userdata} field. */
     public SDL_VirtualJoystickDesc userdata(@NativeType("void *") long value) { nuserdata(address(), value); return this; }
     /** Sets the specified value to the {@code Update} field. */
-    public SDL_VirtualJoystickDesc Update(@Nullable @NativeType("void (*) (void *)") SDL_VirtualJoystickDescUpdateCallbackI value) { nUpdate(address(), value); return this; }
+    public SDL_VirtualJoystickDesc Update(@Nullable @NativeType("void (*) (void *)") SDL_VirtualJoystickDescUpdateCallback value) { nUpdate(address(), value); return this; }
     /** Sets the specified value to the {@code SetPlayerIndex} field. */
-    public SDL_VirtualJoystickDesc SetPlayerIndex(@Nullable @NativeType("void (*) (void *, int)") SDL_VirtualJoystickDescSetPlayerIndexCallbackI value) { nSetPlayerIndex(address(), value); return this; }
+    public SDL_VirtualJoystickDesc SetPlayerIndex(@Nullable @NativeType("void (*) (void *, int)") SDL_VirtualJoystickDescSetPlayerIndexCallback value) { nSetPlayerIndex(address(), value); return this; }
     /** Sets the specified value to the {@code Rumble} field. */
-    public SDL_VirtualJoystickDesc Rumble(@Nullable @NativeType("bool (*) (void *, Uint16, Uint16)") SDL_VirtualJoystickDescRumbleCallbackI value) { nRumble(address(), value); return this; }
+    public SDL_VirtualJoystickDesc Rumble(@Nullable @NativeType("bool (*) (void *, Uint16, Uint16)") SDL_VirtualJoystickDescRumbleCallback value) { nRumble(address(), value); return this; }
     /** Sets the specified value to the {@code RumbleTriggers} field. */
-    public SDL_VirtualJoystickDesc RumbleTriggers(@Nullable @NativeType("bool (*) (void *, Uint16, Uint16)") SDL_VirtualJoystickDescRumbleTriggersCallbackI value) { nRumbleTriggers(address(), value); return this; }
+    public SDL_VirtualJoystickDesc RumbleTriggers(@Nullable @NativeType("bool (*) (void *, Uint16, Uint16)") SDL_VirtualJoystickDescRumbleTriggersCallback value) { nRumbleTriggers(address(), value); return this; }
     /** Sets the specified value to the {@code SetLED} field. */
-    public SDL_VirtualJoystickDesc SetLED(@Nullable @NativeType("bool (*) (void *, Uint8, Uint8, Uint8)") SDL_VirtualJoystickDescSetLEDCallbackI value) { nSetLED(address(), value); return this; }
+    public SDL_VirtualJoystickDesc SetLED(@Nullable @NativeType("bool (*) (void *, Uint8, Uint8, Uint8)") SDL_VirtualJoystickDescSetLEDCallback value) { nSetLED(address(), value); return this; }
     /** Sets the specified value to the {@code SendEffect} field. */
-    public SDL_VirtualJoystickDesc SendEffect(@Nullable @NativeType("bool (*) (void *, void const *, int)") SDL_VirtualJoystickDescSendEffectCallbackI value) { nSendEffect(address(), value); return this; }
+    public SDL_VirtualJoystickDesc SendEffect(@Nullable @NativeType("bool (*) (void *, void const *, int)") SDL_VirtualJoystickDescSendEffectCallback value) { nSendEffect(address(), value); return this; }
     /** Sets the specified value to the {@code SetSensorsEnabled} field. */
-    public SDL_VirtualJoystickDesc SetSensorsEnabled(@Nullable @NativeType("bool (*) (void *, bool)") SDL_VirtualJoystickDescSetSensorsEnabledCallbackI value) { nSetSensorsEnabled(address(), value); return this; }
+    public SDL_VirtualJoystickDesc SetSensorsEnabled(@Nullable @NativeType("bool (*) (void *, bool)") SDL_VirtualJoystickDescSetSensorsEnabledCallback value) { nSetSensorsEnabled(address(), value); return this; }
     /** Sets the specified value to the {@code Cleanup} field. */
-    public SDL_VirtualJoystickDesc Cleanup(@Nullable @NativeType("void (*) (void *)") SDL_VirtualJoystickDescCleanupCallbackI value) { nCleanup(address(), value); return this; }
+    public SDL_VirtualJoystickDesc Cleanup(@Nullable @NativeType("void (*) (void *)") SDL_VirtualJoystickDescCleanupCallback value) { nCleanup(address(), value); return this; }
 
     /** Initializes this struct with the specified values. */
     public SDL_VirtualJoystickDesc set(
@@ -319,14 +294,14 @@ public class SDL_VirtualJoystickDesc extends Struct<SDL_VirtualJoystickDesc> imp
         SDL_VirtualJoystickTouchpadDesc.@Nullable Buffer touchpads,
         SDL_VirtualJoystickSensorDesc.@Nullable Buffer sensors,
         long userdata,
-        @Nullable SDL_VirtualJoystickDescUpdateCallbackI Update,
-        @Nullable SDL_VirtualJoystickDescSetPlayerIndexCallbackI SetPlayerIndex,
-        @Nullable SDL_VirtualJoystickDescRumbleCallbackI Rumble,
-        @Nullable SDL_VirtualJoystickDescRumbleTriggersCallbackI RumbleTriggers,
-        @Nullable SDL_VirtualJoystickDescSetLEDCallbackI SetLED,
-        @Nullable SDL_VirtualJoystickDescSendEffectCallbackI SendEffect,
-        @Nullable SDL_VirtualJoystickDescSetSensorsEnabledCallbackI SetSensorsEnabled,
-        @Nullable SDL_VirtualJoystickDescCleanupCallbackI Cleanup
+        @Nullable SDL_VirtualJoystickDescUpdateCallback Update,
+        @Nullable SDL_VirtualJoystickDescSetPlayerIndexCallback SetPlayerIndex,
+        @Nullable SDL_VirtualJoystickDescRumbleCallback Rumble,
+        @Nullable SDL_VirtualJoystickDescRumbleTriggersCallback RumbleTriggers,
+        @Nullable SDL_VirtualJoystickDescSetLEDCallback SetLED,
+        @Nullable SDL_VirtualJoystickDescSendEffectCallback SendEffect,
+        @Nullable SDL_VirtualJoystickDescSetSensorsEnabledCallback SetSensorsEnabled,
+        @Nullable SDL_VirtualJoystickDescCleanupCallback Cleanup
     ) {
         version(version);
         type(type);
@@ -352,7 +327,6 @@ public class SDL_VirtualJoystickDesc extends Struct<SDL_VirtualJoystickDesc> imp
         SendEffect(SendEffect);
         SetSensorsEnabled(SetSensorsEnabled);
         Cleanup(Cleanup);
-
         return this;
     }
 
@@ -382,7 +356,7 @@ public class SDL_VirtualJoystickDesc extends Struct<SDL_VirtualJoystickDesc> imp
 
     /** Returns a new {@code SDL_VirtualJoystickDesc} instance allocated with {@link BufferUtils}. */
     public static SDL_VirtualJoystickDesc create() {
-        ByteBuffer container = BufferUtils.createByteBuffer(SIZEOF);
+        var container = BufferUtils.createByteBuffer(SIZEOF);
         return new SDL_VirtualJoystickDesc(memAddress(container), container);
     }
 
@@ -420,7 +394,7 @@ public class SDL_VirtualJoystickDesc extends Struct<SDL_VirtualJoystickDesc> imp
      * @param capacity the buffer capacity
      */
     public static SDL_VirtualJoystickDesc.Buffer create(int capacity) {
-        ByteBuffer container = __create(capacity, SIZEOF);
+        var container = __create(capacity, SIZEOF);
         return new Buffer(memAddress(container), container, -1, 0, capacity, capacity);
     }
 
@@ -479,60 +453,58 @@ public class SDL_VirtualJoystickDesc extends Struct<SDL_VirtualJoystickDesc> imp
 
     // -----------------------------------
 
-    /** Unsafe version of {@link #version}. */
+    /** Unsafe version of {@link #version() version}. */
     public static int nversion(long struct) { return memGetInt(struct + SDL_VirtualJoystickDesc.VERSION); }
-    /** Unsafe version of {@link #type}. */
+    /** Unsafe version of {@link #type() type}. */
     public static short ntype(long struct) { return memGetShort(struct + SDL_VirtualJoystickDesc.TYPE); }
     static short npadding(long struct) { return memGetShort(struct + SDL_VirtualJoystickDesc.PADDING); }
-    /** Unsafe version of {@link #vendor_id}. */
+    /** Unsafe version of {@link #vendor_id() vendor_id}. */
     public static short nvendor_id(long struct) { return memGetShort(struct + SDL_VirtualJoystickDesc.VENDOR_ID); }
-    /** Unsafe version of {@link #product_id}. */
+    /** Unsafe version of {@link #product_id() product_id}. */
     public static short nproduct_id(long struct) { return memGetShort(struct + SDL_VirtualJoystickDesc.PRODUCT_ID); }
-    /** Unsafe version of {@link #naxes}. */
+    /** Unsafe version of {@link #naxes() naxes}. */
     public static short nnaxes(long struct) { return memGetShort(struct + SDL_VirtualJoystickDesc.NAXES); }
-    /** Unsafe version of {@link #nbuttons}. */
+    /** Unsafe version of {@link #nbuttons() nbuttons}. */
     public static short nnbuttons(long struct) { return memGetShort(struct + SDL_VirtualJoystickDesc.NBUTTONS); }
-    /** Unsafe version of {@link #nballs}. */
+    /** Unsafe version of {@link #nballs() nballs}. */
     public static short nnballs(long struct) { return memGetShort(struct + SDL_VirtualJoystickDesc.NBALLS); }
-    /** Unsafe version of {@link #nhats}. */
+    /** Unsafe version of {@link #nhats() nhats}. */
     public static short nnhats(long struct) { return memGetShort(struct + SDL_VirtualJoystickDesc.NHATS); }
-    /** Unsafe version of {@link #ntouchpads}. */
+    /** Unsafe version of {@link #ntouchpads() ntouchpads}. */
     public static short nntouchpads(long struct) { return memGetShort(struct + SDL_VirtualJoystickDesc.NTOUCHPADS); }
-    /** Unsafe version of {@link #nsensors}. */
+    /** Unsafe version of {@link #nsensors() nsensors}. */
     public static short nnsensors(long struct) { return memGetShort(struct + SDL_VirtualJoystickDesc.NSENSORS); }
     static ShortBuffer npadding2(long struct) { return memShortBuffer(struct + SDL_VirtualJoystickDesc.PADDING2, 2); }
-    static short npadding2(long struct, int index) {
-        return memGetShort(struct + SDL_VirtualJoystickDesc.PADDING2 + check(index, 2) * 2);
-    }
-    /** Unsafe version of {@link #button_mask}. */
+    static short npadding2(long struct, int index) { return memGetShort(struct + SDL_VirtualJoystickDesc.PADDING2 + check(index, 2) * 2); }
+    /** Unsafe version of {@link #button_mask() button_mask}. */
     public static int nbutton_mask(long struct) { return memGetInt(struct + SDL_VirtualJoystickDesc.BUTTON_MASK); }
-    /** Unsafe version of {@link #axis_mask}. */
+    /** Unsafe version of {@link #axis_mask() axis_mask}. */
     public static int naxis_mask(long struct) { return memGetInt(struct + SDL_VirtualJoystickDesc.AXIS_MASK); }
-    /** Unsafe version of {@link #name}. */
+    /** Unsafe version of {@link #name() name}. */
     public static ByteBuffer nname(long struct) { return memByteBufferNT1(memGetAddress(struct + SDL_VirtualJoystickDesc.NAME)); }
-    /** Unsafe version of {@link #nameString}. */
+    /** Unsafe version of {@link #nameString() nameString}. */
     public static String nnameString(long struct) { return memUTF8(memGetAddress(struct + SDL_VirtualJoystickDesc.NAME)); }
-    /** Unsafe version of {@link #touchpads}. */
+    /** Unsafe version of {@link #touchpads() touchpads}. */
     public static SDL_VirtualJoystickTouchpadDesc.@Nullable Buffer ntouchpads(long struct) { return SDL_VirtualJoystickTouchpadDesc.createSafe(memGetAddress(struct + SDL_VirtualJoystickDesc.TOUCHPADS), Short.toUnsignedInt(nntouchpads(struct))); }
-    /** Unsafe version of {@link #sensors}. */
+    /** Unsafe version of {@link #sensors() sensors}. */
     public static SDL_VirtualJoystickSensorDesc.@Nullable Buffer nsensors(long struct) { return SDL_VirtualJoystickSensorDesc.createSafe(memGetAddress(struct + SDL_VirtualJoystickDesc.SENSORS), Short.toUnsignedInt(nnsensors(struct))); }
-    /** Unsafe version of {@link #userdata}. */
+    /** Unsafe version of {@link #userdata() userdata}. */
     public static long nuserdata(long struct) { return memGetAddress(struct + SDL_VirtualJoystickDesc.USERDATA); }
-    /** Unsafe version of {@link #Update}. */
+    /** Unsafe version of {@link #Update() Update}. */
     public static @Nullable SDL_VirtualJoystickDescUpdateCallback nUpdate(long struct) { return SDL_VirtualJoystickDescUpdateCallback.createSafe(memGetAddress(struct + SDL_VirtualJoystickDesc.UPDATE)); }
-    /** Unsafe version of {@link #SetPlayerIndex}. */
+    /** Unsafe version of {@link #SetPlayerIndex() SetPlayerIndex}. */
     public static @Nullable SDL_VirtualJoystickDescSetPlayerIndexCallback nSetPlayerIndex(long struct) { return SDL_VirtualJoystickDescSetPlayerIndexCallback.createSafe(memGetAddress(struct + SDL_VirtualJoystickDesc.SETPLAYERINDEX)); }
-    /** Unsafe version of {@link #Rumble}. */
+    /** Unsafe version of {@link #Rumble() Rumble}. */
     public static @Nullable SDL_VirtualJoystickDescRumbleCallback nRumble(long struct) { return SDL_VirtualJoystickDescRumbleCallback.createSafe(memGetAddress(struct + SDL_VirtualJoystickDesc.RUMBLE)); }
-    /** Unsafe version of {@link #RumbleTriggers}. */
+    /** Unsafe version of {@link #RumbleTriggers() RumbleTriggers}. */
     public static @Nullable SDL_VirtualJoystickDescRumbleTriggersCallback nRumbleTriggers(long struct) { return SDL_VirtualJoystickDescRumbleTriggersCallback.createSafe(memGetAddress(struct + SDL_VirtualJoystickDesc.RUMBLETRIGGERS)); }
-    /** Unsafe version of {@link #SetLED}. */
+    /** Unsafe version of {@link #SetLED() SetLED}. */
     public static @Nullable SDL_VirtualJoystickDescSetLEDCallback nSetLED(long struct) { return SDL_VirtualJoystickDescSetLEDCallback.createSafe(memGetAddress(struct + SDL_VirtualJoystickDesc.SETLED)); }
-    /** Unsafe version of {@link #SendEffect}. */
+    /** Unsafe version of {@link #SendEffect() SendEffect}. */
     public static @Nullable SDL_VirtualJoystickDescSendEffectCallback nSendEffect(long struct) { return SDL_VirtualJoystickDescSendEffectCallback.createSafe(memGetAddress(struct + SDL_VirtualJoystickDesc.SENDEFFECT)); }
-    /** Unsafe version of {@link #SetSensorsEnabled}. */
+    /** Unsafe version of {@link #SetSensorsEnabled() SetSensorsEnabled}. */
     public static @Nullable SDL_VirtualJoystickDescSetSensorsEnabledCallback nSetSensorsEnabled(long struct) { return SDL_VirtualJoystickDescSetSensorsEnabledCallback.createSafe(memGetAddress(struct + SDL_VirtualJoystickDesc.SETSENSORSENABLED)); }
-    /** Unsafe version of {@link #Cleanup}. */
+    /** Unsafe version of {@link #Cleanup() Cleanup}. */
     public static @Nullable SDL_VirtualJoystickDescCleanupCallback nCleanup(long struct) { return SDL_VirtualJoystickDescCleanupCallback.createSafe(memGetAddress(struct + SDL_VirtualJoystickDesc.CLEANUP)); }
 
     /** Unsafe version of {@link #version(int) version}. */
@@ -557,43 +529,51 @@ public class SDL_VirtualJoystickDesc extends Struct<SDL_VirtualJoystickDesc> imp
     /** Sets the specified value to the {@code nsensors} field of the specified {@code struct}. */
     public static void nnsensors(long struct, short value) { memPutShort(struct + SDL_VirtualJoystickDesc.NSENSORS, value); }
     static void npadding2(long struct, ShortBuffer value) {
-        if (CHECKS) { checkGT(value, 2); }
+        if (CHECKS) {
+            checkGT(value, 2);
+        }
         memCopy(memAddress(value), struct + SDL_VirtualJoystickDesc.PADDING2, value.remaining() * 2);
     }
-    static void npadding2(long struct, int index, short value) {
-        memPutShort(struct + SDL_VirtualJoystickDesc.PADDING2 + check(index, 2) * 2, value);
-    }
+    static void npadding2(long struct, int index, short value) { memPutShort(struct + SDL_VirtualJoystickDesc.PADDING2 + check(index, 2) * 2, value); }
     /** Unsafe version of {@link #button_mask(int) button_mask}. */
     public static void nbutton_mask(long struct, int value) { memPutInt(struct + SDL_VirtualJoystickDesc.BUTTON_MASK, value); }
     /** Unsafe version of {@link #axis_mask(int) axis_mask}. */
     public static void naxis_mask(long struct, int value) { memPutInt(struct + SDL_VirtualJoystickDesc.AXIS_MASK, value); }
     /** Unsafe version of {@link #name(ByteBuffer) name}. */
     public static void nname(long struct, ByteBuffer value) {
-        if (CHECKS) { checkNT1(value); }
+        if (CHECKS) {
+            checkNT1(value);
+        }
         memPutAddress(struct + SDL_VirtualJoystickDesc.NAME, memAddress(value));
     }
     /** Unsafe version of {@link #touchpads(SDL_VirtualJoystickTouchpadDesc.Buffer) touchpads}. */
-    public static void ntouchpads(long struct, SDL_VirtualJoystickTouchpadDesc.@Nullable Buffer value) { memPutAddress(struct + SDL_VirtualJoystickDesc.TOUCHPADS, memAddressSafe(value)); nntouchpads(struct, value == null ? 0 : (short)value.remaining()); }
+    public static void ntouchpads(long struct, SDL_VirtualJoystickTouchpadDesc.@Nullable Buffer value) {
+        memPutAddress(struct + SDL_VirtualJoystickDesc.TOUCHPADS, memAddressSafe(value));
+        nntouchpads(struct, value == null ? 0 : (short)value.remaining());
+    }
     /** Unsafe version of {@link #sensors(SDL_VirtualJoystickSensorDesc.Buffer) sensors}. */
-    public static void nsensors(long struct, SDL_VirtualJoystickSensorDesc.@Nullable Buffer value) { memPutAddress(struct + SDL_VirtualJoystickDesc.SENSORS, memAddressSafe(value)); nnsensors(struct, value == null ? 0 : (short)value.remaining()); }
+    public static void nsensors(long struct, SDL_VirtualJoystickSensorDesc.@Nullable Buffer value) {
+        memPutAddress(struct + SDL_VirtualJoystickDesc.SENSORS, memAddressSafe(value));
+        nnsensors(struct, value == null ? 0 : (short)value.remaining());
+    }
     /** Unsafe version of {@link #userdata(long) userdata}. */
     public static void nuserdata(long struct, long value) { memPutAddress(struct + SDL_VirtualJoystickDesc.USERDATA, value); }
-    /** Unsafe version of {@link #Update(SDL_VirtualJoystickDescUpdateCallbackI) Update}. */
-    public static void nUpdate(long struct, @Nullable SDL_VirtualJoystickDescUpdateCallbackI value) { memPutAddress(struct + SDL_VirtualJoystickDesc.UPDATE, memAddressSafe(value)); }
-    /** Unsafe version of {@link #SetPlayerIndex(SDL_VirtualJoystickDescSetPlayerIndexCallbackI) SetPlayerIndex}. */
-    public static void nSetPlayerIndex(long struct, @Nullable SDL_VirtualJoystickDescSetPlayerIndexCallbackI value) { memPutAddress(struct + SDL_VirtualJoystickDesc.SETPLAYERINDEX, memAddressSafe(value)); }
-    /** Unsafe version of {@link #Rumble(SDL_VirtualJoystickDescRumbleCallbackI) Rumble}. */
-    public static void nRumble(long struct, @Nullable SDL_VirtualJoystickDescRumbleCallbackI value) { memPutAddress(struct + SDL_VirtualJoystickDesc.RUMBLE, memAddressSafe(value)); }
-    /** Unsafe version of {@link #RumbleTriggers(SDL_VirtualJoystickDescRumbleTriggersCallbackI) RumbleTriggers}. */
-    public static void nRumbleTriggers(long struct, @Nullable SDL_VirtualJoystickDescRumbleTriggersCallbackI value) { memPutAddress(struct + SDL_VirtualJoystickDesc.RUMBLETRIGGERS, memAddressSafe(value)); }
-    /** Unsafe version of {@link #SetLED(SDL_VirtualJoystickDescSetLEDCallbackI) SetLED}. */
-    public static void nSetLED(long struct, @Nullable SDL_VirtualJoystickDescSetLEDCallbackI value) { memPutAddress(struct + SDL_VirtualJoystickDesc.SETLED, memAddressSafe(value)); }
-    /** Unsafe version of {@link #SendEffect(SDL_VirtualJoystickDescSendEffectCallbackI) SendEffect}. */
-    public static void nSendEffect(long struct, @Nullable SDL_VirtualJoystickDescSendEffectCallbackI value) { memPutAddress(struct + SDL_VirtualJoystickDesc.SENDEFFECT, memAddressSafe(value)); }
-    /** Unsafe version of {@link #SetSensorsEnabled(SDL_VirtualJoystickDescSetSensorsEnabledCallbackI) SetSensorsEnabled}. */
-    public static void nSetSensorsEnabled(long struct, @Nullable SDL_VirtualJoystickDescSetSensorsEnabledCallbackI value) { memPutAddress(struct + SDL_VirtualJoystickDesc.SETSENSORSENABLED, memAddressSafe(value)); }
-    /** Unsafe version of {@link #Cleanup(SDL_VirtualJoystickDescCleanupCallbackI) Cleanup}. */
-    public static void nCleanup(long struct, @Nullable SDL_VirtualJoystickDescCleanupCallbackI value) { memPutAddress(struct + SDL_VirtualJoystickDesc.CLEANUP, memAddressSafe(value)); }
+    /** Unsafe version of {@link #Update(SDL_VirtualJoystickDescUpdateCallback) Update}. */
+    public static void nUpdate(long struct, @Nullable SDL_VirtualJoystickDescUpdateCallback value) { memPutAddress(struct + SDL_VirtualJoystickDesc.UPDATE, memAddressSafe(value)); }
+    /** Unsafe version of {@link #SetPlayerIndex(SDL_VirtualJoystickDescSetPlayerIndexCallback) SetPlayerIndex}. */
+    public static void nSetPlayerIndex(long struct, @Nullable SDL_VirtualJoystickDescSetPlayerIndexCallback value) { memPutAddress(struct + SDL_VirtualJoystickDesc.SETPLAYERINDEX, memAddressSafe(value)); }
+    /** Unsafe version of {@link #Rumble(SDL_VirtualJoystickDescRumbleCallback) Rumble}. */
+    public static void nRumble(long struct, @Nullable SDL_VirtualJoystickDescRumbleCallback value) { memPutAddress(struct + SDL_VirtualJoystickDesc.RUMBLE, memAddressSafe(value)); }
+    /** Unsafe version of {@link #RumbleTriggers(SDL_VirtualJoystickDescRumbleTriggersCallback) RumbleTriggers}. */
+    public static void nRumbleTriggers(long struct, @Nullable SDL_VirtualJoystickDescRumbleTriggersCallback value) { memPutAddress(struct + SDL_VirtualJoystickDesc.RUMBLETRIGGERS, memAddressSafe(value)); }
+    /** Unsafe version of {@link #SetLED(SDL_VirtualJoystickDescSetLEDCallback) SetLED}. */
+    public static void nSetLED(long struct, @Nullable SDL_VirtualJoystickDescSetLEDCallback value) { memPutAddress(struct + SDL_VirtualJoystickDesc.SETLED, memAddressSafe(value)); }
+    /** Unsafe version of {@link #SendEffect(SDL_VirtualJoystickDescSendEffectCallback) SendEffect}. */
+    public static void nSendEffect(long struct, @Nullable SDL_VirtualJoystickDescSendEffectCallback value) { memPutAddress(struct + SDL_VirtualJoystickDesc.SENDEFFECT, memAddressSafe(value)); }
+    /** Unsafe version of {@link #SetSensorsEnabled(SDL_VirtualJoystickDescSetSensorsEnabledCallback) SetSensorsEnabled}. */
+    public static void nSetSensorsEnabled(long struct, @Nullable SDL_VirtualJoystickDescSetSensorsEnabledCallback value) { memPutAddress(struct + SDL_VirtualJoystickDesc.SETSENSORSENABLED, memAddressSafe(value)); }
+    /** Unsafe version of {@link #Cleanup(SDL_VirtualJoystickDescCleanupCallback) Cleanup}. */
+    public static void nCleanup(long struct, @Nullable SDL_VirtualJoystickDescCleanupCallback value) { memPutAddress(struct + SDL_VirtualJoystickDesc.CLEANUP, memAddressSafe(value)); }
 
     /**
      * Validates pointer members that should not be {@code NULL}.
@@ -648,80 +628,55 @@ public class SDL_VirtualJoystickDesc extends Struct<SDL_VirtualJoystickDesc> imp
         }
 
         /** @return the value of the {@code version} field. */
-        @NativeType("Uint32")
-        public int version() { return SDL_VirtualJoystickDesc.nversion(address()); }
+        public @NativeType("Uint32") int version() { return SDL_VirtualJoystickDesc.nversion(address()); }
         /** @return the value of the {@code type} field. */
-        @NativeType("Uint16")
-        public short type() { return SDL_VirtualJoystickDesc.ntype(address()); }
+        public @NativeType("Uint16") short type() { return SDL_VirtualJoystickDesc.ntype(address()); }
         /** @return the value of the {@code vendor_id} field. */
-        @NativeType("Uint16")
-        public short vendor_id() { return SDL_VirtualJoystickDesc.nvendor_id(address()); }
+        public @NativeType("Uint16") short vendor_id() { return SDL_VirtualJoystickDesc.nvendor_id(address()); }
         /** @return the value of the {@code product_id} field. */
-        @NativeType("Uint16")
-        public short product_id() { return SDL_VirtualJoystickDesc.nproduct_id(address()); }
+        public @NativeType("Uint16") short product_id() { return SDL_VirtualJoystickDesc.nproduct_id(address()); }
         /** @return the value of the {@code naxes} field. */
-        @NativeType("Uint16")
-        public short naxes() { return SDL_VirtualJoystickDesc.nnaxes(address()); }
+        public @NativeType("Uint16") short naxes() { return SDL_VirtualJoystickDesc.nnaxes(address()); }
         /** @return the value of the {@code nbuttons} field. */
-        @NativeType("Uint16")
-        public short nbuttons() { return SDL_VirtualJoystickDesc.nnbuttons(address()); }
+        public @NativeType("Uint16") short nbuttons() { return SDL_VirtualJoystickDesc.nnbuttons(address()); }
         /** @return the value of the {@code nballs} field. */
-        @NativeType("Uint16")
-        public short nballs() { return SDL_VirtualJoystickDesc.nnballs(address()); }
+        public @NativeType("Uint16") short nballs() { return SDL_VirtualJoystickDesc.nnballs(address()); }
         /** @return the value of the {@code nhats} field. */
-        @NativeType("Uint16")
-        public short nhats() { return SDL_VirtualJoystickDesc.nnhats(address()); }
+        public @NativeType("Uint16") short nhats() { return SDL_VirtualJoystickDesc.nnhats(address()); }
         /** @return the value of the {@code ntouchpads} field. */
-        @NativeType("Uint16")
-        public short ntouchpads() { return SDL_VirtualJoystickDesc.nntouchpads(address()); }
+        public @NativeType("Uint16") short ntouchpads() { return SDL_VirtualJoystickDesc.nntouchpads(address()); }
         /** @return the value of the {@code nsensors} field. */
-        @NativeType("Uint16")
-        public short nsensors() { return SDL_VirtualJoystickDesc.nnsensors(address()); }
+        public @NativeType("Uint16") short nsensors() { return SDL_VirtualJoystickDesc.nnsensors(address()); }
         /** @return the value of the {@code button_mask} field. */
-        @NativeType("Uint32")
-        public int button_mask() { return SDL_VirtualJoystickDesc.nbutton_mask(address()); }
+        public @NativeType("Uint32") int button_mask() { return SDL_VirtualJoystickDesc.nbutton_mask(address()); }
         /** @return the value of the {@code axis_mask} field. */
-        @NativeType("Uint32")
-        public int axis_mask() { return SDL_VirtualJoystickDesc.naxis_mask(address()); }
+        public @NativeType("Uint32") int axis_mask() { return SDL_VirtualJoystickDesc.naxis_mask(address()); }
         /** @return a {@link ByteBuffer} view of the null-terminated string pointed to by the {@code name} field. */
-        @NativeType("char const *")
-        public ByteBuffer name() { return SDL_VirtualJoystickDesc.nname(address()); }
+        public @NativeType("char const *") ByteBuffer name() { return SDL_VirtualJoystickDesc.nname(address()); }
         /** @return the null-terminated string pointed to by the {@code name} field. */
-        @NativeType("char const *")
-        public String nameString() { return SDL_VirtualJoystickDesc.nnameString(address()); }
+        public @NativeType("char const *") String nameString() { return SDL_VirtualJoystickDesc.nnameString(address()); }
         /** @return a {@link SDL_VirtualJoystickTouchpadDesc.Buffer} view of the struct array pointed to by the {@code touchpads} field. */
-        @NativeType("SDL_VirtualJoystickTouchpadDesc const *")
-        public SDL_VirtualJoystickTouchpadDesc.@Nullable Buffer touchpads() { return SDL_VirtualJoystickDesc.ntouchpads(address()); }
+        public @NativeType("SDL_VirtualJoystickTouchpadDesc const *") SDL_VirtualJoystickTouchpadDesc.@Nullable Buffer touchpads() { return SDL_VirtualJoystickDesc.ntouchpads(address()); }
         /** @return a {@link SDL_VirtualJoystickSensorDesc.Buffer} view of the struct array pointed to by the {@code sensors} field. */
-        @NativeType("SDL_VirtualJoystickSensorDesc const *")
-        public SDL_VirtualJoystickSensorDesc.@Nullable Buffer sensors() { return SDL_VirtualJoystickDesc.nsensors(address()); }
+        public @NativeType("SDL_VirtualJoystickSensorDesc const *") SDL_VirtualJoystickSensorDesc.@Nullable Buffer sensors() { return SDL_VirtualJoystickDesc.nsensors(address()); }
         /** @return the value of the {@code userdata} field. */
-        @NativeType("void *")
-        public long userdata() { return SDL_VirtualJoystickDesc.nuserdata(address()); }
+        public @NativeType("void *") long userdata() { return SDL_VirtualJoystickDesc.nuserdata(address()); }
         /** @return the value of the {@code Update} field. */
-        @NativeType("void (*) (void *)")
-        public @Nullable SDL_VirtualJoystickDescUpdateCallback Update() { return SDL_VirtualJoystickDesc.nUpdate(address()); }
+        public @Nullable @NativeType("void (*) (void *)") SDL_VirtualJoystickDescUpdateCallback Update() { return SDL_VirtualJoystickDesc.nUpdate(address()); }
         /** @return the value of the {@code SetPlayerIndex} field. */
-        @NativeType("void (*) (void *, int)")
-        public @Nullable SDL_VirtualJoystickDescSetPlayerIndexCallback SetPlayerIndex() { return SDL_VirtualJoystickDesc.nSetPlayerIndex(address()); }
+        public @Nullable @NativeType("void (*) (void *, int)") SDL_VirtualJoystickDescSetPlayerIndexCallback SetPlayerIndex() { return SDL_VirtualJoystickDesc.nSetPlayerIndex(address()); }
         /** @return the value of the {@code Rumble} field. */
-        @NativeType("bool (*) (void *, Uint16, Uint16)")
-        public @Nullable SDL_VirtualJoystickDescRumbleCallback Rumble() { return SDL_VirtualJoystickDesc.nRumble(address()); }
+        public @Nullable @NativeType("bool (*) (void *, Uint16, Uint16)") SDL_VirtualJoystickDescRumbleCallback Rumble() { return SDL_VirtualJoystickDesc.nRumble(address()); }
         /** @return the value of the {@code RumbleTriggers} field. */
-        @NativeType("bool (*) (void *, Uint16, Uint16)")
-        public @Nullable SDL_VirtualJoystickDescRumbleTriggersCallback RumbleTriggers() { return SDL_VirtualJoystickDesc.nRumbleTriggers(address()); }
+        public @Nullable @NativeType("bool (*) (void *, Uint16, Uint16)") SDL_VirtualJoystickDescRumbleTriggersCallback RumbleTriggers() { return SDL_VirtualJoystickDesc.nRumbleTriggers(address()); }
         /** @return the value of the {@code SetLED} field. */
-        @NativeType("bool (*) (void *, Uint8, Uint8, Uint8)")
-        public @Nullable SDL_VirtualJoystickDescSetLEDCallback SetLED() { return SDL_VirtualJoystickDesc.nSetLED(address()); }
+        public @Nullable @NativeType("bool (*) (void *, Uint8, Uint8, Uint8)") SDL_VirtualJoystickDescSetLEDCallback SetLED() { return SDL_VirtualJoystickDesc.nSetLED(address()); }
         /** @return the value of the {@code SendEffect} field. */
-        @NativeType("bool (*) (void *, void const *, int)")
-        public @Nullable SDL_VirtualJoystickDescSendEffectCallback SendEffect() { return SDL_VirtualJoystickDesc.nSendEffect(address()); }
+        public @Nullable @NativeType("bool (*) (void *, void const *, int)") SDL_VirtualJoystickDescSendEffectCallback SendEffect() { return SDL_VirtualJoystickDesc.nSendEffect(address()); }
         /** @return the value of the {@code SetSensorsEnabled} field. */
-        @NativeType("bool (*) (void *, bool)")
-        public @Nullable SDL_VirtualJoystickDescSetSensorsEnabledCallback SetSensorsEnabled() { return SDL_VirtualJoystickDesc.nSetSensorsEnabled(address()); }
+        public @Nullable @NativeType("bool (*) (void *, bool)") SDL_VirtualJoystickDescSetSensorsEnabledCallback SetSensorsEnabled() { return SDL_VirtualJoystickDesc.nSetSensorsEnabled(address()); }
         /** @return the value of the {@code Cleanup} field. */
-        @NativeType("void (*) (void *)")
-        public @Nullable SDL_VirtualJoystickDescCleanupCallback Cleanup() { return SDL_VirtualJoystickDesc.nCleanup(address()); }
+        public @Nullable @NativeType("void (*) (void *)") SDL_VirtualJoystickDescCleanupCallback Cleanup() { return SDL_VirtualJoystickDesc.nCleanup(address()); }
 
         /** Sets the specified value to the {@code version} field. */
         public SDL_VirtualJoystickDesc.Buffer version(@NativeType("Uint32") int value) { SDL_VirtualJoystickDesc.nversion(address(), value); return this; }
@@ -756,21 +711,21 @@ public class SDL_VirtualJoystickDesc extends Struct<SDL_VirtualJoystickDesc> imp
         /** Sets the specified value to the {@code userdata} field. */
         public SDL_VirtualJoystickDesc.Buffer userdata(@NativeType("void *") long value) { SDL_VirtualJoystickDesc.nuserdata(address(), value); return this; }
         /** Sets the specified value to the {@code Update} field. */
-        public SDL_VirtualJoystickDesc.Buffer Update(@Nullable @NativeType("void (*) (void *)") SDL_VirtualJoystickDescUpdateCallbackI value) { SDL_VirtualJoystickDesc.nUpdate(address(), value); return this; }
+        public SDL_VirtualJoystickDesc.Buffer Update(@Nullable @NativeType("void (*) (void *)") SDL_VirtualJoystickDescUpdateCallback value) { SDL_VirtualJoystickDesc.nUpdate(address(), value); return this; }
         /** Sets the specified value to the {@code SetPlayerIndex} field. */
-        public SDL_VirtualJoystickDesc.Buffer SetPlayerIndex(@Nullable @NativeType("void (*) (void *, int)") SDL_VirtualJoystickDescSetPlayerIndexCallbackI value) { SDL_VirtualJoystickDesc.nSetPlayerIndex(address(), value); return this; }
+        public SDL_VirtualJoystickDesc.Buffer SetPlayerIndex(@Nullable @NativeType("void (*) (void *, int)") SDL_VirtualJoystickDescSetPlayerIndexCallback value) { SDL_VirtualJoystickDesc.nSetPlayerIndex(address(), value); return this; }
         /** Sets the specified value to the {@code Rumble} field. */
-        public SDL_VirtualJoystickDesc.Buffer Rumble(@Nullable @NativeType("bool (*) (void *, Uint16, Uint16)") SDL_VirtualJoystickDescRumbleCallbackI value) { SDL_VirtualJoystickDesc.nRumble(address(), value); return this; }
+        public SDL_VirtualJoystickDesc.Buffer Rumble(@Nullable @NativeType("bool (*) (void *, Uint16, Uint16)") SDL_VirtualJoystickDescRumbleCallback value) { SDL_VirtualJoystickDesc.nRumble(address(), value); return this; }
         /** Sets the specified value to the {@code RumbleTriggers} field. */
-        public SDL_VirtualJoystickDesc.Buffer RumbleTriggers(@Nullable @NativeType("bool (*) (void *, Uint16, Uint16)") SDL_VirtualJoystickDescRumbleTriggersCallbackI value) { SDL_VirtualJoystickDesc.nRumbleTriggers(address(), value); return this; }
+        public SDL_VirtualJoystickDesc.Buffer RumbleTriggers(@Nullable @NativeType("bool (*) (void *, Uint16, Uint16)") SDL_VirtualJoystickDescRumbleTriggersCallback value) { SDL_VirtualJoystickDesc.nRumbleTriggers(address(), value); return this; }
         /** Sets the specified value to the {@code SetLED} field. */
-        public SDL_VirtualJoystickDesc.Buffer SetLED(@Nullable @NativeType("bool (*) (void *, Uint8, Uint8, Uint8)") SDL_VirtualJoystickDescSetLEDCallbackI value) { SDL_VirtualJoystickDesc.nSetLED(address(), value); return this; }
+        public SDL_VirtualJoystickDesc.Buffer SetLED(@Nullable @NativeType("bool (*) (void *, Uint8, Uint8, Uint8)") SDL_VirtualJoystickDescSetLEDCallback value) { SDL_VirtualJoystickDesc.nSetLED(address(), value); return this; }
         /** Sets the specified value to the {@code SendEffect} field. */
-        public SDL_VirtualJoystickDesc.Buffer SendEffect(@Nullable @NativeType("bool (*) (void *, void const *, int)") SDL_VirtualJoystickDescSendEffectCallbackI value) { SDL_VirtualJoystickDesc.nSendEffect(address(), value); return this; }
+        public SDL_VirtualJoystickDesc.Buffer SendEffect(@Nullable @NativeType("bool (*) (void *, void const *, int)") SDL_VirtualJoystickDescSendEffectCallback value) { SDL_VirtualJoystickDesc.nSendEffect(address(), value); return this; }
         /** Sets the specified value to the {@code SetSensorsEnabled} field. */
-        public SDL_VirtualJoystickDesc.Buffer SetSensorsEnabled(@Nullable @NativeType("bool (*) (void *, bool)") SDL_VirtualJoystickDescSetSensorsEnabledCallbackI value) { SDL_VirtualJoystickDesc.nSetSensorsEnabled(address(), value); return this; }
+        public SDL_VirtualJoystickDesc.Buffer SetSensorsEnabled(@Nullable @NativeType("bool (*) (void *, bool)") SDL_VirtualJoystickDescSetSensorsEnabledCallback value) { SDL_VirtualJoystickDesc.nSetSensorsEnabled(address(), value); return this; }
         /** Sets the specified value to the {@code Cleanup} field. */
-        public SDL_VirtualJoystickDesc.Buffer Cleanup(@Nullable @NativeType("void (*) (void *)") SDL_VirtualJoystickDescCleanupCallbackI value) { SDL_VirtualJoystickDesc.nCleanup(address(), value); return this; }
+        public SDL_VirtualJoystickDesc.Buffer Cleanup(@Nullable @NativeType("void (*) (void *)") SDL_VirtualJoystickDescCleanupCallback value) { SDL_VirtualJoystickDesc.nCleanup(address(), value); return this; }
 
     }
 

@@ -8,41 +8,31 @@ package org.lwjgl.util.shaderc;
 import org.jspecify.annotations.*;
 
 import org.lwjgl.system.*;
+import org.lwjgl.system.ffm.*;
 
 import static org.lwjgl.system.MemoryUtil.*;
+import static org.lwjgl.system.ffm.FFM.*;
 
 /** Callback function: {@link #invoke spv_parsed_header_fn_t} */
-public abstract class SPVParsedHeaderFn extends Callback implements SPVParsedHeaderFnI {
+@FunctionalInterface
+@NativeType("spv_parsed_header_fn_t")
+public interface SPVParsedHeaderFn extends Callback {
 
-    /**
-     * Creates a {@code SPVParsedHeaderFn} instance from the specified function pointer.
-     *
-     * @return the new {@code SPVParsedHeaderFn}
-     */
-    public static SPVParsedHeaderFn create(long functionPointer) { return create(Callback.get(functionPointer), functionPointer); }
+    UpcallBinder<SPVParsedHeaderFn> $ = ffmUpcall(SPVParsedHeaderFn.class, Shaderc.LazyInit.BINDER_CONFIG);
+
+    @Override
+    default UpcallBinder<SPVParsedHeaderFn> binder() { return $; }
+
+    /** Creates a {@code SPVParsedHeaderFn} instance from the specified function pointer. */
+    static SPVParsedHeaderFn create(long functionPointer) { return $.container(Upcalls.get(functionPointer), functionPointer); }
 
     /** Like {@link #create(long) create}, but returns {@code null} if {@code functionPointer} is {@code NULL}. */
-    public static @Nullable SPVParsedHeaderFn createSafe(long functionPointer) { return functionPointer == NULL ? null : create(functionPointer); }
+    static @Nullable SPVParsedHeaderFn createSafe(long functionPointer) { return functionPointer == NULL ? null : create(functionPointer); }
 
-    /** Creates a {@code SPVParsedHeaderFn} instance that delegates to the specified {@code SPVParsedHeaderFnI} instance. */
-    public static SPVParsedHeaderFn create(SPVParsedHeaderFnI instance) { return create(instance, instance.address()); }
+    /** Creates a {@code SPVParsedHeaderFn} instance that delegates to the specified callback. */
+    static SPVParsedHeaderFn create(SPVParsedHeaderFn instance) { return $.container(instance, instance.address()); }
 
-    private static SPVParsedHeaderFn create(SPVParsedHeaderFnI instance, long functionPointer) {
-        return instance instanceof SPVParsedHeaderFn
-            ? (SPVParsedHeaderFn)instance
-            : new SPVParsedHeaderFn(functionPointer) {
-                @Override public int invoke(long user_data, int endian, int magic, int version, int generator, int id_bound, int reserved) {
-                    return instance.invoke(user_data, endian, magic, version, generator, id_bound, reserved);
-                }
-            };
-    }
-
-    protected SPVParsedHeaderFn() {
-        super(DESCRIPTOR);
-    }
-
-    SPVParsedHeaderFn(long functionPointer) {
-        super(functionPointer);
-    }
+    /** {@code spv_result_t (* spv_parsed_header_fn_t) (void * user_data, spv_endianness_t endian, uint32_t magic, uint32_t version, uint32_t generator, uint32_t id_bound, uint32_t reserved)} */
+    @NativeType("spv_result_t") int invoke(@FFMPointer @NativeType("void *") long user_data, @NativeType("spv_endianness_t") int endian, @NativeType("uint32_t") int magic, @NativeType("uint32_t") int version, @NativeType("uint32_t") int generator, @NativeType("uint32_t") int id_bound, @NativeType("uint32_t") int reserved);
 
 }

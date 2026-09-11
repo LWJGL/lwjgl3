@@ -13,7 +13,6 @@ import org.lwjgl.*;
 import org.lwjgl.system.*;
 
 import static org.lwjgl.system.MemoryUtil.*;
-import static org.lwjgl.system.MemoryStack.*;
 
 /**
  * <pre><code>
@@ -38,7 +37,7 @@ public class XrSpatialRaycastResultDataANDROID extends Struct<XrSpatialRaycastRe
     static {
         XrPosef.createSafe(NULL);
 
-        Layout layout = __struct(
+        var layout = __struct(
             __member(XrPosef.SIZEOF, XrPosef.ALIGNOF),
             __member(4)
         );
@@ -66,7 +65,8 @@ public class XrSpatialRaycastResultDataANDROID extends Struct<XrSpatialRaycastRe
      * <p>The created instance holds a strong reference to the container object.</p>
      */
     public XrSpatialRaycastResultDataANDROID(ByteBuffer container) {
-        super(memAddress(container), __checkContainer(container, SIZEOF));
+        __checkContainer(container, SIZEOF);
+        super(memAddress(container), container);
     }
 
     @Override
@@ -91,7 +91,6 @@ public class XrSpatialRaycastResultDataANDROID extends Struct<XrSpatialRaycastRe
     ) {
         hitPose(hitPose);
         distanceSquared(distanceSquared);
-
         return this;
     }
 
@@ -121,7 +120,7 @@ public class XrSpatialRaycastResultDataANDROID extends Struct<XrSpatialRaycastRe
 
     /** Returns a new {@code XrSpatialRaycastResultDataANDROID} instance allocated with {@link BufferUtils}. */
     public static XrSpatialRaycastResultDataANDROID create() {
-        ByteBuffer container = BufferUtils.createByteBuffer(SIZEOF);
+        var container = BufferUtils.createByteBuffer(SIZEOF);
         return new XrSpatialRaycastResultDataANDROID(memAddress(container), container);
     }
 
@@ -159,7 +158,7 @@ public class XrSpatialRaycastResultDataANDROID extends Struct<XrSpatialRaycastRe
      * @param capacity the buffer capacity
      */
     public static XrSpatialRaycastResultDataANDROID.Buffer create(int capacity) {
-        ByteBuffer container = __create(capacity, SIZEOF);
+        var container = __create(capacity, SIZEOF);
         return new Buffer(memAddress(container), container, -1, 0, capacity, capacity);
     }
 
@@ -218,9 +217,9 @@ public class XrSpatialRaycastResultDataANDROID extends Struct<XrSpatialRaycastRe
 
     // -----------------------------------
 
-    /** Unsafe version of {@link #hitPose}. */
+    /** Unsafe version of {@link #hitPose() hitPose}. */
     public static XrPosef nhitPose(long struct) { return XrPosef.create(struct + XrSpatialRaycastResultDataANDROID.HITPOSE); }
-    /** Unsafe version of {@link #distanceSquared}. */
+    /** Unsafe version of {@link #distanceSquared() distanceSquared}. */
     public static float ndistanceSquared(long struct) { return memGetFloat(struct + XrSpatialRaycastResultDataANDROID.DISTANCESQUARED); }
 
     /** Unsafe version of {@link #hitPose(XrPosef) hitPose}. */

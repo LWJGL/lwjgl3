@@ -13,7 +13,6 @@ import org.lwjgl.*;
 import org.lwjgl.system.*;
 
 import static org.lwjgl.system.MemoryUtil.*;
-import static org.lwjgl.system.MemoryStack.*;
 
 /**
  * <pre>{@code
@@ -42,7 +41,7 @@ public class VkBindDescriptorBufferEmbeddedSamplersInfoEXT extends Struct<VkBind
         SET;
 
     static {
-        Layout layout = __struct(
+        var layout = __struct(
             __member(4),
             __member(POINTER_SIZE),
             __member(4),
@@ -76,27 +75,23 @@ public class VkBindDescriptorBufferEmbeddedSamplersInfoEXT extends Struct<VkBind
      * <p>The created instance holds a strong reference to the container object.</p>
      */
     public VkBindDescriptorBufferEmbeddedSamplersInfoEXT(ByteBuffer container) {
-        super(memAddress(container), __checkContainer(container, SIZEOF));
+        __checkContainer(container, SIZEOF);
+        super(memAddress(container), container);
     }
 
     @Override
     public int sizeof() { return SIZEOF; }
 
     /** @return the value of the {@code sType} field. */
-    @NativeType("VkStructureType")
-    public int sType() { return nsType(address()); }
+    public @NativeType("VkStructureType") int sType() { return nsType(address()); }
     /** @return the value of the {@code pNext} field. */
-    @NativeType("void const *")
-    public long pNext() { return npNext(address()); }
+    public @NativeType("void const *") long pNext() { return npNext(address()); }
     /** @return the value of the {@code stageFlags} field. */
-    @NativeType("VkShaderStageFlags")
-    public int stageFlags() { return nstageFlags(address()); }
+    public @NativeType("VkShaderStageFlags") int stageFlags() { return nstageFlags(address()); }
     /** @return the value of the {@code layout} field. */
-    @NativeType("VkPipelineLayout")
-    public long layout() { return nlayout(address()); }
+    public @NativeType("VkPipelineLayout") long layout() { return nlayout(address()); }
     /** @return the value of the {@code set} field. */
-    @NativeType("uint32_t")
-    public int set() { return nset(address()); }
+    public @NativeType("uint32_t") int set() { return nset(address()); }
 
     /** Sets the specified value to the {@code sType} field. */
     public VkBindDescriptorBufferEmbeddedSamplersInfoEXT sType(@NativeType("VkStructureType") int value) { nsType(address(), value); return this; }
@@ -126,7 +121,6 @@ public class VkBindDescriptorBufferEmbeddedSamplersInfoEXT extends Struct<VkBind
         stageFlags(stageFlags);
         layout(layout);
         set(set);
-
         return this;
     }
 
@@ -156,7 +150,7 @@ public class VkBindDescriptorBufferEmbeddedSamplersInfoEXT extends Struct<VkBind
 
     /** Returns a new {@code VkBindDescriptorBufferEmbeddedSamplersInfoEXT} instance allocated with {@link BufferUtils}. */
     public static VkBindDescriptorBufferEmbeddedSamplersInfoEXT create() {
-        ByteBuffer container = BufferUtils.createByteBuffer(SIZEOF);
+        var container = BufferUtils.createByteBuffer(SIZEOF);
         return new VkBindDescriptorBufferEmbeddedSamplersInfoEXT(memAddress(container), container);
     }
 
@@ -194,7 +188,7 @@ public class VkBindDescriptorBufferEmbeddedSamplersInfoEXT extends Struct<VkBind
      * @param capacity the buffer capacity
      */
     public static VkBindDescriptorBufferEmbeddedSamplersInfoEXT.Buffer create(int capacity) {
-        ByteBuffer container = __create(capacity, SIZEOF);
+        var container = __create(capacity, SIZEOF);
         return new Buffer(memAddress(container), container, -1, 0, capacity, capacity);
     }
 
@@ -253,15 +247,15 @@ public class VkBindDescriptorBufferEmbeddedSamplersInfoEXT extends Struct<VkBind
 
     // -----------------------------------
 
-    /** Unsafe version of {@link #sType}. */
+    /** Unsafe version of {@link #sType() sType}. */
     public static int nsType(long struct) { return memGetInt(struct + VkBindDescriptorBufferEmbeddedSamplersInfoEXT.STYPE); }
-    /** Unsafe version of {@link #pNext}. */
+    /** Unsafe version of {@link #pNext() pNext}. */
     public static long npNext(long struct) { return memGetAddress(struct + VkBindDescriptorBufferEmbeddedSamplersInfoEXT.PNEXT); }
-    /** Unsafe version of {@link #stageFlags}. */
+    /** Unsafe version of {@link #stageFlags() stageFlags}. */
     public static int nstageFlags(long struct) { return memGetInt(struct + VkBindDescriptorBufferEmbeddedSamplersInfoEXT.STAGEFLAGS); }
-    /** Unsafe version of {@link #layout}. */
+    /** Unsafe version of {@link #layout() layout}. */
     public static long nlayout(long struct) { return memGetLong(struct + VkBindDescriptorBufferEmbeddedSamplersInfoEXT.LAYOUT); }
-    /** Unsafe version of {@link #set}. */
+    /** Unsafe version of {@link #set() set}. */
     public static int nset(long struct) { return memGetInt(struct + VkBindDescriptorBufferEmbeddedSamplersInfoEXT.SET); }
 
     /** Unsafe version of {@link #sType(int) sType}. */
@@ -319,20 +313,15 @@ public class VkBindDescriptorBufferEmbeddedSamplersInfoEXT extends Struct<VkBind
         }
 
         /** @return the value of the {@code sType} field. */
-        @NativeType("VkStructureType")
-        public int sType() { return VkBindDescriptorBufferEmbeddedSamplersInfoEXT.nsType(address()); }
+        public @NativeType("VkStructureType") int sType() { return VkBindDescriptorBufferEmbeddedSamplersInfoEXT.nsType(address()); }
         /** @return the value of the {@code pNext} field. */
-        @NativeType("void const *")
-        public long pNext() { return VkBindDescriptorBufferEmbeddedSamplersInfoEXT.npNext(address()); }
+        public @NativeType("void const *") long pNext() { return VkBindDescriptorBufferEmbeddedSamplersInfoEXT.npNext(address()); }
         /** @return the value of the {@code stageFlags} field. */
-        @NativeType("VkShaderStageFlags")
-        public int stageFlags() { return VkBindDescriptorBufferEmbeddedSamplersInfoEXT.nstageFlags(address()); }
+        public @NativeType("VkShaderStageFlags") int stageFlags() { return VkBindDescriptorBufferEmbeddedSamplersInfoEXT.nstageFlags(address()); }
         /** @return the value of the {@code layout} field. */
-        @NativeType("VkPipelineLayout")
-        public long layout() { return VkBindDescriptorBufferEmbeddedSamplersInfoEXT.nlayout(address()); }
+        public @NativeType("VkPipelineLayout") long layout() { return VkBindDescriptorBufferEmbeddedSamplersInfoEXT.nlayout(address()); }
         /** @return the value of the {@code set} field. */
-        @NativeType("uint32_t")
-        public int set() { return VkBindDescriptorBufferEmbeddedSamplersInfoEXT.nset(address()); }
+        public @NativeType("uint32_t") int set() { return VkBindDescriptorBufferEmbeddedSamplersInfoEXT.nset(address()); }
 
         /** Sets the specified value to the {@code sType} field. */
         public VkBindDescriptorBufferEmbeddedSamplersInfoEXT.Buffer sType(@NativeType("VkStructureType") int value) { VkBindDescriptorBufferEmbeddedSamplersInfoEXT.nsType(address(), value); return this; }

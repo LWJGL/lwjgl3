@@ -13,7 +13,6 @@ import org.lwjgl.*;
 import org.lwjgl.system.*;
 
 import static org.lwjgl.system.MemoryUtil.*;
-import static org.lwjgl.system.MemoryStack.*;
 
 /**
  * <pre><code>
@@ -36,7 +35,7 @@ public class XrBodySkeletonJointHTC extends Struct<XrBodySkeletonJointHTC> imple
     static {
         XrPosef.createSafe(NULL);
 
-        Layout layout = __struct(
+        var layout = __struct(
             __member(XrPosef.SIZEOF, XrPosef.ALIGNOF)
         );
 
@@ -62,7 +61,8 @@ public class XrBodySkeletonJointHTC extends Struct<XrBodySkeletonJointHTC> imple
      * <p>The created instance holds a strong reference to the container object.</p>
      */
     public XrBodySkeletonJointHTC(ByteBuffer container) {
-        super(memAddress(container), __checkContainer(container, SIZEOF));
+        __checkContainer(container, SIZEOF);
+        super(memAddress(container), container);
     }
 
     @Override
@@ -102,7 +102,7 @@ public class XrBodySkeletonJointHTC extends Struct<XrBodySkeletonJointHTC> imple
 
     /** Returns a new {@code XrBodySkeletonJointHTC} instance allocated with {@link BufferUtils}. */
     public static XrBodySkeletonJointHTC create() {
-        ByteBuffer container = BufferUtils.createByteBuffer(SIZEOF);
+        var container = BufferUtils.createByteBuffer(SIZEOF);
         return new XrBodySkeletonJointHTC(memAddress(container), container);
     }
 
@@ -140,7 +140,7 @@ public class XrBodySkeletonJointHTC extends Struct<XrBodySkeletonJointHTC> imple
      * @param capacity the buffer capacity
      */
     public static XrBodySkeletonJointHTC.Buffer create(int capacity) {
-        ByteBuffer container = __create(capacity, SIZEOF);
+        var container = __create(capacity, SIZEOF);
         return new Buffer(memAddress(container), container, -1, 0, capacity, capacity);
     }
 
@@ -199,7 +199,7 @@ public class XrBodySkeletonJointHTC extends Struct<XrBodySkeletonJointHTC> imple
 
     // -----------------------------------
 
-    /** Unsafe version of {@link #pose}. */
+    /** Unsafe version of {@link #pose() pose}. */
     public static XrPosef npose(long struct) { return XrPosef.create(struct + XrBodySkeletonJointHTC.POSE); }
 
     /** Unsafe version of {@link #pose(XrPosef) pose}. */

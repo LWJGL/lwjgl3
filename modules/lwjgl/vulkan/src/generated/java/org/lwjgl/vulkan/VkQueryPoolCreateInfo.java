@@ -13,7 +13,6 @@ import org.lwjgl.*;
 import org.lwjgl.system.*;
 
 import static org.lwjgl.system.MemoryUtil.*;
-import static org.lwjgl.system.MemoryStack.*;
 
 /**
  * <pre>{@code
@@ -44,7 +43,7 @@ public class VkQueryPoolCreateInfo extends Struct<VkQueryPoolCreateInfo> impleme
         PIPELINESTATISTICS;
 
     static {
-        Layout layout = __struct(
+        var layout = __struct(
             __member(4),
             __member(POINTER_SIZE),
             __member(4),
@@ -80,30 +79,25 @@ public class VkQueryPoolCreateInfo extends Struct<VkQueryPoolCreateInfo> impleme
      * <p>The created instance holds a strong reference to the container object.</p>
      */
     public VkQueryPoolCreateInfo(ByteBuffer container) {
-        super(memAddress(container), __checkContainer(container, SIZEOF));
+        __checkContainer(container, SIZEOF);
+        super(memAddress(container), container);
     }
 
     @Override
     public int sizeof() { return SIZEOF; }
 
     /** @return the value of the {@code sType} field. */
-    @NativeType("VkStructureType")
-    public int sType() { return nsType(address()); }
+    public @NativeType("VkStructureType") int sType() { return nsType(address()); }
     /** @return the value of the {@code pNext} field. */
-    @NativeType("void const *")
-    public long pNext() { return npNext(address()); }
+    public @NativeType("void const *") long pNext() { return npNext(address()); }
     /** @return the value of the {@code flags} field. */
-    @NativeType("VkQueryPoolCreateFlags")
-    public int flags() { return nflags(address()); }
+    public @NativeType("VkQueryPoolCreateFlags") int flags() { return nflags(address()); }
     /** @return the value of the {@code queryType} field. */
-    @NativeType("VkQueryType")
-    public int queryType() { return nqueryType(address()); }
+    public @NativeType("VkQueryType") int queryType() { return nqueryType(address()); }
     /** @return the value of the {@code queryCount} field. */
-    @NativeType("uint32_t")
-    public int queryCount() { return nqueryCount(address()); }
+    public @NativeType("uint32_t") int queryCount() { return nqueryCount(address()); }
     /** @return the value of the {@code pipelineStatistics} field. */
-    @NativeType("VkQueryPipelineStatisticFlags")
-    public int pipelineStatistics() { return npipelineStatistics(address()); }
+    public @NativeType("VkQueryPipelineStatisticFlags") int pipelineStatistics() { return npipelineStatistics(address()); }
 
     /** Sets the specified value to the {@code sType} field. */
     public VkQueryPoolCreateInfo sType(@NativeType("VkStructureType") int value) { nsType(address(), value); return this; }
@@ -165,7 +159,6 @@ public class VkQueryPoolCreateInfo extends Struct<VkQueryPoolCreateInfo> impleme
         queryType(queryType);
         queryCount(queryCount);
         pipelineStatistics(pipelineStatistics);
-
         return this;
     }
 
@@ -195,7 +188,7 @@ public class VkQueryPoolCreateInfo extends Struct<VkQueryPoolCreateInfo> impleme
 
     /** Returns a new {@code VkQueryPoolCreateInfo} instance allocated with {@link BufferUtils}. */
     public static VkQueryPoolCreateInfo create() {
-        ByteBuffer container = BufferUtils.createByteBuffer(SIZEOF);
+        var container = BufferUtils.createByteBuffer(SIZEOF);
         return new VkQueryPoolCreateInfo(memAddress(container), container);
     }
 
@@ -233,7 +226,7 @@ public class VkQueryPoolCreateInfo extends Struct<VkQueryPoolCreateInfo> impleme
      * @param capacity the buffer capacity
      */
     public static VkQueryPoolCreateInfo.Buffer create(int capacity) {
-        ByteBuffer container = __create(capacity, SIZEOF);
+        var container = __create(capacity, SIZEOF);
         return new Buffer(memAddress(container), container, -1, 0, capacity, capacity);
     }
 
@@ -292,17 +285,17 @@ public class VkQueryPoolCreateInfo extends Struct<VkQueryPoolCreateInfo> impleme
 
     // -----------------------------------
 
-    /** Unsafe version of {@link #sType}. */
+    /** Unsafe version of {@link #sType() sType}. */
     public static int nsType(long struct) { return memGetInt(struct + VkQueryPoolCreateInfo.STYPE); }
-    /** Unsafe version of {@link #pNext}. */
+    /** Unsafe version of {@link #pNext() pNext}. */
     public static long npNext(long struct) { return memGetAddress(struct + VkQueryPoolCreateInfo.PNEXT); }
-    /** Unsafe version of {@link #flags}. */
+    /** Unsafe version of {@link #flags() flags}. */
     public static int nflags(long struct) { return memGetInt(struct + VkQueryPoolCreateInfo.FLAGS); }
-    /** Unsafe version of {@link #queryType}. */
+    /** Unsafe version of {@link #queryType() queryType}. */
     public static int nqueryType(long struct) { return memGetInt(struct + VkQueryPoolCreateInfo.QUERYTYPE); }
-    /** Unsafe version of {@link #queryCount}. */
+    /** Unsafe version of {@link #queryCount() queryCount}. */
     public static int nqueryCount(long struct) { return memGetInt(struct + VkQueryPoolCreateInfo.QUERYCOUNT); }
-    /** Unsafe version of {@link #pipelineStatistics}. */
+    /** Unsafe version of {@link #pipelineStatistics() pipelineStatistics}. */
     public static int npipelineStatistics(long struct) { return memGetInt(struct + VkQueryPoolCreateInfo.PIPELINESTATISTICS); }
 
     /** Unsafe version of {@link #sType(int) sType}. */
@@ -362,23 +355,17 @@ public class VkQueryPoolCreateInfo extends Struct<VkQueryPoolCreateInfo> impleme
         }
 
         /** @return the value of the {@code sType} field. */
-        @NativeType("VkStructureType")
-        public int sType() { return VkQueryPoolCreateInfo.nsType(address()); }
+        public @NativeType("VkStructureType") int sType() { return VkQueryPoolCreateInfo.nsType(address()); }
         /** @return the value of the {@code pNext} field. */
-        @NativeType("void const *")
-        public long pNext() { return VkQueryPoolCreateInfo.npNext(address()); }
+        public @NativeType("void const *") long pNext() { return VkQueryPoolCreateInfo.npNext(address()); }
         /** @return the value of the {@code flags} field. */
-        @NativeType("VkQueryPoolCreateFlags")
-        public int flags() { return VkQueryPoolCreateInfo.nflags(address()); }
+        public @NativeType("VkQueryPoolCreateFlags") int flags() { return VkQueryPoolCreateInfo.nflags(address()); }
         /** @return the value of the {@code queryType} field. */
-        @NativeType("VkQueryType")
-        public int queryType() { return VkQueryPoolCreateInfo.nqueryType(address()); }
+        public @NativeType("VkQueryType") int queryType() { return VkQueryPoolCreateInfo.nqueryType(address()); }
         /** @return the value of the {@code queryCount} field. */
-        @NativeType("uint32_t")
-        public int queryCount() { return VkQueryPoolCreateInfo.nqueryCount(address()); }
+        public @NativeType("uint32_t") int queryCount() { return VkQueryPoolCreateInfo.nqueryCount(address()); }
         /** @return the value of the {@code pipelineStatistics} field. */
-        @NativeType("VkQueryPipelineStatisticFlags")
-        public int pipelineStatistics() { return VkQueryPoolCreateInfo.npipelineStatistics(address()); }
+        public @NativeType("VkQueryPipelineStatisticFlags") int pipelineStatistics() { return VkQueryPoolCreateInfo.npipelineStatistics(address()); }
 
         /** Sets the specified value to the {@code sType} field. */
         public VkQueryPoolCreateInfo.Buffer sType(@NativeType("VkStructureType") int value) { VkQueryPoolCreateInfo.nsType(address(), value); return this; }

@@ -13,7 +13,6 @@ import org.lwjgl.*;
 import org.lwjgl.system.*;
 
 import static org.lwjgl.system.MemoryUtil.*;
-import static org.lwjgl.system.MemoryStack.*;
 
 /**
  * <pre>{@code
@@ -40,7 +39,7 @@ public class VkRenderingAttachmentLocationInfo extends Struct<VkRenderingAttachm
         PCOLORATTACHMENTLOCATIONS;
 
     static {
-        Layout layout = __struct(
+        var layout = __struct(
             __member(4),
             __member(POINTER_SIZE),
             __member(4),
@@ -72,24 +71,21 @@ public class VkRenderingAttachmentLocationInfo extends Struct<VkRenderingAttachm
      * <p>The created instance holds a strong reference to the container object.</p>
      */
     public VkRenderingAttachmentLocationInfo(ByteBuffer container) {
-        super(memAddress(container), __checkContainer(container, SIZEOF));
+        __checkContainer(container, SIZEOF);
+        super(memAddress(container), container);
     }
 
     @Override
     public int sizeof() { return SIZEOF; }
 
     /** @return the value of the {@code sType} field. */
-    @NativeType("VkStructureType")
-    public int sType() { return nsType(address()); }
+    public @NativeType("VkStructureType") int sType() { return nsType(address()); }
     /** @return the value of the {@code pNext} field. */
-    @NativeType("void const *")
-    public long pNext() { return npNext(address()); }
+    public @NativeType("void const *") long pNext() { return npNext(address()); }
     /** @return the value of the {@code colorAttachmentCount} field. */
-    @NativeType("uint32_t")
-    public int colorAttachmentCount() { return ncolorAttachmentCount(address()); }
+    public @NativeType("uint32_t") int colorAttachmentCount() { return ncolorAttachmentCount(address()); }
     /** @return a {@link IntBuffer} view of the data pointed to by the {@code pColorAttachmentLocations} field. */
-    @NativeType("uint32_t const *")
-    public @Nullable IntBuffer pColorAttachmentLocations() { return npColorAttachmentLocations(address()); }
+    public @Nullable @NativeType("uint32_t const *") IntBuffer pColorAttachmentLocations() { return npColorAttachmentLocations(address()); }
 
     /** Sets the specified value to the {@code sType} field. */
     public VkRenderingAttachmentLocationInfo sType(@NativeType("VkStructureType") int value) { nsType(address(), value); return this; }
@@ -113,7 +109,6 @@ public class VkRenderingAttachmentLocationInfo extends Struct<VkRenderingAttachm
         pNext(pNext);
         colorAttachmentCount(colorAttachmentCount);
         pColorAttachmentLocations(pColorAttachmentLocations);
-
         return this;
     }
 
@@ -143,7 +138,7 @@ public class VkRenderingAttachmentLocationInfo extends Struct<VkRenderingAttachm
 
     /** Returns a new {@code VkRenderingAttachmentLocationInfo} instance allocated with {@link BufferUtils}. */
     public static VkRenderingAttachmentLocationInfo create() {
-        ByteBuffer container = BufferUtils.createByteBuffer(SIZEOF);
+        var container = BufferUtils.createByteBuffer(SIZEOF);
         return new VkRenderingAttachmentLocationInfo(memAddress(container), container);
     }
 
@@ -181,7 +176,7 @@ public class VkRenderingAttachmentLocationInfo extends Struct<VkRenderingAttachm
      * @param capacity the buffer capacity
      */
     public static VkRenderingAttachmentLocationInfo.Buffer create(int capacity) {
-        ByteBuffer container = __create(capacity, SIZEOF);
+        var container = __create(capacity, SIZEOF);
         return new Buffer(memAddress(container), container, -1, 0, capacity, capacity);
     }
 
@@ -240,11 +235,11 @@ public class VkRenderingAttachmentLocationInfo extends Struct<VkRenderingAttachm
 
     // -----------------------------------
 
-    /** Unsafe version of {@link #sType}. */
+    /** Unsafe version of {@link #sType() sType}. */
     public static int nsType(long struct) { return memGetInt(struct + VkRenderingAttachmentLocationInfo.STYPE); }
-    /** Unsafe version of {@link #pNext}. */
+    /** Unsafe version of {@link #pNext() pNext}. */
     public static long npNext(long struct) { return memGetAddress(struct + VkRenderingAttachmentLocationInfo.PNEXT); }
-    /** Unsafe version of {@link #colorAttachmentCount}. */
+    /** Unsafe version of {@link #colorAttachmentCount() colorAttachmentCount}. */
     public static int ncolorAttachmentCount(long struct) { return memGetInt(struct + VkRenderingAttachmentLocationInfo.COLORATTACHMENTCOUNT); }
     /** Unsafe version of {@link #pColorAttachmentLocations() pColorAttachmentLocations}. */
     public static @Nullable IntBuffer npColorAttachmentLocations(long struct) { return memIntBufferSafe(memGetAddress(struct + VkRenderingAttachmentLocationInfo.PCOLORATTACHMENTLOCATIONS), ncolorAttachmentCount(struct)); }
@@ -256,7 +251,12 @@ public class VkRenderingAttachmentLocationInfo extends Struct<VkRenderingAttachm
     /** Sets the specified value to the {@code colorAttachmentCount} field of the specified {@code struct}. */
     public static void ncolorAttachmentCount(long struct, int value) { memPutInt(struct + VkRenderingAttachmentLocationInfo.COLORATTACHMENTCOUNT, value); }
     /** Unsafe version of {@link #pColorAttachmentLocations(IntBuffer) pColorAttachmentLocations}. */
-    public static void npColorAttachmentLocations(long struct, @Nullable IntBuffer value) { memPutAddress(struct + VkRenderingAttachmentLocationInfo.PCOLORATTACHMENTLOCATIONS, memAddressSafe(value)); if (value != null) { ncolorAttachmentCount(struct, value.remaining()); } }
+    public static void npColorAttachmentLocations(long struct, @Nullable IntBuffer value) {
+        memPutAddress(struct + VkRenderingAttachmentLocationInfo.PCOLORATTACHMENTLOCATIONS, memAddressSafe(value));
+        if (value != null) {
+            ncolorAttachmentCount(struct, value.remaining());
+        }
+    }
 
     // -----------------------------------
 
@@ -302,17 +302,13 @@ public class VkRenderingAttachmentLocationInfo extends Struct<VkRenderingAttachm
         }
 
         /** @return the value of the {@code sType} field. */
-        @NativeType("VkStructureType")
-        public int sType() { return VkRenderingAttachmentLocationInfo.nsType(address()); }
+        public @NativeType("VkStructureType") int sType() { return VkRenderingAttachmentLocationInfo.nsType(address()); }
         /** @return the value of the {@code pNext} field. */
-        @NativeType("void const *")
-        public long pNext() { return VkRenderingAttachmentLocationInfo.npNext(address()); }
+        public @NativeType("void const *") long pNext() { return VkRenderingAttachmentLocationInfo.npNext(address()); }
         /** @return the value of the {@code colorAttachmentCount} field. */
-        @NativeType("uint32_t")
-        public int colorAttachmentCount() { return VkRenderingAttachmentLocationInfo.ncolorAttachmentCount(address()); }
+        public @NativeType("uint32_t") int colorAttachmentCount() { return VkRenderingAttachmentLocationInfo.ncolorAttachmentCount(address()); }
         /** @return a {@link IntBuffer} view of the data pointed to by the {@code pColorAttachmentLocations} field. */
-        @NativeType("uint32_t const *")
-        public @Nullable IntBuffer pColorAttachmentLocations() { return VkRenderingAttachmentLocationInfo.npColorAttachmentLocations(address()); }
+        public @Nullable @NativeType("uint32_t const *") IntBuffer pColorAttachmentLocations() { return VkRenderingAttachmentLocationInfo.npColorAttachmentLocations(address()); }
 
         /** Sets the specified value to the {@code sType} field. */
         public VkRenderingAttachmentLocationInfo.Buffer sType(@NativeType("VkStructureType") int value) { VkRenderingAttachmentLocationInfo.nsType(address(), value); return this; }

@@ -8,41 +8,31 @@ package org.lwjgl.util.freetype;
 import org.jspecify.annotations.*;
 
 import org.lwjgl.system.*;
+import org.lwjgl.system.ffm.*;
 
 import static org.lwjgl.system.MemoryUtil.*;
+import static org.lwjgl.system.ffm.FFM.*;
 
 /** Callback function: {@link #invoke FT_Module_Destructor} */
-public abstract class FT_Module_Destructor extends Callback implements FT_Module_DestructorI {
+@FunctionalInterface
+@NativeType("FT_Module_Destructor")
+public interface FT_Module_Destructor extends Callback {
 
-    /**
-     * Creates a {@code FT_Module_Destructor} instance from the specified function pointer.
-     *
-     * @return the new {@code FT_Module_Destructor}
-     */
-    public static FT_Module_Destructor create(long functionPointer) { return create(Callback.get(functionPointer), functionPointer); }
+    UpcallBinder<FT_Module_Destructor> $ = ffmUpcall(FT_Module_Destructor.class, FreeType.LazyInit.BINDER_CONFIG);
+
+    @Override
+    default UpcallBinder<FT_Module_Destructor> binder() { return $; }
+
+    /** Creates a {@code FT_Module_Destructor} instance from the specified function pointer. */
+    static FT_Module_Destructor create(long functionPointer) { return $.container(Upcalls.get(functionPointer), functionPointer); }
 
     /** Like {@link #create(long) create}, but returns {@code null} if {@code functionPointer} is {@code NULL}. */
-    public static @Nullable FT_Module_Destructor createSafe(long functionPointer) { return functionPointer == NULL ? null : create(functionPointer); }
+    static @Nullable FT_Module_Destructor createSafe(long functionPointer) { return functionPointer == NULL ? null : create(functionPointer); }
 
-    /** Creates a {@code FT_Module_Destructor} instance that delegates to the specified {@code FT_Module_DestructorI} instance. */
-    public static FT_Module_Destructor create(FT_Module_DestructorI instance) { return create(instance, instance.address()); }
+    /** Creates a {@code FT_Module_Destructor} instance that delegates to the specified callback. */
+    static FT_Module_Destructor create(FT_Module_Destructor instance) { return $.container(instance, instance.address()); }
 
-    private static FT_Module_Destructor create(FT_Module_DestructorI instance, long functionPointer) {
-        return instance instanceof FT_Module_Destructor
-            ? (FT_Module_Destructor)instance
-            : new FT_Module_Destructor(functionPointer) {
-                @Override public void invoke(long module) {
-                    instance.invoke(module);
-                }
-            };
-    }
-
-    protected FT_Module_Destructor() {
-        super(DESCRIPTOR);
-    }
-
-    FT_Module_Destructor(long functionPointer) {
-        super(functionPointer);
-    }
+    /** {@code void (* FT_Module_Destructor) (FT_Module module)} */
+    void invoke(@FFMPointer @NativeType("FT_Module") long module);
 
 }

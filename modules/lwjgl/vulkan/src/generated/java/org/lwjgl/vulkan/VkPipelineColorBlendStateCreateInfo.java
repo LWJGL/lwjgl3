@@ -14,7 +14,6 @@ import org.lwjgl.system.*;
 
 import static org.lwjgl.system.Checks.*;
 import static org.lwjgl.system.MemoryUtil.*;
-import static org.lwjgl.system.MemoryStack.*;
 
 /**
  * <pre><code>
@@ -49,7 +48,7 @@ public class VkPipelineColorBlendStateCreateInfo extends Struct<VkPipelineColorB
         BLENDCONSTANTS;
 
     static {
-        Layout layout = __struct(
+        var layout = __struct(
             __member(4),
             __member(POINTER_SIZE),
             __member(4),
@@ -89,36 +88,29 @@ public class VkPipelineColorBlendStateCreateInfo extends Struct<VkPipelineColorB
      * <p>The created instance holds a strong reference to the container object.</p>
      */
     public VkPipelineColorBlendStateCreateInfo(ByteBuffer container) {
-        super(memAddress(container), __checkContainer(container, SIZEOF));
+        __checkContainer(container, SIZEOF);
+        super(memAddress(container), container);
     }
 
     @Override
     public int sizeof() { return SIZEOF; }
 
     /** @return the value of the {@code sType} field. */
-    @NativeType("VkStructureType")
-    public int sType() { return nsType(address()); }
+    public @NativeType("VkStructureType") int sType() { return nsType(address()); }
     /** @return the value of the {@code pNext} field. */
-    @NativeType("void const *")
-    public long pNext() { return npNext(address()); }
+    public @NativeType("void const *") long pNext() { return npNext(address()); }
     /** @return the value of the {@code flags} field. */
-    @NativeType("VkPipelineColorBlendStateCreateFlags")
-    public int flags() { return nflags(address()); }
+    public @NativeType("VkPipelineColorBlendStateCreateFlags") int flags() { return nflags(address()); }
     /** @return the value of the {@code logicOpEnable} field. */
-    @NativeType("VkBool32")
-    public boolean logicOpEnable() { return nlogicOpEnable(address()) != 0; }
+    public @NativeType("VkBool32") boolean logicOpEnable() { return nlogicOpEnable(address()) != 0; }
     /** @return the value of the {@code logicOp} field. */
-    @NativeType("VkLogicOp")
-    public int logicOp() { return nlogicOp(address()); }
+    public @NativeType("VkLogicOp") int logicOp() { return nlogicOp(address()); }
     /** @return the value of the {@code attachmentCount} field. */
-    @NativeType("uint32_t")
-    public int attachmentCount() { return nattachmentCount(address()); }
+    public @NativeType("uint32_t") int attachmentCount() { return nattachmentCount(address()); }
     /** @return a {@link VkPipelineColorBlendAttachmentState.Buffer} view of the struct array pointed to by the {@code pAttachments} field. */
-    @NativeType("VkPipelineColorBlendAttachmentState const *")
-    public VkPipelineColorBlendAttachmentState.@Nullable Buffer pAttachments() { return npAttachments(address()); }
+    public @NativeType("VkPipelineColorBlendAttachmentState const *") VkPipelineColorBlendAttachmentState.@Nullable Buffer pAttachments() { return npAttachments(address()); }
     /** @return a {@link FloatBuffer} view of the {@code blendConstants} field. */
-    @NativeType("float[4]")
-    public FloatBuffer blendConstants() { return nblendConstants(address()); }
+    public @NativeType("float[4]") FloatBuffer blendConstants() { return nblendConstants(address()); }
     /** @return the value at the specified index of the {@code blendConstants} field. */
     public float blendConstants(int index) { return nblendConstants(address(), index); }
 
@@ -166,7 +158,6 @@ public class VkPipelineColorBlendStateCreateInfo extends Struct<VkPipelineColorB
         attachmentCount(attachmentCount);
         pAttachments(pAttachments);
         blendConstants(blendConstants);
-
         return this;
     }
 
@@ -196,7 +187,7 @@ public class VkPipelineColorBlendStateCreateInfo extends Struct<VkPipelineColorB
 
     /** Returns a new {@code VkPipelineColorBlendStateCreateInfo} instance allocated with {@link BufferUtils}. */
     public static VkPipelineColorBlendStateCreateInfo create() {
-        ByteBuffer container = BufferUtils.createByteBuffer(SIZEOF);
+        var container = BufferUtils.createByteBuffer(SIZEOF);
         return new VkPipelineColorBlendStateCreateInfo(memAddress(container), container);
     }
 
@@ -234,7 +225,7 @@ public class VkPipelineColorBlendStateCreateInfo extends Struct<VkPipelineColorB
      * @param capacity the buffer capacity
      */
     public static VkPipelineColorBlendStateCreateInfo.Buffer create(int capacity) {
-        ByteBuffer container = __create(capacity, SIZEOF);
+        var container = __create(capacity, SIZEOF);
         return new Buffer(memAddress(container), container, -1, 0, capacity, capacity);
     }
 
@@ -293,26 +284,24 @@ public class VkPipelineColorBlendStateCreateInfo extends Struct<VkPipelineColorB
 
     // -----------------------------------
 
-    /** Unsafe version of {@link #sType}. */
+    /** Unsafe version of {@link #sType() sType}. */
     public static int nsType(long struct) { return memGetInt(struct + VkPipelineColorBlendStateCreateInfo.STYPE); }
-    /** Unsafe version of {@link #pNext}. */
+    /** Unsafe version of {@link #pNext() pNext}. */
     public static long npNext(long struct) { return memGetAddress(struct + VkPipelineColorBlendStateCreateInfo.PNEXT); }
-    /** Unsafe version of {@link #flags}. */
+    /** Unsafe version of {@link #flags() flags}. */
     public static int nflags(long struct) { return memGetInt(struct + VkPipelineColorBlendStateCreateInfo.FLAGS); }
-    /** Unsafe version of {@link #logicOpEnable}. */
+    /** Unsafe version of {@link #logicOpEnable() logicOpEnable}. */
     public static int nlogicOpEnable(long struct) { return memGetInt(struct + VkPipelineColorBlendStateCreateInfo.LOGICOPENABLE); }
-    /** Unsafe version of {@link #logicOp}. */
+    /** Unsafe version of {@link #logicOp() logicOp}. */
     public static int nlogicOp(long struct) { return memGetInt(struct + VkPipelineColorBlendStateCreateInfo.LOGICOP); }
-    /** Unsafe version of {@link #attachmentCount}. */
+    /** Unsafe version of {@link #attachmentCount() attachmentCount}. */
     public static int nattachmentCount(long struct) { return memGetInt(struct + VkPipelineColorBlendStateCreateInfo.ATTACHMENTCOUNT); }
-    /** Unsafe version of {@link #pAttachments}. */
+    /** Unsafe version of {@link #pAttachments() pAttachments}. */
     public static VkPipelineColorBlendAttachmentState.@Nullable Buffer npAttachments(long struct) { return VkPipelineColorBlendAttachmentState.createSafe(memGetAddress(struct + VkPipelineColorBlendStateCreateInfo.PATTACHMENTS), nattachmentCount(struct)); }
-    /** Unsafe version of {@link #blendConstants}. */
+    /** Unsafe version of {@link #blendConstants() blendConstants}. */
     public static FloatBuffer nblendConstants(long struct) { return memFloatBuffer(struct + VkPipelineColorBlendStateCreateInfo.BLENDCONSTANTS, 4); }
     /** Unsafe version of {@link #blendConstants(int) blendConstants}. */
-    public static float nblendConstants(long struct, int index) {
-        return memGetFloat(struct + VkPipelineColorBlendStateCreateInfo.BLENDCONSTANTS + check(index, 4) * 4);
-    }
+    public static float nblendConstants(long struct, int index) { return memGetFloat(struct + VkPipelineColorBlendStateCreateInfo.BLENDCONSTANTS + check(index, 4) * 4); }
 
     /** Unsafe version of {@link #sType(int) sType}. */
     public static void nsType(long struct, int value) { memPutInt(struct + VkPipelineColorBlendStateCreateInfo.STYPE, value); }
@@ -327,16 +316,21 @@ public class VkPipelineColorBlendStateCreateInfo extends Struct<VkPipelineColorB
     /** Sets the specified value to the {@code attachmentCount} field of the specified {@code struct}. */
     public static void nattachmentCount(long struct, int value) { memPutInt(struct + VkPipelineColorBlendStateCreateInfo.ATTACHMENTCOUNT, value); }
     /** Unsafe version of {@link #pAttachments(VkPipelineColorBlendAttachmentState.Buffer) pAttachments}. */
-    public static void npAttachments(long struct, VkPipelineColorBlendAttachmentState.@Nullable Buffer value) { memPutAddress(struct + VkPipelineColorBlendStateCreateInfo.PATTACHMENTS, memAddressSafe(value)); if (value != null) { nattachmentCount(struct, value.remaining()); } }
+    public static void npAttachments(long struct, VkPipelineColorBlendAttachmentState.@Nullable Buffer value) {
+        memPutAddress(struct + VkPipelineColorBlendStateCreateInfo.PATTACHMENTS, memAddressSafe(value));
+        if (value != null) {
+            nattachmentCount(struct, value.remaining());
+        }
+    }
     /** Unsafe version of {@link #blendConstants(FloatBuffer) blendConstants}. */
     public static void nblendConstants(long struct, FloatBuffer value) {
-        if (CHECKS) { checkGT(value, 4); }
+        if (CHECKS) {
+            checkGT(value, 4);
+        }
         memCopy(memAddress(value), struct + VkPipelineColorBlendStateCreateInfo.BLENDCONSTANTS, value.remaining() * 4);
     }
     /** Unsafe version of {@link #blendConstants(int, float) blendConstants}. */
-    public static void nblendConstants(long struct, int index, float value) {
-        memPutFloat(struct + VkPipelineColorBlendStateCreateInfo.BLENDCONSTANTS + check(index, 4) * 4, value);
-    }
+    public static void nblendConstants(long struct, int index, float value) { memPutFloat(struct + VkPipelineColorBlendStateCreateInfo.BLENDCONSTANTS + check(index, 4) * 4, value); }
 
     // -----------------------------------
 
@@ -382,29 +376,21 @@ public class VkPipelineColorBlendStateCreateInfo extends Struct<VkPipelineColorB
         }
 
         /** @return the value of the {@code sType} field. */
-        @NativeType("VkStructureType")
-        public int sType() { return VkPipelineColorBlendStateCreateInfo.nsType(address()); }
+        public @NativeType("VkStructureType") int sType() { return VkPipelineColorBlendStateCreateInfo.nsType(address()); }
         /** @return the value of the {@code pNext} field. */
-        @NativeType("void const *")
-        public long pNext() { return VkPipelineColorBlendStateCreateInfo.npNext(address()); }
+        public @NativeType("void const *") long pNext() { return VkPipelineColorBlendStateCreateInfo.npNext(address()); }
         /** @return the value of the {@code flags} field. */
-        @NativeType("VkPipelineColorBlendStateCreateFlags")
-        public int flags() { return VkPipelineColorBlendStateCreateInfo.nflags(address()); }
+        public @NativeType("VkPipelineColorBlendStateCreateFlags") int flags() { return VkPipelineColorBlendStateCreateInfo.nflags(address()); }
         /** @return the value of the {@code logicOpEnable} field. */
-        @NativeType("VkBool32")
-        public boolean logicOpEnable() { return VkPipelineColorBlendStateCreateInfo.nlogicOpEnable(address()) != 0; }
+        public @NativeType("VkBool32") boolean logicOpEnable() { return VkPipelineColorBlendStateCreateInfo.nlogicOpEnable(address()) != 0; }
         /** @return the value of the {@code logicOp} field. */
-        @NativeType("VkLogicOp")
-        public int logicOp() { return VkPipelineColorBlendStateCreateInfo.nlogicOp(address()); }
+        public @NativeType("VkLogicOp") int logicOp() { return VkPipelineColorBlendStateCreateInfo.nlogicOp(address()); }
         /** @return the value of the {@code attachmentCount} field. */
-        @NativeType("uint32_t")
-        public int attachmentCount() { return VkPipelineColorBlendStateCreateInfo.nattachmentCount(address()); }
+        public @NativeType("uint32_t") int attachmentCount() { return VkPipelineColorBlendStateCreateInfo.nattachmentCount(address()); }
         /** @return a {@link VkPipelineColorBlendAttachmentState.Buffer} view of the struct array pointed to by the {@code pAttachments} field. */
-        @NativeType("VkPipelineColorBlendAttachmentState const *")
-        public VkPipelineColorBlendAttachmentState.@Nullable Buffer pAttachments() { return VkPipelineColorBlendStateCreateInfo.npAttachments(address()); }
+        public @NativeType("VkPipelineColorBlendAttachmentState const *") VkPipelineColorBlendAttachmentState.@Nullable Buffer pAttachments() { return VkPipelineColorBlendStateCreateInfo.npAttachments(address()); }
         /** @return a {@link FloatBuffer} view of the {@code blendConstants} field. */
-        @NativeType("float[4]")
-        public FloatBuffer blendConstants() { return VkPipelineColorBlendStateCreateInfo.nblendConstants(address()); }
+        public @NativeType("float[4]") FloatBuffer blendConstants() { return VkPipelineColorBlendStateCreateInfo.nblendConstants(address()); }
         /** @return the value at the specified index of the {@code blendConstants} field. */
         public float blendConstants(int index) { return VkPipelineColorBlendStateCreateInfo.nblendConstants(address(), index); }
 

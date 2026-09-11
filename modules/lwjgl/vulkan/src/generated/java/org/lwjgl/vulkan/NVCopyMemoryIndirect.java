@@ -5,12 +5,23 @@
  */
 package org.lwjgl.vulkan;
 
-import org.lwjgl.system.*;
+import java.lang.foreign.*;
 
-import static org.lwjgl.system.Checks.*;
-import static org.lwjgl.system.JNI.*;
+import org.lwjgl.system.*;
+import org.lwjgl.system.ffm.*;
+
+import static org.lwjgl.system.ffm.FFM.*;
 
 public class NVCopyMemoryIndirect {
+
+    public static final Binding $ = ffmGenerate(Binding.class, VK.LIBRARY_CONFIG);
+
+    @FFMFunctionAddress
+    @FFMPrefix("vk")
+    public interface Binding {
+        void CmdCopyMemoryIndirectNV(MemorySegment __functionAddress, @FFMPointer long commandBuffer, long copyBufferAddress, @FFMUnsigned int copyCount, @FFMUnsigned int stride);
+        void CmdCopyMemoryToImageIndirectNV(MemorySegment __functionAddress, @FFMPointer long commandBuffer, long copyBufferAddress, @FFMUnsigned int copyCount, @FFMUnsigned int stride, long dstImage, @FFMUnsigned int dstImageLayout, @FFMPointer long pImageSubresources);
+    }
 
     public static final int VK_NV_COPY_MEMORY_INDIRECT_SPEC_VERSION = 1;
 
@@ -28,22 +39,16 @@ public class NVCopyMemoryIndirect {
 
     /** {@code void vkCmdCopyMemoryIndirectNV(VkCommandBuffer commandBuffer, VkDeviceAddress copyBufferAddress, uint32_t copyCount, uint32_t stride)} */
     public static void vkCmdCopyMemoryIndirectNV(VkCommandBuffer commandBuffer, @NativeType("VkDeviceAddress") long copyBufferAddress, @NativeType("uint32_t") int copyCount, @NativeType("uint32_t") int stride) {
-        long __functionAddress = commandBuffer.getCapabilities().vkCmdCopyMemoryIndirectNV;
-        if (CHECKS) {
-            check(__functionAddress);
-        }
-        callPJV(commandBuffer.address(), copyBufferAddress, copyCount, stride, __functionAddress);
+        var __functionAddress = commandBuffer.capabilities().vkCmdCopyMemoryIndirectNV;
+        $.CmdCopyMemoryIndirectNV(__functionAddress, commandBuffer.address(), copyBufferAddress, copyCount, stride);
     }
 
     // --- [ vkCmdCopyMemoryToImageIndirectNV ] ---
 
     /** {@code void vkCmdCopyMemoryToImageIndirectNV(VkCommandBuffer commandBuffer, VkDeviceAddress copyBufferAddress, uint32_t copyCount, uint32_t stride, VkImage dstImage, VkImageLayout dstImageLayout, VkImageSubresourceLayers const * pImageSubresources)} */
     public static void nvkCmdCopyMemoryToImageIndirectNV(VkCommandBuffer commandBuffer, long copyBufferAddress, int copyCount, int stride, long dstImage, int dstImageLayout, long pImageSubresources) {
-        long __functionAddress = commandBuffer.getCapabilities().vkCmdCopyMemoryToImageIndirectNV;
-        if (CHECKS) {
-            check(__functionAddress);
-        }
-        callPJJPV(commandBuffer.address(), copyBufferAddress, copyCount, stride, dstImage, dstImageLayout, pImageSubresources, __functionAddress);
+        var __functionAddress = commandBuffer.capabilities().vkCmdCopyMemoryToImageIndirectNV;
+        $.CmdCopyMemoryToImageIndirectNV(__functionAddress, commandBuffer.address(), copyBufferAddress, copyCount, stride, dstImage, dstImageLayout, pImageSubresources);
     }
 
     /** {@code void vkCmdCopyMemoryToImageIndirectNV(VkCommandBuffer commandBuffer, VkDeviceAddress copyBufferAddress, uint32_t copyCount, uint32_t stride, VkImage dstImage, VkImageLayout dstImageLayout, VkImageSubresourceLayers const * pImageSubresources)} */

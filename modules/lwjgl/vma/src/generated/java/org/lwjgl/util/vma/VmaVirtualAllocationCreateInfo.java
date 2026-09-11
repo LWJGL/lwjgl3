@@ -13,7 +13,6 @@ import org.lwjgl.*;
 import org.lwjgl.system.*;
 
 import static org.lwjgl.system.MemoryUtil.*;
-import static org.lwjgl.system.MemoryStack.*;
 
 /**
  * <pre>{@code
@@ -40,7 +39,7 @@ public class VmaVirtualAllocationCreateInfo extends Struct<VmaVirtualAllocationC
         PUSERDATA;
 
     static {
-        Layout layout = __struct(
+        var layout = __struct(
             __member(8),
             __member(8),
             __member(4),
@@ -72,24 +71,21 @@ public class VmaVirtualAllocationCreateInfo extends Struct<VmaVirtualAllocationC
      * <p>The created instance holds a strong reference to the container object.</p>
      */
     public VmaVirtualAllocationCreateInfo(ByteBuffer container) {
-        super(memAddress(container), __checkContainer(container, SIZEOF));
+        __checkContainer(container, SIZEOF);
+        super(memAddress(container), container);
     }
 
     @Override
     public int sizeof() { return SIZEOF; }
 
     /** @return the value of the {@code size} field. */
-    @NativeType("VkDeviceSize")
-    public long size() { return nsize(address()); }
+    public @NativeType("VkDeviceSize") long size() { return nsize(address()); }
     /** @return the value of the {@code alignment} field. */
-    @NativeType("VkDeviceSize")
-    public long alignment() { return nalignment(address()); }
+    public @NativeType("VkDeviceSize") long alignment() { return nalignment(address()); }
     /** @return the value of the {@code flags} field. */
-    @NativeType("VmaVirtualAllocationCreateFlags")
-    public int flags() { return nflags(address()); }
+    public @NativeType("VmaVirtualAllocationCreateFlags") int flags() { return nflags(address()); }
     /** @return the value of the {@code pUserData} field. */
-    @NativeType("void *")
-    public long pUserData() { return npUserData(address()); }
+    public @NativeType("void *") long pUserData() { return npUserData(address()); }
 
     /** Sets the specified value to the {@code size} field. */
     public VmaVirtualAllocationCreateInfo size(@NativeType("VkDeviceSize") long value) { nsize(address(), value); return this; }
@@ -111,7 +107,6 @@ public class VmaVirtualAllocationCreateInfo extends Struct<VmaVirtualAllocationC
         alignment(alignment);
         flags(flags);
         pUserData(pUserData);
-
         return this;
     }
 
@@ -141,7 +136,7 @@ public class VmaVirtualAllocationCreateInfo extends Struct<VmaVirtualAllocationC
 
     /** Returns a new {@code VmaVirtualAllocationCreateInfo} instance allocated with {@link BufferUtils}. */
     public static VmaVirtualAllocationCreateInfo create() {
-        ByteBuffer container = BufferUtils.createByteBuffer(SIZEOF);
+        var container = BufferUtils.createByteBuffer(SIZEOF);
         return new VmaVirtualAllocationCreateInfo(memAddress(container), container);
     }
 
@@ -179,7 +174,7 @@ public class VmaVirtualAllocationCreateInfo extends Struct<VmaVirtualAllocationC
      * @param capacity the buffer capacity
      */
     public static VmaVirtualAllocationCreateInfo.Buffer create(int capacity) {
-        ByteBuffer container = __create(capacity, SIZEOF);
+        var container = __create(capacity, SIZEOF);
         return new Buffer(memAddress(container), container, -1, 0, capacity, capacity);
     }
 
@@ -238,13 +233,13 @@ public class VmaVirtualAllocationCreateInfo extends Struct<VmaVirtualAllocationC
 
     // -----------------------------------
 
-    /** Unsafe version of {@link #size}. */
+    /** Unsafe version of {@link #size() size}. */
     public static long nsize(long struct) { return memGetLong(struct + VmaVirtualAllocationCreateInfo.SIZE); }
-    /** Unsafe version of {@link #alignment}. */
+    /** Unsafe version of {@link #alignment() alignment}. */
     public static long nalignment(long struct) { return memGetLong(struct + VmaVirtualAllocationCreateInfo.ALIGNMENT); }
-    /** Unsafe version of {@link #flags}. */
+    /** Unsafe version of {@link #flags() flags}. */
     public static int nflags(long struct) { return memGetInt(struct + VmaVirtualAllocationCreateInfo.FLAGS); }
-    /** Unsafe version of {@link #pUserData}. */
+    /** Unsafe version of {@link #pUserData() pUserData}. */
     public static long npUserData(long struct) { return memGetAddress(struct + VmaVirtualAllocationCreateInfo.PUSERDATA); }
 
     /** Unsafe version of {@link #size(long) size}. */
@@ -300,17 +295,13 @@ public class VmaVirtualAllocationCreateInfo extends Struct<VmaVirtualAllocationC
         }
 
         /** @return the value of the {@code size} field. */
-        @NativeType("VkDeviceSize")
-        public long size() { return VmaVirtualAllocationCreateInfo.nsize(address()); }
+        public @NativeType("VkDeviceSize") long size() { return VmaVirtualAllocationCreateInfo.nsize(address()); }
         /** @return the value of the {@code alignment} field. */
-        @NativeType("VkDeviceSize")
-        public long alignment() { return VmaVirtualAllocationCreateInfo.nalignment(address()); }
+        public @NativeType("VkDeviceSize") long alignment() { return VmaVirtualAllocationCreateInfo.nalignment(address()); }
         /** @return the value of the {@code flags} field. */
-        @NativeType("VmaVirtualAllocationCreateFlags")
-        public int flags() { return VmaVirtualAllocationCreateInfo.nflags(address()); }
+        public @NativeType("VmaVirtualAllocationCreateFlags") int flags() { return VmaVirtualAllocationCreateInfo.nflags(address()); }
         /** @return the value of the {@code pUserData} field. */
-        @NativeType("void *")
-        public long pUserData() { return VmaVirtualAllocationCreateInfo.npUserData(address()); }
+        public @NativeType("void *") long pUserData() { return VmaVirtualAllocationCreateInfo.npUserData(address()); }
 
         /** Sets the specified value to the {@code size} field. */
         public VmaVirtualAllocationCreateInfo.Buffer size(@NativeType("VkDeviceSize") long value) { VmaVirtualAllocationCreateInfo.nsize(address(), value); return this; }

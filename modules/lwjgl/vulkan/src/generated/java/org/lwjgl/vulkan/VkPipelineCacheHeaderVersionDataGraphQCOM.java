@@ -14,8 +14,6 @@ import org.lwjgl.system.*;
 
 import static org.lwjgl.system.Checks.*;
 import static org.lwjgl.system.MemoryUtil.*;
-import static org.lwjgl.system.MemoryStack.*;
-
 import static org.lwjgl.vulkan.QCOMDataGraphModel.*;
 
 /**
@@ -45,7 +43,7 @@ public class VkPipelineCacheHeaderVersionDataGraphQCOM extends Struct<VkPipeline
         TOOLCHAINVERSION;
 
     static {
-        Layout layout = __struct(
+        var layout = __struct(
             __member(4),
             __member(4),
             __member(4),
@@ -79,30 +77,25 @@ public class VkPipelineCacheHeaderVersionDataGraphQCOM extends Struct<VkPipeline
      * <p>The created instance holds a strong reference to the container object.</p>
      */
     public VkPipelineCacheHeaderVersionDataGraphQCOM(ByteBuffer container) {
-        super(memAddress(container), __checkContainer(container, SIZEOF));
+        __checkContainer(container, SIZEOF);
+        super(memAddress(container), container);
     }
 
     @Override
     public int sizeof() { return SIZEOF; }
 
     /** @return the value of the {@code headerSize} field. */
-    @NativeType("uint32_t")
-    public int headerSize() { return nheaderSize(address()); }
+    public @NativeType("uint32_t") int headerSize() { return nheaderSize(address()); }
     /** @return the value of the {@code headerVersion} field. */
-    @NativeType("VkPipelineCacheHeaderVersion")
-    public int headerVersion() { return nheaderVersion(address()); }
+    public @NativeType("VkPipelineCacheHeaderVersion") int headerVersion() { return nheaderVersion(address()); }
     /** @return the value of the {@code cacheType} field. */
-    @NativeType("VkDataGraphModelCacheTypeQCOM")
-    public int cacheType() { return ncacheType(address()); }
+    public @NativeType("VkDataGraphModelCacheTypeQCOM") int cacheType() { return ncacheType(address()); }
     /** @return the value of the {@code cacheVersion} field. */
-    @NativeType("uint32_t")
-    public int cacheVersion() { return ncacheVersion(address()); }
+    public @NativeType("uint32_t") int cacheVersion() { return ncacheVersion(address()); }
     /** @return a {@link IntBuffer} view of the {@code toolchainVersion} field. */
-    @NativeType("uint32_t[VK_DATA_GRAPH_MODEL_TOOLCHAIN_VERSION_LENGTH_QCOM]")
-    public IntBuffer toolchainVersion() { return ntoolchainVersion(address()); }
+    public @NativeType("uint32_t[VK_DATA_GRAPH_MODEL_TOOLCHAIN_VERSION_LENGTH_QCOM]") IntBuffer toolchainVersion() { return ntoolchainVersion(address()); }
     /** @return the value at the specified index of the {@code toolchainVersion} field. */
-    @NativeType("uint32_t")
-    public int toolchainVersion(int index) { return ntoolchainVersion(address(), index); }
+    public @NativeType("uint32_t") int toolchainVersion(int index) { return ntoolchainVersion(address(), index); }
 
     /** Sets the specified value to the {@code headerSize} field. */
     public VkPipelineCacheHeaderVersionDataGraphQCOM headerSize(@NativeType("uint32_t") int value) { nheaderSize(address(), value); return this; }
@@ -130,7 +123,6 @@ public class VkPipelineCacheHeaderVersionDataGraphQCOM extends Struct<VkPipeline
         cacheType(cacheType);
         cacheVersion(cacheVersion);
         toolchainVersion(toolchainVersion);
-
         return this;
     }
 
@@ -160,7 +152,7 @@ public class VkPipelineCacheHeaderVersionDataGraphQCOM extends Struct<VkPipeline
 
     /** Returns a new {@code VkPipelineCacheHeaderVersionDataGraphQCOM} instance allocated with {@link BufferUtils}. */
     public static VkPipelineCacheHeaderVersionDataGraphQCOM create() {
-        ByteBuffer container = BufferUtils.createByteBuffer(SIZEOF);
+        var container = BufferUtils.createByteBuffer(SIZEOF);
         return new VkPipelineCacheHeaderVersionDataGraphQCOM(memAddress(container), container);
     }
 
@@ -198,7 +190,7 @@ public class VkPipelineCacheHeaderVersionDataGraphQCOM extends Struct<VkPipeline
      * @param capacity the buffer capacity
      */
     public static VkPipelineCacheHeaderVersionDataGraphQCOM.Buffer create(int capacity) {
-        ByteBuffer container = __create(capacity, SIZEOF);
+        var container = __create(capacity, SIZEOF);
         return new Buffer(memAddress(container), container, -1, 0, capacity, capacity);
     }
 
@@ -257,20 +249,18 @@ public class VkPipelineCacheHeaderVersionDataGraphQCOM extends Struct<VkPipeline
 
     // -----------------------------------
 
-    /** Unsafe version of {@link #headerSize}. */
+    /** Unsafe version of {@link #headerSize() headerSize}. */
     public static int nheaderSize(long struct) { return memGetInt(struct + VkPipelineCacheHeaderVersionDataGraphQCOM.HEADERSIZE); }
-    /** Unsafe version of {@link #headerVersion}. */
+    /** Unsafe version of {@link #headerVersion() headerVersion}. */
     public static int nheaderVersion(long struct) { return memGetInt(struct + VkPipelineCacheHeaderVersionDataGraphQCOM.HEADERVERSION); }
-    /** Unsafe version of {@link #cacheType}. */
+    /** Unsafe version of {@link #cacheType() cacheType}. */
     public static int ncacheType(long struct) { return memGetInt(struct + VkPipelineCacheHeaderVersionDataGraphQCOM.CACHETYPE); }
-    /** Unsafe version of {@link #cacheVersion}. */
+    /** Unsafe version of {@link #cacheVersion() cacheVersion}. */
     public static int ncacheVersion(long struct) { return memGetInt(struct + VkPipelineCacheHeaderVersionDataGraphQCOM.CACHEVERSION); }
-    /** Unsafe version of {@link #toolchainVersion}. */
+    /** Unsafe version of {@link #toolchainVersion() toolchainVersion}. */
     public static IntBuffer ntoolchainVersion(long struct) { return memIntBuffer(struct + VkPipelineCacheHeaderVersionDataGraphQCOM.TOOLCHAINVERSION, VK_DATA_GRAPH_MODEL_TOOLCHAIN_VERSION_LENGTH_QCOM); }
     /** Unsafe version of {@link #toolchainVersion(int) toolchainVersion}. */
-    public static int ntoolchainVersion(long struct, int index) {
-        return memGetInt(struct + VkPipelineCacheHeaderVersionDataGraphQCOM.TOOLCHAINVERSION + check(index, VK_DATA_GRAPH_MODEL_TOOLCHAIN_VERSION_LENGTH_QCOM) * 4);
-    }
+    public static int ntoolchainVersion(long struct, int index) { return memGetInt(struct + VkPipelineCacheHeaderVersionDataGraphQCOM.TOOLCHAINVERSION + check(index, VK_DATA_GRAPH_MODEL_TOOLCHAIN_VERSION_LENGTH_QCOM) * 4); }
 
     /** Unsafe version of {@link #headerSize(int) headerSize}. */
     public static void nheaderSize(long struct, int value) { memPutInt(struct + VkPipelineCacheHeaderVersionDataGraphQCOM.HEADERSIZE, value); }
@@ -282,13 +272,13 @@ public class VkPipelineCacheHeaderVersionDataGraphQCOM extends Struct<VkPipeline
     public static void ncacheVersion(long struct, int value) { memPutInt(struct + VkPipelineCacheHeaderVersionDataGraphQCOM.CACHEVERSION, value); }
     /** Unsafe version of {@link #toolchainVersion(IntBuffer) toolchainVersion}. */
     public static void ntoolchainVersion(long struct, IntBuffer value) {
-        if (CHECKS) { checkGT(value, VK_DATA_GRAPH_MODEL_TOOLCHAIN_VERSION_LENGTH_QCOM); }
+        if (CHECKS) {
+            checkGT(value, VK_DATA_GRAPH_MODEL_TOOLCHAIN_VERSION_LENGTH_QCOM);
+        }
         memCopy(memAddress(value), struct + VkPipelineCacheHeaderVersionDataGraphQCOM.TOOLCHAINVERSION, value.remaining() * 4);
     }
     /** Unsafe version of {@link #toolchainVersion(int, int) toolchainVersion}. */
-    public static void ntoolchainVersion(long struct, int index, int value) {
-        memPutInt(struct + VkPipelineCacheHeaderVersionDataGraphQCOM.TOOLCHAINVERSION + check(index, VK_DATA_GRAPH_MODEL_TOOLCHAIN_VERSION_LENGTH_QCOM) * 4, value);
-    }
+    public static void ntoolchainVersion(long struct, int index, int value) { memPutInt(struct + VkPipelineCacheHeaderVersionDataGraphQCOM.TOOLCHAINVERSION + check(index, VK_DATA_GRAPH_MODEL_TOOLCHAIN_VERSION_LENGTH_QCOM) * 4, value); }
 
     // -----------------------------------
 
@@ -334,23 +324,17 @@ public class VkPipelineCacheHeaderVersionDataGraphQCOM extends Struct<VkPipeline
         }
 
         /** @return the value of the {@code headerSize} field. */
-        @NativeType("uint32_t")
-        public int headerSize() { return VkPipelineCacheHeaderVersionDataGraphQCOM.nheaderSize(address()); }
+        public @NativeType("uint32_t") int headerSize() { return VkPipelineCacheHeaderVersionDataGraphQCOM.nheaderSize(address()); }
         /** @return the value of the {@code headerVersion} field. */
-        @NativeType("VkPipelineCacheHeaderVersion")
-        public int headerVersion() { return VkPipelineCacheHeaderVersionDataGraphQCOM.nheaderVersion(address()); }
+        public @NativeType("VkPipelineCacheHeaderVersion") int headerVersion() { return VkPipelineCacheHeaderVersionDataGraphQCOM.nheaderVersion(address()); }
         /** @return the value of the {@code cacheType} field. */
-        @NativeType("VkDataGraphModelCacheTypeQCOM")
-        public int cacheType() { return VkPipelineCacheHeaderVersionDataGraphQCOM.ncacheType(address()); }
+        public @NativeType("VkDataGraphModelCacheTypeQCOM") int cacheType() { return VkPipelineCacheHeaderVersionDataGraphQCOM.ncacheType(address()); }
         /** @return the value of the {@code cacheVersion} field. */
-        @NativeType("uint32_t")
-        public int cacheVersion() { return VkPipelineCacheHeaderVersionDataGraphQCOM.ncacheVersion(address()); }
+        public @NativeType("uint32_t") int cacheVersion() { return VkPipelineCacheHeaderVersionDataGraphQCOM.ncacheVersion(address()); }
         /** @return a {@link IntBuffer} view of the {@code toolchainVersion} field. */
-        @NativeType("uint32_t[VK_DATA_GRAPH_MODEL_TOOLCHAIN_VERSION_LENGTH_QCOM]")
-        public IntBuffer toolchainVersion() { return VkPipelineCacheHeaderVersionDataGraphQCOM.ntoolchainVersion(address()); }
+        public @NativeType("uint32_t[VK_DATA_GRAPH_MODEL_TOOLCHAIN_VERSION_LENGTH_QCOM]") IntBuffer toolchainVersion() { return VkPipelineCacheHeaderVersionDataGraphQCOM.ntoolchainVersion(address()); }
         /** @return the value at the specified index of the {@code toolchainVersion} field. */
-        @NativeType("uint32_t")
-        public int toolchainVersion(int index) { return VkPipelineCacheHeaderVersionDataGraphQCOM.ntoolchainVersion(address(), index); }
+        public @NativeType("uint32_t") int toolchainVersion(int index) { return VkPipelineCacheHeaderVersionDataGraphQCOM.ntoolchainVersion(address(), index); }
 
         /** Sets the specified value to the {@code headerSize} field. */
         public VkPipelineCacheHeaderVersionDataGraphQCOM.Buffer headerSize(@NativeType("uint32_t") int value) { VkPipelineCacheHeaderVersionDataGraphQCOM.nheaderSize(address(), value); return this; }

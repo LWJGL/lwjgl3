@@ -8,41 +8,31 @@ package org.lwjgl.fmod;
 import org.jspecify.annotations.*;
 
 import org.lwjgl.system.*;
+import org.lwjgl.system.ffm.*;
 
 import static org.lwjgl.system.MemoryUtil.*;
+import static org.lwjgl.system.ffm.FFM.*;
 
 /** Callback function: {@link #invoke FMOD_DSP_CALLBACK} */
-public abstract class FMOD_DSP_CALLBACK extends Callback implements FMOD_DSP_CALLBACKI {
+@FunctionalInterface
+@NativeType("FMOD_DSP_CALLBACK")
+public interface FMOD_DSP_CALLBACK extends Callback {
 
-    /**
-     * Creates a {@code FMOD_DSP_CALLBACK} instance from the specified function pointer.
-     *
-     * @return the new {@code FMOD_DSP_CALLBACK}
-     */
-    public static FMOD_DSP_CALLBACK create(long functionPointer) { return create(Callback.get(functionPointer), functionPointer); }
+    UpcallBinder<FMOD_DSP_CALLBACK> $ = ffmUpcall(FMOD_DSP_CALLBACK.class, FMODStudio.LazyInit.BINDER_CONFIG);
+
+    @Override
+    default UpcallBinder<FMOD_DSP_CALLBACK> binder() { return $; }
+
+    /** Creates a {@code FMOD_DSP_CALLBACK} instance from the specified function pointer. */
+    static FMOD_DSP_CALLBACK create(long functionPointer) { return $.container(Upcalls.get(functionPointer), functionPointer); }
 
     /** Like {@link #create(long) create}, but returns {@code null} if {@code functionPointer} is {@code NULL}. */
-    public static @Nullable FMOD_DSP_CALLBACK createSafe(long functionPointer) { return functionPointer == NULL ? null : create(functionPointer); }
+    static @Nullable FMOD_DSP_CALLBACK createSafe(long functionPointer) { return functionPointer == NULL ? null : create(functionPointer); }
 
-    /** Creates a {@code FMOD_DSP_CALLBACK} instance that delegates to the specified {@code FMOD_DSP_CALLBACKI} instance. */
-    public static FMOD_DSP_CALLBACK create(FMOD_DSP_CALLBACKI instance) { return create(instance, instance.address()); }
+    /** Creates a {@code FMOD_DSP_CALLBACK} instance that delegates to the specified callback. */
+    static FMOD_DSP_CALLBACK create(FMOD_DSP_CALLBACK instance) { return $.container(instance, instance.address()); }
 
-    private static FMOD_DSP_CALLBACK create(FMOD_DSP_CALLBACKI instance, long functionPointer) {
-        return instance instanceof FMOD_DSP_CALLBACK
-            ? (FMOD_DSP_CALLBACK)instance
-            : new FMOD_DSP_CALLBACK(functionPointer) {
-                @Override public int invoke(long dsp, int type, long data) {
-                    return instance.invoke(dsp, type, data);
-                }
-            };
-    }
-
-    protected FMOD_DSP_CALLBACK() {
-        super(DESCRIPTOR);
-    }
-
-    FMOD_DSP_CALLBACK(long functionPointer) {
-        super(functionPointer);
-    }
+    /** {@code FMOD_RESULT (* FMOD_DSP_CALLBACK) (FMOD_DSP * dsp, FMOD_DSP_CALLBACK_TYPE type, void * data)} */
+    @FFMUnsigned @NativeType("FMOD_RESULT") int invoke(@FFMPointer @NativeType("FMOD_DSP *") long dsp, @NativeType("FMOD_DSP_CALLBACK_TYPE") int type, @FFMPointer @NativeType("void *") long data);
 
 }

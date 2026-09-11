@@ -8,41 +8,31 @@ package org.lwjgl.llvm;
 import org.jspecify.annotations.*;
 
 import org.lwjgl.system.*;
+import org.lwjgl.system.ffm.*;
 
 import static org.lwjgl.system.MemoryUtil.*;
+import static org.lwjgl.system.ffm.FFM.*;
 
 /** Callback function: {@link #invoke LLVMOrcMaterializationUnitDiscardFunction} */
-public abstract class LLVMOrcMaterializationUnitDiscardFunction extends Callback implements LLVMOrcMaterializationUnitDiscardFunctionI {
+@FunctionalInterface
+@NativeType("LLVMOrcMaterializationUnitDiscardFunction")
+public interface LLVMOrcMaterializationUnitDiscardFunction extends Callback {
 
-    /**
-     * Creates a {@code LLVMOrcMaterializationUnitDiscardFunction} instance from the specified function pointer.
-     *
-     * @return the new {@code LLVMOrcMaterializationUnitDiscardFunction}
-     */
-    public static LLVMOrcMaterializationUnitDiscardFunction create(long functionPointer) { return create(Callback.get(functionPointer), functionPointer); }
+    UpcallBinder<LLVMOrcMaterializationUnitDiscardFunction> $ = ffmUpcall(LLVMOrcMaterializationUnitDiscardFunction.class, LLVMCore.LazyInit.BINDER_CONFIG);
+
+    @Override
+    default UpcallBinder<LLVMOrcMaterializationUnitDiscardFunction> binder() { return $; }
+
+    /** Creates a {@code LLVMOrcMaterializationUnitDiscardFunction} instance from the specified function pointer. */
+    static LLVMOrcMaterializationUnitDiscardFunction create(long functionPointer) { return $.container(Upcalls.get(functionPointer), functionPointer); }
 
     /** Like {@link #create(long) create}, but returns {@code null} if {@code functionPointer} is {@code NULL}. */
-    public static @Nullable LLVMOrcMaterializationUnitDiscardFunction createSafe(long functionPointer) { return functionPointer == NULL ? null : create(functionPointer); }
+    static @Nullable LLVMOrcMaterializationUnitDiscardFunction createSafe(long functionPointer) { return functionPointer == NULL ? null : create(functionPointer); }
 
-    /** Creates a {@code LLVMOrcMaterializationUnitDiscardFunction} instance that delegates to the specified {@code LLVMOrcMaterializationUnitDiscardFunctionI} instance. */
-    public static LLVMOrcMaterializationUnitDiscardFunction create(LLVMOrcMaterializationUnitDiscardFunctionI instance) { return create(instance, instance.address()); }
+    /** Creates a {@code LLVMOrcMaterializationUnitDiscardFunction} instance that delegates to the specified callback. */
+    static LLVMOrcMaterializationUnitDiscardFunction create(LLVMOrcMaterializationUnitDiscardFunction instance) { return $.container(instance, instance.address()); }
 
-    private static LLVMOrcMaterializationUnitDiscardFunction create(LLVMOrcMaterializationUnitDiscardFunctionI instance, long functionPointer) {
-        return instance instanceof LLVMOrcMaterializationUnitDiscardFunction
-            ? (LLVMOrcMaterializationUnitDiscardFunction)instance
-            : new LLVMOrcMaterializationUnitDiscardFunction(functionPointer) {
-                @Override public void invoke(long Ctx, long JD, long Symbol) {
-                    instance.invoke(Ctx, JD, Symbol);
-                }
-            };
-    }
-
-    protected LLVMOrcMaterializationUnitDiscardFunction() {
-        super(DESCRIPTOR);
-    }
-
-    LLVMOrcMaterializationUnitDiscardFunction(long functionPointer) {
-        super(functionPointer);
-    }
+    /** {@code void (* LLVMOrcMaterializationUnitDiscardFunction) (void * Ctx, LLVMOrcJITDylibRef JD, LLVMOrcSymbolStringPoolEntryRef Symbol)} */
+    void invoke(@FFMPointer @NativeType("void *") long Ctx, @FFMPointer @NativeType("LLVMOrcJITDylibRef") long JD, @FFMPointer @NativeType("LLVMOrcSymbolStringPoolEntryRef") long Symbol);
 
 }

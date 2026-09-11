@@ -14,7 +14,6 @@ import org.lwjgl.system.*;
 
 import static org.lwjgl.system.Checks.*;
 import static org.lwjgl.system.MemoryUtil.*;
-import static org.lwjgl.system.MemoryStack.*;
 
 /**
  * <pre><code>
@@ -152,7 +151,7 @@ public class SDL_Event extends Struct<SDL_Event> implements NativeResource {
         SDL_DropEvent.createSafe(NULL);
         SDL_ClipboardEvent.createSafe(NULL);
 
-        Layout layout = __union(
+        var layout = __union(
             __member(4),
             __member(SDL_CommonEvent.SIZEOF, SDL_CommonEvent.ALIGNOF),
             __member(SDL_DisplayEvent.SIZEOF, SDL_DisplayEvent.ALIGNOF),
@@ -256,15 +255,15 @@ public class SDL_Event extends Struct<SDL_Event> implements NativeResource {
      * <p>The created instance holds a strong reference to the container object.</p>
      */
     public SDL_Event(ByteBuffer container) {
-        super(memAddress(container), __checkContainer(container, SIZEOF));
+        __checkContainer(container, SIZEOF);
+        super(memAddress(container), container);
     }
 
     @Override
     public int sizeof() { return SIZEOF; }
 
     /** @return the value of the {@code type} field. */
-    @NativeType("Uint32")
-    public int type() { return ntype(address()); }
+    public @NativeType("Uint32") int type() { return ntype(address()); }
     /** @return a {@link SDL_CommonEvent} view of the {@code common} field. */
     public SDL_CommonEvent common() { return ncommon(address()); }
     /** @return a {@link SDL_DisplayEvent} view of the {@code display} field. */
@@ -523,7 +522,7 @@ public class SDL_Event extends Struct<SDL_Event> implements NativeResource {
 
     /** Returns a new {@code SDL_Event} instance allocated with {@link BufferUtils}. */
     public static SDL_Event create() {
-        ByteBuffer container = BufferUtils.createByteBuffer(SIZEOF);
+        var container = BufferUtils.createByteBuffer(SIZEOF);
         return new SDL_Event(memAddress(container), container);
     }
 
@@ -561,7 +560,7 @@ public class SDL_Event extends Struct<SDL_Event> implements NativeResource {
      * @param capacity the buffer capacity
      */
     public static SDL_Event.Buffer create(int capacity) {
-        ByteBuffer container = __create(capacity, SIZEOF);
+        var container = __create(capacity, SIZEOF);
         return new Buffer(memAddress(container), container, -1, 0, capacity, capacity);
     }
 
@@ -620,88 +619,86 @@ public class SDL_Event extends Struct<SDL_Event> implements NativeResource {
 
     // -----------------------------------
 
-    /** Unsafe version of {@link #type}. */
+    /** Unsafe version of {@link #type() type}. */
     public static int ntype(long struct) { return memGetInt(struct + SDL_Event.TYPE); }
-    /** Unsafe version of {@link #common}. */
+    /** Unsafe version of {@link #common() common}. */
     public static SDL_CommonEvent ncommon(long struct) { return SDL_CommonEvent.create(struct + SDL_Event.COMMON); }
-    /** Unsafe version of {@link #display}. */
+    /** Unsafe version of {@link #display() display}. */
     public static SDL_DisplayEvent ndisplay(long struct) { return SDL_DisplayEvent.create(struct + SDL_Event.DISPLAY); }
-    /** Unsafe version of {@link #window}. */
+    /** Unsafe version of {@link #window() window}. */
     public static SDL_WindowEvent nwindow(long struct) { return SDL_WindowEvent.create(struct + SDL_Event.WINDOW); }
-    /** Unsafe version of {@link #kdevice}. */
+    /** Unsafe version of {@link #kdevice() kdevice}. */
     public static SDL_KeyboardDeviceEvent nkdevice(long struct) { return SDL_KeyboardDeviceEvent.create(struct + SDL_Event.KDEVICE); }
-    /** Unsafe version of {@link #key}. */
+    /** Unsafe version of {@link #key() key}. */
     public static SDL_KeyboardEvent nkey(long struct) { return SDL_KeyboardEvent.create(struct + SDL_Event.KEY); }
-    /** Unsafe version of {@link #edit}. */
+    /** Unsafe version of {@link #edit() edit}. */
     public static SDL_TextEditingEvent nedit(long struct) { return SDL_TextEditingEvent.create(struct + SDL_Event.EDIT); }
-    /** Unsafe version of {@link #edit_candidates}. */
+    /** Unsafe version of {@link #edit_candidates() edit_candidates}. */
     public static SDL_TextEditingCandidatesEvent nedit_candidates(long struct) { return SDL_TextEditingCandidatesEvent.create(struct + SDL_Event.EDIT_CANDIDATES); }
-    /** Unsafe version of {@link #text}. */
+    /** Unsafe version of {@link #text() text}. */
     public static SDL_TextInputEvent ntext(long struct) { return SDL_TextInputEvent.create(struct + SDL_Event.TEXT); }
-    /** Unsafe version of {@link #mdevice}. */
+    /** Unsafe version of {@link #mdevice() mdevice}. */
     public static SDL_MouseDeviceEvent nmdevice(long struct) { return SDL_MouseDeviceEvent.create(struct + SDL_Event.MDEVICE); }
-    /** Unsafe version of {@link #motion}. */
+    /** Unsafe version of {@link #motion() motion}. */
     public static SDL_MouseMotionEvent nmotion(long struct) { return SDL_MouseMotionEvent.create(struct + SDL_Event.MOTION); }
-    /** Unsafe version of {@link #button}. */
+    /** Unsafe version of {@link #button() button}. */
     public static SDL_MouseButtonEvent nbutton(long struct) { return SDL_MouseButtonEvent.create(struct + SDL_Event.BUTTON); }
-    /** Unsafe version of {@link #wheel}. */
+    /** Unsafe version of {@link #wheel() wheel}. */
     public static SDL_MouseWheelEvent nwheel(long struct) { return SDL_MouseWheelEvent.create(struct + SDL_Event.WHEEL); }
-    /** Unsafe version of {@link #jdevice}. */
+    /** Unsafe version of {@link #jdevice() jdevice}. */
     public static SDL_JoyDeviceEvent njdevice(long struct) { return SDL_JoyDeviceEvent.create(struct + SDL_Event.JDEVICE); }
-    /** Unsafe version of {@link #jaxis}. */
+    /** Unsafe version of {@link #jaxis() jaxis}. */
     public static SDL_JoyAxisEvent njaxis(long struct) { return SDL_JoyAxisEvent.create(struct + SDL_Event.JAXIS); }
-    /** Unsafe version of {@link #jball}. */
+    /** Unsafe version of {@link #jball() jball}. */
     public static SDL_JoyBallEvent njball(long struct) { return SDL_JoyBallEvent.create(struct + SDL_Event.JBALL); }
-    /** Unsafe version of {@link #jhat}. */
+    /** Unsafe version of {@link #jhat() jhat}. */
     public static SDL_JoyHatEvent njhat(long struct) { return SDL_JoyHatEvent.create(struct + SDL_Event.JHAT); }
-    /** Unsafe version of {@link #jbutton}. */
+    /** Unsafe version of {@link #jbutton() jbutton}. */
     public static SDL_JoyButtonEvent njbutton(long struct) { return SDL_JoyButtonEvent.create(struct + SDL_Event.JBUTTON); }
-    /** Unsafe version of {@link #jbattery}. */
+    /** Unsafe version of {@link #jbattery() jbattery}. */
     public static SDL_JoyBatteryEvent njbattery(long struct) { return SDL_JoyBatteryEvent.create(struct + SDL_Event.JBATTERY); }
-    /** Unsafe version of {@link #gdevice}. */
+    /** Unsafe version of {@link #gdevice() gdevice}. */
     public static SDL_GamepadDeviceEvent ngdevice(long struct) { return SDL_GamepadDeviceEvent.create(struct + SDL_Event.GDEVICE); }
-    /** Unsafe version of {@link #gaxis}. */
+    /** Unsafe version of {@link #gaxis() gaxis}. */
     public static SDL_GamepadAxisEvent ngaxis(long struct) { return SDL_GamepadAxisEvent.create(struct + SDL_Event.GAXIS); }
-    /** Unsafe version of {@link #gbutton}. */
+    /** Unsafe version of {@link #gbutton() gbutton}. */
     public static SDL_GamepadButtonEvent ngbutton(long struct) { return SDL_GamepadButtonEvent.create(struct + SDL_Event.GBUTTON); }
-    /** Unsafe version of {@link #gtouchpad}. */
+    /** Unsafe version of {@link #gtouchpad() gtouchpad}. */
     public static SDL_GamepadTouchpadEvent ngtouchpad(long struct) { return SDL_GamepadTouchpadEvent.create(struct + SDL_Event.GTOUCHPAD); }
-    /** Unsafe version of {@link #gsensor}. */
+    /** Unsafe version of {@link #gsensor() gsensor}. */
     public static SDL_GamepadSensorEvent ngsensor(long struct) { return SDL_GamepadSensorEvent.create(struct + SDL_Event.GSENSOR); }
-    /** Unsafe version of {@link #adevice}. */
+    /** Unsafe version of {@link #adevice() adevice}. */
     public static SDL_AudioDeviceEvent nadevice(long struct) { return SDL_AudioDeviceEvent.create(struct + SDL_Event.ADEVICE); }
-    /** Unsafe version of {@link #cdevice}. */
+    /** Unsafe version of {@link #cdevice() cdevice}. */
     public static SDL_CameraDeviceEvent ncdevice(long struct) { return SDL_CameraDeviceEvent.create(struct + SDL_Event.CDEVICE); }
-    /** Unsafe version of {@link #sensor}. */
+    /** Unsafe version of {@link #sensor() sensor}. */
     public static SDL_SensorEvent nsensor(long struct) { return SDL_SensorEvent.create(struct + SDL_Event.SENSOR); }
-    /** Unsafe version of {@link #quit}. */
+    /** Unsafe version of {@link #quit() quit}. */
     public static SDL_QuitEvent nquit(long struct) { return SDL_QuitEvent.create(struct + SDL_Event.QUIT); }
-    /** Unsafe version of {@link #user}. */
+    /** Unsafe version of {@link #user() user}. */
     public static SDL_UserEvent nuser(long struct) { return SDL_UserEvent.create(struct + SDL_Event.USER); }
-    /** Unsafe version of {@link #tfinger}. */
+    /** Unsafe version of {@link #tfinger() tfinger}. */
     public static SDL_TouchFingerEvent ntfinger(long struct) { return SDL_TouchFingerEvent.create(struct + SDL_Event.TFINGER); }
-    /** Unsafe version of {@link #pinch}. */
+    /** Unsafe version of {@link #pinch() pinch}. */
     public static SDL_PinchFingerEvent npinch(long struct) { return SDL_PinchFingerEvent.create(struct + SDL_Event.PINCH); }
-    /** Unsafe version of {@link #pproximity}. */
+    /** Unsafe version of {@link #pproximity() pproximity}. */
     public static SDL_PenProximityEvent npproximity(long struct) { return SDL_PenProximityEvent.create(struct + SDL_Event.PPROXIMITY); }
-    /** Unsafe version of {@link #ptouch}. */
+    /** Unsafe version of {@link #ptouch() ptouch}. */
     public static SDL_PenTouchEvent nptouch(long struct) { return SDL_PenTouchEvent.create(struct + SDL_Event.PTOUCH); }
-    /** Unsafe version of {@link #pmotion}. */
+    /** Unsafe version of {@link #pmotion() pmotion}. */
     public static SDL_PenMotionEvent npmotion(long struct) { return SDL_PenMotionEvent.create(struct + SDL_Event.PMOTION); }
-    /** Unsafe version of {@link #pbutton}. */
+    /** Unsafe version of {@link #pbutton() pbutton}. */
     public static SDL_PenButtonEvent npbutton(long struct) { return SDL_PenButtonEvent.create(struct + SDL_Event.PBUTTON); }
-    /** Unsafe version of {@link #paxis}. */
+    /** Unsafe version of {@link #paxis() paxis}. */
     public static SDL_PenAxisEvent npaxis(long struct) { return SDL_PenAxisEvent.create(struct + SDL_Event.PAXIS); }
-    /** Unsafe version of {@link #render}. */
+    /** Unsafe version of {@link #render() render}. */
     public static SDL_RenderEvent nrender(long struct) { return SDL_RenderEvent.create(struct + SDL_Event.RENDER); }
-    /** Unsafe version of {@link #drop}. */
+    /** Unsafe version of {@link #drop() drop}. */
     public static SDL_DropEvent ndrop(long struct) { return SDL_DropEvent.create(struct + SDL_Event.DROP); }
-    /** Unsafe version of {@link #clipboard}. */
+    /** Unsafe version of {@link #clipboard() clipboard}. */
     public static SDL_ClipboardEvent nclipboard(long struct) { return SDL_ClipboardEvent.create(struct + SDL_Event.CLIPBOARD); }
     static ByteBuffer npadding(long struct) { return memByteBuffer(struct + SDL_Event.PADDING, 128); }
-    static byte npadding(long struct, int index) {
-        return memGetByte(struct + SDL_Event.PADDING + check(index, 128) * 1);
-    }
+    static byte npadding(long struct, int index) { return memGetByte(struct + SDL_Event.PADDING + check(index, 128) * 1); }
 
     /** Unsafe version of {@link #type(int) type}. */
     public static void ntype(long struct, int value) { memPutInt(struct + SDL_Event.TYPE, value); }
@@ -782,12 +779,12 @@ public class SDL_Event extends Struct<SDL_Event> implements NativeResource {
     /** Unsafe version of {@link #clipboard(SDL_ClipboardEvent) clipboard}. */
     public static void nclipboard(long struct, SDL_ClipboardEvent value) { memCopy(value.address(), struct + SDL_Event.CLIPBOARD, SDL_ClipboardEvent.SIZEOF); }
     static void npadding(long struct, ByteBuffer value) {
-        if (CHECKS) { checkGT(value, 128); }
+        if (CHECKS) {
+            checkGT(value, 128);
+        }
         memCopy(memAddress(value), struct + SDL_Event.PADDING, value.remaining() * 1);
     }
-    static void npadding(long struct, int index, byte value) {
-        memPutByte(struct + SDL_Event.PADDING + check(index, 128) * 1, value);
-    }
+    static void npadding(long struct, int index, byte value) { memPutByte(struct + SDL_Event.PADDING + check(index, 128) * 1, value); }
 
     // -----------------------------------
 
@@ -833,8 +830,7 @@ public class SDL_Event extends Struct<SDL_Event> implements NativeResource {
         }
 
         /** @return the value of the {@code type} field. */
-        @NativeType("Uint32")
-        public int type() { return SDL_Event.ntype(address()); }
+        public @NativeType("Uint32") int type() { return SDL_Event.ntype(address()); }
         /** @return a {@link SDL_CommonEvent} view of the {@code common} field. */
         public SDL_CommonEvent common() { return SDL_Event.ncommon(address()); }
         /** @return a {@link SDL_DisplayEvent} view of the {@code display} field. */

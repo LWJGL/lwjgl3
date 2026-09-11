@@ -5,12 +5,25 @@
  */
 package org.lwjgl.vulkan;
 
-import org.lwjgl.system.*;
+import java.lang.foreign.*;
 
-import static org.lwjgl.system.Checks.*;
-import static org.lwjgl.system.JNI.*;
+import org.lwjgl.system.*;
+import org.lwjgl.system.ffm.*;
+
+import static org.lwjgl.system.ffm.FFM.*;
 
 public class NVXImageViewHandle {
+
+    public static final Binding $ = ffmGenerate(Binding.class, VK.LIBRARY_CONFIG);
+
+    @FFMFunctionAddress
+    @FFMPrefix("vk")
+    public interface Binding {
+        int GetImageViewHandleNVX(MemorySegment __functionAddress, @FFMPointer long device, @FFMPointer long pInfo);
+        long GetImageViewHandle64NVX(MemorySegment __functionAddress, @FFMPointer long device, @FFMPointer long pInfo);
+        int GetImageViewAddressNVX(MemorySegment __functionAddress, @FFMPointer long device, long imageView, @FFMPointer long pProperties);
+        long GetDeviceCombinedImageSamplerIndexNVX(MemorySegment __functionAddress, @FFMPointer long device, long imageViewIndex, long samplerIndex);
+    }
 
     public static final int VK_NVX_IMAGE_VIEW_HANDLE_SPEC_VERSION = 4;
 
@@ -28,16 +41,12 @@ public class NVXImageViewHandle {
 
     /** {@code uint32_t vkGetImageViewHandleNVX(VkDevice device, VkImageViewHandleInfoNVX const * pInfo)} */
     public static int nvkGetImageViewHandleNVX(VkDevice device, long pInfo) {
-        long __functionAddress = device.getCapabilities().vkGetImageViewHandleNVX;
-        if (CHECKS) {
-            check(__functionAddress);
-        }
-        return callPPI(device.address(), pInfo, __functionAddress);
+        var __functionAddress = device.capabilities().vkGetImageViewHandleNVX;
+        return $.GetImageViewHandleNVX(__functionAddress, device.address(), pInfo);
     }
 
     /** {@code uint32_t vkGetImageViewHandleNVX(VkDevice device, VkImageViewHandleInfoNVX const * pInfo)} */
-    @NativeType("uint32_t")
-    public static int vkGetImageViewHandleNVX(VkDevice device, @NativeType("VkImageViewHandleInfoNVX const *") VkImageViewHandleInfoNVX pInfo) {
+    public static @NativeType("uint32_t") int vkGetImageViewHandleNVX(VkDevice device, @NativeType("VkImageViewHandleInfoNVX const *") VkImageViewHandleInfoNVX pInfo) {
         return nvkGetImageViewHandleNVX(device, pInfo.address());
     }
 
@@ -45,16 +54,12 @@ public class NVXImageViewHandle {
 
     /** {@code uint64_t vkGetImageViewHandle64NVX(VkDevice device, VkImageViewHandleInfoNVX const * pInfo)} */
     public static long nvkGetImageViewHandle64NVX(VkDevice device, long pInfo) {
-        long __functionAddress = device.getCapabilities().vkGetImageViewHandle64NVX;
-        if (CHECKS) {
-            check(__functionAddress);
-        }
-        return callPPJ(device.address(), pInfo, __functionAddress);
+        var __functionAddress = device.capabilities().vkGetImageViewHandle64NVX;
+        return $.GetImageViewHandle64NVX(__functionAddress, device.address(), pInfo);
     }
 
     /** {@code uint64_t vkGetImageViewHandle64NVX(VkDevice device, VkImageViewHandleInfoNVX const * pInfo)} */
-    @NativeType("uint64_t")
-    public static long vkGetImageViewHandle64NVX(VkDevice device, @NativeType("VkImageViewHandleInfoNVX const *") VkImageViewHandleInfoNVX pInfo) {
+    public static @NativeType("uint64_t") long vkGetImageViewHandle64NVX(VkDevice device, @NativeType("VkImageViewHandleInfoNVX const *") VkImageViewHandleInfoNVX pInfo) {
         return nvkGetImageViewHandle64NVX(device, pInfo.address());
     }
 
@@ -62,29 +67,21 @@ public class NVXImageViewHandle {
 
     /** {@code VkResult vkGetImageViewAddressNVX(VkDevice device, VkImageView imageView, VkImageViewAddressPropertiesNVX * pProperties)} */
     public static int nvkGetImageViewAddressNVX(VkDevice device, long imageView, long pProperties) {
-        long __functionAddress = device.getCapabilities().vkGetImageViewAddressNVX;
-        if (CHECKS) {
-            check(__functionAddress);
-        }
-        return callPJPI(device.address(), imageView, pProperties, __functionAddress);
+        var __functionAddress = device.capabilities().vkGetImageViewAddressNVX;
+        return $.GetImageViewAddressNVX(__functionAddress, device.address(), imageView, pProperties);
     }
 
     /** {@code VkResult vkGetImageViewAddressNVX(VkDevice device, VkImageView imageView, VkImageViewAddressPropertiesNVX * pProperties)} */
-    @NativeType("VkResult")
-    public static int vkGetImageViewAddressNVX(VkDevice device, @NativeType("VkImageView") long imageView, @NativeType("VkImageViewAddressPropertiesNVX *") VkImageViewAddressPropertiesNVX pProperties) {
+    public static @NativeType("VkResult") int vkGetImageViewAddressNVX(VkDevice device, @NativeType("VkImageView") long imageView, @NativeType("VkImageViewAddressPropertiesNVX *") VkImageViewAddressPropertiesNVX pProperties) {
         return nvkGetImageViewAddressNVX(device, imageView, pProperties.address());
     }
 
     // --- [ vkGetDeviceCombinedImageSamplerIndexNVX ] ---
 
     /** {@code uint64_t vkGetDeviceCombinedImageSamplerIndexNVX(VkDevice device, uint64_t imageViewIndex, uint64_t samplerIndex)} */
-    @NativeType("uint64_t")
-    public static long vkGetDeviceCombinedImageSamplerIndexNVX(VkDevice device, @NativeType("uint64_t") long imageViewIndex, @NativeType("uint64_t") long samplerIndex) {
-        long __functionAddress = device.getCapabilities().vkGetDeviceCombinedImageSamplerIndexNVX;
-        if (CHECKS) {
-            check(__functionAddress);
-        }
-        return callPJJJ(device.address(), imageViewIndex, samplerIndex, __functionAddress);
+    public static @NativeType("uint64_t") long vkGetDeviceCombinedImageSamplerIndexNVX(VkDevice device, @NativeType("uint64_t") long imageViewIndex, @NativeType("uint64_t") long samplerIndex) {
+        var __functionAddress = device.capabilities().vkGetDeviceCombinedImageSamplerIndexNVX;
+        return $.GetDeviceCombinedImageSamplerIndexNVX(__functionAddress, device.address(), imageViewIndex, samplerIndex);
     }
 
 }

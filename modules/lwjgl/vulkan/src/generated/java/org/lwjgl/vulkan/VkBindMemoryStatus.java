@@ -14,7 +14,6 @@ import org.lwjgl.system.*;
 
 import static org.lwjgl.system.Checks.*;
 import static org.lwjgl.system.MemoryUtil.*;
-import static org.lwjgl.system.MemoryStack.*;
 
 /**
  * <pre>{@code
@@ -39,7 +38,7 @@ public class VkBindMemoryStatus extends Struct<VkBindMemoryStatus> implements Na
         PRESULT;
 
     static {
-        Layout layout = __struct(
+        var layout = __struct(
             __member(4),
             __member(POINTER_SIZE),
             __member(POINTER_SIZE)
@@ -69,21 +68,19 @@ public class VkBindMemoryStatus extends Struct<VkBindMemoryStatus> implements Na
      * <p>The created instance holds a strong reference to the container object.</p>
      */
     public VkBindMemoryStatus(ByteBuffer container) {
-        super(memAddress(container), __checkContainer(container, SIZEOF));
+        __checkContainer(container, SIZEOF);
+        super(memAddress(container), container);
     }
 
     @Override
     public int sizeof() { return SIZEOF; }
 
     /** @return the value of the {@code sType} field. */
-    @NativeType("VkStructureType")
-    public int sType() { return nsType(address()); }
+    public @NativeType("VkStructureType") int sType() { return nsType(address()); }
     /** @return the value of the {@code pNext} field. */
-    @NativeType("void const *")
-    public long pNext() { return npNext(address()); }
+    public @NativeType("void const *") long pNext() { return npNext(address()); }
     /** @return a {@link IntBuffer} view of the data pointed to by the {@code pResult} field. */
-    @NativeType("VkResult *")
-    public IntBuffer pResult(int capacity) { return npResult(address(), capacity); }
+    public @NativeType("VkResult *") IntBuffer pResult(int capacity) { return npResult(address(), capacity); }
 
     /** Sets the specified value to the {@code sType} field. */
     public VkBindMemoryStatus sType(@NativeType("VkStructureType") int value) { nsType(address(), value); return this; }
@@ -103,7 +100,6 @@ public class VkBindMemoryStatus extends Struct<VkBindMemoryStatus> implements Na
         sType(sType);
         pNext(pNext);
         pResult(pResult);
-
         return this;
     }
 
@@ -133,7 +129,7 @@ public class VkBindMemoryStatus extends Struct<VkBindMemoryStatus> implements Na
 
     /** Returns a new {@code VkBindMemoryStatus} instance allocated with {@link BufferUtils}. */
     public static VkBindMemoryStatus create() {
-        ByteBuffer container = BufferUtils.createByteBuffer(SIZEOF);
+        var container = BufferUtils.createByteBuffer(SIZEOF);
         return new VkBindMemoryStatus(memAddress(container), container);
     }
 
@@ -171,7 +167,7 @@ public class VkBindMemoryStatus extends Struct<VkBindMemoryStatus> implements Na
      * @param capacity the buffer capacity
      */
     public static VkBindMemoryStatus.Buffer create(int capacity) {
-        ByteBuffer container = __create(capacity, SIZEOF);
+        var container = __create(capacity, SIZEOF);
         return new Buffer(memAddress(container), container, -1, 0, capacity, capacity);
     }
 
@@ -230,9 +226,9 @@ public class VkBindMemoryStatus extends Struct<VkBindMemoryStatus> implements Na
 
     // -----------------------------------
 
-    /** Unsafe version of {@link #sType}. */
+    /** Unsafe version of {@link #sType() sType}. */
     public static int nsType(long struct) { return memGetInt(struct + VkBindMemoryStatus.STYPE); }
-    /** Unsafe version of {@link #pNext}. */
+    /** Unsafe version of {@link #pNext() pNext}. */
     public static long npNext(long struct) { return memGetAddress(struct + VkBindMemoryStatus.PNEXT); }
     /** Unsafe version of {@link #pResult(int) pResult}. */
     public static IntBuffer npResult(long struct, int capacity) { return memIntBuffer(memGetAddress(struct + VkBindMemoryStatus.PRESULT), capacity); }
@@ -297,14 +293,11 @@ public class VkBindMemoryStatus extends Struct<VkBindMemoryStatus> implements Na
         }
 
         /** @return the value of the {@code sType} field. */
-        @NativeType("VkStructureType")
-        public int sType() { return VkBindMemoryStatus.nsType(address()); }
+        public @NativeType("VkStructureType") int sType() { return VkBindMemoryStatus.nsType(address()); }
         /** @return the value of the {@code pNext} field. */
-        @NativeType("void const *")
-        public long pNext() { return VkBindMemoryStatus.npNext(address()); }
+        public @NativeType("void const *") long pNext() { return VkBindMemoryStatus.npNext(address()); }
         /** @return a {@link IntBuffer} view of the data pointed to by the {@code pResult} field. */
-        @NativeType("VkResult *")
-        public IntBuffer pResult(int capacity) { return VkBindMemoryStatus.npResult(address(), capacity); }
+        public @NativeType("VkResult *") IntBuffer pResult(int capacity) { return VkBindMemoryStatus.npResult(address(), capacity); }
 
         /** Sets the specified value to the {@code sType} field. */
         public VkBindMemoryStatus.Buffer sType(@NativeType("VkStructureType") int value) { VkBindMemoryStatus.nsType(address(), value); return this; }

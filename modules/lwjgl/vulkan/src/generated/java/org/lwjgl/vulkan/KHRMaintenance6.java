@@ -5,12 +5,28 @@
  */
 package org.lwjgl.vulkan;
 
+import java.lang.foreign.*;
+
 import org.lwjgl.system.*;
+import org.lwjgl.system.ffm.*;
 
 import static org.lwjgl.system.Checks.*;
-import static org.lwjgl.system.JNI.*;
+import static org.lwjgl.system.ffm.FFM.*;
 
 public class KHRMaintenance6 {
+
+    public static final Binding $ = ffmGenerate(Binding.class, VK.LIBRARY_CONFIG);
+
+    @FFMFunctionAddress
+    @FFMPrefix("vk")
+    public interface Binding {
+        void CmdBindDescriptorSets2KHR(MemorySegment __functionAddress, @FFMPointer long commandBuffer, @FFMPointer long pBindDescriptorSetsInfo);
+        void CmdPushConstants2KHR(MemorySegment __functionAddress, @FFMPointer long commandBuffer, @FFMPointer long pPushConstantsInfo);
+        void CmdPushDescriptorSet2KHR(MemorySegment __functionAddress, @FFMPointer long commandBuffer, @FFMPointer long pPushDescriptorSetInfo);
+        void CmdPushDescriptorSetWithTemplate2KHR(MemorySegment __functionAddress, @FFMPointer long commandBuffer, @FFMPointer long pPushDescriptorSetWithTemplateInfo);
+        void CmdSetDescriptorBufferOffsets2EXT(MemorySegment __functionAddress, @FFMPointer long commandBuffer, @FFMPointer long pSetDescriptorBufferOffsetsInfo);
+        void CmdBindDescriptorBufferEmbeddedSamplers2EXT(MemorySegment __functionAddress, @FFMPointer long commandBuffer, @FFMPointer long pBindDescriptorBufferEmbeddedSamplersInfo);
+    }
 
     public static final int VK_KHR_MAINTENANCE_6_SPEC_VERSION = 1;
 
@@ -35,12 +51,11 @@ public class KHRMaintenance6 {
 
     /** {@code void vkCmdBindDescriptorSets2KHR(VkCommandBuffer commandBuffer, VkBindDescriptorSetsInfo const * pBindDescriptorSetsInfo)} */
     public static void nvkCmdBindDescriptorSets2KHR(VkCommandBuffer commandBuffer, long pBindDescriptorSetsInfo) {
-        long __functionAddress = commandBuffer.getCapabilities().vkCmdBindDescriptorSets2KHR;
+        var __functionAddress = commandBuffer.capabilities().vkCmdBindDescriptorSets2KHR;
         if (CHECKS) {
-            check(__functionAddress);
             VkBindDescriptorSetsInfo.validate(pBindDescriptorSetsInfo);
         }
-        callPPV(commandBuffer.address(), pBindDescriptorSetsInfo, __functionAddress);
+        $.CmdBindDescriptorSets2KHR(__functionAddress, commandBuffer.address(), pBindDescriptorSetsInfo);
     }
 
     /** {@code void vkCmdBindDescriptorSets2KHR(VkCommandBuffer commandBuffer, VkBindDescriptorSetsInfo const * pBindDescriptorSetsInfo)} */
@@ -52,12 +67,11 @@ public class KHRMaintenance6 {
 
     /** {@code void vkCmdPushConstants2KHR(VkCommandBuffer commandBuffer, VkPushConstantsInfo const * pPushConstantsInfo)} */
     public static void nvkCmdPushConstants2KHR(VkCommandBuffer commandBuffer, long pPushConstantsInfo) {
-        long __functionAddress = commandBuffer.getCapabilities().vkCmdPushConstants2KHR;
+        var __functionAddress = commandBuffer.capabilities().vkCmdPushConstants2KHR;
         if (CHECKS) {
-            check(__functionAddress);
             VkPushConstantsInfo.validate(pPushConstantsInfo);
         }
-        callPPV(commandBuffer.address(), pPushConstantsInfo, __functionAddress);
+        $.CmdPushConstants2KHR(__functionAddress, commandBuffer.address(), pPushConstantsInfo);
     }
 
     /** {@code void vkCmdPushConstants2KHR(VkCommandBuffer commandBuffer, VkPushConstantsInfo const * pPushConstantsInfo)} */
@@ -69,12 +83,11 @@ public class KHRMaintenance6 {
 
     /** {@code void vkCmdPushDescriptorSet2KHR(VkCommandBuffer commandBuffer, VkPushDescriptorSetInfo const * pPushDescriptorSetInfo)} */
     public static void nvkCmdPushDescriptorSet2KHR(VkCommandBuffer commandBuffer, long pPushDescriptorSetInfo) {
-        long __functionAddress = commandBuffer.getCapabilities().vkCmdPushDescriptorSet2KHR;
+        var __functionAddress = commandBuffer.capabilities().vkCmdPushDescriptorSet2KHR;
         if (CHECKS) {
-            check(__functionAddress);
             VkPushDescriptorSetInfo.validate(pPushDescriptorSetInfo);
         }
-        callPPV(commandBuffer.address(), pPushDescriptorSetInfo, __functionAddress);
+        $.CmdPushDescriptorSet2KHR(__functionAddress, commandBuffer.address(), pPushDescriptorSetInfo);
     }
 
     /** {@code void vkCmdPushDescriptorSet2KHR(VkCommandBuffer commandBuffer, VkPushDescriptorSetInfo const * pPushDescriptorSetInfo)} */
@@ -86,12 +99,11 @@ public class KHRMaintenance6 {
 
     /** {@code void vkCmdPushDescriptorSetWithTemplate2KHR(VkCommandBuffer commandBuffer, VkPushDescriptorSetWithTemplateInfo const * pPushDescriptorSetWithTemplateInfo)} */
     public static void nvkCmdPushDescriptorSetWithTemplate2KHR(VkCommandBuffer commandBuffer, long pPushDescriptorSetWithTemplateInfo) {
-        long __functionAddress = commandBuffer.getCapabilities().vkCmdPushDescriptorSetWithTemplate2KHR;
+        var __functionAddress = commandBuffer.capabilities().vkCmdPushDescriptorSetWithTemplate2KHR;
         if (CHECKS) {
-            check(__functionAddress);
             VkPushDescriptorSetWithTemplateInfo.validate(pPushDescriptorSetWithTemplateInfo);
         }
-        callPPV(commandBuffer.address(), pPushDescriptorSetWithTemplateInfo, __functionAddress);
+        $.CmdPushDescriptorSetWithTemplate2KHR(__functionAddress, commandBuffer.address(), pPushDescriptorSetWithTemplateInfo);
     }
 
     /** {@code void vkCmdPushDescriptorSetWithTemplate2KHR(VkCommandBuffer commandBuffer, VkPushDescriptorSetWithTemplateInfo const * pPushDescriptorSetWithTemplateInfo)} */
@@ -103,12 +115,11 @@ public class KHRMaintenance6 {
 
     /** {@code void vkCmdSetDescriptorBufferOffsets2EXT(VkCommandBuffer commandBuffer, VkSetDescriptorBufferOffsetsInfoEXT const * pSetDescriptorBufferOffsetsInfo)} */
     public static void nvkCmdSetDescriptorBufferOffsets2EXT(VkCommandBuffer commandBuffer, long pSetDescriptorBufferOffsetsInfo) {
-        long __functionAddress = commandBuffer.getCapabilities().vkCmdSetDescriptorBufferOffsets2EXT;
+        var __functionAddress = commandBuffer.capabilities().vkCmdSetDescriptorBufferOffsets2EXT;
         if (CHECKS) {
-            check(__functionAddress);
             VkSetDescriptorBufferOffsetsInfoEXT.validate(pSetDescriptorBufferOffsetsInfo);
         }
-        callPPV(commandBuffer.address(), pSetDescriptorBufferOffsetsInfo, __functionAddress);
+        $.CmdSetDescriptorBufferOffsets2EXT(__functionAddress, commandBuffer.address(), pSetDescriptorBufferOffsetsInfo);
     }
 
     /** {@code void vkCmdSetDescriptorBufferOffsets2EXT(VkCommandBuffer commandBuffer, VkSetDescriptorBufferOffsetsInfoEXT const * pSetDescriptorBufferOffsetsInfo)} */
@@ -120,11 +131,8 @@ public class KHRMaintenance6 {
 
     /** {@code void vkCmdBindDescriptorBufferEmbeddedSamplers2EXT(VkCommandBuffer commandBuffer, VkBindDescriptorBufferEmbeddedSamplersInfoEXT const * pBindDescriptorBufferEmbeddedSamplersInfo)} */
     public static void nvkCmdBindDescriptorBufferEmbeddedSamplers2EXT(VkCommandBuffer commandBuffer, long pBindDescriptorBufferEmbeddedSamplersInfo) {
-        long __functionAddress = commandBuffer.getCapabilities().vkCmdBindDescriptorBufferEmbeddedSamplers2EXT;
-        if (CHECKS) {
-            check(__functionAddress);
-        }
-        callPPV(commandBuffer.address(), pBindDescriptorBufferEmbeddedSamplersInfo, __functionAddress);
+        var __functionAddress = commandBuffer.capabilities().vkCmdBindDescriptorBufferEmbeddedSamplers2EXT;
+        $.CmdBindDescriptorBufferEmbeddedSamplers2EXT(__functionAddress, commandBuffer.address(), pBindDescriptorBufferEmbeddedSamplersInfo);
     }
 
     /** {@code void vkCmdBindDescriptorBufferEmbeddedSamplers2EXT(VkCommandBuffer commandBuffer, VkBindDescriptorBufferEmbeddedSamplersInfoEXT const * pBindDescriptorBufferEmbeddedSamplersInfo)} */

@@ -14,7 +14,6 @@ import org.lwjgl.system.*;
 
 import static org.lwjgl.system.Checks.*;
 import static org.lwjgl.system.MemoryUtil.*;
-import static org.lwjgl.system.MemoryStack.*;
 
 /**
  * <pre>{@code
@@ -40,7 +39,7 @@ public class ZSTDInBuffer extends Struct<ZSTDInBuffer> implements NativeResource
         POS;
 
     static {
-        Layout layout = __struct(
+        var layout = __struct(
             __member(POINTER_SIZE),
             __member(POINTER_SIZE),
             __member(POINTER_SIZE)
@@ -70,21 +69,19 @@ public class ZSTDInBuffer extends Struct<ZSTDInBuffer> implements NativeResource
      * <p>The created instance holds a strong reference to the container object.</p>
      */
     public ZSTDInBuffer(ByteBuffer container) {
-        super(memAddress(container), __checkContainer(container, SIZEOF));
+        __checkContainer(container, SIZEOF);
+        super(memAddress(container), container);
     }
 
     @Override
     public int sizeof() { return SIZEOF; }
 
     /** @return a {@link ByteBuffer} view of the data pointed to by the {@code src} field. */
-    @NativeType("void const *")
-    public ByteBuffer src() { return nsrc(address()); }
+    public @NativeType("void const *") ByteBuffer src() { return nsrc(address()); }
     /** @return the value of the {@code size} field. */
-    @NativeType("size_t")
-    public long size() { return nsize(address()); }
+    public @NativeType("size_t") long size() { return nsize(address()); }
     /** @return the value of the {@code pos} field. */
-    @NativeType("size_t")
-    public long pos() { return npos(address()); }
+    public @NativeType("size_t") long pos() { return npos(address()); }
 
     /** Sets the address of the specified {@link ByteBuffer} to the {@code src} field. */
     public ZSTDInBuffer src(@NativeType("void const *") ByteBuffer value) { nsrc(address(), value); return this; }
@@ -98,7 +95,6 @@ public class ZSTDInBuffer extends Struct<ZSTDInBuffer> implements NativeResource
     ) {
         src(src);
         pos(pos);
-
         return this;
     }
 
@@ -128,7 +124,7 @@ public class ZSTDInBuffer extends Struct<ZSTDInBuffer> implements NativeResource
 
     /** Returns a new {@code ZSTDInBuffer} instance allocated with {@link BufferUtils}. */
     public static ZSTDInBuffer create() {
-        ByteBuffer container = BufferUtils.createByteBuffer(SIZEOF);
+        var container = BufferUtils.createByteBuffer(SIZEOF);
         return new ZSTDInBuffer(memAddress(container), container);
     }
 
@@ -166,7 +162,7 @@ public class ZSTDInBuffer extends Struct<ZSTDInBuffer> implements NativeResource
      * @param capacity the buffer capacity
      */
     public static ZSTDInBuffer.Buffer create(int capacity) {
-        ByteBuffer container = __create(capacity, SIZEOF);
+        var container = __create(capacity, SIZEOF);
         return new Buffer(memAddress(container), container, -1, 0, capacity, capacity);
     }
 
@@ -227,13 +223,16 @@ public class ZSTDInBuffer extends Struct<ZSTDInBuffer> implements NativeResource
 
     /** Unsafe version of {@link #src() src}. */
     public static ByteBuffer nsrc(long struct) { return memByteBuffer(memGetAddress(struct + ZSTDInBuffer.SRC), (int)nsize(struct)); }
-    /** Unsafe version of {@link #size}. */
+    /** Unsafe version of {@link #size() size}. */
     public static long nsize(long struct) { return memGetAddress(struct + ZSTDInBuffer.SIZE); }
-    /** Unsafe version of {@link #pos}. */
+    /** Unsafe version of {@link #pos() pos}. */
     public static long npos(long struct) { return memGetAddress(struct + ZSTDInBuffer.POS); }
 
     /** Unsafe version of {@link #src(ByteBuffer) src}. */
-    public static void nsrc(long struct, ByteBuffer value) { memPutAddress(struct + ZSTDInBuffer.SRC, memAddress(value)); nsize(struct, value.remaining()); }
+    public static void nsrc(long struct, ByteBuffer value) {
+        memPutAddress(struct + ZSTDInBuffer.SRC, memAddress(value));
+        nsize(struct, value.remaining());
+    }
     /** Sets the specified value to the {@code size} field of the specified {@code struct}. */
     public static void nsize(long struct, long value) { memPutAddress(struct + ZSTDInBuffer.SIZE, value); }
     /** Unsafe version of {@link #pos(long) pos}. */
@@ -292,14 +291,11 @@ public class ZSTDInBuffer extends Struct<ZSTDInBuffer> implements NativeResource
         }
 
         /** @return a {@link ByteBuffer} view of the data pointed to by the {@code src} field. */
-        @NativeType("void const *")
-        public ByteBuffer src() { return ZSTDInBuffer.nsrc(address()); }
+        public @NativeType("void const *") ByteBuffer src() { return ZSTDInBuffer.nsrc(address()); }
         /** @return the value of the {@code size} field. */
-        @NativeType("size_t")
-        public long size() { return ZSTDInBuffer.nsize(address()); }
+        public @NativeType("size_t") long size() { return ZSTDInBuffer.nsize(address()); }
         /** @return the value of the {@code pos} field. */
-        @NativeType("size_t")
-        public long pos() { return ZSTDInBuffer.npos(address()); }
+        public @NativeType("size_t") long pos() { return ZSTDInBuffer.npos(address()); }
 
         /** Sets the address of the specified {@link ByteBuffer} to the {@code src} field. */
         public ZSTDInBuffer.Buffer src(@NativeType("void const *") ByteBuffer value) { ZSTDInBuffer.nsrc(address(), value); return this; }

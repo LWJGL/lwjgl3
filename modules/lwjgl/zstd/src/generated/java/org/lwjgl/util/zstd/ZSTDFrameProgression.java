@@ -11,9 +11,11 @@ import java.nio.*;
 
 import org.lwjgl.*;
 import org.lwjgl.system.*;
+import org.lwjgl.system.Struct;
+import org.lwjgl.system.ffm.*;
 
 import static org.lwjgl.system.MemoryUtil.*;
-import static org.lwjgl.system.MemoryStack.*;
+import static org.lwjgl.system.ffm.FFM.*;
 
 /**
  * <pre>{@code
@@ -45,7 +47,7 @@ public class ZSTDFrameProgression extends Struct<ZSTDFrameProgression> implement
         NBACTIVEWORKERS;
 
     static {
-        Layout layout = __struct(
+        var layout = __struct(
             __member(8),
             __member(8),
             __member(8),
@@ -65,6 +67,19 @@ public class ZSTDFrameProgression extends Struct<ZSTDFrameProgression> implement
         NBACTIVEWORKERS = layout.offsetof(5);
     }
 
+    /** Native layout model for by-value calls. */
+    public interface FFM {}
+
+    /** The FFM binder for this struct. */
+    public static final StructBinder<FFM> $ = ffmStruct(FFM.class, Zstd.LazyInit.BINDER_CONFIG)
+        .m("ingested", uint64_t)
+        .m("consumed", uint64_t)
+        .m("produced", uint64_t)
+        .m("flushed", uint64_t)
+        .m("currentJobID", uint32_t)
+        .m("nbActiveWorkers", uint32_t)
+        .build();
+
     protected ZSTDFrameProgression(long address, @Nullable ByteBuffer container) {
         super(address, container);
     }
@@ -81,30 +96,25 @@ public class ZSTDFrameProgression extends Struct<ZSTDFrameProgression> implement
      * <p>The created instance holds a strong reference to the container object.</p>
      */
     public ZSTDFrameProgression(ByteBuffer container) {
-        super(memAddress(container), __checkContainer(container, SIZEOF));
+        __checkContainer(container, SIZEOF);
+        super(memAddress(container), container);
     }
 
     @Override
     public int sizeof() { return SIZEOF; }
 
     /** @return the value of the {@code ingested} field. */
-    @NativeType("unsigned long long")
-    public long ingested() { return ningested(address()); }
+    public @NativeType("unsigned long long") long ingested() { return ningested(address()); }
     /** @return the value of the {@code consumed} field. */
-    @NativeType("unsigned long long")
-    public long consumed() { return nconsumed(address()); }
+    public @NativeType("unsigned long long") long consumed() { return nconsumed(address()); }
     /** @return the value of the {@code produced} field. */
-    @NativeType("unsigned long long")
-    public long produced() { return nproduced(address()); }
+    public @NativeType("unsigned long long") long produced() { return nproduced(address()); }
     /** @return the value of the {@code flushed} field. */
-    @NativeType("unsigned long long")
-    public long flushed() { return nflushed(address()); }
+    public @NativeType("unsigned long long") long flushed() { return nflushed(address()); }
     /** @return the value of the {@code currentJobID} field. */
-    @NativeType("unsigned int")
-    public int currentJobID() { return ncurrentJobID(address()); }
+    public @NativeType("unsigned int") int currentJobID() { return ncurrentJobID(address()); }
     /** @return the value of the {@code nbActiveWorkers} field. */
-    @NativeType("unsigned int")
-    public int nbActiveWorkers() { return nnbActiveWorkers(address()); }
+    public @NativeType("unsigned int") int nbActiveWorkers() { return nnbActiveWorkers(address()); }
 
     // -----------------------------------
 
@@ -120,7 +130,7 @@ public class ZSTDFrameProgression extends Struct<ZSTDFrameProgression> implement
 
     /** Returns a new {@code ZSTDFrameProgression} instance allocated with {@link BufferUtils}. */
     public static ZSTDFrameProgression create() {
-        ByteBuffer container = BufferUtils.createByteBuffer(SIZEOF);
+        var container = BufferUtils.createByteBuffer(SIZEOF);
         return new ZSTDFrameProgression(memAddress(container), container);
     }
 
@@ -158,7 +168,7 @@ public class ZSTDFrameProgression extends Struct<ZSTDFrameProgression> implement
      * @param capacity the buffer capacity
      */
     public static ZSTDFrameProgression.Buffer create(int capacity) {
-        ByteBuffer container = __create(capacity, SIZEOF);
+        var container = __create(capacity, SIZEOF);
         return new Buffer(memAddress(container), container, -1, 0, capacity, capacity);
     }
 
@@ -217,17 +227,17 @@ public class ZSTDFrameProgression extends Struct<ZSTDFrameProgression> implement
 
     // -----------------------------------
 
-    /** Unsafe version of {@link #ingested}. */
+    /** Unsafe version of {@link #ingested() ingested}. */
     public static long ningested(long struct) { return memGetLong(struct + ZSTDFrameProgression.INGESTED); }
-    /** Unsafe version of {@link #consumed}. */
+    /** Unsafe version of {@link #consumed() consumed}. */
     public static long nconsumed(long struct) { return memGetLong(struct + ZSTDFrameProgression.CONSUMED); }
-    /** Unsafe version of {@link #produced}. */
+    /** Unsafe version of {@link #produced() produced}. */
     public static long nproduced(long struct) { return memGetLong(struct + ZSTDFrameProgression.PRODUCED); }
-    /** Unsafe version of {@link #flushed}. */
+    /** Unsafe version of {@link #flushed() flushed}. */
     public static long nflushed(long struct) { return memGetLong(struct + ZSTDFrameProgression.FLUSHED); }
-    /** Unsafe version of {@link #currentJobID}. */
+    /** Unsafe version of {@link #currentJobID() currentJobID}. */
     public static int ncurrentJobID(long struct) { return memGetInt(struct + ZSTDFrameProgression.CURRENTJOBID); }
-    /** Unsafe version of {@link #nbActiveWorkers}. */
+    /** Unsafe version of {@link #nbActiveWorkers() nbActiveWorkers}. */
     public static int nnbActiveWorkers(long struct) { return memGetInt(struct + ZSTDFrameProgression.NBACTIVEWORKERS); }
 
     // -----------------------------------
@@ -274,23 +284,17 @@ public class ZSTDFrameProgression extends Struct<ZSTDFrameProgression> implement
         }
 
         /** @return the value of the {@code ingested} field. */
-        @NativeType("unsigned long long")
-        public long ingested() { return ZSTDFrameProgression.ningested(address()); }
+        public @NativeType("unsigned long long") long ingested() { return ZSTDFrameProgression.ningested(address()); }
         /** @return the value of the {@code consumed} field. */
-        @NativeType("unsigned long long")
-        public long consumed() { return ZSTDFrameProgression.nconsumed(address()); }
+        public @NativeType("unsigned long long") long consumed() { return ZSTDFrameProgression.nconsumed(address()); }
         /** @return the value of the {@code produced} field. */
-        @NativeType("unsigned long long")
-        public long produced() { return ZSTDFrameProgression.nproduced(address()); }
+        public @NativeType("unsigned long long") long produced() { return ZSTDFrameProgression.nproduced(address()); }
         /** @return the value of the {@code flushed} field. */
-        @NativeType("unsigned long long")
-        public long flushed() { return ZSTDFrameProgression.nflushed(address()); }
+        public @NativeType("unsigned long long") long flushed() { return ZSTDFrameProgression.nflushed(address()); }
         /** @return the value of the {@code currentJobID} field. */
-        @NativeType("unsigned int")
-        public int currentJobID() { return ZSTDFrameProgression.ncurrentJobID(address()); }
+        public @NativeType("unsigned int") int currentJobID() { return ZSTDFrameProgression.ncurrentJobID(address()); }
         /** @return the value of the {@code nbActiveWorkers} field. */
-        @NativeType("unsigned int")
-        public int nbActiveWorkers() { return ZSTDFrameProgression.nnbActiveWorkers(address()); }
+        public @NativeType("unsigned int") int nbActiveWorkers() { return ZSTDFrameProgression.nnbActiveWorkers(address()); }
 
     }
 

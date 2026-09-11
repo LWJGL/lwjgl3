@@ -6,12 +6,19 @@
 package org.lwjgl.util.zstd;
 
 import org.lwjgl.system.*;
+import org.lwjgl.system.ffm.*;
 
 import static org.lwjgl.system.MemoryUtil.*;
+import static org.lwjgl.system.ffm.FFM.*;
 
 public class ZstdErrors {
 
-    static { LibZstd.initialize(); }
+    public static final Binding $ = ffmGenerate(Binding.class, Zstd.LIBRARY_CONFIG);
+
+    @FFMPrefix("ZSTD_")
+    public interface Binding {
+        @FFMPointer long getErrorString(@FFMUnsigned int code);
+    }
 
     public static final int
         ZSTD_error_no_error                          = 0,
@@ -57,12 +64,8 @@ public class ZstdErrors {
     // --- [ ZSTD_getErrorString ] ---
 
     /** {@code char const * ZSTD_getErrorString(ZSTD_ErrorCode code)} */
-    public static native long nZSTD_getErrorString(int code);
-
-    /** {@code char const * ZSTD_getErrorString(ZSTD_ErrorCode code)} */
-    @NativeType("char const *")
-    public static String ZSTD_getErrorString(@NativeType("ZSTD_ErrorCode") int code) {
-        long __result = nZSTD_getErrorString(code);
+    public static @NativeType("char const *") String ZSTD_getErrorString(@NativeType("ZSTD_ErrorCode") int code) {
+        var __result = $.getErrorString(code);
         return memASCII(__result);
     }
 

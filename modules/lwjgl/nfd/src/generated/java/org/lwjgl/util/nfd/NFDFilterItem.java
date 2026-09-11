@@ -14,7 +14,6 @@ import org.lwjgl.system.*;
 
 import static org.lwjgl.system.Checks.*;
 import static org.lwjgl.system.MemoryUtil.*;
-import static org.lwjgl.system.MemoryStack.*;
 
 /**
  * <pre>{@code
@@ -38,7 +37,7 @@ public class NFDFilterItem extends Struct<NFDFilterItem> implements NativeResour
         SPEC;
 
     static {
-        Layout layout = __struct(
+        var layout = __struct(
             __member(POINTER_SIZE),
             __member(POINTER_SIZE)
         );
@@ -66,24 +65,21 @@ public class NFDFilterItem extends Struct<NFDFilterItem> implements NativeResour
      * <p>The created instance holds a strong reference to the container object.</p>
      */
     public NFDFilterItem(ByteBuffer container) {
-        super(memAddress(container), __checkContainer(container, SIZEOF));
+        __checkContainer(container, SIZEOF);
+        super(memAddress(container), container);
     }
 
     @Override
     public int sizeof() { return SIZEOF; }
 
     /** @return a {@link ByteBuffer} view of the null-terminated string pointed to by the {@code name} field. */
-    @NativeType("nfdchar_t const *")
-    public ByteBuffer name() { return nname(address()); }
+    public @NativeType("nfdchar_t const *") ByteBuffer name() { return nname(address()); }
     /** @return the null-terminated string pointed to by the {@code name} field. */
-    @NativeType("nfdchar_t const *")
-    public String nameString() { return nnameString(address()); }
+    public @NativeType("nfdchar_t const *") String nameString() { return nnameString(address()); }
     /** @return a {@link ByteBuffer} view of the null-terminated string pointed to by the {@code spec} field. */
-    @NativeType("nfdchar_t const *")
-    public ByteBuffer spec() { return nspec(address()); }
+    public @NativeType("nfdchar_t const *") ByteBuffer spec() { return nspec(address()); }
     /** @return the null-terminated string pointed to by the {@code spec} field. */
-    @NativeType("nfdchar_t const *")
-    public String specString() { return nspecString(address()); }
+    public @NativeType("nfdchar_t const *") String specString() { return nspecString(address()); }
 
     /** Sets the address of the specified encoded string to the {@code name} field. */
     public NFDFilterItem name(@NativeType("nfdchar_t const *") ByteBuffer value) { nname(address(), value); return this; }
@@ -97,7 +93,6 @@ public class NFDFilterItem extends Struct<NFDFilterItem> implements NativeResour
     ) {
         name(name);
         spec(spec);
-
         return this;
     }
 
@@ -127,7 +122,7 @@ public class NFDFilterItem extends Struct<NFDFilterItem> implements NativeResour
 
     /** Returns a new {@code NFDFilterItem} instance allocated with {@link BufferUtils}. */
     public static NFDFilterItem create() {
-        ByteBuffer container = BufferUtils.createByteBuffer(SIZEOF);
+        var container = BufferUtils.createByteBuffer(SIZEOF);
         return new NFDFilterItem(memAddress(container), container);
     }
 
@@ -165,7 +160,7 @@ public class NFDFilterItem extends Struct<NFDFilterItem> implements NativeResour
      * @param capacity the buffer capacity
      */
     public static NFDFilterItem.Buffer create(int capacity) {
-        ByteBuffer container = __create(capacity, SIZEOF);
+        var container = __create(capacity, SIZEOF);
         return new Buffer(memAddress(container), container, -1, 0, capacity, capacity);
     }
 
@@ -224,23 +219,27 @@ public class NFDFilterItem extends Struct<NFDFilterItem> implements NativeResour
 
     // -----------------------------------
 
-    /** Unsafe version of {@link #name}. */
+    /** Unsafe version of {@link #name() name}. */
     public static ByteBuffer nname(long struct) { return memByteBufferNT1(memGetAddress(struct + NFDFilterItem.NAME)); }
-    /** Unsafe version of {@link #nameString}. */
+    /** Unsafe version of {@link #nameString() nameString}. */
     public static String nnameString(long struct) { return memUTF8(memGetAddress(struct + NFDFilterItem.NAME)); }
-    /** Unsafe version of {@link #spec}. */
+    /** Unsafe version of {@link #spec() spec}. */
     public static ByteBuffer nspec(long struct) { return memByteBufferNT1(memGetAddress(struct + NFDFilterItem.SPEC)); }
-    /** Unsafe version of {@link #specString}. */
+    /** Unsafe version of {@link #specString() specString}. */
     public static String nspecString(long struct) { return memUTF8(memGetAddress(struct + NFDFilterItem.SPEC)); }
 
     /** Unsafe version of {@link #name(ByteBuffer) name}. */
     public static void nname(long struct, ByteBuffer value) {
-        if (CHECKS) { checkNT1(value); }
+        if (CHECKS) {
+            checkNT1(value);
+        }
         memPutAddress(struct + NFDFilterItem.NAME, memAddress(value));
     }
     /** Unsafe version of {@link #spec(ByteBuffer) spec}. */
     public static void nspec(long struct, ByteBuffer value) {
-        if (CHECKS) { checkNT1(value); }
+        if (CHECKS) {
+            checkNT1(value);
+        }
         memPutAddress(struct + NFDFilterItem.SPEC, memAddress(value));
     }
 
@@ -298,17 +297,13 @@ public class NFDFilterItem extends Struct<NFDFilterItem> implements NativeResour
         }
 
         /** @return a {@link ByteBuffer} view of the null-terminated string pointed to by the {@code name} field. */
-        @NativeType("nfdchar_t const *")
-        public ByteBuffer name() { return NFDFilterItem.nname(address()); }
+        public @NativeType("nfdchar_t const *") ByteBuffer name() { return NFDFilterItem.nname(address()); }
         /** @return the null-terminated string pointed to by the {@code name} field. */
-        @NativeType("nfdchar_t const *")
-        public String nameString() { return NFDFilterItem.nnameString(address()); }
+        public @NativeType("nfdchar_t const *") String nameString() { return NFDFilterItem.nnameString(address()); }
         /** @return a {@link ByteBuffer} view of the null-terminated string pointed to by the {@code spec} field. */
-        @NativeType("nfdchar_t const *")
-        public ByteBuffer spec() { return NFDFilterItem.nspec(address()); }
+        public @NativeType("nfdchar_t const *") ByteBuffer spec() { return NFDFilterItem.nspec(address()); }
         /** @return the null-terminated string pointed to by the {@code spec} field. */
-        @NativeType("nfdchar_t const *")
-        public String specString() { return NFDFilterItem.nspecString(address()); }
+        public @NativeType("nfdchar_t const *") String specString() { return NFDFilterItem.nspecString(address()); }
 
         /** Sets the address of the specified encoded string to the {@code name} field. */
         public NFDFilterItem.Buffer name(@NativeType("nfdchar_t const *") ByteBuffer value) { NFDFilterItem.nname(address(), value); return this; }

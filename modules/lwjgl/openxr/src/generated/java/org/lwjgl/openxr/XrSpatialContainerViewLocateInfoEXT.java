@@ -14,7 +14,6 @@ import org.lwjgl.system.*;
 
 import static org.lwjgl.system.Checks.*;
 import static org.lwjgl.system.MemoryUtil.*;
-import static org.lwjgl.system.MemoryStack.*;
 
 /**
  * <pre>{@code
@@ -43,7 +42,7 @@ public class XrSpatialContainerViewLocateInfoEXT extends Struct<XrSpatialContain
         SPATIALCONTAINER;
 
     static {
-        Layout layout = __struct(
+        var layout = __struct(
             __member(4),
             __member(POINTER_SIZE),
             __member(4),
@@ -77,27 +76,23 @@ public class XrSpatialContainerViewLocateInfoEXT extends Struct<XrSpatialContain
      * <p>The created instance holds a strong reference to the container object.</p>
      */
     public XrSpatialContainerViewLocateInfoEXT(ByteBuffer container) {
-        super(memAddress(container), __checkContainer(container, SIZEOF));
+        __checkContainer(container, SIZEOF);
+        super(memAddress(container), container);
     }
 
     @Override
     public int sizeof() { return SIZEOF; }
 
     /** @return the value of the {@code type} field. */
-    @NativeType("XrStructureType")
-    public int type() { return ntype(address()); }
+    public @NativeType("XrStructureType") int type() { return ntype(address()); }
     /** @return the value of the {@code next} field. */
-    @NativeType("void const *")
-    public long next() { return nnext(address()); }
+    public @NativeType("void const *") long next() { return nnext(address()); }
     /** @return the value of the {@code viewConfigurationType} field. */
-    @NativeType("XrViewConfigurationType")
-    public int viewConfigurationType() { return nviewConfigurationType(address()); }
+    public @NativeType("XrViewConfigurationType") int viewConfigurationType() { return nviewConfigurationType(address()); }
     /** @return the value of the {@code space} field. */
-    @NativeType("XrSpace")
-    public long space() { return nspace(address()); }
+    public @NativeType("XrSpace") long space() { return nspace(address()); }
     /** @return the value of the {@code spatialContainer} field. */
-    @NativeType("XrSpatialContainerEXT")
-    public long spatialContainer() { return nspatialContainer(address()); }
+    public @NativeType("XrSpatialContainerEXT") long spatialContainer() { return nspatialContainer(address()); }
 
     /** Sets the specified value to the {@code type} field. */
     public XrSpatialContainerViewLocateInfoEXT type(@NativeType("XrStructureType") int value) { ntype(address(), value); return this; }
@@ -125,7 +120,6 @@ public class XrSpatialContainerViewLocateInfoEXT extends Struct<XrSpatialContain
         viewConfigurationType(viewConfigurationType);
         space(space);
         spatialContainer(spatialContainer);
-
         return this;
     }
 
@@ -155,7 +149,7 @@ public class XrSpatialContainerViewLocateInfoEXT extends Struct<XrSpatialContain
 
     /** Returns a new {@code XrSpatialContainerViewLocateInfoEXT} instance allocated with {@link BufferUtils}. */
     public static XrSpatialContainerViewLocateInfoEXT create() {
-        ByteBuffer container = BufferUtils.createByteBuffer(SIZEOF);
+        var container = BufferUtils.createByteBuffer(SIZEOF);
         return new XrSpatialContainerViewLocateInfoEXT(memAddress(container), container);
     }
 
@@ -193,7 +187,7 @@ public class XrSpatialContainerViewLocateInfoEXT extends Struct<XrSpatialContain
      * @param capacity the buffer capacity
      */
     public static XrSpatialContainerViewLocateInfoEXT.Buffer create(int capacity) {
-        ByteBuffer container = __create(capacity, SIZEOF);
+        var container = __create(capacity, SIZEOF);
         return new Buffer(memAddress(container), container, -1, 0, capacity, capacity);
     }
 
@@ -252,15 +246,15 @@ public class XrSpatialContainerViewLocateInfoEXT extends Struct<XrSpatialContain
 
     // -----------------------------------
 
-    /** Unsafe version of {@link #type}. */
+    /** Unsafe version of {@link #type() type}. */
     public static int ntype(long struct) { return memGetInt(struct + XrSpatialContainerViewLocateInfoEXT.TYPE); }
-    /** Unsafe version of {@link #next}. */
+    /** Unsafe version of {@link #next() next}. */
     public static long nnext(long struct) { return memGetAddress(struct + XrSpatialContainerViewLocateInfoEXT.NEXT); }
-    /** Unsafe version of {@link #viewConfigurationType}. */
+    /** Unsafe version of {@link #viewConfigurationType() viewConfigurationType}. */
     public static int nviewConfigurationType(long struct) { return memGetInt(struct + XrSpatialContainerViewLocateInfoEXT.VIEWCONFIGURATIONTYPE); }
-    /** Unsafe version of {@link #space}. */
+    /** Unsafe version of {@link #space() space}. */
     public static long nspace(long struct) { return memGetAddress(struct + XrSpatialContainerViewLocateInfoEXT.SPACE); }
-    /** Unsafe version of {@link #spatialContainer}. */
+    /** Unsafe version of {@link #spatialContainer() spatialContainer}. */
     public static long nspatialContainer(long struct) { return memGetAddress(struct + XrSpatialContainerViewLocateInfoEXT.SPATIALCONTAINER); }
 
     /** Unsafe version of {@link #type(int) type}. */
@@ -328,20 +322,15 @@ public class XrSpatialContainerViewLocateInfoEXT extends Struct<XrSpatialContain
         }
 
         /** @return the value of the {@code type} field. */
-        @NativeType("XrStructureType")
-        public int type() { return XrSpatialContainerViewLocateInfoEXT.ntype(address()); }
+        public @NativeType("XrStructureType") int type() { return XrSpatialContainerViewLocateInfoEXT.ntype(address()); }
         /** @return the value of the {@code next} field. */
-        @NativeType("void const *")
-        public long next() { return XrSpatialContainerViewLocateInfoEXT.nnext(address()); }
+        public @NativeType("void const *") long next() { return XrSpatialContainerViewLocateInfoEXT.nnext(address()); }
         /** @return the value of the {@code viewConfigurationType} field. */
-        @NativeType("XrViewConfigurationType")
-        public int viewConfigurationType() { return XrSpatialContainerViewLocateInfoEXT.nviewConfigurationType(address()); }
+        public @NativeType("XrViewConfigurationType") int viewConfigurationType() { return XrSpatialContainerViewLocateInfoEXT.nviewConfigurationType(address()); }
         /** @return the value of the {@code space} field. */
-        @NativeType("XrSpace")
-        public long space() { return XrSpatialContainerViewLocateInfoEXT.nspace(address()); }
+        public @NativeType("XrSpace") long space() { return XrSpatialContainerViewLocateInfoEXT.nspace(address()); }
         /** @return the value of the {@code spatialContainer} field. */
-        @NativeType("XrSpatialContainerEXT")
-        public long spatialContainer() { return XrSpatialContainerViewLocateInfoEXT.nspatialContainer(address()); }
+        public @NativeType("XrSpatialContainerEXT") long spatialContainer() { return XrSpatialContainerViewLocateInfoEXT.nspatialContainer(address()); }
 
         /** Sets the specified value to the {@code type} field. */
         public XrSpatialContainerViewLocateInfoEXT.Buffer type(@NativeType("XrStructureType") int value) { XrSpatialContainerViewLocateInfoEXT.ntype(address(), value); return this; }

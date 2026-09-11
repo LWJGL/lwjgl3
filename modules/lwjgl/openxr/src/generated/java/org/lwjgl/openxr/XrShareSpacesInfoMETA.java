@@ -14,7 +14,6 @@ import org.lwjgl.system.*;
 
 import static org.lwjgl.system.Checks.*;
 import static org.lwjgl.system.MemoryUtil.*;
-import static org.lwjgl.system.MemoryStack.*;
 
 /**
  * <pre><code>
@@ -43,7 +42,7 @@ public class XrShareSpacesInfoMETA extends Struct<XrShareSpacesInfoMETA> impleme
         RECIPIENTINFO;
 
     static {
-        Layout layout = __struct(
+        var layout = __struct(
             __member(4),
             __member(POINTER_SIZE),
             __member(4),
@@ -77,27 +76,23 @@ public class XrShareSpacesInfoMETA extends Struct<XrShareSpacesInfoMETA> impleme
      * <p>The created instance holds a strong reference to the container object.</p>
      */
     public XrShareSpacesInfoMETA(ByteBuffer container) {
-        super(memAddress(container), __checkContainer(container, SIZEOF));
+        __checkContainer(container, SIZEOF);
+        super(memAddress(container), container);
     }
 
     @Override
     public int sizeof() { return SIZEOF; }
 
     /** @return the value of the {@code type} field. */
-    @NativeType("XrStructureType")
-    public int type() { return ntype(address()); }
+    public @NativeType("XrStructureType") int type() { return ntype(address()); }
     /** @return the value of the {@code next} field. */
-    @NativeType("void const *")
-    public long next() { return nnext(address()); }
+    public @NativeType("void const *") long next() { return nnext(address()); }
     /** @return the value of the {@code spaceCount} field. */
-    @NativeType("uint32_t")
-    public int spaceCount() { return nspaceCount(address()); }
+    public @NativeType("uint32_t") int spaceCount() { return nspaceCount(address()); }
     /** @return a {@link PointerBuffer} view of the data pointed to by the {@code spaces} field. */
-    @NativeType("XrSpace *")
-    public PointerBuffer spaces() { return nspaces(address()); }
+    public @NativeType("XrSpace *") PointerBuffer spaces() { return nspaces(address()); }
     /** @return a {@link XrShareSpacesRecipientBaseHeaderMETA} view of the struct pointed to by the {@code recipientInfo} field. */
-    @NativeType("XrShareSpacesRecipientBaseHeaderMETA const *")
-    public XrShareSpacesRecipientBaseHeaderMETA recipientInfo() { return nrecipientInfo(address()); }
+    public @NativeType("XrShareSpacesRecipientBaseHeaderMETA const *") XrShareSpacesRecipientBaseHeaderMETA recipientInfo() { return nrecipientInfo(address()); }
 
     /** Sets the specified value to the {@code type} field. */
     public XrShareSpacesInfoMETA type(@NativeType("XrStructureType") int value) { ntype(address(), value); return this; }
@@ -121,7 +116,6 @@ public class XrShareSpacesInfoMETA extends Struct<XrShareSpacesInfoMETA> impleme
         next(next);
         spaces(spaces);
         recipientInfo(recipientInfo);
-
         return this;
     }
 
@@ -151,7 +145,7 @@ public class XrShareSpacesInfoMETA extends Struct<XrShareSpacesInfoMETA> impleme
 
     /** Returns a new {@code XrShareSpacesInfoMETA} instance allocated with {@link BufferUtils}. */
     public static XrShareSpacesInfoMETA create() {
-        ByteBuffer container = BufferUtils.createByteBuffer(SIZEOF);
+        var container = BufferUtils.createByteBuffer(SIZEOF);
         return new XrShareSpacesInfoMETA(memAddress(container), container);
     }
 
@@ -189,7 +183,7 @@ public class XrShareSpacesInfoMETA extends Struct<XrShareSpacesInfoMETA> impleme
      * @param capacity the buffer capacity
      */
     public static XrShareSpacesInfoMETA.Buffer create(int capacity) {
-        ByteBuffer container = __create(capacity, SIZEOF);
+        var container = __create(capacity, SIZEOF);
         return new Buffer(memAddress(container), container, -1, 0, capacity, capacity);
     }
 
@@ -248,15 +242,15 @@ public class XrShareSpacesInfoMETA extends Struct<XrShareSpacesInfoMETA> impleme
 
     // -----------------------------------
 
-    /** Unsafe version of {@link #type}. */
+    /** Unsafe version of {@link #type() type}. */
     public static int ntype(long struct) { return memGetInt(struct + XrShareSpacesInfoMETA.TYPE); }
-    /** Unsafe version of {@link #next}. */
+    /** Unsafe version of {@link #next() next}. */
     public static long nnext(long struct) { return memGetAddress(struct + XrShareSpacesInfoMETA.NEXT); }
-    /** Unsafe version of {@link #spaceCount}. */
+    /** Unsafe version of {@link #spaceCount() spaceCount}. */
     public static int nspaceCount(long struct) { return memGetInt(struct + XrShareSpacesInfoMETA.SPACECOUNT); }
     /** Unsafe version of {@link #spaces() spaces}. */
     public static PointerBuffer nspaces(long struct) { return memPointerBuffer(memGetAddress(struct + XrShareSpacesInfoMETA.SPACES), nspaceCount(struct)); }
-    /** Unsafe version of {@link #recipientInfo}. */
+    /** Unsafe version of {@link #recipientInfo() recipientInfo}. */
     public static XrShareSpacesRecipientBaseHeaderMETA nrecipientInfo(long struct) { return XrShareSpacesRecipientBaseHeaderMETA.create(memGetAddress(struct + XrShareSpacesInfoMETA.RECIPIENTINFO)); }
 
     /** Unsafe version of {@link #type(int) type}. */
@@ -266,7 +260,10 @@ public class XrShareSpacesInfoMETA extends Struct<XrShareSpacesInfoMETA> impleme
     /** Sets the specified value to the {@code spaceCount} field of the specified {@code struct}. */
     public static void nspaceCount(long struct, int value) { memPutInt(struct + XrShareSpacesInfoMETA.SPACECOUNT, value); }
     /** Unsafe version of {@link #spaces(PointerBuffer) spaces}. */
-    public static void nspaces(long struct, PointerBuffer value) { memPutAddress(struct + XrShareSpacesInfoMETA.SPACES, memAddress(value)); nspaceCount(struct, value.remaining()); }
+    public static void nspaces(long struct, PointerBuffer value) {
+        memPutAddress(struct + XrShareSpacesInfoMETA.SPACES, memAddress(value));
+        nspaceCount(struct, value.remaining());
+    }
     /** Unsafe version of {@link #recipientInfo(XrShareSpacesRecipientBaseHeaderMETA) recipientInfo}. */
     public static void nrecipientInfo(long struct, XrShareSpacesRecipientBaseHeaderMETA value) { memPutAddress(struct + XrShareSpacesInfoMETA.RECIPIENTINFO, value.address()); }
 
@@ -324,20 +321,15 @@ public class XrShareSpacesInfoMETA extends Struct<XrShareSpacesInfoMETA> impleme
         }
 
         /** @return the value of the {@code type} field. */
-        @NativeType("XrStructureType")
-        public int type() { return XrShareSpacesInfoMETA.ntype(address()); }
+        public @NativeType("XrStructureType") int type() { return XrShareSpacesInfoMETA.ntype(address()); }
         /** @return the value of the {@code next} field. */
-        @NativeType("void const *")
-        public long next() { return XrShareSpacesInfoMETA.nnext(address()); }
+        public @NativeType("void const *") long next() { return XrShareSpacesInfoMETA.nnext(address()); }
         /** @return the value of the {@code spaceCount} field. */
-        @NativeType("uint32_t")
-        public int spaceCount() { return XrShareSpacesInfoMETA.nspaceCount(address()); }
+        public @NativeType("uint32_t") int spaceCount() { return XrShareSpacesInfoMETA.nspaceCount(address()); }
         /** @return a {@link PointerBuffer} view of the data pointed to by the {@code spaces} field. */
-        @NativeType("XrSpace *")
-        public PointerBuffer spaces() { return XrShareSpacesInfoMETA.nspaces(address()); }
+        public @NativeType("XrSpace *") PointerBuffer spaces() { return XrShareSpacesInfoMETA.nspaces(address()); }
         /** @return a {@link XrShareSpacesRecipientBaseHeaderMETA} view of the struct pointed to by the {@code recipientInfo} field. */
-        @NativeType("XrShareSpacesRecipientBaseHeaderMETA const *")
-        public XrShareSpacesRecipientBaseHeaderMETA recipientInfo() { return XrShareSpacesInfoMETA.nrecipientInfo(address()); }
+        public @NativeType("XrShareSpacesRecipientBaseHeaderMETA const *") XrShareSpacesRecipientBaseHeaderMETA recipientInfo() { return XrShareSpacesInfoMETA.nrecipientInfo(address()); }
 
         /** Sets the specified value to the {@code type} field. */
         public XrShareSpacesInfoMETA.Buffer type(@NativeType("XrStructureType") int value) { XrShareSpacesInfoMETA.ntype(address(), value); return this; }

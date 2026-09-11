@@ -13,14 +13,13 @@ import org.lwjgl.*;
 import org.lwjgl.system.*;
 
 import static org.lwjgl.system.MemoryUtil.*;
-import static org.lwjgl.system.MemoryStack.*;
 
 /**
  * <pre><code>
  * struct aiQuatKey {
  *     double mTime;
  *     {@link AIQuaternion struct aiQuaternion} mValue;
- *     aiAnimInterpolation mInterpolation;
+ *     enum aiAnimInterpolation mInterpolation;
  * }</code></pre>
  */
 @NativeType("struct aiQuatKey")
@@ -41,7 +40,7 @@ public class AIQuatKey extends Struct<AIQuatKey> implements NativeResource {
     static {
         AIQuaternion.createSafe(NULL);
 
-        Layout layout = __struct(
+        var layout = __struct(
             __member(8),
             __member(AIQuaternion.SIZEOF, AIQuaternion.ALIGNOF),
             __member(4)
@@ -71,7 +70,8 @@ public class AIQuatKey extends Struct<AIQuatKey> implements NativeResource {
      * <p>The created instance holds a strong reference to the container object.</p>
      */
     public AIQuatKey(ByteBuffer container) {
-        super(memAddress(container), __checkContainer(container, SIZEOF));
+        __checkContainer(container, SIZEOF);
+        super(memAddress(container), container);
     }
 
     @Override
@@ -80,11 +80,9 @@ public class AIQuatKey extends Struct<AIQuatKey> implements NativeResource {
     /** @return the value of the {@code mTime} field. */
     public double mTime() { return nmTime(address()); }
     /** @return a {@link AIQuaternion} view of the {@code mValue} field. */
-    @NativeType("struct aiQuaternion")
-    public AIQuaternion mValue() { return nmValue(address()); }
+    public @NativeType("struct aiQuaternion") AIQuaternion mValue() { return nmValue(address()); }
     /** @return the value of the {@code mInterpolation} field. */
-    @NativeType("aiAnimInterpolation")
-    public int mInterpolation() { return nmInterpolation(address()); }
+    public @NativeType("enum aiAnimInterpolation") int mInterpolation() { return nmInterpolation(address()); }
 
     /** Sets the specified value to the {@code mTime} field. */
     public AIQuatKey mTime(double value) { nmTime(address(), value); return this; }
@@ -93,7 +91,7 @@ public class AIQuatKey extends Struct<AIQuatKey> implements NativeResource {
     /** Passes the {@code mValue} field to the specified {@link java.util.function.Consumer Consumer}. */
     public AIQuatKey mValue(java.util.function.Consumer<AIQuaternion> consumer) { consumer.accept(mValue()); return this; }
     /** Sets the specified value to the {@code mInterpolation} field. */
-    public AIQuatKey mInterpolation(@NativeType("aiAnimInterpolation") int value) { nmInterpolation(address(), value); return this; }
+    public AIQuatKey mInterpolation(@NativeType("enum aiAnimInterpolation") int value) { nmInterpolation(address(), value); return this; }
 
     /** Initializes this struct with the specified values. */
     public AIQuatKey set(
@@ -104,7 +102,6 @@ public class AIQuatKey extends Struct<AIQuatKey> implements NativeResource {
         mTime(mTime);
         mValue(mValue);
         mInterpolation(mInterpolation);
-
         return this;
     }
 
@@ -134,7 +131,7 @@ public class AIQuatKey extends Struct<AIQuatKey> implements NativeResource {
 
     /** Returns a new {@code AIQuatKey} instance allocated with {@link BufferUtils}. */
     public static AIQuatKey create() {
-        ByteBuffer container = BufferUtils.createByteBuffer(SIZEOF);
+        var container = BufferUtils.createByteBuffer(SIZEOF);
         return new AIQuatKey(memAddress(container), container);
     }
 
@@ -172,7 +169,7 @@ public class AIQuatKey extends Struct<AIQuatKey> implements NativeResource {
      * @param capacity the buffer capacity
      */
     public static AIQuatKey.Buffer create(int capacity) {
-        ByteBuffer container = __create(capacity, SIZEOF);
+        var container = __create(capacity, SIZEOF);
         return new Buffer(memAddress(container), container, -1, 0, capacity, capacity);
     }
 
@@ -231,11 +228,11 @@ public class AIQuatKey extends Struct<AIQuatKey> implements NativeResource {
 
     // -----------------------------------
 
-    /** Unsafe version of {@link #mTime}. */
+    /** Unsafe version of {@link #mTime() mTime}. */
     public static double nmTime(long struct) { return memGetDouble(struct + AIQuatKey.MTIME); }
-    /** Unsafe version of {@link #mValue}. */
+    /** Unsafe version of {@link #mValue() mValue}. */
     public static AIQuaternion nmValue(long struct) { return AIQuaternion.create(struct + AIQuatKey.MVALUE); }
-    /** Unsafe version of {@link #mInterpolation}. */
+    /** Unsafe version of {@link #mInterpolation() mInterpolation}. */
     public static int nmInterpolation(long struct) { return memGetInt(struct + AIQuatKey.MINTERPOLATION); }
 
     /** Unsafe version of {@link #mTime(double) mTime}. */
@@ -291,11 +288,9 @@ public class AIQuatKey extends Struct<AIQuatKey> implements NativeResource {
         /** @return the value of the {@code mTime} field. */
         public double mTime() { return AIQuatKey.nmTime(address()); }
         /** @return a {@link AIQuaternion} view of the {@code mValue} field. */
-        @NativeType("struct aiQuaternion")
-        public AIQuaternion mValue() { return AIQuatKey.nmValue(address()); }
+        public @NativeType("struct aiQuaternion") AIQuaternion mValue() { return AIQuatKey.nmValue(address()); }
         /** @return the value of the {@code mInterpolation} field. */
-        @NativeType("aiAnimInterpolation")
-        public int mInterpolation() { return AIQuatKey.nmInterpolation(address()); }
+        public @NativeType("enum aiAnimInterpolation") int mInterpolation() { return AIQuatKey.nmInterpolation(address()); }
 
         /** Sets the specified value to the {@code mTime} field. */
         public AIQuatKey.Buffer mTime(double value) { AIQuatKey.nmTime(address(), value); return this; }
@@ -304,7 +299,7 @@ public class AIQuatKey extends Struct<AIQuatKey> implements NativeResource {
         /** Passes the {@code mValue} field to the specified {@link java.util.function.Consumer Consumer}. */
         public AIQuatKey.Buffer mValue(java.util.function.Consumer<AIQuaternion> consumer) { consumer.accept(mValue()); return this; }
         /** Sets the specified value to the {@code mInterpolation} field. */
-        public AIQuatKey.Buffer mInterpolation(@NativeType("aiAnimInterpolation") int value) { AIQuatKey.nmInterpolation(address(), value); return this; }
+        public AIQuatKey.Buffer mInterpolation(@NativeType("enum aiAnimInterpolation") int value) { AIQuatKey.nmInterpolation(address(), value); return this; }
 
     }
 

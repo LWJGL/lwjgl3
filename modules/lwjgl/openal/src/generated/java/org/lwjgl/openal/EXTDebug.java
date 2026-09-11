@@ -7,18 +7,46 @@ package org.lwjgl.openal;
 
 import org.jspecify.annotations.*;
 
+import java.lang.foreign.*;
 import java.nio.*;
 
 import org.lwjgl.*;
-
 import org.lwjgl.system.*;
+import org.lwjgl.system.ffm.*;
 
 import static org.lwjgl.system.Checks.*;
-import static org.lwjgl.system.JNI.*;
 import static org.lwjgl.system.MemoryStack.*;
 import static org.lwjgl.system.MemoryUtil.*;
+import static org.lwjgl.system.ffm.FFM.*;
 
 public class EXTDebug {
+
+    public static final Binding $ = ffmGenerate(Binding.class, ALC.LIBRARY_CONFIG);
+
+    @FFMFunctionAddress
+    @FFMPrefix("al")
+    public interface Binding {
+        void DebugMessageCallbackEXT(MemorySegment __functionAddress, @FFMNullable @FFMPointer long callback, @FFMNullable @FFMPointer long userParam);
+        void DebugMessageCallbackDirectEXT(MemorySegment __functionAddress, @FFMPointer long context, @FFMNullable @FFMPointer long callback, @FFMNullable @FFMPointer long userParam);
+        void DebugMessageInsertEXT(MemorySegment __functionAddress, int source, int type, @FFMUnsigned int id, int severity, int length, @FFMPointer long message);
+        void DebugMessageInsertDirectEXT(MemorySegment __functionAddress, @FFMPointer long context, int source, int type, @FFMUnsigned int id, int severity, int length, @FFMPointer long message);
+        void DebugMessageControlEXT(MemorySegment __functionAddress, int source, int type, int severity, int count, @FFMNullable @FFMPointer long ids, boolean enable);
+        void DebugMessageControlDirectEXT(MemorySegment __functionAddress, @FFMPointer long context, int source, int type, int severity, int count, @FFMNullable @FFMPointer long ids, boolean enable);
+        void PushDebugGroupEXT(MemorySegment __functionAddress, int source, @FFMUnsigned int id, int length, @FFMPointer long message);
+        void PushDebugGroupDirectEXT(MemorySegment __functionAddress, @FFMPointer long context, int source, @FFMUnsigned int id, int length, @FFMPointer long message);
+        void PopDebugGroupEXT(MemorySegment __functionAddress);
+        void PopDebugGroupDirectEXT(MemorySegment __functionAddress, @FFMPointer long context);
+        int GetDebugMessageLogEXT(MemorySegment __functionAddress, @FFMUnsigned int count, int logBufSize, @FFMNullable @FFMPointer long sources, @FFMNullable @FFMPointer long types, @FFMNullable @FFMPointer long ids, @FFMNullable @FFMPointer long severities, @FFMNullable @FFMPointer long lengths, @FFMNullable @FFMPointer long logBuf);
+        int GetDebugMessageLogDirectEXT(MemorySegment __functionAddress, @FFMPointer long context, @FFMUnsigned int count, int logBufSize, @FFMNullable @FFMPointer long sources, @FFMNullable @FFMPointer long types, @FFMNullable @FFMPointer long ids, @FFMNullable @FFMPointer long severities, @FFMNullable @FFMPointer long lengths, @FFMNullable @FFMPointer long logBuf);
+        void ObjectLabelEXT(MemorySegment __functionAddress, int identifier, @FFMUnsigned int name, int length, @FFMPointer long label);
+        void ObjectLabelDirectEXT(MemorySegment __functionAddress, @FFMPointer long context, int identifier, @FFMUnsigned int name, int length, @FFMPointer long label);
+        void GetObjectLabelEXT(MemorySegment __functionAddress, int identifier, @FFMUnsigned int name, int bufSize, @FFMPointer long length, @FFMNullable @FFMPointer long label);
+        void GetObjectLabelDirectEXT(MemorySegment __functionAddress, @FFMPointer long context, int identifier, @FFMUnsigned int name, int bufSize, @FFMPointer long length, @FFMNullable @FFMPointer long label);
+        @FFMPointer long GetPointerEXT(MemorySegment __functionAddress, int pname);
+        @FFMPointer long GetPointerDirectEXT(MemorySegment __functionAddress, @FFMPointer long context, int pname);
+        void GetPointervEXT(MemorySegment __functionAddress, int pname, @FFMPointer long values);
+        void GetPointervDirectEXT(MemorySegment __functionAddress, @FFMPointer long context, int pname, @FFMPointer long values);
+    }
 
     public static final int ALC_CONTEXT_FLAGS_EXT = 0x19CF;
 
@@ -91,16 +119,12 @@ public class EXTDebug {
 
     /** {@code ALvoid alDebugMessageCallbackEXT(ALDEBUGPROCEXT callback, ALvoid * userParam)} */
     public static void nalDebugMessageCallbackEXT(long callback, long userParam) {
-        long __functionAddress = AL.getICD().alDebugMessageCallbackEXT;
-        if (CHECKS) {
-            check(__functionAddress);
-        }
-        invokePPV(callback, userParam, __functionAddress);
+        var __functionAddress = AL.getICD().alDebugMessageCallbackEXT;
+        $.DebugMessageCallbackEXT(__functionAddress, callback, userParam);
     }
 
     /** {@code ALvoid alDebugMessageCallbackEXT(ALDEBUGPROCEXT callback, ALvoid * userParam)} */
-    @NativeType("ALvoid")
-    public static void alDebugMessageCallbackEXT(@NativeType("ALDEBUGPROCEXT") @Nullable EXTDebugProcI callback, @NativeType("ALvoid *") long userParam) {
+    public static @NativeType("ALvoid") void alDebugMessageCallbackEXT(@Nullable @NativeType("ALDEBUGPROCEXT") EXTDebugProc callback, @NativeType("ALvoid *") long userParam) {
         nalDebugMessageCallbackEXT(memAddressSafe(callback), userParam);
     }
 
@@ -108,17 +132,12 @@ public class EXTDebug {
 
     /** {@code ALvoid alDebugMessageCallbackDirectEXT(ALCcontext * context, ALDEBUGPROCEXT callback, ALvoid * userParam)} */
     public static void nalDebugMessageCallbackDirectEXT(long context, long callback, long userParam) {
-        long __functionAddress = AL.getICD().alDebugMessageCallbackDirectEXT;
-        if (CHECKS) {
-            check(__functionAddress);
-            check(context);
-        }
-        invokePPPV(context, callback, userParam, __functionAddress);
+        var __functionAddress = AL.getICD().alDebugMessageCallbackDirectEXT;
+        $.DebugMessageCallbackDirectEXT(__functionAddress, context, callback, userParam);
     }
 
     /** {@code ALvoid alDebugMessageCallbackDirectEXT(ALCcontext * context, ALDEBUGPROCEXT callback, ALvoid * userParam)} */
-    @NativeType("ALvoid")
-    public static void alDebugMessageCallbackDirectEXT(@NativeType("ALCcontext *") long context, @NativeType("ALDEBUGPROCEXT") @Nullable EXTDebugProcI callback, @NativeType("ALvoid *") long userParam) {
+    public static @NativeType("ALvoid") void alDebugMessageCallbackDirectEXT(@NativeType("ALCcontext *") long context, @Nullable @NativeType("ALDEBUGPROCEXT") EXTDebugProc callback, @NativeType("ALvoid *") long userParam) {
         nalDebugMessageCallbackDirectEXT(context, memAddressSafe(callback), userParam);
     }
 
@@ -126,26 +145,22 @@ public class EXTDebug {
 
     /** {@code ALvoid alDebugMessageInsertEXT(ALenum source, ALenum type, ALuint id, ALenum severity, ALsizei length, ALchar const * message)} */
     public static void nalDebugMessageInsertEXT(int source, int type, int id, int severity, int length, long message) {
-        long __functionAddress = AL.getICD().alDebugMessageInsertEXT;
-        if (CHECKS) {
-            check(__functionAddress);
-        }
-        invokePV(source, type, id, severity, length, message, __functionAddress);
+        var __functionAddress = AL.getICD().alDebugMessageInsertEXT;
+        $.DebugMessageInsertEXT(__functionAddress, source, type, id, severity, length, message);
     }
 
     /** {@code ALvoid alDebugMessageInsertEXT(ALenum source, ALenum type, ALuint id, ALenum severity, ALsizei length, ALchar const * message)} */
-    @NativeType("ALvoid")
-    public static void alDebugMessageInsertEXT(@NativeType("ALenum") int source, @NativeType("ALenum") int type, @NativeType("ALuint") int id, @NativeType("ALenum") int severity, @NativeType("ALchar const *") ByteBuffer message) {
+    public static @NativeType("ALvoid") void alDebugMessageInsertEXT(@NativeType("ALenum") int source, @NativeType("ALenum") int type, @NativeType("ALuint") int id, @NativeType("ALenum") int severity, @NativeType("ALchar const *") ByteBuffer message) {
         nalDebugMessageInsertEXT(source, type, id, severity, message.remaining(), memAddress(message));
     }
 
     /** {@code ALvoid alDebugMessageInsertEXT(ALenum source, ALenum type, ALuint id, ALenum severity, ALsizei length, ALchar const * message)} */
-    @NativeType("ALvoid")
-    public static void alDebugMessageInsertEXT(@NativeType("ALenum") int source, @NativeType("ALenum") int type, @NativeType("ALuint") int id, @NativeType("ALenum") int severity, @NativeType("ALchar const *") CharSequence message) {
-        MemoryStack stack = stackGet(); int stackPointer = stack.getPointer();
+    public static @NativeType("ALvoid") void alDebugMessageInsertEXT(@NativeType("ALenum") int source, @NativeType("ALenum") int type, @NativeType("ALuint") int id, @NativeType("ALenum") int severity, @NativeType("ALchar const *") CharSequence message) {
+        var stack = stackGet();
+        var stackPointer = stack.getPointer();
         try {
-            int messageEncodedLength = stack.nUTF8(message, false);
-            long messageEncoded = stack.getPointerAddress();
+            var messageEncodedLength = stack.nUTF8(message, false);
+            var messageEncoded = stack.getPointerAddress();
             nalDebugMessageInsertEXT(source, type, id, severity, messageEncodedLength, messageEncoded);
         } finally {
             stack.setPointer(stackPointer);
@@ -156,27 +171,22 @@ public class EXTDebug {
 
     /** {@code ALvoid alDebugMessageInsertDirectEXT(ALCcontext * context, ALenum source, ALenum type, ALuint id, ALenum severity, ALsizei length, ALchar const * message)} */
     public static void nalDebugMessageInsertDirectEXT(long context, int source, int type, int id, int severity, int length, long message) {
-        long __functionAddress = AL.getICD().alDebugMessageInsertDirectEXT;
-        if (CHECKS) {
-            check(__functionAddress);
-            check(context);
-        }
-        invokePPV(context, source, type, id, severity, length, message, __functionAddress);
+        var __functionAddress = AL.getICD().alDebugMessageInsertDirectEXT;
+        $.DebugMessageInsertDirectEXT(__functionAddress, context, source, type, id, severity, length, message);
     }
 
     /** {@code ALvoid alDebugMessageInsertDirectEXT(ALCcontext * context, ALenum source, ALenum type, ALuint id, ALenum severity, ALsizei length, ALchar const * message)} */
-    @NativeType("ALvoid")
-    public static void alDebugMessageInsertDirectEXT(@NativeType("ALCcontext *") long context, @NativeType("ALenum") int source, @NativeType("ALenum") int type, @NativeType("ALuint") int id, @NativeType("ALenum") int severity, @NativeType("ALchar const *") ByteBuffer message) {
+    public static @NativeType("ALvoid") void alDebugMessageInsertDirectEXT(@NativeType("ALCcontext *") long context, @NativeType("ALenum") int source, @NativeType("ALenum") int type, @NativeType("ALuint") int id, @NativeType("ALenum") int severity, @NativeType("ALchar const *") ByteBuffer message) {
         nalDebugMessageInsertDirectEXT(context, source, type, id, severity, message.remaining(), memAddress(message));
     }
 
     /** {@code ALvoid alDebugMessageInsertDirectEXT(ALCcontext * context, ALenum source, ALenum type, ALuint id, ALenum severity, ALsizei length, ALchar const * message)} */
-    @NativeType("ALvoid")
-    public static void alDebugMessageInsertDirectEXT(@NativeType("ALCcontext *") long context, @NativeType("ALenum") int source, @NativeType("ALenum") int type, @NativeType("ALuint") int id, @NativeType("ALenum") int severity, @NativeType("ALchar const *") CharSequence message) {
-        MemoryStack stack = stackGet(); int stackPointer = stack.getPointer();
+    public static @NativeType("ALvoid") void alDebugMessageInsertDirectEXT(@NativeType("ALCcontext *") long context, @NativeType("ALenum") int source, @NativeType("ALenum") int type, @NativeType("ALuint") int id, @NativeType("ALenum") int severity, @NativeType("ALchar const *") CharSequence message) {
+        var stack = stackGet();
+        var stackPointer = stack.getPointer();
         try {
-            int messageEncodedLength = stack.nUTF8(message, false);
-            long messageEncoded = stack.getPointerAddress();
+            var messageEncodedLength = stack.nUTF8(message, false);
+            var messageEncoded = stack.getPointerAddress();
             nalDebugMessageInsertDirectEXT(context, source, type, id, severity, messageEncodedLength, messageEncoded);
         } finally {
             stack.setPointer(stackPointer);
@@ -187,16 +197,12 @@ public class EXTDebug {
 
     /** {@code ALvoid alDebugMessageControlEXT(ALenum source, ALenum type, ALenum severity, ALsizei count, ALuint const * ids, ALboolean enable)} */
     public static void nalDebugMessageControlEXT(int source, int type, int severity, int count, long ids, boolean enable) {
-        long __functionAddress = AL.getICD().alDebugMessageControlEXT;
-        if (CHECKS) {
-            check(__functionAddress);
-        }
-        invokePV(source, type, severity, count, ids, enable, __functionAddress);
+        var __functionAddress = AL.getICD().alDebugMessageControlEXT;
+        $.DebugMessageControlEXT(__functionAddress, source, type, severity, count, ids, enable);
     }
 
     /** {@code ALvoid alDebugMessageControlEXT(ALenum source, ALenum type, ALenum severity, ALsizei count, ALuint const * ids, ALboolean enable)} */
-    @NativeType("ALvoid")
-    public static void alDebugMessageControlEXT(@NativeType("ALenum") int source, @NativeType("ALenum") int type, @NativeType("ALenum") int severity, @NativeType("ALuint const *") @Nullable IntBuffer ids, @NativeType("ALboolean") boolean enable) {
+    public static @NativeType("ALvoid") void alDebugMessageControlEXT(@NativeType("ALenum") int source, @NativeType("ALenum") int type, @NativeType("ALenum") int severity, @Nullable @NativeType("ALuint const *") IntBuffer ids, @NativeType("ALboolean") boolean enable) {
         nalDebugMessageControlEXT(source, type, severity, remainingSafe(ids), memAddressSafe(ids), enable);
     }
 
@@ -204,17 +210,12 @@ public class EXTDebug {
 
     /** {@code ALvoid alDebugMessageControlDirectEXT(ALCcontext * context, ALenum source, ALenum type, ALenum severity, ALsizei count, ALuint const * ids, ALboolean enable)} */
     public static void nalDebugMessageControlDirectEXT(long context, int source, int type, int severity, int count, long ids, boolean enable) {
-        long __functionAddress = AL.getICD().alDebugMessageControlDirectEXT;
-        if (CHECKS) {
-            check(__functionAddress);
-            check(context);
-        }
-        invokePPV(context, source, type, severity, count, ids, enable, __functionAddress);
+        var __functionAddress = AL.getICD().alDebugMessageControlDirectEXT;
+        $.DebugMessageControlDirectEXT(__functionAddress, context, source, type, severity, count, ids, enable);
     }
 
     /** {@code ALvoid alDebugMessageControlDirectEXT(ALCcontext * context, ALenum source, ALenum type, ALenum severity, ALsizei count, ALuint const * ids, ALboolean enable)} */
-    @NativeType("ALvoid")
-    public static void alDebugMessageControlDirectEXT(@NativeType("ALCcontext *") long context, @NativeType("ALenum") int source, @NativeType("ALenum") int type, @NativeType("ALenum") int severity, @NativeType("ALuint const *") @Nullable IntBuffer ids, @NativeType("ALboolean") boolean enable) {
+    public static @NativeType("ALvoid") void alDebugMessageControlDirectEXT(@NativeType("ALCcontext *") long context, @NativeType("ALenum") int source, @NativeType("ALenum") int type, @NativeType("ALenum") int severity, @Nullable @NativeType("ALuint const *") IntBuffer ids, @NativeType("ALboolean") boolean enable) {
         nalDebugMessageControlDirectEXT(context, source, type, severity, remainingSafe(ids), memAddressSafe(ids), enable);
     }
 
@@ -222,26 +223,22 @@ public class EXTDebug {
 
     /** {@code ALvoid alPushDebugGroupEXT(ALenum source, ALuint id, ALsizei length, ALchar const * message)} */
     public static void nalPushDebugGroupEXT(int source, int id, int length, long message) {
-        long __functionAddress = AL.getICD().alPushDebugGroupEXT;
-        if (CHECKS) {
-            check(__functionAddress);
-        }
-        invokePV(source, id, length, message, __functionAddress);
+        var __functionAddress = AL.getICD().alPushDebugGroupEXT;
+        $.PushDebugGroupEXT(__functionAddress, source, id, length, message);
     }
 
     /** {@code ALvoid alPushDebugGroupEXT(ALenum source, ALuint id, ALsizei length, ALchar const * message)} */
-    @NativeType("ALvoid")
-    public static void alPushDebugGroupEXT(@NativeType("ALenum") int source, @NativeType("ALuint") int id, @NativeType("ALchar const *") ByteBuffer message) {
+    public static @NativeType("ALvoid") void alPushDebugGroupEXT(@NativeType("ALenum") int source, @NativeType("ALuint") int id, @NativeType("ALchar const *") ByteBuffer message) {
         nalPushDebugGroupEXT(source, id, message.remaining(), memAddress(message));
     }
 
     /** {@code ALvoid alPushDebugGroupEXT(ALenum source, ALuint id, ALsizei length, ALchar const * message)} */
-    @NativeType("ALvoid")
-    public static void alPushDebugGroupEXT(@NativeType("ALenum") int source, @NativeType("ALuint") int id, @NativeType("ALchar const *") CharSequence message) {
-        MemoryStack stack = stackGet(); int stackPointer = stack.getPointer();
+    public static @NativeType("ALvoid") void alPushDebugGroupEXT(@NativeType("ALenum") int source, @NativeType("ALuint") int id, @NativeType("ALchar const *") CharSequence message) {
+        var stack = stackGet();
+        var stackPointer = stack.getPointer();
         try {
-            int messageEncodedLength = stack.nUTF8(message, false);
-            long messageEncoded = stack.getPointerAddress();
+            var messageEncodedLength = stack.nUTF8(message, false);
+            var messageEncoded = stack.getPointerAddress();
             nalPushDebugGroupEXT(source, id, messageEncodedLength, messageEncoded);
         } finally {
             stack.setPointer(stackPointer);
@@ -252,27 +249,22 @@ public class EXTDebug {
 
     /** {@code ALvoid alPushDebugGroupDirectEXT(ALCcontext * context, ALenum source, ALuint id, ALsizei length, ALchar const * message)} */
     public static void nalPushDebugGroupDirectEXT(long context, int source, int id, int length, long message) {
-        long __functionAddress = AL.getICD().alPushDebugGroupDirectEXT;
-        if (CHECKS) {
-            check(__functionAddress);
-            check(context);
-        }
-        invokePPV(context, source, id, length, message, __functionAddress);
+        var __functionAddress = AL.getICD().alPushDebugGroupDirectEXT;
+        $.PushDebugGroupDirectEXT(__functionAddress, context, source, id, length, message);
     }
 
     /** {@code ALvoid alPushDebugGroupDirectEXT(ALCcontext * context, ALenum source, ALuint id, ALsizei length, ALchar const * message)} */
-    @NativeType("ALvoid")
-    public static void alPushDebugGroupDirectEXT(@NativeType("ALCcontext *") long context, @NativeType("ALenum") int source, @NativeType("ALuint") int id, @NativeType("ALchar const *") ByteBuffer message) {
+    public static @NativeType("ALvoid") void alPushDebugGroupDirectEXT(@NativeType("ALCcontext *") long context, @NativeType("ALenum") int source, @NativeType("ALuint") int id, @NativeType("ALchar const *") ByteBuffer message) {
         nalPushDebugGroupDirectEXT(context, source, id, message.remaining(), memAddress(message));
     }
 
     /** {@code ALvoid alPushDebugGroupDirectEXT(ALCcontext * context, ALenum source, ALuint id, ALsizei length, ALchar const * message)} */
-    @NativeType("ALvoid")
-    public static void alPushDebugGroupDirectEXT(@NativeType("ALCcontext *") long context, @NativeType("ALenum") int source, @NativeType("ALuint") int id, @NativeType("ALchar const *") CharSequence message) {
-        MemoryStack stack = stackGet(); int stackPointer = stack.getPointer();
+    public static @NativeType("ALvoid") void alPushDebugGroupDirectEXT(@NativeType("ALCcontext *") long context, @NativeType("ALenum") int source, @NativeType("ALuint") int id, @NativeType("ALchar const *") CharSequence message) {
+        var stack = stackGet();
+        var stackPointer = stack.getPointer();
         try {
-            int messageEncodedLength = stack.nUTF8(message, false);
-            long messageEncoded = stack.getPointerAddress();
+            var messageEncodedLength = stack.nUTF8(message, false);
+            var messageEncoded = stack.getPointerAddress();
             nalPushDebugGroupDirectEXT(context, source, id, messageEncodedLength, messageEncoded);
         } finally {
             stack.setPointer(stackPointer);
@@ -282,42 +274,29 @@ public class EXTDebug {
     // --- [ alPopDebugGroupEXT ] ---
 
     /** {@code ALvoid alPopDebugGroupEXT(void)} */
-    @NativeType("ALvoid")
-    public static void alPopDebugGroupEXT() {
-        long __functionAddress = AL.getICD().alPopDebugGroupEXT;
-        if (CHECKS) {
-            check(__functionAddress);
-        }
-        invokeV(__functionAddress);
+    public static @NativeType("ALvoid") void alPopDebugGroupEXT() {
+        var __functionAddress = AL.getICD().alPopDebugGroupEXT;
+        $.PopDebugGroupEXT(__functionAddress);
     }
 
     // --- [ alPopDebugGroupDirectEXT ] ---
 
     /** {@code ALvoid alPopDebugGroupDirectEXT(ALCcontext * context)} */
-    @NativeType("ALvoid")
-    public static void alPopDebugGroupDirectEXT(@NativeType("ALCcontext *") long context) {
-        long __functionAddress = AL.getICD().alPopDebugGroupDirectEXT;
-        if (CHECKS) {
-            check(__functionAddress);
-            check(context);
-        }
-        invokePV(context, __functionAddress);
+    public static @NativeType("ALvoid") void alPopDebugGroupDirectEXT(@NativeType("ALCcontext *") long context) {
+        var __functionAddress = AL.getICD().alPopDebugGroupDirectEXT;
+        $.PopDebugGroupDirectEXT(__functionAddress, context);
     }
 
     // --- [ alGetDebugMessageLogEXT ] ---
 
     /** {@code ALuint alGetDebugMessageLogEXT(ALuint count, ALsizei logBufSize, ALenum * sources, ALenum * types, ALuint * ids, ALenum * severities, ALsizei * lengths, ALchar * logBuf)} */
     public static int nalGetDebugMessageLogEXT(int count, int logBufSize, long sources, long types, long ids, long severities, long lengths, long logBuf) {
-        long __functionAddress = AL.getICD().alGetDebugMessageLogEXT;
-        if (CHECKS) {
-            check(__functionAddress);
-        }
-        return invokePPPPPPI(count, logBufSize, sources, types, ids, severities, lengths, logBuf, __functionAddress);
+        var __functionAddress = AL.getICD().alGetDebugMessageLogEXT;
+        return $.GetDebugMessageLogEXT(__functionAddress, count, logBufSize, sources, types, ids, severities, lengths, logBuf);
     }
 
     /** {@code ALuint alGetDebugMessageLogEXT(ALuint count, ALsizei logBufSize, ALenum * sources, ALenum * types, ALuint * ids, ALenum * severities, ALsizei * lengths, ALchar * logBuf)} */
-    @NativeType("ALuint")
-    public static int alGetDebugMessageLogEXT(@NativeType("ALenum *") @Nullable IntBuffer sources, @NativeType("ALenum *") @Nullable IntBuffer types, @NativeType("ALuint *") @Nullable IntBuffer ids, @NativeType("ALenum *") @Nullable IntBuffer severities, @NativeType("ALsizei *") @Nullable IntBuffer lengths, @NativeType("ALchar *") @Nullable ByteBuffer logBuf) {
+    public static @NativeType("ALuint") int alGetDebugMessageLogEXT(@Nullable @NativeType("ALenum *") IntBuffer sources, @Nullable @NativeType("ALenum *") IntBuffer types, @Nullable @NativeType("ALuint *") IntBuffer ids, @Nullable @NativeType("ALenum *") IntBuffer severities, @Nullable @NativeType("ALsizei *") IntBuffer lengths, @Nullable @NativeType("ALchar *") ByteBuffer logBuf) {
         if (CHECKS) {
             checkSafe(types, remainingSafe(sources));
             checkSafe(ids, remainingSafe(sources));
@@ -331,17 +310,12 @@ public class EXTDebug {
 
     /** {@code ALuint alGetDebugMessageLogDirectEXT(ALCcontext * context, ALuint count, ALsizei logBufSize, ALenum * sources, ALenum * types, ALuint * ids, ALenum * severities, ALsizei * lengths, ALchar * logBuf)} */
     public static int nalGetDebugMessageLogDirectEXT(long context, int count, int logBufSize, long sources, long types, long ids, long severities, long lengths, long logBuf) {
-        long __functionAddress = AL.getICD().alGetDebugMessageLogDirectEXT;
-        if (CHECKS) {
-            check(__functionAddress);
-            check(context);
-        }
-        return invokePPPPPPPI(context, count, logBufSize, sources, types, ids, severities, lengths, logBuf, __functionAddress);
+        var __functionAddress = AL.getICD().alGetDebugMessageLogDirectEXT;
+        return $.GetDebugMessageLogDirectEXT(__functionAddress, context, count, logBufSize, sources, types, ids, severities, lengths, logBuf);
     }
 
     /** {@code ALuint alGetDebugMessageLogDirectEXT(ALCcontext * context, ALuint count, ALsizei logBufSize, ALenum * sources, ALenum * types, ALuint * ids, ALenum * severities, ALsizei * lengths, ALchar * logBuf)} */
-    @NativeType("ALuint")
-    public static int alGetDebugMessageLogDirectEXT(@NativeType("ALCcontext *") long context, @NativeType("ALenum *") @Nullable IntBuffer sources, @NativeType("ALenum *") @Nullable IntBuffer types, @NativeType("ALuint *") @Nullable IntBuffer ids, @NativeType("ALenum *") @Nullable IntBuffer severities, @NativeType("ALsizei *") @Nullable IntBuffer lengths, @NativeType("ALchar *") @Nullable ByteBuffer logBuf) {
+    public static @NativeType("ALuint") int alGetDebugMessageLogDirectEXT(@NativeType("ALCcontext *") long context, @Nullable @NativeType("ALenum *") IntBuffer sources, @Nullable @NativeType("ALenum *") IntBuffer types, @Nullable @NativeType("ALuint *") IntBuffer ids, @Nullable @NativeType("ALenum *") IntBuffer severities, @Nullable @NativeType("ALsizei *") IntBuffer lengths, @Nullable @NativeType("ALchar *") ByteBuffer logBuf) {
         if (CHECKS) {
             checkSafe(types, remainingSafe(sources));
             checkSafe(ids, remainingSafe(sources));
@@ -355,26 +329,22 @@ public class EXTDebug {
 
     /** {@code ALvoid alObjectLabelEXT(ALenum identifier, ALuint name, ALsizei length, ALchar const * label)} */
     public static void nalObjectLabelEXT(int identifier, int name, int length, long label) {
-        long __functionAddress = AL.getICD().alObjectLabelEXT;
-        if (CHECKS) {
-            check(__functionAddress);
-        }
-        invokePV(identifier, name, length, label, __functionAddress);
+        var __functionAddress = AL.getICD().alObjectLabelEXT;
+        $.ObjectLabelEXT(__functionAddress, identifier, name, length, label);
     }
 
     /** {@code ALvoid alObjectLabelEXT(ALenum identifier, ALuint name, ALsizei length, ALchar const * label)} */
-    @NativeType("ALvoid")
-    public static void alObjectLabelEXT(@NativeType("ALenum") int identifier, @NativeType("ALuint") int name, @NativeType("ALchar const *") ByteBuffer label) {
+    public static @NativeType("ALvoid") void alObjectLabelEXT(@NativeType("ALenum") int identifier, @NativeType("ALuint") int name, @NativeType("ALchar const *") ByteBuffer label) {
         nalObjectLabelEXT(identifier, name, label.remaining(), memAddress(label));
     }
 
     /** {@code ALvoid alObjectLabelEXT(ALenum identifier, ALuint name, ALsizei length, ALchar const * label)} */
-    @NativeType("ALvoid")
-    public static void alObjectLabelEXT(@NativeType("ALenum") int identifier, @NativeType("ALuint") int name, @NativeType("ALchar const *") CharSequence label) {
-        MemoryStack stack = stackGet(); int stackPointer = stack.getPointer();
+    public static @NativeType("ALvoid") void alObjectLabelEXT(@NativeType("ALenum") int identifier, @NativeType("ALuint") int name, @NativeType("ALchar const *") CharSequence label) {
+        var stack = stackGet();
+        var stackPointer = stack.getPointer();
         try {
-            int labelEncodedLength = stack.nUTF8(label, false);
-            long labelEncoded = stack.getPointerAddress();
+            var labelEncodedLength = stack.nUTF8(label, false);
+            var labelEncoded = stack.getPointerAddress();
             nalObjectLabelEXT(identifier, name, labelEncodedLength, labelEncoded);
         } finally {
             stack.setPointer(stackPointer);
@@ -385,27 +355,22 @@ public class EXTDebug {
 
     /** {@code ALvoid alObjectLabelDirectEXT(ALCcontext * context, ALenum identifier, ALuint name, ALsizei length, ALchar const * label)} */
     public static void nalObjectLabelDirectEXT(long context, int identifier, int name, int length, long label) {
-        long __functionAddress = AL.getICD().alObjectLabelDirectEXT;
-        if (CHECKS) {
-            check(__functionAddress);
-            check(context);
-        }
-        invokePPV(context, identifier, name, length, label, __functionAddress);
+        var __functionAddress = AL.getICD().alObjectLabelDirectEXT;
+        $.ObjectLabelDirectEXT(__functionAddress, context, identifier, name, length, label);
     }
 
     /** {@code ALvoid alObjectLabelDirectEXT(ALCcontext * context, ALenum identifier, ALuint name, ALsizei length, ALchar const * label)} */
-    @NativeType("ALvoid")
-    public static void alObjectLabelDirectEXT(@NativeType("ALCcontext *") long context, @NativeType("ALenum") int identifier, @NativeType("ALuint") int name, @NativeType("ALchar const *") ByteBuffer label) {
+    public static @NativeType("ALvoid") void alObjectLabelDirectEXT(@NativeType("ALCcontext *") long context, @NativeType("ALenum") int identifier, @NativeType("ALuint") int name, @NativeType("ALchar const *") ByteBuffer label) {
         nalObjectLabelDirectEXT(context, identifier, name, label.remaining(), memAddress(label));
     }
 
     /** {@code ALvoid alObjectLabelDirectEXT(ALCcontext * context, ALenum identifier, ALuint name, ALsizei length, ALchar const * label)} */
-    @NativeType("ALvoid")
-    public static void alObjectLabelDirectEXT(@NativeType("ALCcontext *") long context, @NativeType("ALenum") int identifier, @NativeType("ALuint") int name, @NativeType("ALchar const *") CharSequence label) {
-        MemoryStack stack = stackGet(); int stackPointer = stack.getPointer();
+    public static @NativeType("ALvoid") void alObjectLabelDirectEXT(@NativeType("ALCcontext *") long context, @NativeType("ALenum") int identifier, @NativeType("ALuint") int name, @NativeType("ALchar const *") CharSequence label) {
+        var stack = stackGet();
+        var stackPointer = stack.getPointer();
         try {
-            int labelEncodedLength = stack.nUTF8(label, false);
-            long labelEncoded = stack.getPointerAddress();
+            var labelEncodedLength = stack.nUTF8(label, false);
+            var labelEncoded = stack.getPointerAddress();
             nalObjectLabelDirectEXT(context, identifier, name, labelEncodedLength, labelEncoded);
         } finally {
             stack.setPointer(stackPointer);
@@ -416,16 +381,12 @@ public class EXTDebug {
 
     /** {@code ALvoid alGetObjectLabelEXT(ALenum identifier, ALuint name, ALsizei bufSize, ALsizei * length, ALchar * label)} */
     public static void nalGetObjectLabelEXT(int identifier, int name, int bufSize, long length, long label) {
-        long __functionAddress = AL.getICD().alGetObjectLabelEXT;
-        if (CHECKS) {
-            check(__functionAddress);
-        }
-        invokePPV(identifier, name, bufSize, length, label, __functionAddress);
+        var __functionAddress = AL.getICD().alGetObjectLabelEXT;
+        $.GetObjectLabelEXT(__functionAddress, identifier, name, bufSize, length, label);
     }
 
     /** {@code ALvoid alGetObjectLabelEXT(ALenum identifier, ALuint name, ALsizei bufSize, ALsizei * length, ALchar * label)} */
-    @NativeType("ALvoid")
-    public static void alGetObjectLabelEXT(@NativeType("ALenum") int identifier, @NativeType("ALuint") int name, @NativeType("ALsizei *") IntBuffer length, @NativeType("ALchar *") @Nullable ByteBuffer label) {
+    public static @NativeType("ALvoid") void alGetObjectLabelEXT(@NativeType("ALenum") int identifier, @NativeType("ALuint") int name, @NativeType("ALsizei *") IntBuffer length, @Nullable @NativeType("ALchar *") ByteBuffer label) {
         if (CHECKS) {
             check(length, 1);
         }
@@ -436,17 +397,12 @@ public class EXTDebug {
 
     /** {@code ALvoid alGetObjectLabelDirectEXT(ALCcontext * context, ALenum identifier, ALuint name, ALsizei bufSize, ALsizei * length, ALchar * label)} */
     public static void nalGetObjectLabelDirectEXT(long context, int identifier, int name, int bufSize, long length, long label) {
-        long __functionAddress = AL.getICD().alGetObjectLabelDirectEXT;
-        if (CHECKS) {
-            check(__functionAddress);
-            check(context);
-        }
-        invokePPPV(context, identifier, name, bufSize, length, label, __functionAddress);
+        var __functionAddress = AL.getICD().alGetObjectLabelDirectEXT;
+        $.GetObjectLabelDirectEXT(__functionAddress, context, identifier, name, bufSize, length, label);
     }
 
     /** {@code ALvoid alGetObjectLabelDirectEXT(ALCcontext * context, ALenum identifier, ALuint name, ALsizei bufSize, ALsizei * length, ALchar * label)} */
-    @NativeType("ALvoid")
-    public static void alGetObjectLabelDirectEXT(@NativeType("ALCcontext *") long context, @NativeType("ALenum") int identifier, @NativeType("ALuint") int name, @NativeType("ALsizei *") IntBuffer length, @NativeType("ALchar *") @Nullable ByteBuffer label) {
+    public static @NativeType("ALvoid") void alGetObjectLabelDirectEXT(@NativeType("ALCcontext *") long context, @NativeType("ALenum") int identifier, @NativeType("ALuint") int name, @NativeType("ALsizei *") IntBuffer length, @Nullable @NativeType("ALchar *") ByteBuffer label) {
         if (CHECKS) {
             check(length, 1);
         }
@@ -456,42 +412,29 @@ public class EXTDebug {
     // --- [ alGetPointerEXT ] ---
 
     /** {@code ALvoid * alGetPointerEXT(ALenum pname)} */
-    @NativeType("ALvoid *")
-    public static long alGetPointerEXT(@NativeType("ALenum") int pname) {
-        long __functionAddress = AL.getICD().alGetPointerEXT;
-        if (CHECKS) {
-            check(__functionAddress);
-        }
-        return invokeP(pname, __functionAddress);
+    public static @NativeType("ALvoid *") long alGetPointerEXT(@NativeType("ALenum") int pname) {
+        var __functionAddress = AL.getICD().alGetPointerEXT;
+        return $.GetPointerEXT(__functionAddress, pname);
     }
 
     // --- [ alGetPointerDirectEXT ] ---
 
     /** {@code ALvoid * alGetPointerDirectEXT(ALCcontext * context, ALenum pname)} */
-    @NativeType("ALvoid *")
-    public static long alGetPointerDirectEXT(@NativeType("ALCcontext *") long context, @NativeType("ALenum") int pname) {
-        long __functionAddress = AL.getICD().alGetPointerDirectEXT;
-        if (CHECKS) {
-            check(__functionAddress);
-            check(context);
-        }
-        return invokePP(context, pname, __functionAddress);
+    public static @NativeType("ALvoid *") long alGetPointerDirectEXT(@NativeType("ALCcontext *") long context, @NativeType("ALenum") int pname) {
+        var __functionAddress = AL.getICD().alGetPointerDirectEXT;
+        return $.GetPointerDirectEXT(__functionAddress, context, pname);
     }
 
     // --- [ alGetPointervEXT ] ---
 
     /** {@code ALvoid alGetPointervEXT(ALenum pname, ALvoid ** values)} */
     public static void nalGetPointervEXT(int pname, long values) {
-        long __functionAddress = AL.getICD().alGetPointervEXT;
-        if (CHECKS) {
-            check(__functionAddress);
-        }
-        invokePV(pname, values, __functionAddress);
+        var __functionAddress = AL.getICD().alGetPointervEXT;
+        $.GetPointervEXT(__functionAddress, pname, values);
     }
 
     /** {@code ALvoid alGetPointervEXT(ALenum pname, ALvoid ** values)} */
-    @NativeType("ALvoid")
-    public static void alGetPointervEXT(@NativeType("ALenum") int pname, @NativeType("ALvoid **") PointerBuffer values) {
+    public static @NativeType("ALvoid") void alGetPointervEXT(@NativeType("ALenum") int pname, @NativeType("ALvoid **") PointerBuffer values) {
         if (CHECKS) {
             check(values, 1);
         }
@@ -502,94 +445,16 @@ public class EXTDebug {
 
     /** {@code ALvoid alGetPointervDirectEXT(ALCcontext * context, ALenum pname, ALvoid ** values)} */
     public static void nalGetPointervDirectEXT(long context, int pname, long values) {
-        long __functionAddress = AL.getICD().alGetPointervDirectEXT;
-        if (CHECKS) {
-            check(__functionAddress);
-            check(context);
-        }
-        invokePPV(context, pname, values, __functionAddress);
+        var __functionAddress = AL.getICD().alGetPointervDirectEXT;
+        $.GetPointervDirectEXT(__functionAddress, context, pname, values);
     }
 
     /** {@code ALvoid alGetPointervDirectEXT(ALCcontext * context, ALenum pname, ALvoid ** values)} */
-    @NativeType("ALvoid")
-    public static void alGetPointervDirectEXT(@NativeType("ALCcontext *") long context, @NativeType("ALenum") int pname, @NativeType("ALvoid **") PointerBuffer values) {
+    public static @NativeType("ALvoid") void alGetPointervDirectEXT(@NativeType("ALCcontext *") long context, @NativeType("ALenum") int pname, @NativeType("ALvoid **") PointerBuffer values) {
         if (CHECKS) {
             check(values, 1);
         }
         nalGetPointervDirectEXT(context, pname, memAddress(values));
-    }
-
-    /** {@code ALvoid alDebugMessageControlEXT(ALenum source, ALenum type, ALenum severity, ALsizei count, ALuint const * ids, ALboolean enable)} */
-    @NativeType("ALvoid")
-    public static void alDebugMessageControlEXT(@NativeType("ALenum") int source, @NativeType("ALenum") int type, @NativeType("ALenum") int severity, @NativeType("ALuint const *") int @Nullable [] ids, @NativeType("ALboolean") boolean enable) {
-        long __functionAddress = AL.getICD().alDebugMessageControlEXT;
-        if (CHECKS) {
-            check(__functionAddress);
-        }
-        invokePV(source, type, severity, lengthSafe(ids), ids, enable, __functionAddress);
-    }
-
-    /** {@code ALvoid alDebugMessageControlDirectEXT(ALCcontext * context, ALenum source, ALenum type, ALenum severity, ALsizei count, ALuint const * ids, ALboolean enable)} */
-    @NativeType("ALvoid")
-    public static void alDebugMessageControlDirectEXT(@NativeType("ALCcontext *") long context, @NativeType("ALenum") int source, @NativeType("ALenum") int type, @NativeType("ALenum") int severity, @NativeType("ALuint const *") int @Nullable [] ids, @NativeType("ALboolean") boolean enable) {
-        long __functionAddress = AL.getICD().alDebugMessageControlDirectEXT;
-        if (CHECKS) {
-            check(__functionAddress);
-            check(context);
-        }
-        invokePPV(context, source, type, severity, lengthSafe(ids), ids, enable, __functionAddress);
-    }
-
-    /** {@code ALuint alGetDebugMessageLogEXT(ALuint count, ALsizei logBufSize, ALenum * sources, ALenum * types, ALuint * ids, ALenum * severities, ALsizei * lengths, ALchar * logBuf)} */
-    @NativeType("ALuint")
-    public static int alGetDebugMessageLogEXT(@NativeType("ALenum *") int @Nullable [] sources, @NativeType("ALenum *") int @Nullable [] types, @NativeType("ALuint *") int @Nullable [] ids, @NativeType("ALenum *") int @Nullable [] severities, @NativeType("ALsizei *") int @Nullable [] lengths, @NativeType("ALchar *") @Nullable ByteBuffer logBuf) {
-        long __functionAddress = AL.getICD().alGetDebugMessageLogEXT;
-        if (CHECKS) {
-            check(__functionAddress);
-            checkSafe(types, lengthSafe(sources));
-            checkSafe(ids, lengthSafe(sources));
-            checkSafe(severities, lengthSafe(sources));
-            checkSafe(lengths, lengthSafe(sources));
-        }
-        return invokePPPPPPI(lengthSafe(sources), remainingSafe(logBuf), sources, types, ids, severities, lengths, memAddressSafe(logBuf), __functionAddress);
-    }
-
-    /** {@code ALuint alGetDebugMessageLogDirectEXT(ALCcontext * context, ALuint count, ALsizei logBufSize, ALenum * sources, ALenum * types, ALuint * ids, ALenum * severities, ALsizei * lengths, ALchar * logBuf)} */
-    @NativeType("ALuint")
-    public static int alGetDebugMessageLogDirectEXT(@NativeType("ALCcontext *") long context, @NativeType("ALenum *") int @Nullable [] sources, @NativeType("ALenum *") int @Nullable [] types, @NativeType("ALuint *") int @Nullable [] ids, @NativeType("ALenum *") int @Nullable [] severities, @NativeType("ALsizei *") int @Nullable [] lengths, @NativeType("ALchar *") @Nullable ByteBuffer logBuf) {
-        long __functionAddress = AL.getICD().alGetDebugMessageLogDirectEXT;
-        if (CHECKS) {
-            check(__functionAddress);
-            check(context);
-            checkSafe(types, lengthSafe(sources));
-            checkSafe(ids, lengthSafe(sources));
-            checkSafe(severities, lengthSafe(sources));
-            checkSafe(lengths, lengthSafe(sources));
-        }
-        return invokePPPPPPPI(context, lengthSafe(sources), remainingSafe(logBuf), sources, types, ids, severities, lengths, memAddressSafe(logBuf), __functionAddress);
-    }
-
-    /** {@code ALvoid alGetObjectLabelEXT(ALenum identifier, ALuint name, ALsizei bufSize, ALsizei * length, ALchar * label)} */
-    @NativeType("ALvoid")
-    public static void alGetObjectLabelEXT(@NativeType("ALenum") int identifier, @NativeType("ALuint") int name, @NativeType("ALsizei *") int[] length, @NativeType("ALchar *") @Nullable ByteBuffer label) {
-        long __functionAddress = AL.getICD().alGetObjectLabelEXT;
-        if (CHECKS) {
-            check(__functionAddress);
-            check(length, 1);
-        }
-        invokePPV(identifier, name, remainingSafe(label), length, memAddressSafe(label), __functionAddress);
-    }
-
-    /** {@code ALvoid alGetObjectLabelDirectEXT(ALCcontext * context, ALenum identifier, ALuint name, ALsizei bufSize, ALsizei * length, ALchar * label)} */
-    @NativeType("ALvoid")
-    public static void alGetObjectLabelDirectEXT(@NativeType("ALCcontext *") long context, @NativeType("ALenum") int identifier, @NativeType("ALuint") int name, @NativeType("ALsizei *") int[] length, @NativeType("ALchar *") @Nullable ByteBuffer label) {
-        long __functionAddress = AL.getICD().alGetObjectLabelDirectEXT;
-        if (CHECKS) {
-            check(__functionAddress);
-            check(context);
-            check(length, 1);
-        }
-        invokePPPV(context, identifier, name, remainingSafe(label), length, memAddressSafe(label), __functionAddress);
     }
 
 }

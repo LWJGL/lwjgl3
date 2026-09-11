@@ -13,7 +13,6 @@ import org.lwjgl.*;
 import org.lwjgl.system.*;
 
 import static org.lwjgl.system.MemoryUtil.*;
-import static org.lwjgl.system.MemoryStack.*;
 
 /**
  * <pre>{@code
@@ -46,7 +45,7 @@ public class VkSubpassDependency extends Struct<VkSubpassDependency> implements 
         DEPENDENCYFLAGS;
 
     static {
-        Layout layout = __struct(
+        var layout = __struct(
             __member(4),
             __member(4),
             __member(4),
@@ -84,33 +83,27 @@ public class VkSubpassDependency extends Struct<VkSubpassDependency> implements 
      * <p>The created instance holds a strong reference to the container object.</p>
      */
     public VkSubpassDependency(ByteBuffer container) {
-        super(memAddress(container), __checkContainer(container, SIZEOF));
+        __checkContainer(container, SIZEOF);
+        super(memAddress(container), container);
     }
 
     @Override
     public int sizeof() { return SIZEOF; }
 
     /** @return the value of the {@code srcSubpass} field. */
-    @NativeType("uint32_t")
-    public int srcSubpass() { return nsrcSubpass(address()); }
+    public @NativeType("uint32_t") int srcSubpass() { return nsrcSubpass(address()); }
     /** @return the value of the {@code dstSubpass} field. */
-    @NativeType("uint32_t")
-    public int dstSubpass() { return ndstSubpass(address()); }
+    public @NativeType("uint32_t") int dstSubpass() { return ndstSubpass(address()); }
     /** @return the value of the {@code srcStageMask} field. */
-    @NativeType("VkPipelineStageFlags")
-    public int srcStageMask() { return nsrcStageMask(address()); }
+    public @NativeType("VkPipelineStageFlags") int srcStageMask() { return nsrcStageMask(address()); }
     /** @return the value of the {@code dstStageMask} field. */
-    @NativeType("VkPipelineStageFlags")
-    public int dstStageMask() { return ndstStageMask(address()); }
+    public @NativeType("VkPipelineStageFlags") int dstStageMask() { return ndstStageMask(address()); }
     /** @return the value of the {@code srcAccessMask} field. */
-    @NativeType("VkAccessFlags")
-    public int srcAccessMask() { return nsrcAccessMask(address()); }
+    public @NativeType("VkAccessFlags") int srcAccessMask() { return nsrcAccessMask(address()); }
     /** @return the value of the {@code dstAccessMask} field. */
-    @NativeType("VkAccessFlags")
-    public int dstAccessMask() { return ndstAccessMask(address()); }
+    public @NativeType("VkAccessFlags") int dstAccessMask() { return ndstAccessMask(address()); }
     /** @return the value of the {@code dependencyFlags} field. */
-    @NativeType("VkDependencyFlags")
-    public int dependencyFlags() { return ndependencyFlags(address()); }
+    public @NativeType("VkDependencyFlags") int dependencyFlags() { return ndependencyFlags(address()); }
 
     /** Sets the specified value to the {@code srcSubpass} field. */
     public VkSubpassDependency srcSubpass(@NativeType("uint32_t") int value) { nsrcSubpass(address(), value); return this; }
@@ -144,7 +137,6 @@ public class VkSubpassDependency extends Struct<VkSubpassDependency> implements 
         srcAccessMask(srcAccessMask);
         dstAccessMask(dstAccessMask);
         dependencyFlags(dependencyFlags);
-
         return this;
     }
 
@@ -174,7 +166,7 @@ public class VkSubpassDependency extends Struct<VkSubpassDependency> implements 
 
     /** Returns a new {@code VkSubpassDependency} instance allocated with {@link BufferUtils}. */
     public static VkSubpassDependency create() {
-        ByteBuffer container = BufferUtils.createByteBuffer(SIZEOF);
+        var container = BufferUtils.createByteBuffer(SIZEOF);
         return new VkSubpassDependency(memAddress(container), container);
     }
 
@@ -212,7 +204,7 @@ public class VkSubpassDependency extends Struct<VkSubpassDependency> implements 
      * @param capacity the buffer capacity
      */
     public static VkSubpassDependency.Buffer create(int capacity) {
-        ByteBuffer container = __create(capacity, SIZEOF);
+        var container = __create(capacity, SIZEOF);
         return new Buffer(memAddress(container), container, -1, 0, capacity, capacity);
     }
 
@@ -271,19 +263,19 @@ public class VkSubpassDependency extends Struct<VkSubpassDependency> implements 
 
     // -----------------------------------
 
-    /** Unsafe version of {@link #srcSubpass}. */
+    /** Unsafe version of {@link #srcSubpass() srcSubpass}. */
     public static int nsrcSubpass(long struct) { return memGetInt(struct + VkSubpassDependency.SRCSUBPASS); }
-    /** Unsafe version of {@link #dstSubpass}. */
+    /** Unsafe version of {@link #dstSubpass() dstSubpass}. */
     public static int ndstSubpass(long struct) { return memGetInt(struct + VkSubpassDependency.DSTSUBPASS); }
-    /** Unsafe version of {@link #srcStageMask}. */
+    /** Unsafe version of {@link #srcStageMask() srcStageMask}. */
     public static int nsrcStageMask(long struct) { return memGetInt(struct + VkSubpassDependency.SRCSTAGEMASK); }
-    /** Unsafe version of {@link #dstStageMask}. */
+    /** Unsafe version of {@link #dstStageMask() dstStageMask}. */
     public static int ndstStageMask(long struct) { return memGetInt(struct + VkSubpassDependency.DSTSTAGEMASK); }
-    /** Unsafe version of {@link #srcAccessMask}. */
+    /** Unsafe version of {@link #srcAccessMask() srcAccessMask}. */
     public static int nsrcAccessMask(long struct) { return memGetInt(struct + VkSubpassDependency.SRCACCESSMASK); }
-    /** Unsafe version of {@link #dstAccessMask}. */
+    /** Unsafe version of {@link #dstAccessMask() dstAccessMask}. */
     public static int ndstAccessMask(long struct) { return memGetInt(struct + VkSubpassDependency.DSTACCESSMASK); }
-    /** Unsafe version of {@link #dependencyFlags}. */
+    /** Unsafe version of {@link #dependencyFlags() dependencyFlags}. */
     public static int ndependencyFlags(long struct) { return memGetInt(struct + VkSubpassDependency.DEPENDENCYFLAGS); }
 
     /** Unsafe version of {@link #srcSubpass(int) srcSubpass}. */
@@ -345,26 +337,19 @@ public class VkSubpassDependency extends Struct<VkSubpassDependency> implements 
         }
 
         /** @return the value of the {@code srcSubpass} field. */
-        @NativeType("uint32_t")
-        public int srcSubpass() { return VkSubpassDependency.nsrcSubpass(address()); }
+        public @NativeType("uint32_t") int srcSubpass() { return VkSubpassDependency.nsrcSubpass(address()); }
         /** @return the value of the {@code dstSubpass} field. */
-        @NativeType("uint32_t")
-        public int dstSubpass() { return VkSubpassDependency.ndstSubpass(address()); }
+        public @NativeType("uint32_t") int dstSubpass() { return VkSubpassDependency.ndstSubpass(address()); }
         /** @return the value of the {@code srcStageMask} field. */
-        @NativeType("VkPipelineStageFlags")
-        public int srcStageMask() { return VkSubpassDependency.nsrcStageMask(address()); }
+        public @NativeType("VkPipelineStageFlags") int srcStageMask() { return VkSubpassDependency.nsrcStageMask(address()); }
         /** @return the value of the {@code dstStageMask} field. */
-        @NativeType("VkPipelineStageFlags")
-        public int dstStageMask() { return VkSubpassDependency.ndstStageMask(address()); }
+        public @NativeType("VkPipelineStageFlags") int dstStageMask() { return VkSubpassDependency.ndstStageMask(address()); }
         /** @return the value of the {@code srcAccessMask} field. */
-        @NativeType("VkAccessFlags")
-        public int srcAccessMask() { return VkSubpassDependency.nsrcAccessMask(address()); }
+        public @NativeType("VkAccessFlags") int srcAccessMask() { return VkSubpassDependency.nsrcAccessMask(address()); }
         /** @return the value of the {@code dstAccessMask} field. */
-        @NativeType("VkAccessFlags")
-        public int dstAccessMask() { return VkSubpassDependency.ndstAccessMask(address()); }
+        public @NativeType("VkAccessFlags") int dstAccessMask() { return VkSubpassDependency.ndstAccessMask(address()); }
         /** @return the value of the {@code dependencyFlags} field. */
-        @NativeType("VkDependencyFlags")
-        public int dependencyFlags() { return VkSubpassDependency.ndependencyFlags(address()); }
+        public @NativeType("VkDependencyFlags") int dependencyFlags() { return VkSubpassDependency.ndependencyFlags(address()); }
 
         /** Sets the specified value to the {@code srcSubpass} field. */
         public VkSubpassDependency.Buffer srcSubpass(@NativeType("uint32_t") int value) { VkSubpassDependency.nsrcSubpass(address(), value); return this; }

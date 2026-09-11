@@ -8,47 +8,36 @@ package org.lwjgl.glfw;
 import org.jspecify.annotations.*;
 
 import org.lwjgl.system.*;
-
-import static org.lwjgl.system.MemoryUtil.*;
+import org.lwjgl.system.ffm.*;
 
 import static org.lwjgl.glfw.GLFW.*;
+import static org.lwjgl.system.MemoryUtil.*;
+import static org.lwjgl.system.ffm.FFM.*;
 
 /** Callback function: {@link #invoke GLFWscrollfun} */
-public abstract class GLFWScrollCallback extends Callback implements GLFWScrollCallbackI {
+@FunctionalInterface
+@NativeType("GLFWscrollfun")
+public interface GLFWScrollCallback extends Callback {
 
-    /**
-     * Creates a {@code GLFWScrollCallback} instance from the specified function pointer.
-     *
-     * @return the new {@code GLFWScrollCallback}
-     */
-    public static GLFWScrollCallback create(long functionPointer) { return create(Callback.get(functionPointer), functionPointer); }
+    UpcallBinder<GLFWScrollCallback> $ = ffmUpcall(GLFWScrollCallback.class, GLFW.LazyInit.BINDER_CONFIG);
+
+    @Override
+    default UpcallBinder<GLFWScrollCallback> binder() { return $; }
+
+    /** Creates a {@code GLFWScrollCallback} instance from the specified function pointer. */
+    static GLFWScrollCallback create(long functionPointer) { return $.container(Upcalls.get(functionPointer), functionPointer); }
 
     /** Like {@link #create(long) create}, but returns {@code null} if {@code functionPointer} is {@code NULL}. */
-    public static @Nullable GLFWScrollCallback createSafe(long functionPointer) { return functionPointer == NULL ? null : create(functionPointer); }
+    static @Nullable GLFWScrollCallback createSafe(long functionPointer) { return functionPointer == NULL ? null : create(functionPointer); }
 
-    /** Creates a {@code GLFWScrollCallback} instance that delegates to the specified {@code GLFWScrollCallbackI} instance. */
-    public static GLFWScrollCallback create(GLFWScrollCallbackI instance) { return create(instance, instance.address()); }
+    /** Creates a {@code GLFWScrollCallback} instance that delegates to the specified callback. */
+    static GLFWScrollCallback create(GLFWScrollCallback instance) { return $.container(instance, instance.address()); }
 
-    private static GLFWScrollCallback create(GLFWScrollCallbackI instance, long functionPointer) {
-        return instance instanceof GLFWScrollCallback
-            ? (GLFWScrollCallback)instance
-            : new GLFWScrollCallback(functionPointer) {
-                @Override public void invoke(long window, double xoffset, double yoffset) {
-                    instance.invoke(window, xoffset, yoffset);
-                }
-            };
-    }
-
-    protected GLFWScrollCallback() {
-        super(DESCRIPTOR);
-    }
-
-    GLFWScrollCallback(long functionPointer) {
-        super(functionPointer);
-    }
+    /** {@code void (* GLFWscrollfun) (GLFWwindow * window, double xoffset, double yoffset)} */
+    void invoke(@FFMPointer @NativeType("GLFWwindow *") long window, double xoffset, double yoffset);
 
     /** See {@link GLFW#glfwSetScrollCallback SetScrollCallback}. */
-    public GLFWScrollCallback set(long window) {
+    default GLFWScrollCallback set(long window) {
         glfwSetScrollCallback(window, this);
         return this;
     }

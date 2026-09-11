@@ -13,7 +13,6 @@ import org.lwjgl.*;
 import org.lwjgl.system.*;
 
 import static org.lwjgl.system.MemoryUtil.*;
-import static org.lwjgl.system.MemoryStack.*;
 
 /**
  * <pre>{@code
@@ -54,7 +53,7 @@ public class SDL_MouseButtonEvent extends Struct<SDL_MouseButtonEvent> implement
         Y;
 
     static {
-        Layout layout = __struct(
+        var layout = __struct(
             __member(4),
             __member(4),
             __member(8),
@@ -100,33 +99,27 @@ public class SDL_MouseButtonEvent extends Struct<SDL_MouseButtonEvent> implement
      * <p>The created instance holds a strong reference to the container object.</p>
      */
     public SDL_MouseButtonEvent(ByteBuffer container) {
-        super(memAddress(container), __checkContainer(container, SIZEOF));
+        __checkContainer(container, SIZEOF);
+        super(memAddress(container), container);
     }
 
     @Override
     public int sizeof() { return SIZEOF; }
 
     /** @return the value of the {@code type} field. */
-    @NativeType("SDL_EventType")
-    public int type() { return ntype(address()); }
+    public @NativeType("SDL_EventType") int type() { return ntype(address()); }
     /** @return the value of the {@code timestamp} field. */
-    @NativeType("Uint64")
-    public long timestamp() { return ntimestamp(address()); }
+    public @NativeType("Uint64") long timestamp() { return ntimestamp(address()); }
     /** @return the value of the {@code windowID} field. */
-    @NativeType("SDL_WindowID")
-    public int windowID() { return nwindowID(address()); }
+    public @NativeType("SDL_WindowID") int windowID() { return nwindowID(address()); }
     /** @return the value of the {@code which} field. */
-    @NativeType("SDL_MouseID")
-    public int which() { return nwhich(address()); }
+    public @NativeType("SDL_MouseID") int which() { return nwhich(address()); }
     /** @return the value of the {@code button} field. */
-    @NativeType("Uint8")
-    public byte button() { return nbutton(address()); }
+    public @NativeType("Uint8") byte button() { return nbutton(address()); }
     /** @return the value of the {@code down} field. */
-    @NativeType("bool")
-    public boolean down() { return ndown(address()); }
+    public @NativeType("bool") boolean down() { return ndown(address()); }
     /** @return the value of the {@code clicks} field. */
-    @NativeType("Uint8")
-    public byte clicks() { return nclicks(address()); }
+    public @NativeType("Uint8") byte clicks() { return nclicks(address()); }
     /** @return the value of the {@code x} field. */
     public float x() { return nx(address()); }
     /** @return the value of the {@code y} field. */
@@ -172,7 +165,6 @@ public class SDL_MouseButtonEvent extends Struct<SDL_MouseButtonEvent> implement
         clicks(clicks);
         x(x);
         y(y);
-
         return this;
     }
 
@@ -202,7 +194,7 @@ public class SDL_MouseButtonEvent extends Struct<SDL_MouseButtonEvent> implement
 
     /** Returns a new {@code SDL_MouseButtonEvent} instance allocated with {@link BufferUtils}. */
     public static SDL_MouseButtonEvent create() {
-        ByteBuffer container = BufferUtils.createByteBuffer(SIZEOF);
+        var container = BufferUtils.createByteBuffer(SIZEOF);
         return new SDL_MouseButtonEvent(memAddress(container), container);
     }
 
@@ -240,7 +232,7 @@ public class SDL_MouseButtonEvent extends Struct<SDL_MouseButtonEvent> implement
      * @param capacity the buffer capacity
      */
     public static SDL_MouseButtonEvent.Buffer create(int capacity) {
-        ByteBuffer container = __create(capacity, SIZEOF);
+        var container = __create(capacity, SIZEOF);
         return new Buffer(memAddress(container), container, -1, 0, capacity, capacity);
     }
 
@@ -299,25 +291,25 @@ public class SDL_MouseButtonEvent extends Struct<SDL_MouseButtonEvent> implement
 
     // -----------------------------------
 
-    /** Unsafe version of {@link #type}. */
+    /** Unsafe version of {@link #type() type}. */
     public static int ntype(long struct) { return memGetInt(struct + SDL_MouseButtonEvent.TYPE); }
     static int nreserved(long struct) { return memGetInt(struct + SDL_MouseButtonEvent.RESERVED); }
-    /** Unsafe version of {@link #timestamp}. */
+    /** Unsafe version of {@link #timestamp() timestamp}. */
     public static long ntimestamp(long struct) { return memGetLong(struct + SDL_MouseButtonEvent.TIMESTAMP); }
-    /** Unsafe version of {@link #windowID}. */
+    /** Unsafe version of {@link #windowID() windowID}. */
     public static int nwindowID(long struct) { return memGetInt(struct + SDL_MouseButtonEvent.WINDOWID); }
-    /** Unsafe version of {@link #which}. */
+    /** Unsafe version of {@link #which() which}. */
     public static int nwhich(long struct) { return memGetInt(struct + SDL_MouseButtonEvent.WHICH); }
-    /** Unsafe version of {@link #button}. */
+    /** Unsafe version of {@link #button() button}. */
     public static byte nbutton(long struct) { return memGetByte(struct + SDL_MouseButtonEvent.BUTTON); }
-    /** Unsafe version of {@link #down}. */
+    /** Unsafe version of {@link #down() down}. */
     public static boolean ndown(long struct) { return memGetByte(struct + SDL_MouseButtonEvent.DOWN) != 0; }
-    /** Unsafe version of {@link #clicks}. */
+    /** Unsafe version of {@link #clicks() clicks}. */
     public static byte nclicks(long struct) { return memGetByte(struct + SDL_MouseButtonEvent.CLICKS); }
     static byte npadding(long struct) { return memGetByte(struct + SDL_MouseButtonEvent.PADDING); }
-    /** Unsafe version of {@link #x}. */
+    /** Unsafe version of {@link #x() x}. */
     public static float nx(long struct) { return memGetFloat(struct + SDL_MouseButtonEvent.X); }
-    /** Unsafe version of {@link #y}. */
+    /** Unsafe version of {@link #y() y}. */
     public static float ny(long struct) { return memGetFloat(struct + SDL_MouseButtonEvent.Y); }
 
     /** Unsafe version of {@link #type(int) type}. */
@@ -385,26 +377,19 @@ public class SDL_MouseButtonEvent extends Struct<SDL_MouseButtonEvent> implement
         }
 
         /** @return the value of the {@code type} field. */
-        @NativeType("SDL_EventType")
-        public int type() { return SDL_MouseButtonEvent.ntype(address()); }
+        public @NativeType("SDL_EventType") int type() { return SDL_MouseButtonEvent.ntype(address()); }
         /** @return the value of the {@code timestamp} field. */
-        @NativeType("Uint64")
-        public long timestamp() { return SDL_MouseButtonEvent.ntimestamp(address()); }
+        public @NativeType("Uint64") long timestamp() { return SDL_MouseButtonEvent.ntimestamp(address()); }
         /** @return the value of the {@code windowID} field. */
-        @NativeType("SDL_WindowID")
-        public int windowID() { return SDL_MouseButtonEvent.nwindowID(address()); }
+        public @NativeType("SDL_WindowID") int windowID() { return SDL_MouseButtonEvent.nwindowID(address()); }
         /** @return the value of the {@code which} field. */
-        @NativeType("SDL_MouseID")
-        public int which() { return SDL_MouseButtonEvent.nwhich(address()); }
+        public @NativeType("SDL_MouseID") int which() { return SDL_MouseButtonEvent.nwhich(address()); }
         /** @return the value of the {@code button} field. */
-        @NativeType("Uint8")
-        public byte button() { return SDL_MouseButtonEvent.nbutton(address()); }
+        public @NativeType("Uint8") byte button() { return SDL_MouseButtonEvent.nbutton(address()); }
         /** @return the value of the {@code down} field. */
-        @NativeType("bool")
-        public boolean down() { return SDL_MouseButtonEvent.ndown(address()); }
+        public @NativeType("bool") boolean down() { return SDL_MouseButtonEvent.ndown(address()); }
         /** @return the value of the {@code clicks} field. */
-        @NativeType("Uint8")
-        public byte clicks() { return SDL_MouseButtonEvent.nclicks(address()); }
+        public @NativeType("Uint8") byte clicks() { return SDL_MouseButtonEvent.nclicks(address()); }
         /** @return the value of the {@code x} field. */
         public float x() { return SDL_MouseButtonEvent.nx(address()); }
         /** @return the value of the {@code y} field. */

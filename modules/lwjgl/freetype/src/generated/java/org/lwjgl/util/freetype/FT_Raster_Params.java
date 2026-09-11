@@ -13,7 +13,6 @@ import org.lwjgl.*;
 import org.lwjgl.system.*;
 
 import static org.lwjgl.system.MemoryUtil.*;
-import static org.lwjgl.system.MemoryStack.*;
 
 /**
  * <pre><code>
@@ -21,8 +20,8 @@ import static org.lwjgl.system.MemoryStack.*;
  *     {@link FT_Bitmap FT_Bitmap} const * target;
  *     void const * source;
  *     int flags;
- *     {@link FT_SpanFuncI FT_SpanFunc} gray_spans;
- *     {@link FT_SpanFuncI FT_SpanFunc} black_spans;
+ *     {@link FT_SpanFunc FT_SpanFunc} gray_spans;
+ *     {@link FT_SpanFunc FT_SpanFunc} black_spans;
  *     FT_Raster_BitTest_Func bit_test;
  *     FT_Raster_BitTest_Func bit_set;
  *     void * user;
@@ -50,10 +49,10 @@ public class FT_Raster_Params extends Struct<FT_Raster_Params> implements Native
         CLIP_BOX;
 
     static {
-        java.util.Objects.requireNonNull(FT_SpanFuncI.DESCRIPTOR);
+        java.util.Objects.requireNonNull(FT_SpanFunc.$);
         FT_BBox.createSafe(NULL);
 
-        Layout layout = __struct(
+        var layout = __struct(
             __member(POINTER_SIZE),
             __member(POINTER_SIZE),
             __member(4),
@@ -95,25 +94,23 @@ public class FT_Raster_Params extends Struct<FT_Raster_Params> implements Native
      * <p>The created instance holds a strong reference to the container object.</p>
      */
     public FT_Raster_Params(ByteBuffer container) {
-        super(memAddress(container), __checkContainer(container, SIZEOF));
+        __checkContainer(container, SIZEOF);
+        super(memAddress(container), container);
     }
 
     @Override
     public int sizeof() { return SIZEOF; }
 
     /** @return a {@link FT_Bitmap} view of the struct pointed to by the {@code target} field. */
-    @NativeType("FT_Bitmap const *")
-    public @Nullable FT_Bitmap target() { return ntarget(address()); }
+    public @Nullable @NativeType("FT_Bitmap const *") FT_Bitmap target() { return ntarget(address()); }
     /** @return a {@link ByteBuffer} view of the data pointed to by the {@code source} field. */
-    @NativeType("void const *")
-    public @Nullable ByteBuffer source(int capacity) { return nsource(address(), capacity); }
+    public @Nullable @NativeType("void const *") ByteBuffer source(int capacity) { return nsource(address(), capacity); }
     /** @return the value of the {@code flags} field. */
     public int flags() { return nflags(address()); }
     /** @return the value of the {@code gray_spans} field. */
     public @Nullable FT_SpanFunc gray_spans() { return ngray_spans(address()); }
     /** @return the value of the {@code user} field. */
-    @NativeType("void *")
-    public long user() { return nuser(address()); }
+    public @NativeType("void *") long user() { return nuser(address()); }
     /** @return a {@link FT_BBox} view of the {@code clip_box} field. */
     public FT_BBox clip_box() { return nclip_box(address()); }
 
@@ -124,7 +121,7 @@ public class FT_Raster_Params extends Struct<FT_Raster_Params> implements Native
     /** Sets the specified value to the {@code flags} field. */
     public FT_Raster_Params flags(int value) { nflags(address(), value); return this; }
     /** Sets the specified value to the {@code gray_spans} field. */
-    public FT_Raster_Params gray_spans(@Nullable @NativeType("FT_SpanFunc") FT_SpanFuncI value) { ngray_spans(address(), value); return this; }
+    public FT_Raster_Params gray_spans(@Nullable FT_SpanFunc value) { ngray_spans(address(), value); return this; }
     /** Sets the specified value to the {@code user} field. */
     public FT_Raster_Params user(@NativeType("void *") long value) { nuser(address(), value); return this; }
     /** Copies the specified {@link FT_BBox} to the {@code clip_box} field. */
@@ -137,7 +134,7 @@ public class FT_Raster_Params extends Struct<FT_Raster_Params> implements Native
         @Nullable FT_Bitmap target,
         @Nullable ByteBuffer source,
         int flags,
-        @Nullable FT_SpanFuncI gray_spans,
+        @Nullable FT_SpanFunc gray_spans,
         long user,
         FT_BBox clip_box
     ) {
@@ -147,7 +144,6 @@ public class FT_Raster_Params extends Struct<FT_Raster_Params> implements Native
         gray_spans(gray_spans);
         user(user);
         clip_box(clip_box);
-
         return this;
     }
 
@@ -177,7 +173,7 @@ public class FT_Raster_Params extends Struct<FT_Raster_Params> implements Native
 
     /** Returns a new {@code FT_Raster_Params} instance allocated with {@link BufferUtils}. */
     public static FT_Raster_Params create() {
-        ByteBuffer container = BufferUtils.createByteBuffer(SIZEOF);
+        var container = BufferUtils.createByteBuffer(SIZEOF);
         return new FT_Raster_Params(memAddress(container), container);
     }
 
@@ -215,7 +211,7 @@ public class FT_Raster_Params extends Struct<FT_Raster_Params> implements Native
      * @param capacity the buffer capacity
      */
     public static FT_Raster_Params.Buffer create(int capacity) {
-        ByteBuffer container = __create(capacity, SIZEOF);
+        var container = __create(capacity, SIZEOF);
         return new Buffer(memAddress(container), container, -1, 0, capacity, capacity);
     }
 
@@ -274,20 +270,20 @@ public class FT_Raster_Params extends Struct<FT_Raster_Params> implements Native
 
     // -----------------------------------
 
-    /** Unsafe version of {@link #target}. */
+    /** Unsafe version of {@link #target() target}. */
     public static @Nullable FT_Bitmap ntarget(long struct) { return FT_Bitmap.createSafe(memGetAddress(struct + FT_Raster_Params.TARGET)); }
     /** Unsafe version of {@link #source(int) source}. */
     public static @Nullable ByteBuffer nsource(long struct, int capacity) { return memByteBufferSafe(memGetAddress(struct + FT_Raster_Params.SOURCE), capacity); }
-    /** Unsafe version of {@link #flags}. */
+    /** Unsafe version of {@link #flags() flags}. */
     public static int nflags(long struct) { return memGetInt(struct + FT_Raster_Params.FLAGS); }
-    /** Unsafe version of {@link #gray_spans}. */
+    /** Unsafe version of {@link #gray_spans() gray_spans}. */
     public static @Nullable FT_SpanFunc ngray_spans(long struct) { return FT_SpanFunc.createSafe(memGetAddress(struct + FT_Raster_Params.GRAY_SPANS)); }
     static @Nullable FT_SpanFunc nblack_spans(long struct) { return FT_SpanFunc.createSafe(memGetAddress(struct + FT_Raster_Params.BLACK_SPANS)); }
     static long nbit_test(long struct) { return memGetAddress(struct + FT_Raster_Params.BIT_TEST); }
     static long nbit_set(long struct) { return memGetAddress(struct + FT_Raster_Params.BIT_SET); }
-    /** Unsafe version of {@link #user}. */
+    /** Unsafe version of {@link #user() user}. */
     public static long nuser(long struct) { return memGetAddress(struct + FT_Raster_Params.USER); }
-    /** Unsafe version of {@link #clip_box}. */
+    /** Unsafe version of {@link #clip_box() clip_box}. */
     public static FT_BBox nclip_box(long struct) { return FT_BBox.create(struct + FT_Raster_Params.CLIP_BOX); }
 
     /** Unsafe version of {@link #target(FT_Bitmap) target}. */
@@ -296,9 +292,9 @@ public class FT_Raster_Params extends Struct<FT_Raster_Params> implements Native
     public static void nsource(long struct, @Nullable ByteBuffer value) { memPutAddress(struct + FT_Raster_Params.SOURCE, memAddressSafe(value)); }
     /** Unsafe version of {@link #flags(int) flags}. */
     public static void nflags(long struct, int value) { memPutInt(struct + FT_Raster_Params.FLAGS, value); }
-    /** Unsafe version of {@link #gray_spans(FT_SpanFuncI) gray_spans}. */
-    public static void ngray_spans(long struct, @Nullable FT_SpanFuncI value) { memPutAddress(struct + FT_Raster_Params.GRAY_SPANS, memAddressSafe(value)); }
-    static void nblack_spans(long struct, @Nullable FT_SpanFuncI value) { memPutAddress(struct + FT_Raster_Params.BLACK_SPANS, memAddressSafe(value)); }
+    /** Unsafe version of {@link #gray_spans(FT_SpanFunc) gray_spans}. */
+    public static void ngray_spans(long struct, @Nullable FT_SpanFunc value) { memPutAddress(struct + FT_Raster_Params.GRAY_SPANS, memAddressSafe(value)); }
+    static void nblack_spans(long struct, @Nullable FT_SpanFunc value) { memPutAddress(struct + FT_Raster_Params.BLACK_SPANS, memAddressSafe(value)); }
     static void nbit_test(long struct, long value) { memPutAddress(struct + FT_Raster_Params.BIT_TEST, value); }
     static void nbit_set(long struct, long value) { memPutAddress(struct + FT_Raster_Params.BIT_SET, value); }
     /** Unsafe version of {@link #user(long) user}. */
@@ -350,18 +346,15 @@ public class FT_Raster_Params extends Struct<FT_Raster_Params> implements Native
         }
 
         /** @return a {@link FT_Bitmap} view of the struct pointed to by the {@code target} field. */
-        @NativeType("FT_Bitmap const *")
-        public @Nullable FT_Bitmap target() { return FT_Raster_Params.ntarget(address()); }
+        public @Nullable @NativeType("FT_Bitmap const *") FT_Bitmap target() { return FT_Raster_Params.ntarget(address()); }
         /** @return a {@link ByteBuffer} view of the data pointed to by the {@code source} field. */
-        @NativeType("void const *")
-        public @Nullable ByteBuffer source(int capacity) { return FT_Raster_Params.nsource(address(), capacity); }
+        public @Nullable @NativeType("void const *") ByteBuffer source(int capacity) { return FT_Raster_Params.nsource(address(), capacity); }
         /** @return the value of the {@code flags} field. */
         public int flags() { return FT_Raster_Params.nflags(address()); }
         /** @return the value of the {@code gray_spans} field. */
         public @Nullable FT_SpanFunc gray_spans() { return FT_Raster_Params.ngray_spans(address()); }
         /** @return the value of the {@code user} field. */
-        @NativeType("void *")
-        public long user() { return FT_Raster_Params.nuser(address()); }
+        public @NativeType("void *") long user() { return FT_Raster_Params.nuser(address()); }
         /** @return a {@link FT_BBox} view of the {@code clip_box} field. */
         public FT_BBox clip_box() { return FT_Raster_Params.nclip_box(address()); }
 
@@ -372,7 +365,7 @@ public class FT_Raster_Params extends Struct<FT_Raster_Params> implements Native
         /** Sets the specified value to the {@code flags} field. */
         public FT_Raster_Params.Buffer flags(int value) { FT_Raster_Params.nflags(address(), value); return this; }
         /** Sets the specified value to the {@code gray_spans} field. */
-        public FT_Raster_Params.Buffer gray_spans(@Nullable @NativeType("FT_SpanFunc") FT_SpanFuncI value) { FT_Raster_Params.ngray_spans(address(), value); return this; }
+        public FT_Raster_Params.Buffer gray_spans(@Nullable FT_SpanFunc value) { FT_Raster_Params.ngray_spans(address(), value); return this; }
         /** Sets the specified value to the {@code user} field. */
         public FT_Raster_Params.Buffer user(@NativeType("void *") long value) { FT_Raster_Params.nuser(address(), value); return this; }
         /** Copies the specified {@link FT_BBox} to the {@code clip_box} field. */

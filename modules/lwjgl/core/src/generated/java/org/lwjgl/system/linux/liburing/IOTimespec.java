@@ -13,7 +13,6 @@ import org.lwjgl.*;
 import org.lwjgl.system.*;
 
 import static org.lwjgl.system.MemoryUtil.*;
-import static org.lwjgl.system.MemoryStack.*;
 
 /**
  * <pre>{@code
@@ -37,7 +36,7 @@ public class IOTimespec extends Struct<IOTimespec> implements NativeResource {
         TV_NSEC;
 
     static {
-        Layout layout = __struct(
+        var layout = __struct(
             __member(8),
             __member(8)
         );
@@ -65,18 +64,17 @@ public class IOTimespec extends Struct<IOTimespec> implements NativeResource {
      * <p>The created instance holds a strong reference to the container object.</p>
      */
     public IOTimespec(ByteBuffer container) {
-        super(memAddress(container), __checkContainer(container, SIZEOF));
+        __checkContainer(container, SIZEOF);
+        super(memAddress(container), container);
     }
 
     @Override
     public int sizeof() { return SIZEOF; }
 
     /** @return the value of the {@code tv_sec} field. */
-    @NativeType("__u64")
-    public long tv_sec() { return ntv_sec(address()); }
+    public @NativeType("__u64") long tv_sec() { return ntv_sec(address()); }
     /** @return the value of the {@code tv_nsec} field. */
-    @NativeType("__u64")
-    public long tv_nsec() { return ntv_nsec(address()); }
+    public @NativeType("__u64") long tv_nsec() { return ntv_nsec(address()); }
 
     /** Sets the specified value to the {@code tv_sec} field. */
     public IOTimespec tv_sec(@NativeType("__u64") long value) { ntv_sec(address(), value); return this; }
@@ -90,7 +88,6 @@ public class IOTimespec extends Struct<IOTimespec> implements NativeResource {
     ) {
         tv_sec(tv_sec);
         tv_nsec(tv_nsec);
-
         return this;
     }
 
@@ -120,7 +117,7 @@ public class IOTimespec extends Struct<IOTimespec> implements NativeResource {
 
     /** Returns a new {@code IOTimespec} instance allocated with {@link BufferUtils}. */
     public static IOTimespec create() {
-        ByteBuffer container = BufferUtils.createByteBuffer(SIZEOF);
+        var container = BufferUtils.createByteBuffer(SIZEOF);
         return new IOTimespec(memAddress(container), container);
     }
 
@@ -158,7 +155,7 @@ public class IOTimespec extends Struct<IOTimespec> implements NativeResource {
      * @param capacity the buffer capacity
      */
     public static IOTimespec.Buffer create(int capacity) {
-        ByteBuffer container = __create(capacity, SIZEOF);
+        var container = __create(capacity, SIZEOF);
         return new Buffer(memAddress(container), container, -1, 0, capacity, capacity);
     }
 
@@ -217,9 +214,9 @@ public class IOTimespec extends Struct<IOTimespec> implements NativeResource {
 
     // -----------------------------------
 
-    /** Unsafe version of {@link #tv_sec}. */
+    /** Unsafe version of {@link #tv_sec() tv_sec}. */
     public static long ntv_sec(long struct) { return memGetLong(struct + IOTimespec.TV_SEC); }
-    /** Unsafe version of {@link #tv_nsec}. */
+    /** Unsafe version of {@link #tv_nsec() tv_nsec}. */
     public static long ntv_nsec(long struct) { return memGetLong(struct + IOTimespec.TV_NSEC); }
 
     /** Unsafe version of {@link #tv_sec(long) tv_sec}. */
@@ -271,11 +268,9 @@ public class IOTimespec extends Struct<IOTimespec> implements NativeResource {
         }
 
         /** @return the value of the {@code tv_sec} field. */
-        @NativeType("__u64")
-        public long tv_sec() { return IOTimespec.ntv_sec(address()); }
+        public @NativeType("__u64") long tv_sec() { return IOTimespec.ntv_sec(address()); }
         /** @return the value of the {@code tv_nsec} field. */
-        @NativeType("__u64")
-        public long tv_nsec() { return IOTimespec.ntv_nsec(address()); }
+        public @NativeType("__u64") long tv_nsec() { return IOTimespec.ntv_nsec(address()); }
 
         /** Sets the specified value to the {@code tv_sec} field. */
         public IOTimespec.Buffer tv_sec(@NativeType("__u64") long value) { IOTimespec.ntv_sec(address(), value); return this; }

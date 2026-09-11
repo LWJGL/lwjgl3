@@ -42,7 +42,7 @@ public class FT_PaintScale extends Struct<FT_PaintScale> {
     static {
         FT_OpaquePaint.createSafe(NULL);
 
-        Layout layout = __struct(
+        var layout = __struct(
             __member(FT_OpaquePaint.SIZEOF, FT_OpaquePaint.ALIGNOF),
             __member(CLONG_SIZE),
             __member(CLONG_SIZE),
@@ -76,27 +76,23 @@ public class FT_PaintScale extends Struct<FT_PaintScale> {
      * <p>The created instance holds a strong reference to the container object.</p>
      */
     public FT_PaintScale(ByteBuffer container) {
-        super(memAddress(container), __checkContainer(container, SIZEOF));
+        __checkContainer(container, SIZEOF);
+        super(memAddress(container), container);
     }
 
     @Override
     public int sizeof() { return SIZEOF; }
 
     /** @return a {@link FT_OpaquePaint} view of the {@code paint} field. */
-    @NativeType("FT_OpaquePaintRec")
-    public FT_OpaquePaint paint() { return npaint(address()); }
+    public @NativeType("FT_OpaquePaintRec") FT_OpaquePaint paint() { return npaint(address()); }
     /** @return the value of the {@code scale_x} field. */
-    @NativeType("FT_Fixed")
-    public long scale_x() { return nscale_x(address()); }
+    public @NativeType("FT_Fixed") long scale_x() { return nscale_x(address()); }
     /** @return the value of the {@code scale_y} field. */
-    @NativeType("FT_Fixed")
-    public long scale_y() { return nscale_y(address()); }
+    public @NativeType("FT_Fixed") long scale_y() { return nscale_y(address()); }
     /** @return the value of the {@code center_x} field. */
-    @NativeType("FT_Fixed")
-    public long center_x() { return ncenter_x(address()); }
+    public @NativeType("FT_Fixed") long center_x() { return ncenter_x(address()); }
     /** @return the value of the {@code center_y} field. */
-    @NativeType("FT_Fixed")
-    public long center_y() { return ncenter_y(address()); }
+    public @NativeType("FT_Fixed") long center_y() { return ncenter_y(address()); }
 
     // -----------------------------------
 
@@ -127,15 +123,15 @@ public class FT_PaintScale extends Struct<FT_PaintScale> {
 
     // -----------------------------------
 
-    /** Unsafe version of {@link #paint}. */
+    /** Unsafe version of {@link #paint() paint}. */
     public static FT_OpaquePaint npaint(long struct) { return FT_OpaquePaint.create(struct + FT_PaintScale.PAINT); }
-    /** Unsafe version of {@link #scale_x}. */
+    /** Unsafe version of {@link #scale_x() scale_x}. */
     public static long nscale_x(long struct) { return memGetCLong(struct + FT_PaintScale.SCALE_X); }
-    /** Unsafe version of {@link #scale_y}. */
+    /** Unsafe version of {@link #scale_y() scale_y}. */
     public static long nscale_y(long struct) { return memGetCLong(struct + FT_PaintScale.SCALE_Y); }
-    /** Unsafe version of {@link #center_x}. */
+    /** Unsafe version of {@link #center_x() center_x}. */
     public static long ncenter_x(long struct) { return memGetCLong(struct + FT_PaintScale.CENTER_X); }
-    /** Unsafe version of {@link #center_y}. */
+    /** Unsafe version of {@link #center_y() center_y}. */
     public static long ncenter_y(long struct) { return memGetCLong(struct + FT_PaintScale.CENTER_Y); }
 
     // -----------------------------------
@@ -182,20 +178,15 @@ public class FT_PaintScale extends Struct<FT_PaintScale> {
         }
 
         /** @return a {@link FT_OpaquePaint} view of the {@code paint} field. */
-        @NativeType("FT_OpaquePaintRec")
-        public FT_OpaquePaint paint() { return FT_PaintScale.npaint(address()); }
+        public @NativeType("FT_OpaquePaintRec") FT_OpaquePaint paint() { return FT_PaintScale.npaint(address()); }
         /** @return the value of the {@code scale_x} field. */
-        @NativeType("FT_Fixed")
-        public long scale_x() { return FT_PaintScale.nscale_x(address()); }
+        public @NativeType("FT_Fixed") long scale_x() { return FT_PaintScale.nscale_x(address()); }
         /** @return the value of the {@code scale_y} field. */
-        @NativeType("FT_Fixed")
-        public long scale_y() { return FT_PaintScale.nscale_y(address()); }
+        public @NativeType("FT_Fixed") long scale_y() { return FT_PaintScale.nscale_y(address()); }
         /** @return the value of the {@code center_x} field. */
-        @NativeType("FT_Fixed")
-        public long center_x() { return FT_PaintScale.ncenter_x(address()); }
+        public @NativeType("FT_Fixed") long center_x() { return FT_PaintScale.ncenter_x(address()); }
         /** @return the value of the {@code center_y} field. */
-        @NativeType("FT_Fixed")
-        public long center_y() { return FT_PaintScale.ncenter_y(address()); }
+        public @NativeType("FT_Fixed") long center_y() { return FT_PaintScale.ncenter_y(address()); }
 
     }
 

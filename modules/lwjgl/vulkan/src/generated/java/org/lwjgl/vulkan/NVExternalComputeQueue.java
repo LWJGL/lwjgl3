@@ -7,17 +7,28 @@ package org.lwjgl.vulkan;
 
 import org.jspecify.annotations.*;
 
+import java.lang.foreign.*;
 import java.nio.*;
 
 import org.lwjgl.*;
-
 import org.lwjgl.system.*;
+import org.lwjgl.system.ffm.*;
 
 import static org.lwjgl.system.Checks.*;
-import static org.lwjgl.system.JNI.*;
 import static org.lwjgl.system.MemoryUtil.*;
+import static org.lwjgl.system.ffm.FFM.*;
 
 public class NVExternalComputeQueue {
+
+    public static final Binding $ = ffmGenerate(Binding.class, VK.LIBRARY_CONFIG);
+
+    @FFMFunctionAddress
+    @FFMPrefix("vk")
+    public interface Binding {
+        int CreateExternalComputeQueueNV(MemorySegment __functionAddress, @FFMPointer long device, @FFMPointer long pCreateInfo, @FFMNullable @FFMPointer long pAllocator, @FFMPointer long pExternalQueue);
+        void DestroyExternalComputeQueueNV(MemorySegment __functionAddress, @FFMPointer long device, @FFMPointer long externalQueue, @FFMNullable @FFMPointer long pAllocator);
+        void GetExternalComputeQueueDataNV(MemorySegment __functionAddress, @FFMPointer long externalQueue, @FFMPointer long params, @FFMPointer long pData);
+    }
 
     public static final int VK_NV_EXTERNAL_COMPUTE_QUEUE_SPEC_VERSION = 1;
 
@@ -39,17 +50,15 @@ public class NVExternalComputeQueue {
 
     /** {@code VkResult vkCreateExternalComputeQueueNV(VkDevice device, VkExternalComputeQueueCreateInfoNV const * pCreateInfo, VkAllocationCallbacks const * pAllocator, VkExternalComputeQueueNV * pExternalQueue)} */
     public static int nvkCreateExternalComputeQueueNV(VkDevice device, long pCreateInfo, long pAllocator, long pExternalQueue) {
-        long __functionAddress = device.getCapabilities().vkCreateExternalComputeQueueNV;
+        var __functionAddress = device.capabilities().vkCreateExternalComputeQueueNV;
         if (CHECKS) {
-            check(__functionAddress);
             VkExternalComputeQueueCreateInfoNV.validate(pCreateInfo);
         }
-        return callPPPPI(device.address(), pCreateInfo, pAllocator, pExternalQueue, __functionAddress);
+        return $.CreateExternalComputeQueueNV(__functionAddress, device.address(), pCreateInfo, pAllocator, pExternalQueue);
     }
 
     /** {@code VkResult vkCreateExternalComputeQueueNV(VkDevice device, VkExternalComputeQueueCreateInfoNV const * pCreateInfo, VkAllocationCallbacks const * pAllocator, VkExternalComputeQueueNV * pExternalQueue)} */
-    @NativeType("VkResult")
-    public static int vkCreateExternalComputeQueueNV(VkDevice device, @NativeType("VkExternalComputeQueueCreateInfoNV const *") VkExternalComputeQueueCreateInfoNV pCreateInfo, @NativeType("VkAllocationCallbacks const *") @Nullable VkAllocationCallbacks pAllocator, @NativeType("VkExternalComputeQueueNV *") PointerBuffer pExternalQueue) {
+    public static @NativeType("VkResult") int vkCreateExternalComputeQueueNV(VkDevice device, @NativeType("VkExternalComputeQueueCreateInfoNV const *") VkExternalComputeQueueCreateInfoNV pCreateInfo, @Nullable @NativeType("VkAllocationCallbacks const *") VkAllocationCallbacks pAllocator, @NativeType("VkExternalComputeQueueNV *") PointerBuffer pExternalQueue) {
         if (CHECKS) {
             check(pExternalQueue, 1);
         }
@@ -60,15 +69,12 @@ public class NVExternalComputeQueue {
 
     /** {@code void vkDestroyExternalComputeQueueNV(VkDevice device, VkExternalComputeQueueNV externalQueue, VkAllocationCallbacks const * pAllocator)} */
     public static void nvkDestroyExternalComputeQueueNV(VkDevice device, VkExternalComputeQueueNV externalQueue, long pAllocator) {
-        long __functionAddress = device.getCapabilities().vkDestroyExternalComputeQueueNV;
-        if (CHECKS) {
-            check(__functionAddress);
-        }
-        callPPPV(device.address(), externalQueue.address(), pAllocator, __functionAddress);
+        var __functionAddress = device.capabilities().vkDestroyExternalComputeQueueNV;
+        $.DestroyExternalComputeQueueNV(__functionAddress, device.address(), externalQueue.address(), pAllocator);
     }
 
     /** {@code void vkDestroyExternalComputeQueueNV(VkDevice device, VkExternalComputeQueueNV externalQueue, VkAllocationCallbacks const * pAllocator)} */
-    public static void vkDestroyExternalComputeQueueNV(VkDevice device, VkExternalComputeQueueNV externalQueue, @NativeType("VkAllocationCallbacks const *") @Nullable VkAllocationCallbacks pAllocator) {
+    public static void vkDestroyExternalComputeQueueNV(VkDevice device, VkExternalComputeQueueNV externalQueue, @Nullable @NativeType("VkAllocationCallbacks const *") VkAllocationCallbacks pAllocator) {
         nvkDestroyExternalComputeQueueNV(device, externalQueue, memAddressSafe(pAllocator));
     }
 
@@ -76,11 +82,8 @@ public class NVExternalComputeQueue {
 
     /** {@code void vkGetExternalComputeQueueDataNV(VkExternalComputeQueueNV externalQueue, VkExternalComputeQueueDataParamsNV * params, void * pData)} */
     public static void nvkGetExternalComputeQueueDataNV(VkExternalComputeQueueNV externalQueue, long params, long pData) {
-        long __functionAddress = externalQueue.getCapabilities().vkGetExternalComputeQueueDataNV;
-        if (CHECKS) {
-            check(__functionAddress);
-        }
-        callPPPV(externalQueue.address(), params, pData, __functionAddress);
+        var __functionAddress = externalQueue.capabilities().vkGetExternalComputeQueueDataNV;
+        $.GetExternalComputeQueueDataNV(__functionAddress, externalQueue.address(), params, pData);
     }
 
     /** {@code void vkGetExternalComputeQueueDataNV(VkExternalComputeQueueNV externalQueue, VkExternalComputeQueueDataParamsNV * params, void * pData)} */

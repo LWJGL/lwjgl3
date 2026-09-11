@@ -39,7 +39,7 @@ public class NkMouseButton extends Struct<NkMouseButton> {
     static {
         NkVec2.createSafe(NULL);
 
-        Layout layout = __struct(
+        var layout = __struct(
             __member(1),
             __member(4),
             __member(NkVec2.SIZEOF, NkVec2.ALIGNOF)
@@ -69,21 +69,19 @@ public class NkMouseButton extends Struct<NkMouseButton> {
      * <p>The created instance holds a strong reference to the container object.</p>
      */
     public NkMouseButton(ByteBuffer container) {
-        super(memAddress(container), __checkContainer(container, SIZEOF));
+        __checkContainer(container, SIZEOF);
+        super(memAddress(container), container);
     }
 
     @Override
     public int sizeof() { return SIZEOF; }
 
     /** @return the value of the {@code down} field. */
-    @NativeType("nk_bool")
-    public boolean down() { return ndown(address()); }
+    public @NativeType("nk_bool") boolean down() { return ndown(address()); }
     /** @return the value of the {@code clicked} field. */
-    @NativeType("unsigned int")
-    public int clicked() { return nclicked(address()); }
+    public @NativeType("unsigned int") int clicked() { return nclicked(address()); }
     /** @return a {@link NkVec2} view of the {@code clicked_pos} field. */
-    @NativeType("struct nk_vec2")
-    public NkVec2 clicked_pos() { return nclicked_pos(address()); }
+    public @NativeType("struct nk_vec2") NkVec2 clicked_pos() { return nclicked_pos(address()); }
 
     // -----------------------------------
 
@@ -114,11 +112,11 @@ public class NkMouseButton extends Struct<NkMouseButton> {
 
     // -----------------------------------
 
-    /** Unsafe version of {@link #down}. */
+    /** Unsafe version of {@link #down() down}. */
     public static boolean ndown(long struct) { return memGetByte(struct + NkMouseButton.DOWN) != 0; }
-    /** Unsafe version of {@link #clicked}. */
+    /** Unsafe version of {@link #clicked() clicked}. */
     public static int nclicked(long struct) { return memGetInt(struct + NkMouseButton.CLICKED); }
-    /** Unsafe version of {@link #clicked_pos}. */
+    /** Unsafe version of {@link #clicked_pos() clicked_pos}. */
     public static NkVec2 nclicked_pos(long struct) { return NkVec2.create(struct + NkMouseButton.CLICKED_POS); }
 
     // -----------------------------------
@@ -165,14 +163,11 @@ public class NkMouseButton extends Struct<NkMouseButton> {
         }
 
         /** @return the value of the {@code down} field. */
-        @NativeType("nk_bool")
-        public boolean down() { return NkMouseButton.ndown(address()); }
+        public @NativeType("nk_bool") boolean down() { return NkMouseButton.ndown(address()); }
         /** @return the value of the {@code clicked} field. */
-        @NativeType("unsigned int")
-        public int clicked() { return NkMouseButton.nclicked(address()); }
+        public @NativeType("unsigned int") int clicked() { return NkMouseButton.nclicked(address()); }
         /** @return a {@link NkVec2} view of the {@code clicked_pos} field. */
-        @NativeType("struct nk_vec2")
-        public NkVec2 clicked_pos() { return NkMouseButton.nclicked_pos(address()); }
+        public @NativeType("struct nk_vec2") NkVec2 clicked_pos() { return NkMouseButton.nclicked_pos(address()); }
 
     }
 

@@ -14,7 +14,6 @@ import org.lwjgl.system.*;
 
 import static org.lwjgl.system.Checks.*;
 import static org.lwjgl.system.MemoryUtil.*;
-import static org.lwjgl.system.MemoryStack.*;
 
 /**
  * <pre>{@code
@@ -42,7 +41,7 @@ public class GLFWGammaRamp extends Struct<GLFWGammaRamp> implements NativeResour
         SIZE;
 
     static {
-        Layout layout = __struct(
+        var layout = __struct(
             __member(POINTER_SIZE),
             __member(POINTER_SIZE),
             __member(POINTER_SIZE),
@@ -74,24 +73,21 @@ public class GLFWGammaRamp extends Struct<GLFWGammaRamp> implements NativeResour
      * <p>The created instance holds a strong reference to the container object.</p>
      */
     public GLFWGammaRamp(ByteBuffer container) {
-        super(memAddress(container), __checkContainer(container, SIZEOF));
+        __checkContainer(container, SIZEOF);
+        super(memAddress(container), container);
     }
 
     @Override
     public int sizeof() { return SIZEOF; }
 
     /** @return a {@link ShortBuffer} view of the data pointed to by the {@code red} field. */
-    @NativeType("unsigned short *")
-    public ShortBuffer red() { return nred(address()); }
+    public @NativeType("unsigned short *") ShortBuffer red() { return nred(address()); }
     /** @return a {@link ShortBuffer} view of the data pointed to by the {@code green} field. */
-    @NativeType("unsigned short *")
-    public ShortBuffer green() { return ngreen(address()); }
+    public @NativeType("unsigned short *") ShortBuffer green() { return ngreen(address()); }
     /** @return a {@link ShortBuffer} view of the data pointed to by the {@code blue} field. */
-    @NativeType("unsigned short *")
-    public ShortBuffer blue() { return nblue(address()); }
+    public @NativeType("unsigned short *") ShortBuffer blue() { return nblue(address()); }
     /** @return the value of the {@code size} field. */
-    @NativeType("unsigned int")
-    public int size() { return nsize(address()); }
+    public @NativeType("unsigned int") int size() { return nsize(address()); }
 
     /** Sets the address of the specified {@link ShortBuffer} to the {@code red} field. */
     public GLFWGammaRamp red(@NativeType("unsigned short *") ShortBuffer value) { nred(address(), value); return this; }
@@ -113,7 +109,6 @@ public class GLFWGammaRamp extends Struct<GLFWGammaRamp> implements NativeResour
         green(green);
         blue(blue);
         size(size);
-
         return this;
     }
 
@@ -143,7 +138,7 @@ public class GLFWGammaRamp extends Struct<GLFWGammaRamp> implements NativeResour
 
     /** Returns a new {@code GLFWGammaRamp} instance allocated with {@link BufferUtils}. */
     public static GLFWGammaRamp create() {
-        ByteBuffer container = BufferUtils.createByteBuffer(SIZEOF);
+        var container = BufferUtils.createByteBuffer(SIZEOF);
         return new GLFWGammaRamp(memAddress(container), container);
     }
 
@@ -181,7 +176,7 @@ public class GLFWGammaRamp extends Struct<GLFWGammaRamp> implements NativeResour
      * @param capacity the buffer capacity
      */
     public static GLFWGammaRamp.Buffer create(int capacity) {
-        ByteBuffer container = __create(capacity, SIZEOF);
+        var container = __create(capacity, SIZEOF);
         return new Buffer(memAddress(container), container, -1, 0, capacity, capacity);
     }
 
@@ -246,7 +241,7 @@ public class GLFWGammaRamp extends Struct<GLFWGammaRamp> implements NativeResour
     public static ShortBuffer ngreen(long struct) { return memShortBuffer(memGetAddress(struct + GLFWGammaRamp.GREEN), nsize(struct)); }
     /** Unsafe version of {@link #blue() blue}. */
     public static ShortBuffer nblue(long struct) { return memShortBuffer(memGetAddress(struct + GLFWGammaRamp.BLUE), nsize(struct)); }
-    /** Unsafe version of {@link #size}. */
+    /** Unsafe version of {@link #size() size}. */
     public static int nsize(long struct) { return memGetInt(struct + GLFWGammaRamp.SIZE); }
 
     /** Unsafe version of {@link #red(ShortBuffer) red}. */
@@ -313,17 +308,13 @@ public class GLFWGammaRamp extends Struct<GLFWGammaRamp> implements NativeResour
         }
 
         /** @return a {@link ShortBuffer} view of the data pointed to by the {@code red} field. */
-        @NativeType("unsigned short *")
-        public ShortBuffer red() { return GLFWGammaRamp.nred(address()); }
+        public @NativeType("unsigned short *") ShortBuffer red() { return GLFWGammaRamp.nred(address()); }
         /** @return a {@link ShortBuffer} view of the data pointed to by the {@code green} field. */
-        @NativeType("unsigned short *")
-        public ShortBuffer green() { return GLFWGammaRamp.ngreen(address()); }
+        public @NativeType("unsigned short *") ShortBuffer green() { return GLFWGammaRamp.ngreen(address()); }
         /** @return a {@link ShortBuffer} view of the data pointed to by the {@code blue} field. */
-        @NativeType("unsigned short *")
-        public ShortBuffer blue() { return GLFWGammaRamp.nblue(address()); }
+        public @NativeType("unsigned short *") ShortBuffer blue() { return GLFWGammaRamp.nblue(address()); }
         /** @return the value of the {@code size} field. */
-        @NativeType("unsigned int")
-        public int size() { return GLFWGammaRamp.nsize(address()); }
+        public @NativeType("unsigned int") int size() { return GLFWGammaRamp.nsize(address()); }
 
         /** Sets the address of the specified {@link ShortBuffer} to the {@code red} field. */
         public GLFWGammaRamp.Buffer red(@NativeType("unsigned short *") ShortBuffer value) { GLFWGammaRamp.nred(address(), value); return this; }

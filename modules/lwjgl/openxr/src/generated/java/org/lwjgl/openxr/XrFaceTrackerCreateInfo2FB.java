@@ -13,7 +13,6 @@ import org.lwjgl.*;
 import org.lwjgl.system.*;
 
 import static org.lwjgl.system.MemoryUtil.*;
-import static org.lwjgl.system.MemoryStack.*;
 
 /**
  * <pre>{@code
@@ -42,7 +41,7 @@ public class XrFaceTrackerCreateInfo2FB extends Struct<XrFaceTrackerCreateInfo2F
         REQUESTEDDATASOURCES;
 
     static {
-        Layout layout = __struct(
+        var layout = __struct(
             __member(4),
             __member(POINTER_SIZE),
             __member(4),
@@ -76,27 +75,23 @@ public class XrFaceTrackerCreateInfo2FB extends Struct<XrFaceTrackerCreateInfo2F
      * <p>The created instance holds a strong reference to the container object.</p>
      */
     public XrFaceTrackerCreateInfo2FB(ByteBuffer container) {
-        super(memAddress(container), __checkContainer(container, SIZEOF));
+        __checkContainer(container, SIZEOF);
+        super(memAddress(container), container);
     }
 
     @Override
     public int sizeof() { return SIZEOF; }
 
     /** @return the value of the {@code type} field. */
-    @NativeType("XrStructureType")
-    public int type() { return ntype(address()); }
+    public @NativeType("XrStructureType") int type() { return ntype(address()); }
     /** @return the value of the {@code next} field. */
-    @NativeType("void const *")
-    public long next() { return nnext(address()); }
+    public @NativeType("void const *") long next() { return nnext(address()); }
     /** @return the value of the {@code faceExpressionSet} field. */
-    @NativeType("XrFaceExpressionSet2FB")
-    public int faceExpressionSet() { return nfaceExpressionSet(address()); }
+    public @NativeType("XrFaceExpressionSet2FB") int faceExpressionSet() { return nfaceExpressionSet(address()); }
     /** @return the value of the {@code requestedDataSourceCount} field. */
-    @NativeType("uint32_t")
-    public int requestedDataSourceCount() { return nrequestedDataSourceCount(address()); }
+    public @NativeType("uint32_t") int requestedDataSourceCount() { return nrequestedDataSourceCount(address()); }
     /** @return a {@link IntBuffer} view of the data pointed to by the {@code requestedDataSources} field. */
-    @NativeType("XrFaceTrackingDataSource2FB *")
-    public @Nullable IntBuffer requestedDataSources() { return nrequestedDataSources(address()); }
+    public @Nullable @NativeType("XrFaceTrackingDataSource2FB *") IntBuffer requestedDataSources() { return nrequestedDataSources(address()); }
 
     /** Sets the specified value to the {@code type} field. */
     public XrFaceTrackerCreateInfo2FB type(@NativeType("XrStructureType") int value) { ntype(address(), value); return this; }
@@ -124,7 +119,6 @@ public class XrFaceTrackerCreateInfo2FB extends Struct<XrFaceTrackerCreateInfo2F
         faceExpressionSet(faceExpressionSet);
         requestedDataSourceCount(requestedDataSourceCount);
         requestedDataSources(requestedDataSources);
-
         return this;
     }
 
@@ -154,7 +148,7 @@ public class XrFaceTrackerCreateInfo2FB extends Struct<XrFaceTrackerCreateInfo2F
 
     /** Returns a new {@code XrFaceTrackerCreateInfo2FB} instance allocated with {@link BufferUtils}. */
     public static XrFaceTrackerCreateInfo2FB create() {
-        ByteBuffer container = BufferUtils.createByteBuffer(SIZEOF);
+        var container = BufferUtils.createByteBuffer(SIZEOF);
         return new XrFaceTrackerCreateInfo2FB(memAddress(container), container);
     }
 
@@ -192,7 +186,7 @@ public class XrFaceTrackerCreateInfo2FB extends Struct<XrFaceTrackerCreateInfo2F
      * @param capacity the buffer capacity
      */
     public static XrFaceTrackerCreateInfo2FB.Buffer create(int capacity) {
-        ByteBuffer container = __create(capacity, SIZEOF);
+        var container = __create(capacity, SIZEOF);
         return new Buffer(memAddress(container), container, -1, 0, capacity, capacity);
     }
 
@@ -251,13 +245,13 @@ public class XrFaceTrackerCreateInfo2FB extends Struct<XrFaceTrackerCreateInfo2F
 
     // -----------------------------------
 
-    /** Unsafe version of {@link #type}. */
+    /** Unsafe version of {@link #type() type}. */
     public static int ntype(long struct) { return memGetInt(struct + XrFaceTrackerCreateInfo2FB.TYPE); }
-    /** Unsafe version of {@link #next}. */
+    /** Unsafe version of {@link #next() next}. */
     public static long nnext(long struct) { return memGetAddress(struct + XrFaceTrackerCreateInfo2FB.NEXT); }
-    /** Unsafe version of {@link #faceExpressionSet}. */
+    /** Unsafe version of {@link #faceExpressionSet() faceExpressionSet}. */
     public static int nfaceExpressionSet(long struct) { return memGetInt(struct + XrFaceTrackerCreateInfo2FB.FACEEXPRESSIONSET); }
-    /** Unsafe version of {@link #requestedDataSourceCount}. */
+    /** Unsafe version of {@link #requestedDataSourceCount() requestedDataSourceCount}. */
     public static int nrequestedDataSourceCount(long struct) { return memGetInt(struct + XrFaceTrackerCreateInfo2FB.REQUESTEDDATASOURCECOUNT); }
     /** Unsafe version of {@link #requestedDataSources() requestedDataSources}. */
     public static @Nullable IntBuffer nrequestedDataSources(long struct) { return memIntBufferSafe(memGetAddress(struct + XrFaceTrackerCreateInfo2FB.REQUESTEDDATASOURCES), nrequestedDataSourceCount(struct)); }
@@ -271,7 +265,12 @@ public class XrFaceTrackerCreateInfo2FB extends Struct<XrFaceTrackerCreateInfo2F
     /** Sets the specified value to the {@code requestedDataSourceCount} field of the specified {@code struct}. */
     public static void nrequestedDataSourceCount(long struct, int value) { memPutInt(struct + XrFaceTrackerCreateInfo2FB.REQUESTEDDATASOURCECOUNT, value); }
     /** Unsafe version of {@link #requestedDataSources(IntBuffer) requestedDataSources}. */
-    public static void nrequestedDataSources(long struct, @Nullable IntBuffer value) { memPutAddress(struct + XrFaceTrackerCreateInfo2FB.REQUESTEDDATASOURCES, memAddressSafe(value)); if (value != null) { nrequestedDataSourceCount(struct, value.remaining()); } }
+    public static void nrequestedDataSources(long struct, @Nullable IntBuffer value) {
+        memPutAddress(struct + XrFaceTrackerCreateInfo2FB.REQUESTEDDATASOURCES, memAddressSafe(value));
+        if (value != null) {
+            nrequestedDataSourceCount(struct, value.remaining());
+        }
+    }
 
     // -----------------------------------
 
@@ -317,20 +316,15 @@ public class XrFaceTrackerCreateInfo2FB extends Struct<XrFaceTrackerCreateInfo2F
         }
 
         /** @return the value of the {@code type} field. */
-        @NativeType("XrStructureType")
-        public int type() { return XrFaceTrackerCreateInfo2FB.ntype(address()); }
+        public @NativeType("XrStructureType") int type() { return XrFaceTrackerCreateInfo2FB.ntype(address()); }
         /** @return the value of the {@code next} field. */
-        @NativeType("void const *")
-        public long next() { return XrFaceTrackerCreateInfo2FB.nnext(address()); }
+        public @NativeType("void const *") long next() { return XrFaceTrackerCreateInfo2FB.nnext(address()); }
         /** @return the value of the {@code faceExpressionSet} field. */
-        @NativeType("XrFaceExpressionSet2FB")
-        public int faceExpressionSet() { return XrFaceTrackerCreateInfo2FB.nfaceExpressionSet(address()); }
+        public @NativeType("XrFaceExpressionSet2FB") int faceExpressionSet() { return XrFaceTrackerCreateInfo2FB.nfaceExpressionSet(address()); }
         /** @return the value of the {@code requestedDataSourceCount} field. */
-        @NativeType("uint32_t")
-        public int requestedDataSourceCount() { return XrFaceTrackerCreateInfo2FB.nrequestedDataSourceCount(address()); }
+        public @NativeType("uint32_t") int requestedDataSourceCount() { return XrFaceTrackerCreateInfo2FB.nrequestedDataSourceCount(address()); }
         /** @return a {@link IntBuffer} view of the data pointed to by the {@code requestedDataSources} field. */
-        @NativeType("XrFaceTrackingDataSource2FB *")
-        public @Nullable IntBuffer requestedDataSources() { return XrFaceTrackerCreateInfo2FB.nrequestedDataSources(address()); }
+        public @Nullable @NativeType("XrFaceTrackingDataSource2FB *") IntBuffer requestedDataSources() { return XrFaceTrackerCreateInfo2FB.nrequestedDataSources(address()); }
 
         /** Sets the specified value to the {@code type} field. */
         public XrFaceTrackerCreateInfo2FB.Buffer type(@NativeType("XrStructureType") int value) { XrFaceTrackerCreateInfo2FB.ntype(address(), value); return this; }

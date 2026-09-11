@@ -13,7 +13,6 @@ import org.lwjgl.*;
 import org.lwjgl.system.*;
 
 import static org.lwjgl.system.MemoryUtil.*;
-import static org.lwjgl.system.MemoryStack.*;
 
 /**
  * <pre><code>
@@ -42,7 +41,7 @@ public class VkDispatchIndirect2InfoKHR extends Struct<VkDispatchIndirect2InfoKH
     static {
         VkDeviceAddressRangeKHR.createSafe(NULL);
 
-        Layout layout = __struct(
+        var layout = __struct(
             __member(4),
             __member(POINTER_SIZE),
             __member(VkDeviceAddressRangeKHR.SIZEOF, VkDeviceAddressRangeKHR.ALIGNOF),
@@ -74,23 +73,21 @@ public class VkDispatchIndirect2InfoKHR extends Struct<VkDispatchIndirect2InfoKH
      * <p>The created instance holds a strong reference to the container object.</p>
      */
     public VkDispatchIndirect2InfoKHR(ByteBuffer container) {
-        super(memAddress(container), __checkContainer(container, SIZEOF));
+        __checkContainer(container, SIZEOF);
+        super(memAddress(container), container);
     }
 
     @Override
     public int sizeof() { return SIZEOF; }
 
     /** @return the value of the {@code sType} field. */
-    @NativeType("VkStructureType")
-    public int sType() { return nsType(address()); }
+    public @NativeType("VkStructureType") int sType() { return nsType(address()); }
     /** @return the value of the {@code pNext} field. */
-    @NativeType("void const *")
-    public long pNext() { return npNext(address()); }
+    public @NativeType("void const *") long pNext() { return npNext(address()); }
     /** @return a {@link VkDeviceAddressRangeKHR} view of the {@code addressRange} field. */
     public VkDeviceAddressRangeKHR addressRange() { return naddressRange(address()); }
     /** @return the value of the {@code addressFlags} field. */
-    @NativeType("VkAddressCommandFlagsKHR")
-    public int addressFlags() { return naddressFlags(address()); }
+    public @NativeType("VkAddressCommandFlagsKHR") int addressFlags() { return naddressFlags(address()); }
 
     /** Sets the specified value to the {@code sType} field. */
     public VkDispatchIndirect2InfoKHR sType(@NativeType("VkStructureType") int value) { nsType(address(), value); return this; }
@@ -116,7 +113,6 @@ public class VkDispatchIndirect2InfoKHR extends Struct<VkDispatchIndirect2InfoKH
         pNext(pNext);
         addressRange(addressRange);
         addressFlags(addressFlags);
-
         return this;
     }
 
@@ -146,7 +142,7 @@ public class VkDispatchIndirect2InfoKHR extends Struct<VkDispatchIndirect2InfoKH
 
     /** Returns a new {@code VkDispatchIndirect2InfoKHR} instance allocated with {@link BufferUtils}. */
     public static VkDispatchIndirect2InfoKHR create() {
-        ByteBuffer container = BufferUtils.createByteBuffer(SIZEOF);
+        var container = BufferUtils.createByteBuffer(SIZEOF);
         return new VkDispatchIndirect2InfoKHR(memAddress(container), container);
     }
 
@@ -184,7 +180,7 @@ public class VkDispatchIndirect2InfoKHR extends Struct<VkDispatchIndirect2InfoKH
      * @param capacity the buffer capacity
      */
     public static VkDispatchIndirect2InfoKHR.Buffer create(int capacity) {
-        ByteBuffer container = __create(capacity, SIZEOF);
+        var container = __create(capacity, SIZEOF);
         return new Buffer(memAddress(container), container, -1, 0, capacity, capacity);
     }
 
@@ -243,13 +239,13 @@ public class VkDispatchIndirect2InfoKHR extends Struct<VkDispatchIndirect2InfoKH
 
     // -----------------------------------
 
-    /** Unsafe version of {@link #sType}. */
+    /** Unsafe version of {@link #sType() sType}. */
     public static int nsType(long struct) { return memGetInt(struct + VkDispatchIndirect2InfoKHR.STYPE); }
-    /** Unsafe version of {@link #pNext}. */
+    /** Unsafe version of {@link #pNext() pNext}. */
     public static long npNext(long struct) { return memGetAddress(struct + VkDispatchIndirect2InfoKHR.PNEXT); }
-    /** Unsafe version of {@link #addressRange}. */
+    /** Unsafe version of {@link #addressRange() addressRange}. */
     public static VkDeviceAddressRangeKHR naddressRange(long struct) { return VkDeviceAddressRangeKHR.create(struct + VkDispatchIndirect2InfoKHR.ADDRESSRANGE); }
-    /** Unsafe version of {@link #addressFlags}. */
+    /** Unsafe version of {@link #addressFlags() addressFlags}. */
     public static int naddressFlags(long struct) { return memGetInt(struct + VkDispatchIndirect2InfoKHR.ADDRESSFLAGS); }
 
     /** Unsafe version of {@link #sType(int) sType}. */
@@ -305,16 +301,13 @@ public class VkDispatchIndirect2InfoKHR extends Struct<VkDispatchIndirect2InfoKH
         }
 
         /** @return the value of the {@code sType} field. */
-        @NativeType("VkStructureType")
-        public int sType() { return VkDispatchIndirect2InfoKHR.nsType(address()); }
+        public @NativeType("VkStructureType") int sType() { return VkDispatchIndirect2InfoKHR.nsType(address()); }
         /** @return the value of the {@code pNext} field. */
-        @NativeType("void const *")
-        public long pNext() { return VkDispatchIndirect2InfoKHR.npNext(address()); }
+        public @NativeType("void const *") long pNext() { return VkDispatchIndirect2InfoKHR.npNext(address()); }
         /** @return a {@link VkDeviceAddressRangeKHR} view of the {@code addressRange} field. */
         public VkDeviceAddressRangeKHR addressRange() { return VkDispatchIndirect2InfoKHR.naddressRange(address()); }
         /** @return the value of the {@code addressFlags} field. */
-        @NativeType("VkAddressCommandFlagsKHR")
-        public int addressFlags() { return VkDispatchIndirect2InfoKHR.naddressFlags(address()); }
+        public @NativeType("VkAddressCommandFlagsKHR") int addressFlags() { return VkDispatchIndirect2InfoKHR.naddressFlags(address()); }
 
         /** Sets the specified value to the {@code sType} field. */
         public VkDispatchIndirect2InfoKHR.Buffer sType(@NativeType("VkStructureType") int value) { VkDispatchIndirect2InfoKHR.nsType(address(), value); return this; }

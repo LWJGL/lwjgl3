@@ -37,7 +37,7 @@ public class FT_Var_Named_Style extends Struct<FT_Var_Named_Style> {
         PSID;
 
     static {
-        Layout layout = __struct(
+        var layout = __struct(
             __member(POINTER_SIZE),
             __member(4),
             __member(4)
@@ -67,21 +67,19 @@ public class FT_Var_Named_Style extends Struct<FT_Var_Named_Style> {
      * <p>The created instance holds a strong reference to the container object.</p>
      */
     public FT_Var_Named_Style(ByteBuffer container) {
-        super(memAddress(container), __checkContainer(container, SIZEOF));
+        __checkContainer(container, SIZEOF);
+        super(memAddress(container), container);
     }
 
     @Override
     public int sizeof() { return SIZEOF; }
 
     /** @return a {@link CLongBuffer} view of the data pointed to by the {@code coords} field. */
-    @NativeType("FT_Fixed *")
-    public CLongBuffer coords(int capacity) { return ncoords(address(), capacity); }
+    public @NativeType("FT_Fixed *") CLongBuffer coords(int capacity) { return ncoords(address(), capacity); }
     /** @return the value of the {@code strid} field. */
-    @NativeType("FT_UInt")
-    public int strid() { return nstrid(address()); }
+    public @NativeType("FT_UInt") int strid() { return nstrid(address()); }
     /** @return the value of the {@code psid} field. */
-    @NativeType("FT_UInt")
-    public int psid() { return npsid(address()); }
+    public @NativeType("FT_UInt") int psid() { return npsid(address()); }
 
     // -----------------------------------
 
@@ -114,9 +112,9 @@ public class FT_Var_Named_Style extends Struct<FT_Var_Named_Style> {
 
     /** Unsafe version of {@link #coords(int) coords}. */
     public static CLongBuffer ncoords(long struct, int capacity) { return memCLongBuffer(memGetAddress(struct + FT_Var_Named_Style.COORDS), capacity); }
-    /** Unsafe version of {@link #strid}. */
+    /** Unsafe version of {@link #strid() strid}. */
     public static int nstrid(long struct) { return memGetInt(struct + FT_Var_Named_Style.STRID); }
-    /** Unsafe version of {@link #psid}. */
+    /** Unsafe version of {@link #psid() psid}. */
     public static int npsid(long struct) { return memGetInt(struct + FT_Var_Named_Style.PSID); }
 
     // -----------------------------------
@@ -163,14 +161,11 @@ public class FT_Var_Named_Style extends Struct<FT_Var_Named_Style> {
         }
 
         /** @return a {@link CLongBuffer} view of the data pointed to by the {@code coords} field. */
-        @NativeType("FT_Fixed *")
-        public CLongBuffer coords(int capacity) { return FT_Var_Named_Style.ncoords(address(), capacity); }
+        public @NativeType("FT_Fixed *") CLongBuffer coords(int capacity) { return FT_Var_Named_Style.ncoords(address(), capacity); }
         /** @return the value of the {@code strid} field. */
-        @NativeType("FT_UInt")
-        public int strid() { return FT_Var_Named_Style.nstrid(address()); }
+        public @NativeType("FT_UInt") int strid() { return FT_Var_Named_Style.nstrid(address()); }
         /** @return the value of the {@code psid} field. */
-        @NativeType("FT_UInt")
-        public int psid() { return FT_Var_Named_Style.npsid(address()); }
+        public @NativeType("FT_UInt") int psid() { return FT_Var_Named_Style.npsid(address()); }
 
     }
 

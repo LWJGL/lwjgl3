@@ -5,12 +5,22 @@
  */
 package org.lwjgl.openxr;
 
-import org.lwjgl.system.*;
+import java.lang.foreign.*;
 
-import static org.lwjgl.system.Checks.*;
-import static org.lwjgl.system.JNI.*;
+import org.lwjgl.system.*;
+import org.lwjgl.system.ffm.*;
+
+import static org.lwjgl.system.ffm.FFM.*;
 
 public class KHRVisibilityMask {
+
+    public static final Binding $ = ffmGenerate(Binding.class, XR.LIBRARY_CONFIG);
+
+    @FFMFunctionAddress
+    @FFMPrefix("xr")
+    public interface Binding {
+        int GetVisibilityMaskKHR(MemorySegment __functionAddress, @FFMPointer long session, @FFMUnsigned int viewConfigurationType, @FFMUnsigned int viewIndex, @FFMUnsigned int visibilityMaskType, @FFMPointer long visibilityMask);
+    }
 
     public static final int XR_KHR_visibility_mask_SPEC_VERSION = 2;
 
@@ -33,16 +43,12 @@ public class KHRVisibilityMask {
 
     /** {@code XrResult xrGetVisibilityMaskKHR(XrSession session, XrViewConfigurationType viewConfigurationType, uint32_t viewIndex, XrVisibilityMaskTypeKHR visibilityMaskType, XrVisibilityMaskKHR * visibilityMask)} */
     public static int nxrGetVisibilityMaskKHR(XrSession session, int viewConfigurationType, int viewIndex, int visibilityMaskType, long visibilityMask) {
-        long __functionAddress = session.getCapabilities().xrGetVisibilityMaskKHR;
-        if (CHECKS) {
-            check(__functionAddress);
-        }
-        return callPPI(session.address(), viewConfigurationType, viewIndex, visibilityMaskType, visibilityMask, __functionAddress);
+        var __functionAddress = session.capabilities().xrGetVisibilityMaskKHR;
+        return $.GetVisibilityMaskKHR(__functionAddress, session.address(), viewConfigurationType, viewIndex, visibilityMaskType, visibilityMask);
     }
 
     /** {@code XrResult xrGetVisibilityMaskKHR(XrSession session, XrViewConfigurationType viewConfigurationType, uint32_t viewIndex, XrVisibilityMaskTypeKHR visibilityMaskType, XrVisibilityMaskKHR * visibilityMask)} */
-    @NativeType("XrResult")
-    public static int xrGetVisibilityMaskKHR(XrSession session, @NativeType("XrViewConfigurationType") int viewConfigurationType, @NativeType("uint32_t") int viewIndex, @NativeType("XrVisibilityMaskTypeKHR") int visibilityMaskType, @NativeType("XrVisibilityMaskKHR *") XrVisibilityMaskKHR visibilityMask) {
+    public static @NativeType("XrResult") int xrGetVisibilityMaskKHR(XrSession session, @NativeType("XrViewConfigurationType") int viewConfigurationType, @NativeType("uint32_t") int viewIndex, @NativeType("XrVisibilityMaskTypeKHR") int visibilityMaskType, @NativeType("XrVisibilityMaskKHR *") XrVisibilityMaskKHR visibilityMask) {
         return nxrGetVisibilityMaskKHR(session, viewConfigurationType, viewIndex, visibilityMaskType, visibilityMask.address());
     }
 

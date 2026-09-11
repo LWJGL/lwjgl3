@@ -14,7 +14,6 @@ import org.lwjgl.system.*;
 
 import static org.lwjgl.system.Checks.*;
 import static org.lwjgl.system.MemoryUtil.*;
-import static org.lwjgl.system.MemoryStack.*;
 
 /**
  * <pre><code>
@@ -47,7 +46,7 @@ public class VkVideoBeginCodingInfoKHR extends Struct<VkVideoBeginCodingInfoKHR>
         PREFERENCESLOTS;
 
     static {
-        Layout layout = __struct(
+        var layout = __struct(
             __member(4),
             __member(POINTER_SIZE),
             __member(4),
@@ -85,33 +84,27 @@ public class VkVideoBeginCodingInfoKHR extends Struct<VkVideoBeginCodingInfoKHR>
      * <p>The created instance holds a strong reference to the container object.</p>
      */
     public VkVideoBeginCodingInfoKHR(ByteBuffer container) {
-        super(memAddress(container), __checkContainer(container, SIZEOF));
+        __checkContainer(container, SIZEOF);
+        super(memAddress(container), container);
     }
 
     @Override
     public int sizeof() { return SIZEOF; }
 
     /** @return the value of the {@code sType} field. */
-    @NativeType("VkStructureType")
-    public int sType() { return nsType(address()); }
+    public @NativeType("VkStructureType") int sType() { return nsType(address()); }
     /** @return the value of the {@code pNext} field. */
-    @NativeType("void const *")
-    public long pNext() { return npNext(address()); }
+    public @NativeType("void const *") long pNext() { return npNext(address()); }
     /** @return the value of the {@code flags} field. */
-    @NativeType("VkVideoBeginCodingFlagsKHR")
-    public int flags() { return nflags(address()); }
+    public @NativeType("VkVideoBeginCodingFlagsKHR") int flags() { return nflags(address()); }
     /** @return the value of the {@code videoSession} field. */
-    @NativeType("VkVideoSessionKHR")
-    public long videoSession() { return nvideoSession(address()); }
+    public @NativeType("VkVideoSessionKHR") long videoSession() { return nvideoSession(address()); }
     /** @return the value of the {@code videoSessionParameters} field. */
-    @NativeType("VkVideoSessionParametersKHR")
-    public long videoSessionParameters() { return nvideoSessionParameters(address()); }
+    public @NativeType("VkVideoSessionParametersKHR") long videoSessionParameters() { return nvideoSessionParameters(address()); }
     /** @return the value of the {@code referenceSlotCount} field. */
-    @NativeType("uint32_t")
-    public int referenceSlotCount() { return nreferenceSlotCount(address()); }
+    public @NativeType("uint32_t") int referenceSlotCount() { return nreferenceSlotCount(address()); }
     /** @return a {@link VkVideoReferenceSlotInfoKHR.Buffer} view of the struct array pointed to by the {@code pReferenceSlots} field. */
-    @NativeType("VkVideoReferenceSlotInfoKHR const *")
-    public VkVideoReferenceSlotInfoKHR.@Nullable Buffer pReferenceSlots() { return npReferenceSlots(address()); }
+    public @NativeType("VkVideoReferenceSlotInfoKHR const *") VkVideoReferenceSlotInfoKHR.@Nullable Buffer pReferenceSlots() { return npReferenceSlots(address()); }
 
     /** Sets the specified value to the {@code sType} field. */
     public VkVideoBeginCodingInfoKHR sType(@NativeType("VkStructureType") int value) { nsType(address(), value); return this; }
@@ -157,7 +150,6 @@ public class VkVideoBeginCodingInfoKHR extends Struct<VkVideoBeginCodingInfoKHR>
         videoSession(videoSession);
         videoSessionParameters(videoSessionParameters);
         pReferenceSlots(pReferenceSlots);
-
         return this;
     }
 
@@ -187,7 +179,7 @@ public class VkVideoBeginCodingInfoKHR extends Struct<VkVideoBeginCodingInfoKHR>
 
     /** Returns a new {@code VkVideoBeginCodingInfoKHR} instance allocated with {@link BufferUtils}. */
     public static VkVideoBeginCodingInfoKHR create() {
-        ByteBuffer container = BufferUtils.createByteBuffer(SIZEOF);
+        var container = BufferUtils.createByteBuffer(SIZEOF);
         return new VkVideoBeginCodingInfoKHR(memAddress(container), container);
     }
 
@@ -225,7 +217,7 @@ public class VkVideoBeginCodingInfoKHR extends Struct<VkVideoBeginCodingInfoKHR>
      * @param capacity the buffer capacity
      */
     public static VkVideoBeginCodingInfoKHR.Buffer create(int capacity) {
-        ByteBuffer container = __create(capacity, SIZEOF);
+        var container = __create(capacity, SIZEOF);
         return new Buffer(memAddress(container), container, -1, 0, capacity, capacity);
     }
 
@@ -284,19 +276,19 @@ public class VkVideoBeginCodingInfoKHR extends Struct<VkVideoBeginCodingInfoKHR>
 
     // -----------------------------------
 
-    /** Unsafe version of {@link #sType}. */
+    /** Unsafe version of {@link #sType() sType}. */
     public static int nsType(long struct) { return memGetInt(struct + VkVideoBeginCodingInfoKHR.STYPE); }
-    /** Unsafe version of {@link #pNext}. */
+    /** Unsafe version of {@link #pNext() pNext}. */
     public static long npNext(long struct) { return memGetAddress(struct + VkVideoBeginCodingInfoKHR.PNEXT); }
-    /** Unsafe version of {@link #flags}. */
+    /** Unsafe version of {@link #flags() flags}. */
     public static int nflags(long struct) { return memGetInt(struct + VkVideoBeginCodingInfoKHR.FLAGS); }
-    /** Unsafe version of {@link #videoSession}. */
+    /** Unsafe version of {@link #videoSession() videoSession}. */
     public static long nvideoSession(long struct) { return memGetLong(struct + VkVideoBeginCodingInfoKHR.VIDEOSESSION); }
-    /** Unsafe version of {@link #videoSessionParameters}. */
+    /** Unsafe version of {@link #videoSessionParameters() videoSessionParameters}. */
     public static long nvideoSessionParameters(long struct) { return memGetLong(struct + VkVideoBeginCodingInfoKHR.VIDEOSESSIONPARAMETERS); }
-    /** Unsafe version of {@link #referenceSlotCount}. */
+    /** Unsafe version of {@link #referenceSlotCount() referenceSlotCount}. */
     public static int nreferenceSlotCount(long struct) { return memGetInt(struct + VkVideoBeginCodingInfoKHR.REFERENCESLOTCOUNT); }
-    /** Unsafe version of {@link #pReferenceSlots}. */
+    /** Unsafe version of {@link #pReferenceSlots() pReferenceSlots}. */
     public static VkVideoReferenceSlotInfoKHR.@Nullable Buffer npReferenceSlots(long struct) { return VkVideoReferenceSlotInfoKHR.createSafe(memGetAddress(struct + VkVideoBeginCodingInfoKHR.PREFERENCESLOTS), nreferenceSlotCount(struct)); }
 
     /** Unsafe version of {@link #sType(int) sType}. */
@@ -312,7 +304,10 @@ public class VkVideoBeginCodingInfoKHR extends Struct<VkVideoBeginCodingInfoKHR>
     /** Sets the specified value to the {@code referenceSlotCount} field of the specified {@code struct}. */
     public static void nreferenceSlotCount(long struct, int value) { memPutInt(struct + VkVideoBeginCodingInfoKHR.REFERENCESLOTCOUNT, value); }
     /** Unsafe version of {@link #pReferenceSlots(VkVideoReferenceSlotInfoKHR.Buffer) pReferenceSlots}. */
-    public static void npReferenceSlots(long struct, VkVideoReferenceSlotInfoKHR.@Nullable Buffer value) { memPutAddress(struct + VkVideoBeginCodingInfoKHR.PREFERENCESLOTS, memAddressSafe(value)); nreferenceSlotCount(struct, value == null ? 0 : value.remaining()); }
+    public static void npReferenceSlots(long struct, VkVideoReferenceSlotInfoKHR.@Nullable Buffer value) {
+        memPutAddress(struct + VkVideoBeginCodingInfoKHR.PREFERENCESLOTS, memAddressSafe(value));
+        nreferenceSlotCount(struct, value == null ? 0 : value.remaining());
+    }
 
     /**
      * Validates pointer members that should not be {@code NULL}.
@@ -369,26 +364,19 @@ public class VkVideoBeginCodingInfoKHR extends Struct<VkVideoBeginCodingInfoKHR>
         }
 
         /** @return the value of the {@code sType} field. */
-        @NativeType("VkStructureType")
-        public int sType() { return VkVideoBeginCodingInfoKHR.nsType(address()); }
+        public @NativeType("VkStructureType") int sType() { return VkVideoBeginCodingInfoKHR.nsType(address()); }
         /** @return the value of the {@code pNext} field. */
-        @NativeType("void const *")
-        public long pNext() { return VkVideoBeginCodingInfoKHR.npNext(address()); }
+        public @NativeType("void const *") long pNext() { return VkVideoBeginCodingInfoKHR.npNext(address()); }
         /** @return the value of the {@code flags} field. */
-        @NativeType("VkVideoBeginCodingFlagsKHR")
-        public int flags() { return VkVideoBeginCodingInfoKHR.nflags(address()); }
+        public @NativeType("VkVideoBeginCodingFlagsKHR") int flags() { return VkVideoBeginCodingInfoKHR.nflags(address()); }
         /** @return the value of the {@code videoSession} field. */
-        @NativeType("VkVideoSessionKHR")
-        public long videoSession() { return VkVideoBeginCodingInfoKHR.nvideoSession(address()); }
+        public @NativeType("VkVideoSessionKHR") long videoSession() { return VkVideoBeginCodingInfoKHR.nvideoSession(address()); }
         /** @return the value of the {@code videoSessionParameters} field. */
-        @NativeType("VkVideoSessionParametersKHR")
-        public long videoSessionParameters() { return VkVideoBeginCodingInfoKHR.nvideoSessionParameters(address()); }
+        public @NativeType("VkVideoSessionParametersKHR") long videoSessionParameters() { return VkVideoBeginCodingInfoKHR.nvideoSessionParameters(address()); }
         /** @return the value of the {@code referenceSlotCount} field. */
-        @NativeType("uint32_t")
-        public int referenceSlotCount() { return VkVideoBeginCodingInfoKHR.nreferenceSlotCount(address()); }
+        public @NativeType("uint32_t") int referenceSlotCount() { return VkVideoBeginCodingInfoKHR.nreferenceSlotCount(address()); }
         /** @return a {@link VkVideoReferenceSlotInfoKHR.Buffer} view of the struct array pointed to by the {@code pReferenceSlots} field. */
-        @NativeType("VkVideoReferenceSlotInfoKHR const *")
-        public VkVideoReferenceSlotInfoKHR.@Nullable Buffer pReferenceSlots() { return VkVideoBeginCodingInfoKHR.npReferenceSlots(address()); }
+        public @NativeType("VkVideoReferenceSlotInfoKHR const *") VkVideoReferenceSlotInfoKHR.@Nullable Buffer pReferenceSlots() { return VkVideoBeginCodingInfoKHR.npReferenceSlots(address()); }
 
         /** Sets the specified value to the {@code sType} field. */
         public VkVideoBeginCodingInfoKHR.Buffer sType(@NativeType("VkStructureType") int value) { VkVideoBeginCodingInfoKHR.nsType(address(), value); return this; }

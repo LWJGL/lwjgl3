@@ -36,7 +36,7 @@ public class FT_Span extends Struct<FT_Span> {
         COVERAGE;
 
     static {
-        Layout layout = __struct(
+        var layout = __struct(
             __member(2),
             __member(2),
             __member(1)
@@ -66,21 +66,19 @@ public class FT_Span extends Struct<FT_Span> {
      * <p>The created instance holds a strong reference to the container object.</p>
      */
     public FT_Span(ByteBuffer container) {
-        super(memAddress(container), __checkContainer(container, SIZEOF));
+        __checkContainer(container, SIZEOF);
+        super(memAddress(container), container);
     }
 
     @Override
     public int sizeof() { return SIZEOF; }
 
     /** @return the value of the {@code x} field. */
-    @NativeType("unsigned short")
-    public short x() { return nx(address()); }
+    public @NativeType("unsigned short") short x() { return nx(address()); }
     /** @return the value of the {@code len} field. */
-    @NativeType("unsigned short")
-    public short len() { return nlen(address()); }
+    public @NativeType("unsigned short") short len() { return nlen(address()); }
     /** @return the value of the {@code coverage} field. */
-    @NativeType("unsigned char")
-    public byte coverage() { return ncoverage(address()); }
+    public @NativeType("unsigned char") byte coverage() { return ncoverage(address()); }
 
     // -----------------------------------
 
@@ -111,11 +109,11 @@ public class FT_Span extends Struct<FT_Span> {
 
     // -----------------------------------
 
-    /** Unsafe version of {@link #x}. */
+    /** Unsafe version of {@link #x() x}. */
     public static short nx(long struct) { return memGetShort(struct + FT_Span.X); }
-    /** Unsafe version of {@link #len}. */
+    /** Unsafe version of {@link #len() len}. */
     public static short nlen(long struct) { return memGetShort(struct + FT_Span.LEN); }
-    /** Unsafe version of {@link #coverage}. */
+    /** Unsafe version of {@link #coverage() coverage}. */
     public static byte ncoverage(long struct) { return memGetByte(struct + FT_Span.COVERAGE); }
 
     // -----------------------------------
@@ -162,14 +160,11 @@ public class FT_Span extends Struct<FT_Span> {
         }
 
         /** @return the value of the {@code x} field. */
-        @NativeType("unsigned short")
-        public short x() { return FT_Span.nx(address()); }
+        public @NativeType("unsigned short") short x() { return FT_Span.nx(address()); }
         /** @return the value of the {@code len} field. */
-        @NativeType("unsigned short")
-        public short len() { return FT_Span.nlen(address()); }
+        public @NativeType("unsigned short") short len() { return FT_Span.nlen(address()); }
         /** @return the value of the {@code coverage} field. */
-        @NativeType("unsigned char")
-        public byte coverage() { return FT_Span.ncoverage(address()); }
+        public @NativeType("unsigned char") byte coverage() { return FT_Span.ncoverage(address()); }
 
     }
 

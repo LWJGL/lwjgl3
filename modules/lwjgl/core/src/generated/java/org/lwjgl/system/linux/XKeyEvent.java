@@ -14,7 +14,6 @@ import org.lwjgl.system.*;
 
 import static org.lwjgl.system.Checks.*;
 import static org.lwjgl.system.MemoryUtil.*;
-import static org.lwjgl.system.MemoryStack.*;
 
 /**
  * <pre>{@code
@@ -63,7 +62,7 @@ public class XKeyEvent extends Struct<XKeyEvent> implements NativeResource {
         SAME_SCREEN;
 
     static {
-        Layout layout = __struct(
+        var layout = __struct(
             __member(4),
             __member(CLONG_SIZE),
             __member(4),
@@ -117,7 +116,8 @@ public class XKeyEvent extends Struct<XKeyEvent> implements NativeResource {
      * <p>The created instance holds a strong reference to the container object.</p>
      */
     public XKeyEvent(ByteBuffer container) {
-        super(memAddress(container), __checkContainer(container, SIZEOF));
+        __checkContainer(container, SIZEOF);
+        super(memAddress(container), container);
     }
 
     @Override
@@ -126,26 +126,19 @@ public class XKeyEvent extends Struct<XKeyEvent> implements NativeResource {
     /** @return the value of the {@code type} field. */
     public int type() { return ntype(address()); }
     /** @return the value of the {@code serial} field. */
-    @NativeType("unsigned long")
-    public long serial() { return nserial(address()); }
+    public @NativeType("unsigned long") long serial() { return nserial(address()); }
     /** @return the value of the {@code send_event} field. */
-    @NativeType("Bool")
-    public boolean send_event() { return nsend_event(address()) != 0; }
+    public @NativeType("Bool") boolean send_event() { return nsend_event(address()) != 0; }
     /** @return the value of the {@code display} field. */
-    @NativeType("Display *")
-    public long display() { return ndisplay(address()); }
+    public @NativeType("Display *") long display() { return ndisplay(address()); }
     /** @return the value of the {@code window} field. */
-    @NativeType("Window")
-    public long window() { return nwindow(address()); }
+    public @NativeType("Window") long window() { return nwindow(address()); }
     /** @return the value of the {@code root} field. */
-    @NativeType("Window")
-    public long root() { return nroot(address()); }
+    public @NativeType("Window") long root() { return nroot(address()); }
     /** @return the value of the {@code subwindow} field. */
-    @NativeType("Window")
-    public long subwindow() { return nsubwindow(address()); }
+    public @NativeType("Window") long subwindow() { return nsubwindow(address()); }
     /** @return the value of the {@code time} field. */
-    @NativeType("Time")
-    public long time() { return ntime(address()); }
+    public @NativeType("Time") long time() { return ntime(address()); }
     /** @return the value of the {@code x} field. */
     public int x() { return nx(address()); }
     /** @return the value of the {@code y} field. */
@@ -155,14 +148,11 @@ public class XKeyEvent extends Struct<XKeyEvent> implements NativeResource {
     /** @return the value of the {@code y_root} field. */
     public int y_root() { return ny_root(address()); }
     /** @return the value of the {@code state} field. */
-    @NativeType("unsigned int")
-    public int state() { return nstate(address()); }
+    public @NativeType("unsigned int") int state() { return nstate(address()); }
     /** @return the value of the {@code keycode} field. */
-    @NativeType("unsigned int")
-    public int keycode() { return nkeycode(address()); }
+    public @NativeType("unsigned int") int keycode() { return nkeycode(address()); }
     /** @return the value of the {@code same_screen} field. */
-    @NativeType("Bool")
-    public boolean same_screen() { return nsame_screen(address()) != 0; }
+    public @NativeType("Bool") boolean same_screen() { return nsame_screen(address()) != 0; }
 
     /** Sets the specified value to the {@code type} field. */
     public XKeyEvent type(int value) { ntype(address(), value); return this; }
@@ -228,7 +218,6 @@ public class XKeyEvent extends Struct<XKeyEvent> implements NativeResource {
         state(state);
         keycode(keycode);
         same_screen(same_screen);
-
         return this;
     }
 
@@ -258,7 +247,7 @@ public class XKeyEvent extends Struct<XKeyEvent> implements NativeResource {
 
     /** Returns a new {@code XKeyEvent} instance allocated with {@link BufferUtils}. */
     public static XKeyEvent create() {
-        ByteBuffer container = BufferUtils.createByteBuffer(SIZEOF);
+        var container = BufferUtils.createByteBuffer(SIZEOF);
         return new XKeyEvent(memAddress(container), container);
     }
 
@@ -296,7 +285,7 @@ public class XKeyEvent extends Struct<XKeyEvent> implements NativeResource {
      * @param capacity the buffer capacity
      */
     public static XKeyEvent.Buffer create(int capacity) {
-        ByteBuffer container = __create(capacity, SIZEOF);
+        var container = __create(capacity, SIZEOF);
         return new Buffer(memAddress(container), container, -1, 0, capacity, capacity);
     }
 
@@ -355,35 +344,35 @@ public class XKeyEvent extends Struct<XKeyEvent> implements NativeResource {
 
     // -----------------------------------
 
-    /** Unsafe version of {@link #type}. */
+    /** Unsafe version of {@link #type() type}. */
     public static int ntype(long struct) { return memGetInt(struct + XKeyEvent.TYPE); }
-    /** Unsafe version of {@link #serial}. */
-    public static long nserial(long struct) { return memGetCLong(struct + XKeyEvent.SERIAL); }
-    /** Unsafe version of {@link #send_event}. */
+    /** Unsafe version of {@link #serial() serial}. */
+    public static long nserial(long struct) { return memGetCULong(struct + XKeyEvent.SERIAL); }
+    /** Unsafe version of {@link #send_event() send_event}. */
     public static int nsend_event(long struct) { return memGetInt(struct + XKeyEvent.SEND_EVENT); }
-    /** Unsafe version of {@link #display}. */
+    /** Unsafe version of {@link #display() display}. */
     public static long ndisplay(long struct) { return memGetAddress(struct + XKeyEvent.DISPLAY); }
-    /** Unsafe version of {@link #window}. */
-    public static long nwindow(long struct) { return memGetCLong(struct + XKeyEvent.WINDOW); }
-    /** Unsafe version of {@link #root}. */
-    public static long nroot(long struct) { return memGetCLong(struct + XKeyEvent.ROOT); }
-    /** Unsafe version of {@link #subwindow}. */
-    public static long nsubwindow(long struct) { return memGetCLong(struct + XKeyEvent.SUBWINDOW); }
-    /** Unsafe version of {@link #time}. */
-    public static long ntime(long struct) { return memGetCLong(struct + XKeyEvent.TIME); }
-    /** Unsafe version of {@link #x}. */
+    /** Unsafe version of {@link #window() window}. */
+    public static long nwindow(long struct) { return memGetCULong(struct + XKeyEvent.WINDOW); }
+    /** Unsafe version of {@link #root() root}. */
+    public static long nroot(long struct) { return memGetCULong(struct + XKeyEvent.ROOT); }
+    /** Unsafe version of {@link #subwindow() subwindow}. */
+    public static long nsubwindow(long struct) { return memGetCULong(struct + XKeyEvent.SUBWINDOW); }
+    /** Unsafe version of {@link #time() time}. */
+    public static long ntime(long struct) { return memGetCULong(struct + XKeyEvent.TIME); }
+    /** Unsafe version of {@link #x() x}. */
     public static int nx(long struct) { return memGetInt(struct + XKeyEvent.X); }
-    /** Unsafe version of {@link #y}. */
+    /** Unsafe version of {@link #y() y}. */
     public static int ny(long struct) { return memGetInt(struct + XKeyEvent.Y); }
-    /** Unsafe version of {@link #x_root}. */
+    /** Unsafe version of {@link #x_root() x_root}. */
     public static int nx_root(long struct) { return memGetInt(struct + XKeyEvent.X_ROOT); }
-    /** Unsafe version of {@link #y_root}. */
+    /** Unsafe version of {@link #y_root() y_root}. */
     public static int ny_root(long struct) { return memGetInt(struct + XKeyEvent.Y_ROOT); }
-    /** Unsafe version of {@link #state}. */
+    /** Unsafe version of {@link #state() state}. */
     public static int nstate(long struct) { return memGetInt(struct + XKeyEvent.STATE); }
-    /** Unsafe version of {@link #keycode}. */
+    /** Unsafe version of {@link #keycode() keycode}. */
     public static int nkeycode(long struct) { return memGetInt(struct + XKeyEvent.KEYCODE); }
-    /** Unsafe version of {@link #same_screen}. */
+    /** Unsafe version of {@link #same_screen() same_screen}. */
     public static int nsame_screen(long struct) { return memGetInt(struct + XKeyEvent.SAME_SCREEN); }
 
     /** Unsafe version of {@link #type(int) type}. */
@@ -472,26 +461,19 @@ public class XKeyEvent extends Struct<XKeyEvent> implements NativeResource {
         /** @return the value of the {@code type} field. */
         public int type() { return XKeyEvent.ntype(address()); }
         /** @return the value of the {@code serial} field. */
-        @NativeType("unsigned long")
-        public long serial() { return XKeyEvent.nserial(address()); }
+        public @NativeType("unsigned long") long serial() { return XKeyEvent.nserial(address()); }
         /** @return the value of the {@code send_event} field. */
-        @NativeType("Bool")
-        public boolean send_event() { return XKeyEvent.nsend_event(address()) != 0; }
+        public @NativeType("Bool") boolean send_event() { return XKeyEvent.nsend_event(address()) != 0; }
         /** @return the value of the {@code display} field. */
-        @NativeType("Display *")
-        public long display() { return XKeyEvent.ndisplay(address()); }
+        public @NativeType("Display *") long display() { return XKeyEvent.ndisplay(address()); }
         /** @return the value of the {@code window} field. */
-        @NativeType("Window")
-        public long window() { return XKeyEvent.nwindow(address()); }
+        public @NativeType("Window") long window() { return XKeyEvent.nwindow(address()); }
         /** @return the value of the {@code root} field. */
-        @NativeType("Window")
-        public long root() { return XKeyEvent.nroot(address()); }
+        public @NativeType("Window") long root() { return XKeyEvent.nroot(address()); }
         /** @return the value of the {@code subwindow} field. */
-        @NativeType("Window")
-        public long subwindow() { return XKeyEvent.nsubwindow(address()); }
+        public @NativeType("Window") long subwindow() { return XKeyEvent.nsubwindow(address()); }
         /** @return the value of the {@code time} field. */
-        @NativeType("Time")
-        public long time() { return XKeyEvent.ntime(address()); }
+        public @NativeType("Time") long time() { return XKeyEvent.ntime(address()); }
         /** @return the value of the {@code x} field. */
         public int x() { return XKeyEvent.nx(address()); }
         /** @return the value of the {@code y} field. */
@@ -501,14 +483,11 @@ public class XKeyEvent extends Struct<XKeyEvent> implements NativeResource {
         /** @return the value of the {@code y_root} field. */
         public int y_root() { return XKeyEvent.ny_root(address()); }
         /** @return the value of the {@code state} field. */
-        @NativeType("unsigned int")
-        public int state() { return XKeyEvent.nstate(address()); }
+        public @NativeType("unsigned int") int state() { return XKeyEvent.nstate(address()); }
         /** @return the value of the {@code keycode} field. */
-        @NativeType("unsigned int")
-        public int keycode() { return XKeyEvent.nkeycode(address()); }
+        public @NativeType("unsigned int") int keycode() { return XKeyEvent.nkeycode(address()); }
         /** @return the value of the {@code same_screen} field. */
-        @NativeType("Bool")
-        public boolean same_screen() { return XKeyEvent.nsame_screen(address()) != 0; }
+        public @NativeType("Bool") boolean same_screen() { return XKeyEvent.nsame_screen(address()) != 0; }
 
         /** Sets the specified value to the {@code type} field. */
         public XKeyEvent.Buffer type(int value) { XKeyEvent.ntype(address(), value); return this; }

@@ -5,17 +5,31 @@
  */
 package org.lwjgl.openxr;
 
+import java.lang.foreign.*;
 import java.nio.*;
 
 import org.lwjgl.*;
-
 import org.lwjgl.system.*;
+import org.lwjgl.system.ffm.*;
 
 import static org.lwjgl.system.Checks.*;
-import static org.lwjgl.system.JNI.*;
 import static org.lwjgl.system.MemoryUtil.*;
+import static org.lwjgl.system.ffm.FFM.*;
 
 public class EXTPlaneDetection {
+
+    public static final Binding $ = ffmGenerate(Binding.class, XR.LIBRARY_CONFIG);
+
+    @FFMFunctionAddress
+    @FFMPrefix("xr")
+    public interface Binding {
+        int CreatePlaneDetectorEXT(MemorySegment __functionAddress, @FFMPointer long session, @FFMPointer long createInfo, @FFMPointer long planeDetector);
+        int DestroyPlaneDetectorEXT(MemorySegment __functionAddress, @FFMPointer long planeDetector);
+        int BeginPlaneDetectionEXT(MemorySegment __functionAddress, @FFMPointer long planeDetector, @FFMPointer long beginInfo);
+        int GetPlaneDetectionStateEXT(MemorySegment __functionAddress, @FFMPointer long planeDetector, @FFMPointer long state);
+        int GetPlaneDetectionsEXT(MemorySegment __functionAddress, @FFMPointer long planeDetector, @FFMPointer long info, @FFMPointer long locations);
+        int GetPlanePolygonBufferEXT(MemorySegment __functionAddress, @FFMPointer long planeDetector, long planeId, @FFMUnsigned int polygonBufferIndex, @FFMPointer long polygonBuffer);
+    }
 
     public static final int XR_EXT_plane_detection_SPEC_VERSION = 2;
 
@@ -36,16 +50,16 @@ public class EXTPlaneDetection {
         XR_TYPE_PLANE_DETECTOR_POLYGON_BUFFER_EXT     = 1000429006,
         XR_TYPE_SYSTEM_PLANE_DETECTION_PROPERTIES_EXT = 1000429007;
 
-    public static final int
-        XR_PLANE_DETECTION_CAPABILITY_PLANE_DETECTION_BIT_EXT   = 0x1,
-        XR_PLANE_DETECTION_CAPABILITY_PLANE_HOLES_BIT_EXT       = 0x2,
-        XR_PLANE_DETECTION_CAPABILITY_SEMANTIC_CEILING_BIT_EXT  = 0x4,
-        XR_PLANE_DETECTION_CAPABILITY_SEMANTIC_FLOOR_BIT_EXT    = 0x8,
-        XR_PLANE_DETECTION_CAPABILITY_SEMANTIC_WALL_BIT_EXT     = 0x10,
-        XR_PLANE_DETECTION_CAPABILITY_SEMANTIC_PLATFORM_BIT_EXT = 0x20,
-        XR_PLANE_DETECTION_CAPABILITY_ORIENTATION_BIT_EXT       = 0x40;
+    public static final long
+        XR_PLANE_DETECTION_CAPABILITY_PLANE_DETECTION_BIT_EXT   = 0x1L,
+        XR_PLANE_DETECTION_CAPABILITY_PLANE_HOLES_BIT_EXT       = 0x2L,
+        XR_PLANE_DETECTION_CAPABILITY_SEMANTIC_CEILING_BIT_EXT  = 0x4L,
+        XR_PLANE_DETECTION_CAPABILITY_SEMANTIC_FLOOR_BIT_EXT    = 0x8L,
+        XR_PLANE_DETECTION_CAPABILITY_SEMANTIC_WALL_BIT_EXT     = 0x10L,
+        XR_PLANE_DETECTION_CAPABILITY_SEMANTIC_PLATFORM_BIT_EXT = 0x20L,
+        XR_PLANE_DETECTION_CAPABILITY_ORIENTATION_BIT_EXT       = 0x40L;
 
-    public static final int XR_PLANE_DETECTOR_ENABLE_CONTOUR_BIT_EXT = 0x1;
+    public static final long XR_PLANE_DETECTOR_ENABLE_CONTOUR_BIT_EXT = 0x1L;
 
     public static final int
         XR_PLANE_DETECTOR_ORIENTATION_HORIZONTAL_UPWARD_EXT   = 0,
@@ -75,16 +89,12 @@ public class EXTPlaneDetection {
 
     /** {@code XrResult xrCreatePlaneDetectorEXT(XrSession session, XrPlaneDetectorCreateInfoEXT const * createInfo, XrPlaneDetectorEXT * planeDetector)} */
     public static int nxrCreatePlaneDetectorEXT(XrSession session, long createInfo, long planeDetector) {
-        long __functionAddress = session.getCapabilities().xrCreatePlaneDetectorEXT;
-        if (CHECKS) {
-            check(__functionAddress);
-        }
-        return callPPPI(session.address(), createInfo, planeDetector, __functionAddress);
+        var __functionAddress = session.capabilities().xrCreatePlaneDetectorEXT;
+        return $.CreatePlaneDetectorEXT(__functionAddress, session.address(), createInfo, planeDetector);
     }
 
     /** {@code XrResult xrCreatePlaneDetectorEXT(XrSession session, XrPlaneDetectorCreateInfoEXT const * createInfo, XrPlaneDetectorEXT * planeDetector)} */
-    @NativeType("XrResult")
-    public static int xrCreatePlaneDetectorEXT(XrSession session, @NativeType("XrPlaneDetectorCreateInfoEXT const *") XrPlaneDetectorCreateInfoEXT createInfo, @NativeType("XrPlaneDetectorEXT *") PointerBuffer planeDetector) {
+    public static @NativeType("XrResult") int xrCreatePlaneDetectorEXT(XrSession session, @NativeType("XrPlaneDetectorCreateInfoEXT const *") XrPlaneDetectorCreateInfoEXT createInfo, @NativeType("XrPlaneDetectorEXT *") PointerBuffer planeDetector) {
         if (CHECKS) {
             check(planeDetector, 1);
         }
@@ -94,30 +104,24 @@ public class EXTPlaneDetection {
     // --- [ xrDestroyPlaneDetectorEXT ] ---
 
     /** {@code XrResult xrDestroyPlaneDetectorEXT(XrPlaneDetectorEXT planeDetector)} */
-    @NativeType("XrResult")
-    public static int xrDestroyPlaneDetectorEXT(XrPlaneDetectorEXT planeDetector) {
-        long __functionAddress = planeDetector.getCapabilities().xrDestroyPlaneDetectorEXT;
-        if (CHECKS) {
-            check(__functionAddress);
-        }
-        return callPI(planeDetector.address(), __functionAddress);
+    public static @NativeType("XrResult") int xrDestroyPlaneDetectorEXT(XrPlaneDetectorEXT planeDetector) {
+        var __functionAddress = planeDetector.capabilities().xrDestroyPlaneDetectorEXT;
+        return $.DestroyPlaneDetectorEXT(__functionAddress, planeDetector.address());
     }
 
     // --- [ xrBeginPlaneDetectionEXT ] ---
 
     /** {@code XrResult xrBeginPlaneDetectionEXT(XrPlaneDetectorEXT planeDetector, XrPlaneDetectorBeginInfoEXT const * beginInfo)} */
     public static int nxrBeginPlaneDetectionEXT(XrPlaneDetectorEXT planeDetector, long beginInfo) {
-        long __functionAddress = planeDetector.getCapabilities().xrBeginPlaneDetectionEXT;
+        var __functionAddress = planeDetector.capabilities().xrBeginPlaneDetectionEXT;
         if (CHECKS) {
-            check(__functionAddress);
             XrPlaneDetectorBeginInfoEXT.validate(beginInfo);
         }
-        return callPPI(planeDetector.address(), beginInfo, __functionAddress);
+        return $.BeginPlaneDetectionEXT(__functionAddress, planeDetector.address(), beginInfo);
     }
 
     /** {@code XrResult xrBeginPlaneDetectionEXT(XrPlaneDetectorEXT planeDetector, XrPlaneDetectorBeginInfoEXT const * beginInfo)} */
-    @NativeType("XrResult")
-    public static int xrBeginPlaneDetectionEXT(XrPlaneDetectorEXT planeDetector, @NativeType("XrPlaneDetectorBeginInfoEXT const *") XrPlaneDetectorBeginInfoEXT beginInfo) {
+    public static @NativeType("XrResult") int xrBeginPlaneDetectionEXT(XrPlaneDetectorEXT planeDetector, @NativeType("XrPlaneDetectorBeginInfoEXT const *") XrPlaneDetectorBeginInfoEXT beginInfo) {
         return nxrBeginPlaneDetectionEXT(planeDetector, beginInfo.address());
     }
 
@@ -125,16 +129,12 @@ public class EXTPlaneDetection {
 
     /** {@code XrResult xrGetPlaneDetectionStateEXT(XrPlaneDetectorEXT planeDetector, XrPlaneDetectionStateEXT * state)} */
     public static int nxrGetPlaneDetectionStateEXT(XrPlaneDetectorEXT planeDetector, long state) {
-        long __functionAddress = planeDetector.getCapabilities().xrGetPlaneDetectionStateEXT;
-        if (CHECKS) {
-            check(__functionAddress);
-        }
-        return callPPI(planeDetector.address(), state, __functionAddress);
+        var __functionAddress = planeDetector.capabilities().xrGetPlaneDetectionStateEXT;
+        return $.GetPlaneDetectionStateEXT(__functionAddress, planeDetector.address(), state);
     }
 
     /** {@code XrResult xrGetPlaneDetectionStateEXT(XrPlaneDetectorEXT planeDetector, XrPlaneDetectionStateEXT * state)} */
-    @NativeType("XrResult")
-    public static int xrGetPlaneDetectionStateEXT(XrPlaneDetectorEXT planeDetector, @NativeType("XrPlaneDetectionStateEXT *") IntBuffer state) {
+    public static @NativeType("XrResult") int xrGetPlaneDetectionStateEXT(XrPlaneDetectorEXT planeDetector, @NativeType("XrPlaneDetectionStateEXT *") IntBuffer state) {
         if (CHECKS) {
             check(state, 1);
         }
@@ -145,17 +145,15 @@ public class EXTPlaneDetection {
 
     /** {@code XrResult xrGetPlaneDetectionsEXT(XrPlaneDetectorEXT planeDetector, XrPlaneDetectorGetInfoEXT const * info, XrPlaneDetectorLocationsEXT * locations)} */
     public static int nxrGetPlaneDetectionsEXT(XrPlaneDetectorEXT planeDetector, long info, long locations) {
-        long __functionAddress = planeDetector.getCapabilities().xrGetPlaneDetectionsEXT;
+        var __functionAddress = planeDetector.capabilities().xrGetPlaneDetectionsEXT;
         if (CHECKS) {
-            check(__functionAddress);
             XrPlaneDetectorGetInfoEXT.validate(info);
         }
-        return callPPPI(planeDetector.address(), info, locations, __functionAddress);
+        return $.GetPlaneDetectionsEXT(__functionAddress, planeDetector.address(), info, locations);
     }
 
     /** {@code XrResult xrGetPlaneDetectionsEXT(XrPlaneDetectorEXT planeDetector, XrPlaneDetectorGetInfoEXT const * info, XrPlaneDetectorLocationsEXT * locations)} */
-    @NativeType("XrResult")
-    public static int xrGetPlaneDetectionsEXT(XrPlaneDetectorEXT planeDetector, @NativeType("XrPlaneDetectorGetInfoEXT const *") XrPlaneDetectorGetInfoEXT info, @NativeType("XrPlaneDetectorLocationsEXT *") XrPlaneDetectorLocationsEXT locations) {
+    public static @NativeType("XrResult") int xrGetPlaneDetectionsEXT(XrPlaneDetectorEXT planeDetector, @NativeType("XrPlaneDetectorGetInfoEXT const *") XrPlaneDetectorGetInfoEXT info, @NativeType("XrPlaneDetectorLocationsEXT *") XrPlaneDetectorLocationsEXT locations) {
         return nxrGetPlaneDetectionsEXT(planeDetector, info.address(), locations.address());
     }
 
@@ -163,16 +161,12 @@ public class EXTPlaneDetection {
 
     /** {@code XrResult xrGetPlanePolygonBufferEXT(XrPlaneDetectorEXT planeDetector, uint64_t planeId, uint32_t polygonBufferIndex, XrPlaneDetectorPolygonBufferEXT * polygonBuffer)} */
     public static int nxrGetPlanePolygonBufferEXT(XrPlaneDetectorEXT planeDetector, long planeId, int polygonBufferIndex, long polygonBuffer) {
-        long __functionAddress = planeDetector.getCapabilities().xrGetPlanePolygonBufferEXT;
-        if (CHECKS) {
-            check(__functionAddress);
-        }
-        return callPJPI(planeDetector.address(), planeId, polygonBufferIndex, polygonBuffer, __functionAddress);
+        var __functionAddress = planeDetector.capabilities().xrGetPlanePolygonBufferEXT;
+        return $.GetPlanePolygonBufferEXT(__functionAddress, planeDetector.address(), planeId, polygonBufferIndex, polygonBuffer);
     }
 
     /** {@code XrResult xrGetPlanePolygonBufferEXT(XrPlaneDetectorEXT planeDetector, uint64_t planeId, uint32_t polygonBufferIndex, XrPlaneDetectorPolygonBufferEXT * polygonBuffer)} */
-    @NativeType("XrResult")
-    public static int xrGetPlanePolygonBufferEXT(XrPlaneDetectorEXT planeDetector, @NativeType("uint64_t") long planeId, @NativeType("uint32_t") int polygonBufferIndex, @NativeType("XrPlaneDetectorPolygonBufferEXT *") XrPlaneDetectorPolygonBufferEXT polygonBuffer) {
+    public static @NativeType("XrResult") int xrGetPlanePolygonBufferEXT(XrPlaneDetectorEXT planeDetector, @NativeType("uint64_t") long planeId, @NativeType("uint32_t") int polygonBufferIndex, @NativeType("XrPlaneDetectorPolygonBufferEXT *") XrPlaneDetectorPolygonBufferEXT polygonBuffer) {
         return nxrGetPlanePolygonBufferEXT(planeDetector, planeId, polygonBufferIndex, polygonBuffer.address());
     }
 

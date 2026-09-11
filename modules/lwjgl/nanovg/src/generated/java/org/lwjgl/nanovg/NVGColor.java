@@ -11,10 +11,12 @@ import java.nio.*;
 
 import org.lwjgl.*;
 import org.lwjgl.system.*;
+import org.lwjgl.system.Struct;
+import org.lwjgl.system.ffm.*;
 
 import static org.lwjgl.system.Checks.*;
 import static org.lwjgl.system.MemoryUtil.*;
-import static org.lwjgl.system.MemoryStack.*;
+import static org.lwjgl.system.ffm.FFM.*;
 
 /**
  * <pre>{@code
@@ -48,7 +50,7 @@ public class NVGColor extends Struct<NVGColor> implements NativeResource {
         A;
 
     static {
-        Layout layout = __struct(
+        var layout = __struct(
             __union(
                 __array(4, 4),
                 __struct(
@@ -70,6 +72,22 @@ public class NVGColor extends Struct<NVGColor> implements NativeResource {
         A = layout.offsetof(6);
     }
 
+    /** Native layout model for by-value calls. */
+    public interface FFM {}
+
+    /** The FFM binder for this struct. */
+    public static final StructBinder<FFM> $ = ffmStruct(FFM.class, NanoVG.LazyInit.BINDER_CONFIG)
+        .anonymous(ffmUnion()
+            .m("rgba", float32.array(4))
+            .anonymous(ffmStruct()
+                .m("r", float32)
+                .m("g", float32)
+                .m("b", float32)
+                .m("a", float32)
+                .build())
+            .build())
+        .build();
+
     protected NVGColor(long address, @Nullable ByteBuffer container) {
         super(address, container);
     }
@@ -86,15 +104,15 @@ public class NVGColor extends Struct<NVGColor> implements NativeResource {
      * <p>The created instance holds a strong reference to the container object.</p>
      */
     public NVGColor(ByteBuffer container) {
-        super(memAddress(container), __checkContainer(container, SIZEOF));
+        __checkContainer(container, SIZEOF);
+        super(memAddress(container), container);
     }
 
     @Override
     public int sizeof() { return SIZEOF; }
 
     /** @return a {@link FloatBuffer} view of the {@code rgba} field. */
-    @NativeType("float[4]")
-    public FloatBuffer rgba() { return nrgba(address()); }
+    public @NativeType("float[4]") FloatBuffer rgba() { return nrgba(address()); }
     /** @return the value at the specified index of the {@code rgba} field. */
     public float rgba(int index) { return nrgba(address(), index); }
     /** @return the value of the {@code r} field. */
@@ -145,7 +163,7 @@ public class NVGColor extends Struct<NVGColor> implements NativeResource {
 
     /** Returns a new {@code NVGColor} instance allocated with {@link BufferUtils}. */
     public static NVGColor create() {
-        ByteBuffer container = BufferUtils.createByteBuffer(SIZEOF);
+        var container = BufferUtils.createByteBuffer(SIZEOF);
         return new NVGColor(memAddress(container), container);
     }
 
@@ -183,7 +201,7 @@ public class NVGColor extends Struct<NVGColor> implements NativeResource {
      * @param capacity the buffer capacity
      */
     public static NVGColor.Buffer create(int capacity) {
-        ByteBuffer container = __create(capacity, SIZEOF);
+        var container = __create(capacity, SIZEOF);
         return new Buffer(memAddress(container), container, -1, 0, capacity, capacity);
     }
 
@@ -242,30 +260,28 @@ public class NVGColor extends Struct<NVGColor> implements NativeResource {
 
     // -----------------------------------
 
-    /** Unsafe version of {@link #rgba}. */
+    /** Unsafe version of {@link #rgba() rgba}. */
     public static FloatBuffer nrgba(long struct) { return memFloatBuffer(struct + NVGColor.RGBA, 4); }
     /** Unsafe version of {@link #rgba(int) rgba}. */
-    public static float nrgba(long struct, int index) {
-        return memGetFloat(struct + NVGColor.RGBA + check(index, 4) * 4);
-    }
-    /** Unsafe version of {@link #r}. */
+    public static float nrgba(long struct, int index) { return memGetFloat(struct + NVGColor.RGBA + check(index, 4) * 4); }
+    /** Unsafe version of {@link #r() r}. */
     public static float nr(long struct) { return memGetFloat(struct + NVGColor.R); }
-    /** Unsafe version of {@link #g}. */
+    /** Unsafe version of {@link #g() g}. */
     public static float ng(long struct) { return memGetFloat(struct + NVGColor.G); }
-    /** Unsafe version of {@link #b}. */
+    /** Unsafe version of {@link #b() b}. */
     public static float nb(long struct) { return memGetFloat(struct + NVGColor.B); }
-    /** Unsafe version of {@link #a}. */
+    /** Unsafe version of {@link #a() a}. */
     public static float na(long struct) { return memGetFloat(struct + NVGColor.A); }
 
     /** Unsafe version of {@link #rgba(FloatBuffer) rgba}. */
     public static void nrgba(long struct, FloatBuffer value) {
-        if (CHECKS) { checkGT(value, 4); }
+        if (CHECKS) {
+            checkGT(value, 4);
+        }
         memCopy(memAddress(value), struct + NVGColor.RGBA, value.remaining() * 4);
     }
     /** Unsafe version of {@link #rgba(int, float) rgba}. */
-    public static void nrgba(long struct, int index, float value) {
-        memPutFloat(struct + NVGColor.RGBA + check(index, 4) * 4, value);
-    }
+    public static void nrgba(long struct, int index, float value) { memPutFloat(struct + NVGColor.RGBA + check(index, 4) * 4, value); }
     /** Unsafe version of {@link #r(float) r}. */
     public static void nr(long struct, float value) { memPutFloat(struct + NVGColor.R, value); }
     /** Unsafe version of {@link #g(float) g}. */
@@ -319,8 +335,7 @@ public class NVGColor extends Struct<NVGColor> implements NativeResource {
         }
 
         /** @return a {@link FloatBuffer} view of the {@code rgba} field. */
-        @NativeType("float[4]")
-        public FloatBuffer rgba() { return NVGColor.nrgba(address()); }
+        public @NativeType("float[4]") FloatBuffer rgba() { return NVGColor.nrgba(address()); }
         /** @return the value at the specified index of the {@code rgba} field. */
         public float rgba(int index) { return NVGColor.nrgba(address(), index); }
         /** @return the value of the {@code r} field. */

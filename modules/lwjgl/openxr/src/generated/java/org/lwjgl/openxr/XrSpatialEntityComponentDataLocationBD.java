@@ -13,7 +13,6 @@ import org.lwjgl.*;
 import org.lwjgl.system.*;
 
 import static org.lwjgl.system.MemoryUtil.*;
-import static org.lwjgl.system.MemoryStack.*;
 
 /**
  * <pre><code>
@@ -40,7 +39,7 @@ public class XrSpatialEntityComponentDataLocationBD extends Struct<XrSpatialEnti
     static {
         XrSpaceLocation.createSafe(NULL);
 
-        Layout layout = __struct(
+        var layout = __struct(
             __member(4),
             __member(POINTER_SIZE),
             __member(XrSpaceLocation.SIZEOF, XrSpaceLocation.ALIGNOF)
@@ -70,18 +69,17 @@ public class XrSpatialEntityComponentDataLocationBD extends Struct<XrSpatialEnti
      * <p>The created instance holds a strong reference to the container object.</p>
      */
     public XrSpatialEntityComponentDataLocationBD(ByteBuffer container) {
-        super(memAddress(container), __checkContainer(container, SIZEOF));
+        __checkContainer(container, SIZEOF);
+        super(memAddress(container), container);
     }
 
     @Override
     public int sizeof() { return SIZEOF; }
 
     /** @return the value of the {@code type} field. */
-    @NativeType("XrStructureType")
-    public int type() { return ntype(address()); }
+    public @NativeType("XrStructureType") int type() { return ntype(address()); }
     /** @return the value of the {@code next} field. */
-    @NativeType("void *")
-    public long next() { return nnext(address()); }
+    public @NativeType("void *") long next() { return nnext(address()); }
     /** @return a {@link XrSpaceLocation} view of the {@code location} field. */
     public XrSpaceLocation location() { return nlocation(address()); }
 
@@ -105,7 +103,6 @@ public class XrSpatialEntityComponentDataLocationBD extends Struct<XrSpatialEnti
         type(type);
         next(next);
         location(location);
-
         return this;
     }
 
@@ -135,7 +132,7 @@ public class XrSpatialEntityComponentDataLocationBD extends Struct<XrSpatialEnti
 
     /** Returns a new {@code XrSpatialEntityComponentDataLocationBD} instance allocated with {@link BufferUtils}. */
     public static XrSpatialEntityComponentDataLocationBD create() {
-        ByteBuffer container = BufferUtils.createByteBuffer(SIZEOF);
+        var container = BufferUtils.createByteBuffer(SIZEOF);
         return new XrSpatialEntityComponentDataLocationBD(memAddress(container), container);
     }
 
@@ -173,7 +170,7 @@ public class XrSpatialEntityComponentDataLocationBD extends Struct<XrSpatialEnti
      * @param capacity the buffer capacity
      */
     public static XrSpatialEntityComponentDataLocationBD.Buffer create(int capacity) {
-        ByteBuffer container = __create(capacity, SIZEOF);
+        var container = __create(capacity, SIZEOF);
         return new Buffer(memAddress(container), container, -1, 0, capacity, capacity);
     }
 
@@ -232,11 +229,11 @@ public class XrSpatialEntityComponentDataLocationBD extends Struct<XrSpatialEnti
 
     // -----------------------------------
 
-    /** Unsafe version of {@link #type}. */
+    /** Unsafe version of {@link #type() type}. */
     public static int ntype(long struct) { return memGetInt(struct + XrSpatialEntityComponentDataLocationBD.TYPE); }
-    /** Unsafe version of {@link #next}. */
+    /** Unsafe version of {@link #next() next}. */
     public static long nnext(long struct) { return memGetAddress(struct + XrSpatialEntityComponentDataLocationBD.NEXT); }
-    /** Unsafe version of {@link #location}. */
+    /** Unsafe version of {@link #location() location}. */
     public static XrSpaceLocation nlocation(long struct) { return XrSpaceLocation.create(struct + XrSpatialEntityComponentDataLocationBD.LOCATION); }
 
     /** Unsafe version of {@link #type(int) type}. */
@@ -290,11 +287,9 @@ public class XrSpatialEntityComponentDataLocationBD extends Struct<XrSpatialEnti
         }
 
         /** @return the value of the {@code type} field. */
-        @NativeType("XrStructureType")
-        public int type() { return XrSpatialEntityComponentDataLocationBD.ntype(address()); }
+        public @NativeType("XrStructureType") int type() { return XrSpatialEntityComponentDataLocationBD.ntype(address()); }
         /** @return the value of the {@code next} field. */
-        @NativeType("void *")
-        public long next() { return XrSpatialEntityComponentDataLocationBD.nnext(address()); }
+        public @NativeType("void *") long next() { return XrSpatialEntityComponentDataLocationBD.nnext(address()); }
         /** @return a {@link XrSpaceLocation} view of the {@code location} field. */
         public XrSpaceLocation location() { return XrSpatialEntityComponentDataLocationBD.nlocation(address()); }
 

@@ -13,7 +13,6 @@ import org.lwjgl.*;
 import org.lwjgl.system.*;
 
 import static org.lwjgl.system.MemoryUtil.*;
-import static org.lwjgl.system.MemoryStack.*;
 
 /**
  * <pre>{@code
@@ -40,7 +39,7 @@ public class VkImageSubresourceLayers extends Struct<VkImageSubresourceLayers> i
         LAYERCOUNT;
 
     static {
-        Layout layout = __struct(
+        var layout = __struct(
             __member(4),
             __member(4),
             __member(4),
@@ -72,24 +71,21 @@ public class VkImageSubresourceLayers extends Struct<VkImageSubresourceLayers> i
      * <p>The created instance holds a strong reference to the container object.</p>
      */
     public VkImageSubresourceLayers(ByteBuffer container) {
-        super(memAddress(container), __checkContainer(container, SIZEOF));
+        __checkContainer(container, SIZEOF);
+        super(memAddress(container), container);
     }
 
     @Override
     public int sizeof() { return SIZEOF; }
 
     /** @return the value of the {@code aspectMask} field. */
-    @NativeType("VkImageAspectFlags")
-    public int aspectMask() { return naspectMask(address()); }
+    public @NativeType("VkImageAspectFlags") int aspectMask() { return naspectMask(address()); }
     /** @return the value of the {@code mipLevel} field. */
-    @NativeType("uint32_t")
-    public int mipLevel() { return nmipLevel(address()); }
+    public @NativeType("uint32_t") int mipLevel() { return nmipLevel(address()); }
     /** @return the value of the {@code baseArrayLayer} field. */
-    @NativeType("uint32_t")
-    public int baseArrayLayer() { return nbaseArrayLayer(address()); }
+    public @NativeType("uint32_t") int baseArrayLayer() { return nbaseArrayLayer(address()); }
     /** @return the value of the {@code layerCount} field. */
-    @NativeType("uint32_t")
-    public int layerCount() { return nlayerCount(address()); }
+    public @NativeType("uint32_t") int layerCount() { return nlayerCount(address()); }
 
     /** Sets the specified value to the {@code aspectMask} field. */
     public VkImageSubresourceLayers aspectMask(@NativeType("VkImageAspectFlags") int value) { naspectMask(address(), value); return this; }
@@ -111,7 +107,6 @@ public class VkImageSubresourceLayers extends Struct<VkImageSubresourceLayers> i
         mipLevel(mipLevel);
         baseArrayLayer(baseArrayLayer);
         layerCount(layerCount);
-
         return this;
     }
 
@@ -141,7 +136,7 @@ public class VkImageSubresourceLayers extends Struct<VkImageSubresourceLayers> i
 
     /** Returns a new {@code VkImageSubresourceLayers} instance allocated with {@link BufferUtils}. */
     public static VkImageSubresourceLayers create() {
-        ByteBuffer container = BufferUtils.createByteBuffer(SIZEOF);
+        var container = BufferUtils.createByteBuffer(SIZEOF);
         return new VkImageSubresourceLayers(memAddress(container), container);
     }
 
@@ -179,7 +174,7 @@ public class VkImageSubresourceLayers extends Struct<VkImageSubresourceLayers> i
      * @param capacity the buffer capacity
      */
     public static VkImageSubresourceLayers.Buffer create(int capacity) {
-        ByteBuffer container = __create(capacity, SIZEOF);
+        var container = __create(capacity, SIZEOF);
         return new Buffer(memAddress(container), container, -1, 0, capacity, capacity);
     }
 
@@ -238,13 +233,13 @@ public class VkImageSubresourceLayers extends Struct<VkImageSubresourceLayers> i
 
     // -----------------------------------
 
-    /** Unsafe version of {@link #aspectMask}. */
+    /** Unsafe version of {@link #aspectMask() aspectMask}. */
     public static int naspectMask(long struct) { return memGetInt(struct + VkImageSubresourceLayers.ASPECTMASK); }
-    /** Unsafe version of {@link #mipLevel}. */
+    /** Unsafe version of {@link #mipLevel() mipLevel}. */
     public static int nmipLevel(long struct) { return memGetInt(struct + VkImageSubresourceLayers.MIPLEVEL); }
-    /** Unsafe version of {@link #baseArrayLayer}. */
+    /** Unsafe version of {@link #baseArrayLayer() baseArrayLayer}. */
     public static int nbaseArrayLayer(long struct) { return memGetInt(struct + VkImageSubresourceLayers.BASEARRAYLAYER); }
-    /** Unsafe version of {@link #layerCount}. */
+    /** Unsafe version of {@link #layerCount() layerCount}. */
     public static int nlayerCount(long struct) { return memGetInt(struct + VkImageSubresourceLayers.LAYERCOUNT); }
 
     /** Unsafe version of {@link #aspectMask(int) aspectMask}. */
@@ -300,17 +295,13 @@ public class VkImageSubresourceLayers extends Struct<VkImageSubresourceLayers> i
         }
 
         /** @return the value of the {@code aspectMask} field. */
-        @NativeType("VkImageAspectFlags")
-        public int aspectMask() { return VkImageSubresourceLayers.naspectMask(address()); }
+        public @NativeType("VkImageAspectFlags") int aspectMask() { return VkImageSubresourceLayers.naspectMask(address()); }
         /** @return the value of the {@code mipLevel} field. */
-        @NativeType("uint32_t")
-        public int mipLevel() { return VkImageSubresourceLayers.nmipLevel(address()); }
+        public @NativeType("uint32_t") int mipLevel() { return VkImageSubresourceLayers.nmipLevel(address()); }
         /** @return the value of the {@code baseArrayLayer} field. */
-        @NativeType("uint32_t")
-        public int baseArrayLayer() { return VkImageSubresourceLayers.nbaseArrayLayer(address()); }
+        public @NativeType("uint32_t") int baseArrayLayer() { return VkImageSubresourceLayers.nbaseArrayLayer(address()); }
         /** @return the value of the {@code layerCount} field. */
-        @NativeType("uint32_t")
-        public int layerCount() { return VkImageSubresourceLayers.nlayerCount(address()); }
+        public @NativeType("uint32_t") int layerCount() { return VkImageSubresourceLayers.nlayerCount(address()); }
 
         /** Sets the specified value to the {@code aspectMask} field. */
         public VkImageSubresourceLayers.Buffer aspectMask(@NativeType("VkImageAspectFlags") int value) { VkImageSubresourceLayers.naspectMask(address(), value); return this; }

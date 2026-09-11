@@ -13,7 +13,6 @@ import org.lwjgl.*;
 import org.lwjgl.system.*;
 
 import static org.lwjgl.system.MemoryUtil.*;
-import static org.lwjgl.system.MemoryStack.*;
 
 /**
  * <pre>{@code
@@ -42,7 +41,7 @@ public class VkPhysicalDevice8BitStorageFeatures extends Struct<VkPhysicalDevice
         STORAGEPUSHCONSTANT8;
 
     static {
-        Layout layout = __struct(
+        var layout = __struct(
             __member(4),
             __member(POINTER_SIZE),
             __member(4),
@@ -76,27 +75,23 @@ public class VkPhysicalDevice8BitStorageFeatures extends Struct<VkPhysicalDevice
      * <p>The created instance holds a strong reference to the container object.</p>
      */
     public VkPhysicalDevice8BitStorageFeatures(ByteBuffer container) {
-        super(memAddress(container), __checkContainer(container, SIZEOF));
+        __checkContainer(container, SIZEOF);
+        super(memAddress(container), container);
     }
 
     @Override
     public int sizeof() { return SIZEOF; }
 
     /** @return the value of the {@code sType} field. */
-    @NativeType("VkStructureType")
-    public int sType() { return nsType(address()); }
+    public @NativeType("VkStructureType") int sType() { return nsType(address()); }
     /** @return the value of the {@code pNext} field. */
-    @NativeType("void *")
-    public long pNext() { return npNext(address()); }
+    public @NativeType("void *") long pNext() { return npNext(address()); }
     /** @return the value of the {@code storageBuffer8BitAccess} field. */
-    @NativeType("VkBool32")
-    public boolean storageBuffer8BitAccess() { return nstorageBuffer8BitAccess(address()) != 0; }
+    public @NativeType("VkBool32") boolean storageBuffer8BitAccess() { return nstorageBuffer8BitAccess(address()) != 0; }
     /** @return the value of the {@code uniformAndStorageBuffer8BitAccess} field. */
-    @NativeType("VkBool32")
-    public boolean uniformAndStorageBuffer8BitAccess() { return nuniformAndStorageBuffer8BitAccess(address()) != 0; }
+    public @NativeType("VkBool32") boolean uniformAndStorageBuffer8BitAccess() { return nuniformAndStorageBuffer8BitAccess(address()) != 0; }
     /** @return the value of the {@code storagePushConstant8} field. */
-    @NativeType("VkBool32")
-    public boolean storagePushConstant8() { return nstoragePushConstant8(address()) != 0; }
+    public @NativeType("VkBool32") boolean storagePushConstant8() { return nstoragePushConstant8(address()) != 0; }
 
     /** Sets the specified value to the {@code sType} field. */
     public VkPhysicalDevice8BitStorageFeatures sType(@NativeType("VkStructureType") int value) { nsType(address(), value); return this; }
@@ -124,7 +119,6 @@ public class VkPhysicalDevice8BitStorageFeatures extends Struct<VkPhysicalDevice
         storageBuffer8BitAccess(storageBuffer8BitAccess);
         uniformAndStorageBuffer8BitAccess(uniformAndStorageBuffer8BitAccess);
         storagePushConstant8(storagePushConstant8);
-
         return this;
     }
 
@@ -154,7 +148,7 @@ public class VkPhysicalDevice8BitStorageFeatures extends Struct<VkPhysicalDevice
 
     /** Returns a new {@code VkPhysicalDevice8BitStorageFeatures} instance allocated with {@link BufferUtils}. */
     public static VkPhysicalDevice8BitStorageFeatures create() {
-        ByteBuffer container = BufferUtils.createByteBuffer(SIZEOF);
+        var container = BufferUtils.createByteBuffer(SIZEOF);
         return new VkPhysicalDevice8BitStorageFeatures(memAddress(container), container);
     }
 
@@ -192,7 +186,7 @@ public class VkPhysicalDevice8BitStorageFeatures extends Struct<VkPhysicalDevice
      * @param capacity the buffer capacity
      */
     public static VkPhysicalDevice8BitStorageFeatures.Buffer create(int capacity) {
-        ByteBuffer container = __create(capacity, SIZEOF);
+        var container = __create(capacity, SIZEOF);
         return new Buffer(memAddress(container), container, -1, 0, capacity, capacity);
     }
 
@@ -251,15 +245,15 @@ public class VkPhysicalDevice8BitStorageFeatures extends Struct<VkPhysicalDevice
 
     // -----------------------------------
 
-    /** Unsafe version of {@link #sType}. */
+    /** Unsafe version of {@link #sType() sType}. */
     public static int nsType(long struct) { return memGetInt(struct + VkPhysicalDevice8BitStorageFeatures.STYPE); }
-    /** Unsafe version of {@link #pNext}. */
+    /** Unsafe version of {@link #pNext() pNext}. */
     public static long npNext(long struct) { return memGetAddress(struct + VkPhysicalDevice8BitStorageFeatures.PNEXT); }
-    /** Unsafe version of {@link #storageBuffer8BitAccess}. */
+    /** Unsafe version of {@link #storageBuffer8BitAccess() storageBuffer8BitAccess}. */
     public static int nstorageBuffer8BitAccess(long struct) { return memGetInt(struct + VkPhysicalDevice8BitStorageFeatures.STORAGEBUFFER8BITACCESS); }
-    /** Unsafe version of {@link #uniformAndStorageBuffer8BitAccess}. */
+    /** Unsafe version of {@link #uniformAndStorageBuffer8BitAccess() uniformAndStorageBuffer8BitAccess}. */
     public static int nuniformAndStorageBuffer8BitAccess(long struct) { return memGetInt(struct + VkPhysicalDevice8BitStorageFeatures.UNIFORMANDSTORAGEBUFFER8BITACCESS); }
-    /** Unsafe version of {@link #storagePushConstant8}. */
+    /** Unsafe version of {@link #storagePushConstant8() storagePushConstant8}. */
     public static int nstoragePushConstant8(long struct) { return memGetInt(struct + VkPhysicalDevice8BitStorageFeatures.STORAGEPUSHCONSTANT8); }
 
     /** Unsafe version of {@link #sType(int) sType}. */
@@ -317,20 +311,15 @@ public class VkPhysicalDevice8BitStorageFeatures extends Struct<VkPhysicalDevice
         }
 
         /** @return the value of the {@code sType} field. */
-        @NativeType("VkStructureType")
-        public int sType() { return VkPhysicalDevice8BitStorageFeatures.nsType(address()); }
+        public @NativeType("VkStructureType") int sType() { return VkPhysicalDevice8BitStorageFeatures.nsType(address()); }
         /** @return the value of the {@code pNext} field. */
-        @NativeType("void *")
-        public long pNext() { return VkPhysicalDevice8BitStorageFeatures.npNext(address()); }
+        public @NativeType("void *") long pNext() { return VkPhysicalDevice8BitStorageFeatures.npNext(address()); }
         /** @return the value of the {@code storageBuffer8BitAccess} field. */
-        @NativeType("VkBool32")
-        public boolean storageBuffer8BitAccess() { return VkPhysicalDevice8BitStorageFeatures.nstorageBuffer8BitAccess(address()) != 0; }
+        public @NativeType("VkBool32") boolean storageBuffer8BitAccess() { return VkPhysicalDevice8BitStorageFeatures.nstorageBuffer8BitAccess(address()) != 0; }
         /** @return the value of the {@code uniformAndStorageBuffer8BitAccess} field. */
-        @NativeType("VkBool32")
-        public boolean uniformAndStorageBuffer8BitAccess() { return VkPhysicalDevice8BitStorageFeatures.nuniformAndStorageBuffer8BitAccess(address()) != 0; }
+        public @NativeType("VkBool32") boolean uniformAndStorageBuffer8BitAccess() { return VkPhysicalDevice8BitStorageFeatures.nuniformAndStorageBuffer8BitAccess(address()) != 0; }
         /** @return the value of the {@code storagePushConstant8} field. */
-        @NativeType("VkBool32")
-        public boolean storagePushConstant8() { return VkPhysicalDevice8BitStorageFeatures.nstoragePushConstant8(address()) != 0; }
+        public @NativeType("VkBool32") boolean storagePushConstant8() { return VkPhysicalDevice8BitStorageFeatures.nstoragePushConstant8(address()) != 0; }
 
         /** Sets the specified value to the {@code sType} field. */
         public VkPhysicalDevice8BitStorageFeatures.Buffer sType(@NativeType("VkStructureType") int value) { VkPhysicalDevice8BitStorageFeatures.nsType(address(), value); return this; }

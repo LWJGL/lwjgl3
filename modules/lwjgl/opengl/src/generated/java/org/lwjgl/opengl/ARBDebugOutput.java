@@ -12,7 +12,6 @@ import java.nio.*;
 import org.lwjgl.system.*;
 
 import static org.lwjgl.system.Checks.*;
-import static org.lwjgl.system.JNI.*;
 import static org.lwjgl.system.MemoryStack.*;
 import static org.lwjgl.system.MemoryUtil.*;
 
@@ -63,15 +62,16 @@ public class ARBDebugOutput {
     public static native void nglDebugMessageControlARB(int source, int type, int severity, int count, long ids, boolean enabled);
 
     /** {@code void glDebugMessageControlARB(GLenum source, GLenum type, GLenum severity, GLsizei count, GLuint const * ids, GLboolean enabled)} */
-    public static void glDebugMessageControlARB(@NativeType("GLenum") int source, @NativeType("GLenum") int type, @NativeType("GLenum") int severity, @NativeType("GLuint const *") @Nullable IntBuffer ids, @NativeType("GLboolean") boolean enabled) {
+    public static void glDebugMessageControlARB(@NativeType("GLenum") int source, @NativeType("GLenum") int type, @NativeType("GLenum") int severity, @Nullable @NativeType("GLuint const *") IntBuffer ids, @NativeType("GLboolean") boolean enabled) {
         nglDebugMessageControlARB(source, type, severity, remainingSafe(ids), memAddressSafe(ids), enabled);
     }
 
     /** {@code void glDebugMessageControlARB(GLenum source, GLenum type, GLenum severity, GLsizei count, GLuint const * ids, GLboolean enabled)} */
     public static void glDebugMessageControlARB(@NativeType("GLenum") int source, @NativeType("GLenum") int type, @NativeType("GLenum") int severity, @NativeType("GLuint const *") int id, @NativeType("GLboolean") boolean enabled) {
-        MemoryStack stack = stackGet(); int stackPointer = stack.getPointer();
+        var stack = stackGet();
+        var stackPointer = stack.getPointer();
         try {
-            IntBuffer ids = stack.ints(id);
+            var ids = stack.ints(id);
             nglDebugMessageControlARB(source, type, severity, 1, memAddress(ids), enabled);
         } finally {
             stack.setPointer(stackPointer);
@@ -90,10 +90,11 @@ public class ARBDebugOutput {
 
     /** {@code void glDebugMessageInsertARB(GLenum source, GLenum type, GLuint id, GLenum severity, GLsizei length, GLchar const * buf)} */
     public static void glDebugMessageInsertARB(@NativeType("GLenum") int source, @NativeType("GLenum") int type, @NativeType("GLuint") int id, @NativeType("GLenum") int severity, @NativeType("GLchar const *") CharSequence buf) {
-        MemoryStack stack = stackGet(); int stackPointer = stack.getPointer();
+        var stack = stackGet();
+        var stackPointer = stack.getPointer();
         try {
-            int bufEncodedLength = stack.nUTF8(buf, false);
-            long bufEncoded = stack.getPointerAddress();
+            var bufEncodedLength = stack.nUTF8(buf, false);
+            var bufEncoded = stack.getPointerAddress();
             nglDebugMessageInsertARB(source, type, id, severity, bufEncodedLength, bufEncoded);
         } finally {
             stack.setPointer(stackPointer);
@@ -106,7 +107,7 @@ public class ARBDebugOutput {
     public static native void nglDebugMessageCallbackARB(long callback, long userParam);
 
     /** {@code void glDebugMessageCallbackARB(GLDEBUGPROCARB callback, void const * userParam)} */
-    public static void glDebugMessageCallbackARB(@NativeType("GLDEBUGPROCARB") @Nullable GLDebugMessageARBCallbackI callback, @NativeType("void const *") long userParam) {
+    public static void glDebugMessageCallbackARB(@Nullable @NativeType("GLDEBUGPROCARB") GLDebugMessageARBCallback callback, @NativeType("void const *") long userParam) {
         nglDebugMessageCallbackARB(memAddressSafe(callback), userParam);
     }
 
@@ -116,8 +117,7 @@ public class ARBDebugOutput {
     public static native int nglGetDebugMessageLogARB(int count, int bufSize, long sources, long types, long ids, long severities, long lengths, long messageLog);
 
     /** {@code GLuint glGetDebugMessageLogARB(GLuint count, GLsizei bufSize, GLenum * sources, GLenum * types, GLuint * ids, GLenum * severities, GLsizei * lengths, GLchar * messageLog)} */
-    @NativeType("GLuint")
-    public static int glGetDebugMessageLogARB(@NativeType("GLuint") int count, @NativeType("GLenum *") @Nullable IntBuffer sources, @NativeType("GLenum *") @Nullable IntBuffer types, @NativeType("GLuint *") @Nullable IntBuffer ids, @NativeType("GLenum *") @Nullable IntBuffer severities, @NativeType("GLsizei *") @Nullable IntBuffer lengths, @NativeType("GLchar *") @Nullable ByteBuffer messageLog) {
+    public static @NativeType("GLuint") int glGetDebugMessageLogARB(@NativeType("GLuint") int count, @Nullable @NativeType("GLenum *") IntBuffer sources, @Nullable @NativeType("GLenum *") IntBuffer types, @Nullable @NativeType("GLuint *") IntBuffer ids, @Nullable @NativeType("GLenum *") IntBuffer severities, @Nullable @NativeType("GLsizei *") IntBuffer lengths, @Nullable @NativeType("GLchar *") ByteBuffer messageLog) {
         if (CHECKS) {
             checkSafe(sources, count);
             checkSafe(types, count);
@@ -126,30 +126,6 @@ public class ARBDebugOutput {
             checkSafe(lengths, count);
         }
         return nglGetDebugMessageLogARB(count, remainingSafe(messageLog), memAddressSafe(sources), memAddressSafe(types), memAddressSafe(ids), memAddressSafe(severities), memAddressSafe(lengths), memAddressSafe(messageLog));
-    }
-
-    /** {@code void glDebugMessageControlARB(GLenum source, GLenum type, GLenum severity, GLsizei count, GLuint const * ids, GLboolean enabled)} */
-    public static void glDebugMessageControlARB(@NativeType("GLenum") int source, @NativeType("GLenum") int type, @NativeType("GLenum") int severity, @NativeType("GLuint const *") int @Nullable [] ids, @NativeType("GLboolean") boolean enabled) {
-        long __functionAddress = GL.getICD().glDebugMessageControlARB;
-        if (CHECKS) {
-            check(__functionAddress);
-        }
-        callPV(source, type, severity, lengthSafe(ids), ids, enabled, __functionAddress);
-    }
-
-    /** {@code GLuint glGetDebugMessageLogARB(GLuint count, GLsizei bufSize, GLenum * sources, GLenum * types, GLuint * ids, GLenum * severities, GLsizei * lengths, GLchar * messageLog)} */
-    @NativeType("GLuint")
-    public static int glGetDebugMessageLogARB(@NativeType("GLuint") int count, @NativeType("GLenum *") int @Nullable [] sources, @NativeType("GLenum *") int @Nullable [] types, @NativeType("GLuint *") int @Nullable [] ids, @NativeType("GLenum *") int @Nullable [] severities, @NativeType("GLsizei *") int @Nullable [] lengths, @NativeType("GLchar *") @Nullable ByteBuffer messageLog) {
-        long __functionAddress = GL.getICD().glGetDebugMessageLogARB;
-        if (CHECKS) {
-            check(__functionAddress);
-            checkSafe(sources, count);
-            checkSafe(types, count);
-            checkSafe(ids, count);
-            checkSafe(severities, count);
-            checkSafe(lengths, count);
-        }
-        return callPPPPPPI(count, remainingSafe(messageLog), sources, types, ids, severities, lengths, memAddressSafe(messageLog), __functionAddress);
     }
 
 }

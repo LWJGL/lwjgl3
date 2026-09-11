@@ -7,17 +7,26 @@ package org.lwjgl.egl;
 
 import org.jspecify.annotations.*;
 
+import java.lang.foreign.*;
 import java.nio.*;
 
 import org.lwjgl.*;
-
 import org.lwjgl.system.*;
+import org.lwjgl.system.ffm.*;
 
 import static org.lwjgl.system.Checks.*;
-import static org.lwjgl.system.JNI.*;
 import static org.lwjgl.system.MemoryUtil.*;
+import static org.lwjgl.system.ffm.FFM.*;
 
 public class EXTSurfaceCompression {
+
+    public static final Binding $ = ffmGenerate(Binding.class, EGL.LIBRARY_CONFIG);
+
+    @FFMFunctionAddress
+    @FFMPrefix("egl")
+    public interface Binding {
+        @FFMBooleanInt boolean QuerySupportedCompressionRatesEXT(MemorySegment __functionAddress, @FFMPointer long dpy, @FFMPointer long config, @FFMNullable @FFMPointer long attrib_list, @FFMNullable @FFMPointer long rates, int rate_size, @FFMPointer long num_rates);
+    }
 
     public static final int
         EGL_SURFACE_COMPRESSION_EXT        = 0x34B0,
@@ -48,37 +57,17 @@ public class EXTSurfaceCompression {
 
     /** {@code EGLBoolean eglQuerySupportedCompressionRatesEXT(EGLDisplay dpy, EGLConfig config, EGLAttrib const * attrib_list, EGLint * rates, EGLint rate_size, EGLint * num_rates)} */
     public static int neglQuerySupportedCompressionRatesEXT(long dpy, long config, long attrib_list, long rates, int rate_size, long num_rates) {
-        long __functionAddress = EGL.getCapabilities().eglQuerySupportedCompressionRatesEXT;
-        if (CHECKS) {
-            check(__functionAddress);
-            check(dpy);
-            check(config);
-        }
-        return callPPPPPI(dpy, config, attrib_list, rates, rate_size, num_rates, __functionAddress);
+        var __functionAddress = EGL.getCapabilities().eglQuerySupportedCompressionRatesEXT;
+        return $.QuerySupportedCompressionRatesEXT(__functionAddress, dpy, config, attrib_list, rates, rate_size, num_rates) ? 1 : 0;
     }
 
     /** {@code EGLBoolean eglQuerySupportedCompressionRatesEXT(EGLDisplay dpy, EGLConfig config, EGLAttrib const * attrib_list, EGLint * rates, EGLint rate_size, EGLint * num_rates)} */
-    @NativeType("EGLBoolean")
-    public static boolean eglQuerySupportedCompressionRatesEXT(@NativeType("EGLDisplay") long dpy, @NativeType("EGLConfig") long config, @NativeType("EGLAttrib const *") @Nullable PointerBuffer attrib_list, @NativeType("EGLint *") @Nullable IntBuffer rates, @NativeType("EGLint *") IntBuffer num_rates) {
+    public static @NativeType("EGLBoolean") boolean eglQuerySupportedCompressionRatesEXT(@NativeType("EGLDisplay") long dpy, @NativeType("EGLConfig") long config, @Nullable @NativeType("EGLAttrib const *") PointerBuffer attrib_list, @Nullable @NativeType("EGLint *") IntBuffer rates, @NativeType("EGLint *") IntBuffer num_rates) {
         if (CHECKS) {
             checkNTSafe(attrib_list, EGL10.EGL_NONE);
             check(num_rates, 1);
         }
         return neglQuerySupportedCompressionRatesEXT(dpy, config, memAddressSafe(attrib_list), memAddressSafe(rates), remainingSafe(rates), memAddress(num_rates)) != 0;
-    }
-
-    /** {@code EGLBoolean eglQuerySupportedCompressionRatesEXT(EGLDisplay dpy, EGLConfig config, EGLAttrib const * attrib_list, EGLint * rates, EGLint rate_size, EGLint * num_rates)} */
-    @NativeType("EGLBoolean")
-    public static boolean eglQuerySupportedCompressionRatesEXT(@NativeType("EGLDisplay") long dpy, @NativeType("EGLConfig") long config, @NativeType("EGLAttrib const *") @Nullable PointerBuffer attrib_list, @NativeType("EGLint *") int @Nullable [] rates, @NativeType("EGLint *") int[] num_rates) {
-        long __functionAddress = EGL.getCapabilities().eglQuerySupportedCompressionRatesEXT;
-        if (CHECKS) {
-            check(__functionAddress);
-            check(dpy);
-            check(config);
-            checkNTSafe(attrib_list, EGL10.EGL_NONE);
-            check(num_rates, 1);
-        }
-        return callPPPPPI(dpy, config, memAddressSafe(attrib_list), rates, lengthSafe(rates), num_rates, __functionAddress) != 0;
     }
 
 }

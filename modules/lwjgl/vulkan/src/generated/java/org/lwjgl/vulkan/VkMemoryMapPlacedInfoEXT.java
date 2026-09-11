@@ -13,7 +13,6 @@ import org.lwjgl.*;
 import org.lwjgl.system.*;
 
 import static org.lwjgl.system.MemoryUtil.*;
-import static org.lwjgl.system.MemoryStack.*;
 
 /**
  * <pre>{@code
@@ -38,7 +37,7 @@ public class VkMemoryMapPlacedInfoEXT extends Struct<VkMemoryMapPlacedInfoEXT> i
         PPLACEDADDRESS;
 
     static {
-        Layout layout = __struct(
+        var layout = __struct(
             __member(4),
             __member(POINTER_SIZE),
             __member(POINTER_SIZE)
@@ -68,21 +67,19 @@ public class VkMemoryMapPlacedInfoEXT extends Struct<VkMemoryMapPlacedInfoEXT> i
      * <p>The created instance holds a strong reference to the container object.</p>
      */
     public VkMemoryMapPlacedInfoEXT(ByteBuffer container) {
-        super(memAddress(container), __checkContainer(container, SIZEOF));
+        __checkContainer(container, SIZEOF);
+        super(memAddress(container), container);
     }
 
     @Override
     public int sizeof() { return SIZEOF; }
 
     /** @return the value of the {@code sType} field. */
-    @NativeType("VkStructureType")
-    public int sType() { return nsType(address()); }
+    public @NativeType("VkStructureType") int sType() { return nsType(address()); }
     /** @return the value of the {@code pNext} field. */
-    @NativeType("void const *")
-    public long pNext() { return npNext(address()); }
+    public @NativeType("void const *") long pNext() { return npNext(address()); }
     /** @return the value of the {@code pPlacedAddress} field. */
-    @NativeType("void *")
-    public long pPlacedAddress() { return npPlacedAddress(address()); }
+    public @NativeType("void *") long pPlacedAddress() { return npPlacedAddress(address()); }
 
     /** Sets the specified value to the {@code sType} field. */
     public VkMemoryMapPlacedInfoEXT sType(@NativeType("VkStructureType") int value) { nsType(address(), value); return this; }
@@ -102,7 +99,6 @@ public class VkMemoryMapPlacedInfoEXT extends Struct<VkMemoryMapPlacedInfoEXT> i
         sType(sType);
         pNext(pNext);
         pPlacedAddress(pPlacedAddress);
-
         return this;
     }
 
@@ -132,7 +128,7 @@ public class VkMemoryMapPlacedInfoEXT extends Struct<VkMemoryMapPlacedInfoEXT> i
 
     /** Returns a new {@code VkMemoryMapPlacedInfoEXT} instance allocated with {@link BufferUtils}. */
     public static VkMemoryMapPlacedInfoEXT create() {
-        ByteBuffer container = BufferUtils.createByteBuffer(SIZEOF);
+        var container = BufferUtils.createByteBuffer(SIZEOF);
         return new VkMemoryMapPlacedInfoEXT(memAddress(container), container);
     }
 
@@ -170,7 +166,7 @@ public class VkMemoryMapPlacedInfoEXT extends Struct<VkMemoryMapPlacedInfoEXT> i
      * @param capacity the buffer capacity
      */
     public static VkMemoryMapPlacedInfoEXT.Buffer create(int capacity) {
-        ByteBuffer container = __create(capacity, SIZEOF);
+        var container = __create(capacity, SIZEOF);
         return new Buffer(memAddress(container), container, -1, 0, capacity, capacity);
     }
 
@@ -229,11 +225,11 @@ public class VkMemoryMapPlacedInfoEXT extends Struct<VkMemoryMapPlacedInfoEXT> i
 
     // -----------------------------------
 
-    /** Unsafe version of {@link #sType}. */
+    /** Unsafe version of {@link #sType() sType}. */
     public static int nsType(long struct) { return memGetInt(struct + VkMemoryMapPlacedInfoEXT.STYPE); }
-    /** Unsafe version of {@link #pNext}. */
+    /** Unsafe version of {@link #pNext() pNext}. */
     public static long npNext(long struct) { return memGetAddress(struct + VkMemoryMapPlacedInfoEXT.PNEXT); }
-    /** Unsafe version of {@link #pPlacedAddress}. */
+    /** Unsafe version of {@link #pPlacedAddress() pPlacedAddress}. */
     public static long npPlacedAddress(long struct) { return memGetAddress(struct + VkMemoryMapPlacedInfoEXT.PPLACEDADDRESS); }
 
     /** Unsafe version of {@link #sType(int) sType}. */
@@ -287,14 +283,11 @@ public class VkMemoryMapPlacedInfoEXT extends Struct<VkMemoryMapPlacedInfoEXT> i
         }
 
         /** @return the value of the {@code sType} field. */
-        @NativeType("VkStructureType")
-        public int sType() { return VkMemoryMapPlacedInfoEXT.nsType(address()); }
+        public @NativeType("VkStructureType") int sType() { return VkMemoryMapPlacedInfoEXT.nsType(address()); }
         /** @return the value of the {@code pNext} field. */
-        @NativeType("void const *")
-        public long pNext() { return VkMemoryMapPlacedInfoEXT.npNext(address()); }
+        public @NativeType("void const *") long pNext() { return VkMemoryMapPlacedInfoEXT.npNext(address()); }
         /** @return the value of the {@code pPlacedAddress} field. */
-        @NativeType("void *")
-        public long pPlacedAddress() { return VkMemoryMapPlacedInfoEXT.npPlacedAddress(address()); }
+        public @NativeType("void *") long pPlacedAddress() { return VkMemoryMapPlacedInfoEXT.npPlacedAddress(address()); }
 
         /** Sets the specified value to the {@code sType} field. */
         public VkMemoryMapPlacedInfoEXT.Buffer sType(@NativeType("VkStructureType") int value) { VkMemoryMapPlacedInfoEXT.nsType(address(), value); return this; }

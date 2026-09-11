@@ -12,11 +12,9 @@ import java.nio.*;
 import org.lwjgl.*;
 import org.lwjgl.system.*;
 
+import static org.lwjgl.openxr.METAFoveationEyeTracked.*;
 import static org.lwjgl.system.Checks.*;
 import static org.lwjgl.system.MemoryUtil.*;
-import static org.lwjgl.system.MemoryStack.*;
-
-import static org.lwjgl.openxr.METAFoveationEyeTracked.*;
 
 /**
  * <pre><code>
@@ -45,7 +43,7 @@ public class XrFoveationEyeTrackedStateMETA extends Struct<XrFoveationEyeTracked
     static {
         XrVector2f.createSafe(NULL);
 
-        Layout layout = __struct(
+        var layout = __struct(
             __member(4),
             __member(POINTER_SIZE),
             __array(XrVector2f.SIZEOF, XrVector2f.ALIGNOF, XR_FOVEATION_CENTER_SIZE_META),
@@ -77,26 +75,23 @@ public class XrFoveationEyeTrackedStateMETA extends Struct<XrFoveationEyeTracked
      * <p>The created instance holds a strong reference to the container object.</p>
      */
     public XrFoveationEyeTrackedStateMETA(ByteBuffer container) {
-        super(memAddress(container), __checkContainer(container, SIZEOF));
+        __checkContainer(container, SIZEOF);
+        super(memAddress(container), container);
     }
 
     @Override
     public int sizeof() { return SIZEOF; }
 
     /** @return the value of the {@code type} field. */
-    @NativeType("XrStructureType")
-    public int type() { return ntype(address()); }
+    public @NativeType("XrStructureType") int type() { return ntype(address()); }
     /** @return the value of the {@code next} field. */
-    @NativeType("void *")
-    public long next() { return nnext(address()); }
+    public @NativeType("void *") long next() { return nnext(address()); }
     /** @return a {@link XrVector2f}.Buffer view of the {@code foveationCenter} field. */
-    @NativeType("XrVector2f[XR_FOVEATION_CENTER_SIZE_META]")
-    public XrVector2f.Buffer foveationCenter() { return nfoveationCenter(address()); }
+    public @NativeType("XrVector2f[XR_FOVEATION_CENTER_SIZE_META]") XrVector2f.Buffer foveationCenter() { return nfoveationCenter(address()); }
     /** @return a {@link XrVector2f} view of the struct at the specified index of the {@code foveationCenter} field. */
     public XrVector2f foveationCenter(int index) { return nfoveationCenter(address(), index); }
     /** @return the value of the {@code flags} field. */
-    @NativeType("XrFoveationEyeTrackedStateFlagsMETA")
-    public long flags() { return nflags(address()); }
+    public @NativeType("XrFoveationEyeTrackedStateFlagsMETA") long flags() { return nflags(address()); }
 
     /** Sets the specified value to the {@code type} field. */
     public XrFoveationEyeTrackedStateMETA type(@NativeType("XrStructureType") int value) { ntype(address(), value); return this; }
@@ -112,7 +107,6 @@ public class XrFoveationEyeTrackedStateMETA extends Struct<XrFoveationEyeTracked
     ) {
         type(type);
         next(next);
-
         return this;
     }
 
@@ -142,7 +136,7 @@ public class XrFoveationEyeTrackedStateMETA extends Struct<XrFoveationEyeTracked
 
     /** Returns a new {@code XrFoveationEyeTrackedStateMETA} instance allocated with {@link BufferUtils}. */
     public static XrFoveationEyeTrackedStateMETA create() {
-        ByteBuffer container = BufferUtils.createByteBuffer(SIZEOF);
+        var container = BufferUtils.createByteBuffer(SIZEOF);
         return new XrFoveationEyeTrackedStateMETA(memAddress(container), container);
     }
 
@@ -180,7 +174,7 @@ public class XrFoveationEyeTrackedStateMETA extends Struct<XrFoveationEyeTracked
      * @param capacity the buffer capacity
      */
     public static XrFoveationEyeTrackedStateMETA.Buffer create(int capacity) {
-        ByteBuffer container = __create(capacity, SIZEOF);
+        var container = __create(capacity, SIZEOF);
         return new Buffer(memAddress(container), container, -1, 0, capacity, capacity);
     }
 
@@ -239,17 +233,15 @@ public class XrFoveationEyeTrackedStateMETA extends Struct<XrFoveationEyeTracked
 
     // -----------------------------------
 
-    /** Unsafe version of {@link #type}. */
+    /** Unsafe version of {@link #type() type}. */
     public static int ntype(long struct) { return memGetInt(struct + XrFoveationEyeTrackedStateMETA.TYPE); }
-    /** Unsafe version of {@link #next}. */
+    /** Unsafe version of {@link #next() next}. */
     public static long nnext(long struct) { return memGetAddress(struct + XrFoveationEyeTrackedStateMETA.NEXT); }
-    /** Unsafe version of {@link #foveationCenter}. */
+    /** Unsafe version of {@link #foveationCenter() foveationCenter}. */
     public static XrVector2f.Buffer nfoveationCenter(long struct) { return XrVector2f.create(struct + XrFoveationEyeTrackedStateMETA.FOVEATIONCENTER, XR_FOVEATION_CENTER_SIZE_META); }
     /** Unsafe version of {@link #foveationCenter(int) foveationCenter}. */
-    public static XrVector2f nfoveationCenter(long struct, int index) {
-        return XrVector2f.create(struct + XrFoveationEyeTrackedStateMETA.FOVEATIONCENTER + check(index, XR_FOVEATION_CENTER_SIZE_META) * XrVector2f.SIZEOF);
-    }
-    /** Unsafe version of {@link #flags}. */
+    public static XrVector2f nfoveationCenter(long struct, int index) { return XrVector2f.create(struct + XrFoveationEyeTrackedStateMETA.FOVEATIONCENTER + check(index, XR_FOVEATION_CENTER_SIZE_META) * XrVector2f.SIZEOF); }
+    /** Unsafe version of {@link #flags() flags}. */
     public static long nflags(long struct) { return memGetLong(struct + XrFoveationEyeTrackedStateMETA.FLAGS); }
 
     /** Unsafe version of {@link #type(int) type}. */
@@ -301,19 +293,15 @@ public class XrFoveationEyeTrackedStateMETA extends Struct<XrFoveationEyeTracked
         }
 
         /** @return the value of the {@code type} field. */
-        @NativeType("XrStructureType")
-        public int type() { return XrFoveationEyeTrackedStateMETA.ntype(address()); }
+        public @NativeType("XrStructureType") int type() { return XrFoveationEyeTrackedStateMETA.ntype(address()); }
         /** @return the value of the {@code next} field. */
-        @NativeType("void *")
-        public long next() { return XrFoveationEyeTrackedStateMETA.nnext(address()); }
+        public @NativeType("void *") long next() { return XrFoveationEyeTrackedStateMETA.nnext(address()); }
         /** @return a {@link XrVector2f}.Buffer view of the {@code foveationCenter} field. */
-        @NativeType("XrVector2f[XR_FOVEATION_CENTER_SIZE_META]")
-        public XrVector2f.Buffer foveationCenter() { return XrFoveationEyeTrackedStateMETA.nfoveationCenter(address()); }
+        public @NativeType("XrVector2f[XR_FOVEATION_CENTER_SIZE_META]") XrVector2f.Buffer foveationCenter() { return XrFoveationEyeTrackedStateMETA.nfoveationCenter(address()); }
         /** @return a {@link XrVector2f} view of the struct at the specified index of the {@code foveationCenter} field. */
         public XrVector2f foveationCenter(int index) { return XrFoveationEyeTrackedStateMETA.nfoveationCenter(address(), index); }
         /** @return the value of the {@code flags} field. */
-        @NativeType("XrFoveationEyeTrackedStateFlagsMETA")
-        public long flags() { return XrFoveationEyeTrackedStateMETA.nflags(address()); }
+        public @NativeType("XrFoveationEyeTrackedStateFlagsMETA") long flags() { return XrFoveationEyeTrackedStateMETA.nflags(address()); }
 
         /** Sets the specified value to the {@code type} field. */
         public XrFoveationEyeTrackedStateMETA.Buffer type(@NativeType("XrStructureType") int value) { XrFoveationEyeTrackedStateMETA.ntype(address(), value); return this; }

@@ -14,7 +14,6 @@ import org.lwjgl.system.*;
 
 import static org.lwjgl.system.Checks.*;
 import static org.lwjgl.system.MemoryUtil.*;
-import static org.lwjgl.system.MemoryStack.*;
 
 /**
  * <pre>{@code
@@ -47,7 +46,7 @@ public class XrHapticPcmVibrationFB extends Struct<XrHapticPcmVibrationFB> imple
         SAMPLESCONSUMED;
 
     static {
-        Layout layout = __struct(
+        var layout = __struct(
             __member(4),
             __member(POINTER_SIZE),
             __member(4),
@@ -85,32 +84,27 @@ public class XrHapticPcmVibrationFB extends Struct<XrHapticPcmVibrationFB> imple
      * <p>The created instance holds a strong reference to the container object.</p>
      */
     public XrHapticPcmVibrationFB(ByteBuffer container) {
-        super(memAddress(container), __checkContainer(container, SIZEOF));
+        __checkContainer(container, SIZEOF);
+        super(memAddress(container), container);
     }
 
     @Override
     public int sizeof() { return SIZEOF; }
 
     /** @return the value of the {@code type} field. */
-    @NativeType("XrStructureType")
-    public int type() { return ntype(address()); }
+    public @NativeType("XrStructureType") int type() { return ntype(address()); }
     /** @return the value of the {@code next} field. */
-    @NativeType("void const *")
-    public long next() { return nnext(address()); }
+    public @NativeType("void const *") long next() { return nnext(address()); }
     /** @return the value of the {@code bufferSize} field. */
-    @NativeType("uint32_t")
-    public int bufferSize() { return nbufferSize(address()); }
+    public @NativeType("uint32_t") int bufferSize() { return nbufferSize(address()); }
     /** @return a {@link FloatBuffer} view of the data pointed to by the {@code buffer} field. */
-    @NativeType("float const *")
-    public FloatBuffer buffer() { return nbuffer(address()); }
+    public @NativeType("float const *") FloatBuffer buffer() { return nbuffer(address()); }
     /** @return the value of the {@code sampleRate} field. */
     public float sampleRate() { return nsampleRate(address()); }
     /** @return the value of the {@code append} field. */
-    @NativeType("XrBool32")
-    public boolean append() { return nappend(address()) != 0; }
+    public @NativeType("XrBool32") boolean append() { return nappend(address()) != 0; }
     /** @return a {@link IntBuffer} view of the data pointed to by the {@code samplesConsumed} field. */
-    @NativeType("uint32_t *")
-    public IntBuffer samplesConsumed(int capacity) { return nsamplesConsumed(address(), capacity); }
+    public @NativeType("uint32_t *") IntBuffer samplesConsumed(int capacity) { return nsamplesConsumed(address(), capacity); }
 
     /** Sets the specified value to the {@code type} field. */
     public XrHapticPcmVibrationFB type(@NativeType("XrStructureType") int value) { ntype(address(), value); return this; }
@@ -142,7 +136,6 @@ public class XrHapticPcmVibrationFB extends Struct<XrHapticPcmVibrationFB> imple
         sampleRate(sampleRate);
         append(append);
         samplesConsumed(samplesConsumed);
-
         return this;
     }
 
@@ -172,7 +165,7 @@ public class XrHapticPcmVibrationFB extends Struct<XrHapticPcmVibrationFB> imple
 
     /** Returns a new {@code XrHapticPcmVibrationFB} instance allocated with {@link BufferUtils}. */
     public static XrHapticPcmVibrationFB create() {
-        ByteBuffer container = BufferUtils.createByteBuffer(SIZEOF);
+        var container = BufferUtils.createByteBuffer(SIZEOF);
         return new XrHapticPcmVibrationFB(memAddress(container), container);
     }
 
@@ -215,7 +208,7 @@ public class XrHapticPcmVibrationFB extends Struct<XrHapticPcmVibrationFB> imple
      * @param capacity the buffer capacity
      */
     public static XrHapticPcmVibrationFB.Buffer create(int capacity) {
-        ByteBuffer container = __create(capacity, SIZEOF);
+        var container = __create(capacity, SIZEOF);
         return new Buffer(memAddress(container), container, -1, 0, capacity, capacity);
     }
 
@@ -279,17 +272,17 @@ public class XrHapticPcmVibrationFB extends Struct<XrHapticPcmVibrationFB> imple
 
     // -----------------------------------
 
-    /** Unsafe version of {@link #type}. */
+    /** Unsafe version of {@link #type() type}. */
     public static int ntype(long struct) { return memGetInt(struct + XrHapticPcmVibrationFB.TYPE); }
-    /** Unsafe version of {@link #next}. */
+    /** Unsafe version of {@link #next() next}. */
     public static long nnext(long struct) { return memGetAddress(struct + XrHapticPcmVibrationFB.NEXT); }
-    /** Unsafe version of {@link #bufferSize}. */
+    /** Unsafe version of {@link #bufferSize() bufferSize}. */
     public static int nbufferSize(long struct) { return memGetInt(struct + XrHapticPcmVibrationFB.BUFFERSIZE); }
     /** Unsafe version of {@link #buffer() buffer}. */
     public static FloatBuffer nbuffer(long struct) { return memFloatBuffer(memGetAddress(struct + XrHapticPcmVibrationFB.BUFFER), nbufferSize(struct)); }
-    /** Unsafe version of {@link #sampleRate}. */
+    /** Unsafe version of {@link #sampleRate() sampleRate}. */
     public static float nsampleRate(long struct) { return memGetFloat(struct + XrHapticPcmVibrationFB.SAMPLERATE); }
-    /** Unsafe version of {@link #append}. */
+    /** Unsafe version of {@link #append() append}. */
     public static int nappend(long struct) { return memGetInt(struct + XrHapticPcmVibrationFB.APPEND); }
     /** Unsafe version of {@link #samplesConsumed(int) samplesConsumed}. */
     public static IntBuffer nsamplesConsumed(long struct, int capacity) { return memIntBuffer(memGetAddress(struct + XrHapticPcmVibrationFB.SAMPLESCONSUMED), capacity); }
@@ -301,7 +294,10 @@ public class XrHapticPcmVibrationFB extends Struct<XrHapticPcmVibrationFB> imple
     /** Sets the specified value to the {@code bufferSize} field of the specified {@code struct}. */
     public static void nbufferSize(long struct, int value) { memPutInt(struct + XrHapticPcmVibrationFB.BUFFERSIZE, value); }
     /** Unsafe version of {@link #buffer(FloatBuffer) buffer}. */
-    public static void nbuffer(long struct, FloatBuffer value) { memPutAddress(struct + XrHapticPcmVibrationFB.BUFFER, memAddress(value)); nbufferSize(struct, value.remaining()); }
+    public static void nbuffer(long struct, FloatBuffer value) {
+        memPutAddress(struct + XrHapticPcmVibrationFB.BUFFER, memAddress(value));
+        nbufferSize(struct, value.remaining());
+    }
     /** Unsafe version of {@link #sampleRate(float) sampleRate}. */
     public static void nsampleRate(long struct, float value) { memPutFloat(struct + XrHapticPcmVibrationFB.SAMPLERATE, value); }
     /** Unsafe version of {@link #append(boolean) append}. */
@@ -363,25 +359,19 @@ public class XrHapticPcmVibrationFB extends Struct<XrHapticPcmVibrationFB> imple
         }
 
         /** @return the value of the {@code type} field. */
-        @NativeType("XrStructureType")
-        public int type() { return XrHapticPcmVibrationFB.ntype(address()); }
+        public @NativeType("XrStructureType") int type() { return XrHapticPcmVibrationFB.ntype(address()); }
         /** @return the value of the {@code next} field. */
-        @NativeType("void const *")
-        public long next() { return XrHapticPcmVibrationFB.nnext(address()); }
+        public @NativeType("void const *") long next() { return XrHapticPcmVibrationFB.nnext(address()); }
         /** @return the value of the {@code bufferSize} field. */
-        @NativeType("uint32_t")
-        public int bufferSize() { return XrHapticPcmVibrationFB.nbufferSize(address()); }
+        public @NativeType("uint32_t") int bufferSize() { return XrHapticPcmVibrationFB.nbufferSize(address()); }
         /** @return a {@link FloatBuffer} view of the data pointed to by the {@code buffer} field. */
-        @NativeType("float const *")
-        public FloatBuffer buffer() { return XrHapticPcmVibrationFB.nbuffer(address()); }
+        public @NativeType("float const *") FloatBuffer buffer() { return XrHapticPcmVibrationFB.nbuffer(address()); }
         /** @return the value of the {@code sampleRate} field. */
         public float sampleRate() { return XrHapticPcmVibrationFB.nsampleRate(address()); }
         /** @return the value of the {@code append} field. */
-        @NativeType("XrBool32")
-        public boolean append() { return XrHapticPcmVibrationFB.nappend(address()) != 0; }
+        public @NativeType("XrBool32") boolean append() { return XrHapticPcmVibrationFB.nappend(address()) != 0; }
         /** @return a {@link IntBuffer} view of the data pointed to by the {@code samplesConsumed} field. */
-        @NativeType("uint32_t *")
-        public IntBuffer samplesConsumed(int capacity) { return XrHapticPcmVibrationFB.nsamplesConsumed(address(), capacity); }
+        public @NativeType("uint32_t *") IntBuffer samplesConsumed(int capacity) { return XrHapticPcmVibrationFB.nsamplesConsumed(address(), capacity); }
 
         /** Sets the specified value to the {@code type} field. */
         public XrHapticPcmVibrationFB.Buffer type(@NativeType("XrStructureType") int value) { XrHapticPcmVibrationFB.ntype(address(), value); return this; }

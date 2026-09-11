@@ -13,7 +13,6 @@ import org.lwjgl.*;
 import org.lwjgl.system.*;
 
 import static org.lwjgl.system.MemoryUtil.*;
-import static org.lwjgl.system.MemoryStack.*;
 
 /**
  * <pre>{@code
@@ -38,7 +37,7 @@ public class VkPhysicalDeviceShader64BitIndexingFeaturesEXT extends Struct<VkPhy
         SHADER64BITINDEXING;
 
     static {
-        Layout layout = __struct(
+        var layout = __struct(
             __member(4),
             __member(POINTER_SIZE),
             __member(4)
@@ -68,21 +67,19 @@ public class VkPhysicalDeviceShader64BitIndexingFeaturesEXT extends Struct<VkPhy
      * <p>The created instance holds a strong reference to the container object.</p>
      */
     public VkPhysicalDeviceShader64BitIndexingFeaturesEXT(ByteBuffer container) {
-        super(memAddress(container), __checkContainer(container, SIZEOF));
+        __checkContainer(container, SIZEOF);
+        super(memAddress(container), container);
     }
 
     @Override
     public int sizeof() { return SIZEOF; }
 
     /** @return the value of the {@code sType} field. */
-    @NativeType("VkStructureType")
-    public int sType() { return nsType(address()); }
+    public @NativeType("VkStructureType") int sType() { return nsType(address()); }
     /** @return the value of the {@code pNext} field. */
-    @NativeType("void *")
-    public long pNext() { return npNext(address()); }
+    public @NativeType("void *") long pNext() { return npNext(address()); }
     /** @return the value of the {@code shader64BitIndexing} field. */
-    @NativeType("VkBool32")
-    public boolean shader64BitIndexing() { return nshader64BitIndexing(address()) != 0; }
+    public @NativeType("VkBool32") boolean shader64BitIndexing() { return nshader64BitIndexing(address()) != 0; }
 
     /** Sets the specified value to the {@code sType} field. */
     public VkPhysicalDeviceShader64BitIndexingFeaturesEXT sType(@NativeType("VkStructureType") int value) { nsType(address(), value); return this; }
@@ -102,7 +99,6 @@ public class VkPhysicalDeviceShader64BitIndexingFeaturesEXT extends Struct<VkPhy
         sType(sType);
         pNext(pNext);
         shader64BitIndexing(shader64BitIndexing);
-
         return this;
     }
 
@@ -132,7 +128,7 @@ public class VkPhysicalDeviceShader64BitIndexingFeaturesEXT extends Struct<VkPhy
 
     /** Returns a new {@code VkPhysicalDeviceShader64BitIndexingFeaturesEXT} instance allocated with {@link BufferUtils}. */
     public static VkPhysicalDeviceShader64BitIndexingFeaturesEXT create() {
-        ByteBuffer container = BufferUtils.createByteBuffer(SIZEOF);
+        var container = BufferUtils.createByteBuffer(SIZEOF);
         return new VkPhysicalDeviceShader64BitIndexingFeaturesEXT(memAddress(container), container);
     }
 
@@ -170,7 +166,7 @@ public class VkPhysicalDeviceShader64BitIndexingFeaturesEXT extends Struct<VkPhy
      * @param capacity the buffer capacity
      */
     public static VkPhysicalDeviceShader64BitIndexingFeaturesEXT.Buffer create(int capacity) {
-        ByteBuffer container = __create(capacity, SIZEOF);
+        var container = __create(capacity, SIZEOF);
         return new Buffer(memAddress(container), container, -1, 0, capacity, capacity);
     }
 
@@ -229,11 +225,11 @@ public class VkPhysicalDeviceShader64BitIndexingFeaturesEXT extends Struct<VkPhy
 
     // -----------------------------------
 
-    /** Unsafe version of {@link #sType}. */
+    /** Unsafe version of {@link #sType() sType}. */
     public static int nsType(long struct) { return memGetInt(struct + VkPhysicalDeviceShader64BitIndexingFeaturesEXT.STYPE); }
-    /** Unsafe version of {@link #pNext}. */
+    /** Unsafe version of {@link #pNext() pNext}. */
     public static long npNext(long struct) { return memGetAddress(struct + VkPhysicalDeviceShader64BitIndexingFeaturesEXT.PNEXT); }
-    /** Unsafe version of {@link #shader64BitIndexing}. */
+    /** Unsafe version of {@link #shader64BitIndexing() shader64BitIndexing}. */
     public static int nshader64BitIndexing(long struct) { return memGetInt(struct + VkPhysicalDeviceShader64BitIndexingFeaturesEXT.SHADER64BITINDEXING); }
 
     /** Unsafe version of {@link #sType(int) sType}. */
@@ -287,14 +283,11 @@ public class VkPhysicalDeviceShader64BitIndexingFeaturesEXT extends Struct<VkPhy
         }
 
         /** @return the value of the {@code sType} field. */
-        @NativeType("VkStructureType")
-        public int sType() { return VkPhysicalDeviceShader64BitIndexingFeaturesEXT.nsType(address()); }
+        public @NativeType("VkStructureType") int sType() { return VkPhysicalDeviceShader64BitIndexingFeaturesEXT.nsType(address()); }
         /** @return the value of the {@code pNext} field. */
-        @NativeType("void *")
-        public long pNext() { return VkPhysicalDeviceShader64BitIndexingFeaturesEXT.npNext(address()); }
+        public @NativeType("void *") long pNext() { return VkPhysicalDeviceShader64BitIndexingFeaturesEXT.npNext(address()); }
         /** @return the value of the {@code shader64BitIndexing} field. */
-        @NativeType("VkBool32")
-        public boolean shader64BitIndexing() { return VkPhysicalDeviceShader64BitIndexingFeaturesEXT.nshader64BitIndexing(address()) != 0; }
+        public @NativeType("VkBool32") boolean shader64BitIndexing() { return VkPhysicalDeviceShader64BitIndexingFeaturesEXT.nshader64BitIndexing(address()) != 0; }
 
         /** Sets the specified value to the {@code sType} field. */
         public VkPhysicalDeviceShader64BitIndexingFeaturesEXT.Buffer sType(@NativeType("VkStructureType") int value) { VkPhysicalDeviceShader64BitIndexingFeaturesEXT.nsType(address(), value); return this; }

@@ -13,8 +13,6 @@ import org.lwjgl.*;
 import org.lwjgl.system.*;
 
 import static org.lwjgl.system.MemoryUtil.*;
-import static org.lwjgl.system.MemoryStack.*;
-
 import static org.lwjgl.vulkan.VK10.*;
 
 /**
@@ -46,7 +44,7 @@ public class VkPhysicalDeviceLayeredApiPropertiesKHR extends Struct<VkPhysicalDe
         DEVICENAME;
 
     static {
-        Layout layout = __struct(
+        var layout = __struct(
             __member(4),
             __member(POINTER_SIZE),
             __member(4),
@@ -82,33 +80,27 @@ public class VkPhysicalDeviceLayeredApiPropertiesKHR extends Struct<VkPhysicalDe
      * <p>The created instance holds a strong reference to the container object.</p>
      */
     public VkPhysicalDeviceLayeredApiPropertiesKHR(ByteBuffer container) {
-        super(memAddress(container), __checkContainer(container, SIZEOF));
+        __checkContainer(container, SIZEOF);
+        super(memAddress(container), container);
     }
 
     @Override
     public int sizeof() { return SIZEOF; }
 
     /** @return the value of the {@code sType} field. */
-    @NativeType("VkStructureType")
-    public int sType() { return nsType(address()); }
+    public @NativeType("VkStructureType") int sType() { return nsType(address()); }
     /** @return the value of the {@code pNext} field. */
-    @NativeType("void *")
-    public long pNext() { return npNext(address()); }
+    public @NativeType("void *") long pNext() { return npNext(address()); }
     /** @return the value of the {@code vendorID} field. */
-    @NativeType("uint32_t")
-    public int vendorID() { return nvendorID(address()); }
+    public @NativeType("uint32_t") int vendorID() { return nvendorID(address()); }
     /** @return the value of the {@code deviceID} field. */
-    @NativeType("uint32_t")
-    public int deviceID() { return ndeviceID(address()); }
+    public @NativeType("uint32_t") int deviceID() { return ndeviceID(address()); }
     /** @return the value of the {@code layeredAPI} field. */
-    @NativeType("VkPhysicalDeviceLayeredApiKHR")
-    public int layeredAPI() { return nlayeredAPI(address()); }
+    public @NativeType("VkPhysicalDeviceLayeredApiKHR") int layeredAPI() { return nlayeredAPI(address()); }
     /** @return a {@link ByteBuffer} view of the {@code deviceName} field. */
-    @NativeType("char[VK_MAX_PHYSICAL_DEVICE_NAME_SIZE]")
-    public ByteBuffer deviceName() { return ndeviceName(address()); }
+    public @NativeType("char[VK_MAX_PHYSICAL_DEVICE_NAME_SIZE]") ByteBuffer deviceName() { return ndeviceName(address()); }
     /** @return the null-terminated string stored in the {@code deviceName} field. */
-    @NativeType("char[VK_MAX_PHYSICAL_DEVICE_NAME_SIZE]")
-    public String deviceNameString() { return ndeviceNameString(address()); }
+    public @NativeType("char[VK_MAX_PHYSICAL_DEVICE_NAME_SIZE]") String deviceNameString() { return ndeviceNameString(address()); }
 
     /** Sets the specified value to the {@code sType} field. */
     public VkPhysicalDeviceLayeredApiPropertiesKHR sType(@NativeType("VkStructureType") int value) { nsType(address(), value); return this; }
@@ -126,7 +118,6 @@ public class VkPhysicalDeviceLayeredApiPropertiesKHR extends Struct<VkPhysicalDe
     ) {
         sType(sType);
         pNext(pNext);
-
         return this;
     }
 
@@ -156,7 +147,7 @@ public class VkPhysicalDeviceLayeredApiPropertiesKHR extends Struct<VkPhysicalDe
 
     /** Returns a new {@code VkPhysicalDeviceLayeredApiPropertiesKHR} instance allocated with {@link BufferUtils}. */
     public static VkPhysicalDeviceLayeredApiPropertiesKHR create() {
-        ByteBuffer container = BufferUtils.createByteBuffer(SIZEOF);
+        var container = BufferUtils.createByteBuffer(SIZEOF);
         return new VkPhysicalDeviceLayeredApiPropertiesKHR(memAddress(container), container);
     }
 
@@ -194,7 +185,7 @@ public class VkPhysicalDeviceLayeredApiPropertiesKHR extends Struct<VkPhysicalDe
      * @param capacity the buffer capacity
      */
     public static VkPhysicalDeviceLayeredApiPropertiesKHR.Buffer create(int capacity) {
-        ByteBuffer container = __create(capacity, SIZEOF);
+        var container = __create(capacity, SIZEOF);
         return new Buffer(memAddress(container), container, -1, 0, capacity, capacity);
     }
 
@@ -253,19 +244,19 @@ public class VkPhysicalDeviceLayeredApiPropertiesKHR extends Struct<VkPhysicalDe
 
     // -----------------------------------
 
-    /** Unsafe version of {@link #sType}. */
+    /** Unsafe version of {@link #sType() sType}. */
     public static int nsType(long struct) { return memGetInt(struct + VkPhysicalDeviceLayeredApiPropertiesKHR.STYPE); }
-    /** Unsafe version of {@link #pNext}. */
+    /** Unsafe version of {@link #pNext() pNext}. */
     public static long npNext(long struct) { return memGetAddress(struct + VkPhysicalDeviceLayeredApiPropertiesKHR.PNEXT); }
-    /** Unsafe version of {@link #vendorID}. */
+    /** Unsafe version of {@link #vendorID() vendorID}. */
     public static int nvendorID(long struct) { return memGetInt(struct + VkPhysicalDeviceLayeredApiPropertiesKHR.VENDORID); }
-    /** Unsafe version of {@link #deviceID}. */
+    /** Unsafe version of {@link #deviceID() deviceID}. */
     public static int ndeviceID(long struct) { return memGetInt(struct + VkPhysicalDeviceLayeredApiPropertiesKHR.DEVICEID); }
-    /** Unsafe version of {@link #layeredAPI}. */
+    /** Unsafe version of {@link #layeredAPI() layeredAPI}. */
     public static int nlayeredAPI(long struct) { return memGetInt(struct + VkPhysicalDeviceLayeredApiPropertiesKHR.LAYEREDAPI); }
-    /** Unsafe version of {@link #deviceName}. */
+    /** Unsafe version of {@link #deviceName() deviceName}. */
     public static ByteBuffer ndeviceName(long struct) { return memByteBuffer(struct + VkPhysicalDeviceLayeredApiPropertiesKHR.DEVICENAME, VK_MAX_PHYSICAL_DEVICE_NAME_SIZE); }
-    /** Unsafe version of {@link #deviceNameString}. */
+    /** Unsafe version of {@link #deviceNameString() deviceNameString}. */
     public static String ndeviceNameString(long struct) { return memUTF8(struct + VkPhysicalDeviceLayeredApiPropertiesKHR.DEVICENAME); }
 
     /** Unsafe version of {@link #sType(int) sType}. */
@@ -317,26 +308,19 @@ public class VkPhysicalDeviceLayeredApiPropertiesKHR extends Struct<VkPhysicalDe
         }
 
         /** @return the value of the {@code sType} field. */
-        @NativeType("VkStructureType")
-        public int sType() { return VkPhysicalDeviceLayeredApiPropertiesKHR.nsType(address()); }
+        public @NativeType("VkStructureType") int sType() { return VkPhysicalDeviceLayeredApiPropertiesKHR.nsType(address()); }
         /** @return the value of the {@code pNext} field. */
-        @NativeType("void *")
-        public long pNext() { return VkPhysicalDeviceLayeredApiPropertiesKHR.npNext(address()); }
+        public @NativeType("void *") long pNext() { return VkPhysicalDeviceLayeredApiPropertiesKHR.npNext(address()); }
         /** @return the value of the {@code vendorID} field. */
-        @NativeType("uint32_t")
-        public int vendorID() { return VkPhysicalDeviceLayeredApiPropertiesKHR.nvendorID(address()); }
+        public @NativeType("uint32_t") int vendorID() { return VkPhysicalDeviceLayeredApiPropertiesKHR.nvendorID(address()); }
         /** @return the value of the {@code deviceID} field. */
-        @NativeType("uint32_t")
-        public int deviceID() { return VkPhysicalDeviceLayeredApiPropertiesKHR.ndeviceID(address()); }
+        public @NativeType("uint32_t") int deviceID() { return VkPhysicalDeviceLayeredApiPropertiesKHR.ndeviceID(address()); }
         /** @return the value of the {@code layeredAPI} field. */
-        @NativeType("VkPhysicalDeviceLayeredApiKHR")
-        public int layeredAPI() { return VkPhysicalDeviceLayeredApiPropertiesKHR.nlayeredAPI(address()); }
+        public @NativeType("VkPhysicalDeviceLayeredApiKHR") int layeredAPI() { return VkPhysicalDeviceLayeredApiPropertiesKHR.nlayeredAPI(address()); }
         /** @return a {@link ByteBuffer} view of the {@code deviceName} field. */
-        @NativeType("char[VK_MAX_PHYSICAL_DEVICE_NAME_SIZE]")
-        public ByteBuffer deviceName() { return VkPhysicalDeviceLayeredApiPropertiesKHR.ndeviceName(address()); }
+        public @NativeType("char[VK_MAX_PHYSICAL_DEVICE_NAME_SIZE]") ByteBuffer deviceName() { return VkPhysicalDeviceLayeredApiPropertiesKHR.ndeviceName(address()); }
         /** @return the null-terminated string stored in the {@code deviceName} field. */
-        @NativeType("char[VK_MAX_PHYSICAL_DEVICE_NAME_SIZE]")
-        public String deviceNameString() { return VkPhysicalDeviceLayeredApiPropertiesKHR.ndeviceNameString(address()); }
+        public @NativeType("char[VK_MAX_PHYSICAL_DEVICE_NAME_SIZE]") String deviceNameString() { return VkPhysicalDeviceLayeredApiPropertiesKHR.ndeviceNameString(address()); }
 
         /** Sets the specified value to the {@code sType} field. */
         public VkPhysicalDeviceLayeredApiPropertiesKHR.Buffer sType(@NativeType("VkStructureType") int value) { VkPhysicalDeviceLayeredApiPropertiesKHR.nsType(address(), value); return this; }

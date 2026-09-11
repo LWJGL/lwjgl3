@@ -13,7 +13,6 @@ import org.lwjgl.*;
 import org.lwjgl.system.*;
 
 import static org.lwjgl.system.MemoryUtil.*;
-import static org.lwjgl.system.MemoryStack.*;
 
 /**
  * <pre>{@code
@@ -46,7 +45,7 @@ public class VkTensorExplicitTilingFormatPropertiesARM extends Struct<VkTensorEx
         BLOCKU64KTILINGTENSORFEATURES;
 
     static {
-        Layout layout = __struct(
+        var layout = __struct(
             __member(4),
             __member(POINTER_SIZE),
             __member(8),
@@ -84,33 +83,27 @@ public class VkTensorExplicitTilingFormatPropertiesARM extends Struct<VkTensorEx
      * <p>The created instance holds a strong reference to the container object.</p>
      */
     public VkTensorExplicitTilingFormatPropertiesARM(ByteBuffer container) {
-        super(memAddress(container), __checkContainer(container, SIZEOF));
+        __checkContainer(container, SIZEOF);
+        super(memAddress(container), container);
     }
 
     @Override
     public int sizeof() { return SIZEOF; }
 
     /** @return the value of the {@code sType} field. */
-    @NativeType("VkStructureType")
-    public int sType() { return nsType(address()); }
+    public @NativeType("VkStructureType") int sType() { return nsType(address()); }
     /** @return the value of the {@code pNext} field. */
-    @NativeType("void *")
-    public long pNext() { return npNext(address()); }
+    public @NativeType("void *") long pNext() { return npNext(address()); }
     /** @return the value of the {@code brick16TilingTensorFeatures} field. */
-    @NativeType("VkFormatFeatureFlags2")
-    public long brick16TilingTensorFeatures() { return nbrick16TilingTensorFeatures(address()); }
+    public @NativeType("VkFormatFeatureFlags2") long brick16TilingTensorFeatures() { return nbrick16TilingTensorFeatures(address()); }
     /** @return the value of the {@code brick8TilingTensorFeatures} field. */
-    @NativeType("VkFormatFeatureFlags2")
-    public long brick8TilingTensorFeatures() { return nbrick8TilingTensorFeatures(address()); }
+    public @NativeType("VkFormatFeatureFlags2") long brick8TilingTensorFeatures() { return nbrick8TilingTensorFeatures(address()); }
     /** @return the value of the {@code brick4TilingTensorFeatures} field. */
-    @NativeType("VkFormatFeatureFlags2")
-    public long brick4TilingTensorFeatures() { return nbrick4TilingTensorFeatures(address()); }
+    public @NativeType("VkFormatFeatureFlags2") long brick4TilingTensorFeatures() { return nbrick4TilingTensorFeatures(address()); }
     /** @return the value of the {@code blockUTilingTensorFeatures} field. */
-    @NativeType("VkFormatFeatureFlags2")
-    public long blockUTilingTensorFeatures() { return nblockUTilingTensorFeatures(address()); }
+    public @NativeType("VkFormatFeatureFlags2") long blockUTilingTensorFeatures() { return nblockUTilingTensorFeatures(address()); }
     /** @return the value of the {@code blockU64kTilingTensorFeatures} field. */
-    @NativeType("VkFormatFeatureFlags2")
-    public long blockU64kTilingTensorFeatures() { return nblockU64kTilingTensorFeatures(address()); }
+    public @NativeType("VkFormatFeatureFlags2") long blockU64kTilingTensorFeatures() { return nblockU64kTilingTensorFeatures(address()); }
 
     /** Sets the specified value to the {@code sType} field. */
     public VkTensorExplicitTilingFormatPropertiesARM sType(@NativeType("VkStructureType") int value) { nsType(address(), value); return this; }
@@ -126,7 +119,6 @@ public class VkTensorExplicitTilingFormatPropertiesARM extends Struct<VkTensorEx
     ) {
         sType(sType);
         pNext(pNext);
-
         return this;
     }
 
@@ -156,7 +148,7 @@ public class VkTensorExplicitTilingFormatPropertiesARM extends Struct<VkTensorEx
 
     /** Returns a new {@code VkTensorExplicitTilingFormatPropertiesARM} instance allocated with {@link BufferUtils}. */
     public static VkTensorExplicitTilingFormatPropertiesARM create() {
-        ByteBuffer container = BufferUtils.createByteBuffer(SIZEOF);
+        var container = BufferUtils.createByteBuffer(SIZEOF);
         return new VkTensorExplicitTilingFormatPropertiesARM(memAddress(container), container);
     }
 
@@ -194,7 +186,7 @@ public class VkTensorExplicitTilingFormatPropertiesARM extends Struct<VkTensorEx
      * @param capacity the buffer capacity
      */
     public static VkTensorExplicitTilingFormatPropertiesARM.Buffer create(int capacity) {
-        ByteBuffer container = __create(capacity, SIZEOF);
+        var container = __create(capacity, SIZEOF);
         return new Buffer(memAddress(container), container, -1, 0, capacity, capacity);
     }
 
@@ -253,19 +245,19 @@ public class VkTensorExplicitTilingFormatPropertiesARM extends Struct<VkTensorEx
 
     // -----------------------------------
 
-    /** Unsafe version of {@link #sType}. */
+    /** Unsafe version of {@link #sType() sType}. */
     public static int nsType(long struct) { return memGetInt(struct + VkTensorExplicitTilingFormatPropertiesARM.STYPE); }
-    /** Unsafe version of {@link #pNext}. */
+    /** Unsafe version of {@link #pNext() pNext}. */
     public static long npNext(long struct) { return memGetAddress(struct + VkTensorExplicitTilingFormatPropertiesARM.PNEXT); }
-    /** Unsafe version of {@link #brick16TilingTensorFeatures}. */
+    /** Unsafe version of {@link #brick16TilingTensorFeatures() brick16TilingTensorFeatures}. */
     public static long nbrick16TilingTensorFeatures(long struct) { return memGetLong(struct + VkTensorExplicitTilingFormatPropertiesARM.BRICK16TILINGTENSORFEATURES); }
-    /** Unsafe version of {@link #brick8TilingTensorFeatures}. */
+    /** Unsafe version of {@link #brick8TilingTensorFeatures() brick8TilingTensorFeatures}. */
     public static long nbrick8TilingTensorFeatures(long struct) { return memGetLong(struct + VkTensorExplicitTilingFormatPropertiesARM.BRICK8TILINGTENSORFEATURES); }
-    /** Unsafe version of {@link #brick4TilingTensorFeatures}. */
+    /** Unsafe version of {@link #brick4TilingTensorFeatures() brick4TilingTensorFeatures}. */
     public static long nbrick4TilingTensorFeatures(long struct) { return memGetLong(struct + VkTensorExplicitTilingFormatPropertiesARM.BRICK4TILINGTENSORFEATURES); }
-    /** Unsafe version of {@link #blockUTilingTensorFeatures}. */
+    /** Unsafe version of {@link #blockUTilingTensorFeatures() blockUTilingTensorFeatures}. */
     public static long nblockUTilingTensorFeatures(long struct) { return memGetLong(struct + VkTensorExplicitTilingFormatPropertiesARM.BLOCKUTILINGTENSORFEATURES); }
-    /** Unsafe version of {@link #blockU64kTilingTensorFeatures}. */
+    /** Unsafe version of {@link #blockU64kTilingTensorFeatures() blockU64kTilingTensorFeatures}. */
     public static long nblockU64kTilingTensorFeatures(long struct) { return memGetLong(struct + VkTensorExplicitTilingFormatPropertiesARM.BLOCKU64KTILINGTENSORFEATURES); }
 
     /** Unsafe version of {@link #sType(int) sType}. */
@@ -317,26 +309,19 @@ public class VkTensorExplicitTilingFormatPropertiesARM extends Struct<VkTensorEx
         }
 
         /** @return the value of the {@code sType} field. */
-        @NativeType("VkStructureType")
-        public int sType() { return VkTensorExplicitTilingFormatPropertiesARM.nsType(address()); }
+        public @NativeType("VkStructureType") int sType() { return VkTensorExplicitTilingFormatPropertiesARM.nsType(address()); }
         /** @return the value of the {@code pNext} field. */
-        @NativeType("void *")
-        public long pNext() { return VkTensorExplicitTilingFormatPropertiesARM.npNext(address()); }
+        public @NativeType("void *") long pNext() { return VkTensorExplicitTilingFormatPropertiesARM.npNext(address()); }
         /** @return the value of the {@code brick16TilingTensorFeatures} field. */
-        @NativeType("VkFormatFeatureFlags2")
-        public long brick16TilingTensorFeatures() { return VkTensorExplicitTilingFormatPropertiesARM.nbrick16TilingTensorFeatures(address()); }
+        public @NativeType("VkFormatFeatureFlags2") long brick16TilingTensorFeatures() { return VkTensorExplicitTilingFormatPropertiesARM.nbrick16TilingTensorFeatures(address()); }
         /** @return the value of the {@code brick8TilingTensorFeatures} field. */
-        @NativeType("VkFormatFeatureFlags2")
-        public long brick8TilingTensorFeatures() { return VkTensorExplicitTilingFormatPropertiesARM.nbrick8TilingTensorFeatures(address()); }
+        public @NativeType("VkFormatFeatureFlags2") long brick8TilingTensorFeatures() { return VkTensorExplicitTilingFormatPropertiesARM.nbrick8TilingTensorFeatures(address()); }
         /** @return the value of the {@code brick4TilingTensorFeatures} field. */
-        @NativeType("VkFormatFeatureFlags2")
-        public long brick4TilingTensorFeatures() { return VkTensorExplicitTilingFormatPropertiesARM.nbrick4TilingTensorFeatures(address()); }
+        public @NativeType("VkFormatFeatureFlags2") long brick4TilingTensorFeatures() { return VkTensorExplicitTilingFormatPropertiesARM.nbrick4TilingTensorFeatures(address()); }
         /** @return the value of the {@code blockUTilingTensorFeatures} field. */
-        @NativeType("VkFormatFeatureFlags2")
-        public long blockUTilingTensorFeatures() { return VkTensorExplicitTilingFormatPropertiesARM.nblockUTilingTensorFeatures(address()); }
+        public @NativeType("VkFormatFeatureFlags2") long blockUTilingTensorFeatures() { return VkTensorExplicitTilingFormatPropertiesARM.nblockUTilingTensorFeatures(address()); }
         /** @return the value of the {@code blockU64kTilingTensorFeatures} field. */
-        @NativeType("VkFormatFeatureFlags2")
-        public long blockU64kTilingTensorFeatures() { return VkTensorExplicitTilingFormatPropertiesARM.nblockU64kTilingTensorFeatures(address()); }
+        public @NativeType("VkFormatFeatureFlags2") long blockU64kTilingTensorFeatures() { return VkTensorExplicitTilingFormatPropertiesARM.nblockU64kTilingTensorFeatures(address()); }
 
         /** Sets the specified value to the {@code sType} field. */
         public VkTensorExplicitTilingFormatPropertiesARM.Buffer sType(@NativeType("VkStructureType") int value) { VkTensorExplicitTilingFormatPropertiesARM.nsType(address(), value); return this; }

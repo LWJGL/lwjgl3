@@ -13,7 +13,6 @@ import org.lwjgl.*;
 import org.lwjgl.system.*;
 
 import static org.lwjgl.system.MemoryUtil.*;
-import static org.lwjgl.system.MemoryStack.*;
 
 /**
  * <pre><code>
@@ -40,7 +39,7 @@ public class VkPhysicalDeviceProperties2 extends Struct<VkPhysicalDeviceProperti
     static {
         VkPhysicalDeviceProperties.createSafe(NULL);
 
-        Layout layout = __struct(
+        var layout = __struct(
             __member(4),
             __member(POINTER_SIZE),
             __member(VkPhysicalDeviceProperties.SIZEOF, VkPhysicalDeviceProperties.ALIGNOF)
@@ -70,18 +69,17 @@ public class VkPhysicalDeviceProperties2 extends Struct<VkPhysicalDeviceProperti
      * <p>The created instance holds a strong reference to the container object.</p>
      */
     public VkPhysicalDeviceProperties2(ByteBuffer container) {
-        super(memAddress(container), __checkContainer(container, SIZEOF));
+        __checkContainer(container, SIZEOF);
+        super(memAddress(container), container);
     }
 
     @Override
     public int sizeof() { return SIZEOF; }
 
     /** @return the value of the {@code sType} field. */
-    @NativeType("VkStructureType")
-    public int sType() { return nsType(address()); }
+    public @NativeType("VkStructureType") int sType() { return nsType(address()); }
     /** @return the value of the {@code pNext} field. */
-    @NativeType("void *")
-    public long pNext() { return npNext(address()); }
+    public @NativeType("void *") long pNext() { return npNext(address()); }
     /** @return a {@link VkPhysicalDeviceProperties} view of the {@code properties} field. */
     public VkPhysicalDeviceProperties properties() { return nproperties(address()); }
 
@@ -403,7 +401,6 @@ public class VkPhysicalDeviceProperties2 extends Struct<VkPhysicalDeviceProperti
     ) {
         sType(sType);
         pNext(pNext);
-
         return this;
     }
 
@@ -433,7 +430,7 @@ public class VkPhysicalDeviceProperties2 extends Struct<VkPhysicalDeviceProperti
 
     /** Returns a new {@code VkPhysicalDeviceProperties2} instance allocated with {@link BufferUtils}. */
     public static VkPhysicalDeviceProperties2 create() {
-        ByteBuffer container = BufferUtils.createByteBuffer(SIZEOF);
+        var container = BufferUtils.createByteBuffer(SIZEOF);
         return new VkPhysicalDeviceProperties2(memAddress(container), container);
     }
 
@@ -471,7 +468,7 @@ public class VkPhysicalDeviceProperties2 extends Struct<VkPhysicalDeviceProperti
      * @param capacity the buffer capacity
      */
     public static VkPhysicalDeviceProperties2.Buffer create(int capacity) {
-        ByteBuffer container = __create(capacity, SIZEOF);
+        var container = __create(capacity, SIZEOF);
         return new Buffer(memAddress(container), container, -1, 0, capacity, capacity);
     }
 
@@ -530,11 +527,11 @@ public class VkPhysicalDeviceProperties2 extends Struct<VkPhysicalDeviceProperti
 
     // -----------------------------------
 
-    /** Unsafe version of {@link #sType}. */
+    /** Unsafe version of {@link #sType() sType}. */
     public static int nsType(long struct) { return memGetInt(struct + VkPhysicalDeviceProperties2.STYPE); }
-    /** Unsafe version of {@link #pNext}. */
+    /** Unsafe version of {@link #pNext() pNext}. */
     public static long npNext(long struct) { return memGetAddress(struct + VkPhysicalDeviceProperties2.PNEXT); }
-    /** Unsafe version of {@link #properties}. */
+    /** Unsafe version of {@link #properties() properties}. */
     public static VkPhysicalDeviceProperties nproperties(long struct) { return VkPhysicalDeviceProperties.create(struct + VkPhysicalDeviceProperties2.PROPERTIES); }
 
     /** Unsafe version of {@link #sType(int) sType}. */
@@ -586,11 +583,9 @@ public class VkPhysicalDeviceProperties2 extends Struct<VkPhysicalDeviceProperti
         }
 
         /** @return the value of the {@code sType} field. */
-        @NativeType("VkStructureType")
-        public int sType() { return VkPhysicalDeviceProperties2.nsType(address()); }
+        public @NativeType("VkStructureType") int sType() { return VkPhysicalDeviceProperties2.nsType(address()); }
         /** @return the value of the {@code pNext} field. */
-        @NativeType("void *")
-        public long pNext() { return VkPhysicalDeviceProperties2.npNext(address()); }
+        public @NativeType("void *") long pNext() { return VkPhysicalDeviceProperties2.npNext(address()); }
         /** @return a {@link VkPhysicalDeviceProperties} view of the {@code properties} field. */
         public VkPhysicalDeviceProperties properties() { return VkPhysicalDeviceProperties2.nproperties(address()); }
 

@@ -11,10 +11,9 @@ import java.nio.*;
 
 import org.lwjgl.system.*;
 
+import static org.lwjgl.nuklear.Nuklear.*;
 import static org.lwjgl.system.Checks.*;
 import static org.lwjgl.system.MemoryUtil.*;
-
-import static org.lwjgl.nuklear.Nuklear.*;
 
 /**
  * <pre><code>
@@ -42,7 +41,7 @@ public class NkKeyboard extends Struct<NkKeyboard> {
     static {
         NkKey.createSafe(NULL);
 
-        Layout layout = __struct(
+        var layout = __struct(
             __array(NkKey.SIZEOF, NkKey.ALIGNOF, NK_KEY_MAX),
             __array(1, NK_INPUT_MAX),
             __member(4)
@@ -72,24 +71,21 @@ public class NkKeyboard extends Struct<NkKeyboard> {
      * <p>The created instance holds a strong reference to the container object.</p>
      */
     public NkKeyboard(ByteBuffer container) {
-        super(memAddress(container), __checkContainer(container, SIZEOF));
+        __checkContainer(container, SIZEOF);
+        super(memAddress(container), container);
     }
 
     @Override
     public int sizeof() { return SIZEOF; }
 
     /** @return a {@link NkKey}.Buffer view of the {@code keys} field. */
-    @NativeType("struct nk_key[NK_KEY_MAX]")
-    public NkKey.Buffer keys() { return nkeys(address()); }
+    public @NativeType("struct nk_key[NK_KEY_MAX]") NkKey.Buffer keys() { return nkeys(address()); }
     /** @return a {@link NkKey} view of the struct at the specified index of the {@code keys} field. */
-    @NativeType("struct nk_key")
-    public NkKey keys(int index) { return nkeys(address(), index); }
+    public @NativeType("struct nk_key") NkKey keys(int index) { return nkeys(address(), index); }
     /** @return a {@link ByteBuffer} view of the {@code text} field. */
-    @NativeType("char[NK_INPUT_MAX]")
-    public ByteBuffer text() { return ntext(address()); }
+    public @NativeType("char[NK_INPUT_MAX]") ByteBuffer text() { return ntext(address()); }
     /** @return the value at the specified index of the {@code text} field. */
-    @NativeType("char")
-    public byte text(int index) { return ntext(address(), index); }
+    public @NativeType("char") byte text(int index) { return ntext(address(), index); }
     /** @return the value of the {@code text_len} field. */
     public int text_len() { return ntext_len(address()); }
 
@@ -122,19 +118,15 @@ public class NkKeyboard extends Struct<NkKeyboard> {
 
     // -----------------------------------
 
-    /** Unsafe version of {@link #keys}. */
+    /** Unsafe version of {@link #keys() keys}. */
     public static NkKey.Buffer nkeys(long struct) { return NkKey.create(struct + NkKeyboard.KEYS, NK_KEY_MAX); }
     /** Unsafe version of {@link #keys(int) keys}. */
-    public static NkKey nkeys(long struct, int index) {
-        return NkKey.create(struct + NkKeyboard.KEYS + check(index, NK_KEY_MAX) * NkKey.SIZEOF);
-    }
-    /** Unsafe version of {@link #text}. */
+    public static NkKey nkeys(long struct, int index) { return NkKey.create(struct + NkKeyboard.KEYS + check(index, NK_KEY_MAX) * NkKey.SIZEOF); }
+    /** Unsafe version of {@link #text() text}. */
     public static ByteBuffer ntext(long struct) { return memByteBuffer(struct + NkKeyboard.TEXT, NK_INPUT_MAX); }
     /** Unsafe version of {@link #text(int) text}. */
-    public static byte ntext(long struct, int index) {
-        return memGetByte(struct + NkKeyboard.TEXT + check(index, NK_INPUT_MAX) * 1);
-    }
-    /** Unsafe version of {@link #text_len}. */
+    public static byte ntext(long struct, int index) { return memGetByte(struct + NkKeyboard.TEXT + check(index, NK_INPUT_MAX) * 1); }
+    /** Unsafe version of {@link #text_len() text_len}. */
     public static int ntext_len(long struct) { return memGetInt(struct + NkKeyboard.TEXT_LEN); }
 
     // -----------------------------------
@@ -181,17 +173,13 @@ public class NkKeyboard extends Struct<NkKeyboard> {
         }
 
         /** @return a {@link NkKey}.Buffer view of the {@code keys} field. */
-        @NativeType("struct nk_key[NK_KEY_MAX]")
-        public NkKey.Buffer keys() { return NkKeyboard.nkeys(address()); }
+        public @NativeType("struct nk_key[NK_KEY_MAX]") NkKey.Buffer keys() { return NkKeyboard.nkeys(address()); }
         /** @return a {@link NkKey} view of the struct at the specified index of the {@code keys} field. */
-        @NativeType("struct nk_key")
-        public NkKey keys(int index) { return NkKeyboard.nkeys(address(), index); }
+        public @NativeType("struct nk_key") NkKey keys(int index) { return NkKeyboard.nkeys(address(), index); }
         /** @return a {@link ByteBuffer} view of the {@code text} field. */
-        @NativeType("char[NK_INPUT_MAX]")
-        public ByteBuffer text() { return NkKeyboard.ntext(address()); }
+        public @NativeType("char[NK_INPUT_MAX]") ByteBuffer text() { return NkKeyboard.ntext(address()); }
         /** @return the value at the specified index of the {@code text} field. */
-        @NativeType("char")
-        public byte text(int index) { return NkKeyboard.ntext(address(), index); }
+        public @NativeType("char") byte text(int index) { return NkKeyboard.ntext(address(), index); }
         /** @return the value of the {@code text_len} field. */
         public int text_len() { return NkKeyboard.ntext_len(address()); }
 

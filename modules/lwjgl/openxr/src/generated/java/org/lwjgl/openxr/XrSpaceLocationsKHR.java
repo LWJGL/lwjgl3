@@ -12,9 +12,7 @@ import java.nio.*;
 import org.lwjgl.*;
 import org.lwjgl.system.*;
 
-import static org.lwjgl.system.Checks.*;
 import static org.lwjgl.system.MemoryUtil.*;
-import static org.lwjgl.system.MemoryStack.*;
 
 /**
  * <pre><code>
@@ -69,7 +67,6 @@ public class XrSpaceLocationsKHR extends XrSpaceLocations {
         type(type);
         next(next);
         locations(locations);
-
         return this;
     }
 
@@ -99,7 +96,7 @@ public class XrSpaceLocationsKHR extends XrSpaceLocations {
 
     /** Returns a new {@code XrSpaceLocationsKHR} instance allocated with {@link BufferUtils}. */
     public static XrSpaceLocationsKHR create() {
-        ByteBuffer container = BufferUtils.createByteBuffer(SIZEOF);
+        var container = BufferUtils.createByteBuffer(SIZEOF);
         return new XrSpaceLocationsKHR(memAddress(container), container);
     }
 
@@ -137,7 +134,7 @@ public class XrSpaceLocationsKHR extends XrSpaceLocations {
      * @param capacity the buffer capacity
      */
     public static XrSpaceLocationsKHR.Buffer create(int capacity) {
-        ByteBuffer container = __create(capacity, SIZEOF);
+        var container = __create(capacity, SIZEOF);
         return new Buffer(memAddress(container), container, -1, 0, capacity, capacity);
     }
 

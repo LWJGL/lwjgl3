@@ -5,15 +5,26 @@
  */
 package org.lwjgl.openxr;
 
+import java.lang.foreign.*;
 import java.nio.*;
 
 import org.lwjgl.system.*;
+import org.lwjgl.system.ffm.*;
 
 import static org.lwjgl.system.Checks.*;
-import static org.lwjgl.system.JNI.*;
 import static org.lwjgl.system.MemoryUtil.*;
+import static org.lwjgl.system.ffm.FFM.*;
 
 public class KHRConvertTimespecTime {
+
+    public static final Binding $ = ffmGenerate(Binding.class, XR.LIBRARY_CONFIG);
+
+    @FFMFunctionAddress
+    @FFMPrefix("xr")
+    public interface Binding {
+        int ConvertTimespecTimeToTimeKHR(MemorySegment __functionAddress, @FFMPointer long instance, @FFMPointer long timespecTime, @FFMPointer long time);
+        int ConvertTimeToTimespecTimeKHR(MemorySegment __functionAddress, @FFMPointer long instance, long time, @FFMPointer long timespecTime);
+    }
 
     public static final int XR_KHR_convert_timespec_time_SPEC_VERSION = 1;
 
@@ -27,17 +38,12 @@ public class KHRConvertTimespecTime {
 
     /** {@code XrResult xrConvertTimespecTimeToTimeKHR(XrInstance instance, struct timespec const * timespecTime, XrTime * time)} */
     public static int nxrConvertTimespecTimeToTimeKHR(XrInstance instance, long timespecTime, long time) {
-        long __functionAddress = instance.getCapabilities().xrConvertTimespecTimeToTimeKHR;
-        if (CHECKS) {
-            check(__functionAddress);
-            check(timespecTime);
-        }
-        return callPPPI(instance.address(), timespecTime, time, __functionAddress);
+        var __functionAddress = instance.capabilities().xrConvertTimespecTimeToTimeKHR;
+        return $.ConvertTimespecTimeToTimeKHR(__functionAddress, instance.address(), timespecTime, time);
     }
 
     /** {@code XrResult xrConvertTimespecTimeToTimeKHR(XrInstance instance, struct timespec const * timespecTime, XrTime * time)} */
-    @NativeType("XrResult")
-    public static int xrConvertTimespecTimeToTimeKHR(XrInstance instance, @NativeType("struct timespec const *") long timespecTime, @NativeType("XrTime *") LongBuffer time) {
+    public static @NativeType("XrResult") int xrConvertTimespecTimeToTimeKHR(XrInstance instance, @NativeType("struct timespec const *") long timespecTime, @NativeType("XrTime *") LongBuffer time) {
         if (CHECKS) {
             check(time, 1);
         }
@@ -47,14 +53,9 @@ public class KHRConvertTimespecTime {
     // --- [ xrConvertTimeToTimespecTimeKHR ] ---
 
     /** {@code XrResult xrConvertTimeToTimespecTimeKHR(XrInstance instance, XrTime time, struct timespec * timespecTime)} */
-    @NativeType("XrResult")
-    public static int xrConvertTimeToTimespecTimeKHR(XrInstance instance, @NativeType("XrTime") long time, @NativeType("struct timespec *") long timespecTime) {
-        long __functionAddress = instance.getCapabilities().xrConvertTimeToTimespecTimeKHR;
-        if (CHECKS) {
-            check(__functionAddress);
-            check(timespecTime);
-        }
-        return callPJPI(instance.address(), time, timespecTime, __functionAddress);
+    public static @NativeType("XrResult") int xrConvertTimeToTimespecTimeKHR(XrInstance instance, @NativeType("XrTime") long time, @NativeType("struct timespec *") long timespecTime) {
+        var __functionAddress = instance.capabilities().xrConvertTimeToTimespecTimeKHR;
+        return $.ConvertTimeToTimespecTimeKHR(__functionAddress, instance.address(), time, timespecTime);
     }
 
 }

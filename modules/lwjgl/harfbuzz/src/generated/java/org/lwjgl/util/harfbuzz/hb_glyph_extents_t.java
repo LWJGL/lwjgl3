@@ -13,7 +13,6 @@ import org.lwjgl.*;
 import org.lwjgl.system.*;
 
 import static org.lwjgl.system.MemoryUtil.*;
-import static org.lwjgl.system.MemoryStack.*;
 
 /**
  * <pre>{@code
@@ -40,7 +39,7 @@ public class hb_glyph_extents_t extends Struct<hb_glyph_extents_t> implements Na
         HEIGHT;
 
     static {
-        Layout layout = __struct(
+        var layout = __struct(
             __member(4),
             __member(4),
             __member(4),
@@ -72,24 +71,21 @@ public class hb_glyph_extents_t extends Struct<hb_glyph_extents_t> implements Na
      * <p>The created instance holds a strong reference to the container object.</p>
      */
     public hb_glyph_extents_t(ByteBuffer container) {
-        super(memAddress(container), __checkContainer(container, SIZEOF));
+        __checkContainer(container, SIZEOF);
+        super(memAddress(container), container);
     }
 
     @Override
     public int sizeof() { return SIZEOF; }
 
     /** @return the value of the {@code x_bearing} field. */
-    @NativeType("hb_position_t")
-    public int x_bearing() { return nx_bearing(address()); }
+    public @NativeType("hb_position_t") int x_bearing() { return nx_bearing(address()); }
     /** @return the value of the {@code y_bearing} field. */
-    @NativeType("hb_position_t")
-    public int y_bearing() { return ny_bearing(address()); }
+    public @NativeType("hb_position_t") int y_bearing() { return ny_bearing(address()); }
     /** @return the value of the {@code width} field. */
-    @NativeType("hb_position_t")
-    public int width() { return nwidth(address()); }
+    public @NativeType("hb_position_t") int width() { return nwidth(address()); }
     /** @return the value of the {@code height} field. */
-    @NativeType("hb_position_t")
-    public int height() { return nheight(address()); }
+    public @NativeType("hb_position_t") int height() { return nheight(address()); }
 
     /** Sets the specified value to the {@code x_bearing} field. */
     public hb_glyph_extents_t x_bearing(@NativeType("hb_position_t") int value) { nx_bearing(address(), value); return this; }
@@ -111,7 +107,6 @@ public class hb_glyph_extents_t extends Struct<hb_glyph_extents_t> implements Na
         y_bearing(y_bearing);
         width(width);
         height(height);
-
         return this;
     }
 
@@ -141,7 +136,7 @@ public class hb_glyph_extents_t extends Struct<hb_glyph_extents_t> implements Na
 
     /** Returns a new {@code hb_glyph_extents_t} instance allocated with {@link BufferUtils}. */
     public static hb_glyph_extents_t create() {
-        ByteBuffer container = BufferUtils.createByteBuffer(SIZEOF);
+        var container = BufferUtils.createByteBuffer(SIZEOF);
         return new hb_glyph_extents_t(memAddress(container), container);
     }
 
@@ -179,7 +174,7 @@ public class hb_glyph_extents_t extends Struct<hb_glyph_extents_t> implements Na
      * @param capacity the buffer capacity
      */
     public static hb_glyph_extents_t.Buffer create(int capacity) {
-        ByteBuffer container = __create(capacity, SIZEOF);
+        var container = __create(capacity, SIZEOF);
         return new Buffer(memAddress(container), container, -1, 0, capacity, capacity);
     }
 
@@ -238,13 +233,13 @@ public class hb_glyph_extents_t extends Struct<hb_glyph_extents_t> implements Na
 
     // -----------------------------------
 
-    /** Unsafe version of {@link #x_bearing}. */
+    /** Unsafe version of {@link #x_bearing() x_bearing}. */
     public static int nx_bearing(long struct) { return memGetInt(struct + hb_glyph_extents_t.X_BEARING); }
-    /** Unsafe version of {@link #y_bearing}. */
+    /** Unsafe version of {@link #y_bearing() y_bearing}. */
     public static int ny_bearing(long struct) { return memGetInt(struct + hb_glyph_extents_t.Y_BEARING); }
-    /** Unsafe version of {@link #width}. */
+    /** Unsafe version of {@link #width() width}. */
     public static int nwidth(long struct) { return memGetInt(struct + hb_glyph_extents_t.WIDTH); }
-    /** Unsafe version of {@link #height}. */
+    /** Unsafe version of {@link #height() height}. */
     public static int nheight(long struct) { return memGetInt(struct + hb_glyph_extents_t.HEIGHT); }
 
     /** Unsafe version of {@link #x_bearing(int) x_bearing}. */
@@ -300,17 +295,13 @@ public class hb_glyph_extents_t extends Struct<hb_glyph_extents_t> implements Na
         }
 
         /** @return the value of the {@code x_bearing} field. */
-        @NativeType("hb_position_t")
-        public int x_bearing() { return hb_glyph_extents_t.nx_bearing(address()); }
+        public @NativeType("hb_position_t") int x_bearing() { return hb_glyph_extents_t.nx_bearing(address()); }
         /** @return the value of the {@code y_bearing} field. */
-        @NativeType("hb_position_t")
-        public int y_bearing() { return hb_glyph_extents_t.ny_bearing(address()); }
+        public @NativeType("hb_position_t") int y_bearing() { return hb_glyph_extents_t.ny_bearing(address()); }
         /** @return the value of the {@code width} field. */
-        @NativeType("hb_position_t")
-        public int width() { return hb_glyph_extents_t.nwidth(address()); }
+        public @NativeType("hb_position_t") int width() { return hb_glyph_extents_t.nwidth(address()); }
         /** @return the value of the {@code height} field. */
-        @NativeType("hb_position_t")
-        public int height() { return hb_glyph_extents_t.nheight(address()); }
+        public @NativeType("hb_position_t") int height() { return hb_glyph_extents_t.nheight(address()); }
 
         /** Sets the specified value to the {@code x_bearing} field. */
         public hb_glyph_extents_t.Buffer x_bearing(@NativeType("hb_position_t") int value) { hb_glyph_extents_t.nx_bearing(address(), value); return this; }

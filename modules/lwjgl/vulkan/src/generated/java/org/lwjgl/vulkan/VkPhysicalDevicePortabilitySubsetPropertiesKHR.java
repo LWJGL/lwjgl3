@@ -13,7 +13,6 @@ import org.lwjgl.*;
 import org.lwjgl.system.*;
 
 import static org.lwjgl.system.MemoryUtil.*;
-import static org.lwjgl.system.MemoryStack.*;
 
 /**
  * <pre>{@code
@@ -38,7 +37,7 @@ public class VkPhysicalDevicePortabilitySubsetPropertiesKHR extends Struct<VkPhy
         MINVERTEXINPUTBINDINGSTRIDEALIGNMENT;
 
     static {
-        Layout layout = __struct(
+        var layout = __struct(
             __member(4),
             __member(POINTER_SIZE),
             __member(4)
@@ -68,21 +67,19 @@ public class VkPhysicalDevicePortabilitySubsetPropertiesKHR extends Struct<VkPhy
      * <p>The created instance holds a strong reference to the container object.</p>
      */
     public VkPhysicalDevicePortabilitySubsetPropertiesKHR(ByteBuffer container) {
-        super(memAddress(container), __checkContainer(container, SIZEOF));
+        __checkContainer(container, SIZEOF);
+        super(memAddress(container), container);
     }
 
     @Override
     public int sizeof() { return SIZEOF; }
 
     /** @return the value of the {@code sType} field. */
-    @NativeType("VkStructureType")
-    public int sType() { return nsType(address()); }
+    public @NativeType("VkStructureType") int sType() { return nsType(address()); }
     /** @return the value of the {@code pNext} field. */
-    @NativeType("void *")
-    public long pNext() { return npNext(address()); }
+    public @NativeType("void *") long pNext() { return npNext(address()); }
     /** @return the value of the {@code minVertexInputBindingStrideAlignment} field. */
-    @NativeType("uint32_t")
-    public int minVertexInputBindingStrideAlignment() { return nminVertexInputBindingStrideAlignment(address()); }
+    public @NativeType("uint32_t") int minVertexInputBindingStrideAlignment() { return nminVertexInputBindingStrideAlignment(address()); }
 
     /** Sets the specified value to the {@code sType} field. */
     public VkPhysicalDevicePortabilitySubsetPropertiesKHR sType(@NativeType("VkStructureType") int value) { nsType(address(), value); return this; }
@@ -98,7 +95,6 @@ public class VkPhysicalDevicePortabilitySubsetPropertiesKHR extends Struct<VkPhy
     ) {
         sType(sType);
         pNext(pNext);
-
         return this;
     }
 
@@ -128,7 +124,7 @@ public class VkPhysicalDevicePortabilitySubsetPropertiesKHR extends Struct<VkPhy
 
     /** Returns a new {@code VkPhysicalDevicePortabilitySubsetPropertiesKHR} instance allocated with {@link BufferUtils}. */
     public static VkPhysicalDevicePortabilitySubsetPropertiesKHR create() {
-        ByteBuffer container = BufferUtils.createByteBuffer(SIZEOF);
+        var container = BufferUtils.createByteBuffer(SIZEOF);
         return new VkPhysicalDevicePortabilitySubsetPropertiesKHR(memAddress(container), container);
     }
 
@@ -166,7 +162,7 @@ public class VkPhysicalDevicePortabilitySubsetPropertiesKHR extends Struct<VkPhy
      * @param capacity the buffer capacity
      */
     public static VkPhysicalDevicePortabilitySubsetPropertiesKHR.Buffer create(int capacity) {
-        ByteBuffer container = __create(capacity, SIZEOF);
+        var container = __create(capacity, SIZEOF);
         return new Buffer(memAddress(container), container, -1, 0, capacity, capacity);
     }
 
@@ -225,11 +221,11 @@ public class VkPhysicalDevicePortabilitySubsetPropertiesKHR extends Struct<VkPhy
 
     // -----------------------------------
 
-    /** Unsafe version of {@link #sType}. */
+    /** Unsafe version of {@link #sType() sType}. */
     public static int nsType(long struct) { return memGetInt(struct + VkPhysicalDevicePortabilitySubsetPropertiesKHR.STYPE); }
-    /** Unsafe version of {@link #pNext}. */
+    /** Unsafe version of {@link #pNext() pNext}. */
     public static long npNext(long struct) { return memGetAddress(struct + VkPhysicalDevicePortabilitySubsetPropertiesKHR.PNEXT); }
-    /** Unsafe version of {@link #minVertexInputBindingStrideAlignment}. */
+    /** Unsafe version of {@link #minVertexInputBindingStrideAlignment() minVertexInputBindingStrideAlignment}. */
     public static int nminVertexInputBindingStrideAlignment(long struct) { return memGetInt(struct + VkPhysicalDevicePortabilitySubsetPropertiesKHR.MINVERTEXINPUTBINDINGSTRIDEALIGNMENT); }
 
     /** Unsafe version of {@link #sType(int) sType}. */
@@ -281,14 +277,11 @@ public class VkPhysicalDevicePortabilitySubsetPropertiesKHR extends Struct<VkPhy
         }
 
         /** @return the value of the {@code sType} field. */
-        @NativeType("VkStructureType")
-        public int sType() { return VkPhysicalDevicePortabilitySubsetPropertiesKHR.nsType(address()); }
+        public @NativeType("VkStructureType") int sType() { return VkPhysicalDevicePortabilitySubsetPropertiesKHR.nsType(address()); }
         /** @return the value of the {@code pNext} field. */
-        @NativeType("void *")
-        public long pNext() { return VkPhysicalDevicePortabilitySubsetPropertiesKHR.npNext(address()); }
+        public @NativeType("void *") long pNext() { return VkPhysicalDevicePortabilitySubsetPropertiesKHR.npNext(address()); }
         /** @return the value of the {@code minVertexInputBindingStrideAlignment} field. */
-        @NativeType("uint32_t")
-        public int minVertexInputBindingStrideAlignment() { return VkPhysicalDevicePortabilitySubsetPropertiesKHR.nminVertexInputBindingStrideAlignment(address()); }
+        public @NativeType("uint32_t") int minVertexInputBindingStrideAlignment() { return VkPhysicalDevicePortabilitySubsetPropertiesKHR.nminVertexInputBindingStrideAlignment(address()); }
 
         /** Sets the specified value to the {@code sType} field. */
         public VkPhysicalDevicePortabilitySubsetPropertiesKHR.Buffer sType(@NativeType("VkStructureType") int value) { VkPhysicalDevicePortabilitySubsetPropertiesKHR.nsType(address(), value); return this; }

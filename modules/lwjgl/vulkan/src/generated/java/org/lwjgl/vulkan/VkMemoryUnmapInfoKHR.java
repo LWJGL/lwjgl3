@@ -13,7 +13,6 @@ import org.lwjgl.*;
 import org.lwjgl.system.*;
 
 import static org.lwjgl.system.MemoryUtil.*;
-import static org.lwjgl.system.MemoryStack.*;
 
 /**
  * <pre>{@code
@@ -73,7 +72,6 @@ public class VkMemoryUnmapInfoKHR extends VkMemoryUnmapInfo {
         pNext(pNext);
         flags(flags);
         memory(memory);
-
         return this;
     }
 
@@ -103,7 +101,7 @@ public class VkMemoryUnmapInfoKHR extends VkMemoryUnmapInfo {
 
     /** Returns a new {@code VkMemoryUnmapInfoKHR} instance allocated with {@link BufferUtils}. */
     public static VkMemoryUnmapInfoKHR create() {
-        ByteBuffer container = BufferUtils.createByteBuffer(SIZEOF);
+        var container = BufferUtils.createByteBuffer(SIZEOF);
         return new VkMemoryUnmapInfoKHR(memAddress(container), container);
     }
 
@@ -141,7 +139,7 @@ public class VkMemoryUnmapInfoKHR extends VkMemoryUnmapInfo {
      * @param capacity the buffer capacity
      */
     public static VkMemoryUnmapInfoKHR.Buffer create(int capacity) {
-        ByteBuffer container = __create(capacity, SIZEOF);
+        var container = __create(capacity, SIZEOF);
         return new Buffer(memAddress(container), container, -1, 0, capacity, capacity);
     }
 

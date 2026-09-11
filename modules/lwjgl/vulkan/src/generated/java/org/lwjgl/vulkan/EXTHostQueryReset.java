@@ -5,12 +5,22 @@
  */
 package org.lwjgl.vulkan;
 
-import org.lwjgl.system.*;
+import java.lang.foreign.*;
 
-import static org.lwjgl.system.Checks.*;
-import static org.lwjgl.system.JNI.*;
+import org.lwjgl.system.*;
+import org.lwjgl.system.ffm.*;
+
+import static org.lwjgl.system.ffm.FFM.*;
 
 public class EXTHostQueryReset {
+
+    public static final Binding $ = ffmGenerate(Binding.class, VK.LIBRARY_CONFIG);
+
+    @FFMFunctionAddress
+    @FFMPrefix("vk")
+    public interface Binding {
+        void ResetQueryPoolEXT(MemorySegment __functionAddress, @FFMPointer long device, long queryPool, @FFMUnsigned int firstQuery, @FFMUnsigned int queryCount);
+    }
 
     public static final int VK_EXT_HOST_QUERY_RESET_SPEC_VERSION = 1;
 
@@ -26,11 +36,8 @@ public class EXTHostQueryReset {
 
     /** {@code void vkResetQueryPoolEXT(VkDevice device, VkQueryPool queryPool, uint32_t firstQuery, uint32_t queryCount)} */
     public static void vkResetQueryPoolEXT(VkDevice device, @NativeType("VkQueryPool") long queryPool, @NativeType("uint32_t") int firstQuery, @NativeType("uint32_t") int queryCount) {
-        long __functionAddress = device.getCapabilities().vkResetQueryPoolEXT;
-        if (CHECKS) {
-            check(__functionAddress);
-        }
-        callPJV(device.address(), queryPool, firstQuery, queryCount, __functionAddress);
+        var __functionAddress = device.capabilities().vkResetQueryPoolEXT;
+        $.ResetQueryPoolEXT(__functionAddress, device.address(), queryPool, firstQuery, queryCount);
     }
 
 }

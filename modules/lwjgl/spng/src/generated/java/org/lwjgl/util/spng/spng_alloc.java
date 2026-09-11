@@ -14,15 +14,14 @@ import org.lwjgl.system.*;
 
 import static org.lwjgl.system.Checks.*;
 import static org.lwjgl.system.MemoryUtil.*;
-import static org.lwjgl.system.MemoryStack.*;
 
 /**
  * <pre><code>
  * struct spng_alloc {
- *     {@link spng_malloc_fnI spng_malloc_fn} * malloc_fn;
- *     {@link spng_realloc_fnI spng_realloc_fn} * realloc_fn;
- *     {@link spng_calloc_fnI spng_calloc_fn} * calloc_fn;
- *     {@link spng_free_fnI spng_free_fn} * free_fn;
+ *     {@link spng_malloc_fn spng_malloc_fn} * malloc_fn;
+ *     {@link spng_realloc_fn spng_realloc_fn} * realloc_fn;
+ *     {@link spng_calloc_fn spng_calloc_fn} * calloc_fn;
+ *     {@link spng_free_fn spng_free_fn} * free_fn;
  * }</code></pre>
  */
 @NativeType("struct spng_alloc")
@@ -42,7 +41,7 @@ public class spng_alloc extends Struct<spng_alloc> implements NativeResource {
         FREE_FN;
 
     static {
-        Layout layout = __struct(
+        var layout = __struct(
             __member(POINTER_SIZE),
             __member(POINTER_SIZE),
             __member(POINTER_SIZE),
@@ -74,24 +73,21 @@ public class spng_alloc extends Struct<spng_alloc> implements NativeResource {
      * <p>The created instance holds a strong reference to the container object.</p>
      */
     public spng_alloc(ByteBuffer container) {
-        super(memAddress(container), __checkContainer(container, SIZEOF));
+        __checkContainer(container, SIZEOF);
+        super(memAddress(container), container);
     }
 
     @Override
     public int sizeof() { return SIZEOF; }
 
     /** @return a {@link PointerBuffer} view of the data pointed to by the {@code malloc_fn} field. */
-    @NativeType("spng_malloc_fn *")
-    public PointerBuffer malloc_fn(int capacity) { return nmalloc_fn(address(), capacity); }
+    public @NativeType("spng_malloc_fn *") PointerBuffer malloc_fn(int capacity) { return nmalloc_fn(address(), capacity); }
     /** @return a {@link PointerBuffer} view of the data pointed to by the {@code realloc_fn} field. */
-    @NativeType("spng_realloc_fn *")
-    public PointerBuffer realloc_fn(int capacity) { return nrealloc_fn(address(), capacity); }
+    public @NativeType("spng_realloc_fn *") PointerBuffer realloc_fn(int capacity) { return nrealloc_fn(address(), capacity); }
     /** @return a {@link PointerBuffer} view of the data pointed to by the {@code calloc_fn} field. */
-    @NativeType("spng_calloc_fn *")
-    public PointerBuffer calloc_fn(int capacity) { return ncalloc_fn(address(), capacity); }
+    public @NativeType("spng_calloc_fn *") PointerBuffer calloc_fn(int capacity) { return ncalloc_fn(address(), capacity); }
     /** @return a {@link PointerBuffer} view of the data pointed to by the {@code free_fn} field. */
-    @NativeType("spng_free_fn *")
-    public PointerBuffer free_fn(int capacity) { return nfree_fn(address(), capacity); }
+    public @NativeType("spng_free_fn *") PointerBuffer free_fn(int capacity) { return nfree_fn(address(), capacity); }
 
     /** Sets the address of the specified {@link PointerBuffer} to the {@code malloc_fn} field. */
     public spng_alloc malloc_fn(@NativeType("spng_malloc_fn *") PointerBuffer value) { nmalloc_fn(address(), value); return this; }
@@ -113,7 +109,6 @@ public class spng_alloc extends Struct<spng_alloc> implements NativeResource {
         realloc_fn(realloc_fn);
         calloc_fn(calloc_fn);
         free_fn(free_fn);
-
         return this;
     }
 
@@ -143,7 +138,7 @@ public class spng_alloc extends Struct<spng_alloc> implements NativeResource {
 
     /** Returns a new {@code spng_alloc} instance allocated with {@link BufferUtils}. */
     public static spng_alloc create() {
-        ByteBuffer container = BufferUtils.createByteBuffer(SIZEOF);
+        var container = BufferUtils.createByteBuffer(SIZEOF);
         return new spng_alloc(memAddress(container), container);
     }
 
@@ -181,7 +176,7 @@ public class spng_alloc extends Struct<spng_alloc> implements NativeResource {
      * @param capacity the buffer capacity
      */
     public static spng_alloc.Buffer create(int capacity) {
-        ByteBuffer container = __create(capacity, SIZEOF);
+        var container = __create(capacity, SIZEOF);
         return new Buffer(memAddress(container), container, -1, 0, capacity, capacity);
     }
 
@@ -314,17 +309,13 @@ public class spng_alloc extends Struct<spng_alloc> implements NativeResource {
         }
 
         /** @return a {@link PointerBuffer} view of the data pointed to by the {@code malloc_fn} field. */
-        @NativeType("spng_malloc_fn *")
-        public PointerBuffer malloc_fn(int capacity) { return spng_alloc.nmalloc_fn(address(), capacity); }
+        public @NativeType("spng_malloc_fn *") PointerBuffer malloc_fn(int capacity) { return spng_alloc.nmalloc_fn(address(), capacity); }
         /** @return a {@link PointerBuffer} view of the data pointed to by the {@code realloc_fn} field. */
-        @NativeType("spng_realloc_fn *")
-        public PointerBuffer realloc_fn(int capacity) { return spng_alloc.nrealloc_fn(address(), capacity); }
+        public @NativeType("spng_realloc_fn *") PointerBuffer realloc_fn(int capacity) { return spng_alloc.nrealloc_fn(address(), capacity); }
         /** @return a {@link PointerBuffer} view of the data pointed to by the {@code calloc_fn} field. */
-        @NativeType("spng_calloc_fn *")
-        public PointerBuffer calloc_fn(int capacity) { return spng_alloc.ncalloc_fn(address(), capacity); }
+        public @NativeType("spng_calloc_fn *") PointerBuffer calloc_fn(int capacity) { return spng_alloc.ncalloc_fn(address(), capacity); }
         /** @return a {@link PointerBuffer} view of the data pointed to by the {@code free_fn} field. */
-        @NativeType("spng_free_fn *")
-        public PointerBuffer free_fn(int capacity) { return spng_alloc.nfree_fn(address(), capacity); }
+        public @NativeType("spng_free_fn *") PointerBuffer free_fn(int capacity) { return spng_alloc.nfree_fn(address(), capacity); }
 
         /** Sets the address of the specified {@link PointerBuffer} to the {@code malloc_fn} field. */
         public spng_alloc.Buffer malloc_fn(@NativeType("spng_malloc_fn *") PointerBuffer value) { spng_alloc.nmalloc_fn(address(), value); return this; }

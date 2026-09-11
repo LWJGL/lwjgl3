@@ -13,7 +13,6 @@ import org.lwjgl.*;
 import org.lwjgl.system.*;
 
 import static org.lwjgl.system.MemoryUtil.*;
-import static org.lwjgl.system.MemoryStack.*;
 
 /**
  * <pre>{@code
@@ -40,7 +39,7 @@ public class VkAntiLagPresentationInfoAMD extends Struct<VkAntiLagPresentationIn
         FRAMEINDEX;
 
     static {
-        Layout layout = __struct(
+        var layout = __struct(
             __member(4),
             __member(POINTER_SIZE),
             __member(4),
@@ -72,24 +71,21 @@ public class VkAntiLagPresentationInfoAMD extends Struct<VkAntiLagPresentationIn
      * <p>The created instance holds a strong reference to the container object.</p>
      */
     public VkAntiLagPresentationInfoAMD(ByteBuffer container) {
-        super(memAddress(container), __checkContainer(container, SIZEOF));
+        __checkContainer(container, SIZEOF);
+        super(memAddress(container), container);
     }
 
     @Override
     public int sizeof() { return SIZEOF; }
 
     /** @return the value of the {@code sType} field. */
-    @NativeType("VkStructureType")
-    public int sType() { return nsType(address()); }
+    public @NativeType("VkStructureType") int sType() { return nsType(address()); }
     /** @return the value of the {@code pNext} field. */
-    @NativeType("void *")
-    public long pNext() { return npNext(address()); }
+    public @NativeType("void *") long pNext() { return npNext(address()); }
     /** @return the value of the {@code stage} field. */
-    @NativeType("VkAntiLagStageAMD")
-    public int stage() { return nstage(address()); }
+    public @NativeType("VkAntiLagStageAMD") int stage() { return nstage(address()); }
     /** @return the value of the {@code frameIndex} field. */
-    @NativeType("uint64_t")
-    public long frameIndex() { return nframeIndex(address()); }
+    public @NativeType("uint64_t") long frameIndex() { return nframeIndex(address()); }
 
     /** Sets the specified value to the {@code sType} field. */
     public VkAntiLagPresentationInfoAMD sType(@NativeType("VkStructureType") int value) { nsType(address(), value); return this; }
@@ -113,7 +109,6 @@ public class VkAntiLagPresentationInfoAMD extends Struct<VkAntiLagPresentationIn
         pNext(pNext);
         stage(stage);
         frameIndex(frameIndex);
-
         return this;
     }
 
@@ -143,7 +138,7 @@ public class VkAntiLagPresentationInfoAMD extends Struct<VkAntiLagPresentationIn
 
     /** Returns a new {@code VkAntiLagPresentationInfoAMD} instance allocated with {@link BufferUtils}. */
     public static VkAntiLagPresentationInfoAMD create() {
-        ByteBuffer container = BufferUtils.createByteBuffer(SIZEOF);
+        var container = BufferUtils.createByteBuffer(SIZEOF);
         return new VkAntiLagPresentationInfoAMD(memAddress(container), container);
     }
 
@@ -181,7 +176,7 @@ public class VkAntiLagPresentationInfoAMD extends Struct<VkAntiLagPresentationIn
      * @param capacity the buffer capacity
      */
     public static VkAntiLagPresentationInfoAMD.Buffer create(int capacity) {
-        ByteBuffer container = __create(capacity, SIZEOF);
+        var container = __create(capacity, SIZEOF);
         return new Buffer(memAddress(container), container, -1, 0, capacity, capacity);
     }
 
@@ -240,13 +235,13 @@ public class VkAntiLagPresentationInfoAMD extends Struct<VkAntiLagPresentationIn
 
     // -----------------------------------
 
-    /** Unsafe version of {@link #sType}. */
+    /** Unsafe version of {@link #sType() sType}. */
     public static int nsType(long struct) { return memGetInt(struct + VkAntiLagPresentationInfoAMD.STYPE); }
-    /** Unsafe version of {@link #pNext}. */
+    /** Unsafe version of {@link #pNext() pNext}. */
     public static long npNext(long struct) { return memGetAddress(struct + VkAntiLagPresentationInfoAMD.PNEXT); }
-    /** Unsafe version of {@link #stage}. */
+    /** Unsafe version of {@link #stage() stage}. */
     public static int nstage(long struct) { return memGetInt(struct + VkAntiLagPresentationInfoAMD.STAGE); }
-    /** Unsafe version of {@link #frameIndex}. */
+    /** Unsafe version of {@link #frameIndex() frameIndex}. */
     public static long nframeIndex(long struct) { return memGetLong(struct + VkAntiLagPresentationInfoAMD.FRAMEINDEX); }
 
     /** Unsafe version of {@link #sType(int) sType}. */
@@ -302,17 +297,13 @@ public class VkAntiLagPresentationInfoAMD extends Struct<VkAntiLagPresentationIn
         }
 
         /** @return the value of the {@code sType} field. */
-        @NativeType("VkStructureType")
-        public int sType() { return VkAntiLagPresentationInfoAMD.nsType(address()); }
+        public @NativeType("VkStructureType") int sType() { return VkAntiLagPresentationInfoAMD.nsType(address()); }
         /** @return the value of the {@code pNext} field. */
-        @NativeType("void *")
-        public long pNext() { return VkAntiLagPresentationInfoAMD.npNext(address()); }
+        public @NativeType("void *") long pNext() { return VkAntiLagPresentationInfoAMD.npNext(address()); }
         /** @return the value of the {@code stage} field. */
-        @NativeType("VkAntiLagStageAMD")
-        public int stage() { return VkAntiLagPresentationInfoAMD.nstage(address()); }
+        public @NativeType("VkAntiLagStageAMD") int stage() { return VkAntiLagPresentationInfoAMD.nstage(address()); }
         /** @return the value of the {@code frameIndex} field. */
-        @NativeType("uint64_t")
-        public long frameIndex() { return VkAntiLagPresentationInfoAMD.nframeIndex(address()); }
+        public @NativeType("uint64_t") long frameIndex() { return VkAntiLagPresentationInfoAMD.nframeIndex(address()); }
 
         /** Sets the specified value to the {@code sType} field. */
         public VkAntiLagPresentationInfoAMD.Buffer sType(@NativeType("VkStructureType") int value) { VkAntiLagPresentationInfoAMD.nsType(address(), value); return this; }

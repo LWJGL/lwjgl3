@@ -13,7 +13,6 @@ import org.lwjgl.*;
 import org.lwjgl.system.*;
 
 import static org.lwjgl.system.MemoryUtil.*;
-import static org.lwjgl.system.MemoryStack.*;
 
 /**
  * <pre>{@code
@@ -40,7 +39,7 @@ public class XrFrameEndInfoML extends Struct<XrFrameEndInfoML> implements Native
         FLAGS;
 
     static {
-        Layout layout = __struct(
+        var layout = __struct(
             __member(4),
             __member(POINTER_SIZE),
             __member(4),
@@ -72,23 +71,21 @@ public class XrFrameEndInfoML extends Struct<XrFrameEndInfoML> implements Native
      * <p>The created instance holds a strong reference to the container object.</p>
      */
     public XrFrameEndInfoML(ByteBuffer container) {
-        super(memAddress(container), __checkContainer(container, SIZEOF));
+        __checkContainer(container, SIZEOF);
+        super(memAddress(container), container);
     }
 
     @Override
     public int sizeof() { return SIZEOF; }
 
     /** @return the value of the {@code type} field. */
-    @NativeType("XrStructureType")
-    public int type() { return ntype(address()); }
+    public @NativeType("XrStructureType") int type() { return ntype(address()); }
     /** @return the value of the {@code next} field. */
-    @NativeType("void const *")
-    public long next() { return nnext(address()); }
+    public @NativeType("void const *") long next() { return nnext(address()); }
     /** @return the value of the {@code focusDistance} field. */
     public float focusDistance() { return nfocusDistance(address()); }
     /** @return the value of the {@code flags} field. */
-    @NativeType("XrFrameEndInfoFlagsML")
-    public long flags() { return nflags(address()); }
+    public @NativeType("XrFrameEndInfoFlagsML") long flags() { return nflags(address()); }
 
     /** Sets the specified value to the {@code type} field. */
     public XrFrameEndInfoML type(@NativeType("XrStructureType") int value) { ntype(address(), value); return this; }
@@ -112,7 +109,6 @@ public class XrFrameEndInfoML extends Struct<XrFrameEndInfoML> implements Native
         next(next);
         focusDistance(focusDistance);
         flags(flags);
-
         return this;
     }
 
@@ -142,7 +138,7 @@ public class XrFrameEndInfoML extends Struct<XrFrameEndInfoML> implements Native
 
     /** Returns a new {@code XrFrameEndInfoML} instance allocated with {@link BufferUtils}. */
     public static XrFrameEndInfoML create() {
-        ByteBuffer container = BufferUtils.createByteBuffer(SIZEOF);
+        var container = BufferUtils.createByteBuffer(SIZEOF);
         return new XrFrameEndInfoML(memAddress(container), container);
     }
 
@@ -180,7 +176,7 @@ public class XrFrameEndInfoML extends Struct<XrFrameEndInfoML> implements Native
      * @param capacity the buffer capacity
      */
     public static XrFrameEndInfoML.Buffer create(int capacity) {
-        ByteBuffer container = __create(capacity, SIZEOF);
+        var container = __create(capacity, SIZEOF);
         return new Buffer(memAddress(container), container, -1, 0, capacity, capacity);
     }
 
@@ -239,13 +235,13 @@ public class XrFrameEndInfoML extends Struct<XrFrameEndInfoML> implements Native
 
     // -----------------------------------
 
-    /** Unsafe version of {@link #type}. */
+    /** Unsafe version of {@link #type() type}. */
     public static int ntype(long struct) { return memGetInt(struct + XrFrameEndInfoML.TYPE); }
-    /** Unsafe version of {@link #next}. */
+    /** Unsafe version of {@link #next() next}. */
     public static long nnext(long struct) { return memGetAddress(struct + XrFrameEndInfoML.NEXT); }
-    /** Unsafe version of {@link #focusDistance}. */
+    /** Unsafe version of {@link #focusDistance() focusDistance}. */
     public static float nfocusDistance(long struct) { return memGetFloat(struct + XrFrameEndInfoML.FOCUSDISTANCE); }
-    /** Unsafe version of {@link #flags}. */
+    /** Unsafe version of {@link #flags() flags}. */
     public static long nflags(long struct) { return memGetLong(struct + XrFrameEndInfoML.FLAGS); }
 
     /** Unsafe version of {@link #type(int) type}. */
@@ -301,16 +297,13 @@ public class XrFrameEndInfoML extends Struct<XrFrameEndInfoML> implements Native
         }
 
         /** @return the value of the {@code type} field. */
-        @NativeType("XrStructureType")
-        public int type() { return XrFrameEndInfoML.ntype(address()); }
+        public @NativeType("XrStructureType") int type() { return XrFrameEndInfoML.ntype(address()); }
         /** @return the value of the {@code next} field. */
-        @NativeType("void const *")
-        public long next() { return XrFrameEndInfoML.nnext(address()); }
+        public @NativeType("void const *") long next() { return XrFrameEndInfoML.nnext(address()); }
         /** @return the value of the {@code focusDistance} field. */
         public float focusDistance() { return XrFrameEndInfoML.nfocusDistance(address()); }
         /** @return the value of the {@code flags} field. */
-        @NativeType("XrFrameEndInfoFlagsML")
-        public long flags() { return XrFrameEndInfoML.nflags(address()); }
+        public @NativeType("XrFrameEndInfoFlagsML") long flags() { return XrFrameEndInfoML.nflags(address()); }
 
         /** Sets the specified value to the {@code type} field. */
         public XrFrameEndInfoML.Buffer type(@NativeType("XrStructureType") int value) { XrFrameEndInfoML.ntype(address(), value); return this; }

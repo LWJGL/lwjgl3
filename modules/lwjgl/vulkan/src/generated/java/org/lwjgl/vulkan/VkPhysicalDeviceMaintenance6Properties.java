@@ -13,7 +13,6 @@ import org.lwjgl.*;
 import org.lwjgl.system.*;
 
 import static org.lwjgl.system.MemoryUtil.*;
-import static org.lwjgl.system.MemoryStack.*;
 
 /**
  * <pre>{@code
@@ -42,7 +41,7 @@ public class VkPhysicalDeviceMaintenance6Properties extends Struct<VkPhysicalDev
         FRAGMENTSHADINGRATECLAMPCOMBINERINPUTS;
 
     static {
-        Layout layout = __struct(
+        var layout = __struct(
             __member(4),
             __member(POINTER_SIZE),
             __member(4),
@@ -76,27 +75,23 @@ public class VkPhysicalDeviceMaintenance6Properties extends Struct<VkPhysicalDev
      * <p>The created instance holds a strong reference to the container object.</p>
      */
     public VkPhysicalDeviceMaintenance6Properties(ByteBuffer container) {
-        super(memAddress(container), __checkContainer(container, SIZEOF));
+        __checkContainer(container, SIZEOF);
+        super(memAddress(container), container);
     }
 
     @Override
     public int sizeof() { return SIZEOF; }
 
     /** @return the value of the {@code sType} field. */
-    @NativeType("VkStructureType")
-    public int sType() { return nsType(address()); }
+    public @NativeType("VkStructureType") int sType() { return nsType(address()); }
     /** @return the value of the {@code pNext} field. */
-    @NativeType("void *")
-    public long pNext() { return npNext(address()); }
+    public @NativeType("void *") long pNext() { return npNext(address()); }
     /** @return the value of the {@code blockTexelViewCompatibleMultipleLayers} field. */
-    @NativeType("VkBool32")
-    public boolean blockTexelViewCompatibleMultipleLayers() { return nblockTexelViewCompatibleMultipleLayers(address()) != 0; }
+    public @NativeType("VkBool32") boolean blockTexelViewCompatibleMultipleLayers() { return nblockTexelViewCompatibleMultipleLayers(address()) != 0; }
     /** @return the value of the {@code maxCombinedImageSamplerDescriptorCount} field. */
-    @NativeType("uint32_t")
-    public int maxCombinedImageSamplerDescriptorCount() { return nmaxCombinedImageSamplerDescriptorCount(address()); }
+    public @NativeType("uint32_t") int maxCombinedImageSamplerDescriptorCount() { return nmaxCombinedImageSamplerDescriptorCount(address()); }
     /** @return the value of the {@code fragmentShadingRateClampCombinerInputs} field. */
-    @NativeType("VkBool32")
-    public boolean fragmentShadingRateClampCombinerInputs() { return nfragmentShadingRateClampCombinerInputs(address()) != 0; }
+    public @NativeType("VkBool32") boolean fragmentShadingRateClampCombinerInputs() { return nfragmentShadingRateClampCombinerInputs(address()) != 0; }
 
     /** Sets the specified value to the {@code sType} field. */
     public VkPhysicalDeviceMaintenance6Properties sType(@NativeType("VkStructureType") int value) { nsType(address(), value); return this; }
@@ -112,7 +107,6 @@ public class VkPhysicalDeviceMaintenance6Properties extends Struct<VkPhysicalDev
     ) {
         sType(sType);
         pNext(pNext);
-
         return this;
     }
 
@@ -142,7 +136,7 @@ public class VkPhysicalDeviceMaintenance6Properties extends Struct<VkPhysicalDev
 
     /** Returns a new {@code VkPhysicalDeviceMaintenance6Properties} instance allocated with {@link BufferUtils}. */
     public static VkPhysicalDeviceMaintenance6Properties create() {
-        ByteBuffer container = BufferUtils.createByteBuffer(SIZEOF);
+        var container = BufferUtils.createByteBuffer(SIZEOF);
         return new VkPhysicalDeviceMaintenance6Properties(memAddress(container), container);
     }
 
@@ -180,7 +174,7 @@ public class VkPhysicalDeviceMaintenance6Properties extends Struct<VkPhysicalDev
      * @param capacity the buffer capacity
      */
     public static VkPhysicalDeviceMaintenance6Properties.Buffer create(int capacity) {
-        ByteBuffer container = __create(capacity, SIZEOF);
+        var container = __create(capacity, SIZEOF);
         return new Buffer(memAddress(container), container, -1, 0, capacity, capacity);
     }
 
@@ -239,15 +233,15 @@ public class VkPhysicalDeviceMaintenance6Properties extends Struct<VkPhysicalDev
 
     // -----------------------------------
 
-    /** Unsafe version of {@link #sType}. */
+    /** Unsafe version of {@link #sType() sType}. */
     public static int nsType(long struct) { return memGetInt(struct + VkPhysicalDeviceMaintenance6Properties.STYPE); }
-    /** Unsafe version of {@link #pNext}. */
+    /** Unsafe version of {@link #pNext() pNext}. */
     public static long npNext(long struct) { return memGetAddress(struct + VkPhysicalDeviceMaintenance6Properties.PNEXT); }
-    /** Unsafe version of {@link #blockTexelViewCompatibleMultipleLayers}. */
+    /** Unsafe version of {@link #blockTexelViewCompatibleMultipleLayers() blockTexelViewCompatibleMultipleLayers}. */
     public static int nblockTexelViewCompatibleMultipleLayers(long struct) { return memGetInt(struct + VkPhysicalDeviceMaintenance6Properties.BLOCKTEXELVIEWCOMPATIBLEMULTIPLELAYERS); }
-    /** Unsafe version of {@link #maxCombinedImageSamplerDescriptorCount}. */
+    /** Unsafe version of {@link #maxCombinedImageSamplerDescriptorCount() maxCombinedImageSamplerDescriptorCount}. */
     public static int nmaxCombinedImageSamplerDescriptorCount(long struct) { return memGetInt(struct + VkPhysicalDeviceMaintenance6Properties.MAXCOMBINEDIMAGESAMPLERDESCRIPTORCOUNT); }
-    /** Unsafe version of {@link #fragmentShadingRateClampCombinerInputs}. */
+    /** Unsafe version of {@link #fragmentShadingRateClampCombinerInputs() fragmentShadingRateClampCombinerInputs}. */
     public static int nfragmentShadingRateClampCombinerInputs(long struct) { return memGetInt(struct + VkPhysicalDeviceMaintenance6Properties.FRAGMENTSHADINGRATECLAMPCOMBINERINPUTS); }
 
     /** Unsafe version of {@link #sType(int) sType}. */
@@ -299,20 +293,15 @@ public class VkPhysicalDeviceMaintenance6Properties extends Struct<VkPhysicalDev
         }
 
         /** @return the value of the {@code sType} field. */
-        @NativeType("VkStructureType")
-        public int sType() { return VkPhysicalDeviceMaintenance6Properties.nsType(address()); }
+        public @NativeType("VkStructureType") int sType() { return VkPhysicalDeviceMaintenance6Properties.nsType(address()); }
         /** @return the value of the {@code pNext} field. */
-        @NativeType("void *")
-        public long pNext() { return VkPhysicalDeviceMaintenance6Properties.npNext(address()); }
+        public @NativeType("void *") long pNext() { return VkPhysicalDeviceMaintenance6Properties.npNext(address()); }
         /** @return the value of the {@code blockTexelViewCompatibleMultipleLayers} field. */
-        @NativeType("VkBool32")
-        public boolean blockTexelViewCompatibleMultipleLayers() { return VkPhysicalDeviceMaintenance6Properties.nblockTexelViewCompatibleMultipleLayers(address()) != 0; }
+        public @NativeType("VkBool32") boolean blockTexelViewCompatibleMultipleLayers() { return VkPhysicalDeviceMaintenance6Properties.nblockTexelViewCompatibleMultipleLayers(address()) != 0; }
         /** @return the value of the {@code maxCombinedImageSamplerDescriptorCount} field. */
-        @NativeType("uint32_t")
-        public int maxCombinedImageSamplerDescriptorCount() { return VkPhysicalDeviceMaintenance6Properties.nmaxCombinedImageSamplerDescriptorCount(address()); }
+        public @NativeType("uint32_t") int maxCombinedImageSamplerDescriptorCount() { return VkPhysicalDeviceMaintenance6Properties.nmaxCombinedImageSamplerDescriptorCount(address()); }
         /** @return the value of the {@code fragmentShadingRateClampCombinerInputs} field. */
-        @NativeType("VkBool32")
-        public boolean fragmentShadingRateClampCombinerInputs() { return VkPhysicalDeviceMaintenance6Properties.nfragmentShadingRateClampCombinerInputs(address()) != 0; }
+        public @NativeType("VkBool32") boolean fragmentShadingRateClampCombinerInputs() { return VkPhysicalDeviceMaintenance6Properties.nfragmentShadingRateClampCombinerInputs(address()) != 0; }
 
         /** Sets the specified value to the {@code sType} field. */
         public VkPhysicalDeviceMaintenance6Properties.Buffer sType(@NativeType("VkStructureType") int value) { VkPhysicalDeviceMaintenance6Properties.nsType(address(), value); return this; }

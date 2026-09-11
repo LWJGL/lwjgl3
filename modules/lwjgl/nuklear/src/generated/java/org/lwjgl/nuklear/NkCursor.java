@@ -13,7 +13,6 @@ import org.lwjgl.*;
 import org.lwjgl.system.*;
 
 import static org.lwjgl.system.MemoryUtil.*;
-import static org.lwjgl.system.MemoryStack.*;
 
 /**
  * <pre><code>
@@ -42,7 +41,7 @@ public class NkCursor extends Struct<NkCursor> implements NativeResource {
         NkImage.createSafe(NULL);
         NkVec2.createSafe(NULL);
 
-        Layout layout = __struct(
+        var layout = __struct(
             __member(NkImage.SIZEOF, NkImage.ALIGNOF),
             __member(NkVec2.SIZEOF, NkVec2.ALIGNOF),
             __member(NkVec2.SIZEOF, NkVec2.ALIGNOF)
@@ -72,21 +71,19 @@ public class NkCursor extends Struct<NkCursor> implements NativeResource {
      * <p>The created instance holds a strong reference to the container object.</p>
      */
     public NkCursor(ByteBuffer container) {
-        super(memAddress(container), __checkContainer(container, SIZEOF));
+        __checkContainer(container, SIZEOF);
+        super(memAddress(container), container);
     }
 
     @Override
     public int sizeof() { return SIZEOF; }
 
     /** @return a {@link NkImage} view of the {@code img} field. */
-    @NativeType("struct nk_image")
-    public NkImage img() { return nimg(address()); }
+    public @NativeType("struct nk_image") NkImage img() { return nimg(address()); }
     /** @return a {@link NkVec2} view of the {@code size} field. */
-    @NativeType("struct nk_vec2")
-    public NkVec2 size() { return nsize(address()); }
+    public @NativeType("struct nk_vec2") NkVec2 size() { return nsize(address()); }
     /** @return a {@link NkVec2} view of the {@code offset} field. */
-    @NativeType("struct nk_vec2")
-    public NkVec2 offset() { return noffset(address()); }
+    public @NativeType("struct nk_vec2") NkVec2 offset() { return noffset(address()); }
 
     /** Copies the specified {@link NkImage} to the {@code img} field. */
     public NkCursor img(@NativeType("struct nk_image") NkImage value) { nimg(address(), value); return this; }
@@ -110,7 +107,6 @@ public class NkCursor extends Struct<NkCursor> implements NativeResource {
         img(img);
         size(size);
         offset(offset);
-
         return this;
     }
 
@@ -140,7 +136,7 @@ public class NkCursor extends Struct<NkCursor> implements NativeResource {
 
     /** Returns a new {@code NkCursor} instance allocated with {@link BufferUtils}. */
     public static NkCursor create() {
-        ByteBuffer container = BufferUtils.createByteBuffer(SIZEOF);
+        var container = BufferUtils.createByteBuffer(SIZEOF);
         return new NkCursor(memAddress(container), container);
     }
 
@@ -178,7 +174,7 @@ public class NkCursor extends Struct<NkCursor> implements NativeResource {
      * @param capacity the buffer capacity
      */
     public static NkCursor.Buffer create(int capacity) {
-        ByteBuffer container = __create(capacity, SIZEOF);
+        var container = __create(capacity, SIZEOF);
         return new Buffer(memAddress(container), container, -1, 0, capacity, capacity);
     }
 
@@ -237,11 +233,11 @@ public class NkCursor extends Struct<NkCursor> implements NativeResource {
 
     // -----------------------------------
 
-    /** Unsafe version of {@link #img}. */
+    /** Unsafe version of {@link #img() img}. */
     public static NkImage nimg(long struct) { return NkImage.create(struct + NkCursor.IMG); }
-    /** Unsafe version of {@link #size}. */
+    /** Unsafe version of {@link #size() size}. */
     public static NkVec2 nsize(long struct) { return NkVec2.create(struct + NkCursor.SIZE); }
-    /** Unsafe version of {@link #offset}. */
+    /** Unsafe version of {@link #offset() offset}. */
     public static NkVec2 noffset(long struct) { return NkVec2.create(struct + NkCursor.OFFSET); }
 
     /** Unsafe version of {@link #img(NkImage) img}. */
@@ -295,14 +291,11 @@ public class NkCursor extends Struct<NkCursor> implements NativeResource {
         }
 
         /** @return a {@link NkImage} view of the {@code img} field. */
-        @NativeType("struct nk_image")
-        public NkImage img() { return NkCursor.nimg(address()); }
+        public @NativeType("struct nk_image") NkImage img() { return NkCursor.nimg(address()); }
         /** @return a {@link NkVec2} view of the {@code size} field. */
-        @NativeType("struct nk_vec2")
-        public NkVec2 size() { return NkCursor.nsize(address()); }
+        public @NativeType("struct nk_vec2") NkVec2 size() { return NkCursor.nsize(address()); }
         /** @return a {@link NkVec2} view of the {@code offset} field. */
-        @NativeType("struct nk_vec2")
-        public NkVec2 offset() { return NkCursor.noffset(address()); }
+        public @NativeType("struct nk_vec2") NkVec2 offset() { return NkCursor.noffset(address()); }
 
         /** Copies the specified {@link NkImage} to the {@code img} field. */
         public NkCursor.Buffer img(@NativeType("struct nk_image") NkImage value) { NkCursor.nimg(address(), value); return this; }

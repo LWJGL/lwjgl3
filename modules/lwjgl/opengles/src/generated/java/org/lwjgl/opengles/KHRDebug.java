@@ -10,11 +10,9 @@ import org.jspecify.annotations.*;
 import java.nio.*;
 
 import org.lwjgl.*;
-
 import org.lwjgl.system.*;
 
 import static org.lwjgl.system.Checks.*;
-import static org.lwjgl.system.JNI.*;
 import static org.lwjgl.system.MemoryStack.*;
 import static org.lwjgl.system.MemoryUtil.*;
 
@@ -90,15 +88,16 @@ public class KHRDebug {
     public static native void nglDebugMessageControlKHR(int source, int type, int severity, int count, long ids, boolean enabled);
 
     /** {@code void glDebugMessageControlKHR(GLenum source, GLenum type, GLenum severity, GLsizei count, GLuint const * ids, GLboolean enabled)} */
-    public static void glDebugMessageControlKHR(@NativeType("GLenum") int source, @NativeType("GLenum") int type, @NativeType("GLenum") int severity, @NativeType("GLuint const *") @Nullable IntBuffer ids, @NativeType("GLboolean") boolean enabled) {
+    public static void glDebugMessageControlKHR(@NativeType("GLenum") int source, @NativeType("GLenum") int type, @NativeType("GLenum") int severity, @Nullable @NativeType("GLuint const *") IntBuffer ids, @NativeType("GLboolean") boolean enabled) {
         nglDebugMessageControlKHR(source, type, severity, remainingSafe(ids), memAddressSafe(ids), enabled);
     }
 
     /** {@code void glDebugMessageControlKHR(GLenum source, GLenum type, GLenum severity, GLsizei count, GLuint const * ids, GLboolean enabled)} */
     public static void glDebugMessageControlKHR(@NativeType("GLenum") int source, @NativeType("GLenum") int type, @NativeType("GLenum") int severity, @NativeType("GLuint const *") int id, @NativeType("GLboolean") boolean enabled) {
-        MemoryStack stack = stackGet(); int stackPointer = stack.getPointer();
+        var stack = stackGet();
+        var stackPointer = stack.getPointer();
         try {
-            IntBuffer ids = stack.ints(id);
+            var ids = stack.ints(id);
             nglDebugMessageControlKHR(source, type, severity, 1, memAddress(ids), enabled);
         } finally {
             stack.setPointer(stackPointer);
@@ -117,10 +116,11 @@ public class KHRDebug {
 
     /** {@code void glDebugMessageInsertKHR(GLenum source, GLenum type, GLuint id, GLenum severity, GLsizei length, GLchar const * message)} */
     public static void glDebugMessageInsertKHR(@NativeType("GLenum") int source, @NativeType("GLenum") int type, @NativeType("GLuint") int id, @NativeType("GLenum") int severity, @NativeType("GLchar const *") CharSequence message) {
-        MemoryStack stack = stackGet(); int stackPointer = stack.getPointer();
+        var stack = stackGet();
+        var stackPointer = stack.getPointer();
         try {
-            int messageEncodedLength = stack.nUTF8(message, false);
-            long messageEncoded = stack.getPointerAddress();
+            var messageEncodedLength = stack.nUTF8(message, false);
+            var messageEncoded = stack.getPointerAddress();
             nglDebugMessageInsertKHR(source, type, id, severity, messageEncodedLength, messageEncoded);
         } finally {
             stack.setPointer(stackPointer);
@@ -133,7 +133,7 @@ public class KHRDebug {
     public static native void nglDebugMessageCallbackKHR(long callback, long userParam);
 
     /** {@code void glDebugMessageCallbackKHR(GLDEBUGPROCKHR callback, void const * userParam)} */
-    public static void glDebugMessageCallbackKHR(@NativeType("GLDEBUGPROCKHR") @Nullable GLDebugMessageKHRCallbackI callback, @NativeType("void const *") long userParam) {
+    public static void glDebugMessageCallbackKHR(@Nullable @NativeType("GLDEBUGPROCKHR") GLDebugMessageKHRCallback callback, @NativeType("void const *") long userParam) {
         nglDebugMessageCallbackKHR(memAddressSafe(callback), userParam);
     }
 
@@ -143,8 +143,7 @@ public class KHRDebug {
     public static native int nglGetDebugMessageLogKHR(int count, int bufsize, long sources, long types, long ids, long severities, long lengths, long messageLog);
 
     /** {@code GLuint glGetDebugMessageLogKHR(GLuint count, GLsizei bufsize, GLenum * sources, GLenum * types, GLuint * ids, GLenum * severities, GLsizei * lengths, GLchar * messageLog)} */
-    @NativeType("GLuint")
-    public static int glGetDebugMessageLogKHR(@NativeType("GLuint") int count, @NativeType("GLenum *") @Nullable IntBuffer sources, @NativeType("GLenum *") @Nullable IntBuffer types, @NativeType("GLuint *") @Nullable IntBuffer ids, @NativeType("GLenum *") @Nullable IntBuffer severities, @NativeType("GLsizei *") @Nullable IntBuffer lengths, @NativeType("GLchar *") @Nullable ByteBuffer messageLog) {
+    public static @NativeType("GLuint") int glGetDebugMessageLogKHR(@NativeType("GLuint") int count, @Nullable @NativeType("GLenum *") IntBuffer sources, @Nullable @NativeType("GLenum *") IntBuffer types, @Nullable @NativeType("GLuint *") IntBuffer ids, @Nullable @NativeType("GLenum *") IntBuffer severities, @Nullable @NativeType("GLsizei *") IntBuffer lengths, @Nullable @NativeType("GLchar *") ByteBuffer messageLog) {
         if (CHECKS) {
             checkSafe(sources, count);
             checkSafe(types, count);
@@ -169,11 +168,11 @@ public class KHRDebug {
     }
 
     /** {@code void glGetPointervKHR(GLenum pname, void ** params)} */
-    @NativeType("void")
-    public static long glGetPointerKHR(@NativeType("GLenum") int pname) {
-        MemoryStack stack = stackGet(); int stackPointer = stack.getPointer();
+    public static @NativeType("void") long glGetPointerKHR(@NativeType("GLenum") int pname) {
+        var stack = stackGet();
+        var stackPointer = stack.getPointer();
         try {
-            PointerBuffer params = stack.callocPointer(1);
+            var params = stack.callocPointer(1);
             nglGetPointervKHR(pname, memAddress(params));
             return params.get(0);
         } finally {
@@ -193,10 +192,11 @@ public class KHRDebug {
 
     /** {@code void glPushDebugGroupKHR(GLenum source, GLuint id, GLsizei length, GLchar const * message)} */
     public static void glPushDebugGroupKHR(@NativeType("GLenum") int source, @NativeType("GLuint") int id, @NativeType("GLchar const *") CharSequence message) {
-        MemoryStack stack = stackGet(); int stackPointer = stack.getPointer();
+        var stack = stackGet();
+        var stackPointer = stack.getPointer();
         try {
-            int messageEncodedLength = stack.nUTF8(message, false);
-            long messageEncoded = stack.getPointerAddress();
+            var messageEncodedLength = stack.nUTF8(message, false);
+            var messageEncoded = stack.getPointerAddress();
             nglPushDebugGroupKHR(source, id, messageEncodedLength, messageEncoded);
         } finally {
             stack.setPointer(stackPointer);
@@ -220,10 +220,11 @@ public class KHRDebug {
 
     /** {@code void glObjectLabelKHR(GLenum identifier, GLuint name, GLsizei length, GLchar const * label)} */
     public static void glObjectLabelKHR(@NativeType("GLenum") int identifier, @NativeType("GLuint") int name, @NativeType("GLchar const *") CharSequence label) {
-        MemoryStack stack = stackGet(); int stackPointer = stack.getPointer();
+        var stack = stackGet();
+        var stackPointer = stack.getPointer();
         try {
-            int labelEncodedLength = stack.nUTF8(label, false);
-            long labelEncoded = stack.getPointerAddress();
+            var labelEncodedLength = stack.nUTF8(label, false);
+            var labelEncoded = stack.getPointerAddress();
             nglObjectLabelKHR(identifier, name, labelEncodedLength, labelEncoded);
         } finally {
             stack.setPointer(stackPointer);
@@ -236,7 +237,7 @@ public class KHRDebug {
     public static native void nglGetObjectLabelKHR(int identifier, int name, int bufSize, long length, long label);
 
     /** {@code void glGetObjectLabelKHR(GLenum identifier, GLuint name, GLsizei bufSize, GLsizei * length, GLchar * label)} */
-    public static void glGetObjectLabelKHR(@NativeType("GLenum") int identifier, @NativeType("GLuint") int name, @NativeType("GLsizei *") @Nullable IntBuffer length, @NativeType("GLchar *") ByteBuffer label) {
+    public static void glGetObjectLabelKHR(@NativeType("GLenum") int identifier, @NativeType("GLuint") int name, @Nullable @NativeType("GLsizei *") IntBuffer length, @NativeType("GLchar *") ByteBuffer label) {
         if (CHECKS) {
             checkSafe(length, 1);
         }
@@ -244,12 +245,12 @@ public class KHRDebug {
     }
 
     /** {@code void glGetObjectLabelKHR(GLenum identifier, GLuint name, GLsizei bufSize, GLsizei * length, GLchar * label)} */
-    @NativeType("void")
-    public static String glGetObjectLabelKHR(@NativeType("GLenum") int identifier, @NativeType("GLuint") int name, @NativeType("GLsizei") int bufSize) {
-        MemoryStack stack = stackGet(); int stackPointer = stack.getPointer();
+    public static @NativeType("void") String glGetObjectLabelKHR(@NativeType("GLenum") int identifier, @NativeType("GLuint") int name, @NativeType("GLsizei") int bufSize) {
+        var stack = stackGet();
+        var stackPointer = stack.getPointer();
         try {
-            IntBuffer length = stack.ints(0);
-            ByteBuffer label = stack.malloc(bufSize);
+            var length = stack.ints(0);
+            var label = stack.malloc(bufSize);
             nglGetObjectLabelKHR(identifier, name, bufSize, memAddress(length), memAddress(label));
             return memUTF8(label, length.get(0));
         } finally {
@@ -258,8 +259,7 @@ public class KHRDebug {
     }
 
     /** {@code void glGetObjectLabelKHR(GLenum identifier, GLuint name, GLsizei bufSize, GLsizei * length, GLchar * label)} */
-    @NativeType("void")
-    public static String glGetObjectLabelKHR(@NativeType("GLenum") int identifier, @NativeType("GLuint") int name) {
+    public static @NativeType("void") String glGetObjectLabelKHR(@NativeType("GLenum") int identifier, @NativeType("GLuint") int name) {
         return glGetObjectLabelKHR(identifier, name, GLES20.glGetInteger(GL_MAX_LABEL_LENGTH_KHR));
     }
 
@@ -281,10 +281,11 @@ public class KHRDebug {
         if (CHECKS) {
             check(ptr);
         }
-        MemoryStack stack = stackGet(); int stackPointer = stack.getPointer();
+        var stack = stackGet();
+        var stackPointer = stack.getPointer();
         try {
-            int labelEncodedLength = stack.nUTF8(label, false);
-            long labelEncoded = stack.getPointerAddress();
+            var labelEncodedLength = stack.nUTF8(label, false);
+            var labelEncoded = stack.getPointerAddress();
             nglObjectPtrLabelKHR(ptr, labelEncodedLength, labelEncoded);
         } finally {
             stack.setPointer(stackPointer);
@@ -297,7 +298,7 @@ public class KHRDebug {
     public static native void nglGetObjectPtrLabelKHR(long ptr, int bufSize, long length, long label);
 
     /** {@code void glGetObjectPtrLabelKHR(void * ptr, GLsizei bufSize, GLsizei * length, GLchar * label)} */
-    public static void glGetObjectPtrLabelKHR(@NativeType("void *") long ptr, @NativeType("GLsizei *") @Nullable IntBuffer length, @NativeType("GLchar *") ByteBuffer label) {
+    public static void glGetObjectPtrLabelKHR(@NativeType("void *") long ptr, @Nullable @NativeType("GLsizei *") IntBuffer length, @NativeType("GLchar *") ByteBuffer label) {
         if (CHECKS) {
             check(ptr);
             checkSafe(length, 1);
@@ -306,15 +307,15 @@ public class KHRDebug {
     }
 
     /** {@code void glGetObjectPtrLabelKHR(void * ptr, GLsizei bufSize, GLsizei * length, GLchar * label)} */
-    @NativeType("void")
-    public static String glGetObjectPtrLabelKHR(@NativeType("void *") long ptr, @NativeType("GLsizei") int bufSize) {
+    public static @NativeType("void") String glGetObjectPtrLabelKHR(@NativeType("void *") long ptr, @NativeType("GLsizei") int bufSize) {
         if (CHECKS) {
             check(ptr);
         }
-        MemoryStack stack = stackGet(); int stackPointer = stack.getPointer();
+        var stack = stackGet();
+        var stackPointer = stack.getPointer();
         try {
-            IntBuffer length = stack.ints(0);
-            ByteBuffer label = stack.malloc(bufSize);
+            var length = stack.ints(0);
+            var label = stack.malloc(bufSize);
             nglGetObjectPtrLabelKHR(ptr, bufSize, memAddress(length), memAddress(label));
             return memUTF8(label, length.get(0));
         } finally {
@@ -323,54 +324,8 @@ public class KHRDebug {
     }
 
     /** {@code void glGetObjectPtrLabelKHR(void * ptr, GLsizei bufSize, GLsizei * length, GLchar * label)} */
-    @NativeType("void")
-    public static String glGetObjectPtrLabelKHR(@NativeType("void *") long ptr) {
+    public static @NativeType("void") String glGetObjectPtrLabelKHR(@NativeType("void *") long ptr) {
         return glGetObjectPtrLabelKHR(ptr, GLES20.glGetInteger(GL_MAX_LABEL_LENGTH_KHR));
-    }
-
-    /** {@code void glDebugMessageControlKHR(GLenum source, GLenum type, GLenum severity, GLsizei count, GLuint const * ids, GLboolean enabled)} */
-    public static void glDebugMessageControlKHR(@NativeType("GLenum") int source, @NativeType("GLenum") int type, @NativeType("GLenum") int severity, @NativeType("GLuint const *") int @Nullable [] ids, @NativeType("GLboolean") boolean enabled) {
-        long __functionAddress = GLES.getICD().glDebugMessageControlKHR;
-        if (CHECKS) {
-            check(__functionAddress);
-        }
-        callPV(source, type, severity, lengthSafe(ids), ids, enabled, __functionAddress);
-    }
-
-    /** {@code GLuint glGetDebugMessageLogKHR(GLuint count, GLsizei bufsize, GLenum * sources, GLenum * types, GLuint * ids, GLenum * severities, GLsizei * lengths, GLchar * messageLog)} */
-    @NativeType("GLuint")
-    public static int glGetDebugMessageLogKHR(@NativeType("GLuint") int count, @NativeType("GLenum *") int @Nullable [] sources, @NativeType("GLenum *") int @Nullable [] types, @NativeType("GLuint *") int @Nullable [] ids, @NativeType("GLenum *") int @Nullable [] severities, @NativeType("GLsizei *") int @Nullable [] lengths, @NativeType("GLchar *") @Nullable ByteBuffer messageLog) {
-        long __functionAddress = GLES.getICD().glGetDebugMessageLogKHR;
-        if (CHECKS) {
-            check(__functionAddress);
-            checkSafe(sources, count);
-            checkSafe(types, count);
-            checkSafe(ids, count);
-            checkSafe(severities, count);
-            checkSafe(lengths, count);
-        }
-        return callPPPPPPI(count, remainingSafe(messageLog), sources, types, ids, severities, lengths, memAddressSafe(messageLog), __functionAddress);
-    }
-
-    /** {@code void glGetObjectLabelKHR(GLenum identifier, GLuint name, GLsizei bufSize, GLsizei * length, GLchar * label)} */
-    public static void glGetObjectLabelKHR(@NativeType("GLenum") int identifier, @NativeType("GLuint") int name, @NativeType("GLsizei *") int @Nullable [] length, @NativeType("GLchar *") ByteBuffer label) {
-        long __functionAddress = GLES.getICD().glGetObjectLabelKHR;
-        if (CHECKS) {
-            check(__functionAddress);
-            checkSafe(length, 1);
-        }
-        callPPV(identifier, name, label.remaining(), length, memAddress(label), __functionAddress);
-    }
-
-    /** {@code void glGetObjectPtrLabelKHR(void * ptr, GLsizei bufSize, GLsizei * length, GLchar * label)} */
-    public static void glGetObjectPtrLabelKHR(@NativeType("void *") long ptr, @NativeType("GLsizei *") int @Nullable [] length, @NativeType("GLchar *") ByteBuffer label) {
-        long __functionAddress = GLES.getICD().glGetObjectPtrLabelKHR;
-        if (CHECKS) {
-            check(__functionAddress);
-            check(ptr);
-            checkSafe(length, 1);
-        }
-        callPPPV(ptr, label.remaining(), length, memAddress(label), __functionAddress);
     }
 
 }

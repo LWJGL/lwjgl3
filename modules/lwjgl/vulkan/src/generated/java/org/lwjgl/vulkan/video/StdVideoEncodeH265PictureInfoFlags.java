@@ -13,7 +13,6 @@ import org.lwjgl.*;
 import org.lwjgl.system.*;
 
 import static org.lwjgl.system.MemoryUtil.*;
-import static org.lwjgl.system.MemoryStack.*;
 
 /**
  * <pre>{@code
@@ -44,7 +43,7 @@ public class StdVideoEncodeH265PictureInfoFlags extends Struct<StdVideoEncodeH26
         BITFIELD1;
 
     static {
-        Layout layout = __struct(
+        var layout = __struct(
             __member(4),
             __member(4)
         );
@@ -72,39 +71,31 @@ public class StdVideoEncodeH265PictureInfoFlags extends Struct<StdVideoEncodeH26
      * <p>The created instance holds a strong reference to the container object.</p>
      */
     public StdVideoEncodeH265PictureInfoFlags(ByteBuffer container) {
-        super(memAddress(container), __checkContainer(container, SIZEOF));
+        __checkContainer(container, SIZEOF);
+        super(memAddress(container), container);
     }
 
     @Override
     public int sizeof() { return SIZEOF; }
 
     /** @return the value of the {@code is_reference} field. */
-    @NativeType("uint32_t")
-    public boolean is_reference() { return nis_reference(address()) != 0; }
+    public @NativeType("uint32_t") boolean is_reference() { return nis_reference(address()) != 0; }
     /** @return the value of the {@code IrapPicFlag} field. */
-    @NativeType("uint32_t")
-    public boolean IrapPicFlag() { return nIrapPicFlag(address()) != 0; }
+    public @NativeType("uint32_t") boolean IrapPicFlag() { return nIrapPicFlag(address()) != 0; }
     /** @return the value of the {@code used_for_long_term_reference} field. */
-    @NativeType("uint32_t")
-    public boolean used_for_long_term_reference() { return nused_for_long_term_reference(address()) != 0; }
+    public @NativeType("uint32_t") boolean used_for_long_term_reference() { return nused_for_long_term_reference(address()) != 0; }
     /** @return the value of the {@code discardable_flag} field. */
-    @NativeType("uint32_t")
-    public boolean discardable_flag() { return ndiscardable_flag(address()) != 0; }
+    public @NativeType("uint32_t") boolean discardable_flag() { return ndiscardable_flag(address()) != 0; }
     /** @return the value of the {@code cross_layer_bla_flag} field. */
-    @NativeType("uint32_t")
-    public boolean cross_layer_bla_flag() { return ncross_layer_bla_flag(address()) != 0; }
+    public @NativeType("uint32_t") boolean cross_layer_bla_flag() { return ncross_layer_bla_flag(address()) != 0; }
     /** @return the value of the {@code pic_output_flag} field. */
-    @NativeType("uint32_t")
-    public boolean pic_output_flag() { return npic_output_flag(address()) != 0; }
+    public @NativeType("uint32_t") boolean pic_output_flag() { return npic_output_flag(address()) != 0; }
     /** @return the value of the {@code no_output_of_prior_pics_flag} field. */
-    @NativeType("uint32_t")
-    public boolean no_output_of_prior_pics_flag() { return nno_output_of_prior_pics_flag(address()) != 0; }
+    public @NativeType("uint32_t") boolean no_output_of_prior_pics_flag() { return nno_output_of_prior_pics_flag(address()) != 0; }
     /** @return the value of the {@code short_term_ref_pic_set_sps_flag} field. */
-    @NativeType("uint32_t")
-    public boolean short_term_ref_pic_set_sps_flag() { return nshort_term_ref_pic_set_sps_flag(address()) != 0; }
+    public @NativeType("uint32_t") boolean short_term_ref_pic_set_sps_flag() { return nshort_term_ref_pic_set_sps_flag(address()) != 0; }
     /** @return the value of the {@code slice_temporal_mvp_enabled_flag} field. */
-    @NativeType("uint32_t")
-    public boolean slice_temporal_mvp_enabled_flag() { return nslice_temporal_mvp_enabled_flag(address()) != 0; }
+    public @NativeType("uint32_t") boolean slice_temporal_mvp_enabled_flag() { return nslice_temporal_mvp_enabled_flag(address()) != 0; }
 
     /** Sets the specified value to the {@code is_reference} field. */
     public StdVideoEncodeH265PictureInfoFlags is_reference(@NativeType("uint32_t") boolean value) { nis_reference(address(), value ? 1 : 0); return this; }
@@ -146,7 +137,6 @@ public class StdVideoEncodeH265PictureInfoFlags extends Struct<StdVideoEncodeH26
         no_output_of_prior_pics_flag(no_output_of_prior_pics_flag);
         short_term_ref_pic_set_sps_flag(short_term_ref_pic_set_sps_flag);
         slice_temporal_mvp_enabled_flag(slice_temporal_mvp_enabled_flag);
-
         return this;
     }
 
@@ -176,7 +166,7 @@ public class StdVideoEncodeH265PictureInfoFlags extends Struct<StdVideoEncodeH26
 
     /** Returns a new {@code StdVideoEncodeH265PictureInfoFlags} instance allocated with {@link BufferUtils}. */
     public static StdVideoEncodeH265PictureInfoFlags create() {
-        ByteBuffer container = BufferUtils.createByteBuffer(SIZEOF);
+        var container = BufferUtils.createByteBuffer(SIZEOF);
         return new StdVideoEncodeH265PictureInfoFlags(memAddress(container), container);
     }
 
@@ -214,7 +204,7 @@ public class StdVideoEncodeH265PictureInfoFlags extends Struct<StdVideoEncodeH26
      * @param capacity the buffer capacity
      */
     public static StdVideoEncodeH265PictureInfoFlags.Buffer create(int capacity) {
-        ByteBuffer container = __create(capacity, SIZEOF);
+        var container = __create(capacity, SIZEOF);
         return new Buffer(memAddress(container), container, -1, 0, capacity, capacity);
     }
 
@@ -274,23 +264,23 @@ public class StdVideoEncodeH265PictureInfoFlags extends Struct<StdVideoEncodeH26
     // -----------------------------------
 
     static int nbitfield0(long struct) { return memGetInt(struct + StdVideoEncodeH265PictureInfoFlags.BITFIELD0); }
-    /** Unsafe version of {@link #is_reference}. */
+    /** Unsafe version of {@link #is_reference() is_reference}. */
     public static int nis_reference(long struct) { return nbitfield0(struct) & 0x00_00_00_01; }
-    /** Unsafe version of {@link #IrapPicFlag}. */
+    /** Unsafe version of {@link #IrapPicFlag() IrapPicFlag}. */
     public static int nIrapPicFlag(long struct) { return (nbitfield0(struct) & 0x00_00_00_02) >>> 1; }
-    /** Unsafe version of {@link #used_for_long_term_reference}. */
+    /** Unsafe version of {@link #used_for_long_term_reference() used_for_long_term_reference}. */
     public static int nused_for_long_term_reference(long struct) { return (nbitfield0(struct) & 0x00_00_00_04) >>> 2; }
-    /** Unsafe version of {@link #discardable_flag}. */
+    /** Unsafe version of {@link #discardable_flag() discardable_flag}. */
     public static int ndiscardable_flag(long struct) { return (nbitfield0(struct) & 0x00_00_00_08) >>> 3; }
-    /** Unsafe version of {@link #cross_layer_bla_flag}. */
+    /** Unsafe version of {@link #cross_layer_bla_flag() cross_layer_bla_flag}. */
     public static int ncross_layer_bla_flag(long struct) { return (nbitfield0(struct) & 0x00_00_00_10) >>> 4; }
-    /** Unsafe version of {@link #pic_output_flag}. */
+    /** Unsafe version of {@link #pic_output_flag() pic_output_flag}. */
     public static int npic_output_flag(long struct) { return (nbitfield0(struct) & 0x00_00_00_20) >>> 5; }
-    /** Unsafe version of {@link #no_output_of_prior_pics_flag}. */
+    /** Unsafe version of {@link #no_output_of_prior_pics_flag() no_output_of_prior_pics_flag}. */
     public static int nno_output_of_prior_pics_flag(long struct) { return (nbitfield0(struct) & 0x00_00_00_40) >>> 6; }
-    /** Unsafe version of {@link #short_term_ref_pic_set_sps_flag}. */
+    /** Unsafe version of {@link #short_term_ref_pic_set_sps_flag() short_term_ref_pic_set_sps_flag}. */
     public static int nshort_term_ref_pic_set_sps_flag(long struct) { return (nbitfield0(struct) & 0x00_00_00_80) >>> 7; }
-    /** Unsafe version of {@link #slice_temporal_mvp_enabled_flag}. */
+    /** Unsafe version of {@link #slice_temporal_mvp_enabled_flag() slice_temporal_mvp_enabled_flag}. */
     public static int nslice_temporal_mvp_enabled_flag(long struct) { return (nbitfield0(struct) & 0x00_00_01_00) >>> 8; }
     static int nbitfield1(long struct) { return memGetInt(struct + StdVideoEncodeH265PictureInfoFlags.BITFIELD1); }
     static int nreserved(long struct) { return nbitfield1(struct) & 0x00_7F_FF_FF; }
@@ -361,32 +351,23 @@ public class StdVideoEncodeH265PictureInfoFlags extends Struct<StdVideoEncodeH26
         }
 
         /** @return the value of the {@code is_reference} field. */
-        @NativeType("uint32_t")
-        public boolean is_reference() { return StdVideoEncodeH265PictureInfoFlags.nis_reference(address()) != 0; }
+        public @NativeType("uint32_t") boolean is_reference() { return StdVideoEncodeH265PictureInfoFlags.nis_reference(address()) != 0; }
         /** @return the value of the {@code IrapPicFlag} field. */
-        @NativeType("uint32_t")
-        public boolean IrapPicFlag() { return StdVideoEncodeH265PictureInfoFlags.nIrapPicFlag(address()) != 0; }
+        public @NativeType("uint32_t") boolean IrapPicFlag() { return StdVideoEncodeH265PictureInfoFlags.nIrapPicFlag(address()) != 0; }
         /** @return the value of the {@code used_for_long_term_reference} field. */
-        @NativeType("uint32_t")
-        public boolean used_for_long_term_reference() { return StdVideoEncodeH265PictureInfoFlags.nused_for_long_term_reference(address()) != 0; }
+        public @NativeType("uint32_t") boolean used_for_long_term_reference() { return StdVideoEncodeH265PictureInfoFlags.nused_for_long_term_reference(address()) != 0; }
         /** @return the value of the {@code discardable_flag} field. */
-        @NativeType("uint32_t")
-        public boolean discardable_flag() { return StdVideoEncodeH265PictureInfoFlags.ndiscardable_flag(address()) != 0; }
+        public @NativeType("uint32_t") boolean discardable_flag() { return StdVideoEncodeH265PictureInfoFlags.ndiscardable_flag(address()) != 0; }
         /** @return the value of the {@code cross_layer_bla_flag} field. */
-        @NativeType("uint32_t")
-        public boolean cross_layer_bla_flag() { return StdVideoEncodeH265PictureInfoFlags.ncross_layer_bla_flag(address()) != 0; }
+        public @NativeType("uint32_t") boolean cross_layer_bla_flag() { return StdVideoEncodeH265PictureInfoFlags.ncross_layer_bla_flag(address()) != 0; }
         /** @return the value of the {@code pic_output_flag} field. */
-        @NativeType("uint32_t")
-        public boolean pic_output_flag() { return StdVideoEncodeH265PictureInfoFlags.npic_output_flag(address()) != 0; }
+        public @NativeType("uint32_t") boolean pic_output_flag() { return StdVideoEncodeH265PictureInfoFlags.npic_output_flag(address()) != 0; }
         /** @return the value of the {@code no_output_of_prior_pics_flag} field. */
-        @NativeType("uint32_t")
-        public boolean no_output_of_prior_pics_flag() { return StdVideoEncodeH265PictureInfoFlags.nno_output_of_prior_pics_flag(address()) != 0; }
+        public @NativeType("uint32_t") boolean no_output_of_prior_pics_flag() { return StdVideoEncodeH265PictureInfoFlags.nno_output_of_prior_pics_flag(address()) != 0; }
         /** @return the value of the {@code short_term_ref_pic_set_sps_flag} field. */
-        @NativeType("uint32_t")
-        public boolean short_term_ref_pic_set_sps_flag() { return StdVideoEncodeH265PictureInfoFlags.nshort_term_ref_pic_set_sps_flag(address()) != 0; }
+        public @NativeType("uint32_t") boolean short_term_ref_pic_set_sps_flag() { return StdVideoEncodeH265PictureInfoFlags.nshort_term_ref_pic_set_sps_flag(address()) != 0; }
         /** @return the value of the {@code slice_temporal_mvp_enabled_flag} field. */
-        @NativeType("uint32_t")
-        public boolean slice_temporal_mvp_enabled_flag() { return StdVideoEncodeH265PictureInfoFlags.nslice_temporal_mvp_enabled_flag(address()) != 0; }
+        public @NativeType("uint32_t") boolean slice_temporal_mvp_enabled_flag() { return StdVideoEncodeH265PictureInfoFlags.nslice_temporal_mvp_enabled_flag(address()) != 0; }
 
         /** Sets the specified value to the {@code is_reference} field. */
         public StdVideoEncodeH265PictureInfoFlags.Buffer is_reference(@NativeType("uint32_t") boolean value) { StdVideoEncodeH265PictureInfoFlags.nis_reference(address(), value ? 1 : 0); return this; }

@@ -13,7 +13,6 @@ import org.lwjgl.*;
 import org.lwjgl.system.*;
 
 import static org.lwjgl.system.MemoryUtil.*;
-import static org.lwjgl.system.MemoryStack.*;
 
 /**
  * <pre>{@code
@@ -40,7 +39,7 @@ public class VkHostImageCopyDevicePerformanceQuery extends Struct<VkHostImageCop
         IDENTICALMEMORYLAYOUT;
 
     static {
-        Layout layout = __struct(
+        var layout = __struct(
             __member(4),
             __member(POINTER_SIZE),
             __member(4),
@@ -72,24 +71,21 @@ public class VkHostImageCopyDevicePerformanceQuery extends Struct<VkHostImageCop
      * <p>The created instance holds a strong reference to the container object.</p>
      */
     public VkHostImageCopyDevicePerformanceQuery(ByteBuffer container) {
-        super(memAddress(container), __checkContainer(container, SIZEOF));
+        __checkContainer(container, SIZEOF);
+        super(memAddress(container), container);
     }
 
     @Override
     public int sizeof() { return SIZEOF; }
 
     /** @return the value of the {@code sType} field. */
-    @NativeType("VkStructureType")
-    public int sType() { return nsType(address()); }
+    public @NativeType("VkStructureType") int sType() { return nsType(address()); }
     /** @return the value of the {@code pNext} field. */
-    @NativeType("void *")
-    public long pNext() { return npNext(address()); }
+    public @NativeType("void *") long pNext() { return npNext(address()); }
     /** @return the value of the {@code optimalDeviceAccess} field. */
-    @NativeType("VkBool32")
-    public boolean optimalDeviceAccess() { return noptimalDeviceAccess(address()) != 0; }
+    public @NativeType("VkBool32") boolean optimalDeviceAccess() { return noptimalDeviceAccess(address()) != 0; }
     /** @return the value of the {@code identicalMemoryLayout} field. */
-    @NativeType("VkBool32")
-    public boolean identicalMemoryLayout() { return nidenticalMemoryLayout(address()) != 0; }
+    public @NativeType("VkBool32") boolean identicalMemoryLayout() { return nidenticalMemoryLayout(address()) != 0; }
 
     /** Sets the specified value to the {@code sType} field. */
     public VkHostImageCopyDevicePerformanceQuery sType(@NativeType("VkStructureType") int value) { nsType(address(), value); return this; }
@@ -105,7 +101,6 @@ public class VkHostImageCopyDevicePerformanceQuery extends Struct<VkHostImageCop
     ) {
         sType(sType);
         pNext(pNext);
-
         return this;
     }
 
@@ -135,7 +130,7 @@ public class VkHostImageCopyDevicePerformanceQuery extends Struct<VkHostImageCop
 
     /** Returns a new {@code VkHostImageCopyDevicePerformanceQuery} instance allocated with {@link BufferUtils}. */
     public static VkHostImageCopyDevicePerformanceQuery create() {
-        ByteBuffer container = BufferUtils.createByteBuffer(SIZEOF);
+        var container = BufferUtils.createByteBuffer(SIZEOF);
         return new VkHostImageCopyDevicePerformanceQuery(memAddress(container), container);
     }
 
@@ -173,7 +168,7 @@ public class VkHostImageCopyDevicePerformanceQuery extends Struct<VkHostImageCop
      * @param capacity the buffer capacity
      */
     public static VkHostImageCopyDevicePerformanceQuery.Buffer create(int capacity) {
-        ByteBuffer container = __create(capacity, SIZEOF);
+        var container = __create(capacity, SIZEOF);
         return new Buffer(memAddress(container), container, -1, 0, capacity, capacity);
     }
 
@@ -232,13 +227,13 @@ public class VkHostImageCopyDevicePerformanceQuery extends Struct<VkHostImageCop
 
     // -----------------------------------
 
-    /** Unsafe version of {@link #sType}. */
+    /** Unsafe version of {@link #sType() sType}. */
     public static int nsType(long struct) { return memGetInt(struct + VkHostImageCopyDevicePerformanceQuery.STYPE); }
-    /** Unsafe version of {@link #pNext}. */
+    /** Unsafe version of {@link #pNext() pNext}. */
     public static long npNext(long struct) { return memGetAddress(struct + VkHostImageCopyDevicePerformanceQuery.PNEXT); }
-    /** Unsafe version of {@link #optimalDeviceAccess}. */
+    /** Unsafe version of {@link #optimalDeviceAccess() optimalDeviceAccess}. */
     public static int noptimalDeviceAccess(long struct) { return memGetInt(struct + VkHostImageCopyDevicePerformanceQuery.OPTIMALDEVICEACCESS); }
-    /** Unsafe version of {@link #identicalMemoryLayout}. */
+    /** Unsafe version of {@link #identicalMemoryLayout() identicalMemoryLayout}. */
     public static int nidenticalMemoryLayout(long struct) { return memGetInt(struct + VkHostImageCopyDevicePerformanceQuery.IDENTICALMEMORYLAYOUT); }
 
     /** Unsafe version of {@link #sType(int) sType}. */
@@ -290,17 +285,13 @@ public class VkHostImageCopyDevicePerformanceQuery extends Struct<VkHostImageCop
         }
 
         /** @return the value of the {@code sType} field. */
-        @NativeType("VkStructureType")
-        public int sType() { return VkHostImageCopyDevicePerformanceQuery.nsType(address()); }
+        public @NativeType("VkStructureType") int sType() { return VkHostImageCopyDevicePerformanceQuery.nsType(address()); }
         /** @return the value of the {@code pNext} field. */
-        @NativeType("void *")
-        public long pNext() { return VkHostImageCopyDevicePerformanceQuery.npNext(address()); }
+        public @NativeType("void *") long pNext() { return VkHostImageCopyDevicePerformanceQuery.npNext(address()); }
         /** @return the value of the {@code optimalDeviceAccess} field. */
-        @NativeType("VkBool32")
-        public boolean optimalDeviceAccess() { return VkHostImageCopyDevicePerformanceQuery.noptimalDeviceAccess(address()) != 0; }
+        public @NativeType("VkBool32") boolean optimalDeviceAccess() { return VkHostImageCopyDevicePerformanceQuery.noptimalDeviceAccess(address()) != 0; }
         /** @return the value of the {@code identicalMemoryLayout} field. */
-        @NativeType("VkBool32")
-        public boolean identicalMemoryLayout() { return VkHostImageCopyDevicePerformanceQuery.nidenticalMemoryLayout(address()) != 0; }
+        public @NativeType("VkBool32") boolean identicalMemoryLayout() { return VkHostImageCopyDevicePerformanceQuery.nidenticalMemoryLayout(address()) != 0; }
 
         /** Sets the specified value to the {@code sType} field. */
         public VkHostImageCopyDevicePerformanceQuery.Buffer sType(@NativeType("VkStructureType") int value) { VkHostImageCopyDevicePerformanceQuery.nsType(address(), value); return this; }

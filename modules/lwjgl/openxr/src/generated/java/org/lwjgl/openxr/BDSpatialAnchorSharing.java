@@ -5,15 +5,28 @@
  */
 package org.lwjgl.openxr;
 
+import java.lang.foreign.*;
 import java.nio.*;
 
 import org.lwjgl.system.*;
+import org.lwjgl.system.ffm.*;
 
 import static org.lwjgl.system.Checks.*;
-import static org.lwjgl.system.JNI.*;
 import static org.lwjgl.system.MemoryUtil.*;
+import static org.lwjgl.system.ffm.FFM.*;
 
 public class BDSpatialAnchorSharing {
+
+    public static final Binding $ = ffmGenerate(Binding.class, XR.LIBRARY_CONFIG);
+
+    @FFMFunctionAddress
+    @FFMPrefix("xr")
+    public interface Binding {
+        int ShareSpatialAnchorAsyncBD(MemorySegment __functionAddress, @FFMPointer long provider, @FFMPointer long info, @FFMPointer long future);
+        int ShareSpatialAnchorCompleteBD(MemorySegment __functionAddress, @FFMPointer long provider, long future, @FFMPointer long completion);
+        int DownloadSharedSpatialAnchorAsyncBD(MemorySegment __functionAddress, @FFMPointer long provider, @FFMPointer long info, @FFMPointer long future);
+        int DownloadSharedSpatialAnchorCompleteBD(MemorySegment __functionAddress, @FFMPointer long provider, long future, @FFMPointer long completion);
+    }
 
     public static final int XR_BD_spatial_anchor_sharing_SPEC_VERSION = 2;
 
@@ -39,17 +52,15 @@ public class BDSpatialAnchorSharing {
 
     /** {@code XrResult xrShareSpatialAnchorAsyncBD(XrSenseDataProviderBD provider, XrSpatialAnchorShareInfoBD const * info, XrFutureEXT * future)} */
     public static int nxrShareSpatialAnchorAsyncBD(XrSenseDataProviderBD provider, long info, long future) {
-        long __functionAddress = provider.getCapabilities().xrShareSpatialAnchorAsyncBD;
+        var __functionAddress = provider.capabilities().xrShareSpatialAnchorAsyncBD;
         if (CHECKS) {
-            check(__functionAddress);
             XrSpatialAnchorShareInfoBD.validate(info);
         }
-        return callPPPI(provider.address(), info, future, __functionAddress);
+        return $.ShareSpatialAnchorAsyncBD(__functionAddress, provider.address(), info, future);
     }
 
     /** {@code XrResult xrShareSpatialAnchorAsyncBD(XrSenseDataProviderBD provider, XrSpatialAnchorShareInfoBD const * info, XrFutureEXT * future)} */
-    @NativeType("XrResult")
-    public static int xrShareSpatialAnchorAsyncBD(XrSenseDataProviderBD provider, @NativeType("XrSpatialAnchorShareInfoBD const *") XrSpatialAnchorShareInfoBD info, @NativeType("XrFutureEXT *") LongBuffer future) {
+    public static @NativeType("XrResult") int xrShareSpatialAnchorAsyncBD(XrSenseDataProviderBD provider, @NativeType("XrSpatialAnchorShareInfoBD const *") XrSpatialAnchorShareInfoBD info, @NativeType("XrFutureEXT *") LongBuffer future) {
         if (CHECKS) {
             check(future, 1);
         }
@@ -60,16 +71,12 @@ public class BDSpatialAnchorSharing {
 
     /** {@code XrResult xrShareSpatialAnchorCompleteBD(XrSenseDataProviderBD provider, XrFutureEXT future, XrFutureCompletionEXT * completion)} */
     public static int nxrShareSpatialAnchorCompleteBD(XrSenseDataProviderBD provider, long future, long completion) {
-        long __functionAddress = provider.getCapabilities().xrShareSpatialAnchorCompleteBD;
-        if (CHECKS) {
-            check(__functionAddress);
-        }
-        return callPJPI(provider.address(), future, completion, __functionAddress);
+        var __functionAddress = provider.capabilities().xrShareSpatialAnchorCompleteBD;
+        return $.ShareSpatialAnchorCompleteBD(__functionAddress, provider.address(), future, completion);
     }
 
     /** {@code XrResult xrShareSpatialAnchorCompleteBD(XrSenseDataProviderBD provider, XrFutureEXT future, XrFutureCompletionEXT * completion)} */
-    @NativeType("XrResult")
-    public static int xrShareSpatialAnchorCompleteBD(XrSenseDataProviderBD provider, @NativeType("XrFutureEXT") long future, @NativeType("XrFutureCompletionEXT *") XrFutureCompletionEXT completion) {
+    public static @NativeType("XrResult") int xrShareSpatialAnchorCompleteBD(XrSenseDataProviderBD provider, @NativeType("XrFutureEXT") long future, @NativeType("XrFutureCompletionEXT *") XrFutureCompletionEXT completion) {
         return nxrShareSpatialAnchorCompleteBD(provider, future, completion.address());
     }
 
@@ -77,16 +84,12 @@ public class BDSpatialAnchorSharing {
 
     /** {@code XrResult xrDownloadSharedSpatialAnchorAsyncBD(XrSenseDataProviderBD provider, XrSharedSpatialAnchorDownloadInfoBD const * info, XrFutureEXT * future)} */
     public static int nxrDownloadSharedSpatialAnchorAsyncBD(XrSenseDataProviderBD provider, long info, long future) {
-        long __functionAddress = provider.getCapabilities().xrDownloadSharedSpatialAnchorAsyncBD;
-        if (CHECKS) {
-            check(__functionAddress);
-        }
-        return callPPPI(provider.address(), info, future, __functionAddress);
+        var __functionAddress = provider.capabilities().xrDownloadSharedSpatialAnchorAsyncBD;
+        return $.DownloadSharedSpatialAnchorAsyncBD(__functionAddress, provider.address(), info, future);
     }
 
     /** {@code XrResult xrDownloadSharedSpatialAnchorAsyncBD(XrSenseDataProviderBD provider, XrSharedSpatialAnchorDownloadInfoBD const * info, XrFutureEXT * future)} */
-    @NativeType("XrResult")
-    public static int xrDownloadSharedSpatialAnchorAsyncBD(XrSenseDataProviderBD provider, @NativeType("XrSharedSpatialAnchorDownloadInfoBD const *") XrSharedSpatialAnchorDownloadInfoBD info, @NativeType("XrFutureEXT *") LongBuffer future) {
+    public static @NativeType("XrResult") int xrDownloadSharedSpatialAnchorAsyncBD(XrSenseDataProviderBD provider, @NativeType("XrSharedSpatialAnchorDownloadInfoBD const *") XrSharedSpatialAnchorDownloadInfoBD info, @NativeType("XrFutureEXT *") LongBuffer future) {
         if (CHECKS) {
             check(future, 1);
         }
@@ -97,16 +100,12 @@ public class BDSpatialAnchorSharing {
 
     /** {@code XrResult xrDownloadSharedSpatialAnchorCompleteBD(XrSenseDataProviderBD provider, XrFutureEXT future, XrFutureCompletionEXT * completion)} */
     public static int nxrDownloadSharedSpatialAnchorCompleteBD(XrSenseDataProviderBD provider, long future, long completion) {
-        long __functionAddress = provider.getCapabilities().xrDownloadSharedSpatialAnchorCompleteBD;
-        if (CHECKS) {
-            check(__functionAddress);
-        }
-        return callPJPI(provider.address(), future, completion, __functionAddress);
+        var __functionAddress = provider.capabilities().xrDownloadSharedSpatialAnchorCompleteBD;
+        return $.DownloadSharedSpatialAnchorCompleteBD(__functionAddress, provider.address(), future, completion);
     }
 
     /** {@code XrResult xrDownloadSharedSpatialAnchorCompleteBD(XrSenseDataProviderBD provider, XrFutureEXT future, XrFutureCompletionEXT * completion)} */
-    @NativeType("XrResult")
-    public static int xrDownloadSharedSpatialAnchorCompleteBD(XrSenseDataProviderBD provider, @NativeType("XrFutureEXT") long future, @NativeType("XrFutureCompletionEXT *") XrFutureCompletionEXT completion) {
+    public static @NativeType("XrResult") int xrDownloadSharedSpatialAnchorCompleteBD(XrSenseDataProviderBD provider, @NativeType("XrFutureEXT") long future, @NativeType("XrFutureCompletionEXT *") XrFutureCompletionEXT completion) {
         return nxrDownloadSharedSpatialAnchorCompleteBD(provider, future, completion.address());
     }
 

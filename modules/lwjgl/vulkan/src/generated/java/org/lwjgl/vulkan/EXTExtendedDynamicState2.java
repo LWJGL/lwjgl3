@@ -5,12 +5,26 @@
  */
 package org.lwjgl.vulkan;
 
-import org.lwjgl.system.*;
+import java.lang.foreign.*;
 
-import static org.lwjgl.system.Checks.*;
-import static org.lwjgl.system.JNI.*;
+import org.lwjgl.system.*;
+import org.lwjgl.system.ffm.*;
+
+import static org.lwjgl.system.ffm.FFM.*;
 
 public class EXTExtendedDynamicState2 {
+
+    public static final Binding $ = ffmGenerate(Binding.class, VK.LIBRARY_CONFIG);
+
+    @FFMFunctionAddress
+    @FFMPrefix("vk")
+    public interface Binding {
+        void CmdSetPatchControlPointsEXT(MemorySegment __functionAddress, @FFMPointer long commandBuffer, @FFMUnsigned int patchControlPoints);
+        void CmdSetRasterizerDiscardEnableEXT(MemorySegment __functionAddress, @FFMPointer long commandBuffer, @FFMBooleanInt boolean rasterizerDiscardEnable);
+        void CmdSetDepthBiasEnableEXT(MemorySegment __functionAddress, @FFMPointer long commandBuffer, @FFMBooleanInt boolean depthBiasEnable);
+        void CmdSetLogicOpEXT(MemorySegment __functionAddress, @FFMPointer long commandBuffer, @FFMUnsigned int logicOp);
+        void CmdSetPrimitiveRestartEnableEXT(MemorySegment __functionAddress, @FFMPointer long commandBuffer, @FFMBooleanInt boolean primitiveRestartEnable);
+    }
 
     public static final int VK_EXT_EXTENDED_DYNAMIC_STATE_2_SPEC_VERSION = 1;
 
@@ -33,55 +47,40 @@ public class EXTExtendedDynamicState2 {
 
     /** {@code void vkCmdSetPatchControlPointsEXT(VkCommandBuffer commandBuffer, uint32_t patchControlPoints)} */
     public static void vkCmdSetPatchControlPointsEXT(VkCommandBuffer commandBuffer, @NativeType("uint32_t") int patchControlPoints) {
-        long __functionAddress = commandBuffer.getCapabilities().vkCmdSetPatchControlPointsEXT;
-        if (CHECKS) {
-            check(__functionAddress);
-        }
-        callPV(commandBuffer.address(), patchControlPoints, __functionAddress);
+        var __functionAddress = commandBuffer.capabilities().vkCmdSetPatchControlPointsEXT;
+        $.CmdSetPatchControlPointsEXT(__functionAddress, commandBuffer.address(), patchControlPoints);
     }
 
     // --- [ vkCmdSetRasterizerDiscardEnableEXT ] ---
 
     /** {@code void vkCmdSetRasterizerDiscardEnableEXT(VkCommandBuffer commandBuffer, VkBool32 rasterizerDiscardEnable)} */
     public static void vkCmdSetRasterizerDiscardEnableEXT(VkCommandBuffer commandBuffer, @NativeType("VkBool32") boolean rasterizerDiscardEnable) {
-        long __functionAddress = commandBuffer.getCapabilities().vkCmdSetRasterizerDiscardEnableEXT;
-        if (CHECKS) {
-            check(__functionAddress);
-        }
-        callPV(commandBuffer.address(), rasterizerDiscardEnable ? 1 : 0, __functionAddress);
+        var __functionAddress = commandBuffer.capabilities().vkCmdSetRasterizerDiscardEnableEXT;
+        $.CmdSetRasterizerDiscardEnableEXT(__functionAddress, commandBuffer.address(), rasterizerDiscardEnable);
     }
 
     // --- [ vkCmdSetDepthBiasEnableEXT ] ---
 
     /** {@code void vkCmdSetDepthBiasEnableEXT(VkCommandBuffer commandBuffer, VkBool32 depthBiasEnable)} */
     public static void vkCmdSetDepthBiasEnableEXT(VkCommandBuffer commandBuffer, @NativeType("VkBool32") boolean depthBiasEnable) {
-        long __functionAddress = commandBuffer.getCapabilities().vkCmdSetDepthBiasEnableEXT;
-        if (CHECKS) {
-            check(__functionAddress);
-        }
-        callPV(commandBuffer.address(), depthBiasEnable ? 1 : 0, __functionAddress);
+        var __functionAddress = commandBuffer.capabilities().vkCmdSetDepthBiasEnableEXT;
+        $.CmdSetDepthBiasEnableEXT(__functionAddress, commandBuffer.address(), depthBiasEnable);
     }
 
     // --- [ vkCmdSetLogicOpEXT ] ---
 
     /** {@code void vkCmdSetLogicOpEXT(VkCommandBuffer commandBuffer, VkLogicOp logicOp)} */
     public static void vkCmdSetLogicOpEXT(VkCommandBuffer commandBuffer, @NativeType("VkLogicOp") int logicOp) {
-        long __functionAddress = commandBuffer.getCapabilities().vkCmdSetLogicOpEXT;
-        if (CHECKS) {
-            check(__functionAddress);
-        }
-        callPV(commandBuffer.address(), logicOp, __functionAddress);
+        var __functionAddress = commandBuffer.capabilities().vkCmdSetLogicOpEXT;
+        $.CmdSetLogicOpEXT(__functionAddress, commandBuffer.address(), logicOp);
     }
 
     // --- [ vkCmdSetPrimitiveRestartEnableEXT ] ---
 
     /** {@code void vkCmdSetPrimitiveRestartEnableEXT(VkCommandBuffer commandBuffer, VkBool32 primitiveRestartEnable)} */
     public static void vkCmdSetPrimitiveRestartEnableEXT(VkCommandBuffer commandBuffer, @NativeType("VkBool32") boolean primitiveRestartEnable) {
-        long __functionAddress = commandBuffer.getCapabilities().vkCmdSetPrimitiveRestartEnableEXT;
-        if (CHECKS) {
-            check(__functionAddress);
-        }
-        callPV(commandBuffer.address(), primitiveRestartEnable ? 1 : 0, __functionAddress);
+        var __functionAddress = commandBuffer.capabilities().vkCmdSetPrimitiveRestartEnableEXT;
+        $.CmdSetPrimitiveRestartEnableEXT(__functionAddress, commandBuffer.address(), primitiveRestartEnable);
     }
 
 }

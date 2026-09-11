@@ -13,7 +13,6 @@ import org.lwjgl.*;
 import org.lwjgl.system.*;
 
 import static org.lwjgl.system.MemoryUtil.*;
-import static org.lwjgl.system.MemoryStack.*;
 
 /**
  * <pre>{@code
@@ -36,7 +35,7 @@ public class hb_ot_color_layer_t extends Struct<hb_ot_color_layer_t> implements 
         COLOR_INDEX;
 
     static {
-        Layout layout = __struct(
+        var layout = __struct(
             __member(4),
             __member(4)
         );
@@ -64,18 +63,17 @@ public class hb_ot_color_layer_t extends Struct<hb_ot_color_layer_t> implements 
      * <p>The created instance holds a strong reference to the container object.</p>
      */
     public hb_ot_color_layer_t(ByteBuffer container) {
-        super(memAddress(container), __checkContainer(container, SIZEOF));
+        __checkContainer(container, SIZEOF);
+        super(memAddress(container), container);
     }
 
     @Override
     public int sizeof() { return SIZEOF; }
 
     /** @return the value of the {@code glyph} field. */
-    @NativeType("hb_codepoint_t")
-    public int glyph() { return nglyph(address()); }
+    public @NativeType("hb_codepoint_t") int glyph() { return nglyph(address()); }
     /** @return the value of the {@code color_index} field. */
-    @NativeType("unsigned int")
-    public int color_index() { return ncolor_index(address()); }
+    public @NativeType("unsigned int") int color_index() { return ncolor_index(address()); }
 
     /** Sets the specified value to the {@code glyph} field. */
     public hb_ot_color_layer_t glyph(@NativeType("hb_codepoint_t") int value) { nglyph(address(), value); return this; }
@@ -89,7 +87,6 @@ public class hb_ot_color_layer_t extends Struct<hb_ot_color_layer_t> implements 
     ) {
         glyph(glyph);
         color_index(color_index);
-
         return this;
     }
 
@@ -119,7 +116,7 @@ public class hb_ot_color_layer_t extends Struct<hb_ot_color_layer_t> implements 
 
     /** Returns a new {@code hb_ot_color_layer_t} instance allocated with {@link BufferUtils}. */
     public static hb_ot_color_layer_t create() {
-        ByteBuffer container = BufferUtils.createByteBuffer(SIZEOF);
+        var container = BufferUtils.createByteBuffer(SIZEOF);
         return new hb_ot_color_layer_t(memAddress(container), container);
     }
 
@@ -157,7 +154,7 @@ public class hb_ot_color_layer_t extends Struct<hb_ot_color_layer_t> implements 
      * @param capacity the buffer capacity
      */
     public static hb_ot_color_layer_t.Buffer create(int capacity) {
-        ByteBuffer container = __create(capacity, SIZEOF);
+        var container = __create(capacity, SIZEOF);
         return new Buffer(memAddress(container), container, -1, 0, capacity, capacity);
     }
 
@@ -216,9 +213,9 @@ public class hb_ot_color_layer_t extends Struct<hb_ot_color_layer_t> implements 
 
     // -----------------------------------
 
-    /** Unsafe version of {@link #glyph}. */
+    /** Unsafe version of {@link #glyph() glyph}. */
     public static int nglyph(long struct) { return memGetInt(struct + hb_ot_color_layer_t.GLYPH); }
-    /** Unsafe version of {@link #color_index}. */
+    /** Unsafe version of {@link #color_index() color_index}. */
     public static int ncolor_index(long struct) { return memGetInt(struct + hb_ot_color_layer_t.COLOR_INDEX); }
 
     /** Unsafe version of {@link #glyph(int) glyph}. */
@@ -270,11 +267,9 @@ public class hb_ot_color_layer_t extends Struct<hb_ot_color_layer_t> implements 
         }
 
         /** @return the value of the {@code glyph} field. */
-        @NativeType("hb_codepoint_t")
-        public int glyph() { return hb_ot_color_layer_t.nglyph(address()); }
+        public @NativeType("hb_codepoint_t") int glyph() { return hb_ot_color_layer_t.nglyph(address()); }
         /** @return the value of the {@code color_index} field. */
-        @NativeType("unsigned int")
-        public int color_index() { return hb_ot_color_layer_t.ncolor_index(address()); }
+        public @NativeType("unsigned int") int color_index() { return hb_ot_color_layer_t.ncolor_index(address()); }
 
         /** Sets the specified value to the {@code glyph} field. */
         public hb_ot_color_layer_t.Buffer glyph(@NativeType("hb_codepoint_t") int value) { hb_ot_color_layer_t.nglyph(address(), value); return this; }

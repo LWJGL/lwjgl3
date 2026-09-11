@@ -13,7 +13,6 @@ import org.lwjgl.*;
 import org.lwjgl.system.*;
 
 import static org.lwjgl.system.MemoryUtil.*;
-import static org.lwjgl.system.MemoryStack.*;
 
 /**
  * <pre>{@code
@@ -56,7 +55,7 @@ public class SDL_MouseWheelEvent extends Struct<SDL_MouseWheelEvent> implements 
         INTEGER_Y;
 
     static {
-        Layout layout = __struct(
+        var layout = __struct(
             __member(4),
             __member(4),
             __member(8),
@@ -104,41 +103,35 @@ public class SDL_MouseWheelEvent extends Struct<SDL_MouseWheelEvent> implements 
      * <p>The created instance holds a strong reference to the container object.</p>
      */
     public SDL_MouseWheelEvent(ByteBuffer container) {
-        super(memAddress(container), __checkContainer(container, SIZEOF));
+        __checkContainer(container, SIZEOF);
+        super(memAddress(container), container);
     }
 
     @Override
     public int sizeof() { return SIZEOF; }
 
     /** @return the value of the {@code type} field. */
-    @NativeType("SDL_EventType")
-    public int type() { return ntype(address()); }
+    public @NativeType("SDL_EventType") int type() { return ntype(address()); }
     /** @return the value of the {@code timestamp} field. */
-    @NativeType("Uint64")
-    public long timestamp() { return ntimestamp(address()); }
+    public @NativeType("Uint64") long timestamp() { return ntimestamp(address()); }
     /** @return the value of the {@code windowID} field. */
-    @NativeType("SDL_WindowID")
-    public int windowID() { return nwindowID(address()); }
+    public @NativeType("SDL_WindowID") int windowID() { return nwindowID(address()); }
     /** @return the value of the {@code which} field. */
-    @NativeType("SDL_MouseID")
-    public int which() { return nwhich(address()); }
+    public @NativeType("SDL_MouseID") int which() { return nwhich(address()); }
     /** @return the value of the {@code x} field. */
     public float x() { return nx(address()); }
     /** @return the value of the {@code y} field. */
     public float y() { return ny(address()); }
     /** @return the value of the {@code direction} field. */
-    @NativeType("SDL_MouseWheelDirection")
-    public int direction() { return ndirection(address()); }
+    public @NativeType("SDL_MouseWheelDirection") int direction() { return ndirection(address()); }
     /** @return the value of the {@code mouse_x} field. */
     public float mouse_x() { return nmouse_x(address()); }
     /** @return the value of the {@code mouse_y} field. */
     public float mouse_y() { return nmouse_y(address()); }
     /** @return the value of the {@code integer_x} field. */
-    @NativeType("Sint32")
-    public int integer_x() { return ninteger_x(address()); }
+    public @NativeType("Sint32") int integer_x() { return ninteger_x(address()); }
     /** @return the value of the {@code integer_y} field. */
-    @NativeType("Sint32")
-    public int integer_y() { return ninteger_y(address()); }
+    public @NativeType("Sint32") int integer_y() { return ninteger_y(address()); }
 
     /** Sets the specified value to the {@code type} field. */
     public SDL_MouseWheelEvent type(@NativeType("SDL_EventType") int value) { ntype(address(), value); return this; }
@@ -188,7 +181,6 @@ public class SDL_MouseWheelEvent extends Struct<SDL_MouseWheelEvent> implements 
         mouse_y(mouse_y);
         integer_x(integer_x);
         integer_y(integer_y);
-
         return this;
     }
 
@@ -218,7 +210,7 @@ public class SDL_MouseWheelEvent extends Struct<SDL_MouseWheelEvent> implements 
 
     /** Returns a new {@code SDL_MouseWheelEvent} instance allocated with {@link BufferUtils}. */
     public static SDL_MouseWheelEvent create() {
-        ByteBuffer container = BufferUtils.createByteBuffer(SIZEOF);
+        var container = BufferUtils.createByteBuffer(SIZEOF);
         return new SDL_MouseWheelEvent(memAddress(container), container);
     }
 
@@ -256,7 +248,7 @@ public class SDL_MouseWheelEvent extends Struct<SDL_MouseWheelEvent> implements 
      * @param capacity the buffer capacity
      */
     public static SDL_MouseWheelEvent.Buffer create(int capacity) {
-        ByteBuffer container = __create(capacity, SIZEOF);
+        var container = __create(capacity, SIZEOF);
         return new Buffer(memAddress(container), container, -1, 0, capacity, capacity);
     }
 
@@ -315,28 +307,28 @@ public class SDL_MouseWheelEvent extends Struct<SDL_MouseWheelEvent> implements 
 
     // -----------------------------------
 
-    /** Unsafe version of {@link #type}. */
+    /** Unsafe version of {@link #type() type}. */
     public static int ntype(long struct) { return memGetInt(struct + SDL_MouseWheelEvent.TYPE); }
     static int nreserved(long struct) { return memGetInt(struct + SDL_MouseWheelEvent.RESERVED); }
-    /** Unsafe version of {@link #timestamp}. */
+    /** Unsafe version of {@link #timestamp() timestamp}. */
     public static long ntimestamp(long struct) { return memGetLong(struct + SDL_MouseWheelEvent.TIMESTAMP); }
-    /** Unsafe version of {@link #windowID}. */
+    /** Unsafe version of {@link #windowID() windowID}. */
     public static int nwindowID(long struct) { return memGetInt(struct + SDL_MouseWheelEvent.WINDOWID); }
-    /** Unsafe version of {@link #which}. */
+    /** Unsafe version of {@link #which() which}. */
     public static int nwhich(long struct) { return memGetInt(struct + SDL_MouseWheelEvent.WHICH); }
-    /** Unsafe version of {@link #x}. */
+    /** Unsafe version of {@link #x() x}. */
     public static float nx(long struct) { return memGetFloat(struct + SDL_MouseWheelEvent.X); }
-    /** Unsafe version of {@link #y}. */
+    /** Unsafe version of {@link #y() y}. */
     public static float ny(long struct) { return memGetFloat(struct + SDL_MouseWheelEvent.Y); }
-    /** Unsafe version of {@link #direction}. */
+    /** Unsafe version of {@link #direction() direction}. */
     public static int ndirection(long struct) { return memGetInt(struct + SDL_MouseWheelEvent.DIRECTION); }
-    /** Unsafe version of {@link #mouse_x}. */
+    /** Unsafe version of {@link #mouse_x() mouse_x}. */
     public static float nmouse_x(long struct) { return memGetFloat(struct + SDL_MouseWheelEvent.MOUSE_X); }
-    /** Unsafe version of {@link #mouse_y}. */
+    /** Unsafe version of {@link #mouse_y() mouse_y}. */
     public static float nmouse_y(long struct) { return memGetFloat(struct + SDL_MouseWheelEvent.MOUSE_Y); }
-    /** Unsafe version of {@link #integer_x}. */
+    /** Unsafe version of {@link #integer_x() integer_x}. */
     public static int ninteger_x(long struct) { return memGetInt(struct + SDL_MouseWheelEvent.INTEGER_X); }
-    /** Unsafe version of {@link #integer_y}. */
+    /** Unsafe version of {@link #integer_y() integer_y}. */
     public static int ninteger_y(long struct) { return memGetInt(struct + SDL_MouseWheelEvent.INTEGER_Y); }
 
     /** Unsafe version of {@link #type(int) type}. */
@@ -407,34 +399,27 @@ public class SDL_MouseWheelEvent extends Struct<SDL_MouseWheelEvent> implements 
         }
 
         /** @return the value of the {@code type} field. */
-        @NativeType("SDL_EventType")
-        public int type() { return SDL_MouseWheelEvent.ntype(address()); }
+        public @NativeType("SDL_EventType") int type() { return SDL_MouseWheelEvent.ntype(address()); }
         /** @return the value of the {@code timestamp} field. */
-        @NativeType("Uint64")
-        public long timestamp() { return SDL_MouseWheelEvent.ntimestamp(address()); }
+        public @NativeType("Uint64") long timestamp() { return SDL_MouseWheelEvent.ntimestamp(address()); }
         /** @return the value of the {@code windowID} field. */
-        @NativeType("SDL_WindowID")
-        public int windowID() { return SDL_MouseWheelEvent.nwindowID(address()); }
+        public @NativeType("SDL_WindowID") int windowID() { return SDL_MouseWheelEvent.nwindowID(address()); }
         /** @return the value of the {@code which} field. */
-        @NativeType("SDL_MouseID")
-        public int which() { return SDL_MouseWheelEvent.nwhich(address()); }
+        public @NativeType("SDL_MouseID") int which() { return SDL_MouseWheelEvent.nwhich(address()); }
         /** @return the value of the {@code x} field. */
         public float x() { return SDL_MouseWheelEvent.nx(address()); }
         /** @return the value of the {@code y} field. */
         public float y() { return SDL_MouseWheelEvent.ny(address()); }
         /** @return the value of the {@code direction} field. */
-        @NativeType("SDL_MouseWheelDirection")
-        public int direction() { return SDL_MouseWheelEvent.ndirection(address()); }
+        public @NativeType("SDL_MouseWheelDirection") int direction() { return SDL_MouseWheelEvent.ndirection(address()); }
         /** @return the value of the {@code mouse_x} field. */
         public float mouse_x() { return SDL_MouseWheelEvent.nmouse_x(address()); }
         /** @return the value of the {@code mouse_y} field. */
         public float mouse_y() { return SDL_MouseWheelEvent.nmouse_y(address()); }
         /** @return the value of the {@code integer_x} field. */
-        @NativeType("Sint32")
-        public int integer_x() { return SDL_MouseWheelEvent.ninteger_x(address()); }
+        public @NativeType("Sint32") int integer_x() { return SDL_MouseWheelEvent.ninteger_x(address()); }
         /** @return the value of the {@code integer_y} field. */
-        @NativeType("Sint32")
-        public int integer_y() { return SDL_MouseWheelEvent.ninteger_y(address()); }
+        public @NativeType("Sint32") int integer_y() { return SDL_MouseWheelEvent.ninteger_y(address()); }
 
         /** Sets the specified value to the {@code type} field. */
         public SDL_MouseWheelEvent.Buffer type(@NativeType("SDL_EventType") int value) { SDL_MouseWheelEvent.ntype(address(), value); return this; }

@@ -13,7 +13,6 @@ import org.lwjgl.*;
 import org.lwjgl.system.*;
 
 import static org.lwjgl.system.MemoryUtil.*;
-import static org.lwjgl.system.MemoryStack.*;
 
 /**
  * <pre><code>
@@ -40,7 +39,7 @@ public class VkPresentRegionsKHR extends Struct<VkPresentRegionsKHR> implements 
         PREGIONS;
 
     static {
-        Layout layout = __struct(
+        var layout = __struct(
             __member(4),
             __member(POINTER_SIZE),
             __member(4),
@@ -72,24 +71,21 @@ public class VkPresentRegionsKHR extends Struct<VkPresentRegionsKHR> implements 
      * <p>The created instance holds a strong reference to the container object.</p>
      */
     public VkPresentRegionsKHR(ByteBuffer container) {
-        super(memAddress(container), __checkContainer(container, SIZEOF));
+        __checkContainer(container, SIZEOF);
+        super(memAddress(container), container);
     }
 
     @Override
     public int sizeof() { return SIZEOF; }
 
     /** @return the value of the {@code sType} field. */
-    @NativeType("VkStructureType")
-    public int sType() { return nsType(address()); }
+    public @NativeType("VkStructureType") int sType() { return nsType(address()); }
     /** @return the value of the {@code pNext} field. */
-    @NativeType("void const *")
-    public long pNext() { return npNext(address()); }
+    public @NativeType("void const *") long pNext() { return npNext(address()); }
     /** @return the value of the {@code swapchainCount} field. */
-    @NativeType("uint32_t")
-    public int swapchainCount() { return nswapchainCount(address()); }
+    public @NativeType("uint32_t") int swapchainCount() { return nswapchainCount(address()); }
     /** @return a {@link VkPresentRegionKHR.Buffer} view of the struct array pointed to by the {@code pRegions} field. */
-    @NativeType("VkPresentRegionKHR const *")
-    public VkPresentRegionKHR.@Nullable Buffer pRegions() { return npRegions(address()); }
+    public @NativeType("VkPresentRegionKHR const *") VkPresentRegionKHR.@Nullable Buffer pRegions() { return npRegions(address()); }
 
     /** Sets the specified value to the {@code sType} field. */
     public VkPresentRegionsKHR sType(@NativeType("VkStructureType") int value) { nsType(address(), value); return this; }
@@ -113,7 +109,6 @@ public class VkPresentRegionsKHR extends Struct<VkPresentRegionsKHR> implements 
         pNext(pNext);
         swapchainCount(swapchainCount);
         pRegions(pRegions);
-
         return this;
     }
 
@@ -143,7 +138,7 @@ public class VkPresentRegionsKHR extends Struct<VkPresentRegionsKHR> implements 
 
     /** Returns a new {@code VkPresentRegionsKHR} instance allocated with {@link BufferUtils}. */
     public static VkPresentRegionsKHR create() {
-        ByteBuffer container = BufferUtils.createByteBuffer(SIZEOF);
+        var container = BufferUtils.createByteBuffer(SIZEOF);
         return new VkPresentRegionsKHR(memAddress(container), container);
     }
 
@@ -181,7 +176,7 @@ public class VkPresentRegionsKHR extends Struct<VkPresentRegionsKHR> implements 
      * @param capacity the buffer capacity
      */
     public static VkPresentRegionsKHR.Buffer create(int capacity) {
-        ByteBuffer container = __create(capacity, SIZEOF);
+        var container = __create(capacity, SIZEOF);
         return new Buffer(memAddress(container), container, -1, 0, capacity, capacity);
     }
 
@@ -240,13 +235,13 @@ public class VkPresentRegionsKHR extends Struct<VkPresentRegionsKHR> implements 
 
     // -----------------------------------
 
-    /** Unsafe version of {@link #sType}. */
+    /** Unsafe version of {@link #sType() sType}. */
     public static int nsType(long struct) { return memGetInt(struct + VkPresentRegionsKHR.STYPE); }
-    /** Unsafe version of {@link #pNext}. */
+    /** Unsafe version of {@link #pNext() pNext}. */
     public static long npNext(long struct) { return memGetAddress(struct + VkPresentRegionsKHR.PNEXT); }
-    /** Unsafe version of {@link #swapchainCount}. */
+    /** Unsafe version of {@link #swapchainCount() swapchainCount}. */
     public static int nswapchainCount(long struct) { return memGetInt(struct + VkPresentRegionsKHR.SWAPCHAINCOUNT); }
-    /** Unsafe version of {@link #pRegions}. */
+    /** Unsafe version of {@link #pRegions() pRegions}. */
     public static VkPresentRegionKHR.@Nullable Buffer npRegions(long struct) { return VkPresentRegionKHR.createSafe(memGetAddress(struct + VkPresentRegionsKHR.PREGIONS), nswapchainCount(struct)); }
 
     /** Unsafe version of {@link #sType(int) sType}. */
@@ -256,7 +251,12 @@ public class VkPresentRegionsKHR extends Struct<VkPresentRegionsKHR> implements 
     /** Sets the specified value to the {@code swapchainCount} field of the specified {@code struct}. */
     public static void nswapchainCount(long struct, int value) { memPutInt(struct + VkPresentRegionsKHR.SWAPCHAINCOUNT, value); }
     /** Unsafe version of {@link #pRegions(VkPresentRegionKHR.Buffer) pRegions}. */
-    public static void npRegions(long struct, VkPresentRegionKHR.@Nullable Buffer value) { memPutAddress(struct + VkPresentRegionsKHR.PREGIONS, memAddressSafe(value)); if (value != null) { nswapchainCount(struct, value.remaining()); } }
+    public static void npRegions(long struct, VkPresentRegionKHR.@Nullable Buffer value) {
+        memPutAddress(struct + VkPresentRegionsKHR.PREGIONS, memAddressSafe(value));
+        if (value != null) {
+            nswapchainCount(struct, value.remaining());
+        }
+    }
 
     // -----------------------------------
 
@@ -302,17 +302,13 @@ public class VkPresentRegionsKHR extends Struct<VkPresentRegionsKHR> implements 
         }
 
         /** @return the value of the {@code sType} field. */
-        @NativeType("VkStructureType")
-        public int sType() { return VkPresentRegionsKHR.nsType(address()); }
+        public @NativeType("VkStructureType") int sType() { return VkPresentRegionsKHR.nsType(address()); }
         /** @return the value of the {@code pNext} field. */
-        @NativeType("void const *")
-        public long pNext() { return VkPresentRegionsKHR.npNext(address()); }
+        public @NativeType("void const *") long pNext() { return VkPresentRegionsKHR.npNext(address()); }
         /** @return the value of the {@code swapchainCount} field. */
-        @NativeType("uint32_t")
-        public int swapchainCount() { return VkPresentRegionsKHR.nswapchainCount(address()); }
+        public @NativeType("uint32_t") int swapchainCount() { return VkPresentRegionsKHR.nswapchainCount(address()); }
         /** @return a {@link VkPresentRegionKHR.Buffer} view of the struct array pointed to by the {@code pRegions} field. */
-        @NativeType("VkPresentRegionKHR const *")
-        public VkPresentRegionKHR.@Nullable Buffer pRegions() { return VkPresentRegionsKHR.npRegions(address()); }
+        public @NativeType("VkPresentRegionKHR const *") VkPresentRegionKHR.@Nullable Buffer pRegions() { return VkPresentRegionsKHR.npRegions(address()); }
 
         /** Sets the specified value to the {@code sType} field. */
         public VkPresentRegionsKHR.Buffer sType(@NativeType("VkStructureType") int value) { VkPresentRegionsKHR.nsType(address(), value); return this; }

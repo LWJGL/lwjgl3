@@ -14,7 +14,6 @@ import org.lwjgl.system.*;
 
 import static org.lwjgl.system.Checks.*;
 import static org.lwjgl.system.MemoryUtil.*;
-import static org.lwjgl.system.MemoryStack.*;
 
 /**
  * <pre>{@code
@@ -37,7 +36,7 @@ public class SDL_GPUBufferBinding extends Struct<SDL_GPUBufferBinding> implement
         OFFSET;
 
     static {
-        Layout layout = __struct(
+        var layout = __struct(
             __member(POINTER_SIZE),
             __member(4)
         );
@@ -65,18 +64,17 @@ public class SDL_GPUBufferBinding extends Struct<SDL_GPUBufferBinding> implement
      * <p>The created instance holds a strong reference to the container object.</p>
      */
     public SDL_GPUBufferBinding(ByteBuffer container) {
-        super(memAddress(container), __checkContainer(container, SIZEOF));
+        __checkContainer(container, SIZEOF);
+        super(memAddress(container), container);
     }
 
     @Override
     public int sizeof() { return SIZEOF; }
 
     /** @return the value of the {@code buffer} field. */
-    @NativeType("SDL_GPUBuffer *")
-    public long buffer() { return nbuffer(address()); }
+    public @NativeType("SDL_GPUBuffer *") long buffer() { return nbuffer(address()); }
     /** @return the value of the {@code offset} field. */
-    @NativeType("Uint32")
-    public int offset() { return noffset(address()); }
+    public @NativeType("Uint32") int offset() { return noffset(address()); }
 
     /** Sets the specified value to the {@code buffer} field. */
     public SDL_GPUBufferBinding buffer(@NativeType("SDL_GPUBuffer *") long value) { nbuffer(address(), value); return this; }
@@ -90,7 +88,6 @@ public class SDL_GPUBufferBinding extends Struct<SDL_GPUBufferBinding> implement
     ) {
         buffer(buffer);
         offset(offset);
-
         return this;
     }
 
@@ -120,7 +117,7 @@ public class SDL_GPUBufferBinding extends Struct<SDL_GPUBufferBinding> implement
 
     /** Returns a new {@code SDL_GPUBufferBinding} instance allocated with {@link BufferUtils}. */
     public static SDL_GPUBufferBinding create() {
-        ByteBuffer container = BufferUtils.createByteBuffer(SIZEOF);
+        var container = BufferUtils.createByteBuffer(SIZEOF);
         return new SDL_GPUBufferBinding(memAddress(container), container);
     }
 
@@ -158,7 +155,7 @@ public class SDL_GPUBufferBinding extends Struct<SDL_GPUBufferBinding> implement
      * @param capacity the buffer capacity
      */
     public static SDL_GPUBufferBinding.Buffer create(int capacity) {
-        ByteBuffer container = __create(capacity, SIZEOF);
+        var container = __create(capacity, SIZEOF);
         return new Buffer(memAddress(container), container, -1, 0, capacity, capacity);
     }
 
@@ -217,9 +214,9 @@ public class SDL_GPUBufferBinding extends Struct<SDL_GPUBufferBinding> implement
 
     // -----------------------------------
 
-    /** Unsafe version of {@link #buffer}. */
+    /** Unsafe version of {@link #buffer() buffer}. */
     public static long nbuffer(long struct) { return memGetAddress(struct + SDL_GPUBufferBinding.BUFFER); }
-    /** Unsafe version of {@link #offset}. */
+    /** Unsafe version of {@link #offset() offset}. */
     public static int noffset(long struct) { return memGetInt(struct + SDL_GPUBufferBinding.OFFSET); }
 
     /** Unsafe version of {@link #buffer(long) buffer}. */
@@ -280,11 +277,9 @@ public class SDL_GPUBufferBinding extends Struct<SDL_GPUBufferBinding> implement
         }
 
         /** @return the value of the {@code buffer} field. */
-        @NativeType("SDL_GPUBuffer *")
-        public long buffer() { return SDL_GPUBufferBinding.nbuffer(address()); }
+        public @NativeType("SDL_GPUBuffer *") long buffer() { return SDL_GPUBufferBinding.nbuffer(address()); }
         /** @return the value of the {@code offset} field. */
-        @NativeType("Uint32")
-        public int offset() { return SDL_GPUBufferBinding.noffset(address()); }
+        public @NativeType("Uint32") int offset() { return SDL_GPUBufferBinding.noffset(address()); }
 
         /** Sets the specified value to the {@code buffer} field. */
         public SDL_GPUBufferBinding.Buffer buffer(@NativeType("SDL_GPUBuffer *") long value) { SDL_GPUBufferBinding.nbuffer(address(), value); return this; }

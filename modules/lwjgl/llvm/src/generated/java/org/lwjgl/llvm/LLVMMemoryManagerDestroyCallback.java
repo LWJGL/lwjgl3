@@ -8,41 +8,31 @@ package org.lwjgl.llvm;
 import org.jspecify.annotations.*;
 
 import org.lwjgl.system.*;
+import org.lwjgl.system.ffm.*;
 
 import static org.lwjgl.system.MemoryUtil.*;
+import static org.lwjgl.system.ffm.FFM.*;
 
 /** Callback function: {@link #invoke (* anonymous)} */
-public abstract class LLVMMemoryManagerDestroyCallback extends Callback implements LLVMMemoryManagerDestroyCallbackI {
+@FunctionalInterface
+@NativeType("void (*) (void *)")
+public interface LLVMMemoryManagerDestroyCallback extends Callback {
 
-    /**
-     * Creates a {@code LLVMMemoryManagerDestroyCallback} instance from the specified function pointer.
-     *
-     * @return the new {@code LLVMMemoryManagerDestroyCallback}
-     */
-    public static LLVMMemoryManagerDestroyCallback create(long functionPointer) { return create(Callback.get(functionPointer), functionPointer); }
+    UpcallBinder<LLVMMemoryManagerDestroyCallback> $ = ffmUpcall(LLVMMemoryManagerDestroyCallback.class, LLVMCore.LazyInit.BINDER_CONFIG);
+
+    @Override
+    default UpcallBinder<LLVMMemoryManagerDestroyCallback> binder() { return $; }
+
+    /** Creates a {@code LLVMMemoryManagerDestroyCallback} instance from the specified function pointer. */
+    static LLVMMemoryManagerDestroyCallback create(long functionPointer) { return $.container(Upcalls.get(functionPointer), functionPointer); }
 
     /** Like {@link #create(long) create}, but returns {@code null} if {@code functionPointer} is {@code NULL}. */
-    public static @Nullable LLVMMemoryManagerDestroyCallback createSafe(long functionPointer) { return functionPointer == NULL ? null : create(functionPointer); }
+    static @Nullable LLVMMemoryManagerDestroyCallback createSafe(long functionPointer) { return functionPointer == NULL ? null : create(functionPointer); }
 
-    /** Creates a {@code LLVMMemoryManagerDestroyCallback} instance that delegates to the specified {@code LLVMMemoryManagerDestroyCallbackI} instance. */
-    public static LLVMMemoryManagerDestroyCallback create(LLVMMemoryManagerDestroyCallbackI instance) { return create(instance, instance.address()); }
+    /** Creates a {@code LLVMMemoryManagerDestroyCallback} instance that delegates to the specified callback. */
+    static LLVMMemoryManagerDestroyCallback create(LLVMMemoryManagerDestroyCallback instance) { return $.container(instance, instance.address()); }
 
-    private static LLVMMemoryManagerDestroyCallback create(LLVMMemoryManagerDestroyCallbackI instance, long functionPointer) {
-        return instance instanceof LLVMMemoryManagerDestroyCallback
-            ? (LLVMMemoryManagerDestroyCallback)instance
-            : new LLVMMemoryManagerDestroyCallback(functionPointer) {
-                @Override public void invoke(long Opaque) {
-                    instance.invoke(Opaque);
-                }
-            };
-    }
-
-    protected LLVMMemoryManagerDestroyCallback() {
-        super(DESCRIPTOR);
-    }
-
-    LLVMMemoryManagerDestroyCallback(long functionPointer) {
-        super(functionPointer);
-    }
+    /** {@code void (*) (void * Opaque)} */
+    void invoke(@FFMPointer @NativeType("void *") long Opaque);
 
 }

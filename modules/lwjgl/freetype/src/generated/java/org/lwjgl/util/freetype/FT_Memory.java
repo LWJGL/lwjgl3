@@ -13,15 +13,14 @@ import org.lwjgl.*;
 import org.lwjgl.system.*;
 
 import static org.lwjgl.system.MemoryUtil.*;
-import static org.lwjgl.system.MemoryStack.*;
 
 /**
  * <pre><code>
  * struct FT_MemoryRec_ {
  *     void * user;
- *     {@link FT_Alloc_FuncI FT_Alloc_Func} alloc;
- *     {@link FT_Free_FuncI FT_Free_Func} free;
- *     {@link FT_Realloc_FuncI FT_Realloc_Func} realloc;
+ *     {@link FT_Alloc_Func FT_Alloc_Func} alloc;
+ *     {@link FT_Free_Func FT_Free_Func} free;
+ *     {@link FT_Realloc_Func FT_Realloc_Func} realloc;
  * }</code></pre>
  */
 @NativeType("struct FT_MemoryRec_")
@@ -41,11 +40,11 @@ public class FT_Memory extends Struct<FT_Memory> implements NativeResource {
         REALLOC;
 
     static {
-        java.util.Objects.requireNonNull(FT_Alloc_FuncI.DESCRIPTOR);
-        java.util.Objects.requireNonNull(FT_Free_FuncI.DESCRIPTOR);
-        java.util.Objects.requireNonNull(FT_Realloc_FuncI.DESCRIPTOR);
+        java.util.Objects.requireNonNull(FT_Alloc_Func.$);
+        java.util.Objects.requireNonNull(FT_Free_Func.$);
+        java.util.Objects.requireNonNull(FT_Realloc_Func.$);
 
-        Layout layout = __struct(
+        var layout = __struct(
             __member(POINTER_SIZE),
             __member(POINTER_SIZE),
             __member(POINTER_SIZE),
@@ -77,15 +76,15 @@ public class FT_Memory extends Struct<FT_Memory> implements NativeResource {
      * <p>The created instance holds a strong reference to the container object.</p>
      */
     public FT_Memory(ByteBuffer container) {
-        super(memAddress(container), __checkContainer(container, SIZEOF));
+        __checkContainer(container, SIZEOF);
+        super(memAddress(container), container);
     }
 
     @Override
     public int sizeof() { return SIZEOF; }
 
     /** @return the value of the {@code user} field. */
-    @NativeType("void *")
-    public long user() { return nuser(address()); }
+    public @NativeType("void *") long user() { return nuser(address()); }
     /** @return the value of the {@code alloc} field. */
     public @Nullable FT_Alloc_Func alloc() { return nalloc(address()); }
     /** @return the value of the {@code free} field. */
@@ -96,24 +95,23 @@ public class FT_Memory extends Struct<FT_Memory> implements NativeResource {
     /** Sets the specified value to the {@code user} field. */
     public FT_Memory user(@NativeType("void *") long value) { nuser(address(), value); return this; }
     /** Sets the specified value to the {@code alloc} field. */
-    public FT_Memory alloc(@Nullable @NativeType("FT_Alloc_Func") FT_Alloc_FuncI value) { nalloc(address(), value); return this; }
+    public FT_Memory alloc(@Nullable FT_Alloc_Func value) { nalloc(address(), value); return this; }
     /** Sets the specified value to the {@code free} field. */
-    public FT_Memory free$(@Nullable @NativeType("FT_Free_Func") FT_Free_FuncI value) { nfree$(address(), value); return this; }
+    public FT_Memory free$(@Nullable FT_Free_Func value) { nfree$(address(), value); return this; }
     /** Sets the specified value to the {@code realloc} field. */
-    public FT_Memory realloc(@Nullable @NativeType("FT_Realloc_Func") FT_Realloc_FuncI value) { nrealloc(address(), value); return this; }
+    public FT_Memory realloc(@Nullable FT_Realloc_Func value) { nrealloc(address(), value); return this; }
 
     /** Initializes this struct with the specified values. */
     public FT_Memory set(
         long user,
-        FT_Alloc_FuncI alloc,
-        FT_Free_FuncI free$,
-        FT_Realloc_FuncI realloc
+        @Nullable FT_Alloc_Func alloc,
+        @Nullable FT_Free_Func free$,
+        @Nullable FT_Realloc_Func realloc
     ) {
         user(user);
         alloc(alloc);
         free$(free$);
         realloc(realloc);
-
         return this;
     }
 
@@ -143,7 +141,7 @@ public class FT_Memory extends Struct<FT_Memory> implements NativeResource {
 
     /** Returns a new {@code FT_Memory} instance allocated with {@link BufferUtils}. */
     public static FT_Memory create() {
-        ByteBuffer container = BufferUtils.createByteBuffer(SIZEOF);
+        var container = BufferUtils.createByteBuffer(SIZEOF);
         return new FT_Memory(memAddress(container), container);
     }
 
@@ -181,7 +179,7 @@ public class FT_Memory extends Struct<FT_Memory> implements NativeResource {
      * @param capacity the buffer capacity
      */
     public static FT_Memory.Buffer create(int capacity) {
-        ByteBuffer container = __create(capacity, SIZEOF);
+        var container = __create(capacity, SIZEOF);
         return new Buffer(memAddress(container), container, -1, 0, capacity, capacity);
     }
 
@@ -240,23 +238,23 @@ public class FT_Memory extends Struct<FT_Memory> implements NativeResource {
 
     // -----------------------------------
 
-    /** Unsafe version of {@link #user}. */
+    /** Unsafe version of {@link #user() user}. */
     public static long nuser(long struct) { return memGetAddress(struct + FT_Memory.USER); }
-    /** Unsafe version of {@link #alloc}. */
+    /** Unsafe version of {@link #alloc() alloc}. */
     public static @Nullable FT_Alloc_Func nalloc(long struct) { return FT_Alloc_Func.createSafe(memGetAddress(struct + FT_Memory.ALLOC)); }
-    /** Unsafe version of {@link #free$}. */
+    /** Unsafe version of {@link #free$() free$}. */
     public static @Nullable FT_Free_Func nfree$(long struct) { return FT_Free_Func.createSafe(memGetAddress(struct + FT_Memory.FREE)); }
-    /** Unsafe version of {@link #realloc}. */
+    /** Unsafe version of {@link #realloc() realloc}. */
     public static @Nullable FT_Realloc_Func nrealloc(long struct) { return FT_Realloc_Func.createSafe(memGetAddress(struct + FT_Memory.REALLOC)); }
 
     /** Unsafe version of {@link #user(long) user}. */
     public static void nuser(long struct, long value) { memPutAddress(struct + FT_Memory.USER, value); }
-    /** Unsafe version of {@link #alloc(FT_Alloc_FuncI) alloc}. */
-    public static void nalloc(long struct, @Nullable FT_Alloc_FuncI value) { memPutAddress(struct + FT_Memory.ALLOC, memAddressSafe(value)); }
-    /** Unsafe version of {@link #free$(FT_Free_FuncI) free$}. */
-    public static void nfree$(long struct, @Nullable FT_Free_FuncI value) { memPutAddress(struct + FT_Memory.FREE, memAddressSafe(value)); }
-    /** Unsafe version of {@link #realloc(FT_Realloc_FuncI) realloc}. */
-    public static void nrealloc(long struct, @Nullable FT_Realloc_FuncI value) { memPutAddress(struct + FT_Memory.REALLOC, memAddressSafe(value)); }
+    /** Unsafe version of {@link #alloc(FT_Alloc_Func) alloc}. */
+    public static void nalloc(long struct, @Nullable FT_Alloc_Func value) { memPutAddress(struct + FT_Memory.ALLOC, memAddressSafe(value)); }
+    /** Unsafe version of {@link #free$(FT_Free_Func) free$}. */
+    public static void nfree$(long struct, @Nullable FT_Free_Func value) { memPutAddress(struct + FT_Memory.FREE, memAddressSafe(value)); }
+    /** Unsafe version of {@link #realloc(FT_Realloc_Func) realloc}. */
+    public static void nrealloc(long struct, @Nullable FT_Realloc_Func value) { memPutAddress(struct + FT_Memory.REALLOC, memAddressSafe(value)); }
 
     // -----------------------------------
 
@@ -302,8 +300,7 @@ public class FT_Memory extends Struct<FT_Memory> implements NativeResource {
         }
 
         /** @return the value of the {@code user} field. */
-        @NativeType("void *")
-        public long user() { return FT_Memory.nuser(address()); }
+        public @NativeType("void *") long user() { return FT_Memory.nuser(address()); }
         /** @return the value of the {@code alloc} field. */
         public @Nullable FT_Alloc_Func alloc() { return FT_Memory.nalloc(address()); }
         /** @return the value of the {@code free} field. */
@@ -314,11 +311,11 @@ public class FT_Memory extends Struct<FT_Memory> implements NativeResource {
         /** Sets the specified value to the {@code user} field. */
         public FT_Memory.Buffer user(@NativeType("void *") long value) { FT_Memory.nuser(address(), value); return this; }
         /** Sets the specified value to the {@code alloc} field. */
-        public FT_Memory.Buffer alloc(@Nullable @NativeType("FT_Alloc_Func") FT_Alloc_FuncI value) { FT_Memory.nalloc(address(), value); return this; }
+        public FT_Memory.Buffer alloc(@Nullable FT_Alloc_Func value) { FT_Memory.nalloc(address(), value); return this; }
         /** Sets the specified value to the {@code free} field. */
-        public FT_Memory.Buffer free$(@Nullable @NativeType("FT_Free_Func") FT_Free_FuncI value) { FT_Memory.nfree$(address(), value); return this; }
+        public FT_Memory.Buffer free$(@Nullable FT_Free_Func value) { FT_Memory.nfree$(address(), value); return this; }
         /** Sets the specified value to the {@code realloc} field. */
-        public FT_Memory.Buffer realloc(@Nullable @NativeType("FT_Realloc_Func") FT_Realloc_FuncI value) { FT_Memory.nrealloc(address(), value); return this; }
+        public FT_Memory.Buffer realloc(@Nullable FT_Realloc_Func value) { FT_Memory.nrealloc(address(), value); return this; }
 
     }
 

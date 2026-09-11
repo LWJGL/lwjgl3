@@ -13,7 +13,6 @@ import org.lwjgl.*;
 import org.lwjgl.system.*;
 
 import static org.lwjgl.system.MemoryUtil.*;
-import static org.lwjgl.system.MemoryStack.*;
 
 /**
  * <pre><code>
@@ -40,7 +39,7 @@ public class VkPresentTimingsInfoEXT extends Struct<VkPresentTimingsInfoEXT> imp
         PTIMINGINFOS;
 
     static {
-        Layout layout = __struct(
+        var layout = __struct(
             __member(4),
             __member(POINTER_SIZE),
             __member(4),
@@ -72,24 +71,21 @@ public class VkPresentTimingsInfoEXT extends Struct<VkPresentTimingsInfoEXT> imp
      * <p>The created instance holds a strong reference to the container object.</p>
      */
     public VkPresentTimingsInfoEXT(ByteBuffer container) {
-        super(memAddress(container), __checkContainer(container, SIZEOF));
+        __checkContainer(container, SIZEOF);
+        super(memAddress(container), container);
     }
 
     @Override
     public int sizeof() { return SIZEOF; }
 
     /** @return the value of the {@code sType} field. */
-    @NativeType("VkStructureType")
-    public int sType() { return nsType(address()); }
+    public @NativeType("VkStructureType") int sType() { return nsType(address()); }
     /** @return the value of the {@code pNext} field. */
-    @NativeType("void const *")
-    public long pNext() { return npNext(address()); }
+    public @NativeType("void const *") long pNext() { return npNext(address()); }
     /** @return the value of the {@code swapchainCount} field. */
-    @NativeType("uint32_t")
-    public int swapchainCount() { return nswapchainCount(address()); }
+    public @NativeType("uint32_t") int swapchainCount() { return nswapchainCount(address()); }
     /** @return a {@link VkPresentTimingInfoEXT.Buffer} view of the struct array pointed to by the {@code pTimingInfos} field. */
-    @NativeType("VkPresentTimingInfoEXT const *")
-    public VkPresentTimingInfoEXT.@Nullable Buffer pTimingInfos() { return npTimingInfos(address()); }
+    public @NativeType("VkPresentTimingInfoEXT const *") VkPresentTimingInfoEXT.@Nullable Buffer pTimingInfos() { return npTimingInfos(address()); }
 
     /** Sets the specified value to the {@code sType} field. */
     public VkPresentTimingsInfoEXT sType(@NativeType("VkStructureType") int value) { nsType(address(), value); return this; }
@@ -113,7 +109,6 @@ public class VkPresentTimingsInfoEXT extends Struct<VkPresentTimingsInfoEXT> imp
         pNext(pNext);
         swapchainCount(swapchainCount);
         pTimingInfos(pTimingInfos);
-
         return this;
     }
 
@@ -143,7 +138,7 @@ public class VkPresentTimingsInfoEXT extends Struct<VkPresentTimingsInfoEXT> imp
 
     /** Returns a new {@code VkPresentTimingsInfoEXT} instance allocated with {@link BufferUtils}. */
     public static VkPresentTimingsInfoEXT create() {
-        ByteBuffer container = BufferUtils.createByteBuffer(SIZEOF);
+        var container = BufferUtils.createByteBuffer(SIZEOF);
         return new VkPresentTimingsInfoEXT(memAddress(container), container);
     }
 
@@ -181,7 +176,7 @@ public class VkPresentTimingsInfoEXT extends Struct<VkPresentTimingsInfoEXT> imp
      * @param capacity the buffer capacity
      */
     public static VkPresentTimingsInfoEXT.Buffer create(int capacity) {
-        ByteBuffer container = __create(capacity, SIZEOF);
+        var container = __create(capacity, SIZEOF);
         return new Buffer(memAddress(container), container, -1, 0, capacity, capacity);
     }
 
@@ -240,13 +235,13 @@ public class VkPresentTimingsInfoEXT extends Struct<VkPresentTimingsInfoEXT> imp
 
     // -----------------------------------
 
-    /** Unsafe version of {@link #sType}. */
+    /** Unsafe version of {@link #sType() sType}. */
     public static int nsType(long struct) { return memGetInt(struct + VkPresentTimingsInfoEXT.STYPE); }
-    /** Unsafe version of {@link #pNext}. */
+    /** Unsafe version of {@link #pNext() pNext}. */
     public static long npNext(long struct) { return memGetAddress(struct + VkPresentTimingsInfoEXT.PNEXT); }
-    /** Unsafe version of {@link #swapchainCount}. */
+    /** Unsafe version of {@link #swapchainCount() swapchainCount}. */
     public static int nswapchainCount(long struct) { return memGetInt(struct + VkPresentTimingsInfoEXT.SWAPCHAINCOUNT); }
-    /** Unsafe version of {@link #pTimingInfos}. */
+    /** Unsafe version of {@link #pTimingInfos() pTimingInfos}. */
     public static VkPresentTimingInfoEXT.@Nullable Buffer npTimingInfos(long struct) { return VkPresentTimingInfoEXT.createSafe(memGetAddress(struct + VkPresentTimingsInfoEXT.PTIMINGINFOS), nswapchainCount(struct)); }
 
     /** Unsafe version of {@link #sType(int) sType}. */
@@ -256,7 +251,12 @@ public class VkPresentTimingsInfoEXT extends Struct<VkPresentTimingsInfoEXT> imp
     /** Sets the specified value to the {@code swapchainCount} field of the specified {@code struct}. */
     public static void nswapchainCount(long struct, int value) { memPutInt(struct + VkPresentTimingsInfoEXT.SWAPCHAINCOUNT, value); }
     /** Unsafe version of {@link #pTimingInfos(VkPresentTimingInfoEXT.Buffer) pTimingInfos}. */
-    public static void npTimingInfos(long struct, VkPresentTimingInfoEXT.@Nullable Buffer value) { memPutAddress(struct + VkPresentTimingsInfoEXT.PTIMINGINFOS, memAddressSafe(value)); if (value != null) { nswapchainCount(struct, value.remaining()); } }
+    public static void npTimingInfos(long struct, VkPresentTimingInfoEXT.@Nullable Buffer value) {
+        memPutAddress(struct + VkPresentTimingsInfoEXT.PTIMINGINFOS, memAddressSafe(value));
+        if (value != null) {
+            nswapchainCount(struct, value.remaining());
+        }
+    }
 
     // -----------------------------------
 
@@ -302,17 +302,13 @@ public class VkPresentTimingsInfoEXT extends Struct<VkPresentTimingsInfoEXT> imp
         }
 
         /** @return the value of the {@code sType} field. */
-        @NativeType("VkStructureType")
-        public int sType() { return VkPresentTimingsInfoEXT.nsType(address()); }
+        public @NativeType("VkStructureType") int sType() { return VkPresentTimingsInfoEXT.nsType(address()); }
         /** @return the value of the {@code pNext} field. */
-        @NativeType("void const *")
-        public long pNext() { return VkPresentTimingsInfoEXT.npNext(address()); }
+        public @NativeType("void const *") long pNext() { return VkPresentTimingsInfoEXT.npNext(address()); }
         /** @return the value of the {@code swapchainCount} field. */
-        @NativeType("uint32_t")
-        public int swapchainCount() { return VkPresentTimingsInfoEXT.nswapchainCount(address()); }
+        public @NativeType("uint32_t") int swapchainCount() { return VkPresentTimingsInfoEXT.nswapchainCount(address()); }
         /** @return a {@link VkPresentTimingInfoEXT.Buffer} view of the struct array pointed to by the {@code pTimingInfos} field. */
-        @NativeType("VkPresentTimingInfoEXT const *")
-        public VkPresentTimingInfoEXT.@Nullable Buffer pTimingInfos() { return VkPresentTimingsInfoEXT.npTimingInfos(address()); }
+        public @NativeType("VkPresentTimingInfoEXT const *") VkPresentTimingInfoEXT.@Nullable Buffer pTimingInfos() { return VkPresentTimingsInfoEXT.npTimingInfos(address()); }
 
         /** Sets the specified value to the {@code sType} field. */
         public VkPresentTimingsInfoEXT.Buffer sType(@NativeType("VkStructureType") int value) { VkPresentTimingsInfoEXT.nsType(address(), value); return this; }

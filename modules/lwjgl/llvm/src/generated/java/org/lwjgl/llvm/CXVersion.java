@@ -36,7 +36,7 @@ public class CXVersion extends Struct<CXVersion> {
         SUBMINOR;
 
     static {
-        Layout layout = __struct(
+        var layout = __struct(
             __member(4),
             __member(4),
             __member(4)
@@ -66,7 +66,8 @@ public class CXVersion extends Struct<CXVersion> {
      * <p>The created instance holds a strong reference to the container object.</p>
      */
     public CXVersion(ByteBuffer container) {
-        super(memAddress(container), __checkContainer(container, SIZEOF));
+        __checkContainer(container, SIZEOF);
+        super(memAddress(container), container);
     }
 
     @Override
@@ -108,11 +109,11 @@ public class CXVersion extends Struct<CXVersion> {
 
     // -----------------------------------
 
-    /** Unsafe version of {@link #Major}. */
+    /** Unsafe version of {@link #Major() Major}. */
     public static int nMajor(long struct) { return memGetInt(struct + CXVersion.MAJOR); }
-    /** Unsafe version of {@link #Minor}. */
+    /** Unsafe version of {@link #Minor() Minor}. */
     public static int nMinor(long struct) { return memGetInt(struct + CXVersion.MINOR); }
-    /** Unsafe version of {@link #Subminor}. */
+    /** Unsafe version of {@link #Subminor() Subminor}. */
     public static int nSubminor(long struct) { return memGetInt(struct + CXVersion.SUBMINOR); }
 
     // -----------------------------------

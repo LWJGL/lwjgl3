@@ -5,12 +5,22 @@
  */
 package org.lwjgl.vulkan;
 
-import org.lwjgl.system.*;
+import java.lang.foreign.*;
 
-import static org.lwjgl.system.Checks.*;
-import static org.lwjgl.system.JNI.*;
+import org.lwjgl.system.*;
+import org.lwjgl.system.ffm.*;
+
+import static org.lwjgl.system.ffm.FFM.*;
 
 public class EXTExternalMemoryHost {
+
+    public static final Binding $ = ffmGenerate(Binding.class, VK.LIBRARY_CONFIG);
+
+    @FFMFunctionAddress
+    @FFMPrefix("vk")
+    public interface Binding {
+        int GetMemoryHostPointerPropertiesEXT(MemorySegment __functionAddress, @FFMPointer long device, @FFMUnsigned int handleType, @FFMPointer long pHostPointer, @FFMPointer long pMemoryHostPointerProperties);
+    }
 
     public static final int VK_EXT_EXTERNAL_MEMORY_HOST_SPEC_VERSION = 1;
 
@@ -33,17 +43,12 @@ public class EXTExternalMemoryHost {
 
     /** {@code VkResult vkGetMemoryHostPointerPropertiesEXT(VkDevice device, VkExternalMemoryHandleTypeFlagBits handleType, void const * pHostPointer, VkMemoryHostPointerPropertiesEXT * pMemoryHostPointerProperties)} */
     public static int nvkGetMemoryHostPointerPropertiesEXT(VkDevice device, int handleType, long pHostPointer, long pMemoryHostPointerProperties) {
-        long __functionAddress = device.getCapabilities().vkGetMemoryHostPointerPropertiesEXT;
-        if (CHECKS) {
-            check(__functionAddress);
-            check(pHostPointer);
-        }
-        return callPPPI(device.address(), handleType, pHostPointer, pMemoryHostPointerProperties, __functionAddress);
+        var __functionAddress = device.capabilities().vkGetMemoryHostPointerPropertiesEXT;
+        return $.GetMemoryHostPointerPropertiesEXT(__functionAddress, device.address(), handleType, pHostPointer, pMemoryHostPointerProperties);
     }
 
     /** {@code VkResult vkGetMemoryHostPointerPropertiesEXT(VkDevice device, VkExternalMemoryHandleTypeFlagBits handleType, void const * pHostPointer, VkMemoryHostPointerPropertiesEXT * pMemoryHostPointerProperties)} */
-    @NativeType("VkResult")
-    public static int vkGetMemoryHostPointerPropertiesEXT(VkDevice device, @NativeType("VkExternalMemoryHandleTypeFlagBits") int handleType, @NativeType("void const *") long pHostPointer, @NativeType("VkMemoryHostPointerPropertiesEXT *") VkMemoryHostPointerPropertiesEXT pMemoryHostPointerProperties) {
+    public static @NativeType("VkResult") int vkGetMemoryHostPointerPropertiesEXT(VkDevice device, @NativeType("VkExternalMemoryHandleTypeFlagBits") int handleType, @NativeType("void const *") long pHostPointer, @NativeType("VkMemoryHostPointerPropertiesEXT *") VkMemoryHostPointerPropertiesEXT pMemoryHostPointerProperties) {
         return nvkGetMemoryHostPointerPropertiesEXT(device, handleType, pHostPointer, pMemoryHostPointerProperties.address());
     }
 

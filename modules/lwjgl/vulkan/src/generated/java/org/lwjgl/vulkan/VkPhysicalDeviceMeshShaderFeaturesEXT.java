@@ -13,7 +13,6 @@ import org.lwjgl.*;
 import org.lwjgl.system.*;
 
 import static org.lwjgl.system.MemoryUtil.*;
-import static org.lwjgl.system.MemoryStack.*;
 
 /**
  * <pre>{@code
@@ -46,7 +45,7 @@ public class VkPhysicalDeviceMeshShaderFeaturesEXT extends Struct<VkPhysicalDevi
         MESHSHADERQUERIES;
 
     static {
-        Layout layout = __struct(
+        var layout = __struct(
             __member(4),
             __member(POINTER_SIZE),
             __member(4),
@@ -84,33 +83,27 @@ public class VkPhysicalDeviceMeshShaderFeaturesEXT extends Struct<VkPhysicalDevi
      * <p>The created instance holds a strong reference to the container object.</p>
      */
     public VkPhysicalDeviceMeshShaderFeaturesEXT(ByteBuffer container) {
-        super(memAddress(container), __checkContainer(container, SIZEOF));
+        __checkContainer(container, SIZEOF);
+        super(memAddress(container), container);
     }
 
     @Override
     public int sizeof() { return SIZEOF; }
 
     /** @return the value of the {@code sType} field. */
-    @NativeType("VkStructureType")
-    public int sType() { return nsType(address()); }
+    public @NativeType("VkStructureType") int sType() { return nsType(address()); }
     /** @return the value of the {@code pNext} field. */
-    @NativeType("void *")
-    public long pNext() { return npNext(address()); }
+    public @NativeType("void *") long pNext() { return npNext(address()); }
     /** @return the value of the {@code taskShader} field. */
-    @NativeType("VkBool32")
-    public boolean taskShader() { return ntaskShader(address()) != 0; }
+    public @NativeType("VkBool32") boolean taskShader() { return ntaskShader(address()) != 0; }
     /** @return the value of the {@code meshShader} field. */
-    @NativeType("VkBool32")
-    public boolean meshShader() { return nmeshShader(address()) != 0; }
+    public @NativeType("VkBool32") boolean meshShader() { return nmeshShader(address()) != 0; }
     /** @return the value of the {@code multiviewMeshShader} field. */
-    @NativeType("VkBool32")
-    public boolean multiviewMeshShader() { return nmultiviewMeshShader(address()) != 0; }
+    public @NativeType("VkBool32") boolean multiviewMeshShader() { return nmultiviewMeshShader(address()) != 0; }
     /** @return the value of the {@code primitiveFragmentShadingRateMeshShader} field. */
-    @NativeType("VkBool32")
-    public boolean primitiveFragmentShadingRateMeshShader() { return nprimitiveFragmentShadingRateMeshShader(address()) != 0; }
+    public @NativeType("VkBool32") boolean primitiveFragmentShadingRateMeshShader() { return nprimitiveFragmentShadingRateMeshShader(address()) != 0; }
     /** @return the value of the {@code meshShaderQueries} field. */
-    @NativeType("VkBool32")
-    public boolean meshShaderQueries() { return nmeshShaderQueries(address()) != 0; }
+    public @NativeType("VkBool32") boolean meshShaderQueries() { return nmeshShaderQueries(address()) != 0; }
 
     /** Sets the specified value to the {@code sType} field. */
     public VkPhysicalDeviceMeshShaderFeaturesEXT sType(@NativeType("VkStructureType") int value) { nsType(address(), value); return this; }
@@ -146,7 +139,6 @@ public class VkPhysicalDeviceMeshShaderFeaturesEXT extends Struct<VkPhysicalDevi
         multiviewMeshShader(multiviewMeshShader);
         primitiveFragmentShadingRateMeshShader(primitiveFragmentShadingRateMeshShader);
         meshShaderQueries(meshShaderQueries);
-
         return this;
     }
 
@@ -176,7 +168,7 @@ public class VkPhysicalDeviceMeshShaderFeaturesEXT extends Struct<VkPhysicalDevi
 
     /** Returns a new {@code VkPhysicalDeviceMeshShaderFeaturesEXT} instance allocated with {@link BufferUtils}. */
     public static VkPhysicalDeviceMeshShaderFeaturesEXT create() {
-        ByteBuffer container = BufferUtils.createByteBuffer(SIZEOF);
+        var container = BufferUtils.createByteBuffer(SIZEOF);
         return new VkPhysicalDeviceMeshShaderFeaturesEXT(memAddress(container), container);
     }
 
@@ -214,7 +206,7 @@ public class VkPhysicalDeviceMeshShaderFeaturesEXT extends Struct<VkPhysicalDevi
      * @param capacity the buffer capacity
      */
     public static VkPhysicalDeviceMeshShaderFeaturesEXT.Buffer create(int capacity) {
-        ByteBuffer container = __create(capacity, SIZEOF);
+        var container = __create(capacity, SIZEOF);
         return new Buffer(memAddress(container), container, -1, 0, capacity, capacity);
     }
 
@@ -273,19 +265,19 @@ public class VkPhysicalDeviceMeshShaderFeaturesEXT extends Struct<VkPhysicalDevi
 
     // -----------------------------------
 
-    /** Unsafe version of {@link #sType}. */
+    /** Unsafe version of {@link #sType() sType}. */
     public static int nsType(long struct) { return memGetInt(struct + VkPhysicalDeviceMeshShaderFeaturesEXT.STYPE); }
-    /** Unsafe version of {@link #pNext}. */
+    /** Unsafe version of {@link #pNext() pNext}. */
     public static long npNext(long struct) { return memGetAddress(struct + VkPhysicalDeviceMeshShaderFeaturesEXT.PNEXT); }
-    /** Unsafe version of {@link #taskShader}. */
+    /** Unsafe version of {@link #taskShader() taskShader}. */
     public static int ntaskShader(long struct) { return memGetInt(struct + VkPhysicalDeviceMeshShaderFeaturesEXT.TASKSHADER); }
-    /** Unsafe version of {@link #meshShader}. */
+    /** Unsafe version of {@link #meshShader() meshShader}. */
     public static int nmeshShader(long struct) { return memGetInt(struct + VkPhysicalDeviceMeshShaderFeaturesEXT.MESHSHADER); }
-    /** Unsafe version of {@link #multiviewMeshShader}. */
+    /** Unsafe version of {@link #multiviewMeshShader() multiviewMeshShader}. */
     public static int nmultiviewMeshShader(long struct) { return memGetInt(struct + VkPhysicalDeviceMeshShaderFeaturesEXT.MULTIVIEWMESHSHADER); }
-    /** Unsafe version of {@link #primitiveFragmentShadingRateMeshShader}. */
+    /** Unsafe version of {@link #primitiveFragmentShadingRateMeshShader() primitiveFragmentShadingRateMeshShader}. */
     public static int nprimitiveFragmentShadingRateMeshShader(long struct) { return memGetInt(struct + VkPhysicalDeviceMeshShaderFeaturesEXT.PRIMITIVEFRAGMENTSHADINGRATEMESHSHADER); }
-    /** Unsafe version of {@link #meshShaderQueries}. */
+    /** Unsafe version of {@link #meshShaderQueries() meshShaderQueries}. */
     public static int nmeshShaderQueries(long struct) { return memGetInt(struct + VkPhysicalDeviceMeshShaderFeaturesEXT.MESHSHADERQUERIES); }
 
     /** Unsafe version of {@link #sType(int) sType}. */
@@ -347,26 +339,19 @@ public class VkPhysicalDeviceMeshShaderFeaturesEXT extends Struct<VkPhysicalDevi
         }
 
         /** @return the value of the {@code sType} field. */
-        @NativeType("VkStructureType")
-        public int sType() { return VkPhysicalDeviceMeshShaderFeaturesEXT.nsType(address()); }
+        public @NativeType("VkStructureType") int sType() { return VkPhysicalDeviceMeshShaderFeaturesEXT.nsType(address()); }
         /** @return the value of the {@code pNext} field. */
-        @NativeType("void *")
-        public long pNext() { return VkPhysicalDeviceMeshShaderFeaturesEXT.npNext(address()); }
+        public @NativeType("void *") long pNext() { return VkPhysicalDeviceMeshShaderFeaturesEXT.npNext(address()); }
         /** @return the value of the {@code taskShader} field. */
-        @NativeType("VkBool32")
-        public boolean taskShader() { return VkPhysicalDeviceMeshShaderFeaturesEXT.ntaskShader(address()) != 0; }
+        public @NativeType("VkBool32") boolean taskShader() { return VkPhysicalDeviceMeshShaderFeaturesEXT.ntaskShader(address()) != 0; }
         /** @return the value of the {@code meshShader} field. */
-        @NativeType("VkBool32")
-        public boolean meshShader() { return VkPhysicalDeviceMeshShaderFeaturesEXT.nmeshShader(address()) != 0; }
+        public @NativeType("VkBool32") boolean meshShader() { return VkPhysicalDeviceMeshShaderFeaturesEXT.nmeshShader(address()) != 0; }
         /** @return the value of the {@code multiviewMeshShader} field. */
-        @NativeType("VkBool32")
-        public boolean multiviewMeshShader() { return VkPhysicalDeviceMeshShaderFeaturesEXT.nmultiviewMeshShader(address()) != 0; }
+        public @NativeType("VkBool32") boolean multiviewMeshShader() { return VkPhysicalDeviceMeshShaderFeaturesEXT.nmultiviewMeshShader(address()) != 0; }
         /** @return the value of the {@code primitiveFragmentShadingRateMeshShader} field. */
-        @NativeType("VkBool32")
-        public boolean primitiveFragmentShadingRateMeshShader() { return VkPhysicalDeviceMeshShaderFeaturesEXT.nprimitiveFragmentShadingRateMeshShader(address()) != 0; }
+        public @NativeType("VkBool32") boolean primitiveFragmentShadingRateMeshShader() { return VkPhysicalDeviceMeshShaderFeaturesEXT.nprimitiveFragmentShadingRateMeshShader(address()) != 0; }
         /** @return the value of the {@code meshShaderQueries} field. */
-        @NativeType("VkBool32")
-        public boolean meshShaderQueries() { return VkPhysicalDeviceMeshShaderFeaturesEXT.nmeshShaderQueries(address()) != 0; }
+        public @NativeType("VkBool32") boolean meshShaderQueries() { return VkPhysicalDeviceMeshShaderFeaturesEXT.nmeshShaderQueries(address()) != 0; }
 
         /** Sets the specified value to the {@code sType} field. */
         public VkPhysicalDeviceMeshShaderFeaturesEXT.Buffer sType(@NativeType("VkStructureType") int value) { VkPhysicalDeviceMeshShaderFeaturesEXT.nsType(address(), value); return this; }

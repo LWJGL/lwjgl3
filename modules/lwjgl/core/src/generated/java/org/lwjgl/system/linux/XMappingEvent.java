@@ -14,7 +14,6 @@ import org.lwjgl.system.*;
 
 import static org.lwjgl.system.Checks.*;
 import static org.lwjgl.system.MemoryUtil.*;
-import static org.lwjgl.system.MemoryStack.*;
 
 /**
  * <pre>{@code
@@ -49,7 +48,7 @@ public class XMappingEvent extends Struct<XMappingEvent> implements NativeResour
         COUNT;
 
     static {
-        Layout layout = __struct(
+        var layout = __struct(
             __member(4),
             __member(CLONG_SIZE),
             __member(4),
@@ -89,7 +88,8 @@ public class XMappingEvent extends Struct<XMappingEvent> implements NativeResour
      * <p>The created instance holds a strong reference to the container object.</p>
      */
     public XMappingEvent(ByteBuffer container) {
-        super(memAddress(container), __checkContainer(container, SIZEOF));
+        __checkContainer(container, SIZEOF);
+        super(memAddress(container), container);
     }
 
     @Override
@@ -98,17 +98,13 @@ public class XMappingEvent extends Struct<XMappingEvent> implements NativeResour
     /** @return the value of the {@code type} field. */
     public int type() { return ntype(address()); }
     /** @return the value of the {@code serial} field. */
-    @NativeType("unsigned long")
-    public long serial() { return nserial(address()); }
+    public @NativeType("unsigned long") long serial() { return nserial(address()); }
     /** @return the value of the {@code send_event} field. */
-    @NativeType("Bool")
-    public boolean send_event() { return nsend_event(address()) != 0; }
+    public @NativeType("Bool") boolean send_event() { return nsend_event(address()) != 0; }
     /** @return the value of the {@code display} field. */
-    @NativeType("Display *")
-    public long display() { return ndisplay(address()); }
+    public @NativeType("Display *") long display() { return ndisplay(address()); }
     /** @return the value of the {@code window} field. */
-    @NativeType("Window")
-    public long window() { return nwindow(address()); }
+    public @NativeType("Window") long window() { return nwindow(address()); }
     /** @return the value of the {@code request} field. */
     public int request() { return nrequest(address()); }
     /** @return the value of the {@code first_keycode} field. */
@@ -152,7 +148,6 @@ public class XMappingEvent extends Struct<XMappingEvent> implements NativeResour
         request(request);
         first_keycode(first_keycode);
         count(count);
-
         return this;
     }
 
@@ -182,7 +177,7 @@ public class XMappingEvent extends Struct<XMappingEvent> implements NativeResour
 
     /** Returns a new {@code XMappingEvent} instance allocated with {@link BufferUtils}. */
     public static XMappingEvent create() {
-        ByteBuffer container = BufferUtils.createByteBuffer(SIZEOF);
+        var container = BufferUtils.createByteBuffer(SIZEOF);
         return new XMappingEvent(memAddress(container), container);
     }
 
@@ -220,7 +215,7 @@ public class XMappingEvent extends Struct<XMappingEvent> implements NativeResour
      * @param capacity the buffer capacity
      */
     public static XMappingEvent.Buffer create(int capacity) {
-        ByteBuffer container = __create(capacity, SIZEOF);
+        var container = __create(capacity, SIZEOF);
         return new Buffer(memAddress(container), container, -1, 0, capacity, capacity);
     }
 
@@ -279,21 +274,21 @@ public class XMappingEvent extends Struct<XMappingEvent> implements NativeResour
 
     // -----------------------------------
 
-    /** Unsafe version of {@link #type}. */
+    /** Unsafe version of {@link #type() type}. */
     public static int ntype(long struct) { return memGetInt(struct + XMappingEvent.TYPE); }
-    /** Unsafe version of {@link #serial}. */
-    public static long nserial(long struct) { return memGetCLong(struct + XMappingEvent.SERIAL); }
-    /** Unsafe version of {@link #send_event}. */
+    /** Unsafe version of {@link #serial() serial}. */
+    public static long nserial(long struct) { return memGetCULong(struct + XMappingEvent.SERIAL); }
+    /** Unsafe version of {@link #send_event() send_event}. */
     public static int nsend_event(long struct) { return memGetInt(struct + XMappingEvent.SEND_EVENT); }
-    /** Unsafe version of {@link #display}. */
+    /** Unsafe version of {@link #display() display}. */
     public static long ndisplay(long struct) { return memGetAddress(struct + XMappingEvent.DISPLAY); }
-    /** Unsafe version of {@link #window}. */
-    public static long nwindow(long struct) { return memGetCLong(struct + XMappingEvent.WINDOW); }
-    /** Unsafe version of {@link #request}. */
+    /** Unsafe version of {@link #window() window}. */
+    public static long nwindow(long struct) { return memGetCULong(struct + XMappingEvent.WINDOW); }
+    /** Unsafe version of {@link #request() request}. */
     public static int nrequest(long struct) { return memGetInt(struct + XMappingEvent.REQUEST); }
-    /** Unsafe version of {@link #first_keycode}. */
+    /** Unsafe version of {@link #first_keycode() first_keycode}. */
     public static int nfirst_keycode(long struct) { return memGetInt(struct + XMappingEvent.FIRST_KEYCODE); }
-    /** Unsafe version of {@link #count}. */
+    /** Unsafe version of {@link #count() count}. */
     public static int ncount(long struct) { return memGetInt(struct + XMappingEvent.COUNT); }
 
     /** Unsafe version of {@link #type(int) type}. */
@@ -368,17 +363,13 @@ public class XMappingEvent extends Struct<XMappingEvent> implements NativeResour
         /** @return the value of the {@code type} field. */
         public int type() { return XMappingEvent.ntype(address()); }
         /** @return the value of the {@code serial} field. */
-        @NativeType("unsigned long")
-        public long serial() { return XMappingEvent.nserial(address()); }
+        public @NativeType("unsigned long") long serial() { return XMappingEvent.nserial(address()); }
         /** @return the value of the {@code send_event} field. */
-        @NativeType("Bool")
-        public boolean send_event() { return XMappingEvent.nsend_event(address()) != 0; }
+        public @NativeType("Bool") boolean send_event() { return XMappingEvent.nsend_event(address()) != 0; }
         /** @return the value of the {@code display} field. */
-        @NativeType("Display *")
-        public long display() { return XMappingEvent.ndisplay(address()); }
+        public @NativeType("Display *") long display() { return XMappingEvent.ndisplay(address()); }
         /** @return the value of the {@code window} field. */
-        @NativeType("Window")
-        public long window() { return XMappingEvent.nwindow(address()); }
+        public @NativeType("Window") long window() { return XMappingEvent.nwindow(address()); }
         /** @return the value of the {@code request} field. */
         public int request() { return XMappingEvent.nrequest(address()); }
         /** @return the value of the {@code first_keycode} field. */

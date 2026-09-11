@@ -6,21 +6,21 @@
 #include "common_tools.h"
 #include "opengles.h"
 
-typedef void (APIENTRY *glDebugMessageControlKHRPROC) (jint, jint, jint, jint, uintptr_t, jboolean);
-typedef void (APIENTRY *glDebugMessageInsertKHRPROC) (jint, jint, jint, jint, jint, uintptr_t);
-typedef void (APIENTRY *glDebugMessageCallbackKHRPROC) (uintptr_t, uintptr_t);
-typedef jint (APIENTRY *glGetDebugMessageLogKHRPROC) (jint, jint, uintptr_t, uintptr_t, uintptr_t, uintptr_t, uintptr_t, uintptr_t);
-typedef void (APIENTRY *glGetPointervKHRPROC) (jint, uintptr_t);
-typedef void (APIENTRY *glPushDebugGroupKHRPROC) (jint, jint, jint, uintptr_t);
-typedef void (APIENTRY *glPopDebugGroupKHRPROC) (void);
-typedef void (APIENTRY *glObjectLabelKHRPROC) (jint, jint, jint, uintptr_t);
-typedef void (APIENTRY *glGetObjectLabelKHRPROC) (jint, jint, jint, uintptr_t, uintptr_t);
-typedef void (APIENTRY *glObjectPtrLabelKHRPROC) (uintptr_t, jint, uintptr_t);
-typedef void (APIENTRY *glGetObjectPtrLabelKHRPROC) (uintptr_t, jint, uintptr_t, uintptr_t);
+typedef void (*glDebugMessageControlKHRPROC) (jint, jint, jint, jint, uintptr_t, jboolean);
+typedef void (*glDebugMessageInsertKHRPROC) (jint, jint, jint, jint, jint, uintptr_t);
+typedef void (*glDebugMessageCallbackKHRPROC) (uintptr_t, uintptr_t);
+typedef jint (*glGetDebugMessageLogKHRPROC) (jint, jint, uintptr_t, uintptr_t, uintptr_t, uintptr_t, uintptr_t, uintptr_t);
+typedef void (*glGetPointervKHRPROC) (jint, uintptr_t);
+typedef void (*glPushDebugGroupKHRPROC) (jint, jint, jint, uintptr_t);
+typedef void (*glPopDebugGroupKHRPROC) (void);
+typedef void (*glObjectLabelKHRPROC) (jint, jint, jint, uintptr_t);
+typedef void (*glGetObjectLabelKHRPROC) (jint, jint, jint, uintptr_t, uintptr_t);
+typedef void (*glObjectPtrLabelKHRPROC) (uintptr_t, jint, uintptr_t);
+typedef void (*glGetObjectPtrLabelKHRPROC) (uintptr_t, jint, uintptr_t, uintptr_t);
 
 EXTERN_C_ENTER
 
-JNIEXPORT void JNICALL Java_org_lwjgl_opengles_KHRDebug_nglDebugMessageControlKHR__IIIIJZ(JNIEnv *__env, jclass clazz, jint source, jint type, jint severity, jint count, jlong idsAddress, jboolean enabled) {
+JNIEXPORT void JNICALL Java_org_lwjgl_opengles_KHRDebug_nglDebugMessageControlKHR(JNIEnv *__env, jclass clazz, jint source, jint type, jint severity, jint count, jlong idsAddress, jboolean enabled) {
     glDebugMessageControlKHRPROC glDebugMessageControlKHR = (glDebugMessageControlKHRPROC)tlsGetFunction(587);
     uintptr_t ids = (uintptr_t)idsAddress;
     UNUSED_PARAM(clazz)
@@ -42,7 +42,7 @@ JNIEXPORT void JNICALL Java_org_lwjgl_opengles_KHRDebug_nglDebugMessageCallbackK
     glDebugMessageCallbackKHR(callback, userParam);
 }
 
-JNIEXPORT jint JNICALL Java_org_lwjgl_opengles_KHRDebug_nglGetDebugMessageLogKHR__IIJJJJJJ(JNIEnv *__env, jclass clazz, jint count, jint bufsize, jlong sourcesAddress, jlong typesAddress, jlong idsAddress, jlong severitiesAddress, jlong lengthsAddress, jlong messageLogAddress) {
+JNIEXPORT jint JNICALL Java_org_lwjgl_opengles_KHRDebug_nglGetDebugMessageLogKHR(JNIEnv *__env, jclass clazz, jint count, jint bufsize, jlong sourcesAddress, jlong typesAddress, jlong idsAddress, jlong severitiesAddress, jlong lengthsAddress, jlong messageLogAddress) {
     glGetDebugMessageLogKHRPROC glGetDebugMessageLogKHR = (glGetDebugMessageLogKHRPROC)tlsGetFunction(590);
     uintptr_t sources = (uintptr_t)sourcesAddress;
     uintptr_t types = (uintptr_t)typesAddress;
@@ -81,7 +81,7 @@ JNIEXPORT void JNICALL Java_org_lwjgl_opengles_KHRDebug_nglObjectLabelKHR(JNIEnv
     glObjectLabelKHR(identifier, name, length, label);
 }
 
-JNIEXPORT void JNICALL Java_org_lwjgl_opengles_KHRDebug_nglGetObjectLabelKHR__IIIJJ(JNIEnv *__env, jclass clazz, jint identifier, jint name, jint bufSize, jlong lengthAddress, jlong labelAddress) {
+JNIEXPORT void JNICALL Java_org_lwjgl_opengles_KHRDebug_nglGetObjectLabelKHR(JNIEnv *__env, jclass clazz, jint identifier, jint name, jint bufSize, jlong lengthAddress, jlong labelAddress) {
     glGetObjectLabelKHRPROC glGetObjectLabelKHR = (glGetObjectLabelKHRPROC)tlsGetFunction(595);
     uintptr_t length = (uintptr_t)lengthAddress;
     uintptr_t label = (uintptr_t)labelAddress;
@@ -97,7 +97,7 @@ JNIEXPORT void JNICALL Java_org_lwjgl_opengles_KHRDebug_nglObjectPtrLabelKHR(JNI
     glObjectPtrLabelKHR(ptr, length, label);
 }
 
-JNIEXPORT void JNICALL Java_org_lwjgl_opengles_KHRDebug_nglGetObjectPtrLabelKHR__JIJJ(JNIEnv *__env, jclass clazz, jlong ptrAddress, jint bufSize, jlong lengthAddress, jlong labelAddress) {
+JNIEXPORT void JNICALL Java_org_lwjgl_opengles_KHRDebug_nglGetObjectPtrLabelKHR(JNIEnv *__env, jclass clazz, jlong ptrAddress, jint bufSize, jlong lengthAddress, jlong labelAddress) {
     glGetObjectPtrLabelKHRPROC glGetObjectPtrLabelKHR = (glGetObjectPtrLabelKHRPROC)tlsGetFunction(597);
     uintptr_t ptr = (uintptr_t)ptrAddress;
     uintptr_t length = (uintptr_t)lengthAddress;

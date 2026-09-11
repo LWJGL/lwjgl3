@@ -14,7 +14,6 @@ import org.lwjgl.system.*;
 
 import static org.lwjgl.system.Checks.*;
 import static org.lwjgl.system.MemoryUtil.*;
-import static org.lwjgl.system.MemoryStack.*;
 
 /**
  * <pre>{@code
@@ -37,7 +36,7 @@ public class VkPartitionedAccelerationStructureWritePartitionTranslationDataNV e
         PARTITIONTRANSLATION;
 
     static {
-        Layout layout = __struct(
+        var layout = __struct(
             __member(4),
             __array(4, 3)
         );
@@ -65,18 +64,17 @@ public class VkPartitionedAccelerationStructureWritePartitionTranslationDataNV e
      * <p>The created instance holds a strong reference to the container object.</p>
      */
     public VkPartitionedAccelerationStructureWritePartitionTranslationDataNV(ByteBuffer container) {
-        super(memAddress(container), __checkContainer(container, SIZEOF));
+        __checkContainer(container, SIZEOF);
+        super(memAddress(container), container);
     }
 
     @Override
     public int sizeof() { return SIZEOF; }
 
     /** @return the value of the {@code partitionIndex} field. */
-    @NativeType("uint32_t")
-    public int partitionIndex() { return npartitionIndex(address()); }
+    public @NativeType("uint32_t") int partitionIndex() { return npartitionIndex(address()); }
     /** @return a {@link FloatBuffer} view of the {@code partitionTranslation} field. */
-    @NativeType("float[3]")
-    public FloatBuffer partitionTranslation() { return npartitionTranslation(address()); }
+    public @NativeType("float[3]") FloatBuffer partitionTranslation() { return npartitionTranslation(address()); }
     /** @return the value at the specified index of the {@code partitionTranslation} field. */
     public float partitionTranslation(int index) { return npartitionTranslation(address(), index); }
 
@@ -94,7 +92,6 @@ public class VkPartitionedAccelerationStructureWritePartitionTranslationDataNV e
     ) {
         partitionIndex(partitionIndex);
         partitionTranslation(partitionTranslation);
-
         return this;
     }
 
@@ -124,7 +121,7 @@ public class VkPartitionedAccelerationStructureWritePartitionTranslationDataNV e
 
     /** Returns a new {@code VkPartitionedAccelerationStructureWritePartitionTranslationDataNV} instance allocated with {@link BufferUtils}. */
     public static VkPartitionedAccelerationStructureWritePartitionTranslationDataNV create() {
-        ByteBuffer container = BufferUtils.createByteBuffer(SIZEOF);
+        var container = BufferUtils.createByteBuffer(SIZEOF);
         return new VkPartitionedAccelerationStructureWritePartitionTranslationDataNV(memAddress(container), container);
     }
 
@@ -162,7 +159,7 @@ public class VkPartitionedAccelerationStructureWritePartitionTranslationDataNV e
      * @param capacity the buffer capacity
      */
     public static VkPartitionedAccelerationStructureWritePartitionTranslationDataNV.Buffer create(int capacity) {
-        ByteBuffer container = __create(capacity, SIZEOF);
+        var container = __create(capacity, SIZEOF);
         return new Buffer(memAddress(container), container, -1, 0, capacity, capacity);
     }
 
@@ -221,26 +218,24 @@ public class VkPartitionedAccelerationStructureWritePartitionTranslationDataNV e
 
     // -----------------------------------
 
-    /** Unsafe version of {@link #partitionIndex}. */
+    /** Unsafe version of {@link #partitionIndex() partitionIndex}. */
     public static int npartitionIndex(long struct) { return memGetInt(struct + VkPartitionedAccelerationStructureWritePartitionTranslationDataNV.PARTITIONINDEX); }
-    /** Unsafe version of {@link #partitionTranslation}. */
+    /** Unsafe version of {@link #partitionTranslation() partitionTranslation}. */
     public static FloatBuffer npartitionTranslation(long struct) { return memFloatBuffer(struct + VkPartitionedAccelerationStructureWritePartitionTranslationDataNV.PARTITIONTRANSLATION, 3); }
     /** Unsafe version of {@link #partitionTranslation(int) partitionTranslation}. */
-    public static float npartitionTranslation(long struct, int index) {
-        return memGetFloat(struct + VkPartitionedAccelerationStructureWritePartitionTranslationDataNV.PARTITIONTRANSLATION + check(index, 3) * 4);
-    }
+    public static float npartitionTranslation(long struct, int index) { return memGetFloat(struct + VkPartitionedAccelerationStructureWritePartitionTranslationDataNV.PARTITIONTRANSLATION + check(index, 3) * 4); }
 
     /** Unsafe version of {@link #partitionIndex(int) partitionIndex}. */
     public static void npartitionIndex(long struct, int value) { memPutInt(struct + VkPartitionedAccelerationStructureWritePartitionTranslationDataNV.PARTITIONINDEX, value); }
     /** Unsafe version of {@link #partitionTranslation(FloatBuffer) partitionTranslation}. */
     public static void npartitionTranslation(long struct, FloatBuffer value) {
-        if (CHECKS) { checkGT(value, 3); }
+        if (CHECKS) {
+            checkGT(value, 3);
+        }
         memCopy(memAddress(value), struct + VkPartitionedAccelerationStructureWritePartitionTranslationDataNV.PARTITIONTRANSLATION, value.remaining() * 4);
     }
     /** Unsafe version of {@link #partitionTranslation(int, float) partitionTranslation}. */
-    public static void npartitionTranslation(long struct, int index, float value) {
-        memPutFloat(struct + VkPartitionedAccelerationStructureWritePartitionTranslationDataNV.PARTITIONTRANSLATION + check(index, 3) * 4, value);
-    }
+    public static void npartitionTranslation(long struct, int index, float value) { memPutFloat(struct + VkPartitionedAccelerationStructureWritePartitionTranslationDataNV.PARTITIONTRANSLATION + check(index, 3) * 4, value); }
 
     // -----------------------------------
 
@@ -286,11 +281,9 @@ public class VkPartitionedAccelerationStructureWritePartitionTranslationDataNV e
         }
 
         /** @return the value of the {@code partitionIndex} field. */
-        @NativeType("uint32_t")
-        public int partitionIndex() { return VkPartitionedAccelerationStructureWritePartitionTranslationDataNV.npartitionIndex(address()); }
+        public @NativeType("uint32_t") int partitionIndex() { return VkPartitionedAccelerationStructureWritePartitionTranslationDataNV.npartitionIndex(address()); }
         /** @return a {@link FloatBuffer} view of the {@code partitionTranslation} field. */
-        @NativeType("float[3]")
-        public FloatBuffer partitionTranslation() { return VkPartitionedAccelerationStructureWritePartitionTranslationDataNV.npartitionTranslation(address()); }
+        public @NativeType("float[3]") FloatBuffer partitionTranslation() { return VkPartitionedAccelerationStructureWritePartitionTranslationDataNV.npartitionTranslation(address()); }
         /** @return the value at the specified index of the {@code partitionTranslation} field. */
         public float partitionTranslation(int index) { return VkPartitionedAccelerationStructureWritePartitionTranslationDataNV.npartitionTranslation(address(), index); }
 

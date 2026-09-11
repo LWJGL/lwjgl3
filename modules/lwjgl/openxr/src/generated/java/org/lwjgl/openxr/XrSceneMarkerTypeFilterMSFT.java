@@ -13,7 +13,6 @@ import org.lwjgl.*;
 import org.lwjgl.system.*;
 
 import static org.lwjgl.system.MemoryUtil.*;
-import static org.lwjgl.system.MemoryStack.*;
 
 /**
  * <pre>{@code
@@ -40,7 +39,7 @@ public class XrSceneMarkerTypeFilterMSFT extends Struct<XrSceneMarkerTypeFilterM
         MARKERTYPES;
 
     static {
-        Layout layout = __struct(
+        var layout = __struct(
             __member(4),
             __member(POINTER_SIZE),
             __member(4),
@@ -72,24 +71,21 @@ public class XrSceneMarkerTypeFilterMSFT extends Struct<XrSceneMarkerTypeFilterM
      * <p>The created instance holds a strong reference to the container object.</p>
      */
     public XrSceneMarkerTypeFilterMSFT(ByteBuffer container) {
-        super(memAddress(container), __checkContainer(container, SIZEOF));
+        __checkContainer(container, SIZEOF);
+        super(memAddress(container), container);
     }
 
     @Override
     public int sizeof() { return SIZEOF; }
 
     /** @return the value of the {@code type} field. */
-    @NativeType("XrStructureType")
-    public int type() { return ntype(address()); }
+    public @NativeType("XrStructureType") int type() { return ntype(address()); }
     /** @return the value of the {@code next} field. */
-    @NativeType("void const *")
-    public long next() { return nnext(address()); }
+    public @NativeType("void const *") long next() { return nnext(address()); }
     /** @return the value of the {@code markerTypeCount} field. */
-    @NativeType("uint32_t")
-    public int markerTypeCount() { return nmarkerTypeCount(address()); }
+    public @NativeType("uint32_t") int markerTypeCount() { return nmarkerTypeCount(address()); }
     /** @return a {@link IntBuffer} view of the data pointed to by the {@code markerTypes} field. */
-    @NativeType("XrSceneMarkerTypeMSFT *")
-    public @Nullable IntBuffer markerTypes() { return nmarkerTypes(address()); }
+    public @Nullable @NativeType("XrSceneMarkerTypeMSFT *") IntBuffer markerTypes() { return nmarkerTypes(address()); }
 
     /** Sets the specified value to the {@code type} field. */
     public XrSceneMarkerTypeFilterMSFT type(@NativeType("XrStructureType") int value) { ntype(address(), value); return this; }
@@ -113,7 +109,6 @@ public class XrSceneMarkerTypeFilterMSFT extends Struct<XrSceneMarkerTypeFilterM
         next(next);
         markerTypeCount(markerTypeCount);
         markerTypes(markerTypes);
-
         return this;
     }
 
@@ -143,7 +138,7 @@ public class XrSceneMarkerTypeFilterMSFT extends Struct<XrSceneMarkerTypeFilterM
 
     /** Returns a new {@code XrSceneMarkerTypeFilterMSFT} instance allocated with {@link BufferUtils}. */
     public static XrSceneMarkerTypeFilterMSFT create() {
-        ByteBuffer container = BufferUtils.createByteBuffer(SIZEOF);
+        var container = BufferUtils.createByteBuffer(SIZEOF);
         return new XrSceneMarkerTypeFilterMSFT(memAddress(container), container);
     }
 
@@ -181,7 +176,7 @@ public class XrSceneMarkerTypeFilterMSFT extends Struct<XrSceneMarkerTypeFilterM
      * @param capacity the buffer capacity
      */
     public static XrSceneMarkerTypeFilterMSFT.Buffer create(int capacity) {
-        ByteBuffer container = __create(capacity, SIZEOF);
+        var container = __create(capacity, SIZEOF);
         return new Buffer(memAddress(container), container, -1, 0, capacity, capacity);
     }
 
@@ -240,11 +235,11 @@ public class XrSceneMarkerTypeFilterMSFT extends Struct<XrSceneMarkerTypeFilterM
 
     // -----------------------------------
 
-    /** Unsafe version of {@link #type}. */
+    /** Unsafe version of {@link #type() type}. */
     public static int ntype(long struct) { return memGetInt(struct + XrSceneMarkerTypeFilterMSFT.TYPE); }
-    /** Unsafe version of {@link #next}. */
+    /** Unsafe version of {@link #next() next}. */
     public static long nnext(long struct) { return memGetAddress(struct + XrSceneMarkerTypeFilterMSFT.NEXT); }
-    /** Unsafe version of {@link #markerTypeCount}. */
+    /** Unsafe version of {@link #markerTypeCount() markerTypeCount}. */
     public static int nmarkerTypeCount(long struct) { return memGetInt(struct + XrSceneMarkerTypeFilterMSFT.MARKERTYPECOUNT); }
     /** Unsafe version of {@link #markerTypes() markerTypes}. */
     public static @Nullable IntBuffer nmarkerTypes(long struct) { return memIntBufferSafe(memGetAddress(struct + XrSceneMarkerTypeFilterMSFT.MARKERTYPES), nmarkerTypeCount(struct)); }
@@ -256,7 +251,12 @@ public class XrSceneMarkerTypeFilterMSFT extends Struct<XrSceneMarkerTypeFilterM
     /** Sets the specified value to the {@code markerTypeCount} field of the specified {@code struct}. */
     public static void nmarkerTypeCount(long struct, int value) { memPutInt(struct + XrSceneMarkerTypeFilterMSFT.MARKERTYPECOUNT, value); }
     /** Unsafe version of {@link #markerTypes(IntBuffer) markerTypes}. */
-    public static void nmarkerTypes(long struct, @Nullable IntBuffer value) { memPutAddress(struct + XrSceneMarkerTypeFilterMSFT.MARKERTYPES, memAddressSafe(value)); if (value != null) { nmarkerTypeCount(struct, value.remaining()); } }
+    public static void nmarkerTypes(long struct, @Nullable IntBuffer value) {
+        memPutAddress(struct + XrSceneMarkerTypeFilterMSFT.MARKERTYPES, memAddressSafe(value));
+        if (value != null) {
+            nmarkerTypeCount(struct, value.remaining());
+        }
+    }
 
     // -----------------------------------
 
@@ -302,17 +302,13 @@ public class XrSceneMarkerTypeFilterMSFT extends Struct<XrSceneMarkerTypeFilterM
         }
 
         /** @return the value of the {@code type} field. */
-        @NativeType("XrStructureType")
-        public int type() { return XrSceneMarkerTypeFilterMSFT.ntype(address()); }
+        public @NativeType("XrStructureType") int type() { return XrSceneMarkerTypeFilterMSFT.ntype(address()); }
         /** @return the value of the {@code next} field. */
-        @NativeType("void const *")
-        public long next() { return XrSceneMarkerTypeFilterMSFT.nnext(address()); }
+        public @NativeType("void const *") long next() { return XrSceneMarkerTypeFilterMSFT.nnext(address()); }
         /** @return the value of the {@code markerTypeCount} field. */
-        @NativeType("uint32_t")
-        public int markerTypeCount() { return XrSceneMarkerTypeFilterMSFT.nmarkerTypeCount(address()); }
+        public @NativeType("uint32_t") int markerTypeCount() { return XrSceneMarkerTypeFilterMSFT.nmarkerTypeCount(address()); }
         /** @return a {@link IntBuffer} view of the data pointed to by the {@code markerTypes} field. */
-        @NativeType("XrSceneMarkerTypeMSFT *")
-        public @Nullable IntBuffer markerTypes() { return XrSceneMarkerTypeFilterMSFT.nmarkerTypes(address()); }
+        public @Nullable @NativeType("XrSceneMarkerTypeMSFT *") IntBuffer markerTypes() { return XrSceneMarkerTypeFilterMSFT.nmarkerTypes(address()); }
 
         /** Sets the specified value to the {@code type} field. */
         public XrSceneMarkerTypeFilterMSFT.Buffer type(@NativeType("XrStructureType") int value) { XrSceneMarkerTypeFilterMSFT.ntype(address(), value); return this; }

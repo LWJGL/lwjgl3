@@ -13,7 +13,6 @@ import org.lwjgl.*;
 import org.lwjgl.system.*;
 
 import static org.lwjgl.system.MemoryUtil.*;
-import static org.lwjgl.system.MemoryStack.*;
 
 /**
  * <pre>{@code
@@ -41,7 +40,7 @@ public class NVGGlyphPosition extends Struct<NVGGlyphPosition> implements Native
         MAXX;
 
     static {
-        Layout layout = __struct(
+        var layout = __struct(
             __member(POINTER_SIZE),
             __member(4),
             __member(4),
@@ -73,15 +72,15 @@ public class NVGGlyphPosition extends Struct<NVGGlyphPosition> implements Native
      * <p>The created instance holds a strong reference to the container object.</p>
      */
     public NVGGlyphPosition(ByteBuffer container) {
-        super(memAddress(container), __checkContainer(container, SIZEOF));
+        __checkContainer(container, SIZEOF);
+        super(memAddress(container), container);
     }
 
     @Override
     public int sizeof() { return SIZEOF; }
 
     /** @return the value of the {@code str} field. */
-    @NativeType("char *")
-    public long str() { return nstr(address()); }
+    public @NativeType("char *") long str() { return nstr(address()); }
     /** @return the value of the {@code x} field. */
     public float x() { return nx(address()); }
     /** @return the value of the {@code minx} field. */
@@ -103,7 +102,7 @@ public class NVGGlyphPosition extends Struct<NVGGlyphPosition> implements Native
 
     /** Returns a new {@code NVGGlyphPosition} instance allocated with {@link BufferUtils}. */
     public static NVGGlyphPosition create() {
-        ByteBuffer container = BufferUtils.createByteBuffer(SIZEOF);
+        var container = BufferUtils.createByteBuffer(SIZEOF);
         return new NVGGlyphPosition(memAddress(container), container);
     }
 
@@ -141,7 +140,7 @@ public class NVGGlyphPosition extends Struct<NVGGlyphPosition> implements Native
      * @param capacity the buffer capacity
      */
     public static NVGGlyphPosition.Buffer create(int capacity) {
-        ByteBuffer container = __create(capacity, SIZEOF);
+        var container = __create(capacity, SIZEOF);
         return new Buffer(memAddress(container), container, -1, 0, capacity, capacity);
     }
 
@@ -200,13 +199,13 @@ public class NVGGlyphPosition extends Struct<NVGGlyphPosition> implements Native
 
     // -----------------------------------
 
-    /** Unsafe version of {@link #str}. */
+    /** Unsafe version of {@link #str() str}. */
     public static long nstr(long struct) { return memGetAddress(struct + NVGGlyphPosition.STR); }
-    /** Unsafe version of {@link #x}. */
+    /** Unsafe version of {@link #x() x}. */
     public static float nx(long struct) { return memGetFloat(struct + NVGGlyphPosition.X); }
-    /** Unsafe version of {@link #minx}. */
+    /** Unsafe version of {@link #minx() minx}. */
     public static float nminx(long struct) { return memGetFloat(struct + NVGGlyphPosition.MINX); }
-    /** Unsafe version of {@link #maxx}. */
+    /** Unsafe version of {@link #maxx() maxx}. */
     public static float nmaxx(long struct) { return memGetFloat(struct + NVGGlyphPosition.MAXX); }
 
     // -----------------------------------
@@ -253,8 +252,7 @@ public class NVGGlyphPosition extends Struct<NVGGlyphPosition> implements Native
         }
 
         /** @return the value of the {@code str} field. */
-        @NativeType("char *")
-        public long str() { return NVGGlyphPosition.nstr(address()); }
+        public @NativeType("char *") long str() { return NVGGlyphPosition.nstr(address()); }
         /** @return the value of the {@code x} field. */
         public float x() { return NVGGlyphPosition.nx(address()); }
         /** @return the value of the {@code minx} field. */

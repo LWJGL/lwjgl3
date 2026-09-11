@@ -13,7 +13,6 @@ import org.lwjgl.*;
 import org.lwjgl.system.*;
 
 import static org.lwjgl.system.MemoryUtil.*;
-import static org.lwjgl.system.MemoryStack.*;
 
 /**
  * <pre>{@code
@@ -44,7 +43,7 @@ public class XrEventDataMarkerTrackingUpdateVARJO extends Struct<XrEventDataMark
         TIME;
 
     static {
-        Layout layout = __struct(
+        var layout = __struct(
             __member(4),
             __member(POINTER_SIZE),
             __member(8),
@@ -80,30 +79,25 @@ public class XrEventDataMarkerTrackingUpdateVARJO extends Struct<XrEventDataMark
      * <p>The created instance holds a strong reference to the container object.</p>
      */
     public XrEventDataMarkerTrackingUpdateVARJO(ByteBuffer container) {
-        super(memAddress(container), __checkContainer(container, SIZEOF));
+        __checkContainer(container, SIZEOF);
+        super(memAddress(container), container);
     }
 
     @Override
     public int sizeof() { return SIZEOF; }
 
     /** @return the value of the {@code type} field. */
-    @NativeType("XrStructureType")
-    public int type() { return ntype(address()); }
+    public @NativeType("XrStructureType") int type() { return ntype(address()); }
     /** @return the value of the {@code next} field. */
-    @NativeType("void const *")
-    public long next() { return nnext(address()); }
+    public @NativeType("void const *") long next() { return nnext(address()); }
     /** @return the value of the {@code markerId} field. */
-    @NativeType("uint64_t")
-    public long markerId() { return nmarkerId(address()); }
+    public @NativeType("uint64_t") long markerId() { return nmarkerId(address()); }
     /** @return the value of the {@code isActive} field. */
-    @NativeType("XrBool32")
-    public boolean isActive() { return nisActive(address()) != 0; }
+    public @NativeType("XrBool32") boolean isActive() { return nisActive(address()) != 0; }
     /** @return the value of the {@code isPredicted} field. */
-    @NativeType("XrBool32")
-    public boolean isPredicted() { return nisPredicted(address()) != 0; }
+    public @NativeType("XrBool32") boolean isPredicted() { return nisPredicted(address()) != 0; }
     /** @return the value of the {@code time} field. */
-    @NativeType("XrTime")
-    public long time() { return ntime(address()); }
+    public @NativeType("XrTime") long time() { return ntime(address()); }
 
     /** Sets the specified value to the {@code type} field. */
     public XrEventDataMarkerTrackingUpdateVARJO type(@NativeType("XrStructureType") int value) { ntype(address(), value); return this; }
@@ -119,7 +113,6 @@ public class XrEventDataMarkerTrackingUpdateVARJO extends Struct<XrEventDataMark
     ) {
         type(type);
         next(next);
-
         return this;
     }
 
@@ -149,7 +142,7 @@ public class XrEventDataMarkerTrackingUpdateVARJO extends Struct<XrEventDataMark
 
     /** Returns a new {@code XrEventDataMarkerTrackingUpdateVARJO} instance allocated with {@link BufferUtils}. */
     public static XrEventDataMarkerTrackingUpdateVARJO create() {
-        ByteBuffer container = BufferUtils.createByteBuffer(SIZEOF);
+        var container = BufferUtils.createByteBuffer(SIZEOF);
         return new XrEventDataMarkerTrackingUpdateVARJO(memAddress(container), container);
     }
 
@@ -192,7 +185,7 @@ public class XrEventDataMarkerTrackingUpdateVARJO extends Struct<XrEventDataMark
      * @param capacity the buffer capacity
      */
     public static XrEventDataMarkerTrackingUpdateVARJO.Buffer create(int capacity) {
-        ByteBuffer container = __create(capacity, SIZEOF);
+        var container = __create(capacity, SIZEOF);
         return new Buffer(memAddress(container), container, -1, 0, capacity, capacity);
     }
 
@@ -256,17 +249,17 @@ public class XrEventDataMarkerTrackingUpdateVARJO extends Struct<XrEventDataMark
 
     // -----------------------------------
 
-    /** Unsafe version of {@link #type}. */
+    /** Unsafe version of {@link #type() type}. */
     public static int ntype(long struct) { return memGetInt(struct + XrEventDataMarkerTrackingUpdateVARJO.TYPE); }
-    /** Unsafe version of {@link #next}. */
+    /** Unsafe version of {@link #next() next}. */
     public static long nnext(long struct) { return memGetAddress(struct + XrEventDataMarkerTrackingUpdateVARJO.NEXT); }
-    /** Unsafe version of {@link #markerId}. */
+    /** Unsafe version of {@link #markerId() markerId}. */
     public static long nmarkerId(long struct) { return memGetLong(struct + XrEventDataMarkerTrackingUpdateVARJO.MARKERID); }
-    /** Unsafe version of {@link #isActive}. */
+    /** Unsafe version of {@link #isActive() isActive}. */
     public static int nisActive(long struct) { return memGetInt(struct + XrEventDataMarkerTrackingUpdateVARJO.ISACTIVE); }
-    /** Unsafe version of {@link #isPredicted}. */
+    /** Unsafe version of {@link #isPredicted() isPredicted}. */
     public static int nisPredicted(long struct) { return memGetInt(struct + XrEventDataMarkerTrackingUpdateVARJO.ISPREDICTED); }
-    /** Unsafe version of {@link #time}. */
+    /** Unsafe version of {@link #time() time}. */
     public static long ntime(long struct) { return memGetLong(struct + XrEventDataMarkerTrackingUpdateVARJO.TIME); }
 
     /** Unsafe version of {@link #type(int) type}. */
@@ -318,23 +311,17 @@ public class XrEventDataMarkerTrackingUpdateVARJO extends Struct<XrEventDataMark
         }
 
         /** @return the value of the {@code type} field. */
-        @NativeType("XrStructureType")
-        public int type() { return XrEventDataMarkerTrackingUpdateVARJO.ntype(address()); }
+        public @NativeType("XrStructureType") int type() { return XrEventDataMarkerTrackingUpdateVARJO.ntype(address()); }
         /** @return the value of the {@code next} field. */
-        @NativeType("void const *")
-        public long next() { return XrEventDataMarkerTrackingUpdateVARJO.nnext(address()); }
+        public @NativeType("void const *") long next() { return XrEventDataMarkerTrackingUpdateVARJO.nnext(address()); }
         /** @return the value of the {@code markerId} field. */
-        @NativeType("uint64_t")
-        public long markerId() { return XrEventDataMarkerTrackingUpdateVARJO.nmarkerId(address()); }
+        public @NativeType("uint64_t") long markerId() { return XrEventDataMarkerTrackingUpdateVARJO.nmarkerId(address()); }
         /** @return the value of the {@code isActive} field. */
-        @NativeType("XrBool32")
-        public boolean isActive() { return XrEventDataMarkerTrackingUpdateVARJO.nisActive(address()) != 0; }
+        public @NativeType("XrBool32") boolean isActive() { return XrEventDataMarkerTrackingUpdateVARJO.nisActive(address()) != 0; }
         /** @return the value of the {@code isPredicted} field. */
-        @NativeType("XrBool32")
-        public boolean isPredicted() { return XrEventDataMarkerTrackingUpdateVARJO.nisPredicted(address()) != 0; }
+        public @NativeType("XrBool32") boolean isPredicted() { return XrEventDataMarkerTrackingUpdateVARJO.nisPredicted(address()) != 0; }
         /** @return the value of the {@code time} field. */
-        @NativeType("XrTime")
-        public long time() { return XrEventDataMarkerTrackingUpdateVARJO.ntime(address()); }
+        public @NativeType("XrTime") long time() { return XrEventDataMarkerTrackingUpdateVARJO.ntime(address()); }
 
         /** Sets the specified value to the {@code type} field. */
         public XrEventDataMarkerTrackingUpdateVARJO.Buffer type(@NativeType("XrStructureType") int value) { XrEventDataMarkerTrackingUpdateVARJO.ntype(address(), value); return this; }

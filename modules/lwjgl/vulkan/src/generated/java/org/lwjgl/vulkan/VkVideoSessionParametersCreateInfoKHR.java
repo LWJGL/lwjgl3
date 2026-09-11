@@ -13,7 +13,6 @@ import org.lwjgl.*;
 import org.lwjgl.system.*;
 
 import static org.lwjgl.system.MemoryUtil.*;
-import static org.lwjgl.system.MemoryStack.*;
 
 /**
  * <pre>{@code
@@ -42,7 +41,7 @@ public class VkVideoSessionParametersCreateInfoKHR extends Struct<VkVideoSession
         VIDEOSESSION;
 
     static {
-        Layout layout = __struct(
+        var layout = __struct(
             __member(4),
             __member(POINTER_SIZE),
             __member(4),
@@ -76,27 +75,23 @@ public class VkVideoSessionParametersCreateInfoKHR extends Struct<VkVideoSession
      * <p>The created instance holds a strong reference to the container object.</p>
      */
     public VkVideoSessionParametersCreateInfoKHR(ByteBuffer container) {
-        super(memAddress(container), __checkContainer(container, SIZEOF));
+        __checkContainer(container, SIZEOF);
+        super(memAddress(container), container);
     }
 
     @Override
     public int sizeof() { return SIZEOF; }
 
     /** @return the value of the {@code sType} field. */
-    @NativeType("VkStructureType")
-    public int sType() { return nsType(address()); }
+    public @NativeType("VkStructureType") int sType() { return nsType(address()); }
     /** @return the value of the {@code pNext} field. */
-    @NativeType("void const *")
-    public long pNext() { return npNext(address()); }
+    public @NativeType("void const *") long pNext() { return npNext(address()); }
     /** @return the value of the {@code flags} field. */
-    @NativeType("VkVideoSessionParametersCreateFlagsKHR")
-    public int flags() { return nflags(address()); }
+    public @NativeType("VkVideoSessionParametersCreateFlagsKHR") int flags() { return nflags(address()); }
     /** @return the value of the {@code videoSessionParametersTemplate} field. */
-    @NativeType("VkVideoSessionParametersKHR")
-    public long videoSessionParametersTemplate() { return nvideoSessionParametersTemplate(address()); }
+    public @NativeType("VkVideoSessionParametersKHR") long videoSessionParametersTemplate() { return nvideoSessionParametersTemplate(address()); }
     /** @return the value of the {@code videoSession} field. */
-    @NativeType("VkVideoSessionKHR")
-    public long videoSession() { return nvideoSession(address()); }
+    public @NativeType("VkVideoSessionKHR") long videoSession() { return nvideoSession(address()); }
 
     /** Sets the specified value to the {@code sType} field. */
     public VkVideoSessionParametersCreateInfoKHR sType(@NativeType("VkStructureType") int value) { nsType(address(), value); return this; }
@@ -140,7 +135,6 @@ public class VkVideoSessionParametersCreateInfoKHR extends Struct<VkVideoSession
         flags(flags);
         videoSessionParametersTemplate(videoSessionParametersTemplate);
         videoSession(videoSession);
-
         return this;
     }
 
@@ -170,7 +164,7 @@ public class VkVideoSessionParametersCreateInfoKHR extends Struct<VkVideoSession
 
     /** Returns a new {@code VkVideoSessionParametersCreateInfoKHR} instance allocated with {@link BufferUtils}. */
     public static VkVideoSessionParametersCreateInfoKHR create() {
-        ByteBuffer container = BufferUtils.createByteBuffer(SIZEOF);
+        var container = BufferUtils.createByteBuffer(SIZEOF);
         return new VkVideoSessionParametersCreateInfoKHR(memAddress(container), container);
     }
 
@@ -208,7 +202,7 @@ public class VkVideoSessionParametersCreateInfoKHR extends Struct<VkVideoSession
      * @param capacity the buffer capacity
      */
     public static VkVideoSessionParametersCreateInfoKHR.Buffer create(int capacity) {
-        ByteBuffer container = __create(capacity, SIZEOF);
+        var container = __create(capacity, SIZEOF);
         return new Buffer(memAddress(container), container, -1, 0, capacity, capacity);
     }
 
@@ -267,15 +261,15 @@ public class VkVideoSessionParametersCreateInfoKHR extends Struct<VkVideoSession
 
     // -----------------------------------
 
-    /** Unsafe version of {@link #sType}. */
+    /** Unsafe version of {@link #sType() sType}. */
     public static int nsType(long struct) { return memGetInt(struct + VkVideoSessionParametersCreateInfoKHR.STYPE); }
-    /** Unsafe version of {@link #pNext}. */
+    /** Unsafe version of {@link #pNext() pNext}. */
     public static long npNext(long struct) { return memGetAddress(struct + VkVideoSessionParametersCreateInfoKHR.PNEXT); }
-    /** Unsafe version of {@link #flags}. */
+    /** Unsafe version of {@link #flags() flags}. */
     public static int nflags(long struct) { return memGetInt(struct + VkVideoSessionParametersCreateInfoKHR.FLAGS); }
-    /** Unsafe version of {@link #videoSessionParametersTemplate}. */
+    /** Unsafe version of {@link #videoSessionParametersTemplate() videoSessionParametersTemplate}. */
     public static long nvideoSessionParametersTemplate(long struct) { return memGetLong(struct + VkVideoSessionParametersCreateInfoKHR.VIDEOSESSIONPARAMETERSTEMPLATE); }
-    /** Unsafe version of {@link #videoSession}. */
+    /** Unsafe version of {@link #videoSession() videoSession}. */
     public static long nvideoSession(long struct) { return memGetLong(struct + VkVideoSessionParametersCreateInfoKHR.VIDEOSESSION); }
 
     /** Unsafe version of {@link #sType(int) sType}. */
@@ -333,20 +327,15 @@ public class VkVideoSessionParametersCreateInfoKHR extends Struct<VkVideoSession
         }
 
         /** @return the value of the {@code sType} field. */
-        @NativeType("VkStructureType")
-        public int sType() { return VkVideoSessionParametersCreateInfoKHR.nsType(address()); }
+        public @NativeType("VkStructureType") int sType() { return VkVideoSessionParametersCreateInfoKHR.nsType(address()); }
         /** @return the value of the {@code pNext} field. */
-        @NativeType("void const *")
-        public long pNext() { return VkVideoSessionParametersCreateInfoKHR.npNext(address()); }
+        public @NativeType("void const *") long pNext() { return VkVideoSessionParametersCreateInfoKHR.npNext(address()); }
         /** @return the value of the {@code flags} field. */
-        @NativeType("VkVideoSessionParametersCreateFlagsKHR")
-        public int flags() { return VkVideoSessionParametersCreateInfoKHR.nflags(address()); }
+        public @NativeType("VkVideoSessionParametersCreateFlagsKHR") int flags() { return VkVideoSessionParametersCreateInfoKHR.nflags(address()); }
         /** @return the value of the {@code videoSessionParametersTemplate} field. */
-        @NativeType("VkVideoSessionParametersKHR")
-        public long videoSessionParametersTemplate() { return VkVideoSessionParametersCreateInfoKHR.nvideoSessionParametersTemplate(address()); }
+        public @NativeType("VkVideoSessionParametersKHR") long videoSessionParametersTemplate() { return VkVideoSessionParametersCreateInfoKHR.nvideoSessionParametersTemplate(address()); }
         /** @return the value of the {@code videoSession} field. */
-        @NativeType("VkVideoSessionKHR")
-        public long videoSession() { return VkVideoSessionParametersCreateInfoKHR.nvideoSession(address()); }
+        public @NativeType("VkVideoSessionKHR") long videoSession() { return VkVideoSessionParametersCreateInfoKHR.nvideoSession(address()); }
 
         /** Sets the specified value to the {@code sType} field. */
         public VkVideoSessionParametersCreateInfoKHR.Buffer sType(@NativeType("VkStructureType") int value) { VkVideoSessionParametersCreateInfoKHR.nsType(address(), value); return this; }

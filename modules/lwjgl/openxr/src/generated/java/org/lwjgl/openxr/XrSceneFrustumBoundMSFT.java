@@ -13,7 +13,6 @@ import org.lwjgl.*;
 import org.lwjgl.system.*;
 
 import static org.lwjgl.system.MemoryUtil.*;
-import static org.lwjgl.system.MemoryStack.*;
 
 /**
  * <pre><code>
@@ -41,7 +40,7 @@ public class XrSceneFrustumBoundMSFT extends Struct<XrSceneFrustumBoundMSFT> imp
         XrPosef.createSafe(NULL);
         XrFovf.createSafe(NULL);
 
-        Layout layout = __struct(
+        var layout = __struct(
             __member(XrPosef.SIZEOF, XrPosef.ALIGNOF),
             __member(XrFovf.SIZEOF, XrFovf.ALIGNOF),
             __member(4)
@@ -71,7 +70,8 @@ public class XrSceneFrustumBoundMSFT extends Struct<XrSceneFrustumBoundMSFT> imp
      * <p>The created instance holds a strong reference to the container object.</p>
      */
     public XrSceneFrustumBoundMSFT(ByteBuffer container) {
-        super(memAddress(container), __checkContainer(container, SIZEOF));
+        __checkContainer(container, SIZEOF);
+        super(memAddress(container), container);
     }
 
     @Override
@@ -104,7 +104,6 @@ public class XrSceneFrustumBoundMSFT extends Struct<XrSceneFrustumBoundMSFT> imp
         pose(pose);
         fov(fov);
         farDistance(farDistance);
-
         return this;
     }
 
@@ -134,7 +133,7 @@ public class XrSceneFrustumBoundMSFT extends Struct<XrSceneFrustumBoundMSFT> imp
 
     /** Returns a new {@code XrSceneFrustumBoundMSFT} instance allocated with {@link BufferUtils}. */
     public static XrSceneFrustumBoundMSFT create() {
-        ByteBuffer container = BufferUtils.createByteBuffer(SIZEOF);
+        var container = BufferUtils.createByteBuffer(SIZEOF);
         return new XrSceneFrustumBoundMSFT(memAddress(container), container);
     }
 
@@ -172,7 +171,7 @@ public class XrSceneFrustumBoundMSFT extends Struct<XrSceneFrustumBoundMSFT> imp
      * @param capacity the buffer capacity
      */
     public static XrSceneFrustumBoundMSFT.Buffer create(int capacity) {
-        ByteBuffer container = __create(capacity, SIZEOF);
+        var container = __create(capacity, SIZEOF);
         return new Buffer(memAddress(container), container, -1, 0, capacity, capacity);
     }
 
@@ -231,11 +230,11 @@ public class XrSceneFrustumBoundMSFT extends Struct<XrSceneFrustumBoundMSFT> imp
 
     // -----------------------------------
 
-    /** Unsafe version of {@link #pose}. */
+    /** Unsafe version of {@link #pose() pose}. */
     public static XrPosef npose(long struct) { return XrPosef.create(struct + XrSceneFrustumBoundMSFT.POSE); }
-    /** Unsafe version of {@link #fov}. */
+    /** Unsafe version of {@link #fov() fov}. */
     public static XrFovf nfov(long struct) { return XrFovf.create(struct + XrSceneFrustumBoundMSFT.FOV); }
-    /** Unsafe version of {@link #farDistance}. */
+    /** Unsafe version of {@link #farDistance() farDistance}. */
     public static float nfarDistance(long struct) { return memGetFloat(struct + XrSceneFrustumBoundMSFT.FARDISTANCE); }
 
     /** Unsafe version of {@link #pose(XrPosef) pose}. */

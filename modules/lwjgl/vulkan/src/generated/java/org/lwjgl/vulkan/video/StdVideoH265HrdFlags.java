@@ -13,7 +13,6 @@ import org.lwjgl.*;
 import org.lwjgl.system.*;
 
 import static org.lwjgl.system.MemoryUtil.*;
-import static org.lwjgl.system.MemoryStack.*;
 
 /**
  * <pre>{@code
@@ -41,7 +40,7 @@ public class StdVideoH265HrdFlags extends Struct<StdVideoH265HrdFlags> implement
         BITFIELD1;
 
     static {
-        Layout layout = __struct(
+        var layout = __struct(
             __member(4),
             __member(4)
         );
@@ -69,33 +68,27 @@ public class StdVideoH265HrdFlags extends Struct<StdVideoH265HrdFlags> implement
      * <p>The created instance holds a strong reference to the container object.</p>
      */
     public StdVideoH265HrdFlags(ByteBuffer container) {
-        super(memAddress(container), __checkContainer(container, SIZEOF));
+        __checkContainer(container, SIZEOF);
+        super(memAddress(container), container);
     }
 
     @Override
     public int sizeof() { return SIZEOF; }
 
     /** @return the value of the {@code nal_hrd_parameters_present_flag} field. */
-    @NativeType("uint32_t")
-    public boolean nal_hrd_parameters_present_flag() { return nnal_hrd_parameters_present_flag(address()) != 0; }
+    public @NativeType("uint32_t") boolean nal_hrd_parameters_present_flag() { return nnal_hrd_parameters_present_flag(address()) != 0; }
     /** @return the value of the {@code vcl_hrd_parameters_present_flag} field. */
-    @NativeType("uint32_t")
-    public boolean vcl_hrd_parameters_present_flag() { return nvcl_hrd_parameters_present_flag(address()) != 0; }
+    public @NativeType("uint32_t") boolean vcl_hrd_parameters_present_flag() { return nvcl_hrd_parameters_present_flag(address()) != 0; }
     /** @return the value of the {@code sub_pic_hrd_params_present_flag} field. */
-    @NativeType("uint32_t")
-    public boolean sub_pic_hrd_params_present_flag() { return nsub_pic_hrd_params_present_flag(address()) != 0; }
+    public @NativeType("uint32_t") boolean sub_pic_hrd_params_present_flag() { return nsub_pic_hrd_params_present_flag(address()) != 0; }
     /** @return the value of the {@code sub_pic_cpb_params_in_pic_timing_sei_flag} field. */
-    @NativeType("uint32_t")
-    public boolean sub_pic_cpb_params_in_pic_timing_sei_flag() { return nsub_pic_cpb_params_in_pic_timing_sei_flag(address()) != 0; }
+    public @NativeType("uint32_t") boolean sub_pic_cpb_params_in_pic_timing_sei_flag() { return nsub_pic_cpb_params_in_pic_timing_sei_flag(address()) != 0; }
     /** @return the value of the {@code fixed_pic_rate_general_flag} field. */
-    @NativeType("uint32_t")
-    public int fixed_pic_rate_general_flag() { return nfixed_pic_rate_general_flag(address()); }
+    public @NativeType("uint32_t") int fixed_pic_rate_general_flag() { return nfixed_pic_rate_general_flag(address()); }
     /** @return the value of the {@code fixed_pic_rate_within_cvs_flag} field. */
-    @NativeType("uint32_t")
-    public int fixed_pic_rate_within_cvs_flag() { return nfixed_pic_rate_within_cvs_flag(address()); }
+    public @NativeType("uint32_t") int fixed_pic_rate_within_cvs_flag() { return nfixed_pic_rate_within_cvs_flag(address()); }
     /** @return the value of the {@code low_delay_hrd_flag} field. */
-    @NativeType("uint32_t")
-    public int low_delay_hrd_flag() { return nlow_delay_hrd_flag(address()); }
+    public @NativeType("uint32_t") int low_delay_hrd_flag() { return nlow_delay_hrd_flag(address()); }
 
     /** Sets the specified value to the {@code nal_hrd_parameters_present_flag} field. */
     public StdVideoH265HrdFlags nal_hrd_parameters_present_flag(@NativeType("uint32_t") boolean value) { nnal_hrd_parameters_present_flag(address(), value ? 1 : 0); return this; }
@@ -129,7 +122,6 @@ public class StdVideoH265HrdFlags extends Struct<StdVideoH265HrdFlags> implement
         fixed_pic_rate_general_flag(fixed_pic_rate_general_flag);
         fixed_pic_rate_within_cvs_flag(fixed_pic_rate_within_cvs_flag);
         low_delay_hrd_flag(low_delay_hrd_flag);
-
         return this;
     }
 
@@ -159,7 +151,7 @@ public class StdVideoH265HrdFlags extends Struct<StdVideoH265HrdFlags> implement
 
     /** Returns a new {@code StdVideoH265HrdFlags} instance allocated with {@link BufferUtils}. */
     public static StdVideoH265HrdFlags create() {
-        ByteBuffer container = BufferUtils.createByteBuffer(SIZEOF);
+        var container = BufferUtils.createByteBuffer(SIZEOF);
         return new StdVideoH265HrdFlags(memAddress(container), container);
     }
 
@@ -197,7 +189,7 @@ public class StdVideoH265HrdFlags extends Struct<StdVideoH265HrdFlags> implement
      * @param capacity the buffer capacity
      */
     public static StdVideoH265HrdFlags.Buffer create(int capacity) {
-        ByteBuffer container = __create(capacity, SIZEOF);
+        var container = __create(capacity, SIZEOF);
         return new Buffer(memAddress(container), container, -1, 0, capacity, capacity);
     }
 
@@ -257,20 +249,20 @@ public class StdVideoH265HrdFlags extends Struct<StdVideoH265HrdFlags> implement
     // -----------------------------------
 
     static int nbitfield0(long struct) { return memGetInt(struct + StdVideoH265HrdFlags.BITFIELD0); }
-    /** Unsafe version of {@link #nal_hrd_parameters_present_flag}. */
+    /** Unsafe version of {@link #nal_hrd_parameters_present_flag() nal_hrd_parameters_present_flag}. */
     public static int nnal_hrd_parameters_present_flag(long struct) { return nbitfield0(struct) & 0x00_00_00_01; }
-    /** Unsafe version of {@link #vcl_hrd_parameters_present_flag}. */
+    /** Unsafe version of {@link #vcl_hrd_parameters_present_flag() vcl_hrd_parameters_present_flag}. */
     public static int nvcl_hrd_parameters_present_flag(long struct) { return (nbitfield0(struct) & 0x00_00_00_02) >>> 1; }
-    /** Unsafe version of {@link #sub_pic_hrd_params_present_flag}. */
+    /** Unsafe version of {@link #sub_pic_hrd_params_present_flag() sub_pic_hrd_params_present_flag}. */
     public static int nsub_pic_hrd_params_present_flag(long struct) { return (nbitfield0(struct) & 0x00_00_00_04) >>> 2; }
-    /** Unsafe version of {@link #sub_pic_cpb_params_in_pic_timing_sei_flag}. */
+    /** Unsafe version of {@link #sub_pic_cpb_params_in_pic_timing_sei_flag() sub_pic_cpb_params_in_pic_timing_sei_flag}. */
     public static int nsub_pic_cpb_params_in_pic_timing_sei_flag(long struct) { return (nbitfield0(struct) & 0x00_00_00_08) >>> 3; }
     static int nbitfield1(long struct) { return memGetInt(struct + StdVideoH265HrdFlags.BITFIELD1); }
-    /** Unsafe version of {@link #fixed_pic_rate_general_flag}. */
+    /** Unsafe version of {@link #fixed_pic_rate_general_flag() fixed_pic_rate_general_flag}. */
     public static int nfixed_pic_rate_general_flag(long struct) { return nbitfield1(struct) & 0x00_00_00_FF; }
-    /** Unsafe version of {@link #fixed_pic_rate_within_cvs_flag}. */
+    /** Unsafe version of {@link #fixed_pic_rate_within_cvs_flag() fixed_pic_rate_within_cvs_flag}. */
     public static int nfixed_pic_rate_within_cvs_flag(long struct) { return (nbitfield1(struct) & 0x00_00_FF_00) >>> 8; }
-    /** Unsafe version of {@link #low_delay_hrd_flag}. */
+    /** Unsafe version of {@link #low_delay_hrd_flag() low_delay_hrd_flag}. */
     public static int nlow_delay_hrd_flag(long struct) { return (nbitfield1(struct) & 0x00_FF_00_00) >>> 16; }
 
     static void nbitfield0(long struct, int value) { memPutInt(struct + StdVideoH265HrdFlags.BITFIELD0, value); }
@@ -334,26 +326,19 @@ public class StdVideoH265HrdFlags extends Struct<StdVideoH265HrdFlags> implement
         }
 
         /** @return the value of the {@code nal_hrd_parameters_present_flag} field. */
-        @NativeType("uint32_t")
-        public boolean nal_hrd_parameters_present_flag() { return StdVideoH265HrdFlags.nnal_hrd_parameters_present_flag(address()) != 0; }
+        public @NativeType("uint32_t") boolean nal_hrd_parameters_present_flag() { return StdVideoH265HrdFlags.nnal_hrd_parameters_present_flag(address()) != 0; }
         /** @return the value of the {@code vcl_hrd_parameters_present_flag} field. */
-        @NativeType("uint32_t")
-        public boolean vcl_hrd_parameters_present_flag() { return StdVideoH265HrdFlags.nvcl_hrd_parameters_present_flag(address()) != 0; }
+        public @NativeType("uint32_t") boolean vcl_hrd_parameters_present_flag() { return StdVideoH265HrdFlags.nvcl_hrd_parameters_present_flag(address()) != 0; }
         /** @return the value of the {@code sub_pic_hrd_params_present_flag} field. */
-        @NativeType("uint32_t")
-        public boolean sub_pic_hrd_params_present_flag() { return StdVideoH265HrdFlags.nsub_pic_hrd_params_present_flag(address()) != 0; }
+        public @NativeType("uint32_t") boolean sub_pic_hrd_params_present_flag() { return StdVideoH265HrdFlags.nsub_pic_hrd_params_present_flag(address()) != 0; }
         /** @return the value of the {@code sub_pic_cpb_params_in_pic_timing_sei_flag} field. */
-        @NativeType("uint32_t")
-        public boolean sub_pic_cpb_params_in_pic_timing_sei_flag() { return StdVideoH265HrdFlags.nsub_pic_cpb_params_in_pic_timing_sei_flag(address()) != 0; }
+        public @NativeType("uint32_t") boolean sub_pic_cpb_params_in_pic_timing_sei_flag() { return StdVideoH265HrdFlags.nsub_pic_cpb_params_in_pic_timing_sei_flag(address()) != 0; }
         /** @return the value of the {@code fixed_pic_rate_general_flag} field. */
-        @NativeType("uint32_t")
-        public int fixed_pic_rate_general_flag() { return StdVideoH265HrdFlags.nfixed_pic_rate_general_flag(address()); }
+        public @NativeType("uint32_t") int fixed_pic_rate_general_flag() { return StdVideoH265HrdFlags.nfixed_pic_rate_general_flag(address()); }
         /** @return the value of the {@code fixed_pic_rate_within_cvs_flag} field. */
-        @NativeType("uint32_t")
-        public int fixed_pic_rate_within_cvs_flag() { return StdVideoH265HrdFlags.nfixed_pic_rate_within_cvs_flag(address()); }
+        public @NativeType("uint32_t") int fixed_pic_rate_within_cvs_flag() { return StdVideoH265HrdFlags.nfixed_pic_rate_within_cvs_flag(address()); }
         /** @return the value of the {@code low_delay_hrd_flag} field. */
-        @NativeType("uint32_t")
-        public int low_delay_hrd_flag() { return StdVideoH265HrdFlags.nlow_delay_hrd_flag(address()); }
+        public @NativeType("uint32_t") int low_delay_hrd_flag() { return StdVideoH265HrdFlags.nlow_delay_hrd_flag(address()); }
 
         /** Sets the specified value to the {@code nal_hrd_parameters_present_flag} field. */
         public StdVideoH265HrdFlags.Buffer nal_hrd_parameters_present_flag(@NativeType("uint32_t") boolean value) { StdVideoH265HrdFlags.nnal_hrd_parameters_present_flag(address(), value ? 1 : 0); return this; }

@@ -13,7 +13,6 @@ import org.lwjgl.*;
 import org.lwjgl.system.*;
 
 import static org.lwjgl.system.MemoryUtil.*;
-import static org.lwjgl.system.MemoryStack.*;
 
 /**
  * <pre>{@code
@@ -36,7 +35,7 @@ public class FMOD_DSP_PARAMETER_OVERALLGAIN extends Struct<FMOD_DSP_PARAMETER_OV
         LINEAR_GAIN_ADDITIVE;
 
     static {
-        Layout layout = __struct(
+        var layout = __struct(
             __member(4),
             __member(4)
         );
@@ -64,7 +63,8 @@ public class FMOD_DSP_PARAMETER_OVERALLGAIN extends Struct<FMOD_DSP_PARAMETER_OV
      * <p>The created instance holds a strong reference to the container object.</p>
      */
     public FMOD_DSP_PARAMETER_OVERALLGAIN(ByteBuffer container) {
-        super(memAddress(container), __checkContainer(container, SIZEOF));
+        __checkContainer(container, SIZEOF);
+        super(memAddress(container), container);
     }
 
     @Override
@@ -87,7 +87,6 @@ public class FMOD_DSP_PARAMETER_OVERALLGAIN extends Struct<FMOD_DSP_PARAMETER_OV
     ) {
         linear_gain(linear_gain);
         linear_gain_additive(linear_gain_additive);
-
         return this;
     }
 
@@ -117,7 +116,7 @@ public class FMOD_DSP_PARAMETER_OVERALLGAIN extends Struct<FMOD_DSP_PARAMETER_OV
 
     /** Returns a new {@code FMOD_DSP_PARAMETER_OVERALLGAIN} instance allocated with {@link BufferUtils}. */
     public static FMOD_DSP_PARAMETER_OVERALLGAIN create() {
-        ByteBuffer container = BufferUtils.createByteBuffer(SIZEOF);
+        var container = BufferUtils.createByteBuffer(SIZEOF);
         return new FMOD_DSP_PARAMETER_OVERALLGAIN(memAddress(container), container);
     }
 
@@ -155,7 +154,7 @@ public class FMOD_DSP_PARAMETER_OVERALLGAIN extends Struct<FMOD_DSP_PARAMETER_OV
      * @param capacity the buffer capacity
      */
     public static FMOD_DSP_PARAMETER_OVERALLGAIN.Buffer create(int capacity) {
-        ByteBuffer container = __create(capacity, SIZEOF);
+        var container = __create(capacity, SIZEOF);
         return new Buffer(memAddress(container), container, -1, 0, capacity, capacity);
     }
 
@@ -214,9 +213,9 @@ public class FMOD_DSP_PARAMETER_OVERALLGAIN extends Struct<FMOD_DSP_PARAMETER_OV
 
     // -----------------------------------
 
-    /** Unsafe version of {@link #linear_gain}. */
+    /** Unsafe version of {@link #linear_gain() linear_gain}. */
     public static float nlinear_gain(long struct) { return memGetFloat(struct + FMOD_DSP_PARAMETER_OVERALLGAIN.LINEAR_GAIN); }
-    /** Unsafe version of {@link #linear_gain_additive}. */
+    /** Unsafe version of {@link #linear_gain_additive() linear_gain_additive}. */
     public static float nlinear_gain_additive(long struct) { return memGetFloat(struct + FMOD_DSP_PARAMETER_OVERALLGAIN.LINEAR_GAIN_ADDITIVE); }
 
     /** Unsafe version of {@link #linear_gain(float) linear_gain}. */

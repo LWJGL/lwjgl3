@@ -13,7 +13,6 @@ import org.lwjgl.*;
 import org.lwjgl.system.*;
 
 import static org.lwjgl.system.MemoryUtil.*;
-import static org.lwjgl.system.MemoryStack.*;
 
 /**
  * <pre>{@code
@@ -42,7 +41,7 @@ public class hb_ot_math_glyph_part_t extends Struct<hb_ot_math_glyph_part_t> imp
         FLAGS;
 
     static {
-        Layout layout = __struct(
+        var layout = __struct(
             __member(4),
             __member(4),
             __member(4),
@@ -76,27 +75,23 @@ public class hb_ot_math_glyph_part_t extends Struct<hb_ot_math_glyph_part_t> imp
      * <p>The created instance holds a strong reference to the container object.</p>
      */
     public hb_ot_math_glyph_part_t(ByteBuffer container) {
-        super(memAddress(container), __checkContainer(container, SIZEOF));
+        __checkContainer(container, SIZEOF);
+        super(memAddress(container), container);
     }
 
     @Override
     public int sizeof() { return SIZEOF; }
 
     /** @return the value of the {@code glyph} field. */
-    @NativeType("hb_codepoint_t")
-    public int glyph() { return nglyph(address()); }
+    public @NativeType("hb_codepoint_t") int glyph() { return nglyph(address()); }
     /** @return the value of the {@code start_connector_length} field. */
-    @NativeType("hb_position_t")
-    public int start_connector_length() { return nstart_connector_length(address()); }
+    public @NativeType("hb_position_t") int start_connector_length() { return nstart_connector_length(address()); }
     /** @return the value of the {@code end_connector_length} field. */
-    @NativeType("hb_position_t")
-    public int end_connector_length() { return nend_connector_length(address()); }
+    public @NativeType("hb_position_t") int end_connector_length() { return nend_connector_length(address()); }
     /** @return the value of the {@code full_advance} field. */
-    @NativeType("hb_position_t")
-    public int full_advance() { return nfull_advance(address()); }
+    public @NativeType("hb_position_t") int full_advance() { return nfull_advance(address()); }
     /** @return the value of the {@code flags} field. */
-    @NativeType("hb_ot_math_glyph_part_flags_t")
-    public int flags() { return nflags(address()); }
+    public @NativeType("hb_ot_math_glyph_part_flags_t") int flags() { return nflags(address()); }
 
     /** Sets the specified value to the {@code glyph} field. */
     public hb_ot_math_glyph_part_t glyph(@NativeType("hb_codepoint_t") int value) { nglyph(address(), value); return this; }
@@ -122,7 +117,6 @@ public class hb_ot_math_glyph_part_t extends Struct<hb_ot_math_glyph_part_t> imp
         end_connector_length(end_connector_length);
         full_advance(full_advance);
         flags(flags);
-
         return this;
     }
 
@@ -152,7 +146,7 @@ public class hb_ot_math_glyph_part_t extends Struct<hb_ot_math_glyph_part_t> imp
 
     /** Returns a new {@code hb_ot_math_glyph_part_t} instance allocated with {@link BufferUtils}. */
     public static hb_ot_math_glyph_part_t create() {
-        ByteBuffer container = BufferUtils.createByteBuffer(SIZEOF);
+        var container = BufferUtils.createByteBuffer(SIZEOF);
         return new hb_ot_math_glyph_part_t(memAddress(container), container);
     }
 
@@ -190,7 +184,7 @@ public class hb_ot_math_glyph_part_t extends Struct<hb_ot_math_glyph_part_t> imp
      * @param capacity the buffer capacity
      */
     public static hb_ot_math_glyph_part_t.Buffer create(int capacity) {
-        ByteBuffer container = __create(capacity, SIZEOF);
+        var container = __create(capacity, SIZEOF);
         return new Buffer(memAddress(container), container, -1, 0, capacity, capacity);
     }
 
@@ -249,15 +243,15 @@ public class hb_ot_math_glyph_part_t extends Struct<hb_ot_math_glyph_part_t> imp
 
     // -----------------------------------
 
-    /** Unsafe version of {@link #glyph}. */
+    /** Unsafe version of {@link #glyph() glyph}. */
     public static int nglyph(long struct) { return memGetInt(struct + hb_ot_math_glyph_part_t.GLYPH); }
-    /** Unsafe version of {@link #start_connector_length}. */
+    /** Unsafe version of {@link #start_connector_length() start_connector_length}. */
     public static int nstart_connector_length(long struct) { return memGetInt(struct + hb_ot_math_glyph_part_t.START_CONNECTOR_LENGTH); }
-    /** Unsafe version of {@link #end_connector_length}. */
+    /** Unsafe version of {@link #end_connector_length() end_connector_length}. */
     public static int nend_connector_length(long struct) { return memGetInt(struct + hb_ot_math_glyph_part_t.END_CONNECTOR_LENGTH); }
-    /** Unsafe version of {@link #full_advance}. */
+    /** Unsafe version of {@link #full_advance() full_advance}. */
     public static int nfull_advance(long struct) { return memGetInt(struct + hb_ot_math_glyph_part_t.FULL_ADVANCE); }
-    /** Unsafe version of {@link #flags}. */
+    /** Unsafe version of {@link #flags() flags}. */
     public static int nflags(long struct) { return memGetInt(struct + hb_ot_math_glyph_part_t.FLAGS); }
 
     /** Unsafe version of {@link #glyph(int) glyph}. */
@@ -315,20 +309,15 @@ public class hb_ot_math_glyph_part_t extends Struct<hb_ot_math_glyph_part_t> imp
         }
 
         /** @return the value of the {@code glyph} field. */
-        @NativeType("hb_codepoint_t")
-        public int glyph() { return hb_ot_math_glyph_part_t.nglyph(address()); }
+        public @NativeType("hb_codepoint_t") int glyph() { return hb_ot_math_glyph_part_t.nglyph(address()); }
         /** @return the value of the {@code start_connector_length} field. */
-        @NativeType("hb_position_t")
-        public int start_connector_length() { return hb_ot_math_glyph_part_t.nstart_connector_length(address()); }
+        public @NativeType("hb_position_t") int start_connector_length() { return hb_ot_math_glyph_part_t.nstart_connector_length(address()); }
         /** @return the value of the {@code end_connector_length} field. */
-        @NativeType("hb_position_t")
-        public int end_connector_length() { return hb_ot_math_glyph_part_t.nend_connector_length(address()); }
+        public @NativeType("hb_position_t") int end_connector_length() { return hb_ot_math_glyph_part_t.nend_connector_length(address()); }
         /** @return the value of the {@code full_advance} field. */
-        @NativeType("hb_position_t")
-        public int full_advance() { return hb_ot_math_glyph_part_t.nfull_advance(address()); }
+        public @NativeType("hb_position_t") int full_advance() { return hb_ot_math_glyph_part_t.nfull_advance(address()); }
         /** @return the value of the {@code flags} field. */
-        @NativeType("hb_ot_math_glyph_part_flags_t")
-        public int flags() { return hb_ot_math_glyph_part_t.nflags(address()); }
+        public @NativeType("hb_ot_math_glyph_part_flags_t") int flags() { return hb_ot_math_glyph_part_t.nflags(address()); }
 
         /** Sets the specified value to the {@code glyph} field. */
         public hb_ot_math_glyph_part_t.Buffer glyph(@NativeType("hb_codepoint_t") int value) { hb_ot_math_glyph_part_t.nglyph(address(), value); return this; }

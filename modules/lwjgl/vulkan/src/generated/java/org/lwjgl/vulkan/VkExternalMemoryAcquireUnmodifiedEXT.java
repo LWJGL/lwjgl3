@@ -13,7 +13,6 @@ import org.lwjgl.*;
 import org.lwjgl.system.*;
 
 import static org.lwjgl.system.MemoryUtil.*;
-import static org.lwjgl.system.MemoryStack.*;
 
 /**
  * <pre>{@code
@@ -38,7 +37,7 @@ public class VkExternalMemoryAcquireUnmodifiedEXT extends Struct<VkExternalMemor
         ACQUIREUNMODIFIEDMEMORY;
 
     static {
-        Layout layout = __struct(
+        var layout = __struct(
             __member(4),
             __member(POINTER_SIZE),
             __member(4)
@@ -68,21 +67,19 @@ public class VkExternalMemoryAcquireUnmodifiedEXT extends Struct<VkExternalMemor
      * <p>The created instance holds a strong reference to the container object.</p>
      */
     public VkExternalMemoryAcquireUnmodifiedEXT(ByteBuffer container) {
-        super(memAddress(container), __checkContainer(container, SIZEOF));
+        __checkContainer(container, SIZEOF);
+        super(memAddress(container), container);
     }
 
     @Override
     public int sizeof() { return SIZEOF; }
 
     /** @return the value of the {@code sType} field. */
-    @NativeType("VkStructureType")
-    public int sType() { return nsType(address()); }
+    public @NativeType("VkStructureType") int sType() { return nsType(address()); }
     /** @return the value of the {@code pNext} field. */
-    @NativeType("void const *")
-    public long pNext() { return npNext(address()); }
+    public @NativeType("void const *") long pNext() { return npNext(address()); }
     /** @return the value of the {@code acquireUnmodifiedMemory} field. */
-    @NativeType("VkBool32")
-    public boolean acquireUnmodifiedMemory() { return nacquireUnmodifiedMemory(address()) != 0; }
+    public @NativeType("VkBool32") boolean acquireUnmodifiedMemory() { return nacquireUnmodifiedMemory(address()) != 0; }
 
     /** Sets the specified value to the {@code sType} field. */
     public VkExternalMemoryAcquireUnmodifiedEXT sType(@NativeType("VkStructureType") int value) { nsType(address(), value); return this; }
@@ -102,7 +99,6 @@ public class VkExternalMemoryAcquireUnmodifiedEXT extends Struct<VkExternalMemor
         sType(sType);
         pNext(pNext);
         acquireUnmodifiedMemory(acquireUnmodifiedMemory);
-
         return this;
     }
 
@@ -132,7 +128,7 @@ public class VkExternalMemoryAcquireUnmodifiedEXT extends Struct<VkExternalMemor
 
     /** Returns a new {@code VkExternalMemoryAcquireUnmodifiedEXT} instance allocated with {@link BufferUtils}. */
     public static VkExternalMemoryAcquireUnmodifiedEXT create() {
-        ByteBuffer container = BufferUtils.createByteBuffer(SIZEOF);
+        var container = BufferUtils.createByteBuffer(SIZEOF);
         return new VkExternalMemoryAcquireUnmodifiedEXT(memAddress(container), container);
     }
 
@@ -170,7 +166,7 @@ public class VkExternalMemoryAcquireUnmodifiedEXT extends Struct<VkExternalMemor
      * @param capacity the buffer capacity
      */
     public static VkExternalMemoryAcquireUnmodifiedEXT.Buffer create(int capacity) {
-        ByteBuffer container = __create(capacity, SIZEOF);
+        var container = __create(capacity, SIZEOF);
         return new Buffer(memAddress(container), container, -1, 0, capacity, capacity);
     }
 
@@ -229,11 +225,11 @@ public class VkExternalMemoryAcquireUnmodifiedEXT extends Struct<VkExternalMemor
 
     // -----------------------------------
 
-    /** Unsafe version of {@link #sType}. */
+    /** Unsafe version of {@link #sType() sType}. */
     public static int nsType(long struct) { return memGetInt(struct + VkExternalMemoryAcquireUnmodifiedEXT.STYPE); }
-    /** Unsafe version of {@link #pNext}. */
+    /** Unsafe version of {@link #pNext() pNext}. */
     public static long npNext(long struct) { return memGetAddress(struct + VkExternalMemoryAcquireUnmodifiedEXT.PNEXT); }
-    /** Unsafe version of {@link #acquireUnmodifiedMemory}. */
+    /** Unsafe version of {@link #acquireUnmodifiedMemory() acquireUnmodifiedMemory}. */
     public static int nacquireUnmodifiedMemory(long struct) { return memGetInt(struct + VkExternalMemoryAcquireUnmodifiedEXT.ACQUIREUNMODIFIEDMEMORY); }
 
     /** Unsafe version of {@link #sType(int) sType}. */
@@ -287,14 +283,11 @@ public class VkExternalMemoryAcquireUnmodifiedEXT extends Struct<VkExternalMemor
         }
 
         /** @return the value of the {@code sType} field. */
-        @NativeType("VkStructureType")
-        public int sType() { return VkExternalMemoryAcquireUnmodifiedEXT.nsType(address()); }
+        public @NativeType("VkStructureType") int sType() { return VkExternalMemoryAcquireUnmodifiedEXT.nsType(address()); }
         /** @return the value of the {@code pNext} field. */
-        @NativeType("void const *")
-        public long pNext() { return VkExternalMemoryAcquireUnmodifiedEXT.npNext(address()); }
+        public @NativeType("void const *") long pNext() { return VkExternalMemoryAcquireUnmodifiedEXT.npNext(address()); }
         /** @return the value of the {@code acquireUnmodifiedMemory} field. */
-        @NativeType("VkBool32")
-        public boolean acquireUnmodifiedMemory() { return VkExternalMemoryAcquireUnmodifiedEXT.nacquireUnmodifiedMemory(address()) != 0; }
+        public @NativeType("VkBool32") boolean acquireUnmodifiedMemory() { return VkExternalMemoryAcquireUnmodifiedEXT.nacquireUnmodifiedMemory(address()) != 0; }
 
         /** Sets the specified value to the {@code sType} field. */
         public VkExternalMemoryAcquireUnmodifiedEXT.Buffer sType(@NativeType("VkStructureType") int value) { VkExternalMemoryAcquireUnmodifiedEXT.nsType(address(), value); return this; }

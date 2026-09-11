@@ -11,9 +11,11 @@ import java.nio.*;
 
 import org.lwjgl.*;
 import org.lwjgl.system.*;
+import org.lwjgl.system.Struct;
+import org.lwjgl.system.ffm.*;
 
 import static org.lwjgl.system.MemoryUtil.*;
-import static org.lwjgl.system.MemoryStack.*;
+import static org.lwjgl.system.ffm.FFM.*;
 
 /**
  * <pre>{@code
@@ -39,7 +41,7 @@ public class rpmalloc_heap_statistics_t extends Struct<rpmalloc_heap_statistics_
         MAPPED_SIZE;
 
     static {
-        Layout layout = __struct(
+        var layout = __struct(
             __member(POINTER_SIZE),
             __member(POINTER_SIZE),
             __member(POINTER_SIZE)
@@ -52,6 +54,16 @@ public class rpmalloc_heap_statistics_t extends Struct<rpmalloc_heap_statistics_
         COMMITTED_SIZE = layout.offsetof(1);
         MAPPED_SIZE = layout.offsetof(2);
     }
+
+    /** Native layout model for by-value calls. */
+    public interface FFM {}
+
+    /** The FFM binder for this struct. */
+    public static final StructBinder<FFM> $ = ffmStruct(FFM.class, RPmalloc.LazyInit.BINDER_CONFIG)
+        .m("allocated_size", uint64_t)
+        .m("committed_size", uint64_t)
+        .m("mapped_size", uint64_t)
+        .build();
 
     protected rpmalloc_heap_statistics_t(long address, @Nullable ByteBuffer container) {
         super(address, container);
@@ -69,21 +81,19 @@ public class rpmalloc_heap_statistics_t extends Struct<rpmalloc_heap_statistics_
      * <p>The created instance holds a strong reference to the container object.</p>
      */
     public rpmalloc_heap_statistics_t(ByteBuffer container) {
-        super(memAddress(container), __checkContainer(container, SIZEOF));
+        __checkContainer(container, SIZEOF);
+        super(memAddress(container), container);
     }
 
     @Override
     public int sizeof() { return SIZEOF; }
 
     /** @return the value of the {@code allocated_size} field. */
-    @NativeType("size_t")
-    public long allocated_size() { return nallocated_size(address()); }
+    public @NativeType("size_t") long allocated_size() { return nallocated_size(address()); }
     /** @return the value of the {@code committed_size} field. */
-    @NativeType("size_t")
-    public long committed_size() { return ncommitted_size(address()); }
+    public @NativeType("size_t") long committed_size() { return ncommitted_size(address()); }
     /** @return the value of the {@code mapped_size} field. */
-    @NativeType("size_t")
-    public long mapped_size() { return nmapped_size(address()); }
+    public @NativeType("size_t") long mapped_size() { return nmapped_size(address()); }
 
     // -----------------------------------
 
@@ -99,7 +109,7 @@ public class rpmalloc_heap_statistics_t extends Struct<rpmalloc_heap_statistics_
 
     /** Returns a new {@code rpmalloc_heap_statistics_t} instance allocated with {@link BufferUtils}. */
     public static rpmalloc_heap_statistics_t create() {
-        ByteBuffer container = BufferUtils.createByteBuffer(SIZEOF);
+        var container = BufferUtils.createByteBuffer(SIZEOF);
         return new rpmalloc_heap_statistics_t(memAddress(container), container);
     }
 
@@ -137,7 +147,7 @@ public class rpmalloc_heap_statistics_t extends Struct<rpmalloc_heap_statistics_
      * @param capacity the buffer capacity
      */
     public static rpmalloc_heap_statistics_t.Buffer create(int capacity) {
-        ByteBuffer container = __create(capacity, SIZEOF);
+        var container = __create(capacity, SIZEOF);
         return new Buffer(memAddress(container), container, -1, 0, capacity, capacity);
     }
 
@@ -196,11 +206,11 @@ public class rpmalloc_heap_statistics_t extends Struct<rpmalloc_heap_statistics_
 
     // -----------------------------------
 
-    /** Unsafe version of {@link #allocated_size}. */
+    /** Unsafe version of {@link #allocated_size() allocated_size}. */
     public static long nallocated_size(long struct) { return memGetAddress(struct + rpmalloc_heap_statistics_t.ALLOCATED_SIZE); }
-    /** Unsafe version of {@link #committed_size}. */
+    /** Unsafe version of {@link #committed_size() committed_size}. */
     public static long ncommitted_size(long struct) { return memGetAddress(struct + rpmalloc_heap_statistics_t.COMMITTED_SIZE); }
-    /** Unsafe version of {@link #mapped_size}. */
+    /** Unsafe version of {@link #mapped_size() mapped_size}. */
     public static long nmapped_size(long struct) { return memGetAddress(struct + rpmalloc_heap_statistics_t.MAPPED_SIZE); }
 
     // -----------------------------------
@@ -247,14 +257,11 @@ public class rpmalloc_heap_statistics_t extends Struct<rpmalloc_heap_statistics_
         }
 
         /** @return the value of the {@code allocated_size} field. */
-        @NativeType("size_t")
-        public long allocated_size() { return rpmalloc_heap_statistics_t.nallocated_size(address()); }
+        public @NativeType("size_t") long allocated_size() { return rpmalloc_heap_statistics_t.nallocated_size(address()); }
         /** @return the value of the {@code committed_size} field. */
-        @NativeType("size_t")
-        public long committed_size() { return rpmalloc_heap_statistics_t.ncommitted_size(address()); }
+        public @NativeType("size_t") long committed_size() { return rpmalloc_heap_statistics_t.ncommitted_size(address()); }
         /** @return the value of the {@code mapped_size} field. */
-        @NativeType("size_t")
-        public long mapped_size() { return rpmalloc_heap_statistics_t.nmapped_size(address()); }
+        public @NativeType("size_t") long mapped_size() { return rpmalloc_heap_statistics_t.nmapped_size(address()); }
 
     }
 

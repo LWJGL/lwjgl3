@@ -13,7 +13,6 @@ import org.lwjgl.*;
 import org.lwjgl.system.*;
 
 import static org.lwjgl.system.MemoryUtil.*;
-import static org.lwjgl.system.MemoryStack.*;
 
 /**
  * <pre>{@code
@@ -38,7 +37,7 @@ public class hb_color_stop_t extends Struct<hb_color_stop_t> implements NativeRe
         COLOR;
 
     static {
-        Layout layout = __struct(
+        var layout = __struct(
             __member(4),
             __member(4),
             __member(4)
@@ -68,7 +67,8 @@ public class hb_color_stop_t extends Struct<hb_color_stop_t> implements NativeRe
      * <p>The created instance holds a strong reference to the container object.</p>
      */
     public hb_color_stop_t(ByteBuffer container) {
-        super(memAddress(container), __checkContainer(container, SIZEOF));
+        __checkContainer(container, SIZEOF);
+        super(memAddress(container), container);
     }
 
     @Override
@@ -77,11 +77,9 @@ public class hb_color_stop_t extends Struct<hb_color_stop_t> implements NativeRe
     /** @return the value of the {@code offset} field. */
     public float offset() { return noffset(address()); }
     /** @return the value of the {@code is_foreground} field. */
-    @NativeType("hb_bool_t")
-    public boolean is_foreground() { return nis_foreground(address()) != 0; }
+    public @NativeType("hb_bool_t") boolean is_foreground() { return nis_foreground(address()) != 0; }
     /** @return the value of the {@code color} field. */
-    @NativeType("hb_color_t")
-    public int color() { return ncolor(address()); }
+    public @NativeType("hb_color_t") int color() { return ncolor(address()); }
 
     /** Sets the specified value to the {@code offset} field. */
     public hb_color_stop_t offset(float value) { noffset(address(), value); return this; }
@@ -99,7 +97,6 @@ public class hb_color_stop_t extends Struct<hb_color_stop_t> implements NativeRe
         offset(offset);
         is_foreground(is_foreground);
         color(color);
-
         return this;
     }
 
@@ -129,7 +126,7 @@ public class hb_color_stop_t extends Struct<hb_color_stop_t> implements NativeRe
 
     /** Returns a new {@code hb_color_stop_t} instance allocated with {@link BufferUtils}. */
     public static hb_color_stop_t create() {
-        ByteBuffer container = BufferUtils.createByteBuffer(SIZEOF);
+        var container = BufferUtils.createByteBuffer(SIZEOF);
         return new hb_color_stop_t(memAddress(container), container);
     }
 
@@ -167,7 +164,7 @@ public class hb_color_stop_t extends Struct<hb_color_stop_t> implements NativeRe
      * @param capacity the buffer capacity
      */
     public static hb_color_stop_t.Buffer create(int capacity) {
-        ByteBuffer container = __create(capacity, SIZEOF);
+        var container = __create(capacity, SIZEOF);
         return new Buffer(memAddress(container), container, -1, 0, capacity, capacity);
     }
 
@@ -226,11 +223,11 @@ public class hb_color_stop_t extends Struct<hb_color_stop_t> implements NativeRe
 
     // -----------------------------------
 
-    /** Unsafe version of {@link #offset}. */
+    /** Unsafe version of {@link #offset() offset}. */
     public static float noffset(long struct) { return memGetFloat(struct + hb_color_stop_t.OFFSET); }
-    /** Unsafe version of {@link #is_foreground}. */
+    /** Unsafe version of {@link #is_foreground() is_foreground}. */
     public static int nis_foreground(long struct) { return memGetInt(struct + hb_color_stop_t.IS_FOREGROUND); }
-    /** Unsafe version of {@link #color}. */
+    /** Unsafe version of {@link #color() color}. */
     public static int ncolor(long struct) { return memGetInt(struct + hb_color_stop_t.COLOR); }
 
     /** Unsafe version of {@link #offset(float) offset}. */
@@ -286,11 +283,9 @@ public class hb_color_stop_t extends Struct<hb_color_stop_t> implements NativeRe
         /** @return the value of the {@code offset} field. */
         public float offset() { return hb_color_stop_t.noffset(address()); }
         /** @return the value of the {@code is_foreground} field. */
-        @NativeType("hb_bool_t")
-        public boolean is_foreground() { return hb_color_stop_t.nis_foreground(address()) != 0; }
+        public @NativeType("hb_bool_t") boolean is_foreground() { return hb_color_stop_t.nis_foreground(address()) != 0; }
         /** @return the value of the {@code color} field. */
-        @NativeType("hb_color_t")
-        public int color() { return hb_color_stop_t.ncolor(address()); }
+        public @NativeType("hb_color_t") int color() { return hb_color_stop_t.ncolor(address()); }
 
         /** Sets the specified value to the {@code offset} field. */
         public hb_color_stop_t.Buffer offset(float value) { hb_color_stop_t.noffset(address(), value); return this; }

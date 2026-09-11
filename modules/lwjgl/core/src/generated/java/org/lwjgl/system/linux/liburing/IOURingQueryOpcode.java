@@ -13,7 +13,6 @@ import org.lwjgl.*;
 import org.lwjgl.system.*;
 
 import static org.lwjgl.system.MemoryUtil.*;
-import static org.lwjgl.system.MemoryStack.*;
 
 /**
  * <pre>{@code
@@ -45,7 +44,7 @@ public class IOURingQueryOpcode extends Struct<IOURingQueryOpcode> implements Na
         SQE_FLAGS;
 
     static {
-        Layout layout = __struct(
+        var layout = __struct(
             __member(4),
             __member(4),
             __member(8),
@@ -81,30 +80,25 @@ public class IOURingQueryOpcode extends Struct<IOURingQueryOpcode> implements Na
      * <p>The created instance holds a strong reference to the container object.</p>
      */
     public IOURingQueryOpcode(ByteBuffer container) {
-        super(memAddress(container), __checkContainer(container, SIZEOF));
+        __checkContainer(container, SIZEOF);
+        super(memAddress(container), container);
     }
 
     @Override
     public int sizeof() { return SIZEOF; }
 
     /** @return the value of the {@code nr_request_opcodes} field. */
-    @NativeType("__u32")
-    public int nr_request_opcodes() { return nnr_request_opcodes(address()); }
+    public @NativeType("__u32") int nr_request_opcodes() { return nnr_request_opcodes(address()); }
     /** @return the value of the {@code nr_register_opcodes} field. */
-    @NativeType("__u32")
-    public int nr_register_opcodes() { return nnr_register_opcodes(address()); }
+    public @NativeType("__u32") int nr_register_opcodes() { return nnr_register_opcodes(address()); }
     /** @return the value of the {@code feature_flags} field. */
-    @NativeType("__u64")
-    public long feature_flags() { return nfeature_flags(address()); }
+    public @NativeType("__u64") long feature_flags() { return nfeature_flags(address()); }
     /** @return the value of the {@code ring_setup_flags} field. */
-    @NativeType("__u64")
-    public long ring_setup_flags() { return nring_setup_flags(address()); }
+    public @NativeType("__u64") long ring_setup_flags() { return nring_setup_flags(address()); }
     /** @return the value of the {@code enter_flags} field. */
-    @NativeType("__u64")
-    public long enter_flags() { return nenter_flags(address()); }
+    public @NativeType("__u64") long enter_flags() { return nenter_flags(address()); }
     /** @return the value of the {@code sqe_flags} field. */
-    @NativeType("__u64")
-    public long sqe_flags() { return nsqe_flags(address()); }
+    public @NativeType("__u64") long sqe_flags() { return nsqe_flags(address()); }
 
     /** Sets the specified value to the {@code nr_request_opcodes} field. */
     public IOURingQueryOpcode nr_request_opcodes(@NativeType("__u32") int value) { nnr_request_opcodes(address(), value); return this; }
@@ -134,7 +128,6 @@ public class IOURingQueryOpcode extends Struct<IOURingQueryOpcode> implements Na
         ring_setup_flags(ring_setup_flags);
         enter_flags(enter_flags);
         sqe_flags(sqe_flags);
-
         return this;
     }
 
@@ -164,7 +157,7 @@ public class IOURingQueryOpcode extends Struct<IOURingQueryOpcode> implements Na
 
     /** Returns a new {@code IOURingQueryOpcode} instance allocated with {@link BufferUtils}. */
     public static IOURingQueryOpcode create() {
-        ByteBuffer container = BufferUtils.createByteBuffer(SIZEOF);
+        var container = BufferUtils.createByteBuffer(SIZEOF);
         return new IOURingQueryOpcode(memAddress(container), container);
     }
 
@@ -202,7 +195,7 @@ public class IOURingQueryOpcode extends Struct<IOURingQueryOpcode> implements Na
      * @param capacity the buffer capacity
      */
     public static IOURingQueryOpcode.Buffer create(int capacity) {
-        ByteBuffer container = __create(capacity, SIZEOF);
+        var container = __create(capacity, SIZEOF);
         return new Buffer(memAddress(container), container, -1, 0, capacity, capacity);
     }
 
@@ -261,17 +254,17 @@ public class IOURingQueryOpcode extends Struct<IOURingQueryOpcode> implements Na
 
     // -----------------------------------
 
-    /** Unsafe version of {@link #nr_request_opcodes}. */
+    /** Unsafe version of {@link #nr_request_opcodes() nr_request_opcodes}. */
     public static int nnr_request_opcodes(long struct) { return memGetInt(struct + IOURingQueryOpcode.NR_REQUEST_OPCODES); }
-    /** Unsafe version of {@link #nr_register_opcodes}. */
+    /** Unsafe version of {@link #nr_register_opcodes() nr_register_opcodes}. */
     public static int nnr_register_opcodes(long struct) { return memGetInt(struct + IOURingQueryOpcode.NR_REGISTER_OPCODES); }
-    /** Unsafe version of {@link #feature_flags}. */
+    /** Unsafe version of {@link #feature_flags() feature_flags}. */
     public static long nfeature_flags(long struct) { return memGetLong(struct + IOURingQueryOpcode.FEATURE_FLAGS); }
-    /** Unsafe version of {@link #ring_setup_flags}. */
+    /** Unsafe version of {@link #ring_setup_flags() ring_setup_flags}. */
     public static long nring_setup_flags(long struct) { return memGetLong(struct + IOURingQueryOpcode.RING_SETUP_FLAGS); }
-    /** Unsafe version of {@link #enter_flags}. */
+    /** Unsafe version of {@link #enter_flags() enter_flags}. */
     public static long nenter_flags(long struct) { return memGetLong(struct + IOURingQueryOpcode.ENTER_FLAGS); }
-    /** Unsafe version of {@link #sqe_flags}. */
+    /** Unsafe version of {@link #sqe_flags() sqe_flags}. */
     public static long nsqe_flags(long struct) { return memGetLong(struct + IOURingQueryOpcode.SQE_FLAGS); }
 
     /** Unsafe version of {@link #nr_request_opcodes(int) nr_request_opcodes}. */
@@ -331,23 +324,17 @@ public class IOURingQueryOpcode extends Struct<IOURingQueryOpcode> implements Na
         }
 
         /** @return the value of the {@code nr_request_opcodes} field. */
-        @NativeType("__u32")
-        public int nr_request_opcodes() { return IOURingQueryOpcode.nnr_request_opcodes(address()); }
+        public @NativeType("__u32") int nr_request_opcodes() { return IOURingQueryOpcode.nnr_request_opcodes(address()); }
         /** @return the value of the {@code nr_register_opcodes} field. */
-        @NativeType("__u32")
-        public int nr_register_opcodes() { return IOURingQueryOpcode.nnr_register_opcodes(address()); }
+        public @NativeType("__u32") int nr_register_opcodes() { return IOURingQueryOpcode.nnr_register_opcodes(address()); }
         /** @return the value of the {@code feature_flags} field. */
-        @NativeType("__u64")
-        public long feature_flags() { return IOURingQueryOpcode.nfeature_flags(address()); }
+        public @NativeType("__u64") long feature_flags() { return IOURingQueryOpcode.nfeature_flags(address()); }
         /** @return the value of the {@code ring_setup_flags} field. */
-        @NativeType("__u64")
-        public long ring_setup_flags() { return IOURingQueryOpcode.nring_setup_flags(address()); }
+        public @NativeType("__u64") long ring_setup_flags() { return IOURingQueryOpcode.nring_setup_flags(address()); }
         /** @return the value of the {@code enter_flags} field. */
-        @NativeType("__u64")
-        public long enter_flags() { return IOURingQueryOpcode.nenter_flags(address()); }
+        public @NativeType("__u64") long enter_flags() { return IOURingQueryOpcode.nenter_flags(address()); }
         /** @return the value of the {@code sqe_flags} field. */
-        @NativeType("__u64")
-        public long sqe_flags() { return IOURingQueryOpcode.nsqe_flags(address()); }
+        public @NativeType("__u64") long sqe_flags() { return IOURingQueryOpcode.nsqe_flags(address()); }
 
         /** Sets the specified value to the {@code nr_request_opcodes} field. */
         public IOURingQueryOpcode.Buffer nr_request_opcodes(@NativeType("__u32") int value) { IOURingQueryOpcode.nnr_request_opcodes(address(), value); return this; }

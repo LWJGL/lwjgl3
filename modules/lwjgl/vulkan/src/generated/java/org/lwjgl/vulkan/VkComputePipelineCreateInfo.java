@@ -13,7 +13,6 @@ import org.lwjgl.*;
 import org.lwjgl.system.*;
 
 import static org.lwjgl.system.MemoryUtil.*;
-import static org.lwjgl.system.MemoryStack.*;
 
 /**
  * <pre><code>
@@ -48,7 +47,7 @@ public class VkComputePipelineCreateInfo extends Struct<VkComputePipelineCreateI
     static {
         VkPipelineShaderStageCreateInfo.createSafe(NULL);
 
-        Layout layout = __struct(
+        var layout = __struct(
             __member(4),
             __member(POINTER_SIZE),
             __member(4),
@@ -86,32 +85,27 @@ public class VkComputePipelineCreateInfo extends Struct<VkComputePipelineCreateI
      * <p>The created instance holds a strong reference to the container object.</p>
      */
     public VkComputePipelineCreateInfo(ByteBuffer container) {
-        super(memAddress(container), __checkContainer(container, SIZEOF));
+        __checkContainer(container, SIZEOF);
+        super(memAddress(container), container);
     }
 
     @Override
     public int sizeof() { return SIZEOF; }
 
     /** @return the value of the {@code sType} field. */
-    @NativeType("VkStructureType")
-    public int sType() { return nsType(address()); }
+    public @NativeType("VkStructureType") int sType() { return nsType(address()); }
     /** @return the value of the {@code pNext} field. */
-    @NativeType("void const *")
-    public long pNext() { return npNext(address()); }
+    public @NativeType("void const *") long pNext() { return npNext(address()); }
     /** @return the value of the {@code flags} field. */
-    @NativeType("VkPipelineCreateFlags")
-    public int flags() { return nflags(address()); }
+    public @NativeType("VkPipelineCreateFlags") int flags() { return nflags(address()); }
     /** @return a {@link VkPipelineShaderStageCreateInfo} view of the {@code stage} field. */
     public VkPipelineShaderStageCreateInfo stage() { return nstage(address()); }
     /** @return the value of the {@code layout} field. */
-    @NativeType("VkPipelineLayout")
-    public long layout() { return nlayout(address()); }
+    public @NativeType("VkPipelineLayout") long layout() { return nlayout(address()); }
     /** @return the value of the {@code basePipelineHandle} field. */
-    @NativeType("VkPipeline")
-    public long basePipelineHandle() { return nbasePipelineHandle(address()); }
+    public @NativeType("VkPipeline") long basePipelineHandle() { return nbasePipelineHandle(address()); }
     /** @return the value of the {@code basePipelineIndex} field. */
-    @NativeType("int32_t")
-    public int basePipelineIndex() { return nbasePipelineIndex(address()); }
+    public @NativeType("int32_t") int basePipelineIndex() { return nbasePipelineIndex(address()); }
 
     /** Sets the specified value to the {@code sType} field. */
     public VkComputePipelineCreateInfo sType(@NativeType("VkStructureType") int value) { nsType(address(), value); return this; }
@@ -171,7 +165,6 @@ public class VkComputePipelineCreateInfo extends Struct<VkComputePipelineCreateI
         layout(layout);
         basePipelineHandle(basePipelineHandle);
         basePipelineIndex(basePipelineIndex);
-
         return this;
     }
 
@@ -201,7 +194,7 @@ public class VkComputePipelineCreateInfo extends Struct<VkComputePipelineCreateI
 
     /** Returns a new {@code VkComputePipelineCreateInfo} instance allocated with {@link BufferUtils}. */
     public static VkComputePipelineCreateInfo create() {
-        ByteBuffer container = BufferUtils.createByteBuffer(SIZEOF);
+        var container = BufferUtils.createByteBuffer(SIZEOF);
         return new VkComputePipelineCreateInfo(memAddress(container), container);
     }
 
@@ -239,7 +232,7 @@ public class VkComputePipelineCreateInfo extends Struct<VkComputePipelineCreateI
      * @param capacity the buffer capacity
      */
     public static VkComputePipelineCreateInfo.Buffer create(int capacity) {
-        ByteBuffer container = __create(capacity, SIZEOF);
+        var container = __create(capacity, SIZEOF);
         return new Buffer(memAddress(container), container, -1, 0, capacity, capacity);
     }
 
@@ -298,19 +291,19 @@ public class VkComputePipelineCreateInfo extends Struct<VkComputePipelineCreateI
 
     // -----------------------------------
 
-    /** Unsafe version of {@link #sType}. */
+    /** Unsafe version of {@link #sType() sType}. */
     public static int nsType(long struct) { return memGetInt(struct + VkComputePipelineCreateInfo.STYPE); }
-    /** Unsafe version of {@link #pNext}. */
+    /** Unsafe version of {@link #pNext() pNext}. */
     public static long npNext(long struct) { return memGetAddress(struct + VkComputePipelineCreateInfo.PNEXT); }
-    /** Unsafe version of {@link #flags}. */
+    /** Unsafe version of {@link #flags() flags}. */
     public static int nflags(long struct) { return memGetInt(struct + VkComputePipelineCreateInfo.FLAGS); }
-    /** Unsafe version of {@link #stage}. */
+    /** Unsafe version of {@link #stage() stage}. */
     public static VkPipelineShaderStageCreateInfo nstage(long struct) { return VkPipelineShaderStageCreateInfo.create(struct + VkComputePipelineCreateInfo.STAGE); }
-    /** Unsafe version of {@link #layout}. */
+    /** Unsafe version of {@link #layout() layout}. */
     public static long nlayout(long struct) { return memGetLong(struct + VkComputePipelineCreateInfo.LAYOUT); }
-    /** Unsafe version of {@link #basePipelineHandle}. */
+    /** Unsafe version of {@link #basePipelineHandle() basePipelineHandle}. */
     public static long nbasePipelineHandle(long struct) { return memGetLong(struct + VkComputePipelineCreateInfo.BASEPIPELINEHANDLE); }
-    /** Unsafe version of {@link #basePipelineIndex}. */
+    /** Unsafe version of {@link #basePipelineIndex() basePipelineIndex}. */
     public static int nbasePipelineIndex(long struct) { return memGetInt(struct + VkComputePipelineCreateInfo.BASEPIPELINEINDEX); }
 
     /** Unsafe version of {@link #sType(int) sType}. */
@@ -381,25 +374,19 @@ public class VkComputePipelineCreateInfo extends Struct<VkComputePipelineCreateI
         }
 
         /** @return the value of the {@code sType} field. */
-        @NativeType("VkStructureType")
-        public int sType() { return VkComputePipelineCreateInfo.nsType(address()); }
+        public @NativeType("VkStructureType") int sType() { return VkComputePipelineCreateInfo.nsType(address()); }
         /** @return the value of the {@code pNext} field. */
-        @NativeType("void const *")
-        public long pNext() { return VkComputePipelineCreateInfo.npNext(address()); }
+        public @NativeType("void const *") long pNext() { return VkComputePipelineCreateInfo.npNext(address()); }
         /** @return the value of the {@code flags} field. */
-        @NativeType("VkPipelineCreateFlags")
-        public int flags() { return VkComputePipelineCreateInfo.nflags(address()); }
+        public @NativeType("VkPipelineCreateFlags") int flags() { return VkComputePipelineCreateInfo.nflags(address()); }
         /** @return a {@link VkPipelineShaderStageCreateInfo} view of the {@code stage} field. */
         public VkPipelineShaderStageCreateInfo stage() { return VkComputePipelineCreateInfo.nstage(address()); }
         /** @return the value of the {@code layout} field. */
-        @NativeType("VkPipelineLayout")
-        public long layout() { return VkComputePipelineCreateInfo.nlayout(address()); }
+        public @NativeType("VkPipelineLayout") long layout() { return VkComputePipelineCreateInfo.nlayout(address()); }
         /** @return the value of the {@code basePipelineHandle} field. */
-        @NativeType("VkPipeline")
-        public long basePipelineHandle() { return VkComputePipelineCreateInfo.nbasePipelineHandle(address()); }
+        public @NativeType("VkPipeline") long basePipelineHandle() { return VkComputePipelineCreateInfo.nbasePipelineHandle(address()); }
         /** @return the value of the {@code basePipelineIndex} field. */
-        @NativeType("int32_t")
-        public int basePipelineIndex() { return VkComputePipelineCreateInfo.nbasePipelineIndex(address()); }
+        public @NativeType("int32_t") int basePipelineIndex() { return VkComputePipelineCreateInfo.nbasePipelineIndex(address()); }
 
         /** Sets the specified value to the {@code sType} field. */
         public VkComputePipelineCreateInfo.Buffer sType(@NativeType("VkStructureType") int value) { VkComputePipelineCreateInfo.nsType(address(), value); return this; }

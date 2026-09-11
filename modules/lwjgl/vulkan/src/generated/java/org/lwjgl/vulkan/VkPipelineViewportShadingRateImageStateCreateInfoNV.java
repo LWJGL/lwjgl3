@@ -13,7 +13,6 @@ import org.lwjgl.*;
 import org.lwjgl.system.*;
 
 import static org.lwjgl.system.MemoryUtil.*;
-import static org.lwjgl.system.MemoryStack.*;
 
 /**
  * <pre><code>
@@ -42,7 +41,7 @@ public class VkPipelineViewportShadingRateImageStateCreateInfoNV extends Struct<
         PSHADINGRATEPALETTES;
 
     static {
-        Layout layout = __struct(
+        var layout = __struct(
             __member(4),
             __member(POINTER_SIZE),
             __member(4),
@@ -76,27 +75,23 @@ public class VkPipelineViewportShadingRateImageStateCreateInfoNV extends Struct<
      * <p>The created instance holds a strong reference to the container object.</p>
      */
     public VkPipelineViewportShadingRateImageStateCreateInfoNV(ByteBuffer container) {
-        super(memAddress(container), __checkContainer(container, SIZEOF));
+        __checkContainer(container, SIZEOF);
+        super(memAddress(container), container);
     }
 
     @Override
     public int sizeof() { return SIZEOF; }
 
     /** @return the value of the {@code sType} field. */
-    @NativeType("VkStructureType")
-    public int sType() { return nsType(address()); }
+    public @NativeType("VkStructureType") int sType() { return nsType(address()); }
     /** @return the value of the {@code pNext} field. */
-    @NativeType("void const *")
-    public long pNext() { return npNext(address()); }
+    public @NativeType("void const *") long pNext() { return npNext(address()); }
     /** @return the value of the {@code shadingRateImageEnable} field. */
-    @NativeType("VkBool32")
-    public boolean shadingRateImageEnable() { return nshadingRateImageEnable(address()) != 0; }
+    public @NativeType("VkBool32") boolean shadingRateImageEnable() { return nshadingRateImageEnable(address()) != 0; }
     /** @return the value of the {@code viewportCount} field. */
-    @NativeType("uint32_t")
-    public int viewportCount() { return nviewportCount(address()); }
+    public @NativeType("uint32_t") int viewportCount() { return nviewportCount(address()); }
     /** @return a {@link VkShadingRatePaletteNV.Buffer} view of the struct array pointed to by the {@code pShadingRatePalettes} field. */
-    @NativeType("VkShadingRatePaletteNV const *")
-    public VkShadingRatePaletteNV.@Nullable Buffer pShadingRatePalettes() { return npShadingRatePalettes(address()); }
+    public @NativeType("VkShadingRatePaletteNV const *") VkShadingRatePaletteNV.@Nullable Buffer pShadingRatePalettes() { return npShadingRatePalettes(address()); }
 
     /** Sets the specified value to the {@code sType} field. */
     public VkPipelineViewportShadingRateImageStateCreateInfoNV sType(@NativeType("VkStructureType") int value) { nsType(address(), value); return this; }
@@ -124,7 +119,6 @@ public class VkPipelineViewportShadingRateImageStateCreateInfoNV extends Struct<
         shadingRateImageEnable(shadingRateImageEnable);
         viewportCount(viewportCount);
         pShadingRatePalettes(pShadingRatePalettes);
-
         return this;
     }
 
@@ -154,7 +148,7 @@ public class VkPipelineViewportShadingRateImageStateCreateInfoNV extends Struct<
 
     /** Returns a new {@code VkPipelineViewportShadingRateImageStateCreateInfoNV} instance allocated with {@link BufferUtils}. */
     public static VkPipelineViewportShadingRateImageStateCreateInfoNV create() {
-        ByteBuffer container = BufferUtils.createByteBuffer(SIZEOF);
+        var container = BufferUtils.createByteBuffer(SIZEOF);
         return new VkPipelineViewportShadingRateImageStateCreateInfoNV(memAddress(container), container);
     }
 
@@ -192,7 +186,7 @@ public class VkPipelineViewportShadingRateImageStateCreateInfoNV extends Struct<
      * @param capacity the buffer capacity
      */
     public static VkPipelineViewportShadingRateImageStateCreateInfoNV.Buffer create(int capacity) {
-        ByteBuffer container = __create(capacity, SIZEOF);
+        var container = __create(capacity, SIZEOF);
         return new Buffer(memAddress(container), container, -1, 0, capacity, capacity);
     }
 
@@ -251,15 +245,15 @@ public class VkPipelineViewportShadingRateImageStateCreateInfoNV extends Struct<
 
     // -----------------------------------
 
-    /** Unsafe version of {@link #sType}. */
+    /** Unsafe version of {@link #sType() sType}. */
     public static int nsType(long struct) { return memGetInt(struct + VkPipelineViewportShadingRateImageStateCreateInfoNV.STYPE); }
-    /** Unsafe version of {@link #pNext}. */
+    /** Unsafe version of {@link #pNext() pNext}. */
     public static long npNext(long struct) { return memGetAddress(struct + VkPipelineViewportShadingRateImageStateCreateInfoNV.PNEXT); }
-    /** Unsafe version of {@link #shadingRateImageEnable}. */
+    /** Unsafe version of {@link #shadingRateImageEnable() shadingRateImageEnable}. */
     public static int nshadingRateImageEnable(long struct) { return memGetInt(struct + VkPipelineViewportShadingRateImageStateCreateInfoNV.SHADINGRATEIMAGEENABLE); }
-    /** Unsafe version of {@link #viewportCount}. */
+    /** Unsafe version of {@link #viewportCount() viewportCount}. */
     public static int nviewportCount(long struct) { return memGetInt(struct + VkPipelineViewportShadingRateImageStateCreateInfoNV.VIEWPORTCOUNT); }
-    /** Unsafe version of {@link #pShadingRatePalettes}. */
+    /** Unsafe version of {@link #pShadingRatePalettes() pShadingRatePalettes}. */
     public static VkShadingRatePaletteNV.@Nullable Buffer npShadingRatePalettes(long struct) { return VkShadingRatePaletteNV.createSafe(memGetAddress(struct + VkPipelineViewportShadingRateImageStateCreateInfoNV.PSHADINGRATEPALETTES), nviewportCount(struct)); }
 
     /** Unsafe version of {@link #sType(int) sType}. */
@@ -271,7 +265,12 @@ public class VkPipelineViewportShadingRateImageStateCreateInfoNV extends Struct<
     /** Sets the specified value to the {@code viewportCount} field of the specified {@code struct}. */
     public static void nviewportCount(long struct, int value) { memPutInt(struct + VkPipelineViewportShadingRateImageStateCreateInfoNV.VIEWPORTCOUNT, value); }
     /** Unsafe version of {@link #pShadingRatePalettes(VkShadingRatePaletteNV.Buffer) pShadingRatePalettes}. */
-    public static void npShadingRatePalettes(long struct, VkShadingRatePaletteNV.@Nullable Buffer value) { memPutAddress(struct + VkPipelineViewportShadingRateImageStateCreateInfoNV.PSHADINGRATEPALETTES, memAddressSafe(value)); if (value != null) { nviewportCount(struct, value.remaining()); } }
+    public static void npShadingRatePalettes(long struct, VkShadingRatePaletteNV.@Nullable Buffer value) {
+        memPutAddress(struct + VkPipelineViewportShadingRateImageStateCreateInfoNV.PSHADINGRATEPALETTES, memAddressSafe(value));
+        if (value != null) {
+            nviewportCount(struct, value.remaining());
+        }
+    }
 
     // -----------------------------------
 
@@ -317,20 +316,15 @@ public class VkPipelineViewportShadingRateImageStateCreateInfoNV extends Struct<
         }
 
         /** @return the value of the {@code sType} field. */
-        @NativeType("VkStructureType")
-        public int sType() { return VkPipelineViewportShadingRateImageStateCreateInfoNV.nsType(address()); }
+        public @NativeType("VkStructureType") int sType() { return VkPipelineViewportShadingRateImageStateCreateInfoNV.nsType(address()); }
         /** @return the value of the {@code pNext} field. */
-        @NativeType("void const *")
-        public long pNext() { return VkPipelineViewportShadingRateImageStateCreateInfoNV.npNext(address()); }
+        public @NativeType("void const *") long pNext() { return VkPipelineViewportShadingRateImageStateCreateInfoNV.npNext(address()); }
         /** @return the value of the {@code shadingRateImageEnable} field. */
-        @NativeType("VkBool32")
-        public boolean shadingRateImageEnable() { return VkPipelineViewportShadingRateImageStateCreateInfoNV.nshadingRateImageEnable(address()) != 0; }
+        public @NativeType("VkBool32") boolean shadingRateImageEnable() { return VkPipelineViewportShadingRateImageStateCreateInfoNV.nshadingRateImageEnable(address()) != 0; }
         /** @return the value of the {@code viewportCount} field. */
-        @NativeType("uint32_t")
-        public int viewportCount() { return VkPipelineViewportShadingRateImageStateCreateInfoNV.nviewportCount(address()); }
+        public @NativeType("uint32_t") int viewportCount() { return VkPipelineViewportShadingRateImageStateCreateInfoNV.nviewportCount(address()); }
         /** @return a {@link VkShadingRatePaletteNV.Buffer} view of the struct array pointed to by the {@code pShadingRatePalettes} field. */
-        @NativeType("VkShadingRatePaletteNV const *")
-        public VkShadingRatePaletteNV.@Nullable Buffer pShadingRatePalettes() { return VkPipelineViewportShadingRateImageStateCreateInfoNV.npShadingRatePalettes(address()); }
+        public @NativeType("VkShadingRatePaletteNV const *") VkShadingRatePaletteNV.@Nullable Buffer pShadingRatePalettes() { return VkPipelineViewportShadingRateImageStateCreateInfoNV.npShadingRatePalettes(address()); }
 
         /** Sets the specified value to the {@code sType} field. */
         public VkPipelineViewportShadingRateImageStateCreateInfoNV.Buffer sType(@NativeType("VkStructureType") int value) { VkPipelineViewportShadingRateImageStateCreateInfoNV.nsType(address(), value); return this; }

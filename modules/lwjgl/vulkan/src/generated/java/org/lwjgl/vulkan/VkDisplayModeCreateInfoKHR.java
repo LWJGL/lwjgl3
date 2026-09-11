@@ -13,7 +13,6 @@ import org.lwjgl.*;
 import org.lwjgl.system.*;
 
 import static org.lwjgl.system.MemoryUtil.*;
-import static org.lwjgl.system.MemoryStack.*;
 
 /**
  * <pre><code>
@@ -42,7 +41,7 @@ public class VkDisplayModeCreateInfoKHR extends Struct<VkDisplayModeCreateInfoKH
     static {
         VkDisplayModeParametersKHR.createSafe(NULL);
 
-        Layout layout = __struct(
+        var layout = __struct(
             __member(4),
             __member(POINTER_SIZE),
             __member(4),
@@ -74,21 +73,19 @@ public class VkDisplayModeCreateInfoKHR extends Struct<VkDisplayModeCreateInfoKH
      * <p>The created instance holds a strong reference to the container object.</p>
      */
     public VkDisplayModeCreateInfoKHR(ByteBuffer container) {
-        super(memAddress(container), __checkContainer(container, SIZEOF));
+        __checkContainer(container, SIZEOF);
+        super(memAddress(container), container);
     }
 
     @Override
     public int sizeof() { return SIZEOF; }
 
     /** @return the value of the {@code sType} field. */
-    @NativeType("VkStructureType")
-    public int sType() { return nsType(address()); }
+    public @NativeType("VkStructureType") int sType() { return nsType(address()); }
     /** @return the value of the {@code pNext} field. */
-    @NativeType("void const *")
-    public long pNext() { return npNext(address()); }
+    public @NativeType("void const *") long pNext() { return npNext(address()); }
     /** @return the value of the {@code flags} field. */
-    @NativeType("VkDisplayModeCreateFlagsKHR")
-    public int flags() { return nflags(address()); }
+    public @NativeType("VkDisplayModeCreateFlagsKHR") int flags() { return nflags(address()); }
     /** @return a {@link VkDisplayModeParametersKHR} view of the {@code parameters} field. */
     public VkDisplayModeParametersKHR parameters() { return nparameters(address()); }
 
@@ -116,7 +113,6 @@ public class VkDisplayModeCreateInfoKHR extends Struct<VkDisplayModeCreateInfoKH
         pNext(pNext);
         flags(flags);
         parameters(parameters);
-
         return this;
     }
 
@@ -146,7 +142,7 @@ public class VkDisplayModeCreateInfoKHR extends Struct<VkDisplayModeCreateInfoKH
 
     /** Returns a new {@code VkDisplayModeCreateInfoKHR} instance allocated with {@link BufferUtils}. */
     public static VkDisplayModeCreateInfoKHR create() {
-        ByteBuffer container = BufferUtils.createByteBuffer(SIZEOF);
+        var container = BufferUtils.createByteBuffer(SIZEOF);
         return new VkDisplayModeCreateInfoKHR(memAddress(container), container);
     }
 
@@ -184,7 +180,7 @@ public class VkDisplayModeCreateInfoKHR extends Struct<VkDisplayModeCreateInfoKH
      * @param capacity the buffer capacity
      */
     public static VkDisplayModeCreateInfoKHR.Buffer create(int capacity) {
-        ByteBuffer container = __create(capacity, SIZEOF);
+        var container = __create(capacity, SIZEOF);
         return new Buffer(memAddress(container), container, -1, 0, capacity, capacity);
     }
 
@@ -243,13 +239,13 @@ public class VkDisplayModeCreateInfoKHR extends Struct<VkDisplayModeCreateInfoKH
 
     // -----------------------------------
 
-    /** Unsafe version of {@link #sType}. */
+    /** Unsafe version of {@link #sType() sType}. */
     public static int nsType(long struct) { return memGetInt(struct + VkDisplayModeCreateInfoKHR.STYPE); }
-    /** Unsafe version of {@link #pNext}. */
+    /** Unsafe version of {@link #pNext() pNext}. */
     public static long npNext(long struct) { return memGetAddress(struct + VkDisplayModeCreateInfoKHR.PNEXT); }
-    /** Unsafe version of {@link #flags}. */
+    /** Unsafe version of {@link #flags() flags}. */
     public static int nflags(long struct) { return memGetInt(struct + VkDisplayModeCreateInfoKHR.FLAGS); }
-    /** Unsafe version of {@link #parameters}. */
+    /** Unsafe version of {@link #parameters() parameters}. */
     public static VkDisplayModeParametersKHR nparameters(long struct) { return VkDisplayModeParametersKHR.create(struct + VkDisplayModeCreateInfoKHR.PARAMETERS); }
 
     /** Unsafe version of {@link #sType(int) sType}. */
@@ -305,14 +301,11 @@ public class VkDisplayModeCreateInfoKHR extends Struct<VkDisplayModeCreateInfoKH
         }
 
         /** @return the value of the {@code sType} field. */
-        @NativeType("VkStructureType")
-        public int sType() { return VkDisplayModeCreateInfoKHR.nsType(address()); }
+        public @NativeType("VkStructureType") int sType() { return VkDisplayModeCreateInfoKHR.nsType(address()); }
         /** @return the value of the {@code pNext} field. */
-        @NativeType("void const *")
-        public long pNext() { return VkDisplayModeCreateInfoKHR.npNext(address()); }
+        public @NativeType("void const *") long pNext() { return VkDisplayModeCreateInfoKHR.npNext(address()); }
         /** @return the value of the {@code flags} field. */
-        @NativeType("VkDisplayModeCreateFlagsKHR")
-        public int flags() { return VkDisplayModeCreateInfoKHR.nflags(address()); }
+        public @NativeType("VkDisplayModeCreateFlagsKHR") int flags() { return VkDisplayModeCreateInfoKHR.nflags(address()); }
         /** @return a {@link VkDisplayModeParametersKHR} view of the {@code parameters} field. */
         public VkDisplayModeParametersKHR parameters() { return VkDisplayModeCreateInfoKHR.nparameters(address()); }
 

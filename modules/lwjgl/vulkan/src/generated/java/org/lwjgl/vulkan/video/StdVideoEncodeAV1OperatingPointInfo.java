@@ -13,7 +13,6 @@ import org.lwjgl.*;
 import org.lwjgl.system.*;
 
 import static org.lwjgl.system.MemoryUtil.*;
-import static org.lwjgl.system.MemoryStack.*;
 
 /**
  * <pre><code>
@@ -48,7 +47,7 @@ public class StdVideoEncodeAV1OperatingPointInfo extends Struct<StdVideoEncodeAV
     static {
         StdVideoEncodeAV1OperatingPointInfoFlags.createSafe(NULL);
 
-        Layout layout = __struct(
+        var layout = __struct(
             __member(StdVideoEncodeAV1OperatingPointInfoFlags.SIZEOF, StdVideoEncodeAV1OperatingPointInfoFlags.ALIGNOF),
             __member(2),
             __member(1),
@@ -86,7 +85,8 @@ public class StdVideoEncodeAV1OperatingPointInfo extends Struct<StdVideoEncodeAV
      * <p>The created instance holds a strong reference to the container object.</p>
      */
     public StdVideoEncodeAV1OperatingPointInfo(ByteBuffer container) {
-        super(memAddress(container), __checkContainer(container, SIZEOF));
+        __checkContainer(container, SIZEOF);
+        super(memAddress(container), container);
     }
 
     @Override
@@ -95,23 +95,17 @@ public class StdVideoEncodeAV1OperatingPointInfo extends Struct<StdVideoEncodeAV
     /** @return a {@link StdVideoEncodeAV1OperatingPointInfoFlags} view of the {@code flags} field. */
     public StdVideoEncodeAV1OperatingPointInfoFlags flags() { return nflags(address()); }
     /** @return the value of the {@code operating_point_idc} field. */
-    @NativeType("uint16_t")
-    public short operating_point_idc() { return noperating_point_idc(address()); }
+    public @NativeType("uint16_t") short operating_point_idc() { return noperating_point_idc(address()); }
     /** @return the value of the {@code seq_level_idx} field. */
-    @NativeType("uint8_t")
-    public byte seq_level_idx() { return nseq_level_idx(address()); }
+    public @NativeType("uint8_t") byte seq_level_idx() { return nseq_level_idx(address()); }
     /** @return the value of the {@code seq_tier} field. */
-    @NativeType("uint8_t")
-    public byte seq_tier() { return nseq_tier(address()); }
+    public @NativeType("uint8_t") byte seq_tier() { return nseq_tier(address()); }
     /** @return the value of the {@code decoder_buffer_delay} field. */
-    @NativeType("uint32_t")
-    public int decoder_buffer_delay() { return ndecoder_buffer_delay(address()); }
+    public @NativeType("uint32_t") int decoder_buffer_delay() { return ndecoder_buffer_delay(address()); }
     /** @return the value of the {@code encoder_buffer_delay} field. */
-    @NativeType("uint32_t")
-    public int encoder_buffer_delay() { return nencoder_buffer_delay(address()); }
+    public @NativeType("uint32_t") int encoder_buffer_delay() { return nencoder_buffer_delay(address()); }
     /** @return the value of the {@code initial_display_delay_minus_1} field. */
-    @NativeType("uint8_t")
-    public byte initial_display_delay_minus_1() { return ninitial_display_delay_minus_1(address()); }
+    public @NativeType("uint8_t") byte initial_display_delay_minus_1() { return ninitial_display_delay_minus_1(address()); }
 
     /** Copies the specified {@link StdVideoEncodeAV1OperatingPointInfoFlags} to the {@code flags} field. */
     public StdVideoEncodeAV1OperatingPointInfo flags(StdVideoEncodeAV1OperatingPointInfoFlags value) { nflags(address(), value); return this; }
@@ -147,7 +141,6 @@ public class StdVideoEncodeAV1OperatingPointInfo extends Struct<StdVideoEncodeAV
         decoder_buffer_delay(decoder_buffer_delay);
         encoder_buffer_delay(encoder_buffer_delay);
         initial_display_delay_minus_1(initial_display_delay_minus_1);
-
         return this;
     }
 
@@ -177,7 +170,7 @@ public class StdVideoEncodeAV1OperatingPointInfo extends Struct<StdVideoEncodeAV
 
     /** Returns a new {@code StdVideoEncodeAV1OperatingPointInfo} instance allocated with {@link BufferUtils}. */
     public static StdVideoEncodeAV1OperatingPointInfo create() {
-        ByteBuffer container = BufferUtils.createByteBuffer(SIZEOF);
+        var container = BufferUtils.createByteBuffer(SIZEOF);
         return new StdVideoEncodeAV1OperatingPointInfo(memAddress(container), container);
     }
 
@@ -215,7 +208,7 @@ public class StdVideoEncodeAV1OperatingPointInfo extends Struct<StdVideoEncodeAV
      * @param capacity the buffer capacity
      */
     public static StdVideoEncodeAV1OperatingPointInfo.Buffer create(int capacity) {
-        ByteBuffer container = __create(capacity, SIZEOF);
+        var container = __create(capacity, SIZEOF);
         return new Buffer(memAddress(container), container, -1, 0, capacity, capacity);
     }
 
@@ -274,19 +267,19 @@ public class StdVideoEncodeAV1OperatingPointInfo extends Struct<StdVideoEncodeAV
 
     // -----------------------------------
 
-    /** Unsafe version of {@link #flags}. */
+    /** Unsafe version of {@link #flags() flags}. */
     public static StdVideoEncodeAV1OperatingPointInfoFlags nflags(long struct) { return StdVideoEncodeAV1OperatingPointInfoFlags.create(struct + StdVideoEncodeAV1OperatingPointInfo.FLAGS); }
-    /** Unsafe version of {@link #operating_point_idc}. */
+    /** Unsafe version of {@link #operating_point_idc() operating_point_idc}. */
     public static short noperating_point_idc(long struct) { return memGetShort(struct + StdVideoEncodeAV1OperatingPointInfo.OPERATING_POINT_IDC); }
-    /** Unsafe version of {@link #seq_level_idx}. */
+    /** Unsafe version of {@link #seq_level_idx() seq_level_idx}. */
     public static byte nseq_level_idx(long struct) { return memGetByte(struct + StdVideoEncodeAV1OperatingPointInfo.SEQ_LEVEL_IDX); }
-    /** Unsafe version of {@link #seq_tier}. */
+    /** Unsafe version of {@link #seq_tier() seq_tier}. */
     public static byte nseq_tier(long struct) { return memGetByte(struct + StdVideoEncodeAV1OperatingPointInfo.SEQ_TIER); }
-    /** Unsafe version of {@link #decoder_buffer_delay}. */
+    /** Unsafe version of {@link #decoder_buffer_delay() decoder_buffer_delay}. */
     public static int ndecoder_buffer_delay(long struct) { return memGetInt(struct + StdVideoEncodeAV1OperatingPointInfo.DECODER_BUFFER_DELAY); }
-    /** Unsafe version of {@link #encoder_buffer_delay}. */
+    /** Unsafe version of {@link #encoder_buffer_delay() encoder_buffer_delay}. */
     public static int nencoder_buffer_delay(long struct) { return memGetInt(struct + StdVideoEncodeAV1OperatingPointInfo.ENCODER_BUFFER_DELAY); }
-    /** Unsafe version of {@link #initial_display_delay_minus_1}. */
+    /** Unsafe version of {@link #initial_display_delay_minus_1() initial_display_delay_minus_1}. */
     public static byte ninitial_display_delay_minus_1(long struct) { return memGetByte(struct + StdVideoEncodeAV1OperatingPointInfo.INITIAL_DISPLAY_DELAY_MINUS_1); }
 
     /** Unsafe version of {@link #flags(StdVideoEncodeAV1OperatingPointInfoFlags) flags}. */
@@ -350,23 +343,17 @@ public class StdVideoEncodeAV1OperatingPointInfo extends Struct<StdVideoEncodeAV
         /** @return a {@link StdVideoEncodeAV1OperatingPointInfoFlags} view of the {@code flags} field. */
         public StdVideoEncodeAV1OperatingPointInfoFlags flags() { return StdVideoEncodeAV1OperatingPointInfo.nflags(address()); }
         /** @return the value of the {@code operating_point_idc} field. */
-        @NativeType("uint16_t")
-        public short operating_point_idc() { return StdVideoEncodeAV1OperatingPointInfo.noperating_point_idc(address()); }
+        public @NativeType("uint16_t") short operating_point_idc() { return StdVideoEncodeAV1OperatingPointInfo.noperating_point_idc(address()); }
         /** @return the value of the {@code seq_level_idx} field. */
-        @NativeType("uint8_t")
-        public byte seq_level_idx() { return StdVideoEncodeAV1OperatingPointInfo.nseq_level_idx(address()); }
+        public @NativeType("uint8_t") byte seq_level_idx() { return StdVideoEncodeAV1OperatingPointInfo.nseq_level_idx(address()); }
         /** @return the value of the {@code seq_tier} field. */
-        @NativeType("uint8_t")
-        public byte seq_tier() { return StdVideoEncodeAV1OperatingPointInfo.nseq_tier(address()); }
+        public @NativeType("uint8_t") byte seq_tier() { return StdVideoEncodeAV1OperatingPointInfo.nseq_tier(address()); }
         /** @return the value of the {@code decoder_buffer_delay} field. */
-        @NativeType("uint32_t")
-        public int decoder_buffer_delay() { return StdVideoEncodeAV1OperatingPointInfo.ndecoder_buffer_delay(address()); }
+        public @NativeType("uint32_t") int decoder_buffer_delay() { return StdVideoEncodeAV1OperatingPointInfo.ndecoder_buffer_delay(address()); }
         /** @return the value of the {@code encoder_buffer_delay} field. */
-        @NativeType("uint32_t")
-        public int encoder_buffer_delay() { return StdVideoEncodeAV1OperatingPointInfo.nencoder_buffer_delay(address()); }
+        public @NativeType("uint32_t") int encoder_buffer_delay() { return StdVideoEncodeAV1OperatingPointInfo.nencoder_buffer_delay(address()); }
         /** @return the value of the {@code initial_display_delay_minus_1} field. */
-        @NativeType("uint8_t")
-        public byte initial_display_delay_minus_1() { return StdVideoEncodeAV1OperatingPointInfo.ninitial_display_delay_minus_1(address()); }
+        public @NativeType("uint8_t") byte initial_display_delay_minus_1() { return StdVideoEncodeAV1OperatingPointInfo.ninitial_display_delay_minus_1(address()); }
 
         /** Copies the specified {@link StdVideoEncodeAV1OperatingPointInfoFlags} to the {@code flags} field. */
         public StdVideoEncodeAV1OperatingPointInfo.Buffer flags(StdVideoEncodeAV1OperatingPointInfoFlags value) { StdVideoEncodeAV1OperatingPointInfo.nflags(address(), value); return this; }

@@ -14,7 +14,6 @@ import org.lwjgl.system.*;
 
 import static org.lwjgl.system.Checks.*;
 import static org.lwjgl.system.MemoryUtil.*;
-import static org.lwjgl.system.MemoryStack.*;
 
 /**
  * <pre>{@code
@@ -49,7 +48,7 @@ public class XGravityEvent extends Struct<XGravityEvent> implements NativeResour
         Y;
 
     static {
-        Layout layout = __struct(
+        var layout = __struct(
             __member(4),
             __member(CLONG_SIZE),
             __member(4),
@@ -89,7 +88,8 @@ public class XGravityEvent extends Struct<XGravityEvent> implements NativeResour
      * <p>The created instance holds a strong reference to the container object.</p>
      */
     public XGravityEvent(ByteBuffer container) {
-        super(memAddress(container), __checkContainer(container, SIZEOF));
+        __checkContainer(container, SIZEOF);
+        super(memAddress(container), container);
     }
 
     @Override
@@ -98,20 +98,15 @@ public class XGravityEvent extends Struct<XGravityEvent> implements NativeResour
     /** @return the value of the {@code type} field. */
     public int type() { return ntype(address()); }
     /** @return the value of the {@code serial} field. */
-    @NativeType("unsigned long")
-    public long serial() { return nserial(address()); }
+    public @NativeType("unsigned long") long serial() { return nserial(address()); }
     /** @return the value of the {@code send_event} field. */
-    @NativeType("Bool")
-    public boolean send_event() { return nsend_event(address()) != 0; }
+    public @NativeType("Bool") boolean send_event() { return nsend_event(address()) != 0; }
     /** @return the value of the {@code display} field. */
-    @NativeType("Display *")
-    public long display() { return ndisplay(address()); }
+    public @NativeType("Display *") long display() { return ndisplay(address()); }
     /** @return the value of the {@code event} field. */
-    @NativeType("Window")
-    public long event() { return nevent(address()); }
+    public @NativeType("Window") long event() { return nevent(address()); }
     /** @return the value of the {@code window} field. */
-    @NativeType("Window")
-    public long window() { return nwindow(address()); }
+    public @NativeType("Window") long window() { return nwindow(address()); }
     /** @return the value of the {@code x} field. */
     public int x() { return nx(address()); }
     /** @return the value of the {@code y} field. */
@@ -153,7 +148,6 @@ public class XGravityEvent extends Struct<XGravityEvent> implements NativeResour
         window(window);
         x(x);
         y(y);
-
         return this;
     }
 
@@ -183,7 +177,7 @@ public class XGravityEvent extends Struct<XGravityEvent> implements NativeResour
 
     /** Returns a new {@code XGravityEvent} instance allocated with {@link BufferUtils}. */
     public static XGravityEvent create() {
-        ByteBuffer container = BufferUtils.createByteBuffer(SIZEOF);
+        var container = BufferUtils.createByteBuffer(SIZEOF);
         return new XGravityEvent(memAddress(container), container);
     }
 
@@ -221,7 +215,7 @@ public class XGravityEvent extends Struct<XGravityEvent> implements NativeResour
      * @param capacity the buffer capacity
      */
     public static XGravityEvent.Buffer create(int capacity) {
-        ByteBuffer container = __create(capacity, SIZEOF);
+        var container = __create(capacity, SIZEOF);
         return new Buffer(memAddress(container), container, -1, 0, capacity, capacity);
     }
 
@@ -280,21 +274,21 @@ public class XGravityEvent extends Struct<XGravityEvent> implements NativeResour
 
     // -----------------------------------
 
-    /** Unsafe version of {@link #type}. */
+    /** Unsafe version of {@link #type() type}. */
     public static int ntype(long struct) { return memGetInt(struct + XGravityEvent.TYPE); }
-    /** Unsafe version of {@link #serial}. */
-    public static long nserial(long struct) { return memGetCLong(struct + XGravityEvent.SERIAL); }
-    /** Unsafe version of {@link #send_event}. */
+    /** Unsafe version of {@link #serial() serial}. */
+    public static long nserial(long struct) { return memGetCULong(struct + XGravityEvent.SERIAL); }
+    /** Unsafe version of {@link #send_event() send_event}. */
     public static int nsend_event(long struct) { return memGetInt(struct + XGravityEvent.SEND_EVENT); }
-    /** Unsafe version of {@link #display}. */
+    /** Unsafe version of {@link #display() display}. */
     public static long ndisplay(long struct) { return memGetAddress(struct + XGravityEvent.DISPLAY); }
-    /** Unsafe version of {@link #event}. */
-    public static long nevent(long struct) { return memGetCLong(struct + XGravityEvent.EVENT); }
-    /** Unsafe version of {@link #window}. */
-    public static long nwindow(long struct) { return memGetCLong(struct + XGravityEvent.WINDOW); }
-    /** Unsafe version of {@link #x}. */
+    /** Unsafe version of {@link #event() event}. */
+    public static long nevent(long struct) { return memGetCULong(struct + XGravityEvent.EVENT); }
+    /** Unsafe version of {@link #window() window}. */
+    public static long nwindow(long struct) { return memGetCULong(struct + XGravityEvent.WINDOW); }
+    /** Unsafe version of {@link #x() x}. */
     public static int nx(long struct) { return memGetInt(struct + XGravityEvent.X); }
-    /** Unsafe version of {@link #y}. */
+    /** Unsafe version of {@link #y() y}. */
     public static int ny(long struct) { return memGetInt(struct + XGravityEvent.Y); }
 
     /** Unsafe version of {@link #type(int) type}. */
@@ -369,20 +363,15 @@ public class XGravityEvent extends Struct<XGravityEvent> implements NativeResour
         /** @return the value of the {@code type} field. */
         public int type() { return XGravityEvent.ntype(address()); }
         /** @return the value of the {@code serial} field. */
-        @NativeType("unsigned long")
-        public long serial() { return XGravityEvent.nserial(address()); }
+        public @NativeType("unsigned long") long serial() { return XGravityEvent.nserial(address()); }
         /** @return the value of the {@code send_event} field. */
-        @NativeType("Bool")
-        public boolean send_event() { return XGravityEvent.nsend_event(address()) != 0; }
+        public @NativeType("Bool") boolean send_event() { return XGravityEvent.nsend_event(address()) != 0; }
         /** @return the value of the {@code display} field. */
-        @NativeType("Display *")
-        public long display() { return XGravityEvent.ndisplay(address()); }
+        public @NativeType("Display *") long display() { return XGravityEvent.ndisplay(address()); }
         /** @return the value of the {@code event} field. */
-        @NativeType("Window")
-        public long event() { return XGravityEvent.nevent(address()); }
+        public @NativeType("Window") long event() { return XGravityEvent.nevent(address()); }
         /** @return the value of the {@code window} field. */
-        @NativeType("Window")
-        public long window() { return XGravityEvent.nwindow(address()); }
+        public @NativeType("Window") long window() { return XGravityEvent.nwindow(address()); }
         /** @return the value of the {@code x} field. */
         public int x() { return XGravityEvent.nx(address()); }
         /** @return the value of the {@code y} field. */

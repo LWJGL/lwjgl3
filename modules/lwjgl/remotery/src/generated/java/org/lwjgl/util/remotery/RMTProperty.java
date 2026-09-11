@@ -14,7 +14,6 @@ import org.lwjgl.system.*;
 
 import static org.lwjgl.system.Checks.*;
 import static org.lwjgl.system.MemoryUtil.*;
-import static org.lwjgl.system.MemoryStack.*;
 
 /**
  * <pre><code>
@@ -68,7 +67,7 @@ public class RMTProperty extends Struct<RMTProperty> implements NativeResource {
     static {
         RMTPropertyValue.createSafe(NULL);
 
-        Layout layout = __struct(
+        var layout = __struct(
             __member(4),
             __member(4),
             __member(4),
@@ -124,66 +123,49 @@ public class RMTProperty extends Struct<RMTProperty> implements NativeResource {
      * <p>The created instance holds a strong reference to the container object.</p>
      */
     public RMTProperty(ByteBuffer container) {
-        super(memAddress(container), __checkContainer(container, SIZEOF));
+        __checkContainer(container, SIZEOF);
+        super(memAddress(container), container);
     }
 
     @Override
     public int sizeof() { return SIZEOF; }
 
     /** @return the value of the {@code initialised} field. */
-    @NativeType("rmtBool")
-    public boolean initialised() { return ninitialised(address()) != 0; }
+    public @NativeType("rmtBool") boolean initialised() { return ninitialised(address()) != 0; }
     /** @return the value of the {@code type} field. */
-    @NativeType("rmtPropertyType")
-    public int type() { return ntype(address()); }
+    public @NativeType("rmtPropertyType") int type() { return ntype(address()); }
     /** @return the value of the {@code flags} field. */
-    @NativeType("rmtPropertyFlags")
-    public int flags() { return nflags(address()); }
+    public @NativeType("rmtPropertyFlags") int flags() { return nflags(address()); }
     /** @return a {@link RMTPropertyValue} view of the {@code value} field. */
-    @NativeType("rmtPropertyValue")
-    public RMTPropertyValue value() { return nvalue(address()); }
+    public @NativeType("rmtPropertyValue") RMTPropertyValue value() { return nvalue(address()); }
     /** @return a {@link RMTPropertyValue} view of the {@code lastFrameValue} field. */
-    @NativeType("rmtPropertyValue")
-    public RMTPropertyValue lastFrameValue() { return nlastFrameValue(address()); }
+    public @NativeType("rmtPropertyValue") RMTPropertyValue lastFrameValue() { return nlastFrameValue(address()); }
     /** @return a {@link RMTPropertyValue} view of the {@code prevValue} field. */
-    @NativeType("rmtPropertyValue")
-    public RMTPropertyValue prevValue() { return nprevValue(address()); }
+    public @NativeType("rmtPropertyValue") RMTPropertyValue prevValue() { return nprevValue(address()); }
     /** @return the value of the {@code prevValueFrame} field. */
-    @NativeType("rmtU32")
-    public int prevValueFrame() { return nprevValueFrame(address()); }
+    public @NativeType("rmtU32") int prevValueFrame() { return nprevValueFrame(address()); }
     /** @return a {@link ByteBuffer} view of the null-terminated string pointed to by the {@code name} field. */
-    @NativeType("char const *")
-    public ByteBuffer name() { return nname(address()); }
+    public @NativeType("char const *") ByteBuffer name() { return nname(address()); }
     /** @return the null-terminated string pointed to by the {@code name} field. */
-    @NativeType("char const *")
-    public String nameString() { return nnameString(address()); }
+    public @NativeType("char const *") String nameString() { return nnameString(address()); }
     /** @return a {@link ByteBuffer} view of the null-terminated string pointed to by the {@code description} field. */
-    @NativeType("char const *")
-    public ByteBuffer description() { return ndescription(address()); }
+    public @NativeType("char const *") ByteBuffer description() { return ndescription(address()); }
     /** @return the null-terminated string pointed to by the {@code description} field. */
-    @NativeType("char const *")
-    public String descriptionString() { return ndescriptionString(address()); }
+    public @NativeType("char const *") String descriptionString() { return ndescriptionString(address()); }
     /** @return a {@link RMTPropertyValue} view of the {@code defaultValue} field. */
-    @NativeType("rmtPropertyValue")
-    public RMTPropertyValue defaultValue() { return ndefaultValue(address()); }
+    public @NativeType("rmtPropertyValue") RMTPropertyValue defaultValue() { return ndefaultValue(address()); }
     /** @return a {@link RMTProperty} view of the struct pointed to by the {@code parent} field. */
-    @NativeType("rmtProperty *")
-    public @Nullable RMTProperty parent() { return nparent(address()); }
+    public @Nullable @NativeType("rmtProperty *") RMTProperty parent() { return nparent(address()); }
     /** @return a {@link RMTProperty} view of the struct pointed to by the {@code firstChild} field. */
-    @NativeType("rmtProperty *")
-    public @Nullable RMTProperty firstChild() { return nfirstChild(address()); }
+    public @Nullable @NativeType("rmtProperty *") RMTProperty firstChild() { return nfirstChild(address()); }
     /** @return a {@link RMTProperty} view of the struct pointed to by the {@code lastChild} field. */
-    @NativeType("rmtProperty *")
-    public @Nullable RMTProperty lastChild() { return nlastChild(address()); }
+    public @Nullable @NativeType("rmtProperty *") RMTProperty lastChild() { return nlastChild(address()); }
     /** @return a {@link RMTProperty} view of the struct pointed to by the {@code nextSibling} field. */
-    @NativeType("rmtProperty *")
-    public @Nullable RMTProperty nextSibling() { return nnextSibling(address()); }
+    public @Nullable @NativeType("rmtProperty *") RMTProperty nextSibling() { return nnextSibling(address()); }
     /** @return the value of the {@code nameHash} field. */
-    @NativeType("rmtU32")
-    public int nameHash() { return nnameHash(address()); }
+    public @NativeType("rmtU32") int nameHash() { return nnameHash(address()); }
     /** @return the value of the {@code uniqueID} field. */
-    @NativeType("rmtU32")
-    public int uniqueID() { return nuniqueID(address()); }
+    public @NativeType("rmtU32") int uniqueID() { return nuniqueID(address()); }
 
     /** Sets the specified value to the {@code initialised} field. */
     public RMTProperty initialised(@NativeType("rmtBool") boolean value) { ninitialised(address(), value ? 1 : 0); return this; }
@@ -261,7 +243,6 @@ public class RMTProperty extends Struct<RMTProperty> implements NativeResource {
         nextSibling(nextSibling);
         nameHash(nameHash);
         uniqueID(uniqueID);
-
         return this;
     }
 
@@ -291,7 +272,7 @@ public class RMTProperty extends Struct<RMTProperty> implements NativeResource {
 
     /** Returns a new {@code RMTProperty} instance allocated with {@link BufferUtils}. */
     public static RMTProperty create() {
-        ByteBuffer container = BufferUtils.createByteBuffer(SIZEOF);
+        var container = BufferUtils.createByteBuffer(SIZEOF);
         return new RMTProperty(memAddress(container), container);
     }
 
@@ -329,7 +310,7 @@ public class RMTProperty extends Struct<RMTProperty> implements NativeResource {
      * @param capacity the buffer capacity
      */
     public static RMTProperty.Buffer create(int capacity) {
-        ByteBuffer container = __create(capacity, SIZEOF);
+        var container = __create(capacity, SIZEOF);
         return new Buffer(memAddress(container), container, -1, 0, capacity, capacity);
     }
 
@@ -388,41 +369,41 @@ public class RMTProperty extends Struct<RMTProperty> implements NativeResource {
 
     // -----------------------------------
 
-    /** Unsafe version of {@link #initialised}. */
+    /** Unsafe version of {@link #initialised() initialised}. */
     public static int ninitialised(long struct) { return memGetInt(struct + RMTProperty.INITIALISED); }
-    /** Unsafe version of {@link #type}. */
+    /** Unsafe version of {@link #type() type}. */
     public static int ntype(long struct) { return memGetInt(struct + RMTProperty.TYPE); }
-    /** Unsafe version of {@link #flags}. */
+    /** Unsafe version of {@link #flags() flags}. */
     public static int nflags(long struct) { return memGetInt(struct + RMTProperty.FLAGS); }
-    /** Unsafe version of {@link #value}. */
+    /** Unsafe version of {@link #value() value}. */
     public static RMTPropertyValue nvalue(long struct) { return RMTPropertyValue.create(struct + RMTProperty.VALUE); }
-    /** Unsafe version of {@link #lastFrameValue}. */
+    /** Unsafe version of {@link #lastFrameValue() lastFrameValue}. */
     public static RMTPropertyValue nlastFrameValue(long struct) { return RMTPropertyValue.create(struct + RMTProperty.LASTFRAMEVALUE); }
-    /** Unsafe version of {@link #prevValue}. */
+    /** Unsafe version of {@link #prevValue() prevValue}. */
     public static RMTPropertyValue nprevValue(long struct) { return RMTPropertyValue.create(struct + RMTProperty.PREVVALUE); }
-    /** Unsafe version of {@link #prevValueFrame}. */
+    /** Unsafe version of {@link #prevValueFrame() prevValueFrame}. */
     public static int nprevValueFrame(long struct) { return memGetInt(struct + RMTProperty.PREVVALUEFRAME); }
-    /** Unsafe version of {@link #name}. */
+    /** Unsafe version of {@link #name() name}. */
     public static ByteBuffer nname(long struct) { return memByteBufferNT1(memGetAddress(struct + RMTProperty.NAME)); }
-    /** Unsafe version of {@link #nameString}. */
+    /** Unsafe version of {@link #nameString() nameString}. */
     public static String nnameString(long struct) { return memUTF8(memGetAddress(struct + RMTProperty.NAME)); }
-    /** Unsafe version of {@link #description}. */
+    /** Unsafe version of {@link #description() description}. */
     public static ByteBuffer ndescription(long struct) { return memByteBufferNT1(memGetAddress(struct + RMTProperty.DESCRIPTION)); }
-    /** Unsafe version of {@link #descriptionString}. */
+    /** Unsafe version of {@link #descriptionString() descriptionString}. */
     public static String ndescriptionString(long struct) { return memUTF8(memGetAddress(struct + RMTProperty.DESCRIPTION)); }
-    /** Unsafe version of {@link #defaultValue}. */
+    /** Unsafe version of {@link #defaultValue() defaultValue}. */
     public static RMTPropertyValue ndefaultValue(long struct) { return RMTPropertyValue.create(struct + RMTProperty.DEFAULTVALUE); }
-    /** Unsafe version of {@link #parent}. */
+    /** Unsafe version of {@link #parent() parent}. */
     public static @Nullable RMTProperty nparent(long struct) { return RMTProperty.createSafe(memGetAddress(struct + RMTProperty.PARENT)); }
-    /** Unsafe version of {@link #firstChild}. */
+    /** Unsafe version of {@link #firstChild() firstChild}. */
     public static @Nullable RMTProperty nfirstChild(long struct) { return RMTProperty.createSafe(memGetAddress(struct + RMTProperty.FIRSTCHILD)); }
-    /** Unsafe version of {@link #lastChild}. */
+    /** Unsafe version of {@link #lastChild() lastChild}. */
     public static @Nullable RMTProperty nlastChild(long struct) { return RMTProperty.createSafe(memGetAddress(struct + RMTProperty.LASTCHILD)); }
-    /** Unsafe version of {@link #nextSibling}. */
+    /** Unsafe version of {@link #nextSibling() nextSibling}. */
     public static @Nullable RMTProperty nnextSibling(long struct) { return RMTProperty.createSafe(memGetAddress(struct + RMTProperty.NEXTSIBLING)); }
-    /** Unsafe version of {@link #nameHash}. */
+    /** Unsafe version of {@link #nameHash() nameHash}. */
     public static int nnameHash(long struct) { return memGetInt(struct + RMTProperty.NAMEHASH); }
-    /** Unsafe version of {@link #uniqueID}. */
+    /** Unsafe version of {@link #uniqueID() uniqueID}. */
     public static int nuniqueID(long struct) { return memGetInt(struct + RMTProperty.UNIQUEID); }
 
     /** Unsafe version of {@link #initialised(boolean) initialised}. */
@@ -441,12 +422,16 @@ public class RMTProperty extends Struct<RMTProperty> implements NativeResource {
     public static void nprevValueFrame(long struct, int value) { memPutInt(struct + RMTProperty.PREVVALUEFRAME, value); }
     /** Unsafe version of {@link #name(ByteBuffer) name}. */
     public static void nname(long struct, ByteBuffer value) {
-        if (CHECKS) { checkNT1(value); }
+        if (CHECKS) {
+            checkNT1(value);
+        }
         memPutAddress(struct + RMTProperty.NAME, memAddress(value));
     }
     /** Unsafe version of {@link #description(ByteBuffer) description}. */
     public static void ndescription(long struct, ByteBuffer value) {
-        if (CHECKS) { checkNT1(value); }
+        if (CHECKS) {
+            checkNT1(value);
+        }
         memPutAddress(struct + RMTProperty.DESCRIPTION, memAddress(value));
     }
     /** Unsafe version of {@link #defaultValue(RMTPropertyValue) defaultValue}. */
@@ -518,59 +503,41 @@ public class RMTProperty extends Struct<RMTProperty> implements NativeResource {
         }
 
         /** @return the value of the {@code initialised} field. */
-        @NativeType("rmtBool")
-        public boolean initialised() { return RMTProperty.ninitialised(address()) != 0; }
+        public @NativeType("rmtBool") boolean initialised() { return RMTProperty.ninitialised(address()) != 0; }
         /** @return the value of the {@code type} field. */
-        @NativeType("rmtPropertyType")
-        public int type() { return RMTProperty.ntype(address()); }
+        public @NativeType("rmtPropertyType") int type() { return RMTProperty.ntype(address()); }
         /** @return the value of the {@code flags} field. */
-        @NativeType("rmtPropertyFlags")
-        public int flags() { return RMTProperty.nflags(address()); }
+        public @NativeType("rmtPropertyFlags") int flags() { return RMTProperty.nflags(address()); }
         /** @return a {@link RMTPropertyValue} view of the {@code value} field. */
-        @NativeType("rmtPropertyValue")
-        public RMTPropertyValue value() { return RMTProperty.nvalue(address()); }
+        public @NativeType("rmtPropertyValue") RMTPropertyValue value() { return RMTProperty.nvalue(address()); }
         /** @return a {@link RMTPropertyValue} view of the {@code lastFrameValue} field. */
-        @NativeType("rmtPropertyValue")
-        public RMTPropertyValue lastFrameValue() { return RMTProperty.nlastFrameValue(address()); }
+        public @NativeType("rmtPropertyValue") RMTPropertyValue lastFrameValue() { return RMTProperty.nlastFrameValue(address()); }
         /** @return a {@link RMTPropertyValue} view of the {@code prevValue} field. */
-        @NativeType("rmtPropertyValue")
-        public RMTPropertyValue prevValue() { return RMTProperty.nprevValue(address()); }
+        public @NativeType("rmtPropertyValue") RMTPropertyValue prevValue() { return RMTProperty.nprevValue(address()); }
         /** @return the value of the {@code prevValueFrame} field. */
-        @NativeType("rmtU32")
-        public int prevValueFrame() { return RMTProperty.nprevValueFrame(address()); }
+        public @NativeType("rmtU32") int prevValueFrame() { return RMTProperty.nprevValueFrame(address()); }
         /** @return a {@link ByteBuffer} view of the null-terminated string pointed to by the {@code name} field. */
-        @NativeType("char const *")
-        public ByteBuffer name() { return RMTProperty.nname(address()); }
+        public @NativeType("char const *") ByteBuffer name() { return RMTProperty.nname(address()); }
         /** @return the null-terminated string pointed to by the {@code name} field. */
-        @NativeType("char const *")
-        public String nameString() { return RMTProperty.nnameString(address()); }
+        public @NativeType("char const *") String nameString() { return RMTProperty.nnameString(address()); }
         /** @return a {@link ByteBuffer} view of the null-terminated string pointed to by the {@code description} field. */
-        @NativeType("char const *")
-        public ByteBuffer description() { return RMTProperty.ndescription(address()); }
+        public @NativeType("char const *") ByteBuffer description() { return RMTProperty.ndescription(address()); }
         /** @return the null-terminated string pointed to by the {@code description} field. */
-        @NativeType("char const *")
-        public String descriptionString() { return RMTProperty.ndescriptionString(address()); }
+        public @NativeType("char const *") String descriptionString() { return RMTProperty.ndescriptionString(address()); }
         /** @return a {@link RMTPropertyValue} view of the {@code defaultValue} field. */
-        @NativeType("rmtPropertyValue")
-        public RMTPropertyValue defaultValue() { return RMTProperty.ndefaultValue(address()); }
+        public @NativeType("rmtPropertyValue") RMTPropertyValue defaultValue() { return RMTProperty.ndefaultValue(address()); }
         /** @return a {@link RMTProperty} view of the struct pointed to by the {@code parent} field. */
-        @NativeType("rmtProperty *")
-        public @Nullable RMTProperty parent() { return RMTProperty.nparent(address()); }
+        public @Nullable @NativeType("rmtProperty *") RMTProperty parent() { return RMTProperty.nparent(address()); }
         /** @return a {@link RMTProperty} view of the struct pointed to by the {@code firstChild} field. */
-        @NativeType("rmtProperty *")
-        public @Nullable RMTProperty firstChild() { return RMTProperty.nfirstChild(address()); }
+        public @Nullable @NativeType("rmtProperty *") RMTProperty firstChild() { return RMTProperty.nfirstChild(address()); }
         /** @return a {@link RMTProperty} view of the struct pointed to by the {@code lastChild} field. */
-        @NativeType("rmtProperty *")
-        public @Nullable RMTProperty lastChild() { return RMTProperty.nlastChild(address()); }
+        public @Nullable @NativeType("rmtProperty *") RMTProperty lastChild() { return RMTProperty.nlastChild(address()); }
         /** @return a {@link RMTProperty} view of the struct pointed to by the {@code nextSibling} field. */
-        @NativeType("rmtProperty *")
-        public @Nullable RMTProperty nextSibling() { return RMTProperty.nnextSibling(address()); }
+        public @Nullable @NativeType("rmtProperty *") RMTProperty nextSibling() { return RMTProperty.nnextSibling(address()); }
         /** @return the value of the {@code nameHash} field. */
-        @NativeType("rmtU32")
-        public int nameHash() { return RMTProperty.nnameHash(address()); }
+        public @NativeType("rmtU32") int nameHash() { return RMTProperty.nnameHash(address()); }
         /** @return the value of the {@code uniqueID} field. */
-        @NativeType("rmtU32")
-        public int uniqueID() { return RMTProperty.nuniqueID(address()); }
+        public @NativeType("rmtU32") int uniqueID() { return RMTProperty.nuniqueID(address()); }
 
         /** Sets the specified value to the {@code initialised} field. */
         public RMTProperty.Buffer initialised(@NativeType("rmtBool") boolean value) { RMTProperty.ninitialised(address(), value ? 1 : 0); return this; }

@@ -13,7 +13,6 @@ import org.lwjgl.*;
 import org.lwjgl.system.*;
 
 import static org.lwjgl.system.MemoryUtil.*;
-import static org.lwjgl.system.MemoryStack.*;
 
 /**
  * <pre>{@code
@@ -38,7 +37,7 @@ public class VkPhysicalDeviceVideoDecodeVP9FeaturesKHR extends Struct<VkPhysical
         VIDEODECODEVP9;
 
     static {
-        Layout layout = __struct(
+        var layout = __struct(
             __member(4),
             __member(POINTER_SIZE),
             __member(4)
@@ -68,21 +67,19 @@ public class VkPhysicalDeviceVideoDecodeVP9FeaturesKHR extends Struct<VkPhysical
      * <p>The created instance holds a strong reference to the container object.</p>
      */
     public VkPhysicalDeviceVideoDecodeVP9FeaturesKHR(ByteBuffer container) {
-        super(memAddress(container), __checkContainer(container, SIZEOF));
+        __checkContainer(container, SIZEOF);
+        super(memAddress(container), container);
     }
 
     @Override
     public int sizeof() { return SIZEOF; }
 
     /** @return the value of the {@code sType} field. */
-    @NativeType("VkStructureType")
-    public int sType() { return nsType(address()); }
+    public @NativeType("VkStructureType") int sType() { return nsType(address()); }
     /** @return the value of the {@code pNext} field. */
-    @NativeType("void *")
-    public long pNext() { return npNext(address()); }
+    public @NativeType("void *") long pNext() { return npNext(address()); }
     /** @return the value of the {@code videoDecodeVP9} field. */
-    @NativeType("VkBool32")
-    public boolean videoDecodeVP9() { return nvideoDecodeVP9(address()) != 0; }
+    public @NativeType("VkBool32") boolean videoDecodeVP9() { return nvideoDecodeVP9(address()) != 0; }
 
     /** Sets the specified value to the {@code sType} field. */
     public VkPhysicalDeviceVideoDecodeVP9FeaturesKHR sType(@NativeType("VkStructureType") int value) { nsType(address(), value); return this; }
@@ -102,7 +99,6 @@ public class VkPhysicalDeviceVideoDecodeVP9FeaturesKHR extends Struct<VkPhysical
         sType(sType);
         pNext(pNext);
         videoDecodeVP9(videoDecodeVP9);
-
         return this;
     }
 
@@ -132,7 +128,7 @@ public class VkPhysicalDeviceVideoDecodeVP9FeaturesKHR extends Struct<VkPhysical
 
     /** Returns a new {@code VkPhysicalDeviceVideoDecodeVP9FeaturesKHR} instance allocated with {@link BufferUtils}. */
     public static VkPhysicalDeviceVideoDecodeVP9FeaturesKHR create() {
-        ByteBuffer container = BufferUtils.createByteBuffer(SIZEOF);
+        var container = BufferUtils.createByteBuffer(SIZEOF);
         return new VkPhysicalDeviceVideoDecodeVP9FeaturesKHR(memAddress(container), container);
     }
 
@@ -170,7 +166,7 @@ public class VkPhysicalDeviceVideoDecodeVP9FeaturesKHR extends Struct<VkPhysical
      * @param capacity the buffer capacity
      */
     public static VkPhysicalDeviceVideoDecodeVP9FeaturesKHR.Buffer create(int capacity) {
-        ByteBuffer container = __create(capacity, SIZEOF);
+        var container = __create(capacity, SIZEOF);
         return new Buffer(memAddress(container), container, -1, 0, capacity, capacity);
     }
 
@@ -229,11 +225,11 @@ public class VkPhysicalDeviceVideoDecodeVP9FeaturesKHR extends Struct<VkPhysical
 
     // -----------------------------------
 
-    /** Unsafe version of {@link #sType}. */
+    /** Unsafe version of {@link #sType() sType}. */
     public static int nsType(long struct) { return memGetInt(struct + VkPhysicalDeviceVideoDecodeVP9FeaturesKHR.STYPE); }
-    /** Unsafe version of {@link #pNext}. */
+    /** Unsafe version of {@link #pNext() pNext}. */
     public static long npNext(long struct) { return memGetAddress(struct + VkPhysicalDeviceVideoDecodeVP9FeaturesKHR.PNEXT); }
-    /** Unsafe version of {@link #videoDecodeVP9}. */
+    /** Unsafe version of {@link #videoDecodeVP9() videoDecodeVP9}. */
     public static int nvideoDecodeVP9(long struct) { return memGetInt(struct + VkPhysicalDeviceVideoDecodeVP9FeaturesKHR.VIDEODECODEVP9); }
 
     /** Unsafe version of {@link #sType(int) sType}. */
@@ -287,14 +283,11 @@ public class VkPhysicalDeviceVideoDecodeVP9FeaturesKHR extends Struct<VkPhysical
         }
 
         /** @return the value of the {@code sType} field. */
-        @NativeType("VkStructureType")
-        public int sType() { return VkPhysicalDeviceVideoDecodeVP9FeaturesKHR.nsType(address()); }
+        public @NativeType("VkStructureType") int sType() { return VkPhysicalDeviceVideoDecodeVP9FeaturesKHR.nsType(address()); }
         /** @return the value of the {@code pNext} field. */
-        @NativeType("void *")
-        public long pNext() { return VkPhysicalDeviceVideoDecodeVP9FeaturesKHR.npNext(address()); }
+        public @NativeType("void *") long pNext() { return VkPhysicalDeviceVideoDecodeVP9FeaturesKHR.npNext(address()); }
         /** @return the value of the {@code videoDecodeVP9} field. */
-        @NativeType("VkBool32")
-        public boolean videoDecodeVP9() { return VkPhysicalDeviceVideoDecodeVP9FeaturesKHR.nvideoDecodeVP9(address()) != 0; }
+        public @NativeType("VkBool32") boolean videoDecodeVP9() { return VkPhysicalDeviceVideoDecodeVP9FeaturesKHR.nvideoDecodeVP9(address()) != 0; }
 
         /** Sets the specified value to the {@code sType} field. */
         public VkPhysicalDeviceVideoDecodeVP9FeaturesKHR.Buffer sType(@NativeType("VkStructureType") int value) { VkPhysicalDeviceVideoDecodeVP9FeaturesKHR.nsType(address(), value); return this; }

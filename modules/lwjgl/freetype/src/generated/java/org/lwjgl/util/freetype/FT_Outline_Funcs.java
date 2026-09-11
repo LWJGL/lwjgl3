@@ -13,15 +13,14 @@ import org.lwjgl.*;
 import org.lwjgl.system.*;
 
 import static org.lwjgl.system.MemoryUtil.*;
-import static org.lwjgl.system.MemoryStack.*;
 
 /**
  * <pre><code>
  * struct FT_Outline_Funcs {
- *     {@link FT_Outline_MoveToFuncI FT_Outline_MoveToFunc} move_to;
- *     {@link FT_Outline_LineToFuncI FT_Outline_LineToFunc} line_to;
- *     {@link FT_Outline_ConicToFuncI FT_Outline_ConicToFunc} conic_to;
- *     {@link FT_Outline_CubicToFuncI FT_Outline_CubicToFunc} cubic_to;
+ *     {@link FT_Outline_MoveToFunc FT_Outline_MoveToFunc} move_to;
+ *     {@link FT_Outline_LineToFunc FT_Outline_LineToFunc} line_to;
+ *     {@link FT_Outline_ConicToFunc FT_Outline_ConicToFunc} conic_to;
+ *     {@link FT_Outline_CubicToFunc FT_Outline_CubicToFunc} cubic_to;
  *     int shift;
  *     FT_Pos delta;
  * }</code></pre>
@@ -44,12 +43,12 @@ public class FT_Outline_Funcs extends Struct<FT_Outline_Funcs> implements Native
         DELTA;
 
     static {
-        java.util.Objects.requireNonNull(FT_Outline_MoveToFuncI.DESCRIPTOR);
-        java.util.Objects.requireNonNull(FT_Outline_LineToFuncI.DESCRIPTOR);
-        java.util.Objects.requireNonNull(FT_Outline_ConicToFuncI.DESCRIPTOR);
-        java.util.Objects.requireNonNull(FT_Outline_CubicToFuncI.DESCRIPTOR);
+        java.util.Objects.requireNonNull(FT_Outline_MoveToFunc.$);
+        java.util.Objects.requireNonNull(FT_Outline_LineToFunc.$);
+        java.util.Objects.requireNonNull(FT_Outline_ConicToFunc.$);
+        java.util.Objects.requireNonNull(FT_Outline_CubicToFunc.$);
 
-        Layout layout = __struct(
+        var layout = __struct(
             __member(POINTER_SIZE),
             __member(POINTER_SIZE),
             __member(POINTER_SIZE),
@@ -85,7 +84,8 @@ public class FT_Outline_Funcs extends Struct<FT_Outline_Funcs> implements Native
      * <p>The created instance holds a strong reference to the container object.</p>
      */
     public FT_Outline_Funcs(ByteBuffer container) {
-        super(memAddress(container), __checkContainer(container, SIZEOF));
+        __checkContainer(container, SIZEOF);
+        super(memAddress(container), container);
     }
 
     @Override
@@ -102,17 +102,16 @@ public class FT_Outline_Funcs extends Struct<FT_Outline_Funcs> implements Native
     /** @return the value of the {@code shift} field. */
     public int shift() { return nshift(address()); }
     /** @return the value of the {@code delta} field. */
-    @NativeType("FT_Pos")
-    public long delta() { return ndelta(address()); }
+    public @NativeType("FT_Pos") long delta() { return ndelta(address()); }
 
     /** Sets the specified value to the {@code move_to} field. */
-    public FT_Outline_Funcs move_to(@Nullable @NativeType("FT_Outline_MoveToFunc") FT_Outline_MoveToFuncI value) { nmove_to(address(), value); return this; }
+    public FT_Outline_Funcs move_to(@Nullable FT_Outline_MoveToFunc value) { nmove_to(address(), value); return this; }
     /** Sets the specified value to the {@code line_to} field. */
-    public FT_Outline_Funcs line_to(@Nullable @NativeType("FT_Outline_LineToFunc") FT_Outline_LineToFuncI value) { nline_to(address(), value); return this; }
+    public FT_Outline_Funcs line_to(@Nullable FT_Outline_LineToFunc value) { nline_to(address(), value); return this; }
     /** Sets the specified value to the {@code conic_to} field. */
-    public FT_Outline_Funcs conic_to(@Nullable @NativeType("FT_Outline_ConicToFunc") FT_Outline_ConicToFuncI value) { nconic_to(address(), value); return this; }
+    public FT_Outline_Funcs conic_to(@Nullable FT_Outline_ConicToFunc value) { nconic_to(address(), value); return this; }
     /** Sets the specified value to the {@code cubic_to} field. */
-    public FT_Outline_Funcs cubic_to(@Nullable @NativeType("FT_Outline_CubicToFunc") FT_Outline_CubicToFuncI value) { ncubic_to(address(), value); return this; }
+    public FT_Outline_Funcs cubic_to(@Nullable FT_Outline_CubicToFunc value) { ncubic_to(address(), value); return this; }
     /** Sets the specified value to the {@code shift} field. */
     public FT_Outline_Funcs shift(int value) { nshift(address(), value); return this; }
     /** Sets the specified value to the {@code delta} field. */
@@ -120,10 +119,10 @@ public class FT_Outline_Funcs extends Struct<FT_Outline_Funcs> implements Native
 
     /** Initializes this struct with the specified values. */
     public FT_Outline_Funcs set(
-        FT_Outline_MoveToFuncI move_to,
-        FT_Outline_LineToFuncI line_to,
-        FT_Outline_ConicToFuncI conic_to,
-        FT_Outline_CubicToFuncI cubic_to,
+        @Nullable FT_Outline_MoveToFunc move_to,
+        @Nullable FT_Outline_LineToFunc line_to,
+        @Nullable FT_Outline_ConicToFunc conic_to,
+        @Nullable FT_Outline_CubicToFunc cubic_to,
         int shift,
         long delta
     ) {
@@ -133,7 +132,6 @@ public class FT_Outline_Funcs extends Struct<FT_Outline_Funcs> implements Native
         cubic_to(cubic_to);
         shift(shift);
         delta(delta);
-
         return this;
     }
 
@@ -163,7 +161,7 @@ public class FT_Outline_Funcs extends Struct<FT_Outline_Funcs> implements Native
 
     /** Returns a new {@code FT_Outline_Funcs} instance allocated with {@link BufferUtils}. */
     public static FT_Outline_Funcs create() {
-        ByteBuffer container = BufferUtils.createByteBuffer(SIZEOF);
+        var container = BufferUtils.createByteBuffer(SIZEOF);
         return new FT_Outline_Funcs(memAddress(container), container);
     }
 
@@ -201,7 +199,7 @@ public class FT_Outline_Funcs extends Struct<FT_Outline_Funcs> implements Native
      * @param capacity the buffer capacity
      */
     public static FT_Outline_Funcs.Buffer create(int capacity) {
-        ByteBuffer container = __create(capacity, SIZEOF);
+        var container = __create(capacity, SIZEOF);
         return new Buffer(memAddress(container), container, -1, 0, capacity, capacity);
     }
 
@@ -260,27 +258,27 @@ public class FT_Outline_Funcs extends Struct<FT_Outline_Funcs> implements Native
 
     // -----------------------------------
 
-    /** Unsafe version of {@link #move_to}. */
+    /** Unsafe version of {@link #move_to() move_to}. */
     public static @Nullable FT_Outline_MoveToFunc nmove_to(long struct) { return FT_Outline_MoveToFunc.createSafe(memGetAddress(struct + FT_Outline_Funcs.MOVE_TO)); }
-    /** Unsafe version of {@link #line_to}. */
+    /** Unsafe version of {@link #line_to() line_to}. */
     public static @Nullable FT_Outline_LineToFunc nline_to(long struct) { return FT_Outline_LineToFunc.createSafe(memGetAddress(struct + FT_Outline_Funcs.LINE_TO)); }
-    /** Unsafe version of {@link #conic_to}. */
+    /** Unsafe version of {@link #conic_to() conic_to}. */
     public static @Nullable FT_Outline_ConicToFunc nconic_to(long struct) { return FT_Outline_ConicToFunc.createSafe(memGetAddress(struct + FT_Outline_Funcs.CONIC_TO)); }
-    /** Unsafe version of {@link #cubic_to}. */
+    /** Unsafe version of {@link #cubic_to() cubic_to}. */
     public static @Nullable FT_Outline_CubicToFunc ncubic_to(long struct) { return FT_Outline_CubicToFunc.createSafe(memGetAddress(struct + FT_Outline_Funcs.CUBIC_TO)); }
-    /** Unsafe version of {@link #shift}. */
+    /** Unsafe version of {@link #shift() shift}. */
     public static int nshift(long struct) { return memGetInt(struct + FT_Outline_Funcs.SHIFT); }
-    /** Unsafe version of {@link #delta}. */
+    /** Unsafe version of {@link #delta() delta}. */
     public static long ndelta(long struct) { return memGetCLong(struct + FT_Outline_Funcs.DELTA); }
 
-    /** Unsafe version of {@link #move_to(FT_Outline_MoveToFuncI) move_to}. */
-    public static void nmove_to(long struct, @Nullable FT_Outline_MoveToFuncI value) { memPutAddress(struct + FT_Outline_Funcs.MOVE_TO, memAddressSafe(value)); }
-    /** Unsafe version of {@link #line_to(FT_Outline_LineToFuncI) line_to}. */
-    public static void nline_to(long struct, @Nullable FT_Outline_LineToFuncI value) { memPutAddress(struct + FT_Outline_Funcs.LINE_TO, memAddressSafe(value)); }
-    /** Unsafe version of {@link #conic_to(FT_Outline_ConicToFuncI) conic_to}. */
-    public static void nconic_to(long struct, @Nullable FT_Outline_ConicToFuncI value) { memPutAddress(struct + FT_Outline_Funcs.CONIC_TO, memAddressSafe(value)); }
-    /** Unsafe version of {@link #cubic_to(FT_Outline_CubicToFuncI) cubic_to}. */
-    public static void ncubic_to(long struct, @Nullable FT_Outline_CubicToFuncI value) { memPutAddress(struct + FT_Outline_Funcs.CUBIC_TO, memAddressSafe(value)); }
+    /** Unsafe version of {@link #move_to(FT_Outline_MoveToFunc) move_to}. */
+    public static void nmove_to(long struct, @Nullable FT_Outline_MoveToFunc value) { memPutAddress(struct + FT_Outline_Funcs.MOVE_TO, memAddressSafe(value)); }
+    /** Unsafe version of {@link #line_to(FT_Outline_LineToFunc) line_to}. */
+    public static void nline_to(long struct, @Nullable FT_Outline_LineToFunc value) { memPutAddress(struct + FT_Outline_Funcs.LINE_TO, memAddressSafe(value)); }
+    /** Unsafe version of {@link #conic_to(FT_Outline_ConicToFunc) conic_to}. */
+    public static void nconic_to(long struct, @Nullable FT_Outline_ConicToFunc value) { memPutAddress(struct + FT_Outline_Funcs.CONIC_TO, memAddressSafe(value)); }
+    /** Unsafe version of {@link #cubic_to(FT_Outline_CubicToFunc) cubic_to}. */
+    public static void ncubic_to(long struct, @Nullable FT_Outline_CubicToFunc value) { memPutAddress(struct + FT_Outline_Funcs.CUBIC_TO, memAddressSafe(value)); }
     /** Unsafe version of {@link #shift(int) shift}. */
     public static void nshift(long struct, int value) { memPutInt(struct + FT_Outline_Funcs.SHIFT, value); }
     /** Unsafe version of {@link #delta(long) delta}. */
@@ -340,17 +338,16 @@ public class FT_Outline_Funcs extends Struct<FT_Outline_Funcs> implements Native
         /** @return the value of the {@code shift} field. */
         public int shift() { return FT_Outline_Funcs.nshift(address()); }
         /** @return the value of the {@code delta} field. */
-        @NativeType("FT_Pos")
-        public long delta() { return FT_Outline_Funcs.ndelta(address()); }
+        public @NativeType("FT_Pos") long delta() { return FT_Outline_Funcs.ndelta(address()); }
 
         /** Sets the specified value to the {@code move_to} field. */
-        public FT_Outline_Funcs.Buffer move_to(@Nullable @NativeType("FT_Outline_MoveToFunc") FT_Outline_MoveToFuncI value) { FT_Outline_Funcs.nmove_to(address(), value); return this; }
+        public FT_Outline_Funcs.Buffer move_to(@Nullable FT_Outline_MoveToFunc value) { FT_Outline_Funcs.nmove_to(address(), value); return this; }
         /** Sets the specified value to the {@code line_to} field. */
-        public FT_Outline_Funcs.Buffer line_to(@Nullable @NativeType("FT_Outline_LineToFunc") FT_Outline_LineToFuncI value) { FT_Outline_Funcs.nline_to(address(), value); return this; }
+        public FT_Outline_Funcs.Buffer line_to(@Nullable FT_Outline_LineToFunc value) { FT_Outline_Funcs.nline_to(address(), value); return this; }
         /** Sets the specified value to the {@code conic_to} field. */
-        public FT_Outline_Funcs.Buffer conic_to(@Nullable @NativeType("FT_Outline_ConicToFunc") FT_Outline_ConicToFuncI value) { FT_Outline_Funcs.nconic_to(address(), value); return this; }
+        public FT_Outline_Funcs.Buffer conic_to(@Nullable FT_Outline_ConicToFunc value) { FT_Outline_Funcs.nconic_to(address(), value); return this; }
         /** Sets the specified value to the {@code cubic_to} field. */
-        public FT_Outline_Funcs.Buffer cubic_to(@Nullable @NativeType("FT_Outline_CubicToFunc") FT_Outline_CubicToFuncI value) { FT_Outline_Funcs.ncubic_to(address(), value); return this; }
+        public FT_Outline_Funcs.Buffer cubic_to(@Nullable FT_Outline_CubicToFunc value) { FT_Outline_Funcs.ncubic_to(address(), value); return this; }
         /** Sets the specified value to the {@code shift} field. */
         public FT_Outline_Funcs.Buffer shift(int value) { FT_Outline_Funcs.nshift(address(), value); return this; }
         /** Sets the specified value to the {@code delta} field. */

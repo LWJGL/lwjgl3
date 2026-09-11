@@ -13,7 +13,6 @@ import org.lwjgl.*;
 import org.lwjgl.system.*;
 
 import static org.lwjgl.system.MemoryUtil.*;
-import static org.lwjgl.system.MemoryStack.*;
 
 /**
  * <pre>{@code
@@ -41,7 +40,7 @@ public class AIQuaternion extends Struct<AIQuaternion> implements NativeResource
         Z;
 
     static {
-        Layout layout = __struct(
+        var layout = __struct(
             __member(4),
             __member(4),
             __member(4),
@@ -73,7 +72,8 @@ public class AIQuaternion extends Struct<AIQuaternion> implements NativeResource
      * <p>The created instance holds a strong reference to the container object.</p>
      */
     public AIQuaternion(ByteBuffer container) {
-        super(memAddress(container), __checkContainer(container, SIZEOF));
+        __checkContainer(container, SIZEOF);
+        super(memAddress(container), container);
     }
 
     @Override
@@ -108,7 +108,6 @@ public class AIQuaternion extends Struct<AIQuaternion> implements NativeResource
         x(x);
         y(y);
         z(z);
-
         return this;
     }
 
@@ -138,7 +137,7 @@ public class AIQuaternion extends Struct<AIQuaternion> implements NativeResource
 
     /** Returns a new {@code AIQuaternion} instance allocated with {@link BufferUtils}. */
     public static AIQuaternion create() {
-        ByteBuffer container = BufferUtils.createByteBuffer(SIZEOF);
+        var container = BufferUtils.createByteBuffer(SIZEOF);
         return new AIQuaternion(memAddress(container), container);
     }
 
@@ -176,7 +175,7 @@ public class AIQuaternion extends Struct<AIQuaternion> implements NativeResource
      * @param capacity the buffer capacity
      */
     public static AIQuaternion.Buffer create(int capacity) {
-        ByteBuffer container = __create(capacity, SIZEOF);
+        var container = __create(capacity, SIZEOF);
         return new Buffer(memAddress(container), container, -1, 0, capacity, capacity);
     }
 
@@ -235,13 +234,13 @@ public class AIQuaternion extends Struct<AIQuaternion> implements NativeResource
 
     // -----------------------------------
 
-    /** Unsafe version of {@link #w}. */
+    /** Unsafe version of {@link #w() w}. */
     public static float nw(long struct) { return memGetFloat(struct + AIQuaternion.W); }
-    /** Unsafe version of {@link #x}. */
+    /** Unsafe version of {@link #x() x}. */
     public static float nx(long struct) { return memGetFloat(struct + AIQuaternion.X); }
-    /** Unsafe version of {@link #y}. */
+    /** Unsafe version of {@link #y() y}. */
     public static float ny(long struct) { return memGetFloat(struct + AIQuaternion.Y); }
-    /** Unsafe version of {@link #z}. */
+    /** Unsafe version of {@link #z() z}. */
     public static float nz(long struct) { return memGetFloat(struct + AIQuaternion.Z); }
 
     /** Unsafe version of {@link #w(float) w}. */

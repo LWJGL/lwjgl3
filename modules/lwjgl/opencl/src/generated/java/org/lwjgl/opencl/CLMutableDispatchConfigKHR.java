@@ -14,7 +14,6 @@ import org.lwjgl.system.*;
 
 import static org.lwjgl.system.Checks.*;
 import static org.lwjgl.system.MemoryUtil.*;
-import static org.lwjgl.system.MemoryStack.*;
 
 /**
  * <pre><code>
@@ -56,7 +55,7 @@ public class CLMutableDispatchConfigKHR extends Struct<CLMutableDispatchConfigKH
         LOCAL_WORK_SIZE;
 
     static {
-        Layout layout = __struct(
+        var layout = __struct(
             __member(POINTER_SIZE),
             __member(4),
             __member(4),
@@ -102,45 +101,35 @@ public class CLMutableDispatchConfigKHR extends Struct<CLMutableDispatchConfigKH
      * <p>The created instance holds a strong reference to the container object.</p>
      */
     public CLMutableDispatchConfigKHR(ByteBuffer container) {
-        super(memAddress(container), __checkContainer(container, SIZEOF));
+        __checkContainer(container, SIZEOF);
+        super(memAddress(container), container);
     }
 
     @Override
     public int sizeof() { return SIZEOF; }
 
     /** @return the value of the {@code command} field. */
-    @NativeType("cl_mutable_command_khr")
-    public long command() { return ncommand(address()); }
+    public @NativeType("cl_mutable_command_khr") long command() { return ncommand(address()); }
     /** @return the value of the {@code num_args} field. */
-    @NativeType("cl_uint")
-    public int num_args() { return nnum_args(address()); }
+    public @NativeType("cl_uint") int num_args() { return nnum_args(address()); }
     /** @return the value of the {@code num_svm_args} field. */
-    @NativeType("cl_uint")
-    public int num_svm_args() { return nnum_svm_args(address()); }
+    public @NativeType("cl_uint") int num_svm_args() { return nnum_svm_args(address()); }
     /** @return the value of the {@code num_exec_infos} field. */
-    @NativeType("cl_uint")
-    public int num_exec_infos() { return nnum_exec_infos(address()); }
+    public @NativeType("cl_uint") int num_exec_infos() { return nnum_exec_infos(address()); }
     /** @return the value of the {@code work_dim} field. */
-    @NativeType("cl_uint")
-    public int work_dim() { return nwork_dim(address()); }
+    public @NativeType("cl_uint") int work_dim() { return nwork_dim(address()); }
     /** @return a {@link CLMutableDispatchArgKHR.Buffer} view of the struct array pointed to by the {@code arg_list} field. */
-    @NativeType("cl_mutable_dispatch_arg_khr const *")
-    public CLMutableDispatchArgKHR.@Nullable Buffer arg_list() { return narg_list(address()); }
+    public @NativeType("cl_mutable_dispatch_arg_khr const *") CLMutableDispatchArgKHR.@Nullable Buffer arg_list() { return narg_list(address()); }
     /** @return a {@link CLMutableDispatchArgKHR.Buffer} view of the struct array pointed to by the {@code arg_svm_list} field. */
-    @NativeType("cl_mutable_dispatch_arg_khr const *")
-    public CLMutableDispatchArgKHR.@Nullable Buffer arg_svm_list() { return narg_svm_list(address()); }
+    public @NativeType("cl_mutable_dispatch_arg_khr const *") CLMutableDispatchArgKHR.@Nullable Buffer arg_svm_list() { return narg_svm_list(address()); }
     /** @return a {@link CLMutableDispatchExecInfoKHR.Buffer} view of the struct array pointed to by the {@code exec_info_list} field. */
-    @NativeType("cl_mutable_dispatch_exec_info_khr const *")
-    public CLMutableDispatchExecInfoKHR.@Nullable Buffer exec_info_list() { return nexec_info_list(address()); }
+    public @NativeType("cl_mutable_dispatch_exec_info_khr const *") CLMutableDispatchExecInfoKHR.@Nullable Buffer exec_info_list() { return nexec_info_list(address()); }
     /** @return a {@link PointerBuffer} view of the data pointed to by the {@code global_work_offset} field. */
-    @NativeType("size_t const *")
-    public @Nullable PointerBuffer global_work_offset() { return nglobal_work_offset(address()); }
+    public @Nullable @NativeType("size_t const *") PointerBuffer global_work_offset() { return nglobal_work_offset(address()); }
     /** @return a {@link PointerBuffer} view of the data pointed to by the {@code global_work_size} field. */
-    @NativeType("size_t const *")
-    public @Nullable PointerBuffer global_work_size() { return nglobal_work_size(address()); }
+    public @Nullable @NativeType("size_t const *") PointerBuffer global_work_size() { return nglobal_work_size(address()); }
     /** @return a {@link PointerBuffer} view of the data pointed to by the {@code local_work_size} field. */
-    @NativeType("size_t const *")
-    public @Nullable PointerBuffer local_work_size() { return nlocal_work_size(address()); }
+    public @Nullable @NativeType("size_t const *") PointerBuffer local_work_size() { return nlocal_work_size(address()); }
 
     /** Sets the specified value to the {@code command} field. */
     public CLMutableDispatchConfigKHR command(@NativeType("cl_mutable_command_khr") long value) { ncommand(address(), value); return this; }
@@ -190,7 +179,6 @@ public class CLMutableDispatchConfigKHR extends Struct<CLMutableDispatchConfigKH
         global_work_offset(global_work_offset);
         global_work_size(global_work_size);
         local_work_size(local_work_size);
-
         return this;
     }
 
@@ -220,7 +208,7 @@ public class CLMutableDispatchConfigKHR extends Struct<CLMutableDispatchConfigKH
 
     /** Returns a new {@code CLMutableDispatchConfigKHR} instance allocated with {@link BufferUtils}. */
     public static CLMutableDispatchConfigKHR create() {
-        ByteBuffer container = BufferUtils.createByteBuffer(SIZEOF);
+        var container = BufferUtils.createByteBuffer(SIZEOF);
         return new CLMutableDispatchConfigKHR(memAddress(container), container);
     }
 
@@ -258,7 +246,7 @@ public class CLMutableDispatchConfigKHR extends Struct<CLMutableDispatchConfigKH
      * @param capacity the buffer capacity
      */
     public static CLMutableDispatchConfigKHR.Buffer create(int capacity) {
-        ByteBuffer container = __create(capacity, SIZEOF);
+        var container = __create(capacity, SIZEOF);
         return new Buffer(memAddress(container), container, -1, 0, capacity, capacity);
     }
 
@@ -317,21 +305,21 @@ public class CLMutableDispatchConfigKHR extends Struct<CLMutableDispatchConfigKH
 
     // -----------------------------------
 
-    /** Unsafe version of {@link #command}. */
+    /** Unsafe version of {@link #command() command}. */
     public static long ncommand(long struct) { return memGetAddress(struct + CLMutableDispatchConfigKHR.COMMAND); }
-    /** Unsafe version of {@link #num_args}. */
+    /** Unsafe version of {@link #num_args() num_args}. */
     public static int nnum_args(long struct) { return memGetInt(struct + CLMutableDispatchConfigKHR.NUM_ARGS); }
-    /** Unsafe version of {@link #num_svm_args}. */
+    /** Unsafe version of {@link #num_svm_args() num_svm_args}. */
     public static int nnum_svm_args(long struct) { return memGetInt(struct + CLMutableDispatchConfigKHR.NUM_SVM_ARGS); }
-    /** Unsafe version of {@link #num_exec_infos}. */
+    /** Unsafe version of {@link #num_exec_infos() num_exec_infos}. */
     public static int nnum_exec_infos(long struct) { return memGetInt(struct + CLMutableDispatchConfigKHR.NUM_EXEC_INFOS); }
-    /** Unsafe version of {@link #work_dim}. */
+    /** Unsafe version of {@link #work_dim() work_dim}. */
     public static int nwork_dim(long struct) { return memGetInt(struct + CLMutableDispatchConfigKHR.WORK_DIM); }
-    /** Unsafe version of {@link #arg_list}. */
+    /** Unsafe version of {@link #arg_list() arg_list}. */
     public static CLMutableDispatchArgKHR.@Nullable Buffer narg_list(long struct) { return CLMutableDispatchArgKHR.createSafe(memGetAddress(struct + CLMutableDispatchConfigKHR.ARG_LIST), nnum_args(struct)); }
-    /** Unsafe version of {@link #arg_svm_list}. */
+    /** Unsafe version of {@link #arg_svm_list() arg_svm_list}. */
     public static CLMutableDispatchArgKHR.@Nullable Buffer narg_svm_list(long struct) { return CLMutableDispatchArgKHR.createSafe(memGetAddress(struct + CLMutableDispatchConfigKHR.ARG_SVM_LIST), nnum_svm_args(struct)); }
-    /** Unsafe version of {@link #exec_info_list}. */
+    /** Unsafe version of {@link #exec_info_list() exec_info_list}. */
     public static CLMutableDispatchExecInfoKHR.@Nullable Buffer nexec_info_list(long struct) { return CLMutableDispatchExecInfoKHR.createSafe(memGetAddress(struct + CLMutableDispatchConfigKHR.EXEC_INFO_LIST), nnum_exec_infos(struct)); }
     /** Unsafe version of {@link #global_work_offset() global_work_offset}. */
     public static @Nullable PointerBuffer nglobal_work_offset(long struct) { return memPointerBufferSafe(memGetAddress(struct + CLMutableDispatchConfigKHR.GLOBAL_WORK_OFFSET), nwork_dim(struct)); }
@@ -351,11 +339,20 @@ public class CLMutableDispatchConfigKHR extends Struct<CLMutableDispatchConfigKH
     /** Unsafe version of {@link #work_dim(int) work_dim}. */
     public static void nwork_dim(long struct, int value) { memPutInt(struct + CLMutableDispatchConfigKHR.WORK_DIM, value); }
     /** Unsafe version of {@link #arg_list(CLMutableDispatchArgKHR.Buffer) arg_list}. */
-    public static void narg_list(long struct, CLMutableDispatchArgKHR.@Nullable Buffer value) { memPutAddress(struct + CLMutableDispatchConfigKHR.ARG_LIST, memAddressSafe(value)); nnum_args(struct, value == null ? 0 : value.remaining()); }
+    public static void narg_list(long struct, CLMutableDispatchArgKHR.@Nullable Buffer value) {
+        memPutAddress(struct + CLMutableDispatchConfigKHR.ARG_LIST, memAddressSafe(value));
+        nnum_args(struct, value == null ? 0 : value.remaining());
+    }
     /** Unsafe version of {@link #arg_svm_list(CLMutableDispatchArgKHR.Buffer) arg_svm_list}. */
-    public static void narg_svm_list(long struct, CLMutableDispatchArgKHR.@Nullable Buffer value) { memPutAddress(struct + CLMutableDispatchConfigKHR.ARG_SVM_LIST, memAddressSafe(value)); nnum_svm_args(struct, value == null ? 0 : value.remaining()); }
+    public static void narg_svm_list(long struct, CLMutableDispatchArgKHR.@Nullable Buffer value) {
+        memPutAddress(struct + CLMutableDispatchConfigKHR.ARG_SVM_LIST, memAddressSafe(value));
+        nnum_svm_args(struct, value == null ? 0 : value.remaining());
+    }
     /** Unsafe version of {@link #exec_info_list(CLMutableDispatchExecInfoKHR.Buffer) exec_info_list}. */
-    public static void nexec_info_list(long struct, CLMutableDispatchExecInfoKHR.@Nullable Buffer value) { memPutAddress(struct + CLMutableDispatchConfigKHR.EXEC_INFO_LIST, memAddressSafe(value)); nnum_exec_infos(struct, value == null ? 0 : value.remaining()); }
+    public static void nexec_info_list(long struct, CLMutableDispatchExecInfoKHR.@Nullable Buffer value) {
+        memPutAddress(struct + CLMutableDispatchConfigKHR.EXEC_INFO_LIST, memAddressSafe(value));
+        nnum_exec_infos(struct, value == null ? 0 : value.remaining());
+    }
     /** Unsafe version of {@link #global_work_offset(PointerBuffer) global_work_offset}. */
     public static void nglobal_work_offset(long struct, @Nullable PointerBuffer value) { memPutAddress(struct + CLMutableDispatchConfigKHR.GLOBAL_WORK_OFFSET, memAddressSafe(value)); }
     /** Unsafe version of {@link #global_work_size(PointerBuffer) global_work_size}. */
@@ -416,38 +413,27 @@ public class CLMutableDispatchConfigKHR extends Struct<CLMutableDispatchConfigKH
         }
 
         /** @return the value of the {@code command} field. */
-        @NativeType("cl_mutable_command_khr")
-        public long command() { return CLMutableDispatchConfigKHR.ncommand(address()); }
+        public @NativeType("cl_mutable_command_khr") long command() { return CLMutableDispatchConfigKHR.ncommand(address()); }
         /** @return the value of the {@code num_args} field. */
-        @NativeType("cl_uint")
-        public int num_args() { return CLMutableDispatchConfigKHR.nnum_args(address()); }
+        public @NativeType("cl_uint") int num_args() { return CLMutableDispatchConfigKHR.nnum_args(address()); }
         /** @return the value of the {@code num_svm_args} field. */
-        @NativeType("cl_uint")
-        public int num_svm_args() { return CLMutableDispatchConfigKHR.nnum_svm_args(address()); }
+        public @NativeType("cl_uint") int num_svm_args() { return CLMutableDispatchConfigKHR.nnum_svm_args(address()); }
         /** @return the value of the {@code num_exec_infos} field. */
-        @NativeType("cl_uint")
-        public int num_exec_infos() { return CLMutableDispatchConfigKHR.nnum_exec_infos(address()); }
+        public @NativeType("cl_uint") int num_exec_infos() { return CLMutableDispatchConfigKHR.nnum_exec_infos(address()); }
         /** @return the value of the {@code work_dim} field. */
-        @NativeType("cl_uint")
-        public int work_dim() { return CLMutableDispatchConfigKHR.nwork_dim(address()); }
+        public @NativeType("cl_uint") int work_dim() { return CLMutableDispatchConfigKHR.nwork_dim(address()); }
         /** @return a {@link CLMutableDispatchArgKHR.Buffer} view of the struct array pointed to by the {@code arg_list} field. */
-        @NativeType("cl_mutable_dispatch_arg_khr const *")
-        public CLMutableDispatchArgKHR.@Nullable Buffer arg_list() { return CLMutableDispatchConfigKHR.narg_list(address()); }
+        public @NativeType("cl_mutable_dispatch_arg_khr const *") CLMutableDispatchArgKHR.@Nullable Buffer arg_list() { return CLMutableDispatchConfigKHR.narg_list(address()); }
         /** @return a {@link CLMutableDispatchArgKHR.Buffer} view of the struct array pointed to by the {@code arg_svm_list} field. */
-        @NativeType("cl_mutable_dispatch_arg_khr const *")
-        public CLMutableDispatchArgKHR.@Nullable Buffer arg_svm_list() { return CLMutableDispatchConfigKHR.narg_svm_list(address()); }
+        public @NativeType("cl_mutable_dispatch_arg_khr const *") CLMutableDispatchArgKHR.@Nullable Buffer arg_svm_list() { return CLMutableDispatchConfigKHR.narg_svm_list(address()); }
         /** @return a {@link CLMutableDispatchExecInfoKHR.Buffer} view of the struct array pointed to by the {@code exec_info_list} field. */
-        @NativeType("cl_mutable_dispatch_exec_info_khr const *")
-        public CLMutableDispatchExecInfoKHR.@Nullable Buffer exec_info_list() { return CLMutableDispatchConfigKHR.nexec_info_list(address()); }
+        public @NativeType("cl_mutable_dispatch_exec_info_khr const *") CLMutableDispatchExecInfoKHR.@Nullable Buffer exec_info_list() { return CLMutableDispatchConfigKHR.nexec_info_list(address()); }
         /** @return a {@link PointerBuffer} view of the data pointed to by the {@code global_work_offset} field. */
-        @NativeType("size_t const *")
-        public @Nullable PointerBuffer global_work_offset() { return CLMutableDispatchConfigKHR.nglobal_work_offset(address()); }
+        public @Nullable @NativeType("size_t const *") PointerBuffer global_work_offset() { return CLMutableDispatchConfigKHR.nglobal_work_offset(address()); }
         /** @return a {@link PointerBuffer} view of the data pointed to by the {@code global_work_size} field. */
-        @NativeType("size_t const *")
-        public @Nullable PointerBuffer global_work_size() { return CLMutableDispatchConfigKHR.nglobal_work_size(address()); }
+        public @Nullable @NativeType("size_t const *") PointerBuffer global_work_size() { return CLMutableDispatchConfigKHR.nglobal_work_size(address()); }
         /** @return a {@link PointerBuffer} view of the data pointed to by the {@code local_work_size} field. */
-        @NativeType("size_t const *")
-        public @Nullable PointerBuffer local_work_size() { return CLMutableDispatchConfigKHR.nlocal_work_size(address()); }
+        public @Nullable @NativeType("size_t const *") PointerBuffer local_work_size() { return CLMutableDispatchConfigKHR.nlocal_work_size(address()); }
 
         /** Sets the specified value to the {@code command} field. */
         public CLMutableDispatchConfigKHR.Buffer command(@NativeType("cl_mutable_command_khr") long value) { CLMutableDispatchConfigKHR.ncommand(address(), value); return this; }

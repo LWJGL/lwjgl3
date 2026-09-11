@@ -11,10 +11,12 @@ import java.nio.*;
 
 import org.lwjgl.*;
 import org.lwjgl.system.*;
+import org.lwjgl.system.Struct;
+import org.lwjgl.system.ffm.*;
 
 import static org.lwjgl.system.Checks.*;
 import static org.lwjgl.system.MemoryUtil.*;
-import static org.lwjgl.system.MemoryStack.*;
+import static org.lwjgl.system.ffm.FFM.*;
 
 /**
  * <pre><code>
@@ -70,7 +72,7 @@ public class NkFontConfig extends Struct<NkFontConfig> implements NativeResource
     static {
         NkVec2.createSafe(NULL);
 
-        Layout layout = __struct(
+        var layout = __struct(
             __member(POINTER_SIZE),
             __member(POINTER_SIZE),
             __member(POINTER_SIZE),
@@ -112,6 +114,30 @@ public class NkFontConfig extends Struct<NkFontConfig> implements NativeResource
         P = layout.offsetof(16);
     }
 
+    /** Native layout model for by-value calls. */
+    public interface FFM {}
+
+    /** The FFM binder for this struct. */
+    public static final StructBinder<FFM> $ = ffmStruct(FFM.class, Nuklear.LazyInit.BINDER_CONFIG)
+        .m("next", opaque.p())
+        .m("ttf_blob", opaque.p())
+        .m("ttf_size", uint64_t)
+        .m("ttf_data_owned_by_atlas", bool)
+        .m("merge_mode", bool)
+        .m("pixel_snap", bool)
+        .m("oversample_v", bool)
+        .m("oversample_h", bool)
+        .m("padding", uint8_t.array(3))
+        .m("size", float32)
+        .m("coord_type", uint32_t)
+        .m("spacing", NkVec2.$)
+        .m("range", opaque.p())
+        .m("font", opaque.p())
+        .m("fallback_glyph", uint32_t)
+        .m("n", opaque.p())
+        .m("p", opaque.p())
+        .build();
+
     protected NkFontConfig(long address, @Nullable ByteBuffer container) {
         super(address, container);
     }
@@ -128,65 +154,49 @@ public class NkFontConfig extends Struct<NkFontConfig> implements NativeResource
      * <p>The created instance holds a strong reference to the container object.</p>
      */
     public NkFontConfig(ByteBuffer container) {
-        super(memAddress(container), __checkContainer(container, SIZEOF));
+        __checkContainer(container, SIZEOF);
+        super(memAddress(container), container);
     }
 
     @Override
     public int sizeof() { return SIZEOF; }
 
     /** @return a {@link NkFontConfig} view of the struct pointed to by the {@code next} field. */
-    @NativeType("struct nk_font_config *")
-    public @Nullable NkFontConfig next() { return nnext(address()); }
+    public @Nullable @NativeType("struct nk_font_config *") NkFontConfig next() { return nnext(address()); }
     /** @return a {@link ByteBuffer} view of the data pointed to by the {@code ttf_blob} field. */
-    @NativeType("void *")
-    public @Nullable ByteBuffer ttf_blob() { return nttf_blob(address()); }
+    public @Nullable @NativeType("void *") ByteBuffer ttf_blob() { return nttf_blob(address()); }
     /** @return the value of the {@code ttf_size} field. */
-    @NativeType("nk_size")
-    public long ttf_size() { return nttf_size(address()); }
+    public @NativeType("nk_size") long ttf_size() { return nttf_size(address()); }
     /** @return the value of the {@code ttf_data_owned_by_atlas} field. */
-    @NativeType("unsigned char")
-    public boolean ttf_data_owned_by_atlas() { return nttf_data_owned_by_atlas(address()); }
+    public @NativeType("unsigned char") boolean ttf_data_owned_by_atlas() { return nttf_data_owned_by_atlas(address()); }
     /** @return the value of the {@code merge_mode} field. */
-    @NativeType("unsigned char")
-    public boolean merge_mode() { return nmerge_mode(address()); }
+    public @NativeType("unsigned char") boolean merge_mode() { return nmerge_mode(address()); }
     /** @return the value of the {@code pixel_snap} field. */
-    @NativeType("unsigned char")
-    public boolean pixel_snap() { return npixel_snap(address()); }
+    public @NativeType("unsigned char") boolean pixel_snap() { return npixel_snap(address()); }
     /** @return the value of the {@code oversample_v} field. */
-    @NativeType("unsigned char")
-    public boolean oversample_v() { return noversample_v(address()); }
+    public @NativeType("unsigned char") boolean oversample_v() { return noversample_v(address()); }
     /** @return the value of the {@code oversample_h} field. */
-    @NativeType("unsigned char")
-    public boolean oversample_h() { return noversample_h(address()); }
+    public @NativeType("unsigned char") boolean oversample_h() { return noversample_h(address()); }
     /** @return a {@link ByteBuffer} view of the {@code padding} field. */
-    @NativeType("unsigned char[3]")
-    public ByteBuffer padding() { return npadding(address()); }
+    public @NativeType("unsigned char[3]") ByteBuffer padding() { return npadding(address()); }
     /** @return the value at the specified index of the {@code padding} field. */
-    @NativeType("unsigned char")
-    public byte padding(int index) { return npadding(address(), index); }
+    public @NativeType("unsigned char") byte padding(int index) { return npadding(address(), index); }
     /** @return the value of the {@code size} field. */
     public float size() { return nsize(address()); }
     /** @return the value of the {@code coord_type} field. */
-    @NativeType("enum nk_font_coord_type")
-    public int coord_type() { return ncoord_type(address()); }
+    public @NativeType("enum nk_font_coord_type") int coord_type() { return ncoord_type(address()); }
     /** @return a {@link NkVec2} view of the {@code spacing} field. */
-    @NativeType("struct nk_vec2")
-    public NkVec2 spacing() { return nspacing(address()); }
+    public @NativeType("struct nk_vec2") NkVec2 spacing() { return nspacing(address()); }
     /** @return a {@link IntBuffer} view of the data pointed to by the {@code range} field. */
-    @NativeType("nk_rune const *")
-    public @Nullable IntBuffer range(int capacity) { return nrange(address(), capacity); }
+    public @Nullable @NativeType("nk_rune const *") IntBuffer range(int capacity) { return nrange(address(), capacity); }
     /** @return a {@link NkBakedFont} view of the struct pointed to by the {@code font} field. */
-    @NativeType("struct nk_baked_font *")
-    public @Nullable NkBakedFont font() { return nfont(address()); }
+    public @Nullable @NativeType("struct nk_baked_font *") NkBakedFont font() { return nfont(address()); }
     /** @return the value of the {@code fallback_glyph} field. */
-    @NativeType("nk_rune")
-    public int fallback_glyph() { return nfallback_glyph(address()); }
+    public @NativeType("nk_rune") int fallback_glyph() { return nfallback_glyph(address()); }
     /** @return a {@link NkFontConfig} view of the struct pointed to by the {@code n} field. */
-    @NativeType("struct nk_font_config *")
-    public @Nullable NkFontConfig n() { return nn(address()); }
+    public @Nullable @NativeType("struct nk_font_config *") NkFontConfig n() { return nn(address()); }
     /** @return a {@link NkFontConfig} view of the struct pointed to by the {@code p} field. */
-    @NativeType("struct nk_font_config *")
-    public @Nullable NkFontConfig p() { return np(address()); }
+    public @Nullable @NativeType("struct nk_font_config *") NkFontConfig p() { return np(address()); }
 
     /** Sets the address of the specified {@link NkFontConfig} to the {@code next} field. */
     public NkFontConfig next(@Nullable @NativeType("struct nk_font_config *") NkFontConfig value) { nnext(address(), value); return this; }
@@ -264,7 +274,6 @@ public class NkFontConfig extends Struct<NkFontConfig> implements NativeResource
         fallback_glyph(fallback_glyph);
         n(n);
         p(p);
-
         return this;
     }
 
@@ -294,7 +303,7 @@ public class NkFontConfig extends Struct<NkFontConfig> implements NativeResource
 
     /** Returns a new {@code NkFontConfig} instance allocated with {@link BufferUtils}. */
     public static NkFontConfig create() {
-        ByteBuffer container = BufferUtils.createByteBuffer(SIZEOF);
+        var container = BufferUtils.createByteBuffer(SIZEOF);
         return new NkFontConfig(memAddress(container), container);
     }
 
@@ -332,7 +341,7 @@ public class NkFontConfig extends Struct<NkFontConfig> implements NativeResource
      * @param capacity the buffer capacity
      */
     public static NkFontConfig.Buffer create(int capacity) {
-        ByteBuffer container = __create(capacity, SIZEOF);
+        var container = __create(capacity, SIZEOF);
         return new Buffer(memAddress(container), container, -1, 0, capacity, capacity);
     }
 
@@ -391,49 +400,50 @@ public class NkFontConfig extends Struct<NkFontConfig> implements NativeResource
 
     // -----------------------------------
 
-    /** Unsafe version of {@link #next}. */
+    /** Unsafe version of {@link #next() next}. */
     public static @Nullable NkFontConfig nnext(long struct) { return NkFontConfig.createSafe(memGetAddress(struct + NkFontConfig.NEXT)); }
     /** Unsafe version of {@link #ttf_blob() ttf_blob}. */
     public static @Nullable ByteBuffer nttf_blob(long struct) { return memByteBufferSafe(memGetAddress(struct + NkFontConfig.TTF_BLOB), (int)nttf_size(struct)); }
-    /** Unsafe version of {@link #ttf_size}. */
+    /** Unsafe version of {@link #ttf_size() ttf_size}. */
     public static long nttf_size(long struct) { return memGetAddress(struct + NkFontConfig.TTF_SIZE); }
-    /** Unsafe version of {@link #ttf_data_owned_by_atlas}. */
+    /** Unsafe version of {@link #ttf_data_owned_by_atlas() ttf_data_owned_by_atlas}. */
     public static boolean nttf_data_owned_by_atlas(long struct) { return memGetByte(struct + NkFontConfig.TTF_DATA_OWNED_BY_ATLAS) != 0; }
-    /** Unsafe version of {@link #merge_mode}. */
+    /** Unsafe version of {@link #merge_mode() merge_mode}. */
     public static boolean nmerge_mode(long struct) { return memGetByte(struct + NkFontConfig.MERGE_MODE) != 0; }
-    /** Unsafe version of {@link #pixel_snap}. */
+    /** Unsafe version of {@link #pixel_snap() pixel_snap}. */
     public static boolean npixel_snap(long struct) { return memGetByte(struct + NkFontConfig.PIXEL_SNAP) != 0; }
-    /** Unsafe version of {@link #oversample_v}. */
+    /** Unsafe version of {@link #oversample_v() oversample_v}. */
     public static boolean noversample_v(long struct) { return memGetByte(struct + NkFontConfig.OVERSAMPLE_V) != 0; }
-    /** Unsafe version of {@link #oversample_h}. */
+    /** Unsafe version of {@link #oversample_h() oversample_h}. */
     public static boolean noversample_h(long struct) { return memGetByte(struct + NkFontConfig.OVERSAMPLE_H) != 0; }
-    /** Unsafe version of {@link #padding}. */
+    /** Unsafe version of {@link #padding() padding}. */
     public static ByteBuffer npadding(long struct) { return memByteBuffer(struct + NkFontConfig.PADDING, 3); }
     /** Unsafe version of {@link #padding(int) padding}. */
-    public static byte npadding(long struct, int index) {
-        return memGetByte(struct + NkFontConfig.PADDING + check(index, 3) * 1);
-    }
-    /** Unsafe version of {@link #size}. */
+    public static byte npadding(long struct, int index) { return memGetByte(struct + NkFontConfig.PADDING + check(index, 3) * 1); }
+    /** Unsafe version of {@link #size() size}. */
     public static float nsize(long struct) { return memGetFloat(struct + NkFontConfig.SIZE); }
-    /** Unsafe version of {@link #coord_type}. */
+    /** Unsafe version of {@link #coord_type() coord_type}. */
     public static int ncoord_type(long struct) { return memGetInt(struct + NkFontConfig.COORD_TYPE); }
-    /** Unsafe version of {@link #spacing}. */
+    /** Unsafe version of {@link #spacing() spacing}. */
     public static NkVec2 nspacing(long struct) { return NkVec2.create(struct + NkFontConfig.SPACING); }
     /** Unsafe version of {@link #range(int) range}. */
     public static @Nullable IntBuffer nrange(long struct, int capacity) { return memIntBufferSafe(memGetAddress(struct + NkFontConfig.RANGE), capacity); }
-    /** Unsafe version of {@link #font}. */
+    /** Unsafe version of {@link #font() font}. */
     public static @Nullable NkBakedFont nfont(long struct) { return NkBakedFont.createSafe(memGetAddress(struct + NkFontConfig.FONT)); }
-    /** Unsafe version of {@link #fallback_glyph}. */
+    /** Unsafe version of {@link #fallback_glyph() fallback_glyph}. */
     public static int nfallback_glyph(long struct) { return memGetInt(struct + NkFontConfig.FALLBACK_GLYPH); }
-    /** Unsafe version of {@link #n}. */
+    /** Unsafe version of {@link #n() n}. */
     public static @Nullable NkFontConfig nn(long struct) { return NkFontConfig.createSafe(memGetAddress(struct + NkFontConfig.N)); }
-    /** Unsafe version of {@link #p}. */
+    /** Unsafe version of {@link #p() p}. */
     public static @Nullable NkFontConfig np(long struct) { return NkFontConfig.createSafe(memGetAddress(struct + NkFontConfig.P)); }
 
     /** Unsafe version of {@link #next(NkFontConfig) next}. */
     public static void nnext(long struct, @Nullable NkFontConfig value) { memPutAddress(struct + NkFontConfig.NEXT, memAddressSafe(value)); }
     /** Unsafe version of {@link #ttf_blob(ByteBuffer) ttf_blob}. */
-    public static void nttf_blob(long struct, @Nullable ByteBuffer value) { memPutAddress(struct + NkFontConfig.TTF_BLOB, memAddressSafe(value)); nttf_size(struct, value == null ? 0 : value.remaining()); }
+    public static void nttf_blob(long struct, @Nullable ByteBuffer value) {
+        memPutAddress(struct + NkFontConfig.TTF_BLOB, memAddressSafe(value));
+        nttf_size(struct, value == null ? 0 : value.remaining());
+    }
     /** Sets the specified value to the {@code ttf_size} field of the specified {@code struct}. */
     public static void nttf_size(long struct, long value) { memPutAddress(struct + NkFontConfig.TTF_SIZE, value); }
     /** Unsafe version of {@link #ttf_data_owned_by_atlas(boolean) ttf_data_owned_by_atlas}. */
@@ -448,13 +458,13 @@ public class NkFontConfig extends Struct<NkFontConfig> implements NativeResource
     public static void noversample_h(long struct, boolean value) { memPutByte(struct + NkFontConfig.OVERSAMPLE_H, value ? (byte)1 : (byte)0); }
     /** Unsafe version of {@link #padding(ByteBuffer) padding}. */
     public static void npadding(long struct, ByteBuffer value) {
-        if (CHECKS) { checkGT(value, 3); }
+        if (CHECKS) {
+            checkGT(value, 3);
+        }
         memCopy(memAddress(value), struct + NkFontConfig.PADDING, value.remaining() * 1);
     }
     /** Unsafe version of {@link #padding(int, byte) padding}. */
-    public static void npadding(long struct, int index, byte value) {
-        memPutByte(struct + NkFontConfig.PADDING + check(index, 3) * 1, value);
-    }
+    public static void npadding(long struct, int index, byte value) { memPutByte(struct + NkFontConfig.PADDING + check(index, 3) * 1, value); }
     /** Unsafe version of {@link #size(float) size}. */
     public static void nsize(long struct, float value) { memPutFloat(struct + NkFontConfig.SIZE, value); }
     /** Unsafe version of {@link #coord_type(int) coord_type}. */
@@ -516,58 +526,41 @@ public class NkFontConfig extends Struct<NkFontConfig> implements NativeResource
         }
 
         /** @return a {@link NkFontConfig} view of the struct pointed to by the {@code next} field. */
-        @NativeType("struct nk_font_config *")
-        public @Nullable NkFontConfig next() { return NkFontConfig.nnext(address()); }
+        public @Nullable @NativeType("struct nk_font_config *") NkFontConfig next() { return NkFontConfig.nnext(address()); }
         /** @return a {@link ByteBuffer} view of the data pointed to by the {@code ttf_blob} field. */
-        @NativeType("void *")
-        public @Nullable ByteBuffer ttf_blob() { return NkFontConfig.nttf_blob(address()); }
+        public @Nullable @NativeType("void *") ByteBuffer ttf_blob() { return NkFontConfig.nttf_blob(address()); }
         /** @return the value of the {@code ttf_size} field. */
-        @NativeType("nk_size")
-        public long ttf_size() { return NkFontConfig.nttf_size(address()); }
+        public @NativeType("nk_size") long ttf_size() { return NkFontConfig.nttf_size(address()); }
         /** @return the value of the {@code ttf_data_owned_by_atlas} field. */
-        @NativeType("unsigned char")
-        public boolean ttf_data_owned_by_atlas() { return NkFontConfig.nttf_data_owned_by_atlas(address()); }
+        public @NativeType("unsigned char") boolean ttf_data_owned_by_atlas() { return NkFontConfig.nttf_data_owned_by_atlas(address()); }
         /** @return the value of the {@code merge_mode} field. */
-        @NativeType("unsigned char")
-        public boolean merge_mode() { return NkFontConfig.nmerge_mode(address()); }
+        public @NativeType("unsigned char") boolean merge_mode() { return NkFontConfig.nmerge_mode(address()); }
         /** @return the value of the {@code pixel_snap} field. */
-        @NativeType("unsigned char")
-        public boolean pixel_snap() { return NkFontConfig.npixel_snap(address()); }
+        public @NativeType("unsigned char") boolean pixel_snap() { return NkFontConfig.npixel_snap(address()); }
         /** @return the value of the {@code oversample_v} field. */
-        @NativeType("unsigned char")
-        public boolean oversample_v() { return NkFontConfig.noversample_v(address()); }
+        public @NativeType("unsigned char") boolean oversample_v() { return NkFontConfig.noversample_v(address()); }
         /** @return the value of the {@code oversample_h} field. */
-        @NativeType("unsigned char")
-        public boolean oversample_h() { return NkFontConfig.noversample_h(address()); }
+        public @NativeType("unsigned char") boolean oversample_h() { return NkFontConfig.noversample_h(address()); }
         /** @return a {@link ByteBuffer} view of the {@code padding} field. */
-        @NativeType("unsigned char[3]")
-        public ByteBuffer padding() { return NkFontConfig.npadding(address()); }
+        public @NativeType("unsigned char[3]") ByteBuffer padding() { return NkFontConfig.npadding(address()); }
         /** @return the value at the specified index of the {@code padding} field. */
-        @NativeType("unsigned char")
-        public byte padding(int index) { return NkFontConfig.npadding(address(), index); }
+        public @NativeType("unsigned char") byte padding(int index) { return NkFontConfig.npadding(address(), index); }
         /** @return the value of the {@code size} field. */
         public float size() { return NkFontConfig.nsize(address()); }
         /** @return the value of the {@code coord_type} field. */
-        @NativeType("enum nk_font_coord_type")
-        public int coord_type() { return NkFontConfig.ncoord_type(address()); }
+        public @NativeType("enum nk_font_coord_type") int coord_type() { return NkFontConfig.ncoord_type(address()); }
         /** @return a {@link NkVec2} view of the {@code spacing} field. */
-        @NativeType("struct nk_vec2")
-        public NkVec2 spacing() { return NkFontConfig.nspacing(address()); }
+        public @NativeType("struct nk_vec2") NkVec2 spacing() { return NkFontConfig.nspacing(address()); }
         /** @return a {@link IntBuffer} view of the data pointed to by the {@code range} field. */
-        @NativeType("nk_rune const *")
-        public @Nullable IntBuffer range(int capacity) { return NkFontConfig.nrange(address(), capacity); }
+        public @Nullable @NativeType("nk_rune const *") IntBuffer range(int capacity) { return NkFontConfig.nrange(address(), capacity); }
         /** @return a {@link NkBakedFont} view of the struct pointed to by the {@code font} field. */
-        @NativeType("struct nk_baked_font *")
-        public @Nullable NkBakedFont font() { return NkFontConfig.nfont(address()); }
+        public @Nullable @NativeType("struct nk_baked_font *") NkBakedFont font() { return NkFontConfig.nfont(address()); }
         /** @return the value of the {@code fallback_glyph} field. */
-        @NativeType("nk_rune")
-        public int fallback_glyph() { return NkFontConfig.nfallback_glyph(address()); }
+        public @NativeType("nk_rune") int fallback_glyph() { return NkFontConfig.nfallback_glyph(address()); }
         /** @return a {@link NkFontConfig} view of the struct pointed to by the {@code n} field. */
-        @NativeType("struct nk_font_config *")
-        public @Nullable NkFontConfig n() { return NkFontConfig.nn(address()); }
+        public @Nullable @NativeType("struct nk_font_config *") NkFontConfig n() { return NkFontConfig.nn(address()); }
         /** @return a {@link NkFontConfig} view of the struct pointed to by the {@code p} field. */
-        @NativeType("struct nk_font_config *")
-        public @Nullable NkFontConfig p() { return NkFontConfig.np(address()); }
+        public @Nullable @NativeType("struct nk_font_config *") NkFontConfig p() { return NkFontConfig.np(address()); }
 
         /** Sets the address of the specified {@link NkFontConfig} to the {@code next} field. */
         public NkFontConfig.Buffer next(@Nullable @NativeType("struct nk_font_config *") NkFontConfig value) { NkFontConfig.nnext(address(), value); return this; }

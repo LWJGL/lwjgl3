@@ -13,7 +13,6 @@ import org.lwjgl.*;
 import org.lwjgl.system.*;
 
 import static org.lwjgl.system.MemoryUtil.*;
-import static org.lwjgl.system.MemoryStack.*;
 
 /**
  * <pre>{@code
@@ -40,7 +39,7 @@ public class VkAmigoProfilingSubmitInfoSEC extends Struct<VkAmigoProfilingSubmit
         SWAPBUFFERTIMESTAMP;
 
     static {
-        Layout layout = __struct(
+        var layout = __struct(
             __member(4),
             __member(POINTER_SIZE),
             __member(8),
@@ -72,24 +71,21 @@ public class VkAmigoProfilingSubmitInfoSEC extends Struct<VkAmigoProfilingSubmit
      * <p>The created instance holds a strong reference to the container object.</p>
      */
     public VkAmigoProfilingSubmitInfoSEC(ByteBuffer container) {
-        super(memAddress(container), __checkContainer(container, SIZEOF));
+        __checkContainer(container, SIZEOF);
+        super(memAddress(container), container);
     }
 
     @Override
     public int sizeof() { return SIZEOF; }
 
     /** @return the value of the {@code sType} field. */
-    @NativeType("VkStructureType")
-    public int sType() { return nsType(address()); }
+    public @NativeType("VkStructureType") int sType() { return nsType(address()); }
     /** @return the value of the {@code pNext} field. */
-    @NativeType("void const *")
-    public long pNext() { return npNext(address()); }
+    public @NativeType("void const *") long pNext() { return npNext(address()); }
     /** @return the value of the {@code firstDrawTimestamp} field. */
-    @NativeType("uint64_t")
-    public long firstDrawTimestamp() { return nfirstDrawTimestamp(address()); }
+    public @NativeType("uint64_t") long firstDrawTimestamp() { return nfirstDrawTimestamp(address()); }
     /** @return the value of the {@code swapBufferTimestamp} field. */
-    @NativeType("uint64_t")
-    public long swapBufferTimestamp() { return nswapBufferTimestamp(address()); }
+    public @NativeType("uint64_t") long swapBufferTimestamp() { return nswapBufferTimestamp(address()); }
 
     /** Sets the specified value to the {@code sType} field. */
     public VkAmigoProfilingSubmitInfoSEC sType(@NativeType("VkStructureType") int value) { nsType(address(), value); return this; }
@@ -113,7 +109,6 @@ public class VkAmigoProfilingSubmitInfoSEC extends Struct<VkAmigoProfilingSubmit
         pNext(pNext);
         firstDrawTimestamp(firstDrawTimestamp);
         swapBufferTimestamp(swapBufferTimestamp);
-
         return this;
     }
 
@@ -143,7 +138,7 @@ public class VkAmigoProfilingSubmitInfoSEC extends Struct<VkAmigoProfilingSubmit
 
     /** Returns a new {@code VkAmigoProfilingSubmitInfoSEC} instance allocated with {@link BufferUtils}. */
     public static VkAmigoProfilingSubmitInfoSEC create() {
-        ByteBuffer container = BufferUtils.createByteBuffer(SIZEOF);
+        var container = BufferUtils.createByteBuffer(SIZEOF);
         return new VkAmigoProfilingSubmitInfoSEC(memAddress(container), container);
     }
 
@@ -181,7 +176,7 @@ public class VkAmigoProfilingSubmitInfoSEC extends Struct<VkAmigoProfilingSubmit
      * @param capacity the buffer capacity
      */
     public static VkAmigoProfilingSubmitInfoSEC.Buffer create(int capacity) {
-        ByteBuffer container = __create(capacity, SIZEOF);
+        var container = __create(capacity, SIZEOF);
         return new Buffer(memAddress(container), container, -1, 0, capacity, capacity);
     }
 
@@ -240,13 +235,13 @@ public class VkAmigoProfilingSubmitInfoSEC extends Struct<VkAmigoProfilingSubmit
 
     // -----------------------------------
 
-    /** Unsafe version of {@link #sType}. */
+    /** Unsafe version of {@link #sType() sType}. */
     public static int nsType(long struct) { return memGetInt(struct + VkAmigoProfilingSubmitInfoSEC.STYPE); }
-    /** Unsafe version of {@link #pNext}. */
+    /** Unsafe version of {@link #pNext() pNext}. */
     public static long npNext(long struct) { return memGetAddress(struct + VkAmigoProfilingSubmitInfoSEC.PNEXT); }
-    /** Unsafe version of {@link #firstDrawTimestamp}. */
+    /** Unsafe version of {@link #firstDrawTimestamp() firstDrawTimestamp}. */
     public static long nfirstDrawTimestamp(long struct) { return memGetLong(struct + VkAmigoProfilingSubmitInfoSEC.FIRSTDRAWTIMESTAMP); }
-    /** Unsafe version of {@link #swapBufferTimestamp}. */
+    /** Unsafe version of {@link #swapBufferTimestamp() swapBufferTimestamp}. */
     public static long nswapBufferTimestamp(long struct) { return memGetLong(struct + VkAmigoProfilingSubmitInfoSEC.SWAPBUFFERTIMESTAMP); }
 
     /** Unsafe version of {@link #sType(int) sType}. */
@@ -302,17 +297,13 @@ public class VkAmigoProfilingSubmitInfoSEC extends Struct<VkAmigoProfilingSubmit
         }
 
         /** @return the value of the {@code sType} field. */
-        @NativeType("VkStructureType")
-        public int sType() { return VkAmigoProfilingSubmitInfoSEC.nsType(address()); }
+        public @NativeType("VkStructureType") int sType() { return VkAmigoProfilingSubmitInfoSEC.nsType(address()); }
         /** @return the value of the {@code pNext} field. */
-        @NativeType("void const *")
-        public long pNext() { return VkAmigoProfilingSubmitInfoSEC.npNext(address()); }
+        public @NativeType("void const *") long pNext() { return VkAmigoProfilingSubmitInfoSEC.npNext(address()); }
         /** @return the value of the {@code firstDrawTimestamp} field. */
-        @NativeType("uint64_t")
-        public long firstDrawTimestamp() { return VkAmigoProfilingSubmitInfoSEC.nfirstDrawTimestamp(address()); }
+        public @NativeType("uint64_t") long firstDrawTimestamp() { return VkAmigoProfilingSubmitInfoSEC.nfirstDrawTimestamp(address()); }
         /** @return the value of the {@code swapBufferTimestamp} field. */
-        @NativeType("uint64_t")
-        public long swapBufferTimestamp() { return VkAmigoProfilingSubmitInfoSEC.nswapBufferTimestamp(address()); }
+        public @NativeType("uint64_t") long swapBufferTimestamp() { return VkAmigoProfilingSubmitInfoSEC.nswapBufferTimestamp(address()); }
 
         /** Sets the specified value to the {@code sType} field. */
         public VkAmigoProfilingSubmitInfoSEC.Buffer sType(@NativeType("VkStructureType") int value) { VkAmigoProfilingSubmitInfoSEC.nsType(address(), value); return this; }

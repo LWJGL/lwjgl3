@@ -14,7 +14,6 @@ import org.lwjgl.system.*;
 
 import static org.lwjgl.system.Checks.*;
 import static org.lwjgl.system.MemoryUtil.*;
-import static org.lwjgl.system.MemoryStack.*;
 
 /**
  * <pre><code>
@@ -42,7 +41,7 @@ public class spng_splt extends Struct<spng_splt> implements NativeResource {
         ENTRIES;
 
     static {
-        Layout layout = __struct(
+        var layout = __struct(
             __array(1, 80),
             __member(1),
             __member(4),
@@ -74,27 +73,23 @@ public class spng_splt extends Struct<spng_splt> implements NativeResource {
      * <p>The created instance holds a strong reference to the container object.</p>
      */
     public spng_splt(ByteBuffer container) {
-        super(memAddress(container), __checkContainer(container, SIZEOF));
+        __checkContainer(container, SIZEOF);
+        super(memAddress(container), container);
     }
 
     @Override
     public int sizeof() { return SIZEOF; }
 
     /** @return a {@link ByteBuffer} view of the {@code name} field. */
-    @NativeType("char[80]")
-    public ByteBuffer name() { return nname(address()); }
+    public @NativeType("char[80]") ByteBuffer name() { return nname(address()); }
     /** @return the null-terminated string stored in the {@code name} field. */
-    @NativeType("char[80]")
-    public String nameString() { return nnameString(address()); }
+    public @NativeType("char[80]") String nameString() { return nnameString(address()); }
     /** @return the value of the {@code sample_depth} field. */
-    @NativeType("uint8_t")
-    public byte sample_depth() { return nsample_depth(address()); }
+    public @NativeType("uint8_t") byte sample_depth() { return nsample_depth(address()); }
     /** @return the value of the {@code n_entries} field. */
-    @NativeType("uint32_t")
-    public int n_entries() { return nn_entries(address()); }
+    public @NativeType("uint32_t") int n_entries() { return nn_entries(address()); }
     /** @return a {@link spng_splt_entry.Buffer} view of the struct array pointed to by the {@code entries} field. */
-    @NativeType("struct spng_splt_entry *")
-    public spng_splt_entry.Buffer entries() { return nentries(address()); }
+    public @NativeType("struct spng_splt_entry *") spng_splt_entry.Buffer entries() { return nentries(address()); }
 
     /** Copies the specified encoded string to the {@code name} field. */
     public spng_splt name(@NativeType("char[80]") ByteBuffer value) { nname(address(), value); return this; }
@@ -112,7 +107,6 @@ public class spng_splt extends Struct<spng_splt> implements NativeResource {
         name(name);
         sample_depth(sample_depth);
         entries(entries);
-
         return this;
     }
 
@@ -142,7 +136,7 @@ public class spng_splt extends Struct<spng_splt> implements NativeResource {
 
     /** Returns a new {@code spng_splt} instance allocated with {@link BufferUtils}. */
     public static spng_splt create() {
-        ByteBuffer container = BufferUtils.createByteBuffer(SIZEOF);
+        var container = BufferUtils.createByteBuffer(SIZEOF);
         return new spng_splt(memAddress(container), container);
     }
 
@@ -180,7 +174,7 @@ public class spng_splt extends Struct<spng_splt> implements NativeResource {
      * @param capacity the buffer capacity
      */
     public static spng_splt.Buffer create(int capacity) {
-        ByteBuffer container = __create(capacity, SIZEOF);
+        var container = __create(capacity, SIZEOF);
         return new Buffer(memAddress(container), container, -1, 0, capacity, capacity);
     }
 
@@ -239,15 +233,15 @@ public class spng_splt extends Struct<spng_splt> implements NativeResource {
 
     // -----------------------------------
 
-    /** Unsafe version of {@link #name}. */
+    /** Unsafe version of {@link #name() name}. */
     public static ByteBuffer nname(long struct) { return memByteBuffer(struct + spng_splt.NAME, 80); }
-    /** Unsafe version of {@link #nameString}. */
+    /** Unsafe version of {@link #nameString() nameString}. */
     public static String nnameString(long struct) { return memASCII(struct + spng_splt.NAME); }
-    /** Unsafe version of {@link #sample_depth}. */
+    /** Unsafe version of {@link #sample_depth() sample_depth}. */
     public static byte nsample_depth(long struct) { return memGetByte(struct + spng_splt.SAMPLE_DEPTH); }
-    /** Unsafe version of {@link #n_entries}. */
+    /** Unsafe version of {@link #n_entries() n_entries}. */
     public static int nn_entries(long struct) { return memGetInt(struct + spng_splt.N_ENTRIES); }
-    /** Unsafe version of {@link #entries}. */
+    /** Unsafe version of {@link #entries() entries}. */
     public static spng_splt_entry.Buffer nentries(long struct) { return spng_splt_entry.create(memGetAddress(struct + spng_splt.ENTRIES), nn_entries(struct)); }
 
     /** Unsafe version of {@link #name(ByteBuffer) name}. */
@@ -263,7 +257,10 @@ public class spng_splt extends Struct<spng_splt> implements NativeResource {
     /** Sets the specified value to the {@code n_entries} field of the specified {@code struct}. */
     public static void nn_entries(long struct, int value) { memPutInt(struct + spng_splt.N_ENTRIES, value); }
     /** Unsafe version of {@link #entries(spng_splt_entry.Buffer) entries}. */
-    public static void nentries(long struct, spng_splt_entry.Buffer value) { memPutAddress(struct + spng_splt.ENTRIES, value.address()); nn_entries(struct, value.remaining()); }
+    public static void nentries(long struct, spng_splt_entry.Buffer value) {
+        memPutAddress(struct + spng_splt.ENTRIES, value.address());
+        nn_entries(struct, value.remaining());
+    }
 
     /**
      * Validates pointer members that should not be {@code NULL}.
@@ -318,20 +315,15 @@ public class spng_splt extends Struct<spng_splt> implements NativeResource {
         }
 
         /** @return a {@link ByteBuffer} view of the {@code name} field. */
-        @NativeType("char[80]")
-        public ByteBuffer name() { return spng_splt.nname(address()); }
+        public @NativeType("char[80]") ByteBuffer name() { return spng_splt.nname(address()); }
         /** @return the null-terminated string stored in the {@code name} field. */
-        @NativeType("char[80]")
-        public String nameString() { return spng_splt.nnameString(address()); }
+        public @NativeType("char[80]") String nameString() { return spng_splt.nnameString(address()); }
         /** @return the value of the {@code sample_depth} field. */
-        @NativeType("uint8_t")
-        public byte sample_depth() { return spng_splt.nsample_depth(address()); }
+        public @NativeType("uint8_t") byte sample_depth() { return spng_splt.nsample_depth(address()); }
         /** @return the value of the {@code n_entries} field. */
-        @NativeType("uint32_t")
-        public int n_entries() { return spng_splt.nn_entries(address()); }
+        public @NativeType("uint32_t") int n_entries() { return spng_splt.nn_entries(address()); }
         /** @return a {@link spng_splt_entry.Buffer} view of the struct array pointed to by the {@code entries} field. */
-        @NativeType("struct spng_splt_entry *")
-        public spng_splt_entry.Buffer entries() { return spng_splt.nentries(address()); }
+        public @NativeType("struct spng_splt_entry *") spng_splt_entry.Buffer entries() { return spng_splt.nentries(address()); }
 
         /** Copies the specified encoded string to the {@code name} field. */
         public spng_splt.Buffer name(@NativeType("char[80]") ByteBuffer value) { spng_splt.nname(address(), value); return this; }

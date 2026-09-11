@@ -13,7 +13,6 @@ import org.lwjgl.*;
 import org.lwjgl.system.*;
 
 import static org.lwjgl.system.MemoryUtil.*;
-import static org.lwjgl.system.MemoryStack.*;
 
 /**
  * <pre><code>
@@ -40,7 +39,7 @@ public class VkDisplayProperties2KHR extends Struct<VkDisplayProperties2KHR> imp
     static {
         VkDisplayPropertiesKHR.createSafe(NULL);
 
-        Layout layout = __struct(
+        var layout = __struct(
             __member(4),
             __member(POINTER_SIZE),
             __member(VkDisplayPropertiesKHR.SIZEOF, VkDisplayPropertiesKHR.ALIGNOF)
@@ -70,18 +69,17 @@ public class VkDisplayProperties2KHR extends Struct<VkDisplayProperties2KHR> imp
      * <p>The created instance holds a strong reference to the container object.</p>
      */
     public VkDisplayProperties2KHR(ByteBuffer container) {
-        super(memAddress(container), __checkContainer(container, SIZEOF));
+        __checkContainer(container, SIZEOF);
+        super(memAddress(container), container);
     }
 
     @Override
     public int sizeof() { return SIZEOF; }
 
     /** @return the value of the {@code sType} field. */
-    @NativeType("VkStructureType")
-    public int sType() { return nsType(address()); }
+    public @NativeType("VkStructureType") int sType() { return nsType(address()); }
     /** @return the value of the {@code pNext} field. */
-    @NativeType("void *")
-    public long pNext() { return npNext(address()); }
+    public @NativeType("void *") long pNext() { return npNext(address()); }
     /** @return a {@link VkDisplayPropertiesKHR} view of the {@code displayProperties} field. */
     public VkDisplayPropertiesKHR displayProperties() { return ndisplayProperties(address()); }
 
@@ -99,7 +97,6 @@ public class VkDisplayProperties2KHR extends Struct<VkDisplayProperties2KHR> imp
     ) {
         sType(sType);
         pNext(pNext);
-
         return this;
     }
 
@@ -129,7 +126,7 @@ public class VkDisplayProperties2KHR extends Struct<VkDisplayProperties2KHR> imp
 
     /** Returns a new {@code VkDisplayProperties2KHR} instance allocated with {@link BufferUtils}. */
     public static VkDisplayProperties2KHR create() {
-        ByteBuffer container = BufferUtils.createByteBuffer(SIZEOF);
+        var container = BufferUtils.createByteBuffer(SIZEOF);
         return new VkDisplayProperties2KHR(memAddress(container), container);
     }
 
@@ -167,7 +164,7 @@ public class VkDisplayProperties2KHR extends Struct<VkDisplayProperties2KHR> imp
      * @param capacity the buffer capacity
      */
     public static VkDisplayProperties2KHR.Buffer create(int capacity) {
-        ByteBuffer container = __create(capacity, SIZEOF);
+        var container = __create(capacity, SIZEOF);
         return new Buffer(memAddress(container), container, -1, 0, capacity, capacity);
     }
 
@@ -226,11 +223,11 @@ public class VkDisplayProperties2KHR extends Struct<VkDisplayProperties2KHR> imp
 
     // -----------------------------------
 
-    /** Unsafe version of {@link #sType}. */
+    /** Unsafe version of {@link #sType() sType}. */
     public static int nsType(long struct) { return memGetInt(struct + VkDisplayProperties2KHR.STYPE); }
-    /** Unsafe version of {@link #pNext}. */
+    /** Unsafe version of {@link #pNext() pNext}. */
     public static long npNext(long struct) { return memGetAddress(struct + VkDisplayProperties2KHR.PNEXT); }
-    /** Unsafe version of {@link #displayProperties}. */
+    /** Unsafe version of {@link #displayProperties() displayProperties}. */
     public static VkDisplayPropertiesKHR ndisplayProperties(long struct) { return VkDisplayPropertiesKHR.create(struct + VkDisplayProperties2KHR.DISPLAYPROPERTIES); }
 
     /** Unsafe version of {@link #sType(int) sType}. */
@@ -282,11 +279,9 @@ public class VkDisplayProperties2KHR extends Struct<VkDisplayProperties2KHR> imp
         }
 
         /** @return the value of the {@code sType} field. */
-        @NativeType("VkStructureType")
-        public int sType() { return VkDisplayProperties2KHR.nsType(address()); }
+        public @NativeType("VkStructureType") int sType() { return VkDisplayProperties2KHR.nsType(address()); }
         /** @return the value of the {@code pNext} field. */
-        @NativeType("void *")
-        public long pNext() { return VkDisplayProperties2KHR.npNext(address()); }
+        public @NativeType("void *") long pNext() { return VkDisplayProperties2KHR.npNext(address()); }
         /** @return a {@link VkDisplayPropertiesKHR} view of the {@code displayProperties} field. */
         public VkDisplayPropertiesKHR displayProperties() { return VkDisplayProperties2KHR.ndisplayProperties(address()); }
 

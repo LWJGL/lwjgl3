@@ -13,7 +13,6 @@ import org.lwjgl.*;
 import org.lwjgl.system.*;
 
 import static org.lwjgl.system.MemoryUtil.*;
-import static org.lwjgl.system.MemoryStack.*;
 
 /**
  * <pre><code>
@@ -42,7 +41,7 @@ public class MSDFGenTransform extends Struct<MSDFGenTransform> implements Native
         MSDFGenVector2.createSafe(NULL);
         MSDFGenRange.createSafe(NULL);
 
-        Layout layout = __struct(
+        var layout = __struct(
             __member(MSDFGenVector2.SIZEOF, MSDFGenVector2.ALIGNOF),
             __member(MSDFGenVector2.SIZEOF, MSDFGenVector2.ALIGNOF),
             __member(MSDFGenRange.SIZEOF, MSDFGenRange.ALIGNOF)
@@ -72,21 +71,19 @@ public class MSDFGenTransform extends Struct<MSDFGenTransform> implements Native
      * <p>The created instance holds a strong reference to the container object.</p>
      */
     public MSDFGenTransform(ByteBuffer container) {
-        super(memAddress(container), __checkContainer(container, SIZEOF));
+        __checkContainer(container, SIZEOF);
+        super(memAddress(container), container);
     }
 
     @Override
     public int sizeof() { return SIZEOF; }
 
     /** @return a {@link MSDFGenVector2} view of the {@code scale} field. */
-    @NativeType("struct msdf_vector2")
-    public MSDFGenVector2 scale() { return nscale(address()); }
+    public @NativeType("struct msdf_vector2") MSDFGenVector2 scale() { return nscale(address()); }
     /** @return a {@link MSDFGenVector2} view of the {@code translation} field. */
-    @NativeType("struct msdf_vector2")
-    public MSDFGenVector2 translation() { return ntranslation(address()); }
+    public @NativeType("struct msdf_vector2") MSDFGenVector2 translation() { return ntranslation(address()); }
     /** @return a {@link MSDFGenRange} view of the {@code distance_mapping} field. */
-    @NativeType("struct msdf_range")
-    public MSDFGenRange distance_mapping() { return ndistance_mapping(address()); }
+    public @NativeType("struct msdf_range") MSDFGenRange distance_mapping() { return ndistance_mapping(address()); }
 
     /** Copies the specified {@link MSDFGenVector2} to the {@code scale} field. */
     public MSDFGenTransform scale(@NativeType("struct msdf_vector2") MSDFGenVector2 value) { nscale(address(), value); return this; }
@@ -110,7 +107,6 @@ public class MSDFGenTransform extends Struct<MSDFGenTransform> implements Native
         scale(scale);
         translation(translation);
         distance_mapping(distance_mapping);
-
         return this;
     }
 
@@ -140,7 +136,7 @@ public class MSDFGenTransform extends Struct<MSDFGenTransform> implements Native
 
     /** Returns a new {@code MSDFGenTransform} instance allocated with {@link BufferUtils}. */
     public static MSDFGenTransform create() {
-        ByteBuffer container = BufferUtils.createByteBuffer(SIZEOF);
+        var container = BufferUtils.createByteBuffer(SIZEOF);
         return new MSDFGenTransform(memAddress(container), container);
     }
 
@@ -178,7 +174,7 @@ public class MSDFGenTransform extends Struct<MSDFGenTransform> implements Native
      * @param capacity the buffer capacity
      */
     public static MSDFGenTransform.Buffer create(int capacity) {
-        ByteBuffer container = __create(capacity, SIZEOF);
+        var container = __create(capacity, SIZEOF);
         return new Buffer(memAddress(container), container, -1, 0, capacity, capacity);
     }
 
@@ -237,11 +233,11 @@ public class MSDFGenTransform extends Struct<MSDFGenTransform> implements Native
 
     // -----------------------------------
 
-    /** Unsafe version of {@link #scale}. */
+    /** Unsafe version of {@link #scale() scale}. */
     public static MSDFGenVector2 nscale(long struct) { return MSDFGenVector2.create(struct + MSDFGenTransform.SCALE); }
-    /** Unsafe version of {@link #translation}. */
+    /** Unsafe version of {@link #translation() translation}. */
     public static MSDFGenVector2 ntranslation(long struct) { return MSDFGenVector2.create(struct + MSDFGenTransform.TRANSLATION); }
-    /** Unsafe version of {@link #distance_mapping}. */
+    /** Unsafe version of {@link #distance_mapping() distance_mapping}. */
     public static MSDFGenRange ndistance_mapping(long struct) { return MSDFGenRange.create(struct + MSDFGenTransform.DISTANCE_MAPPING); }
 
     /** Unsafe version of {@link #scale(MSDFGenVector2) scale}. */
@@ -295,14 +291,11 @@ public class MSDFGenTransform extends Struct<MSDFGenTransform> implements Native
         }
 
         /** @return a {@link MSDFGenVector2} view of the {@code scale} field. */
-        @NativeType("struct msdf_vector2")
-        public MSDFGenVector2 scale() { return MSDFGenTransform.nscale(address()); }
+        public @NativeType("struct msdf_vector2") MSDFGenVector2 scale() { return MSDFGenTransform.nscale(address()); }
         /** @return a {@link MSDFGenVector2} view of the {@code translation} field. */
-        @NativeType("struct msdf_vector2")
-        public MSDFGenVector2 translation() { return MSDFGenTransform.ntranslation(address()); }
+        public @NativeType("struct msdf_vector2") MSDFGenVector2 translation() { return MSDFGenTransform.ntranslation(address()); }
         /** @return a {@link MSDFGenRange} view of the {@code distance_mapping} field. */
-        @NativeType("struct msdf_range")
-        public MSDFGenRange distance_mapping() { return MSDFGenTransform.ndistance_mapping(address()); }
+        public @NativeType("struct msdf_range") MSDFGenRange distance_mapping() { return MSDFGenTransform.ndistance_mapping(address()); }
 
         /** Copies the specified {@link MSDFGenVector2} to the {@code scale} field. */
         public MSDFGenTransform.Buffer scale(@NativeType("struct msdf_vector2") MSDFGenVector2 value) { MSDFGenTransform.nscale(address(), value); return this; }

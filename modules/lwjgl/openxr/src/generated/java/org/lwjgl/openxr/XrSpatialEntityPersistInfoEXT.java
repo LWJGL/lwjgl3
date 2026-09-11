@@ -14,7 +14,6 @@ import org.lwjgl.system.*;
 
 import static org.lwjgl.system.Checks.*;
 import static org.lwjgl.system.MemoryUtil.*;
-import static org.lwjgl.system.MemoryStack.*;
 
 /**
  * <pre>{@code
@@ -41,7 +40,7 @@ public class XrSpatialEntityPersistInfoEXT extends Struct<XrSpatialEntityPersist
         SPATIALENTITYID;
 
     static {
-        Layout layout = __struct(
+        var layout = __struct(
             __member(4),
             __member(POINTER_SIZE),
             __member(POINTER_SIZE),
@@ -73,24 +72,21 @@ public class XrSpatialEntityPersistInfoEXT extends Struct<XrSpatialEntityPersist
      * <p>The created instance holds a strong reference to the container object.</p>
      */
     public XrSpatialEntityPersistInfoEXT(ByteBuffer container) {
-        super(memAddress(container), __checkContainer(container, SIZEOF));
+        __checkContainer(container, SIZEOF);
+        super(memAddress(container), container);
     }
 
     @Override
     public int sizeof() { return SIZEOF; }
 
     /** @return the value of the {@code type} field. */
-    @NativeType("XrStructureType")
-    public int type() { return ntype(address()); }
+    public @NativeType("XrStructureType") int type() { return ntype(address()); }
     /** @return the value of the {@code next} field. */
-    @NativeType("void const *")
-    public long next() { return nnext(address()); }
+    public @NativeType("void const *") long next() { return nnext(address()); }
     /** @return the value of the {@code spatialContext} field. */
-    @NativeType("XrSpatialContextEXT")
-    public long spatialContext() { return nspatialContext(address()); }
+    public @NativeType("XrSpatialContextEXT") long spatialContext() { return nspatialContext(address()); }
     /** @return the value of the {@code spatialEntityId} field. */
-    @NativeType("XrSpatialEntityIdEXT")
-    public long spatialEntityId() { return nspatialEntityId(address()); }
+    public @NativeType("XrSpatialEntityIdEXT") long spatialEntityId() { return nspatialEntityId(address()); }
 
     /** Sets the specified value to the {@code type} field. */
     public XrSpatialEntityPersistInfoEXT type(@NativeType("XrStructureType") int value) { ntype(address(), value); return this; }
@@ -114,7 +110,6 @@ public class XrSpatialEntityPersistInfoEXT extends Struct<XrSpatialEntityPersist
         next(next);
         spatialContext(spatialContext);
         spatialEntityId(spatialEntityId);
-
         return this;
     }
 
@@ -144,7 +139,7 @@ public class XrSpatialEntityPersistInfoEXT extends Struct<XrSpatialEntityPersist
 
     /** Returns a new {@code XrSpatialEntityPersistInfoEXT} instance allocated with {@link BufferUtils}. */
     public static XrSpatialEntityPersistInfoEXT create() {
-        ByteBuffer container = BufferUtils.createByteBuffer(SIZEOF);
+        var container = BufferUtils.createByteBuffer(SIZEOF);
         return new XrSpatialEntityPersistInfoEXT(memAddress(container), container);
     }
 
@@ -182,7 +177,7 @@ public class XrSpatialEntityPersistInfoEXT extends Struct<XrSpatialEntityPersist
      * @param capacity the buffer capacity
      */
     public static XrSpatialEntityPersistInfoEXT.Buffer create(int capacity) {
-        ByteBuffer container = __create(capacity, SIZEOF);
+        var container = __create(capacity, SIZEOF);
         return new Buffer(memAddress(container), container, -1, 0, capacity, capacity);
     }
 
@@ -241,13 +236,13 @@ public class XrSpatialEntityPersistInfoEXT extends Struct<XrSpatialEntityPersist
 
     // -----------------------------------
 
-    /** Unsafe version of {@link #type}. */
+    /** Unsafe version of {@link #type() type}. */
     public static int ntype(long struct) { return memGetInt(struct + XrSpatialEntityPersistInfoEXT.TYPE); }
-    /** Unsafe version of {@link #next}. */
+    /** Unsafe version of {@link #next() next}. */
     public static long nnext(long struct) { return memGetAddress(struct + XrSpatialEntityPersistInfoEXT.NEXT); }
-    /** Unsafe version of {@link #spatialContext}. */
+    /** Unsafe version of {@link #spatialContext() spatialContext}. */
     public static long nspatialContext(long struct) { return memGetAddress(struct + XrSpatialEntityPersistInfoEXT.SPATIALCONTEXT); }
-    /** Unsafe version of {@link #spatialEntityId}. */
+    /** Unsafe version of {@link #spatialEntityId() spatialEntityId}. */
     public static long nspatialEntityId(long struct) { return memGetLong(struct + XrSpatialEntityPersistInfoEXT.SPATIALENTITYID); }
 
     /** Unsafe version of {@link #type(int) type}. */
@@ -312,17 +307,13 @@ public class XrSpatialEntityPersistInfoEXT extends Struct<XrSpatialEntityPersist
         }
 
         /** @return the value of the {@code type} field. */
-        @NativeType("XrStructureType")
-        public int type() { return XrSpatialEntityPersistInfoEXT.ntype(address()); }
+        public @NativeType("XrStructureType") int type() { return XrSpatialEntityPersistInfoEXT.ntype(address()); }
         /** @return the value of the {@code next} field. */
-        @NativeType("void const *")
-        public long next() { return XrSpatialEntityPersistInfoEXT.nnext(address()); }
+        public @NativeType("void const *") long next() { return XrSpatialEntityPersistInfoEXT.nnext(address()); }
         /** @return the value of the {@code spatialContext} field. */
-        @NativeType("XrSpatialContextEXT")
-        public long spatialContext() { return XrSpatialEntityPersistInfoEXT.nspatialContext(address()); }
+        public @NativeType("XrSpatialContextEXT") long spatialContext() { return XrSpatialEntityPersistInfoEXT.nspatialContext(address()); }
         /** @return the value of the {@code spatialEntityId} field. */
-        @NativeType("XrSpatialEntityIdEXT")
-        public long spatialEntityId() { return XrSpatialEntityPersistInfoEXT.nspatialEntityId(address()); }
+        public @NativeType("XrSpatialEntityIdEXT") long spatialEntityId() { return XrSpatialEntityPersistInfoEXT.nspatialEntityId(address()); }
 
         /** Sets the specified value to the {@code type} field. */
         public XrSpatialEntityPersistInfoEXT.Buffer type(@NativeType("XrStructureType") int value) { XrSpatialEntityPersistInfoEXT.ntype(address(), value); return this; }

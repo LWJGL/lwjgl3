@@ -8,13 +8,32 @@ package org.lwjgl.nanovg;
 import org.jspecify.annotations.*;
 
 import org.lwjgl.system.*;
+import org.lwjgl.system.ffm.*;
 
-import static org.lwjgl.system.Checks.*;
 import static org.lwjgl.system.MemoryUtil.*;
+import static org.lwjgl.system.ffm.FFM.*;
 
 public class NanoVGGL3 {
 
-    static { LibNanoVG.initialize(); }
+    public static final Binding $ = ffmGenerate(Binding.class, NanoVG.LIBRARY_CONFIG);
+
+    @FFMPrefix("nvgl")
+    public interface Binding {
+        @FFMName("nvglCreateImageFromHandleGL3")
+        int CreateImageFromHandle(@FFMPointer long ctx, @FFMUnsigned int textureId, int w, int h, int flags);
+        @FFMName("nvglImageHandleGL3")
+        int ImageHandle(@FFMPointer long ctx, int image);
+        @FFMName("nvgCreateGL3")
+        @FFMPointer long nvgCreate(@FFMPointer long functions, int flags);
+        @FFMName("nvgDeleteGL3")
+        void nvgDelete(@FFMPointer long ctx);
+        @FFMName("nvgluCreateFramebufferGL3")
+        @FFMPointer long uCreateFramebuffer(@FFMPointer long ctx, int w, int h, int imageFlags);
+        @FFMName("nvgluBindFramebufferGL3")
+        void uBindFramebuffer(@FFMPointer long ctx, @FFMNullable @FFMPointer long fb);
+        @FFMName("nvgluDeleteFramebufferGL3")
+        void uDeleteFramebuffer(@FFMPointer long ctx, @FFMPointer long fb);
+    }
 
     public static final int
         NVG_ANTIALIAS       = 1<<0,
@@ -30,93 +49,57 @@ public class NanoVGGL3 {
     // --- [ nvglCreateImageFromHandle ] ---
 
     /** {@code int nvglCreateImageFromHandle(NVGcontext * ctx, GLuint textureId, int w, int h, int flags)} */
-    public static native int nnvglCreateImageFromHandle(long ctx, int textureId, int w, int h, int flags);
-
-    /** {@code int nvglCreateImageFromHandle(NVGcontext * ctx, GLuint textureId, int w, int h, int flags)} */
     public static int nvglCreateImageFromHandle(@NativeType("NVGcontext *") long ctx, @NativeType("GLuint") int textureId, int w, int h, int flags) {
-        if (CHECKS) {
-            check(ctx);
-        }
-        return nnvglCreateImageFromHandle(ctx, textureId, w, h, flags);
+        return $.CreateImageFromHandle(ctx, textureId, w, h, flags);
     }
 
     // --- [ nvglImageHandle ] ---
 
     /** {@code GLuint nvglImageHandle(NVGcontext * ctx, int image)} */
-    public static native int nnvglImageHandle(long ctx, int image);
-
-    /** {@code GLuint nvglImageHandle(NVGcontext * ctx, int image)} */
-    @NativeType("GLuint")
-    public static int nvglImageHandle(@NativeType("NVGcontext *") long ctx, int image) {
-        if (CHECKS) {
-            check(ctx);
-        }
-        return nnvglImageHandle(ctx, image);
+    public static @NativeType("GLuint") int nvglImageHandle(@NativeType("NVGcontext *") long ctx, int image) {
+        return $.ImageHandle(ctx, image);
     }
 
     // --- [ nvgCreate ] ---
 
-    /** {@code NVGcontext * nvgCreate(int flags)} */
-    public static native long nnvgCreate(int flags);
-
-    /** {@code NVGcontext * nvgCreate(int flags)} */
-    @NativeType("NVGcontext *")
-    public static long nvgCreate(int flags) {
-        return nnvgCreate(flags);
+    /** {@code NVGcontext * nvgCreate(void * functions, int flags)} */
+    public static @NativeType("NVGcontext *") long nvgCreate(int flags) {
+        var stack = MemoryStack.stackGet();
+        var stackPointer = stack.getPointer();
+        try {
+            return $.nvgCreate(NanoVGGLConfig.configGL(stack), flags);
+        } finally {
+            stack.setPointer(stackPointer);
+        }
     }
 
     // --- [ nvgDelete ] ---
 
     /** {@code void nvgDelete(NVGcontext * ctx)} */
-    public static native void nnvgDelete(long ctx);
-
-    /** {@code void nvgDelete(NVGcontext * ctx)} */
     public static void nvgDelete(@NativeType("NVGcontext *") long ctx) {
-        if (CHECKS) {
-            check(ctx);
-        }
-        nnvgDelete(ctx);
+        $.nvgDelete(ctx);
     }
 
     // --- [ nvgluCreateFramebuffer ] ---
 
     /** {@code NVGLUframebuffer * nvgluCreateFramebuffer(NVGcontext * ctx, int w, int h, int imageFlags)} */
-    public static native long nnvgluCreateFramebuffer(long ctx, int w, int h, int imageFlags);
-
-    /** {@code NVGLUframebuffer * nvgluCreateFramebuffer(NVGcontext * ctx, int w, int h, int imageFlags)} */
-    @NativeType("NVGLUframebuffer *")
-    public static @Nullable NVGLUFramebuffer nvgluCreateFramebuffer(@NativeType("NVGcontext *") long ctx, int w, int h, int imageFlags) {
-        if (CHECKS) {
-            check(ctx);
-        }
-        long __result = nnvgluCreateFramebuffer(ctx, w, h, imageFlags);
+    public static @Nullable @NativeType("NVGLUframebuffer *") NVGLUFramebuffer nvgluCreateFramebuffer(@NativeType("NVGcontext *") long ctx, int w, int h, int imageFlags) {
+        var __result = $.uCreateFramebuffer(ctx, w, h, imageFlags);
         return NVGLUFramebuffer.createSafe(__result);
     }
 
     // --- [ nvgluBindFramebuffer ] ---
 
     /** {@code void nvgluBindFramebuffer(NVGcontext * ctx, NVGLUframebuffer * fb)} */
-    public static native void nnvgluBindFramebuffer(long ctx, long fb);
-
-    /** {@code void nvgluBindFramebuffer(NVGcontext * ctx, NVGLUframebuffer * fb)} */
-    public static void nvgluBindFramebuffer(@NativeType("NVGcontext *") long ctx, @NativeType("NVGLUframebuffer *") @Nullable NVGLUFramebuffer fb) {
-        if (CHECKS) {
-            check(ctx);
-        }
-        nnvgluBindFramebuffer(ctx, memAddressSafe(fb));
+    public static void nvgluBindFramebuffer(@NativeType("NVGcontext *") long ctx, @Nullable @NativeType("NVGLUframebuffer *") NVGLUFramebuffer fb) {
+        $.uBindFramebuffer(ctx, memAddressSafe(fb));
     }
 
     // --- [ nvgluDeleteFramebuffer ] ---
 
     /** {@code void nvgluDeleteFramebuffer(NVGcontext * ctx, NVGLUframebuffer * fb)} */
-    public static native void nnvgluDeleteFramebuffer(long ctx, long fb);
-
-    /** {@code void nvgluDeleteFramebuffer(NVGcontext * ctx, NVGLUframebuffer * fb)} */
     public static void nvgluDeleteFramebuffer(@NativeType("NVGcontext *") long ctx, @NativeType("NVGLUframebuffer *") NVGLUFramebuffer fb) {
-        if (CHECKS) {
-            check(ctx);
-        }
-        nnvgluDeleteFramebuffer(ctx, fb.address());
+        $.uDeleteFramebuffer(ctx, fb.address());
     }
 
 }

@@ -5,12 +5,22 @@
  */
 package org.lwjgl.vulkan;
 
-import org.lwjgl.system.*;
+import java.lang.foreign.*;
 
-import static org.lwjgl.system.Checks.*;
-import static org.lwjgl.system.JNI.*;
+import org.lwjgl.system.*;
+import org.lwjgl.system.ffm.*;
+
+import static org.lwjgl.system.ffm.FFM.*;
 
 public class EXTPageableDeviceLocalMemory {
+
+    public static final Binding $ = ffmGenerate(Binding.class, VK.LIBRARY_CONFIG);
+
+    @FFMFunctionAddress
+    @FFMPrefix("vk")
+    public interface Binding {
+        void SetDeviceMemoryPriorityEXT(MemorySegment __functionAddress, @FFMPointer long device, long memory, float priority);
+    }
 
     public static final int VK_EXT_PAGEABLE_DEVICE_LOCAL_MEMORY_SPEC_VERSION = 1;
 
@@ -26,11 +36,8 @@ public class EXTPageableDeviceLocalMemory {
 
     /** {@code void vkSetDeviceMemoryPriorityEXT(VkDevice device, VkDeviceMemory memory, float priority)} */
     public static void vkSetDeviceMemoryPriorityEXT(VkDevice device, @NativeType("VkDeviceMemory") long memory, float priority) {
-        long __functionAddress = device.getCapabilities().vkSetDeviceMemoryPriorityEXT;
-        if (CHECKS) {
-            check(__functionAddress);
-        }
-        callPJV(device.address(), memory, priority, __functionAddress);
+        var __functionAddress = device.capabilities().vkSetDeviceMemoryPriorityEXT;
+        $.SetDeviceMemoryPriorityEXT(__functionAddress, device.address(), memory, priority);
     }
 
 }

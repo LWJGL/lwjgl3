@@ -14,7 +14,6 @@ import org.lwjgl.system.*;
 
 import static org.lwjgl.system.Checks.*;
 import static org.lwjgl.system.MemoryUtil.*;
-import static org.lwjgl.system.MemoryStack.*;
 
 /**
  * <pre>{@code
@@ -43,7 +42,7 @@ public class XrViewLocateInfo extends Struct<XrViewLocateInfo> implements Native
         SPACE;
 
     static {
-        Layout layout = __struct(
+        var layout = __struct(
             __member(4),
             __member(POINTER_SIZE),
             __member(4),
@@ -77,27 +76,23 @@ public class XrViewLocateInfo extends Struct<XrViewLocateInfo> implements Native
      * <p>The created instance holds a strong reference to the container object.</p>
      */
     public XrViewLocateInfo(ByteBuffer container) {
-        super(memAddress(container), __checkContainer(container, SIZEOF));
+        __checkContainer(container, SIZEOF);
+        super(memAddress(container), container);
     }
 
     @Override
     public int sizeof() { return SIZEOF; }
 
     /** @return the value of the {@code type} field. */
-    @NativeType("XrStructureType")
-    public int type() { return ntype(address()); }
+    public @NativeType("XrStructureType") int type() { return ntype(address()); }
     /** @return the value of the {@code next} field. */
-    @NativeType("void const *")
-    public long next() { return nnext(address()); }
+    public @NativeType("void const *") long next() { return nnext(address()); }
     /** @return the value of the {@code viewConfigurationType} field. */
-    @NativeType("XrViewConfigurationType")
-    public int viewConfigurationType() { return nviewConfigurationType(address()); }
+    public @NativeType("XrViewConfigurationType") int viewConfigurationType() { return nviewConfigurationType(address()); }
     /** @return the value of the {@code displayTime} field. */
-    @NativeType("XrTime")
-    public long displayTime() { return ndisplayTime(address()); }
+    public @NativeType("XrTime") long displayTime() { return ndisplayTime(address()); }
     /** @return the value of the {@code space} field. */
-    @NativeType("XrSpace")
-    public long space() { return nspace(address()); }
+    public @NativeType("XrSpace") long space() { return nspace(address()); }
 
     /** Sets the specified value to the {@code type} field. */
     public XrViewLocateInfo type(@NativeType("XrStructureType") int value) { ntype(address(), value); return this; }
@@ -127,7 +122,6 @@ public class XrViewLocateInfo extends Struct<XrViewLocateInfo> implements Native
         viewConfigurationType(viewConfigurationType);
         displayTime(displayTime);
         space(space);
-
         return this;
     }
 
@@ -157,7 +151,7 @@ public class XrViewLocateInfo extends Struct<XrViewLocateInfo> implements Native
 
     /** Returns a new {@code XrViewLocateInfo} instance allocated with {@link BufferUtils}. */
     public static XrViewLocateInfo create() {
-        ByteBuffer container = BufferUtils.createByteBuffer(SIZEOF);
+        var container = BufferUtils.createByteBuffer(SIZEOF);
         return new XrViewLocateInfo(memAddress(container), container);
     }
 
@@ -195,7 +189,7 @@ public class XrViewLocateInfo extends Struct<XrViewLocateInfo> implements Native
      * @param capacity the buffer capacity
      */
     public static XrViewLocateInfo.Buffer create(int capacity) {
-        ByteBuffer container = __create(capacity, SIZEOF);
+        var container = __create(capacity, SIZEOF);
         return new Buffer(memAddress(container), container, -1, 0, capacity, capacity);
     }
 
@@ -254,15 +248,15 @@ public class XrViewLocateInfo extends Struct<XrViewLocateInfo> implements Native
 
     // -----------------------------------
 
-    /** Unsafe version of {@link #type}. */
+    /** Unsafe version of {@link #type() type}. */
     public static int ntype(long struct) { return memGetInt(struct + XrViewLocateInfo.TYPE); }
-    /** Unsafe version of {@link #next}. */
+    /** Unsafe version of {@link #next() next}. */
     public static long nnext(long struct) { return memGetAddress(struct + XrViewLocateInfo.NEXT); }
-    /** Unsafe version of {@link #viewConfigurationType}. */
+    /** Unsafe version of {@link #viewConfigurationType() viewConfigurationType}. */
     public static int nviewConfigurationType(long struct) { return memGetInt(struct + XrViewLocateInfo.VIEWCONFIGURATIONTYPE); }
-    /** Unsafe version of {@link #displayTime}. */
+    /** Unsafe version of {@link #displayTime() displayTime}. */
     public static long ndisplayTime(long struct) { return memGetLong(struct + XrViewLocateInfo.DISPLAYTIME); }
-    /** Unsafe version of {@link #space}. */
+    /** Unsafe version of {@link #space() space}. */
     public static long nspace(long struct) { return memGetAddress(struct + XrViewLocateInfo.SPACE); }
 
     /** Unsafe version of {@link #type(int) type}. */
@@ -329,20 +323,15 @@ public class XrViewLocateInfo extends Struct<XrViewLocateInfo> implements Native
         }
 
         /** @return the value of the {@code type} field. */
-        @NativeType("XrStructureType")
-        public int type() { return XrViewLocateInfo.ntype(address()); }
+        public @NativeType("XrStructureType") int type() { return XrViewLocateInfo.ntype(address()); }
         /** @return the value of the {@code next} field. */
-        @NativeType("void const *")
-        public long next() { return XrViewLocateInfo.nnext(address()); }
+        public @NativeType("void const *") long next() { return XrViewLocateInfo.nnext(address()); }
         /** @return the value of the {@code viewConfigurationType} field. */
-        @NativeType("XrViewConfigurationType")
-        public int viewConfigurationType() { return XrViewLocateInfo.nviewConfigurationType(address()); }
+        public @NativeType("XrViewConfigurationType") int viewConfigurationType() { return XrViewLocateInfo.nviewConfigurationType(address()); }
         /** @return the value of the {@code displayTime} field. */
-        @NativeType("XrTime")
-        public long displayTime() { return XrViewLocateInfo.ndisplayTime(address()); }
+        public @NativeType("XrTime") long displayTime() { return XrViewLocateInfo.ndisplayTime(address()); }
         /** @return the value of the {@code space} field. */
-        @NativeType("XrSpace")
-        public long space() { return XrViewLocateInfo.nspace(address()); }
+        public @NativeType("XrSpace") long space() { return XrViewLocateInfo.nspace(address()); }
 
         /** Sets the specified value to the {@code type} field. */
         public XrViewLocateInfo.Buffer type(@NativeType("XrStructureType") int value) { XrViewLocateInfo.ntype(address(), value); return this; }

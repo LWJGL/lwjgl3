@@ -12,7 +12,6 @@ import java.nio.*;
 import org.lwjgl.system.*;
 
 import static org.lwjgl.system.Checks.*;
-import static org.lwjgl.system.JNI.*;
 import static org.lwjgl.system.MemoryStack.*;
 import static org.lwjgl.system.MemoryUtil.*;
 
@@ -40,8 +39,7 @@ public class ARBRobustness {
     // --- [ glGetGraphicsResetStatusARB ] ---
 
     /** {@code GLenum glGetGraphicsResetStatusARB(void)} */
-    @NativeType("GLenum")
-    public static native int glGetGraphicsResetStatusARB();
+    public static native @NativeType("GLenum") int glGetGraphicsResetStatusARB();
 
     // --- [ glGetnMapdvARB ] ---
 
@@ -54,11 +52,11 @@ public class ARBRobustness {
     }
 
     /** {@code void glGetnMapdvARB(GLenum target, GLenum query, GLsizei bufSize, GLdouble * data)} */
-    @NativeType("void")
-    public static double glGetnMapdARB(@NativeType("GLenum") int target, @NativeType("GLenum") int query) {
-        MemoryStack stack = stackGet(); int stackPointer = stack.getPointer();
+    public static @NativeType("void") double glGetnMapdARB(@NativeType("GLenum") int target, @NativeType("GLenum") int query) {
+        var stack = stackGet();
+        var stackPointer = stack.getPointer();
         try {
-            DoubleBuffer data = stack.callocDouble(1);
+            var data = stack.callocDouble(1);
             nglGetnMapdvARB(target, query, 1, memAddress(data));
             return data.get(0);
         } finally {
@@ -77,11 +75,11 @@ public class ARBRobustness {
     }
 
     /** {@code void glGetnMapfvARB(GLenum target, GLenum query, GLsizei bufSize, GLfloat * data)} */
-    @NativeType("void")
-    public static float glGetnMapfARB(@NativeType("GLenum") int target, @NativeType("GLenum") int query) {
-        MemoryStack stack = stackGet(); int stackPointer = stack.getPointer();
+    public static @NativeType("void") float glGetnMapfARB(@NativeType("GLenum") int target, @NativeType("GLenum") int query) {
+        var stack = stackGet();
+        var stackPointer = stack.getPointer();
         try {
-            FloatBuffer data = stack.callocFloat(1);
+            var data = stack.callocFloat(1);
             nglGetnMapfvARB(target, query, 1, memAddress(data));
             return data.get(0);
         } finally {
@@ -100,11 +98,11 @@ public class ARBRobustness {
     }
 
     /** {@code void glGetnMapivARB(GLenum target, GLenum query, GLsizei bufSize, GLint * data)} */
-    @NativeType("void")
-    public static int glGetnMapiARB(@NativeType("GLenum") int target, @NativeType("GLenum") int query) {
-        MemoryStack stack = stackGet(); int stackPointer = stack.getPointer();
+    public static @NativeType("void") int glGetnMapiARB(@NativeType("GLenum") int target, @NativeType("GLenum") int query) {
+        var stack = stackGet();
+        var stackPointer = stack.getPointer();
         try {
-            IntBuffer data = stack.callocInt(1);
+            var data = stack.callocInt(1);
             nglGetnMapivARB(target, query, 1, memAddress(data));
             return data.get(0);
         } finally {
@@ -273,12 +271,12 @@ public class ARBRobustness {
     public static native void nglGetnSeparableFilterARB(int target, int format, int type, int rowBufSize, long row, int columnBufSize, long column, long span);
 
     /** {@code void glGetnSeparableFilterARB(GLenum target, GLenum format, GLenum type, GLsizei rowBufSize, void * row, GLsizei columnBufSize, void * column, void * span)} */
-    public static void glGetnSeparableFilterARB(@NativeType("GLenum") int target, @NativeType("GLenum") int format, @NativeType("GLenum") int type, @NativeType("GLsizei") int rowBufSize, @NativeType("void *") long row, @NativeType("GLsizei") int columnBufSize, @NativeType("void *") long column, @NativeType("void *") @Nullable ByteBuffer span) {
+    public static void glGetnSeparableFilterARB(@NativeType("GLenum") int target, @NativeType("GLenum") int format, @NativeType("GLenum") int type, @NativeType("GLsizei") int rowBufSize, @NativeType("void *") long row, @NativeType("GLsizei") int columnBufSize, @NativeType("void *") long column, @Nullable @NativeType("void *") ByteBuffer span) {
         nglGetnSeparableFilterARB(target, format, type, rowBufSize, row, columnBufSize, column, memAddressSafe(span));
     }
 
     /** {@code void glGetnSeparableFilterARB(GLenum target, GLenum format, GLenum type, GLsizei rowBufSize, void * row, GLsizei columnBufSize, void * column, void * span)} */
-    public static void glGetnSeparableFilterARB(@NativeType("GLenum") int target, @NativeType("GLenum") int format, @NativeType("GLenum") int type, @NativeType("void *") ByteBuffer row, @NativeType("void *") ByteBuffer column, @NativeType("void *") @Nullable ByteBuffer span) {
+    public static void glGetnSeparableFilterARB(@NativeType("GLenum") int target, @NativeType("GLenum") int format, @NativeType("GLenum") int type, @NativeType("void *") ByteBuffer row, @NativeType("void *") ByteBuffer column, @Nullable @NativeType("void *") ByteBuffer span) {
         nglGetnSeparableFilterARB(target, format, type, row.remaining(), memAddress(row), column.remaining(), memAddress(column), memAddressSafe(span));
     }
 
@@ -339,16 +337,16 @@ public class ARBRobustness {
 
     /** {@code void glGetnUniformfvARB(GLuint program, GLint location, GLsizei bufSize, GLfloat * params)} */
     public static void glGetnUniformfvARB(@NativeType("GLuint") int program, @NativeType("GLint") int location, @NativeType("GLfloat *") FloatBuffer params) {
-        nglGetnUniformfvARB(program, location, params.remaining(), memAddress(params));
+        nglGetnUniformfvARB(program, location, params.remaining() << 2, memAddress(params));
     }
 
     /** {@code void glGetnUniformfvARB(GLuint program, GLint location, GLsizei bufSize, GLfloat * params)} */
-    @NativeType("void")
-    public static float glGetnUniformfARB(@NativeType("GLuint") int program, @NativeType("GLint") int location) {
-        MemoryStack stack = stackGet(); int stackPointer = stack.getPointer();
+    public static @NativeType("void") float glGetnUniformfARB(@NativeType("GLuint") int program, @NativeType("GLint") int location) {
+        var stack = stackGet();
+        var stackPointer = stack.getPointer();
         try {
-            FloatBuffer params = stack.callocFloat(1);
-            nglGetnUniformfvARB(program, location, 1, memAddress(params));
+            var params = stack.callocFloat(1);
+            nglGetnUniformfvARB(program, location, 1 << 2, memAddress(params));
             return params.get(0);
         } finally {
             stack.setPointer(stackPointer);
@@ -362,16 +360,16 @@ public class ARBRobustness {
 
     /** {@code void glGetnUniformivARB(GLuint program, GLint location, GLsizei bufSize, GLint * params)} */
     public static void glGetnUniformivARB(@NativeType("GLuint") int program, @NativeType("GLint") int location, @NativeType("GLint *") IntBuffer params) {
-        nglGetnUniformivARB(program, location, params.remaining(), memAddress(params));
+        nglGetnUniformivARB(program, location, params.remaining() << 2, memAddress(params));
     }
 
     /** {@code void glGetnUniformivARB(GLuint program, GLint location, GLsizei bufSize, GLint * params)} */
-    @NativeType("void")
-    public static int glGetnUniformiARB(@NativeType("GLuint") int program, @NativeType("GLint") int location) {
-        MemoryStack stack = stackGet(); int stackPointer = stack.getPointer();
+    public static @NativeType("void") int glGetnUniformiARB(@NativeType("GLuint") int program, @NativeType("GLint") int location) {
+        var stack = stackGet();
+        var stackPointer = stack.getPointer();
         try {
-            IntBuffer params = stack.callocInt(1);
-            nglGetnUniformivARB(program, location, 1, memAddress(params));
+            var params = stack.callocInt(1);
+            nglGetnUniformivARB(program, location, 1 << 2, memAddress(params));
             return params.get(0);
         } finally {
             stack.setPointer(stackPointer);
@@ -385,16 +383,16 @@ public class ARBRobustness {
 
     /** {@code void glGetnUniformuivARB(GLuint program, GLint location, GLsizei bufSize, GLuint * params)} */
     public static void glGetnUniformuivARB(@NativeType("GLuint") int program, @NativeType("GLint") int location, @NativeType("GLuint *") IntBuffer params) {
-        nglGetnUniformuivARB(program, location, params.remaining(), memAddress(params));
+        nglGetnUniformuivARB(program, location, params.remaining() << 2, memAddress(params));
     }
 
     /** {@code void glGetnUniformuivARB(GLuint program, GLint location, GLsizei bufSize, GLuint * params)} */
-    @NativeType("void")
-    public static int glGetnUniformuiARB(@NativeType("GLuint") int program, @NativeType("GLint") int location) {
-        MemoryStack stack = stackGet(); int stackPointer = stack.getPointer();
+    public static @NativeType("void") int glGetnUniformuiARB(@NativeType("GLuint") int program, @NativeType("GLint") int location) {
+        var stack = stackGet();
+        var stackPointer = stack.getPointer();
         try {
-            IntBuffer params = stack.callocInt(1);
-            nglGetnUniformuivARB(program, location, 1, memAddress(params));
+            var params = stack.callocInt(1);
+            nglGetnUniformuivARB(program, location, 1 << 2, memAddress(params));
             return params.get(0);
         } finally {
             stack.setPointer(stackPointer);
@@ -408,200 +406,20 @@ public class ARBRobustness {
 
     /** {@code void glGetnUniformdvARB(GLuint program, GLint location, GLsizei bufSize, GLdouble * params)} */
     public static void glGetnUniformdvARB(@NativeType("GLuint") int program, @NativeType("GLint") int location, @NativeType("GLdouble *") DoubleBuffer params) {
-        nglGetnUniformdvARB(program, location, params.remaining(), memAddress(params));
+        nglGetnUniformdvARB(program, location, params.remaining() << 3, memAddress(params));
     }
 
     /** {@code void glGetnUniformdvARB(GLuint program, GLint location, GLsizei bufSize, GLdouble * params)} */
-    @NativeType("void")
-    public static double glGetnUniformdARB(@NativeType("GLuint") int program, @NativeType("GLint") int location) {
-        MemoryStack stack = stackGet(); int stackPointer = stack.getPointer();
+    public static @NativeType("void") double glGetnUniformdARB(@NativeType("GLuint") int program, @NativeType("GLint") int location) {
+        var stack = stackGet();
+        var stackPointer = stack.getPointer();
         try {
-            DoubleBuffer params = stack.callocDouble(1);
-            nglGetnUniformdvARB(program, location, 1, memAddress(params));
+            var params = stack.callocDouble(1);
+            nglGetnUniformdvARB(program, location, 1 << 3, memAddress(params));
             return params.get(0);
         } finally {
             stack.setPointer(stackPointer);
         }
-    }
-
-    /** {@code void glGetnMapdvARB(GLenum target, GLenum query, GLsizei bufSize, GLdouble * data)} */
-    public static void glGetnMapdvARB(@NativeType("GLenum") int target, @NativeType("GLenum") int query, @NativeType("GLdouble *") double[] data) {
-        long __functionAddress = GL.getICD().glGetnMapdvARB;
-        if (CHECKS) {
-            check(__functionAddress);
-        }
-        callPV(target, query, data.length, data, __functionAddress);
-    }
-
-    /** {@code void glGetnMapfvARB(GLenum target, GLenum query, GLsizei bufSize, GLfloat * data)} */
-    public static void glGetnMapfvARB(@NativeType("GLenum") int target, @NativeType("GLenum") int query, @NativeType("GLfloat *") float[] data) {
-        long __functionAddress = GL.getICD().glGetnMapfvARB;
-        if (CHECKS) {
-            check(__functionAddress);
-        }
-        callPV(target, query, data.length, data, __functionAddress);
-    }
-
-    /** {@code void glGetnMapivARB(GLenum target, GLenum query, GLsizei bufSize, GLint * data)} */
-    public static void glGetnMapivARB(@NativeType("GLenum") int target, @NativeType("GLenum") int query, @NativeType("GLint *") int[] data) {
-        long __functionAddress = GL.getICD().glGetnMapivARB;
-        if (CHECKS) {
-            check(__functionAddress);
-        }
-        callPV(target, query, data.length, data, __functionAddress);
-    }
-
-    /** {@code void glGetnPixelMapfvARB(GLenum map, GLsizei bufSize, GLfloat * data)} */
-    public static void glGetnPixelMapfvARB(@NativeType("GLenum") int map, @NativeType("GLfloat *") float[] data) {
-        long __functionAddress = GL.getICD().glGetnPixelMapfvARB;
-        if (CHECKS) {
-            check(__functionAddress);
-        }
-        callPV(map, data.length, data, __functionAddress);
-    }
-
-    /** {@code void glGetnPixelMapuivARB(GLenum map, GLsizei bufSize, GLuint * data)} */
-    public static void glGetnPixelMapuivARB(@NativeType("GLenum") int map, @NativeType("GLuint *") int[] data) {
-        long __functionAddress = GL.getICD().glGetnPixelMapuivARB;
-        if (CHECKS) {
-            check(__functionAddress);
-        }
-        callPV(map, data.length, data, __functionAddress);
-    }
-
-    /** {@code void glGetnPixelMapusvARB(GLenum map, GLsizei bufSize, GLushort * data)} */
-    public static void glGetnPixelMapusvARB(@NativeType("GLenum") int map, @NativeType("GLushort *") short[] data) {
-        long __functionAddress = GL.getICD().glGetnPixelMapusvARB;
-        if (CHECKS) {
-            check(__functionAddress);
-        }
-        callPV(map, data.length, data, __functionAddress);
-    }
-
-    /** {@code void glGetnTexImageARB(GLenum tex, GLint level, GLenum format, GLenum type, GLsizei bufSize, void * img)} */
-    public static void glGetnTexImageARB(@NativeType("GLenum") int tex, @NativeType("GLint") int level, @NativeType("GLenum") int format, @NativeType("GLenum") int type, @NativeType("void *") short[] img) {
-        long __functionAddress = GL.getICD().glGetnTexImageARB;
-        if (CHECKS) {
-            check(__functionAddress);
-        }
-        callPV(tex, level, format, type, img.length << 1, img, __functionAddress);
-    }
-
-    /** {@code void glGetnTexImageARB(GLenum tex, GLint level, GLenum format, GLenum type, GLsizei bufSize, void * img)} */
-    public static void glGetnTexImageARB(@NativeType("GLenum") int tex, @NativeType("GLint") int level, @NativeType("GLenum") int format, @NativeType("GLenum") int type, @NativeType("void *") int[] img) {
-        long __functionAddress = GL.getICD().glGetnTexImageARB;
-        if (CHECKS) {
-            check(__functionAddress);
-        }
-        callPV(tex, level, format, type, img.length << 2, img, __functionAddress);
-    }
-
-    /** {@code void glGetnTexImageARB(GLenum tex, GLint level, GLenum format, GLenum type, GLsizei bufSize, void * img)} */
-    public static void glGetnTexImageARB(@NativeType("GLenum") int tex, @NativeType("GLint") int level, @NativeType("GLenum") int format, @NativeType("GLenum") int type, @NativeType("void *") float[] img) {
-        long __functionAddress = GL.getICD().glGetnTexImageARB;
-        if (CHECKS) {
-            check(__functionAddress);
-        }
-        callPV(tex, level, format, type, img.length << 2, img, __functionAddress);
-    }
-
-    /** {@code void glGetnTexImageARB(GLenum tex, GLint level, GLenum format, GLenum type, GLsizei bufSize, void * img)} */
-    public static void glGetnTexImageARB(@NativeType("GLenum") int tex, @NativeType("GLint") int level, @NativeType("GLenum") int format, @NativeType("GLenum") int type, @NativeType("void *") double[] img) {
-        long __functionAddress = GL.getICD().glGetnTexImageARB;
-        if (CHECKS) {
-            check(__functionAddress);
-        }
-        callPV(tex, level, format, type, img.length << 3, img, __functionAddress);
-    }
-
-    /** {@code void glReadnPixelsARB(GLint x, GLint y, GLsizei width, GLsizei height, GLenum format, GLenum type, GLsizei bufSize, void * data)} */
-    public static void glReadnPixelsARB(@NativeType("GLint") int x, @NativeType("GLint") int y, @NativeType("GLsizei") int width, @NativeType("GLsizei") int height, @NativeType("GLenum") int format, @NativeType("GLenum") int type, @NativeType("void *") short[] data) {
-        long __functionAddress = GL.getICD().glReadnPixelsARB;
-        if (CHECKS) {
-            check(__functionAddress);
-        }
-        callPV(x, y, width, height, format, type, data.length << 1, data, __functionAddress);
-    }
-
-    /** {@code void glReadnPixelsARB(GLint x, GLint y, GLsizei width, GLsizei height, GLenum format, GLenum type, GLsizei bufSize, void * data)} */
-    public static void glReadnPixelsARB(@NativeType("GLint") int x, @NativeType("GLint") int y, @NativeType("GLsizei") int width, @NativeType("GLsizei") int height, @NativeType("GLenum") int format, @NativeType("GLenum") int type, @NativeType("void *") int[] data) {
-        long __functionAddress = GL.getICD().glReadnPixelsARB;
-        if (CHECKS) {
-            check(__functionAddress);
-        }
-        callPV(x, y, width, height, format, type, data.length << 2, data, __functionAddress);
-    }
-
-    /** {@code void glReadnPixelsARB(GLint x, GLint y, GLsizei width, GLsizei height, GLenum format, GLenum type, GLsizei bufSize, void * data)} */
-    public static void glReadnPixelsARB(@NativeType("GLint") int x, @NativeType("GLint") int y, @NativeType("GLsizei") int width, @NativeType("GLsizei") int height, @NativeType("GLenum") int format, @NativeType("GLenum") int type, @NativeType("void *") float[] data) {
-        long __functionAddress = GL.getICD().glReadnPixelsARB;
-        if (CHECKS) {
-            check(__functionAddress);
-        }
-        callPV(x, y, width, height, format, type, data.length << 2, data, __functionAddress);
-    }
-
-    /** {@code void glGetnColorTableARB(GLenum target, GLenum format, GLenum type, GLsizei bufSize, void * table)} */
-    public static void glGetnColorTableARB(@NativeType("GLenum") int target, @NativeType("GLenum") int format, @NativeType("GLenum") int type, @NativeType("void *") short[] table) {
-        long __functionAddress = GL.getICD().glGetnColorTableARB;
-        if (CHECKS) {
-            check(__functionAddress);
-        }
-        callPV(target, format, type, table.length << 1, table, __functionAddress);
-    }
-
-    /** {@code void glGetnColorTableARB(GLenum target, GLenum format, GLenum type, GLsizei bufSize, void * table)} */
-    public static void glGetnColorTableARB(@NativeType("GLenum") int target, @NativeType("GLenum") int format, @NativeType("GLenum") int type, @NativeType("void *") int[] table) {
-        long __functionAddress = GL.getICD().glGetnColorTableARB;
-        if (CHECKS) {
-            check(__functionAddress);
-        }
-        callPV(target, format, type, table.length << 2, table, __functionAddress);
-    }
-
-    /** {@code void glGetnColorTableARB(GLenum target, GLenum format, GLenum type, GLsizei bufSize, void * table)} */
-    public static void glGetnColorTableARB(@NativeType("GLenum") int target, @NativeType("GLenum") int format, @NativeType("GLenum") int type, @NativeType("void *") float[] table) {
-        long __functionAddress = GL.getICD().glGetnColorTableARB;
-        if (CHECKS) {
-            check(__functionAddress);
-        }
-        callPV(target, format, type, table.length << 2, table, __functionAddress);
-    }
-
-    /** {@code void glGetnUniformfvARB(GLuint program, GLint location, GLsizei bufSize, GLfloat * params)} */
-    public static void glGetnUniformfvARB(@NativeType("GLuint") int program, @NativeType("GLint") int location, @NativeType("GLfloat *") float[] params) {
-        long __functionAddress = GL.getICD().glGetnUniformfvARB;
-        if (CHECKS) {
-            check(__functionAddress);
-        }
-        callPV(program, location, params.length, params, __functionAddress);
-    }
-
-    /** {@code void glGetnUniformivARB(GLuint program, GLint location, GLsizei bufSize, GLint * params)} */
-    public static void glGetnUniformivARB(@NativeType("GLuint") int program, @NativeType("GLint") int location, @NativeType("GLint *") int[] params) {
-        long __functionAddress = GL.getICD().glGetnUniformivARB;
-        if (CHECKS) {
-            check(__functionAddress);
-        }
-        callPV(program, location, params.length, params, __functionAddress);
-    }
-
-    /** {@code void glGetnUniformuivARB(GLuint program, GLint location, GLsizei bufSize, GLuint * params)} */
-    public static void glGetnUniformuivARB(@NativeType("GLuint") int program, @NativeType("GLint") int location, @NativeType("GLuint *") int[] params) {
-        long __functionAddress = GL.getICD().glGetnUniformuivARB;
-        if (CHECKS) {
-            check(__functionAddress);
-        }
-        callPV(program, location, params.length, params, __functionAddress);
-    }
-
-    /** {@code void glGetnUniformdvARB(GLuint program, GLint location, GLsizei bufSize, GLdouble * params)} */
-    public static void glGetnUniformdvARB(@NativeType("GLuint") int program, @NativeType("GLint") int location, @NativeType("GLdouble *") double[] params) {
-        long __functionAddress = GL.getICD().glGetnUniformdvARB;
-        if (CHECKS) {
-            check(__functionAddress);
-        }
-        callPV(program, location, params.length, params, __functionAddress);
     }
 
 }

@@ -5,12 +5,22 @@
  */
 package org.lwjgl.opengl;
 
-import org.lwjgl.system.*;
+import java.lang.foreign.*;
 
-import static org.lwjgl.system.Checks.*;
-import static org.lwjgl.system.JNI.*;
+import org.lwjgl.system.*;
+import org.lwjgl.system.ffm.*;
+
+import static org.lwjgl.system.ffm.FFM.*;
 
 public class GLX12 extends GLX11 {
+
+    public static final Binding $ = ffmGenerate(Binding.class, GL.LIBRARY_CONFIG);
+
+    @FFMFunctionAddress
+    @FFMPrefix("glX")
+    public interface Binding {
+        @FFMPointer long GetCurrentDisplay(MemorySegment __functionAddress);
+    }
 
     protected GLX12() {
         throw new UnsupportedOperationException();
@@ -19,13 +29,9 @@ public class GLX12 extends GLX11 {
     // --- [ glXGetCurrentDisplay ] ---
 
     /** {@code Display * glXGetCurrentDisplay(void)} */
-    @NativeType("Display *")
-    public static long glXGetCurrentDisplay() {
-        long __functionAddress = GL.getCapabilitiesGLXClient().glXGetCurrentDisplay;
-        if (CHECKS) {
-            check(__functionAddress);
-        }
-        return callP(__functionAddress);
+    public static @NativeType("Display *") long glXGetCurrentDisplay() {
+        var __functionAddress = GL.getCapabilitiesGLXClient().glXGetCurrentDisplay;
+        return $.GetCurrentDisplay(__functionAddress);
     }
 
 }

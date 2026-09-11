@@ -5,12 +5,22 @@
  */
 package org.lwjgl.vulkan;
 
-import org.lwjgl.system.*;
+import java.lang.foreign.*;
 
-import static org.lwjgl.system.Checks.*;
-import static org.lwjgl.system.JNI.*;
+import org.lwjgl.system.*;
+import org.lwjgl.system.ffm.*;
+
+import static org.lwjgl.system.ffm.FFM.*;
 
 public class EXTMetalObjects {
+
+    public static final Binding $ = ffmGenerate(Binding.class, VK.LIBRARY_CONFIG);
+
+    @FFMFunctionAddress
+    @FFMPrefix("vk")
+    public interface Binding {
+        void ExportMetalObjectsEXT(MemorySegment __functionAddress, @FFMPointer long device, @FFMPointer long pMetalObjectsInfo);
+    }
 
     public static final int VK_EXT_METAL_OBJECTS_SPEC_VERSION = 2;
 
@@ -46,11 +56,8 @@ public class EXTMetalObjects {
 
     /** {@code void vkExportMetalObjectsEXT(VkDevice device, VkExportMetalObjectsInfoEXT * pMetalObjectsInfo)} */
     public static void nvkExportMetalObjectsEXT(VkDevice device, long pMetalObjectsInfo) {
-        long __functionAddress = device.getCapabilities().vkExportMetalObjectsEXT;
-        if (CHECKS) {
-            check(__functionAddress);
-        }
-        callPPV(device.address(), pMetalObjectsInfo, __functionAddress);
+        var __functionAddress = device.capabilities().vkExportMetalObjectsEXT;
+        $.ExportMetalObjectsEXT(__functionAddress, device.address(), pMetalObjectsInfo);
     }
 
     /** {@code void vkExportMetalObjectsEXT(VkDevice device, VkExportMetalObjectsInfoEXT * pMetalObjectsInfo)} */

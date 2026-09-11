@@ -14,7 +14,6 @@ import org.lwjgl.system.*;
 
 import static org.lwjgl.system.Checks.*;
 import static org.lwjgl.system.MemoryUtil.*;
-import static org.lwjgl.system.MemoryStack.*;
 
 /**
  * <pre><code>
@@ -47,7 +46,7 @@ public class XrSpatialReferenceImageEXT extends Struct<XrSpatialReferenceImageEX
         PLANES;
 
     static {
-        Layout layout = __struct(
+        var layout = __struct(
             __member(4),
             __member(POINTER_SIZE),
             __member(4),
@@ -85,33 +84,27 @@ public class XrSpatialReferenceImageEXT extends Struct<XrSpatialReferenceImageEX
      * <p>The created instance holds a strong reference to the container object.</p>
      */
     public XrSpatialReferenceImageEXT(ByteBuffer container) {
-        super(memAddress(container), __checkContainer(container, SIZEOF));
+        __checkContainer(container, SIZEOF);
+        super(memAddress(container), container);
     }
 
     @Override
     public int sizeof() { return SIZEOF; }
 
     /** @return the value of the {@code type} field. */
-    @NativeType("XrStructureType")
-    public int type() { return ntype(address()); }
+    public @NativeType("XrStructureType") int type() { return ntype(address()); }
     /** @return the value of the {@code next} field. */
-    @NativeType("void const *")
-    public long next() { return nnext(address()); }
+    public @NativeType("void const *") long next() { return nnext(address()); }
     /** @return the value of the {@code width} field. */
-    @NativeType("uint32_t")
-    public int width() { return nwidth(address()); }
+    public @NativeType("uint32_t") int width() { return nwidth(address()); }
     /** @return the value of the {@code height} field. */
-    @NativeType("uint32_t")
-    public int height() { return nheight(address()); }
+    public @NativeType("uint32_t") int height() { return nheight(address()); }
     /** @return the value of the {@code format} field. */
-    @NativeType("XrSpatialReferenceImageFormatEXT")
-    public int format() { return nformat(address()); }
+    public @NativeType("XrSpatialReferenceImageFormatEXT") int format() { return nformat(address()); }
     /** @return the value of the {@code planeCount} field. */
-    @NativeType("uint32_t")
-    public int planeCount() { return nplaneCount(address()); }
+    public @NativeType("uint32_t") int planeCount() { return nplaneCount(address()); }
     /** @return a {@link XrSpatialReferenceImagePlaneEXT.Buffer} view of the struct array pointed to by the {@code planes} field. */
-    @NativeType("XrSpatialReferenceImagePlaneEXT const *")
-    public XrSpatialReferenceImagePlaneEXT.Buffer planes() { return nplanes(address()); }
+    public @NativeType("XrSpatialReferenceImagePlaneEXT const *") XrSpatialReferenceImagePlaneEXT.Buffer planes() { return nplanes(address()); }
 
     /** Sets the specified value to the {@code type} field. */
     public XrSpatialReferenceImageEXT type(@NativeType("XrStructureType") int value) { ntype(address(), value); return this; }
@@ -147,7 +140,6 @@ public class XrSpatialReferenceImageEXT extends Struct<XrSpatialReferenceImageEX
         height(height);
         format(format);
         planes(planes);
-
         return this;
     }
 
@@ -177,7 +169,7 @@ public class XrSpatialReferenceImageEXT extends Struct<XrSpatialReferenceImageEX
 
     /** Returns a new {@code XrSpatialReferenceImageEXT} instance allocated with {@link BufferUtils}. */
     public static XrSpatialReferenceImageEXT create() {
-        ByteBuffer container = BufferUtils.createByteBuffer(SIZEOF);
+        var container = BufferUtils.createByteBuffer(SIZEOF);
         return new XrSpatialReferenceImageEXT(memAddress(container), container);
     }
 
@@ -215,7 +207,7 @@ public class XrSpatialReferenceImageEXT extends Struct<XrSpatialReferenceImageEX
      * @param capacity the buffer capacity
      */
     public static XrSpatialReferenceImageEXT.Buffer create(int capacity) {
-        ByteBuffer container = __create(capacity, SIZEOF);
+        var container = __create(capacity, SIZEOF);
         return new Buffer(memAddress(container), container, -1, 0, capacity, capacity);
     }
 
@@ -274,19 +266,19 @@ public class XrSpatialReferenceImageEXT extends Struct<XrSpatialReferenceImageEX
 
     // -----------------------------------
 
-    /** Unsafe version of {@link #type}. */
+    /** Unsafe version of {@link #type() type}. */
     public static int ntype(long struct) { return memGetInt(struct + XrSpatialReferenceImageEXT.TYPE); }
-    /** Unsafe version of {@link #next}. */
+    /** Unsafe version of {@link #next() next}. */
     public static long nnext(long struct) { return memGetAddress(struct + XrSpatialReferenceImageEXT.NEXT); }
-    /** Unsafe version of {@link #width}. */
+    /** Unsafe version of {@link #width() width}. */
     public static int nwidth(long struct) { return memGetInt(struct + XrSpatialReferenceImageEXT.WIDTH); }
-    /** Unsafe version of {@link #height}. */
+    /** Unsafe version of {@link #height() height}. */
     public static int nheight(long struct) { return memGetInt(struct + XrSpatialReferenceImageEXT.HEIGHT); }
-    /** Unsafe version of {@link #format}. */
+    /** Unsafe version of {@link #format() format}. */
     public static int nformat(long struct) { return memGetInt(struct + XrSpatialReferenceImageEXT.FORMAT); }
-    /** Unsafe version of {@link #planeCount}. */
+    /** Unsafe version of {@link #planeCount() planeCount}. */
     public static int nplaneCount(long struct) { return memGetInt(struct + XrSpatialReferenceImageEXT.PLANECOUNT); }
-    /** Unsafe version of {@link #planes}. */
+    /** Unsafe version of {@link #planes() planes}. */
     public static XrSpatialReferenceImagePlaneEXT.Buffer nplanes(long struct) { return XrSpatialReferenceImagePlaneEXT.create(memGetAddress(struct + XrSpatialReferenceImageEXT.PLANES), nplaneCount(struct)); }
 
     /** Unsafe version of {@link #type(int) type}. */
@@ -302,7 +294,10 @@ public class XrSpatialReferenceImageEXT extends Struct<XrSpatialReferenceImageEX
     /** Sets the specified value to the {@code planeCount} field of the specified {@code struct}. */
     public static void nplaneCount(long struct, int value) { memPutInt(struct + XrSpatialReferenceImageEXT.PLANECOUNT, value); }
     /** Unsafe version of {@link #planes(XrSpatialReferenceImagePlaneEXT.Buffer) planes}. */
-    public static void nplanes(long struct, XrSpatialReferenceImagePlaneEXT.Buffer value) { memPutAddress(struct + XrSpatialReferenceImageEXT.PLANES, value.address()); nplaneCount(struct, value.remaining()); }
+    public static void nplanes(long struct, XrSpatialReferenceImagePlaneEXT.Buffer value) {
+        memPutAddress(struct + XrSpatialReferenceImageEXT.PLANES, value.address());
+        nplaneCount(struct, value.remaining());
+    }
 
     /**
      * Validates pointer members that should not be {@code NULL}.
@@ -311,7 +306,7 @@ public class XrSpatialReferenceImageEXT extends Struct<XrSpatialReferenceImageEX
      */
     public static void validate(long struct) {
         int planeCount = nplaneCount(struct);
-        long planes = memGetAddress(struct + XrSpatialReferenceImageEXT.PLANES);
+        var planes = memGetAddress(struct + XrSpatialReferenceImageEXT.PLANES);
         check(planes);
         validate(planes, planeCount, XrSpatialReferenceImagePlaneEXT.SIZEOF, XrSpatialReferenceImagePlaneEXT::validate);
     }
@@ -360,26 +355,19 @@ public class XrSpatialReferenceImageEXT extends Struct<XrSpatialReferenceImageEX
         }
 
         /** @return the value of the {@code type} field. */
-        @NativeType("XrStructureType")
-        public int type() { return XrSpatialReferenceImageEXT.ntype(address()); }
+        public @NativeType("XrStructureType") int type() { return XrSpatialReferenceImageEXT.ntype(address()); }
         /** @return the value of the {@code next} field. */
-        @NativeType("void const *")
-        public long next() { return XrSpatialReferenceImageEXT.nnext(address()); }
+        public @NativeType("void const *") long next() { return XrSpatialReferenceImageEXT.nnext(address()); }
         /** @return the value of the {@code width} field. */
-        @NativeType("uint32_t")
-        public int width() { return XrSpatialReferenceImageEXT.nwidth(address()); }
+        public @NativeType("uint32_t") int width() { return XrSpatialReferenceImageEXT.nwidth(address()); }
         /** @return the value of the {@code height} field. */
-        @NativeType("uint32_t")
-        public int height() { return XrSpatialReferenceImageEXT.nheight(address()); }
+        public @NativeType("uint32_t") int height() { return XrSpatialReferenceImageEXT.nheight(address()); }
         /** @return the value of the {@code format} field. */
-        @NativeType("XrSpatialReferenceImageFormatEXT")
-        public int format() { return XrSpatialReferenceImageEXT.nformat(address()); }
+        public @NativeType("XrSpatialReferenceImageFormatEXT") int format() { return XrSpatialReferenceImageEXT.nformat(address()); }
         /** @return the value of the {@code planeCount} field. */
-        @NativeType("uint32_t")
-        public int planeCount() { return XrSpatialReferenceImageEXT.nplaneCount(address()); }
+        public @NativeType("uint32_t") int planeCount() { return XrSpatialReferenceImageEXT.nplaneCount(address()); }
         /** @return a {@link XrSpatialReferenceImagePlaneEXT.Buffer} view of the struct array pointed to by the {@code planes} field. */
-        @NativeType("XrSpatialReferenceImagePlaneEXT const *")
-        public XrSpatialReferenceImagePlaneEXT.Buffer planes() { return XrSpatialReferenceImageEXT.nplanes(address()); }
+        public @NativeType("XrSpatialReferenceImagePlaneEXT const *") XrSpatialReferenceImagePlaneEXT.Buffer planes() { return XrSpatialReferenceImageEXT.nplanes(address()); }
 
         /** Sets the specified value to the {@code type} field. */
         public XrSpatialReferenceImageEXT.Buffer type(@NativeType("XrStructureType") int value) { XrSpatialReferenceImageEXT.ntype(address(), value); return this; }

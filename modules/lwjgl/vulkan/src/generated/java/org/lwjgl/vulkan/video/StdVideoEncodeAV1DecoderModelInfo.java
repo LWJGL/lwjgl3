@@ -13,7 +13,6 @@ import org.lwjgl.*;
 import org.lwjgl.system.*;
 
 import static org.lwjgl.system.MemoryUtil.*;
-import static org.lwjgl.system.MemoryStack.*;
 
 /**
  * <pre>{@code
@@ -42,7 +41,7 @@ public class StdVideoEncodeAV1DecoderModelInfo extends Struct<StdVideoEncodeAV1D
         NUM_UNITS_IN_DECODING_TICK;
 
     static {
-        Layout layout = __struct(
+        var layout = __struct(
             __member(1),
             __member(1),
             __member(1),
@@ -76,24 +75,21 @@ public class StdVideoEncodeAV1DecoderModelInfo extends Struct<StdVideoEncodeAV1D
      * <p>The created instance holds a strong reference to the container object.</p>
      */
     public StdVideoEncodeAV1DecoderModelInfo(ByteBuffer container) {
-        super(memAddress(container), __checkContainer(container, SIZEOF));
+        __checkContainer(container, SIZEOF);
+        super(memAddress(container), container);
     }
 
     @Override
     public int sizeof() { return SIZEOF; }
 
     /** @return the value of the {@code buffer_delay_length_minus_1} field. */
-    @NativeType("uint8_t")
-    public byte buffer_delay_length_minus_1() { return nbuffer_delay_length_minus_1(address()); }
+    public @NativeType("uint8_t") byte buffer_delay_length_minus_1() { return nbuffer_delay_length_minus_1(address()); }
     /** @return the value of the {@code buffer_removal_time_length_minus_1} field. */
-    @NativeType("uint8_t")
-    public byte buffer_removal_time_length_minus_1() { return nbuffer_removal_time_length_minus_1(address()); }
+    public @NativeType("uint8_t") byte buffer_removal_time_length_minus_1() { return nbuffer_removal_time_length_minus_1(address()); }
     /** @return the value of the {@code frame_presentation_time_length_minus_1} field. */
-    @NativeType("uint8_t")
-    public byte frame_presentation_time_length_minus_1() { return nframe_presentation_time_length_minus_1(address()); }
+    public @NativeType("uint8_t") byte frame_presentation_time_length_minus_1() { return nframe_presentation_time_length_minus_1(address()); }
     /** @return the value of the {@code num_units_in_decoding_tick} field. */
-    @NativeType("uint32_t")
-    public int num_units_in_decoding_tick() { return nnum_units_in_decoding_tick(address()); }
+    public @NativeType("uint32_t") int num_units_in_decoding_tick() { return nnum_units_in_decoding_tick(address()); }
 
     /** Sets the specified value to the {@code buffer_delay_length_minus_1} field. */
     public StdVideoEncodeAV1DecoderModelInfo buffer_delay_length_minus_1(@NativeType("uint8_t") byte value) { nbuffer_delay_length_minus_1(address(), value); return this; }
@@ -115,7 +111,6 @@ public class StdVideoEncodeAV1DecoderModelInfo extends Struct<StdVideoEncodeAV1D
         buffer_removal_time_length_minus_1(buffer_removal_time_length_minus_1);
         frame_presentation_time_length_minus_1(frame_presentation_time_length_minus_1);
         num_units_in_decoding_tick(num_units_in_decoding_tick);
-
         return this;
     }
 
@@ -145,7 +140,7 @@ public class StdVideoEncodeAV1DecoderModelInfo extends Struct<StdVideoEncodeAV1D
 
     /** Returns a new {@code StdVideoEncodeAV1DecoderModelInfo} instance allocated with {@link BufferUtils}. */
     public static StdVideoEncodeAV1DecoderModelInfo create() {
-        ByteBuffer container = BufferUtils.createByteBuffer(SIZEOF);
+        var container = BufferUtils.createByteBuffer(SIZEOF);
         return new StdVideoEncodeAV1DecoderModelInfo(memAddress(container), container);
     }
 
@@ -183,7 +178,7 @@ public class StdVideoEncodeAV1DecoderModelInfo extends Struct<StdVideoEncodeAV1D
      * @param capacity the buffer capacity
      */
     public static StdVideoEncodeAV1DecoderModelInfo.Buffer create(int capacity) {
-        ByteBuffer container = __create(capacity, SIZEOF);
+        var container = __create(capacity, SIZEOF);
         return new Buffer(memAddress(container), container, -1, 0, capacity, capacity);
     }
 
@@ -242,14 +237,14 @@ public class StdVideoEncodeAV1DecoderModelInfo extends Struct<StdVideoEncodeAV1D
 
     // -----------------------------------
 
-    /** Unsafe version of {@link #buffer_delay_length_minus_1}. */
+    /** Unsafe version of {@link #buffer_delay_length_minus_1() buffer_delay_length_minus_1}. */
     public static byte nbuffer_delay_length_minus_1(long struct) { return memGetByte(struct + StdVideoEncodeAV1DecoderModelInfo.BUFFER_DELAY_LENGTH_MINUS_1); }
-    /** Unsafe version of {@link #buffer_removal_time_length_minus_1}. */
+    /** Unsafe version of {@link #buffer_removal_time_length_minus_1() buffer_removal_time_length_minus_1}. */
     public static byte nbuffer_removal_time_length_minus_1(long struct) { return memGetByte(struct + StdVideoEncodeAV1DecoderModelInfo.BUFFER_REMOVAL_TIME_LENGTH_MINUS_1); }
-    /** Unsafe version of {@link #frame_presentation_time_length_minus_1}. */
+    /** Unsafe version of {@link #frame_presentation_time_length_minus_1() frame_presentation_time_length_minus_1}. */
     public static byte nframe_presentation_time_length_minus_1(long struct) { return memGetByte(struct + StdVideoEncodeAV1DecoderModelInfo.FRAME_PRESENTATION_TIME_LENGTH_MINUS_1); }
     static byte nreserved1(long struct) { return memGetByte(struct + StdVideoEncodeAV1DecoderModelInfo.RESERVED1); }
-    /** Unsafe version of {@link #num_units_in_decoding_tick}. */
+    /** Unsafe version of {@link #num_units_in_decoding_tick() num_units_in_decoding_tick}. */
     public static int nnum_units_in_decoding_tick(long struct) { return memGetInt(struct + StdVideoEncodeAV1DecoderModelInfo.NUM_UNITS_IN_DECODING_TICK); }
 
     /** Unsafe version of {@link #buffer_delay_length_minus_1(byte) buffer_delay_length_minus_1}. */
@@ -306,17 +301,13 @@ public class StdVideoEncodeAV1DecoderModelInfo extends Struct<StdVideoEncodeAV1D
         }
 
         /** @return the value of the {@code buffer_delay_length_minus_1} field. */
-        @NativeType("uint8_t")
-        public byte buffer_delay_length_minus_1() { return StdVideoEncodeAV1DecoderModelInfo.nbuffer_delay_length_minus_1(address()); }
+        public @NativeType("uint8_t") byte buffer_delay_length_minus_1() { return StdVideoEncodeAV1DecoderModelInfo.nbuffer_delay_length_minus_1(address()); }
         /** @return the value of the {@code buffer_removal_time_length_minus_1} field. */
-        @NativeType("uint8_t")
-        public byte buffer_removal_time_length_minus_1() { return StdVideoEncodeAV1DecoderModelInfo.nbuffer_removal_time_length_minus_1(address()); }
+        public @NativeType("uint8_t") byte buffer_removal_time_length_minus_1() { return StdVideoEncodeAV1DecoderModelInfo.nbuffer_removal_time_length_minus_1(address()); }
         /** @return the value of the {@code frame_presentation_time_length_minus_1} field. */
-        @NativeType("uint8_t")
-        public byte frame_presentation_time_length_minus_1() { return StdVideoEncodeAV1DecoderModelInfo.nframe_presentation_time_length_minus_1(address()); }
+        public @NativeType("uint8_t") byte frame_presentation_time_length_minus_1() { return StdVideoEncodeAV1DecoderModelInfo.nframe_presentation_time_length_minus_1(address()); }
         /** @return the value of the {@code num_units_in_decoding_tick} field. */
-        @NativeType("uint32_t")
-        public int num_units_in_decoding_tick() { return StdVideoEncodeAV1DecoderModelInfo.nnum_units_in_decoding_tick(address()); }
+        public @NativeType("uint32_t") int num_units_in_decoding_tick() { return StdVideoEncodeAV1DecoderModelInfo.nnum_units_in_decoding_tick(address()); }
 
         /** Sets the specified value to the {@code buffer_delay_length_minus_1} field. */
         public StdVideoEncodeAV1DecoderModelInfo.Buffer buffer_delay_length_minus_1(@NativeType("uint8_t") byte value) { StdVideoEncodeAV1DecoderModelInfo.nbuffer_delay_length_minus_1(address(), value); return this; }

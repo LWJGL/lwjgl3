@@ -53,7 +53,7 @@ public class hwloc_topology_cpubind_support extends Struct<hwloc_topology_cpubin
         GET_THISTHREAD_LAST_CPU_LOCATION;
 
     static {
-        Layout layout = __struct(
+        var layout = __struct(
             __member(1),
             __member(1),
             __member(1),
@@ -99,45 +99,35 @@ public class hwloc_topology_cpubind_support extends Struct<hwloc_topology_cpubin
      * <p>The created instance holds a strong reference to the container object.</p>
      */
     public hwloc_topology_cpubind_support(ByteBuffer container) {
-        super(memAddress(container), __checkContainer(container, SIZEOF));
+        __checkContainer(container, SIZEOF);
+        super(memAddress(container), container);
     }
 
     @Override
     public int sizeof() { return SIZEOF; }
 
     /** @return the value of the {@code set_thisproc_cpubind} field. */
-    @NativeType("unsigned char")
-    public boolean set_thisproc_cpubind() { return nset_thisproc_cpubind(address()); }
+    public @NativeType("unsigned char") boolean set_thisproc_cpubind() { return nset_thisproc_cpubind(address()); }
     /** @return the value of the {@code get_thisproc_cpubind} field. */
-    @NativeType("unsigned char")
-    public boolean get_thisproc_cpubind() { return nget_thisproc_cpubind(address()); }
+    public @NativeType("unsigned char") boolean get_thisproc_cpubind() { return nget_thisproc_cpubind(address()); }
     /** @return the value of the {@code set_proc_cpubind} field. */
-    @NativeType("unsigned char")
-    public boolean set_proc_cpubind() { return nset_proc_cpubind(address()); }
+    public @NativeType("unsigned char") boolean set_proc_cpubind() { return nset_proc_cpubind(address()); }
     /** @return the value of the {@code get_proc_cpubind} field. */
-    @NativeType("unsigned char")
-    public boolean get_proc_cpubind() { return nget_proc_cpubind(address()); }
+    public @NativeType("unsigned char") boolean get_proc_cpubind() { return nget_proc_cpubind(address()); }
     /** @return the value of the {@code set_thisthread_cpubind} field. */
-    @NativeType("unsigned char")
-    public boolean set_thisthread_cpubind() { return nset_thisthread_cpubind(address()); }
+    public @NativeType("unsigned char") boolean set_thisthread_cpubind() { return nset_thisthread_cpubind(address()); }
     /** @return the value of the {@code get_thisthread_cpubind} field. */
-    @NativeType("unsigned char")
-    public boolean get_thisthread_cpubind() { return nget_thisthread_cpubind(address()); }
+    public @NativeType("unsigned char") boolean get_thisthread_cpubind() { return nget_thisthread_cpubind(address()); }
     /** @return the value of the {@code set_thread_cpubind} field. */
-    @NativeType("unsigned char")
-    public boolean set_thread_cpubind() { return nset_thread_cpubind(address()); }
+    public @NativeType("unsigned char") boolean set_thread_cpubind() { return nset_thread_cpubind(address()); }
     /** @return the value of the {@code get_thread_cpubind} field. */
-    @NativeType("unsigned char")
-    public boolean get_thread_cpubind() { return nget_thread_cpubind(address()); }
+    public @NativeType("unsigned char") boolean get_thread_cpubind() { return nget_thread_cpubind(address()); }
     /** @return the value of the {@code get_thisproc_last_cpu_location} field. */
-    @NativeType("unsigned char")
-    public boolean get_thisproc_last_cpu_location() { return nget_thisproc_last_cpu_location(address()); }
+    public @NativeType("unsigned char") boolean get_thisproc_last_cpu_location() { return nget_thisproc_last_cpu_location(address()); }
     /** @return the value of the {@code get_proc_last_cpu_location} field. */
-    @NativeType("unsigned char")
-    public boolean get_proc_last_cpu_location() { return nget_proc_last_cpu_location(address()); }
+    public @NativeType("unsigned char") boolean get_proc_last_cpu_location() { return nget_proc_last_cpu_location(address()); }
     /** @return the value of the {@code get_thisthread_last_cpu_location} field. */
-    @NativeType("unsigned char")
-    public boolean get_thisthread_last_cpu_location() { return nget_thisthread_last_cpu_location(address()); }
+    public @NativeType("unsigned char") boolean get_thisthread_last_cpu_location() { return nget_thisthread_last_cpu_location(address()); }
 
     // -----------------------------------
 
@@ -168,27 +158,27 @@ public class hwloc_topology_cpubind_support extends Struct<hwloc_topology_cpubin
 
     // -----------------------------------
 
-    /** Unsafe version of {@link #set_thisproc_cpubind}. */
+    /** Unsafe version of {@link #set_thisproc_cpubind() set_thisproc_cpubind}. */
     public static boolean nset_thisproc_cpubind(long struct) { return memGetByte(struct + hwloc_topology_cpubind_support.SET_THISPROC_CPUBIND) != 0; }
-    /** Unsafe version of {@link #get_thisproc_cpubind}. */
+    /** Unsafe version of {@link #get_thisproc_cpubind() get_thisproc_cpubind}. */
     public static boolean nget_thisproc_cpubind(long struct) { return memGetByte(struct + hwloc_topology_cpubind_support.GET_THISPROC_CPUBIND) != 0; }
-    /** Unsafe version of {@link #set_proc_cpubind}. */
+    /** Unsafe version of {@link #set_proc_cpubind() set_proc_cpubind}. */
     public static boolean nset_proc_cpubind(long struct) { return memGetByte(struct + hwloc_topology_cpubind_support.SET_PROC_CPUBIND) != 0; }
-    /** Unsafe version of {@link #get_proc_cpubind}. */
+    /** Unsafe version of {@link #get_proc_cpubind() get_proc_cpubind}. */
     public static boolean nget_proc_cpubind(long struct) { return memGetByte(struct + hwloc_topology_cpubind_support.GET_PROC_CPUBIND) != 0; }
-    /** Unsafe version of {@link #set_thisthread_cpubind}. */
+    /** Unsafe version of {@link #set_thisthread_cpubind() set_thisthread_cpubind}. */
     public static boolean nset_thisthread_cpubind(long struct) { return memGetByte(struct + hwloc_topology_cpubind_support.SET_THISTHREAD_CPUBIND) != 0; }
-    /** Unsafe version of {@link #get_thisthread_cpubind}. */
+    /** Unsafe version of {@link #get_thisthread_cpubind() get_thisthread_cpubind}. */
     public static boolean nget_thisthread_cpubind(long struct) { return memGetByte(struct + hwloc_topology_cpubind_support.GET_THISTHREAD_CPUBIND) != 0; }
-    /** Unsafe version of {@link #set_thread_cpubind}. */
+    /** Unsafe version of {@link #set_thread_cpubind() set_thread_cpubind}. */
     public static boolean nset_thread_cpubind(long struct) { return memGetByte(struct + hwloc_topology_cpubind_support.SET_THREAD_CPUBIND) != 0; }
-    /** Unsafe version of {@link #get_thread_cpubind}. */
+    /** Unsafe version of {@link #get_thread_cpubind() get_thread_cpubind}. */
     public static boolean nget_thread_cpubind(long struct) { return memGetByte(struct + hwloc_topology_cpubind_support.GET_THREAD_CPUBIND) != 0; }
-    /** Unsafe version of {@link #get_thisproc_last_cpu_location}. */
+    /** Unsafe version of {@link #get_thisproc_last_cpu_location() get_thisproc_last_cpu_location}. */
     public static boolean nget_thisproc_last_cpu_location(long struct) { return memGetByte(struct + hwloc_topology_cpubind_support.GET_THISPROC_LAST_CPU_LOCATION) != 0; }
-    /** Unsafe version of {@link #get_proc_last_cpu_location}. */
+    /** Unsafe version of {@link #get_proc_last_cpu_location() get_proc_last_cpu_location}. */
     public static boolean nget_proc_last_cpu_location(long struct) { return memGetByte(struct + hwloc_topology_cpubind_support.GET_PROC_LAST_CPU_LOCATION) != 0; }
-    /** Unsafe version of {@link #get_thisthread_last_cpu_location}. */
+    /** Unsafe version of {@link #get_thisthread_last_cpu_location() get_thisthread_last_cpu_location}. */
     public static boolean nget_thisthread_last_cpu_location(long struct) { return memGetByte(struct + hwloc_topology_cpubind_support.GET_THISTHREAD_LAST_CPU_LOCATION) != 0; }
 
     // -----------------------------------
@@ -235,38 +225,27 @@ public class hwloc_topology_cpubind_support extends Struct<hwloc_topology_cpubin
         }
 
         /** @return the value of the {@code set_thisproc_cpubind} field. */
-        @NativeType("unsigned char")
-        public boolean set_thisproc_cpubind() { return hwloc_topology_cpubind_support.nset_thisproc_cpubind(address()); }
+        public @NativeType("unsigned char") boolean set_thisproc_cpubind() { return hwloc_topology_cpubind_support.nset_thisproc_cpubind(address()); }
         /** @return the value of the {@code get_thisproc_cpubind} field. */
-        @NativeType("unsigned char")
-        public boolean get_thisproc_cpubind() { return hwloc_topology_cpubind_support.nget_thisproc_cpubind(address()); }
+        public @NativeType("unsigned char") boolean get_thisproc_cpubind() { return hwloc_topology_cpubind_support.nget_thisproc_cpubind(address()); }
         /** @return the value of the {@code set_proc_cpubind} field. */
-        @NativeType("unsigned char")
-        public boolean set_proc_cpubind() { return hwloc_topology_cpubind_support.nset_proc_cpubind(address()); }
+        public @NativeType("unsigned char") boolean set_proc_cpubind() { return hwloc_topology_cpubind_support.nset_proc_cpubind(address()); }
         /** @return the value of the {@code get_proc_cpubind} field. */
-        @NativeType("unsigned char")
-        public boolean get_proc_cpubind() { return hwloc_topology_cpubind_support.nget_proc_cpubind(address()); }
+        public @NativeType("unsigned char") boolean get_proc_cpubind() { return hwloc_topology_cpubind_support.nget_proc_cpubind(address()); }
         /** @return the value of the {@code set_thisthread_cpubind} field. */
-        @NativeType("unsigned char")
-        public boolean set_thisthread_cpubind() { return hwloc_topology_cpubind_support.nset_thisthread_cpubind(address()); }
+        public @NativeType("unsigned char") boolean set_thisthread_cpubind() { return hwloc_topology_cpubind_support.nset_thisthread_cpubind(address()); }
         /** @return the value of the {@code get_thisthread_cpubind} field. */
-        @NativeType("unsigned char")
-        public boolean get_thisthread_cpubind() { return hwloc_topology_cpubind_support.nget_thisthread_cpubind(address()); }
+        public @NativeType("unsigned char") boolean get_thisthread_cpubind() { return hwloc_topology_cpubind_support.nget_thisthread_cpubind(address()); }
         /** @return the value of the {@code set_thread_cpubind} field. */
-        @NativeType("unsigned char")
-        public boolean set_thread_cpubind() { return hwloc_topology_cpubind_support.nset_thread_cpubind(address()); }
+        public @NativeType("unsigned char") boolean set_thread_cpubind() { return hwloc_topology_cpubind_support.nset_thread_cpubind(address()); }
         /** @return the value of the {@code get_thread_cpubind} field. */
-        @NativeType("unsigned char")
-        public boolean get_thread_cpubind() { return hwloc_topology_cpubind_support.nget_thread_cpubind(address()); }
+        public @NativeType("unsigned char") boolean get_thread_cpubind() { return hwloc_topology_cpubind_support.nget_thread_cpubind(address()); }
         /** @return the value of the {@code get_thisproc_last_cpu_location} field. */
-        @NativeType("unsigned char")
-        public boolean get_thisproc_last_cpu_location() { return hwloc_topology_cpubind_support.nget_thisproc_last_cpu_location(address()); }
+        public @NativeType("unsigned char") boolean get_thisproc_last_cpu_location() { return hwloc_topology_cpubind_support.nget_thisproc_last_cpu_location(address()); }
         /** @return the value of the {@code get_proc_last_cpu_location} field. */
-        @NativeType("unsigned char")
-        public boolean get_proc_last_cpu_location() { return hwloc_topology_cpubind_support.nget_proc_last_cpu_location(address()); }
+        public @NativeType("unsigned char") boolean get_proc_last_cpu_location() { return hwloc_topology_cpubind_support.nget_proc_last_cpu_location(address()); }
         /** @return the value of the {@code get_thisthread_last_cpu_location} field. */
-        @NativeType("unsigned char")
-        public boolean get_thisthread_last_cpu_location() { return hwloc_topology_cpubind_support.nget_thisthread_last_cpu_location(address()); }
+        public @NativeType("unsigned char") boolean get_thisthread_last_cpu_location() { return hwloc_topology_cpubind_support.nget_thisthread_last_cpu_location(address()); }
 
     }
 

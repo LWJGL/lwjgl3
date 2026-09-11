@@ -14,7 +14,6 @@ import org.lwjgl.system.*;
 
 import static org.lwjgl.system.Checks.*;
 import static org.lwjgl.system.MemoryUtil.*;
-import static org.lwjgl.system.MemoryStack.*;
 
 /**
  * <pre>{@code
@@ -49,7 +48,7 @@ public class VkPresentInfoKHR extends Struct<VkPresentInfoKHR> implements Native
         PRESULTS;
 
     static {
-        Layout layout = __struct(
+        var layout = __struct(
             __member(4),
             __member(POINTER_SIZE),
             __member(4),
@@ -89,36 +88,29 @@ public class VkPresentInfoKHR extends Struct<VkPresentInfoKHR> implements Native
      * <p>The created instance holds a strong reference to the container object.</p>
      */
     public VkPresentInfoKHR(ByteBuffer container) {
-        super(memAddress(container), __checkContainer(container, SIZEOF));
+        __checkContainer(container, SIZEOF);
+        super(memAddress(container), container);
     }
 
     @Override
     public int sizeof() { return SIZEOF; }
 
     /** @return the value of the {@code sType} field. */
-    @NativeType("VkStructureType")
-    public int sType() { return nsType(address()); }
+    public @NativeType("VkStructureType") int sType() { return nsType(address()); }
     /** @return the value of the {@code pNext} field. */
-    @NativeType("void const *")
-    public long pNext() { return npNext(address()); }
+    public @NativeType("void const *") long pNext() { return npNext(address()); }
     /** @return the value of the {@code waitSemaphoreCount} field. */
-    @NativeType("uint32_t")
-    public int waitSemaphoreCount() { return nwaitSemaphoreCount(address()); }
+    public @NativeType("uint32_t") int waitSemaphoreCount() { return nwaitSemaphoreCount(address()); }
     /** @return a {@link LongBuffer} view of the data pointed to by the {@code pWaitSemaphores} field. */
-    @NativeType("VkSemaphore const *")
-    public @Nullable LongBuffer pWaitSemaphores() { return npWaitSemaphores(address()); }
+    public @Nullable @NativeType("VkSemaphore const *") LongBuffer pWaitSemaphores() { return npWaitSemaphores(address()); }
     /** @return the value of the {@code swapchainCount} field. */
-    @NativeType("uint32_t")
-    public int swapchainCount() { return nswapchainCount(address()); }
+    public @NativeType("uint32_t") int swapchainCount() { return nswapchainCount(address()); }
     /** @return a {@link LongBuffer} view of the data pointed to by the {@code pSwapchains} field. */
-    @NativeType("VkSwapchainKHR const *")
-    public LongBuffer pSwapchains() { return npSwapchains(address()); }
+    public @NativeType("VkSwapchainKHR const *") LongBuffer pSwapchains() { return npSwapchains(address()); }
     /** @return a {@link IntBuffer} view of the data pointed to by the {@code pImageIndices} field. */
-    @NativeType("uint32_t const *")
-    public IntBuffer pImageIndices() { return npImageIndices(address()); }
+    public @NativeType("uint32_t const *") IntBuffer pImageIndices() { return npImageIndices(address()); }
     /** @return a {@link IntBuffer} view of the data pointed to by the {@code pResults} field. */
-    @NativeType("VkResult *")
-    public @Nullable IntBuffer pResults() { return npResults(address()); }
+    public @Nullable @NativeType("VkResult *") IntBuffer pResults() { return npResults(address()); }
 
     /** Sets the specified value to the {@code sType} field. */
     public VkPresentInfoKHR sType(@NativeType("VkStructureType") int value) { nsType(address(), value); return this; }
@@ -182,7 +174,6 @@ public class VkPresentInfoKHR extends Struct<VkPresentInfoKHR> implements Native
         pSwapchains(pSwapchains);
         pImageIndices(pImageIndices);
         pResults(pResults);
-
         return this;
     }
 
@@ -212,7 +203,7 @@ public class VkPresentInfoKHR extends Struct<VkPresentInfoKHR> implements Native
 
     /** Returns a new {@code VkPresentInfoKHR} instance allocated with {@link BufferUtils}. */
     public static VkPresentInfoKHR create() {
-        ByteBuffer container = BufferUtils.createByteBuffer(SIZEOF);
+        var container = BufferUtils.createByteBuffer(SIZEOF);
         return new VkPresentInfoKHR(memAddress(container), container);
     }
 
@@ -250,7 +241,7 @@ public class VkPresentInfoKHR extends Struct<VkPresentInfoKHR> implements Native
      * @param capacity the buffer capacity
      */
     public static VkPresentInfoKHR.Buffer create(int capacity) {
-        ByteBuffer container = __create(capacity, SIZEOF);
+        var container = __create(capacity, SIZEOF);
         return new Buffer(memAddress(container), container, -1, 0, capacity, capacity);
     }
 
@@ -309,15 +300,15 @@ public class VkPresentInfoKHR extends Struct<VkPresentInfoKHR> implements Native
 
     // -----------------------------------
 
-    /** Unsafe version of {@link #sType}. */
+    /** Unsafe version of {@link #sType() sType}. */
     public static int nsType(long struct) { return memGetInt(struct + VkPresentInfoKHR.STYPE); }
-    /** Unsafe version of {@link #pNext}. */
+    /** Unsafe version of {@link #pNext() pNext}. */
     public static long npNext(long struct) { return memGetAddress(struct + VkPresentInfoKHR.PNEXT); }
-    /** Unsafe version of {@link #waitSemaphoreCount}. */
+    /** Unsafe version of {@link #waitSemaphoreCount() waitSemaphoreCount}. */
     public static int nwaitSemaphoreCount(long struct) { return memGetInt(struct + VkPresentInfoKHR.WAITSEMAPHORECOUNT); }
     /** Unsafe version of {@link #pWaitSemaphores() pWaitSemaphores}. */
     public static @Nullable LongBuffer npWaitSemaphores(long struct) { return memLongBufferSafe(memGetAddress(struct + VkPresentInfoKHR.PWAITSEMAPHORES), nwaitSemaphoreCount(struct)); }
-    /** Unsafe version of {@link #swapchainCount}. */
+    /** Unsafe version of {@link #swapchainCount() swapchainCount}. */
     public static int nswapchainCount(long struct) { return memGetInt(struct + VkPresentInfoKHR.SWAPCHAINCOUNT); }
     /** Unsafe version of {@link #pSwapchains() pSwapchains}. */
     public static LongBuffer npSwapchains(long struct) { return memLongBuffer(memGetAddress(struct + VkPresentInfoKHR.PSWAPCHAINS), nswapchainCount(struct)); }
@@ -333,7 +324,10 @@ public class VkPresentInfoKHR extends Struct<VkPresentInfoKHR> implements Native
     /** Sets the specified value to the {@code waitSemaphoreCount} field of the specified {@code struct}. */
     public static void nwaitSemaphoreCount(long struct, int value) { memPutInt(struct + VkPresentInfoKHR.WAITSEMAPHORECOUNT, value); }
     /** Unsafe version of {@link #pWaitSemaphores(LongBuffer) pWaitSemaphores}. */
-    public static void npWaitSemaphores(long struct, @Nullable LongBuffer value) { memPutAddress(struct + VkPresentInfoKHR.PWAITSEMAPHORES, memAddressSafe(value)); nwaitSemaphoreCount(struct, value == null ? 0 : value.remaining()); }
+    public static void npWaitSemaphores(long struct, @Nullable LongBuffer value) {
+        memPutAddress(struct + VkPresentInfoKHR.PWAITSEMAPHORES, memAddressSafe(value));
+        nwaitSemaphoreCount(struct, value == null ? 0 : value.remaining());
+    }
     /** Sets the specified value to the {@code swapchainCount} field of the specified {@code struct}. */
     public static void nswapchainCount(long struct, int value) { memPutInt(struct + VkPresentInfoKHR.SWAPCHAINCOUNT, value); }
     /** Unsafe version of {@link #pSwapchains(LongBuffer) pSwapchains}. */
@@ -400,29 +394,21 @@ public class VkPresentInfoKHR extends Struct<VkPresentInfoKHR> implements Native
         }
 
         /** @return the value of the {@code sType} field. */
-        @NativeType("VkStructureType")
-        public int sType() { return VkPresentInfoKHR.nsType(address()); }
+        public @NativeType("VkStructureType") int sType() { return VkPresentInfoKHR.nsType(address()); }
         /** @return the value of the {@code pNext} field. */
-        @NativeType("void const *")
-        public long pNext() { return VkPresentInfoKHR.npNext(address()); }
+        public @NativeType("void const *") long pNext() { return VkPresentInfoKHR.npNext(address()); }
         /** @return the value of the {@code waitSemaphoreCount} field. */
-        @NativeType("uint32_t")
-        public int waitSemaphoreCount() { return VkPresentInfoKHR.nwaitSemaphoreCount(address()); }
+        public @NativeType("uint32_t") int waitSemaphoreCount() { return VkPresentInfoKHR.nwaitSemaphoreCount(address()); }
         /** @return a {@link LongBuffer} view of the data pointed to by the {@code pWaitSemaphores} field. */
-        @NativeType("VkSemaphore const *")
-        public @Nullable LongBuffer pWaitSemaphores() { return VkPresentInfoKHR.npWaitSemaphores(address()); }
+        public @Nullable @NativeType("VkSemaphore const *") LongBuffer pWaitSemaphores() { return VkPresentInfoKHR.npWaitSemaphores(address()); }
         /** @return the value of the {@code swapchainCount} field. */
-        @NativeType("uint32_t")
-        public int swapchainCount() { return VkPresentInfoKHR.nswapchainCount(address()); }
+        public @NativeType("uint32_t") int swapchainCount() { return VkPresentInfoKHR.nswapchainCount(address()); }
         /** @return a {@link LongBuffer} view of the data pointed to by the {@code pSwapchains} field. */
-        @NativeType("VkSwapchainKHR const *")
-        public LongBuffer pSwapchains() { return VkPresentInfoKHR.npSwapchains(address()); }
+        public @NativeType("VkSwapchainKHR const *") LongBuffer pSwapchains() { return VkPresentInfoKHR.npSwapchains(address()); }
         /** @return a {@link IntBuffer} view of the data pointed to by the {@code pImageIndices} field. */
-        @NativeType("uint32_t const *")
-        public IntBuffer pImageIndices() { return VkPresentInfoKHR.npImageIndices(address()); }
+        public @NativeType("uint32_t const *") IntBuffer pImageIndices() { return VkPresentInfoKHR.npImageIndices(address()); }
         /** @return a {@link IntBuffer} view of the data pointed to by the {@code pResults} field. */
-        @NativeType("VkResult *")
-        public @Nullable IntBuffer pResults() { return VkPresentInfoKHR.npResults(address()); }
+        public @Nullable @NativeType("VkResult *") IntBuffer pResults() { return VkPresentInfoKHR.npResults(address()); }
 
         /** Sets the specified value to the {@code sType} field. */
         public VkPresentInfoKHR.Buffer sType(@NativeType("VkStructureType") int value) { VkPresentInfoKHR.nsType(address(), value); return this; }

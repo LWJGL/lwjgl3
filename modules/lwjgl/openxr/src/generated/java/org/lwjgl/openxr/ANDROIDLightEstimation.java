@@ -5,15 +5,27 @@
  */
 package org.lwjgl.openxr;
 
-import org.lwjgl.*;
+import java.lang.foreign.*;
 
+import org.lwjgl.*;
 import org.lwjgl.system.*;
+import org.lwjgl.system.ffm.*;
 
 import static org.lwjgl.system.Checks.*;
-import static org.lwjgl.system.JNI.*;
 import static org.lwjgl.system.MemoryUtil.*;
+import static org.lwjgl.system.ffm.FFM.*;
 
 public class ANDROIDLightEstimation {
+
+    public static final Binding $ = ffmGenerate(Binding.class, XR.LIBRARY_CONFIG);
+
+    @FFMFunctionAddress
+    @FFMPrefix("xr")
+    public interface Binding {
+        int CreateLightEstimatorANDROID(MemorySegment __functionAddress, @FFMPointer long session, @FFMPointer long createInfo, @FFMPointer long outHandle);
+        int DestroyLightEstimatorANDROID(MemorySegment __functionAddress, @FFMPointer long estimator);
+        int GetLightEstimateANDROID(MemorySegment __functionAddress, @FFMPointer long estimator, @FFMPointer long input, @FFMPointer long output);
+    }
 
     public static final int XR_ANDROID_light_estimation_SPEC_VERSION = 1;
 
@@ -46,16 +58,12 @@ public class ANDROIDLightEstimation {
 
     /** {@code XrResult xrCreateLightEstimatorANDROID(XrSession session, XrLightEstimatorCreateInfoANDROID * createInfo, XrLightEstimatorANDROID * outHandle)} */
     public static int nxrCreateLightEstimatorANDROID(XrSession session, long createInfo, long outHandle) {
-        long __functionAddress = session.getCapabilities().xrCreateLightEstimatorANDROID;
-        if (CHECKS) {
-            check(__functionAddress);
-        }
-        return callPPPI(session.address(), createInfo, outHandle, __functionAddress);
+        var __functionAddress = session.capabilities().xrCreateLightEstimatorANDROID;
+        return $.CreateLightEstimatorANDROID(__functionAddress, session.address(), createInfo, outHandle);
     }
 
     /** {@code XrResult xrCreateLightEstimatorANDROID(XrSession session, XrLightEstimatorCreateInfoANDROID * createInfo, XrLightEstimatorANDROID * outHandle)} */
-    @NativeType("XrResult")
-    public static int xrCreateLightEstimatorANDROID(XrSession session, @NativeType("XrLightEstimatorCreateInfoANDROID *") XrLightEstimatorCreateInfoANDROID createInfo, @NativeType("XrLightEstimatorANDROID *") PointerBuffer outHandle) {
+    public static @NativeType("XrResult") int xrCreateLightEstimatorANDROID(XrSession session, @NativeType("XrLightEstimatorCreateInfoANDROID *") XrLightEstimatorCreateInfoANDROID createInfo, @NativeType("XrLightEstimatorANDROID *") PointerBuffer outHandle) {
         if (CHECKS) {
             check(outHandle, 1);
         }
@@ -65,30 +73,24 @@ public class ANDROIDLightEstimation {
     // --- [ xrDestroyLightEstimatorANDROID ] ---
 
     /** {@code XrResult xrDestroyLightEstimatorANDROID(XrLightEstimatorANDROID estimator)} */
-    @NativeType("XrResult")
-    public static int xrDestroyLightEstimatorANDROID(XrLightEstimatorANDROID estimator) {
-        long __functionAddress = estimator.getCapabilities().xrDestroyLightEstimatorANDROID;
-        if (CHECKS) {
-            check(__functionAddress);
-        }
-        return callPI(estimator.address(), __functionAddress);
+    public static @NativeType("XrResult") int xrDestroyLightEstimatorANDROID(XrLightEstimatorANDROID estimator) {
+        var __functionAddress = estimator.capabilities().xrDestroyLightEstimatorANDROID;
+        return $.DestroyLightEstimatorANDROID(__functionAddress, estimator.address());
     }
 
     // --- [ xrGetLightEstimateANDROID ] ---
 
     /** {@code XrResult xrGetLightEstimateANDROID(XrLightEstimatorANDROID estimator, XrLightEstimateGetInfoANDROID const * input, XrLightEstimateANDROID * output)} */
     public static int nxrGetLightEstimateANDROID(XrLightEstimatorANDROID estimator, long input, long output) {
-        long __functionAddress = estimator.getCapabilities().xrGetLightEstimateANDROID;
+        var __functionAddress = estimator.capabilities().xrGetLightEstimateANDROID;
         if (CHECKS) {
-            check(__functionAddress);
             XrLightEstimateGetInfoANDROID.validate(input);
         }
-        return callPPPI(estimator.address(), input, output, __functionAddress);
+        return $.GetLightEstimateANDROID(__functionAddress, estimator.address(), input, output);
     }
 
     /** {@code XrResult xrGetLightEstimateANDROID(XrLightEstimatorANDROID estimator, XrLightEstimateGetInfoANDROID const * input, XrLightEstimateANDROID * output)} */
-    @NativeType("XrResult")
-    public static int xrGetLightEstimateANDROID(XrLightEstimatorANDROID estimator, @NativeType("XrLightEstimateGetInfoANDROID const *") XrLightEstimateGetInfoANDROID input, @NativeType("XrLightEstimateANDROID *") XrLightEstimateANDROID output) {
+    public static @NativeType("XrResult") int xrGetLightEstimateANDROID(XrLightEstimatorANDROID estimator, @NativeType("XrLightEstimateGetInfoANDROID const *") XrLightEstimateGetInfoANDROID input, @NativeType("XrLightEstimateANDROID *") XrLightEstimateANDROID output) {
         return nxrGetLightEstimateANDROID(estimator, input.address(), output.address());
     }
 

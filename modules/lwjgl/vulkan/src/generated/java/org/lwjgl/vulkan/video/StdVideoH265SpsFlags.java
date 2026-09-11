@@ -13,7 +13,6 @@ import org.lwjgl.*;
 import org.lwjgl.system.*;
 
 import static org.lwjgl.system.MemoryUtil.*;
-import static org.lwjgl.system.MemoryStack.*;
 
 /**
  * <pre>{@code
@@ -64,7 +63,7 @@ public class StdVideoH265SpsFlags extends Struct<StdVideoH265SpsFlags> implement
         BITFIELD0;
 
     static {
-        Layout layout = __struct(
+        var layout = __struct(
             __member(4)
         );
 
@@ -90,105 +89,75 @@ public class StdVideoH265SpsFlags extends Struct<StdVideoH265SpsFlags> implement
      * <p>The created instance holds a strong reference to the container object.</p>
      */
     public StdVideoH265SpsFlags(ByteBuffer container) {
-        super(memAddress(container), __checkContainer(container, SIZEOF));
+        __checkContainer(container, SIZEOF);
+        super(memAddress(container), container);
     }
 
     @Override
     public int sizeof() { return SIZEOF; }
 
     /** @return the value of the {@code sps_temporal_id_nesting_flag} field. */
-    @NativeType("uint32_t")
-    public boolean sps_temporal_id_nesting_flag() { return nsps_temporal_id_nesting_flag(address()) != 0; }
+    public @NativeType("uint32_t") boolean sps_temporal_id_nesting_flag() { return nsps_temporal_id_nesting_flag(address()) != 0; }
     /** @return the value of the {@code separate_colour_plane_flag} field. */
-    @NativeType("uint32_t")
-    public boolean separate_colour_plane_flag() { return nseparate_colour_plane_flag(address()) != 0; }
+    public @NativeType("uint32_t") boolean separate_colour_plane_flag() { return nseparate_colour_plane_flag(address()) != 0; }
     /** @return the value of the {@code conformance_window_flag} field. */
-    @NativeType("uint32_t")
-    public boolean conformance_window_flag() { return nconformance_window_flag(address()) != 0; }
+    public @NativeType("uint32_t") boolean conformance_window_flag() { return nconformance_window_flag(address()) != 0; }
     /** @return the value of the {@code sps_sub_layer_ordering_info_present_flag} field. */
-    @NativeType("uint32_t")
-    public boolean sps_sub_layer_ordering_info_present_flag() { return nsps_sub_layer_ordering_info_present_flag(address()) != 0; }
+    public @NativeType("uint32_t") boolean sps_sub_layer_ordering_info_present_flag() { return nsps_sub_layer_ordering_info_present_flag(address()) != 0; }
     /** @return the value of the {@code scaling_list_enabled_flag} field. */
-    @NativeType("uint32_t")
-    public boolean scaling_list_enabled_flag() { return nscaling_list_enabled_flag(address()) != 0; }
+    public @NativeType("uint32_t") boolean scaling_list_enabled_flag() { return nscaling_list_enabled_flag(address()) != 0; }
     /** @return the value of the {@code sps_scaling_list_data_present_flag} field. */
-    @NativeType("uint32_t")
-    public boolean sps_scaling_list_data_present_flag() { return nsps_scaling_list_data_present_flag(address()) != 0; }
+    public @NativeType("uint32_t") boolean sps_scaling_list_data_present_flag() { return nsps_scaling_list_data_present_flag(address()) != 0; }
     /** @return the value of the {@code amp_enabled_flag} field. */
-    @NativeType("uint32_t")
-    public boolean amp_enabled_flag() { return namp_enabled_flag(address()) != 0; }
+    public @NativeType("uint32_t") boolean amp_enabled_flag() { return namp_enabled_flag(address()) != 0; }
     /** @return the value of the {@code sample_adaptive_offset_enabled_flag} field. */
-    @NativeType("uint32_t")
-    public boolean sample_adaptive_offset_enabled_flag() { return nsample_adaptive_offset_enabled_flag(address()) != 0; }
+    public @NativeType("uint32_t") boolean sample_adaptive_offset_enabled_flag() { return nsample_adaptive_offset_enabled_flag(address()) != 0; }
     /** @return the value of the {@code pcm_enabled_flag} field. */
-    @NativeType("uint32_t")
-    public boolean pcm_enabled_flag() { return npcm_enabled_flag(address()) != 0; }
+    public @NativeType("uint32_t") boolean pcm_enabled_flag() { return npcm_enabled_flag(address()) != 0; }
     /** @return the value of the {@code pcm_loop_filter_disabled_flag} field. */
-    @NativeType("uint32_t")
-    public boolean pcm_loop_filter_disabled_flag() { return npcm_loop_filter_disabled_flag(address()) != 0; }
+    public @NativeType("uint32_t") boolean pcm_loop_filter_disabled_flag() { return npcm_loop_filter_disabled_flag(address()) != 0; }
     /** @return the value of the {@code long_term_ref_pics_present_flag} field. */
-    @NativeType("uint32_t")
-    public boolean long_term_ref_pics_present_flag() { return nlong_term_ref_pics_present_flag(address()) != 0; }
+    public @NativeType("uint32_t") boolean long_term_ref_pics_present_flag() { return nlong_term_ref_pics_present_flag(address()) != 0; }
     /** @return the value of the {@code sps_temporal_mvp_enabled_flag} field. */
-    @NativeType("uint32_t")
-    public boolean sps_temporal_mvp_enabled_flag() { return nsps_temporal_mvp_enabled_flag(address()) != 0; }
+    public @NativeType("uint32_t") boolean sps_temporal_mvp_enabled_flag() { return nsps_temporal_mvp_enabled_flag(address()) != 0; }
     /** @return the value of the {@code strong_intra_smoothing_enabled_flag} field. */
-    @NativeType("uint32_t")
-    public boolean strong_intra_smoothing_enabled_flag() { return nstrong_intra_smoothing_enabled_flag(address()) != 0; }
+    public @NativeType("uint32_t") boolean strong_intra_smoothing_enabled_flag() { return nstrong_intra_smoothing_enabled_flag(address()) != 0; }
     /** @return the value of the {@code vui_parameters_present_flag} field. */
-    @NativeType("uint32_t")
-    public boolean vui_parameters_present_flag() { return nvui_parameters_present_flag(address()) != 0; }
+    public @NativeType("uint32_t") boolean vui_parameters_present_flag() { return nvui_parameters_present_flag(address()) != 0; }
     /** @return the value of the {@code sps_extension_present_flag} field. */
-    @NativeType("uint32_t")
-    public boolean sps_extension_present_flag() { return nsps_extension_present_flag(address()) != 0; }
+    public @NativeType("uint32_t") boolean sps_extension_present_flag() { return nsps_extension_present_flag(address()) != 0; }
     /** @return the value of the {@code sps_range_extension_flag} field. */
-    @NativeType("uint32_t")
-    public boolean sps_range_extension_flag() { return nsps_range_extension_flag(address()) != 0; }
+    public @NativeType("uint32_t") boolean sps_range_extension_flag() { return nsps_range_extension_flag(address()) != 0; }
     /** @return the value of the {@code transform_skip_rotation_enabled_flag} field. */
-    @NativeType("uint32_t")
-    public boolean transform_skip_rotation_enabled_flag() { return ntransform_skip_rotation_enabled_flag(address()) != 0; }
+    public @NativeType("uint32_t") boolean transform_skip_rotation_enabled_flag() { return ntransform_skip_rotation_enabled_flag(address()) != 0; }
     /** @return the value of the {@code transform_skip_context_enabled_flag} field. */
-    @NativeType("uint32_t")
-    public boolean transform_skip_context_enabled_flag() { return ntransform_skip_context_enabled_flag(address()) != 0; }
+    public @NativeType("uint32_t") boolean transform_skip_context_enabled_flag() { return ntransform_skip_context_enabled_flag(address()) != 0; }
     /** @return the value of the {@code implicit_rdpcm_enabled_flag} field. */
-    @NativeType("uint32_t")
-    public boolean implicit_rdpcm_enabled_flag() { return nimplicit_rdpcm_enabled_flag(address()) != 0; }
+    public @NativeType("uint32_t") boolean implicit_rdpcm_enabled_flag() { return nimplicit_rdpcm_enabled_flag(address()) != 0; }
     /** @return the value of the {@code explicit_rdpcm_enabled_flag} field. */
-    @NativeType("uint32_t")
-    public boolean explicit_rdpcm_enabled_flag() { return nexplicit_rdpcm_enabled_flag(address()) != 0; }
+    public @NativeType("uint32_t") boolean explicit_rdpcm_enabled_flag() { return nexplicit_rdpcm_enabled_flag(address()) != 0; }
     /** @return the value of the {@code extended_precision_processing_flag} field. */
-    @NativeType("uint32_t")
-    public boolean extended_precision_processing_flag() { return nextended_precision_processing_flag(address()) != 0; }
+    public @NativeType("uint32_t") boolean extended_precision_processing_flag() { return nextended_precision_processing_flag(address()) != 0; }
     /** @return the value of the {@code intra_smoothing_disabled_flag} field. */
-    @NativeType("uint32_t")
-    public boolean intra_smoothing_disabled_flag() { return nintra_smoothing_disabled_flag(address()) != 0; }
+    public @NativeType("uint32_t") boolean intra_smoothing_disabled_flag() { return nintra_smoothing_disabled_flag(address()) != 0; }
     /** @return the value of the {@code high_precision_offsets_enabled_flag} field. */
-    @NativeType("uint32_t")
-    public boolean high_precision_offsets_enabled_flag() { return nhigh_precision_offsets_enabled_flag(address()) != 0; }
+    public @NativeType("uint32_t") boolean high_precision_offsets_enabled_flag() { return nhigh_precision_offsets_enabled_flag(address()) != 0; }
     /** @return the value of the {@code persistent_rice_adaptation_enabled_flag} field. */
-    @NativeType("uint32_t")
-    public boolean persistent_rice_adaptation_enabled_flag() { return npersistent_rice_adaptation_enabled_flag(address()) != 0; }
+    public @NativeType("uint32_t") boolean persistent_rice_adaptation_enabled_flag() { return npersistent_rice_adaptation_enabled_flag(address()) != 0; }
     /** @return the value of the {@code cabac_bypass_alignment_enabled_flag} field. */
-    @NativeType("uint32_t")
-    public boolean cabac_bypass_alignment_enabled_flag() { return ncabac_bypass_alignment_enabled_flag(address()) != 0; }
+    public @NativeType("uint32_t") boolean cabac_bypass_alignment_enabled_flag() { return ncabac_bypass_alignment_enabled_flag(address()) != 0; }
     /** @return the value of the {@code sps_scc_extension_flag} field. */
-    @NativeType("uint32_t")
-    public boolean sps_scc_extension_flag() { return nsps_scc_extension_flag(address()) != 0; }
+    public @NativeType("uint32_t") boolean sps_scc_extension_flag() { return nsps_scc_extension_flag(address()) != 0; }
     /** @return the value of the {@code sps_curr_pic_ref_enabled_flag} field. */
-    @NativeType("uint32_t")
-    public boolean sps_curr_pic_ref_enabled_flag() { return nsps_curr_pic_ref_enabled_flag(address()) != 0; }
+    public @NativeType("uint32_t") boolean sps_curr_pic_ref_enabled_flag() { return nsps_curr_pic_ref_enabled_flag(address()) != 0; }
     /** @return the value of the {@code palette_mode_enabled_flag} field. */
-    @NativeType("uint32_t")
-    public boolean palette_mode_enabled_flag() { return npalette_mode_enabled_flag(address()) != 0; }
+    public @NativeType("uint32_t") boolean palette_mode_enabled_flag() { return npalette_mode_enabled_flag(address()) != 0; }
     /** @return the value of the {@code sps_palette_predictor_initializers_present_flag} field. */
-    @NativeType("uint32_t")
-    public boolean sps_palette_predictor_initializers_present_flag() { return nsps_palette_predictor_initializers_present_flag(address()) != 0; }
+    public @NativeType("uint32_t") boolean sps_palette_predictor_initializers_present_flag() { return nsps_palette_predictor_initializers_present_flag(address()) != 0; }
     /** @return the value of the {@code sps_palette_predictor_initializer_present_flag} field. */
-    @NativeType("uint32_t")
-    public boolean sps_palette_predictor_initializer_present_flag() { return nsps_palette_predictor_initializer_present_flag(address()) != 0; }
+    public @NativeType("uint32_t") boolean sps_palette_predictor_initializer_present_flag() { return nsps_palette_predictor_initializer_present_flag(address()) != 0; }
     /** @return the value of the {@code intra_boundary_filtering_disabled_flag} field. */
-    @NativeType("uint32_t")
-    public boolean intra_boundary_filtering_disabled_flag() { return nintra_boundary_filtering_disabled_flag(address()) != 0; }
+    public @NativeType("uint32_t") boolean intra_boundary_filtering_disabled_flag() { return nintra_boundary_filtering_disabled_flag(address()) != 0; }
 
     /** Sets the specified value to the {@code sps_temporal_id_nesting_flag} field. */
     public StdVideoH265SpsFlags sps_temporal_id_nesting_flag(@NativeType("uint32_t") boolean value) { nsps_temporal_id_nesting_flag(address(), value ? 1 : 0); return this; }
@@ -318,7 +287,6 @@ public class StdVideoH265SpsFlags extends Struct<StdVideoH265SpsFlags> implement
         sps_palette_predictor_initializers_present_flag(sps_palette_predictor_initializers_present_flag);
         sps_palette_predictor_initializer_present_flag(sps_palette_predictor_initializer_present_flag);
         intra_boundary_filtering_disabled_flag(intra_boundary_filtering_disabled_flag);
-
         return this;
     }
 
@@ -348,7 +316,7 @@ public class StdVideoH265SpsFlags extends Struct<StdVideoH265SpsFlags> implement
 
     /** Returns a new {@code StdVideoH265SpsFlags} instance allocated with {@link BufferUtils}. */
     public static StdVideoH265SpsFlags create() {
-        ByteBuffer container = BufferUtils.createByteBuffer(SIZEOF);
+        var container = BufferUtils.createByteBuffer(SIZEOF);
         return new StdVideoH265SpsFlags(memAddress(container), container);
     }
 
@@ -386,7 +354,7 @@ public class StdVideoH265SpsFlags extends Struct<StdVideoH265SpsFlags> implement
      * @param capacity the buffer capacity
      */
     public static StdVideoH265SpsFlags.Buffer create(int capacity) {
-        ByteBuffer container = __create(capacity, SIZEOF);
+        var container = __create(capacity, SIZEOF);
         return new Buffer(memAddress(container), container, -1, 0, capacity, capacity);
     }
 
@@ -446,67 +414,67 @@ public class StdVideoH265SpsFlags extends Struct<StdVideoH265SpsFlags> implement
     // -----------------------------------
 
     static int nbitfield0(long struct) { return memGetInt(struct + StdVideoH265SpsFlags.BITFIELD0); }
-    /** Unsafe version of {@link #sps_temporal_id_nesting_flag}. */
+    /** Unsafe version of {@link #sps_temporal_id_nesting_flag() sps_temporal_id_nesting_flag}. */
     public static int nsps_temporal_id_nesting_flag(long struct) { return nbitfield0(struct) & 0x00_00_00_01; }
-    /** Unsafe version of {@link #separate_colour_plane_flag}. */
+    /** Unsafe version of {@link #separate_colour_plane_flag() separate_colour_plane_flag}. */
     public static int nseparate_colour_plane_flag(long struct) { return (nbitfield0(struct) & 0x00_00_00_02) >>> 1; }
-    /** Unsafe version of {@link #conformance_window_flag}. */
+    /** Unsafe version of {@link #conformance_window_flag() conformance_window_flag}. */
     public static int nconformance_window_flag(long struct) { return (nbitfield0(struct) & 0x00_00_00_04) >>> 2; }
-    /** Unsafe version of {@link #sps_sub_layer_ordering_info_present_flag}. */
+    /** Unsafe version of {@link #sps_sub_layer_ordering_info_present_flag() sps_sub_layer_ordering_info_present_flag}. */
     public static int nsps_sub_layer_ordering_info_present_flag(long struct) { return (nbitfield0(struct) & 0x00_00_00_08) >>> 3; }
-    /** Unsafe version of {@link #scaling_list_enabled_flag}. */
+    /** Unsafe version of {@link #scaling_list_enabled_flag() scaling_list_enabled_flag}. */
     public static int nscaling_list_enabled_flag(long struct) { return (nbitfield0(struct) & 0x00_00_00_10) >>> 4; }
-    /** Unsafe version of {@link #sps_scaling_list_data_present_flag}. */
+    /** Unsafe version of {@link #sps_scaling_list_data_present_flag() sps_scaling_list_data_present_flag}. */
     public static int nsps_scaling_list_data_present_flag(long struct) { return (nbitfield0(struct) & 0x00_00_00_20) >>> 5; }
-    /** Unsafe version of {@link #amp_enabled_flag}. */
+    /** Unsafe version of {@link #amp_enabled_flag() amp_enabled_flag}. */
     public static int namp_enabled_flag(long struct) { return (nbitfield0(struct) & 0x00_00_00_40) >>> 6; }
-    /** Unsafe version of {@link #sample_adaptive_offset_enabled_flag}. */
+    /** Unsafe version of {@link #sample_adaptive_offset_enabled_flag() sample_adaptive_offset_enabled_flag}. */
     public static int nsample_adaptive_offset_enabled_flag(long struct) { return (nbitfield0(struct) & 0x00_00_00_80) >>> 7; }
-    /** Unsafe version of {@link #pcm_enabled_flag}. */
+    /** Unsafe version of {@link #pcm_enabled_flag() pcm_enabled_flag}. */
     public static int npcm_enabled_flag(long struct) { return (nbitfield0(struct) & 0x00_00_01_00) >>> 8; }
-    /** Unsafe version of {@link #pcm_loop_filter_disabled_flag}. */
+    /** Unsafe version of {@link #pcm_loop_filter_disabled_flag() pcm_loop_filter_disabled_flag}. */
     public static int npcm_loop_filter_disabled_flag(long struct) { return (nbitfield0(struct) & 0x00_00_02_00) >>> 9; }
-    /** Unsafe version of {@link #long_term_ref_pics_present_flag}. */
+    /** Unsafe version of {@link #long_term_ref_pics_present_flag() long_term_ref_pics_present_flag}. */
     public static int nlong_term_ref_pics_present_flag(long struct) { return (nbitfield0(struct) & 0x00_00_04_00) >>> 10; }
-    /** Unsafe version of {@link #sps_temporal_mvp_enabled_flag}. */
+    /** Unsafe version of {@link #sps_temporal_mvp_enabled_flag() sps_temporal_mvp_enabled_flag}. */
     public static int nsps_temporal_mvp_enabled_flag(long struct) { return (nbitfield0(struct) & 0x00_00_08_00) >>> 11; }
-    /** Unsafe version of {@link #strong_intra_smoothing_enabled_flag}. */
+    /** Unsafe version of {@link #strong_intra_smoothing_enabled_flag() strong_intra_smoothing_enabled_flag}. */
     public static int nstrong_intra_smoothing_enabled_flag(long struct) { return (nbitfield0(struct) & 0x00_00_10_00) >>> 12; }
-    /** Unsafe version of {@link #vui_parameters_present_flag}. */
+    /** Unsafe version of {@link #vui_parameters_present_flag() vui_parameters_present_flag}. */
     public static int nvui_parameters_present_flag(long struct) { return (nbitfield0(struct) & 0x00_00_20_00) >>> 13; }
-    /** Unsafe version of {@link #sps_extension_present_flag}. */
+    /** Unsafe version of {@link #sps_extension_present_flag() sps_extension_present_flag}. */
     public static int nsps_extension_present_flag(long struct) { return (nbitfield0(struct) & 0x00_00_40_00) >>> 14; }
-    /** Unsafe version of {@link #sps_range_extension_flag}. */
+    /** Unsafe version of {@link #sps_range_extension_flag() sps_range_extension_flag}. */
     public static int nsps_range_extension_flag(long struct) { return (nbitfield0(struct) & 0x00_00_80_00) >>> 15; }
-    /** Unsafe version of {@link #transform_skip_rotation_enabled_flag}. */
+    /** Unsafe version of {@link #transform_skip_rotation_enabled_flag() transform_skip_rotation_enabled_flag}. */
     public static int ntransform_skip_rotation_enabled_flag(long struct) { return (nbitfield0(struct) & 0x00_01_00_00) >>> 16; }
-    /** Unsafe version of {@link #transform_skip_context_enabled_flag}. */
+    /** Unsafe version of {@link #transform_skip_context_enabled_flag() transform_skip_context_enabled_flag}. */
     public static int ntransform_skip_context_enabled_flag(long struct) { return (nbitfield0(struct) & 0x00_02_00_00) >>> 17; }
-    /** Unsafe version of {@link #implicit_rdpcm_enabled_flag}. */
+    /** Unsafe version of {@link #implicit_rdpcm_enabled_flag() implicit_rdpcm_enabled_flag}. */
     public static int nimplicit_rdpcm_enabled_flag(long struct) { return (nbitfield0(struct) & 0x00_04_00_00) >>> 18; }
-    /** Unsafe version of {@link #explicit_rdpcm_enabled_flag}. */
+    /** Unsafe version of {@link #explicit_rdpcm_enabled_flag() explicit_rdpcm_enabled_flag}. */
     public static int nexplicit_rdpcm_enabled_flag(long struct) { return (nbitfield0(struct) & 0x00_08_00_00) >>> 19; }
-    /** Unsafe version of {@link #extended_precision_processing_flag}. */
+    /** Unsafe version of {@link #extended_precision_processing_flag() extended_precision_processing_flag}. */
     public static int nextended_precision_processing_flag(long struct) { return (nbitfield0(struct) & 0x00_10_00_00) >>> 20; }
-    /** Unsafe version of {@link #intra_smoothing_disabled_flag}. */
+    /** Unsafe version of {@link #intra_smoothing_disabled_flag() intra_smoothing_disabled_flag}. */
     public static int nintra_smoothing_disabled_flag(long struct) { return (nbitfield0(struct) & 0x00_20_00_00) >>> 21; }
-    /** Unsafe version of {@link #high_precision_offsets_enabled_flag}. */
+    /** Unsafe version of {@link #high_precision_offsets_enabled_flag() high_precision_offsets_enabled_flag}. */
     public static int nhigh_precision_offsets_enabled_flag(long struct) { return (nbitfield0(struct) & 0x00_40_00_00) >>> 22; }
-    /** Unsafe version of {@link #persistent_rice_adaptation_enabled_flag}. */
+    /** Unsafe version of {@link #persistent_rice_adaptation_enabled_flag() persistent_rice_adaptation_enabled_flag}. */
     public static int npersistent_rice_adaptation_enabled_flag(long struct) { return (nbitfield0(struct) & 0x00_80_00_00) >>> 23; }
-    /** Unsafe version of {@link #cabac_bypass_alignment_enabled_flag}. */
+    /** Unsafe version of {@link #cabac_bypass_alignment_enabled_flag() cabac_bypass_alignment_enabled_flag}. */
     public static int ncabac_bypass_alignment_enabled_flag(long struct) { return (nbitfield0(struct) & 0x01_00_00_00) >>> 24; }
-    /** Unsafe version of {@link #sps_scc_extension_flag}. */
+    /** Unsafe version of {@link #sps_scc_extension_flag() sps_scc_extension_flag}. */
     public static int nsps_scc_extension_flag(long struct) { return (nbitfield0(struct) & 0x02_00_00_00) >>> 25; }
-    /** Unsafe version of {@link #sps_curr_pic_ref_enabled_flag}. */
+    /** Unsafe version of {@link #sps_curr_pic_ref_enabled_flag() sps_curr_pic_ref_enabled_flag}. */
     public static int nsps_curr_pic_ref_enabled_flag(long struct) { return (nbitfield0(struct) & 0x04_00_00_00) >>> 26; }
-    /** Unsafe version of {@link #palette_mode_enabled_flag}. */
+    /** Unsafe version of {@link #palette_mode_enabled_flag() palette_mode_enabled_flag}. */
     public static int npalette_mode_enabled_flag(long struct) { return (nbitfield0(struct) & 0x08_00_00_00) >>> 27; }
-    /** Unsafe version of {@link #sps_palette_predictor_initializers_present_flag}. */
+    /** Unsafe version of {@link #sps_palette_predictor_initializers_present_flag() sps_palette_predictor_initializers_present_flag}. */
     public static int nsps_palette_predictor_initializers_present_flag(long struct) { return (nbitfield0(struct) & 0x10_00_00_00) >>> 28; }
-    /** Unsafe version of {@link #sps_palette_predictor_initializer_present_flag}. */
+    /** Unsafe version of {@link #sps_palette_predictor_initializer_present_flag() sps_palette_predictor_initializer_present_flag}. */
     public static int nsps_palette_predictor_initializer_present_flag(long struct) { return (nbitfield0(struct) & 0x20_00_00_00) >>> 29; }
-    /** Unsafe version of {@link #intra_boundary_filtering_disabled_flag}. */
+    /** Unsafe version of {@link #intra_boundary_filtering_disabled_flag() intra_boundary_filtering_disabled_flag}. */
     public static int nintra_boundary_filtering_disabled_flag(long struct) { return (nbitfield0(struct) & 0x40_00_00_00) >>> 30; }
 
     static void nbitfield0(long struct, int value) { memPutInt(struct + StdVideoH265SpsFlags.BITFIELD0, value); }
@@ -617,98 +585,67 @@ public class StdVideoH265SpsFlags extends Struct<StdVideoH265SpsFlags> implement
         }
 
         /** @return the value of the {@code sps_temporal_id_nesting_flag} field. */
-        @NativeType("uint32_t")
-        public boolean sps_temporal_id_nesting_flag() { return StdVideoH265SpsFlags.nsps_temporal_id_nesting_flag(address()) != 0; }
+        public @NativeType("uint32_t") boolean sps_temporal_id_nesting_flag() { return StdVideoH265SpsFlags.nsps_temporal_id_nesting_flag(address()) != 0; }
         /** @return the value of the {@code separate_colour_plane_flag} field. */
-        @NativeType("uint32_t")
-        public boolean separate_colour_plane_flag() { return StdVideoH265SpsFlags.nseparate_colour_plane_flag(address()) != 0; }
+        public @NativeType("uint32_t") boolean separate_colour_plane_flag() { return StdVideoH265SpsFlags.nseparate_colour_plane_flag(address()) != 0; }
         /** @return the value of the {@code conformance_window_flag} field. */
-        @NativeType("uint32_t")
-        public boolean conformance_window_flag() { return StdVideoH265SpsFlags.nconformance_window_flag(address()) != 0; }
+        public @NativeType("uint32_t") boolean conformance_window_flag() { return StdVideoH265SpsFlags.nconformance_window_flag(address()) != 0; }
         /** @return the value of the {@code sps_sub_layer_ordering_info_present_flag} field. */
-        @NativeType("uint32_t")
-        public boolean sps_sub_layer_ordering_info_present_flag() { return StdVideoH265SpsFlags.nsps_sub_layer_ordering_info_present_flag(address()) != 0; }
+        public @NativeType("uint32_t") boolean sps_sub_layer_ordering_info_present_flag() { return StdVideoH265SpsFlags.nsps_sub_layer_ordering_info_present_flag(address()) != 0; }
         /** @return the value of the {@code scaling_list_enabled_flag} field. */
-        @NativeType("uint32_t")
-        public boolean scaling_list_enabled_flag() { return StdVideoH265SpsFlags.nscaling_list_enabled_flag(address()) != 0; }
+        public @NativeType("uint32_t") boolean scaling_list_enabled_flag() { return StdVideoH265SpsFlags.nscaling_list_enabled_flag(address()) != 0; }
         /** @return the value of the {@code sps_scaling_list_data_present_flag} field. */
-        @NativeType("uint32_t")
-        public boolean sps_scaling_list_data_present_flag() { return StdVideoH265SpsFlags.nsps_scaling_list_data_present_flag(address()) != 0; }
+        public @NativeType("uint32_t") boolean sps_scaling_list_data_present_flag() { return StdVideoH265SpsFlags.nsps_scaling_list_data_present_flag(address()) != 0; }
         /** @return the value of the {@code amp_enabled_flag} field. */
-        @NativeType("uint32_t")
-        public boolean amp_enabled_flag() { return StdVideoH265SpsFlags.namp_enabled_flag(address()) != 0; }
+        public @NativeType("uint32_t") boolean amp_enabled_flag() { return StdVideoH265SpsFlags.namp_enabled_flag(address()) != 0; }
         /** @return the value of the {@code sample_adaptive_offset_enabled_flag} field. */
-        @NativeType("uint32_t")
-        public boolean sample_adaptive_offset_enabled_flag() { return StdVideoH265SpsFlags.nsample_adaptive_offset_enabled_flag(address()) != 0; }
+        public @NativeType("uint32_t") boolean sample_adaptive_offset_enabled_flag() { return StdVideoH265SpsFlags.nsample_adaptive_offset_enabled_flag(address()) != 0; }
         /** @return the value of the {@code pcm_enabled_flag} field. */
-        @NativeType("uint32_t")
-        public boolean pcm_enabled_flag() { return StdVideoH265SpsFlags.npcm_enabled_flag(address()) != 0; }
+        public @NativeType("uint32_t") boolean pcm_enabled_flag() { return StdVideoH265SpsFlags.npcm_enabled_flag(address()) != 0; }
         /** @return the value of the {@code pcm_loop_filter_disabled_flag} field. */
-        @NativeType("uint32_t")
-        public boolean pcm_loop_filter_disabled_flag() { return StdVideoH265SpsFlags.npcm_loop_filter_disabled_flag(address()) != 0; }
+        public @NativeType("uint32_t") boolean pcm_loop_filter_disabled_flag() { return StdVideoH265SpsFlags.npcm_loop_filter_disabled_flag(address()) != 0; }
         /** @return the value of the {@code long_term_ref_pics_present_flag} field. */
-        @NativeType("uint32_t")
-        public boolean long_term_ref_pics_present_flag() { return StdVideoH265SpsFlags.nlong_term_ref_pics_present_flag(address()) != 0; }
+        public @NativeType("uint32_t") boolean long_term_ref_pics_present_flag() { return StdVideoH265SpsFlags.nlong_term_ref_pics_present_flag(address()) != 0; }
         /** @return the value of the {@code sps_temporal_mvp_enabled_flag} field. */
-        @NativeType("uint32_t")
-        public boolean sps_temporal_mvp_enabled_flag() { return StdVideoH265SpsFlags.nsps_temporal_mvp_enabled_flag(address()) != 0; }
+        public @NativeType("uint32_t") boolean sps_temporal_mvp_enabled_flag() { return StdVideoH265SpsFlags.nsps_temporal_mvp_enabled_flag(address()) != 0; }
         /** @return the value of the {@code strong_intra_smoothing_enabled_flag} field. */
-        @NativeType("uint32_t")
-        public boolean strong_intra_smoothing_enabled_flag() { return StdVideoH265SpsFlags.nstrong_intra_smoothing_enabled_flag(address()) != 0; }
+        public @NativeType("uint32_t") boolean strong_intra_smoothing_enabled_flag() { return StdVideoH265SpsFlags.nstrong_intra_smoothing_enabled_flag(address()) != 0; }
         /** @return the value of the {@code vui_parameters_present_flag} field. */
-        @NativeType("uint32_t")
-        public boolean vui_parameters_present_flag() { return StdVideoH265SpsFlags.nvui_parameters_present_flag(address()) != 0; }
+        public @NativeType("uint32_t") boolean vui_parameters_present_flag() { return StdVideoH265SpsFlags.nvui_parameters_present_flag(address()) != 0; }
         /** @return the value of the {@code sps_extension_present_flag} field. */
-        @NativeType("uint32_t")
-        public boolean sps_extension_present_flag() { return StdVideoH265SpsFlags.nsps_extension_present_flag(address()) != 0; }
+        public @NativeType("uint32_t") boolean sps_extension_present_flag() { return StdVideoH265SpsFlags.nsps_extension_present_flag(address()) != 0; }
         /** @return the value of the {@code sps_range_extension_flag} field. */
-        @NativeType("uint32_t")
-        public boolean sps_range_extension_flag() { return StdVideoH265SpsFlags.nsps_range_extension_flag(address()) != 0; }
+        public @NativeType("uint32_t") boolean sps_range_extension_flag() { return StdVideoH265SpsFlags.nsps_range_extension_flag(address()) != 0; }
         /** @return the value of the {@code transform_skip_rotation_enabled_flag} field. */
-        @NativeType("uint32_t")
-        public boolean transform_skip_rotation_enabled_flag() { return StdVideoH265SpsFlags.ntransform_skip_rotation_enabled_flag(address()) != 0; }
+        public @NativeType("uint32_t") boolean transform_skip_rotation_enabled_flag() { return StdVideoH265SpsFlags.ntransform_skip_rotation_enabled_flag(address()) != 0; }
         /** @return the value of the {@code transform_skip_context_enabled_flag} field. */
-        @NativeType("uint32_t")
-        public boolean transform_skip_context_enabled_flag() { return StdVideoH265SpsFlags.ntransform_skip_context_enabled_flag(address()) != 0; }
+        public @NativeType("uint32_t") boolean transform_skip_context_enabled_flag() { return StdVideoH265SpsFlags.ntransform_skip_context_enabled_flag(address()) != 0; }
         /** @return the value of the {@code implicit_rdpcm_enabled_flag} field. */
-        @NativeType("uint32_t")
-        public boolean implicit_rdpcm_enabled_flag() { return StdVideoH265SpsFlags.nimplicit_rdpcm_enabled_flag(address()) != 0; }
+        public @NativeType("uint32_t") boolean implicit_rdpcm_enabled_flag() { return StdVideoH265SpsFlags.nimplicit_rdpcm_enabled_flag(address()) != 0; }
         /** @return the value of the {@code explicit_rdpcm_enabled_flag} field. */
-        @NativeType("uint32_t")
-        public boolean explicit_rdpcm_enabled_flag() { return StdVideoH265SpsFlags.nexplicit_rdpcm_enabled_flag(address()) != 0; }
+        public @NativeType("uint32_t") boolean explicit_rdpcm_enabled_flag() { return StdVideoH265SpsFlags.nexplicit_rdpcm_enabled_flag(address()) != 0; }
         /** @return the value of the {@code extended_precision_processing_flag} field. */
-        @NativeType("uint32_t")
-        public boolean extended_precision_processing_flag() { return StdVideoH265SpsFlags.nextended_precision_processing_flag(address()) != 0; }
+        public @NativeType("uint32_t") boolean extended_precision_processing_flag() { return StdVideoH265SpsFlags.nextended_precision_processing_flag(address()) != 0; }
         /** @return the value of the {@code intra_smoothing_disabled_flag} field. */
-        @NativeType("uint32_t")
-        public boolean intra_smoothing_disabled_flag() { return StdVideoH265SpsFlags.nintra_smoothing_disabled_flag(address()) != 0; }
+        public @NativeType("uint32_t") boolean intra_smoothing_disabled_flag() { return StdVideoH265SpsFlags.nintra_smoothing_disabled_flag(address()) != 0; }
         /** @return the value of the {@code high_precision_offsets_enabled_flag} field. */
-        @NativeType("uint32_t")
-        public boolean high_precision_offsets_enabled_flag() { return StdVideoH265SpsFlags.nhigh_precision_offsets_enabled_flag(address()) != 0; }
+        public @NativeType("uint32_t") boolean high_precision_offsets_enabled_flag() { return StdVideoH265SpsFlags.nhigh_precision_offsets_enabled_flag(address()) != 0; }
         /** @return the value of the {@code persistent_rice_adaptation_enabled_flag} field. */
-        @NativeType("uint32_t")
-        public boolean persistent_rice_adaptation_enabled_flag() { return StdVideoH265SpsFlags.npersistent_rice_adaptation_enabled_flag(address()) != 0; }
+        public @NativeType("uint32_t") boolean persistent_rice_adaptation_enabled_flag() { return StdVideoH265SpsFlags.npersistent_rice_adaptation_enabled_flag(address()) != 0; }
         /** @return the value of the {@code cabac_bypass_alignment_enabled_flag} field. */
-        @NativeType("uint32_t")
-        public boolean cabac_bypass_alignment_enabled_flag() { return StdVideoH265SpsFlags.ncabac_bypass_alignment_enabled_flag(address()) != 0; }
+        public @NativeType("uint32_t") boolean cabac_bypass_alignment_enabled_flag() { return StdVideoH265SpsFlags.ncabac_bypass_alignment_enabled_flag(address()) != 0; }
         /** @return the value of the {@code sps_scc_extension_flag} field. */
-        @NativeType("uint32_t")
-        public boolean sps_scc_extension_flag() { return StdVideoH265SpsFlags.nsps_scc_extension_flag(address()) != 0; }
+        public @NativeType("uint32_t") boolean sps_scc_extension_flag() { return StdVideoH265SpsFlags.nsps_scc_extension_flag(address()) != 0; }
         /** @return the value of the {@code sps_curr_pic_ref_enabled_flag} field. */
-        @NativeType("uint32_t")
-        public boolean sps_curr_pic_ref_enabled_flag() { return StdVideoH265SpsFlags.nsps_curr_pic_ref_enabled_flag(address()) != 0; }
+        public @NativeType("uint32_t") boolean sps_curr_pic_ref_enabled_flag() { return StdVideoH265SpsFlags.nsps_curr_pic_ref_enabled_flag(address()) != 0; }
         /** @return the value of the {@code palette_mode_enabled_flag} field. */
-        @NativeType("uint32_t")
-        public boolean palette_mode_enabled_flag() { return StdVideoH265SpsFlags.npalette_mode_enabled_flag(address()) != 0; }
+        public @NativeType("uint32_t") boolean palette_mode_enabled_flag() { return StdVideoH265SpsFlags.npalette_mode_enabled_flag(address()) != 0; }
         /** @return the value of the {@code sps_palette_predictor_initializers_present_flag} field. */
-        @NativeType("uint32_t")
-        public boolean sps_palette_predictor_initializers_present_flag() { return StdVideoH265SpsFlags.nsps_palette_predictor_initializers_present_flag(address()) != 0; }
+        public @NativeType("uint32_t") boolean sps_palette_predictor_initializers_present_flag() { return StdVideoH265SpsFlags.nsps_palette_predictor_initializers_present_flag(address()) != 0; }
         /** @return the value of the {@code sps_palette_predictor_initializer_present_flag} field. */
-        @NativeType("uint32_t")
-        public boolean sps_palette_predictor_initializer_present_flag() { return StdVideoH265SpsFlags.nsps_palette_predictor_initializer_present_flag(address()) != 0; }
+        public @NativeType("uint32_t") boolean sps_palette_predictor_initializer_present_flag() { return StdVideoH265SpsFlags.nsps_palette_predictor_initializer_present_flag(address()) != 0; }
         /** @return the value of the {@code intra_boundary_filtering_disabled_flag} field. */
-        @NativeType("uint32_t")
-        public boolean intra_boundary_filtering_disabled_flag() { return StdVideoH265SpsFlags.nintra_boundary_filtering_disabled_flag(address()) != 0; }
+        public @NativeType("uint32_t") boolean intra_boundary_filtering_disabled_flag() { return StdVideoH265SpsFlags.nintra_boundary_filtering_disabled_flag(address()) != 0; }
 
         /** Sets the specified value to the {@code sps_temporal_id_nesting_flag} field. */
         public StdVideoH265SpsFlags.Buffer sps_temporal_id_nesting_flag(@NativeType("uint32_t") boolean value) { StdVideoH265SpsFlags.nsps_temporal_id_nesting_flag(address(), value ? 1 : 0); return this; }

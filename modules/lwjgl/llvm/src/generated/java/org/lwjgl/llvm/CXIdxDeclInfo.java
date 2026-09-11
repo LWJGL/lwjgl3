@@ -13,7 +13,6 @@ import org.lwjgl.*;
 import org.lwjgl.system.*;
 
 import static org.lwjgl.system.MemoryUtil.*;
-import static org.lwjgl.system.MemoryStack.*;
 
 /**
  * <pre><code>
@@ -61,7 +60,7 @@ public class CXIdxDeclInfo extends Struct<CXIdxDeclInfo> implements NativeResour
         CXCursor.createSafe(NULL);
         CXIdxLoc.createSafe(NULL);
 
-        Layout layout = __struct(
+        var layout = __struct(
             __member(POINTER_SIZE),
             __member(CXCursor.SIZEOF, CXCursor.ALIGNOF),
             __member(CXIdxLoc.SIZEOF, CXIdxLoc.ALIGNOF),
@@ -111,49 +110,39 @@ public class CXIdxDeclInfo extends Struct<CXIdxDeclInfo> implements NativeResour
      * <p>The created instance holds a strong reference to the container object.</p>
      */
     public CXIdxDeclInfo(ByteBuffer container) {
-        super(memAddress(container), __checkContainer(container, SIZEOF));
+        __checkContainer(container, SIZEOF);
+        super(memAddress(container), container);
     }
 
     @Override
     public int sizeof() { return SIZEOF; }
 
     /** @return a {@link CXIdxEntityInfo} view of the struct pointed to by the {@code entityInfo} field. */
-    @NativeType("CXIdxEntityInfo const *")
-    public CXIdxEntityInfo entityInfo() { return nentityInfo(address()); }
+    public @NativeType("CXIdxEntityInfo const *") CXIdxEntityInfo entityInfo() { return nentityInfo(address()); }
     /** @return a {@link CXCursor} view of the {@code cursor} field. */
     public CXCursor cursor() { return ncursor(address()); }
     /** @return a {@link CXIdxLoc} view of the {@code loc} field. */
     public CXIdxLoc loc() { return nloc(address()); }
     /** @return a {@link CXIdxContainerInfo} view of the struct pointed to by the {@code semanticContainer} field. */
-    @NativeType("CXIdxContainerInfo const *")
-    public CXIdxContainerInfo semanticContainer() { return nsemanticContainer(address()); }
+    public @NativeType("CXIdxContainerInfo const *") CXIdxContainerInfo semanticContainer() { return nsemanticContainer(address()); }
     /** @return a {@link CXIdxContainerInfo} view of the struct pointed to by the {@code lexicalContainer} field. */
-    @NativeType("CXIdxContainerInfo const *")
-    public CXIdxContainerInfo lexicalContainer() { return nlexicalContainer(address()); }
+    public @NativeType("CXIdxContainerInfo const *") CXIdxContainerInfo lexicalContainer() { return nlexicalContainer(address()); }
     /** @return the value of the {@code isRedeclaration} field. */
-    @NativeType("int")
-    public boolean isRedeclaration() { return nisRedeclaration(address()) != 0; }
+    public @NativeType("int") boolean isRedeclaration() { return nisRedeclaration(address()) != 0; }
     /** @return the value of the {@code isDefinition} field. */
-    @NativeType("int")
-    public boolean isDefinition() { return nisDefinition(address()) != 0; }
+    public @NativeType("int") boolean isDefinition() { return nisDefinition(address()) != 0; }
     /** @return the value of the {@code isContainer} field. */
-    @NativeType("int")
-    public boolean isContainer() { return nisContainer(address()) != 0; }
+    public @NativeType("int") boolean isContainer() { return nisContainer(address()) != 0; }
     /** @return a {@link CXIdxContainerInfo} view of the struct pointed to by the {@code declAsContainer} field. */
-    @NativeType("CXIdxContainerInfo const *")
-    public CXIdxContainerInfo declAsContainer() { return ndeclAsContainer(address()); }
+    public @NativeType("CXIdxContainerInfo const *") CXIdxContainerInfo declAsContainer() { return ndeclAsContainer(address()); }
     /** @return the value of the {@code isImplicit} field. */
-    @NativeType("int")
-    public boolean isImplicit() { return nisImplicit(address()) != 0; }
+    public @NativeType("int") boolean isImplicit() { return nisImplicit(address()) != 0; }
     /** @return a {@link PointerBuffer} view of the data pointed to by the {@code attributes} field. */
-    @NativeType("CXIdxAttrInfo const * const *")
-    public PointerBuffer attributes() { return nattributes(address()); }
+    public @NativeType("CXIdxAttrInfo const * const *") PointerBuffer attributes() { return nattributes(address()); }
     /** @return the value of the {@code numAttributes} field. */
-    @NativeType("unsigned")
-    public int numAttributes() { return nnumAttributes(address()); }
+    public @NativeType("unsigned") int numAttributes() { return nnumAttributes(address()); }
     /** @return the value of the {@code flags} field. */
-    @NativeType("unsigned")
-    public int flags() { return nflags(address()); }
+    public @NativeType("unsigned") int flags() { return nflags(address()); }
 
     // -----------------------------------
 
@@ -169,7 +158,7 @@ public class CXIdxDeclInfo extends Struct<CXIdxDeclInfo> implements NativeResour
 
     /** Returns a new {@code CXIdxDeclInfo} instance allocated with {@link BufferUtils}. */
     public static CXIdxDeclInfo create() {
-        ByteBuffer container = BufferUtils.createByteBuffer(SIZEOF);
+        var container = BufferUtils.createByteBuffer(SIZEOF);
         return new CXIdxDeclInfo(memAddress(container), container);
     }
 
@@ -207,7 +196,7 @@ public class CXIdxDeclInfo extends Struct<CXIdxDeclInfo> implements NativeResour
      * @param capacity the buffer capacity
      */
     public static CXIdxDeclInfo.Buffer create(int capacity) {
-        ByteBuffer container = __create(capacity, SIZEOF);
+        var container = __create(capacity, SIZEOF);
         return new Buffer(memAddress(container), container, -1, 0, capacity, capacity);
     }
 
@@ -266,31 +255,31 @@ public class CXIdxDeclInfo extends Struct<CXIdxDeclInfo> implements NativeResour
 
     // -----------------------------------
 
-    /** Unsafe version of {@link #entityInfo}. */
+    /** Unsafe version of {@link #entityInfo() entityInfo}. */
     public static CXIdxEntityInfo nentityInfo(long struct) { return CXIdxEntityInfo.create(memGetAddress(struct + CXIdxDeclInfo.ENTITYINFO)); }
-    /** Unsafe version of {@link #cursor}. */
+    /** Unsafe version of {@link #cursor() cursor}. */
     public static CXCursor ncursor(long struct) { return CXCursor.create(struct + CXIdxDeclInfo.CURSOR); }
-    /** Unsafe version of {@link #loc}. */
+    /** Unsafe version of {@link #loc() loc}. */
     public static CXIdxLoc nloc(long struct) { return CXIdxLoc.create(struct + CXIdxDeclInfo.LOC); }
-    /** Unsafe version of {@link #semanticContainer}. */
+    /** Unsafe version of {@link #semanticContainer() semanticContainer}. */
     public static CXIdxContainerInfo nsemanticContainer(long struct) { return CXIdxContainerInfo.create(memGetAddress(struct + CXIdxDeclInfo.SEMANTICCONTAINER)); }
-    /** Unsafe version of {@link #lexicalContainer}. */
+    /** Unsafe version of {@link #lexicalContainer() lexicalContainer}. */
     public static CXIdxContainerInfo nlexicalContainer(long struct) { return CXIdxContainerInfo.create(memGetAddress(struct + CXIdxDeclInfo.LEXICALCONTAINER)); }
-    /** Unsafe version of {@link #isRedeclaration}. */
+    /** Unsafe version of {@link #isRedeclaration() isRedeclaration}. */
     public static int nisRedeclaration(long struct) { return memGetInt(struct + CXIdxDeclInfo.ISREDECLARATION); }
-    /** Unsafe version of {@link #isDefinition}. */
+    /** Unsafe version of {@link #isDefinition() isDefinition}. */
     public static int nisDefinition(long struct) { return memGetInt(struct + CXIdxDeclInfo.ISDEFINITION); }
-    /** Unsafe version of {@link #isContainer}. */
+    /** Unsafe version of {@link #isContainer() isContainer}. */
     public static int nisContainer(long struct) { return memGetInt(struct + CXIdxDeclInfo.ISCONTAINER); }
-    /** Unsafe version of {@link #declAsContainer}. */
+    /** Unsafe version of {@link #declAsContainer() declAsContainer}. */
     public static CXIdxContainerInfo ndeclAsContainer(long struct) { return CXIdxContainerInfo.create(memGetAddress(struct + CXIdxDeclInfo.DECLASCONTAINER)); }
-    /** Unsafe version of {@link #isImplicit}. */
+    /** Unsafe version of {@link #isImplicit() isImplicit}. */
     public static int nisImplicit(long struct) { return memGetInt(struct + CXIdxDeclInfo.ISIMPLICIT); }
     /** Unsafe version of {@link #attributes() attributes}. */
     public static PointerBuffer nattributes(long struct) { return memPointerBuffer(memGetAddress(struct + CXIdxDeclInfo.ATTRIBUTES), nnumAttributes(struct)); }
-    /** Unsafe version of {@link #numAttributes}. */
+    /** Unsafe version of {@link #numAttributes() numAttributes}. */
     public static int nnumAttributes(long struct) { return memGetInt(struct + CXIdxDeclInfo.NUMATTRIBUTES); }
-    /** Unsafe version of {@link #flags}. */
+    /** Unsafe version of {@link #flags() flags}. */
     public static int nflags(long struct) { return memGetInt(struct + CXIdxDeclInfo.FLAGS); }
 
     // -----------------------------------
@@ -337,42 +326,31 @@ public class CXIdxDeclInfo extends Struct<CXIdxDeclInfo> implements NativeResour
         }
 
         /** @return a {@link CXIdxEntityInfo} view of the struct pointed to by the {@code entityInfo} field. */
-        @NativeType("CXIdxEntityInfo const *")
-        public CXIdxEntityInfo entityInfo() { return CXIdxDeclInfo.nentityInfo(address()); }
+        public @NativeType("CXIdxEntityInfo const *") CXIdxEntityInfo entityInfo() { return CXIdxDeclInfo.nentityInfo(address()); }
         /** @return a {@link CXCursor} view of the {@code cursor} field. */
         public CXCursor cursor() { return CXIdxDeclInfo.ncursor(address()); }
         /** @return a {@link CXIdxLoc} view of the {@code loc} field. */
         public CXIdxLoc loc() { return CXIdxDeclInfo.nloc(address()); }
         /** @return a {@link CXIdxContainerInfo} view of the struct pointed to by the {@code semanticContainer} field. */
-        @NativeType("CXIdxContainerInfo const *")
-        public CXIdxContainerInfo semanticContainer() { return CXIdxDeclInfo.nsemanticContainer(address()); }
+        public @NativeType("CXIdxContainerInfo const *") CXIdxContainerInfo semanticContainer() { return CXIdxDeclInfo.nsemanticContainer(address()); }
         /** @return a {@link CXIdxContainerInfo} view of the struct pointed to by the {@code lexicalContainer} field. */
-        @NativeType("CXIdxContainerInfo const *")
-        public CXIdxContainerInfo lexicalContainer() { return CXIdxDeclInfo.nlexicalContainer(address()); }
+        public @NativeType("CXIdxContainerInfo const *") CXIdxContainerInfo lexicalContainer() { return CXIdxDeclInfo.nlexicalContainer(address()); }
         /** @return the value of the {@code isRedeclaration} field. */
-        @NativeType("int")
-        public boolean isRedeclaration() { return CXIdxDeclInfo.nisRedeclaration(address()) != 0; }
+        public @NativeType("int") boolean isRedeclaration() { return CXIdxDeclInfo.nisRedeclaration(address()) != 0; }
         /** @return the value of the {@code isDefinition} field. */
-        @NativeType("int")
-        public boolean isDefinition() { return CXIdxDeclInfo.nisDefinition(address()) != 0; }
+        public @NativeType("int") boolean isDefinition() { return CXIdxDeclInfo.nisDefinition(address()) != 0; }
         /** @return the value of the {@code isContainer} field. */
-        @NativeType("int")
-        public boolean isContainer() { return CXIdxDeclInfo.nisContainer(address()) != 0; }
+        public @NativeType("int") boolean isContainer() { return CXIdxDeclInfo.nisContainer(address()) != 0; }
         /** @return a {@link CXIdxContainerInfo} view of the struct pointed to by the {@code declAsContainer} field. */
-        @NativeType("CXIdxContainerInfo const *")
-        public CXIdxContainerInfo declAsContainer() { return CXIdxDeclInfo.ndeclAsContainer(address()); }
+        public @NativeType("CXIdxContainerInfo const *") CXIdxContainerInfo declAsContainer() { return CXIdxDeclInfo.ndeclAsContainer(address()); }
         /** @return the value of the {@code isImplicit} field. */
-        @NativeType("int")
-        public boolean isImplicit() { return CXIdxDeclInfo.nisImplicit(address()) != 0; }
+        public @NativeType("int") boolean isImplicit() { return CXIdxDeclInfo.nisImplicit(address()) != 0; }
         /** @return a {@link PointerBuffer} view of the data pointed to by the {@code attributes} field. */
-        @NativeType("CXIdxAttrInfo const * const *")
-        public PointerBuffer attributes() { return CXIdxDeclInfo.nattributes(address()); }
+        public @NativeType("CXIdxAttrInfo const * const *") PointerBuffer attributes() { return CXIdxDeclInfo.nattributes(address()); }
         /** @return the value of the {@code numAttributes} field. */
-        @NativeType("unsigned")
-        public int numAttributes() { return CXIdxDeclInfo.nnumAttributes(address()); }
+        public @NativeType("unsigned") int numAttributes() { return CXIdxDeclInfo.nnumAttributes(address()); }
         /** @return the value of the {@code flags} field. */
-        @NativeType("unsigned")
-        public int flags() { return CXIdxDeclInfo.nflags(address()); }
+        public @NativeType("unsigned") int flags() { return CXIdxDeclInfo.nflags(address()); }
 
     }
 

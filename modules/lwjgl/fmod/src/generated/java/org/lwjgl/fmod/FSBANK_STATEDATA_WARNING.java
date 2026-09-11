@@ -14,7 +14,6 @@ import org.lwjgl.system.*;
 
 import static org.lwjgl.system.Checks.*;
 import static org.lwjgl.system.MemoryUtil.*;
-import static org.lwjgl.system.MemoryStack.*;
 
 /**
  * <pre>{@code
@@ -37,7 +36,7 @@ public class FSBANK_STATEDATA_WARNING extends Struct<FSBANK_STATEDATA_WARNING> i
         WARNINGSTRING;
 
     static {
-        Layout layout = __struct(
+        var layout = __struct(
             __member(4),
             __array(1, 256)
         );
@@ -65,21 +64,19 @@ public class FSBANK_STATEDATA_WARNING extends Struct<FSBANK_STATEDATA_WARNING> i
      * <p>The created instance holds a strong reference to the container object.</p>
      */
     public FSBANK_STATEDATA_WARNING(ByteBuffer container) {
-        super(memAddress(container), __checkContainer(container, SIZEOF));
+        __checkContainer(container, SIZEOF);
+        super(memAddress(container), container);
     }
 
     @Override
     public int sizeof() { return SIZEOF; }
 
     /** @return the value of the {@code warnCode} field. */
-    @NativeType("FSBANK_RESULT")
-    public int warnCode() { return nwarnCode(address()); }
+    public @NativeType("FSBANK_RESULT") int warnCode() { return nwarnCode(address()); }
     /** @return a {@link ByteBuffer} view of the {@code warningString} field. */
-    @NativeType("char[256]")
-    public ByteBuffer warningString() { return nwarningString(address()); }
+    public @NativeType("char[256]") ByteBuffer warningString() { return nwarningString(address()); }
     /** @return the null-terminated string stored in the {@code warningString} field. */
-    @NativeType("char[256]")
-    public String warningStringString() { return nwarningStringString(address()); }
+    public @NativeType("char[256]") String warningStringString() { return nwarningStringString(address()); }
 
     /** Sets the specified value to the {@code warnCode} field. */
     public FSBANK_STATEDATA_WARNING warnCode(@NativeType("FSBANK_RESULT") int value) { nwarnCode(address(), value); return this; }
@@ -93,7 +90,6 @@ public class FSBANK_STATEDATA_WARNING extends Struct<FSBANK_STATEDATA_WARNING> i
     ) {
         warnCode(warnCode);
         warningString(warningString);
-
         return this;
     }
 
@@ -123,7 +119,7 @@ public class FSBANK_STATEDATA_WARNING extends Struct<FSBANK_STATEDATA_WARNING> i
 
     /** Returns a new {@code FSBANK_STATEDATA_WARNING} instance allocated with {@link BufferUtils}. */
     public static FSBANK_STATEDATA_WARNING create() {
-        ByteBuffer container = BufferUtils.createByteBuffer(SIZEOF);
+        var container = BufferUtils.createByteBuffer(SIZEOF);
         return new FSBANK_STATEDATA_WARNING(memAddress(container), container);
     }
 
@@ -161,7 +157,7 @@ public class FSBANK_STATEDATA_WARNING extends Struct<FSBANK_STATEDATA_WARNING> i
      * @param capacity the buffer capacity
      */
     public static FSBANK_STATEDATA_WARNING.Buffer create(int capacity) {
-        ByteBuffer container = __create(capacity, SIZEOF);
+        var container = __create(capacity, SIZEOF);
         return new Buffer(memAddress(container), container, -1, 0, capacity, capacity);
     }
 
@@ -220,11 +216,11 @@ public class FSBANK_STATEDATA_WARNING extends Struct<FSBANK_STATEDATA_WARNING> i
 
     // -----------------------------------
 
-    /** Unsafe version of {@link #warnCode}. */
+    /** Unsafe version of {@link #warnCode() warnCode}. */
     public static int nwarnCode(long struct) { return memGetInt(struct + FSBANK_STATEDATA_WARNING.WARNCODE); }
-    /** Unsafe version of {@link #warningString}. */
+    /** Unsafe version of {@link #warningString() warningString}. */
     public static ByteBuffer nwarningString(long struct) { return memByteBuffer(struct + FSBANK_STATEDATA_WARNING.WARNINGSTRING, 256); }
-    /** Unsafe version of {@link #warningStringString}. */
+    /** Unsafe version of {@link #warningStringString() warningStringString}. */
     public static String nwarningStringString(long struct) { return memASCII(struct + FSBANK_STATEDATA_WARNING.WARNINGSTRING); }
 
     /** Unsafe version of {@link #warnCode(int) warnCode}. */
@@ -282,14 +278,11 @@ public class FSBANK_STATEDATA_WARNING extends Struct<FSBANK_STATEDATA_WARNING> i
         }
 
         /** @return the value of the {@code warnCode} field. */
-        @NativeType("FSBANK_RESULT")
-        public int warnCode() { return FSBANK_STATEDATA_WARNING.nwarnCode(address()); }
+        public @NativeType("FSBANK_RESULT") int warnCode() { return FSBANK_STATEDATA_WARNING.nwarnCode(address()); }
         /** @return a {@link ByteBuffer} view of the {@code warningString} field. */
-        @NativeType("char[256]")
-        public ByteBuffer warningString() { return FSBANK_STATEDATA_WARNING.nwarningString(address()); }
+        public @NativeType("char[256]") ByteBuffer warningString() { return FSBANK_STATEDATA_WARNING.nwarningString(address()); }
         /** @return the null-terminated string stored in the {@code warningString} field. */
-        @NativeType("char[256]")
-        public String warningStringString() { return FSBANK_STATEDATA_WARNING.nwarningStringString(address()); }
+        public @NativeType("char[256]") String warningStringString() { return FSBANK_STATEDATA_WARNING.nwarningStringString(address()); }
 
         /** Sets the specified value to the {@code warnCode} field. */
         public FSBANK_STATEDATA_WARNING.Buffer warnCode(@NativeType("FSBANK_RESULT") int value) { FSBANK_STATEDATA_WARNING.nwarnCode(address(), value); return this; }

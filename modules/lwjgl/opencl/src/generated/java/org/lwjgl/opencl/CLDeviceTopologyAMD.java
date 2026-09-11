@@ -14,7 +14,6 @@ import org.lwjgl.system.*;
 
 import static org.lwjgl.system.Checks.*;
 import static org.lwjgl.system.MemoryUtil.*;
-import static org.lwjgl.system.MemoryStack.*;
 
 /**
  * <pre>{@code
@@ -53,7 +52,7 @@ public class CLDeviceTopologyAMD extends Struct<CLDeviceTopologyAMD> implements 
             PCIE_FUNCTION;
 
     static {
-        Layout layout = __union(
+        var layout = __union(
             __struct(
                 __member(4),
                 __array(4, 5)
@@ -96,33 +95,27 @@ public class CLDeviceTopologyAMD extends Struct<CLDeviceTopologyAMD> implements 
      * <p>The created instance holds a strong reference to the container object.</p>
      */
     public CLDeviceTopologyAMD(ByteBuffer container) {
-        super(memAddress(container), __checkContainer(container, SIZEOF));
+        __checkContainer(container, SIZEOF);
+        super(memAddress(container), container);
     }
 
     @Override
     public int sizeof() { return SIZEOF; }
 
     /** @return the value of the {@code raw.type} field. */
-    @NativeType("cl_uint")
-    public int raw_type() { return nraw_type(address()); }
+    public @NativeType("cl_uint") int raw_type() { return nraw_type(address()); }
     /** @return a {@link IntBuffer} view of the {@code raw.data} field. */
-    @NativeType("cl_uint[5]")
-    public IntBuffer raw_data() { return nraw_data(address()); }
+    public @NativeType("cl_uint[5]") IntBuffer raw_data() { return nraw_data(address()); }
     /** @return the value at the specified index of the {@code raw.data} field. */
-    @NativeType("cl_uint")
-    public int raw_data(int index) { return nraw_data(address(), index); }
+    public @NativeType("cl_uint") int raw_data(int index) { return nraw_data(address(), index); }
     /** @return the value of the {@code pcie.type} field. */
-    @NativeType("cl_uint")
-    public int pcie_type() { return npcie_type(address()); }
+    public @NativeType("cl_uint") int pcie_type() { return npcie_type(address()); }
     /** @return the value of the {@code pcie.bus} field. */
-    @NativeType("cl_char")
-    public byte pcie_bus() { return npcie_bus(address()); }
+    public @NativeType("cl_char") byte pcie_bus() { return npcie_bus(address()); }
     /** @return the value of the {@code pcie.device} field. */
-    @NativeType("cl_char")
-    public byte pcie_device() { return npcie_device(address()); }
+    public @NativeType("cl_char") byte pcie_device() { return npcie_device(address()); }
     /** @return the value of the {@code pcie.function} field. */
-    @NativeType("cl_char")
-    public byte pcie_function() { return npcie_function(address()); }
+    public @NativeType("cl_char") byte pcie_function() { return npcie_function(address()); }
 
     // -----------------------------------
 
@@ -138,7 +131,7 @@ public class CLDeviceTopologyAMD extends Struct<CLDeviceTopologyAMD> implements 
 
     /** Returns a new {@code CLDeviceTopologyAMD} instance allocated with {@link BufferUtils}. */
     public static CLDeviceTopologyAMD create() {
-        ByteBuffer container = BufferUtils.createByteBuffer(SIZEOF);
+        var container = BufferUtils.createByteBuffer(SIZEOF);
         return new CLDeviceTopologyAMD(memAddress(container), container);
     }
 
@@ -176,7 +169,7 @@ public class CLDeviceTopologyAMD extends Struct<CLDeviceTopologyAMD> implements 
      * @param capacity the buffer capacity
      */
     public static CLDeviceTopologyAMD.Buffer create(int capacity) {
-        ByteBuffer container = __create(capacity, SIZEOF);
+        var container = __create(capacity, SIZEOF);
         return new Buffer(memAddress(container), container, -1, 0, capacity, capacity);
     }
 
@@ -235,21 +228,19 @@ public class CLDeviceTopologyAMD extends Struct<CLDeviceTopologyAMD> implements 
 
     // -----------------------------------
 
-    /** Unsafe version of {@link #raw_type}. */
+    /** Unsafe version of {@link #raw_type() raw_type}. */
     public static int nraw_type(long struct) { return memGetInt(struct + CLDeviceTopologyAMD.RAW_TYPE); }
-    /** Unsafe version of {@link #raw_data}. */
+    /** Unsafe version of {@link #raw_data() raw_data}. */
     public static IntBuffer nraw_data(long struct) { return memIntBuffer(struct + CLDeviceTopologyAMD.RAW_DATA, 5); }
     /** Unsafe version of {@link #raw_data(int) raw_data}. */
-    public static int nraw_data(long struct, int index) {
-        return memGetInt(struct + CLDeviceTopologyAMD.RAW_DATA + check(index, 5) * 4);
-    }
-    /** Unsafe version of {@link #pcie_type}. */
+    public static int nraw_data(long struct, int index) { return memGetInt(struct + CLDeviceTopologyAMD.RAW_DATA + check(index, 5) * 4); }
+    /** Unsafe version of {@link #pcie_type() pcie_type}. */
     public static int npcie_type(long struct) { return memGetInt(struct + CLDeviceTopologyAMD.PCIE_TYPE); }
-    /** Unsafe version of {@link #pcie_bus}. */
+    /** Unsafe version of {@link #pcie_bus() pcie_bus}. */
     public static byte npcie_bus(long struct) { return memGetByte(struct + CLDeviceTopologyAMD.PCIE_BUS); }
-    /** Unsafe version of {@link #pcie_device}. */
+    /** Unsafe version of {@link #pcie_device() pcie_device}. */
     public static byte npcie_device(long struct) { return memGetByte(struct + CLDeviceTopologyAMD.PCIE_DEVICE); }
-    /** Unsafe version of {@link #pcie_function}. */
+    /** Unsafe version of {@link #pcie_function() pcie_function}. */
     public static byte npcie_function(long struct) { return memGetByte(struct + CLDeviceTopologyAMD.PCIE_FUNCTION); }
 
     // -----------------------------------
@@ -296,26 +287,19 @@ public class CLDeviceTopologyAMD extends Struct<CLDeviceTopologyAMD> implements 
         }
 
         /** @return the value of the {@code raw.type} field. */
-        @NativeType("cl_uint")
-        public int raw_type() { return CLDeviceTopologyAMD.nraw_type(address()); }
+        public @NativeType("cl_uint") int raw_type() { return CLDeviceTopologyAMD.nraw_type(address()); }
         /** @return a {@link IntBuffer} view of the {@code raw.data} field. */
-        @NativeType("cl_uint[5]")
-        public IntBuffer raw_data() { return CLDeviceTopologyAMD.nraw_data(address()); }
+        public @NativeType("cl_uint[5]") IntBuffer raw_data() { return CLDeviceTopologyAMD.nraw_data(address()); }
         /** @return the value at the specified index of the {@code raw.data} field. */
-        @NativeType("cl_uint")
-        public int raw_data(int index) { return CLDeviceTopologyAMD.nraw_data(address(), index); }
+        public @NativeType("cl_uint") int raw_data(int index) { return CLDeviceTopologyAMD.nraw_data(address(), index); }
         /** @return the value of the {@code pcie.type} field. */
-        @NativeType("cl_uint")
-        public int pcie_type() { return CLDeviceTopologyAMD.npcie_type(address()); }
+        public @NativeType("cl_uint") int pcie_type() { return CLDeviceTopologyAMD.npcie_type(address()); }
         /** @return the value of the {@code pcie.bus} field. */
-        @NativeType("cl_char")
-        public byte pcie_bus() { return CLDeviceTopologyAMD.npcie_bus(address()); }
+        public @NativeType("cl_char") byte pcie_bus() { return CLDeviceTopologyAMD.npcie_bus(address()); }
         /** @return the value of the {@code pcie.device} field. */
-        @NativeType("cl_char")
-        public byte pcie_device() { return CLDeviceTopologyAMD.npcie_device(address()); }
+        public @NativeType("cl_char") byte pcie_device() { return CLDeviceTopologyAMD.npcie_device(address()); }
         /** @return the value of the {@code pcie.function} field. */
-        @NativeType("cl_char")
-        public byte pcie_function() { return CLDeviceTopologyAMD.npcie_function(address()); }
+        public @NativeType("cl_char") byte pcie_function() { return CLDeviceTopologyAMD.npcie_function(address()); }
 
     }
 

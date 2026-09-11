@@ -13,7 +13,6 @@ import org.lwjgl.*;
 import org.lwjgl.system.*;
 
 import static org.lwjgl.system.MemoryUtil.*;
-import static org.lwjgl.system.MemoryStack.*;
 
 /**
  * <pre>{@code
@@ -40,7 +39,7 @@ public class VkDepthBiasRepresentationInfoEXT extends Struct<VkDepthBiasRepresen
         DEPTHBIASEXACT;
 
     static {
-        Layout layout = __struct(
+        var layout = __struct(
             __member(4),
             __member(POINTER_SIZE),
             __member(4),
@@ -72,24 +71,21 @@ public class VkDepthBiasRepresentationInfoEXT extends Struct<VkDepthBiasRepresen
      * <p>The created instance holds a strong reference to the container object.</p>
      */
     public VkDepthBiasRepresentationInfoEXT(ByteBuffer container) {
-        super(memAddress(container), __checkContainer(container, SIZEOF));
+        __checkContainer(container, SIZEOF);
+        super(memAddress(container), container);
     }
 
     @Override
     public int sizeof() { return SIZEOF; }
 
     /** @return the value of the {@code sType} field. */
-    @NativeType("VkStructureType")
-    public int sType() { return nsType(address()); }
+    public @NativeType("VkStructureType") int sType() { return nsType(address()); }
     /** @return the value of the {@code pNext} field. */
-    @NativeType("void const *")
-    public long pNext() { return npNext(address()); }
+    public @NativeType("void const *") long pNext() { return npNext(address()); }
     /** @return the value of the {@code depthBiasRepresentation} field. */
-    @NativeType("VkDepthBiasRepresentationEXT")
-    public int depthBiasRepresentation() { return ndepthBiasRepresentation(address()); }
+    public @NativeType("VkDepthBiasRepresentationEXT") int depthBiasRepresentation() { return ndepthBiasRepresentation(address()); }
     /** @return the value of the {@code depthBiasExact} field. */
-    @NativeType("VkBool32")
-    public boolean depthBiasExact() { return ndepthBiasExact(address()) != 0; }
+    public @NativeType("VkBool32") boolean depthBiasExact() { return ndepthBiasExact(address()) != 0; }
 
     /** Sets the specified value to the {@code sType} field. */
     public VkDepthBiasRepresentationInfoEXT sType(@NativeType("VkStructureType") int value) { nsType(address(), value); return this; }
@@ -113,7 +109,6 @@ public class VkDepthBiasRepresentationInfoEXT extends Struct<VkDepthBiasRepresen
         pNext(pNext);
         depthBiasRepresentation(depthBiasRepresentation);
         depthBiasExact(depthBiasExact);
-
         return this;
     }
 
@@ -143,7 +138,7 @@ public class VkDepthBiasRepresentationInfoEXT extends Struct<VkDepthBiasRepresen
 
     /** Returns a new {@code VkDepthBiasRepresentationInfoEXT} instance allocated with {@link BufferUtils}. */
     public static VkDepthBiasRepresentationInfoEXT create() {
-        ByteBuffer container = BufferUtils.createByteBuffer(SIZEOF);
+        var container = BufferUtils.createByteBuffer(SIZEOF);
         return new VkDepthBiasRepresentationInfoEXT(memAddress(container), container);
     }
 
@@ -181,7 +176,7 @@ public class VkDepthBiasRepresentationInfoEXT extends Struct<VkDepthBiasRepresen
      * @param capacity the buffer capacity
      */
     public static VkDepthBiasRepresentationInfoEXT.Buffer create(int capacity) {
-        ByteBuffer container = __create(capacity, SIZEOF);
+        var container = __create(capacity, SIZEOF);
         return new Buffer(memAddress(container), container, -1, 0, capacity, capacity);
     }
 
@@ -240,13 +235,13 @@ public class VkDepthBiasRepresentationInfoEXT extends Struct<VkDepthBiasRepresen
 
     // -----------------------------------
 
-    /** Unsafe version of {@link #sType}. */
+    /** Unsafe version of {@link #sType() sType}. */
     public static int nsType(long struct) { return memGetInt(struct + VkDepthBiasRepresentationInfoEXT.STYPE); }
-    /** Unsafe version of {@link #pNext}. */
+    /** Unsafe version of {@link #pNext() pNext}. */
     public static long npNext(long struct) { return memGetAddress(struct + VkDepthBiasRepresentationInfoEXT.PNEXT); }
-    /** Unsafe version of {@link #depthBiasRepresentation}. */
+    /** Unsafe version of {@link #depthBiasRepresentation() depthBiasRepresentation}. */
     public static int ndepthBiasRepresentation(long struct) { return memGetInt(struct + VkDepthBiasRepresentationInfoEXT.DEPTHBIASREPRESENTATION); }
-    /** Unsafe version of {@link #depthBiasExact}. */
+    /** Unsafe version of {@link #depthBiasExact() depthBiasExact}. */
     public static int ndepthBiasExact(long struct) { return memGetInt(struct + VkDepthBiasRepresentationInfoEXT.DEPTHBIASEXACT); }
 
     /** Unsafe version of {@link #sType(int) sType}. */
@@ -302,17 +297,13 @@ public class VkDepthBiasRepresentationInfoEXT extends Struct<VkDepthBiasRepresen
         }
 
         /** @return the value of the {@code sType} field. */
-        @NativeType("VkStructureType")
-        public int sType() { return VkDepthBiasRepresentationInfoEXT.nsType(address()); }
+        public @NativeType("VkStructureType") int sType() { return VkDepthBiasRepresentationInfoEXT.nsType(address()); }
         /** @return the value of the {@code pNext} field. */
-        @NativeType("void const *")
-        public long pNext() { return VkDepthBiasRepresentationInfoEXT.npNext(address()); }
+        public @NativeType("void const *") long pNext() { return VkDepthBiasRepresentationInfoEXT.npNext(address()); }
         /** @return the value of the {@code depthBiasRepresentation} field. */
-        @NativeType("VkDepthBiasRepresentationEXT")
-        public int depthBiasRepresentation() { return VkDepthBiasRepresentationInfoEXT.ndepthBiasRepresentation(address()); }
+        public @NativeType("VkDepthBiasRepresentationEXT") int depthBiasRepresentation() { return VkDepthBiasRepresentationInfoEXT.ndepthBiasRepresentation(address()); }
         /** @return the value of the {@code depthBiasExact} field. */
-        @NativeType("VkBool32")
-        public boolean depthBiasExact() { return VkDepthBiasRepresentationInfoEXT.ndepthBiasExact(address()) != 0; }
+        public @NativeType("VkBool32") boolean depthBiasExact() { return VkDepthBiasRepresentationInfoEXT.ndepthBiasExact(address()) != 0; }
 
         /** Sets the specified value to the {@code sType} field. */
         public VkDepthBiasRepresentationInfoEXT.Buffer sType(@NativeType("VkStructureType") int value) { VkDepthBiasRepresentationInfoEXT.nsType(address(), value); return this; }

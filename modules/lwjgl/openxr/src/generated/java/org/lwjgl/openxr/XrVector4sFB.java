@@ -13,7 +13,6 @@ import org.lwjgl.*;
 import org.lwjgl.system.*;
 
 import static org.lwjgl.system.MemoryUtil.*;
-import static org.lwjgl.system.MemoryStack.*;
 
 /**
  * <pre>{@code
@@ -40,7 +39,7 @@ public class XrVector4sFB extends Struct<XrVector4sFB> implements NativeResource
         W;
 
     static {
-        Layout layout = __struct(
+        var layout = __struct(
             __member(2),
             __member(2),
             __member(2),
@@ -72,24 +71,21 @@ public class XrVector4sFB extends Struct<XrVector4sFB> implements NativeResource
      * <p>The created instance holds a strong reference to the container object.</p>
      */
     public XrVector4sFB(ByteBuffer container) {
-        super(memAddress(container), __checkContainer(container, SIZEOF));
+        __checkContainer(container, SIZEOF);
+        super(memAddress(container), container);
     }
 
     @Override
     public int sizeof() { return SIZEOF; }
 
     /** @return the value of the {@code x} field. */
-    @NativeType("int16_t")
-    public short x() { return nx(address()); }
+    public @NativeType("int16_t") short x() { return nx(address()); }
     /** @return the value of the {@code y} field. */
-    @NativeType("int16_t")
-    public short y() { return ny(address()); }
+    public @NativeType("int16_t") short y() { return ny(address()); }
     /** @return the value of the {@code z} field. */
-    @NativeType("int16_t")
-    public short z() { return nz(address()); }
+    public @NativeType("int16_t") short z() { return nz(address()); }
     /** @return the value of the {@code w} field. */
-    @NativeType("int16_t")
-    public short w() { return nw(address()); }
+    public @NativeType("int16_t") short w() { return nw(address()); }
 
     /** Sets the specified value to the {@code x} field. */
     public XrVector4sFB x(@NativeType("int16_t") short value) { nx(address(), value); return this; }
@@ -111,7 +107,6 @@ public class XrVector4sFB extends Struct<XrVector4sFB> implements NativeResource
         y(y);
         z(z);
         w(w);
-
         return this;
     }
 
@@ -141,7 +136,7 @@ public class XrVector4sFB extends Struct<XrVector4sFB> implements NativeResource
 
     /** Returns a new {@code XrVector4sFB} instance allocated with {@link BufferUtils}. */
     public static XrVector4sFB create() {
-        ByteBuffer container = BufferUtils.createByteBuffer(SIZEOF);
+        var container = BufferUtils.createByteBuffer(SIZEOF);
         return new XrVector4sFB(memAddress(container), container);
     }
 
@@ -179,7 +174,7 @@ public class XrVector4sFB extends Struct<XrVector4sFB> implements NativeResource
      * @param capacity the buffer capacity
      */
     public static XrVector4sFB.Buffer create(int capacity) {
-        ByteBuffer container = __create(capacity, SIZEOF);
+        var container = __create(capacity, SIZEOF);
         return new Buffer(memAddress(container), container, -1, 0, capacity, capacity);
     }
 
@@ -238,13 +233,13 @@ public class XrVector4sFB extends Struct<XrVector4sFB> implements NativeResource
 
     // -----------------------------------
 
-    /** Unsafe version of {@link #x}. */
+    /** Unsafe version of {@link #x() x}. */
     public static short nx(long struct) { return memGetShort(struct + XrVector4sFB.X); }
-    /** Unsafe version of {@link #y}. */
+    /** Unsafe version of {@link #y() y}. */
     public static short ny(long struct) { return memGetShort(struct + XrVector4sFB.Y); }
-    /** Unsafe version of {@link #z}. */
+    /** Unsafe version of {@link #z() z}. */
     public static short nz(long struct) { return memGetShort(struct + XrVector4sFB.Z); }
-    /** Unsafe version of {@link #w}. */
+    /** Unsafe version of {@link #w() w}. */
     public static short nw(long struct) { return memGetShort(struct + XrVector4sFB.W); }
 
     /** Unsafe version of {@link #x(short) x}. */
@@ -300,17 +295,13 @@ public class XrVector4sFB extends Struct<XrVector4sFB> implements NativeResource
         }
 
         /** @return the value of the {@code x} field. */
-        @NativeType("int16_t")
-        public short x() { return XrVector4sFB.nx(address()); }
+        public @NativeType("int16_t") short x() { return XrVector4sFB.nx(address()); }
         /** @return the value of the {@code y} field. */
-        @NativeType("int16_t")
-        public short y() { return XrVector4sFB.ny(address()); }
+        public @NativeType("int16_t") short y() { return XrVector4sFB.ny(address()); }
         /** @return the value of the {@code z} field. */
-        @NativeType("int16_t")
-        public short z() { return XrVector4sFB.nz(address()); }
+        public @NativeType("int16_t") short z() { return XrVector4sFB.nz(address()); }
         /** @return the value of the {@code w} field. */
-        @NativeType("int16_t")
-        public short w() { return XrVector4sFB.nw(address()); }
+        public @NativeType("int16_t") short w() { return XrVector4sFB.nw(address()); }
 
         /** Sets the specified value to the {@code x} field. */
         public XrVector4sFB.Buffer x(@NativeType("int16_t") short value) { XrVector4sFB.nx(address(), value); return this; }

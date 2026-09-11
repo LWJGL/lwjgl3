@@ -8,41 +8,31 @@ package org.lwjgl.fmod;
 import org.jspecify.annotations.*;
 
 import org.lwjgl.system.*;
+import org.lwjgl.system.ffm.*;
 
 import static org.lwjgl.system.MemoryUtil.*;
+import static org.lwjgl.system.ffm.FFM.*;
 
 /** Callback function: {@link #invoke FMOD_DEBUG_CALLBACK} */
-public abstract class FMOD_DEBUG_CALLBACK extends Callback implements FMOD_DEBUG_CALLBACKI {
+@FunctionalInterface
+@NativeType("FMOD_DEBUG_CALLBACK")
+public interface FMOD_DEBUG_CALLBACK extends Callback {
 
-    /**
-     * Creates a {@code FMOD_DEBUG_CALLBACK} instance from the specified function pointer.
-     *
-     * @return the new {@code FMOD_DEBUG_CALLBACK}
-     */
-    public static FMOD_DEBUG_CALLBACK create(long functionPointer) { return create(Callback.get(functionPointer), functionPointer); }
+    UpcallBinder<FMOD_DEBUG_CALLBACK> $ = ffmUpcall(FMOD_DEBUG_CALLBACK.class, FMODStudio.LazyInit.BINDER_CONFIG);
+
+    @Override
+    default UpcallBinder<FMOD_DEBUG_CALLBACK> binder() { return $; }
+
+    /** Creates a {@code FMOD_DEBUG_CALLBACK} instance from the specified function pointer. */
+    static FMOD_DEBUG_CALLBACK create(long functionPointer) { return $.container(Upcalls.get(functionPointer), functionPointer); }
 
     /** Like {@link #create(long) create}, but returns {@code null} if {@code functionPointer} is {@code NULL}. */
-    public static @Nullable FMOD_DEBUG_CALLBACK createSafe(long functionPointer) { return functionPointer == NULL ? null : create(functionPointer); }
+    static @Nullable FMOD_DEBUG_CALLBACK createSafe(long functionPointer) { return functionPointer == NULL ? null : create(functionPointer); }
 
-    /** Creates a {@code FMOD_DEBUG_CALLBACK} instance that delegates to the specified {@code FMOD_DEBUG_CALLBACKI} instance. */
-    public static FMOD_DEBUG_CALLBACK create(FMOD_DEBUG_CALLBACKI instance) { return create(instance, instance.address()); }
+    /** Creates a {@code FMOD_DEBUG_CALLBACK} instance that delegates to the specified callback. */
+    static FMOD_DEBUG_CALLBACK create(FMOD_DEBUG_CALLBACK instance) { return $.container(instance, instance.address()); }
 
-    private static FMOD_DEBUG_CALLBACK create(FMOD_DEBUG_CALLBACKI instance, long functionPointer) {
-        return instance instanceof FMOD_DEBUG_CALLBACK
-            ? (FMOD_DEBUG_CALLBACK)instance
-            : new FMOD_DEBUG_CALLBACK(functionPointer) {
-                @Override public int invoke(int flags, long file, int line, long func, long message) {
-                    return instance.invoke(flags, file, line, func, message);
-                }
-            };
-    }
-
-    protected FMOD_DEBUG_CALLBACK() {
-        super(DESCRIPTOR);
-    }
-
-    FMOD_DEBUG_CALLBACK(long functionPointer) {
-        super(functionPointer);
-    }
+    /** {@code FMOD_RESULT (* FMOD_DEBUG_CALLBACK) (FMOD_DEBUG_FLAGS flags, char const * file, int line, char const * func, char const * message)} */
+    @FFMUnsigned @NativeType("FMOD_RESULT") int invoke(@NativeType("FMOD_DEBUG_FLAGS") int flags, @FFMPointer @NativeType("char const *") long file, int line, @FFMPointer @NativeType("char const *") long func, @FFMPointer @NativeType("char const *") long message);
 
 }

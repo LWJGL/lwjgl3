@@ -13,7 +13,6 @@ import org.lwjgl.*;
 import org.lwjgl.system.*;
 
 import static org.lwjgl.system.MemoryUtil.*;
-import static org.lwjgl.system.MemoryStack.*;
 
 /**
  * <pre>{@code
@@ -45,7 +44,7 @@ public class IOURingAttrPI extends Struct<IOURingAttrPI> implements NativeResour
         RSVD;
 
     static {
-        Layout layout = __struct(
+        var layout = __struct(
             __member(2),
             __member(2),
             __member(4),
@@ -81,30 +80,25 @@ public class IOURingAttrPI extends Struct<IOURingAttrPI> implements NativeResour
      * <p>The created instance holds a strong reference to the container object.</p>
      */
     public IOURingAttrPI(ByteBuffer container) {
-        super(memAddress(container), __checkContainer(container, SIZEOF));
+        __checkContainer(container, SIZEOF);
+        super(memAddress(container), container);
     }
 
     @Override
     public int sizeof() { return SIZEOF; }
 
     /** @return the value of the {@code flags} field. */
-    @NativeType("__u16")
-    public short flags() { return nflags(address()); }
+    public @NativeType("__u16") short flags() { return nflags(address()); }
     /** @return the value of the {@code app_tag} field. */
-    @NativeType("__u16")
-    public short app_tag() { return napp_tag(address()); }
+    public @NativeType("__u16") short app_tag() { return napp_tag(address()); }
     /** @return the value of the {@code len} field. */
-    @NativeType("__u32")
-    public int len() { return nlen(address()); }
+    public @NativeType("__u32") int len() { return nlen(address()); }
     /** @return the value of the {@code addr} field. */
-    @NativeType("__u64")
-    public long addr() { return naddr(address()); }
+    public @NativeType("__u64") long addr() { return naddr(address()); }
     /** @return the value of the {@code seed} field. */
-    @NativeType("__u64")
-    public long seed() { return nseed(address()); }
+    public @NativeType("__u64") long seed() { return nseed(address()); }
     /** @return the value of the {@code rsvd} field. */
-    @NativeType("__u64")
-    public long rsvd() { return nrsvd(address()); }
+    public @NativeType("__u64") long rsvd() { return nrsvd(address()); }
 
     /** Sets the specified value to the {@code flags} field. */
     public IOURingAttrPI flags(@NativeType("__u16") short value) { nflags(address(), value); return this; }
@@ -134,7 +128,6 @@ public class IOURingAttrPI extends Struct<IOURingAttrPI> implements NativeResour
         addr(addr);
         seed(seed);
         rsvd(rsvd);
-
         return this;
     }
 
@@ -164,7 +157,7 @@ public class IOURingAttrPI extends Struct<IOURingAttrPI> implements NativeResour
 
     /** Returns a new {@code IOURingAttrPI} instance allocated with {@link BufferUtils}. */
     public static IOURingAttrPI create() {
-        ByteBuffer container = BufferUtils.createByteBuffer(SIZEOF);
+        var container = BufferUtils.createByteBuffer(SIZEOF);
         return new IOURingAttrPI(memAddress(container), container);
     }
 
@@ -202,7 +195,7 @@ public class IOURingAttrPI extends Struct<IOURingAttrPI> implements NativeResour
      * @param capacity the buffer capacity
      */
     public static IOURingAttrPI.Buffer create(int capacity) {
-        ByteBuffer container = __create(capacity, SIZEOF);
+        var container = __create(capacity, SIZEOF);
         return new Buffer(memAddress(container), container, -1, 0, capacity, capacity);
     }
 
@@ -261,17 +254,17 @@ public class IOURingAttrPI extends Struct<IOURingAttrPI> implements NativeResour
 
     // -----------------------------------
 
-    /** Unsafe version of {@link #flags}. */
+    /** Unsafe version of {@link #flags() flags}. */
     public static short nflags(long struct) { return memGetShort(struct + IOURingAttrPI.FLAGS); }
-    /** Unsafe version of {@link #app_tag}. */
+    /** Unsafe version of {@link #app_tag() app_tag}. */
     public static short napp_tag(long struct) { return memGetShort(struct + IOURingAttrPI.APP_TAG); }
-    /** Unsafe version of {@link #len}. */
+    /** Unsafe version of {@link #len() len}. */
     public static int nlen(long struct) { return memGetInt(struct + IOURingAttrPI.LEN); }
-    /** Unsafe version of {@link #addr}. */
+    /** Unsafe version of {@link #addr() addr}. */
     public static long naddr(long struct) { return memGetLong(struct + IOURingAttrPI.ADDR); }
-    /** Unsafe version of {@link #seed}. */
+    /** Unsafe version of {@link #seed() seed}. */
     public static long nseed(long struct) { return memGetLong(struct + IOURingAttrPI.SEED); }
-    /** Unsafe version of {@link #rsvd}. */
+    /** Unsafe version of {@link #rsvd() rsvd}. */
     public static long nrsvd(long struct) { return memGetLong(struct + IOURingAttrPI.RSVD); }
 
     /** Unsafe version of {@link #flags(short) flags}. */
@@ -331,23 +324,17 @@ public class IOURingAttrPI extends Struct<IOURingAttrPI> implements NativeResour
         }
 
         /** @return the value of the {@code flags} field. */
-        @NativeType("__u16")
-        public short flags() { return IOURingAttrPI.nflags(address()); }
+        public @NativeType("__u16") short flags() { return IOURingAttrPI.nflags(address()); }
         /** @return the value of the {@code app_tag} field. */
-        @NativeType("__u16")
-        public short app_tag() { return IOURingAttrPI.napp_tag(address()); }
+        public @NativeType("__u16") short app_tag() { return IOURingAttrPI.napp_tag(address()); }
         /** @return the value of the {@code len} field. */
-        @NativeType("__u32")
-        public int len() { return IOURingAttrPI.nlen(address()); }
+        public @NativeType("__u32") int len() { return IOURingAttrPI.nlen(address()); }
         /** @return the value of the {@code addr} field. */
-        @NativeType("__u64")
-        public long addr() { return IOURingAttrPI.naddr(address()); }
+        public @NativeType("__u64") long addr() { return IOURingAttrPI.naddr(address()); }
         /** @return the value of the {@code seed} field. */
-        @NativeType("__u64")
-        public long seed() { return IOURingAttrPI.nseed(address()); }
+        public @NativeType("__u64") long seed() { return IOURingAttrPI.nseed(address()); }
         /** @return the value of the {@code rsvd} field. */
-        @NativeType("__u64")
-        public long rsvd() { return IOURingAttrPI.nrsvd(address()); }
+        public @NativeType("__u64") long rsvd() { return IOURingAttrPI.nrsvd(address()); }
 
         /** Sets the specified value to the {@code flags} field. */
         public IOURingAttrPI.Buffer flags(@NativeType("__u16") short value) { IOURingAttrPI.nflags(address(), value); return this; }

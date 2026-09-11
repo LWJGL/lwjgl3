@@ -13,7 +13,6 @@ import org.lwjgl.*;
 import org.lwjgl.system.*;
 
 import static org.lwjgl.system.MemoryUtil.*;
-import static org.lwjgl.system.MemoryStack.*;
 
 /**
  * <pre>{@code
@@ -42,7 +41,7 @@ public class XrEventDataVisibilityMaskChangedKHR extends Struct<XrEventDataVisib
         VIEWINDEX;
 
     static {
-        Layout layout = __struct(
+        var layout = __struct(
             __member(4),
             __member(POINTER_SIZE),
             __member(POINTER_SIZE),
@@ -76,27 +75,23 @@ public class XrEventDataVisibilityMaskChangedKHR extends Struct<XrEventDataVisib
      * <p>The created instance holds a strong reference to the container object.</p>
      */
     public XrEventDataVisibilityMaskChangedKHR(ByteBuffer container) {
-        super(memAddress(container), __checkContainer(container, SIZEOF));
+        __checkContainer(container, SIZEOF);
+        super(memAddress(container), container);
     }
 
     @Override
     public int sizeof() { return SIZEOF; }
 
     /** @return the value of the {@code type} field. */
-    @NativeType("XrStructureType")
-    public int type() { return ntype(address()); }
+    public @NativeType("XrStructureType") int type() { return ntype(address()); }
     /** @return the value of the {@code next} field. */
-    @NativeType("void const *")
-    public long next() { return nnext(address()); }
+    public @NativeType("void const *") long next() { return nnext(address()); }
     /** @return the value of the {@code session} field. */
-    @NativeType("XrSession")
-    public long session() { return nsession(address()); }
+    public @NativeType("XrSession") long session() { return nsession(address()); }
     /** @return the value of the {@code viewConfigurationType} field. */
-    @NativeType("XrViewConfigurationType")
-    public int viewConfigurationType() { return nviewConfigurationType(address()); }
+    public @NativeType("XrViewConfigurationType") int viewConfigurationType() { return nviewConfigurationType(address()); }
     /** @return the value of the {@code viewIndex} field. */
-    @NativeType("uint32_t")
-    public int viewIndex() { return nviewIndex(address()); }
+    public @NativeType("uint32_t") int viewIndex() { return nviewIndex(address()); }
 
     /** Sets the specified value to the {@code type} field. */
     public XrEventDataVisibilityMaskChangedKHR type(@NativeType("XrStructureType") int value) { ntype(address(), value); return this; }
@@ -112,7 +107,6 @@ public class XrEventDataVisibilityMaskChangedKHR extends Struct<XrEventDataVisib
     ) {
         type(type);
         next(next);
-
         return this;
     }
 
@@ -142,7 +136,7 @@ public class XrEventDataVisibilityMaskChangedKHR extends Struct<XrEventDataVisib
 
     /** Returns a new {@code XrEventDataVisibilityMaskChangedKHR} instance allocated with {@link BufferUtils}. */
     public static XrEventDataVisibilityMaskChangedKHR create() {
-        ByteBuffer container = BufferUtils.createByteBuffer(SIZEOF);
+        var container = BufferUtils.createByteBuffer(SIZEOF);
         return new XrEventDataVisibilityMaskChangedKHR(memAddress(container), container);
     }
 
@@ -185,7 +179,7 @@ public class XrEventDataVisibilityMaskChangedKHR extends Struct<XrEventDataVisib
      * @param capacity the buffer capacity
      */
     public static XrEventDataVisibilityMaskChangedKHR.Buffer create(int capacity) {
-        ByteBuffer container = __create(capacity, SIZEOF);
+        var container = __create(capacity, SIZEOF);
         return new Buffer(memAddress(container), container, -1, 0, capacity, capacity);
     }
 
@@ -249,15 +243,15 @@ public class XrEventDataVisibilityMaskChangedKHR extends Struct<XrEventDataVisib
 
     // -----------------------------------
 
-    /** Unsafe version of {@link #type}. */
+    /** Unsafe version of {@link #type() type}. */
     public static int ntype(long struct) { return memGetInt(struct + XrEventDataVisibilityMaskChangedKHR.TYPE); }
-    /** Unsafe version of {@link #next}. */
+    /** Unsafe version of {@link #next() next}. */
     public static long nnext(long struct) { return memGetAddress(struct + XrEventDataVisibilityMaskChangedKHR.NEXT); }
-    /** Unsafe version of {@link #session}. */
+    /** Unsafe version of {@link #session() session}. */
     public static long nsession(long struct) { return memGetAddress(struct + XrEventDataVisibilityMaskChangedKHR.SESSION); }
-    /** Unsafe version of {@link #viewConfigurationType}. */
+    /** Unsafe version of {@link #viewConfigurationType() viewConfigurationType}. */
     public static int nviewConfigurationType(long struct) { return memGetInt(struct + XrEventDataVisibilityMaskChangedKHR.VIEWCONFIGURATIONTYPE); }
-    /** Unsafe version of {@link #viewIndex}. */
+    /** Unsafe version of {@link #viewIndex() viewIndex}. */
     public static int nviewIndex(long struct) { return memGetInt(struct + XrEventDataVisibilityMaskChangedKHR.VIEWINDEX); }
 
     /** Unsafe version of {@link #type(int) type}. */
@@ -309,20 +303,15 @@ public class XrEventDataVisibilityMaskChangedKHR extends Struct<XrEventDataVisib
         }
 
         /** @return the value of the {@code type} field. */
-        @NativeType("XrStructureType")
-        public int type() { return XrEventDataVisibilityMaskChangedKHR.ntype(address()); }
+        public @NativeType("XrStructureType") int type() { return XrEventDataVisibilityMaskChangedKHR.ntype(address()); }
         /** @return the value of the {@code next} field. */
-        @NativeType("void const *")
-        public long next() { return XrEventDataVisibilityMaskChangedKHR.nnext(address()); }
+        public @NativeType("void const *") long next() { return XrEventDataVisibilityMaskChangedKHR.nnext(address()); }
         /** @return the value of the {@code session} field. */
-        @NativeType("XrSession")
-        public long session() { return XrEventDataVisibilityMaskChangedKHR.nsession(address()); }
+        public @NativeType("XrSession") long session() { return XrEventDataVisibilityMaskChangedKHR.nsession(address()); }
         /** @return the value of the {@code viewConfigurationType} field. */
-        @NativeType("XrViewConfigurationType")
-        public int viewConfigurationType() { return XrEventDataVisibilityMaskChangedKHR.nviewConfigurationType(address()); }
+        public @NativeType("XrViewConfigurationType") int viewConfigurationType() { return XrEventDataVisibilityMaskChangedKHR.nviewConfigurationType(address()); }
         /** @return the value of the {@code viewIndex} field. */
-        @NativeType("uint32_t")
-        public int viewIndex() { return XrEventDataVisibilityMaskChangedKHR.nviewIndex(address()); }
+        public @NativeType("uint32_t") int viewIndex() { return XrEventDataVisibilityMaskChangedKHR.nviewIndex(address()); }
 
         /** Sets the specified value to the {@code type} field. */
         public XrEventDataVisibilityMaskChangedKHR.Buffer type(@NativeType("XrStructureType") int value) { XrEventDataVisibilityMaskChangedKHR.ntype(address(), value); return this; }

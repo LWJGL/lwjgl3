@@ -14,7 +14,6 @@ import org.lwjgl.system.*;
 
 import static org.lwjgl.system.Checks.*;
 import static org.lwjgl.system.MemoryUtil.*;
-import static org.lwjgl.system.MemoryStack.*;
 
 /**
  * <pre>{@code
@@ -47,7 +46,7 @@ public class SDL_GamepadSensorEvent extends Struct<SDL_GamepadSensorEvent> imple
         SENSOR_TIMESTAMP;
 
     static {
-        Layout layout = __struct(
+        var layout = __struct(
             __member(4),
             __member(4),
             __member(8),
@@ -85,32 +84,27 @@ public class SDL_GamepadSensorEvent extends Struct<SDL_GamepadSensorEvent> imple
      * <p>The created instance holds a strong reference to the container object.</p>
      */
     public SDL_GamepadSensorEvent(ByteBuffer container) {
-        super(memAddress(container), __checkContainer(container, SIZEOF));
+        __checkContainer(container, SIZEOF);
+        super(memAddress(container), container);
     }
 
     @Override
     public int sizeof() { return SIZEOF; }
 
     /** @return the value of the {@code type} field. */
-    @NativeType("SDL_EventType")
-    public int type() { return ntype(address()); }
+    public @NativeType("SDL_EventType") int type() { return ntype(address()); }
     /** @return the value of the {@code timestamp} field. */
-    @NativeType("Uint64")
-    public long timestamp() { return ntimestamp(address()); }
+    public @NativeType("Uint64") long timestamp() { return ntimestamp(address()); }
     /** @return the value of the {@code which} field. */
-    @NativeType("SDL_JoystickID")
-    public int which() { return nwhich(address()); }
+    public @NativeType("SDL_JoystickID") int which() { return nwhich(address()); }
     /** @return the value of the {@code sensor} field. */
-    @NativeType("Sint32")
-    public int sensor() { return nsensor(address()); }
+    public @NativeType("Sint32") int sensor() { return nsensor(address()); }
     /** @return a {@link FloatBuffer} view of the {@code data} field. */
-    @NativeType("float[3]")
-    public FloatBuffer data() { return ndata(address()); }
+    public @NativeType("float[3]") FloatBuffer data() { return ndata(address()); }
     /** @return the value at the specified index of the {@code data} field. */
     public float data(int index) { return ndata(address(), index); }
     /** @return the value of the {@code sensor_timestamp} field. */
-    @NativeType("Uint64")
-    public long sensor_timestamp() { return nsensor_timestamp(address()); }
+    public @NativeType("Uint64") long sensor_timestamp() { return nsensor_timestamp(address()); }
 
     /** Sets the specified value to the {@code type} field. */
     public SDL_GamepadSensorEvent type(@NativeType("SDL_EventType") int value) { ntype(address(), value); return this; }
@@ -142,7 +136,6 @@ public class SDL_GamepadSensorEvent extends Struct<SDL_GamepadSensorEvent> imple
         sensor(sensor);
         data(data);
         sensor_timestamp(sensor_timestamp);
-
         return this;
     }
 
@@ -172,7 +165,7 @@ public class SDL_GamepadSensorEvent extends Struct<SDL_GamepadSensorEvent> imple
 
     /** Returns a new {@code SDL_GamepadSensorEvent} instance allocated with {@link BufferUtils}. */
     public static SDL_GamepadSensorEvent create() {
-        ByteBuffer container = BufferUtils.createByteBuffer(SIZEOF);
+        var container = BufferUtils.createByteBuffer(SIZEOF);
         return new SDL_GamepadSensorEvent(memAddress(container), container);
     }
 
@@ -210,7 +203,7 @@ public class SDL_GamepadSensorEvent extends Struct<SDL_GamepadSensorEvent> imple
      * @param capacity the buffer capacity
      */
     public static SDL_GamepadSensorEvent.Buffer create(int capacity) {
-        ByteBuffer container = __create(capacity, SIZEOF);
+        var container = __create(capacity, SIZEOF);
         return new Buffer(memAddress(container), container, -1, 0, capacity, capacity);
     }
 
@@ -269,22 +262,20 @@ public class SDL_GamepadSensorEvent extends Struct<SDL_GamepadSensorEvent> imple
 
     // -----------------------------------
 
-    /** Unsafe version of {@link #type}. */
+    /** Unsafe version of {@link #type() type}. */
     public static int ntype(long struct) { return memGetInt(struct + SDL_GamepadSensorEvent.TYPE); }
     static int nreserved(long struct) { return memGetInt(struct + SDL_GamepadSensorEvent.RESERVED); }
-    /** Unsafe version of {@link #timestamp}. */
+    /** Unsafe version of {@link #timestamp() timestamp}. */
     public static long ntimestamp(long struct) { return memGetLong(struct + SDL_GamepadSensorEvent.TIMESTAMP); }
-    /** Unsafe version of {@link #which}. */
+    /** Unsafe version of {@link #which() which}. */
     public static int nwhich(long struct) { return memGetInt(struct + SDL_GamepadSensorEvent.WHICH); }
-    /** Unsafe version of {@link #sensor}. */
+    /** Unsafe version of {@link #sensor() sensor}. */
     public static int nsensor(long struct) { return memGetInt(struct + SDL_GamepadSensorEvent.SENSOR); }
-    /** Unsafe version of {@link #data}. */
+    /** Unsafe version of {@link #data() data}. */
     public static FloatBuffer ndata(long struct) { return memFloatBuffer(struct + SDL_GamepadSensorEvent.DATA, 3); }
     /** Unsafe version of {@link #data(int) data}. */
-    public static float ndata(long struct, int index) {
-        return memGetFloat(struct + SDL_GamepadSensorEvent.DATA + check(index, 3) * 4);
-    }
-    /** Unsafe version of {@link #sensor_timestamp}. */
+    public static float ndata(long struct, int index) { return memGetFloat(struct + SDL_GamepadSensorEvent.DATA + check(index, 3) * 4); }
+    /** Unsafe version of {@link #sensor_timestamp() sensor_timestamp}. */
     public static long nsensor_timestamp(long struct) { return memGetLong(struct + SDL_GamepadSensorEvent.SENSOR_TIMESTAMP); }
 
     /** Unsafe version of {@link #type(int) type}. */
@@ -298,13 +289,13 @@ public class SDL_GamepadSensorEvent extends Struct<SDL_GamepadSensorEvent> imple
     public static void nsensor(long struct, int value) { memPutInt(struct + SDL_GamepadSensorEvent.SENSOR, value); }
     /** Unsafe version of {@link #data(FloatBuffer) data}. */
     public static void ndata(long struct, FloatBuffer value) {
-        if (CHECKS) { checkGT(value, 3); }
+        if (CHECKS) {
+            checkGT(value, 3);
+        }
         memCopy(memAddress(value), struct + SDL_GamepadSensorEvent.DATA, value.remaining() * 4);
     }
     /** Unsafe version of {@link #data(int, float) data}. */
-    public static void ndata(long struct, int index, float value) {
-        memPutFloat(struct + SDL_GamepadSensorEvent.DATA + check(index, 3) * 4, value);
-    }
+    public static void ndata(long struct, int index, float value) { memPutFloat(struct + SDL_GamepadSensorEvent.DATA + check(index, 3) * 4, value); }
     /** Unsafe version of {@link #sensor_timestamp(long) sensor_timestamp}. */
     public static void nsensor_timestamp(long struct, long value) { memPutLong(struct + SDL_GamepadSensorEvent.SENSOR_TIMESTAMP, value); }
 
@@ -352,25 +343,19 @@ public class SDL_GamepadSensorEvent extends Struct<SDL_GamepadSensorEvent> imple
         }
 
         /** @return the value of the {@code type} field. */
-        @NativeType("SDL_EventType")
-        public int type() { return SDL_GamepadSensorEvent.ntype(address()); }
+        public @NativeType("SDL_EventType") int type() { return SDL_GamepadSensorEvent.ntype(address()); }
         /** @return the value of the {@code timestamp} field. */
-        @NativeType("Uint64")
-        public long timestamp() { return SDL_GamepadSensorEvent.ntimestamp(address()); }
+        public @NativeType("Uint64") long timestamp() { return SDL_GamepadSensorEvent.ntimestamp(address()); }
         /** @return the value of the {@code which} field. */
-        @NativeType("SDL_JoystickID")
-        public int which() { return SDL_GamepadSensorEvent.nwhich(address()); }
+        public @NativeType("SDL_JoystickID") int which() { return SDL_GamepadSensorEvent.nwhich(address()); }
         /** @return the value of the {@code sensor} field. */
-        @NativeType("Sint32")
-        public int sensor() { return SDL_GamepadSensorEvent.nsensor(address()); }
+        public @NativeType("Sint32") int sensor() { return SDL_GamepadSensorEvent.nsensor(address()); }
         /** @return a {@link FloatBuffer} view of the {@code data} field. */
-        @NativeType("float[3]")
-        public FloatBuffer data() { return SDL_GamepadSensorEvent.ndata(address()); }
+        public @NativeType("float[3]") FloatBuffer data() { return SDL_GamepadSensorEvent.ndata(address()); }
         /** @return the value at the specified index of the {@code data} field. */
         public float data(int index) { return SDL_GamepadSensorEvent.ndata(address(), index); }
         /** @return the value of the {@code sensor_timestamp} field. */
-        @NativeType("Uint64")
-        public long sensor_timestamp() { return SDL_GamepadSensorEvent.nsensor_timestamp(address()); }
+        public @NativeType("Uint64") long sensor_timestamp() { return SDL_GamepadSensorEvent.nsensor_timestamp(address()); }
 
         /** Sets the specified value to the {@code type} field. */
         public SDL_GamepadSensorEvent.Buffer type(@NativeType("SDL_EventType") int value) { SDL_GamepadSensorEvent.ntype(address(), value); return this; }

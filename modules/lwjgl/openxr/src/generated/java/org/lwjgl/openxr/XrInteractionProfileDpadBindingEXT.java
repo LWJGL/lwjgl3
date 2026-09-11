@@ -14,7 +14,6 @@ import org.lwjgl.system.*;
 
 import static org.lwjgl.system.Checks.*;
 import static org.lwjgl.system.MemoryUtil.*;
-import static org.lwjgl.system.MemoryStack.*;
 
 /**
  * <pre><code>
@@ -55,7 +54,7 @@ public class XrInteractionProfileDpadBindingEXT extends Struct<XrInteractionProf
         OFFHAPTIC;
 
     static {
-        Layout layout = __struct(
+        var layout = __struct(
             __member(4),
             __member(POINTER_SIZE),
             __member(8),
@@ -101,24 +100,21 @@ public class XrInteractionProfileDpadBindingEXT extends Struct<XrInteractionProf
      * <p>The created instance holds a strong reference to the container object.</p>
      */
     public XrInteractionProfileDpadBindingEXT(ByteBuffer container) {
-        super(memAddress(container), __checkContainer(container, SIZEOF));
+        __checkContainer(container, SIZEOF);
+        super(memAddress(container), container);
     }
 
     @Override
     public int sizeof() { return SIZEOF; }
 
     /** @return the value of the {@code type} field. */
-    @NativeType("XrStructureType")
-    public int type() { return ntype(address()); }
+    public @NativeType("XrStructureType") int type() { return ntype(address()); }
     /** @return the value of the {@code next} field. */
-    @NativeType("void const *")
-    public long next() { return nnext(address()); }
+    public @NativeType("void const *") long next() { return nnext(address()); }
     /** @return the value of the {@code binding} field. */
-    @NativeType("XrPath")
-    public long binding() { return nbinding(address()); }
+    public @NativeType("XrPath") long binding() { return nbinding(address()); }
     /** @return the value of the {@code actionSet} field. */
-    @NativeType("XrActionSet")
-    public long actionSet() { return nactionSet(address()); }
+    public @NativeType("XrActionSet") long actionSet() { return nactionSet(address()); }
     /** @return the value of the {@code forceThreshold} field. */
     public float forceThreshold() { return nforceThreshold(address()); }
     /** @return the value of the {@code forceThresholdReleased} field. */
@@ -128,14 +124,11 @@ public class XrInteractionProfileDpadBindingEXT extends Struct<XrInteractionProf
     /** @return the value of the {@code wedgeAngle} field. */
     public float wedgeAngle() { return nwedgeAngle(address()); }
     /** @return the value of the {@code isSticky} field. */
-    @NativeType("XrBool32")
-    public boolean isSticky() { return nisSticky(address()) != 0; }
+    public @NativeType("XrBool32") boolean isSticky() { return nisSticky(address()) != 0; }
     /** @return a {@link XrHapticBaseHeader} view of the struct pointed to by the {@code onHaptic} field. */
-    @NativeType("XrHapticBaseHeader const *")
-    public @Nullable XrHapticBaseHeader onHaptic() { return nonHaptic(address()); }
+    public @Nullable @NativeType("XrHapticBaseHeader const *") XrHapticBaseHeader onHaptic() { return nonHaptic(address()); }
     /** @return a {@link XrHapticBaseHeader} view of the struct pointed to by the {@code offHaptic} field. */
-    @NativeType("XrHapticBaseHeader const *")
-    public @Nullable XrHapticBaseHeader offHaptic() { return noffHaptic(address()); }
+    public @Nullable @NativeType("XrHapticBaseHeader const *") XrHapticBaseHeader offHaptic() { return noffHaptic(address()); }
 
     /** Sets the specified value to the {@code type} field. */
     public XrInteractionProfileDpadBindingEXT type(@NativeType("XrStructureType") int value) { ntype(address(), value); return this; }
@@ -187,7 +180,6 @@ public class XrInteractionProfileDpadBindingEXT extends Struct<XrInteractionProf
         isSticky(isSticky);
         onHaptic(onHaptic);
         offHaptic(offHaptic);
-
         return this;
     }
 
@@ -217,7 +209,7 @@ public class XrInteractionProfileDpadBindingEXT extends Struct<XrInteractionProf
 
     /** Returns a new {@code XrInteractionProfileDpadBindingEXT} instance allocated with {@link BufferUtils}. */
     public static XrInteractionProfileDpadBindingEXT create() {
-        ByteBuffer container = BufferUtils.createByteBuffer(SIZEOF);
+        var container = BufferUtils.createByteBuffer(SIZEOF);
         return new XrInteractionProfileDpadBindingEXT(memAddress(container), container);
     }
 
@@ -260,7 +252,7 @@ public class XrInteractionProfileDpadBindingEXT extends Struct<XrInteractionProf
      * @param capacity the buffer capacity
      */
     public static XrInteractionProfileDpadBindingEXT.Buffer create(int capacity) {
-        ByteBuffer container = __create(capacity, SIZEOF);
+        var container = __create(capacity, SIZEOF);
         return new Buffer(memAddress(container), container, -1, 0, capacity, capacity);
     }
 
@@ -324,27 +316,27 @@ public class XrInteractionProfileDpadBindingEXT extends Struct<XrInteractionProf
 
     // -----------------------------------
 
-    /** Unsafe version of {@link #type}. */
+    /** Unsafe version of {@link #type() type}. */
     public static int ntype(long struct) { return memGetInt(struct + XrInteractionProfileDpadBindingEXT.TYPE); }
-    /** Unsafe version of {@link #next}. */
+    /** Unsafe version of {@link #next() next}. */
     public static long nnext(long struct) { return memGetAddress(struct + XrInteractionProfileDpadBindingEXT.NEXT); }
-    /** Unsafe version of {@link #binding}. */
+    /** Unsafe version of {@link #binding() binding}. */
     public static long nbinding(long struct) { return memGetLong(struct + XrInteractionProfileDpadBindingEXT.BINDING); }
-    /** Unsafe version of {@link #actionSet}. */
+    /** Unsafe version of {@link #actionSet() actionSet}. */
     public static long nactionSet(long struct) { return memGetAddress(struct + XrInteractionProfileDpadBindingEXT.ACTIONSET); }
-    /** Unsafe version of {@link #forceThreshold}. */
+    /** Unsafe version of {@link #forceThreshold() forceThreshold}. */
     public static float nforceThreshold(long struct) { return memGetFloat(struct + XrInteractionProfileDpadBindingEXT.FORCETHRESHOLD); }
-    /** Unsafe version of {@link #forceThresholdReleased}. */
+    /** Unsafe version of {@link #forceThresholdReleased() forceThresholdReleased}. */
     public static float nforceThresholdReleased(long struct) { return memGetFloat(struct + XrInteractionProfileDpadBindingEXT.FORCETHRESHOLDRELEASED); }
-    /** Unsafe version of {@link #centerRegion}. */
+    /** Unsafe version of {@link #centerRegion() centerRegion}. */
     public static float ncenterRegion(long struct) { return memGetFloat(struct + XrInteractionProfileDpadBindingEXT.CENTERREGION); }
-    /** Unsafe version of {@link #wedgeAngle}. */
+    /** Unsafe version of {@link #wedgeAngle() wedgeAngle}. */
     public static float nwedgeAngle(long struct) { return memGetFloat(struct + XrInteractionProfileDpadBindingEXT.WEDGEANGLE); }
-    /** Unsafe version of {@link #isSticky}. */
+    /** Unsafe version of {@link #isSticky() isSticky}. */
     public static int nisSticky(long struct) { return memGetInt(struct + XrInteractionProfileDpadBindingEXT.ISSTICKY); }
-    /** Unsafe version of {@link #onHaptic}. */
+    /** Unsafe version of {@link #onHaptic() onHaptic}. */
     public static @Nullable XrHapticBaseHeader nonHaptic(long struct) { return XrHapticBaseHeader.createSafe(memGetAddress(struct + XrInteractionProfileDpadBindingEXT.ONHAPTIC)); }
-    /** Unsafe version of {@link #offHaptic}. */
+    /** Unsafe version of {@link #offHaptic() offHaptic}. */
     public static @Nullable XrHapticBaseHeader noffHaptic(long struct) { return XrHapticBaseHeader.createSafe(memGetAddress(struct + XrInteractionProfileDpadBindingEXT.OFFHAPTIC)); }
 
     /** Unsafe version of {@link #type(int) type}. */
@@ -423,17 +415,13 @@ public class XrInteractionProfileDpadBindingEXT extends Struct<XrInteractionProf
         }
 
         /** @return the value of the {@code type} field. */
-        @NativeType("XrStructureType")
-        public int type() { return XrInteractionProfileDpadBindingEXT.ntype(address()); }
+        public @NativeType("XrStructureType") int type() { return XrInteractionProfileDpadBindingEXT.ntype(address()); }
         /** @return the value of the {@code next} field. */
-        @NativeType("void const *")
-        public long next() { return XrInteractionProfileDpadBindingEXT.nnext(address()); }
+        public @NativeType("void const *") long next() { return XrInteractionProfileDpadBindingEXT.nnext(address()); }
         /** @return the value of the {@code binding} field. */
-        @NativeType("XrPath")
-        public long binding() { return XrInteractionProfileDpadBindingEXT.nbinding(address()); }
+        public @NativeType("XrPath") long binding() { return XrInteractionProfileDpadBindingEXT.nbinding(address()); }
         /** @return the value of the {@code actionSet} field. */
-        @NativeType("XrActionSet")
-        public long actionSet() { return XrInteractionProfileDpadBindingEXT.nactionSet(address()); }
+        public @NativeType("XrActionSet") long actionSet() { return XrInteractionProfileDpadBindingEXT.nactionSet(address()); }
         /** @return the value of the {@code forceThreshold} field. */
         public float forceThreshold() { return XrInteractionProfileDpadBindingEXT.nforceThreshold(address()); }
         /** @return the value of the {@code forceThresholdReleased} field. */
@@ -443,14 +431,11 @@ public class XrInteractionProfileDpadBindingEXT extends Struct<XrInteractionProf
         /** @return the value of the {@code wedgeAngle} field. */
         public float wedgeAngle() { return XrInteractionProfileDpadBindingEXT.nwedgeAngle(address()); }
         /** @return the value of the {@code isSticky} field. */
-        @NativeType("XrBool32")
-        public boolean isSticky() { return XrInteractionProfileDpadBindingEXT.nisSticky(address()) != 0; }
+        public @NativeType("XrBool32") boolean isSticky() { return XrInteractionProfileDpadBindingEXT.nisSticky(address()) != 0; }
         /** @return a {@link XrHapticBaseHeader} view of the struct pointed to by the {@code onHaptic} field. */
-        @NativeType("XrHapticBaseHeader const *")
-        public @Nullable XrHapticBaseHeader onHaptic() { return XrInteractionProfileDpadBindingEXT.nonHaptic(address()); }
+        public @Nullable @NativeType("XrHapticBaseHeader const *") XrHapticBaseHeader onHaptic() { return XrInteractionProfileDpadBindingEXT.nonHaptic(address()); }
         /** @return a {@link XrHapticBaseHeader} view of the struct pointed to by the {@code offHaptic} field. */
-        @NativeType("XrHapticBaseHeader const *")
-        public @Nullable XrHapticBaseHeader offHaptic() { return XrInteractionProfileDpadBindingEXT.noffHaptic(address()); }
+        public @Nullable @NativeType("XrHapticBaseHeader const *") XrHapticBaseHeader offHaptic() { return XrInteractionProfileDpadBindingEXT.noffHaptic(address()); }
 
         /** Sets the specified value to the {@code type} field. */
         public XrInteractionProfileDpadBindingEXT.Buffer type(@NativeType("XrStructureType") int value) { XrInteractionProfileDpadBindingEXT.ntype(address(), value); return this; }

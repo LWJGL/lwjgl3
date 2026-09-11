@@ -14,7 +14,6 @@ import org.lwjgl.system.*;
 
 import static org.lwjgl.system.Checks.*;
 import static org.lwjgl.system.MemoryUtil.*;
-import static org.lwjgl.system.MemoryStack.*;
 
 /**
  * <pre><code>
@@ -41,7 +40,7 @@ public class hb_ot_name_entry_t extends Struct<hb_ot_name_entry_t> implements Na
     static {
         hb_var_int_t.createSafe(NULL);
 
-        Layout layout = __struct(
+        var layout = __struct(
             __member(4),
             __member(hb_var_int_t.SIZEOF, hb_var_int_t.ALIGNOF),
             __member(POINTER_SIZE)
@@ -71,18 +70,17 @@ public class hb_ot_name_entry_t extends Struct<hb_ot_name_entry_t> implements Na
      * <p>The created instance holds a strong reference to the container object.</p>
      */
     public hb_ot_name_entry_t(ByteBuffer container) {
-        super(memAddress(container), __checkContainer(container, SIZEOF));
+        __checkContainer(container, SIZEOF);
+        super(memAddress(container), container);
     }
 
     @Override
     public int sizeof() { return SIZEOF; }
 
     /** @return the value of the {@code name_id} field. */
-    @NativeType("hb_ot_name_id_t")
-    public int name_id() { return nname_id(address()); }
+    public @NativeType("hb_ot_name_id_t") int name_id() { return nname_id(address()); }
     /** @return the value of the {@code language} field. */
-    @NativeType("hb_language_t")
-    public long language() { return nlanguage(address()); }
+    public @NativeType("hb_language_t") long language() { return nlanguage(address()); }
 
     /** Sets the specified value to the {@code name_id} field. */
     public hb_ot_name_entry_t name_id(@NativeType("hb_ot_name_id_t") int value) { nname_id(address(), value); return this; }
@@ -96,7 +94,6 @@ public class hb_ot_name_entry_t extends Struct<hb_ot_name_entry_t> implements Na
     ) {
         name_id(name_id);
         language(language);
-
         return this;
     }
 
@@ -126,7 +123,7 @@ public class hb_ot_name_entry_t extends Struct<hb_ot_name_entry_t> implements Na
 
     /** Returns a new {@code hb_ot_name_entry_t} instance allocated with {@link BufferUtils}. */
     public static hb_ot_name_entry_t create() {
-        ByteBuffer container = BufferUtils.createByteBuffer(SIZEOF);
+        var container = BufferUtils.createByteBuffer(SIZEOF);
         return new hb_ot_name_entry_t(memAddress(container), container);
     }
 
@@ -164,7 +161,7 @@ public class hb_ot_name_entry_t extends Struct<hb_ot_name_entry_t> implements Na
      * @param capacity the buffer capacity
      */
     public static hb_ot_name_entry_t.Buffer create(int capacity) {
-        ByteBuffer container = __create(capacity, SIZEOF);
+        var container = __create(capacity, SIZEOF);
         return new Buffer(memAddress(container), container, -1, 0, capacity, capacity);
     }
 
@@ -223,10 +220,10 @@ public class hb_ot_name_entry_t extends Struct<hb_ot_name_entry_t> implements Na
 
     // -----------------------------------
 
-    /** Unsafe version of {@link #name_id}. */
+    /** Unsafe version of {@link #name_id() name_id}. */
     public static int nname_id(long struct) { return memGetInt(struct + hb_ot_name_entry_t.NAME_ID); }
     static hb_var_int_t nvar(long struct) { return hb_var_int_t.create(struct + hb_ot_name_entry_t.VAR); }
-    /** Unsafe version of {@link #language}. */
+    /** Unsafe version of {@link #language() language}. */
     public static long nlanguage(long struct) { return memGetAddress(struct + hb_ot_name_entry_t.LANGUAGE); }
 
     /** Unsafe version of {@link #name_id(int) name_id}. */
@@ -288,11 +285,9 @@ public class hb_ot_name_entry_t extends Struct<hb_ot_name_entry_t> implements Na
         }
 
         /** @return the value of the {@code name_id} field. */
-        @NativeType("hb_ot_name_id_t")
-        public int name_id() { return hb_ot_name_entry_t.nname_id(address()); }
+        public @NativeType("hb_ot_name_id_t") int name_id() { return hb_ot_name_entry_t.nname_id(address()); }
         /** @return the value of the {@code language} field. */
-        @NativeType("hb_language_t")
-        public long language() { return hb_ot_name_entry_t.nlanguage(address()); }
+        public @NativeType("hb_language_t") long language() { return hb_ot_name_entry_t.nlanguage(address()); }
 
         /** Sets the specified value to the {@code name_id} field. */
         public hb_ot_name_entry_t.Buffer name_id(@NativeType("hb_ot_name_id_t") int value) { hb_ot_name_entry_t.nname_id(address(), value); return this; }

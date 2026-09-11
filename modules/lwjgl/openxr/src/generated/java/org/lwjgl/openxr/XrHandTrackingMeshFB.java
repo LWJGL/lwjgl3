@@ -13,7 +13,6 @@ import org.lwjgl.*;
 import org.lwjgl.system.*;
 
 import static org.lwjgl.system.MemoryUtil.*;
-import static org.lwjgl.system.MemoryStack.*;
 
 /**
  * <pre><code>
@@ -66,7 +65,7 @@ public class XrHandTrackingMeshFB extends Struct<XrHandTrackingMeshFB> implement
         INDICES;
 
     static {
-        Layout layout = __struct(
+        var layout = __struct(
             __member(4),
             __member(POINTER_SIZE),
             __member(4),
@@ -124,63 +123,47 @@ public class XrHandTrackingMeshFB extends Struct<XrHandTrackingMeshFB> implement
      * <p>The created instance holds a strong reference to the container object.</p>
      */
     public XrHandTrackingMeshFB(ByteBuffer container) {
-        super(memAddress(container), __checkContainer(container, SIZEOF));
+        __checkContainer(container, SIZEOF);
+        super(memAddress(container), container);
     }
 
     @Override
     public int sizeof() { return SIZEOF; }
 
     /** @return the value of the {@code type} field. */
-    @NativeType("XrStructureType")
-    public int type() { return ntype(address()); }
+    public @NativeType("XrStructureType") int type() { return ntype(address()); }
     /** @return the value of the {@code next} field. */
-    @NativeType("void *")
-    public long next() { return nnext(address()); }
+    public @NativeType("void *") long next() { return nnext(address()); }
     /** @return the value of the {@code jointCapacityInput} field. */
-    @NativeType("uint32_t")
-    public int jointCapacityInput() { return njointCapacityInput(address()); }
+    public @NativeType("uint32_t") int jointCapacityInput() { return njointCapacityInput(address()); }
     /** @return the value of the {@code jointCountOutput} field. */
-    @NativeType("uint32_t")
-    public int jointCountOutput() { return njointCountOutput(address()); }
+    public @NativeType("uint32_t") int jointCountOutput() { return njointCountOutput(address()); }
     /** @return a {@link XrPosef.Buffer} view of the struct array pointed to by the {@code jointBindPoses} field. */
-    @NativeType("XrPosef *")
-    public XrPosef.@Nullable Buffer jointBindPoses() { return njointBindPoses(address()); }
+    public @NativeType("XrPosef *") XrPosef.@Nullable Buffer jointBindPoses() { return njointBindPoses(address()); }
     /** @return a {@link FloatBuffer} view of the data pointed to by the {@code jointRadii} field. */
-    @NativeType("float *")
-    public @Nullable FloatBuffer jointRadii() { return njointRadii(address()); }
+    public @Nullable @NativeType("float *") FloatBuffer jointRadii() { return njointRadii(address()); }
     /** @return a {@link IntBuffer} view of the data pointed to by the {@code jointParents} field. */
-    @NativeType("XrHandJointEXT *")
-    public @Nullable IntBuffer jointParents() { return njointParents(address()); }
+    public @Nullable @NativeType("XrHandJointEXT *") IntBuffer jointParents() { return njointParents(address()); }
     /** @return the value of the {@code vertexCapacityInput} field. */
-    @NativeType("uint32_t")
-    public int vertexCapacityInput() { return nvertexCapacityInput(address()); }
+    public @NativeType("uint32_t") int vertexCapacityInput() { return nvertexCapacityInput(address()); }
     /** @return the value of the {@code vertexCountOutput} field. */
-    @NativeType("uint32_t")
-    public int vertexCountOutput() { return nvertexCountOutput(address()); }
+    public @NativeType("uint32_t") int vertexCountOutput() { return nvertexCountOutput(address()); }
     /** @return a {@link XrVector3f.Buffer} view of the struct array pointed to by the {@code vertexPositions} field. */
-    @NativeType("XrVector3f *")
-    public XrVector3f.@Nullable Buffer vertexPositions() { return nvertexPositions(address()); }
+    public @NativeType("XrVector3f *") XrVector3f.@Nullable Buffer vertexPositions() { return nvertexPositions(address()); }
     /** @return a {@link XrVector3f.Buffer} view of the struct array pointed to by the {@code vertexNormals} field. */
-    @NativeType("XrVector3f *")
-    public XrVector3f.@Nullable Buffer vertexNormals() { return nvertexNormals(address()); }
+    public @NativeType("XrVector3f *") XrVector3f.@Nullable Buffer vertexNormals() { return nvertexNormals(address()); }
     /** @return a {@link XrVector2f.Buffer} view of the struct array pointed to by the {@code vertexUVs} field. */
-    @NativeType("XrVector2f *")
-    public XrVector2f.@Nullable Buffer vertexUVs() { return nvertexUVs(address()); }
+    public @NativeType("XrVector2f *") XrVector2f.@Nullable Buffer vertexUVs() { return nvertexUVs(address()); }
     /** @return a {@link XrVector4sFB.Buffer} view of the struct array pointed to by the {@code vertexBlendIndices} field. */
-    @NativeType("XrVector4sFB *")
-    public XrVector4sFB.@Nullable Buffer vertexBlendIndices() { return nvertexBlendIndices(address()); }
+    public @NativeType("XrVector4sFB *") XrVector4sFB.@Nullable Buffer vertexBlendIndices() { return nvertexBlendIndices(address()); }
     /** @return a {@link XrVector4f.Buffer} view of the struct array pointed to by the {@code vertexBlendWeights} field. */
-    @NativeType("XrVector4f *")
-    public XrVector4f.@Nullable Buffer vertexBlendWeights() { return nvertexBlendWeights(address()); }
+    public @NativeType("XrVector4f *") XrVector4f.@Nullable Buffer vertexBlendWeights() { return nvertexBlendWeights(address()); }
     /** @return the value of the {@code indexCapacityInput} field. */
-    @NativeType("uint32_t")
-    public int indexCapacityInput() { return nindexCapacityInput(address()); }
+    public @NativeType("uint32_t") int indexCapacityInput() { return nindexCapacityInput(address()); }
     /** @return the value of the {@code indexCountOutput} field. */
-    @NativeType("uint32_t")
-    public int indexCountOutput() { return nindexCountOutput(address()); }
+    public @NativeType("uint32_t") int indexCountOutput() { return nindexCountOutput(address()); }
     /** @return a {@link ShortBuffer} view of the data pointed to by the {@code indices} field. */
-    @NativeType("int16_t *")
-    public @Nullable ShortBuffer indices() { return nindices(address()); }
+    public @Nullable @NativeType("int16_t *") ShortBuffer indices() { return nindices(address()); }
 
     /** Sets the specified value to the {@code type} field. */
     public XrHandTrackingMeshFB type(@NativeType("XrStructureType") int value) { ntype(address(), value); return this; }
@@ -256,7 +239,6 @@ public class XrHandTrackingMeshFB extends Struct<XrHandTrackingMeshFB> implement
         indexCapacityInput(indexCapacityInput);
         indexCountOutput(indexCountOutput);
         indices(indices);
-
         return this;
     }
 
@@ -286,7 +268,7 @@ public class XrHandTrackingMeshFB extends Struct<XrHandTrackingMeshFB> implement
 
     /** Returns a new {@code XrHandTrackingMeshFB} instance allocated with {@link BufferUtils}. */
     public static XrHandTrackingMeshFB create() {
-        ByteBuffer container = BufferUtils.createByteBuffer(SIZEOF);
+        var container = BufferUtils.createByteBuffer(SIZEOF);
         return new XrHandTrackingMeshFB(memAddress(container), container);
     }
 
@@ -324,7 +306,7 @@ public class XrHandTrackingMeshFB extends Struct<XrHandTrackingMeshFB> implement
      * @param capacity the buffer capacity
      */
     public static XrHandTrackingMeshFB.Buffer create(int capacity) {
-        ByteBuffer container = __create(capacity, SIZEOF);
+        var container = __create(capacity, SIZEOF);
         return new Buffer(memAddress(container), container, -1, 0, capacity, capacity);
     }
 
@@ -383,37 +365,37 @@ public class XrHandTrackingMeshFB extends Struct<XrHandTrackingMeshFB> implement
 
     // -----------------------------------
 
-    /** Unsafe version of {@link #type}. */
+    /** Unsafe version of {@link #type() type}. */
     public static int ntype(long struct) { return memGetInt(struct + XrHandTrackingMeshFB.TYPE); }
-    /** Unsafe version of {@link #next}. */
+    /** Unsafe version of {@link #next() next}. */
     public static long nnext(long struct) { return memGetAddress(struct + XrHandTrackingMeshFB.NEXT); }
-    /** Unsafe version of {@link #jointCapacityInput}. */
+    /** Unsafe version of {@link #jointCapacityInput() jointCapacityInput}. */
     public static int njointCapacityInput(long struct) { return memGetInt(struct + XrHandTrackingMeshFB.JOINTCAPACITYINPUT); }
-    /** Unsafe version of {@link #jointCountOutput}. */
+    /** Unsafe version of {@link #jointCountOutput() jointCountOutput}. */
     public static int njointCountOutput(long struct) { return memGetInt(struct + XrHandTrackingMeshFB.JOINTCOUNTOUTPUT); }
-    /** Unsafe version of {@link #jointBindPoses}. */
+    /** Unsafe version of {@link #jointBindPoses() jointBindPoses}. */
     public static XrPosef.@Nullable Buffer njointBindPoses(long struct) { return XrPosef.createSafe(memGetAddress(struct + XrHandTrackingMeshFB.JOINTBINDPOSES), njointCapacityInput(struct)); }
     /** Unsafe version of {@link #jointRadii() jointRadii}. */
     public static @Nullable FloatBuffer njointRadii(long struct) { return memFloatBufferSafe(memGetAddress(struct + XrHandTrackingMeshFB.JOINTRADII), njointCapacityInput(struct)); }
     /** Unsafe version of {@link #jointParents() jointParents}. */
     public static @Nullable IntBuffer njointParents(long struct) { return memIntBufferSafe(memGetAddress(struct + XrHandTrackingMeshFB.JOINTPARENTS), njointCapacityInput(struct)); }
-    /** Unsafe version of {@link #vertexCapacityInput}. */
+    /** Unsafe version of {@link #vertexCapacityInput() vertexCapacityInput}. */
     public static int nvertexCapacityInput(long struct) { return memGetInt(struct + XrHandTrackingMeshFB.VERTEXCAPACITYINPUT); }
-    /** Unsafe version of {@link #vertexCountOutput}. */
+    /** Unsafe version of {@link #vertexCountOutput() vertexCountOutput}. */
     public static int nvertexCountOutput(long struct) { return memGetInt(struct + XrHandTrackingMeshFB.VERTEXCOUNTOUTPUT); }
-    /** Unsafe version of {@link #vertexPositions}. */
+    /** Unsafe version of {@link #vertexPositions() vertexPositions}. */
     public static XrVector3f.@Nullable Buffer nvertexPositions(long struct) { return XrVector3f.createSafe(memGetAddress(struct + XrHandTrackingMeshFB.VERTEXPOSITIONS), nvertexCapacityInput(struct)); }
-    /** Unsafe version of {@link #vertexNormals}. */
+    /** Unsafe version of {@link #vertexNormals() vertexNormals}. */
     public static XrVector3f.@Nullable Buffer nvertexNormals(long struct) { return XrVector3f.createSafe(memGetAddress(struct + XrHandTrackingMeshFB.VERTEXNORMALS), nvertexCapacityInput(struct)); }
-    /** Unsafe version of {@link #vertexUVs}. */
+    /** Unsafe version of {@link #vertexUVs() vertexUVs}. */
     public static XrVector2f.@Nullable Buffer nvertexUVs(long struct) { return XrVector2f.createSafe(memGetAddress(struct + XrHandTrackingMeshFB.VERTEXUVS), nvertexCapacityInput(struct)); }
-    /** Unsafe version of {@link #vertexBlendIndices}. */
+    /** Unsafe version of {@link #vertexBlendIndices() vertexBlendIndices}. */
     public static XrVector4sFB.@Nullable Buffer nvertexBlendIndices(long struct) { return XrVector4sFB.createSafe(memGetAddress(struct + XrHandTrackingMeshFB.VERTEXBLENDINDICES), nvertexCapacityInput(struct)); }
-    /** Unsafe version of {@link #vertexBlendWeights}. */
+    /** Unsafe version of {@link #vertexBlendWeights() vertexBlendWeights}. */
     public static XrVector4f.@Nullable Buffer nvertexBlendWeights(long struct) { return XrVector4f.createSafe(memGetAddress(struct + XrHandTrackingMeshFB.VERTEXBLENDWEIGHTS), nvertexCapacityInput(struct)); }
-    /** Unsafe version of {@link #indexCapacityInput}. */
+    /** Unsafe version of {@link #indexCapacityInput() indexCapacityInput}. */
     public static int nindexCapacityInput(long struct) { return memGetInt(struct + XrHandTrackingMeshFB.INDEXCAPACITYINPUT); }
-    /** Unsafe version of {@link #indexCountOutput}. */
+    /** Unsafe version of {@link #indexCountOutput() indexCountOutput}. */
     public static int nindexCountOutput(long struct) { return memGetInt(struct + XrHandTrackingMeshFB.INDEXCOUNTOUTPUT); }
     /** Unsafe version of {@link #indices() indices}. */
     public static @Nullable ShortBuffer nindices(long struct) { return memShortBufferSafe(memGetAddress(struct + XrHandTrackingMeshFB.INDICES), nindexCapacityInput(struct)); }
@@ -451,7 +433,12 @@ public class XrHandTrackingMeshFB extends Struct<XrHandTrackingMeshFB> implement
     /** Unsafe version of {@link #indexCountOutput(int) indexCountOutput}. */
     public static void nindexCountOutput(long struct, int value) { memPutInt(struct + XrHandTrackingMeshFB.INDEXCOUNTOUTPUT, value); }
     /** Unsafe version of {@link #indices(ShortBuffer) indices}. */
-    public static void nindices(long struct, @Nullable ShortBuffer value) { memPutAddress(struct + XrHandTrackingMeshFB.INDICES, memAddressSafe(value)); if (value != null) { nindexCapacityInput(struct, value.remaining()); } }
+    public static void nindices(long struct, @Nullable ShortBuffer value) {
+        memPutAddress(struct + XrHandTrackingMeshFB.INDICES, memAddressSafe(value));
+        if (value != null) {
+            nindexCapacityInput(struct, value.remaining());
+        }
+    }
 
     // -----------------------------------
 
@@ -497,56 +484,39 @@ public class XrHandTrackingMeshFB extends Struct<XrHandTrackingMeshFB> implement
         }
 
         /** @return the value of the {@code type} field. */
-        @NativeType("XrStructureType")
-        public int type() { return XrHandTrackingMeshFB.ntype(address()); }
+        public @NativeType("XrStructureType") int type() { return XrHandTrackingMeshFB.ntype(address()); }
         /** @return the value of the {@code next} field. */
-        @NativeType("void *")
-        public long next() { return XrHandTrackingMeshFB.nnext(address()); }
+        public @NativeType("void *") long next() { return XrHandTrackingMeshFB.nnext(address()); }
         /** @return the value of the {@code jointCapacityInput} field. */
-        @NativeType("uint32_t")
-        public int jointCapacityInput() { return XrHandTrackingMeshFB.njointCapacityInput(address()); }
+        public @NativeType("uint32_t") int jointCapacityInput() { return XrHandTrackingMeshFB.njointCapacityInput(address()); }
         /** @return the value of the {@code jointCountOutput} field. */
-        @NativeType("uint32_t")
-        public int jointCountOutput() { return XrHandTrackingMeshFB.njointCountOutput(address()); }
+        public @NativeType("uint32_t") int jointCountOutput() { return XrHandTrackingMeshFB.njointCountOutput(address()); }
         /** @return a {@link XrPosef.Buffer} view of the struct array pointed to by the {@code jointBindPoses} field. */
-        @NativeType("XrPosef *")
-        public XrPosef.@Nullable Buffer jointBindPoses() { return XrHandTrackingMeshFB.njointBindPoses(address()); }
+        public @NativeType("XrPosef *") XrPosef.@Nullable Buffer jointBindPoses() { return XrHandTrackingMeshFB.njointBindPoses(address()); }
         /** @return a {@link FloatBuffer} view of the data pointed to by the {@code jointRadii} field. */
-        @NativeType("float *")
-        public @Nullable FloatBuffer jointRadii() { return XrHandTrackingMeshFB.njointRadii(address()); }
+        public @Nullable @NativeType("float *") FloatBuffer jointRadii() { return XrHandTrackingMeshFB.njointRadii(address()); }
         /** @return a {@link IntBuffer} view of the data pointed to by the {@code jointParents} field. */
-        @NativeType("XrHandJointEXT *")
-        public @Nullable IntBuffer jointParents() { return XrHandTrackingMeshFB.njointParents(address()); }
+        public @Nullable @NativeType("XrHandJointEXT *") IntBuffer jointParents() { return XrHandTrackingMeshFB.njointParents(address()); }
         /** @return the value of the {@code vertexCapacityInput} field. */
-        @NativeType("uint32_t")
-        public int vertexCapacityInput() { return XrHandTrackingMeshFB.nvertexCapacityInput(address()); }
+        public @NativeType("uint32_t") int vertexCapacityInput() { return XrHandTrackingMeshFB.nvertexCapacityInput(address()); }
         /** @return the value of the {@code vertexCountOutput} field. */
-        @NativeType("uint32_t")
-        public int vertexCountOutput() { return XrHandTrackingMeshFB.nvertexCountOutput(address()); }
+        public @NativeType("uint32_t") int vertexCountOutput() { return XrHandTrackingMeshFB.nvertexCountOutput(address()); }
         /** @return a {@link XrVector3f.Buffer} view of the struct array pointed to by the {@code vertexPositions} field. */
-        @NativeType("XrVector3f *")
-        public XrVector3f.@Nullable Buffer vertexPositions() { return XrHandTrackingMeshFB.nvertexPositions(address()); }
+        public @NativeType("XrVector3f *") XrVector3f.@Nullable Buffer vertexPositions() { return XrHandTrackingMeshFB.nvertexPositions(address()); }
         /** @return a {@link XrVector3f.Buffer} view of the struct array pointed to by the {@code vertexNormals} field. */
-        @NativeType("XrVector3f *")
-        public XrVector3f.@Nullable Buffer vertexNormals() { return XrHandTrackingMeshFB.nvertexNormals(address()); }
+        public @NativeType("XrVector3f *") XrVector3f.@Nullable Buffer vertexNormals() { return XrHandTrackingMeshFB.nvertexNormals(address()); }
         /** @return a {@link XrVector2f.Buffer} view of the struct array pointed to by the {@code vertexUVs} field. */
-        @NativeType("XrVector2f *")
-        public XrVector2f.@Nullable Buffer vertexUVs() { return XrHandTrackingMeshFB.nvertexUVs(address()); }
+        public @NativeType("XrVector2f *") XrVector2f.@Nullable Buffer vertexUVs() { return XrHandTrackingMeshFB.nvertexUVs(address()); }
         /** @return a {@link XrVector4sFB.Buffer} view of the struct array pointed to by the {@code vertexBlendIndices} field. */
-        @NativeType("XrVector4sFB *")
-        public XrVector4sFB.@Nullable Buffer vertexBlendIndices() { return XrHandTrackingMeshFB.nvertexBlendIndices(address()); }
+        public @NativeType("XrVector4sFB *") XrVector4sFB.@Nullable Buffer vertexBlendIndices() { return XrHandTrackingMeshFB.nvertexBlendIndices(address()); }
         /** @return a {@link XrVector4f.Buffer} view of the struct array pointed to by the {@code vertexBlendWeights} field. */
-        @NativeType("XrVector4f *")
-        public XrVector4f.@Nullable Buffer vertexBlendWeights() { return XrHandTrackingMeshFB.nvertexBlendWeights(address()); }
+        public @NativeType("XrVector4f *") XrVector4f.@Nullable Buffer vertexBlendWeights() { return XrHandTrackingMeshFB.nvertexBlendWeights(address()); }
         /** @return the value of the {@code indexCapacityInput} field. */
-        @NativeType("uint32_t")
-        public int indexCapacityInput() { return XrHandTrackingMeshFB.nindexCapacityInput(address()); }
+        public @NativeType("uint32_t") int indexCapacityInput() { return XrHandTrackingMeshFB.nindexCapacityInput(address()); }
         /** @return the value of the {@code indexCountOutput} field. */
-        @NativeType("uint32_t")
-        public int indexCountOutput() { return XrHandTrackingMeshFB.nindexCountOutput(address()); }
+        public @NativeType("uint32_t") int indexCountOutput() { return XrHandTrackingMeshFB.nindexCountOutput(address()); }
         /** @return a {@link ShortBuffer} view of the data pointed to by the {@code indices} field. */
-        @NativeType("int16_t *")
-        public @Nullable ShortBuffer indices() { return XrHandTrackingMeshFB.nindices(address()); }
+        public @Nullable @NativeType("int16_t *") ShortBuffer indices() { return XrHandTrackingMeshFB.nindices(address()); }
 
         /** Sets the specified value to the {@code type} field. */
         public XrHandTrackingMeshFB.Buffer type(@NativeType("XrStructureType") int value) { XrHandTrackingMeshFB.ntype(address(), value); return this; }

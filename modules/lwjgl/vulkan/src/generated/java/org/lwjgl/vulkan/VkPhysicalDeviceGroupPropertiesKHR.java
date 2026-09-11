@@ -12,11 +12,7 @@ import java.nio.*;
 import org.lwjgl.*;
 import org.lwjgl.system.*;
 
-import static org.lwjgl.system.Checks.*;
 import static org.lwjgl.system.MemoryUtil.*;
-import static org.lwjgl.system.MemoryStack.*;
-
-import static org.lwjgl.vulkan.VK11.*;
 
 /**
  * <pre>{@code
@@ -67,7 +63,6 @@ public class VkPhysicalDeviceGroupPropertiesKHR extends VkPhysicalDeviceGroupPro
     ) {
         sType(sType);
         pNext(pNext);
-
         return this;
     }
 
@@ -97,7 +92,7 @@ public class VkPhysicalDeviceGroupPropertiesKHR extends VkPhysicalDeviceGroupPro
 
     /** Returns a new {@code VkPhysicalDeviceGroupPropertiesKHR} instance allocated with {@link BufferUtils}. */
     public static VkPhysicalDeviceGroupPropertiesKHR create() {
-        ByteBuffer container = BufferUtils.createByteBuffer(SIZEOF);
+        var container = BufferUtils.createByteBuffer(SIZEOF);
         return new VkPhysicalDeviceGroupPropertiesKHR(memAddress(container), container);
     }
 
@@ -135,7 +130,7 @@ public class VkPhysicalDeviceGroupPropertiesKHR extends VkPhysicalDeviceGroupPro
      * @param capacity the buffer capacity
      */
     public static VkPhysicalDeviceGroupPropertiesKHR.Buffer create(int capacity) {
-        ByteBuffer container = __create(capacity, SIZEOF);
+        var container = __create(capacity, SIZEOF);
         return new Buffer(memAddress(container), container, -1, 0, capacity, capacity);
     }
 

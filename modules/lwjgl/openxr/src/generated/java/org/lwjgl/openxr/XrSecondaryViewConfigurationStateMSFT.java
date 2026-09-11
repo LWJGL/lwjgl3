@@ -13,7 +13,6 @@ import org.lwjgl.*;
 import org.lwjgl.system.*;
 
 import static org.lwjgl.system.MemoryUtil.*;
-import static org.lwjgl.system.MemoryStack.*;
 
 /**
  * <pre>{@code
@@ -40,7 +39,7 @@ public class XrSecondaryViewConfigurationStateMSFT extends Struct<XrSecondaryVie
         ACTIVE;
 
     static {
-        Layout layout = __struct(
+        var layout = __struct(
             __member(4),
             __member(POINTER_SIZE),
             __member(4),
@@ -72,24 +71,21 @@ public class XrSecondaryViewConfigurationStateMSFT extends Struct<XrSecondaryVie
      * <p>The created instance holds a strong reference to the container object.</p>
      */
     public XrSecondaryViewConfigurationStateMSFT(ByteBuffer container) {
-        super(memAddress(container), __checkContainer(container, SIZEOF));
+        __checkContainer(container, SIZEOF);
+        super(memAddress(container), container);
     }
 
     @Override
     public int sizeof() { return SIZEOF; }
 
     /** @return the value of the {@code type} field. */
-    @NativeType("XrStructureType")
-    public int type() { return ntype(address()); }
+    public @NativeType("XrStructureType") int type() { return ntype(address()); }
     /** @return the value of the {@code next} field. */
-    @NativeType("void *")
-    public long next() { return nnext(address()); }
+    public @NativeType("void *") long next() { return nnext(address()); }
     /** @return the value of the {@code viewConfigurationType} field. */
-    @NativeType("XrViewConfigurationType")
-    public int viewConfigurationType() { return nviewConfigurationType(address()); }
+    public @NativeType("XrViewConfigurationType") int viewConfigurationType() { return nviewConfigurationType(address()); }
     /** @return the value of the {@code active} field. */
-    @NativeType("XrBool32")
-    public boolean active() { return nactive(address()) != 0; }
+    public @NativeType("XrBool32") boolean active() { return nactive(address()) != 0; }
 
     /** Sets the specified value to the {@code type} field. */
     public XrSecondaryViewConfigurationStateMSFT type(@NativeType("XrStructureType") int value) { ntype(address(), value); return this; }
@@ -113,7 +109,6 @@ public class XrSecondaryViewConfigurationStateMSFT extends Struct<XrSecondaryVie
         next(next);
         viewConfigurationType(viewConfigurationType);
         active(active);
-
         return this;
     }
 
@@ -143,7 +138,7 @@ public class XrSecondaryViewConfigurationStateMSFT extends Struct<XrSecondaryVie
 
     /** Returns a new {@code XrSecondaryViewConfigurationStateMSFT} instance allocated with {@link BufferUtils}. */
     public static XrSecondaryViewConfigurationStateMSFT create() {
-        ByteBuffer container = BufferUtils.createByteBuffer(SIZEOF);
+        var container = BufferUtils.createByteBuffer(SIZEOF);
         return new XrSecondaryViewConfigurationStateMSFT(memAddress(container), container);
     }
 
@@ -181,7 +176,7 @@ public class XrSecondaryViewConfigurationStateMSFT extends Struct<XrSecondaryVie
      * @param capacity the buffer capacity
      */
     public static XrSecondaryViewConfigurationStateMSFT.Buffer create(int capacity) {
-        ByteBuffer container = __create(capacity, SIZEOF);
+        var container = __create(capacity, SIZEOF);
         return new Buffer(memAddress(container), container, -1, 0, capacity, capacity);
     }
 
@@ -240,13 +235,13 @@ public class XrSecondaryViewConfigurationStateMSFT extends Struct<XrSecondaryVie
 
     // -----------------------------------
 
-    /** Unsafe version of {@link #type}. */
+    /** Unsafe version of {@link #type() type}. */
     public static int ntype(long struct) { return memGetInt(struct + XrSecondaryViewConfigurationStateMSFT.TYPE); }
-    /** Unsafe version of {@link #next}. */
+    /** Unsafe version of {@link #next() next}. */
     public static long nnext(long struct) { return memGetAddress(struct + XrSecondaryViewConfigurationStateMSFT.NEXT); }
-    /** Unsafe version of {@link #viewConfigurationType}. */
+    /** Unsafe version of {@link #viewConfigurationType() viewConfigurationType}. */
     public static int nviewConfigurationType(long struct) { return memGetInt(struct + XrSecondaryViewConfigurationStateMSFT.VIEWCONFIGURATIONTYPE); }
-    /** Unsafe version of {@link #active}. */
+    /** Unsafe version of {@link #active() active}. */
     public static int nactive(long struct) { return memGetInt(struct + XrSecondaryViewConfigurationStateMSFT.ACTIVE); }
 
     /** Unsafe version of {@link #type(int) type}. */
@@ -302,17 +297,13 @@ public class XrSecondaryViewConfigurationStateMSFT extends Struct<XrSecondaryVie
         }
 
         /** @return the value of the {@code type} field. */
-        @NativeType("XrStructureType")
-        public int type() { return XrSecondaryViewConfigurationStateMSFT.ntype(address()); }
+        public @NativeType("XrStructureType") int type() { return XrSecondaryViewConfigurationStateMSFT.ntype(address()); }
         /** @return the value of the {@code next} field. */
-        @NativeType("void *")
-        public long next() { return XrSecondaryViewConfigurationStateMSFT.nnext(address()); }
+        public @NativeType("void *") long next() { return XrSecondaryViewConfigurationStateMSFT.nnext(address()); }
         /** @return the value of the {@code viewConfigurationType} field. */
-        @NativeType("XrViewConfigurationType")
-        public int viewConfigurationType() { return XrSecondaryViewConfigurationStateMSFT.nviewConfigurationType(address()); }
+        public @NativeType("XrViewConfigurationType") int viewConfigurationType() { return XrSecondaryViewConfigurationStateMSFT.nviewConfigurationType(address()); }
         /** @return the value of the {@code active} field. */
-        @NativeType("XrBool32")
-        public boolean active() { return XrSecondaryViewConfigurationStateMSFT.nactive(address()) != 0; }
+        public @NativeType("XrBool32") boolean active() { return XrSecondaryViewConfigurationStateMSFT.nactive(address()) != 0; }
 
         /** Sets the specified value to the {@code type} field. */
         public XrSecondaryViewConfigurationStateMSFT.Buffer type(@NativeType("XrStructureType") int value) { XrSecondaryViewConfigurationStateMSFT.ntype(address(), value); return this; }

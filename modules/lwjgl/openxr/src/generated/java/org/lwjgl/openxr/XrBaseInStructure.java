@@ -14,7 +14,6 @@ import org.lwjgl.system.*;
 
 import static org.lwjgl.system.Checks.*;
 import static org.lwjgl.system.MemoryUtil.*;
-import static org.lwjgl.system.MemoryStack.*;
 
 /**
  * <pre><code>
@@ -37,7 +36,7 @@ public class XrBaseInStructure extends Struct<XrBaseInStructure> implements Nati
         NEXT;
 
     static {
-        Layout layout = __struct(
+        var layout = __struct(
             __member(4),
             __member(POINTER_SIZE)
         );
@@ -65,18 +64,17 @@ public class XrBaseInStructure extends Struct<XrBaseInStructure> implements Nati
      * <p>The created instance holds a strong reference to the container object.</p>
      */
     public XrBaseInStructure(ByteBuffer container) {
-        super(memAddress(container), __checkContainer(container, SIZEOF));
+        __checkContainer(container, SIZEOF);
+        super(memAddress(container), container);
     }
 
     @Override
     public int sizeof() { return SIZEOF; }
 
     /** @return the value of the {@code type} field. */
-    @NativeType("XrStructureType")
-    public int type() { return ntype(address()); }
+    public @NativeType("XrStructureType") int type() { return ntype(address()); }
     /** @return a {@link XrBaseInStructure} view of the struct pointed to by the {@code next} field. */
-    @NativeType("XrBaseInStructure const *")
-    public XrBaseInStructure next() { return nnext(address()); }
+    public @NativeType("XrBaseInStructure const *") XrBaseInStructure next() { return nnext(address()); }
 
     /** Sets the specified value to the {@code type} field. */
     public XrBaseInStructure type(@NativeType("XrStructureType") int value) { ntype(address(), value); return this; }
@@ -90,7 +88,6 @@ public class XrBaseInStructure extends Struct<XrBaseInStructure> implements Nati
     ) {
         type(type);
         next(next);
-
         return this;
     }
 
@@ -120,7 +117,7 @@ public class XrBaseInStructure extends Struct<XrBaseInStructure> implements Nati
 
     /** Returns a new {@code XrBaseInStructure} instance allocated with {@link BufferUtils}. */
     public static XrBaseInStructure create() {
-        ByteBuffer container = BufferUtils.createByteBuffer(SIZEOF);
+        var container = BufferUtils.createByteBuffer(SIZEOF);
         return new XrBaseInStructure(memAddress(container), container);
     }
 
@@ -158,7 +155,7 @@ public class XrBaseInStructure extends Struct<XrBaseInStructure> implements Nati
      * @param capacity the buffer capacity
      */
     public static XrBaseInStructure.Buffer create(int capacity) {
-        ByteBuffer container = __create(capacity, SIZEOF);
+        var container = __create(capacity, SIZEOF);
         return new Buffer(memAddress(container), container, -1, 0, capacity, capacity);
     }
 
@@ -217,9 +214,9 @@ public class XrBaseInStructure extends Struct<XrBaseInStructure> implements Nati
 
     // -----------------------------------
 
-    /** Unsafe version of {@link #type}. */
+    /** Unsafe version of {@link #type() type}. */
     public static int ntype(long struct) { return memGetInt(struct + XrBaseInStructure.TYPE); }
-    /** Unsafe version of {@link #next}. */
+    /** Unsafe version of {@link #next() next}. */
     public static XrBaseInStructure nnext(long struct) { return XrBaseInStructure.create(memGetAddress(struct + XrBaseInStructure.NEXT)); }
 
     /** Unsafe version of {@link #type(int) type}. */
@@ -280,11 +277,9 @@ public class XrBaseInStructure extends Struct<XrBaseInStructure> implements Nati
         }
 
         /** @return the value of the {@code type} field. */
-        @NativeType("XrStructureType")
-        public int type() { return XrBaseInStructure.ntype(address()); }
+        public @NativeType("XrStructureType") int type() { return XrBaseInStructure.ntype(address()); }
         /** @return a {@link XrBaseInStructure} view of the struct pointed to by the {@code next} field. */
-        @NativeType("XrBaseInStructure const *")
-        public XrBaseInStructure next() { return XrBaseInStructure.nnext(address()); }
+        public @NativeType("XrBaseInStructure const *") XrBaseInStructure next() { return XrBaseInStructure.nnext(address()); }
 
         /** Sets the specified value to the {@code type} field. */
         public XrBaseInStructure.Buffer type(@NativeType("XrStructureType") int value) { XrBaseInStructure.ntype(address(), value); return this; }

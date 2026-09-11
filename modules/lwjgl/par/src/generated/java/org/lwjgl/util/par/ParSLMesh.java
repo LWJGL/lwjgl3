@@ -45,7 +45,7 @@ public class ParSLMesh extends Struct<ParSLMesh> {
         RANDOM_OFFSETS;
 
     static {
-        Layout layout = __struct(
+        var layout = __struct(
             __member(4),
             __member(4),
             __member(POINTER_SIZE),
@@ -83,33 +83,27 @@ public class ParSLMesh extends Struct<ParSLMesh> {
      * <p>The created instance holds a strong reference to the container object.</p>
      */
     public ParSLMesh(ByteBuffer container) {
-        super(memAddress(container), __checkContainer(container, SIZEOF));
+        __checkContainer(container, SIZEOF);
+        super(memAddress(container), container);
     }
 
     @Override
     public int sizeof() { return SIZEOF; }
 
     /** @return the value of the {@code num_vertices} field. */
-    @NativeType("uint32_t")
-    public int num_vertices() { return nnum_vertices(address()); }
+    public @NativeType("uint32_t") int num_vertices() { return nnum_vertices(address()); }
     /** @return the value of the {@code num_triangles} field. */
-    @NativeType("uint32_t")
-    public int num_triangles() { return nnum_triangles(address()); }
+    public @NativeType("uint32_t") int num_triangles() { return nnum_triangles(address()); }
     /** @return a {@link IntBuffer} view of the data pointed to by the {@code triangle_indices} field. */
-    @NativeType("uint32_t *")
-    public IntBuffer triangle_indices(int capacity) { return ntriangle_indices(address(), capacity); }
+    public @NativeType("uint32_t *") IntBuffer triangle_indices(int capacity) { return ntriangle_indices(address(), capacity); }
     /** @return a {@link ParSLPosition.Buffer} view of the struct array pointed to by the {@code positions} field. */
-    @NativeType("parsl_position *")
-    public ParSLPosition.Buffer positions() { return npositions(address()); }
+    public @NativeType("parsl_position *") ParSLPosition.Buffer positions() { return npositions(address()); }
     /** @return a {@link ParSLAnnotation.Buffer} view of the struct array pointed to by the {@code annotations} field. */
-    @NativeType("parsl_annotation *")
-    public ParSLAnnotation.@Nullable Buffer annotations() { return nannotations(address()); }
+    public @NativeType("parsl_annotation *") ParSLAnnotation.@Nullable Buffer annotations() { return nannotations(address()); }
     /** @return a {@link FloatBuffer} view of the data pointed to by the {@code spine_lengths} field. */
-    @NativeType("float *")
-    public @Nullable FloatBuffer spine_lengths() { return nspine_lengths(address()); }
+    public @Nullable @NativeType("float *") FloatBuffer spine_lengths() { return nspine_lengths(address()); }
     /** @return a {@link FloatBuffer} view of the data pointed to by the {@code random_offsets} field. */
-    @NativeType("float *")
-    public @Nullable FloatBuffer random_offsets() { return nrandom_offsets(address()); }
+    public @Nullable @NativeType("float *") FloatBuffer random_offsets() { return nrandom_offsets(address()); }
 
     // -----------------------------------
 
@@ -140,15 +134,15 @@ public class ParSLMesh extends Struct<ParSLMesh> {
 
     // -----------------------------------
 
-    /** Unsafe version of {@link #num_vertices}. */
+    /** Unsafe version of {@link #num_vertices() num_vertices}. */
     public static int nnum_vertices(long struct) { return memGetInt(struct + ParSLMesh.NUM_VERTICES); }
-    /** Unsafe version of {@link #num_triangles}. */
+    /** Unsafe version of {@link #num_triangles() num_triangles}. */
     public static int nnum_triangles(long struct) { return memGetInt(struct + ParSLMesh.NUM_TRIANGLES); }
     /** Unsafe version of {@link #triangle_indices(int) triangle_indices}. */
     public static IntBuffer ntriangle_indices(long struct, int capacity) { return memIntBuffer(memGetAddress(struct + ParSLMesh.TRIANGLE_INDICES), capacity); }
-    /** Unsafe version of {@link #positions}. */
+    /** Unsafe version of {@link #positions() positions}. */
     public static ParSLPosition.Buffer npositions(long struct) { return ParSLPosition.create(memGetAddress(struct + ParSLMesh.POSITIONS), nnum_vertices(struct)); }
-    /** Unsafe version of {@link #annotations}. */
+    /** Unsafe version of {@link #annotations() annotations}. */
     public static ParSLAnnotation.@Nullable Buffer nannotations(long struct) { return ParSLAnnotation.createSafe(memGetAddress(struct + ParSLMesh.ANNOTATIONS), nnum_vertices(struct)); }
     /** Unsafe version of {@link #spine_lengths() spine_lengths}. */
     public static @Nullable FloatBuffer nspine_lengths(long struct) { return memFloatBufferSafe(memGetAddress(struct + ParSLMesh.SPINE_LENGTHS), nnum_vertices(struct)); }
@@ -199,26 +193,19 @@ public class ParSLMesh extends Struct<ParSLMesh> {
         }
 
         /** @return the value of the {@code num_vertices} field. */
-        @NativeType("uint32_t")
-        public int num_vertices() { return ParSLMesh.nnum_vertices(address()); }
+        public @NativeType("uint32_t") int num_vertices() { return ParSLMesh.nnum_vertices(address()); }
         /** @return the value of the {@code num_triangles} field. */
-        @NativeType("uint32_t")
-        public int num_triangles() { return ParSLMesh.nnum_triangles(address()); }
+        public @NativeType("uint32_t") int num_triangles() { return ParSLMesh.nnum_triangles(address()); }
         /** @return a {@link IntBuffer} view of the data pointed to by the {@code triangle_indices} field. */
-        @NativeType("uint32_t *")
-        public IntBuffer triangle_indices(int capacity) { return ParSLMesh.ntriangle_indices(address(), capacity); }
+        public @NativeType("uint32_t *") IntBuffer triangle_indices(int capacity) { return ParSLMesh.ntriangle_indices(address(), capacity); }
         /** @return a {@link ParSLPosition.Buffer} view of the struct array pointed to by the {@code positions} field. */
-        @NativeType("parsl_position *")
-        public ParSLPosition.Buffer positions() { return ParSLMesh.npositions(address()); }
+        public @NativeType("parsl_position *") ParSLPosition.Buffer positions() { return ParSLMesh.npositions(address()); }
         /** @return a {@link ParSLAnnotation.Buffer} view of the struct array pointed to by the {@code annotations} field. */
-        @NativeType("parsl_annotation *")
-        public ParSLAnnotation.@Nullable Buffer annotations() { return ParSLMesh.nannotations(address()); }
+        public @NativeType("parsl_annotation *") ParSLAnnotation.@Nullable Buffer annotations() { return ParSLMesh.nannotations(address()); }
         /** @return a {@link FloatBuffer} view of the data pointed to by the {@code spine_lengths} field. */
-        @NativeType("float *")
-        public @Nullable FloatBuffer spine_lengths() { return ParSLMesh.nspine_lengths(address()); }
+        public @Nullable @NativeType("float *") FloatBuffer spine_lengths() { return ParSLMesh.nspine_lengths(address()); }
         /** @return a {@link FloatBuffer} view of the data pointed to by the {@code random_offsets} field. */
-        @NativeType("float *")
-        public @Nullable FloatBuffer random_offsets() { return ParSLMesh.nrandom_offsets(address()); }
+        public @Nullable @NativeType("float *") FloatBuffer random_offsets() { return ParSLMesh.nrandom_offsets(address()); }
 
     }
 

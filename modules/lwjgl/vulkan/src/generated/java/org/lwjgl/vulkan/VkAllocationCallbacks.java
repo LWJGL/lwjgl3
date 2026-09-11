@@ -13,17 +13,16 @@ import org.lwjgl.*;
 import org.lwjgl.system.*;
 
 import static org.lwjgl.system.MemoryUtil.*;
-import static org.lwjgl.system.MemoryStack.*;
 
 /**
  * <pre><code>
  * struct VkAllocationCallbacks {
  *     void * pUserData;
- *     {@link VkAllocationFunctionI PFN_vkAllocationFunction} pfnAllocation;
- *     {@link VkReallocationFunctionI PFN_vkReallocationFunction} pfnReallocation;
- *     {@link VkFreeFunctionI PFN_vkFreeFunction} pfnFree;
- *     {@link VkInternalAllocationNotificationI PFN_vkInternalAllocationNotification} pfnInternalAllocation;
- *     {@link VkInternalFreeNotificationI PFN_vkInternalFreeNotification} pfnInternalFree;
+ *     {@link VkAllocationFunction PFN_vkAllocationFunction} pfnAllocation;
+ *     {@link VkReallocationFunction PFN_vkReallocationFunction} pfnReallocation;
+ *     {@link VkFreeFunction PFN_vkFreeFunction} pfnFree;
+ *     {@link VkInternalAllocationNotification PFN_vkInternalAllocationNotification} pfnInternalAllocation;
+ *     {@link VkInternalFreeNotification PFN_vkInternalFreeNotification} pfnInternalFree;
  * }</code></pre>
  */
 public class VkAllocationCallbacks extends Struct<VkAllocationCallbacks> implements NativeResource {
@@ -44,13 +43,13 @@ public class VkAllocationCallbacks extends Struct<VkAllocationCallbacks> impleme
         PFNINTERNALFREE;
 
     static {
-        java.util.Objects.requireNonNull(VkAllocationFunctionI.DESCRIPTOR);
-        java.util.Objects.requireNonNull(VkReallocationFunctionI.DESCRIPTOR);
-        java.util.Objects.requireNonNull(VkFreeFunctionI.DESCRIPTOR);
-        java.util.Objects.requireNonNull(VkInternalAllocationNotificationI.DESCRIPTOR);
-        java.util.Objects.requireNonNull(VkInternalFreeNotificationI.DESCRIPTOR);
+        java.util.Objects.requireNonNull(VkAllocationFunction.$);
+        java.util.Objects.requireNonNull(VkReallocationFunction.$);
+        java.util.Objects.requireNonNull(VkFreeFunction.$);
+        java.util.Objects.requireNonNull(VkInternalAllocationNotification.$);
+        java.util.Objects.requireNonNull(VkInternalFreeNotification.$);
 
-        Layout layout = __struct(
+        var layout = __struct(
             __member(POINTER_SIZE),
             __member(POINTER_SIZE),
             __member(POINTER_SIZE),
@@ -86,52 +85,47 @@ public class VkAllocationCallbacks extends Struct<VkAllocationCallbacks> impleme
      * <p>The created instance holds a strong reference to the container object.</p>
      */
     public VkAllocationCallbacks(ByteBuffer container) {
-        super(memAddress(container), __checkContainer(container, SIZEOF));
+        __checkContainer(container, SIZEOF);
+        super(memAddress(container), container);
     }
 
     @Override
     public int sizeof() { return SIZEOF; }
 
     /** @return the value of the {@code pUserData} field. */
-    @NativeType("void *")
-    public long pUserData() { return npUserData(address()); }
+    public @NativeType("void *") long pUserData() { return npUserData(address()); }
     /** @return the value of the {@code pfnAllocation} field. */
-    @NativeType("PFN_vkAllocationFunction")
-    public @Nullable VkAllocationFunction pfnAllocation() { return npfnAllocation(address()); }
+    public @Nullable @NativeType("PFN_vkAllocationFunction") VkAllocationFunction pfnAllocation() { return npfnAllocation(address()); }
     /** @return the value of the {@code pfnReallocation} field. */
-    @NativeType("PFN_vkReallocationFunction")
-    public @Nullable VkReallocationFunction pfnReallocation() { return npfnReallocation(address()); }
+    public @Nullable @NativeType("PFN_vkReallocationFunction") VkReallocationFunction pfnReallocation() { return npfnReallocation(address()); }
     /** @return the value of the {@code pfnFree} field. */
-    @NativeType("PFN_vkFreeFunction")
-    public @Nullable VkFreeFunction pfnFree() { return npfnFree(address()); }
+    public @Nullable @NativeType("PFN_vkFreeFunction") VkFreeFunction pfnFree() { return npfnFree(address()); }
     /** @return the value of the {@code pfnInternalAllocation} field. */
-    @NativeType("PFN_vkInternalAllocationNotification")
-    public @Nullable VkInternalAllocationNotification pfnInternalAllocation() { return npfnInternalAllocation(address()); }
+    public @Nullable @NativeType("PFN_vkInternalAllocationNotification") VkInternalAllocationNotification pfnInternalAllocation() { return npfnInternalAllocation(address()); }
     /** @return the value of the {@code pfnInternalFree} field. */
-    @NativeType("PFN_vkInternalFreeNotification")
-    public @Nullable VkInternalFreeNotification pfnInternalFree() { return npfnInternalFree(address()); }
+    public @Nullable @NativeType("PFN_vkInternalFreeNotification") VkInternalFreeNotification pfnInternalFree() { return npfnInternalFree(address()); }
 
     /** Sets the specified value to the {@code pUserData} field. */
     public VkAllocationCallbacks pUserData(@NativeType("void *") long value) { npUserData(address(), value); return this; }
     /** Sets the specified value to the {@code pfnAllocation} field. */
-    public VkAllocationCallbacks pfnAllocation(@Nullable @NativeType("PFN_vkAllocationFunction") VkAllocationFunctionI value) { npfnAllocation(address(), value); return this; }
+    public VkAllocationCallbacks pfnAllocation(@Nullable @NativeType("PFN_vkAllocationFunction") VkAllocationFunction value) { npfnAllocation(address(), value); return this; }
     /** Sets the specified value to the {@code pfnReallocation} field. */
-    public VkAllocationCallbacks pfnReallocation(@Nullable @NativeType("PFN_vkReallocationFunction") VkReallocationFunctionI value) { npfnReallocation(address(), value); return this; }
+    public VkAllocationCallbacks pfnReallocation(@Nullable @NativeType("PFN_vkReallocationFunction") VkReallocationFunction value) { npfnReallocation(address(), value); return this; }
     /** Sets the specified value to the {@code pfnFree} field. */
-    public VkAllocationCallbacks pfnFree(@Nullable @NativeType("PFN_vkFreeFunction") VkFreeFunctionI value) { npfnFree(address(), value); return this; }
+    public VkAllocationCallbacks pfnFree(@Nullable @NativeType("PFN_vkFreeFunction") VkFreeFunction value) { npfnFree(address(), value); return this; }
     /** Sets the specified value to the {@code pfnInternalAllocation} field. */
-    public VkAllocationCallbacks pfnInternalAllocation(@Nullable @NativeType("PFN_vkInternalAllocationNotification") VkInternalAllocationNotificationI value) { npfnInternalAllocation(address(), value); return this; }
+    public VkAllocationCallbacks pfnInternalAllocation(@Nullable @NativeType("PFN_vkInternalAllocationNotification") VkInternalAllocationNotification value) { npfnInternalAllocation(address(), value); return this; }
     /** Sets the specified value to the {@code pfnInternalFree} field. */
-    public VkAllocationCallbacks pfnInternalFree(@Nullable @NativeType("PFN_vkInternalFreeNotification") VkInternalFreeNotificationI value) { npfnInternalFree(address(), value); return this; }
+    public VkAllocationCallbacks pfnInternalFree(@Nullable @NativeType("PFN_vkInternalFreeNotification") VkInternalFreeNotification value) { npfnInternalFree(address(), value); return this; }
 
     /** Initializes this struct with the specified values. */
     public VkAllocationCallbacks set(
         long pUserData,
-        VkAllocationFunctionI pfnAllocation,
-        VkReallocationFunctionI pfnReallocation,
-        VkFreeFunctionI pfnFree,
-        VkInternalAllocationNotificationI pfnInternalAllocation,
-        VkInternalFreeNotificationI pfnInternalFree
+        @Nullable VkAllocationFunction pfnAllocation,
+        @Nullable VkReallocationFunction pfnReallocation,
+        @Nullable VkFreeFunction pfnFree,
+        @Nullable VkInternalAllocationNotification pfnInternalAllocation,
+        @Nullable VkInternalFreeNotification pfnInternalFree
     ) {
         pUserData(pUserData);
         pfnAllocation(pfnAllocation);
@@ -139,7 +133,6 @@ public class VkAllocationCallbacks extends Struct<VkAllocationCallbacks> impleme
         pfnFree(pfnFree);
         pfnInternalAllocation(pfnInternalAllocation);
         pfnInternalFree(pfnInternalFree);
-
         return this;
     }
 
@@ -169,7 +162,7 @@ public class VkAllocationCallbacks extends Struct<VkAllocationCallbacks> impleme
 
     /** Returns a new {@code VkAllocationCallbacks} instance allocated with {@link BufferUtils}. */
     public static VkAllocationCallbacks create() {
-        ByteBuffer container = BufferUtils.createByteBuffer(SIZEOF);
+        var container = BufferUtils.createByteBuffer(SIZEOF);
         return new VkAllocationCallbacks(memAddress(container), container);
     }
 
@@ -207,7 +200,7 @@ public class VkAllocationCallbacks extends Struct<VkAllocationCallbacks> impleme
      * @param capacity the buffer capacity
      */
     public static VkAllocationCallbacks.Buffer create(int capacity) {
-        ByteBuffer container = __create(capacity, SIZEOF);
+        var container = __create(capacity, SIZEOF);
         return new Buffer(memAddress(container), container, -1, 0, capacity, capacity);
     }
 
@@ -266,31 +259,31 @@ public class VkAllocationCallbacks extends Struct<VkAllocationCallbacks> impleme
 
     // -----------------------------------
 
-    /** Unsafe version of {@link #pUserData}. */
+    /** Unsafe version of {@link #pUserData() pUserData}. */
     public static long npUserData(long struct) { return memGetAddress(struct + VkAllocationCallbacks.PUSERDATA); }
-    /** Unsafe version of {@link #pfnAllocation}. */
+    /** Unsafe version of {@link #pfnAllocation() pfnAllocation}. */
     public static @Nullable VkAllocationFunction npfnAllocation(long struct) { return VkAllocationFunction.createSafe(memGetAddress(struct + VkAllocationCallbacks.PFNALLOCATION)); }
-    /** Unsafe version of {@link #pfnReallocation}. */
+    /** Unsafe version of {@link #pfnReallocation() pfnReallocation}. */
     public static @Nullable VkReallocationFunction npfnReallocation(long struct) { return VkReallocationFunction.createSafe(memGetAddress(struct + VkAllocationCallbacks.PFNREALLOCATION)); }
-    /** Unsafe version of {@link #pfnFree}. */
+    /** Unsafe version of {@link #pfnFree() pfnFree}. */
     public static @Nullable VkFreeFunction npfnFree(long struct) { return VkFreeFunction.createSafe(memGetAddress(struct + VkAllocationCallbacks.PFNFREE)); }
-    /** Unsafe version of {@link #pfnInternalAllocation}. */
+    /** Unsafe version of {@link #pfnInternalAllocation() pfnInternalAllocation}. */
     public static @Nullable VkInternalAllocationNotification npfnInternalAllocation(long struct) { return VkInternalAllocationNotification.createSafe(memGetAddress(struct + VkAllocationCallbacks.PFNINTERNALALLOCATION)); }
-    /** Unsafe version of {@link #pfnInternalFree}. */
+    /** Unsafe version of {@link #pfnInternalFree() pfnInternalFree}. */
     public static @Nullable VkInternalFreeNotification npfnInternalFree(long struct) { return VkInternalFreeNotification.createSafe(memGetAddress(struct + VkAllocationCallbacks.PFNINTERNALFREE)); }
 
     /** Unsafe version of {@link #pUserData(long) pUserData}. */
     public static void npUserData(long struct, long value) { memPutAddress(struct + VkAllocationCallbacks.PUSERDATA, value); }
-    /** Unsafe version of {@link #pfnAllocation(VkAllocationFunctionI) pfnAllocation}. */
-    public static void npfnAllocation(long struct, @Nullable VkAllocationFunctionI value) { memPutAddress(struct + VkAllocationCallbacks.PFNALLOCATION, memAddressSafe(value)); }
-    /** Unsafe version of {@link #pfnReallocation(VkReallocationFunctionI) pfnReallocation}. */
-    public static void npfnReallocation(long struct, @Nullable VkReallocationFunctionI value) { memPutAddress(struct + VkAllocationCallbacks.PFNREALLOCATION, memAddressSafe(value)); }
-    /** Unsafe version of {@link #pfnFree(VkFreeFunctionI) pfnFree}. */
-    public static void npfnFree(long struct, @Nullable VkFreeFunctionI value) { memPutAddress(struct + VkAllocationCallbacks.PFNFREE, memAddressSafe(value)); }
-    /** Unsafe version of {@link #pfnInternalAllocation(VkInternalAllocationNotificationI) pfnInternalAllocation}. */
-    public static void npfnInternalAllocation(long struct, @Nullable VkInternalAllocationNotificationI value) { memPutAddress(struct + VkAllocationCallbacks.PFNINTERNALALLOCATION, memAddressSafe(value)); }
-    /** Unsafe version of {@link #pfnInternalFree(VkInternalFreeNotificationI) pfnInternalFree}. */
-    public static void npfnInternalFree(long struct, @Nullable VkInternalFreeNotificationI value) { memPutAddress(struct + VkAllocationCallbacks.PFNINTERNALFREE, memAddressSafe(value)); }
+    /** Unsafe version of {@link #pfnAllocation(VkAllocationFunction) pfnAllocation}. */
+    public static void npfnAllocation(long struct, @Nullable VkAllocationFunction value) { memPutAddress(struct + VkAllocationCallbacks.PFNALLOCATION, memAddressSafe(value)); }
+    /** Unsafe version of {@link #pfnReallocation(VkReallocationFunction) pfnReallocation}. */
+    public static void npfnReallocation(long struct, @Nullable VkReallocationFunction value) { memPutAddress(struct + VkAllocationCallbacks.PFNREALLOCATION, memAddressSafe(value)); }
+    /** Unsafe version of {@link #pfnFree(VkFreeFunction) pfnFree}. */
+    public static void npfnFree(long struct, @Nullable VkFreeFunction value) { memPutAddress(struct + VkAllocationCallbacks.PFNFREE, memAddressSafe(value)); }
+    /** Unsafe version of {@link #pfnInternalAllocation(VkInternalAllocationNotification) pfnInternalAllocation}. */
+    public static void npfnInternalAllocation(long struct, @Nullable VkInternalAllocationNotification value) { memPutAddress(struct + VkAllocationCallbacks.PFNINTERNALALLOCATION, memAddressSafe(value)); }
+    /** Unsafe version of {@link #pfnInternalFree(VkInternalFreeNotification) pfnInternalFree}. */
+    public static void npfnInternalFree(long struct, @Nullable VkInternalFreeNotification value) { memPutAddress(struct + VkAllocationCallbacks.PFNINTERNALFREE, memAddressSafe(value)); }
 
     // -----------------------------------
 
@@ -336,36 +329,30 @@ public class VkAllocationCallbacks extends Struct<VkAllocationCallbacks> impleme
         }
 
         /** @return the value of the {@code pUserData} field. */
-        @NativeType("void *")
-        public long pUserData() { return VkAllocationCallbacks.npUserData(address()); }
+        public @NativeType("void *") long pUserData() { return VkAllocationCallbacks.npUserData(address()); }
         /** @return the value of the {@code pfnAllocation} field. */
-        @NativeType("PFN_vkAllocationFunction")
-        public @Nullable VkAllocationFunction pfnAllocation() { return VkAllocationCallbacks.npfnAllocation(address()); }
+        public @Nullable @NativeType("PFN_vkAllocationFunction") VkAllocationFunction pfnAllocation() { return VkAllocationCallbacks.npfnAllocation(address()); }
         /** @return the value of the {@code pfnReallocation} field. */
-        @NativeType("PFN_vkReallocationFunction")
-        public @Nullable VkReallocationFunction pfnReallocation() { return VkAllocationCallbacks.npfnReallocation(address()); }
+        public @Nullable @NativeType("PFN_vkReallocationFunction") VkReallocationFunction pfnReallocation() { return VkAllocationCallbacks.npfnReallocation(address()); }
         /** @return the value of the {@code pfnFree} field. */
-        @NativeType("PFN_vkFreeFunction")
-        public @Nullable VkFreeFunction pfnFree() { return VkAllocationCallbacks.npfnFree(address()); }
+        public @Nullable @NativeType("PFN_vkFreeFunction") VkFreeFunction pfnFree() { return VkAllocationCallbacks.npfnFree(address()); }
         /** @return the value of the {@code pfnInternalAllocation} field. */
-        @NativeType("PFN_vkInternalAllocationNotification")
-        public @Nullable VkInternalAllocationNotification pfnInternalAllocation() { return VkAllocationCallbacks.npfnInternalAllocation(address()); }
+        public @Nullable @NativeType("PFN_vkInternalAllocationNotification") VkInternalAllocationNotification pfnInternalAllocation() { return VkAllocationCallbacks.npfnInternalAllocation(address()); }
         /** @return the value of the {@code pfnInternalFree} field. */
-        @NativeType("PFN_vkInternalFreeNotification")
-        public @Nullable VkInternalFreeNotification pfnInternalFree() { return VkAllocationCallbacks.npfnInternalFree(address()); }
+        public @Nullable @NativeType("PFN_vkInternalFreeNotification") VkInternalFreeNotification pfnInternalFree() { return VkAllocationCallbacks.npfnInternalFree(address()); }
 
         /** Sets the specified value to the {@code pUserData} field. */
         public VkAllocationCallbacks.Buffer pUserData(@NativeType("void *") long value) { VkAllocationCallbacks.npUserData(address(), value); return this; }
         /** Sets the specified value to the {@code pfnAllocation} field. */
-        public VkAllocationCallbacks.Buffer pfnAllocation(@Nullable @NativeType("PFN_vkAllocationFunction") VkAllocationFunctionI value) { VkAllocationCallbacks.npfnAllocation(address(), value); return this; }
+        public VkAllocationCallbacks.Buffer pfnAllocation(@Nullable @NativeType("PFN_vkAllocationFunction") VkAllocationFunction value) { VkAllocationCallbacks.npfnAllocation(address(), value); return this; }
         /** Sets the specified value to the {@code pfnReallocation} field. */
-        public VkAllocationCallbacks.Buffer pfnReallocation(@Nullable @NativeType("PFN_vkReallocationFunction") VkReallocationFunctionI value) { VkAllocationCallbacks.npfnReallocation(address(), value); return this; }
+        public VkAllocationCallbacks.Buffer pfnReallocation(@Nullable @NativeType("PFN_vkReallocationFunction") VkReallocationFunction value) { VkAllocationCallbacks.npfnReallocation(address(), value); return this; }
         /** Sets the specified value to the {@code pfnFree} field. */
-        public VkAllocationCallbacks.Buffer pfnFree(@Nullable @NativeType("PFN_vkFreeFunction") VkFreeFunctionI value) { VkAllocationCallbacks.npfnFree(address(), value); return this; }
+        public VkAllocationCallbacks.Buffer pfnFree(@Nullable @NativeType("PFN_vkFreeFunction") VkFreeFunction value) { VkAllocationCallbacks.npfnFree(address(), value); return this; }
         /** Sets the specified value to the {@code pfnInternalAllocation} field. */
-        public VkAllocationCallbacks.Buffer pfnInternalAllocation(@Nullable @NativeType("PFN_vkInternalAllocationNotification") VkInternalAllocationNotificationI value) { VkAllocationCallbacks.npfnInternalAllocation(address(), value); return this; }
+        public VkAllocationCallbacks.Buffer pfnInternalAllocation(@Nullable @NativeType("PFN_vkInternalAllocationNotification") VkInternalAllocationNotification value) { VkAllocationCallbacks.npfnInternalAllocation(address(), value); return this; }
         /** Sets the specified value to the {@code pfnInternalFree} field. */
-        public VkAllocationCallbacks.Buffer pfnInternalFree(@Nullable @NativeType("PFN_vkInternalFreeNotification") VkInternalFreeNotificationI value) { VkAllocationCallbacks.npfnInternalFree(address(), value); return this; }
+        public VkAllocationCallbacks.Buffer pfnInternalFree(@Nullable @NativeType("PFN_vkInternalFreeNotification") VkInternalFreeNotification value) { VkAllocationCallbacks.npfnInternalFree(address(), value); return this; }
 
     }
 

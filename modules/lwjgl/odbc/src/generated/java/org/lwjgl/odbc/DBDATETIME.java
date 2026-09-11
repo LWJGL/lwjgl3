@@ -13,7 +13,6 @@ import org.lwjgl.*;
 import org.lwjgl.system.*;
 
 import static org.lwjgl.system.MemoryUtil.*;
-import static org.lwjgl.system.MemoryStack.*;
 
 /**
  * <pre>{@code
@@ -36,7 +35,7 @@ public class DBDATETIME extends Struct<DBDATETIME> implements NativeResource {
         DTTIME;
 
     static {
-        Layout layout = __struct(
+        var layout = __struct(
             __member(4),
             __member(4)
         );
@@ -64,18 +63,17 @@ public class DBDATETIME extends Struct<DBDATETIME> implements NativeResource {
      * <p>The created instance holds a strong reference to the container object.</p>
      */
     public DBDATETIME(ByteBuffer container) {
-        super(memAddress(container), __checkContainer(container, SIZEOF));
+        __checkContainer(container, SIZEOF);
+        super(memAddress(container), container);
     }
 
     @Override
     public int sizeof() { return SIZEOF; }
 
     /** @return the value of the {@code dtdays} field. */
-    @NativeType("LONG")
-    public int dtdays() { return ndtdays(address()); }
+    public @NativeType("LONG") int dtdays() { return ndtdays(address()); }
     /** @return the value of the {@code dttime} field. */
-    @NativeType("ULONG")
-    public int dttime() { return ndttime(address()); }
+    public @NativeType("ULONG") int dttime() { return ndttime(address()); }
 
     /** Sets the specified value to the {@code dtdays} field. */
     public DBDATETIME dtdays(@NativeType("LONG") int value) { ndtdays(address(), value); return this; }
@@ -89,7 +87,6 @@ public class DBDATETIME extends Struct<DBDATETIME> implements NativeResource {
     ) {
         dtdays(dtdays);
         dttime(dttime);
-
         return this;
     }
 
@@ -119,7 +116,7 @@ public class DBDATETIME extends Struct<DBDATETIME> implements NativeResource {
 
     /** Returns a new {@code DBDATETIME} instance allocated with {@link BufferUtils}. */
     public static DBDATETIME create() {
-        ByteBuffer container = BufferUtils.createByteBuffer(SIZEOF);
+        var container = BufferUtils.createByteBuffer(SIZEOF);
         return new DBDATETIME(memAddress(container), container);
     }
 
@@ -157,7 +154,7 @@ public class DBDATETIME extends Struct<DBDATETIME> implements NativeResource {
      * @param capacity the buffer capacity
      */
     public static DBDATETIME.Buffer create(int capacity) {
-        ByteBuffer container = __create(capacity, SIZEOF);
+        var container = __create(capacity, SIZEOF);
         return new Buffer(memAddress(container), container, -1, 0, capacity, capacity);
     }
 
@@ -216,9 +213,9 @@ public class DBDATETIME extends Struct<DBDATETIME> implements NativeResource {
 
     // -----------------------------------
 
-    /** Unsafe version of {@link #dtdays}. */
+    /** Unsafe version of {@link #dtdays() dtdays}. */
     public static int ndtdays(long struct) { return memGetInt(struct + DBDATETIME.DTDAYS); }
-    /** Unsafe version of {@link #dttime}. */
+    /** Unsafe version of {@link #dttime() dttime}. */
     public static int ndttime(long struct) { return memGetInt(struct + DBDATETIME.DTTIME); }
 
     /** Unsafe version of {@link #dtdays(int) dtdays}. */
@@ -270,11 +267,9 @@ public class DBDATETIME extends Struct<DBDATETIME> implements NativeResource {
         }
 
         /** @return the value of the {@code dtdays} field. */
-        @NativeType("LONG")
-        public int dtdays() { return DBDATETIME.ndtdays(address()); }
+        public @NativeType("LONG") int dtdays() { return DBDATETIME.ndtdays(address()); }
         /** @return the value of the {@code dttime} field. */
-        @NativeType("ULONG")
-        public int dttime() { return DBDATETIME.ndttime(address()); }
+        public @NativeType("ULONG") int dttime() { return DBDATETIME.ndttime(address()); }
 
         /** Sets the specified value to the {@code dtdays} field. */
         public DBDATETIME.Buffer dtdays(@NativeType("LONG") int value) { DBDATETIME.ndtdays(address(), value); return this; }

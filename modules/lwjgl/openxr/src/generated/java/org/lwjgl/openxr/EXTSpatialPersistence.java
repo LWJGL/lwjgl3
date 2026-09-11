@@ -7,15 +7,28 @@ package org.lwjgl.openxr;
 
 import org.jspecify.annotations.*;
 
+import java.lang.foreign.*;
 import java.nio.*;
 
 import org.lwjgl.system.*;
+import org.lwjgl.system.ffm.*;
 
 import static org.lwjgl.system.Checks.*;
-import static org.lwjgl.system.JNI.*;
 import static org.lwjgl.system.MemoryUtil.*;
+import static org.lwjgl.system.ffm.FFM.*;
 
 public class EXTSpatialPersistence {
+
+    public static final Binding $ = ffmGenerate(Binding.class, XR.LIBRARY_CONFIG);
+
+    @FFMFunctionAddress
+    @FFMPrefix("xr")
+    public interface Binding {
+        int EnumerateSpatialPersistenceScopesEXT(MemorySegment __functionAddress, @FFMPointer long instance, long systemId, @FFMUnsigned int persistenceScopeCapacityInput, @FFMPointer long persistenceScopeCountOutput, @FFMNullable @FFMPointer long persistenceScopes);
+        int CreateSpatialPersistenceContextAsyncEXT(MemorySegment __functionAddress, @FFMPointer long session, @FFMPointer long createInfo, @FFMPointer long future);
+        int CreateSpatialPersistenceContextCompleteEXT(MemorySegment __functionAddress, @FFMPointer long session, long future, @FFMPointer long completion);
+        int DestroySpatialPersistenceContextEXT(MemorySegment __functionAddress, @FFMPointer long persistenceContext);
+    }
 
     public static final int XR_EXT_spatial_persistence_SPEC_VERSION = 1;
 
@@ -50,16 +63,12 @@ public class EXTSpatialPersistence {
 
     /** {@code XrResult xrEnumerateSpatialPersistenceScopesEXT(XrInstance instance, XrSystemId systemId, uint32_t persistenceScopeCapacityInput, uint32_t * persistenceScopeCountOutput, XrSpatialPersistenceScopeEXT * persistenceScopes)} */
     public static int nxrEnumerateSpatialPersistenceScopesEXT(XrInstance instance, long systemId, int persistenceScopeCapacityInput, long persistenceScopeCountOutput, long persistenceScopes) {
-        long __functionAddress = instance.getCapabilities().xrEnumerateSpatialPersistenceScopesEXT;
-        if (CHECKS) {
-            check(__functionAddress);
-        }
-        return callPJPPI(instance.address(), systemId, persistenceScopeCapacityInput, persistenceScopeCountOutput, persistenceScopes, __functionAddress);
+        var __functionAddress = instance.capabilities().xrEnumerateSpatialPersistenceScopesEXT;
+        return $.EnumerateSpatialPersistenceScopesEXT(__functionAddress, instance.address(), systemId, persistenceScopeCapacityInput, persistenceScopeCountOutput, persistenceScopes);
     }
 
     /** {@code XrResult xrEnumerateSpatialPersistenceScopesEXT(XrInstance instance, XrSystemId systemId, uint32_t persistenceScopeCapacityInput, uint32_t * persistenceScopeCountOutput, XrSpatialPersistenceScopeEXT * persistenceScopes)} */
-    @NativeType("XrResult")
-    public static int xrEnumerateSpatialPersistenceScopesEXT(XrInstance instance, @NativeType("XrSystemId") long systemId, @NativeType("uint32_t *") IntBuffer persistenceScopeCountOutput, @NativeType("XrSpatialPersistenceScopeEXT *") @Nullable IntBuffer persistenceScopes) {
+    public static @NativeType("XrResult") int xrEnumerateSpatialPersistenceScopesEXT(XrInstance instance, @NativeType("XrSystemId") long systemId, @NativeType("uint32_t *") IntBuffer persistenceScopeCountOutput, @Nullable @NativeType("XrSpatialPersistenceScopeEXT *") IntBuffer persistenceScopes) {
         if (CHECKS) {
             check(persistenceScopeCountOutput, 1);
         }
@@ -70,16 +79,12 @@ public class EXTSpatialPersistence {
 
     /** {@code XrResult xrCreateSpatialPersistenceContextAsyncEXT(XrSession session, XrSpatialPersistenceContextCreateInfoEXT const * createInfo, XrFutureEXT * future)} */
     public static int nxrCreateSpatialPersistenceContextAsyncEXT(XrSession session, long createInfo, long future) {
-        long __functionAddress = session.getCapabilities().xrCreateSpatialPersistenceContextAsyncEXT;
-        if (CHECKS) {
-            check(__functionAddress);
-        }
-        return callPPPI(session.address(), createInfo, future, __functionAddress);
+        var __functionAddress = session.capabilities().xrCreateSpatialPersistenceContextAsyncEXT;
+        return $.CreateSpatialPersistenceContextAsyncEXT(__functionAddress, session.address(), createInfo, future);
     }
 
     /** {@code XrResult xrCreateSpatialPersistenceContextAsyncEXT(XrSession session, XrSpatialPersistenceContextCreateInfoEXT const * createInfo, XrFutureEXT * future)} */
-    @NativeType("XrResult")
-    public static int xrCreateSpatialPersistenceContextAsyncEXT(XrSession session, @NativeType("XrSpatialPersistenceContextCreateInfoEXT const *") XrSpatialPersistenceContextCreateInfoEXT createInfo, @NativeType("XrFutureEXT *") LongBuffer future) {
+    public static @NativeType("XrResult") int xrCreateSpatialPersistenceContextAsyncEXT(XrSession session, @NativeType("XrSpatialPersistenceContextCreateInfoEXT const *") XrSpatialPersistenceContextCreateInfoEXT createInfo, @NativeType("XrFutureEXT *") LongBuffer future) {
         if (CHECKS) {
             check(future, 1);
         }
@@ -90,29 +95,21 @@ public class EXTSpatialPersistence {
 
     /** {@code XrResult xrCreateSpatialPersistenceContextCompleteEXT(XrSession session, XrFutureEXT future, XrCreateSpatialPersistenceContextCompletionEXT * completion)} */
     public static int nxrCreateSpatialPersistenceContextCompleteEXT(XrSession session, long future, long completion) {
-        long __functionAddress = session.getCapabilities().xrCreateSpatialPersistenceContextCompleteEXT;
-        if (CHECKS) {
-            check(__functionAddress);
-        }
-        return callPJPI(session.address(), future, completion, __functionAddress);
+        var __functionAddress = session.capabilities().xrCreateSpatialPersistenceContextCompleteEXT;
+        return $.CreateSpatialPersistenceContextCompleteEXT(__functionAddress, session.address(), future, completion);
     }
 
     /** {@code XrResult xrCreateSpatialPersistenceContextCompleteEXT(XrSession session, XrFutureEXT future, XrCreateSpatialPersistenceContextCompletionEXT * completion)} */
-    @NativeType("XrResult")
-    public static int xrCreateSpatialPersistenceContextCompleteEXT(XrSession session, @NativeType("XrFutureEXT") long future, @NativeType("XrCreateSpatialPersistenceContextCompletionEXT *") XrCreateSpatialPersistenceContextCompletionEXT completion) {
+    public static @NativeType("XrResult") int xrCreateSpatialPersistenceContextCompleteEXT(XrSession session, @NativeType("XrFutureEXT") long future, @NativeType("XrCreateSpatialPersistenceContextCompletionEXT *") XrCreateSpatialPersistenceContextCompletionEXT completion) {
         return nxrCreateSpatialPersistenceContextCompleteEXT(session, future, completion.address());
     }
 
     // --- [ xrDestroySpatialPersistenceContextEXT ] ---
 
     /** {@code XrResult xrDestroySpatialPersistenceContextEXT(XrSpatialPersistenceContextEXT persistenceContext)} */
-    @NativeType("XrResult")
-    public static int xrDestroySpatialPersistenceContextEXT(XrSpatialPersistenceContextEXT persistenceContext) {
-        long __functionAddress = persistenceContext.getCapabilities().xrDestroySpatialPersistenceContextEXT;
-        if (CHECKS) {
-            check(__functionAddress);
-        }
-        return callPI(persistenceContext.address(), __functionAddress);
+    public static @NativeType("XrResult") int xrDestroySpatialPersistenceContextEXT(XrSpatialPersistenceContextEXT persistenceContext) {
+        var __functionAddress = persistenceContext.capabilities().xrDestroySpatialPersistenceContextEXT;
+        return $.DestroySpatialPersistenceContextEXT(__functionAddress, persistenceContext.address());
     }
 
 }

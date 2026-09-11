@@ -13,7 +13,6 @@ import org.lwjgl.*;
 import org.lwjgl.system.*;
 
 import static org.lwjgl.system.MemoryUtil.*;
-import static org.lwjgl.system.MemoryStack.*;
 
 /**
  * <pre><code>
@@ -49,7 +48,7 @@ public class VkDrawIndirectCount2InfoKHR extends Struct<VkDrawIndirectCount2Info
         VkStridedDeviceAddressRangeKHR.createSafe(NULL);
         VkDeviceAddressRangeKHR.createSafe(NULL);
 
-        Layout layout = __struct(
+        var layout = __struct(
             __member(4),
             __member(POINTER_SIZE),
             __member(VkStridedDeviceAddressRangeKHR.SIZEOF, VkStridedDeviceAddressRangeKHR.ALIGNOF),
@@ -87,31 +86,27 @@ public class VkDrawIndirectCount2InfoKHR extends Struct<VkDrawIndirectCount2Info
      * <p>The created instance holds a strong reference to the container object.</p>
      */
     public VkDrawIndirectCount2InfoKHR(ByteBuffer container) {
-        super(memAddress(container), __checkContainer(container, SIZEOF));
+        __checkContainer(container, SIZEOF);
+        super(memAddress(container), container);
     }
 
     @Override
     public int sizeof() { return SIZEOF; }
 
     /** @return the value of the {@code sType} field. */
-    @NativeType("VkStructureType")
-    public int sType() { return nsType(address()); }
+    public @NativeType("VkStructureType") int sType() { return nsType(address()); }
     /** @return the value of the {@code pNext} field. */
-    @NativeType("void const *")
-    public long pNext() { return npNext(address()); }
+    public @NativeType("void const *") long pNext() { return npNext(address()); }
     /** @return a {@link VkStridedDeviceAddressRangeKHR} view of the {@code addressRange} field. */
     public VkStridedDeviceAddressRangeKHR addressRange() { return naddressRange(address()); }
     /** @return the value of the {@code addressFlags} field. */
-    @NativeType("VkAddressCommandFlagsKHR")
-    public int addressFlags() { return naddressFlags(address()); }
+    public @NativeType("VkAddressCommandFlagsKHR") int addressFlags() { return naddressFlags(address()); }
     /** @return a {@link VkDeviceAddressRangeKHR} view of the {@code countAddressRange} field. */
     public VkDeviceAddressRangeKHR countAddressRange() { return ncountAddressRange(address()); }
     /** @return the value of the {@code countAddressFlags} field. */
-    @NativeType("VkAddressCommandFlagsKHR")
-    public int countAddressFlags() { return ncountAddressFlags(address()); }
+    public @NativeType("VkAddressCommandFlagsKHR") int countAddressFlags() { return ncountAddressFlags(address()); }
     /** @return the value of the {@code maxDrawCount} field. */
-    @NativeType("uint32_t")
-    public int maxDrawCount() { return nmaxDrawCount(address()); }
+    public @NativeType("uint32_t") int maxDrawCount() { return nmaxDrawCount(address()); }
 
     /** Sets the specified value to the {@code sType} field. */
     public VkDrawIndirectCount2InfoKHR sType(@NativeType("VkStructureType") int value) { nsType(address(), value); return this; }
@@ -151,7 +146,6 @@ public class VkDrawIndirectCount2InfoKHR extends Struct<VkDrawIndirectCount2Info
         countAddressRange(countAddressRange);
         countAddressFlags(countAddressFlags);
         maxDrawCount(maxDrawCount);
-
         return this;
     }
 
@@ -181,7 +175,7 @@ public class VkDrawIndirectCount2InfoKHR extends Struct<VkDrawIndirectCount2Info
 
     /** Returns a new {@code VkDrawIndirectCount2InfoKHR} instance allocated with {@link BufferUtils}. */
     public static VkDrawIndirectCount2InfoKHR create() {
-        ByteBuffer container = BufferUtils.createByteBuffer(SIZEOF);
+        var container = BufferUtils.createByteBuffer(SIZEOF);
         return new VkDrawIndirectCount2InfoKHR(memAddress(container), container);
     }
 
@@ -219,7 +213,7 @@ public class VkDrawIndirectCount2InfoKHR extends Struct<VkDrawIndirectCount2Info
      * @param capacity the buffer capacity
      */
     public static VkDrawIndirectCount2InfoKHR.Buffer create(int capacity) {
-        ByteBuffer container = __create(capacity, SIZEOF);
+        var container = __create(capacity, SIZEOF);
         return new Buffer(memAddress(container), container, -1, 0, capacity, capacity);
     }
 
@@ -278,19 +272,19 @@ public class VkDrawIndirectCount2InfoKHR extends Struct<VkDrawIndirectCount2Info
 
     // -----------------------------------
 
-    /** Unsafe version of {@link #sType}. */
+    /** Unsafe version of {@link #sType() sType}. */
     public static int nsType(long struct) { return memGetInt(struct + VkDrawIndirectCount2InfoKHR.STYPE); }
-    /** Unsafe version of {@link #pNext}. */
+    /** Unsafe version of {@link #pNext() pNext}. */
     public static long npNext(long struct) { return memGetAddress(struct + VkDrawIndirectCount2InfoKHR.PNEXT); }
-    /** Unsafe version of {@link #addressRange}. */
+    /** Unsafe version of {@link #addressRange() addressRange}. */
     public static VkStridedDeviceAddressRangeKHR naddressRange(long struct) { return VkStridedDeviceAddressRangeKHR.create(struct + VkDrawIndirectCount2InfoKHR.ADDRESSRANGE); }
-    /** Unsafe version of {@link #addressFlags}. */
+    /** Unsafe version of {@link #addressFlags() addressFlags}. */
     public static int naddressFlags(long struct) { return memGetInt(struct + VkDrawIndirectCount2InfoKHR.ADDRESSFLAGS); }
-    /** Unsafe version of {@link #countAddressRange}. */
+    /** Unsafe version of {@link #countAddressRange() countAddressRange}. */
     public static VkDeviceAddressRangeKHR ncountAddressRange(long struct) { return VkDeviceAddressRangeKHR.create(struct + VkDrawIndirectCount2InfoKHR.COUNTADDRESSRANGE); }
-    /** Unsafe version of {@link #countAddressFlags}. */
+    /** Unsafe version of {@link #countAddressFlags() countAddressFlags}. */
     public static int ncountAddressFlags(long struct) { return memGetInt(struct + VkDrawIndirectCount2InfoKHR.COUNTADDRESSFLAGS); }
-    /** Unsafe version of {@link #maxDrawCount}. */
+    /** Unsafe version of {@link #maxDrawCount() maxDrawCount}. */
     public static int nmaxDrawCount(long struct) { return memGetInt(struct + VkDrawIndirectCount2InfoKHR.MAXDRAWCOUNT); }
 
     /** Unsafe version of {@link #sType(int) sType}. */
@@ -352,24 +346,19 @@ public class VkDrawIndirectCount2InfoKHR extends Struct<VkDrawIndirectCount2Info
         }
 
         /** @return the value of the {@code sType} field. */
-        @NativeType("VkStructureType")
-        public int sType() { return VkDrawIndirectCount2InfoKHR.nsType(address()); }
+        public @NativeType("VkStructureType") int sType() { return VkDrawIndirectCount2InfoKHR.nsType(address()); }
         /** @return the value of the {@code pNext} field. */
-        @NativeType("void const *")
-        public long pNext() { return VkDrawIndirectCount2InfoKHR.npNext(address()); }
+        public @NativeType("void const *") long pNext() { return VkDrawIndirectCount2InfoKHR.npNext(address()); }
         /** @return a {@link VkStridedDeviceAddressRangeKHR} view of the {@code addressRange} field. */
         public VkStridedDeviceAddressRangeKHR addressRange() { return VkDrawIndirectCount2InfoKHR.naddressRange(address()); }
         /** @return the value of the {@code addressFlags} field. */
-        @NativeType("VkAddressCommandFlagsKHR")
-        public int addressFlags() { return VkDrawIndirectCount2InfoKHR.naddressFlags(address()); }
+        public @NativeType("VkAddressCommandFlagsKHR") int addressFlags() { return VkDrawIndirectCount2InfoKHR.naddressFlags(address()); }
         /** @return a {@link VkDeviceAddressRangeKHR} view of the {@code countAddressRange} field. */
         public VkDeviceAddressRangeKHR countAddressRange() { return VkDrawIndirectCount2InfoKHR.ncountAddressRange(address()); }
         /** @return the value of the {@code countAddressFlags} field. */
-        @NativeType("VkAddressCommandFlagsKHR")
-        public int countAddressFlags() { return VkDrawIndirectCount2InfoKHR.ncountAddressFlags(address()); }
+        public @NativeType("VkAddressCommandFlagsKHR") int countAddressFlags() { return VkDrawIndirectCount2InfoKHR.ncountAddressFlags(address()); }
         /** @return the value of the {@code maxDrawCount} field. */
-        @NativeType("uint32_t")
-        public int maxDrawCount() { return VkDrawIndirectCount2InfoKHR.nmaxDrawCount(address()); }
+        public @NativeType("uint32_t") int maxDrawCount() { return VkDrawIndirectCount2InfoKHR.nmaxDrawCount(address()); }
 
         /** Sets the specified value to the {@code sType} field. */
         public VkDrawIndirectCount2InfoKHR.Buffer sType(@NativeType("VkStructureType") int value) { VkDrawIndirectCount2InfoKHR.nsType(address(), value); return this; }

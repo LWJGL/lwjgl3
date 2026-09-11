@@ -5,12 +5,22 @@
  */
 package org.lwjgl.egl;
 
-import org.lwjgl.system.*;
+import java.lang.foreign.*;
 
-import static org.lwjgl.system.Checks.*;
-import static org.lwjgl.system.JNI.*;
+import org.lwjgl.system.*;
+import org.lwjgl.system.ffm.*;
+
+import static org.lwjgl.system.ffm.FFM.*;
 
 public class NVStreamReset {
+
+    public static final Binding $ = ffmGenerate(Binding.class, EGL.LIBRARY_CONFIG);
+
+    @FFMFunctionAddress
+    @FFMPrefix("egl")
+    public interface Binding {
+        @FFMBooleanInt boolean ResetStreamNV(MemorySegment __functionAddress, @FFMPointer long dpy, @FFMPointer long stream);
+    }
 
     public static final int
         EGL_SUPPORT_RESET_NV = 0x3334,
@@ -23,15 +33,9 @@ public class NVStreamReset {
     // --- [ eglResetStreamNV ] ---
 
     /** {@code EGLBoolean eglResetStreamNV(EGLDisplay dpy, EGLStreamKHR stream)} */
-    @NativeType("EGLBoolean")
-    public static boolean eglResetStreamNV(@NativeType("EGLDisplay") long dpy, @NativeType("EGLStreamKHR") long stream) {
-        long __functionAddress = EGL.getCapabilities().eglResetStreamNV;
-        if (CHECKS) {
-            check(__functionAddress);
-            check(dpy);
-            check(stream);
-        }
-        return callPPI(dpy, stream, __functionAddress) != 0;
+    public static @NativeType("EGLBoolean") boolean eglResetStreamNV(@NativeType("EGLDisplay") long dpy, @NativeType("EGLStreamKHR") long stream) {
+        var __functionAddress = EGL.getCapabilities().eglResetStreamNV;
+        return $.ResetStreamNV(__functionAddress, dpy, stream);
     }
 
 }

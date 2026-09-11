@@ -13,7 +13,6 @@ import org.lwjgl.*;
 import org.lwjgl.system.*;
 
 import static org.lwjgl.system.MemoryUtil.*;
-import static org.lwjgl.system.MemoryStack.*;
 
 /**
  * <pre>{@code
@@ -38,7 +37,7 @@ public class XrEventDataInstanceLossPending extends Struct<XrEventDataInstanceLo
         LOSSTIME;
 
     static {
-        Layout layout = __struct(
+        var layout = __struct(
             __member(4),
             __member(POINTER_SIZE),
             __member(8)
@@ -68,21 +67,19 @@ public class XrEventDataInstanceLossPending extends Struct<XrEventDataInstanceLo
      * <p>The created instance holds a strong reference to the container object.</p>
      */
     public XrEventDataInstanceLossPending(ByteBuffer container) {
-        super(memAddress(container), __checkContainer(container, SIZEOF));
+        __checkContainer(container, SIZEOF);
+        super(memAddress(container), container);
     }
 
     @Override
     public int sizeof() { return SIZEOF; }
 
     /** @return the value of the {@code type} field. */
-    @NativeType("XrStructureType")
-    public int type() { return ntype(address()); }
+    public @NativeType("XrStructureType") int type() { return ntype(address()); }
     /** @return the value of the {@code next} field. */
-    @NativeType("void const *")
-    public long next() { return nnext(address()); }
+    public @NativeType("void const *") long next() { return nnext(address()); }
     /** @return the value of the {@code lossTime} field. */
-    @NativeType("XrTime")
-    public long lossTime() { return nlossTime(address()); }
+    public @NativeType("XrTime") long lossTime() { return nlossTime(address()); }
 
     /** Sets the specified value to the {@code type} field. */
     public XrEventDataInstanceLossPending type(@NativeType("XrStructureType") int value) { ntype(address(), value); return this; }
@@ -98,7 +95,6 @@ public class XrEventDataInstanceLossPending extends Struct<XrEventDataInstanceLo
     ) {
         type(type);
         next(next);
-
         return this;
     }
 
@@ -128,7 +124,7 @@ public class XrEventDataInstanceLossPending extends Struct<XrEventDataInstanceLo
 
     /** Returns a new {@code XrEventDataInstanceLossPending} instance allocated with {@link BufferUtils}. */
     public static XrEventDataInstanceLossPending create() {
-        ByteBuffer container = BufferUtils.createByteBuffer(SIZEOF);
+        var container = BufferUtils.createByteBuffer(SIZEOF);
         return new XrEventDataInstanceLossPending(memAddress(container), container);
     }
 
@@ -171,7 +167,7 @@ public class XrEventDataInstanceLossPending extends Struct<XrEventDataInstanceLo
      * @param capacity the buffer capacity
      */
     public static XrEventDataInstanceLossPending.Buffer create(int capacity) {
-        ByteBuffer container = __create(capacity, SIZEOF);
+        var container = __create(capacity, SIZEOF);
         return new Buffer(memAddress(container), container, -1, 0, capacity, capacity);
     }
 
@@ -235,11 +231,11 @@ public class XrEventDataInstanceLossPending extends Struct<XrEventDataInstanceLo
 
     // -----------------------------------
 
-    /** Unsafe version of {@link #type}. */
+    /** Unsafe version of {@link #type() type}. */
     public static int ntype(long struct) { return memGetInt(struct + XrEventDataInstanceLossPending.TYPE); }
-    /** Unsafe version of {@link #next}. */
+    /** Unsafe version of {@link #next() next}. */
     public static long nnext(long struct) { return memGetAddress(struct + XrEventDataInstanceLossPending.NEXT); }
-    /** Unsafe version of {@link #lossTime}. */
+    /** Unsafe version of {@link #lossTime() lossTime}. */
     public static long nlossTime(long struct) { return memGetLong(struct + XrEventDataInstanceLossPending.LOSSTIME); }
 
     /** Unsafe version of {@link #type(int) type}. */
@@ -291,14 +287,11 @@ public class XrEventDataInstanceLossPending extends Struct<XrEventDataInstanceLo
         }
 
         /** @return the value of the {@code type} field. */
-        @NativeType("XrStructureType")
-        public int type() { return XrEventDataInstanceLossPending.ntype(address()); }
+        public @NativeType("XrStructureType") int type() { return XrEventDataInstanceLossPending.ntype(address()); }
         /** @return the value of the {@code next} field. */
-        @NativeType("void const *")
-        public long next() { return XrEventDataInstanceLossPending.nnext(address()); }
+        public @NativeType("void const *") long next() { return XrEventDataInstanceLossPending.nnext(address()); }
         /** @return the value of the {@code lossTime} field. */
-        @NativeType("XrTime")
-        public long lossTime() { return XrEventDataInstanceLossPending.nlossTime(address()); }
+        public @NativeType("XrTime") long lossTime() { return XrEventDataInstanceLossPending.nlossTime(address()); }
 
         /** Sets the specified value to the {@code type} field. */
         public XrEventDataInstanceLossPending.Buffer type(@NativeType("XrStructureType") int value) { XrEventDataInstanceLossPending.ntype(address(), value); return this; }

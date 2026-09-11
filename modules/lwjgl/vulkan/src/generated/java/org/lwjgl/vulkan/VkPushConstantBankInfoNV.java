@@ -13,7 +13,6 @@ import org.lwjgl.*;
 import org.lwjgl.system.*;
 
 import static org.lwjgl.system.MemoryUtil.*;
-import static org.lwjgl.system.MemoryStack.*;
 
 /**
  * <pre>{@code
@@ -38,7 +37,7 @@ public class VkPushConstantBankInfoNV extends Struct<VkPushConstantBankInfoNV> i
         BANK;
 
     static {
-        Layout layout = __struct(
+        var layout = __struct(
             __member(4),
             __member(POINTER_SIZE),
             __member(4)
@@ -68,21 +67,19 @@ public class VkPushConstantBankInfoNV extends Struct<VkPushConstantBankInfoNV> i
      * <p>The created instance holds a strong reference to the container object.</p>
      */
     public VkPushConstantBankInfoNV(ByteBuffer container) {
-        super(memAddress(container), __checkContainer(container, SIZEOF));
+        __checkContainer(container, SIZEOF);
+        super(memAddress(container), container);
     }
 
     @Override
     public int sizeof() { return SIZEOF; }
 
     /** @return the value of the {@code sType} field. */
-    @NativeType("VkStructureType")
-    public int sType() { return nsType(address()); }
+    public @NativeType("VkStructureType") int sType() { return nsType(address()); }
     /** @return the value of the {@code pNext} field. */
-    @NativeType("void const *")
-    public long pNext() { return npNext(address()); }
+    public @NativeType("void const *") long pNext() { return npNext(address()); }
     /** @return the value of the {@code bank} field. */
-    @NativeType("uint32_t")
-    public int bank() { return nbank(address()); }
+    public @NativeType("uint32_t") int bank() { return nbank(address()); }
 
     /** Sets the specified value to the {@code sType} field. */
     public VkPushConstantBankInfoNV sType(@NativeType("VkStructureType") int value) { nsType(address(), value); return this; }
@@ -102,7 +99,6 @@ public class VkPushConstantBankInfoNV extends Struct<VkPushConstantBankInfoNV> i
         sType(sType);
         pNext(pNext);
         bank(bank);
-
         return this;
     }
 
@@ -132,7 +128,7 @@ public class VkPushConstantBankInfoNV extends Struct<VkPushConstantBankInfoNV> i
 
     /** Returns a new {@code VkPushConstantBankInfoNV} instance allocated with {@link BufferUtils}. */
     public static VkPushConstantBankInfoNV create() {
-        ByteBuffer container = BufferUtils.createByteBuffer(SIZEOF);
+        var container = BufferUtils.createByteBuffer(SIZEOF);
         return new VkPushConstantBankInfoNV(memAddress(container), container);
     }
 
@@ -170,7 +166,7 @@ public class VkPushConstantBankInfoNV extends Struct<VkPushConstantBankInfoNV> i
      * @param capacity the buffer capacity
      */
     public static VkPushConstantBankInfoNV.Buffer create(int capacity) {
-        ByteBuffer container = __create(capacity, SIZEOF);
+        var container = __create(capacity, SIZEOF);
         return new Buffer(memAddress(container), container, -1, 0, capacity, capacity);
     }
 
@@ -229,11 +225,11 @@ public class VkPushConstantBankInfoNV extends Struct<VkPushConstantBankInfoNV> i
 
     // -----------------------------------
 
-    /** Unsafe version of {@link #sType}. */
+    /** Unsafe version of {@link #sType() sType}. */
     public static int nsType(long struct) { return memGetInt(struct + VkPushConstantBankInfoNV.STYPE); }
-    /** Unsafe version of {@link #pNext}. */
+    /** Unsafe version of {@link #pNext() pNext}. */
     public static long npNext(long struct) { return memGetAddress(struct + VkPushConstantBankInfoNV.PNEXT); }
-    /** Unsafe version of {@link #bank}. */
+    /** Unsafe version of {@link #bank() bank}. */
     public static int nbank(long struct) { return memGetInt(struct + VkPushConstantBankInfoNV.BANK); }
 
     /** Unsafe version of {@link #sType(int) sType}. */
@@ -287,14 +283,11 @@ public class VkPushConstantBankInfoNV extends Struct<VkPushConstantBankInfoNV> i
         }
 
         /** @return the value of the {@code sType} field. */
-        @NativeType("VkStructureType")
-        public int sType() { return VkPushConstantBankInfoNV.nsType(address()); }
+        public @NativeType("VkStructureType") int sType() { return VkPushConstantBankInfoNV.nsType(address()); }
         /** @return the value of the {@code pNext} field. */
-        @NativeType("void const *")
-        public long pNext() { return VkPushConstantBankInfoNV.npNext(address()); }
+        public @NativeType("void const *") long pNext() { return VkPushConstantBankInfoNV.npNext(address()); }
         /** @return the value of the {@code bank} field. */
-        @NativeType("uint32_t")
-        public int bank() { return VkPushConstantBankInfoNV.nbank(address()); }
+        public @NativeType("uint32_t") int bank() { return VkPushConstantBankInfoNV.nbank(address()); }
 
         /** Sets the specified value to the {@code sType} field. */
         public VkPushConstantBankInfoNV.Buffer sType(@NativeType("VkStructureType") int value) { VkPushConstantBankInfoNV.nsType(address(), value); return this; }

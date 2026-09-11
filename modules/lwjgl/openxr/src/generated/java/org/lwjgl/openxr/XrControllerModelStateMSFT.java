@@ -13,7 +13,6 @@ import org.lwjgl.*;
 import org.lwjgl.system.*;
 
 import static org.lwjgl.system.MemoryUtil.*;
-import static org.lwjgl.system.MemoryStack.*;
 
 /**
  * <pre><code>
@@ -42,7 +41,7 @@ public class XrControllerModelStateMSFT extends Struct<XrControllerModelStateMSF
         NODESTATES;
 
     static {
-        Layout layout = __struct(
+        var layout = __struct(
             __member(4),
             __member(POINTER_SIZE),
             __member(4),
@@ -76,27 +75,23 @@ public class XrControllerModelStateMSFT extends Struct<XrControllerModelStateMSF
      * <p>The created instance holds a strong reference to the container object.</p>
      */
     public XrControllerModelStateMSFT(ByteBuffer container) {
-        super(memAddress(container), __checkContainer(container, SIZEOF));
+        __checkContainer(container, SIZEOF);
+        super(memAddress(container), container);
     }
 
     @Override
     public int sizeof() { return SIZEOF; }
 
     /** @return the value of the {@code type} field. */
-    @NativeType("XrStructureType")
-    public int type() { return ntype(address()); }
+    public @NativeType("XrStructureType") int type() { return ntype(address()); }
     /** @return the value of the {@code next} field. */
-    @NativeType("void *")
-    public long next() { return nnext(address()); }
+    public @NativeType("void *") long next() { return nnext(address()); }
     /** @return the value of the {@code nodeCapacityInput} field. */
-    @NativeType("uint32_t")
-    public int nodeCapacityInput() { return nnodeCapacityInput(address()); }
+    public @NativeType("uint32_t") int nodeCapacityInput() { return nnodeCapacityInput(address()); }
     /** @return the value of the {@code nodeCountOutput} field. */
-    @NativeType("uint32_t")
-    public int nodeCountOutput() { return nnodeCountOutput(address()); }
+    public @NativeType("uint32_t") int nodeCountOutput() { return nnodeCountOutput(address()); }
     /** @return a {@link XrControllerModelNodeStateMSFT.Buffer} view of the struct array pointed to by the {@code nodeStates} field. */
-    @NativeType("XrControllerModelNodeStateMSFT *")
-    public XrControllerModelNodeStateMSFT.@Nullable Buffer nodeStates() { return nnodeStates(address()); }
+    public @NativeType("XrControllerModelNodeStateMSFT *") XrControllerModelNodeStateMSFT.@Nullable Buffer nodeStates() { return nnodeStates(address()); }
 
     /** Sets the specified value to the {@code type} field. */
     public XrControllerModelStateMSFT type(@NativeType("XrStructureType") int value) { ntype(address(), value); return this; }
@@ -124,7 +119,6 @@ public class XrControllerModelStateMSFT extends Struct<XrControllerModelStateMSF
         nodeCapacityInput(nodeCapacityInput);
         nodeCountOutput(nodeCountOutput);
         nodeStates(nodeStates);
-
         return this;
     }
 
@@ -154,7 +148,7 @@ public class XrControllerModelStateMSFT extends Struct<XrControllerModelStateMSF
 
     /** Returns a new {@code XrControllerModelStateMSFT} instance allocated with {@link BufferUtils}. */
     public static XrControllerModelStateMSFT create() {
-        ByteBuffer container = BufferUtils.createByteBuffer(SIZEOF);
+        var container = BufferUtils.createByteBuffer(SIZEOF);
         return new XrControllerModelStateMSFT(memAddress(container), container);
     }
 
@@ -192,7 +186,7 @@ public class XrControllerModelStateMSFT extends Struct<XrControllerModelStateMSF
      * @param capacity the buffer capacity
      */
     public static XrControllerModelStateMSFT.Buffer create(int capacity) {
-        ByteBuffer container = __create(capacity, SIZEOF);
+        var container = __create(capacity, SIZEOF);
         return new Buffer(memAddress(container), container, -1, 0, capacity, capacity);
     }
 
@@ -251,15 +245,15 @@ public class XrControllerModelStateMSFT extends Struct<XrControllerModelStateMSF
 
     // -----------------------------------
 
-    /** Unsafe version of {@link #type}. */
+    /** Unsafe version of {@link #type() type}. */
     public static int ntype(long struct) { return memGetInt(struct + XrControllerModelStateMSFT.TYPE); }
-    /** Unsafe version of {@link #next}. */
+    /** Unsafe version of {@link #next() next}. */
     public static long nnext(long struct) { return memGetAddress(struct + XrControllerModelStateMSFT.NEXT); }
-    /** Unsafe version of {@link #nodeCapacityInput}. */
+    /** Unsafe version of {@link #nodeCapacityInput() nodeCapacityInput}. */
     public static int nnodeCapacityInput(long struct) { return memGetInt(struct + XrControllerModelStateMSFT.NODECAPACITYINPUT); }
-    /** Unsafe version of {@link #nodeCountOutput}. */
+    /** Unsafe version of {@link #nodeCountOutput() nodeCountOutput}. */
     public static int nnodeCountOutput(long struct) { return memGetInt(struct + XrControllerModelStateMSFT.NODECOUNTOUTPUT); }
-    /** Unsafe version of {@link #nodeStates}. */
+    /** Unsafe version of {@link #nodeStates() nodeStates}. */
     public static XrControllerModelNodeStateMSFT.@Nullable Buffer nnodeStates(long struct) { return XrControllerModelNodeStateMSFT.createSafe(memGetAddress(struct + XrControllerModelStateMSFT.NODESTATES), nnodeCapacityInput(struct)); }
 
     /** Unsafe version of {@link #type(int) type}. */
@@ -271,7 +265,12 @@ public class XrControllerModelStateMSFT extends Struct<XrControllerModelStateMSF
     /** Unsafe version of {@link #nodeCountOutput(int) nodeCountOutput}. */
     public static void nnodeCountOutput(long struct, int value) { memPutInt(struct + XrControllerModelStateMSFT.NODECOUNTOUTPUT, value); }
     /** Unsafe version of {@link #nodeStates(XrControllerModelNodeStateMSFT.Buffer) nodeStates}. */
-    public static void nnodeStates(long struct, XrControllerModelNodeStateMSFT.@Nullable Buffer value) { memPutAddress(struct + XrControllerModelStateMSFT.NODESTATES, memAddressSafe(value)); if (value != null) { nnodeCapacityInput(struct, value.remaining()); } }
+    public static void nnodeStates(long struct, XrControllerModelNodeStateMSFT.@Nullable Buffer value) {
+        memPutAddress(struct + XrControllerModelStateMSFT.NODESTATES, memAddressSafe(value));
+        if (value != null) {
+            nnodeCapacityInput(struct, value.remaining());
+        }
+    }
 
     // -----------------------------------
 
@@ -317,20 +316,15 @@ public class XrControllerModelStateMSFT extends Struct<XrControllerModelStateMSF
         }
 
         /** @return the value of the {@code type} field. */
-        @NativeType("XrStructureType")
-        public int type() { return XrControllerModelStateMSFT.ntype(address()); }
+        public @NativeType("XrStructureType") int type() { return XrControllerModelStateMSFT.ntype(address()); }
         /** @return the value of the {@code next} field. */
-        @NativeType("void *")
-        public long next() { return XrControllerModelStateMSFT.nnext(address()); }
+        public @NativeType("void *") long next() { return XrControllerModelStateMSFT.nnext(address()); }
         /** @return the value of the {@code nodeCapacityInput} field. */
-        @NativeType("uint32_t")
-        public int nodeCapacityInput() { return XrControllerModelStateMSFT.nnodeCapacityInput(address()); }
+        public @NativeType("uint32_t") int nodeCapacityInput() { return XrControllerModelStateMSFT.nnodeCapacityInput(address()); }
         /** @return the value of the {@code nodeCountOutput} field. */
-        @NativeType("uint32_t")
-        public int nodeCountOutput() { return XrControllerModelStateMSFT.nnodeCountOutput(address()); }
+        public @NativeType("uint32_t") int nodeCountOutput() { return XrControllerModelStateMSFT.nnodeCountOutput(address()); }
         /** @return a {@link XrControllerModelNodeStateMSFT.Buffer} view of the struct array pointed to by the {@code nodeStates} field. */
-        @NativeType("XrControllerModelNodeStateMSFT *")
-        public XrControllerModelNodeStateMSFT.@Nullable Buffer nodeStates() { return XrControllerModelStateMSFT.nnodeStates(address()); }
+        public @NativeType("XrControllerModelNodeStateMSFT *") XrControllerModelNodeStateMSFT.@Nullable Buffer nodeStates() { return XrControllerModelStateMSFT.nnodeStates(address()); }
 
         /** Sets the specified value to the {@code type} field. */
         public XrControllerModelStateMSFT.Buffer type(@NativeType("XrStructureType") int value) { XrControllerModelStateMSFT.ntype(address(), value); return this; }

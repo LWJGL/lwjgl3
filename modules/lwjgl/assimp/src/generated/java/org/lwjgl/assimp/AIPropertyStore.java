@@ -13,7 +13,6 @@ import org.lwjgl.*;
 import org.lwjgl.system.*;
 
 import static org.lwjgl.system.MemoryUtil.*;
-import static org.lwjgl.system.MemoryStack.*;
 
 /**
  * <pre>{@code
@@ -35,7 +34,7 @@ public class AIPropertyStore extends Struct<AIPropertyStore> implements NativeRe
         SENTINEL;
 
     static {
-        Layout layout = __struct(
+        var layout = __struct(
             __member(1)
         );
 
@@ -61,15 +60,15 @@ public class AIPropertyStore extends Struct<AIPropertyStore> implements NativeRe
      * <p>The created instance holds a strong reference to the container object.</p>
      */
     public AIPropertyStore(ByteBuffer container) {
-        super(memAddress(container), __checkContainer(container, SIZEOF));
+        __checkContainer(container, SIZEOF);
+        super(memAddress(container), container);
     }
 
     @Override
     public int sizeof() { return SIZEOF; }
 
     /** @return the value of the {@code sentinel} field. */
-    @NativeType("char")
-    public byte sentinel() { return nsentinel(address()); }
+    public @NativeType("char") byte sentinel() { return nsentinel(address()); }
 
     /** Sets the specified value to the {@code sentinel} field. */
     public AIPropertyStore sentinel(@NativeType("char") byte value) { nsentinel(address(), value); return this; }
@@ -100,7 +99,7 @@ public class AIPropertyStore extends Struct<AIPropertyStore> implements NativeRe
 
     /** Returns a new {@code AIPropertyStore} instance allocated with {@link BufferUtils}. */
     public static AIPropertyStore create() {
-        ByteBuffer container = BufferUtils.createByteBuffer(SIZEOF);
+        var container = BufferUtils.createByteBuffer(SIZEOF);
         return new AIPropertyStore(memAddress(container), container);
     }
 
@@ -138,7 +137,7 @@ public class AIPropertyStore extends Struct<AIPropertyStore> implements NativeRe
      * @param capacity the buffer capacity
      */
     public static AIPropertyStore.Buffer create(int capacity) {
-        ByteBuffer container = __create(capacity, SIZEOF);
+        var container = __create(capacity, SIZEOF);
         return new Buffer(memAddress(container), container, -1, 0, capacity, capacity);
     }
 
@@ -197,7 +196,7 @@ public class AIPropertyStore extends Struct<AIPropertyStore> implements NativeRe
 
     // -----------------------------------
 
-    /** Unsafe version of {@link #sentinel}. */
+    /** Unsafe version of {@link #sentinel() sentinel}. */
     public static byte nsentinel(long struct) { return memGetByte(struct + AIPropertyStore.SENTINEL); }
 
     /** Unsafe version of {@link #sentinel(byte) sentinel}. */
@@ -247,8 +246,7 @@ public class AIPropertyStore extends Struct<AIPropertyStore> implements NativeRe
         }
 
         /** @return the value of the {@code sentinel} field. */
-        @NativeType("char")
-        public byte sentinel() { return AIPropertyStore.nsentinel(address()); }
+        public @NativeType("char") byte sentinel() { return AIPropertyStore.nsentinel(address()); }
 
         /** Sets the specified value to the {@code sentinel} field. */
         public AIPropertyStore.Buffer sentinel(@NativeType("char") byte value) { AIPropertyStore.nsentinel(address(), value); return this; }

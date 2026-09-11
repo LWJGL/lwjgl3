@@ -5,12 +5,22 @@
  */
 package org.lwjgl.vulkan;
 
-import org.lwjgl.system.*;
+import java.lang.foreign.*;
 
-import static org.lwjgl.system.Checks.*;
-import static org.lwjgl.system.JNI.*;
+import org.lwjgl.system.*;
+import org.lwjgl.system.ffm.*;
+
+import static org.lwjgl.system.ffm.FFM.*;
 
 public class KHRRayTracingMaintenance1 {
+
+    public static final Binding $ = ffmGenerate(Binding.class, VK.LIBRARY_CONFIG);
+
+    @FFMFunctionAddress
+    @FFMPrefix("vk")
+    public interface Binding {
+        void CmdTraceRaysIndirect2KHR(MemorySegment __functionAddress, @FFMPointer long commandBuffer, long indirectDeviceAddress);
+    }
 
     public static final int VK_KHR_RAY_TRACING_MAINTENANCE_1_SPEC_VERSION = 1;
 
@@ -36,11 +46,8 @@ public class KHRRayTracingMaintenance1 {
 
     /** {@code void vkCmdTraceRaysIndirect2KHR(VkCommandBuffer commandBuffer, VkDeviceAddress indirectDeviceAddress)} */
     public static void vkCmdTraceRaysIndirect2KHR(VkCommandBuffer commandBuffer, @NativeType("VkDeviceAddress") long indirectDeviceAddress) {
-        long __functionAddress = commandBuffer.getCapabilities().vkCmdTraceRaysIndirect2KHR;
-        if (CHECKS) {
-            check(__functionAddress);
-        }
-        callPJV(commandBuffer.address(), indirectDeviceAddress, __functionAddress);
+        var __functionAddress = commandBuffer.capabilities().vkCmdTraceRaysIndirect2KHR;
+        $.CmdTraceRaysIndirect2KHR(__functionAddress, commandBuffer.address(), indirectDeviceAddress);
     }
 
 }

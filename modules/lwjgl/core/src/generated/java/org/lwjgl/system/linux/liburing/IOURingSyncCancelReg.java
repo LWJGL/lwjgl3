@@ -11,12 +11,10 @@ import java.nio.*;
 
 import org.lwjgl.*;
 import org.lwjgl.system.*;
+import org.lwjgl.system.linux.*;
 
 import static org.lwjgl.system.Checks.*;
 import static org.lwjgl.system.MemoryUtil.*;
-import static org.lwjgl.system.MemoryStack.*;
-
-import org.lwjgl.system.linux.*;
 
 /**
  * <pre><code>
@@ -52,7 +50,7 @@ public class IOURingSyncCancelReg extends Struct<IOURingSyncCancelReg> implement
     static {
         KernelTimespec.createSafe(NULL);
 
-        Layout layout = __struct(
+        var layout = __struct(
             __member(8),
             __member(4),
             __member(4),
@@ -90,27 +88,23 @@ public class IOURingSyncCancelReg extends Struct<IOURingSyncCancelReg> implement
      * <p>The created instance holds a strong reference to the container object.</p>
      */
     public IOURingSyncCancelReg(ByteBuffer container) {
-        super(memAddress(container), __checkContainer(container, SIZEOF));
+        __checkContainer(container, SIZEOF);
+        super(memAddress(container), container);
     }
 
     @Override
     public int sizeof() { return SIZEOF; }
 
     /** @return the value of the {@code addr} field. */
-    @NativeType("__u64")
-    public long addr() { return naddr(address()); }
+    public @NativeType("__u64") long addr() { return naddr(address()); }
     /** @return the value of the {@code fd} field. */
-    @NativeType("__s32")
-    public int fd() { return nfd(address()); }
+    public @NativeType("__s32") int fd() { return nfd(address()); }
     /** @return the value of the {@code flags} field. */
-    @NativeType("__u32")
-    public int flags() { return nflags(address()); }
+    public @NativeType("__u32") int flags() { return nflags(address()); }
     /** @return a {@link KernelTimespec} view of the {@code timeout} field. */
-    @NativeType("struct __kernel_timespec")
-    public KernelTimespec timeout() { return ntimeout(address()); }
+    public @NativeType("struct __kernel_timespec") KernelTimespec timeout() { return ntimeout(address()); }
     /** @return the value of the {@code opcode} field. */
-    @NativeType("__u8")
-    public byte opcode() { return nopcode(address()); }
+    public @NativeType("__u8") byte opcode() { return nopcode(address()); }
 
     /** Sets the specified value to the {@code addr} field. */
     public IOURingSyncCancelReg addr(@NativeType("__u64") long value) { naddr(address(), value); return this; }
@@ -138,7 +132,6 @@ public class IOURingSyncCancelReg extends Struct<IOURingSyncCancelReg> implement
         flags(flags);
         timeout(timeout);
         opcode(opcode);
-
         return this;
     }
 
@@ -168,7 +161,7 @@ public class IOURingSyncCancelReg extends Struct<IOURingSyncCancelReg> implement
 
     /** Returns a new {@code IOURingSyncCancelReg} instance allocated with {@link BufferUtils}. */
     public static IOURingSyncCancelReg create() {
-        ByteBuffer container = BufferUtils.createByteBuffer(SIZEOF);
+        var container = BufferUtils.createByteBuffer(SIZEOF);
         return new IOURingSyncCancelReg(memAddress(container), container);
     }
 
@@ -206,7 +199,7 @@ public class IOURingSyncCancelReg extends Struct<IOURingSyncCancelReg> implement
      * @param capacity the buffer capacity
      */
     public static IOURingSyncCancelReg.Buffer create(int capacity) {
-        ByteBuffer container = __create(capacity, SIZEOF);
+        var container = __create(capacity, SIZEOF);
         return new Buffer(memAddress(container), container, -1, 0, capacity, capacity);
     }
 
@@ -265,24 +258,20 @@ public class IOURingSyncCancelReg extends Struct<IOURingSyncCancelReg> implement
 
     // -----------------------------------
 
-    /** Unsafe version of {@link #addr}. */
+    /** Unsafe version of {@link #addr() addr}. */
     public static long naddr(long struct) { return memGetLong(struct + IOURingSyncCancelReg.ADDR); }
-    /** Unsafe version of {@link #fd}. */
+    /** Unsafe version of {@link #fd() fd}. */
     public static int nfd(long struct) { return memGetInt(struct + IOURingSyncCancelReg.FD); }
-    /** Unsafe version of {@link #flags}. */
+    /** Unsafe version of {@link #flags() flags}. */
     public static int nflags(long struct) { return memGetInt(struct + IOURingSyncCancelReg.FLAGS); }
-    /** Unsafe version of {@link #timeout}. */
+    /** Unsafe version of {@link #timeout() timeout}. */
     public static KernelTimespec ntimeout(long struct) { return KernelTimespec.create(struct + IOURingSyncCancelReg.TIMEOUT); }
-    /** Unsafe version of {@link #opcode}. */
+    /** Unsafe version of {@link #opcode() opcode}. */
     public static byte nopcode(long struct) { return memGetByte(struct + IOURingSyncCancelReg.OPCODE); }
     static ByteBuffer npad(long struct) { return memByteBuffer(struct + IOURingSyncCancelReg.PAD, 7); }
-    static byte npad(long struct, int index) {
-        return memGetByte(struct + IOURingSyncCancelReg.PAD + check(index, 7) * 1);
-    }
+    static byte npad(long struct, int index) { return memGetByte(struct + IOURingSyncCancelReg.PAD + check(index, 7) * 1); }
     static LongBuffer npad2(long struct) { return memLongBuffer(struct + IOURingSyncCancelReg.PAD2, 3); }
-    static long npad2(long struct, int index) {
-        return memGetLong(struct + IOURingSyncCancelReg.PAD2 + check(index, 3) * 8);
-    }
+    static long npad2(long struct, int index) { return memGetLong(struct + IOURingSyncCancelReg.PAD2 + check(index, 3) * 8); }
 
     /** Unsafe version of {@link #addr(long) addr}. */
     public static void naddr(long struct, long value) { memPutLong(struct + IOURingSyncCancelReg.ADDR, value); }
@@ -295,19 +284,19 @@ public class IOURingSyncCancelReg extends Struct<IOURingSyncCancelReg> implement
     /** Unsafe version of {@link #opcode(byte) opcode}. */
     public static void nopcode(long struct, byte value) { memPutByte(struct + IOURingSyncCancelReg.OPCODE, value); }
     static void npad(long struct, ByteBuffer value) {
-        if (CHECKS) { checkGT(value, 7); }
+        if (CHECKS) {
+            checkGT(value, 7);
+        }
         memCopy(memAddress(value), struct + IOURingSyncCancelReg.PAD, value.remaining() * 1);
     }
-    static void npad(long struct, int index, byte value) {
-        memPutByte(struct + IOURingSyncCancelReg.PAD + check(index, 7) * 1, value);
-    }
+    static void npad(long struct, int index, byte value) { memPutByte(struct + IOURingSyncCancelReg.PAD + check(index, 7) * 1, value); }
     static void npad2(long struct, LongBuffer value) {
-        if (CHECKS) { checkGT(value, 3); }
+        if (CHECKS) {
+            checkGT(value, 3);
+        }
         memCopy(memAddress(value), struct + IOURingSyncCancelReg.PAD2, value.remaining() * 8);
     }
-    static void npad2(long struct, int index, long value) {
-        memPutLong(struct + IOURingSyncCancelReg.PAD2 + check(index, 3) * 8, value);
-    }
+    static void npad2(long struct, int index, long value) { memPutLong(struct + IOURingSyncCancelReg.PAD2 + check(index, 3) * 8, value); }
 
     // -----------------------------------
 
@@ -353,20 +342,15 @@ public class IOURingSyncCancelReg extends Struct<IOURingSyncCancelReg> implement
         }
 
         /** @return the value of the {@code addr} field. */
-        @NativeType("__u64")
-        public long addr() { return IOURingSyncCancelReg.naddr(address()); }
+        public @NativeType("__u64") long addr() { return IOURingSyncCancelReg.naddr(address()); }
         /** @return the value of the {@code fd} field. */
-        @NativeType("__s32")
-        public int fd() { return IOURingSyncCancelReg.nfd(address()); }
+        public @NativeType("__s32") int fd() { return IOURingSyncCancelReg.nfd(address()); }
         /** @return the value of the {@code flags} field. */
-        @NativeType("__u32")
-        public int flags() { return IOURingSyncCancelReg.nflags(address()); }
+        public @NativeType("__u32") int flags() { return IOURingSyncCancelReg.nflags(address()); }
         /** @return a {@link KernelTimespec} view of the {@code timeout} field. */
-        @NativeType("struct __kernel_timespec")
-        public KernelTimespec timeout() { return IOURingSyncCancelReg.ntimeout(address()); }
+        public @NativeType("struct __kernel_timespec") KernelTimespec timeout() { return IOURingSyncCancelReg.ntimeout(address()); }
         /** @return the value of the {@code opcode} field. */
-        @NativeType("__u8")
-        public byte opcode() { return IOURingSyncCancelReg.nopcode(address()); }
+        public @NativeType("__u8") byte opcode() { return IOURingSyncCancelReg.nopcode(address()); }
 
         /** Sets the specified value to the {@code addr} field. */
         public IOURingSyncCancelReg.Buffer addr(@NativeType("__u64") long value) { IOURingSyncCancelReg.naddr(address(), value); return this; }

@@ -13,7 +13,6 @@ import org.lwjgl.*;
 import org.lwjgl.system.*;
 
 import static org.lwjgl.system.MemoryUtil.*;
-import static org.lwjgl.system.MemoryStack.*;
 
 /**
  * <pre>{@code
@@ -38,7 +37,7 @@ public class XrEnvironmentRaycastFilterDistanceMETA extends Struct<XrEnvironment
         MAXDISTANCE;
 
     static {
-        Layout layout = __struct(
+        var layout = __struct(
             __member(4),
             __member(POINTER_SIZE),
             __member(4)
@@ -68,18 +67,17 @@ public class XrEnvironmentRaycastFilterDistanceMETA extends Struct<XrEnvironment
      * <p>The created instance holds a strong reference to the container object.</p>
      */
     public XrEnvironmentRaycastFilterDistanceMETA(ByteBuffer container) {
-        super(memAddress(container), __checkContainer(container, SIZEOF));
+        __checkContainer(container, SIZEOF);
+        super(memAddress(container), container);
     }
 
     @Override
     public int sizeof() { return SIZEOF; }
 
     /** @return the value of the {@code type} field. */
-    @NativeType("XrStructureType")
-    public int type() { return ntype(address()); }
+    public @NativeType("XrStructureType") int type() { return ntype(address()); }
     /** @return the value of the {@code next} field. */
-    @NativeType("void const *")
-    public long next() { return nnext(address()); }
+    public @NativeType("void const *") long next() { return nnext(address()); }
     /** @return the value of the {@code maxDistance} field. */
     public float maxDistance() { return nmaxDistance(address()); }
 
@@ -101,7 +99,6 @@ public class XrEnvironmentRaycastFilterDistanceMETA extends Struct<XrEnvironment
         type(type);
         next(next);
         maxDistance(maxDistance);
-
         return this;
     }
 
@@ -131,7 +128,7 @@ public class XrEnvironmentRaycastFilterDistanceMETA extends Struct<XrEnvironment
 
     /** Returns a new {@code XrEnvironmentRaycastFilterDistanceMETA} instance allocated with {@link BufferUtils}. */
     public static XrEnvironmentRaycastFilterDistanceMETA create() {
-        ByteBuffer container = BufferUtils.createByteBuffer(SIZEOF);
+        var container = BufferUtils.createByteBuffer(SIZEOF);
         return new XrEnvironmentRaycastFilterDistanceMETA(memAddress(container), container);
     }
 
@@ -174,7 +171,7 @@ public class XrEnvironmentRaycastFilterDistanceMETA extends Struct<XrEnvironment
      * @param capacity the buffer capacity
      */
     public static XrEnvironmentRaycastFilterDistanceMETA.Buffer create(int capacity) {
-        ByteBuffer container = __create(capacity, SIZEOF);
+        var container = __create(capacity, SIZEOF);
         return new Buffer(memAddress(container), container, -1, 0, capacity, capacity);
     }
 
@@ -238,11 +235,11 @@ public class XrEnvironmentRaycastFilterDistanceMETA extends Struct<XrEnvironment
 
     // -----------------------------------
 
-    /** Unsafe version of {@link #type}. */
+    /** Unsafe version of {@link #type() type}. */
     public static int ntype(long struct) { return memGetInt(struct + XrEnvironmentRaycastFilterDistanceMETA.TYPE); }
-    /** Unsafe version of {@link #next}. */
+    /** Unsafe version of {@link #next() next}. */
     public static long nnext(long struct) { return memGetAddress(struct + XrEnvironmentRaycastFilterDistanceMETA.NEXT); }
-    /** Unsafe version of {@link #maxDistance}. */
+    /** Unsafe version of {@link #maxDistance() maxDistance}. */
     public static float nmaxDistance(long struct) { return memGetFloat(struct + XrEnvironmentRaycastFilterDistanceMETA.MAXDISTANCE); }
 
     /** Unsafe version of {@link #type(int) type}. */
@@ -296,11 +293,9 @@ public class XrEnvironmentRaycastFilterDistanceMETA extends Struct<XrEnvironment
         }
 
         /** @return the value of the {@code type} field. */
-        @NativeType("XrStructureType")
-        public int type() { return XrEnvironmentRaycastFilterDistanceMETA.ntype(address()); }
+        public @NativeType("XrStructureType") int type() { return XrEnvironmentRaycastFilterDistanceMETA.ntype(address()); }
         /** @return the value of the {@code next} field. */
-        @NativeType("void const *")
-        public long next() { return XrEnvironmentRaycastFilterDistanceMETA.nnext(address()); }
+        public @NativeType("void const *") long next() { return XrEnvironmentRaycastFilterDistanceMETA.nnext(address()); }
         /** @return the value of the {@code maxDistance} field. */
         public float maxDistance() { return XrEnvironmentRaycastFilterDistanceMETA.nmaxDistance(address()); }
 

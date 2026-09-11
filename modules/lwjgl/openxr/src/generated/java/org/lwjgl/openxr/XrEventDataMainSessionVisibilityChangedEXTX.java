@@ -13,7 +13,6 @@ import org.lwjgl.*;
 import org.lwjgl.system.*;
 
 import static org.lwjgl.system.MemoryUtil.*;
-import static org.lwjgl.system.MemoryStack.*;
 
 /**
  * <pre>{@code
@@ -40,7 +39,7 @@ public class XrEventDataMainSessionVisibilityChangedEXTX extends Struct<XrEventD
         FLAGS;
 
     static {
-        Layout layout = __struct(
+        var layout = __struct(
             __member(4),
             __member(POINTER_SIZE),
             __member(4),
@@ -72,24 +71,21 @@ public class XrEventDataMainSessionVisibilityChangedEXTX extends Struct<XrEventD
      * <p>The created instance holds a strong reference to the container object.</p>
      */
     public XrEventDataMainSessionVisibilityChangedEXTX(ByteBuffer container) {
-        super(memAddress(container), __checkContainer(container, SIZEOF));
+        __checkContainer(container, SIZEOF);
+        super(memAddress(container), container);
     }
 
     @Override
     public int sizeof() { return SIZEOF; }
 
     /** @return the value of the {@code type} field. */
-    @NativeType("XrStructureType")
-    public int type() { return ntype(address()); }
+    public @NativeType("XrStructureType") int type() { return ntype(address()); }
     /** @return the value of the {@code next} field. */
-    @NativeType("void const *")
-    public long next() { return nnext(address()); }
+    public @NativeType("void const *") long next() { return nnext(address()); }
     /** @return the value of the {@code visible} field. */
-    @NativeType("XrBool32")
-    public boolean visible() { return nvisible(address()) != 0; }
+    public @NativeType("XrBool32") boolean visible() { return nvisible(address()) != 0; }
     /** @return the value of the {@code flags} field. */
-    @NativeType("XrOverlayMainSessionFlagsEXTX")
-    public long flags() { return nflags(address()); }
+    public @NativeType("XrOverlayMainSessionFlagsEXTX") long flags() { return nflags(address()); }
 
     /** Sets the specified value to the {@code type} field. */
     public XrEventDataMainSessionVisibilityChangedEXTX type(@NativeType("XrStructureType") int value) { ntype(address(), value); return this; }
@@ -105,7 +101,6 @@ public class XrEventDataMainSessionVisibilityChangedEXTX extends Struct<XrEventD
     ) {
         type(type);
         next(next);
-
         return this;
     }
 
@@ -135,7 +130,7 @@ public class XrEventDataMainSessionVisibilityChangedEXTX extends Struct<XrEventD
 
     /** Returns a new {@code XrEventDataMainSessionVisibilityChangedEXTX} instance allocated with {@link BufferUtils}. */
     public static XrEventDataMainSessionVisibilityChangedEXTX create() {
-        ByteBuffer container = BufferUtils.createByteBuffer(SIZEOF);
+        var container = BufferUtils.createByteBuffer(SIZEOF);
         return new XrEventDataMainSessionVisibilityChangedEXTX(memAddress(container), container);
     }
 
@@ -178,7 +173,7 @@ public class XrEventDataMainSessionVisibilityChangedEXTX extends Struct<XrEventD
      * @param capacity the buffer capacity
      */
     public static XrEventDataMainSessionVisibilityChangedEXTX.Buffer create(int capacity) {
-        ByteBuffer container = __create(capacity, SIZEOF);
+        var container = __create(capacity, SIZEOF);
         return new Buffer(memAddress(container), container, -1, 0, capacity, capacity);
     }
 
@@ -242,13 +237,13 @@ public class XrEventDataMainSessionVisibilityChangedEXTX extends Struct<XrEventD
 
     // -----------------------------------
 
-    /** Unsafe version of {@link #type}. */
+    /** Unsafe version of {@link #type() type}. */
     public static int ntype(long struct) { return memGetInt(struct + XrEventDataMainSessionVisibilityChangedEXTX.TYPE); }
-    /** Unsafe version of {@link #next}. */
+    /** Unsafe version of {@link #next() next}. */
     public static long nnext(long struct) { return memGetAddress(struct + XrEventDataMainSessionVisibilityChangedEXTX.NEXT); }
-    /** Unsafe version of {@link #visible}. */
+    /** Unsafe version of {@link #visible() visible}. */
     public static int nvisible(long struct) { return memGetInt(struct + XrEventDataMainSessionVisibilityChangedEXTX.VISIBLE); }
-    /** Unsafe version of {@link #flags}. */
+    /** Unsafe version of {@link #flags() flags}. */
     public static long nflags(long struct) { return memGetLong(struct + XrEventDataMainSessionVisibilityChangedEXTX.FLAGS); }
 
     /** Unsafe version of {@link #type(int) type}. */
@@ -300,17 +295,13 @@ public class XrEventDataMainSessionVisibilityChangedEXTX extends Struct<XrEventD
         }
 
         /** @return the value of the {@code type} field. */
-        @NativeType("XrStructureType")
-        public int type() { return XrEventDataMainSessionVisibilityChangedEXTX.ntype(address()); }
+        public @NativeType("XrStructureType") int type() { return XrEventDataMainSessionVisibilityChangedEXTX.ntype(address()); }
         /** @return the value of the {@code next} field. */
-        @NativeType("void const *")
-        public long next() { return XrEventDataMainSessionVisibilityChangedEXTX.nnext(address()); }
+        public @NativeType("void const *") long next() { return XrEventDataMainSessionVisibilityChangedEXTX.nnext(address()); }
         /** @return the value of the {@code visible} field. */
-        @NativeType("XrBool32")
-        public boolean visible() { return XrEventDataMainSessionVisibilityChangedEXTX.nvisible(address()) != 0; }
+        public @NativeType("XrBool32") boolean visible() { return XrEventDataMainSessionVisibilityChangedEXTX.nvisible(address()) != 0; }
         /** @return the value of the {@code flags} field. */
-        @NativeType("XrOverlayMainSessionFlagsEXTX")
-        public long flags() { return XrEventDataMainSessionVisibilityChangedEXTX.nflags(address()); }
+        public @NativeType("XrOverlayMainSessionFlagsEXTX") long flags() { return XrEventDataMainSessionVisibilityChangedEXTX.nflags(address()); }
 
         /** Sets the specified value to the {@code type} field. */
         public XrEventDataMainSessionVisibilityChangedEXTX.Buffer type(@NativeType("XrStructureType") int value) { XrEventDataMainSessionVisibilityChangedEXTX.ntype(address(), value); return this; }

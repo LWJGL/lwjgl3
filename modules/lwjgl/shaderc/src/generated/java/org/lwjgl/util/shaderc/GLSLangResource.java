@@ -13,7 +13,6 @@ import org.lwjgl.*;
 import org.lwjgl.system.*;
 
 import static org.lwjgl.system.MemoryUtil.*;
-import static org.lwjgl.system.MemoryStack.*;
 
 /**
  * <pre><code>
@@ -241,7 +240,7 @@ public class GLSLangResource extends Struct<GLSLangResource> implements NativeRe
     static {
         GLSLangLimits.createSafe(NULL);
 
-        Layout layout = __struct(
+        var layout = __struct(
             __member(4),
             __member(4),
             __member(4),
@@ -471,7 +470,8 @@ public class GLSLangResource extends Struct<GLSLangResource> implements NativeRe
      * <p>The created instance holds a strong reference to the container object.</p>
      */
     public GLSLangResource(ByteBuffer container) {
-        super(memAddress(container), __checkContainer(container, SIZEOF));
+        __checkContainer(container, SIZEOF);
+        super(memAddress(container), container);
     }
 
     @Override
@@ -682,8 +682,7 @@ public class GLSLangResource extends Struct<GLSLangResource> implements NativeRe
     /** @return the value of the {@code max_dual_source_draw_buffers_ext} field. */
     public int max_dual_source_draw_buffers_ext() { return nmax_dual_source_draw_buffers_ext(address()); }
     /** @return a {@link GLSLangLimits} view of the {@code limits} field. */
-    @NativeType("glslang_limits_t")
-    public GLSLangLimits limits() { return nlimits(address()); }
+    public @NativeType("glslang_limits_t") GLSLangLimits limits() { return nlimits(address()); }
 
     /** Sets the specified value to the {@code max_lights} field. */
     public GLSLangResource max_lights(int value) { nmax_lights(address(), value); return this; }
@@ -1103,7 +1102,6 @@ public class GLSLangResource extends Struct<GLSLangResource> implements NativeRe
         max_mesh_view_count_ext(max_mesh_view_count_ext);
         max_dual_source_draw_buffers_ext(max_dual_source_draw_buffers_ext);
         limits(limits);
-
         return this;
     }
 
@@ -1133,7 +1131,7 @@ public class GLSLangResource extends Struct<GLSLangResource> implements NativeRe
 
     /** Returns a new {@code GLSLangResource} instance allocated with {@link BufferUtils}. */
     public static GLSLangResource create() {
-        ByteBuffer container = BufferUtils.createByteBuffer(SIZEOF);
+        var container = BufferUtils.createByteBuffer(SIZEOF);
         return new GLSLangResource(memAddress(container), container);
     }
 
@@ -1171,7 +1169,7 @@ public class GLSLangResource extends Struct<GLSLangResource> implements NativeRe
      * @param capacity the buffer capacity
      */
     public static GLSLangResource.Buffer create(int capacity) {
-        ByteBuffer container = __create(capacity, SIZEOF);
+        var container = __create(capacity, SIZEOF);
         return new Buffer(memAddress(container), container, -1, 0, capacity, capacity);
     }
 
@@ -1230,211 +1228,211 @@ public class GLSLangResource extends Struct<GLSLangResource> implements NativeRe
 
     // -----------------------------------
 
-    /** Unsafe version of {@link #max_lights}. */
+    /** Unsafe version of {@link #max_lights() max_lights}. */
     public static int nmax_lights(long struct) { return memGetInt(struct + GLSLangResource.MAX_LIGHTS); }
-    /** Unsafe version of {@link #max_clip_planes}. */
+    /** Unsafe version of {@link #max_clip_planes() max_clip_planes}. */
     public static int nmax_clip_planes(long struct) { return memGetInt(struct + GLSLangResource.MAX_CLIP_PLANES); }
-    /** Unsafe version of {@link #max_texture_units}. */
+    /** Unsafe version of {@link #max_texture_units() max_texture_units}. */
     public static int nmax_texture_units(long struct) { return memGetInt(struct + GLSLangResource.MAX_TEXTURE_UNITS); }
-    /** Unsafe version of {@link #max_texture_coords}. */
+    /** Unsafe version of {@link #max_texture_coords() max_texture_coords}. */
     public static int nmax_texture_coords(long struct) { return memGetInt(struct + GLSLangResource.MAX_TEXTURE_COORDS); }
-    /** Unsafe version of {@link #max_vertex_attribs}. */
+    /** Unsafe version of {@link #max_vertex_attribs() max_vertex_attribs}. */
     public static int nmax_vertex_attribs(long struct) { return memGetInt(struct + GLSLangResource.MAX_VERTEX_ATTRIBS); }
-    /** Unsafe version of {@link #max_vertex_uniform_components}. */
+    /** Unsafe version of {@link #max_vertex_uniform_components() max_vertex_uniform_components}. */
     public static int nmax_vertex_uniform_components(long struct) { return memGetInt(struct + GLSLangResource.MAX_VERTEX_UNIFORM_COMPONENTS); }
-    /** Unsafe version of {@link #max_varying_floats}. */
+    /** Unsafe version of {@link #max_varying_floats() max_varying_floats}. */
     public static int nmax_varying_floats(long struct) { return memGetInt(struct + GLSLangResource.MAX_VARYING_FLOATS); }
-    /** Unsafe version of {@link #max_vertex_texture_image_units}. */
+    /** Unsafe version of {@link #max_vertex_texture_image_units() max_vertex_texture_image_units}. */
     public static int nmax_vertex_texture_image_units(long struct) { return memGetInt(struct + GLSLangResource.MAX_VERTEX_TEXTURE_IMAGE_UNITS); }
-    /** Unsafe version of {@link #max_combined_texture_image_units}. */
+    /** Unsafe version of {@link #max_combined_texture_image_units() max_combined_texture_image_units}. */
     public static int nmax_combined_texture_image_units(long struct) { return memGetInt(struct + GLSLangResource.MAX_COMBINED_TEXTURE_IMAGE_UNITS); }
-    /** Unsafe version of {@link #max_texture_image_units}. */
+    /** Unsafe version of {@link #max_texture_image_units() max_texture_image_units}. */
     public static int nmax_texture_image_units(long struct) { return memGetInt(struct + GLSLangResource.MAX_TEXTURE_IMAGE_UNITS); }
-    /** Unsafe version of {@link #max_fragment_uniform_components}. */
+    /** Unsafe version of {@link #max_fragment_uniform_components() max_fragment_uniform_components}. */
     public static int nmax_fragment_uniform_components(long struct) { return memGetInt(struct + GLSLangResource.MAX_FRAGMENT_UNIFORM_COMPONENTS); }
-    /** Unsafe version of {@link #max_draw_buffers}. */
+    /** Unsafe version of {@link #max_draw_buffers() max_draw_buffers}. */
     public static int nmax_draw_buffers(long struct) { return memGetInt(struct + GLSLangResource.MAX_DRAW_BUFFERS); }
-    /** Unsafe version of {@link #max_vertex_uniform_vectors}. */
+    /** Unsafe version of {@link #max_vertex_uniform_vectors() max_vertex_uniform_vectors}. */
     public static int nmax_vertex_uniform_vectors(long struct) { return memGetInt(struct + GLSLangResource.MAX_VERTEX_UNIFORM_VECTORS); }
-    /** Unsafe version of {@link #max_varying_vectors}. */
+    /** Unsafe version of {@link #max_varying_vectors() max_varying_vectors}. */
     public static int nmax_varying_vectors(long struct) { return memGetInt(struct + GLSLangResource.MAX_VARYING_VECTORS); }
-    /** Unsafe version of {@link #max_fragment_uniform_vectors}. */
+    /** Unsafe version of {@link #max_fragment_uniform_vectors() max_fragment_uniform_vectors}. */
     public static int nmax_fragment_uniform_vectors(long struct) { return memGetInt(struct + GLSLangResource.MAX_FRAGMENT_UNIFORM_VECTORS); }
-    /** Unsafe version of {@link #max_vertex_output_vectors}. */
+    /** Unsafe version of {@link #max_vertex_output_vectors() max_vertex_output_vectors}. */
     public static int nmax_vertex_output_vectors(long struct) { return memGetInt(struct + GLSLangResource.MAX_VERTEX_OUTPUT_VECTORS); }
-    /** Unsafe version of {@link #max_fragment_input_vectors}. */
+    /** Unsafe version of {@link #max_fragment_input_vectors() max_fragment_input_vectors}. */
     public static int nmax_fragment_input_vectors(long struct) { return memGetInt(struct + GLSLangResource.MAX_FRAGMENT_INPUT_VECTORS); }
-    /** Unsafe version of {@link #min_program_texel_offset}. */
+    /** Unsafe version of {@link #min_program_texel_offset() min_program_texel_offset}. */
     public static int nmin_program_texel_offset(long struct) { return memGetInt(struct + GLSLangResource.MIN_PROGRAM_TEXEL_OFFSET); }
-    /** Unsafe version of {@link #max_program_texel_offset}. */
+    /** Unsafe version of {@link #max_program_texel_offset() max_program_texel_offset}. */
     public static int nmax_program_texel_offset(long struct) { return memGetInt(struct + GLSLangResource.MAX_PROGRAM_TEXEL_OFFSET); }
-    /** Unsafe version of {@link #max_clip_distances}. */
+    /** Unsafe version of {@link #max_clip_distances() max_clip_distances}. */
     public static int nmax_clip_distances(long struct) { return memGetInt(struct + GLSLangResource.MAX_CLIP_DISTANCES); }
-    /** Unsafe version of {@link #max_compute_work_group_count_x}. */
+    /** Unsafe version of {@link #max_compute_work_group_count_x() max_compute_work_group_count_x}. */
     public static int nmax_compute_work_group_count_x(long struct) { return memGetInt(struct + GLSLangResource.MAX_COMPUTE_WORK_GROUP_COUNT_X); }
-    /** Unsafe version of {@link #max_compute_work_group_count_y}. */
+    /** Unsafe version of {@link #max_compute_work_group_count_y() max_compute_work_group_count_y}. */
     public static int nmax_compute_work_group_count_y(long struct) { return memGetInt(struct + GLSLangResource.MAX_COMPUTE_WORK_GROUP_COUNT_Y); }
-    /** Unsafe version of {@link #max_compute_work_group_count_z}. */
+    /** Unsafe version of {@link #max_compute_work_group_count_z() max_compute_work_group_count_z}. */
     public static int nmax_compute_work_group_count_z(long struct) { return memGetInt(struct + GLSLangResource.MAX_COMPUTE_WORK_GROUP_COUNT_Z); }
-    /** Unsafe version of {@link #max_compute_work_group_size_x}. */
+    /** Unsafe version of {@link #max_compute_work_group_size_x() max_compute_work_group_size_x}. */
     public static int nmax_compute_work_group_size_x(long struct) { return memGetInt(struct + GLSLangResource.MAX_COMPUTE_WORK_GROUP_SIZE_X); }
-    /** Unsafe version of {@link #max_compute_work_group_size_y}. */
+    /** Unsafe version of {@link #max_compute_work_group_size_y() max_compute_work_group_size_y}. */
     public static int nmax_compute_work_group_size_y(long struct) { return memGetInt(struct + GLSLangResource.MAX_COMPUTE_WORK_GROUP_SIZE_Y); }
-    /** Unsafe version of {@link #max_compute_work_group_size_z}. */
+    /** Unsafe version of {@link #max_compute_work_group_size_z() max_compute_work_group_size_z}. */
     public static int nmax_compute_work_group_size_z(long struct) { return memGetInt(struct + GLSLangResource.MAX_COMPUTE_WORK_GROUP_SIZE_Z); }
-    /** Unsafe version of {@link #max_compute_uniform_components}. */
+    /** Unsafe version of {@link #max_compute_uniform_components() max_compute_uniform_components}. */
     public static int nmax_compute_uniform_components(long struct) { return memGetInt(struct + GLSLangResource.MAX_COMPUTE_UNIFORM_COMPONENTS); }
-    /** Unsafe version of {@link #max_compute_texture_image_units}. */
+    /** Unsafe version of {@link #max_compute_texture_image_units() max_compute_texture_image_units}. */
     public static int nmax_compute_texture_image_units(long struct) { return memGetInt(struct + GLSLangResource.MAX_COMPUTE_TEXTURE_IMAGE_UNITS); }
-    /** Unsafe version of {@link #max_compute_image_uniforms}. */
+    /** Unsafe version of {@link #max_compute_image_uniforms() max_compute_image_uniforms}. */
     public static int nmax_compute_image_uniforms(long struct) { return memGetInt(struct + GLSLangResource.MAX_COMPUTE_IMAGE_UNIFORMS); }
-    /** Unsafe version of {@link #max_compute_atomic_counters}. */
+    /** Unsafe version of {@link #max_compute_atomic_counters() max_compute_atomic_counters}. */
     public static int nmax_compute_atomic_counters(long struct) { return memGetInt(struct + GLSLangResource.MAX_COMPUTE_ATOMIC_COUNTERS); }
-    /** Unsafe version of {@link #max_compute_atomic_counter_buffers}. */
+    /** Unsafe version of {@link #max_compute_atomic_counter_buffers() max_compute_atomic_counter_buffers}. */
     public static int nmax_compute_atomic_counter_buffers(long struct) { return memGetInt(struct + GLSLangResource.MAX_COMPUTE_ATOMIC_COUNTER_BUFFERS); }
-    /** Unsafe version of {@link #max_varying_components}. */
+    /** Unsafe version of {@link #max_varying_components() max_varying_components}. */
     public static int nmax_varying_components(long struct) { return memGetInt(struct + GLSLangResource.MAX_VARYING_COMPONENTS); }
-    /** Unsafe version of {@link #max_vertex_output_components}. */
+    /** Unsafe version of {@link #max_vertex_output_components() max_vertex_output_components}. */
     public static int nmax_vertex_output_components(long struct) { return memGetInt(struct + GLSLangResource.MAX_VERTEX_OUTPUT_COMPONENTS); }
-    /** Unsafe version of {@link #max_geometry_input_components}. */
+    /** Unsafe version of {@link #max_geometry_input_components() max_geometry_input_components}. */
     public static int nmax_geometry_input_components(long struct) { return memGetInt(struct + GLSLangResource.MAX_GEOMETRY_INPUT_COMPONENTS); }
-    /** Unsafe version of {@link #max_geometry_output_components}. */
+    /** Unsafe version of {@link #max_geometry_output_components() max_geometry_output_components}. */
     public static int nmax_geometry_output_components(long struct) { return memGetInt(struct + GLSLangResource.MAX_GEOMETRY_OUTPUT_COMPONENTS); }
-    /** Unsafe version of {@link #max_fragment_input_components}. */
+    /** Unsafe version of {@link #max_fragment_input_components() max_fragment_input_components}. */
     public static int nmax_fragment_input_components(long struct) { return memGetInt(struct + GLSLangResource.MAX_FRAGMENT_INPUT_COMPONENTS); }
-    /** Unsafe version of {@link #max_image_units}. */
+    /** Unsafe version of {@link #max_image_units() max_image_units}. */
     public static int nmax_image_units(long struct) { return memGetInt(struct + GLSLangResource.MAX_IMAGE_UNITS); }
-    /** Unsafe version of {@link #max_combined_image_units_and_fragment_outputs}. */
+    /** Unsafe version of {@link #max_combined_image_units_and_fragment_outputs() max_combined_image_units_and_fragment_outputs}. */
     public static int nmax_combined_image_units_and_fragment_outputs(long struct) { return memGetInt(struct + GLSLangResource.MAX_COMBINED_IMAGE_UNITS_AND_FRAGMENT_OUTPUTS); }
-    /** Unsafe version of {@link #max_combined_shader_output_resources}. */
+    /** Unsafe version of {@link #max_combined_shader_output_resources() max_combined_shader_output_resources}. */
     public static int nmax_combined_shader_output_resources(long struct) { return memGetInt(struct + GLSLangResource.MAX_COMBINED_SHADER_OUTPUT_RESOURCES); }
-    /** Unsafe version of {@link #max_image_samples}. */
+    /** Unsafe version of {@link #max_image_samples() max_image_samples}. */
     public static int nmax_image_samples(long struct) { return memGetInt(struct + GLSLangResource.MAX_IMAGE_SAMPLES); }
-    /** Unsafe version of {@link #max_vertex_image_uniforms}. */
+    /** Unsafe version of {@link #max_vertex_image_uniforms() max_vertex_image_uniforms}. */
     public static int nmax_vertex_image_uniforms(long struct) { return memGetInt(struct + GLSLangResource.MAX_VERTEX_IMAGE_UNIFORMS); }
-    /** Unsafe version of {@link #max_tess_control_image_uniforms}. */
+    /** Unsafe version of {@link #max_tess_control_image_uniforms() max_tess_control_image_uniforms}. */
     public static int nmax_tess_control_image_uniforms(long struct) { return memGetInt(struct + GLSLangResource.MAX_TESS_CONTROL_IMAGE_UNIFORMS); }
-    /** Unsafe version of {@link #max_tess_evaluation_image_uniforms}. */
+    /** Unsafe version of {@link #max_tess_evaluation_image_uniforms() max_tess_evaluation_image_uniforms}. */
     public static int nmax_tess_evaluation_image_uniforms(long struct) { return memGetInt(struct + GLSLangResource.MAX_TESS_EVALUATION_IMAGE_UNIFORMS); }
-    /** Unsafe version of {@link #max_geometry_image_uniforms}. */
+    /** Unsafe version of {@link #max_geometry_image_uniforms() max_geometry_image_uniforms}. */
     public static int nmax_geometry_image_uniforms(long struct) { return memGetInt(struct + GLSLangResource.MAX_GEOMETRY_IMAGE_UNIFORMS); }
-    /** Unsafe version of {@link #max_fragment_image_uniforms}. */
+    /** Unsafe version of {@link #max_fragment_image_uniforms() max_fragment_image_uniforms}. */
     public static int nmax_fragment_image_uniforms(long struct) { return memGetInt(struct + GLSLangResource.MAX_FRAGMENT_IMAGE_UNIFORMS); }
-    /** Unsafe version of {@link #max_combined_image_uniforms}. */
+    /** Unsafe version of {@link #max_combined_image_uniforms() max_combined_image_uniforms}. */
     public static int nmax_combined_image_uniforms(long struct) { return memGetInt(struct + GLSLangResource.MAX_COMBINED_IMAGE_UNIFORMS); }
-    /** Unsafe version of {@link #max_geometry_texture_image_units}. */
+    /** Unsafe version of {@link #max_geometry_texture_image_units() max_geometry_texture_image_units}. */
     public static int nmax_geometry_texture_image_units(long struct) { return memGetInt(struct + GLSLangResource.MAX_GEOMETRY_TEXTURE_IMAGE_UNITS); }
-    /** Unsafe version of {@link #max_geometry_output_vertices}. */
+    /** Unsafe version of {@link #max_geometry_output_vertices() max_geometry_output_vertices}. */
     public static int nmax_geometry_output_vertices(long struct) { return memGetInt(struct + GLSLangResource.MAX_GEOMETRY_OUTPUT_VERTICES); }
-    /** Unsafe version of {@link #max_geometry_total_output_components}. */
+    /** Unsafe version of {@link #max_geometry_total_output_components() max_geometry_total_output_components}. */
     public static int nmax_geometry_total_output_components(long struct) { return memGetInt(struct + GLSLangResource.MAX_GEOMETRY_TOTAL_OUTPUT_COMPONENTS); }
-    /** Unsafe version of {@link #max_geometry_uniform_components}. */
+    /** Unsafe version of {@link #max_geometry_uniform_components() max_geometry_uniform_components}. */
     public static int nmax_geometry_uniform_components(long struct) { return memGetInt(struct + GLSLangResource.MAX_GEOMETRY_UNIFORM_COMPONENTS); }
-    /** Unsafe version of {@link #max_geometry_varying_components}. */
+    /** Unsafe version of {@link #max_geometry_varying_components() max_geometry_varying_components}. */
     public static int nmax_geometry_varying_components(long struct) { return memGetInt(struct + GLSLangResource.MAX_GEOMETRY_VARYING_COMPONENTS); }
-    /** Unsafe version of {@link #max_tess_control_input_components}. */
+    /** Unsafe version of {@link #max_tess_control_input_components() max_tess_control_input_components}. */
     public static int nmax_tess_control_input_components(long struct) { return memGetInt(struct + GLSLangResource.MAX_TESS_CONTROL_INPUT_COMPONENTS); }
-    /** Unsafe version of {@link #max_tess_control_output_components}. */
+    /** Unsafe version of {@link #max_tess_control_output_components() max_tess_control_output_components}. */
     public static int nmax_tess_control_output_components(long struct) { return memGetInt(struct + GLSLangResource.MAX_TESS_CONTROL_OUTPUT_COMPONENTS); }
-    /** Unsafe version of {@link #max_tess_control_texture_image_units}. */
+    /** Unsafe version of {@link #max_tess_control_texture_image_units() max_tess_control_texture_image_units}. */
     public static int nmax_tess_control_texture_image_units(long struct) { return memGetInt(struct + GLSLangResource.MAX_TESS_CONTROL_TEXTURE_IMAGE_UNITS); }
-    /** Unsafe version of {@link #max_tess_control_uniform_components}. */
+    /** Unsafe version of {@link #max_tess_control_uniform_components() max_tess_control_uniform_components}. */
     public static int nmax_tess_control_uniform_components(long struct) { return memGetInt(struct + GLSLangResource.MAX_TESS_CONTROL_UNIFORM_COMPONENTS); }
-    /** Unsafe version of {@link #max_tess_control_total_output_components}. */
+    /** Unsafe version of {@link #max_tess_control_total_output_components() max_tess_control_total_output_components}. */
     public static int nmax_tess_control_total_output_components(long struct) { return memGetInt(struct + GLSLangResource.MAX_TESS_CONTROL_TOTAL_OUTPUT_COMPONENTS); }
-    /** Unsafe version of {@link #max_tess_evaluation_input_components}. */
+    /** Unsafe version of {@link #max_tess_evaluation_input_components() max_tess_evaluation_input_components}. */
     public static int nmax_tess_evaluation_input_components(long struct) { return memGetInt(struct + GLSLangResource.MAX_TESS_EVALUATION_INPUT_COMPONENTS); }
-    /** Unsafe version of {@link #max_tess_evaluation_output_components}. */
+    /** Unsafe version of {@link #max_tess_evaluation_output_components() max_tess_evaluation_output_components}. */
     public static int nmax_tess_evaluation_output_components(long struct) { return memGetInt(struct + GLSLangResource.MAX_TESS_EVALUATION_OUTPUT_COMPONENTS); }
-    /** Unsafe version of {@link #max_tess_evaluation_texture_image_units}. */
+    /** Unsafe version of {@link #max_tess_evaluation_texture_image_units() max_tess_evaluation_texture_image_units}. */
     public static int nmax_tess_evaluation_texture_image_units(long struct) { return memGetInt(struct + GLSLangResource.MAX_TESS_EVALUATION_TEXTURE_IMAGE_UNITS); }
-    /** Unsafe version of {@link #max_tess_evaluation_uniform_components}. */
+    /** Unsafe version of {@link #max_tess_evaluation_uniform_components() max_tess_evaluation_uniform_components}. */
     public static int nmax_tess_evaluation_uniform_components(long struct) { return memGetInt(struct + GLSLangResource.MAX_TESS_EVALUATION_UNIFORM_COMPONENTS); }
-    /** Unsafe version of {@link #max_tess_patch_components}. */
+    /** Unsafe version of {@link #max_tess_patch_components() max_tess_patch_components}. */
     public static int nmax_tess_patch_components(long struct) { return memGetInt(struct + GLSLangResource.MAX_TESS_PATCH_COMPONENTS); }
-    /** Unsafe version of {@link #max_patch_vertices}. */
+    /** Unsafe version of {@link #max_patch_vertices() max_patch_vertices}. */
     public static int nmax_patch_vertices(long struct) { return memGetInt(struct + GLSLangResource.MAX_PATCH_VERTICES); }
-    /** Unsafe version of {@link #max_tess_gen_level}. */
+    /** Unsafe version of {@link #max_tess_gen_level() max_tess_gen_level}. */
     public static int nmax_tess_gen_level(long struct) { return memGetInt(struct + GLSLangResource.MAX_TESS_GEN_LEVEL); }
-    /** Unsafe version of {@link #max_viewports}. */
+    /** Unsafe version of {@link #max_viewports() max_viewports}. */
     public static int nmax_viewports(long struct) { return memGetInt(struct + GLSLangResource.MAX_VIEWPORTS); }
-    /** Unsafe version of {@link #max_vertex_atomic_counters}. */
+    /** Unsafe version of {@link #max_vertex_atomic_counters() max_vertex_atomic_counters}. */
     public static int nmax_vertex_atomic_counters(long struct) { return memGetInt(struct + GLSLangResource.MAX_VERTEX_ATOMIC_COUNTERS); }
-    /** Unsafe version of {@link #max_tess_control_atomic_counters}. */
+    /** Unsafe version of {@link #max_tess_control_atomic_counters() max_tess_control_atomic_counters}. */
     public static int nmax_tess_control_atomic_counters(long struct) { return memGetInt(struct + GLSLangResource.MAX_TESS_CONTROL_ATOMIC_COUNTERS); }
-    /** Unsafe version of {@link #max_tess_evaluation_atomic_counters}. */
+    /** Unsafe version of {@link #max_tess_evaluation_atomic_counters() max_tess_evaluation_atomic_counters}. */
     public static int nmax_tess_evaluation_atomic_counters(long struct) { return memGetInt(struct + GLSLangResource.MAX_TESS_EVALUATION_ATOMIC_COUNTERS); }
-    /** Unsafe version of {@link #max_geometry_atomic_counters}. */
+    /** Unsafe version of {@link #max_geometry_atomic_counters() max_geometry_atomic_counters}. */
     public static int nmax_geometry_atomic_counters(long struct) { return memGetInt(struct + GLSLangResource.MAX_GEOMETRY_ATOMIC_COUNTERS); }
-    /** Unsafe version of {@link #max_fragment_atomic_counters}. */
+    /** Unsafe version of {@link #max_fragment_atomic_counters() max_fragment_atomic_counters}. */
     public static int nmax_fragment_atomic_counters(long struct) { return memGetInt(struct + GLSLangResource.MAX_FRAGMENT_ATOMIC_COUNTERS); }
-    /** Unsafe version of {@link #max_combined_atomic_counters}. */
+    /** Unsafe version of {@link #max_combined_atomic_counters() max_combined_atomic_counters}. */
     public static int nmax_combined_atomic_counters(long struct) { return memGetInt(struct + GLSLangResource.MAX_COMBINED_ATOMIC_COUNTERS); }
-    /** Unsafe version of {@link #max_atomic_counter_bindings}. */
+    /** Unsafe version of {@link #max_atomic_counter_bindings() max_atomic_counter_bindings}. */
     public static int nmax_atomic_counter_bindings(long struct) { return memGetInt(struct + GLSLangResource.MAX_ATOMIC_COUNTER_BINDINGS); }
-    /** Unsafe version of {@link #max_vertex_atomic_counter_buffers}. */
+    /** Unsafe version of {@link #max_vertex_atomic_counter_buffers() max_vertex_atomic_counter_buffers}. */
     public static int nmax_vertex_atomic_counter_buffers(long struct) { return memGetInt(struct + GLSLangResource.MAX_VERTEX_ATOMIC_COUNTER_BUFFERS); }
-    /** Unsafe version of {@link #max_tess_control_atomic_counter_buffers}. */
+    /** Unsafe version of {@link #max_tess_control_atomic_counter_buffers() max_tess_control_atomic_counter_buffers}. */
     public static int nmax_tess_control_atomic_counter_buffers(long struct) { return memGetInt(struct + GLSLangResource.MAX_TESS_CONTROL_ATOMIC_COUNTER_BUFFERS); }
-    /** Unsafe version of {@link #max_tess_evaluation_atomic_counter_buffers}. */
+    /** Unsafe version of {@link #max_tess_evaluation_atomic_counter_buffers() max_tess_evaluation_atomic_counter_buffers}. */
     public static int nmax_tess_evaluation_atomic_counter_buffers(long struct) { return memGetInt(struct + GLSLangResource.MAX_TESS_EVALUATION_ATOMIC_COUNTER_BUFFERS); }
-    /** Unsafe version of {@link #max_geometry_atomic_counter_buffers}. */
+    /** Unsafe version of {@link #max_geometry_atomic_counter_buffers() max_geometry_atomic_counter_buffers}. */
     public static int nmax_geometry_atomic_counter_buffers(long struct) { return memGetInt(struct + GLSLangResource.MAX_GEOMETRY_ATOMIC_COUNTER_BUFFERS); }
-    /** Unsafe version of {@link #max_fragment_atomic_counter_buffers}. */
+    /** Unsafe version of {@link #max_fragment_atomic_counter_buffers() max_fragment_atomic_counter_buffers}. */
     public static int nmax_fragment_atomic_counter_buffers(long struct) { return memGetInt(struct + GLSLangResource.MAX_FRAGMENT_ATOMIC_COUNTER_BUFFERS); }
-    /** Unsafe version of {@link #max_combined_atomic_counter_buffers}. */
+    /** Unsafe version of {@link #max_combined_atomic_counter_buffers() max_combined_atomic_counter_buffers}. */
     public static int nmax_combined_atomic_counter_buffers(long struct) { return memGetInt(struct + GLSLangResource.MAX_COMBINED_ATOMIC_COUNTER_BUFFERS); }
-    /** Unsafe version of {@link #max_atomic_counter_buffer_size}. */
+    /** Unsafe version of {@link #max_atomic_counter_buffer_size() max_atomic_counter_buffer_size}. */
     public static int nmax_atomic_counter_buffer_size(long struct) { return memGetInt(struct + GLSLangResource.MAX_ATOMIC_COUNTER_BUFFER_SIZE); }
-    /** Unsafe version of {@link #max_transform_feedback_buffers}. */
+    /** Unsafe version of {@link #max_transform_feedback_buffers() max_transform_feedback_buffers}. */
     public static int nmax_transform_feedback_buffers(long struct) { return memGetInt(struct + GLSLangResource.MAX_TRANSFORM_FEEDBACK_BUFFERS); }
-    /** Unsafe version of {@link #max_transform_feedback_interleaved_components}. */
+    /** Unsafe version of {@link #max_transform_feedback_interleaved_components() max_transform_feedback_interleaved_components}. */
     public static int nmax_transform_feedback_interleaved_components(long struct) { return memGetInt(struct + GLSLangResource.MAX_TRANSFORM_FEEDBACK_INTERLEAVED_COMPONENTS); }
-    /** Unsafe version of {@link #max_cull_distances}. */
+    /** Unsafe version of {@link #max_cull_distances() max_cull_distances}. */
     public static int nmax_cull_distances(long struct) { return memGetInt(struct + GLSLangResource.MAX_CULL_DISTANCES); }
-    /** Unsafe version of {@link #max_combined_clip_and_cull_distances}. */
+    /** Unsafe version of {@link #max_combined_clip_and_cull_distances() max_combined_clip_and_cull_distances}. */
     public static int nmax_combined_clip_and_cull_distances(long struct) { return memGetInt(struct + GLSLangResource.MAX_COMBINED_CLIP_AND_CULL_DISTANCES); }
-    /** Unsafe version of {@link #max_samples}. */
+    /** Unsafe version of {@link #max_samples() max_samples}. */
     public static int nmax_samples(long struct) { return memGetInt(struct + GLSLangResource.MAX_SAMPLES); }
-    /** Unsafe version of {@link #max_mesh_output_vertices_nv}. */
+    /** Unsafe version of {@link #max_mesh_output_vertices_nv() max_mesh_output_vertices_nv}. */
     public static int nmax_mesh_output_vertices_nv(long struct) { return memGetInt(struct + GLSLangResource.MAX_MESH_OUTPUT_VERTICES_NV); }
-    /** Unsafe version of {@link #max_mesh_output_primitives_nv}. */
+    /** Unsafe version of {@link #max_mesh_output_primitives_nv() max_mesh_output_primitives_nv}. */
     public static int nmax_mesh_output_primitives_nv(long struct) { return memGetInt(struct + GLSLangResource.MAX_MESH_OUTPUT_PRIMITIVES_NV); }
-    /** Unsafe version of {@link #max_mesh_work_group_size_x_nv}. */
+    /** Unsafe version of {@link #max_mesh_work_group_size_x_nv() max_mesh_work_group_size_x_nv}. */
     public static int nmax_mesh_work_group_size_x_nv(long struct) { return memGetInt(struct + GLSLangResource.MAX_MESH_WORK_GROUP_SIZE_X_NV); }
-    /** Unsafe version of {@link #max_mesh_work_group_size_y_nv}. */
+    /** Unsafe version of {@link #max_mesh_work_group_size_y_nv() max_mesh_work_group_size_y_nv}. */
     public static int nmax_mesh_work_group_size_y_nv(long struct) { return memGetInt(struct + GLSLangResource.MAX_MESH_WORK_GROUP_SIZE_Y_NV); }
-    /** Unsafe version of {@link #max_mesh_work_group_size_z_nv}. */
+    /** Unsafe version of {@link #max_mesh_work_group_size_z_nv() max_mesh_work_group_size_z_nv}. */
     public static int nmax_mesh_work_group_size_z_nv(long struct) { return memGetInt(struct + GLSLangResource.MAX_MESH_WORK_GROUP_SIZE_Z_NV); }
-    /** Unsafe version of {@link #max_task_work_group_size_x_nv}. */
+    /** Unsafe version of {@link #max_task_work_group_size_x_nv() max_task_work_group_size_x_nv}. */
     public static int nmax_task_work_group_size_x_nv(long struct) { return memGetInt(struct + GLSLangResource.MAX_TASK_WORK_GROUP_SIZE_X_NV); }
-    /** Unsafe version of {@link #max_task_work_group_size_y_nv}. */
+    /** Unsafe version of {@link #max_task_work_group_size_y_nv() max_task_work_group_size_y_nv}. */
     public static int nmax_task_work_group_size_y_nv(long struct) { return memGetInt(struct + GLSLangResource.MAX_TASK_WORK_GROUP_SIZE_Y_NV); }
-    /** Unsafe version of {@link #max_task_work_group_size_z_nv}. */
+    /** Unsafe version of {@link #max_task_work_group_size_z_nv() max_task_work_group_size_z_nv}. */
     public static int nmax_task_work_group_size_z_nv(long struct) { return memGetInt(struct + GLSLangResource.MAX_TASK_WORK_GROUP_SIZE_Z_NV); }
-    /** Unsafe version of {@link #max_mesh_view_count_nv}. */
+    /** Unsafe version of {@link #max_mesh_view_count_nv() max_mesh_view_count_nv}. */
     public static int nmax_mesh_view_count_nv(long struct) { return memGetInt(struct + GLSLangResource.MAX_MESH_VIEW_COUNT_NV); }
-    /** Unsafe version of {@link #max_mesh_output_vertices_ext}. */
+    /** Unsafe version of {@link #max_mesh_output_vertices_ext() max_mesh_output_vertices_ext}. */
     public static int nmax_mesh_output_vertices_ext(long struct) { return memGetInt(struct + GLSLangResource.MAX_MESH_OUTPUT_VERTICES_EXT); }
-    /** Unsafe version of {@link #max_mesh_output_primitives_ext}. */
+    /** Unsafe version of {@link #max_mesh_output_primitives_ext() max_mesh_output_primitives_ext}. */
     public static int nmax_mesh_output_primitives_ext(long struct) { return memGetInt(struct + GLSLangResource.MAX_MESH_OUTPUT_PRIMITIVES_EXT); }
-    /** Unsafe version of {@link #max_mesh_work_group_size_x_ext}. */
+    /** Unsafe version of {@link #max_mesh_work_group_size_x_ext() max_mesh_work_group_size_x_ext}. */
     public static int nmax_mesh_work_group_size_x_ext(long struct) { return memGetInt(struct + GLSLangResource.MAX_MESH_WORK_GROUP_SIZE_X_EXT); }
-    /** Unsafe version of {@link #max_mesh_work_group_size_y_ext}. */
+    /** Unsafe version of {@link #max_mesh_work_group_size_y_ext() max_mesh_work_group_size_y_ext}. */
     public static int nmax_mesh_work_group_size_y_ext(long struct) { return memGetInt(struct + GLSLangResource.MAX_MESH_WORK_GROUP_SIZE_Y_EXT); }
-    /** Unsafe version of {@link #max_mesh_work_group_size_z_ext}. */
+    /** Unsafe version of {@link #max_mesh_work_group_size_z_ext() max_mesh_work_group_size_z_ext}. */
     public static int nmax_mesh_work_group_size_z_ext(long struct) { return memGetInt(struct + GLSLangResource.MAX_MESH_WORK_GROUP_SIZE_Z_EXT); }
-    /** Unsafe version of {@link #max_task_work_group_size_x_ext}. */
+    /** Unsafe version of {@link #max_task_work_group_size_x_ext() max_task_work_group_size_x_ext}. */
     public static int nmax_task_work_group_size_x_ext(long struct) { return memGetInt(struct + GLSLangResource.MAX_TASK_WORK_GROUP_SIZE_X_EXT); }
-    /** Unsafe version of {@link #max_task_work_group_size_y_ext}. */
+    /** Unsafe version of {@link #max_task_work_group_size_y_ext() max_task_work_group_size_y_ext}. */
     public static int nmax_task_work_group_size_y_ext(long struct) { return memGetInt(struct + GLSLangResource.MAX_TASK_WORK_GROUP_SIZE_Y_EXT); }
-    /** Unsafe version of {@link #max_task_work_group_size_z_ext}. */
+    /** Unsafe version of {@link #max_task_work_group_size_z_ext() max_task_work_group_size_z_ext}. */
     public static int nmax_task_work_group_size_z_ext(long struct) { return memGetInt(struct + GLSLangResource.MAX_TASK_WORK_GROUP_SIZE_Z_EXT); }
-    /** Unsafe version of {@link #max_mesh_view_count_ext}. */
+    /** Unsafe version of {@link #max_mesh_view_count_ext() max_mesh_view_count_ext}. */
     public static int nmax_mesh_view_count_ext(long struct) { return memGetInt(struct + GLSLangResource.MAX_MESH_VIEW_COUNT_EXT); }
-    /** Unsafe version of {@link #max_dual_source_draw_buffers_ext}. */
+    /** Unsafe version of {@link #max_dual_source_draw_buffers_ext() max_dual_source_draw_buffers_ext}. */
     public static int nmax_dual_source_draw_buffers_ext(long struct) { return memGetInt(struct + GLSLangResource.MAX_DUAL_SOURCE_DRAW_BUFFERS_EXT); }
-    /** Unsafe version of {@link #limits}. */
+    /** Unsafe version of {@link #limits() limits}. */
     public static GLSLangLimits nlimits(long struct) { return GLSLangLimits.create(struct + GLSLangResource.LIMITS); }
 
     /** Unsafe version of {@link #max_lights(int) max_lights}. */
@@ -1892,8 +1890,7 @@ public class GLSLangResource extends Struct<GLSLangResource> implements NativeRe
         /** @return the value of the {@code max_dual_source_draw_buffers_ext} field. */
         public int max_dual_source_draw_buffers_ext() { return GLSLangResource.nmax_dual_source_draw_buffers_ext(address()); }
         /** @return a {@link GLSLangLimits} view of the {@code limits} field. */
-        @NativeType("glslang_limits_t")
-        public GLSLangLimits limits() { return GLSLangResource.nlimits(address()); }
+        public @NativeType("glslang_limits_t") GLSLangLimits limits() { return GLSLangResource.nlimits(address()); }
 
         /** Sets the specified value to the {@code max_lights} field. */
         public GLSLangResource.Buffer max_lights(int value) { GLSLangResource.nmax_lights(address(), value); return this; }

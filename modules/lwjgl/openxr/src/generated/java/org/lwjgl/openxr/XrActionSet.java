@@ -5,25 +5,20 @@
  */
 package org.lwjgl.openxr;
 
-/** Wraps an {@code XrActionSet} handle. */
-public class XrActionSet extends DispatchableHandle {
+/**
+ * Wraps an {@code XrActionSet} handle.
+ *
+ * @param address  the native {@code XrActionSet} handle
+ * @param instance the {@code XrInstance} from which {@code address} was created
+ */
+public record XrActionSet(
+    long address,
+    XrInstance instance
+) implements DispatchableHandle {
 
-    private final XrInstance instance;
-
-    /**
-     * Creates an {@code XrActionSet} using the specified native handle and {@code XrInstance}.
-     *
-     * @param handle   the native {@code XrActionSet} handle
-     * @param instance the {@code XrInstance} from which {@code handle} was created
-     */
-    public XrActionSet(long handle, XrInstance instance) {
-        super(handle, instance.getCapabilities());
-        this.instance = instance;
-    }
-
-    /** Returns the {@code XrInstance} from which this handle was created. */
-    public XrInstance getInstance() {
-        return instance;
+    @Override
+    public XRCapabilities capabilities() {
+        return instance.capabilities();
     }
 
 }

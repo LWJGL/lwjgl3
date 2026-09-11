@@ -13,7 +13,6 @@ import org.lwjgl.*;
 import org.lwjgl.system.*;
 
 import static org.lwjgl.system.MemoryUtil.*;
-import static org.lwjgl.system.MemoryStack.*;
 
 /**
  * <pre><code>
@@ -40,7 +39,7 @@ public class XrBodySkeletonJointFB extends Struct<XrBodySkeletonJointFB> impleme
     static {
         XrPosef.createSafe(NULL);
 
-        Layout layout = __struct(
+        var layout = __struct(
             __member(4),
             __member(4),
             __member(XrPosef.SIZEOF, XrPosef.ALIGNOF)
@@ -70,18 +69,17 @@ public class XrBodySkeletonJointFB extends Struct<XrBodySkeletonJointFB> impleme
      * <p>The created instance holds a strong reference to the container object.</p>
      */
     public XrBodySkeletonJointFB(ByteBuffer container) {
-        super(memAddress(container), __checkContainer(container, SIZEOF));
+        __checkContainer(container, SIZEOF);
+        super(memAddress(container), container);
     }
 
     @Override
     public int sizeof() { return SIZEOF; }
 
     /** @return the value of the {@code joint} field. */
-    @NativeType("int32_t")
-    public int joint() { return njoint(address()); }
+    public @NativeType("int32_t") int joint() { return njoint(address()); }
     /** @return the value of the {@code parentJoint} field. */
-    @NativeType("int32_t")
-    public int parentJoint() { return nparentJoint(address()); }
+    public @NativeType("int32_t") int parentJoint() { return nparentJoint(address()); }
     /** @return a {@link XrPosef} view of the {@code pose} field. */
     public XrPosef pose() { return npose(address()); }
 
@@ -103,7 +101,6 @@ public class XrBodySkeletonJointFB extends Struct<XrBodySkeletonJointFB> impleme
         joint(joint);
         parentJoint(parentJoint);
         pose(pose);
-
         return this;
     }
 
@@ -133,7 +130,7 @@ public class XrBodySkeletonJointFB extends Struct<XrBodySkeletonJointFB> impleme
 
     /** Returns a new {@code XrBodySkeletonJointFB} instance allocated with {@link BufferUtils}. */
     public static XrBodySkeletonJointFB create() {
-        ByteBuffer container = BufferUtils.createByteBuffer(SIZEOF);
+        var container = BufferUtils.createByteBuffer(SIZEOF);
         return new XrBodySkeletonJointFB(memAddress(container), container);
     }
 
@@ -171,7 +168,7 @@ public class XrBodySkeletonJointFB extends Struct<XrBodySkeletonJointFB> impleme
      * @param capacity the buffer capacity
      */
     public static XrBodySkeletonJointFB.Buffer create(int capacity) {
-        ByteBuffer container = __create(capacity, SIZEOF);
+        var container = __create(capacity, SIZEOF);
         return new Buffer(memAddress(container), container, -1, 0, capacity, capacity);
     }
 
@@ -230,11 +227,11 @@ public class XrBodySkeletonJointFB extends Struct<XrBodySkeletonJointFB> impleme
 
     // -----------------------------------
 
-    /** Unsafe version of {@link #joint}. */
+    /** Unsafe version of {@link #joint() joint}. */
     public static int njoint(long struct) { return memGetInt(struct + XrBodySkeletonJointFB.JOINT); }
-    /** Unsafe version of {@link #parentJoint}. */
+    /** Unsafe version of {@link #parentJoint() parentJoint}. */
     public static int nparentJoint(long struct) { return memGetInt(struct + XrBodySkeletonJointFB.PARENTJOINT); }
-    /** Unsafe version of {@link #pose}. */
+    /** Unsafe version of {@link #pose() pose}. */
     public static XrPosef npose(long struct) { return XrPosef.create(struct + XrBodySkeletonJointFB.POSE); }
 
     /** Unsafe version of {@link #joint(int) joint}. */
@@ -288,11 +285,9 @@ public class XrBodySkeletonJointFB extends Struct<XrBodySkeletonJointFB> impleme
         }
 
         /** @return the value of the {@code joint} field. */
-        @NativeType("int32_t")
-        public int joint() { return XrBodySkeletonJointFB.njoint(address()); }
+        public @NativeType("int32_t") int joint() { return XrBodySkeletonJointFB.njoint(address()); }
         /** @return the value of the {@code parentJoint} field. */
-        @NativeType("int32_t")
-        public int parentJoint() { return XrBodySkeletonJointFB.nparentJoint(address()); }
+        public @NativeType("int32_t") int parentJoint() { return XrBodySkeletonJointFB.nparentJoint(address()); }
         /** @return a {@link XrPosef} view of the {@code pose} field. */
         public XrPosef pose() { return XrBodySkeletonJointFB.npose(address()); }
 

@@ -5,12 +5,22 @@
  */
 package org.lwjgl.vulkan;
 
-import org.lwjgl.system.*;
+import java.lang.foreign.*;
 
-import static org.lwjgl.system.Checks.*;
-import static org.lwjgl.system.JNI.*;
+import org.lwjgl.system.*;
+import org.lwjgl.system.ffm.*;
+
+import static org.lwjgl.system.ffm.FFM.*;
 
 public class EXTBufferDeviceAddress {
+
+    public static final Binding $ = ffmGenerate(Binding.class, VK.LIBRARY_CONFIG);
+
+    @FFMFunctionAddress
+    @FFMPrefix("vk")
+    public interface Binding {
+        long GetBufferDeviceAddressEXT(MemorySegment __functionAddress, @FFMPointer long device, @FFMPointer long pInfo);
+    }
 
     public static final int VK_EXT_BUFFER_DEVICE_ADDRESS_SPEC_VERSION = 2;
 
@@ -36,16 +46,12 @@ public class EXTBufferDeviceAddress {
 
     /** {@code VkDeviceAddress vkGetBufferDeviceAddressEXT(VkDevice device, VkBufferDeviceAddressInfo const * pInfo)} */
     public static long nvkGetBufferDeviceAddressEXT(VkDevice device, long pInfo) {
-        long __functionAddress = device.getCapabilities().vkGetBufferDeviceAddressEXT;
-        if (CHECKS) {
-            check(__functionAddress);
-        }
-        return callPPJ(device.address(), pInfo, __functionAddress);
+        var __functionAddress = device.capabilities().vkGetBufferDeviceAddressEXT;
+        return $.GetBufferDeviceAddressEXT(__functionAddress, device.address(), pInfo);
     }
 
     /** {@code VkDeviceAddress vkGetBufferDeviceAddressEXT(VkDevice device, VkBufferDeviceAddressInfo const * pInfo)} */
-    @NativeType("VkDeviceAddress")
-    public static long vkGetBufferDeviceAddressEXT(VkDevice device, @NativeType("VkBufferDeviceAddressInfo const *") VkBufferDeviceAddressInfo pInfo) {
+    public static @NativeType("VkDeviceAddress") long vkGetBufferDeviceAddressEXT(VkDevice device, @NativeType("VkBufferDeviceAddressInfo const *") VkBufferDeviceAddressInfo pInfo) {
         return nvkGetBufferDeviceAddressEXT(device, pInfo.address());
     }
 

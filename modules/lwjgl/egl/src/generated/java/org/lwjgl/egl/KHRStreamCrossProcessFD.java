@@ -5,12 +5,23 @@
  */
 package org.lwjgl.egl;
 
-import org.lwjgl.system.*;
+import java.lang.foreign.*;
 
-import static org.lwjgl.system.Checks.*;
-import static org.lwjgl.system.JNI.*;
+import org.lwjgl.system.*;
+import org.lwjgl.system.ffm.*;
+
+import static org.lwjgl.system.ffm.FFM.*;
 
 public class KHRStreamCrossProcessFD {
+
+    public static final Binding $ = ffmGenerate(Binding.class, EGL.LIBRARY_CONFIG);
+
+    @FFMFunctionAddress
+    @FFMPrefix("egl")
+    public interface Binding {
+        int GetStreamFileDescriptorKHR(MemorySegment __functionAddress, @FFMPointer long dpy, @FFMPointer long stream);
+        @FFMPointer long CreateStreamFromFileDescriptorKHR(MemorySegment __functionAddress, @FFMPointer long dpy, int file_descriptor);
+    }
 
     public static final int EGL_NO_FILE_DESCRIPTOR_KHR = -1;
 
@@ -21,28 +32,17 @@ public class KHRStreamCrossProcessFD {
     // --- [ eglGetStreamFileDescriptorKHR ] ---
 
     /** {@code EGLNativeFileDescriptorKHR eglGetStreamFileDescriptorKHR(EGLDisplay dpy, EGLStreamKHR stream)} */
-    @NativeType("EGLNativeFileDescriptorKHR")
-    public static int eglGetStreamFileDescriptorKHR(@NativeType("EGLDisplay") long dpy, @NativeType("EGLStreamKHR") long stream) {
-        long __functionAddress = EGL.getCapabilities().eglGetStreamFileDescriptorKHR;
-        if (CHECKS) {
-            check(__functionAddress);
-            check(dpy);
-            check(stream);
-        }
-        return callPPI(dpy, stream, __functionAddress);
+    public static @NativeType("EGLNativeFileDescriptorKHR") int eglGetStreamFileDescriptorKHR(@NativeType("EGLDisplay") long dpy, @NativeType("EGLStreamKHR") long stream) {
+        var __functionAddress = EGL.getCapabilities().eglGetStreamFileDescriptorKHR;
+        return $.GetStreamFileDescriptorKHR(__functionAddress, dpy, stream);
     }
 
     // --- [ eglCreateStreamFromFileDescriptorKHR ] ---
 
     /** {@code EGLStreamKHR eglCreateStreamFromFileDescriptorKHR(EGLDisplay dpy, EGLNativeFileDescriptorKHR file_descriptor)} */
-    @NativeType("EGLStreamKHR")
-    public static long eglCreateStreamFromFileDescriptorKHR(@NativeType("EGLDisplay") long dpy, @NativeType("EGLNativeFileDescriptorKHR") int file_descriptor) {
-        long __functionAddress = EGL.getCapabilities().eglCreateStreamFromFileDescriptorKHR;
-        if (CHECKS) {
-            check(__functionAddress);
-            check(dpy);
-        }
-        return callPP(dpy, file_descriptor, __functionAddress);
+    public static @NativeType("EGLStreamKHR") long eglCreateStreamFromFileDescriptorKHR(@NativeType("EGLDisplay") long dpy, @NativeType("EGLNativeFileDescriptorKHR") int file_descriptor) {
+        var __functionAddress = EGL.getCapabilities().eglCreateStreamFromFileDescriptorKHR;
+        return $.CreateStreamFromFileDescriptorKHR(__functionAddress, dpy, file_descriptor);
     }
 
 }

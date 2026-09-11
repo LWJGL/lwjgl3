@@ -14,7 +14,6 @@ import org.lwjgl.system.*;
 
 import static org.lwjgl.system.Checks.*;
 import static org.lwjgl.system.MemoryUtil.*;
-import static org.lwjgl.system.MemoryStack.*;
 
 /**
  * <pre>{@code
@@ -37,7 +36,7 @@ public class LLVMOrcCSymbolsList extends Struct<LLVMOrcCSymbolsList> implements 
         LENGTH;
 
     static {
-        Layout layout = __struct(
+        var layout = __struct(
             __member(POINTER_SIZE),
             __member(POINTER_SIZE)
         );
@@ -65,18 +64,17 @@ public class LLVMOrcCSymbolsList extends Struct<LLVMOrcCSymbolsList> implements 
      * <p>The created instance holds a strong reference to the container object.</p>
      */
     public LLVMOrcCSymbolsList(ByteBuffer container) {
-        super(memAddress(container), __checkContainer(container, SIZEOF));
+        __checkContainer(container, SIZEOF);
+        super(memAddress(container), container);
     }
 
     @Override
     public int sizeof() { return SIZEOF; }
 
     /** @return a {@link PointerBuffer} view of the data pointed to by the {@code Symbols} field. */
-    @NativeType("LLVMOrcSymbolStringPoolEntryRef *")
-    public PointerBuffer Symbols() { return nSymbols(address()); }
+    public @NativeType("LLVMOrcSymbolStringPoolEntryRef *") PointerBuffer Symbols() { return nSymbols(address()); }
     /** @return the value of the {@code Length} field. */
-    @NativeType("size_t")
-    public long Length() { return nLength(address()); }
+    public @NativeType("size_t") long Length() { return nLength(address()); }
 
     /** Sets the address of the specified {@link PointerBuffer} to the {@code Symbols} field. */
     public LLVMOrcCSymbolsList Symbols(@NativeType("LLVMOrcSymbolStringPoolEntryRef *") PointerBuffer value) { nSymbols(address(), value); return this; }
@@ -107,7 +105,7 @@ public class LLVMOrcCSymbolsList extends Struct<LLVMOrcCSymbolsList> implements 
 
     /** Returns a new {@code LLVMOrcCSymbolsList} instance allocated with {@link BufferUtils}. */
     public static LLVMOrcCSymbolsList create() {
-        ByteBuffer container = BufferUtils.createByteBuffer(SIZEOF);
+        var container = BufferUtils.createByteBuffer(SIZEOF);
         return new LLVMOrcCSymbolsList(memAddress(container), container);
     }
 
@@ -145,7 +143,7 @@ public class LLVMOrcCSymbolsList extends Struct<LLVMOrcCSymbolsList> implements 
      * @param capacity the buffer capacity
      */
     public static LLVMOrcCSymbolsList.Buffer create(int capacity) {
-        ByteBuffer container = __create(capacity, SIZEOF);
+        var container = __create(capacity, SIZEOF);
         return new Buffer(memAddress(container), container, -1, 0, capacity, capacity);
     }
 
@@ -206,11 +204,14 @@ public class LLVMOrcCSymbolsList extends Struct<LLVMOrcCSymbolsList> implements 
 
     /** Unsafe version of {@link #Symbols() Symbols}. */
     public static PointerBuffer nSymbols(long struct) { return memPointerBuffer(memGetAddress(struct + LLVMOrcCSymbolsList.SYMBOLS), (int)nLength(struct)); }
-    /** Unsafe version of {@link #Length}. */
+    /** Unsafe version of {@link #Length() Length}. */
     public static long nLength(long struct) { return memGetAddress(struct + LLVMOrcCSymbolsList.LENGTH); }
 
     /** Unsafe version of {@link #Symbols(PointerBuffer) Symbols}. */
-    public static void nSymbols(long struct, PointerBuffer value) { memPutAddress(struct + LLVMOrcCSymbolsList.SYMBOLS, memAddress(value)); nLength(struct, value.remaining()); }
+    public static void nSymbols(long struct, PointerBuffer value) {
+        memPutAddress(struct + LLVMOrcCSymbolsList.SYMBOLS, memAddress(value));
+        nLength(struct, value.remaining());
+    }
     /** Sets the specified value to the {@code Length} field of the specified {@code struct}. */
     public static void nLength(long struct, long value) { memPutAddress(struct + LLVMOrcCSymbolsList.LENGTH, value); }
 
@@ -267,11 +268,9 @@ public class LLVMOrcCSymbolsList extends Struct<LLVMOrcCSymbolsList> implements 
         }
 
         /** @return a {@link PointerBuffer} view of the data pointed to by the {@code Symbols} field. */
-        @NativeType("LLVMOrcSymbolStringPoolEntryRef *")
-        public PointerBuffer Symbols() { return LLVMOrcCSymbolsList.nSymbols(address()); }
+        public @NativeType("LLVMOrcSymbolStringPoolEntryRef *") PointerBuffer Symbols() { return LLVMOrcCSymbolsList.nSymbols(address()); }
         /** @return the value of the {@code Length} field. */
-        @NativeType("size_t")
-        public long Length() { return LLVMOrcCSymbolsList.nLength(address()); }
+        public @NativeType("size_t") long Length() { return LLVMOrcCSymbolsList.nLength(address()); }
 
         /** Sets the address of the specified {@link PointerBuffer} to the {@code Symbols} field. */
         public LLVMOrcCSymbolsList.Buffer Symbols(@NativeType("LLVMOrcSymbolStringPoolEntryRef *") PointerBuffer value) { LLVMOrcCSymbolsList.nSymbols(address(), value); return this; }

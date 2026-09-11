@@ -13,7 +13,6 @@ import org.lwjgl.*;
 import org.lwjgl.system.*;
 
 import static org.lwjgl.system.MemoryUtil.*;
-import static org.lwjgl.system.MemoryStack.*;
 
 /**
  * <pre>{@code
@@ -38,7 +37,7 @@ public class VkSwapchainDisplayNativeHdrCreateInfoAMD extends Struct<VkSwapchain
         LOCALDIMMINGENABLE;
 
     static {
-        Layout layout = __struct(
+        var layout = __struct(
             __member(4),
             __member(POINTER_SIZE),
             __member(4)
@@ -68,21 +67,19 @@ public class VkSwapchainDisplayNativeHdrCreateInfoAMD extends Struct<VkSwapchain
      * <p>The created instance holds a strong reference to the container object.</p>
      */
     public VkSwapchainDisplayNativeHdrCreateInfoAMD(ByteBuffer container) {
-        super(memAddress(container), __checkContainer(container, SIZEOF));
+        __checkContainer(container, SIZEOF);
+        super(memAddress(container), container);
     }
 
     @Override
     public int sizeof() { return SIZEOF; }
 
     /** @return the value of the {@code sType} field. */
-    @NativeType("VkStructureType")
-    public int sType() { return nsType(address()); }
+    public @NativeType("VkStructureType") int sType() { return nsType(address()); }
     /** @return the value of the {@code pNext} field. */
-    @NativeType("void const *")
-    public long pNext() { return npNext(address()); }
+    public @NativeType("void const *") long pNext() { return npNext(address()); }
     /** @return the value of the {@code localDimmingEnable} field. */
-    @NativeType("VkBool32")
-    public boolean localDimmingEnable() { return nlocalDimmingEnable(address()) != 0; }
+    public @NativeType("VkBool32") boolean localDimmingEnable() { return nlocalDimmingEnable(address()) != 0; }
 
     /** Sets the specified value to the {@code sType} field. */
     public VkSwapchainDisplayNativeHdrCreateInfoAMD sType(@NativeType("VkStructureType") int value) { nsType(address(), value); return this; }
@@ -102,7 +99,6 @@ public class VkSwapchainDisplayNativeHdrCreateInfoAMD extends Struct<VkSwapchain
         sType(sType);
         pNext(pNext);
         localDimmingEnable(localDimmingEnable);
-
         return this;
     }
 
@@ -132,7 +128,7 @@ public class VkSwapchainDisplayNativeHdrCreateInfoAMD extends Struct<VkSwapchain
 
     /** Returns a new {@code VkSwapchainDisplayNativeHdrCreateInfoAMD} instance allocated with {@link BufferUtils}. */
     public static VkSwapchainDisplayNativeHdrCreateInfoAMD create() {
-        ByteBuffer container = BufferUtils.createByteBuffer(SIZEOF);
+        var container = BufferUtils.createByteBuffer(SIZEOF);
         return new VkSwapchainDisplayNativeHdrCreateInfoAMD(memAddress(container), container);
     }
 
@@ -170,7 +166,7 @@ public class VkSwapchainDisplayNativeHdrCreateInfoAMD extends Struct<VkSwapchain
      * @param capacity the buffer capacity
      */
     public static VkSwapchainDisplayNativeHdrCreateInfoAMD.Buffer create(int capacity) {
-        ByteBuffer container = __create(capacity, SIZEOF);
+        var container = __create(capacity, SIZEOF);
         return new Buffer(memAddress(container), container, -1, 0, capacity, capacity);
     }
 
@@ -229,11 +225,11 @@ public class VkSwapchainDisplayNativeHdrCreateInfoAMD extends Struct<VkSwapchain
 
     // -----------------------------------
 
-    /** Unsafe version of {@link #sType}. */
+    /** Unsafe version of {@link #sType() sType}. */
     public static int nsType(long struct) { return memGetInt(struct + VkSwapchainDisplayNativeHdrCreateInfoAMD.STYPE); }
-    /** Unsafe version of {@link #pNext}. */
+    /** Unsafe version of {@link #pNext() pNext}. */
     public static long npNext(long struct) { return memGetAddress(struct + VkSwapchainDisplayNativeHdrCreateInfoAMD.PNEXT); }
-    /** Unsafe version of {@link #localDimmingEnable}. */
+    /** Unsafe version of {@link #localDimmingEnable() localDimmingEnable}. */
     public static int nlocalDimmingEnable(long struct) { return memGetInt(struct + VkSwapchainDisplayNativeHdrCreateInfoAMD.LOCALDIMMINGENABLE); }
 
     /** Unsafe version of {@link #sType(int) sType}. */
@@ -287,14 +283,11 @@ public class VkSwapchainDisplayNativeHdrCreateInfoAMD extends Struct<VkSwapchain
         }
 
         /** @return the value of the {@code sType} field. */
-        @NativeType("VkStructureType")
-        public int sType() { return VkSwapchainDisplayNativeHdrCreateInfoAMD.nsType(address()); }
+        public @NativeType("VkStructureType") int sType() { return VkSwapchainDisplayNativeHdrCreateInfoAMD.nsType(address()); }
         /** @return the value of the {@code pNext} field. */
-        @NativeType("void const *")
-        public long pNext() { return VkSwapchainDisplayNativeHdrCreateInfoAMD.npNext(address()); }
+        public @NativeType("void const *") long pNext() { return VkSwapchainDisplayNativeHdrCreateInfoAMD.npNext(address()); }
         /** @return the value of the {@code localDimmingEnable} field. */
-        @NativeType("VkBool32")
-        public boolean localDimmingEnable() { return VkSwapchainDisplayNativeHdrCreateInfoAMD.nlocalDimmingEnable(address()) != 0; }
+        public @NativeType("VkBool32") boolean localDimmingEnable() { return VkSwapchainDisplayNativeHdrCreateInfoAMD.nlocalDimmingEnable(address()) != 0; }
 
         /** Sets the specified value to the {@code sType} field. */
         public VkSwapchainDisplayNativeHdrCreateInfoAMD.Buffer sType(@NativeType("VkStructureType") int value) { VkSwapchainDisplayNativeHdrCreateInfoAMD.nsType(address(), value); return this; }

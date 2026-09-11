@@ -13,7 +13,6 @@ import org.lwjgl.*;
 import org.lwjgl.system.*;
 
 import static org.lwjgl.system.MemoryUtil.*;
-import static org.lwjgl.system.MemoryStack.*;
 
 /**
  * <pre><code>
@@ -52,7 +51,7 @@ public class VkWriteDescriptorSet extends Struct<VkWriteDescriptorSet> implement
         PTEXELBUFFERVIEW;
 
     static {
-        Layout layout = __struct(
+        var layout = __struct(
             __member(4),
             __member(POINTER_SIZE),
             __member(8),
@@ -96,42 +95,33 @@ public class VkWriteDescriptorSet extends Struct<VkWriteDescriptorSet> implement
      * <p>The created instance holds a strong reference to the container object.</p>
      */
     public VkWriteDescriptorSet(ByteBuffer container) {
-        super(memAddress(container), __checkContainer(container, SIZEOF));
+        __checkContainer(container, SIZEOF);
+        super(memAddress(container), container);
     }
 
     @Override
     public int sizeof() { return SIZEOF; }
 
     /** @return the value of the {@code sType} field. */
-    @NativeType("VkStructureType")
-    public int sType() { return nsType(address()); }
+    public @NativeType("VkStructureType") int sType() { return nsType(address()); }
     /** @return the value of the {@code pNext} field. */
-    @NativeType("void const *")
-    public long pNext() { return npNext(address()); }
+    public @NativeType("void const *") long pNext() { return npNext(address()); }
     /** @return the value of the {@code dstSet} field. */
-    @NativeType("VkDescriptorSet")
-    public long dstSet() { return ndstSet(address()); }
+    public @NativeType("VkDescriptorSet") long dstSet() { return ndstSet(address()); }
     /** @return the value of the {@code dstBinding} field. */
-    @NativeType("uint32_t")
-    public int dstBinding() { return ndstBinding(address()); }
+    public @NativeType("uint32_t") int dstBinding() { return ndstBinding(address()); }
     /** @return the value of the {@code dstArrayElement} field. */
-    @NativeType("uint32_t")
-    public int dstArrayElement() { return ndstArrayElement(address()); }
+    public @NativeType("uint32_t") int dstArrayElement() { return ndstArrayElement(address()); }
     /** @return the value of the {@code descriptorCount} field. */
-    @NativeType("uint32_t")
-    public int descriptorCount() { return ndescriptorCount(address()); }
+    public @NativeType("uint32_t") int descriptorCount() { return ndescriptorCount(address()); }
     /** @return the value of the {@code descriptorType} field. */
-    @NativeType("VkDescriptorType")
-    public int descriptorType() { return ndescriptorType(address()); }
+    public @NativeType("VkDescriptorType") int descriptorType() { return ndescriptorType(address()); }
     /** @return a {@link VkDescriptorImageInfo.Buffer} view of the struct array pointed to by the {@code pImageInfo} field. */
-    @NativeType("VkDescriptorImageInfo const *")
-    public VkDescriptorImageInfo.@Nullable Buffer pImageInfo() { return npImageInfo(address()); }
+    public @NativeType("VkDescriptorImageInfo const *") VkDescriptorImageInfo.@Nullable Buffer pImageInfo() { return npImageInfo(address()); }
     /** @return a {@link VkDescriptorBufferInfo.Buffer} view of the struct array pointed to by the {@code pBufferInfo} field. */
-    @NativeType("VkDescriptorBufferInfo const *")
-    public VkDescriptorBufferInfo.@Nullable Buffer pBufferInfo() { return npBufferInfo(address()); }
+    public @NativeType("VkDescriptorBufferInfo const *") VkDescriptorBufferInfo.@Nullable Buffer pBufferInfo() { return npBufferInfo(address()); }
     /** @return a {@link LongBuffer} view of the data pointed to by the {@code pTexelBufferView} field. */
-    @NativeType("VkBufferView const *")
-    public @Nullable LongBuffer pTexelBufferView() { return npTexelBufferView(address()); }
+    public @Nullable @NativeType("VkBufferView const *") LongBuffer pTexelBufferView() { return npTexelBufferView(address()); }
 
     /** Sets the specified value to the {@code sType} field. */
     public VkWriteDescriptorSet sType(@NativeType("VkStructureType") int value) { nsType(address(), value); return this; }
@@ -191,7 +181,6 @@ public class VkWriteDescriptorSet extends Struct<VkWriteDescriptorSet> implement
         pImageInfo(pImageInfo);
         pBufferInfo(pBufferInfo);
         pTexelBufferView(pTexelBufferView);
-
         return this;
     }
 
@@ -221,7 +210,7 @@ public class VkWriteDescriptorSet extends Struct<VkWriteDescriptorSet> implement
 
     /** Returns a new {@code VkWriteDescriptorSet} instance allocated with {@link BufferUtils}. */
     public static VkWriteDescriptorSet create() {
-        ByteBuffer container = BufferUtils.createByteBuffer(SIZEOF);
+        var container = BufferUtils.createByteBuffer(SIZEOF);
         return new VkWriteDescriptorSet(memAddress(container), container);
     }
 
@@ -259,7 +248,7 @@ public class VkWriteDescriptorSet extends Struct<VkWriteDescriptorSet> implement
      * @param capacity the buffer capacity
      */
     public static VkWriteDescriptorSet.Buffer create(int capacity) {
-        ByteBuffer container = __create(capacity, SIZEOF);
+        var container = __create(capacity, SIZEOF);
         return new Buffer(memAddress(container), container, -1, 0, capacity, capacity);
     }
 
@@ -318,23 +307,23 @@ public class VkWriteDescriptorSet extends Struct<VkWriteDescriptorSet> implement
 
     // -----------------------------------
 
-    /** Unsafe version of {@link #sType}. */
+    /** Unsafe version of {@link #sType() sType}. */
     public static int nsType(long struct) { return memGetInt(struct + VkWriteDescriptorSet.STYPE); }
-    /** Unsafe version of {@link #pNext}. */
+    /** Unsafe version of {@link #pNext() pNext}. */
     public static long npNext(long struct) { return memGetAddress(struct + VkWriteDescriptorSet.PNEXT); }
-    /** Unsafe version of {@link #dstSet}. */
+    /** Unsafe version of {@link #dstSet() dstSet}. */
     public static long ndstSet(long struct) { return memGetLong(struct + VkWriteDescriptorSet.DSTSET); }
-    /** Unsafe version of {@link #dstBinding}. */
+    /** Unsafe version of {@link #dstBinding() dstBinding}. */
     public static int ndstBinding(long struct) { return memGetInt(struct + VkWriteDescriptorSet.DSTBINDING); }
-    /** Unsafe version of {@link #dstArrayElement}. */
+    /** Unsafe version of {@link #dstArrayElement() dstArrayElement}. */
     public static int ndstArrayElement(long struct) { return memGetInt(struct + VkWriteDescriptorSet.DSTARRAYELEMENT); }
-    /** Unsafe version of {@link #descriptorCount}. */
+    /** Unsafe version of {@link #descriptorCount() descriptorCount}. */
     public static int ndescriptorCount(long struct) { return memGetInt(struct + VkWriteDescriptorSet.DESCRIPTORCOUNT); }
-    /** Unsafe version of {@link #descriptorType}. */
+    /** Unsafe version of {@link #descriptorType() descriptorType}. */
     public static int ndescriptorType(long struct) { return memGetInt(struct + VkWriteDescriptorSet.DESCRIPTORTYPE); }
-    /** Unsafe version of {@link #pImageInfo}. */
+    /** Unsafe version of {@link #pImageInfo() pImageInfo}. */
     public static VkDescriptorImageInfo.@Nullable Buffer npImageInfo(long struct) { return VkDescriptorImageInfo.createSafe(memGetAddress(struct + VkWriteDescriptorSet.PIMAGEINFO), ndescriptorCount(struct)); }
-    /** Unsafe version of {@link #pBufferInfo}. */
+    /** Unsafe version of {@link #pBufferInfo() pBufferInfo}. */
     public static VkDescriptorBufferInfo.@Nullable Buffer npBufferInfo(long struct) { return VkDescriptorBufferInfo.createSafe(memGetAddress(struct + VkWriteDescriptorSet.PBUFFERINFO), ndescriptorCount(struct)); }
     /** Unsafe version of {@link #pTexelBufferView() pTexelBufferView}. */
     public static @Nullable LongBuffer npTexelBufferView(long struct) { return memLongBufferSafe(memGetAddress(struct + VkWriteDescriptorSet.PTEXELBUFFERVIEW), ndescriptorCount(struct)); }
@@ -404,35 +393,25 @@ public class VkWriteDescriptorSet extends Struct<VkWriteDescriptorSet> implement
         }
 
         /** @return the value of the {@code sType} field. */
-        @NativeType("VkStructureType")
-        public int sType() { return VkWriteDescriptorSet.nsType(address()); }
+        public @NativeType("VkStructureType") int sType() { return VkWriteDescriptorSet.nsType(address()); }
         /** @return the value of the {@code pNext} field. */
-        @NativeType("void const *")
-        public long pNext() { return VkWriteDescriptorSet.npNext(address()); }
+        public @NativeType("void const *") long pNext() { return VkWriteDescriptorSet.npNext(address()); }
         /** @return the value of the {@code dstSet} field. */
-        @NativeType("VkDescriptorSet")
-        public long dstSet() { return VkWriteDescriptorSet.ndstSet(address()); }
+        public @NativeType("VkDescriptorSet") long dstSet() { return VkWriteDescriptorSet.ndstSet(address()); }
         /** @return the value of the {@code dstBinding} field. */
-        @NativeType("uint32_t")
-        public int dstBinding() { return VkWriteDescriptorSet.ndstBinding(address()); }
+        public @NativeType("uint32_t") int dstBinding() { return VkWriteDescriptorSet.ndstBinding(address()); }
         /** @return the value of the {@code dstArrayElement} field. */
-        @NativeType("uint32_t")
-        public int dstArrayElement() { return VkWriteDescriptorSet.ndstArrayElement(address()); }
+        public @NativeType("uint32_t") int dstArrayElement() { return VkWriteDescriptorSet.ndstArrayElement(address()); }
         /** @return the value of the {@code descriptorCount} field. */
-        @NativeType("uint32_t")
-        public int descriptorCount() { return VkWriteDescriptorSet.ndescriptorCount(address()); }
+        public @NativeType("uint32_t") int descriptorCount() { return VkWriteDescriptorSet.ndescriptorCount(address()); }
         /** @return the value of the {@code descriptorType} field. */
-        @NativeType("VkDescriptorType")
-        public int descriptorType() { return VkWriteDescriptorSet.ndescriptorType(address()); }
+        public @NativeType("VkDescriptorType") int descriptorType() { return VkWriteDescriptorSet.ndescriptorType(address()); }
         /** @return a {@link VkDescriptorImageInfo.Buffer} view of the struct array pointed to by the {@code pImageInfo} field. */
-        @NativeType("VkDescriptorImageInfo const *")
-        public VkDescriptorImageInfo.@Nullable Buffer pImageInfo() { return VkWriteDescriptorSet.npImageInfo(address()); }
+        public @NativeType("VkDescriptorImageInfo const *") VkDescriptorImageInfo.@Nullable Buffer pImageInfo() { return VkWriteDescriptorSet.npImageInfo(address()); }
         /** @return a {@link VkDescriptorBufferInfo.Buffer} view of the struct array pointed to by the {@code pBufferInfo} field. */
-        @NativeType("VkDescriptorBufferInfo const *")
-        public VkDescriptorBufferInfo.@Nullable Buffer pBufferInfo() { return VkWriteDescriptorSet.npBufferInfo(address()); }
+        public @NativeType("VkDescriptorBufferInfo const *") VkDescriptorBufferInfo.@Nullable Buffer pBufferInfo() { return VkWriteDescriptorSet.npBufferInfo(address()); }
         /** @return a {@link LongBuffer} view of the data pointed to by the {@code pTexelBufferView} field. */
-        @NativeType("VkBufferView const *")
-        public @Nullable LongBuffer pTexelBufferView() { return VkWriteDescriptorSet.npTexelBufferView(address()); }
+        public @Nullable @NativeType("VkBufferView const *") LongBuffer pTexelBufferView() { return VkWriteDescriptorSet.npTexelBufferView(address()); }
 
         /** Sets the specified value to the {@code sType} field. */
         public VkWriteDescriptorSet.Buffer sType(@NativeType("VkStructureType") int value) { VkWriteDescriptorSet.nsType(address(), value); return this; }

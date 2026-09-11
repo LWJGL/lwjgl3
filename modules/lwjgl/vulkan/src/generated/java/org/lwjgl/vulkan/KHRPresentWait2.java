@@ -5,12 +5,22 @@
  */
 package org.lwjgl.vulkan;
 
-import org.lwjgl.system.*;
+import java.lang.foreign.*;
 
-import static org.lwjgl.system.Checks.*;
-import static org.lwjgl.system.JNI.*;
+import org.lwjgl.system.*;
+import org.lwjgl.system.ffm.*;
+
+import static org.lwjgl.system.ffm.FFM.*;
 
 public class KHRPresentWait2 {
+
+    public static final Binding $ = ffmGenerate(Binding.class, VK.LIBRARY_CONFIG);
+
+    @FFMFunctionAddress
+    @FFMPrefix("vk")
+    public interface Binding {
+        int WaitForPresent2KHR(MemorySegment __functionAddress, @FFMPointer long device, long swapchain, @FFMPointer long pPresentWait2Info);
+    }
 
     public static final int VK_KHR_PRESENT_WAIT_2_SPEC_VERSION = 1;
 
@@ -31,16 +41,12 @@ public class KHRPresentWait2 {
 
     /** {@code VkResult vkWaitForPresent2KHR(VkDevice device, VkSwapchainKHR swapchain, VkPresentWait2InfoKHR const * pPresentWait2Info)} */
     public static int nvkWaitForPresent2KHR(VkDevice device, long swapchain, long pPresentWait2Info) {
-        long __functionAddress = device.getCapabilities().vkWaitForPresent2KHR;
-        if (CHECKS) {
-            check(__functionAddress);
-        }
-        return callPJPI(device.address(), swapchain, pPresentWait2Info, __functionAddress);
+        var __functionAddress = device.capabilities().vkWaitForPresent2KHR;
+        return $.WaitForPresent2KHR(__functionAddress, device.address(), swapchain, pPresentWait2Info);
     }
 
     /** {@code VkResult vkWaitForPresent2KHR(VkDevice device, VkSwapchainKHR swapchain, VkPresentWait2InfoKHR const * pPresentWait2Info)} */
-    @NativeType("VkResult")
-    public static int vkWaitForPresent2KHR(VkDevice device, @NativeType("VkSwapchainKHR") long swapchain, @NativeType("VkPresentWait2InfoKHR const *") VkPresentWait2InfoKHR pPresentWait2Info) {
+    public static @NativeType("VkResult") int vkWaitForPresent2KHR(VkDevice device, @NativeType("VkSwapchainKHR") long swapchain, @NativeType("VkPresentWait2InfoKHR const *") VkPresentWait2InfoKHR pPresentWait2Info) {
         return nvkWaitForPresent2KHR(device, swapchain, pPresentWait2Info.address());
     }
 

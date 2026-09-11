@@ -13,7 +13,6 @@ import org.lwjgl.*;
 import org.lwjgl.system.*;
 
 import static org.lwjgl.system.MemoryUtil.*;
-import static org.lwjgl.system.MemoryStack.*;
 
 /**
  * <pre>{@code
@@ -37,7 +36,7 @@ public class StdVideoDecodeH265PictureInfoFlags extends Struct<StdVideoDecodeH26
         BITFIELD0;
 
     static {
-        Layout layout = __struct(
+        var layout = __struct(
             __member(4)
         );
 
@@ -63,24 +62,21 @@ public class StdVideoDecodeH265PictureInfoFlags extends Struct<StdVideoDecodeH26
      * <p>The created instance holds a strong reference to the container object.</p>
      */
     public StdVideoDecodeH265PictureInfoFlags(ByteBuffer container) {
-        super(memAddress(container), __checkContainer(container, SIZEOF));
+        __checkContainer(container, SIZEOF);
+        super(memAddress(container), container);
     }
 
     @Override
     public int sizeof() { return SIZEOF; }
 
     /** @return the value of the {@code IrapPicFlag} field. */
-    @NativeType("uint32_t")
-    public boolean IrapPicFlag() { return nIrapPicFlag(address()) != 0; }
+    public @NativeType("uint32_t") boolean IrapPicFlag() { return nIrapPicFlag(address()) != 0; }
     /** @return the value of the {@code IdrPicFlag} field. */
-    @NativeType("uint32_t")
-    public boolean IdrPicFlag() { return nIdrPicFlag(address()) != 0; }
+    public @NativeType("uint32_t") boolean IdrPicFlag() { return nIdrPicFlag(address()) != 0; }
     /** @return the value of the {@code IsReference} field. */
-    @NativeType("uint32_t")
-    public boolean IsReference() { return nIsReference(address()) != 0; }
+    public @NativeType("uint32_t") boolean IsReference() { return nIsReference(address()) != 0; }
     /** @return the value of the {@code short_term_ref_pic_set_sps_flag} field. */
-    @NativeType("uint32_t")
-    public boolean short_term_ref_pic_set_sps_flag() { return nshort_term_ref_pic_set_sps_flag(address()) != 0; }
+    public @NativeType("uint32_t") boolean short_term_ref_pic_set_sps_flag() { return nshort_term_ref_pic_set_sps_flag(address()) != 0; }
 
     /** Sets the specified value to the {@code IrapPicFlag} field. */
     public StdVideoDecodeH265PictureInfoFlags IrapPicFlag(@NativeType("uint32_t") boolean value) { nIrapPicFlag(address(), value ? 1 : 0); return this; }
@@ -102,7 +98,6 @@ public class StdVideoDecodeH265PictureInfoFlags extends Struct<StdVideoDecodeH26
         IdrPicFlag(IdrPicFlag);
         IsReference(IsReference);
         short_term_ref_pic_set_sps_flag(short_term_ref_pic_set_sps_flag);
-
         return this;
     }
 
@@ -132,7 +127,7 @@ public class StdVideoDecodeH265PictureInfoFlags extends Struct<StdVideoDecodeH26
 
     /** Returns a new {@code StdVideoDecodeH265PictureInfoFlags} instance allocated with {@link BufferUtils}. */
     public static StdVideoDecodeH265PictureInfoFlags create() {
-        ByteBuffer container = BufferUtils.createByteBuffer(SIZEOF);
+        var container = BufferUtils.createByteBuffer(SIZEOF);
         return new StdVideoDecodeH265PictureInfoFlags(memAddress(container), container);
     }
 
@@ -170,7 +165,7 @@ public class StdVideoDecodeH265PictureInfoFlags extends Struct<StdVideoDecodeH26
      * @param capacity the buffer capacity
      */
     public static StdVideoDecodeH265PictureInfoFlags.Buffer create(int capacity) {
-        ByteBuffer container = __create(capacity, SIZEOF);
+        var container = __create(capacity, SIZEOF);
         return new Buffer(memAddress(container), container, -1, 0, capacity, capacity);
     }
 
@@ -230,13 +225,13 @@ public class StdVideoDecodeH265PictureInfoFlags extends Struct<StdVideoDecodeH26
     // -----------------------------------
 
     static int nbitfield0(long struct) { return memGetInt(struct + StdVideoDecodeH265PictureInfoFlags.BITFIELD0); }
-    /** Unsafe version of {@link #IrapPicFlag}. */
+    /** Unsafe version of {@link #IrapPicFlag() IrapPicFlag}. */
     public static int nIrapPicFlag(long struct) { return nbitfield0(struct) & 0x00_00_00_01; }
-    /** Unsafe version of {@link #IdrPicFlag}. */
+    /** Unsafe version of {@link #IdrPicFlag() IdrPicFlag}. */
     public static int nIdrPicFlag(long struct) { return (nbitfield0(struct) & 0x00_00_00_02) >>> 1; }
-    /** Unsafe version of {@link #IsReference}. */
+    /** Unsafe version of {@link #IsReference() IsReference}. */
     public static int nIsReference(long struct) { return (nbitfield0(struct) & 0x00_00_00_04) >>> 2; }
-    /** Unsafe version of {@link #short_term_ref_pic_set_sps_flag}. */
+    /** Unsafe version of {@link #short_term_ref_pic_set_sps_flag() short_term_ref_pic_set_sps_flag}. */
     public static int nshort_term_ref_pic_set_sps_flag(long struct) { return (nbitfield0(struct) & 0x00_00_00_08) >>> 3; }
 
     static void nbitfield0(long struct, int value) { memPutInt(struct + StdVideoDecodeH265PictureInfoFlags.BITFIELD0, value); }
@@ -293,17 +288,13 @@ public class StdVideoDecodeH265PictureInfoFlags extends Struct<StdVideoDecodeH26
         }
 
         /** @return the value of the {@code IrapPicFlag} field. */
-        @NativeType("uint32_t")
-        public boolean IrapPicFlag() { return StdVideoDecodeH265PictureInfoFlags.nIrapPicFlag(address()) != 0; }
+        public @NativeType("uint32_t") boolean IrapPicFlag() { return StdVideoDecodeH265PictureInfoFlags.nIrapPicFlag(address()) != 0; }
         /** @return the value of the {@code IdrPicFlag} field. */
-        @NativeType("uint32_t")
-        public boolean IdrPicFlag() { return StdVideoDecodeH265PictureInfoFlags.nIdrPicFlag(address()) != 0; }
+        public @NativeType("uint32_t") boolean IdrPicFlag() { return StdVideoDecodeH265PictureInfoFlags.nIdrPicFlag(address()) != 0; }
         /** @return the value of the {@code IsReference} field. */
-        @NativeType("uint32_t")
-        public boolean IsReference() { return StdVideoDecodeH265PictureInfoFlags.nIsReference(address()) != 0; }
+        public @NativeType("uint32_t") boolean IsReference() { return StdVideoDecodeH265PictureInfoFlags.nIsReference(address()) != 0; }
         /** @return the value of the {@code short_term_ref_pic_set_sps_flag} field. */
-        @NativeType("uint32_t")
-        public boolean short_term_ref_pic_set_sps_flag() { return StdVideoDecodeH265PictureInfoFlags.nshort_term_ref_pic_set_sps_flag(address()) != 0; }
+        public @NativeType("uint32_t") boolean short_term_ref_pic_set_sps_flag() { return StdVideoDecodeH265PictureInfoFlags.nshort_term_ref_pic_set_sps_flag(address()) != 0; }
 
         /** Sets the specified value to the {@code IrapPicFlag} field. */
         public StdVideoDecodeH265PictureInfoFlags.Buffer IrapPicFlag(@NativeType("uint32_t") boolean value) { StdVideoDecodeH265PictureInfoFlags.nIrapPicFlag(address(), value ? 1 : 0); return this; }

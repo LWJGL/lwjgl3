@@ -13,7 +13,6 @@ import org.lwjgl.*;
 import org.lwjgl.system.*;
 
 import static org.lwjgl.system.MemoryUtil.*;
-import static org.lwjgl.system.MemoryStack.*;
 
 /**
  * <pre><code>
@@ -44,7 +43,7 @@ public class VkBindIndexBuffer3InfoKHR extends Struct<VkBindIndexBuffer3InfoKHR>
     static {
         VkDeviceAddressRangeKHR.createSafe(NULL);
 
-        Layout layout = __struct(
+        var layout = __struct(
             __member(4),
             __member(POINTER_SIZE),
             __member(VkDeviceAddressRangeKHR.SIZEOF, VkDeviceAddressRangeKHR.ALIGNOF),
@@ -78,26 +77,23 @@ public class VkBindIndexBuffer3InfoKHR extends Struct<VkBindIndexBuffer3InfoKHR>
      * <p>The created instance holds a strong reference to the container object.</p>
      */
     public VkBindIndexBuffer3InfoKHR(ByteBuffer container) {
-        super(memAddress(container), __checkContainer(container, SIZEOF));
+        __checkContainer(container, SIZEOF);
+        super(memAddress(container), container);
     }
 
     @Override
     public int sizeof() { return SIZEOF; }
 
     /** @return the value of the {@code sType} field. */
-    @NativeType("VkStructureType")
-    public int sType() { return nsType(address()); }
+    public @NativeType("VkStructureType") int sType() { return nsType(address()); }
     /** @return the value of the {@code pNext} field. */
-    @NativeType("void const *")
-    public long pNext() { return npNext(address()); }
+    public @NativeType("void const *") long pNext() { return npNext(address()); }
     /** @return a {@link VkDeviceAddressRangeKHR} view of the {@code addressRange} field. */
     public VkDeviceAddressRangeKHR addressRange() { return naddressRange(address()); }
     /** @return the value of the {@code addressFlags} field. */
-    @NativeType("VkAddressCommandFlagsKHR")
-    public int addressFlags() { return naddressFlags(address()); }
+    public @NativeType("VkAddressCommandFlagsKHR") int addressFlags() { return naddressFlags(address()); }
     /** @return the value of the {@code indexType} field. */
-    @NativeType("VkIndexType")
-    public int indexType() { return nindexType(address()); }
+    public @NativeType("VkIndexType") int indexType() { return nindexType(address()); }
 
     /** Sets the specified value to the {@code sType} field. */
     public VkBindIndexBuffer3InfoKHR sType(@NativeType("VkStructureType") int value) { nsType(address(), value); return this; }
@@ -127,7 +123,6 @@ public class VkBindIndexBuffer3InfoKHR extends Struct<VkBindIndexBuffer3InfoKHR>
         addressRange(addressRange);
         addressFlags(addressFlags);
         indexType(indexType);
-
         return this;
     }
 
@@ -157,7 +152,7 @@ public class VkBindIndexBuffer3InfoKHR extends Struct<VkBindIndexBuffer3InfoKHR>
 
     /** Returns a new {@code VkBindIndexBuffer3InfoKHR} instance allocated with {@link BufferUtils}. */
     public static VkBindIndexBuffer3InfoKHR create() {
-        ByteBuffer container = BufferUtils.createByteBuffer(SIZEOF);
+        var container = BufferUtils.createByteBuffer(SIZEOF);
         return new VkBindIndexBuffer3InfoKHR(memAddress(container), container);
     }
 
@@ -195,7 +190,7 @@ public class VkBindIndexBuffer3InfoKHR extends Struct<VkBindIndexBuffer3InfoKHR>
      * @param capacity the buffer capacity
      */
     public static VkBindIndexBuffer3InfoKHR.Buffer create(int capacity) {
-        ByteBuffer container = __create(capacity, SIZEOF);
+        var container = __create(capacity, SIZEOF);
         return new Buffer(memAddress(container), container, -1, 0, capacity, capacity);
     }
 
@@ -254,15 +249,15 @@ public class VkBindIndexBuffer3InfoKHR extends Struct<VkBindIndexBuffer3InfoKHR>
 
     // -----------------------------------
 
-    /** Unsafe version of {@link #sType}. */
+    /** Unsafe version of {@link #sType() sType}. */
     public static int nsType(long struct) { return memGetInt(struct + VkBindIndexBuffer3InfoKHR.STYPE); }
-    /** Unsafe version of {@link #pNext}. */
+    /** Unsafe version of {@link #pNext() pNext}. */
     public static long npNext(long struct) { return memGetAddress(struct + VkBindIndexBuffer3InfoKHR.PNEXT); }
-    /** Unsafe version of {@link #addressRange}. */
+    /** Unsafe version of {@link #addressRange() addressRange}. */
     public static VkDeviceAddressRangeKHR naddressRange(long struct) { return VkDeviceAddressRangeKHR.create(struct + VkBindIndexBuffer3InfoKHR.ADDRESSRANGE); }
-    /** Unsafe version of {@link #addressFlags}. */
+    /** Unsafe version of {@link #addressFlags() addressFlags}. */
     public static int naddressFlags(long struct) { return memGetInt(struct + VkBindIndexBuffer3InfoKHR.ADDRESSFLAGS); }
-    /** Unsafe version of {@link #indexType}. */
+    /** Unsafe version of {@link #indexType() indexType}. */
     public static int nindexType(long struct) { return memGetInt(struct + VkBindIndexBuffer3InfoKHR.INDEXTYPE); }
 
     /** Unsafe version of {@link #sType(int) sType}. */
@@ -320,19 +315,15 @@ public class VkBindIndexBuffer3InfoKHR extends Struct<VkBindIndexBuffer3InfoKHR>
         }
 
         /** @return the value of the {@code sType} field. */
-        @NativeType("VkStructureType")
-        public int sType() { return VkBindIndexBuffer3InfoKHR.nsType(address()); }
+        public @NativeType("VkStructureType") int sType() { return VkBindIndexBuffer3InfoKHR.nsType(address()); }
         /** @return the value of the {@code pNext} field. */
-        @NativeType("void const *")
-        public long pNext() { return VkBindIndexBuffer3InfoKHR.npNext(address()); }
+        public @NativeType("void const *") long pNext() { return VkBindIndexBuffer3InfoKHR.npNext(address()); }
         /** @return a {@link VkDeviceAddressRangeKHR} view of the {@code addressRange} field. */
         public VkDeviceAddressRangeKHR addressRange() { return VkBindIndexBuffer3InfoKHR.naddressRange(address()); }
         /** @return the value of the {@code addressFlags} field. */
-        @NativeType("VkAddressCommandFlagsKHR")
-        public int addressFlags() { return VkBindIndexBuffer3InfoKHR.naddressFlags(address()); }
+        public @NativeType("VkAddressCommandFlagsKHR") int addressFlags() { return VkBindIndexBuffer3InfoKHR.naddressFlags(address()); }
         /** @return the value of the {@code indexType} field. */
-        @NativeType("VkIndexType")
-        public int indexType() { return VkBindIndexBuffer3InfoKHR.nindexType(address()); }
+        public @NativeType("VkIndexType") int indexType() { return VkBindIndexBuffer3InfoKHR.nindexType(address()); }
 
         /** Sets the specified value to the {@code sType} field. */
         public VkBindIndexBuffer3InfoKHR.Buffer sType(@NativeType("VkStructureType") int value) { VkBindIndexBuffer3InfoKHR.nsType(address(), value); return this; }

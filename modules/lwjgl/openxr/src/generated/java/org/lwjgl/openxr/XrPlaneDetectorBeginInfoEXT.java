@@ -14,7 +14,6 @@ import org.lwjgl.system.*;
 
 import static org.lwjgl.system.Checks.*;
 import static org.lwjgl.system.MemoryUtil.*;
-import static org.lwjgl.system.MemoryStack.*;
 
 /**
  * <pre><code>
@@ -60,7 +59,7 @@ public class XrPlaneDetectorBeginInfoEXT extends Struct<XrPlaneDetectorBeginInfo
         XrPosef.createSafe(NULL);
         XrExtent3DfEXT.createSafe(NULL);
 
-        Layout layout = __struct(
+        var layout = __struct(
             __member(4),
             __member(POINTER_SIZE),
             __member(POINTER_SIZE),
@@ -108,39 +107,31 @@ public class XrPlaneDetectorBeginInfoEXT extends Struct<XrPlaneDetectorBeginInfo
      * <p>The created instance holds a strong reference to the container object.</p>
      */
     public XrPlaneDetectorBeginInfoEXT(ByteBuffer container) {
-        super(memAddress(container), __checkContainer(container, SIZEOF));
+        __checkContainer(container, SIZEOF);
+        super(memAddress(container), container);
     }
 
     @Override
     public int sizeof() { return SIZEOF; }
 
     /** @return the value of the {@code type} field. */
-    @NativeType("XrStructureType")
-    public int type() { return ntype(address()); }
+    public @NativeType("XrStructureType") int type() { return ntype(address()); }
     /** @return the value of the {@code next} field. */
-    @NativeType("void const *")
-    public long next() { return nnext(address()); }
+    public @NativeType("void const *") long next() { return nnext(address()); }
     /** @return the value of the {@code baseSpace} field. */
-    @NativeType("XrSpace")
-    public long baseSpace() { return nbaseSpace(address()); }
+    public @NativeType("XrSpace") long baseSpace() { return nbaseSpace(address()); }
     /** @return the value of the {@code time} field. */
-    @NativeType("XrTime")
-    public long time() { return ntime(address()); }
+    public @NativeType("XrTime") long time() { return ntime(address()); }
     /** @return the value of the {@code orientationCount} field. */
-    @NativeType("uint32_t")
-    public int orientationCount() { return norientationCount(address()); }
+    public @NativeType("uint32_t") int orientationCount() { return norientationCount(address()); }
     /** @return a {@link IntBuffer} view of the data pointed to by the {@code orientations} field. */
-    @NativeType("XrPlaneDetectorOrientationEXT const *")
-    public @Nullable IntBuffer orientations() { return norientations(address()); }
+    public @Nullable @NativeType("XrPlaneDetectorOrientationEXT const *") IntBuffer orientations() { return norientations(address()); }
     /** @return the value of the {@code semanticTypeCount} field. */
-    @NativeType("uint32_t")
-    public int semanticTypeCount() { return nsemanticTypeCount(address()); }
+    public @NativeType("uint32_t") int semanticTypeCount() { return nsemanticTypeCount(address()); }
     /** @return a {@link IntBuffer} view of the data pointed to by the {@code semanticTypes} field. */
-    @NativeType("XrPlaneDetectorSemanticTypeEXT const *")
-    public @Nullable IntBuffer semanticTypes() { return nsemanticTypes(address()); }
+    public @Nullable @NativeType("XrPlaneDetectorSemanticTypeEXT const *") IntBuffer semanticTypes() { return nsemanticTypes(address()); }
     /** @return the value of the {@code maxPlanes} field. */
-    @NativeType("uint32_t")
-    public int maxPlanes() { return nmaxPlanes(address()); }
+    public @NativeType("uint32_t") int maxPlanes() { return nmaxPlanes(address()); }
     /** @return the value of the {@code minArea} field. */
     public float minArea() { return nminArea(address()); }
     /** @return a {@link XrPosef} view of the {@code boundingBoxPose} field. */
@@ -206,7 +197,6 @@ public class XrPlaneDetectorBeginInfoEXT extends Struct<XrPlaneDetectorBeginInfo
         minArea(minArea);
         boundingBoxPose(boundingBoxPose);
         boundingBoxExtent(boundingBoxExtent);
-
         return this;
     }
 
@@ -236,7 +226,7 @@ public class XrPlaneDetectorBeginInfoEXT extends Struct<XrPlaneDetectorBeginInfo
 
     /** Returns a new {@code XrPlaneDetectorBeginInfoEXT} instance allocated with {@link BufferUtils}. */
     public static XrPlaneDetectorBeginInfoEXT create() {
-        ByteBuffer container = BufferUtils.createByteBuffer(SIZEOF);
+        var container = BufferUtils.createByteBuffer(SIZEOF);
         return new XrPlaneDetectorBeginInfoEXT(memAddress(container), container);
     }
 
@@ -274,7 +264,7 @@ public class XrPlaneDetectorBeginInfoEXT extends Struct<XrPlaneDetectorBeginInfo
      * @param capacity the buffer capacity
      */
     public static XrPlaneDetectorBeginInfoEXT.Buffer create(int capacity) {
-        ByteBuffer container = __create(capacity, SIZEOF);
+        var container = __create(capacity, SIZEOF);
         return new Buffer(memAddress(container), container, -1, 0, capacity, capacity);
     }
 
@@ -333,29 +323,29 @@ public class XrPlaneDetectorBeginInfoEXT extends Struct<XrPlaneDetectorBeginInfo
 
     // -----------------------------------
 
-    /** Unsafe version of {@link #type}. */
+    /** Unsafe version of {@link #type() type}. */
     public static int ntype(long struct) { return memGetInt(struct + XrPlaneDetectorBeginInfoEXT.TYPE); }
-    /** Unsafe version of {@link #next}. */
+    /** Unsafe version of {@link #next() next}. */
     public static long nnext(long struct) { return memGetAddress(struct + XrPlaneDetectorBeginInfoEXT.NEXT); }
-    /** Unsafe version of {@link #baseSpace}. */
+    /** Unsafe version of {@link #baseSpace() baseSpace}. */
     public static long nbaseSpace(long struct) { return memGetAddress(struct + XrPlaneDetectorBeginInfoEXT.BASESPACE); }
-    /** Unsafe version of {@link #time}. */
+    /** Unsafe version of {@link #time() time}. */
     public static long ntime(long struct) { return memGetLong(struct + XrPlaneDetectorBeginInfoEXT.TIME); }
-    /** Unsafe version of {@link #orientationCount}. */
+    /** Unsafe version of {@link #orientationCount() orientationCount}. */
     public static int norientationCount(long struct) { return memGetInt(struct + XrPlaneDetectorBeginInfoEXT.ORIENTATIONCOUNT); }
     /** Unsafe version of {@link #orientations() orientations}. */
     public static @Nullable IntBuffer norientations(long struct) { return memIntBufferSafe(memGetAddress(struct + XrPlaneDetectorBeginInfoEXT.ORIENTATIONS), norientationCount(struct)); }
-    /** Unsafe version of {@link #semanticTypeCount}. */
+    /** Unsafe version of {@link #semanticTypeCount() semanticTypeCount}. */
     public static int nsemanticTypeCount(long struct) { return memGetInt(struct + XrPlaneDetectorBeginInfoEXT.SEMANTICTYPECOUNT); }
     /** Unsafe version of {@link #semanticTypes() semanticTypes}. */
     public static @Nullable IntBuffer nsemanticTypes(long struct) { return memIntBufferSafe(memGetAddress(struct + XrPlaneDetectorBeginInfoEXT.SEMANTICTYPES), nsemanticTypeCount(struct)); }
-    /** Unsafe version of {@link #maxPlanes}. */
+    /** Unsafe version of {@link #maxPlanes() maxPlanes}. */
     public static int nmaxPlanes(long struct) { return memGetInt(struct + XrPlaneDetectorBeginInfoEXT.MAXPLANES); }
-    /** Unsafe version of {@link #minArea}. */
+    /** Unsafe version of {@link #minArea() minArea}. */
     public static float nminArea(long struct) { return memGetFloat(struct + XrPlaneDetectorBeginInfoEXT.MINAREA); }
-    /** Unsafe version of {@link #boundingBoxPose}. */
+    /** Unsafe version of {@link #boundingBoxPose() boundingBoxPose}. */
     public static XrPosef nboundingBoxPose(long struct) { return XrPosef.create(struct + XrPlaneDetectorBeginInfoEXT.BOUNDINGBOXPOSE); }
-    /** Unsafe version of {@link #boundingBoxExtent}. */
+    /** Unsafe version of {@link #boundingBoxExtent() boundingBoxExtent}. */
     public static XrExtent3DfEXT nboundingBoxExtent(long struct) { return XrExtent3DfEXT.create(struct + XrPlaneDetectorBeginInfoEXT.BOUNDINGBOXEXTENT); }
 
     /** Unsafe version of {@link #type(int) type}. */
@@ -369,11 +359,21 @@ public class XrPlaneDetectorBeginInfoEXT extends Struct<XrPlaneDetectorBeginInfo
     /** Sets the specified value to the {@code orientationCount} field of the specified {@code struct}. */
     public static void norientationCount(long struct, int value) { memPutInt(struct + XrPlaneDetectorBeginInfoEXT.ORIENTATIONCOUNT, value); }
     /** Unsafe version of {@link #orientations(IntBuffer) orientations}. */
-    public static void norientations(long struct, @Nullable IntBuffer value) { memPutAddress(struct + XrPlaneDetectorBeginInfoEXT.ORIENTATIONS, memAddressSafe(value)); if (value != null) { norientationCount(struct, value.remaining()); } }
+    public static void norientations(long struct, @Nullable IntBuffer value) {
+        memPutAddress(struct + XrPlaneDetectorBeginInfoEXT.ORIENTATIONS, memAddressSafe(value));
+        if (value != null) {
+            norientationCount(struct, value.remaining());
+        }
+    }
     /** Sets the specified value to the {@code semanticTypeCount} field of the specified {@code struct}. */
     public static void nsemanticTypeCount(long struct, int value) { memPutInt(struct + XrPlaneDetectorBeginInfoEXT.SEMANTICTYPECOUNT, value); }
     /** Unsafe version of {@link #semanticTypes(IntBuffer) semanticTypes}. */
-    public static void nsemanticTypes(long struct, @Nullable IntBuffer value) { memPutAddress(struct + XrPlaneDetectorBeginInfoEXT.SEMANTICTYPES, memAddressSafe(value)); if (value != null) { nsemanticTypeCount(struct, value.remaining()); } }
+    public static void nsemanticTypes(long struct, @Nullable IntBuffer value) {
+        memPutAddress(struct + XrPlaneDetectorBeginInfoEXT.SEMANTICTYPES, memAddressSafe(value));
+        if (value != null) {
+            nsemanticTypeCount(struct, value.remaining());
+        }
+    }
     /** Unsafe version of {@link #maxPlanes(int) maxPlanes}. */
     public static void nmaxPlanes(long struct, int value) { memPutInt(struct + XrPlaneDetectorBeginInfoEXT.MAXPLANES, value); }
     /** Unsafe version of {@link #minArea(float) minArea}. */
@@ -436,32 +436,23 @@ public class XrPlaneDetectorBeginInfoEXT extends Struct<XrPlaneDetectorBeginInfo
         }
 
         /** @return the value of the {@code type} field. */
-        @NativeType("XrStructureType")
-        public int type() { return XrPlaneDetectorBeginInfoEXT.ntype(address()); }
+        public @NativeType("XrStructureType") int type() { return XrPlaneDetectorBeginInfoEXT.ntype(address()); }
         /** @return the value of the {@code next} field. */
-        @NativeType("void const *")
-        public long next() { return XrPlaneDetectorBeginInfoEXT.nnext(address()); }
+        public @NativeType("void const *") long next() { return XrPlaneDetectorBeginInfoEXT.nnext(address()); }
         /** @return the value of the {@code baseSpace} field. */
-        @NativeType("XrSpace")
-        public long baseSpace() { return XrPlaneDetectorBeginInfoEXT.nbaseSpace(address()); }
+        public @NativeType("XrSpace") long baseSpace() { return XrPlaneDetectorBeginInfoEXT.nbaseSpace(address()); }
         /** @return the value of the {@code time} field. */
-        @NativeType("XrTime")
-        public long time() { return XrPlaneDetectorBeginInfoEXT.ntime(address()); }
+        public @NativeType("XrTime") long time() { return XrPlaneDetectorBeginInfoEXT.ntime(address()); }
         /** @return the value of the {@code orientationCount} field. */
-        @NativeType("uint32_t")
-        public int orientationCount() { return XrPlaneDetectorBeginInfoEXT.norientationCount(address()); }
+        public @NativeType("uint32_t") int orientationCount() { return XrPlaneDetectorBeginInfoEXT.norientationCount(address()); }
         /** @return a {@link IntBuffer} view of the data pointed to by the {@code orientations} field. */
-        @NativeType("XrPlaneDetectorOrientationEXT const *")
-        public @Nullable IntBuffer orientations() { return XrPlaneDetectorBeginInfoEXT.norientations(address()); }
+        public @Nullable @NativeType("XrPlaneDetectorOrientationEXT const *") IntBuffer orientations() { return XrPlaneDetectorBeginInfoEXT.norientations(address()); }
         /** @return the value of the {@code semanticTypeCount} field. */
-        @NativeType("uint32_t")
-        public int semanticTypeCount() { return XrPlaneDetectorBeginInfoEXT.nsemanticTypeCount(address()); }
+        public @NativeType("uint32_t") int semanticTypeCount() { return XrPlaneDetectorBeginInfoEXT.nsemanticTypeCount(address()); }
         /** @return a {@link IntBuffer} view of the data pointed to by the {@code semanticTypes} field. */
-        @NativeType("XrPlaneDetectorSemanticTypeEXT const *")
-        public @Nullable IntBuffer semanticTypes() { return XrPlaneDetectorBeginInfoEXT.nsemanticTypes(address()); }
+        public @Nullable @NativeType("XrPlaneDetectorSemanticTypeEXT const *") IntBuffer semanticTypes() { return XrPlaneDetectorBeginInfoEXT.nsemanticTypes(address()); }
         /** @return the value of the {@code maxPlanes} field. */
-        @NativeType("uint32_t")
-        public int maxPlanes() { return XrPlaneDetectorBeginInfoEXT.nmaxPlanes(address()); }
+        public @NativeType("uint32_t") int maxPlanes() { return XrPlaneDetectorBeginInfoEXT.nmaxPlanes(address()); }
         /** @return the value of the {@code minArea} field. */
         public float minArea() { return XrPlaneDetectorBeginInfoEXT.nminArea(address()); }
         /** @return a {@link XrPosef} view of the {@code boundingBoxPose} field. */

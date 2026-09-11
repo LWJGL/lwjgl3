@@ -14,7 +14,6 @@ import org.lwjgl.system.*;
 
 import static org.lwjgl.system.Checks.*;
 import static org.lwjgl.system.MemoryUtil.*;
-import static org.lwjgl.system.MemoryStack.*;
 
 /**
  * <pre>{@code
@@ -40,7 +39,7 @@ public class IOURingBufStatus extends Struct<IOURingBufStatus> implements Native
         RESV;
 
     static {
-        Layout layout = __struct(
+        var layout = __struct(
             __member(4),
             __member(4),
             __array(4, 8)
@@ -70,18 +69,17 @@ public class IOURingBufStatus extends Struct<IOURingBufStatus> implements Native
      * <p>The created instance holds a strong reference to the container object.</p>
      */
     public IOURingBufStatus(ByteBuffer container) {
-        super(memAddress(container), __checkContainer(container, SIZEOF));
+        __checkContainer(container, SIZEOF);
+        super(memAddress(container), container);
     }
 
     @Override
     public int sizeof() { return SIZEOF; }
 
     /** @return the value of the {@code buf_group} field. */
-    @NativeType("__u32")
-    public int buf_group() { return nbuf_group(address()); }
+    public @NativeType("__u32") int buf_group() { return nbuf_group(address()); }
     /** @return the value of the {@code head} field. */
-    @NativeType("__u32")
-    public int head() { return nhead(address()); }
+    public @NativeType("__u32") int head() { return nhead(address()); }
 
     /** Sets the specified value to the {@code buf_group} field. */
     public IOURingBufStatus buf_group(@NativeType("__u32") int value) { nbuf_group(address(), value); return this; }
@@ -95,7 +93,6 @@ public class IOURingBufStatus extends Struct<IOURingBufStatus> implements Native
     ) {
         buf_group(buf_group);
         head(head);
-
         return this;
     }
 
@@ -125,7 +122,7 @@ public class IOURingBufStatus extends Struct<IOURingBufStatus> implements Native
 
     /** Returns a new {@code IOURingBufStatus} instance allocated with {@link BufferUtils}. */
     public static IOURingBufStatus create() {
-        ByteBuffer container = BufferUtils.createByteBuffer(SIZEOF);
+        var container = BufferUtils.createByteBuffer(SIZEOF);
         return new IOURingBufStatus(memAddress(container), container);
     }
 
@@ -163,7 +160,7 @@ public class IOURingBufStatus extends Struct<IOURingBufStatus> implements Native
      * @param capacity the buffer capacity
      */
     public static IOURingBufStatus.Buffer create(int capacity) {
-        ByteBuffer container = __create(capacity, SIZEOF);
+        var container = __create(capacity, SIZEOF);
         return new Buffer(memAddress(container), container, -1, 0, capacity, capacity);
     }
 
@@ -222,26 +219,24 @@ public class IOURingBufStatus extends Struct<IOURingBufStatus> implements Native
 
     // -----------------------------------
 
-    /** Unsafe version of {@link #buf_group}. */
+    /** Unsafe version of {@link #buf_group() buf_group}. */
     public static int nbuf_group(long struct) { return memGetInt(struct + IOURingBufStatus.BUF_GROUP); }
-    /** Unsafe version of {@link #head}. */
+    /** Unsafe version of {@link #head() head}. */
     public static int nhead(long struct) { return memGetInt(struct + IOURingBufStatus.HEAD); }
     static IntBuffer nresv(long struct) { return memIntBuffer(struct + IOURingBufStatus.RESV, 8); }
-    static int nresv(long struct, int index) {
-        return memGetInt(struct + IOURingBufStatus.RESV + check(index, 8) * 4);
-    }
+    static int nresv(long struct, int index) { return memGetInt(struct + IOURingBufStatus.RESV + check(index, 8) * 4); }
 
     /** Unsafe version of {@link #buf_group(int) buf_group}. */
     public static void nbuf_group(long struct, int value) { memPutInt(struct + IOURingBufStatus.BUF_GROUP, value); }
     /** Unsafe version of {@link #head(int) head}. */
     public static void nhead(long struct, int value) { memPutInt(struct + IOURingBufStatus.HEAD, value); }
     static void nresv(long struct, IntBuffer value) {
-        if (CHECKS) { checkGT(value, 8); }
+        if (CHECKS) {
+            checkGT(value, 8);
+        }
         memCopy(memAddress(value), struct + IOURingBufStatus.RESV, value.remaining() * 4);
     }
-    static void nresv(long struct, int index, int value) {
-        memPutInt(struct + IOURingBufStatus.RESV + check(index, 8) * 4, value);
-    }
+    static void nresv(long struct, int index, int value) { memPutInt(struct + IOURingBufStatus.RESV + check(index, 8) * 4, value); }
 
     // -----------------------------------
 
@@ -287,11 +282,9 @@ public class IOURingBufStatus extends Struct<IOURingBufStatus> implements Native
         }
 
         /** @return the value of the {@code buf_group} field. */
-        @NativeType("__u32")
-        public int buf_group() { return IOURingBufStatus.nbuf_group(address()); }
+        public @NativeType("__u32") int buf_group() { return IOURingBufStatus.nbuf_group(address()); }
         /** @return the value of the {@code head} field. */
-        @NativeType("__u32")
-        public int head() { return IOURingBufStatus.nhead(address()); }
+        public @NativeType("__u32") int head() { return IOURingBufStatus.nhead(address()); }
 
         /** Sets the specified value to the {@code buf_group} field. */
         public IOURingBufStatus.Buffer buf_group(@NativeType("__u32") int value) { IOURingBufStatus.nbuf_group(address(), value); return this; }

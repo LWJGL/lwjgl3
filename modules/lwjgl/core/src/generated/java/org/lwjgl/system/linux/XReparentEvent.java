@@ -14,7 +14,6 @@ import org.lwjgl.system.*;
 
 import static org.lwjgl.system.Checks.*;
 import static org.lwjgl.system.MemoryUtil.*;
-import static org.lwjgl.system.MemoryStack.*;
 
 /**
  * <pre>{@code
@@ -53,7 +52,7 @@ public class XReparentEvent extends Struct<XReparentEvent> implements NativeReso
         OVERRIDE_REDIRECT;
 
     static {
-        Layout layout = __struct(
+        var layout = __struct(
             __member(4),
             __member(CLONG_SIZE),
             __member(4),
@@ -97,7 +96,8 @@ public class XReparentEvent extends Struct<XReparentEvent> implements NativeReso
      * <p>The created instance holds a strong reference to the container object.</p>
      */
     public XReparentEvent(ByteBuffer container) {
-        super(memAddress(container), __checkContainer(container, SIZEOF));
+        __checkContainer(container, SIZEOF);
+        super(memAddress(container), container);
     }
 
     @Override
@@ -106,23 +106,17 @@ public class XReparentEvent extends Struct<XReparentEvent> implements NativeReso
     /** @return the value of the {@code type} field. */
     public int type() { return ntype(address()); }
     /** @return the value of the {@code serial} field. */
-    @NativeType("unsigned long")
-    public long serial() { return nserial(address()); }
+    public @NativeType("unsigned long") long serial() { return nserial(address()); }
     /** @return the value of the {@code send_event} field. */
-    @NativeType("Bool")
-    public boolean send_event() { return nsend_event(address()) != 0; }
+    public @NativeType("Bool") boolean send_event() { return nsend_event(address()) != 0; }
     /** @return the value of the {@code display} field. */
-    @NativeType("Display *")
-    public long display() { return ndisplay(address()); }
+    public @NativeType("Display *") long display() { return ndisplay(address()); }
     /** @return the value of the {@code event} field. */
-    @NativeType("Window")
-    public long event() { return nevent(address()); }
+    public @NativeType("Window") long event() { return nevent(address()); }
     /** @return the value of the {@code window} field. */
-    @NativeType("Window")
-    public long window() { return nwindow(address()); }
+    public @NativeType("Window") long window() { return nwindow(address()); }
     /** @return the value of the {@code parent} field. */
-    @NativeType("Window")
-    public long parent() { return nparent(address()); }
+    public @NativeType("Window") long parent() { return nparent(address()); }
     /** @return the value of the {@code x} field. */
     public int x() { return nx(address()); }
     /** @return the value of the {@code y} field. */
@@ -174,7 +168,6 @@ public class XReparentEvent extends Struct<XReparentEvent> implements NativeReso
         x(x);
         y(y);
         override_redirect(override_redirect);
-
         return this;
     }
 
@@ -204,7 +197,7 @@ public class XReparentEvent extends Struct<XReparentEvent> implements NativeReso
 
     /** Returns a new {@code XReparentEvent} instance allocated with {@link BufferUtils}. */
     public static XReparentEvent create() {
-        ByteBuffer container = BufferUtils.createByteBuffer(SIZEOF);
+        var container = BufferUtils.createByteBuffer(SIZEOF);
         return new XReparentEvent(memAddress(container), container);
     }
 
@@ -242,7 +235,7 @@ public class XReparentEvent extends Struct<XReparentEvent> implements NativeReso
      * @param capacity the buffer capacity
      */
     public static XReparentEvent.Buffer create(int capacity) {
-        ByteBuffer container = __create(capacity, SIZEOF);
+        var container = __create(capacity, SIZEOF);
         return new Buffer(memAddress(container), container, -1, 0, capacity, capacity);
     }
 
@@ -301,25 +294,25 @@ public class XReparentEvent extends Struct<XReparentEvent> implements NativeReso
 
     // -----------------------------------
 
-    /** Unsafe version of {@link #type}. */
+    /** Unsafe version of {@link #type() type}. */
     public static int ntype(long struct) { return memGetInt(struct + XReparentEvent.TYPE); }
-    /** Unsafe version of {@link #serial}. */
-    public static long nserial(long struct) { return memGetCLong(struct + XReparentEvent.SERIAL); }
-    /** Unsafe version of {@link #send_event}. */
+    /** Unsafe version of {@link #serial() serial}. */
+    public static long nserial(long struct) { return memGetCULong(struct + XReparentEvent.SERIAL); }
+    /** Unsafe version of {@link #send_event() send_event}. */
     public static int nsend_event(long struct) { return memGetInt(struct + XReparentEvent.SEND_EVENT); }
-    /** Unsafe version of {@link #display}. */
+    /** Unsafe version of {@link #display() display}. */
     public static long ndisplay(long struct) { return memGetAddress(struct + XReparentEvent.DISPLAY); }
-    /** Unsafe version of {@link #event}. */
-    public static long nevent(long struct) { return memGetCLong(struct + XReparentEvent.EVENT); }
-    /** Unsafe version of {@link #window}. */
-    public static long nwindow(long struct) { return memGetCLong(struct + XReparentEvent.WINDOW); }
-    /** Unsafe version of {@link #parent}. */
-    public static long nparent(long struct) { return memGetCLong(struct + XReparentEvent.PARENT); }
-    /** Unsafe version of {@link #x}. */
+    /** Unsafe version of {@link #event() event}. */
+    public static long nevent(long struct) { return memGetCULong(struct + XReparentEvent.EVENT); }
+    /** Unsafe version of {@link #window() window}. */
+    public static long nwindow(long struct) { return memGetCULong(struct + XReparentEvent.WINDOW); }
+    /** Unsafe version of {@link #parent() parent}. */
+    public static long nparent(long struct) { return memGetCULong(struct + XReparentEvent.PARENT); }
+    /** Unsafe version of {@link #x() x}. */
     public static int nx(long struct) { return memGetInt(struct + XReparentEvent.X); }
-    /** Unsafe version of {@link #y}. */
+    /** Unsafe version of {@link #y() y}. */
     public static int ny(long struct) { return memGetInt(struct + XReparentEvent.Y); }
-    /** Unsafe version of {@link #override_redirect}. */
+    /** Unsafe version of {@link #override_redirect() override_redirect}. */
     public static int noverride_redirect(long struct) { return memGetInt(struct + XReparentEvent.OVERRIDE_REDIRECT); }
 
     /** Unsafe version of {@link #type(int) type}. */
@@ -398,23 +391,17 @@ public class XReparentEvent extends Struct<XReparentEvent> implements NativeReso
         /** @return the value of the {@code type} field. */
         public int type() { return XReparentEvent.ntype(address()); }
         /** @return the value of the {@code serial} field. */
-        @NativeType("unsigned long")
-        public long serial() { return XReparentEvent.nserial(address()); }
+        public @NativeType("unsigned long") long serial() { return XReparentEvent.nserial(address()); }
         /** @return the value of the {@code send_event} field. */
-        @NativeType("Bool")
-        public boolean send_event() { return XReparentEvent.nsend_event(address()) != 0; }
+        public @NativeType("Bool") boolean send_event() { return XReparentEvent.nsend_event(address()) != 0; }
         /** @return the value of the {@code display} field. */
-        @NativeType("Display *")
-        public long display() { return XReparentEvent.ndisplay(address()); }
+        public @NativeType("Display *") long display() { return XReparentEvent.ndisplay(address()); }
         /** @return the value of the {@code event} field. */
-        @NativeType("Window")
-        public long event() { return XReparentEvent.nevent(address()); }
+        public @NativeType("Window") long event() { return XReparentEvent.nevent(address()); }
         /** @return the value of the {@code window} field. */
-        @NativeType("Window")
-        public long window() { return XReparentEvent.nwindow(address()); }
+        public @NativeType("Window") long window() { return XReparentEvent.nwindow(address()); }
         /** @return the value of the {@code parent} field. */
-        @NativeType("Window")
-        public long parent() { return XReparentEvent.nparent(address()); }
+        public @NativeType("Window") long parent() { return XReparentEvent.nparent(address()); }
         /** @return the value of the {@code x} field. */
         public int x() { return XReparentEvent.nx(address()); }
         /** @return the value of the {@code y} field. */

@@ -14,7 +14,6 @@ import org.lwjgl.system.*;
 
 import static org.lwjgl.system.Checks.*;
 import static org.lwjgl.system.MemoryUtil.*;
-import static org.lwjgl.system.MemoryStack.*;
 
 /**
  * <pre><code>
@@ -41,7 +40,7 @@ public class VkImageDescriptorInfoEXT extends Struct<VkImageDescriptorInfoEXT> i
         LAYOUT;
 
     static {
-        Layout layout = __struct(
+        var layout = __struct(
             __member(4),
             __member(POINTER_SIZE),
             __member(POINTER_SIZE),
@@ -73,24 +72,21 @@ public class VkImageDescriptorInfoEXT extends Struct<VkImageDescriptorInfoEXT> i
      * <p>The created instance holds a strong reference to the container object.</p>
      */
     public VkImageDescriptorInfoEXT(ByteBuffer container) {
-        super(memAddress(container), __checkContainer(container, SIZEOF));
+        __checkContainer(container, SIZEOF);
+        super(memAddress(container), container);
     }
 
     @Override
     public int sizeof() { return SIZEOF; }
 
     /** @return the value of the {@code sType} field. */
-    @NativeType("VkStructureType")
-    public int sType() { return nsType(address()); }
+    public @NativeType("VkStructureType") int sType() { return nsType(address()); }
     /** @return the value of the {@code pNext} field. */
-    @NativeType("void const *")
-    public long pNext() { return npNext(address()); }
+    public @NativeType("void const *") long pNext() { return npNext(address()); }
     /** @return a {@link VkImageViewCreateInfo} view of the struct pointed to by the {@code pView} field. */
-    @NativeType("VkImageViewCreateInfo const *")
-    public VkImageViewCreateInfo pView() { return npView(address()); }
+    public @NativeType("VkImageViewCreateInfo const *") VkImageViewCreateInfo pView() { return npView(address()); }
     /** @return the value of the {@code layout} field. */
-    @NativeType("VkImageLayout")
-    public int layout() { return nlayout(address()); }
+    public @NativeType("VkImageLayout") int layout() { return nlayout(address()); }
 
     /** Sets the specified value to the {@code sType} field. */
     public VkImageDescriptorInfoEXT sType(@NativeType("VkStructureType") int value) { nsType(address(), value); return this; }
@@ -114,7 +110,6 @@ public class VkImageDescriptorInfoEXT extends Struct<VkImageDescriptorInfoEXT> i
         pNext(pNext);
         pView(pView);
         layout(layout);
-
         return this;
     }
 
@@ -144,7 +139,7 @@ public class VkImageDescriptorInfoEXT extends Struct<VkImageDescriptorInfoEXT> i
 
     /** Returns a new {@code VkImageDescriptorInfoEXT} instance allocated with {@link BufferUtils}. */
     public static VkImageDescriptorInfoEXT create() {
-        ByteBuffer container = BufferUtils.createByteBuffer(SIZEOF);
+        var container = BufferUtils.createByteBuffer(SIZEOF);
         return new VkImageDescriptorInfoEXT(memAddress(container), container);
     }
 
@@ -182,7 +177,7 @@ public class VkImageDescriptorInfoEXT extends Struct<VkImageDescriptorInfoEXT> i
      * @param capacity the buffer capacity
      */
     public static VkImageDescriptorInfoEXT.Buffer create(int capacity) {
-        ByteBuffer container = __create(capacity, SIZEOF);
+        var container = __create(capacity, SIZEOF);
         return new Buffer(memAddress(container), container, -1, 0, capacity, capacity);
     }
 
@@ -241,13 +236,13 @@ public class VkImageDescriptorInfoEXT extends Struct<VkImageDescriptorInfoEXT> i
 
     // -----------------------------------
 
-    /** Unsafe version of {@link #sType}. */
+    /** Unsafe version of {@link #sType() sType}. */
     public static int nsType(long struct) { return memGetInt(struct + VkImageDescriptorInfoEXT.STYPE); }
-    /** Unsafe version of {@link #pNext}. */
+    /** Unsafe version of {@link #pNext() pNext}. */
     public static long npNext(long struct) { return memGetAddress(struct + VkImageDescriptorInfoEXT.PNEXT); }
-    /** Unsafe version of {@link #pView}. */
+    /** Unsafe version of {@link #pView() pView}. */
     public static VkImageViewCreateInfo npView(long struct) { return VkImageViewCreateInfo.create(memGetAddress(struct + VkImageDescriptorInfoEXT.PVIEW)); }
-    /** Unsafe version of {@link #layout}. */
+    /** Unsafe version of {@link #layout() layout}. */
     public static int nlayout(long struct) { return memGetInt(struct + VkImageDescriptorInfoEXT.LAYOUT); }
 
     /** Unsafe version of {@link #sType(int) sType}. */
@@ -312,17 +307,13 @@ public class VkImageDescriptorInfoEXT extends Struct<VkImageDescriptorInfoEXT> i
         }
 
         /** @return the value of the {@code sType} field. */
-        @NativeType("VkStructureType")
-        public int sType() { return VkImageDescriptorInfoEXT.nsType(address()); }
+        public @NativeType("VkStructureType") int sType() { return VkImageDescriptorInfoEXT.nsType(address()); }
         /** @return the value of the {@code pNext} field. */
-        @NativeType("void const *")
-        public long pNext() { return VkImageDescriptorInfoEXT.npNext(address()); }
+        public @NativeType("void const *") long pNext() { return VkImageDescriptorInfoEXT.npNext(address()); }
         /** @return a {@link VkImageViewCreateInfo} view of the struct pointed to by the {@code pView} field. */
-        @NativeType("VkImageViewCreateInfo const *")
-        public VkImageViewCreateInfo pView() { return VkImageDescriptorInfoEXT.npView(address()); }
+        public @NativeType("VkImageViewCreateInfo const *") VkImageViewCreateInfo pView() { return VkImageDescriptorInfoEXT.npView(address()); }
         /** @return the value of the {@code layout} field. */
-        @NativeType("VkImageLayout")
-        public int layout() { return VkImageDescriptorInfoEXT.nlayout(address()); }
+        public @NativeType("VkImageLayout") int layout() { return VkImageDescriptorInfoEXT.nlayout(address()); }
 
         /** Sets the specified value to the {@code sType} field. */
         public VkImageDescriptorInfoEXT.Buffer sType(@NativeType("VkStructureType") int value) { VkImageDescriptorInfoEXT.nsType(address(), value); return this; }

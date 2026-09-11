@@ -12,9 +12,7 @@ import java.nio.*;
 import org.lwjgl.*;
 import org.lwjgl.system.*;
 
-import static org.lwjgl.system.Checks.*;
 import static org.lwjgl.system.MemoryUtil.*;
-import static org.lwjgl.system.MemoryStack.*;
 
 /**
  * <pre><code>
@@ -69,7 +67,6 @@ public class VkRenderPassInputAttachmentAspectCreateInfoKHR extends VkRenderPass
         sType(sType);
         pNext(pNext);
         pAspectReferences(pAspectReferences);
-
         return this;
     }
 
@@ -99,7 +96,7 @@ public class VkRenderPassInputAttachmentAspectCreateInfoKHR extends VkRenderPass
 
     /** Returns a new {@code VkRenderPassInputAttachmentAspectCreateInfoKHR} instance allocated with {@link BufferUtils}. */
     public static VkRenderPassInputAttachmentAspectCreateInfoKHR create() {
-        ByteBuffer container = BufferUtils.createByteBuffer(SIZEOF);
+        var container = BufferUtils.createByteBuffer(SIZEOF);
         return new VkRenderPassInputAttachmentAspectCreateInfoKHR(memAddress(container), container);
     }
 
@@ -137,7 +134,7 @@ public class VkRenderPassInputAttachmentAspectCreateInfoKHR extends VkRenderPass
      * @param capacity the buffer capacity
      */
     public static VkRenderPassInputAttachmentAspectCreateInfoKHR.Buffer create(int capacity) {
-        ByteBuffer container = __create(capacity, SIZEOF);
+        var container = __create(capacity, SIZEOF);
         return new Buffer(memAddress(container), container, -1, 0, capacity, capacity);
     }
 

@@ -47,7 +47,7 @@ public class CXIdxEntityRefInfo extends Struct<CXIdxEntityRefInfo> {
         CXCursor.createSafe(NULL);
         CXIdxLoc.createSafe(NULL);
 
-        Layout layout = __struct(
+        var layout = __struct(
             __member(4),
             __member(CXCursor.SIZEOF, CXCursor.ALIGNOF),
             __member(CXIdxLoc.SIZEOF, CXIdxLoc.ALIGNOF),
@@ -85,31 +85,27 @@ public class CXIdxEntityRefInfo extends Struct<CXIdxEntityRefInfo> {
      * <p>The created instance holds a strong reference to the container object.</p>
      */
     public CXIdxEntityRefInfo(ByteBuffer container) {
-        super(memAddress(container), __checkContainer(container, SIZEOF));
+        __checkContainer(container, SIZEOF);
+        super(memAddress(container), container);
     }
 
     @Override
     public int sizeof() { return SIZEOF; }
 
     /** @return the value of the {@code kind} field. */
-    @NativeType("CXIdxEntityRefKind")
-    public int kind() { return nkind(address()); }
+    public @NativeType("CXIdxEntityRefKind") int kind() { return nkind(address()); }
     /** @return a {@link CXCursor} view of the {@code cursor} field. */
     public CXCursor cursor() { return ncursor(address()); }
     /** @return a {@link CXIdxLoc} view of the {@code loc} field. */
     public CXIdxLoc loc() { return nloc(address()); }
     /** @return a {@link CXIdxEntityInfo} view of the struct pointed to by the {@code referencedEntity} field. */
-    @NativeType("CXIdxEntityInfo const *")
-    public CXIdxEntityInfo referencedEntity() { return nreferencedEntity(address()); }
+    public @NativeType("CXIdxEntityInfo const *") CXIdxEntityInfo referencedEntity() { return nreferencedEntity(address()); }
     /** @return a {@link CXIdxEntityInfo} view of the struct pointed to by the {@code parentEntity} field. */
-    @NativeType("CXIdxEntityInfo const *")
-    public CXIdxEntityInfo parentEntity() { return nparentEntity(address()); }
+    public @NativeType("CXIdxEntityInfo const *") CXIdxEntityInfo parentEntity() { return nparentEntity(address()); }
     /** @return a {@link CXIdxContainerInfo} view of the struct pointed to by the {@code container} field. */
-    @NativeType("CXIdxContainerInfo const *")
-    public CXIdxContainerInfo container() { return ncontainer(address()); }
+    public @NativeType("CXIdxContainerInfo const *") CXIdxContainerInfo container() { return ncontainer(address()); }
     /** @return the value of the {@code role} field. */
-    @NativeType("CXSymbolRole")
-    public int role() { return nrole(address()); }
+    public @NativeType("CXSymbolRole") int role() { return nrole(address()); }
 
     // -----------------------------------
 
@@ -140,19 +136,19 @@ public class CXIdxEntityRefInfo extends Struct<CXIdxEntityRefInfo> {
 
     // -----------------------------------
 
-    /** Unsafe version of {@link #kind}. */
+    /** Unsafe version of {@link #kind() kind}. */
     public static int nkind(long struct) { return memGetInt(struct + CXIdxEntityRefInfo.KIND); }
-    /** Unsafe version of {@link #cursor}. */
+    /** Unsafe version of {@link #cursor() cursor}. */
     public static CXCursor ncursor(long struct) { return CXCursor.create(struct + CXIdxEntityRefInfo.CURSOR); }
-    /** Unsafe version of {@link #loc}. */
+    /** Unsafe version of {@link #loc() loc}. */
     public static CXIdxLoc nloc(long struct) { return CXIdxLoc.create(struct + CXIdxEntityRefInfo.LOC); }
-    /** Unsafe version of {@link #referencedEntity}. */
+    /** Unsafe version of {@link #referencedEntity() referencedEntity}. */
     public static CXIdxEntityInfo nreferencedEntity(long struct) { return CXIdxEntityInfo.create(memGetAddress(struct + CXIdxEntityRefInfo.REFERENCEDENTITY)); }
-    /** Unsafe version of {@link #parentEntity}. */
+    /** Unsafe version of {@link #parentEntity() parentEntity}. */
     public static CXIdxEntityInfo nparentEntity(long struct) { return CXIdxEntityInfo.create(memGetAddress(struct + CXIdxEntityRefInfo.PARENTENTITY)); }
-    /** Unsafe version of {@link #container}. */
+    /** Unsafe version of {@link #container() container}. */
     public static CXIdxContainerInfo ncontainer(long struct) { return CXIdxContainerInfo.create(memGetAddress(struct + CXIdxEntityRefInfo.CONTAINER)); }
-    /** Unsafe version of {@link #role}. */
+    /** Unsafe version of {@link #role() role}. */
     public static int nrole(long struct) { return memGetInt(struct + CXIdxEntityRefInfo.ROLE); }
 
     // -----------------------------------
@@ -199,24 +195,19 @@ public class CXIdxEntityRefInfo extends Struct<CXIdxEntityRefInfo> {
         }
 
         /** @return the value of the {@code kind} field. */
-        @NativeType("CXIdxEntityRefKind")
-        public int kind() { return CXIdxEntityRefInfo.nkind(address()); }
+        public @NativeType("CXIdxEntityRefKind") int kind() { return CXIdxEntityRefInfo.nkind(address()); }
         /** @return a {@link CXCursor} view of the {@code cursor} field. */
         public CXCursor cursor() { return CXIdxEntityRefInfo.ncursor(address()); }
         /** @return a {@link CXIdxLoc} view of the {@code loc} field. */
         public CXIdxLoc loc() { return CXIdxEntityRefInfo.nloc(address()); }
         /** @return a {@link CXIdxEntityInfo} view of the struct pointed to by the {@code referencedEntity} field. */
-        @NativeType("CXIdxEntityInfo const *")
-        public CXIdxEntityInfo referencedEntity() { return CXIdxEntityRefInfo.nreferencedEntity(address()); }
+        public @NativeType("CXIdxEntityInfo const *") CXIdxEntityInfo referencedEntity() { return CXIdxEntityRefInfo.nreferencedEntity(address()); }
         /** @return a {@link CXIdxEntityInfo} view of the struct pointed to by the {@code parentEntity} field. */
-        @NativeType("CXIdxEntityInfo const *")
-        public CXIdxEntityInfo parentEntity() { return CXIdxEntityRefInfo.nparentEntity(address()); }
+        public @NativeType("CXIdxEntityInfo const *") CXIdxEntityInfo parentEntity() { return CXIdxEntityRefInfo.nparentEntity(address()); }
         /** @return a {@link CXIdxContainerInfo} view of the struct pointed to by the {@code container} field. */
-        @NativeType("CXIdxContainerInfo const *")
-        public CXIdxContainerInfo container() { return CXIdxEntityRefInfo.ncontainer(address()); }
+        public @NativeType("CXIdxContainerInfo const *") CXIdxContainerInfo container() { return CXIdxEntityRefInfo.ncontainer(address()); }
         /** @return the value of the {@code role} field. */
-        @NativeType("CXSymbolRole")
-        public int role() { return CXIdxEntityRefInfo.nrole(address()); }
+        public @NativeType("CXSymbolRole") int role() { return CXIdxEntityRefInfo.nrole(address()); }
 
     }
 

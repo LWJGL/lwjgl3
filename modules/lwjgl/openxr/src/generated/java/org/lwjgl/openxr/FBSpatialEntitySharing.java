@@ -5,15 +5,25 @@
  */
 package org.lwjgl.openxr;
 
+import java.lang.foreign.*;
 import java.nio.*;
 
 import org.lwjgl.system.*;
+import org.lwjgl.system.ffm.*;
 
 import static org.lwjgl.system.Checks.*;
-import static org.lwjgl.system.JNI.*;
 import static org.lwjgl.system.MemoryUtil.*;
+import static org.lwjgl.system.ffm.FFM.*;
 
 public class FBSpatialEntitySharing {
+
+    public static final Binding $ = ffmGenerate(Binding.class, XR.LIBRARY_CONFIG);
+
+    @FFMFunctionAddress
+    @FFMPrefix("xr")
+    public interface Binding {
+        int ShareSpacesFB(MemorySegment __functionAddress, @FFMPointer long session, @FFMPointer long info, @FFMPointer long requestId);
+    }
 
     public static final int XR_FB_spatial_entity_sharing_SPEC_VERSION = 1;
 
@@ -38,17 +48,15 @@ public class FBSpatialEntitySharing {
 
     /** {@code XrResult xrShareSpacesFB(XrSession session, XrSpaceShareInfoFB const * info, XrAsyncRequestIdFB * requestId)} */
     public static int nxrShareSpacesFB(XrSession session, long info, long requestId) {
-        long __functionAddress = session.getCapabilities().xrShareSpacesFB;
+        var __functionAddress = session.capabilities().xrShareSpacesFB;
         if (CHECKS) {
-            check(__functionAddress);
             XrSpaceShareInfoFB.validate(info);
         }
-        return callPPPI(session.address(), info, requestId, __functionAddress);
+        return $.ShareSpacesFB(__functionAddress, session.address(), info, requestId);
     }
 
     /** {@code XrResult xrShareSpacesFB(XrSession session, XrSpaceShareInfoFB const * info, XrAsyncRequestIdFB * requestId)} */
-    @NativeType("XrResult")
-    public static int xrShareSpacesFB(XrSession session, @NativeType("XrSpaceShareInfoFB const *") XrSpaceShareInfoFB info, @NativeType("XrAsyncRequestIdFB *") LongBuffer requestId) {
+    public static @NativeType("XrResult") int xrShareSpacesFB(XrSession session, @NativeType("XrSpaceShareInfoFB const *") XrSpaceShareInfoFB info, @NativeType("XrAsyncRequestIdFB *") LongBuffer requestId) {
         if (CHECKS) {
             check(requestId, 1);
         }

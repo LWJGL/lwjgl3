@@ -13,7 +13,6 @@ import org.lwjgl.*;
 import org.lwjgl.system.*;
 
 import static org.lwjgl.system.MemoryUtil.*;
-import static org.lwjgl.system.MemoryStack.*;
 
 /**
  * <pre>{@code
@@ -40,7 +39,7 @@ public class VkPhysicalDeviceUnifiedImageLayoutsFeaturesKHR extends Struct<VkPhy
         UNIFIEDIMAGELAYOUTSVIDEO;
 
     static {
-        Layout layout = __struct(
+        var layout = __struct(
             __member(4),
             __member(POINTER_SIZE),
             __member(4),
@@ -72,24 +71,21 @@ public class VkPhysicalDeviceUnifiedImageLayoutsFeaturesKHR extends Struct<VkPhy
      * <p>The created instance holds a strong reference to the container object.</p>
      */
     public VkPhysicalDeviceUnifiedImageLayoutsFeaturesKHR(ByteBuffer container) {
-        super(memAddress(container), __checkContainer(container, SIZEOF));
+        __checkContainer(container, SIZEOF);
+        super(memAddress(container), container);
     }
 
     @Override
     public int sizeof() { return SIZEOF; }
 
     /** @return the value of the {@code sType} field. */
-    @NativeType("VkStructureType")
-    public int sType() { return nsType(address()); }
+    public @NativeType("VkStructureType") int sType() { return nsType(address()); }
     /** @return the value of the {@code pNext} field. */
-    @NativeType("void *")
-    public long pNext() { return npNext(address()); }
+    public @NativeType("void *") long pNext() { return npNext(address()); }
     /** @return the value of the {@code unifiedImageLayouts} field. */
-    @NativeType("VkBool32")
-    public boolean unifiedImageLayouts() { return nunifiedImageLayouts(address()) != 0; }
+    public @NativeType("VkBool32") boolean unifiedImageLayouts() { return nunifiedImageLayouts(address()) != 0; }
     /** @return the value of the {@code unifiedImageLayoutsVideo} field. */
-    @NativeType("VkBool32")
-    public boolean unifiedImageLayoutsVideo() { return nunifiedImageLayoutsVideo(address()) != 0; }
+    public @NativeType("VkBool32") boolean unifiedImageLayoutsVideo() { return nunifiedImageLayoutsVideo(address()) != 0; }
 
     /** Sets the specified value to the {@code sType} field. */
     public VkPhysicalDeviceUnifiedImageLayoutsFeaturesKHR sType(@NativeType("VkStructureType") int value) { nsType(address(), value); return this; }
@@ -113,7 +109,6 @@ public class VkPhysicalDeviceUnifiedImageLayoutsFeaturesKHR extends Struct<VkPhy
         pNext(pNext);
         unifiedImageLayouts(unifiedImageLayouts);
         unifiedImageLayoutsVideo(unifiedImageLayoutsVideo);
-
         return this;
     }
 
@@ -143,7 +138,7 @@ public class VkPhysicalDeviceUnifiedImageLayoutsFeaturesKHR extends Struct<VkPhy
 
     /** Returns a new {@code VkPhysicalDeviceUnifiedImageLayoutsFeaturesKHR} instance allocated with {@link BufferUtils}. */
     public static VkPhysicalDeviceUnifiedImageLayoutsFeaturesKHR create() {
-        ByteBuffer container = BufferUtils.createByteBuffer(SIZEOF);
+        var container = BufferUtils.createByteBuffer(SIZEOF);
         return new VkPhysicalDeviceUnifiedImageLayoutsFeaturesKHR(memAddress(container), container);
     }
 
@@ -181,7 +176,7 @@ public class VkPhysicalDeviceUnifiedImageLayoutsFeaturesKHR extends Struct<VkPhy
      * @param capacity the buffer capacity
      */
     public static VkPhysicalDeviceUnifiedImageLayoutsFeaturesKHR.Buffer create(int capacity) {
-        ByteBuffer container = __create(capacity, SIZEOF);
+        var container = __create(capacity, SIZEOF);
         return new Buffer(memAddress(container), container, -1, 0, capacity, capacity);
     }
 
@@ -240,13 +235,13 @@ public class VkPhysicalDeviceUnifiedImageLayoutsFeaturesKHR extends Struct<VkPhy
 
     // -----------------------------------
 
-    /** Unsafe version of {@link #sType}. */
+    /** Unsafe version of {@link #sType() sType}. */
     public static int nsType(long struct) { return memGetInt(struct + VkPhysicalDeviceUnifiedImageLayoutsFeaturesKHR.STYPE); }
-    /** Unsafe version of {@link #pNext}. */
+    /** Unsafe version of {@link #pNext() pNext}. */
     public static long npNext(long struct) { return memGetAddress(struct + VkPhysicalDeviceUnifiedImageLayoutsFeaturesKHR.PNEXT); }
-    /** Unsafe version of {@link #unifiedImageLayouts}. */
+    /** Unsafe version of {@link #unifiedImageLayouts() unifiedImageLayouts}. */
     public static int nunifiedImageLayouts(long struct) { return memGetInt(struct + VkPhysicalDeviceUnifiedImageLayoutsFeaturesKHR.UNIFIEDIMAGELAYOUTS); }
-    /** Unsafe version of {@link #unifiedImageLayoutsVideo}. */
+    /** Unsafe version of {@link #unifiedImageLayoutsVideo() unifiedImageLayoutsVideo}. */
     public static int nunifiedImageLayoutsVideo(long struct) { return memGetInt(struct + VkPhysicalDeviceUnifiedImageLayoutsFeaturesKHR.UNIFIEDIMAGELAYOUTSVIDEO); }
 
     /** Unsafe version of {@link #sType(int) sType}. */
@@ -302,17 +297,13 @@ public class VkPhysicalDeviceUnifiedImageLayoutsFeaturesKHR extends Struct<VkPhy
         }
 
         /** @return the value of the {@code sType} field. */
-        @NativeType("VkStructureType")
-        public int sType() { return VkPhysicalDeviceUnifiedImageLayoutsFeaturesKHR.nsType(address()); }
+        public @NativeType("VkStructureType") int sType() { return VkPhysicalDeviceUnifiedImageLayoutsFeaturesKHR.nsType(address()); }
         /** @return the value of the {@code pNext} field. */
-        @NativeType("void *")
-        public long pNext() { return VkPhysicalDeviceUnifiedImageLayoutsFeaturesKHR.npNext(address()); }
+        public @NativeType("void *") long pNext() { return VkPhysicalDeviceUnifiedImageLayoutsFeaturesKHR.npNext(address()); }
         /** @return the value of the {@code unifiedImageLayouts} field. */
-        @NativeType("VkBool32")
-        public boolean unifiedImageLayouts() { return VkPhysicalDeviceUnifiedImageLayoutsFeaturesKHR.nunifiedImageLayouts(address()) != 0; }
+        public @NativeType("VkBool32") boolean unifiedImageLayouts() { return VkPhysicalDeviceUnifiedImageLayoutsFeaturesKHR.nunifiedImageLayouts(address()) != 0; }
         /** @return the value of the {@code unifiedImageLayoutsVideo} field. */
-        @NativeType("VkBool32")
-        public boolean unifiedImageLayoutsVideo() { return VkPhysicalDeviceUnifiedImageLayoutsFeaturesKHR.nunifiedImageLayoutsVideo(address()) != 0; }
+        public @NativeType("VkBool32") boolean unifiedImageLayoutsVideo() { return VkPhysicalDeviceUnifiedImageLayoutsFeaturesKHR.nunifiedImageLayoutsVideo(address()) != 0; }
 
         /** Sets the specified value to the {@code sType} field. */
         public VkPhysicalDeviceUnifiedImageLayoutsFeaturesKHR.Buffer sType(@NativeType("VkStructureType") int value) { VkPhysicalDeviceUnifiedImageLayoutsFeaturesKHR.nsType(address(), value); return this; }

@@ -13,7 +13,6 @@ import org.lwjgl.*;
 import org.lwjgl.system.*;
 
 import static org.lwjgl.system.MemoryUtil.*;
-import static org.lwjgl.system.MemoryStack.*;
 
 /**
  * <pre>{@code
@@ -42,7 +41,7 @@ public class VkPipelineCoverageToColorStateCreateInfoNV extends Struct<VkPipelin
         COVERAGETOCOLORLOCATION;
 
     static {
-        Layout layout = __struct(
+        var layout = __struct(
             __member(4),
             __member(POINTER_SIZE),
             __member(4),
@@ -76,27 +75,23 @@ public class VkPipelineCoverageToColorStateCreateInfoNV extends Struct<VkPipelin
      * <p>The created instance holds a strong reference to the container object.</p>
      */
     public VkPipelineCoverageToColorStateCreateInfoNV(ByteBuffer container) {
-        super(memAddress(container), __checkContainer(container, SIZEOF));
+        __checkContainer(container, SIZEOF);
+        super(memAddress(container), container);
     }
 
     @Override
     public int sizeof() { return SIZEOF; }
 
     /** @return the value of the {@code sType} field. */
-    @NativeType("VkStructureType")
-    public int sType() { return nsType(address()); }
+    public @NativeType("VkStructureType") int sType() { return nsType(address()); }
     /** @return the value of the {@code pNext} field. */
-    @NativeType("void const *")
-    public long pNext() { return npNext(address()); }
+    public @NativeType("void const *") long pNext() { return npNext(address()); }
     /** @return the value of the {@code flags} field. */
-    @NativeType("VkPipelineCoverageToColorStateCreateFlagsNV")
-    public int flags() { return nflags(address()); }
+    public @NativeType("VkPipelineCoverageToColorStateCreateFlagsNV") int flags() { return nflags(address()); }
     /** @return the value of the {@code coverageToColorEnable} field. */
-    @NativeType("VkBool32")
-    public boolean coverageToColorEnable() { return ncoverageToColorEnable(address()) != 0; }
+    public @NativeType("VkBool32") boolean coverageToColorEnable() { return ncoverageToColorEnable(address()) != 0; }
     /** @return the value of the {@code coverageToColorLocation} field. */
-    @NativeType("uint32_t")
-    public int coverageToColorLocation() { return ncoverageToColorLocation(address()); }
+    public @NativeType("uint32_t") int coverageToColorLocation() { return ncoverageToColorLocation(address()); }
 
     /** Sets the specified value to the {@code sType} field. */
     public VkPipelineCoverageToColorStateCreateInfoNV sType(@NativeType("VkStructureType") int value) { nsType(address(), value); return this; }
@@ -124,7 +119,6 @@ public class VkPipelineCoverageToColorStateCreateInfoNV extends Struct<VkPipelin
         flags(flags);
         coverageToColorEnable(coverageToColorEnable);
         coverageToColorLocation(coverageToColorLocation);
-
         return this;
     }
 
@@ -154,7 +148,7 @@ public class VkPipelineCoverageToColorStateCreateInfoNV extends Struct<VkPipelin
 
     /** Returns a new {@code VkPipelineCoverageToColorStateCreateInfoNV} instance allocated with {@link BufferUtils}. */
     public static VkPipelineCoverageToColorStateCreateInfoNV create() {
-        ByteBuffer container = BufferUtils.createByteBuffer(SIZEOF);
+        var container = BufferUtils.createByteBuffer(SIZEOF);
         return new VkPipelineCoverageToColorStateCreateInfoNV(memAddress(container), container);
     }
 
@@ -192,7 +186,7 @@ public class VkPipelineCoverageToColorStateCreateInfoNV extends Struct<VkPipelin
      * @param capacity the buffer capacity
      */
     public static VkPipelineCoverageToColorStateCreateInfoNV.Buffer create(int capacity) {
-        ByteBuffer container = __create(capacity, SIZEOF);
+        var container = __create(capacity, SIZEOF);
         return new Buffer(memAddress(container), container, -1, 0, capacity, capacity);
     }
 
@@ -251,15 +245,15 @@ public class VkPipelineCoverageToColorStateCreateInfoNV extends Struct<VkPipelin
 
     // -----------------------------------
 
-    /** Unsafe version of {@link #sType}. */
+    /** Unsafe version of {@link #sType() sType}. */
     public static int nsType(long struct) { return memGetInt(struct + VkPipelineCoverageToColorStateCreateInfoNV.STYPE); }
-    /** Unsafe version of {@link #pNext}. */
+    /** Unsafe version of {@link #pNext() pNext}. */
     public static long npNext(long struct) { return memGetAddress(struct + VkPipelineCoverageToColorStateCreateInfoNV.PNEXT); }
-    /** Unsafe version of {@link #flags}. */
+    /** Unsafe version of {@link #flags() flags}. */
     public static int nflags(long struct) { return memGetInt(struct + VkPipelineCoverageToColorStateCreateInfoNV.FLAGS); }
-    /** Unsafe version of {@link #coverageToColorEnable}. */
+    /** Unsafe version of {@link #coverageToColorEnable() coverageToColorEnable}. */
     public static int ncoverageToColorEnable(long struct) { return memGetInt(struct + VkPipelineCoverageToColorStateCreateInfoNV.COVERAGETOCOLORENABLE); }
-    /** Unsafe version of {@link #coverageToColorLocation}. */
+    /** Unsafe version of {@link #coverageToColorLocation() coverageToColorLocation}. */
     public static int ncoverageToColorLocation(long struct) { return memGetInt(struct + VkPipelineCoverageToColorStateCreateInfoNV.COVERAGETOCOLORLOCATION); }
 
     /** Unsafe version of {@link #sType(int) sType}. */
@@ -317,20 +311,15 @@ public class VkPipelineCoverageToColorStateCreateInfoNV extends Struct<VkPipelin
         }
 
         /** @return the value of the {@code sType} field. */
-        @NativeType("VkStructureType")
-        public int sType() { return VkPipelineCoverageToColorStateCreateInfoNV.nsType(address()); }
+        public @NativeType("VkStructureType") int sType() { return VkPipelineCoverageToColorStateCreateInfoNV.nsType(address()); }
         /** @return the value of the {@code pNext} field. */
-        @NativeType("void const *")
-        public long pNext() { return VkPipelineCoverageToColorStateCreateInfoNV.npNext(address()); }
+        public @NativeType("void const *") long pNext() { return VkPipelineCoverageToColorStateCreateInfoNV.npNext(address()); }
         /** @return the value of the {@code flags} field. */
-        @NativeType("VkPipelineCoverageToColorStateCreateFlagsNV")
-        public int flags() { return VkPipelineCoverageToColorStateCreateInfoNV.nflags(address()); }
+        public @NativeType("VkPipelineCoverageToColorStateCreateFlagsNV") int flags() { return VkPipelineCoverageToColorStateCreateInfoNV.nflags(address()); }
         /** @return the value of the {@code coverageToColorEnable} field. */
-        @NativeType("VkBool32")
-        public boolean coverageToColorEnable() { return VkPipelineCoverageToColorStateCreateInfoNV.ncoverageToColorEnable(address()) != 0; }
+        public @NativeType("VkBool32") boolean coverageToColorEnable() { return VkPipelineCoverageToColorStateCreateInfoNV.ncoverageToColorEnable(address()) != 0; }
         /** @return the value of the {@code coverageToColorLocation} field. */
-        @NativeType("uint32_t")
-        public int coverageToColorLocation() { return VkPipelineCoverageToColorStateCreateInfoNV.ncoverageToColorLocation(address()); }
+        public @NativeType("uint32_t") int coverageToColorLocation() { return VkPipelineCoverageToColorStateCreateInfoNV.ncoverageToColorLocation(address()); }
 
         /** Sets the specified value to the {@code sType} field. */
         public VkPipelineCoverageToColorStateCreateInfoNV.Buffer sType(@NativeType("VkStructureType") int value) { VkPipelineCoverageToColorStateCreateInfoNV.nsType(address(), value); return this; }

@@ -13,7 +13,6 @@ import org.lwjgl.*;
 import org.lwjgl.system.*;
 
 import static org.lwjgl.system.MemoryUtil.*;
-import static org.lwjgl.system.MemoryStack.*;
 
 /**
  * <pre>{@code
@@ -38,7 +37,7 @@ public class VkPhysicalDevicePointClippingProperties extends Struct<VkPhysicalDe
         POINTCLIPPINGBEHAVIOR;
 
     static {
-        Layout layout = __struct(
+        var layout = __struct(
             __member(4),
             __member(POINTER_SIZE),
             __member(4)
@@ -68,21 +67,19 @@ public class VkPhysicalDevicePointClippingProperties extends Struct<VkPhysicalDe
      * <p>The created instance holds a strong reference to the container object.</p>
      */
     public VkPhysicalDevicePointClippingProperties(ByteBuffer container) {
-        super(memAddress(container), __checkContainer(container, SIZEOF));
+        __checkContainer(container, SIZEOF);
+        super(memAddress(container), container);
     }
 
     @Override
     public int sizeof() { return SIZEOF; }
 
     /** @return the value of the {@code sType} field. */
-    @NativeType("VkStructureType")
-    public int sType() { return nsType(address()); }
+    public @NativeType("VkStructureType") int sType() { return nsType(address()); }
     /** @return the value of the {@code pNext} field. */
-    @NativeType("void *")
-    public long pNext() { return npNext(address()); }
+    public @NativeType("void *") long pNext() { return npNext(address()); }
     /** @return the value of the {@code pointClippingBehavior} field. */
-    @NativeType("VkPointClippingBehavior")
-    public int pointClippingBehavior() { return npointClippingBehavior(address()); }
+    public @NativeType("VkPointClippingBehavior") int pointClippingBehavior() { return npointClippingBehavior(address()); }
 
     /** Sets the specified value to the {@code sType} field. */
     public VkPhysicalDevicePointClippingProperties sType(@NativeType("VkStructureType") int value) { nsType(address(), value); return this; }
@@ -98,7 +95,6 @@ public class VkPhysicalDevicePointClippingProperties extends Struct<VkPhysicalDe
     ) {
         sType(sType);
         pNext(pNext);
-
         return this;
     }
 
@@ -128,7 +124,7 @@ public class VkPhysicalDevicePointClippingProperties extends Struct<VkPhysicalDe
 
     /** Returns a new {@code VkPhysicalDevicePointClippingProperties} instance allocated with {@link BufferUtils}. */
     public static VkPhysicalDevicePointClippingProperties create() {
-        ByteBuffer container = BufferUtils.createByteBuffer(SIZEOF);
+        var container = BufferUtils.createByteBuffer(SIZEOF);
         return new VkPhysicalDevicePointClippingProperties(memAddress(container), container);
     }
 
@@ -166,7 +162,7 @@ public class VkPhysicalDevicePointClippingProperties extends Struct<VkPhysicalDe
      * @param capacity the buffer capacity
      */
     public static VkPhysicalDevicePointClippingProperties.Buffer create(int capacity) {
-        ByteBuffer container = __create(capacity, SIZEOF);
+        var container = __create(capacity, SIZEOF);
         return new Buffer(memAddress(container), container, -1, 0, capacity, capacity);
     }
 
@@ -225,11 +221,11 @@ public class VkPhysicalDevicePointClippingProperties extends Struct<VkPhysicalDe
 
     // -----------------------------------
 
-    /** Unsafe version of {@link #sType}. */
+    /** Unsafe version of {@link #sType() sType}. */
     public static int nsType(long struct) { return memGetInt(struct + VkPhysicalDevicePointClippingProperties.STYPE); }
-    /** Unsafe version of {@link #pNext}. */
+    /** Unsafe version of {@link #pNext() pNext}. */
     public static long npNext(long struct) { return memGetAddress(struct + VkPhysicalDevicePointClippingProperties.PNEXT); }
-    /** Unsafe version of {@link #pointClippingBehavior}. */
+    /** Unsafe version of {@link #pointClippingBehavior() pointClippingBehavior}. */
     public static int npointClippingBehavior(long struct) { return memGetInt(struct + VkPhysicalDevicePointClippingProperties.POINTCLIPPINGBEHAVIOR); }
 
     /** Unsafe version of {@link #sType(int) sType}. */
@@ -281,14 +277,11 @@ public class VkPhysicalDevicePointClippingProperties extends Struct<VkPhysicalDe
         }
 
         /** @return the value of the {@code sType} field. */
-        @NativeType("VkStructureType")
-        public int sType() { return VkPhysicalDevicePointClippingProperties.nsType(address()); }
+        public @NativeType("VkStructureType") int sType() { return VkPhysicalDevicePointClippingProperties.nsType(address()); }
         /** @return the value of the {@code pNext} field. */
-        @NativeType("void *")
-        public long pNext() { return VkPhysicalDevicePointClippingProperties.npNext(address()); }
+        public @NativeType("void *") long pNext() { return VkPhysicalDevicePointClippingProperties.npNext(address()); }
         /** @return the value of the {@code pointClippingBehavior} field. */
-        @NativeType("VkPointClippingBehavior")
-        public int pointClippingBehavior() { return VkPhysicalDevicePointClippingProperties.npointClippingBehavior(address()); }
+        public @NativeType("VkPointClippingBehavior") int pointClippingBehavior() { return VkPhysicalDevicePointClippingProperties.npointClippingBehavior(address()); }
 
         /** Sets the specified value to the {@code sType} field. */
         public VkPhysicalDevicePointClippingProperties.Buffer sType(@NativeType("VkStructureType") int value) { VkPhysicalDevicePointClippingProperties.nsType(address(), value); return this; }

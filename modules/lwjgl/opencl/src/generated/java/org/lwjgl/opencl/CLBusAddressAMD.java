@@ -13,7 +13,6 @@ import org.lwjgl.*;
 import org.lwjgl.system.*;
 
 import static org.lwjgl.system.MemoryUtil.*;
-import static org.lwjgl.system.MemoryStack.*;
 
 /**
  * <pre>{@code
@@ -37,7 +36,7 @@ public class CLBusAddressAMD extends Struct<CLBusAddressAMD> implements NativeRe
         SIGNALBUSADDRESS;
 
     static {
-        Layout layout = __struct(
+        var layout = __struct(
             __member(8),
             __member(8)
         );
@@ -65,18 +64,17 @@ public class CLBusAddressAMD extends Struct<CLBusAddressAMD> implements NativeRe
      * <p>The created instance holds a strong reference to the container object.</p>
      */
     public CLBusAddressAMD(ByteBuffer container) {
-        super(memAddress(container), __checkContainer(container, SIZEOF));
+        __checkContainer(container, SIZEOF);
+        super(memAddress(container), container);
     }
 
     @Override
     public int sizeof() { return SIZEOF; }
 
     /** @return the value of the {@code surfbusaddress} field. */
-    @NativeType("cl_long")
-    public long surfbusaddress() { return nsurfbusaddress(address()); }
+    public @NativeType("cl_long") long surfbusaddress() { return nsurfbusaddress(address()); }
     /** @return the value of the {@code signalbusaddress} field. */
-    @NativeType("cl_long")
-    public long signalbusaddress() { return nsignalbusaddress(address()); }
+    public @NativeType("cl_long") long signalbusaddress() { return nsignalbusaddress(address()); }
 
     /** Sets the specified value to the {@code surfbusaddress} field. */
     public CLBusAddressAMD surfbusaddress(@NativeType("cl_long") long value) { nsurfbusaddress(address(), value); return this; }
@@ -90,7 +88,6 @@ public class CLBusAddressAMD extends Struct<CLBusAddressAMD> implements NativeRe
     ) {
         surfbusaddress(surfbusaddress);
         signalbusaddress(signalbusaddress);
-
         return this;
     }
 
@@ -120,7 +117,7 @@ public class CLBusAddressAMD extends Struct<CLBusAddressAMD> implements NativeRe
 
     /** Returns a new {@code CLBusAddressAMD} instance allocated with {@link BufferUtils}. */
     public static CLBusAddressAMD create() {
-        ByteBuffer container = BufferUtils.createByteBuffer(SIZEOF);
+        var container = BufferUtils.createByteBuffer(SIZEOF);
         return new CLBusAddressAMD(memAddress(container), container);
     }
 
@@ -158,7 +155,7 @@ public class CLBusAddressAMD extends Struct<CLBusAddressAMD> implements NativeRe
      * @param capacity the buffer capacity
      */
     public static CLBusAddressAMD.Buffer create(int capacity) {
-        ByteBuffer container = __create(capacity, SIZEOF);
+        var container = __create(capacity, SIZEOF);
         return new Buffer(memAddress(container), container, -1, 0, capacity, capacity);
     }
 
@@ -217,9 +214,9 @@ public class CLBusAddressAMD extends Struct<CLBusAddressAMD> implements NativeRe
 
     // -----------------------------------
 
-    /** Unsafe version of {@link #surfbusaddress}. */
+    /** Unsafe version of {@link #surfbusaddress() surfbusaddress}. */
     public static long nsurfbusaddress(long struct) { return memGetLong(struct + CLBusAddressAMD.SURFBUSADDRESS); }
-    /** Unsafe version of {@link #signalbusaddress}. */
+    /** Unsafe version of {@link #signalbusaddress() signalbusaddress}. */
     public static long nsignalbusaddress(long struct) { return memGetLong(struct + CLBusAddressAMD.SIGNALBUSADDRESS); }
 
     /** Unsafe version of {@link #surfbusaddress(long) surfbusaddress}. */
@@ -271,11 +268,9 @@ public class CLBusAddressAMD extends Struct<CLBusAddressAMD> implements NativeRe
         }
 
         /** @return the value of the {@code surfbusaddress} field. */
-        @NativeType("cl_long")
-        public long surfbusaddress() { return CLBusAddressAMD.nsurfbusaddress(address()); }
+        public @NativeType("cl_long") long surfbusaddress() { return CLBusAddressAMD.nsurfbusaddress(address()); }
         /** @return the value of the {@code signalbusaddress} field. */
-        @NativeType("cl_long")
-        public long signalbusaddress() { return CLBusAddressAMD.nsignalbusaddress(address()); }
+        public @NativeType("cl_long") long signalbusaddress() { return CLBusAddressAMD.nsignalbusaddress(address()); }
 
         /** Sets the specified value to the {@code surfbusaddress} field. */
         public CLBusAddressAMD.Buffer surfbusaddress(@NativeType("cl_long") long value) { CLBusAddressAMD.nsurfbusaddress(address(), value); return this; }

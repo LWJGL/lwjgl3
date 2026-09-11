@@ -14,7 +14,6 @@ import org.lwjgl.system.*;
 
 import static org.lwjgl.system.Checks.*;
 import static org.lwjgl.system.MemoryUtil.*;
-import static org.lwjgl.system.MemoryStack.*;
 
 /**
  * <pre><code>
@@ -36,7 +35,7 @@ public class BGFXAllocatorInterface extends Struct<BGFXAllocatorInterface> imple
         VTBL;
 
     static {
-        Layout layout = __struct(
+        var layout = __struct(
             __member(POINTER_SIZE)
         );
 
@@ -62,15 +61,15 @@ public class BGFXAllocatorInterface extends Struct<BGFXAllocatorInterface> imple
      * <p>The created instance holds a strong reference to the container object.</p>
      */
     public BGFXAllocatorInterface(ByteBuffer container) {
-        super(memAddress(container), __checkContainer(container, SIZEOF));
+        __checkContainer(container, SIZEOF);
+        super(memAddress(container), container);
     }
 
     @Override
     public int sizeof() { return SIZEOF; }
 
     /** @return a {@link BGFXAllocatorVtbl} view of the struct pointed to by the {@code vtbl} field. */
-    @NativeType("bgfx_allocator_vtbl_t const *")
-    public BGFXAllocatorVtbl vtbl() { return nvtbl(address()); }
+    public @NativeType("bgfx_allocator_vtbl_t const *") BGFXAllocatorVtbl vtbl() { return nvtbl(address()); }
 
     /** Sets the address of the specified {@link BGFXAllocatorVtbl} to the {@code vtbl} field. */
     public BGFXAllocatorInterface vtbl(@NativeType("bgfx_allocator_vtbl_t const *") BGFXAllocatorVtbl value) { nvtbl(address(), value); return this; }
@@ -101,7 +100,7 @@ public class BGFXAllocatorInterface extends Struct<BGFXAllocatorInterface> imple
 
     /** Returns a new {@code BGFXAllocatorInterface} instance allocated with {@link BufferUtils}. */
     public static BGFXAllocatorInterface create() {
-        ByteBuffer container = BufferUtils.createByteBuffer(SIZEOF);
+        var container = BufferUtils.createByteBuffer(SIZEOF);
         return new BGFXAllocatorInterface(memAddress(container), container);
     }
 
@@ -135,7 +134,7 @@ public class BGFXAllocatorInterface extends Struct<BGFXAllocatorInterface> imple
 
     // -----------------------------------
 
-    /** Unsafe version of {@link #vtbl}. */
+    /** Unsafe version of {@link #vtbl() vtbl}. */
     public static BGFXAllocatorVtbl nvtbl(long struct) { return BGFXAllocatorVtbl.create(memGetAddress(struct + BGFXAllocatorInterface.VTBL)); }
 
     /** Unsafe version of {@link #vtbl(BGFXAllocatorVtbl) vtbl}. */
@@ -147,7 +146,7 @@ public class BGFXAllocatorInterface extends Struct<BGFXAllocatorInterface> imple
      * @param struct the struct to validate
      */
     public static void validate(long struct) {
-        long vtbl = memGetAddress(struct + BGFXAllocatorInterface.VTBL);
+        var vtbl = memGetAddress(struct + BGFXAllocatorInterface.VTBL);
         check(vtbl);
         BGFXAllocatorVtbl.validate(vtbl);
     }

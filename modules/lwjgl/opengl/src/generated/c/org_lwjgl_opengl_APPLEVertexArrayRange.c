@@ -6,28 +6,28 @@
 #include "common_tools.h"
 #include "opengl.h"
 
-typedef void (APIENTRY *glVertexArrayRangeAPPLEPROC) (jint, uintptr_t);
-typedef void (APIENTRY *glFlushVertexArrayRangeAPPLEPROC) (jint, uintptr_t);
-typedef void (APIENTRY *glVertexArrayParameteriAPPLEPROC) (jint, jint);
+typedef void (*glVertexArrayRangeAPPLEPROC) (jint, uintptr_t);
+typedef void (*glFlushVertexArrayRangeAPPLEPROC) (jint, uintptr_t);
+typedef void (*glVertexArrayParameteriAPPLEPROC) (jint, jint);
 
 EXTERN_C_ENTER
 
 JNIEXPORT void JNICALL Java_org_lwjgl_opengl_APPLEVertexArrayRange_nglVertexArrayRangeAPPLE(JNIEnv *__env, jclass clazz, jint length, jlong pointerAddress) {
-    glVertexArrayRangeAPPLEPROC glVertexArrayRangeAPPLE = (glVertexArrayRangeAPPLEPROC)tlsGetFunction(1135);
+    glVertexArrayRangeAPPLEPROC glVertexArrayRangeAPPLE = (glVertexArrayRangeAPPLEPROC)tlsGetFunction(1139);
     uintptr_t pointer = (uintptr_t)pointerAddress;
     UNUSED_PARAM(clazz)
     glVertexArrayRangeAPPLE(length, pointer);
 }
 
 JNIEXPORT void JNICALL Java_org_lwjgl_opengl_APPLEVertexArrayRange_nglFlushVertexArrayRangeAPPLE(JNIEnv *__env, jclass clazz, jint length, jlong pointerAddress) {
-    glFlushVertexArrayRangeAPPLEPROC glFlushVertexArrayRangeAPPLE = (glFlushVertexArrayRangeAPPLEPROC)tlsGetFunction(1136);
+    glFlushVertexArrayRangeAPPLEPROC glFlushVertexArrayRangeAPPLE = (glFlushVertexArrayRangeAPPLEPROC)tlsGetFunction(1140);
     uintptr_t pointer = (uintptr_t)pointerAddress;
     UNUSED_PARAM(clazz)
     glFlushVertexArrayRangeAPPLE(length, pointer);
 }
 
 JNIEXPORT void JNICALL Java_org_lwjgl_opengl_APPLEVertexArrayRange_glVertexArrayParameteriAPPLE(JNIEnv *__env, jclass clazz, jint pname, jint param) {
-    glVertexArrayParameteriAPPLEPROC glVertexArrayParameteriAPPLE = (glVertexArrayParameteriAPPLEPROC)tlsGetFunction(1137);
+    glVertexArrayParameteriAPPLEPROC glVertexArrayParameteriAPPLE = (glVertexArrayParameteriAPPLEPROC)tlsGetFunction(1141);
     UNUSED_PARAM(clazz)
     glVertexArrayParameteriAPPLE(pname, param);
 }

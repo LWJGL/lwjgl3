@@ -13,7 +13,6 @@ import org.lwjgl.*;
 import org.lwjgl.system.*;
 
 import static org.lwjgl.system.MemoryUtil.*;
-import static org.lwjgl.system.MemoryStack.*;
 
 /**
  * <pre>{@code
@@ -40,7 +39,7 @@ public class XrTrackableQrCodeConfigurationANDROID extends Struct<XrTrackableQrC
         QRCODEEDGESIZE;
 
     static {
-        Layout layout = __struct(
+        var layout = __struct(
             __member(4),
             __member(POINTER_SIZE),
             __member(4),
@@ -72,21 +71,19 @@ public class XrTrackableQrCodeConfigurationANDROID extends Struct<XrTrackableQrC
      * <p>The created instance holds a strong reference to the container object.</p>
      */
     public XrTrackableQrCodeConfigurationANDROID(ByteBuffer container) {
-        super(memAddress(container), __checkContainer(container, SIZEOF));
+        __checkContainer(container, SIZEOF);
+        super(memAddress(container), container);
     }
 
     @Override
     public int sizeof() { return SIZEOF; }
 
     /** @return the value of the {@code type} field. */
-    @NativeType("XrStructureType")
-    public int type() { return ntype(address()); }
+    public @NativeType("XrStructureType") int type() { return ntype(address()); }
     /** @return the value of the {@code next} field. */
-    @NativeType("void *")
-    public long next() { return nnext(address()); }
+    public @NativeType("void *") long next() { return nnext(address()); }
     /** @return the value of the {@code trackingMode} field. */
-    @NativeType("XrQrCodeTrackingModeANDROID")
-    public int trackingMode() { return ntrackingMode(address()); }
+    public @NativeType("XrQrCodeTrackingModeANDROID") int trackingMode() { return ntrackingMode(address()); }
     /** @return the value of the {@code qrCodeEdgeSize} field. */
     public float qrCodeEdgeSize() { return nqrCodeEdgeSize(address()); }
 
@@ -112,7 +109,6 @@ public class XrTrackableQrCodeConfigurationANDROID extends Struct<XrTrackableQrC
         next(next);
         trackingMode(trackingMode);
         qrCodeEdgeSize(qrCodeEdgeSize);
-
         return this;
     }
 
@@ -142,7 +138,7 @@ public class XrTrackableQrCodeConfigurationANDROID extends Struct<XrTrackableQrC
 
     /** Returns a new {@code XrTrackableQrCodeConfigurationANDROID} instance allocated with {@link BufferUtils}. */
     public static XrTrackableQrCodeConfigurationANDROID create() {
-        ByteBuffer container = BufferUtils.createByteBuffer(SIZEOF);
+        var container = BufferUtils.createByteBuffer(SIZEOF);
         return new XrTrackableQrCodeConfigurationANDROID(memAddress(container), container);
     }
 
@@ -180,7 +176,7 @@ public class XrTrackableQrCodeConfigurationANDROID extends Struct<XrTrackableQrC
      * @param capacity the buffer capacity
      */
     public static XrTrackableQrCodeConfigurationANDROID.Buffer create(int capacity) {
-        ByteBuffer container = __create(capacity, SIZEOF);
+        var container = __create(capacity, SIZEOF);
         return new Buffer(memAddress(container), container, -1, 0, capacity, capacity);
     }
 
@@ -239,13 +235,13 @@ public class XrTrackableQrCodeConfigurationANDROID extends Struct<XrTrackableQrC
 
     // -----------------------------------
 
-    /** Unsafe version of {@link #type}. */
+    /** Unsafe version of {@link #type() type}. */
     public static int ntype(long struct) { return memGetInt(struct + XrTrackableQrCodeConfigurationANDROID.TYPE); }
-    /** Unsafe version of {@link #next}. */
+    /** Unsafe version of {@link #next() next}. */
     public static long nnext(long struct) { return memGetAddress(struct + XrTrackableQrCodeConfigurationANDROID.NEXT); }
-    /** Unsafe version of {@link #trackingMode}. */
+    /** Unsafe version of {@link #trackingMode() trackingMode}. */
     public static int ntrackingMode(long struct) { return memGetInt(struct + XrTrackableQrCodeConfigurationANDROID.TRACKINGMODE); }
-    /** Unsafe version of {@link #qrCodeEdgeSize}. */
+    /** Unsafe version of {@link #qrCodeEdgeSize() qrCodeEdgeSize}. */
     public static float nqrCodeEdgeSize(long struct) { return memGetFloat(struct + XrTrackableQrCodeConfigurationANDROID.QRCODEEDGESIZE); }
 
     /** Unsafe version of {@link #type(int) type}. */
@@ -301,14 +297,11 @@ public class XrTrackableQrCodeConfigurationANDROID extends Struct<XrTrackableQrC
         }
 
         /** @return the value of the {@code type} field. */
-        @NativeType("XrStructureType")
-        public int type() { return XrTrackableQrCodeConfigurationANDROID.ntype(address()); }
+        public @NativeType("XrStructureType") int type() { return XrTrackableQrCodeConfigurationANDROID.ntype(address()); }
         /** @return the value of the {@code next} field. */
-        @NativeType("void *")
-        public long next() { return XrTrackableQrCodeConfigurationANDROID.nnext(address()); }
+        public @NativeType("void *") long next() { return XrTrackableQrCodeConfigurationANDROID.nnext(address()); }
         /** @return the value of the {@code trackingMode} field. */
-        @NativeType("XrQrCodeTrackingModeANDROID")
-        public int trackingMode() { return XrTrackableQrCodeConfigurationANDROID.ntrackingMode(address()); }
+        public @NativeType("XrQrCodeTrackingModeANDROID") int trackingMode() { return XrTrackableQrCodeConfigurationANDROID.ntrackingMode(address()); }
         /** @return the value of the {@code qrCodeEdgeSize} field. */
         public float qrCodeEdgeSize() { return XrTrackableQrCodeConfigurationANDROID.nqrCodeEdgeSize(address()); }
 

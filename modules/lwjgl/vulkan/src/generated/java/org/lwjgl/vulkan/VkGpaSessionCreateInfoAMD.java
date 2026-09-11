@@ -13,7 +13,6 @@ import org.lwjgl.*;
 import org.lwjgl.system.*;
 
 import static org.lwjgl.system.MemoryUtil.*;
-import static org.lwjgl.system.MemoryStack.*;
 
 /**
  * <pre>{@code
@@ -38,7 +37,7 @@ public class VkGpaSessionCreateInfoAMD extends Struct<VkGpaSessionCreateInfoAMD>
         SECONDARYCOPYSOURCE;
 
     static {
-        Layout layout = __struct(
+        var layout = __struct(
             __member(4),
             __member(POINTER_SIZE),
             __member(8)
@@ -68,21 +67,19 @@ public class VkGpaSessionCreateInfoAMD extends Struct<VkGpaSessionCreateInfoAMD>
      * <p>The created instance holds a strong reference to the container object.</p>
      */
     public VkGpaSessionCreateInfoAMD(ByteBuffer container) {
-        super(memAddress(container), __checkContainer(container, SIZEOF));
+        __checkContainer(container, SIZEOF);
+        super(memAddress(container), container);
     }
 
     @Override
     public int sizeof() { return SIZEOF; }
 
     /** @return the value of the {@code sType} field. */
-    @NativeType("VkStructureType")
-    public int sType() { return nsType(address()); }
+    public @NativeType("VkStructureType") int sType() { return nsType(address()); }
     /** @return the value of the {@code pNext} field. */
-    @NativeType("void const *")
-    public long pNext() { return npNext(address()); }
+    public @NativeType("void const *") long pNext() { return npNext(address()); }
     /** @return the value of the {@code secondaryCopySource} field. */
-    @NativeType("VkGpaSessionAMD")
-    public long secondaryCopySource() { return nsecondaryCopySource(address()); }
+    public @NativeType("VkGpaSessionAMD") long secondaryCopySource() { return nsecondaryCopySource(address()); }
 
     /** Sets the specified value to the {@code sType} field. */
     public VkGpaSessionCreateInfoAMD sType(@NativeType("VkStructureType") int value) { nsType(address(), value); return this; }
@@ -102,7 +99,6 @@ public class VkGpaSessionCreateInfoAMD extends Struct<VkGpaSessionCreateInfoAMD>
         sType(sType);
         pNext(pNext);
         secondaryCopySource(secondaryCopySource);
-
         return this;
     }
 
@@ -132,7 +128,7 @@ public class VkGpaSessionCreateInfoAMD extends Struct<VkGpaSessionCreateInfoAMD>
 
     /** Returns a new {@code VkGpaSessionCreateInfoAMD} instance allocated with {@link BufferUtils}. */
     public static VkGpaSessionCreateInfoAMD create() {
-        ByteBuffer container = BufferUtils.createByteBuffer(SIZEOF);
+        var container = BufferUtils.createByteBuffer(SIZEOF);
         return new VkGpaSessionCreateInfoAMD(memAddress(container), container);
     }
 
@@ -170,7 +166,7 @@ public class VkGpaSessionCreateInfoAMD extends Struct<VkGpaSessionCreateInfoAMD>
      * @param capacity the buffer capacity
      */
     public static VkGpaSessionCreateInfoAMD.Buffer create(int capacity) {
-        ByteBuffer container = __create(capacity, SIZEOF);
+        var container = __create(capacity, SIZEOF);
         return new Buffer(memAddress(container), container, -1, 0, capacity, capacity);
     }
 
@@ -229,11 +225,11 @@ public class VkGpaSessionCreateInfoAMD extends Struct<VkGpaSessionCreateInfoAMD>
 
     // -----------------------------------
 
-    /** Unsafe version of {@link #sType}. */
+    /** Unsafe version of {@link #sType() sType}. */
     public static int nsType(long struct) { return memGetInt(struct + VkGpaSessionCreateInfoAMD.STYPE); }
-    /** Unsafe version of {@link #pNext}. */
+    /** Unsafe version of {@link #pNext() pNext}. */
     public static long npNext(long struct) { return memGetAddress(struct + VkGpaSessionCreateInfoAMD.PNEXT); }
-    /** Unsafe version of {@link #secondaryCopySource}. */
+    /** Unsafe version of {@link #secondaryCopySource() secondaryCopySource}. */
     public static long nsecondaryCopySource(long struct) { return memGetLong(struct + VkGpaSessionCreateInfoAMD.SECONDARYCOPYSOURCE); }
 
     /** Unsafe version of {@link #sType(int) sType}. */
@@ -287,14 +283,11 @@ public class VkGpaSessionCreateInfoAMD extends Struct<VkGpaSessionCreateInfoAMD>
         }
 
         /** @return the value of the {@code sType} field. */
-        @NativeType("VkStructureType")
-        public int sType() { return VkGpaSessionCreateInfoAMD.nsType(address()); }
+        public @NativeType("VkStructureType") int sType() { return VkGpaSessionCreateInfoAMD.nsType(address()); }
         /** @return the value of the {@code pNext} field. */
-        @NativeType("void const *")
-        public long pNext() { return VkGpaSessionCreateInfoAMD.npNext(address()); }
+        public @NativeType("void const *") long pNext() { return VkGpaSessionCreateInfoAMD.npNext(address()); }
         /** @return the value of the {@code secondaryCopySource} field. */
-        @NativeType("VkGpaSessionAMD")
-        public long secondaryCopySource() { return VkGpaSessionCreateInfoAMD.nsecondaryCopySource(address()); }
+        public @NativeType("VkGpaSessionAMD") long secondaryCopySource() { return VkGpaSessionCreateInfoAMD.nsecondaryCopySource(address()); }
 
         /** Sets the specified value to the {@code sType} field. */
         public VkGpaSessionCreateInfoAMD.Buffer sType(@NativeType("VkStructureType") int value) { VkGpaSessionCreateInfoAMD.nsType(address(), value); return this; }

@@ -13,7 +13,6 @@ import org.lwjgl.system.*;
 
 import static org.lwjgl.system.Checks.*;
 import static org.lwjgl.system.MemoryUtil.*;
-
 import static org.lwjgl.util.lz4.LZ4.LZ4_HASH_SIZE_U32;
 
 /**
@@ -21,7 +20,7 @@ import static org.lwjgl.util.lz4.LZ4.LZ4_HASH_SIZE_U32;
  * struct LZ4_stream_t_internal {
  *     LZ4_u32 hashTable[LZ4_HASH_SIZE_U32];
  *     LZ4_byte const * dictionary;
- *     {@link LZ4StreamInternal LZ4_stream_t_internal} * const dictCtx;
+ *     {@link LZ4StreamInternal LZ4_stream_t_internal} const * dictCtx;
  *     LZ4_u32 currentOffset;
  *     LZ4_u32 tableType;
  *     LZ4_u32 dictSize;
@@ -46,7 +45,7 @@ public class LZ4StreamInternal extends Struct<LZ4StreamInternal> {
         DICTSIZE;
 
     static {
-        Layout layout = __struct(
+        var layout = __struct(
             __array(4, LZ4_HASH_SIZE_U32),
             __member(POINTER_SIZE),
             __member(POINTER_SIZE),
@@ -82,33 +81,27 @@ public class LZ4StreamInternal extends Struct<LZ4StreamInternal> {
      * <p>The created instance holds a strong reference to the container object.</p>
      */
     public LZ4StreamInternal(ByteBuffer container) {
-        super(memAddress(container), __checkContainer(container, SIZEOF));
+        __checkContainer(container, SIZEOF);
+        super(memAddress(container), container);
     }
 
     @Override
     public int sizeof() { return SIZEOF; }
 
     /** @return a {@link IntBuffer} view of the {@code hashTable} field. */
-    @NativeType("LZ4_u32[LZ4_HASH_SIZE_U32]")
-    public IntBuffer hashTable() { return nhashTable(address()); }
+    public @NativeType("LZ4_u32[LZ4_HASH_SIZE_U32]") IntBuffer hashTable() { return nhashTable(address()); }
     /** @return the value at the specified index of the {@code hashTable} field. */
-    @NativeType("LZ4_u32")
-    public int hashTable(int index) { return nhashTable(address(), index); }
+    public @NativeType("LZ4_u32") int hashTable(int index) { return nhashTable(address(), index); }
     /** @return a {@link ByteBuffer} view of the data pointed to by the {@code dictionary} field. */
-    @NativeType("LZ4_byte const *")
-    public ByteBuffer dictionary(int capacity) { return ndictionary(address(), capacity); }
+    public @NativeType("LZ4_byte const *") ByteBuffer dictionary(int capacity) { return ndictionary(address(), capacity); }
     /** @return a {@link LZ4StreamInternal} view of the struct pointed to by the {@code dictCtx} field. */
-    @NativeType("LZ4_stream_t_internal * const")
-    public LZ4StreamInternal dictCtx() { return ndictCtx(address()); }
+    public @NativeType("LZ4_stream_t_internal const *") LZ4StreamInternal dictCtx() { return ndictCtx(address()); }
     /** @return the value of the {@code currentOffset} field. */
-    @NativeType("LZ4_u32")
-    public int currentOffset() { return ncurrentOffset(address()); }
+    public @NativeType("LZ4_u32") int currentOffset() { return ncurrentOffset(address()); }
     /** @return the value of the {@code tableType} field. */
-    @NativeType("LZ4_u32")
-    public int tableType() { return ntableType(address()); }
+    public @NativeType("LZ4_u32") int tableType() { return ntableType(address()); }
     /** @return the value of the {@code dictSize} field. */
-    @NativeType("LZ4_u32")
-    public int dictSize() { return ndictSize(address()); }
+    public @NativeType("LZ4_u32") int dictSize() { return ndictSize(address()); }
 
     // -----------------------------------
 
@@ -139,21 +132,19 @@ public class LZ4StreamInternal extends Struct<LZ4StreamInternal> {
 
     // -----------------------------------
 
-    /** Unsafe version of {@link #hashTable}. */
+    /** Unsafe version of {@link #hashTable() hashTable}. */
     public static IntBuffer nhashTable(long struct) { return memIntBuffer(struct + LZ4StreamInternal.HASHTABLE, LZ4_HASH_SIZE_U32); }
     /** Unsafe version of {@link #hashTable(int) hashTable}. */
-    public static int nhashTable(long struct, int index) {
-        return memGetInt(struct + LZ4StreamInternal.HASHTABLE + check(index, LZ4_HASH_SIZE_U32) * 4);
-    }
+    public static int nhashTable(long struct, int index) { return memGetInt(struct + LZ4StreamInternal.HASHTABLE + check(index, LZ4_HASH_SIZE_U32) * 4); }
     /** Unsafe version of {@link #dictionary(int) dictionary}. */
     public static ByteBuffer ndictionary(long struct, int capacity) { return memByteBuffer(memGetAddress(struct + LZ4StreamInternal.DICTIONARY), capacity); }
-    /** Unsafe version of {@link #dictCtx}. */
+    /** Unsafe version of {@link #dictCtx() dictCtx}. */
     public static LZ4StreamInternal ndictCtx(long struct) { return LZ4StreamInternal.create(memGetAddress(struct + LZ4StreamInternal.DICTCTX)); }
-    /** Unsafe version of {@link #currentOffset}. */
+    /** Unsafe version of {@link #currentOffset() currentOffset}. */
     public static int ncurrentOffset(long struct) { return memGetInt(struct + LZ4StreamInternal.CURRENTOFFSET); }
-    /** Unsafe version of {@link #tableType}. */
+    /** Unsafe version of {@link #tableType() tableType}. */
     public static int ntableType(long struct) { return memGetInt(struct + LZ4StreamInternal.TABLETYPE); }
-    /** Unsafe version of {@link #dictSize}. */
+    /** Unsafe version of {@link #dictSize() dictSize}. */
     public static int ndictSize(long struct) { return memGetInt(struct + LZ4StreamInternal.DICTSIZE); }
 
     // -----------------------------------
@@ -200,26 +191,19 @@ public class LZ4StreamInternal extends Struct<LZ4StreamInternal> {
         }
 
         /** @return a {@link IntBuffer} view of the {@code hashTable} field. */
-        @NativeType("LZ4_u32[LZ4_HASH_SIZE_U32]")
-        public IntBuffer hashTable() { return LZ4StreamInternal.nhashTable(address()); }
+        public @NativeType("LZ4_u32[LZ4_HASH_SIZE_U32]") IntBuffer hashTable() { return LZ4StreamInternal.nhashTable(address()); }
         /** @return the value at the specified index of the {@code hashTable} field. */
-        @NativeType("LZ4_u32")
-        public int hashTable(int index) { return LZ4StreamInternal.nhashTable(address(), index); }
+        public @NativeType("LZ4_u32") int hashTable(int index) { return LZ4StreamInternal.nhashTable(address(), index); }
         /** @return a {@link ByteBuffer} view of the data pointed to by the {@code dictionary} field. */
-        @NativeType("LZ4_byte const *")
-        public ByteBuffer dictionary(int capacity) { return LZ4StreamInternal.ndictionary(address(), capacity); }
+        public @NativeType("LZ4_byte const *") ByteBuffer dictionary(int capacity) { return LZ4StreamInternal.ndictionary(address(), capacity); }
         /** @return a {@link LZ4StreamInternal} view of the struct pointed to by the {@code dictCtx} field. */
-        @NativeType("LZ4_stream_t_internal * const")
-        public LZ4StreamInternal dictCtx() { return LZ4StreamInternal.ndictCtx(address()); }
+        public @NativeType("LZ4_stream_t_internal const *") LZ4StreamInternal dictCtx() { return LZ4StreamInternal.ndictCtx(address()); }
         /** @return the value of the {@code currentOffset} field. */
-        @NativeType("LZ4_u32")
-        public int currentOffset() { return LZ4StreamInternal.ncurrentOffset(address()); }
+        public @NativeType("LZ4_u32") int currentOffset() { return LZ4StreamInternal.ncurrentOffset(address()); }
         /** @return the value of the {@code tableType} field. */
-        @NativeType("LZ4_u32")
-        public int tableType() { return LZ4StreamInternal.ntableType(address()); }
+        public @NativeType("LZ4_u32") int tableType() { return LZ4StreamInternal.ntableType(address()); }
         /** @return the value of the {@code dictSize} field. */
-        @NativeType("LZ4_u32")
-        public int dictSize() { return LZ4StreamInternal.ndictSize(address()); }
+        public @NativeType("LZ4_u32") int dictSize() { return LZ4StreamInternal.ndictSize(address()); }
 
     }
 

@@ -8,41 +8,31 @@ package org.lwjgl.util.hwloc;
 import org.jspecify.annotations.*;
 
 import org.lwjgl.system.*;
+import org.lwjgl.system.ffm.*;
 
 import static org.lwjgl.system.MemoryUtil.*;
+import static org.lwjgl.system.ffm.FFM.*;
 
 /** Callback function: {@link #invoke (* anonymous)} */
-public abstract class topology_set_userdata_export_callback extends Callback implements topology_set_userdata_export_callbackI {
+@FunctionalInterface
+@NativeType("void (*) (void *, hwloc_topology_t, hwloc_obj_t)")
+public interface topology_set_userdata_export_callback extends Callback {
 
-    /**
-     * Creates a {@code topology_set_userdata_export_callback} instance from the specified function pointer.
-     *
-     * @return the new {@code topology_set_userdata_export_callback}
-     */
-    public static topology_set_userdata_export_callback create(long functionPointer) { return create(Callback.get(functionPointer), functionPointer); }
+    UpcallBinder<topology_set_userdata_export_callback> $ = ffmUpcall(topology_set_userdata_export_callback.class, HWLoc.LazyInit.BINDER_CONFIG);
+
+    @Override
+    default UpcallBinder<topology_set_userdata_export_callback> binder() { return $; }
+
+    /** Creates a {@code topology_set_userdata_export_callback} instance from the specified function pointer. */
+    static topology_set_userdata_export_callback create(long functionPointer) { return $.container(Upcalls.get(functionPointer), functionPointer); }
 
     /** Like {@link #create(long) create}, but returns {@code null} if {@code functionPointer} is {@code NULL}. */
-    public static @Nullable topology_set_userdata_export_callback createSafe(long functionPointer) { return functionPointer == NULL ? null : create(functionPointer); }
+    static @Nullable topology_set_userdata_export_callback createSafe(long functionPointer) { return functionPointer == NULL ? null : create(functionPointer); }
 
-    /** Creates a {@code topology_set_userdata_export_callback} instance that delegates to the specified {@code topology_set_userdata_export_callbackI} instance. */
-    public static topology_set_userdata_export_callback create(topology_set_userdata_export_callbackI instance) { return create(instance, instance.address()); }
+    /** Creates a {@code topology_set_userdata_export_callback} instance that delegates to the specified callback. */
+    static topology_set_userdata_export_callback create(topology_set_userdata_export_callback instance) { return $.container(instance, instance.address()); }
 
-    private static topology_set_userdata_export_callback create(topology_set_userdata_export_callbackI instance, long functionPointer) {
-        return instance instanceof topology_set_userdata_export_callback
-            ? (topology_set_userdata_export_callback)instance
-            : new topology_set_userdata_export_callback(functionPointer) {
-                @Override public void invoke(long reserved, long topology, long obj) {
-                    instance.invoke(reserved, topology, obj);
-                }
-            };
-    }
-
-    protected topology_set_userdata_export_callback() {
-        super(DESCRIPTOR);
-    }
-
-    topology_set_userdata_export_callback(long functionPointer) {
-        super(functionPointer);
-    }
+    /** {@code void (*) (void * reserved, hwloc_topology_t topology, hwloc_obj_t obj)} */
+    void invoke(@FFMPointer @NativeType("void *") long reserved, @FFMPointer @NativeType("hwloc_topology_t") long topology, @FFMPointer @NativeType("hwloc_obj_t") long obj);
 
 }

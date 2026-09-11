@@ -14,7 +14,6 @@ import org.lwjgl.system.*;
 
 import static org.lwjgl.system.Checks.*;
 import static org.lwjgl.system.MemoryUtil.*;
-import static org.lwjgl.system.MemoryStack.*;
 
 /**
  * <pre>{@code
@@ -37,7 +36,7 @@ public class VkShadingRatePaletteNV extends Struct<VkShadingRatePaletteNV> imple
         PSHADINGRATEPALETTEENTRIES;
 
     static {
-        Layout layout = __struct(
+        var layout = __struct(
             __member(4),
             __member(POINTER_SIZE)
         );
@@ -65,18 +64,17 @@ public class VkShadingRatePaletteNV extends Struct<VkShadingRatePaletteNV> imple
      * <p>The created instance holds a strong reference to the container object.</p>
      */
     public VkShadingRatePaletteNV(ByteBuffer container) {
-        super(memAddress(container), __checkContainer(container, SIZEOF));
+        __checkContainer(container, SIZEOF);
+        super(memAddress(container), container);
     }
 
     @Override
     public int sizeof() { return SIZEOF; }
 
     /** @return the value of the {@code shadingRatePaletteEntryCount} field. */
-    @NativeType("uint32_t")
-    public int shadingRatePaletteEntryCount() { return nshadingRatePaletteEntryCount(address()); }
+    public @NativeType("uint32_t") int shadingRatePaletteEntryCount() { return nshadingRatePaletteEntryCount(address()); }
     /** @return a {@link IntBuffer} view of the data pointed to by the {@code pShadingRatePaletteEntries} field. */
-    @NativeType("VkShadingRatePaletteEntryNV const *")
-    public IntBuffer pShadingRatePaletteEntries() { return npShadingRatePaletteEntries(address()); }
+    public @NativeType("VkShadingRatePaletteEntryNV const *") IntBuffer pShadingRatePaletteEntries() { return npShadingRatePaletteEntries(address()); }
 
     /** Sets the address of the specified {@link IntBuffer} to the {@code pShadingRatePaletteEntries} field. */
     public VkShadingRatePaletteNV pShadingRatePaletteEntries(@NativeType("VkShadingRatePaletteEntryNV const *") IntBuffer value) { npShadingRatePaletteEntries(address(), value); return this; }
@@ -107,7 +105,7 @@ public class VkShadingRatePaletteNV extends Struct<VkShadingRatePaletteNV> imple
 
     /** Returns a new {@code VkShadingRatePaletteNV} instance allocated with {@link BufferUtils}. */
     public static VkShadingRatePaletteNV create() {
-        ByteBuffer container = BufferUtils.createByteBuffer(SIZEOF);
+        var container = BufferUtils.createByteBuffer(SIZEOF);
         return new VkShadingRatePaletteNV(memAddress(container), container);
     }
 
@@ -145,7 +143,7 @@ public class VkShadingRatePaletteNV extends Struct<VkShadingRatePaletteNV> imple
      * @param capacity the buffer capacity
      */
     public static VkShadingRatePaletteNV.Buffer create(int capacity) {
-        ByteBuffer container = __create(capacity, SIZEOF);
+        var container = __create(capacity, SIZEOF);
         return new Buffer(memAddress(container), container, -1, 0, capacity, capacity);
     }
 
@@ -204,7 +202,7 @@ public class VkShadingRatePaletteNV extends Struct<VkShadingRatePaletteNV> imple
 
     // -----------------------------------
 
-    /** Unsafe version of {@link #shadingRatePaletteEntryCount}. */
+    /** Unsafe version of {@link #shadingRatePaletteEntryCount() shadingRatePaletteEntryCount}. */
     public static int nshadingRatePaletteEntryCount(long struct) { return memGetInt(struct + VkShadingRatePaletteNV.SHADINGRATEPALETTEENTRYCOUNT); }
     /** Unsafe version of {@link #pShadingRatePaletteEntries() pShadingRatePaletteEntries}. */
     public static IntBuffer npShadingRatePaletteEntries(long struct) { return memIntBuffer(memGetAddress(struct + VkShadingRatePaletteNV.PSHADINGRATEPALETTEENTRIES), nshadingRatePaletteEntryCount(struct)); }
@@ -212,7 +210,10 @@ public class VkShadingRatePaletteNV extends Struct<VkShadingRatePaletteNV> imple
     /** Sets the specified value to the {@code shadingRatePaletteEntryCount} field of the specified {@code struct}. */
     public static void nshadingRatePaletteEntryCount(long struct, int value) { memPutInt(struct + VkShadingRatePaletteNV.SHADINGRATEPALETTEENTRYCOUNT, value); }
     /** Unsafe version of {@link #pShadingRatePaletteEntries(IntBuffer) pShadingRatePaletteEntries}. */
-    public static void npShadingRatePaletteEntries(long struct, IntBuffer value) { memPutAddress(struct + VkShadingRatePaletteNV.PSHADINGRATEPALETTEENTRIES, memAddress(value)); nshadingRatePaletteEntryCount(struct, value.remaining()); }
+    public static void npShadingRatePaletteEntries(long struct, IntBuffer value) {
+        memPutAddress(struct + VkShadingRatePaletteNV.PSHADINGRATEPALETTEENTRIES, memAddress(value));
+        nshadingRatePaletteEntryCount(struct, value.remaining());
+    }
 
     /**
      * Validates pointer members that should not be {@code NULL}.
@@ -267,11 +268,9 @@ public class VkShadingRatePaletteNV extends Struct<VkShadingRatePaletteNV> imple
         }
 
         /** @return the value of the {@code shadingRatePaletteEntryCount} field. */
-        @NativeType("uint32_t")
-        public int shadingRatePaletteEntryCount() { return VkShadingRatePaletteNV.nshadingRatePaletteEntryCount(address()); }
+        public @NativeType("uint32_t") int shadingRatePaletteEntryCount() { return VkShadingRatePaletteNV.nshadingRatePaletteEntryCount(address()); }
         /** @return a {@link IntBuffer} view of the data pointed to by the {@code pShadingRatePaletteEntries} field. */
-        @NativeType("VkShadingRatePaletteEntryNV const *")
-        public IntBuffer pShadingRatePaletteEntries() { return VkShadingRatePaletteNV.npShadingRatePaletteEntries(address()); }
+        public @NativeType("VkShadingRatePaletteEntryNV const *") IntBuffer pShadingRatePaletteEntries() { return VkShadingRatePaletteNV.npShadingRatePaletteEntries(address()); }
 
         /** Sets the address of the specified {@link IntBuffer} to the {@code pShadingRatePaletteEntries} field. */
         public VkShadingRatePaletteNV.Buffer pShadingRatePaletteEntries(@NativeType("VkShadingRatePaletteEntryNV const *") IntBuffer value) { VkShadingRatePaletteNV.npShadingRatePaletteEntries(address(), value); return this; }

@@ -13,7 +13,6 @@ import org.lwjgl.*;
 import org.lwjgl.system.*;
 
 import static org.lwjgl.system.MemoryUtil.*;
-import static org.lwjgl.system.MemoryStack.*;
 
 /**
  * <pre>{@code
@@ -51,7 +50,7 @@ public class IOCQRingOffsets extends Struct<IOCQRingOffsets> implements NativeRe
         USER_ADDR;
 
     static {
-        Layout layout = __struct(
+        var layout = __struct(
             __member(4),
             __member(4),
             __member(4),
@@ -93,36 +92,29 @@ public class IOCQRingOffsets extends Struct<IOCQRingOffsets> implements NativeRe
      * <p>The created instance holds a strong reference to the container object.</p>
      */
     public IOCQRingOffsets(ByteBuffer container) {
-        super(memAddress(container), __checkContainer(container, SIZEOF));
+        __checkContainer(container, SIZEOF);
+        super(memAddress(container), container);
     }
 
     @Override
     public int sizeof() { return SIZEOF; }
 
     /** @return the value of the {@code head} field. */
-    @NativeType("__u32")
-    public int head() { return nhead(address()); }
+    public @NativeType("__u32") int head() { return nhead(address()); }
     /** @return the value of the {@code tail} field. */
-    @NativeType("__u32")
-    public int tail() { return ntail(address()); }
+    public @NativeType("__u32") int tail() { return ntail(address()); }
     /** @return the value of the {@code ring_mask} field. */
-    @NativeType("__u32")
-    public int ring_mask() { return nring_mask(address()); }
+    public @NativeType("__u32") int ring_mask() { return nring_mask(address()); }
     /** @return the value of the {@code ring_entries} field. */
-    @NativeType("__u32")
-    public int ring_entries() { return nring_entries(address()); }
+    public @NativeType("__u32") int ring_entries() { return nring_entries(address()); }
     /** @return the value of the {@code overflow} field. */
-    @NativeType("__u32")
-    public int overflow() { return noverflow(address()); }
+    public @NativeType("__u32") int overflow() { return noverflow(address()); }
     /** @return the value of the {@code cqes} field. */
-    @NativeType("__u32")
-    public int cqes() { return ncqes(address()); }
+    public @NativeType("__u32") int cqes() { return ncqes(address()); }
     /** @return the value of the {@code flags} field. */
-    @NativeType("__u32")
-    public int flags() { return nflags(address()); }
+    public @NativeType("__u32") int flags() { return nflags(address()); }
     /** @return the value of the {@code user_addr} field. */
-    @NativeType("__u64")
-    public long user_addr() { return nuser_addr(address()); }
+    public @NativeType("__u64") long user_addr() { return nuser_addr(address()); }
 
     /** Sets the specified value to the {@code head} field. */
     public IOCQRingOffsets head(@NativeType("__u32") int value) { nhead(address(), value); return this; }
@@ -160,7 +152,6 @@ public class IOCQRingOffsets extends Struct<IOCQRingOffsets> implements NativeRe
         cqes(cqes);
         flags(flags);
         user_addr(user_addr);
-
         return this;
     }
 
@@ -190,7 +181,7 @@ public class IOCQRingOffsets extends Struct<IOCQRingOffsets> implements NativeRe
 
     /** Returns a new {@code IOCQRingOffsets} instance allocated with {@link BufferUtils}. */
     public static IOCQRingOffsets create() {
-        ByteBuffer container = BufferUtils.createByteBuffer(SIZEOF);
+        var container = BufferUtils.createByteBuffer(SIZEOF);
         return new IOCQRingOffsets(memAddress(container), container);
     }
 
@@ -228,7 +219,7 @@ public class IOCQRingOffsets extends Struct<IOCQRingOffsets> implements NativeRe
      * @param capacity the buffer capacity
      */
     public static IOCQRingOffsets.Buffer create(int capacity) {
-        ByteBuffer container = __create(capacity, SIZEOF);
+        var container = __create(capacity, SIZEOF);
         return new Buffer(memAddress(container), container, -1, 0, capacity, capacity);
     }
 
@@ -287,22 +278,22 @@ public class IOCQRingOffsets extends Struct<IOCQRingOffsets> implements NativeRe
 
     // -----------------------------------
 
-    /** Unsafe version of {@link #head}. */
+    /** Unsafe version of {@link #head() head}. */
     public static int nhead(long struct) { return memGetInt(struct + IOCQRingOffsets.HEAD); }
-    /** Unsafe version of {@link #tail}. */
+    /** Unsafe version of {@link #tail() tail}. */
     public static int ntail(long struct) { return memGetInt(struct + IOCQRingOffsets.TAIL); }
-    /** Unsafe version of {@link #ring_mask}. */
+    /** Unsafe version of {@link #ring_mask() ring_mask}. */
     public static int nring_mask(long struct) { return memGetInt(struct + IOCQRingOffsets.RING_MASK); }
-    /** Unsafe version of {@link #ring_entries}. */
+    /** Unsafe version of {@link #ring_entries() ring_entries}. */
     public static int nring_entries(long struct) { return memGetInt(struct + IOCQRingOffsets.RING_ENTRIES); }
-    /** Unsafe version of {@link #overflow}. */
+    /** Unsafe version of {@link #overflow() overflow}. */
     public static int noverflow(long struct) { return memGetInt(struct + IOCQRingOffsets.OVERFLOW); }
-    /** Unsafe version of {@link #cqes}. */
+    /** Unsafe version of {@link #cqes() cqes}. */
     public static int ncqes(long struct) { return memGetInt(struct + IOCQRingOffsets.CQES); }
-    /** Unsafe version of {@link #flags}. */
+    /** Unsafe version of {@link #flags() flags}. */
     public static int nflags(long struct) { return memGetInt(struct + IOCQRingOffsets.FLAGS); }
     static int nresv1(long struct) { return memGetInt(struct + IOCQRingOffsets.RESV1); }
-    /** Unsafe version of {@link #user_addr}. */
+    /** Unsafe version of {@link #user_addr() user_addr}. */
     public static long nuser_addr(long struct) { return memGetLong(struct + IOCQRingOffsets.USER_ADDR); }
 
     /** Unsafe version of {@link #head(int) head}. */
@@ -367,29 +358,21 @@ public class IOCQRingOffsets extends Struct<IOCQRingOffsets> implements NativeRe
         }
 
         /** @return the value of the {@code head} field. */
-        @NativeType("__u32")
-        public int head() { return IOCQRingOffsets.nhead(address()); }
+        public @NativeType("__u32") int head() { return IOCQRingOffsets.nhead(address()); }
         /** @return the value of the {@code tail} field. */
-        @NativeType("__u32")
-        public int tail() { return IOCQRingOffsets.ntail(address()); }
+        public @NativeType("__u32") int tail() { return IOCQRingOffsets.ntail(address()); }
         /** @return the value of the {@code ring_mask} field. */
-        @NativeType("__u32")
-        public int ring_mask() { return IOCQRingOffsets.nring_mask(address()); }
+        public @NativeType("__u32") int ring_mask() { return IOCQRingOffsets.nring_mask(address()); }
         /** @return the value of the {@code ring_entries} field. */
-        @NativeType("__u32")
-        public int ring_entries() { return IOCQRingOffsets.nring_entries(address()); }
+        public @NativeType("__u32") int ring_entries() { return IOCQRingOffsets.nring_entries(address()); }
         /** @return the value of the {@code overflow} field. */
-        @NativeType("__u32")
-        public int overflow() { return IOCQRingOffsets.noverflow(address()); }
+        public @NativeType("__u32") int overflow() { return IOCQRingOffsets.noverflow(address()); }
         /** @return the value of the {@code cqes} field. */
-        @NativeType("__u32")
-        public int cqes() { return IOCQRingOffsets.ncqes(address()); }
+        public @NativeType("__u32") int cqes() { return IOCQRingOffsets.ncqes(address()); }
         /** @return the value of the {@code flags} field. */
-        @NativeType("__u32")
-        public int flags() { return IOCQRingOffsets.nflags(address()); }
+        public @NativeType("__u32") int flags() { return IOCQRingOffsets.nflags(address()); }
         /** @return the value of the {@code user_addr} field. */
-        @NativeType("__u64")
-        public long user_addr() { return IOCQRingOffsets.nuser_addr(address()); }
+        public @NativeType("__u64") long user_addr() { return IOCQRingOffsets.nuser_addr(address()); }
 
         /** Sets the specified value to the {@code head} field. */
         public IOCQRingOffsets.Buffer head(@NativeType("__u32") int value) { IOCQRingOffsets.nhead(address(), value); return this; }

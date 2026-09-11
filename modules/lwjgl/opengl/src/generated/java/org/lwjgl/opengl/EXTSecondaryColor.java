@@ -10,7 +10,6 @@ import java.nio.*;
 import org.lwjgl.system.*;
 
 import static org.lwjgl.system.Checks.*;
-import static org.lwjgl.system.JNI.*;
 import static org.lwjgl.system.MemoryUtil.*;
 
 public class EXTSecondaryColor {
@@ -205,93 +204,6 @@ public class EXTSecondaryColor {
     /** {@code void glSecondaryColorPointerEXT(GLint size, GLenum type, GLsizei stride, void const * pointer)} */
     public static void glSecondaryColorPointerEXT(@NativeType("GLint") int size, @NativeType("GLenum") int type, @NativeType("GLsizei") int stride, @NativeType("void const *") FloatBuffer pointer) {
         nglSecondaryColorPointerEXT(size, type, stride, memAddress(pointer));
-    }
-
-    /** {@code void glSecondaryColor3svEXT(GLshort const * v)} */
-    public static void glSecondaryColor3svEXT(@NativeType("GLshort const *") short[] v) {
-        long __functionAddress = GL.getICD().glSecondaryColor3svEXT;
-        if (CHECKS) {
-            check(__functionAddress);
-            check(v, 3);
-        }
-        callPV(v, __functionAddress);
-    }
-
-    /** {@code void glSecondaryColor3ivEXT(GLint const * v)} */
-    public static void glSecondaryColor3ivEXT(@NativeType("GLint const *") int[] v) {
-        long __functionAddress = GL.getICD().glSecondaryColor3ivEXT;
-        if (CHECKS) {
-            check(__functionAddress);
-            check(v, 3);
-        }
-        callPV(v, __functionAddress);
-    }
-
-    /** {@code void glSecondaryColor3fvEXT(GLfloat const * v)} */
-    public static void glSecondaryColor3fvEXT(@NativeType("GLfloat const *") float[] v) {
-        long __functionAddress = GL.getICD().glSecondaryColor3fvEXT;
-        if (CHECKS) {
-            check(__functionAddress);
-            check(v, 3);
-        }
-        callPV(v, __functionAddress);
-    }
-
-    /** {@code void glSecondaryColor3dvEXT(GLdouble const * v)} */
-    public static void glSecondaryColor3dvEXT(@NativeType("GLdouble const *") double[] v) {
-        long __functionAddress = GL.getICD().glSecondaryColor3dvEXT;
-        if (CHECKS) {
-            check(__functionAddress);
-            check(v, 3);
-        }
-        callPV(v, __functionAddress);
-    }
-
-    /** {@code void glSecondaryColor3usvEXT(GLushort const * v)} */
-    public static void glSecondaryColor3usvEXT(@NativeType("GLushort const *") short[] v) {
-        long __functionAddress = GL.getICD().glSecondaryColor3usvEXT;
-        if (CHECKS) {
-            check(__functionAddress);
-            check(v, 3);
-        }
-        callPV(v, __functionAddress);
-    }
-
-    /** {@code void glSecondaryColor3uivEXT(GLuint const * v)} */
-    public static void glSecondaryColor3uivEXT(@NativeType("GLuint const *") int[] v) {
-        long __functionAddress = GL.getICD().glSecondaryColor3uivEXT;
-        if (CHECKS) {
-            check(__functionAddress);
-            check(v, 3);
-        }
-        callPV(v, __functionAddress);
-    }
-
-    /** {@code void glSecondaryColorPointerEXT(GLint size, GLenum type, GLsizei stride, void const * pointer)} */
-    public static void glSecondaryColorPointerEXT(@NativeType("GLint") int size, @NativeType("GLenum") int type, @NativeType("GLsizei") int stride, @NativeType("void const *") short[] pointer) {
-        long __functionAddress = GL.getICD().glSecondaryColorPointerEXT;
-        if (CHECKS) {
-            check(__functionAddress);
-        }
-        callPV(size, type, stride, pointer, __functionAddress);
-    }
-
-    /** {@code void glSecondaryColorPointerEXT(GLint size, GLenum type, GLsizei stride, void const * pointer)} */
-    public static void glSecondaryColorPointerEXT(@NativeType("GLint") int size, @NativeType("GLenum") int type, @NativeType("GLsizei") int stride, @NativeType("void const *") int[] pointer) {
-        long __functionAddress = GL.getICD().glSecondaryColorPointerEXT;
-        if (CHECKS) {
-            check(__functionAddress);
-        }
-        callPV(size, type, stride, pointer, __functionAddress);
-    }
-
-    /** {@code void glSecondaryColorPointerEXT(GLint size, GLenum type, GLsizei stride, void const * pointer)} */
-    public static void glSecondaryColorPointerEXT(@NativeType("GLint") int size, @NativeType("GLenum") int type, @NativeType("GLsizei") int stride, @NativeType("void const *") float[] pointer) {
-        long __functionAddress = GL.getICD().glSecondaryColorPointerEXT;
-        if (CHECKS) {
-            check(__functionAddress);
-        }
-        callPV(size, type, stride, pointer, __functionAddress);
     }
 
 }

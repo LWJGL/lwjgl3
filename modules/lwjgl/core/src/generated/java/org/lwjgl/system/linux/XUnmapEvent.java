@@ -14,7 +14,6 @@ import org.lwjgl.system.*;
 
 import static org.lwjgl.system.Checks.*;
 import static org.lwjgl.system.MemoryUtil.*;
-import static org.lwjgl.system.MemoryStack.*;
 
 /**
  * <pre>{@code
@@ -47,7 +46,7 @@ public class XUnmapEvent extends Struct<XUnmapEvent> implements NativeResource {
         FROM_CONFIGURE;
 
     static {
-        Layout layout = __struct(
+        var layout = __struct(
             __member(4),
             __member(CLONG_SIZE),
             __member(4),
@@ -85,7 +84,8 @@ public class XUnmapEvent extends Struct<XUnmapEvent> implements NativeResource {
      * <p>The created instance holds a strong reference to the container object.</p>
      */
     public XUnmapEvent(ByteBuffer container) {
-        super(memAddress(container), __checkContainer(container, SIZEOF));
+        __checkContainer(container, SIZEOF);
+        super(memAddress(container), container);
     }
 
     @Override
@@ -94,20 +94,15 @@ public class XUnmapEvent extends Struct<XUnmapEvent> implements NativeResource {
     /** @return the value of the {@code type} field. */
     public int type() { return ntype(address()); }
     /** @return the value of the {@code serial} field. */
-    @NativeType("unsigned long")
-    public long serial() { return nserial(address()); }
+    public @NativeType("unsigned long") long serial() { return nserial(address()); }
     /** @return the value of the {@code send_event} field. */
-    @NativeType("Bool")
-    public boolean send_event() { return nsend_event(address()) != 0; }
+    public @NativeType("Bool") boolean send_event() { return nsend_event(address()) != 0; }
     /** @return the value of the {@code display} field. */
-    @NativeType("Display *")
-    public long display() { return ndisplay(address()); }
+    public @NativeType("Display *") long display() { return ndisplay(address()); }
     /** @return the value of the {@code event} field. */
-    @NativeType("Window")
-    public long event() { return nevent(address()); }
+    public @NativeType("Window") long event() { return nevent(address()); }
     /** @return the value of the {@code window} field. */
-    @NativeType("Window")
-    public long window() { return nwindow(address()); }
+    public @NativeType("Window") long window() { return nwindow(address()); }
     /** @return the value of the {@code from_configure} field. */
     public int from_configure() { return nfrom_configure(address()); }
 
@@ -143,7 +138,6 @@ public class XUnmapEvent extends Struct<XUnmapEvent> implements NativeResource {
         event(event);
         window(window);
         from_configure(from_configure);
-
         return this;
     }
 
@@ -173,7 +167,7 @@ public class XUnmapEvent extends Struct<XUnmapEvent> implements NativeResource {
 
     /** Returns a new {@code XUnmapEvent} instance allocated with {@link BufferUtils}. */
     public static XUnmapEvent create() {
-        ByteBuffer container = BufferUtils.createByteBuffer(SIZEOF);
+        var container = BufferUtils.createByteBuffer(SIZEOF);
         return new XUnmapEvent(memAddress(container), container);
     }
 
@@ -211,7 +205,7 @@ public class XUnmapEvent extends Struct<XUnmapEvent> implements NativeResource {
      * @param capacity the buffer capacity
      */
     public static XUnmapEvent.Buffer create(int capacity) {
-        ByteBuffer container = __create(capacity, SIZEOF);
+        var container = __create(capacity, SIZEOF);
         return new Buffer(memAddress(container), container, -1, 0, capacity, capacity);
     }
 
@@ -270,19 +264,19 @@ public class XUnmapEvent extends Struct<XUnmapEvent> implements NativeResource {
 
     // -----------------------------------
 
-    /** Unsafe version of {@link #type}. */
+    /** Unsafe version of {@link #type() type}. */
     public static int ntype(long struct) { return memGetInt(struct + XUnmapEvent.TYPE); }
-    /** Unsafe version of {@link #serial}. */
-    public static long nserial(long struct) { return memGetCLong(struct + XUnmapEvent.SERIAL); }
-    /** Unsafe version of {@link #send_event}. */
+    /** Unsafe version of {@link #serial() serial}. */
+    public static long nserial(long struct) { return memGetCULong(struct + XUnmapEvent.SERIAL); }
+    /** Unsafe version of {@link #send_event() send_event}. */
     public static int nsend_event(long struct) { return memGetInt(struct + XUnmapEvent.SEND_EVENT); }
-    /** Unsafe version of {@link #display}. */
+    /** Unsafe version of {@link #display() display}. */
     public static long ndisplay(long struct) { return memGetAddress(struct + XUnmapEvent.DISPLAY); }
-    /** Unsafe version of {@link #event}. */
-    public static long nevent(long struct) { return memGetCLong(struct + XUnmapEvent.EVENT); }
-    /** Unsafe version of {@link #window}. */
-    public static long nwindow(long struct) { return memGetCLong(struct + XUnmapEvent.WINDOW); }
-    /** Unsafe version of {@link #from_configure}. */
+    /** Unsafe version of {@link #event() event}. */
+    public static long nevent(long struct) { return memGetCULong(struct + XUnmapEvent.EVENT); }
+    /** Unsafe version of {@link #window() window}. */
+    public static long nwindow(long struct) { return memGetCULong(struct + XUnmapEvent.WINDOW); }
+    /** Unsafe version of {@link #from_configure() from_configure}. */
     public static int nfrom_configure(long struct) { return memGetInt(struct + XUnmapEvent.FROM_CONFIGURE); }
 
     /** Unsafe version of {@link #type(int) type}. */
@@ -355,20 +349,15 @@ public class XUnmapEvent extends Struct<XUnmapEvent> implements NativeResource {
         /** @return the value of the {@code type} field. */
         public int type() { return XUnmapEvent.ntype(address()); }
         /** @return the value of the {@code serial} field. */
-        @NativeType("unsigned long")
-        public long serial() { return XUnmapEvent.nserial(address()); }
+        public @NativeType("unsigned long") long serial() { return XUnmapEvent.nserial(address()); }
         /** @return the value of the {@code send_event} field. */
-        @NativeType("Bool")
-        public boolean send_event() { return XUnmapEvent.nsend_event(address()) != 0; }
+        public @NativeType("Bool") boolean send_event() { return XUnmapEvent.nsend_event(address()) != 0; }
         /** @return the value of the {@code display} field. */
-        @NativeType("Display *")
-        public long display() { return XUnmapEvent.ndisplay(address()); }
+        public @NativeType("Display *") long display() { return XUnmapEvent.ndisplay(address()); }
         /** @return the value of the {@code event} field. */
-        @NativeType("Window")
-        public long event() { return XUnmapEvent.nevent(address()); }
+        public @NativeType("Window") long event() { return XUnmapEvent.nevent(address()); }
         /** @return the value of the {@code window} field. */
-        @NativeType("Window")
-        public long window() { return XUnmapEvent.nwindow(address()); }
+        public @NativeType("Window") long window() { return XUnmapEvent.nwindow(address()); }
         /** @return the value of the {@code from_configure} field. */
         public int from_configure() { return XUnmapEvent.nfrom_configure(address()); }
 

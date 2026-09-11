@@ -13,9 +13,6 @@ import org.lwjgl.*;
 import org.lwjgl.system.*;
 
 import static org.lwjgl.system.MemoryUtil.*;
-import static org.lwjgl.system.MemoryStack.*;
-
-import org.lwjgl.vulkan.video.*;
 
 /**
  * <pre>{@code
@@ -64,7 +61,7 @@ public class VkVideoEncodeH264CapabilitiesKHR extends Struct<VkVideoEncodeH264Ca
         STDSYNTAXFLAGS;
 
     static {
-        Layout layout = __struct(
+        var layout = __struct(
             __member(4),
             __member(POINTER_SIZE),
             __member(4),
@@ -118,57 +115,43 @@ public class VkVideoEncodeH264CapabilitiesKHR extends Struct<VkVideoEncodeH264Ca
      * <p>The created instance holds a strong reference to the container object.</p>
      */
     public VkVideoEncodeH264CapabilitiesKHR(ByteBuffer container) {
-        super(memAddress(container), __checkContainer(container, SIZEOF));
+        __checkContainer(container, SIZEOF);
+        super(memAddress(container), container);
     }
 
     @Override
     public int sizeof() { return SIZEOF; }
 
     /** @return the value of the {@code sType} field. */
-    @NativeType("VkStructureType")
-    public int sType() { return nsType(address()); }
+    public @NativeType("VkStructureType") int sType() { return nsType(address()); }
     /** @return the value of the {@code pNext} field. */
-    @NativeType("void *")
-    public long pNext() { return npNext(address()); }
+    public @NativeType("void *") long pNext() { return npNext(address()); }
     /** @return the value of the {@code flags} field. */
-    @NativeType("VkVideoEncodeH264CapabilityFlagsKHR")
-    public int flags() { return nflags(address()); }
+    public @NativeType("VkVideoEncodeH264CapabilityFlagsKHR") int flags() { return nflags(address()); }
     /** @return the value of the {@code maxLevelIdc} field. */
-    @NativeType("StdVideoH264LevelIdc")
-    public int maxLevelIdc() { return nmaxLevelIdc(address()); }
+    public @NativeType("StdVideoH264LevelIdc") int maxLevelIdc() { return nmaxLevelIdc(address()); }
     /** @return the value of the {@code maxSliceCount} field. */
-    @NativeType("uint32_t")
-    public int maxSliceCount() { return nmaxSliceCount(address()); }
+    public @NativeType("uint32_t") int maxSliceCount() { return nmaxSliceCount(address()); }
     /** @return the value of the {@code maxPPictureL0ReferenceCount} field. */
-    @NativeType("uint32_t")
-    public int maxPPictureL0ReferenceCount() { return nmaxPPictureL0ReferenceCount(address()); }
+    public @NativeType("uint32_t") int maxPPictureL0ReferenceCount() { return nmaxPPictureL0ReferenceCount(address()); }
     /** @return the value of the {@code maxBPictureL0ReferenceCount} field. */
-    @NativeType("uint32_t")
-    public int maxBPictureL0ReferenceCount() { return nmaxBPictureL0ReferenceCount(address()); }
+    public @NativeType("uint32_t") int maxBPictureL0ReferenceCount() { return nmaxBPictureL0ReferenceCount(address()); }
     /** @return the value of the {@code maxL1ReferenceCount} field. */
-    @NativeType("uint32_t")
-    public int maxL1ReferenceCount() { return nmaxL1ReferenceCount(address()); }
+    public @NativeType("uint32_t") int maxL1ReferenceCount() { return nmaxL1ReferenceCount(address()); }
     /** @return the value of the {@code maxTemporalLayerCount} field. */
-    @NativeType("uint32_t")
-    public int maxTemporalLayerCount() { return nmaxTemporalLayerCount(address()); }
+    public @NativeType("uint32_t") int maxTemporalLayerCount() { return nmaxTemporalLayerCount(address()); }
     /** @return the value of the {@code expectDyadicTemporalLayerPattern} field. */
-    @NativeType("VkBool32")
-    public boolean expectDyadicTemporalLayerPattern() { return nexpectDyadicTemporalLayerPattern(address()) != 0; }
+    public @NativeType("VkBool32") boolean expectDyadicTemporalLayerPattern() { return nexpectDyadicTemporalLayerPattern(address()) != 0; }
     /** @return the value of the {@code minQp} field. */
-    @NativeType("int32_t")
-    public int minQp() { return nminQp(address()); }
+    public @NativeType("int32_t") int minQp() { return nminQp(address()); }
     /** @return the value of the {@code maxQp} field. */
-    @NativeType("int32_t")
-    public int maxQp() { return nmaxQp(address()); }
+    public @NativeType("int32_t") int maxQp() { return nmaxQp(address()); }
     /** @return the value of the {@code prefersGopRemainingFrames} field. */
-    @NativeType("VkBool32")
-    public boolean prefersGopRemainingFrames() { return nprefersGopRemainingFrames(address()) != 0; }
+    public @NativeType("VkBool32") boolean prefersGopRemainingFrames() { return nprefersGopRemainingFrames(address()) != 0; }
     /** @return the value of the {@code requiresGopRemainingFrames} field. */
-    @NativeType("VkBool32")
-    public boolean requiresGopRemainingFrames() { return nrequiresGopRemainingFrames(address()) != 0; }
+    public @NativeType("VkBool32") boolean requiresGopRemainingFrames() { return nrequiresGopRemainingFrames(address()) != 0; }
     /** @return the value of the {@code stdSyntaxFlags} field. */
-    @NativeType("VkVideoEncodeH264StdFlagsKHR")
-    public int stdSyntaxFlags() { return nstdSyntaxFlags(address()); }
+    public @NativeType("VkVideoEncodeH264StdFlagsKHR") int stdSyntaxFlags() { return nstdSyntaxFlags(address()); }
 
     /** Sets the specified value to the {@code sType} field. */
     public VkVideoEncodeH264CapabilitiesKHR sType(@NativeType("VkStructureType") int value) { nsType(address(), value); return this; }
@@ -184,7 +167,6 @@ public class VkVideoEncodeH264CapabilitiesKHR extends Struct<VkVideoEncodeH264Ca
     ) {
         sType(sType);
         pNext(pNext);
-
         return this;
     }
 
@@ -214,7 +196,7 @@ public class VkVideoEncodeH264CapabilitiesKHR extends Struct<VkVideoEncodeH264Ca
 
     /** Returns a new {@code VkVideoEncodeH264CapabilitiesKHR} instance allocated with {@link BufferUtils}. */
     public static VkVideoEncodeH264CapabilitiesKHR create() {
-        ByteBuffer container = BufferUtils.createByteBuffer(SIZEOF);
+        var container = BufferUtils.createByteBuffer(SIZEOF);
         return new VkVideoEncodeH264CapabilitiesKHR(memAddress(container), container);
     }
 
@@ -252,7 +234,7 @@ public class VkVideoEncodeH264CapabilitiesKHR extends Struct<VkVideoEncodeH264Ca
      * @param capacity the buffer capacity
      */
     public static VkVideoEncodeH264CapabilitiesKHR.Buffer create(int capacity) {
-        ByteBuffer container = __create(capacity, SIZEOF);
+        var container = __create(capacity, SIZEOF);
         return new Buffer(memAddress(container), container, -1, 0, capacity, capacity);
     }
 
@@ -311,35 +293,35 @@ public class VkVideoEncodeH264CapabilitiesKHR extends Struct<VkVideoEncodeH264Ca
 
     // -----------------------------------
 
-    /** Unsafe version of {@link #sType}. */
+    /** Unsafe version of {@link #sType() sType}. */
     public static int nsType(long struct) { return memGetInt(struct + VkVideoEncodeH264CapabilitiesKHR.STYPE); }
-    /** Unsafe version of {@link #pNext}. */
+    /** Unsafe version of {@link #pNext() pNext}. */
     public static long npNext(long struct) { return memGetAddress(struct + VkVideoEncodeH264CapabilitiesKHR.PNEXT); }
-    /** Unsafe version of {@link #flags}. */
+    /** Unsafe version of {@link #flags() flags}. */
     public static int nflags(long struct) { return memGetInt(struct + VkVideoEncodeH264CapabilitiesKHR.FLAGS); }
-    /** Unsafe version of {@link #maxLevelIdc}. */
+    /** Unsafe version of {@link #maxLevelIdc() maxLevelIdc}. */
     public static int nmaxLevelIdc(long struct) { return memGetInt(struct + VkVideoEncodeH264CapabilitiesKHR.MAXLEVELIDC); }
-    /** Unsafe version of {@link #maxSliceCount}. */
+    /** Unsafe version of {@link #maxSliceCount() maxSliceCount}. */
     public static int nmaxSliceCount(long struct) { return memGetInt(struct + VkVideoEncodeH264CapabilitiesKHR.MAXSLICECOUNT); }
-    /** Unsafe version of {@link #maxPPictureL0ReferenceCount}. */
+    /** Unsafe version of {@link #maxPPictureL0ReferenceCount() maxPPictureL0ReferenceCount}. */
     public static int nmaxPPictureL0ReferenceCount(long struct) { return memGetInt(struct + VkVideoEncodeH264CapabilitiesKHR.MAXPPICTUREL0REFERENCECOUNT); }
-    /** Unsafe version of {@link #maxBPictureL0ReferenceCount}. */
+    /** Unsafe version of {@link #maxBPictureL0ReferenceCount() maxBPictureL0ReferenceCount}. */
     public static int nmaxBPictureL0ReferenceCount(long struct) { return memGetInt(struct + VkVideoEncodeH264CapabilitiesKHR.MAXBPICTUREL0REFERENCECOUNT); }
-    /** Unsafe version of {@link #maxL1ReferenceCount}. */
+    /** Unsafe version of {@link #maxL1ReferenceCount() maxL1ReferenceCount}. */
     public static int nmaxL1ReferenceCount(long struct) { return memGetInt(struct + VkVideoEncodeH264CapabilitiesKHR.MAXL1REFERENCECOUNT); }
-    /** Unsafe version of {@link #maxTemporalLayerCount}. */
+    /** Unsafe version of {@link #maxTemporalLayerCount() maxTemporalLayerCount}. */
     public static int nmaxTemporalLayerCount(long struct) { return memGetInt(struct + VkVideoEncodeH264CapabilitiesKHR.MAXTEMPORALLAYERCOUNT); }
-    /** Unsafe version of {@link #expectDyadicTemporalLayerPattern}. */
+    /** Unsafe version of {@link #expectDyadicTemporalLayerPattern() expectDyadicTemporalLayerPattern}. */
     public static int nexpectDyadicTemporalLayerPattern(long struct) { return memGetInt(struct + VkVideoEncodeH264CapabilitiesKHR.EXPECTDYADICTEMPORALLAYERPATTERN); }
-    /** Unsafe version of {@link #minQp}. */
+    /** Unsafe version of {@link #minQp() minQp}. */
     public static int nminQp(long struct) { return memGetInt(struct + VkVideoEncodeH264CapabilitiesKHR.MINQP); }
-    /** Unsafe version of {@link #maxQp}. */
+    /** Unsafe version of {@link #maxQp() maxQp}. */
     public static int nmaxQp(long struct) { return memGetInt(struct + VkVideoEncodeH264CapabilitiesKHR.MAXQP); }
-    /** Unsafe version of {@link #prefersGopRemainingFrames}. */
+    /** Unsafe version of {@link #prefersGopRemainingFrames() prefersGopRemainingFrames}. */
     public static int nprefersGopRemainingFrames(long struct) { return memGetInt(struct + VkVideoEncodeH264CapabilitiesKHR.PREFERSGOPREMAININGFRAMES); }
-    /** Unsafe version of {@link #requiresGopRemainingFrames}. */
+    /** Unsafe version of {@link #requiresGopRemainingFrames() requiresGopRemainingFrames}. */
     public static int nrequiresGopRemainingFrames(long struct) { return memGetInt(struct + VkVideoEncodeH264CapabilitiesKHR.REQUIRESGOPREMAININGFRAMES); }
-    /** Unsafe version of {@link #stdSyntaxFlags}. */
+    /** Unsafe version of {@link #stdSyntaxFlags() stdSyntaxFlags}. */
     public static int nstdSyntaxFlags(long struct) { return memGetInt(struct + VkVideoEncodeH264CapabilitiesKHR.STDSYNTAXFLAGS); }
 
     /** Unsafe version of {@link #sType(int) sType}. */
@@ -391,50 +373,35 @@ public class VkVideoEncodeH264CapabilitiesKHR extends Struct<VkVideoEncodeH264Ca
         }
 
         /** @return the value of the {@code sType} field. */
-        @NativeType("VkStructureType")
-        public int sType() { return VkVideoEncodeH264CapabilitiesKHR.nsType(address()); }
+        public @NativeType("VkStructureType") int sType() { return VkVideoEncodeH264CapabilitiesKHR.nsType(address()); }
         /** @return the value of the {@code pNext} field. */
-        @NativeType("void *")
-        public long pNext() { return VkVideoEncodeH264CapabilitiesKHR.npNext(address()); }
+        public @NativeType("void *") long pNext() { return VkVideoEncodeH264CapabilitiesKHR.npNext(address()); }
         /** @return the value of the {@code flags} field. */
-        @NativeType("VkVideoEncodeH264CapabilityFlagsKHR")
-        public int flags() { return VkVideoEncodeH264CapabilitiesKHR.nflags(address()); }
+        public @NativeType("VkVideoEncodeH264CapabilityFlagsKHR") int flags() { return VkVideoEncodeH264CapabilitiesKHR.nflags(address()); }
         /** @return the value of the {@code maxLevelIdc} field. */
-        @NativeType("StdVideoH264LevelIdc")
-        public int maxLevelIdc() { return VkVideoEncodeH264CapabilitiesKHR.nmaxLevelIdc(address()); }
+        public @NativeType("StdVideoH264LevelIdc") int maxLevelIdc() { return VkVideoEncodeH264CapabilitiesKHR.nmaxLevelIdc(address()); }
         /** @return the value of the {@code maxSliceCount} field. */
-        @NativeType("uint32_t")
-        public int maxSliceCount() { return VkVideoEncodeH264CapabilitiesKHR.nmaxSliceCount(address()); }
+        public @NativeType("uint32_t") int maxSliceCount() { return VkVideoEncodeH264CapabilitiesKHR.nmaxSliceCount(address()); }
         /** @return the value of the {@code maxPPictureL0ReferenceCount} field. */
-        @NativeType("uint32_t")
-        public int maxPPictureL0ReferenceCount() { return VkVideoEncodeH264CapabilitiesKHR.nmaxPPictureL0ReferenceCount(address()); }
+        public @NativeType("uint32_t") int maxPPictureL0ReferenceCount() { return VkVideoEncodeH264CapabilitiesKHR.nmaxPPictureL0ReferenceCount(address()); }
         /** @return the value of the {@code maxBPictureL0ReferenceCount} field. */
-        @NativeType("uint32_t")
-        public int maxBPictureL0ReferenceCount() { return VkVideoEncodeH264CapabilitiesKHR.nmaxBPictureL0ReferenceCount(address()); }
+        public @NativeType("uint32_t") int maxBPictureL0ReferenceCount() { return VkVideoEncodeH264CapabilitiesKHR.nmaxBPictureL0ReferenceCount(address()); }
         /** @return the value of the {@code maxL1ReferenceCount} field. */
-        @NativeType("uint32_t")
-        public int maxL1ReferenceCount() { return VkVideoEncodeH264CapabilitiesKHR.nmaxL1ReferenceCount(address()); }
+        public @NativeType("uint32_t") int maxL1ReferenceCount() { return VkVideoEncodeH264CapabilitiesKHR.nmaxL1ReferenceCount(address()); }
         /** @return the value of the {@code maxTemporalLayerCount} field. */
-        @NativeType("uint32_t")
-        public int maxTemporalLayerCount() { return VkVideoEncodeH264CapabilitiesKHR.nmaxTemporalLayerCount(address()); }
+        public @NativeType("uint32_t") int maxTemporalLayerCount() { return VkVideoEncodeH264CapabilitiesKHR.nmaxTemporalLayerCount(address()); }
         /** @return the value of the {@code expectDyadicTemporalLayerPattern} field. */
-        @NativeType("VkBool32")
-        public boolean expectDyadicTemporalLayerPattern() { return VkVideoEncodeH264CapabilitiesKHR.nexpectDyadicTemporalLayerPattern(address()) != 0; }
+        public @NativeType("VkBool32") boolean expectDyadicTemporalLayerPattern() { return VkVideoEncodeH264CapabilitiesKHR.nexpectDyadicTemporalLayerPattern(address()) != 0; }
         /** @return the value of the {@code minQp} field. */
-        @NativeType("int32_t")
-        public int minQp() { return VkVideoEncodeH264CapabilitiesKHR.nminQp(address()); }
+        public @NativeType("int32_t") int minQp() { return VkVideoEncodeH264CapabilitiesKHR.nminQp(address()); }
         /** @return the value of the {@code maxQp} field. */
-        @NativeType("int32_t")
-        public int maxQp() { return VkVideoEncodeH264CapabilitiesKHR.nmaxQp(address()); }
+        public @NativeType("int32_t") int maxQp() { return VkVideoEncodeH264CapabilitiesKHR.nmaxQp(address()); }
         /** @return the value of the {@code prefersGopRemainingFrames} field. */
-        @NativeType("VkBool32")
-        public boolean prefersGopRemainingFrames() { return VkVideoEncodeH264CapabilitiesKHR.nprefersGopRemainingFrames(address()) != 0; }
+        public @NativeType("VkBool32") boolean prefersGopRemainingFrames() { return VkVideoEncodeH264CapabilitiesKHR.nprefersGopRemainingFrames(address()) != 0; }
         /** @return the value of the {@code requiresGopRemainingFrames} field. */
-        @NativeType("VkBool32")
-        public boolean requiresGopRemainingFrames() { return VkVideoEncodeH264CapabilitiesKHR.nrequiresGopRemainingFrames(address()) != 0; }
+        public @NativeType("VkBool32") boolean requiresGopRemainingFrames() { return VkVideoEncodeH264CapabilitiesKHR.nrequiresGopRemainingFrames(address()) != 0; }
         /** @return the value of the {@code stdSyntaxFlags} field. */
-        @NativeType("VkVideoEncodeH264StdFlagsKHR")
-        public int stdSyntaxFlags() { return VkVideoEncodeH264CapabilitiesKHR.nstdSyntaxFlags(address()); }
+        public @NativeType("VkVideoEncodeH264StdFlagsKHR") int stdSyntaxFlags() { return VkVideoEncodeH264CapabilitiesKHR.nstdSyntaxFlags(address()); }
 
         /** Sets the specified value to the {@code sType} field. */
         public VkVideoEncodeH264CapabilitiesKHR.Buffer sType(@NativeType("VkStructureType") int value) { VkVideoEncodeH264CapabilitiesKHR.nsType(address(), value); return this; }

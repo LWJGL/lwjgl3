@@ -13,7 +13,6 @@ import org.lwjgl.*;
 import org.lwjgl.system.*;
 
 import static org.lwjgl.system.MemoryUtil.*;
-import static org.lwjgl.system.MemoryStack.*;
 
 /**
  * <pre>{@code
@@ -38,7 +37,7 @@ public class XrFaceExpressionInfoFB extends Struct<XrFaceExpressionInfoFB> imple
         TIME;
 
     static {
-        Layout layout = __struct(
+        var layout = __struct(
             __member(4),
             __member(POINTER_SIZE),
             __member(8)
@@ -68,21 +67,19 @@ public class XrFaceExpressionInfoFB extends Struct<XrFaceExpressionInfoFB> imple
      * <p>The created instance holds a strong reference to the container object.</p>
      */
     public XrFaceExpressionInfoFB(ByteBuffer container) {
-        super(memAddress(container), __checkContainer(container, SIZEOF));
+        __checkContainer(container, SIZEOF);
+        super(memAddress(container), container);
     }
 
     @Override
     public int sizeof() { return SIZEOF; }
 
     /** @return the value of the {@code type} field. */
-    @NativeType("XrStructureType")
-    public int type() { return ntype(address()); }
+    public @NativeType("XrStructureType") int type() { return ntype(address()); }
     /** @return the value of the {@code next} field. */
-    @NativeType("void const *")
-    public long next() { return nnext(address()); }
+    public @NativeType("void const *") long next() { return nnext(address()); }
     /** @return the value of the {@code time} field. */
-    @NativeType("XrTime")
-    public long time() { return ntime(address()); }
+    public @NativeType("XrTime") long time() { return ntime(address()); }
 
     /** Sets the specified value to the {@code type} field. */
     public XrFaceExpressionInfoFB type(@NativeType("XrStructureType") int value) { ntype(address(), value); return this; }
@@ -102,7 +99,6 @@ public class XrFaceExpressionInfoFB extends Struct<XrFaceExpressionInfoFB> imple
         type(type);
         next(next);
         time(time);
-
         return this;
     }
 
@@ -132,7 +128,7 @@ public class XrFaceExpressionInfoFB extends Struct<XrFaceExpressionInfoFB> imple
 
     /** Returns a new {@code XrFaceExpressionInfoFB} instance allocated with {@link BufferUtils}. */
     public static XrFaceExpressionInfoFB create() {
-        ByteBuffer container = BufferUtils.createByteBuffer(SIZEOF);
+        var container = BufferUtils.createByteBuffer(SIZEOF);
         return new XrFaceExpressionInfoFB(memAddress(container), container);
     }
 
@@ -170,7 +166,7 @@ public class XrFaceExpressionInfoFB extends Struct<XrFaceExpressionInfoFB> imple
      * @param capacity the buffer capacity
      */
     public static XrFaceExpressionInfoFB.Buffer create(int capacity) {
-        ByteBuffer container = __create(capacity, SIZEOF);
+        var container = __create(capacity, SIZEOF);
         return new Buffer(memAddress(container), container, -1, 0, capacity, capacity);
     }
 
@@ -229,11 +225,11 @@ public class XrFaceExpressionInfoFB extends Struct<XrFaceExpressionInfoFB> imple
 
     // -----------------------------------
 
-    /** Unsafe version of {@link #type}. */
+    /** Unsafe version of {@link #type() type}. */
     public static int ntype(long struct) { return memGetInt(struct + XrFaceExpressionInfoFB.TYPE); }
-    /** Unsafe version of {@link #next}. */
+    /** Unsafe version of {@link #next() next}. */
     public static long nnext(long struct) { return memGetAddress(struct + XrFaceExpressionInfoFB.NEXT); }
-    /** Unsafe version of {@link #time}. */
+    /** Unsafe version of {@link #time() time}. */
     public static long ntime(long struct) { return memGetLong(struct + XrFaceExpressionInfoFB.TIME); }
 
     /** Unsafe version of {@link #type(int) type}. */
@@ -287,14 +283,11 @@ public class XrFaceExpressionInfoFB extends Struct<XrFaceExpressionInfoFB> imple
         }
 
         /** @return the value of the {@code type} field. */
-        @NativeType("XrStructureType")
-        public int type() { return XrFaceExpressionInfoFB.ntype(address()); }
+        public @NativeType("XrStructureType") int type() { return XrFaceExpressionInfoFB.ntype(address()); }
         /** @return the value of the {@code next} field. */
-        @NativeType("void const *")
-        public long next() { return XrFaceExpressionInfoFB.nnext(address()); }
+        public @NativeType("void const *") long next() { return XrFaceExpressionInfoFB.nnext(address()); }
         /** @return the value of the {@code time} field. */
-        @NativeType("XrTime")
-        public long time() { return XrFaceExpressionInfoFB.ntime(address()); }
+        public @NativeType("XrTime") long time() { return XrFaceExpressionInfoFB.ntime(address()); }
 
         /** Sets the specified value to the {@code type} field. */
         public XrFaceExpressionInfoFB.Buffer type(@NativeType("XrStructureType") int value) { XrFaceExpressionInfoFB.ntype(address(), value); return this; }

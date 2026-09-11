@@ -13,7 +13,6 @@ import org.lwjgl.*;
 import org.lwjgl.system.*;
 
 import static org.lwjgl.system.MemoryUtil.*;
-import static org.lwjgl.system.MemoryStack.*;
 
 /**
  * <pre>{@code
@@ -40,7 +39,7 @@ public class VkTileMemoryRequirementsQCOM extends Struct<VkTileMemoryRequirement
         ALIGNMENT;
 
     static {
-        Layout layout = __struct(
+        var layout = __struct(
             __member(4),
             __member(POINTER_SIZE),
             __member(8),
@@ -72,24 +71,21 @@ public class VkTileMemoryRequirementsQCOM extends Struct<VkTileMemoryRequirement
      * <p>The created instance holds a strong reference to the container object.</p>
      */
     public VkTileMemoryRequirementsQCOM(ByteBuffer container) {
-        super(memAddress(container), __checkContainer(container, SIZEOF));
+        __checkContainer(container, SIZEOF);
+        super(memAddress(container), container);
     }
 
     @Override
     public int sizeof() { return SIZEOF; }
 
     /** @return the value of the {@code sType} field. */
-    @NativeType("VkStructureType")
-    public int sType() { return nsType(address()); }
+    public @NativeType("VkStructureType") int sType() { return nsType(address()); }
     /** @return the value of the {@code pNext} field. */
-    @NativeType("void *")
-    public long pNext() { return npNext(address()); }
+    public @NativeType("void *") long pNext() { return npNext(address()); }
     /** @return the value of the {@code size} field. */
-    @NativeType("VkDeviceSize")
-    public long size() { return nsize(address()); }
+    public @NativeType("VkDeviceSize") long size() { return nsize(address()); }
     /** @return the value of the {@code alignment} field. */
-    @NativeType("VkDeviceSize")
-    public long alignment() { return nalignment(address()); }
+    public @NativeType("VkDeviceSize") long alignment() { return nalignment(address()); }
 
     /** Sets the specified value to the {@code sType} field. */
     public VkTileMemoryRequirementsQCOM sType(@NativeType("VkStructureType") int value) { nsType(address(), value); return this; }
@@ -113,7 +109,6 @@ public class VkTileMemoryRequirementsQCOM extends Struct<VkTileMemoryRequirement
         pNext(pNext);
         size(size);
         alignment(alignment);
-
         return this;
     }
 
@@ -143,7 +138,7 @@ public class VkTileMemoryRequirementsQCOM extends Struct<VkTileMemoryRequirement
 
     /** Returns a new {@code VkTileMemoryRequirementsQCOM} instance allocated with {@link BufferUtils}. */
     public static VkTileMemoryRequirementsQCOM create() {
-        ByteBuffer container = BufferUtils.createByteBuffer(SIZEOF);
+        var container = BufferUtils.createByteBuffer(SIZEOF);
         return new VkTileMemoryRequirementsQCOM(memAddress(container), container);
     }
 
@@ -181,7 +176,7 @@ public class VkTileMemoryRequirementsQCOM extends Struct<VkTileMemoryRequirement
      * @param capacity the buffer capacity
      */
     public static VkTileMemoryRequirementsQCOM.Buffer create(int capacity) {
-        ByteBuffer container = __create(capacity, SIZEOF);
+        var container = __create(capacity, SIZEOF);
         return new Buffer(memAddress(container), container, -1, 0, capacity, capacity);
     }
 
@@ -240,13 +235,13 @@ public class VkTileMemoryRequirementsQCOM extends Struct<VkTileMemoryRequirement
 
     // -----------------------------------
 
-    /** Unsafe version of {@link #sType}. */
+    /** Unsafe version of {@link #sType() sType}. */
     public static int nsType(long struct) { return memGetInt(struct + VkTileMemoryRequirementsQCOM.STYPE); }
-    /** Unsafe version of {@link #pNext}. */
+    /** Unsafe version of {@link #pNext() pNext}. */
     public static long npNext(long struct) { return memGetAddress(struct + VkTileMemoryRequirementsQCOM.PNEXT); }
-    /** Unsafe version of {@link #size}. */
+    /** Unsafe version of {@link #size() size}. */
     public static long nsize(long struct) { return memGetLong(struct + VkTileMemoryRequirementsQCOM.SIZE); }
-    /** Unsafe version of {@link #alignment}. */
+    /** Unsafe version of {@link #alignment() alignment}. */
     public static long nalignment(long struct) { return memGetLong(struct + VkTileMemoryRequirementsQCOM.ALIGNMENT); }
 
     /** Unsafe version of {@link #sType(int) sType}. */
@@ -302,17 +297,13 @@ public class VkTileMemoryRequirementsQCOM extends Struct<VkTileMemoryRequirement
         }
 
         /** @return the value of the {@code sType} field. */
-        @NativeType("VkStructureType")
-        public int sType() { return VkTileMemoryRequirementsQCOM.nsType(address()); }
+        public @NativeType("VkStructureType") int sType() { return VkTileMemoryRequirementsQCOM.nsType(address()); }
         /** @return the value of the {@code pNext} field. */
-        @NativeType("void *")
-        public long pNext() { return VkTileMemoryRequirementsQCOM.npNext(address()); }
+        public @NativeType("void *") long pNext() { return VkTileMemoryRequirementsQCOM.npNext(address()); }
         /** @return the value of the {@code size} field. */
-        @NativeType("VkDeviceSize")
-        public long size() { return VkTileMemoryRequirementsQCOM.nsize(address()); }
+        public @NativeType("VkDeviceSize") long size() { return VkTileMemoryRequirementsQCOM.nsize(address()); }
         /** @return the value of the {@code alignment} field. */
-        @NativeType("VkDeviceSize")
-        public long alignment() { return VkTileMemoryRequirementsQCOM.nalignment(address()); }
+        public @NativeType("VkDeviceSize") long alignment() { return VkTileMemoryRequirementsQCOM.nalignment(address()); }
 
         /** Sets the specified value to the {@code sType} field. */
         public VkTileMemoryRequirementsQCOM.Buffer sType(@NativeType("VkStructureType") int value) { VkTileMemoryRequirementsQCOM.nsType(address(), value); return this; }

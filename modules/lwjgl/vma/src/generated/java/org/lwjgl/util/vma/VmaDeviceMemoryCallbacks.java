@@ -13,13 +13,12 @@ import org.lwjgl.*;
 import org.lwjgl.system.*;
 
 import static org.lwjgl.system.MemoryUtil.*;
-import static org.lwjgl.system.MemoryStack.*;
 
 /**
  * <pre><code>
  * struct VmaDeviceMemoryCallbacks {
- *     {@link VmaAllocateDeviceMemoryFunctionI PFN_vmaAllocateDeviceMemoryFunction} pfnAllocate;
- *     {@link VmaFreeDeviceMemoryFunctionI PFN_vmaFreeDeviceMemoryFunction} pfnFree;
+ *     {@link VmaAllocateDeviceMemoryFunction PFN_vmaAllocateDeviceMemoryFunction} pfnAllocate;
+ *     {@link VmaFreeDeviceMemoryFunction PFN_vmaFreeDeviceMemoryFunction} pfnFree;
  *     void * pUserData;
  * }</code></pre>
  */
@@ -38,10 +37,10 @@ public class VmaDeviceMemoryCallbacks extends Struct<VmaDeviceMemoryCallbacks> i
         PUSERDATA;
 
     static {
-        java.util.Objects.requireNonNull(VmaAllocateDeviceMemoryFunctionI.DESCRIPTOR);
-        java.util.Objects.requireNonNull(VmaFreeDeviceMemoryFunctionI.DESCRIPTOR);
+        java.util.Objects.requireNonNull(VmaAllocateDeviceMemoryFunction.$);
+        java.util.Objects.requireNonNull(VmaFreeDeviceMemoryFunction.$);
 
-        Layout layout = __struct(
+        var layout = __struct(
             __member(POINTER_SIZE),
             __member(POINTER_SIZE),
             __member(POINTER_SIZE)
@@ -71,39 +70,36 @@ public class VmaDeviceMemoryCallbacks extends Struct<VmaDeviceMemoryCallbacks> i
      * <p>The created instance holds a strong reference to the container object.</p>
      */
     public VmaDeviceMemoryCallbacks(ByteBuffer container) {
-        super(memAddress(container), __checkContainer(container, SIZEOF));
+        __checkContainer(container, SIZEOF);
+        super(memAddress(container), container);
     }
 
     @Override
     public int sizeof() { return SIZEOF; }
 
     /** @return the value of the {@code pfnAllocate} field. */
-    @NativeType("PFN_vmaAllocateDeviceMemoryFunction")
-    public @Nullable VmaAllocateDeviceMemoryFunction pfnAllocate() { return npfnAllocate(address()); }
+    public @Nullable @NativeType("PFN_vmaAllocateDeviceMemoryFunction") VmaAllocateDeviceMemoryFunction pfnAllocate() { return npfnAllocate(address()); }
     /** @return the value of the {@code pfnFree} field. */
-    @NativeType("PFN_vmaFreeDeviceMemoryFunction")
-    public @Nullable VmaFreeDeviceMemoryFunction pfnFree() { return npfnFree(address()); }
+    public @Nullable @NativeType("PFN_vmaFreeDeviceMemoryFunction") VmaFreeDeviceMemoryFunction pfnFree() { return npfnFree(address()); }
     /** @return the value of the {@code pUserData} field. */
-    @NativeType("void *")
-    public long pUserData() { return npUserData(address()); }
+    public @NativeType("void *") long pUserData() { return npUserData(address()); }
 
     /** Sets the specified value to the {@code pfnAllocate} field. */
-    public VmaDeviceMemoryCallbacks pfnAllocate(@Nullable @NativeType("PFN_vmaAllocateDeviceMemoryFunction") VmaAllocateDeviceMemoryFunctionI value) { npfnAllocate(address(), value); return this; }
+    public VmaDeviceMemoryCallbacks pfnAllocate(@Nullable @NativeType("PFN_vmaAllocateDeviceMemoryFunction") VmaAllocateDeviceMemoryFunction value) { npfnAllocate(address(), value); return this; }
     /** Sets the specified value to the {@code pfnFree} field. */
-    public VmaDeviceMemoryCallbacks pfnFree(@Nullable @NativeType("PFN_vmaFreeDeviceMemoryFunction") VmaFreeDeviceMemoryFunctionI value) { npfnFree(address(), value); return this; }
+    public VmaDeviceMemoryCallbacks pfnFree(@Nullable @NativeType("PFN_vmaFreeDeviceMemoryFunction") VmaFreeDeviceMemoryFunction value) { npfnFree(address(), value); return this; }
     /** Sets the specified value to the {@code pUserData} field. */
     public VmaDeviceMemoryCallbacks pUserData(@NativeType("void *") long value) { npUserData(address(), value); return this; }
 
     /** Initializes this struct with the specified values. */
     public VmaDeviceMemoryCallbacks set(
-        VmaAllocateDeviceMemoryFunctionI pfnAllocate,
-        VmaFreeDeviceMemoryFunctionI pfnFree,
+        @Nullable VmaAllocateDeviceMemoryFunction pfnAllocate,
+        @Nullable VmaFreeDeviceMemoryFunction pfnFree,
         long pUserData
     ) {
         pfnAllocate(pfnAllocate);
         pfnFree(pfnFree);
         pUserData(pUserData);
-
         return this;
     }
 
@@ -133,7 +129,7 @@ public class VmaDeviceMemoryCallbacks extends Struct<VmaDeviceMemoryCallbacks> i
 
     /** Returns a new {@code VmaDeviceMemoryCallbacks} instance allocated with {@link BufferUtils}. */
     public static VmaDeviceMemoryCallbacks create() {
-        ByteBuffer container = BufferUtils.createByteBuffer(SIZEOF);
+        var container = BufferUtils.createByteBuffer(SIZEOF);
         return new VmaDeviceMemoryCallbacks(memAddress(container), container);
     }
 
@@ -171,7 +167,7 @@ public class VmaDeviceMemoryCallbacks extends Struct<VmaDeviceMemoryCallbacks> i
      * @param capacity the buffer capacity
      */
     public static VmaDeviceMemoryCallbacks.Buffer create(int capacity) {
-        ByteBuffer container = __create(capacity, SIZEOF);
+        var container = __create(capacity, SIZEOF);
         return new Buffer(memAddress(container), container, -1, 0, capacity, capacity);
     }
 
@@ -230,17 +226,17 @@ public class VmaDeviceMemoryCallbacks extends Struct<VmaDeviceMemoryCallbacks> i
 
     // -----------------------------------
 
-    /** Unsafe version of {@link #pfnAllocate}. */
+    /** Unsafe version of {@link #pfnAllocate() pfnAllocate}. */
     public static @Nullable VmaAllocateDeviceMemoryFunction npfnAllocate(long struct) { return VmaAllocateDeviceMemoryFunction.createSafe(memGetAddress(struct + VmaDeviceMemoryCallbacks.PFNALLOCATE)); }
-    /** Unsafe version of {@link #pfnFree}. */
+    /** Unsafe version of {@link #pfnFree() pfnFree}. */
     public static @Nullable VmaFreeDeviceMemoryFunction npfnFree(long struct) { return VmaFreeDeviceMemoryFunction.createSafe(memGetAddress(struct + VmaDeviceMemoryCallbacks.PFNFREE)); }
-    /** Unsafe version of {@link #pUserData}. */
+    /** Unsafe version of {@link #pUserData() pUserData}. */
     public static long npUserData(long struct) { return memGetAddress(struct + VmaDeviceMemoryCallbacks.PUSERDATA); }
 
-    /** Unsafe version of {@link #pfnAllocate(VmaAllocateDeviceMemoryFunctionI) pfnAllocate}. */
-    public static void npfnAllocate(long struct, @Nullable VmaAllocateDeviceMemoryFunctionI value) { memPutAddress(struct + VmaDeviceMemoryCallbacks.PFNALLOCATE, memAddressSafe(value)); }
-    /** Unsafe version of {@link #pfnFree(VmaFreeDeviceMemoryFunctionI) pfnFree}. */
-    public static void npfnFree(long struct, @Nullable VmaFreeDeviceMemoryFunctionI value) { memPutAddress(struct + VmaDeviceMemoryCallbacks.PFNFREE, memAddressSafe(value)); }
+    /** Unsafe version of {@link #pfnAllocate(VmaAllocateDeviceMemoryFunction) pfnAllocate}. */
+    public static void npfnAllocate(long struct, @Nullable VmaAllocateDeviceMemoryFunction value) { memPutAddress(struct + VmaDeviceMemoryCallbacks.PFNALLOCATE, memAddressSafe(value)); }
+    /** Unsafe version of {@link #pfnFree(VmaFreeDeviceMemoryFunction) pfnFree}. */
+    public static void npfnFree(long struct, @Nullable VmaFreeDeviceMemoryFunction value) { memPutAddress(struct + VmaDeviceMemoryCallbacks.PFNFREE, memAddressSafe(value)); }
     /** Unsafe version of {@link #pUserData(long) pUserData}. */
     public static void npUserData(long struct, long value) { memPutAddress(struct + VmaDeviceMemoryCallbacks.PUSERDATA, value); }
 
@@ -288,19 +284,16 @@ public class VmaDeviceMemoryCallbacks extends Struct<VmaDeviceMemoryCallbacks> i
         }
 
         /** @return the value of the {@code pfnAllocate} field. */
-        @NativeType("PFN_vmaAllocateDeviceMemoryFunction")
-        public @Nullable VmaAllocateDeviceMemoryFunction pfnAllocate() { return VmaDeviceMemoryCallbacks.npfnAllocate(address()); }
+        public @Nullable @NativeType("PFN_vmaAllocateDeviceMemoryFunction") VmaAllocateDeviceMemoryFunction pfnAllocate() { return VmaDeviceMemoryCallbacks.npfnAllocate(address()); }
         /** @return the value of the {@code pfnFree} field. */
-        @NativeType("PFN_vmaFreeDeviceMemoryFunction")
-        public @Nullable VmaFreeDeviceMemoryFunction pfnFree() { return VmaDeviceMemoryCallbacks.npfnFree(address()); }
+        public @Nullable @NativeType("PFN_vmaFreeDeviceMemoryFunction") VmaFreeDeviceMemoryFunction pfnFree() { return VmaDeviceMemoryCallbacks.npfnFree(address()); }
         /** @return the value of the {@code pUserData} field. */
-        @NativeType("void *")
-        public long pUserData() { return VmaDeviceMemoryCallbacks.npUserData(address()); }
+        public @NativeType("void *") long pUserData() { return VmaDeviceMemoryCallbacks.npUserData(address()); }
 
         /** Sets the specified value to the {@code pfnAllocate} field. */
-        public VmaDeviceMemoryCallbacks.Buffer pfnAllocate(@Nullable @NativeType("PFN_vmaAllocateDeviceMemoryFunction") VmaAllocateDeviceMemoryFunctionI value) { VmaDeviceMemoryCallbacks.npfnAllocate(address(), value); return this; }
+        public VmaDeviceMemoryCallbacks.Buffer pfnAllocate(@Nullable @NativeType("PFN_vmaAllocateDeviceMemoryFunction") VmaAllocateDeviceMemoryFunction value) { VmaDeviceMemoryCallbacks.npfnAllocate(address(), value); return this; }
         /** Sets the specified value to the {@code pfnFree} field. */
-        public VmaDeviceMemoryCallbacks.Buffer pfnFree(@Nullable @NativeType("PFN_vmaFreeDeviceMemoryFunction") VmaFreeDeviceMemoryFunctionI value) { VmaDeviceMemoryCallbacks.npfnFree(address(), value); return this; }
+        public VmaDeviceMemoryCallbacks.Buffer pfnFree(@Nullable @NativeType("PFN_vmaFreeDeviceMemoryFunction") VmaFreeDeviceMemoryFunction value) { VmaDeviceMemoryCallbacks.npfnFree(address(), value); return this; }
         /** Sets the specified value to the {@code pUserData} field. */
         public VmaDeviceMemoryCallbacks.Buffer pUserData(@NativeType("void *") long value) { VmaDeviceMemoryCallbacks.npUserData(address(), value); return this; }
 

@@ -13,7 +13,6 @@ import org.lwjgl.*;
 import org.lwjgl.system.*;
 
 import static org.lwjgl.system.MemoryUtil.*;
-import static org.lwjgl.system.MemoryStack.*;
 
 /**
  * <pre><code>
@@ -51,7 +50,7 @@ public class VkVideoEncodeH264RateControlLayerInfoKHR extends Struct<VkVideoEnco
         VkVideoEncodeH264QpKHR.createSafe(NULL);
         VkVideoEncodeH264FrameSizeKHR.createSafe(NULL);
 
-        Layout layout = __struct(
+        var layout = __struct(
             __member(4),
             __member(POINTER_SIZE),
             __member(4),
@@ -91,31 +90,27 @@ public class VkVideoEncodeH264RateControlLayerInfoKHR extends Struct<VkVideoEnco
      * <p>The created instance holds a strong reference to the container object.</p>
      */
     public VkVideoEncodeH264RateControlLayerInfoKHR(ByteBuffer container) {
-        super(memAddress(container), __checkContainer(container, SIZEOF));
+        __checkContainer(container, SIZEOF);
+        super(memAddress(container), container);
     }
 
     @Override
     public int sizeof() { return SIZEOF; }
 
     /** @return the value of the {@code sType} field. */
-    @NativeType("VkStructureType")
-    public int sType() { return nsType(address()); }
+    public @NativeType("VkStructureType") int sType() { return nsType(address()); }
     /** @return the value of the {@code pNext} field. */
-    @NativeType("void const *")
-    public long pNext() { return npNext(address()); }
+    public @NativeType("void const *") long pNext() { return npNext(address()); }
     /** @return the value of the {@code useMinQp} field. */
-    @NativeType("VkBool32")
-    public boolean useMinQp() { return nuseMinQp(address()) != 0; }
+    public @NativeType("VkBool32") boolean useMinQp() { return nuseMinQp(address()) != 0; }
     /** @return a {@link VkVideoEncodeH264QpKHR} view of the {@code minQp} field. */
     public VkVideoEncodeH264QpKHR minQp() { return nminQp(address()); }
     /** @return the value of the {@code useMaxQp} field. */
-    @NativeType("VkBool32")
-    public boolean useMaxQp() { return nuseMaxQp(address()) != 0; }
+    public @NativeType("VkBool32") boolean useMaxQp() { return nuseMaxQp(address()) != 0; }
     /** @return a {@link VkVideoEncodeH264QpKHR} view of the {@code maxQp} field. */
     public VkVideoEncodeH264QpKHR maxQp() { return nmaxQp(address()); }
     /** @return the value of the {@code useMaxFrameSize} field. */
-    @NativeType("VkBool32")
-    public boolean useMaxFrameSize() { return nuseMaxFrameSize(address()) != 0; }
+    public @NativeType("VkBool32") boolean useMaxFrameSize() { return nuseMaxFrameSize(address()) != 0; }
     /** @return a {@link VkVideoEncodeH264FrameSizeKHR} view of the {@code maxFrameSize} field. */
     public VkVideoEncodeH264FrameSizeKHR maxFrameSize() { return nmaxFrameSize(address()); }
 
@@ -163,7 +158,6 @@ public class VkVideoEncodeH264RateControlLayerInfoKHR extends Struct<VkVideoEnco
         maxQp(maxQp);
         useMaxFrameSize(useMaxFrameSize);
         maxFrameSize(maxFrameSize);
-
         return this;
     }
 
@@ -193,7 +187,7 @@ public class VkVideoEncodeH264RateControlLayerInfoKHR extends Struct<VkVideoEnco
 
     /** Returns a new {@code VkVideoEncodeH264RateControlLayerInfoKHR} instance allocated with {@link BufferUtils}. */
     public static VkVideoEncodeH264RateControlLayerInfoKHR create() {
-        ByteBuffer container = BufferUtils.createByteBuffer(SIZEOF);
+        var container = BufferUtils.createByteBuffer(SIZEOF);
         return new VkVideoEncodeH264RateControlLayerInfoKHR(memAddress(container), container);
     }
 
@@ -231,7 +225,7 @@ public class VkVideoEncodeH264RateControlLayerInfoKHR extends Struct<VkVideoEnco
      * @param capacity the buffer capacity
      */
     public static VkVideoEncodeH264RateControlLayerInfoKHR.Buffer create(int capacity) {
-        ByteBuffer container = __create(capacity, SIZEOF);
+        var container = __create(capacity, SIZEOF);
         return new Buffer(memAddress(container), container, -1, 0, capacity, capacity);
     }
 
@@ -290,21 +284,21 @@ public class VkVideoEncodeH264RateControlLayerInfoKHR extends Struct<VkVideoEnco
 
     // -----------------------------------
 
-    /** Unsafe version of {@link #sType}. */
+    /** Unsafe version of {@link #sType() sType}. */
     public static int nsType(long struct) { return memGetInt(struct + VkVideoEncodeH264RateControlLayerInfoKHR.STYPE); }
-    /** Unsafe version of {@link #pNext}. */
+    /** Unsafe version of {@link #pNext() pNext}. */
     public static long npNext(long struct) { return memGetAddress(struct + VkVideoEncodeH264RateControlLayerInfoKHR.PNEXT); }
-    /** Unsafe version of {@link #useMinQp}. */
+    /** Unsafe version of {@link #useMinQp() useMinQp}. */
     public static int nuseMinQp(long struct) { return memGetInt(struct + VkVideoEncodeH264RateControlLayerInfoKHR.USEMINQP); }
-    /** Unsafe version of {@link #minQp}. */
+    /** Unsafe version of {@link #minQp() minQp}. */
     public static VkVideoEncodeH264QpKHR nminQp(long struct) { return VkVideoEncodeH264QpKHR.create(struct + VkVideoEncodeH264RateControlLayerInfoKHR.MINQP); }
-    /** Unsafe version of {@link #useMaxQp}. */
+    /** Unsafe version of {@link #useMaxQp() useMaxQp}. */
     public static int nuseMaxQp(long struct) { return memGetInt(struct + VkVideoEncodeH264RateControlLayerInfoKHR.USEMAXQP); }
-    /** Unsafe version of {@link #maxQp}. */
+    /** Unsafe version of {@link #maxQp() maxQp}. */
     public static VkVideoEncodeH264QpKHR nmaxQp(long struct) { return VkVideoEncodeH264QpKHR.create(struct + VkVideoEncodeH264RateControlLayerInfoKHR.MAXQP); }
-    /** Unsafe version of {@link #useMaxFrameSize}. */
+    /** Unsafe version of {@link #useMaxFrameSize() useMaxFrameSize}. */
     public static int nuseMaxFrameSize(long struct) { return memGetInt(struct + VkVideoEncodeH264RateControlLayerInfoKHR.USEMAXFRAMESIZE); }
-    /** Unsafe version of {@link #maxFrameSize}. */
+    /** Unsafe version of {@link #maxFrameSize() maxFrameSize}. */
     public static VkVideoEncodeH264FrameSizeKHR nmaxFrameSize(long struct) { return VkVideoEncodeH264FrameSizeKHR.create(struct + VkVideoEncodeH264RateControlLayerInfoKHR.MAXFRAMESIZE); }
 
     /** Unsafe version of {@link #sType(int) sType}. */
@@ -368,24 +362,19 @@ public class VkVideoEncodeH264RateControlLayerInfoKHR extends Struct<VkVideoEnco
         }
 
         /** @return the value of the {@code sType} field. */
-        @NativeType("VkStructureType")
-        public int sType() { return VkVideoEncodeH264RateControlLayerInfoKHR.nsType(address()); }
+        public @NativeType("VkStructureType") int sType() { return VkVideoEncodeH264RateControlLayerInfoKHR.nsType(address()); }
         /** @return the value of the {@code pNext} field. */
-        @NativeType("void const *")
-        public long pNext() { return VkVideoEncodeH264RateControlLayerInfoKHR.npNext(address()); }
+        public @NativeType("void const *") long pNext() { return VkVideoEncodeH264RateControlLayerInfoKHR.npNext(address()); }
         /** @return the value of the {@code useMinQp} field. */
-        @NativeType("VkBool32")
-        public boolean useMinQp() { return VkVideoEncodeH264RateControlLayerInfoKHR.nuseMinQp(address()) != 0; }
+        public @NativeType("VkBool32") boolean useMinQp() { return VkVideoEncodeH264RateControlLayerInfoKHR.nuseMinQp(address()) != 0; }
         /** @return a {@link VkVideoEncodeH264QpKHR} view of the {@code minQp} field. */
         public VkVideoEncodeH264QpKHR minQp() { return VkVideoEncodeH264RateControlLayerInfoKHR.nminQp(address()); }
         /** @return the value of the {@code useMaxQp} field. */
-        @NativeType("VkBool32")
-        public boolean useMaxQp() { return VkVideoEncodeH264RateControlLayerInfoKHR.nuseMaxQp(address()) != 0; }
+        public @NativeType("VkBool32") boolean useMaxQp() { return VkVideoEncodeH264RateControlLayerInfoKHR.nuseMaxQp(address()) != 0; }
         /** @return a {@link VkVideoEncodeH264QpKHR} view of the {@code maxQp} field. */
         public VkVideoEncodeH264QpKHR maxQp() { return VkVideoEncodeH264RateControlLayerInfoKHR.nmaxQp(address()); }
         /** @return the value of the {@code useMaxFrameSize} field. */
-        @NativeType("VkBool32")
-        public boolean useMaxFrameSize() { return VkVideoEncodeH264RateControlLayerInfoKHR.nuseMaxFrameSize(address()) != 0; }
+        public @NativeType("VkBool32") boolean useMaxFrameSize() { return VkVideoEncodeH264RateControlLayerInfoKHR.nuseMaxFrameSize(address()) != 0; }
         /** @return a {@link VkVideoEncodeH264FrameSizeKHR} view of the {@code maxFrameSize} field. */
         public VkVideoEncodeH264FrameSizeKHR maxFrameSize() { return VkVideoEncodeH264RateControlLayerInfoKHR.nmaxFrameSize(address()); }
 

@@ -14,7 +14,6 @@ import org.lwjgl.system.*;
 
 import static org.lwjgl.system.Checks.*;
 import static org.lwjgl.system.MemoryUtil.*;
-import static org.lwjgl.system.MemoryStack.*;
 
 /**
  * <pre>{@code
@@ -45,7 +44,7 @@ public class SDL_SensorEvent extends Struct<SDL_SensorEvent> implements NativeRe
         SENSOR_TIMESTAMP;
 
     static {
-        Layout layout = __struct(
+        var layout = __struct(
             __member(4),
             __member(4),
             __member(8),
@@ -81,29 +80,25 @@ public class SDL_SensorEvent extends Struct<SDL_SensorEvent> implements NativeRe
      * <p>The created instance holds a strong reference to the container object.</p>
      */
     public SDL_SensorEvent(ByteBuffer container) {
-        super(memAddress(container), __checkContainer(container, SIZEOF));
+        __checkContainer(container, SIZEOF);
+        super(memAddress(container), container);
     }
 
     @Override
     public int sizeof() { return SIZEOF; }
 
     /** @return the value of the {@code type} field. */
-    @NativeType("SDL_EventType")
-    public int type() { return ntype(address()); }
+    public @NativeType("SDL_EventType") int type() { return ntype(address()); }
     /** @return the value of the {@code timestamp} field. */
-    @NativeType("Uint64")
-    public long timestamp() { return ntimestamp(address()); }
+    public @NativeType("Uint64") long timestamp() { return ntimestamp(address()); }
     /** @return the value of the {@code which} field. */
-    @NativeType("SDL_SensorID")
-    public int which() { return nwhich(address()); }
+    public @NativeType("SDL_SensorID") int which() { return nwhich(address()); }
     /** @return a {@link FloatBuffer} view of the {@code data} field. */
-    @NativeType("float[6]")
-    public FloatBuffer data() { return ndata(address()); }
+    public @NativeType("float[6]") FloatBuffer data() { return ndata(address()); }
     /** @return the value at the specified index of the {@code data} field. */
     public float data(int index) { return ndata(address(), index); }
     /** @return the value of the {@code sensor_timestamp} field. */
-    @NativeType("Uint64")
-    public long sensor_timestamp() { return nsensor_timestamp(address()); }
+    public @NativeType("Uint64") long sensor_timestamp() { return nsensor_timestamp(address()); }
 
     /** Sets the specified value to the {@code type} field. */
     public SDL_SensorEvent type(@NativeType("SDL_EventType") int value) { ntype(address(), value); return this; }
@@ -131,7 +126,6 @@ public class SDL_SensorEvent extends Struct<SDL_SensorEvent> implements NativeRe
         which(which);
         data(data);
         sensor_timestamp(sensor_timestamp);
-
         return this;
     }
 
@@ -161,7 +155,7 @@ public class SDL_SensorEvent extends Struct<SDL_SensorEvent> implements NativeRe
 
     /** Returns a new {@code SDL_SensorEvent} instance allocated with {@link BufferUtils}. */
     public static SDL_SensorEvent create() {
-        ByteBuffer container = BufferUtils.createByteBuffer(SIZEOF);
+        var container = BufferUtils.createByteBuffer(SIZEOF);
         return new SDL_SensorEvent(memAddress(container), container);
     }
 
@@ -199,7 +193,7 @@ public class SDL_SensorEvent extends Struct<SDL_SensorEvent> implements NativeRe
      * @param capacity the buffer capacity
      */
     public static SDL_SensorEvent.Buffer create(int capacity) {
-        ByteBuffer container = __create(capacity, SIZEOF);
+        var container = __create(capacity, SIZEOF);
         return new Buffer(memAddress(container), container, -1, 0, capacity, capacity);
     }
 
@@ -258,20 +252,18 @@ public class SDL_SensorEvent extends Struct<SDL_SensorEvent> implements NativeRe
 
     // -----------------------------------
 
-    /** Unsafe version of {@link #type}. */
+    /** Unsafe version of {@link #type() type}. */
     public static int ntype(long struct) { return memGetInt(struct + SDL_SensorEvent.TYPE); }
     static int nreserved(long struct) { return memGetInt(struct + SDL_SensorEvent.RESERVED); }
-    /** Unsafe version of {@link #timestamp}. */
+    /** Unsafe version of {@link #timestamp() timestamp}. */
     public static long ntimestamp(long struct) { return memGetLong(struct + SDL_SensorEvent.TIMESTAMP); }
-    /** Unsafe version of {@link #which}. */
+    /** Unsafe version of {@link #which() which}. */
     public static int nwhich(long struct) { return memGetInt(struct + SDL_SensorEvent.WHICH); }
-    /** Unsafe version of {@link #data}. */
+    /** Unsafe version of {@link #data() data}. */
     public static FloatBuffer ndata(long struct) { return memFloatBuffer(struct + SDL_SensorEvent.DATA, 6); }
     /** Unsafe version of {@link #data(int) data}. */
-    public static float ndata(long struct, int index) {
-        return memGetFloat(struct + SDL_SensorEvent.DATA + check(index, 6) * 4);
-    }
-    /** Unsafe version of {@link #sensor_timestamp}. */
+    public static float ndata(long struct, int index) { return memGetFloat(struct + SDL_SensorEvent.DATA + check(index, 6) * 4); }
+    /** Unsafe version of {@link #sensor_timestamp() sensor_timestamp}. */
     public static long nsensor_timestamp(long struct) { return memGetLong(struct + SDL_SensorEvent.SENSOR_TIMESTAMP); }
 
     /** Unsafe version of {@link #type(int) type}. */
@@ -283,13 +275,13 @@ public class SDL_SensorEvent extends Struct<SDL_SensorEvent> implements NativeRe
     public static void nwhich(long struct, int value) { memPutInt(struct + SDL_SensorEvent.WHICH, value); }
     /** Unsafe version of {@link #data(FloatBuffer) data}. */
     public static void ndata(long struct, FloatBuffer value) {
-        if (CHECKS) { checkGT(value, 6); }
+        if (CHECKS) {
+            checkGT(value, 6);
+        }
         memCopy(memAddress(value), struct + SDL_SensorEvent.DATA, value.remaining() * 4);
     }
     /** Unsafe version of {@link #data(int, float) data}. */
-    public static void ndata(long struct, int index, float value) {
-        memPutFloat(struct + SDL_SensorEvent.DATA + check(index, 6) * 4, value);
-    }
+    public static void ndata(long struct, int index, float value) { memPutFloat(struct + SDL_SensorEvent.DATA + check(index, 6) * 4, value); }
     /** Unsafe version of {@link #sensor_timestamp(long) sensor_timestamp}. */
     public static void nsensor_timestamp(long struct, long value) { memPutLong(struct + SDL_SensorEvent.SENSOR_TIMESTAMP, value); }
 
@@ -337,22 +329,17 @@ public class SDL_SensorEvent extends Struct<SDL_SensorEvent> implements NativeRe
         }
 
         /** @return the value of the {@code type} field. */
-        @NativeType("SDL_EventType")
-        public int type() { return SDL_SensorEvent.ntype(address()); }
+        public @NativeType("SDL_EventType") int type() { return SDL_SensorEvent.ntype(address()); }
         /** @return the value of the {@code timestamp} field. */
-        @NativeType("Uint64")
-        public long timestamp() { return SDL_SensorEvent.ntimestamp(address()); }
+        public @NativeType("Uint64") long timestamp() { return SDL_SensorEvent.ntimestamp(address()); }
         /** @return the value of the {@code which} field. */
-        @NativeType("SDL_SensorID")
-        public int which() { return SDL_SensorEvent.nwhich(address()); }
+        public @NativeType("SDL_SensorID") int which() { return SDL_SensorEvent.nwhich(address()); }
         /** @return a {@link FloatBuffer} view of the {@code data} field. */
-        @NativeType("float[6]")
-        public FloatBuffer data() { return SDL_SensorEvent.ndata(address()); }
+        public @NativeType("float[6]") FloatBuffer data() { return SDL_SensorEvent.ndata(address()); }
         /** @return the value at the specified index of the {@code data} field. */
         public float data(int index) { return SDL_SensorEvent.ndata(address(), index); }
         /** @return the value of the {@code sensor_timestamp} field. */
-        @NativeType("Uint64")
-        public long sensor_timestamp() { return SDL_SensorEvent.nsensor_timestamp(address()); }
+        public @NativeType("Uint64") long sensor_timestamp() { return SDL_SensorEvent.nsensor_timestamp(address()); }
 
         /** Sets the specified value to the {@code type} field. */
         public SDL_SensorEvent.Buffer type(@NativeType("SDL_EventType") int value) { SDL_SensorEvent.ntype(address(), value); return this; }

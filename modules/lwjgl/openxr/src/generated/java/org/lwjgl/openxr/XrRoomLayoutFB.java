@@ -13,7 +13,6 @@ import org.lwjgl.*;
 import org.lwjgl.system.*;
 
 import static org.lwjgl.system.MemoryUtil.*;
-import static org.lwjgl.system.MemoryStack.*;
 
 /**
  * <pre><code>
@@ -48,7 +47,7 @@ public class XrRoomLayoutFB extends Struct<XrRoomLayoutFB> implements NativeReso
     static {
         XrUuidEXT.createSafe(NULL);
 
-        Layout layout = __struct(
+        var layout = __struct(
             __member(4),
             __member(POINTER_SIZE),
             __member(XrUuidEXT.SIZEOF, XrUuidEXT.ALIGNOF),
@@ -86,31 +85,27 @@ public class XrRoomLayoutFB extends Struct<XrRoomLayoutFB> implements NativeReso
      * <p>The created instance holds a strong reference to the container object.</p>
      */
     public XrRoomLayoutFB(ByteBuffer container) {
-        super(memAddress(container), __checkContainer(container, SIZEOF));
+        __checkContainer(container, SIZEOF);
+        super(memAddress(container), container);
     }
 
     @Override
     public int sizeof() { return SIZEOF; }
 
     /** @return the value of the {@code type} field. */
-    @NativeType("XrStructureType")
-    public int type() { return ntype(address()); }
+    public @NativeType("XrStructureType") int type() { return ntype(address()); }
     /** @return the value of the {@code next} field. */
-    @NativeType("void const *")
-    public long next() { return nnext(address()); }
+    public @NativeType("void const *") long next() { return nnext(address()); }
     /** @return a {@link XrUuidEXT} view of the {@code floorUuid} field. */
     public XrUuidEXT floorUuid() { return nfloorUuid(address()); }
     /** @return a {@link XrUuidEXT} view of the {@code ceilingUuid} field. */
     public XrUuidEXT ceilingUuid() { return nceilingUuid(address()); }
     /** @return the value of the {@code wallUuidCapacityInput} field. */
-    @NativeType("uint32_t")
-    public int wallUuidCapacityInput() { return nwallUuidCapacityInput(address()); }
+    public @NativeType("uint32_t") int wallUuidCapacityInput() { return nwallUuidCapacityInput(address()); }
     /** @return the value of the {@code wallUuidCountOutput} field. */
-    @NativeType("uint32_t")
-    public int wallUuidCountOutput() { return nwallUuidCountOutput(address()); }
+    public @NativeType("uint32_t") int wallUuidCountOutput() { return nwallUuidCountOutput(address()); }
     /** @return a {@link XrUuidEXT.Buffer} view of the struct array pointed to by the {@code wallUuids} field. */
-    @NativeType("XrUuidEXT *")
-    public XrUuidEXT.@Nullable Buffer wallUuids() { return nwallUuids(address()); }
+    public @NativeType("XrUuidEXT *") XrUuidEXT.@Nullable Buffer wallUuids() { return nwallUuids(address()); }
 
     /** Sets the specified value to the {@code type} field. */
     public XrRoomLayoutFB type(@NativeType("XrStructureType") int value) { ntype(address(), value); return this; }
@@ -150,7 +145,6 @@ public class XrRoomLayoutFB extends Struct<XrRoomLayoutFB> implements NativeReso
         wallUuidCapacityInput(wallUuidCapacityInput);
         wallUuidCountOutput(wallUuidCountOutput);
         wallUuids(wallUuids);
-
         return this;
     }
 
@@ -180,7 +174,7 @@ public class XrRoomLayoutFB extends Struct<XrRoomLayoutFB> implements NativeReso
 
     /** Returns a new {@code XrRoomLayoutFB} instance allocated with {@link BufferUtils}. */
     public static XrRoomLayoutFB create() {
-        ByteBuffer container = BufferUtils.createByteBuffer(SIZEOF);
+        var container = BufferUtils.createByteBuffer(SIZEOF);
         return new XrRoomLayoutFB(memAddress(container), container);
     }
 
@@ -218,7 +212,7 @@ public class XrRoomLayoutFB extends Struct<XrRoomLayoutFB> implements NativeReso
      * @param capacity the buffer capacity
      */
     public static XrRoomLayoutFB.Buffer create(int capacity) {
-        ByteBuffer container = __create(capacity, SIZEOF);
+        var container = __create(capacity, SIZEOF);
         return new Buffer(memAddress(container), container, -1, 0, capacity, capacity);
     }
 
@@ -277,19 +271,19 @@ public class XrRoomLayoutFB extends Struct<XrRoomLayoutFB> implements NativeReso
 
     // -----------------------------------
 
-    /** Unsafe version of {@link #type}. */
+    /** Unsafe version of {@link #type() type}. */
     public static int ntype(long struct) { return memGetInt(struct + XrRoomLayoutFB.TYPE); }
-    /** Unsafe version of {@link #next}. */
+    /** Unsafe version of {@link #next() next}. */
     public static long nnext(long struct) { return memGetAddress(struct + XrRoomLayoutFB.NEXT); }
-    /** Unsafe version of {@link #floorUuid}. */
+    /** Unsafe version of {@link #floorUuid() floorUuid}. */
     public static XrUuidEXT nfloorUuid(long struct) { return XrUuidEXT.create(struct + XrRoomLayoutFB.FLOORUUID); }
-    /** Unsafe version of {@link #ceilingUuid}. */
+    /** Unsafe version of {@link #ceilingUuid() ceilingUuid}. */
     public static XrUuidEXT nceilingUuid(long struct) { return XrUuidEXT.create(struct + XrRoomLayoutFB.CEILINGUUID); }
-    /** Unsafe version of {@link #wallUuidCapacityInput}. */
+    /** Unsafe version of {@link #wallUuidCapacityInput() wallUuidCapacityInput}. */
     public static int nwallUuidCapacityInput(long struct) { return memGetInt(struct + XrRoomLayoutFB.WALLUUIDCAPACITYINPUT); }
-    /** Unsafe version of {@link #wallUuidCountOutput}. */
+    /** Unsafe version of {@link #wallUuidCountOutput() wallUuidCountOutput}. */
     public static int nwallUuidCountOutput(long struct) { return memGetInt(struct + XrRoomLayoutFB.WALLUUIDCOUNTOUTPUT); }
-    /** Unsafe version of {@link #wallUuids}. */
+    /** Unsafe version of {@link #wallUuids() wallUuids}. */
     public static XrUuidEXT.@Nullable Buffer nwallUuids(long struct) { return XrUuidEXT.createSafe(memGetAddress(struct + XrRoomLayoutFB.WALLUUIDS), nwallUuidCapacityInput(struct)); }
 
     /** Unsafe version of {@link #type(int) type}. */
@@ -305,7 +299,12 @@ public class XrRoomLayoutFB extends Struct<XrRoomLayoutFB> implements NativeReso
     /** Unsafe version of {@link #wallUuidCountOutput(int) wallUuidCountOutput}. */
     public static void nwallUuidCountOutput(long struct, int value) { memPutInt(struct + XrRoomLayoutFB.WALLUUIDCOUNTOUTPUT, value); }
     /** Unsafe version of {@link #wallUuids(XrUuidEXT.Buffer) wallUuids}. */
-    public static void nwallUuids(long struct, XrUuidEXT.@Nullable Buffer value) { memPutAddress(struct + XrRoomLayoutFB.WALLUUIDS, memAddressSafe(value)); if (value != null) { nwallUuidCapacityInput(struct, value.remaining()); } }
+    public static void nwallUuids(long struct, XrUuidEXT.@Nullable Buffer value) {
+        memPutAddress(struct + XrRoomLayoutFB.WALLUUIDS, memAddressSafe(value));
+        if (value != null) {
+            nwallUuidCapacityInput(struct, value.remaining());
+        }
+    }
 
     // -----------------------------------
 
@@ -351,24 +350,19 @@ public class XrRoomLayoutFB extends Struct<XrRoomLayoutFB> implements NativeReso
         }
 
         /** @return the value of the {@code type} field. */
-        @NativeType("XrStructureType")
-        public int type() { return XrRoomLayoutFB.ntype(address()); }
+        public @NativeType("XrStructureType") int type() { return XrRoomLayoutFB.ntype(address()); }
         /** @return the value of the {@code next} field. */
-        @NativeType("void const *")
-        public long next() { return XrRoomLayoutFB.nnext(address()); }
+        public @NativeType("void const *") long next() { return XrRoomLayoutFB.nnext(address()); }
         /** @return a {@link XrUuidEXT} view of the {@code floorUuid} field. */
         public XrUuidEXT floorUuid() { return XrRoomLayoutFB.nfloorUuid(address()); }
         /** @return a {@link XrUuidEXT} view of the {@code ceilingUuid} field. */
         public XrUuidEXT ceilingUuid() { return XrRoomLayoutFB.nceilingUuid(address()); }
         /** @return the value of the {@code wallUuidCapacityInput} field. */
-        @NativeType("uint32_t")
-        public int wallUuidCapacityInput() { return XrRoomLayoutFB.nwallUuidCapacityInput(address()); }
+        public @NativeType("uint32_t") int wallUuidCapacityInput() { return XrRoomLayoutFB.nwallUuidCapacityInput(address()); }
         /** @return the value of the {@code wallUuidCountOutput} field. */
-        @NativeType("uint32_t")
-        public int wallUuidCountOutput() { return XrRoomLayoutFB.nwallUuidCountOutput(address()); }
+        public @NativeType("uint32_t") int wallUuidCountOutput() { return XrRoomLayoutFB.nwallUuidCountOutput(address()); }
         /** @return a {@link XrUuidEXT.Buffer} view of the struct array pointed to by the {@code wallUuids} field. */
-        @NativeType("XrUuidEXT *")
-        public XrUuidEXT.@Nullable Buffer wallUuids() { return XrRoomLayoutFB.nwallUuids(address()); }
+        public @NativeType("XrUuidEXT *") XrUuidEXT.@Nullable Buffer wallUuids() { return XrRoomLayoutFB.nwallUuids(address()); }
 
         /** Sets the specified value to the {@code type} field. */
         public XrRoomLayoutFB.Buffer type(@NativeType("XrStructureType") int value) { XrRoomLayoutFB.ntype(address(), value); return this; }

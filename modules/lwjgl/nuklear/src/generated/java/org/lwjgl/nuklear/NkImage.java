@@ -11,10 +11,12 @@ import java.nio.*;
 
 import org.lwjgl.*;
 import org.lwjgl.system.*;
+import org.lwjgl.system.Struct;
+import org.lwjgl.system.ffm.*;
 
 import static org.lwjgl.system.Checks.*;
 import static org.lwjgl.system.MemoryUtil.*;
-import static org.lwjgl.system.MemoryStack.*;
+import static org.lwjgl.system.ffm.FFM.*;
 
 /**
  * <pre><code>
@@ -44,7 +46,7 @@ public class NkImage extends Struct<NkImage> implements NativeResource {
     static {
         NkHandle.createSafe(NULL);
 
-        Layout layout = __struct(
+        var layout = __struct(
             __member(NkHandle.SIZEOF, NkHandle.ALIGNOF),
             __member(2),
             __member(2),
@@ -59,6 +61,17 @@ public class NkImage extends Struct<NkImage> implements NativeResource {
         H = layout.offsetof(2);
         REGION = layout.offsetof(3);
     }
+
+    /** Native layout model for by-value calls. */
+    public interface FFM {}
+
+    /** The FFM binder for this struct. */
+    public static final StructBinder<FFM> $ = ffmStruct(FFM.class, Nuklear.LazyInit.BINDER_CONFIG)
+        .m("handle", NkHandle.$)
+        .m("w", uint16_t)
+        .m("h", uint16_t)
+        .m("region", uint16_t.array(4))
+        .build();
 
     protected NkImage(long address, @Nullable ByteBuffer container) {
         super(address, container);
@@ -76,27 +89,23 @@ public class NkImage extends Struct<NkImage> implements NativeResource {
      * <p>The created instance holds a strong reference to the container object.</p>
      */
     public NkImage(ByteBuffer container) {
-        super(memAddress(container), __checkContainer(container, SIZEOF));
+        __checkContainer(container, SIZEOF);
+        super(memAddress(container), container);
     }
 
     @Override
     public int sizeof() { return SIZEOF; }
 
     /** @return a {@link NkHandle} view of the {@code handle} field. */
-    @NativeType("nk_handle")
-    public NkHandle handle() { return nhandle(address()); }
+    public @NativeType("nk_handle") NkHandle handle() { return nhandle(address()); }
     /** @return the value of the {@code w} field. */
-    @NativeType("nk_ushort")
-    public short w() { return nw(address()); }
+    public @NativeType("nk_ushort") short w() { return nw(address()); }
     /** @return the value of the {@code h} field. */
-    @NativeType("nk_ushort")
-    public short h() { return nh(address()); }
+    public @NativeType("nk_ushort") short h() { return nh(address()); }
     /** @return a {@link ShortBuffer} view of the {@code region} field. */
-    @NativeType("nk_ushort[4]")
-    public ShortBuffer region() { return nregion(address()); }
+    public @NativeType("nk_ushort[4]") ShortBuffer region() { return nregion(address()); }
     /** @return the value at the specified index of the {@code region} field. */
-    @NativeType("nk_ushort")
-    public short region(int index) { return nregion(address(), index); }
+    public @NativeType("nk_ushort") short region(int index) { return nregion(address(), index); }
 
     /** Copies the specified {@link NkHandle} to the {@code handle} field. */
     public NkImage handle(@NativeType("nk_handle") NkHandle value) { nhandle(address(), value); return this; }
@@ -122,7 +131,6 @@ public class NkImage extends Struct<NkImage> implements NativeResource {
         w(w);
         h(h);
         region(region);
-
         return this;
     }
 
@@ -152,7 +160,7 @@ public class NkImage extends Struct<NkImage> implements NativeResource {
 
     /** Returns a new {@code NkImage} instance allocated with {@link BufferUtils}. */
     public static NkImage create() {
-        ByteBuffer container = BufferUtils.createByteBuffer(SIZEOF);
+        var container = BufferUtils.createByteBuffer(SIZEOF);
         return new NkImage(memAddress(container), container);
     }
 
@@ -190,7 +198,7 @@ public class NkImage extends Struct<NkImage> implements NativeResource {
      * @param capacity the buffer capacity
      */
     public static NkImage.Buffer create(int capacity) {
-        ByteBuffer container = __create(capacity, SIZEOF);
+        var container = __create(capacity, SIZEOF);
         return new Buffer(memAddress(container), container, -1, 0, capacity, capacity);
     }
 
@@ -249,18 +257,16 @@ public class NkImage extends Struct<NkImage> implements NativeResource {
 
     // -----------------------------------
 
-    /** Unsafe version of {@link #handle}. */
+    /** Unsafe version of {@link #handle() handle}. */
     public static NkHandle nhandle(long struct) { return NkHandle.create(struct + NkImage.HANDLE); }
-    /** Unsafe version of {@link #w}. */
+    /** Unsafe version of {@link #w() w}. */
     public static short nw(long struct) { return memGetShort(struct + NkImage.W); }
-    /** Unsafe version of {@link #h}. */
+    /** Unsafe version of {@link #h() h}. */
     public static short nh(long struct) { return memGetShort(struct + NkImage.H); }
-    /** Unsafe version of {@link #region}. */
+    /** Unsafe version of {@link #region() region}. */
     public static ShortBuffer nregion(long struct) { return memShortBuffer(struct + NkImage.REGION, 4); }
     /** Unsafe version of {@link #region(int) region}. */
-    public static short nregion(long struct, int index) {
-        return memGetShort(struct + NkImage.REGION + check(index, 4) * 2);
-    }
+    public static short nregion(long struct, int index) { return memGetShort(struct + NkImage.REGION + check(index, 4) * 2); }
 
     /** Unsafe version of {@link #handle(NkHandle) handle}. */
     public static void nhandle(long struct, NkHandle value) { memCopy(value.address(), struct + NkImage.HANDLE, NkHandle.SIZEOF); }
@@ -270,13 +276,13 @@ public class NkImage extends Struct<NkImage> implements NativeResource {
     public static void nh(long struct, short value) { memPutShort(struct + NkImage.H, value); }
     /** Unsafe version of {@link #region(ShortBuffer) region}. */
     public static void nregion(long struct, ShortBuffer value) {
-        if (CHECKS) { checkGT(value, 4); }
+        if (CHECKS) {
+            checkGT(value, 4);
+        }
         memCopy(memAddress(value), struct + NkImage.REGION, value.remaining() * 2);
     }
     /** Unsafe version of {@link #region(int, short) region}. */
-    public static void nregion(long struct, int index, short value) {
-        memPutShort(struct + NkImage.REGION + check(index, 4) * 2, value);
-    }
+    public static void nregion(long struct, int index, short value) { memPutShort(struct + NkImage.REGION + check(index, 4) * 2, value); }
 
     // -----------------------------------
 
@@ -322,20 +328,15 @@ public class NkImage extends Struct<NkImage> implements NativeResource {
         }
 
         /** @return a {@link NkHandle} view of the {@code handle} field. */
-        @NativeType("nk_handle")
-        public NkHandle handle() { return NkImage.nhandle(address()); }
+        public @NativeType("nk_handle") NkHandle handle() { return NkImage.nhandle(address()); }
         /** @return the value of the {@code w} field. */
-        @NativeType("nk_ushort")
-        public short w() { return NkImage.nw(address()); }
+        public @NativeType("nk_ushort") short w() { return NkImage.nw(address()); }
         /** @return the value of the {@code h} field. */
-        @NativeType("nk_ushort")
-        public short h() { return NkImage.nh(address()); }
+        public @NativeType("nk_ushort") short h() { return NkImage.nh(address()); }
         /** @return a {@link ShortBuffer} view of the {@code region} field. */
-        @NativeType("nk_ushort[4]")
-        public ShortBuffer region() { return NkImage.nregion(address()); }
+        public @NativeType("nk_ushort[4]") ShortBuffer region() { return NkImage.nregion(address()); }
         /** @return the value at the specified index of the {@code region} field. */
-        @NativeType("nk_ushort")
-        public short region(int index) { return NkImage.nregion(address(), index); }
+        public @NativeType("nk_ushort") short region(int index) { return NkImage.nregion(address(), index); }
 
         /** Copies the specified {@link NkHandle} to the {@code handle} field. */
         public NkImage.Buffer handle(@NativeType("nk_handle") NkHandle value) { NkImage.nhandle(address(), value); return this; }

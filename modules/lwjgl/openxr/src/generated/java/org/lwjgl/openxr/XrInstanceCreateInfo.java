@@ -14,7 +14,6 @@ import org.lwjgl.system.*;
 
 import static org.lwjgl.system.Checks.*;
 import static org.lwjgl.system.MemoryUtil.*;
-import static org.lwjgl.system.MemoryStack.*;
 
 /**
  * <pre><code>
@@ -51,7 +50,7 @@ public class XrInstanceCreateInfo extends Struct<XrInstanceCreateInfo> implement
     static {
         XrApplicationInfo.createSafe(NULL);
 
-        Layout layout = __struct(
+        var layout = __struct(
             __member(4),
             __member(POINTER_SIZE),
             __member(8),
@@ -91,35 +90,29 @@ public class XrInstanceCreateInfo extends Struct<XrInstanceCreateInfo> implement
      * <p>The created instance holds a strong reference to the container object.</p>
      */
     public XrInstanceCreateInfo(ByteBuffer container) {
-        super(memAddress(container), __checkContainer(container, SIZEOF));
+        __checkContainer(container, SIZEOF);
+        super(memAddress(container), container);
     }
 
     @Override
     public int sizeof() { return SIZEOF; }
 
     /** @return the value of the {@code type} field. */
-    @NativeType("XrStructureType")
-    public int type() { return ntype(address()); }
+    public @NativeType("XrStructureType") int type() { return ntype(address()); }
     /** @return the value of the {@code next} field. */
-    @NativeType("void const *")
-    public long next() { return nnext(address()); }
+    public @NativeType("void const *") long next() { return nnext(address()); }
     /** @return the value of the {@code createFlags} field. */
-    @NativeType("XrInstanceCreateFlags")
-    public long createFlags() { return ncreateFlags(address()); }
+    public @NativeType("XrInstanceCreateFlags") long createFlags() { return ncreateFlags(address()); }
     /** @return a {@link XrApplicationInfo} view of the {@code applicationInfo} field. */
     public XrApplicationInfo applicationInfo() { return napplicationInfo(address()); }
     /** @return the value of the {@code enabledApiLayerCount} field. */
-    @NativeType("uint32_t")
-    public int enabledApiLayerCount() { return nenabledApiLayerCount(address()); }
+    public @NativeType("uint32_t") int enabledApiLayerCount() { return nenabledApiLayerCount(address()); }
     /** @return a {@link PointerBuffer} view of the data pointed to by the {@code enabledApiLayerNames} field. */
-    @NativeType("char const * const *")
-    public @Nullable PointerBuffer enabledApiLayerNames() { return nenabledApiLayerNames(address()); }
+    public @Nullable @NativeType("char const * const *") PointerBuffer enabledApiLayerNames() { return nenabledApiLayerNames(address()); }
     /** @return the value of the {@code enabledExtensionCount} field. */
-    @NativeType("uint32_t")
-    public int enabledExtensionCount() { return nenabledExtensionCount(address()); }
+    public @NativeType("uint32_t") int enabledExtensionCount() { return nenabledExtensionCount(address()); }
     /** @return a {@link PointerBuffer} view of the data pointed to by the {@code enabledExtensionNames} field. */
-    @NativeType("char const * const *")
-    public @Nullable PointerBuffer enabledExtensionNames() { return nenabledExtensionNames(address()); }
+    public @Nullable @NativeType("char const * const *") PointerBuffer enabledExtensionNames() { return nenabledExtensionNames(address()); }
 
     /** Sets the specified value to the {@code type} field. */
     public XrInstanceCreateInfo type(@NativeType("XrStructureType") int value) { ntype(address(), value); return this; }
@@ -155,7 +148,6 @@ public class XrInstanceCreateInfo extends Struct<XrInstanceCreateInfo> implement
         applicationInfo(applicationInfo);
         enabledApiLayerNames(enabledApiLayerNames);
         enabledExtensionNames(enabledExtensionNames);
-
         return this;
     }
 
@@ -185,7 +177,7 @@ public class XrInstanceCreateInfo extends Struct<XrInstanceCreateInfo> implement
 
     /** Returns a new {@code XrInstanceCreateInfo} instance allocated with {@link BufferUtils}. */
     public static XrInstanceCreateInfo create() {
-        ByteBuffer container = BufferUtils.createByteBuffer(SIZEOF);
+        var container = BufferUtils.createByteBuffer(SIZEOF);
         return new XrInstanceCreateInfo(memAddress(container), container);
     }
 
@@ -223,7 +215,7 @@ public class XrInstanceCreateInfo extends Struct<XrInstanceCreateInfo> implement
      * @param capacity the buffer capacity
      */
     public static XrInstanceCreateInfo.Buffer create(int capacity) {
-        ByteBuffer container = __create(capacity, SIZEOF);
+        var container = __create(capacity, SIZEOF);
         return new Buffer(memAddress(container), container, -1, 0, capacity, capacity);
     }
 
@@ -282,19 +274,19 @@ public class XrInstanceCreateInfo extends Struct<XrInstanceCreateInfo> implement
 
     // -----------------------------------
 
-    /** Unsafe version of {@link #type}. */
+    /** Unsafe version of {@link #type() type}. */
     public static int ntype(long struct) { return memGetInt(struct + XrInstanceCreateInfo.TYPE); }
-    /** Unsafe version of {@link #next}. */
+    /** Unsafe version of {@link #next() next}. */
     public static long nnext(long struct) { return memGetAddress(struct + XrInstanceCreateInfo.NEXT); }
-    /** Unsafe version of {@link #createFlags}. */
+    /** Unsafe version of {@link #createFlags() createFlags}. */
     public static long ncreateFlags(long struct) { return memGetLong(struct + XrInstanceCreateInfo.CREATEFLAGS); }
-    /** Unsafe version of {@link #applicationInfo}. */
+    /** Unsafe version of {@link #applicationInfo() applicationInfo}. */
     public static XrApplicationInfo napplicationInfo(long struct) { return XrApplicationInfo.create(struct + XrInstanceCreateInfo.APPLICATIONINFO); }
-    /** Unsafe version of {@link #enabledApiLayerCount}. */
+    /** Unsafe version of {@link #enabledApiLayerCount() enabledApiLayerCount}. */
     public static int nenabledApiLayerCount(long struct) { return memGetInt(struct + XrInstanceCreateInfo.ENABLEDAPILAYERCOUNT); }
     /** Unsafe version of {@link #enabledApiLayerNames() enabledApiLayerNames}. */
     public static @Nullable PointerBuffer nenabledApiLayerNames(long struct) { return memPointerBufferSafe(memGetAddress(struct + XrInstanceCreateInfo.ENABLEDAPILAYERNAMES), nenabledApiLayerCount(struct)); }
-    /** Unsafe version of {@link #enabledExtensionCount}. */
+    /** Unsafe version of {@link #enabledExtensionCount() enabledExtensionCount}. */
     public static int nenabledExtensionCount(long struct) { return memGetInt(struct + XrInstanceCreateInfo.ENABLEDEXTENSIONCOUNT); }
     /** Unsafe version of {@link #enabledExtensionNames() enabledExtensionNames}. */
     public static @Nullable PointerBuffer nenabledExtensionNames(long struct) { return memPointerBufferSafe(memGetAddress(struct + XrInstanceCreateInfo.ENABLEDEXTENSIONNAMES), nenabledExtensionCount(struct)); }
@@ -310,11 +302,17 @@ public class XrInstanceCreateInfo extends Struct<XrInstanceCreateInfo> implement
     /** Sets the specified value to the {@code enabledApiLayerCount} field of the specified {@code struct}. */
     public static void nenabledApiLayerCount(long struct, int value) { memPutInt(struct + XrInstanceCreateInfo.ENABLEDAPILAYERCOUNT, value); }
     /** Unsafe version of {@link #enabledApiLayerNames(PointerBuffer) enabledApiLayerNames}. */
-    public static void nenabledApiLayerNames(long struct, @Nullable PointerBuffer value) { memPutAddress(struct + XrInstanceCreateInfo.ENABLEDAPILAYERNAMES, memAddressSafe(value)); nenabledApiLayerCount(struct, value == null ? 0 : value.remaining()); }
+    public static void nenabledApiLayerNames(long struct, @Nullable PointerBuffer value) {
+        memPutAddress(struct + XrInstanceCreateInfo.ENABLEDAPILAYERNAMES, memAddressSafe(value));
+        nenabledApiLayerCount(struct, value == null ? 0 : value.remaining());
+    }
     /** Sets the specified value to the {@code enabledExtensionCount} field of the specified {@code struct}. */
     public static void nenabledExtensionCount(long struct, int value) { memPutInt(struct + XrInstanceCreateInfo.ENABLEDEXTENSIONCOUNT, value); }
     /** Unsafe version of {@link #enabledExtensionNames(PointerBuffer) enabledExtensionNames}. */
-    public static void nenabledExtensionNames(long struct, @Nullable PointerBuffer value) { memPutAddress(struct + XrInstanceCreateInfo.ENABLEDEXTENSIONNAMES, memAddressSafe(value)); nenabledExtensionCount(struct, value == null ? 0 : value.remaining()); }
+    public static void nenabledExtensionNames(long struct, @Nullable PointerBuffer value) {
+        memPutAddress(struct + XrInstanceCreateInfo.ENABLEDEXTENSIONNAMES, memAddressSafe(value));
+        nenabledExtensionCount(struct, value == null ? 0 : value.remaining());
+    }
 
     /**
      * Validates pointer members that should not be {@code NULL}.
@@ -374,28 +372,21 @@ public class XrInstanceCreateInfo extends Struct<XrInstanceCreateInfo> implement
         }
 
         /** @return the value of the {@code type} field. */
-        @NativeType("XrStructureType")
-        public int type() { return XrInstanceCreateInfo.ntype(address()); }
+        public @NativeType("XrStructureType") int type() { return XrInstanceCreateInfo.ntype(address()); }
         /** @return the value of the {@code next} field. */
-        @NativeType("void const *")
-        public long next() { return XrInstanceCreateInfo.nnext(address()); }
+        public @NativeType("void const *") long next() { return XrInstanceCreateInfo.nnext(address()); }
         /** @return the value of the {@code createFlags} field. */
-        @NativeType("XrInstanceCreateFlags")
-        public long createFlags() { return XrInstanceCreateInfo.ncreateFlags(address()); }
+        public @NativeType("XrInstanceCreateFlags") long createFlags() { return XrInstanceCreateInfo.ncreateFlags(address()); }
         /** @return a {@link XrApplicationInfo} view of the {@code applicationInfo} field. */
         public XrApplicationInfo applicationInfo() { return XrInstanceCreateInfo.napplicationInfo(address()); }
         /** @return the value of the {@code enabledApiLayerCount} field. */
-        @NativeType("uint32_t")
-        public int enabledApiLayerCount() { return XrInstanceCreateInfo.nenabledApiLayerCount(address()); }
+        public @NativeType("uint32_t") int enabledApiLayerCount() { return XrInstanceCreateInfo.nenabledApiLayerCount(address()); }
         /** @return a {@link PointerBuffer} view of the data pointed to by the {@code enabledApiLayerNames} field. */
-        @NativeType("char const * const *")
-        public @Nullable PointerBuffer enabledApiLayerNames() { return XrInstanceCreateInfo.nenabledApiLayerNames(address()); }
+        public @Nullable @NativeType("char const * const *") PointerBuffer enabledApiLayerNames() { return XrInstanceCreateInfo.nenabledApiLayerNames(address()); }
         /** @return the value of the {@code enabledExtensionCount} field. */
-        @NativeType("uint32_t")
-        public int enabledExtensionCount() { return XrInstanceCreateInfo.nenabledExtensionCount(address()); }
+        public @NativeType("uint32_t") int enabledExtensionCount() { return XrInstanceCreateInfo.nenabledExtensionCount(address()); }
         /** @return a {@link PointerBuffer} view of the data pointed to by the {@code enabledExtensionNames} field. */
-        @NativeType("char const * const *")
-        public @Nullable PointerBuffer enabledExtensionNames() { return XrInstanceCreateInfo.nenabledExtensionNames(address()); }
+        public @Nullable @NativeType("char const * const *") PointerBuffer enabledExtensionNames() { return XrInstanceCreateInfo.nenabledExtensionNames(address()); }
 
         /** Sets the specified value to the {@code type} field. */
         public XrInstanceCreateInfo.Buffer type(@NativeType("XrStructureType") int value) { XrInstanceCreateInfo.ntype(address(), value); return this; }

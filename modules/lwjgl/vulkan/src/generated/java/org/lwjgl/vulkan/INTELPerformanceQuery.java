@@ -5,15 +5,33 @@
  */
 package org.lwjgl.vulkan;
 
+import java.lang.foreign.*;
 import java.nio.*;
 
 import org.lwjgl.system.*;
+import org.lwjgl.system.ffm.*;
 
 import static org.lwjgl.system.Checks.*;
-import static org.lwjgl.system.JNI.*;
 import static org.lwjgl.system.MemoryUtil.*;
+import static org.lwjgl.system.ffm.FFM.*;
 
 public class INTELPerformanceQuery {
+
+    public static final Binding $ = ffmGenerate(Binding.class, VK.LIBRARY_CONFIG);
+
+    @FFMFunctionAddress
+    @FFMPrefix("vk")
+    public interface Binding {
+        int InitializePerformanceApiINTEL(MemorySegment __functionAddress, @FFMPointer long device, @FFMPointer long pInitializeInfo);
+        void UninitializePerformanceApiINTEL(MemorySegment __functionAddress, @FFMPointer long device);
+        int CmdSetPerformanceMarkerINTEL(MemorySegment __functionAddress, @FFMPointer long commandBuffer, @FFMPointer long pMarkerInfo);
+        int CmdSetPerformanceStreamMarkerINTEL(MemorySegment __functionAddress, @FFMPointer long commandBuffer, @FFMPointer long pMarkerInfo);
+        int CmdSetPerformanceOverrideINTEL(MemorySegment __functionAddress, @FFMPointer long commandBuffer, @FFMPointer long pOverrideInfo);
+        int AcquirePerformanceConfigurationINTEL(MemorySegment __functionAddress, @FFMPointer long device, @FFMPointer long pAcquireInfo, @FFMPointer long pConfiguration);
+        int ReleasePerformanceConfigurationINTEL(MemorySegment __functionAddress, @FFMPointer long device, long configuration);
+        int QueueSetPerformanceConfigurationINTEL(MemorySegment __functionAddress, @FFMPointer long queue, long configuration);
+        int GetPerformanceParameterINTEL(MemorySegment __functionAddress, @FFMPointer long device, @FFMUnsigned int parameter, @FFMPointer long pValue);
+    }
 
     public static final int VK_INTEL_PERFORMANCE_QUERY_SPEC_VERSION = 2;
 
@@ -59,16 +77,12 @@ public class INTELPerformanceQuery {
 
     /** {@code VkResult vkInitializePerformanceApiINTEL(VkDevice device, VkInitializePerformanceApiInfoINTEL const * pInitializeInfo)} */
     public static int nvkInitializePerformanceApiINTEL(VkDevice device, long pInitializeInfo) {
-        long __functionAddress = device.getCapabilities().vkInitializePerformanceApiINTEL;
-        if (CHECKS) {
-            check(__functionAddress);
-        }
-        return callPPI(device.address(), pInitializeInfo, __functionAddress);
+        var __functionAddress = device.capabilities().vkInitializePerformanceApiINTEL;
+        return $.InitializePerformanceApiINTEL(__functionAddress, device.address(), pInitializeInfo);
     }
 
     /** {@code VkResult vkInitializePerformanceApiINTEL(VkDevice device, VkInitializePerformanceApiInfoINTEL const * pInitializeInfo)} */
-    @NativeType("VkResult")
-    public static int vkInitializePerformanceApiINTEL(VkDevice device, @NativeType("VkInitializePerformanceApiInfoINTEL const *") VkInitializePerformanceApiInfoINTEL pInitializeInfo) {
+    public static @NativeType("VkResult") int vkInitializePerformanceApiINTEL(VkDevice device, @NativeType("VkInitializePerformanceApiInfoINTEL const *") VkInitializePerformanceApiInfoINTEL pInitializeInfo) {
         return nvkInitializePerformanceApiINTEL(device, pInitializeInfo.address());
     }
 
@@ -76,27 +90,20 @@ public class INTELPerformanceQuery {
 
     /** {@code void vkUninitializePerformanceApiINTEL(VkDevice device)} */
     public static void vkUninitializePerformanceApiINTEL(VkDevice device) {
-        long __functionAddress = device.getCapabilities().vkUninitializePerformanceApiINTEL;
-        if (CHECKS) {
-            check(__functionAddress);
-        }
-        callPV(device.address(), __functionAddress);
+        var __functionAddress = device.capabilities().vkUninitializePerformanceApiINTEL;
+        $.UninitializePerformanceApiINTEL(__functionAddress, device.address());
     }
 
     // --- [ vkCmdSetPerformanceMarkerINTEL ] ---
 
     /** {@code VkResult vkCmdSetPerformanceMarkerINTEL(VkCommandBuffer commandBuffer, VkPerformanceMarkerInfoINTEL const * pMarkerInfo)} */
     public static int nvkCmdSetPerformanceMarkerINTEL(VkCommandBuffer commandBuffer, long pMarkerInfo) {
-        long __functionAddress = commandBuffer.getCapabilities().vkCmdSetPerformanceMarkerINTEL;
-        if (CHECKS) {
-            check(__functionAddress);
-        }
-        return callPPI(commandBuffer.address(), pMarkerInfo, __functionAddress);
+        var __functionAddress = commandBuffer.capabilities().vkCmdSetPerformanceMarkerINTEL;
+        return $.CmdSetPerformanceMarkerINTEL(__functionAddress, commandBuffer.address(), pMarkerInfo);
     }
 
     /** {@code VkResult vkCmdSetPerformanceMarkerINTEL(VkCommandBuffer commandBuffer, VkPerformanceMarkerInfoINTEL const * pMarkerInfo)} */
-    @NativeType("VkResult")
-    public static int vkCmdSetPerformanceMarkerINTEL(VkCommandBuffer commandBuffer, @NativeType("VkPerformanceMarkerInfoINTEL const *") VkPerformanceMarkerInfoINTEL pMarkerInfo) {
+    public static @NativeType("VkResult") int vkCmdSetPerformanceMarkerINTEL(VkCommandBuffer commandBuffer, @NativeType("VkPerformanceMarkerInfoINTEL const *") VkPerformanceMarkerInfoINTEL pMarkerInfo) {
         return nvkCmdSetPerformanceMarkerINTEL(commandBuffer, pMarkerInfo.address());
     }
 
@@ -104,16 +111,12 @@ public class INTELPerformanceQuery {
 
     /** {@code VkResult vkCmdSetPerformanceStreamMarkerINTEL(VkCommandBuffer commandBuffer, VkPerformanceStreamMarkerInfoINTEL const * pMarkerInfo)} */
     public static int nvkCmdSetPerformanceStreamMarkerINTEL(VkCommandBuffer commandBuffer, long pMarkerInfo) {
-        long __functionAddress = commandBuffer.getCapabilities().vkCmdSetPerformanceStreamMarkerINTEL;
-        if (CHECKS) {
-            check(__functionAddress);
-        }
-        return callPPI(commandBuffer.address(), pMarkerInfo, __functionAddress);
+        var __functionAddress = commandBuffer.capabilities().vkCmdSetPerformanceStreamMarkerINTEL;
+        return $.CmdSetPerformanceStreamMarkerINTEL(__functionAddress, commandBuffer.address(), pMarkerInfo);
     }
 
     /** {@code VkResult vkCmdSetPerformanceStreamMarkerINTEL(VkCommandBuffer commandBuffer, VkPerformanceStreamMarkerInfoINTEL const * pMarkerInfo)} */
-    @NativeType("VkResult")
-    public static int vkCmdSetPerformanceStreamMarkerINTEL(VkCommandBuffer commandBuffer, @NativeType("VkPerformanceStreamMarkerInfoINTEL const *") VkPerformanceStreamMarkerInfoINTEL pMarkerInfo) {
+    public static @NativeType("VkResult") int vkCmdSetPerformanceStreamMarkerINTEL(VkCommandBuffer commandBuffer, @NativeType("VkPerformanceStreamMarkerInfoINTEL const *") VkPerformanceStreamMarkerInfoINTEL pMarkerInfo) {
         return nvkCmdSetPerformanceStreamMarkerINTEL(commandBuffer, pMarkerInfo.address());
     }
 
@@ -121,16 +124,12 @@ public class INTELPerformanceQuery {
 
     /** {@code VkResult vkCmdSetPerformanceOverrideINTEL(VkCommandBuffer commandBuffer, VkPerformanceOverrideInfoINTEL const * pOverrideInfo)} */
     public static int nvkCmdSetPerformanceOverrideINTEL(VkCommandBuffer commandBuffer, long pOverrideInfo) {
-        long __functionAddress = commandBuffer.getCapabilities().vkCmdSetPerformanceOverrideINTEL;
-        if (CHECKS) {
-            check(__functionAddress);
-        }
-        return callPPI(commandBuffer.address(), pOverrideInfo, __functionAddress);
+        var __functionAddress = commandBuffer.capabilities().vkCmdSetPerformanceOverrideINTEL;
+        return $.CmdSetPerformanceOverrideINTEL(__functionAddress, commandBuffer.address(), pOverrideInfo);
     }
 
     /** {@code VkResult vkCmdSetPerformanceOverrideINTEL(VkCommandBuffer commandBuffer, VkPerformanceOverrideInfoINTEL const * pOverrideInfo)} */
-    @NativeType("VkResult")
-    public static int vkCmdSetPerformanceOverrideINTEL(VkCommandBuffer commandBuffer, @NativeType("VkPerformanceOverrideInfoINTEL const *") VkPerformanceOverrideInfoINTEL pOverrideInfo) {
+    public static @NativeType("VkResult") int vkCmdSetPerformanceOverrideINTEL(VkCommandBuffer commandBuffer, @NativeType("VkPerformanceOverrideInfoINTEL const *") VkPerformanceOverrideInfoINTEL pOverrideInfo) {
         return nvkCmdSetPerformanceOverrideINTEL(commandBuffer, pOverrideInfo.address());
     }
 
@@ -138,16 +137,12 @@ public class INTELPerformanceQuery {
 
     /** {@code VkResult vkAcquirePerformanceConfigurationINTEL(VkDevice device, VkPerformanceConfigurationAcquireInfoINTEL const * pAcquireInfo, VkPerformanceConfigurationINTEL * pConfiguration)} */
     public static int nvkAcquirePerformanceConfigurationINTEL(VkDevice device, long pAcquireInfo, long pConfiguration) {
-        long __functionAddress = device.getCapabilities().vkAcquirePerformanceConfigurationINTEL;
-        if (CHECKS) {
-            check(__functionAddress);
-        }
-        return callPPPI(device.address(), pAcquireInfo, pConfiguration, __functionAddress);
+        var __functionAddress = device.capabilities().vkAcquirePerformanceConfigurationINTEL;
+        return $.AcquirePerformanceConfigurationINTEL(__functionAddress, device.address(), pAcquireInfo, pConfiguration);
     }
 
     /** {@code VkResult vkAcquirePerformanceConfigurationINTEL(VkDevice device, VkPerformanceConfigurationAcquireInfoINTEL const * pAcquireInfo, VkPerformanceConfigurationINTEL * pConfiguration)} */
-    @NativeType("VkResult")
-    public static int vkAcquirePerformanceConfigurationINTEL(VkDevice device, @NativeType("VkPerformanceConfigurationAcquireInfoINTEL const *") VkPerformanceConfigurationAcquireInfoINTEL pAcquireInfo, @NativeType("VkPerformanceConfigurationINTEL *") LongBuffer pConfiguration) {
+    public static @NativeType("VkResult") int vkAcquirePerformanceConfigurationINTEL(VkDevice device, @NativeType("VkPerformanceConfigurationAcquireInfoINTEL const *") VkPerformanceConfigurationAcquireInfoINTEL pAcquireInfo, @NativeType("VkPerformanceConfigurationINTEL *") LongBuffer pConfiguration) {
         if (CHECKS) {
             check(pConfiguration, 1);
         }
@@ -157,53 +152,30 @@ public class INTELPerformanceQuery {
     // --- [ vkReleasePerformanceConfigurationINTEL ] ---
 
     /** {@code VkResult vkReleasePerformanceConfigurationINTEL(VkDevice device, VkPerformanceConfigurationINTEL configuration)} */
-    @NativeType("VkResult")
-    public static int vkReleasePerformanceConfigurationINTEL(VkDevice device, @NativeType("VkPerformanceConfigurationINTEL") long configuration) {
-        long __functionAddress = device.getCapabilities().vkReleasePerformanceConfigurationINTEL;
-        if (CHECKS) {
-            check(__functionAddress);
-        }
-        return callPJI(device.address(), configuration, __functionAddress);
+    public static @NativeType("VkResult") int vkReleasePerformanceConfigurationINTEL(VkDevice device, @NativeType("VkPerformanceConfigurationINTEL") long configuration) {
+        var __functionAddress = device.capabilities().vkReleasePerformanceConfigurationINTEL;
+        return $.ReleasePerformanceConfigurationINTEL(__functionAddress, device.address(), configuration);
     }
 
     // --- [ vkQueueSetPerformanceConfigurationINTEL ] ---
 
     /** {@code VkResult vkQueueSetPerformanceConfigurationINTEL(VkQueue queue, VkPerformanceConfigurationINTEL configuration)} */
-    @NativeType("VkResult")
-    public static int vkQueueSetPerformanceConfigurationINTEL(VkQueue queue, @NativeType("VkPerformanceConfigurationINTEL") long configuration) {
-        long __functionAddress = queue.getCapabilities().vkQueueSetPerformanceConfigurationINTEL;
-        if (CHECKS) {
-            check(__functionAddress);
-        }
-        return callPJI(queue.address(), configuration, __functionAddress);
+    public static @NativeType("VkResult") int vkQueueSetPerformanceConfigurationINTEL(VkQueue queue, @NativeType("VkPerformanceConfigurationINTEL") long configuration) {
+        var __functionAddress = queue.capabilities().vkQueueSetPerformanceConfigurationINTEL;
+        return $.QueueSetPerformanceConfigurationINTEL(__functionAddress, queue.address(), configuration);
     }
 
     // --- [ vkGetPerformanceParameterINTEL ] ---
 
     /** {@code VkResult vkGetPerformanceParameterINTEL(VkDevice device, VkPerformanceParameterTypeINTEL parameter, VkPerformanceValueINTEL * pValue)} */
     public static int nvkGetPerformanceParameterINTEL(VkDevice device, int parameter, long pValue) {
-        long __functionAddress = device.getCapabilities().vkGetPerformanceParameterINTEL;
-        if (CHECKS) {
-            check(__functionAddress);
-        }
-        return callPPI(device.address(), parameter, pValue, __functionAddress);
+        var __functionAddress = device.capabilities().vkGetPerformanceParameterINTEL;
+        return $.GetPerformanceParameterINTEL(__functionAddress, device.address(), parameter, pValue);
     }
 
     /** {@code VkResult vkGetPerformanceParameterINTEL(VkDevice device, VkPerformanceParameterTypeINTEL parameter, VkPerformanceValueINTEL * pValue)} */
-    @NativeType("VkResult")
-    public static int vkGetPerformanceParameterINTEL(VkDevice device, @NativeType("VkPerformanceParameterTypeINTEL") int parameter, @NativeType("VkPerformanceValueINTEL *") VkPerformanceValueINTEL pValue) {
+    public static @NativeType("VkResult") int vkGetPerformanceParameterINTEL(VkDevice device, @NativeType("VkPerformanceParameterTypeINTEL") int parameter, @NativeType("VkPerformanceValueINTEL *") VkPerformanceValueINTEL pValue) {
         return nvkGetPerformanceParameterINTEL(device, parameter, pValue.address());
-    }
-
-    /** {@code VkResult vkAcquirePerformanceConfigurationINTEL(VkDevice device, VkPerformanceConfigurationAcquireInfoINTEL const * pAcquireInfo, VkPerformanceConfigurationINTEL * pConfiguration)} */
-    @NativeType("VkResult")
-    public static int vkAcquirePerformanceConfigurationINTEL(VkDevice device, @NativeType("VkPerformanceConfigurationAcquireInfoINTEL const *") VkPerformanceConfigurationAcquireInfoINTEL pAcquireInfo, @NativeType("VkPerformanceConfigurationINTEL *") long[] pConfiguration) {
-        long __functionAddress = device.getCapabilities().vkAcquirePerformanceConfigurationINTEL;
-        if (CHECKS) {
-            check(__functionAddress);
-            check(pConfiguration, 1);
-        }
-        return callPPPI(device.address(), pAcquireInfo.address(), pConfiguration, __functionAddress);
     }
 
 }

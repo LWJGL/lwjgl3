@@ -5,15 +5,25 @@
  */
 package org.lwjgl.vulkan;
 
+import java.lang.foreign.*;
 import java.nio.*;
 
 import org.lwjgl.system.*;
+import org.lwjgl.system.ffm.*;
 
 import static org.lwjgl.system.Checks.*;
-import static org.lwjgl.system.JNI.*;
 import static org.lwjgl.system.MemoryUtil.*;
+import static org.lwjgl.system.ffm.FFM.*;
 
 public class NVFragmentShadingRateEnums {
+
+    public static final Binding $ = ffmGenerate(Binding.class, VK.LIBRARY_CONFIG);
+
+    @FFMFunctionAddress
+    @FFMPrefix("vk")
+    public interface Binding {
+        void CmdSetFragmentShadingRateEnumNV(MemorySegment __functionAddress, @FFMPointer long commandBuffer, @FFMUnsigned int shadingRate, @FFMPointer long combinerOps);
+    }
 
     public static final int VK_NV_FRAGMENT_SHADING_RATE_ENUMS_SPEC_VERSION = 1;
 
@@ -50,11 +60,8 @@ public class NVFragmentShadingRateEnums {
 
     /** {@code void vkCmdSetFragmentShadingRateEnumNV(VkCommandBuffer commandBuffer, VkFragmentShadingRateNV shadingRate, VkFragmentShadingRateCombinerOpKHR const * combinerOps)} */
     public static void nvkCmdSetFragmentShadingRateEnumNV(VkCommandBuffer commandBuffer, int shadingRate, long combinerOps) {
-        long __functionAddress = commandBuffer.getCapabilities().vkCmdSetFragmentShadingRateEnumNV;
-        if (CHECKS) {
-            check(__functionAddress);
-        }
-        callPPV(commandBuffer.address(), shadingRate, combinerOps, __functionAddress);
+        var __functionAddress = commandBuffer.capabilities().vkCmdSetFragmentShadingRateEnumNV;
+        $.CmdSetFragmentShadingRateEnumNV(__functionAddress, commandBuffer.address(), shadingRate, combinerOps);
     }
 
     /** {@code void vkCmdSetFragmentShadingRateEnumNV(VkCommandBuffer commandBuffer, VkFragmentShadingRateNV shadingRate, VkFragmentShadingRateCombinerOpKHR const * combinerOps)} */
@@ -63,16 +70,6 @@ public class NVFragmentShadingRateEnums {
             check(combinerOps, 2);
         }
         nvkCmdSetFragmentShadingRateEnumNV(commandBuffer, shadingRate, memAddress(combinerOps));
-    }
-
-    /** {@code void vkCmdSetFragmentShadingRateEnumNV(VkCommandBuffer commandBuffer, VkFragmentShadingRateNV shadingRate, VkFragmentShadingRateCombinerOpKHR const * combinerOps)} */
-    public static void vkCmdSetFragmentShadingRateEnumNV(VkCommandBuffer commandBuffer, @NativeType("VkFragmentShadingRateNV") int shadingRate, @NativeType("VkFragmentShadingRateCombinerOpKHR const *") int[] combinerOps) {
-        long __functionAddress = commandBuffer.getCapabilities().vkCmdSetFragmentShadingRateEnumNV;
-        if (CHECKS) {
-            check(__functionAddress);
-            check(combinerOps, 2);
-        }
-        callPPV(commandBuffer.address(), shadingRate, combinerOps, __functionAddress);
     }
 
 }

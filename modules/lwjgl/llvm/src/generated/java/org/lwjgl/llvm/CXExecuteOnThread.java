@@ -8,41 +8,31 @@ package org.lwjgl.llvm;
 import org.jspecify.annotations.*;
 
 import org.lwjgl.system.*;
+import org.lwjgl.system.ffm.*;
 
 import static org.lwjgl.system.MemoryUtil.*;
+import static org.lwjgl.system.ffm.FFM.*;
 
 /** Callback function: {@link #invoke (* anonymous)} */
-public abstract class CXExecuteOnThread extends Callback implements CXExecuteOnThreadI {
+@FunctionalInterface
+@NativeType("void (*) (void *)")
+public interface CXExecuteOnThread extends Callback {
 
-    /**
-     * Creates a {@code CXExecuteOnThread} instance from the specified function pointer.
-     *
-     * @return the new {@code CXExecuteOnThread}
-     */
-    public static CXExecuteOnThread create(long functionPointer) { return create(Callback.get(functionPointer), functionPointer); }
+    UpcallBinder<CXExecuteOnThread> $ = ffmUpcall(CXExecuteOnThread.class, LLVMCore.LazyInit.BINDER_CONFIG);
+
+    @Override
+    default UpcallBinder<CXExecuteOnThread> binder() { return $; }
+
+    /** Creates a {@code CXExecuteOnThread} instance from the specified function pointer. */
+    static CXExecuteOnThread create(long functionPointer) { return $.container(Upcalls.get(functionPointer), functionPointer); }
 
     /** Like {@link #create(long) create}, but returns {@code null} if {@code functionPointer} is {@code NULL}. */
-    public static @Nullable CXExecuteOnThread createSafe(long functionPointer) { return functionPointer == NULL ? null : create(functionPointer); }
+    static @Nullable CXExecuteOnThread createSafe(long functionPointer) { return functionPointer == NULL ? null : create(functionPointer); }
 
-    /** Creates a {@code CXExecuteOnThread} instance that delegates to the specified {@code CXExecuteOnThreadI} instance. */
-    public static CXExecuteOnThread create(CXExecuteOnThreadI instance) { return create(instance, instance.address()); }
+    /** Creates a {@code CXExecuteOnThread} instance that delegates to the specified callback. */
+    static CXExecuteOnThread create(CXExecuteOnThread instance) { return $.container(instance, instance.address()); }
 
-    private static CXExecuteOnThread create(CXExecuteOnThreadI instance, long functionPointer) {
-        return instance instanceof CXExecuteOnThread
-            ? (CXExecuteOnThread)instance
-            : new CXExecuteOnThread(functionPointer) {
-                @Override public void invoke(long user_data) {
-                    instance.invoke(user_data);
-                }
-            };
-    }
-
-    protected CXExecuteOnThread() {
-        super(DESCRIPTOR);
-    }
-
-    CXExecuteOnThread(long functionPointer) {
-        super(functionPointer);
-    }
+    /** {@code void (*) (void * user_data)} */
+    void invoke(@FFMPointer @NativeType("void *") long user_data);
 
 }

@@ -13,7 +13,6 @@ import org.lwjgl.*;
 import org.lwjgl.system.*;
 
 import static org.lwjgl.system.MemoryUtil.*;
-import static org.lwjgl.system.MemoryStack.*;
 
 /**
  * <pre>{@code
@@ -38,7 +37,7 @@ public class SDL_GPUBufferCreateInfo extends Struct<SDL_GPUBufferCreateInfo> imp
         PROPS;
 
     static {
-        Layout layout = __struct(
+        var layout = __struct(
             __member(4),
             __member(4),
             __member(4)
@@ -68,21 +67,19 @@ public class SDL_GPUBufferCreateInfo extends Struct<SDL_GPUBufferCreateInfo> imp
      * <p>The created instance holds a strong reference to the container object.</p>
      */
     public SDL_GPUBufferCreateInfo(ByteBuffer container) {
-        super(memAddress(container), __checkContainer(container, SIZEOF));
+        __checkContainer(container, SIZEOF);
+        super(memAddress(container), container);
     }
 
     @Override
     public int sizeof() { return SIZEOF; }
 
     /** @return the value of the {@code usage} field. */
-    @NativeType("SDL_GPUBufferUsageFlags")
-    public int usage() { return nusage(address()); }
+    public @NativeType("SDL_GPUBufferUsageFlags") int usage() { return nusage(address()); }
     /** @return the value of the {@code size} field. */
-    @NativeType("Uint32")
-    public int size() { return nsize(address()); }
+    public @NativeType("Uint32") int size() { return nsize(address()); }
     /** @return the value of the {@code props} field. */
-    @NativeType("SDL_PropertiesID")
-    public int props() { return nprops(address()); }
+    public @NativeType("SDL_PropertiesID") int props() { return nprops(address()); }
 
     /** Sets the specified value to the {@code usage} field. */
     public SDL_GPUBufferCreateInfo usage(@NativeType("SDL_GPUBufferUsageFlags") int value) { nusage(address(), value); return this; }
@@ -100,7 +97,6 @@ public class SDL_GPUBufferCreateInfo extends Struct<SDL_GPUBufferCreateInfo> imp
         usage(usage);
         size(size);
         props(props);
-
         return this;
     }
 
@@ -130,7 +126,7 @@ public class SDL_GPUBufferCreateInfo extends Struct<SDL_GPUBufferCreateInfo> imp
 
     /** Returns a new {@code SDL_GPUBufferCreateInfo} instance allocated with {@link BufferUtils}. */
     public static SDL_GPUBufferCreateInfo create() {
-        ByteBuffer container = BufferUtils.createByteBuffer(SIZEOF);
+        var container = BufferUtils.createByteBuffer(SIZEOF);
         return new SDL_GPUBufferCreateInfo(memAddress(container), container);
     }
 
@@ -168,7 +164,7 @@ public class SDL_GPUBufferCreateInfo extends Struct<SDL_GPUBufferCreateInfo> imp
      * @param capacity the buffer capacity
      */
     public static SDL_GPUBufferCreateInfo.Buffer create(int capacity) {
-        ByteBuffer container = __create(capacity, SIZEOF);
+        var container = __create(capacity, SIZEOF);
         return new Buffer(memAddress(container), container, -1, 0, capacity, capacity);
     }
 
@@ -227,11 +223,11 @@ public class SDL_GPUBufferCreateInfo extends Struct<SDL_GPUBufferCreateInfo> imp
 
     // -----------------------------------
 
-    /** Unsafe version of {@link #usage}. */
+    /** Unsafe version of {@link #usage() usage}. */
     public static int nusage(long struct) { return memGetInt(struct + SDL_GPUBufferCreateInfo.USAGE); }
-    /** Unsafe version of {@link #size}. */
+    /** Unsafe version of {@link #size() size}. */
     public static int nsize(long struct) { return memGetInt(struct + SDL_GPUBufferCreateInfo.SIZE); }
-    /** Unsafe version of {@link #props}. */
+    /** Unsafe version of {@link #props() props}. */
     public static int nprops(long struct) { return memGetInt(struct + SDL_GPUBufferCreateInfo.PROPS); }
 
     /** Unsafe version of {@link #usage(int) usage}. */
@@ -285,14 +281,11 @@ public class SDL_GPUBufferCreateInfo extends Struct<SDL_GPUBufferCreateInfo> imp
         }
 
         /** @return the value of the {@code usage} field. */
-        @NativeType("SDL_GPUBufferUsageFlags")
-        public int usage() { return SDL_GPUBufferCreateInfo.nusage(address()); }
+        public @NativeType("SDL_GPUBufferUsageFlags") int usage() { return SDL_GPUBufferCreateInfo.nusage(address()); }
         /** @return the value of the {@code size} field. */
-        @NativeType("Uint32")
-        public int size() { return SDL_GPUBufferCreateInfo.nsize(address()); }
+        public @NativeType("Uint32") int size() { return SDL_GPUBufferCreateInfo.nsize(address()); }
         /** @return the value of the {@code props} field. */
-        @NativeType("SDL_PropertiesID")
-        public int props() { return SDL_GPUBufferCreateInfo.nprops(address()); }
+        public @NativeType("SDL_PropertiesID") int props() { return SDL_GPUBufferCreateInfo.nprops(address()); }
 
         /** Sets the specified value to the {@code usage} field. */
         public SDL_GPUBufferCreateInfo.Buffer usage(@NativeType("SDL_GPUBufferUsageFlags") int value) { SDL_GPUBufferCreateInfo.nusage(address(), value); return this; }

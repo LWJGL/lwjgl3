@@ -5,15 +5,30 @@
  */
 package org.lwjgl.openxr;
 
+import java.lang.foreign.*;
 import java.nio.*;
 
 import org.lwjgl.system.*;
+import org.lwjgl.system.ffm.*;
 
 import static org.lwjgl.system.Checks.*;
-import static org.lwjgl.system.JNI.*;
 import static org.lwjgl.system.MemoryUtil.*;
+import static org.lwjgl.system.ffm.FFM.*;
 
 public class BDSpatialAnchor {
+
+    public static final Binding $ = ffmGenerate(Binding.class, XR.LIBRARY_CONFIG);
+
+    @FFMFunctionAddress
+    @FFMPrefix("xr")
+    public interface Binding {
+        int CreateSpatialAnchorAsyncBD(MemorySegment __functionAddress, @FFMPointer long provider, @FFMPointer long info, @FFMPointer long future);
+        int CreateSpatialAnchorCompleteBD(MemorySegment __functionAddress, @FFMPointer long provider, long future, @FFMPointer long completion);
+        int PersistSpatialAnchorAsyncBD(MemorySegment __functionAddress, @FFMPointer long provider, @FFMPointer long info, @FFMPointer long future);
+        int PersistSpatialAnchorCompleteBD(MemorySegment __functionAddress, @FFMPointer long provider, long future, @FFMPointer long completion);
+        int UnpersistSpatialAnchorAsyncBD(MemorySegment __functionAddress, @FFMPointer long provider, @FFMPointer long info, @FFMPointer long future);
+        int UnpersistSpatialAnchorCompleteBD(MemorySegment __functionAddress, @FFMPointer long provider, long future, @FFMPointer long completion);
+    }
 
     public static final int XR_BD_spatial_anchor_SPEC_VERSION = 2;
 
@@ -40,17 +55,15 @@ public class BDSpatialAnchor {
 
     /** {@code XrResult xrCreateSpatialAnchorAsyncBD(XrSenseDataProviderBD provider, XrSpatialAnchorCreateInfoBD const * info, XrFutureEXT * future)} */
     public static int nxrCreateSpatialAnchorAsyncBD(XrSenseDataProviderBD provider, long info, long future) {
-        long __functionAddress = provider.getCapabilities().xrCreateSpatialAnchorAsyncBD;
+        var __functionAddress = provider.capabilities().xrCreateSpatialAnchorAsyncBD;
         if (CHECKS) {
-            check(__functionAddress);
             XrSpatialAnchorCreateInfoBD.validate(info);
         }
-        return callPPPI(provider.address(), info, future, __functionAddress);
+        return $.CreateSpatialAnchorAsyncBD(__functionAddress, provider.address(), info, future);
     }
 
     /** {@code XrResult xrCreateSpatialAnchorAsyncBD(XrSenseDataProviderBD provider, XrSpatialAnchorCreateInfoBD const * info, XrFutureEXT * future)} */
-    @NativeType("XrResult")
-    public static int xrCreateSpatialAnchorAsyncBD(XrSenseDataProviderBD provider, @NativeType("XrSpatialAnchorCreateInfoBD const *") XrSpatialAnchorCreateInfoBD info, @NativeType("XrFutureEXT *") LongBuffer future) {
+    public static @NativeType("XrResult") int xrCreateSpatialAnchorAsyncBD(XrSenseDataProviderBD provider, @NativeType("XrSpatialAnchorCreateInfoBD const *") XrSpatialAnchorCreateInfoBD info, @NativeType("XrFutureEXT *") LongBuffer future) {
         if (CHECKS) {
             check(future, 1);
         }
@@ -61,16 +74,12 @@ public class BDSpatialAnchor {
 
     /** {@code XrResult xrCreateSpatialAnchorCompleteBD(XrSenseDataProviderBD provider, XrFutureEXT future, XrSpatialAnchorCreateCompletionBD * completion)} */
     public static int nxrCreateSpatialAnchorCompleteBD(XrSenseDataProviderBD provider, long future, long completion) {
-        long __functionAddress = provider.getCapabilities().xrCreateSpatialAnchorCompleteBD;
-        if (CHECKS) {
-            check(__functionAddress);
-        }
-        return callPJPI(provider.address(), future, completion, __functionAddress);
+        var __functionAddress = provider.capabilities().xrCreateSpatialAnchorCompleteBD;
+        return $.CreateSpatialAnchorCompleteBD(__functionAddress, provider.address(), future, completion);
     }
 
     /** {@code XrResult xrCreateSpatialAnchorCompleteBD(XrSenseDataProviderBD provider, XrFutureEXT future, XrSpatialAnchorCreateCompletionBD * completion)} */
-    @NativeType("XrResult")
-    public static int xrCreateSpatialAnchorCompleteBD(XrSenseDataProviderBD provider, @NativeType("XrFutureEXT") long future, @NativeType("XrSpatialAnchorCreateCompletionBD *") XrSpatialAnchorCreateCompletionBD completion) {
+    public static @NativeType("XrResult") int xrCreateSpatialAnchorCompleteBD(XrSenseDataProviderBD provider, @NativeType("XrFutureEXT") long future, @NativeType("XrSpatialAnchorCreateCompletionBD *") XrSpatialAnchorCreateCompletionBD completion) {
         return nxrCreateSpatialAnchorCompleteBD(provider, future, completion.address());
     }
 
@@ -78,17 +87,15 @@ public class BDSpatialAnchor {
 
     /** {@code XrResult xrPersistSpatialAnchorAsyncBD(XrSenseDataProviderBD provider, XrSpatialAnchorPersistInfoBD const * info, XrFutureEXT * future)} */
     public static int nxrPersistSpatialAnchorAsyncBD(XrSenseDataProviderBD provider, long info, long future) {
-        long __functionAddress = provider.getCapabilities().xrPersistSpatialAnchorAsyncBD;
+        var __functionAddress = provider.capabilities().xrPersistSpatialAnchorAsyncBD;
         if (CHECKS) {
-            check(__functionAddress);
             XrSpatialAnchorPersistInfoBD.validate(info);
         }
-        return callPPPI(provider.address(), info, future, __functionAddress);
+        return $.PersistSpatialAnchorAsyncBD(__functionAddress, provider.address(), info, future);
     }
 
     /** {@code XrResult xrPersistSpatialAnchorAsyncBD(XrSenseDataProviderBD provider, XrSpatialAnchorPersistInfoBD const * info, XrFutureEXT * future)} */
-    @NativeType("XrResult")
-    public static int xrPersistSpatialAnchorAsyncBD(XrSenseDataProviderBD provider, @NativeType("XrSpatialAnchorPersistInfoBD const *") XrSpatialAnchorPersistInfoBD info, @NativeType("XrFutureEXT *") LongBuffer future) {
+    public static @NativeType("XrResult") int xrPersistSpatialAnchorAsyncBD(XrSenseDataProviderBD provider, @NativeType("XrSpatialAnchorPersistInfoBD const *") XrSpatialAnchorPersistInfoBD info, @NativeType("XrFutureEXT *") LongBuffer future) {
         if (CHECKS) {
             check(future, 1);
         }
@@ -99,16 +106,12 @@ public class BDSpatialAnchor {
 
     /** {@code XrResult xrPersistSpatialAnchorCompleteBD(XrSenseDataProviderBD provider, XrFutureEXT future, XrFutureCompletionEXT * completion)} */
     public static int nxrPersistSpatialAnchorCompleteBD(XrSenseDataProviderBD provider, long future, long completion) {
-        long __functionAddress = provider.getCapabilities().xrPersistSpatialAnchorCompleteBD;
-        if (CHECKS) {
-            check(__functionAddress);
-        }
-        return callPJPI(provider.address(), future, completion, __functionAddress);
+        var __functionAddress = provider.capabilities().xrPersistSpatialAnchorCompleteBD;
+        return $.PersistSpatialAnchorCompleteBD(__functionAddress, provider.address(), future, completion);
     }
 
     /** {@code XrResult xrPersistSpatialAnchorCompleteBD(XrSenseDataProviderBD provider, XrFutureEXT future, XrFutureCompletionEXT * completion)} */
-    @NativeType("XrResult")
-    public static int xrPersistSpatialAnchorCompleteBD(XrSenseDataProviderBD provider, @NativeType("XrFutureEXT") long future, @NativeType("XrFutureCompletionEXT *") XrFutureCompletionEXT completion) {
+    public static @NativeType("XrResult") int xrPersistSpatialAnchorCompleteBD(XrSenseDataProviderBD provider, @NativeType("XrFutureEXT") long future, @NativeType("XrFutureCompletionEXT *") XrFutureCompletionEXT completion) {
         return nxrPersistSpatialAnchorCompleteBD(provider, future, completion.address());
     }
 
@@ -116,17 +119,15 @@ public class BDSpatialAnchor {
 
     /** {@code XrResult xrUnpersistSpatialAnchorAsyncBD(XrSenseDataProviderBD provider, XrSpatialAnchorUnpersistInfoBD const * info, XrFutureEXT * future)} */
     public static int nxrUnpersistSpatialAnchorAsyncBD(XrSenseDataProviderBD provider, long info, long future) {
-        long __functionAddress = provider.getCapabilities().xrUnpersistSpatialAnchorAsyncBD;
+        var __functionAddress = provider.capabilities().xrUnpersistSpatialAnchorAsyncBD;
         if (CHECKS) {
-            check(__functionAddress);
             XrSpatialAnchorUnpersistInfoBD.validate(info);
         }
-        return callPPPI(provider.address(), info, future, __functionAddress);
+        return $.UnpersistSpatialAnchorAsyncBD(__functionAddress, provider.address(), info, future);
     }
 
     /** {@code XrResult xrUnpersistSpatialAnchorAsyncBD(XrSenseDataProviderBD provider, XrSpatialAnchorUnpersistInfoBD const * info, XrFutureEXT * future)} */
-    @NativeType("XrResult")
-    public static int xrUnpersistSpatialAnchorAsyncBD(XrSenseDataProviderBD provider, @NativeType("XrSpatialAnchorUnpersistInfoBD const *") XrSpatialAnchorUnpersistInfoBD info, @NativeType("XrFutureEXT *") LongBuffer future) {
+    public static @NativeType("XrResult") int xrUnpersistSpatialAnchorAsyncBD(XrSenseDataProviderBD provider, @NativeType("XrSpatialAnchorUnpersistInfoBD const *") XrSpatialAnchorUnpersistInfoBD info, @NativeType("XrFutureEXT *") LongBuffer future) {
         if (CHECKS) {
             check(future, 1);
         }
@@ -137,16 +138,12 @@ public class BDSpatialAnchor {
 
     /** {@code XrResult xrUnpersistSpatialAnchorCompleteBD(XrSenseDataProviderBD provider, XrFutureEXT future, XrFutureCompletionEXT * completion)} */
     public static int nxrUnpersistSpatialAnchorCompleteBD(XrSenseDataProviderBD provider, long future, long completion) {
-        long __functionAddress = provider.getCapabilities().xrUnpersistSpatialAnchorCompleteBD;
-        if (CHECKS) {
-            check(__functionAddress);
-        }
-        return callPJPI(provider.address(), future, completion, __functionAddress);
+        var __functionAddress = provider.capabilities().xrUnpersistSpatialAnchorCompleteBD;
+        return $.UnpersistSpatialAnchorCompleteBD(__functionAddress, provider.address(), future, completion);
     }
 
     /** {@code XrResult xrUnpersistSpatialAnchorCompleteBD(XrSenseDataProviderBD provider, XrFutureEXT future, XrFutureCompletionEXT * completion)} */
-    @NativeType("XrResult")
-    public static int xrUnpersistSpatialAnchorCompleteBD(XrSenseDataProviderBD provider, @NativeType("XrFutureEXT") long future, @NativeType("XrFutureCompletionEXT *") XrFutureCompletionEXT completion) {
+    public static @NativeType("XrResult") int xrUnpersistSpatialAnchorCompleteBD(XrSenseDataProviderBD provider, @NativeType("XrFutureEXT") long future, @NativeType("XrFutureCompletionEXT *") XrFutureCompletionEXT completion) {
         return nxrUnpersistSpatialAnchorCompleteBD(provider, future, completion.address());
     }
 

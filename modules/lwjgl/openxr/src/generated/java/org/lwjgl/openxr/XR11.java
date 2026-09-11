@@ -5,14 +5,24 @@
  */
 package org.lwjgl.openxr;
 
-import org.lwjgl.system.*;
+import java.lang.foreign.*;
 
-import static org.lwjgl.system.Checks.*;
-import static org.lwjgl.system.JNI.*;
+import org.lwjgl.system.*;
+import org.lwjgl.system.ffm.*;
 
 import static org.lwjgl.openxr.XR10.*;
+import static org.lwjgl.system.Checks.*;
+import static org.lwjgl.system.ffm.FFM.*;
 
-public class XR11 {
+public class XR11 extends XR10 {
+
+    public static final Binding $ = ffmGenerate(Binding.class, XR.LIBRARY_CONFIG);
+
+    @FFMFunctionAddress
+    @FFMPrefix("xr")
+    public interface Binding {
+        int LocateSpaces(MemorySegment __functionAddress, @FFMPointer long session, @FFMPointer long locateInfo, @FFMPointer long spaceLocations);
+    }
 
     public static final int
         XR_ERROR_PERMISSION_INSUFFICIENT          = -1000710000,
@@ -39,17 +49,15 @@ public class XR11 {
 
     /** {@code XrResult xrLocateSpaces(XrSession session, XrSpacesLocateInfo const * locateInfo, XrSpaceLocations * spaceLocations)} */
     public static int nxrLocateSpaces(XrSession session, long locateInfo, long spaceLocations) {
-        long __functionAddress = session.getCapabilities().xrLocateSpaces;
+        var __functionAddress = session.capabilities().xrLocateSpaces;
         if (CHECKS) {
-            check(__functionAddress);
             XrSpacesLocateInfo.validate(locateInfo);
         }
-        return callPPPI(session.address(), locateInfo, spaceLocations, __functionAddress);
+        return $.LocateSpaces(__functionAddress, session.address(), locateInfo, spaceLocations);
     }
 
     /** {@code XrResult xrLocateSpaces(XrSession session, XrSpacesLocateInfo const * locateInfo, XrSpaceLocations * spaceLocations)} */
-    @NativeType("XrResult")
-    public static int xrLocateSpaces(XrSession session, @NativeType("XrSpacesLocateInfo const *") XrSpacesLocateInfo locateInfo, @NativeType("XrSpaceLocations *") XrSpaceLocations spaceLocations) {
+    public static @NativeType("XrResult") int xrLocateSpaces(XrSession session, @NativeType("XrSpacesLocateInfo const *") XrSpacesLocateInfo locateInfo, @NativeType("XrSpaceLocations *") XrSpaceLocations spaceLocations) {
         return nxrLocateSpaces(session, locateInfo.address(), spaceLocations.address());
     }
 

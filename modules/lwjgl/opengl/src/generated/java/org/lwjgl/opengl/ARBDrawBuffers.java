@@ -9,8 +9,6 @@ import java.nio.*;
 
 import org.lwjgl.system.*;
 
-import static org.lwjgl.system.Checks.*;
-import static org.lwjgl.system.JNI.*;
 import static org.lwjgl.system.MemoryUtil.*;
 
 public class ARBDrawBuffers {
@@ -48,15 +46,6 @@ public class ARBDrawBuffers {
     /** {@code void glDrawBuffersARB(GLsizei n, GLenum const * bufs)} */
     public static void glDrawBuffersARB(@NativeType("GLenum const *") IntBuffer bufs) {
         nglDrawBuffersARB(bufs.remaining(), memAddress(bufs));
-    }
-
-    /** {@code void glDrawBuffersARB(GLsizei n, GLenum const * bufs)} */
-    public static void glDrawBuffersARB(@NativeType("GLenum const *") int[] bufs) {
-        long __functionAddress = GL.getICD().glDrawBuffersARB;
-        if (CHECKS) {
-            check(__functionAddress);
-        }
-        callPV(bufs.length, bufs, __functionAddress);
     }
 
 }

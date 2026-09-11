@@ -10,139 +10,134 @@ import org.jspecify.annotations.*;
 import java.nio.*;
 
 import org.lwjgl.*;
-
 import org.lwjgl.system.*;
+import org.lwjgl.system.ffm.*;
 
-import static org.lwjgl.system.APIUtil.*;
 import static org.lwjgl.system.Checks.*;
-import static org.lwjgl.system.JNI.*;
 import static org.lwjgl.system.MemoryStack.*;
 import static org.lwjgl.system.MemoryUtil.*;
+import static org.lwjgl.system.ffm.FFM.*;
 
 public class SDLVideo {
 
-    /** Contains the function pointers loaded from {@code SDL.getLibrary()}. */
-    public static final class Functions {
+    public static final Binding $ = ffmGenerate(Binding.class, SDL.LIBRARY_CONFIG);
 
-        private Functions() {}
-
-        /** Function address. */
-        public static final long
-            GetNumVideoDrivers              = apiGetFunctionAddress(SDL.getLibrary(), "SDL_GetNumVideoDrivers"),
-            GetVideoDriver                  = apiGetFunctionAddress(SDL.getLibrary(), "SDL_GetVideoDriver"),
-            GetCurrentVideoDriver           = apiGetFunctionAddress(SDL.getLibrary(), "SDL_GetCurrentVideoDriver"),
-            GetSystemTheme                  = apiGetFunctionAddress(SDL.getLibrary(), "SDL_GetSystemTheme"),
-            GetDisplays                     = apiGetFunctionAddress(SDL.getLibrary(), "SDL_GetDisplays"),
-            GetPrimaryDisplay               = apiGetFunctionAddress(SDL.getLibrary(), "SDL_GetPrimaryDisplay"),
-            GetDisplayProperties            = apiGetFunctionAddress(SDL.getLibrary(), "SDL_GetDisplayProperties"),
-            GetDisplayName                  = apiGetFunctionAddress(SDL.getLibrary(), "SDL_GetDisplayName"),
-            GetDisplayBounds                = apiGetFunctionAddress(SDL.getLibrary(), "SDL_GetDisplayBounds"),
-            GetDisplayUsableBounds          = apiGetFunctionAddress(SDL.getLibrary(), "SDL_GetDisplayUsableBounds"),
-            GetNaturalDisplayOrientation    = apiGetFunctionAddress(SDL.getLibrary(), "SDL_GetNaturalDisplayOrientation"),
-            GetCurrentDisplayOrientation    = apiGetFunctionAddress(SDL.getLibrary(), "SDL_GetCurrentDisplayOrientation"),
-            GetDisplayContentScale          = apiGetFunctionAddress(SDL.getLibrary(), "SDL_GetDisplayContentScale"),
-            GetFullscreenDisplayModes       = apiGetFunctionAddress(SDL.getLibrary(), "SDL_GetFullscreenDisplayModes"),
-            GetClosestFullscreenDisplayMode = apiGetFunctionAddress(SDL.getLibrary(), "SDL_GetClosestFullscreenDisplayMode"),
-            GetDesktopDisplayMode           = apiGetFunctionAddress(SDL.getLibrary(), "SDL_GetDesktopDisplayMode"),
-            GetCurrentDisplayMode           = apiGetFunctionAddress(SDL.getLibrary(), "SDL_GetCurrentDisplayMode"),
-            GetDisplayForPoint              = apiGetFunctionAddress(SDL.getLibrary(), "SDL_GetDisplayForPoint"),
-            GetDisplayForRect               = apiGetFunctionAddress(SDL.getLibrary(), "SDL_GetDisplayForRect"),
-            GetDisplayForWindow             = apiGetFunctionAddress(SDL.getLibrary(), "SDL_GetDisplayForWindow"),
-            GetWindowPixelDensity           = apiGetFunctionAddress(SDL.getLibrary(), "SDL_GetWindowPixelDensity"),
-            GetWindowDisplayScale           = apiGetFunctionAddress(SDL.getLibrary(), "SDL_GetWindowDisplayScale"),
-            SetWindowFullscreenMode         = apiGetFunctionAddress(SDL.getLibrary(), "SDL_SetWindowFullscreenMode"),
-            GetWindowFullscreenMode         = apiGetFunctionAddress(SDL.getLibrary(), "SDL_GetWindowFullscreenMode"),
-            GetWindowICCProfile             = apiGetFunctionAddress(SDL.getLibrary(), "SDL_GetWindowICCProfile"),
-            GetWindowPixelFormat            = apiGetFunctionAddress(SDL.getLibrary(), "SDL_GetWindowPixelFormat"),
-            GetWindows                      = apiGetFunctionAddress(SDL.getLibrary(), "SDL_GetWindows"),
-            CreateWindow                    = apiGetFunctionAddress(SDL.getLibrary(), "SDL_CreateWindow"),
-            CreatePopupWindow               = apiGetFunctionAddress(SDL.getLibrary(), "SDL_CreatePopupWindow"),
-            CreateWindowWithProperties      = apiGetFunctionAddress(SDL.getLibrary(), "SDL_CreateWindowWithProperties"),
-            GetWindowID                     = apiGetFunctionAddress(SDL.getLibrary(), "SDL_GetWindowID"),
-            GetWindowFromID                 = apiGetFunctionAddress(SDL.getLibrary(), "SDL_GetWindowFromID"),
-            GetWindowParent                 = apiGetFunctionAddress(SDL.getLibrary(), "SDL_GetWindowParent"),
-            GetWindowProperties             = apiGetFunctionAddress(SDL.getLibrary(), "SDL_GetWindowProperties"),
-            GetWindowFlags                  = apiGetFunctionAddress(SDL.getLibrary(), "SDL_GetWindowFlags"),
-            SetWindowTitle                  = apiGetFunctionAddress(SDL.getLibrary(), "SDL_SetWindowTitle"),
-            GetWindowTitle                  = apiGetFunctionAddress(SDL.getLibrary(), "SDL_GetWindowTitle"),
-            SetWindowIcon                   = apiGetFunctionAddress(SDL.getLibrary(), "SDL_SetWindowIcon"),
-            SetWindowPosition               = apiGetFunctionAddress(SDL.getLibrary(), "SDL_SetWindowPosition"),
-            GetWindowPosition               = apiGetFunctionAddress(SDL.getLibrary(), "SDL_GetWindowPosition"),
-            SetWindowSize                   = apiGetFunctionAddress(SDL.getLibrary(), "SDL_SetWindowSize"),
-            GetWindowSize                   = apiGetFunctionAddress(SDL.getLibrary(), "SDL_GetWindowSize"),
-            GetWindowSafeArea               = apiGetFunctionAddress(SDL.getLibrary(), "SDL_GetWindowSafeArea"),
-            SetWindowAspectRatio            = apiGetFunctionAddress(SDL.getLibrary(), "SDL_SetWindowAspectRatio"),
-            GetWindowAspectRatio            = apiGetFunctionAddress(SDL.getLibrary(), "SDL_GetWindowAspectRatio"),
-            GetWindowBordersSize            = apiGetFunctionAddress(SDL.getLibrary(), "SDL_GetWindowBordersSize"),
-            GetWindowSizeInPixels           = apiGetFunctionAddress(SDL.getLibrary(), "SDL_GetWindowSizeInPixels"),
-            SetWindowMinimumSize            = apiGetFunctionAddress(SDL.getLibrary(), "SDL_SetWindowMinimumSize"),
-            GetWindowMinimumSize            = apiGetFunctionAddress(SDL.getLibrary(), "SDL_GetWindowMinimumSize"),
-            SetWindowMaximumSize            = apiGetFunctionAddress(SDL.getLibrary(), "SDL_SetWindowMaximumSize"),
-            GetWindowMaximumSize            = apiGetFunctionAddress(SDL.getLibrary(), "SDL_GetWindowMaximumSize"),
-            SetWindowBordered               = apiGetFunctionAddress(SDL.getLibrary(), "SDL_SetWindowBordered"),
-            SetWindowResizable              = apiGetFunctionAddress(SDL.getLibrary(), "SDL_SetWindowResizable"),
-            SetWindowAlwaysOnTop            = apiGetFunctionAddress(SDL.getLibrary(), "SDL_SetWindowAlwaysOnTop"),
-            SetWindowFillDocument           = apiGetFunctionAddress(SDL.getLibrary(), "SDL_SetWindowFillDocument"),
-            ShowWindow                      = apiGetFunctionAddress(SDL.getLibrary(), "SDL_ShowWindow"),
-            HideWindow                      = apiGetFunctionAddress(SDL.getLibrary(), "SDL_HideWindow"),
-            RaiseWindow                     = apiGetFunctionAddress(SDL.getLibrary(), "SDL_RaiseWindow"),
-            MaximizeWindow                  = apiGetFunctionAddress(SDL.getLibrary(), "SDL_MaximizeWindow"),
-            MinimizeWindow                  = apiGetFunctionAddress(SDL.getLibrary(), "SDL_MinimizeWindow"),
-            RestoreWindow                   = apiGetFunctionAddress(SDL.getLibrary(), "SDL_RestoreWindow"),
-            SetWindowFullscreen             = apiGetFunctionAddress(SDL.getLibrary(), "SDL_SetWindowFullscreen"),
-            SyncWindow                      = apiGetFunctionAddress(SDL.getLibrary(), "SDL_SyncWindow"),
-            WindowHasSurface                = apiGetFunctionAddress(SDL.getLibrary(), "SDL_WindowHasSurface"),
-            GetWindowSurface                = apiGetFunctionAddress(SDL.getLibrary(), "SDL_GetWindowSurface"),
-            SetWindowSurfaceVSync           = apiGetFunctionAddress(SDL.getLibrary(), "SDL_SetWindowSurfaceVSync"),
-            GetWindowSurfaceVSync           = apiGetFunctionAddress(SDL.getLibrary(), "SDL_GetWindowSurfaceVSync"),
-            UpdateWindowSurface             = apiGetFunctionAddress(SDL.getLibrary(), "SDL_UpdateWindowSurface"),
-            UpdateWindowSurfaceRects        = apiGetFunctionAddress(SDL.getLibrary(), "SDL_UpdateWindowSurfaceRects"),
-            DestroyWindowSurface            = apiGetFunctionAddress(SDL.getLibrary(), "SDL_DestroyWindowSurface"),
-            SetWindowKeyboardGrab           = apiGetFunctionAddress(SDL.getLibrary(), "SDL_SetWindowKeyboardGrab"),
-            SetWindowMouseGrab              = apiGetFunctionAddress(SDL.getLibrary(), "SDL_SetWindowMouseGrab"),
-            GetWindowKeyboardGrab           = apiGetFunctionAddress(SDL.getLibrary(), "SDL_GetWindowKeyboardGrab"),
-            GetWindowMouseGrab              = apiGetFunctionAddress(SDL.getLibrary(), "SDL_GetWindowMouseGrab"),
-            GetGrabbedWindow                = apiGetFunctionAddress(SDL.getLibrary(), "SDL_GetGrabbedWindow"),
-            SetWindowMouseRect              = apiGetFunctionAddress(SDL.getLibrary(), "SDL_SetWindowMouseRect"),
-            GetWindowMouseRect              = apiGetFunctionAddress(SDL.getLibrary(), "SDL_GetWindowMouseRect"),
-            SetWindowOpacity                = apiGetFunctionAddress(SDL.getLibrary(), "SDL_SetWindowOpacity"),
-            GetWindowOpacity                = apiGetFunctionAddress(SDL.getLibrary(), "SDL_GetWindowOpacity"),
-            SetWindowParent                 = apiGetFunctionAddress(SDL.getLibrary(), "SDL_SetWindowParent"),
-            SetWindowModal                  = apiGetFunctionAddress(SDL.getLibrary(), "SDL_SetWindowModal"),
-            SetWindowFocusable              = apiGetFunctionAddress(SDL.getLibrary(), "SDL_SetWindowFocusable"),
-            ShowWindowSystemMenu            = apiGetFunctionAddress(SDL.getLibrary(), "SDL_ShowWindowSystemMenu"),
-            SetWindowHitTest                = apiGetFunctionAddress(SDL.getLibrary(), "SDL_SetWindowHitTest"),
-            SetWindowShape                  = apiGetFunctionAddress(SDL.getLibrary(), "SDL_SetWindowShape"),
-            FlashWindow                     = apiGetFunctionAddress(SDL.getLibrary(), "SDL_FlashWindow"),
-            SetWindowProgressState          = apiGetFunctionAddress(SDL.getLibrary(), "SDL_SetWindowProgressState"),
-            GetWindowProgressState          = apiGetFunctionAddress(SDL.getLibrary(), "SDL_GetWindowProgressState"),
-            SetWindowProgressValue          = apiGetFunctionAddress(SDL.getLibrary(), "SDL_SetWindowProgressValue"),
-            GetWindowProgressValue          = apiGetFunctionAddress(SDL.getLibrary(), "SDL_GetWindowProgressValue"),
-            DestroyWindow                   = apiGetFunctionAddress(SDL.getLibrary(), "SDL_DestroyWindow"),
-            ScreenSaverEnabled              = apiGetFunctionAddress(SDL.getLibrary(), "SDL_ScreenSaverEnabled"),
-            EnableScreenSaver               = apiGetFunctionAddress(SDL.getLibrary(), "SDL_EnableScreenSaver"),
-            DisableScreenSaver              = apiGetFunctionAddress(SDL.getLibrary(), "SDL_DisableScreenSaver"),
-            GL_LoadLibrary                  = apiGetFunctionAddress(SDL.getLibrary(), "SDL_GL_LoadLibrary"),
-            GL_GetProcAddress               = apiGetFunctionAddress(SDL.getLibrary(), "SDL_GL_GetProcAddress"),
-            EGL_GetProcAddress              = apiGetFunctionAddress(SDL.getLibrary(), "SDL_EGL_GetProcAddress"),
-            GL_UnloadLibrary                = apiGetFunctionAddress(SDL.getLibrary(), "SDL_GL_UnloadLibrary"),
-            GL_ExtensionSupported           = apiGetFunctionAddress(SDL.getLibrary(), "SDL_GL_ExtensionSupported"),
-            GL_ResetAttributes              = apiGetFunctionAddress(SDL.getLibrary(), "SDL_GL_ResetAttributes"),
-            GL_SetAttribute                 = apiGetFunctionAddress(SDL.getLibrary(), "SDL_GL_SetAttribute"),
-            GL_GetAttribute                 = apiGetFunctionAddress(SDL.getLibrary(), "SDL_GL_GetAttribute"),
-            GL_CreateContext                = apiGetFunctionAddress(SDL.getLibrary(), "SDL_GL_CreateContext"),
-            GL_MakeCurrent                  = apiGetFunctionAddress(SDL.getLibrary(), "SDL_GL_MakeCurrent"),
-            GL_GetCurrentWindow             = apiGetFunctionAddress(SDL.getLibrary(), "SDL_GL_GetCurrentWindow"),
-            GL_GetCurrentContext            = apiGetFunctionAddress(SDL.getLibrary(), "SDL_GL_GetCurrentContext"),
-            EGL_GetCurrentDisplay           = apiGetFunctionAddress(SDL.getLibrary(), "SDL_EGL_GetCurrentDisplay"),
-            EGL_GetCurrentConfig            = apiGetFunctionAddress(SDL.getLibrary(), "SDL_EGL_GetCurrentConfig"),
-            EGL_GetWindowSurface            = apiGetFunctionAddress(SDL.getLibrary(), "SDL_EGL_GetWindowSurface"),
-            EGL_SetAttributeCallbacks       = apiGetFunctionAddress(SDL.getLibrary(), "SDL_EGL_SetAttributeCallbacks"),
-            GL_SetSwapInterval              = apiGetFunctionAddress(SDL.getLibrary(), "SDL_GL_SetSwapInterval"),
-            GL_GetSwapInterval              = apiGetFunctionAddress(SDL.getLibrary(), "SDL_GL_GetSwapInterval"),
-            GL_SwapWindow                   = apiGetFunctionAddress(SDL.getLibrary(), "SDL_GL_SwapWindow"),
-            GL_DestroyContext               = apiGetFunctionAddress(SDL.getLibrary(), "SDL_GL_DestroyContext");
-
+    @FFMPrefix("SDL_")
+    public interface Binding {
+        int GetNumVideoDrivers();
+        @FFMPointer long GetVideoDriver(int index);
+        @FFMPointer long GetCurrentVideoDriver();
+        int GetSystemTheme();
+        @FFMPointer long GetDisplays(@FFMPointer long count);
+        int GetPrimaryDisplay();
+        int GetDisplayProperties(@FFMUnsigned int displayID);
+        @FFMPointer long GetDisplayName(@FFMUnsigned int displayID);
+        boolean GetDisplayBounds(@FFMUnsigned int displayID, @FFMPointer long rect);
+        boolean GetDisplayUsableBounds(@FFMUnsigned int displayID, @FFMPointer long rect);
+        int GetNaturalDisplayOrientation(@FFMUnsigned int displayID);
+        int GetCurrentDisplayOrientation(@FFMUnsigned int displayID);
+        float GetDisplayContentScale(@FFMUnsigned int displayID);
+        @FFMPointer long GetFullscreenDisplayModes(@FFMUnsigned int displayID, @FFMPointer long count);
+        boolean GetClosestFullscreenDisplayMode(@FFMUnsigned int displayID, int w, int h, float refresh_rate, boolean include_high_density_modes, @FFMPointer long closest);
+        @FFMPointer long GetDesktopDisplayMode(@FFMUnsigned int displayID);
+        @FFMPointer long GetCurrentDisplayMode(@FFMUnsigned int displayID);
+        int GetDisplayForPoint(@FFMPointer long point);
+        int GetDisplayForRect(@FFMPointer long rect);
+        int GetDisplayForWindow(@FFMPointer long window);
+        float GetWindowPixelDensity(@FFMPointer long window);
+        float GetWindowDisplayScale(@FFMPointer long window);
+        boolean SetWindowFullscreenMode(@FFMPointer long window, @FFMNullable @FFMPointer long mode);
+        @FFMPointer long GetWindowFullscreenMode(@FFMPointer long window);
+        @FFMPointer long GetWindowICCProfile(@FFMPointer long window, @FFMPointer long size);
+        int GetWindowPixelFormat(@FFMPointer long window);
+        @FFMPointer long GetWindows(@FFMPointer long count);
+        @FFMPointer long CreateWindow(@FFMNullable @FFMPointer long title, int w, int h, long flags);
+        @FFMPointer long CreatePopupWindow(@FFMPointer long parent, int offset_x, int offset_y, int w, int h, long flags);
+        @FFMPointer long CreateWindowWithProperties(@FFMUnsigned int props);
+        int GetWindowID(@FFMPointer long window);
+        @FFMPointer long GetWindowFromID(@FFMUnsigned int id);
+        @FFMPointer long GetWindowParent(@FFMPointer long window);
+        int GetWindowProperties(@FFMPointer long window);
+        long GetWindowFlags(@FFMPointer long window);
+        boolean SetWindowTitle(@FFMPointer long window, @FFMNullable @FFMPointer long title);
+        @FFMPointer long GetWindowTitle(@FFMPointer long window);
+        boolean SetWindowIcon(@FFMPointer long window, @FFMPointer long icon);
+        boolean SetWindowPosition(@FFMPointer long window, int x, int y);
+        boolean GetWindowPosition(@FFMPointer long window, @FFMNullable @FFMPointer long x, @FFMNullable @FFMPointer long y);
+        boolean SetWindowSize(@FFMPointer long window, int w, int h);
+        boolean GetWindowSize(@FFMPointer long window, @FFMNullable @FFMPointer long w, @FFMNullable @FFMPointer long h);
+        boolean GetWindowSafeArea(@FFMPointer long window, @FFMPointer long rect);
+        boolean SetWindowAspectRatio(@FFMPointer long window, float min_aspect, float max_aspect);
+        boolean GetWindowAspectRatio(@FFMPointer long window, @FFMNullable @FFMPointer long min_aspect, @FFMNullable @FFMPointer long max_aspect);
+        boolean GetWindowBordersSize(@FFMPointer long window, @FFMNullable @FFMPointer long top, @FFMNullable @FFMPointer long left, @FFMNullable @FFMPointer long bottom, @FFMNullable @FFMPointer long right);
+        boolean GetWindowSizeInPixels(@FFMPointer long window, @FFMNullable @FFMPointer long w, @FFMNullable @FFMPointer long h);
+        boolean SetWindowMinimumSize(@FFMPointer long window, int min_w, int min_h);
+        boolean GetWindowMinimumSize(@FFMPointer long window, @FFMNullable @FFMPointer long w, @FFMNullable @FFMPointer long h);
+        boolean SetWindowMaximumSize(@FFMPointer long window, int max_w, int max_h);
+        boolean GetWindowMaximumSize(@FFMPointer long window, @FFMNullable @FFMPointer long w, @FFMNullable @FFMPointer long h);
+        boolean SetWindowBordered(@FFMPointer long window, boolean bordered);
+        boolean SetWindowResizable(@FFMPointer long window, boolean resizable);
+        boolean SetWindowAlwaysOnTop(@FFMPointer long window, boolean on_top);
+        boolean SetWindowFillDocument(@FFMPointer long window, boolean fill);
+        boolean ShowWindow(@FFMPointer long window);
+        boolean HideWindow(@FFMPointer long window);
+        boolean RaiseWindow(@FFMPointer long window);
+        boolean MaximizeWindow(@FFMPointer long window);
+        boolean MinimizeWindow(@FFMPointer long window);
+        boolean RestoreWindow(@FFMPointer long window);
+        boolean SetWindowFullscreen(@FFMPointer long window, boolean fullscreen);
+        boolean SyncWindow(@FFMPointer long window);
+        boolean WindowHasSurface(@FFMPointer long window);
+        @FFMPointer long GetWindowSurface(@FFMPointer long window);
+        boolean SetWindowSurfaceVSync(@FFMPointer long window, int vsync);
+        boolean GetWindowSurfaceVSync(@FFMPointer long window, @FFMPointer long vsync);
+        boolean UpdateWindowSurface(@FFMPointer long window);
+        boolean UpdateWindowSurfaceRects(@FFMPointer long window, @FFMPointer long rects, int numrects);
+        boolean DestroyWindowSurface(@FFMPointer long window);
+        boolean SetWindowKeyboardGrab(@FFMPointer long window, boolean grabbed);
+        boolean SetWindowMouseGrab(@FFMPointer long window, boolean grabbed);
+        boolean GetWindowKeyboardGrab(@FFMPointer long window);
+        boolean GetWindowMouseGrab(@FFMPointer long window);
+        @FFMPointer long GetGrabbedWindow();
+        boolean SetWindowMouseRect(@FFMPointer long window, @FFMPointer long rect);
+        @FFMPointer long GetWindowMouseRect(@FFMPointer long window);
+        boolean SetWindowOpacity(@FFMPointer long window, float opacity);
+        float GetWindowOpacity(@FFMPointer long window);
+        boolean SetWindowParent(@FFMPointer long window, @FFMNullable @FFMPointer long parent);
+        boolean SetWindowModal(@FFMPointer long window, boolean modal);
+        boolean SetWindowFocusable(@FFMPointer long window, boolean focusable);
+        boolean ShowWindowSystemMenu(@FFMPointer long window, int x, int y);
+        boolean SetWindowHitTest(@FFMPointer long window, @FFMNullable @FFMPointer long callback, @FFMNullable @FFMPointer long callback_data);
+        boolean SetWindowShape(@FFMPointer long window, @FFMNullable @FFMPointer long shape);
+        boolean FlashWindow(@FFMPointer long window, @FFMUnsigned int operation);
+        boolean SetWindowProgressState(@FFMPointer long window, int state);
+        int GetWindowProgressState(@FFMPointer long window);
+        boolean SetWindowProgressValue(@FFMPointer long window, float value);
+        float GetWindowProgressValue(@FFMPointer long window);
+        void DestroyWindow(@FFMPointer long window);
+        boolean ScreenSaverEnabled();
+        boolean EnableScreenSaver();
+        boolean DisableScreenSaver();
+        boolean GL_LoadLibrary(@FFMNullable @FFMPointer long path);
+        @FFMPointer long GL_GetProcAddress(@FFMPointer long proc);
+        @FFMPointer long EGL_GetProcAddress(@FFMPointer long proc);
+        void GL_UnloadLibrary();
+        boolean GL_ExtensionSupported(@FFMPointer long extension);
+        void GL_ResetAttributes();
+        boolean GL_SetAttribute(@FFMUnsigned int attr, int value);
+        boolean GL_GetAttribute(@FFMUnsigned int attr, @FFMPointer long value);
+        @FFMPointer long GL_CreateContext(@FFMPointer long window);
+        boolean GL_MakeCurrent(@FFMNullable @FFMPointer long window, @FFMNullable @FFMPointer long context);
+        @FFMPointer long GL_GetCurrentWindow();
+        @FFMPointer long GL_GetCurrentContext();
+        @FFMPointer long EGL_GetCurrentDisplay();
+        @FFMPointer long EGL_GetCurrentConfig();
+        @FFMPointer long EGL_GetWindowSurface(@FFMPointer long window);
+        void EGL_SetAttributeCallbacks(@FFMNullable @FFMPointer long platformAttribCallback, @FFMNullable @FFMPointer long surfaceAttribCallback, @FFMNullable @FFMPointer long contextAttribCallback, @FFMNullable @FFMPointer long userdata);
+        boolean GL_SetSwapInterval(int interval);
+        boolean GL_GetSwapInterval(@FFMPointer long interval);
+        boolean GL_SwapWindow(@FFMPointer long window);
+        boolean GL_DestroyContext(@FFMPointer long context);
     }
 
     public static final String SDL_PROP_GLOBAL_VIDEO_WAYLAND_WL_DISPLAY_POINTER = "SDL.video.wayland.wl_display";
@@ -364,64 +359,41 @@ public class SDLVideo {
 
     /** {@code int SDL_GetNumVideoDrivers(void)} */
     public static int SDL_GetNumVideoDrivers() {
-        long __functionAddress = Functions.GetNumVideoDrivers;
-        return invokeI(__functionAddress);
+        return $.GetNumVideoDrivers();
     }
 
     // --- [ SDL_GetVideoDriver ] ---
 
     /** {@code char const * SDL_GetVideoDriver(int index)} */
-    public static long nSDL_GetVideoDriver(int index) {
-        long __functionAddress = Functions.GetVideoDriver;
-        return invokeP(index, __functionAddress);
-    }
-
-    /** {@code char const * SDL_GetVideoDriver(int index)} */
-    @NativeType("char const *")
-    public static @Nullable String SDL_GetVideoDriver(int index) {
-        long __result = nSDL_GetVideoDriver(index);
+    public static @Nullable @NativeType("char const *") String SDL_GetVideoDriver(int index) {
+        var __result = $.GetVideoDriver(index);
         return memASCIISafe(__result);
     }
 
     // --- [ SDL_GetCurrentVideoDriver ] ---
 
     /** {@code char const * SDL_GetCurrentVideoDriver(void)} */
-    public static long nSDL_GetCurrentVideoDriver() {
-        long __functionAddress = Functions.GetCurrentVideoDriver;
-        return invokeP(__functionAddress);
-    }
-
-    /** {@code char const * SDL_GetCurrentVideoDriver(void)} */
-    @NativeType("char const *")
-    public static @Nullable String SDL_GetCurrentVideoDriver() {
-        long __result = nSDL_GetCurrentVideoDriver();
+    public static @Nullable @NativeType("char const *") String SDL_GetCurrentVideoDriver() {
+        var __result = $.GetCurrentVideoDriver();
         return memASCIISafe(__result);
     }
 
     // --- [ SDL_GetSystemTheme ] ---
 
     /** {@code SDL_SystemTheme SDL_GetSystemTheme(void)} */
-    @NativeType("SDL_SystemTheme")
-    public static int SDL_GetSystemTheme() {
-        long __functionAddress = Functions.GetSystemTheme;
-        return invokeI(__functionAddress);
+    public static @NativeType("SDL_SystemTheme") int SDL_GetSystemTheme() {
+        return $.GetSystemTheme();
     }
 
     // --- [ SDL_GetDisplays ] ---
 
     /** {@code SDL_DisplayID * SDL_GetDisplays(int * count)} */
-    public static long nSDL_GetDisplays(long count) {
-        long __functionAddress = Functions.GetDisplays;
-        return invokePP(count, __functionAddress);
-    }
-
-    /** {@code SDL_DisplayID * SDL_GetDisplays(int * count)} */
-    @NativeType("SDL_DisplayID *")
-    public static @Nullable IntBuffer SDL_GetDisplays() {
-        MemoryStack stack = stackGet(); int stackPointer = stack.getPointer();
-        IntBuffer count = stack.callocInt(1);
+    public static @Nullable @NativeType("SDL_DisplayID *") IntBuffer SDL_GetDisplays() {
+        var stack = stackGet();
+        var stackPointer = stack.getPointer();
+        var count = stack.callocInt(1);
         try {
-            long __result = nSDL_GetDisplays(memAddress(count));
+            var __result = $.GetDisplays(memAddress(count));
             return memIntBufferSafe(__result, count.get(0));
         } finally {
             stack.setPointer(stackPointer);
@@ -431,105 +403,69 @@ public class SDLVideo {
     // --- [ SDL_GetPrimaryDisplay ] ---
 
     /** {@code SDL_DisplayID SDL_GetPrimaryDisplay(void)} */
-    @NativeType("SDL_DisplayID")
-    public static int SDL_GetPrimaryDisplay() {
-        long __functionAddress = Functions.GetPrimaryDisplay;
-        return invokeI(__functionAddress);
+    public static @NativeType("SDL_DisplayID") int SDL_GetPrimaryDisplay() {
+        return $.GetPrimaryDisplay();
     }
 
     // --- [ SDL_GetDisplayProperties ] ---
 
     /** {@code SDL_PropertiesID SDL_GetDisplayProperties(SDL_DisplayID displayID)} */
-    @NativeType("SDL_PropertiesID")
-    public static int SDL_GetDisplayProperties(@NativeType("SDL_DisplayID") int displayID) {
-        long __functionAddress = Functions.GetDisplayProperties;
-        return invokeI(displayID, __functionAddress);
+    public static @NativeType("SDL_PropertiesID") int SDL_GetDisplayProperties(@NativeType("SDL_DisplayID") int displayID) {
+        return $.GetDisplayProperties(displayID);
     }
 
     // --- [ SDL_GetDisplayName ] ---
 
     /** {@code char const * SDL_GetDisplayName(SDL_DisplayID displayID)} */
-    public static long nSDL_GetDisplayName(int displayID) {
-        long __functionAddress = Functions.GetDisplayName;
-        return invokeP(displayID, __functionAddress);
-    }
-
-    /** {@code char const * SDL_GetDisplayName(SDL_DisplayID displayID)} */
-    @NativeType("char const *")
-    public static @Nullable String SDL_GetDisplayName(@NativeType("SDL_DisplayID") int displayID) {
-        long __result = nSDL_GetDisplayName(displayID);
+    public static @Nullable @NativeType("char const *") String SDL_GetDisplayName(@NativeType("SDL_DisplayID") int displayID) {
+        var __result = $.GetDisplayName(displayID);
         return memUTF8Safe(__result);
     }
 
     // --- [ SDL_GetDisplayBounds ] ---
 
     /** {@code bool SDL_GetDisplayBounds(SDL_DisplayID displayID, SDL_Rect * rect)} */
-    public static boolean nSDL_GetDisplayBounds(int displayID, long rect) {
-        long __functionAddress = Functions.GetDisplayBounds;
-        return invokePZ(displayID, rect, __functionAddress);
-    }
-
-    /** {@code bool SDL_GetDisplayBounds(SDL_DisplayID displayID, SDL_Rect * rect)} */
-    @NativeType("bool")
-    public static boolean SDL_GetDisplayBounds(@NativeType("SDL_DisplayID") int displayID, @NativeType("SDL_Rect *") SDL_Rect rect) {
-        return nSDL_GetDisplayBounds(displayID, rect.address());
+    public static @NativeType("bool") boolean SDL_GetDisplayBounds(@NativeType("SDL_DisplayID") int displayID, @NativeType("SDL_Rect *") SDL_Rect rect) {
+        return $.GetDisplayBounds(displayID, rect.address());
     }
 
     // --- [ SDL_GetDisplayUsableBounds ] ---
 
     /** {@code bool SDL_GetDisplayUsableBounds(SDL_DisplayID displayID, SDL_Rect * rect)} */
-    public static boolean nSDL_GetDisplayUsableBounds(int displayID, long rect) {
-        long __functionAddress = Functions.GetDisplayUsableBounds;
-        return invokePZ(displayID, rect, __functionAddress);
-    }
-
-    /** {@code bool SDL_GetDisplayUsableBounds(SDL_DisplayID displayID, SDL_Rect * rect)} */
-    @NativeType("bool")
-    public static boolean SDL_GetDisplayUsableBounds(@NativeType("SDL_DisplayID") int displayID, @NativeType("SDL_Rect *") SDL_Rect rect) {
-        return nSDL_GetDisplayUsableBounds(displayID, rect.address());
+    public static @NativeType("bool") boolean SDL_GetDisplayUsableBounds(@NativeType("SDL_DisplayID") int displayID, @NativeType("SDL_Rect *") SDL_Rect rect) {
+        return $.GetDisplayUsableBounds(displayID, rect.address());
     }
 
     // --- [ SDL_GetNaturalDisplayOrientation ] ---
 
     /** {@code SDL_DisplayOrientation SDL_GetNaturalDisplayOrientation(SDL_DisplayID displayID)} */
-    @NativeType("SDL_DisplayOrientation")
-    public static int SDL_GetNaturalDisplayOrientation(@NativeType("SDL_DisplayID") int displayID) {
-        long __functionAddress = Functions.GetNaturalDisplayOrientation;
-        return invokeI(displayID, __functionAddress);
+    public static @NativeType("SDL_DisplayOrientation") int SDL_GetNaturalDisplayOrientation(@NativeType("SDL_DisplayID") int displayID) {
+        return $.GetNaturalDisplayOrientation(displayID);
     }
 
     // --- [ SDL_GetCurrentDisplayOrientation ] ---
 
     /** {@code SDL_DisplayOrientation SDL_GetCurrentDisplayOrientation(SDL_DisplayID displayID)} */
-    @NativeType("SDL_DisplayOrientation")
-    public static int SDL_GetCurrentDisplayOrientation(@NativeType("SDL_DisplayID") int displayID) {
-        long __functionAddress = Functions.GetCurrentDisplayOrientation;
-        return invokeI(displayID, __functionAddress);
+    public static @NativeType("SDL_DisplayOrientation") int SDL_GetCurrentDisplayOrientation(@NativeType("SDL_DisplayID") int displayID) {
+        return $.GetCurrentDisplayOrientation(displayID);
     }
 
     // --- [ SDL_GetDisplayContentScale ] ---
 
     /** {@code float SDL_GetDisplayContentScale(SDL_DisplayID displayID)} */
     public static float SDL_GetDisplayContentScale(@NativeType("SDL_DisplayID") int displayID) {
-        long __functionAddress = Functions.GetDisplayContentScale;
-        return invokeF(displayID, __functionAddress);
+        return $.GetDisplayContentScale(displayID);
     }
 
     // --- [ SDL_GetFullscreenDisplayModes ] ---
 
     /** {@code SDL_DisplayMode ** SDL_GetFullscreenDisplayModes(SDL_DisplayID displayID, int * count)} */
-    public static long nSDL_GetFullscreenDisplayModes(int displayID, long count) {
-        long __functionAddress = Functions.GetFullscreenDisplayModes;
-        return invokePP(displayID, count, __functionAddress);
-    }
-
-    /** {@code SDL_DisplayMode ** SDL_GetFullscreenDisplayModes(SDL_DisplayID displayID, int * count)} */
-    @NativeType("SDL_DisplayMode **")
-    public static @Nullable PointerBuffer SDL_GetFullscreenDisplayModes(@NativeType("SDL_DisplayID") int displayID) {
-        MemoryStack stack = stackGet(); int stackPointer = stack.getPointer();
-        IntBuffer count = stack.callocInt(1);
+    public static @Nullable @NativeType("SDL_DisplayMode **") PointerBuffer SDL_GetFullscreenDisplayModes(@NativeType("SDL_DisplayID") int displayID) {
+        var stack = stackGet();
+        var stackPointer = stack.getPointer();
+        var count = stack.callocInt(1);
         try {
-            long __result = nSDL_GetFullscreenDisplayModes(displayID, memAddress(count));
+            var __result = $.GetFullscreenDisplayModes(displayID, memAddress(count));
             return memPointerBufferSafe(__result, count.get(0));
         } finally {
             stack.setPointer(stackPointer);
@@ -539,162 +475,85 @@ public class SDLVideo {
     // --- [ SDL_GetClosestFullscreenDisplayMode ] ---
 
     /** {@code bool SDL_GetClosestFullscreenDisplayMode(SDL_DisplayID displayID, int w, int h, float refresh_rate, bool include_high_density_modes, SDL_DisplayMode * closest)} */
-    public static boolean nSDL_GetClosestFullscreenDisplayMode(int displayID, int w, int h, float refresh_rate, boolean include_high_density_modes, long closest) {
-        long __functionAddress = Functions.GetClosestFullscreenDisplayMode;
-        return invokePZ(displayID, w, h, refresh_rate, include_high_density_modes, closest, __functionAddress);
-    }
-
-    /** {@code bool SDL_GetClosestFullscreenDisplayMode(SDL_DisplayID displayID, int w, int h, float refresh_rate, bool include_high_density_modes, SDL_DisplayMode * closest)} */
-    @NativeType("bool")
-    public static boolean SDL_GetClosestFullscreenDisplayMode(@NativeType("SDL_DisplayID") int displayID, int w, int h, float refresh_rate, @NativeType("bool") boolean include_high_density_modes, @NativeType("SDL_DisplayMode *") SDL_DisplayMode closest) {
-        return nSDL_GetClosestFullscreenDisplayMode(displayID, w, h, refresh_rate, include_high_density_modes, closest.address());
+    public static @NativeType("bool") boolean SDL_GetClosestFullscreenDisplayMode(@NativeType("SDL_DisplayID") int displayID, int w, int h, float refresh_rate, @NativeType("bool") boolean include_high_density_modes, @NativeType("SDL_DisplayMode *") SDL_DisplayMode closest) {
+        return $.GetClosestFullscreenDisplayMode(displayID, w, h, refresh_rate, include_high_density_modes, closest.address());
     }
 
     // --- [ SDL_GetDesktopDisplayMode ] ---
 
     /** {@code SDL_DisplayMode const * SDL_GetDesktopDisplayMode(SDL_DisplayID displayID)} */
-    public static long nSDL_GetDesktopDisplayMode(int displayID) {
-        long __functionAddress = Functions.GetDesktopDisplayMode;
-        return invokeP(displayID, __functionAddress);
-    }
-
-    /** {@code SDL_DisplayMode const * SDL_GetDesktopDisplayMode(SDL_DisplayID displayID)} */
-    @NativeType("SDL_DisplayMode const *")
-    public static @Nullable SDL_DisplayMode SDL_GetDesktopDisplayMode(@NativeType("SDL_DisplayID") int displayID) {
-        long __result = nSDL_GetDesktopDisplayMode(displayID);
+    public static @Nullable @NativeType("SDL_DisplayMode const *") SDL_DisplayMode SDL_GetDesktopDisplayMode(@NativeType("SDL_DisplayID") int displayID) {
+        var __result = $.GetDesktopDisplayMode(displayID);
         return SDL_DisplayMode.createSafe(__result);
     }
 
     // --- [ SDL_GetCurrentDisplayMode ] ---
 
     /** {@code SDL_DisplayMode const * SDL_GetCurrentDisplayMode(SDL_DisplayID displayID)} */
-    public static long nSDL_GetCurrentDisplayMode(int displayID) {
-        long __functionAddress = Functions.GetCurrentDisplayMode;
-        return invokeP(displayID, __functionAddress);
-    }
-
-    /** {@code SDL_DisplayMode const * SDL_GetCurrentDisplayMode(SDL_DisplayID displayID)} */
-    @NativeType("SDL_DisplayMode const *")
-    public static @Nullable SDL_DisplayMode SDL_GetCurrentDisplayMode(@NativeType("SDL_DisplayID") int displayID) {
-        long __result = nSDL_GetCurrentDisplayMode(displayID);
+    public static @Nullable @NativeType("SDL_DisplayMode const *") SDL_DisplayMode SDL_GetCurrentDisplayMode(@NativeType("SDL_DisplayID") int displayID) {
+        var __result = $.GetCurrentDisplayMode(displayID);
         return SDL_DisplayMode.createSafe(__result);
     }
 
     // --- [ SDL_GetDisplayForPoint ] ---
 
     /** {@code SDL_DisplayID SDL_GetDisplayForPoint(SDL_Point const * point)} */
-    public static int nSDL_GetDisplayForPoint(long point) {
-        long __functionAddress = Functions.GetDisplayForPoint;
-        return invokePI(point, __functionAddress);
-    }
-
-    /** {@code SDL_DisplayID SDL_GetDisplayForPoint(SDL_Point const * point)} */
-    @NativeType("SDL_DisplayID")
-    public static int SDL_GetDisplayForPoint(@NativeType("SDL_Point const *") SDL_Point point) {
-        return nSDL_GetDisplayForPoint(point.address());
+    public static @NativeType("SDL_DisplayID") int SDL_GetDisplayForPoint(@NativeType("SDL_Point const *") SDL_Point point) {
+        return $.GetDisplayForPoint(point.address());
     }
 
     // --- [ SDL_GetDisplayForRect ] ---
 
     /** {@code SDL_DisplayID SDL_GetDisplayForRect(SDL_Rect const * rect)} */
-    public static int nSDL_GetDisplayForRect(long rect) {
-        long __functionAddress = Functions.GetDisplayForRect;
-        return invokePI(rect, __functionAddress);
-    }
-
-    /** {@code SDL_DisplayID SDL_GetDisplayForRect(SDL_Rect const * rect)} */
-    @NativeType("SDL_DisplayID")
-    public static int SDL_GetDisplayForRect(@NativeType("SDL_Rect const *") SDL_Rect rect) {
-        return nSDL_GetDisplayForRect(rect.address());
+    public static @NativeType("SDL_DisplayID") int SDL_GetDisplayForRect(@NativeType("SDL_Rect const *") SDL_Rect rect) {
+        return $.GetDisplayForRect(rect.address());
     }
 
     // --- [ SDL_GetDisplayForWindow ] ---
 
     /** {@code SDL_DisplayID SDL_GetDisplayForWindow(SDL_Window * window)} */
-    @NativeType("SDL_DisplayID")
-    public static int SDL_GetDisplayForWindow(@NativeType("SDL_Window *") long window) {
-        long __functionAddress = Functions.GetDisplayForWindow;
-        if (CHECKS) {
-            check(window);
-        }
-        return invokePI(window, __functionAddress);
+    public static @NativeType("SDL_DisplayID") int SDL_GetDisplayForWindow(@NativeType("SDL_Window *") long window) {
+        return $.GetDisplayForWindow(window);
     }
 
     // --- [ SDL_GetWindowPixelDensity ] ---
 
     /** {@code float SDL_GetWindowPixelDensity(SDL_Window * window)} */
     public static float SDL_GetWindowPixelDensity(@NativeType("SDL_Window *") long window) {
-        long __functionAddress = Functions.GetWindowPixelDensity;
-        if (CHECKS) {
-            check(window);
-        }
-        return invokePF(window, __functionAddress);
+        return $.GetWindowPixelDensity(window);
     }
 
     // --- [ SDL_GetWindowDisplayScale ] ---
 
     /** {@code float SDL_GetWindowDisplayScale(SDL_Window * window)} */
     public static float SDL_GetWindowDisplayScale(@NativeType("SDL_Window *") long window) {
-        long __functionAddress = Functions.GetWindowDisplayScale;
-        if (CHECKS) {
-            check(window);
-        }
-        return invokePF(window, __functionAddress);
+        return $.GetWindowDisplayScale(window);
     }
 
     // --- [ SDL_SetWindowFullscreenMode ] ---
 
     /** {@code bool SDL_SetWindowFullscreenMode(SDL_Window * window, SDL_DisplayMode const * mode)} */
-    public static boolean nSDL_SetWindowFullscreenMode(long window, long mode) {
-        long __functionAddress = Functions.SetWindowFullscreenMode;
-        if (CHECKS) {
-            check(window);
-        }
-        return invokePPZ(window, mode, __functionAddress);
-    }
-
-    /** {@code bool SDL_SetWindowFullscreenMode(SDL_Window * window, SDL_DisplayMode const * mode)} */
-    @NativeType("bool")
-    public static boolean SDL_SetWindowFullscreenMode(@NativeType("SDL_Window *") long window, @NativeType("SDL_DisplayMode const *") @Nullable SDL_DisplayMode mode) {
-        return nSDL_SetWindowFullscreenMode(window, memAddressSafe(mode));
+    public static @NativeType("bool") boolean SDL_SetWindowFullscreenMode(@NativeType("SDL_Window *") long window, @Nullable @NativeType("SDL_DisplayMode const *") SDL_DisplayMode mode) {
+        return $.SetWindowFullscreenMode(window, memAddressSafe(mode));
     }
 
     // --- [ SDL_GetWindowFullscreenMode ] ---
 
     /** {@code SDL_DisplayMode const * SDL_GetWindowFullscreenMode(SDL_Window * window)} */
-    public static long nSDL_GetWindowFullscreenMode(long window) {
-        long __functionAddress = Functions.GetWindowFullscreenMode;
-        if (CHECKS) {
-            check(window);
-        }
-        return invokePP(window, __functionAddress);
-    }
-
-    /** {@code SDL_DisplayMode const * SDL_GetWindowFullscreenMode(SDL_Window * window)} */
-    @NativeType("SDL_DisplayMode const *")
-    public static @Nullable SDL_DisplayMode SDL_GetWindowFullscreenMode(@NativeType("SDL_Window *") long window) {
-        long __result = nSDL_GetWindowFullscreenMode(window);
+    public static @Nullable @NativeType("SDL_DisplayMode const *") SDL_DisplayMode SDL_GetWindowFullscreenMode(@NativeType("SDL_Window *") long window) {
+        var __result = $.GetWindowFullscreenMode(window);
         return SDL_DisplayMode.createSafe(__result);
     }
 
     // --- [ SDL_GetWindowICCProfile ] ---
 
     /** {@code void * SDL_GetWindowICCProfile(SDL_Window * window, size_t * size)} */
-    public static long nSDL_GetWindowICCProfile(long window, long size) {
-        long __functionAddress = Functions.GetWindowICCProfile;
-        if (CHECKS) {
-            check(window);
-        }
-        return invokePPP(window, size, __functionAddress);
-    }
-
-    /** {@code void * SDL_GetWindowICCProfile(SDL_Window * window, size_t * size)} */
-    @NativeType("void *")
-    public static @Nullable ByteBuffer SDL_GetWindowICCProfile(@NativeType("SDL_Window *") long window) {
-        MemoryStack stack = stackGet(); int stackPointer = stack.getPointer();
-        PointerBuffer size = stack.callocPointer(1);
+    public static @Nullable @NativeType("void *") ByteBuffer SDL_GetWindowICCProfile(@NativeType("SDL_Window *") long window) {
+        var stack = stackGet();
+        var stackPointer = stack.getPointer();
+        var size = stack.callocPointer(1);
         try {
-            long __result = nSDL_GetWindowICCProfile(window, memAddress(size));
+            var __result = $.GetWindowICCProfile(window, memAddress(size));
             return memByteBufferSafe(__result, (int)size.get(0));
         } finally {
             stack.setPointer(stackPointer);
@@ -704,30 +563,19 @@ public class SDLVideo {
     // --- [ SDL_GetWindowPixelFormat ] ---
 
     /** {@code SDL_PixelFormat SDL_GetWindowPixelFormat(SDL_Window * window)} */
-    @NativeType("SDL_PixelFormat")
-    public static int SDL_GetWindowPixelFormat(@NativeType("SDL_Window *") long window) {
-        long __functionAddress = Functions.GetWindowPixelFormat;
-        if (CHECKS) {
-            check(window);
-        }
-        return invokePI(window, __functionAddress);
+    public static @NativeType("SDL_PixelFormat") int SDL_GetWindowPixelFormat(@NativeType("SDL_Window *") long window) {
+        return $.GetWindowPixelFormat(window);
     }
 
     // --- [ SDL_GetWindows ] ---
 
     /** {@code SDL_Window ** SDL_GetWindows(int * count)} */
-    public static long nSDL_GetWindows(long count) {
-        long __functionAddress = Functions.GetWindows;
-        return invokePP(count, __functionAddress);
-    }
-
-    /** {@code SDL_Window ** SDL_GetWindows(int * count)} */
-    @NativeType("SDL_Window **")
-    public static @Nullable PointerBuffer SDL_GetWindows() {
-        MemoryStack stack = stackGet(); int stackPointer = stack.getPointer();
-        IntBuffer count = stack.callocInt(1);
+    public static @Nullable @NativeType("SDL_Window **") PointerBuffer SDL_GetWindows() {
+        var stack = stackGet();
+        var stackPointer = stack.getPointer();
+        var count = stack.callocInt(1);
         try {
-            long __result = nSDL_GetWindows(memAddress(count));
+            var __result = $.GetWindows(memAddress(count));
             return memPointerBufferSafe(__result, count.get(0));
         } finally {
             stack.setPointer(stackPointer);
@@ -737,28 +585,21 @@ public class SDLVideo {
     // --- [ SDL_CreateWindow ] ---
 
     /** {@code SDL_Window * SDL_CreateWindow(char const * title, int w, int h, SDL_WindowFlags flags)} */
-    public static long nSDL_CreateWindow(long title, int w, int h, long flags) {
-        long __functionAddress = Functions.CreateWindow;
-        return invokePJP(title, w, h, flags, __functionAddress);
-    }
-
-    /** {@code SDL_Window * SDL_CreateWindow(char const * title, int w, int h, SDL_WindowFlags flags)} */
-    @NativeType("SDL_Window *")
-    public static long SDL_CreateWindow(@NativeType("char const *") @Nullable ByteBuffer title, int w, int h, @NativeType("SDL_WindowFlags") long flags) {
+    public static @NativeType("SDL_Window *") long SDL_CreateWindow(@Nullable @NativeType("char const *") ByteBuffer title, int w, int h, @NativeType("SDL_WindowFlags") long flags) {
         if (CHECKS) {
             checkNT1Safe(title);
         }
-        return nSDL_CreateWindow(memAddressSafe(title), w, h, flags);
+        return $.CreateWindow(memAddressSafe(title), w, h, flags);
     }
 
     /** {@code SDL_Window * SDL_CreateWindow(char const * title, int w, int h, SDL_WindowFlags flags)} */
-    @NativeType("SDL_Window *")
-    public static long SDL_CreateWindow(@NativeType("char const *") @Nullable CharSequence title, int w, int h, @NativeType("SDL_WindowFlags") long flags) {
-        MemoryStack stack = stackGet(); int stackPointer = stack.getPointer();
+    public static @NativeType("SDL_Window *") long SDL_CreateWindow(@Nullable @NativeType("char const *") CharSequence title, int w, int h, @NativeType("SDL_WindowFlags") long flags) {
+        var stack = stackGet();
+        var stackPointer = stack.getPointer();
         try {
             stack.nUTF8Safe(title, true);
-            long titleEncoded = title == null ? NULL : stack.getPointerAddress();
-            return nSDL_CreateWindow(titleEncoded, w, h, flags);
+            var titleEncoded = title == null ? NULL : stack.getPointerAddress();
+            return $.CreateWindow(titleEncoded, w, h, flags);
         } finally {
             stack.setPointer(stackPointer);
         }
@@ -767,109 +608,70 @@ public class SDLVideo {
     // --- [ SDL_CreatePopupWindow ] ---
 
     /** {@code SDL_Window * SDL_CreatePopupWindow(SDL_Window * parent, int offset_x, int offset_y, int w, int h, SDL_WindowFlags flags)} */
-    @NativeType("SDL_Window *")
-    public static long SDL_CreatePopupWindow(@NativeType("SDL_Window *") long parent, int offset_x, int offset_y, int w, int h, @NativeType("SDL_WindowFlags") long flags) {
-        long __functionAddress = Functions.CreatePopupWindow;
-        if (CHECKS) {
-            check(parent);
-        }
-        return invokePJP(parent, offset_x, offset_y, w, h, flags, __functionAddress);
+    public static @NativeType("SDL_Window *") long SDL_CreatePopupWindow(@NativeType("SDL_Window *") long parent, int offset_x, int offset_y, int w, int h, @NativeType("SDL_WindowFlags") long flags) {
+        return $.CreatePopupWindow(parent, offset_x, offset_y, w, h, flags);
     }
 
     // --- [ SDL_CreateWindowWithProperties ] ---
 
     /** {@code SDL_Window * SDL_CreateWindowWithProperties(SDL_PropertiesID props)} */
-    @NativeType("SDL_Window *")
-    public static long SDL_CreateWindowWithProperties(@NativeType("SDL_PropertiesID") int props) {
-        long __functionAddress = Functions.CreateWindowWithProperties;
-        return invokeP(props, __functionAddress);
+    public static @NativeType("SDL_Window *") long SDL_CreateWindowWithProperties(@NativeType("SDL_PropertiesID") int props) {
+        return $.CreateWindowWithProperties(props);
     }
 
     // --- [ SDL_GetWindowID ] ---
 
     /** {@code SDL_WindowID SDL_GetWindowID(SDL_Window * window)} */
-    @NativeType("SDL_WindowID")
-    public static int SDL_GetWindowID(@NativeType("SDL_Window *") long window) {
-        long __functionAddress = Functions.GetWindowID;
-        if (CHECKS) {
-            check(window);
-        }
-        return invokePI(window, __functionAddress);
+    public static @NativeType("SDL_WindowID") int SDL_GetWindowID(@NativeType("SDL_Window *") long window) {
+        return $.GetWindowID(window);
     }
 
     // --- [ SDL_GetWindowFromID ] ---
 
     /** {@code SDL_Window * SDL_GetWindowFromID(SDL_WindowID id)} */
-    @NativeType("SDL_Window *")
-    public static long SDL_GetWindowFromID(@NativeType("SDL_WindowID") int id) {
-        long __functionAddress = Functions.GetWindowFromID;
-        return invokeP(id, __functionAddress);
+    public static @NativeType("SDL_Window *") long SDL_GetWindowFromID(@NativeType("SDL_WindowID") int id) {
+        return $.GetWindowFromID(id);
     }
 
     // --- [ SDL_GetWindowParent ] ---
 
     /** {@code SDL_Window * SDL_GetWindowParent(SDL_Window * window)} */
-    @NativeType("SDL_Window *")
-    public static long SDL_GetWindowParent(@NativeType("SDL_Window *") long window) {
-        long __functionAddress = Functions.GetWindowParent;
-        if (CHECKS) {
-            check(window);
-        }
-        return invokePP(window, __functionAddress);
+    public static @NativeType("SDL_Window *") long SDL_GetWindowParent(@NativeType("SDL_Window *") long window) {
+        return $.GetWindowParent(window);
     }
 
     // --- [ SDL_GetWindowProperties ] ---
 
     /** {@code SDL_PropertiesID SDL_GetWindowProperties(SDL_Window * window)} */
-    @NativeType("SDL_PropertiesID")
-    public static int SDL_GetWindowProperties(@NativeType("SDL_Window *") long window) {
-        long __functionAddress = Functions.GetWindowProperties;
-        if (CHECKS) {
-            check(window);
-        }
-        return invokePI(window, __functionAddress);
+    public static @NativeType("SDL_PropertiesID") int SDL_GetWindowProperties(@NativeType("SDL_Window *") long window) {
+        return $.GetWindowProperties(window);
     }
 
     // --- [ SDL_GetWindowFlags ] ---
 
     /** {@code SDL_WindowFlags SDL_GetWindowFlags(SDL_Window * window)} */
-    @NativeType("SDL_WindowFlags")
-    public static long SDL_GetWindowFlags(@NativeType("SDL_Window *") long window) {
-        long __functionAddress = Functions.GetWindowFlags;
-        if (CHECKS) {
-            check(window);
-        }
-        return invokePJ(window, __functionAddress);
+    public static @NativeType("SDL_WindowFlags") long SDL_GetWindowFlags(@NativeType("SDL_Window *") long window) {
+        return $.GetWindowFlags(window);
     }
 
     // --- [ SDL_SetWindowTitle ] ---
 
     /** {@code bool SDL_SetWindowTitle(SDL_Window * window, char const * title)} */
-    public static boolean nSDL_SetWindowTitle(long window, long title) {
-        long __functionAddress = Functions.SetWindowTitle;
-        if (CHECKS) {
-            check(window);
-        }
-        return invokePPZ(window, title, __functionAddress);
-    }
-
-    /** {@code bool SDL_SetWindowTitle(SDL_Window * window, char const * title)} */
-    @NativeType("bool")
-    public static boolean SDL_SetWindowTitle(@NativeType("SDL_Window *") long window, @NativeType("char const *") @Nullable ByteBuffer title) {
+    public static @NativeType("bool") boolean SDL_SetWindowTitle(@NativeType("SDL_Window *") long window, @Nullable @NativeType("char const *") ByteBuffer title) {
         if (CHECKS) {
             checkNT1Safe(title);
         }
-        return nSDL_SetWindowTitle(window, memAddressSafe(title));
+        return $.SetWindowTitle(window, memAddressSafe(title));
     }
 
     /** {@code bool SDL_SetWindowTitle(SDL_Window * window, char const * title)} */
-    @NativeType("bool")
-    public static boolean SDL_SetWindowTitle(@NativeType("SDL_Window *") long window, @NativeType("char const *") @Nullable CharSequence title) {
-        MemoryStack stack = stackGet(); int stackPointer = stack.getPointer();
+    public static @NativeType("bool") boolean SDL_SetWindowTitle(@NativeType("SDL_Window *") long window, @Nullable @NativeType("char const *") CharSequence title) {
+        var stack = stackGet();
+        var stackPointer = stack.getPointer();
         try {
             stack.nUTF8Safe(title, true);
-            long titleEncoded = title == null ? NULL : stack.getPointerAddress();
-            return nSDL_SetWindowTitle(window, titleEncoded);
+            var titleEncoded = title == null ? NULL : stack.getPointerAddress();
+            return $.SetWindowTitle(window, titleEncoded);
         } finally {
             stack.setPointer(stackPointer);
         }
@@ -878,830 +680,463 @@ public class SDLVideo {
     // --- [ SDL_GetWindowTitle ] ---
 
     /** {@code char const * SDL_GetWindowTitle(SDL_Window * window)} */
-    public static long nSDL_GetWindowTitle(long window) {
-        long __functionAddress = Functions.GetWindowTitle;
-        if (CHECKS) {
-            check(window);
-        }
-        return invokePP(window, __functionAddress);
-    }
-
-    /** {@code char const * SDL_GetWindowTitle(SDL_Window * window)} */
-    @NativeType("char const *")
-    public static @Nullable String SDL_GetWindowTitle(@NativeType("SDL_Window *") long window) {
-        long __result = nSDL_GetWindowTitle(window);
+    public static @Nullable @NativeType("char const *") String SDL_GetWindowTitle(@NativeType("SDL_Window *") long window) {
+        var __result = $.GetWindowTitle(window);
         return memUTF8Safe(__result);
     }
 
     // --- [ SDL_SetWindowIcon ] ---
 
     /** {@code bool SDL_SetWindowIcon(SDL_Window * window, SDL_Surface * icon)} */
-    public static boolean nSDL_SetWindowIcon(long window, long icon) {
-        long __functionAddress = Functions.SetWindowIcon;
-        if (CHECKS) {
-            check(window);
-        }
-        return invokePPZ(window, icon, __functionAddress);
-    }
-
-    /** {@code bool SDL_SetWindowIcon(SDL_Window * window, SDL_Surface * icon)} */
-    @NativeType("bool")
-    public static boolean SDL_SetWindowIcon(@NativeType("SDL_Window *") long window, @NativeType("SDL_Surface *") SDL_Surface icon) {
-        return nSDL_SetWindowIcon(window, icon.address());
+    public static @NativeType("bool") boolean SDL_SetWindowIcon(@NativeType("SDL_Window *") long window, @NativeType("SDL_Surface *") SDL_Surface icon) {
+        return $.SetWindowIcon(window, icon.address());
     }
 
     // --- [ SDL_SetWindowPosition ] ---
 
     /** {@code bool SDL_SetWindowPosition(SDL_Window * window, int x, int y)} */
-    @NativeType("bool")
-    public static boolean SDL_SetWindowPosition(@NativeType("SDL_Window *") long window, int x, int y) {
-        long __functionAddress = Functions.SetWindowPosition;
-        if (CHECKS) {
-            check(window);
-        }
-        return invokePZ(window, x, y, __functionAddress);
+    public static @NativeType("bool") boolean SDL_SetWindowPosition(@NativeType("SDL_Window *") long window, int x, int y) {
+        return $.SetWindowPosition(window, x, y);
     }
 
     // --- [ SDL_GetWindowPosition ] ---
 
     /** {@code bool SDL_GetWindowPosition(SDL_Window * window, int * x, int * y)} */
-    public static boolean nSDL_GetWindowPosition(long window, long x, long y) {
-        long __functionAddress = Functions.GetWindowPosition;
-        if (CHECKS) {
-            check(window);
-        }
-        return invokePPPZ(window, x, y, __functionAddress);
-    }
-
-    /** {@code bool SDL_GetWindowPosition(SDL_Window * window, int * x, int * y)} */
-    @NativeType("bool")
-    public static boolean SDL_GetWindowPosition(@NativeType("SDL_Window *") long window, @NativeType("int *") @Nullable IntBuffer x, @NativeType("int *") @Nullable IntBuffer y) {
+    public static @NativeType("bool") boolean SDL_GetWindowPosition(@NativeType("SDL_Window *") long window, @Nullable @NativeType("int *") IntBuffer x, @Nullable @NativeType("int *") IntBuffer y) {
         if (CHECKS) {
             checkSafe(x, 1);
             checkSafe(y, 1);
         }
-        return nSDL_GetWindowPosition(window, memAddressSafe(x), memAddressSafe(y));
+        return $.GetWindowPosition(window, memAddressSafe(x), memAddressSafe(y));
     }
 
     // --- [ SDL_SetWindowSize ] ---
 
     /** {@code bool SDL_SetWindowSize(SDL_Window * window, int w, int h)} */
-    @NativeType("bool")
-    public static boolean SDL_SetWindowSize(@NativeType("SDL_Window *") long window, int w, int h) {
-        long __functionAddress = Functions.SetWindowSize;
-        if (CHECKS) {
-            check(window);
-        }
-        return invokePZ(window, w, h, __functionAddress);
+    public static @NativeType("bool") boolean SDL_SetWindowSize(@NativeType("SDL_Window *") long window, int w, int h) {
+        return $.SetWindowSize(window, w, h);
     }
 
     // --- [ SDL_GetWindowSize ] ---
 
     /** {@code bool SDL_GetWindowSize(SDL_Window * window, int * w, int * h)} */
-    public static boolean nSDL_GetWindowSize(long window, long w, long h) {
-        long __functionAddress = Functions.GetWindowSize;
-        if (CHECKS) {
-            check(window);
-        }
-        return invokePPPZ(window, w, h, __functionAddress);
-    }
-
-    /** {@code bool SDL_GetWindowSize(SDL_Window * window, int * w, int * h)} */
-    @NativeType("bool")
-    public static boolean SDL_GetWindowSize(@NativeType("SDL_Window *") long window, @NativeType("int *") @Nullable IntBuffer w, @NativeType("int *") @Nullable IntBuffer h) {
+    public static @NativeType("bool") boolean SDL_GetWindowSize(@NativeType("SDL_Window *") long window, @Nullable @NativeType("int *") IntBuffer w, @Nullable @NativeType("int *") IntBuffer h) {
         if (CHECKS) {
             checkSafe(w, 1);
             checkSafe(h, 1);
         }
-        return nSDL_GetWindowSize(window, memAddressSafe(w), memAddressSafe(h));
+        return $.GetWindowSize(window, memAddressSafe(w), memAddressSafe(h));
     }
 
     // --- [ SDL_GetWindowSafeArea ] ---
 
     /** {@code bool SDL_GetWindowSafeArea(SDL_Window * window, SDL_Rect * rect)} */
-    public static boolean nSDL_GetWindowSafeArea(long window, long rect) {
-        long __functionAddress = Functions.GetWindowSafeArea;
-        if (CHECKS) {
-            check(window);
-        }
-        return invokePPZ(window, rect, __functionAddress);
-    }
-
-    /** {@code bool SDL_GetWindowSafeArea(SDL_Window * window, SDL_Rect * rect)} */
-    @NativeType("bool")
-    public static boolean SDL_GetWindowSafeArea(@NativeType("SDL_Window *") long window, @NativeType("SDL_Rect *") SDL_Rect rect) {
-        return nSDL_GetWindowSafeArea(window, rect.address());
+    public static @NativeType("bool") boolean SDL_GetWindowSafeArea(@NativeType("SDL_Window *") long window, @NativeType("SDL_Rect *") SDL_Rect rect) {
+        return $.GetWindowSafeArea(window, rect.address());
     }
 
     // --- [ SDL_SetWindowAspectRatio ] ---
 
     /** {@code bool SDL_SetWindowAspectRatio(SDL_Window * window, float min_aspect, float max_aspect)} */
-    @NativeType("bool")
-    public static boolean SDL_SetWindowAspectRatio(@NativeType("SDL_Window *") long window, float min_aspect, float max_aspect) {
-        long __functionAddress = Functions.SetWindowAspectRatio;
-        if (CHECKS) {
-            check(window);
-        }
-        return invokePZ(window, min_aspect, max_aspect, __functionAddress);
+    public static @NativeType("bool") boolean SDL_SetWindowAspectRatio(@NativeType("SDL_Window *") long window, float min_aspect, float max_aspect) {
+        return $.SetWindowAspectRatio(window, min_aspect, max_aspect);
     }
 
     // --- [ SDL_GetWindowAspectRatio ] ---
 
     /** {@code bool SDL_GetWindowAspectRatio(SDL_Window * window, float * min_aspect, float * max_aspect)} */
-    public static boolean nSDL_GetWindowAspectRatio(long window, long min_aspect, long max_aspect) {
-        long __functionAddress = Functions.GetWindowAspectRatio;
-        if (CHECKS) {
-            check(window);
-        }
-        return invokePPPZ(window, min_aspect, max_aspect, __functionAddress);
-    }
-
-    /** {@code bool SDL_GetWindowAspectRatio(SDL_Window * window, float * min_aspect, float * max_aspect)} */
-    @NativeType("bool")
-    public static boolean SDL_GetWindowAspectRatio(@NativeType("SDL_Window *") long window, @NativeType("float *") @Nullable FloatBuffer min_aspect, @NativeType("float *") @Nullable FloatBuffer max_aspect) {
+    public static @NativeType("bool") boolean SDL_GetWindowAspectRatio(@NativeType("SDL_Window *") long window, @Nullable @NativeType("float *") FloatBuffer min_aspect, @Nullable @NativeType("float *") FloatBuffer max_aspect) {
         if (CHECKS) {
             checkSafe(min_aspect, 1);
             checkSafe(max_aspect, 1);
         }
-        return nSDL_GetWindowAspectRatio(window, memAddressSafe(min_aspect), memAddressSafe(max_aspect));
+        return $.GetWindowAspectRatio(window, memAddressSafe(min_aspect), memAddressSafe(max_aspect));
     }
 
     // --- [ SDL_GetWindowBordersSize ] ---
 
     /** {@code bool SDL_GetWindowBordersSize(SDL_Window * window, int * top, int * left, int * bottom, int * right)} */
-    public static boolean nSDL_GetWindowBordersSize(long window, long top, long left, long bottom, long right) {
-        long __functionAddress = Functions.GetWindowBordersSize;
-        if (CHECKS) {
-            check(window);
-        }
-        return invokePPPPPZ(window, top, left, bottom, right, __functionAddress);
-    }
-
-    /** {@code bool SDL_GetWindowBordersSize(SDL_Window * window, int * top, int * left, int * bottom, int * right)} */
-    @NativeType("bool")
-    public static boolean SDL_GetWindowBordersSize(@NativeType("SDL_Window *") long window, @NativeType("int *") @Nullable IntBuffer top, @NativeType("int *") @Nullable IntBuffer left, @NativeType("int *") @Nullable IntBuffer bottom, @NativeType("int *") @Nullable IntBuffer right) {
+    public static @NativeType("bool") boolean SDL_GetWindowBordersSize(@NativeType("SDL_Window *") long window, @Nullable @NativeType("int *") IntBuffer top, @Nullable @NativeType("int *") IntBuffer left, @Nullable @NativeType("int *") IntBuffer bottom, @Nullable @NativeType("int *") IntBuffer right) {
         if (CHECKS) {
             checkSafe(top, 1);
             checkSafe(left, 1);
             checkSafe(bottom, 1);
             checkSafe(right, 1);
         }
-        return nSDL_GetWindowBordersSize(window, memAddressSafe(top), memAddressSafe(left), memAddressSafe(bottom), memAddressSafe(right));
+        return $.GetWindowBordersSize(window, memAddressSafe(top), memAddressSafe(left), memAddressSafe(bottom), memAddressSafe(right));
     }
 
     // --- [ SDL_GetWindowSizeInPixels ] ---
 
     /** {@code bool SDL_GetWindowSizeInPixels(SDL_Window * window, int * w, int * h)} */
-    public static boolean nSDL_GetWindowSizeInPixels(long window, long w, long h) {
-        long __functionAddress = Functions.GetWindowSizeInPixels;
-        if (CHECKS) {
-            check(window);
-        }
-        return invokePPPZ(window, w, h, __functionAddress);
-    }
-
-    /** {@code bool SDL_GetWindowSizeInPixels(SDL_Window * window, int * w, int * h)} */
-    @NativeType("bool")
-    public static boolean SDL_GetWindowSizeInPixels(@NativeType("SDL_Window *") long window, @NativeType("int *") @Nullable IntBuffer w, @NativeType("int *") @Nullable IntBuffer h) {
+    public static @NativeType("bool") boolean SDL_GetWindowSizeInPixels(@NativeType("SDL_Window *") long window, @Nullable @NativeType("int *") IntBuffer w, @Nullable @NativeType("int *") IntBuffer h) {
         if (CHECKS) {
             checkSafe(w, 1);
             checkSafe(h, 1);
         }
-        return nSDL_GetWindowSizeInPixels(window, memAddressSafe(w), memAddressSafe(h));
+        return $.GetWindowSizeInPixels(window, memAddressSafe(w), memAddressSafe(h));
     }
 
     // --- [ SDL_SetWindowMinimumSize ] ---
 
     /** {@code bool SDL_SetWindowMinimumSize(SDL_Window * window, int min_w, int min_h)} */
-    @NativeType("bool")
-    public static boolean SDL_SetWindowMinimumSize(@NativeType("SDL_Window *") long window, int min_w, int min_h) {
-        long __functionAddress = Functions.SetWindowMinimumSize;
-        if (CHECKS) {
-            check(window);
-        }
-        return invokePZ(window, min_w, min_h, __functionAddress);
+    public static @NativeType("bool") boolean SDL_SetWindowMinimumSize(@NativeType("SDL_Window *") long window, int min_w, int min_h) {
+        return $.SetWindowMinimumSize(window, min_w, min_h);
     }
 
     // --- [ SDL_GetWindowMinimumSize ] ---
 
     /** {@code bool SDL_GetWindowMinimumSize(SDL_Window * window, int * w, int * h)} */
-    public static boolean nSDL_GetWindowMinimumSize(long window, long w, long h) {
-        long __functionAddress = Functions.GetWindowMinimumSize;
-        if (CHECKS) {
-            check(window);
-        }
-        return invokePPPZ(window, w, h, __functionAddress);
-    }
-
-    /** {@code bool SDL_GetWindowMinimumSize(SDL_Window * window, int * w, int * h)} */
-    @NativeType("bool")
-    public static boolean SDL_GetWindowMinimumSize(@NativeType("SDL_Window *") long window, @NativeType("int *") @Nullable IntBuffer w, @NativeType("int *") @Nullable IntBuffer h) {
+    public static @NativeType("bool") boolean SDL_GetWindowMinimumSize(@NativeType("SDL_Window *") long window, @Nullable @NativeType("int *") IntBuffer w, @Nullable @NativeType("int *") IntBuffer h) {
         if (CHECKS) {
             checkSafe(w, 1);
             checkSafe(h, 1);
         }
-        return nSDL_GetWindowMinimumSize(window, memAddressSafe(w), memAddressSafe(h));
+        return $.GetWindowMinimumSize(window, memAddressSafe(w), memAddressSafe(h));
     }
 
     // --- [ SDL_SetWindowMaximumSize ] ---
 
     /** {@code bool SDL_SetWindowMaximumSize(SDL_Window * window, int max_w, int max_h)} */
-    @NativeType("bool")
-    public static boolean SDL_SetWindowMaximumSize(@NativeType("SDL_Window *") long window, int max_w, int max_h) {
-        long __functionAddress = Functions.SetWindowMaximumSize;
-        if (CHECKS) {
-            check(window);
-        }
-        return invokePZ(window, max_w, max_h, __functionAddress);
+    public static @NativeType("bool") boolean SDL_SetWindowMaximumSize(@NativeType("SDL_Window *") long window, int max_w, int max_h) {
+        return $.SetWindowMaximumSize(window, max_w, max_h);
     }
 
     // --- [ SDL_GetWindowMaximumSize ] ---
 
     /** {@code bool SDL_GetWindowMaximumSize(SDL_Window * window, int * w, int * h)} */
-    public static boolean nSDL_GetWindowMaximumSize(long window, long w, long h) {
-        long __functionAddress = Functions.GetWindowMaximumSize;
-        if (CHECKS) {
-            check(window);
-        }
-        return invokePPPZ(window, w, h, __functionAddress);
-    }
-
-    /** {@code bool SDL_GetWindowMaximumSize(SDL_Window * window, int * w, int * h)} */
-    @NativeType("bool")
-    public static boolean SDL_GetWindowMaximumSize(@NativeType("SDL_Window *") long window, @NativeType("int *") @Nullable IntBuffer w, @NativeType("int *") @Nullable IntBuffer h) {
+    public static @NativeType("bool") boolean SDL_GetWindowMaximumSize(@NativeType("SDL_Window *") long window, @Nullable @NativeType("int *") IntBuffer w, @Nullable @NativeType("int *") IntBuffer h) {
         if (CHECKS) {
             checkSafe(w, 1);
             checkSafe(h, 1);
         }
-        return nSDL_GetWindowMaximumSize(window, memAddressSafe(w), memAddressSafe(h));
+        return $.GetWindowMaximumSize(window, memAddressSafe(w), memAddressSafe(h));
     }
 
     // --- [ SDL_SetWindowBordered ] ---
 
     /** {@code bool SDL_SetWindowBordered(SDL_Window * window, bool bordered)} */
-    @NativeType("bool")
-    public static boolean SDL_SetWindowBordered(@NativeType("SDL_Window *") long window, @NativeType("bool") boolean bordered) {
-        long __functionAddress = Functions.SetWindowBordered;
-        if (CHECKS) {
-            check(window);
-        }
-        return invokePZ(window, bordered, __functionAddress);
+    public static @NativeType("bool") boolean SDL_SetWindowBordered(@NativeType("SDL_Window *") long window, @NativeType("bool") boolean bordered) {
+        return $.SetWindowBordered(window, bordered);
     }
 
     // --- [ SDL_SetWindowResizable ] ---
 
     /** {@code bool SDL_SetWindowResizable(SDL_Window * window, bool resizable)} */
-    @NativeType("bool")
-    public static boolean SDL_SetWindowResizable(@NativeType("SDL_Window *") long window, @NativeType("bool") boolean resizable) {
-        long __functionAddress = Functions.SetWindowResizable;
-        if (CHECKS) {
-            check(window);
-        }
-        return invokePZ(window, resizable, __functionAddress);
+    public static @NativeType("bool") boolean SDL_SetWindowResizable(@NativeType("SDL_Window *") long window, @NativeType("bool") boolean resizable) {
+        return $.SetWindowResizable(window, resizable);
     }
 
     // --- [ SDL_SetWindowAlwaysOnTop ] ---
 
     /** {@code bool SDL_SetWindowAlwaysOnTop(SDL_Window * window, bool on_top)} */
-    @NativeType("bool")
-    public static boolean SDL_SetWindowAlwaysOnTop(@NativeType("SDL_Window *") long window, @NativeType("bool") boolean on_top) {
-        long __functionAddress = Functions.SetWindowAlwaysOnTop;
-        if (CHECKS) {
-            check(window);
-        }
-        return invokePZ(window, on_top, __functionAddress);
+    public static @NativeType("bool") boolean SDL_SetWindowAlwaysOnTop(@NativeType("SDL_Window *") long window, @NativeType("bool") boolean on_top) {
+        return $.SetWindowAlwaysOnTop(window, on_top);
     }
 
     // --- [ SDL_SetWindowFillDocument ] ---
 
     /** {@code bool SDL_SetWindowFillDocument(SDL_Window * window, bool fill)} */
-    @NativeType("bool")
-    public static boolean SDL_SetWindowFillDocument(@NativeType("SDL_Window *") long window, @NativeType("bool") boolean fill) {
-        long __functionAddress = Functions.SetWindowFillDocument;
-        if (CHECKS) {
-            check(window);
-        }
-        return invokePZ(window, fill, __functionAddress);
+    public static @NativeType("bool") boolean SDL_SetWindowFillDocument(@NativeType("SDL_Window *") long window, @NativeType("bool") boolean fill) {
+        return $.SetWindowFillDocument(window, fill);
     }
 
     // --- [ SDL_ShowWindow ] ---
 
     /** {@code bool SDL_ShowWindow(SDL_Window * window)} */
-    @NativeType("bool")
-    public static boolean SDL_ShowWindow(@NativeType("SDL_Window *") long window) {
-        long __functionAddress = Functions.ShowWindow;
-        if (CHECKS) {
-            check(window);
-        }
-        return invokePZ(window, __functionAddress);
+    public static @NativeType("bool") boolean SDL_ShowWindow(@NativeType("SDL_Window *") long window) {
+        return $.ShowWindow(window);
     }
 
     // --- [ SDL_HideWindow ] ---
 
     /** {@code bool SDL_HideWindow(SDL_Window * window)} */
-    @NativeType("bool")
-    public static boolean SDL_HideWindow(@NativeType("SDL_Window *") long window) {
-        long __functionAddress = Functions.HideWindow;
-        if (CHECKS) {
-            check(window);
-        }
-        return invokePZ(window, __functionAddress);
+    public static @NativeType("bool") boolean SDL_HideWindow(@NativeType("SDL_Window *") long window) {
+        return $.HideWindow(window);
     }
 
     // --- [ SDL_RaiseWindow ] ---
 
     /** {@code bool SDL_RaiseWindow(SDL_Window * window)} */
-    @NativeType("bool")
-    public static boolean SDL_RaiseWindow(@NativeType("SDL_Window *") long window) {
-        long __functionAddress = Functions.RaiseWindow;
-        if (CHECKS) {
-            check(window);
-        }
-        return invokePZ(window, __functionAddress);
+    public static @NativeType("bool") boolean SDL_RaiseWindow(@NativeType("SDL_Window *") long window) {
+        return $.RaiseWindow(window);
     }
 
     // --- [ SDL_MaximizeWindow ] ---
 
     /** {@code bool SDL_MaximizeWindow(SDL_Window * window)} */
-    @NativeType("bool")
-    public static boolean SDL_MaximizeWindow(@NativeType("SDL_Window *") long window) {
-        long __functionAddress = Functions.MaximizeWindow;
-        if (CHECKS) {
-            check(window);
-        }
-        return invokePZ(window, __functionAddress);
+    public static @NativeType("bool") boolean SDL_MaximizeWindow(@NativeType("SDL_Window *") long window) {
+        return $.MaximizeWindow(window);
     }
 
     // --- [ SDL_MinimizeWindow ] ---
 
     /** {@code bool SDL_MinimizeWindow(SDL_Window * window)} */
-    @NativeType("bool")
-    public static boolean SDL_MinimizeWindow(@NativeType("SDL_Window *") long window) {
-        long __functionAddress = Functions.MinimizeWindow;
-        if (CHECKS) {
-            check(window);
-        }
-        return invokePZ(window, __functionAddress);
+    public static @NativeType("bool") boolean SDL_MinimizeWindow(@NativeType("SDL_Window *") long window) {
+        return $.MinimizeWindow(window);
     }
 
     // --- [ SDL_RestoreWindow ] ---
 
     /** {@code bool SDL_RestoreWindow(SDL_Window * window)} */
-    @NativeType("bool")
-    public static boolean SDL_RestoreWindow(@NativeType("SDL_Window *") long window) {
-        long __functionAddress = Functions.RestoreWindow;
-        if (CHECKS) {
-            check(window);
-        }
-        return invokePZ(window, __functionAddress);
+    public static @NativeType("bool") boolean SDL_RestoreWindow(@NativeType("SDL_Window *") long window) {
+        return $.RestoreWindow(window);
     }
 
     // --- [ SDL_SetWindowFullscreen ] ---
 
     /** {@code bool SDL_SetWindowFullscreen(SDL_Window * window, bool fullscreen)} */
-    @NativeType("bool")
-    public static boolean SDL_SetWindowFullscreen(@NativeType("SDL_Window *") long window, @NativeType("bool") boolean fullscreen) {
-        long __functionAddress = Functions.SetWindowFullscreen;
-        if (CHECKS) {
-            check(window);
-        }
-        return invokePZ(window, fullscreen, __functionAddress);
+    public static @NativeType("bool") boolean SDL_SetWindowFullscreen(@NativeType("SDL_Window *") long window, @NativeType("bool") boolean fullscreen) {
+        return $.SetWindowFullscreen(window, fullscreen);
     }
 
     // --- [ SDL_SyncWindow ] ---
 
     /** {@code bool SDL_SyncWindow(SDL_Window * window)} */
-    @NativeType("bool")
-    public static boolean SDL_SyncWindow(@NativeType("SDL_Window *") long window) {
-        long __functionAddress = Functions.SyncWindow;
-        if (CHECKS) {
-            check(window);
-        }
-        return invokePZ(window, __functionAddress);
+    public static @NativeType("bool") boolean SDL_SyncWindow(@NativeType("SDL_Window *") long window) {
+        return $.SyncWindow(window);
     }
 
     // --- [ SDL_WindowHasSurface ] ---
 
     /** {@code bool SDL_WindowHasSurface(SDL_Window * window)} */
-    @NativeType("bool")
-    public static boolean SDL_WindowHasSurface(@NativeType("SDL_Window *") long window) {
-        long __functionAddress = Functions.WindowHasSurface;
-        if (CHECKS) {
-            check(window);
-        }
-        return invokePZ(window, __functionAddress);
+    public static @NativeType("bool") boolean SDL_WindowHasSurface(@NativeType("SDL_Window *") long window) {
+        return $.WindowHasSurface(window);
     }
 
     // --- [ SDL_GetWindowSurface ] ---
 
     /** {@code SDL_Surface * SDL_GetWindowSurface(SDL_Window * window)} */
-    public static long nSDL_GetWindowSurface(long window) {
-        long __functionAddress = Functions.GetWindowSurface;
-        if (CHECKS) {
-            check(window);
-        }
-        return invokePP(window, __functionAddress);
-    }
-
-    /** {@code SDL_Surface * SDL_GetWindowSurface(SDL_Window * window)} */
-    @NativeType("SDL_Surface *")
-    public static @Nullable SDL_Surface SDL_GetWindowSurface(@NativeType("SDL_Window *") long window) {
-        long __result = nSDL_GetWindowSurface(window);
+    public static @Nullable @NativeType("SDL_Surface *") SDL_Surface SDL_GetWindowSurface(@NativeType("SDL_Window *") long window) {
+        var __result = $.GetWindowSurface(window);
         return SDL_Surface.createSafe(__result);
     }
 
     // --- [ SDL_SetWindowSurfaceVSync ] ---
 
     /** {@code bool SDL_SetWindowSurfaceVSync(SDL_Window * window, int vsync)} */
-    @NativeType("bool")
-    public static boolean SDL_SetWindowSurfaceVSync(@NativeType("SDL_Window *") long window, int vsync) {
-        long __functionAddress = Functions.SetWindowSurfaceVSync;
-        if (CHECKS) {
-            check(window);
-        }
-        return invokePZ(window, vsync, __functionAddress);
+    public static @NativeType("bool") boolean SDL_SetWindowSurfaceVSync(@NativeType("SDL_Window *") long window, int vsync) {
+        return $.SetWindowSurfaceVSync(window, vsync);
     }
 
     // --- [ SDL_GetWindowSurfaceVSync ] ---
 
     /** {@code bool SDL_GetWindowSurfaceVSync(SDL_Window * window, int * vsync)} */
-    public static boolean nSDL_GetWindowSurfaceVSync(long window, long vsync) {
-        long __functionAddress = Functions.GetWindowSurfaceVSync;
-        if (CHECKS) {
-            check(window);
-        }
-        return invokePPZ(window, vsync, __functionAddress);
-    }
-
-    /** {@code bool SDL_GetWindowSurfaceVSync(SDL_Window * window, int * vsync)} */
-    @NativeType("bool")
-    public static boolean SDL_GetWindowSurfaceVSync(@NativeType("SDL_Window *") long window, @NativeType("int *") IntBuffer vsync) {
+    public static @NativeType("bool") boolean SDL_GetWindowSurfaceVSync(@NativeType("SDL_Window *") long window, @NativeType("int *") IntBuffer vsync) {
         if (CHECKS) {
             check(vsync, 1);
         }
-        return nSDL_GetWindowSurfaceVSync(window, memAddress(vsync));
+        return $.GetWindowSurfaceVSync(window, memAddress(vsync));
     }
 
     // --- [ SDL_UpdateWindowSurface ] ---
 
     /** {@code bool SDL_UpdateWindowSurface(SDL_Window * window)} */
-    @NativeType("bool")
-    public static boolean SDL_UpdateWindowSurface(@NativeType("SDL_Window *") long window) {
-        long __functionAddress = Functions.UpdateWindowSurface;
-        if (CHECKS) {
-            check(window);
-        }
-        return invokePZ(window, __functionAddress);
+    public static @NativeType("bool") boolean SDL_UpdateWindowSurface(@NativeType("SDL_Window *") long window) {
+        return $.UpdateWindowSurface(window);
     }
 
     // --- [ SDL_UpdateWindowSurfaceRects ] ---
 
     /** {@code bool SDL_UpdateWindowSurfaceRects(SDL_Window * window, SDL_Rect const * rects, int numrects)} */
-    public static boolean nSDL_UpdateWindowSurfaceRects(long window, long rects, int numrects) {
-        long __functionAddress = Functions.UpdateWindowSurfaceRects;
-        if (CHECKS) {
-            check(window);
-        }
-        return invokePPZ(window, rects, numrects, __functionAddress);
-    }
-
-    /** {@code bool SDL_UpdateWindowSurfaceRects(SDL_Window * window, SDL_Rect const * rects, int numrects)} */
-    @NativeType("bool")
-    public static boolean SDL_UpdateWindowSurfaceRects(@NativeType("SDL_Window *") long window, @NativeType("SDL_Rect const *") SDL_Rect.Buffer rects) {
-        return nSDL_UpdateWindowSurfaceRects(window, rects.address(), rects.remaining());
+    public static @NativeType("bool") boolean SDL_UpdateWindowSurfaceRects(@NativeType("SDL_Window *") long window, @NativeType("SDL_Rect const *") SDL_Rect.Buffer rects) {
+        return $.UpdateWindowSurfaceRects(window, rects.address(), rects.remaining());
     }
 
     // --- [ SDL_DestroyWindowSurface ] ---
 
     /** {@code bool SDL_DestroyWindowSurface(SDL_Window * window)} */
-    @NativeType("bool")
-    public static boolean SDL_DestroyWindowSurface(@NativeType("SDL_Window *") long window) {
-        long __functionAddress = Functions.DestroyWindowSurface;
-        if (CHECKS) {
-            check(window);
-        }
-        return invokePZ(window, __functionAddress);
+    public static @NativeType("bool") boolean SDL_DestroyWindowSurface(@NativeType("SDL_Window *") long window) {
+        return $.DestroyWindowSurface(window);
     }
 
     // --- [ SDL_SetWindowKeyboardGrab ] ---
 
     /** {@code bool SDL_SetWindowKeyboardGrab(SDL_Window * window, bool grabbed)} */
-    @NativeType("bool")
-    public static boolean SDL_SetWindowKeyboardGrab(@NativeType("SDL_Window *") long window, @NativeType("bool") boolean grabbed) {
-        long __functionAddress = Functions.SetWindowKeyboardGrab;
-        if (CHECKS) {
-            check(window);
-        }
-        return invokePZ(window, grabbed, __functionAddress);
+    public static @NativeType("bool") boolean SDL_SetWindowKeyboardGrab(@NativeType("SDL_Window *") long window, @NativeType("bool") boolean grabbed) {
+        return $.SetWindowKeyboardGrab(window, grabbed);
     }
 
     // --- [ SDL_SetWindowMouseGrab ] ---
 
     /** {@code bool SDL_SetWindowMouseGrab(SDL_Window * window, bool grabbed)} */
-    @NativeType("bool")
-    public static boolean SDL_SetWindowMouseGrab(@NativeType("SDL_Window *") long window, @NativeType("bool") boolean grabbed) {
-        long __functionAddress = Functions.SetWindowMouseGrab;
-        if (CHECKS) {
-            check(window);
-        }
-        return invokePZ(window, grabbed, __functionAddress);
+    public static @NativeType("bool") boolean SDL_SetWindowMouseGrab(@NativeType("SDL_Window *") long window, @NativeType("bool") boolean grabbed) {
+        return $.SetWindowMouseGrab(window, grabbed);
     }
 
     // --- [ SDL_GetWindowKeyboardGrab ] ---
 
     /** {@code bool SDL_GetWindowKeyboardGrab(SDL_Window * window)} */
-    @NativeType("bool")
-    public static boolean SDL_GetWindowKeyboardGrab(@NativeType("SDL_Window *") long window) {
-        long __functionAddress = Functions.GetWindowKeyboardGrab;
-        if (CHECKS) {
-            check(window);
-        }
-        return invokePZ(window, __functionAddress);
+    public static @NativeType("bool") boolean SDL_GetWindowKeyboardGrab(@NativeType("SDL_Window *") long window) {
+        return $.GetWindowKeyboardGrab(window);
     }
 
     // --- [ SDL_GetWindowMouseGrab ] ---
 
     /** {@code bool SDL_GetWindowMouseGrab(SDL_Window * window)} */
-    @NativeType("bool")
-    public static boolean SDL_GetWindowMouseGrab(@NativeType("SDL_Window *") long window) {
-        long __functionAddress = Functions.GetWindowMouseGrab;
-        if (CHECKS) {
-            check(window);
-        }
-        return invokePZ(window, __functionAddress);
+    public static @NativeType("bool") boolean SDL_GetWindowMouseGrab(@NativeType("SDL_Window *") long window) {
+        return $.GetWindowMouseGrab(window);
     }
 
     // --- [ SDL_GetGrabbedWindow ] ---
 
     /** {@code SDL_Window * SDL_GetGrabbedWindow(void)} */
-    @NativeType("SDL_Window *")
-    public static long SDL_GetGrabbedWindow() {
-        long __functionAddress = Functions.GetGrabbedWindow;
-        return invokeP(__functionAddress);
+    public static @NativeType("SDL_Window *") long SDL_GetGrabbedWindow() {
+        return $.GetGrabbedWindow();
     }
 
     // --- [ SDL_SetWindowMouseRect ] ---
 
     /** {@code bool SDL_SetWindowMouseRect(SDL_Window * window, SDL_Rect const * rect)} */
-    public static boolean nSDL_SetWindowMouseRect(long window, long rect) {
-        long __functionAddress = Functions.SetWindowMouseRect;
-        if (CHECKS) {
-            check(window);
-        }
-        return invokePPZ(window, rect, __functionAddress);
-    }
-
-    /** {@code bool SDL_SetWindowMouseRect(SDL_Window * window, SDL_Rect const * rect)} */
-    @NativeType("bool")
-    public static boolean SDL_SetWindowMouseRect(@NativeType("SDL_Window *") long window, @NativeType("SDL_Rect const *") SDL_Rect rect) {
-        return nSDL_SetWindowMouseRect(window, rect.address());
+    public static @NativeType("bool") boolean SDL_SetWindowMouseRect(@NativeType("SDL_Window *") long window, @NativeType("SDL_Rect const *") SDL_Rect rect) {
+        return $.SetWindowMouseRect(window, rect.address());
     }
 
     // --- [ SDL_GetWindowMouseRect ] ---
 
     /** {@code SDL_Rect const * SDL_GetWindowMouseRect(SDL_Window * window)} */
-    public static long nSDL_GetWindowMouseRect(long window) {
-        long __functionAddress = Functions.GetWindowMouseRect;
-        if (CHECKS) {
-            check(window);
-        }
-        return invokePP(window, __functionAddress);
-    }
-
-    /** {@code SDL_Rect const * SDL_GetWindowMouseRect(SDL_Window * window)} */
-    @NativeType("SDL_Rect const *")
-    public static @Nullable SDL_Rect SDL_GetWindowMouseRect(@NativeType("SDL_Window *") long window) {
-        long __result = nSDL_GetWindowMouseRect(window);
+    public static @Nullable @NativeType("SDL_Rect const *") SDL_Rect SDL_GetWindowMouseRect(@NativeType("SDL_Window *") long window) {
+        var __result = $.GetWindowMouseRect(window);
         return SDL_Rect.createSafe(__result);
     }
 
     // --- [ SDL_SetWindowOpacity ] ---
 
     /** {@code bool SDL_SetWindowOpacity(SDL_Window * window, float opacity)} */
-    @NativeType("bool")
-    public static boolean SDL_SetWindowOpacity(@NativeType("SDL_Window *") long window, float opacity) {
-        long __functionAddress = Functions.SetWindowOpacity;
-        if (CHECKS) {
-            check(window);
-        }
-        return invokePZ(window, opacity, __functionAddress);
+    public static @NativeType("bool") boolean SDL_SetWindowOpacity(@NativeType("SDL_Window *") long window, float opacity) {
+        return $.SetWindowOpacity(window, opacity);
     }
 
     // --- [ SDL_GetWindowOpacity ] ---
 
     /** {@code float SDL_GetWindowOpacity(SDL_Window * window)} */
     public static float SDL_GetWindowOpacity(@NativeType("SDL_Window *") long window) {
-        long __functionAddress = Functions.GetWindowOpacity;
-        if (CHECKS) {
-            check(window);
-        }
-        return invokePF(window, __functionAddress);
+        return $.GetWindowOpacity(window);
     }
 
     // --- [ SDL_SetWindowParent ] ---
 
     /** {@code bool SDL_SetWindowParent(SDL_Window * window, SDL_Window * parent)} */
-    @NativeType("bool")
-    public static boolean SDL_SetWindowParent(@NativeType("SDL_Window *") long window, @NativeType("SDL_Window *") long parent) {
-        long __functionAddress = Functions.SetWindowParent;
-        if (CHECKS) {
-            check(window);
-        }
-        return invokePPZ(window, parent, __functionAddress);
+    public static @NativeType("bool") boolean SDL_SetWindowParent(@NativeType("SDL_Window *") long window, @NativeType("SDL_Window *") long parent) {
+        return $.SetWindowParent(window, parent);
     }
 
     // --- [ SDL_SetWindowModal ] ---
 
     /** {@code bool SDL_SetWindowModal(SDL_Window * window, bool modal)} */
-    @NativeType("bool")
-    public static boolean SDL_SetWindowModal(@NativeType("SDL_Window *") long window, @NativeType("bool") boolean modal) {
-        long __functionAddress = Functions.SetWindowModal;
-        if (CHECKS) {
-            check(window);
-        }
-        return invokePZ(window, modal, __functionAddress);
+    public static @NativeType("bool") boolean SDL_SetWindowModal(@NativeType("SDL_Window *") long window, @NativeType("bool") boolean modal) {
+        return $.SetWindowModal(window, modal);
     }
 
     // --- [ SDL_SetWindowFocusable ] ---
 
     /** {@code bool SDL_SetWindowFocusable(SDL_Window * window, bool focusable)} */
-    @NativeType("bool")
-    public static boolean SDL_SetWindowFocusable(@NativeType("SDL_Window *") long window, @NativeType("bool") boolean focusable) {
-        long __functionAddress = Functions.SetWindowFocusable;
-        if (CHECKS) {
-            check(window);
-        }
-        return invokePZ(window, focusable, __functionAddress);
+    public static @NativeType("bool") boolean SDL_SetWindowFocusable(@NativeType("SDL_Window *") long window, @NativeType("bool") boolean focusable) {
+        return $.SetWindowFocusable(window, focusable);
     }
 
     // --- [ SDL_ShowWindowSystemMenu ] ---
 
     /** {@code bool SDL_ShowWindowSystemMenu(SDL_Window * window, int x, int y)} */
-    @NativeType("bool")
-    public static boolean SDL_ShowWindowSystemMenu(@NativeType("SDL_Window *") long window, int x, int y) {
-        long __functionAddress = Functions.ShowWindowSystemMenu;
-        if (CHECKS) {
-            check(window);
-        }
-        return invokePZ(window, x, y, __functionAddress);
+    public static @NativeType("bool") boolean SDL_ShowWindowSystemMenu(@NativeType("SDL_Window *") long window, int x, int y) {
+        return $.ShowWindowSystemMenu(window, x, y);
     }
 
     // --- [ SDL_SetWindowHitTest ] ---
 
     /** {@code bool SDL_SetWindowHitTest(SDL_Window * window, SDL_HitTest callback, void * callback_data)} */
-    public static boolean nSDL_SetWindowHitTest(long window, long callback, long callback_data) {
-        long __functionAddress = Functions.SetWindowHitTest;
-        if (CHECKS) {
-            check(window);
-        }
-        return invokePPPZ(window, callback, callback_data, __functionAddress);
-    }
-
-    /** {@code bool SDL_SetWindowHitTest(SDL_Window * window, SDL_HitTest callback, void * callback_data)} */
-    @NativeType("bool")
-    public static boolean SDL_SetWindowHitTest(@NativeType("SDL_Window *") long window, @NativeType("SDL_HitTest") @Nullable SDL_HitTestI callback, @NativeType("void *") long callback_data) {
-        return nSDL_SetWindowHitTest(window, memAddressSafe(callback), callback_data);
+    public static @NativeType("bool") boolean SDL_SetWindowHitTest(@NativeType("SDL_Window *") long window, @Nullable SDL_HitTest callback, @NativeType("void *") long callback_data) {
+        return $.SetWindowHitTest(window, memAddressSafe(callback), callback_data);
     }
 
     // --- [ SDL_SetWindowShape ] ---
 
     /** {@code bool SDL_SetWindowShape(SDL_Window * window, SDL_Surface * shape)} */
-    public static boolean nSDL_SetWindowShape(long window, long shape) {
-        long __functionAddress = Functions.SetWindowShape;
-        if (CHECKS) {
-            check(window);
-        }
-        return invokePPZ(window, shape, __functionAddress);
-    }
-
-    /** {@code bool SDL_SetWindowShape(SDL_Window * window, SDL_Surface * shape)} */
-    @NativeType("bool")
-    public static boolean SDL_SetWindowShape(@NativeType("SDL_Window *") long window, @NativeType("SDL_Surface *") @Nullable SDL_Surface shape) {
-        return nSDL_SetWindowShape(window, memAddressSafe(shape));
+    public static @NativeType("bool") boolean SDL_SetWindowShape(@NativeType("SDL_Window *") long window, @Nullable @NativeType("SDL_Surface *") SDL_Surface shape) {
+        return $.SetWindowShape(window, memAddressSafe(shape));
     }
 
     // --- [ SDL_FlashWindow ] ---
 
     /** {@code bool SDL_FlashWindow(SDL_Window * window, SDL_FlashOperation operation)} */
-    @NativeType("bool")
-    public static boolean SDL_FlashWindow(@NativeType("SDL_Window *") long window, @NativeType("SDL_FlashOperation") int operation) {
-        long __functionAddress = Functions.FlashWindow;
-        if (CHECKS) {
-            check(window);
-        }
-        return invokePZ(window, operation, __functionAddress);
+    public static @NativeType("bool") boolean SDL_FlashWindow(@NativeType("SDL_Window *") long window, @NativeType("SDL_FlashOperation") int operation) {
+        return $.FlashWindow(window, operation);
     }
 
     // --- [ SDL_SetWindowProgressState ] ---
 
     /** {@code bool SDL_SetWindowProgressState(SDL_Window * window, SDL_ProgressState state)} */
-    @NativeType("bool")
-    public static boolean SDL_SetWindowProgressState(@NativeType("SDL_Window *") long window, @NativeType("SDL_ProgressState") int state) {
-        long __functionAddress = Functions.SetWindowProgressState;
-        if (CHECKS) {
-            check(window);
-        }
-        return invokePZ(window, state, __functionAddress);
+    public static @NativeType("bool") boolean SDL_SetWindowProgressState(@NativeType("SDL_Window *") long window, @NativeType("SDL_ProgressState") int state) {
+        return $.SetWindowProgressState(window, state);
     }
 
     // --- [ SDL_GetWindowProgressState ] ---
 
     /** {@code SDL_ProgressState SDL_GetWindowProgressState(SDL_Window * window)} */
-    @NativeType("SDL_ProgressState")
-    public static int SDL_GetWindowProgressState(@NativeType("SDL_Window *") long window) {
-        long __functionAddress = Functions.GetWindowProgressState;
-        if (CHECKS) {
-            check(window);
-        }
-        return invokePI(window, __functionAddress);
+    public static @NativeType("SDL_ProgressState") int SDL_GetWindowProgressState(@NativeType("SDL_Window *") long window) {
+        return $.GetWindowProgressState(window);
     }
 
     // --- [ SDL_SetWindowProgressValue ] ---
 
     /** {@code bool SDL_SetWindowProgressValue(SDL_Window * window, float value)} */
-    @NativeType("bool")
-    public static boolean SDL_SetWindowProgressValue(@NativeType("SDL_Window *") long window, float value) {
-        long __functionAddress = Functions.SetWindowProgressValue;
-        if (CHECKS) {
-            check(window);
-        }
-        return invokePZ(window, value, __functionAddress);
+    public static @NativeType("bool") boolean SDL_SetWindowProgressValue(@NativeType("SDL_Window *") long window, float value) {
+        return $.SetWindowProgressValue(window, value);
     }
 
     // --- [ SDL_GetWindowProgressValue ] ---
 
     /** {@code float SDL_GetWindowProgressValue(SDL_Window * window)} */
     public static float SDL_GetWindowProgressValue(@NativeType("SDL_Window *") long window) {
-        long __functionAddress = Functions.GetWindowProgressValue;
-        if (CHECKS) {
-            check(window);
-        }
-        return invokePF(window, __functionAddress);
+        return $.GetWindowProgressValue(window);
     }
 
     // --- [ SDL_DestroyWindow ] ---
 
     /** {@code void SDL_DestroyWindow(SDL_Window * window)} */
     public static void SDL_DestroyWindow(@NativeType("SDL_Window *") long window) {
-        long __functionAddress = Functions.DestroyWindow;
-        if (CHECKS) {
-            check(window);
-        }
-        invokePV(window, __functionAddress);
+        $.DestroyWindow(window);
     }
 
     // --- [ SDL_ScreenSaverEnabled ] ---
 
     /** {@code bool SDL_ScreenSaverEnabled(void)} */
-    @NativeType("bool")
-    public static boolean SDL_ScreenSaverEnabled() {
-        long __functionAddress = Functions.ScreenSaverEnabled;
-        return invokeZ(__functionAddress);
+    public static @NativeType("bool") boolean SDL_ScreenSaverEnabled() {
+        return $.ScreenSaverEnabled();
     }
 
     // --- [ SDL_EnableScreenSaver ] ---
 
     /** {@code bool SDL_EnableScreenSaver(void)} */
-    @NativeType("bool")
-    public static boolean SDL_EnableScreenSaver() {
-        long __functionAddress = Functions.EnableScreenSaver;
-        return invokeZ(__functionAddress);
+    public static @NativeType("bool") boolean SDL_EnableScreenSaver() {
+        return $.EnableScreenSaver();
     }
 
     // --- [ SDL_DisableScreenSaver ] ---
 
     /** {@code bool SDL_DisableScreenSaver(void)} */
-    @NativeType("bool")
-    public static boolean SDL_DisableScreenSaver() {
-        long __functionAddress = Functions.DisableScreenSaver;
-        return invokeZ(__functionAddress);
+    public static @NativeType("bool") boolean SDL_DisableScreenSaver() {
+        return $.DisableScreenSaver();
     }
 
     // --- [ SDL_GL_LoadLibrary ] ---
 
     /** {@code bool SDL_GL_LoadLibrary(char const * path)} */
-    public static boolean nSDL_GL_LoadLibrary(long path) {
-        long __functionAddress = Functions.GL_LoadLibrary;
-        return invokePZ(path, __functionAddress);
-    }
-
-    /** {@code bool SDL_GL_LoadLibrary(char const * path)} */
-    @NativeType("bool")
-    public static boolean SDL_GL_LoadLibrary(@NativeType("char const *") @Nullable ByteBuffer path) {
+    public static @NativeType("bool") boolean SDL_GL_LoadLibrary(@Nullable @NativeType("char const *") ByteBuffer path) {
         if (CHECKS) {
             checkNT1Safe(path);
         }
-        return nSDL_GL_LoadLibrary(memAddressSafe(path));
+        return $.GL_LoadLibrary(memAddressSafe(path));
     }
 
     /** {@code bool SDL_GL_LoadLibrary(char const * path)} */
-    @NativeType("bool")
-    public static boolean SDL_GL_LoadLibrary(@NativeType("char const *") @Nullable CharSequence path) {
-        MemoryStack stack = stackGet(); int stackPointer = stack.getPointer();
+    public static @NativeType("bool") boolean SDL_GL_LoadLibrary(@Nullable @NativeType("char const *") CharSequence path) {
+        var stack = stackGet();
+        var stackPointer = stack.getPointer();
         try {
             stack.nUTF8Safe(path, true);
-            long pathEncoded = path == null ? NULL : stack.getPointerAddress();
-            return nSDL_GL_LoadLibrary(pathEncoded);
+            var pathEncoded = path == null ? NULL : stack.getPointerAddress();
+            return $.GL_LoadLibrary(pathEncoded);
         } finally {
             stack.setPointer(stackPointer);
         }
@@ -1710,28 +1145,21 @@ public class SDLVideo {
     // --- [ SDL_GL_GetProcAddress ] ---
 
     /** {@code SDL_FunctionPointer SDL_GL_GetProcAddress(char const * proc)} */
-    public static long nSDL_GL_GetProcAddress(long proc) {
-        long __functionAddress = Functions.GL_GetProcAddress;
-        return invokePP(proc, __functionAddress);
-    }
-
-    /** {@code SDL_FunctionPointer SDL_GL_GetProcAddress(char const * proc)} */
-    @NativeType("SDL_FunctionPointer")
-    public static long SDL_GL_GetProcAddress(@NativeType("char const *") ByteBuffer proc) {
+    public static @NativeType("SDL_FunctionPointer") long SDL_GL_GetProcAddress(@NativeType("char const *") ByteBuffer proc) {
         if (CHECKS) {
             checkNT1(proc);
         }
-        return nSDL_GL_GetProcAddress(memAddress(proc));
+        return $.GL_GetProcAddress(memAddress(proc));
     }
 
     /** {@code SDL_FunctionPointer SDL_GL_GetProcAddress(char const * proc)} */
-    @NativeType("SDL_FunctionPointer")
-    public static long SDL_GL_GetProcAddress(@NativeType("char const *") CharSequence proc) {
-        MemoryStack stack = stackGet(); int stackPointer = stack.getPointer();
+    public static @NativeType("SDL_FunctionPointer") long SDL_GL_GetProcAddress(@NativeType("char const *") CharSequence proc) {
+        var stack = stackGet();
+        var stackPointer = stack.getPointer();
         try {
             stack.nASCII(proc, true);
-            long procEncoded = stack.getPointerAddress();
-            return nSDL_GL_GetProcAddress(procEncoded);
+            var procEncoded = stack.getPointerAddress();
+            return $.GL_GetProcAddress(procEncoded);
         } finally {
             stack.setPointer(stackPointer);
         }
@@ -1740,28 +1168,21 @@ public class SDLVideo {
     // --- [ SDL_EGL_GetProcAddress ] ---
 
     /** {@code SDL_FunctionPointer SDL_EGL_GetProcAddress(char const * proc)} */
-    public static long nSDL_EGL_GetProcAddress(long proc) {
-        long __functionAddress = Functions.EGL_GetProcAddress;
-        return invokePP(proc, __functionAddress);
-    }
-
-    /** {@code SDL_FunctionPointer SDL_EGL_GetProcAddress(char const * proc)} */
-    @NativeType("SDL_FunctionPointer")
-    public static long SDL_EGL_GetProcAddress(@NativeType("char const *") ByteBuffer proc) {
+    public static @NativeType("SDL_FunctionPointer") long SDL_EGL_GetProcAddress(@NativeType("char const *") ByteBuffer proc) {
         if (CHECKS) {
             checkNT1(proc);
         }
-        return nSDL_EGL_GetProcAddress(memAddress(proc));
+        return $.EGL_GetProcAddress(memAddress(proc));
     }
 
     /** {@code SDL_FunctionPointer SDL_EGL_GetProcAddress(char const * proc)} */
-    @NativeType("SDL_FunctionPointer")
-    public static long SDL_EGL_GetProcAddress(@NativeType("char const *") CharSequence proc) {
-        MemoryStack stack = stackGet(); int stackPointer = stack.getPointer();
+    public static @NativeType("SDL_FunctionPointer") long SDL_EGL_GetProcAddress(@NativeType("char const *") CharSequence proc) {
+        var stack = stackGet();
+        var stackPointer = stack.getPointer();
         try {
             stack.nASCII(proc, true);
-            long procEncoded = stack.getPointerAddress();
-            return nSDL_EGL_GetProcAddress(procEncoded);
+            var procEncoded = stack.getPointerAddress();
+            return $.EGL_GetProcAddress(procEncoded);
         } finally {
             stack.setPointer(stackPointer);
         }
@@ -1771,35 +1192,27 @@ public class SDLVideo {
 
     /** {@code void SDL_GL_UnloadLibrary(void)} */
     public static void SDL_GL_UnloadLibrary() {
-        long __functionAddress = Functions.GL_UnloadLibrary;
-        invokeV(__functionAddress);
+        $.GL_UnloadLibrary();
     }
 
     // --- [ SDL_GL_ExtensionSupported ] ---
 
     /** {@code bool SDL_GL_ExtensionSupported(char const * extension)} */
-    public static boolean nSDL_GL_ExtensionSupported(long extension) {
-        long __functionAddress = Functions.GL_ExtensionSupported;
-        return invokePZ(extension, __functionAddress);
-    }
-
-    /** {@code bool SDL_GL_ExtensionSupported(char const * extension)} */
-    @NativeType("bool")
-    public static boolean SDL_GL_ExtensionSupported(@NativeType("char const *") ByteBuffer extension) {
+    public static @NativeType("bool") boolean SDL_GL_ExtensionSupported(@NativeType("char const *") ByteBuffer extension) {
         if (CHECKS) {
             checkNT1(extension);
         }
-        return nSDL_GL_ExtensionSupported(memAddress(extension));
+        return $.GL_ExtensionSupported(memAddress(extension));
     }
 
     /** {@code bool SDL_GL_ExtensionSupported(char const * extension)} */
-    @NativeType("bool")
-    public static boolean SDL_GL_ExtensionSupported(@NativeType("char const *") CharSequence extension) {
-        MemoryStack stack = stackGet(); int stackPointer = stack.getPointer();
+    public static @NativeType("bool") boolean SDL_GL_ExtensionSupported(@NativeType("char const *") CharSequence extension) {
+        var stack = stackGet();
+        var stackPointer = stack.getPointer();
         try {
             stack.nASCII(extension, true);
-            long extensionEncoded = stack.getPointerAddress();
-            return nSDL_GL_ExtensionSupported(extensionEncoded);
+            var extensionEncoded = stack.getPointerAddress();
+            return $.GL_ExtensionSupported(extensionEncoded);
         } finally {
             stack.setPointer(stackPointer);
         }
@@ -1809,197 +1222,138 @@ public class SDLVideo {
 
     /** {@code void SDL_GL_ResetAttributes(void)} */
     public static void SDL_GL_ResetAttributes() {
-        long __functionAddress = Functions.GL_ResetAttributes;
-        invokeV(__functionAddress);
+        $.GL_ResetAttributes();
     }
 
     // --- [ SDL_GL_SetAttribute ] ---
 
     /** {@code bool SDL_GL_SetAttribute(SDL_GLAttr attr, int value)} */
-    @NativeType("bool")
-    public static boolean SDL_GL_SetAttribute(@NativeType("SDL_GLAttr") int attr, int value) {
-        long __functionAddress = Functions.GL_SetAttribute;
-        return invokeZ(attr, value, __functionAddress);
+    public static @NativeType("bool") boolean SDL_GL_SetAttribute(@NativeType("SDL_GLAttr") int attr, int value) {
+        return $.GL_SetAttribute(attr, value);
     }
 
     // --- [ SDL_GL_GetAttribute ] ---
 
     /** {@code bool SDL_GL_GetAttribute(SDL_GLAttr attr, int * value)} */
-    public static boolean nSDL_GL_GetAttribute(int attr, long value) {
-        long __functionAddress = Functions.GL_GetAttribute;
-        return invokePZ(attr, value, __functionAddress);
-    }
-
-    /** {@code bool SDL_GL_GetAttribute(SDL_GLAttr attr, int * value)} */
-    @NativeType("bool")
-    public static boolean SDL_GL_GetAttribute(@NativeType("SDL_GLAttr") int attr, @NativeType("int *") IntBuffer value) {
+    public static @NativeType("bool") boolean SDL_GL_GetAttribute(@NativeType("SDL_GLAttr") int attr, @NativeType("int *") IntBuffer value) {
         if (CHECKS) {
             check(value, 1);
         }
-        return nSDL_GL_GetAttribute(attr, memAddress(value));
+        return $.GL_GetAttribute(attr, memAddress(value));
     }
 
     // --- [ SDL_GL_CreateContext ] ---
 
     /** {@code SDL_GLContext SDL_GL_CreateContext(SDL_Window * window)} */
-    @NativeType("SDL_GLContext")
-    public static long SDL_GL_CreateContext(@NativeType("SDL_Window *") long window) {
-        long __functionAddress = Functions.GL_CreateContext;
-        if (CHECKS) {
-            check(window);
-        }
-        return invokePP(window, __functionAddress);
+    public static @NativeType("SDL_GLContext") long SDL_GL_CreateContext(@NativeType("SDL_Window *") long window) {
+        return $.GL_CreateContext(window);
     }
 
     // --- [ SDL_GL_MakeCurrent ] ---
 
     /** {@code bool SDL_GL_MakeCurrent(SDL_Window * window, SDL_GLContext context)} */
-    @NativeType("bool")
-    public static boolean SDL_GL_MakeCurrent(@NativeType("SDL_Window *") long window, @NativeType("SDL_GLContext") long context) {
-        long __functionAddress = Functions.GL_MakeCurrent;
-        return invokePPZ(window, context, __functionAddress);
+    public static @NativeType("bool") boolean SDL_GL_MakeCurrent(@NativeType("SDL_Window *") long window, @NativeType("SDL_GLContext") long context) {
+        return $.GL_MakeCurrent(window, context);
     }
 
     // --- [ SDL_GL_GetCurrentWindow ] ---
 
     /** {@code SDL_Window * SDL_GL_GetCurrentWindow(void)} */
-    @NativeType("SDL_Window *")
-    public static long SDL_GL_GetCurrentWindow() {
-        long __functionAddress = Functions.GL_GetCurrentWindow;
-        return invokeP(__functionAddress);
+    public static @NativeType("SDL_Window *") long SDL_GL_GetCurrentWindow() {
+        return $.GL_GetCurrentWindow();
     }
 
     // --- [ SDL_GL_GetCurrentContext ] ---
 
     /** {@code SDL_GLContext SDL_GL_GetCurrentContext(void)} */
-    @NativeType("SDL_GLContext")
-    public static long SDL_GL_GetCurrentContext() {
-        long __functionAddress = Functions.GL_GetCurrentContext;
-        return invokeP(__functionAddress);
+    public static @NativeType("SDL_GLContext") long SDL_GL_GetCurrentContext() {
+        return $.GL_GetCurrentContext();
     }
 
     // --- [ SDL_EGL_GetCurrentDisplay ] ---
 
     /** {@code SDL_EGLDisplay SDL_EGL_GetCurrentDisplay(void)} */
-    @NativeType("SDL_EGLDisplay")
-    public static long SDL_EGL_GetCurrentDisplay() {
-        long __functionAddress = Functions.EGL_GetCurrentDisplay;
-        return invokeP(__functionAddress);
+    public static @NativeType("SDL_EGLDisplay") long SDL_EGL_GetCurrentDisplay() {
+        return $.EGL_GetCurrentDisplay();
     }
 
     // --- [ SDL_EGL_GetCurrentConfig ] ---
 
     /** {@code SDL_EGLConfig SDL_EGL_GetCurrentConfig(void)} */
-    @NativeType("SDL_EGLConfig")
-    public static long SDL_EGL_GetCurrentConfig() {
-        long __functionAddress = Functions.EGL_GetCurrentConfig;
-        return invokeP(__functionAddress);
+    public static @NativeType("SDL_EGLConfig") long SDL_EGL_GetCurrentConfig() {
+        return $.EGL_GetCurrentConfig();
     }
 
     // --- [ SDL_EGL_GetWindowSurface ] ---
 
     /** {@code SDL_EGLSurface SDL_EGL_GetWindowSurface(SDL_Window * window)} */
-    @NativeType("SDL_EGLSurface")
-    public static long SDL_EGL_GetWindowSurface(@NativeType("SDL_Window *") long window) {
-        long __functionAddress = Functions.EGL_GetWindowSurface;
-        if (CHECKS) {
-            check(window);
-        }
-        return invokePP(window, __functionAddress);
+    public static @NativeType("SDL_EGLSurface") long SDL_EGL_GetWindowSurface(@NativeType("SDL_Window *") long window) {
+        return $.EGL_GetWindowSurface(window);
     }
 
     // --- [ SDL_EGL_SetAttributeCallbacks ] ---
 
     /** {@code void SDL_EGL_SetAttributeCallbacks(SDL_EGLAttribArrayCallback platformAttribCallback, SDL_EGLIntArrayCallback surfaceAttribCallback, SDL_EGLIntArrayCallback contextAttribCallback, void * userdata)} */
-    public static void nSDL_EGL_SetAttributeCallbacks(long platformAttribCallback, long surfaceAttribCallback, long contextAttribCallback, long userdata) {
-        long __functionAddress = Functions.EGL_SetAttributeCallbacks;
-        invokePPPPV(platformAttribCallback, surfaceAttribCallback, contextAttribCallback, userdata, __functionAddress);
-    }
-
-    /** {@code void SDL_EGL_SetAttributeCallbacks(SDL_EGLAttribArrayCallback platformAttribCallback, SDL_EGLIntArrayCallback surfaceAttribCallback, SDL_EGLIntArrayCallback contextAttribCallback, void * userdata)} */
-    public static void SDL_EGL_SetAttributeCallbacks(@NativeType("SDL_EGLAttribArrayCallback") @Nullable SDL_EGLAttribArrayCallbackI platformAttribCallback, @NativeType("SDL_EGLIntArrayCallback") @Nullable SDL_EGLIntArrayCallbackI surfaceAttribCallback, @NativeType("SDL_EGLIntArrayCallback") @Nullable SDL_EGLIntArrayCallbackI contextAttribCallback, @NativeType("void *") long userdata) {
-        nSDL_EGL_SetAttributeCallbacks(memAddressSafe(platformAttribCallback), memAddressSafe(surfaceAttribCallback), memAddressSafe(contextAttribCallback), userdata);
+    public static void SDL_EGL_SetAttributeCallbacks(@Nullable SDL_EGLAttribArrayCallback platformAttribCallback, @Nullable SDL_EGLIntArrayCallback surfaceAttribCallback, @Nullable SDL_EGLIntArrayCallback contextAttribCallback, @NativeType("void *") long userdata) {
+        $.EGL_SetAttributeCallbacks(memAddressSafe(platformAttribCallback), memAddressSafe(surfaceAttribCallback), memAddressSafe(contextAttribCallback), userdata);
     }
 
     // --- [ SDL_GL_SetSwapInterval ] ---
 
     /** {@code bool SDL_GL_SetSwapInterval(int interval)} */
-    @NativeType("bool")
-    public static boolean SDL_GL_SetSwapInterval(int interval) {
-        long __functionAddress = Functions.GL_SetSwapInterval;
-        return invokeZ(interval, __functionAddress);
+    public static @NativeType("bool") boolean SDL_GL_SetSwapInterval(int interval) {
+        return $.GL_SetSwapInterval(interval);
     }
 
     // --- [ SDL_GL_GetSwapInterval ] ---
 
     /** {@code bool SDL_GL_GetSwapInterval(int * interval)} */
-    public static boolean nSDL_GL_GetSwapInterval(long interval) {
-        long __functionAddress = Functions.GL_GetSwapInterval;
-        return invokePZ(interval, __functionAddress);
-    }
-
-    /** {@code bool SDL_GL_GetSwapInterval(int * interval)} */
-    @NativeType("bool")
-    public static boolean SDL_GL_GetSwapInterval(@NativeType("int *") IntBuffer interval) {
+    public static @NativeType("bool") boolean SDL_GL_GetSwapInterval(@NativeType("int *") IntBuffer interval) {
         if (CHECKS) {
             check(interval, 1);
         }
-        return nSDL_GL_GetSwapInterval(memAddress(interval));
+        return $.GL_GetSwapInterval(memAddress(interval));
     }
 
     // --- [ SDL_GL_SwapWindow ] ---
 
     /** {@code bool SDL_GL_SwapWindow(SDL_Window * window)} */
-    @NativeType("bool")
-    public static boolean SDL_GL_SwapWindow(@NativeType("SDL_Window *") long window) {
-        long __functionAddress = Functions.GL_SwapWindow;
-        if (CHECKS) {
-            check(window);
-        }
-        return invokePZ(window, __functionAddress);
+    public static @NativeType("bool") boolean SDL_GL_SwapWindow(@NativeType("SDL_Window *") long window) {
+        return $.GL_SwapWindow(window);
     }
 
     // --- [ SDL_GL_DestroyContext ] ---
 
     /** {@code bool SDL_GL_DestroyContext(SDL_GLContext context)} */
-    @NativeType("bool")
-    public static boolean SDL_GL_DestroyContext(@NativeType("SDL_GLContext") long context) {
-        long __functionAddress = Functions.GL_DestroyContext;
-        if (CHECKS) {
-            check(context);
-        }
-        return invokePZ(context, __functionAddress);
+    public static @NativeType("bool") boolean SDL_GL_DestroyContext(@NativeType("SDL_GLContext") long context) {
+        return $.GL_DestroyContext(context);
     }
 
     // --- [ SDL_WINDOWPOS_UNDEFINED_DISPLAY ] ---
 
     /** {@code uint32_t SDL_WINDOWPOS_UNDEFINED_DISPLAY(SDL_DisplayID X)} */
-    @NativeType("uint32_t")
-    public static int SDL_WINDOWPOS_UNDEFINED_DISPLAY(@NativeType("SDL_DisplayID") int X) {
+    public static @NativeType("uint32_t") int SDL_WINDOWPOS_UNDEFINED_DISPLAY(@NativeType("SDL_DisplayID") int X) {
         return SDL_WINDOWPOS_UNDEFINED_MASK | X;
     }
 
     // --- [ SDL_WINDOWPOS_ISUNDEFINED ] ---
 
     /** {@code bool SDL_WINDOWPOS_ISUNDEFINED(uint32_t X)} */
-    @NativeType("bool")
-    public static boolean SDL_WINDOWPOS_ISUNDEFINED(@NativeType("uint32_t") int X) {
+    public static @NativeType("bool") boolean SDL_WINDOWPOS_ISUNDEFINED(@NativeType("uint32_t") int X) {
         return (X & 0xFFFF0000) == SDL_WINDOWPOS_UNDEFINED_MASK;
     }
 
     // --- [ SDL_WINDOWPOS_CENTERED_DISPLAY ] ---
 
     /** {@code uint32_t SDL_WINDOWPOS_CENTERED_DISPLAY(SDL_DisplayID X)} */
-    @NativeType("uint32_t")
-    public static int SDL_WINDOWPOS_CENTERED_DISPLAY(@NativeType("SDL_DisplayID") int X) {
+    public static @NativeType("uint32_t") int SDL_WINDOWPOS_CENTERED_DISPLAY(@NativeType("SDL_DisplayID") int X) {
         return SDL_WINDOWPOS_CENTERED_MASK | X;
     }
 
     // --- [ SDL_WINDOWPOS_ISCENTERED ] ---
 
     /** {@code bool SDL_WINDOWPOS_ISCENTERED(uint32_t X)} */
-    @NativeType("bool")
-    public static boolean SDL_WINDOWPOS_ISCENTERED(@NativeType("uint32_t") int X) {
+    public static @NativeType("bool") boolean SDL_WINDOWPOS_ISCENTERED(@NativeType("uint32_t") int X) {
         return (X & 0xFFFF0000) == SDL_WINDOWPOS_CENTERED_MASK;
     }
 

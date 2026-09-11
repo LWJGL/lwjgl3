@@ -21,7 +21,7 @@ import static org.lwjgl.system.MemoryUtil.*;
  * }}</pre>
  */
 @NativeType("struct nk_config_stack_flags_element")
-class NkConfigStackFlagsElement extends Struct<NkConfigStackFlagsElement> {
+public class NkConfigStackFlagsElement extends Struct<NkConfigStackFlagsElement> {
 
     /** The struct size in bytes. */
     public static final int SIZEOF;
@@ -35,7 +35,7 @@ class NkConfigStackFlagsElement extends Struct<NkConfigStackFlagsElement> {
         OLD_VALUE;
 
     static {
-        Layout layout = __struct(
+        var layout = __struct(
             __member(POINTER_SIZE),
             __member(4)
         );
@@ -62,19 +62,18 @@ class NkConfigStackFlagsElement extends Struct<NkConfigStackFlagsElement> {
      *
      * <p>The created instance holds a strong reference to the container object.</p>
      */
-    NkConfigStackFlagsElement(ByteBuffer container) {
-        super(memAddress(container), __checkContainer(container, SIZEOF));
+    public NkConfigStackFlagsElement(ByteBuffer container) {
+        __checkContainer(container, SIZEOF);
+        super(memAddress(container), container);
     }
 
     @Override
     public int sizeof() { return SIZEOF; }
 
     /** @return a {@link IntBuffer} view of the data pointed to by the {@code pValues} field. */
-    @NativeType("nk_flags *")
-    public IntBuffer pValues(int capacity) { return npValues(address(), capacity); }
+    public @NativeType("nk_flags *") IntBuffer pValues(int capacity) { return npValues(address(), capacity); }
     /** @return the value of the {@code old_value} field. */
-    @NativeType("nk_flags")
-    public int old_value() { return nold_value(address()); }
+    public @NativeType("nk_flags") int old_value() { return nold_value(address()); }
 
     // -----------------------------------
 
@@ -107,7 +106,7 @@ class NkConfigStackFlagsElement extends Struct<NkConfigStackFlagsElement> {
 
     /** Unsafe version of {@link #pValues(int) pValues}. */
     public static IntBuffer npValues(long struct, int capacity) { return memIntBuffer(memGetAddress(struct + NkConfigStackFlagsElement.PVALUES), capacity); }
-    /** Unsafe version of {@link #old_value}. */
+    /** Unsafe version of {@link #old_value() old_value}. */
     public static int nold_value(long struct) { return memGetInt(struct + NkConfigStackFlagsElement.OLD_VALUE); }
 
     // -----------------------------------
@@ -154,11 +153,9 @@ class NkConfigStackFlagsElement extends Struct<NkConfigStackFlagsElement> {
         }
 
         /** @return a {@link IntBuffer} view of the data pointed to by the {@code pValues} field. */
-        @NativeType("nk_flags *")
-        public IntBuffer pValues(int capacity) { return NkConfigStackFlagsElement.npValues(address(), capacity); }
+        public @NativeType("nk_flags *") IntBuffer pValues(int capacity) { return NkConfigStackFlagsElement.npValues(address(), capacity); }
         /** @return the value of the {@code old_value} field. */
-        @NativeType("nk_flags")
-        public int old_value() { return NkConfigStackFlagsElement.nold_value(address()); }
+        public @NativeType("nk_flags") int old_value() { return NkConfigStackFlagsElement.nold_value(address()); }
 
     }
 

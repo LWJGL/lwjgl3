@@ -5,12 +5,22 @@
  */
 package org.lwjgl.opencl;
 
-import org.lwjgl.system.*;
+import java.lang.foreign.*;
 
-import static org.lwjgl.system.Checks.*;
-import static org.lwjgl.system.JNI.*;
+import org.lwjgl.system.*;
+import org.lwjgl.system.ffm.*;
+
+import static org.lwjgl.system.ffm.FFM.*;
 
 public class EXTBufferDeviceAddress {
+
+    public static final Binding $ = ffmGenerate(Binding.class, CL.LIBRARY_CONFIG);
+
+    @FFMFunctionAddress
+    @FFMPrefix("cl")
+    public interface Binding {
+        int SetKernelArgDevicePointerEXT(MemorySegment __functionAddress, @FFMPointer long kernel, @FFMUnsigned int arg_index, long arg_value);
+    }
 
     public static final long CL_MEM_DEVICE_PRIVATE_ADDRESS_EXT = 0x5000L;
 
@@ -25,14 +35,9 @@ public class EXTBufferDeviceAddress {
     // --- [ clSetKernelArgDevicePointerEXT ] ---
 
     /** {@code cl_int clSetKernelArgDevicePointerEXT(cl_kernel kernel, cl_uint arg_index, cl_mem_device_address_ext arg_value)} */
-    @NativeType("cl_int")
-    public static int clSetKernelArgDevicePointerEXT(@NativeType("cl_kernel") long kernel, @NativeType("cl_uint") int arg_index, @NativeType("cl_mem_device_address_ext") long arg_value) {
-        long __functionAddress = CL.getICD().clSetKernelArgDevicePointerEXT;
-        if (CHECKS) {
-            check(__functionAddress);
-            check(kernel);
-        }
-        return callPJI(kernel, arg_index, arg_value, __functionAddress);
+    public static @NativeType("cl_int") int clSetKernelArgDevicePointerEXT(@NativeType("cl_kernel") long kernel, @NativeType("cl_uint") int arg_index, @NativeType("cl_mem_device_address_ext") long arg_value) {
+        var __functionAddress = CL.getICD().clSetKernelArgDevicePointerEXT;
+        return $.SetKernelArgDevicePointerEXT(__functionAddress, kernel, arg_index, arg_value);
     }
 
 }

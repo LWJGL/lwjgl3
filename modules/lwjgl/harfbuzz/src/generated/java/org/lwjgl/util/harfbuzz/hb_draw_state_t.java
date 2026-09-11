@@ -13,7 +13,6 @@ import org.lwjgl.*;
 import org.lwjgl.system.*;
 
 import static org.lwjgl.system.MemoryUtil.*;
-import static org.lwjgl.system.MemoryStack.*;
 
 /**
  * <pre><code>
@@ -58,7 +57,7 @@ public class hb_draw_state_t extends Struct<hb_draw_state_t> implements NativeRe
     static {
         hb_var_num_t.createSafe(NULL);
 
-        Layout layout = __struct(
+        var layout = __struct(
             __member(4),
             __member(4),
             __member(4),
@@ -106,15 +105,15 @@ public class hb_draw_state_t extends Struct<hb_draw_state_t> implements NativeRe
      * <p>The created instance holds a strong reference to the container object.</p>
      */
     public hb_draw_state_t(ByteBuffer container) {
-        super(memAddress(container), __checkContainer(container, SIZEOF));
+        __checkContainer(container, SIZEOF);
+        super(memAddress(container), container);
     }
 
     @Override
     public int sizeof() { return SIZEOF; }
 
     /** @return the value of the {@code path_open} field. */
-    @NativeType("hb_bool_t")
-    public boolean path_open() { return npath_open(address()) != 0; }
+    public @NativeType("hb_bool_t") boolean path_open() { return npath_open(address()) != 0; }
     /** @return the value of the {@code path_start_x} field. */
     public float path_start_x() { return npath_start_x(address()); }
     /** @return the value of the {@code path_start_y} field. */
@@ -148,7 +147,6 @@ public class hb_draw_state_t extends Struct<hb_draw_state_t> implements NativeRe
         path_start_y(path_start_y);
         current_x(current_x);
         current_y(current_y);
-
         return this;
     }
 
@@ -178,7 +176,7 @@ public class hb_draw_state_t extends Struct<hb_draw_state_t> implements NativeRe
 
     /** Returns a new {@code hb_draw_state_t} instance allocated with {@link BufferUtils}. */
     public static hb_draw_state_t create() {
-        ByteBuffer container = BufferUtils.createByteBuffer(SIZEOF);
+        var container = BufferUtils.createByteBuffer(SIZEOF);
         return new hb_draw_state_t(memAddress(container), container);
     }
 
@@ -216,7 +214,7 @@ public class hb_draw_state_t extends Struct<hb_draw_state_t> implements NativeRe
      * @param capacity the buffer capacity
      */
     public static hb_draw_state_t.Buffer create(int capacity) {
-        ByteBuffer container = __create(capacity, SIZEOF);
+        var container = __create(capacity, SIZEOF);
         return new Buffer(memAddress(container), container, -1, 0, capacity, capacity);
     }
 
@@ -275,15 +273,15 @@ public class hb_draw_state_t extends Struct<hb_draw_state_t> implements NativeRe
 
     // -----------------------------------
 
-    /** Unsafe version of {@link #path_open}. */
+    /** Unsafe version of {@link #path_open() path_open}. */
     public static int npath_open(long struct) { return memGetInt(struct + hb_draw_state_t.PATH_OPEN); }
-    /** Unsafe version of {@link #path_start_x}. */
+    /** Unsafe version of {@link #path_start_x() path_start_x}. */
     public static float npath_start_x(long struct) { return memGetFloat(struct + hb_draw_state_t.PATH_START_X); }
-    /** Unsafe version of {@link #path_start_y}. */
+    /** Unsafe version of {@link #path_start_y() path_start_y}. */
     public static float npath_start_y(long struct) { return memGetFloat(struct + hb_draw_state_t.PATH_START_Y); }
-    /** Unsafe version of {@link #current_x}. */
+    /** Unsafe version of {@link #current_x() current_x}. */
     public static float ncurrent_x(long struct) { return memGetFloat(struct + hb_draw_state_t.CURRENT_X); }
-    /** Unsafe version of {@link #current_y}. */
+    /** Unsafe version of {@link #current_y() current_y}. */
     public static float ncurrent_y(long struct) { return memGetFloat(struct + hb_draw_state_t.CURRENT_Y); }
     static hb_var_num_t nreserved1(long struct) { return hb_var_num_t.create(struct + hb_draw_state_t.RESERVED1); }
     static hb_var_num_t nreserved2(long struct) { return hb_var_num_t.create(struct + hb_draw_state_t.RESERVED2); }
@@ -355,8 +353,7 @@ public class hb_draw_state_t extends Struct<hb_draw_state_t> implements NativeRe
         }
 
         /** @return the value of the {@code path_open} field. */
-        @NativeType("hb_bool_t")
-        public boolean path_open() { return hb_draw_state_t.npath_open(address()) != 0; }
+        public @NativeType("hb_bool_t") boolean path_open() { return hb_draw_state_t.npath_open(address()) != 0; }
         /** @return the value of the {@code path_start_x} field. */
         public float path_start_x() { return hb_draw_state_t.npath_start_x(address()); }
         /** @return the value of the {@code path_start_y} field. */

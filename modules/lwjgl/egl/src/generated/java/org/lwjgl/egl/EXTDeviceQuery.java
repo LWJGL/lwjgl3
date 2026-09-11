@@ -7,15 +7,27 @@ package org.lwjgl.egl;
 
 import org.jspecify.annotations.*;
 
-import org.lwjgl.*;
+import java.lang.foreign.*;
 
+import org.lwjgl.*;
 import org.lwjgl.system.*;
+import org.lwjgl.system.ffm.*;
 
 import static org.lwjgl.system.Checks.*;
-import static org.lwjgl.system.JNI.*;
 import static org.lwjgl.system.MemoryUtil.*;
+import static org.lwjgl.system.ffm.FFM.*;
 
 public class EXTDeviceQuery {
+
+    public static final Binding $ = ffmGenerate(Binding.class, EGL.LIBRARY_CONFIG);
+
+    @FFMFunctionAddress
+    @FFMPrefix("egl")
+    public interface Binding {
+        @FFMBooleanInt boolean QueryDeviceAttribEXT(MemorySegment __functionAddress, @FFMPointer long device, int attribute, @FFMPointer long value);
+        @FFMPointer long QueryDeviceStringEXT(MemorySegment __functionAddress, @FFMPointer long device, int name);
+        @FFMBooleanInt boolean QueryDisplayAttribEXT(MemorySegment __functionAddress, @FFMPointer long dpy, int attribute, @FFMPointer long value);
+    }
 
     public static final int
         EGL_BAD_DEVICE_EXT = 0x322B,
@@ -31,17 +43,12 @@ public class EXTDeviceQuery {
 
     /** {@code EGLBoolean eglQueryDeviceAttribEXT(EGLDeviceEXT device, EGLint attribute, EGLAttrib * value)} */
     public static int neglQueryDeviceAttribEXT(long device, int attribute, long value) {
-        long __functionAddress = EGL.getCapabilities().eglQueryDeviceAttribEXT;
-        if (CHECKS) {
-            check(__functionAddress);
-            check(device);
-        }
-        return callPPI(device, attribute, value, __functionAddress);
+        var __functionAddress = EGL.getCapabilities().eglQueryDeviceAttribEXT;
+        return $.QueryDeviceAttribEXT(__functionAddress, device, attribute, value) ? 1 : 0;
     }
 
     /** {@code EGLBoolean eglQueryDeviceAttribEXT(EGLDeviceEXT device, EGLint attribute, EGLAttrib * value)} */
-    @NativeType("EGLBoolean")
-    public static boolean eglQueryDeviceAttribEXT(@NativeType("EGLDeviceEXT") long device, @NativeType("EGLint") int attribute, @NativeType("EGLAttrib *") PointerBuffer value) {
+    public static @NativeType("EGLBoolean") boolean eglQueryDeviceAttribEXT(@NativeType("EGLDeviceEXT") long device, @NativeType("EGLint") int attribute, @NativeType("EGLAttrib *") PointerBuffer value) {
         if (CHECKS) {
             check(value, 1);
         }
@@ -52,18 +59,13 @@ public class EXTDeviceQuery {
 
     /** {@code char * eglQueryDeviceStringEXT(EGLDeviceEXT device, EGLint name)} */
     public static long neglQueryDeviceStringEXT(long device, int name) {
-        long __functionAddress = EGL.getCapabilities().eglQueryDeviceStringEXT;
-        if (CHECKS) {
-            check(__functionAddress);
-            check(device);
-        }
-        return callPP(device, name, __functionAddress);
+        var __functionAddress = EGL.getCapabilities().eglQueryDeviceStringEXT;
+        return $.QueryDeviceStringEXT(__functionAddress, device, name);
     }
 
     /** {@code char * eglQueryDeviceStringEXT(EGLDeviceEXT device, EGLint name)} */
-    @NativeType("char *")
-    public static @Nullable String eglQueryDeviceStringEXT(@NativeType("EGLDeviceEXT") long device, @NativeType("EGLint") int name) {
-        long __result = neglQueryDeviceStringEXT(device, name);
+    public static @Nullable @NativeType("char *") String eglQueryDeviceStringEXT(@NativeType("EGLDeviceEXT") long device, @NativeType("EGLint") int name) {
+        var __result = neglQueryDeviceStringEXT(device, name);
         return memASCIISafe(__result);
     }
 
@@ -71,17 +73,12 @@ public class EXTDeviceQuery {
 
     /** {@code EGLBoolean eglQueryDisplayAttribEXT(EGLDisplay dpy, EGLint attribute, EGLAttrib * value)} */
     public static int neglQueryDisplayAttribEXT(long dpy, int attribute, long value) {
-        long __functionAddress = EGL.getCapabilities().eglQueryDisplayAttribEXT;
-        if (CHECKS) {
-            check(__functionAddress);
-            check(dpy);
-        }
-        return callPPI(dpy, attribute, value, __functionAddress);
+        var __functionAddress = EGL.getCapabilities().eglQueryDisplayAttribEXT;
+        return $.QueryDisplayAttribEXT(__functionAddress, dpy, attribute, value) ? 1 : 0;
     }
 
     /** {@code EGLBoolean eglQueryDisplayAttribEXT(EGLDisplay dpy, EGLint attribute, EGLAttrib * value)} */
-    @NativeType("EGLBoolean")
-    public static boolean eglQueryDisplayAttribEXT(@NativeType("EGLDisplay") long dpy, @NativeType("EGLint") int attribute, @NativeType("EGLAttrib *") PointerBuffer value) {
+    public static @NativeType("EGLBoolean") boolean eglQueryDisplayAttribEXT(@NativeType("EGLDisplay") long dpy, @NativeType("EGLint") int attribute, @NativeType("EGLAttrib *") PointerBuffer value) {
         if (CHECKS) {
             check(value, 1);
         }

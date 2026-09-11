@@ -14,7 +14,6 @@ import org.lwjgl.system.*;
 
 import static org.lwjgl.system.Checks.*;
 import static org.lwjgl.system.MemoryUtil.*;
-import static org.lwjgl.system.MemoryStack.*;
 
 /**
  * <pre><code>
@@ -40,7 +39,7 @@ public class AIMaterial extends Struct<AIMaterial> implements NativeResource {
         MNUMALLOCATED;
 
     static {
-        Layout layout = __struct(
+        var layout = __struct(
             __member(POINTER_SIZE),
             __member(4),
             __member(4)
@@ -70,21 +69,19 @@ public class AIMaterial extends Struct<AIMaterial> implements NativeResource {
      * <p>The created instance holds a strong reference to the container object.</p>
      */
     public AIMaterial(ByteBuffer container) {
-        super(memAddress(container), __checkContainer(container, SIZEOF));
+        __checkContainer(container, SIZEOF);
+        super(memAddress(container), container);
     }
 
     @Override
     public int sizeof() { return SIZEOF; }
 
     /** @return a {@link PointerBuffer} view of the data pointed to by the {@code mProperties} field. */
-    @NativeType("struct aiMaterialProperty **")
-    public PointerBuffer mProperties() { return nmProperties(address()); }
+    public @NativeType("struct aiMaterialProperty **") PointerBuffer mProperties() { return nmProperties(address()); }
     /** @return the value of the {@code mNumProperties} field. */
-    @NativeType("unsigned int")
-    public int mNumProperties() { return nmNumProperties(address()); }
+    public @NativeType("unsigned int") int mNumProperties() { return nmNumProperties(address()); }
     /** @return the value of the {@code mNumAllocated} field. */
-    @NativeType("unsigned int")
-    public int mNumAllocated() { return nmNumAllocated(address()); }
+    public @NativeType("unsigned int") int mNumAllocated() { return nmNumAllocated(address()); }
 
     /** Sets the address of the specified {@link PointerBuffer} to the {@code mProperties} field. */
     public AIMaterial mProperties(@NativeType("struct aiMaterialProperty **") PointerBuffer value) { nmProperties(address(), value); return this; }
@@ -98,7 +95,6 @@ public class AIMaterial extends Struct<AIMaterial> implements NativeResource {
     ) {
         mProperties(mProperties);
         mNumAllocated(mNumAllocated);
-
         return this;
     }
 
@@ -128,7 +124,7 @@ public class AIMaterial extends Struct<AIMaterial> implements NativeResource {
 
     /** Returns a new {@code AIMaterial} instance allocated with {@link BufferUtils}. */
     public static AIMaterial create() {
-        ByteBuffer container = BufferUtils.createByteBuffer(SIZEOF);
+        var container = BufferUtils.createByteBuffer(SIZEOF);
         return new AIMaterial(memAddress(container), container);
     }
 
@@ -166,7 +162,7 @@ public class AIMaterial extends Struct<AIMaterial> implements NativeResource {
      * @param capacity the buffer capacity
      */
     public static AIMaterial.Buffer create(int capacity) {
-        ByteBuffer container = __create(capacity, SIZEOF);
+        var container = __create(capacity, SIZEOF);
         return new Buffer(memAddress(container), container, -1, 0, capacity, capacity);
     }
 
@@ -227,13 +223,16 @@ public class AIMaterial extends Struct<AIMaterial> implements NativeResource {
 
     /** Unsafe version of {@link #mProperties() mProperties}. */
     public static PointerBuffer nmProperties(long struct) { return memPointerBuffer(memGetAddress(struct + AIMaterial.MPROPERTIES), nmNumProperties(struct)); }
-    /** Unsafe version of {@link #mNumProperties}. */
+    /** Unsafe version of {@link #mNumProperties() mNumProperties}. */
     public static int nmNumProperties(long struct) { return memGetInt(struct + AIMaterial.MNUMPROPERTIES); }
-    /** Unsafe version of {@link #mNumAllocated}. */
+    /** Unsafe version of {@link #mNumAllocated() mNumAllocated}. */
     public static int nmNumAllocated(long struct) { return memGetInt(struct + AIMaterial.MNUMALLOCATED); }
 
     /** Unsafe version of {@link #mProperties(PointerBuffer) mProperties}. */
-    public static void nmProperties(long struct, PointerBuffer value) { memPutAddress(struct + AIMaterial.MPROPERTIES, memAddress(value)); nmNumProperties(struct, value.remaining()); }
+    public static void nmProperties(long struct, PointerBuffer value) {
+        memPutAddress(struct + AIMaterial.MPROPERTIES, memAddress(value));
+        nmNumProperties(struct, value.remaining());
+    }
     /** Sets the specified value to the {@code mNumProperties} field of the specified {@code struct}. */
     public static void nmNumProperties(long struct, int value) { memPutInt(struct + AIMaterial.MNUMPROPERTIES, value); }
     /** Unsafe version of {@link #mNumAllocated(int) mNumAllocated}. */
@@ -292,14 +291,11 @@ public class AIMaterial extends Struct<AIMaterial> implements NativeResource {
         }
 
         /** @return a {@link PointerBuffer} view of the data pointed to by the {@code mProperties} field. */
-        @NativeType("struct aiMaterialProperty **")
-        public PointerBuffer mProperties() { return AIMaterial.nmProperties(address()); }
+        public @NativeType("struct aiMaterialProperty **") PointerBuffer mProperties() { return AIMaterial.nmProperties(address()); }
         /** @return the value of the {@code mNumProperties} field. */
-        @NativeType("unsigned int")
-        public int mNumProperties() { return AIMaterial.nmNumProperties(address()); }
+        public @NativeType("unsigned int") int mNumProperties() { return AIMaterial.nmNumProperties(address()); }
         /** @return the value of the {@code mNumAllocated} field. */
-        @NativeType("unsigned int")
-        public int mNumAllocated() { return AIMaterial.nmNumAllocated(address()); }
+        public @NativeType("unsigned int") int mNumAllocated() { return AIMaterial.nmNumAllocated(address()); }
 
         /** Sets the address of the specified {@link PointerBuffer} to the {@code mProperties} field. */
         public AIMaterial.Buffer mProperties(@NativeType("struct aiMaterialProperty **") PointerBuffer value) { AIMaterial.nmProperties(address(), value); return this; }

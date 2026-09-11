@@ -13,7 +13,6 @@ import org.lwjgl.*;
 import org.lwjgl.system.*;
 
 import static org.lwjgl.system.MemoryUtil.*;
-import static org.lwjgl.system.MemoryStack.*;
 
 /**
  * <pre>{@code
@@ -38,7 +37,7 @@ public class VkTileMemoryBindInfoQCOM extends Struct<VkTileMemoryBindInfoQCOM> i
         MEMORY;
 
     static {
-        Layout layout = __struct(
+        var layout = __struct(
             __member(4),
             __member(POINTER_SIZE),
             __member(8)
@@ -68,21 +67,19 @@ public class VkTileMemoryBindInfoQCOM extends Struct<VkTileMemoryBindInfoQCOM> i
      * <p>The created instance holds a strong reference to the container object.</p>
      */
     public VkTileMemoryBindInfoQCOM(ByteBuffer container) {
-        super(memAddress(container), __checkContainer(container, SIZEOF));
+        __checkContainer(container, SIZEOF);
+        super(memAddress(container), container);
     }
 
     @Override
     public int sizeof() { return SIZEOF; }
 
     /** @return the value of the {@code sType} field. */
-    @NativeType("VkStructureType")
-    public int sType() { return nsType(address()); }
+    public @NativeType("VkStructureType") int sType() { return nsType(address()); }
     /** @return the value of the {@code pNext} field. */
-    @NativeType("void const *")
-    public long pNext() { return npNext(address()); }
+    public @NativeType("void const *") long pNext() { return npNext(address()); }
     /** @return the value of the {@code memory} field. */
-    @NativeType("VkDeviceMemory")
-    public long memory() { return nmemory(address()); }
+    public @NativeType("VkDeviceMemory") long memory() { return nmemory(address()); }
 
     /** Sets the specified value to the {@code sType} field. */
     public VkTileMemoryBindInfoQCOM sType(@NativeType("VkStructureType") int value) { nsType(address(), value); return this; }
@@ -102,7 +99,6 @@ public class VkTileMemoryBindInfoQCOM extends Struct<VkTileMemoryBindInfoQCOM> i
         sType(sType);
         pNext(pNext);
         memory(memory);
-
         return this;
     }
 
@@ -132,7 +128,7 @@ public class VkTileMemoryBindInfoQCOM extends Struct<VkTileMemoryBindInfoQCOM> i
 
     /** Returns a new {@code VkTileMemoryBindInfoQCOM} instance allocated with {@link BufferUtils}. */
     public static VkTileMemoryBindInfoQCOM create() {
-        ByteBuffer container = BufferUtils.createByteBuffer(SIZEOF);
+        var container = BufferUtils.createByteBuffer(SIZEOF);
         return new VkTileMemoryBindInfoQCOM(memAddress(container), container);
     }
 
@@ -170,7 +166,7 @@ public class VkTileMemoryBindInfoQCOM extends Struct<VkTileMemoryBindInfoQCOM> i
      * @param capacity the buffer capacity
      */
     public static VkTileMemoryBindInfoQCOM.Buffer create(int capacity) {
-        ByteBuffer container = __create(capacity, SIZEOF);
+        var container = __create(capacity, SIZEOF);
         return new Buffer(memAddress(container), container, -1, 0, capacity, capacity);
     }
 
@@ -229,11 +225,11 @@ public class VkTileMemoryBindInfoQCOM extends Struct<VkTileMemoryBindInfoQCOM> i
 
     // -----------------------------------
 
-    /** Unsafe version of {@link #sType}. */
+    /** Unsafe version of {@link #sType() sType}. */
     public static int nsType(long struct) { return memGetInt(struct + VkTileMemoryBindInfoQCOM.STYPE); }
-    /** Unsafe version of {@link #pNext}. */
+    /** Unsafe version of {@link #pNext() pNext}. */
     public static long npNext(long struct) { return memGetAddress(struct + VkTileMemoryBindInfoQCOM.PNEXT); }
-    /** Unsafe version of {@link #memory}. */
+    /** Unsafe version of {@link #memory() memory}. */
     public static long nmemory(long struct) { return memGetLong(struct + VkTileMemoryBindInfoQCOM.MEMORY); }
 
     /** Unsafe version of {@link #sType(int) sType}. */
@@ -287,14 +283,11 @@ public class VkTileMemoryBindInfoQCOM extends Struct<VkTileMemoryBindInfoQCOM> i
         }
 
         /** @return the value of the {@code sType} field. */
-        @NativeType("VkStructureType")
-        public int sType() { return VkTileMemoryBindInfoQCOM.nsType(address()); }
+        public @NativeType("VkStructureType") int sType() { return VkTileMemoryBindInfoQCOM.nsType(address()); }
         /** @return the value of the {@code pNext} field. */
-        @NativeType("void const *")
-        public long pNext() { return VkTileMemoryBindInfoQCOM.npNext(address()); }
+        public @NativeType("void const *") long pNext() { return VkTileMemoryBindInfoQCOM.npNext(address()); }
         /** @return the value of the {@code memory} field. */
-        @NativeType("VkDeviceMemory")
-        public long memory() { return VkTileMemoryBindInfoQCOM.nmemory(address()); }
+        public @NativeType("VkDeviceMemory") long memory() { return VkTileMemoryBindInfoQCOM.nmemory(address()); }
 
         /** Sets the specified value to the {@code sType} field. */
         public VkTileMemoryBindInfoQCOM.Buffer sType(@NativeType("VkStructureType") int value) { VkTileMemoryBindInfoQCOM.nsType(address(), value); return this; }

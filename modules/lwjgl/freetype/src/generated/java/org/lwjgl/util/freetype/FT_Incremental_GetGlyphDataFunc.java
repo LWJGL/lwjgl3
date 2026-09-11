@@ -8,41 +8,31 @@ package org.lwjgl.util.freetype;
 import org.jspecify.annotations.*;
 
 import org.lwjgl.system.*;
+import org.lwjgl.system.ffm.*;
 
 import static org.lwjgl.system.MemoryUtil.*;
+import static org.lwjgl.system.ffm.FFM.*;
 
 /** Callback function: {@link #invoke FT_Incremental_GetGlyphDataFunc} */
-public abstract class FT_Incremental_GetGlyphDataFunc extends Callback implements FT_Incremental_GetGlyphDataFuncI {
+@FunctionalInterface
+@NativeType("FT_Incremental_GetGlyphDataFunc")
+public interface FT_Incremental_GetGlyphDataFunc extends Callback {
 
-    /**
-     * Creates a {@code FT_Incremental_GetGlyphDataFunc} instance from the specified function pointer.
-     *
-     * @return the new {@code FT_Incremental_GetGlyphDataFunc}
-     */
-    public static FT_Incremental_GetGlyphDataFunc create(long functionPointer) { return create(Callback.get(functionPointer), functionPointer); }
+    UpcallBinder<FT_Incremental_GetGlyphDataFunc> $ = ffmUpcall(FT_Incremental_GetGlyphDataFunc.class, FreeType.LazyInit.BINDER_CONFIG);
+
+    @Override
+    default UpcallBinder<FT_Incremental_GetGlyphDataFunc> binder() { return $; }
+
+    /** Creates a {@code FT_Incremental_GetGlyphDataFunc} instance from the specified function pointer. */
+    static FT_Incremental_GetGlyphDataFunc create(long functionPointer) { return $.container(Upcalls.get(functionPointer), functionPointer); }
 
     /** Like {@link #create(long) create}, but returns {@code null} if {@code functionPointer} is {@code NULL}. */
-    public static @Nullable FT_Incremental_GetGlyphDataFunc createSafe(long functionPointer) { return functionPointer == NULL ? null : create(functionPointer); }
+    static @Nullable FT_Incremental_GetGlyphDataFunc createSafe(long functionPointer) { return functionPointer == NULL ? null : create(functionPointer); }
 
-    /** Creates a {@code FT_Incremental_GetGlyphDataFunc} instance that delegates to the specified {@code FT_Incremental_GetGlyphDataFuncI} instance. */
-    public static FT_Incremental_GetGlyphDataFunc create(FT_Incremental_GetGlyphDataFuncI instance) { return create(instance, instance.address()); }
+    /** Creates a {@code FT_Incremental_GetGlyphDataFunc} instance that delegates to the specified callback. */
+    static FT_Incremental_GetGlyphDataFunc create(FT_Incremental_GetGlyphDataFunc instance) { return $.container(instance, instance.address()); }
 
-    private static FT_Incremental_GetGlyphDataFunc create(FT_Incremental_GetGlyphDataFuncI instance, long functionPointer) {
-        return instance instanceof FT_Incremental_GetGlyphDataFunc
-            ? (FT_Incremental_GetGlyphDataFunc)instance
-            : new FT_Incremental_GetGlyphDataFunc(functionPointer) {
-                @Override public int invoke(long incremental, int glyph_index, long adata) {
-                    return instance.invoke(incremental, glyph_index, adata);
-                }
-            };
-    }
-
-    protected FT_Incremental_GetGlyphDataFunc() {
-        super(DESCRIPTOR);
-    }
-
-    FT_Incremental_GetGlyphDataFunc(long functionPointer) {
-        super(functionPointer);
-    }
+    /** {@code FT_Error (* FT_Incremental_GetGlyphDataFunc) (FT_Incremental incremental, FT_UInt glyph_index, FT_Data * adata)} */
+    @NativeType("FT_Error") int invoke(@FFMPointer @NativeType("FT_Incremental") long incremental, @NativeType("FT_UInt") int glyph_index, @FFMPointer @NativeType("FT_Data *") long adata);
 
 }

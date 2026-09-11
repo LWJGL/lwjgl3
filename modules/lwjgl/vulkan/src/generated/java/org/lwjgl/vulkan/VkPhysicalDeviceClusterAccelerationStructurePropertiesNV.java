@@ -13,7 +13,6 @@ import org.lwjgl.*;
 import org.lwjgl.system.*;
 
 import static org.lwjgl.system.MemoryUtil.*;
-import static org.lwjgl.system.MemoryStack.*;
 
 /**
  * <pre>{@code
@@ -52,7 +51,7 @@ public class VkPhysicalDeviceClusterAccelerationStructurePropertiesNV extends St
         MAXCLUSTERGEOMETRYINDEX;
 
     static {
-        Layout layout = __struct(
+        var layout = __struct(
             __member(4),
             __member(POINTER_SIZE),
             __member(4),
@@ -96,42 +95,33 @@ public class VkPhysicalDeviceClusterAccelerationStructurePropertiesNV extends St
      * <p>The created instance holds a strong reference to the container object.</p>
      */
     public VkPhysicalDeviceClusterAccelerationStructurePropertiesNV(ByteBuffer container) {
-        super(memAddress(container), __checkContainer(container, SIZEOF));
+        __checkContainer(container, SIZEOF);
+        super(memAddress(container), container);
     }
 
     @Override
     public int sizeof() { return SIZEOF; }
 
     /** @return the value of the {@code sType} field. */
-    @NativeType("VkStructureType")
-    public int sType() { return nsType(address()); }
+    public @NativeType("VkStructureType") int sType() { return nsType(address()); }
     /** @return the value of the {@code pNext} field. */
-    @NativeType("void *")
-    public long pNext() { return npNext(address()); }
+    public @NativeType("void *") long pNext() { return npNext(address()); }
     /** @return the value of the {@code maxVerticesPerCluster} field. */
-    @NativeType("uint32_t")
-    public int maxVerticesPerCluster() { return nmaxVerticesPerCluster(address()); }
+    public @NativeType("uint32_t") int maxVerticesPerCluster() { return nmaxVerticesPerCluster(address()); }
     /** @return the value of the {@code maxTrianglesPerCluster} field. */
-    @NativeType("uint32_t")
-    public int maxTrianglesPerCluster() { return nmaxTrianglesPerCluster(address()); }
+    public @NativeType("uint32_t") int maxTrianglesPerCluster() { return nmaxTrianglesPerCluster(address()); }
     /** @return the value of the {@code clusterScratchByteAlignment} field. */
-    @NativeType("uint32_t")
-    public int clusterScratchByteAlignment() { return nclusterScratchByteAlignment(address()); }
+    public @NativeType("uint32_t") int clusterScratchByteAlignment() { return nclusterScratchByteAlignment(address()); }
     /** @return the value of the {@code clusterByteAlignment} field. */
-    @NativeType("uint32_t")
-    public int clusterByteAlignment() { return nclusterByteAlignment(address()); }
+    public @NativeType("uint32_t") int clusterByteAlignment() { return nclusterByteAlignment(address()); }
     /** @return the value of the {@code clusterTemplateByteAlignment} field. */
-    @NativeType("uint32_t")
-    public int clusterTemplateByteAlignment() { return nclusterTemplateByteAlignment(address()); }
+    public @NativeType("uint32_t") int clusterTemplateByteAlignment() { return nclusterTemplateByteAlignment(address()); }
     /** @return the value of the {@code clusterBottomLevelByteAlignment} field. */
-    @NativeType("uint32_t")
-    public int clusterBottomLevelByteAlignment() { return nclusterBottomLevelByteAlignment(address()); }
+    public @NativeType("uint32_t") int clusterBottomLevelByteAlignment() { return nclusterBottomLevelByteAlignment(address()); }
     /** @return the value of the {@code clusterTemplateBoundsByteAlignment} field. */
-    @NativeType("uint32_t")
-    public int clusterTemplateBoundsByteAlignment() { return nclusterTemplateBoundsByteAlignment(address()); }
+    public @NativeType("uint32_t") int clusterTemplateBoundsByteAlignment() { return nclusterTemplateBoundsByteAlignment(address()); }
     /** @return the value of the {@code maxClusterGeometryIndex} field. */
-    @NativeType("uint32_t")
-    public int maxClusterGeometryIndex() { return nmaxClusterGeometryIndex(address()); }
+    public @NativeType("uint32_t") int maxClusterGeometryIndex() { return nmaxClusterGeometryIndex(address()); }
 
     /** Sets the specified value to the {@code sType} field. */
     public VkPhysicalDeviceClusterAccelerationStructurePropertiesNV sType(@NativeType("VkStructureType") int value) { nsType(address(), value); return this; }
@@ -147,7 +137,6 @@ public class VkPhysicalDeviceClusterAccelerationStructurePropertiesNV extends St
     ) {
         sType(sType);
         pNext(pNext);
-
         return this;
     }
 
@@ -177,7 +166,7 @@ public class VkPhysicalDeviceClusterAccelerationStructurePropertiesNV extends St
 
     /** Returns a new {@code VkPhysicalDeviceClusterAccelerationStructurePropertiesNV} instance allocated with {@link BufferUtils}. */
     public static VkPhysicalDeviceClusterAccelerationStructurePropertiesNV create() {
-        ByteBuffer container = BufferUtils.createByteBuffer(SIZEOF);
+        var container = BufferUtils.createByteBuffer(SIZEOF);
         return new VkPhysicalDeviceClusterAccelerationStructurePropertiesNV(memAddress(container), container);
     }
 
@@ -215,7 +204,7 @@ public class VkPhysicalDeviceClusterAccelerationStructurePropertiesNV extends St
      * @param capacity the buffer capacity
      */
     public static VkPhysicalDeviceClusterAccelerationStructurePropertiesNV.Buffer create(int capacity) {
-        ByteBuffer container = __create(capacity, SIZEOF);
+        var container = __create(capacity, SIZEOF);
         return new Buffer(memAddress(container), container, -1, 0, capacity, capacity);
     }
 
@@ -274,25 +263,25 @@ public class VkPhysicalDeviceClusterAccelerationStructurePropertiesNV extends St
 
     // -----------------------------------
 
-    /** Unsafe version of {@link #sType}. */
+    /** Unsafe version of {@link #sType() sType}. */
     public static int nsType(long struct) { return memGetInt(struct + VkPhysicalDeviceClusterAccelerationStructurePropertiesNV.STYPE); }
-    /** Unsafe version of {@link #pNext}. */
+    /** Unsafe version of {@link #pNext() pNext}. */
     public static long npNext(long struct) { return memGetAddress(struct + VkPhysicalDeviceClusterAccelerationStructurePropertiesNV.PNEXT); }
-    /** Unsafe version of {@link #maxVerticesPerCluster}. */
+    /** Unsafe version of {@link #maxVerticesPerCluster() maxVerticesPerCluster}. */
     public static int nmaxVerticesPerCluster(long struct) { return memGetInt(struct + VkPhysicalDeviceClusterAccelerationStructurePropertiesNV.MAXVERTICESPERCLUSTER); }
-    /** Unsafe version of {@link #maxTrianglesPerCluster}. */
+    /** Unsafe version of {@link #maxTrianglesPerCluster() maxTrianglesPerCluster}. */
     public static int nmaxTrianglesPerCluster(long struct) { return memGetInt(struct + VkPhysicalDeviceClusterAccelerationStructurePropertiesNV.MAXTRIANGLESPERCLUSTER); }
-    /** Unsafe version of {@link #clusterScratchByteAlignment}. */
+    /** Unsafe version of {@link #clusterScratchByteAlignment() clusterScratchByteAlignment}. */
     public static int nclusterScratchByteAlignment(long struct) { return memGetInt(struct + VkPhysicalDeviceClusterAccelerationStructurePropertiesNV.CLUSTERSCRATCHBYTEALIGNMENT); }
-    /** Unsafe version of {@link #clusterByteAlignment}. */
+    /** Unsafe version of {@link #clusterByteAlignment() clusterByteAlignment}. */
     public static int nclusterByteAlignment(long struct) { return memGetInt(struct + VkPhysicalDeviceClusterAccelerationStructurePropertiesNV.CLUSTERBYTEALIGNMENT); }
-    /** Unsafe version of {@link #clusterTemplateByteAlignment}. */
+    /** Unsafe version of {@link #clusterTemplateByteAlignment() clusterTemplateByteAlignment}. */
     public static int nclusterTemplateByteAlignment(long struct) { return memGetInt(struct + VkPhysicalDeviceClusterAccelerationStructurePropertiesNV.CLUSTERTEMPLATEBYTEALIGNMENT); }
-    /** Unsafe version of {@link #clusterBottomLevelByteAlignment}. */
+    /** Unsafe version of {@link #clusterBottomLevelByteAlignment() clusterBottomLevelByteAlignment}. */
     public static int nclusterBottomLevelByteAlignment(long struct) { return memGetInt(struct + VkPhysicalDeviceClusterAccelerationStructurePropertiesNV.CLUSTERBOTTOMLEVELBYTEALIGNMENT); }
-    /** Unsafe version of {@link #clusterTemplateBoundsByteAlignment}. */
+    /** Unsafe version of {@link #clusterTemplateBoundsByteAlignment() clusterTemplateBoundsByteAlignment}. */
     public static int nclusterTemplateBoundsByteAlignment(long struct) { return memGetInt(struct + VkPhysicalDeviceClusterAccelerationStructurePropertiesNV.CLUSTERTEMPLATEBOUNDSBYTEALIGNMENT); }
-    /** Unsafe version of {@link #maxClusterGeometryIndex}. */
+    /** Unsafe version of {@link #maxClusterGeometryIndex() maxClusterGeometryIndex}. */
     public static int nmaxClusterGeometryIndex(long struct) { return memGetInt(struct + VkPhysicalDeviceClusterAccelerationStructurePropertiesNV.MAXCLUSTERGEOMETRYINDEX); }
 
     /** Unsafe version of {@link #sType(int) sType}. */
@@ -344,35 +333,25 @@ public class VkPhysicalDeviceClusterAccelerationStructurePropertiesNV extends St
         }
 
         /** @return the value of the {@code sType} field. */
-        @NativeType("VkStructureType")
-        public int sType() { return VkPhysicalDeviceClusterAccelerationStructurePropertiesNV.nsType(address()); }
+        public @NativeType("VkStructureType") int sType() { return VkPhysicalDeviceClusterAccelerationStructurePropertiesNV.nsType(address()); }
         /** @return the value of the {@code pNext} field. */
-        @NativeType("void *")
-        public long pNext() { return VkPhysicalDeviceClusterAccelerationStructurePropertiesNV.npNext(address()); }
+        public @NativeType("void *") long pNext() { return VkPhysicalDeviceClusterAccelerationStructurePropertiesNV.npNext(address()); }
         /** @return the value of the {@code maxVerticesPerCluster} field. */
-        @NativeType("uint32_t")
-        public int maxVerticesPerCluster() { return VkPhysicalDeviceClusterAccelerationStructurePropertiesNV.nmaxVerticesPerCluster(address()); }
+        public @NativeType("uint32_t") int maxVerticesPerCluster() { return VkPhysicalDeviceClusterAccelerationStructurePropertiesNV.nmaxVerticesPerCluster(address()); }
         /** @return the value of the {@code maxTrianglesPerCluster} field. */
-        @NativeType("uint32_t")
-        public int maxTrianglesPerCluster() { return VkPhysicalDeviceClusterAccelerationStructurePropertiesNV.nmaxTrianglesPerCluster(address()); }
+        public @NativeType("uint32_t") int maxTrianglesPerCluster() { return VkPhysicalDeviceClusterAccelerationStructurePropertiesNV.nmaxTrianglesPerCluster(address()); }
         /** @return the value of the {@code clusterScratchByteAlignment} field. */
-        @NativeType("uint32_t")
-        public int clusterScratchByteAlignment() { return VkPhysicalDeviceClusterAccelerationStructurePropertiesNV.nclusterScratchByteAlignment(address()); }
+        public @NativeType("uint32_t") int clusterScratchByteAlignment() { return VkPhysicalDeviceClusterAccelerationStructurePropertiesNV.nclusterScratchByteAlignment(address()); }
         /** @return the value of the {@code clusterByteAlignment} field. */
-        @NativeType("uint32_t")
-        public int clusterByteAlignment() { return VkPhysicalDeviceClusterAccelerationStructurePropertiesNV.nclusterByteAlignment(address()); }
+        public @NativeType("uint32_t") int clusterByteAlignment() { return VkPhysicalDeviceClusterAccelerationStructurePropertiesNV.nclusterByteAlignment(address()); }
         /** @return the value of the {@code clusterTemplateByteAlignment} field. */
-        @NativeType("uint32_t")
-        public int clusterTemplateByteAlignment() { return VkPhysicalDeviceClusterAccelerationStructurePropertiesNV.nclusterTemplateByteAlignment(address()); }
+        public @NativeType("uint32_t") int clusterTemplateByteAlignment() { return VkPhysicalDeviceClusterAccelerationStructurePropertiesNV.nclusterTemplateByteAlignment(address()); }
         /** @return the value of the {@code clusterBottomLevelByteAlignment} field. */
-        @NativeType("uint32_t")
-        public int clusterBottomLevelByteAlignment() { return VkPhysicalDeviceClusterAccelerationStructurePropertiesNV.nclusterBottomLevelByteAlignment(address()); }
+        public @NativeType("uint32_t") int clusterBottomLevelByteAlignment() { return VkPhysicalDeviceClusterAccelerationStructurePropertiesNV.nclusterBottomLevelByteAlignment(address()); }
         /** @return the value of the {@code clusterTemplateBoundsByteAlignment} field. */
-        @NativeType("uint32_t")
-        public int clusterTemplateBoundsByteAlignment() { return VkPhysicalDeviceClusterAccelerationStructurePropertiesNV.nclusterTemplateBoundsByteAlignment(address()); }
+        public @NativeType("uint32_t") int clusterTemplateBoundsByteAlignment() { return VkPhysicalDeviceClusterAccelerationStructurePropertiesNV.nclusterTemplateBoundsByteAlignment(address()); }
         /** @return the value of the {@code maxClusterGeometryIndex} field. */
-        @NativeType("uint32_t")
-        public int maxClusterGeometryIndex() { return VkPhysicalDeviceClusterAccelerationStructurePropertiesNV.nmaxClusterGeometryIndex(address()); }
+        public @NativeType("uint32_t") int maxClusterGeometryIndex() { return VkPhysicalDeviceClusterAccelerationStructurePropertiesNV.nmaxClusterGeometryIndex(address()); }
 
         /** Sets the specified value to the {@code sType} field. */
         public VkPhysicalDeviceClusterAccelerationStructurePropertiesNV.Buffer sType(@NativeType("VkStructureType") int value) { VkPhysicalDeviceClusterAccelerationStructurePropertiesNV.nsType(address(), value); return this; }

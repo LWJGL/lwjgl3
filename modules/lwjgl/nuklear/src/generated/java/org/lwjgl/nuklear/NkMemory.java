@@ -35,7 +35,7 @@ public class NkMemory extends Struct<NkMemory> {
         SIZE;
 
     static {
-        Layout layout = __struct(
+        var layout = __struct(
             __member(POINTER_SIZE),
             __member(POINTER_SIZE)
         );
@@ -63,18 +63,17 @@ public class NkMemory extends Struct<NkMemory> {
      * <p>The created instance holds a strong reference to the container object.</p>
      */
     public NkMemory(ByteBuffer container) {
-        super(memAddress(container), __checkContainer(container, SIZEOF));
+        __checkContainer(container, SIZEOF);
+        super(memAddress(container), container);
     }
 
     @Override
     public int sizeof() { return SIZEOF; }
 
     /** @return a {@link ByteBuffer} view of the data pointed to by the {@code ptr} field. */
-    @NativeType("void *")
-    public @Nullable ByteBuffer ptr() { return nptr(address()); }
+    public @Nullable @NativeType("void *") ByteBuffer ptr() { return nptr(address()); }
     /** @return the value of the {@code size} field. */
-    @NativeType("nk_size")
-    public long size() { return nsize(address()); }
+    public @NativeType("nk_size") long size() { return nsize(address()); }
 
     // -----------------------------------
 
@@ -107,7 +106,7 @@ public class NkMemory extends Struct<NkMemory> {
 
     /** Unsafe version of {@link #ptr() ptr}. */
     public static @Nullable ByteBuffer nptr(long struct) { return memByteBufferSafe(memGetAddress(struct + NkMemory.PTR), (int)nsize(struct)); }
-    /** Unsafe version of {@link #size}. */
+    /** Unsafe version of {@link #size() size}. */
     public static long nsize(long struct) { return memGetAddress(struct + NkMemory.SIZE); }
 
     // -----------------------------------
@@ -154,11 +153,9 @@ public class NkMemory extends Struct<NkMemory> {
         }
 
         /** @return a {@link ByteBuffer} view of the data pointed to by the {@code ptr} field. */
-        @NativeType("void *")
-        public @Nullable ByteBuffer ptr() { return NkMemory.nptr(address()); }
+        public @Nullable @NativeType("void *") ByteBuffer ptr() { return NkMemory.nptr(address()); }
         /** @return the value of the {@code size} field. */
-        @NativeType("nk_size")
-        public long size() { return NkMemory.nsize(address()); }
+        public @NativeType("nk_size") long size() { return NkMemory.nsize(address()); }
 
     }
 

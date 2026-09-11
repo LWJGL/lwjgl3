@@ -5,15 +5,26 @@
  */
 package org.lwjgl.vulkan;
 
-import org.lwjgl.*;
+import java.lang.foreign.*;
 
+import org.lwjgl.*;
 import org.lwjgl.system.*;
+import org.lwjgl.system.ffm.*;
 
 import static org.lwjgl.system.Checks.*;
-import static org.lwjgl.system.JNI.*;
 import static org.lwjgl.system.MemoryUtil.*;
+import static org.lwjgl.system.ffm.FFM.*;
 
 public class ANDROIDExternalMemoryAndroidHardwareBuffer {
+
+    public static final Binding $ = ffmGenerate(Binding.class, VK.LIBRARY_CONFIG);
+
+    @FFMFunctionAddress
+    @FFMPrefix("vk")
+    public interface Binding {
+        int GetAndroidHardwareBufferPropertiesANDROID(MemorySegment __functionAddress, @FFMPointer long device, @FFMPointer long buffer, @FFMPointer long pProperties);
+        int GetMemoryAndroidHardwareBufferANDROID(MemorySegment __functionAddress, @FFMPointer long device, @FFMPointer long pInfo, @FFMPointer long pBuffer);
+    }
 
     public static final int VK_ANDROID_EXTERNAL_MEMORY_ANDROID_HARDWARE_BUFFER_SPEC_VERSION = 5;
 
@@ -38,17 +49,12 @@ public class ANDROIDExternalMemoryAndroidHardwareBuffer {
 
     /** {@code VkResult vkGetAndroidHardwareBufferPropertiesANDROID(VkDevice device, AHardwareBuffer const * buffer, VkAndroidHardwareBufferPropertiesANDROID * pProperties)} */
     public static int nvkGetAndroidHardwareBufferPropertiesANDROID(VkDevice device, long buffer, long pProperties) {
-        long __functionAddress = device.getCapabilities().vkGetAndroidHardwareBufferPropertiesANDROID;
-        if (CHECKS) {
-            check(__functionAddress);
-            check(buffer);
-        }
-        return callPPPI(device.address(), buffer, pProperties, __functionAddress);
+        var __functionAddress = device.capabilities().vkGetAndroidHardwareBufferPropertiesANDROID;
+        return $.GetAndroidHardwareBufferPropertiesANDROID(__functionAddress, device.address(), buffer, pProperties);
     }
 
     /** {@code VkResult vkGetAndroidHardwareBufferPropertiesANDROID(VkDevice device, AHardwareBuffer const * buffer, VkAndroidHardwareBufferPropertiesANDROID * pProperties)} */
-    @NativeType("VkResult")
-    public static int vkGetAndroidHardwareBufferPropertiesANDROID(VkDevice device, @NativeType("AHardwareBuffer const *") long buffer, @NativeType("VkAndroidHardwareBufferPropertiesANDROID *") VkAndroidHardwareBufferPropertiesANDROID pProperties) {
+    public static @NativeType("VkResult") int vkGetAndroidHardwareBufferPropertiesANDROID(VkDevice device, @NativeType("AHardwareBuffer const *") long buffer, @NativeType("VkAndroidHardwareBufferPropertiesANDROID *") VkAndroidHardwareBufferPropertiesANDROID pProperties) {
         return nvkGetAndroidHardwareBufferPropertiesANDROID(device, buffer, pProperties.address());
     }
 
@@ -56,16 +62,12 @@ public class ANDROIDExternalMemoryAndroidHardwareBuffer {
 
     /** {@code VkResult vkGetMemoryAndroidHardwareBufferANDROID(VkDevice device, VkMemoryGetAndroidHardwareBufferInfoANDROID const * pInfo, AHardwareBuffer ** pBuffer)} */
     public static int nvkGetMemoryAndroidHardwareBufferANDROID(VkDevice device, long pInfo, long pBuffer) {
-        long __functionAddress = device.getCapabilities().vkGetMemoryAndroidHardwareBufferANDROID;
-        if (CHECKS) {
-            check(__functionAddress);
-        }
-        return callPPPI(device.address(), pInfo, pBuffer, __functionAddress);
+        var __functionAddress = device.capabilities().vkGetMemoryAndroidHardwareBufferANDROID;
+        return $.GetMemoryAndroidHardwareBufferANDROID(__functionAddress, device.address(), pInfo, pBuffer);
     }
 
     /** {@code VkResult vkGetMemoryAndroidHardwareBufferANDROID(VkDevice device, VkMemoryGetAndroidHardwareBufferInfoANDROID const * pInfo, AHardwareBuffer ** pBuffer)} */
-    @NativeType("VkResult")
-    public static int vkGetMemoryAndroidHardwareBufferANDROID(VkDevice device, @NativeType("VkMemoryGetAndroidHardwareBufferInfoANDROID const *") VkMemoryGetAndroidHardwareBufferInfoANDROID pInfo, @NativeType("AHardwareBuffer **") PointerBuffer pBuffer) {
+    public static @NativeType("VkResult") int vkGetMemoryAndroidHardwareBufferANDROID(VkDevice device, @NativeType("VkMemoryGetAndroidHardwareBufferInfoANDROID const *") VkMemoryGetAndroidHardwareBufferInfoANDROID pInfo, @NativeType("AHardwareBuffer **") PointerBuffer pBuffer) {
         if (CHECKS) {
             check(pBuffer, 1);
         }

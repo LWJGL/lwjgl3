@@ -6,43 +6,43 @@
 #include "common_tools.h"
 #include "opengl.h"
 
-typedef void (APIENTRY *glClientActiveTexturePROC) (jint);
-typedef void (APIENTRY *glMultiTexCoord1fPROC) (jint, jfloat);
-typedef void (APIENTRY *glMultiTexCoord1sPROC) (jint, jshort);
-typedef void (APIENTRY *glMultiTexCoord1iPROC) (jint, jint);
-typedef void (APIENTRY *glMultiTexCoord1dPROC) (jint, jdouble);
-typedef void (APIENTRY *glMultiTexCoord1fvPROC) (jint, uintptr_t);
-typedef void (APIENTRY *glMultiTexCoord1svPROC) (jint, uintptr_t);
-typedef void (APIENTRY *glMultiTexCoord1ivPROC) (jint, uintptr_t);
-typedef void (APIENTRY *glMultiTexCoord1dvPROC) (jint, uintptr_t);
-typedef void (APIENTRY *glMultiTexCoord2fPROC) (jint, jfloat, jfloat);
-typedef void (APIENTRY *glMultiTexCoord2sPROC) (jint, jshort, jshort);
-typedef void (APIENTRY *glMultiTexCoord2iPROC) (jint, jint, jint);
-typedef void (APIENTRY *glMultiTexCoord2dPROC) (jint, jdouble, jdouble);
-typedef void (APIENTRY *glMultiTexCoord2fvPROC) (jint, uintptr_t);
-typedef void (APIENTRY *glMultiTexCoord2svPROC) (jint, uintptr_t);
-typedef void (APIENTRY *glMultiTexCoord2ivPROC) (jint, uintptr_t);
-typedef void (APIENTRY *glMultiTexCoord2dvPROC) (jint, uintptr_t);
-typedef void (APIENTRY *glMultiTexCoord3fPROC) (jint, jfloat, jfloat, jfloat);
-typedef void (APIENTRY *glMultiTexCoord3sPROC) (jint, jshort, jshort, jshort);
-typedef void (APIENTRY *glMultiTexCoord3iPROC) (jint, jint, jint, jint);
-typedef void (APIENTRY *glMultiTexCoord3dPROC) (jint, jdouble, jdouble, jdouble);
-typedef void (APIENTRY *glMultiTexCoord3fvPROC) (jint, uintptr_t);
-typedef void (APIENTRY *glMultiTexCoord3svPROC) (jint, uintptr_t);
-typedef void (APIENTRY *glMultiTexCoord3ivPROC) (jint, uintptr_t);
-typedef void (APIENTRY *glMultiTexCoord3dvPROC) (jint, uintptr_t);
-typedef void (APIENTRY *glMultiTexCoord4fPROC) (jint, jfloat, jfloat, jfloat, jfloat);
-typedef void (APIENTRY *glMultiTexCoord4sPROC) (jint, jshort, jshort, jshort, jshort);
-typedef void (APIENTRY *glMultiTexCoord4iPROC) (jint, jint, jint, jint, jint);
-typedef void (APIENTRY *glMultiTexCoord4dPROC) (jint, jdouble, jdouble, jdouble, jdouble);
-typedef void (APIENTRY *glMultiTexCoord4fvPROC) (jint, uintptr_t);
-typedef void (APIENTRY *glMultiTexCoord4svPROC) (jint, uintptr_t);
-typedef void (APIENTRY *glMultiTexCoord4ivPROC) (jint, uintptr_t);
-typedef void (APIENTRY *glMultiTexCoord4dvPROC) (jint, uintptr_t);
-typedef void (APIENTRY *glLoadTransposeMatrixfPROC) (uintptr_t);
-typedef void (APIENTRY *glLoadTransposeMatrixdPROC) (uintptr_t);
-typedef void (APIENTRY *glMultTransposeMatrixfPROC) (uintptr_t);
-typedef void (APIENTRY *glMultTransposeMatrixdPROC) (uintptr_t);
+typedef void (*glClientActiveTexturePROC) (jint);
+typedef void (*glMultiTexCoord1fPROC) (jint, jfloat);
+typedef void (*glMultiTexCoord1sPROC) (jint, jshort);
+typedef void (*glMultiTexCoord1iPROC) (jint, jint);
+typedef void (*glMultiTexCoord1dPROC) (jint, jdouble);
+typedef void (*glMultiTexCoord1fvPROC) (jint, uintptr_t);
+typedef void (*glMultiTexCoord1svPROC) (jint, uintptr_t);
+typedef void (*glMultiTexCoord1ivPROC) (jint, uintptr_t);
+typedef void (*glMultiTexCoord1dvPROC) (jint, uintptr_t);
+typedef void (*glMultiTexCoord2fPROC) (jint, jfloat, jfloat);
+typedef void (*glMultiTexCoord2sPROC) (jint, jshort, jshort);
+typedef void (*glMultiTexCoord2iPROC) (jint, jint, jint);
+typedef void (*glMultiTexCoord2dPROC) (jint, jdouble, jdouble);
+typedef void (*glMultiTexCoord2fvPROC) (jint, uintptr_t);
+typedef void (*glMultiTexCoord2svPROC) (jint, uintptr_t);
+typedef void (*glMultiTexCoord2ivPROC) (jint, uintptr_t);
+typedef void (*glMultiTexCoord2dvPROC) (jint, uintptr_t);
+typedef void (*glMultiTexCoord3fPROC) (jint, jfloat, jfloat, jfloat);
+typedef void (*glMultiTexCoord3sPROC) (jint, jshort, jshort, jshort);
+typedef void (*glMultiTexCoord3iPROC) (jint, jint, jint, jint);
+typedef void (*glMultiTexCoord3dPROC) (jint, jdouble, jdouble, jdouble);
+typedef void (*glMultiTexCoord3fvPROC) (jint, uintptr_t);
+typedef void (*glMultiTexCoord3svPROC) (jint, uintptr_t);
+typedef void (*glMultiTexCoord3ivPROC) (jint, uintptr_t);
+typedef void (*glMultiTexCoord3dvPROC) (jint, uintptr_t);
+typedef void (*glMultiTexCoord4fPROC) (jint, jfloat, jfloat, jfloat, jfloat);
+typedef void (*glMultiTexCoord4sPROC) (jint, jshort, jshort, jshort, jshort);
+typedef void (*glMultiTexCoord4iPROC) (jint, jint, jint, jint, jint);
+typedef void (*glMultiTexCoord4dPROC) (jint, jdouble, jdouble, jdouble, jdouble);
+typedef void (*glMultiTexCoord4fvPROC) (jint, uintptr_t);
+typedef void (*glMultiTexCoord4svPROC) (jint, uintptr_t);
+typedef void (*glMultiTexCoord4ivPROC) (jint, uintptr_t);
+typedef void (*glMultiTexCoord4dvPROC) (jint, uintptr_t);
+typedef void (*glLoadTransposeMatrixfPROC) (uintptr_t);
+typedef void (*glLoadTransposeMatrixdPROC) (uintptr_t);
+typedef void (*glMultTransposeMatrixfPROC) (uintptr_t);
+typedef void (*glMultTransposeMatrixdPROC) (uintptr_t);
 
 EXTERN_C_ENTER
 
@@ -76,28 +76,28 @@ JNIEXPORT void JNICALL Java_org_lwjgl_opengl_GL13_glMultiTexCoord1d(JNIEnv *__en
     glMultiTexCoord1d(texture, s);
 }
 
-JNIEXPORT void JNICALL Java_org_lwjgl_opengl_GL13_nglMultiTexCoord1fv__IJ(JNIEnv *__env, jclass clazz, jint texture, jlong vAddress) {
+JNIEXPORT void JNICALL Java_org_lwjgl_opengl_GL13_nglMultiTexCoord1fv(JNIEnv *__env, jclass clazz, jint texture, jlong vAddress) {
     glMultiTexCoord1fvPROC glMultiTexCoord1fv = (glMultiTexCoord1fvPROC)tlsGetFunction(354);
     uintptr_t v = (uintptr_t)vAddress;
     UNUSED_PARAM(clazz)
     glMultiTexCoord1fv(texture, v);
 }
 
-JNIEXPORT void JNICALL Java_org_lwjgl_opengl_GL13_nglMultiTexCoord1sv__IJ(JNIEnv *__env, jclass clazz, jint texture, jlong vAddress) {
+JNIEXPORT void JNICALL Java_org_lwjgl_opengl_GL13_nglMultiTexCoord1sv(JNIEnv *__env, jclass clazz, jint texture, jlong vAddress) {
     glMultiTexCoord1svPROC glMultiTexCoord1sv = (glMultiTexCoord1svPROC)tlsGetFunction(355);
     uintptr_t v = (uintptr_t)vAddress;
     UNUSED_PARAM(clazz)
     glMultiTexCoord1sv(texture, v);
 }
 
-JNIEXPORT void JNICALL Java_org_lwjgl_opengl_GL13_nglMultiTexCoord1iv__IJ(JNIEnv *__env, jclass clazz, jint texture, jlong vAddress) {
+JNIEXPORT void JNICALL Java_org_lwjgl_opengl_GL13_nglMultiTexCoord1iv(JNIEnv *__env, jclass clazz, jint texture, jlong vAddress) {
     glMultiTexCoord1ivPROC glMultiTexCoord1iv = (glMultiTexCoord1ivPROC)tlsGetFunction(356);
     uintptr_t v = (uintptr_t)vAddress;
     UNUSED_PARAM(clazz)
     glMultiTexCoord1iv(texture, v);
 }
 
-JNIEXPORT void JNICALL Java_org_lwjgl_opengl_GL13_nglMultiTexCoord1dv__IJ(JNIEnv *__env, jclass clazz, jint texture, jlong vAddress) {
+JNIEXPORT void JNICALL Java_org_lwjgl_opengl_GL13_nglMultiTexCoord1dv(JNIEnv *__env, jclass clazz, jint texture, jlong vAddress) {
     glMultiTexCoord1dvPROC glMultiTexCoord1dv = (glMultiTexCoord1dvPROC)tlsGetFunction(357);
     uintptr_t v = (uintptr_t)vAddress;
     UNUSED_PARAM(clazz)
@@ -128,28 +128,28 @@ JNIEXPORT void JNICALL Java_org_lwjgl_opengl_GL13_glMultiTexCoord2d(JNIEnv *__en
     glMultiTexCoord2d(texture, s, t);
 }
 
-JNIEXPORT void JNICALL Java_org_lwjgl_opengl_GL13_nglMultiTexCoord2fv__IJ(JNIEnv *__env, jclass clazz, jint texture, jlong vAddress) {
+JNIEXPORT void JNICALL Java_org_lwjgl_opengl_GL13_nglMultiTexCoord2fv(JNIEnv *__env, jclass clazz, jint texture, jlong vAddress) {
     glMultiTexCoord2fvPROC glMultiTexCoord2fv = (glMultiTexCoord2fvPROC)tlsGetFunction(362);
     uintptr_t v = (uintptr_t)vAddress;
     UNUSED_PARAM(clazz)
     glMultiTexCoord2fv(texture, v);
 }
 
-JNIEXPORT void JNICALL Java_org_lwjgl_opengl_GL13_nglMultiTexCoord2sv__IJ(JNIEnv *__env, jclass clazz, jint texture, jlong vAddress) {
+JNIEXPORT void JNICALL Java_org_lwjgl_opengl_GL13_nglMultiTexCoord2sv(JNIEnv *__env, jclass clazz, jint texture, jlong vAddress) {
     glMultiTexCoord2svPROC glMultiTexCoord2sv = (glMultiTexCoord2svPROC)tlsGetFunction(363);
     uintptr_t v = (uintptr_t)vAddress;
     UNUSED_PARAM(clazz)
     glMultiTexCoord2sv(texture, v);
 }
 
-JNIEXPORT void JNICALL Java_org_lwjgl_opengl_GL13_nglMultiTexCoord2iv__IJ(JNIEnv *__env, jclass clazz, jint texture, jlong vAddress) {
+JNIEXPORT void JNICALL Java_org_lwjgl_opengl_GL13_nglMultiTexCoord2iv(JNIEnv *__env, jclass clazz, jint texture, jlong vAddress) {
     glMultiTexCoord2ivPROC glMultiTexCoord2iv = (glMultiTexCoord2ivPROC)tlsGetFunction(364);
     uintptr_t v = (uintptr_t)vAddress;
     UNUSED_PARAM(clazz)
     glMultiTexCoord2iv(texture, v);
 }
 
-JNIEXPORT void JNICALL Java_org_lwjgl_opengl_GL13_nglMultiTexCoord2dv__IJ(JNIEnv *__env, jclass clazz, jint texture, jlong vAddress) {
+JNIEXPORT void JNICALL Java_org_lwjgl_opengl_GL13_nglMultiTexCoord2dv(JNIEnv *__env, jclass clazz, jint texture, jlong vAddress) {
     glMultiTexCoord2dvPROC glMultiTexCoord2dv = (glMultiTexCoord2dvPROC)tlsGetFunction(365);
     uintptr_t v = (uintptr_t)vAddress;
     UNUSED_PARAM(clazz)
@@ -180,28 +180,28 @@ JNIEXPORT void JNICALL Java_org_lwjgl_opengl_GL13_glMultiTexCoord3d(JNIEnv *__en
     glMultiTexCoord3d(texture, s, t, r);
 }
 
-JNIEXPORT void JNICALL Java_org_lwjgl_opengl_GL13_nglMultiTexCoord3fv__IJ(JNIEnv *__env, jclass clazz, jint texture, jlong vAddress) {
+JNIEXPORT void JNICALL Java_org_lwjgl_opengl_GL13_nglMultiTexCoord3fv(JNIEnv *__env, jclass clazz, jint texture, jlong vAddress) {
     glMultiTexCoord3fvPROC glMultiTexCoord3fv = (glMultiTexCoord3fvPROC)tlsGetFunction(370);
     uintptr_t v = (uintptr_t)vAddress;
     UNUSED_PARAM(clazz)
     glMultiTexCoord3fv(texture, v);
 }
 
-JNIEXPORT void JNICALL Java_org_lwjgl_opengl_GL13_nglMultiTexCoord3sv__IJ(JNIEnv *__env, jclass clazz, jint texture, jlong vAddress) {
+JNIEXPORT void JNICALL Java_org_lwjgl_opengl_GL13_nglMultiTexCoord3sv(JNIEnv *__env, jclass clazz, jint texture, jlong vAddress) {
     glMultiTexCoord3svPROC glMultiTexCoord3sv = (glMultiTexCoord3svPROC)tlsGetFunction(371);
     uintptr_t v = (uintptr_t)vAddress;
     UNUSED_PARAM(clazz)
     glMultiTexCoord3sv(texture, v);
 }
 
-JNIEXPORT void JNICALL Java_org_lwjgl_opengl_GL13_nglMultiTexCoord3iv__IJ(JNIEnv *__env, jclass clazz, jint texture, jlong vAddress) {
+JNIEXPORT void JNICALL Java_org_lwjgl_opengl_GL13_nglMultiTexCoord3iv(JNIEnv *__env, jclass clazz, jint texture, jlong vAddress) {
     glMultiTexCoord3ivPROC glMultiTexCoord3iv = (glMultiTexCoord3ivPROC)tlsGetFunction(372);
     uintptr_t v = (uintptr_t)vAddress;
     UNUSED_PARAM(clazz)
     glMultiTexCoord3iv(texture, v);
 }
 
-JNIEXPORT void JNICALL Java_org_lwjgl_opengl_GL13_nglMultiTexCoord3dv__IJ(JNIEnv *__env, jclass clazz, jint texture, jlong vAddress) {
+JNIEXPORT void JNICALL Java_org_lwjgl_opengl_GL13_nglMultiTexCoord3dv(JNIEnv *__env, jclass clazz, jint texture, jlong vAddress) {
     glMultiTexCoord3dvPROC glMultiTexCoord3dv = (glMultiTexCoord3dvPROC)tlsGetFunction(373);
     uintptr_t v = (uintptr_t)vAddress;
     UNUSED_PARAM(clazz)
@@ -232,56 +232,56 @@ JNIEXPORT void JNICALL Java_org_lwjgl_opengl_GL13_glMultiTexCoord4d(JNIEnv *__en
     glMultiTexCoord4d(texture, s, t, r, q);
 }
 
-JNIEXPORT void JNICALL Java_org_lwjgl_opengl_GL13_nglMultiTexCoord4fv__IJ(JNIEnv *__env, jclass clazz, jint texture, jlong vAddress) {
+JNIEXPORT void JNICALL Java_org_lwjgl_opengl_GL13_nglMultiTexCoord4fv(JNIEnv *__env, jclass clazz, jint texture, jlong vAddress) {
     glMultiTexCoord4fvPROC glMultiTexCoord4fv = (glMultiTexCoord4fvPROC)tlsGetFunction(378);
     uintptr_t v = (uintptr_t)vAddress;
     UNUSED_PARAM(clazz)
     glMultiTexCoord4fv(texture, v);
 }
 
-JNIEXPORT void JNICALL Java_org_lwjgl_opengl_GL13_nglMultiTexCoord4sv__IJ(JNIEnv *__env, jclass clazz, jint texture, jlong vAddress) {
+JNIEXPORT void JNICALL Java_org_lwjgl_opengl_GL13_nglMultiTexCoord4sv(JNIEnv *__env, jclass clazz, jint texture, jlong vAddress) {
     glMultiTexCoord4svPROC glMultiTexCoord4sv = (glMultiTexCoord4svPROC)tlsGetFunction(379);
     uintptr_t v = (uintptr_t)vAddress;
     UNUSED_PARAM(clazz)
     glMultiTexCoord4sv(texture, v);
 }
 
-JNIEXPORT void JNICALL Java_org_lwjgl_opengl_GL13_nglMultiTexCoord4iv__IJ(JNIEnv *__env, jclass clazz, jint texture, jlong vAddress) {
+JNIEXPORT void JNICALL Java_org_lwjgl_opengl_GL13_nglMultiTexCoord4iv(JNIEnv *__env, jclass clazz, jint texture, jlong vAddress) {
     glMultiTexCoord4ivPROC glMultiTexCoord4iv = (glMultiTexCoord4ivPROC)tlsGetFunction(380);
     uintptr_t v = (uintptr_t)vAddress;
     UNUSED_PARAM(clazz)
     glMultiTexCoord4iv(texture, v);
 }
 
-JNIEXPORT void JNICALL Java_org_lwjgl_opengl_GL13_nglMultiTexCoord4dv__IJ(JNIEnv *__env, jclass clazz, jint texture, jlong vAddress) {
+JNIEXPORT void JNICALL Java_org_lwjgl_opengl_GL13_nglMultiTexCoord4dv(JNIEnv *__env, jclass clazz, jint texture, jlong vAddress) {
     glMultiTexCoord4dvPROC glMultiTexCoord4dv = (glMultiTexCoord4dvPROC)tlsGetFunction(381);
     uintptr_t v = (uintptr_t)vAddress;
     UNUSED_PARAM(clazz)
     glMultiTexCoord4dv(texture, v);
 }
 
-JNIEXPORT void JNICALL Java_org_lwjgl_opengl_GL13_nglLoadTransposeMatrixf__J(JNIEnv *__env, jclass clazz, jlong mAddress) {
+JNIEXPORT void JNICALL Java_org_lwjgl_opengl_GL13_nglLoadTransposeMatrixf(JNIEnv *__env, jclass clazz, jlong mAddress) {
     glLoadTransposeMatrixfPROC glLoadTransposeMatrixf = (glLoadTransposeMatrixfPROC)tlsGetFunction(382);
     uintptr_t m = (uintptr_t)mAddress;
     UNUSED_PARAM(clazz)
     glLoadTransposeMatrixf(m);
 }
 
-JNIEXPORT void JNICALL Java_org_lwjgl_opengl_GL13_nglLoadTransposeMatrixd__J(JNIEnv *__env, jclass clazz, jlong mAddress) {
+JNIEXPORT void JNICALL Java_org_lwjgl_opengl_GL13_nglLoadTransposeMatrixd(JNIEnv *__env, jclass clazz, jlong mAddress) {
     glLoadTransposeMatrixdPROC glLoadTransposeMatrixd = (glLoadTransposeMatrixdPROC)tlsGetFunction(383);
     uintptr_t m = (uintptr_t)mAddress;
     UNUSED_PARAM(clazz)
     glLoadTransposeMatrixd(m);
 }
 
-JNIEXPORT void JNICALL Java_org_lwjgl_opengl_GL13_nglMultTransposeMatrixf__J(JNIEnv *__env, jclass clazz, jlong mAddress) {
+JNIEXPORT void JNICALL Java_org_lwjgl_opengl_GL13_nglMultTransposeMatrixf(JNIEnv *__env, jclass clazz, jlong mAddress) {
     glMultTransposeMatrixfPROC glMultTransposeMatrixf = (glMultTransposeMatrixfPROC)tlsGetFunction(384);
     uintptr_t m = (uintptr_t)mAddress;
     UNUSED_PARAM(clazz)
     glMultTransposeMatrixf(m);
 }
 
-JNIEXPORT void JNICALL Java_org_lwjgl_opengl_GL13_nglMultTransposeMatrixd__J(JNIEnv *__env, jclass clazz, jlong mAddress) {
+JNIEXPORT void JNICALL Java_org_lwjgl_opengl_GL13_nglMultTransposeMatrixd(JNIEnv *__env, jclass clazz, jlong mAddress) {
     glMultTransposeMatrixdPROC glMultTransposeMatrixd = (glMultTransposeMatrixdPROC)tlsGetFunction(385);
     uintptr_t m = (uintptr_t)mAddress;
     UNUSED_PARAM(clazz)

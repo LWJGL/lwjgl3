@@ -11,10 +11,12 @@ import java.nio.*;
 
 import org.lwjgl.*;
 import org.lwjgl.system.*;
+import org.lwjgl.system.Struct;
+import org.lwjgl.system.ffm.*;
 
 import static org.lwjgl.system.Checks.*;
 import static org.lwjgl.system.MemoryUtil.*;
-import static org.lwjgl.system.MemoryStack.*;
+import static org.lwjgl.system.ffm.FFM.*;
 
 /**
  * <pre><code>
@@ -50,7 +52,7 @@ public class NVGPaint extends Struct<NVGPaint> implements NativeResource {
     static {
         NVGColor.createSafe(NULL);
 
-        Layout layout = __struct(
+        var layout = __struct(
             __array(4, 6),
             __array(4, 2),
             __member(4),
@@ -72,6 +74,20 @@ public class NVGPaint extends Struct<NVGPaint> implements NativeResource {
         IMAGE = layout.offsetof(6);
     }
 
+    /** Native layout model for by-value calls. */
+    public interface FFM {}
+
+    /** The FFM binder for this struct. */
+    public static final StructBinder<FFM> $ = ffmStruct(FFM.class, NanoVG.LazyInit.BINDER_CONFIG)
+        .m("xform", float32.array(6))
+        .m("extent", float32.array(2))
+        .m("radius", float32)
+        .m("feather", float32)
+        .m("innerColor", NVGColor.$)
+        .m("outerColor", NVGColor.$)
+        .m("image", int32_t)
+        .build();
+
     protected NVGPaint(long address, @Nullable ByteBuffer container) {
         super(address, container);
     }
@@ -88,20 +104,19 @@ public class NVGPaint extends Struct<NVGPaint> implements NativeResource {
      * <p>The created instance holds a strong reference to the container object.</p>
      */
     public NVGPaint(ByteBuffer container) {
-        super(memAddress(container), __checkContainer(container, SIZEOF));
+        __checkContainer(container, SIZEOF);
+        super(memAddress(container), container);
     }
 
     @Override
     public int sizeof() { return SIZEOF; }
 
     /** @return a {@link FloatBuffer} view of the {@code xform} field. */
-    @NativeType("float[6]")
-    public FloatBuffer xform() { return nxform(address()); }
+    public @NativeType("float[6]") FloatBuffer xform() { return nxform(address()); }
     /** @return the value at the specified index of the {@code xform} field. */
     public float xform(int index) { return nxform(address(), index); }
     /** @return a {@link FloatBuffer} view of the {@code extent} field. */
-    @NativeType("float[2]")
-    public FloatBuffer extent() { return nextent(address()); }
+    public @NativeType("float[2]") FloatBuffer extent() { return nextent(address()); }
     /** @return the value at the specified index of the {@code extent} field. */
     public float extent(int index) { return nextent(address(), index); }
     /** @return the value of the {@code radius} field. */
@@ -109,11 +124,9 @@ public class NVGPaint extends Struct<NVGPaint> implements NativeResource {
     /** @return the value of the {@code feather} field. */
     public float feather() { return nfeather(address()); }
     /** @return a {@link NVGColor} view of the {@code innerColor} field. */
-    @NativeType("NVGcolor")
-    public NVGColor innerColor() { return ninnerColor(address()); }
+    public @NativeType("NVGcolor") NVGColor innerColor() { return ninnerColor(address()); }
     /** @return a {@link NVGColor} view of the {@code outerColor} field. */
-    @NativeType("NVGcolor")
-    public NVGColor outerColor() { return nouterColor(address()); }
+    public @NativeType("NVGcolor") NVGColor outerColor() { return nouterColor(address()); }
     /** @return the value of the {@code image} field. */
     public int image() { return nimage(address()); }
 
@@ -157,7 +170,6 @@ public class NVGPaint extends Struct<NVGPaint> implements NativeResource {
         innerColor(innerColor);
         outerColor(outerColor);
         image(image);
-
         return this;
     }
 
@@ -187,7 +199,7 @@ public class NVGPaint extends Struct<NVGPaint> implements NativeResource {
 
     /** Returns a new {@code NVGPaint} instance allocated with {@link BufferUtils}. */
     public static NVGPaint create() {
-        ByteBuffer container = BufferUtils.createByteBuffer(SIZEOF);
+        var container = BufferUtils.createByteBuffer(SIZEOF);
         return new NVGPaint(memAddress(container), container);
     }
 
@@ -225,7 +237,7 @@ public class NVGPaint extends Struct<NVGPaint> implements NativeResource {
      * @param capacity the buffer capacity
      */
     public static NVGPaint.Buffer create(int capacity) {
-        ByteBuffer container = __create(capacity, SIZEOF);
+        var container = __create(capacity, SIZEOF);
         return new Buffer(memAddress(container), container, -1, 0, capacity, capacity);
     }
 
@@ -284,47 +296,43 @@ public class NVGPaint extends Struct<NVGPaint> implements NativeResource {
 
     // -----------------------------------
 
-    /** Unsafe version of {@link #xform}. */
+    /** Unsafe version of {@link #xform() xform}. */
     public static FloatBuffer nxform(long struct) { return memFloatBuffer(struct + NVGPaint.XFORM, 6); }
     /** Unsafe version of {@link #xform(int) xform}. */
-    public static float nxform(long struct, int index) {
-        return memGetFloat(struct + NVGPaint.XFORM + check(index, 6) * 4);
-    }
-    /** Unsafe version of {@link #extent}. */
+    public static float nxform(long struct, int index) { return memGetFloat(struct + NVGPaint.XFORM + check(index, 6) * 4); }
+    /** Unsafe version of {@link #extent() extent}. */
     public static FloatBuffer nextent(long struct) { return memFloatBuffer(struct + NVGPaint.EXTENT, 2); }
     /** Unsafe version of {@link #extent(int) extent}. */
-    public static float nextent(long struct, int index) {
-        return memGetFloat(struct + NVGPaint.EXTENT + check(index, 2) * 4);
-    }
-    /** Unsafe version of {@link #radius}. */
+    public static float nextent(long struct, int index) { return memGetFloat(struct + NVGPaint.EXTENT + check(index, 2) * 4); }
+    /** Unsafe version of {@link #radius() radius}. */
     public static float nradius(long struct) { return memGetFloat(struct + NVGPaint.RADIUS); }
-    /** Unsafe version of {@link #feather}. */
+    /** Unsafe version of {@link #feather() feather}. */
     public static float nfeather(long struct) { return memGetFloat(struct + NVGPaint.FEATHER); }
-    /** Unsafe version of {@link #innerColor}. */
+    /** Unsafe version of {@link #innerColor() innerColor}. */
     public static NVGColor ninnerColor(long struct) { return NVGColor.create(struct + NVGPaint.INNERCOLOR); }
-    /** Unsafe version of {@link #outerColor}. */
+    /** Unsafe version of {@link #outerColor() outerColor}. */
     public static NVGColor nouterColor(long struct) { return NVGColor.create(struct + NVGPaint.OUTERCOLOR); }
-    /** Unsafe version of {@link #image}. */
+    /** Unsafe version of {@link #image() image}. */
     public static int nimage(long struct) { return memGetInt(struct + NVGPaint.IMAGE); }
 
     /** Unsafe version of {@link #xform(FloatBuffer) xform}. */
     public static void nxform(long struct, FloatBuffer value) {
-        if (CHECKS) { checkGT(value, 6); }
+        if (CHECKS) {
+            checkGT(value, 6);
+        }
         memCopy(memAddress(value), struct + NVGPaint.XFORM, value.remaining() * 4);
     }
     /** Unsafe version of {@link #xform(int, float) xform}. */
-    public static void nxform(long struct, int index, float value) {
-        memPutFloat(struct + NVGPaint.XFORM + check(index, 6) * 4, value);
-    }
+    public static void nxform(long struct, int index, float value) { memPutFloat(struct + NVGPaint.XFORM + check(index, 6) * 4, value); }
     /** Unsafe version of {@link #extent(FloatBuffer) extent}. */
     public static void nextent(long struct, FloatBuffer value) {
-        if (CHECKS) { checkGT(value, 2); }
+        if (CHECKS) {
+            checkGT(value, 2);
+        }
         memCopy(memAddress(value), struct + NVGPaint.EXTENT, value.remaining() * 4);
     }
     /** Unsafe version of {@link #extent(int, float) extent}. */
-    public static void nextent(long struct, int index, float value) {
-        memPutFloat(struct + NVGPaint.EXTENT + check(index, 2) * 4, value);
-    }
+    public static void nextent(long struct, int index, float value) { memPutFloat(struct + NVGPaint.EXTENT + check(index, 2) * 4, value); }
     /** Unsafe version of {@link #radius(float) radius}. */
     public static void nradius(long struct, float value) { memPutFloat(struct + NVGPaint.RADIUS, value); }
     /** Unsafe version of {@link #feather(float) feather}. */
@@ -380,13 +388,11 @@ public class NVGPaint extends Struct<NVGPaint> implements NativeResource {
         }
 
         /** @return a {@link FloatBuffer} view of the {@code xform} field. */
-        @NativeType("float[6]")
-        public FloatBuffer xform() { return NVGPaint.nxform(address()); }
+        public @NativeType("float[6]") FloatBuffer xform() { return NVGPaint.nxform(address()); }
         /** @return the value at the specified index of the {@code xform} field. */
         public float xform(int index) { return NVGPaint.nxform(address(), index); }
         /** @return a {@link FloatBuffer} view of the {@code extent} field. */
-        @NativeType("float[2]")
-        public FloatBuffer extent() { return NVGPaint.nextent(address()); }
+        public @NativeType("float[2]") FloatBuffer extent() { return NVGPaint.nextent(address()); }
         /** @return the value at the specified index of the {@code extent} field. */
         public float extent(int index) { return NVGPaint.nextent(address(), index); }
         /** @return the value of the {@code radius} field. */
@@ -394,11 +400,9 @@ public class NVGPaint extends Struct<NVGPaint> implements NativeResource {
         /** @return the value of the {@code feather} field. */
         public float feather() { return NVGPaint.nfeather(address()); }
         /** @return a {@link NVGColor} view of the {@code innerColor} field. */
-        @NativeType("NVGcolor")
-        public NVGColor innerColor() { return NVGPaint.ninnerColor(address()); }
+        public @NativeType("NVGcolor") NVGColor innerColor() { return NVGPaint.ninnerColor(address()); }
         /** @return a {@link NVGColor} view of the {@code outerColor} field. */
-        @NativeType("NVGcolor")
-        public NVGColor outerColor() { return NVGPaint.nouterColor(address()); }
+        public @NativeType("NVGcolor") NVGColor outerColor() { return NVGPaint.nouterColor(address()); }
         /** @return the value of the {@code image} field. */
         public int image() { return NVGPaint.nimage(address()); }
 

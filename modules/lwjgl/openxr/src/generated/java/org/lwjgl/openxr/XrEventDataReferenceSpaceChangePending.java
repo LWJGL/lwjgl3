@@ -13,7 +13,6 @@ import org.lwjgl.*;
 import org.lwjgl.system.*;
 
 import static org.lwjgl.system.MemoryUtil.*;
-import static org.lwjgl.system.MemoryStack.*;
 
 /**
  * <pre><code>
@@ -48,7 +47,7 @@ public class XrEventDataReferenceSpaceChangePending extends Struct<XrEventDataRe
     static {
         XrPosef.createSafe(NULL);
 
-        Layout layout = __struct(
+        var layout = __struct(
             __member(4),
             __member(POINTER_SIZE),
             __member(POINTER_SIZE),
@@ -86,30 +85,25 @@ public class XrEventDataReferenceSpaceChangePending extends Struct<XrEventDataRe
      * <p>The created instance holds a strong reference to the container object.</p>
      */
     public XrEventDataReferenceSpaceChangePending(ByteBuffer container) {
-        super(memAddress(container), __checkContainer(container, SIZEOF));
+        __checkContainer(container, SIZEOF);
+        super(memAddress(container), container);
     }
 
     @Override
     public int sizeof() { return SIZEOF; }
 
     /** @return the value of the {@code type} field. */
-    @NativeType("XrStructureType")
-    public int type() { return ntype(address()); }
+    public @NativeType("XrStructureType") int type() { return ntype(address()); }
     /** @return the value of the {@code next} field. */
-    @NativeType("void const *")
-    public long next() { return nnext(address()); }
+    public @NativeType("void const *") long next() { return nnext(address()); }
     /** @return the value of the {@code session} field. */
-    @NativeType("XrSession")
-    public long session() { return nsession(address()); }
+    public @NativeType("XrSession") long session() { return nsession(address()); }
     /** @return the value of the {@code referenceSpaceType} field. */
-    @NativeType("XrReferenceSpaceType")
-    public int referenceSpaceType() { return nreferenceSpaceType(address()); }
+    public @NativeType("XrReferenceSpaceType") int referenceSpaceType() { return nreferenceSpaceType(address()); }
     /** @return the value of the {@code changeTime} field. */
-    @NativeType("XrTime")
-    public long changeTime() { return nchangeTime(address()); }
+    public @NativeType("XrTime") long changeTime() { return nchangeTime(address()); }
     /** @return the value of the {@code poseValid} field. */
-    @NativeType("XrBool32")
-    public boolean poseValid() { return nposeValid(address()) != 0; }
+    public @NativeType("XrBool32") boolean poseValid() { return nposeValid(address()) != 0; }
     /** @return a {@link XrPosef} view of the {@code poseInPreviousSpace} field. */
     public XrPosef poseInPreviousSpace() { return nposeInPreviousSpace(address()); }
 
@@ -127,7 +121,6 @@ public class XrEventDataReferenceSpaceChangePending extends Struct<XrEventDataRe
     ) {
         type(type);
         next(next);
-
         return this;
     }
 
@@ -157,7 +150,7 @@ public class XrEventDataReferenceSpaceChangePending extends Struct<XrEventDataRe
 
     /** Returns a new {@code XrEventDataReferenceSpaceChangePending} instance allocated with {@link BufferUtils}. */
     public static XrEventDataReferenceSpaceChangePending create() {
-        ByteBuffer container = BufferUtils.createByteBuffer(SIZEOF);
+        var container = BufferUtils.createByteBuffer(SIZEOF);
         return new XrEventDataReferenceSpaceChangePending(memAddress(container), container);
     }
 
@@ -200,7 +193,7 @@ public class XrEventDataReferenceSpaceChangePending extends Struct<XrEventDataRe
      * @param capacity the buffer capacity
      */
     public static XrEventDataReferenceSpaceChangePending.Buffer create(int capacity) {
-        ByteBuffer container = __create(capacity, SIZEOF);
+        var container = __create(capacity, SIZEOF);
         return new Buffer(memAddress(container), container, -1, 0, capacity, capacity);
     }
 
@@ -264,19 +257,19 @@ public class XrEventDataReferenceSpaceChangePending extends Struct<XrEventDataRe
 
     // -----------------------------------
 
-    /** Unsafe version of {@link #type}. */
+    /** Unsafe version of {@link #type() type}. */
     public static int ntype(long struct) { return memGetInt(struct + XrEventDataReferenceSpaceChangePending.TYPE); }
-    /** Unsafe version of {@link #next}. */
+    /** Unsafe version of {@link #next() next}. */
     public static long nnext(long struct) { return memGetAddress(struct + XrEventDataReferenceSpaceChangePending.NEXT); }
-    /** Unsafe version of {@link #session}. */
+    /** Unsafe version of {@link #session() session}. */
     public static long nsession(long struct) { return memGetAddress(struct + XrEventDataReferenceSpaceChangePending.SESSION); }
-    /** Unsafe version of {@link #referenceSpaceType}. */
+    /** Unsafe version of {@link #referenceSpaceType() referenceSpaceType}. */
     public static int nreferenceSpaceType(long struct) { return memGetInt(struct + XrEventDataReferenceSpaceChangePending.REFERENCESPACETYPE); }
-    /** Unsafe version of {@link #changeTime}. */
+    /** Unsafe version of {@link #changeTime() changeTime}. */
     public static long nchangeTime(long struct) { return memGetLong(struct + XrEventDataReferenceSpaceChangePending.CHANGETIME); }
-    /** Unsafe version of {@link #poseValid}. */
+    /** Unsafe version of {@link #poseValid() poseValid}. */
     public static int nposeValid(long struct) { return memGetInt(struct + XrEventDataReferenceSpaceChangePending.POSEVALID); }
-    /** Unsafe version of {@link #poseInPreviousSpace}. */
+    /** Unsafe version of {@link #poseInPreviousSpace() poseInPreviousSpace}. */
     public static XrPosef nposeInPreviousSpace(long struct) { return XrPosef.create(struct + XrEventDataReferenceSpaceChangePending.POSEINPREVIOUSSPACE); }
 
     /** Unsafe version of {@link #type(int) type}. */
@@ -328,23 +321,17 @@ public class XrEventDataReferenceSpaceChangePending extends Struct<XrEventDataRe
         }
 
         /** @return the value of the {@code type} field. */
-        @NativeType("XrStructureType")
-        public int type() { return XrEventDataReferenceSpaceChangePending.ntype(address()); }
+        public @NativeType("XrStructureType") int type() { return XrEventDataReferenceSpaceChangePending.ntype(address()); }
         /** @return the value of the {@code next} field. */
-        @NativeType("void const *")
-        public long next() { return XrEventDataReferenceSpaceChangePending.nnext(address()); }
+        public @NativeType("void const *") long next() { return XrEventDataReferenceSpaceChangePending.nnext(address()); }
         /** @return the value of the {@code session} field. */
-        @NativeType("XrSession")
-        public long session() { return XrEventDataReferenceSpaceChangePending.nsession(address()); }
+        public @NativeType("XrSession") long session() { return XrEventDataReferenceSpaceChangePending.nsession(address()); }
         /** @return the value of the {@code referenceSpaceType} field. */
-        @NativeType("XrReferenceSpaceType")
-        public int referenceSpaceType() { return XrEventDataReferenceSpaceChangePending.nreferenceSpaceType(address()); }
+        public @NativeType("XrReferenceSpaceType") int referenceSpaceType() { return XrEventDataReferenceSpaceChangePending.nreferenceSpaceType(address()); }
         /** @return the value of the {@code changeTime} field. */
-        @NativeType("XrTime")
-        public long changeTime() { return XrEventDataReferenceSpaceChangePending.nchangeTime(address()); }
+        public @NativeType("XrTime") long changeTime() { return XrEventDataReferenceSpaceChangePending.nchangeTime(address()); }
         /** @return the value of the {@code poseValid} field. */
-        @NativeType("XrBool32")
-        public boolean poseValid() { return XrEventDataReferenceSpaceChangePending.nposeValid(address()) != 0; }
+        public @NativeType("XrBool32") boolean poseValid() { return XrEventDataReferenceSpaceChangePending.nposeValid(address()) != 0; }
         /** @return a {@link XrPosef} view of the {@code poseInPreviousSpace} field. */
         public XrPosef poseInPreviousSpace() { return XrEventDataReferenceSpaceChangePending.nposeInPreviousSpace(address()); }
 

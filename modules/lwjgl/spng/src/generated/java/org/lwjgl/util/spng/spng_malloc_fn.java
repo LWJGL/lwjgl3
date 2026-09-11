@@ -8,41 +8,31 @@ package org.lwjgl.util.spng;
 import org.jspecify.annotations.*;
 
 import org.lwjgl.system.*;
+import org.lwjgl.system.ffm.*;
 
 import static org.lwjgl.system.MemoryUtil.*;
+import static org.lwjgl.system.ffm.FFM.*;
 
 /** Callback function: {@link #invoke spng_malloc_fn} */
-public abstract class spng_malloc_fn extends Callback implements spng_malloc_fnI {
+@FunctionalInterface
+@NativeType("spng_malloc_fn")
+public interface spng_malloc_fn extends Callback {
 
-    /**
-     * Creates a {@code spng_malloc_fn} instance from the specified function pointer.
-     *
-     * @return the new {@code spng_malloc_fn}
-     */
-    public static spng_malloc_fn create(long functionPointer) { return create(Callback.get(functionPointer), functionPointer); }
+    UpcallBinder<spng_malloc_fn> $ = ffmUpcall(spng_malloc_fn.class, SPNG.LazyInit.BINDER_CONFIG);
+
+    @Override
+    default UpcallBinder<spng_malloc_fn> binder() { return $; }
+
+    /** Creates a {@code spng_malloc_fn} instance from the specified function pointer. */
+    static spng_malloc_fn create(long functionPointer) { return $.container(Upcalls.get(functionPointer), functionPointer); }
 
     /** Like {@link #create(long) create}, but returns {@code null} if {@code functionPointer} is {@code NULL}. */
-    public static @Nullable spng_malloc_fn createSafe(long functionPointer) { return functionPointer == NULL ? null : create(functionPointer); }
+    static @Nullable spng_malloc_fn createSafe(long functionPointer) { return functionPointer == NULL ? null : create(functionPointer); }
 
-    /** Creates a {@code spng_malloc_fn} instance that delegates to the specified {@code spng_malloc_fnI} instance. */
-    public static spng_malloc_fn create(spng_malloc_fnI instance) { return create(instance, instance.address()); }
+    /** Creates a {@code spng_malloc_fn} instance that delegates to the specified callback. */
+    static spng_malloc_fn create(spng_malloc_fn instance) { return $.container(instance, instance.address()); }
 
-    private static spng_malloc_fn create(spng_malloc_fnI instance, long functionPointer) {
-        return instance instanceof spng_malloc_fn
-            ? (spng_malloc_fn)instance
-            : new spng_malloc_fn(functionPointer) {
-                @Override public long invoke(long size) {
-                    return instance.invoke(size);
-                }
-            };
-    }
-
-    protected spng_malloc_fn() {
-        super(DESCRIPTOR);
-    }
-
-    spng_malloc_fn(long functionPointer) {
-        super(functionPointer);
-    }
+    /** {@code void * (* spng_malloc_fn) (size_t size)} */
+    @FFMPointer @NativeType("void *") long invoke(@FFMPointer @NativeType("size_t") long size);
 
 }

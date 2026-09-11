@@ -8,41 +8,31 @@ package org.lwjgl.sdl;
 import org.jspecify.annotations.*;
 
 import org.lwjgl.system.*;
+import org.lwjgl.system.ffm.*;
 
 import static org.lwjgl.system.MemoryUtil.*;
+import static org.lwjgl.system.ffm.FFM.*;
 
 /** Callback function: {@link #invoke (* anonymous)} */
-public abstract class SDL_VirtualJoystickDescRumbleCallback extends Callback implements SDL_VirtualJoystickDescRumbleCallbackI {
+@FunctionalInterface
+@NativeType("bool (*) (void *, Uint16, Uint16)")
+public interface SDL_VirtualJoystickDescRumbleCallback extends Callback {
 
-    /**
-     * Creates a {@code SDL_VirtualJoystickDescRumbleCallback} instance from the specified function pointer.
-     *
-     * @return the new {@code SDL_VirtualJoystickDescRumbleCallback}
-     */
-    public static SDL_VirtualJoystickDescRumbleCallback create(long functionPointer) { return create(Callback.get(functionPointer), functionPointer); }
+    UpcallBinder<SDL_VirtualJoystickDescRumbleCallback> $ = ffmUpcall(SDL_VirtualJoystickDescRumbleCallback.class, SDL.LazyInit.BINDER_CONFIG);
+
+    @Override
+    default UpcallBinder<SDL_VirtualJoystickDescRumbleCallback> binder() { return $; }
+
+    /** Creates a {@code SDL_VirtualJoystickDescRumbleCallback} instance from the specified function pointer. */
+    static SDL_VirtualJoystickDescRumbleCallback create(long functionPointer) { return $.container(Upcalls.get(functionPointer), functionPointer); }
 
     /** Like {@link #create(long) create}, but returns {@code null} if {@code functionPointer} is {@code NULL}. */
-    public static @Nullable SDL_VirtualJoystickDescRumbleCallback createSafe(long functionPointer) { return functionPointer == NULL ? null : create(functionPointer); }
+    static @Nullable SDL_VirtualJoystickDescRumbleCallback createSafe(long functionPointer) { return functionPointer == NULL ? null : create(functionPointer); }
 
-    /** Creates a {@code SDL_VirtualJoystickDescRumbleCallback} instance that delegates to the specified {@code SDL_VirtualJoystickDescRumbleCallbackI} instance. */
-    public static SDL_VirtualJoystickDescRumbleCallback create(SDL_VirtualJoystickDescRumbleCallbackI instance) { return create(instance, instance.address()); }
+    /** Creates a {@code SDL_VirtualJoystickDescRumbleCallback} instance that delegates to the specified callback. */
+    static SDL_VirtualJoystickDescRumbleCallback create(SDL_VirtualJoystickDescRumbleCallback instance) { return $.container(instance, instance.address()); }
 
-    private static SDL_VirtualJoystickDescRumbleCallback create(SDL_VirtualJoystickDescRumbleCallbackI instance, long functionPointer) {
-        return instance instanceof SDL_VirtualJoystickDescRumbleCallback
-            ? (SDL_VirtualJoystickDescRumbleCallback)instance
-            : new SDL_VirtualJoystickDescRumbleCallback(functionPointer) {
-                @Override public boolean invoke(long userdata, short low_frequency_rumble, short high_frequency_rumble) {
-                    return instance.invoke(userdata, low_frequency_rumble, high_frequency_rumble);
-                }
-            };
-    }
-
-    protected SDL_VirtualJoystickDescRumbleCallback() {
-        super(DESCRIPTOR);
-    }
-
-    SDL_VirtualJoystickDescRumbleCallback(long functionPointer) {
-        super(functionPointer);
-    }
+    /** {@code bool (*) (void * userdata, Uint16 low_frequency_rumble, Uint16 high_frequency_rumble)} */
+    @NativeType("bool") boolean invoke(@FFMPointer @NativeType("void *") long userdata, @NativeType("Uint16") short low_frequency_rumble, @NativeType("Uint16") short high_frequency_rumble);
 
 }

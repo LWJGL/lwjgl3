@@ -14,7 +14,6 @@ import org.lwjgl.system.*;
 
 import static org.lwjgl.system.Checks.*;
 import static org.lwjgl.system.MemoryUtil.*;
-import static org.lwjgl.system.MemoryStack.*;
 
 /**
  * <pre>{@code
@@ -47,7 +46,7 @@ public class SDL_TextEditingEvent extends Struct<SDL_TextEditingEvent> implement
         LENGTH;
 
     static {
-        Layout layout = __struct(
+        var layout = __struct(
             __member(4),
             __member(4),
             __member(8),
@@ -85,33 +84,27 @@ public class SDL_TextEditingEvent extends Struct<SDL_TextEditingEvent> implement
      * <p>The created instance holds a strong reference to the container object.</p>
      */
     public SDL_TextEditingEvent(ByteBuffer container) {
-        super(memAddress(container), __checkContainer(container, SIZEOF));
+        __checkContainer(container, SIZEOF);
+        super(memAddress(container), container);
     }
 
     @Override
     public int sizeof() { return SIZEOF; }
 
     /** @return the value of the {@code type} field. */
-    @NativeType("SDL_EventType")
-    public int type() { return ntype(address()); }
+    public @NativeType("SDL_EventType") int type() { return ntype(address()); }
     /** @return the value of the {@code timestamp} field. */
-    @NativeType("Uint64")
-    public long timestamp() { return ntimestamp(address()); }
+    public @NativeType("Uint64") long timestamp() { return ntimestamp(address()); }
     /** @return the value of the {@code windowID} field. */
-    @NativeType("SDL_WindowID")
-    public int windowID() { return nwindowID(address()); }
+    public @NativeType("SDL_WindowID") int windowID() { return nwindowID(address()); }
     /** @return a {@link ByteBuffer} view of the null-terminated string pointed to by the {@code text} field. */
-    @NativeType("char const *")
-    public @Nullable ByteBuffer text() { return ntext(address()); }
+    public @Nullable @NativeType("char const *") ByteBuffer text() { return ntext(address()); }
     /** @return the null-terminated string pointed to by the {@code text} field. */
-    @NativeType("char const *")
-    public @Nullable String textString() { return ntextString(address()); }
+    public @Nullable @NativeType("char const *") String textString() { return ntextString(address()); }
     /** @return the value of the {@code start} field. */
-    @NativeType("Sint32")
-    public int start() { return nstart(address()); }
+    public @NativeType("Sint32") int start() { return nstart(address()); }
     /** @return the value of the {@code length} field. */
-    @NativeType("Sint32")
-    public int length() { return nlength(address()); }
+    public @NativeType("Sint32") int length() { return nlength(address()); }
 
     /** Sets the specified value to the {@code type} field. */
     public SDL_TextEditingEvent type(@NativeType("SDL_EventType") int value) { ntype(address(), value); return this; }
@@ -141,7 +134,6 @@ public class SDL_TextEditingEvent extends Struct<SDL_TextEditingEvent> implement
         text(text);
         start(start);
         length(length);
-
         return this;
     }
 
@@ -171,7 +163,7 @@ public class SDL_TextEditingEvent extends Struct<SDL_TextEditingEvent> implement
 
     /** Returns a new {@code SDL_TextEditingEvent} instance allocated with {@link BufferUtils}. */
     public static SDL_TextEditingEvent create() {
-        ByteBuffer container = BufferUtils.createByteBuffer(SIZEOF);
+        var container = BufferUtils.createByteBuffer(SIZEOF);
         return new SDL_TextEditingEvent(memAddress(container), container);
     }
 
@@ -209,7 +201,7 @@ public class SDL_TextEditingEvent extends Struct<SDL_TextEditingEvent> implement
      * @param capacity the buffer capacity
      */
     public static SDL_TextEditingEvent.Buffer create(int capacity) {
-        ByteBuffer container = __create(capacity, SIZEOF);
+        var container = __create(capacity, SIZEOF);
         return new Buffer(memAddress(container), container, -1, 0, capacity, capacity);
     }
 
@@ -268,20 +260,20 @@ public class SDL_TextEditingEvent extends Struct<SDL_TextEditingEvent> implement
 
     // -----------------------------------
 
-    /** Unsafe version of {@link #type}. */
+    /** Unsafe version of {@link #type() type}. */
     public static int ntype(long struct) { return memGetInt(struct + SDL_TextEditingEvent.TYPE); }
     static int nreserved(long struct) { return memGetInt(struct + SDL_TextEditingEvent.RESERVED); }
-    /** Unsafe version of {@link #timestamp}. */
+    /** Unsafe version of {@link #timestamp() timestamp}. */
     public static long ntimestamp(long struct) { return memGetLong(struct + SDL_TextEditingEvent.TIMESTAMP); }
-    /** Unsafe version of {@link #windowID}. */
+    /** Unsafe version of {@link #windowID() windowID}. */
     public static int nwindowID(long struct) { return memGetInt(struct + SDL_TextEditingEvent.WINDOWID); }
-    /** Unsafe version of {@link #text}. */
+    /** Unsafe version of {@link #text() text}. */
     public static @Nullable ByteBuffer ntext(long struct) { return memByteBufferNT1Safe(memGetAddress(struct + SDL_TextEditingEvent.TEXT)); }
-    /** Unsafe version of {@link #textString}. */
+    /** Unsafe version of {@link #textString() textString}. */
     public static @Nullable String ntextString(long struct) { return memUTF8Safe(memGetAddress(struct + SDL_TextEditingEvent.TEXT)); }
-    /** Unsafe version of {@link #start}. */
+    /** Unsafe version of {@link #start() start}. */
     public static int nstart(long struct) { return memGetInt(struct + SDL_TextEditingEvent.START); }
-    /** Unsafe version of {@link #length}. */
+    /** Unsafe version of {@link #length() length}. */
     public static int nlength(long struct) { return memGetInt(struct + SDL_TextEditingEvent.LENGTH); }
 
     /** Unsafe version of {@link #type(int) type}. */
@@ -293,7 +285,9 @@ public class SDL_TextEditingEvent extends Struct<SDL_TextEditingEvent> implement
     public static void nwindowID(long struct, int value) { memPutInt(struct + SDL_TextEditingEvent.WINDOWID, value); }
     /** Unsafe version of {@link #text(ByteBuffer) text}. */
     public static void ntext(long struct, @Nullable ByteBuffer value) {
-        if (CHECKS) { checkNT1Safe(value); }
+        if (CHECKS) {
+            checkNT1Safe(value);
+        }
         memPutAddress(struct + SDL_TextEditingEvent.TEXT, memAddressSafe(value));
     }
     /** Unsafe version of {@link #start(int) start}. */
@@ -345,26 +339,19 @@ public class SDL_TextEditingEvent extends Struct<SDL_TextEditingEvent> implement
         }
 
         /** @return the value of the {@code type} field. */
-        @NativeType("SDL_EventType")
-        public int type() { return SDL_TextEditingEvent.ntype(address()); }
+        public @NativeType("SDL_EventType") int type() { return SDL_TextEditingEvent.ntype(address()); }
         /** @return the value of the {@code timestamp} field. */
-        @NativeType("Uint64")
-        public long timestamp() { return SDL_TextEditingEvent.ntimestamp(address()); }
+        public @NativeType("Uint64") long timestamp() { return SDL_TextEditingEvent.ntimestamp(address()); }
         /** @return the value of the {@code windowID} field. */
-        @NativeType("SDL_WindowID")
-        public int windowID() { return SDL_TextEditingEvent.nwindowID(address()); }
+        public @NativeType("SDL_WindowID") int windowID() { return SDL_TextEditingEvent.nwindowID(address()); }
         /** @return a {@link ByteBuffer} view of the null-terminated string pointed to by the {@code text} field. */
-        @NativeType("char const *")
-        public @Nullable ByteBuffer text() { return SDL_TextEditingEvent.ntext(address()); }
+        public @Nullable @NativeType("char const *") ByteBuffer text() { return SDL_TextEditingEvent.ntext(address()); }
         /** @return the null-terminated string pointed to by the {@code text} field. */
-        @NativeType("char const *")
-        public @Nullable String textString() { return SDL_TextEditingEvent.ntextString(address()); }
+        public @Nullable @NativeType("char const *") String textString() { return SDL_TextEditingEvent.ntextString(address()); }
         /** @return the value of the {@code start} field. */
-        @NativeType("Sint32")
-        public int start() { return SDL_TextEditingEvent.nstart(address()); }
+        public @NativeType("Sint32") int start() { return SDL_TextEditingEvent.nstart(address()); }
         /** @return the value of the {@code length} field. */
-        @NativeType("Sint32")
-        public int length() { return SDL_TextEditingEvent.nlength(address()); }
+        public @NativeType("Sint32") int length() { return SDL_TextEditingEvent.nlength(address()); }
 
         /** Sets the specified value to the {@code type} field. */
         public SDL_TextEditingEvent.Buffer type(@NativeType("SDL_EventType") int value) { SDL_TextEditingEvent.ntype(address(), value); return this; }

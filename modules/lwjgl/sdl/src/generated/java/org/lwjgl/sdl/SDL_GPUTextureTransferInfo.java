@@ -14,7 +14,6 @@ import org.lwjgl.system.*;
 
 import static org.lwjgl.system.Checks.*;
 import static org.lwjgl.system.MemoryUtil.*;
-import static org.lwjgl.system.MemoryStack.*;
 
 /**
  * <pre>{@code
@@ -41,7 +40,7 @@ public class SDL_GPUTextureTransferInfo extends Struct<SDL_GPUTextureTransferInf
         ROWS_PER_LAYER;
 
     static {
-        Layout layout = __struct(
+        var layout = __struct(
             __member(POINTER_SIZE),
             __member(4),
             __member(4),
@@ -73,24 +72,21 @@ public class SDL_GPUTextureTransferInfo extends Struct<SDL_GPUTextureTransferInf
      * <p>The created instance holds a strong reference to the container object.</p>
      */
     public SDL_GPUTextureTransferInfo(ByteBuffer container) {
-        super(memAddress(container), __checkContainer(container, SIZEOF));
+        __checkContainer(container, SIZEOF);
+        super(memAddress(container), container);
     }
 
     @Override
     public int sizeof() { return SIZEOF; }
 
     /** @return the value of the {@code transfer_buffer} field. */
-    @NativeType("SDL_GPUTransferBuffer *")
-    public long transfer_buffer() { return ntransfer_buffer(address()); }
+    public @NativeType("SDL_GPUTransferBuffer *") long transfer_buffer() { return ntransfer_buffer(address()); }
     /** @return the value of the {@code offset} field. */
-    @NativeType("Uint32")
-    public int offset() { return noffset(address()); }
+    public @NativeType("Uint32") int offset() { return noffset(address()); }
     /** @return the value of the {@code pixels_per_row} field. */
-    @NativeType("Uint32")
-    public int pixels_per_row() { return npixels_per_row(address()); }
+    public @NativeType("Uint32") int pixels_per_row() { return npixels_per_row(address()); }
     /** @return the value of the {@code rows_per_layer} field. */
-    @NativeType("Uint32")
-    public int rows_per_layer() { return nrows_per_layer(address()); }
+    public @NativeType("Uint32") int rows_per_layer() { return nrows_per_layer(address()); }
 
     /** Sets the specified value to the {@code transfer_buffer} field. */
     public SDL_GPUTextureTransferInfo transfer_buffer(@NativeType("SDL_GPUTransferBuffer *") long value) { ntransfer_buffer(address(), value); return this; }
@@ -112,7 +108,6 @@ public class SDL_GPUTextureTransferInfo extends Struct<SDL_GPUTextureTransferInf
         offset(offset);
         pixels_per_row(pixels_per_row);
         rows_per_layer(rows_per_layer);
-
         return this;
     }
 
@@ -142,7 +137,7 @@ public class SDL_GPUTextureTransferInfo extends Struct<SDL_GPUTextureTransferInf
 
     /** Returns a new {@code SDL_GPUTextureTransferInfo} instance allocated with {@link BufferUtils}. */
     public static SDL_GPUTextureTransferInfo create() {
-        ByteBuffer container = BufferUtils.createByteBuffer(SIZEOF);
+        var container = BufferUtils.createByteBuffer(SIZEOF);
         return new SDL_GPUTextureTransferInfo(memAddress(container), container);
     }
 
@@ -180,7 +175,7 @@ public class SDL_GPUTextureTransferInfo extends Struct<SDL_GPUTextureTransferInf
      * @param capacity the buffer capacity
      */
     public static SDL_GPUTextureTransferInfo.Buffer create(int capacity) {
-        ByteBuffer container = __create(capacity, SIZEOF);
+        var container = __create(capacity, SIZEOF);
         return new Buffer(memAddress(container), container, -1, 0, capacity, capacity);
     }
 
@@ -239,13 +234,13 @@ public class SDL_GPUTextureTransferInfo extends Struct<SDL_GPUTextureTransferInf
 
     // -----------------------------------
 
-    /** Unsafe version of {@link #transfer_buffer}. */
+    /** Unsafe version of {@link #transfer_buffer() transfer_buffer}. */
     public static long ntransfer_buffer(long struct) { return memGetAddress(struct + SDL_GPUTextureTransferInfo.TRANSFER_BUFFER); }
-    /** Unsafe version of {@link #offset}. */
+    /** Unsafe version of {@link #offset() offset}. */
     public static int noffset(long struct) { return memGetInt(struct + SDL_GPUTextureTransferInfo.OFFSET); }
-    /** Unsafe version of {@link #pixels_per_row}. */
+    /** Unsafe version of {@link #pixels_per_row() pixels_per_row}. */
     public static int npixels_per_row(long struct) { return memGetInt(struct + SDL_GPUTextureTransferInfo.PIXELS_PER_ROW); }
-    /** Unsafe version of {@link #rows_per_layer}. */
+    /** Unsafe version of {@link #rows_per_layer() rows_per_layer}. */
     public static int nrows_per_layer(long struct) { return memGetInt(struct + SDL_GPUTextureTransferInfo.ROWS_PER_LAYER); }
 
     /** Unsafe version of {@link #transfer_buffer(long) transfer_buffer}. */
@@ -310,17 +305,13 @@ public class SDL_GPUTextureTransferInfo extends Struct<SDL_GPUTextureTransferInf
         }
 
         /** @return the value of the {@code transfer_buffer} field. */
-        @NativeType("SDL_GPUTransferBuffer *")
-        public long transfer_buffer() { return SDL_GPUTextureTransferInfo.ntransfer_buffer(address()); }
+        public @NativeType("SDL_GPUTransferBuffer *") long transfer_buffer() { return SDL_GPUTextureTransferInfo.ntransfer_buffer(address()); }
         /** @return the value of the {@code offset} field. */
-        @NativeType("Uint32")
-        public int offset() { return SDL_GPUTextureTransferInfo.noffset(address()); }
+        public @NativeType("Uint32") int offset() { return SDL_GPUTextureTransferInfo.noffset(address()); }
         /** @return the value of the {@code pixels_per_row} field. */
-        @NativeType("Uint32")
-        public int pixels_per_row() { return SDL_GPUTextureTransferInfo.npixels_per_row(address()); }
+        public @NativeType("Uint32") int pixels_per_row() { return SDL_GPUTextureTransferInfo.npixels_per_row(address()); }
         /** @return the value of the {@code rows_per_layer} field. */
-        @NativeType("Uint32")
-        public int rows_per_layer() { return SDL_GPUTextureTransferInfo.nrows_per_layer(address()); }
+        public @NativeType("Uint32") int rows_per_layer() { return SDL_GPUTextureTransferInfo.nrows_per_layer(address()); }
 
         /** Sets the specified value to the {@code transfer_buffer} field. */
         public SDL_GPUTextureTransferInfo.Buffer transfer_buffer(@NativeType("SDL_GPUTransferBuffer *") long value) { SDL_GPUTextureTransferInfo.ntransfer_buffer(address(), value); return this; }

@@ -38,7 +38,7 @@ public class FT_PaintTranslate extends Struct<FT_PaintTranslate> {
     static {
         FT_OpaquePaint.createSafe(NULL);
 
-        Layout layout = __struct(
+        var layout = __struct(
             __member(FT_OpaquePaint.SIZEOF, FT_OpaquePaint.ALIGNOF),
             __member(CLONG_SIZE),
             __member(CLONG_SIZE)
@@ -68,21 +68,19 @@ public class FT_PaintTranslate extends Struct<FT_PaintTranslate> {
      * <p>The created instance holds a strong reference to the container object.</p>
      */
     public FT_PaintTranslate(ByteBuffer container) {
-        super(memAddress(container), __checkContainer(container, SIZEOF));
+        __checkContainer(container, SIZEOF);
+        super(memAddress(container), container);
     }
 
     @Override
     public int sizeof() { return SIZEOF; }
 
     /** @return a {@link FT_OpaquePaint} view of the {@code paint} field. */
-    @NativeType("FT_OpaquePaintRec")
-    public FT_OpaquePaint paint() { return npaint(address()); }
+    public @NativeType("FT_OpaquePaintRec") FT_OpaquePaint paint() { return npaint(address()); }
     /** @return the value of the {@code dx} field. */
-    @NativeType("FT_Fixed")
-    public long dx() { return ndx(address()); }
+    public @NativeType("FT_Fixed") long dx() { return ndx(address()); }
     /** @return the value of the {@code dy} field. */
-    @NativeType("FT_Fixed")
-    public long dy() { return ndy(address()); }
+    public @NativeType("FT_Fixed") long dy() { return ndy(address()); }
 
     // -----------------------------------
 
@@ -113,11 +111,11 @@ public class FT_PaintTranslate extends Struct<FT_PaintTranslate> {
 
     // -----------------------------------
 
-    /** Unsafe version of {@link #paint}. */
+    /** Unsafe version of {@link #paint() paint}. */
     public static FT_OpaquePaint npaint(long struct) { return FT_OpaquePaint.create(struct + FT_PaintTranslate.PAINT); }
-    /** Unsafe version of {@link #dx}. */
+    /** Unsafe version of {@link #dx() dx}. */
     public static long ndx(long struct) { return memGetCLong(struct + FT_PaintTranslate.DX); }
-    /** Unsafe version of {@link #dy}. */
+    /** Unsafe version of {@link #dy() dy}. */
     public static long ndy(long struct) { return memGetCLong(struct + FT_PaintTranslate.DY); }
 
     // -----------------------------------
@@ -164,14 +162,11 @@ public class FT_PaintTranslate extends Struct<FT_PaintTranslate> {
         }
 
         /** @return a {@link FT_OpaquePaint} view of the {@code paint} field. */
-        @NativeType("FT_OpaquePaintRec")
-        public FT_OpaquePaint paint() { return FT_PaintTranslate.npaint(address()); }
+        public @NativeType("FT_OpaquePaintRec") FT_OpaquePaint paint() { return FT_PaintTranslate.npaint(address()); }
         /** @return the value of the {@code dx} field. */
-        @NativeType("FT_Fixed")
-        public long dx() { return FT_PaintTranslate.ndx(address()); }
+        public @NativeType("FT_Fixed") long dx() { return FT_PaintTranslate.ndx(address()); }
         /** @return the value of the {@code dy} field. */
-        @NativeType("FT_Fixed")
-        public long dy() { return FT_PaintTranslate.ndy(address()); }
+        public @NativeType("FT_Fixed") long dy() { return FT_PaintTranslate.ndy(address()); }
 
     }
 

@@ -13,7 +13,6 @@ import org.lwjgl.*;
 import org.lwjgl.system.*;
 
 import static org.lwjgl.system.MemoryUtil.*;
-import static org.lwjgl.system.MemoryStack.*;
 
 /**
  * <pre>{@code
@@ -38,7 +37,7 @@ public class VkExportMemoryAllocateInfo extends Struct<VkExportMemoryAllocateInf
         HANDLETYPES;
 
     static {
-        Layout layout = __struct(
+        var layout = __struct(
             __member(4),
             __member(POINTER_SIZE),
             __member(4)
@@ -68,21 +67,19 @@ public class VkExportMemoryAllocateInfo extends Struct<VkExportMemoryAllocateInf
      * <p>The created instance holds a strong reference to the container object.</p>
      */
     public VkExportMemoryAllocateInfo(ByteBuffer container) {
-        super(memAddress(container), __checkContainer(container, SIZEOF));
+        __checkContainer(container, SIZEOF);
+        super(memAddress(container), container);
     }
 
     @Override
     public int sizeof() { return SIZEOF; }
 
     /** @return the value of the {@code sType} field. */
-    @NativeType("VkStructureType")
-    public int sType() { return nsType(address()); }
+    public @NativeType("VkStructureType") int sType() { return nsType(address()); }
     /** @return the value of the {@code pNext} field. */
-    @NativeType("void const *")
-    public long pNext() { return npNext(address()); }
+    public @NativeType("void const *") long pNext() { return npNext(address()); }
     /** @return the value of the {@code handleTypes} field. */
-    @NativeType("VkExternalMemoryHandleTypeFlags")
-    public int handleTypes() { return nhandleTypes(address()); }
+    public @NativeType("VkExternalMemoryHandleTypeFlags") int handleTypes() { return nhandleTypes(address()); }
 
     /** Sets the specified value to the {@code sType} field. */
     public VkExportMemoryAllocateInfo sType(@NativeType("VkStructureType") int value) { nsType(address(), value); return this; }
@@ -102,7 +99,6 @@ public class VkExportMemoryAllocateInfo extends Struct<VkExportMemoryAllocateInf
         sType(sType);
         pNext(pNext);
         handleTypes(handleTypes);
-
         return this;
     }
 
@@ -132,7 +128,7 @@ public class VkExportMemoryAllocateInfo extends Struct<VkExportMemoryAllocateInf
 
     /** Returns a new {@code VkExportMemoryAllocateInfo} instance allocated with {@link BufferUtils}. */
     public static VkExportMemoryAllocateInfo create() {
-        ByteBuffer container = BufferUtils.createByteBuffer(SIZEOF);
+        var container = BufferUtils.createByteBuffer(SIZEOF);
         return new VkExportMemoryAllocateInfo(memAddress(container), container);
     }
 
@@ -170,7 +166,7 @@ public class VkExportMemoryAllocateInfo extends Struct<VkExportMemoryAllocateInf
      * @param capacity the buffer capacity
      */
     public static VkExportMemoryAllocateInfo.Buffer create(int capacity) {
-        ByteBuffer container = __create(capacity, SIZEOF);
+        var container = __create(capacity, SIZEOF);
         return new Buffer(memAddress(container), container, -1, 0, capacity, capacity);
     }
 
@@ -229,11 +225,11 @@ public class VkExportMemoryAllocateInfo extends Struct<VkExportMemoryAllocateInf
 
     // -----------------------------------
 
-    /** Unsafe version of {@link #sType}. */
+    /** Unsafe version of {@link #sType() sType}. */
     public static int nsType(long struct) { return memGetInt(struct + VkExportMemoryAllocateInfo.STYPE); }
-    /** Unsafe version of {@link #pNext}. */
+    /** Unsafe version of {@link #pNext() pNext}. */
     public static long npNext(long struct) { return memGetAddress(struct + VkExportMemoryAllocateInfo.PNEXT); }
-    /** Unsafe version of {@link #handleTypes}. */
+    /** Unsafe version of {@link #handleTypes() handleTypes}. */
     public static int nhandleTypes(long struct) { return memGetInt(struct + VkExportMemoryAllocateInfo.HANDLETYPES); }
 
     /** Unsafe version of {@link #sType(int) sType}. */
@@ -287,14 +283,11 @@ public class VkExportMemoryAllocateInfo extends Struct<VkExportMemoryAllocateInf
         }
 
         /** @return the value of the {@code sType} field. */
-        @NativeType("VkStructureType")
-        public int sType() { return VkExportMemoryAllocateInfo.nsType(address()); }
+        public @NativeType("VkStructureType") int sType() { return VkExportMemoryAllocateInfo.nsType(address()); }
         /** @return the value of the {@code pNext} field. */
-        @NativeType("void const *")
-        public long pNext() { return VkExportMemoryAllocateInfo.npNext(address()); }
+        public @NativeType("void const *") long pNext() { return VkExportMemoryAllocateInfo.npNext(address()); }
         /** @return the value of the {@code handleTypes} field. */
-        @NativeType("VkExternalMemoryHandleTypeFlags")
-        public int handleTypes() { return VkExportMemoryAllocateInfo.nhandleTypes(address()); }
+        public @NativeType("VkExternalMemoryHandleTypeFlags") int handleTypes() { return VkExportMemoryAllocateInfo.nhandleTypes(address()); }
 
         /** Sets the specified value to the {@code sType} field. */
         public VkExportMemoryAllocateInfo.Buffer sType(@NativeType("VkStructureType") int value) { VkExportMemoryAllocateInfo.nsType(address(), value); return this; }

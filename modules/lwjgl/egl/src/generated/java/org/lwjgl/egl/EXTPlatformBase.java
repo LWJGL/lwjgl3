@@ -7,15 +7,27 @@ package org.lwjgl.egl;
 
 import org.jspecify.annotations.*;
 
+import java.lang.foreign.*;
 import java.nio.*;
 
 import org.lwjgl.system.*;
+import org.lwjgl.system.ffm.*;
 
 import static org.lwjgl.system.Checks.*;
-import static org.lwjgl.system.JNI.*;
 import static org.lwjgl.system.MemoryUtil.*;
+import static org.lwjgl.system.ffm.FFM.*;
 
 public class EXTPlatformBase {
+
+    public static final Binding $ = ffmGenerate(Binding.class, EGL.LIBRARY_CONFIG);
+
+    @FFMFunctionAddress
+    @FFMPrefix("egl")
+    public interface Binding {
+        @FFMPointer long GetPlatformDisplayEXT(MemorySegment __functionAddress, @FFMUnsigned int platform, @FFMPointer long native_display, @FFMNullable @FFMPointer long attrib_list);
+        @FFMPointer long CreatePlatformWindowSurfaceEXT(MemorySegment __functionAddress, @FFMPointer long dpy, @FFMPointer long config, @FFMPointer long native_window, @FFMNullable @FFMPointer long attrib_list);
+        @FFMPointer long CreatePlatformPixmapSurfaceEXT(MemorySegment __functionAddress, @FFMPointer long dpy, @FFMPointer long config, @FFMPointer long native_pixmap, @FFMNullable @FFMPointer long attrib_list);
+    }
 
     protected EXTPlatformBase() {
         throw new UnsupportedOperationException();
@@ -25,17 +37,12 @@ public class EXTPlatformBase {
 
     /** {@code EGLDisplay eglGetPlatformDisplayEXT(EGLenum platform, void * native_display, EGLint const * attrib_list)} */
     public static long neglGetPlatformDisplayEXT(int platform, long native_display, long attrib_list) {
-        long __functionAddress = EGL.getCapabilities().eglGetPlatformDisplayEXT;
-        if (CHECKS) {
-            check(__functionAddress);
-            check(native_display);
-        }
-        return callPPP(platform, native_display, attrib_list, __functionAddress);
+        var __functionAddress = EGL.getCapabilities().eglGetPlatformDisplayEXT;
+        return $.GetPlatformDisplayEXT(__functionAddress, platform, native_display, attrib_list);
     }
 
     /** {@code EGLDisplay eglGetPlatformDisplayEXT(EGLenum platform, void * native_display, EGLint const * attrib_list)} */
-    @NativeType("EGLDisplay")
-    public static long eglGetPlatformDisplayEXT(@NativeType("EGLenum") int platform, @NativeType("void *") long native_display, @NativeType("EGLint const *") @Nullable IntBuffer attrib_list) {
+    public static @NativeType("EGLDisplay") long eglGetPlatformDisplayEXT(@NativeType("EGLenum") int platform, @NativeType("void *") long native_display, @Nullable @NativeType("EGLint const *") IntBuffer attrib_list) {
         if (CHECKS) {
             checkNTSafe(attrib_list, EGL10.EGL_NONE);
         }
@@ -46,19 +53,12 @@ public class EXTPlatformBase {
 
     /** {@code EGLSurface eglCreatePlatformWindowSurfaceEXT(EGLDisplay dpy, EGLConfig config, void * native_window, EGLint const * attrib_list)} */
     public static long neglCreatePlatformWindowSurfaceEXT(long dpy, long config, long native_window, long attrib_list) {
-        long __functionAddress = EGL.getCapabilities().eglCreatePlatformWindowSurfaceEXT;
-        if (CHECKS) {
-            check(__functionAddress);
-            check(dpy);
-            check(config);
-            check(native_window);
-        }
-        return callPPPPP(dpy, config, native_window, attrib_list, __functionAddress);
+        var __functionAddress = EGL.getCapabilities().eglCreatePlatformWindowSurfaceEXT;
+        return $.CreatePlatformWindowSurfaceEXT(__functionAddress, dpy, config, native_window, attrib_list);
     }
 
     /** {@code EGLSurface eglCreatePlatformWindowSurfaceEXT(EGLDisplay dpy, EGLConfig config, void * native_window, EGLint const * attrib_list)} */
-    @NativeType("EGLSurface")
-    public static long eglCreatePlatformWindowSurfaceEXT(@NativeType("EGLDisplay") long dpy, @NativeType("EGLConfig") long config, @NativeType("void *") long native_window, @NativeType("EGLint const *") @Nullable IntBuffer attrib_list) {
+    public static @NativeType("EGLSurface") long eglCreatePlatformWindowSurfaceEXT(@NativeType("EGLDisplay") long dpy, @NativeType("EGLConfig") long config, @NativeType("void *") long native_window, @Nullable @NativeType("EGLint const *") IntBuffer attrib_list) {
         if (CHECKS) {
             checkNTSafe(attrib_list, EGL10.EGL_NONE);
         }
@@ -69,63 +69,16 @@ public class EXTPlatformBase {
 
     /** {@code EGLSurface eglCreatePlatformPixmapSurfaceEXT(EGLDisplay dpy, EGLConfig config, void * native_pixmap, EGLint const * attrib_list)} */
     public static long neglCreatePlatformPixmapSurfaceEXT(long dpy, long config, long native_pixmap, long attrib_list) {
-        long __functionAddress = EGL.getCapabilities().eglCreatePlatformPixmapSurfaceEXT;
-        if (CHECKS) {
-            check(__functionAddress);
-            check(dpy);
-            check(config);
-            check(native_pixmap);
-        }
-        return callPPPPP(dpy, config, native_pixmap, attrib_list, __functionAddress);
+        var __functionAddress = EGL.getCapabilities().eglCreatePlatformPixmapSurfaceEXT;
+        return $.CreatePlatformPixmapSurfaceEXT(__functionAddress, dpy, config, native_pixmap, attrib_list);
     }
 
     /** {@code EGLSurface eglCreatePlatformPixmapSurfaceEXT(EGLDisplay dpy, EGLConfig config, void * native_pixmap, EGLint const * attrib_list)} */
-    @NativeType("EGLSurface")
-    public static long eglCreatePlatformPixmapSurfaceEXT(@NativeType("EGLDisplay") long dpy, @NativeType("EGLConfig") long config, @NativeType("void *") long native_pixmap, @NativeType("EGLint const *") @Nullable IntBuffer attrib_list) {
+    public static @NativeType("EGLSurface") long eglCreatePlatformPixmapSurfaceEXT(@NativeType("EGLDisplay") long dpy, @NativeType("EGLConfig") long config, @NativeType("void *") long native_pixmap, @Nullable @NativeType("EGLint const *") IntBuffer attrib_list) {
         if (CHECKS) {
             checkNTSafe(attrib_list, EGL10.EGL_NONE);
         }
         return neglCreatePlatformPixmapSurfaceEXT(dpy, config, native_pixmap, memAddressSafe(attrib_list));
-    }
-
-    /** {@code EGLDisplay eglGetPlatformDisplayEXT(EGLenum platform, void * native_display, EGLint const * attrib_list)} */
-    @NativeType("EGLDisplay")
-    public static long eglGetPlatformDisplayEXT(@NativeType("EGLenum") int platform, @NativeType("void *") long native_display, @NativeType("EGLint const *") int @Nullable [] attrib_list) {
-        long __functionAddress = EGL.getCapabilities().eglGetPlatformDisplayEXT;
-        if (CHECKS) {
-            check(__functionAddress);
-            check(native_display);
-            checkNTSafe(attrib_list, EGL10.EGL_NONE);
-        }
-        return callPPP(platform, native_display, attrib_list, __functionAddress);
-    }
-
-    /** {@code EGLSurface eglCreatePlatformWindowSurfaceEXT(EGLDisplay dpy, EGLConfig config, void * native_window, EGLint const * attrib_list)} */
-    @NativeType("EGLSurface")
-    public static long eglCreatePlatformWindowSurfaceEXT(@NativeType("EGLDisplay") long dpy, @NativeType("EGLConfig") long config, @NativeType("void *") long native_window, @NativeType("EGLint const *") int @Nullable [] attrib_list) {
-        long __functionAddress = EGL.getCapabilities().eglCreatePlatformWindowSurfaceEXT;
-        if (CHECKS) {
-            check(__functionAddress);
-            check(dpy);
-            check(config);
-            check(native_window);
-            checkNTSafe(attrib_list, EGL10.EGL_NONE);
-        }
-        return callPPPPP(dpy, config, native_window, attrib_list, __functionAddress);
-    }
-
-    /** {@code EGLSurface eglCreatePlatformPixmapSurfaceEXT(EGLDisplay dpy, EGLConfig config, void * native_pixmap, EGLint const * attrib_list)} */
-    @NativeType("EGLSurface")
-    public static long eglCreatePlatformPixmapSurfaceEXT(@NativeType("EGLDisplay") long dpy, @NativeType("EGLConfig") long config, @NativeType("void *") long native_pixmap, @NativeType("EGLint const *") int @Nullable [] attrib_list) {
-        long __functionAddress = EGL.getCapabilities().eglCreatePlatformPixmapSurfaceEXT;
-        if (CHECKS) {
-            check(__functionAddress);
-            check(dpy);
-            check(config);
-            check(native_pixmap);
-            checkNTSafe(attrib_list, EGL10.EGL_NONE);
-        }
-        return callPPPPP(dpy, config, native_pixmap, attrib_list, __functionAddress);
     }
 
 }

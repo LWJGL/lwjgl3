@@ -13,7 +13,6 @@ import org.lwjgl.*;
 import org.lwjgl.system.*;
 
 import static org.lwjgl.system.MemoryUtil.*;
-import static org.lwjgl.system.MemoryStack.*;
 
 /**
  * <pre>{@code
@@ -40,7 +39,7 @@ public class XrEventDataStopColocationDiscoveryCompleteMETA extends Struct<XrEve
         RESULT;
 
     static {
-        Layout layout = __struct(
+        var layout = __struct(
             __member(4),
             __member(POINTER_SIZE),
             __member(8),
@@ -72,24 +71,21 @@ public class XrEventDataStopColocationDiscoveryCompleteMETA extends Struct<XrEve
      * <p>The created instance holds a strong reference to the container object.</p>
      */
     public XrEventDataStopColocationDiscoveryCompleteMETA(ByteBuffer container) {
-        super(memAddress(container), __checkContainer(container, SIZEOF));
+        __checkContainer(container, SIZEOF);
+        super(memAddress(container), container);
     }
 
     @Override
     public int sizeof() { return SIZEOF; }
 
     /** @return the value of the {@code type} field. */
-    @NativeType("XrStructureType")
-    public int type() { return ntype(address()); }
+    public @NativeType("XrStructureType") int type() { return ntype(address()); }
     /** @return the value of the {@code next} field. */
-    @NativeType("void const *")
-    public long next() { return nnext(address()); }
+    public @NativeType("void const *") long next() { return nnext(address()); }
     /** @return the value of the {@code requestId} field. */
-    @NativeType("XrAsyncRequestIdFB")
-    public long requestId() { return nrequestId(address()); }
+    public @NativeType("XrAsyncRequestIdFB") long requestId() { return nrequestId(address()); }
     /** @return the value of the {@code result} field. */
-    @NativeType("XrResult")
-    public int result() { return nresult(address()); }
+    public @NativeType("XrResult") int result() { return nresult(address()); }
 
     /** Sets the specified value to the {@code type} field. */
     public XrEventDataStopColocationDiscoveryCompleteMETA type(@NativeType("XrStructureType") int value) { ntype(address(), value); return this; }
@@ -105,7 +101,6 @@ public class XrEventDataStopColocationDiscoveryCompleteMETA extends Struct<XrEve
     ) {
         type(type);
         next(next);
-
         return this;
     }
 
@@ -135,7 +130,7 @@ public class XrEventDataStopColocationDiscoveryCompleteMETA extends Struct<XrEve
 
     /** Returns a new {@code XrEventDataStopColocationDiscoveryCompleteMETA} instance allocated with {@link BufferUtils}. */
     public static XrEventDataStopColocationDiscoveryCompleteMETA create() {
-        ByteBuffer container = BufferUtils.createByteBuffer(SIZEOF);
+        var container = BufferUtils.createByteBuffer(SIZEOF);
         return new XrEventDataStopColocationDiscoveryCompleteMETA(memAddress(container), container);
     }
 
@@ -178,7 +173,7 @@ public class XrEventDataStopColocationDiscoveryCompleteMETA extends Struct<XrEve
      * @param capacity the buffer capacity
      */
     public static XrEventDataStopColocationDiscoveryCompleteMETA.Buffer create(int capacity) {
-        ByteBuffer container = __create(capacity, SIZEOF);
+        var container = __create(capacity, SIZEOF);
         return new Buffer(memAddress(container), container, -1, 0, capacity, capacity);
     }
 
@@ -242,13 +237,13 @@ public class XrEventDataStopColocationDiscoveryCompleteMETA extends Struct<XrEve
 
     // -----------------------------------
 
-    /** Unsafe version of {@link #type}. */
+    /** Unsafe version of {@link #type() type}. */
     public static int ntype(long struct) { return memGetInt(struct + XrEventDataStopColocationDiscoveryCompleteMETA.TYPE); }
-    /** Unsafe version of {@link #next}. */
+    /** Unsafe version of {@link #next() next}. */
     public static long nnext(long struct) { return memGetAddress(struct + XrEventDataStopColocationDiscoveryCompleteMETA.NEXT); }
-    /** Unsafe version of {@link #requestId}. */
+    /** Unsafe version of {@link #requestId() requestId}. */
     public static long nrequestId(long struct) { return memGetLong(struct + XrEventDataStopColocationDiscoveryCompleteMETA.REQUESTID); }
-    /** Unsafe version of {@link #result}. */
+    /** Unsafe version of {@link #result() result}. */
     public static int nresult(long struct) { return memGetInt(struct + XrEventDataStopColocationDiscoveryCompleteMETA.RESULT); }
 
     /** Unsafe version of {@link #type(int) type}. */
@@ -300,17 +295,13 @@ public class XrEventDataStopColocationDiscoveryCompleteMETA extends Struct<XrEve
         }
 
         /** @return the value of the {@code type} field. */
-        @NativeType("XrStructureType")
-        public int type() { return XrEventDataStopColocationDiscoveryCompleteMETA.ntype(address()); }
+        public @NativeType("XrStructureType") int type() { return XrEventDataStopColocationDiscoveryCompleteMETA.ntype(address()); }
         /** @return the value of the {@code next} field. */
-        @NativeType("void const *")
-        public long next() { return XrEventDataStopColocationDiscoveryCompleteMETA.nnext(address()); }
+        public @NativeType("void const *") long next() { return XrEventDataStopColocationDiscoveryCompleteMETA.nnext(address()); }
         /** @return the value of the {@code requestId} field. */
-        @NativeType("XrAsyncRequestIdFB")
-        public long requestId() { return XrEventDataStopColocationDiscoveryCompleteMETA.nrequestId(address()); }
+        public @NativeType("XrAsyncRequestIdFB") long requestId() { return XrEventDataStopColocationDiscoveryCompleteMETA.nrequestId(address()); }
         /** @return the value of the {@code result} field. */
-        @NativeType("XrResult")
-        public int result() { return XrEventDataStopColocationDiscoveryCompleteMETA.nresult(address()); }
+        public @NativeType("XrResult") int result() { return XrEventDataStopColocationDiscoveryCompleteMETA.nresult(address()); }
 
         /** Sets the specified value to the {@code type} field. */
         public XrEventDataStopColocationDiscoveryCompleteMETA.Buffer type(@NativeType("XrStructureType") int value) { XrEventDataStopColocationDiscoveryCompleteMETA.ntype(address(), value); return this; }

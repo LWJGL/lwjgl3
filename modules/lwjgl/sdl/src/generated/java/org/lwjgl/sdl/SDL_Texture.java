@@ -13,7 +13,6 @@ import org.lwjgl.*;
 import org.lwjgl.system.*;
 
 import static org.lwjgl.system.MemoryUtil.*;
-import static org.lwjgl.system.MemoryStack.*;
 
 /**
  * <pre>{@code
@@ -40,7 +39,7 @@ public class SDL_Texture extends Struct<SDL_Texture> implements NativeResource {
         REFCOUNT;
 
     static {
-        Layout layout = __struct(
+        var layout = __struct(
             __member(4),
             __member(4),
             __member(4),
@@ -72,15 +71,15 @@ public class SDL_Texture extends Struct<SDL_Texture> implements NativeResource {
      * <p>The created instance holds a strong reference to the container object.</p>
      */
     public SDL_Texture(ByteBuffer container) {
-        super(memAddress(container), __checkContainer(container, SIZEOF));
+        __checkContainer(container, SIZEOF);
+        super(memAddress(container), container);
     }
 
     @Override
     public int sizeof() { return SIZEOF; }
 
     /** @return the value of the {@code format} field. */
-    @NativeType("SDL_PixelFormat")
-    public int format() { return nformat(address()); }
+    public @NativeType("SDL_PixelFormat") int format() { return nformat(address()); }
     /** @return the value of the {@code w} field. */
     public int w() { return nw(address()); }
     /** @return the value of the {@code h} field. */
@@ -108,7 +107,6 @@ public class SDL_Texture extends Struct<SDL_Texture> implements NativeResource {
         w(w);
         h(h);
         refcount(refcount);
-
         return this;
     }
 
@@ -138,7 +136,7 @@ public class SDL_Texture extends Struct<SDL_Texture> implements NativeResource {
 
     /** Returns a new {@code SDL_Texture} instance allocated with {@link BufferUtils}. */
     public static SDL_Texture create() {
-        ByteBuffer container = BufferUtils.createByteBuffer(SIZEOF);
+        var container = BufferUtils.createByteBuffer(SIZEOF);
         return new SDL_Texture(memAddress(container), container);
     }
 
@@ -176,7 +174,7 @@ public class SDL_Texture extends Struct<SDL_Texture> implements NativeResource {
      * @param capacity the buffer capacity
      */
     public static SDL_Texture.Buffer create(int capacity) {
-        ByteBuffer container = __create(capacity, SIZEOF);
+        var container = __create(capacity, SIZEOF);
         return new Buffer(memAddress(container), container, -1, 0, capacity, capacity);
     }
 
@@ -235,13 +233,13 @@ public class SDL_Texture extends Struct<SDL_Texture> implements NativeResource {
 
     // -----------------------------------
 
-    /** Unsafe version of {@link #format}. */
+    /** Unsafe version of {@link #format() format}. */
     public static int nformat(long struct) { return memGetInt(struct + SDL_Texture.FORMAT); }
-    /** Unsafe version of {@link #w}. */
+    /** Unsafe version of {@link #w() w}. */
     public static int nw(long struct) { return memGetInt(struct + SDL_Texture.W); }
-    /** Unsafe version of {@link #h}. */
+    /** Unsafe version of {@link #h() h}. */
     public static int nh(long struct) { return memGetInt(struct + SDL_Texture.H); }
-    /** Unsafe version of {@link #refcount}. */
+    /** Unsafe version of {@link #refcount() refcount}. */
     public static int nrefcount(long struct) { return memGetInt(struct + SDL_Texture.REFCOUNT); }
 
     /** Unsafe version of {@link #format(int) format}. */
@@ -297,8 +295,7 @@ public class SDL_Texture extends Struct<SDL_Texture> implements NativeResource {
         }
 
         /** @return the value of the {@code format} field. */
-        @NativeType("SDL_PixelFormat")
-        public int format() { return SDL_Texture.nformat(address()); }
+        public @NativeType("SDL_PixelFormat") int format() { return SDL_Texture.nformat(address()); }
         /** @return the value of the {@code w} field. */
         public int w() { return SDL_Texture.nw(address()); }
         /** @return the value of the {@code h} field. */

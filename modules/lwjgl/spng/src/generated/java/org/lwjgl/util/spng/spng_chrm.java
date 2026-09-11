@@ -13,7 +13,6 @@ import org.lwjgl.*;
 import org.lwjgl.system.*;
 
 import static org.lwjgl.system.MemoryUtil.*;
-import static org.lwjgl.system.MemoryStack.*;
 
 /**
  * <pre>{@code
@@ -49,7 +48,7 @@ public class spng_chrm extends Struct<spng_chrm> implements NativeResource {
         BLUE_Y;
 
     static {
-        Layout layout = __struct(
+        var layout = __struct(
             __member(8),
             __member(8),
             __member(8),
@@ -89,7 +88,8 @@ public class spng_chrm extends Struct<spng_chrm> implements NativeResource {
      * <p>The created instance holds a strong reference to the container object.</p>
      */
     public spng_chrm(ByteBuffer container) {
-        super(memAddress(container), __checkContainer(container, SIZEOF));
+        __checkContainer(container, SIZEOF);
+        super(memAddress(container), container);
     }
 
     @Override
@@ -148,7 +148,6 @@ public class spng_chrm extends Struct<spng_chrm> implements NativeResource {
         green_y(green_y);
         blue_x(blue_x);
         blue_y(blue_y);
-
         return this;
     }
 
@@ -178,7 +177,7 @@ public class spng_chrm extends Struct<spng_chrm> implements NativeResource {
 
     /** Returns a new {@code spng_chrm} instance allocated with {@link BufferUtils}. */
     public static spng_chrm create() {
-        ByteBuffer container = BufferUtils.createByteBuffer(SIZEOF);
+        var container = BufferUtils.createByteBuffer(SIZEOF);
         return new spng_chrm(memAddress(container), container);
     }
 
@@ -216,7 +215,7 @@ public class spng_chrm extends Struct<spng_chrm> implements NativeResource {
      * @param capacity the buffer capacity
      */
     public static spng_chrm.Buffer create(int capacity) {
-        ByteBuffer container = __create(capacity, SIZEOF);
+        var container = __create(capacity, SIZEOF);
         return new Buffer(memAddress(container), container, -1, 0, capacity, capacity);
     }
 
@@ -275,21 +274,21 @@ public class spng_chrm extends Struct<spng_chrm> implements NativeResource {
 
     // -----------------------------------
 
-    /** Unsafe version of {@link #white_point_x}. */
+    /** Unsafe version of {@link #white_point_x() white_point_x}. */
     public static double nwhite_point_x(long struct) { return memGetDouble(struct + spng_chrm.WHITE_POINT_X); }
-    /** Unsafe version of {@link #white_point_y}. */
+    /** Unsafe version of {@link #white_point_y() white_point_y}. */
     public static double nwhite_point_y(long struct) { return memGetDouble(struct + spng_chrm.WHITE_POINT_Y); }
-    /** Unsafe version of {@link #red_x}. */
+    /** Unsafe version of {@link #red_x() red_x}. */
     public static double nred_x(long struct) { return memGetDouble(struct + spng_chrm.RED_X); }
-    /** Unsafe version of {@link #red_y}. */
+    /** Unsafe version of {@link #red_y() red_y}. */
     public static double nred_y(long struct) { return memGetDouble(struct + spng_chrm.RED_Y); }
-    /** Unsafe version of {@link #green_x}. */
+    /** Unsafe version of {@link #green_x() green_x}. */
     public static double ngreen_x(long struct) { return memGetDouble(struct + spng_chrm.GREEN_X); }
-    /** Unsafe version of {@link #green_y}. */
+    /** Unsafe version of {@link #green_y() green_y}. */
     public static double ngreen_y(long struct) { return memGetDouble(struct + spng_chrm.GREEN_Y); }
-    /** Unsafe version of {@link #blue_x}. */
+    /** Unsafe version of {@link #blue_x() blue_x}. */
     public static double nblue_x(long struct) { return memGetDouble(struct + spng_chrm.BLUE_X); }
-    /** Unsafe version of {@link #blue_y}. */
+    /** Unsafe version of {@link #blue_y() blue_y}. */
     public static double nblue_y(long struct) { return memGetDouble(struct + spng_chrm.BLUE_Y); }
 
     /** Unsafe version of {@link #white_point_x(double) white_point_x}. */

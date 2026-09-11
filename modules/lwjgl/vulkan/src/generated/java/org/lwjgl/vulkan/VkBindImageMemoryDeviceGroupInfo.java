@@ -14,7 +14,6 @@ import org.lwjgl.system.*;
 
 import static org.lwjgl.system.Checks.*;
 import static org.lwjgl.system.MemoryUtil.*;
-import static org.lwjgl.system.MemoryStack.*;
 
 /**
  * <pre><code>
@@ -45,7 +44,7 @@ public class VkBindImageMemoryDeviceGroupInfo extends Struct<VkBindImageMemoryDe
         PSPLITINSTANCEBINDREGIONS;
 
     static {
-        Layout layout = __struct(
+        var layout = __struct(
             __member(4),
             __member(POINTER_SIZE),
             __member(4),
@@ -81,30 +80,25 @@ public class VkBindImageMemoryDeviceGroupInfo extends Struct<VkBindImageMemoryDe
      * <p>The created instance holds a strong reference to the container object.</p>
      */
     public VkBindImageMemoryDeviceGroupInfo(ByteBuffer container) {
-        super(memAddress(container), __checkContainer(container, SIZEOF));
+        __checkContainer(container, SIZEOF);
+        super(memAddress(container), container);
     }
 
     @Override
     public int sizeof() { return SIZEOF; }
 
     /** @return the value of the {@code sType} field. */
-    @NativeType("VkStructureType")
-    public int sType() { return nsType(address()); }
+    public @NativeType("VkStructureType") int sType() { return nsType(address()); }
     /** @return the value of the {@code pNext} field. */
-    @NativeType("void const *")
-    public long pNext() { return npNext(address()); }
+    public @NativeType("void const *") long pNext() { return npNext(address()); }
     /** @return the value of the {@code deviceIndexCount} field. */
-    @NativeType("uint32_t")
-    public int deviceIndexCount() { return ndeviceIndexCount(address()); }
+    public @NativeType("uint32_t") int deviceIndexCount() { return ndeviceIndexCount(address()); }
     /** @return a {@link IntBuffer} view of the data pointed to by the {@code pDeviceIndices} field. */
-    @NativeType("uint32_t const *")
-    public @Nullable IntBuffer pDeviceIndices() { return npDeviceIndices(address()); }
+    public @Nullable @NativeType("uint32_t const *") IntBuffer pDeviceIndices() { return npDeviceIndices(address()); }
     /** @return the value of the {@code splitInstanceBindRegionCount} field. */
-    @NativeType("uint32_t")
-    public int splitInstanceBindRegionCount() { return nsplitInstanceBindRegionCount(address()); }
+    public @NativeType("uint32_t") int splitInstanceBindRegionCount() { return nsplitInstanceBindRegionCount(address()); }
     /** @return a {@link VkRect2D.Buffer} view of the struct array pointed to by the {@code pSplitInstanceBindRegions} field. */
-    @NativeType("VkRect2D const *")
-    public VkRect2D.@Nullable Buffer pSplitInstanceBindRegions() { return npSplitInstanceBindRegions(address()); }
+    public @NativeType("VkRect2D const *") VkRect2D.@Nullable Buffer pSplitInstanceBindRegions() { return npSplitInstanceBindRegions(address()); }
 
     /** Sets the specified value to the {@code sType} field. */
     public VkBindImageMemoryDeviceGroupInfo sType(@NativeType("VkStructureType") int value) { nsType(address(), value); return this; }
@@ -128,7 +122,6 @@ public class VkBindImageMemoryDeviceGroupInfo extends Struct<VkBindImageMemoryDe
         pNext(pNext);
         pDeviceIndices(pDeviceIndices);
         pSplitInstanceBindRegions(pSplitInstanceBindRegions);
-
         return this;
     }
 
@@ -158,7 +151,7 @@ public class VkBindImageMemoryDeviceGroupInfo extends Struct<VkBindImageMemoryDe
 
     /** Returns a new {@code VkBindImageMemoryDeviceGroupInfo} instance allocated with {@link BufferUtils}. */
     public static VkBindImageMemoryDeviceGroupInfo create() {
-        ByteBuffer container = BufferUtils.createByteBuffer(SIZEOF);
+        var container = BufferUtils.createByteBuffer(SIZEOF);
         return new VkBindImageMemoryDeviceGroupInfo(memAddress(container), container);
     }
 
@@ -196,7 +189,7 @@ public class VkBindImageMemoryDeviceGroupInfo extends Struct<VkBindImageMemoryDe
      * @param capacity the buffer capacity
      */
     public static VkBindImageMemoryDeviceGroupInfo.Buffer create(int capacity) {
-        ByteBuffer container = __create(capacity, SIZEOF);
+        var container = __create(capacity, SIZEOF);
         return new Buffer(memAddress(container), container, -1, 0, capacity, capacity);
     }
 
@@ -255,17 +248,17 @@ public class VkBindImageMemoryDeviceGroupInfo extends Struct<VkBindImageMemoryDe
 
     // -----------------------------------
 
-    /** Unsafe version of {@link #sType}. */
+    /** Unsafe version of {@link #sType() sType}. */
     public static int nsType(long struct) { return memGetInt(struct + VkBindImageMemoryDeviceGroupInfo.STYPE); }
-    /** Unsafe version of {@link #pNext}. */
+    /** Unsafe version of {@link #pNext() pNext}. */
     public static long npNext(long struct) { return memGetAddress(struct + VkBindImageMemoryDeviceGroupInfo.PNEXT); }
-    /** Unsafe version of {@link #deviceIndexCount}. */
+    /** Unsafe version of {@link #deviceIndexCount() deviceIndexCount}. */
     public static int ndeviceIndexCount(long struct) { return memGetInt(struct + VkBindImageMemoryDeviceGroupInfo.DEVICEINDEXCOUNT); }
     /** Unsafe version of {@link #pDeviceIndices() pDeviceIndices}. */
     public static @Nullable IntBuffer npDeviceIndices(long struct) { return memIntBufferSafe(memGetAddress(struct + VkBindImageMemoryDeviceGroupInfo.PDEVICEINDICES), ndeviceIndexCount(struct)); }
-    /** Unsafe version of {@link #splitInstanceBindRegionCount}. */
+    /** Unsafe version of {@link #splitInstanceBindRegionCount() splitInstanceBindRegionCount}. */
     public static int nsplitInstanceBindRegionCount(long struct) { return memGetInt(struct + VkBindImageMemoryDeviceGroupInfo.SPLITINSTANCEBINDREGIONCOUNT); }
-    /** Unsafe version of {@link #pSplitInstanceBindRegions}. */
+    /** Unsafe version of {@link #pSplitInstanceBindRegions() pSplitInstanceBindRegions}. */
     public static VkRect2D.@Nullable Buffer npSplitInstanceBindRegions(long struct) { return VkRect2D.createSafe(memGetAddress(struct + VkBindImageMemoryDeviceGroupInfo.PSPLITINSTANCEBINDREGIONS), nsplitInstanceBindRegionCount(struct)); }
 
     /** Unsafe version of {@link #sType(int) sType}. */
@@ -275,11 +268,17 @@ public class VkBindImageMemoryDeviceGroupInfo extends Struct<VkBindImageMemoryDe
     /** Sets the specified value to the {@code deviceIndexCount} field of the specified {@code struct}. */
     public static void ndeviceIndexCount(long struct, int value) { memPutInt(struct + VkBindImageMemoryDeviceGroupInfo.DEVICEINDEXCOUNT, value); }
     /** Unsafe version of {@link #pDeviceIndices(IntBuffer) pDeviceIndices}. */
-    public static void npDeviceIndices(long struct, @Nullable IntBuffer value) { memPutAddress(struct + VkBindImageMemoryDeviceGroupInfo.PDEVICEINDICES, memAddressSafe(value)); ndeviceIndexCount(struct, value == null ? 0 : value.remaining()); }
+    public static void npDeviceIndices(long struct, @Nullable IntBuffer value) {
+        memPutAddress(struct + VkBindImageMemoryDeviceGroupInfo.PDEVICEINDICES, memAddressSafe(value));
+        ndeviceIndexCount(struct, value == null ? 0 : value.remaining());
+    }
     /** Sets the specified value to the {@code splitInstanceBindRegionCount} field of the specified {@code struct}. */
     public static void nsplitInstanceBindRegionCount(long struct, int value) { memPutInt(struct + VkBindImageMemoryDeviceGroupInfo.SPLITINSTANCEBINDREGIONCOUNT, value); }
     /** Unsafe version of {@link #pSplitInstanceBindRegions(VkRect2D.Buffer) pSplitInstanceBindRegions}. */
-    public static void npSplitInstanceBindRegions(long struct, VkRect2D.@Nullable Buffer value) { memPutAddress(struct + VkBindImageMemoryDeviceGroupInfo.PSPLITINSTANCEBINDREGIONS, memAddressSafe(value)); nsplitInstanceBindRegionCount(struct, value == null ? 0 : value.remaining()); }
+    public static void npSplitInstanceBindRegions(long struct, VkRect2D.@Nullable Buffer value) {
+        memPutAddress(struct + VkBindImageMemoryDeviceGroupInfo.PSPLITINSTANCEBINDREGIONS, memAddressSafe(value));
+        nsplitInstanceBindRegionCount(struct, value == null ? 0 : value.remaining());
+    }
 
     /**
      * Validates pointer members that should not be {@code NULL}.
@@ -339,23 +338,17 @@ public class VkBindImageMemoryDeviceGroupInfo extends Struct<VkBindImageMemoryDe
         }
 
         /** @return the value of the {@code sType} field. */
-        @NativeType("VkStructureType")
-        public int sType() { return VkBindImageMemoryDeviceGroupInfo.nsType(address()); }
+        public @NativeType("VkStructureType") int sType() { return VkBindImageMemoryDeviceGroupInfo.nsType(address()); }
         /** @return the value of the {@code pNext} field. */
-        @NativeType("void const *")
-        public long pNext() { return VkBindImageMemoryDeviceGroupInfo.npNext(address()); }
+        public @NativeType("void const *") long pNext() { return VkBindImageMemoryDeviceGroupInfo.npNext(address()); }
         /** @return the value of the {@code deviceIndexCount} field. */
-        @NativeType("uint32_t")
-        public int deviceIndexCount() { return VkBindImageMemoryDeviceGroupInfo.ndeviceIndexCount(address()); }
+        public @NativeType("uint32_t") int deviceIndexCount() { return VkBindImageMemoryDeviceGroupInfo.ndeviceIndexCount(address()); }
         /** @return a {@link IntBuffer} view of the data pointed to by the {@code pDeviceIndices} field. */
-        @NativeType("uint32_t const *")
-        public @Nullable IntBuffer pDeviceIndices() { return VkBindImageMemoryDeviceGroupInfo.npDeviceIndices(address()); }
+        public @Nullable @NativeType("uint32_t const *") IntBuffer pDeviceIndices() { return VkBindImageMemoryDeviceGroupInfo.npDeviceIndices(address()); }
         /** @return the value of the {@code splitInstanceBindRegionCount} field. */
-        @NativeType("uint32_t")
-        public int splitInstanceBindRegionCount() { return VkBindImageMemoryDeviceGroupInfo.nsplitInstanceBindRegionCount(address()); }
+        public @NativeType("uint32_t") int splitInstanceBindRegionCount() { return VkBindImageMemoryDeviceGroupInfo.nsplitInstanceBindRegionCount(address()); }
         /** @return a {@link VkRect2D.Buffer} view of the struct array pointed to by the {@code pSplitInstanceBindRegions} field. */
-        @NativeType("VkRect2D const *")
-        public VkRect2D.@Nullable Buffer pSplitInstanceBindRegions() { return VkBindImageMemoryDeviceGroupInfo.npSplitInstanceBindRegions(address()); }
+        public @NativeType("VkRect2D const *") VkRect2D.@Nullable Buffer pSplitInstanceBindRegions() { return VkBindImageMemoryDeviceGroupInfo.npSplitInstanceBindRegions(address()); }
 
         /** Sets the specified value to the {@code sType} field. */
         public VkBindImageMemoryDeviceGroupInfo.Buffer sType(@NativeType("VkStructureType") int value) { VkBindImageMemoryDeviceGroupInfo.nsType(address(), value); return this; }

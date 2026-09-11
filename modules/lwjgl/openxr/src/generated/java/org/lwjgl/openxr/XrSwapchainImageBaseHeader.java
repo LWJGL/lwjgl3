@@ -13,7 +13,6 @@ import org.lwjgl.*;
 import org.lwjgl.system.*;
 
 import static org.lwjgl.system.MemoryUtil.*;
-import static org.lwjgl.system.MemoryStack.*;
 
 /**
  * <pre>{@code
@@ -36,7 +35,7 @@ public class XrSwapchainImageBaseHeader extends Struct<XrSwapchainImageBaseHeade
         NEXT;
 
     static {
-        Layout layout = __struct(
+        var layout = __struct(
             __member(4),
             __member(POINTER_SIZE)
         );
@@ -64,18 +63,17 @@ public class XrSwapchainImageBaseHeader extends Struct<XrSwapchainImageBaseHeade
      * <p>The created instance holds a strong reference to the container object.</p>
      */
     public XrSwapchainImageBaseHeader(ByteBuffer container) {
-        super(memAddress(container), __checkContainer(container, SIZEOF));
+        __checkContainer(container, SIZEOF);
+        super(memAddress(container), container);
     }
 
     @Override
     public int sizeof() { return SIZEOF; }
 
     /** @return the value of the {@code type} field. */
-    @NativeType("XrStructureType")
-    public int type() { return ntype(address()); }
+    public @NativeType("XrStructureType") int type() { return ntype(address()); }
     /** @return the value of the {@code next} field. */
-    @NativeType("void *")
-    public long next() { return nnext(address()); }
+    public @NativeType("void *") long next() { return nnext(address()); }
 
     /** Sets the specified value to the {@code type} field. */
     public XrSwapchainImageBaseHeader type(@NativeType("XrStructureType") int value) { ntype(address(), value); return this; }
@@ -89,7 +87,6 @@ public class XrSwapchainImageBaseHeader extends Struct<XrSwapchainImageBaseHeade
     ) {
         type(type);
         next(next);
-
         return this;
     }
 
@@ -119,7 +116,7 @@ public class XrSwapchainImageBaseHeader extends Struct<XrSwapchainImageBaseHeade
 
     /** Returns a new {@code XrSwapchainImageBaseHeader} instance allocated with {@link BufferUtils}. */
     public static XrSwapchainImageBaseHeader create() {
-        ByteBuffer container = BufferUtils.createByteBuffer(SIZEOF);
+        var container = BufferUtils.createByteBuffer(SIZEOF);
         return new XrSwapchainImageBaseHeader(memAddress(container), container);
     }
 
@@ -172,7 +169,7 @@ public class XrSwapchainImageBaseHeader extends Struct<XrSwapchainImageBaseHeade
      * @param capacity the buffer capacity
      */
     public static XrSwapchainImageBaseHeader.Buffer create(int capacity) {
-        ByteBuffer container = __create(capacity, SIZEOF);
+        var container = __create(capacity, SIZEOF);
         return new Buffer(memAddress(container), container, -1, 0, capacity, capacity);
     }
 
@@ -246,9 +243,9 @@ public class XrSwapchainImageBaseHeader extends Struct<XrSwapchainImageBaseHeade
 
     // -----------------------------------
 
-    /** Unsafe version of {@link #type}. */
+    /** Unsafe version of {@link #type() type}. */
     public static int ntype(long struct) { return memGetInt(struct + XrSwapchainImageBaseHeader.TYPE); }
-    /** Unsafe version of {@link #next}. */
+    /** Unsafe version of {@link #next() next}. */
     public static long nnext(long struct) { return memGetAddress(struct + XrSwapchainImageBaseHeader.NEXT); }
 
     /** Unsafe version of {@link #type(int) type}. */
@@ -300,11 +297,9 @@ public class XrSwapchainImageBaseHeader extends Struct<XrSwapchainImageBaseHeade
         }
 
         /** @return the value of the {@code type} field. */
-        @NativeType("XrStructureType")
-        public int type() { return XrSwapchainImageBaseHeader.ntype(address()); }
+        public @NativeType("XrStructureType") int type() { return XrSwapchainImageBaseHeader.ntype(address()); }
         /** @return the value of the {@code next} field. */
-        @NativeType("void *")
-        public long next() { return XrSwapchainImageBaseHeader.nnext(address()); }
+        public @NativeType("void *") long next() { return XrSwapchainImageBaseHeader.nnext(address()); }
 
         /** Sets the specified value to the {@code type} field. */
         public XrSwapchainImageBaseHeader.Buffer type(@NativeType("XrStructureType") int value) { XrSwapchainImageBaseHeader.ntype(address(), value); return this; }

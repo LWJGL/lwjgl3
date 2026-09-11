@@ -7,15 +7,26 @@ package org.lwjgl.vulkan;
 
 import org.jspecify.annotations.*;
 
+import java.lang.foreign.*;
 import java.nio.*;
 
 import org.lwjgl.system.*;
+import org.lwjgl.system.ffm.*;
 
 import static org.lwjgl.system.Checks.*;
-import static org.lwjgl.system.JNI.*;
 import static org.lwjgl.system.MemoryUtil.*;
+import static org.lwjgl.system.ffm.FFM.*;
 
 public class SECUbmSurface {
+
+    public static final Binding $ = ffmGenerate(Binding.class, VK.LIBRARY_CONFIG);
+
+    @FFMFunctionAddress
+    @FFMPrefix("vk")
+    public interface Binding {
+        int CreateUbmSurfaceSEC(MemorySegment __functionAddress, @FFMPointer long instance, @FFMPointer long pCreateInfo, @FFMNullable @FFMPointer long pAllocator, @FFMPointer long pSurface);
+        @FFMBooleanInt boolean GetPhysicalDeviceUbmPresentationSupportSEC(MemorySegment __functionAddress, @FFMPointer long physicalDevice, @FFMUnsigned int queueFamilyIndex, @FFMPointer long device);
+    }
 
     public static final int VK_SEC_UBM_SURFACE_SPEC_VERSION = 1;
 
@@ -31,16 +42,12 @@ public class SECUbmSurface {
 
     /** {@code VkResult vkCreateUbmSurfaceSEC(VkInstance instance, VkUbmSurfaceCreateInfoSEC const * pCreateInfo, VkAllocationCallbacks const * pAllocator, VkSurfaceKHR * pSurface)} */
     public static int nvkCreateUbmSurfaceSEC(VkInstance instance, long pCreateInfo, long pAllocator, long pSurface) {
-        long __functionAddress = instance.getCapabilities().vkCreateUbmSurfaceSEC;
-        if (CHECKS) {
-            check(__functionAddress);
-        }
-        return callPPPPI(instance.address(), pCreateInfo, pAllocator, pSurface, __functionAddress);
+        var __functionAddress = instance.capabilities().vkCreateUbmSurfaceSEC;
+        return $.CreateUbmSurfaceSEC(__functionAddress, instance.address(), pCreateInfo, pAllocator, pSurface);
     }
 
     /** {@code VkResult vkCreateUbmSurfaceSEC(VkInstance instance, VkUbmSurfaceCreateInfoSEC const * pCreateInfo, VkAllocationCallbacks const * pAllocator, VkSurfaceKHR * pSurface)} */
-    @NativeType("VkResult")
-    public static int vkCreateUbmSurfaceSEC(VkInstance instance, @NativeType("VkUbmSurfaceCreateInfoSEC const *") VkUbmSurfaceCreateInfoSEC pCreateInfo, @NativeType("VkAllocationCallbacks const *") @Nullable VkAllocationCallbacks pAllocator, @NativeType("VkSurfaceKHR *") LongBuffer pSurface) {
+    public static @NativeType("VkResult") int vkCreateUbmSurfaceSEC(VkInstance instance, @NativeType("VkUbmSurfaceCreateInfoSEC const *") VkUbmSurfaceCreateInfoSEC pCreateInfo, @Nullable @NativeType("VkAllocationCallbacks const *") VkAllocationCallbacks pAllocator, @NativeType("VkSurfaceKHR *") LongBuffer pSurface) {
         if (CHECKS) {
             check(pSurface, 1);
         }
@@ -50,25 +57,9 @@ public class SECUbmSurface {
     // --- [ vkGetPhysicalDeviceUbmPresentationSupportSEC ] ---
 
     /** {@code VkBool32 vkGetPhysicalDeviceUbmPresentationSupportSEC(VkPhysicalDevice physicalDevice, uint32_t queueFamilyIndex, ubm_device * device)} */
-    @NativeType("VkBool32")
-    public static boolean vkGetPhysicalDeviceUbmPresentationSupportSEC(VkPhysicalDevice physicalDevice, @NativeType("uint32_t") int queueFamilyIndex, @NativeType("ubm_device *") long device) {
-        long __functionAddress = physicalDevice.getCapabilities().vkGetPhysicalDeviceUbmPresentationSupportSEC;
-        if (CHECKS) {
-            check(__functionAddress);
-            check(device);
-        }
-        return callPPI(physicalDevice.address(), queueFamilyIndex, device, __functionAddress) != 0;
-    }
-
-    /** {@code VkResult vkCreateUbmSurfaceSEC(VkInstance instance, VkUbmSurfaceCreateInfoSEC const * pCreateInfo, VkAllocationCallbacks const * pAllocator, VkSurfaceKHR * pSurface)} */
-    @NativeType("VkResult")
-    public static int vkCreateUbmSurfaceSEC(VkInstance instance, @NativeType("VkUbmSurfaceCreateInfoSEC const *") VkUbmSurfaceCreateInfoSEC pCreateInfo, @NativeType("VkAllocationCallbacks const *") @Nullable VkAllocationCallbacks pAllocator, @NativeType("VkSurfaceKHR *") long[] pSurface) {
-        long __functionAddress = instance.getCapabilities().vkCreateUbmSurfaceSEC;
-        if (CHECKS) {
-            check(__functionAddress);
-            check(pSurface, 1);
-        }
-        return callPPPPI(instance.address(), pCreateInfo.address(), memAddressSafe(pAllocator), pSurface, __functionAddress);
+    public static @NativeType("VkBool32") boolean vkGetPhysicalDeviceUbmPresentationSupportSEC(VkPhysicalDevice physicalDevice, @NativeType("uint32_t") int queueFamilyIndex, @NativeType("ubm_device *") long device) {
+        var __functionAddress = physicalDevice.capabilities().vkGetPhysicalDeviceUbmPresentationSupportSEC;
+        return $.GetPhysicalDeviceUbmPresentationSupportSEC(__functionAddress, physicalDevice.address(), queueFamilyIndex, device);
     }
 
 }

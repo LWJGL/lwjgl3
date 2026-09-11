@@ -13,7 +13,6 @@ import org.lwjgl.*;
 import org.lwjgl.system.*;
 
 import static org.lwjgl.system.MemoryUtil.*;
-import static org.lwjgl.system.MemoryStack.*;
 
 /**
  * <pre>{@code
@@ -44,7 +43,7 @@ public class VkDeviceAddressBindingCallbackDataEXT extends Struct<VkDeviceAddres
         BINDINGTYPE;
 
     static {
-        Layout layout = __struct(
+        var layout = __struct(
             __member(4),
             __member(POINTER_SIZE),
             __member(4),
@@ -80,30 +79,25 @@ public class VkDeviceAddressBindingCallbackDataEXT extends Struct<VkDeviceAddres
      * <p>The created instance holds a strong reference to the container object.</p>
      */
     public VkDeviceAddressBindingCallbackDataEXT(ByteBuffer container) {
-        super(memAddress(container), __checkContainer(container, SIZEOF));
+        __checkContainer(container, SIZEOF);
+        super(memAddress(container), container);
     }
 
     @Override
     public int sizeof() { return SIZEOF; }
 
     /** @return the value of the {@code sType} field. */
-    @NativeType("VkStructureType")
-    public int sType() { return nsType(address()); }
+    public @NativeType("VkStructureType") int sType() { return nsType(address()); }
     /** @return the value of the {@code pNext} field. */
-    @NativeType("void *")
-    public long pNext() { return npNext(address()); }
+    public @NativeType("void *") long pNext() { return npNext(address()); }
     /** @return the value of the {@code flags} field. */
-    @NativeType("VkDeviceAddressBindingFlagsEXT")
-    public int flags() { return nflags(address()); }
+    public @NativeType("VkDeviceAddressBindingFlagsEXT") int flags() { return nflags(address()); }
     /** @return the value of the {@code baseAddress} field. */
-    @NativeType("VkDeviceAddress")
-    public long baseAddress() { return nbaseAddress(address()); }
+    public @NativeType("VkDeviceAddress") long baseAddress() { return nbaseAddress(address()); }
     /** @return the value of the {@code size} field. */
-    @NativeType("VkDeviceSize")
-    public long size() { return nsize(address()); }
+    public @NativeType("VkDeviceSize") long size() { return nsize(address()); }
     /** @return the value of the {@code bindingType} field. */
-    @NativeType("VkDeviceAddressBindingTypeEXT")
-    public int bindingType() { return nbindingType(address()); }
+    public @NativeType("VkDeviceAddressBindingTypeEXT") int bindingType() { return nbindingType(address()); }
 
     /** Sets the specified value to the {@code sType} field. */
     public VkDeviceAddressBindingCallbackDataEXT sType(@NativeType("VkStructureType") int value) { nsType(address(), value); return this; }
@@ -135,7 +129,6 @@ public class VkDeviceAddressBindingCallbackDataEXT extends Struct<VkDeviceAddres
         baseAddress(baseAddress);
         size(size);
         bindingType(bindingType);
-
         return this;
     }
 
@@ -165,7 +158,7 @@ public class VkDeviceAddressBindingCallbackDataEXT extends Struct<VkDeviceAddres
 
     /** Returns a new {@code VkDeviceAddressBindingCallbackDataEXT} instance allocated with {@link BufferUtils}. */
     public static VkDeviceAddressBindingCallbackDataEXT create() {
-        ByteBuffer container = BufferUtils.createByteBuffer(SIZEOF);
+        var container = BufferUtils.createByteBuffer(SIZEOF);
         return new VkDeviceAddressBindingCallbackDataEXT(memAddress(container), container);
     }
 
@@ -203,7 +196,7 @@ public class VkDeviceAddressBindingCallbackDataEXT extends Struct<VkDeviceAddres
      * @param capacity the buffer capacity
      */
     public static VkDeviceAddressBindingCallbackDataEXT.Buffer create(int capacity) {
-        ByteBuffer container = __create(capacity, SIZEOF);
+        var container = __create(capacity, SIZEOF);
         return new Buffer(memAddress(container), container, -1, 0, capacity, capacity);
     }
 
@@ -262,17 +255,17 @@ public class VkDeviceAddressBindingCallbackDataEXT extends Struct<VkDeviceAddres
 
     // -----------------------------------
 
-    /** Unsafe version of {@link #sType}. */
+    /** Unsafe version of {@link #sType() sType}. */
     public static int nsType(long struct) { return memGetInt(struct + VkDeviceAddressBindingCallbackDataEXT.STYPE); }
-    /** Unsafe version of {@link #pNext}. */
+    /** Unsafe version of {@link #pNext() pNext}. */
     public static long npNext(long struct) { return memGetAddress(struct + VkDeviceAddressBindingCallbackDataEXT.PNEXT); }
-    /** Unsafe version of {@link #flags}. */
+    /** Unsafe version of {@link #flags() flags}. */
     public static int nflags(long struct) { return memGetInt(struct + VkDeviceAddressBindingCallbackDataEXT.FLAGS); }
-    /** Unsafe version of {@link #baseAddress}. */
+    /** Unsafe version of {@link #baseAddress() baseAddress}. */
     public static long nbaseAddress(long struct) { return memGetLong(struct + VkDeviceAddressBindingCallbackDataEXT.BASEADDRESS); }
-    /** Unsafe version of {@link #size}. */
+    /** Unsafe version of {@link #size() size}. */
     public static long nsize(long struct) { return memGetLong(struct + VkDeviceAddressBindingCallbackDataEXT.SIZE); }
-    /** Unsafe version of {@link #bindingType}. */
+    /** Unsafe version of {@link #bindingType() bindingType}. */
     public static int nbindingType(long struct) { return memGetInt(struct + VkDeviceAddressBindingCallbackDataEXT.BINDINGTYPE); }
 
     /** Unsafe version of {@link #sType(int) sType}. */
@@ -332,23 +325,17 @@ public class VkDeviceAddressBindingCallbackDataEXT extends Struct<VkDeviceAddres
         }
 
         /** @return the value of the {@code sType} field. */
-        @NativeType("VkStructureType")
-        public int sType() { return VkDeviceAddressBindingCallbackDataEXT.nsType(address()); }
+        public @NativeType("VkStructureType") int sType() { return VkDeviceAddressBindingCallbackDataEXT.nsType(address()); }
         /** @return the value of the {@code pNext} field. */
-        @NativeType("void *")
-        public long pNext() { return VkDeviceAddressBindingCallbackDataEXT.npNext(address()); }
+        public @NativeType("void *") long pNext() { return VkDeviceAddressBindingCallbackDataEXT.npNext(address()); }
         /** @return the value of the {@code flags} field. */
-        @NativeType("VkDeviceAddressBindingFlagsEXT")
-        public int flags() { return VkDeviceAddressBindingCallbackDataEXT.nflags(address()); }
+        public @NativeType("VkDeviceAddressBindingFlagsEXT") int flags() { return VkDeviceAddressBindingCallbackDataEXT.nflags(address()); }
         /** @return the value of the {@code baseAddress} field. */
-        @NativeType("VkDeviceAddress")
-        public long baseAddress() { return VkDeviceAddressBindingCallbackDataEXT.nbaseAddress(address()); }
+        public @NativeType("VkDeviceAddress") long baseAddress() { return VkDeviceAddressBindingCallbackDataEXT.nbaseAddress(address()); }
         /** @return the value of the {@code size} field. */
-        @NativeType("VkDeviceSize")
-        public long size() { return VkDeviceAddressBindingCallbackDataEXT.nsize(address()); }
+        public @NativeType("VkDeviceSize") long size() { return VkDeviceAddressBindingCallbackDataEXT.nsize(address()); }
         /** @return the value of the {@code bindingType} field. */
-        @NativeType("VkDeviceAddressBindingTypeEXT")
-        public int bindingType() { return VkDeviceAddressBindingCallbackDataEXT.nbindingType(address()); }
+        public @NativeType("VkDeviceAddressBindingTypeEXT") int bindingType() { return VkDeviceAddressBindingCallbackDataEXT.nbindingType(address()); }
 
         /** Sets the specified value to the {@code sType} field. */
         public VkDeviceAddressBindingCallbackDataEXT.Buffer sType(@NativeType("VkStructureType") int value) { VkDeviceAddressBindingCallbackDataEXT.nsType(address(), value); return this; }

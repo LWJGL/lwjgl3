@@ -36,7 +36,7 @@ public class FT_ColorLine extends Struct<FT_ColorLine> {
     static {
         FT_ColorStopIterator.createSafe(NULL);
 
-        Layout layout = __struct(
+        var layout = __struct(
             __member(4),
             __member(FT_ColorStopIterator.SIZEOF, FT_ColorStopIterator.ALIGNOF)
         );
@@ -64,15 +64,15 @@ public class FT_ColorLine extends Struct<FT_ColorLine> {
      * <p>The created instance holds a strong reference to the container object.</p>
      */
     public FT_ColorLine(ByteBuffer container) {
-        super(memAddress(container), __checkContainer(container, SIZEOF));
+        __checkContainer(container, SIZEOF);
+        super(memAddress(container), container);
     }
 
     @Override
     public int sizeof() { return SIZEOF; }
 
     /** @return the value of the {@code extend} field. */
-    @NativeType("FT_PaintExtend")
-    public int extend() { return nextend(address()); }
+    public @NativeType("FT_PaintExtend") int extend() { return nextend(address()); }
     /** @return a {@link FT_ColorStopIterator} view of the {@code color_stop_iterator} field. */
     public FT_ColorStopIterator color_stop_iterator() { return ncolor_stop_iterator(address()); }
 
@@ -105,9 +105,9 @@ public class FT_ColorLine extends Struct<FT_ColorLine> {
 
     // -----------------------------------
 
-    /** Unsafe version of {@link #extend}. */
+    /** Unsafe version of {@link #extend() extend}. */
     public static int nextend(long struct) { return memGetInt(struct + FT_ColorLine.EXTEND); }
-    /** Unsafe version of {@link #color_stop_iterator}. */
+    /** Unsafe version of {@link #color_stop_iterator() color_stop_iterator}. */
     public static FT_ColorStopIterator ncolor_stop_iterator(long struct) { return FT_ColorStopIterator.create(struct + FT_ColorLine.COLOR_STOP_ITERATOR); }
 
     // -----------------------------------
@@ -154,8 +154,7 @@ public class FT_ColorLine extends Struct<FT_ColorLine> {
         }
 
         /** @return the value of the {@code extend} field. */
-        @NativeType("FT_PaintExtend")
-        public int extend() { return FT_ColorLine.nextend(address()); }
+        public @NativeType("FT_PaintExtend") int extend() { return FT_ColorLine.nextend(address()); }
         /** @return a {@link FT_ColorStopIterator} view of the {@code color_stop_iterator} field. */
         public FT_ColorStopIterator color_stop_iterator() { return FT_ColorLine.ncolor_stop_iterator(address()); }
 

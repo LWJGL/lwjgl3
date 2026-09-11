@@ -8,41 +8,31 @@ package org.lwjgl.util.ktx;
 import org.jspecify.annotations.*;
 
 import org.lwjgl.system.*;
+import org.lwjgl.system.ffm.*;
 
 import static org.lwjgl.system.MemoryUtil.*;
+import static org.lwjgl.system.ffm.FFM.*;
 
 /** Callback function: {@link #invoke (* anonymous)} */
-public abstract class ktxVulkanTexture_subAllocatorMemoryUnmapFuncPtr extends Callback implements ktxVulkanTexture_subAllocatorMemoryUnmapFuncPtrI {
+@FunctionalInterface
+@NativeType("void * (*) (uint64_t, uint64_t)")
+public interface ktxVulkanTexture_subAllocatorMemoryUnmapFuncPtr extends Callback {
 
-    /**
-     * Creates a {@code ktxVulkanTexture_subAllocatorMemoryUnmapFuncPtr} instance from the specified function pointer.
-     *
-     * @return the new {@code ktxVulkanTexture_subAllocatorMemoryUnmapFuncPtr}
-     */
-    public static ktxVulkanTexture_subAllocatorMemoryUnmapFuncPtr create(long functionPointer) { return create(Callback.get(functionPointer), functionPointer); }
+    UpcallBinder<ktxVulkanTexture_subAllocatorMemoryUnmapFuncPtr> $ = ffmUpcall(ktxVulkanTexture_subAllocatorMemoryUnmapFuncPtr.class, KTX.LazyInit.BINDER_CONFIG);
+
+    @Override
+    default UpcallBinder<ktxVulkanTexture_subAllocatorMemoryUnmapFuncPtr> binder() { return $; }
+
+    /** Creates a {@code ktxVulkanTexture_subAllocatorMemoryUnmapFuncPtr} instance from the specified function pointer. */
+    static ktxVulkanTexture_subAllocatorMemoryUnmapFuncPtr create(long functionPointer) { return $.container(Upcalls.get(functionPointer), functionPointer); }
 
     /** Like {@link #create(long) create}, but returns {@code null} if {@code functionPointer} is {@code NULL}. */
-    public static @Nullable ktxVulkanTexture_subAllocatorMemoryUnmapFuncPtr createSafe(long functionPointer) { return functionPointer == NULL ? null : create(functionPointer); }
+    static @Nullable ktxVulkanTexture_subAllocatorMemoryUnmapFuncPtr createSafe(long functionPointer) { return functionPointer == NULL ? null : create(functionPointer); }
 
-    /** Creates a {@code ktxVulkanTexture_subAllocatorMemoryUnmapFuncPtr} instance that delegates to the specified {@code ktxVulkanTexture_subAllocatorMemoryUnmapFuncPtrI} instance. */
-    public static ktxVulkanTexture_subAllocatorMemoryUnmapFuncPtr create(ktxVulkanTexture_subAllocatorMemoryUnmapFuncPtrI instance) { return create(instance, instance.address()); }
+    /** Creates a {@code ktxVulkanTexture_subAllocatorMemoryUnmapFuncPtr} instance that delegates to the specified callback. */
+    static ktxVulkanTexture_subAllocatorMemoryUnmapFuncPtr create(ktxVulkanTexture_subAllocatorMemoryUnmapFuncPtr instance) { return $.container(instance, instance.address()); }
 
-    private static ktxVulkanTexture_subAllocatorMemoryUnmapFuncPtr create(ktxVulkanTexture_subAllocatorMemoryUnmapFuncPtrI instance, long functionPointer) {
-        return instance instanceof ktxVulkanTexture_subAllocatorMemoryUnmapFuncPtr
-            ? (ktxVulkanTexture_subAllocatorMemoryUnmapFuncPtr)instance
-            : new ktxVulkanTexture_subAllocatorMemoryUnmapFuncPtr(functionPointer) {
-                @Override public long invoke(long allocId, long pageNumber) {
-                    return instance.invoke(allocId, pageNumber);
-                }
-            };
-    }
-
-    protected ktxVulkanTexture_subAllocatorMemoryUnmapFuncPtr() {
-        super(DESCRIPTOR);
-    }
-
-    ktxVulkanTexture_subAllocatorMemoryUnmapFuncPtr(long functionPointer) {
-        super(functionPointer);
-    }
+    /** {@code void * (*) (uint64_t allocId, uint64_t pageNumber)} */
+    @FFMPointer @NativeType("void *") long invoke(@NativeType("uint64_t") long allocId, @NativeType("uint64_t") long pageNumber);
 
 }

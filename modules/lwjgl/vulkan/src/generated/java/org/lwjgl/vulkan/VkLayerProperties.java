@@ -13,8 +13,6 @@ import org.lwjgl.*;
 import org.lwjgl.system.*;
 
 import static org.lwjgl.system.MemoryUtil.*;
-import static org.lwjgl.system.MemoryStack.*;
-
 import static org.lwjgl.vulkan.VK10.*;
 
 /**
@@ -42,7 +40,7 @@ public class VkLayerProperties extends Struct<VkLayerProperties> implements Nati
         DESCRIPTION;
 
     static {
-        Layout layout = __struct(
+        var layout = __struct(
             __array(1, VK_MAX_EXTENSION_NAME_SIZE),
             __member(4),
             __member(4),
@@ -74,30 +72,25 @@ public class VkLayerProperties extends Struct<VkLayerProperties> implements Nati
      * <p>The created instance holds a strong reference to the container object.</p>
      */
     public VkLayerProperties(ByteBuffer container) {
-        super(memAddress(container), __checkContainer(container, SIZEOF));
+        __checkContainer(container, SIZEOF);
+        super(memAddress(container), container);
     }
 
     @Override
     public int sizeof() { return SIZEOF; }
 
     /** @return a {@link ByteBuffer} view of the {@code layerName} field. */
-    @NativeType("char[VK_MAX_EXTENSION_NAME_SIZE]")
-    public ByteBuffer layerName() { return nlayerName(address()); }
+    public @NativeType("char[VK_MAX_EXTENSION_NAME_SIZE]") ByteBuffer layerName() { return nlayerName(address()); }
     /** @return the null-terminated string stored in the {@code layerName} field. */
-    @NativeType("char[VK_MAX_EXTENSION_NAME_SIZE]")
-    public String layerNameString() { return nlayerNameString(address()); }
+    public @NativeType("char[VK_MAX_EXTENSION_NAME_SIZE]") String layerNameString() { return nlayerNameString(address()); }
     /** @return the value of the {@code specVersion} field. */
-    @NativeType("uint32_t")
-    public int specVersion() { return nspecVersion(address()); }
+    public @NativeType("uint32_t") int specVersion() { return nspecVersion(address()); }
     /** @return the value of the {@code implementationVersion} field. */
-    @NativeType("uint32_t")
-    public int implementationVersion() { return nimplementationVersion(address()); }
+    public @NativeType("uint32_t") int implementationVersion() { return nimplementationVersion(address()); }
     /** @return a {@link ByteBuffer} view of the {@code description} field. */
-    @NativeType("char[VK_MAX_DESCRIPTION_SIZE]")
-    public ByteBuffer description() { return ndescription(address()); }
+    public @NativeType("char[VK_MAX_DESCRIPTION_SIZE]") ByteBuffer description() { return ndescription(address()); }
     /** @return the null-terminated string stored in the {@code description} field. */
-    @NativeType("char[VK_MAX_DESCRIPTION_SIZE]")
-    public String descriptionString() { return ndescriptionString(address()); }
+    public @NativeType("char[VK_MAX_DESCRIPTION_SIZE]") String descriptionString() { return ndescriptionString(address()); }
 
     // -----------------------------------
 
@@ -113,7 +106,7 @@ public class VkLayerProperties extends Struct<VkLayerProperties> implements Nati
 
     /** Returns a new {@code VkLayerProperties} instance allocated with {@link BufferUtils}. */
     public static VkLayerProperties create() {
-        ByteBuffer container = BufferUtils.createByteBuffer(SIZEOF);
+        var container = BufferUtils.createByteBuffer(SIZEOF);
         return new VkLayerProperties(memAddress(container), container);
     }
 
@@ -151,7 +144,7 @@ public class VkLayerProperties extends Struct<VkLayerProperties> implements Nati
      * @param capacity the buffer capacity
      */
     public static VkLayerProperties.Buffer create(int capacity) {
-        ByteBuffer container = __create(capacity, SIZEOF);
+        var container = __create(capacity, SIZEOF);
         return new Buffer(memAddress(container), container, -1, 0, capacity, capacity);
     }
 
@@ -210,17 +203,17 @@ public class VkLayerProperties extends Struct<VkLayerProperties> implements Nati
 
     // -----------------------------------
 
-    /** Unsafe version of {@link #layerName}. */
+    /** Unsafe version of {@link #layerName() layerName}. */
     public static ByteBuffer nlayerName(long struct) { return memByteBuffer(struct + VkLayerProperties.LAYERNAME, VK_MAX_EXTENSION_NAME_SIZE); }
-    /** Unsafe version of {@link #layerNameString}. */
+    /** Unsafe version of {@link #layerNameString() layerNameString}. */
     public static String nlayerNameString(long struct) { return memUTF8(struct + VkLayerProperties.LAYERNAME); }
-    /** Unsafe version of {@link #specVersion}. */
+    /** Unsafe version of {@link #specVersion() specVersion}. */
     public static int nspecVersion(long struct) { return memGetInt(struct + VkLayerProperties.SPECVERSION); }
-    /** Unsafe version of {@link #implementationVersion}. */
+    /** Unsafe version of {@link #implementationVersion() implementationVersion}. */
     public static int nimplementationVersion(long struct) { return memGetInt(struct + VkLayerProperties.IMPLEMENTATIONVERSION); }
-    /** Unsafe version of {@link #description}. */
+    /** Unsafe version of {@link #description() description}. */
     public static ByteBuffer ndescription(long struct) { return memByteBuffer(struct + VkLayerProperties.DESCRIPTION, VK_MAX_DESCRIPTION_SIZE); }
-    /** Unsafe version of {@link #descriptionString}. */
+    /** Unsafe version of {@link #descriptionString() descriptionString}. */
     public static String ndescriptionString(long struct) { return memUTF8(struct + VkLayerProperties.DESCRIPTION); }
 
     // -----------------------------------
@@ -267,23 +260,17 @@ public class VkLayerProperties extends Struct<VkLayerProperties> implements Nati
         }
 
         /** @return a {@link ByteBuffer} view of the {@code layerName} field. */
-        @NativeType("char[VK_MAX_EXTENSION_NAME_SIZE]")
-        public ByteBuffer layerName() { return VkLayerProperties.nlayerName(address()); }
+        public @NativeType("char[VK_MAX_EXTENSION_NAME_SIZE]") ByteBuffer layerName() { return VkLayerProperties.nlayerName(address()); }
         /** @return the null-terminated string stored in the {@code layerName} field. */
-        @NativeType("char[VK_MAX_EXTENSION_NAME_SIZE]")
-        public String layerNameString() { return VkLayerProperties.nlayerNameString(address()); }
+        public @NativeType("char[VK_MAX_EXTENSION_NAME_SIZE]") String layerNameString() { return VkLayerProperties.nlayerNameString(address()); }
         /** @return the value of the {@code specVersion} field. */
-        @NativeType("uint32_t")
-        public int specVersion() { return VkLayerProperties.nspecVersion(address()); }
+        public @NativeType("uint32_t") int specVersion() { return VkLayerProperties.nspecVersion(address()); }
         /** @return the value of the {@code implementationVersion} field. */
-        @NativeType("uint32_t")
-        public int implementationVersion() { return VkLayerProperties.nimplementationVersion(address()); }
+        public @NativeType("uint32_t") int implementationVersion() { return VkLayerProperties.nimplementationVersion(address()); }
         /** @return a {@link ByteBuffer} view of the {@code description} field. */
-        @NativeType("char[VK_MAX_DESCRIPTION_SIZE]")
-        public ByteBuffer description() { return VkLayerProperties.ndescription(address()); }
+        public @NativeType("char[VK_MAX_DESCRIPTION_SIZE]") ByteBuffer description() { return VkLayerProperties.ndescription(address()); }
         /** @return the null-terminated string stored in the {@code description} field. */
-        @NativeType("char[VK_MAX_DESCRIPTION_SIZE]")
-        public String descriptionString() { return VkLayerProperties.ndescriptionString(address()); }
+        public @NativeType("char[VK_MAX_DESCRIPTION_SIZE]") String descriptionString() { return VkLayerProperties.ndescriptionString(address()); }
 
     }
 

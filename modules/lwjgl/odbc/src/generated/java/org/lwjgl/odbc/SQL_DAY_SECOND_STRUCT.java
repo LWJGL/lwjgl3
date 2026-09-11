@@ -13,7 +13,6 @@ import org.lwjgl.*;
 import org.lwjgl.system.*;
 
 import static org.lwjgl.system.MemoryUtil.*;
-import static org.lwjgl.system.MemoryStack.*;
 
 /**
  * <pre>{@code
@@ -42,7 +41,7 @@ public class SQL_DAY_SECOND_STRUCT extends Struct<SQL_DAY_SECOND_STRUCT> impleme
         FRACTION;
 
     static {
-        Layout layout = __struct(
+        var layout = __struct(
             __member(4),
             __member(4),
             __member(4),
@@ -76,27 +75,23 @@ public class SQL_DAY_SECOND_STRUCT extends Struct<SQL_DAY_SECOND_STRUCT> impleme
      * <p>The created instance holds a strong reference to the container object.</p>
      */
     public SQL_DAY_SECOND_STRUCT(ByteBuffer container) {
-        super(memAddress(container), __checkContainer(container, SIZEOF));
+        __checkContainer(container, SIZEOF);
+        super(memAddress(container), container);
     }
 
     @Override
     public int sizeof() { return SIZEOF; }
 
     /** @return the value of the {@code day} field. */
-    @NativeType("SQLUINTEGER")
-    public int day() { return nday(address()); }
+    public @NativeType("SQLUINTEGER") int day() { return nday(address()); }
     /** @return the value of the {@code hour} field. */
-    @NativeType("SQLUINTEGER")
-    public int hour() { return nhour(address()); }
+    public @NativeType("SQLUINTEGER") int hour() { return nhour(address()); }
     /** @return the value of the {@code minute} field. */
-    @NativeType("SQLUINTEGER")
-    public int minute() { return nminute(address()); }
+    public @NativeType("SQLUINTEGER") int minute() { return nminute(address()); }
     /** @return the value of the {@code second} field. */
-    @NativeType("SQLUINTEGER")
-    public int second() { return nsecond(address()); }
+    public @NativeType("SQLUINTEGER") int second() { return nsecond(address()); }
     /** @return the value of the {@code fraction} field. */
-    @NativeType("SQLUINTEGER")
-    public int fraction() { return nfraction(address()); }
+    public @NativeType("SQLUINTEGER") int fraction() { return nfraction(address()); }
 
     /** Sets the specified value to the {@code day} field. */
     public SQL_DAY_SECOND_STRUCT day(@NativeType("SQLUINTEGER") int value) { nday(address(), value); return this; }
@@ -122,7 +117,6 @@ public class SQL_DAY_SECOND_STRUCT extends Struct<SQL_DAY_SECOND_STRUCT> impleme
         minute(minute);
         second(second);
         fraction(fraction);
-
         return this;
     }
 
@@ -152,7 +146,7 @@ public class SQL_DAY_SECOND_STRUCT extends Struct<SQL_DAY_SECOND_STRUCT> impleme
 
     /** Returns a new {@code SQL_DAY_SECOND_STRUCT} instance allocated with {@link BufferUtils}. */
     public static SQL_DAY_SECOND_STRUCT create() {
-        ByteBuffer container = BufferUtils.createByteBuffer(SIZEOF);
+        var container = BufferUtils.createByteBuffer(SIZEOF);
         return new SQL_DAY_SECOND_STRUCT(memAddress(container), container);
     }
 
@@ -190,7 +184,7 @@ public class SQL_DAY_SECOND_STRUCT extends Struct<SQL_DAY_SECOND_STRUCT> impleme
      * @param capacity the buffer capacity
      */
     public static SQL_DAY_SECOND_STRUCT.Buffer create(int capacity) {
-        ByteBuffer container = __create(capacity, SIZEOF);
+        var container = __create(capacity, SIZEOF);
         return new Buffer(memAddress(container), container, -1, 0, capacity, capacity);
     }
 
@@ -249,15 +243,15 @@ public class SQL_DAY_SECOND_STRUCT extends Struct<SQL_DAY_SECOND_STRUCT> impleme
 
     // -----------------------------------
 
-    /** Unsafe version of {@link #day}. */
+    /** Unsafe version of {@link #day() day}. */
     public static int nday(long struct) { return memGetInt(struct + SQL_DAY_SECOND_STRUCT.DAY); }
-    /** Unsafe version of {@link #hour}. */
+    /** Unsafe version of {@link #hour() hour}. */
     public static int nhour(long struct) { return memGetInt(struct + SQL_DAY_SECOND_STRUCT.HOUR); }
-    /** Unsafe version of {@link #minute}. */
+    /** Unsafe version of {@link #minute() minute}. */
     public static int nminute(long struct) { return memGetInt(struct + SQL_DAY_SECOND_STRUCT.MINUTE); }
-    /** Unsafe version of {@link #second}. */
+    /** Unsafe version of {@link #second() second}. */
     public static int nsecond(long struct) { return memGetInt(struct + SQL_DAY_SECOND_STRUCT.SECOND); }
-    /** Unsafe version of {@link #fraction}. */
+    /** Unsafe version of {@link #fraction() fraction}. */
     public static int nfraction(long struct) { return memGetInt(struct + SQL_DAY_SECOND_STRUCT.FRACTION); }
 
     /** Unsafe version of {@link #day(int) day}. */
@@ -315,20 +309,15 @@ public class SQL_DAY_SECOND_STRUCT extends Struct<SQL_DAY_SECOND_STRUCT> impleme
         }
 
         /** @return the value of the {@code day} field. */
-        @NativeType("SQLUINTEGER")
-        public int day() { return SQL_DAY_SECOND_STRUCT.nday(address()); }
+        public @NativeType("SQLUINTEGER") int day() { return SQL_DAY_SECOND_STRUCT.nday(address()); }
         /** @return the value of the {@code hour} field. */
-        @NativeType("SQLUINTEGER")
-        public int hour() { return SQL_DAY_SECOND_STRUCT.nhour(address()); }
+        public @NativeType("SQLUINTEGER") int hour() { return SQL_DAY_SECOND_STRUCT.nhour(address()); }
         /** @return the value of the {@code minute} field. */
-        @NativeType("SQLUINTEGER")
-        public int minute() { return SQL_DAY_SECOND_STRUCT.nminute(address()); }
+        public @NativeType("SQLUINTEGER") int minute() { return SQL_DAY_SECOND_STRUCT.nminute(address()); }
         /** @return the value of the {@code second} field. */
-        @NativeType("SQLUINTEGER")
-        public int second() { return SQL_DAY_SECOND_STRUCT.nsecond(address()); }
+        public @NativeType("SQLUINTEGER") int second() { return SQL_DAY_SECOND_STRUCT.nsecond(address()); }
         /** @return the value of the {@code fraction} field. */
-        @NativeType("SQLUINTEGER")
-        public int fraction() { return SQL_DAY_SECOND_STRUCT.nfraction(address()); }
+        public @NativeType("SQLUINTEGER") int fraction() { return SQL_DAY_SECOND_STRUCT.nfraction(address()); }
 
         /** Sets the specified value to the {@code day} field. */
         public SQL_DAY_SECOND_STRUCT.Buffer day(@NativeType("SQLUINTEGER") int value) { SQL_DAY_SECOND_STRUCT.nday(address(), value); return this; }

@@ -13,7 +13,6 @@ import org.lwjgl.*;
 import org.lwjgl.system.*;
 
 import static org.lwjgl.system.MemoryUtil.*;
-import static org.lwjgl.system.MemoryStack.*;
 
 /**
  * <pre><code>
@@ -42,7 +41,7 @@ public class VkBindTransformFeedbackBuffer2InfoEXT extends Struct<VkBindTransfor
     static {
         VkDeviceAddressRangeKHR.createSafe(NULL);
 
-        Layout layout = __struct(
+        var layout = __struct(
             __member(4),
             __member(POINTER_SIZE),
             __member(VkDeviceAddressRangeKHR.SIZEOF, VkDeviceAddressRangeKHR.ALIGNOF),
@@ -74,23 +73,21 @@ public class VkBindTransformFeedbackBuffer2InfoEXT extends Struct<VkBindTransfor
      * <p>The created instance holds a strong reference to the container object.</p>
      */
     public VkBindTransformFeedbackBuffer2InfoEXT(ByteBuffer container) {
-        super(memAddress(container), __checkContainer(container, SIZEOF));
+        __checkContainer(container, SIZEOF);
+        super(memAddress(container), container);
     }
 
     @Override
     public int sizeof() { return SIZEOF; }
 
     /** @return the value of the {@code sType} field. */
-    @NativeType("VkStructureType")
-    public int sType() { return nsType(address()); }
+    public @NativeType("VkStructureType") int sType() { return nsType(address()); }
     /** @return the value of the {@code pNext} field. */
-    @NativeType("void const *")
-    public long pNext() { return npNext(address()); }
+    public @NativeType("void const *") long pNext() { return npNext(address()); }
     /** @return a {@link VkDeviceAddressRangeKHR} view of the {@code addressRange} field. */
     public VkDeviceAddressRangeKHR addressRange() { return naddressRange(address()); }
     /** @return the value of the {@code addressFlags} field. */
-    @NativeType("VkAddressCommandFlagsKHR")
-    public int addressFlags() { return naddressFlags(address()); }
+    public @NativeType("VkAddressCommandFlagsKHR") int addressFlags() { return naddressFlags(address()); }
 
     /** Sets the specified value to the {@code sType} field. */
     public VkBindTransformFeedbackBuffer2InfoEXT sType(@NativeType("VkStructureType") int value) { nsType(address(), value); return this; }
@@ -116,7 +113,6 @@ public class VkBindTransformFeedbackBuffer2InfoEXT extends Struct<VkBindTransfor
         pNext(pNext);
         addressRange(addressRange);
         addressFlags(addressFlags);
-
         return this;
     }
 
@@ -146,7 +142,7 @@ public class VkBindTransformFeedbackBuffer2InfoEXT extends Struct<VkBindTransfor
 
     /** Returns a new {@code VkBindTransformFeedbackBuffer2InfoEXT} instance allocated with {@link BufferUtils}. */
     public static VkBindTransformFeedbackBuffer2InfoEXT create() {
-        ByteBuffer container = BufferUtils.createByteBuffer(SIZEOF);
+        var container = BufferUtils.createByteBuffer(SIZEOF);
         return new VkBindTransformFeedbackBuffer2InfoEXT(memAddress(container), container);
     }
 
@@ -184,7 +180,7 @@ public class VkBindTransformFeedbackBuffer2InfoEXT extends Struct<VkBindTransfor
      * @param capacity the buffer capacity
      */
     public static VkBindTransformFeedbackBuffer2InfoEXT.Buffer create(int capacity) {
-        ByteBuffer container = __create(capacity, SIZEOF);
+        var container = __create(capacity, SIZEOF);
         return new Buffer(memAddress(container), container, -1, 0, capacity, capacity);
     }
 
@@ -243,13 +239,13 @@ public class VkBindTransformFeedbackBuffer2InfoEXT extends Struct<VkBindTransfor
 
     // -----------------------------------
 
-    /** Unsafe version of {@link #sType}. */
+    /** Unsafe version of {@link #sType() sType}. */
     public static int nsType(long struct) { return memGetInt(struct + VkBindTransformFeedbackBuffer2InfoEXT.STYPE); }
-    /** Unsafe version of {@link #pNext}. */
+    /** Unsafe version of {@link #pNext() pNext}. */
     public static long npNext(long struct) { return memGetAddress(struct + VkBindTransformFeedbackBuffer2InfoEXT.PNEXT); }
-    /** Unsafe version of {@link #addressRange}. */
+    /** Unsafe version of {@link #addressRange() addressRange}. */
     public static VkDeviceAddressRangeKHR naddressRange(long struct) { return VkDeviceAddressRangeKHR.create(struct + VkBindTransformFeedbackBuffer2InfoEXT.ADDRESSRANGE); }
-    /** Unsafe version of {@link #addressFlags}. */
+    /** Unsafe version of {@link #addressFlags() addressFlags}. */
     public static int naddressFlags(long struct) { return memGetInt(struct + VkBindTransformFeedbackBuffer2InfoEXT.ADDRESSFLAGS); }
 
     /** Unsafe version of {@link #sType(int) sType}. */
@@ -305,16 +301,13 @@ public class VkBindTransformFeedbackBuffer2InfoEXT extends Struct<VkBindTransfor
         }
 
         /** @return the value of the {@code sType} field. */
-        @NativeType("VkStructureType")
-        public int sType() { return VkBindTransformFeedbackBuffer2InfoEXT.nsType(address()); }
+        public @NativeType("VkStructureType") int sType() { return VkBindTransformFeedbackBuffer2InfoEXT.nsType(address()); }
         /** @return the value of the {@code pNext} field. */
-        @NativeType("void const *")
-        public long pNext() { return VkBindTransformFeedbackBuffer2InfoEXT.npNext(address()); }
+        public @NativeType("void const *") long pNext() { return VkBindTransformFeedbackBuffer2InfoEXT.npNext(address()); }
         /** @return a {@link VkDeviceAddressRangeKHR} view of the {@code addressRange} field. */
         public VkDeviceAddressRangeKHR addressRange() { return VkBindTransformFeedbackBuffer2InfoEXT.naddressRange(address()); }
         /** @return the value of the {@code addressFlags} field. */
-        @NativeType("VkAddressCommandFlagsKHR")
-        public int addressFlags() { return VkBindTransformFeedbackBuffer2InfoEXT.naddressFlags(address()); }
+        public @NativeType("VkAddressCommandFlagsKHR") int addressFlags() { return VkBindTransformFeedbackBuffer2InfoEXT.naddressFlags(address()); }
 
         /** Sets the specified value to the {@code sType} field. */
         public VkBindTransformFeedbackBuffer2InfoEXT.Buffer sType(@NativeType("VkStructureType") int value) { VkBindTransformFeedbackBuffer2InfoEXT.nsType(address(), value); return this; }

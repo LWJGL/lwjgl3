@@ -13,7 +13,6 @@ import org.lwjgl.*;
 import org.lwjgl.system.*;
 
 import static org.lwjgl.system.MemoryUtil.*;
-import static org.lwjgl.system.MemoryStack.*;
 
 /**
  * <pre>{@code
@@ -47,7 +46,7 @@ public class spng_ihdr extends Struct<spng_ihdr> implements NativeResource {
         INTERLACE_METHOD;
 
     static {
-        Layout layout = __struct(
+        var layout = __struct(
             __member(4),
             __member(4),
             __member(1),
@@ -85,33 +84,27 @@ public class spng_ihdr extends Struct<spng_ihdr> implements NativeResource {
      * <p>The created instance holds a strong reference to the container object.</p>
      */
     public spng_ihdr(ByteBuffer container) {
-        super(memAddress(container), __checkContainer(container, SIZEOF));
+        __checkContainer(container, SIZEOF);
+        super(memAddress(container), container);
     }
 
     @Override
     public int sizeof() { return SIZEOF; }
 
     /** @return the value of the {@code width} field. */
-    @NativeType("uint32_t")
-    public int width() { return nwidth(address()); }
+    public @NativeType("uint32_t") int width() { return nwidth(address()); }
     /** @return the value of the {@code height} field. */
-    @NativeType("uint32_t")
-    public int height() { return nheight(address()); }
+    public @NativeType("uint32_t") int height() { return nheight(address()); }
     /** @return the value of the {@code bit_depth} field. */
-    @NativeType("uint8_t")
-    public byte bit_depth() { return nbit_depth(address()); }
+    public @NativeType("uint8_t") byte bit_depth() { return nbit_depth(address()); }
     /** @return the value of the {@code color_type} field. */
-    @NativeType("uint8_t")
-    public byte color_type() { return ncolor_type(address()); }
+    public @NativeType("uint8_t") byte color_type() { return ncolor_type(address()); }
     /** @return the value of the {@code compression_method} field. */
-    @NativeType("uint8_t")
-    public byte compression_method() { return ncompression_method(address()); }
+    public @NativeType("uint8_t") byte compression_method() { return ncompression_method(address()); }
     /** @return the value of the {@code filter_method} field. */
-    @NativeType("uint8_t")
-    public byte filter_method() { return nfilter_method(address()); }
+    public @NativeType("uint8_t") byte filter_method() { return nfilter_method(address()); }
     /** @return the value of the {@code interlace_method} field. */
-    @NativeType("uint8_t")
-    public byte interlace_method() { return ninterlace_method(address()); }
+    public @NativeType("uint8_t") byte interlace_method() { return ninterlace_method(address()); }
 
     /** Sets the specified value to the {@code width} field. */
     public spng_ihdr width(@NativeType("uint32_t") int value) { nwidth(address(), value); return this; }
@@ -145,7 +138,6 @@ public class spng_ihdr extends Struct<spng_ihdr> implements NativeResource {
         compression_method(compression_method);
         filter_method(filter_method);
         interlace_method(interlace_method);
-
         return this;
     }
 
@@ -175,7 +167,7 @@ public class spng_ihdr extends Struct<spng_ihdr> implements NativeResource {
 
     /** Returns a new {@code spng_ihdr} instance allocated with {@link BufferUtils}. */
     public static spng_ihdr create() {
-        ByteBuffer container = BufferUtils.createByteBuffer(SIZEOF);
+        var container = BufferUtils.createByteBuffer(SIZEOF);
         return new spng_ihdr(memAddress(container), container);
     }
 
@@ -213,7 +205,7 @@ public class spng_ihdr extends Struct<spng_ihdr> implements NativeResource {
      * @param capacity the buffer capacity
      */
     public static spng_ihdr.Buffer create(int capacity) {
-        ByteBuffer container = __create(capacity, SIZEOF);
+        var container = __create(capacity, SIZEOF);
         return new Buffer(memAddress(container), container, -1, 0, capacity, capacity);
     }
 
@@ -272,19 +264,19 @@ public class spng_ihdr extends Struct<spng_ihdr> implements NativeResource {
 
     // -----------------------------------
 
-    /** Unsafe version of {@link #width}. */
+    /** Unsafe version of {@link #width() width}. */
     public static int nwidth(long struct) { return memGetInt(struct + spng_ihdr.WIDTH); }
-    /** Unsafe version of {@link #height}. */
+    /** Unsafe version of {@link #height() height}. */
     public static int nheight(long struct) { return memGetInt(struct + spng_ihdr.HEIGHT); }
-    /** Unsafe version of {@link #bit_depth}. */
+    /** Unsafe version of {@link #bit_depth() bit_depth}. */
     public static byte nbit_depth(long struct) { return memGetByte(struct + spng_ihdr.BIT_DEPTH); }
-    /** Unsafe version of {@link #color_type}. */
+    /** Unsafe version of {@link #color_type() color_type}. */
     public static byte ncolor_type(long struct) { return memGetByte(struct + spng_ihdr.COLOR_TYPE); }
-    /** Unsafe version of {@link #compression_method}. */
+    /** Unsafe version of {@link #compression_method() compression_method}. */
     public static byte ncompression_method(long struct) { return memGetByte(struct + spng_ihdr.COMPRESSION_METHOD); }
-    /** Unsafe version of {@link #filter_method}. */
+    /** Unsafe version of {@link #filter_method() filter_method}. */
     public static byte nfilter_method(long struct) { return memGetByte(struct + spng_ihdr.FILTER_METHOD); }
-    /** Unsafe version of {@link #interlace_method}. */
+    /** Unsafe version of {@link #interlace_method() interlace_method}. */
     public static byte ninterlace_method(long struct) { return memGetByte(struct + spng_ihdr.INTERLACE_METHOD); }
 
     /** Unsafe version of {@link #width(int) width}. */
@@ -346,26 +338,19 @@ public class spng_ihdr extends Struct<spng_ihdr> implements NativeResource {
         }
 
         /** @return the value of the {@code width} field. */
-        @NativeType("uint32_t")
-        public int width() { return spng_ihdr.nwidth(address()); }
+        public @NativeType("uint32_t") int width() { return spng_ihdr.nwidth(address()); }
         /** @return the value of the {@code height} field. */
-        @NativeType("uint32_t")
-        public int height() { return spng_ihdr.nheight(address()); }
+        public @NativeType("uint32_t") int height() { return spng_ihdr.nheight(address()); }
         /** @return the value of the {@code bit_depth} field. */
-        @NativeType("uint8_t")
-        public byte bit_depth() { return spng_ihdr.nbit_depth(address()); }
+        public @NativeType("uint8_t") byte bit_depth() { return spng_ihdr.nbit_depth(address()); }
         /** @return the value of the {@code color_type} field. */
-        @NativeType("uint8_t")
-        public byte color_type() { return spng_ihdr.ncolor_type(address()); }
+        public @NativeType("uint8_t") byte color_type() { return spng_ihdr.ncolor_type(address()); }
         /** @return the value of the {@code compression_method} field. */
-        @NativeType("uint8_t")
-        public byte compression_method() { return spng_ihdr.ncompression_method(address()); }
+        public @NativeType("uint8_t") byte compression_method() { return spng_ihdr.ncompression_method(address()); }
         /** @return the value of the {@code filter_method} field. */
-        @NativeType("uint8_t")
-        public byte filter_method() { return spng_ihdr.nfilter_method(address()); }
+        public @NativeType("uint8_t") byte filter_method() { return spng_ihdr.nfilter_method(address()); }
         /** @return the value of the {@code interlace_method} field. */
-        @NativeType("uint8_t")
-        public byte interlace_method() { return spng_ihdr.ninterlace_method(address()); }
+        public @NativeType("uint8_t") byte interlace_method() { return spng_ihdr.ninterlace_method(address()); }
 
         /** Sets the specified value to the {@code width} field. */
         public spng_ihdr.Buffer width(@NativeType("uint32_t") int value) { spng_ihdr.nwidth(address(), value); return this; }

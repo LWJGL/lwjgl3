@@ -41,7 +41,7 @@ public class NkPopupBuffer extends Struct<NkPopupBuffer> {
         ACTIVE;
 
     static {
-        Layout layout = __struct(
+        var layout = __struct(
             __member(POINTER_SIZE),
             __member(POINTER_SIZE),
             __member(POINTER_SIZE),
@@ -75,27 +75,23 @@ public class NkPopupBuffer extends Struct<NkPopupBuffer> {
      * <p>The created instance holds a strong reference to the container object.</p>
      */
     public NkPopupBuffer(ByteBuffer container) {
-        super(memAddress(container), __checkContainer(container, SIZEOF));
+        __checkContainer(container, SIZEOF);
+        super(memAddress(container), container);
     }
 
     @Override
     public int sizeof() { return SIZEOF; }
 
     /** @return the value of the {@code begin} field. */
-    @NativeType("nk_size")
-    public long begin() { return nbegin(address()); }
+    public @NativeType("nk_size") long begin() { return nbegin(address()); }
     /** @return the value of the {@code parent} field. */
-    @NativeType("nk_size")
-    public long parent() { return nparent(address()); }
+    public @NativeType("nk_size") long parent() { return nparent(address()); }
     /** @return the value of the {@code last} field. */
-    @NativeType("nk_size")
-    public long last() { return nlast(address()); }
+    public @NativeType("nk_size") long last() { return nlast(address()); }
     /** @return the value of the {@code end} field. */
-    @NativeType("nk_size")
-    public long end() { return nend(address()); }
+    public @NativeType("nk_size") long end() { return nend(address()); }
     /** @return the value of the {@code active} field. */
-    @NativeType("nk_bool")
-    public boolean active() { return nactive(address()); }
+    public @NativeType("nk_bool") boolean active() { return nactive(address()); }
 
     // -----------------------------------
 
@@ -126,15 +122,15 @@ public class NkPopupBuffer extends Struct<NkPopupBuffer> {
 
     // -----------------------------------
 
-    /** Unsafe version of {@link #begin}. */
+    /** Unsafe version of {@link #begin() begin}. */
     public static long nbegin(long struct) { return memGetAddress(struct + NkPopupBuffer.BEGIN); }
-    /** Unsafe version of {@link #parent}. */
+    /** Unsafe version of {@link #parent() parent}. */
     public static long nparent(long struct) { return memGetAddress(struct + NkPopupBuffer.PARENT); }
-    /** Unsafe version of {@link #last}. */
+    /** Unsafe version of {@link #last() last}. */
     public static long nlast(long struct) { return memGetAddress(struct + NkPopupBuffer.LAST); }
-    /** Unsafe version of {@link #end}. */
+    /** Unsafe version of {@link #end() end}. */
     public static long nend(long struct) { return memGetAddress(struct + NkPopupBuffer.END); }
-    /** Unsafe version of {@link #active}. */
+    /** Unsafe version of {@link #active() active}. */
     public static boolean nactive(long struct) { return memGetByte(struct + NkPopupBuffer.ACTIVE) != 0; }
 
     // -----------------------------------
@@ -181,20 +177,15 @@ public class NkPopupBuffer extends Struct<NkPopupBuffer> {
         }
 
         /** @return the value of the {@code begin} field. */
-        @NativeType("nk_size")
-        public long begin() { return NkPopupBuffer.nbegin(address()); }
+        public @NativeType("nk_size") long begin() { return NkPopupBuffer.nbegin(address()); }
         /** @return the value of the {@code parent} field. */
-        @NativeType("nk_size")
-        public long parent() { return NkPopupBuffer.nparent(address()); }
+        public @NativeType("nk_size") long parent() { return NkPopupBuffer.nparent(address()); }
         /** @return the value of the {@code last} field. */
-        @NativeType("nk_size")
-        public long last() { return NkPopupBuffer.nlast(address()); }
+        public @NativeType("nk_size") long last() { return NkPopupBuffer.nlast(address()); }
         /** @return the value of the {@code end} field. */
-        @NativeType("nk_size")
-        public long end() { return NkPopupBuffer.nend(address()); }
+        public @NativeType("nk_size") long end() { return NkPopupBuffer.nend(address()); }
         /** @return the value of the {@code active} field. */
-        @NativeType("nk_bool")
-        public boolean active() { return NkPopupBuffer.nactive(address()); }
+        public @NativeType("nk_bool") boolean active() { return NkPopupBuffer.nactive(address()); }
 
     }
 

@@ -22,7 +22,7 @@ import static org.lwjgl.system.MemoryUtil.*;
  * }</code></pre>
  */
 @NativeType("struct nk_config_stack_user_font_element")
-class NkConfigStackUserFontElement extends Struct<NkConfigStackUserFontElement> {
+public class NkConfigStackUserFontElement extends Struct<NkConfigStackUserFontElement> {
 
     /** The struct size in bytes. */
     public static final int SIZEOF;
@@ -36,7 +36,7 @@ class NkConfigStackUserFontElement extends Struct<NkConfigStackUserFontElement> 
         OLD_VALUE;
 
     static {
-        Layout layout = __struct(
+        var layout = __struct(
             __member(POINTER_SIZE),
             __member(POINTER_SIZE)
         );
@@ -63,19 +63,18 @@ class NkConfigStackUserFontElement extends Struct<NkConfigStackUserFontElement> 
      *
      * <p>The created instance holds a strong reference to the container object.</p>
      */
-    NkConfigStackUserFontElement(ByteBuffer container) {
-        super(memAddress(container), __checkContainer(container, SIZEOF));
+    public NkConfigStackUserFontElement(ByteBuffer container) {
+        __checkContainer(container, SIZEOF);
+        super(memAddress(container), container);
     }
 
     @Override
     public int sizeof() { return SIZEOF; }
 
     /** @return a {@link PointerBuffer} view of the data pointed to by the {@code pValues} field. */
-    @NativeType("struct nk_user_font **")
-    public PointerBuffer pValues(int capacity) { return npValues(address(), capacity); }
+    public @NativeType("struct nk_user_font **") PointerBuffer pValues(int capacity) { return npValues(address(), capacity); }
     /** @return a {@link NkUserFont} view of the struct pointed to by the {@code old_value} field. */
-    @NativeType("struct nk_user_font *")
-    public NkUserFont old_value() { return nold_value(address()); }
+    public @NativeType("struct nk_user_font *") NkUserFont old_value() { return nold_value(address()); }
 
     // -----------------------------------
 
@@ -108,7 +107,7 @@ class NkConfigStackUserFontElement extends Struct<NkConfigStackUserFontElement> 
 
     /** Unsafe version of {@link #pValues(int) pValues}. */
     public static PointerBuffer npValues(long struct, int capacity) { return memPointerBuffer(memGetAddress(struct + NkConfigStackUserFontElement.PVALUES), capacity); }
-    /** Unsafe version of {@link #old_value}. */
+    /** Unsafe version of {@link #old_value() old_value}. */
     public static NkUserFont nold_value(long struct) { return NkUserFont.create(memGetAddress(struct + NkConfigStackUserFontElement.OLD_VALUE)); }
 
     // -----------------------------------
@@ -155,11 +154,9 @@ class NkConfigStackUserFontElement extends Struct<NkConfigStackUserFontElement> 
         }
 
         /** @return a {@link PointerBuffer} view of the data pointed to by the {@code pValues} field. */
-        @NativeType("struct nk_user_font **")
-        public PointerBuffer pValues(int capacity) { return NkConfigStackUserFontElement.npValues(address(), capacity); }
+        public @NativeType("struct nk_user_font **") PointerBuffer pValues(int capacity) { return NkConfigStackUserFontElement.npValues(address(), capacity); }
         /** @return a {@link NkUserFont} view of the struct pointed to by the {@code old_value} field. */
-        @NativeType("struct nk_user_font *")
-        public NkUserFont old_value() { return NkConfigStackUserFontElement.nold_value(address()); }
+        public @NativeType("struct nk_user_font *") NkUserFont old_value() { return NkConfigStackUserFontElement.nold_value(address()); }
 
     }
 

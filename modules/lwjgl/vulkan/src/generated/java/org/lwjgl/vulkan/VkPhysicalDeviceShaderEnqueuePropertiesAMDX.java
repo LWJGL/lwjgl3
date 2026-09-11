@@ -14,7 +14,6 @@ import org.lwjgl.system.*;
 
 import static org.lwjgl.system.Checks.*;
 import static org.lwjgl.system.MemoryUtil.*;
-import static org.lwjgl.system.MemoryStack.*;
 
 /**
  * <pre>{@code
@@ -51,7 +50,7 @@ public class VkPhysicalDeviceShaderEnqueuePropertiesAMDX extends Struct<VkPhysic
         MAXEXECUTIONGRAPHWORKGROUPS;
 
     static {
-        Layout layout = __struct(
+        var layout = __struct(
             __member(4),
             __member(POINTER_SIZE),
             __member(4),
@@ -93,42 +92,33 @@ public class VkPhysicalDeviceShaderEnqueuePropertiesAMDX extends Struct<VkPhysic
      * <p>The created instance holds a strong reference to the container object.</p>
      */
     public VkPhysicalDeviceShaderEnqueuePropertiesAMDX(ByteBuffer container) {
-        super(memAddress(container), __checkContainer(container, SIZEOF));
+        __checkContainer(container, SIZEOF);
+        super(memAddress(container), container);
     }
 
     @Override
     public int sizeof() { return SIZEOF; }
 
     /** @return the value of the {@code sType} field. */
-    @NativeType("VkStructureType")
-    public int sType() { return nsType(address()); }
+    public @NativeType("VkStructureType") int sType() { return nsType(address()); }
     /** @return the value of the {@code pNext} field. */
-    @NativeType("void *")
-    public long pNext() { return npNext(address()); }
+    public @NativeType("void *") long pNext() { return npNext(address()); }
     /** @return the value of the {@code maxExecutionGraphDepth} field. */
-    @NativeType("uint32_t")
-    public int maxExecutionGraphDepth() { return nmaxExecutionGraphDepth(address()); }
+    public @NativeType("uint32_t") int maxExecutionGraphDepth() { return nmaxExecutionGraphDepth(address()); }
     /** @return the value of the {@code maxExecutionGraphShaderOutputNodes} field. */
-    @NativeType("uint32_t")
-    public int maxExecutionGraphShaderOutputNodes() { return nmaxExecutionGraphShaderOutputNodes(address()); }
+    public @NativeType("uint32_t") int maxExecutionGraphShaderOutputNodes() { return nmaxExecutionGraphShaderOutputNodes(address()); }
     /** @return the value of the {@code maxExecutionGraphShaderPayloadSize} field. */
-    @NativeType("uint32_t")
-    public int maxExecutionGraphShaderPayloadSize() { return nmaxExecutionGraphShaderPayloadSize(address()); }
+    public @NativeType("uint32_t") int maxExecutionGraphShaderPayloadSize() { return nmaxExecutionGraphShaderPayloadSize(address()); }
     /** @return the value of the {@code maxExecutionGraphShaderPayloadCount} field. */
-    @NativeType("uint32_t")
-    public int maxExecutionGraphShaderPayloadCount() { return nmaxExecutionGraphShaderPayloadCount(address()); }
+    public @NativeType("uint32_t") int maxExecutionGraphShaderPayloadCount() { return nmaxExecutionGraphShaderPayloadCount(address()); }
     /** @return the value of the {@code executionGraphDispatchAddressAlignment} field. */
-    @NativeType("uint32_t")
-    public int executionGraphDispatchAddressAlignment() { return nexecutionGraphDispatchAddressAlignment(address()); }
+    public @NativeType("uint32_t") int executionGraphDispatchAddressAlignment() { return nexecutionGraphDispatchAddressAlignment(address()); }
     /** @return a {@link IntBuffer} view of the {@code maxExecutionGraphWorkgroupCount} field. */
-    @NativeType("uint32_t[3]")
-    public IntBuffer maxExecutionGraphWorkgroupCount() { return nmaxExecutionGraphWorkgroupCount(address()); }
+    public @NativeType("uint32_t[3]") IntBuffer maxExecutionGraphWorkgroupCount() { return nmaxExecutionGraphWorkgroupCount(address()); }
     /** @return the value at the specified index of the {@code maxExecutionGraphWorkgroupCount} field. */
-    @NativeType("uint32_t")
-    public int maxExecutionGraphWorkgroupCount(int index) { return nmaxExecutionGraphWorkgroupCount(address(), index); }
+    public @NativeType("uint32_t") int maxExecutionGraphWorkgroupCount(int index) { return nmaxExecutionGraphWorkgroupCount(address(), index); }
     /** @return the value of the {@code maxExecutionGraphWorkgroups} field. */
-    @NativeType("uint32_t")
-    public int maxExecutionGraphWorkgroups() { return nmaxExecutionGraphWorkgroups(address()); }
+    public @NativeType("uint32_t") int maxExecutionGraphWorkgroups() { return nmaxExecutionGraphWorkgroups(address()); }
 
     /** Sets the specified value to the {@code sType} field. */
     public VkPhysicalDeviceShaderEnqueuePropertiesAMDX sType(@NativeType("VkStructureType") int value) { nsType(address(), value); return this; }
@@ -144,7 +134,6 @@ public class VkPhysicalDeviceShaderEnqueuePropertiesAMDX extends Struct<VkPhysic
     ) {
         sType(sType);
         pNext(pNext);
-
         return this;
     }
 
@@ -174,7 +163,7 @@ public class VkPhysicalDeviceShaderEnqueuePropertiesAMDX extends Struct<VkPhysic
 
     /** Returns a new {@code VkPhysicalDeviceShaderEnqueuePropertiesAMDX} instance allocated with {@link BufferUtils}. */
     public static VkPhysicalDeviceShaderEnqueuePropertiesAMDX create() {
-        ByteBuffer container = BufferUtils.createByteBuffer(SIZEOF);
+        var container = BufferUtils.createByteBuffer(SIZEOF);
         return new VkPhysicalDeviceShaderEnqueuePropertiesAMDX(memAddress(container), container);
     }
 
@@ -212,7 +201,7 @@ public class VkPhysicalDeviceShaderEnqueuePropertiesAMDX extends Struct<VkPhysic
      * @param capacity the buffer capacity
      */
     public static VkPhysicalDeviceShaderEnqueuePropertiesAMDX.Buffer create(int capacity) {
-        ByteBuffer container = __create(capacity, SIZEOF);
+        var container = __create(capacity, SIZEOF);
         return new Buffer(memAddress(container), container, -1, 0, capacity, capacity);
     }
 
@@ -271,27 +260,25 @@ public class VkPhysicalDeviceShaderEnqueuePropertiesAMDX extends Struct<VkPhysic
 
     // -----------------------------------
 
-    /** Unsafe version of {@link #sType}. */
+    /** Unsafe version of {@link #sType() sType}. */
     public static int nsType(long struct) { return memGetInt(struct + VkPhysicalDeviceShaderEnqueuePropertiesAMDX.STYPE); }
-    /** Unsafe version of {@link #pNext}. */
+    /** Unsafe version of {@link #pNext() pNext}. */
     public static long npNext(long struct) { return memGetAddress(struct + VkPhysicalDeviceShaderEnqueuePropertiesAMDX.PNEXT); }
-    /** Unsafe version of {@link #maxExecutionGraphDepth}. */
+    /** Unsafe version of {@link #maxExecutionGraphDepth() maxExecutionGraphDepth}. */
     public static int nmaxExecutionGraphDepth(long struct) { return memGetInt(struct + VkPhysicalDeviceShaderEnqueuePropertiesAMDX.MAXEXECUTIONGRAPHDEPTH); }
-    /** Unsafe version of {@link #maxExecutionGraphShaderOutputNodes}. */
+    /** Unsafe version of {@link #maxExecutionGraphShaderOutputNodes() maxExecutionGraphShaderOutputNodes}. */
     public static int nmaxExecutionGraphShaderOutputNodes(long struct) { return memGetInt(struct + VkPhysicalDeviceShaderEnqueuePropertiesAMDX.MAXEXECUTIONGRAPHSHADEROUTPUTNODES); }
-    /** Unsafe version of {@link #maxExecutionGraphShaderPayloadSize}. */
+    /** Unsafe version of {@link #maxExecutionGraphShaderPayloadSize() maxExecutionGraphShaderPayloadSize}. */
     public static int nmaxExecutionGraphShaderPayloadSize(long struct) { return memGetInt(struct + VkPhysicalDeviceShaderEnqueuePropertiesAMDX.MAXEXECUTIONGRAPHSHADERPAYLOADSIZE); }
-    /** Unsafe version of {@link #maxExecutionGraphShaderPayloadCount}. */
+    /** Unsafe version of {@link #maxExecutionGraphShaderPayloadCount() maxExecutionGraphShaderPayloadCount}. */
     public static int nmaxExecutionGraphShaderPayloadCount(long struct) { return memGetInt(struct + VkPhysicalDeviceShaderEnqueuePropertiesAMDX.MAXEXECUTIONGRAPHSHADERPAYLOADCOUNT); }
-    /** Unsafe version of {@link #executionGraphDispatchAddressAlignment}. */
+    /** Unsafe version of {@link #executionGraphDispatchAddressAlignment() executionGraphDispatchAddressAlignment}. */
     public static int nexecutionGraphDispatchAddressAlignment(long struct) { return memGetInt(struct + VkPhysicalDeviceShaderEnqueuePropertiesAMDX.EXECUTIONGRAPHDISPATCHADDRESSALIGNMENT); }
-    /** Unsafe version of {@link #maxExecutionGraphWorkgroupCount}. */
+    /** Unsafe version of {@link #maxExecutionGraphWorkgroupCount() maxExecutionGraphWorkgroupCount}. */
     public static IntBuffer nmaxExecutionGraphWorkgroupCount(long struct) { return memIntBuffer(struct + VkPhysicalDeviceShaderEnqueuePropertiesAMDX.MAXEXECUTIONGRAPHWORKGROUPCOUNT, 3); }
     /** Unsafe version of {@link #maxExecutionGraphWorkgroupCount(int) maxExecutionGraphWorkgroupCount}. */
-    public static int nmaxExecutionGraphWorkgroupCount(long struct, int index) {
-        return memGetInt(struct + VkPhysicalDeviceShaderEnqueuePropertiesAMDX.MAXEXECUTIONGRAPHWORKGROUPCOUNT + check(index, 3) * 4);
-    }
-    /** Unsafe version of {@link #maxExecutionGraphWorkgroups}. */
+    public static int nmaxExecutionGraphWorkgroupCount(long struct, int index) { return memGetInt(struct + VkPhysicalDeviceShaderEnqueuePropertiesAMDX.MAXEXECUTIONGRAPHWORKGROUPCOUNT + check(index, 3) * 4); }
+    /** Unsafe version of {@link #maxExecutionGraphWorkgroups() maxExecutionGraphWorkgroups}. */
     public static int nmaxExecutionGraphWorkgroups(long struct) { return memGetInt(struct + VkPhysicalDeviceShaderEnqueuePropertiesAMDX.MAXEXECUTIONGRAPHWORKGROUPS); }
 
     /** Unsafe version of {@link #sType(int) sType}. */
@@ -343,35 +330,25 @@ public class VkPhysicalDeviceShaderEnqueuePropertiesAMDX extends Struct<VkPhysic
         }
 
         /** @return the value of the {@code sType} field. */
-        @NativeType("VkStructureType")
-        public int sType() { return VkPhysicalDeviceShaderEnqueuePropertiesAMDX.nsType(address()); }
+        public @NativeType("VkStructureType") int sType() { return VkPhysicalDeviceShaderEnqueuePropertiesAMDX.nsType(address()); }
         /** @return the value of the {@code pNext} field. */
-        @NativeType("void *")
-        public long pNext() { return VkPhysicalDeviceShaderEnqueuePropertiesAMDX.npNext(address()); }
+        public @NativeType("void *") long pNext() { return VkPhysicalDeviceShaderEnqueuePropertiesAMDX.npNext(address()); }
         /** @return the value of the {@code maxExecutionGraphDepth} field. */
-        @NativeType("uint32_t")
-        public int maxExecutionGraphDepth() { return VkPhysicalDeviceShaderEnqueuePropertiesAMDX.nmaxExecutionGraphDepth(address()); }
+        public @NativeType("uint32_t") int maxExecutionGraphDepth() { return VkPhysicalDeviceShaderEnqueuePropertiesAMDX.nmaxExecutionGraphDepth(address()); }
         /** @return the value of the {@code maxExecutionGraphShaderOutputNodes} field. */
-        @NativeType("uint32_t")
-        public int maxExecutionGraphShaderOutputNodes() { return VkPhysicalDeviceShaderEnqueuePropertiesAMDX.nmaxExecutionGraphShaderOutputNodes(address()); }
+        public @NativeType("uint32_t") int maxExecutionGraphShaderOutputNodes() { return VkPhysicalDeviceShaderEnqueuePropertiesAMDX.nmaxExecutionGraphShaderOutputNodes(address()); }
         /** @return the value of the {@code maxExecutionGraphShaderPayloadSize} field. */
-        @NativeType("uint32_t")
-        public int maxExecutionGraphShaderPayloadSize() { return VkPhysicalDeviceShaderEnqueuePropertiesAMDX.nmaxExecutionGraphShaderPayloadSize(address()); }
+        public @NativeType("uint32_t") int maxExecutionGraphShaderPayloadSize() { return VkPhysicalDeviceShaderEnqueuePropertiesAMDX.nmaxExecutionGraphShaderPayloadSize(address()); }
         /** @return the value of the {@code maxExecutionGraphShaderPayloadCount} field. */
-        @NativeType("uint32_t")
-        public int maxExecutionGraphShaderPayloadCount() { return VkPhysicalDeviceShaderEnqueuePropertiesAMDX.nmaxExecutionGraphShaderPayloadCount(address()); }
+        public @NativeType("uint32_t") int maxExecutionGraphShaderPayloadCount() { return VkPhysicalDeviceShaderEnqueuePropertiesAMDX.nmaxExecutionGraphShaderPayloadCount(address()); }
         /** @return the value of the {@code executionGraphDispatchAddressAlignment} field. */
-        @NativeType("uint32_t")
-        public int executionGraphDispatchAddressAlignment() { return VkPhysicalDeviceShaderEnqueuePropertiesAMDX.nexecutionGraphDispatchAddressAlignment(address()); }
+        public @NativeType("uint32_t") int executionGraphDispatchAddressAlignment() { return VkPhysicalDeviceShaderEnqueuePropertiesAMDX.nexecutionGraphDispatchAddressAlignment(address()); }
         /** @return a {@link IntBuffer} view of the {@code maxExecutionGraphWorkgroupCount} field. */
-        @NativeType("uint32_t[3]")
-        public IntBuffer maxExecutionGraphWorkgroupCount() { return VkPhysicalDeviceShaderEnqueuePropertiesAMDX.nmaxExecutionGraphWorkgroupCount(address()); }
+        public @NativeType("uint32_t[3]") IntBuffer maxExecutionGraphWorkgroupCount() { return VkPhysicalDeviceShaderEnqueuePropertiesAMDX.nmaxExecutionGraphWorkgroupCount(address()); }
         /** @return the value at the specified index of the {@code maxExecutionGraphWorkgroupCount} field. */
-        @NativeType("uint32_t")
-        public int maxExecutionGraphWorkgroupCount(int index) { return VkPhysicalDeviceShaderEnqueuePropertiesAMDX.nmaxExecutionGraphWorkgroupCount(address(), index); }
+        public @NativeType("uint32_t") int maxExecutionGraphWorkgroupCount(int index) { return VkPhysicalDeviceShaderEnqueuePropertiesAMDX.nmaxExecutionGraphWorkgroupCount(address(), index); }
         /** @return the value of the {@code maxExecutionGraphWorkgroups} field. */
-        @NativeType("uint32_t")
-        public int maxExecutionGraphWorkgroups() { return VkPhysicalDeviceShaderEnqueuePropertiesAMDX.nmaxExecutionGraphWorkgroups(address()); }
+        public @NativeType("uint32_t") int maxExecutionGraphWorkgroups() { return VkPhysicalDeviceShaderEnqueuePropertiesAMDX.nmaxExecutionGraphWorkgroups(address()); }
 
         /** Sets the specified value to the {@code sType} field. */
         public VkPhysicalDeviceShaderEnqueuePropertiesAMDX.Buffer sType(@NativeType("VkStructureType") int value) { VkPhysicalDeviceShaderEnqueuePropertiesAMDX.nsType(address(), value); return this; }

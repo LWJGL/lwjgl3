@@ -6,12 +6,12 @@
 #include "common_tools.h"
 #include "opengl.h"
 
-typedef void (APIENTRY *glClampColorARBPROC) (jint, jint);
+typedef void (*glClampColorARBPROC) (jint, jint);
 
 EXTERN_C_ENTER
 
 JNIEXPORT void JNICALL Java_org_lwjgl_opengl_ARBColorBufferFloat_glClampColorARB(JNIEnv *__env, jclass clazz, jint target, jint clamp) {
-    glClampColorARBPROC glClampColorARB = (glClampColorARBPROC)tlsGetFunction(1165);
+    glClampColorARBPROC glClampColorARB = (glClampColorARBPROC)tlsGetFunction(1169);
     UNUSED_PARAM(clazz)
     glClampColorARB(target, clamp);
 }

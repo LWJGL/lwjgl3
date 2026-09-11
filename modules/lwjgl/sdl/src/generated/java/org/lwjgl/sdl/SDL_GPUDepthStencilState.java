@@ -13,7 +13,6 @@ import org.lwjgl.*;
 import org.lwjgl.system.*;
 
 import static org.lwjgl.system.MemoryUtil.*;
-import static org.lwjgl.system.MemoryStack.*;
 
 /**
  * <pre><code>
@@ -56,7 +55,7 @@ public class SDL_GPUDepthStencilState extends Struct<SDL_GPUDepthStencilState> i
     static {
         SDL_GPUStencilOpState.createSafe(NULL);
 
-        Layout layout = __struct(
+        var layout = __struct(
             __member(4),
             __member(SDL_GPUStencilOpState.SIZEOF, SDL_GPUStencilOpState.ALIGNOF),
             __member(SDL_GPUStencilOpState.SIZEOF, SDL_GPUStencilOpState.ALIGNOF),
@@ -102,34 +101,29 @@ public class SDL_GPUDepthStencilState extends Struct<SDL_GPUDepthStencilState> i
      * <p>The created instance holds a strong reference to the container object.</p>
      */
     public SDL_GPUDepthStencilState(ByteBuffer container) {
-        super(memAddress(container), __checkContainer(container, SIZEOF));
+        __checkContainer(container, SIZEOF);
+        super(memAddress(container), container);
     }
 
     @Override
     public int sizeof() { return SIZEOF; }
 
     /** @return the value of the {@code compare_op} field. */
-    @NativeType("SDL_GPUCompareOp")
-    public int compare_op() { return ncompare_op(address()); }
+    public @NativeType("SDL_GPUCompareOp") int compare_op() { return ncompare_op(address()); }
     /** @return a {@link SDL_GPUStencilOpState} view of the {@code back_stencil_state} field. */
     public SDL_GPUStencilOpState back_stencil_state() { return nback_stencil_state(address()); }
     /** @return a {@link SDL_GPUStencilOpState} view of the {@code front_stencil_state} field. */
     public SDL_GPUStencilOpState front_stencil_state() { return nfront_stencil_state(address()); }
     /** @return the value of the {@code compare_mask} field. */
-    @NativeType("Uint8")
-    public byte compare_mask() { return ncompare_mask(address()); }
+    public @NativeType("Uint8") byte compare_mask() { return ncompare_mask(address()); }
     /** @return the value of the {@code write_mask} field. */
-    @NativeType("Uint8")
-    public byte write_mask() { return nwrite_mask(address()); }
+    public @NativeType("Uint8") byte write_mask() { return nwrite_mask(address()); }
     /** @return the value of the {@code enable_depth_test} field. */
-    @NativeType("bool")
-    public boolean enable_depth_test() { return nenable_depth_test(address()); }
+    public @NativeType("bool") boolean enable_depth_test() { return nenable_depth_test(address()); }
     /** @return the value of the {@code enable_depth_write} field. */
-    @NativeType("bool")
-    public boolean enable_depth_write() { return nenable_depth_write(address()); }
+    public @NativeType("bool") boolean enable_depth_write() { return nenable_depth_write(address()); }
     /** @return the value of the {@code enable_stencil_test} field. */
-    @NativeType("bool")
-    public boolean enable_stencil_test() { return nenable_stencil_test(address()); }
+    public @NativeType("bool") boolean enable_stencil_test() { return nenable_stencil_test(address()); }
 
     /** Sets the specified value to the {@code compare_op} field. */
     public SDL_GPUDepthStencilState compare_op(@NativeType("SDL_GPUCompareOp") int value) { ncompare_op(address(), value); return this; }
@@ -171,7 +165,6 @@ public class SDL_GPUDepthStencilState extends Struct<SDL_GPUDepthStencilState> i
         enable_depth_test(enable_depth_test);
         enable_depth_write(enable_depth_write);
         enable_stencil_test(enable_stencil_test);
-
         return this;
     }
 
@@ -201,7 +194,7 @@ public class SDL_GPUDepthStencilState extends Struct<SDL_GPUDepthStencilState> i
 
     /** Returns a new {@code SDL_GPUDepthStencilState} instance allocated with {@link BufferUtils}. */
     public static SDL_GPUDepthStencilState create() {
-        ByteBuffer container = BufferUtils.createByteBuffer(SIZEOF);
+        var container = BufferUtils.createByteBuffer(SIZEOF);
         return new SDL_GPUDepthStencilState(memAddress(container), container);
     }
 
@@ -239,7 +232,7 @@ public class SDL_GPUDepthStencilState extends Struct<SDL_GPUDepthStencilState> i
      * @param capacity the buffer capacity
      */
     public static SDL_GPUDepthStencilState.Buffer create(int capacity) {
-        ByteBuffer container = __create(capacity, SIZEOF);
+        var container = __create(capacity, SIZEOF);
         return new Buffer(memAddress(container), container, -1, 0, capacity, capacity);
     }
 
@@ -298,21 +291,21 @@ public class SDL_GPUDepthStencilState extends Struct<SDL_GPUDepthStencilState> i
 
     // -----------------------------------
 
-    /** Unsafe version of {@link #compare_op}. */
+    /** Unsafe version of {@link #compare_op() compare_op}. */
     public static int ncompare_op(long struct) { return memGetInt(struct + SDL_GPUDepthStencilState.COMPARE_OP); }
-    /** Unsafe version of {@link #back_stencil_state}. */
+    /** Unsafe version of {@link #back_stencil_state() back_stencil_state}. */
     public static SDL_GPUStencilOpState nback_stencil_state(long struct) { return SDL_GPUStencilOpState.create(struct + SDL_GPUDepthStencilState.BACK_STENCIL_STATE); }
-    /** Unsafe version of {@link #front_stencil_state}. */
+    /** Unsafe version of {@link #front_stencil_state() front_stencil_state}. */
     public static SDL_GPUStencilOpState nfront_stencil_state(long struct) { return SDL_GPUStencilOpState.create(struct + SDL_GPUDepthStencilState.FRONT_STENCIL_STATE); }
-    /** Unsafe version of {@link #compare_mask}. */
+    /** Unsafe version of {@link #compare_mask() compare_mask}. */
     public static byte ncompare_mask(long struct) { return memGetByte(struct + SDL_GPUDepthStencilState.COMPARE_MASK); }
-    /** Unsafe version of {@link #write_mask}. */
+    /** Unsafe version of {@link #write_mask() write_mask}. */
     public static byte nwrite_mask(long struct) { return memGetByte(struct + SDL_GPUDepthStencilState.WRITE_MASK); }
-    /** Unsafe version of {@link #enable_depth_test}. */
+    /** Unsafe version of {@link #enable_depth_test() enable_depth_test}. */
     public static boolean nenable_depth_test(long struct) { return memGetByte(struct + SDL_GPUDepthStencilState.ENABLE_DEPTH_TEST) != 0; }
-    /** Unsafe version of {@link #enable_depth_write}. */
+    /** Unsafe version of {@link #enable_depth_write() enable_depth_write}. */
     public static boolean nenable_depth_write(long struct) { return memGetByte(struct + SDL_GPUDepthStencilState.ENABLE_DEPTH_WRITE) != 0; }
-    /** Unsafe version of {@link #enable_stencil_test}. */
+    /** Unsafe version of {@link #enable_stencil_test() enable_stencil_test}. */
     public static boolean nenable_stencil_test(long struct) { return memGetByte(struct + SDL_GPUDepthStencilState.ENABLE_STENCIL_TEST) != 0; }
     static byte npadding1(long struct) { return memGetByte(struct + SDL_GPUDepthStencilState.PADDING1); }
     static byte npadding2(long struct) { return memGetByte(struct + SDL_GPUDepthStencilState.PADDING2); }
@@ -382,27 +375,21 @@ public class SDL_GPUDepthStencilState extends Struct<SDL_GPUDepthStencilState> i
         }
 
         /** @return the value of the {@code compare_op} field. */
-        @NativeType("SDL_GPUCompareOp")
-        public int compare_op() { return SDL_GPUDepthStencilState.ncompare_op(address()); }
+        public @NativeType("SDL_GPUCompareOp") int compare_op() { return SDL_GPUDepthStencilState.ncompare_op(address()); }
         /** @return a {@link SDL_GPUStencilOpState} view of the {@code back_stencil_state} field. */
         public SDL_GPUStencilOpState back_stencil_state() { return SDL_GPUDepthStencilState.nback_stencil_state(address()); }
         /** @return a {@link SDL_GPUStencilOpState} view of the {@code front_stencil_state} field. */
         public SDL_GPUStencilOpState front_stencil_state() { return SDL_GPUDepthStencilState.nfront_stencil_state(address()); }
         /** @return the value of the {@code compare_mask} field. */
-        @NativeType("Uint8")
-        public byte compare_mask() { return SDL_GPUDepthStencilState.ncompare_mask(address()); }
+        public @NativeType("Uint8") byte compare_mask() { return SDL_GPUDepthStencilState.ncompare_mask(address()); }
         /** @return the value of the {@code write_mask} field. */
-        @NativeType("Uint8")
-        public byte write_mask() { return SDL_GPUDepthStencilState.nwrite_mask(address()); }
+        public @NativeType("Uint8") byte write_mask() { return SDL_GPUDepthStencilState.nwrite_mask(address()); }
         /** @return the value of the {@code enable_depth_test} field. */
-        @NativeType("bool")
-        public boolean enable_depth_test() { return SDL_GPUDepthStencilState.nenable_depth_test(address()); }
+        public @NativeType("bool") boolean enable_depth_test() { return SDL_GPUDepthStencilState.nenable_depth_test(address()); }
         /** @return the value of the {@code enable_depth_write} field. */
-        @NativeType("bool")
-        public boolean enable_depth_write() { return SDL_GPUDepthStencilState.nenable_depth_write(address()); }
+        public @NativeType("bool") boolean enable_depth_write() { return SDL_GPUDepthStencilState.nenable_depth_write(address()); }
         /** @return the value of the {@code enable_stencil_test} field. */
-        @NativeType("bool")
-        public boolean enable_stencil_test() { return SDL_GPUDepthStencilState.nenable_stencil_test(address()); }
+        public @NativeType("bool") boolean enable_stencil_test() { return SDL_GPUDepthStencilState.nenable_stencil_test(address()); }
 
         /** Sets the specified value to the {@code compare_op} field. */
         public SDL_GPUDepthStencilState.Buffer compare_op(@NativeType("SDL_GPUCompareOp") int value) { SDL_GPUDepthStencilState.ncompare_op(address(), value); return this; }

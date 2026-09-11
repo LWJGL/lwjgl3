@@ -13,7 +13,6 @@ import org.lwjgl.*;
 import org.lwjgl.system.*;
 
 import static org.lwjgl.system.MemoryUtil.*;
-import static org.lwjgl.system.MemoryStack.*;
 
 /**
  * <pre><code>
@@ -38,7 +37,7 @@ public class XrCameraImageResolutionAndFrameRateBD extends Struct<XrCameraImageR
     static {
         XrExtent2Di.createSafe(NULL);
 
-        Layout layout = __struct(
+        var layout = __struct(
             __member(XrExtent2Di.SIZEOF, XrExtent2Di.ALIGNOF),
             __member(4)
         );
@@ -66,7 +65,8 @@ public class XrCameraImageResolutionAndFrameRateBD extends Struct<XrCameraImageR
      * <p>The created instance holds a strong reference to the container object.</p>
      */
     public XrCameraImageResolutionAndFrameRateBD(ByteBuffer container) {
-        super(memAddress(container), __checkContainer(container, SIZEOF));
+        __checkContainer(container, SIZEOF);
+        super(memAddress(container), container);
     }
 
     @Override
@@ -75,8 +75,7 @@ public class XrCameraImageResolutionAndFrameRateBD extends Struct<XrCameraImageR
     /** @return a {@link XrExtent2Di} view of the {@code resolution} field. */
     public XrExtent2Di resolution() { return nresolution(address()); }
     /** @return the value of the {@code frameRate} field. */
-    @NativeType("uint32_t")
-    public int frameRate() { return nframeRate(address()); }
+    public @NativeType("uint32_t") int frameRate() { return nframeRate(address()); }
 
     /** Copies the specified {@link XrExtent2Di} to the {@code resolution} field. */
     public XrCameraImageResolutionAndFrameRateBD resolution(XrExtent2Di value) { nresolution(address(), value); return this; }
@@ -92,7 +91,6 @@ public class XrCameraImageResolutionAndFrameRateBD extends Struct<XrCameraImageR
     ) {
         resolution(resolution);
         frameRate(frameRate);
-
         return this;
     }
 
@@ -122,7 +120,7 @@ public class XrCameraImageResolutionAndFrameRateBD extends Struct<XrCameraImageR
 
     /** Returns a new {@code XrCameraImageResolutionAndFrameRateBD} instance allocated with {@link BufferUtils}. */
     public static XrCameraImageResolutionAndFrameRateBD create() {
-        ByteBuffer container = BufferUtils.createByteBuffer(SIZEOF);
+        var container = BufferUtils.createByteBuffer(SIZEOF);
         return new XrCameraImageResolutionAndFrameRateBD(memAddress(container), container);
     }
 
@@ -160,7 +158,7 @@ public class XrCameraImageResolutionAndFrameRateBD extends Struct<XrCameraImageR
      * @param capacity the buffer capacity
      */
     public static XrCameraImageResolutionAndFrameRateBD.Buffer create(int capacity) {
-        ByteBuffer container = __create(capacity, SIZEOF);
+        var container = __create(capacity, SIZEOF);
         return new Buffer(memAddress(container), container, -1, 0, capacity, capacity);
     }
 
@@ -219,9 +217,9 @@ public class XrCameraImageResolutionAndFrameRateBD extends Struct<XrCameraImageR
 
     // -----------------------------------
 
-    /** Unsafe version of {@link #resolution}. */
+    /** Unsafe version of {@link #resolution() resolution}. */
     public static XrExtent2Di nresolution(long struct) { return XrExtent2Di.create(struct + XrCameraImageResolutionAndFrameRateBD.RESOLUTION); }
-    /** Unsafe version of {@link #frameRate}. */
+    /** Unsafe version of {@link #frameRate() frameRate}. */
     public static int nframeRate(long struct) { return memGetInt(struct + XrCameraImageResolutionAndFrameRateBD.FRAMERATE); }
 
     /** Unsafe version of {@link #resolution(XrExtent2Di) resolution}. */
@@ -275,8 +273,7 @@ public class XrCameraImageResolutionAndFrameRateBD extends Struct<XrCameraImageR
         /** @return a {@link XrExtent2Di} view of the {@code resolution} field. */
         public XrExtent2Di resolution() { return XrCameraImageResolutionAndFrameRateBD.nresolution(address()); }
         /** @return the value of the {@code frameRate} field. */
-        @NativeType("uint32_t")
-        public int frameRate() { return XrCameraImageResolutionAndFrameRateBD.nframeRate(address()); }
+        public @NativeType("uint32_t") int frameRate() { return XrCameraImageResolutionAndFrameRateBD.nframeRate(address()); }
 
         /** Copies the specified {@link XrExtent2Di} to the {@code resolution} field. */
         public XrCameraImageResolutionAndFrameRateBD.Buffer resolution(XrExtent2Di value) { XrCameraImageResolutionAndFrameRateBD.nresolution(address(), value); return this; }

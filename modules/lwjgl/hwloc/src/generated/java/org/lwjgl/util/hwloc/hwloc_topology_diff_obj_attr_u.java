@@ -41,7 +41,7 @@ public class hwloc_topology_diff_obj_attr_u extends Struct<hwloc_topology_diff_o
         hwloc_topology_diff_obj_attr_uint64_s.createSafe(NULL);
         hwloc_topology_diff_obj_attr_string_s.createSafe(NULL);
 
-        Layout layout = __union(
+        var layout = __union(
             __member(hwloc_topology_diff_obj_attr_generic_s.SIZEOF, hwloc_topology_diff_obj_attr_generic_s.ALIGNOF),
             __member(hwloc_topology_diff_obj_attr_uint64_s.SIZEOF, hwloc_topology_diff_obj_attr_uint64_s.ALIGNOF),
             __member(hwloc_topology_diff_obj_attr_string_s.SIZEOF, hwloc_topology_diff_obj_attr_string_s.ALIGNOF)
@@ -71,7 +71,8 @@ public class hwloc_topology_diff_obj_attr_u extends Struct<hwloc_topology_diff_o
      * <p>The created instance holds a strong reference to the container object.</p>
      */
     public hwloc_topology_diff_obj_attr_u(ByteBuffer container) {
-        super(memAddress(container), __checkContainer(container, SIZEOF));
+        __checkContainer(container, SIZEOF);
+        super(memAddress(container), container);
     }
 
     @Override
@@ -113,11 +114,11 @@ public class hwloc_topology_diff_obj_attr_u extends Struct<hwloc_topology_diff_o
 
     // -----------------------------------
 
-    /** Unsafe version of {@link #generic}. */
+    /** Unsafe version of {@link #generic() generic}. */
     public static hwloc_topology_diff_obj_attr_generic_s ngeneric(long struct) { return hwloc_topology_diff_obj_attr_generic_s.create(struct + hwloc_topology_diff_obj_attr_u.GENERIC); }
-    /** Unsafe version of {@link #uint64}. */
+    /** Unsafe version of {@link #uint64() uint64}. */
     public static hwloc_topology_diff_obj_attr_uint64_s nuint64(long struct) { return hwloc_topology_diff_obj_attr_uint64_s.create(struct + hwloc_topology_diff_obj_attr_u.UINT64); }
-    /** Unsafe version of {@link #string}. */
+    /** Unsafe version of {@link #string() string}. */
     public static hwloc_topology_diff_obj_attr_string_s nstring(long struct) { return hwloc_topology_diff_obj_attr_string_s.create(struct + hwloc_topology_diff_obj_attr_u.STRING); }
 
     // -----------------------------------

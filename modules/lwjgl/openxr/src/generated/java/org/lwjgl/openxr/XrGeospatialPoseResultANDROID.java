@@ -13,7 +13,6 @@ import org.lwjgl.*;
 import org.lwjgl.system.*;
 
 import static org.lwjgl.system.MemoryUtil.*;
-import static org.lwjgl.system.MemoryStack.*;
 
 /**
  * <pre><code>
@@ -48,7 +47,7 @@ public class XrGeospatialPoseResultANDROID extends Struct<XrGeospatialPoseResult
     static {
         XrGeospatialPoseANDROID.createSafe(NULL);
 
-        Layout layout = __struct(
+        var layout = __struct(
             __member(4),
             __member(POINTER_SIZE),
             __member(8),
@@ -86,21 +85,19 @@ public class XrGeospatialPoseResultANDROID extends Struct<XrGeospatialPoseResult
      * <p>The created instance holds a strong reference to the container object.</p>
      */
     public XrGeospatialPoseResultANDROID(ByteBuffer container) {
-        super(memAddress(container), __checkContainer(container, SIZEOF));
+        __checkContainer(container, SIZEOF);
+        super(memAddress(container), container);
     }
 
     @Override
     public int sizeof() { return SIZEOF; }
 
     /** @return the value of the {@code type} field. */
-    @NativeType("XrStructureType")
-    public int type() { return ntype(address()); }
+    public @NativeType("XrStructureType") int type() { return ntype(address()); }
     /** @return the value of the {@code next} field. */
-    @NativeType("void *")
-    public long next() { return nnext(address()); }
+    public @NativeType("void *") long next() { return nnext(address()); }
     /** @return the value of the {@code poseFlags} field. */
-    @NativeType("XrGeospatialPoseFlagsANDROID")
-    public long poseFlags() { return nposeFlags(address()); }
+    public @NativeType("XrGeospatialPoseFlagsANDROID") long poseFlags() { return nposeFlags(address()); }
     /** @return a {@link XrGeospatialPoseANDROID} view of the {@code geospatialPose} field. */
     public XrGeospatialPoseANDROID geospatialPose() { return ngeospatialPose(address()); }
     /** @return the value of the {@code horizontalAccuracy} field. */
@@ -124,7 +121,6 @@ public class XrGeospatialPoseResultANDROID extends Struct<XrGeospatialPoseResult
     ) {
         type(type);
         next(next);
-
         return this;
     }
 
@@ -154,7 +150,7 @@ public class XrGeospatialPoseResultANDROID extends Struct<XrGeospatialPoseResult
 
     /** Returns a new {@code XrGeospatialPoseResultANDROID} instance allocated with {@link BufferUtils}. */
     public static XrGeospatialPoseResultANDROID create() {
-        ByteBuffer container = BufferUtils.createByteBuffer(SIZEOF);
+        var container = BufferUtils.createByteBuffer(SIZEOF);
         return new XrGeospatialPoseResultANDROID(memAddress(container), container);
     }
 
@@ -192,7 +188,7 @@ public class XrGeospatialPoseResultANDROID extends Struct<XrGeospatialPoseResult
      * @param capacity the buffer capacity
      */
     public static XrGeospatialPoseResultANDROID.Buffer create(int capacity) {
-        ByteBuffer container = __create(capacity, SIZEOF);
+        var container = __create(capacity, SIZEOF);
         return new Buffer(memAddress(container), container, -1, 0, capacity, capacity);
     }
 
@@ -251,19 +247,19 @@ public class XrGeospatialPoseResultANDROID extends Struct<XrGeospatialPoseResult
 
     // -----------------------------------
 
-    /** Unsafe version of {@link #type}. */
+    /** Unsafe version of {@link #type() type}. */
     public static int ntype(long struct) { return memGetInt(struct + XrGeospatialPoseResultANDROID.TYPE); }
-    /** Unsafe version of {@link #next}. */
+    /** Unsafe version of {@link #next() next}. */
     public static long nnext(long struct) { return memGetAddress(struct + XrGeospatialPoseResultANDROID.NEXT); }
-    /** Unsafe version of {@link #poseFlags}. */
+    /** Unsafe version of {@link #poseFlags() poseFlags}. */
     public static long nposeFlags(long struct) { return memGetLong(struct + XrGeospatialPoseResultANDROID.POSEFLAGS); }
-    /** Unsafe version of {@link #geospatialPose}. */
+    /** Unsafe version of {@link #geospatialPose() geospatialPose}. */
     public static XrGeospatialPoseANDROID ngeospatialPose(long struct) { return XrGeospatialPoseANDROID.create(struct + XrGeospatialPoseResultANDROID.GEOSPATIALPOSE); }
-    /** Unsafe version of {@link #horizontalAccuracy}. */
+    /** Unsafe version of {@link #horizontalAccuracy() horizontalAccuracy}. */
     public static double nhorizontalAccuracy(long struct) { return memGetDouble(struct + XrGeospatialPoseResultANDROID.HORIZONTALACCURACY); }
-    /** Unsafe version of {@link #verticalAccuracy}. */
+    /** Unsafe version of {@link #verticalAccuracy() verticalAccuracy}. */
     public static double nverticalAccuracy(long struct) { return memGetDouble(struct + XrGeospatialPoseResultANDROID.VERTICALACCURACY); }
-    /** Unsafe version of {@link #orientationYawAccuracy}. */
+    /** Unsafe version of {@link #orientationYawAccuracy() orientationYawAccuracy}. */
     public static double norientationYawAccuracy(long struct) { return memGetDouble(struct + XrGeospatialPoseResultANDROID.ORIENTATIONYAWACCURACY); }
 
     /** Unsafe version of {@link #type(int) type}. */
@@ -315,14 +311,11 @@ public class XrGeospatialPoseResultANDROID extends Struct<XrGeospatialPoseResult
         }
 
         /** @return the value of the {@code type} field. */
-        @NativeType("XrStructureType")
-        public int type() { return XrGeospatialPoseResultANDROID.ntype(address()); }
+        public @NativeType("XrStructureType") int type() { return XrGeospatialPoseResultANDROID.ntype(address()); }
         /** @return the value of the {@code next} field. */
-        @NativeType("void *")
-        public long next() { return XrGeospatialPoseResultANDROID.nnext(address()); }
+        public @NativeType("void *") long next() { return XrGeospatialPoseResultANDROID.nnext(address()); }
         /** @return the value of the {@code poseFlags} field. */
-        @NativeType("XrGeospatialPoseFlagsANDROID")
-        public long poseFlags() { return XrGeospatialPoseResultANDROID.nposeFlags(address()); }
+        public @NativeType("XrGeospatialPoseFlagsANDROID") long poseFlags() { return XrGeospatialPoseResultANDROID.nposeFlags(address()); }
         /** @return a {@link XrGeospatialPoseANDROID} view of the {@code geospatialPose} field. */
         public XrGeospatialPoseANDROID geospatialPose() { return XrGeospatialPoseResultANDROID.ngeospatialPose(address()); }
         /** @return the value of the {@code horizontalAccuracy} field. */

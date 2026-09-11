@@ -13,7 +13,6 @@ import org.lwjgl.*;
 import org.lwjgl.system.*;
 
 import static org.lwjgl.system.MemoryUtil.*;
-import static org.lwjgl.system.MemoryStack.*;
 
 /**
  * <pre>{@code
@@ -44,7 +43,7 @@ public class XrSystemImageTrackingPropertiesANDROID extends Struct<XrSystemImage
         MAXLOADEDIMAGECOUNT;
 
     static {
-        Layout layout = __struct(
+        var layout = __struct(
             __member(4),
             __member(POINTER_SIZE),
             __member(4),
@@ -80,30 +79,25 @@ public class XrSystemImageTrackingPropertiesANDROID extends Struct<XrSystemImage
      * <p>The created instance holds a strong reference to the container object.</p>
      */
     public XrSystemImageTrackingPropertiesANDROID(ByteBuffer container) {
-        super(memAddress(container), __checkContainer(container, SIZEOF));
+        __checkContainer(container, SIZEOF);
+        super(memAddress(container), container);
     }
 
     @Override
     public int sizeof() { return SIZEOF; }
 
     /** @return the value of the {@code type} field. */
-    @NativeType("XrStructureType")
-    public int type() { return ntype(address()); }
+    public @NativeType("XrStructureType") int type() { return ntype(address()); }
     /** @return the value of the {@code next} field. */
-    @NativeType("void *")
-    public long next() { return nnext(address()); }
+    public @NativeType("void *") long next() { return nnext(address()); }
     /** @return the value of the {@code supportsImageTracking} field. */
-    @NativeType("XrBool32")
-    public boolean supportsImageTracking() { return nsupportsImageTracking(address()) != 0; }
+    public @NativeType("XrBool32") boolean supportsImageTracking() { return nsupportsImageTracking(address()) != 0; }
     /** @return the value of the {@code supportsPhysicalSizeEstimation} field. */
-    @NativeType("XrBool32")
-    public boolean supportsPhysicalSizeEstimation() { return nsupportsPhysicalSizeEstimation(address()) != 0; }
+    public @NativeType("XrBool32") boolean supportsPhysicalSizeEstimation() { return nsupportsPhysicalSizeEstimation(address()) != 0; }
     /** @return the value of the {@code maxTrackedImageCount} field. */
-    @NativeType("uint32_t")
-    public int maxTrackedImageCount() { return nmaxTrackedImageCount(address()); }
+    public @NativeType("uint32_t") int maxTrackedImageCount() { return nmaxTrackedImageCount(address()); }
     /** @return the value of the {@code maxLoadedImageCount} field. */
-    @NativeType("uint32_t")
-    public int maxLoadedImageCount() { return nmaxLoadedImageCount(address()); }
+    public @NativeType("uint32_t") int maxLoadedImageCount() { return nmaxLoadedImageCount(address()); }
 
     /** Sets the specified value to the {@code type} field. */
     public XrSystemImageTrackingPropertiesANDROID type(@NativeType("XrStructureType") int value) { ntype(address(), value); return this; }
@@ -119,7 +113,6 @@ public class XrSystemImageTrackingPropertiesANDROID extends Struct<XrSystemImage
     ) {
         type(type);
         next(next);
-
         return this;
     }
 
@@ -149,7 +142,7 @@ public class XrSystemImageTrackingPropertiesANDROID extends Struct<XrSystemImage
 
     /** Returns a new {@code XrSystemImageTrackingPropertiesANDROID} instance allocated with {@link BufferUtils}. */
     public static XrSystemImageTrackingPropertiesANDROID create() {
-        ByteBuffer container = BufferUtils.createByteBuffer(SIZEOF);
+        var container = BufferUtils.createByteBuffer(SIZEOF);
         return new XrSystemImageTrackingPropertiesANDROID(memAddress(container), container);
     }
 
@@ -187,7 +180,7 @@ public class XrSystemImageTrackingPropertiesANDROID extends Struct<XrSystemImage
      * @param capacity the buffer capacity
      */
     public static XrSystemImageTrackingPropertiesANDROID.Buffer create(int capacity) {
-        ByteBuffer container = __create(capacity, SIZEOF);
+        var container = __create(capacity, SIZEOF);
         return new Buffer(memAddress(container), container, -1, 0, capacity, capacity);
     }
 
@@ -246,17 +239,17 @@ public class XrSystemImageTrackingPropertiesANDROID extends Struct<XrSystemImage
 
     // -----------------------------------
 
-    /** Unsafe version of {@link #type}. */
+    /** Unsafe version of {@link #type() type}. */
     public static int ntype(long struct) { return memGetInt(struct + XrSystemImageTrackingPropertiesANDROID.TYPE); }
-    /** Unsafe version of {@link #next}. */
+    /** Unsafe version of {@link #next() next}. */
     public static long nnext(long struct) { return memGetAddress(struct + XrSystemImageTrackingPropertiesANDROID.NEXT); }
-    /** Unsafe version of {@link #supportsImageTracking}. */
+    /** Unsafe version of {@link #supportsImageTracking() supportsImageTracking}. */
     public static int nsupportsImageTracking(long struct) { return memGetInt(struct + XrSystemImageTrackingPropertiesANDROID.SUPPORTSIMAGETRACKING); }
-    /** Unsafe version of {@link #supportsPhysicalSizeEstimation}. */
+    /** Unsafe version of {@link #supportsPhysicalSizeEstimation() supportsPhysicalSizeEstimation}. */
     public static int nsupportsPhysicalSizeEstimation(long struct) { return memGetInt(struct + XrSystemImageTrackingPropertiesANDROID.SUPPORTSPHYSICALSIZEESTIMATION); }
-    /** Unsafe version of {@link #maxTrackedImageCount}. */
+    /** Unsafe version of {@link #maxTrackedImageCount() maxTrackedImageCount}. */
     public static int nmaxTrackedImageCount(long struct) { return memGetInt(struct + XrSystemImageTrackingPropertiesANDROID.MAXTRACKEDIMAGECOUNT); }
-    /** Unsafe version of {@link #maxLoadedImageCount}. */
+    /** Unsafe version of {@link #maxLoadedImageCount() maxLoadedImageCount}. */
     public static int nmaxLoadedImageCount(long struct) { return memGetInt(struct + XrSystemImageTrackingPropertiesANDROID.MAXLOADEDIMAGECOUNT); }
 
     /** Unsafe version of {@link #type(int) type}. */
@@ -308,23 +301,17 @@ public class XrSystemImageTrackingPropertiesANDROID extends Struct<XrSystemImage
         }
 
         /** @return the value of the {@code type} field. */
-        @NativeType("XrStructureType")
-        public int type() { return XrSystemImageTrackingPropertiesANDROID.ntype(address()); }
+        public @NativeType("XrStructureType") int type() { return XrSystemImageTrackingPropertiesANDROID.ntype(address()); }
         /** @return the value of the {@code next} field. */
-        @NativeType("void *")
-        public long next() { return XrSystemImageTrackingPropertiesANDROID.nnext(address()); }
+        public @NativeType("void *") long next() { return XrSystemImageTrackingPropertiesANDROID.nnext(address()); }
         /** @return the value of the {@code supportsImageTracking} field. */
-        @NativeType("XrBool32")
-        public boolean supportsImageTracking() { return XrSystemImageTrackingPropertiesANDROID.nsupportsImageTracking(address()) != 0; }
+        public @NativeType("XrBool32") boolean supportsImageTracking() { return XrSystemImageTrackingPropertiesANDROID.nsupportsImageTracking(address()) != 0; }
         /** @return the value of the {@code supportsPhysicalSizeEstimation} field. */
-        @NativeType("XrBool32")
-        public boolean supportsPhysicalSizeEstimation() { return XrSystemImageTrackingPropertiesANDROID.nsupportsPhysicalSizeEstimation(address()) != 0; }
+        public @NativeType("XrBool32") boolean supportsPhysicalSizeEstimation() { return XrSystemImageTrackingPropertiesANDROID.nsupportsPhysicalSizeEstimation(address()) != 0; }
         /** @return the value of the {@code maxTrackedImageCount} field. */
-        @NativeType("uint32_t")
-        public int maxTrackedImageCount() { return XrSystemImageTrackingPropertiesANDROID.nmaxTrackedImageCount(address()); }
+        public @NativeType("uint32_t") int maxTrackedImageCount() { return XrSystemImageTrackingPropertiesANDROID.nmaxTrackedImageCount(address()); }
         /** @return the value of the {@code maxLoadedImageCount} field. */
-        @NativeType("uint32_t")
-        public int maxLoadedImageCount() { return XrSystemImageTrackingPropertiesANDROID.nmaxLoadedImageCount(address()); }
+        public @NativeType("uint32_t") int maxLoadedImageCount() { return XrSystemImageTrackingPropertiesANDROID.nmaxLoadedImageCount(address()); }
 
         /** Sets the specified value to the {@code type} field. */
         public XrSystemImageTrackingPropertiesANDROID.Buffer type(@NativeType("XrStructureType") int value) { XrSystemImageTrackingPropertiesANDROID.ntype(address(), value); return this; }

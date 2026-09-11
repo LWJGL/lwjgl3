@@ -13,7 +13,6 @@ import org.lwjgl.*;
 import org.lwjgl.system.*;
 
 import static org.lwjgl.system.MemoryUtil.*;
-import static org.lwjgl.system.MemoryStack.*;
 
 /**
  * <pre>{@code
@@ -46,7 +45,7 @@ public class VkAcquireNextImageInfoKHR extends Struct<VkAcquireNextImageInfoKHR>
         DEVICEMASK;
 
     static {
-        Layout layout = __struct(
+        var layout = __struct(
             __member(4),
             __member(POINTER_SIZE),
             __member(8),
@@ -84,33 +83,27 @@ public class VkAcquireNextImageInfoKHR extends Struct<VkAcquireNextImageInfoKHR>
      * <p>The created instance holds a strong reference to the container object.</p>
      */
     public VkAcquireNextImageInfoKHR(ByteBuffer container) {
-        super(memAddress(container), __checkContainer(container, SIZEOF));
+        __checkContainer(container, SIZEOF);
+        super(memAddress(container), container);
     }
 
     @Override
     public int sizeof() { return SIZEOF; }
 
     /** @return the value of the {@code sType} field. */
-    @NativeType("VkStructureType")
-    public int sType() { return nsType(address()); }
+    public @NativeType("VkStructureType") int sType() { return nsType(address()); }
     /** @return the value of the {@code pNext} field. */
-    @NativeType("void const *")
-    public long pNext() { return npNext(address()); }
+    public @NativeType("void const *") long pNext() { return npNext(address()); }
     /** @return the value of the {@code swapchain} field. */
-    @NativeType("VkSwapchainKHR")
-    public long swapchain() { return nswapchain(address()); }
+    public @NativeType("VkSwapchainKHR") long swapchain() { return nswapchain(address()); }
     /** @return the value of the {@code timeout} field. */
-    @NativeType("uint64_t")
-    public long timeout() { return ntimeout(address()); }
+    public @NativeType("uint64_t") long timeout() { return ntimeout(address()); }
     /** @return the value of the {@code semaphore} field. */
-    @NativeType("VkSemaphore")
-    public long semaphore() { return nsemaphore(address()); }
+    public @NativeType("VkSemaphore") long semaphore() { return nsemaphore(address()); }
     /** @return the value of the {@code fence} field. */
-    @NativeType("VkFence")
-    public long fence() { return nfence(address()); }
+    public @NativeType("VkFence") long fence() { return nfence(address()); }
     /** @return the value of the {@code deviceMask} field. */
-    @NativeType("uint32_t")
-    public int deviceMask() { return ndeviceMask(address()); }
+    public @NativeType("uint32_t") int deviceMask() { return ndeviceMask(address()); }
 
     /** Sets the specified value to the {@code sType} field. */
     public VkAcquireNextImageInfoKHR sType(@NativeType("VkStructureType") int value) { nsType(address(), value); return this; }
@@ -146,7 +139,6 @@ public class VkAcquireNextImageInfoKHR extends Struct<VkAcquireNextImageInfoKHR>
         semaphore(semaphore);
         fence(fence);
         deviceMask(deviceMask);
-
         return this;
     }
 
@@ -176,7 +168,7 @@ public class VkAcquireNextImageInfoKHR extends Struct<VkAcquireNextImageInfoKHR>
 
     /** Returns a new {@code VkAcquireNextImageInfoKHR} instance allocated with {@link BufferUtils}. */
     public static VkAcquireNextImageInfoKHR create() {
-        ByteBuffer container = BufferUtils.createByteBuffer(SIZEOF);
+        var container = BufferUtils.createByteBuffer(SIZEOF);
         return new VkAcquireNextImageInfoKHR(memAddress(container), container);
     }
 
@@ -214,7 +206,7 @@ public class VkAcquireNextImageInfoKHR extends Struct<VkAcquireNextImageInfoKHR>
      * @param capacity the buffer capacity
      */
     public static VkAcquireNextImageInfoKHR.Buffer create(int capacity) {
-        ByteBuffer container = __create(capacity, SIZEOF);
+        var container = __create(capacity, SIZEOF);
         return new Buffer(memAddress(container), container, -1, 0, capacity, capacity);
     }
 
@@ -273,19 +265,19 @@ public class VkAcquireNextImageInfoKHR extends Struct<VkAcquireNextImageInfoKHR>
 
     // -----------------------------------
 
-    /** Unsafe version of {@link #sType}. */
+    /** Unsafe version of {@link #sType() sType}. */
     public static int nsType(long struct) { return memGetInt(struct + VkAcquireNextImageInfoKHR.STYPE); }
-    /** Unsafe version of {@link #pNext}. */
+    /** Unsafe version of {@link #pNext() pNext}. */
     public static long npNext(long struct) { return memGetAddress(struct + VkAcquireNextImageInfoKHR.PNEXT); }
-    /** Unsafe version of {@link #swapchain}. */
+    /** Unsafe version of {@link #swapchain() swapchain}. */
     public static long nswapchain(long struct) { return memGetLong(struct + VkAcquireNextImageInfoKHR.SWAPCHAIN); }
-    /** Unsafe version of {@link #timeout}. */
+    /** Unsafe version of {@link #timeout() timeout}. */
     public static long ntimeout(long struct) { return memGetLong(struct + VkAcquireNextImageInfoKHR.TIMEOUT); }
-    /** Unsafe version of {@link #semaphore}. */
+    /** Unsafe version of {@link #semaphore() semaphore}. */
     public static long nsemaphore(long struct) { return memGetLong(struct + VkAcquireNextImageInfoKHR.SEMAPHORE); }
-    /** Unsafe version of {@link #fence}. */
+    /** Unsafe version of {@link #fence() fence}. */
     public static long nfence(long struct) { return memGetLong(struct + VkAcquireNextImageInfoKHR.FENCE); }
-    /** Unsafe version of {@link #deviceMask}. */
+    /** Unsafe version of {@link #deviceMask() deviceMask}. */
     public static int ndeviceMask(long struct) { return memGetInt(struct + VkAcquireNextImageInfoKHR.DEVICEMASK); }
 
     /** Unsafe version of {@link #sType(int) sType}. */
@@ -347,26 +339,19 @@ public class VkAcquireNextImageInfoKHR extends Struct<VkAcquireNextImageInfoKHR>
         }
 
         /** @return the value of the {@code sType} field. */
-        @NativeType("VkStructureType")
-        public int sType() { return VkAcquireNextImageInfoKHR.nsType(address()); }
+        public @NativeType("VkStructureType") int sType() { return VkAcquireNextImageInfoKHR.nsType(address()); }
         /** @return the value of the {@code pNext} field. */
-        @NativeType("void const *")
-        public long pNext() { return VkAcquireNextImageInfoKHR.npNext(address()); }
+        public @NativeType("void const *") long pNext() { return VkAcquireNextImageInfoKHR.npNext(address()); }
         /** @return the value of the {@code swapchain} field. */
-        @NativeType("VkSwapchainKHR")
-        public long swapchain() { return VkAcquireNextImageInfoKHR.nswapchain(address()); }
+        public @NativeType("VkSwapchainKHR") long swapchain() { return VkAcquireNextImageInfoKHR.nswapchain(address()); }
         /** @return the value of the {@code timeout} field. */
-        @NativeType("uint64_t")
-        public long timeout() { return VkAcquireNextImageInfoKHR.ntimeout(address()); }
+        public @NativeType("uint64_t") long timeout() { return VkAcquireNextImageInfoKHR.ntimeout(address()); }
         /** @return the value of the {@code semaphore} field. */
-        @NativeType("VkSemaphore")
-        public long semaphore() { return VkAcquireNextImageInfoKHR.nsemaphore(address()); }
+        public @NativeType("VkSemaphore") long semaphore() { return VkAcquireNextImageInfoKHR.nsemaphore(address()); }
         /** @return the value of the {@code fence} field. */
-        @NativeType("VkFence")
-        public long fence() { return VkAcquireNextImageInfoKHR.nfence(address()); }
+        public @NativeType("VkFence") long fence() { return VkAcquireNextImageInfoKHR.nfence(address()); }
         /** @return the value of the {@code deviceMask} field. */
-        @NativeType("uint32_t")
-        public int deviceMask() { return VkAcquireNextImageInfoKHR.ndeviceMask(address()); }
+        public @NativeType("uint32_t") int deviceMask() { return VkAcquireNextImageInfoKHR.ndeviceMask(address()); }
 
         /** Sets the specified value to the {@code sType} field. */
         public VkAcquireNextImageInfoKHR.Buffer sType(@NativeType("VkStructureType") int value) { VkAcquireNextImageInfoKHR.nsType(address(), value); return this; }

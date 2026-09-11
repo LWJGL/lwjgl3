@@ -13,7 +13,6 @@ import org.lwjgl.system.*;
 
 import static org.lwjgl.system.Checks.*;
 import static org.lwjgl.system.MemoryUtil.*;
-
 import static org.lwjgl.util.lz4.LZ4HC.LZ4_STREAMHC_MINSIZE;
 
 /**
@@ -40,7 +39,7 @@ public class LZ4StreamHC extends Struct<LZ4StreamHC> {
     static {
         LZ4HCCCtxInternal.createSafe(NULL);
 
-        Layout layout = __union(
+        var layout = __union(
             __array(1, LZ4_STREAMHC_MINSIZE),
             __member(LZ4HCCCtxInternal.SIZEOF, LZ4HCCCtxInternal.ALIGNOF)
         );
@@ -68,21 +67,19 @@ public class LZ4StreamHC extends Struct<LZ4StreamHC> {
      * <p>The created instance holds a strong reference to the container object.</p>
      */
     public LZ4StreamHC(ByteBuffer container) {
-        super(memAddress(container), __checkContainer(container, SIZEOF));
+        __checkContainer(container, SIZEOF);
+        super(memAddress(container), container);
     }
 
     @Override
     public int sizeof() { return SIZEOF; }
 
     /** @return a {@link ByteBuffer} view of the {@code minStateSize} field. */
-    @NativeType("char[LZ4_STREAMHC_MINSIZE]")
-    public ByteBuffer minStateSize() { return nminStateSize(address()); }
+    public @NativeType("char[LZ4_STREAMHC_MINSIZE]") ByteBuffer minStateSize() { return nminStateSize(address()); }
     /** @return the value at the specified index of the {@code minStateSize} field. */
-    @NativeType("char")
-    public byte minStateSize(int index) { return nminStateSize(address(), index); }
+    public @NativeType("char") byte minStateSize(int index) { return nminStateSize(address(), index); }
     /** @return a {@link LZ4HCCCtxInternal} view of the {@code internal_donotuse} field. */
-    @NativeType("struct LZ4HC_CCtx_internal")
-    public LZ4HCCCtxInternal internal_donotuse() { return ninternal_donotuse(address()); }
+    public @NativeType("struct LZ4HC_CCtx_internal") LZ4HCCCtxInternal internal_donotuse() { return ninternal_donotuse(address()); }
 
     // -----------------------------------
 
@@ -113,13 +110,11 @@ public class LZ4StreamHC extends Struct<LZ4StreamHC> {
 
     // -----------------------------------
 
-    /** Unsafe version of {@link #minStateSize}. */
+    /** Unsafe version of {@link #minStateSize() minStateSize}. */
     public static ByteBuffer nminStateSize(long struct) { return memByteBuffer(struct + LZ4StreamHC.MINSTATESIZE, LZ4_STREAMHC_MINSIZE); }
     /** Unsafe version of {@link #minStateSize(int) minStateSize}. */
-    public static byte nminStateSize(long struct, int index) {
-        return memGetByte(struct + LZ4StreamHC.MINSTATESIZE + check(index, LZ4_STREAMHC_MINSIZE) * 1);
-    }
-    /** Unsafe version of {@link #internal_donotuse}. */
+    public static byte nminStateSize(long struct, int index) { return memGetByte(struct + LZ4StreamHC.MINSTATESIZE + check(index, LZ4_STREAMHC_MINSIZE) * 1); }
+    /** Unsafe version of {@link #internal_donotuse() internal_donotuse}. */
     public static LZ4HCCCtxInternal ninternal_donotuse(long struct) { return LZ4HCCCtxInternal.create(struct + LZ4StreamHC.INTERNAL_DONOTUSE); }
 
     // -----------------------------------
@@ -166,14 +161,11 @@ public class LZ4StreamHC extends Struct<LZ4StreamHC> {
         }
 
         /** @return a {@link ByteBuffer} view of the {@code minStateSize} field. */
-        @NativeType("char[LZ4_STREAMHC_MINSIZE]")
-        public ByteBuffer minStateSize() { return LZ4StreamHC.nminStateSize(address()); }
+        public @NativeType("char[LZ4_STREAMHC_MINSIZE]") ByteBuffer minStateSize() { return LZ4StreamHC.nminStateSize(address()); }
         /** @return the value at the specified index of the {@code minStateSize} field. */
-        @NativeType("char")
-        public byte minStateSize(int index) { return LZ4StreamHC.nminStateSize(address(), index); }
+        public @NativeType("char") byte minStateSize(int index) { return LZ4StreamHC.nminStateSize(address(), index); }
         /** @return a {@link LZ4HCCCtxInternal} view of the {@code internal_donotuse} field. */
-        @NativeType("struct LZ4HC_CCtx_internal")
-        public LZ4HCCCtxInternal internal_donotuse() { return LZ4StreamHC.ninternal_donotuse(address()); }
+        public @NativeType("struct LZ4HC_CCtx_internal") LZ4HCCCtxInternal internal_donotuse() { return LZ4StreamHC.ninternal_donotuse(address()); }
 
     }
 

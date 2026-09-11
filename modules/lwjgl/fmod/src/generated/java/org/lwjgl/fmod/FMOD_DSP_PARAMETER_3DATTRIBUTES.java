@@ -13,7 +13,6 @@ import org.lwjgl.*;
 import org.lwjgl.system.*;
 
 import static org.lwjgl.system.MemoryUtil.*;
-import static org.lwjgl.system.MemoryStack.*;
 
 /**
  * <pre><code>
@@ -38,7 +37,7 @@ public class FMOD_DSP_PARAMETER_3DATTRIBUTES extends Struct<FMOD_DSP_PARAMETER_3
     static {
         FMOD_3D_ATTRIBUTES.createSafe(NULL);
 
-        Layout layout = __struct(
+        var layout = __struct(
             __member(FMOD_3D_ATTRIBUTES.SIZEOF, FMOD_3D_ATTRIBUTES.ALIGNOF),
             __member(FMOD_3D_ATTRIBUTES.SIZEOF, FMOD_3D_ATTRIBUTES.ALIGNOF)
         );
@@ -66,7 +65,8 @@ public class FMOD_DSP_PARAMETER_3DATTRIBUTES extends Struct<FMOD_DSP_PARAMETER_3
      * <p>The created instance holds a strong reference to the container object.</p>
      */
     public FMOD_DSP_PARAMETER_3DATTRIBUTES(ByteBuffer container) {
-        super(memAddress(container), __checkContainer(container, SIZEOF));
+        __checkContainer(container, SIZEOF);
+        super(memAddress(container), container);
     }
 
     @Override
@@ -93,7 +93,6 @@ public class FMOD_DSP_PARAMETER_3DATTRIBUTES extends Struct<FMOD_DSP_PARAMETER_3
     ) {
         relative(relative);
         absolute(absolute);
-
         return this;
     }
 
@@ -123,7 +122,7 @@ public class FMOD_DSP_PARAMETER_3DATTRIBUTES extends Struct<FMOD_DSP_PARAMETER_3
 
     /** Returns a new {@code FMOD_DSP_PARAMETER_3DATTRIBUTES} instance allocated with {@link BufferUtils}. */
     public static FMOD_DSP_PARAMETER_3DATTRIBUTES create() {
-        ByteBuffer container = BufferUtils.createByteBuffer(SIZEOF);
+        var container = BufferUtils.createByteBuffer(SIZEOF);
         return new FMOD_DSP_PARAMETER_3DATTRIBUTES(memAddress(container), container);
     }
 
@@ -161,7 +160,7 @@ public class FMOD_DSP_PARAMETER_3DATTRIBUTES extends Struct<FMOD_DSP_PARAMETER_3
      * @param capacity the buffer capacity
      */
     public static FMOD_DSP_PARAMETER_3DATTRIBUTES.Buffer create(int capacity) {
-        ByteBuffer container = __create(capacity, SIZEOF);
+        var container = __create(capacity, SIZEOF);
         return new Buffer(memAddress(container), container, -1, 0, capacity, capacity);
     }
 
@@ -220,9 +219,9 @@ public class FMOD_DSP_PARAMETER_3DATTRIBUTES extends Struct<FMOD_DSP_PARAMETER_3
 
     // -----------------------------------
 
-    /** Unsafe version of {@link #relative}. */
+    /** Unsafe version of {@link #relative() relative}. */
     public static FMOD_3D_ATTRIBUTES nrelative(long struct) { return FMOD_3D_ATTRIBUTES.create(struct + FMOD_DSP_PARAMETER_3DATTRIBUTES.RELATIVE); }
-    /** Unsafe version of {@link #absolute}. */
+    /** Unsafe version of {@link #absolute() absolute}. */
     public static FMOD_3D_ATTRIBUTES nabsolute(long struct) { return FMOD_3D_ATTRIBUTES.create(struct + FMOD_DSP_PARAMETER_3DATTRIBUTES.ABSOLUTE); }
 
     /** Unsafe version of {@link #relative(FMOD_3D_ATTRIBUTES) relative}. */

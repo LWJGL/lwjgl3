@@ -13,7 +13,6 @@ import org.lwjgl.*;
 import org.lwjgl.system.*;
 
 import static org.lwjgl.system.MemoryUtil.*;
-import static org.lwjgl.system.MemoryStack.*;
 
 /**
  * <pre>{@code
@@ -50,7 +49,7 @@ public class SDL_GPUTextureCreateInfo extends Struct<SDL_GPUTextureCreateInfo> i
         PROPS;
 
     static {
-        Layout layout = __struct(
+        var layout = __struct(
             __member(4),
             __member(4),
             __member(4),
@@ -92,39 +91,31 @@ public class SDL_GPUTextureCreateInfo extends Struct<SDL_GPUTextureCreateInfo> i
      * <p>The created instance holds a strong reference to the container object.</p>
      */
     public SDL_GPUTextureCreateInfo(ByteBuffer container) {
-        super(memAddress(container), __checkContainer(container, SIZEOF));
+        __checkContainer(container, SIZEOF);
+        super(memAddress(container), container);
     }
 
     @Override
     public int sizeof() { return SIZEOF; }
 
     /** @return the value of the {@code type} field. */
-    @NativeType("SDL_GPUTextureType")
-    public int type() { return ntype(address()); }
+    public @NativeType("SDL_GPUTextureType") int type() { return ntype(address()); }
     /** @return the value of the {@code format} field. */
-    @NativeType("SDL_GPUTextureFormat")
-    public int format() { return nformat(address()); }
+    public @NativeType("SDL_GPUTextureFormat") int format() { return nformat(address()); }
     /** @return the value of the {@code usage} field. */
-    @NativeType("SDL_GPUTextureUsageFlags")
-    public int usage() { return nusage(address()); }
+    public @NativeType("SDL_GPUTextureUsageFlags") int usage() { return nusage(address()); }
     /** @return the value of the {@code width} field. */
-    @NativeType("Uint32")
-    public int width() { return nwidth(address()); }
+    public @NativeType("Uint32") int width() { return nwidth(address()); }
     /** @return the value of the {@code height} field. */
-    @NativeType("Uint32")
-    public int height() { return nheight(address()); }
+    public @NativeType("Uint32") int height() { return nheight(address()); }
     /** @return the value of the {@code layer_count_or_depth} field. */
-    @NativeType("Uint32")
-    public int layer_count_or_depth() { return nlayer_count_or_depth(address()); }
+    public @NativeType("Uint32") int layer_count_or_depth() { return nlayer_count_or_depth(address()); }
     /** @return the value of the {@code num_levels} field. */
-    @NativeType("Uint32")
-    public int num_levels() { return nnum_levels(address()); }
+    public @NativeType("Uint32") int num_levels() { return nnum_levels(address()); }
     /** @return the value of the {@code sample_count} field. */
-    @NativeType("SDL_GPUSampleCount")
-    public int sample_count() { return nsample_count(address()); }
+    public @NativeType("SDL_GPUSampleCount") int sample_count() { return nsample_count(address()); }
     /** @return the value of the {@code props} field. */
-    @NativeType("SDL_PropertiesID")
-    public int props() { return nprops(address()); }
+    public @NativeType("SDL_PropertiesID") int props() { return nprops(address()); }
 
     /** Sets the specified value to the {@code type} field. */
     public SDL_GPUTextureCreateInfo type(@NativeType("SDL_GPUTextureType") int value) { ntype(address(), value); return this; }
@@ -166,7 +157,6 @@ public class SDL_GPUTextureCreateInfo extends Struct<SDL_GPUTextureCreateInfo> i
         num_levels(num_levels);
         sample_count(sample_count);
         props(props);
-
         return this;
     }
 
@@ -196,7 +186,7 @@ public class SDL_GPUTextureCreateInfo extends Struct<SDL_GPUTextureCreateInfo> i
 
     /** Returns a new {@code SDL_GPUTextureCreateInfo} instance allocated with {@link BufferUtils}. */
     public static SDL_GPUTextureCreateInfo create() {
-        ByteBuffer container = BufferUtils.createByteBuffer(SIZEOF);
+        var container = BufferUtils.createByteBuffer(SIZEOF);
         return new SDL_GPUTextureCreateInfo(memAddress(container), container);
     }
 
@@ -234,7 +224,7 @@ public class SDL_GPUTextureCreateInfo extends Struct<SDL_GPUTextureCreateInfo> i
      * @param capacity the buffer capacity
      */
     public static SDL_GPUTextureCreateInfo.Buffer create(int capacity) {
-        ByteBuffer container = __create(capacity, SIZEOF);
+        var container = __create(capacity, SIZEOF);
         return new Buffer(memAddress(container), container, -1, 0, capacity, capacity);
     }
 
@@ -293,23 +283,23 @@ public class SDL_GPUTextureCreateInfo extends Struct<SDL_GPUTextureCreateInfo> i
 
     // -----------------------------------
 
-    /** Unsafe version of {@link #type}. */
+    /** Unsafe version of {@link #type() type}. */
     public static int ntype(long struct) { return memGetInt(struct + SDL_GPUTextureCreateInfo.TYPE); }
-    /** Unsafe version of {@link #format}. */
+    /** Unsafe version of {@link #format() format}. */
     public static int nformat(long struct) { return memGetInt(struct + SDL_GPUTextureCreateInfo.FORMAT); }
-    /** Unsafe version of {@link #usage}. */
+    /** Unsafe version of {@link #usage() usage}. */
     public static int nusage(long struct) { return memGetInt(struct + SDL_GPUTextureCreateInfo.USAGE); }
-    /** Unsafe version of {@link #width}. */
+    /** Unsafe version of {@link #width() width}. */
     public static int nwidth(long struct) { return memGetInt(struct + SDL_GPUTextureCreateInfo.WIDTH); }
-    /** Unsafe version of {@link #height}. */
+    /** Unsafe version of {@link #height() height}. */
     public static int nheight(long struct) { return memGetInt(struct + SDL_GPUTextureCreateInfo.HEIGHT); }
-    /** Unsafe version of {@link #layer_count_or_depth}. */
+    /** Unsafe version of {@link #layer_count_or_depth() layer_count_or_depth}. */
     public static int nlayer_count_or_depth(long struct) { return memGetInt(struct + SDL_GPUTextureCreateInfo.LAYER_COUNT_OR_DEPTH); }
-    /** Unsafe version of {@link #num_levels}. */
+    /** Unsafe version of {@link #num_levels() num_levels}. */
     public static int nnum_levels(long struct) { return memGetInt(struct + SDL_GPUTextureCreateInfo.NUM_LEVELS); }
-    /** Unsafe version of {@link #sample_count}. */
+    /** Unsafe version of {@link #sample_count() sample_count}. */
     public static int nsample_count(long struct) { return memGetInt(struct + SDL_GPUTextureCreateInfo.SAMPLE_COUNT); }
-    /** Unsafe version of {@link #props}. */
+    /** Unsafe version of {@link #props() props}. */
     public static int nprops(long struct) { return memGetInt(struct + SDL_GPUTextureCreateInfo.PROPS); }
 
     /** Unsafe version of {@link #type(int) type}. */
@@ -375,32 +365,23 @@ public class SDL_GPUTextureCreateInfo extends Struct<SDL_GPUTextureCreateInfo> i
         }
 
         /** @return the value of the {@code type} field. */
-        @NativeType("SDL_GPUTextureType")
-        public int type() { return SDL_GPUTextureCreateInfo.ntype(address()); }
+        public @NativeType("SDL_GPUTextureType") int type() { return SDL_GPUTextureCreateInfo.ntype(address()); }
         /** @return the value of the {@code format} field. */
-        @NativeType("SDL_GPUTextureFormat")
-        public int format() { return SDL_GPUTextureCreateInfo.nformat(address()); }
+        public @NativeType("SDL_GPUTextureFormat") int format() { return SDL_GPUTextureCreateInfo.nformat(address()); }
         /** @return the value of the {@code usage} field. */
-        @NativeType("SDL_GPUTextureUsageFlags")
-        public int usage() { return SDL_GPUTextureCreateInfo.nusage(address()); }
+        public @NativeType("SDL_GPUTextureUsageFlags") int usage() { return SDL_GPUTextureCreateInfo.nusage(address()); }
         /** @return the value of the {@code width} field. */
-        @NativeType("Uint32")
-        public int width() { return SDL_GPUTextureCreateInfo.nwidth(address()); }
+        public @NativeType("Uint32") int width() { return SDL_GPUTextureCreateInfo.nwidth(address()); }
         /** @return the value of the {@code height} field. */
-        @NativeType("Uint32")
-        public int height() { return SDL_GPUTextureCreateInfo.nheight(address()); }
+        public @NativeType("Uint32") int height() { return SDL_GPUTextureCreateInfo.nheight(address()); }
         /** @return the value of the {@code layer_count_or_depth} field. */
-        @NativeType("Uint32")
-        public int layer_count_or_depth() { return SDL_GPUTextureCreateInfo.nlayer_count_or_depth(address()); }
+        public @NativeType("Uint32") int layer_count_or_depth() { return SDL_GPUTextureCreateInfo.nlayer_count_or_depth(address()); }
         /** @return the value of the {@code num_levels} field. */
-        @NativeType("Uint32")
-        public int num_levels() { return SDL_GPUTextureCreateInfo.nnum_levels(address()); }
+        public @NativeType("Uint32") int num_levels() { return SDL_GPUTextureCreateInfo.nnum_levels(address()); }
         /** @return the value of the {@code sample_count} field. */
-        @NativeType("SDL_GPUSampleCount")
-        public int sample_count() { return SDL_GPUTextureCreateInfo.nsample_count(address()); }
+        public @NativeType("SDL_GPUSampleCount") int sample_count() { return SDL_GPUTextureCreateInfo.nsample_count(address()); }
         /** @return the value of the {@code props} field. */
-        @NativeType("SDL_PropertiesID")
-        public int props() { return SDL_GPUTextureCreateInfo.nprops(address()); }
+        public @NativeType("SDL_PropertiesID") int props() { return SDL_GPUTextureCreateInfo.nprops(address()); }
 
         /** Sets the specified value to the {@code type} field. */
         public SDL_GPUTextureCreateInfo.Buffer type(@NativeType("SDL_GPUTextureType") int value) { SDL_GPUTextureCreateInfo.ntype(address(), value); return this; }

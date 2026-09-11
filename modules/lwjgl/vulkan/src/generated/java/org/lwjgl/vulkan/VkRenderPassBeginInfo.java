@@ -13,7 +13,6 @@ import org.lwjgl.*;
 import org.lwjgl.system.*;
 
 import static org.lwjgl.system.MemoryUtil.*;
-import static org.lwjgl.system.MemoryStack.*;
 
 /**
  * <pre><code>
@@ -48,7 +47,7 @@ public class VkRenderPassBeginInfo extends Struct<VkRenderPassBeginInfo> impleme
     static {
         VkRect2D.createSafe(NULL);
 
-        Layout layout = __struct(
+        var layout = __struct(
             __member(4),
             __member(POINTER_SIZE),
             __member(8),
@@ -86,32 +85,27 @@ public class VkRenderPassBeginInfo extends Struct<VkRenderPassBeginInfo> impleme
      * <p>The created instance holds a strong reference to the container object.</p>
      */
     public VkRenderPassBeginInfo(ByteBuffer container) {
-        super(memAddress(container), __checkContainer(container, SIZEOF));
+        __checkContainer(container, SIZEOF);
+        super(memAddress(container), container);
     }
 
     @Override
     public int sizeof() { return SIZEOF; }
 
     /** @return the value of the {@code sType} field. */
-    @NativeType("VkStructureType")
-    public int sType() { return nsType(address()); }
+    public @NativeType("VkStructureType") int sType() { return nsType(address()); }
     /** @return the value of the {@code pNext} field. */
-    @NativeType("void const *")
-    public long pNext() { return npNext(address()); }
+    public @NativeType("void const *") long pNext() { return npNext(address()); }
     /** @return the value of the {@code renderPass} field. */
-    @NativeType("VkRenderPass")
-    public long renderPass() { return nrenderPass(address()); }
+    public @NativeType("VkRenderPass") long renderPass() { return nrenderPass(address()); }
     /** @return the value of the {@code framebuffer} field. */
-    @NativeType("VkFramebuffer")
-    public long framebuffer() { return nframebuffer(address()); }
+    public @NativeType("VkFramebuffer") long framebuffer() { return nframebuffer(address()); }
     /** @return a {@link VkRect2D} view of the {@code renderArea} field. */
     public VkRect2D renderArea() { return nrenderArea(address()); }
     /** @return the value of the {@code clearValueCount} field. */
-    @NativeType("uint32_t")
-    public int clearValueCount() { return nclearValueCount(address()); }
+    public @NativeType("uint32_t") int clearValueCount() { return nclearValueCount(address()); }
     /** @return a {@link VkClearValue.Buffer} view of the struct array pointed to by the {@code pClearValues} field. */
-    @NativeType("VkClearValue const *")
-    public VkClearValue.@Nullable Buffer pClearValues() { return npClearValues(address()); }
+    public @NativeType("VkClearValue const *") VkClearValue.@Nullable Buffer pClearValues() { return npClearValues(address()); }
 
     /** Sets the specified value to the {@code sType} field. */
     public VkRenderPassBeginInfo sType(@NativeType("VkStructureType") int value) { nsType(address(), value); return this; }
@@ -167,7 +161,6 @@ public class VkRenderPassBeginInfo extends Struct<VkRenderPassBeginInfo> impleme
         renderArea(renderArea);
         clearValueCount(clearValueCount);
         pClearValues(pClearValues);
-
         return this;
     }
 
@@ -197,7 +190,7 @@ public class VkRenderPassBeginInfo extends Struct<VkRenderPassBeginInfo> impleme
 
     /** Returns a new {@code VkRenderPassBeginInfo} instance allocated with {@link BufferUtils}. */
     public static VkRenderPassBeginInfo create() {
-        ByteBuffer container = BufferUtils.createByteBuffer(SIZEOF);
+        var container = BufferUtils.createByteBuffer(SIZEOF);
         return new VkRenderPassBeginInfo(memAddress(container), container);
     }
 
@@ -235,7 +228,7 @@ public class VkRenderPassBeginInfo extends Struct<VkRenderPassBeginInfo> impleme
      * @param capacity the buffer capacity
      */
     public static VkRenderPassBeginInfo.Buffer create(int capacity) {
-        ByteBuffer container = __create(capacity, SIZEOF);
+        var container = __create(capacity, SIZEOF);
         return new Buffer(memAddress(container), container, -1, 0, capacity, capacity);
     }
 
@@ -294,19 +287,19 @@ public class VkRenderPassBeginInfo extends Struct<VkRenderPassBeginInfo> impleme
 
     // -----------------------------------
 
-    /** Unsafe version of {@link #sType}. */
+    /** Unsafe version of {@link #sType() sType}. */
     public static int nsType(long struct) { return memGetInt(struct + VkRenderPassBeginInfo.STYPE); }
-    /** Unsafe version of {@link #pNext}. */
+    /** Unsafe version of {@link #pNext() pNext}. */
     public static long npNext(long struct) { return memGetAddress(struct + VkRenderPassBeginInfo.PNEXT); }
-    /** Unsafe version of {@link #renderPass}. */
+    /** Unsafe version of {@link #renderPass() renderPass}. */
     public static long nrenderPass(long struct) { return memGetLong(struct + VkRenderPassBeginInfo.RENDERPASS); }
-    /** Unsafe version of {@link #framebuffer}. */
+    /** Unsafe version of {@link #framebuffer() framebuffer}. */
     public static long nframebuffer(long struct) { return memGetLong(struct + VkRenderPassBeginInfo.FRAMEBUFFER); }
-    /** Unsafe version of {@link #renderArea}. */
+    /** Unsafe version of {@link #renderArea() renderArea}. */
     public static VkRect2D nrenderArea(long struct) { return VkRect2D.create(struct + VkRenderPassBeginInfo.RENDERAREA); }
-    /** Unsafe version of {@link #clearValueCount}. */
+    /** Unsafe version of {@link #clearValueCount() clearValueCount}. */
     public static int nclearValueCount(long struct) { return memGetInt(struct + VkRenderPassBeginInfo.CLEARVALUECOUNT); }
-    /** Unsafe version of {@link #pClearValues}. */
+    /** Unsafe version of {@link #pClearValues() pClearValues}. */
     public static VkClearValue.@Nullable Buffer npClearValues(long struct) { return VkClearValue.createSafe(memGetAddress(struct + VkRenderPassBeginInfo.PCLEARVALUES), nclearValueCount(struct)); }
 
     /** Unsafe version of {@link #sType(int) sType}. */
@@ -322,7 +315,12 @@ public class VkRenderPassBeginInfo extends Struct<VkRenderPassBeginInfo> impleme
     /** Sets the specified value to the {@code clearValueCount} field of the specified {@code struct}. */
     public static void nclearValueCount(long struct, int value) { memPutInt(struct + VkRenderPassBeginInfo.CLEARVALUECOUNT, value); }
     /** Unsafe version of {@link #pClearValues(VkClearValue.Buffer) pClearValues}. */
-    public static void npClearValues(long struct, VkClearValue.@Nullable Buffer value) { memPutAddress(struct + VkRenderPassBeginInfo.PCLEARVALUES, memAddressSafe(value)); if (value != null) { nclearValueCount(struct, value.remaining()); } }
+    public static void npClearValues(long struct, VkClearValue.@Nullable Buffer value) {
+        memPutAddress(struct + VkRenderPassBeginInfo.PCLEARVALUES, memAddressSafe(value));
+        if (value != null) {
+            nclearValueCount(struct, value.remaining());
+        }
+    }
 
     // -----------------------------------
 
@@ -368,25 +366,19 @@ public class VkRenderPassBeginInfo extends Struct<VkRenderPassBeginInfo> impleme
         }
 
         /** @return the value of the {@code sType} field. */
-        @NativeType("VkStructureType")
-        public int sType() { return VkRenderPassBeginInfo.nsType(address()); }
+        public @NativeType("VkStructureType") int sType() { return VkRenderPassBeginInfo.nsType(address()); }
         /** @return the value of the {@code pNext} field. */
-        @NativeType("void const *")
-        public long pNext() { return VkRenderPassBeginInfo.npNext(address()); }
+        public @NativeType("void const *") long pNext() { return VkRenderPassBeginInfo.npNext(address()); }
         /** @return the value of the {@code renderPass} field. */
-        @NativeType("VkRenderPass")
-        public long renderPass() { return VkRenderPassBeginInfo.nrenderPass(address()); }
+        public @NativeType("VkRenderPass") long renderPass() { return VkRenderPassBeginInfo.nrenderPass(address()); }
         /** @return the value of the {@code framebuffer} field. */
-        @NativeType("VkFramebuffer")
-        public long framebuffer() { return VkRenderPassBeginInfo.nframebuffer(address()); }
+        public @NativeType("VkFramebuffer") long framebuffer() { return VkRenderPassBeginInfo.nframebuffer(address()); }
         /** @return a {@link VkRect2D} view of the {@code renderArea} field. */
         public VkRect2D renderArea() { return VkRenderPassBeginInfo.nrenderArea(address()); }
         /** @return the value of the {@code clearValueCount} field. */
-        @NativeType("uint32_t")
-        public int clearValueCount() { return VkRenderPassBeginInfo.nclearValueCount(address()); }
+        public @NativeType("uint32_t") int clearValueCount() { return VkRenderPassBeginInfo.nclearValueCount(address()); }
         /** @return a {@link VkClearValue.Buffer} view of the struct array pointed to by the {@code pClearValues} field. */
-        @NativeType("VkClearValue const *")
-        public VkClearValue.@Nullable Buffer pClearValues() { return VkRenderPassBeginInfo.npClearValues(address()); }
+        public @NativeType("VkClearValue const *") VkClearValue.@Nullable Buffer pClearValues() { return VkRenderPassBeginInfo.npClearValues(address()); }
 
         /** Sets the specified value to the {@code sType} field. */
         public VkRenderPassBeginInfo.Buffer sType(@NativeType("VkStructureType") int value) { VkRenderPassBeginInfo.nsType(address(), value); return this; }

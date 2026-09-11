@@ -7,15 +7,33 @@ package org.lwjgl.openxr;
 
 import org.jspecify.annotations.*;
 
-import org.lwjgl.*;
+import java.lang.foreign.*;
 
+import org.lwjgl.*;
 import org.lwjgl.system.*;
+import org.lwjgl.system.ffm.*;
 
 import static org.lwjgl.system.Checks.*;
-import static org.lwjgl.system.JNI.*;
 import static org.lwjgl.system.MemoryUtil.*;
+import static org.lwjgl.system.ffm.FFM.*;
 
 public class EXTRenderModel {
+
+    public static final Binding $ = ffmGenerate(Binding.class, XR.LIBRARY_CONFIG);
+
+    @FFMFunctionAddress
+    @FFMPrefix("xr")
+    public interface Binding {
+        int CreateRenderModelEXT(MemorySegment __functionAddress, @FFMPointer long session, @FFMPointer long createInfo, @FFMPointer long renderModel);
+        int DestroyRenderModelEXT(MemorySegment __functionAddress, @FFMPointer long renderModel);
+        int GetRenderModelPropertiesEXT(MemorySegment __functionAddress, @FFMPointer long renderModel, @FFMNullable @FFMPointer long getInfo, @FFMPointer long properties);
+        int CreateRenderModelSpaceEXT(MemorySegment __functionAddress, @FFMPointer long session, @FFMPointer long createInfo, @FFMPointer long space);
+        int CreateRenderModelAssetEXT(MemorySegment __functionAddress, @FFMPointer long session, @FFMPointer long createInfo, @FFMPointer long asset);
+        int DestroyRenderModelAssetEXT(MemorySegment __functionAddress, @FFMPointer long asset);
+        int GetRenderModelAssetDataEXT(MemorySegment __functionAddress, @FFMPointer long asset, @FFMNullable @FFMPointer long getInfo, @FFMPointer long buffer);
+        int GetRenderModelAssetPropertiesEXT(MemorySegment __functionAddress, @FFMPointer long asset, @FFMNullable @FFMPointer long getInfo, @FFMPointer long properties);
+        int GetRenderModelStateEXT(MemorySegment __functionAddress, @FFMPointer long renderModel, @FFMPointer long getInfo, @FFMPointer long state);
+    }
 
     public static final int XR_EXT_render_model_SPEC_VERSION = 1;
 
@@ -55,16 +73,12 @@ public class EXTRenderModel {
 
     /** {@code XrResult xrCreateRenderModelEXT(XrSession session, XrRenderModelCreateInfoEXT const * createInfo, XrRenderModelEXT * renderModel)} */
     public static int nxrCreateRenderModelEXT(XrSession session, long createInfo, long renderModel) {
-        long __functionAddress = session.getCapabilities().xrCreateRenderModelEXT;
-        if (CHECKS) {
-            check(__functionAddress);
-        }
-        return callPPPI(session.address(), createInfo, renderModel, __functionAddress);
+        var __functionAddress = session.capabilities().xrCreateRenderModelEXT;
+        return $.CreateRenderModelEXT(__functionAddress, session.address(), createInfo, renderModel);
     }
 
     /** {@code XrResult xrCreateRenderModelEXT(XrSession session, XrRenderModelCreateInfoEXT const * createInfo, XrRenderModelEXT * renderModel)} */
-    @NativeType("XrResult")
-    public static int xrCreateRenderModelEXT(XrSession session, @NativeType("XrRenderModelCreateInfoEXT const *") XrRenderModelCreateInfoEXT createInfo, @NativeType("XrRenderModelEXT *") PointerBuffer renderModel) {
+    public static @NativeType("XrResult") int xrCreateRenderModelEXT(XrSession session, @NativeType("XrRenderModelCreateInfoEXT const *") XrRenderModelCreateInfoEXT createInfo, @NativeType("XrRenderModelEXT *") PointerBuffer renderModel) {
         if (CHECKS) {
             check(renderModel, 1);
         }
@@ -74,29 +88,21 @@ public class EXTRenderModel {
     // --- [ xrDestroyRenderModelEXT ] ---
 
     /** {@code XrResult xrDestroyRenderModelEXT(XrRenderModelEXT renderModel)} */
-    @NativeType("XrResult")
-    public static int xrDestroyRenderModelEXT(XrRenderModelEXT renderModel) {
-        long __functionAddress = renderModel.getCapabilities().xrDestroyRenderModelEXT;
-        if (CHECKS) {
-            check(__functionAddress);
-        }
-        return callPI(renderModel.address(), __functionAddress);
+    public static @NativeType("XrResult") int xrDestroyRenderModelEXT(XrRenderModelEXT renderModel) {
+        var __functionAddress = renderModel.capabilities().xrDestroyRenderModelEXT;
+        return $.DestroyRenderModelEXT(__functionAddress, renderModel.address());
     }
 
     // --- [ xrGetRenderModelPropertiesEXT ] ---
 
     /** {@code XrResult xrGetRenderModelPropertiesEXT(XrRenderModelEXT renderModel, XrRenderModelPropertiesGetInfoEXT const * getInfo, XrRenderModelPropertiesEXT * properties)} */
     public static int nxrGetRenderModelPropertiesEXT(XrRenderModelEXT renderModel, long getInfo, long properties) {
-        long __functionAddress = renderModel.getCapabilities().xrGetRenderModelPropertiesEXT;
-        if (CHECKS) {
-            check(__functionAddress);
-        }
-        return callPPPI(renderModel.address(), getInfo, properties, __functionAddress);
+        var __functionAddress = renderModel.capabilities().xrGetRenderModelPropertiesEXT;
+        return $.GetRenderModelPropertiesEXT(__functionAddress, renderModel.address(), getInfo, properties);
     }
 
     /** {@code XrResult xrGetRenderModelPropertiesEXT(XrRenderModelEXT renderModel, XrRenderModelPropertiesGetInfoEXT const * getInfo, XrRenderModelPropertiesEXT * properties)} */
-    @NativeType("XrResult")
-    public static int xrGetRenderModelPropertiesEXT(XrRenderModelEXT renderModel, @NativeType("XrRenderModelPropertiesGetInfoEXT const *") @Nullable XrRenderModelPropertiesGetInfoEXT getInfo, @NativeType("XrRenderModelPropertiesEXT *") XrRenderModelPropertiesEXT properties) {
+    public static @NativeType("XrResult") int xrGetRenderModelPropertiesEXT(XrRenderModelEXT renderModel, @Nullable @NativeType("XrRenderModelPropertiesGetInfoEXT const *") XrRenderModelPropertiesGetInfoEXT getInfo, @NativeType("XrRenderModelPropertiesEXT *") XrRenderModelPropertiesEXT properties) {
         return nxrGetRenderModelPropertiesEXT(renderModel, memAddressSafe(getInfo), properties.address());
     }
 
@@ -104,17 +110,15 @@ public class EXTRenderModel {
 
     /** {@code XrResult xrCreateRenderModelSpaceEXT(XrSession session, XrRenderModelSpaceCreateInfoEXT const * createInfo, XrSpace * space)} */
     public static int nxrCreateRenderModelSpaceEXT(XrSession session, long createInfo, long space) {
-        long __functionAddress = session.getCapabilities().xrCreateRenderModelSpaceEXT;
+        var __functionAddress = session.capabilities().xrCreateRenderModelSpaceEXT;
         if (CHECKS) {
-            check(__functionAddress);
             XrRenderModelSpaceCreateInfoEXT.validate(createInfo);
         }
-        return callPPPI(session.address(), createInfo, space, __functionAddress);
+        return $.CreateRenderModelSpaceEXT(__functionAddress, session.address(), createInfo, space);
     }
 
     /** {@code XrResult xrCreateRenderModelSpaceEXT(XrSession session, XrRenderModelSpaceCreateInfoEXT const * createInfo, XrSpace * space)} */
-    @NativeType("XrResult")
-    public static int xrCreateRenderModelSpaceEXT(XrSession session, @NativeType("XrRenderModelSpaceCreateInfoEXT const *") XrRenderModelSpaceCreateInfoEXT createInfo, @NativeType("XrSpace *") PointerBuffer space) {
+    public static @NativeType("XrResult") int xrCreateRenderModelSpaceEXT(XrSession session, @NativeType("XrRenderModelSpaceCreateInfoEXT const *") XrRenderModelSpaceCreateInfoEXT createInfo, @NativeType("XrSpace *") PointerBuffer space) {
         if (CHECKS) {
             check(space, 1);
         }
@@ -125,16 +129,12 @@ public class EXTRenderModel {
 
     /** {@code XrResult xrCreateRenderModelAssetEXT(XrSession session, XrRenderModelAssetCreateInfoEXT const * createInfo, XrRenderModelAssetEXT * asset)} */
     public static int nxrCreateRenderModelAssetEXT(XrSession session, long createInfo, long asset) {
-        long __functionAddress = session.getCapabilities().xrCreateRenderModelAssetEXT;
-        if (CHECKS) {
-            check(__functionAddress);
-        }
-        return callPPPI(session.address(), createInfo, asset, __functionAddress);
+        var __functionAddress = session.capabilities().xrCreateRenderModelAssetEXT;
+        return $.CreateRenderModelAssetEXT(__functionAddress, session.address(), createInfo, asset);
     }
 
     /** {@code XrResult xrCreateRenderModelAssetEXT(XrSession session, XrRenderModelAssetCreateInfoEXT const * createInfo, XrRenderModelAssetEXT * asset)} */
-    @NativeType("XrResult")
-    public static int xrCreateRenderModelAssetEXT(XrSession session, @NativeType("XrRenderModelAssetCreateInfoEXT const *") XrRenderModelAssetCreateInfoEXT createInfo, @NativeType("XrRenderModelAssetEXT *") PointerBuffer asset) {
+    public static @NativeType("XrResult") int xrCreateRenderModelAssetEXT(XrSession session, @NativeType("XrRenderModelAssetCreateInfoEXT const *") XrRenderModelAssetCreateInfoEXT createInfo, @NativeType("XrRenderModelAssetEXT *") PointerBuffer asset) {
         if (CHECKS) {
             check(asset, 1);
         }
@@ -144,29 +144,21 @@ public class EXTRenderModel {
     // --- [ xrDestroyRenderModelAssetEXT ] ---
 
     /** {@code XrResult xrDestroyRenderModelAssetEXT(XrRenderModelAssetEXT asset)} */
-    @NativeType("XrResult")
-    public static int xrDestroyRenderModelAssetEXT(XrRenderModelAssetEXT asset) {
-        long __functionAddress = asset.getCapabilities().xrDestroyRenderModelAssetEXT;
-        if (CHECKS) {
-            check(__functionAddress);
-        }
-        return callPI(asset.address(), __functionAddress);
+    public static @NativeType("XrResult") int xrDestroyRenderModelAssetEXT(XrRenderModelAssetEXT asset) {
+        var __functionAddress = asset.capabilities().xrDestroyRenderModelAssetEXT;
+        return $.DestroyRenderModelAssetEXT(__functionAddress, asset.address());
     }
 
     // --- [ xrGetRenderModelAssetDataEXT ] ---
 
     /** {@code XrResult xrGetRenderModelAssetDataEXT(XrRenderModelAssetEXT asset, XrRenderModelAssetDataGetInfoEXT const * getInfo, XrRenderModelAssetDataEXT * buffer)} */
     public static int nxrGetRenderModelAssetDataEXT(XrRenderModelAssetEXT asset, long getInfo, long buffer) {
-        long __functionAddress = asset.getCapabilities().xrGetRenderModelAssetDataEXT;
-        if (CHECKS) {
-            check(__functionAddress);
-        }
-        return callPPPI(asset.address(), getInfo, buffer, __functionAddress);
+        var __functionAddress = asset.capabilities().xrGetRenderModelAssetDataEXT;
+        return $.GetRenderModelAssetDataEXT(__functionAddress, asset.address(), getInfo, buffer);
     }
 
     /** {@code XrResult xrGetRenderModelAssetDataEXT(XrRenderModelAssetEXT asset, XrRenderModelAssetDataGetInfoEXT const * getInfo, XrRenderModelAssetDataEXT * buffer)} */
-    @NativeType("XrResult")
-    public static int xrGetRenderModelAssetDataEXT(XrRenderModelAssetEXT asset, @NativeType("XrRenderModelAssetDataGetInfoEXT const *") @Nullable XrRenderModelAssetDataGetInfoEXT getInfo, @NativeType("XrRenderModelAssetDataEXT *") XrRenderModelAssetDataEXT buffer) {
+    public static @NativeType("XrResult") int xrGetRenderModelAssetDataEXT(XrRenderModelAssetEXT asset, @Nullable @NativeType("XrRenderModelAssetDataGetInfoEXT const *") XrRenderModelAssetDataGetInfoEXT getInfo, @NativeType("XrRenderModelAssetDataEXT *") XrRenderModelAssetDataEXT buffer) {
         return nxrGetRenderModelAssetDataEXT(asset, memAddressSafe(getInfo), buffer.address());
     }
 
@@ -174,16 +166,12 @@ public class EXTRenderModel {
 
     /** {@code XrResult xrGetRenderModelAssetPropertiesEXT(XrRenderModelAssetEXT asset, XrRenderModelAssetPropertiesGetInfoEXT const * getInfo, XrRenderModelAssetPropertiesEXT * properties)} */
     public static int nxrGetRenderModelAssetPropertiesEXT(XrRenderModelAssetEXT asset, long getInfo, long properties) {
-        long __functionAddress = asset.getCapabilities().xrGetRenderModelAssetPropertiesEXT;
-        if (CHECKS) {
-            check(__functionAddress);
-        }
-        return callPPPI(asset.address(), getInfo, properties, __functionAddress);
+        var __functionAddress = asset.capabilities().xrGetRenderModelAssetPropertiesEXT;
+        return $.GetRenderModelAssetPropertiesEXT(__functionAddress, asset.address(), getInfo, properties);
     }
 
     /** {@code XrResult xrGetRenderModelAssetPropertiesEXT(XrRenderModelAssetEXT asset, XrRenderModelAssetPropertiesGetInfoEXT const * getInfo, XrRenderModelAssetPropertiesEXT * properties)} */
-    @NativeType("XrResult")
-    public static int xrGetRenderModelAssetPropertiesEXT(XrRenderModelAssetEXT asset, @NativeType("XrRenderModelAssetPropertiesGetInfoEXT const *") @Nullable XrRenderModelAssetPropertiesGetInfoEXT getInfo, @NativeType("XrRenderModelAssetPropertiesEXT *") XrRenderModelAssetPropertiesEXT properties) {
+    public static @NativeType("XrResult") int xrGetRenderModelAssetPropertiesEXT(XrRenderModelAssetEXT asset, @Nullable @NativeType("XrRenderModelAssetPropertiesGetInfoEXT const *") XrRenderModelAssetPropertiesGetInfoEXT getInfo, @NativeType("XrRenderModelAssetPropertiesEXT *") XrRenderModelAssetPropertiesEXT properties) {
         return nxrGetRenderModelAssetPropertiesEXT(asset, memAddressSafe(getInfo), properties.address());
     }
 
@@ -191,16 +179,12 @@ public class EXTRenderModel {
 
     /** {@code XrResult xrGetRenderModelStateEXT(XrRenderModelEXT renderModel, XrRenderModelStateGetInfoEXT const * getInfo, XrRenderModelStateEXT * state)} */
     public static int nxrGetRenderModelStateEXT(XrRenderModelEXT renderModel, long getInfo, long state) {
-        long __functionAddress = renderModel.getCapabilities().xrGetRenderModelStateEXT;
-        if (CHECKS) {
-            check(__functionAddress);
-        }
-        return callPPPI(renderModel.address(), getInfo, state, __functionAddress);
+        var __functionAddress = renderModel.capabilities().xrGetRenderModelStateEXT;
+        return $.GetRenderModelStateEXT(__functionAddress, renderModel.address(), getInfo, state);
     }
 
     /** {@code XrResult xrGetRenderModelStateEXT(XrRenderModelEXT renderModel, XrRenderModelStateGetInfoEXT const * getInfo, XrRenderModelStateEXT * state)} */
-    @NativeType("XrResult")
-    public static int xrGetRenderModelStateEXT(XrRenderModelEXT renderModel, @NativeType("XrRenderModelStateGetInfoEXT const *") XrRenderModelStateGetInfoEXT getInfo, @NativeType("XrRenderModelStateEXT *") XrRenderModelStateEXT state) {
+    public static @NativeType("XrResult") int xrGetRenderModelStateEXT(XrRenderModelEXT renderModel, @NativeType("XrRenderModelStateGetInfoEXT const *") XrRenderModelStateGetInfoEXT getInfo, @NativeType("XrRenderModelStateEXT *") XrRenderModelStateEXT state) {
         return nxrGetRenderModelStateEXT(renderModel, getInfo.address(), state.address());
     }
 

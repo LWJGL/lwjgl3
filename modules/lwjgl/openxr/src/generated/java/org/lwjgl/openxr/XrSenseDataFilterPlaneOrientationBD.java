@@ -14,7 +14,6 @@ import org.lwjgl.system.*;
 
 import static org.lwjgl.system.Checks.*;
 import static org.lwjgl.system.MemoryUtil.*;
-import static org.lwjgl.system.MemoryStack.*;
 
 /**
  * <pre>{@code
@@ -41,7 +40,7 @@ public class XrSenseDataFilterPlaneOrientationBD extends Struct<XrSenseDataFilte
         ORIENTATIONS;
 
     static {
-        Layout layout = __struct(
+        var layout = __struct(
             __member(4),
             __member(POINTER_SIZE),
             __member(4),
@@ -73,24 +72,21 @@ public class XrSenseDataFilterPlaneOrientationBD extends Struct<XrSenseDataFilte
      * <p>The created instance holds a strong reference to the container object.</p>
      */
     public XrSenseDataFilterPlaneOrientationBD(ByteBuffer container) {
-        super(memAddress(container), __checkContainer(container, SIZEOF));
+        __checkContainer(container, SIZEOF);
+        super(memAddress(container), container);
     }
 
     @Override
     public int sizeof() { return SIZEOF; }
 
     /** @return the value of the {@code type} field. */
-    @NativeType("XrStructureType")
-    public int type() { return ntype(address()); }
+    public @NativeType("XrStructureType") int type() { return ntype(address()); }
     /** @return the value of the {@code next} field. */
-    @NativeType("void const *")
-    public long next() { return nnext(address()); }
+    public @NativeType("void const *") long next() { return nnext(address()); }
     /** @return the value of the {@code orientationCount} field. */
-    @NativeType("uint32_t")
-    public int orientationCount() { return norientationCount(address()); }
+    public @NativeType("uint32_t") int orientationCount() { return norientationCount(address()); }
     /** @return a {@link IntBuffer} view of the data pointed to by the {@code orientations} field. */
-    @NativeType("XrPlaneOrientationBD *")
-    public IntBuffer orientations() { return norientations(address()); }
+    public @NativeType("XrPlaneOrientationBD *") IntBuffer orientations() { return norientations(address()); }
 
     /** Sets the specified value to the {@code type} field. */
     public XrSenseDataFilterPlaneOrientationBD type(@NativeType("XrStructureType") int value) { ntype(address(), value); return this; }
@@ -110,7 +106,6 @@ public class XrSenseDataFilterPlaneOrientationBD extends Struct<XrSenseDataFilte
         type(type);
         next(next);
         orientations(orientations);
-
         return this;
     }
 
@@ -140,7 +135,7 @@ public class XrSenseDataFilterPlaneOrientationBD extends Struct<XrSenseDataFilte
 
     /** Returns a new {@code XrSenseDataFilterPlaneOrientationBD} instance allocated with {@link BufferUtils}. */
     public static XrSenseDataFilterPlaneOrientationBD create() {
-        ByteBuffer container = BufferUtils.createByteBuffer(SIZEOF);
+        var container = BufferUtils.createByteBuffer(SIZEOF);
         return new XrSenseDataFilterPlaneOrientationBD(memAddress(container), container);
     }
 
@@ -178,7 +173,7 @@ public class XrSenseDataFilterPlaneOrientationBD extends Struct<XrSenseDataFilte
      * @param capacity the buffer capacity
      */
     public static XrSenseDataFilterPlaneOrientationBD.Buffer create(int capacity) {
-        ByteBuffer container = __create(capacity, SIZEOF);
+        var container = __create(capacity, SIZEOF);
         return new Buffer(memAddress(container), container, -1, 0, capacity, capacity);
     }
 
@@ -237,11 +232,11 @@ public class XrSenseDataFilterPlaneOrientationBD extends Struct<XrSenseDataFilte
 
     // -----------------------------------
 
-    /** Unsafe version of {@link #type}. */
+    /** Unsafe version of {@link #type() type}. */
     public static int ntype(long struct) { return memGetInt(struct + XrSenseDataFilterPlaneOrientationBD.TYPE); }
-    /** Unsafe version of {@link #next}. */
+    /** Unsafe version of {@link #next() next}. */
     public static long nnext(long struct) { return memGetAddress(struct + XrSenseDataFilterPlaneOrientationBD.NEXT); }
-    /** Unsafe version of {@link #orientationCount}. */
+    /** Unsafe version of {@link #orientationCount() orientationCount}. */
     public static int norientationCount(long struct) { return memGetInt(struct + XrSenseDataFilterPlaneOrientationBD.ORIENTATIONCOUNT); }
     /** Unsafe version of {@link #orientations() orientations}. */
     public static IntBuffer norientations(long struct) { return memIntBuffer(memGetAddress(struct + XrSenseDataFilterPlaneOrientationBD.ORIENTATIONS), norientationCount(struct)); }
@@ -253,7 +248,10 @@ public class XrSenseDataFilterPlaneOrientationBD extends Struct<XrSenseDataFilte
     /** Sets the specified value to the {@code orientationCount} field of the specified {@code struct}. */
     public static void norientationCount(long struct, int value) { memPutInt(struct + XrSenseDataFilterPlaneOrientationBD.ORIENTATIONCOUNT, value); }
     /** Unsafe version of {@link #orientations(IntBuffer) orientations}. */
-    public static void norientations(long struct, IntBuffer value) { memPutAddress(struct + XrSenseDataFilterPlaneOrientationBD.ORIENTATIONS, memAddress(value)); norientationCount(struct, value.remaining()); }
+    public static void norientations(long struct, IntBuffer value) {
+        memPutAddress(struct + XrSenseDataFilterPlaneOrientationBD.ORIENTATIONS, memAddress(value));
+        norientationCount(struct, value.remaining());
+    }
 
     /**
      * Validates pointer members that should not be {@code NULL}.
@@ -308,17 +306,13 @@ public class XrSenseDataFilterPlaneOrientationBD extends Struct<XrSenseDataFilte
         }
 
         /** @return the value of the {@code type} field. */
-        @NativeType("XrStructureType")
-        public int type() { return XrSenseDataFilterPlaneOrientationBD.ntype(address()); }
+        public @NativeType("XrStructureType") int type() { return XrSenseDataFilterPlaneOrientationBD.ntype(address()); }
         /** @return the value of the {@code next} field. */
-        @NativeType("void const *")
-        public long next() { return XrSenseDataFilterPlaneOrientationBD.nnext(address()); }
+        public @NativeType("void const *") long next() { return XrSenseDataFilterPlaneOrientationBD.nnext(address()); }
         /** @return the value of the {@code orientationCount} field. */
-        @NativeType("uint32_t")
-        public int orientationCount() { return XrSenseDataFilterPlaneOrientationBD.norientationCount(address()); }
+        public @NativeType("uint32_t") int orientationCount() { return XrSenseDataFilterPlaneOrientationBD.norientationCount(address()); }
         /** @return a {@link IntBuffer} view of the data pointed to by the {@code orientations} field. */
-        @NativeType("XrPlaneOrientationBD *")
-        public IntBuffer orientations() { return XrSenseDataFilterPlaneOrientationBD.norientations(address()); }
+        public @NativeType("XrPlaneOrientationBD *") IntBuffer orientations() { return XrSenseDataFilterPlaneOrientationBD.norientations(address()); }
 
         /** Sets the specified value to the {@code type} field. */
         public XrSenseDataFilterPlaneOrientationBD.Buffer type(@NativeType("XrStructureType") int value) { XrSenseDataFilterPlaneOrientationBD.ntype(address(), value); return this; }

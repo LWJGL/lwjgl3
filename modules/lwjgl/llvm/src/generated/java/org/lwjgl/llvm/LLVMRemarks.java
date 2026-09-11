@@ -10,47 +10,42 @@ import org.jspecify.annotations.*;
 import java.nio.*;
 
 import org.lwjgl.system.*;
+import org.lwjgl.system.ffm.*;
 
-import static org.lwjgl.system.APIUtil.*;
-import static org.lwjgl.system.Checks.*;
-import static org.lwjgl.system.JNI.*;
 import static org.lwjgl.system.MemoryUtil.*;
+import static org.lwjgl.system.ffm.FFM.*;
 
 public class LLVMRemarks {
 
-    /** Contains the function pointers loaded from {@code LLVMCore.getLibrary()}. */
-    public static final class Functions {
+    public static final Binding $ = ffmGenerate(Binding.class, LLVMCore.LIBRARY_CONFIG);
 
-        private Functions() {}
-
-        /** Function address. */
-        public static final long
-            RemarkStringGetData             = apiGetFunctionAddress(LLVMCore.getLibrary(), "LLVMRemarkStringGetData"),
-            RemarkStringGetLen              = apiGetFunctionAddress(LLVMCore.getLibrary(), "LLVMRemarkStringGetLen"),
-            RemarkDebugLocGetSourceFilePath = apiGetFunctionAddress(LLVMCore.getLibrary(), "LLVMRemarkDebugLocGetSourceFilePath"),
-            RemarkDebugLocGetSourceLine     = apiGetFunctionAddress(LLVMCore.getLibrary(), "LLVMRemarkDebugLocGetSourceLine"),
-            RemarkDebugLocGetSourceColumn   = apiGetFunctionAddress(LLVMCore.getLibrary(), "LLVMRemarkDebugLocGetSourceColumn"),
-            RemarkArgGetKey                 = apiGetFunctionAddress(LLVMCore.getLibrary(), "LLVMRemarkArgGetKey"),
-            RemarkArgGetValue               = apiGetFunctionAddress(LLVMCore.getLibrary(), "LLVMRemarkArgGetValue"),
-            RemarkArgGetDebugLoc            = apiGetFunctionAddress(LLVMCore.getLibrary(), "LLVMRemarkArgGetDebugLoc"),
-            RemarkEntryDispose              = apiGetFunctionAddress(LLVMCore.getLibrary(), "LLVMRemarkEntryDispose"),
-            RemarkEntryGetType              = apiGetFunctionAddress(LLVMCore.getLibrary(), "LLVMRemarkEntryGetType"),
-            RemarkEntryGetPassName          = apiGetFunctionAddress(LLVMCore.getLibrary(), "LLVMRemarkEntryGetPassName"),
-            RemarkEntryGetRemarkName        = apiGetFunctionAddress(LLVMCore.getLibrary(), "LLVMRemarkEntryGetRemarkName"),
-            RemarkEntryGetFunctionName      = apiGetFunctionAddress(LLVMCore.getLibrary(), "LLVMRemarkEntryGetFunctionName"),
-            RemarkEntryGetDebugLoc          = apiGetFunctionAddress(LLVMCore.getLibrary(), "LLVMRemarkEntryGetDebugLoc"),
-            RemarkEntryGetHotness           = apiGetFunctionAddress(LLVMCore.getLibrary(), "LLVMRemarkEntryGetHotness"),
-            RemarkEntryGetNumArgs           = apiGetFunctionAddress(LLVMCore.getLibrary(), "LLVMRemarkEntryGetNumArgs"),
-            RemarkEntryGetFirstArg          = apiGetFunctionAddress(LLVMCore.getLibrary(), "LLVMRemarkEntryGetFirstArg"),
-            RemarkEntryGetNextArg           = apiGetFunctionAddress(LLVMCore.getLibrary(), "LLVMRemarkEntryGetNextArg"),
-            RemarkParserCreateYAML          = apiGetFunctionAddress(LLVMCore.getLibrary(), "LLVMRemarkParserCreateYAML"),
-            RemarkParserCreateBitstream     = apiGetFunctionAddressOptional(LLVMCore.getLibrary(), "LLVMRemarkParserCreateBitstream"),
-            RemarkParserGetNext             = apiGetFunctionAddress(LLVMCore.getLibrary(), "LLVMRemarkParserGetNext"),
-            RemarkParserHasError            = apiGetFunctionAddress(LLVMCore.getLibrary(), "LLVMRemarkParserHasError"),
-            RemarkParserGetErrorMessage     = apiGetFunctionAddress(LLVMCore.getLibrary(), "LLVMRemarkParserGetErrorMessage"),
-            RemarkParserDispose             = apiGetFunctionAddress(LLVMCore.getLibrary(), "LLVMRemarkParserDispose"),
-            RemarkVersion                   = apiGetFunctionAddressOptional(LLVMCore.getLibrary(), "LLVMRemarkVersion");
-
+    @FFMPrefix("LLVM")
+    public interface Binding {
+        @FFMPointer long RemarkStringGetData(@FFMPointer long String);
+        int RemarkStringGetLen(@FFMPointer long String);
+        @FFMPointer long RemarkDebugLocGetSourceFilePath(@FFMPointer long DL);
+        int RemarkDebugLocGetSourceLine(@FFMPointer long DL);
+        int RemarkDebugLocGetSourceColumn(@FFMPointer long DL);
+        @FFMPointer long RemarkArgGetKey(@FFMPointer long Arg);
+        @FFMPointer long RemarkArgGetValue(@FFMPointer long Arg);
+        @FFMPointer long RemarkArgGetDebugLoc(@FFMPointer long Arg);
+        void RemarkEntryDispose(@FFMPointer long Remark);
+        int RemarkEntryGetType(@FFMPointer long Remark);
+        @FFMPointer long RemarkEntryGetPassName(@FFMPointer long Remark);
+        @FFMPointer long RemarkEntryGetRemarkName(@FFMPointer long Remark);
+        @FFMPointer long RemarkEntryGetFunctionName(@FFMPointer long Remark);
+        @FFMPointer long RemarkEntryGetDebugLoc(@FFMPointer long Remark);
+        long RemarkEntryGetHotness(@FFMPointer long Remark);
+        int RemarkEntryGetNumArgs(@FFMPointer long Remark);
+        @FFMPointer long RemarkEntryGetFirstArg(@FFMPointer long Remark);
+        @FFMPointer long RemarkEntryGetNextArg(@FFMPointer long It, @FFMPointer long Remark);
+        @FFMPointer long RemarkParserCreateYAML(@FFMPointer long Buf, long Size);
+        @FFMPointer long RemarkParserCreateBitstream(@FFMPointer long Buf, long Size);
+        @FFMPointer long RemarkParserGetNext(@FFMPointer long Parser);
+        @FFMBooleanInt boolean RemarkParserHasError(@FFMPointer long Parser);
+        @FFMPointer long RemarkParserGetErrorMessage(@FFMPointer long Parser);
+        void RemarkParserDispose(@FFMPointer long Parser);
+        int RemarkVersion();
     }
 
     public static final int REMARKS_API_VERSION = 1;
@@ -71,295 +66,163 @@ public class LLVMRemarks {
     // --- [ LLVMRemarkStringGetData ] ---
 
     /** {@code char const * LLVMRemarkStringGetData(LLVMRemarkStringRef String)} */
-    public static long nLLVMRemarkStringGetData(long String) {
-        long __functionAddress = Functions.RemarkStringGetData;
-        if (CHECKS) {
-            check(String);
-        }
-        return invokePP(String, __functionAddress);
-    }
-
-    /** {@code char const * LLVMRemarkStringGetData(LLVMRemarkStringRef String)} */
-    @NativeType("char const *")
-    public static @Nullable String LLVMRemarkStringGetData(@NativeType("LLVMRemarkStringRef") long String) {
-        long __result = nLLVMRemarkStringGetData(String);
+    public static @Nullable @NativeType("char const *") String LLVMRemarkStringGetData(@NativeType("LLVMRemarkStringRef") long String) {
+        var __result = $.RemarkStringGetData(String);
         return memUTF8Safe(__result);
     }
 
     // --- [ LLVMRemarkStringGetLen ] ---
 
     /** {@code uint32_t LLVMRemarkStringGetLen(LLVMRemarkStringRef String)} */
-    @NativeType("uint32_t")
-    public static int LLVMRemarkStringGetLen(@NativeType("LLVMRemarkStringRef") long String) {
-        long __functionAddress = Functions.RemarkStringGetLen;
-        if (CHECKS) {
-            check(String);
-        }
-        return invokePI(String, __functionAddress);
+    public static @NativeType("uint32_t") int LLVMRemarkStringGetLen(@NativeType("LLVMRemarkStringRef") long String) {
+        return $.RemarkStringGetLen(String);
     }
 
     // --- [ LLVMRemarkDebugLocGetSourceFilePath ] ---
 
     /** {@code LLVMRemarkStringRef LLVMRemarkDebugLocGetSourceFilePath(LLVMRemarkDebugLocRef DL)} */
-    @NativeType("LLVMRemarkStringRef")
-    public static long LLVMRemarkDebugLocGetSourceFilePath(@NativeType("LLVMRemarkDebugLocRef") long DL) {
-        long __functionAddress = Functions.RemarkDebugLocGetSourceFilePath;
-        if (CHECKS) {
-            check(DL);
-        }
-        return invokePP(DL, __functionAddress);
+    public static @NativeType("LLVMRemarkStringRef") long LLVMRemarkDebugLocGetSourceFilePath(@NativeType("LLVMRemarkDebugLocRef") long DL) {
+        return $.RemarkDebugLocGetSourceFilePath(DL);
     }
 
     // --- [ LLVMRemarkDebugLocGetSourceLine ] ---
 
     /** {@code uint32_t LLVMRemarkDebugLocGetSourceLine(LLVMRemarkDebugLocRef DL)} */
-    @NativeType("uint32_t")
-    public static int LLVMRemarkDebugLocGetSourceLine(@NativeType("LLVMRemarkDebugLocRef") long DL) {
-        long __functionAddress = Functions.RemarkDebugLocGetSourceLine;
-        if (CHECKS) {
-            check(DL);
-        }
-        return invokePI(DL, __functionAddress);
+    public static @NativeType("uint32_t") int LLVMRemarkDebugLocGetSourceLine(@NativeType("LLVMRemarkDebugLocRef") long DL) {
+        return $.RemarkDebugLocGetSourceLine(DL);
     }
 
     // --- [ LLVMRemarkDebugLocGetSourceColumn ] ---
 
     /** {@code uint32_t LLVMRemarkDebugLocGetSourceColumn(LLVMRemarkDebugLocRef DL)} */
-    @NativeType("uint32_t")
-    public static int LLVMRemarkDebugLocGetSourceColumn(@NativeType("LLVMRemarkDebugLocRef") long DL) {
-        long __functionAddress = Functions.RemarkDebugLocGetSourceColumn;
-        if (CHECKS) {
-            check(DL);
-        }
-        return invokePI(DL, __functionAddress);
+    public static @NativeType("uint32_t") int LLVMRemarkDebugLocGetSourceColumn(@NativeType("LLVMRemarkDebugLocRef") long DL) {
+        return $.RemarkDebugLocGetSourceColumn(DL);
     }
 
     // --- [ LLVMRemarkArgGetKey ] ---
 
     /** {@code LLVMRemarkStringRef LLVMRemarkArgGetKey(LLVMRemarkArgRef Arg)} */
-    @NativeType("LLVMRemarkStringRef")
-    public static long LLVMRemarkArgGetKey(@NativeType("LLVMRemarkArgRef") long Arg) {
-        long __functionAddress = Functions.RemarkArgGetKey;
-        if (CHECKS) {
-            check(Arg);
-        }
-        return invokePP(Arg, __functionAddress);
+    public static @NativeType("LLVMRemarkStringRef") long LLVMRemarkArgGetKey(@NativeType("LLVMRemarkArgRef") long Arg) {
+        return $.RemarkArgGetKey(Arg);
     }
 
     // --- [ LLVMRemarkArgGetValue ] ---
 
     /** {@code LLVMRemarkStringRef LLVMRemarkArgGetValue(LLVMRemarkArgRef Arg)} */
-    @NativeType("LLVMRemarkStringRef")
-    public static long LLVMRemarkArgGetValue(@NativeType("LLVMRemarkArgRef") long Arg) {
-        long __functionAddress = Functions.RemarkArgGetValue;
-        if (CHECKS) {
-            check(Arg);
-        }
-        return invokePP(Arg, __functionAddress);
+    public static @NativeType("LLVMRemarkStringRef") long LLVMRemarkArgGetValue(@NativeType("LLVMRemarkArgRef") long Arg) {
+        return $.RemarkArgGetValue(Arg);
     }
 
     // --- [ LLVMRemarkArgGetDebugLoc ] ---
 
     /** {@code LLVMRemarkDebugLocRef LLVMRemarkArgGetDebugLoc(LLVMRemarkArgRef Arg)} */
-    @NativeType("LLVMRemarkDebugLocRef")
-    public static long LLVMRemarkArgGetDebugLoc(@NativeType("LLVMRemarkArgRef") long Arg) {
-        long __functionAddress = Functions.RemarkArgGetDebugLoc;
-        if (CHECKS) {
-            check(Arg);
-        }
-        return invokePP(Arg, __functionAddress);
+    public static @NativeType("LLVMRemarkDebugLocRef") long LLVMRemarkArgGetDebugLoc(@NativeType("LLVMRemarkArgRef") long Arg) {
+        return $.RemarkArgGetDebugLoc(Arg);
     }
 
     // --- [ LLVMRemarkEntryDispose ] ---
 
     /** {@code void LLVMRemarkEntryDispose(LLVMRemarkEntryRef Remark)} */
     public static void LLVMRemarkEntryDispose(@NativeType("LLVMRemarkEntryRef") long Remark) {
-        long __functionAddress = Functions.RemarkEntryDispose;
-        if (CHECKS) {
-            check(Remark);
-        }
-        invokePV(Remark, __functionAddress);
+        $.RemarkEntryDispose(Remark);
     }
 
     // --- [ LLVMRemarkEntryGetType ] ---
 
     /** {@code enum LLVMRemarkType LLVMRemarkEntryGetType(LLVMRemarkEntryRef Remark)} */
-    @NativeType("enum LLVMRemarkType")
-    public static int LLVMRemarkEntryGetType(@NativeType("LLVMRemarkEntryRef") long Remark) {
-        long __functionAddress = Functions.RemarkEntryGetType;
-        if (CHECKS) {
-            check(Remark);
-        }
-        return invokePI(Remark, __functionAddress);
+    public static @NativeType("enum LLVMRemarkType") int LLVMRemarkEntryGetType(@NativeType("LLVMRemarkEntryRef") long Remark) {
+        return $.RemarkEntryGetType(Remark);
     }
 
     // --- [ LLVMRemarkEntryGetPassName ] ---
 
     /** {@code LLVMRemarkStringRef LLVMRemarkEntryGetPassName(LLVMRemarkEntryRef Remark)} */
-    @NativeType("LLVMRemarkStringRef")
-    public static long LLVMRemarkEntryGetPassName(@NativeType("LLVMRemarkEntryRef") long Remark) {
-        long __functionAddress = Functions.RemarkEntryGetPassName;
-        if (CHECKS) {
-            check(Remark);
-        }
-        return invokePP(Remark, __functionAddress);
+    public static @NativeType("LLVMRemarkStringRef") long LLVMRemarkEntryGetPassName(@NativeType("LLVMRemarkEntryRef") long Remark) {
+        return $.RemarkEntryGetPassName(Remark);
     }
 
     // --- [ LLVMRemarkEntryGetRemarkName ] ---
 
     /** {@code LLVMRemarkStringRef LLVMRemarkEntryGetRemarkName(LLVMRemarkEntryRef Remark)} */
-    @NativeType("LLVMRemarkStringRef")
-    public static long LLVMRemarkEntryGetRemarkName(@NativeType("LLVMRemarkEntryRef") long Remark) {
-        long __functionAddress = Functions.RemarkEntryGetRemarkName;
-        if (CHECKS) {
-            check(Remark);
-        }
-        return invokePP(Remark, __functionAddress);
+    public static @NativeType("LLVMRemarkStringRef") long LLVMRemarkEntryGetRemarkName(@NativeType("LLVMRemarkEntryRef") long Remark) {
+        return $.RemarkEntryGetRemarkName(Remark);
     }
 
     // --- [ LLVMRemarkEntryGetFunctionName ] ---
 
     /** {@code LLVMRemarkStringRef LLVMRemarkEntryGetFunctionName(LLVMRemarkEntryRef Remark)} */
-    @NativeType("LLVMRemarkStringRef")
-    public static long LLVMRemarkEntryGetFunctionName(@NativeType("LLVMRemarkEntryRef") long Remark) {
-        long __functionAddress = Functions.RemarkEntryGetFunctionName;
-        if (CHECKS) {
-            check(Remark);
-        }
-        return invokePP(Remark, __functionAddress);
+    public static @NativeType("LLVMRemarkStringRef") long LLVMRemarkEntryGetFunctionName(@NativeType("LLVMRemarkEntryRef") long Remark) {
+        return $.RemarkEntryGetFunctionName(Remark);
     }
 
     // --- [ LLVMRemarkEntryGetDebugLoc ] ---
 
     /** {@code LLVMRemarkDebugLocRef LLVMRemarkEntryGetDebugLoc(LLVMRemarkEntryRef Remark)} */
-    @NativeType("LLVMRemarkDebugLocRef")
-    public static long LLVMRemarkEntryGetDebugLoc(@NativeType("LLVMRemarkEntryRef") long Remark) {
-        long __functionAddress = Functions.RemarkEntryGetDebugLoc;
-        if (CHECKS) {
-            check(Remark);
-        }
-        return invokePP(Remark, __functionAddress);
+    public static @NativeType("LLVMRemarkDebugLocRef") long LLVMRemarkEntryGetDebugLoc(@NativeType("LLVMRemarkEntryRef") long Remark) {
+        return $.RemarkEntryGetDebugLoc(Remark);
     }
 
     // --- [ LLVMRemarkEntryGetHotness ] ---
 
     /** {@code uint64_t LLVMRemarkEntryGetHotness(LLVMRemarkEntryRef Remark)} */
-    @NativeType("uint64_t")
-    public static long LLVMRemarkEntryGetHotness(@NativeType("LLVMRemarkEntryRef") long Remark) {
-        long __functionAddress = Functions.RemarkEntryGetHotness;
-        if (CHECKS) {
-            check(Remark);
-        }
-        return invokePJ(Remark, __functionAddress);
+    public static @NativeType("uint64_t") long LLVMRemarkEntryGetHotness(@NativeType("LLVMRemarkEntryRef") long Remark) {
+        return $.RemarkEntryGetHotness(Remark);
     }
 
     // --- [ LLVMRemarkEntryGetNumArgs ] ---
 
     /** {@code uint32_t LLVMRemarkEntryGetNumArgs(LLVMRemarkEntryRef Remark)} */
-    @NativeType("uint32_t")
-    public static int LLVMRemarkEntryGetNumArgs(@NativeType("LLVMRemarkEntryRef") long Remark) {
-        long __functionAddress = Functions.RemarkEntryGetNumArgs;
-        if (CHECKS) {
-            check(Remark);
-        }
-        return invokePI(Remark, __functionAddress);
+    public static @NativeType("uint32_t") int LLVMRemarkEntryGetNumArgs(@NativeType("LLVMRemarkEntryRef") long Remark) {
+        return $.RemarkEntryGetNumArgs(Remark);
     }
 
     // --- [ LLVMRemarkEntryGetFirstArg ] ---
 
     /** {@code LLVMRemarkArgRef LLVMRemarkEntryGetFirstArg(LLVMRemarkEntryRef Remark)} */
-    @NativeType("LLVMRemarkArgRef")
-    public static long LLVMRemarkEntryGetFirstArg(@NativeType("LLVMRemarkEntryRef") long Remark) {
-        long __functionAddress = Functions.RemarkEntryGetFirstArg;
-        if (CHECKS) {
-            check(Remark);
-        }
-        return invokePP(Remark, __functionAddress);
+    public static @NativeType("LLVMRemarkArgRef") long LLVMRemarkEntryGetFirstArg(@NativeType("LLVMRemarkEntryRef") long Remark) {
+        return $.RemarkEntryGetFirstArg(Remark);
     }
 
     // --- [ LLVMRemarkEntryGetNextArg ] ---
 
     /** {@code LLVMRemarkArgRef LLVMRemarkEntryGetNextArg(LLVMRemarkArgRef It, LLVMRemarkEntryRef Remark)} */
-    @NativeType("LLVMRemarkArgRef")
-    public static long LLVMRemarkEntryGetNextArg(@NativeType("LLVMRemarkArgRef") long It, @NativeType("LLVMRemarkEntryRef") long Remark) {
-        long __functionAddress = Functions.RemarkEntryGetNextArg;
-        if (CHECKS) {
-            check(It);
-            check(Remark);
-        }
-        return invokePPP(It, Remark, __functionAddress);
+    public static @NativeType("LLVMRemarkArgRef") long LLVMRemarkEntryGetNextArg(@NativeType("LLVMRemarkArgRef") long It, @NativeType("LLVMRemarkEntryRef") long Remark) {
+        return $.RemarkEntryGetNextArg(It, Remark);
     }
 
     // --- [ LLVMRemarkParserCreateYAML ] ---
 
     /** {@code LLVMRemarkParserRef LLVMRemarkParserCreateYAML(void const * Buf, uint64_t Size)} */
-    public static long nLLVMRemarkParserCreateYAML(long Buf, long Size) {
-        long __functionAddress = Functions.RemarkParserCreateYAML;
-        return invokePJP(Buf, Size, __functionAddress);
-    }
-
-    /** {@code LLVMRemarkParserRef LLVMRemarkParserCreateYAML(void const * Buf, uint64_t Size)} */
-    @NativeType("LLVMRemarkParserRef")
-    public static long LLVMRemarkParserCreateYAML(@NativeType("void const *") ByteBuffer Buf) {
-        return nLLVMRemarkParserCreateYAML(memAddress(Buf), Buf.remaining());
+    public static @NativeType("LLVMRemarkParserRef") long LLVMRemarkParserCreateYAML(@NativeType("void const *") ByteBuffer Buf) {
+        return $.RemarkParserCreateYAML(memAddress(Buf), (long)Buf.remaining());
     }
 
     // --- [ LLVMRemarkParserCreateBitstream ] ---
 
     /** {@code LLVMRemarkParserRef LLVMRemarkParserCreateBitstream(void const * Buf, uint64_t Size)} */
-    public static long nLLVMRemarkParserCreateBitstream(long Buf, long Size) {
-        long __functionAddress = Functions.RemarkParserCreateBitstream;
-        if (CHECKS) {
-            check(__functionAddress);
-        }
-        return invokePJP(Buf, Size, __functionAddress);
-    }
-
-    /** {@code LLVMRemarkParserRef LLVMRemarkParserCreateBitstream(void const * Buf, uint64_t Size)} */
-    @NativeType("LLVMRemarkParserRef")
-    public static long LLVMRemarkParserCreateBitstream(@NativeType("void const *") ByteBuffer Buf) {
-        return nLLVMRemarkParserCreateBitstream(memAddress(Buf), Buf.remaining());
+    public static @NativeType("LLVMRemarkParserRef") long LLVMRemarkParserCreateBitstream(@NativeType("void const *") ByteBuffer Buf) {
+        return $.RemarkParserCreateBitstream(memAddress(Buf), (long)Buf.remaining());
     }
 
     // --- [ LLVMRemarkParserGetNext ] ---
 
     /** {@code LLVMRemarkEntryRef LLVMRemarkParserGetNext(LLVMRemarkParserRef Parser)} */
-    @NativeType("LLVMRemarkEntryRef")
-    public static long LLVMRemarkParserGetNext(@NativeType("LLVMRemarkParserRef") long Parser) {
-        long __functionAddress = Functions.RemarkParserGetNext;
-        if (CHECKS) {
-            check(Parser);
-        }
-        return invokePP(Parser, __functionAddress);
+    public static @NativeType("LLVMRemarkEntryRef") long LLVMRemarkParserGetNext(@NativeType("LLVMRemarkParserRef") long Parser) {
+        return $.RemarkParserGetNext(Parser);
     }
 
     // --- [ LLVMRemarkParserHasError ] ---
 
     /** {@code LLVMBool LLVMRemarkParserHasError(LLVMRemarkParserRef Parser)} */
-    @NativeType("LLVMBool")
-    public static boolean LLVMRemarkParserHasError(@NativeType("LLVMRemarkParserRef") long Parser) {
-        long __functionAddress = Functions.RemarkParserHasError;
-        if (CHECKS) {
-            check(Parser);
-        }
-        return invokePI(Parser, __functionAddress) != 0;
+    public static @NativeType("LLVMBool") boolean LLVMRemarkParserHasError(@NativeType("LLVMRemarkParserRef") long Parser) {
+        return $.RemarkParserHasError(Parser);
     }
 
     // --- [ LLVMRemarkParserGetErrorMessage ] ---
 
     /** {@code char const * LLVMRemarkParserGetErrorMessage(LLVMRemarkParserRef Parser)} */
-    public static long nLLVMRemarkParserGetErrorMessage(long Parser) {
-        long __functionAddress = Functions.RemarkParserGetErrorMessage;
-        if (CHECKS) {
-            check(Parser);
-        }
-        return invokePP(Parser, __functionAddress);
-    }
-
-    /** {@code char const * LLVMRemarkParserGetErrorMessage(LLVMRemarkParserRef Parser)} */
-    @NativeType("char const *")
-    public static @Nullable String LLVMRemarkParserGetErrorMessage(@NativeType("LLVMRemarkParserRef") long Parser) {
-        long __result = nLLVMRemarkParserGetErrorMessage(Parser);
+    public static @Nullable @NativeType("char const *") String LLVMRemarkParserGetErrorMessage(@NativeType("LLVMRemarkParserRef") long Parser) {
+        var __result = $.RemarkParserGetErrorMessage(Parser);
         return memUTF8Safe(__result);
     }
 
@@ -367,23 +230,14 @@ public class LLVMRemarks {
 
     /** {@code void LLVMRemarkParserDispose(LLVMRemarkParserRef Parser)} */
     public static void LLVMRemarkParserDispose(@NativeType("LLVMRemarkParserRef") long Parser) {
-        long __functionAddress = Functions.RemarkParserDispose;
-        if (CHECKS) {
-            check(Parser);
-        }
-        invokePV(Parser, __functionAddress);
+        $.RemarkParserDispose(Parser);
     }
 
     // --- [ LLVMRemarkVersion ] ---
 
     /** {@code uint32_t LLVMRemarkVersion(void)} */
-    @NativeType("uint32_t")
-    public static int LLVMRemarkVersion() {
-        long __functionAddress = Functions.RemarkVersion;
-        if (CHECKS) {
-            check(__functionAddress);
-        }
-        return invokeI(__functionAddress);
+    public static @NativeType("uint32_t") int LLVMRemarkVersion() {
+        return $.RemarkVersion();
     }
 
 }

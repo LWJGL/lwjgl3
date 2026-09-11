@@ -7,73 +7,77 @@ package org.lwjgl.util.shaderc;
 
 import org.jspecify.annotations.*;
 
+import java.lang.invoke.*;
 import java.nio.*;
 
 import org.lwjgl.system.*;
+import org.lwjgl.system.ffm.*;
 
 import static org.lwjgl.system.APIUtil.*;
 import static org.lwjgl.system.Checks.*;
-import static org.lwjgl.system.JNI.*;
 import static org.lwjgl.system.MemoryStack.*;
 import static org.lwjgl.system.MemoryUtil.*;
+import static org.lwjgl.system.ffm.FFM.*;
 
 public class Shaderc {
 
+    static final class LazyInit {
+        static final FFMConfig BINDER_CONFIG = ffmConfigBuilder(MethodHandles.lookup()).build();
+    }
+
     private static final SharedLibrary SHADERC = Library.loadNative(Shaderc.class, "org.lwjgl.shaderc", Configuration.SHADERC_LIBRARY_NAME.get(Platform.mapLibraryNameBundled("shaderc")), true);
 
-    /** Contains the function pointers loaded from the shaderc {@link SharedLibrary}. */
-    public static final class Functions {
+    static final FFMConfig LIBRARY_CONFIG = apiGetFFMConfig(SHADERC, LazyInit.BINDER_CONFIG);
 
-        private Functions() {}
+    public static final Binding $ = ffmGenerate(Binding.class, LIBRARY_CONFIG);
 
-        /** Function address. */
-        public static final long
-            compiler_initialize                                         = apiGetFunctionAddress(SHADERC, "shaderc_compiler_initialize"),
-            compiler_release                                            = apiGetFunctionAddress(SHADERC, "shaderc_compiler_release"),
-            compile_options_initialize                                  = apiGetFunctionAddress(SHADERC, "shaderc_compile_options_initialize"),
-            compile_options_clone                                       = apiGetFunctionAddress(SHADERC, "shaderc_compile_options_clone"),
-            compile_options_release                                     = apiGetFunctionAddress(SHADERC, "shaderc_compile_options_release"),
-            compile_options_add_macro_definition                        = apiGetFunctionAddress(SHADERC, "shaderc_compile_options_add_macro_definition"),
-            compile_options_set_source_language                         = apiGetFunctionAddress(SHADERC, "shaderc_compile_options_set_source_language"),
-            compile_options_set_generate_debug_info                     = apiGetFunctionAddress(SHADERC, "shaderc_compile_options_set_generate_debug_info"),
-            compile_options_set_optimization_level                      = apiGetFunctionAddress(SHADERC, "shaderc_compile_options_set_optimization_level"),
-            compile_options_set_forced_version_profile                  = apiGetFunctionAddress(SHADERC, "shaderc_compile_options_set_forced_version_profile"),
-            compile_options_set_include_callbacks                       = apiGetFunctionAddress(SHADERC, "shaderc_compile_options_set_include_callbacks"),
-            compile_options_set_suppress_warnings                       = apiGetFunctionAddress(SHADERC, "shaderc_compile_options_set_suppress_warnings"),
-            compile_options_set_target_env                              = apiGetFunctionAddress(SHADERC, "shaderc_compile_options_set_target_env"),
-            compile_options_set_target_spirv                            = apiGetFunctionAddress(SHADERC, "shaderc_compile_options_set_target_spirv"),
-            compile_options_set_warnings_as_errors                      = apiGetFunctionAddress(SHADERC, "shaderc_compile_options_set_warnings_as_errors"),
-            compile_options_set_limit                                   = apiGetFunctionAddress(SHADERC, "shaderc_compile_options_set_limit"),
-            compile_options_set_auto_bind_uniforms                      = apiGetFunctionAddress(SHADERC, "shaderc_compile_options_set_auto_bind_uniforms"),
-            compile_options_set_auto_combined_image_sampler             = apiGetFunctionAddress(SHADERC, "shaderc_compile_options_set_auto_combined_image_sampler"),
-            compile_options_set_hlsl_io_mapping                         = apiGetFunctionAddress(SHADERC, "shaderc_compile_options_set_hlsl_io_mapping"),
-            compile_options_set_hlsl_offsets                            = apiGetFunctionAddress(SHADERC, "shaderc_compile_options_set_hlsl_offsets"),
-            compile_options_set_binding_base                            = apiGetFunctionAddress(SHADERC, "shaderc_compile_options_set_binding_base"),
-            compile_options_set_binding_base_for_stage                  = apiGetFunctionAddress(SHADERC, "shaderc_compile_options_set_binding_base_for_stage"),
-            compile_options_set_preserve_bindings                       = apiGetFunctionAddress(SHADERC, "shaderc_compile_options_set_preserve_bindings"),
-            compile_options_set_max_id_bound                            = apiGetFunctionAddress(SHADERC, "shaderc_compile_options_set_max_id_bound"),
-            compile_options_set_auto_map_locations                      = apiGetFunctionAddress(SHADERC, "shaderc_compile_options_set_auto_map_locations"),
-            compile_options_set_hlsl_register_set_and_binding_for_stage = apiGetFunctionAddress(SHADERC, "shaderc_compile_options_set_hlsl_register_set_and_binding_for_stage"),
-            compile_options_set_hlsl_register_set_and_binding           = apiGetFunctionAddress(SHADERC, "shaderc_compile_options_set_hlsl_register_set_and_binding"),
-            compile_options_set_hlsl_functionality1                     = apiGetFunctionAddress(SHADERC, "shaderc_compile_options_set_hlsl_functionality1"),
-            compile_options_set_hlsl_16bit_types                        = apiGetFunctionAddress(SHADERC, "shaderc_compile_options_set_hlsl_16bit_types"),
-            compile_options_set_vulkan_rules_relaxed                    = apiGetFunctionAddress(SHADERC, "shaderc_compile_options_set_vulkan_rules_relaxed"),
-            compile_options_set_invert_y                                = apiGetFunctionAddress(SHADERC, "shaderc_compile_options_set_invert_y"),
-            compile_options_set_nan_clamp                               = apiGetFunctionAddress(SHADERC, "shaderc_compile_options_set_nan_clamp"),
-            compile_into_spv                                            = apiGetFunctionAddress(SHADERC, "shaderc_compile_into_spv"),
-            compile_into_spv_assembly                                   = apiGetFunctionAddress(SHADERC, "shaderc_compile_into_spv_assembly"),
-            compile_into_preprocessed_text                              = apiGetFunctionAddress(SHADERC, "shaderc_compile_into_preprocessed_text"),
-            assemble_into_spv                                           = apiGetFunctionAddress(SHADERC, "shaderc_assemble_into_spv"),
-            result_release                                              = apiGetFunctionAddress(SHADERC, "shaderc_result_release"),
-            result_get_length                                           = apiGetFunctionAddress(SHADERC, "shaderc_result_get_length"),
-            result_get_num_warnings                                     = apiGetFunctionAddress(SHADERC, "shaderc_result_get_num_warnings"),
-            result_get_num_errors                                       = apiGetFunctionAddress(SHADERC, "shaderc_result_get_num_errors"),
-            result_get_compilation_status                               = apiGetFunctionAddress(SHADERC, "shaderc_result_get_compilation_status"),
-            result_get_bytes                                            = apiGetFunctionAddress(SHADERC, "shaderc_result_get_bytes"),
-            result_get_error_message                                    = apiGetFunctionAddress(SHADERC, "shaderc_result_get_error_message"),
-            get_spv_version                                             = apiGetFunctionAddress(SHADERC, "shaderc_get_spv_version"),
-            parse_version_profile                                       = apiGetFunctionAddress(SHADERC, "shaderc_parse_version_profile");
-
+    @FFMPrefix("shaderc_")
+    public interface Binding {
+        @FFMPointer long compiler_initialize();
+        void compiler_release(@FFMPointer long compiler);
+        @FFMPointer long compile_options_initialize();
+        @FFMPointer long compile_options_clone(@FFMNullable @FFMPointer long options);
+        void compile_options_release(@FFMNullable @FFMPointer long options);
+        void compile_options_add_macro_definition(@FFMPointer long options, @FFMPointer long name, long name_length, @FFMNullable @FFMPointer long value, long value_length);
+        void compile_options_set_source_language(@FFMPointer long options, @FFMUnsigned int lang);
+        void compile_options_set_generate_debug_info(@FFMPointer long options);
+        void compile_options_set_optimization_level(@FFMPointer long options, @FFMUnsigned int level);
+        void compile_options_set_forced_version_profile(@FFMPointer long options, int version, @FFMUnsigned int profile);
+        void compile_options_set_include_callbacks(@FFMPointer long options, @FFMNullable @FFMPointer long resolver, @FFMNullable @FFMPointer long result_releaser, @FFMNullable @FFMPointer long user_data);
+        void compile_options_set_suppress_warnings(@FFMPointer long options);
+        void compile_options_set_target_env(@FFMPointer long options, @FFMUnsigned int target, @FFMUnsigned int version);
+        void compile_options_set_target_spirv(@FFMPointer long options, @FFMUnsigned int version);
+        void compile_options_set_warnings_as_errors(@FFMPointer long options);
+        void compile_options_set_limit(@FFMPointer long options, @FFMUnsigned int limit, int value);
+        void compile_options_set_auto_bind_uniforms(@FFMPointer long options, boolean auto_bind);
+        void compile_options_set_auto_combined_image_sampler(@FFMPointer long options, boolean upgrade);
+        void compile_options_set_hlsl_io_mapping(@FFMPointer long options, boolean hlsl_iomap);
+        void compile_options_set_hlsl_offsets(@FFMPointer long options, boolean hlsl_offsets);
+        void compile_options_set_binding_base(@FFMPointer long options, @FFMUnsigned int kind, @FFMUnsigned int base);
+        void compile_options_set_binding_base_for_stage(@FFMPointer long options, @FFMUnsigned int shader_kind, @FFMUnsigned int kind, @FFMUnsigned int base);
+        void compile_options_set_preserve_bindings(@FFMPointer long options, boolean preserve_bindings);
+        void compile_options_set_max_id_bound(@FFMPointer long options, @FFMUnsigned int max_id_bound);
+        void compile_options_set_auto_map_locations(@FFMPointer long options, boolean auto_map);
+        void compile_options_set_hlsl_register_set_and_binding_for_stage(@FFMPointer long options, @FFMUnsigned int shader_kind, @FFMPointer long reg, @FFMPointer long set, @FFMPointer long binding);
+        void compile_options_set_hlsl_register_set_and_binding(@FFMPointer long options, @FFMPointer long reg, @FFMPointer long set, @FFMPointer long binding);
+        void compile_options_set_hlsl_functionality1(@FFMPointer long options, boolean enable);
+        void compile_options_set_hlsl_16bit_types(@FFMPointer long options, boolean enable);
+        void compile_options_set_vulkan_rules_relaxed(@FFMPointer long options, boolean enable);
+        void compile_options_set_invert_y(@FFMPointer long options, boolean enable);
+        void compile_options_set_nan_clamp(@FFMPointer long options, boolean enable);
+        @FFMPointer long compile_into_spv(@FFMPointer long compiler, @FFMPointer long source_text, long source_text_size, @FFMUnsigned int shader_kind, @FFMPointer long input_file_name, @FFMPointer long entry_point_name, @FFMNullable @FFMPointer long additional_options);
+        @FFMPointer long compile_into_spv_assembly(@FFMPointer long compiler, @FFMPointer long source_text, long source_text_size, @FFMUnsigned int shader_kind, @FFMPointer long input_file_name, @FFMPointer long entry_point_name, @FFMNullable @FFMPointer long additional_options);
+        @FFMPointer long compile_into_preprocessed_text(@FFMPointer long compiler, @FFMPointer long source_text, long source_text_size, @FFMUnsigned int shader_kind, @FFMPointer long input_file_name, @FFMPointer long entry_point_name, @FFMNullable @FFMPointer long additional_options);
+        @FFMPointer long assemble_into_spv(@FFMPointer long compiler, @FFMPointer long source_assembly, long source_assembly_size, @FFMNullable @FFMPointer long additional_options);
+        void result_release(@FFMPointer long result);
+        long result_get_length(@FFMPointer long result);
+        long result_get_num_warnings(@FFMPointer long result);
+        long result_get_num_errors(@FFMPointer long result);
+        int result_get_compilation_status(@FFMPointer long result);
+        @FFMPointer long result_get_bytes(@FFMPointer long result);
+        @FFMPointer long result_get_error_message(@FFMPointer long result);
+        void get_spv_version(@FFMPointer long version, @FFMPointer long revision);
+        boolean parse_version_profile(@FFMPointer long str, @FFMPointer long version, @FFMPointer long profile);
     }
 
     /** Returns the shaderc {@link SharedLibrary}. */
@@ -301,74 +305,55 @@ public class Shaderc {
     // --- [ shaderc_compiler_initialize ] ---
 
     /** {@code shaderc_compiler_t shaderc_compiler_initialize(void)} */
-    @NativeType("shaderc_compiler_t")
-    public static long shaderc_compiler_initialize() {
-        long __functionAddress = Functions.compiler_initialize;
-        return invokeP(__functionAddress);
+    public static @NativeType("shaderc_compiler_t") long shaderc_compiler_initialize() {
+        return $.compiler_initialize();
     }
 
     // --- [ shaderc_compiler_release ] ---
 
     /** {@code void shaderc_compiler_release(shaderc_compiler_t compiler)} */
     public static void shaderc_compiler_release(@NativeType("shaderc_compiler_t") long compiler) {
-        long __functionAddress = Functions.compiler_release;
-        if (CHECKS) {
-            check(compiler);
-        }
-        invokePV(compiler, __functionAddress);
+        $.compiler_release(compiler);
     }
 
     // --- [ shaderc_compile_options_initialize ] ---
 
     /** {@code shaderc_compile_options_t shaderc_compile_options_initialize(void)} */
-    @NativeType("shaderc_compile_options_t")
-    public static long shaderc_compile_options_initialize() {
-        long __functionAddress = Functions.compile_options_initialize;
-        return invokeP(__functionAddress);
+    public static @NativeType("shaderc_compile_options_t") long shaderc_compile_options_initialize() {
+        return $.compile_options_initialize();
     }
 
     // --- [ shaderc_compile_options_clone ] ---
 
     /** {@code shaderc_compile_options_t shaderc_compile_options_clone(shaderc_compile_options_t const options)} */
-    @NativeType("shaderc_compile_options_t")
-    public static long shaderc_compile_options_clone(@NativeType("shaderc_compile_options_t const") long options) {
-        long __functionAddress = Functions.compile_options_clone;
-        return invokePP(options, __functionAddress);
+    public static @NativeType("shaderc_compile_options_t") long shaderc_compile_options_clone(@NativeType("shaderc_compile_options_t const") long options) {
+        return $.compile_options_clone(options);
     }
 
     // --- [ shaderc_compile_options_release ] ---
 
     /** {@code void shaderc_compile_options_release(shaderc_compile_options_t options)} */
     public static void shaderc_compile_options_release(@NativeType("shaderc_compile_options_t") long options) {
-        long __functionAddress = Functions.compile_options_release;
-        invokePV(options, __functionAddress);
+        $.compile_options_release(options);
     }
 
     // --- [ shaderc_compile_options_add_macro_definition ] ---
 
     /** {@code void shaderc_compile_options_add_macro_definition(shaderc_compile_options_t options, char const * name, size_t name_length, char const * value, size_t value_length)} */
-    public static void nshaderc_compile_options_add_macro_definition(long options, long name, long name_length, long value, long value_length) {
-        long __functionAddress = Functions.compile_options_add_macro_definition;
-        if (CHECKS) {
-            check(options);
-        }
-        invokePPPPPV(options, name, name_length, value, value_length, __functionAddress);
+    public static void shaderc_compile_options_add_macro_definition(@NativeType("shaderc_compile_options_t") long options, @NativeType("char const *") ByteBuffer name, @Nullable @NativeType("char const *") ByteBuffer value) {
+        $.compile_options_add_macro_definition(options, memAddress(name), (long)name.remaining(), memAddressSafe(value), (long)remainingSafe(value));
     }
 
     /** {@code void shaderc_compile_options_add_macro_definition(shaderc_compile_options_t options, char const * name, size_t name_length, char const * value, size_t value_length)} */
-    public static void shaderc_compile_options_add_macro_definition(@NativeType("shaderc_compile_options_t") long options, @NativeType("char const *") ByteBuffer name, @NativeType("char const *") @Nullable ByteBuffer value) {
-        nshaderc_compile_options_add_macro_definition(options, memAddress(name), name.remaining(), memAddressSafe(value), remainingSafe(value));
-    }
-
-    /** {@code void shaderc_compile_options_add_macro_definition(shaderc_compile_options_t options, char const * name, size_t name_length, char const * value, size_t value_length)} */
-    public static void shaderc_compile_options_add_macro_definition(@NativeType("shaderc_compile_options_t") long options, @NativeType("char const *") CharSequence name, @NativeType("char const *") @Nullable CharSequence value) {
-        MemoryStack stack = stackGet(); int stackPointer = stack.getPointer();
+    public static void shaderc_compile_options_add_macro_definition(@NativeType("shaderc_compile_options_t") long options, @NativeType("char const *") CharSequence name, @Nullable @NativeType("char const *") CharSequence value) {
+        var stack = stackGet();
+        var stackPointer = stack.getPointer();
         try {
-            int nameEncodedLength = stack.nUTF8(name, false);
-            long nameEncoded = stack.getPointerAddress();
-            int valueEncodedLength = stack.nUTF8Safe(value, false);
-            long valueEncoded = value == null ? NULL : stack.getPointerAddress();
-            nshaderc_compile_options_add_macro_definition(options, nameEncoded, nameEncodedLength, valueEncoded, valueEncodedLength);
+            var nameEncodedLength = stack.nUTF8(name, false);
+            var nameEncoded = stack.getPointerAddress();
+            var valueEncodedLength = stack.nUTF8Safe(value, false);
+            var valueEncoded = value == null ? NULL : stack.getPointerAddress();
+            $.compile_options_add_macro_definition(options, nameEncoded, nameEncodedLength, valueEncoded, valueEncodedLength);
         } finally {
             stack.setPointer(stackPointer);
         }
@@ -378,226 +363,136 @@ public class Shaderc {
 
     /** {@code void shaderc_compile_options_set_source_language(shaderc_compile_options_t options, shaderc_source_language lang)} */
     public static void shaderc_compile_options_set_source_language(@NativeType("shaderc_compile_options_t") long options, @NativeType("shaderc_source_language") int lang) {
-        long __functionAddress = Functions.compile_options_set_source_language;
-        if (CHECKS) {
-            check(options);
-        }
-        invokePV(options, lang, __functionAddress);
+        $.compile_options_set_source_language(options, lang);
     }
 
     // --- [ shaderc_compile_options_set_generate_debug_info ] ---
 
     /** {@code void shaderc_compile_options_set_generate_debug_info(shaderc_compile_options_t options)} */
     public static void shaderc_compile_options_set_generate_debug_info(@NativeType("shaderc_compile_options_t") long options) {
-        long __functionAddress = Functions.compile_options_set_generate_debug_info;
-        if (CHECKS) {
-            check(options);
-        }
-        invokePV(options, __functionAddress);
+        $.compile_options_set_generate_debug_info(options);
     }
 
     // --- [ shaderc_compile_options_set_optimization_level ] ---
 
     /** {@code void shaderc_compile_options_set_optimization_level(shaderc_compile_options_t options, shaderc_optimization_level level)} */
     public static void shaderc_compile_options_set_optimization_level(@NativeType("shaderc_compile_options_t") long options, @NativeType("shaderc_optimization_level") int level) {
-        long __functionAddress = Functions.compile_options_set_optimization_level;
-        if (CHECKS) {
-            check(options);
-        }
-        invokePV(options, level, __functionAddress);
+        $.compile_options_set_optimization_level(options, level);
     }
 
     // --- [ shaderc_compile_options_set_forced_version_profile ] ---
 
     /** {@code void shaderc_compile_options_set_forced_version_profile(shaderc_compile_options_t options, int version, shaderc_profile profile)} */
     public static void shaderc_compile_options_set_forced_version_profile(@NativeType("shaderc_compile_options_t") long options, int version, @NativeType("shaderc_profile") int profile) {
-        long __functionAddress = Functions.compile_options_set_forced_version_profile;
-        if (CHECKS) {
-            check(options);
-        }
-        invokePV(options, version, profile, __functionAddress);
+        $.compile_options_set_forced_version_profile(options, version, profile);
     }
 
     // --- [ shaderc_compile_options_set_include_callbacks ] ---
 
     /** {@code void shaderc_compile_options_set_include_callbacks(shaderc_compile_options_t options, shaderc_include_resolve_fn resolver, shaderc_include_result_release_fn result_releaser, void * user_data)} */
-    public static void nshaderc_compile_options_set_include_callbacks(long options, long resolver, long result_releaser, long user_data) {
-        long __functionAddress = Functions.compile_options_set_include_callbacks;
-        if (CHECKS) {
-            check(options);
-        }
-        invokePPPPV(options, resolver, result_releaser, user_data, __functionAddress);
-    }
-
-    /** {@code void shaderc_compile_options_set_include_callbacks(shaderc_compile_options_t options, shaderc_include_resolve_fn resolver, shaderc_include_result_release_fn result_releaser, void * user_data)} */
-    public static void shaderc_compile_options_set_include_callbacks(@NativeType("shaderc_compile_options_t") long options, @NativeType("shaderc_include_resolve_fn") @Nullable ShadercIncludeResolveI resolver, @NativeType("shaderc_include_result_release_fn") @Nullable ShadercIncludeResultReleaseI result_releaser, @NativeType("void *") long user_data) {
-        nshaderc_compile_options_set_include_callbacks(options, memAddressSafe(resolver), memAddressSafe(result_releaser), user_data);
+    public static void shaderc_compile_options_set_include_callbacks(@NativeType("shaderc_compile_options_t") long options, @Nullable @NativeType("shaderc_include_resolve_fn") ShadercIncludeResolve resolver, @Nullable @NativeType("shaderc_include_result_release_fn") ShadercIncludeResultRelease result_releaser, @NativeType("void *") long user_data) {
+        $.compile_options_set_include_callbacks(options, memAddressSafe(resolver), memAddressSafe(result_releaser), user_data);
     }
 
     // --- [ shaderc_compile_options_set_suppress_warnings ] ---
 
     /** {@code void shaderc_compile_options_set_suppress_warnings(shaderc_compile_options_t options)} */
     public static void shaderc_compile_options_set_suppress_warnings(@NativeType("shaderc_compile_options_t") long options) {
-        long __functionAddress = Functions.compile_options_set_suppress_warnings;
-        if (CHECKS) {
-            check(options);
-        }
-        invokePV(options, __functionAddress);
+        $.compile_options_set_suppress_warnings(options);
     }
 
     // --- [ shaderc_compile_options_set_target_env ] ---
 
     /** {@code void shaderc_compile_options_set_target_env(shaderc_compile_options_t options, shaderc_target_env target, uint32_t version)} */
     public static void shaderc_compile_options_set_target_env(@NativeType("shaderc_compile_options_t") long options, @NativeType("shaderc_target_env") int target, @NativeType("uint32_t") int version) {
-        long __functionAddress = Functions.compile_options_set_target_env;
-        if (CHECKS) {
-            check(options);
-        }
-        invokePV(options, target, version, __functionAddress);
+        $.compile_options_set_target_env(options, target, version);
     }
 
     // --- [ shaderc_compile_options_set_target_spirv ] ---
 
     /** {@code void shaderc_compile_options_set_target_spirv(shaderc_compile_options_t options, shaderc_spirv_version version)} */
     public static void shaderc_compile_options_set_target_spirv(@NativeType("shaderc_compile_options_t") long options, @NativeType("shaderc_spirv_version") int version) {
-        long __functionAddress = Functions.compile_options_set_target_spirv;
-        if (CHECKS) {
-            check(options);
-        }
-        invokePV(options, version, __functionAddress);
+        $.compile_options_set_target_spirv(options, version);
     }
 
     // --- [ shaderc_compile_options_set_warnings_as_errors ] ---
 
     /** {@code void shaderc_compile_options_set_warnings_as_errors(shaderc_compile_options_t options)} */
     public static void shaderc_compile_options_set_warnings_as_errors(@NativeType("shaderc_compile_options_t") long options) {
-        long __functionAddress = Functions.compile_options_set_warnings_as_errors;
-        if (CHECKS) {
-            check(options);
-        }
-        invokePV(options, __functionAddress);
+        $.compile_options_set_warnings_as_errors(options);
     }
 
     // --- [ shaderc_compile_options_set_limit ] ---
 
     /** {@code void shaderc_compile_options_set_limit(shaderc_compile_options_t options, shaderc_limit limit, int value)} */
     public static void shaderc_compile_options_set_limit(@NativeType("shaderc_compile_options_t") long options, @NativeType("shaderc_limit") int limit, int value) {
-        long __functionAddress = Functions.compile_options_set_limit;
-        if (CHECKS) {
-            check(options);
-        }
-        invokePV(options, limit, value, __functionAddress);
+        $.compile_options_set_limit(options, limit, value);
     }
 
     // --- [ shaderc_compile_options_set_auto_bind_uniforms ] ---
 
     /** {@code void shaderc_compile_options_set_auto_bind_uniforms(shaderc_compile_options_t options, bool auto_bind)} */
     public static void shaderc_compile_options_set_auto_bind_uniforms(@NativeType("shaderc_compile_options_t") long options, @NativeType("bool") boolean auto_bind) {
-        long __functionAddress = Functions.compile_options_set_auto_bind_uniforms;
-        if (CHECKS) {
-            check(options);
-        }
-        invokePV(options, auto_bind, __functionAddress);
+        $.compile_options_set_auto_bind_uniforms(options, auto_bind);
     }
 
     // --- [ shaderc_compile_options_set_auto_combined_image_sampler ] ---
 
     /** {@code void shaderc_compile_options_set_auto_combined_image_sampler(shaderc_compile_options_t options, bool upgrade)} */
     public static void shaderc_compile_options_set_auto_combined_image_sampler(@NativeType("shaderc_compile_options_t") long options, @NativeType("bool") boolean upgrade) {
-        long __functionAddress = Functions.compile_options_set_auto_combined_image_sampler;
-        if (CHECKS) {
-            check(options);
-        }
-        invokePV(options, upgrade, __functionAddress);
+        $.compile_options_set_auto_combined_image_sampler(options, upgrade);
     }
 
     // --- [ shaderc_compile_options_set_hlsl_io_mapping ] ---
 
     /** {@code void shaderc_compile_options_set_hlsl_io_mapping(shaderc_compile_options_t options, bool hlsl_iomap)} */
     public static void shaderc_compile_options_set_hlsl_io_mapping(@NativeType("shaderc_compile_options_t") long options, @NativeType("bool") boolean hlsl_iomap) {
-        long __functionAddress = Functions.compile_options_set_hlsl_io_mapping;
-        if (CHECKS) {
-            check(options);
-        }
-        invokePV(options, hlsl_iomap, __functionAddress);
+        $.compile_options_set_hlsl_io_mapping(options, hlsl_iomap);
     }
 
     // --- [ shaderc_compile_options_set_hlsl_offsets ] ---
 
     /** {@code void shaderc_compile_options_set_hlsl_offsets(shaderc_compile_options_t options, bool hlsl_offsets)} */
     public static void shaderc_compile_options_set_hlsl_offsets(@NativeType("shaderc_compile_options_t") long options, @NativeType("bool") boolean hlsl_offsets) {
-        long __functionAddress = Functions.compile_options_set_hlsl_offsets;
-        if (CHECKS) {
-            check(options);
-        }
-        invokePV(options, hlsl_offsets, __functionAddress);
+        $.compile_options_set_hlsl_offsets(options, hlsl_offsets);
     }
 
     // --- [ shaderc_compile_options_set_binding_base ] ---
 
     /** {@code void shaderc_compile_options_set_binding_base(shaderc_compile_options_t options, shaderc_uniform_kind kind, uint32_t base)} */
     public static void shaderc_compile_options_set_binding_base(@NativeType("shaderc_compile_options_t") long options, @NativeType("shaderc_uniform_kind") int kind, @NativeType("uint32_t") int base) {
-        long __functionAddress = Functions.compile_options_set_binding_base;
-        if (CHECKS) {
-            check(options);
-        }
-        invokePV(options, kind, base, __functionAddress);
+        $.compile_options_set_binding_base(options, kind, base);
     }
 
     // --- [ shaderc_compile_options_set_binding_base_for_stage ] ---
 
     /** {@code void shaderc_compile_options_set_binding_base_for_stage(shaderc_compile_options_t options, shaderc_shader_kind shader_kind, shaderc_uniform_kind kind, uint32_t base)} */
     public static void shaderc_compile_options_set_binding_base_for_stage(@NativeType("shaderc_compile_options_t") long options, @NativeType("shaderc_shader_kind") int shader_kind, @NativeType("shaderc_uniform_kind") int kind, @NativeType("uint32_t") int base) {
-        long __functionAddress = Functions.compile_options_set_binding_base_for_stage;
-        if (CHECKS) {
-            check(options);
-        }
-        invokePV(options, shader_kind, kind, base, __functionAddress);
+        $.compile_options_set_binding_base_for_stage(options, shader_kind, kind, base);
     }
 
     // --- [ shaderc_compile_options_set_preserve_bindings ] ---
 
     /** {@code void shaderc_compile_options_set_preserve_bindings(shaderc_compile_options_t options, bool preserve_bindings)} */
     public static void shaderc_compile_options_set_preserve_bindings(@NativeType("shaderc_compile_options_t") long options, @NativeType("bool") boolean preserve_bindings) {
-        long __functionAddress = Functions.compile_options_set_preserve_bindings;
-        if (CHECKS) {
-            check(options);
-        }
-        invokePV(options, preserve_bindings, __functionAddress);
+        $.compile_options_set_preserve_bindings(options, preserve_bindings);
     }
 
     // --- [ shaderc_compile_options_set_max_id_bound ] ---
 
     /** {@code void shaderc_compile_options_set_max_id_bound(shaderc_compile_options_t options, uint32_t max_id_bound)} */
     public static void shaderc_compile_options_set_max_id_bound(@NativeType("shaderc_compile_options_t") long options, @NativeType("uint32_t") int max_id_bound) {
-        long __functionAddress = Functions.compile_options_set_max_id_bound;
-        if (CHECKS) {
-            check(options);
-        }
-        invokePV(options, max_id_bound, __functionAddress);
+        $.compile_options_set_max_id_bound(options, max_id_bound);
     }
 
     // --- [ shaderc_compile_options_set_auto_map_locations ] ---
 
     /** {@code void shaderc_compile_options_set_auto_map_locations(shaderc_compile_options_t options, bool auto_map)} */
     public static void shaderc_compile_options_set_auto_map_locations(@NativeType("shaderc_compile_options_t") long options, @NativeType("bool") boolean auto_map) {
-        long __functionAddress = Functions.compile_options_set_auto_map_locations;
-        if (CHECKS) {
-            check(options);
-        }
-        invokePV(options, auto_map, __functionAddress);
+        $.compile_options_set_auto_map_locations(options, auto_map);
     }
 
     // --- [ shaderc_compile_options_set_hlsl_register_set_and_binding_for_stage ] ---
-
-    /** {@code void shaderc_compile_options_set_hlsl_register_set_and_binding_for_stage(shaderc_compile_options_t options, shaderc_shader_kind shader_kind, char const * reg, char const * set, char const * binding)} */
-    public static void nshaderc_compile_options_set_hlsl_register_set_and_binding_for_stage(long options, int shader_kind, long reg, long set, long binding) {
-        long __functionAddress = Functions.compile_options_set_hlsl_register_set_and_binding_for_stage;
-        if (CHECKS) {
-            check(options);
-        }
-        invokePPPPV(options, shader_kind, reg, set, binding, __functionAddress);
-    }
 
     /** {@code void shaderc_compile_options_set_hlsl_register_set_and_binding_for_stage(shaderc_compile_options_t options, shaderc_shader_kind shader_kind, char const * reg, char const * set, char const * binding)} */
     public static void shaderc_compile_options_set_hlsl_register_set_and_binding_for_stage(@NativeType("shaderc_compile_options_t") long options, @NativeType("shaderc_shader_kind") int shader_kind, @NativeType("char const *") ByteBuffer reg, @NativeType("char const *") ByteBuffer set, @NativeType("char const *") ByteBuffer binding) {
@@ -606,20 +501,21 @@ public class Shaderc {
             checkNT1(set);
             checkNT1(binding);
         }
-        nshaderc_compile_options_set_hlsl_register_set_and_binding_for_stage(options, shader_kind, memAddress(reg), memAddress(set), memAddress(binding));
+        $.compile_options_set_hlsl_register_set_and_binding_for_stage(options, shader_kind, memAddress(reg), memAddress(set), memAddress(binding));
     }
 
     /** {@code void shaderc_compile_options_set_hlsl_register_set_and_binding_for_stage(shaderc_compile_options_t options, shaderc_shader_kind shader_kind, char const * reg, char const * set, char const * binding)} */
     public static void shaderc_compile_options_set_hlsl_register_set_and_binding_for_stage(@NativeType("shaderc_compile_options_t") long options, @NativeType("shaderc_shader_kind") int shader_kind, @NativeType("char const *") CharSequence reg, @NativeType("char const *") CharSequence set, @NativeType("char const *") CharSequence binding) {
-        MemoryStack stack = stackGet(); int stackPointer = stack.getPointer();
+        var stack = stackGet();
+        var stackPointer = stack.getPointer();
         try {
             stack.nUTF8(reg, true);
-            long regEncoded = stack.getPointerAddress();
+            var regEncoded = stack.getPointerAddress();
             stack.nUTF8(set, true);
-            long setEncoded = stack.getPointerAddress();
+            var setEncoded = stack.getPointerAddress();
             stack.nUTF8(binding, true);
-            long bindingEncoded = stack.getPointerAddress();
-            nshaderc_compile_options_set_hlsl_register_set_and_binding_for_stage(options, shader_kind, regEncoded, setEncoded, bindingEncoded);
+            var bindingEncoded = stack.getPointerAddress();
+            $.compile_options_set_hlsl_register_set_and_binding_for_stage(options, shader_kind, regEncoded, setEncoded, bindingEncoded);
         } finally {
             stack.setPointer(stackPointer);
         }
@@ -628,35 +524,27 @@ public class Shaderc {
     // --- [ shaderc_compile_options_set_hlsl_register_set_and_binding ] ---
 
     /** {@code void shaderc_compile_options_set_hlsl_register_set_and_binding(shaderc_compile_options_t options, char const * reg, char const * set, char const * binding)} */
-    public static void nshaderc_compile_options_set_hlsl_register_set_and_binding(long options, long reg, long set, long binding) {
-        long __functionAddress = Functions.compile_options_set_hlsl_register_set_and_binding;
-        if (CHECKS) {
-            check(options);
-        }
-        invokePPPPV(options, reg, set, binding, __functionAddress);
-    }
-
-    /** {@code void shaderc_compile_options_set_hlsl_register_set_and_binding(shaderc_compile_options_t options, char const * reg, char const * set, char const * binding)} */
     public static void shaderc_compile_options_set_hlsl_register_set_and_binding(@NativeType("shaderc_compile_options_t") long options, @NativeType("char const *") ByteBuffer reg, @NativeType("char const *") ByteBuffer set, @NativeType("char const *") ByteBuffer binding) {
         if (CHECKS) {
             checkNT1(reg);
             checkNT1(set);
             checkNT1(binding);
         }
-        nshaderc_compile_options_set_hlsl_register_set_and_binding(options, memAddress(reg), memAddress(set), memAddress(binding));
+        $.compile_options_set_hlsl_register_set_and_binding(options, memAddress(reg), memAddress(set), memAddress(binding));
     }
 
     /** {@code void shaderc_compile_options_set_hlsl_register_set_and_binding(shaderc_compile_options_t options, char const * reg, char const * set, char const * binding)} */
     public static void shaderc_compile_options_set_hlsl_register_set_and_binding(@NativeType("shaderc_compile_options_t") long options, @NativeType("char const *") CharSequence reg, @NativeType("char const *") CharSequence set, @NativeType("char const *") CharSequence binding) {
-        MemoryStack stack = stackGet(); int stackPointer = stack.getPointer();
+        var stack = stackGet();
+        var stackPointer = stack.getPointer();
         try {
             stack.nUTF8(reg, true);
-            long regEncoded = stack.getPointerAddress();
+            var regEncoded = stack.getPointerAddress();
             stack.nUTF8(set, true);
-            long setEncoded = stack.getPointerAddress();
+            var setEncoded = stack.getPointerAddress();
             stack.nUTF8(binding, true);
-            long bindingEncoded = stack.getPointerAddress();
-            nshaderc_compile_options_set_hlsl_register_set_and_binding(options, regEncoded, setEncoded, bindingEncoded);
+            var bindingEncoded = stack.getPointerAddress();
+            $.compile_options_set_hlsl_register_set_and_binding(options, regEncoded, setEncoded, bindingEncoded);
         } finally {
             stack.setPointer(stackPointer);
         }
@@ -666,90 +554,60 @@ public class Shaderc {
 
     /** {@code void shaderc_compile_options_set_hlsl_functionality1(shaderc_compile_options_t options, bool enable)} */
     public static void shaderc_compile_options_set_hlsl_functionality1(@NativeType("shaderc_compile_options_t") long options, @NativeType("bool") boolean enable) {
-        long __functionAddress = Functions.compile_options_set_hlsl_functionality1;
-        if (CHECKS) {
-            check(options);
-        }
-        invokePV(options, enable, __functionAddress);
+        $.compile_options_set_hlsl_functionality1(options, enable);
     }
 
     // --- [ shaderc_compile_options_set_hlsl_16bit_types ] ---
 
     /** {@code void shaderc_compile_options_set_hlsl_16bit_types(shaderc_compile_options_t options, bool enable)} */
     public static void shaderc_compile_options_set_hlsl_16bit_types(@NativeType("shaderc_compile_options_t") long options, @NativeType("bool") boolean enable) {
-        long __functionAddress = Functions.compile_options_set_hlsl_16bit_types;
-        if (CHECKS) {
-            check(options);
-        }
-        invokePV(options, enable, __functionAddress);
+        $.compile_options_set_hlsl_16bit_types(options, enable);
     }
 
     // --- [ shaderc_compile_options_set_vulkan_rules_relaxed ] ---
 
     /** {@code void shaderc_compile_options_set_vulkan_rules_relaxed(shaderc_compile_options_t options, bool enable)} */
     public static void shaderc_compile_options_set_vulkan_rules_relaxed(@NativeType("shaderc_compile_options_t") long options, @NativeType("bool") boolean enable) {
-        long __functionAddress = Functions.compile_options_set_vulkan_rules_relaxed;
-        if (CHECKS) {
-            check(options);
-        }
-        invokePV(options, enable, __functionAddress);
+        $.compile_options_set_vulkan_rules_relaxed(options, enable);
     }
 
     // --- [ shaderc_compile_options_set_invert_y ] ---
 
     /** {@code void shaderc_compile_options_set_invert_y(shaderc_compile_options_t options, bool enable)} */
     public static void shaderc_compile_options_set_invert_y(@NativeType("shaderc_compile_options_t") long options, @NativeType("bool") boolean enable) {
-        long __functionAddress = Functions.compile_options_set_invert_y;
-        if (CHECKS) {
-            check(options);
-        }
-        invokePV(options, enable, __functionAddress);
+        $.compile_options_set_invert_y(options, enable);
     }
 
     // --- [ shaderc_compile_options_set_nan_clamp ] ---
 
     /** {@code void shaderc_compile_options_set_nan_clamp(shaderc_compile_options_t options, bool enable)} */
     public static void shaderc_compile_options_set_nan_clamp(@NativeType("shaderc_compile_options_t") long options, @NativeType("bool") boolean enable) {
-        long __functionAddress = Functions.compile_options_set_nan_clamp;
-        if (CHECKS) {
-            check(options);
-        }
-        invokePV(options, enable, __functionAddress);
+        $.compile_options_set_nan_clamp(options, enable);
     }
 
     // --- [ shaderc_compile_into_spv ] ---
 
     /** {@code shaderc_compilation_result_t shaderc_compile_into_spv(shaderc_compiler_t const compiler, char const * source_text, size_t source_text_size, shaderc_shader_kind shader_kind, char const * input_file_name, char const * entry_point_name, shaderc_compile_options_t const additional_options)} */
-    public static long nshaderc_compile_into_spv(long compiler, long source_text, long source_text_size, int shader_kind, long input_file_name, long entry_point_name, long additional_options) {
-        long __functionAddress = Functions.compile_into_spv;
-        if (CHECKS) {
-            check(compiler);
-        }
-        return invokePPPPPPP(compiler, source_text, source_text_size, shader_kind, input_file_name, entry_point_name, additional_options, __functionAddress);
-    }
-
-    /** {@code shaderc_compilation_result_t shaderc_compile_into_spv(shaderc_compiler_t const compiler, char const * source_text, size_t source_text_size, shaderc_shader_kind shader_kind, char const * input_file_name, char const * entry_point_name, shaderc_compile_options_t const additional_options)} */
-    @NativeType("shaderc_compilation_result_t")
-    public static long shaderc_compile_into_spv(@NativeType("shaderc_compiler_t const") long compiler, @NativeType("char const *") ByteBuffer source_text, @NativeType("shaderc_shader_kind") int shader_kind, @NativeType("char const *") ByteBuffer input_file_name, @NativeType("char const *") ByteBuffer entry_point_name, @NativeType("shaderc_compile_options_t const") long additional_options) {
+    public static @NativeType("shaderc_compilation_result_t") long shaderc_compile_into_spv(@NativeType("shaderc_compiler_t const") long compiler, @NativeType("char const *") ByteBuffer source_text, @NativeType("shaderc_shader_kind") int shader_kind, @NativeType("char const *") ByteBuffer input_file_name, @NativeType("char const *") ByteBuffer entry_point_name, @NativeType("shaderc_compile_options_t const") long additional_options) {
         if (CHECKS) {
             checkNT1(input_file_name);
             checkNT1(entry_point_name);
         }
-        return nshaderc_compile_into_spv(compiler, memAddress(source_text), source_text.remaining(), shader_kind, memAddress(input_file_name), memAddress(entry_point_name), additional_options);
+        return $.compile_into_spv(compiler, memAddress(source_text), (long)source_text.remaining(), shader_kind, memAddress(input_file_name), memAddress(entry_point_name), additional_options);
     }
 
     /** {@code shaderc_compilation_result_t shaderc_compile_into_spv(shaderc_compiler_t const compiler, char const * source_text, size_t source_text_size, shaderc_shader_kind shader_kind, char const * input_file_name, char const * entry_point_name, shaderc_compile_options_t const additional_options)} */
-    @NativeType("shaderc_compilation_result_t")
-    public static long shaderc_compile_into_spv(@NativeType("shaderc_compiler_t const") long compiler, @NativeType("char const *") CharSequence source_text, @NativeType("shaderc_shader_kind") int shader_kind, @NativeType("char const *") CharSequence input_file_name, @NativeType("char const *") CharSequence entry_point_name, @NativeType("shaderc_compile_options_t const") long additional_options) {
-        MemoryStack stack = stackGet(); int stackPointer = stack.getPointer();
+    public static @NativeType("shaderc_compilation_result_t") long shaderc_compile_into_spv(@NativeType("shaderc_compiler_t const") long compiler, @NativeType("char const *") CharSequence source_text, @NativeType("shaderc_shader_kind") int shader_kind, @NativeType("char const *") CharSequence input_file_name, @NativeType("char const *") CharSequence entry_point_name, @NativeType("shaderc_compile_options_t const") long additional_options) {
+        var stack = stackGet();
+        var stackPointer = stack.getPointer();
         try {
-            int source_textEncodedLength = stack.nUTF8(source_text, false);
-            long source_textEncoded = stack.getPointerAddress();
+            var source_textEncodedLength = stack.nUTF8(source_text, false);
+            var source_textEncoded = stack.getPointerAddress();
             stack.nUTF8(input_file_name, true);
-            long input_file_nameEncoded = stack.getPointerAddress();
+            var input_file_nameEncoded = stack.getPointerAddress();
             stack.nUTF8(entry_point_name, true);
-            long entry_point_nameEncoded = stack.getPointerAddress();
-            return nshaderc_compile_into_spv(compiler, source_textEncoded, source_textEncodedLength, shader_kind, input_file_nameEncoded, entry_point_nameEncoded, additional_options);
+            var entry_point_nameEncoded = stack.getPointerAddress();
+            return $.compile_into_spv(compiler, source_textEncoded, source_textEncodedLength, shader_kind, input_file_nameEncoded, entry_point_nameEncoded, additional_options);
         } finally {
             stack.setPointer(stackPointer);
         }
@@ -758,36 +616,26 @@ public class Shaderc {
     // --- [ shaderc_compile_into_spv_assembly ] ---
 
     /** {@code shaderc_compilation_result_t shaderc_compile_into_spv_assembly(shaderc_compiler_t const compiler, char const * source_text, size_t source_text_size, shaderc_shader_kind shader_kind, char const * input_file_name, char const * entry_point_name, shaderc_compile_options_t const additional_options)} */
-    public static long nshaderc_compile_into_spv_assembly(long compiler, long source_text, long source_text_size, int shader_kind, long input_file_name, long entry_point_name, long additional_options) {
-        long __functionAddress = Functions.compile_into_spv_assembly;
-        if (CHECKS) {
-            check(compiler);
-        }
-        return invokePPPPPPP(compiler, source_text, source_text_size, shader_kind, input_file_name, entry_point_name, additional_options, __functionAddress);
-    }
-
-    /** {@code shaderc_compilation_result_t shaderc_compile_into_spv_assembly(shaderc_compiler_t const compiler, char const * source_text, size_t source_text_size, shaderc_shader_kind shader_kind, char const * input_file_name, char const * entry_point_name, shaderc_compile_options_t const additional_options)} */
-    @NativeType("shaderc_compilation_result_t")
-    public static long shaderc_compile_into_spv_assembly(@NativeType("shaderc_compiler_t const") long compiler, @NativeType("char const *") ByteBuffer source_text, @NativeType("shaderc_shader_kind") int shader_kind, @NativeType("char const *") ByteBuffer input_file_name, @NativeType("char const *") ByteBuffer entry_point_name, @NativeType("shaderc_compile_options_t const") long additional_options) {
+    public static @NativeType("shaderc_compilation_result_t") long shaderc_compile_into_spv_assembly(@NativeType("shaderc_compiler_t const") long compiler, @NativeType("char const *") ByteBuffer source_text, @NativeType("shaderc_shader_kind") int shader_kind, @NativeType("char const *") ByteBuffer input_file_name, @NativeType("char const *") ByteBuffer entry_point_name, @NativeType("shaderc_compile_options_t const") long additional_options) {
         if (CHECKS) {
             checkNT1(input_file_name);
             checkNT1(entry_point_name);
         }
-        return nshaderc_compile_into_spv_assembly(compiler, memAddress(source_text), source_text.remaining(), shader_kind, memAddress(input_file_name), memAddress(entry_point_name), additional_options);
+        return $.compile_into_spv_assembly(compiler, memAddress(source_text), (long)source_text.remaining(), shader_kind, memAddress(input_file_name), memAddress(entry_point_name), additional_options);
     }
 
     /** {@code shaderc_compilation_result_t shaderc_compile_into_spv_assembly(shaderc_compiler_t const compiler, char const * source_text, size_t source_text_size, shaderc_shader_kind shader_kind, char const * input_file_name, char const * entry_point_name, shaderc_compile_options_t const additional_options)} */
-    @NativeType("shaderc_compilation_result_t")
-    public static long shaderc_compile_into_spv_assembly(@NativeType("shaderc_compiler_t const") long compiler, @NativeType("char const *") CharSequence source_text, @NativeType("shaderc_shader_kind") int shader_kind, @NativeType("char const *") CharSequence input_file_name, @NativeType("char const *") CharSequence entry_point_name, @NativeType("shaderc_compile_options_t const") long additional_options) {
-        MemoryStack stack = stackGet(); int stackPointer = stack.getPointer();
+    public static @NativeType("shaderc_compilation_result_t") long shaderc_compile_into_spv_assembly(@NativeType("shaderc_compiler_t const") long compiler, @NativeType("char const *") CharSequence source_text, @NativeType("shaderc_shader_kind") int shader_kind, @NativeType("char const *") CharSequence input_file_name, @NativeType("char const *") CharSequence entry_point_name, @NativeType("shaderc_compile_options_t const") long additional_options) {
+        var stack = stackGet();
+        var stackPointer = stack.getPointer();
         try {
-            int source_textEncodedLength = stack.nUTF8(source_text, false);
-            long source_textEncoded = stack.getPointerAddress();
+            var source_textEncodedLength = stack.nUTF8(source_text, false);
+            var source_textEncoded = stack.getPointerAddress();
             stack.nUTF8(input_file_name, true);
-            long input_file_nameEncoded = stack.getPointerAddress();
+            var input_file_nameEncoded = stack.getPointerAddress();
             stack.nUTF8(entry_point_name, true);
-            long entry_point_nameEncoded = stack.getPointerAddress();
-            return nshaderc_compile_into_spv_assembly(compiler, source_textEncoded, source_textEncodedLength, shader_kind, input_file_nameEncoded, entry_point_nameEncoded, additional_options);
+            var entry_point_nameEncoded = stack.getPointerAddress();
+            return $.compile_into_spv_assembly(compiler, source_textEncoded, source_textEncodedLength, shader_kind, input_file_nameEncoded, entry_point_nameEncoded, additional_options);
         } finally {
             stack.setPointer(stackPointer);
         }
@@ -796,36 +644,26 @@ public class Shaderc {
     // --- [ shaderc_compile_into_preprocessed_text ] ---
 
     /** {@code shaderc_compilation_result_t shaderc_compile_into_preprocessed_text(shaderc_compiler_t const compiler, char const * source_text, size_t source_text_size, shaderc_shader_kind shader_kind, char const * input_file_name, char const * entry_point_name, shaderc_compile_options_t const additional_options)} */
-    public static long nshaderc_compile_into_preprocessed_text(long compiler, long source_text, long source_text_size, int shader_kind, long input_file_name, long entry_point_name, long additional_options) {
-        long __functionAddress = Functions.compile_into_preprocessed_text;
-        if (CHECKS) {
-            check(compiler);
-        }
-        return invokePPPPPPP(compiler, source_text, source_text_size, shader_kind, input_file_name, entry_point_name, additional_options, __functionAddress);
-    }
-
-    /** {@code shaderc_compilation_result_t shaderc_compile_into_preprocessed_text(shaderc_compiler_t const compiler, char const * source_text, size_t source_text_size, shaderc_shader_kind shader_kind, char const * input_file_name, char const * entry_point_name, shaderc_compile_options_t const additional_options)} */
-    @NativeType("shaderc_compilation_result_t")
-    public static long shaderc_compile_into_preprocessed_text(@NativeType("shaderc_compiler_t const") long compiler, @NativeType("char const *") ByteBuffer source_text, @NativeType("shaderc_shader_kind") int shader_kind, @NativeType("char const *") ByteBuffer input_file_name, @NativeType("char const *") ByteBuffer entry_point_name, @NativeType("shaderc_compile_options_t const") long additional_options) {
+    public static @NativeType("shaderc_compilation_result_t") long shaderc_compile_into_preprocessed_text(@NativeType("shaderc_compiler_t const") long compiler, @NativeType("char const *") ByteBuffer source_text, @NativeType("shaderc_shader_kind") int shader_kind, @NativeType("char const *") ByteBuffer input_file_name, @NativeType("char const *") ByteBuffer entry_point_name, @NativeType("shaderc_compile_options_t const") long additional_options) {
         if (CHECKS) {
             checkNT1(input_file_name);
             checkNT1(entry_point_name);
         }
-        return nshaderc_compile_into_preprocessed_text(compiler, memAddress(source_text), source_text.remaining(), shader_kind, memAddress(input_file_name), memAddress(entry_point_name), additional_options);
+        return $.compile_into_preprocessed_text(compiler, memAddress(source_text), (long)source_text.remaining(), shader_kind, memAddress(input_file_name), memAddress(entry_point_name), additional_options);
     }
 
     /** {@code shaderc_compilation_result_t shaderc_compile_into_preprocessed_text(shaderc_compiler_t const compiler, char const * source_text, size_t source_text_size, shaderc_shader_kind shader_kind, char const * input_file_name, char const * entry_point_name, shaderc_compile_options_t const additional_options)} */
-    @NativeType("shaderc_compilation_result_t")
-    public static long shaderc_compile_into_preprocessed_text(@NativeType("shaderc_compiler_t const") long compiler, @NativeType("char const *") CharSequence source_text, @NativeType("shaderc_shader_kind") int shader_kind, @NativeType("char const *") CharSequence input_file_name, @NativeType("char const *") CharSequence entry_point_name, @NativeType("shaderc_compile_options_t const") long additional_options) {
-        MemoryStack stack = stackGet(); int stackPointer = stack.getPointer();
+    public static @NativeType("shaderc_compilation_result_t") long shaderc_compile_into_preprocessed_text(@NativeType("shaderc_compiler_t const") long compiler, @NativeType("char const *") CharSequence source_text, @NativeType("shaderc_shader_kind") int shader_kind, @NativeType("char const *") CharSequence input_file_name, @NativeType("char const *") CharSequence entry_point_name, @NativeType("shaderc_compile_options_t const") long additional_options) {
+        var stack = stackGet();
+        var stackPointer = stack.getPointer();
         try {
-            int source_textEncodedLength = stack.nUTF8(source_text, false);
-            long source_textEncoded = stack.getPointerAddress();
+            var source_textEncodedLength = stack.nUTF8(source_text, false);
+            var source_textEncoded = stack.getPointerAddress();
             stack.nUTF8(input_file_name, true);
-            long input_file_nameEncoded = stack.getPointerAddress();
+            var input_file_nameEncoded = stack.getPointerAddress();
             stack.nUTF8(entry_point_name, true);
-            long entry_point_nameEncoded = stack.getPointerAddress();
-            return nshaderc_compile_into_preprocessed_text(compiler, source_textEncoded, source_textEncodedLength, shader_kind, input_file_nameEncoded, entry_point_nameEncoded, additional_options);
+            var entry_point_nameEncoded = stack.getPointerAddress();
+            return $.compile_into_preprocessed_text(compiler, source_textEncoded, source_textEncodedLength, shader_kind, input_file_nameEncoded, entry_point_nameEncoded, additional_options);
         } finally {
             stack.setPointer(stackPointer);
         }
@@ -834,28 +672,18 @@ public class Shaderc {
     // --- [ shaderc_assemble_into_spv ] ---
 
     /** {@code shaderc_compilation_result_t shaderc_assemble_into_spv(shaderc_compiler_t const compiler, char const * source_assembly, size_t source_assembly_size, shaderc_compile_options_t const additional_options)} */
-    public static long nshaderc_assemble_into_spv(long compiler, long source_assembly, long source_assembly_size, long additional_options) {
-        long __functionAddress = Functions.assemble_into_spv;
-        if (CHECKS) {
-            check(compiler);
-        }
-        return invokePPPPP(compiler, source_assembly, source_assembly_size, additional_options, __functionAddress);
+    public static @NativeType("shaderc_compilation_result_t") long shaderc_assemble_into_spv(@NativeType("shaderc_compiler_t const") long compiler, @NativeType("char const *") ByteBuffer source_assembly, @NativeType("shaderc_compile_options_t const") long additional_options) {
+        return $.assemble_into_spv(compiler, memAddress(source_assembly), (long)source_assembly.remaining(), additional_options);
     }
 
     /** {@code shaderc_compilation_result_t shaderc_assemble_into_spv(shaderc_compiler_t const compiler, char const * source_assembly, size_t source_assembly_size, shaderc_compile_options_t const additional_options)} */
-    @NativeType("shaderc_compilation_result_t")
-    public static long shaderc_assemble_into_spv(@NativeType("shaderc_compiler_t const") long compiler, @NativeType("char const *") ByteBuffer source_assembly, @NativeType("shaderc_compile_options_t const") long additional_options) {
-        return nshaderc_assemble_into_spv(compiler, memAddress(source_assembly), source_assembly.remaining(), additional_options);
-    }
-
-    /** {@code shaderc_compilation_result_t shaderc_assemble_into_spv(shaderc_compiler_t const compiler, char const * source_assembly, size_t source_assembly_size, shaderc_compile_options_t const additional_options)} */
-    @NativeType("shaderc_compilation_result_t")
-    public static long shaderc_assemble_into_spv(@NativeType("shaderc_compiler_t const") long compiler, @NativeType("char const *") CharSequence source_assembly, @NativeType("shaderc_compile_options_t const") long additional_options) {
-        MemoryStack stack = stackGet(); int stackPointer = stack.getPointer();
+    public static @NativeType("shaderc_compilation_result_t") long shaderc_assemble_into_spv(@NativeType("shaderc_compiler_t const") long compiler, @NativeType("char const *") CharSequence source_assembly, @NativeType("shaderc_compile_options_t const") long additional_options) {
+        var stack = stackGet();
+        var stackPointer = stack.getPointer();
         try {
-            int source_assemblyEncodedLength = stack.nUTF8(source_assembly, false);
-            long source_assemblyEncoded = stack.getPointerAddress();
-            return nshaderc_assemble_into_spv(compiler, source_assemblyEncoded, source_assemblyEncodedLength, additional_options);
+            var source_assemblyEncodedLength = stack.nUTF8(source_assembly, false);
+            var source_assemblyEncoded = stack.getPointerAddress();
+            return $.assemble_into_spv(compiler, source_assemblyEncoded, source_assemblyEncodedLength, additional_options);
         } finally {
             stack.setPointer(stackPointer);
         }
@@ -865,111 +693,60 @@ public class Shaderc {
 
     /** {@code void shaderc_result_release(shaderc_compilation_result_t result)} */
     public static void shaderc_result_release(@NativeType("shaderc_compilation_result_t") long result) {
-        long __functionAddress = Functions.result_release;
-        if (CHECKS) {
-            check(result);
-        }
-        invokePV(result, __functionAddress);
+        $.result_release(result);
     }
 
     // --- [ shaderc_result_get_length ] ---
 
     /** {@code size_t shaderc_result_get_length(shaderc_compilation_result_t const result)} */
-    @NativeType("size_t")
-    public static long shaderc_result_get_length(@NativeType("shaderc_compilation_result_t const") long result) {
-        long __functionAddress = Functions.result_get_length;
-        if (CHECKS) {
-            check(result);
-        }
-        return invokePP(result, __functionAddress);
+    public static @NativeType("size_t") long shaderc_result_get_length(@NativeType("shaderc_compilation_result_t const") long result) {
+        return $.result_get_length(result);
     }
 
     // --- [ shaderc_result_get_num_warnings ] ---
 
     /** {@code size_t shaderc_result_get_num_warnings(shaderc_compilation_result_t const result)} */
-    @NativeType("size_t")
-    public static long shaderc_result_get_num_warnings(@NativeType("shaderc_compilation_result_t const") long result) {
-        long __functionAddress = Functions.result_get_num_warnings;
-        if (CHECKS) {
-            check(result);
-        }
-        return invokePP(result, __functionAddress);
+    public static @NativeType("size_t") long shaderc_result_get_num_warnings(@NativeType("shaderc_compilation_result_t const") long result) {
+        return $.result_get_num_warnings(result);
     }
 
     // --- [ shaderc_result_get_num_errors ] ---
 
     /** {@code size_t shaderc_result_get_num_errors(shaderc_compilation_result_t const result)} */
-    @NativeType("size_t")
-    public static long shaderc_result_get_num_errors(@NativeType("shaderc_compilation_result_t const") long result) {
-        long __functionAddress = Functions.result_get_num_errors;
-        if (CHECKS) {
-            check(result);
-        }
-        return invokePP(result, __functionAddress);
+    public static @NativeType("size_t") long shaderc_result_get_num_errors(@NativeType("shaderc_compilation_result_t const") long result) {
+        return $.result_get_num_errors(result);
     }
 
     // --- [ shaderc_result_get_compilation_status ] ---
 
     /** {@code shaderc_compilation_status shaderc_result_get_compilation_status(shaderc_compilation_result_t const result)} */
-    @NativeType("shaderc_compilation_status")
-    public static int shaderc_result_get_compilation_status(@NativeType("shaderc_compilation_result_t const") long result) {
-        long __functionAddress = Functions.result_get_compilation_status;
-        if (CHECKS) {
-            check(result);
-        }
-        return invokePI(result, __functionAddress);
+    public static @NativeType("shaderc_compilation_status") int shaderc_result_get_compilation_status(@NativeType("shaderc_compilation_result_t const") long result) {
+        return $.result_get_compilation_status(result);
     }
 
     // --- [ shaderc_result_get_bytes ] ---
 
     /** {@code char const * shaderc_result_get_bytes(shaderc_compilation_result_t const result)} */
-    public static long nshaderc_result_get_bytes(long result) {
-        long __functionAddress = Functions.result_get_bytes;
-        if (CHECKS) {
-            check(result);
-        }
-        return invokePP(result, __functionAddress);
-    }
-
-    /** {@code char const * shaderc_result_get_bytes(shaderc_compilation_result_t const result)} */
-    @NativeType("char const *")
-    public static @Nullable ByteBuffer shaderc_result_get_bytes(@NativeType("shaderc_compilation_result_t const") long result) {
-        long __result = nshaderc_result_get_bytes(result);
+    public static @Nullable @NativeType("char const *") ByteBuffer shaderc_result_get_bytes(@NativeType("shaderc_compilation_result_t const") long result) {
+        var __result = $.result_get_bytes(result);
         return memByteBufferSafe(__result, (int)shaderc_result_get_length(result));
     }
 
     /** {@code char const * shaderc_result_get_bytes(shaderc_compilation_result_t const result)} */
-    @NativeType("char const *")
-    public static @Nullable ByteBuffer shaderc_result_get_bytes(@NativeType("shaderc_compilation_result_t const") long result, long length) {
-        long __result = nshaderc_result_get_bytes(result);
+    public static @Nullable @NativeType("char const *") ByteBuffer shaderc_result_get_bytes(@NativeType("shaderc_compilation_result_t const") long result, long length) {
+        var __result = $.result_get_bytes(result);
         return memByteBufferSafe(__result, (int)length);
     }
 
     // --- [ shaderc_result_get_error_message ] ---
 
     /** {@code char const * shaderc_result_get_error_message(shaderc_compilation_result_t const result)} */
-    public static long nshaderc_result_get_error_message(long result) {
-        long __functionAddress = Functions.result_get_error_message;
-        if (CHECKS) {
-            check(result);
-        }
-        return invokePP(result, __functionAddress);
-    }
-
-    /** {@code char const * shaderc_result_get_error_message(shaderc_compilation_result_t const result)} */
-    @NativeType("char const *")
-    public static @Nullable String shaderc_result_get_error_message(@NativeType("shaderc_compilation_result_t const") long result) {
-        long __result = nshaderc_result_get_error_message(result);
+    public static @Nullable @NativeType("char const *") String shaderc_result_get_error_message(@NativeType("shaderc_compilation_result_t const") long result) {
+        var __result = $.result_get_error_message(result);
         return memUTF8Safe(__result);
     }
 
     // --- [ shaderc_get_spv_version ] ---
-
-    /** {@code void shaderc_get_spv_version(unsigned int * version, unsigned int * revision)} */
-    public static void nshaderc_get_spv_version(long version, long revision) {
-        long __functionAddress = Functions.get_spv_version;
-        invokePPV(version, revision, __functionAddress);
-    }
 
     /** {@code void shaderc_get_spv_version(unsigned int * version, unsigned int * revision)} */
     public static void shaderc_get_spv_version(@NativeType("unsigned int *") IntBuffer version, @NativeType("unsigned int *") IntBuffer revision) {
@@ -977,40 +754,33 @@ public class Shaderc {
             check(version, 1);
             check(revision, 1);
         }
-        nshaderc_get_spv_version(memAddress(version), memAddress(revision));
+        $.get_spv_version(memAddress(version), memAddress(revision));
     }
 
     // --- [ shaderc_parse_version_profile ] ---
 
     /** {@code bool shaderc_parse_version_profile(char const * str, int * version, shaderc_profile * profile)} */
-    public static boolean nshaderc_parse_version_profile(long str, long version, long profile) {
-        long __functionAddress = Functions.parse_version_profile;
-        return invokePPPZ(str, version, profile, __functionAddress);
-    }
-
-    /** {@code bool shaderc_parse_version_profile(char const * str, int * version, shaderc_profile * profile)} */
-    @NativeType("bool")
-    public static boolean shaderc_parse_version_profile(@NativeType("char const *") ByteBuffer str, @NativeType("int *") IntBuffer version, @NativeType("shaderc_profile *") IntBuffer profile) {
+    public static @NativeType("bool") boolean shaderc_parse_version_profile(@NativeType("char const *") ByteBuffer str, @NativeType("int *") IntBuffer version, @NativeType("shaderc_profile *") IntBuffer profile) {
         if (CHECKS) {
             checkNT1(str);
             check(version, 1);
             check(profile, 1);
         }
-        return nshaderc_parse_version_profile(memAddress(str), memAddress(version), memAddress(profile));
+        return $.parse_version_profile(memAddress(str), memAddress(version), memAddress(profile));
     }
 
     /** {@code bool shaderc_parse_version_profile(char const * str, int * version, shaderc_profile * profile)} */
-    @NativeType("bool")
-    public static boolean shaderc_parse_version_profile(@NativeType("char const *") CharSequence str, @NativeType("int *") IntBuffer version, @NativeType("shaderc_profile *") IntBuffer profile) {
+    public static @NativeType("bool") boolean shaderc_parse_version_profile(@NativeType("char const *") CharSequence str, @NativeType("int *") IntBuffer version, @NativeType("shaderc_profile *") IntBuffer profile) {
         if (CHECKS) {
             check(version, 1);
             check(profile, 1);
         }
-        MemoryStack stack = stackGet(); int stackPointer = stack.getPointer();
+        var stack = stackGet();
+        var stackPointer = stack.getPointer();
         try {
             stack.nUTF8(str, true);
-            long strEncoded = stack.getPointerAddress();
-            return nshaderc_parse_version_profile(strEncoded, memAddress(version), memAddress(profile));
+            var strEncoded = stack.getPointerAddress();
+            return $.parse_version_profile(strEncoded, memAddress(version), memAddress(profile));
         } finally {
             stack.setPointer(stackPointer);
         }

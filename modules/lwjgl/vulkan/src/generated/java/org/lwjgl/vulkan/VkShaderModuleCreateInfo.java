@@ -14,7 +14,6 @@ import org.lwjgl.system.*;
 
 import static org.lwjgl.system.Checks.*;
 import static org.lwjgl.system.MemoryUtil.*;
-import static org.lwjgl.system.MemoryStack.*;
 
 /**
  * <pre>{@code
@@ -43,7 +42,7 @@ public class VkShaderModuleCreateInfo extends Struct<VkShaderModuleCreateInfo> i
         PCODE;
 
     static {
-        Layout layout = __struct(
+        var layout = __struct(
             __member(4),
             __member(POINTER_SIZE),
             __member(4),
@@ -77,27 +76,23 @@ public class VkShaderModuleCreateInfo extends Struct<VkShaderModuleCreateInfo> i
      * <p>The created instance holds a strong reference to the container object.</p>
      */
     public VkShaderModuleCreateInfo(ByteBuffer container) {
-        super(memAddress(container), __checkContainer(container, SIZEOF));
+        __checkContainer(container, SIZEOF);
+        super(memAddress(container), container);
     }
 
     @Override
     public int sizeof() { return SIZEOF; }
 
     /** @return the value of the {@code sType} field. */
-    @NativeType("VkStructureType")
-    public int sType() { return nsType(address()); }
+    public @NativeType("VkStructureType") int sType() { return nsType(address()); }
     /** @return the value of the {@code pNext} field. */
-    @NativeType("void const *")
-    public long pNext() { return npNext(address()); }
+    public @NativeType("void const *") long pNext() { return npNext(address()); }
     /** @return the value of the {@code flags} field. */
-    @NativeType("VkShaderModuleCreateFlags")
-    public int flags() { return nflags(address()); }
+    public @NativeType("VkShaderModuleCreateFlags") int flags() { return nflags(address()); }
     /** @return the value of the {@code codeSize} field. */
-    @NativeType("size_t")
-    public long codeSize() { return ncodeSize(address()); }
+    public @NativeType("size_t") long codeSize() { return ncodeSize(address()); }
     /** @return a {@link ByteBuffer} view of the data pointed to by the {@code pCode} field. */
-    @NativeType("uint32_t const *")
-    public ByteBuffer pCode() { return npCode(address()); }
+    public @NativeType("uint32_t const *") ByteBuffer pCode() { return npCode(address()); }
 
     /** Sets the specified value to the {@code sType} field. */
     public VkShaderModuleCreateInfo sType(@NativeType("VkStructureType") int value) { nsType(address(), value); return this; }
@@ -125,7 +120,6 @@ public class VkShaderModuleCreateInfo extends Struct<VkShaderModuleCreateInfo> i
         pNext(pNext);
         flags(flags);
         pCode(pCode);
-
         return this;
     }
 
@@ -155,7 +149,7 @@ public class VkShaderModuleCreateInfo extends Struct<VkShaderModuleCreateInfo> i
 
     /** Returns a new {@code VkShaderModuleCreateInfo} instance allocated with {@link BufferUtils}. */
     public static VkShaderModuleCreateInfo create() {
-        ByteBuffer container = BufferUtils.createByteBuffer(SIZEOF);
+        var container = BufferUtils.createByteBuffer(SIZEOF);
         return new VkShaderModuleCreateInfo(memAddress(container), container);
     }
 
@@ -193,7 +187,7 @@ public class VkShaderModuleCreateInfo extends Struct<VkShaderModuleCreateInfo> i
      * @param capacity the buffer capacity
      */
     public static VkShaderModuleCreateInfo.Buffer create(int capacity) {
-        ByteBuffer container = __create(capacity, SIZEOF);
+        var container = __create(capacity, SIZEOF);
         return new Buffer(memAddress(container), container, -1, 0, capacity, capacity);
     }
 
@@ -252,13 +246,13 @@ public class VkShaderModuleCreateInfo extends Struct<VkShaderModuleCreateInfo> i
 
     // -----------------------------------
 
-    /** Unsafe version of {@link #sType}. */
+    /** Unsafe version of {@link #sType() sType}. */
     public static int nsType(long struct) { return memGetInt(struct + VkShaderModuleCreateInfo.STYPE); }
-    /** Unsafe version of {@link #pNext}. */
+    /** Unsafe version of {@link #pNext() pNext}. */
     public static long npNext(long struct) { return memGetAddress(struct + VkShaderModuleCreateInfo.PNEXT); }
-    /** Unsafe version of {@link #flags}. */
+    /** Unsafe version of {@link #flags() flags}. */
     public static int nflags(long struct) { return memGetInt(struct + VkShaderModuleCreateInfo.FLAGS); }
-    /** Unsafe version of {@link #codeSize}. */
+    /** Unsafe version of {@link #codeSize() codeSize}. */
     public static long ncodeSize(long struct) { return memGetAddress(struct + VkShaderModuleCreateInfo.CODESIZE); }
     /** Unsafe version of {@link #pCode() pCode}. */
     public static ByteBuffer npCode(long struct) { return memByteBuffer(memGetAddress(struct + VkShaderModuleCreateInfo.PCODE), (int)ncodeSize(struct)); }
@@ -272,7 +266,10 @@ public class VkShaderModuleCreateInfo extends Struct<VkShaderModuleCreateInfo> i
     /** Sets the specified value to the {@code codeSize} field of the specified {@code struct}. */
     public static void ncodeSize(long struct, long value) { memPutAddress(struct + VkShaderModuleCreateInfo.CODESIZE, value); }
     /** Unsafe version of {@link #pCode(ByteBuffer) pCode}. */
-    public static void npCode(long struct, ByteBuffer value) { memPutAddress(struct + VkShaderModuleCreateInfo.PCODE, memAddress(value)); ncodeSize(struct, value.remaining()); }
+    public static void npCode(long struct, ByteBuffer value) {
+        memPutAddress(struct + VkShaderModuleCreateInfo.PCODE, memAddress(value));
+        ncodeSize(struct, value.remaining());
+    }
 
     /**
      * Validates pointer members that should not be {@code NULL}.
@@ -327,20 +324,15 @@ public class VkShaderModuleCreateInfo extends Struct<VkShaderModuleCreateInfo> i
         }
 
         /** @return the value of the {@code sType} field. */
-        @NativeType("VkStructureType")
-        public int sType() { return VkShaderModuleCreateInfo.nsType(address()); }
+        public @NativeType("VkStructureType") int sType() { return VkShaderModuleCreateInfo.nsType(address()); }
         /** @return the value of the {@code pNext} field. */
-        @NativeType("void const *")
-        public long pNext() { return VkShaderModuleCreateInfo.npNext(address()); }
+        public @NativeType("void const *") long pNext() { return VkShaderModuleCreateInfo.npNext(address()); }
         /** @return the value of the {@code flags} field. */
-        @NativeType("VkShaderModuleCreateFlags")
-        public int flags() { return VkShaderModuleCreateInfo.nflags(address()); }
+        public @NativeType("VkShaderModuleCreateFlags") int flags() { return VkShaderModuleCreateInfo.nflags(address()); }
         /** @return the value of the {@code codeSize} field. */
-        @NativeType("size_t")
-        public long codeSize() { return VkShaderModuleCreateInfo.ncodeSize(address()); }
+        public @NativeType("size_t") long codeSize() { return VkShaderModuleCreateInfo.ncodeSize(address()); }
         /** @return a {@link ByteBuffer} view of the data pointed to by the {@code pCode} field. */
-        @NativeType("uint32_t const *")
-        public ByteBuffer pCode() { return VkShaderModuleCreateInfo.npCode(address()); }
+        public @NativeType("uint32_t const *") ByteBuffer pCode() { return VkShaderModuleCreateInfo.npCode(address()); }
 
         /** Sets the specified value to the {@code sType} field. */
         public VkShaderModuleCreateInfo.Buffer sType(@NativeType("VkStructureType") int value) { VkShaderModuleCreateInfo.nsType(address(), value); return this; }

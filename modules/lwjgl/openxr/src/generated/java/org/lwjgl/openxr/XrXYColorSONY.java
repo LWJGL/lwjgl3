@@ -13,7 +13,6 @@ import org.lwjgl.*;
 import org.lwjgl.system.*;
 
 import static org.lwjgl.system.MemoryUtil.*;
-import static org.lwjgl.system.MemoryStack.*;
 
 /**
  * <pre>{@code
@@ -36,7 +35,7 @@ public class XrXYColorSONY extends Struct<XrXYColorSONY> implements NativeResour
         Y;
 
     static {
-        Layout layout = __struct(
+        var layout = __struct(
             __member(4),
             __member(4)
         );
@@ -64,7 +63,8 @@ public class XrXYColorSONY extends Struct<XrXYColorSONY> implements NativeResour
      * <p>The created instance holds a strong reference to the container object.</p>
      */
     public XrXYColorSONY(ByteBuffer container) {
-        super(memAddress(container), __checkContainer(container, SIZEOF));
+        __checkContainer(container, SIZEOF);
+        super(memAddress(container), container);
     }
 
     @Override
@@ -87,7 +87,6 @@ public class XrXYColorSONY extends Struct<XrXYColorSONY> implements NativeResour
     ) {
         x(x);
         y(y);
-
         return this;
     }
 
@@ -117,7 +116,7 @@ public class XrXYColorSONY extends Struct<XrXYColorSONY> implements NativeResour
 
     /** Returns a new {@code XrXYColorSONY} instance allocated with {@link BufferUtils}. */
     public static XrXYColorSONY create() {
-        ByteBuffer container = BufferUtils.createByteBuffer(SIZEOF);
+        var container = BufferUtils.createByteBuffer(SIZEOF);
         return new XrXYColorSONY(memAddress(container), container);
     }
 
@@ -155,7 +154,7 @@ public class XrXYColorSONY extends Struct<XrXYColorSONY> implements NativeResour
      * @param capacity the buffer capacity
      */
     public static XrXYColorSONY.Buffer create(int capacity) {
-        ByteBuffer container = __create(capacity, SIZEOF);
+        var container = __create(capacity, SIZEOF);
         return new Buffer(memAddress(container), container, -1, 0, capacity, capacity);
     }
 
@@ -214,9 +213,9 @@ public class XrXYColorSONY extends Struct<XrXYColorSONY> implements NativeResour
 
     // -----------------------------------
 
-    /** Unsafe version of {@link #x}. */
+    /** Unsafe version of {@link #x() x}. */
     public static float nx(long struct) { return memGetFloat(struct + XrXYColorSONY.X); }
-    /** Unsafe version of {@link #y}. */
+    /** Unsafe version of {@link #y() y}. */
     public static float ny(long struct) { return memGetFloat(struct + XrXYColorSONY.Y); }
 
     /** Unsafe version of {@link #x(float) x}. */

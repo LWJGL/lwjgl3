@@ -13,7 +13,6 @@ import org.lwjgl.*;
 import org.lwjgl.system.*;
 
 import static org.lwjgl.system.MemoryUtil.*;
-import static org.lwjgl.system.MemoryStack.*;
 
 /**
  * <pre><code>
@@ -40,7 +39,7 @@ public class XrEyeGazeFB extends Struct<XrEyeGazeFB> implements NativeResource {
     static {
         XrPosef.createSafe(NULL);
 
-        Layout layout = __struct(
+        var layout = __struct(
             __member(4),
             __member(XrPosef.SIZEOF, XrPosef.ALIGNOF),
             __member(4)
@@ -70,15 +69,15 @@ public class XrEyeGazeFB extends Struct<XrEyeGazeFB> implements NativeResource {
      * <p>The created instance holds a strong reference to the container object.</p>
      */
     public XrEyeGazeFB(ByteBuffer container) {
-        super(memAddress(container), __checkContainer(container, SIZEOF));
+        __checkContainer(container, SIZEOF);
+        super(memAddress(container), container);
     }
 
     @Override
     public int sizeof() { return SIZEOF; }
 
     /** @return the value of the {@code isValid} field. */
-    @NativeType("XrBool32")
-    public boolean isValid() { return nisValid(address()) != 0; }
+    public @NativeType("XrBool32") boolean isValid() { return nisValid(address()) != 0; }
     /** @return a {@link XrPosef} view of the {@code gazePose} field. */
     public XrPosef gazePose() { return ngazePose(address()); }
     /** @return the value of the {@code gazeConfidence} field. */
@@ -102,7 +101,6 @@ public class XrEyeGazeFB extends Struct<XrEyeGazeFB> implements NativeResource {
         isValid(isValid);
         gazePose(gazePose);
         gazeConfidence(gazeConfidence);
-
         return this;
     }
 
@@ -132,7 +130,7 @@ public class XrEyeGazeFB extends Struct<XrEyeGazeFB> implements NativeResource {
 
     /** Returns a new {@code XrEyeGazeFB} instance allocated with {@link BufferUtils}. */
     public static XrEyeGazeFB create() {
-        ByteBuffer container = BufferUtils.createByteBuffer(SIZEOF);
+        var container = BufferUtils.createByteBuffer(SIZEOF);
         return new XrEyeGazeFB(memAddress(container), container);
     }
 
@@ -170,7 +168,7 @@ public class XrEyeGazeFB extends Struct<XrEyeGazeFB> implements NativeResource {
      * @param capacity the buffer capacity
      */
     public static XrEyeGazeFB.Buffer create(int capacity) {
-        ByteBuffer container = __create(capacity, SIZEOF);
+        var container = __create(capacity, SIZEOF);
         return new Buffer(memAddress(container), container, -1, 0, capacity, capacity);
     }
 
@@ -229,11 +227,11 @@ public class XrEyeGazeFB extends Struct<XrEyeGazeFB> implements NativeResource {
 
     // -----------------------------------
 
-    /** Unsafe version of {@link #isValid}. */
+    /** Unsafe version of {@link #isValid() isValid}. */
     public static int nisValid(long struct) { return memGetInt(struct + XrEyeGazeFB.ISVALID); }
-    /** Unsafe version of {@link #gazePose}. */
+    /** Unsafe version of {@link #gazePose() gazePose}. */
     public static XrPosef ngazePose(long struct) { return XrPosef.create(struct + XrEyeGazeFB.GAZEPOSE); }
-    /** Unsafe version of {@link #gazeConfidence}. */
+    /** Unsafe version of {@link #gazeConfidence() gazeConfidence}. */
     public static float ngazeConfidence(long struct) { return memGetFloat(struct + XrEyeGazeFB.GAZECONFIDENCE); }
 
     /** Unsafe version of {@link #isValid(boolean) isValid}. */
@@ -287,8 +285,7 @@ public class XrEyeGazeFB extends Struct<XrEyeGazeFB> implements NativeResource {
         }
 
         /** @return the value of the {@code isValid} field. */
-        @NativeType("XrBool32")
-        public boolean isValid() { return XrEyeGazeFB.nisValid(address()) != 0; }
+        public @NativeType("XrBool32") boolean isValid() { return XrEyeGazeFB.nisValid(address()) != 0; }
         /** @return a {@link XrPosef} view of the {@code gazePose} field. */
         public XrPosef gazePose() { return XrEyeGazeFB.ngazePose(address()); }
         /** @return the value of the {@code gazeConfidence} field. */

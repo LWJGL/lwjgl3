@@ -8,41 +8,31 @@ package org.lwjgl.util.harfbuzz;
 import org.jspecify.annotations.*;
 
 import org.lwjgl.system.*;
+import org.lwjgl.system.ffm.*;
 
 import static org.lwjgl.system.MemoryUtil.*;
+import static org.lwjgl.system.ffm.FFM.*;
 
 /** Callback function: {@link #invoke hb_font_get_nominal_glyphs_func_t} */
-public abstract class hb_font_get_nominal_glyphs_func_t extends Callback implements hb_font_get_nominal_glyphs_func_tI {
+@FunctionalInterface
+@NativeType("hb_font_get_nominal_glyphs_func_t")
+public interface hb_font_get_nominal_glyphs_func_t extends Callback {
 
-    /**
-     * Creates a {@code hb_font_get_nominal_glyphs_func_t} instance from the specified function pointer.
-     *
-     * @return the new {@code hb_font_get_nominal_glyphs_func_t}
-     */
-    public static hb_font_get_nominal_glyphs_func_t create(long functionPointer) { return create(Callback.get(functionPointer), functionPointer); }
+    UpcallBinder<hb_font_get_nominal_glyphs_func_t> $ = ffmUpcall(hb_font_get_nominal_glyphs_func_t.class, HarfBuzz.LazyInit.BINDER_CONFIG);
+
+    @Override
+    default UpcallBinder<hb_font_get_nominal_glyphs_func_t> binder() { return $; }
+
+    /** Creates a {@code hb_font_get_nominal_glyphs_func_t} instance from the specified function pointer. */
+    static hb_font_get_nominal_glyphs_func_t create(long functionPointer) { return $.container(Upcalls.get(functionPointer), functionPointer); }
 
     /** Like {@link #create(long) create}, but returns {@code null} if {@code functionPointer} is {@code NULL}. */
-    public static @Nullable hb_font_get_nominal_glyphs_func_t createSafe(long functionPointer) { return functionPointer == NULL ? null : create(functionPointer); }
+    static @Nullable hb_font_get_nominal_glyphs_func_t createSafe(long functionPointer) { return functionPointer == NULL ? null : create(functionPointer); }
 
-    /** Creates a {@code hb_font_get_nominal_glyphs_func_t} instance that delegates to the specified {@code hb_font_get_nominal_glyphs_func_tI} instance. */
-    public static hb_font_get_nominal_glyphs_func_t create(hb_font_get_nominal_glyphs_func_tI instance) { return create(instance, instance.address()); }
+    /** Creates a {@code hb_font_get_nominal_glyphs_func_t} instance that delegates to the specified callback. */
+    static hb_font_get_nominal_glyphs_func_t create(hb_font_get_nominal_glyphs_func_t instance) { return $.container(instance, instance.address()); }
 
-    private static hb_font_get_nominal_glyphs_func_t create(hb_font_get_nominal_glyphs_func_tI instance, long functionPointer) {
-        return instance instanceof hb_font_get_nominal_glyphs_func_t
-            ? (hb_font_get_nominal_glyphs_func_t)instance
-            : new hb_font_get_nominal_glyphs_func_t(functionPointer) {
-                @Override public int invoke(long font, long font_data, int count, long first_unicode, int unicode_stride, long first_glyph, int glyph_stride, long user_data) {
-                    return instance.invoke(font, font_data, count, first_unicode, unicode_stride, first_glyph, glyph_stride, user_data);
-                }
-            };
-    }
-
-    protected hb_font_get_nominal_glyphs_func_t() {
-        super(DESCRIPTOR);
-    }
-
-    hb_font_get_nominal_glyphs_func_t(long functionPointer) {
-        super(functionPointer);
-    }
+    /** {@code unsigned int (* hb_font_get_nominal_glyphs_func_t) (hb_font_t * font, void * font_data, unsigned int count, hb_codepoint_t const * first_unicode, unsigned int unicode_stride, hb_codepoint_t * first_glyph, unsigned int glyph_stride, void * user_data)} */
+    @FFMUnsigned @NativeType("unsigned int") int invoke(@FFMPointer @NativeType("hb_font_t *") long font, @FFMPointer @NativeType("void *") long font_data, @NativeType("unsigned int") int count, @FFMPointer @NativeType("hb_codepoint_t const *") long first_unicode, @NativeType("unsigned int") int unicode_stride, @FFMPointer @NativeType("hb_codepoint_t *") long first_glyph, @NativeType("unsigned int") int glyph_stride, @FFMPointer @NativeType("void *") long user_data);
 
 }

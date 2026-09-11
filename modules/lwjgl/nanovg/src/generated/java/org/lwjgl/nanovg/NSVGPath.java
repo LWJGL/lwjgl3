@@ -42,7 +42,7 @@ public class NSVGPath extends Struct<NSVGPath> {
         NEXT;
 
     static {
-        Layout layout = __struct(
+        var layout = __struct(
             __member(POINTER_SIZE),
             __member(4),
             __member(1),
@@ -76,28 +76,25 @@ public class NSVGPath extends Struct<NSVGPath> {
      * <p>The created instance holds a strong reference to the container object.</p>
      */
     public NSVGPath(ByteBuffer container) {
-        super(memAddress(container), __checkContainer(container, SIZEOF));
+        __checkContainer(container, SIZEOF);
+        super(memAddress(container), container);
     }
 
     @Override
     public int sizeof() { return SIZEOF; }
 
     /** @return a {@link FloatBuffer} view of the data pointed to by the {@code pts} field. */
-    @NativeType("float *")
-    public FloatBuffer pts() { return npts(address()); }
+    public @NativeType("float *") FloatBuffer pts() { return npts(address()); }
     /** @return the value of the {@code npts} field. */
     public int npts() { return nnpts(address()); }
     /** @return the value of the {@code closed} field. */
-    @NativeType("char")
-    public byte closed() { return nclosed(address()); }
+    public @NativeType("char") byte closed() { return nclosed(address()); }
     /** @return a {@link FloatBuffer} view of the {@code bounds} field. */
-    @NativeType("float[4]")
-    public FloatBuffer bounds() { return nbounds(address()); }
+    public @NativeType("float[4]") FloatBuffer bounds() { return nbounds(address()); }
     /** @return the value at the specified index of the {@code bounds} field. */
     public float bounds(int index) { return nbounds(address(), index); }
     /** @return a {@link NSVGPath} view of the struct pointed to by the {@code next} field. */
-    @NativeType("NSVGpath *")
-    public NSVGPath next() { return nnext(address()); }
+    public @NativeType("NSVGpath *") NSVGPath next() { return nnext(address()); }
 
     // -----------------------------------
 
@@ -129,18 +126,16 @@ public class NSVGPath extends Struct<NSVGPath> {
     // -----------------------------------
 
     /** Unsafe version of {@link #pts() pts}. */
-    public static FloatBuffer npts(long struct) { return memFloatBuffer(memGetAddress(struct + NSVGPath.PTS), (nnpts(struct) << 1)); }
-    /** Unsafe version of {@link #npts}. */
+    public static FloatBuffer npts(long struct) { return memFloatBuffer(memGetAddress(struct + NSVGPath.PTS), nnpts(struct) << 1); }
+    /** Unsafe version of {@link #npts() npts}. */
     public static int nnpts(long struct) { return memGetInt(struct + NSVGPath.NPTS); }
-    /** Unsafe version of {@link #closed}. */
+    /** Unsafe version of {@link #closed() closed}. */
     public static byte nclosed(long struct) { return memGetByte(struct + NSVGPath.CLOSED); }
-    /** Unsafe version of {@link #bounds}. */
+    /** Unsafe version of {@link #bounds() bounds}. */
     public static FloatBuffer nbounds(long struct) { return memFloatBuffer(struct + NSVGPath.BOUNDS, 4); }
     /** Unsafe version of {@link #bounds(int) bounds}. */
-    public static float nbounds(long struct, int index) {
-        return memGetFloat(struct + NSVGPath.BOUNDS + check(index, 4) * 4);
-    }
-    /** Unsafe version of {@link #next}. */
+    public static float nbounds(long struct, int index) { return memGetFloat(struct + NSVGPath.BOUNDS + check(index, 4) * 4); }
+    /** Unsafe version of {@link #next() next}. */
     public static NSVGPath nnext(long struct) { return NSVGPath.create(memGetAddress(struct + NSVGPath.NEXT)); }
 
     // -----------------------------------
@@ -187,21 +182,17 @@ public class NSVGPath extends Struct<NSVGPath> {
         }
 
         /** @return a {@link FloatBuffer} view of the data pointed to by the {@code pts} field. */
-        @NativeType("float *")
-        public FloatBuffer pts() { return NSVGPath.npts(address()); }
+        public @NativeType("float *") FloatBuffer pts() { return NSVGPath.npts(address()); }
         /** @return the value of the {@code npts} field. */
         public int npts() { return NSVGPath.nnpts(address()); }
         /** @return the value of the {@code closed} field. */
-        @NativeType("char")
-        public byte closed() { return NSVGPath.nclosed(address()); }
+        public @NativeType("char") byte closed() { return NSVGPath.nclosed(address()); }
         /** @return a {@link FloatBuffer} view of the {@code bounds} field. */
-        @NativeType("float[4]")
-        public FloatBuffer bounds() { return NSVGPath.nbounds(address()); }
+        public @NativeType("float[4]") FloatBuffer bounds() { return NSVGPath.nbounds(address()); }
         /** @return the value at the specified index of the {@code bounds} field. */
         public float bounds(int index) { return NSVGPath.nbounds(address(), index); }
         /** @return a {@link NSVGPath} view of the struct pointed to by the {@code next} field. */
-        @NativeType("NSVGpath *")
-        public NSVGPath next() { return NSVGPath.nnext(address()); }
+        public @NativeType("NSVGpath *") NSVGPath next() { return NSVGPath.nnext(address()); }
 
     }
 

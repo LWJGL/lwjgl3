@@ -13,7 +13,6 @@ import org.lwjgl.*;
 import org.lwjgl.system.*;
 
 import static org.lwjgl.system.MemoryUtil.*;
-import static org.lwjgl.system.MemoryStack.*;
 
 /**
  * <pre>{@code
@@ -52,7 +51,7 @@ public class VkPhysicalDeviceMaintenance7PropertiesKHR extends Struct<VkPhysical
         MAXDESCRIPTORSETUPDATEAFTERBINDTOTALBUFFERSDYNAMIC;
 
     static {
-        Layout layout = __struct(
+        var layout = __struct(
             __member(4),
             __member(POINTER_SIZE),
             __member(4),
@@ -96,42 +95,33 @@ public class VkPhysicalDeviceMaintenance7PropertiesKHR extends Struct<VkPhysical
      * <p>The created instance holds a strong reference to the container object.</p>
      */
     public VkPhysicalDeviceMaintenance7PropertiesKHR(ByteBuffer container) {
-        super(memAddress(container), __checkContainer(container, SIZEOF));
+        __checkContainer(container, SIZEOF);
+        super(memAddress(container), container);
     }
 
     @Override
     public int sizeof() { return SIZEOF; }
 
     /** @return the value of the {@code sType} field. */
-    @NativeType("VkStructureType")
-    public int sType() { return nsType(address()); }
+    public @NativeType("VkStructureType") int sType() { return nsType(address()); }
     /** @return the value of the {@code pNext} field. */
-    @NativeType("void *")
-    public long pNext() { return npNext(address()); }
+    public @NativeType("void *") long pNext() { return npNext(address()); }
     /** @return the value of the {@code robustFragmentShadingRateAttachmentAccess} field. */
-    @NativeType("VkBool32")
-    public boolean robustFragmentShadingRateAttachmentAccess() { return nrobustFragmentShadingRateAttachmentAccess(address()) != 0; }
+    public @NativeType("VkBool32") boolean robustFragmentShadingRateAttachmentAccess() { return nrobustFragmentShadingRateAttachmentAccess(address()) != 0; }
     /** @return the value of the {@code separateDepthStencilAttachmentAccess} field. */
-    @NativeType("VkBool32")
-    public boolean separateDepthStencilAttachmentAccess() { return nseparateDepthStencilAttachmentAccess(address()) != 0; }
+    public @NativeType("VkBool32") boolean separateDepthStencilAttachmentAccess() { return nseparateDepthStencilAttachmentAccess(address()) != 0; }
     /** @return the value of the {@code maxDescriptorSetTotalUniformBuffersDynamic} field. */
-    @NativeType("uint32_t")
-    public int maxDescriptorSetTotalUniformBuffersDynamic() { return nmaxDescriptorSetTotalUniformBuffersDynamic(address()); }
+    public @NativeType("uint32_t") int maxDescriptorSetTotalUniformBuffersDynamic() { return nmaxDescriptorSetTotalUniformBuffersDynamic(address()); }
     /** @return the value of the {@code maxDescriptorSetTotalStorageBuffersDynamic} field. */
-    @NativeType("uint32_t")
-    public int maxDescriptorSetTotalStorageBuffersDynamic() { return nmaxDescriptorSetTotalStorageBuffersDynamic(address()); }
+    public @NativeType("uint32_t") int maxDescriptorSetTotalStorageBuffersDynamic() { return nmaxDescriptorSetTotalStorageBuffersDynamic(address()); }
     /** @return the value of the {@code maxDescriptorSetTotalBuffersDynamic} field. */
-    @NativeType("uint32_t")
-    public int maxDescriptorSetTotalBuffersDynamic() { return nmaxDescriptorSetTotalBuffersDynamic(address()); }
+    public @NativeType("uint32_t") int maxDescriptorSetTotalBuffersDynamic() { return nmaxDescriptorSetTotalBuffersDynamic(address()); }
     /** @return the value of the {@code maxDescriptorSetUpdateAfterBindTotalUniformBuffersDynamic} field. */
-    @NativeType("uint32_t")
-    public int maxDescriptorSetUpdateAfterBindTotalUniformBuffersDynamic() { return nmaxDescriptorSetUpdateAfterBindTotalUniformBuffersDynamic(address()); }
+    public @NativeType("uint32_t") int maxDescriptorSetUpdateAfterBindTotalUniformBuffersDynamic() { return nmaxDescriptorSetUpdateAfterBindTotalUniformBuffersDynamic(address()); }
     /** @return the value of the {@code maxDescriptorSetUpdateAfterBindTotalStorageBuffersDynamic} field. */
-    @NativeType("uint32_t")
-    public int maxDescriptorSetUpdateAfterBindTotalStorageBuffersDynamic() { return nmaxDescriptorSetUpdateAfterBindTotalStorageBuffersDynamic(address()); }
+    public @NativeType("uint32_t") int maxDescriptorSetUpdateAfterBindTotalStorageBuffersDynamic() { return nmaxDescriptorSetUpdateAfterBindTotalStorageBuffersDynamic(address()); }
     /** @return the value of the {@code maxDescriptorSetUpdateAfterBindTotalBuffersDynamic} field. */
-    @NativeType("uint32_t")
-    public int maxDescriptorSetUpdateAfterBindTotalBuffersDynamic() { return nmaxDescriptorSetUpdateAfterBindTotalBuffersDynamic(address()); }
+    public @NativeType("uint32_t") int maxDescriptorSetUpdateAfterBindTotalBuffersDynamic() { return nmaxDescriptorSetUpdateAfterBindTotalBuffersDynamic(address()); }
 
     /** Sets the specified value to the {@code sType} field. */
     public VkPhysicalDeviceMaintenance7PropertiesKHR sType(@NativeType("VkStructureType") int value) { nsType(address(), value); return this; }
@@ -147,7 +137,6 @@ public class VkPhysicalDeviceMaintenance7PropertiesKHR extends Struct<VkPhysical
     ) {
         sType(sType);
         pNext(pNext);
-
         return this;
     }
 
@@ -177,7 +166,7 @@ public class VkPhysicalDeviceMaintenance7PropertiesKHR extends Struct<VkPhysical
 
     /** Returns a new {@code VkPhysicalDeviceMaintenance7PropertiesKHR} instance allocated with {@link BufferUtils}. */
     public static VkPhysicalDeviceMaintenance7PropertiesKHR create() {
-        ByteBuffer container = BufferUtils.createByteBuffer(SIZEOF);
+        var container = BufferUtils.createByteBuffer(SIZEOF);
         return new VkPhysicalDeviceMaintenance7PropertiesKHR(memAddress(container), container);
     }
 
@@ -215,7 +204,7 @@ public class VkPhysicalDeviceMaintenance7PropertiesKHR extends Struct<VkPhysical
      * @param capacity the buffer capacity
      */
     public static VkPhysicalDeviceMaintenance7PropertiesKHR.Buffer create(int capacity) {
-        ByteBuffer container = __create(capacity, SIZEOF);
+        var container = __create(capacity, SIZEOF);
         return new Buffer(memAddress(container), container, -1, 0, capacity, capacity);
     }
 
@@ -274,25 +263,25 @@ public class VkPhysicalDeviceMaintenance7PropertiesKHR extends Struct<VkPhysical
 
     // -----------------------------------
 
-    /** Unsafe version of {@link #sType}. */
+    /** Unsafe version of {@link #sType() sType}. */
     public static int nsType(long struct) { return memGetInt(struct + VkPhysicalDeviceMaintenance7PropertiesKHR.STYPE); }
-    /** Unsafe version of {@link #pNext}. */
+    /** Unsafe version of {@link #pNext() pNext}. */
     public static long npNext(long struct) { return memGetAddress(struct + VkPhysicalDeviceMaintenance7PropertiesKHR.PNEXT); }
-    /** Unsafe version of {@link #robustFragmentShadingRateAttachmentAccess}. */
+    /** Unsafe version of {@link #robustFragmentShadingRateAttachmentAccess() robustFragmentShadingRateAttachmentAccess}. */
     public static int nrobustFragmentShadingRateAttachmentAccess(long struct) { return memGetInt(struct + VkPhysicalDeviceMaintenance7PropertiesKHR.ROBUSTFRAGMENTSHADINGRATEATTACHMENTACCESS); }
-    /** Unsafe version of {@link #separateDepthStencilAttachmentAccess}. */
+    /** Unsafe version of {@link #separateDepthStencilAttachmentAccess() separateDepthStencilAttachmentAccess}. */
     public static int nseparateDepthStencilAttachmentAccess(long struct) { return memGetInt(struct + VkPhysicalDeviceMaintenance7PropertiesKHR.SEPARATEDEPTHSTENCILATTACHMENTACCESS); }
-    /** Unsafe version of {@link #maxDescriptorSetTotalUniformBuffersDynamic}. */
+    /** Unsafe version of {@link #maxDescriptorSetTotalUniformBuffersDynamic() maxDescriptorSetTotalUniformBuffersDynamic}. */
     public static int nmaxDescriptorSetTotalUniformBuffersDynamic(long struct) { return memGetInt(struct + VkPhysicalDeviceMaintenance7PropertiesKHR.MAXDESCRIPTORSETTOTALUNIFORMBUFFERSDYNAMIC); }
-    /** Unsafe version of {@link #maxDescriptorSetTotalStorageBuffersDynamic}. */
+    /** Unsafe version of {@link #maxDescriptorSetTotalStorageBuffersDynamic() maxDescriptorSetTotalStorageBuffersDynamic}. */
     public static int nmaxDescriptorSetTotalStorageBuffersDynamic(long struct) { return memGetInt(struct + VkPhysicalDeviceMaintenance7PropertiesKHR.MAXDESCRIPTORSETTOTALSTORAGEBUFFERSDYNAMIC); }
-    /** Unsafe version of {@link #maxDescriptorSetTotalBuffersDynamic}. */
+    /** Unsafe version of {@link #maxDescriptorSetTotalBuffersDynamic() maxDescriptorSetTotalBuffersDynamic}. */
     public static int nmaxDescriptorSetTotalBuffersDynamic(long struct) { return memGetInt(struct + VkPhysicalDeviceMaintenance7PropertiesKHR.MAXDESCRIPTORSETTOTALBUFFERSDYNAMIC); }
-    /** Unsafe version of {@link #maxDescriptorSetUpdateAfterBindTotalUniformBuffersDynamic}. */
+    /** Unsafe version of {@link #maxDescriptorSetUpdateAfterBindTotalUniformBuffersDynamic() maxDescriptorSetUpdateAfterBindTotalUniformBuffersDynamic}. */
     public static int nmaxDescriptorSetUpdateAfterBindTotalUniformBuffersDynamic(long struct) { return memGetInt(struct + VkPhysicalDeviceMaintenance7PropertiesKHR.MAXDESCRIPTORSETUPDATEAFTERBINDTOTALUNIFORMBUFFERSDYNAMIC); }
-    /** Unsafe version of {@link #maxDescriptorSetUpdateAfterBindTotalStorageBuffersDynamic}. */
+    /** Unsafe version of {@link #maxDescriptorSetUpdateAfterBindTotalStorageBuffersDynamic() maxDescriptorSetUpdateAfterBindTotalStorageBuffersDynamic}. */
     public static int nmaxDescriptorSetUpdateAfterBindTotalStorageBuffersDynamic(long struct) { return memGetInt(struct + VkPhysicalDeviceMaintenance7PropertiesKHR.MAXDESCRIPTORSETUPDATEAFTERBINDTOTALSTORAGEBUFFERSDYNAMIC); }
-    /** Unsafe version of {@link #maxDescriptorSetUpdateAfterBindTotalBuffersDynamic}. */
+    /** Unsafe version of {@link #maxDescriptorSetUpdateAfterBindTotalBuffersDynamic() maxDescriptorSetUpdateAfterBindTotalBuffersDynamic}. */
     public static int nmaxDescriptorSetUpdateAfterBindTotalBuffersDynamic(long struct) { return memGetInt(struct + VkPhysicalDeviceMaintenance7PropertiesKHR.MAXDESCRIPTORSETUPDATEAFTERBINDTOTALBUFFERSDYNAMIC); }
 
     /** Unsafe version of {@link #sType(int) sType}. */
@@ -344,35 +333,25 @@ public class VkPhysicalDeviceMaintenance7PropertiesKHR extends Struct<VkPhysical
         }
 
         /** @return the value of the {@code sType} field. */
-        @NativeType("VkStructureType")
-        public int sType() { return VkPhysicalDeviceMaintenance7PropertiesKHR.nsType(address()); }
+        public @NativeType("VkStructureType") int sType() { return VkPhysicalDeviceMaintenance7PropertiesKHR.nsType(address()); }
         /** @return the value of the {@code pNext} field. */
-        @NativeType("void *")
-        public long pNext() { return VkPhysicalDeviceMaintenance7PropertiesKHR.npNext(address()); }
+        public @NativeType("void *") long pNext() { return VkPhysicalDeviceMaintenance7PropertiesKHR.npNext(address()); }
         /** @return the value of the {@code robustFragmentShadingRateAttachmentAccess} field. */
-        @NativeType("VkBool32")
-        public boolean robustFragmentShadingRateAttachmentAccess() { return VkPhysicalDeviceMaintenance7PropertiesKHR.nrobustFragmentShadingRateAttachmentAccess(address()) != 0; }
+        public @NativeType("VkBool32") boolean robustFragmentShadingRateAttachmentAccess() { return VkPhysicalDeviceMaintenance7PropertiesKHR.nrobustFragmentShadingRateAttachmentAccess(address()) != 0; }
         /** @return the value of the {@code separateDepthStencilAttachmentAccess} field. */
-        @NativeType("VkBool32")
-        public boolean separateDepthStencilAttachmentAccess() { return VkPhysicalDeviceMaintenance7PropertiesKHR.nseparateDepthStencilAttachmentAccess(address()) != 0; }
+        public @NativeType("VkBool32") boolean separateDepthStencilAttachmentAccess() { return VkPhysicalDeviceMaintenance7PropertiesKHR.nseparateDepthStencilAttachmentAccess(address()) != 0; }
         /** @return the value of the {@code maxDescriptorSetTotalUniformBuffersDynamic} field. */
-        @NativeType("uint32_t")
-        public int maxDescriptorSetTotalUniformBuffersDynamic() { return VkPhysicalDeviceMaintenance7PropertiesKHR.nmaxDescriptorSetTotalUniformBuffersDynamic(address()); }
+        public @NativeType("uint32_t") int maxDescriptorSetTotalUniformBuffersDynamic() { return VkPhysicalDeviceMaintenance7PropertiesKHR.nmaxDescriptorSetTotalUniformBuffersDynamic(address()); }
         /** @return the value of the {@code maxDescriptorSetTotalStorageBuffersDynamic} field. */
-        @NativeType("uint32_t")
-        public int maxDescriptorSetTotalStorageBuffersDynamic() { return VkPhysicalDeviceMaintenance7PropertiesKHR.nmaxDescriptorSetTotalStorageBuffersDynamic(address()); }
+        public @NativeType("uint32_t") int maxDescriptorSetTotalStorageBuffersDynamic() { return VkPhysicalDeviceMaintenance7PropertiesKHR.nmaxDescriptorSetTotalStorageBuffersDynamic(address()); }
         /** @return the value of the {@code maxDescriptorSetTotalBuffersDynamic} field. */
-        @NativeType("uint32_t")
-        public int maxDescriptorSetTotalBuffersDynamic() { return VkPhysicalDeviceMaintenance7PropertiesKHR.nmaxDescriptorSetTotalBuffersDynamic(address()); }
+        public @NativeType("uint32_t") int maxDescriptorSetTotalBuffersDynamic() { return VkPhysicalDeviceMaintenance7PropertiesKHR.nmaxDescriptorSetTotalBuffersDynamic(address()); }
         /** @return the value of the {@code maxDescriptorSetUpdateAfterBindTotalUniformBuffersDynamic} field. */
-        @NativeType("uint32_t")
-        public int maxDescriptorSetUpdateAfterBindTotalUniformBuffersDynamic() { return VkPhysicalDeviceMaintenance7PropertiesKHR.nmaxDescriptorSetUpdateAfterBindTotalUniformBuffersDynamic(address()); }
+        public @NativeType("uint32_t") int maxDescriptorSetUpdateAfterBindTotalUniformBuffersDynamic() { return VkPhysicalDeviceMaintenance7PropertiesKHR.nmaxDescriptorSetUpdateAfterBindTotalUniformBuffersDynamic(address()); }
         /** @return the value of the {@code maxDescriptorSetUpdateAfterBindTotalStorageBuffersDynamic} field. */
-        @NativeType("uint32_t")
-        public int maxDescriptorSetUpdateAfterBindTotalStorageBuffersDynamic() { return VkPhysicalDeviceMaintenance7PropertiesKHR.nmaxDescriptorSetUpdateAfterBindTotalStorageBuffersDynamic(address()); }
+        public @NativeType("uint32_t") int maxDescriptorSetUpdateAfterBindTotalStorageBuffersDynamic() { return VkPhysicalDeviceMaintenance7PropertiesKHR.nmaxDescriptorSetUpdateAfterBindTotalStorageBuffersDynamic(address()); }
         /** @return the value of the {@code maxDescriptorSetUpdateAfterBindTotalBuffersDynamic} field. */
-        @NativeType("uint32_t")
-        public int maxDescriptorSetUpdateAfterBindTotalBuffersDynamic() { return VkPhysicalDeviceMaintenance7PropertiesKHR.nmaxDescriptorSetUpdateAfterBindTotalBuffersDynamic(address()); }
+        public @NativeType("uint32_t") int maxDescriptorSetUpdateAfterBindTotalBuffersDynamic() { return VkPhysicalDeviceMaintenance7PropertiesKHR.nmaxDescriptorSetUpdateAfterBindTotalBuffersDynamic(address()); }
 
         /** Sets the specified value to the {@code sType} field. */
         public VkPhysicalDeviceMaintenance7PropertiesKHR.Buffer sType(@NativeType("VkStructureType") int value) { VkPhysicalDeviceMaintenance7PropertiesKHR.nsType(address(), value); return this; }

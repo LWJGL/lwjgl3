@@ -13,7 +13,6 @@ import org.lwjgl.*;
 import org.lwjgl.system.*;
 
 import static org.lwjgl.system.MemoryUtil.*;
-import static org.lwjgl.system.MemoryStack.*;
 
 /**
  * <pre>{@code
@@ -48,7 +47,7 @@ public class Visual extends Struct<Visual> implements NativeResource {
         MAP_ENTRIES;
 
     static {
-        Layout layout = __struct(
+        var layout = __struct(
             __member(POINTER_SIZE),
             __member(CLONG_SIZE),
             __member(4),
@@ -88,29 +87,25 @@ public class Visual extends Struct<Visual> implements NativeResource {
      * <p>The created instance holds a strong reference to the container object.</p>
      */
     public Visual(ByteBuffer container) {
-        super(memAddress(container), __checkContainer(container, SIZEOF));
+        __checkContainer(container, SIZEOF);
+        super(memAddress(container), container);
     }
 
     @Override
     public int sizeof() { return SIZEOF; }
 
     /** @return the value of the {@code ext_data} field. */
-    @NativeType("void *")
-    public long ext_data() { return next_data(address()); }
+    public @NativeType("void *") long ext_data() { return next_data(address()); }
     /** @return the value of the {@code visualid} field. */
-    @NativeType("VisualID")
-    public long visualid() { return nvisualid(address()); }
+    public @NativeType("VisualID") long visualid() { return nvisualid(address()); }
     /** @return the value of the {@code class} field. */
     public int class$() { return nclass$(address()); }
     /** @return the value of the {@code red_mask} field. */
-    @NativeType("unsigned long")
-    public long red_mask() { return nred_mask(address()); }
+    public @NativeType("unsigned long") long red_mask() { return nred_mask(address()); }
     /** @return the value of the {@code green_mask} field. */
-    @NativeType("unsigned long")
-    public long green_mask() { return ngreen_mask(address()); }
+    public @NativeType("unsigned long") long green_mask() { return ngreen_mask(address()); }
     /** @return the value of the {@code blue_mask} field. */
-    @NativeType("unsigned long")
-    public long blue_mask() { return nblue_mask(address()); }
+    public @NativeType("unsigned long") long blue_mask() { return nblue_mask(address()); }
     /** @return the value of the {@code bits_per_rgb} field. */
     public int bits_per_rgb() { return nbits_per_rgb(address()); }
     /** @return the value of the {@code map_entries} field. */
@@ -152,7 +147,6 @@ public class Visual extends Struct<Visual> implements NativeResource {
         blue_mask(blue_mask);
         bits_per_rgb(bits_per_rgb);
         map_entries(map_entries);
-
         return this;
     }
 
@@ -182,7 +176,7 @@ public class Visual extends Struct<Visual> implements NativeResource {
 
     /** Returns a new {@code Visual} instance allocated with {@link BufferUtils}. */
     public static Visual create() {
-        ByteBuffer container = BufferUtils.createByteBuffer(SIZEOF);
+        var container = BufferUtils.createByteBuffer(SIZEOF);
         return new Visual(memAddress(container), container);
     }
 
@@ -220,7 +214,7 @@ public class Visual extends Struct<Visual> implements NativeResource {
      * @param capacity the buffer capacity
      */
     public static Visual.Buffer create(int capacity) {
-        ByteBuffer container = __create(capacity, SIZEOF);
+        var container = __create(capacity, SIZEOF);
         return new Buffer(memAddress(container), container, -1, 0, capacity, capacity);
     }
 
@@ -279,21 +273,21 @@ public class Visual extends Struct<Visual> implements NativeResource {
 
     // -----------------------------------
 
-    /** Unsafe version of {@link #ext_data}. */
+    /** Unsafe version of {@link #ext_data() ext_data}. */
     public static long next_data(long struct) { return memGetAddress(struct + Visual.EXT_DATA); }
-    /** Unsafe version of {@link #visualid}. */
-    public static long nvisualid(long struct) { return memGetCLong(struct + Visual.VISUALID); }
-    /** Unsafe version of {@link #class$}. */
+    /** Unsafe version of {@link #visualid() visualid}. */
+    public static long nvisualid(long struct) { return memGetCULong(struct + Visual.VISUALID); }
+    /** Unsafe version of {@link #class$() class$}. */
     public static int nclass$(long struct) { return memGetInt(struct + Visual.CLASS); }
-    /** Unsafe version of {@link #red_mask}. */
-    public static long nred_mask(long struct) { return memGetCLong(struct + Visual.RED_MASK); }
-    /** Unsafe version of {@link #green_mask}. */
-    public static long ngreen_mask(long struct) { return memGetCLong(struct + Visual.GREEN_MASK); }
-    /** Unsafe version of {@link #blue_mask}. */
-    public static long nblue_mask(long struct) { return memGetCLong(struct + Visual.BLUE_MASK); }
-    /** Unsafe version of {@link #bits_per_rgb}. */
+    /** Unsafe version of {@link #red_mask() red_mask}. */
+    public static long nred_mask(long struct) { return memGetCULong(struct + Visual.RED_MASK); }
+    /** Unsafe version of {@link #green_mask() green_mask}. */
+    public static long ngreen_mask(long struct) { return memGetCULong(struct + Visual.GREEN_MASK); }
+    /** Unsafe version of {@link #blue_mask() blue_mask}. */
+    public static long nblue_mask(long struct) { return memGetCULong(struct + Visual.BLUE_MASK); }
+    /** Unsafe version of {@link #bits_per_rgb() bits_per_rgb}. */
     public static int nbits_per_rgb(long struct) { return memGetInt(struct + Visual.BITS_PER_RGB); }
-    /** Unsafe version of {@link #map_entries}. */
+    /** Unsafe version of {@link #map_entries() map_entries}. */
     public static int nmap_entries(long struct) { return memGetInt(struct + Visual.MAP_ENTRIES); }
 
     /** Unsafe version of {@link #ext_data(long) ext_data}. */
@@ -357,22 +351,17 @@ public class Visual extends Struct<Visual> implements NativeResource {
         }
 
         /** @return the value of the {@code ext_data} field. */
-        @NativeType("void *")
-        public long ext_data() { return Visual.next_data(address()); }
+        public @NativeType("void *") long ext_data() { return Visual.next_data(address()); }
         /** @return the value of the {@code visualid} field. */
-        @NativeType("VisualID")
-        public long visualid() { return Visual.nvisualid(address()); }
+        public @NativeType("VisualID") long visualid() { return Visual.nvisualid(address()); }
         /** @return the value of the {@code class} field. */
         public int class$() { return Visual.nclass$(address()); }
         /** @return the value of the {@code red_mask} field. */
-        @NativeType("unsigned long")
-        public long red_mask() { return Visual.nred_mask(address()); }
+        public @NativeType("unsigned long") long red_mask() { return Visual.nred_mask(address()); }
         /** @return the value of the {@code green_mask} field. */
-        @NativeType("unsigned long")
-        public long green_mask() { return Visual.ngreen_mask(address()); }
+        public @NativeType("unsigned long") long green_mask() { return Visual.ngreen_mask(address()); }
         /** @return the value of the {@code blue_mask} field. */
-        @NativeType("unsigned long")
-        public long blue_mask() { return Visual.nblue_mask(address()); }
+        public @NativeType("unsigned long") long blue_mask() { return Visual.nblue_mask(address()); }
         /** @return the value of the {@code bits_per_rgb} field. */
         public int bits_per_rgb() { return Visual.nbits_per_rgb(address()); }
         /** @return the value of the {@code map_entries} field. */

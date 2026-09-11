@@ -15,9 +15,9 @@ public final class EXTFrameSynthesis {
         XR_TYPE_FRAME_SYNTHESIS_INFO_EXT        = 1000211000,
         XR_TYPE_FRAME_SYNTHESIS_CONFIG_VIEW_EXT = 1000211001;
 
-    public static final int
-        XR_FRAME_SYNTHESIS_INFO_USE_2D_MOTION_VECTOR_BIT_EXT           = 0x1,
-        XR_FRAME_SYNTHESIS_INFO_REQUEST_RELAXED_FRAME_INTERVAL_BIT_EXT = 0x2;
+    public static final long
+        XR_FRAME_SYNTHESIS_INFO_USE_2D_MOTION_VECTOR_BIT_EXT           = 0x1L,
+        XR_FRAME_SYNTHESIS_INFO_REQUEST_RELAXED_FRAME_INTERVAL_BIT_EXT = 0x2L;
 
     private EXTFrameSynthesis() {}
 

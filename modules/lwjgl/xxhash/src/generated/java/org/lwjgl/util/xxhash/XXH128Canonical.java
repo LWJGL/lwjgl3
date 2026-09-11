@@ -14,7 +14,6 @@ import org.lwjgl.system.*;
 
 import static org.lwjgl.system.Checks.*;
 import static org.lwjgl.system.MemoryUtil.*;
-import static org.lwjgl.system.MemoryStack.*;
 
 /**
  * <pre>{@code
@@ -36,7 +35,7 @@ public class XXH128Canonical extends Struct<XXH128Canonical> implements NativeRe
         DIGEST;
 
     static {
-        Layout layout = __struct(
+        var layout = __struct(
             __array(1, 16)
         );
 
@@ -62,18 +61,17 @@ public class XXH128Canonical extends Struct<XXH128Canonical> implements NativeRe
      * <p>The created instance holds a strong reference to the container object.</p>
      */
     public XXH128Canonical(ByteBuffer container) {
-        super(memAddress(container), __checkContainer(container, SIZEOF));
+        __checkContainer(container, SIZEOF);
+        super(memAddress(container), container);
     }
 
     @Override
     public int sizeof() { return SIZEOF; }
 
     /** @return a {@link ByteBuffer} view of the {@code digest} field. */
-    @NativeType("unsigned char[16]")
-    public ByteBuffer digest() { return ndigest(address()); }
+    public @NativeType("unsigned char[16]") ByteBuffer digest() { return ndigest(address()); }
     /** @return the value at the specified index of the {@code digest} field. */
-    @NativeType("unsigned char")
-    public byte digest(int index) { return ndigest(address(), index); }
+    public @NativeType("unsigned char") byte digest(int index) { return ndigest(address(), index); }
 
     // -----------------------------------
 
@@ -89,7 +87,7 @@ public class XXH128Canonical extends Struct<XXH128Canonical> implements NativeRe
 
     /** Returns a new {@code XXH128Canonical} instance allocated with {@link BufferUtils}. */
     public static XXH128Canonical create() {
-        ByteBuffer container = BufferUtils.createByteBuffer(SIZEOF);
+        var container = BufferUtils.createByteBuffer(SIZEOF);
         return new XXH128Canonical(memAddress(container), container);
     }
 
@@ -127,7 +125,7 @@ public class XXH128Canonical extends Struct<XXH128Canonical> implements NativeRe
      * @param capacity the buffer capacity
      */
     public static XXH128Canonical.Buffer create(int capacity) {
-        ByteBuffer container = __create(capacity, SIZEOF);
+        var container = __create(capacity, SIZEOF);
         return new Buffer(memAddress(container), container, -1, 0, capacity, capacity);
     }
 
@@ -186,12 +184,10 @@ public class XXH128Canonical extends Struct<XXH128Canonical> implements NativeRe
 
     // -----------------------------------
 
-    /** Unsafe version of {@link #digest}. */
+    /** Unsafe version of {@link #digest() digest}. */
     public static ByteBuffer ndigest(long struct) { return memByteBuffer(struct + XXH128Canonical.DIGEST, 16); }
     /** Unsafe version of {@link #digest(int) digest}. */
-    public static byte ndigest(long struct, int index) {
-        return memGetByte(struct + XXH128Canonical.DIGEST + check(index, 16) * 1);
-    }
+    public static byte ndigest(long struct, int index) { return memGetByte(struct + XXH128Canonical.DIGEST + check(index, 16) * 1); }
 
     // -----------------------------------
 
@@ -237,11 +233,9 @@ public class XXH128Canonical extends Struct<XXH128Canonical> implements NativeRe
         }
 
         /** @return a {@link ByteBuffer} view of the {@code digest} field. */
-        @NativeType("unsigned char[16]")
-        public ByteBuffer digest() { return XXH128Canonical.ndigest(address()); }
+        public @NativeType("unsigned char[16]") ByteBuffer digest() { return XXH128Canonical.ndigest(address()); }
         /** @return the value at the specified index of the {@code digest} field. */
-        @NativeType("unsigned char")
-        public byte digest(int index) { return XXH128Canonical.ndigest(address(), index); }
+        public @NativeType("unsigned char") byte digest(int index) { return XXH128Canonical.ndigest(address(), index); }
 
     }
 

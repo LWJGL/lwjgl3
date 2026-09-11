@@ -13,7 +13,6 @@ import org.lwjgl.*;
 import org.lwjgl.system.*;
 
 import static org.lwjgl.system.MemoryUtil.*;
-import static org.lwjgl.system.MemoryStack.*;
 
 /**
  * <pre><code>
@@ -61,7 +60,7 @@ public class VkMicromapBuildInfoEXT extends Struct<VkMicromapBuildInfoEXT> imple
         VkDeviceOrHostAddressConstKHR.createSafe(NULL);
         VkDeviceOrHostAddressKHR.createSafe(NULL);
 
-        Layout layout = __struct(
+        var layout = __struct(
             __member(4),
             __member(POINTER_SIZE),
             __member(4),
@@ -111,39 +110,31 @@ public class VkMicromapBuildInfoEXT extends Struct<VkMicromapBuildInfoEXT> imple
      * <p>The created instance holds a strong reference to the container object.</p>
      */
     public VkMicromapBuildInfoEXT(ByteBuffer container) {
-        super(memAddress(container), __checkContainer(container, SIZEOF));
+        __checkContainer(container, SIZEOF);
+        super(memAddress(container), container);
     }
 
     @Override
     public int sizeof() { return SIZEOF; }
 
     /** @return the value of the {@code sType} field. */
-    @NativeType("VkStructureType")
-    public int sType() { return nsType(address()); }
+    public @NativeType("VkStructureType") int sType() { return nsType(address()); }
     /** @return the value of the {@code pNext} field. */
-    @NativeType("void const *")
-    public long pNext() { return npNext(address()); }
+    public @NativeType("void const *") long pNext() { return npNext(address()); }
     /** @return the value of the {@code type} field. */
-    @NativeType("VkMicromapTypeEXT")
-    public int type() { return ntype(address()); }
+    public @NativeType("VkMicromapTypeEXT") int type() { return ntype(address()); }
     /** @return the value of the {@code flags} field. */
-    @NativeType("VkBuildMicromapFlagsEXT")
-    public int flags() { return nflags(address()); }
+    public @NativeType("VkBuildMicromapFlagsEXT") int flags() { return nflags(address()); }
     /** @return the value of the {@code mode} field. */
-    @NativeType("VkBuildMicromapModeEXT")
-    public int mode() { return nmode(address()); }
+    public @NativeType("VkBuildMicromapModeEXT") int mode() { return nmode(address()); }
     /** @return the value of the {@code dstMicromap} field. */
-    @NativeType("VkMicromapEXT")
-    public long dstMicromap() { return ndstMicromap(address()); }
+    public @NativeType("VkMicromapEXT") long dstMicromap() { return ndstMicromap(address()); }
     /** @return the value of the {@code usageCountsCount} field. */
-    @NativeType("uint32_t")
-    public int usageCountsCount() { return nusageCountsCount(address()); }
+    public @NativeType("uint32_t") int usageCountsCount() { return nusageCountsCount(address()); }
     /** @return a {@link VkMicromapUsageEXT.Buffer} view of the struct array pointed to by the {@code pUsageCounts} field. */
-    @NativeType("VkMicromapUsageEXT const *")
-    public VkMicromapUsageEXT.@Nullable Buffer pUsageCounts() { return npUsageCounts(address()); }
+    public @NativeType("VkMicromapUsageEXT const *") VkMicromapUsageEXT.@Nullable Buffer pUsageCounts() { return npUsageCounts(address()); }
     /** @return a {@link PointerBuffer} view of the data pointed to by the {@code ppUsageCounts} field. */
-    @NativeType("VkMicromapUsageEXT const * const *")
-    public @Nullable PointerBuffer ppUsageCounts() { return nppUsageCounts(address()); }
+    public @Nullable @NativeType("VkMicromapUsageEXT const * const *") PointerBuffer ppUsageCounts() { return nppUsageCounts(address()); }
     /** @return a {@link VkDeviceOrHostAddressConstKHR} view of the {@code data} field. */
     public VkDeviceOrHostAddressConstKHR data() { return ndata(address()); }
     /** @return a {@link VkDeviceOrHostAddressKHR} view of the {@code scratchData} field. */
@@ -151,8 +142,7 @@ public class VkMicromapBuildInfoEXT extends Struct<VkMicromapBuildInfoEXT> imple
     /** @return a {@link VkDeviceOrHostAddressConstKHR} view of the {@code triangleArray} field. */
     public VkDeviceOrHostAddressConstKHR triangleArray() { return ntriangleArray(address()); }
     /** @return the value of the {@code triangleArrayStride} field. */
-    @NativeType("VkDeviceSize")
-    public long triangleArrayStride() { return ntriangleArrayStride(address()); }
+    public @NativeType("VkDeviceSize") long triangleArrayStride() { return ntriangleArrayStride(address()); }
 
     /** Sets the specified value to the {@code sType} field. */
     public VkMicromapBuildInfoEXT sType(@NativeType("VkStructureType") int value) { nsType(address(), value); return this; }
@@ -218,7 +208,6 @@ public class VkMicromapBuildInfoEXT extends Struct<VkMicromapBuildInfoEXT> imple
         scratchData(scratchData);
         triangleArray(triangleArray);
         triangleArrayStride(triangleArrayStride);
-
         return this;
     }
 
@@ -248,7 +237,7 @@ public class VkMicromapBuildInfoEXT extends Struct<VkMicromapBuildInfoEXT> imple
 
     /** Returns a new {@code VkMicromapBuildInfoEXT} instance allocated with {@link BufferUtils}. */
     public static VkMicromapBuildInfoEXT create() {
-        ByteBuffer container = BufferUtils.createByteBuffer(SIZEOF);
+        var container = BufferUtils.createByteBuffer(SIZEOF);
         return new VkMicromapBuildInfoEXT(memAddress(container), container);
     }
 
@@ -286,7 +275,7 @@ public class VkMicromapBuildInfoEXT extends Struct<VkMicromapBuildInfoEXT> imple
      * @param capacity the buffer capacity
      */
     public static VkMicromapBuildInfoEXT.Buffer create(int capacity) {
-        ByteBuffer container = __create(capacity, SIZEOF);
+        var container = __create(capacity, SIZEOF);
         return new Buffer(memAddress(container), container, -1, 0, capacity, capacity);
     }
 
@@ -345,31 +334,31 @@ public class VkMicromapBuildInfoEXT extends Struct<VkMicromapBuildInfoEXT> imple
 
     // -----------------------------------
 
-    /** Unsafe version of {@link #sType}. */
+    /** Unsafe version of {@link #sType() sType}. */
     public static int nsType(long struct) { return memGetInt(struct + VkMicromapBuildInfoEXT.STYPE); }
-    /** Unsafe version of {@link #pNext}. */
+    /** Unsafe version of {@link #pNext() pNext}. */
     public static long npNext(long struct) { return memGetAddress(struct + VkMicromapBuildInfoEXT.PNEXT); }
-    /** Unsafe version of {@link #type}. */
+    /** Unsafe version of {@link #type() type}. */
     public static int ntype(long struct) { return memGetInt(struct + VkMicromapBuildInfoEXT.TYPE); }
-    /** Unsafe version of {@link #flags}. */
+    /** Unsafe version of {@link #flags() flags}. */
     public static int nflags(long struct) { return memGetInt(struct + VkMicromapBuildInfoEXT.FLAGS); }
-    /** Unsafe version of {@link #mode}. */
+    /** Unsafe version of {@link #mode() mode}. */
     public static int nmode(long struct) { return memGetInt(struct + VkMicromapBuildInfoEXT.MODE); }
-    /** Unsafe version of {@link #dstMicromap}. */
+    /** Unsafe version of {@link #dstMicromap() dstMicromap}. */
     public static long ndstMicromap(long struct) { return memGetLong(struct + VkMicromapBuildInfoEXT.DSTMICROMAP); }
-    /** Unsafe version of {@link #usageCountsCount}. */
+    /** Unsafe version of {@link #usageCountsCount() usageCountsCount}. */
     public static int nusageCountsCount(long struct) { return memGetInt(struct + VkMicromapBuildInfoEXT.USAGECOUNTSCOUNT); }
-    /** Unsafe version of {@link #pUsageCounts}. */
+    /** Unsafe version of {@link #pUsageCounts() pUsageCounts}. */
     public static VkMicromapUsageEXT.@Nullable Buffer npUsageCounts(long struct) { return VkMicromapUsageEXT.createSafe(memGetAddress(struct + VkMicromapBuildInfoEXT.PUSAGECOUNTS), nusageCountsCount(struct)); }
     /** Unsafe version of {@link #ppUsageCounts() ppUsageCounts}. */
     public static @Nullable PointerBuffer nppUsageCounts(long struct) { return memPointerBufferSafe(memGetAddress(struct + VkMicromapBuildInfoEXT.PPUSAGECOUNTS), nusageCountsCount(struct)); }
-    /** Unsafe version of {@link #data}. */
+    /** Unsafe version of {@link #data() data}. */
     public static VkDeviceOrHostAddressConstKHR ndata(long struct) { return VkDeviceOrHostAddressConstKHR.create(struct + VkMicromapBuildInfoEXT.DATA); }
-    /** Unsafe version of {@link #scratchData}. */
+    /** Unsafe version of {@link #scratchData() scratchData}. */
     public static VkDeviceOrHostAddressKHR nscratchData(long struct) { return VkDeviceOrHostAddressKHR.create(struct + VkMicromapBuildInfoEXT.SCRATCHDATA); }
-    /** Unsafe version of {@link #triangleArray}. */
+    /** Unsafe version of {@link #triangleArray() triangleArray}. */
     public static VkDeviceOrHostAddressConstKHR ntriangleArray(long struct) { return VkDeviceOrHostAddressConstKHR.create(struct + VkMicromapBuildInfoEXT.TRIANGLEARRAY); }
-    /** Unsafe version of {@link #triangleArrayStride}. */
+    /** Unsafe version of {@link #triangleArrayStride() triangleArrayStride}. */
     public static long ntriangleArrayStride(long struct) { return memGetLong(struct + VkMicromapBuildInfoEXT.TRIANGLEARRAYSTRIDE); }
 
     /** Unsafe version of {@link #sType(int) sType}. */
@@ -443,32 +432,23 @@ public class VkMicromapBuildInfoEXT extends Struct<VkMicromapBuildInfoEXT> imple
         }
 
         /** @return the value of the {@code sType} field. */
-        @NativeType("VkStructureType")
-        public int sType() { return VkMicromapBuildInfoEXT.nsType(address()); }
+        public @NativeType("VkStructureType") int sType() { return VkMicromapBuildInfoEXT.nsType(address()); }
         /** @return the value of the {@code pNext} field. */
-        @NativeType("void const *")
-        public long pNext() { return VkMicromapBuildInfoEXT.npNext(address()); }
+        public @NativeType("void const *") long pNext() { return VkMicromapBuildInfoEXT.npNext(address()); }
         /** @return the value of the {@code type} field. */
-        @NativeType("VkMicromapTypeEXT")
-        public int type() { return VkMicromapBuildInfoEXT.ntype(address()); }
+        public @NativeType("VkMicromapTypeEXT") int type() { return VkMicromapBuildInfoEXT.ntype(address()); }
         /** @return the value of the {@code flags} field. */
-        @NativeType("VkBuildMicromapFlagsEXT")
-        public int flags() { return VkMicromapBuildInfoEXT.nflags(address()); }
+        public @NativeType("VkBuildMicromapFlagsEXT") int flags() { return VkMicromapBuildInfoEXT.nflags(address()); }
         /** @return the value of the {@code mode} field. */
-        @NativeType("VkBuildMicromapModeEXT")
-        public int mode() { return VkMicromapBuildInfoEXT.nmode(address()); }
+        public @NativeType("VkBuildMicromapModeEXT") int mode() { return VkMicromapBuildInfoEXT.nmode(address()); }
         /** @return the value of the {@code dstMicromap} field. */
-        @NativeType("VkMicromapEXT")
-        public long dstMicromap() { return VkMicromapBuildInfoEXT.ndstMicromap(address()); }
+        public @NativeType("VkMicromapEXT") long dstMicromap() { return VkMicromapBuildInfoEXT.ndstMicromap(address()); }
         /** @return the value of the {@code usageCountsCount} field. */
-        @NativeType("uint32_t")
-        public int usageCountsCount() { return VkMicromapBuildInfoEXT.nusageCountsCount(address()); }
+        public @NativeType("uint32_t") int usageCountsCount() { return VkMicromapBuildInfoEXT.nusageCountsCount(address()); }
         /** @return a {@link VkMicromapUsageEXT.Buffer} view of the struct array pointed to by the {@code pUsageCounts} field. */
-        @NativeType("VkMicromapUsageEXT const *")
-        public VkMicromapUsageEXT.@Nullable Buffer pUsageCounts() { return VkMicromapBuildInfoEXT.npUsageCounts(address()); }
+        public @NativeType("VkMicromapUsageEXT const *") VkMicromapUsageEXT.@Nullable Buffer pUsageCounts() { return VkMicromapBuildInfoEXT.npUsageCounts(address()); }
         /** @return a {@link PointerBuffer} view of the data pointed to by the {@code ppUsageCounts} field. */
-        @NativeType("VkMicromapUsageEXT const * const *")
-        public @Nullable PointerBuffer ppUsageCounts() { return VkMicromapBuildInfoEXT.nppUsageCounts(address()); }
+        public @Nullable @NativeType("VkMicromapUsageEXT const * const *") PointerBuffer ppUsageCounts() { return VkMicromapBuildInfoEXT.nppUsageCounts(address()); }
         /** @return a {@link VkDeviceOrHostAddressConstKHR} view of the {@code data} field. */
         public VkDeviceOrHostAddressConstKHR data() { return VkMicromapBuildInfoEXT.ndata(address()); }
         /** @return a {@link VkDeviceOrHostAddressKHR} view of the {@code scratchData} field. */
@@ -476,8 +456,7 @@ public class VkMicromapBuildInfoEXT extends Struct<VkMicromapBuildInfoEXT> imple
         /** @return a {@link VkDeviceOrHostAddressConstKHR} view of the {@code triangleArray} field. */
         public VkDeviceOrHostAddressConstKHR triangleArray() { return VkMicromapBuildInfoEXT.ntriangleArray(address()); }
         /** @return the value of the {@code triangleArrayStride} field. */
-        @NativeType("VkDeviceSize")
-        public long triangleArrayStride() { return VkMicromapBuildInfoEXT.ntriangleArrayStride(address()); }
+        public @NativeType("VkDeviceSize") long triangleArrayStride() { return VkMicromapBuildInfoEXT.ntriangleArrayStride(address()); }
 
         /** Sets the specified value to the {@code sType} field. */
         public VkMicromapBuildInfoEXT.Buffer sType(@NativeType("VkStructureType") int value) { VkMicromapBuildInfoEXT.nsType(address(), value); return this; }

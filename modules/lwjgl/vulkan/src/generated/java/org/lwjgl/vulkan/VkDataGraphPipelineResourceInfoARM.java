@@ -13,7 +13,6 @@ import org.lwjgl.*;
 import org.lwjgl.system.*;
 
 import static org.lwjgl.system.MemoryUtil.*;
-import static org.lwjgl.system.MemoryStack.*;
 
 /**
  * <pre>{@code
@@ -42,7 +41,7 @@ public class VkDataGraphPipelineResourceInfoARM extends Struct<VkDataGraphPipeli
         ARRAYELEMENT;
 
     static {
-        Layout layout = __struct(
+        var layout = __struct(
             __member(4),
             __member(POINTER_SIZE),
             __member(4),
@@ -76,27 +75,23 @@ public class VkDataGraphPipelineResourceInfoARM extends Struct<VkDataGraphPipeli
      * <p>The created instance holds a strong reference to the container object.</p>
      */
     public VkDataGraphPipelineResourceInfoARM(ByteBuffer container) {
-        super(memAddress(container), __checkContainer(container, SIZEOF));
+        __checkContainer(container, SIZEOF);
+        super(memAddress(container), container);
     }
 
     @Override
     public int sizeof() { return SIZEOF; }
 
     /** @return the value of the {@code sType} field. */
-    @NativeType("VkStructureType")
-    public int sType() { return nsType(address()); }
+    public @NativeType("VkStructureType") int sType() { return nsType(address()); }
     /** @return the value of the {@code pNext} field. */
-    @NativeType("void const *")
-    public long pNext() { return npNext(address()); }
+    public @NativeType("void const *") long pNext() { return npNext(address()); }
     /** @return the value of the {@code descriptorSet} field. */
-    @NativeType("uint32_t")
-    public int descriptorSet() { return ndescriptorSet(address()); }
+    public @NativeType("uint32_t") int descriptorSet() { return ndescriptorSet(address()); }
     /** @return the value of the {@code binding} field. */
-    @NativeType("uint32_t")
-    public int binding() { return nbinding(address()); }
+    public @NativeType("uint32_t") int binding() { return nbinding(address()); }
     /** @return the value of the {@code arrayElement} field. */
-    @NativeType("uint32_t")
-    public int arrayElement() { return narrayElement(address()); }
+    public @NativeType("uint32_t") int arrayElement() { return narrayElement(address()); }
 
     /** Sets the specified value to the {@code sType} field. */
     public VkDataGraphPipelineResourceInfoARM sType(@NativeType("VkStructureType") int value) { nsType(address(), value); return this; }
@@ -128,7 +123,6 @@ public class VkDataGraphPipelineResourceInfoARM extends Struct<VkDataGraphPipeli
         descriptorSet(descriptorSet);
         binding(binding);
         arrayElement(arrayElement);
-
         return this;
     }
 
@@ -158,7 +152,7 @@ public class VkDataGraphPipelineResourceInfoARM extends Struct<VkDataGraphPipeli
 
     /** Returns a new {@code VkDataGraphPipelineResourceInfoARM} instance allocated with {@link BufferUtils}. */
     public static VkDataGraphPipelineResourceInfoARM create() {
-        ByteBuffer container = BufferUtils.createByteBuffer(SIZEOF);
+        var container = BufferUtils.createByteBuffer(SIZEOF);
         return new VkDataGraphPipelineResourceInfoARM(memAddress(container), container);
     }
 
@@ -196,7 +190,7 @@ public class VkDataGraphPipelineResourceInfoARM extends Struct<VkDataGraphPipeli
      * @param capacity the buffer capacity
      */
     public static VkDataGraphPipelineResourceInfoARM.Buffer create(int capacity) {
-        ByteBuffer container = __create(capacity, SIZEOF);
+        var container = __create(capacity, SIZEOF);
         return new Buffer(memAddress(container), container, -1, 0, capacity, capacity);
     }
 
@@ -255,15 +249,15 @@ public class VkDataGraphPipelineResourceInfoARM extends Struct<VkDataGraphPipeli
 
     // -----------------------------------
 
-    /** Unsafe version of {@link #sType}. */
+    /** Unsafe version of {@link #sType() sType}. */
     public static int nsType(long struct) { return memGetInt(struct + VkDataGraphPipelineResourceInfoARM.STYPE); }
-    /** Unsafe version of {@link #pNext}. */
+    /** Unsafe version of {@link #pNext() pNext}. */
     public static long npNext(long struct) { return memGetAddress(struct + VkDataGraphPipelineResourceInfoARM.PNEXT); }
-    /** Unsafe version of {@link #descriptorSet}. */
+    /** Unsafe version of {@link #descriptorSet() descriptorSet}. */
     public static int ndescriptorSet(long struct) { return memGetInt(struct + VkDataGraphPipelineResourceInfoARM.DESCRIPTORSET); }
-    /** Unsafe version of {@link #binding}. */
+    /** Unsafe version of {@link #binding() binding}. */
     public static int nbinding(long struct) { return memGetInt(struct + VkDataGraphPipelineResourceInfoARM.BINDING); }
-    /** Unsafe version of {@link #arrayElement}. */
+    /** Unsafe version of {@link #arrayElement() arrayElement}. */
     public static int narrayElement(long struct) { return memGetInt(struct + VkDataGraphPipelineResourceInfoARM.ARRAYELEMENT); }
 
     /** Unsafe version of {@link #sType(int) sType}. */
@@ -321,20 +315,15 @@ public class VkDataGraphPipelineResourceInfoARM extends Struct<VkDataGraphPipeli
         }
 
         /** @return the value of the {@code sType} field. */
-        @NativeType("VkStructureType")
-        public int sType() { return VkDataGraphPipelineResourceInfoARM.nsType(address()); }
+        public @NativeType("VkStructureType") int sType() { return VkDataGraphPipelineResourceInfoARM.nsType(address()); }
         /** @return the value of the {@code pNext} field. */
-        @NativeType("void const *")
-        public long pNext() { return VkDataGraphPipelineResourceInfoARM.npNext(address()); }
+        public @NativeType("void const *") long pNext() { return VkDataGraphPipelineResourceInfoARM.npNext(address()); }
         /** @return the value of the {@code descriptorSet} field. */
-        @NativeType("uint32_t")
-        public int descriptorSet() { return VkDataGraphPipelineResourceInfoARM.ndescriptorSet(address()); }
+        public @NativeType("uint32_t") int descriptorSet() { return VkDataGraphPipelineResourceInfoARM.ndescriptorSet(address()); }
         /** @return the value of the {@code binding} field. */
-        @NativeType("uint32_t")
-        public int binding() { return VkDataGraphPipelineResourceInfoARM.nbinding(address()); }
+        public @NativeType("uint32_t") int binding() { return VkDataGraphPipelineResourceInfoARM.nbinding(address()); }
         /** @return the value of the {@code arrayElement} field. */
-        @NativeType("uint32_t")
-        public int arrayElement() { return VkDataGraphPipelineResourceInfoARM.narrayElement(address()); }
+        public @NativeType("uint32_t") int arrayElement() { return VkDataGraphPipelineResourceInfoARM.narrayElement(address()); }
 
         /** Sets the specified value to the {@code sType} field. */
         public VkDataGraphPipelineResourceInfoARM.Buffer sType(@NativeType("VkStructureType") int value) { VkDataGraphPipelineResourceInfoARM.nsType(address(), value); return this; }

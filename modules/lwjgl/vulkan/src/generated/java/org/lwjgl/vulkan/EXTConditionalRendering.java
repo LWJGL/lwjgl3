@@ -5,12 +5,23 @@
  */
 package org.lwjgl.vulkan;
 
-import org.lwjgl.system.*;
+import java.lang.foreign.*;
 
-import static org.lwjgl.system.Checks.*;
-import static org.lwjgl.system.JNI.*;
+import org.lwjgl.system.*;
+import org.lwjgl.system.ffm.*;
+
+import static org.lwjgl.system.ffm.FFM.*;
 
 public class EXTConditionalRendering {
+
+    public static final Binding $ = ffmGenerate(Binding.class, VK.LIBRARY_CONFIG);
+
+    @FFMFunctionAddress
+    @FFMPrefix("vk")
+    public interface Binding {
+        void CmdBeginConditionalRenderingEXT(MemorySegment __functionAddress, @FFMPointer long commandBuffer, @FFMPointer long pConditionalRenderingBegin);
+        void CmdEndConditionalRenderingEXT(MemorySegment __functionAddress, @FFMPointer long commandBuffer);
+    }
 
     public static final int VK_EXT_CONDITIONAL_RENDERING_SPEC_VERSION = 2;
 
@@ -37,11 +48,8 @@ public class EXTConditionalRendering {
 
     /** {@code void vkCmdBeginConditionalRenderingEXT(VkCommandBuffer commandBuffer, VkConditionalRenderingBeginInfoEXT const * pConditionalRenderingBegin)} */
     public static void nvkCmdBeginConditionalRenderingEXT(VkCommandBuffer commandBuffer, long pConditionalRenderingBegin) {
-        long __functionAddress = commandBuffer.getCapabilities().vkCmdBeginConditionalRenderingEXT;
-        if (CHECKS) {
-            check(__functionAddress);
-        }
-        callPPV(commandBuffer.address(), pConditionalRenderingBegin, __functionAddress);
+        var __functionAddress = commandBuffer.capabilities().vkCmdBeginConditionalRenderingEXT;
+        $.CmdBeginConditionalRenderingEXT(__functionAddress, commandBuffer.address(), pConditionalRenderingBegin);
     }
 
     /** {@code void vkCmdBeginConditionalRenderingEXT(VkCommandBuffer commandBuffer, VkConditionalRenderingBeginInfoEXT const * pConditionalRenderingBegin)} */
@@ -53,11 +61,8 @@ public class EXTConditionalRendering {
 
     /** {@code void vkCmdEndConditionalRenderingEXT(VkCommandBuffer commandBuffer)} */
     public static void vkCmdEndConditionalRenderingEXT(VkCommandBuffer commandBuffer) {
-        long __functionAddress = commandBuffer.getCapabilities().vkCmdEndConditionalRenderingEXT;
-        if (CHECKS) {
-            check(__functionAddress);
-        }
-        callPV(commandBuffer.address(), __functionAddress);
+        var __functionAddress = commandBuffer.capabilities().vkCmdEndConditionalRenderingEXT;
+        $.CmdEndConditionalRenderingEXT(__functionAddress, commandBuffer.address());
     }
 
 }

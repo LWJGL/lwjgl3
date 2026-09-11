@@ -36,7 +36,7 @@ public class CXIdxObjCPropertyDeclInfo extends Struct<CXIdxObjCPropertyDeclInfo>
         SETTER;
 
     static {
-        Layout layout = __struct(
+        var layout = __struct(
             __member(POINTER_SIZE),
             __member(POINTER_SIZE),
             __member(POINTER_SIZE)
@@ -66,21 +66,19 @@ public class CXIdxObjCPropertyDeclInfo extends Struct<CXIdxObjCPropertyDeclInfo>
      * <p>The created instance holds a strong reference to the container object.</p>
      */
     public CXIdxObjCPropertyDeclInfo(ByteBuffer container) {
-        super(memAddress(container), __checkContainer(container, SIZEOF));
+        __checkContainer(container, SIZEOF);
+        super(memAddress(container), container);
     }
 
     @Override
     public int sizeof() { return SIZEOF; }
 
     /** @return a {@link CXIdxDeclInfo} view of the struct pointed to by the {@code declInfo} field. */
-    @NativeType("CXIdxDeclInfo const *")
-    public CXIdxDeclInfo declInfo() { return ndeclInfo(address()); }
+    public @NativeType("CXIdxDeclInfo const *") CXIdxDeclInfo declInfo() { return ndeclInfo(address()); }
     /** @return a {@link CXIdxEntityInfo} view of the struct pointed to by the {@code getter} field. */
-    @NativeType("CXIdxEntityInfo const *")
-    public CXIdxEntityInfo getter() { return ngetter(address()); }
+    public @NativeType("CXIdxEntityInfo const *") CXIdxEntityInfo getter() { return ngetter(address()); }
     /** @return a {@link CXIdxEntityInfo} view of the struct pointed to by the {@code setter} field. */
-    @NativeType("CXIdxEntityInfo const *")
-    public CXIdxEntityInfo setter() { return nsetter(address()); }
+    public @NativeType("CXIdxEntityInfo const *") CXIdxEntityInfo setter() { return nsetter(address()); }
 
     // -----------------------------------
 
@@ -111,11 +109,11 @@ public class CXIdxObjCPropertyDeclInfo extends Struct<CXIdxObjCPropertyDeclInfo>
 
     // -----------------------------------
 
-    /** Unsafe version of {@link #declInfo}. */
+    /** Unsafe version of {@link #declInfo() declInfo}. */
     public static CXIdxDeclInfo ndeclInfo(long struct) { return CXIdxDeclInfo.create(memGetAddress(struct + CXIdxObjCPropertyDeclInfo.DECLINFO)); }
-    /** Unsafe version of {@link #getter}. */
+    /** Unsafe version of {@link #getter() getter}. */
     public static CXIdxEntityInfo ngetter(long struct) { return CXIdxEntityInfo.create(memGetAddress(struct + CXIdxObjCPropertyDeclInfo.GETTER)); }
-    /** Unsafe version of {@link #setter}. */
+    /** Unsafe version of {@link #setter() setter}. */
     public static CXIdxEntityInfo nsetter(long struct) { return CXIdxEntityInfo.create(memGetAddress(struct + CXIdxObjCPropertyDeclInfo.SETTER)); }
 
     // -----------------------------------
@@ -162,14 +160,11 @@ public class CXIdxObjCPropertyDeclInfo extends Struct<CXIdxObjCPropertyDeclInfo>
         }
 
         /** @return a {@link CXIdxDeclInfo} view of the struct pointed to by the {@code declInfo} field. */
-        @NativeType("CXIdxDeclInfo const *")
-        public CXIdxDeclInfo declInfo() { return CXIdxObjCPropertyDeclInfo.ndeclInfo(address()); }
+        public @NativeType("CXIdxDeclInfo const *") CXIdxDeclInfo declInfo() { return CXIdxObjCPropertyDeclInfo.ndeclInfo(address()); }
         /** @return a {@link CXIdxEntityInfo} view of the struct pointed to by the {@code getter} field. */
-        @NativeType("CXIdxEntityInfo const *")
-        public CXIdxEntityInfo getter() { return CXIdxObjCPropertyDeclInfo.ngetter(address()); }
+        public @NativeType("CXIdxEntityInfo const *") CXIdxEntityInfo getter() { return CXIdxObjCPropertyDeclInfo.ngetter(address()); }
         /** @return a {@link CXIdxEntityInfo} view of the struct pointed to by the {@code setter} field. */
-        @NativeType("CXIdxEntityInfo const *")
-        public CXIdxEntityInfo setter() { return CXIdxObjCPropertyDeclInfo.nsetter(address()); }
+        public @NativeType("CXIdxEntityInfo const *") CXIdxEntityInfo setter() { return CXIdxObjCPropertyDeclInfo.nsetter(address()); }
 
     }
 

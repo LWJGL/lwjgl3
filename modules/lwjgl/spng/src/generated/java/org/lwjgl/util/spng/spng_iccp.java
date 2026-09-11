@@ -14,7 +14,6 @@ import org.lwjgl.system.*;
 
 import static org.lwjgl.system.Checks.*;
 import static org.lwjgl.system.MemoryUtil.*;
-import static org.lwjgl.system.MemoryStack.*;
 
 /**
  * <pre>{@code
@@ -40,7 +39,7 @@ public class spng_iccp extends Struct<spng_iccp> implements NativeResource {
         PROFILE;
 
     static {
-        Layout layout = __struct(
+        var layout = __struct(
             __array(1, 80),
             __member(POINTER_SIZE),
             __member(POINTER_SIZE)
@@ -70,24 +69,21 @@ public class spng_iccp extends Struct<spng_iccp> implements NativeResource {
      * <p>The created instance holds a strong reference to the container object.</p>
      */
     public spng_iccp(ByteBuffer container) {
-        super(memAddress(container), __checkContainer(container, SIZEOF));
+        __checkContainer(container, SIZEOF);
+        super(memAddress(container), container);
     }
 
     @Override
     public int sizeof() { return SIZEOF; }
 
     /** @return a {@link ByteBuffer} view of the {@code profile_name} field. */
-    @NativeType("char[80]")
-    public ByteBuffer profile_name() { return nprofile_name(address()); }
+    public @NativeType("char[80]") ByteBuffer profile_name() { return nprofile_name(address()); }
     /** @return the null-terminated string stored in the {@code profile_name} field. */
-    @NativeType("char[80]")
-    public String profile_nameString() { return nprofile_nameString(address()); }
+    public @NativeType("char[80]") String profile_nameString() { return nprofile_nameString(address()); }
     /** @return the value of the {@code profile_len} field. */
-    @NativeType("size_t")
-    public long profile_len() { return nprofile_len(address()); }
+    public @NativeType("size_t") long profile_len() { return nprofile_len(address()); }
     /** @return a {@link ByteBuffer} view of the data pointed to by the {@code profile} field. */
-    @NativeType("char *")
-    public ByteBuffer profile() { return nprofile(address()); }
+    public @NativeType("char *") ByteBuffer profile() { return nprofile(address()); }
 
     /** Copies the specified encoded string to the {@code profile_name} field. */
     public spng_iccp profile_name(@NativeType("char[80]") ByteBuffer value) { nprofile_name(address(), value); return this; }
@@ -101,7 +97,6 @@ public class spng_iccp extends Struct<spng_iccp> implements NativeResource {
     ) {
         profile_name(profile_name);
         profile(profile);
-
         return this;
     }
 
@@ -131,7 +126,7 @@ public class spng_iccp extends Struct<spng_iccp> implements NativeResource {
 
     /** Returns a new {@code spng_iccp} instance allocated with {@link BufferUtils}. */
     public static spng_iccp create() {
-        ByteBuffer container = BufferUtils.createByteBuffer(SIZEOF);
+        var container = BufferUtils.createByteBuffer(SIZEOF);
         return new spng_iccp(memAddress(container), container);
     }
 
@@ -169,7 +164,7 @@ public class spng_iccp extends Struct<spng_iccp> implements NativeResource {
      * @param capacity the buffer capacity
      */
     public static spng_iccp.Buffer create(int capacity) {
-        ByteBuffer container = __create(capacity, SIZEOF);
+        var container = __create(capacity, SIZEOF);
         return new Buffer(memAddress(container), container, -1, 0, capacity, capacity);
     }
 
@@ -228,11 +223,11 @@ public class spng_iccp extends Struct<spng_iccp> implements NativeResource {
 
     // -----------------------------------
 
-    /** Unsafe version of {@link #profile_name}. */
+    /** Unsafe version of {@link #profile_name() profile_name}. */
     public static ByteBuffer nprofile_name(long struct) { return memByteBuffer(struct + spng_iccp.PROFILE_NAME, 80); }
-    /** Unsafe version of {@link #profile_nameString}. */
+    /** Unsafe version of {@link #profile_nameString() profile_nameString}. */
     public static String nprofile_nameString(long struct) { return memASCII(struct + spng_iccp.PROFILE_NAME); }
-    /** Unsafe version of {@link #profile_len}. */
+    /** Unsafe version of {@link #profile_len() profile_len}. */
     public static long nprofile_len(long struct) { return memGetAddress(struct + spng_iccp.PROFILE_LEN); }
     /** Unsafe version of {@link #profile() profile}. */
     public static ByteBuffer nprofile(long struct) { return memByteBuffer(memGetAddress(struct + spng_iccp.PROFILE), (int)nprofile_len(struct)); }
@@ -248,7 +243,10 @@ public class spng_iccp extends Struct<spng_iccp> implements NativeResource {
     /** Sets the specified value to the {@code profile_len} field of the specified {@code struct}. */
     public static void nprofile_len(long struct, long value) { memPutAddress(struct + spng_iccp.PROFILE_LEN, value); }
     /** Unsafe version of {@link #profile(ByteBuffer) profile}. */
-    public static void nprofile(long struct, ByteBuffer value) { memPutAddress(struct + spng_iccp.PROFILE, memAddress(value)); nprofile_len(struct, value.remaining()); }
+    public static void nprofile(long struct, ByteBuffer value) {
+        memPutAddress(struct + spng_iccp.PROFILE, memAddress(value));
+        nprofile_len(struct, value.remaining());
+    }
 
     /**
      * Validates pointer members that should not be {@code NULL}.
@@ -303,17 +301,13 @@ public class spng_iccp extends Struct<spng_iccp> implements NativeResource {
         }
 
         /** @return a {@link ByteBuffer} view of the {@code profile_name} field. */
-        @NativeType("char[80]")
-        public ByteBuffer profile_name() { return spng_iccp.nprofile_name(address()); }
+        public @NativeType("char[80]") ByteBuffer profile_name() { return spng_iccp.nprofile_name(address()); }
         /** @return the null-terminated string stored in the {@code profile_name} field. */
-        @NativeType("char[80]")
-        public String profile_nameString() { return spng_iccp.nprofile_nameString(address()); }
+        public @NativeType("char[80]") String profile_nameString() { return spng_iccp.nprofile_nameString(address()); }
         /** @return the value of the {@code profile_len} field. */
-        @NativeType("size_t")
-        public long profile_len() { return spng_iccp.nprofile_len(address()); }
+        public @NativeType("size_t") long profile_len() { return spng_iccp.nprofile_len(address()); }
         /** @return a {@link ByteBuffer} view of the data pointed to by the {@code profile} field. */
-        @NativeType("char *")
-        public ByteBuffer profile() { return spng_iccp.nprofile(address()); }
+        public @NativeType("char *") ByteBuffer profile() { return spng_iccp.nprofile(address()); }
 
         /** Copies the specified encoded string to the {@code profile_name} field. */
         public spng_iccp.Buffer profile_name(@NativeType("char[80]") ByteBuffer value) { spng_iccp.nprofile_name(address(), value); return this; }

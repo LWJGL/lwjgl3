@@ -14,7 +14,6 @@ import org.lwjgl.system.*;
 
 import static org.lwjgl.system.Checks.*;
 import static org.lwjgl.system.MemoryUtil.*;
-import static org.lwjgl.system.MemoryStack.*;
 
 /**
  * <pre><code>
@@ -49,7 +48,7 @@ public class VkIndirectExecutionSetShaderInfoEXT extends Struct<VkIndirectExecut
         PPUSHCONSTANTRANGES;
 
     static {
-        Layout layout = __struct(
+        var layout = __struct(
             __member(4),
             __member(POINTER_SIZE),
             __member(4),
@@ -89,36 +88,29 @@ public class VkIndirectExecutionSetShaderInfoEXT extends Struct<VkIndirectExecut
      * <p>The created instance holds a strong reference to the container object.</p>
      */
     public VkIndirectExecutionSetShaderInfoEXT(ByteBuffer container) {
-        super(memAddress(container), __checkContainer(container, SIZEOF));
+        __checkContainer(container, SIZEOF);
+        super(memAddress(container), container);
     }
 
     @Override
     public int sizeof() { return SIZEOF; }
 
     /** @return the value of the {@code sType} field. */
-    @NativeType("VkStructureType")
-    public int sType() { return nsType(address()); }
+    public @NativeType("VkStructureType") int sType() { return nsType(address()); }
     /** @return the value of the {@code pNext} field. */
-    @NativeType("void const *")
-    public long pNext() { return npNext(address()); }
+    public @NativeType("void const *") long pNext() { return npNext(address()); }
     /** @return the value of the {@code shaderCount} field. */
-    @NativeType("uint32_t")
-    public int shaderCount() { return nshaderCount(address()); }
+    public @NativeType("uint32_t") int shaderCount() { return nshaderCount(address()); }
     /** @return a {@link LongBuffer} view of the data pointed to by the {@code pInitialShaders} field. */
-    @NativeType("VkShaderEXT const *")
-    public LongBuffer pInitialShaders() { return npInitialShaders(address()); }
+    public @NativeType("VkShaderEXT const *") LongBuffer pInitialShaders() { return npInitialShaders(address()); }
     /** @return a {@link VkIndirectExecutionSetShaderLayoutInfoEXT.Buffer} view of the struct array pointed to by the {@code pSetLayoutInfos} field. */
-    @NativeType("VkIndirectExecutionSetShaderLayoutInfoEXT const *")
-    public VkIndirectExecutionSetShaderLayoutInfoEXT.@Nullable Buffer pSetLayoutInfos() { return npSetLayoutInfos(address()); }
+    public @NativeType("VkIndirectExecutionSetShaderLayoutInfoEXT const *") VkIndirectExecutionSetShaderLayoutInfoEXT.@Nullable Buffer pSetLayoutInfos() { return npSetLayoutInfos(address()); }
     /** @return the value of the {@code maxShaderCount} field. */
-    @NativeType("uint32_t")
-    public int maxShaderCount() { return nmaxShaderCount(address()); }
+    public @NativeType("uint32_t") int maxShaderCount() { return nmaxShaderCount(address()); }
     /** @return the value of the {@code pushConstantRangeCount} field. */
-    @NativeType("uint32_t")
-    public int pushConstantRangeCount() { return npushConstantRangeCount(address()); }
+    public @NativeType("uint32_t") int pushConstantRangeCount() { return npushConstantRangeCount(address()); }
     /** @return a {@link VkPushConstantRange.Buffer} view of the struct array pointed to by the {@code pPushConstantRanges} field. */
-    @NativeType("VkPushConstantRange const *")
-    public VkPushConstantRange.@Nullable Buffer pPushConstantRanges() { return npPushConstantRanges(address()); }
+    public @NativeType("VkPushConstantRange const *") VkPushConstantRange.@Nullable Buffer pPushConstantRanges() { return npPushConstantRanges(address()); }
 
     /** Sets the specified value to the {@code sType} field. */
     public VkIndirectExecutionSetShaderInfoEXT sType(@NativeType("VkStructureType") int value) { nsType(address(), value); return this; }
@@ -154,7 +146,6 @@ public class VkIndirectExecutionSetShaderInfoEXT extends Struct<VkIndirectExecut
         pSetLayoutInfos(pSetLayoutInfos);
         maxShaderCount(maxShaderCount);
         pPushConstantRanges(pPushConstantRanges);
-
         return this;
     }
 
@@ -184,7 +175,7 @@ public class VkIndirectExecutionSetShaderInfoEXT extends Struct<VkIndirectExecut
 
     /** Returns a new {@code VkIndirectExecutionSetShaderInfoEXT} instance allocated with {@link BufferUtils}. */
     public static VkIndirectExecutionSetShaderInfoEXT create() {
-        ByteBuffer container = BufferUtils.createByteBuffer(SIZEOF);
+        var container = BufferUtils.createByteBuffer(SIZEOF);
         return new VkIndirectExecutionSetShaderInfoEXT(memAddress(container), container);
     }
 
@@ -222,7 +213,7 @@ public class VkIndirectExecutionSetShaderInfoEXT extends Struct<VkIndirectExecut
      * @param capacity the buffer capacity
      */
     public static VkIndirectExecutionSetShaderInfoEXT.Buffer create(int capacity) {
-        ByteBuffer container = __create(capacity, SIZEOF);
+        var container = __create(capacity, SIZEOF);
         return new Buffer(memAddress(container), container, -1, 0, capacity, capacity);
     }
 
@@ -281,21 +272,21 @@ public class VkIndirectExecutionSetShaderInfoEXT extends Struct<VkIndirectExecut
 
     // -----------------------------------
 
-    /** Unsafe version of {@link #sType}. */
+    /** Unsafe version of {@link #sType() sType}. */
     public static int nsType(long struct) { return memGetInt(struct + VkIndirectExecutionSetShaderInfoEXT.STYPE); }
-    /** Unsafe version of {@link #pNext}. */
+    /** Unsafe version of {@link #pNext() pNext}. */
     public static long npNext(long struct) { return memGetAddress(struct + VkIndirectExecutionSetShaderInfoEXT.PNEXT); }
-    /** Unsafe version of {@link #shaderCount}. */
+    /** Unsafe version of {@link #shaderCount() shaderCount}. */
     public static int nshaderCount(long struct) { return memGetInt(struct + VkIndirectExecutionSetShaderInfoEXT.SHADERCOUNT); }
     /** Unsafe version of {@link #pInitialShaders() pInitialShaders}. */
     public static LongBuffer npInitialShaders(long struct) { return memLongBuffer(memGetAddress(struct + VkIndirectExecutionSetShaderInfoEXT.PINITIALSHADERS), nshaderCount(struct)); }
-    /** Unsafe version of {@link #pSetLayoutInfos}. */
+    /** Unsafe version of {@link #pSetLayoutInfos() pSetLayoutInfos}. */
     public static VkIndirectExecutionSetShaderLayoutInfoEXT.@Nullable Buffer npSetLayoutInfos(long struct) { return VkIndirectExecutionSetShaderLayoutInfoEXT.createSafe(memGetAddress(struct + VkIndirectExecutionSetShaderInfoEXT.PSETLAYOUTINFOS), nshaderCount(struct)); }
-    /** Unsafe version of {@link #maxShaderCount}. */
+    /** Unsafe version of {@link #maxShaderCount() maxShaderCount}. */
     public static int nmaxShaderCount(long struct) { return memGetInt(struct + VkIndirectExecutionSetShaderInfoEXT.MAXSHADERCOUNT); }
-    /** Unsafe version of {@link #pushConstantRangeCount}. */
+    /** Unsafe version of {@link #pushConstantRangeCount() pushConstantRangeCount}. */
     public static int npushConstantRangeCount(long struct) { return memGetInt(struct + VkIndirectExecutionSetShaderInfoEXT.PUSHCONSTANTRANGECOUNT); }
-    /** Unsafe version of {@link #pPushConstantRanges}. */
+    /** Unsafe version of {@link #pPushConstantRanges() pPushConstantRanges}. */
     public static VkPushConstantRange.@Nullable Buffer npPushConstantRanges(long struct) { return VkPushConstantRange.createSafe(memGetAddress(struct + VkIndirectExecutionSetShaderInfoEXT.PPUSHCONSTANTRANGES), npushConstantRangeCount(struct)); }
 
     /** Unsafe version of {@link #sType(int) sType}. */
@@ -313,7 +304,10 @@ public class VkIndirectExecutionSetShaderInfoEXT extends Struct<VkIndirectExecut
     /** Sets the specified value to the {@code pushConstantRangeCount} field of the specified {@code struct}. */
     public static void npushConstantRangeCount(long struct, int value) { memPutInt(struct + VkIndirectExecutionSetShaderInfoEXT.PUSHCONSTANTRANGECOUNT, value); }
     /** Unsafe version of {@link #pPushConstantRanges(VkPushConstantRange.Buffer) pPushConstantRanges}. */
-    public static void npPushConstantRanges(long struct, VkPushConstantRange.@Nullable Buffer value) { memPutAddress(struct + VkIndirectExecutionSetShaderInfoEXT.PPUSHCONSTANTRANGES, memAddressSafe(value)); npushConstantRangeCount(struct, value == null ? 0 : value.remaining()); }
+    public static void npPushConstantRanges(long struct, VkPushConstantRange.@Nullable Buffer value) {
+        memPutAddress(struct + VkIndirectExecutionSetShaderInfoEXT.PPUSHCONSTANTRANGES, memAddressSafe(value));
+        npushConstantRangeCount(struct, value == null ? 0 : value.remaining());
+    }
 
     /**
      * Validates pointer members that should not be {@code NULL}.
@@ -371,29 +365,21 @@ public class VkIndirectExecutionSetShaderInfoEXT extends Struct<VkIndirectExecut
         }
 
         /** @return the value of the {@code sType} field. */
-        @NativeType("VkStructureType")
-        public int sType() { return VkIndirectExecutionSetShaderInfoEXT.nsType(address()); }
+        public @NativeType("VkStructureType") int sType() { return VkIndirectExecutionSetShaderInfoEXT.nsType(address()); }
         /** @return the value of the {@code pNext} field. */
-        @NativeType("void const *")
-        public long pNext() { return VkIndirectExecutionSetShaderInfoEXT.npNext(address()); }
+        public @NativeType("void const *") long pNext() { return VkIndirectExecutionSetShaderInfoEXT.npNext(address()); }
         /** @return the value of the {@code shaderCount} field. */
-        @NativeType("uint32_t")
-        public int shaderCount() { return VkIndirectExecutionSetShaderInfoEXT.nshaderCount(address()); }
+        public @NativeType("uint32_t") int shaderCount() { return VkIndirectExecutionSetShaderInfoEXT.nshaderCount(address()); }
         /** @return a {@link LongBuffer} view of the data pointed to by the {@code pInitialShaders} field. */
-        @NativeType("VkShaderEXT const *")
-        public LongBuffer pInitialShaders() { return VkIndirectExecutionSetShaderInfoEXT.npInitialShaders(address()); }
+        public @NativeType("VkShaderEXT const *") LongBuffer pInitialShaders() { return VkIndirectExecutionSetShaderInfoEXT.npInitialShaders(address()); }
         /** @return a {@link VkIndirectExecutionSetShaderLayoutInfoEXT.Buffer} view of the struct array pointed to by the {@code pSetLayoutInfos} field. */
-        @NativeType("VkIndirectExecutionSetShaderLayoutInfoEXT const *")
-        public VkIndirectExecutionSetShaderLayoutInfoEXT.@Nullable Buffer pSetLayoutInfos() { return VkIndirectExecutionSetShaderInfoEXT.npSetLayoutInfos(address()); }
+        public @NativeType("VkIndirectExecutionSetShaderLayoutInfoEXT const *") VkIndirectExecutionSetShaderLayoutInfoEXT.@Nullable Buffer pSetLayoutInfos() { return VkIndirectExecutionSetShaderInfoEXT.npSetLayoutInfos(address()); }
         /** @return the value of the {@code maxShaderCount} field. */
-        @NativeType("uint32_t")
-        public int maxShaderCount() { return VkIndirectExecutionSetShaderInfoEXT.nmaxShaderCount(address()); }
+        public @NativeType("uint32_t") int maxShaderCount() { return VkIndirectExecutionSetShaderInfoEXT.nmaxShaderCount(address()); }
         /** @return the value of the {@code pushConstantRangeCount} field. */
-        @NativeType("uint32_t")
-        public int pushConstantRangeCount() { return VkIndirectExecutionSetShaderInfoEXT.npushConstantRangeCount(address()); }
+        public @NativeType("uint32_t") int pushConstantRangeCount() { return VkIndirectExecutionSetShaderInfoEXT.npushConstantRangeCount(address()); }
         /** @return a {@link VkPushConstantRange.Buffer} view of the struct array pointed to by the {@code pPushConstantRanges} field. */
-        @NativeType("VkPushConstantRange const *")
-        public VkPushConstantRange.@Nullable Buffer pPushConstantRanges() { return VkIndirectExecutionSetShaderInfoEXT.npPushConstantRanges(address()); }
+        public @NativeType("VkPushConstantRange const *") VkPushConstantRange.@Nullable Buffer pPushConstantRanges() { return VkIndirectExecutionSetShaderInfoEXT.npPushConstantRanges(address()); }
 
         /** Sets the specified value to the {@code sType} field. */
         public VkIndirectExecutionSetShaderInfoEXT.Buffer sType(@NativeType("VkStructureType") int value) { VkIndirectExecutionSetShaderInfoEXT.nsType(address(), value); return this; }

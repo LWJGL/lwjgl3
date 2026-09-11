@@ -10,11 +10,9 @@ import org.jspecify.annotations.*;
 import java.nio.*;
 
 import org.lwjgl.*;
-
 import org.lwjgl.system.*;
 
 import static org.lwjgl.system.Checks.*;
-import static org.lwjgl.system.JNI.*;
 import static org.lwjgl.system.MemoryStack.*;
 import static org.lwjgl.system.MemoryUtil.*;
 
@@ -332,15 +330,16 @@ public class GLES32 extends GLES31 {
     public static native void nglDebugMessageControl(int source, int type, int severity, int count, long ids, boolean enabled);
 
     /** {@code void glDebugMessageControl(GLenum source, GLenum type, GLenum severity, GLsizei count, GLuint const * ids, GLboolean enabled)} */
-    public static void glDebugMessageControl(@NativeType("GLenum") int source, @NativeType("GLenum") int type, @NativeType("GLenum") int severity, @NativeType("GLuint const *") @Nullable IntBuffer ids, @NativeType("GLboolean") boolean enabled) {
+    public static void glDebugMessageControl(@NativeType("GLenum") int source, @NativeType("GLenum") int type, @NativeType("GLenum") int severity, @Nullable @NativeType("GLuint const *") IntBuffer ids, @NativeType("GLboolean") boolean enabled) {
         nglDebugMessageControl(source, type, severity, remainingSafe(ids), memAddressSafe(ids), enabled);
     }
 
     /** {@code void glDebugMessageControl(GLenum source, GLenum type, GLenum severity, GLsizei count, GLuint const * ids, GLboolean enabled)} */
     public static void glDebugMessageControl(@NativeType("GLenum") int source, @NativeType("GLenum") int type, @NativeType("GLenum") int severity, @NativeType("GLuint const *") int id, @NativeType("GLboolean") boolean enabled) {
-        MemoryStack stack = stackGet(); int stackPointer = stack.getPointer();
+        var stack = stackGet();
+        var stackPointer = stack.getPointer();
         try {
-            IntBuffer ids = stack.ints(id);
+            var ids = stack.ints(id);
             nglDebugMessageControl(source, type, severity, 1, memAddress(ids), enabled);
         } finally {
             stack.setPointer(stackPointer);
@@ -359,10 +358,11 @@ public class GLES32 extends GLES31 {
 
     /** {@code void glDebugMessageInsert(GLenum source, GLenum type, GLuint id, GLenum severity, GLsizei length, GLchar const * message)} */
     public static void glDebugMessageInsert(@NativeType("GLenum") int source, @NativeType("GLenum") int type, @NativeType("GLuint") int id, @NativeType("GLenum") int severity, @NativeType("GLchar const *") CharSequence message) {
-        MemoryStack stack = stackGet(); int stackPointer = stack.getPointer();
+        var stack = stackGet();
+        var stackPointer = stack.getPointer();
         try {
-            int messageEncodedLength = stack.nUTF8(message, false);
-            long messageEncoded = stack.getPointerAddress();
+            var messageEncodedLength = stack.nUTF8(message, false);
+            var messageEncoded = stack.getPointerAddress();
             nglDebugMessageInsert(source, type, id, severity, messageEncodedLength, messageEncoded);
         } finally {
             stack.setPointer(stackPointer);
@@ -375,7 +375,7 @@ public class GLES32 extends GLES31 {
     public static native void nglDebugMessageCallback(long callback, long userParam);
 
     /** {@code void glDebugMessageCallback(GLDEBUGPROC callback, void const * userParam)} */
-    public static void glDebugMessageCallback(@NativeType("GLDEBUGPROC") @Nullable GLDebugMessageCallbackI callback, @NativeType("void const *") long userParam) {
+    public static void glDebugMessageCallback(@Nullable @NativeType("GLDEBUGPROC") GLDebugMessageCallback callback, @NativeType("void const *") long userParam) {
         nglDebugMessageCallback(memAddressSafe(callback), userParam);
     }
 
@@ -385,8 +385,7 @@ public class GLES32 extends GLES31 {
     public static native int nglGetDebugMessageLog(int count, int bufsize, long sources, long types, long ids, long severities, long lengths, long messageLog);
 
     /** {@code GLuint glGetDebugMessageLog(GLuint count, GLsizei bufsize, GLenum * sources, GLenum * types, GLuint * ids, GLenum * severities, GLsizei * lengths, GLchar * messageLog)} */
-    @NativeType("GLuint")
-    public static int glGetDebugMessageLog(@NativeType("GLuint") int count, @NativeType("GLenum *") @Nullable IntBuffer sources, @NativeType("GLenum *") @Nullable IntBuffer types, @NativeType("GLuint *") @Nullable IntBuffer ids, @NativeType("GLenum *") @Nullable IntBuffer severities, @NativeType("GLsizei *") @Nullable IntBuffer lengths, @NativeType("GLchar *") @Nullable ByteBuffer messageLog) {
+    public static @NativeType("GLuint") int glGetDebugMessageLog(@NativeType("GLuint") int count, @Nullable @NativeType("GLenum *") IntBuffer sources, @Nullable @NativeType("GLenum *") IntBuffer types, @Nullable @NativeType("GLuint *") IntBuffer ids, @Nullable @NativeType("GLenum *") IntBuffer severities, @Nullable @NativeType("GLsizei *") IntBuffer lengths, @Nullable @NativeType("GLchar *") ByteBuffer messageLog) {
         if (CHECKS) {
             checkSafe(sources, count);
             checkSafe(types, count);
@@ -411,11 +410,11 @@ public class GLES32 extends GLES31 {
     }
 
     /** {@code void glGetPointerv(GLenum pname, void ** params)} */
-    @NativeType("void")
-    public static long glGetPointer(@NativeType("GLenum") int pname) {
-        MemoryStack stack = stackGet(); int stackPointer = stack.getPointer();
+    public static @NativeType("void") long glGetPointer(@NativeType("GLenum") int pname) {
+        var stack = stackGet();
+        var stackPointer = stack.getPointer();
         try {
-            PointerBuffer params = stack.callocPointer(1);
+            var params = stack.callocPointer(1);
             nglGetPointerv(pname, memAddress(params));
             return params.get(0);
         } finally {
@@ -435,10 +434,11 @@ public class GLES32 extends GLES31 {
 
     /** {@code void glPushDebugGroup(GLenum source, GLuint id, GLsizei length, GLchar const * message)} */
     public static void glPushDebugGroup(@NativeType("GLenum") int source, @NativeType("GLuint") int id, @NativeType("GLchar const *") CharSequence message) {
-        MemoryStack stack = stackGet(); int stackPointer = stack.getPointer();
+        var stack = stackGet();
+        var stackPointer = stack.getPointer();
         try {
-            int messageEncodedLength = stack.nUTF8(message, false);
-            long messageEncoded = stack.getPointerAddress();
+            var messageEncodedLength = stack.nUTF8(message, false);
+            var messageEncoded = stack.getPointerAddress();
             nglPushDebugGroup(source, id, messageEncodedLength, messageEncoded);
         } finally {
             stack.setPointer(stackPointer);
@@ -462,10 +462,11 @@ public class GLES32 extends GLES31 {
 
     /** {@code void glObjectLabel(GLenum identifier, GLuint name, GLsizei length, GLchar const * label)} */
     public static void glObjectLabel(@NativeType("GLenum") int identifier, @NativeType("GLuint") int name, @NativeType("GLchar const *") CharSequence label) {
-        MemoryStack stack = stackGet(); int stackPointer = stack.getPointer();
+        var stack = stackGet();
+        var stackPointer = stack.getPointer();
         try {
-            int labelEncodedLength = stack.nUTF8(label, false);
-            long labelEncoded = stack.getPointerAddress();
+            var labelEncodedLength = stack.nUTF8(label, false);
+            var labelEncoded = stack.getPointerAddress();
             nglObjectLabel(identifier, name, labelEncodedLength, labelEncoded);
         } finally {
             stack.setPointer(stackPointer);
@@ -478,7 +479,7 @@ public class GLES32 extends GLES31 {
     public static native void nglGetObjectLabel(int identifier, int name, int bufSize, long length, long label);
 
     /** {@code void glGetObjectLabel(GLenum identifier, GLuint name, GLsizei bufSize, GLsizei * length, GLchar * label)} */
-    public static void glGetObjectLabel(@NativeType("GLenum") int identifier, @NativeType("GLuint") int name, @NativeType("GLsizei *") @Nullable IntBuffer length, @NativeType("GLchar *") ByteBuffer label) {
+    public static void glGetObjectLabel(@NativeType("GLenum") int identifier, @NativeType("GLuint") int name, @Nullable @NativeType("GLsizei *") IntBuffer length, @NativeType("GLchar *") ByteBuffer label) {
         if (CHECKS) {
             checkSafe(length, 1);
         }
@@ -486,12 +487,12 @@ public class GLES32 extends GLES31 {
     }
 
     /** {@code void glGetObjectLabel(GLenum identifier, GLuint name, GLsizei bufSize, GLsizei * length, GLchar * label)} */
-    @NativeType("void")
-    public static String glGetObjectLabel(@NativeType("GLenum") int identifier, @NativeType("GLuint") int name, @NativeType("GLsizei") int bufSize) {
-        MemoryStack stack = stackGet(); int stackPointer = stack.getPointer();
+    public static @NativeType("void") String glGetObjectLabel(@NativeType("GLenum") int identifier, @NativeType("GLuint") int name, @NativeType("GLsizei") int bufSize) {
+        var stack = stackGet();
+        var stackPointer = stack.getPointer();
         try {
-            IntBuffer length = stack.ints(0);
-            ByteBuffer label = stack.malloc(bufSize);
+            var length = stack.ints(0);
+            var label = stack.malloc(bufSize);
             nglGetObjectLabel(identifier, name, bufSize, memAddress(length), memAddress(label));
             return memUTF8(label, length.get(0));
         } finally {
@@ -500,8 +501,7 @@ public class GLES32 extends GLES31 {
     }
 
     /** {@code void glGetObjectLabel(GLenum identifier, GLuint name, GLsizei bufSize, GLsizei * length, GLchar * label)} */
-    @NativeType("void")
-    public static String glGetObjectLabel(@NativeType("GLenum") int identifier, @NativeType("GLuint") int name) {
+    public static @NativeType("void") String glGetObjectLabel(@NativeType("GLenum") int identifier, @NativeType("GLuint") int name) {
         return glGetObjectLabel(identifier, name, GLES20.glGetInteger(GL_MAX_LABEL_LENGTH));
     }
 
@@ -523,10 +523,11 @@ public class GLES32 extends GLES31 {
         if (CHECKS) {
             check(ptr);
         }
-        MemoryStack stack = stackGet(); int stackPointer = stack.getPointer();
+        var stack = stackGet();
+        var stackPointer = stack.getPointer();
         try {
-            int labelEncodedLength = stack.nUTF8(label, false);
-            long labelEncoded = stack.getPointerAddress();
+            var labelEncodedLength = stack.nUTF8(label, false);
+            var labelEncoded = stack.getPointerAddress();
             nglObjectPtrLabel(ptr, labelEncodedLength, labelEncoded);
         } finally {
             stack.setPointer(stackPointer);
@@ -539,7 +540,7 @@ public class GLES32 extends GLES31 {
     public static native void nglGetObjectPtrLabel(long ptr, int bufSize, long length, long label);
 
     /** {@code void glGetObjectPtrLabel(void * ptr, GLsizei bufSize, GLsizei * length, GLchar * label)} */
-    public static void glGetObjectPtrLabel(@NativeType("void *") long ptr, @NativeType("GLsizei *") @Nullable IntBuffer length, @NativeType("GLchar *") ByteBuffer label) {
+    public static void glGetObjectPtrLabel(@NativeType("void *") long ptr, @Nullable @NativeType("GLsizei *") IntBuffer length, @NativeType("GLchar *") ByteBuffer label) {
         if (CHECKS) {
             check(ptr);
             checkSafe(length, 1);
@@ -548,15 +549,15 @@ public class GLES32 extends GLES31 {
     }
 
     /** {@code void glGetObjectPtrLabel(void * ptr, GLsizei bufSize, GLsizei * length, GLchar * label)} */
-    @NativeType("void")
-    public static String glGetObjectPtrLabel(@NativeType("void *") long ptr, @NativeType("GLsizei") int bufSize) {
+    public static @NativeType("void") String glGetObjectPtrLabel(@NativeType("void *") long ptr, @NativeType("GLsizei") int bufSize) {
         if (CHECKS) {
             check(ptr);
         }
-        MemoryStack stack = stackGet(); int stackPointer = stack.getPointer();
+        var stack = stackGet();
+        var stackPointer = stack.getPointer();
         try {
-            IntBuffer length = stack.ints(0);
-            ByteBuffer label = stack.malloc(bufSize);
+            var length = stack.ints(0);
+            var label = stack.malloc(bufSize);
             nglGetObjectPtrLabel(ptr, bufSize, memAddress(length), memAddress(label));
             return memUTF8(label, length.get(0));
         } finally {
@@ -565,8 +566,7 @@ public class GLES32 extends GLES31 {
     }
 
     /** {@code void glGetObjectPtrLabel(void * ptr, GLsizei bufSize, GLsizei * length, GLchar * label)} */
-    @NativeType("void")
-    public static String glGetObjectPtrLabel(@NativeType("void *") long ptr) {
+    public static @NativeType("void") String glGetObjectPtrLabel(@NativeType("void *") long ptr) {
         return glGetObjectPtrLabel(ptr, GLES20.glGetInteger(GL_MAX_LABEL_LENGTH));
     }
 
@@ -608,8 +608,7 @@ public class GLES32 extends GLES31 {
     // --- [ glIsEnabledi ] ---
 
     /** {@code GLboolean glIsEnabledi(GLenum target, GLuint index)} */
-    @NativeType("GLboolean")
-    public static native boolean glIsEnabledi(@NativeType("GLenum") int target, @NativeType("GLuint") int index);
+    public static native @NativeType("GLboolean") boolean glIsEnabledi(@NativeType("GLenum") int target, @NativeType("GLuint") int index);
 
     // --- [ glDrawElementsBaseVertex ] ---
 
@@ -714,8 +713,7 @@ public class GLES32 extends GLES31 {
     // --- [ glGetGraphicsResetStatus ] ---
 
     /** {@code GLenum glGetGraphicsResetStatus(void)} */
-    @NativeType("GLenum")
-    public static native int glGetGraphicsResetStatus();
+    public static native @NativeType("GLenum") int glGetGraphicsResetStatus();
 
     // --- [ glReadnPixels ] ---
 
@@ -754,16 +752,16 @@ public class GLES32 extends GLES31 {
 
     /** {@code void glGetnUniformfv(GLuint program, GLint location, GLsizei bufSize, GLfloat * params)} */
     public static void glGetnUniformfv(@NativeType("GLuint") int program, @NativeType("GLint") int location, @NativeType("GLfloat *") FloatBuffer params) {
-        nglGetnUniformfv(program, location, params.remaining(), memAddress(params));
+        nglGetnUniformfv(program, location, params.remaining() << 2, memAddress(params));
     }
 
     /** {@code void glGetnUniformfv(GLuint program, GLint location, GLsizei bufSize, GLfloat * params)} */
-    @NativeType("void")
-    public static float glGetnUniformf(@NativeType("GLuint") int program, @NativeType("GLint") int location) {
-        MemoryStack stack = stackGet(); int stackPointer = stack.getPointer();
+    public static @NativeType("void") float glGetnUniformf(@NativeType("GLuint") int program, @NativeType("GLint") int location) {
+        var stack = stackGet();
+        var stackPointer = stack.getPointer();
         try {
-            FloatBuffer params = stack.callocFloat(1);
-            nglGetnUniformfv(program, location, 1, memAddress(params));
+            var params = stack.callocFloat(1);
+            nglGetnUniformfv(program, location, 1 << 2, memAddress(params));
             return params.get(0);
         } finally {
             stack.setPointer(stackPointer);
@@ -772,21 +770,21 @@ public class GLES32 extends GLES31 {
 
     // --- [ glGetnUniformiv ] ---
 
-    /** {@code void glGetnUniformiv(GLuint program, GLint location, GLsizei bufSize, GLfloat * params)} */
+    /** {@code void glGetnUniformiv(GLuint program, GLint location, GLsizei bufSize, GLint * params)} */
     public static native void nglGetnUniformiv(int program, int location, int bufSize, long params);
 
-    /** {@code void glGetnUniformiv(GLuint program, GLint location, GLsizei bufSize, GLfloat * params)} */
-    public static void glGetnUniformiv(@NativeType("GLuint") int program, @NativeType("GLint") int location, @NativeType("GLfloat *") FloatBuffer params) {
-        nglGetnUniformiv(program, location, params.remaining(), memAddress(params));
+    /** {@code void glGetnUniformiv(GLuint program, GLint location, GLsizei bufSize, GLint * params)} */
+    public static void glGetnUniformiv(@NativeType("GLuint") int program, @NativeType("GLint") int location, @NativeType("GLint *") IntBuffer params) {
+        nglGetnUniformiv(program, location, params.remaining() << 2, memAddress(params));
     }
 
-    /** {@code void glGetnUniformiv(GLuint program, GLint location, GLsizei bufSize, GLfloat * params)} */
-    @NativeType("void")
-    public static float glGetnUniformi(@NativeType("GLuint") int program, @NativeType("GLint") int location) {
-        MemoryStack stack = stackGet(); int stackPointer = stack.getPointer();
+    /** {@code void glGetnUniformiv(GLuint program, GLint location, GLsizei bufSize, GLint * params)} */
+    public static @NativeType("void") int glGetnUniformi(@NativeType("GLuint") int program, @NativeType("GLint") int location) {
+        var stack = stackGet();
+        var stackPointer = stack.getPointer();
         try {
-            FloatBuffer params = stack.callocFloat(1);
-            nglGetnUniformiv(program, location, 1, memAddress(params));
+            var params = stack.callocInt(1);
+            nglGetnUniformiv(program, location, 1 << 2, memAddress(params));
             return params.get(0);
         } finally {
             stack.setPointer(stackPointer);
@@ -795,21 +793,21 @@ public class GLES32 extends GLES31 {
 
     // --- [ glGetnUniformuiv ] ---
 
-    /** {@code void glGetnUniformuiv(GLuint program, GLint location, GLsizei bufSize, GLfloat * params)} */
+    /** {@code void glGetnUniformuiv(GLuint program, GLint location, GLsizei bufSize, GLuint * params)} */
     public static native void nglGetnUniformuiv(int program, int location, int bufSize, long params);
 
-    /** {@code void glGetnUniformuiv(GLuint program, GLint location, GLsizei bufSize, GLfloat * params)} */
-    public static void glGetnUniformuiv(@NativeType("GLuint") int program, @NativeType("GLint") int location, @NativeType("GLfloat *") FloatBuffer params) {
-        nglGetnUniformuiv(program, location, params.remaining(), memAddress(params));
+    /** {@code void glGetnUniformuiv(GLuint program, GLint location, GLsizei bufSize, GLuint * params)} */
+    public static void glGetnUniformuiv(@NativeType("GLuint") int program, @NativeType("GLint") int location, @NativeType("GLuint *") IntBuffer params) {
+        nglGetnUniformuiv(program, location, params.remaining() << 2, memAddress(params));
     }
 
-    /** {@code void glGetnUniformuiv(GLuint program, GLint location, GLsizei bufSize, GLfloat * params)} */
-    @NativeType("void")
-    public static float glGetnUniformui(@NativeType("GLuint") int program, @NativeType("GLint") int location) {
-        MemoryStack stack = stackGet(); int stackPointer = stack.getPointer();
+    /** {@code void glGetnUniformuiv(GLuint program, GLint location, GLsizei bufSize, GLuint * params)} */
+    public static @NativeType("void") int glGetnUniformui(@NativeType("GLuint") int program, @NativeType("GLint") int location) {
+        var stack = stackGet();
+        var stackPointer = stack.getPointer();
         try {
-            FloatBuffer params = stack.callocFloat(1);
-            nglGetnUniformuiv(program, location, 1, memAddress(params));
+            var params = stack.callocInt(1);
+            nglGetnUniformuiv(program, location, 1 << 2, memAddress(params));
             return params.get(0);
         } finally {
             stack.setPointer(stackPointer);
@@ -841,9 +839,10 @@ public class GLES32 extends GLES31 {
 
     /** {@code void glTexParameterIiv(GLenum target, GLenum pname, GLint const * params)} */
     public static void glTexParameterIi(@NativeType("GLenum") int target, @NativeType("GLenum") int pname, @NativeType("GLint const *") int param) {
-        MemoryStack stack = stackGet(); int stackPointer = stack.getPointer();
+        var stack = stackGet();
+        var stackPointer = stack.getPointer();
         try {
-            IntBuffer params = stack.ints(param);
+            var params = stack.ints(param);
             nglTexParameterIiv(target, pname, memAddress(params));
         } finally {
             stack.setPointer(stackPointer);
@@ -865,9 +864,10 @@ public class GLES32 extends GLES31 {
 
     /** {@code void glTexParameterIuiv(GLenum target, GLenum pname, GLuint const * params)} */
     public static void glTexParameterIui(@NativeType("GLenum") int target, @NativeType("GLenum") int pname, @NativeType("GLuint const *") int param) {
-        MemoryStack stack = stackGet(); int stackPointer = stack.getPointer();
+        var stack = stackGet();
+        var stackPointer = stack.getPointer();
         try {
-            IntBuffer params = stack.ints(param);
+            var params = stack.ints(param);
             nglTexParameterIuiv(target, pname, memAddress(params));
         } finally {
             stack.setPointer(stackPointer);
@@ -888,11 +888,11 @@ public class GLES32 extends GLES31 {
     }
 
     /** {@code void glGetTexParameterIiv(GLenum target, GLenum pname, GLint * params)} */
-    @NativeType("void")
-    public static int glGetTexParameterIi(@NativeType("GLenum") int target, @NativeType("GLenum") int pname) {
-        MemoryStack stack = stackGet(); int stackPointer = stack.getPointer();
+    public static @NativeType("void") int glGetTexParameterIi(@NativeType("GLenum") int target, @NativeType("GLenum") int pname) {
+        var stack = stackGet();
+        var stackPointer = stack.getPointer();
         try {
-            IntBuffer params = stack.callocInt(1);
+            var params = stack.callocInt(1);
             nglGetTexParameterIiv(target, pname, memAddress(params));
             return params.get(0);
         } finally {
@@ -914,11 +914,11 @@ public class GLES32 extends GLES31 {
     }
 
     /** {@code void glGetTexParameterIuiv(GLenum target, GLenum pname, GLuint * params)} */
-    @NativeType("void")
-    public static int glGetTexParameterIui(@NativeType("GLenum") int target, @NativeType("GLenum") int pname) {
-        MemoryStack stack = stackGet(); int stackPointer = stack.getPointer();
+    public static @NativeType("void") int glGetTexParameterIui(@NativeType("GLenum") int target, @NativeType("GLenum") int pname) {
+        var stack = stackGet();
+        var stackPointer = stack.getPointer();
         try {
-            IntBuffer params = stack.callocInt(1);
+            var params = stack.callocInt(1);
             nglGetTexParameterIuiv(target, pname, memAddress(params));
             return params.get(0);
         } finally {
@@ -941,9 +941,10 @@ public class GLES32 extends GLES31 {
 
     /** {@code void glSamplerParameterIiv(GLuint sampler, GLenum pname, GLint const * params)} */
     public static void glSamplerParameterIi(@NativeType("GLuint") int sampler, @NativeType("GLenum") int pname, @NativeType("GLint const *") int param) {
-        MemoryStack stack = stackGet(); int stackPointer = stack.getPointer();
+        var stack = stackGet();
+        var stackPointer = stack.getPointer();
         try {
-            IntBuffer params = stack.ints(param);
+            var params = stack.ints(param);
             nglSamplerParameterIiv(sampler, pname, memAddress(params));
         } finally {
             stack.setPointer(stackPointer);
@@ -965,9 +966,10 @@ public class GLES32 extends GLES31 {
 
     /** {@code void glSamplerParameterIuiv(GLuint sampler, GLenum pname, GLuint const * params)} */
     public static void glSamplerParameterIui(@NativeType("GLuint") int sampler, @NativeType("GLenum") int pname, @NativeType("GLuint const *") int param) {
-        MemoryStack stack = stackGet(); int stackPointer = stack.getPointer();
+        var stack = stackGet();
+        var stackPointer = stack.getPointer();
         try {
-            IntBuffer params = stack.ints(param);
+            var params = stack.ints(param);
             nglSamplerParameterIuiv(sampler, pname, memAddress(params));
         } finally {
             stack.setPointer(stackPointer);
@@ -988,11 +990,11 @@ public class GLES32 extends GLES31 {
     }
 
     /** {@code void glGetSamplerParameterIiv(GLuint sampler, GLenum pname, GLint * params)} */
-    @NativeType("void")
-    public static int glGetSamplerParameterIi(@NativeType("GLuint") int sampler, @NativeType("GLenum") int pname) {
-        MemoryStack stack = stackGet(); int stackPointer = stack.getPointer();
+    public static @NativeType("void") int glGetSamplerParameterIi(@NativeType("GLuint") int sampler, @NativeType("GLenum") int pname) {
+        var stack = stackGet();
+        var stackPointer = stack.getPointer();
         try {
-            IntBuffer params = stack.callocInt(1);
+            var params = stack.callocInt(1);
             nglGetSamplerParameterIiv(sampler, pname, memAddress(params));
             return params.get(0);
         } finally {
@@ -1014,11 +1016,11 @@ public class GLES32 extends GLES31 {
     }
 
     /** {@code void glGetSamplerParameterIuiv(GLuint sampler, GLenum pname, GLuint * params)} */
-    @NativeType("void")
-    public static int glGetSamplerParameterIui(@NativeType("GLuint") int sampler, @NativeType("GLenum") int pname) {
-        MemoryStack stack = stackGet(); int stackPointer = stack.getPointer();
+    public static @NativeType("void") int glGetSamplerParameterIui(@NativeType("GLuint") int sampler, @NativeType("GLenum") int pname) {
+        var stack = stackGet();
+        var stackPointer = stack.getPointer();
         try {
-            IntBuffer params = stack.callocInt(1);
+            var params = stack.callocInt(1);
             nglGetSamplerParameterIuiv(sampler, pname, memAddress(params));
             return params.get(0);
         } finally {
@@ -1040,184 +1042,5 @@ public class GLES32 extends GLES31 {
 
     /** {@code void glTexStorage3DMultisample(GLenum target, GLsizei samples, GLenum internalformat, GLsizei width, GLsizei height, GLsizei depth, GLboolean fixedsamplelocations)} */
     public static native void glTexStorage3DMultisample(@NativeType("GLenum") int target, @NativeType("GLsizei") int samples, @NativeType("GLenum") int internalformat, @NativeType("GLsizei") int width, @NativeType("GLsizei") int height, @NativeType("GLsizei") int depth, @NativeType("GLboolean") boolean fixedsamplelocations);
-
-    /** {@code void glDebugMessageControl(GLenum source, GLenum type, GLenum severity, GLsizei count, GLuint const * ids, GLboolean enabled)} */
-    public static void glDebugMessageControl(@NativeType("GLenum") int source, @NativeType("GLenum") int type, @NativeType("GLenum") int severity, @NativeType("GLuint const *") int @Nullable [] ids, @NativeType("GLboolean") boolean enabled) {
-        long __functionAddress = GLES.getICD().glDebugMessageControl;
-        if (CHECKS) {
-            check(__functionAddress);
-        }
-        callPV(source, type, severity, lengthSafe(ids), ids, enabled, __functionAddress);
-    }
-
-    /** {@code GLuint glGetDebugMessageLog(GLuint count, GLsizei bufsize, GLenum * sources, GLenum * types, GLuint * ids, GLenum * severities, GLsizei * lengths, GLchar * messageLog)} */
-    @NativeType("GLuint")
-    public static int glGetDebugMessageLog(@NativeType("GLuint") int count, @NativeType("GLenum *") int @Nullable [] sources, @NativeType("GLenum *") int @Nullable [] types, @NativeType("GLuint *") int @Nullable [] ids, @NativeType("GLenum *") int @Nullable [] severities, @NativeType("GLsizei *") int @Nullable [] lengths, @NativeType("GLchar *") @Nullable ByteBuffer messageLog) {
-        long __functionAddress = GLES.getICD().glGetDebugMessageLog;
-        if (CHECKS) {
-            check(__functionAddress);
-            checkSafe(sources, count);
-            checkSafe(types, count);
-            checkSafe(ids, count);
-            checkSafe(severities, count);
-            checkSafe(lengths, count);
-        }
-        return callPPPPPPI(count, remainingSafe(messageLog), sources, types, ids, severities, lengths, memAddressSafe(messageLog), __functionAddress);
-    }
-
-    /** {@code void glGetObjectLabel(GLenum identifier, GLuint name, GLsizei bufSize, GLsizei * length, GLchar * label)} */
-    public static void glGetObjectLabel(@NativeType("GLenum") int identifier, @NativeType("GLuint") int name, @NativeType("GLsizei *") int @Nullable [] length, @NativeType("GLchar *") ByteBuffer label) {
-        long __functionAddress = GLES.getICD().glGetObjectLabel;
-        if (CHECKS) {
-            check(__functionAddress);
-            checkSafe(length, 1);
-        }
-        callPPV(identifier, name, label.remaining(), length, memAddress(label), __functionAddress);
-    }
-
-    /** {@code void glGetObjectPtrLabel(void * ptr, GLsizei bufSize, GLsizei * length, GLchar * label)} */
-    public static void glGetObjectPtrLabel(@NativeType("void *") long ptr, @NativeType("GLsizei *") int @Nullable [] length, @NativeType("GLchar *") ByteBuffer label) {
-        long __functionAddress = GLES.getICD().glGetObjectPtrLabel;
-        if (CHECKS) {
-            check(__functionAddress);
-            check(ptr);
-            checkSafe(length, 1);
-        }
-        callPPPV(ptr, label.remaining(), length, memAddress(label), __functionAddress);
-    }
-
-    /** {@code void glReadnPixels(GLint x, GLint y, GLsizei width, GLsizei height, GLenum format, GLenum type, GLsizei bufSize, void * pixels)} */
-    public static void glReadnPixels(@NativeType("GLint") int x, @NativeType("GLint") int y, @NativeType("GLsizei") int width, @NativeType("GLsizei") int height, @NativeType("GLenum") int format, @NativeType("GLenum") int type, @NativeType("void *") short[] pixels) {
-        long __functionAddress = GLES.getICD().glReadnPixels;
-        if (CHECKS) {
-            check(__functionAddress);
-        }
-        callPV(x, y, width, height, format, type, pixels.length << 1, pixels, __functionAddress);
-    }
-
-    /** {@code void glReadnPixels(GLint x, GLint y, GLsizei width, GLsizei height, GLenum format, GLenum type, GLsizei bufSize, void * pixels)} */
-    public static void glReadnPixels(@NativeType("GLint") int x, @NativeType("GLint") int y, @NativeType("GLsizei") int width, @NativeType("GLsizei") int height, @NativeType("GLenum") int format, @NativeType("GLenum") int type, @NativeType("void *") int[] pixels) {
-        long __functionAddress = GLES.getICD().glReadnPixels;
-        if (CHECKS) {
-            check(__functionAddress);
-        }
-        callPV(x, y, width, height, format, type, pixels.length << 2, pixels, __functionAddress);
-    }
-
-    /** {@code void glReadnPixels(GLint x, GLint y, GLsizei width, GLsizei height, GLenum format, GLenum type, GLsizei bufSize, void * pixels)} */
-    public static void glReadnPixels(@NativeType("GLint") int x, @NativeType("GLint") int y, @NativeType("GLsizei") int width, @NativeType("GLsizei") int height, @NativeType("GLenum") int format, @NativeType("GLenum") int type, @NativeType("void *") float[] pixels) {
-        long __functionAddress = GLES.getICD().glReadnPixels;
-        if (CHECKS) {
-            check(__functionAddress);
-        }
-        callPV(x, y, width, height, format, type, pixels.length << 2, pixels, __functionAddress);
-    }
-
-    /** {@code void glGetnUniformfv(GLuint program, GLint location, GLsizei bufSize, GLfloat * params)} */
-    public static void glGetnUniformfv(@NativeType("GLuint") int program, @NativeType("GLint") int location, @NativeType("GLfloat *") float[] params) {
-        long __functionAddress = GLES.getICD().glGetnUniformfv;
-        if (CHECKS) {
-            check(__functionAddress);
-        }
-        callPV(program, location, params.length, params, __functionAddress);
-    }
-
-    /** {@code void glGetnUniformiv(GLuint program, GLint location, GLsizei bufSize, GLfloat * params)} */
-    public static void glGetnUniformiv(@NativeType("GLuint") int program, @NativeType("GLint") int location, @NativeType("GLfloat *") float[] params) {
-        long __functionAddress = GLES.getICD().glGetnUniformiv;
-        if (CHECKS) {
-            check(__functionAddress);
-        }
-        callPV(program, location, params.length, params, __functionAddress);
-    }
-
-    /** {@code void glGetnUniformuiv(GLuint program, GLint location, GLsizei bufSize, GLfloat * params)} */
-    public static void glGetnUniformuiv(@NativeType("GLuint") int program, @NativeType("GLint") int location, @NativeType("GLfloat *") float[] params) {
-        long __functionAddress = GLES.getICD().glGetnUniformuiv;
-        if (CHECKS) {
-            check(__functionAddress);
-        }
-        callPV(program, location, params.length, params, __functionAddress);
-    }
-
-    /** {@code void glTexParameterIiv(GLenum target, GLenum pname, GLint const * params)} */
-    public static void glTexParameterIiv(@NativeType("GLenum") int target, @NativeType("GLenum") int pname, @NativeType("GLint const *") int[] params) {
-        long __functionAddress = GLES.getICD().glTexParameterIiv;
-        if (CHECKS) {
-            check(__functionAddress);
-            check(params, 1);
-        }
-        callPV(target, pname, params, __functionAddress);
-    }
-
-    /** {@code void glTexParameterIuiv(GLenum target, GLenum pname, GLuint const * params)} */
-    public static void glTexParameterIuiv(@NativeType("GLenum") int target, @NativeType("GLenum") int pname, @NativeType("GLuint const *") int[] params) {
-        long __functionAddress = GLES.getICD().glTexParameterIuiv;
-        if (CHECKS) {
-            check(__functionAddress);
-            check(params, 1);
-        }
-        callPV(target, pname, params, __functionAddress);
-    }
-
-    /** {@code void glGetTexParameterIiv(GLenum target, GLenum pname, GLint * params)} */
-    public static void glGetTexParameterIiv(@NativeType("GLenum") int target, @NativeType("GLenum") int pname, @NativeType("GLint *") int[] params) {
-        long __functionAddress = GLES.getICD().glGetTexParameterIiv;
-        if (CHECKS) {
-            check(__functionAddress);
-            check(params, 1);
-        }
-        callPV(target, pname, params, __functionAddress);
-    }
-
-    /** {@code void glGetTexParameterIuiv(GLenum target, GLenum pname, GLuint * params)} */
-    public static void glGetTexParameterIuiv(@NativeType("GLenum") int target, @NativeType("GLenum") int pname, @NativeType("GLuint *") int[] params) {
-        long __functionAddress = GLES.getICD().glGetTexParameterIuiv;
-        if (CHECKS) {
-            check(__functionAddress);
-            check(params, 1);
-        }
-        callPV(target, pname, params, __functionAddress);
-    }
-
-    /** {@code void glSamplerParameterIiv(GLuint sampler, GLenum pname, GLint const * params)} */
-    public static void glSamplerParameterIiv(@NativeType("GLuint") int sampler, @NativeType("GLenum") int pname, @NativeType("GLint const *") int[] params) {
-        long __functionAddress = GLES.getICD().glSamplerParameterIiv;
-        if (CHECKS) {
-            check(__functionAddress);
-            check(params, 1);
-        }
-        callPV(sampler, pname, params, __functionAddress);
-    }
-
-    /** {@code void glSamplerParameterIuiv(GLuint sampler, GLenum pname, GLuint const * params)} */
-    public static void glSamplerParameterIuiv(@NativeType("GLuint") int sampler, @NativeType("GLenum") int pname, @NativeType("GLuint const *") int[] params) {
-        long __functionAddress = GLES.getICD().glSamplerParameterIuiv;
-        if (CHECKS) {
-            check(__functionAddress);
-            check(params, 1);
-        }
-        callPV(sampler, pname, params, __functionAddress);
-    }
-
-    /** {@code void glGetSamplerParameterIiv(GLuint sampler, GLenum pname, GLint * params)} */
-    public static void glGetSamplerParameterIiv(@NativeType("GLuint") int sampler, @NativeType("GLenum") int pname, @NativeType("GLint *") int[] params) {
-        long __functionAddress = GLES.getICD().glGetSamplerParameterIiv;
-        if (CHECKS) {
-            check(__functionAddress);
-            check(params, 1);
-        }
-        callPV(sampler, pname, params, __functionAddress);
-    }
-
-    /** {@code void glGetSamplerParameterIuiv(GLuint sampler, GLenum pname, GLuint * params)} */
-    public static void glGetSamplerParameterIuiv(@NativeType("GLuint") int sampler, @NativeType("GLenum") int pname, @NativeType("GLuint *") int[] params) {
-        long __functionAddress = GLES.getICD().glGetSamplerParameterIuiv;
-        if (CHECKS) {
-            check(__functionAddress);
-            check(params, 1);
-        }
-        callPV(sampler, pname, params, __functionAddress);
-    }
 
 }

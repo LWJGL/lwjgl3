@@ -13,7 +13,6 @@ import org.lwjgl.*;
 import org.lwjgl.system.*;
 
 import static org.lwjgl.system.MemoryUtil.*;
-import static org.lwjgl.system.MemoryStack.*;
 
 /**
  * <pre>{@code
@@ -44,7 +43,7 @@ public class VkTensorCopyARM extends Struct<VkTensorCopyARM> implements NativeRe
         PEXTENT;
 
     static {
-        Layout layout = __struct(
+        var layout = __struct(
             __member(4),
             __member(POINTER_SIZE),
             __member(4),
@@ -80,30 +79,25 @@ public class VkTensorCopyARM extends Struct<VkTensorCopyARM> implements NativeRe
      * <p>The created instance holds a strong reference to the container object.</p>
      */
     public VkTensorCopyARM(ByteBuffer container) {
-        super(memAddress(container), __checkContainer(container, SIZEOF));
+        __checkContainer(container, SIZEOF);
+        super(memAddress(container), container);
     }
 
     @Override
     public int sizeof() { return SIZEOF; }
 
     /** @return the value of the {@code sType} field. */
-    @NativeType("VkStructureType")
-    public int sType() { return nsType(address()); }
+    public @NativeType("VkStructureType") int sType() { return nsType(address()); }
     /** @return the value of the {@code pNext} field. */
-    @NativeType("void const *")
-    public long pNext() { return npNext(address()); }
+    public @NativeType("void const *") long pNext() { return npNext(address()); }
     /** @return the value of the {@code dimensionCount} field. */
-    @NativeType("uint32_t")
-    public int dimensionCount() { return ndimensionCount(address()); }
+    public @NativeType("uint32_t") int dimensionCount() { return ndimensionCount(address()); }
     /** @return a {@link LongBuffer} view of the data pointed to by the {@code pSrcOffset} field. */
-    @NativeType("uint64_t const *")
-    public @Nullable LongBuffer pSrcOffset() { return npSrcOffset(address()); }
+    public @Nullable @NativeType("uint64_t const *") LongBuffer pSrcOffset() { return npSrcOffset(address()); }
     /** @return a {@link LongBuffer} view of the data pointed to by the {@code pDstOffset} field. */
-    @NativeType("uint64_t const *")
-    public @Nullable LongBuffer pDstOffset() { return npDstOffset(address()); }
+    public @Nullable @NativeType("uint64_t const *") LongBuffer pDstOffset() { return npDstOffset(address()); }
     /** @return a {@link LongBuffer} view of the data pointed to by the {@code pExtent} field. */
-    @NativeType("uint64_t const *")
-    public @Nullable LongBuffer pExtent() { return npExtent(address()); }
+    public @Nullable @NativeType("uint64_t const *") LongBuffer pExtent() { return npExtent(address()); }
 
     /** Sets the specified value to the {@code sType} field. */
     public VkTensorCopyARM sType(@NativeType("VkStructureType") int value) { nsType(address(), value); return this; }
@@ -135,7 +129,6 @@ public class VkTensorCopyARM extends Struct<VkTensorCopyARM> implements NativeRe
         pSrcOffset(pSrcOffset);
         pDstOffset(pDstOffset);
         pExtent(pExtent);
-
         return this;
     }
 
@@ -165,7 +158,7 @@ public class VkTensorCopyARM extends Struct<VkTensorCopyARM> implements NativeRe
 
     /** Returns a new {@code VkTensorCopyARM} instance allocated with {@link BufferUtils}. */
     public static VkTensorCopyARM create() {
-        ByteBuffer container = BufferUtils.createByteBuffer(SIZEOF);
+        var container = BufferUtils.createByteBuffer(SIZEOF);
         return new VkTensorCopyARM(memAddress(container), container);
     }
 
@@ -203,7 +196,7 @@ public class VkTensorCopyARM extends Struct<VkTensorCopyARM> implements NativeRe
      * @param capacity the buffer capacity
      */
     public static VkTensorCopyARM.Buffer create(int capacity) {
-        ByteBuffer container = __create(capacity, SIZEOF);
+        var container = __create(capacity, SIZEOF);
         return new Buffer(memAddress(container), container, -1, 0, capacity, capacity);
     }
 
@@ -262,11 +255,11 @@ public class VkTensorCopyARM extends Struct<VkTensorCopyARM> implements NativeRe
 
     // -----------------------------------
 
-    /** Unsafe version of {@link #sType}. */
+    /** Unsafe version of {@link #sType() sType}. */
     public static int nsType(long struct) { return memGetInt(struct + VkTensorCopyARM.STYPE); }
-    /** Unsafe version of {@link #pNext}. */
+    /** Unsafe version of {@link #pNext() pNext}. */
     public static long npNext(long struct) { return memGetAddress(struct + VkTensorCopyARM.PNEXT); }
-    /** Unsafe version of {@link #dimensionCount}. */
+    /** Unsafe version of {@link #dimensionCount() dimensionCount}. */
     public static int ndimensionCount(long struct) { return memGetInt(struct + VkTensorCopyARM.DIMENSIONCOUNT); }
     /** Unsafe version of {@link #pSrcOffset() pSrcOffset}. */
     public static @Nullable LongBuffer npSrcOffset(long struct) { return memLongBufferSafe(memGetAddress(struct + VkTensorCopyARM.PSRCOFFSET), ndimensionCount(struct)); }
@@ -332,23 +325,17 @@ public class VkTensorCopyARM extends Struct<VkTensorCopyARM> implements NativeRe
         }
 
         /** @return the value of the {@code sType} field. */
-        @NativeType("VkStructureType")
-        public int sType() { return VkTensorCopyARM.nsType(address()); }
+        public @NativeType("VkStructureType") int sType() { return VkTensorCopyARM.nsType(address()); }
         /** @return the value of the {@code pNext} field. */
-        @NativeType("void const *")
-        public long pNext() { return VkTensorCopyARM.npNext(address()); }
+        public @NativeType("void const *") long pNext() { return VkTensorCopyARM.npNext(address()); }
         /** @return the value of the {@code dimensionCount} field. */
-        @NativeType("uint32_t")
-        public int dimensionCount() { return VkTensorCopyARM.ndimensionCount(address()); }
+        public @NativeType("uint32_t") int dimensionCount() { return VkTensorCopyARM.ndimensionCount(address()); }
         /** @return a {@link LongBuffer} view of the data pointed to by the {@code pSrcOffset} field. */
-        @NativeType("uint64_t const *")
-        public @Nullable LongBuffer pSrcOffset() { return VkTensorCopyARM.npSrcOffset(address()); }
+        public @Nullable @NativeType("uint64_t const *") LongBuffer pSrcOffset() { return VkTensorCopyARM.npSrcOffset(address()); }
         /** @return a {@link LongBuffer} view of the data pointed to by the {@code pDstOffset} field. */
-        @NativeType("uint64_t const *")
-        public @Nullable LongBuffer pDstOffset() { return VkTensorCopyARM.npDstOffset(address()); }
+        public @Nullable @NativeType("uint64_t const *") LongBuffer pDstOffset() { return VkTensorCopyARM.npDstOffset(address()); }
         /** @return a {@link LongBuffer} view of the data pointed to by the {@code pExtent} field. */
-        @NativeType("uint64_t const *")
-        public @Nullable LongBuffer pExtent() { return VkTensorCopyARM.npExtent(address()); }
+        public @Nullable @NativeType("uint64_t const *") LongBuffer pExtent() { return VkTensorCopyARM.npExtent(address()); }
 
         /** Sets the specified value to the {@code sType} field. */
         public VkTensorCopyARM.Buffer sType(@NativeType("VkStructureType") int value) { VkTensorCopyARM.nsType(address(), value); return this; }

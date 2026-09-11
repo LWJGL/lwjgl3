@@ -34,7 +34,7 @@ public class CXIdxObjCContainerDeclInfo extends Struct<CXIdxObjCContainerDeclInf
         KIND;
 
     static {
-        Layout layout = __struct(
+        var layout = __struct(
             __member(POINTER_SIZE),
             __member(4)
         );
@@ -62,18 +62,17 @@ public class CXIdxObjCContainerDeclInfo extends Struct<CXIdxObjCContainerDeclInf
      * <p>The created instance holds a strong reference to the container object.</p>
      */
     public CXIdxObjCContainerDeclInfo(ByteBuffer container) {
-        super(memAddress(container), __checkContainer(container, SIZEOF));
+        __checkContainer(container, SIZEOF);
+        super(memAddress(container), container);
     }
 
     @Override
     public int sizeof() { return SIZEOF; }
 
     /** @return a {@link CXIdxDeclInfo} view of the struct pointed to by the {@code declInfo} field. */
-    @NativeType("CXIdxDeclInfo const *")
-    public CXIdxDeclInfo declInfo() { return ndeclInfo(address()); }
+    public @NativeType("CXIdxDeclInfo const *") CXIdxDeclInfo declInfo() { return ndeclInfo(address()); }
     /** @return the value of the {@code kind} field. */
-    @NativeType("CXIdxObjCContainerKind")
-    public int kind() { return nkind(address()); }
+    public @NativeType("CXIdxObjCContainerKind") int kind() { return nkind(address()); }
 
     // -----------------------------------
 
@@ -104,9 +103,9 @@ public class CXIdxObjCContainerDeclInfo extends Struct<CXIdxObjCContainerDeclInf
 
     // -----------------------------------
 
-    /** Unsafe version of {@link #declInfo}. */
+    /** Unsafe version of {@link #declInfo() declInfo}. */
     public static CXIdxDeclInfo ndeclInfo(long struct) { return CXIdxDeclInfo.create(memGetAddress(struct + CXIdxObjCContainerDeclInfo.DECLINFO)); }
-    /** Unsafe version of {@link #kind}. */
+    /** Unsafe version of {@link #kind() kind}. */
     public static int nkind(long struct) { return memGetInt(struct + CXIdxObjCContainerDeclInfo.KIND); }
 
     // -----------------------------------
@@ -153,11 +152,9 @@ public class CXIdxObjCContainerDeclInfo extends Struct<CXIdxObjCContainerDeclInf
         }
 
         /** @return a {@link CXIdxDeclInfo} view of the struct pointed to by the {@code declInfo} field. */
-        @NativeType("CXIdxDeclInfo const *")
-        public CXIdxDeclInfo declInfo() { return CXIdxObjCContainerDeclInfo.ndeclInfo(address()); }
+        public @NativeType("CXIdxDeclInfo const *") CXIdxDeclInfo declInfo() { return CXIdxObjCContainerDeclInfo.ndeclInfo(address()); }
         /** @return the value of the {@code kind} field. */
-        @NativeType("CXIdxObjCContainerKind")
-        public int kind() { return CXIdxObjCContainerDeclInfo.nkind(address()); }
+        public @NativeType("CXIdxObjCContainerKind") int kind() { return CXIdxObjCContainerDeclInfo.nkind(address()); }
 
     }
 

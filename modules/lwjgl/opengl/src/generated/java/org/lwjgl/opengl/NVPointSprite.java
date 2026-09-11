@@ -10,7 +10,6 @@ import java.nio.*;
 import org.lwjgl.system.*;
 
 import static org.lwjgl.system.Checks.*;
-import static org.lwjgl.system.JNI.*;
 import static org.lwjgl.system.MemoryUtil.*;
 
 public class NVPointSprite {
@@ -43,16 +42,6 @@ public class NVPointSprite {
             check(params, 1);
         }
         nglPointParameterivNV(pname, memAddress(params));
-    }
-
-    /** {@code void glPointParameterivNV(GLenum pname, GLint const * params)} */
-    public static void glPointParameterivNV(@NativeType("GLenum") int pname, @NativeType("GLint const *") int[] params) {
-        long __functionAddress = GL.getICD().glPointParameterivNV;
-        if (CHECKS) {
-            check(__functionAddress);
-            check(params, 1);
-        }
-        callPV(pname, params, __functionAddress);
     }
 
 }

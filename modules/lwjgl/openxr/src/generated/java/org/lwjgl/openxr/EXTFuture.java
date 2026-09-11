@@ -5,12 +5,23 @@
  */
 package org.lwjgl.openxr;
 
-import org.lwjgl.system.*;
+import java.lang.foreign.*;
 
-import static org.lwjgl.system.Checks.*;
-import static org.lwjgl.system.JNI.*;
+import org.lwjgl.system.*;
+import org.lwjgl.system.ffm.*;
+
+import static org.lwjgl.system.ffm.FFM.*;
 
 public class EXTFuture {
+
+    public static final Binding $ = ffmGenerate(Binding.class, XR.LIBRARY_CONFIG);
+
+    @FFMFunctionAddress
+    @FFMPrefix("xr")
+    public interface Binding {
+        int PollFutureEXT(MemorySegment __functionAddress, @FFMPointer long instance, @FFMPointer long pollInfo, @FFMPointer long pollResult);
+        int CancelFutureEXT(MemorySegment __functionAddress, @FFMPointer long instance, @FFMPointer long cancelInfo);
+    }
 
     public static final int XR_EXT_future_SPEC_VERSION = 2;
 
@@ -40,16 +51,12 @@ public class EXTFuture {
 
     /** {@code XrResult xrPollFutureEXT(XrInstance instance, XrFuturePollInfoEXT const * pollInfo, XrFuturePollResultEXT * pollResult)} */
     public static int nxrPollFutureEXT(XrInstance instance, long pollInfo, long pollResult) {
-        long __functionAddress = instance.getCapabilities().xrPollFutureEXT;
-        if (CHECKS) {
-            check(__functionAddress);
-        }
-        return callPPPI(instance.address(), pollInfo, pollResult, __functionAddress);
+        var __functionAddress = instance.capabilities().xrPollFutureEXT;
+        return $.PollFutureEXT(__functionAddress, instance.address(), pollInfo, pollResult);
     }
 
     /** {@code XrResult xrPollFutureEXT(XrInstance instance, XrFuturePollInfoEXT const * pollInfo, XrFuturePollResultEXT * pollResult)} */
-    @NativeType("XrResult")
-    public static int xrPollFutureEXT(XrInstance instance, @NativeType("XrFuturePollInfoEXT const *") XrFuturePollInfoEXT pollInfo, @NativeType("XrFuturePollResultEXT *") XrFuturePollResultEXT pollResult) {
+    public static @NativeType("XrResult") int xrPollFutureEXT(XrInstance instance, @NativeType("XrFuturePollInfoEXT const *") XrFuturePollInfoEXT pollInfo, @NativeType("XrFuturePollResultEXT *") XrFuturePollResultEXT pollResult) {
         return nxrPollFutureEXT(instance, pollInfo.address(), pollResult.address());
     }
 
@@ -57,16 +64,12 @@ public class EXTFuture {
 
     /** {@code XrResult xrCancelFutureEXT(XrInstance instance, XrFutureCancelInfoEXT const * cancelInfo)} */
     public static int nxrCancelFutureEXT(XrInstance instance, long cancelInfo) {
-        long __functionAddress = instance.getCapabilities().xrCancelFutureEXT;
-        if (CHECKS) {
-            check(__functionAddress);
-        }
-        return callPPI(instance.address(), cancelInfo, __functionAddress);
+        var __functionAddress = instance.capabilities().xrCancelFutureEXT;
+        return $.CancelFutureEXT(__functionAddress, instance.address(), cancelInfo);
     }
 
     /** {@code XrResult xrCancelFutureEXT(XrInstance instance, XrFutureCancelInfoEXT const * cancelInfo)} */
-    @NativeType("XrResult")
-    public static int xrCancelFutureEXT(XrInstance instance, @NativeType("XrFutureCancelInfoEXT const *") XrFutureCancelInfoEXT cancelInfo) {
+    public static @NativeType("XrResult") int xrCancelFutureEXT(XrInstance instance, @NativeType("XrFutureCancelInfoEXT const *") XrFutureCancelInfoEXT cancelInfo) {
         return nxrCancelFutureEXT(instance, cancelInfo.address());
     }
 

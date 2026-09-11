@@ -5,24 +5,18 @@
  */
 package org.lwjgl.llvm;
 
-import org.lwjgl.system.*;
+import org.lwjgl.system.ffm.*;
 
-import static org.lwjgl.system.APIUtil.*;
-import static org.lwjgl.system.Checks.*;
-import static org.lwjgl.system.JNI.*;
+import static org.lwjgl.system.ffm.FFM.*;
 
 public class ClangFatalErrorHandler {
 
-    /** Contains the function pointers loaded from {@code ClangIndex.getLibrary()}. */
-    public static final class Functions {
+    public static final Binding $ = ffmGenerate(Binding.class, ClangIndex.LIBRARY_CONFIG);
 
-        private Functions() {}
-
-        /** Function address. */
-        public static final long
-            install_aborting_llvm_fatal_error_handler = apiGetFunctionAddressOptional(ClangIndex.getLibrary(), "clang_install_aborting_llvm_fatal_error_handler"),
-            uninstall_llvm_fatal_error_handler        = apiGetFunctionAddressOptional(ClangIndex.getLibrary(), "clang_uninstall_llvm_fatal_error_handler");
-
+    @FFMPrefix("clang_")
+    public interface Binding {
+        void install_aborting_llvm_fatal_error_handler();
+        void uninstall_llvm_fatal_error_handler();
     }
 
     protected ClangFatalErrorHandler() {
@@ -33,22 +27,14 @@ public class ClangFatalErrorHandler {
 
     /** {@code void clang_install_aborting_llvm_fatal_error_handler(void)} */
     public static void clang_install_aborting_llvm_fatal_error_handler() {
-        long __functionAddress = Functions.install_aborting_llvm_fatal_error_handler;
-        if (CHECKS) {
-            check(__functionAddress);
-        }
-        invokeV(__functionAddress);
+        $.install_aborting_llvm_fatal_error_handler();
     }
 
     // --- [ clang_uninstall_llvm_fatal_error_handler ] ---
 
     /** {@code void clang_uninstall_llvm_fatal_error_handler(void)} */
     public static void clang_uninstall_llvm_fatal_error_handler() {
-        long __functionAddress = Functions.uninstall_llvm_fatal_error_handler;
-        if (CHECKS) {
-            check(__functionAddress);
-        }
-        invokeV(__functionAddress);
+        $.uninstall_llvm_fatal_error_handler();
     }
 
 }

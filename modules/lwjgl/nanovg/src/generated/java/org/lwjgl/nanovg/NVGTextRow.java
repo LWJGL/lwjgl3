@@ -13,7 +13,6 @@ import org.lwjgl.*;
 import org.lwjgl.system.*;
 
 import static org.lwjgl.system.MemoryUtil.*;
-import static org.lwjgl.system.MemoryStack.*;
 
 /**
  * <pre>{@code
@@ -45,7 +44,7 @@ public class NVGTextRow extends Struct<NVGTextRow> implements NativeResource {
         MAXX;
 
     static {
-        Layout layout = __struct(
+        var layout = __struct(
             __member(POINTER_SIZE),
             __member(POINTER_SIZE),
             __member(POINTER_SIZE),
@@ -81,21 +80,19 @@ public class NVGTextRow extends Struct<NVGTextRow> implements NativeResource {
      * <p>The created instance holds a strong reference to the container object.</p>
      */
     public NVGTextRow(ByteBuffer container) {
-        super(memAddress(container), __checkContainer(container, SIZEOF));
+        __checkContainer(container, SIZEOF);
+        super(memAddress(container), container);
     }
 
     @Override
     public int sizeof() { return SIZEOF; }
 
     /** @return the value of the {@code start} field. */
-    @NativeType("char *")
-    public long start() { return nstart(address()); }
+    public @NativeType("char *") long start() { return nstart(address()); }
     /** @return the value of the {@code end} field. */
-    @NativeType("char *")
-    public long end() { return nend(address()); }
+    public @NativeType("char *") long end() { return nend(address()); }
     /** @return the value of the {@code next} field. */
-    @NativeType("char *")
-    public long next() { return nnext(address()); }
+    public @NativeType("char *") long next() { return nnext(address()); }
     /** @return the value of the {@code width} field. */
     public float width() { return nwidth(address()); }
     /** @return the value of the {@code minx} field. */
@@ -117,7 +114,7 @@ public class NVGTextRow extends Struct<NVGTextRow> implements NativeResource {
 
     /** Returns a new {@code NVGTextRow} instance allocated with {@link BufferUtils}. */
     public static NVGTextRow create() {
-        ByteBuffer container = BufferUtils.createByteBuffer(SIZEOF);
+        var container = BufferUtils.createByteBuffer(SIZEOF);
         return new NVGTextRow(memAddress(container), container);
     }
 
@@ -155,7 +152,7 @@ public class NVGTextRow extends Struct<NVGTextRow> implements NativeResource {
      * @param capacity the buffer capacity
      */
     public static NVGTextRow.Buffer create(int capacity) {
-        ByteBuffer container = __create(capacity, SIZEOF);
+        var container = __create(capacity, SIZEOF);
         return new Buffer(memAddress(container), container, -1, 0, capacity, capacity);
     }
 
@@ -214,17 +211,17 @@ public class NVGTextRow extends Struct<NVGTextRow> implements NativeResource {
 
     // -----------------------------------
 
-    /** Unsafe version of {@link #start}. */
+    /** Unsafe version of {@link #start() start}. */
     public static long nstart(long struct) { return memGetAddress(struct + NVGTextRow.START); }
-    /** Unsafe version of {@link #end}. */
+    /** Unsafe version of {@link #end() end}. */
     public static long nend(long struct) { return memGetAddress(struct + NVGTextRow.END); }
-    /** Unsafe version of {@link #next}. */
+    /** Unsafe version of {@link #next() next}. */
     public static long nnext(long struct) { return memGetAddress(struct + NVGTextRow.NEXT); }
-    /** Unsafe version of {@link #width}. */
+    /** Unsafe version of {@link #width() width}. */
     public static float nwidth(long struct) { return memGetFloat(struct + NVGTextRow.WIDTH); }
-    /** Unsafe version of {@link #minx}. */
+    /** Unsafe version of {@link #minx() minx}. */
     public static float nminx(long struct) { return memGetFloat(struct + NVGTextRow.MINX); }
-    /** Unsafe version of {@link #maxx}. */
+    /** Unsafe version of {@link #maxx() maxx}. */
     public static float nmaxx(long struct) { return memGetFloat(struct + NVGTextRow.MAXX); }
 
     // -----------------------------------
@@ -271,14 +268,11 @@ public class NVGTextRow extends Struct<NVGTextRow> implements NativeResource {
         }
 
         /** @return the value of the {@code start} field. */
-        @NativeType("char *")
-        public long start() { return NVGTextRow.nstart(address()); }
+        public @NativeType("char *") long start() { return NVGTextRow.nstart(address()); }
         /** @return the value of the {@code end} field. */
-        @NativeType("char *")
-        public long end() { return NVGTextRow.nend(address()); }
+        public @NativeType("char *") long end() { return NVGTextRow.nend(address()); }
         /** @return the value of the {@code next} field. */
-        @NativeType("char *")
-        public long next() { return NVGTextRow.nnext(address()); }
+        public @NativeType("char *") long next() { return NVGTextRow.nnext(address()); }
         /** @return the value of the {@code width} field. */
         public float width() { return NVGTextRow.nwidth(address()); }
         /** @return the value of the {@code minx} field. */

@@ -13,7 +13,6 @@ import org.lwjgl.*;
 import org.lwjgl.system.*;
 
 import static org.lwjgl.system.MemoryUtil.*;
-import static org.lwjgl.system.MemoryStack.*;
 
 /**
  * <pre>{@code
@@ -42,7 +41,7 @@ public class VkVideoEncodeH265SessionParametersFeedbackInfoKHR extends Struct<Vk
         HASSTDPPSOVERRIDES;
 
     static {
-        Layout layout = __struct(
+        var layout = __struct(
             __member(4),
             __member(POINTER_SIZE),
             __member(4),
@@ -76,27 +75,23 @@ public class VkVideoEncodeH265SessionParametersFeedbackInfoKHR extends Struct<Vk
      * <p>The created instance holds a strong reference to the container object.</p>
      */
     public VkVideoEncodeH265SessionParametersFeedbackInfoKHR(ByteBuffer container) {
-        super(memAddress(container), __checkContainer(container, SIZEOF));
+        __checkContainer(container, SIZEOF);
+        super(memAddress(container), container);
     }
 
     @Override
     public int sizeof() { return SIZEOF; }
 
     /** @return the value of the {@code sType} field. */
-    @NativeType("VkStructureType")
-    public int sType() { return nsType(address()); }
+    public @NativeType("VkStructureType") int sType() { return nsType(address()); }
     /** @return the value of the {@code pNext} field. */
-    @NativeType("void *")
-    public long pNext() { return npNext(address()); }
+    public @NativeType("void *") long pNext() { return npNext(address()); }
     /** @return the value of the {@code hasStdVPSOverrides} field. */
-    @NativeType("VkBool32")
-    public boolean hasStdVPSOverrides() { return nhasStdVPSOverrides(address()) != 0; }
+    public @NativeType("VkBool32") boolean hasStdVPSOverrides() { return nhasStdVPSOverrides(address()) != 0; }
     /** @return the value of the {@code hasStdSPSOverrides} field. */
-    @NativeType("VkBool32")
-    public boolean hasStdSPSOverrides() { return nhasStdSPSOverrides(address()) != 0; }
+    public @NativeType("VkBool32") boolean hasStdSPSOverrides() { return nhasStdSPSOverrides(address()) != 0; }
     /** @return the value of the {@code hasStdPPSOverrides} field. */
-    @NativeType("VkBool32")
-    public boolean hasStdPPSOverrides() { return nhasStdPPSOverrides(address()) != 0; }
+    public @NativeType("VkBool32") boolean hasStdPPSOverrides() { return nhasStdPPSOverrides(address()) != 0; }
 
     /** Sets the specified value to the {@code sType} field. */
     public VkVideoEncodeH265SessionParametersFeedbackInfoKHR sType(@NativeType("VkStructureType") int value) { nsType(address(), value); return this; }
@@ -112,7 +107,6 @@ public class VkVideoEncodeH265SessionParametersFeedbackInfoKHR extends Struct<Vk
     ) {
         sType(sType);
         pNext(pNext);
-
         return this;
     }
 
@@ -142,7 +136,7 @@ public class VkVideoEncodeH265SessionParametersFeedbackInfoKHR extends Struct<Vk
 
     /** Returns a new {@code VkVideoEncodeH265SessionParametersFeedbackInfoKHR} instance allocated with {@link BufferUtils}. */
     public static VkVideoEncodeH265SessionParametersFeedbackInfoKHR create() {
-        ByteBuffer container = BufferUtils.createByteBuffer(SIZEOF);
+        var container = BufferUtils.createByteBuffer(SIZEOF);
         return new VkVideoEncodeH265SessionParametersFeedbackInfoKHR(memAddress(container), container);
     }
 
@@ -180,7 +174,7 @@ public class VkVideoEncodeH265SessionParametersFeedbackInfoKHR extends Struct<Vk
      * @param capacity the buffer capacity
      */
     public static VkVideoEncodeH265SessionParametersFeedbackInfoKHR.Buffer create(int capacity) {
-        ByteBuffer container = __create(capacity, SIZEOF);
+        var container = __create(capacity, SIZEOF);
         return new Buffer(memAddress(container), container, -1, 0, capacity, capacity);
     }
 
@@ -239,15 +233,15 @@ public class VkVideoEncodeH265SessionParametersFeedbackInfoKHR extends Struct<Vk
 
     // -----------------------------------
 
-    /** Unsafe version of {@link #sType}. */
+    /** Unsafe version of {@link #sType() sType}. */
     public static int nsType(long struct) { return memGetInt(struct + VkVideoEncodeH265SessionParametersFeedbackInfoKHR.STYPE); }
-    /** Unsafe version of {@link #pNext}. */
+    /** Unsafe version of {@link #pNext() pNext}. */
     public static long npNext(long struct) { return memGetAddress(struct + VkVideoEncodeH265SessionParametersFeedbackInfoKHR.PNEXT); }
-    /** Unsafe version of {@link #hasStdVPSOverrides}. */
+    /** Unsafe version of {@link #hasStdVPSOverrides() hasStdVPSOverrides}. */
     public static int nhasStdVPSOverrides(long struct) { return memGetInt(struct + VkVideoEncodeH265SessionParametersFeedbackInfoKHR.HASSTDVPSOVERRIDES); }
-    /** Unsafe version of {@link #hasStdSPSOverrides}. */
+    /** Unsafe version of {@link #hasStdSPSOverrides() hasStdSPSOverrides}. */
     public static int nhasStdSPSOverrides(long struct) { return memGetInt(struct + VkVideoEncodeH265SessionParametersFeedbackInfoKHR.HASSTDSPSOVERRIDES); }
-    /** Unsafe version of {@link #hasStdPPSOverrides}. */
+    /** Unsafe version of {@link #hasStdPPSOverrides() hasStdPPSOverrides}. */
     public static int nhasStdPPSOverrides(long struct) { return memGetInt(struct + VkVideoEncodeH265SessionParametersFeedbackInfoKHR.HASSTDPPSOVERRIDES); }
 
     /** Unsafe version of {@link #sType(int) sType}. */
@@ -299,20 +293,15 @@ public class VkVideoEncodeH265SessionParametersFeedbackInfoKHR extends Struct<Vk
         }
 
         /** @return the value of the {@code sType} field. */
-        @NativeType("VkStructureType")
-        public int sType() { return VkVideoEncodeH265SessionParametersFeedbackInfoKHR.nsType(address()); }
+        public @NativeType("VkStructureType") int sType() { return VkVideoEncodeH265SessionParametersFeedbackInfoKHR.nsType(address()); }
         /** @return the value of the {@code pNext} field. */
-        @NativeType("void *")
-        public long pNext() { return VkVideoEncodeH265SessionParametersFeedbackInfoKHR.npNext(address()); }
+        public @NativeType("void *") long pNext() { return VkVideoEncodeH265SessionParametersFeedbackInfoKHR.npNext(address()); }
         /** @return the value of the {@code hasStdVPSOverrides} field. */
-        @NativeType("VkBool32")
-        public boolean hasStdVPSOverrides() { return VkVideoEncodeH265SessionParametersFeedbackInfoKHR.nhasStdVPSOverrides(address()) != 0; }
+        public @NativeType("VkBool32") boolean hasStdVPSOverrides() { return VkVideoEncodeH265SessionParametersFeedbackInfoKHR.nhasStdVPSOverrides(address()) != 0; }
         /** @return the value of the {@code hasStdSPSOverrides} field. */
-        @NativeType("VkBool32")
-        public boolean hasStdSPSOverrides() { return VkVideoEncodeH265SessionParametersFeedbackInfoKHR.nhasStdSPSOverrides(address()) != 0; }
+        public @NativeType("VkBool32") boolean hasStdSPSOverrides() { return VkVideoEncodeH265SessionParametersFeedbackInfoKHR.nhasStdSPSOverrides(address()) != 0; }
         /** @return the value of the {@code hasStdPPSOverrides} field. */
-        @NativeType("VkBool32")
-        public boolean hasStdPPSOverrides() { return VkVideoEncodeH265SessionParametersFeedbackInfoKHR.nhasStdPPSOverrides(address()) != 0; }
+        public @NativeType("VkBool32") boolean hasStdPPSOverrides() { return VkVideoEncodeH265SessionParametersFeedbackInfoKHR.nhasStdPPSOverrides(address()) != 0; }
 
         /** Sets the specified value to the {@code sType} field. */
         public VkVideoEncodeH265SessionParametersFeedbackInfoKHR.Buffer sType(@NativeType("VkStructureType") int value) { VkVideoEncodeH265SessionParametersFeedbackInfoKHR.nsType(address(), value); return this; }

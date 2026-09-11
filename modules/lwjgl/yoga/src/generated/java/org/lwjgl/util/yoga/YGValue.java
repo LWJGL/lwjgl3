@@ -11,9 +11,11 @@ import java.nio.*;
 
 import org.lwjgl.*;
 import org.lwjgl.system.*;
+import org.lwjgl.system.Struct;
+import org.lwjgl.system.ffm.*;
 
 import static org.lwjgl.system.MemoryUtil.*;
-import static org.lwjgl.system.MemoryStack.*;
+import static org.lwjgl.system.ffm.FFM.*;
 
 /**
  * <pre>{@code
@@ -36,7 +38,7 @@ public class YGValue extends Struct<YGValue> implements NativeResource {
         UNIT;
 
     static {
-        Layout layout = __struct(
+        var layout = __struct(
             __member(4),
             __member(4)
         );
@@ -47,6 +49,15 @@ public class YGValue extends Struct<YGValue> implements NativeResource {
         VALUE = layout.offsetof(0);
         UNIT = layout.offsetof(1);
     }
+
+    /** Native layout model for by-value calls. */
+    public interface FFM {}
+
+    /** The FFM binder for this struct. */
+    public static final StructBinder<FFM> $ = ffmStruct(FFM.class, Yoga.LazyInit.BINDER_CONFIG)
+        .m("value", float32)
+        .m("unit", uint32_t)
+        .build();
 
     protected YGValue(long address, @Nullable ByteBuffer container) {
         super(address, container);
@@ -64,7 +75,8 @@ public class YGValue extends Struct<YGValue> implements NativeResource {
      * <p>The created instance holds a strong reference to the container object.</p>
      */
     public YGValue(ByteBuffer container) {
-        super(memAddress(container), __checkContainer(container, SIZEOF));
+        __checkContainer(container, SIZEOF);
+        super(memAddress(container), container);
     }
 
     @Override
@@ -73,8 +85,7 @@ public class YGValue extends Struct<YGValue> implements NativeResource {
     /** @return the value of the {@code value} field. */
     public float value() { return nvalue(address()); }
     /** @return the value of the {@code unit} field. */
-    @NativeType("YGUnit")
-    public int unit() { return nunit(address()); }
+    public @NativeType("YGUnit") int unit() { return nunit(address()); }
 
     /** Sets the specified value to the {@code value} field. */
     public YGValue value(float value) { nvalue(address(), value); return this; }
@@ -88,7 +99,6 @@ public class YGValue extends Struct<YGValue> implements NativeResource {
     ) {
         value(value);
         unit(unit);
-
         return this;
     }
 
@@ -118,7 +128,7 @@ public class YGValue extends Struct<YGValue> implements NativeResource {
 
     /** Returns a new {@code YGValue} instance allocated with {@link BufferUtils}. */
     public static YGValue create() {
-        ByteBuffer container = BufferUtils.createByteBuffer(SIZEOF);
+        var container = BufferUtils.createByteBuffer(SIZEOF);
         return new YGValue(memAddress(container), container);
     }
 
@@ -156,7 +166,7 @@ public class YGValue extends Struct<YGValue> implements NativeResource {
      * @param capacity the buffer capacity
      */
     public static YGValue.Buffer create(int capacity) {
-        ByteBuffer container = __create(capacity, SIZEOF);
+        var container = __create(capacity, SIZEOF);
         return new Buffer(memAddress(container), container, -1, 0, capacity, capacity);
     }
 
@@ -215,9 +225,9 @@ public class YGValue extends Struct<YGValue> implements NativeResource {
 
     // -----------------------------------
 
-    /** Unsafe version of {@link #value}. */
+    /** Unsafe version of {@link #value() value}. */
     public static float nvalue(long struct) { return memGetFloat(struct + YGValue.VALUE); }
-    /** Unsafe version of {@link #unit}. */
+    /** Unsafe version of {@link #unit() unit}. */
     public static int nunit(long struct) { return memGetInt(struct + YGValue.UNIT); }
 
     /** Unsafe version of {@link #value(float) value}. */
@@ -271,8 +281,7 @@ public class YGValue extends Struct<YGValue> implements NativeResource {
         /** @return the value of the {@code value} field. */
         public float value() { return YGValue.nvalue(address()); }
         /** @return the value of the {@code unit} field. */
-        @NativeType("YGUnit")
-        public int unit() { return YGValue.nunit(address()); }
+        public @NativeType("YGUnit") int unit() { return YGValue.nunit(address()); }
 
         /** Sets the specified value to the {@code value} field. */
         public YGValue.Buffer value(float value) { YGValue.nvalue(address(), value); return this; }

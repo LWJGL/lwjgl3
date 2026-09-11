@@ -13,7 +13,6 @@ import org.lwjgl.*;
 import org.lwjgl.system.*;
 
 import static org.lwjgl.system.MemoryUtil.*;
-import static org.lwjgl.system.MemoryStack.*;
 
 /**
  * <pre>{@code
@@ -52,7 +51,7 @@ public class VkPhysicalDeviceAccelerationStructurePropertiesKHR extends Struct<V
         MINACCELERATIONSTRUCTURESCRATCHOFFSETALIGNMENT;
 
     static {
-        Layout layout = __struct(
+        var layout = __struct(
             __member(4),
             __member(POINTER_SIZE),
             __member(8),
@@ -96,42 +95,33 @@ public class VkPhysicalDeviceAccelerationStructurePropertiesKHR extends Struct<V
      * <p>The created instance holds a strong reference to the container object.</p>
      */
     public VkPhysicalDeviceAccelerationStructurePropertiesKHR(ByteBuffer container) {
-        super(memAddress(container), __checkContainer(container, SIZEOF));
+        __checkContainer(container, SIZEOF);
+        super(memAddress(container), container);
     }
 
     @Override
     public int sizeof() { return SIZEOF; }
 
     /** @return the value of the {@code sType} field. */
-    @NativeType("VkStructureType")
-    public int sType() { return nsType(address()); }
+    public @NativeType("VkStructureType") int sType() { return nsType(address()); }
     /** @return the value of the {@code pNext} field. */
-    @NativeType("void *")
-    public long pNext() { return npNext(address()); }
+    public @NativeType("void *") long pNext() { return npNext(address()); }
     /** @return the value of the {@code maxGeometryCount} field. */
-    @NativeType("uint64_t")
-    public long maxGeometryCount() { return nmaxGeometryCount(address()); }
+    public @NativeType("uint64_t") long maxGeometryCount() { return nmaxGeometryCount(address()); }
     /** @return the value of the {@code maxInstanceCount} field. */
-    @NativeType("uint64_t")
-    public long maxInstanceCount() { return nmaxInstanceCount(address()); }
+    public @NativeType("uint64_t") long maxInstanceCount() { return nmaxInstanceCount(address()); }
     /** @return the value of the {@code maxPrimitiveCount} field. */
-    @NativeType("uint64_t")
-    public long maxPrimitiveCount() { return nmaxPrimitiveCount(address()); }
+    public @NativeType("uint64_t") long maxPrimitiveCount() { return nmaxPrimitiveCount(address()); }
     /** @return the value of the {@code maxPerStageDescriptorAccelerationStructures} field. */
-    @NativeType("uint32_t")
-    public int maxPerStageDescriptorAccelerationStructures() { return nmaxPerStageDescriptorAccelerationStructures(address()); }
+    public @NativeType("uint32_t") int maxPerStageDescriptorAccelerationStructures() { return nmaxPerStageDescriptorAccelerationStructures(address()); }
     /** @return the value of the {@code maxPerStageDescriptorUpdateAfterBindAccelerationStructures} field. */
-    @NativeType("uint32_t")
-    public int maxPerStageDescriptorUpdateAfterBindAccelerationStructures() { return nmaxPerStageDescriptorUpdateAfterBindAccelerationStructures(address()); }
+    public @NativeType("uint32_t") int maxPerStageDescriptorUpdateAfterBindAccelerationStructures() { return nmaxPerStageDescriptorUpdateAfterBindAccelerationStructures(address()); }
     /** @return the value of the {@code maxDescriptorSetAccelerationStructures} field. */
-    @NativeType("uint32_t")
-    public int maxDescriptorSetAccelerationStructures() { return nmaxDescriptorSetAccelerationStructures(address()); }
+    public @NativeType("uint32_t") int maxDescriptorSetAccelerationStructures() { return nmaxDescriptorSetAccelerationStructures(address()); }
     /** @return the value of the {@code maxDescriptorSetUpdateAfterBindAccelerationStructures} field. */
-    @NativeType("uint32_t")
-    public int maxDescriptorSetUpdateAfterBindAccelerationStructures() { return nmaxDescriptorSetUpdateAfterBindAccelerationStructures(address()); }
+    public @NativeType("uint32_t") int maxDescriptorSetUpdateAfterBindAccelerationStructures() { return nmaxDescriptorSetUpdateAfterBindAccelerationStructures(address()); }
     /** @return the value of the {@code minAccelerationStructureScratchOffsetAlignment} field. */
-    @NativeType("uint32_t")
-    public int minAccelerationStructureScratchOffsetAlignment() { return nminAccelerationStructureScratchOffsetAlignment(address()); }
+    public @NativeType("uint32_t") int minAccelerationStructureScratchOffsetAlignment() { return nminAccelerationStructureScratchOffsetAlignment(address()); }
 
     /** Sets the specified value to the {@code sType} field. */
     public VkPhysicalDeviceAccelerationStructurePropertiesKHR sType(@NativeType("VkStructureType") int value) { nsType(address(), value); return this; }
@@ -147,7 +137,6 @@ public class VkPhysicalDeviceAccelerationStructurePropertiesKHR extends Struct<V
     ) {
         sType(sType);
         pNext(pNext);
-
         return this;
     }
 
@@ -177,7 +166,7 @@ public class VkPhysicalDeviceAccelerationStructurePropertiesKHR extends Struct<V
 
     /** Returns a new {@code VkPhysicalDeviceAccelerationStructurePropertiesKHR} instance allocated with {@link BufferUtils}. */
     public static VkPhysicalDeviceAccelerationStructurePropertiesKHR create() {
-        ByteBuffer container = BufferUtils.createByteBuffer(SIZEOF);
+        var container = BufferUtils.createByteBuffer(SIZEOF);
         return new VkPhysicalDeviceAccelerationStructurePropertiesKHR(memAddress(container), container);
     }
 
@@ -215,7 +204,7 @@ public class VkPhysicalDeviceAccelerationStructurePropertiesKHR extends Struct<V
      * @param capacity the buffer capacity
      */
     public static VkPhysicalDeviceAccelerationStructurePropertiesKHR.Buffer create(int capacity) {
-        ByteBuffer container = __create(capacity, SIZEOF);
+        var container = __create(capacity, SIZEOF);
         return new Buffer(memAddress(container), container, -1, 0, capacity, capacity);
     }
 
@@ -274,25 +263,25 @@ public class VkPhysicalDeviceAccelerationStructurePropertiesKHR extends Struct<V
 
     // -----------------------------------
 
-    /** Unsafe version of {@link #sType}. */
+    /** Unsafe version of {@link #sType() sType}. */
     public static int nsType(long struct) { return memGetInt(struct + VkPhysicalDeviceAccelerationStructurePropertiesKHR.STYPE); }
-    /** Unsafe version of {@link #pNext}. */
+    /** Unsafe version of {@link #pNext() pNext}. */
     public static long npNext(long struct) { return memGetAddress(struct + VkPhysicalDeviceAccelerationStructurePropertiesKHR.PNEXT); }
-    /** Unsafe version of {@link #maxGeometryCount}. */
+    /** Unsafe version of {@link #maxGeometryCount() maxGeometryCount}. */
     public static long nmaxGeometryCount(long struct) { return memGetLong(struct + VkPhysicalDeviceAccelerationStructurePropertiesKHR.MAXGEOMETRYCOUNT); }
-    /** Unsafe version of {@link #maxInstanceCount}. */
+    /** Unsafe version of {@link #maxInstanceCount() maxInstanceCount}. */
     public static long nmaxInstanceCount(long struct) { return memGetLong(struct + VkPhysicalDeviceAccelerationStructurePropertiesKHR.MAXINSTANCECOUNT); }
-    /** Unsafe version of {@link #maxPrimitiveCount}. */
+    /** Unsafe version of {@link #maxPrimitiveCount() maxPrimitiveCount}. */
     public static long nmaxPrimitiveCount(long struct) { return memGetLong(struct + VkPhysicalDeviceAccelerationStructurePropertiesKHR.MAXPRIMITIVECOUNT); }
-    /** Unsafe version of {@link #maxPerStageDescriptorAccelerationStructures}. */
+    /** Unsafe version of {@link #maxPerStageDescriptorAccelerationStructures() maxPerStageDescriptorAccelerationStructures}. */
     public static int nmaxPerStageDescriptorAccelerationStructures(long struct) { return memGetInt(struct + VkPhysicalDeviceAccelerationStructurePropertiesKHR.MAXPERSTAGEDESCRIPTORACCELERATIONSTRUCTURES); }
-    /** Unsafe version of {@link #maxPerStageDescriptorUpdateAfterBindAccelerationStructures}. */
+    /** Unsafe version of {@link #maxPerStageDescriptorUpdateAfterBindAccelerationStructures() maxPerStageDescriptorUpdateAfterBindAccelerationStructures}. */
     public static int nmaxPerStageDescriptorUpdateAfterBindAccelerationStructures(long struct) { return memGetInt(struct + VkPhysicalDeviceAccelerationStructurePropertiesKHR.MAXPERSTAGEDESCRIPTORUPDATEAFTERBINDACCELERATIONSTRUCTURES); }
-    /** Unsafe version of {@link #maxDescriptorSetAccelerationStructures}. */
+    /** Unsafe version of {@link #maxDescriptorSetAccelerationStructures() maxDescriptorSetAccelerationStructures}. */
     public static int nmaxDescriptorSetAccelerationStructures(long struct) { return memGetInt(struct + VkPhysicalDeviceAccelerationStructurePropertiesKHR.MAXDESCRIPTORSETACCELERATIONSTRUCTURES); }
-    /** Unsafe version of {@link #maxDescriptorSetUpdateAfterBindAccelerationStructures}. */
+    /** Unsafe version of {@link #maxDescriptorSetUpdateAfterBindAccelerationStructures() maxDescriptorSetUpdateAfterBindAccelerationStructures}. */
     public static int nmaxDescriptorSetUpdateAfterBindAccelerationStructures(long struct) { return memGetInt(struct + VkPhysicalDeviceAccelerationStructurePropertiesKHR.MAXDESCRIPTORSETUPDATEAFTERBINDACCELERATIONSTRUCTURES); }
-    /** Unsafe version of {@link #minAccelerationStructureScratchOffsetAlignment}. */
+    /** Unsafe version of {@link #minAccelerationStructureScratchOffsetAlignment() minAccelerationStructureScratchOffsetAlignment}. */
     public static int nminAccelerationStructureScratchOffsetAlignment(long struct) { return memGetInt(struct + VkPhysicalDeviceAccelerationStructurePropertiesKHR.MINACCELERATIONSTRUCTURESCRATCHOFFSETALIGNMENT); }
 
     /** Unsafe version of {@link #sType(int) sType}. */
@@ -344,35 +333,25 @@ public class VkPhysicalDeviceAccelerationStructurePropertiesKHR extends Struct<V
         }
 
         /** @return the value of the {@code sType} field. */
-        @NativeType("VkStructureType")
-        public int sType() { return VkPhysicalDeviceAccelerationStructurePropertiesKHR.nsType(address()); }
+        public @NativeType("VkStructureType") int sType() { return VkPhysicalDeviceAccelerationStructurePropertiesKHR.nsType(address()); }
         /** @return the value of the {@code pNext} field. */
-        @NativeType("void *")
-        public long pNext() { return VkPhysicalDeviceAccelerationStructurePropertiesKHR.npNext(address()); }
+        public @NativeType("void *") long pNext() { return VkPhysicalDeviceAccelerationStructurePropertiesKHR.npNext(address()); }
         /** @return the value of the {@code maxGeometryCount} field. */
-        @NativeType("uint64_t")
-        public long maxGeometryCount() { return VkPhysicalDeviceAccelerationStructurePropertiesKHR.nmaxGeometryCount(address()); }
+        public @NativeType("uint64_t") long maxGeometryCount() { return VkPhysicalDeviceAccelerationStructurePropertiesKHR.nmaxGeometryCount(address()); }
         /** @return the value of the {@code maxInstanceCount} field. */
-        @NativeType("uint64_t")
-        public long maxInstanceCount() { return VkPhysicalDeviceAccelerationStructurePropertiesKHR.nmaxInstanceCount(address()); }
+        public @NativeType("uint64_t") long maxInstanceCount() { return VkPhysicalDeviceAccelerationStructurePropertiesKHR.nmaxInstanceCount(address()); }
         /** @return the value of the {@code maxPrimitiveCount} field. */
-        @NativeType("uint64_t")
-        public long maxPrimitiveCount() { return VkPhysicalDeviceAccelerationStructurePropertiesKHR.nmaxPrimitiveCount(address()); }
+        public @NativeType("uint64_t") long maxPrimitiveCount() { return VkPhysicalDeviceAccelerationStructurePropertiesKHR.nmaxPrimitiveCount(address()); }
         /** @return the value of the {@code maxPerStageDescriptorAccelerationStructures} field. */
-        @NativeType("uint32_t")
-        public int maxPerStageDescriptorAccelerationStructures() { return VkPhysicalDeviceAccelerationStructurePropertiesKHR.nmaxPerStageDescriptorAccelerationStructures(address()); }
+        public @NativeType("uint32_t") int maxPerStageDescriptorAccelerationStructures() { return VkPhysicalDeviceAccelerationStructurePropertiesKHR.nmaxPerStageDescriptorAccelerationStructures(address()); }
         /** @return the value of the {@code maxPerStageDescriptorUpdateAfterBindAccelerationStructures} field. */
-        @NativeType("uint32_t")
-        public int maxPerStageDescriptorUpdateAfterBindAccelerationStructures() { return VkPhysicalDeviceAccelerationStructurePropertiesKHR.nmaxPerStageDescriptorUpdateAfterBindAccelerationStructures(address()); }
+        public @NativeType("uint32_t") int maxPerStageDescriptorUpdateAfterBindAccelerationStructures() { return VkPhysicalDeviceAccelerationStructurePropertiesKHR.nmaxPerStageDescriptorUpdateAfterBindAccelerationStructures(address()); }
         /** @return the value of the {@code maxDescriptorSetAccelerationStructures} field. */
-        @NativeType("uint32_t")
-        public int maxDescriptorSetAccelerationStructures() { return VkPhysicalDeviceAccelerationStructurePropertiesKHR.nmaxDescriptorSetAccelerationStructures(address()); }
+        public @NativeType("uint32_t") int maxDescriptorSetAccelerationStructures() { return VkPhysicalDeviceAccelerationStructurePropertiesKHR.nmaxDescriptorSetAccelerationStructures(address()); }
         /** @return the value of the {@code maxDescriptorSetUpdateAfterBindAccelerationStructures} field. */
-        @NativeType("uint32_t")
-        public int maxDescriptorSetUpdateAfterBindAccelerationStructures() { return VkPhysicalDeviceAccelerationStructurePropertiesKHR.nmaxDescriptorSetUpdateAfterBindAccelerationStructures(address()); }
+        public @NativeType("uint32_t") int maxDescriptorSetUpdateAfterBindAccelerationStructures() { return VkPhysicalDeviceAccelerationStructurePropertiesKHR.nmaxDescriptorSetUpdateAfterBindAccelerationStructures(address()); }
         /** @return the value of the {@code minAccelerationStructureScratchOffsetAlignment} field. */
-        @NativeType("uint32_t")
-        public int minAccelerationStructureScratchOffsetAlignment() { return VkPhysicalDeviceAccelerationStructurePropertiesKHR.nminAccelerationStructureScratchOffsetAlignment(address()); }
+        public @NativeType("uint32_t") int minAccelerationStructureScratchOffsetAlignment() { return VkPhysicalDeviceAccelerationStructurePropertiesKHR.nminAccelerationStructureScratchOffsetAlignment(address()); }
 
         /** Sets the specified value to the {@code sType} field. */
         public VkPhysicalDeviceAccelerationStructurePropertiesKHR.Buffer sType(@NativeType("VkStructureType") int value) { VkPhysicalDeviceAccelerationStructurePropertiesKHR.nsType(address(), value); return this; }

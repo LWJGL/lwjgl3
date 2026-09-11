@@ -14,7 +14,6 @@ import org.lwjgl.system.*;
 
 import static org.lwjgl.system.Checks.*;
 import static org.lwjgl.system.MemoryUtil.*;
-import static org.lwjgl.system.MemoryStack.*;
 
 /**
  * <pre>{@code
@@ -39,7 +38,7 @@ public class VkDataGraphPipelineCompilerControlCreateInfoARM extends Struct<VkDa
         PVENDOROPTIONS;
 
     static {
-        Layout layout = __struct(
+        var layout = __struct(
             __member(4),
             __member(POINTER_SIZE),
             __member(POINTER_SIZE)
@@ -69,24 +68,21 @@ public class VkDataGraphPipelineCompilerControlCreateInfoARM extends Struct<VkDa
      * <p>The created instance holds a strong reference to the container object.</p>
      */
     public VkDataGraphPipelineCompilerControlCreateInfoARM(ByteBuffer container) {
-        super(memAddress(container), __checkContainer(container, SIZEOF));
+        __checkContainer(container, SIZEOF);
+        super(memAddress(container), container);
     }
 
     @Override
     public int sizeof() { return SIZEOF; }
 
     /** @return the value of the {@code sType} field. */
-    @NativeType("VkStructureType")
-    public int sType() { return nsType(address()); }
+    public @NativeType("VkStructureType") int sType() { return nsType(address()); }
     /** @return the value of the {@code pNext} field. */
-    @NativeType("void const *")
-    public long pNext() { return npNext(address()); }
+    public @NativeType("void const *") long pNext() { return npNext(address()); }
     /** @return a {@link ByteBuffer} view of the null-terminated string pointed to by the {@code pVendorOptions} field. */
-    @NativeType("char const *")
-    public ByteBuffer pVendorOptions() { return npVendorOptions(address()); }
+    public @NativeType("char const *") ByteBuffer pVendorOptions() { return npVendorOptions(address()); }
     /** @return the null-terminated string pointed to by the {@code pVendorOptions} field. */
-    @NativeType("char const *")
-    public String pVendorOptionsString() { return npVendorOptionsString(address()); }
+    public @NativeType("char const *") String pVendorOptionsString() { return npVendorOptionsString(address()); }
 
     /** Sets the specified value to the {@code sType} field. */
     public VkDataGraphPipelineCompilerControlCreateInfoARM sType(@NativeType("VkStructureType") int value) { nsType(address(), value); return this; }
@@ -106,7 +102,6 @@ public class VkDataGraphPipelineCompilerControlCreateInfoARM extends Struct<VkDa
         sType(sType);
         pNext(pNext);
         pVendorOptions(pVendorOptions);
-
         return this;
     }
 
@@ -136,7 +131,7 @@ public class VkDataGraphPipelineCompilerControlCreateInfoARM extends Struct<VkDa
 
     /** Returns a new {@code VkDataGraphPipelineCompilerControlCreateInfoARM} instance allocated with {@link BufferUtils}. */
     public static VkDataGraphPipelineCompilerControlCreateInfoARM create() {
-        ByteBuffer container = BufferUtils.createByteBuffer(SIZEOF);
+        var container = BufferUtils.createByteBuffer(SIZEOF);
         return new VkDataGraphPipelineCompilerControlCreateInfoARM(memAddress(container), container);
     }
 
@@ -174,7 +169,7 @@ public class VkDataGraphPipelineCompilerControlCreateInfoARM extends Struct<VkDa
      * @param capacity the buffer capacity
      */
     public static VkDataGraphPipelineCompilerControlCreateInfoARM.Buffer create(int capacity) {
-        ByteBuffer container = __create(capacity, SIZEOF);
+        var container = __create(capacity, SIZEOF);
         return new Buffer(memAddress(container), container, -1, 0, capacity, capacity);
     }
 
@@ -233,13 +228,13 @@ public class VkDataGraphPipelineCompilerControlCreateInfoARM extends Struct<VkDa
 
     // -----------------------------------
 
-    /** Unsafe version of {@link #sType}. */
+    /** Unsafe version of {@link #sType() sType}. */
     public static int nsType(long struct) { return memGetInt(struct + VkDataGraphPipelineCompilerControlCreateInfoARM.STYPE); }
-    /** Unsafe version of {@link #pNext}. */
+    /** Unsafe version of {@link #pNext() pNext}. */
     public static long npNext(long struct) { return memGetAddress(struct + VkDataGraphPipelineCompilerControlCreateInfoARM.PNEXT); }
-    /** Unsafe version of {@link #pVendorOptions}. */
+    /** Unsafe version of {@link #pVendorOptions() pVendorOptions}. */
     public static ByteBuffer npVendorOptions(long struct) { return memByteBufferNT1(memGetAddress(struct + VkDataGraphPipelineCompilerControlCreateInfoARM.PVENDOROPTIONS)); }
-    /** Unsafe version of {@link #pVendorOptionsString}. */
+    /** Unsafe version of {@link #pVendorOptionsString() pVendorOptionsString}. */
     public static String npVendorOptionsString(long struct) { return memUTF8(memGetAddress(struct + VkDataGraphPipelineCompilerControlCreateInfoARM.PVENDOROPTIONS)); }
 
     /** Unsafe version of {@link #sType(int) sType}. */
@@ -248,7 +243,9 @@ public class VkDataGraphPipelineCompilerControlCreateInfoARM extends Struct<VkDa
     public static void npNext(long struct, long value) { memPutAddress(struct + VkDataGraphPipelineCompilerControlCreateInfoARM.PNEXT, value); }
     /** Unsafe version of {@link #pVendorOptions(ByteBuffer) pVendorOptions}. */
     public static void npVendorOptions(long struct, ByteBuffer value) {
-        if (CHECKS) { checkNT1(value); }
+        if (CHECKS) {
+            checkNT1(value);
+        }
         memPutAddress(struct + VkDataGraphPipelineCompilerControlCreateInfoARM.PVENDOROPTIONS, memAddress(value));
     }
 
@@ -305,17 +302,13 @@ public class VkDataGraphPipelineCompilerControlCreateInfoARM extends Struct<VkDa
         }
 
         /** @return the value of the {@code sType} field. */
-        @NativeType("VkStructureType")
-        public int sType() { return VkDataGraphPipelineCompilerControlCreateInfoARM.nsType(address()); }
+        public @NativeType("VkStructureType") int sType() { return VkDataGraphPipelineCompilerControlCreateInfoARM.nsType(address()); }
         /** @return the value of the {@code pNext} field. */
-        @NativeType("void const *")
-        public long pNext() { return VkDataGraphPipelineCompilerControlCreateInfoARM.npNext(address()); }
+        public @NativeType("void const *") long pNext() { return VkDataGraphPipelineCompilerControlCreateInfoARM.npNext(address()); }
         /** @return a {@link ByteBuffer} view of the null-terminated string pointed to by the {@code pVendorOptions} field. */
-        @NativeType("char const *")
-        public ByteBuffer pVendorOptions() { return VkDataGraphPipelineCompilerControlCreateInfoARM.npVendorOptions(address()); }
+        public @NativeType("char const *") ByteBuffer pVendorOptions() { return VkDataGraphPipelineCompilerControlCreateInfoARM.npVendorOptions(address()); }
         /** @return the null-terminated string pointed to by the {@code pVendorOptions} field. */
-        @NativeType("char const *")
-        public String pVendorOptionsString() { return VkDataGraphPipelineCompilerControlCreateInfoARM.npVendorOptionsString(address()); }
+        public @NativeType("char const *") String pVendorOptionsString() { return VkDataGraphPipelineCompilerControlCreateInfoARM.npVendorOptionsString(address()); }
 
         /** Sets the specified value to the {@code sType} field. */
         public VkDataGraphPipelineCompilerControlCreateInfoARM.Buffer sType(@NativeType("VkStructureType") int value) { VkDataGraphPipelineCompilerControlCreateInfoARM.nsType(address(), value); return this; }

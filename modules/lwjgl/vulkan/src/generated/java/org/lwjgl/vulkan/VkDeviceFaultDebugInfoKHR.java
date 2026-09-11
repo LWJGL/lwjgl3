@@ -13,7 +13,6 @@ import org.lwjgl.*;
 import org.lwjgl.system.*;
 
 import static org.lwjgl.system.MemoryUtil.*;
-import static org.lwjgl.system.MemoryStack.*;
 
 /**
  * <pre>{@code
@@ -40,7 +39,7 @@ public class VkDeviceFaultDebugInfoKHR extends Struct<VkDeviceFaultDebugInfoKHR>
         PVENDORBINARYDATA;
 
     static {
-        Layout layout = __struct(
+        var layout = __struct(
             __member(4),
             __member(POINTER_SIZE),
             __member(4),
@@ -72,24 +71,21 @@ public class VkDeviceFaultDebugInfoKHR extends Struct<VkDeviceFaultDebugInfoKHR>
      * <p>The created instance holds a strong reference to the container object.</p>
      */
     public VkDeviceFaultDebugInfoKHR(ByteBuffer container) {
-        super(memAddress(container), __checkContainer(container, SIZEOF));
+        __checkContainer(container, SIZEOF);
+        super(memAddress(container), container);
     }
 
     @Override
     public int sizeof() { return SIZEOF; }
 
     /** @return the value of the {@code sType} field. */
-    @NativeType("VkStructureType")
-    public int sType() { return nsType(address()); }
+    public @NativeType("VkStructureType") int sType() { return nsType(address()); }
     /** @return the value of the {@code pNext} field. */
-    @NativeType("void *")
-    public long pNext() { return npNext(address()); }
+    public @NativeType("void *") long pNext() { return npNext(address()); }
     /** @return the value of the {@code vendorBinarySize} field. */
-    @NativeType("uint32_t")
-    public int vendorBinarySize() { return nvendorBinarySize(address()); }
+    public @NativeType("uint32_t") int vendorBinarySize() { return nvendorBinarySize(address()); }
     /** @return a {@link ByteBuffer} view of the data pointed to by the {@code pVendorBinaryData} field. */
-    @NativeType("void *")
-    public @Nullable ByteBuffer pVendorBinaryData() { return npVendorBinaryData(address()); }
+    public @Nullable @NativeType("void *") ByteBuffer pVendorBinaryData() { return npVendorBinaryData(address()); }
 
     /** Sets the specified value to the {@code sType} field. */
     public VkDeviceFaultDebugInfoKHR sType(@NativeType("VkStructureType") int value) { nsType(address(), value); return this; }
@@ -107,7 +103,6 @@ public class VkDeviceFaultDebugInfoKHR extends Struct<VkDeviceFaultDebugInfoKHR>
     ) {
         sType(sType);
         pNext(pNext);
-
         return this;
     }
 
@@ -137,7 +132,7 @@ public class VkDeviceFaultDebugInfoKHR extends Struct<VkDeviceFaultDebugInfoKHR>
 
     /** Returns a new {@code VkDeviceFaultDebugInfoKHR} instance allocated with {@link BufferUtils}. */
     public static VkDeviceFaultDebugInfoKHR create() {
-        ByteBuffer container = BufferUtils.createByteBuffer(SIZEOF);
+        var container = BufferUtils.createByteBuffer(SIZEOF);
         return new VkDeviceFaultDebugInfoKHR(memAddress(container), container);
     }
 
@@ -175,7 +170,7 @@ public class VkDeviceFaultDebugInfoKHR extends Struct<VkDeviceFaultDebugInfoKHR>
      * @param capacity the buffer capacity
      */
     public static VkDeviceFaultDebugInfoKHR.Buffer create(int capacity) {
-        ByteBuffer container = __create(capacity, SIZEOF);
+        var container = __create(capacity, SIZEOF);
         return new Buffer(memAddress(container), container, -1, 0, capacity, capacity);
     }
 
@@ -234,11 +229,11 @@ public class VkDeviceFaultDebugInfoKHR extends Struct<VkDeviceFaultDebugInfoKHR>
 
     // -----------------------------------
 
-    /** Unsafe version of {@link #sType}. */
+    /** Unsafe version of {@link #sType() sType}. */
     public static int nsType(long struct) { return memGetInt(struct + VkDeviceFaultDebugInfoKHR.STYPE); }
-    /** Unsafe version of {@link #pNext}. */
+    /** Unsafe version of {@link #pNext() pNext}. */
     public static long npNext(long struct) { return memGetAddress(struct + VkDeviceFaultDebugInfoKHR.PNEXT); }
-    /** Unsafe version of {@link #vendorBinarySize}. */
+    /** Unsafe version of {@link #vendorBinarySize() vendorBinarySize}. */
     public static int nvendorBinarySize(long struct) { return memGetInt(struct + VkDeviceFaultDebugInfoKHR.VENDORBINARYSIZE); }
     /** Unsafe version of {@link #pVendorBinaryData() pVendorBinaryData}. */
     public static @Nullable ByteBuffer npVendorBinaryData(long struct) { return memByteBufferSafe(memGetAddress(struct + VkDeviceFaultDebugInfoKHR.PVENDORBINARYDATA), nvendorBinarySize(struct)); }
@@ -292,17 +287,13 @@ public class VkDeviceFaultDebugInfoKHR extends Struct<VkDeviceFaultDebugInfoKHR>
         }
 
         /** @return the value of the {@code sType} field. */
-        @NativeType("VkStructureType")
-        public int sType() { return VkDeviceFaultDebugInfoKHR.nsType(address()); }
+        public @NativeType("VkStructureType") int sType() { return VkDeviceFaultDebugInfoKHR.nsType(address()); }
         /** @return the value of the {@code pNext} field. */
-        @NativeType("void *")
-        public long pNext() { return VkDeviceFaultDebugInfoKHR.npNext(address()); }
+        public @NativeType("void *") long pNext() { return VkDeviceFaultDebugInfoKHR.npNext(address()); }
         /** @return the value of the {@code vendorBinarySize} field. */
-        @NativeType("uint32_t")
-        public int vendorBinarySize() { return VkDeviceFaultDebugInfoKHR.nvendorBinarySize(address()); }
+        public @NativeType("uint32_t") int vendorBinarySize() { return VkDeviceFaultDebugInfoKHR.nvendorBinarySize(address()); }
         /** @return a {@link ByteBuffer} view of the data pointed to by the {@code pVendorBinaryData} field. */
-        @NativeType("void *")
-        public @Nullable ByteBuffer pVendorBinaryData() { return VkDeviceFaultDebugInfoKHR.npVendorBinaryData(address()); }
+        public @Nullable @NativeType("void *") ByteBuffer pVendorBinaryData() { return VkDeviceFaultDebugInfoKHR.npVendorBinaryData(address()); }
 
         /** Sets the specified value to the {@code sType} field. */
         public VkDeviceFaultDebugInfoKHR.Buffer sType(@NativeType("VkStructureType") int value) { VkDeviceFaultDebugInfoKHR.nsType(address(), value); return this; }

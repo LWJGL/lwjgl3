@@ -13,7 +13,6 @@ import org.lwjgl.*;
 import org.lwjgl.system.*;
 
 import static org.lwjgl.system.MemoryUtil.*;
-import static org.lwjgl.system.MemoryStack.*;
 
 /**
  * <pre>{@code
@@ -34,7 +33,7 @@ public class VkBindShaderGroupIndirectCommandNV extends Struct<VkBindShaderGroup
         GROUPINDEX;
 
     static {
-        Layout layout = __struct(
+        var layout = __struct(
             __member(4)
         );
 
@@ -60,15 +59,15 @@ public class VkBindShaderGroupIndirectCommandNV extends Struct<VkBindShaderGroup
      * <p>The created instance holds a strong reference to the container object.</p>
      */
     public VkBindShaderGroupIndirectCommandNV(ByteBuffer container) {
-        super(memAddress(container), __checkContainer(container, SIZEOF));
+        __checkContainer(container, SIZEOF);
+        super(memAddress(container), container);
     }
 
     @Override
     public int sizeof() { return SIZEOF; }
 
     /** @return the value of the {@code groupIndex} field. */
-    @NativeType("uint32_t")
-    public int groupIndex() { return ngroupIndex(address()); }
+    public @NativeType("uint32_t") int groupIndex() { return ngroupIndex(address()); }
 
     /** Sets the specified value to the {@code groupIndex} field. */
     public VkBindShaderGroupIndirectCommandNV groupIndex(@NativeType("uint32_t") int value) { ngroupIndex(address(), value); return this; }
@@ -99,7 +98,7 @@ public class VkBindShaderGroupIndirectCommandNV extends Struct<VkBindShaderGroup
 
     /** Returns a new {@code VkBindShaderGroupIndirectCommandNV} instance allocated with {@link BufferUtils}. */
     public static VkBindShaderGroupIndirectCommandNV create() {
-        ByteBuffer container = BufferUtils.createByteBuffer(SIZEOF);
+        var container = BufferUtils.createByteBuffer(SIZEOF);
         return new VkBindShaderGroupIndirectCommandNV(memAddress(container), container);
     }
 
@@ -137,7 +136,7 @@ public class VkBindShaderGroupIndirectCommandNV extends Struct<VkBindShaderGroup
      * @param capacity the buffer capacity
      */
     public static VkBindShaderGroupIndirectCommandNV.Buffer create(int capacity) {
-        ByteBuffer container = __create(capacity, SIZEOF);
+        var container = __create(capacity, SIZEOF);
         return new Buffer(memAddress(container), container, -1, 0, capacity, capacity);
     }
 
@@ -196,7 +195,7 @@ public class VkBindShaderGroupIndirectCommandNV extends Struct<VkBindShaderGroup
 
     // -----------------------------------
 
-    /** Unsafe version of {@link #groupIndex}. */
+    /** Unsafe version of {@link #groupIndex() groupIndex}. */
     public static int ngroupIndex(long struct) { return memGetInt(struct + VkBindShaderGroupIndirectCommandNV.GROUPINDEX); }
 
     /** Unsafe version of {@link #groupIndex(int) groupIndex}. */
@@ -246,8 +245,7 @@ public class VkBindShaderGroupIndirectCommandNV extends Struct<VkBindShaderGroup
         }
 
         /** @return the value of the {@code groupIndex} field. */
-        @NativeType("uint32_t")
-        public int groupIndex() { return VkBindShaderGroupIndirectCommandNV.ngroupIndex(address()); }
+        public @NativeType("uint32_t") int groupIndex() { return VkBindShaderGroupIndirectCommandNV.ngroupIndex(address()); }
 
         /** Sets the specified value to the {@code groupIndex} field. */
         public VkBindShaderGroupIndirectCommandNV.Buffer groupIndex(@NativeType("uint32_t") int value) { VkBindShaderGroupIndirectCommandNV.ngroupIndex(address(), value); return this; }

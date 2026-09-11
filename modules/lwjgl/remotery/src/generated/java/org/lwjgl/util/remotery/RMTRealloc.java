@@ -8,41 +8,31 @@ package org.lwjgl.util.remotery;
 import org.jspecify.annotations.*;
 
 import org.lwjgl.system.*;
+import org.lwjgl.system.ffm.*;
 
 import static org.lwjgl.system.MemoryUtil.*;
+import static org.lwjgl.system.ffm.FFM.*;
 
 /** Callback function: {@link #invoke rmtReallocPtr} */
-public abstract class RMTRealloc extends Callback implements RMTReallocI {
+@FunctionalInterface
+@NativeType("rmtReallocPtr")
+public interface RMTRealloc extends Callback {
 
-    /**
-     * Creates a {@code RMTRealloc} instance from the specified function pointer.
-     *
-     * @return the new {@code RMTRealloc}
-     */
-    public static RMTRealloc create(long functionPointer) { return create(Callback.get(functionPointer), functionPointer); }
+    UpcallBinder<RMTRealloc> $ = ffmUpcall(RMTRealloc.class, Remotery.LazyInit.BINDER_CONFIG);
+
+    @Override
+    default UpcallBinder<RMTRealloc> binder() { return $; }
+
+    /** Creates a {@code RMTRealloc} instance from the specified function pointer. */
+    static RMTRealloc create(long functionPointer) { return $.container(Upcalls.get(functionPointer), functionPointer); }
 
     /** Like {@link #create(long) create}, but returns {@code null} if {@code functionPointer} is {@code NULL}. */
-    public static @Nullable RMTRealloc createSafe(long functionPointer) { return functionPointer == NULL ? null : create(functionPointer); }
+    static @Nullable RMTRealloc createSafe(long functionPointer) { return functionPointer == NULL ? null : create(functionPointer); }
 
-    /** Creates a {@code RMTRealloc} instance that delegates to the specified {@code RMTReallocI} instance. */
-    public static RMTRealloc create(RMTReallocI instance) { return create(instance, instance.address()); }
+    /** Creates a {@code RMTRealloc} instance that delegates to the specified callback. */
+    static RMTRealloc create(RMTRealloc instance) { return $.container(instance, instance.address()); }
 
-    private static RMTRealloc create(RMTReallocI instance, long functionPointer) {
-        return instance instanceof RMTRealloc
-            ? (RMTRealloc)instance
-            : new RMTRealloc(functionPointer) {
-                @Override public long invoke(long mm_context, long ptr, int size) {
-                    return instance.invoke(mm_context, ptr, size);
-                }
-            };
-    }
-
-    protected RMTRealloc() {
-        super(DESCRIPTOR);
-    }
-
-    RMTRealloc(long functionPointer) {
-        super(functionPointer);
-    }
+    /** {@code void * (* rmtReallocPtr) (void * mm_context, void * ptr, rmtU32 size)} */
+    @FFMPointer @NativeType("void *") long invoke(@FFMPointer @NativeType("void *") long mm_context, @FFMPointer @NativeType("void *") long ptr, @NativeType("rmtU32") int size);
 
 }

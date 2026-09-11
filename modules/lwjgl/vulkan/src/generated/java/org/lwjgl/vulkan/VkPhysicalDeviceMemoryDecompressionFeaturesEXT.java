@@ -13,7 +13,6 @@ import org.lwjgl.*;
 import org.lwjgl.system.*;
 
 import static org.lwjgl.system.MemoryUtil.*;
-import static org.lwjgl.system.MemoryStack.*;
 
 /**
  * <pre>{@code
@@ -38,7 +37,7 @@ public class VkPhysicalDeviceMemoryDecompressionFeaturesEXT extends Struct<VkPhy
         MEMORYDECOMPRESSION;
 
     static {
-        Layout layout = __struct(
+        var layout = __struct(
             __member(4),
             __member(POINTER_SIZE),
             __member(4)
@@ -68,21 +67,19 @@ public class VkPhysicalDeviceMemoryDecompressionFeaturesEXT extends Struct<VkPhy
      * <p>The created instance holds a strong reference to the container object.</p>
      */
     public VkPhysicalDeviceMemoryDecompressionFeaturesEXT(ByteBuffer container) {
-        super(memAddress(container), __checkContainer(container, SIZEOF));
+        __checkContainer(container, SIZEOF);
+        super(memAddress(container), container);
     }
 
     @Override
     public int sizeof() { return SIZEOF; }
 
     /** @return the value of the {@code sType} field. */
-    @NativeType("VkStructureType")
-    public int sType() { return nsType(address()); }
+    public @NativeType("VkStructureType") int sType() { return nsType(address()); }
     /** @return the value of the {@code pNext} field. */
-    @NativeType("void *")
-    public long pNext() { return npNext(address()); }
+    public @NativeType("void *") long pNext() { return npNext(address()); }
     /** @return the value of the {@code memoryDecompression} field. */
-    @NativeType("VkBool32")
-    public boolean memoryDecompression() { return nmemoryDecompression(address()) != 0; }
+    public @NativeType("VkBool32") boolean memoryDecompression() { return nmemoryDecompression(address()) != 0; }
 
     /** Sets the specified value to the {@code sType} field. */
     public VkPhysicalDeviceMemoryDecompressionFeaturesEXT sType(@NativeType("VkStructureType") int value) { nsType(address(), value); return this; }
@@ -102,7 +99,6 @@ public class VkPhysicalDeviceMemoryDecompressionFeaturesEXT extends Struct<VkPhy
         sType(sType);
         pNext(pNext);
         memoryDecompression(memoryDecompression);
-
         return this;
     }
 
@@ -132,7 +128,7 @@ public class VkPhysicalDeviceMemoryDecompressionFeaturesEXT extends Struct<VkPhy
 
     /** Returns a new {@code VkPhysicalDeviceMemoryDecompressionFeaturesEXT} instance allocated with {@link BufferUtils}. */
     public static VkPhysicalDeviceMemoryDecompressionFeaturesEXT create() {
-        ByteBuffer container = BufferUtils.createByteBuffer(SIZEOF);
+        var container = BufferUtils.createByteBuffer(SIZEOF);
         return new VkPhysicalDeviceMemoryDecompressionFeaturesEXT(memAddress(container), container);
     }
 
@@ -170,7 +166,7 @@ public class VkPhysicalDeviceMemoryDecompressionFeaturesEXT extends Struct<VkPhy
      * @param capacity the buffer capacity
      */
     public static VkPhysicalDeviceMemoryDecompressionFeaturesEXT.Buffer create(int capacity) {
-        ByteBuffer container = __create(capacity, SIZEOF);
+        var container = __create(capacity, SIZEOF);
         return new Buffer(memAddress(container), container, -1, 0, capacity, capacity);
     }
 
@@ -229,11 +225,11 @@ public class VkPhysicalDeviceMemoryDecompressionFeaturesEXT extends Struct<VkPhy
 
     // -----------------------------------
 
-    /** Unsafe version of {@link #sType}. */
+    /** Unsafe version of {@link #sType() sType}. */
     public static int nsType(long struct) { return memGetInt(struct + VkPhysicalDeviceMemoryDecompressionFeaturesEXT.STYPE); }
-    /** Unsafe version of {@link #pNext}. */
+    /** Unsafe version of {@link #pNext() pNext}. */
     public static long npNext(long struct) { return memGetAddress(struct + VkPhysicalDeviceMemoryDecompressionFeaturesEXT.PNEXT); }
-    /** Unsafe version of {@link #memoryDecompression}. */
+    /** Unsafe version of {@link #memoryDecompression() memoryDecompression}. */
     public static int nmemoryDecompression(long struct) { return memGetInt(struct + VkPhysicalDeviceMemoryDecompressionFeaturesEXT.MEMORYDECOMPRESSION); }
 
     /** Unsafe version of {@link #sType(int) sType}. */
@@ -287,14 +283,11 @@ public class VkPhysicalDeviceMemoryDecompressionFeaturesEXT extends Struct<VkPhy
         }
 
         /** @return the value of the {@code sType} field. */
-        @NativeType("VkStructureType")
-        public int sType() { return VkPhysicalDeviceMemoryDecompressionFeaturesEXT.nsType(address()); }
+        public @NativeType("VkStructureType") int sType() { return VkPhysicalDeviceMemoryDecompressionFeaturesEXT.nsType(address()); }
         /** @return the value of the {@code pNext} field. */
-        @NativeType("void *")
-        public long pNext() { return VkPhysicalDeviceMemoryDecompressionFeaturesEXT.npNext(address()); }
+        public @NativeType("void *") long pNext() { return VkPhysicalDeviceMemoryDecompressionFeaturesEXT.npNext(address()); }
         /** @return the value of the {@code memoryDecompression} field. */
-        @NativeType("VkBool32")
-        public boolean memoryDecompression() { return VkPhysicalDeviceMemoryDecompressionFeaturesEXT.nmemoryDecompression(address()) != 0; }
+        public @NativeType("VkBool32") boolean memoryDecompression() { return VkPhysicalDeviceMemoryDecompressionFeaturesEXT.nmemoryDecompression(address()) != 0; }
 
         /** Sets the specified value to the {@code sType} field. */
         public VkPhysicalDeviceMemoryDecompressionFeaturesEXT.Buffer sType(@NativeType("VkStructureType") int value) { VkPhysicalDeviceMemoryDecompressionFeaturesEXT.nsType(address(), value); return this; }

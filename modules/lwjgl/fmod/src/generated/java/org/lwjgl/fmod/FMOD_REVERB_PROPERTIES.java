@@ -13,7 +13,6 @@ import org.lwjgl.*;
 import org.lwjgl.system.*;
 
 import static org.lwjgl.system.MemoryUtil.*;
-import static org.lwjgl.system.MemoryStack.*;
 
 /**
  * <pre>{@code
@@ -56,7 +55,7 @@ public class FMOD_REVERB_PROPERTIES extends Struct<FMOD_REVERB_PROPERTIES> imple
         WETLEVEL;
 
     static {
-        Layout layout = __struct(
+        var layout = __struct(
             __member(4),
             __member(4),
             __member(4),
@@ -104,7 +103,8 @@ public class FMOD_REVERB_PROPERTIES extends Struct<FMOD_REVERB_PROPERTIES> imple
      * <p>The created instance holds a strong reference to the container object.</p>
      */
     public FMOD_REVERB_PROPERTIES(ByteBuffer container) {
-        super(memAddress(container), __checkContainer(container, SIZEOF));
+        __checkContainer(container, SIZEOF);
+        super(memAddress(container), container);
     }
 
     @Override
@@ -187,7 +187,6 @@ public class FMOD_REVERB_PROPERTIES extends Struct<FMOD_REVERB_PROPERTIES> imple
         HighCut(HighCut);
         EarlyLateMix(EarlyLateMix);
         WetLevel(WetLevel);
-
         return this;
     }
 
@@ -217,7 +216,7 @@ public class FMOD_REVERB_PROPERTIES extends Struct<FMOD_REVERB_PROPERTIES> imple
 
     /** Returns a new {@code FMOD_REVERB_PROPERTIES} instance allocated with {@link BufferUtils}. */
     public static FMOD_REVERB_PROPERTIES create() {
-        ByteBuffer container = BufferUtils.createByteBuffer(SIZEOF);
+        var container = BufferUtils.createByteBuffer(SIZEOF);
         return new FMOD_REVERB_PROPERTIES(memAddress(container), container);
     }
 
@@ -255,7 +254,7 @@ public class FMOD_REVERB_PROPERTIES extends Struct<FMOD_REVERB_PROPERTIES> imple
      * @param capacity the buffer capacity
      */
     public static FMOD_REVERB_PROPERTIES.Buffer create(int capacity) {
-        ByteBuffer container = __create(capacity, SIZEOF);
+        var container = __create(capacity, SIZEOF);
         return new Buffer(memAddress(container), container, -1, 0, capacity, capacity);
     }
 
@@ -314,29 +313,29 @@ public class FMOD_REVERB_PROPERTIES extends Struct<FMOD_REVERB_PROPERTIES> imple
 
     // -----------------------------------
 
-    /** Unsafe version of {@link #DecayTime}. */
+    /** Unsafe version of {@link #DecayTime() DecayTime}. */
     public static float nDecayTime(long struct) { return memGetFloat(struct + FMOD_REVERB_PROPERTIES.DECAYTIME); }
-    /** Unsafe version of {@link #EarlyDelay}. */
+    /** Unsafe version of {@link #EarlyDelay() EarlyDelay}. */
     public static float nEarlyDelay(long struct) { return memGetFloat(struct + FMOD_REVERB_PROPERTIES.EARLYDELAY); }
-    /** Unsafe version of {@link #LateDelay}. */
+    /** Unsafe version of {@link #LateDelay() LateDelay}. */
     public static float nLateDelay(long struct) { return memGetFloat(struct + FMOD_REVERB_PROPERTIES.LATEDELAY); }
-    /** Unsafe version of {@link #HFReference}. */
+    /** Unsafe version of {@link #HFReference() HFReference}. */
     public static float nHFReference(long struct) { return memGetFloat(struct + FMOD_REVERB_PROPERTIES.HFREFERENCE); }
-    /** Unsafe version of {@link #HFDecayRatio}. */
+    /** Unsafe version of {@link #HFDecayRatio() HFDecayRatio}. */
     public static float nHFDecayRatio(long struct) { return memGetFloat(struct + FMOD_REVERB_PROPERTIES.HFDECAYRATIO); }
-    /** Unsafe version of {@link #Diffusion}. */
+    /** Unsafe version of {@link #Diffusion() Diffusion}. */
     public static float nDiffusion(long struct) { return memGetFloat(struct + FMOD_REVERB_PROPERTIES.DIFFUSION); }
-    /** Unsafe version of {@link #Density}. */
+    /** Unsafe version of {@link #Density() Density}. */
     public static float nDensity(long struct) { return memGetFloat(struct + FMOD_REVERB_PROPERTIES.DENSITY); }
-    /** Unsafe version of {@link #LowShelfFrequency}. */
+    /** Unsafe version of {@link #LowShelfFrequency() LowShelfFrequency}. */
     public static float nLowShelfFrequency(long struct) { return memGetFloat(struct + FMOD_REVERB_PROPERTIES.LOWSHELFFREQUENCY); }
-    /** Unsafe version of {@link #LowShelfGain}. */
+    /** Unsafe version of {@link #LowShelfGain() LowShelfGain}. */
     public static float nLowShelfGain(long struct) { return memGetFloat(struct + FMOD_REVERB_PROPERTIES.LOWSHELFGAIN); }
-    /** Unsafe version of {@link #HighCut}. */
+    /** Unsafe version of {@link #HighCut() HighCut}. */
     public static float nHighCut(long struct) { return memGetFloat(struct + FMOD_REVERB_PROPERTIES.HIGHCUT); }
-    /** Unsafe version of {@link #EarlyLateMix}. */
+    /** Unsafe version of {@link #EarlyLateMix() EarlyLateMix}. */
     public static float nEarlyLateMix(long struct) { return memGetFloat(struct + FMOD_REVERB_PROPERTIES.EARLYLATEMIX); }
-    /** Unsafe version of {@link #WetLevel}. */
+    /** Unsafe version of {@link #WetLevel() WetLevel}. */
     public static float nWetLevel(long struct) { return memGetFloat(struct + FMOD_REVERB_PROPERTIES.WETLEVEL); }
 
     /** Unsafe version of {@link #DecayTime(float) DecayTime}. */

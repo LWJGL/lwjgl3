@@ -11,17 +11,18 @@ import java.nio.*;
 
 import org.lwjgl.*;
 import org.lwjgl.system.*;
+import org.lwjgl.system.Struct;
+import org.lwjgl.system.ffm.*;
 
-import static org.lwjgl.system.Checks.*;
 import static org.lwjgl.system.MemoryUtil.*;
-import static org.lwjgl.system.MemoryStack.*;
+import static org.lwjgl.system.ffm.FFM.*;
 
 /**
  * <pre><code>
  * struct LZ4F_CustomMem {
- *     {@link LZ4FAllocFunctionI LZ4F_AllocFunction} customAlloc;
- *     {@link LZ4FCallocFunctionI LZ4F_CallocFunction} customCalloc;
- *     {@link LZ4FFreeFunctionI LZ4F_FreeFunction} customFree;
+ *     {@link LZ4FAllocFunction LZ4F_AllocFunction} customAlloc;
+ *     {@link LZ4FCallocFunction LZ4F_CallocFunction} customCalloc;
+ *     {@link LZ4FFreeFunction LZ4F_FreeFunction} customFree;
  *     void * opaqueState;
  * }</code></pre>
  */
@@ -42,11 +43,11 @@ public class LZ4FCustomMem extends Struct<LZ4FCustomMem> implements NativeResour
         OPAQUESTATE;
 
     static {
-        java.util.Objects.requireNonNull(LZ4FAllocFunctionI.DESCRIPTOR);
-        java.util.Objects.requireNonNull(LZ4FCallocFunctionI.DESCRIPTOR);
-        java.util.Objects.requireNonNull(LZ4FFreeFunctionI.DESCRIPTOR);
+        java.util.Objects.requireNonNull(LZ4FAllocFunction.$);
+        java.util.Objects.requireNonNull(LZ4FCallocFunction.$);
+        java.util.Objects.requireNonNull(LZ4FFreeFunction.$);
 
-        Layout layout = __struct(
+        var layout = __struct(
             __member(POINTER_SIZE),
             __member(POINTER_SIZE),
             __member(POINTER_SIZE),
@@ -61,6 +62,17 @@ public class LZ4FCustomMem extends Struct<LZ4FCustomMem> implements NativeResour
         CUSTOMFREE = layout.offsetof(2);
         OPAQUESTATE = layout.offsetof(3);
     }
+
+    /** Native layout model for by-value calls. */
+    public interface FFM {}
+
+    /** The FFM binder for this struct. */
+    public static final StructBinder<FFM> $ = ffmStruct(FFM.class, LZ4.LazyInit.BINDER_CONFIG)
+        .m("customAlloc", opaque.p())
+        .m("customCalloc", opaque.p())
+        .m("customFree", opaque.p())
+        .m("opaqueState", opaque.p())
+        .build();
 
     protected LZ4FCustomMem(long address, @Nullable ByteBuffer container) {
         super(address, container);
@@ -78,46 +90,42 @@ public class LZ4FCustomMem extends Struct<LZ4FCustomMem> implements NativeResour
      * <p>The created instance holds a strong reference to the container object.</p>
      */
     public LZ4FCustomMem(ByteBuffer container) {
-        super(memAddress(container), __checkContainer(container, SIZEOF));
+        __checkContainer(container, SIZEOF);
+        super(memAddress(container), container);
     }
 
     @Override
     public int sizeof() { return SIZEOF; }
 
     /** @return the value of the {@code customAlloc} field. */
-    @NativeType("LZ4F_AllocFunction")
-    public LZ4FAllocFunction customAlloc() { return ncustomAlloc(address()); }
+    public @Nullable @NativeType("LZ4F_AllocFunction") LZ4FAllocFunction customAlloc() { return ncustomAlloc(address()); }
     /** @return the value of the {@code customCalloc} field. */
-    @NativeType("LZ4F_CallocFunction")
-    public @Nullable LZ4FCallocFunction customCalloc() { return ncustomCalloc(address()); }
+    public @Nullable @NativeType("LZ4F_CallocFunction") LZ4FCallocFunction customCalloc() { return ncustomCalloc(address()); }
     /** @return the value of the {@code customFree} field. */
-    @NativeType("LZ4F_FreeFunction")
-    public LZ4FFreeFunction customFree() { return ncustomFree(address()); }
+    public @Nullable @NativeType("LZ4F_FreeFunction") LZ4FFreeFunction customFree() { return ncustomFree(address()); }
     /** @return the value of the {@code opaqueState} field. */
-    @NativeType("void *")
-    public long opaqueState() { return nopaqueState(address()); }
+    public @NativeType("void *") long opaqueState() { return nopaqueState(address()); }
 
     /** Sets the specified value to the {@code customAlloc} field. */
-    public LZ4FCustomMem customAlloc(@NativeType("LZ4F_AllocFunction") LZ4FAllocFunctionI value) { ncustomAlloc(address(), value); return this; }
+    public LZ4FCustomMem customAlloc(@Nullable @NativeType("LZ4F_AllocFunction") LZ4FAllocFunction value) { ncustomAlloc(address(), value); return this; }
     /** Sets the specified value to the {@code customCalloc} field. */
-    public LZ4FCustomMem customCalloc(@Nullable @NativeType("LZ4F_CallocFunction") LZ4FCallocFunctionI value) { ncustomCalloc(address(), value); return this; }
+    public LZ4FCustomMem customCalloc(@Nullable @NativeType("LZ4F_CallocFunction") LZ4FCallocFunction value) { ncustomCalloc(address(), value); return this; }
     /** Sets the specified value to the {@code customFree} field. */
-    public LZ4FCustomMem customFree(@NativeType("LZ4F_FreeFunction") LZ4FFreeFunctionI value) { ncustomFree(address(), value); return this; }
+    public LZ4FCustomMem customFree(@Nullable @NativeType("LZ4F_FreeFunction") LZ4FFreeFunction value) { ncustomFree(address(), value); return this; }
     /** Sets the specified value to the {@code opaqueState} field. */
     public LZ4FCustomMem opaqueState(@NativeType("void *") long value) { nopaqueState(address(), value); return this; }
 
     /** Initializes this struct with the specified values. */
     public LZ4FCustomMem set(
-        LZ4FAllocFunctionI customAlloc,
-        LZ4FCallocFunctionI customCalloc,
-        LZ4FFreeFunctionI customFree,
+        @Nullable LZ4FAllocFunction customAlloc,
+        @Nullable LZ4FCallocFunction customCalloc,
+        @Nullable LZ4FFreeFunction customFree,
         long opaqueState
     ) {
         customAlloc(customAlloc);
         customCalloc(customCalloc);
         customFree(customFree);
         opaqueState(opaqueState);
-
         return this;
     }
 
@@ -147,7 +155,7 @@ public class LZ4FCustomMem extends Struct<LZ4FCustomMem> implements NativeResour
 
     /** Returns a new {@code LZ4FCustomMem} instance allocated with {@link BufferUtils}. */
     public static LZ4FCustomMem create() {
-        ByteBuffer container = BufferUtils.createByteBuffer(SIZEOF);
+        var container = BufferUtils.createByteBuffer(SIZEOF);
         return new LZ4FCustomMem(memAddress(container), container);
     }
 
@@ -185,7 +193,7 @@ public class LZ4FCustomMem extends Struct<LZ4FCustomMem> implements NativeResour
      * @param capacity the buffer capacity
      */
     public static LZ4FCustomMem.Buffer create(int capacity) {
-        ByteBuffer container = __create(capacity, SIZEOF);
+        var container = __create(capacity, SIZEOF);
         return new Buffer(memAddress(container), container, -1, 0, capacity, capacity);
     }
 
@@ -244,34 +252,23 @@ public class LZ4FCustomMem extends Struct<LZ4FCustomMem> implements NativeResour
 
     // -----------------------------------
 
-    /** Unsafe version of {@link #customAlloc}. */
-    public static LZ4FAllocFunction ncustomAlloc(long struct) { return LZ4FAllocFunction.create(memGetAddress(struct + LZ4FCustomMem.CUSTOMALLOC)); }
-    /** Unsafe version of {@link #customCalloc}. */
+    /** Unsafe version of {@link #customAlloc() customAlloc}. */
+    public static @Nullable LZ4FAllocFunction ncustomAlloc(long struct) { return LZ4FAllocFunction.createSafe(memGetAddress(struct + LZ4FCustomMem.CUSTOMALLOC)); }
+    /** Unsafe version of {@link #customCalloc() customCalloc}. */
     public static @Nullable LZ4FCallocFunction ncustomCalloc(long struct) { return LZ4FCallocFunction.createSafe(memGetAddress(struct + LZ4FCustomMem.CUSTOMCALLOC)); }
-    /** Unsafe version of {@link #customFree}. */
-    public static LZ4FFreeFunction ncustomFree(long struct) { return LZ4FFreeFunction.create(memGetAddress(struct + LZ4FCustomMem.CUSTOMFREE)); }
-    /** Unsafe version of {@link #opaqueState}. */
+    /** Unsafe version of {@link #customFree() customFree}. */
+    public static @Nullable LZ4FFreeFunction ncustomFree(long struct) { return LZ4FFreeFunction.createSafe(memGetAddress(struct + LZ4FCustomMem.CUSTOMFREE)); }
+    /** Unsafe version of {@link #opaqueState() opaqueState}. */
     public static long nopaqueState(long struct) { return memGetAddress(struct + LZ4FCustomMem.OPAQUESTATE); }
 
-    /** Unsafe version of {@link #customAlloc(LZ4FAllocFunctionI) customAlloc}. */
-    public static void ncustomAlloc(long struct, LZ4FAllocFunctionI value) { memPutAddress(struct + LZ4FCustomMem.CUSTOMALLOC, value.address()); }
-    /** Unsafe version of {@link #customCalloc(LZ4FCallocFunctionI) customCalloc}. */
-    public static void ncustomCalloc(long struct, @Nullable LZ4FCallocFunctionI value) { memPutAddress(struct + LZ4FCustomMem.CUSTOMCALLOC, memAddressSafe(value)); }
-    /** Unsafe version of {@link #customFree(LZ4FFreeFunctionI) customFree}. */
-    public static void ncustomFree(long struct, LZ4FFreeFunctionI value) { memPutAddress(struct + LZ4FCustomMem.CUSTOMFREE, value.address()); }
+    /** Unsafe version of {@link #customAlloc(LZ4FAllocFunction) customAlloc}. */
+    public static void ncustomAlloc(long struct, @Nullable LZ4FAllocFunction value) { memPutAddress(struct + LZ4FCustomMem.CUSTOMALLOC, memAddressSafe(value)); }
+    /** Unsafe version of {@link #customCalloc(LZ4FCallocFunction) customCalloc}. */
+    public static void ncustomCalloc(long struct, @Nullable LZ4FCallocFunction value) { memPutAddress(struct + LZ4FCustomMem.CUSTOMCALLOC, memAddressSafe(value)); }
+    /** Unsafe version of {@link #customFree(LZ4FFreeFunction) customFree}. */
+    public static void ncustomFree(long struct, @Nullable LZ4FFreeFunction value) { memPutAddress(struct + LZ4FCustomMem.CUSTOMFREE, memAddressSafe(value)); }
     /** Unsafe version of {@link #opaqueState(long) opaqueState}. */
-    public static void nopaqueState(long struct, long value) { memPutAddress(struct + LZ4FCustomMem.OPAQUESTATE, check(value)); }
-
-    /**
-     * Validates pointer members that should not be {@code NULL}.
-     *
-     * @param struct the struct to validate
-     */
-    public static void validate(long struct) {
-        check(memGetAddress(struct + LZ4FCustomMem.CUSTOMALLOC));
-        check(memGetAddress(struct + LZ4FCustomMem.CUSTOMFREE));
-        check(memGetAddress(struct + LZ4FCustomMem.OPAQUESTATE));
-    }
+    public static void nopaqueState(long struct, long value) { memPutAddress(struct + LZ4FCustomMem.OPAQUESTATE, value); }
 
     // -----------------------------------
 
@@ -317,24 +314,20 @@ public class LZ4FCustomMem extends Struct<LZ4FCustomMem> implements NativeResour
         }
 
         /** @return the value of the {@code customAlloc} field. */
-        @NativeType("LZ4F_AllocFunction")
-        public LZ4FAllocFunction customAlloc() { return LZ4FCustomMem.ncustomAlloc(address()); }
+        public @Nullable @NativeType("LZ4F_AllocFunction") LZ4FAllocFunction customAlloc() { return LZ4FCustomMem.ncustomAlloc(address()); }
         /** @return the value of the {@code customCalloc} field. */
-        @NativeType("LZ4F_CallocFunction")
-        public @Nullable LZ4FCallocFunction customCalloc() { return LZ4FCustomMem.ncustomCalloc(address()); }
+        public @Nullable @NativeType("LZ4F_CallocFunction") LZ4FCallocFunction customCalloc() { return LZ4FCustomMem.ncustomCalloc(address()); }
         /** @return the value of the {@code customFree} field. */
-        @NativeType("LZ4F_FreeFunction")
-        public LZ4FFreeFunction customFree() { return LZ4FCustomMem.ncustomFree(address()); }
+        public @Nullable @NativeType("LZ4F_FreeFunction") LZ4FFreeFunction customFree() { return LZ4FCustomMem.ncustomFree(address()); }
         /** @return the value of the {@code opaqueState} field. */
-        @NativeType("void *")
-        public long opaqueState() { return LZ4FCustomMem.nopaqueState(address()); }
+        public @NativeType("void *") long opaqueState() { return LZ4FCustomMem.nopaqueState(address()); }
 
         /** Sets the specified value to the {@code customAlloc} field. */
-        public LZ4FCustomMem.Buffer customAlloc(@NativeType("LZ4F_AllocFunction") LZ4FAllocFunctionI value) { LZ4FCustomMem.ncustomAlloc(address(), value); return this; }
+        public LZ4FCustomMem.Buffer customAlloc(@Nullable @NativeType("LZ4F_AllocFunction") LZ4FAllocFunction value) { LZ4FCustomMem.ncustomAlloc(address(), value); return this; }
         /** Sets the specified value to the {@code customCalloc} field. */
-        public LZ4FCustomMem.Buffer customCalloc(@Nullable @NativeType("LZ4F_CallocFunction") LZ4FCallocFunctionI value) { LZ4FCustomMem.ncustomCalloc(address(), value); return this; }
+        public LZ4FCustomMem.Buffer customCalloc(@Nullable @NativeType("LZ4F_CallocFunction") LZ4FCallocFunction value) { LZ4FCustomMem.ncustomCalloc(address(), value); return this; }
         /** Sets the specified value to the {@code customFree} field. */
-        public LZ4FCustomMem.Buffer customFree(@NativeType("LZ4F_FreeFunction") LZ4FFreeFunctionI value) { LZ4FCustomMem.ncustomFree(address(), value); return this; }
+        public LZ4FCustomMem.Buffer customFree(@Nullable @NativeType("LZ4F_FreeFunction") LZ4FFreeFunction value) { LZ4FCustomMem.ncustomFree(address(), value); return this; }
         /** Sets the specified value to the {@code opaqueState} field. */
         public LZ4FCustomMem.Buffer opaqueState(@NativeType("void *") long value) { LZ4FCustomMem.nopaqueState(address(), value); return this; }
 

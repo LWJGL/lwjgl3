@@ -14,8 +14,6 @@ import org.lwjgl.system.*;
 
 import static org.lwjgl.system.Checks.*;
 import static org.lwjgl.system.MemoryUtil.*;
-import static org.lwjgl.system.MemoryStack.*;
-
 import static org.lwjgl.vulkan.video.STDVulkanVideoCodecAV1.*;
 
 /**
@@ -39,7 +37,7 @@ public class StdVideoAV1LoopRestoration extends Struct<StdVideoAV1LoopRestoratio
         LOOPRESTORATIONSIZE;
 
     static {
-        Layout layout = __struct(
+        var layout = __struct(
             __array(4, STD_VIDEO_AV1_MAX_NUM_PLANES),
             __array(2, STD_VIDEO_AV1_MAX_NUM_PLANES)
         );
@@ -67,24 +65,21 @@ public class StdVideoAV1LoopRestoration extends Struct<StdVideoAV1LoopRestoratio
      * <p>The created instance holds a strong reference to the container object.</p>
      */
     public StdVideoAV1LoopRestoration(ByteBuffer container) {
-        super(memAddress(container), __checkContainer(container, SIZEOF));
+        __checkContainer(container, SIZEOF);
+        super(memAddress(container), container);
     }
 
     @Override
     public int sizeof() { return SIZEOF; }
 
     /** @return a {@link IntBuffer} view of the {@code FrameRestorationType} field. */
-    @NativeType("StdVideoAV1FrameRestorationType[STD_VIDEO_AV1_MAX_NUM_PLANES]")
-    public IntBuffer FrameRestorationType() { return nFrameRestorationType(address()); }
+    public @NativeType("StdVideoAV1FrameRestorationType[STD_VIDEO_AV1_MAX_NUM_PLANES]") IntBuffer FrameRestorationType() { return nFrameRestorationType(address()); }
     /** @return the value at the specified index of the {@code FrameRestorationType} field. */
-    @NativeType("StdVideoAV1FrameRestorationType")
-    public int FrameRestorationType(int index) { return nFrameRestorationType(address(), index); }
+    public @NativeType("StdVideoAV1FrameRestorationType") int FrameRestorationType(int index) { return nFrameRestorationType(address(), index); }
     /** @return a {@link ShortBuffer} view of the {@code LoopRestorationSize} field. */
-    @NativeType("uint16_t[STD_VIDEO_AV1_MAX_NUM_PLANES]")
-    public ShortBuffer LoopRestorationSize() { return nLoopRestorationSize(address()); }
+    public @NativeType("uint16_t[STD_VIDEO_AV1_MAX_NUM_PLANES]") ShortBuffer LoopRestorationSize() { return nLoopRestorationSize(address()); }
     /** @return the value at the specified index of the {@code LoopRestorationSize} field. */
-    @NativeType("uint16_t")
-    public short LoopRestorationSize(int index) { return nLoopRestorationSize(address(), index); }
+    public @NativeType("uint16_t") short LoopRestorationSize(int index) { return nLoopRestorationSize(address(), index); }
 
     /** Copies the specified {@link IntBuffer} to the {@code FrameRestorationType} field. */
     public StdVideoAV1LoopRestoration FrameRestorationType(@NativeType("StdVideoAV1FrameRestorationType[STD_VIDEO_AV1_MAX_NUM_PLANES]") IntBuffer value) { nFrameRestorationType(address(), value); return this; }
@@ -102,7 +97,6 @@ public class StdVideoAV1LoopRestoration extends Struct<StdVideoAV1LoopRestoratio
     ) {
         FrameRestorationType(FrameRestorationType);
         LoopRestorationSize(LoopRestorationSize);
-
         return this;
     }
 
@@ -132,7 +126,7 @@ public class StdVideoAV1LoopRestoration extends Struct<StdVideoAV1LoopRestoratio
 
     /** Returns a new {@code StdVideoAV1LoopRestoration} instance allocated with {@link BufferUtils}. */
     public static StdVideoAV1LoopRestoration create() {
-        ByteBuffer container = BufferUtils.createByteBuffer(SIZEOF);
+        var container = BufferUtils.createByteBuffer(SIZEOF);
         return new StdVideoAV1LoopRestoration(memAddress(container), container);
     }
 
@@ -170,7 +164,7 @@ public class StdVideoAV1LoopRestoration extends Struct<StdVideoAV1LoopRestoratio
      * @param capacity the buffer capacity
      */
     public static StdVideoAV1LoopRestoration.Buffer create(int capacity) {
-        ByteBuffer container = __create(capacity, SIZEOF);
+        var container = __create(capacity, SIZEOF);
         return new Buffer(memAddress(container), container, -1, 0, capacity, capacity);
     }
 
@@ -229,37 +223,33 @@ public class StdVideoAV1LoopRestoration extends Struct<StdVideoAV1LoopRestoratio
 
     // -----------------------------------
 
-    /** Unsafe version of {@link #FrameRestorationType}. */
+    /** Unsafe version of {@link #FrameRestorationType() FrameRestorationType}. */
     public static IntBuffer nFrameRestorationType(long struct) { return memIntBuffer(struct + StdVideoAV1LoopRestoration.FRAMERESTORATIONTYPE, STD_VIDEO_AV1_MAX_NUM_PLANES); }
     /** Unsafe version of {@link #FrameRestorationType(int) FrameRestorationType}. */
-    public static int nFrameRestorationType(long struct, int index) {
-        return memGetInt(struct + StdVideoAV1LoopRestoration.FRAMERESTORATIONTYPE + check(index, STD_VIDEO_AV1_MAX_NUM_PLANES) * 4);
-    }
-    /** Unsafe version of {@link #LoopRestorationSize}. */
+    public static int nFrameRestorationType(long struct, int index) { return memGetInt(struct + StdVideoAV1LoopRestoration.FRAMERESTORATIONTYPE + check(index, STD_VIDEO_AV1_MAX_NUM_PLANES) * 4); }
+    /** Unsafe version of {@link #LoopRestorationSize() LoopRestorationSize}. */
     public static ShortBuffer nLoopRestorationSize(long struct) { return memShortBuffer(struct + StdVideoAV1LoopRestoration.LOOPRESTORATIONSIZE, STD_VIDEO_AV1_MAX_NUM_PLANES); }
     /** Unsafe version of {@link #LoopRestorationSize(int) LoopRestorationSize}. */
-    public static short nLoopRestorationSize(long struct, int index) {
-        return memGetShort(struct + StdVideoAV1LoopRestoration.LOOPRESTORATIONSIZE + check(index, STD_VIDEO_AV1_MAX_NUM_PLANES) * 2);
-    }
+    public static short nLoopRestorationSize(long struct, int index) { return memGetShort(struct + StdVideoAV1LoopRestoration.LOOPRESTORATIONSIZE + check(index, STD_VIDEO_AV1_MAX_NUM_PLANES) * 2); }
 
     /** Unsafe version of {@link #FrameRestorationType(IntBuffer) FrameRestorationType}. */
     public static void nFrameRestorationType(long struct, IntBuffer value) {
-        if (CHECKS) { checkGT(value, STD_VIDEO_AV1_MAX_NUM_PLANES); }
+        if (CHECKS) {
+            checkGT(value, STD_VIDEO_AV1_MAX_NUM_PLANES);
+        }
         memCopy(memAddress(value), struct + StdVideoAV1LoopRestoration.FRAMERESTORATIONTYPE, value.remaining() * 4);
     }
     /** Unsafe version of {@link #FrameRestorationType(int, int) FrameRestorationType}. */
-    public static void nFrameRestorationType(long struct, int index, int value) {
-        memPutInt(struct + StdVideoAV1LoopRestoration.FRAMERESTORATIONTYPE + check(index, STD_VIDEO_AV1_MAX_NUM_PLANES) * 4, value);
-    }
+    public static void nFrameRestorationType(long struct, int index, int value) { memPutInt(struct + StdVideoAV1LoopRestoration.FRAMERESTORATIONTYPE + check(index, STD_VIDEO_AV1_MAX_NUM_PLANES) * 4, value); }
     /** Unsafe version of {@link #LoopRestorationSize(ShortBuffer) LoopRestorationSize}. */
     public static void nLoopRestorationSize(long struct, ShortBuffer value) {
-        if (CHECKS) { checkGT(value, STD_VIDEO_AV1_MAX_NUM_PLANES); }
+        if (CHECKS) {
+            checkGT(value, STD_VIDEO_AV1_MAX_NUM_PLANES);
+        }
         memCopy(memAddress(value), struct + StdVideoAV1LoopRestoration.LOOPRESTORATIONSIZE, value.remaining() * 2);
     }
     /** Unsafe version of {@link #LoopRestorationSize(int, short) LoopRestorationSize}. */
-    public static void nLoopRestorationSize(long struct, int index, short value) {
-        memPutShort(struct + StdVideoAV1LoopRestoration.LOOPRESTORATIONSIZE + check(index, STD_VIDEO_AV1_MAX_NUM_PLANES) * 2, value);
-    }
+    public static void nLoopRestorationSize(long struct, int index, short value) { memPutShort(struct + StdVideoAV1LoopRestoration.LOOPRESTORATIONSIZE + check(index, STD_VIDEO_AV1_MAX_NUM_PLANES) * 2, value); }
 
     // -----------------------------------
 
@@ -305,17 +295,13 @@ public class StdVideoAV1LoopRestoration extends Struct<StdVideoAV1LoopRestoratio
         }
 
         /** @return a {@link IntBuffer} view of the {@code FrameRestorationType} field. */
-        @NativeType("StdVideoAV1FrameRestorationType[STD_VIDEO_AV1_MAX_NUM_PLANES]")
-        public IntBuffer FrameRestorationType() { return StdVideoAV1LoopRestoration.nFrameRestorationType(address()); }
+        public @NativeType("StdVideoAV1FrameRestorationType[STD_VIDEO_AV1_MAX_NUM_PLANES]") IntBuffer FrameRestorationType() { return StdVideoAV1LoopRestoration.nFrameRestorationType(address()); }
         /** @return the value at the specified index of the {@code FrameRestorationType} field. */
-        @NativeType("StdVideoAV1FrameRestorationType")
-        public int FrameRestorationType(int index) { return StdVideoAV1LoopRestoration.nFrameRestorationType(address(), index); }
+        public @NativeType("StdVideoAV1FrameRestorationType") int FrameRestorationType(int index) { return StdVideoAV1LoopRestoration.nFrameRestorationType(address(), index); }
         /** @return a {@link ShortBuffer} view of the {@code LoopRestorationSize} field. */
-        @NativeType("uint16_t[STD_VIDEO_AV1_MAX_NUM_PLANES]")
-        public ShortBuffer LoopRestorationSize() { return StdVideoAV1LoopRestoration.nLoopRestorationSize(address()); }
+        public @NativeType("uint16_t[STD_VIDEO_AV1_MAX_NUM_PLANES]") ShortBuffer LoopRestorationSize() { return StdVideoAV1LoopRestoration.nLoopRestorationSize(address()); }
         /** @return the value at the specified index of the {@code LoopRestorationSize} field. */
-        @NativeType("uint16_t")
-        public short LoopRestorationSize(int index) { return StdVideoAV1LoopRestoration.nLoopRestorationSize(address(), index); }
+        public @NativeType("uint16_t") short LoopRestorationSize(int index) { return StdVideoAV1LoopRestoration.nLoopRestorationSize(address(), index); }
 
         /** Copies the specified {@link IntBuffer} to the {@code FrameRestorationType} field. */
         public StdVideoAV1LoopRestoration.Buffer FrameRestorationType(@NativeType("StdVideoAV1FrameRestorationType[STD_VIDEO_AV1_MAX_NUM_PLANES]") IntBuffer value) { StdVideoAV1LoopRestoration.nFrameRestorationType(address(), value); return this; }

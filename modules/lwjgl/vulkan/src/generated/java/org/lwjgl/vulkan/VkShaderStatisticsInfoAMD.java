@@ -47,7 +47,7 @@ public class VkShaderStatisticsInfoAMD extends Struct<VkShaderStatisticsInfoAMD>
     static {
         VkShaderResourceUsageAMD.createSafe(NULL);
 
-        Layout layout = __struct(
+        var layout = __struct(
             __member(4),
             __member(VkShaderResourceUsageAMD.SIZEOF, VkShaderResourceUsageAMD.ALIGNOF),
             __member(4),
@@ -85,35 +85,29 @@ public class VkShaderStatisticsInfoAMD extends Struct<VkShaderStatisticsInfoAMD>
      * <p>The created instance holds a strong reference to the container object.</p>
      */
     public VkShaderStatisticsInfoAMD(ByteBuffer container) {
-        super(memAddress(container), __checkContainer(container, SIZEOF));
+        __checkContainer(container, SIZEOF);
+        super(memAddress(container), container);
     }
 
     @Override
     public int sizeof() { return SIZEOF; }
 
     /** @return the value of the {@code shaderStageMask} field. */
-    @NativeType("VkShaderStageFlags")
-    public int shaderStageMask() { return nshaderStageMask(address()); }
+    public @NativeType("VkShaderStageFlags") int shaderStageMask() { return nshaderStageMask(address()); }
     /** @return a {@link VkShaderResourceUsageAMD} view of the {@code resourceUsage} field. */
     public VkShaderResourceUsageAMD resourceUsage() { return nresourceUsage(address()); }
     /** @return the value of the {@code numPhysicalVgprs} field. */
-    @NativeType("uint32_t")
-    public int numPhysicalVgprs() { return nnumPhysicalVgprs(address()); }
+    public @NativeType("uint32_t") int numPhysicalVgprs() { return nnumPhysicalVgprs(address()); }
     /** @return the value of the {@code numPhysicalSgprs} field. */
-    @NativeType("uint32_t")
-    public int numPhysicalSgprs() { return nnumPhysicalSgprs(address()); }
+    public @NativeType("uint32_t") int numPhysicalSgprs() { return nnumPhysicalSgprs(address()); }
     /** @return the value of the {@code numAvailableVgprs} field. */
-    @NativeType("uint32_t")
-    public int numAvailableVgprs() { return nnumAvailableVgprs(address()); }
+    public @NativeType("uint32_t") int numAvailableVgprs() { return nnumAvailableVgprs(address()); }
     /** @return the value of the {@code numAvailableSgprs} field. */
-    @NativeType("uint32_t")
-    public int numAvailableSgprs() { return nnumAvailableSgprs(address()); }
+    public @NativeType("uint32_t") int numAvailableSgprs() { return nnumAvailableSgprs(address()); }
     /** @return a {@link IntBuffer} view of the {@code computeWorkGroupSize} field. */
-    @NativeType("uint32_t[3]")
-    public IntBuffer computeWorkGroupSize() { return ncomputeWorkGroupSize(address()); }
+    public @NativeType("uint32_t[3]") IntBuffer computeWorkGroupSize() { return ncomputeWorkGroupSize(address()); }
     /** @return the value at the specified index of the {@code computeWorkGroupSize} field. */
-    @NativeType("uint32_t")
-    public int computeWorkGroupSize(int index) { return ncomputeWorkGroupSize(address(), index); }
+    public @NativeType("uint32_t") int computeWorkGroupSize(int index) { return ncomputeWorkGroupSize(address(), index); }
 
     // -----------------------------------
 
@@ -144,24 +138,22 @@ public class VkShaderStatisticsInfoAMD extends Struct<VkShaderStatisticsInfoAMD>
 
     // -----------------------------------
 
-    /** Unsafe version of {@link #shaderStageMask}. */
+    /** Unsafe version of {@link #shaderStageMask() shaderStageMask}. */
     public static int nshaderStageMask(long struct) { return memGetInt(struct + VkShaderStatisticsInfoAMD.SHADERSTAGEMASK); }
-    /** Unsafe version of {@link #resourceUsage}. */
+    /** Unsafe version of {@link #resourceUsage() resourceUsage}. */
     public static VkShaderResourceUsageAMD nresourceUsage(long struct) { return VkShaderResourceUsageAMD.create(struct + VkShaderStatisticsInfoAMD.RESOURCEUSAGE); }
-    /** Unsafe version of {@link #numPhysicalVgprs}. */
+    /** Unsafe version of {@link #numPhysicalVgprs() numPhysicalVgprs}. */
     public static int nnumPhysicalVgprs(long struct) { return memGetInt(struct + VkShaderStatisticsInfoAMD.NUMPHYSICALVGPRS); }
-    /** Unsafe version of {@link #numPhysicalSgprs}. */
+    /** Unsafe version of {@link #numPhysicalSgprs() numPhysicalSgprs}. */
     public static int nnumPhysicalSgprs(long struct) { return memGetInt(struct + VkShaderStatisticsInfoAMD.NUMPHYSICALSGPRS); }
-    /** Unsafe version of {@link #numAvailableVgprs}. */
+    /** Unsafe version of {@link #numAvailableVgprs() numAvailableVgprs}. */
     public static int nnumAvailableVgprs(long struct) { return memGetInt(struct + VkShaderStatisticsInfoAMD.NUMAVAILABLEVGPRS); }
-    /** Unsafe version of {@link #numAvailableSgprs}. */
+    /** Unsafe version of {@link #numAvailableSgprs() numAvailableSgprs}. */
     public static int nnumAvailableSgprs(long struct) { return memGetInt(struct + VkShaderStatisticsInfoAMD.NUMAVAILABLESGPRS); }
-    /** Unsafe version of {@link #computeWorkGroupSize}. */
+    /** Unsafe version of {@link #computeWorkGroupSize() computeWorkGroupSize}. */
     public static IntBuffer ncomputeWorkGroupSize(long struct) { return memIntBuffer(struct + VkShaderStatisticsInfoAMD.COMPUTEWORKGROUPSIZE, 3); }
     /** Unsafe version of {@link #computeWorkGroupSize(int) computeWorkGroupSize}. */
-    public static int ncomputeWorkGroupSize(long struct, int index) {
-        return memGetInt(struct + VkShaderStatisticsInfoAMD.COMPUTEWORKGROUPSIZE + check(index, 3) * 4);
-    }
+    public static int ncomputeWorkGroupSize(long struct, int index) { return memGetInt(struct + VkShaderStatisticsInfoAMD.COMPUTEWORKGROUPSIZE + check(index, 3) * 4); }
 
     // -----------------------------------
 
@@ -207,28 +199,21 @@ public class VkShaderStatisticsInfoAMD extends Struct<VkShaderStatisticsInfoAMD>
         }
 
         /** @return the value of the {@code shaderStageMask} field. */
-        @NativeType("VkShaderStageFlags")
-        public int shaderStageMask() { return VkShaderStatisticsInfoAMD.nshaderStageMask(address()); }
+        public @NativeType("VkShaderStageFlags") int shaderStageMask() { return VkShaderStatisticsInfoAMD.nshaderStageMask(address()); }
         /** @return a {@link VkShaderResourceUsageAMD} view of the {@code resourceUsage} field. */
         public VkShaderResourceUsageAMD resourceUsage() { return VkShaderStatisticsInfoAMD.nresourceUsage(address()); }
         /** @return the value of the {@code numPhysicalVgprs} field. */
-        @NativeType("uint32_t")
-        public int numPhysicalVgprs() { return VkShaderStatisticsInfoAMD.nnumPhysicalVgprs(address()); }
+        public @NativeType("uint32_t") int numPhysicalVgprs() { return VkShaderStatisticsInfoAMD.nnumPhysicalVgprs(address()); }
         /** @return the value of the {@code numPhysicalSgprs} field. */
-        @NativeType("uint32_t")
-        public int numPhysicalSgprs() { return VkShaderStatisticsInfoAMD.nnumPhysicalSgprs(address()); }
+        public @NativeType("uint32_t") int numPhysicalSgprs() { return VkShaderStatisticsInfoAMD.nnumPhysicalSgprs(address()); }
         /** @return the value of the {@code numAvailableVgprs} field. */
-        @NativeType("uint32_t")
-        public int numAvailableVgprs() { return VkShaderStatisticsInfoAMD.nnumAvailableVgprs(address()); }
+        public @NativeType("uint32_t") int numAvailableVgprs() { return VkShaderStatisticsInfoAMD.nnumAvailableVgprs(address()); }
         /** @return the value of the {@code numAvailableSgprs} field. */
-        @NativeType("uint32_t")
-        public int numAvailableSgprs() { return VkShaderStatisticsInfoAMD.nnumAvailableSgprs(address()); }
+        public @NativeType("uint32_t") int numAvailableSgprs() { return VkShaderStatisticsInfoAMD.nnumAvailableSgprs(address()); }
         /** @return a {@link IntBuffer} view of the {@code computeWorkGroupSize} field. */
-        @NativeType("uint32_t[3]")
-        public IntBuffer computeWorkGroupSize() { return VkShaderStatisticsInfoAMD.ncomputeWorkGroupSize(address()); }
+        public @NativeType("uint32_t[3]") IntBuffer computeWorkGroupSize() { return VkShaderStatisticsInfoAMD.ncomputeWorkGroupSize(address()); }
         /** @return the value at the specified index of the {@code computeWorkGroupSize} field. */
-        @NativeType("uint32_t")
-        public int computeWorkGroupSize(int index) { return VkShaderStatisticsInfoAMD.ncomputeWorkGroupSize(address(), index); }
+        public @NativeType("uint32_t") int computeWorkGroupSize(int index) { return VkShaderStatisticsInfoAMD.ncomputeWorkGroupSize(address(), index); }
 
     }
 

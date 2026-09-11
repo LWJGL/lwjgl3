@@ -14,7 +14,6 @@ import org.lwjgl.system.*;
 
 import static org.lwjgl.system.Checks.*;
 import static org.lwjgl.system.MemoryUtil.*;
-import static org.lwjgl.system.MemoryStack.*;
 
 /**
  * <pre>{@code
@@ -52,7 +51,7 @@ public class SpvcMslSamplerYcbcrConversion extends Struct<SpvcMslSamplerYcbcrCon
         BPC;
 
     static {
-        Layout layout = __struct(
+        var layout = __struct(
             __member(4),
             __member(4),
             __member(4),
@@ -94,42 +93,33 @@ public class SpvcMslSamplerYcbcrConversion extends Struct<SpvcMslSamplerYcbcrCon
      * <p>The created instance holds a strong reference to the container object.</p>
      */
     public SpvcMslSamplerYcbcrConversion(ByteBuffer container) {
-        super(memAddress(container), __checkContainer(container, SIZEOF));
+        __checkContainer(container, SIZEOF);
+        super(memAddress(container), container);
     }
 
     @Override
     public int sizeof() { return SIZEOF; }
 
     /** @return the value of the {@code planes} field. */
-    @NativeType("unsigned int")
-    public int planes() { return nplanes(address()); }
+    public @NativeType("unsigned int") int planes() { return nplanes(address()); }
     /** @return the value of the {@code resolution} field. */
-    @NativeType("spvc_msl_format_resolution")
-    public int resolution() { return nresolution(address()); }
+    public @NativeType("spvc_msl_format_resolution") int resolution() { return nresolution(address()); }
     /** @return the value of the {@code chroma_filter} field. */
-    @NativeType("spvc_msl_sampler_filter")
-    public int chroma_filter() { return nchroma_filter(address()); }
+    public @NativeType("spvc_msl_sampler_filter") int chroma_filter() { return nchroma_filter(address()); }
     /** @return the value of the {@code x_chroma_offset} field. */
-    @NativeType("spvc_msl_chroma_location")
-    public int x_chroma_offset() { return nx_chroma_offset(address()); }
+    public @NativeType("spvc_msl_chroma_location") int x_chroma_offset() { return nx_chroma_offset(address()); }
     /** @return the value of the {@code y_chroma_offset} field. */
-    @NativeType("spvc_msl_chroma_location")
-    public int y_chroma_offset() { return ny_chroma_offset(address()); }
+    public @NativeType("spvc_msl_chroma_location") int y_chroma_offset() { return ny_chroma_offset(address()); }
     /** @return a {@link IntBuffer} view of the {@code swizzle} field. */
-    @NativeType("spvc_msl_component_swizzle[4]")
-    public IntBuffer swizzle() { return nswizzle(address()); }
+    public @NativeType("spvc_msl_component_swizzle[4]") IntBuffer swizzle() { return nswizzle(address()); }
     /** @return the value at the specified index of the {@code swizzle} field. */
-    @NativeType("spvc_msl_component_swizzle")
-    public int swizzle(int index) { return nswizzle(address(), index); }
+    public @NativeType("spvc_msl_component_swizzle") int swizzle(int index) { return nswizzle(address(), index); }
     /** @return the value of the {@code ycbcr_model} field. */
-    @NativeType("spvc_msl_sampler_ycbcr_model_conversion")
-    public int ycbcr_model() { return nycbcr_model(address()); }
+    public @NativeType("spvc_msl_sampler_ycbcr_model_conversion") int ycbcr_model() { return nycbcr_model(address()); }
     /** @return the value of the {@code ycbcr_range} field. */
-    @NativeType("spvc_msl_sampler_ycbcr_range")
-    public int ycbcr_range() { return nycbcr_range(address()); }
+    public @NativeType("spvc_msl_sampler_ycbcr_range") int ycbcr_range() { return nycbcr_range(address()); }
     /** @return the value of the {@code bpc} field. */
-    @NativeType("unsigned int")
-    public int bpc() { return nbpc(address()); }
+    public @NativeType("unsigned int") int bpc() { return nbpc(address()); }
 
     /** Sets the specified value to the {@code planes} field. */
     public SpvcMslSamplerYcbcrConversion planes(@NativeType("unsigned int") int value) { nplanes(address(), value); return this; }
@@ -173,7 +163,6 @@ public class SpvcMslSamplerYcbcrConversion extends Struct<SpvcMslSamplerYcbcrCon
         ycbcr_model(ycbcr_model);
         ycbcr_range(ycbcr_range);
         bpc(bpc);
-
         return this;
     }
 
@@ -203,7 +192,7 @@ public class SpvcMslSamplerYcbcrConversion extends Struct<SpvcMslSamplerYcbcrCon
 
     /** Returns a new {@code SpvcMslSamplerYcbcrConversion} instance allocated with {@link BufferUtils}. */
     public static SpvcMslSamplerYcbcrConversion create() {
-        ByteBuffer container = BufferUtils.createByteBuffer(SIZEOF);
+        var container = BufferUtils.createByteBuffer(SIZEOF);
         return new SpvcMslSamplerYcbcrConversion(memAddress(container), container);
     }
 
@@ -241,7 +230,7 @@ public class SpvcMslSamplerYcbcrConversion extends Struct<SpvcMslSamplerYcbcrCon
      * @param capacity the buffer capacity
      */
     public static SpvcMslSamplerYcbcrConversion.Buffer create(int capacity) {
-        ByteBuffer container = __create(capacity, SIZEOF);
+        var container = __create(capacity, SIZEOF);
         return new Buffer(memAddress(container), container, -1, 0, capacity, capacity);
     }
 
@@ -300,27 +289,25 @@ public class SpvcMslSamplerYcbcrConversion extends Struct<SpvcMslSamplerYcbcrCon
 
     // -----------------------------------
 
-    /** Unsafe version of {@link #planes}. */
+    /** Unsafe version of {@link #planes() planes}. */
     public static int nplanes(long struct) { return memGetInt(struct + SpvcMslSamplerYcbcrConversion.PLANES); }
-    /** Unsafe version of {@link #resolution}. */
+    /** Unsafe version of {@link #resolution() resolution}. */
     public static int nresolution(long struct) { return memGetInt(struct + SpvcMslSamplerYcbcrConversion.RESOLUTION); }
-    /** Unsafe version of {@link #chroma_filter}. */
+    /** Unsafe version of {@link #chroma_filter() chroma_filter}. */
     public static int nchroma_filter(long struct) { return memGetInt(struct + SpvcMslSamplerYcbcrConversion.CHROMA_FILTER); }
-    /** Unsafe version of {@link #x_chroma_offset}. */
+    /** Unsafe version of {@link #x_chroma_offset() x_chroma_offset}. */
     public static int nx_chroma_offset(long struct) { return memGetInt(struct + SpvcMslSamplerYcbcrConversion.X_CHROMA_OFFSET); }
-    /** Unsafe version of {@link #y_chroma_offset}. */
+    /** Unsafe version of {@link #y_chroma_offset() y_chroma_offset}. */
     public static int ny_chroma_offset(long struct) { return memGetInt(struct + SpvcMslSamplerYcbcrConversion.Y_CHROMA_OFFSET); }
-    /** Unsafe version of {@link #swizzle}. */
+    /** Unsafe version of {@link #swizzle() swizzle}. */
     public static IntBuffer nswizzle(long struct) { return memIntBuffer(struct + SpvcMslSamplerYcbcrConversion.SWIZZLE, 4); }
     /** Unsafe version of {@link #swizzle(int) swizzle}. */
-    public static int nswizzle(long struct, int index) {
-        return memGetInt(struct + SpvcMslSamplerYcbcrConversion.SWIZZLE + check(index, 4) * 4);
-    }
-    /** Unsafe version of {@link #ycbcr_model}. */
+    public static int nswizzle(long struct, int index) { return memGetInt(struct + SpvcMslSamplerYcbcrConversion.SWIZZLE + check(index, 4) * 4); }
+    /** Unsafe version of {@link #ycbcr_model() ycbcr_model}. */
     public static int nycbcr_model(long struct) { return memGetInt(struct + SpvcMslSamplerYcbcrConversion.YCBCR_MODEL); }
-    /** Unsafe version of {@link #ycbcr_range}. */
+    /** Unsafe version of {@link #ycbcr_range() ycbcr_range}. */
     public static int nycbcr_range(long struct) { return memGetInt(struct + SpvcMslSamplerYcbcrConversion.YCBCR_RANGE); }
-    /** Unsafe version of {@link #bpc}. */
+    /** Unsafe version of {@link #bpc() bpc}. */
     public static int nbpc(long struct) { return memGetInt(struct + SpvcMslSamplerYcbcrConversion.BPC); }
 
     /** Unsafe version of {@link #planes(int) planes}. */
@@ -335,13 +322,13 @@ public class SpvcMslSamplerYcbcrConversion extends Struct<SpvcMslSamplerYcbcrCon
     public static void ny_chroma_offset(long struct, int value) { memPutInt(struct + SpvcMslSamplerYcbcrConversion.Y_CHROMA_OFFSET, value); }
     /** Unsafe version of {@link #swizzle(IntBuffer) swizzle}. */
     public static void nswizzle(long struct, IntBuffer value) {
-        if (CHECKS) { checkGT(value, 4); }
+        if (CHECKS) {
+            checkGT(value, 4);
+        }
         memCopy(memAddress(value), struct + SpvcMslSamplerYcbcrConversion.SWIZZLE, value.remaining() * 4);
     }
     /** Unsafe version of {@link #swizzle(int, int) swizzle}. */
-    public static void nswizzle(long struct, int index, int value) {
-        memPutInt(struct + SpvcMslSamplerYcbcrConversion.SWIZZLE + check(index, 4) * 4, value);
-    }
+    public static void nswizzle(long struct, int index, int value) { memPutInt(struct + SpvcMslSamplerYcbcrConversion.SWIZZLE + check(index, 4) * 4, value); }
     /** Unsafe version of {@link #ycbcr_model(int) ycbcr_model}. */
     public static void nycbcr_model(long struct, int value) { memPutInt(struct + SpvcMslSamplerYcbcrConversion.YCBCR_MODEL, value); }
     /** Unsafe version of {@link #ycbcr_range(int) ycbcr_range}. */
@@ -393,35 +380,25 @@ public class SpvcMslSamplerYcbcrConversion extends Struct<SpvcMslSamplerYcbcrCon
         }
 
         /** @return the value of the {@code planes} field. */
-        @NativeType("unsigned int")
-        public int planes() { return SpvcMslSamplerYcbcrConversion.nplanes(address()); }
+        public @NativeType("unsigned int") int planes() { return SpvcMslSamplerYcbcrConversion.nplanes(address()); }
         /** @return the value of the {@code resolution} field. */
-        @NativeType("spvc_msl_format_resolution")
-        public int resolution() { return SpvcMslSamplerYcbcrConversion.nresolution(address()); }
+        public @NativeType("spvc_msl_format_resolution") int resolution() { return SpvcMslSamplerYcbcrConversion.nresolution(address()); }
         /** @return the value of the {@code chroma_filter} field. */
-        @NativeType("spvc_msl_sampler_filter")
-        public int chroma_filter() { return SpvcMslSamplerYcbcrConversion.nchroma_filter(address()); }
+        public @NativeType("spvc_msl_sampler_filter") int chroma_filter() { return SpvcMslSamplerYcbcrConversion.nchroma_filter(address()); }
         /** @return the value of the {@code x_chroma_offset} field. */
-        @NativeType("spvc_msl_chroma_location")
-        public int x_chroma_offset() { return SpvcMslSamplerYcbcrConversion.nx_chroma_offset(address()); }
+        public @NativeType("spvc_msl_chroma_location") int x_chroma_offset() { return SpvcMslSamplerYcbcrConversion.nx_chroma_offset(address()); }
         /** @return the value of the {@code y_chroma_offset} field. */
-        @NativeType("spvc_msl_chroma_location")
-        public int y_chroma_offset() { return SpvcMslSamplerYcbcrConversion.ny_chroma_offset(address()); }
+        public @NativeType("spvc_msl_chroma_location") int y_chroma_offset() { return SpvcMslSamplerYcbcrConversion.ny_chroma_offset(address()); }
         /** @return a {@link IntBuffer} view of the {@code swizzle} field. */
-        @NativeType("spvc_msl_component_swizzle[4]")
-        public IntBuffer swizzle() { return SpvcMslSamplerYcbcrConversion.nswizzle(address()); }
+        public @NativeType("spvc_msl_component_swizzle[4]") IntBuffer swizzle() { return SpvcMslSamplerYcbcrConversion.nswizzle(address()); }
         /** @return the value at the specified index of the {@code swizzle} field. */
-        @NativeType("spvc_msl_component_swizzle")
-        public int swizzle(int index) { return SpvcMslSamplerYcbcrConversion.nswizzle(address(), index); }
+        public @NativeType("spvc_msl_component_swizzle") int swizzle(int index) { return SpvcMslSamplerYcbcrConversion.nswizzle(address(), index); }
         /** @return the value of the {@code ycbcr_model} field. */
-        @NativeType("spvc_msl_sampler_ycbcr_model_conversion")
-        public int ycbcr_model() { return SpvcMslSamplerYcbcrConversion.nycbcr_model(address()); }
+        public @NativeType("spvc_msl_sampler_ycbcr_model_conversion") int ycbcr_model() { return SpvcMslSamplerYcbcrConversion.nycbcr_model(address()); }
         /** @return the value of the {@code ycbcr_range} field. */
-        @NativeType("spvc_msl_sampler_ycbcr_range")
-        public int ycbcr_range() { return SpvcMslSamplerYcbcrConversion.nycbcr_range(address()); }
+        public @NativeType("spvc_msl_sampler_ycbcr_range") int ycbcr_range() { return SpvcMslSamplerYcbcrConversion.nycbcr_range(address()); }
         /** @return the value of the {@code bpc} field. */
-        @NativeType("unsigned int")
-        public int bpc() { return SpvcMslSamplerYcbcrConversion.nbpc(address()); }
+        public @NativeType("unsigned int") int bpc() { return SpvcMslSamplerYcbcrConversion.nbpc(address()); }
 
         /** Sets the specified value to the {@code planes} field. */
         public SpvcMslSamplerYcbcrConversion.Buffer planes(@NativeType("unsigned int") int value) { SpvcMslSamplerYcbcrConversion.nplanes(address(), value); return this; }

@@ -13,7 +13,6 @@ import org.lwjgl.*;
 import org.lwjgl.system.*;
 
 import static org.lwjgl.system.MemoryUtil.*;
-import static org.lwjgl.system.MemoryStack.*;
 
 /**
  * <pre>{@code
@@ -40,7 +39,7 @@ public class VkPhysicalDeviceBorderColorSwizzleFeaturesEXT extends Struct<VkPhys
         BORDERCOLORSWIZZLEFROMIMAGE;
 
     static {
-        Layout layout = __struct(
+        var layout = __struct(
             __member(4),
             __member(POINTER_SIZE),
             __member(4),
@@ -72,24 +71,21 @@ public class VkPhysicalDeviceBorderColorSwizzleFeaturesEXT extends Struct<VkPhys
      * <p>The created instance holds a strong reference to the container object.</p>
      */
     public VkPhysicalDeviceBorderColorSwizzleFeaturesEXT(ByteBuffer container) {
-        super(memAddress(container), __checkContainer(container, SIZEOF));
+        __checkContainer(container, SIZEOF);
+        super(memAddress(container), container);
     }
 
     @Override
     public int sizeof() { return SIZEOF; }
 
     /** @return the value of the {@code sType} field. */
-    @NativeType("VkStructureType")
-    public int sType() { return nsType(address()); }
+    public @NativeType("VkStructureType") int sType() { return nsType(address()); }
     /** @return the value of the {@code pNext} field. */
-    @NativeType("void *")
-    public long pNext() { return npNext(address()); }
+    public @NativeType("void *") long pNext() { return npNext(address()); }
     /** @return the value of the {@code borderColorSwizzle} field. */
-    @NativeType("VkBool32")
-    public boolean borderColorSwizzle() { return nborderColorSwizzle(address()) != 0; }
+    public @NativeType("VkBool32") boolean borderColorSwizzle() { return nborderColorSwizzle(address()) != 0; }
     /** @return the value of the {@code borderColorSwizzleFromImage} field. */
-    @NativeType("VkBool32")
-    public boolean borderColorSwizzleFromImage() { return nborderColorSwizzleFromImage(address()) != 0; }
+    public @NativeType("VkBool32") boolean borderColorSwizzleFromImage() { return nborderColorSwizzleFromImage(address()) != 0; }
 
     /** Sets the specified value to the {@code sType} field. */
     public VkPhysicalDeviceBorderColorSwizzleFeaturesEXT sType(@NativeType("VkStructureType") int value) { nsType(address(), value); return this; }
@@ -113,7 +109,6 @@ public class VkPhysicalDeviceBorderColorSwizzleFeaturesEXT extends Struct<VkPhys
         pNext(pNext);
         borderColorSwizzle(borderColorSwizzle);
         borderColorSwizzleFromImage(borderColorSwizzleFromImage);
-
         return this;
     }
 
@@ -143,7 +138,7 @@ public class VkPhysicalDeviceBorderColorSwizzleFeaturesEXT extends Struct<VkPhys
 
     /** Returns a new {@code VkPhysicalDeviceBorderColorSwizzleFeaturesEXT} instance allocated with {@link BufferUtils}. */
     public static VkPhysicalDeviceBorderColorSwizzleFeaturesEXT create() {
-        ByteBuffer container = BufferUtils.createByteBuffer(SIZEOF);
+        var container = BufferUtils.createByteBuffer(SIZEOF);
         return new VkPhysicalDeviceBorderColorSwizzleFeaturesEXT(memAddress(container), container);
     }
 
@@ -181,7 +176,7 @@ public class VkPhysicalDeviceBorderColorSwizzleFeaturesEXT extends Struct<VkPhys
      * @param capacity the buffer capacity
      */
     public static VkPhysicalDeviceBorderColorSwizzleFeaturesEXT.Buffer create(int capacity) {
-        ByteBuffer container = __create(capacity, SIZEOF);
+        var container = __create(capacity, SIZEOF);
         return new Buffer(memAddress(container), container, -1, 0, capacity, capacity);
     }
 
@@ -240,13 +235,13 @@ public class VkPhysicalDeviceBorderColorSwizzleFeaturesEXT extends Struct<VkPhys
 
     // -----------------------------------
 
-    /** Unsafe version of {@link #sType}. */
+    /** Unsafe version of {@link #sType() sType}. */
     public static int nsType(long struct) { return memGetInt(struct + VkPhysicalDeviceBorderColorSwizzleFeaturesEXT.STYPE); }
-    /** Unsafe version of {@link #pNext}. */
+    /** Unsafe version of {@link #pNext() pNext}. */
     public static long npNext(long struct) { return memGetAddress(struct + VkPhysicalDeviceBorderColorSwizzleFeaturesEXT.PNEXT); }
-    /** Unsafe version of {@link #borderColorSwizzle}. */
+    /** Unsafe version of {@link #borderColorSwizzle() borderColorSwizzle}. */
     public static int nborderColorSwizzle(long struct) { return memGetInt(struct + VkPhysicalDeviceBorderColorSwizzleFeaturesEXT.BORDERCOLORSWIZZLE); }
-    /** Unsafe version of {@link #borderColorSwizzleFromImage}. */
+    /** Unsafe version of {@link #borderColorSwizzleFromImage() borderColorSwizzleFromImage}. */
     public static int nborderColorSwizzleFromImage(long struct) { return memGetInt(struct + VkPhysicalDeviceBorderColorSwizzleFeaturesEXT.BORDERCOLORSWIZZLEFROMIMAGE); }
 
     /** Unsafe version of {@link #sType(int) sType}. */
@@ -302,17 +297,13 @@ public class VkPhysicalDeviceBorderColorSwizzleFeaturesEXT extends Struct<VkPhys
         }
 
         /** @return the value of the {@code sType} field. */
-        @NativeType("VkStructureType")
-        public int sType() { return VkPhysicalDeviceBorderColorSwizzleFeaturesEXT.nsType(address()); }
+        public @NativeType("VkStructureType") int sType() { return VkPhysicalDeviceBorderColorSwizzleFeaturesEXT.nsType(address()); }
         /** @return the value of the {@code pNext} field. */
-        @NativeType("void *")
-        public long pNext() { return VkPhysicalDeviceBorderColorSwizzleFeaturesEXT.npNext(address()); }
+        public @NativeType("void *") long pNext() { return VkPhysicalDeviceBorderColorSwizzleFeaturesEXT.npNext(address()); }
         /** @return the value of the {@code borderColorSwizzle} field. */
-        @NativeType("VkBool32")
-        public boolean borderColorSwizzle() { return VkPhysicalDeviceBorderColorSwizzleFeaturesEXT.nborderColorSwizzle(address()) != 0; }
+        public @NativeType("VkBool32") boolean borderColorSwizzle() { return VkPhysicalDeviceBorderColorSwizzleFeaturesEXT.nborderColorSwizzle(address()) != 0; }
         /** @return the value of the {@code borderColorSwizzleFromImage} field. */
-        @NativeType("VkBool32")
-        public boolean borderColorSwizzleFromImage() { return VkPhysicalDeviceBorderColorSwizzleFeaturesEXT.nborderColorSwizzleFromImage(address()) != 0; }
+        public @NativeType("VkBool32") boolean borderColorSwizzleFromImage() { return VkPhysicalDeviceBorderColorSwizzleFeaturesEXT.nborderColorSwizzleFromImage(address()) != 0; }
 
         /** Sets the specified value to the {@code sType} field. */
         public VkPhysicalDeviceBorderColorSwizzleFeaturesEXT.Buffer sType(@NativeType("VkStructureType") int value) { VkPhysicalDeviceBorderColorSwizzleFeaturesEXT.nsType(address(), value); return this; }

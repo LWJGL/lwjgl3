@@ -14,7 +14,6 @@ import org.lwjgl.system.*;
 
 import static org.lwjgl.system.Checks.*;
 import static org.lwjgl.system.MemoryUtil.*;
-import static org.lwjgl.system.MemoryStack.*;
 
 /**
  * <pre><code>
@@ -37,7 +36,7 @@ public class SDL_MessageBoxColorScheme extends Struct<SDL_MessageBoxColorScheme>
     static {
         SDL_MessageBoxColor.createSafe(NULL);
 
-        Layout layout = __struct(
+        var layout = __struct(
             __array(SDL_MessageBoxColor.SIZEOF, SDL_MessageBoxColor.ALIGNOF, 5)
         );
 
@@ -63,15 +62,15 @@ public class SDL_MessageBoxColorScheme extends Struct<SDL_MessageBoxColorScheme>
      * <p>The created instance holds a strong reference to the container object.</p>
      */
     public SDL_MessageBoxColorScheme(ByteBuffer container) {
-        super(memAddress(container), __checkContainer(container, SIZEOF));
+        __checkContainer(container, SIZEOF);
+        super(memAddress(container), container);
     }
 
     @Override
     public int sizeof() { return SIZEOF; }
 
     /** @return a {@link SDL_MessageBoxColor}.Buffer view of the {@code colors} field. */
-    @NativeType("SDL_MessageBoxColor[5]")
-    public SDL_MessageBoxColor.Buffer colors() { return ncolors(address()); }
+    public @NativeType("SDL_MessageBoxColor[5]") SDL_MessageBoxColor.Buffer colors() { return ncolors(address()); }
     /** @return a {@link SDL_MessageBoxColor} view of the struct at the specified index of the {@code colors} field. */
     public SDL_MessageBoxColor colors(int index) { return ncolors(address(), index); }
 
@@ -110,7 +109,7 @@ public class SDL_MessageBoxColorScheme extends Struct<SDL_MessageBoxColorScheme>
 
     /** Returns a new {@code SDL_MessageBoxColorScheme} instance allocated with {@link BufferUtils}. */
     public static SDL_MessageBoxColorScheme create() {
-        ByteBuffer container = BufferUtils.createByteBuffer(SIZEOF);
+        var container = BufferUtils.createByteBuffer(SIZEOF);
         return new SDL_MessageBoxColorScheme(memAddress(container), container);
     }
 
@@ -148,7 +147,7 @@ public class SDL_MessageBoxColorScheme extends Struct<SDL_MessageBoxColorScheme>
      * @param capacity the buffer capacity
      */
     public static SDL_MessageBoxColorScheme.Buffer create(int capacity) {
-        ByteBuffer container = __create(capacity, SIZEOF);
+        var container = __create(capacity, SIZEOF);
         return new Buffer(memAddress(container), container, -1, 0, capacity, capacity);
     }
 
@@ -207,22 +206,20 @@ public class SDL_MessageBoxColorScheme extends Struct<SDL_MessageBoxColorScheme>
 
     // -----------------------------------
 
-    /** Unsafe version of {@link #colors}. */
+    /** Unsafe version of {@link #colors() colors}. */
     public static SDL_MessageBoxColor.Buffer ncolors(long struct) { return SDL_MessageBoxColor.create(struct + SDL_MessageBoxColorScheme.COLORS, 5); }
     /** Unsafe version of {@link #colors(int) colors}. */
-    public static SDL_MessageBoxColor ncolors(long struct, int index) {
-        return SDL_MessageBoxColor.create(struct + SDL_MessageBoxColorScheme.COLORS + check(index, 5) * SDL_MessageBoxColor.SIZEOF);
-    }
+    public static SDL_MessageBoxColor ncolors(long struct, int index) { return SDL_MessageBoxColor.create(struct + SDL_MessageBoxColorScheme.COLORS + check(index, 5) * SDL_MessageBoxColor.SIZEOF); }
 
     /** Unsafe version of {@link #colors(SDL_MessageBoxColor.Buffer) colors}. */
     public static void ncolors(long struct, SDL_MessageBoxColor.Buffer value) {
-        if (CHECKS) { checkGT(value, 5); }
+        if (CHECKS) {
+            checkGT(value, 5);
+        }
         memCopy(value.address(), struct + SDL_MessageBoxColorScheme.COLORS, value.remaining() * SDL_MessageBoxColor.SIZEOF);
     }
     /** Unsafe version of {@link #colors(int, SDL_MessageBoxColor) colors}. */
-    public static void ncolors(long struct, int index, SDL_MessageBoxColor value) {
-        memCopy(value.address(), struct + SDL_MessageBoxColorScheme.COLORS + check(index, 5) * SDL_MessageBoxColor.SIZEOF, SDL_MessageBoxColor.SIZEOF);
-    }
+    public static void ncolors(long struct, int index, SDL_MessageBoxColor value) { memCopy(value.address(), struct + SDL_MessageBoxColorScheme.COLORS + check(index, 5) * SDL_MessageBoxColor.SIZEOF, SDL_MessageBoxColor.SIZEOF); }
 
     // -----------------------------------
 
@@ -268,8 +265,7 @@ public class SDL_MessageBoxColorScheme extends Struct<SDL_MessageBoxColorScheme>
         }
 
         /** @return a {@link SDL_MessageBoxColor}.Buffer view of the {@code colors} field. */
-        @NativeType("SDL_MessageBoxColor[5]")
-        public SDL_MessageBoxColor.Buffer colors() { return SDL_MessageBoxColorScheme.ncolors(address()); }
+        public @NativeType("SDL_MessageBoxColor[5]") SDL_MessageBoxColor.Buffer colors() { return SDL_MessageBoxColorScheme.ncolors(address()); }
         /** @return a {@link SDL_MessageBoxColor} view of the struct at the specified index of the {@code colors} field. */
         public SDL_MessageBoxColor colors(int index) { return SDL_MessageBoxColorScheme.ncolors(address(), index); }
 

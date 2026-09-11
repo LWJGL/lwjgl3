@@ -6,9 +6,9 @@
 #include "common_tools.h"
 #include "opengles.h"
 
-typedef void (APIENTRY *glDrawMeshTasksNVPROC) (jint, jint);
-typedef void (APIENTRY *glDrawMeshTasksIndirectNVPROC) (uintptr_t);
-typedef void (APIENTRY *glMultiDrawMeshTasksIndirectNVPROC) (uintptr_t, jint, jint);
+typedef void (*glDrawMeshTasksNVPROC) (jint, jint);
+typedef void (*glDrawMeshTasksIndirectNVPROC) (uintptr_t);
+typedef void (*glMultiDrawMeshTasksIndirectNVPROC) (uintptr_t, jint, jint);
 
 EXTERN_C_ENTER
 

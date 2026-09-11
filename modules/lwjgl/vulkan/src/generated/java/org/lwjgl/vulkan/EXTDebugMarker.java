@@ -5,12 +5,27 @@
  */
 package org.lwjgl.vulkan;
 
+import java.lang.foreign.*;
+
 import org.lwjgl.system.*;
+import org.lwjgl.system.ffm.*;
 
 import static org.lwjgl.system.Checks.*;
-import static org.lwjgl.system.JNI.*;
+import static org.lwjgl.system.ffm.FFM.*;
 
 public class EXTDebugMarker {
+
+    public static final Binding $ = ffmGenerate(Binding.class, VK.LIBRARY_CONFIG);
+
+    @FFMFunctionAddress
+    @FFMPrefix("vk")
+    public interface Binding {
+        int DebugMarkerSetObjectTagEXT(MemorySegment __functionAddress, @FFMPointer long device, @FFMPointer long pTagInfo);
+        int DebugMarkerSetObjectNameEXT(MemorySegment __functionAddress, @FFMPointer long device, @FFMPointer long pNameInfo);
+        void CmdDebugMarkerBeginEXT(MemorySegment __functionAddress, @FFMPointer long commandBuffer, @FFMPointer long pMarkerInfo);
+        void CmdDebugMarkerEndEXT(MemorySegment __functionAddress, @FFMPointer long commandBuffer);
+        void CmdDebugMarkerInsertEXT(MemorySegment __functionAddress, @FFMPointer long commandBuffer, @FFMPointer long pMarkerInfo);
+    }
 
     public static final int VK_EXT_DEBUG_MARKER_SPEC_VERSION = 4;
 
@@ -65,17 +80,15 @@ public class EXTDebugMarker {
 
     /** {@code VkResult vkDebugMarkerSetObjectTagEXT(VkDevice device, VkDebugMarkerObjectTagInfoEXT const * pTagInfo)} */
     public static int nvkDebugMarkerSetObjectTagEXT(VkDevice device, long pTagInfo) {
-        long __functionAddress = device.getCapabilities().vkDebugMarkerSetObjectTagEXT;
+        var __functionAddress = device.capabilities().vkDebugMarkerSetObjectTagEXT;
         if (CHECKS) {
-            check(__functionAddress);
             VkDebugMarkerObjectTagInfoEXT.validate(pTagInfo);
         }
-        return callPPI(device.address(), pTagInfo, __functionAddress);
+        return $.DebugMarkerSetObjectTagEXT(__functionAddress, device.address(), pTagInfo);
     }
 
     /** {@code VkResult vkDebugMarkerSetObjectTagEXT(VkDevice device, VkDebugMarkerObjectTagInfoEXT const * pTagInfo)} */
-    @NativeType("VkResult")
-    public static int vkDebugMarkerSetObjectTagEXT(VkDevice device, @NativeType("VkDebugMarkerObjectTagInfoEXT const *") VkDebugMarkerObjectTagInfoEXT pTagInfo) {
+    public static @NativeType("VkResult") int vkDebugMarkerSetObjectTagEXT(VkDevice device, @NativeType("VkDebugMarkerObjectTagInfoEXT const *") VkDebugMarkerObjectTagInfoEXT pTagInfo) {
         return nvkDebugMarkerSetObjectTagEXT(device, pTagInfo.address());
     }
 
@@ -83,17 +96,15 @@ public class EXTDebugMarker {
 
     /** {@code VkResult vkDebugMarkerSetObjectNameEXT(VkDevice device, VkDebugMarkerObjectNameInfoEXT const * pNameInfo)} */
     public static int nvkDebugMarkerSetObjectNameEXT(VkDevice device, long pNameInfo) {
-        long __functionAddress = device.getCapabilities().vkDebugMarkerSetObjectNameEXT;
+        var __functionAddress = device.capabilities().vkDebugMarkerSetObjectNameEXT;
         if (CHECKS) {
-            check(__functionAddress);
             VkDebugMarkerObjectNameInfoEXT.validate(pNameInfo);
         }
-        return callPPI(device.address(), pNameInfo, __functionAddress);
+        return $.DebugMarkerSetObjectNameEXT(__functionAddress, device.address(), pNameInfo);
     }
 
     /** {@code VkResult vkDebugMarkerSetObjectNameEXT(VkDevice device, VkDebugMarkerObjectNameInfoEXT const * pNameInfo)} */
-    @NativeType("VkResult")
-    public static int vkDebugMarkerSetObjectNameEXT(VkDevice device, @NativeType("VkDebugMarkerObjectNameInfoEXT const *") VkDebugMarkerObjectNameInfoEXT pNameInfo) {
+    public static @NativeType("VkResult") int vkDebugMarkerSetObjectNameEXT(VkDevice device, @NativeType("VkDebugMarkerObjectNameInfoEXT const *") VkDebugMarkerObjectNameInfoEXT pNameInfo) {
         return nvkDebugMarkerSetObjectNameEXT(device, pNameInfo.address());
     }
 
@@ -101,12 +112,11 @@ public class EXTDebugMarker {
 
     /** {@code void vkCmdDebugMarkerBeginEXT(VkCommandBuffer commandBuffer, VkDebugMarkerMarkerInfoEXT const * pMarkerInfo)} */
     public static void nvkCmdDebugMarkerBeginEXT(VkCommandBuffer commandBuffer, long pMarkerInfo) {
-        long __functionAddress = commandBuffer.getCapabilities().vkCmdDebugMarkerBeginEXT;
+        var __functionAddress = commandBuffer.capabilities().vkCmdDebugMarkerBeginEXT;
         if (CHECKS) {
-            check(__functionAddress);
             VkDebugMarkerMarkerInfoEXT.validate(pMarkerInfo);
         }
-        callPPV(commandBuffer.address(), pMarkerInfo, __functionAddress);
+        $.CmdDebugMarkerBeginEXT(__functionAddress, commandBuffer.address(), pMarkerInfo);
     }
 
     /** {@code void vkCmdDebugMarkerBeginEXT(VkCommandBuffer commandBuffer, VkDebugMarkerMarkerInfoEXT const * pMarkerInfo)} */
@@ -118,23 +128,19 @@ public class EXTDebugMarker {
 
     /** {@code void vkCmdDebugMarkerEndEXT(VkCommandBuffer commandBuffer)} */
     public static void vkCmdDebugMarkerEndEXT(VkCommandBuffer commandBuffer) {
-        long __functionAddress = commandBuffer.getCapabilities().vkCmdDebugMarkerEndEXT;
-        if (CHECKS) {
-            check(__functionAddress);
-        }
-        callPV(commandBuffer.address(), __functionAddress);
+        var __functionAddress = commandBuffer.capabilities().vkCmdDebugMarkerEndEXT;
+        $.CmdDebugMarkerEndEXT(__functionAddress, commandBuffer.address());
     }
 
     // --- [ vkCmdDebugMarkerInsertEXT ] ---
 
     /** {@code void vkCmdDebugMarkerInsertEXT(VkCommandBuffer commandBuffer, VkDebugMarkerMarkerInfoEXT const * pMarkerInfo)} */
     public static void nvkCmdDebugMarkerInsertEXT(VkCommandBuffer commandBuffer, long pMarkerInfo) {
-        long __functionAddress = commandBuffer.getCapabilities().vkCmdDebugMarkerInsertEXT;
+        var __functionAddress = commandBuffer.capabilities().vkCmdDebugMarkerInsertEXT;
         if (CHECKS) {
-            check(__functionAddress);
             VkDebugMarkerMarkerInfoEXT.validate(pMarkerInfo);
         }
-        callPPV(commandBuffer.address(), pMarkerInfo, __functionAddress);
+        $.CmdDebugMarkerInsertEXT(__functionAddress, commandBuffer.address(), pMarkerInfo);
     }
 
     /** {@code void vkCmdDebugMarkerInsertEXT(VkCommandBuffer commandBuffer, VkDebugMarkerMarkerInfoEXT const * pMarkerInfo)} */

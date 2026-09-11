@@ -12,7 +12,6 @@ import java.nio.*;
 import org.lwjgl.system.*;
 
 import static org.lwjgl.system.MemoryUtil.*;
-
 import static org.lwjgl.vulkan.VK10.*;
 
 /**
@@ -38,7 +37,7 @@ public class VkRenderPassSubpassFeedbackInfoEXT extends Struct<VkRenderPassSubpa
         POSTMERGEINDEX;
 
     static {
-        Layout layout = __struct(
+        var layout = __struct(
             __member(4),
             __array(1, VK_MAX_DESCRIPTION_SIZE),
             __member(4)
@@ -68,24 +67,21 @@ public class VkRenderPassSubpassFeedbackInfoEXT extends Struct<VkRenderPassSubpa
      * <p>The created instance holds a strong reference to the container object.</p>
      */
     public VkRenderPassSubpassFeedbackInfoEXT(ByteBuffer container) {
-        super(memAddress(container), __checkContainer(container, SIZEOF));
+        __checkContainer(container, SIZEOF);
+        super(memAddress(container), container);
     }
 
     @Override
     public int sizeof() { return SIZEOF; }
 
     /** @return the value of the {@code subpassMergeStatus} field. */
-    @NativeType("VkSubpassMergeStatusEXT")
-    public int subpassMergeStatus() { return nsubpassMergeStatus(address()); }
+    public @NativeType("VkSubpassMergeStatusEXT") int subpassMergeStatus() { return nsubpassMergeStatus(address()); }
     /** @return a {@link ByteBuffer} view of the {@code description} field. */
-    @NativeType("char[VK_MAX_DESCRIPTION_SIZE]")
-    public ByteBuffer description() { return ndescription(address()); }
+    public @NativeType("char[VK_MAX_DESCRIPTION_SIZE]") ByteBuffer description() { return ndescription(address()); }
     /** @return the null-terminated string stored in the {@code description} field. */
-    @NativeType("char[VK_MAX_DESCRIPTION_SIZE]")
-    public String descriptionString() { return ndescriptionString(address()); }
+    public @NativeType("char[VK_MAX_DESCRIPTION_SIZE]") String descriptionString() { return ndescriptionString(address()); }
     /** @return the value of the {@code postMergeIndex} field. */
-    @NativeType("uint32_t")
-    public int postMergeIndex() { return npostMergeIndex(address()); }
+    public @NativeType("uint32_t") int postMergeIndex() { return npostMergeIndex(address()); }
 
     // -----------------------------------
 
@@ -116,13 +112,13 @@ public class VkRenderPassSubpassFeedbackInfoEXT extends Struct<VkRenderPassSubpa
 
     // -----------------------------------
 
-    /** Unsafe version of {@link #subpassMergeStatus}. */
+    /** Unsafe version of {@link #subpassMergeStatus() subpassMergeStatus}. */
     public static int nsubpassMergeStatus(long struct) { return memGetInt(struct + VkRenderPassSubpassFeedbackInfoEXT.SUBPASSMERGESTATUS); }
-    /** Unsafe version of {@link #description}. */
+    /** Unsafe version of {@link #description() description}. */
     public static ByteBuffer ndescription(long struct) { return memByteBuffer(struct + VkRenderPassSubpassFeedbackInfoEXT.DESCRIPTION, VK_MAX_DESCRIPTION_SIZE); }
-    /** Unsafe version of {@link #descriptionString}. */
+    /** Unsafe version of {@link #descriptionString() descriptionString}. */
     public static String ndescriptionString(long struct) { return memUTF8(struct + VkRenderPassSubpassFeedbackInfoEXT.DESCRIPTION); }
-    /** Unsafe version of {@link #postMergeIndex}. */
+    /** Unsafe version of {@link #postMergeIndex() postMergeIndex}. */
     public static int npostMergeIndex(long struct) { return memGetInt(struct + VkRenderPassSubpassFeedbackInfoEXT.POSTMERGEINDEX); }
 
     // -----------------------------------
@@ -169,17 +165,13 @@ public class VkRenderPassSubpassFeedbackInfoEXT extends Struct<VkRenderPassSubpa
         }
 
         /** @return the value of the {@code subpassMergeStatus} field. */
-        @NativeType("VkSubpassMergeStatusEXT")
-        public int subpassMergeStatus() { return VkRenderPassSubpassFeedbackInfoEXT.nsubpassMergeStatus(address()); }
+        public @NativeType("VkSubpassMergeStatusEXT") int subpassMergeStatus() { return VkRenderPassSubpassFeedbackInfoEXT.nsubpassMergeStatus(address()); }
         /** @return a {@link ByteBuffer} view of the {@code description} field. */
-        @NativeType("char[VK_MAX_DESCRIPTION_SIZE]")
-        public ByteBuffer description() { return VkRenderPassSubpassFeedbackInfoEXT.ndescription(address()); }
+        public @NativeType("char[VK_MAX_DESCRIPTION_SIZE]") ByteBuffer description() { return VkRenderPassSubpassFeedbackInfoEXT.ndescription(address()); }
         /** @return the null-terminated string stored in the {@code description} field. */
-        @NativeType("char[VK_MAX_DESCRIPTION_SIZE]")
-        public String descriptionString() { return VkRenderPassSubpassFeedbackInfoEXT.ndescriptionString(address()); }
+        public @NativeType("char[VK_MAX_DESCRIPTION_SIZE]") String descriptionString() { return VkRenderPassSubpassFeedbackInfoEXT.ndescriptionString(address()); }
         /** @return the value of the {@code postMergeIndex} field. */
-        @NativeType("uint32_t")
-        public int postMergeIndex() { return VkRenderPassSubpassFeedbackInfoEXT.npostMergeIndex(address()); }
+        public @NativeType("uint32_t") int postMergeIndex() { return VkRenderPassSubpassFeedbackInfoEXT.npostMergeIndex(address()); }
 
     }
 

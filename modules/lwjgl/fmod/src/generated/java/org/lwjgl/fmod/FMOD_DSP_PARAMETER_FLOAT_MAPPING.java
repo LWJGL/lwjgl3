@@ -13,7 +13,6 @@ import org.lwjgl.*;
 import org.lwjgl.system.*;
 
 import static org.lwjgl.system.MemoryUtil.*;
-import static org.lwjgl.system.MemoryStack.*;
 
 /**
  * <pre><code>
@@ -38,7 +37,7 @@ public class FMOD_DSP_PARAMETER_FLOAT_MAPPING extends Struct<FMOD_DSP_PARAMETER_
     static {
         FMOD_DSP_PARAMETER_FLOAT_MAPPING_PIECEWISE_LINEAR.createSafe(NULL);
 
-        Layout layout = __struct(
+        var layout = __struct(
             __member(4),
             __member(FMOD_DSP_PARAMETER_FLOAT_MAPPING_PIECEWISE_LINEAR.SIZEOF, FMOD_DSP_PARAMETER_FLOAT_MAPPING_PIECEWISE_LINEAR.ALIGNOF)
         );
@@ -66,15 +65,15 @@ public class FMOD_DSP_PARAMETER_FLOAT_MAPPING extends Struct<FMOD_DSP_PARAMETER_
      * <p>The created instance holds a strong reference to the container object.</p>
      */
     public FMOD_DSP_PARAMETER_FLOAT_MAPPING(ByteBuffer container) {
-        super(memAddress(container), __checkContainer(container, SIZEOF));
+        __checkContainer(container, SIZEOF);
+        super(memAddress(container), container);
     }
 
     @Override
     public int sizeof() { return SIZEOF; }
 
     /** @return the value of the {@code type} field. */
-    @NativeType("FMOD_DSP_PARAMETER_FLOAT_MAPPING_TYPE")
-    public int type() { return ntype(address()); }
+    public @NativeType("FMOD_DSP_PARAMETER_FLOAT_MAPPING_TYPE") int type() { return ntype(address()); }
     /** @return a {@link FMOD_DSP_PARAMETER_FLOAT_MAPPING_PIECEWISE_LINEAR} view of the {@code piecewiselinearmapping} field. */
     public FMOD_DSP_PARAMETER_FLOAT_MAPPING_PIECEWISE_LINEAR piecewiselinearmapping() { return npiecewiselinearmapping(address()); }
 
@@ -92,7 +91,6 @@ public class FMOD_DSP_PARAMETER_FLOAT_MAPPING extends Struct<FMOD_DSP_PARAMETER_
     ) {
         type(type);
         piecewiselinearmapping(piecewiselinearmapping);
-
         return this;
     }
 
@@ -122,7 +120,7 @@ public class FMOD_DSP_PARAMETER_FLOAT_MAPPING extends Struct<FMOD_DSP_PARAMETER_
 
     /** Returns a new {@code FMOD_DSP_PARAMETER_FLOAT_MAPPING} instance allocated with {@link BufferUtils}. */
     public static FMOD_DSP_PARAMETER_FLOAT_MAPPING create() {
-        ByteBuffer container = BufferUtils.createByteBuffer(SIZEOF);
+        var container = BufferUtils.createByteBuffer(SIZEOF);
         return new FMOD_DSP_PARAMETER_FLOAT_MAPPING(memAddress(container), container);
     }
 
@@ -160,7 +158,7 @@ public class FMOD_DSP_PARAMETER_FLOAT_MAPPING extends Struct<FMOD_DSP_PARAMETER_
      * @param capacity the buffer capacity
      */
     public static FMOD_DSP_PARAMETER_FLOAT_MAPPING.Buffer create(int capacity) {
-        ByteBuffer container = __create(capacity, SIZEOF);
+        var container = __create(capacity, SIZEOF);
         return new Buffer(memAddress(container), container, -1, 0, capacity, capacity);
     }
 
@@ -219,9 +217,9 @@ public class FMOD_DSP_PARAMETER_FLOAT_MAPPING extends Struct<FMOD_DSP_PARAMETER_
 
     // -----------------------------------
 
-    /** Unsafe version of {@link #type}. */
+    /** Unsafe version of {@link #type() type}. */
     public static int ntype(long struct) { return memGetInt(struct + FMOD_DSP_PARAMETER_FLOAT_MAPPING.TYPE); }
-    /** Unsafe version of {@link #piecewiselinearmapping}. */
+    /** Unsafe version of {@link #piecewiselinearmapping() piecewiselinearmapping}. */
     public static FMOD_DSP_PARAMETER_FLOAT_MAPPING_PIECEWISE_LINEAR npiecewiselinearmapping(long struct) { return FMOD_DSP_PARAMETER_FLOAT_MAPPING_PIECEWISE_LINEAR.create(struct + FMOD_DSP_PARAMETER_FLOAT_MAPPING.PIECEWISELINEARMAPPING); }
 
     /** Unsafe version of {@link #type(int) type}. */
@@ -282,8 +280,7 @@ public class FMOD_DSP_PARAMETER_FLOAT_MAPPING extends Struct<FMOD_DSP_PARAMETER_
         }
 
         /** @return the value of the {@code type} field. */
-        @NativeType("FMOD_DSP_PARAMETER_FLOAT_MAPPING_TYPE")
-        public int type() { return FMOD_DSP_PARAMETER_FLOAT_MAPPING.ntype(address()); }
+        public @NativeType("FMOD_DSP_PARAMETER_FLOAT_MAPPING_TYPE") int type() { return FMOD_DSP_PARAMETER_FLOAT_MAPPING.ntype(address()); }
         /** @return a {@link FMOD_DSP_PARAMETER_FLOAT_MAPPING_PIECEWISE_LINEAR} view of the {@code piecewiselinearmapping} field. */
         public FMOD_DSP_PARAMETER_FLOAT_MAPPING_PIECEWISE_LINEAR piecewiselinearmapping() { return FMOD_DSP_PARAMETER_FLOAT_MAPPING.npiecewiselinearmapping(address()); }
 

@@ -14,7 +14,6 @@ import org.lwjgl.system.*;
 
 import static org.lwjgl.system.Checks.*;
 import static org.lwjgl.system.MemoryUtil.*;
-import static org.lwjgl.system.MemoryStack.*;
 
 /**
  * <pre><code>
@@ -41,7 +40,7 @@ public class VkDataGraphProcessingEngineCreateInfoARM extends Struct<VkDataGraph
         PPROCESSINGENGINES;
 
     static {
-        Layout layout = __struct(
+        var layout = __struct(
             __member(4),
             __member(POINTER_SIZE),
             __member(4),
@@ -73,24 +72,21 @@ public class VkDataGraphProcessingEngineCreateInfoARM extends Struct<VkDataGraph
      * <p>The created instance holds a strong reference to the container object.</p>
      */
     public VkDataGraphProcessingEngineCreateInfoARM(ByteBuffer container) {
-        super(memAddress(container), __checkContainer(container, SIZEOF));
+        __checkContainer(container, SIZEOF);
+        super(memAddress(container), container);
     }
 
     @Override
     public int sizeof() { return SIZEOF; }
 
     /** @return the value of the {@code sType} field. */
-    @NativeType("VkStructureType")
-    public int sType() { return nsType(address()); }
+    public @NativeType("VkStructureType") int sType() { return nsType(address()); }
     /** @return the value of the {@code pNext} field. */
-    @NativeType("void const *")
-    public long pNext() { return npNext(address()); }
+    public @NativeType("void const *") long pNext() { return npNext(address()); }
     /** @return the value of the {@code processingEngineCount} field. */
-    @NativeType("uint32_t")
-    public int processingEngineCount() { return nprocessingEngineCount(address()); }
+    public @NativeType("uint32_t") int processingEngineCount() { return nprocessingEngineCount(address()); }
     /** @return a {@link VkPhysicalDeviceDataGraphProcessingEngineARM.Buffer} view of the struct array pointed to by the {@code pProcessingEngines} field. */
-    @NativeType("VkPhysicalDeviceDataGraphProcessingEngineARM *")
-    public VkPhysicalDeviceDataGraphProcessingEngineARM.Buffer pProcessingEngines() { return npProcessingEngines(address()); }
+    public @NativeType("VkPhysicalDeviceDataGraphProcessingEngineARM *") VkPhysicalDeviceDataGraphProcessingEngineARM.Buffer pProcessingEngines() { return npProcessingEngines(address()); }
 
     /** Sets the specified value to the {@code sType} field. */
     public VkDataGraphProcessingEngineCreateInfoARM sType(@NativeType("VkStructureType") int value) { nsType(address(), value); return this; }
@@ -110,7 +106,6 @@ public class VkDataGraphProcessingEngineCreateInfoARM extends Struct<VkDataGraph
         sType(sType);
         pNext(pNext);
         pProcessingEngines(pProcessingEngines);
-
         return this;
     }
 
@@ -140,7 +135,7 @@ public class VkDataGraphProcessingEngineCreateInfoARM extends Struct<VkDataGraph
 
     /** Returns a new {@code VkDataGraphProcessingEngineCreateInfoARM} instance allocated with {@link BufferUtils}. */
     public static VkDataGraphProcessingEngineCreateInfoARM create() {
-        ByteBuffer container = BufferUtils.createByteBuffer(SIZEOF);
+        var container = BufferUtils.createByteBuffer(SIZEOF);
         return new VkDataGraphProcessingEngineCreateInfoARM(memAddress(container), container);
     }
 
@@ -178,7 +173,7 @@ public class VkDataGraphProcessingEngineCreateInfoARM extends Struct<VkDataGraph
      * @param capacity the buffer capacity
      */
     public static VkDataGraphProcessingEngineCreateInfoARM.Buffer create(int capacity) {
-        ByteBuffer container = __create(capacity, SIZEOF);
+        var container = __create(capacity, SIZEOF);
         return new Buffer(memAddress(container), container, -1, 0, capacity, capacity);
     }
 
@@ -237,13 +232,13 @@ public class VkDataGraphProcessingEngineCreateInfoARM extends Struct<VkDataGraph
 
     // -----------------------------------
 
-    /** Unsafe version of {@link #sType}. */
+    /** Unsafe version of {@link #sType() sType}. */
     public static int nsType(long struct) { return memGetInt(struct + VkDataGraphProcessingEngineCreateInfoARM.STYPE); }
-    /** Unsafe version of {@link #pNext}. */
+    /** Unsafe version of {@link #pNext() pNext}. */
     public static long npNext(long struct) { return memGetAddress(struct + VkDataGraphProcessingEngineCreateInfoARM.PNEXT); }
-    /** Unsafe version of {@link #processingEngineCount}. */
+    /** Unsafe version of {@link #processingEngineCount() processingEngineCount}. */
     public static int nprocessingEngineCount(long struct) { return memGetInt(struct + VkDataGraphProcessingEngineCreateInfoARM.PROCESSINGENGINECOUNT); }
-    /** Unsafe version of {@link #pProcessingEngines}. */
+    /** Unsafe version of {@link #pProcessingEngines() pProcessingEngines}. */
     public static VkPhysicalDeviceDataGraphProcessingEngineARM.Buffer npProcessingEngines(long struct) { return VkPhysicalDeviceDataGraphProcessingEngineARM.create(memGetAddress(struct + VkDataGraphProcessingEngineCreateInfoARM.PPROCESSINGENGINES), nprocessingEngineCount(struct)); }
 
     /** Unsafe version of {@link #sType(int) sType}. */
@@ -253,7 +248,10 @@ public class VkDataGraphProcessingEngineCreateInfoARM extends Struct<VkDataGraph
     /** Sets the specified value to the {@code processingEngineCount} field of the specified {@code struct}. */
     public static void nprocessingEngineCount(long struct, int value) { memPutInt(struct + VkDataGraphProcessingEngineCreateInfoARM.PROCESSINGENGINECOUNT, value); }
     /** Unsafe version of {@link #pProcessingEngines(VkPhysicalDeviceDataGraphProcessingEngineARM.Buffer) pProcessingEngines}. */
-    public static void npProcessingEngines(long struct, VkPhysicalDeviceDataGraphProcessingEngineARM.Buffer value) { memPutAddress(struct + VkDataGraphProcessingEngineCreateInfoARM.PPROCESSINGENGINES, value.address()); nprocessingEngineCount(struct, value.remaining()); }
+    public static void npProcessingEngines(long struct, VkPhysicalDeviceDataGraphProcessingEngineARM.Buffer value) {
+        memPutAddress(struct + VkDataGraphProcessingEngineCreateInfoARM.PPROCESSINGENGINES, value.address());
+        nprocessingEngineCount(struct, value.remaining());
+    }
 
     /**
      * Validates pointer members that should not be {@code NULL}.
@@ -308,17 +306,13 @@ public class VkDataGraphProcessingEngineCreateInfoARM extends Struct<VkDataGraph
         }
 
         /** @return the value of the {@code sType} field. */
-        @NativeType("VkStructureType")
-        public int sType() { return VkDataGraphProcessingEngineCreateInfoARM.nsType(address()); }
+        public @NativeType("VkStructureType") int sType() { return VkDataGraphProcessingEngineCreateInfoARM.nsType(address()); }
         /** @return the value of the {@code pNext} field. */
-        @NativeType("void const *")
-        public long pNext() { return VkDataGraphProcessingEngineCreateInfoARM.npNext(address()); }
+        public @NativeType("void const *") long pNext() { return VkDataGraphProcessingEngineCreateInfoARM.npNext(address()); }
         /** @return the value of the {@code processingEngineCount} field. */
-        @NativeType("uint32_t")
-        public int processingEngineCount() { return VkDataGraphProcessingEngineCreateInfoARM.nprocessingEngineCount(address()); }
+        public @NativeType("uint32_t") int processingEngineCount() { return VkDataGraphProcessingEngineCreateInfoARM.nprocessingEngineCount(address()); }
         /** @return a {@link VkPhysicalDeviceDataGraphProcessingEngineARM.Buffer} view of the struct array pointed to by the {@code pProcessingEngines} field. */
-        @NativeType("VkPhysicalDeviceDataGraphProcessingEngineARM *")
-        public VkPhysicalDeviceDataGraphProcessingEngineARM.Buffer pProcessingEngines() { return VkDataGraphProcessingEngineCreateInfoARM.npProcessingEngines(address()); }
+        public @NativeType("VkPhysicalDeviceDataGraphProcessingEngineARM *") VkPhysicalDeviceDataGraphProcessingEngineARM.Buffer pProcessingEngines() { return VkDataGraphProcessingEngineCreateInfoARM.npProcessingEngines(address()); }
 
         /** Sets the specified value to the {@code sType} field. */
         public VkDataGraphProcessingEngineCreateInfoARM.Buffer sType(@NativeType("VkStructureType") int value) { VkDataGraphProcessingEngineCreateInfoARM.nsType(address(), value); return this; }

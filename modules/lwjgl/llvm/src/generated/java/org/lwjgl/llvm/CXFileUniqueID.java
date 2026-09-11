@@ -14,7 +14,6 @@ import org.lwjgl.system.*;
 
 import static org.lwjgl.system.Checks.*;
 import static org.lwjgl.system.MemoryUtil.*;
-import static org.lwjgl.system.MemoryStack.*;
 
 /**
  * <pre>{@code
@@ -35,7 +34,7 @@ public class CXFileUniqueID extends Struct<CXFileUniqueID> implements NativeReso
         DATA;
 
     static {
-        Layout layout = __struct(
+        var layout = __struct(
             __array(8, 3)
         );
 
@@ -61,18 +60,17 @@ public class CXFileUniqueID extends Struct<CXFileUniqueID> implements NativeReso
      * <p>The created instance holds a strong reference to the container object.</p>
      */
     public CXFileUniqueID(ByteBuffer container) {
-        super(memAddress(container), __checkContainer(container, SIZEOF));
+        __checkContainer(container, SIZEOF);
+        super(memAddress(container), container);
     }
 
     @Override
     public int sizeof() { return SIZEOF; }
 
     /** @return a {@link LongBuffer} view of the {@code data} field. */
-    @NativeType("unsigned long long[3]")
-    public LongBuffer data() { return ndata(address()); }
+    public @NativeType("unsigned long long[3]") LongBuffer data() { return ndata(address()); }
     /** @return the value at the specified index of the {@code data} field. */
-    @NativeType("unsigned long long")
-    public long data(int index) { return ndata(address(), index); }
+    public @NativeType("unsigned long long") long data(int index) { return ndata(address(), index); }
 
     // -----------------------------------
 
@@ -88,7 +86,7 @@ public class CXFileUniqueID extends Struct<CXFileUniqueID> implements NativeReso
 
     /** Returns a new {@code CXFileUniqueID} instance allocated with {@link BufferUtils}. */
     public static CXFileUniqueID create() {
-        ByteBuffer container = BufferUtils.createByteBuffer(SIZEOF);
+        var container = BufferUtils.createByteBuffer(SIZEOF);
         return new CXFileUniqueID(memAddress(container), container);
     }
 
@@ -126,7 +124,7 @@ public class CXFileUniqueID extends Struct<CXFileUniqueID> implements NativeReso
      * @param capacity the buffer capacity
      */
     public static CXFileUniqueID.Buffer create(int capacity) {
-        ByteBuffer container = __create(capacity, SIZEOF);
+        var container = __create(capacity, SIZEOF);
         return new Buffer(memAddress(container), container, -1, 0, capacity, capacity);
     }
 
@@ -185,12 +183,10 @@ public class CXFileUniqueID extends Struct<CXFileUniqueID> implements NativeReso
 
     // -----------------------------------
 
-    /** Unsafe version of {@link #data}. */
+    /** Unsafe version of {@link #data() data}. */
     public static LongBuffer ndata(long struct) { return memLongBuffer(struct + CXFileUniqueID.DATA, 3); }
     /** Unsafe version of {@link #data(int) data}. */
-    public static long ndata(long struct, int index) {
-        return memGetLong(struct + CXFileUniqueID.DATA + check(index, 3) * 8);
-    }
+    public static long ndata(long struct, int index) { return memGetLong(struct + CXFileUniqueID.DATA + check(index, 3) * 8); }
 
     // -----------------------------------
 
@@ -236,11 +232,9 @@ public class CXFileUniqueID extends Struct<CXFileUniqueID> implements NativeReso
         }
 
         /** @return a {@link LongBuffer} view of the {@code data} field. */
-        @NativeType("unsigned long long[3]")
-        public LongBuffer data() { return CXFileUniqueID.ndata(address()); }
+        public @NativeType("unsigned long long[3]") LongBuffer data() { return CXFileUniqueID.ndata(address()); }
         /** @return the value at the specified index of the {@code data} field. */
-        @NativeType("unsigned long long")
-        public long data(int index) { return CXFileUniqueID.ndata(address(), index); }
+        public @NativeType("unsigned long long") long data(int index) { return CXFileUniqueID.ndata(address(), index); }
 
     }
 

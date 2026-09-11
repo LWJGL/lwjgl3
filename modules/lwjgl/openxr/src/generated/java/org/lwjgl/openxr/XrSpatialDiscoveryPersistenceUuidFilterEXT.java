@@ -14,7 +14,6 @@ import org.lwjgl.system.*;
 
 import static org.lwjgl.system.Checks.*;
 import static org.lwjgl.system.MemoryUtil.*;
-import static org.lwjgl.system.MemoryStack.*;
 
 /**
  * <pre><code>
@@ -41,7 +40,7 @@ public class XrSpatialDiscoveryPersistenceUuidFilterEXT extends Struct<XrSpatial
         PERSISTEDUUIDS;
 
     static {
-        Layout layout = __struct(
+        var layout = __struct(
             __member(4),
             __member(POINTER_SIZE),
             __member(4),
@@ -73,24 +72,21 @@ public class XrSpatialDiscoveryPersistenceUuidFilterEXT extends Struct<XrSpatial
      * <p>The created instance holds a strong reference to the container object.</p>
      */
     public XrSpatialDiscoveryPersistenceUuidFilterEXT(ByteBuffer container) {
-        super(memAddress(container), __checkContainer(container, SIZEOF));
+        __checkContainer(container, SIZEOF);
+        super(memAddress(container), container);
     }
 
     @Override
     public int sizeof() { return SIZEOF; }
 
     /** @return the value of the {@code type} field. */
-    @NativeType("XrStructureType")
-    public int type() { return ntype(address()); }
+    public @NativeType("XrStructureType") int type() { return ntype(address()); }
     /** @return the value of the {@code next} field. */
-    @NativeType("void const *")
-    public long next() { return nnext(address()); }
+    public @NativeType("void const *") long next() { return nnext(address()); }
     /** @return the value of the {@code persistedUuidCount} field. */
-    @NativeType("uint32_t")
-    public int persistedUuidCount() { return npersistedUuidCount(address()); }
+    public @NativeType("uint32_t") int persistedUuidCount() { return npersistedUuidCount(address()); }
     /** @return a {@link XrUuid.Buffer} view of the struct array pointed to by the {@code persistedUuids} field. */
-    @NativeType("XrUuid const *")
-    public XrUuid.Buffer persistedUuids() { return npersistedUuids(address()); }
+    public @NativeType("XrUuid const *") XrUuid.Buffer persistedUuids() { return npersistedUuids(address()); }
 
     /** Sets the specified value to the {@code type} field. */
     public XrSpatialDiscoveryPersistenceUuidFilterEXT type(@NativeType("XrStructureType") int value) { ntype(address(), value); return this; }
@@ -110,7 +106,6 @@ public class XrSpatialDiscoveryPersistenceUuidFilterEXT extends Struct<XrSpatial
         type(type);
         next(next);
         persistedUuids(persistedUuids);
-
         return this;
     }
 
@@ -140,7 +135,7 @@ public class XrSpatialDiscoveryPersistenceUuidFilterEXT extends Struct<XrSpatial
 
     /** Returns a new {@code XrSpatialDiscoveryPersistenceUuidFilterEXT} instance allocated with {@link BufferUtils}. */
     public static XrSpatialDiscoveryPersistenceUuidFilterEXT create() {
-        ByteBuffer container = BufferUtils.createByteBuffer(SIZEOF);
+        var container = BufferUtils.createByteBuffer(SIZEOF);
         return new XrSpatialDiscoveryPersistenceUuidFilterEXT(memAddress(container), container);
     }
 
@@ -178,7 +173,7 @@ public class XrSpatialDiscoveryPersistenceUuidFilterEXT extends Struct<XrSpatial
      * @param capacity the buffer capacity
      */
     public static XrSpatialDiscoveryPersistenceUuidFilterEXT.Buffer create(int capacity) {
-        ByteBuffer container = __create(capacity, SIZEOF);
+        var container = __create(capacity, SIZEOF);
         return new Buffer(memAddress(container), container, -1, 0, capacity, capacity);
     }
 
@@ -237,13 +232,13 @@ public class XrSpatialDiscoveryPersistenceUuidFilterEXT extends Struct<XrSpatial
 
     // -----------------------------------
 
-    /** Unsafe version of {@link #type}. */
+    /** Unsafe version of {@link #type() type}. */
     public static int ntype(long struct) { return memGetInt(struct + XrSpatialDiscoveryPersistenceUuidFilterEXT.TYPE); }
-    /** Unsafe version of {@link #next}. */
+    /** Unsafe version of {@link #next() next}. */
     public static long nnext(long struct) { return memGetAddress(struct + XrSpatialDiscoveryPersistenceUuidFilterEXT.NEXT); }
-    /** Unsafe version of {@link #persistedUuidCount}. */
+    /** Unsafe version of {@link #persistedUuidCount() persistedUuidCount}. */
     public static int npersistedUuidCount(long struct) { return memGetInt(struct + XrSpatialDiscoveryPersistenceUuidFilterEXT.PERSISTEDUUIDCOUNT); }
-    /** Unsafe version of {@link #persistedUuids}. */
+    /** Unsafe version of {@link #persistedUuids() persistedUuids}. */
     public static XrUuid.Buffer npersistedUuids(long struct) { return XrUuid.create(memGetAddress(struct + XrSpatialDiscoveryPersistenceUuidFilterEXT.PERSISTEDUUIDS), npersistedUuidCount(struct)); }
 
     /** Unsafe version of {@link #type(int) type}. */
@@ -253,7 +248,10 @@ public class XrSpatialDiscoveryPersistenceUuidFilterEXT extends Struct<XrSpatial
     /** Sets the specified value to the {@code persistedUuidCount} field of the specified {@code struct}. */
     public static void npersistedUuidCount(long struct, int value) { memPutInt(struct + XrSpatialDiscoveryPersistenceUuidFilterEXT.PERSISTEDUUIDCOUNT, value); }
     /** Unsafe version of {@link #persistedUuids(XrUuid.Buffer) persistedUuids}. */
-    public static void npersistedUuids(long struct, XrUuid.Buffer value) { memPutAddress(struct + XrSpatialDiscoveryPersistenceUuidFilterEXT.PERSISTEDUUIDS, value.address()); npersistedUuidCount(struct, value.remaining()); }
+    public static void npersistedUuids(long struct, XrUuid.Buffer value) {
+        memPutAddress(struct + XrSpatialDiscoveryPersistenceUuidFilterEXT.PERSISTEDUUIDS, value.address());
+        npersistedUuidCount(struct, value.remaining());
+    }
 
     /**
      * Validates pointer members that should not be {@code NULL}.
@@ -308,17 +306,13 @@ public class XrSpatialDiscoveryPersistenceUuidFilterEXT extends Struct<XrSpatial
         }
 
         /** @return the value of the {@code type} field. */
-        @NativeType("XrStructureType")
-        public int type() { return XrSpatialDiscoveryPersistenceUuidFilterEXT.ntype(address()); }
+        public @NativeType("XrStructureType") int type() { return XrSpatialDiscoveryPersistenceUuidFilterEXT.ntype(address()); }
         /** @return the value of the {@code next} field. */
-        @NativeType("void const *")
-        public long next() { return XrSpatialDiscoveryPersistenceUuidFilterEXT.nnext(address()); }
+        public @NativeType("void const *") long next() { return XrSpatialDiscoveryPersistenceUuidFilterEXT.nnext(address()); }
         /** @return the value of the {@code persistedUuidCount} field. */
-        @NativeType("uint32_t")
-        public int persistedUuidCount() { return XrSpatialDiscoveryPersistenceUuidFilterEXT.npersistedUuidCount(address()); }
+        public @NativeType("uint32_t") int persistedUuidCount() { return XrSpatialDiscoveryPersistenceUuidFilterEXT.npersistedUuidCount(address()); }
         /** @return a {@link XrUuid.Buffer} view of the struct array pointed to by the {@code persistedUuids} field. */
-        @NativeType("XrUuid const *")
-        public XrUuid.Buffer persistedUuids() { return XrSpatialDiscoveryPersistenceUuidFilterEXT.npersistedUuids(address()); }
+        public @NativeType("XrUuid const *") XrUuid.Buffer persistedUuids() { return XrSpatialDiscoveryPersistenceUuidFilterEXT.npersistedUuids(address()); }
 
         /** Sets the specified value to the {@code type} field. */
         public XrSpatialDiscoveryPersistenceUuidFilterEXT.Buffer type(@NativeType("XrStructureType") int value) { XrSpatialDiscoveryPersistenceUuidFilterEXT.ntype(address(), value); return this; }

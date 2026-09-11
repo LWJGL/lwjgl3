@@ -14,7 +14,6 @@ import org.lwjgl.system.*;
 
 import static org.lwjgl.system.Checks.*;
 import static org.lwjgl.system.MemoryUtil.*;
-import static org.lwjgl.system.MemoryStack.*;
 
 /**
  * <pre><code>
@@ -23,22 +22,22 @@ import static org.lwjgl.system.MemoryStack.*;
  *     char const * name;
  *     unsigned int version;
  *     FMOD_OUTPUT_METHOD method;
- *     {@link FMOD_OUTPUT_GETNUMDRIVERS_CALLBACKI FMOD_OUTPUT_GETNUMDRIVERS_CALLBACK} getnumdrivers;
- *     {@link FMOD_OUTPUT_GETDRIVERINFO_CALLBACKI FMOD_OUTPUT_GETDRIVERINFO_CALLBACK} getdriverinfo;
- *     {@link FMOD_OUTPUT_INIT_CALLBACKI FMOD_OUTPUT_INIT_CALLBACK} init;
- *     {@link FMOD_OUTPUT_START_CALLBACKI FMOD_OUTPUT_START_CALLBACK} start;
- *     {@link FMOD_OUTPUT_STOP_CALLBACKI FMOD_OUTPUT_STOP_CALLBACK} stop;
- *     {@link FMOD_OUTPUT_CLOSE_CALLBACKI FMOD_OUTPUT_CLOSE_CALLBACK} close;
- *     {@link FMOD_OUTPUT_UPDATE_CALLBACKI FMOD_OUTPUT_UPDATE_CALLBACK} update;
- *     {@link FMOD_OUTPUT_GETHANDLE_CALLBACKI FMOD_OUTPUT_GETHANDLE_CALLBACK} gethandle;
- *     {@link FMOD_OUTPUT_MIXER_CALLBACKI FMOD_OUTPUT_MIXER_CALLBACK} mixer;
- *     {@link FMOD_OUTPUT_OBJECT3DGETINFO_CALLBACKI FMOD_OUTPUT_OBJECT3DGETINFO_CALLBACK} object3dgetinfo;
- *     {@link FMOD_OUTPUT_OBJECT3DALLOC_CALLBACKI FMOD_OUTPUT_OBJECT3DALLOC_CALLBACK} object3dalloc;
- *     {@link FMOD_OUTPUT_OBJECT3DFREE_CALLBACKI FMOD_OUTPUT_OBJECT3DFREE_CALLBACK} object3dfree;
- *     {@link FMOD_OUTPUT_OBJECT3DUPDATE_CALLBACKI FMOD_OUTPUT_OBJECT3DUPDATE_CALLBACK} object3dupdate;
- *     {@link FMOD_OUTPUT_OPENPORT_CALLBACKI FMOD_OUTPUT_OPENPORT_CALLBACK} openport;
- *     {@link FMOD_OUTPUT_CLOSEPORT_CALLBACKI FMOD_OUTPUT_CLOSEPORT_CALLBACK} closeport;
- *     {@link FMOD_OUTPUT_DEVICELISTCHANGED_CALLBACKI FMOD_OUTPUT_DEVICELISTCHANGED_CALLBACK} devicelistchanged;
+ *     {@link FMOD_OUTPUT_GETNUMDRIVERS_CALLBACK FMOD_OUTPUT_GETNUMDRIVERS_CALLBACK} getnumdrivers;
+ *     {@link FMOD_OUTPUT_GETDRIVERINFO_CALLBACK FMOD_OUTPUT_GETDRIVERINFO_CALLBACK} getdriverinfo;
+ *     {@link FMOD_OUTPUT_INIT_CALLBACK FMOD_OUTPUT_INIT_CALLBACK} init;
+ *     {@link FMOD_OUTPUT_START_CALLBACK FMOD_OUTPUT_START_CALLBACK} start;
+ *     {@link FMOD_OUTPUT_STOP_CALLBACK FMOD_OUTPUT_STOP_CALLBACK} stop;
+ *     {@link FMOD_OUTPUT_CLOSE_CALLBACK FMOD_OUTPUT_CLOSE_CALLBACK} close;
+ *     {@link FMOD_OUTPUT_UPDATE_CALLBACK FMOD_OUTPUT_UPDATE_CALLBACK} update;
+ *     {@link FMOD_OUTPUT_GETHANDLE_CALLBACK FMOD_OUTPUT_GETHANDLE_CALLBACK} gethandle;
+ *     {@link FMOD_OUTPUT_MIXER_CALLBACK FMOD_OUTPUT_MIXER_CALLBACK} mixer;
+ *     {@link FMOD_OUTPUT_OBJECT3DGETINFO_CALLBACK FMOD_OUTPUT_OBJECT3DGETINFO_CALLBACK} object3dgetinfo;
+ *     {@link FMOD_OUTPUT_OBJECT3DALLOC_CALLBACK FMOD_OUTPUT_OBJECT3DALLOC_CALLBACK} object3dalloc;
+ *     {@link FMOD_OUTPUT_OBJECT3DFREE_CALLBACK FMOD_OUTPUT_OBJECT3DFREE_CALLBACK} object3dfree;
+ *     {@link FMOD_OUTPUT_OBJECT3DUPDATE_CALLBACK FMOD_OUTPUT_OBJECT3DUPDATE_CALLBACK} object3dupdate;
+ *     {@link FMOD_OUTPUT_OPENPORT_CALLBACK FMOD_OUTPUT_OPENPORT_CALLBACK} openport;
+ *     {@link FMOD_OUTPUT_CLOSEPORT_CALLBACK FMOD_OUTPUT_CLOSEPORT_CALLBACK} closeport;
+ *     {@link FMOD_OUTPUT_DEVICELISTCHANGED_CALLBACK FMOD_OUTPUT_DEVICELISTCHANGED_CALLBACK} devicelistchanged;
  * }</code></pre>
  */
 public class FMOD_OUTPUT_DESCRIPTION extends Struct<FMOD_OUTPUT_DESCRIPTION> implements NativeResource {
@@ -73,24 +72,24 @@ public class FMOD_OUTPUT_DESCRIPTION extends Struct<FMOD_OUTPUT_DESCRIPTION> imp
         DEVICELISTCHANGED;
 
     static {
-        java.util.Objects.requireNonNull(FMOD_OUTPUT_GETNUMDRIVERS_CALLBACKI.DESCRIPTOR);
-        java.util.Objects.requireNonNull(FMOD_OUTPUT_GETDRIVERINFO_CALLBACKI.DESCRIPTOR);
-        java.util.Objects.requireNonNull(FMOD_OUTPUT_INIT_CALLBACKI.DESCRIPTOR);
-        java.util.Objects.requireNonNull(FMOD_OUTPUT_START_CALLBACKI.DESCRIPTOR);
-        java.util.Objects.requireNonNull(FMOD_OUTPUT_STOP_CALLBACKI.DESCRIPTOR);
-        java.util.Objects.requireNonNull(FMOD_OUTPUT_CLOSE_CALLBACKI.DESCRIPTOR);
-        java.util.Objects.requireNonNull(FMOD_OUTPUT_UPDATE_CALLBACKI.DESCRIPTOR);
-        java.util.Objects.requireNonNull(FMOD_OUTPUT_GETHANDLE_CALLBACKI.DESCRIPTOR);
-        java.util.Objects.requireNonNull(FMOD_OUTPUT_MIXER_CALLBACKI.DESCRIPTOR);
-        java.util.Objects.requireNonNull(FMOD_OUTPUT_OBJECT3DGETINFO_CALLBACKI.DESCRIPTOR);
-        java.util.Objects.requireNonNull(FMOD_OUTPUT_OBJECT3DALLOC_CALLBACKI.DESCRIPTOR);
-        java.util.Objects.requireNonNull(FMOD_OUTPUT_OBJECT3DFREE_CALLBACKI.DESCRIPTOR);
-        java.util.Objects.requireNonNull(FMOD_OUTPUT_OBJECT3DUPDATE_CALLBACKI.DESCRIPTOR);
-        java.util.Objects.requireNonNull(FMOD_OUTPUT_OPENPORT_CALLBACKI.DESCRIPTOR);
-        java.util.Objects.requireNonNull(FMOD_OUTPUT_CLOSEPORT_CALLBACKI.DESCRIPTOR);
-        java.util.Objects.requireNonNull(FMOD_OUTPUT_DEVICELISTCHANGED_CALLBACKI.DESCRIPTOR);
+        java.util.Objects.requireNonNull(FMOD_OUTPUT_GETNUMDRIVERS_CALLBACK.$);
+        java.util.Objects.requireNonNull(FMOD_OUTPUT_GETDRIVERINFO_CALLBACK.$);
+        java.util.Objects.requireNonNull(FMOD_OUTPUT_INIT_CALLBACK.$);
+        java.util.Objects.requireNonNull(FMOD_OUTPUT_START_CALLBACK.$);
+        java.util.Objects.requireNonNull(FMOD_OUTPUT_STOP_CALLBACK.$);
+        java.util.Objects.requireNonNull(FMOD_OUTPUT_CLOSE_CALLBACK.$);
+        java.util.Objects.requireNonNull(FMOD_OUTPUT_UPDATE_CALLBACK.$);
+        java.util.Objects.requireNonNull(FMOD_OUTPUT_GETHANDLE_CALLBACK.$);
+        java.util.Objects.requireNonNull(FMOD_OUTPUT_MIXER_CALLBACK.$);
+        java.util.Objects.requireNonNull(FMOD_OUTPUT_OBJECT3DGETINFO_CALLBACK.$);
+        java.util.Objects.requireNonNull(FMOD_OUTPUT_OBJECT3DALLOC_CALLBACK.$);
+        java.util.Objects.requireNonNull(FMOD_OUTPUT_OBJECT3DFREE_CALLBACK.$);
+        java.util.Objects.requireNonNull(FMOD_OUTPUT_OBJECT3DUPDATE_CALLBACK.$);
+        java.util.Objects.requireNonNull(FMOD_OUTPUT_OPENPORT_CALLBACK.$);
+        java.util.Objects.requireNonNull(FMOD_OUTPUT_CLOSEPORT_CALLBACK.$);
+        java.util.Objects.requireNonNull(FMOD_OUTPUT_DEVICELISTCHANGED_CALLBACK.$);
 
-        Layout layout = __struct(
+        var layout = __struct(
             __member(4),
             __member(POINTER_SIZE),
             __member(4),
@@ -154,27 +153,23 @@ public class FMOD_OUTPUT_DESCRIPTION extends Struct<FMOD_OUTPUT_DESCRIPTION> imp
      * <p>The created instance holds a strong reference to the container object.</p>
      */
     public FMOD_OUTPUT_DESCRIPTION(ByteBuffer container) {
-        super(memAddress(container), __checkContainer(container, SIZEOF));
+        __checkContainer(container, SIZEOF);
+        super(memAddress(container), container);
     }
 
     @Override
     public int sizeof() { return SIZEOF; }
 
     /** @return the value of the {@code apiversion} field. */
-    @NativeType("unsigned int")
-    public int apiversion() { return napiversion(address()); }
+    public @NativeType("unsigned int") int apiversion() { return napiversion(address()); }
     /** @return a {@link ByteBuffer} view of the null-terminated string pointed to by the {@code name} field. */
-    @NativeType("char const *")
-    public ByteBuffer name() { return nname(address()); }
+    public @NativeType("char const *") ByteBuffer name() { return nname(address()); }
     /** @return the null-terminated string pointed to by the {@code name} field. */
-    @NativeType("char const *")
-    public String nameString() { return nnameString(address()); }
+    public @NativeType("char const *") String nameString() { return nnameString(address()); }
     /** @return the value of the {@code version} field. */
-    @NativeType("unsigned int")
-    public int version() { return nversion(address()); }
+    public @NativeType("unsigned int") int version() { return nversion(address()); }
     /** @return the value of the {@code method} field. */
-    @NativeType("FMOD_OUTPUT_METHOD")
-    public int method() { return nmethod(address()); }
+    public @NativeType("FMOD_OUTPUT_METHOD") int method() { return nmethod(address()); }
     /** @return the value of the {@code getnumdrivers} field. */
     public FMOD_OUTPUT_GETNUMDRIVERS_CALLBACK getnumdrivers() { return ngetnumdrivers(address()); }
     /** @return the value of the {@code getdriverinfo} field. */
@@ -217,37 +212,37 @@ public class FMOD_OUTPUT_DESCRIPTION extends Struct<FMOD_OUTPUT_DESCRIPTION> imp
     /** Sets the specified value to the {@code method} field. */
     public FMOD_OUTPUT_DESCRIPTION method(@NativeType("FMOD_OUTPUT_METHOD") int value) { nmethod(address(), value); return this; }
     /** Sets the specified value to the {@code getnumdrivers} field. */
-    public FMOD_OUTPUT_DESCRIPTION getnumdrivers(@NativeType("FMOD_OUTPUT_GETNUMDRIVERS_CALLBACK") FMOD_OUTPUT_GETNUMDRIVERS_CALLBACKI value) { ngetnumdrivers(address(), value); return this; }
+    public FMOD_OUTPUT_DESCRIPTION getnumdrivers(FMOD_OUTPUT_GETNUMDRIVERS_CALLBACK value) { ngetnumdrivers(address(), value); return this; }
     /** Sets the specified value to the {@code getdriverinfo} field. */
-    public FMOD_OUTPUT_DESCRIPTION getdriverinfo(@NativeType("FMOD_OUTPUT_GETDRIVERINFO_CALLBACK") FMOD_OUTPUT_GETDRIVERINFO_CALLBACKI value) { ngetdriverinfo(address(), value); return this; }
+    public FMOD_OUTPUT_DESCRIPTION getdriverinfo(FMOD_OUTPUT_GETDRIVERINFO_CALLBACK value) { ngetdriverinfo(address(), value); return this; }
     /** Sets the specified value to the {@code init} field. */
-    public FMOD_OUTPUT_DESCRIPTION init(@NativeType("FMOD_OUTPUT_INIT_CALLBACK") FMOD_OUTPUT_INIT_CALLBACKI value) { ninit(address(), value); return this; }
+    public FMOD_OUTPUT_DESCRIPTION init(FMOD_OUTPUT_INIT_CALLBACK value) { ninit(address(), value); return this; }
     /** Sets the specified value to the {@code start} field. */
-    public FMOD_OUTPUT_DESCRIPTION start(@Nullable @NativeType("FMOD_OUTPUT_START_CALLBACK") FMOD_OUTPUT_START_CALLBACKI value) { nstart(address(), value); return this; }
+    public FMOD_OUTPUT_DESCRIPTION start(@Nullable FMOD_OUTPUT_START_CALLBACK value) { nstart(address(), value); return this; }
     /** Sets the specified value to the {@code stop} field. */
-    public FMOD_OUTPUT_DESCRIPTION stop(@Nullable @NativeType("FMOD_OUTPUT_STOP_CALLBACK") FMOD_OUTPUT_STOP_CALLBACKI value) { nstop(address(), value); return this; }
+    public FMOD_OUTPUT_DESCRIPTION stop(@Nullable FMOD_OUTPUT_STOP_CALLBACK value) { nstop(address(), value); return this; }
     /** Sets the specified value to the {@code close} field. */
-    public FMOD_OUTPUT_DESCRIPTION close$(@Nullable @NativeType("FMOD_OUTPUT_CLOSE_CALLBACK") FMOD_OUTPUT_CLOSE_CALLBACKI value) { nclose$(address(), value); return this; }
+    public FMOD_OUTPUT_DESCRIPTION close$(@Nullable FMOD_OUTPUT_CLOSE_CALLBACK value) { nclose$(address(), value); return this; }
     /** Sets the specified value to the {@code update} field. */
-    public FMOD_OUTPUT_DESCRIPTION update(@Nullable @NativeType("FMOD_OUTPUT_UPDATE_CALLBACK") FMOD_OUTPUT_UPDATE_CALLBACKI value) { nupdate(address(), value); return this; }
+    public FMOD_OUTPUT_DESCRIPTION update(@Nullable FMOD_OUTPUT_UPDATE_CALLBACK value) { nupdate(address(), value); return this; }
     /** Sets the specified value to the {@code gethandle} field. */
-    public FMOD_OUTPUT_DESCRIPTION gethandle(@Nullable @NativeType("FMOD_OUTPUT_GETHANDLE_CALLBACK") FMOD_OUTPUT_GETHANDLE_CALLBACKI value) { ngethandle(address(), value); return this; }
+    public FMOD_OUTPUT_DESCRIPTION gethandle(@Nullable FMOD_OUTPUT_GETHANDLE_CALLBACK value) { ngethandle(address(), value); return this; }
     /** Sets the specified value to the {@code mixer} field. */
-    public FMOD_OUTPUT_DESCRIPTION mixer(@Nullable @NativeType("FMOD_OUTPUT_MIXER_CALLBACK") FMOD_OUTPUT_MIXER_CALLBACKI value) { nmixer(address(), value); return this; }
+    public FMOD_OUTPUT_DESCRIPTION mixer(@Nullable FMOD_OUTPUT_MIXER_CALLBACK value) { nmixer(address(), value); return this; }
     /** Sets the specified value to the {@code object3dgetinfo} field. */
-    public FMOD_OUTPUT_DESCRIPTION object3dgetinfo(@Nullable @NativeType("FMOD_OUTPUT_OBJECT3DGETINFO_CALLBACK") FMOD_OUTPUT_OBJECT3DGETINFO_CALLBACKI value) { nobject3dgetinfo(address(), value); return this; }
+    public FMOD_OUTPUT_DESCRIPTION object3dgetinfo(@Nullable FMOD_OUTPUT_OBJECT3DGETINFO_CALLBACK value) { nobject3dgetinfo(address(), value); return this; }
     /** Sets the specified value to the {@code object3dalloc} field. */
-    public FMOD_OUTPUT_DESCRIPTION object3dalloc(@Nullable @NativeType("FMOD_OUTPUT_OBJECT3DALLOC_CALLBACK") FMOD_OUTPUT_OBJECT3DALLOC_CALLBACKI value) { nobject3dalloc(address(), value); return this; }
+    public FMOD_OUTPUT_DESCRIPTION object3dalloc(@Nullable FMOD_OUTPUT_OBJECT3DALLOC_CALLBACK value) { nobject3dalloc(address(), value); return this; }
     /** Sets the specified value to the {@code object3dfree} field. */
-    public FMOD_OUTPUT_DESCRIPTION object3dfree(@Nullable @NativeType("FMOD_OUTPUT_OBJECT3DFREE_CALLBACK") FMOD_OUTPUT_OBJECT3DFREE_CALLBACKI value) { nobject3dfree(address(), value); return this; }
+    public FMOD_OUTPUT_DESCRIPTION object3dfree(@Nullable FMOD_OUTPUT_OBJECT3DFREE_CALLBACK value) { nobject3dfree(address(), value); return this; }
     /** Sets the specified value to the {@code object3dupdate} field. */
-    public FMOD_OUTPUT_DESCRIPTION object3dupdate(@Nullable @NativeType("FMOD_OUTPUT_OBJECT3DUPDATE_CALLBACK") FMOD_OUTPUT_OBJECT3DUPDATE_CALLBACKI value) { nobject3dupdate(address(), value); return this; }
+    public FMOD_OUTPUT_DESCRIPTION object3dupdate(@Nullable FMOD_OUTPUT_OBJECT3DUPDATE_CALLBACK value) { nobject3dupdate(address(), value); return this; }
     /** Sets the specified value to the {@code openport} field. */
-    public FMOD_OUTPUT_DESCRIPTION openport(@Nullable @NativeType("FMOD_OUTPUT_OPENPORT_CALLBACK") FMOD_OUTPUT_OPENPORT_CALLBACKI value) { nopenport(address(), value); return this; }
+    public FMOD_OUTPUT_DESCRIPTION openport(@Nullable FMOD_OUTPUT_OPENPORT_CALLBACK value) { nopenport(address(), value); return this; }
     /** Sets the specified value to the {@code closeport} field. */
-    public FMOD_OUTPUT_DESCRIPTION closeport(@Nullable @NativeType("FMOD_OUTPUT_CLOSEPORT_CALLBACK") FMOD_OUTPUT_CLOSEPORT_CALLBACKI value) { ncloseport(address(), value); return this; }
+    public FMOD_OUTPUT_DESCRIPTION closeport(@Nullable FMOD_OUTPUT_CLOSEPORT_CALLBACK value) { ncloseport(address(), value); return this; }
     /** Sets the specified value to the {@code devicelistchanged} field. */
-    public FMOD_OUTPUT_DESCRIPTION devicelistchanged(@Nullable @NativeType("FMOD_OUTPUT_DEVICELISTCHANGED_CALLBACK") FMOD_OUTPUT_DEVICELISTCHANGED_CALLBACKI value) { ndevicelistchanged(address(), value); return this; }
+    public FMOD_OUTPUT_DESCRIPTION devicelistchanged(@Nullable FMOD_OUTPUT_DEVICELISTCHANGED_CALLBACK value) { ndevicelistchanged(address(), value); return this; }
 
     /** Initializes this struct with the specified values. */
     public FMOD_OUTPUT_DESCRIPTION set(
@@ -255,22 +250,22 @@ public class FMOD_OUTPUT_DESCRIPTION extends Struct<FMOD_OUTPUT_DESCRIPTION> imp
         ByteBuffer name,
         int version,
         int method,
-        FMOD_OUTPUT_GETNUMDRIVERS_CALLBACKI getnumdrivers,
-        FMOD_OUTPUT_GETDRIVERINFO_CALLBACKI getdriverinfo,
-        FMOD_OUTPUT_INIT_CALLBACKI init,
-        @Nullable FMOD_OUTPUT_START_CALLBACKI start,
-        @Nullable FMOD_OUTPUT_STOP_CALLBACKI stop,
-        @Nullable FMOD_OUTPUT_CLOSE_CALLBACKI close$,
-        @Nullable FMOD_OUTPUT_UPDATE_CALLBACKI update,
-        @Nullable FMOD_OUTPUT_GETHANDLE_CALLBACKI gethandle,
-        @Nullable FMOD_OUTPUT_MIXER_CALLBACKI mixer,
-        @Nullable FMOD_OUTPUT_OBJECT3DGETINFO_CALLBACKI object3dgetinfo,
-        @Nullable FMOD_OUTPUT_OBJECT3DALLOC_CALLBACKI object3dalloc,
-        @Nullable FMOD_OUTPUT_OBJECT3DFREE_CALLBACKI object3dfree,
-        @Nullable FMOD_OUTPUT_OBJECT3DUPDATE_CALLBACKI object3dupdate,
-        @Nullable FMOD_OUTPUT_OPENPORT_CALLBACKI openport,
-        @Nullable FMOD_OUTPUT_CLOSEPORT_CALLBACKI closeport,
-        @Nullable FMOD_OUTPUT_DEVICELISTCHANGED_CALLBACKI devicelistchanged
+        FMOD_OUTPUT_GETNUMDRIVERS_CALLBACK getnumdrivers,
+        FMOD_OUTPUT_GETDRIVERINFO_CALLBACK getdriverinfo,
+        FMOD_OUTPUT_INIT_CALLBACK init,
+        @Nullable FMOD_OUTPUT_START_CALLBACK start,
+        @Nullable FMOD_OUTPUT_STOP_CALLBACK stop,
+        @Nullable FMOD_OUTPUT_CLOSE_CALLBACK close$,
+        @Nullable FMOD_OUTPUT_UPDATE_CALLBACK update,
+        @Nullable FMOD_OUTPUT_GETHANDLE_CALLBACK gethandle,
+        @Nullable FMOD_OUTPUT_MIXER_CALLBACK mixer,
+        @Nullable FMOD_OUTPUT_OBJECT3DGETINFO_CALLBACK object3dgetinfo,
+        @Nullable FMOD_OUTPUT_OBJECT3DALLOC_CALLBACK object3dalloc,
+        @Nullable FMOD_OUTPUT_OBJECT3DFREE_CALLBACK object3dfree,
+        @Nullable FMOD_OUTPUT_OBJECT3DUPDATE_CALLBACK object3dupdate,
+        @Nullable FMOD_OUTPUT_OPENPORT_CALLBACK openport,
+        @Nullable FMOD_OUTPUT_CLOSEPORT_CALLBACK closeport,
+        @Nullable FMOD_OUTPUT_DEVICELISTCHANGED_CALLBACK devicelistchanged
     ) {
         apiversion(apiversion);
         name(name);
@@ -292,7 +287,6 @@ public class FMOD_OUTPUT_DESCRIPTION extends Struct<FMOD_OUTPUT_DESCRIPTION> imp
         openport(openport);
         closeport(closeport);
         devicelistchanged(devicelistchanged);
-
         return this;
     }
 
@@ -322,7 +316,7 @@ public class FMOD_OUTPUT_DESCRIPTION extends Struct<FMOD_OUTPUT_DESCRIPTION> imp
 
     /** Returns a new {@code FMOD_OUTPUT_DESCRIPTION} instance allocated with {@link BufferUtils}. */
     public static FMOD_OUTPUT_DESCRIPTION create() {
-        ByteBuffer container = BufferUtils.createByteBuffer(SIZEOF);
+        var container = BufferUtils.createByteBuffer(SIZEOF);
         return new FMOD_OUTPUT_DESCRIPTION(memAddress(container), container);
     }
 
@@ -360,7 +354,7 @@ public class FMOD_OUTPUT_DESCRIPTION extends Struct<FMOD_OUTPUT_DESCRIPTION> imp
      * @param capacity the buffer capacity
      */
     public static FMOD_OUTPUT_DESCRIPTION.Buffer create(int capacity) {
-        ByteBuffer container = __create(capacity, SIZEOF);
+        var container = __create(capacity, SIZEOF);
         return new Buffer(memAddress(container), container, -1, 0, capacity, capacity);
     }
 
@@ -419,92 +413,94 @@ public class FMOD_OUTPUT_DESCRIPTION extends Struct<FMOD_OUTPUT_DESCRIPTION> imp
 
     // -----------------------------------
 
-    /** Unsafe version of {@link #apiversion}. */
+    /** Unsafe version of {@link #apiversion() apiversion}. */
     public static int napiversion(long struct) { return memGetInt(struct + FMOD_OUTPUT_DESCRIPTION.APIVERSION); }
-    /** Unsafe version of {@link #name}. */
+    /** Unsafe version of {@link #name() name}. */
     public static ByteBuffer nname(long struct) { return memByteBufferNT1(memGetAddress(struct + FMOD_OUTPUT_DESCRIPTION.NAME)); }
-    /** Unsafe version of {@link #nameString}. */
+    /** Unsafe version of {@link #nameString() nameString}. */
     public static String nnameString(long struct) { return memUTF8(memGetAddress(struct + FMOD_OUTPUT_DESCRIPTION.NAME)); }
-    /** Unsafe version of {@link #version}. */
+    /** Unsafe version of {@link #version() version}. */
     public static int nversion(long struct) { return memGetInt(struct + FMOD_OUTPUT_DESCRIPTION.VERSION); }
-    /** Unsafe version of {@link #method}. */
+    /** Unsafe version of {@link #method() method}. */
     public static int nmethod(long struct) { return memGetInt(struct + FMOD_OUTPUT_DESCRIPTION.METHOD); }
-    /** Unsafe version of {@link #getnumdrivers}. */
+    /** Unsafe version of {@link #getnumdrivers() getnumdrivers}. */
     public static FMOD_OUTPUT_GETNUMDRIVERS_CALLBACK ngetnumdrivers(long struct) { return FMOD_OUTPUT_GETNUMDRIVERS_CALLBACK.create(memGetAddress(struct + FMOD_OUTPUT_DESCRIPTION.GETNUMDRIVERS)); }
-    /** Unsafe version of {@link #getdriverinfo}. */
+    /** Unsafe version of {@link #getdriverinfo() getdriverinfo}. */
     public static FMOD_OUTPUT_GETDRIVERINFO_CALLBACK ngetdriverinfo(long struct) { return FMOD_OUTPUT_GETDRIVERINFO_CALLBACK.create(memGetAddress(struct + FMOD_OUTPUT_DESCRIPTION.GETDRIVERINFO)); }
-    /** Unsafe version of {@link #init}. */
+    /** Unsafe version of {@link #init() init}. */
     public static FMOD_OUTPUT_INIT_CALLBACK ninit(long struct) { return FMOD_OUTPUT_INIT_CALLBACK.create(memGetAddress(struct + FMOD_OUTPUT_DESCRIPTION.INIT)); }
-    /** Unsafe version of {@link #start}. */
+    /** Unsafe version of {@link #start() start}. */
     public static @Nullable FMOD_OUTPUT_START_CALLBACK nstart(long struct) { return FMOD_OUTPUT_START_CALLBACK.createSafe(memGetAddress(struct + FMOD_OUTPUT_DESCRIPTION.START)); }
-    /** Unsafe version of {@link #stop}. */
+    /** Unsafe version of {@link #stop() stop}. */
     public static @Nullable FMOD_OUTPUT_STOP_CALLBACK nstop(long struct) { return FMOD_OUTPUT_STOP_CALLBACK.createSafe(memGetAddress(struct + FMOD_OUTPUT_DESCRIPTION.STOP)); }
-    /** Unsafe version of {@link #close$}. */
+    /** Unsafe version of {@link #close$() close$}. */
     public static @Nullable FMOD_OUTPUT_CLOSE_CALLBACK nclose$(long struct) { return FMOD_OUTPUT_CLOSE_CALLBACK.createSafe(memGetAddress(struct + FMOD_OUTPUT_DESCRIPTION.CLOSE)); }
-    /** Unsafe version of {@link #update}. */
+    /** Unsafe version of {@link #update() update}. */
     public static @Nullable FMOD_OUTPUT_UPDATE_CALLBACK nupdate(long struct) { return FMOD_OUTPUT_UPDATE_CALLBACK.createSafe(memGetAddress(struct + FMOD_OUTPUT_DESCRIPTION.UPDATE)); }
-    /** Unsafe version of {@link #gethandle}. */
+    /** Unsafe version of {@link #gethandle() gethandle}. */
     public static @Nullable FMOD_OUTPUT_GETHANDLE_CALLBACK ngethandle(long struct) { return FMOD_OUTPUT_GETHANDLE_CALLBACK.createSafe(memGetAddress(struct + FMOD_OUTPUT_DESCRIPTION.GETHANDLE)); }
-    /** Unsafe version of {@link #mixer}. */
+    /** Unsafe version of {@link #mixer() mixer}. */
     public static @Nullable FMOD_OUTPUT_MIXER_CALLBACK nmixer(long struct) { return FMOD_OUTPUT_MIXER_CALLBACK.createSafe(memGetAddress(struct + FMOD_OUTPUT_DESCRIPTION.MIXER)); }
-    /** Unsafe version of {@link #object3dgetinfo}. */
+    /** Unsafe version of {@link #object3dgetinfo() object3dgetinfo}. */
     public static @Nullable FMOD_OUTPUT_OBJECT3DGETINFO_CALLBACK nobject3dgetinfo(long struct) { return FMOD_OUTPUT_OBJECT3DGETINFO_CALLBACK.createSafe(memGetAddress(struct + FMOD_OUTPUT_DESCRIPTION.OBJECT3DGETINFO)); }
-    /** Unsafe version of {@link #object3dalloc}. */
+    /** Unsafe version of {@link #object3dalloc() object3dalloc}. */
     public static @Nullable FMOD_OUTPUT_OBJECT3DALLOC_CALLBACK nobject3dalloc(long struct) { return FMOD_OUTPUT_OBJECT3DALLOC_CALLBACK.createSafe(memGetAddress(struct + FMOD_OUTPUT_DESCRIPTION.OBJECT3DALLOC)); }
-    /** Unsafe version of {@link #object3dfree}. */
+    /** Unsafe version of {@link #object3dfree() object3dfree}. */
     public static @Nullable FMOD_OUTPUT_OBJECT3DFREE_CALLBACK nobject3dfree(long struct) { return FMOD_OUTPUT_OBJECT3DFREE_CALLBACK.createSafe(memGetAddress(struct + FMOD_OUTPUT_DESCRIPTION.OBJECT3DFREE)); }
-    /** Unsafe version of {@link #object3dupdate}. */
+    /** Unsafe version of {@link #object3dupdate() object3dupdate}. */
     public static @Nullable FMOD_OUTPUT_OBJECT3DUPDATE_CALLBACK nobject3dupdate(long struct) { return FMOD_OUTPUT_OBJECT3DUPDATE_CALLBACK.createSafe(memGetAddress(struct + FMOD_OUTPUT_DESCRIPTION.OBJECT3DUPDATE)); }
-    /** Unsafe version of {@link #openport}. */
+    /** Unsafe version of {@link #openport() openport}. */
     public static @Nullable FMOD_OUTPUT_OPENPORT_CALLBACK nopenport(long struct) { return FMOD_OUTPUT_OPENPORT_CALLBACK.createSafe(memGetAddress(struct + FMOD_OUTPUT_DESCRIPTION.OPENPORT)); }
-    /** Unsafe version of {@link #closeport}. */
+    /** Unsafe version of {@link #closeport() closeport}. */
     public static @Nullable FMOD_OUTPUT_CLOSEPORT_CALLBACK ncloseport(long struct) { return FMOD_OUTPUT_CLOSEPORT_CALLBACK.createSafe(memGetAddress(struct + FMOD_OUTPUT_DESCRIPTION.CLOSEPORT)); }
-    /** Unsafe version of {@link #devicelistchanged}. */
+    /** Unsafe version of {@link #devicelistchanged() devicelistchanged}. */
     public static @Nullable FMOD_OUTPUT_DEVICELISTCHANGED_CALLBACK ndevicelistchanged(long struct) { return FMOD_OUTPUT_DEVICELISTCHANGED_CALLBACK.createSafe(memGetAddress(struct + FMOD_OUTPUT_DESCRIPTION.DEVICELISTCHANGED)); }
 
     /** Unsafe version of {@link #apiversion(int) apiversion}. */
     public static void napiversion(long struct, int value) { memPutInt(struct + FMOD_OUTPUT_DESCRIPTION.APIVERSION, value); }
     /** Unsafe version of {@link #name(ByteBuffer) name}. */
     public static void nname(long struct, ByteBuffer value) {
-        if (CHECKS) { checkNT1(value); }
+        if (CHECKS) {
+            checkNT1(value);
+        }
         memPutAddress(struct + FMOD_OUTPUT_DESCRIPTION.NAME, memAddress(value));
     }
     /** Unsafe version of {@link #version(int) version}. */
     public static void nversion(long struct, int value) { memPutInt(struct + FMOD_OUTPUT_DESCRIPTION.VERSION, value); }
     /** Unsafe version of {@link #method(int) method}. */
     public static void nmethod(long struct, int value) { memPutInt(struct + FMOD_OUTPUT_DESCRIPTION.METHOD, value); }
-    /** Unsafe version of {@link #getnumdrivers(FMOD_OUTPUT_GETNUMDRIVERS_CALLBACKI) getnumdrivers}. */
-    public static void ngetnumdrivers(long struct, FMOD_OUTPUT_GETNUMDRIVERS_CALLBACKI value) { memPutAddress(struct + FMOD_OUTPUT_DESCRIPTION.GETNUMDRIVERS, value.address()); }
-    /** Unsafe version of {@link #getdriverinfo(FMOD_OUTPUT_GETDRIVERINFO_CALLBACKI) getdriverinfo}. */
-    public static void ngetdriverinfo(long struct, FMOD_OUTPUT_GETDRIVERINFO_CALLBACKI value) { memPutAddress(struct + FMOD_OUTPUT_DESCRIPTION.GETDRIVERINFO, value.address()); }
-    /** Unsafe version of {@link #init(FMOD_OUTPUT_INIT_CALLBACKI) init}. */
-    public static void ninit(long struct, FMOD_OUTPUT_INIT_CALLBACKI value) { memPutAddress(struct + FMOD_OUTPUT_DESCRIPTION.INIT, value.address()); }
-    /** Unsafe version of {@link #start(FMOD_OUTPUT_START_CALLBACKI) start}. */
-    public static void nstart(long struct, @Nullable FMOD_OUTPUT_START_CALLBACKI value) { memPutAddress(struct + FMOD_OUTPUT_DESCRIPTION.START, memAddressSafe(value)); }
-    /** Unsafe version of {@link #stop(FMOD_OUTPUT_STOP_CALLBACKI) stop}. */
-    public static void nstop(long struct, @Nullable FMOD_OUTPUT_STOP_CALLBACKI value) { memPutAddress(struct + FMOD_OUTPUT_DESCRIPTION.STOP, memAddressSafe(value)); }
-    /** Unsafe version of {@link #close$(FMOD_OUTPUT_CLOSE_CALLBACKI) close$}. */
-    public static void nclose$(long struct, @Nullable FMOD_OUTPUT_CLOSE_CALLBACKI value) { memPutAddress(struct + FMOD_OUTPUT_DESCRIPTION.CLOSE, memAddressSafe(value)); }
-    /** Unsafe version of {@link #update(FMOD_OUTPUT_UPDATE_CALLBACKI) update}. */
-    public static void nupdate(long struct, @Nullable FMOD_OUTPUT_UPDATE_CALLBACKI value) { memPutAddress(struct + FMOD_OUTPUT_DESCRIPTION.UPDATE, memAddressSafe(value)); }
-    /** Unsafe version of {@link #gethandle(FMOD_OUTPUT_GETHANDLE_CALLBACKI) gethandle}. */
-    public static void ngethandle(long struct, @Nullable FMOD_OUTPUT_GETHANDLE_CALLBACKI value) { memPutAddress(struct + FMOD_OUTPUT_DESCRIPTION.GETHANDLE, memAddressSafe(value)); }
-    /** Unsafe version of {@link #mixer(FMOD_OUTPUT_MIXER_CALLBACKI) mixer}. */
-    public static void nmixer(long struct, @Nullable FMOD_OUTPUT_MIXER_CALLBACKI value) { memPutAddress(struct + FMOD_OUTPUT_DESCRIPTION.MIXER, memAddressSafe(value)); }
-    /** Unsafe version of {@link #object3dgetinfo(FMOD_OUTPUT_OBJECT3DGETINFO_CALLBACKI) object3dgetinfo}. */
-    public static void nobject3dgetinfo(long struct, @Nullable FMOD_OUTPUT_OBJECT3DGETINFO_CALLBACKI value) { memPutAddress(struct + FMOD_OUTPUT_DESCRIPTION.OBJECT3DGETINFO, memAddressSafe(value)); }
-    /** Unsafe version of {@link #object3dalloc(FMOD_OUTPUT_OBJECT3DALLOC_CALLBACKI) object3dalloc}. */
-    public static void nobject3dalloc(long struct, @Nullable FMOD_OUTPUT_OBJECT3DALLOC_CALLBACKI value) { memPutAddress(struct + FMOD_OUTPUT_DESCRIPTION.OBJECT3DALLOC, memAddressSafe(value)); }
-    /** Unsafe version of {@link #object3dfree(FMOD_OUTPUT_OBJECT3DFREE_CALLBACKI) object3dfree}. */
-    public static void nobject3dfree(long struct, @Nullable FMOD_OUTPUT_OBJECT3DFREE_CALLBACKI value) { memPutAddress(struct + FMOD_OUTPUT_DESCRIPTION.OBJECT3DFREE, memAddressSafe(value)); }
-    /** Unsafe version of {@link #object3dupdate(FMOD_OUTPUT_OBJECT3DUPDATE_CALLBACKI) object3dupdate}. */
-    public static void nobject3dupdate(long struct, @Nullable FMOD_OUTPUT_OBJECT3DUPDATE_CALLBACKI value) { memPutAddress(struct + FMOD_OUTPUT_DESCRIPTION.OBJECT3DUPDATE, memAddressSafe(value)); }
-    /** Unsafe version of {@link #openport(FMOD_OUTPUT_OPENPORT_CALLBACKI) openport}. */
-    public static void nopenport(long struct, @Nullable FMOD_OUTPUT_OPENPORT_CALLBACKI value) { memPutAddress(struct + FMOD_OUTPUT_DESCRIPTION.OPENPORT, memAddressSafe(value)); }
-    /** Unsafe version of {@link #closeport(FMOD_OUTPUT_CLOSEPORT_CALLBACKI) closeport}. */
-    public static void ncloseport(long struct, @Nullable FMOD_OUTPUT_CLOSEPORT_CALLBACKI value) { memPutAddress(struct + FMOD_OUTPUT_DESCRIPTION.CLOSEPORT, memAddressSafe(value)); }
-    /** Unsafe version of {@link #devicelistchanged(FMOD_OUTPUT_DEVICELISTCHANGED_CALLBACKI) devicelistchanged}. */
-    public static void ndevicelistchanged(long struct, @Nullable FMOD_OUTPUT_DEVICELISTCHANGED_CALLBACKI value) { memPutAddress(struct + FMOD_OUTPUT_DESCRIPTION.DEVICELISTCHANGED, memAddressSafe(value)); }
+    /** Unsafe version of {@link #getnumdrivers(FMOD_OUTPUT_GETNUMDRIVERS_CALLBACK) getnumdrivers}. */
+    public static void ngetnumdrivers(long struct, FMOD_OUTPUT_GETNUMDRIVERS_CALLBACK value) { memPutAddress(struct + FMOD_OUTPUT_DESCRIPTION.GETNUMDRIVERS, value.address()); }
+    /** Unsafe version of {@link #getdriverinfo(FMOD_OUTPUT_GETDRIVERINFO_CALLBACK) getdriverinfo}. */
+    public static void ngetdriverinfo(long struct, FMOD_OUTPUT_GETDRIVERINFO_CALLBACK value) { memPutAddress(struct + FMOD_OUTPUT_DESCRIPTION.GETDRIVERINFO, value.address()); }
+    /** Unsafe version of {@link #init(FMOD_OUTPUT_INIT_CALLBACK) init}. */
+    public static void ninit(long struct, FMOD_OUTPUT_INIT_CALLBACK value) { memPutAddress(struct + FMOD_OUTPUT_DESCRIPTION.INIT, value.address()); }
+    /** Unsafe version of {@link #start(FMOD_OUTPUT_START_CALLBACK) start}. */
+    public static void nstart(long struct, @Nullable FMOD_OUTPUT_START_CALLBACK value) { memPutAddress(struct + FMOD_OUTPUT_DESCRIPTION.START, memAddressSafe(value)); }
+    /** Unsafe version of {@link #stop(FMOD_OUTPUT_STOP_CALLBACK) stop}. */
+    public static void nstop(long struct, @Nullable FMOD_OUTPUT_STOP_CALLBACK value) { memPutAddress(struct + FMOD_OUTPUT_DESCRIPTION.STOP, memAddressSafe(value)); }
+    /** Unsafe version of {@link #close$(FMOD_OUTPUT_CLOSE_CALLBACK) close$}. */
+    public static void nclose$(long struct, @Nullable FMOD_OUTPUT_CLOSE_CALLBACK value) { memPutAddress(struct + FMOD_OUTPUT_DESCRIPTION.CLOSE, memAddressSafe(value)); }
+    /** Unsafe version of {@link #update(FMOD_OUTPUT_UPDATE_CALLBACK) update}. */
+    public static void nupdate(long struct, @Nullable FMOD_OUTPUT_UPDATE_CALLBACK value) { memPutAddress(struct + FMOD_OUTPUT_DESCRIPTION.UPDATE, memAddressSafe(value)); }
+    /** Unsafe version of {@link #gethandle(FMOD_OUTPUT_GETHANDLE_CALLBACK) gethandle}. */
+    public static void ngethandle(long struct, @Nullable FMOD_OUTPUT_GETHANDLE_CALLBACK value) { memPutAddress(struct + FMOD_OUTPUT_DESCRIPTION.GETHANDLE, memAddressSafe(value)); }
+    /** Unsafe version of {@link #mixer(FMOD_OUTPUT_MIXER_CALLBACK) mixer}. */
+    public static void nmixer(long struct, @Nullable FMOD_OUTPUT_MIXER_CALLBACK value) { memPutAddress(struct + FMOD_OUTPUT_DESCRIPTION.MIXER, memAddressSafe(value)); }
+    /** Unsafe version of {@link #object3dgetinfo(FMOD_OUTPUT_OBJECT3DGETINFO_CALLBACK) object3dgetinfo}. */
+    public static void nobject3dgetinfo(long struct, @Nullable FMOD_OUTPUT_OBJECT3DGETINFO_CALLBACK value) { memPutAddress(struct + FMOD_OUTPUT_DESCRIPTION.OBJECT3DGETINFO, memAddressSafe(value)); }
+    /** Unsafe version of {@link #object3dalloc(FMOD_OUTPUT_OBJECT3DALLOC_CALLBACK) object3dalloc}. */
+    public static void nobject3dalloc(long struct, @Nullable FMOD_OUTPUT_OBJECT3DALLOC_CALLBACK value) { memPutAddress(struct + FMOD_OUTPUT_DESCRIPTION.OBJECT3DALLOC, memAddressSafe(value)); }
+    /** Unsafe version of {@link #object3dfree(FMOD_OUTPUT_OBJECT3DFREE_CALLBACK) object3dfree}. */
+    public static void nobject3dfree(long struct, @Nullable FMOD_OUTPUT_OBJECT3DFREE_CALLBACK value) { memPutAddress(struct + FMOD_OUTPUT_DESCRIPTION.OBJECT3DFREE, memAddressSafe(value)); }
+    /** Unsafe version of {@link #object3dupdate(FMOD_OUTPUT_OBJECT3DUPDATE_CALLBACK) object3dupdate}. */
+    public static void nobject3dupdate(long struct, @Nullable FMOD_OUTPUT_OBJECT3DUPDATE_CALLBACK value) { memPutAddress(struct + FMOD_OUTPUT_DESCRIPTION.OBJECT3DUPDATE, memAddressSafe(value)); }
+    /** Unsafe version of {@link #openport(FMOD_OUTPUT_OPENPORT_CALLBACK) openport}. */
+    public static void nopenport(long struct, @Nullable FMOD_OUTPUT_OPENPORT_CALLBACK value) { memPutAddress(struct + FMOD_OUTPUT_DESCRIPTION.OPENPORT, memAddressSafe(value)); }
+    /** Unsafe version of {@link #closeport(FMOD_OUTPUT_CLOSEPORT_CALLBACK) closeport}. */
+    public static void ncloseport(long struct, @Nullable FMOD_OUTPUT_CLOSEPORT_CALLBACK value) { memPutAddress(struct + FMOD_OUTPUT_DESCRIPTION.CLOSEPORT, memAddressSafe(value)); }
+    /** Unsafe version of {@link #devicelistchanged(FMOD_OUTPUT_DEVICELISTCHANGED_CALLBACK) devicelistchanged}. */
+    public static void ndevicelistchanged(long struct, @Nullable FMOD_OUTPUT_DEVICELISTCHANGED_CALLBACK value) { memPutAddress(struct + FMOD_OUTPUT_DESCRIPTION.DEVICELISTCHANGED, memAddressSafe(value)); }
 
     /**
      * Validates pointer members that should not be {@code NULL}.
@@ -562,20 +558,15 @@ public class FMOD_OUTPUT_DESCRIPTION extends Struct<FMOD_OUTPUT_DESCRIPTION> imp
         }
 
         /** @return the value of the {@code apiversion} field. */
-        @NativeType("unsigned int")
-        public int apiversion() { return FMOD_OUTPUT_DESCRIPTION.napiversion(address()); }
+        public @NativeType("unsigned int") int apiversion() { return FMOD_OUTPUT_DESCRIPTION.napiversion(address()); }
         /** @return a {@link ByteBuffer} view of the null-terminated string pointed to by the {@code name} field. */
-        @NativeType("char const *")
-        public ByteBuffer name() { return FMOD_OUTPUT_DESCRIPTION.nname(address()); }
+        public @NativeType("char const *") ByteBuffer name() { return FMOD_OUTPUT_DESCRIPTION.nname(address()); }
         /** @return the null-terminated string pointed to by the {@code name} field. */
-        @NativeType("char const *")
-        public String nameString() { return FMOD_OUTPUT_DESCRIPTION.nnameString(address()); }
+        public @NativeType("char const *") String nameString() { return FMOD_OUTPUT_DESCRIPTION.nnameString(address()); }
         /** @return the value of the {@code version} field. */
-        @NativeType("unsigned int")
-        public int version() { return FMOD_OUTPUT_DESCRIPTION.nversion(address()); }
+        public @NativeType("unsigned int") int version() { return FMOD_OUTPUT_DESCRIPTION.nversion(address()); }
         /** @return the value of the {@code method} field. */
-        @NativeType("FMOD_OUTPUT_METHOD")
-        public int method() { return FMOD_OUTPUT_DESCRIPTION.nmethod(address()); }
+        public @NativeType("FMOD_OUTPUT_METHOD") int method() { return FMOD_OUTPUT_DESCRIPTION.nmethod(address()); }
         /** @return the value of the {@code getnumdrivers} field. */
         public FMOD_OUTPUT_GETNUMDRIVERS_CALLBACK getnumdrivers() { return FMOD_OUTPUT_DESCRIPTION.ngetnumdrivers(address()); }
         /** @return the value of the {@code getdriverinfo} field. */
@@ -618,37 +609,37 @@ public class FMOD_OUTPUT_DESCRIPTION extends Struct<FMOD_OUTPUT_DESCRIPTION> imp
         /** Sets the specified value to the {@code method} field. */
         public FMOD_OUTPUT_DESCRIPTION.Buffer method(@NativeType("FMOD_OUTPUT_METHOD") int value) { FMOD_OUTPUT_DESCRIPTION.nmethod(address(), value); return this; }
         /** Sets the specified value to the {@code getnumdrivers} field. */
-        public FMOD_OUTPUT_DESCRIPTION.Buffer getnumdrivers(@NativeType("FMOD_OUTPUT_GETNUMDRIVERS_CALLBACK") FMOD_OUTPUT_GETNUMDRIVERS_CALLBACKI value) { FMOD_OUTPUT_DESCRIPTION.ngetnumdrivers(address(), value); return this; }
+        public FMOD_OUTPUT_DESCRIPTION.Buffer getnumdrivers(FMOD_OUTPUT_GETNUMDRIVERS_CALLBACK value) { FMOD_OUTPUT_DESCRIPTION.ngetnumdrivers(address(), value); return this; }
         /** Sets the specified value to the {@code getdriverinfo} field. */
-        public FMOD_OUTPUT_DESCRIPTION.Buffer getdriverinfo(@NativeType("FMOD_OUTPUT_GETDRIVERINFO_CALLBACK") FMOD_OUTPUT_GETDRIVERINFO_CALLBACKI value) { FMOD_OUTPUT_DESCRIPTION.ngetdriverinfo(address(), value); return this; }
+        public FMOD_OUTPUT_DESCRIPTION.Buffer getdriverinfo(FMOD_OUTPUT_GETDRIVERINFO_CALLBACK value) { FMOD_OUTPUT_DESCRIPTION.ngetdriverinfo(address(), value); return this; }
         /** Sets the specified value to the {@code init} field. */
-        public FMOD_OUTPUT_DESCRIPTION.Buffer init(@NativeType("FMOD_OUTPUT_INIT_CALLBACK") FMOD_OUTPUT_INIT_CALLBACKI value) { FMOD_OUTPUT_DESCRIPTION.ninit(address(), value); return this; }
+        public FMOD_OUTPUT_DESCRIPTION.Buffer init(FMOD_OUTPUT_INIT_CALLBACK value) { FMOD_OUTPUT_DESCRIPTION.ninit(address(), value); return this; }
         /** Sets the specified value to the {@code start} field. */
-        public FMOD_OUTPUT_DESCRIPTION.Buffer start(@Nullable @NativeType("FMOD_OUTPUT_START_CALLBACK") FMOD_OUTPUT_START_CALLBACKI value) { FMOD_OUTPUT_DESCRIPTION.nstart(address(), value); return this; }
+        public FMOD_OUTPUT_DESCRIPTION.Buffer start(@Nullable FMOD_OUTPUT_START_CALLBACK value) { FMOD_OUTPUT_DESCRIPTION.nstart(address(), value); return this; }
         /** Sets the specified value to the {@code stop} field. */
-        public FMOD_OUTPUT_DESCRIPTION.Buffer stop(@Nullable @NativeType("FMOD_OUTPUT_STOP_CALLBACK") FMOD_OUTPUT_STOP_CALLBACKI value) { FMOD_OUTPUT_DESCRIPTION.nstop(address(), value); return this; }
+        public FMOD_OUTPUT_DESCRIPTION.Buffer stop(@Nullable FMOD_OUTPUT_STOP_CALLBACK value) { FMOD_OUTPUT_DESCRIPTION.nstop(address(), value); return this; }
         /** Sets the specified value to the {@code close} field. */
-        public FMOD_OUTPUT_DESCRIPTION.Buffer close$(@Nullable @NativeType("FMOD_OUTPUT_CLOSE_CALLBACK") FMOD_OUTPUT_CLOSE_CALLBACKI value) { FMOD_OUTPUT_DESCRIPTION.nclose$(address(), value); return this; }
+        public FMOD_OUTPUT_DESCRIPTION.Buffer close$(@Nullable FMOD_OUTPUT_CLOSE_CALLBACK value) { FMOD_OUTPUT_DESCRIPTION.nclose$(address(), value); return this; }
         /** Sets the specified value to the {@code update} field. */
-        public FMOD_OUTPUT_DESCRIPTION.Buffer update(@Nullable @NativeType("FMOD_OUTPUT_UPDATE_CALLBACK") FMOD_OUTPUT_UPDATE_CALLBACKI value) { FMOD_OUTPUT_DESCRIPTION.nupdate(address(), value); return this; }
+        public FMOD_OUTPUT_DESCRIPTION.Buffer update(@Nullable FMOD_OUTPUT_UPDATE_CALLBACK value) { FMOD_OUTPUT_DESCRIPTION.nupdate(address(), value); return this; }
         /** Sets the specified value to the {@code gethandle} field. */
-        public FMOD_OUTPUT_DESCRIPTION.Buffer gethandle(@Nullable @NativeType("FMOD_OUTPUT_GETHANDLE_CALLBACK") FMOD_OUTPUT_GETHANDLE_CALLBACKI value) { FMOD_OUTPUT_DESCRIPTION.ngethandle(address(), value); return this; }
+        public FMOD_OUTPUT_DESCRIPTION.Buffer gethandle(@Nullable FMOD_OUTPUT_GETHANDLE_CALLBACK value) { FMOD_OUTPUT_DESCRIPTION.ngethandle(address(), value); return this; }
         /** Sets the specified value to the {@code mixer} field. */
-        public FMOD_OUTPUT_DESCRIPTION.Buffer mixer(@Nullable @NativeType("FMOD_OUTPUT_MIXER_CALLBACK") FMOD_OUTPUT_MIXER_CALLBACKI value) { FMOD_OUTPUT_DESCRIPTION.nmixer(address(), value); return this; }
+        public FMOD_OUTPUT_DESCRIPTION.Buffer mixer(@Nullable FMOD_OUTPUT_MIXER_CALLBACK value) { FMOD_OUTPUT_DESCRIPTION.nmixer(address(), value); return this; }
         /** Sets the specified value to the {@code object3dgetinfo} field. */
-        public FMOD_OUTPUT_DESCRIPTION.Buffer object3dgetinfo(@Nullable @NativeType("FMOD_OUTPUT_OBJECT3DGETINFO_CALLBACK") FMOD_OUTPUT_OBJECT3DGETINFO_CALLBACKI value) { FMOD_OUTPUT_DESCRIPTION.nobject3dgetinfo(address(), value); return this; }
+        public FMOD_OUTPUT_DESCRIPTION.Buffer object3dgetinfo(@Nullable FMOD_OUTPUT_OBJECT3DGETINFO_CALLBACK value) { FMOD_OUTPUT_DESCRIPTION.nobject3dgetinfo(address(), value); return this; }
         /** Sets the specified value to the {@code object3dalloc} field. */
-        public FMOD_OUTPUT_DESCRIPTION.Buffer object3dalloc(@Nullable @NativeType("FMOD_OUTPUT_OBJECT3DALLOC_CALLBACK") FMOD_OUTPUT_OBJECT3DALLOC_CALLBACKI value) { FMOD_OUTPUT_DESCRIPTION.nobject3dalloc(address(), value); return this; }
+        public FMOD_OUTPUT_DESCRIPTION.Buffer object3dalloc(@Nullable FMOD_OUTPUT_OBJECT3DALLOC_CALLBACK value) { FMOD_OUTPUT_DESCRIPTION.nobject3dalloc(address(), value); return this; }
         /** Sets the specified value to the {@code object3dfree} field. */
-        public FMOD_OUTPUT_DESCRIPTION.Buffer object3dfree(@Nullable @NativeType("FMOD_OUTPUT_OBJECT3DFREE_CALLBACK") FMOD_OUTPUT_OBJECT3DFREE_CALLBACKI value) { FMOD_OUTPUT_DESCRIPTION.nobject3dfree(address(), value); return this; }
+        public FMOD_OUTPUT_DESCRIPTION.Buffer object3dfree(@Nullable FMOD_OUTPUT_OBJECT3DFREE_CALLBACK value) { FMOD_OUTPUT_DESCRIPTION.nobject3dfree(address(), value); return this; }
         /** Sets the specified value to the {@code object3dupdate} field. */
-        public FMOD_OUTPUT_DESCRIPTION.Buffer object3dupdate(@Nullable @NativeType("FMOD_OUTPUT_OBJECT3DUPDATE_CALLBACK") FMOD_OUTPUT_OBJECT3DUPDATE_CALLBACKI value) { FMOD_OUTPUT_DESCRIPTION.nobject3dupdate(address(), value); return this; }
+        public FMOD_OUTPUT_DESCRIPTION.Buffer object3dupdate(@Nullable FMOD_OUTPUT_OBJECT3DUPDATE_CALLBACK value) { FMOD_OUTPUT_DESCRIPTION.nobject3dupdate(address(), value); return this; }
         /** Sets the specified value to the {@code openport} field. */
-        public FMOD_OUTPUT_DESCRIPTION.Buffer openport(@Nullable @NativeType("FMOD_OUTPUT_OPENPORT_CALLBACK") FMOD_OUTPUT_OPENPORT_CALLBACKI value) { FMOD_OUTPUT_DESCRIPTION.nopenport(address(), value); return this; }
+        public FMOD_OUTPUT_DESCRIPTION.Buffer openport(@Nullable FMOD_OUTPUT_OPENPORT_CALLBACK value) { FMOD_OUTPUT_DESCRIPTION.nopenport(address(), value); return this; }
         /** Sets the specified value to the {@code closeport} field. */
-        public FMOD_OUTPUT_DESCRIPTION.Buffer closeport(@Nullable @NativeType("FMOD_OUTPUT_CLOSEPORT_CALLBACK") FMOD_OUTPUT_CLOSEPORT_CALLBACKI value) { FMOD_OUTPUT_DESCRIPTION.ncloseport(address(), value); return this; }
+        public FMOD_OUTPUT_DESCRIPTION.Buffer closeport(@Nullable FMOD_OUTPUT_CLOSEPORT_CALLBACK value) { FMOD_OUTPUT_DESCRIPTION.ncloseport(address(), value); return this; }
         /** Sets the specified value to the {@code devicelistchanged} field. */
-        public FMOD_OUTPUT_DESCRIPTION.Buffer devicelistchanged(@Nullable @NativeType("FMOD_OUTPUT_DEVICELISTCHANGED_CALLBACK") FMOD_OUTPUT_DEVICELISTCHANGED_CALLBACKI value) { FMOD_OUTPUT_DESCRIPTION.ndevicelistchanged(address(), value); return this; }
+        public FMOD_OUTPUT_DESCRIPTION.Buffer devicelistchanged(@Nullable FMOD_OUTPUT_DEVICELISTCHANGED_CALLBACK value) { FMOD_OUTPUT_DESCRIPTION.ndevicelistchanged(address(), value); return this; }
 
     }
 

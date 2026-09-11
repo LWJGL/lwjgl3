@@ -14,7 +14,6 @@ import org.lwjgl.system.*;
 
 import static org.lwjgl.system.Checks.*;
 import static org.lwjgl.system.MemoryUtil.*;
-import static org.lwjgl.system.MemoryStack.*;
 
 /**
  * <pre>{@code
@@ -41,7 +40,7 @@ public class XrBodyTrackingPostureDataBD extends Struct<XrBodyTrackingPostureDat
         POSTUREDATA;
 
     static {
-        Layout layout = __struct(
+        var layout = __struct(
             __member(4),
             __member(POINTER_SIZE),
             __member(4),
@@ -73,24 +72,21 @@ public class XrBodyTrackingPostureDataBD extends Struct<XrBodyTrackingPostureDat
      * <p>The created instance holds a strong reference to the container object.</p>
      */
     public XrBodyTrackingPostureDataBD(ByteBuffer container) {
-        super(memAddress(container), __checkContainer(container, SIZEOF));
+        __checkContainer(container, SIZEOF);
+        super(memAddress(container), container);
     }
 
     @Override
     public int sizeof() { return SIZEOF; }
 
     /** @return the value of the {@code type} field. */
-    @NativeType("XrStructureType")
-    public int type() { return ntype(address()); }
+    public @NativeType("XrStructureType") int type() { return ntype(address()); }
     /** @return the value of the {@code next} field. */
-    @NativeType("void *")
-    public long next() { return nnext(address()); }
+    public @NativeType("void *") long next() { return nnext(address()); }
     /** @return the value of the {@code postureCount} field. */
-    @NativeType("uint32_t")
-    public int postureCount() { return npostureCount(address()); }
+    public @NativeType("uint32_t") int postureCount() { return npostureCount(address()); }
     /** @return a {@link IntBuffer} view of the data pointed to by the {@code postureData} field. */
-    @NativeType("XrBodyTrackingPostureBD *")
-    public IntBuffer postureData() { return npostureData(address()); }
+    public @NativeType("XrBodyTrackingPostureBD *") IntBuffer postureData() { return npostureData(address()); }
 
     /** Sets the specified value to the {@code type} field. */
     public XrBodyTrackingPostureDataBD type(@NativeType("XrStructureType") int value) { ntype(address(), value); return this; }
@@ -110,7 +106,6 @@ public class XrBodyTrackingPostureDataBD extends Struct<XrBodyTrackingPostureDat
         type(type);
         next(next);
         postureData(postureData);
-
         return this;
     }
 
@@ -140,7 +135,7 @@ public class XrBodyTrackingPostureDataBD extends Struct<XrBodyTrackingPostureDat
 
     /** Returns a new {@code XrBodyTrackingPostureDataBD} instance allocated with {@link BufferUtils}. */
     public static XrBodyTrackingPostureDataBD create() {
-        ByteBuffer container = BufferUtils.createByteBuffer(SIZEOF);
+        var container = BufferUtils.createByteBuffer(SIZEOF);
         return new XrBodyTrackingPostureDataBD(memAddress(container), container);
     }
 
@@ -178,7 +173,7 @@ public class XrBodyTrackingPostureDataBD extends Struct<XrBodyTrackingPostureDat
      * @param capacity the buffer capacity
      */
     public static XrBodyTrackingPostureDataBD.Buffer create(int capacity) {
-        ByteBuffer container = __create(capacity, SIZEOF);
+        var container = __create(capacity, SIZEOF);
         return new Buffer(memAddress(container), container, -1, 0, capacity, capacity);
     }
 
@@ -237,11 +232,11 @@ public class XrBodyTrackingPostureDataBD extends Struct<XrBodyTrackingPostureDat
 
     // -----------------------------------
 
-    /** Unsafe version of {@link #type}. */
+    /** Unsafe version of {@link #type() type}. */
     public static int ntype(long struct) { return memGetInt(struct + XrBodyTrackingPostureDataBD.TYPE); }
-    /** Unsafe version of {@link #next}. */
+    /** Unsafe version of {@link #next() next}. */
     public static long nnext(long struct) { return memGetAddress(struct + XrBodyTrackingPostureDataBD.NEXT); }
-    /** Unsafe version of {@link #postureCount}. */
+    /** Unsafe version of {@link #postureCount() postureCount}. */
     public static int npostureCount(long struct) { return memGetInt(struct + XrBodyTrackingPostureDataBD.POSTURECOUNT); }
     /** Unsafe version of {@link #postureData() postureData}. */
     public static IntBuffer npostureData(long struct) { return memIntBuffer(memGetAddress(struct + XrBodyTrackingPostureDataBD.POSTUREDATA), npostureCount(struct)); }
@@ -253,7 +248,10 @@ public class XrBodyTrackingPostureDataBD extends Struct<XrBodyTrackingPostureDat
     /** Sets the specified value to the {@code postureCount} field of the specified {@code struct}. */
     public static void npostureCount(long struct, int value) { memPutInt(struct + XrBodyTrackingPostureDataBD.POSTURECOUNT, value); }
     /** Unsafe version of {@link #postureData(IntBuffer) postureData}. */
-    public static void npostureData(long struct, IntBuffer value) { memPutAddress(struct + XrBodyTrackingPostureDataBD.POSTUREDATA, memAddress(value)); npostureCount(struct, value.remaining()); }
+    public static void npostureData(long struct, IntBuffer value) {
+        memPutAddress(struct + XrBodyTrackingPostureDataBD.POSTUREDATA, memAddress(value));
+        npostureCount(struct, value.remaining());
+    }
 
     /**
      * Validates pointer members that should not be {@code NULL}.
@@ -308,17 +306,13 @@ public class XrBodyTrackingPostureDataBD extends Struct<XrBodyTrackingPostureDat
         }
 
         /** @return the value of the {@code type} field. */
-        @NativeType("XrStructureType")
-        public int type() { return XrBodyTrackingPostureDataBD.ntype(address()); }
+        public @NativeType("XrStructureType") int type() { return XrBodyTrackingPostureDataBD.ntype(address()); }
         /** @return the value of the {@code next} field. */
-        @NativeType("void *")
-        public long next() { return XrBodyTrackingPostureDataBD.nnext(address()); }
+        public @NativeType("void *") long next() { return XrBodyTrackingPostureDataBD.nnext(address()); }
         /** @return the value of the {@code postureCount} field. */
-        @NativeType("uint32_t")
-        public int postureCount() { return XrBodyTrackingPostureDataBD.npostureCount(address()); }
+        public @NativeType("uint32_t") int postureCount() { return XrBodyTrackingPostureDataBD.npostureCount(address()); }
         /** @return a {@link IntBuffer} view of the data pointed to by the {@code postureData} field. */
-        @NativeType("XrBodyTrackingPostureBD *")
-        public IntBuffer postureData() { return XrBodyTrackingPostureDataBD.npostureData(address()); }
+        public @NativeType("XrBodyTrackingPostureBD *") IntBuffer postureData() { return XrBodyTrackingPostureDataBD.npostureData(address()); }
 
         /** Sets the specified value to the {@code type} field. */
         public XrBodyTrackingPostureDataBD.Buffer type(@NativeType("XrStructureType") int value) { XrBodyTrackingPostureDataBD.ntype(address(), value); return this; }

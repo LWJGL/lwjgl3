@@ -14,7 +14,6 @@ import org.lwjgl.system.*;
 
 import static org.lwjgl.system.Checks.*;
 import static org.lwjgl.system.MemoryUtil.*;
-import static org.lwjgl.system.MemoryStack.*;
 
 /**
  * <pre>{@code
@@ -41,7 +40,7 @@ public class XrSpatialAnchorPersistInfoBD extends Struct<XrSpatialAnchorPersistI
         ANCHOR;
 
     static {
-        Layout layout = __struct(
+        var layout = __struct(
             __member(4),
             __member(POINTER_SIZE),
             __member(4),
@@ -73,24 +72,21 @@ public class XrSpatialAnchorPersistInfoBD extends Struct<XrSpatialAnchorPersistI
      * <p>The created instance holds a strong reference to the container object.</p>
      */
     public XrSpatialAnchorPersistInfoBD(ByteBuffer container) {
-        super(memAddress(container), __checkContainer(container, SIZEOF));
+        __checkContainer(container, SIZEOF);
+        super(memAddress(container), container);
     }
 
     @Override
     public int sizeof() { return SIZEOF; }
 
     /** @return the value of the {@code type} field. */
-    @NativeType("XrStructureType")
-    public int type() { return ntype(address()); }
+    public @NativeType("XrStructureType") int type() { return ntype(address()); }
     /** @return the value of the {@code next} field. */
-    @NativeType("void const *")
-    public long next() { return nnext(address()); }
+    public @NativeType("void const *") long next() { return nnext(address()); }
     /** @return the value of the {@code location} field. */
-    @NativeType("XrPersistenceLocationBD")
-    public int location() { return nlocation(address()); }
+    public @NativeType("XrPersistenceLocationBD") int location() { return nlocation(address()); }
     /** @return the value of the {@code anchor} field. */
-    @NativeType("XrAnchorBD")
-    public long anchor() { return nanchor(address()); }
+    public @NativeType("XrAnchorBD") long anchor() { return nanchor(address()); }
 
     /** Sets the specified value to the {@code type} field. */
     public XrSpatialAnchorPersistInfoBD type(@NativeType("XrStructureType") int value) { ntype(address(), value); return this; }
@@ -114,7 +110,6 @@ public class XrSpatialAnchorPersistInfoBD extends Struct<XrSpatialAnchorPersistI
         next(next);
         location(location);
         anchor(anchor);
-
         return this;
     }
 
@@ -144,7 +139,7 @@ public class XrSpatialAnchorPersistInfoBD extends Struct<XrSpatialAnchorPersistI
 
     /** Returns a new {@code XrSpatialAnchorPersistInfoBD} instance allocated with {@link BufferUtils}. */
     public static XrSpatialAnchorPersistInfoBD create() {
-        ByteBuffer container = BufferUtils.createByteBuffer(SIZEOF);
+        var container = BufferUtils.createByteBuffer(SIZEOF);
         return new XrSpatialAnchorPersistInfoBD(memAddress(container), container);
     }
 
@@ -182,7 +177,7 @@ public class XrSpatialAnchorPersistInfoBD extends Struct<XrSpatialAnchorPersistI
      * @param capacity the buffer capacity
      */
     public static XrSpatialAnchorPersistInfoBD.Buffer create(int capacity) {
-        ByteBuffer container = __create(capacity, SIZEOF);
+        var container = __create(capacity, SIZEOF);
         return new Buffer(memAddress(container), container, -1, 0, capacity, capacity);
     }
 
@@ -241,13 +236,13 @@ public class XrSpatialAnchorPersistInfoBD extends Struct<XrSpatialAnchorPersistI
 
     // -----------------------------------
 
-    /** Unsafe version of {@link #type}. */
+    /** Unsafe version of {@link #type() type}. */
     public static int ntype(long struct) { return memGetInt(struct + XrSpatialAnchorPersistInfoBD.TYPE); }
-    /** Unsafe version of {@link #next}. */
+    /** Unsafe version of {@link #next() next}. */
     public static long nnext(long struct) { return memGetAddress(struct + XrSpatialAnchorPersistInfoBD.NEXT); }
-    /** Unsafe version of {@link #location}. */
+    /** Unsafe version of {@link #location() location}. */
     public static int nlocation(long struct) { return memGetInt(struct + XrSpatialAnchorPersistInfoBD.LOCATION); }
-    /** Unsafe version of {@link #anchor}. */
+    /** Unsafe version of {@link #anchor() anchor}. */
     public static long nanchor(long struct) { return memGetAddress(struct + XrSpatialAnchorPersistInfoBD.ANCHOR); }
 
     /** Unsafe version of {@link #type(int) type}. */
@@ -312,17 +307,13 @@ public class XrSpatialAnchorPersistInfoBD extends Struct<XrSpatialAnchorPersistI
         }
 
         /** @return the value of the {@code type} field. */
-        @NativeType("XrStructureType")
-        public int type() { return XrSpatialAnchorPersistInfoBD.ntype(address()); }
+        public @NativeType("XrStructureType") int type() { return XrSpatialAnchorPersistInfoBD.ntype(address()); }
         /** @return the value of the {@code next} field. */
-        @NativeType("void const *")
-        public long next() { return XrSpatialAnchorPersistInfoBD.nnext(address()); }
+        public @NativeType("void const *") long next() { return XrSpatialAnchorPersistInfoBD.nnext(address()); }
         /** @return the value of the {@code location} field. */
-        @NativeType("XrPersistenceLocationBD")
-        public int location() { return XrSpatialAnchorPersistInfoBD.nlocation(address()); }
+        public @NativeType("XrPersistenceLocationBD") int location() { return XrSpatialAnchorPersistInfoBD.nlocation(address()); }
         /** @return the value of the {@code anchor} field. */
-        @NativeType("XrAnchorBD")
-        public long anchor() { return XrSpatialAnchorPersistInfoBD.nanchor(address()); }
+        public @NativeType("XrAnchorBD") long anchor() { return XrSpatialAnchorPersistInfoBD.nanchor(address()); }
 
         /** Sets the specified value to the {@code type} field. */
         public XrSpatialAnchorPersistInfoBD.Buffer type(@NativeType("XrStructureType") int value) { XrSpatialAnchorPersistInfoBD.ntype(address(), value); return this; }

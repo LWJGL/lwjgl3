@@ -14,7 +14,6 @@ import org.lwjgl.system.*;
 
 import static org.lwjgl.system.Checks.*;
 import static org.lwjgl.system.MemoryUtil.*;
-import static org.lwjgl.system.MemoryStack.*;
 
 /**
  * <pre><code>
@@ -55,7 +54,7 @@ public class IOURing extends Struct<IOURing> implements NativeResource {
         IOURingSQ.createSafe(NULL);
         IOURingCQ.createSafe(NULL);
 
-        Layout layout = __struct(
+        var layout = __struct(
             __member(IOURingSQ.SIZEOF, IOURingSQ.ALIGNOF),
             __member(IOURingCQ.SIZEOF, IOURingCQ.ALIGNOF),
             __member(4),
@@ -97,31 +96,27 @@ public class IOURing extends Struct<IOURing> implements NativeResource {
      * <p>The created instance holds a strong reference to the container object.</p>
      */
     public IOURing(ByteBuffer container) {
-        super(memAddress(container), __checkContainer(container, SIZEOF));
+        __checkContainer(container, SIZEOF);
+        super(memAddress(container), container);
     }
 
     @Override
     public int sizeof() { return SIZEOF; }
 
     /** @return a {@link IOURingSQ} view of the {@code sq} field. */
-    @NativeType("struct io_uring_sq")
-    public IOURingSQ sq() { return nsq(address()); }
+    public @NativeType("struct io_uring_sq") IOURingSQ sq() { return nsq(address()); }
     /** @return a {@link IOURingCQ} view of the {@code cq} field. */
-    @NativeType("struct io_uring_cq")
-    public IOURingCQ cq() { return ncq(address()); }
+    public @NativeType("struct io_uring_cq") IOURingCQ cq() { return ncq(address()); }
     /** @return the value of the {@code flags} field. */
-    @NativeType("unsigned int")
-    public int flags() { return nflags(address()); }
+    public @NativeType("unsigned int") int flags() { return nflags(address()); }
     /** @return the value of the {@code ring_fd} field. */
     public int ring_fd() { return nring_fd(address()); }
     /** @return the value of the {@code features} field. */
-    @NativeType("unsigned int")
-    public int features() { return nfeatures(address()); }
+    public @NativeType("unsigned int") int features() { return nfeatures(address()); }
     /** @return the value of the {@code enter_ring_fd} field. */
     public int enter_ring_fd() { return nenter_ring_fd(address()); }
     /** @return the value of the {@code int_flags} field. */
-    @NativeType("__u8")
-    public byte int_flags() { return nint_flags(address()); }
+    public @NativeType("__u8") byte int_flags() { return nint_flags(address()); }
 
     /** Copies the specified {@link IOURingSQ} to the {@code sq} field. */
     public IOURing sq(@NativeType("struct io_uring_sq") IOURingSQ value) { nsq(address(), value); return this; }
@@ -159,7 +154,6 @@ public class IOURing extends Struct<IOURing> implements NativeResource {
         features(features);
         enter_ring_fd(enter_ring_fd);
         int_flags(int_flags);
-
         return this;
     }
 
@@ -189,7 +183,7 @@ public class IOURing extends Struct<IOURing> implements NativeResource {
 
     /** Returns a new {@code IOURing} instance allocated with {@link BufferUtils}. */
     public static IOURing create() {
-        ByteBuffer container = BufferUtils.createByteBuffer(SIZEOF);
+        var container = BufferUtils.createByteBuffer(SIZEOF);
         return new IOURing(memAddress(container), container);
     }
 
@@ -227,7 +221,7 @@ public class IOURing extends Struct<IOURing> implements NativeResource {
      * @param capacity the buffer capacity
      */
     public static IOURing.Buffer create(int capacity) {
-        ByteBuffer container = __create(capacity, SIZEOF);
+        var container = __create(capacity, SIZEOF);
         return new Buffer(memAddress(container), container, -1, 0, capacity, capacity);
     }
 
@@ -286,24 +280,22 @@ public class IOURing extends Struct<IOURing> implements NativeResource {
 
     // -----------------------------------
 
-    /** Unsafe version of {@link #sq}. */
+    /** Unsafe version of {@link #sq() sq}. */
     public static IOURingSQ nsq(long struct) { return IOURingSQ.create(struct + IOURing.SQ); }
-    /** Unsafe version of {@link #cq}. */
+    /** Unsafe version of {@link #cq() cq}. */
     public static IOURingCQ ncq(long struct) { return IOURingCQ.create(struct + IOURing.CQ); }
-    /** Unsafe version of {@link #flags}. */
+    /** Unsafe version of {@link #flags() flags}. */
     public static int nflags(long struct) { return memGetInt(struct + IOURing.FLAGS); }
-    /** Unsafe version of {@link #ring_fd}. */
+    /** Unsafe version of {@link #ring_fd() ring_fd}. */
     public static int nring_fd(long struct) { return memGetInt(struct + IOURing.RING_FD); }
-    /** Unsafe version of {@link #features}. */
+    /** Unsafe version of {@link #features() features}. */
     public static int nfeatures(long struct) { return memGetInt(struct + IOURing.FEATURES); }
-    /** Unsafe version of {@link #enter_ring_fd}. */
+    /** Unsafe version of {@link #enter_ring_fd() enter_ring_fd}. */
     public static int nenter_ring_fd(long struct) { return memGetInt(struct + IOURing.ENTER_RING_FD); }
-    /** Unsafe version of {@link #int_flags}. */
+    /** Unsafe version of {@link #int_flags() int_flags}. */
     public static byte nint_flags(long struct) { return memGetByte(struct + IOURing.INT_FLAGS); }
     static ByteBuffer npad(long struct) { return memByteBuffer(struct + IOURing.PAD, 3); }
-    static byte npad(long struct, int index) {
-        return memGetByte(struct + IOURing.PAD + check(index, 3) * 1);
-    }
+    static byte npad(long struct, int index) { return memGetByte(struct + IOURing.PAD + check(index, 3) * 1); }
     static int npad2(long struct) { return memGetInt(struct + IOURing.PAD2); }
 
     /** Unsafe version of {@link #sq(IOURingSQ) sq}. */
@@ -321,12 +313,12 @@ public class IOURing extends Struct<IOURing> implements NativeResource {
     /** Unsafe version of {@link #int_flags(byte) int_flags}. */
     public static void nint_flags(long struct, byte value) { memPutByte(struct + IOURing.INT_FLAGS, value); }
     static void npad(long struct, ByteBuffer value) {
-        if (CHECKS) { checkGT(value, 3); }
+        if (CHECKS) {
+            checkGT(value, 3);
+        }
         memCopy(memAddress(value), struct + IOURing.PAD, value.remaining() * 1);
     }
-    static void npad(long struct, int index, byte value) {
-        memPutByte(struct + IOURing.PAD + check(index, 3) * 1, value);
-    }
+    static void npad(long struct, int index, byte value) { memPutByte(struct + IOURing.PAD + check(index, 3) * 1, value); }
     static void npad2(long struct, int value) { memPutInt(struct + IOURing.PAD2, value); }
 
     /**
@@ -383,24 +375,19 @@ public class IOURing extends Struct<IOURing> implements NativeResource {
         }
 
         /** @return a {@link IOURingSQ} view of the {@code sq} field. */
-        @NativeType("struct io_uring_sq")
-        public IOURingSQ sq() { return IOURing.nsq(address()); }
+        public @NativeType("struct io_uring_sq") IOURingSQ sq() { return IOURing.nsq(address()); }
         /** @return a {@link IOURingCQ} view of the {@code cq} field. */
-        @NativeType("struct io_uring_cq")
-        public IOURingCQ cq() { return IOURing.ncq(address()); }
+        public @NativeType("struct io_uring_cq") IOURingCQ cq() { return IOURing.ncq(address()); }
         /** @return the value of the {@code flags} field. */
-        @NativeType("unsigned int")
-        public int flags() { return IOURing.nflags(address()); }
+        public @NativeType("unsigned int") int flags() { return IOURing.nflags(address()); }
         /** @return the value of the {@code ring_fd} field. */
         public int ring_fd() { return IOURing.nring_fd(address()); }
         /** @return the value of the {@code features} field. */
-        @NativeType("unsigned int")
-        public int features() { return IOURing.nfeatures(address()); }
+        public @NativeType("unsigned int") int features() { return IOURing.nfeatures(address()); }
         /** @return the value of the {@code enter_ring_fd} field. */
         public int enter_ring_fd() { return IOURing.nenter_ring_fd(address()); }
         /** @return the value of the {@code int_flags} field. */
-        @NativeType("__u8")
-        public byte int_flags() { return IOURing.nint_flags(address()); }
+        public @NativeType("__u8") byte int_flags() { return IOURing.nint_flags(address()); }
 
         /** Copies the specified {@link IOURingSQ} to the {@code sq} field. */
         public IOURing.Buffer sq(@NativeType("struct io_uring_sq") IOURingSQ value) { IOURing.nsq(address(), value); return this; }

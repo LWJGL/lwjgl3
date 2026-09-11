@@ -40,7 +40,7 @@ public class FT_Bitmap_Size extends Struct<FT_Bitmap_Size> {
         Y_PPEM;
 
     static {
-        Layout layout = __struct(
+        var layout = __struct(
             __member(2),
             __member(2),
             __member(CLONG_SIZE),
@@ -74,27 +74,23 @@ public class FT_Bitmap_Size extends Struct<FT_Bitmap_Size> {
      * <p>The created instance holds a strong reference to the container object.</p>
      */
     public FT_Bitmap_Size(ByteBuffer container) {
-        super(memAddress(container), __checkContainer(container, SIZEOF));
+        __checkContainer(container, SIZEOF);
+        super(memAddress(container), container);
     }
 
     @Override
     public int sizeof() { return SIZEOF; }
 
     /** @return the value of the {@code height} field. */
-    @NativeType("FT_Short")
-    public short height() { return nheight(address()); }
+    public @NativeType("FT_Short") short height() { return nheight(address()); }
     /** @return the value of the {@code width} field. */
-    @NativeType("FT_Short")
-    public short width() { return nwidth(address()); }
+    public @NativeType("FT_Short") short width() { return nwidth(address()); }
     /** @return the value of the {@code size} field. */
-    @NativeType("FT_Pos")
-    public long size() { return nsize(address()); }
+    public @NativeType("FT_Pos") long size() { return nsize(address()); }
     /** @return the value of the {@code x_ppem} field. */
-    @NativeType("FT_Pos")
-    public long x_ppem() { return nx_ppem(address()); }
+    public @NativeType("FT_Pos") long x_ppem() { return nx_ppem(address()); }
     /** @return the value of the {@code y_ppem} field. */
-    @NativeType("FT_Pos")
-    public long y_ppem() { return ny_ppem(address()); }
+    public @NativeType("FT_Pos") long y_ppem() { return ny_ppem(address()); }
 
     // -----------------------------------
 
@@ -125,15 +121,15 @@ public class FT_Bitmap_Size extends Struct<FT_Bitmap_Size> {
 
     // -----------------------------------
 
-    /** Unsafe version of {@link #height}. */
+    /** Unsafe version of {@link #height() height}. */
     public static short nheight(long struct) { return memGetShort(struct + FT_Bitmap_Size.HEIGHT); }
-    /** Unsafe version of {@link #width}. */
+    /** Unsafe version of {@link #width() width}. */
     public static short nwidth(long struct) { return memGetShort(struct + FT_Bitmap_Size.WIDTH); }
-    /** Unsafe version of {@link #size}. */
+    /** Unsafe version of {@link #size() size}. */
     public static long nsize(long struct) { return memGetCLong(struct + FT_Bitmap_Size.SIZE); }
-    /** Unsafe version of {@link #x_ppem}. */
+    /** Unsafe version of {@link #x_ppem() x_ppem}. */
     public static long nx_ppem(long struct) { return memGetCLong(struct + FT_Bitmap_Size.X_PPEM); }
-    /** Unsafe version of {@link #y_ppem}. */
+    /** Unsafe version of {@link #y_ppem() y_ppem}. */
     public static long ny_ppem(long struct) { return memGetCLong(struct + FT_Bitmap_Size.Y_PPEM); }
 
     // -----------------------------------
@@ -180,20 +176,15 @@ public class FT_Bitmap_Size extends Struct<FT_Bitmap_Size> {
         }
 
         /** @return the value of the {@code height} field. */
-        @NativeType("FT_Short")
-        public short height() { return FT_Bitmap_Size.nheight(address()); }
+        public @NativeType("FT_Short") short height() { return FT_Bitmap_Size.nheight(address()); }
         /** @return the value of the {@code width} field. */
-        @NativeType("FT_Short")
-        public short width() { return FT_Bitmap_Size.nwidth(address()); }
+        public @NativeType("FT_Short") short width() { return FT_Bitmap_Size.nwidth(address()); }
         /** @return the value of the {@code size} field. */
-        @NativeType("FT_Pos")
-        public long size() { return FT_Bitmap_Size.nsize(address()); }
+        public @NativeType("FT_Pos") long size() { return FT_Bitmap_Size.nsize(address()); }
         /** @return the value of the {@code x_ppem} field. */
-        @NativeType("FT_Pos")
-        public long x_ppem() { return FT_Bitmap_Size.nx_ppem(address()); }
+        public @NativeType("FT_Pos") long x_ppem() { return FT_Bitmap_Size.nx_ppem(address()); }
         /** @return the value of the {@code y_ppem} field. */
-        @NativeType("FT_Pos")
-        public long y_ppem() { return FT_Bitmap_Size.ny_ppem(address()); }
+        public @NativeType("FT_Pos") long y_ppem() { return FT_Bitmap_Size.ny_ppem(address()); }
 
     }
 

@@ -13,7 +13,6 @@ import org.lwjgl.*;
 import org.lwjgl.system.*;
 
 import static org.lwjgl.system.MemoryUtil.*;
-import static org.lwjgl.system.MemoryStack.*;
 
 /**
  * <pre>{@code
@@ -98,7 +97,7 @@ public class VkPhysicalDeviceExtendedDynamicState3FeaturesEXT extends Struct<VkP
         EXTENDEDDYNAMICSTATE3SHADINGRATEIMAGEENABLE;
 
     static {
-        Layout layout = __struct(
+        var layout = __struct(
             __member(4),
             __member(POINTER_SIZE),
             __member(4),
@@ -188,111 +187,79 @@ public class VkPhysicalDeviceExtendedDynamicState3FeaturesEXT extends Struct<VkP
      * <p>The created instance holds a strong reference to the container object.</p>
      */
     public VkPhysicalDeviceExtendedDynamicState3FeaturesEXT(ByteBuffer container) {
-        super(memAddress(container), __checkContainer(container, SIZEOF));
+        __checkContainer(container, SIZEOF);
+        super(memAddress(container), container);
     }
 
     @Override
     public int sizeof() { return SIZEOF; }
 
     /** @return the value of the {@code sType} field. */
-    @NativeType("VkStructureType")
-    public int sType() { return nsType(address()); }
+    public @NativeType("VkStructureType") int sType() { return nsType(address()); }
     /** @return the value of the {@code pNext} field. */
-    @NativeType("void *")
-    public long pNext() { return npNext(address()); }
+    public @NativeType("void *") long pNext() { return npNext(address()); }
     /** @return the value of the {@code extendedDynamicState3TessellationDomainOrigin} field. */
-    @NativeType("VkBool32")
-    public boolean extendedDynamicState3TessellationDomainOrigin() { return nextendedDynamicState3TessellationDomainOrigin(address()) != 0; }
+    public @NativeType("VkBool32") boolean extendedDynamicState3TessellationDomainOrigin() { return nextendedDynamicState3TessellationDomainOrigin(address()) != 0; }
     /** @return the value of the {@code extendedDynamicState3DepthClampEnable} field. */
-    @NativeType("VkBool32")
-    public boolean extendedDynamicState3DepthClampEnable() { return nextendedDynamicState3DepthClampEnable(address()) != 0; }
+    public @NativeType("VkBool32") boolean extendedDynamicState3DepthClampEnable() { return nextendedDynamicState3DepthClampEnable(address()) != 0; }
     /** @return the value of the {@code extendedDynamicState3PolygonMode} field. */
-    @NativeType("VkBool32")
-    public boolean extendedDynamicState3PolygonMode() { return nextendedDynamicState3PolygonMode(address()) != 0; }
+    public @NativeType("VkBool32") boolean extendedDynamicState3PolygonMode() { return nextendedDynamicState3PolygonMode(address()) != 0; }
     /** @return the value of the {@code extendedDynamicState3RasterizationSamples} field. */
-    @NativeType("VkBool32")
-    public boolean extendedDynamicState3RasterizationSamples() { return nextendedDynamicState3RasterizationSamples(address()) != 0; }
+    public @NativeType("VkBool32") boolean extendedDynamicState3RasterizationSamples() { return nextendedDynamicState3RasterizationSamples(address()) != 0; }
     /** @return the value of the {@code extendedDynamicState3SampleMask} field. */
-    @NativeType("VkBool32")
-    public boolean extendedDynamicState3SampleMask() { return nextendedDynamicState3SampleMask(address()) != 0; }
+    public @NativeType("VkBool32") boolean extendedDynamicState3SampleMask() { return nextendedDynamicState3SampleMask(address()) != 0; }
     /** @return the value of the {@code extendedDynamicState3AlphaToCoverageEnable} field. */
-    @NativeType("VkBool32")
-    public boolean extendedDynamicState3AlphaToCoverageEnable() { return nextendedDynamicState3AlphaToCoverageEnable(address()) != 0; }
+    public @NativeType("VkBool32") boolean extendedDynamicState3AlphaToCoverageEnable() { return nextendedDynamicState3AlphaToCoverageEnable(address()) != 0; }
     /** @return the value of the {@code extendedDynamicState3AlphaToOneEnable} field. */
-    @NativeType("VkBool32")
-    public boolean extendedDynamicState3AlphaToOneEnable() { return nextendedDynamicState3AlphaToOneEnable(address()) != 0; }
+    public @NativeType("VkBool32") boolean extendedDynamicState3AlphaToOneEnable() { return nextendedDynamicState3AlphaToOneEnable(address()) != 0; }
     /** @return the value of the {@code extendedDynamicState3LogicOpEnable} field. */
-    @NativeType("VkBool32")
-    public boolean extendedDynamicState3LogicOpEnable() { return nextendedDynamicState3LogicOpEnable(address()) != 0; }
+    public @NativeType("VkBool32") boolean extendedDynamicState3LogicOpEnable() { return nextendedDynamicState3LogicOpEnable(address()) != 0; }
     /** @return the value of the {@code extendedDynamicState3ColorBlendEnable} field. */
-    @NativeType("VkBool32")
-    public boolean extendedDynamicState3ColorBlendEnable() { return nextendedDynamicState3ColorBlendEnable(address()) != 0; }
+    public @NativeType("VkBool32") boolean extendedDynamicState3ColorBlendEnable() { return nextendedDynamicState3ColorBlendEnable(address()) != 0; }
     /** @return the value of the {@code extendedDynamicState3ColorBlendEquation} field. */
-    @NativeType("VkBool32")
-    public boolean extendedDynamicState3ColorBlendEquation() { return nextendedDynamicState3ColorBlendEquation(address()) != 0; }
+    public @NativeType("VkBool32") boolean extendedDynamicState3ColorBlendEquation() { return nextendedDynamicState3ColorBlendEquation(address()) != 0; }
     /** @return the value of the {@code extendedDynamicState3ColorWriteMask} field. */
-    @NativeType("VkBool32")
-    public boolean extendedDynamicState3ColorWriteMask() { return nextendedDynamicState3ColorWriteMask(address()) != 0; }
+    public @NativeType("VkBool32") boolean extendedDynamicState3ColorWriteMask() { return nextendedDynamicState3ColorWriteMask(address()) != 0; }
     /** @return the value of the {@code extendedDynamicState3RasterizationStream} field. */
-    @NativeType("VkBool32")
-    public boolean extendedDynamicState3RasterizationStream() { return nextendedDynamicState3RasterizationStream(address()) != 0; }
+    public @NativeType("VkBool32") boolean extendedDynamicState3RasterizationStream() { return nextendedDynamicState3RasterizationStream(address()) != 0; }
     /** @return the value of the {@code extendedDynamicState3ConservativeRasterizationMode} field. */
-    @NativeType("VkBool32")
-    public boolean extendedDynamicState3ConservativeRasterizationMode() { return nextendedDynamicState3ConservativeRasterizationMode(address()) != 0; }
+    public @NativeType("VkBool32") boolean extendedDynamicState3ConservativeRasterizationMode() { return nextendedDynamicState3ConservativeRasterizationMode(address()) != 0; }
     /** @return the value of the {@code extendedDynamicState3ExtraPrimitiveOverestimationSize} field. */
-    @NativeType("VkBool32")
-    public boolean extendedDynamicState3ExtraPrimitiveOverestimationSize() { return nextendedDynamicState3ExtraPrimitiveOverestimationSize(address()) != 0; }
+    public @NativeType("VkBool32") boolean extendedDynamicState3ExtraPrimitiveOverestimationSize() { return nextendedDynamicState3ExtraPrimitiveOverestimationSize(address()) != 0; }
     /** @return the value of the {@code extendedDynamicState3DepthClipEnable} field. */
-    @NativeType("VkBool32")
-    public boolean extendedDynamicState3DepthClipEnable() { return nextendedDynamicState3DepthClipEnable(address()) != 0; }
+    public @NativeType("VkBool32") boolean extendedDynamicState3DepthClipEnable() { return nextendedDynamicState3DepthClipEnable(address()) != 0; }
     /** @return the value of the {@code extendedDynamicState3SampleLocationsEnable} field. */
-    @NativeType("VkBool32")
-    public boolean extendedDynamicState3SampleLocationsEnable() { return nextendedDynamicState3SampleLocationsEnable(address()) != 0; }
+    public @NativeType("VkBool32") boolean extendedDynamicState3SampleLocationsEnable() { return nextendedDynamicState3SampleLocationsEnable(address()) != 0; }
     /** @return the value of the {@code extendedDynamicState3ColorBlendAdvanced} field. */
-    @NativeType("VkBool32")
-    public boolean extendedDynamicState3ColorBlendAdvanced() { return nextendedDynamicState3ColorBlendAdvanced(address()) != 0; }
+    public @NativeType("VkBool32") boolean extendedDynamicState3ColorBlendAdvanced() { return nextendedDynamicState3ColorBlendAdvanced(address()) != 0; }
     /** @return the value of the {@code extendedDynamicState3ProvokingVertexMode} field. */
-    @NativeType("VkBool32")
-    public boolean extendedDynamicState3ProvokingVertexMode() { return nextendedDynamicState3ProvokingVertexMode(address()) != 0; }
+    public @NativeType("VkBool32") boolean extendedDynamicState3ProvokingVertexMode() { return nextendedDynamicState3ProvokingVertexMode(address()) != 0; }
     /** @return the value of the {@code extendedDynamicState3LineRasterizationMode} field. */
-    @NativeType("VkBool32")
-    public boolean extendedDynamicState3LineRasterizationMode() { return nextendedDynamicState3LineRasterizationMode(address()) != 0; }
+    public @NativeType("VkBool32") boolean extendedDynamicState3LineRasterizationMode() { return nextendedDynamicState3LineRasterizationMode(address()) != 0; }
     /** @return the value of the {@code extendedDynamicState3LineStippleEnable} field. */
-    @NativeType("VkBool32")
-    public boolean extendedDynamicState3LineStippleEnable() { return nextendedDynamicState3LineStippleEnable(address()) != 0; }
+    public @NativeType("VkBool32") boolean extendedDynamicState3LineStippleEnable() { return nextendedDynamicState3LineStippleEnable(address()) != 0; }
     /** @return the value of the {@code extendedDynamicState3DepthClipNegativeOneToOne} field. */
-    @NativeType("VkBool32")
-    public boolean extendedDynamicState3DepthClipNegativeOneToOne() { return nextendedDynamicState3DepthClipNegativeOneToOne(address()) != 0; }
+    public @NativeType("VkBool32") boolean extendedDynamicState3DepthClipNegativeOneToOne() { return nextendedDynamicState3DepthClipNegativeOneToOne(address()) != 0; }
     /** @return the value of the {@code extendedDynamicState3ViewportWScalingEnable} field. */
-    @NativeType("VkBool32")
-    public boolean extendedDynamicState3ViewportWScalingEnable() { return nextendedDynamicState3ViewportWScalingEnable(address()) != 0; }
+    public @NativeType("VkBool32") boolean extendedDynamicState3ViewportWScalingEnable() { return nextendedDynamicState3ViewportWScalingEnable(address()) != 0; }
     /** @return the value of the {@code extendedDynamicState3ViewportSwizzle} field. */
-    @NativeType("VkBool32")
-    public boolean extendedDynamicState3ViewportSwizzle() { return nextendedDynamicState3ViewportSwizzle(address()) != 0; }
+    public @NativeType("VkBool32") boolean extendedDynamicState3ViewportSwizzle() { return nextendedDynamicState3ViewportSwizzle(address()) != 0; }
     /** @return the value of the {@code extendedDynamicState3CoverageToColorEnable} field. */
-    @NativeType("VkBool32")
-    public boolean extendedDynamicState3CoverageToColorEnable() { return nextendedDynamicState3CoverageToColorEnable(address()) != 0; }
+    public @NativeType("VkBool32") boolean extendedDynamicState3CoverageToColorEnable() { return nextendedDynamicState3CoverageToColorEnable(address()) != 0; }
     /** @return the value of the {@code extendedDynamicState3CoverageToColorLocation} field. */
-    @NativeType("VkBool32")
-    public boolean extendedDynamicState3CoverageToColorLocation() { return nextendedDynamicState3CoverageToColorLocation(address()) != 0; }
+    public @NativeType("VkBool32") boolean extendedDynamicState3CoverageToColorLocation() { return nextendedDynamicState3CoverageToColorLocation(address()) != 0; }
     /** @return the value of the {@code extendedDynamicState3CoverageModulationMode} field. */
-    @NativeType("VkBool32")
-    public boolean extendedDynamicState3CoverageModulationMode() { return nextendedDynamicState3CoverageModulationMode(address()) != 0; }
+    public @NativeType("VkBool32") boolean extendedDynamicState3CoverageModulationMode() { return nextendedDynamicState3CoverageModulationMode(address()) != 0; }
     /** @return the value of the {@code extendedDynamicState3CoverageModulationTableEnable} field. */
-    @NativeType("VkBool32")
-    public boolean extendedDynamicState3CoverageModulationTableEnable() { return nextendedDynamicState3CoverageModulationTableEnable(address()) != 0; }
+    public @NativeType("VkBool32") boolean extendedDynamicState3CoverageModulationTableEnable() { return nextendedDynamicState3CoverageModulationTableEnable(address()) != 0; }
     /** @return the value of the {@code extendedDynamicState3CoverageModulationTable} field. */
-    @NativeType("VkBool32")
-    public boolean extendedDynamicState3CoverageModulationTable() { return nextendedDynamicState3CoverageModulationTable(address()) != 0; }
+    public @NativeType("VkBool32") boolean extendedDynamicState3CoverageModulationTable() { return nextendedDynamicState3CoverageModulationTable(address()) != 0; }
     /** @return the value of the {@code extendedDynamicState3CoverageReductionMode} field. */
-    @NativeType("VkBool32")
-    public boolean extendedDynamicState3CoverageReductionMode() { return nextendedDynamicState3CoverageReductionMode(address()) != 0; }
+    public @NativeType("VkBool32") boolean extendedDynamicState3CoverageReductionMode() { return nextendedDynamicState3CoverageReductionMode(address()) != 0; }
     /** @return the value of the {@code extendedDynamicState3RepresentativeFragmentTestEnable} field. */
-    @NativeType("VkBool32")
-    public boolean extendedDynamicState3RepresentativeFragmentTestEnable() { return nextendedDynamicState3RepresentativeFragmentTestEnable(address()) != 0; }
+    public @NativeType("VkBool32") boolean extendedDynamicState3RepresentativeFragmentTestEnable() { return nextendedDynamicState3RepresentativeFragmentTestEnable(address()) != 0; }
     /** @return the value of the {@code extendedDynamicState3ShadingRateImageEnable} field. */
-    @NativeType("VkBool32")
-    public boolean extendedDynamicState3ShadingRateImageEnable() { return nextendedDynamicState3ShadingRateImageEnable(address()) != 0; }
+    public @NativeType("VkBool32") boolean extendedDynamicState3ShadingRateImageEnable() { return nextendedDynamicState3ShadingRateImageEnable(address()) != 0; }
 
     /** Sets the specified value to the {@code sType} field. */
     public VkPhysicalDeviceExtendedDynamicState3FeaturesEXT sType(@NativeType("VkStructureType") int value) { nsType(address(), value); return this; }
@@ -432,7 +399,6 @@ public class VkPhysicalDeviceExtendedDynamicState3FeaturesEXT extends Struct<VkP
         extendedDynamicState3CoverageReductionMode(extendedDynamicState3CoverageReductionMode);
         extendedDynamicState3RepresentativeFragmentTestEnable(extendedDynamicState3RepresentativeFragmentTestEnable);
         extendedDynamicState3ShadingRateImageEnable(extendedDynamicState3ShadingRateImageEnable);
-
         return this;
     }
 
@@ -462,7 +428,7 @@ public class VkPhysicalDeviceExtendedDynamicState3FeaturesEXT extends Struct<VkP
 
     /** Returns a new {@code VkPhysicalDeviceExtendedDynamicState3FeaturesEXT} instance allocated with {@link BufferUtils}. */
     public static VkPhysicalDeviceExtendedDynamicState3FeaturesEXT create() {
-        ByteBuffer container = BufferUtils.createByteBuffer(SIZEOF);
+        var container = BufferUtils.createByteBuffer(SIZEOF);
         return new VkPhysicalDeviceExtendedDynamicState3FeaturesEXT(memAddress(container), container);
     }
 
@@ -500,7 +466,7 @@ public class VkPhysicalDeviceExtendedDynamicState3FeaturesEXT extends Struct<VkP
      * @param capacity the buffer capacity
      */
     public static VkPhysicalDeviceExtendedDynamicState3FeaturesEXT.Buffer create(int capacity) {
-        ByteBuffer container = __create(capacity, SIZEOF);
+        var container = __create(capacity, SIZEOF);
         return new Buffer(memAddress(container), container, -1, 0, capacity, capacity);
     }
 
@@ -559,71 +525,71 @@ public class VkPhysicalDeviceExtendedDynamicState3FeaturesEXT extends Struct<VkP
 
     // -----------------------------------
 
-    /** Unsafe version of {@link #sType}. */
+    /** Unsafe version of {@link #sType() sType}. */
     public static int nsType(long struct) { return memGetInt(struct + VkPhysicalDeviceExtendedDynamicState3FeaturesEXT.STYPE); }
-    /** Unsafe version of {@link #pNext}. */
+    /** Unsafe version of {@link #pNext() pNext}. */
     public static long npNext(long struct) { return memGetAddress(struct + VkPhysicalDeviceExtendedDynamicState3FeaturesEXT.PNEXT); }
-    /** Unsafe version of {@link #extendedDynamicState3TessellationDomainOrigin}. */
+    /** Unsafe version of {@link #extendedDynamicState3TessellationDomainOrigin() extendedDynamicState3TessellationDomainOrigin}. */
     public static int nextendedDynamicState3TessellationDomainOrigin(long struct) { return memGetInt(struct + VkPhysicalDeviceExtendedDynamicState3FeaturesEXT.EXTENDEDDYNAMICSTATE3TESSELLATIONDOMAINORIGIN); }
-    /** Unsafe version of {@link #extendedDynamicState3DepthClampEnable}. */
+    /** Unsafe version of {@link #extendedDynamicState3DepthClampEnable() extendedDynamicState3DepthClampEnable}. */
     public static int nextendedDynamicState3DepthClampEnable(long struct) { return memGetInt(struct + VkPhysicalDeviceExtendedDynamicState3FeaturesEXT.EXTENDEDDYNAMICSTATE3DEPTHCLAMPENABLE); }
-    /** Unsafe version of {@link #extendedDynamicState3PolygonMode}. */
+    /** Unsafe version of {@link #extendedDynamicState3PolygonMode() extendedDynamicState3PolygonMode}. */
     public static int nextendedDynamicState3PolygonMode(long struct) { return memGetInt(struct + VkPhysicalDeviceExtendedDynamicState3FeaturesEXT.EXTENDEDDYNAMICSTATE3POLYGONMODE); }
-    /** Unsafe version of {@link #extendedDynamicState3RasterizationSamples}. */
+    /** Unsafe version of {@link #extendedDynamicState3RasterizationSamples() extendedDynamicState3RasterizationSamples}. */
     public static int nextendedDynamicState3RasterizationSamples(long struct) { return memGetInt(struct + VkPhysicalDeviceExtendedDynamicState3FeaturesEXT.EXTENDEDDYNAMICSTATE3RASTERIZATIONSAMPLES); }
-    /** Unsafe version of {@link #extendedDynamicState3SampleMask}. */
+    /** Unsafe version of {@link #extendedDynamicState3SampleMask() extendedDynamicState3SampleMask}. */
     public static int nextendedDynamicState3SampleMask(long struct) { return memGetInt(struct + VkPhysicalDeviceExtendedDynamicState3FeaturesEXT.EXTENDEDDYNAMICSTATE3SAMPLEMASK); }
-    /** Unsafe version of {@link #extendedDynamicState3AlphaToCoverageEnable}. */
+    /** Unsafe version of {@link #extendedDynamicState3AlphaToCoverageEnable() extendedDynamicState3AlphaToCoverageEnable}. */
     public static int nextendedDynamicState3AlphaToCoverageEnable(long struct) { return memGetInt(struct + VkPhysicalDeviceExtendedDynamicState3FeaturesEXT.EXTENDEDDYNAMICSTATE3ALPHATOCOVERAGEENABLE); }
-    /** Unsafe version of {@link #extendedDynamicState3AlphaToOneEnable}. */
+    /** Unsafe version of {@link #extendedDynamicState3AlphaToOneEnable() extendedDynamicState3AlphaToOneEnable}. */
     public static int nextendedDynamicState3AlphaToOneEnable(long struct) { return memGetInt(struct + VkPhysicalDeviceExtendedDynamicState3FeaturesEXT.EXTENDEDDYNAMICSTATE3ALPHATOONEENABLE); }
-    /** Unsafe version of {@link #extendedDynamicState3LogicOpEnable}. */
+    /** Unsafe version of {@link #extendedDynamicState3LogicOpEnable() extendedDynamicState3LogicOpEnable}. */
     public static int nextendedDynamicState3LogicOpEnable(long struct) { return memGetInt(struct + VkPhysicalDeviceExtendedDynamicState3FeaturesEXT.EXTENDEDDYNAMICSTATE3LOGICOPENABLE); }
-    /** Unsafe version of {@link #extendedDynamicState3ColorBlendEnable}. */
+    /** Unsafe version of {@link #extendedDynamicState3ColorBlendEnable() extendedDynamicState3ColorBlendEnable}. */
     public static int nextendedDynamicState3ColorBlendEnable(long struct) { return memGetInt(struct + VkPhysicalDeviceExtendedDynamicState3FeaturesEXT.EXTENDEDDYNAMICSTATE3COLORBLENDENABLE); }
-    /** Unsafe version of {@link #extendedDynamicState3ColorBlendEquation}. */
+    /** Unsafe version of {@link #extendedDynamicState3ColorBlendEquation() extendedDynamicState3ColorBlendEquation}. */
     public static int nextendedDynamicState3ColorBlendEquation(long struct) { return memGetInt(struct + VkPhysicalDeviceExtendedDynamicState3FeaturesEXT.EXTENDEDDYNAMICSTATE3COLORBLENDEQUATION); }
-    /** Unsafe version of {@link #extendedDynamicState3ColorWriteMask}. */
+    /** Unsafe version of {@link #extendedDynamicState3ColorWriteMask() extendedDynamicState3ColorWriteMask}. */
     public static int nextendedDynamicState3ColorWriteMask(long struct) { return memGetInt(struct + VkPhysicalDeviceExtendedDynamicState3FeaturesEXT.EXTENDEDDYNAMICSTATE3COLORWRITEMASK); }
-    /** Unsafe version of {@link #extendedDynamicState3RasterizationStream}. */
+    /** Unsafe version of {@link #extendedDynamicState3RasterizationStream() extendedDynamicState3RasterizationStream}. */
     public static int nextendedDynamicState3RasterizationStream(long struct) { return memGetInt(struct + VkPhysicalDeviceExtendedDynamicState3FeaturesEXT.EXTENDEDDYNAMICSTATE3RASTERIZATIONSTREAM); }
-    /** Unsafe version of {@link #extendedDynamicState3ConservativeRasterizationMode}. */
+    /** Unsafe version of {@link #extendedDynamicState3ConservativeRasterizationMode() extendedDynamicState3ConservativeRasterizationMode}. */
     public static int nextendedDynamicState3ConservativeRasterizationMode(long struct) { return memGetInt(struct + VkPhysicalDeviceExtendedDynamicState3FeaturesEXT.EXTENDEDDYNAMICSTATE3CONSERVATIVERASTERIZATIONMODE); }
-    /** Unsafe version of {@link #extendedDynamicState3ExtraPrimitiveOverestimationSize}. */
+    /** Unsafe version of {@link #extendedDynamicState3ExtraPrimitiveOverestimationSize() extendedDynamicState3ExtraPrimitiveOverestimationSize}. */
     public static int nextendedDynamicState3ExtraPrimitiveOverestimationSize(long struct) { return memGetInt(struct + VkPhysicalDeviceExtendedDynamicState3FeaturesEXT.EXTENDEDDYNAMICSTATE3EXTRAPRIMITIVEOVERESTIMATIONSIZE); }
-    /** Unsafe version of {@link #extendedDynamicState3DepthClipEnable}. */
+    /** Unsafe version of {@link #extendedDynamicState3DepthClipEnable() extendedDynamicState3DepthClipEnable}. */
     public static int nextendedDynamicState3DepthClipEnable(long struct) { return memGetInt(struct + VkPhysicalDeviceExtendedDynamicState3FeaturesEXT.EXTENDEDDYNAMICSTATE3DEPTHCLIPENABLE); }
-    /** Unsafe version of {@link #extendedDynamicState3SampleLocationsEnable}. */
+    /** Unsafe version of {@link #extendedDynamicState3SampleLocationsEnable() extendedDynamicState3SampleLocationsEnable}. */
     public static int nextendedDynamicState3SampleLocationsEnable(long struct) { return memGetInt(struct + VkPhysicalDeviceExtendedDynamicState3FeaturesEXT.EXTENDEDDYNAMICSTATE3SAMPLELOCATIONSENABLE); }
-    /** Unsafe version of {@link #extendedDynamicState3ColorBlendAdvanced}. */
+    /** Unsafe version of {@link #extendedDynamicState3ColorBlendAdvanced() extendedDynamicState3ColorBlendAdvanced}. */
     public static int nextendedDynamicState3ColorBlendAdvanced(long struct) { return memGetInt(struct + VkPhysicalDeviceExtendedDynamicState3FeaturesEXT.EXTENDEDDYNAMICSTATE3COLORBLENDADVANCED); }
-    /** Unsafe version of {@link #extendedDynamicState3ProvokingVertexMode}. */
+    /** Unsafe version of {@link #extendedDynamicState3ProvokingVertexMode() extendedDynamicState3ProvokingVertexMode}. */
     public static int nextendedDynamicState3ProvokingVertexMode(long struct) { return memGetInt(struct + VkPhysicalDeviceExtendedDynamicState3FeaturesEXT.EXTENDEDDYNAMICSTATE3PROVOKINGVERTEXMODE); }
-    /** Unsafe version of {@link #extendedDynamicState3LineRasterizationMode}. */
+    /** Unsafe version of {@link #extendedDynamicState3LineRasterizationMode() extendedDynamicState3LineRasterizationMode}. */
     public static int nextendedDynamicState3LineRasterizationMode(long struct) { return memGetInt(struct + VkPhysicalDeviceExtendedDynamicState3FeaturesEXT.EXTENDEDDYNAMICSTATE3LINERASTERIZATIONMODE); }
-    /** Unsafe version of {@link #extendedDynamicState3LineStippleEnable}. */
+    /** Unsafe version of {@link #extendedDynamicState3LineStippleEnable() extendedDynamicState3LineStippleEnable}. */
     public static int nextendedDynamicState3LineStippleEnable(long struct) { return memGetInt(struct + VkPhysicalDeviceExtendedDynamicState3FeaturesEXT.EXTENDEDDYNAMICSTATE3LINESTIPPLEENABLE); }
-    /** Unsafe version of {@link #extendedDynamicState3DepthClipNegativeOneToOne}. */
+    /** Unsafe version of {@link #extendedDynamicState3DepthClipNegativeOneToOne() extendedDynamicState3DepthClipNegativeOneToOne}. */
     public static int nextendedDynamicState3DepthClipNegativeOneToOne(long struct) { return memGetInt(struct + VkPhysicalDeviceExtendedDynamicState3FeaturesEXT.EXTENDEDDYNAMICSTATE3DEPTHCLIPNEGATIVEONETOONE); }
-    /** Unsafe version of {@link #extendedDynamicState3ViewportWScalingEnable}. */
+    /** Unsafe version of {@link #extendedDynamicState3ViewportWScalingEnable() extendedDynamicState3ViewportWScalingEnable}. */
     public static int nextendedDynamicState3ViewportWScalingEnable(long struct) { return memGetInt(struct + VkPhysicalDeviceExtendedDynamicState3FeaturesEXT.EXTENDEDDYNAMICSTATE3VIEWPORTWSCALINGENABLE); }
-    /** Unsafe version of {@link #extendedDynamicState3ViewportSwizzle}. */
+    /** Unsafe version of {@link #extendedDynamicState3ViewportSwizzle() extendedDynamicState3ViewportSwizzle}. */
     public static int nextendedDynamicState3ViewportSwizzle(long struct) { return memGetInt(struct + VkPhysicalDeviceExtendedDynamicState3FeaturesEXT.EXTENDEDDYNAMICSTATE3VIEWPORTSWIZZLE); }
-    /** Unsafe version of {@link #extendedDynamicState3CoverageToColorEnable}. */
+    /** Unsafe version of {@link #extendedDynamicState3CoverageToColorEnable() extendedDynamicState3CoverageToColorEnable}. */
     public static int nextendedDynamicState3CoverageToColorEnable(long struct) { return memGetInt(struct + VkPhysicalDeviceExtendedDynamicState3FeaturesEXT.EXTENDEDDYNAMICSTATE3COVERAGETOCOLORENABLE); }
-    /** Unsafe version of {@link #extendedDynamicState3CoverageToColorLocation}. */
+    /** Unsafe version of {@link #extendedDynamicState3CoverageToColorLocation() extendedDynamicState3CoverageToColorLocation}. */
     public static int nextendedDynamicState3CoverageToColorLocation(long struct) { return memGetInt(struct + VkPhysicalDeviceExtendedDynamicState3FeaturesEXT.EXTENDEDDYNAMICSTATE3COVERAGETOCOLORLOCATION); }
-    /** Unsafe version of {@link #extendedDynamicState3CoverageModulationMode}. */
+    /** Unsafe version of {@link #extendedDynamicState3CoverageModulationMode() extendedDynamicState3CoverageModulationMode}. */
     public static int nextendedDynamicState3CoverageModulationMode(long struct) { return memGetInt(struct + VkPhysicalDeviceExtendedDynamicState3FeaturesEXT.EXTENDEDDYNAMICSTATE3COVERAGEMODULATIONMODE); }
-    /** Unsafe version of {@link #extendedDynamicState3CoverageModulationTableEnable}. */
+    /** Unsafe version of {@link #extendedDynamicState3CoverageModulationTableEnable() extendedDynamicState3CoverageModulationTableEnable}. */
     public static int nextendedDynamicState3CoverageModulationTableEnable(long struct) { return memGetInt(struct + VkPhysicalDeviceExtendedDynamicState3FeaturesEXT.EXTENDEDDYNAMICSTATE3COVERAGEMODULATIONTABLEENABLE); }
-    /** Unsafe version of {@link #extendedDynamicState3CoverageModulationTable}. */
+    /** Unsafe version of {@link #extendedDynamicState3CoverageModulationTable() extendedDynamicState3CoverageModulationTable}. */
     public static int nextendedDynamicState3CoverageModulationTable(long struct) { return memGetInt(struct + VkPhysicalDeviceExtendedDynamicState3FeaturesEXT.EXTENDEDDYNAMICSTATE3COVERAGEMODULATIONTABLE); }
-    /** Unsafe version of {@link #extendedDynamicState3CoverageReductionMode}. */
+    /** Unsafe version of {@link #extendedDynamicState3CoverageReductionMode() extendedDynamicState3CoverageReductionMode}. */
     public static int nextendedDynamicState3CoverageReductionMode(long struct) { return memGetInt(struct + VkPhysicalDeviceExtendedDynamicState3FeaturesEXT.EXTENDEDDYNAMICSTATE3COVERAGEREDUCTIONMODE); }
-    /** Unsafe version of {@link #extendedDynamicState3RepresentativeFragmentTestEnable}. */
+    /** Unsafe version of {@link #extendedDynamicState3RepresentativeFragmentTestEnable() extendedDynamicState3RepresentativeFragmentTestEnable}. */
     public static int nextendedDynamicState3RepresentativeFragmentTestEnable(long struct) { return memGetInt(struct + VkPhysicalDeviceExtendedDynamicState3FeaturesEXT.EXTENDEDDYNAMICSTATE3REPRESENTATIVEFRAGMENTTESTENABLE); }
-    /** Unsafe version of {@link #extendedDynamicState3ShadingRateImageEnable}. */
+    /** Unsafe version of {@link #extendedDynamicState3ShadingRateImageEnable() extendedDynamicState3ShadingRateImageEnable}. */
     public static int nextendedDynamicState3ShadingRateImageEnable(long struct) { return memGetInt(struct + VkPhysicalDeviceExtendedDynamicState3FeaturesEXT.EXTENDEDDYNAMICSTATE3SHADINGRATEIMAGEENABLE); }
 
     /** Unsafe version of {@link #sType(int) sType}. */
@@ -737,104 +703,71 @@ public class VkPhysicalDeviceExtendedDynamicState3FeaturesEXT extends Struct<VkP
         }
 
         /** @return the value of the {@code sType} field. */
-        @NativeType("VkStructureType")
-        public int sType() { return VkPhysicalDeviceExtendedDynamicState3FeaturesEXT.nsType(address()); }
+        public @NativeType("VkStructureType") int sType() { return VkPhysicalDeviceExtendedDynamicState3FeaturesEXT.nsType(address()); }
         /** @return the value of the {@code pNext} field. */
-        @NativeType("void *")
-        public long pNext() { return VkPhysicalDeviceExtendedDynamicState3FeaturesEXT.npNext(address()); }
+        public @NativeType("void *") long pNext() { return VkPhysicalDeviceExtendedDynamicState3FeaturesEXT.npNext(address()); }
         /** @return the value of the {@code extendedDynamicState3TessellationDomainOrigin} field. */
-        @NativeType("VkBool32")
-        public boolean extendedDynamicState3TessellationDomainOrigin() { return VkPhysicalDeviceExtendedDynamicState3FeaturesEXT.nextendedDynamicState3TessellationDomainOrigin(address()) != 0; }
+        public @NativeType("VkBool32") boolean extendedDynamicState3TessellationDomainOrigin() { return VkPhysicalDeviceExtendedDynamicState3FeaturesEXT.nextendedDynamicState3TessellationDomainOrigin(address()) != 0; }
         /** @return the value of the {@code extendedDynamicState3DepthClampEnable} field. */
-        @NativeType("VkBool32")
-        public boolean extendedDynamicState3DepthClampEnable() { return VkPhysicalDeviceExtendedDynamicState3FeaturesEXT.nextendedDynamicState3DepthClampEnable(address()) != 0; }
+        public @NativeType("VkBool32") boolean extendedDynamicState3DepthClampEnable() { return VkPhysicalDeviceExtendedDynamicState3FeaturesEXT.nextendedDynamicState3DepthClampEnable(address()) != 0; }
         /** @return the value of the {@code extendedDynamicState3PolygonMode} field. */
-        @NativeType("VkBool32")
-        public boolean extendedDynamicState3PolygonMode() { return VkPhysicalDeviceExtendedDynamicState3FeaturesEXT.nextendedDynamicState3PolygonMode(address()) != 0; }
+        public @NativeType("VkBool32") boolean extendedDynamicState3PolygonMode() { return VkPhysicalDeviceExtendedDynamicState3FeaturesEXT.nextendedDynamicState3PolygonMode(address()) != 0; }
         /** @return the value of the {@code extendedDynamicState3RasterizationSamples} field. */
-        @NativeType("VkBool32")
-        public boolean extendedDynamicState3RasterizationSamples() { return VkPhysicalDeviceExtendedDynamicState3FeaturesEXT.nextendedDynamicState3RasterizationSamples(address()) != 0; }
+        public @NativeType("VkBool32") boolean extendedDynamicState3RasterizationSamples() { return VkPhysicalDeviceExtendedDynamicState3FeaturesEXT.nextendedDynamicState3RasterizationSamples(address()) != 0; }
         /** @return the value of the {@code extendedDynamicState3SampleMask} field. */
-        @NativeType("VkBool32")
-        public boolean extendedDynamicState3SampleMask() { return VkPhysicalDeviceExtendedDynamicState3FeaturesEXT.nextendedDynamicState3SampleMask(address()) != 0; }
+        public @NativeType("VkBool32") boolean extendedDynamicState3SampleMask() { return VkPhysicalDeviceExtendedDynamicState3FeaturesEXT.nextendedDynamicState3SampleMask(address()) != 0; }
         /** @return the value of the {@code extendedDynamicState3AlphaToCoverageEnable} field. */
-        @NativeType("VkBool32")
-        public boolean extendedDynamicState3AlphaToCoverageEnable() { return VkPhysicalDeviceExtendedDynamicState3FeaturesEXT.nextendedDynamicState3AlphaToCoverageEnable(address()) != 0; }
+        public @NativeType("VkBool32") boolean extendedDynamicState3AlphaToCoverageEnable() { return VkPhysicalDeviceExtendedDynamicState3FeaturesEXT.nextendedDynamicState3AlphaToCoverageEnable(address()) != 0; }
         /** @return the value of the {@code extendedDynamicState3AlphaToOneEnable} field. */
-        @NativeType("VkBool32")
-        public boolean extendedDynamicState3AlphaToOneEnable() { return VkPhysicalDeviceExtendedDynamicState3FeaturesEXT.nextendedDynamicState3AlphaToOneEnable(address()) != 0; }
+        public @NativeType("VkBool32") boolean extendedDynamicState3AlphaToOneEnable() { return VkPhysicalDeviceExtendedDynamicState3FeaturesEXT.nextendedDynamicState3AlphaToOneEnable(address()) != 0; }
         /** @return the value of the {@code extendedDynamicState3LogicOpEnable} field. */
-        @NativeType("VkBool32")
-        public boolean extendedDynamicState3LogicOpEnable() { return VkPhysicalDeviceExtendedDynamicState3FeaturesEXT.nextendedDynamicState3LogicOpEnable(address()) != 0; }
+        public @NativeType("VkBool32") boolean extendedDynamicState3LogicOpEnable() { return VkPhysicalDeviceExtendedDynamicState3FeaturesEXT.nextendedDynamicState3LogicOpEnable(address()) != 0; }
         /** @return the value of the {@code extendedDynamicState3ColorBlendEnable} field. */
-        @NativeType("VkBool32")
-        public boolean extendedDynamicState3ColorBlendEnable() { return VkPhysicalDeviceExtendedDynamicState3FeaturesEXT.nextendedDynamicState3ColorBlendEnable(address()) != 0; }
+        public @NativeType("VkBool32") boolean extendedDynamicState3ColorBlendEnable() { return VkPhysicalDeviceExtendedDynamicState3FeaturesEXT.nextendedDynamicState3ColorBlendEnable(address()) != 0; }
         /** @return the value of the {@code extendedDynamicState3ColorBlendEquation} field. */
-        @NativeType("VkBool32")
-        public boolean extendedDynamicState3ColorBlendEquation() { return VkPhysicalDeviceExtendedDynamicState3FeaturesEXT.nextendedDynamicState3ColorBlendEquation(address()) != 0; }
+        public @NativeType("VkBool32") boolean extendedDynamicState3ColorBlendEquation() { return VkPhysicalDeviceExtendedDynamicState3FeaturesEXT.nextendedDynamicState3ColorBlendEquation(address()) != 0; }
         /** @return the value of the {@code extendedDynamicState3ColorWriteMask} field. */
-        @NativeType("VkBool32")
-        public boolean extendedDynamicState3ColorWriteMask() { return VkPhysicalDeviceExtendedDynamicState3FeaturesEXT.nextendedDynamicState3ColorWriteMask(address()) != 0; }
+        public @NativeType("VkBool32") boolean extendedDynamicState3ColorWriteMask() { return VkPhysicalDeviceExtendedDynamicState3FeaturesEXT.nextendedDynamicState3ColorWriteMask(address()) != 0; }
         /** @return the value of the {@code extendedDynamicState3RasterizationStream} field. */
-        @NativeType("VkBool32")
-        public boolean extendedDynamicState3RasterizationStream() { return VkPhysicalDeviceExtendedDynamicState3FeaturesEXT.nextendedDynamicState3RasterizationStream(address()) != 0; }
+        public @NativeType("VkBool32") boolean extendedDynamicState3RasterizationStream() { return VkPhysicalDeviceExtendedDynamicState3FeaturesEXT.nextendedDynamicState3RasterizationStream(address()) != 0; }
         /** @return the value of the {@code extendedDynamicState3ConservativeRasterizationMode} field. */
-        @NativeType("VkBool32")
-        public boolean extendedDynamicState3ConservativeRasterizationMode() { return VkPhysicalDeviceExtendedDynamicState3FeaturesEXT.nextendedDynamicState3ConservativeRasterizationMode(address()) != 0; }
+        public @NativeType("VkBool32") boolean extendedDynamicState3ConservativeRasterizationMode() { return VkPhysicalDeviceExtendedDynamicState3FeaturesEXT.nextendedDynamicState3ConservativeRasterizationMode(address()) != 0; }
         /** @return the value of the {@code extendedDynamicState3ExtraPrimitiveOverestimationSize} field. */
-        @NativeType("VkBool32")
-        public boolean extendedDynamicState3ExtraPrimitiveOverestimationSize() { return VkPhysicalDeviceExtendedDynamicState3FeaturesEXT.nextendedDynamicState3ExtraPrimitiveOverestimationSize(address()) != 0; }
+        public @NativeType("VkBool32") boolean extendedDynamicState3ExtraPrimitiveOverestimationSize() { return VkPhysicalDeviceExtendedDynamicState3FeaturesEXT.nextendedDynamicState3ExtraPrimitiveOverestimationSize(address()) != 0; }
         /** @return the value of the {@code extendedDynamicState3DepthClipEnable} field. */
-        @NativeType("VkBool32")
-        public boolean extendedDynamicState3DepthClipEnable() { return VkPhysicalDeviceExtendedDynamicState3FeaturesEXT.nextendedDynamicState3DepthClipEnable(address()) != 0; }
+        public @NativeType("VkBool32") boolean extendedDynamicState3DepthClipEnable() { return VkPhysicalDeviceExtendedDynamicState3FeaturesEXT.nextendedDynamicState3DepthClipEnable(address()) != 0; }
         /** @return the value of the {@code extendedDynamicState3SampleLocationsEnable} field. */
-        @NativeType("VkBool32")
-        public boolean extendedDynamicState3SampleLocationsEnable() { return VkPhysicalDeviceExtendedDynamicState3FeaturesEXT.nextendedDynamicState3SampleLocationsEnable(address()) != 0; }
+        public @NativeType("VkBool32") boolean extendedDynamicState3SampleLocationsEnable() { return VkPhysicalDeviceExtendedDynamicState3FeaturesEXT.nextendedDynamicState3SampleLocationsEnable(address()) != 0; }
         /** @return the value of the {@code extendedDynamicState3ColorBlendAdvanced} field. */
-        @NativeType("VkBool32")
-        public boolean extendedDynamicState3ColorBlendAdvanced() { return VkPhysicalDeviceExtendedDynamicState3FeaturesEXT.nextendedDynamicState3ColorBlendAdvanced(address()) != 0; }
+        public @NativeType("VkBool32") boolean extendedDynamicState3ColorBlendAdvanced() { return VkPhysicalDeviceExtendedDynamicState3FeaturesEXT.nextendedDynamicState3ColorBlendAdvanced(address()) != 0; }
         /** @return the value of the {@code extendedDynamicState3ProvokingVertexMode} field. */
-        @NativeType("VkBool32")
-        public boolean extendedDynamicState3ProvokingVertexMode() { return VkPhysicalDeviceExtendedDynamicState3FeaturesEXT.nextendedDynamicState3ProvokingVertexMode(address()) != 0; }
+        public @NativeType("VkBool32") boolean extendedDynamicState3ProvokingVertexMode() { return VkPhysicalDeviceExtendedDynamicState3FeaturesEXT.nextendedDynamicState3ProvokingVertexMode(address()) != 0; }
         /** @return the value of the {@code extendedDynamicState3LineRasterizationMode} field. */
-        @NativeType("VkBool32")
-        public boolean extendedDynamicState3LineRasterizationMode() { return VkPhysicalDeviceExtendedDynamicState3FeaturesEXT.nextendedDynamicState3LineRasterizationMode(address()) != 0; }
+        public @NativeType("VkBool32") boolean extendedDynamicState3LineRasterizationMode() { return VkPhysicalDeviceExtendedDynamicState3FeaturesEXT.nextendedDynamicState3LineRasterizationMode(address()) != 0; }
         /** @return the value of the {@code extendedDynamicState3LineStippleEnable} field. */
-        @NativeType("VkBool32")
-        public boolean extendedDynamicState3LineStippleEnable() { return VkPhysicalDeviceExtendedDynamicState3FeaturesEXT.nextendedDynamicState3LineStippleEnable(address()) != 0; }
+        public @NativeType("VkBool32") boolean extendedDynamicState3LineStippleEnable() { return VkPhysicalDeviceExtendedDynamicState3FeaturesEXT.nextendedDynamicState3LineStippleEnable(address()) != 0; }
         /** @return the value of the {@code extendedDynamicState3DepthClipNegativeOneToOne} field. */
-        @NativeType("VkBool32")
-        public boolean extendedDynamicState3DepthClipNegativeOneToOne() { return VkPhysicalDeviceExtendedDynamicState3FeaturesEXT.nextendedDynamicState3DepthClipNegativeOneToOne(address()) != 0; }
+        public @NativeType("VkBool32") boolean extendedDynamicState3DepthClipNegativeOneToOne() { return VkPhysicalDeviceExtendedDynamicState3FeaturesEXT.nextendedDynamicState3DepthClipNegativeOneToOne(address()) != 0; }
         /** @return the value of the {@code extendedDynamicState3ViewportWScalingEnable} field. */
-        @NativeType("VkBool32")
-        public boolean extendedDynamicState3ViewportWScalingEnable() { return VkPhysicalDeviceExtendedDynamicState3FeaturesEXT.nextendedDynamicState3ViewportWScalingEnable(address()) != 0; }
+        public @NativeType("VkBool32") boolean extendedDynamicState3ViewportWScalingEnable() { return VkPhysicalDeviceExtendedDynamicState3FeaturesEXT.nextendedDynamicState3ViewportWScalingEnable(address()) != 0; }
         /** @return the value of the {@code extendedDynamicState3ViewportSwizzle} field. */
-        @NativeType("VkBool32")
-        public boolean extendedDynamicState3ViewportSwizzle() { return VkPhysicalDeviceExtendedDynamicState3FeaturesEXT.nextendedDynamicState3ViewportSwizzle(address()) != 0; }
+        public @NativeType("VkBool32") boolean extendedDynamicState3ViewportSwizzle() { return VkPhysicalDeviceExtendedDynamicState3FeaturesEXT.nextendedDynamicState3ViewportSwizzle(address()) != 0; }
         /** @return the value of the {@code extendedDynamicState3CoverageToColorEnable} field. */
-        @NativeType("VkBool32")
-        public boolean extendedDynamicState3CoverageToColorEnable() { return VkPhysicalDeviceExtendedDynamicState3FeaturesEXT.nextendedDynamicState3CoverageToColorEnable(address()) != 0; }
+        public @NativeType("VkBool32") boolean extendedDynamicState3CoverageToColorEnable() { return VkPhysicalDeviceExtendedDynamicState3FeaturesEXT.nextendedDynamicState3CoverageToColorEnable(address()) != 0; }
         /** @return the value of the {@code extendedDynamicState3CoverageToColorLocation} field. */
-        @NativeType("VkBool32")
-        public boolean extendedDynamicState3CoverageToColorLocation() { return VkPhysicalDeviceExtendedDynamicState3FeaturesEXT.nextendedDynamicState3CoverageToColorLocation(address()) != 0; }
+        public @NativeType("VkBool32") boolean extendedDynamicState3CoverageToColorLocation() { return VkPhysicalDeviceExtendedDynamicState3FeaturesEXT.nextendedDynamicState3CoverageToColorLocation(address()) != 0; }
         /** @return the value of the {@code extendedDynamicState3CoverageModulationMode} field. */
-        @NativeType("VkBool32")
-        public boolean extendedDynamicState3CoverageModulationMode() { return VkPhysicalDeviceExtendedDynamicState3FeaturesEXT.nextendedDynamicState3CoverageModulationMode(address()) != 0; }
+        public @NativeType("VkBool32") boolean extendedDynamicState3CoverageModulationMode() { return VkPhysicalDeviceExtendedDynamicState3FeaturesEXT.nextendedDynamicState3CoverageModulationMode(address()) != 0; }
         /** @return the value of the {@code extendedDynamicState3CoverageModulationTableEnable} field. */
-        @NativeType("VkBool32")
-        public boolean extendedDynamicState3CoverageModulationTableEnable() { return VkPhysicalDeviceExtendedDynamicState3FeaturesEXT.nextendedDynamicState3CoverageModulationTableEnable(address()) != 0; }
+        public @NativeType("VkBool32") boolean extendedDynamicState3CoverageModulationTableEnable() { return VkPhysicalDeviceExtendedDynamicState3FeaturesEXT.nextendedDynamicState3CoverageModulationTableEnable(address()) != 0; }
         /** @return the value of the {@code extendedDynamicState3CoverageModulationTable} field. */
-        @NativeType("VkBool32")
-        public boolean extendedDynamicState3CoverageModulationTable() { return VkPhysicalDeviceExtendedDynamicState3FeaturesEXT.nextendedDynamicState3CoverageModulationTable(address()) != 0; }
+        public @NativeType("VkBool32") boolean extendedDynamicState3CoverageModulationTable() { return VkPhysicalDeviceExtendedDynamicState3FeaturesEXT.nextendedDynamicState3CoverageModulationTable(address()) != 0; }
         /** @return the value of the {@code extendedDynamicState3CoverageReductionMode} field. */
-        @NativeType("VkBool32")
-        public boolean extendedDynamicState3CoverageReductionMode() { return VkPhysicalDeviceExtendedDynamicState3FeaturesEXT.nextendedDynamicState3CoverageReductionMode(address()) != 0; }
+        public @NativeType("VkBool32") boolean extendedDynamicState3CoverageReductionMode() { return VkPhysicalDeviceExtendedDynamicState3FeaturesEXT.nextendedDynamicState3CoverageReductionMode(address()) != 0; }
         /** @return the value of the {@code extendedDynamicState3RepresentativeFragmentTestEnable} field. */
-        @NativeType("VkBool32")
-        public boolean extendedDynamicState3RepresentativeFragmentTestEnable() { return VkPhysicalDeviceExtendedDynamicState3FeaturesEXT.nextendedDynamicState3RepresentativeFragmentTestEnable(address()) != 0; }
+        public @NativeType("VkBool32") boolean extendedDynamicState3RepresentativeFragmentTestEnable() { return VkPhysicalDeviceExtendedDynamicState3FeaturesEXT.nextendedDynamicState3RepresentativeFragmentTestEnable(address()) != 0; }
         /** @return the value of the {@code extendedDynamicState3ShadingRateImageEnable} field. */
-        @NativeType("VkBool32")
-        public boolean extendedDynamicState3ShadingRateImageEnable() { return VkPhysicalDeviceExtendedDynamicState3FeaturesEXT.nextendedDynamicState3ShadingRateImageEnable(address()) != 0; }
+        public @NativeType("VkBool32") boolean extendedDynamicState3ShadingRateImageEnable() { return VkPhysicalDeviceExtendedDynamicState3FeaturesEXT.nextendedDynamicState3ShadingRateImageEnable(address()) != 0; }
 
         /** Sets the specified value to the {@code sType} field. */
         public VkPhysicalDeviceExtendedDynamicState3FeaturesEXT.Buffer sType(@NativeType("VkStructureType") int value) { VkPhysicalDeviceExtendedDynamicState3FeaturesEXT.nsType(address(), value); return this; }

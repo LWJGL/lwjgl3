@@ -11,9 +11,11 @@ import java.nio.*;
 
 import org.lwjgl.*;
 import org.lwjgl.system.*;
+import org.lwjgl.system.Struct;
+import org.lwjgl.system.ffm.*;
 
 import static org.lwjgl.system.MemoryUtil.*;
-import static org.lwjgl.system.MemoryStack.*;
+import static org.lwjgl.system.ffm.FFM.*;
 
 /**
  * <pre>{@code
@@ -37,7 +39,7 @@ public class XXH128Hash extends Struct<XXH128Hash> implements NativeResource {
         HIGH64;
 
     static {
-        Layout layout = __struct(
+        var layout = __struct(
             __member(8),
             __member(8)
         );
@@ -48,6 +50,15 @@ public class XXH128Hash extends Struct<XXH128Hash> implements NativeResource {
         LOW64 = layout.offsetof(0);
         HIGH64 = layout.offsetof(1);
     }
+
+    /** Native layout model for by-value calls. */
+    public interface FFM {}
+
+    /** The FFM binder for this struct. */
+    public static final StructBinder<FFM> $ = ffmStruct(FFM.class, XXHash.LazyInit.BINDER_CONFIG)
+        .m("low64", uint64_t)
+        .m("high64", uint64_t)
+        .build();
 
     protected XXH128Hash(long address, @Nullable ByteBuffer container) {
         super(address, container);
@@ -65,18 +76,17 @@ public class XXH128Hash extends Struct<XXH128Hash> implements NativeResource {
      * <p>The created instance holds a strong reference to the container object.</p>
      */
     public XXH128Hash(ByteBuffer container) {
-        super(memAddress(container), __checkContainer(container, SIZEOF));
+        __checkContainer(container, SIZEOF);
+        super(memAddress(container), container);
     }
 
     @Override
     public int sizeof() { return SIZEOF; }
 
     /** @return the value of the {@code low64} field. */
-    @NativeType("XXH64_hash_t")
-    public long low64() { return nlow64(address()); }
+    public @NativeType("XXH64_hash_t") long low64() { return nlow64(address()); }
     /** @return the value of the {@code high64} field. */
-    @NativeType("XXH64_hash_t")
-    public long high64() { return nhigh64(address()); }
+    public @NativeType("XXH64_hash_t") long high64() { return nhigh64(address()); }
 
     // -----------------------------------
 
@@ -92,7 +102,7 @@ public class XXH128Hash extends Struct<XXH128Hash> implements NativeResource {
 
     /** Returns a new {@code XXH128Hash} instance allocated with {@link BufferUtils}. */
     public static XXH128Hash create() {
-        ByteBuffer container = BufferUtils.createByteBuffer(SIZEOF);
+        var container = BufferUtils.createByteBuffer(SIZEOF);
         return new XXH128Hash(memAddress(container), container);
     }
 
@@ -130,7 +140,7 @@ public class XXH128Hash extends Struct<XXH128Hash> implements NativeResource {
      * @param capacity the buffer capacity
      */
     public static XXH128Hash.Buffer create(int capacity) {
-        ByteBuffer container = __create(capacity, SIZEOF);
+        var container = __create(capacity, SIZEOF);
         return new Buffer(memAddress(container), container, -1, 0, capacity, capacity);
     }
 
@@ -189,9 +199,9 @@ public class XXH128Hash extends Struct<XXH128Hash> implements NativeResource {
 
     // -----------------------------------
 
-    /** Unsafe version of {@link #low64}. */
+    /** Unsafe version of {@link #low64() low64}. */
     public static long nlow64(long struct) { return memGetLong(struct + XXH128Hash.LOW64); }
-    /** Unsafe version of {@link #high64}. */
+    /** Unsafe version of {@link #high64() high64}. */
     public static long nhigh64(long struct) { return memGetLong(struct + XXH128Hash.HIGH64); }
 
     // -----------------------------------
@@ -238,11 +248,9 @@ public class XXH128Hash extends Struct<XXH128Hash> implements NativeResource {
         }
 
         /** @return the value of the {@code low64} field. */
-        @NativeType("XXH64_hash_t")
-        public long low64() { return XXH128Hash.nlow64(address()); }
+        public @NativeType("XXH64_hash_t") long low64() { return XXH128Hash.nlow64(address()); }
         /** @return the value of the {@code high64} field. */
-        @NativeType("XXH64_hash_t")
-        public long high64() { return XXH128Hash.nhigh64(address()); }
+        public @NativeType("XXH64_hash_t") long high64() { return XXH128Hash.nhigh64(address()); }
 
     }
 

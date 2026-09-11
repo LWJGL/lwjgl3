@@ -18,13 +18,11 @@ public class EXTWin32KeyedMutex {
     // --- [ glAcquireKeyedMutexWin32EXT ] ---
 
     /** {@code GLboolean glAcquireKeyedMutexWin32EXT(GLuint memory, GLuint64 key, GLuint timeout)} */
-    @NativeType("GLboolean")
-    public static native boolean glAcquireKeyedMutexWin32EXT(@NativeType("GLuint") int memory, @NativeType("GLuint64") long key, @NativeType("GLuint") int timeout);
+    public static native @NativeType("GLboolean") boolean glAcquireKeyedMutexWin32EXT(@NativeType("GLuint") int memory, @NativeType("GLuint64") long key, @NativeType("GLuint") int timeout);
 
     // --- [ glReleaseKeyedMutexWin32EXT ] ---
 
     /** {@code GLboolean glReleaseKeyedMutexWin32EXT(GLuint memory, GLuint64 key)} */
-    @NativeType("GLboolean")
-    public static native boolean glReleaseKeyedMutexWin32EXT(@NativeType("GLuint") int memory, @NativeType("GLuint64") long key);
+    public static native @NativeType("GLboolean") boolean glReleaseKeyedMutexWin32EXT(@NativeType("GLuint") int memory, @NativeType("GLuint64") long key);
 
 }

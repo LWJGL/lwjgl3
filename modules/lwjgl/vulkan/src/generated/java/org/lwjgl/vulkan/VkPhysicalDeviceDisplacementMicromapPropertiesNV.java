@@ -13,7 +13,6 @@ import org.lwjgl.*;
 import org.lwjgl.system.*;
 
 import static org.lwjgl.system.MemoryUtil.*;
-import static org.lwjgl.system.MemoryStack.*;
 
 /**
  * <pre>{@code
@@ -38,7 +37,7 @@ public class VkPhysicalDeviceDisplacementMicromapPropertiesNV extends Struct<VkP
         MAXDISPLACEMENTMICROMAPSUBDIVISIONLEVEL;
 
     static {
-        Layout layout = __struct(
+        var layout = __struct(
             __member(4),
             __member(POINTER_SIZE),
             __member(4)
@@ -68,21 +67,19 @@ public class VkPhysicalDeviceDisplacementMicromapPropertiesNV extends Struct<VkP
      * <p>The created instance holds a strong reference to the container object.</p>
      */
     public VkPhysicalDeviceDisplacementMicromapPropertiesNV(ByteBuffer container) {
-        super(memAddress(container), __checkContainer(container, SIZEOF));
+        __checkContainer(container, SIZEOF);
+        super(memAddress(container), container);
     }
 
     @Override
     public int sizeof() { return SIZEOF; }
 
     /** @return the value of the {@code sType} field. */
-    @NativeType("VkStructureType")
-    public int sType() { return nsType(address()); }
+    public @NativeType("VkStructureType") int sType() { return nsType(address()); }
     /** @return the value of the {@code pNext} field. */
-    @NativeType("void *")
-    public long pNext() { return npNext(address()); }
+    public @NativeType("void *") long pNext() { return npNext(address()); }
     /** @return the value of the {@code maxDisplacementMicromapSubdivisionLevel} field. */
-    @NativeType("uint32_t")
-    public int maxDisplacementMicromapSubdivisionLevel() { return nmaxDisplacementMicromapSubdivisionLevel(address()); }
+    public @NativeType("uint32_t") int maxDisplacementMicromapSubdivisionLevel() { return nmaxDisplacementMicromapSubdivisionLevel(address()); }
 
     /** Sets the specified value to the {@code sType} field. */
     public VkPhysicalDeviceDisplacementMicromapPropertiesNV sType(@NativeType("VkStructureType") int value) { nsType(address(), value); return this; }
@@ -98,7 +95,6 @@ public class VkPhysicalDeviceDisplacementMicromapPropertiesNV extends Struct<VkP
     ) {
         sType(sType);
         pNext(pNext);
-
         return this;
     }
 
@@ -128,7 +124,7 @@ public class VkPhysicalDeviceDisplacementMicromapPropertiesNV extends Struct<VkP
 
     /** Returns a new {@code VkPhysicalDeviceDisplacementMicromapPropertiesNV} instance allocated with {@link BufferUtils}. */
     public static VkPhysicalDeviceDisplacementMicromapPropertiesNV create() {
-        ByteBuffer container = BufferUtils.createByteBuffer(SIZEOF);
+        var container = BufferUtils.createByteBuffer(SIZEOF);
         return new VkPhysicalDeviceDisplacementMicromapPropertiesNV(memAddress(container), container);
     }
 
@@ -166,7 +162,7 @@ public class VkPhysicalDeviceDisplacementMicromapPropertiesNV extends Struct<VkP
      * @param capacity the buffer capacity
      */
     public static VkPhysicalDeviceDisplacementMicromapPropertiesNV.Buffer create(int capacity) {
-        ByteBuffer container = __create(capacity, SIZEOF);
+        var container = __create(capacity, SIZEOF);
         return new Buffer(memAddress(container), container, -1, 0, capacity, capacity);
     }
 
@@ -225,11 +221,11 @@ public class VkPhysicalDeviceDisplacementMicromapPropertiesNV extends Struct<VkP
 
     // -----------------------------------
 
-    /** Unsafe version of {@link #sType}. */
+    /** Unsafe version of {@link #sType() sType}. */
     public static int nsType(long struct) { return memGetInt(struct + VkPhysicalDeviceDisplacementMicromapPropertiesNV.STYPE); }
-    /** Unsafe version of {@link #pNext}. */
+    /** Unsafe version of {@link #pNext() pNext}. */
     public static long npNext(long struct) { return memGetAddress(struct + VkPhysicalDeviceDisplacementMicromapPropertiesNV.PNEXT); }
-    /** Unsafe version of {@link #maxDisplacementMicromapSubdivisionLevel}. */
+    /** Unsafe version of {@link #maxDisplacementMicromapSubdivisionLevel() maxDisplacementMicromapSubdivisionLevel}. */
     public static int nmaxDisplacementMicromapSubdivisionLevel(long struct) { return memGetInt(struct + VkPhysicalDeviceDisplacementMicromapPropertiesNV.MAXDISPLACEMENTMICROMAPSUBDIVISIONLEVEL); }
 
     /** Unsafe version of {@link #sType(int) sType}. */
@@ -281,14 +277,11 @@ public class VkPhysicalDeviceDisplacementMicromapPropertiesNV extends Struct<VkP
         }
 
         /** @return the value of the {@code sType} field. */
-        @NativeType("VkStructureType")
-        public int sType() { return VkPhysicalDeviceDisplacementMicromapPropertiesNV.nsType(address()); }
+        public @NativeType("VkStructureType") int sType() { return VkPhysicalDeviceDisplacementMicromapPropertiesNV.nsType(address()); }
         /** @return the value of the {@code pNext} field. */
-        @NativeType("void *")
-        public long pNext() { return VkPhysicalDeviceDisplacementMicromapPropertiesNV.npNext(address()); }
+        public @NativeType("void *") long pNext() { return VkPhysicalDeviceDisplacementMicromapPropertiesNV.npNext(address()); }
         /** @return the value of the {@code maxDisplacementMicromapSubdivisionLevel} field. */
-        @NativeType("uint32_t")
-        public int maxDisplacementMicromapSubdivisionLevel() { return VkPhysicalDeviceDisplacementMicromapPropertiesNV.nmaxDisplacementMicromapSubdivisionLevel(address()); }
+        public @NativeType("uint32_t") int maxDisplacementMicromapSubdivisionLevel() { return VkPhysicalDeviceDisplacementMicromapPropertiesNV.nmaxDisplacementMicromapSubdivisionLevel(address()); }
 
         /** Sets the specified value to the {@code sType} field. */
         public VkPhysicalDeviceDisplacementMicromapPropertiesNV.Buffer sType(@NativeType("VkStructureType") int value) { VkPhysicalDeviceDisplacementMicromapPropertiesNV.nsType(address(), value); return this; }

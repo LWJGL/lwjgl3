@@ -13,7 +13,6 @@ import org.lwjgl.*;
 import org.lwjgl.system.*;
 
 import static org.lwjgl.system.MemoryUtil.*;
-import static org.lwjgl.system.MemoryStack.*;
 
 /**
  * <pre>{@code
@@ -38,7 +37,7 @@ public class FMOD_STUDIO_MEMORY_USAGE extends Struct<FMOD_STUDIO_MEMORY_USAGE> i
         SAMPLEDATA;
 
     static {
-        Layout layout = __struct(
+        var layout = __struct(
             __member(4),
             __member(4),
             __member(4)
@@ -68,7 +67,8 @@ public class FMOD_STUDIO_MEMORY_USAGE extends Struct<FMOD_STUDIO_MEMORY_USAGE> i
      * <p>The created instance holds a strong reference to the container object.</p>
      */
     public FMOD_STUDIO_MEMORY_USAGE(ByteBuffer container) {
-        super(memAddress(container), __checkContainer(container, SIZEOF));
+        __checkContainer(container, SIZEOF);
+        super(memAddress(container), container);
     }
 
     @Override
@@ -97,7 +97,6 @@ public class FMOD_STUDIO_MEMORY_USAGE extends Struct<FMOD_STUDIO_MEMORY_USAGE> i
         exclusive(exclusive);
         inclusive(inclusive);
         sampledata(sampledata);
-
         return this;
     }
 
@@ -127,7 +126,7 @@ public class FMOD_STUDIO_MEMORY_USAGE extends Struct<FMOD_STUDIO_MEMORY_USAGE> i
 
     /** Returns a new {@code FMOD_STUDIO_MEMORY_USAGE} instance allocated with {@link BufferUtils}. */
     public static FMOD_STUDIO_MEMORY_USAGE create() {
-        ByteBuffer container = BufferUtils.createByteBuffer(SIZEOF);
+        var container = BufferUtils.createByteBuffer(SIZEOF);
         return new FMOD_STUDIO_MEMORY_USAGE(memAddress(container), container);
     }
 
@@ -165,7 +164,7 @@ public class FMOD_STUDIO_MEMORY_USAGE extends Struct<FMOD_STUDIO_MEMORY_USAGE> i
      * @param capacity the buffer capacity
      */
     public static FMOD_STUDIO_MEMORY_USAGE.Buffer create(int capacity) {
-        ByteBuffer container = __create(capacity, SIZEOF);
+        var container = __create(capacity, SIZEOF);
         return new Buffer(memAddress(container), container, -1, 0, capacity, capacity);
     }
 
@@ -224,11 +223,11 @@ public class FMOD_STUDIO_MEMORY_USAGE extends Struct<FMOD_STUDIO_MEMORY_USAGE> i
 
     // -----------------------------------
 
-    /** Unsafe version of {@link #exclusive}. */
+    /** Unsafe version of {@link #exclusive() exclusive}. */
     public static int nexclusive(long struct) { return memGetInt(struct + FMOD_STUDIO_MEMORY_USAGE.EXCLUSIVE); }
-    /** Unsafe version of {@link #inclusive}. */
+    /** Unsafe version of {@link #inclusive() inclusive}. */
     public static int ninclusive(long struct) { return memGetInt(struct + FMOD_STUDIO_MEMORY_USAGE.INCLUSIVE); }
-    /** Unsafe version of {@link #sampledata}. */
+    /** Unsafe version of {@link #sampledata() sampledata}. */
     public static int nsampledata(long struct) { return memGetInt(struct + FMOD_STUDIO_MEMORY_USAGE.SAMPLEDATA); }
 
     /** Unsafe version of {@link #exclusive(int) exclusive}. */

@@ -13,7 +13,6 @@ import org.lwjgl.*;
 import org.lwjgl.system.*;
 
 import static org.lwjgl.system.MemoryUtil.*;
-import static org.lwjgl.system.MemoryStack.*;
 
 /**
  * <pre>{@code
@@ -36,7 +35,7 @@ public class VkDescriptorPoolSize extends Struct<VkDescriptorPoolSize> implement
         DESCRIPTORCOUNT;
 
     static {
-        Layout layout = __struct(
+        var layout = __struct(
             __member(4),
             __member(4)
         );
@@ -64,18 +63,17 @@ public class VkDescriptorPoolSize extends Struct<VkDescriptorPoolSize> implement
      * <p>The created instance holds a strong reference to the container object.</p>
      */
     public VkDescriptorPoolSize(ByteBuffer container) {
-        super(memAddress(container), __checkContainer(container, SIZEOF));
+        __checkContainer(container, SIZEOF);
+        super(memAddress(container), container);
     }
 
     @Override
     public int sizeof() { return SIZEOF; }
 
     /** @return the value of the {@code type} field. */
-    @NativeType("VkDescriptorType")
-    public int type() { return ntype(address()); }
+    public @NativeType("VkDescriptorType") int type() { return ntype(address()); }
     /** @return the value of the {@code descriptorCount} field. */
-    @NativeType("uint32_t")
-    public int descriptorCount() { return ndescriptorCount(address()); }
+    public @NativeType("uint32_t") int descriptorCount() { return ndescriptorCount(address()); }
 
     /** Sets the specified value to the {@code type} field. */
     public VkDescriptorPoolSize type(@NativeType("VkDescriptorType") int value) { ntype(address(), value); return this; }
@@ -89,7 +87,6 @@ public class VkDescriptorPoolSize extends Struct<VkDescriptorPoolSize> implement
     ) {
         type(type);
         descriptorCount(descriptorCount);
-
         return this;
     }
 
@@ -119,7 +116,7 @@ public class VkDescriptorPoolSize extends Struct<VkDescriptorPoolSize> implement
 
     /** Returns a new {@code VkDescriptorPoolSize} instance allocated with {@link BufferUtils}. */
     public static VkDescriptorPoolSize create() {
-        ByteBuffer container = BufferUtils.createByteBuffer(SIZEOF);
+        var container = BufferUtils.createByteBuffer(SIZEOF);
         return new VkDescriptorPoolSize(memAddress(container), container);
     }
 
@@ -157,7 +154,7 @@ public class VkDescriptorPoolSize extends Struct<VkDescriptorPoolSize> implement
      * @param capacity the buffer capacity
      */
     public static VkDescriptorPoolSize.Buffer create(int capacity) {
-        ByteBuffer container = __create(capacity, SIZEOF);
+        var container = __create(capacity, SIZEOF);
         return new Buffer(memAddress(container), container, -1, 0, capacity, capacity);
     }
 
@@ -216,9 +213,9 @@ public class VkDescriptorPoolSize extends Struct<VkDescriptorPoolSize> implement
 
     // -----------------------------------
 
-    /** Unsafe version of {@link #type}. */
+    /** Unsafe version of {@link #type() type}. */
     public static int ntype(long struct) { return memGetInt(struct + VkDescriptorPoolSize.TYPE); }
-    /** Unsafe version of {@link #descriptorCount}. */
+    /** Unsafe version of {@link #descriptorCount() descriptorCount}. */
     public static int ndescriptorCount(long struct) { return memGetInt(struct + VkDescriptorPoolSize.DESCRIPTORCOUNT); }
 
     /** Unsafe version of {@link #type(int) type}. */
@@ -270,11 +267,9 @@ public class VkDescriptorPoolSize extends Struct<VkDescriptorPoolSize> implement
         }
 
         /** @return the value of the {@code type} field. */
-        @NativeType("VkDescriptorType")
-        public int type() { return VkDescriptorPoolSize.ntype(address()); }
+        public @NativeType("VkDescriptorType") int type() { return VkDescriptorPoolSize.ntype(address()); }
         /** @return the value of the {@code descriptorCount} field. */
-        @NativeType("uint32_t")
-        public int descriptorCount() { return VkDescriptorPoolSize.ndescriptorCount(address()); }
+        public @NativeType("uint32_t") int descriptorCount() { return VkDescriptorPoolSize.ndescriptorCount(address()); }
 
         /** Sets the specified value to the {@code type} field. */
         public VkDescriptorPoolSize.Buffer type(@NativeType("VkDescriptorType") int value) { VkDescriptorPoolSize.ntype(address(), value); return this; }

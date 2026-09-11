@@ -6,40 +6,40 @@
 #include "common_tools.h"
 #include "opengles.h"
 
-typedef void (APIENTRY *glUniform1i64NVPROC) (jint, jlong);
-typedef void (APIENTRY *glUniform2i64NVPROC) (jint, jlong, jlong);
-typedef void (APIENTRY *glUniform3i64NVPROC) (jint, jlong, jlong, jlong);
-typedef void (APIENTRY *glUniform4i64NVPROC) (jint, jlong, jlong, jlong, jlong);
-typedef void (APIENTRY *glUniform1i64vNVPROC) (jint, jint, uintptr_t);
-typedef void (APIENTRY *glUniform2i64vNVPROC) (jint, jint, uintptr_t);
-typedef void (APIENTRY *glUniform3i64vNVPROC) (jint, jint, uintptr_t);
-typedef void (APIENTRY *glUniform4i64vNVPROC) (jint, jint, uintptr_t);
-typedef void (APIENTRY *glUniform1ui64NVPROC) (jint, jlong);
-typedef void (APIENTRY *glUniform2ui64NVPROC) (jint, jlong, jlong);
-typedef void (APIENTRY *glUniform3ui64NVPROC) (jint, jlong, jlong, jlong);
-typedef void (APIENTRY *glUniform4ui64NVPROC) (jint, jlong, jlong, jlong, jlong);
-typedef void (APIENTRY *glUniform1ui64vNVPROC) (jint, jint, uintptr_t);
-typedef void (APIENTRY *glUniform2ui64vNVPROC) (jint, jint, uintptr_t);
-typedef void (APIENTRY *glUniform3ui64vNVPROC) (jint, jint, uintptr_t);
-typedef void (APIENTRY *glUniform4ui64vNVPROC) (jint, jint, uintptr_t);
-typedef void (APIENTRY *glGetUniformi64vNVPROC) (jint, jint, uintptr_t);
-typedef void (APIENTRY *glGetUniformui64vNVPROC) (jint, jint, uintptr_t);
-typedef void (APIENTRY *glProgramUniform1i64NVPROC) (jint, jint, jlong);
-typedef void (APIENTRY *glProgramUniform2i64NVPROC) (jint, jint, jlong, jlong);
-typedef void (APIENTRY *glProgramUniform3i64NVPROC) (jint, jint, jlong, jlong, jlong);
-typedef void (APIENTRY *glProgramUniform4i64NVPROC) (jint, jint, jlong, jlong, jlong, jlong);
-typedef void (APIENTRY *glProgramUniform1i64vNVPROC) (jint, jint, jint, uintptr_t);
-typedef void (APIENTRY *glProgramUniform2i64vNVPROC) (jint, jint, jint, uintptr_t);
-typedef void (APIENTRY *glProgramUniform3i64vNVPROC) (jint, jint, jint, uintptr_t);
-typedef void (APIENTRY *glProgramUniform4i64vNVPROC) (jint, jint, jint, uintptr_t);
-typedef void (APIENTRY *glProgramUniform1ui64NVPROC) (jint, jint, jlong);
-typedef void (APIENTRY *glProgramUniform2ui64NVPROC) (jint, jint, jlong, jlong);
-typedef void (APIENTRY *glProgramUniform3ui64NVPROC) (jint, jint, jlong, jlong, jlong);
-typedef void (APIENTRY *glProgramUniform4ui64NVPROC) (jint, jint, jlong, jlong, jlong, jlong);
-typedef void (APIENTRY *glProgramUniform1ui64vNVPROC) (jint, jint, jint, uintptr_t);
-typedef void (APIENTRY *glProgramUniform2ui64vNVPROC) (jint, jint, jint, uintptr_t);
-typedef void (APIENTRY *glProgramUniform3ui64vNVPROC) (jint, jint, jint, uintptr_t);
-typedef void (APIENTRY *glProgramUniform4ui64vNVPROC) (jint, jint, jint, uintptr_t);
+typedef void (*glUniform1i64NVPROC) (jint, jlong);
+typedef void (*glUniform2i64NVPROC) (jint, jlong, jlong);
+typedef void (*glUniform3i64NVPROC) (jint, jlong, jlong, jlong);
+typedef void (*glUniform4i64NVPROC) (jint, jlong, jlong, jlong, jlong);
+typedef void (*glUniform1i64vNVPROC) (jint, jint, uintptr_t);
+typedef void (*glUniform2i64vNVPROC) (jint, jint, uintptr_t);
+typedef void (*glUniform3i64vNVPROC) (jint, jint, uintptr_t);
+typedef void (*glUniform4i64vNVPROC) (jint, jint, uintptr_t);
+typedef void (*glUniform1ui64NVPROC) (jint, jlong);
+typedef void (*glUniform2ui64NVPROC) (jint, jlong, jlong);
+typedef void (*glUniform3ui64NVPROC) (jint, jlong, jlong, jlong);
+typedef void (*glUniform4ui64NVPROC) (jint, jlong, jlong, jlong, jlong);
+typedef void (*glUniform1ui64vNVPROC) (jint, jint, uintptr_t);
+typedef void (*glUniform2ui64vNVPROC) (jint, jint, uintptr_t);
+typedef void (*glUniform3ui64vNVPROC) (jint, jint, uintptr_t);
+typedef void (*glUniform4ui64vNVPROC) (jint, jint, uintptr_t);
+typedef void (*glGetUniformi64vNVPROC) (jint, jint, uintptr_t);
+typedef void (*glGetUniformui64vNVPROC) (jint, jint, uintptr_t);
+typedef void (*glProgramUniform1i64NVPROC) (jint, jint, jlong);
+typedef void (*glProgramUniform2i64NVPROC) (jint, jint, jlong, jlong);
+typedef void (*glProgramUniform3i64NVPROC) (jint, jint, jlong, jlong, jlong);
+typedef void (*glProgramUniform4i64NVPROC) (jint, jint, jlong, jlong, jlong, jlong);
+typedef void (*glProgramUniform1i64vNVPROC) (jint, jint, jint, uintptr_t);
+typedef void (*glProgramUniform2i64vNVPROC) (jint, jint, jint, uintptr_t);
+typedef void (*glProgramUniform3i64vNVPROC) (jint, jint, jint, uintptr_t);
+typedef void (*glProgramUniform4i64vNVPROC) (jint, jint, jint, uintptr_t);
+typedef void (*glProgramUniform1ui64NVPROC) (jint, jint, jlong);
+typedef void (*glProgramUniform2ui64NVPROC) (jint, jint, jlong, jlong);
+typedef void (*glProgramUniform3ui64NVPROC) (jint, jint, jlong, jlong, jlong);
+typedef void (*glProgramUniform4ui64NVPROC) (jint, jint, jlong, jlong, jlong, jlong);
+typedef void (*glProgramUniform1ui64vNVPROC) (jint, jint, jint, uintptr_t);
+typedef void (*glProgramUniform2ui64vNVPROC) (jint, jint, jint, uintptr_t);
+typedef void (*glProgramUniform3ui64vNVPROC) (jint, jint, jint, uintptr_t);
+typedef void (*glProgramUniform4ui64vNVPROC) (jint, jint, jint, uintptr_t);
 
 EXTERN_C_ENTER
 
@@ -67,28 +67,28 @@ JNIEXPORT void JNICALL Java_org_lwjgl_opengles_NVGPUShader5_glUniform4i64NV(JNIE
     glUniform4i64NV(location, x, y, z, w);
 }
 
-JNIEXPORT void JNICALL Java_org_lwjgl_opengles_NVGPUShader5_nglUniform1i64vNV__IIJ(JNIEnv *__env, jclass clazz, jint location, jint count, jlong valueAddress) {
+JNIEXPORT void JNICALL Java_org_lwjgl_opengles_NVGPUShader5_nglUniform1i64vNV(JNIEnv *__env, jclass clazz, jint location, jint count, jlong valueAddress) {
     glUniform1i64vNVPROC glUniform1i64vNV = (glUniform1i64vNVPROC)tlsGetFunction(655);
     uintptr_t value = (uintptr_t)valueAddress;
     UNUSED_PARAM(clazz)
     glUniform1i64vNV(location, count, value);
 }
 
-JNIEXPORT void JNICALL Java_org_lwjgl_opengles_NVGPUShader5_nglUniform2i64vNV__IIJ(JNIEnv *__env, jclass clazz, jint location, jint count, jlong valueAddress) {
+JNIEXPORT void JNICALL Java_org_lwjgl_opengles_NVGPUShader5_nglUniform2i64vNV(JNIEnv *__env, jclass clazz, jint location, jint count, jlong valueAddress) {
     glUniform2i64vNVPROC glUniform2i64vNV = (glUniform2i64vNVPROC)tlsGetFunction(656);
     uintptr_t value = (uintptr_t)valueAddress;
     UNUSED_PARAM(clazz)
     glUniform2i64vNV(location, count, value);
 }
 
-JNIEXPORT void JNICALL Java_org_lwjgl_opengles_NVGPUShader5_nglUniform3i64vNV__IIJ(JNIEnv *__env, jclass clazz, jint location, jint count, jlong valueAddress) {
+JNIEXPORT void JNICALL Java_org_lwjgl_opengles_NVGPUShader5_nglUniform3i64vNV(JNIEnv *__env, jclass clazz, jint location, jint count, jlong valueAddress) {
     glUniform3i64vNVPROC glUniform3i64vNV = (glUniform3i64vNVPROC)tlsGetFunction(657);
     uintptr_t value = (uintptr_t)valueAddress;
     UNUSED_PARAM(clazz)
     glUniform3i64vNV(location, count, value);
 }
 
-JNIEXPORT void JNICALL Java_org_lwjgl_opengles_NVGPUShader5_nglUniform4i64vNV__IIJ(JNIEnv *__env, jclass clazz, jint location, jint count, jlong valueAddress) {
+JNIEXPORT void JNICALL Java_org_lwjgl_opengles_NVGPUShader5_nglUniform4i64vNV(JNIEnv *__env, jclass clazz, jint location, jint count, jlong valueAddress) {
     glUniform4i64vNVPROC glUniform4i64vNV = (glUniform4i64vNVPROC)tlsGetFunction(658);
     uintptr_t value = (uintptr_t)valueAddress;
     UNUSED_PARAM(clazz)
@@ -119,42 +119,42 @@ JNIEXPORT void JNICALL Java_org_lwjgl_opengles_NVGPUShader5_glUniform4ui64NV(JNI
     glUniform4ui64NV(location, x, y, z, w);
 }
 
-JNIEXPORT void JNICALL Java_org_lwjgl_opengles_NVGPUShader5_nglUniform1ui64vNV__IIJ(JNIEnv *__env, jclass clazz, jint location, jint count, jlong valueAddress) {
+JNIEXPORT void JNICALL Java_org_lwjgl_opengles_NVGPUShader5_nglUniform1ui64vNV(JNIEnv *__env, jclass clazz, jint location, jint count, jlong valueAddress) {
     glUniform1ui64vNVPROC glUniform1ui64vNV = (glUniform1ui64vNVPROC)tlsGetFunction(663);
     uintptr_t value = (uintptr_t)valueAddress;
     UNUSED_PARAM(clazz)
     glUniform1ui64vNV(location, count, value);
 }
 
-JNIEXPORT void JNICALL Java_org_lwjgl_opengles_NVGPUShader5_nglUniform2ui64vNV__IIJ(JNIEnv *__env, jclass clazz, jint location, jint count, jlong valueAddress) {
+JNIEXPORT void JNICALL Java_org_lwjgl_opengles_NVGPUShader5_nglUniform2ui64vNV(JNIEnv *__env, jclass clazz, jint location, jint count, jlong valueAddress) {
     glUniform2ui64vNVPROC glUniform2ui64vNV = (glUniform2ui64vNVPROC)tlsGetFunction(664);
     uintptr_t value = (uintptr_t)valueAddress;
     UNUSED_PARAM(clazz)
     glUniform2ui64vNV(location, count, value);
 }
 
-JNIEXPORT void JNICALL Java_org_lwjgl_opengles_NVGPUShader5_nglUniform3ui64vNV__IIJ(JNIEnv *__env, jclass clazz, jint location, jint count, jlong valueAddress) {
+JNIEXPORT void JNICALL Java_org_lwjgl_opengles_NVGPUShader5_nglUniform3ui64vNV(JNIEnv *__env, jclass clazz, jint location, jint count, jlong valueAddress) {
     glUniform3ui64vNVPROC glUniform3ui64vNV = (glUniform3ui64vNVPROC)tlsGetFunction(665);
     uintptr_t value = (uintptr_t)valueAddress;
     UNUSED_PARAM(clazz)
     glUniform3ui64vNV(location, count, value);
 }
 
-JNIEXPORT void JNICALL Java_org_lwjgl_opengles_NVGPUShader5_nglUniform4ui64vNV__IIJ(JNIEnv *__env, jclass clazz, jint location, jint count, jlong valueAddress) {
+JNIEXPORT void JNICALL Java_org_lwjgl_opengles_NVGPUShader5_nglUniform4ui64vNV(JNIEnv *__env, jclass clazz, jint location, jint count, jlong valueAddress) {
     glUniform4ui64vNVPROC glUniform4ui64vNV = (glUniform4ui64vNVPROC)tlsGetFunction(666);
     uintptr_t value = (uintptr_t)valueAddress;
     UNUSED_PARAM(clazz)
     glUniform4ui64vNV(location, count, value);
 }
 
-JNIEXPORT void JNICALL Java_org_lwjgl_opengles_NVGPUShader5_nglGetUniformi64vNV__IIJ(JNIEnv *__env, jclass clazz, jint program, jint location, jlong paramsAddress) {
+JNIEXPORT void JNICALL Java_org_lwjgl_opengles_NVGPUShader5_nglGetUniformi64vNV(JNIEnv *__env, jclass clazz, jint program, jint location, jlong paramsAddress) {
     glGetUniformi64vNVPROC glGetUniformi64vNV = (glGetUniformi64vNVPROC)tlsGetFunction(667);
     uintptr_t params = (uintptr_t)paramsAddress;
     UNUSED_PARAM(clazz)
     glGetUniformi64vNV(program, location, params);
 }
 
-JNIEXPORT void JNICALL Java_org_lwjgl_opengles_NVGPUShader5_nglGetUniformui64vNV__IIJ(JNIEnv *__env, jclass clazz, jint program, jint location, jlong paramsAddress) {
+JNIEXPORT void JNICALL Java_org_lwjgl_opengles_NVGPUShader5_nglGetUniformui64vNV(JNIEnv *__env, jclass clazz, jint program, jint location, jlong paramsAddress) {
     glGetUniformui64vNVPROC glGetUniformui64vNV = (glGetUniformui64vNVPROC)tlsGetFunction(668);
     uintptr_t params = (uintptr_t)paramsAddress;
     UNUSED_PARAM(clazz)
@@ -185,28 +185,28 @@ JNIEXPORT void JNICALL Java_org_lwjgl_opengles_NVGPUShader5_glProgramUniform4i64
     glProgramUniform4i64NV(program, location, x, y, z, w);
 }
 
-JNIEXPORT void JNICALL Java_org_lwjgl_opengles_NVGPUShader5_nglProgramUniform1i64vNV__IIIJ(JNIEnv *__env, jclass clazz, jint program, jint location, jint count, jlong valueAddress) {
+JNIEXPORT void JNICALL Java_org_lwjgl_opengles_NVGPUShader5_nglProgramUniform1i64vNV(JNIEnv *__env, jclass clazz, jint program, jint location, jint count, jlong valueAddress) {
     glProgramUniform1i64vNVPROC glProgramUniform1i64vNV = (glProgramUniform1i64vNVPROC)tlsGetFunction(673);
     uintptr_t value = (uintptr_t)valueAddress;
     UNUSED_PARAM(clazz)
     glProgramUniform1i64vNV(program, location, count, value);
 }
 
-JNIEXPORT void JNICALL Java_org_lwjgl_opengles_NVGPUShader5_nglProgramUniform2i64vNV__IIIJ(JNIEnv *__env, jclass clazz, jint program, jint location, jint count, jlong valueAddress) {
+JNIEXPORT void JNICALL Java_org_lwjgl_opengles_NVGPUShader5_nglProgramUniform2i64vNV(JNIEnv *__env, jclass clazz, jint program, jint location, jint count, jlong valueAddress) {
     glProgramUniform2i64vNVPROC glProgramUniform2i64vNV = (glProgramUniform2i64vNVPROC)tlsGetFunction(674);
     uintptr_t value = (uintptr_t)valueAddress;
     UNUSED_PARAM(clazz)
     glProgramUniform2i64vNV(program, location, count, value);
 }
 
-JNIEXPORT void JNICALL Java_org_lwjgl_opengles_NVGPUShader5_nglProgramUniform3i64vNV__IIIJ(JNIEnv *__env, jclass clazz, jint program, jint location, jint count, jlong valueAddress) {
+JNIEXPORT void JNICALL Java_org_lwjgl_opengles_NVGPUShader5_nglProgramUniform3i64vNV(JNIEnv *__env, jclass clazz, jint program, jint location, jint count, jlong valueAddress) {
     glProgramUniform3i64vNVPROC glProgramUniform3i64vNV = (glProgramUniform3i64vNVPROC)tlsGetFunction(675);
     uintptr_t value = (uintptr_t)valueAddress;
     UNUSED_PARAM(clazz)
     glProgramUniform3i64vNV(program, location, count, value);
 }
 
-JNIEXPORT void JNICALL Java_org_lwjgl_opengles_NVGPUShader5_nglProgramUniform4i64vNV__IIIJ(JNIEnv *__env, jclass clazz, jint program, jint location, jint count, jlong valueAddress) {
+JNIEXPORT void JNICALL Java_org_lwjgl_opengles_NVGPUShader5_nglProgramUniform4i64vNV(JNIEnv *__env, jclass clazz, jint program, jint location, jint count, jlong valueAddress) {
     glProgramUniform4i64vNVPROC glProgramUniform4i64vNV = (glProgramUniform4i64vNVPROC)tlsGetFunction(676);
     uintptr_t value = (uintptr_t)valueAddress;
     UNUSED_PARAM(clazz)
@@ -237,28 +237,28 @@ JNIEXPORT void JNICALL Java_org_lwjgl_opengles_NVGPUShader5_glProgramUniform4ui6
     glProgramUniform4ui64NV(program, location, x, y, z, w);
 }
 
-JNIEXPORT void JNICALL Java_org_lwjgl_opengles_NVGPUShader5_nglProgramUniform1ui64vNV__IIIJ(JNIEnv *__env, jclass clazz, jint program, jint location, jint count, jlong valueAddress) {
+JNIEXPORT void JNICALL Java_org_lwjgl_opengles_NVGPUShader5_nglProgramUniform1ui64vNV(JNIEnv *__env, jclass clazz, jint program, jint location, jint count, jlong valueAddress) {
     glProgramUniform1ui64vNVPROC glProgramUniform1ui64vNV = (glProgramUniform1ui64vNVPROC)tlsGetFunction(681);
     uintptr_t value = (uintptr_t)valueAddress;
     UNUSED_PARAM(clazz)
     glProgramUniform1ui64vNV(program, location, count, value);
 }
 
-JNIEXPORT void JNICALL Java_org_lwjgl_opengles_NVGPUShader5_nglProgramUniform2ui64vNV__IIIJ(JNIEnv *__env, jclass clazz, jint program, jint location, jint count, jlong valueAddress) {
+JNIEXPORT void JNICALL Java_org_lwjgl_opengles_NVGPUShader5_nglProgramUniform2ui64vNV(JNIEnv *__env, jclass clazz, jint program, jint location, jint count, jlong valueAddress) {
     glProgramUniform2ui64vNVPROC glProgramUniform2ui64vNV = (glProgramUniform2ui64vNVPROC)tlsGetFunction(682);
     uintptr_t value = (uintptr_t)valueAddress;
     UNUSED_PARAM(clazz)
     glProgramUniform2ui64vNV(program, location, count, value);
 }
 
-JNIEXPORT void JNICALL Java_org_lwjgl_opengles_NVGPUShader5_nglProgramUniform3ui64vNV__IIIJ(JNIEnv *__env, jclass clazz, jint program, jint location, jint count, jlong valueAddress) {
+JNIEXPORT void JNICALL Java_org_lwjgl_opengles_NVGPUShader5_nglProgramUniform3ui64vNV(JNIEnv *__env, jclass clazz, jint program, jint location, jint count, jlong valueAddress) {
     glProgramUniform3ui64vNVPROC glProgramUniform3ui64vNV = (glProgramUniform3ui64vNVPROC)tlsGetFunction(683);
     uintptr_t value = (uintptr_t)valueAddress;
     UNUSED_PARAM(clazz)
     glProgramUniform3ui64vNV(program, location, count, value);
 }
 
-JNIEXPORT void JNICALL Java_org_lwjgl_opengles_NVGPUShader5_nglProgramUniform4ui64vNV__IIIJ(JNIEnv *__env, jclass clazz, jint program, jint location, jint count, jlong valueAddress) {
+JNIEXPORT void JNICALL Java_org_lwjgl_opengles_NVGPUShader5_nglProgramUniform4ui64vNV(JNIEnv *__env, jclass clazz, jint program, jint location, jint count, jlong valueAddress) {
     glProgramUniform4ui64vNVPROC glProgramUniform4ui64vNV = (glProgramUniform4ui64vNVPROC)tlsGetFunction(684);
     uintptr_t value = (uintptr_t)valueAddress;
     UNUSED_PARAM(clazz)

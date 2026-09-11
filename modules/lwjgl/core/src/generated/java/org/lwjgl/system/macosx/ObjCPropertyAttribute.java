@@ -14,7 +14,6 @@ import org.lwjgl.system.*;
 
 import static org.lwjgl.system.Checks.*;
 import static org.lwjgl.system.MemoryUtil.*;
-import static org.lwjgl.system.MemoryStack.*;
 
 /**
  * <pre>{@code
@@ -38,7 +37,7 @@ public class ObjCPropertyAttribute extends Struct<ObjCPropertyAttribute> impleme
         VALUE;
 
     static {
-        Layout layout = __struct(
+        var layout = __struct(
             __member(POINTER_SIZE),
             __member(POINTER_SIZE)
         );
@@ -66,24 +65,21 @@ public class ObjCPropertyAttribute extends Struct<ObjCPropertyAttribute> impleme
      * <p>The created instance holds a strong reference to the container object.</p>
      */
     public ObjCPropertyAttribute(ByteBuffer container) {
-        super(memAddress(container), __checkContainer(container, SIZEOF));
+        __checkContainer(container, SIZEOF);
+        super(memAddress(container), container);
     }
 
     @Override
     public int sizeof() { return SIZEOF; }
 
     /** @return a {@link ByteBuffer} view of the null-terminated string pointed to by the {@code name} field. */
-    @NativeType("char *")
-    public ByteBuffer name() { return nname(address()); }
+    public @NativeType("char *") ByteBuffer name() { return nname(address()); }
     /** @return the null-terminated string pointed to by the {@code name} field. */
-    @NativeType("char *")
-    public String nameString() { return nnameString(address()); }
+    public @NativeType("char *") String nameString() { return nnameString(address()); }
     /** @return a {@link ByteBuffer} view of the null-terminated string pointed to by the {@code value} field. */
-    @NativeType("char *")
-    public ByteBuffer value() { return nvalue(address()); }
+    public @NativeType("char *") ByteBuffer value() { return nvalue(address()); }
     /** @return the null-terminated string pointed to by the {@code value} field. */
-    @NativeType("char *")
-    public String valueString() { return nvalueString(address()); }
+    public @NativeType("char *") String valueString() { return nvalueString(address()); }
 
     /** Sets the address of the specified encoded string to the {@code name} field. */
     public ObjCPropertyAttribute name(@NativeType("char *") ByteBuffer value) { nname(address(), value); return this; }
@@ -97,7 +93,6 @@ public class ObjCPropertyAttribute extends Struct<ObjCPropertyAttribute> impleme
     ) {
         name(name);
         value(value);
-
         return this;
     }
 
@@ -127,7 +122,7 @@ public class ObjCPropertyAttribute extends Struct<ObjCPropertyAttribute> impleme
 
     /** Returns a new {@code ObjCPropertyAttribute} instance allocated with {@link BufferUtils}. */
     public static ObjCPropertyAttribute create() {
-        ByteBuffer container = BufferUtils.createByteBuffer(SIZEOF);
+        var container = BufferUtils.createByteBuffer(SIZEOF);
         return new ObjCPropertyAttribute(memAddress(container), container);
     }
 
@@ -165,7 +160,7 @@ public class ObjCPropertyAttribute extends Struct<ObjCPropertyAttribute> impleme
      * @param capacity the buffer capacity
      */
     public static ObjCPropertyAttribute.Buffer create(int capacity) {
-        ByteBuffer container = __create(capacity, SIZEOF);
+        var container = __create(capacity, SIZEOF);
         return new Buffer(memAddress(container), container, -1, 0, capacity, capacity);
     }
 
@@ -224,23 +219,27 @@ public class ObjCPropertyAttribute extends Struct<ObjCPropertyAttribute> impleme
 
     // -----------------------------------
 
-    /** Unsafe version of {@link #name}. */
+    /** Unsafe version of {@link #name() name}. */
     public static ByteBuffer nname(long struct) { return memByteBufferNT1(memGetAddress(struct + ObjCPropertyAttribute.NAME)); }
-    /** Unsafe version of {@link #nameString}. */
+    /** Unsafe version of {@link #nameString() nameString}. */
     public static String nnameString(long struct) { return memUTF8(memGetAddress(struct + ObjCPropertyAttribute.NAME)); }
-    /** Unsafe version of {@link #value}. */
+    /** Unsafe version of {@link #value() value}. */
     public static ByteBuffer nvalue(long struct) { return memByteBufferNT1(memGetAddress(struct + ObjCPropertyAttribute.VALUE)); }
-    /** Unsafe version of {@link #valueString}. */
+    /** Unsafe version of {@link #valueString() valueString}. */
     public static String nvalueString(long struct) { return memUTF8(memGetAddress(struct + ObjCPropertyAttribute.VALUE)); }
 
     /** Unsafe version of {@link #name(ByteBuffer) name}. */
     public static void nname(long struct, ByteBuffer value) {
-        if (CHECKS) { checkNT1(value); }
+        if (CHECKS) {
+            checkNT1(value);
+        }
         memPutAddress(struct + ObjCPropertyAttribute.NAME, memAddress(value));
     }
     /** Unsafe version of {@link #value(ByteBuffer) value}. */
     public static void nvalue(long struct, ByteBuffer value) {
-        if (CHECKS) { checkNT1(value); }
+        if (CHECKS) {
+            checkNT1(value);
+        }
         memPutAddress(struct + ObjCPropertyAttribute.VALUE, memAddress(value));
     }
 
@@ -298,17 +297,13 @@ public class ObjCPropertyAttribute extends Struct<ObjCPropertyAttribute> impleme
         }
 
         /** @return a {@link ByteBuffer} view of the null-terminated string pointed to by the {@code name} field. */
-        @NativeType("char *")
-        public ByteBuffer name() { return ObjCPropertyAttribute.nname(address()); }
+        public @NativeType("char *") ByteBuffer name() { return ObjCPropertyAttribute.nname(address()); }
         /** @return the null-terminated string pointed to by the {@code name} field. */
-        @NativeType("char *")
-        public String nameString() { return ObjCPropertyAttribute.nnameString(address()); }
+        public @NativeType("char *") String nameString() { return ObjCPropertyAttribute.nnameString(address()); }
         /** @return a {@link ByteBuffer} view of the null-terminated string pointed to by the {@code value} field. */
-        @NativeType("char *")
-        public ByteBuffer value() { return ObjCPropertyAttribute.nvalue(address()); }
+        public @NativeType("char *") ByteBuffer value() { return ObjCPropertyAttribute.nvalue(address()); }
         /** @return the null-terminated string pointed to by the {@code value} field. */
-        @NativeType("char *")
-        public String valueString() { return ObjCPropertyAttribute.nvalueString(address()); }
+        public @NativeType("char *") String valueString() { return ObjCPropertyAttribute.nvalueString(address()); }
 
         /** Sets the address of the specified encoded string to the {@code name} field. */
         public ObjCPropertyAttribute.Buffer name(@NativeType("char *") ByteBuffer value) { ObjCPropertyAttribute.nname(address(), value); return this; }

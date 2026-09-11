@@ -8,41 +8,31 @@ package org.lwjgl.assimp;
 import org.jspecify.annotations.*;
 
 import org.lwjgl.system.*;
+import org.lwjgl.system.ffm.*;
 
 import static org.lwjgl.system.MemoryUtil.*;
+import static org.lwjgl.system.ffm.FFM.*;
 
 /** Callback function: {@link #invoke aiFileWriteProc} */
-public abstract class AIFileWriteProc extends Callback implements AIFileWriteProcI {
+@FunctionalInterface
+@NativeType("aiFileWriteProc")
+public interface AIFileWriteProc extends Callback {
 
-    /**
-     * Creates a {@code AIFileWriteProc} instance from the specified function pointer.
-     *
-     * @return the new {@code AIFileWriteProc}
-     */
-    public static AIFileWriteProc create(long functionPointer) { return create(Callback.get(functionPointer), functionPointer); }
+    UpcallBinder<AIFileWriteProc> $ = ffmUpcall(AIFileWriteProc.class, Assimp.LazyInit.BINDER_CONFIG);
+
+    @Override
+    default UpcallBinder<AIFileWriteProc> binder() { return $; }
+
+    /** Creates a {@code AIFileWriteProc} instance from the specified function pointer. */
+    static AIFileWriteProc create(long functionPointer) { return $.container(Upcalls.get(functionPointer), functionPointer); }
 
     /** Like {@link #create(long) create}, but returns {@code null} if {@code functionPointer} is {@code NULL}. */
-    public static @Nullable AIFileWriteProc createSafe(long functionPointer) { return functionPointer == NULL ? null : create(functionPointer); }
+    static @Nullable AIFileWriteProc createSafe(long functionPointer) { return functionPointer == NULL ? null : create(functionPointer); }
 
-    /** Creates a {@code AIFileWriteProc} instance that delegates to the specified {@code AIFileWriteProcI} instance. */
-    public static AIFileWriteProc create(AIFileWriteProcI instance) { return create(instance, instance.address()); }
+    /** Creates a {@code AIFileWriteProc} instance that delegates to the specified callback. */
+    static AIFileWriteProc create(AIFileWriteProc instance) { return $.container(instance, instance.address()); }
 
-    private static AIFileWriteProc create(AIFileWriteProcI instance, long functionPointer) {
-        return instance instanceof AIFileWriteProc
-            ? (AIFileWriteProc)instance
-            : new AIFileWriteProc(functionPointer) {
-                @Override public long invoke(long pFile, long pBuffer, long memB, long count) {
-                    return instance.invoke(pFile, pBuffer, memB, count);
-                }
-            };
-    }
-
-    protected AIFileWriteProc() {
-        super(DESCRIPTOR);
-    }
-
-    AIFileWriteProc(long functionPointer) {
-        super(functionPointer);
-    }
+    /** {@code size_t (* aiFileWriteProc) (struct aiFile * pFile, char const * pBuffer, size_t memB, size_t count)} */
+    @FFMPointer @NativeType("size_t") long invoke(@FFMPointer @NativeType("struct aiFile *") long pFile, @FFMPointer @NativeType("char const *") long pBuffer, @FFMPointer @NativeType("size_t") long memB, @FFMPointer @NativeType("size_t") long count);
 
 }

@@ -13,7 +13,6 @@ import org.lwjgl.*;
 import org.lwjgl.system.*;
 
 import static org.lwjgl.system.MemoryUtil.*;
-import static org.lwjgl.system.MemoryStack.*;
 
 /**
  * <pre>{@code
@@ -47,7 +46,7 @@ public class BGFXPlatformData extends Struct<BGFXPlatformData> implements Native
         TYPE;
 
     static {
-        Layout layout = __struct(
+        var layout = __struct(
             __member(POINTER_SIZE),
             __member(POINTER_SIZE),
             __member(POINTER_SIZE),
@@ -85,33 +84,27 @@ public class BGFXPlatformData extends Struct<BGFXPlatformData> implements Native
      * <p>The created instance holds a strong reference to the container object.</p>
      */
     public BGFXPlatformData(ByteBuffer container) {
-        super(memAddress(container), __checkContainer(container, SIZEOF));
+        __checkContainer(container, SIZEOF);
+        super(memAddress(container), container);
     }
 
     @Override
     public int sizeof() { return SIZEOF; }
 
     /** @return the value of the {@code ndt} field. */
-    @NativeType("void *")
-    public long ndt() { return nndt(address()); }
+    public @NativeType("void *") long ndt() { return nndt(address()); }
     /** @return the value of the {@code nwh} field. */
-    @NativeType("void *")
-    public long nwh() { return nnwh(address()); }
+    public @NativeType("void *") long nwh() { return nnwh(address()); }
     /** @return the value of the {@code context} field. */
-    @NativeType("void *")
-    public long context() { return ncontext(address()); }
+    public @NativeType("void *") long context() { return ncontext(address()); }
     /** @return the value of the {@code queue} field. */
-    @NativeType("void *")
-    public long queue() { return nqueue(address()); }
+    public @NativeType("void *") long queue() { return nqueue(address()); }
     /** @return the value of the {@code backBuffer} field. */
-    @NativeType("void *")
-    public long backBuffer() { return nbackBuffer(address()); }
+    public @NativeType("void *") long backBuffer() { return nbackBuffer(address()); }
     /** @return the value of the {@code backBufferDS} field. */
-    @NativeType("void *")
-    public long backBufferDS() { return nbackBufferDS(address()); }
+    public @NativeType("void *") long backBufferDS() { return nbackBufferDS(address()); }
     /** @return the value of the {@code type} field. */
-    @NativeType("bgfx_native_window_handle_type_t")
-    public int type() { return ntype(address()); }
+    public @NativeType("bgfx_native_window_handle_type_t") int type() { return ntype(address()); }
 
     /** Sets the specified value to the {@code ndt} field. */
     public BGFXPlatformData ndt(@NativeType("void *") long value) { nndt(address(), value); return this; }
@@ -145,7 +138,6 @@ public class BGFXPlatformData extends Struct<BGFXPlatformData> implements Native
         backBuffer(backBuffer);
         backBufferDS(backBufferDS);
         type(type);
-
         return this;
     }
 
@@ -175,7 +167,7 @@ public class BGFXPlatformData extends Struct<BGFXPlatformData> implements Native
 
     /** Returns a new {@code BGFXPlatformData} instance allocated with {@link BufferUtils}. */
     public static BGFXPlatformData create() {
-        ByteBuffer container = BufferUtils.createByteBuffer(SIZEOF);
+        var container = BufferUtils.createByteBuffer(SIZEOF);
         return new BGFXPlatformData(memAddress(container), container);
     }
 
@@ -209,19 +201,19 @@ public class BGFXPlatformData extends Struct<BGFXPlatformData> implements Native
 
     // -----------------------------------
 
-    /** Unsafe version of {@link #ndt}. */
+    /** Unsafe version of {@link #ndt() ndt}. */
     public static long nndt(long struct) { return memGetAddress(struct + BGFXPlatformData.NDT); }
-    /** Unsafe version of {@link #nwh}. */
+    /** Unsafe version of {@link #nwh() nwh}. */
     public static long nnwh(long struct) { return memGetAddress(struct + BGFXPlatformData.NWH); }
-    /** Unsafe version of {@link #context}. */
+    /** Unsafe version of {@link #context() context}. */
     public static long ncontext(long struct) { return memGetAddress(struct + BGFXPlatformData.CONTEXT); }
-    /** Unsafe version of {@link #queue}. */
+    /** Unsafe version of {@link #queue() queue}. */
     public static long nqueue(long struct) { return memGetAddress(struct + BGFXPlatformData.QUEUE); }
-    /** Unsafe version of {@link #backBuffer}. */
+    /** Unsafe version of {@link #backBuffer() backBuffer}. */
     public static long nbackBuffer(long struct) { return memGetAddress(struct + BGFXPlatformData.BACKBUFFER); }
-    /** Unsafe version of {@link #backBufferDS}. */
+    /** Unsafe version of {@link #backBufferDS() backBufferDS}. */
     public static long nbackBufferDS(long struct) { return memGetAddress(struct + BGFXPlatformData.BACKBUFFERDS); }
-    /** Unsafe version of {@link #type}. */
+    /** Unsafe version of {@link #type() type}. */
     public static int ntype(long struct) { return memGetInt(struct + BGFXPlatformData.TYPE); }
 
     /** Unsafe version of {@link #ndt(long) ndt}. */

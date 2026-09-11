@@ -8,41 +8,31 @@ package org.lwjgl.llvm;
 import org.jspecify.annotations.*;
 
 import org.lwjgl.system.*;
+import org.lwjgl.system.ffm.*;
 
 import static org.lwjgl.system.MemoryUtil.*;
+import static org.lwjgl.system.ffm.FFM.*;
 
 /** Callback function: {@link #invoke (* anonymous)} */
-public abstract class LLVMOpInfoCallback extends Callback implements LLVMOpInfoCallbackI {
+@FunctionalInterface
+@NativeType("int (*) (void *, uint64_t, uint64_t, uint64_t, uint64_t, int, void *)")
+public interface LLVMOpInfoCallback extends Callback {
 
-    /**
-     * Creates a {@code LLVMOpInfoCallback} instance from the specified function pointer.
-     *
-     * @return the new {@code LLVMOpInfoCallback}
-     */
-    public static LLVMOpInfoCallback create(long functionPointer) { return create(Callback.get(functionPointer), functionPointer); }
+    UpcallBinder<LLVMOpInfoCallback> $ = ffmUpcall(LLVMOpInfoCallback.class, LLVMCore.LazyInit.BINDER_CONFIG);
+
+    @Override
+    default UpcallBinder<LLVMOpInfoCallback> binder() { return $; }
+
+    /** Creates a {@code LLVMOpInfoCallback} instance from the specified function pointer. */
+    static LLVMOpInfoCallback create(long functionPointer) { return $.container(Upcalls.get(functionPointer), functionPointer); }
 
     /** Like {@link #create(long) create}, but returns {@code null} if {@code functionPointer} is {@code NULL}. */
-    public static @Nullable LLVMOpInfoCallback createSafe(long functionPointer) { return functionPointer == NULL ? null : create(functionPointer); }
+    static @Nullable LLVMOpInfoCallback createSafe(long functionPointer) { return functionPointer == NULL ? null : create(functionPointer); }
 
-    /** Creates a {@code LLVMOpInfoCallback} instance that delegates to the specified {@code LLVMOpInfoCallbackI} instance. */
-    public static LLVMOpInfoCallback create(LLVMOpInfoCallbackI instance) { return create(instance, instance.address()); }
+    /** Creates a {@code LLVMOpInfoCallback} instance that delegates to the specified callback. */
+    static LLVMOpInfoCallback create(LLVMOpInfoCallback instance) { return $.container(instance, instance.address()); }
 
-    private static LLVMOpInfoCallback create(LLVMOpInfoCallbackI instance, long functionPointer) {
-        return instance instanceof LLVMOpInfoCallback
-            ? (LLVMOpInfoCallback)instance
-            : new LLVMOpInfoCallback(functionPointer) {
-                @Override public int invoke(long DisInfo, long PC, long Offset, long OpSize, long InstSize, int TagType, long TagBuf) {
-                    return instance.invoke(DisInfo, PC, Offset, OpSize, InstSize, TagType, TagBuf);
-                }
-            };
-    }
-
-    protected LLVMOpInfoCallback() {
-        super(DESCRIPTOR);
-    }
-
-    LLVMOpInfoCallback(long functionPointer) {
-        super(functionPointer);
-    }
+    /** {@code int (*) (void * DisInfo, uint64_t PC, uint64_t Offset, uint64_t OpSize, uint64_t InstSize, int TagType, void * TagBuf)} */
+    int invoke(@FFMPointer @NativeType("void *") long DisInfo, @NativeType("uint64_t") long PC, @NativeType("uint64_t") long Offset, @NativeType("uint64_t") long OpSize, @NativeType("uint64_t") long InstSize, int TagType, @FFMPointer @NativeType("void *") long TagBuf);
 
 }

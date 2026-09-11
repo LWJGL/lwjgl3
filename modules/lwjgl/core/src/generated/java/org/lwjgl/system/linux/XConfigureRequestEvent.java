@@ -14,7 +14,6 @@ import org.lwjgl.system.*;
 
 import static org.lwjgl.system.Checks.*;
 import static org.lwjgl.system.MemoryUtil.*;
-import static org.lwjgl.system.MemoryStack.*;
 
 /**
  * <pre>{@code
@@ -61,7 +60,7 @@ public class XConfigureRequestEvent extends Struct<XConfigureRequestEvent> imple
         VALUE_MASK;
 
     static {
-        Layout layout = __struct(
+        var layout = __struct(
             __member(4),
             __member(CLONG_SIZE),
             __member(4),
@@ -113,7 +112,8 @@ public class XConfigureRequestEvent extends Struct<XConfigureRequestEvent> imple
      * <p>The created instance holds a strong reference to the container object.</p>
      */
     public XConfigureRequestEvent(ByteBuffer container) {
-        super(memAddress(container), __checkContainer(container, SIZEOF));
+        __checkContainer(container, SIZEOF);
+        super(memAddress(container), container);
     }
 
     @Override
@@ -122,20 +122,15 @@ public class XConfigureRequestEvent extends Struct<XConfigureRequestEvent> imple
     /** @return the value of the {@code type} field. */
     public int type() { return ntype(address()); }
     /** @return the value of the {@code serial} field. */
-    @NativeType("unsigned long")
-    public long serial() { return nserial(address()); }
+    public @NativeType("unsigned long") long serial() { return nserial(address()); }
     /** @return the value of the {@code send_event} field. */
-    @NativeType("Bool")
-    public boolean send_event() { return nsend_event(address()) != 0; }
+    public @NativeType("Bool") boolean send_event() { return nsend_event(address()) != 0; }
     /** @return the value of the {@code display} field. */
-    @NativeType("Display *")
-    public long display() { return ndisplay(address()); }
+    public @NativeType("Display *") long display() { return ndisplay(address()); }
     /** @return the value of the {@code parent} field. */
-    @NativeType("Window")
-    public long parent() { return nparent(address()); }
+    public @NativeType("Window") long parent() { return nparent(address()); }
     /** @return the value of the {@code window} field. */
-    @NativeType("Window")
-    public long window() { return nwindow(address()); }
+    public @NativeType("Window") long window() { return nwindow(address()); }
     /** @return the value of the {@code x} field. */
     public int x() { return nx(address()); }
     /** @return the value of the {@code y} field. */
@@ -147,13 +142,11 @@ public class XConfigureRequestEvent extends Struct<XConfigureRequestEvent> imple
     /** @return the value of the {@code border_width} field. */
     public int border_width() { return nborder_width(address()); }
     /** @return the value of the {@code above} field. */
-    @NativeType("Window")
-    public long above() { return nabove(address()); }
+    public @NativeType("Window") long above() { return nabove(address()); }
     /** @return the value of the {@code detail} field. */
     public int detail() { return ndetail(address()); }
     /** @return the value of the {@code value_mask} field. */
-    @NativeType("unsigned long")
-    public long value_mask() { return nvalue_mask(address()); }
+    public @NativeType("unsigned long") long value_mask() { return nvalue_mask(address()); }
 
     /** Sets the specified value to the {@code type} field. */
     public XConfigureRequestEvent type(int value) { ntype(address(), value); return this; }
@@ -215,7 +208,6 @@ public class XConfigureRequestEvent extends Struct<XConfigureRequestEvent> imple
         above(above);
         detail(detail);
         value_mask(value_mask);
-
         return this;
     }
 
@@ -245,7 +237,7 @@ public class XConfigureRequestEvent extends Struct<XConfigureRequestEvent> imple
 
     /** Returns a new {@code XConfigureRequestEvent} instance allocated with {@link BufferUtils}. */
     public static XConfigureRequestEvent create() {
-        ByteBuffer container = BufferUtils.createByteBuffer(SIZEOF);
+        var container = BufferUtils.createByteBuffer(SIZEOF);
         return new XConfigureRequestEvent(memAddress(container), container);
     }
 
@@ -283,7 +275,7 @@ public class XConfigureRequestEvent extends Struct<XConfigureRequestEvent> imple
      * @param capacity the buffer capacity
      */
     public static XConfigureRequestEvent.Buffer create(int capacity) {
-        ByteBuffer container = __create(capacity, SIZEOF);
+        var container = __create(capacity, SIZEOF);
         return new Buffer(memAddress(container), container, -1, 0, capacity, capacity);
     }
 
@@ -342,34 +334,34 @@ public class XConfigureRequestEvent extends Struct<XConfigureRequestEvent> imple
 
     // -----------------------------------
 
-    /** Unsafe version of {@link #type}. */
+    /** Unsafe version of {@link #type() type}. */
     public static int ntype(long struct) { return memGetInt(struct + XConfigureRequestEvent.TYPE); }
-    /** Unsafe version of {@link #serial}. */
-    public static long nserial(long struct) { return memGetCLong(struct + XConfigureRequestEvent.SERIAL); }
-    /** Unsafe version of {@link #send_event}. */
+    /** Unsafe version of {@link #serial() serial}. */
+    public static long nserial(long struct) { return memGetCULong(struct + XConfigureRequestEvent.SERIAL); }
+    /** Unsafe version of {@link #send_event() send_event}. */
     public static int nsend_event(long struct) { return memGetInt(struct + XConfigureRequestEvent.SEND_EVENT); }
-    /** Unsafe version of {@link #display}. */
+    /** Unsafe version of {@link #display() display}. */
     public static long ndisplay(long struct) { return memGetAddress(struct + XConfigureRequestEvent.DISPLAY); }
-    /** Unsafe version of {@link #parent}. */
-    public static long nparent(long struct) { return memGetCLong(struct + XConfigureRequestEvent.PARENT); }
-    /** Unsafe version of {@link #window}. */
-    public static long nwindow(long struct) { return memGetCLong(struct + XConfigureRequestEvent.WINDOW); }
-    /** Unsafe version of {@link #x}. */
+    /** Unsafe version of {@link #parent() parent}. */
+    public static long nparent(long struct) { return memGetCULong(struct + XConfigureRequestEvent.PARENT); }
+    /** Unsafe version of {@link #window() window}. */
+    public static long nwindow(long struct) { return memGetCULong(struct + XConfigureRequestEvent.WINDOW); }
+    /** Unsafe version of {@link #x() x}. */
     public static int nx(long struct) { return memGetInt(struct + XConfigureRequestEvent.X); }
-    /** Unsafe version of {@link #y}. */
+    /** Unsafe version of {@link #y() y}. */
     public static int ny(long struct) { return memGetInt(struct + XConfigureRequestEvent.Y); }
-    /** Unsafe version of {@link #width}. */
+    /** Unsafe version of {@link #width() width}. */
     public static int nwidth(long struct) { return memGetInt(struct + XConfigureRequestEvent.WIDTH); }
-    /** Unsafe version of {@link #height}. */
+    /** Unsafe version of {@link #height() height}. */
     public static int nheight(long struct) { return memGetInt(struct + XConfigureRequestEvent.HEIGHT); }
-    /** Unsafe version of {@link #border_width}. */
+    /** Unsafe version of {@link #border_width() border_width}. */
     public static int nborder_width(long struct) { return memGetInt(struct + XConfigureRequestEvent.BORDER_WIDTH); }
-    /** Unsafe version of {@link #above}. */
-    public static long nabove(long struct) { return memGetCLong(struct + XConfigureRequestEvent.ABOVE); }
-    /** Unsafe version of {@link #detail}. */
+    /** Unsafe version of {@link #above() above}. */
+    public static long nabove(long struct) { return memGetCULong(struct + XConfigureRequestEvent.ABOVE); }
+    /** Unsafe version of {@link #detail() detail}. */
     public static int ndetail(long struct) { return memGetInt(struct + XConfigureRequestEvent.DETAIL); }
-    /** Unsafe version of {@link #value_mask}. */
-    public static long nvalue_mask(long struct) { return memGetCLong(struct + XConfigureRequestEvent.VALUE_MASK); }
+    /** Unsafe version of {@link #value_mask() value_mask}. */
+    public static long nvalue_mask(long struct) { return memGetCULong(struct + XConfigureRequestEvent.VALUE_MASK); }
 
     /** Unsafe version of {@link #type(int) type}. */
     public static void ntype(long struct, int value) { memPutInt(struct + XConfigureRequestEvent.TYPE, value); }
@@ -455,20 +447,15 @@ public class XConfigureRequestEvent extends Struct<XConfigureRequestEvent> imple
         /** @return the value of the {@code type} field. */
         public int type() { return XConfigureRequestEvent.ntype(address()); }
         /** @return the value of the {@code serial} field. */
-        @NativeType("unsigned long")
-        public long serial() { return XConfigureRequestEvent.nserial(address()); }
+        public @NativeType("unsigned long") long serial() { return XConfigureRequestEvent.nserial(address()); }
         /** @return the value of the {@code send_event} field. */
-        @NativeType("Bool")
-        public boolean send_event() { return XConfigureRequestEvent.nsend_event(address()) != 0; }
+        public @NativeType("Bool") boolean send_event() { return XConfigureRequestEvent.nsend_event(address()) != 0; }
         /** @return the value of the {@code display} field. */
-        @NativeType("Display *")
-        public long display() { return XConfigureRequestEvent.ndisplay(address()); }
+        public @NativeType("Display *") long display() { return XConfigureRequestEvent.ndisplay(address()); }
         /** @return the value of the {@code parent} field. */
-        @NativeType("Window")
-        public long parent() { return XConfigureRequestEvent.nparent(address()); }
+        public @NativeType("Window") long parent() { return XConfigureRequestEvent.nparent(address()); }
         /** @return the value of the {@code window} field. */
-        @NativeType("Window")
-        public long window() { return XConfigureRequestEvent.nwindow(address()); }
+        public @NativeType("Window") long window() { return XConfigureRequestEvent.nwindow(address()); }
         /** @return the value of the {@code x} field. */
         public int x() { return XConfigureRequestEvent.nx(address()); }
         /** @return the value of the {@code y} field. */
@@ -480,13 +467,11 @@ public class XConfigureRequestEvent extends Struct<XConfigureRequestEvent> imple
         /** @return the value of the {@code border_width} field. */
         public int border_width() { return XConfigureRequestEvent.nborder_width(address()); }
         /** @return the value of the {@code above} field. */
-        @NativeType("Window")
-        public long above() { return XConfigureRequestEvent.nabove(address()); }
+        public @NativeType("Window") long above() { return XConfigureRequestEvent.nabove(address()); }
         /** @return the value of the {@code detail} field. */
         public int detail() { return XConfigureRequestEvent.ndetail(address()); }
         /** @return the value of the {@code value_mask} field. */
-        @NativeType("unsigned long")
-        public long value_mask() { return XConfigureRequestEvent.nvalue_mask(address()); }
+        public @NativeType("unsigned long") long value_mask() { return XConfigureRequestEvent.nvalue_mask(address()); }
 
         /** Sets the specified value to the {@code type} field. */
         public XConfigureRequestEvent.Buffer type(int value) { XConfigureRequestEvent.ntype(address(), value); return this; }

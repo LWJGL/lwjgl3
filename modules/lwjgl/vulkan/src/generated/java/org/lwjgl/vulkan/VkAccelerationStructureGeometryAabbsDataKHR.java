@@ -13,7 +13,6 @@ import org.lwjgl.*;
 import org.lwjgl.system.*;
 
 import static org.lwjgl.system.MemoryUtil.*;
-import static org.lwjgl.system.MemoryStack.*;
 
 /**
  * <pre><code>
@@ -42,7 +41,7 @@ public class VkAccelerationStructureGeometryAabbsDataKHR extends Struct<VkAccele
     static {
         VkDeviceOrHostAddressConstKHR.createSafe(NULL);
 
-        Layout layout = __struct(
+        var layout = __struct(
             __member(4),
             __member(POINTER_SIZE),
             __member(VkDeviceOrHostAddressConstKHR.SIZEOF, VkDeviceOrHostAddressConstKHR.ALIGNOF),
@@ -74,23 +73,21 @@ public class VkAccelerationStructureGeometryAabbsDataKHR extends Struct<VkAccele
      * <p>The created instance holds a strong reference to the container object.</p>
      */
     public VkAccelerationStructureGeometryAabbsDataKHR(ByteBuffer container) {
-        super(memAddress(container), __checkContainer(container, SIZEOF));
+        __checkContainer(container, SIZEOF);
+        super(memAddress(container), container);
     }
 
     @Override
     public int sizeof() { return SIZEOF; }
 
     /** @return the value of the {@code sType} field. */
-    @NativeType("VkStructureType")
-    public int sType() { return nsType(address()); }
+    public @NativeType("VkStructureType") int sType() { return nsType(address()); }
     /** @return the value of the {@code pNext} field. */
-    @NativeType("void const *")
-    public long pNext() { return npNext(address()); }
+    public @NativeType("void const *") long pNext() { return npNext(address()); }
     /** @return a {@link VkDeviceOrHostAddressConstKHR} view of the {@code data} field. */
     public VkDeviceOrHostAddressConstKHR data() { return ndata(address()); }
     /** @return the value of the {@code stride} field. */
-    @NativeType("VkDeviceSize")
-    public long stride() { return nstride(address()); }
+    public @NativeType("VkDeviceSize") long stride() { return nstride(address()); }
 
     /** Sets the specified value to the {@code sType} field. */
     public VkAccelerationStructureGeometryAabbsDataKHR sType(@NativeType("VkStructureType") int value) { nsType(address(), value); return this; }
@@ -116,7 +113,6 @@ public class VkAccelerationStructureGeometryAabbsDataKHR extends Struct<VkAccele
         pNext(pNext);
         data(data);
         stride(stride);
-
         return this;
     }
 
@@ -146,7 +142,7 @@ public class VkAccelerationStructureGeometryAabbsDataKHR extends Struct<VkAccele
 
     /** Returns a new {@code VkAccelerationStructureGeometryAabbsDataKHR} instance allocated with {@link BufferUtils}. */
     public static VkAccelerationStructureGeometryAabbsDataKHR create() {
-        ByteBuffer container = BufferUtils.createByteBuffer(SIZEOF);
+        var container = BufferUtils.createByteBuffer(SIZEOF);
         return new VkAccelerationStructureGeometryAabbsDataKHR(memAddress(container), container);
     }
 
@@ -184,7 +180,7 @@ public class VkAccelerationStructureGeometryAabbsDataKHR extends Struct<VkAccele
      * @param capacity the buffer capacity
      */
     public static VkAccelerationStructureGeometryAabbsDataKHR.Buffer create(int capacity) {
-        ByteBuffer container = __create(capacity, SIZEOF);
+        var container = __create(capacity, SIZEOF);
         return new Buffer(memAddress(container), container, -1, 0, capacity, capacity);
     }
 
@@ -243,13 +239,13 @@ public class VkAccelerationStructureGeometryAabbsDataKHR extends Struct<VkAccele
 
     // -----------------------------------
 
-    /** Unsafe version of {@link #sType}. */
+    /** Unsafe version of {@link #sType() sType}. */
     public static int nsType(long struct) { return memGetInt(struct + VkAccelerationStructureGeometryAabbsDataKHR.STYPE); }
-    /** Unsafe version of {@link #pNext}. */
+    /** Unsafe version of {@link #pNext() pNext}. */
     public static long npNext(long struct) { return memGetAddress(struct + VkAccelerationStructureGeometryAabbsDataKHR.PNEXT); }
-    /** Unsafe version of {@link #data}. */
+    /** Unsafe version of {@link #data() data}. */
     public static VkDeviceOrHostAddressConstKHR ndata(long struct) { return VkDeviceOrHostAddressConstKHR.create(struct + VkAccelerationStructureGeometryAabbsDataKHR.DATA); }
-    /** Unsafe version of {@link #stride}. */
+    /** Unsafe version of {@link #stride() stride}. */
     public static long nstride(long struct) { return memGetLong(struct + VkAccelerationStructureGeometryAabbsDataKHR.STRIDE); }
 
     /** Unsafe version of {@link #sType(int) sType}. */
@@ -305,16 +301,13 @@ public class VkAccelerationStructureGeometryAabbsDataKHR extends Struct<VkAccele
         }
 
         /** @return the value of the {@code sType} field. */
-        @NativeType("VkStructureType")
-        public int sType() { return VkAccelerationStructureGeometryAabbsDataKHR.nsType(address()); }
+        public @NativeType("VkStructureType") int sType() { return VkAccelerationStructureGeometryAabbsDataKHR.nsType(address()); }
         /** @return the value of the {@code pNext} field. */
-        @NativeType("void const *")
-        public long pNext() { return VkAccelerationStructureGeometryAabbsDataKHR.npNext(address()); }
+        public @NativeType("void const *") long pNext() { return VkAccelerationStructureGeometryAabbsDataKHR.npNext(address()); }
         /** @return a {@link VkDeviceOrHostAddressConstKHR} view of the {@code data} field. */
         public VkDeviceOrHostAddressConstKHR data() { return VkAccelerationStructureGeometryAabbsDataKHR.ndata(address()); }
         /** @return the value of the {@code stride} field. */
-        @NativeType("VkDeviceSize")
-        public long stride() { return VkAccelerationStructureGeometryAabbsDataKHR.nstride(address()); }
+        public @NativeType("VkDeviceSize") long stride() { return VkAccelerationStructureGeometryAabbsDataKHR.nstride(address()); }
 
         /** Sets the specified value to the {@code sType} field. */
         public VkAccelerationStructureGeometryAabbsDataKHR.Buffer sType(@NativeType("VkStructureType") int value) { VkAccelerationStructureGeometryAabbsDataKHR.nsType(address(), value); return this; }

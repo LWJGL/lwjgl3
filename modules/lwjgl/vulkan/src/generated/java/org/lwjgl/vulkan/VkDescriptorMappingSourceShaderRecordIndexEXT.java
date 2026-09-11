@@ -13,7 +13,6 @@ import org.lwjgl.*;
 import org.lwjgl.system.*;
 
 import static org.lwjgl.system.MemoryUtil.*;
-import static org.lwjgl.system.MemoryStack.*;
 
 /**
  * <pre><code>
@@ -52,7 +51,7 @@ public class VkDescriptorMappingSourceShaderRecordIndexEXT extends Struct<VkDesc
         SAMPLERHEAPARRAYSTRIDE;
 
     static {
-        Layout layout = __struct(
+        var layout = __struct(
             __member(4),
             __member(4),
             __member(4),
@@ -96,42 +95,33 @@ public class VkDescriptorMappingSourceShaderRecordIndexEXT extends Struct<VkDesc
      * <p>The created instance holds a strong reference to the container object.</p>
      */
     public VkDescriptorMappingSourceShaderRecordIndexEXT(ByteBuffer container) {
-        super(memAddress(container), __checkContainer(container, SIZEOF));
+        __checkContainer(container, SIZEOF);
+        super(memAddress(container), container);
     }
 
     @Override
     public int sizeof() { return SIZEOF; }
 
     /** @return the value of the {@code heapOffset} field. */
-    @NativeType("uint32_t")
-    public int heapOffset() { return nheapOffset(address()); }
+    public @NativeType("uint32_t") int heapOffset() { return nheapOffset(address()); }
     /** @return the value of the {@code shaderRecordOffset} field. */
-    @NativeType("uint32_t")
-    public int shaderRecordOffset() { return nshaderRecordOffset(address()); }
+    public @NativeType("uint32_t") int shaderRecordOffset() { return nshaderRecordOffset(address()); }
     /** @return the value of the {@code heapIndexStride} field. */
-    @NativeType("uint32_t")
-    public int heapIndexStride() { return nheapIndexStride(address()); }
+    public @NativeType("uint32_t") int heapIndexStride() { return nheapIndexStride(address()); }
     /** @return the value of the {@code heapArrayStride} field. */
-    @NativeType("uint32_t")
-    public int heapArrayStride() { return nheapArrayStride(address()); }
+    public @NativeType("uint32_t") int heapArrayStride() { return nheapArrayStride(address()); }
     /** @return a {@link VkSamplerCreateInfo} view of the struct pointed to by the {@code pEmbeddedSampler} field. */
-    @NativeType("VkSamplerCreateInfo const *")
-    public @Nullable VkSamplerCreateInfo pEmbeddedSampler() { return npEmbeddedSampler(address()); }
+    public @Nullable @NativeType("VkSamplerCreateInfo const *") VkSamplerCreateInfo pEmbeddedSampler() { return npEmbeddedSampler(address()); }
     /** @return the value of the {@code useCombinedImageSamplerIndex} field. */
-    @NativeType("VkBool32")
-    public boolean useCombinedImageSamplerIndex() { return nuseCombinedImageSamplerIndex(address()) != 0; }
+    public @NativeType("VkBool32") boolean useCombinedImageSamplerIndex() { return nuseCombinedImageSamplerIndex(address()) != 0; }
     /** @return the value of the {@code samplerHeapOffset} field. */
-    @NativeType("uint32_t")
-    public int samplerHeapOffset() { return nsamplerHeapOffset(address()); }
+    public @NativeType("uint32_t") int samplerHeapOffset() { return nsamplerHeapOffset(address()); }
     /** @return the value of the {@code samplerShaderRecordOffset} field. */
-    @NativeType("uint32_t")
-    public int samplerShaderRecordOffset() { return nsamplerShaderRecordOffset(address()); }
+    public @NativeType("uint32_t") int samplerShaderRecordOffset() { return nsamplerShaderRecordOffset(address()); }
     /** @return the value of the {@code samplerHeapIndexStride} field. */
-    @NativeType("uint32_t")
-    public int samplerHeapIndexStride() { return nsamplerHeapIndexStride(address()); }
+    public @NativeType("uint32_t") int samplerHeapIndexStride() { return nsamplerHeapIndexStride(address()); }
     /** @return the value of the {@code samplerHeapArrayStride} field. */
-    @NativeType("uint32_t")
-    public int samplerHeapArrayStride() { return nsamplerHeapArrayStride(address()); }
+    public @NativeType("uint32_t") int samplerHeapArrayStride() { return nsamplerHeapArrayStride(address()); }
 
     /** Sets the specified value to the {@code heapOffset} field. */
     public VkDescriptorMappingSourceShaderRecordIndexEXT heapOffset(@NativeType("uint32_t") int value) { nheapOffset(address(), value); return this; }
@@ -177,7 +167,6 @@ public class VkDescriptorMappingSourceShaderRecordIndexEXT extends Struct<VkDesc
         samplerShaderRecordOffset(samplerShaderRecordOffset);
         samplerHeapIndexStride(samplerHeapIndexStride);
         samplerHeapArrayStride(samplerHeapArrayStride);
-
         return this;
     }
 
@@ -207,7 +196,7 @@ public class VkDescriptorMappingSourceShaderRecordIndexEXT extends Struct<VkDesc
 
     /** Returns a new {@code VkDescriptorMappingSourceShaderRecordIndexEXT} instance allocated with {@link BufferUtils}. */
     public static VkDescriptorMappingSourceShaderRecordIndexEXT create() {
-        ByteBuffer container = BufferUtils.createByteBuffer(SIZEOF);
+        var container = BufferUtils.createByteBuffer(SIZEOF);
         return new VkDescriptorMappingSourceShaderRecordIndexEXT(memAddress(container), container);
     }
 
@@ -245,7 +234,7 @@ public class VkDescriptorMappingSourceShaderRecordIndexEXT extends Struct<VkDesc
      * @param capacity the buffer capacity
      */
     public static VkDescriptorMappingSourceShaderRecordIndexEXT.Buffer create(int capacity) {
-        ByteBuffer container = __create(capacity, SIZEOF);
+        var container = __create(capacity, SIZEOF);
         return new Buffer(memAddress(container), container, -1, 0, capacity, capacity);
     }
 
@@ -304,25 +293,25 @@ public class VkDescriptorMappingSourceShaderRecordIndexEXT extends Struct<VkDesc
 
     // -----------------------------------
 
-    /** Unsafe version of {@link #heapOffset}. */
+    /** Unsafe version of {@link #heapOffset() heapOffset}. */
     public static int nheapOffset(long struct) { return memGetInt(struct + VkDescriptorMappingSourceShaderRecordIndexEXT.HEAPOFFSET); }
-    /** Unsafe version of {@link #shaderRecordOffset}. */
+    /** Unsafe version of {@link #shaderRecordOffset() shaderRecordOffset}. */
     public static int nshaderRecordOffset(long struct) { return memGetInt(struct + VkDescriptorMappingSourceShaderRecordIndexEXT.SHADERRECORDOFFSET); }
-    /** Unsafe version of {@link #heapIndexStride}. */
+    /** Unsafe version of {@link #heapIndexStride() heapIndexStride}. */
     public static int nheapIndexStride(long struct) { return memGetInt(struct + VkDescriptorMappingSourceShaderRecordIndexEXT.HEAPINDEXSTRIDE); }
-    /** Unsafe version of {@link #heapArrayStride}. */
+    /** Unsafe version of {@link #heapArrayStride() heapArrayStride}. */
     public static int nheapArrayStride(long struct) { return memGetInt(struct + VkDescriptorMappingSourceShaderRecordIndexEXT.HEAPARRAYSTRIDE); }
-    /** Unsafe version of {@link #pEmbeddedSampler}. */
+    /** Unsafe version of {@link #pEmbeddedSampler() pEmbeddedSampler}. */
     public static @Nullable VkSamplerCreateInfo npEmbeddedSampler(long struct) { return VkSamplerCreateInfo.createSafe(memGetAddress(struct + VkDescriptorMappingSourceShaderRecordIndexEXT.PEMBEDDEDSAMPLER)); }
-    /** Unsafe version of {@link #useCombinedImageSamplerIndex}. */
+    /** Unsafe version of {@link #useCombinedImageSamplerIndex() useCombinedImageSamplerIndex}. */
     public static int nuseCombinedImageSamplerIndex(long struct) { return memGetInt(struct + VkDescriptorMappingSourceShaderRecordIndexEXT.USECOMBINEDIMAGESAMPLERINDEX); }
-    /** Unsafe version of {@link #samplerHeapOffset}. */
+    /** Unsafe version of {@link #samplerHeapOffset() samplerHeapOffset}. */
     public static int nsamplerHeapOffset(long struct) { return memGetInt(struct + VkDescriptorMappingSourceShaderRecordIndexEXT.SAMPLERHEAPOFFSET); }
-    /** Unsafe version of {@link #samplerShaderRecordOffset}. */
+    /** Unsafe version of {@link #samplerShaderRecordOffset() samplerShaderRecordOffset}. */
     public static int nsamplerShaderRecordOffset(long struct) { return memGetInt(struct + VkDescriptorMappingSourceShaderRecordIndexEXT.SAMPLERSHADERRECORDOFFSET); }
-    /** Unsafe version of {@link #samplerHeapIndexStride}. */
+    /** Unsafe version of {@link #samplerHeapIndexStride() samplerHeapIndexStride}. */
     public static int nsamplerHeapIndexStride(long struct) { return memGetInt(struct + VkDescriptorMappingSourceShaderRecordIndexEXT.SAMPLERHEAPINDEXSTRIDE); }
-    /** Unsafe version of {@link #samplerHeapArrayStride}. */
+    /** Unsafe version of {@link #samplerHeapArrayStride() samplerHeapArrayStride}. */
     public static int nsamplerHeapArrayStride(long struct) { return memGetInt(struct + VkDescriptorMappingSourceShaderRecordIndexEXT.SAMPLERHEAPARRAYSTRIDE); }
 
     /** Unsafe version of {@link #heapOffset(int) heapOffset}. */
@@ -390,35 +379,25 @@ public class VkDescriptorMappingSourceShaderRecordIndexEXT extends Struct<VkDesc
         }
 
         /** @return the value of the {@code heapOffset} field. */
-        @NativeType("uint32_t")
-        public int heapOffset() { return VkDescriptorMappingSourceShaderRecordIndexEXT.nheapOffset(address()); }
+        public @NativeType("uint32_t") int heapOffset() { return VkDescriptorMappingSourceShaderRecordIndexEXT.nheapOffset(address()); }
         /** @return the value of the {@code shaderRecordOffset} field. */
-        @NativeType("uint32_t")
-        public int shaderRecordOffset() { return VkDescriptorMappingSourceShaderRecordIndexEXT.nshaderRecordOffset(address()); }
+        public @NativeType("uint32_t") int shaderRecordOffset() { return VkDescriptorMappingSourceShaderRecordIndexEXT.nshaderRecordOffset(address()); }
         /** @return the value of the {@code heapIndexStride} field. */
-        @NativeType("uint32_t")
-        public int heapIndexStride() { return VkDescriptorMappingSourceShaderRecordIndexEXT.nheapIndexStride(address()); }
+        public @NativeType("uint32_t") int heapIndexStride() { return VkDescriptorMappingSourceShaderRecordIndexEXT.nheapIndexStride(address()); }
         /** @return the value of the {@code heapArrayStride} field. */
-        @NativeType("uint32_t")
-        public int heapArrayStride() { return VkDescriptorMappingSourceShaderRecordIndexEXT.nheapArrayStride(address()); }
+        public @NativeType("uint32_t") int heapArrayStride() { return VkDescriptorMappingSourceShaderRecordIndexEXT.nheapArrayStride(address()); }
         /** @return a {@link VkSamplerCreateInfo} view of the struct pointed to by the {@code pEmbeddedSampler} field. */
-        @NativeType("VkSamplerCreateInfo const *")
-        public @Nullable VkSamplerCreateInfo pEmbeddedSampler() { return VkDescriptorMappingSourceShaderRecordIndexEXT.npEmbeddedSampler(address()); }
+        public @Nullable @NativeType("VkSamplerCreateInfo const *") VkSamplerCreateInfo pEmbeddedSampler() { return VkDescriptorMappingSourceShaderRecordIndexEXT.npEmbeddedSampler(address()); }
         /** @return the value of the {@code useCombinedImageSamplerIndex} field. */
-        @NativeType("VkBool32")
-        public boolean useCombinedImageSamplerIndex() { return VkDescriptorMappingSourceShaderRecordIndexEXT.nuseCombinedImageSamplerIndex(address()) != 0; }
+        public @NativeType("VkBool32") boolean useCombinedImageSamplerIndex() { return VkDescriptorMappingSourceShaderRecordIndexEXT.nuseCombinedImageSamplerIndex(address()) != 0; }
         /** @return the value of the {@code samplerHeapOffset} field. */
-        @NativeType("uint32_t")
-        public int samplerHeapOffset() { return VkDescriptorMappingSourceShaderRecordIndexEXT.nsamplerHeapOffset(address()); }
+        public @NativeType("uint32_t") int samplerHeapOffset() { return VkDescriptorMappingSourceShaderRecordIndexEXT.nsamplerHeapOffset(address()); }
         /** @return the value of the {@code samplerShaderRecordOffset} field. */
-        @NativeType("uint32_t")
-        public int samplerShaderRecordOffset() { return VkDescriptorMappingSourceShaderRecordIndexEXT.nsamplerShaderRecordOffset(address()); }
+        public @NativeType("uint32_t") int samplerShaderRecordOffset() { return VkDescriptorMappingSourceShaderRecordIndexEXT.nsamplerShaderRecordOffset(address()); }
         /** @return the value of the {@code samplerHeapIndexStride} field. */
-        @NativeType("uint32_t")
-        public int samplerHeapIndexStride() { return VkDescriptorMappingSourceShaderRecordIndexEXT.nsamplerHeapIndexStride(address()); }
+        public @NativeType("uint32_t") int samplerHeapIndexStride() { return VkDescriptorMappingSourceShaderRecordIndexEXT.nsamplerHeapIndexStride(address()); }
         /** @return the value of the {@code samplerHeapArrayStride} field. */
-        @NativeType("uint32_t")
-        public int samplerHeapArrayStride() { return VkDescriptorMappingSourceShaderRecordIndexEXT.nsamplerHeapArrayStride(address()); }
+        public @NativeType("uint32_t") int samplerHeapArrayStride() { return VkDescriptorMappingSourceShaderRecordIndexEXT.nsamplerHeapArrayStride(address()); }
 
         /** Sets the specified value to the {@code heapOffset} field. */
         public VkDescriptorMappingSourceShaderRecordIndexEXT.Buffer heapOffset(@NativeType("uint32_t") int value) { VkDescriptorMappingSourceShaderRecordIndexEXT.nheapOffset(address(), value); return this; }

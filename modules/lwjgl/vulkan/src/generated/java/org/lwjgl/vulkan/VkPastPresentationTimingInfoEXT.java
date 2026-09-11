@@ -13,7 +13,6 @@ import org.lwjgl.*;
 import org.lwjgl.system.*;
 
 import static org.lwjgl.system.MemoryUtil.*;
-import static org.lwjgl.system.MemoryStack.*;
 
 /**
  * <pre>{@code
@@ -40,7 +39,7 @@ public class VkPastPresentationTimingInfoEXT extends Struct<VkPastPresentationTi
         SWAPCHAIN;
 
     static {
-        Layout layout = __struct(
+        var layout = __struct(
             __member(4),
             __member(POINTER_SIZE),
             __member(4),
@@ -72,24 +71,21 @@ public class VkPastPresentationTimingInfoEXT extends Struct<VkPastPresentationTi
      * <p>The created instance holds a strong reference to the container object.</p>
      */
     public VkPastPresentationTimingInfoEXT(ByteBuffer container) {
-        super(memAddress(container), __checkContainer(container, SIZEOF));
+        __checkContainer(container, SIZEOF);
+        super(memAddress(container), container);
     }
 
     @Override
     public int sizeof() { return SIZEOF; }
 
     /** @return the value of the {@code sType} field. */
-    @NativeType("VkStructureType")
-    public int sType() { return nsType(address()); }
+    public @NativeType("VkStructureType") int sType() { return nsType(address()); }
     /** @return the value of the {@code pNext} field. */
-    @NativeType("void const *")
-    public long pNext() { return npNext(address()); }
+    public @NativeType("void const *") long pNext() { return npNext(address()); }
     /** @return the value of the {@code flags} field. */
-    @NativeType("VkPastPresentationTimingFlagsEXT")
-    public int flags() { return nflags(address()); }
+    public @NativeType("VkPastPresentationTimingFlagsEXT") int flags() { return nflags(address()); }
     /** @return the value of the {@code swapchain} field. */
-    @NativeType("VkSwapchainKHR")
-    public long swapchain() { return nswapchain(address()); }
+    public @NativeType("VkSwapchainKHR") long swapchain() { return nswapchain(address()); }
 
     /** Sets the specified value to the {@code sType} field. */
     public VkPastPresentationTimingInfoEXT sType(@NativeType("VkStructureType") int value) { nsType(address(), value); return this; }
@@ -113,7 +109,6 @@ public class VkPastPresentationTimingInfoEXT extends Struct<VkPastPresentationTi
         pNext(pNext);
         flags(flags);
         swapchain(swapchain);
-
         return this;
     }
 
@@ -143,7 +138,7 @@ public class VkPastPresentationTimingInfoEXT extends Struct<VkPastPresentationTi
 
     /** Returns a new {@code VkPastPresentationTimingInfoEXT} instance allocated with {@link BufferUtils}. */
     public static VkPastPresentationTimingInfoEXT create() {
-        ByteBuffer container = BufferUtils.createByteBuffer(SIZEOF);
+        var container = BufferUtils.createByteBuffer(SIZEOF);
         return new VkPastPresentationTimingInfoEXT(memAddress(container), container);
     }
 
@@ -181,7 +176,7 @@ public class VkPastPresentationTimingInfoEXT extends Struct<VkPastPresentationTi
      * @param capacity the buffer capacity
      */
     public static VkPastPresentationTimingInfoEXT.Buffer create(int capacity) {
-        ByteBuffer container = __create(capacity, SIZEOF);
+        var container = __create(capacity, SIZEOF);
         return new Buffer(memAddress(container), container, -1, 0, capacity, capacity);
     }
 
@@ -240,13 +235,13 @@ public class VkPastPresentationTimingInfoEXT extends Struct<VkPastPresentationTi
 
     // -----------------------------------
 
-    /** Unsafe version of {@link #sType}. */
+    /** Unsafe version of {@link #sType() sType}. */
     public static int nsType(long struct) { return memGetInt(struct + VkPastPresentationTimingInfoEXT.STYPE); }
-    /** Unsafe version of {@link #pNext}. */
+    /** Unsafe version of {@link #pNext() pNext}. */
     public static long npNext(long struct) { return memGetAddress(struct + VkPastPresentationTimingInfoEXT.PNEXT); }
-    /** Unsafe version of {@link #flags}. */
+    /** Unsafe version of {@link #flags() flags}. */
     public static int nflags(long struct) { return memGetInt(struct + VkPastPresentationTimingInfoEXT.FLAGS); }
-    /** Unsafe version of {@link #swapchain}. */
+    /** Unsafe version of {@link #swapchain() swapchain}. */
     public static long nswapchain(long struct) { return memGetLong(struct + VkPastPresentationTimingInfoEXT.SWAPCHAIN); }
 
     /** Unsafe version of {@link #sType(int) sType}. */
@@ -302,17 +297,13 @@ public class VkPastPresentationTimingInfoEXT extends Struct<VkPastPresentationTi
         }
 
         /** @return the value of the {@code sType} field. */
-        @NativeType("VkStructureType")
-        public int sType() { return VkPastPresentationTimingInfoEXT.nsType(address()); }
+        public @NativeType("VkStructureType") int sType() { return VkPastPresentationTimingInfoEXT.nsType(address()); }
         /** @return the value of the {@code pNext} field. */
-        @NativeType("void const *")
-        public long pNext() { return VkPastPresentationTimingInfoEXT.npNext(address()); }
+        public @NativeType("void const *") long pNext() { return VkPastPresentationTimingInfoEXT.npNext(address()); }
         /** @return the value of the {@code flags} field. */
-        @NativeType("VkPastPresentationTimingFlagsEXT")
-        public int flags() { return VkPastPresentationTimingInfoEXT.nflags(address()); }
+        public @NativeType("VkPastPresentationTimingFlagsEXT") int flags() { return VkPastPresentationTimingInfoEXT.nflags(address()); }
         /** @return the value of the {@code swapchain} field. */
-        @NativeType("VkSwapchainKHR")
-        public long swapchain() { return VkPastPresentationTimingInfoEXT.nswapchain(address()); }
+        public @NativeType("VkSwapchainKHR") long swapchain() { return VkPastPresentationTimingInfoEXT.nswapchain(address()); }
 
         /** Sets the specified value to the {@code sType} field. */
         public VkPastPresentationTimingInfoEXT.Buffer sType(@NativeType("VkStructureType") int value) { VkPastPresentationTimingInfoEXT.nsType(address(), value); return this; }

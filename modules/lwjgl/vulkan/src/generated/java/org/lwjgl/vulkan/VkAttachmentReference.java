@@ -13,7 +13,6 @@ import org.lwjgl.*;
 import org.lwjgl.system.*;
 
 import static org.lwjgl.system.MemoryUtil.*;
-import static org.lwjgl.system.MemoryStack.*;
 
 /**
  * <pre>{@code
@@ -36,7 +35,7 @@ public class VkAttachmentReference extends Struct<VkAttachmentReference> impleme
         LAYOUT;
 
     static {
-        Layout layout = __struct(
+        var layout = __struct(
             __member(4),
             __member(4)
         );
@@ -64,18 +63,17 @@ public class VkAttachmentReference extends Struct<VkAttachmentReference> impleme
      * <p>The created instance holds a strong reference to the container object.</p>
      */
     public VkAttachmentReference(ByteBuffer container) {
-        super(memAddress(container), __checkContainer(container, SIZEOF));
+        __checkContainer(container, SIZEOF);
+        super(memAddress(container), container);
     }
 
     @Override
     public int sizeof() { return SIZEOF; }
 
     /** @return the value of the {@code attachment} field. */
-    @NativeType("uint32_t")
-    public int attachment() { return nattachment(address()); }
+    public @NativeType("uint32_t") int attachment() { return nattachment(address()); }
     /** @return the value of the {@code layout} field. */
-    @NativeType("VkImageLayout")
-    public int layout() { return nlayout(address()); }
+    public @NativeType("VkImageLayout") int layout() { return nlayout(address()); }
 
     /** Sets the specified value to the {@code attachment} field. */
     public VkAttachmentReference attachment(@NativeType("uint32_t") int value) { nattachment(address(), value); return this; }
@@ -89,7 +87,6 @@ public class VkAttachmentReference extends Struct<VkAttachmentReference> impleme
     ) {
         attachment(attachment);
         layout(layout);
-
         return this;
     }
 
@@ -119,7 +116,7 @@ public class VkAttachmentReference extends Struct<VkAttachmentReference> impleme
 
     /** Returns a new {@code VkAttachmentReference} instance allocated with {@link BufferUtils}. */
     public static VkAttachmentReference create() {
-        ByteBuffer container = BufferUtils.createByteBuffer(SIZEOF);
+        var container = BufferUtils.createByteBuffer(SIZEOF);
         return new VkAttachmentReference(memAddress(container), container);
     }
 
@@ -157,7 +154,7 @@ public class VkAttachmentReference extends Struct<VkAttachmentReference> impleme
      * @param capacity the buffer capacity
      */
     public static VkAttachmentReference.Buffer create(int capacity) {
-        ByteBuffer container = __create(capacity, SIZEOF);
+        var container = __create(capacity, SIZEOF);
         return new Buffer(memAddress(container), container, -1, 0, capacity, capacity);
     }
 
@@ -216,9 +213,9 @@ public class VkAttachmentReference extends Struct<VkAttachmentReference> impleme
 
     // -----------------------------------
 
-    /** Unsafe version of {@link #attachment}. */
+    /** Unsafe version of {@link #attachment() attachment}. */
     public static int nattachment(long struct) { return memGetInt(struct + VkAttachmentReference.ATTACHMENT); }
-    /** Unsafe version of {@link #layout}. */
+    /** Unsafe version of {@link #layout() layout}. */
     public static int nlayout(long struct) { return memGetInt(struct + VkAttachmentReference.LAYOUT); }
 
     /** Unsafe version of {@link #attachment(int) attachment}. */
@@ -270,11 +267,9 @@ public class VkAttachmentReference extends Struct<VkAttachmentReference> impleme
         }
 
         /** @return the value of the {@code attachment} field. */
-        @NativeType("uint32_t")
-        public int attachment() { return VkAttachmentReference.nattachment(address()); }
+        public @NativeType("uint32_t") int attachment() { return VkAttachmentReference.nattachment(address()); }
         /** @return the value of the {@code layout} field. */
-        @NativeType("VkImageLayout")
-        public int layout() { return VkAttachmentReference.nlayout(address()); }
+        public @NativeType("VkImageLayout") int layout() { return VkAttachmentReference.nlayout(address()); }
 
         /** Sets the specified value to the {@code attachment} field. */
         public VkAttachmentReference.Buffer attachment(@NativeType("uint32_t") int value) { VkAttachmentReference.nattachment(address(), value); return this; }

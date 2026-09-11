@@ -14,8 +14,6 @@ import org.lwjgl.system.*;
 
 import static org.lwjgl.system.Checks.*;
 import static org.lwjgl.system.MemoryUtil.*;
-import static org.lwjgl.system.MemoryStack.*;
-
 import static org.lwjgl.util.xxhash.XXHash.*;
 
 /**
@@ -61,7 +59,7 @@ public class XXH3State extends Struct<XXH3State> implements NativeResource {
         EXTSECRET;
 
     static {
-        Layout layout = __struct(
+        var layout = __struct(
             DEFAULT_PACK_ALIGNMENT, 64,
             __array(8, 8),
             __array(1, XXH3_SECRET_DEFAULT_SIZE),
@@ -111,57 +109,43 @@ public class XXH3State extends Struct<XXH3State> implements NativeResource {
      * <p>The created instance holds a strong reference to the container object.</p>
      */
     public XXH3State(ByteBuffer container) {
-        super(memAddress(container), __checkContainer(container, SIZEOF));
+        __checkContainer(container, SIZEOF);
+        super(memAddress(container), container);
     }
 
     @Override
     public int sizeof() { return SIZEOF; }
 
     /** @return a {@link LongBuffer} view of the {@code acc} field. */
-    @NativeType("XXH64_hash_t[8]")
-    public LongBuffer acc() { return nacc(address()); }
+    public @NativeType("XXH64_hash_t[8]") LongBuffer acc() { return nacc(address()); }
     /** @return the value at the specified index of the {@code acc} field. */
-    @NativeType("XXH64_hash_t")
-    public long acc(int index) { return nacc(address(), index); }
+    public @NativeType("XXH64_hash_t") long acc(int index) { return nacc(address(), index); }
     /** @return a {@link ByteBuffer} view of the {@code customSecret} field. */
-    @NativeType("unsigned char[XXH3_SECRET_DEFAULT_SIZE]")
-    public ByteBuffer customSecret() { return ncustomSecret(address()); }
+    public @NativeType("unsigned char[XXH3_SECRET_DEFAULT_SIZE]") ByteBuffer customSecret() { return ncustomSecret(address()); }
     /** @return the value at the specified index of the {@code customSecret} field. */
-    @NativeType("unsigned char")
-    public byte customSecret(int index) { return ncustomSecret(address(), index); }
+    public @NativeType("unsigned char") byte customSecret(int index) { return ncustomSecret(address(), index); }
     /** @return a {@link ByteBuffer} view of the {@code buffer} field. */
-    @NativeType("unsigned char[256]")
-    public ByteBuffer buffer() { return nbuffer(address()); }
+    public @NativeType("unsigned char[256]") ByteBuffer buffer() { return nbuffer(address()); }
     /** @return the value at the specified index of the {@code buffer} field. */
-    @NativeType("unsigned char")
-    public byte buffer(int index) { return nbuffer(address(), index); }
+    public @NativeType("unsigned char") byte buffer(int index) { return nbuffer(address(), index); }
     /** @return the value of the {@code bufferedSize} field. */
-    @NativeType("XXH32_hash_t")
-    public int bufferedSize() { return nbufferedSize(address()); }
+    public @NativeType("XXH32_hash_t") int bufferedSize() { return nbufferedSize(address()); }
     /** @return the value of the {@code useSeed} field. */
-    @NativeType("XXH32_hash_t")
-    public int useSeed() { return nuseSeed(address()); }
+    public @NativeType("XXH32_hash_t") int useSeed() { return nuseSeed(address()); }
     /** @return the value of the {@code nbStripesSoFar} field. */
-    @NativeType("size_t")
-    public long nbStripesSoFar() { return nnbStripesSoFar(address()); }
+    public @NativeType("size_t") long nbStripesSoFar() { return nnbStripesSoFar(address()); }
     /** @return the value of the {@code totalLen} field. */
-    @NativeType("XXH64_hash_t")
-    public long totalLen() { return ntotalLen(address()); }
+    public @NativeType("XXH64_hash_t") long totalLen() { return ntotalLen(address()); }
     /** @return the value of the {@code nbStripesPerBlock} field. */
-    @NativeType("size_t")
-    public long nbStripesPerBlock() { return nnbStripesPerBlock(address()); }
+    public @NativeType("size_t") long nbStripesPerBlock() { return nnbStripesPerBlock(address()); }
     /** @return the value of the {@code secretLimit} field. */
-    @NativeType("size_t")
-    public long secretLimit() { return nsecretLimit(address()); }
+    public @NativeType("size_t") long secretLimit() { return nsecretLimit(address()); }
     /** @return the value of the {@code seed} field. */
-    @NativeType("XXH64_hash_t")
-    public long seed() { return nseed(address()); }
+    public @NativeType("XXH64_hash_t") long seed() { return nseed(address()); }
     /** @return the value of the {@code reserved64} field. */
-    @NativeType("XXH64_hash_t")
-    public long reserved64() { return nreserved64(address()); }
+    public @NativeType("XXH64_hash_t") long reserved64() { return nreserved64(address()); }
     /** @return a {@link ByteBuffer} view of the data pointed to by the {@code extSecret} field. */
-    @NativeType("unsigned char const *")
-    public ByteBuffer extSecret(int capacity) { return nextSecret(address(), capacity); }
+    public @NativeType("unsigned char const *") ByteBuffer extSecret(int capacity) { return nextSecret(address(), capacity); }
 
     // -----------------------------------
 
@@ -177,7 +161,7 @@ public class XXH3State extends Struct<XXH3State> implements NativeResource {
 
     /** Returns a new {@code XXH3State} instance allocated with {@link BufferUtils}. */
     public static XXH3State create() {
-        ByteBuffer container = BufferUtils.createByteBuffer(SIZEOF);
+        var container = BufferUtils.createByteBuffer(SIZEOF);
         return new XXH3State(memAddress(container), container);
     }
 
@@ -215,7 +199,7 @@ public class XXH3State extends Struct<XXH3State> implements NativeResource {
      * @param capacity the buffer capacity
      */
     public static XXH3State.Buffer create(int capacity) {
-        ByteBuffer container = __create(capacity, SIZEOF);
+        var container = __create(capacity, SIZEOF);
         return new Buffer(memAddress(container), container, -1, 0, capacity, capacity);
     }
 
@@ -274,39 +258,33 @@ public class XXH3State extends Struct<XXH3State> implements NativeResource {
 
     // -----------------------------------
 
-    /** Unsafe version of {@link #acc}. */
+    /** Unsafe version of {@link #acc() acc}. */
     public static LongBuffer nacc(long struct) { return memLongBuffer(struct + XXH3State.ACC, 8); }
     /** Unsafe version of {@link #acc(int) acc}. */
-    public static long nacc(long struct, int index) {
-        return memGetLong(struct + XXH3State.ACC + check(index, 8) * 8);
-    }
-    /** Unsafe version of {@link #customSecret}. */
+    public static long nacc(long struct, int index) { return memGetLong(struct + XXH3State.ACC + check(index, 8) * 8); }
+    /** Unsafe version of {@link #customSecret() customSecret}. */
     public static ByteBuffer ncustomSecret(long struct) { return memByteBuffer(struct + XXH3State.CUSTOMSECRET, XXH3_SECRET_DEFAULT_SIZE); }
     /** Unsafe version of {@link #customSecret(int) customSecret}. */
-    public static byte ncustomSecret(long struct, int index) {
-        return memGetByte(struct + XXH3State.CUSTOMSECRET + check(index, XXH3_SECRET_DEFAULT_SIZE) * 1);
-    }
-    /** Unsafe version of {@link #buffer}. */
+    public static byte ncustomSecret(long struct, int index) { return memGetByte(struct + XXH3State.CUSTOMSECRET + check(index, XXH3_SECRET_DEFAULT_SIZE) * 1); }
+    /** Unsafe version of {@link #buffer() buffer}. */
     public static ByteBuffer nbuffer(long struct) { return memByteBuffer(struct + XXH3State.BUFFER, 256); }
     /** Unsafe version of {@link #buffer(int) buffer}. */
-    public static byte nbuffer(long struct, int index) {
-        return memGetByte(struct + XXH3State.BUFFER + check(index, 256) * 1);
-    }
-    /** Unsafe version of {@link #bufferedSize}. */
+    public static byte nbuffer(long struct, int index) { return memGetByte(struct + XXH3State.BUFFER + check(index, 256) * 1); }
+    /** Unsafe version of {@link #bufferedSize() bufferedSize}. */
     public static int nbufferedSize(long struct) { return memGetInt(struct + XXH3State.BUFFEREDSIZE); }
-    /** Unsafe version of {@link #useSeed}. */
+    /** Unsafe version of {@link #useSeed() useSeed}. */
     public static int nuseSeed(long struct) { return memGetInt(struct + XXH3State.USESEED); }
-    /** Unsafe version of {@link #nbStripesSoFar}. */
+    /** Unsafe version of {@link #nbStripesSoFar() nbStripesSoFar}. */
     public static long nnbStripesSoFar(long struct) { return memGetAddress(struct + XXH3State.NBSTRIPESSOFAR); }
-    /** Unsafe version of {@link #totalLen}. */
+    /** Unsafe version of {@link #totalLen() totalLen}. */
     public static long ntotalLen(long struct) { return memGetLong(struct + XXH3State.TOTALLEN); }
-    /** Unsafe version of {@link #nbStripesPerBlock}. */
+    /** Unsafe version of {@link #nbStripesPerBlock() nbStripesPerBlock}. */
     public static long nnbStripesPerBlock(long struct) { return memGetAddress(struct + XXH3State.NBSTRIPESPERBLOCK); }
-    /** Unsafe version of {@link #secretLimit}. */
+    /** Unsafe version of {@link #secretLimit() secretLimit}. */
     public static long nsecretLimit(long struct) { return memGetAddress(struct + XXH3State.SECRETLIMIT); }
-    /** Unsafe version of {@link #seed}. */
+    /** Unsafe version of {@link #seed() seed}. */
     public static long nseed(long struct) { return memGetLong(struct + XXH3State.SEED); }
-    /** Unsafe version of {@link #reserved64}. */
+    /** Unsafe version of {@link #reserved64() reserved64}. */
     public static long nreserved64(long struct) { return memGetLong(struct + XXH3State.RESERVED64); }
     /** Unsafe version of {@link #extSecret(int) extSecret}. */
     public static ByteBuffer nextSecret(long struct, int capacity) { return memByteBuffer(memGetAddress(struct + XXH3State.EXTSECRET), capacity); }
@@ -355,50 +333,35 @@ public class XXH3State extends Struct<XXH3State> implements NativeResource {
         }
 
         /** @return a {@link LongBuffer} view of the {@code acc} field. */
-        @NativeType("XXH64_hash_t[8]")
-        public LongBuffer acc() { return XXH3State.nacc(address()); }
+        public @NativeType("XXH64_hash_t[8]") LongBuffer acc() { return XXH3State.nacc(address()); }
         /** @return the value at the specified index of the {@code acc} field. */
-        @NativeType("XXH64_hash_t")
-        public long acc(int index) { return XXH3State.nacc(address(), index); }
+        public @NativeType("XXH64_hash_t") long acc(int index) { return XXH3State.nacc(address(), index); }
         /** @return a {@link ByteBuffer} view of the {@code customSecret} field. */
-        @NativeType("unsigned char[XXH3_SECRET_DEFAULT_SIZE]")
-        public ByteBuffer customSecret() { return XXH3State.ncustomSecret(address()); }
+        public @NativeType("unsigned char[XXH3_SECRET_DEFAULT_SIZE]") ByteBuffer customSecret() { return XXH3State.ncustomSecret(address()); }
         /** @return the value at the specified index of the {@code customSecret} field. */
-        @NativeType("unsigned char")
-        public byte customSecret(int index) { return XXH3State.ncustomSecret(address(), index); }
+        public @NativeType("unsigned char") byte customSecret(int index) { return XXH3State.ncustomSecret(address(), index); }
         /** @return a {@link ByteBuffer} view of the {@code buffer} field. */
-        @NativeType("unsigned char[256]")
-        public ByteBuffer buffer() { return XXH3State.nbuffer(address()); }
+        public @NativeType("unsigned char[256]") ByteBuffer buffer() { return XXH3State.nbuffer(address()); }
         /** @return the value at the specified index of the {@code buffer} field. */
-        @NativeType("unsigned char")
-        public byte buffer(int index) { return XXH3State.nbuffer(address(), index); }
+        public @NativeType("unsigned char") byte buffer(int index) { return XXH3State.nbuffer(address(), index); }
         /** @return the value of the {@code bufferedSize} field. */
-        @NativeType("XXH32_hash_t")
-        public int bufferedSize() { return XXH3State.nbufferedSize(address()); }
+        public @NativeType("XXH32_hash_t") int bufferedSize() { return XXH3State.nbufferedSize(address()); }
         /** @return the value of the {@code useSeed} field. */
-        @NativeType("XXH32_hash_t")
-        public int useSeed() { return XXH3State.nuseSeed(address()); }
+        public @NativeType("XXH32_hash_t") int useSeed() { return XXH3State.nuseSeed(address()); }
         /** @return the value of the {@code nbStripesSoFar} field. */
-        @NativeType("size_t")
-        public long nbStripesSoFar() { return XXH3State.nnbStripesSoFar(address()); }
+        public @NativeType("size_t") long nbStripesSoFar() { return XXH3State.nnbStripesSoFar(address()); }
         /** @return the value of the {@code totalLen} field. */
-        @NativeType("XXH64_hash_t")
-        public long totalLen() { return XXH3State.ntotalLen(address()); }
+        public @NativeType("XXH64_hash_t") long totalLen() { return XXH3State.ntotalLen(address()); }
         /** @return the value of the {@code nbStripesPerBlock} field. */
-        @NativeType("size_t")
-        public long nbStripesPerBlock() { return XXH3State.nnbStripesPerBlock(address()); }
+        public @NativeType("size_t") long nbStripesPerBlock() { return XXH3State.nnbStripesPerBlock(address()); }
         /** @return the value of the {@code secretLimit} field. */
-        @NativeType("size_t")
-        public long secretLimit() { return XXH3State.nsecretLimit(address()); }
+        public @NativeType("size_t") long secretLimit() { return XXH3State.nsecretLimit(address()); }
         /** @return the value of the {@code seed} field. */
-        @NativeType("XXH64_hash_t")
-        public long seed() { return XXH3State.nseed(address()); }
+        public @NativeType("XXH64_hash_t") long seed() { return XXH3State.nseed(address()); }
         /** @return the value of the {@code reserved64} field. */
-        @NativeType("XXH64_hash_t")
-        public long reserved64() { return XXH3State.nreserved64(address()); }
+        public @NativeType("XXH64_hash_t") long reserved64() { return XXH3State.nreserved64(address()); }
         /** @return a {@link ByteBuffer} view of the data pointed to by the {@code extSecret} field. */
-        @NativeType("unsigned char const *")
-        public ByteBuffer extSecret(int capacity) { return XXH3State.nextSecret(address(), capacity); }
+        public @NativeType("unsigned char const *") ByteBuffer extSecret(int capacity) { return XXH3State.nextSecret(address(), capacity); }
 
     }
 

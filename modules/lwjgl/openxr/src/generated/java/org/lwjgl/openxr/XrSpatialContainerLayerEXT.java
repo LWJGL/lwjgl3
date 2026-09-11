@@ -14,7 +14,6 @@ import org.lwjgl.system.*;
 
 import static org.lwjgl.system.Checks.*;
 import static org.lwjgl.system.MemoryUtil.*;
-import static org.lwjgl.system.MemoryStack.*;
 
 /**
  * <pre><code>
@@ -45,7 +44,7 @@ public class XrSpatialContainerLayerEXT extends Struct<XrSpatialContainerLayerEX
         LAYERS;
 
     static {
-        Layout layout = __struct(
+        var layout = __struct(
             __member(4),
             __member(POINTER_SIZE),
             __member(POINTER_SIZE),
@@ -81,30 +80,25 @@ public class XrSpatialContainerLayerEXT extends Struct<XrSpatialContainerLayerEX
      * <p>The created instance holds a strong reference to the container object.</p>
      */
     public XrSpatialContainerLayerEXT(ByteBuffer container) {
-        super(memAddress(container), __checkContainer(container, SIZEOF));
+        __checkContainer(container, SIZEOF);
+        super(memAddress(container), container);
     }
 
     @Override
     public int sizeof() { return SIZEOF; }
 
     /** @return the value of the {@code type} field. */
-    @NativeType("XrStructureType")
-    public int type() { return ntype(address()); }
+    public @NativeType("XrStructureType") int type() { return ntype(address()); }
     /** @return the value of the {@code next} field. */
-    @NativeType("void const *")
-    public long next() { return nnext(address()); }
+    public @NativeType("void const *") long next() { return nnext(address()); }
     /** @return the value of the {@code spatialContainer} field. */
-    @NativeType("XrSpatialContainerEXT")
-    public long spatialContainer() { return nspatialContainer(address()); }
+    public @NativeType("XrSpatialContainerEXT") long spatialContainer() { return nspatialContainer(address()); }
     /** @return the value of the {@code retainPreviousSubmission} field. */
-    @NativeType("XrBool32")
-    public boolean retainPreviousSubmission() { return nretainPreviousSubmission(address()) != 0; }
+    public @NativeType("XrBool32") boolean retainPreviousSubmission() { return nretainPreviousSubmission(address()) != 0; }
     /** @return the value of the {@code layerCount} field. */
-    @NativeType("uint32_t")
-    public int layerCount() { return nlayerCount(address()); }
+    public @NativeType("uint32_t") int layerCount() { return nlayerCount(address()); }
     /** @return a {@link PointerBuffer} view of the data pointed to by the {@code layers} field. */
-    @NativeType("XrCompositionLayerBaseHeader const * const *")
-    public @Nullable PointerBuffer layers() { return nlayers(address()); }
+    public @Nullable @NativeType("XrCompositionLayerBaseHeader const * const *") PointerBuffer layers() { return nlayers(address()); }
 
     /** Sets the specified value to the {@code type} field. */
     public XrSpatialContainerLayerEXT type(@NativeType("XrStructureType") int value) { ntype(address(), value); return this; }
@@ -138,7 +132,6 @@ public class XrSpatialContainerLayerEXT extends Struct<XrSpatialContainerLayerEX
         retainPreviousSubmission(retainPreviousSubmission);
         layerCount(layerCount);
         layers(layers);
-
         return this;
     }
 
@@ -168,7 +161,7 @@ public class XrSpatialContainerLayerEXT extends Struct<XrSpatialContainerLayerEX
 
     /** Returns a new {@code XrSpatialContainerLayerEXT} instance allocated with {@link BufferUtils}. */
     public static XrSpatialContainerLayerEXT create() {
-        ByteBuffer container = BufferUtils.createByteBuffer(SIZEOF);
+        var container = BufferUtils.createByteBuffer(SIZEOF);
         return new XrSpatialContainerLayerEXT(memAddress(container), container);
     }
 
@@ -206,7 +199,7 @@ public class XrSpatialContainerLayerEXT extends Struct<XrSpatialContainerLayerEX
      * @param capacity the buffer capacity
      */
     public static XrSpatialContainerLayerEXT.Buffer create(int capacity) {
-        ByteBuffer container = __create(capacity, SIZEOF);
+        var container = __create(capacity, SIZEOF);
         return new Buffer(memAddress(container), container, -1, 0, capacity, capacity);
     }
 
@@ -265,15 +258,15 @@ public class XrSpatialContainerLayerEXT extends Struct<XrSpatialContainerLayerEX
 
     // -----------------------------------
 
-    /** Unsafe version of {@link #type}. */
+    /** Unsafe version of {@link #type() type}. */
     public static int ntype(long struct) { return memGetInt(struct + XrSpatialContainerLayerEXT.TYPE); }
-    /** Unsafe version of {@link #next}. */
+    /** Unsafe version of {@link #next() next}. */
     public static long nnext(long struct) { return memGetAddress(struct + XrSpatialContainerLayerEXT.NEXT); }
-    /** Unsafe version of {@link #spatialContainer}. */
+    /** Unsafe version of {@link #spatialContainer() spatialContainer}. */
     public static long nspatialContainer(long struct) { return memGetAddress(struct + XrSpatialContainerLayerEXT.SPATIALCONTAINER); }
-    /** Unsafe version of {@link #retainPreviousSubmission}. */
+    /** Unsafe version of {@link #retainPreviousSubmission() retainPreviousSubmission}. */
     public static int nretainPreviousSubmission(long struct) { return memGetInt(struct + XrSpatialContainerLayerEXT.RETAINPREVIOUSSUBMISSION); }
-    /** Unsafe version of {@link #layerCount}. */
+    /** Unsafe version of {@link #layerCount() layerCount}. */
     public static int nlayerCount(long struct) { return memGetInt(struct + XrSpatialContainerLayerEXT.LAYERCOUNT); }
     /** Unsafe version of {@link #layers() layers}. */
     public static @Nullable PointerBuffer nlayers(long struct) { return memPointerBufferSafe(memGetAddress(struct + XrSpatialContainerLayerEXT.LAYERS), nlayerCount(struct)); }
@@ -289,7 +282,12 @@ public class XrSpatialContainerLayerEXT extends Struct<XrSpatialContainerLayerEX
     /** Sets the specified value to the {@code layerCount} field of the specified {@code struct}. */
     public static void nlayerCount(long struct, int value) { memPutInt(struct + XrSpatialContainerLayerEXT.LAYERCOUNT, value); }
     /** Unsafe version of {@link #layers(PointerBuffer) layers}. */
-    public static void nlayers(long struct, @Nullable PointerBuffer value) { memPutAddress(struct + XrSpatialContainerLayerEXT.LAYERS, memAddressSafe(value)); if (value != null) { nlayerCount(struct, value.remaining()); } }
+    public static void nlayers(long struct, @Nullable PointerBuffer value) {
+        memPutAddress(struct + XrSpatialContainerLayerEXT.LAYERS, memAddressSafe(value));
+        if (value != null) {
+            nlayerCount(struct, value.remaining());
+        }
+    }
 
     /**
      * Validates pointer members that should not be {@code NULL}.
@@ -344,23 +342,17 @@ public class XrSpatialContainerLayerEXT extends Struct<XrSpatialContainerLayerEX
         }
 
         /** @return the value of the {@code type} field. */
-        @NativeType("XrStructureType")
-        public int type() { return XrSpatialContainerLayerEXT.ntype(address()); }
+        public @NativeType("XrStructureType") int type() { return XrSpatialContainerLayerEXT.ntype(address()); }
         /** @return the value of the {@code next} field. */
-        @NativeType("void const *")
-        public long next() { return XrSpatialContainerLayerEXT.nnext(address()); }
+        public @NativeType("void const *") long next() { return XrSpatialContainerLayerEXT.nnext(address()); }
         /** @return the value of the {@code spatialContainer} field. */
-        @NativeType("XrSpatialContainerEXT")
-        public long spatialContainer() { return XrSpatialContainerLayerEXT.nspatialContainer(address()); }
+        public @NativeType("XrSpatialContainerEXT") long spatialContainer() { return XrSpatialContainerLayerEXT.nspatialContainer(address()); }
         /** @return the value of the {@code retainPreviousSubmission} field. */
-        @NativeType("XrBool32")
-        public boolean retainPreviousSubmission() { return XrSpatialContainerLayerEXT.nretainPreviousSubmission(address()) != 0; }
+        public @NativeType("XrBool32") boolean retainPreviousSubmission() { return XrSpatialContainerLayerEXT.nretainPreviousSubmission(address()) != 0; }
         /** @return the value of the {@code layerCount} field. */
-        @NativeType("uint32_t")
-        public int layerCount() { return XrSpatialContainerLayerEXT.nlayerCount(address()); }
+        public @NativeType("uint32_t") int layerCount() { return XrSpatialContainerLayerEXT.nlayerCount(address()); }
         /** @return a {@link PointerBuffer} view of the data pointed to by the {@code layers} field. */
-        @NativeType("XrCompositionLayerBaseHeader const * const *")
-        public @Nullable PointerBuffer layers() { return XrSpatialContainerLayerEXT.nlayers(address()); }
+        public @Nullable @NativeType("XrCompositionLayerBaseHeader const * const *") PointerBuffer layers() { return XrSpatialContainerLayerEXT.nlayers(address()); }
 
         /** Sets the specified value to the {@code type} field. */
         public XrSpatialContainerLayerEXT.Buffer type(@NativeType("XrStructureType") int value) { XrSpatialContainerLayerEXT.ntype(address(), value); return this; }

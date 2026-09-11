@@ -13,7 +13,6 @@ import org.lwjgl.*;
 import org.lwjgl.system.*;
 
 import static org.lwjgl.system.MemoryUtil.*;
-import static org.lwjgl.system.MemoryStack.*;
 
 /**
  * <pre><code>
@@ -48,7 +47,7 @@ public class XrEventDataLocalizationChangedML extends Struct<XrEventDataLocaliza
     static {
         XrLocalizationMapML.createSafe(NULL);
 
-        Layout layout = __struct(
+        var layout = __struct(
             __member(4),
             __member(POINTER_SIZE),
             __member(POINTER_SIZE),
@@ -86,32 +85,27 @@ public class XrEventDataLocalizationChangedML extends Struct<XrEventDataLocaliza
      * <p>The created instance holds a strong reference to the container object.</p>
      */
     public XrEventDataLocalizationChangedML(ByteBuffer container) {
-        super(memAddress(container), __checkContainer(container, SIZEOF));
+        __checkContainer(container, SIZEOF);
+        super(memAddress(container), container);
     }
 
     @Override
     public int sizeof() { return SIZEOF; }
 
     /** @return the value of the {@code type} field. */
-    @NativeType("XrStructureType")
-    public int type() { return ntype(address()); }
+    public @NativeType("XrStructureType") int type() { return ntype(address()); }
     /** @return the value of the {@code next} field. */
-    @NativeType("void const *")
-    public long next() { return nnext(address()); }
+    public @NativeType("void const *") long next() { return nnext(address()); }
     /** @return the value of the {@code session} field. */
-    @NativeType("XrSession")
-    public long session() { return nsession(address()); }
+    public @NativeType("XrSession") long session() { return nsession(address()); }
     /** @return the value of the {@code state} field. */
-    @NativeType("XrLocalizationMapStateML")
-    public int state() { return nstate(address()); }
+    public @NativeType("XrLocalizationMapStateML") int state() { return nstate(address()); }
     /** @return a {@link XrLocalizationMapML} view of the {@code map} field. */
     public XrLocalizationMapML map() { return nmap(address()); }
     /** @return the value of the {@code confidence} field. */
-    @NativeType("XrLocalizationMapConfidenceML")
-    public int confidence() { return nconfidence(address()); }
+    public @NativeType("XrLocalizationMapConfidenceML") int confidence() { return nconfidence(address()); }
     /** @return the value of the {@code errorFlags} field. */
-    @NativeType("XrLocalizationMapErrorFlagsML")
-    public long errorFlags() { return nerrorFlags(address()); }
+    public @NativeType("XrLocalizationMapErrorFlagsML") long errorFlags() { return nerrorFlags(address()); }
 
     /** Sets the specified value to the {@code type} field. */
     public XrEventDataLocalizationChangedML type(@NativeType("XrStructureType") int value) { ntype(address(), value); return this; }
@@ -127,7 +121,6 @@ public class XrEventDataLocalizationChangedML extends Struct<XrEventDataLocaliza
     ) {
         type(type);
         next(next);
-
         return this;
     }
 
@@ -157,7 +150,7 @@ public class XrEventDataLocalizationChangedML extends Struct<XrEventDataLocaliza
 
     /** Returns a new {@code XrEventDataLocalizationChangedML} instance allocated with {@link BufferUtils}. */
     public static XrEventDataLocalizationChangedML create() {
-        ByteBuffer container = BufferUtils.createByteBuffer(SIZEOF);
+        var container = BufferUtils.createByteBuffer(SIZEOF);
         return new XrEventDataLocalizationChangedML(memAddress(container), container);
     }
 
@@ -200,7 +193,7 @@ public class XrEventDataLocalizationChangedML extends Struct<XrEventDataLocaliza
      * @param capacity the buffer capacity
      */
     public static XrEventDataLocalizationChangedML.Buffer create(int capacity) {
-        ByteBuffer container = __create(capacity, SIZEOF);
+        var container = __create(capacity, SIZEOF);
         return new Buffer(memAddress(container), container, -1, 0, capacity, capacity);
     }
 
@@ -264,19 +257,19 @@ public class XrEventDataLocalizationChangedML extends Struct<XrEventDataLocaliza
 
     // -----------------------------------
 
-    /** Unsafe version of {@link #type}. */
+    /** Unsafe version of {@link #type() type}. */
     public static int ntype(long struct) { return memGetInt(struct + XrEventDataLocalizationChangedML.TYPE); }
-    /** Unsafe version of {@link #next}. */
+    /** Unsafe version of {@link #next() next}. */
     public static long nnext(long struct) { return memGetAddress(struct + XrEventDataLocalizationChangedML.NEXT); }
-    /** Unsafe version of {@link #session}. */
+    /** Unsafe version of {@link #session() session}. */
     public static long nsession(long struct) { return memGetAddress(struct + XrEventDataLocalizationChangedML.SESSION); }
-    /** Unsafe version of {@link #state}. */
+    /** Unsafe version of {@link #state() state}. */
     public static int nstate(long struct) { return memGetInt(struct + XrEventDataLocalizationChangedML.STATE); }
-    /** Unsafe version of {@link #map}. */
+    /** Unsafe version of {@link #map() map}. */
     public static XrLocalizationMapML nmap(long struct) { return XrLocalizationMapML.create(struct + XrEventDataLocalizationChangedML.MAP); }
-    /** Unsafe version of {@link #confidence}. */
+    /** Unsafe version of {@link #confidence() confidence}. */
     public static int nconfidence(long struct) { return memGetInt(struct + XrEventDataLocalizationChangedML.CONFIDENCE); }
-    /** Unsafe version of {@link #errorFlags}. */
+    /** Unsafe version of {@link #errorFlags() errorFlags}. */
     public static long nerrorFlags(long struct) { return memGetLong(struct + XrEventDataLocalizationChangedML.ERRORFLAGS); }
 
     /** Unsafe version of {@link #type(int) type}. */
@@ -328,25 +321,19 @@ public class XrEventDataLocalizationChangedML extends Struct<XrEventDataLocaliza
         }
 
         /** @return the value of the {@code type} field. */
-        @NativeType("XrStructureType")
-        public int type() { return XrEventDataLocalizationChangedML.ntype(address()); }
+        public @NativeType("XrStructureType") int type() { return XrEventDataLocalizationChangedML.ntype(address()); }
         /** @return the value of the {@code next} field. */
-        @NativeType("void const *")
-        public long next() { return XrEventDataLocalizationChangedML.nnext(address()); }
+        public @NativeType("void const *") long next() { return XrEventDataLocalizationChangedML.nnext(address()); }
         /** @return the value of the {@code session} field. */
-        @NativeType("XrSession")
-        public long session() { return XrEventDataLocalizationChangedML.nsession(address()); }
+        public @NativeType("XrSession") long session() { return XrEventDataLocalizationChangedML.nsession(address()); }
         /** @return the value of the {@code state} field. */
-        @NativeType("XrLocalizationMapStateML")
-        public int state() { return XrEventDataLocalizationChangedML.nstate(address()); }
+        public @NativeType("XrLocalizationMapStateML") int state() { return XrEventDataLocalizationChangedML.nstate(address()); }
         /** @return a {@link XrLocalizationMapML} view of the {@code map} field. */
         public XrLocalizationMapML map() { return XrEventDataLocalizationChangedML.nmap(address()); }
         /** @return the value of the {@code confidence} field. */
-        @NativeType("XrLocalizationMapConfidenceML")
-        public int confidence() { return XrEventDataLocalizationChangedML.nconfidence(address()); }
+        public @NativeType("XrLocalizationMapConfidenceML") int confidence() { return XrEventDataLocalizationChangedML.nconfidence(address()); }
         /** @return the value of the {@code errorFlags} field. */
-        @NativeType("XrLocalizationMapErrorFlagsML")
-        public long errorFlags() { return XrEventDataLocalizationChangedML.nerrorFlags(address()); }
+        public @NativeType("XrLocalizationMapErrorFlagsML") long errorFlags() { return XrEventDataLocalizationChangedML.nerrorFlags(address()); }
 
         /** Sets the specified value to the {@code type} field. */
         public XrEventDataLocalizationChangedML.Buffer type(@NativeType("XrStructureType") int value) { XrEventDataLocalizationChangedML.ntype(address(), value); return this; }

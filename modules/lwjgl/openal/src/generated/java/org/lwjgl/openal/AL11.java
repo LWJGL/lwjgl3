@@ -5,15 +5,60 @@
  */
 package org.lwjgl.openal;
 
+import java.lang.foreign.*;
 import java.nio.*;
 
 import org.lwjgl.system.*;
+import org.lwjgl.system.ffm.*;
 
 import static org.lwjgl.system.Checks.*;
-import static org.lwjgl.system.JNI.*;
 import static org.lwjgl.system.MemoryUtil.*;
+import static org.lwjgl.system.ffm.FFM.*;
 
 public class AL11 extends AL10 {
+
+    public static final Binding $ = ffmGenerate(Binding.class, ALC.LIBRARY_CONFIG);
+
+    @FFMFunctionAddress
+    @FFMPrefix("al")
+    public interface Binding {
+        void Listener3i(MemorySegment __functionAddress, int paramName, int value1, int value2, int value3);
+        void Listener3iDirect(MemorySegment __functionAddress, @FFMPointer long context, int paramName, int value1, int value2, int value3);
+        void GetListener3i(MemorySegment __functionAddress, int param, @FFMPointer long value1, @FFMPointer long value2, @FFMPointer long value3);
+        void GetListener3iDirect(MemorySegment __functionAddress, @FFMPointer long context, int param, @FFMPointer long value1, @FFMPointer long value2, @FFMPointer long value3);
+        void GetListeneriv(MemorySegment __functionAddress, int param, @FFMPointer long values);
+        void GetListenerivDirect(MemorySegment __functionAddress, @FFMPointer long context, int param, @FFMPointer long values);
+        void Source3i(MemorySegment __functionAddress, @FFMUnsigned int source, int paramName, int value1, int value2, int value3);
+        void Source3iDirect(MemorySegment __functionAddress, @FFMPointer long context, @FFMUnsigned int source, int paramName, int value1, int value2, int value3);
+        void GetSource3i(MemorySegment __functionAddress, @FFMUnsigned int source, int param, @FFMPointer long value1, @FFMPointer long value2, @FFMPointer long value3);
+        void GetSource3iDirect(MemorySegment __functionAddress, @FFMPointer long context, @FFMUnsigned int source, int param, @FFMPointer long value1, @FFMPointer long value2, @FFMPointer long value3);
+        void Listeneriv(MemorySegment __functionAddress, int listener, @FFMPointer long value);
+        void ListenerivDirect(MemorySegment __functionAddress, @FFMPointer long context, int listener, @FFMPointer long value);
+        void Sourceiv(MemorySegment __functionAddress, @FFMUnsigned int source, int paramName, @FFMPointer long value);
+        void SourceivDirect(MemorySegment __functionAddress, @FFMPointer long context, @FFMUnsigned int source, int paramName, @FFMPointer long value);
+        void Bufferf(MemorySegment __functionAddress, @FFMUnsigned int buffer, int paramName, float value);
+        void BufferfDirect(MemorySegment __functionAddress, @FFMPointer long context, @FFMUnsigned int buffer, int paramName, float value);
+        void Buffer3f(MemorySegment __functionAddress, @FFMUnsigned int buffer, int paramName, float value1, float value2, float value3);
+        void Buffer3fDirect(MemorySegment __functionAddress, @FFMPointer long context, @FFMUnsigned int buffer, int paramName, float value1, float value2, float value3);
+        void Bufferfv(MemorySegment __functionAddress, @FFMUnsigned int buffer, int paramName, @FFMPointer long value);
+        void BufferfvDirect(MemorySegment __functionAddress, @FFMPointer long context, @FFMUnsigned int buffer, int paramName, @FFMPointer long value);
+        void Bufferi(MemorySegment __functionAddress, @FFMUnsigned int buffer, int paramName, int value);
+        void BufferiDirect(MemorySegment __functionAddress, @FFMPointer long context, @FFMUnsigned int buffer, int paramName, int value);
+        void Buffer3i(MemorySegment __functionAddress, @FFMUnsigned int buffer, int paramName, int value1, int value2, int value3);
+        void Buffer3iDirect(MemorySegment __functionAddress, @FFMPointer long context, @FFMUnsigned int buffer, int paramName, int value1, int value2, int value3);
+        void Bufferiv(MemorySegment __functionAddress, @FFMUnsigned int buffer, int paramName, @FFMPointer long value);
+        void BufferivDirect(MemorySegment __functionAddress, @FFMPointer long context, @FFMUnsigned int buffer, int paramName, @FFMPointer long value);
+        void GetBuffer3i(MemorySegment __functionAddress, @FFMUnsigned int buffer, int param, @FFMPointer long value1, @FFMPointer long value2, @FFMPointer long value3);
+        void GetBuffer3iDirect(MemorySegment __functionAddress, @FFMPointer long context, @FFMUnsigned int buffer, int param, @FFMPointer long value1, @FFMPointer long value2, @FFMPointer long value3);
+        void GetBufferiv(MemorySegment __functionAddress, @FFMUnsigned int buffer, int param, @FFMPointer long values);
+        void GetBufferivDirect(MemorySegment __functionAddress, @FFMPointer long context, @FFMUnsigned int buffer, int param, @FFMPointer long values);
+        void GetBuffer3f(MemorySegment __functionAddress, @FFMUnsigned int buffer, int param, @FFMPointer long value1, @FFMPointer long value2, @FFMPointer long value3);
+        void GetBuffer3fDirect(MemorySegment __functionAddress, @FFMPointer long context, @FFMUnsigned int buffer, int param, @FFMPointer long value1, @FFMPointer long value2, @FFMPointer long value3);
+        void GetBufferfv(MemorySegment __functionAddress, @FFMUnsigned int buffer, int param, @FFMPointer long values);
+        void GetBufferfvDirect(MemorySegment __functionAddress, @FFMPointer long context, @FFMUnsigned int buffer, int param, @FFMPointer long values);
+        void SpeedOfSound(MemorySegment __functionAddress, float value);
+        void SpeedOfSoundDirect(MemorySegment __functionAddress, @FFMPointer long context, float value);
+    }
 
     public static final int
         AL_SEC_OFFSET                = 0x1024,
@@ -36,42 +81,29 @@ public class AL11 extends AL10 {
     // --- [ alListener3i ] ---
 
     /** {@code ALvoid alListener3i(ALenum paramName, ALint value1, ALint value2, ALint value3)} */
-    @NativeType("ALvoid")
-    public static void alListener3i(@NativeType("ALenum") int paramName, @NativeType("ALint") int value1, @NativeType("ALint") int value2, @NativeType("ALint") int value3) {
-        long __functionAddress = AL.getICD().alListener3i;
-        if (CHECKS) {
-            check(__functionAddress);
-        }
-        invokeV(paramName, value1, value2, value3, __functionAddress);
+    public static @NativeType("ALvoid") void alListener3i(@NativeType("ALenum") int paramName, @NativeType("ALint") int value1, @NativeType("ALint") int value2, @NativeType("ALint") int value3) {
+        var __functionAddress = AL.getICD().alListener3i;
+        $.Listener3i(__functionAddress, paramName, value1, value2, value3);
     }
 
     // --- [ alListener3iDirect ] ---
 
     /** {@code ALvoid alListener3iDirect(ALCcontext * context, ALenum paramName, ALint value1, ALint value2, ALint value3)} */
-    @NativeType("ALvoid")
-    public static void alListener3iDirect(@NativeType("ALCcontext *") long context, @NativeType("ALenum") int paramName, @NativeType("ALint") int value1, @NativeType("ALint") int value2, @NativeType("ALint") int value3) {
-        long __functionAddress = AL.getICD().alListener3iDirect;
-        if (CHECKS) {
-            check(__functionAddress);
-            check(context);
-        }
-        invokePV(context, paramName, value1, value2, value3, __functionAddress);
+    public static @NativeType("ALvoid") void alListener3iDirect(@NativeType("ALCcontext *") long context, @NativeType("ALenum") int paramName, @NativeType("ALint") int value1, @NativeType("ALint") int value2, @NativeType("ALint") int value3) {
+        var __functionAddress = AL.getICD().alListener3iDirect;
+        $.Listener3iDirect(__functionAddress, context, paramName, value1, value2, value3);
     }
 
     // --- [ alGetListener3i ] ---
 
     /** {@code ALvoid alGetListener3i(ALenum param, ALint * value1, ALint * value2, ALint * value3)} */
     public static void nalGetListener3i(int param, long value1, long value2, long value3) {
-        long __functionAddress = AL.getICD().alGetListener3i;
-        if (CHECKS) {
-            check(__functionAddress);
-        }
-        invokePPPV(param, value1, value2, value3, __functionAddress);
+        var __functionAddress = AL.getICD().alGetListener3i;
+        $.GetListener3i(__functionAddress, param, value1, value2, value3);
     }
 
     /** {@code ALvoid alGetListener3i(ALenum param, ALint * value1, ALint * value2, ALint * value3)} */
-    @NativeType("ALvoid")
-    public static void alGetListener3i(@NativeType("ALenum") int param, @NativeType("ALint *") IntBuffer value1, @NativeType("ALint *") IntBuffer value2, @NativeType("ALint *") IntBuffer value3) {
+    public static @NativeType("ALvoid") void alGetListener3i(@NativeType("ALenum") int param, @NativeType("ALint *") IntBuffer value1, @NativeType("ALint *") IntBuffer value2, @NativeType("ALint *") IntBuffer value3) {
         if (CHECKS) {
             check(value1, 1);
             check(value2, 1);
@@ -84,17 +116,12 @@ public class AL11 extends AL10 {
 
     /** {@code ALvoid alGetListener3iDirect(ALCcontext * context, ALenum param, ALint * value1, ALint * value2, ALint * value3)} */
     public static void nalGetListener3iDirect(long context, int param, long value1, long value2, long value3) {
-        long __functionAddress = AL.getICD().alGetListener3iDirect;
-        if (CHECKS) {
-            check(__functionAddress);
-            check(context);
-        }
-        invokePPPPV(context, param, value1, value2, value3, __functionAddress);
+        var __functionAddress = AL.getICD().alGetListener3iDirect;
+        $.GetListener3iDirect(__functionAddress, context, param, value1, value2, value3);
     }
 
     /** {@code ALvoid alGetListener3iDirect(ALCcontext * context, ALenum param, ALint * value1, ALint * value2, ALint * value3)} */
-    @NativeType("ALvoid")
-    public static void alGetListener3iDirect(@NativeType("ALCcontext *") long context, @NativeType("ALenum") int param, @NativeType("ALint *") IntBuffer value1, @NativeType("ALint *") IntBuffer value2, @NativeType("ALint *") IntBuffer value3) {
+    public static @NativeType("ALvoid") void alGetListener3iDirect(@NativeType("ALCcontext *") long context, @NativeType("ALenum") int param, @NativeType("ALint *") IntBuffer value1, @NativeType("ALint *") IntBuffer value2, @NativeType("ALint *") IntBuffer value3) {
         if (CHECKS) {
             check(value1, 1);
             check(value2, 1);
@@ -107,16 +134,12 @@ public class AL11 extends AL10 {
 
     /** {@code ALvoid alGetListeneriv(ALenum param, ALint * values)} */
     public static void nalGetListeneriv(int param, long values) {
-        long __functionAddress = AL.getICD().alGetListeneriv;
-        if (CHECKS) {
-            check(__functionAddress);
-        }
-        invokePV(param, values, __functionAddress);
+        var __functionAddress = AL.getICD().alGetListeneriv;
+        $.GetListeneriv(__functionAddress, param, values);
     }
 
     /** {@code ALvoid alGetListeneriv(ALenum param, ALint * values)} */
-    @NativeType("ALvoid")
-    public static void alGetListeneriv(@NativeType("ALenum") int param, @NativeType("ALint *") IntBuffer values) {
+    public static @NativeType("ALvoid") void alGetListeneriv(@NativeType("ALenum") int param, @NativeType("ALint *") IntBuffer values) {
         if (CHECKS) {
             check(values, 1);
         }
@@ -127,17 +150,12 @@ public class AL11 extends AL10 {
 
     /** {@code ALvoid alGetListenerivDirect(ALCcontext * context, ALenum param, ALint * values)} */
     public static void nalGetListenerivDirect(long context, int param, long values) {
-        long __functionAddress = AL.getICD().alGetListenerivDirect;
-        if (CHECKS) {
-            check(__functionAddress);
-            check(context);
-        }
-        invokePPV(context, param, values, __functionAddress);
+        var __functionAddress = AL.getICD().alGetListenerivDirect;
+        $.GetListenerivDirect(__functionAddress, context, param, values);
     }
 
     /** {@code ALvoid alGetListenerivDirect(ALCcontext * context, ALenum param, ALint * values)} */
-    @NativeType("ALvoid")
-    public static void alGetListenerivDirect(@NativeType("ALCcontext *") long context, @NativeType("ALenum") int param, @NativeType("ALint *") IntBuffer values) {
+    public static @NativeType("ALvoid") void alGetListenerivDirect(@NativeType("ALCcontext *") long context, @NativeType("ALenum") int param, @NativeType("ALint *") IntBuffer values) {
         if (CHECKS) {
             check(values, 1);
         }
@@ -147,42 +165,29 @@ public class AL11 extends AL10 {
     // --- [ alSource3i ] ---
 
     /** {@code ALvoid alSource3i(ALuint source, ALenum paramName, ALint value1, ALint value2, ALint value3)} */
-    @NativeType("ALvoid")
-    public static void alSource3i(@NativeType("ALuint") int source, @NativeType("ALenum") int paramName, @NativeType("ALint") int value1, @NativeType("ALint") int value2, @NativeType("ALint") int value3) {
-        long __functionAddress = AL.getICD().alSource3i;
-        if (CHECKS) {
-            check(__functionAddress);
-        }
-        invokeV(source, paramName, value1, value2, value3, __functionAddress);
+    public static @NativeType("ALvoid") void alSource3i(@NativeType("ALuint") int source, @NativeType("ALenum") int paramName, @NativeType("ALint") int value1, @NativeType("ALint") int value2, @NativeType("ALint") int value3) {
+        var __functionAddress = AL.getICD().alSource3i;
+        $.Source3i(__functionAddress, source, paramName, value1, value2, value3);
     }
 
     // --- [ alSource3iDirect ] ---
 
     /** {@code ALvoid alSource3iDirect(ALCcontext * context, ALuint source, ALenum paramName, ALint value1, ALint value2, ALint value3)} */
-    @NativeType("ALvoid")
-    public static void alSource3iDirect(@NativeType("ALCcontext *") long context, @NativeType("ALuint") int source, @NativeType("ALenum") int paramName, @NativeType("ALint") int value1, @NativeType("ALint") int value2, @NativeType("ALint") int value3) {
-        long __functionAddress = AL.getICD().alSource3iDirect;
-        if (CHECKS) {
-            check(__functionAddress);
-            check(context);
-        }
-        invokePV(context, source, paramName, value1, value2, value3, __functionAddress);
+    public static @NativeType("ALvoid") void alSource3iDirect(@NativeType("ALCcontext *") long context, @NativeType("ALuint") int source, @NativeType("ALenum") int paramName, @NativeType("ALint") int value1, @NativeType("ALint") int value2, @NativeType("ALint") int value3) {
+        var __functionAddress = AL.getICD().alSource3iDirect;
+        $.Source3iDirect(__functionAddress, context, source, paramName, value1, value2, value3);
     }
 
     // --- [ alGetSource3i ] ---
 
     /** {@code ALvoid alGetSource3i(ALuint source, ALenum param, ALint * value1, ALint * value2, ALint * value3)} */
     public static void nalGetSource3i(int source, int param, long value1, long value2, long value3) {
-        long __functionAddress = AL.getICD().alGetSource3i;
-        if (CHECKS) {
-            check(__functionAddress);
-        }
-        invokePPPV(source, param, value1, value2, value3, __functionAddress);
+        var __functionAddress = AL.getICD().alGetSource3i;
+        $.GetSource3i(__functionAddress, source, param, value1, value2, value3);
     }
 
     /** {@code ALvoid alGetSource3i(ALuint source, ALenum param, ALint * value1, ALint * value2, ALint * value3)} */
-    @NativeType("ALvoid")
-    public static void alGetSource3i(@NativeType("ALuint") int source, @NativeType("ALenum") int param, @NativeType("ALint *") IntBuffer value1, @NativeType("ALint *") IntBuffer value2, @NativeType("ALint *") IntBuffer value3) {
+    public static @NativeType("ALvoid") void alGetSource3i(@NativeType("ALuint") int source, @NativeType("ALenum") int param, @NativeType("ALint *") IntBuffer value1, @NativeType("ALint *") IntBuffer value2, @NativeType("ALint *") IntBuffer value3) {
         if (CHECKS) {
             check(value1, 1);
             check(value2, 1);
@@ -195,17 +200,12 @@ public class AL11 extends AL10 {
 
     /** {@code ALvoid alGetSource3iDirect(ALCcontext * context, ALuint source, ALenum param, ALint * value1, ALint * value2, ALint * value3)} */
     public static void nalGetSource3iDirect(long context, int source, int param, long value1, long value2, long value3) {
-        long __functionAddress = AL.getICD().alGetSource3iDirect;
-        if (CHECKS) {
-            check(__functionAddress);
-            check(context);
-        }
-        invokePPPPV(context, source, param, value1, value2, value3, __functionAddress);
+        var __functionAddress = AL.getICD().alGetSource3iDirect;
+        $.GetSource3iDirect(__functionAddress, context, source, param, value1, value2, value3);
     }
 
     /** {@code ALvoid alGetSource3iDirect(ALCcontext * context, ALuint source, ALenum param, ALint * value1, ALint * value2, ALint * value3)} */
-    @NativeType("ALvoid")
-    public static void alGetSource3iDirect(@NativeType("ALCcontext *") long context, @NativeType("ALuint") int source, @NativeType("ALenum") int param, @NativeType("ALint *") IntBuffer value1, @NativeType("ALint *") IntBuffer value2, @NativeType("ALint *") IntBuffer value3) {
+    public static @NativeType("ALvoid") void alGetSource3iDirect(@NativeType("ALCcontext *") long context, @NativeType("ALuint") int source, @NativeType("ALenum") int param, @NativeType("ALint *") IntBuffer value1, @NativeType("ALint *") IntBuffer value2, @NativeType("ALint *") IntBuffer value3) {
         if (CHECKS) {
             check(value1, 1);
             check(value2, 1);
@@ -218,16 +218,12 @@ public class AL11 extends AL10 {
 
     /** {@code ALvoid alListeneriv(ALenum listener, ALint const * value)} */
     public static void nalListeneriv(int listener, long value) {
-        long __functionAddress = AL.getICD().alListeneriv;
-        if (CHECKS) {
-            check(__functionAddress);
-        }
-        invokePV(listener, value, __functionAddress);
+        var __functionAddress = AL.getICD().alListeneriv;
+        $.Listeneriv(__functionAddress, listener, value);
     }
 
     /** {@code ALvoid alListeneriv(ALenum listener, ALint const * value)} */
-    @NativeType("ALvoid")
-    public static void alListeneriv(@NativeType("ALenum") int listener, @NativeType("ALint const *") IntBuffer value) {
+    public static @NativeType("ALvoid") void alListeneriv(@NativeType("ALenum") int listener, @NativeType("ALint const *") IntBuffer value) {
         if (CHECKS) {
             check(value, 1);
         }
@@ -238,17 +234,12 @@ public class AL11 extends AL10 {
 
     /** {@code ALvoid alListenerivDirect(ALCcontext * context, ALenum listener, ALint const * value)} */
     public static void nalListenerivDirect(long context, int listener, long value) {
-        long __functionAddress = AL.getICD().alListenerivDirect;
-        if (CHECKS) {
-            check(__functionAddress);
-            check(context);
-        }
-        invokePPV(context, listener, value, __functionAddress);
+        var __functionAddress = AL.getICD().alListenerivDirect;
+        $.ListenerivDirect(__functionAddress, context, listener, value);
     }
 
     /** {@code ALvoid alListenerivDirect(ALCcontext * context, ALenum listener, ALint const * value)} */
-    @NativeType("ALvoid")
-    public static void alListenerivDirect(@NativeType("ALCcontext *") long context, @NativeType("ALenum") int listener, @NativeType("ALint const *") IntBuffer value) {
+    public static @NativeType("ALvoid") void alListenerivDirect(@NativeType("ALCcontext *") long context, @NativeType("ALenum") int listener, @NativeType("ALint const *") IntBuffer value) {
         if (CHECKS) {
             check(value, 1);
         }
@@ -259,16 +250,12 @@ public class AL11 extends AL10 {
 
     /** {@code ALvoid alSourceiv(ALuint source, ALenum paramName, ALint const * value)} */
     public static void nalSourceiv(int source, int paramName, long value) {
-        long __functionAddress = AL.getICD().alSourceiv;
-        if (CHECKS) {
-            check(__functionAddress);
-        }
-        invokePV(source, paramName, value, __functionAddress);
+        var __functionAddress = AL.getICD().alSourceiv;
+        $.Sourceiv(__functionAddress, source, paramName, value);
     }
 
     /** {@code ALvoid alSourceiv(ALuint source, ALenum paramName, ALint const * value)} */
-    @NativeType("ALvoid")
-    public static void alSourceiv(@NativeType("ALuint") int source, @NativeType("ALenum") int paramName, @NativeType("ALint const *") IntBuffer value) {
+    public static @NativeType("ALvoid") void alSourceiv(@NativeType("ALuint") int source, @NativeType("ALenum") int paramName, @NativeType("ALint const *") IntBuffer value) {
         if (CHECKS) {
             check(value, 1);
         }
@@ -279,17 +266,12 @@ public class AL11 extends AL10 {
 
     /** {@code ALvoid alSourceivDirect(ALCcontext * context, ALuint source, ALenum paramName, ALint const * value)} */
     public static void nalSourceivDirect(long context, int source, int paramName, long value) {
-        long __functionAddress = AL.getICD().alSourceivDirect;
-        if (CHECKS) {
-            check(__functionAddress);
-            check(context);
-        }
-        invokePPV(context, source, paramName, value, __functionAddress);
+        var __functionAddress = AL.getICD().alSourceivDirect;
+        $.SourceivDirect(__functionAddress, context, source, paramName, value);
     }
 
     /** {@code ALvoid alSourceivDirect(ALCcontext * context, ALuint source, ALenum paramName, ALint const * value)} */
-    @NativeType("ALvoid")
-    public static void alSourceivDirect(@NativeType("ALCcontext *") long context, @NativeType("ALuint") int source, @NativeType("ALenum") int paramName, @NativeType("ALint const *") IntBuffer value) {
+    public static @NativeType("ALvoid") void alSourceivDirect(@NativeType("ALCcontext *") long context, @NativeType("ALuint") int source, @NativeType("ALenum") int paramName, @NativeType("ALint const *") IntBuffer value) {
         if (CHECKS) {
             check(value, 1);
         }
@@ -299,67 +281,45 @@ public class AL11 extends AL10 {
     // --- [ alBufferf ] ---
 
     /** {@code ALvoid alBufferf(ALuint buffer, ALenum paramName, ALfloat value)} */
-    @NativeType("ALvoid")
-    public static void alBufferf(@NativeType("ALuint") int buffer, @NativeType("ALenum") int paramName, @NativeType("ALfloat") float value) {
-        long __functionAddress = AL.getICD().alBufferf;
-        if (CHECKS) {
-            check(__functionAddress);
-        }
-        invokeV(buffer, paramName, value, __functionAddress);
+    public static @NativeType("ALvoid") void alBufferf(@NativeType("ALuint") int buffer, @NativeType("ALenum") int paramName, @NativeType("ALfloat") float value) {
+        var __functionAddress = AL.getICD().alBufferf;
+        $.Bufferf(__functionAddress, buffer, paramName, value);
     }
 
     // --- [ alBufferfDirect ] ---
 
     /** {@code ALvoid alBufferfDirect(ALCcontext * context, ALuint buffer, ALenum paramName, ALfloat value)} */
-    @NativeType("ALvoid")
-    public static void alBufferfDirect(@NativeType("ALCcontext *") long context, @NativeType("ALuint") int buffer, @NativeType("ALenum") int paramName, @NativeType("ALfloat") float value) {
-        long __functionAddress = AL.getICD().alBufferfDirect;
-        if (CHECKS) {
-            check(__functionAddress);
-            check(context);
-        }
-        invokePV(context, buffer, paramName, value, __functionAddress);
+    public static @NativeType("ALvoid") void alBufferfDirect(@NativeType("ALCcontext *") long context, @NativeType("ALuint") int buffer, @NativeType("ALenum") int paramName, @NativeType("ALfloat") float value) {
+        var __functionAddress = AL.getICD().alBufferfDirect;
+        $.BufferfDirect(__functionAddress, context, buffer, paramName, value);
     }
 
     // --- [ alBuffer3f ] ---
 
     /** {@code ALvoid alBuffer3f(ALuint buffer, ALenum paramName, ALfloat value1, ALfloat value2, ALfloat value3)} */
-    @NativeType("ALvoid")
-    public static void alBuffer3f(@NativeType("ALuint") int buffer, @NativeType("ALenum") int paramName, @NativeType("ALfloat") float value1, @NativeType("ALfloat") float value2, @NativeType("ALfloat") float value3) {
-        long __functionAddress = AL.getICD().alBuffer3f;
-        if (CHECKS) {
-            check(__functionAddress);
-        }
-        invokeV(buffer, paramName, value1, value2, value3, __functionAddress);
+    public static @NativeType("ALvoid") void alBuffer3f(@NativeType("ALuint") int buffer, @NativeType("ALenum") int paramName, @NativeType("ALfloat") float value1, @NativeType("ALfloat") float value2, @NativeType("ALfloat") float value3) {
+        var __functionAddress = AL.getICD().alBuffer3f;
+        $.Buffer3f(__functionAddress, buffer, paramName, value1, value2, value3);
     }
 
     // --- [ alBuffer3fDirect ] ---
 
     /** {@code ALvoid alBuffer3fDirect(ALCcontext * context, ALuint buffer, ALenum paramName, ALfloat value1, ALfloat value2, ALfloat value3)} */
-    @NativeType("ALvoid")
-    public static void alBuffer3fDirect(@NativeType("ALCcontext *") long context, @NativeType("ALuint") int buffer, @NativeType("ALenum") int paramName, @NativeType("ALfloat") float value1, @NativeType("ALfloat") float value2, @NativeType("ALfloat") float value3) {
-        long __functionAddress = AL.getICD().alBuffer3fDirect;
-        if (CHECKS) {
-            check(__functionAddress);
-            check(context);
-        }
-        invokePV(context, buffer, paramName, value1, value2, value3, __functionAddress);
+    public static @NativeType("ALvoid") void alBuffer3fDirect(@NativeType("ALCcontext *") long context, @NativeType("ALuint") int buffer, @NativeType("ALenum") int paramName, @NativeType("ALfloat") float value1, @NativeType("ALfloat") float value2, @NativeType("ALfloat") float value3) {
+        var __functionAddress = AL.getICD().alBuffer3fDirect;
+        $.Buffer3fDirect(__functionAddress, context, buffer, paramName, value1, value2, value3);
     }
 
     // --- [ alBufferfv ] ---
 
     /** {@code ALvoid alBufferfv(ALuint buffer, ALenum paramName, ALfloat const * value)} */
     public static void nalBufferfv(int buffer, int paramName, long value) {
-        long __functionAddress = AL.getICD().alBufferfv;
-        if (CHECKS) {
-            check(__functionAddress);
-        }
-        invokePV(buffer, paramName, value, __functionAddress);
+        var __functionAddress = AL.getICD().alBufferfv;
+        $.Bufferfv(__functionAddress, buffer, paramName, value);
     }
 
     /** {@code ALvoid alBufferfv(ALuint buffer, ALenum paramName, ALfloat const * value)} */
-    @NativeType("ALvoid")
-    public static void alBufferfv(@NativeType("ALuint") int buffer, @NativeType("ALenum") int paramName, @NativeType("ALfloat const *") FloatBuffer value) {
+    public static @NativeType("ALvoid") void alBufferfv(@NativeType("ALuint") int buffer, @NativeType("ALenum") int paramName, @NativeType("ALfloat const *") FloatBuffer value) {
         if (CHECKS) {
             check(value, 1);
         }
@@ -370,17 +330,12 @@ public class AL11 extends AL10 {
 
     /** {@code ALvoid alBufferfvDirect(ALCcontext * context, ALuint buffer, ALenum paramName, ALfloat const * value)} */
     public static void nalBufferfvDirect(long context, int buffer, int paramName, long value) {
-        long __functionAddress = AL.getICD().alBufferfvDirect;
-        if (CHECKS) {
-            check(__functionAddress);
-            check(context);
-        }
-        invokePPV(context, buffer, paramName, value, __functionAddress);
+        var __functionAddress = AL.getICD().alBufferfvDirect;
+        $.BufferfvDirect(__functionAddress, context, buffer, paramName, value);
     }
 
     /** {@code ALvoid alBufferfvDirect(ALCcontext * context, ALuint buffer, ALenum paramName, ALfloat const * value)} */
-    @NativeType("ALvoid")
-    public static void alBufferfvDirect(@NativeType("ALCcontext *") long context, @NativeType("ALuint") int buffer, @NativeType("ALenum") int paramName, @NativeType("ALfloat const *") FloatBuffer value) {
+    public static @NativeType("ALvoid") void alBufferfvDirect(@NativeType("ALCcontext *") long context, @NativeType("ALuint") int buffer, @NativeType("ALenum") int paramName, @NativeType("ALfloat const *") FloatBuffer value) {
         if (CHECKS) {
             check(value, 1);
         }
@@ -390,67 +345,45 @@ public class AL11 extends AL10 {
     // --- [ alBufferi ] ---
 
     /** {@code ALvoid alBufferi(ALuint buffer, ALenum paramName, ALint value)} */
-    @NativeType("ALvoid")
-    public static void alBufferi(@NativeType("ALuint") int buffer, @NativeType("ALenum") int paramName, @NativeType("ALint") int value) {
-        long __functionAddress = AL.getICD().alBufferi;
-        if (CHECKS) {
-            check(__functionAddress);
-        }
-        invokeV(buffer, paramName, value, __functionAddress);
+    public static @NativeType("ALvoid") void alBufferi(@NativeType("ALuint") int buffer, @NativeType("ALenum") int paramName, @NativeType("ALint") int value) {
+        var __functionAddress = AL.getICD().alBufferi;
+        $.Bufferi(__functionAddress, buffer, paramName, value);
     }
 
     // --- [ alBufferiDirect ] ---
 
     /** {@code ALvoid alBufferiDirect(ALCcontext * context, ALuint buffer, ALenum paramName, ALint value)} */
-    @NativeType("ALvoid")
-    public static void alBufferiDirect(@NativeType("ALCcontext *") long context, @NativeType("ALuint") int buffer, @NativeType("ALenum") int paramName, @NativeType("ALint") int value) {
-        long __functionAddress = AL.getICD().alBufferiDirect;
-        if (CHECKS) {
-            check(__functionAddress);
-            check(context);
-        }
-        invokePV(context, buffer, paramName, value, __functionAddress);
+    public static @NativeType("ALvoid") void alBufferiDirect(@NativeType("ALCcontext *") long context, @NativeType("ALuint") int buffer, @NativeType("ALenum") int paramName, @NativeType("ALint") int value) {
+        var __functionAddress = AL.getICD().alBufferiDirect;
+        $.BufferiDirect(__functionAddress, context, buffer, paramName, value);
     }
 
     // --- [ alBuffer3i ] ---
 
     /** {@code ALvoid alBuffer3i(ALuint buffer, ALenum paramName, ALint value1, ALint value2, ALint value3)} */
-    @NativeType("ALvoid")
-    public static void alBuffer3i(@NativeType("ALuint") int buffer, @NativeType("ALenum") int paramName, @NativeType("ALint") int value1, @NativeType("ALint") int value2, @NativeType("ALint") int value3) {
-        long __functionAddress = AL.getICD().alBuffer3i;
-        if (CHECKS) {
-            check(__functionAddress);
-        }
-        invokeV(buffer, paramName, value1, value2, value3, __functionAddress);
+    public static @NativeType("ALvoid") void alBuffer3i(@NativeType("ALuint") int buffer, @NativeType("ALenum") int paramName, @NativeType("ALint") int value1, @NativeType("ALint") int value2, @NativeType("ALint") int value3) {
+        var __functionAddress = AL.getICD().alBuffer3i;
+        $.Buffer3i(__functionAddress, buffer, paramName, value1, value2, value3);
     }
 
     // --- [ alBuffer3iDirect ] ---
 
     /** {@code ALvoid alBuffer3iDirect(ALCcontext * context, ALuint buffer, ALenum paramName, ALint value1, ALint value2, ALint value3)} */
-    @NativeType("ALvoid")
-    public static void alBuffer3iDirect(@NativeType("ALCcontext *") long context, @NativeType("ALuint") int buffer, @NativeType("ALenum") int paramName, @NativeType("ALint") int value1, @NativeType("ALint") int value2, @NativeType("ALint") int value3) {
-        long __functionAddress = AL.getICD().alBuffer3iDirect;
-        if (CHECKS) {
-            check(__functionAddress);
-            check(context);
-        }
-        invokePV(context, buffer, paramName, value1, value2, value3, __functionAddress);
+    public static @NativeType("ALvoid") void alBuffer3iDirect(@NativeType("ALCcontext *") long context, @NativeType("ALuint") int buffer, @NativeType("ALenum") int paramName, @NativeType("ALint") int value1, @NativeType("ALint") int value2, @NativeType("ALint") int value3) {
+        var __functionAddress = AL.getICD().alBuffer3iDirect;
+        $.Buffer3iDirect(__functionAddress, context, buffer, paramName, value1, value2, value3);
     }
 
     // --- [ alBufferiv ] ---
 
     /** {@code ALvoid alBufferiv(ALuint buffer, ALenum paramName, ALint const * value)} */
     public static void nalBufferiv(int buffer, int paramName, long value) {
-        long __functionAddress = AL.getICD().alBufferiv;
-        if (CHECKS) {
-            check(__functionAddress);
-        }
-        invokePV(buffer, paramName, value, __functionAddress);
+        var __functionAddress = AL.getICD().alBufferiv;
+        $.Bufferiv(__functionAddress, buffer, paramName, value);
     }
 
     /** {@code ALvoid alBufferiv(ALuint buffer, ALenum paramName, ALint const * value)} */
-    @NativeType("ALvoid")
-    public static void alBufferiv(@NativeType("ALuint") int buffer, @NativeType("ALenum") int paramName, @NativeType("ALint const *") IntBuffer value) {
+    public static @NativeType("ALvoid") void alBufferiv(@NativeType("ALuint") int buffer, @NativeType("ALenum") int paramName, @NativeType("ALint const *") IntBuffer value) {
         if (CHECKS) {
             check(value, 1);
         }
@@ -461,17 +394,12 @@ public class AL11 extends AL10 {
 
     /** {@code ALvoid alBufferivDirect(ALCcontext * context, ALuint buffer, ALenum paramName, ALint const * value)} */
     public static void nalBufferivDirect(long context, int buffer, int paramName, long value) {
-        long __functionAddress = AL.getICD().alBufferivDirect;
-        if (CHECKS) {
-            check(__functionAddress);
-            check(context);
-        }
-        invokePPV(context, buffer, paramName, value, __functionAddress);
+        var __functionAddress = AL.getICD().alBufferivDirect;
+        $.BufferivDirect(__functionAddress, context, buffer, paramName, value);
     }
 
     /** {@code ALvoid alBufferivDirect(ALCcontext * context, ALuint buffer, ALenum paramName, ALint const * value)} */
-    @NativeType("ALvoid")
-    public static void alBufferivDirect(@NativeType("ALCcontext *") long context, @NativeType("ALuint") int buffer, @NativeType("ALenum") int paramName, @NativeType("ALint const *") IntBuffer value) {
+    public static @NativeType("ALvoid") void alBufferivDirect(@NativeType("ALCcontext *") long context, @NativeType("ALuint") int buffer, @NativeType("ALenum") int paramName, @NativeType("ALint const *") IntBuffer value) {
         if (CHECKS) {
             check(value, 1);
         }
@@ -482,16 +410,12 @@ public class AL11 extends AL10 {
 
     /** {@code ALvoid alGetBuffer3i(ALuint buffer, ALenum param, ALint * value1, ALint * value2, ALint * value3)} */
     public static void nalGetBuffer3i(int buffer, int param, long value1, long value2, long value3) {
-        long __functionAddress = AL.getICD().alGetBuffer3i;
-        if (CHECKS) {
-            check(__functionAddress);
-        }
-        invokePPPV(buffer, param, value1, value2, value3, __functionAddress);
+        var __functionAddress = AL.getICD().alGetBuffer3i;
+        $.GetBuffer3i(__functionAddress, buffer, param, value1, value2, value3);
     }
 
     /** {@code ALvoid alGetBuffer3i(ALuint buffer, ALenum param, ALint * value1, ALint * value2, ALint * value3)} */
-    @NativeType("ALvoid")
-    public static void alGetBuffer3i(@NativeType("ALuint") int buffer, @NativeType("ALenum") int param, @NativeType("ALint *") IntBuffer value1, @NativeType("ALint *") IntBuffer value2, @NativeType("ALint *") IntBuffer value3) {
+    public static @NativeType("ALvoid") void alGetBuffer3i(@NativeType("ALuint") int buffer, @NativeType("ALenum") int param, @NativeType("ALint *") IntBuffer value1, @NativeType("ALint *") IntBuffer value2, @NativeType("ALint *") IntBuffer value3) {
         if (CHECKS) {
             check(value1, 1);
             check(value2, 1);
@@ -504,17 +428,12 @@ public class AL11 extends AL10 {
 
     /** {@code ALvoid alGetBuffer3iDirect(ALCcontext * context, ALuint buffer, ALenum param, ALint * value1, ALint * value2, ALint * value3)} */
     public static void nalGetBuffer3iDirect(long context, int buffer, int param, long value1, long value2, long value3) {
-        long __functionAddress = AL.getICD().alGetBuffer3iDirect;
-        if (CHECKS) {
-            check(__functionAddress);
-            check(context);
-        }
-        invokePPPPV(context, buffer, param, value1, value2, value3, __functionAddress);
+        var __functionAddress = AL.getICD().alGetBuffer3iDirect;
+        $.GetBuffer3iDirect(__functionAddress, context, buffer, param, value1, value2, value3);
     }
 
     /** {@code ALvoid alGetBuffer3iDirect(ALCcontext * context, ALuint buffer, ALenum param, ALint * value1, ALint * value2, ALint * value3)} */
-    @NativeType("ALvoid")
-    public static void alGetBuffer3iDirect(@NativeType("ALCcontext *") long context, @NativeType("ALuint") int buffer, @NativeType("ALenum") int param, @NativeType("ALint *") IntBuffer value1, @NativeType("ALint *") IntBuffer value2, @NativeType("ALint *") IntBuffer value3) {
+    public static @NativeType("ALvoid") void alGetBuffer3iDirect(@NativeType("ALCcontext *") long context, @NativeType("ALuint") int buffer, @NativeType("ALenum") int param, @NativeType("ALint *") IntBuffer value1, @NativeType("ALint *") IntBuffer value2, @NativeType("ALint *") IntBuffer value3) {
         if (CHECKS) {
             check(value1, 1);
             check(value2, 1);
@@ -527,16 +446,12 @@ public class AL11 extends AL10 {
 
     /** {@code ALvoid alGetBufferiv(ALuint buffer, ALenum param, ALint * values)} */
     public static void nalGetBufferiv(int buffer, int param, long values) {
-        long __functionAddress = AL.getICD().alGetBufferiv;
-        if (CHECKS) {
-            check(__functionAddress);
-        }
-        invokePV(buffer, param, values, __functionAddress);
+        var __functionAddress = AL.getICD().alGetBufferiv;
+        $.GetBufferiv(__functionAddress, buffer, param, values);
     }
 
     /** {@code ALvoid alGetBufferiv(ALuint buffer, ALenum param, ALint * values)} */
-    @NativeType("ALvoid")
-    public static void alGetBufferiv(@NativeType("ALuint") int buffer, @NativeType("ALenum") int param, @NativeType("ALint *") IntBuffer values) {
+    public static @NativeType("ALvoid") void alGetBufferiv(@NativeType("ALuint") int buffer, @NativeType("ALenum") int param, @NativeType("ALint *") IntBuffer values) {
         if (CHECKS) {
             check(values, 1);
         }
@@ -547,17 +462,12 @@ public class AL11 extends AL10 {
 
     /** {@code ALvoid alGetBufferivDirect(ALCcontext * context, ALuint buffer, ALenum param, ALint * values)} */
     public static void nalGetBufferivDirect(long context, int buffer, int param, long values) {
-        long __functionAddress = AL.getICD().alGetBufferivDirect;
-        if (CHECKS) {
-            check(__functionAddress);
-            check(context);
-        }
-        invokePPV(context, buffer, param, values, __functionAddress);
+        var __functionAddress = AL.getICD().alGetBufferivDirect;
+        $.GetBufferivDirect(__functionAddress, context, buffer, param, values);
     }
 
     /** {@code ALvoid alGetBufferivDirect(ALCcontext * context, ALuint buffer, ALenum param, ALint * values)} */
-    @NativeType("ALvoid")
-    public static void alGetBufferivDirect(@NativeType("ALCcontext *") long context, @NativeType("ALuint") int buffer, @NativeType("ALenum") int param, @NativeType("ALint *") IntBuffer values) {
+    public static @NativeType("ALvoid") void alGetBufferivDirect(@NativeType("ALCcontext *") long context, @NativeType("ALuint") int buffer, @NativeType("ALenum") int param, @NativeType("ALint *") IntBuffer values) {
         if (CHECKS) {
             check(values, 1);
         }
@@ -568,16 +478,12 @@ public class AL11 extends AL10 {
 
     /** {@code ALvoid alGetBuffer3f(ALuint buffer, ALenum param, ALfloat * value1, ALfloat * value2, ALfloat * value3)} */
     public static void nalGetBuffer3f(int buffer, int param, long value1, long value2, long value3) {
-        long __functionAddress = AL.getICD().alGetBuffer3f;
-        if (CHECKS) {
-            check(__functionAddress);
-        }
-        invokePPPV(buffer, param, value1, value2, value3, __functionAddress);
+        var __functionAddress = AL.getICD().alGetBuffer3f;
+        $.GetBuffer3f(__functionAddress, buffer, param, value1, value2, value3);
     }
 
     /** {@code ALvoid alGetBuffer3f(ALuint buffer, ALenum param, ALfloat * value1, ALfloat * value2, ALfloat * value3)} */
-    @NativeType("ALvoid")
-    public static void alGetBuffer3f(@NativeType("ALuint") int buffer, @NativeType("ALenum") int param, @NativeType("ALfloat *") FloatBuffer value1, @NativeType("ALfloat *") FloatBuffer value2, @NativeType("ALfloat *") FloatBuffer value3) {
+    public static @NativeType("ALvoid") void alGetBuffer3f(@NativeType("ALuint") int buffer, @NativeType("ALenum") int param, @NativeType("ALfloat *") FloatBuffer value1, @NativeType("ALfloat *") FloatBuffer value2, @NativeType("ALfloat *") FloatBuffer value3) {
         if (CHECKS) {
             check(value1, 1);
             check(value2, 1);
@@ -590,17 +496,12 @@ public class AL11 extends AL10 {
 
     /** {@code ALvoid alGetBuffer3fDirect(ALCcontext * context, ALuint buffer, ALenum param, ALfloat * value1, ALfloat * value2, ALfloat * value3)} */
     public static void nalGetBuffer3fDirect(long context, int buffer, int param, long value1, long value2, long value3) {
-        long __functionAddress = AL.getICD().alGetBuffer3fDirect;
-        if (CHECKS) {
-            check(__functionAddress);
-            check(context);
-        }
-        invokePPPPV(context, buffer, param, value1, value2, value3, __functionAddress);
+        var __functionAddress = AL.getICD().alGetBuffer3fDirect;
+        $.GetBuffer3fDirect(__functionAddress, context, buffer, param, value1, value2, value3);
     }
 
     /** {@code ALvoid alGetBuffer3fDirect(ALCcontext * context, ALuint buffer, ALenum param, ALfloat * value1, ALfloat * value2, ALfloat * value3)} */
-    @NativeType("ALvoid")
-    public static void alGetBuffer3fDirect(@NativeType("ALCcontext *") long context, @NativeType("ALuint") int buffer, @NativeType("ALenum") int param, @NativeType("ALfloat *") FloatBuffer value1, @NativeType("ALfloat *") FloatBuffer value2, @NativeType("ALfloat *") FloatBuffer value3) {
+    public static @NativeType("ALvoid") void alGetBuffer3fDirect(@NativeType("ALCcontext *") long context, @NativeType("ALuint") int buffer, @NativeType("ALenum") int param, @NativeType("ALfloat *") FloatBuffer value1, @NativeType("ALfloat *") FloatBuffer value2, @NativeType("ALfloat *") FloatBuffer value3) {
         if (CHECKS) {
             check(value1, 1);
             check(value2, 1);
@@ -613,16 +514,12 @@ public class AL11 extends AL10 {
 
     /** {@code ALvoid alGetBufferfv(ALuint buffer, ALenum param, ALfloat * values)} */
     public static void nalGetBufferfv(int buffer, int param, long values) {
-        long __functionAddress = AL.getICD().alGetBufferfv;
-        if (CHECKS) {
-            check(__functionAddress);
-        }
-        invokePV(buffer, param, values, __functionAddress);
+        var __functionAddress = AL.getICD().alGetBufferfv;
+        $.GetBufferfv(__functionAddress, buffer, param, values);
     }
 
     /** {@code ALvoid alGetBufferfv(ALuint buffer, ALenum param, ALfloat * values)} */
-    @NativeType("ALvoid")
-    public static void alGetBufferfv(@NativeType("ALuint") int buffer, @NativeType("ALenum") int param, @NativeType("ALfloat *") FloatBuffer values) {
+    public static @NativeType("ALvoid") void alGetBufferfv(@NativeType("ALuint") int buffer, @NativeType("ALenum") int param, @NativeType("ALfloat *") FloatBuffer values) {
         if (CHECKS) {
             check(values, 1);
         }
@@ -633,17 +530,12 @@ public class AL11 extends AL10 {
 
     /** {@code ALvoid alGetBufferfvDirect(ALCcontext * context, ALuint buffer, ALenum param, ALfloat * values)} */
     public static void nalGetBufferfvDirect(long context, int buffer, int param, long values) {
-        long __functionAddress = AL.getICD().alGetBufferfvDirect;
-        if (CHECKS) {
-            check(__functionAddress);
-            check(context);
-        }
-        invokePPV(context, buffer, param, values, __functionAddress);
+        var __functionAddress = AL.getICD().alGetBufferfvDirect;
+        $.GetBufferfvDirect(__functionAddress, context, buffer, param, values);
     }
 
     /** {@code ALvoid alGetBufferfvDirect(ALCcontext * context, ALuint buffer, ALenum param, ALfloat * values)} */
-    @NativeType("ALvoid")
-    public static void alGetBufferfvDirect(@NativeType("ALCcontext *") long context, @NativeType("ALuint") int buffer, @NativeType("ALenum") int param, @NativeType("ALfloat *") FloatBuffer values) {
+    public static @NativeType("ALvoid") void alGetBufferfvDirect(@NativeType("ALCcontext *") long context, @NativeType("ALuint") int buffer, @NativeType("ALenum") int param, @NativeType("ALfloat *") FloatBuffer values) {
         if (CHECKS) {
             check(values, 1);
         }
@@ -653,295 +545,17 @@ public class AL11 extends AL10 {
     // --- [ alSpeedOfSound ] ---
 
     /** {@code ALvoid alSpeedOfSound(ALfloat value)} */
-    @NativeType("ALvoid")
-    public static void alSpeedOfSound(@NativeType("ALfloat") float value) {
-        long __functionAddress = AL.getICD().alSpeedOfSound;
-        if (CHECKS) {
-            check(__functionAddress);
-        }
-        invokeV(value, __functionAddress);
+    public static @NativeType("ALvoid") void alSpeedOfSound(@NativeType("ALfloat") float value) {
+        var __functionAddress = AL.getICD().alSpeedOfSound;
+        $.SpeedOfSound(__functionAddress, value);
     }
 
     // --- [ alSpeedOfSoundDirect ] ---
 
     /** {@code ALvoid alSpeedOfSoundDirect(ALCcontext * context, ALfloat value)} */
-    @NativeType("ALvoid")
-    public static void alSpeedOfSoundDirect(@NativeType("ALCcontext *") long context, @NativeType("ALfloat") float value) {
-        long __functionAddress = AL.getICD().alSpeedOfSoundDirect;
-        if (CHECKS) {
-            check(__functionAddress);
-            check(context);
-        }
-        invokePV(context, value, __functionAddress);
-    }
-
-    /** {@code ALvoid alGetListener3i(ALenum param, ALint * value1, ALint * value2, ALint * value3)} */
-    @NativeType("ALvoid")
-    public static void alGetListener3i(@NativeType("ALenum") int param, @NativeType("ALint *") int[] value1, @NativeType("ALint *") int[] value2, @NativeType("ALint *") int[] value3) {
-        long __functionAddress = AL.getICD().alGetListener3i;
-        if (CHECKS) {
-            check(__functionAddress);
-            check(value1, 1);
-            check(value2, 1);
-            check(value3, 1);
-        }
-        invokePPPV(param, value1, value2, value3, __functionAddress);
-    }
-
-    /** {@code ALvoid alGetListener3iDirect(ALCcontext * context, ALenum param, ALint * value1, ALint * value2, ALint * value3)} */
-    @NativeType("ALvoid")
-    public static void alGetListener3iDirect(@NativeType("ALCcontext *") long context, @NativeType("ALenum") int param, @NativeType("ALint *") int[] value1, @NativeType("ALint *") int[] value2, @NativeType("ALint *") int[] value3) {
-        long __functionAddress = AL.getICD().alGetListener3iDirect;
-        if (CHECKS) {
-            check(__functionAddress);
-            check(context);
-            check(value1, 1);
-            check(value2, 1);
-            check(value3, 1);
-        }
-        invokePPPPV(context, param, value1, value2, value3, __functionAddress);
-    }
-
-    /** {@code ALvoid alGetListeneriv(ALenum param, ALint * values)} */
-    @NativeType("ALvoid")
-    public static void alGetListeneriv(@NativeType("ALenum") int param, @NativeType("ALint *") int[] values) {
-        long __functionAddress = AL.getICD().alGetListeneriv;
-        if (CHECKS) {
-            check(__functionAddress);
-            check(values, 1);
-        }
-        invokePV(param, values, __functionAddress);
-    }
-
-    /** {@code ALvoid alGetListenerivDirect(ALCcontext * context, ALenum param, ALint * values)} */
-    @NativeType("ALvoid")
-    public static void alGetListenerivDirect(@NativeType("ALCcontext *") long context, @NativeType("ALenum") int param, @NativeType("ALint *") int[] values) {
-        long __functionAddress = AL.getICD().alGetListenerivDirect;
-        if (CHECKS) {
-            check(__functionAddress);
-            check(context);
-            check(values, 1);
-        }
-        invokePPV(context, param, values, __functionAddress);
-    }
-
-    /** {@code ALvoid alGetSource3i(ALuint source, ALenum param, ALint * value1, ALint * value2, ALint * value3)} */
-    @NativeType("ALvoid")
-    public static void alGetSource3i(@NativeType("ALuint") int source, @NativeType("ALenum") int param, @NativeType("ALint *") int[] value1, @NativeType("ALint *") int[] value2, @NativeType("ALint *") int[] value3) {
-        long __functionAddress = AL.getICD().alGetSource3i;
-        if (CHECKS) {
-            check(__functionAddress);
-            check(value1, 1);
-            check(value2, 1);
-            check(value3, 1);
-        }
-        invokePPPV(source, param, value1, value2, value3, __functionAddress);
-    }
-
-    /** {@code ALvoid alGetSource3iDirect(ALCcontext * context, ALuint source, ALenum param, ALint * value1, ALint * value2, ALint * value3)} */
-    @NativeType("ALvoid")
-    public static void alGetSource3iDirect(@NativeType("ALCcontext *") long context, @NativeType("ALuint") int source, @NativeType("ALenum") int param, @NativeType("ALint *") int[] value1, @NativeType("ALint *") int[] value2, @NativeType("ALint *") int[] value3) {
-        long __functionAddress = AL.getICD().alGetSource3iDirect;
-        if (CHECKS) {
-            check(__functionAddress);
-            check(context);
-            check(value1, 1);
-            check(value2, 1);
-            check(value3, 1);
-        }
-        invokePPPPV(context, source, param, value1, value2, value3, __functionAddress);
-    }
-
-    /** {@code ALvoid alListeneriv(ALenum listener, ALint const * value)} */
-    @NativeType("ALvoid")
-    public static void alListeneriv(@NativeType("ALenum") int listener, @NativeType("ALint const *") int[] value) {
-        long __functionAddress = AL.getICD().alListeneriv;
-        if (CHECKS) {
-            check(__functionAddress);
-            check(value, 1);
-        }
-        invokePV(listener, value, __functionAddress);
-    }
-
-    /** {@code ALvoid alListenerivDirect(ALCcontext * context, ALenum listener, ALint const * value)} */
-    @NativeType("ALvoid")
-    public static void alListenerivDirect(@NativeType("ALCcontext *") long context, @NativeType("ALenum") int listener, @NativeType("ALint const *") int[] value) {
-        long __functionAddress = AL.getICD().alListenerivDirect;
-        if (CHECKS) {
-            check(__functionAddress);
-            check(context);
-            check(value, 1);
-        }
-        invokePPV(context, listener, value, __functionAddress);
-    }
-
-    /** {@code ALvoid alSourceiv(ALuint source, ALenum paramName, ALint const * value)} */
-    @NativeType("ALvoid")
-    public static void alSourceiv(@NativeType("ALuint") int source, @NativeType("ALenum") int paramName, @NativeType("ALint const *") int[] value) {
-        long __functionAddress = AL.getICD().alSourceiv;
-        if (CHECKS) {
-            check(__functionAddress);
-            check(value, 1);
-        }
-        invokePV(source, paramName, value, __functionAddress);
-    }
-
-    /** {@code ALvoid alSourceivDirect(ALCcontext * context, ALuint source, ALenum paramName, ALint const * value)} */
-    @NativeType("ALvoid")
-    public static void alSourceivDirect(@NativeType("ALCcontext *") long context, @NativeType("ALuint") int source, @NativeType("ALenum") int paramName, @NativeType("ALint const *") int[] value) {
-        long __functionAddress = AL.getICD().alSourceivDirect;
-        if (CHECKS) {
-            check(__functionAddress);
-            check(context);
-            check(value, 1);
-        }
-        invokePPV(context, source, paramName, value, __functionAddress);
-    }
-
-    /** {@code ALvoid alBufferfv(ALuint buffer, ALenum paramName, ALfloat const * value)} */
-    @NativeType("ALvoid")
-    public static void alBufferfv(@NativeType("ALuint") int buffer, @NativeType("ALenum") int paramName, @NativeType("ALfloat const *") float[] value) {
-        long __functionAddress = AL.getICD().alBufferfv;
-        if (CHECKS) {
-            check(__functionAddress);
-            check(value, 1);
-        }
-        invokePV(buffer, paramName, value, __functionAddress);
-    }
-
-    /** {@code ALvoid alBufferfvDirect(ALCcontext * context, ALuint buffer, ALenum paramName, ALfloat const * value)} */
-    @NativeType("ALvoid")
-    public static void alBufferfvDirect(@NativeType("ALCcontext *") long context, @NativeType("ALuint") int buffer, @NativeType("ALenum") int paramName, @NativeType("ALfloat const *") float[] value) {
-        long __functionAddress = AL.getICD().alBufferfvDirect;
-        if (CHECKS) {
-            check(__functionAddress);
-            check(context);
-            check(value, 1);
-        }
-        invokePPV(context, buffer, paramName, value, __functionAddress);
-    }
-
-    /** {@code ALvoid alBufferiv(ALuint buffer, ALenum paramName, ALint const * value)} */
-    @NativeType("ALvoid")
-    public static void alBufferiv(@NativeType("ALuint") int buffer, @NativeType("ALenum") int paramName, @NativeType("ALint const *") int[] value) {
-        long __functionAddress = AL.getICD().alBufferiv;
-        if (CHECKS) {
-            check(__functionAddress);
-            check(value, 1);
-        }
-        invokePV(buffer, paramName, value, __functionAddress);
-    }
-
-    /** {@code ALvoid alBufferivDirect(ALCcontext * context, ALuint buffer, ALenum paramName, ALint const * value)} */
-    @NativeType("ALvoid")
-    public static void alBufferivDirect(@NativeType("ALCcontext *") long context, @NativeType("ALuint") int buffer, @NativeType("ALenum") int paramName, @NativeType("ALint const *") int[] value) {
-        long __functionAddress = AL.getICD().alBufferivDirect;
-        if (CHECKS) {
-            check(__functionAddress);
-            check(context);
-            check(value, 1);
-        }
-        invokePPV(context, buffer, paramName, value, __functionAddress);
-    }
-
-    /** {@code ALvoid alGetBuffer3i(ALuint buffer, ALenum param, ALint * value1, ALint * value2, ALint * value3)} */
-    @NativeType("ALvoid")
-    public static void alGetBuffer3i(@NativeType("ALuint") int buffer, @NativeType("ALenum") int param, @NativeType("ALint *") int[] value1, @NativeType("ALint *") int[] value2, @NativeType("ALint *") int[] value3) {
-        long __functionAddress = AL.getICD().alGetBuffer3i;
-        if (CHECKS) {
-            check(__functionAddress);
-            check(value1, 1);
-            check(value2, 1);
-            check(value3, 1);
-        }
-        invokePPPV(buffer, param, value1, value2, value3, __functionAddress);
-    }
-
-    /** {@code ALvoid alGetBuffer3iDirect(ALCcontext * context, ALuint buffer, ALenum param, ALint * value1, ALint * value2, ALint * value3)} */
-    @NativeType("ALvoid")
-    public static void alGetBuffer3iDirect(@NativeType("ALCcontext *") long context, @NativeType("ALuint") int buffer, @NativeType("ALenum") int param, @NativeType("ALint *") int[] value1, @NativeType("ALint *") int[] value2, @NativeType("ALint *") int[] value3) {
-        long __functionAddress = AL.getICD().alGetBuffer3iDirect;
-        if (CHECKS) {
-            check(__functionAddress);
-            check(context);
-            check(value1, 1);
-            check(value2, 1);
-            check(value3, 1);
-        }
-        invokePPPPV(context, buffer, param, value1, value2, value3, __functionAddress);
-    }
-
-    /** {@code ALvoid alGetBufferiv(ALuint buffer, ALenum param, ALint * values)} */
-    @NativeType("ALvoid")
-    public static void alGetBufferiv(@NativeType("ALuint") int buffer, @NativeType("ALenum") int param, @NativeType("ALint *") int[] values) {
-        long __functionAddress = AL.getICD().alGetBufferiv;
-        if (CHECKS) {
-            check(__functionAddress);
-            check(values, 1);
-        }
-        invokePV(buffer, param, values, __functionAddress);
-    }
-
-    /** {@code ALvoid alGetBufferivDirect(ALCcontext * context, ALuint buffer, ALenum param, ALint * values)} */
-    @NativeType("ALvoid")
-    public static void alGetBufferivDirect(@NativeType("ALCcontext *") long context, @NativeType("ALuint") int buffer, @NativeType("ALenum") int param, @NativeType("ALint *") int[] values) {
-        long __functionAddress = AL.getICD().alGetBufferivDirect;
-        if (CHECKS) {
-            check(__functionAddress);
-            check(context);
-            check(values, 1);
-        }
-        invokePPV(context, buffer, param, values, __functionAddress);
-    }
-
-    /** {@code ALvoid alGetBuffer3f(ALuint buffer, ALenum param, ALfloat * value1, ALfloat * value2, ALfloat * value3)} */
-    @NativeType("ALvoid")
-    public static void alGetBuffer3f(@NativeType("ALuint") int buffer, @NativeType("ALenum") int param, @NativeType("ALfloat *") float[] value1, @NativeType("ALfloat *") float[] value2, @NativeType("ALfloat *") float[] value3) {
-        long __functionAddress = AL.getICD().alGetBuffer3f;
-        if (CHECKS) {
-            check(__functionAddress);
-            check(value1, 1);
-            check(value2, 1);
-            check(value3, 1);
-        }
-        invokePPPV(buffer, param, value1, value2, value3, __functionAddress);
-    }
-
-    /** {@code ALvoid alGetBuffer3fDirect(ALCcontext * context, ALuint buffer, ALenum param, ALfloat * value1, ALfloat * value2, ALfloat * value3)} */
-    @NativeType("ALvoid")
-    public static void alGetBuffer3fDirect(@NativeType("ALCcontext *") long context, @NativeType("ALuint") int buffer, @NativeType("ALenum") int param, @NativeType("ALfloat *") float[] value1, @NativeType("ALfloat *") float[] value2, @NativeType("ALfloat *") float[] value3) {
-        long __functionAddress = AL.getICD().alGetBuffer3fDirect;
-        if (CHECKS) {
-            check(__functionAddress);
-            check(context);
-            check(value1, 1);
-            check(value2, 1);
-            check(value3, 1);
-        }
-        invokePPPPV(context, buffer, param, value1, value2, value3, __functionAddress);
-    }
-
-    /** {@code ALvoid alGetBufferfv(ALuint buffer, ALenum param, ALfloat * values)} */
-    @NativeType("ALvoid")
-    public static void alGetBufferfv(@NativeType("ALuint") int buffer, @NativeType("ALenum") int param, @NativeType("ALfloat *") float[] values) {
-        long __functionAddress = AL.getICD().alGetBufferfv;
-        if (CHECKS) {
-            check(__functionAddress);
-            check(values, 1);
-        }
-        invokePV(buffer, param, values, __functionAddress);
-    }
-
-    /** {@code ALvoid alGetBufferfvDirect(ALCcontext * context, ALuint buffer, ALenum param, ALfloat * values)} */
-    @NativeType("ALvoid")
-    public static void alGetBufferfvDirect(@NativeType("ALCcontext *") long context, @NativeType("ALuint") int buffer, @NativeType("ALenum") int param, @NativeType("ALfloat *") float[] values) {
-        long __functionAddress = AL.getICD().alGetBufferfvDirect;
-        if (CHECKS) {
-            check(__functionAddress);
-            check(context);
-            check(values, 1);
-        }
-        invokePPV(context, buffer, param, values, __functionAddress);
+    public static @NativeType("ALvoid") void alSpeedOfSoundDirect(@NativeType("ALCcontext *") long context, @NativeType("ALfloat") float value) {
+        var __functionAddress = AL.getICD().alSpeedOfSoundDirect;
+        $.SpeedOfSoundDirect(__functionAddress, context, value);
     }
 
 }

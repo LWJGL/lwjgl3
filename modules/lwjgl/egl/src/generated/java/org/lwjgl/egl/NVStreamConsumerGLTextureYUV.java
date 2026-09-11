@@ -7,15 +7,25 @@ package org.lwjgl.egl;
 
 import org.jspecify.annotations.*;
 
-import org.lwjgl.*;
+import java.lang.foreign.*;
 
+import org.lwjgl.*;
 import org.lwjgl.system.*;
+import org.lwjgl.system.ffm.*;
 
 import static org.lwjgl.system.Checks.*;
-import static org.lwjgl.system.JNI.*;
 import static org.lwjgl.system.MemoryUtil.*;
+import static org.lwjgl.system.ffm.FFM.*;
 
 public class NVStreamConsumerGLTextureYUV {
+
+    public static final Binding $ = ffmGenerate(Binding.class, EGL.LIBRARY_CONFIG);
+
+    @FFMFunctionAddress
+    @FFMPrefix("egl")
+    public interface Binding {
+        @FFMBooleanInt boolean StreamConsumerGLTextureExternalAttribsNV(MemorySegment __functionAddress, @FFMPointer long dpy, @FFMPointer long stream, @FFMNullable @FFMPointer long attrib_list);
+    }
 
     public static final int
         EGL_YUV_PLANE0_TEXTURE_UNIT_NV = 0x332C,
@@ -34,18 +44,12 @@ public class NVStreamConsumerGLTextureYUV {
 
     /** {@code EGLBoolean eglStreamConsumerGLTextureExternalAttribsNV(EGLDisplay dpy, EGLStreamKHR stream, EGLAttrib const * attrib_list)} */
     public static int neglStreamConsumerGLTextureExternalAttribsNV(long dpy, long stream, long attrib_list) {
-        long __functionAddress = EGL.getCapabilities().eglStreamConsumerGLTextureExternalAttribsNV;
-        if (CHECKS) {
-            check(__functionAddress);
-            check(dpy);
-            check(stream);
-        }
-        return callPPPI(dpy, stream, attrib_list, __functionAddress);
+        var __functionAddress = EGL.getCapabilities().eglStreamConsumerGLTextureExternalAttribsNV;
+        return $.StreamConsumerGLTextureExternalAttribsNV(__functionAddress, dpy, stream, attrib_list) ? 1 : 0;
     }
 
     /** {@code EGLBoolean eglStreamConsumerGLTextureExternalAttribsNV(EGLDisplay dpy, EGLStreamKHR stream, EGLAttrib const * attrib_list)} */
-    @NativeType("EGLBoolean")
-    public static boolean eglStreamConsumerGLTextureExternalAttribsNV(@NativeType("EGLDisplay") long dpy, @NativeType("EGLStreamKHR") long stream, @NativeType("EGLAttrib const *") @Nullable PointerBuffer attrib_list) {
+    public static @NativeType("EGLBoolean") boolean eglStreamConsumerGLTextureExternalAttribsNV(@NativeType("EGLDisplay") long dpy, @NativeType("EGLStreamKHR") long stream, @Nullable @NativeType("EGLAttrib const *") PointerBuffer attrib_list) {
         if (CHECKS) {
             checkNTSafe(attrib_list, EGL10.EGL_NONE);
         }

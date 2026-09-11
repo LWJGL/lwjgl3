@@ -14,7 +14,6 @@ import org.lwjgl.system.*;
 
 import static org.lwjgl.system.Checks.*;
 import static org.lwjgl.system.MemoryUtil.*;
-import static org.lwjgl.system.MemoryStack.*;
 
 /**
  * <pre><code>
@@ -47,7 +46,7 @@ public class XrEnvironmentDepthImageMETA extends Struct<XrEnvironmentDepthImageM
     static {
         XrEnvironmentDepthImageViewMETA.createSafe(NULL);
 
-        Layout layout = __struct(
+        var layout = __struct(
             __member(4),
             __member(POINTER_SIZE),
             __member(4),
@@ -83,28 +82,25 @@ public class XrEnvironmentDepthImageMETA extends Struct<XrEnvironmentDepthImageM
      * <p>The created instance holds a strong reference to the container object.</p>
      */
     public XrEnvironmentDepthImageMETA(ByteBuffer container) {
-        super(memAddress(container), __checkContainer(container, SIZEOF));
+        __checkContainer(container, SIZEOF);
+        super(memAddress(container), container);
     }
 
     @Override
     public int sizeof() { return SIZEOF; }
 
     /** @return the value of the {@code type} field. */
-    @NativeType("XrStructureType")
-    public int type() { return ntype(address()); }
+    public @NativeType("XrStructureType") int type() { return ntype(address()); }
     /** @return the value of the {@code next} field. */
-    @NativeType("void const *")
-    public long next() { return nnext(address()); }
+    public @NativeType("void const *") long next() { return nnext(address()); }
     /** @return the value of the {@code swapchainIndex} field. */
-    @NativeType("uint32_t")
-    public int swapchainIndex() { return nswapchainIndex(address()); }
+    public @NativeType("uint32_t") int swapchainIndex() { return nswapchainIndex(address()); }
     /** @return the value of the {@code nearZ} field. */
     public float nearZ() { return nnearZ(address()); }
     /** @return the value of the {@code farZ} field. */
     public float farZ() { return nfarZ(address()); }
     /** @return a {@link XrEnvironmentDepthImageViewMETA}.Buffer view of the {@code views} field. */
-    @NativeType("XrEnvironmentDepthImageViewMETA[2]")
-    public XrEnvironmentDepthImageViewMETA.Buffer views() { return nviews(address()); }
+    public @NativeType("XrEnvironmentDepthImageViewMETA[2]") XrEnvironmentDepthImageViewMETA.Buffer views() { return nviews(address()); }
     /** @return a {@link XrEnvironmentDepthImageViewMETA} view of the struct at the specified index of the {@code views} field. */
     public XrEnvironmentDepthImageViewMETA views(int index) { return nviews(address(), index); }
 
@@ -146,7 +142,6 @@ public class XrEnvironmentDepthImageMETA extends Struct<XrEnvironmentDepthImageM
         nearZ(nearZ);
         farZ(farZ);
         views(views);
-
         return this;
     }
 
@@ -176,7 +171,7 @@ public class XrEnvironmentDepthImageMETA extends Struct<XrEnvironmentDepthImageM
 
     /** Returns a new {@code XrEnvironmentDepthImageMETA} instance allocated with {@link BufferUtils}. */
     public static XrEnvironmentDepthImageMETA create() {
-        ByteBuffer container = BufferUtils.createByteBuffer(SIZEOF);
+        var container = BufferUtils.createByteBuffer(SIZEOF);
         return new XrEnvironmentDepthImageMETA(memAddress(container), container);
     }
 
@@ -214,7 +209,7 @@ public class XrEnvironmentDepthImageMETA extends Struct<XrEnvironmentDepthImageM
      * @param capacity the buffer capacity
      */
     public static XrEnvironmentDepthImageMETA.Buffer create(int capacity) {
-        ByteBuffer container = __create(capacity, SIZEOF);
+        var container = __create(capacity, SIZEOF);
         return new Buffer(memAddress(container), container, -1, 0, capacity, capacity);
     }
 
@@ -273,22 +268,20 @@ public class XrEnvironmentDepthImageMETA extends Struct<XrEnvironmentDepthImageM
 
     // -----------------------------------
 
-    /** Unsafe version of {@link #type}. */
+    /** Unsafe version of {@link #type() type}. */
     public static int ntype(long struct) { return memGetInt(struct + XrEnvironmentDepthImageMETA.TYPE); }
-    /** Unsafe version of {@link #next}. */
+    /** Unsafe version of {@link #next() next}. */
     public static long nnext(long struct) { return memGetAddress(struct + XrEnvironmentDepthImageMETA.NEXT); }
-    /** Unsafe version of {@link #swapchainIndex}. */
+    /** Unsafe version of {@link #swapchainIndex() swapchainIndex}. */
     public static int nswapchainIndex(long struct) { return memGetInt(struct + XrEnvironmentDepthImageMETA.SWAPCHAININDEX); }
-    /** Unsafe version of {@link #nearZ}. */
+    /** Unsafe version of {@link #nearZ() nearZ}. */
     public static float nnearZ(long struct) { return memGetFloat(struct + XrEnvironmentDepthImageMETA.NEARZ); }
-    /** Unsafe version of {@link #farZ}. */
+    /** Unsafe version of {@link #farZ() farZ}. */
     public static float nfarZ(long struct) { return memGetFloat(struct + XrEnvironmentDepthImageMETA.FARZ); }
-    /** Unsafe version of {@link #views}. */
+    /** Unsafe version of {@link #views() views}. */
     public static XrEnvironmentDepthImageViewMETA.Buffer nviews(long struct) { return XrEnvironmentDepthImageViewMETA.create(struct + XrEnvironmentDepthImageMETA.VIEWS, 2); }
     /** Unsafe version of {@link #views(int) views}. */
-    public static XrEnvironmentDepthImageViewMETA nviews(long struct, int index) {
-        return XrEnvironmentDepthImageViewMETA.create(struct + XrEnvironmentDepthImageMETA.VIEWS + check(index, 2) * XrEnvironmentDepthImageViewMETA.SIZEOF);
-    }
+    public static XrEnvironmentDepthImageViewMETA nviews(long struct, int index) { return XrEnvironmentDepthImageViewMETA.create(struct + XrEnvironmentDepthImageMETA.VIEWS + check(index, 2) * XrEnvironmentDepthImageViewMETA.SIZEOF); }
 
     /** Unsafe version of {@link #type(int) type}. */
     public static void ntype(long struct, int value) { memPutInt(struct + XrEnvironmentDepthImageMETA.TYPE, value); }
@@ -302,13 +295,13 @@ public class XrEnvironmentDepthImageMETA extends Struct<XrEnvironmentDepthImageM
     public static void nfarZ(long struct, float value) { memPutFloat(struct + XrEnvironmentDepthImageMETA.FARZ, value); }
     /** Unsafe version of {@link #views(XrEnvironmentDepthImageViewMETA.Buffer) views}. */
     public static void nviews(long struct, XrEnvironmentDepthImageViewMETA.Buffer value) {
-        if (CHECKS) { checkGT(value, 2); }
+        if (CHECKS) {
+            checkGT(value, 2);
+        }
         memCopy(value.address(), struct + XrEnvironmentDepthImageMETA.VIEWS, value.remaining() * XrEnvironmentDepthImageViewMETA.SIZEOF);
     }
     /** Unsafe version of {@link #views(int, XrEnvironmentDepthImageViewMETA) views}. */
-    public static void nviews(long struct, int index, XrEnvironmentDepthImageViewMETA value) {
-        memCopy(value.address(), struct + XrEnvironmentDepthImageMETA.VIEWS + check(index, 2) * XrEnvironmentDepthImageViewMETA.SIZEOF, XrEnvironmentDepthImageViewMETA.SIZEOF);
-    }
+    public static void nviews(long struct, int index, XrEnvironmentDepthImageViewMETA value) { memCopy(value.address(), struct + XrEnvironmentDepthImageMETA.VIEWS + check(index, 2) * XrEnvironmentDepthImageViewMETA.SIZEOF, XrEnvironmentDepthImageViewMETA.SIZEOF); }
 
     // -----------------------------------
 
@@ -354,21 +347,17 @@ public class XrEnvironmentDepthImageMETA extends Struct<XrEnvironmentDepthImageM
         }
 
         /** @return the value of the {@code type} field. */
-        @NativeType("XrStructureType")
-        public int type() { return XrEnvironmentDepthImageMETA.ntype(address()); }
+        public @NativeType("XrStructureType") int type() { return XrEnvironmentDepthImageMETA.ntype(address()); }
         /** @return the value of the {@code next} field. */
-        @NativeType("void const *")
-        public long next() { return XrEnvironmentDepthImageMETA.nnext(address()); }
+        public @NativeType("void const *") long next() { return XrEnvironmentDepthImageMETA.nnext(address()); }
         /** @return the value of the {@code swapchainIndex} field. */
-        @NativeType("uint32_t")
-        public int swapchainIndex() { return XrEnvironmentDepthImageMETA.nswapchainIndex(address()); }
+        public @NativeType("uint32_t") int swapchainIndex() { return XrEnvironmentDepthImageMETA.nswapchainIndex(address()); }
         /** @return the value of the {@code nearZ} field. */
         public float nearZ() { return XrEnvironmentDepthImageMETA.nnearZ(address()); }
         /** @return the value of the {@code farZ} field. */
         public float farZ() { return XrEnvironmentDepthImageMETA.nfarZ(address()); }
         /** @return a {@link XrEnvironmentDepthImageViewMETA}.Buffer view of the {@code views} field. */
-        @NativeType("XrEnvironmentDepthImageViewMETA[2]")
-        public XrEnvironmentDepthImageViewMETA.Buffer views() { return XrEnvironmentDepthImageMETA.nviews(address()); }
+        public @NativeType("XrEnvironmentDepthImageViewMETA[2]") XrEnvironmentDepthImageViewMETA.Buffer views() { return XrEnvironmentDepthImageMETA.nviews(address()); }
         /** @return a {@link XrEnvironmentDepthImageViewMETA} view of the struct at the specified index of the {@code views} field. */
         public XrEnvironmentDepthImageViewMETA views(int index) { return XrEnvironmentDepthImageMETA.nviews(address(), index); }
 

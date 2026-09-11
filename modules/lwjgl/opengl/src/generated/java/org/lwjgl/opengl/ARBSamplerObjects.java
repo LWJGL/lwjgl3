@@ -32,8 +32,7 @@ public class ARBSamplerObjects {
     }
 
     /** {@code void glGenSamplers(GLsizei count, GLuint * samplers)} */
-    @NativeType("void")
-    public static int glGenSamplers() {
+    public static @NativeType("void") int glGenSamplers() {
         return GL33C.glGenSamplers();
     }
 
@@ -57,8 +56,7 @@ public class ARBSamplerObjects {
     // --- [ glIsSampler ] ---
 
     /** {@code GLboolean glIsSampler(GLuint sampler)} */
-    @NativeType("GLboolean")
-    public static boolean glIsSampler(@NativeType("GLuint") int sampler) {
+    public static @NativeType("GLboolean") boolean glIsSampler(@NativeType("GLuint") int sampler) {
         return GL33C.glIsSampler(sampler);
     }
 
@@ -144,8 +142,7 @@ public class ARBSamplerObjects {
     }
 
     /** {@code void glGetSamplerParameteriv(GLuint sampler, GLenum pname, GLint * params)} */
-    @NativeType("void")
-    public static int glGetSamplerParameteri(@NativeType("GLuint") int sampler, @NativeType("GLenum") int pname) {
+    public static @NativeType("void") int glGetSamplerParameteri(@NativeType("GLuint") int sampler, @NativeType("GLenum") int pname) {
         return GL33C.glGetSamplerParameteri(sampler, pname);
     }
 
@@ -162,8 +159,7 @@ public class ARBSamplerObjects {
     }
 
     /** {@code void glGetSamplerParameterfv(GLuint sampler, GLenum pname, GLfloat * params)} */
-    @NativeType("void")
-    public static float glGetSamplerParameterf(@NativeType("GLuint") int sampler, @NativeType("GLenum") int pname) {
+    public static @NativeType("void") float glGetSamplerParameterf(@NativeType("GLuint") int sampler, @NativeType("GLenum") int pname) {
         return GL33C.glGetSamplerParameterf(sampler, pname);
     }
 
@@ -180,8 +176,7 @@ public class ARBSamplerObjects {
     }
 
     /** {@code void glGetSamplerParameterIiv(GLuint sampler, GLenum pname, GLint * params)} */
-    @NativeType("void")
-    public static int glGetSamplerParameterIi(@NativeType("GLuint") int sampler, @NativeType("GLenum") int pname) {
+    public static @NativeType("void") int glGetSamplerParameterIi(@NativeType("GLuint") int sampler, @NativeType("GLenum") int pname) {
         return GL33C.glGetSamplerParameterIi(sampler, pname);
     }
 
@@ -198,59 +193,8 @@ public class ARBSamplerObjects {
     }
 
     /** {@code void glGetSamplerParameterIuiv(GLuint sampler, GLenum pname, GLuint * params)} */
-    @NativeType("void")
-    public static int glGetSamplerParameterIui(@NativeType("GLuint") int sampler, @NativeType("GLenum") int pname) {
+    public static @NativeType("void") int glGetSamplerParameterIui(@NativeType("GLuint") int sampler, @NativeType("GLenum") int pname) {
         return GL33C.glGetSamplerParameterIui(sampler, pname);
-    }
-
-    /** {@code void glGenSamplers(GLsizei count, GLuint * samplers)} */
-    public static void glGenSamplers(@NativeType("GLuint *") int[] samplers) {
-        GL33C.glGenSamplers(samplers);
-    }
-
-    /** {@code void glDeleteSamplers(GLsizei count, GLuint const * samplers)} */
-    public static void glDeleteSamplers(@NativeType("GLuint const *") int[] samplers) {
-        GL33C.glDeleteSamplers(samplers);
-    }
-
-    /** {@code void glSamplerParameteriv(GLuint sampler, GLenum pname, GLint const * params)} */
-    public static void glSamplerParameteriv(@NativeType("GLuint") int sampler, @NativeType("GLenum") int pname, @NativeType("GLint const *") int[] params) {
-        GL33C.glSamplerParameteriv(sampler, pname, params);
-    }
-
-    /** {@code void glSamplerParameterfv(GLuint sampler, GLenum pname, GLfloat const * params)} */
-    public static void glSamplerParameterfv(@NativeType("GLuint") int sampler, @NativeType("GLenum") int pname, @NativeType("GLfloat const *") float[] params) {
-        GL33C.glSamplerParameterfv(sampler, pname, params);
-    }
-
-    /** {@code void glSamplerParameterIiv(GLuint sampler, GLenum pname, GLint const * params)} */
-    public static void glSamplerParameterIiv(@NativeType("GLuint") int sampler, @NativeType("GLenum") int pname, @NativeType("GLint const *") int[] params) {
-        GL33C.glSamplerParameterIiv(sampler, pname, params);
-    }
-
-    /** {@code void glSamplerParameterIuiv(GLuint sampler, GLenum pname, GLuint const * params)} */
-    public static void glSamplerParameterIuiv(@NativeType("GLuint") int sampler, @NativeType("GLenum") int pname, @NativeType("GLuint const *") int[] params) {
-        GL33C.glSamplerParameterIuiv(sampler, pname, params);
-    }
-
-    /** {@code void glGetSamplerParameteriv(GLuint sampler, GLenum pname, GLint * params)} */
-    public static void glGetSamplerParameteriv(@NativeType("GLuint") int sampler, @NativeType("GLenum") int pname, @NativeType("GLint *") int[] params) {
-        GL33C.glGetSamplerParameteriv(sampler, pname, params);
-    }
-
-    /** {@code void glGetSamplerParameterfv(GLuint sampler, GLenum pname, GLfloat * params)} */
-    public static void glGetSamplerParameterfv(@NativeType("GLuint") int sampler, @NativeType("GLenum") int pname, @NativeType("GLfloat *") float[] params) {
-        GL33C.glGetSamplerParameterfv(sampler, pname, params);
-    }
-
-    /** {@code void glGetSamplerParameterIiv(GLuint sampler, GLenum pname, GLint * params)} */
-    public static void glGetSamplerParameterIiv(@NativeType("GLuint") int sampler, @NativeType("GLenum") int pname, @NativeType("GLint *") int[] params) {
-        GL33C.glGetSamplerParameterIiv(sampler, pname, params);
-    }
-
-    /** {@code void glGetSamplerParameterIuiv(GLuint sampler, GLenum pname, GLuint * params)} */
-    public static void glGetSamplerParameterIuiv(@NativeType("GLuint") int sampler, @NativeType("GLenum") int pname, @NativeType("GLuint *") int[] params) {
-        GL33C.glGetSamplerParameterIuiv(sampler, pname, params);
     }
 
 }

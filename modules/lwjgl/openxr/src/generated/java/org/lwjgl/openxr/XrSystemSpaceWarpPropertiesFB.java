@@ -13,7 +13,6 @@ import org.lwjgl.*;
 import org.lwjgl.system.*;
 
 import static org.lwjgl.system.MemoryUtil.*;
-import static org.lwjgl.system.MemoryStack.*;
 
 /**
  * <pre>{@code
@@ -40,7 +39,7 @@ public class XrSystemSpaceWarpPropertiesFB extends Struct<XrSystemSpaceWarpPrope
         RECOMMENDEDMOTIONVECTORIMAGERECTHEIGHT;
 
     static {
-        Layout layout = __struct(
+        var layout = __struct(
             __member(4),
             __member(POINTER_SIZE),
             __member(4),
@@ -72,24 +71,21 @@ public class XrSystemSpaceWarpPropertiesFB extends Struct<XrSystemSpaceWarpPrope
      * <p>The created instance holds a strong reference to the container object.</p>
      */
     public XrSystemSpaceWarpPropertiesFB(ByteBuffer container) {
-        super(memAddress(container), __checkContainer(container, SIZEOF));
+        __checkContainer(container, SIZEOF);
+        super(memAddress(container), container);
     }
 
     @Override
     public int sizeof() { return SIZEOF; }
 
     /** @return the value of the {@code type} field. */
-    @NativeType("XrStructureType")
-    public int type() { return ntype(address()); }
+    public @NativeType("XrStructureType") int type() { return ntype(address()); }
     /** @return the value of the {@code next} field. */
-    @NativeType("void *")
-    public long next() { return nnext(address()); }
+    public @NativeType("void *") long next() { return nnext(address()); }
     /** @return the value of the {@code recommendedMotionVectorImageRectWidth} field. */
-    @NativeType("uint32_t")
-    public int recommendedMotionVectorImageRectWidth() { return nrecommendedMotionVectorImageRectWidth(address()); }
+    public @NativeType("uint32_t") int recommendedMotionVectorImageRectWidth() { return nrecommendedMotionVectorImageRectWidth(address()); }
     /** @return the value of the {@code recommendedMotionVectorImageRectHeight} field. */
-    @NativeType("uint32_t")
-    public int recommendedMotionVectorImageRectHeight() { return nrecommendedMotionVectorImageRectHeight(address()); }
+    public @NativeType("uint32_t") int recommendedMotionVectorImageRectHeight() { return nrecommendedMotionVectorImageRectHeight(address()); }
 
     /** Sets the specified value to the {@code type} field. */
     public XrSystemSpaceWarpPropertiesFB type(@NativeType("XrStructureType") int value) { ntype(address(), value); return this; }
@@ -105,7 +101,6 @@ public class XrSystemSpaceWarpPropertiesFB extends Struct<XrSystemSpaceWarpPrope
     ) {
         type(type);
         next(next);
-
         return this;
     }
 
@@ -135,7 +130,7 @@ public class XrSystemSpaceWarpPropertiesFB extends Struct<XrSystemSpaceWarpPrope
 
     /** Returns a new {@code XrSystemSpaceWarpPropertiesFB} instance allocated with {@link BufferUtils}. */
     public static XrSystemSpaceWarpPropertiesFB create() {
-        ByteBuffer container = BufferUtils.createByteBuffer(SIZEOF);
+        var container = BufferUtils.createByteBuffer(SIZEOF);
         return new XrSystemSpaceWarpPropertiesFB(memAddress(container), container);
     }
 
@@ -173,7 +168,7 @@ public class XrSystemSpaceWarpPropertiesFB extends Struct<XrSystemSpaceWarpPrope
      * @param capacity the buffer capacity
      */
     public static XrSystemSpaceWarpPropertiesFB.Buffer create(int capacity) {
-        ByteBuffer container = __create(capacity, SIZEOF);
+        var container = __create(capacity, SIZEOF);
         return new Buffer(memAddress(container), container, -1, 0, capacity, capacity);
     }
 
@@ -232,13 +227,13 @@ public class XrSystemSpaceWarpPropertiesFB extends Struct<XrSystemSpaceWarpPrope
 
     // -----------------------------------
 
-    /** Unsafe version of {@link #type}. */
+    /** Unsafe version of {@link #type() type}. */
     public static int ntype(long struct) { return memGetInt(struct + XrSystemSpaceWarpPropertiesFB.TYPE); }
-    /** Unsafe version of {@link #next}. */
+    /** Unsafe version of {@link #next() next}. */
     public static long nnext(long struct) { return memGetAddress(struct + XrSystemSpaceWarpPropertiesFB.NEXT); }
-    /** Unsafe version of {@link #recommendedMotionVectorImageRectWidth}. */
+    /** Unsafe version of {@link #recommendedMotionVectorImageRectWidth() recommendedMotionVectorImageRectWidth}. */
     public static int nrecommendedMotionVectorImageRectWidth(long struct) { return memGetInt(struct + XrSystemSpaceWarpPropertiesFB.RECOMMENDEDMOTIONVECTORIMAGERECTWIDTH); }
-    /** Unsafe version of {@link #recommendedMotionVectorImageRectHeight}. */
+    /** Unsafe version of {@link #recommendedMotionVectorImageRectHeight() recommendedMotionVectorImageRectHeight}. */
     public static int nrecommendedMotionVectorImageRectHeight(long struct) { return memGetInt(struct + XrSystemSpaceWarpPropertiesFB.RECOMMENDEDMOTIONVECTORIMAGERECTHEIGHT); }
 
     /** Unsafe version of {@link #type(int) type}. */
@@ -290,17 +285,13 @@ public class XrSystemSpaceWarpPropertiesFB extends Struct<XrSystemSpaceWarpPrope
         }
 
         /** @return the value of the {@code type} field. */
-        @NativeType("XrStructureType")
-        public int type() { return XrSystemSpaceWarpPropertiesFB.ntype(address()); }
+        public @NativeType("XrStructureType") int type() { return XrSystemSpaceWarpPropertiesFB.ntype(address()); }
         /** @return the value of the {@code next} field. */
-        @NativeType("void *")
-        public long next() { return XrSystemSpaceWarpPropertiesFB.nnext(address()); }
+        public @NativeType("void *") long next() { return XrSystemSpaceWarpPropertiesFB.nnext(address()); }
         /** @return the value of the {@code recommendedMotionVectorImageRectWidth} field. */
-        @NativeType("uint32_t")
-        public int recommendedMotionVectorImageRectWidth() { return XrSystemSpaceWarpPropertiesFB.nrecommendedMotionVectorImageRectWidth(address()); }
+        public @NativeType("uint32_t") int recommendedMotionVectorImageRectWidth() { return XrSystemSpaceWarpPropertiesFB.nrecommendedMotionVectorImageRectWidth(address()); }
         /** @return the value of the {@code recommendedMotionVectorImageRectHeight} field. */
-        @NativeType("uint32_t")
-        public int recommendedMotionVectorImageRectHeight() { return XrSystemSpaceWarpPropertiesFB.nrecommendedMotionVectorImageRectHeight(address()); }
+        public @NativeType("uint32_t") int recommendedMotionVectorImageRectHeight() { return XrSystemSpaceWarpPropertiesFB.nrecommendedMotionVectorImageRectHeight(address()); }
 
         /** Sets the specified value to the {@code type} field. */
         public XrSystemSpaceWarpPropertiesFB.Buffer type(@NativeType("XrStructureType") int value) { XrSystemSpaceWarpPropertiesFB.ntype(address(), value); return this; }

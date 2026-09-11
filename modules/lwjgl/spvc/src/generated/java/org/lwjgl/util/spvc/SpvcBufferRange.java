@@ -13,7 +13,6 @@ import org.lwjgl.*;
 import org.lwjgl.system.*;
 
 import static org.lwjgl.system.MemoryUtil.*;
-import static org.lwjgl.system.MemoryStack.*;
 
 /**
  * <pre>{@code
@@ -39,7 +38,7 @@ public class SpvcBufferRange extends Struct<SpvcBufferRange> implements NativeRe
         RANGE;
 
     static {
-        Layout layout = __struct(
+        var layout = __struct(
             __member(4),
             __member(POINTER_SIZE),
             __member(POINTER_SIZE)
@@ -69,21 +68,19 @@ public class SpvcBufferRange extends Struct<SpvcBufferRange> implements NativeRe
      * <p>The created instance holds a strong reference to the container object.</p>
      */
     public SpvcBufferRange(ByteBuffer container) {
-        super(memAddress(container), __checkContainer(container, SIZEOF));
+        __checkContainer(container, SIZEOF);
+        super(memAddress(container), container);
     }
 
     @Override
     public int sizeof() { return SIZEOF; }
 
     /** @return the value of the {@code index} field. */
-    @NativeType("unsigned int")
-    public int index() { return nindex(address()); }
+    public @NativeType("unsigned int") int index() { return nindex(address()); }
     /** @return the value of the {@code offset} field. */
-    @NativeType("size_t")
-    public long offset() { return noffset(address()); }
+    public @NativeType("size_t") long offset() { return noffset(address()); }
     /** @return the value of the {@code range} field. */
-    @NativeType("size_t")
-    public long range() { return nrange(address()); }
+    public @NativeType("size_t") long range() { return nrange(address()); }
 
     /** Sets the specified value to the {@code index} field. */
     public SpvcBufferRange index(@NativeType("unsigned int") int value) { nindex(address(), value); return this; }
@@ -101,7 +98,6 @@ public class SpvcBufferRange extends Struct<SpvcBufferRange> implements NativeRe
         index(index);
         offset(offset);
         range(range);
-
         return this;
     }
 
@@ -131,7 +127,7 @@ public class SpvcBufferRange extends Struct<SpvcBufferRange> implements NativeRe
 
     /** Returns a new {@code SpvcBufferRange} instance allocated with {@link BufferUtils}. */
     public static SpvcBufferRange create() {
-        ByteBuffer container = BufferUtils.createByteBuffer(SIZEOF);
+        var container = BufferUtils.createByteBuffer(SIZEOF);
         return new SpvcBufferRange(memAddress(container), container);
     }
 
@@ -169,7 +165,7 @@ public class SpvcBufferRange extends Struct<SpvcBufferRange> implements NativeRe
      * @param capacity the buffer capacity
      */
     public static SpvcBufferRange.Buffer create(int capacity) {
-        ByteBuffer container = __create(capacity, SIZEOF);
+        var container = __create(capacity, SIZEOF);
         return new Buffer(memAddress(container), container, -1, 0, capacity, capacity);
     }
 
@@ -228,11 +224,11 @@ public class SpvcBufferRange extends Struct<SpvcBufferRange> implements NativeRe
 
     // -----------------------------------
 
-    /** Unsafe version of {@link #index}. */
+    /** Unsafe version of {@link #index() index}. */
     public static int nindex(long struct) { return memGetInt(struct + SpvcBufferRange.INDEX); }
-    /** Unsafe version of {@link #offset}. */
+    /** Unsafe version of {@link #offset() offset}. */
     public static long noffset(long struct) { return memGetAddress(struct + SpvcBufferRange.OFFSET); }
-    /** Unsafe version of {@link #range}. */
+    /** Unsafe version of {@link #range() range}. */
     public static long nrange(long struct) { return memGetAddress(struct + SpvcBufferRange.RANGE); }
 
     /** Unsafe version of {@link #index(int) index}. */
@@ -286,14 +282,11 @@ public class SpvcBufferRange extends Struct<SpvcBufferRange> implements NativeRe
         }
 
         /** @return the value of the {@code index} field. */
-        @NativeType("unsigned int")
-        public int index() { return SpvcBufferRange.nindex(address()); }
+        public @NativeType("unsigned int") int index() { return SpvcBufferRange.nindex(address()); }
         /** @return the value of the {@code offset} field. */
-        @NativeType("size_t")
-        public long offset() { return SpvcBufferRange.noffset(address()); }
+        public @NativeType("size_t") long offset() { return SpvcBufferRange.noffset(address()); }
         /** @return the value of the {@code range} field. */
-        @NativeType("size_t")
-        public long range() { return SpvcBufferRange.nrange(address()); }
+        public @NativeType("size_t") long range() { return SpvcBufferRange.nrange(address()); }
 
         /** Sets the specified value to the {@code index} field. */
         public SpvcBufferRange.Buffer index(@NativeType("unsigned int") int value) { SpvcBufferRange.nindex(address(), value); return this; }

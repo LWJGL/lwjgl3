@@ -46,7 +46,7 @@ public class NkTextUndoState extends Struct<NkTextUndoState> {
     static {
         NkTextUndoRecord.createSafe(NULL);
 
-        Layout layout = __struct(
+        var layout = __struct(
             __array(NkTextUndoRecord.SIZEOF, NkTextUndoRecord.ALIGNOF, 99),
             __array(4, 999),
             __member(2),
@@ -82,24 +82,21 @@ public class NkTextUndoState extends Struct<NkTextUndoState> {
      * <p>The created instance holds a strong reference to the container object.</p>
      */
     public NkTextUndoState(ByteBuffer container) {
-        super(memAddress(container), __checkContainer(container, SIZEOF));
+        __checkContainer(container, SIZEOF);
+        super(memAddress(container), container);
     }
 
     @Override
     public int sizeof() { return SIZEOF; }
 
     /** @return a {@link NkTextUndoRecord}.Buffer view of the {@code undo_rec} field. */
-    @NativeType("struct nk_text_undo_record[99]")
-    public NkTextUndoRecord.Buffer undo_rec() { return nundo_rec(address()); }
+    public @NativeType("struct nk_text_undo_record[99]") NkTextUndoRecord.Buffer undo_rec() { return nundo_rec(address()); }
     /** @return a {@link NkTextUndoRecord} view of the struct at the specified index of the {@code undo_rec} field. */
-    @NativeType("struct nk_text_undo_record")
-    public NkTextUndoRecord undo_rec(int index) { return nundo_rec(address(), index); }
+    public @NativeType("struct nk_text_undo_record") NkTextUndoRecord undo_rec(int index) { return nundo_rec(address(), index); }
     /** @return a {@link IntBuffer} view of the {@code undo_char} field. */
-    @NativeType("nk_rune[999]")
-    public IntBuffer undo_char() { return nundo_char(address()); }
+    public @NativeType("nk_rune[999]") IntBuffer undo_char() { return nundo_char(address()); }
     /** @return the value at the specified index of the {@code undo_char} field. */
-    @NativeType("nk_rune")
-    public int undo_char(int index) { return nundo_char(address(), index); }
+    public @NativeType("nk_rune") int undo_char(int index) { return nundo_char(address(), index); }
     /** @return the value of the {@code undo_point} field. */
     public short undo_point() { return nundo_point(address()); }
     /** @return the value of the {@code redo_point} field. */
@@ -138,25 +135,21 @@ public class NkTextUndoState extends Struct<NkTextUndoState> {
 
     // -----------------------------------
 
-    /** Unsafe version of {@link #undo_rec}. */
+    /** Unsafe version of {@link #undo_rec() undo_rec}. */
     public static NkTextUndoRecord.Buffer nundo_rec(long struct) { return NkTextUndoRecord.create(struct + NkTextUndoState.UNDO_REC, 99); }
     /** Unsafe version of {@link #undo_rec(int) undo_rec}. */
-    public static NkTextUndoRecord nundo_rec(long struct, int index) {
-        return NkTextUndoRecord.create(struct + NkTextUndoState.UNDO_REC + check(index, 99) * NkTextUndoRecord.SIZEOF);
-    }
-    /** Unsafe version of {@link #undo_char}. */
+    public static NkTextUndoRecord nundo_rec(long struct, int index) { return NkTextUndoRecord.create(struct + NkTextUndoState.UNDO_REC + check(index, 99) * NkTextUndoRecord.SIZEOF); }
+    /** Unsafe version of {@link #undo_char() undo_char}. */
     public static IntBuffer nundo_char(long struct) { return memIntBuffer(struct + NkTextUndoState.UNDO_CHAR, 999); }
     /** Unsafe version of {@link #undo_char(int) undo_char}. */
-    public static int nundo_char(long struct, int index) {
-        return memGetInt(struct + NkTextUndoState.UNDO_CHAR + check(index, 999) * 4);
-    }
-    /** Unsafe version of {@link #undo_point}. */
+    public static int nundo_char(long struct, int index) { return memGetInt(struct + NkTextUndoState.UNDO_CHAR + check(index, 999) * 4); }
+    /** Unsafe version of {@link #undo_point() undo_point}. */
     public static short nundo_point(long struct) { return memGetShort(struct + NkTextUndoState.UNDO_POINT); }
-    /** Unsafe version of {@link #redo_point}. */
+    /** Unsafe version of {@link #redo_point() redo_point}. */
     public static short nredo_point(long struct) { return memGetShort(struct + NkTextUndoState.REDO_POINT); }
-    /** Unsafe version of {@link #undo_char_point}. */
+    /** Unsafe version of {@link #undo_char_point() undo_char_point}. */
     public static short nundo_char_point(long struct) { return memGetShort(struct + NkTextUndoState.UNDO_CHAR_POINT); }
-    /** Unsafe version of {@link #redo_char_point}. */
+    /** Unsafe version of {@link #redo_char_point() redo_char_point}. */
     public static short nredo_char_point(long struct) { return memGetShort(struct + NkTextUndoState.REDO_CHAR_POINT); }
 
     // -----------------------------------
@@ -203,17 +196,13 @@ public class NkTextUndoState extends Struct<NkTextUndoState> {
         }
 
         /** @return a {@link NkTextUndoRecord}.Buffer view of the {@code undo_rec} field. */
-        @NativeType("struct nk_text_undo_record[99]")
-        public NkTextUndoRecord.Buffer undo_rec() { return NkTextUndoState.nundo_rec(address()); }
+        public @NativeType("struct nk_text_undo_record[99]") NkTextUndoRecord.Buffer undo_rec() { return NkTextUndoState.nundo_rec(address()); }
         /** @return a {@link NkTextUndoRecord} view of the struct at the specified index of the {@code undo_rec} field. */
-        @NativeType("struct nk_text_undo_record")
-        public NkTextUndoRecord undo_rec(int index) { return NkTextUndoState.nundo_rec(address(), index); }
+        public @NativeType("struct nk_text_undo_record") NkTextUndoRecord undo_rec(int index) { return NkTextUndoState.nundo_rec(address(), index); }
         /** @return a {@link IntBuffer} view of the {@code undo_char} field. */
-        @NativeType("nk_rune[999]")
-        public IntBuffer undo_char() { return NkTextUndoState.nundo_char(address()); }
+        public @NativeType("nk_rune[999]") IntBuffer undo_char() { return NkTextUndoState.nundo_char(address()); }
         /** @return the value at the specified index of the {@code undo_char} field. */
-        @NativeType("nk_rune")
-        public int undo_char(int index) { return NkTextUndoState.nundo_char(address(), index); }
+        public @NativeType("nk_rune") int undo_char(int index) { return NkTextUndoState.nundo_char(address(), index); }
         /** @return the value of the {@code undo_point} field. */
         public short undo_point() { return NkTextUndoState.nundo_point(address()); }
         /** @return the value of the {@code redo_point} field. */

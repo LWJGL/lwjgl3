@@ -13,7 +13,6 @@ import org.lwjgl.*;
 import org.lwjgl.system.*;
 
 import static org.lwjgl.system.MemoryUtil.*;
-import static org.lwjgl.system.MemoryStack.*;
 
 /**
  * <pre><code>
@@ -40,7 +39,7 @@ public class VkResourceDescriptorDataEXT extends Struct<VkResourceDescriptorData
         PTENSORARM;
 
     static {
-        Layout layout = __union(
+        var layout = __union(
             __member(POINTER_SIZE),
             __member(POINTER_SIZE),
             __member(POINTER_SIZE),
@@ -72,24 +71,21 @@ public class VkResourceDescriptorDataEXT extends Struct<VkResourceDescriptorData
      * <p>The created instance holds a strong reference to the container object.</p>
      */
     public VkResourceDescriptorDataEXT(ByteBuffer container) {
-        super(memAddress(container), __checkContainer(container, SIZEOF));
+        __checkContainer(container, SIZEOF);
+        super(memAddress(container), container);
     }
 
     @Override
     public int sizeof() { return SIZEOF; }
 
     /** @return a {@link VkImageDescriptorInfoEXT} view of the struct pointed to by the {@code pImage} field. */
-    @NativeType("VkImageDescriptorInfoEXT const *")
-    public @Nullable VkImageDescriptorInfoEXT pImage() { return npImage(address()); }
+    public @Nullable @NativeType("VkImageDescriptorInfoEXT const *") VkImageDescriptorInfoEXT pImage() { return npImage(address()); }
     /** @return a {@link VkTexelBufferDescriptorInfoEXT} view of the struct pointed to by the {@code pTexelBuffer} field. */
-    @NativeType("VkTexelBufferDescriptorInfoEXT const *")
-    public @Nullable VkTexelBufferDescriptorInfoEXT pTexelBuffer() { return npTexelBuffer(address()); }
+    public @Nullable @NativeType("VkTexelBufferDescriptorInfoEXT const *") VkTexelBufferDescriptorInfoEXT pTexelBuffer() { return npTexelBuffer(address()); }
     /** @return a {@link VkDeviceAddressRangeEXT} view of the struct pointed to by the {@code pAddressRange} field. */
-    @NativeType("VkDeviceAddressRangeEXT const *")
-    public @Nullable VkDeviceAddressRangeEXT pAddressRange() { return npAddressRange(address()); }
+    public @Nullable @NativeType("VkDeviceAddressRangeEXT const *") VkDeviceAddressRangeEXT pAddressRange() { return npAddressRange(address()); }
     /** @return a {@link VkTensorViewCreateInfoARM} view of the struct pointed to by the {@code pTensorARM} field. */
-    @NativeType("VkTensorViewCreateInfoARM const *")
-    public @Nullable VkTensorViewCreateInfoARM pTensorARM() { return npTensorARM(address()); }
+    public @Nullable @NativeType("VkTensorViewCreateInfoARM const *") VkTensorViewCreateInfoARM pTensorARM() { return npTensorARM(address()); }
 
     /** Sets the address of the specified {@link VkImageDescriptorInfoEXT} to the {@code pImage} field. */
     public VkResourceDescriptorDataEXT pImage(@Nullable @NativeType("VkImageDescriptorInfoEXT const *") VkImageDescriptorInfoEXT value) { npImage(address(), value); return this; }
@@ -126,7 +122,7 @@ public class VkResourceDescriptorDataEXT extends Struct<VkResourceDescriptorData
 
     /** Returns a new {@code VkResourceDescriptorDataEXT} instance allocated with {@link BufferUtils}. */
     public static VkResourceDescriptorDataEXT create() {
-        ByteBuffer container = BufferUtils.createByteBuffer(SIZEOF);
+        var container = BufferUtils.createByteBuffer(SIZEOF);
         return new VkResourceDescriptorDataEXT(memAddress(container), container);
     }
 
@@ -164,7 +160,7 @@ public class VkResourceDescriptorDataEXT extends Struct<VkResourceDescriptorData
      * @param capacity the buffer capacity
      */
     public static VkResourceDescriptorDataEXT.Buffer create(int capacity) {
-        ByteBuffer container = __create(capacity, SIZEOF);
+        var container = __create(capacity, SIZEOF);
         return new Buffer(memAddress(container), container, -1, 0, capacity, capacity);
     }
 
@@ -223,13 +219,13 @@ public class VkResourceDescriptorDataEXT extends Struct<VkResourceDescriptorData
 
     // -----------------------------------
 
-    /** Unsafe version of {@link #pImage}. */
+    /** Unsafe version of {@link #pImage() pImage}. */
     public static @Nullable VkImageDescriptorInfoEXT npImage(long struct) { return VkImageDescriptorInfoEXT.createSafe(memGetAddress(struct + VkResourceDescriptorDataEXT.PIMAGE)); }
-    /** Unsafe version of {@link #pTexelBuffer}. */
+    /** Unsafe version of {@link #pTexelBuffer() pTexelBuffer}. */
     public static @Nullable VkTexelBufferDescriptorInfoEXT npTexelBuffer(long struct) { return VkTexelBufferDescriptorInfoEXT.createSafe(memGetAddress(struct + VkResourceDescriptorDataEXT.PTEXELBUFFER)); }
-    /** Unsafe version of {@link #pAddressRange}. */
+    /** Unsafe version of {@link #pAddressRange() pAddressRange}. */
     public static @Nullable VkDeviceAddressRangeEXT npAddressRange(long struct) { return VkDeviceAddressRangeEXT.createSafe(memGetAddress(struct + VkResourceDescriptorDataEXT.PADDRESSRANGE)); }
-    /** Unsafe version of {@link #pTensorARM}. */
+    /** Unsafe version of {@link #pTensorARM() pTensorARM}. */
     public static @Nullable VkTensorViewCreateInfoARM npTensorARM(long struct) { return VkTensorViewCreateInfoARM.createSafe(memGetAddress(struct + VkResourceDescriptorDataEXT.PTENSORARM)); }
 
     /** Unsafe version of {@link #pImage(VkImageDescriptorInfoEXT) pImage}. */
@@ -285,17 +281,13 @@ public class VkResourceDescriptorDataEXT extends Struct<VkResourceDescriptorData
         }
 
         /** @return a {@link VkImageDescriptorInfoEXT} view of the struct pointed to by the {@code pImage} field. */
-        @NativeType("VkImageDescriptorInfoEXT const *")
-        public @Nullable VkImageDescriptorInfoEXT pImage() { return VkResourceDescriptorDataEXT.npImage(address()); }
+        public @Nullable @NativeType("VkImageDescriptorInfoEXT const *") VkImageDescriptorInfoEXT pImage() { return VkResourceDescriptorDataEXT.npImage(address()); }
         /** @return a {@link VkTexelBufferDescriptorInfoEXT} view of the struct pointed to by the {@code pTexelBuffer} field. */
-        @NativeType("VkTexelBufferDescriptorInfoEXT const *")
-        public @Nullable VkTexelBufferDescriptorInfoEXT pTexelBuffer() { return VkResourceDescriptorDataEXT.npTexelBuffer(address()); }
+        public @Nullable @NativeType("VkTexelBufferDescriptorInfoEXT const *") VkTexelBufferDescriptorInfoEXT pTexelBuffer() { return VkResourceDescriptorDataEXT.npTexelBuffer(address()); }
         /** @return a {@link VkDeviceAddressRangeEXT} view of the struct pointed to by the {@code pAddressRange} field. */
-        @NativeType("VkDeviceAddressRangeEXT const *")
-        public @Nullable VkDeviceAddressRangeEXT pAddressRange() { return VkResourceDescriptorDataEXT.npAddressRange(address()); }
+        public @Nullable @NativeType("VkDeviceAddressRangeEXT const *") VkDeviceAddressRangeEXT pAddressRange() { return VkResourceDescriptorDataEXT.npAddressRange(address()); }
         /** @return a {@link VkTensorViewCreateInfoARM} view of the struct pointed to by the {@code pTensorARM} field. */
-        @NativeType("VkTensorViewCreateInfoARM const *")
-        public @Nullable VkTensorViewCreateInfoARM pTensorARM() { return VkResourceDescriptorDataEXT.npTensorARM(address()); }
+        public @Nullable @NativeType("VkTensorViewCreateInfoARM const *") VkTensorViewCreateInfoARM pTensorARM() { return VkResourceDescriptorDataEXT.npTensorARM(address()); }
 
         /** Sets the address of the specified {@link VkImageDescriptorInfoEXT} to the {@code pImage} field. */
         public VkResourceDescriptorDataEXT.Buffer pImage(@Nullable @NativeType("VkImageDescriptorInfoEXT const *") VkImageDescriptorInfoEXT value) { VkResourceDescriptorDataEXT.npImage(address(), value); return this; }

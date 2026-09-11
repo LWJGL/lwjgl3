@@ -14,7 +14,6 @@ import org.lwjgl.system.*;
 
 import static org.lwjgl.system.Checks.*;
 import static org.lwjgl.system.MemoryUtil.*;
-import static org.lwjgl.system.MemoryStack.*;
 
 /**
  * <pre><code>
@@ -47,7 +46,7 @@ public class XrSpatialAnchorsQueryInfoRadiusML extends Struct<XrSpatialAnchorsQu
     static {
         XrVector3f.createSafe(NULL);
 
-        Layout layout = __struct(
+        var layout = __struct(
             __member(4),
             __member(POINTER_SIZE),
             __member(POINTER_SIZE),
@@ -83,26 +82,23 @@ public class XrSpatialAnchorsQueryInfoRadiusML extends Struct<XrSpatialAnchorsQu
      * <p>The created instance holds a strong reference to the container object.</p>
      */
     public XrSpatialAnchorsQueryInfoRadiusML(ByteBuffer container) {
-        super(memAddress(container), __checkContainer(container, SIZEOF));
+        __checkContainer(container, SIZEOF);
+        super(memAddress(container), container);
     }
 
     @Override
     public int sizeof() { return SIZEOF; }
 
     /** @return the value of the {@code type} field. */
-    @NativeType("XrStructureType")
-    public int type() { return ntype(address()); }
+    public @NativeType("XrStructureType") int type() { return ntype(address()); }
     /** @return the value of the {@code next} field. */
-    @NativeType("void const *")
-    public long next() { return nnext(address()); }
+    public @NativeType("void const *") long next() { return nnext(address()); }
     /** @return the value of the {@code baseSpace} field. */
-    @NativeType("XrSpace")
-    public long baseSpace() { return nbaseSpace(address()); }
+    public @NativeType("XrSpace") long baseSpace() { return nbaseSpace(address()); }
     /** @return a {@link XrVector3f} view of the {@code center} field. */
     public XrVector3f center() { return ncenter(address()); }
     /** @return the value of the {@code time} field. */
-    @NativeType("XrTime")
-    public long time() { return ntime(address()); }
+    public @NativeType("XrTime") long time() { return ntime(address()); }
     /** @return the value of the {@code radius} field. */
     public float radius() { return nradius(address()); }
 
@@ -138,7 +134,6 @@ public class XrSpatialAnchorsQueryInfoRadiusML extends Struct<XrSpatialAnchorsQu
         center(center);
         time(time);
         radius(radius);
-
         return this;
     }
 
@@ -168,7 +163,7 @@ public class XrSpatialAnchorsQueryInfoRadiusML extends Struct<XrSpatialAnchorsQu
 
     /** Returns a new {@code XrSpatialAnchorsQueryInfoRadiusML} instance allocated with {@link BufferUtils}. */
     public static XrSpatialAnchorsQueryInfoRadiusML create() {
-        ByteBuffer container = BufferUtils.createByteBuffer(SIZEOF);
+        var container = BufferUtils.createByteBuffer(SIZEOF);
         return new XrSpatialAnchorsQueryInfoRadiusML(memAddress(container), container);
     }
 
@@ -211,7 +206,7 @@ public class XrSpatialAnchorsQueryInfoRadiusML extends Struct<XrSpatialAnchorsQu
      * @param capacity the buffer capacity
      */
     public static XrSpatialAnchorsQueryInfoRadiusML.Buffer create(int capacity) {
-        ByteBuffer container = __create(capacity, SIZEOF);
+        var container = __create(capacity, SIZEOF);
         return new Buffer(memAddress(container), container, -1, 0, capacity, capacity);
     }
 
@@ -275,17 +270,17 @@ public class XrSpatialAnchorsQueryInfoRadiusML extends Struct<XrSpatialAnchorsQu
 
     // -----------------------------------
 
-    /** Unsafe version of {@link #type}. */
+    /** Unsafe version of {@link #type() type}. */
     public static int ntype(long struct) { return memGetInt(struct + XrSpatialAnchorsQueryInfoRadiusML.TYPE); }
-    /** Unsafe version of {@link #next}. */
+    /** Unsafe version of {@link #next() next}. */
     public static long nnext(long struct) { return memGetAddress(struct + XrSpatialAnchorsQueryInfoRadiusML.NEXT); }
-    /** Unsafe version of {@link #baseSpace}. */
+    /** Unsafe version of {@link #baseSpace() baseSpace}. */
     public static long nbaseSpace(long struct) { return memGetAddress(struct + XrSpatialAnchorsQueryInfoRadiusML.BASESPACE); }
-    /** Unsafe version of {@link #center}. */
+    /** Unsafe version of {@link #center() center}. */
     public static XrVector3f ncenter(long struct) { return XrVector3f.create(struct + XrSpatialAnchorsQueryInfoRadiusML.CENTER); }
-    /** Unsafe version of {@link #time}. */
+    /** Unsafe version of {@link #time() time}. */
     public static long ntime(long struct) { return memGetLong(struct + XrSpatialAnchorsQueryInfoRadiusML.TIME); }
-    /** Unsafe version of {@link #radius}. */
+    /** Unsafe version of {@link #radius() radius}. */
     public static float nradius(long struct) { return memGetFloat(struct + XrSpatialAnchorsQueryInfoRadiusML.RADIUS); }
 
     /** Unsafe version of {@link #type(int) type}. */
@@ -354,19 +349,15 @@ public class XrSpatialAnchorsQueryInfoRadiusML extends Struct<XrSpatialAnchorsQu
         }
 
         /** @return the value of the {@code type} field. */
-        @NativeType("XrStructureType")
-        public int type() { return XrSpatialAnchorsQueryInfoRadiusML.ntype(address()); }
+        public @NativeType("XrStructureType") int type() { return XrSpatialAnchorsQueryInfoRadiusML.ntype(address()); }
         /** @return the value of the {@code next} field. */
-        @NativeType("void const *")
-        public long next() { return XrSpatialAnchorsQueryInfoRadiusML.nnext(address()); }
+        public @NativeType("void const *") long next() { return XrSpatialAnchorsQueryInfoRadiusML.nnext(address()); }
         /** @return the value of the {@code baseSpace} field. */
-        @NativeType("XrSpace")
-        public long baseSpace() { return XrSpatialAnchorsQueryInfoRadiusML.nbaseSpace(address()); }
+        public @NativeType("XrSpace") long baseSpace() { return XrSpatialAnchorsQueryInfoRadiusML.nbaseSpace(address()); }
         /** @return a {@link XrVector3f} view of the {@code center} field. */
         public XrVector3f center() { return XrSpatialAnchorsQueryInfoRadiusML.ncenter(address()); }
         /** @return the value of the {@code time} field. */
-        @NativeType("XrTime")
-        public long time() { return XrSpatialAnchorsQueryInfoRadiusML.ntime(address()); }
+        public @NativeType("XrTime") long time() { return XrSpatialAnchorsQueryInfoRadiusML.ntime(address()); }
         /** @return the value of the {@code radius} field. */
         public float radius() { return XrSpatialAnchorsQueryInfoRadiusML.nradius(address()); }
 

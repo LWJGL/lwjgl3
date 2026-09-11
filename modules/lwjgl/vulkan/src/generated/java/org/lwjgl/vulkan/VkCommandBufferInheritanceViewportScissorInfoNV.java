@@ -13,7 +13,6 @@ import org.lwjgl.*;
 import org.lwjgl.system.*;
 
 import static org.lwjgl.system.MemoryUtil.*;
-import static org.lwjgl.system.MemoryStack.*;
 
 /**
  * <pre><code>
@@ -42,7 +41,7 @@ public class VkCommandBufferInheritanceViewportScissorInfoNV extends Struct<VkCo
         PVIEWPORTDEPTHS;
 
     static {
-        Layout layout = __struct(
+        var layout = __struct(
             __member(4),
             __member(POINTER_SIZE),
             __member(4),
@@ -76,27 +75,23 @@ public class VkCommandBufferInheritanceViewportScissorInfoNV extends Struct<VkCo
      * <p>The created instance holds a strong reference to the container object.</p>
      */
     public VkCommandBufferInheritanceViewportScissorInfoNV(ByteBuffer container) {
-        super(memAddress(container), __checkContainer(container, SIZEOF));
+        __checkContainer(container, SIZEOF);
+        super(memAddress(container), container);
     }
 
     @Override
     public int sizeof() { return SIZEOF; }
 
     /** @return the value of the {@code sType} field. */
-    @NativeType("VkStructureType")
-    public int sType() { return nsType(address()); }
+    public @NativeType("VkStructureType") int sType() { return nsType(address()); }
     /** @return the value of the {@code pNext} field. */
-    @NativeType("void const *")
-    public long pNext() { return npNext(address()); }
+    public @NativeType("void const *") long pNext() { return npNext(address()); }
     /** @return the value of the {@code viewportScissor2D} field. */
-    @NativeType("VkBool32")
-    public boolean viewportScissor2D() { return nviewportScissor2D(address()) != 0; }
+    public @NativeType("VkBool32") boolean viewportScissor2D() { return nviewportScissor2D(address()) != 0; }
     /** @return the value of the {@code viewportDepthCount} field. */
-    @NativeType("uint32_t")
-    public int viewportDepthCount() { return nviewportDepthCount(address()); }
+    public @NativeType("uint32_t") int viewportDepthCount() { return nviewportDepthCount(address()); }
     /** @return a {@link VkViewport} view of the struct pointed to by the {@code pViewportDepths} field. */
-    @NativeType("VkViewport const *")
-    public @Nullable VkViewport pViewportDepths() { return npViewportDepths(address()); }
+    public @Nullable @NativeType("VkViewport const *") VkViewport pViewportDepths() { return npViewportDepths(address()); }
 
     /** Sets the specified value to the {@code sType} field. */
     public VkCommandBufferInheritanceViewportScissorInfoNV sType(@NativeType("VkStructureType") int value) { nsType(address(), value); return this; }
@@ -124,7 +119,6 @@ public class VkCommandBufferInheritanceViewportScissorInfoNV extends Struct<VkCo
         viewportScissor2D(viewportScissor2D);
         viewportDepthCount(viewportDepthCount);
         pViewportDepths(pViewportDepths);
-
         return this;
     }
 
@@ -154,7 +148,7 @@ public class VkCommandBufferInheritanceViewportScissorInfoNV extends Struct<VkCo
 
     /** Returns a new {@code VkCommandBufferInheritanceViewportScissorInfoNV} instance allocated with {@link BufferUtils}. */
     public static VkCommandBufferInheritanceViewportScissorInfoNV create() {
-        ByteBuffer container = BufferUtils.createByteBuffer(SIZEOF);
+        var container = BufferUtils.createByteBuffer(SIZEOF);
         return new VkCommandBufferInheritanceViewportScissorInfoNV(memAddress(container), container);
     }
 
@@ -192,7 +186,7 @@ public class VkCommandBufferInheritanceViewportScissorInfoNV extends Struct<VkCo
      * @param capacity the buffer capacity
      */
     public static VkCommandBufferInheritanceViewportScissorInfoNV.Buffer create(int capacity) {
-        ByteBuffer container = __create(capacity, SIZEOF);
+        var container = __create(capacity, SIZEOF);
         return new Buffer(memAddress(container), container, -1, 0, capacity, capacity);
     }
 
@@ -251,15 +245,15 @@ public class VkCommandBufferInheritanceViewportScissorInfoNV extends Struct<VkCo
 
     // -----------------------------------
 
-    /** Unsafe version of {@link #sType}. */
+    /** Unsafe version of {@link #sType() sType}. */
     public static int nsType(long struct) { return memGetInt(struct + VkCommandBufferInheritanceViewportScissorInfoNV.STYPE); }
-    /** Unsafe version of {@link #pNext}. */
+    /** Unsafe version of {@link #pNext() pNext}. */
     public static long npNext(long struct) { return memGetAddress(struct + VkCommandBufferInheritanceViewportScissorInfoNV.PNEXT); }
-    /** Unsafe version of {@link #viewportScissor2D}. */
+    /** Unsafe version of {@link #viewportScissor2D() viewportScissor2D}. */
     public static int nviewportScissor2D(long struct) { return memGetInt(struct + VkCommandBufferInheritanceViewportScissorInfoNV.VIEWPORTSCISSOR2D); }
-    /** Unsafe version of {@link #viewportDepthCount}. */
+    /** Unsafe version of {@link #viewportDepthCount() viewportDepthCount}. */
     public static int nviewportDepthCount(long struct) { return memGetInt(struct + VkCommandBufferInheritanceViewportScissorInfoNV.VIEWPORTDEPTHCOUNT); }
-    /** Unsafe version of {@link #pViewportDepths}. */
+    /** Unsafe version of {@link #pViewportDepths() pViewportDepths}. */
     public static @Nullable VkViewport npViewportDepths(long struct) { return VkViewport.createSafe(memGetAddress(struct + VkCommandBufferInheritanceViewportScissorInfoNV.PVIEWPORTDEPTHS)); }
 
     /** Unsafe version of {@link #sType(int) sType}. */
@@ -317,20 +311,15 @@ public class VkCommandBufferInheritanceViewportScissorInfoNV extends Struct<VkCo
         }
 
         /** @return the value of the {@code sType} field. */
-        @NativeType("VkStructureType")
-        public int sType() { return VkCommandBufferInheritanceViewportScissorInfoNV.nsType(address()); }
+        public @NativeType("VkStructureType") int sType() { return VkCommandBufferInheritanceViewportScissorInfoNV.nsType(address()); }
         /** @return the value of the {@code pNext} field. */
-        @NativeType("void const *")
-        public long pNext() { return VkCommandBufferInheritanceViewportScissorInfoNV.npNext(address()); }
+        public @NativeType("void const *") long pNext() { return VkCommandBufferInheritanceViewportScissorInfoNV.npNext(address()); }
         /** @return the value of the {@code viewportScissor2D} field. */
-        @NativeType("VkBool32")
-        public boolean viewportScissor2D() { return VkCommandBufferInheritanceViewportScissorInfoNV.nviewportScissor2D(address()) != 0; }
+        public @NativeType("VkBool32") boolean viewportScissor2D() { return VkCommandBufferInheritanceViewportScissorInfoNV.nviewportScissor2D(address()) != 0; }
         /** @return the value of the {@code viewportDepthCount} field. */
-        @NativeType("uint32_t")
-        public int viewportDepthCount() { return VkCommandBufferInheritanceViewportScissorInfoNV.nviewportDepthCount(address()); }
+        public @NativeType("uint32_t") int viewportDepthCount() { return VkCommandBufferInheritanceViewportScissorInfoNV.nviewportDepthCount(address()); }
         /** @return a {@link VkViewport} view of the struct pointed to by the {@code pViewportDepths} field. */
-        @NativeType("VkViewport const *")
-        public @Nullable VkViewport pViewportDepths() { return VkCommandBufferInheritanceViewportScissorInfoNV.npViewportDepths(address()); }
+        public @Nullable @NativeType("VkViewport const *") VkViewport pViewportDepths() { return VkCommandBufferInheritanceViewportScissorInfoNV.npViewportDepths(address()); }
 
         /** Sets the specified value to the {@code sType} field. */
         public VkCommandBufferInheritanceViewportScissorInfoNV.Buffer sType(@NativeType("VkStructureType") int value) { VkCommandBufferInheritanceViewportScissorInfoNV.nsType(address(), value); return this; }

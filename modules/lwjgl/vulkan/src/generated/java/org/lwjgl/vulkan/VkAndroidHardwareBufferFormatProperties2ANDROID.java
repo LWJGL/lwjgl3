@@ -13,7 +13,6 @@ import org.lwjgl.*;
 import org.lwjgl.system.*;
 
 import static org.lwjgl.system.MemoryUtil.*;
-import static org.lwjgl.system.MemoryStack.*;
 
 /**
  * <pre><code>
@@ -54,7 +53,7 @@ public class VkAndroidHardwareBufferFormatProperties2ANDROID extends Struct<VkAn
     static {
         VkComponentMapping.createSafe(NULL);
 
-        Layout layout = __struct(
+        var layout = __struct(
             __member(4),
             __member(POINTER_SIZE),
             __member(4),
@@ -98,41 +97,33 @@ public class VkAndroidHardwareBufferFormatProperties2ANDROID extends Struct<VkAn
      * <p>The created instance holds a strong reference to the container object.</p>
      */
     public VkAndroidHardwareBufferFormatProperties2ANDROID(ByteBuffer container) {
-        super(memAddress(container), __checkContainer(container, SIZEOF));
+        __checkContainer(container, SIZEOF);
+        super(memAddress(container), container);
     }
 
     @Override
     public int sizeof() { return SIZEOF; }
 
     /** @return the value of the {@code sType} field. */
-    @NativeType("VkStructureType")
-    public int sType() { return nsType(address()); }
+    public @NativeType("VkStructureType") int sType() { return nsType(address()); }
     /** @return the value of the {@code pNext} field. */
-    @NativeType("void *")
-    public long pNext() { return npNext(address()); }
+    public @NativeType("void *") long pNext() { return npNext(address()); }
     /** @return the value of the {@code format} field. */
-    @NativeType("VkFormat")
-    public int format() { return nformat(address()); }
+    public @NativeType("VkFormat") int format() { return nformat(address()); }
     /** @return the value of the {@code externalFormat} field. */
-    @NativeType("uint64_t")
-    public long externalFormat() { return nexternalFormat(address()); }
+    public @NativeType("uint64_t") long externalFormat() { return nexternalFormat(address()); }
     /** @return the value of the {@code formatFeatures} field. */
-    @NativeType("VkFormatFeatureFlags2")
-    public long formatFeatures() { return nformatFeatures(address()); }
+    public @NativeType("VkFormatFeatureFlags2") long formatFeatures() { return nformatFeatures(address()); }
     /** @return a {@link VkComponentMapping} view of the {@code samplerYcbcrConversionComponents} field. */
     public VkComponentMapping samplerYcbcrConversionComponents() { return nsamplerYcbcrConversionComponents(address()); }
     /** @return the value of the {@code suggestedYcbcrModel} field. */
-    @NativeType("VkSamplerYcbcrModelConversion")
-    public int suggestedYcbcrModel() { return nsuggestedYcbcrModel(address()); }
+    public @NativeType("VkSamplerYcbcrModelConversion") int suggestedYcbcrModel() { return nsuggestedYcbcrModel(address()); }
     /** @return the value of the {@code suggestedYcbcrRange} field. */
-    @NativeType("VkSamplerYcbcrRange")
-    public int suggestedYcbcrRange() { return nsuggestedYcbcrRange(address()); }
+    public @NativeType("VkSamplerYcbcrRange") int suggestedYcbcrRange() { return nsuggestedYcbcrRange(address()); }
     /** @return the value of the {@code suggestedXChromaOffset} field. */
-    @NativeType("VkChromaLocation")
-    public int suggestedXChromaOffset() { return nsuggestedXChromaOffset(address()); }
+    public @NativeType("VkChromaLocation") int suggestedXChromaOffset() { return nsuggestedXChromaOffset(address()); }
     /** @return the value of the {@code suggestedYChromaOffset} field. */
-    @NativeType("VkChromaLocation")
-    public int suggestedYChromaOffset() { return nsuggestedYChromaOffset(address()); }
+    public @NativeType("VkChromaLocation") int suggestedYChromaOffset() { return nsuggestedYChromaOffset(address()); }
 
     /** Sets the specified value to the {@code sType} field. */
     public VkAndroidHardwareBufferFormatProperties2ANDROID sType(@NativeType("VkStructureType") int value) { nsType(address(), value); return this; }
@@ -148,7 +139,6 @@ public class VkAndroidHardwareBufferFormatProperties2ANDROID extends Struct<VkAn
     ) {
         sType(sType);
         pNext(pNext);
-
         return this;
     }
 
@@ -178,7 +168,7 @@ public class VkAndroidHardwareBufferFormatProperties2ANDROID extends Struct<VkAn
 
     /** Returns a new {@code VkAndroidHardwareBufferFormatProperties2ANDROID} instance allocated with {@link BufferUtils}. */
     public static VkAndroidHardwareBufferFormatProperties2ANDROID create() {
-        ByteBuffer container = BufferUtils.createByteBuffer(SIZEOF);
+        var container = BufferUtils.createByteBuffer(SIZEOF);
         return new VkAndroidHardwareBufferFormatProperties2ANDROID(memAddress(container), container);
     }
 
@@ -216,7 +206,7 @@ public class VkAndroidHardwareBufferFormatProperties2ANDROID extends Struct<VkAn
      * @param capacity the buffer capacity
      */
     public static VkAndroidHardwareBufferFormatProperties2ANDROID.Buffer create(int capacity) {
-        ByteBuffer container = __create(capacity, SIZEOF);
+        var container = __create(capacity, SIZEOF);
         return new Buffer(memAddress(container), container, -1, 0, capacity, capacity);
     }
 
@@ -275,25 +265,25 @@ public class VkAndroidHardwareBufferFormatProperties2ANDROID extends Struct<VkAn
 
     // -----------------------------------
 
-    /** Unsafe version of {@link #sType}. */
+    /** Unsafe version of {@link #sType() sType}. */
     public static int nsType(long struct) { return memGetInt(struct + VkAndroidHardwareBufferFormatProperties2ANDROID.STYPE); }
-    /** Unsafe version of {@link #pNext}. */
+    /** Unsafe version of {@link #pNext() pNext}. */
     public static long npNext(long struct) { return memGetAddress(struct + VkAndroidHardwareBufferFormatProperties2ANDROID.PNEXT); }
-    /** Unsafe version of {@link #format}. */
+    /** Unsafe version of {@link #format() format}. */
     public static int nformat(long struct) { return memGetInt(struct + VkAndroidHardwareBufferFormatProperties2ANDROID.FORMAT); }
-    /** Unsafe version of {@link #externalFormat}. */
+    /** Unsafe version of {@link #externalFormat() externalFormat}. */
     public static long nexternalFormat(long struct) { return memGetLong(struct + VkAndroidHardwareBufferFormatProperties2ANDROID.EXTERNALFORMAT); }
-    /** Unsafe version of {@link #formatFeatures}. */
+    /** Unsafe version of {@link #formatFeatures() formatFeatures}. */
     public static long nformatFeatures(long struct) { return memGetLong(struct + VkAndroidHardwareBufferFormatProperties2ANDROID.FORMATFEATURES); }
-    /** Unsafe version of {@link #samplerYcbcrConversionComponents}. */
+    /** Unsafe version of {@link #samplerYcbcrConversionComponents() samplerYcbcrConversionComponents}. */
     public static VkComponentMapping nsamplerYcbcrConversionComponents(long struct) { return VkComponentMapping.create(struct + VkAndroidHardwareBufferFormatProperties2ANDROID.SAMPLERYCBCRCONVERSIONCOMPONENTS); }
-    /** Unsafe version of {@link #suggestedYcbcrModel}. */
+    /** Unsafe version of {@link #suggestedYcbcrModel() suggestedYcbcrModel}. */
     public static int nsuggestedYcbcrModel(long struct) { return memGetInt(struct + VkAndroidHardwareBufferFormatProperties2ANDROID.SUGGESTEDYCBCRMODEL); }
-    /** Unsafe version of {@link #suggestedYcbcrRange}. */
+    /** Unsafe version of {@link #suggestedYcbcrRange() suggestedYcbcrRange}. */
     public static int nsuggestedYcbcrRange(long struct) { return memGetInt(struct + VkAndroidHardwareBufferFormatProperties2ANDROID.SUGGESTEDYCBCRRANGE); }
-    /** Unsafe version of {@link #suggestedXChromaOffset}. */
+    /** Unsafe version of {@link #suggestedXChromaOffset() suggestedXChromaOffset}. */
     public static int nsuggestedXChromaOffset(long struct) { return memGetInt(struct + VkAndroidHardwareBufferFormatProperties2ANDROID.SUGGESTEDXCHROMAOFFSET); }
-    /** Unsafe version of {@link #suggestedYChromaOffset}. */
+    /** Unsafe version of {@link #suggestedYChromaOffset() suggestedYChromaOffset}. */
     public static int nsuggestedYChromaOffset(long struct) { return memGetInt(struct + VkAndroidHardwareBufferFormatProperties2ANDROID.SUGGESTEDYCHROMAOFFSET); }
 
     /** Unsafe version of {@link #sType(int) sType}. */
@@ -345,34 +335,25 @@ public class VkAndroidHardwareBufferFormatProperties2ANDROID extends Struct<VkAn
         }
 
         /** @return the value of the {@code sType} field. */
-        @NativeType("VkStructureType")
-        public int sType() { return VkAndroidHardwareBufferFormatProperties2ANDROID.nsType(address()); }
+        public @NativeType("VkStructureType") int sType() { return VkAndroidHardwareBufferFormatProperties2ANDROID.nsType(address()); }
         /** @return the value of the {@code pNext} field. */
-        @NativeType("void *")
-        public long pNext() { return VkAndroidHardwareBufferFormatProperties2ANDROID.npNext(address()); }
+        public @NativeType("void *") long pNext() { return VkAndroidHardwareBufferFormatProperties2ANDROID.npNext(address()); }
         /** @return the value of the {@code format} field. */
-        @NativeType("VkFormat")
-        public int format() { return VkAndroidHardwareBufferFormatProperties2ANDROID.nformat(address()); }
+        public @NativeType("VkFormat") int format() { return VkAndroidHardwareBufferFormatProperties2ANDROID.nformat(address()); }
         /** @return the value of the {@code externalFormat} field. */
-        @NativeType("uint64_t")
-        public long externalFormat() { return VkAndroidHardwareBufferFormatProperties2ANDROID.nexternalFormat(address()); }
+        public @NativeType("uint64_t") long externalFormat() { return VkAndroidHardwareBufferFormatProperties2ANDROID.nexternalFormat(address()); }
         /** @return the value of the {@code formatFeatures} field. */
-        @NativeType("VkFormatFeatureFlags2")
-        public long formatFeatures() { return VkAndroidHardwareBufferFormatProperties2ANDROID.nformatFeatures(address()); }
+        public @NativeType("VkFormatFeatureFlags2") long formatFeatures() { return VkAndroidHardwareBufferFormatProperties2ANDROID.nformatFeatures(address()); }
         /** @return a {@link VkComponentMapping} view of the {@code samplerYcbcrConversionComponents} field. */
         public VkComponentMapping samplerYcbcrConversionComponents() { return VkAndroidHardwareBufferFormatProperties2ANDROID.nsamplerYcbcrConversionComponents(address()); }
         /** @return the value of the {@code suggestedYcbcrModel} field. */
-        @NativeType("VkSamplerYcbcrModelConversion")
-        public int suggestedYcbcrModel() { return VkAndroidHardwareBufferFormatProperties2ANDROID.nsuggestedYcbcrModel(address()); }
+        public @NativeType("VkSamplerYcbcrModelConversion") int suggestedYcbcrModel() { return VkAndroidHardwareBufferFormatProperties2ANDROID.nsuggestedYcbcrModel(address()); }
         /** @return the value of the {@code suggestedYcbcrRange} field. */
-        @NativeType("VkSamplerYcbcrRange")
-        public int suggestedYcbcrRange() { return VkAndroidHardwareBufferFormatProperties2ANDROID.nsuggestedYcbcrRange(address()); }
+        public @NativeType("VkSamplerYcbcrRange") int suggestedYcbcrRange() { return VkAndroidHardwareBufferFormatProperties2ANDROID.nsuggestedYcbcrRange(address()); }
         /** @return the value of the {@code suggestedXChromaOffset} field. */
-        @NativeType("VkChromaLocation")
-        public int suggestedXChromaOffset() { return VkAndroidHardwareBufferFormatProperties2ANDROID.nsuggestedXChromaOffset(address()); }
+        public @NativeType("VkChromaLocation") int suggestedXChromaOffset() { return VkAndroidHardwareBufferFormatProperties2ANDROID.nsuggestedXChromaOffset(address()); }
         /** @return the value of the {@code suggestedYChromaOffset} field. */
-        @NativeType("VkChromaLocation")
-        public int suggestedYChromaOffset() { return VkAndroidHardwareBufferFormatProperties2ANDROID.nsuggestedYChromaOffset(address()); }
+        public @NativeType("VkChromaLocation") int suggestedYChromaOffset() { return VkAndroidHardwareBufferFormatProperties2ANDROID.nsuggestedYChromaOffset(address()); }
 
         /** Sets the specified value to the {@code sType} field. */
         public VkAndroidHardwareBufferFormatProperties2ANDROID.Buffer sType(@NativeType("VkStructureType") int value) { VkAndroidHardwareBufferFormatProperties2ANDROID.nsType(address(), value); return this; }

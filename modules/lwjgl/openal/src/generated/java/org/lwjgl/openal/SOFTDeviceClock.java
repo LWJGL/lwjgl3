@@ -5,16 +5,25 @@
  */
 package org.lwjgl.openal;
 
+import java.lang.foreign.*;
 import java.nio.*;
 
 import org.lwjgl.system.*;
+import org.lwjgl.system.ffm.*;
 
-import static org.lwjgl.system.Checks.*;
-import static org.lwjgl.system.JNI.*;
 import static org.lwjgl.system.MemoryStack.*;
 import static org.lwjgl.system.MemoryUtil.*;
+import static org.lwjgl.system.ffm.FFM.*;
 
 public class SOFTDeviceClock {
+
+    public static final Binding $ = ffmGenerate(Binding.class, ALC.LIBRARY_CONFIG);
+
+    @FFMFunctionAddress
+    @FFMPrefix("alc")
+    public interface Binding {
+        void GetInteger64vSOFT(MemorySegment __functionAddress, @FFMNullable @FFMPointer long device, int pname, int size, @FFMPointer long values);
+    }
 
     public static final int
         ALC_DEVICE_CLOCK_SOFT         = 0x1600,
@@ -33,40 +42,26 @@ public class SOFTDeviceClock {
 
     /** {@code ALCvoid alcGetInteger64vSOFT(ALCdevice * device, ALCenum pname, ALsizei size, ALCint64SOFT * values)} */
     public static void nalcGetInteger64vSOFT(long device, int pname, int size, long values) {
-		long __functionAddress = ALC.getICD().alcGetInteger64vSOFT;
-        if (CHECKS) {
-            check(__functionAddress);
-        }
-        invokePPV(device, pname, size, values, __functionAddress);
+        var __functionAddress = ALC.getICD().alcGetInteger64vSOFT;
+        $.GetInteger64vSOFT(__functionAddress, device, pname, size, values);
     }
 
     /** {@code ALCvoid alcGetInteger64vSOFT(ALCdevice * device, ALCenum pname, ALsizei size, ALCint64SOFT * values)} */
-    @NativeType("ALCvoid")
-    public static void alcGetInteger64vSOFT(@NativeType("ALCdevice *") long device, @NativeType("ALCenum") int pname, @NativeType("ALCint64SOFT *") LongBuffer values) {
+    public static @NativeType("ALCvoid") void alcGetInteger64vSOFT(@NativeType("ALCdevice *") long device, @NativeType("ALCenum") int pname, @NativeType("ALCint64SOFT *") LongBuffer values) {
         nalcGetInteger64vSOFT(device, pname, values.remaining(), memAddress(values));
     }
 
     /** {@code ALCvoid alcGetInteger64vSOFT(ALCdevice * device, ALCenum pname, ALsizei size, ALCint64SOFT * values)} */
-    @NativeType("ALCvoid")
-    public static long alcGetInteger64vSOFT(@NativeType("ALCdevice *") long device, @NativeType("ALCenum") int pname) {
-        MemoryStack stack = stackGet(); int stackPointer = stack.getPointer();
+    public static @NativeType("ALCvoid") long alcGetInteger64vSOFT(@NativeType("ALCdevice *") long device, @NativeType("ALCenum") int pname) {
+        var stack = stackGet();
+        var stackPointer = stack.getPointer();
         try {
-            LongBuffer values = stack.callocLong(1);
+            var values = stack.callocLong(1);
             nalcGetInteger64vSOFT(device, pname, 1, memAddress(values));
             return values.get(0);
         } finally {
             stack.setPointer(stackPointer);
         }
-    }
-
-    /** {@code ALCvoid alcGetInteger64vSOFT(ALCdevice * device, ALCenum pname, ALsizei size, ALCint64SOFT * values)} */
-    @NativeType("ALCvoid")
-    public static void alcGetInteger64vSOFT(@NativeType("ALCdevice *") long device, @NativeType("ALCenum") int pname, @NativeType("ALCint64SOFT *") long[] values) {
-		long __functionAddress = ALC.getICD().alcGetInteger64vSOFT;
-        if (CHECKS) {
-            check(__functionAddress);
-        }
-        invokePPV(device, pname, values.length, values, __functionAddress);
     }
 
 }

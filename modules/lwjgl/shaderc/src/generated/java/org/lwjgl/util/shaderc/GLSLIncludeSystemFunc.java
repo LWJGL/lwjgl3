@@ -8,41 +8,31 @@ package org.lwjgl.util.shaderc;
 import org.jspecify.annotations.*;
 
 import org.lwjgl.system.*;
+import org.lwjgl.system.ffm.*;
 
 import static org.lwjgl.system.MemoryUtil.*;
+import static org.lwjgl.system.ffm.FFM.*;
 
 /** Callback function: {@link #invoke glsl_include_system_func} */
-public abstract class GLSLIncludeSystemFunc extends Callback implements GLSLIncludeSystemFuncI {
+@FunctionalInterface
+@NativeType("glsl_include_system_func")
+public interface GLSLIncludeSystemFunc extends Callback {
 
-    /**
-     * Creates a {@code GLSLIncludeSystemFunc} instance from the specified function pointer.
-     *
-     * @return the new {@code GLSLIncludeSystemFunc}
-     */
-    public static GLSLIncludeSystemFunc create(long functionPointer) { return create(Callback.get(functionPointer), functionPointer); }
+    UpcallBinder<GLSLIncludeSystemFunc> $ = ffmUpcall(GLSLIncludeSystemFunc.class, Shaderc.LazyInit.BINDER_CONFIG);
+
+    @Override
+    default UpcallBinder<GLSLIncludeSystemFunc> binder() { return $; }
+
+    /** Creates a {@code GLSLIncludeSystemFunc} instance from the specified function pointer. */
+    static GLSLIncludeSystemFunc create(long functionPointer) { return $.container(Upcalls.get(functionPointer), functionPointer); }
 
     /** Like {@link #create(long) create}, but returns {@code null} if {@code functionPointer} is {@code NULL}. */
-    public static @Nullable GLSLIncludeSystemFunc createSafe(long functionPointer) { return functionPointer == NULL ? null : create(functionPointer); }
+    static @Nullable GLSLIncludeSystemFunc createSafe(long functionPointer) { return functionPointer == NULL ? null : create(functionPointer); }
 
-    /** Creates a {@code GLSLIncludeSystemFunc} instance that delegates to the specified {@code GLSLIncludeSystemFuncI} instance. */
-    public static GLSLIncludeSystemFunc create(GLSLIncludeSystemFuncI instance) { return create(instance, instance.address()); }
+    /** Creates a {@code GLSLIncludeSystemFunc} instance that delegates to the specified callback. */
+    static GLSLIncludeSystemFunc create(GLSLIncludeSystemFunc instance) { return $.container(instance, instance.address()); }
 
-    private static GLSLIncludeSystemFunc create(GLSLIncludeSystemFuncI instance, long functionPointer) {
-        return instance instanceof GLSLIncludeSystemFunc
-            ? (GLSLIncludeSystemFunc)instance
-            : new GLSLIncludeSystemFunc(functionPointer) {
-                @Override public long invoke(long ctx, long header_name, long includer_name, long include_depth) {
-                    return instance.invoke(ctx, header_name, includer_name, include_depth);
-                }
-            };
-    }
-
-    protected GLSLIncludeSystemFunc() {
-        super(DESCRIPTOR);
-    }
-
-    GLSLIncludeSystemFunc(long functionPointer) {
-        super(functionPointer);
-    }
+    /** {@code glsl_include_result_t * (* glsl_include_system_func) (void * ctx, char const * header_name, char const * includer_name, size_t include_depth)} */
+    @FFMPointer @NativeType("glsl_include_result_t *") long invoke(@FFMPointer @NativeType("void *") long ctx, @FFMPointer @NativeType("char const *") long header_name, @FFMPointer @NativeType("char const *") long includer_name, @FFMPointer @NativeType("size_t") long include_depth);
 
 }

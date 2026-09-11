@@ -13,7 +13,6 @@ import org.lwjgl.*;
 import org.lwjgl.system.*;
 
 import static org.lwjgl.system.MemoryUtil.*;
-import static org.lwjgl.system.MemoryStack.*;
 
 /**
  * <pre>{@code
@@ -44,14 +43,14 @@ public class rpmalloc_interface_t extends Struct<rpmalloc_interface_t> implement
         ERROR_CALLBACK;
 
     static {
-        java.util.Objects.requireNonNull(rpmalloc_interface_memory_mapI.DESCRIPTOR);
-        java.util.Objects.requireNonNull(rpmalloc_interface_memory_commitI.DESCRIPTOR);
-        java.util.Objects.requireNonNull(rpmalloc_interface_memory_decommitI.DESCRIPTOR);
-        java.util.Objects.requireNonNull(rpmalloc_interface_memory_unmapI.DESCRIPTOR);
-        java.util.Objects.requireNonNull(rpmalloc_interface_map_fail_callbackI.DESCRIPTOR);
-        java.util.Objects.requireNonNull(rpmalloc_interface_error_callbackI.DESCRIPTOR);
+        java.util.Objects.requireNonNull(rpmalloc_interface_memory_map.$);
+        java.util.Objects.requireNonNull(rpmalloc_interface_memory_commit.$);
+        java.util.Objects.requireNonNull(rpmalloc_interface_memory_decommit.$);
+        java.util.Objects.requireNonNull(rpmalloc_interface_memory_unmap.$);
+        java.util.Objects.requireNonNull(rpmalloc_interface_map_fail_callback.$);
+        java.util.Objects.requireNonNull(rpmalloc_interface_error_callback.$);
 
-        Layout layout = __struct(
+        var layout = __struct(
             __member(POINTER_SIZE),
             __member(POINTER_SIZE),
             __member(POINTER_SIZE),
@@ -87,52 +86,47 @@ public class rpmalloc_interface_t extends Struct<rpmalloc_interface_t> implement
      * <p>The created instance holds a strong reference to the container object.</p>
      */
     public rpmalloc_interface_t(ByteBuffer container) {
-        super(memAddress(container), __checkContainer(container, SIZEOF));
+        __checkContainer(container, SIZEOF);
+        super(memAddress(container), container);
     }
 
     @Override
     public int sizeof() { return SIZEOF; }
 
     /** @return the value of the {@code memory_map} field. */
-    @NativeType("void * (*) (size_t, size_t, size_t *, size_t *)")
-    public @Nullable rpmalloc_interface_memory_map memory_map() { return nmemory_map(address()); }
+    public @Nullable @NativeType("void * (*) (size_t, size_t, size_t *, size_t *)") rpmalloc_interface_memory_map memory_map() { return nmemory_map(address()); }
     /** @return the value of the {@code memory_commit} field. */
-    @NativeType("int (*) (void *, size_t)")
-    public @Nullable rpmalloc_interface_memory_commit memory_commit() { return nmemory_commit(address()); }
+    public @Nullable @NativeType("int (*) (void *, size_t)") rpmalloc_interface_memory_commit memory_commit() { return nmemory_commit(address()); }
     /** @return the value of the {@code memory_decommit} field. */
-    @NativeType("int (*) (void *, size_t)")
-    public @Nullable rpmalloc_interface_memory_decommit memory_decommit() { return nmemory_decommit(address()); }
+    public @Nullable @NativeType("int (*) (void *, size_t)") rpmalloc_interface_memory_decommit memory_decommit() { return nmemory_decommit(address()); }
     /** @return the value of the {@code memory_unmap} field. */
-    @NativeType("void (*) (void *, size_t, size_t)")
-    public @Nullable rpmalloc_interface_memory_unmap memory_unmap() { return nmemory_unmap(address()); }
+    public @Nullable @NativeType("void (*) (void *, size_t, size_t)") rpmalloc_interface_memory_unmap memory_unmap() { return nmemory_unmap(address()); }
     /** @return the value of the {@code map_fail_callback} field. */
-    @NativeType("int (*) (size_t)")
-    public @Nullable rpmalloc_interface_map_fail_callback map_fail_callback() { return nmap_fail_callback(address()); }
+    public @Nullable @NativeType("int (*) (size_t)") rpmalloc_interface_map_fail_callback map_fail_callback() { return nmap_fail_callback(address()); }
     /** @return the value of the {@code error_callback} field. */
-    @NativeType("void (*) (char const *)")
-    public @Nullable rpmalloc_interface_error_callback error_callback() { return nerror_callback(address()); }
+    public @Nullable @NativeType("void (*) (char const *)") rpmalloc_interface_error_callback error_callback() { return nerror_callback(address()); }
 
     /** Sets the specified value to the {@code memory_map} field. */
-    public rpmalloc_interface_t memory_map(@Nullable @NativeType("void * (*) (size_t, size_t, size_t *, size_t *)") rpmalloc_interface_memory_mapI value) { nmemory_map(address(), value); return this; }
+    public rpmalloc_interface_t memory_map(@Nullable @NativeType("void * (*) (size_t, size_t, size_t *, size_t *)") rpmalloc_interface_memory_map value) { nmemory_map(address(), value); return this; }
     /** Sets the specified value to the {@code memory_commit} field. */
-    public rpmalloc_interface_t memory_commit(@Nullable @NativeType("int (*) (void *, size_t)") rpmalloc_interface_memory_commitI value) { nmemory_commit(address(), value); return this; }
+    public rpmalloc_interface_t memory_commit(@Nullable @NativeType("int (*) (void *, size_t)") rpmalloc_interface_memory_commit value) { nmemory_commit(address(), value); return this; }
     /** Sets the specified value to the {@code memory_decommit} field. */
-    public rpmalloc_interface_t memory_decommit(@Nullable @NativeType("int (*) (void *, size_t)") rpmalloc_interface_memory_decommitI value) { nmemory_decommit(address(), value); return this; }
+    public rpmalloc_interface_t memory_decommit(@Nullable @NativeType("int (*) (void *, size_t)") rpmalloc_interface_memory_decommit value) { nmemory_decommit(address(), value); return this; }
     /** Sets the specified value to the {@code memory_unmap} field. */
-    public rpmalloc_interface_t memory_unmap(@Nullable @NativeType("void (*) (void *, size_t, size_t)") rpmalloc_interface_memory_unmapI value) { nmemory_unmap(address(), value); return this; }
+    public rpmalloc_interface_t memory_unmap(@Nullable @NativeType("void (*) (void *, size_t, size_t)") rpmalloc_interface_memory_unmap value) { nmemory_unmap(address(), value); return this; }
     /** Sets the specified value to the {@code map_fail_callback} field. */
-    public rpmalloc_interface_t map_fail_callback(@Nullable @NativeType("int (*) (size_t)") rpmalloc_interface_map_fail_callbackI value) { nmap_fail_callback(address(), value); return this; }
+    public rpmalloc_interface_t map_fail_callback(@Nullable @NativeType("int (*) (size_t)") rpmalloc_interface_map_fail_callback value) { nmap_fail_callback(address(), value); return this; }
     /** Sets the specified value to the {@code error_callback} field. */
-    public rpmalloc_interface_t error_callback(@Nullable @NativeType("void (*) (char const *)") rpmalloc_interface_error_callbackI value) { nerror_callback(address(), value); return this; }
+    public rpmalloc_interface_t error_callback(@Nullable @NativeType("void (*) (char const *)") rpmalloc_interface_error_callback value) { nerror_callback(address(), value); return this; }
 
     /** Initializes this struct with the specified values. */
     public rpmalloc_interface_t set(
-        rpmalloc_interface_memory_mapI memory_map,
-        rpmalloc_interface_memory_commitI memory_commit,
-        rpmalloc_interface_memory_decommitI memory_decommit,
-        rpmalloc_interface_memory_unmapI memory_unmap,
-        rpmalloc_interface_map_fail_callbackI map_fail_callback,
-        rpmalloc_interface_error_callbackI error_callback
+        @Nullable rpmalloc_interface_memory_map memory_map,
+        @Nullable rpmalloc_interface_memory_commit memory_commit,
+        @Nullable rpmalloc_interface_memory_decommit memory_decommit,
+        @Nullable rpmalloc_interface_memory_unmap memory_unmap,
+        @Nullable rpmalloc_interface_map_fail_callback map_fail_callback,
+        @Nullable rpmalloc_interface_error_callback error_callback
     ) {
         memory_map(memory_map);
         memory_commit(memory_commit);
@@ -140,7 +134,6 @@ public class rpmalloc_interface_t extends Struct<rpmalloc_interface_t> implement
         memory_unmap(memory_unmap);
         map_fail_callback(map_fail_callback);
         error_callback(error_callback);
-
         return this;
     }
 
@@ -170,7 +163,7 @@ public class rpmalloc_interface_t extends Struct<rpmalloc_interface_t> implement
 
     /** Returns a new {@code rpmalloc_interface_t} instance allocated with {@link BufferUtils}. */
     public static rpmalloc_interface_t create() {
-        ByteBuffer container = BufferUtils.createByteBuffer(SIZEOF);
+        var container = BufferUtils.createByteBuffer(SIZEOF);
         return new rpmalloc_interface_t(memAddress(container), container);
     }
 
@@ -204,30 +197,30 @@ public class rpmalloc_interface_t extends Struct<rpmalloc_interface_t> implement
 
     // -----------------------------------
 
-    /** Unsafe version of {@link #memory_map}. */
+    /** Unsafe version of {@link #memory_map() memory_map}. */
     public static @Nullable rpmalloc_interface_memory_map nmemory_map(long struct) { return rpmalloc_interface_memory_map.createSafe(memGetAddress(struct + rpmalloc_interface_t.MEMORY_MAP)); }
-    /** Unsafe version of {@link #memory_commit}. */
+    /** Unsafe version of {@link #memory_commit() memory_commit}. */
     public static @Nullable rpmalloc_interface_memory_commit nmemory_commit(long struct) { return rpmalloc_interface_memory_commit.createSafe(memGetAddress(struct + rpmalloc_interface_t.MEMORY_COMMIT)); }
-    /** Unsafe version of {@link #memory_decommit}. */
+    /** Unsafe version of {@link #memory_decommit() memory_decommit}. */
     public static @Nullable rpmalloc_interface_memory_decommit nmemory_decommit(long struct) { return rpmalloc_interface_memory_decommit.createSafe(memGetAddress(struct + rpmalloc_interface_t.MEMORY_DECOMMIT)); }
-    /** Unsafe version of {@link #memory_unmap}. */
+    /** Unsafe version of {@link #memory_unmap() memory_unmap}. */
     public static @Nullable rpmalloc_interface_memory_unmap nmemory_unmap(long struct) { return rpmalloc_interface_memory_unmap.createSafe(memGetAddress(struct + rpmalloc_interface_t.MEMORY_UNMAP)); }
-    /** Unsafe version of {@link #map_fail_callback}. */
+    /** Unsafe version of {@link #map_fail_callback() map_fail_callback}. */
     public static @Nullable rpmalloc_interface_map_fail_callback nmap_fail_callback(long struct) { return rpmalloc_interface_map_fail_callback.createSafe(memGetAddress(struct + rpmalloc_interface_t.MAP_FAIL_CALLBACK)); }
-    /** Unsafe version of {@link #error_callback}. */
+    /** Unsafe version of {@link #error_callback() error_callback}. */
     public static @Nullable rpmalloc_interface_error_callback nerror_callback(long struct) { return rpmalloc_interface_error_callback.createSafe(memGetAddress(struct + rpmalloc_interface_t.ERROR_CALLBACK)); }
 
-    /** Unsafe version of {@link #memory_map(rpmalloc_interface_memory_mapI) memory_map}. */
-    public static void nmemory_map(long struct, @Nullable rpmalloc_interface_memory_mapI value) { memPutAddress(struct + rpmalloc_interface_t.MEMORY_MAP, memAddressSafe(value)); }
-    /** Unsafe version of {@link #memory_commit(rpmalloc_interface_memory_commitI) memory_commit}. */
-    public static void nmemory_commit(long struct, @Nullable rpmalloc_interface_memory_commitI value) { memPutAddress(struct + rpmalloc_interface_t.MEMORY_COMMIT, memAddressSafe(value)); }
-    /** Unsafe version of {@link #memory_decommit(rpmalloc_interface_memory_decommitI) memory_decommit}. */
-    public static void nmemory_decommit(long struct, @Nullable rpmalloc_interface_memory_decommitI value) { memPutAddress(struct + rpmalloc_interface_t.MEMORY_DECOMMIT, memAddressSafe(value)); }
-    /** Unsafe version of {@link #memory_unmap(rpmalloc_interface_memory_unmapI) memory_unmap}. */
-    public static void nmemory_unmap(long struct, @Nullable rpmalloc_interface_memory_unmapI value) { memPutAddress(struct + rpmalloc_interface_t.MEMORY_UNMAP, memAddressSafe(value)); }
-    /** Unsafe version of {@link #map_fail_callback(rpmalloc_interface_map_fail_callbackI) map_fail_callback}. */
-    public static void nmap_fail_callback(long struct, @Nullable rpmalloc_interface_map_fail_callbackI value) { memPutAddress(struct + rpmalloc_interface_t.MAP_FAIL_CALLBACK, memAddressSafe(value)); }
-    /** Unsafe version of {@link #error_callback(rpmalloc_interface_error_callbackI) error_callback}. */
-    public static void nerror_callback(long struct, @Nullable rpmalloc_interface_error_callbackI value) { memPutAddress(struct + rpmalloc_interface_t.ERROR_CALLBACK, memAddressSafe(value)); }
+    /** Unsafe version of {@link #memory_map(rpmalloc_interface_memory_map) memory_map}. */
+    public static void nmemory_map(long struct, @Nullable rpmalloc_interface_memory_map value) { memPutAddress(struct + rpmalloc_interface_t.MEMORY_MAP, memAddressSafe(value)); }
+    /** Unsafe version of {@link #memory_commit(rpmalloc_interface_memory_commit) memory_commit}. */
+    public static void nmemory_commit(long struct, @Nullable rpmalloc_interface_memory_commit value) { memPutAddress(struct + rpmalloc_interface_t.MEMORY_COMMIT, memAddressSafe(value)); }
+    /** Unsafe version of {@link #memory_decommit(rpmalloc_interface_memory_decommit) memory_decommit}. */
+    public static void nmemory_decommit(long struct, @Nullable rpmalloc_interface_memory_decommit value) { memPutAddress(struct + rpmalloc_interface_t.MEMORY_DECOMMIT, memAddressSafe(value)); }
+    /** Unsafe version of {@link #memory_unmap(rpmalloc_interface_memory_unmap) memory_unmap}. */
+    public static void nmemory_unmap(long struct, @Nullable rpmalloc_interface_memory_unmap value) { memPutAddress(struct + rpmalloc_interface_t.MEMORY_UNMAP, memAddressSafe(value)); }
+    /** Unsafe version of {@link #map_fail_callback(rpmalloc_interface_map_fail_callback) map_fail_callback}. */
+    public static void nmap_fail_callback(long struct, @Nullable rpmalloc_interface_map_fail_callback value) { memPutAddress(struct + rpmalloc_interface_t.MAP_FAIL_CALLBACK, memAddressSafe(value)); }
+    /** Unsafe version of {@link #error_callback(rpmalloc_interface_error_callback) error_callback}. */
+    public static void nerror_callback(long struct, @Nullable rpmalloc_interface_error_callback value) { memPutAddress(struct + rpmalloc_interface_t.ERROR_CALLBACK, memAddressSafe(value)); }
 
 }

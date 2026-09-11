@@ -13,7 +13,6 @@ import org.lwjgl.*;
 import org.lwjgl.system.*;
 
 import static org.lwjgl.system.MemoryUtil.*;
-import static org.lwjgl.system.MemoryStack.*;
 
 /**
  * <pre>{@code
@@ -38,7 +37,7 @@ public class XrEventDataVirtualKeyboardBackspaceMETA extends Struct<XrEventDataV
         KEYBOARD;
 
     static {
-        Layout layout = __struct(
+        var layout = __struct(
             __member(4),
             __member(POINTER_SIZE),
             __member(POINTER_SIZE)
@@ -68,21 +67,19 @@ public class XrEventDataVirtualKeyboardBackspaceMETA extends Struct<XrEventDataV
      * <p>The created instance holds a strong reference to the container object.</p>
      */
     public XrEventDataVirtualKeyboardBackspaceMETA(ByteBuffer container) {
-        super(memAddress(container), __checkContainer(container, SIZEOF));
+        __checkContainer(container, SIZEOF);
+        super(memAddress(container), container);
     }
 
     @Override
     public int sizeof() { return SIZEOF; }
 
     /** @return the value of the {@code type} field. */
-    @NativeType("XrStructureType")
-    public int type() { return ntype(address()); }
+    public @NativeType("XrStructureType") int type() { return ntype(address()); }
     /** @return the value of the {@code next} field. */
-    @NativeType("void const *")
-    public long next() { return nnext(address()); }
+    public @NativeType("void const *") long next() { return nnext(address()); }
     /** @return the value of the {@code keyboard} field. */
-    @NativeType("XrVirtualKeyboardMETA")
-    public long keyboard() { return nkeyboard(address()); }
+    public @NativeType("XrVirtualKeyboardMETA") long keyboard() { return nkeyboard(address()); }
 
     /** Sets the specified value to the {@code type} field. */
     public XrEventDataVirtualKeyboardBackspaceMETA type(@NativeType("XrStructureType") int value) { ntype(address(), value); return this; }
@@ -98,7 +95,6 @@ public class XrEventDataVirtualKeyboardBackspaceMETA extends Struct<XrEventDataV
     ) {
         type(type);
         next(next);
-
         return this;
     }
 
@@ -128,7 +124,7 @@ public class XrEventDataVirtualKeyboardBackspaceMETA extends Struct<XrEventDataV
 
     /** Returns a new {@code XrEventDataVirtualKeyboardBackspaceMETA} instance allocated with {@link BufferUtils}. */
     public static XrEventDataVirtualKeyboardBackspaceMETA create() {
-        ByteBuffer container = BufferUtils.createByteBuffer(SIZEOF);
+        var container = BufferUtils.createByteBuffer(SIZEOF);
         return new XrEventDataVirtualKeyboardBackspaceMETA(memAddress(container), container);
     }
 
@@ -171,7 +167,7 @@ public class XrEventDataVirtualKeyboardBackspaceMETA extends Struct<XrEventDataV
      * @param capacity the buffer capacity
      */
     public static XrEventDataVirtualKeyboardBackspaceMETA.Buffer create(int capacity) {
-        ByteBuffer container = __create(capacity, SIZEOF);
+        var container = __create(capacity, SIZEOF);
         return new Buffer(memAddress(container), container, -1, 0, capacity, capacity);
     }
 
@@ -235,11 +231,11 @@ public class XrEventDataVirtualKeyboardBackspaceMETA extends Struct<XrEventDataV
 
     // -----------------------------------
 
-    /** Unsafe version of {@link #type}. */
+    /** Unsafe version of {@link #type() type}. */
     public static int ntype(long struct) { return memGetInt(struct + XrEventDataVirtualKeyboardBackspaceMETA.TYPE); }
-    /** Unsafe version of {@link #next}. */
+    /** Unsafe version of {@link #next() next}. */
     public static long nnext(long struct) { return memGetAddress(struct + XrEventDataVirtualKeyboardBackspaceMETA.NEXT); }
-    /** Unsafe version of {@link #keyboard}. */
+    /** Unsafe version of {@link #keyboard() keyboard}. */
     public static long nkeyboard(long struct) { return memGetAddress(struct + XrEventDataVirtualKeyboardBackspaceMETA.KEYBOARD); }
 
     /** Unsafe version of {@link #type(int) type}. */
@@ -291,14 +287,11 @@ public class XrEventDataVirtualKeyboardBackspaceMETA extends Struct<XrEventDataV
         }
 
         /** @return the value of the {@code type} field. */
-        @NativeType("XrStructureType")
-        public int type() { return XrEventDataVirtualKeyboardBackspaceMETA.ntype(address()); }
+        public @NativeType("XrStructureType") int type() { return XrEventDataVirtualKeyboardBackspaceMETA.ntype(address()); }
         /** @return the value of the {@code next} field. */
-        @NativeType("void const *")
-        public long next() { return XrEventDataVirtualKeyboardBackspaceMETA.nnext(address()); }
+        public @NativeType("void const *") long next() { return XrEventDataVirtualKeyboardBackspaceMETA.nnext(address()); }
         /** @return the value of the {@code keyboard} field. */
-        @NativeType("XrVirtualKeyboardMETA")
-        public long keyboard() { return XrEventDataVirtualKeyboardBackspaceMETA.nkeyboard(address()); }
+        public @NativeType("XrVirtualKeyboardMETA") long keyboard() { return XrEventDataVirtualKeyboardBackspaceMETA.nkeyboard(address()); }
 
         /** Sets the specified value to the {@code type} field. */
         public XrEventDataVirtualKeyboardBackspaceMETA.Buffer type(@NativeType("XrStructureType") int value) { XrEventDataVirtualKeyboardBackspaceMETA.ntype(address(), value); return this; }

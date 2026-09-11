@@ -5,12 +5,22 @@
  */
 package org.lwjgl.vulkan;
 
-import org.lwjgl.system.*;
+import java.lang.foreign.*;
 
-import static org.lwjgl.system.Checks.*;
-import static org.lwjgl.system.JNI.*;
+import org.lwjgl.system.*;
+import org.lwjgl.system.ffm.*;
+
+import static org.lwjgl.system.ffm.FFM.*;
 
 public class KHRMaintenance1 {
+
+    public static final Binding $ = ffmGenerate(Binding.class, VK.LIBRARY_CONFIG);
+
+    @FFMFunctionAddress
+    @FFMPrefix("vk")
+    public interface Binding {
+        void TrimCommandPoolKHR(MemorySegment __functionAddress, @FFMPointer long device, long commandPool, @FFMUnsigned int flags);
+    }
 
     public static final int VK_KHR_MAINTENANCE_1_SPEC_VERSION = 2;
 
@@ -36,11 +46,8 @@ public class KHRMaintenance1 {
 
     /** {@code void vkTrimCommandPoolKHR(VkDevice device, VkCommandPool commandPool, VkCommandPoolTrimFlags flags)} */
     public static void vkTrimCommandPoolKHR(VkDevice device, @NativeType("VkCommandPool") long commandPool, @NativeType("VkCommandPoolTrimFlags") int flags) {
-        long __functionAddress = device.getCapabilities().vkTrimCommandPoolKHR;
-        if (CHECKS) {
-            check(__functionAddress);
-        }
-        callPJV(device.address(), commandPool, flags, __functionAddress);
+        var __functionAddress = device.capabilities().vkTrimCommandPoolKHR;
+        $.TrimCommandPoolKHR(__functionAddress, device.address(), commandPool, flags);
     }
 
 }

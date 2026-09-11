@@ -13,7 +13,6 @@ import org.lwjgl.*;
 import org.lwjgl.system.*;
 
 import static org.lwjgl.system.MemoryUtil.*;
-import static org.lwjgl.system.MemoryStack.*;
 
 /**
  * <pre>{@code
@@ -37,7 +36,7 @@ public class ParSLPosition extends Struct<ParSLPosition> implements NativeResour
         Y;
 
     static {
-        Layout layout = __struct(
+        var layout = __struct(
             __member(4),
             __member(4)
         );
@@ -65,7 +64,8 @@ public class ParSLPosition extends Struct<ParSLPosition> implements NativeResour
      * <p>The created instance holds a strong reference to the container object.</p>
      */
     public ParSLPosition(ByteBuffer container) {
-        super(memAddress(container), __checkContainer(container, SIZEOF));
+        __checkContainer(container, SIZEOF);
+        super(memAddress(container), container);
     }
 
     @Override
@@ -88,7 +88,6 @@ public class ParSLPosition extends Struct<ParSLPosition> implements NativeResour
     ) {
         x(x);
         y(y);
-
         return this;
     }
 
@@ -118,7 +117,7 @@ public class ParSLPosition extends Struct<ParSLPosition> implements NativeResour
 
     /** Returns a new {@code ParSLPosition} instance allocated with {@link BufferUtils}. */
     public static ParSLPosition create() {
-        ByteBuffer container = BufferUtils.createByteBuffer(SIZEOF);
+        var container = BufferUtils.createByteBuffer(SIZEOF);
         return new ParSLPosition(memAddress(container), container);
     }
 
@@ -156,7 +155,7 @@ public class ParSLPosition extends Struct<ParSLPosition> implements NativeResour
      * @param capacity the buffer capacity
      */
     public static ParSLPosition.Buffer create(int capacity) {
-        ByteBuffer container = __create(capacity, SIZEOF);
+        var container = __create(capacity, SIZEOF);
         return new Buffer(memAddress(container), container, -1, 0, capacity, capacity);
     }
 
@@ -215,9 +214,9 @@ public class ParSLPosition extends Struct<ParSLPosition> implements NativeResour
 
     // -----------------------------------
 
-    /** Unsafe version of {@link #x}. */
+    /** Unsafe version of {@link #x() x}. */
     public static float nx(long struct) { return memGetFloat(struct + ParSLPosition.X); }
-    /** Unsafe version of {@link #y}. */
+    /** Unsafe version of {@link #y() y}. */
     public static float ny(long struct) { return memGetFloat(struct + ParSLPosition.Y); }
 
     /** Unsafe version of {@link #x(float) x}. */

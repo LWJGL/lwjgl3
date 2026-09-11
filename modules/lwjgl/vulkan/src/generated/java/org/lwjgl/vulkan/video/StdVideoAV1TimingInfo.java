@@ -13,7 +13,6 @@ import org.lwjgl.*;
 import org.lwjgl.system.*;
 
 import static org.lwjgl.system.MemoryUtil.*;
-import static org.lwjgl.system.MemoryStack.*;
 
 /**
  * <pre><code>
@@ -42,7 +41,7 @@ public class StdVideoAV1TimingInfo extends Struct<StdVideoAV1TimingInfo> impleme
     static {
         StdVideoAV1TimingInfoFlags.createSafe(NULL);
 
-        Layout layout = __struct(
+        var layout = __struct(
             __member(StdVideoAV1TimingInfoFlags.SIZEOF, StdVideoAV1TimingInfoFlags.ALIGNOF),
             __member(4),
             __member(4),
@@ -74,7 +73,8 @@ public class StdVideoAV1TimingInfo extends Struct<StdVideoAV1TimingInfo> impleme
      * <p>The created instance holds a strong reference to the container object.</p>
      */
     public StdVideoAV1TimingInfo(ByteBuffer container) {
-        super(memAddress(container), __checkContainer(container, SIZEOF));
+        __checkContainer(container, SIZEOF);
+        super(memAddress(container), container);
     }
 
     @Override
@@ -83,14 +83,11 @@ public class StdVideoAV1TimingInfo extends Struct<StdVideoAV1TimingInfo> impleme
     /** @return a {@link StdVideoAV1TimingInfoFlags} view of the {@code flags} field. */
     public StdVideoAV1TimingInfoFlags flags() { return nflags(address()); }
     /** @return the value of the {@code num_units_in_display_tick} field. */
-    @NativeType("uint32_t")
-    public int num_units_in_display_tick() { return nnum_units_in_display_tick(address()); }
+    public @NativeType("uint32_t") int num_units_in_display_tick() { return nnum_units_in_display_tick(address()); }
     /** @return the value of the {@code time_scale} field. */
-    @NativeType("uint32_t")
-    public int time_scale() { return ntime_scale(address()); }
+    public @NativeType("uint32_t") int time_scale() { return ntime_scale(address()); }
     /** @return the value of the {@code num_ticks_per_picture_minus_1} field. */
-    @NativeType("uint32_t")
-    public int num_ticks_per_picture_minus_1() { return nnum_ticks_per_picture_minus_1(address()); }
+    public @NativeType("uint32_t") int num_ticks_per_picture_minus_1() { return nnum_ticks_per_picture_minus_1(address()); }
 
     /** Copies the specified {@link StdVideoAV1TimingInfoFlags} to the {@code flags} field. */
     public StdVideoAV1TimingInfo flags(StdVideoAV1TimingInfoFlags value) { nflags(address(), value); return this; }
@@ -114,7 +111,6 @@ public class StdVideoAV1TimingInfo extends Struct<StdVideoAV1TimingInfo> impleme
         num_units_in_display_tick(num_units_in_display_tick);
         time_scale(time_scale);
         num_ticks_per_picture_minus_1(num_ticks_per_picture_minus_1);
-
         return this;
     }
 
@@ -144,7 +140,7 @@ public class StdVideoAV1TimingInfo extends Struct<StdVideoAV1TimingInfo> impleme
 
     /** Returns a new {@code StdVideoAV1TimingInfo} instance allocated with {@link BufferUtils}. */
     public static StdVideoAV1TimingInfo create() {
-        ByteBuffer container = BufferUtils.createByteBuffer(SIZEOF);
+        var container = BufferUtils.createByteBuffer(SIZEOF);
         return new StdVideoAV1TimingInfo(memAddress(container), container);
     }
 
@@ -182,7 +178,7 @@ public class StdVideoAV1TimingInfo extends Struct<StdVideoAV1TimingInfo> impleme
      * @param capacity the buffer capacity
      */
     public static StdVideoAV1TimingInfo.Buffer create(int capacity) {
-        ByteBuffer container = __create(capacity, SIZEOF);
+        var container = __create(capacity, SIZEOF);
         return new Buffer(memAddress(container), container, -1, 0, capacity, capacity);
     }
 
@@ -241,13 +237,13 @@ public class StdVideoAV1TimingInfo extends Struct<StdVideoAV1TimingInfo> impleme
 
     // -----------------------------------
 
-    /** Unsafe version of {@link #flags}. */
+    /** Unsafe version of {@link #flags() flags}. */
     public static StdVideoAV1TimingInfoFlags nflags(long struct) { return StdVideoAV1TimingInfoFlags.create(struct + StdVideoAV1TimingInfo.FLAGS); }
-    /** Unsafe version of {@link #num_units_in_display_tick}. */
+    /** Unsafe version of {@link #num_units_in_display_tick() num_units_in_display_tick}. */
     public static int nnum_units_in_display_tick(long struct) { return memGetInt(struct + StdVideoAV1TimingInfo.NUM_UNITS_IN_DISPLAY_TICK); }
-    /** Unsafe version of {@link #time_scale}. */
+    /** Unsafe version of {@link #time_scale() time_scale}. */
     public static int ntime_scale(long struct) { return memGetInt(struct + StdVideoAV1TimingInfo.TIME_SCALE); }
-    /** Unsafe version of {@link #num_ticks_per_picture_minus_1}. */
+    /** Unsafe version of {@link #num_ticks_per_picture_minus_1() num_ticks_per_picture_minus_1}. */
     public static int nnum_ticks_per_picture_minus_1(long struct) { return memGetInt(struct + StdVideoAV1TimingInfo.NUM_TICKS_PER_PICTURE_MINUS_1); }
 
     /** Unsafe version of {@link #flags(StdVideoAV1TimingInfoFlags) flags}. */
@@ -305,14 +301,11 @@ public class StdVideoAV1TimingInfo extends Struct<StdVideoAV1TimingInfo> impleme
         /** @return a {@link StdVideoAV1TimingInfoFlags} view of the {@code flags} field. */
         public StdVideoAV1TimingInfoFlags flags() { return StdVideoAV1TimingInfo.nflags(address()); }
         /** @return the value of the {@code num_units_in_display_tick} field. */
-        @NativeType("uint32_t")
-        public int num_units_in_display_tick() { return StdVideoAV1TimingInfo.nnum_units_in_display_tick(address()); }
+        public @NativeType("uint32_t") int num_units_in_display_tick() { return StdVideoAV1TimingInfo.nnum_units_in_display_tick(address()); }
         /** @return the value of the {@code time_scale} field. */
-        @NativeType("uint32_t")
-        public int time_scale() { return StdVideoAV1TimingInfo.ntime_scale(address()); }
+        public @NativeType("uint32_t") int time_scale() { return StdVideoAV1TimingInfo.ntime_scale(address()); }
         /** @return the value of the {@code num_ticks_per_picture_minus_1} field. */
-        @NativeType("uint32_t")
-        public int num_ticks_per_picture_minus_1() { return StdVideoAV1TimingInfo.nnum_ticks_per_picture_minus_1(address()); }
+        public @NativeType("uint32_t") int num_ticks_per_picture_minus_1() { return StdVideoAV1TimingInfo.nnum_ticks_per_picture_minus_1(address()); }
 
         /** Copies the specified {@link StdVideoAV1TimingInfoFlags} to the {@code flags} field. */
         public StdVideoAV1TimingInfo.Buffer flags(StdVideoAV1TimingInfoFlags value) { StdVideoAV1TimingInfo.nflags(address(), value); return this; }

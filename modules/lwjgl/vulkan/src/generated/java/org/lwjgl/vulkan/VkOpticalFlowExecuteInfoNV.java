@@ -14,7 +14,6 @@ import org.lwjgl.system.*;
 
 import static org.lwjgl.system.Checks.*;
 import static org.lwjgl.system.MemoryUtil.*;
-import static org.lwjgl.system.MemoryStack.*;
 
 /**
  * <pre><code>
@@ -43,7 +42,7 @@ public class VkOpticalFlowExecuteInfoNV extends Struct<VkOpticalFlowExecuteInfoN
         PREGIONS;
 
     static {
-        Layout layout = __struct(
+        var layout = __struct(
             __member(4),
             __member(POINTER_SIZE),
             __member(4),
@@ -77,27 +76,23 @@ public class VkOpticalFlowExecuteInfoNV extends Struct<VkOpticalFlowExecuteInfoN
      * <p>The created instance holds a strong reference to the container object.</p>
      */
     public VkOpticalFlowExecuteInfoNV(ByteBuffer container) {
-        super(memAddress(container), __checkContainer(container, SIZEOF));
+        __checkContainer(container, SIZEOF);
+        super(memAddress(container), container);
     }
 
     @Override
     public int sizeof() { return SIZEOF; }
 
     /** @return the value of the {@code sType} field. */
-    @NativeType("VkStructureType")
-    public int sType() { return nsType(address()); }
+    public @NativeType("VkStructureType") int sType() { return nsType(address()); }
     /** @return the value of the {@code pNext} field. */
-    @NativeType("void *")
-    public long pNext() { return npNext(address()); }
+    public @NativeType("void *") long pNext() { return npNext(address()); }
     /** @return the value of the {@code flags} field. */
-    @NativeType("VkOpticalFlowExecuteFlagsNV")
-    public int flags() { return nflags(address()); }
+    public @NativeType("VkOpticalFlowExecuteFlagsNV") int flags() { return nflags(address()); }
     /** @return the value of the {@code regionCount} field. */
-    @NativeType("uint32_t")
-    public int regionCount() { return nregionCount(address()); }
+    public @NativeType("uint32_t") int regionCount() { return nregionCount(address()); }
     /** @return a {@link VkRect2D.Buffer} view of the struct array pointed to by the {@code pRegions} field. */
-    @NativeType("VkRect2D const *")
-    public VkRect2D.@Nullable Buffer pRegions() { return npRegions(address()); }
+    public @NativeType("VkRect2D const *") VkRect2D.@Nullable Buffer pRegions() { return npRegions(address()); }
 
     /** Sets the specified value to the {@code sType} field. */
     public VkOpticalFlowExecuteInfoNV sType(@NativeType("VkStructureType") int value) { nsType(address(), value); return this; }
@@ -121,7 +116,6 @@ public class VkOpticalFlowExecuteInfoNV extends Struct<VkOpticalFlowExecuteInfoN
         pNext(pNext);
         flags(flags);
         pRegions(pRegions);
-
         return this;
     }
 
@@ -151,7 +145,7 @@ public class VkOpticalFlowExecuteInfoNV extends Struct<VkOpticalFlowExecuteInfoN
 
     /** Returns a new {@code VkOpticalFlowExecuteInfoNV} instance allocated with {@link BufferUtils}. */
     public static VkOpticalFlowExecuteInfoNV create() {
-        ByteBuffer container = BufferUtils.createByteBuffer(SIZEOF);
+        var container = BufferUtils.createByteBuffer(SIZEOF);
         return new VkOpticalFlowExecuteInfoNV(memAddress(container), container);
     }
 
@@ -189,7 +183,7 @@ public class VkOpticalFlowExecuteInfoNV extends Struct<VkOpticalFlowExecuteInfoN
      * @param capacity the buffer capacity
      */
     public static VkOpticalFlowExecuteInfoNV.Buffer create(int capacity) {
-        ByteBuffer container = __create(capacity, SIZEOF);
+        var container = __create(capacity, SIZEOF);
         return new Buffer(memAddress(container), container, -1, 0, capacity, capacity);
     }
 
@@ -248,15 +242,15 @@ public class VkOpticalFlowExecuteInfoNV extends Struct<VkOpticalFlowExecuteInfoN
 
     // -----------------------------------
 
-    /** Unsafe version of {@link #sType}. */
+    /** Unsafe version of {@link #sType() sType}. */
     public static int nsType(long struct) { return memGetInt(struct + VkOpticalFlowExecuteInfoNV.STYPE); }
-    /** Unsafe version of {@link #pNext}. */
+    /** Unsafe version of {@link #pNext() pNext}. */
     public static long npNext(long struct) { return memGetAddress(struct + VkOpticalFlowExecuteInfoNV.PNEXT); }
-    /** Unsafe version of {@link #flags}. */
+    /** Unsafe version of {@link #flags() flags}. */
     public static int nflags(long struct) { return memGetInt(struct + VkOpticalFlowExecuteInfoNV.FLAGS); }
-    /** Unsafe version of {@link #regionCount}. */
+    /** Unsafe version of {@link #regionCount() regionCount}. */
     public static int nregionCount(long struct) { return memGetInt(struct + VkOpticalFlowExecuteInfoNV.REGIONCOUNT); }
-    /** Unsafe version of {@link #pRegions}. */
+    /** Unsafe version of {@link #pRegions() pRegions}. */
     public static VkRect2D.@Nullable Buffer npRegions(long struct) { return VkRect2D.createSafe(memGetAddress(struct + VkOpticalFlowExecuteInfoNV.PREGIONS), nregionCount(struct)); }
 
     /** Unsafe version of {@link #sType(int) sType}. */
@@ -268,7 +262,10 @@ public class VkOpticalFlowExecuteInfoNV extends Struct<VkOpticalFlowExecuteInfoN
     /** Sets the specified value to the {@code regionCount} field of the specified {@code struct}. */
     public static void nregionCount(long struct, int value) { memPutInt(struct + VkOpticalFlowExecuteInfoNV.REGIONCOUNT, value); }
     /** Unsafe version of {@link #pRegions(VkRect2D.Buffer) pRegions}. */
-    public static void npRegions(long struct, VkRect2D.@Nullable Buffer value) { memPutAddress(struct + VkOpticalFlowExecuteInfoNV.PREGIONS, memAddressSafe(value)); nregionCount(struct, value == null ? 0 : value.remaining()); }
+    public static void npRegions(long struct, VkRect2D.@Nullable Buffer value) {
+        memPutAddress(struct + VkOpticalFlowExecuteInfoNV.PREGIONS, memAddressSafe(value));
+        nregionCount(struct, value == null ? 0 : value.remaining());
+    }
 
     /**
      * Validates pointer members that should not be {@code NULL}.
@@ -325,20 +322,15 @@ public class VkOpticalFlowExecuteInfoNV extends Struct<VkOpticalFlowExecuteInfoN
         }
 
         /** @return the value of the {@code sType} field. */
-        @NativeType("VkStructureType")
-        public int sType() { return VkOpticalFlowExecuteInfoNV.nsType(address()); }
+        public @NativeType("VkStructureType") int sType() { return VkOpticalFlowExecuteInfoNV.nsType(address()); }
         /** @return the value of the {@code pNext} field. */
-        @NativeType("void *")
-        public long pNext() { return VkOpticalFlowExecuteInfoNV.npNext(address()); }
+        public @NativeType("void *") long pNext() { return VkOpticalFlowExecuteInfoNV.npNext(address()); }
         /** @return the value of the {@code flags} field. */
-        @NativeType("VkOpticalFlowExecuteFlagsNV")
-        public int flags() { return VkOpticalFlowExecuteInfoNV.nflags(address()); }
+        public @NativeType("VkOpticalFlowExecuteFlagsNV") int flags() { return VkOpticalFlowExecuteInfoNV.nflags(address()); }
         /** @return the value of the {@code regionCount} field. */
-        @NativeType("uint32_t")
-        public int regionCount() { return VkOpticalFlowExecuteInfoNV.nregionCount(address()); }
+        public @NativeType("uint32_t") int regionCount() { return VkOpticalFlowExecuteInfoNV.nregionCount(address()); }
         /** @return a {@link VkRect2D.Buffer} view of the struct array pointed to by the {@code pRegions} field. */
-        @NativeType("VkRect2D const *")
-        public VkRect2D.@Nullable Buffer pRegions() { return VkOpticalFlowExecuteInfoNV.npRegions(address()); }
+        public @NativeType("VkRect2D const *") VkRect2D.@Nullable Buffer pRegions() { return VkOpticalFlowExecuteInfoNV.npRegions(address()); }
 
         /** Sets the specified value to the {@code sType} field. */
         public VkOpticalFlowExecuteInfoNV.Buffer sType(@NativeType("VkStructureType") int value) { VkOpticalFlowExecuteInfoNV.nsType(address(), value); return this; }

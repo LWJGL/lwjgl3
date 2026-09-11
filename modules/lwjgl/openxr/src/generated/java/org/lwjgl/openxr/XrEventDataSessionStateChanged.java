@@ -13,7 +13,6 @@ import org.lwjgl.*;
 import org.lwjgl.system.*;
 
 import static org.lwjgl.system.MemoryUtil.*;
-import static org.lwjgl.system.MemoryStack.*;
 
 /**
  * <pre>{@code
@@ -42,7 +41,7 @@ public class XrEventDataSessionStateChanged extends Struct<XrEventDataSessionSta
         TIME;
 
     static {
-        Layout layout = __struct(
+        var layout = __struct(
             __member(4),
             __member(POINTER_SIZE),
             __member(POINTER_SIZE),
@@ -76,27 +75,23 @@ public class XrEventDataSessionStateChanged extends Struct<XrEventDataSessionSta
      * <p>The created instance holds a strong reference to the container object.</p>
      */
     public XrEventDataSessionStateChanged(ByteBuffer container) {
-        super(memAddress(container), __checkContainer(container, SIZEOF));
+        __checkContainer(container, SIZEOF);
+        super(memAddress(container), container);
     }
 
     @Override
     public int sizeof() { return SIZEOF; }
 
     /** @return the value of the {@code type} field. */
-    @NativeType("XrStructureType")
-    public int type() { return ntype(address()); }
+    public @NativeType("XrStructureType") int type() { return ntype(address()); }
     /** @return the value of the {@code next} field. */
-    @NativeType("void const *")
-    public long next() { return nnext(address()); }
+    public @NativeType("void const *") long next() { return nnext(address()); }
     /** @return the value of the {@code session} field. */
-    @NativeType("XrSession")
-    public long session() { return nsession(address()); }
+    public @NativeType("XrSession") long session() { return nsession(address()); }
     /** @return the value of the {@code state} field. */
-    @NativeType("XrSessionState")
-    public int state() { return nstate(address()); }
+    public @NativeType("XrSessionState") int state() { return nstate(address()); }
     /** @return the value of the {@code time} field. */
-    @NativeType("XrTime")
-    public long time() { return ntime(address()); }
+    public @NativeType("XrTime") long time() { return ntime(address()); }
 
     /** Sets the specified value to the {@code type} field. */
     public XrEventDataSessionStateChanged type(@NativeType("XrStructureType") int value) { ntype(address(), value); return this; }
@@ -112,7 +107,6 @@ public class XrEventDataSessionStateChanged extends Struct<XrEventDataSessionSta
     ) {
         type(type);
         next(next);
-
         return this;
     }
 
@@ -142,7 +136,7 @@ public class XrEventDataSessionStateChanged extends Struct<XrEventDataSessionSta
 
     /** Returns a new {@code XrEventDataSessionStateChanged} instance allocated with {@link BufferUtils}. */
     public static XrEventDataSessionStateChanged create() {
-        ByteBuffer container = BufferUtils.createByteBuffer(SIZEOF);
+        var container = BufferUtils.createByteBuffer(SIZEOF);
         return new XrEventDataSessionStateChanged(memAddress(container), container);
     }
 
@@ -185,7 +179,7 @@ public class XrEventDataSessionStateChanged extends Struct<XrEventDataSessionSta
      * @param capacity the buffer capacity
      */
     public static XrEventDataSessionStateChanged.Buffer create(int capacity) {
-        ByteBuffer container = __create(capacity, SIZEOF);
+        var container = __create(capacity, SIZEOF);
         return new Buffer(memAddress(container), container, -1, 0, capacity, capacity);
     }
 
@@ -249,15 +243,15 @@ public class XrEventDataSessionStateChanged extends Struct<XrEventDataSessionSta
 
     // -----------------------------------
 
-    /** Unsafe version of {@link #type}. */
+    /** Unsafe version of {@link #type() type}. */
     public static int ntype(long struct) { return memGetInt(struct + XrEventDataSessionStateChanged.TYPE); }
-    /** Unsafe version of {@link #next}. */
+    /** Unsafe version of {@link #next() next}. */
     public static long nnext(long struct) { return memGetAddress(struct + XrEventDataSessionStateChanged.NEXT); }
-    /** Unsafe version of {@link #session}. */
+    /** Unsafe version of {@link #session() session}. */
     public static long nsession(long struct) { return memGetAddress(struct + XrEventDataSessionStateChanged.SESSION); }
-    /** Unsafe version of {@link #state}. */
+    /** Unsafe version of {@link #state() state}. */
     public static int nstate(long struct) { return memGetInt(struct + XrEventDataSessionStateChanged.STATE); }
-    /** Unsafe version of {@link #time}. */
+    /** Unsafe version of {@link #time() time}. */
     public static long ntime(long struct) { return memGetLong(struct + XrEventDataSessionStateChanged.TIME); }
 
     /** Unsafe version of {@link #type(int) type}. */
@@ -309,20 +303,15 @@ public class XrEventDataSessionStateChanged extends Struct<XrEventDataSessionSta
         }
 
         /** @return the value of the {@code type} field. */
-        @NativeType("XrStructureType")
-        public int type() { return XrEventDataSessionStateChanged.ntype(address()); }
+        public @NativeType("XrStructureType") int type() { return XrEventDataSessionStateChanged.ntype(address()); }
         /** @return the value of the {@code next} field. */
-        @NativeType("void const *")
-        public long next() { return XrEventDataSessionStateChanged.nnext(address()); }
+        public @NativeType("void const *") long next() { return XrEventDataSessionStateChanged.nnext(address()); }
         /** @return the value of the {@code session} field. */
-        @NativeType("XrSession")
-        public long session() { return XrEventDataSessionStateChanged.nsession(address()); }
+        public @NativeType("XrSession") long session() { return XrEventDataSessionStateChanged.nsession(address()); }
         /** @return the value of the {@code state} field. */
-        @NativeType("XrSessionState")
-        public int state() { return XrEventDataSessionStateChanged.nstate(address()); }
+        public @NativeType("XrSessionState") int state() { return XrEventDataSessionStateChanged.nstate(address()); }
         /** @return the value of the {@code time} field. */
-        @NativeType("XrTime")
-        public long time() { return XrEventDataSessionStateChanged.ntime(address()); }
+        public @NativeType("XrTime") long time() { return XrEventDataSessionStateChanged.ntime(address()); }
 
         /** Sets the specified value to the {@code type} field. */
         public XrEventDataSessionStateChanged.Buffer type(@NativeType("XrStructureType") int value) { XrEventDataSessionStateChanged.ntype(address(), value); return this; }

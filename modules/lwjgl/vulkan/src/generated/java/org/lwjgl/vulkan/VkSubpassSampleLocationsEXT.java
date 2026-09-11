@@ -13,7 +13,6 @@ import org.lwjgl.*;
 import org.lwjgl.system.*;
 
 import static org.lwjgl.system.MemoryUtil.*;
-import static org.lwjgl.system.MemoryStack.*;
 
 /**
  * <pre><code>
@@ -38,7 +37,7 @@ public class VkSubpassSampleLocationsEXT extends Struct<VkSubpassSampleLocations
     static {
         VkSampleLocationsInfoEXT.createSafe(NULL);
 
-        Layout layout = __struct(
+        var layout = __struct(
             __member(4),
             __member(VkSampleLocationsInfoEXT.SIZEOF, VkSampleLocationsInfoEXT.ALIGNOF)
         );
@@ -66,15 +65,15 @@ public class VkSubpassSampleLocationsEXT extends Struct<VkSubpassSampleLocations
      * <p>The created instance holds a strong reference to the container object.</p>
      */
     public VkSubpassSampleLocationsEXT(ByteBuffer container) {
-        super(memAddress(container), __checkContainer(container, SIZEOF));
+        __checkContainer(container, SIZEOF);
+        super(memAddress(container), container);
     }
 
     @Override
     public int sizeof() { return SIZEOF; }
 
     /** @return the value of the {@code subpassIndex} field. */
-    @NativeType("uint32_t")
-    public int subpassIndex() { return nsubpassIndex(address()); }
+    public @NativeType("uint32_t") int subpassIndex() { return nsubpassIndex(address()); }
     /** @return a {@link VkSampleLocationsInfoEXT} view of the {@code sampleLocationsInfo} field. */
     public VkSampleLocationsInfoEXT sampleLocationsInfo() { return nsampleLocationsInfo(address()); }
 
@@ -92,7 +91,6 @@ public class VkSubpassSampleLocationsEXT extends Struct<VkSubpassSampleLocations
     ) {
         subpassIndex(subpassIndex);
         sampleLocationsInfo(sampleLocationsInfo);
-
         return this;
     }
 
@@ -122,7 +120,7 @@ public class VkSubpassSampleLocationsEXT extends Struct<VkSubpassSampleLocations
 
     /** Returns a new {@code VkSubpassSampleLocationsEXT} instance allocated with {@link BufferUtils}. */
     public static VkSubpassSampleLocationsEXT create() {
-        ByteBuffer container = BufferUtils.createByteBuffer(SIZEOF);
+        var container = BufferUtils.createByteBuffer(SIZEOF);
         return new VkSubpassSampleLocationsEXT(memAddress(container), container);
     }
 
@@ -160,7 +158,7 @@ public class VkSubpassSampleLocationsEXT extends Struct<VkSubpassSampleLocations
      * @param capacity the buffer capacity
      */
     public static VkSubpassSampleLocationsEXT.Buffer create(int capacity) {
-        ByteBuffer container = __create(capacity, SIZEOF);
+        var container = __create(capacity, SIZEOF);
         return new Buffer(memAddress(container), container, -1, 0, capacity, capacity);
     }
 
@@ -219,9 +217,9 @@ public class VkSubpassSampleLocationsEXT extends Struct<VkSubpassSampleLocations
 
     // -----------------------------------
 
-    /** Unsafe version of {@link #subpassIndex}. */
+    /** Unsafe version of {@link #subpassIndex() subpassIndex}. */
     public static int nsubpassIndex(long struct) { return memGetInt(struct + VkSubpassSampleLocationsEXT.SUBPASSINDEX); }
-    /** Unsafe version of {@link #sampleLocationsInfo}. */
+    /** Unsafe version of {@link #sampleLocationsInfo() sampleLocationsInfo}. */
     public static VkSampleLocationsInfoEXT nsampleLocationsInfo(long struct) { return VkSampleLocationsInfoEXT.create(struct + VkSubpassSampleLocationsEXT.SAMPLELOCATIONSINFO); }
 
     /** Unsafe version of {@link #subpassIndex(int) subpassIndex}. */
@@ -282,8 +280,7 @@ public class VkSubpassSampleLocationsEXT extends Struct<VkSubpassSampleLocations
         }
 
         /** @return the value of the {@code subpassIndex} field. */
-        @NativeType("uint32_t")
-        public int subpassIndex() { return VkSubpassSampleLocationsEXT.nsubpassIndex(address()); }
+        public @NativeType("uint32_t") int subpassIndex() { return VkSubpassSampleLocationsEXT.nsubpassIndex(address()); }
         /** @return a {@link VkSampleLocationsInfoEXT} view of the {@code sampleLocationsInfo} field. */
         public VkSampleLocationsInfoEXT sampleLocationsInfo() { return VkSubpassSampleLocationsEXT.nsampleLocationsInfo(address()); }
 

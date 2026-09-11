@@ -13,7 +13,6 @@ import org.lwjgl.*;
 import org.lwjgl.system.*;
 
 import static org.lwjgl.system.MemoryUtil.*;
-import static org.lwjgl.system.MemoryStack.*;
 
 /**
  * <pre>{@code
@@ -50,7 +49,7 @@ public class SDL_DateTime extends Struct<SDL_DateTime> implements NativeResource
         UTC_OFFSET;
 
     static {
-        Layout layout = __struct(
+        var layout = __struct(
             __member(4),
             __member(4),
             __member(4),
@@ -92,7 +91,8 @@ public class SDL_DateTime extends Struct<SDL_DateTime> implements NativeResource
      * <p>The created instance holds a strong reference to the container object.</p>
      */
     public SDL_DateTime(ByteBuffer container) {
-        super(memAddress(container), __checkContainer(container, SIZEOF));
+        __checkContainer(container, SIZEOF);
+        super(memAddress(container), container);
     }
 
     @Override
@@ -157,7 +157,6 @@ public class SDL_DateTime extends Struct<SDL_DateTime> implements NativeResource
         nanosecond(nanosecond);
         day_of_week(day_of_week);
         utc_offset(utc_offset);
-
         return this;
     }
 
@@ -187,7 +186,7 @@ public class SDL_DateTime extends Struct<SDL_DateTime> implements NativeResource
 
     /** Returns a new {@code SDL_DateTime} instance allocated with {@link BufferUtils}. */
     public static SDL_DateTime create() {
-        ByteBuffer container = BufferUtils.createByteBuffer(SIZEOF);
+        var container = BufferUtils.createByteBuffer(SIZEOF);
         return new SDL_DateTime(memAddress(container), container);
     }
 
@@ -225,7 +224,7 @@ public class SDL_DateTime extends Struct<SDL_DateTime> implements NativeResource
      * @param capacity the buffer capacity
      */
     public static SDL_DateTime.Buffer create(int capacity) {
-        ByteBuffer container = __create(capacity, SIZEOF);
+        var container = __create(capacity, SIZEOF);
         return new Buffer(memAddress(container), container, -1, 0, capacity, capacity);
     }
 
@@ -284,23 +283,23 @@ public class SDL_DateTime extends Struct<SDL_DateTime> implements NativeResource
 
     // -----------------------------------
 
-    /** Unsafe version of {@link #year}. */
+    /** Unsafe version of {@link #year() year}. */
     public static int nyear(long struct) { return memGetInt(struct + SDL_DateTime.YEAR); }
-    /** Unsafe version of {@link #month}. */
+    /** Unsafe version of {@link #month() month}. */
     public static int nmonth(long struct) { return memGetInt(struct + SDL_DateTime.MONTH); }
-    /** Unsafe version of {@link #day}. */
+    /** Unsafe version of {@link #day() day}. */
     public static int nday(long struct) { return memGetInt(struct + SDL_DateTime.DAY); }
-    /** Unsafe version of {@link #hour}. */
+    /** Unsafe version of {@link #hour() hour}. */
     public static int nhour(long struct) { return memGetInt(struct + SDL_DateTime.HOUR); }
-    /** Unsafe version of {@link #minute}. */
+    /** Unsafe version of {@link #minute() minute}. */
     public static int nminute(long struct) { return memGetInt(struct + SDL_DateTime.MINUTE); }
-    /** Unsafe version of {@link #second}. */
+    /** Unsafe version of {@link #second() second}. */
     public static int nsecond(long struct) { return memGetInt(struct + SDL_DateTime.SECOND); }
-    /** Unsafe version of {@link #nanosecond}. */
+    /** Unsafe version of {@link #nanosecond() nanosecond}. */
     public static int nnanosecond(long struct) { return memGetInt(struct + SDL_DateTime.NANOSECOND); }
-    /** Unsafe version of {@link #day_of_week}. */
+    /** Unsafe version of {@link #day_of_week() day_of_week}. */
     public static int nday_of_week(long struct) { return memGetInt(struct + SDL_DateTime.DAY_OF_WEEK); }
-    /** Unsafe version of {@link #utc_offset}. */
+    /** Unsafe version of {@link #utc_offset() utc_offset}. */
     public static int nutc_offset(long struct) { return memGetInt(struct + SDL_DateTime.UTC_OFFSET); }
 
     /** Unsafe version of {@link #year(int) year}. */

@@ -7,17 +7,32 @@ package org.lwjgl.openxr;
 
 import org.jspecify.annotations.*;
 
+import java.lang.foreign.*;
 import java.nio.*;
 
 import org.lwjgl.*;
-
 import org.lwjgl.system.*;
+import org.lwjgl.system.ffm.*;
 
 import static org.lwjgl.system.Checks.*;
-import static org.lwjgl.system.JNI.*;
 import static org.lwjgl.system.MemoryUtil.*;
+import static org.lwjgl.system.ffm.FFM.*;
 
 public class MLLocalizationMap {
+
+    public static final Binding $ = ffmGenerate(Binding.class, XR.LIBRARY_CONFIG);
+
+    @FFMFunctionAddress
+    @FFMPrefix("xr")
+    public interface Binding {
+        int EnableLocalizationEventsML(MemorySegment __functionAddress, @FFMPointer long session, @FFMPointer long info);
+        int QueryLocalizationMapsML(MemorySegment __functionAddress, @FFMPointer long session, @FFMNullable @FFMPointer long queryInfo, @FFMUnsigned int mapCapacityInput, @FFMPointer long mapCountOutput, @FFMNullable @FFMPointer long maps);
+        int RequestMapLocalizationML(MemorySegment __functionAddress, @FFMPointer long session, @FFMPointer long requestInfo);
+        int ImportLocalizationMapML(MemorySegment __functionAddress, @FFMPointer long session, @FFMPointer long importInfo, @FFMNullable @FFMPointer long mapUuid);
+        int CreateExportedLocalizationMapML(MemorySegment __functionAddress, @FFMPointer long session, @FFMPointer long mapUuid, @FFMPointer long map);
+        int DestroyExportedLocalizationMapML(MemorySegment __functionAddress, @FFMPointer long map);
+        int GetExportedLocalizationMapDataML(MemorySegment __functionAddress, @FFMPointer long map, @FFMUnsigned int bufferCapacityInput, @FFMPointer long bufferCountOutput, @FFMNullable @FFMPointer long buffer);
+    }
 
     public static final int XR_ML_localization_map_SPEC_VERSION = 1;
 
@@ -61,13 +76,13 @@ public class MLLocalizationMap {
         XR_LOCALIZATION_MAP_CONFIDENCE_GOOD_ML      = 2,
         XR_LOCALIZATION_MAP_CONFIDENCE_EXCELLENT_ML = 3;
 
-    public static final int
-        XR_LOCALIZATION_MAP_ERROR_UNKNOWN_BIT_ML            = 0x1,
-        XR_LOCALIZATION_MAP_ERROR_OUT_OF_MAPPED_AREA_BIT_ML = 0x2,
-        XR_LOCALIZATION_MAP_ERROR_LOW_FEATURE_COUNT_BIT_ML  = 0x4,
-        XR_LOCALIZATION_MAP_ERROR_EXCESSIVE_MOTION_BIT_ML   = 0x8,
-        XR_LOCALIZATION_MAP_ERROR_LOW_LIGHT_BIT_ML          = 0x10,
-        XR_LOCALIZATION_MAP_ERROR_HEADPOSE_BIT_ML           = 0x20;
+    public static final long
+        XR_LOCALIZATION_MAP_ERROR_UNKNOWN_BIT_ML            = 0x1L,
+        XR_LOCALIZATION_MAP_ERROR_OUT_OF_MAPPED_AREA_BIT_ML = 0x2L,
+        XR_LOCALIZATION_MAP_ERROR_LOW_FEATURE_COUNT_BIT_ML  = 0x4L,
+        XR_LOCALIZATION_MAP_ERROR_EXCESSIVE_MOTION_BIT_ML   = 0x8L,
+        XR_LOCALIZATION_MAP_ERROR_LOW_LIGHT_BIT_ML          = 0x10L,
+        XR_LOCALIZATION_MAP_ERROR_HEADPOSE_BIT_ML           = 0x20L;
 
     protected MLLocalizationMap() {
         throw new UnsupportedOperationException();
@@ -77,16 +92,12 @@ public class MLLocalizationMap {
 
     /** {@code XrResult xrEnableLocalizationEventsML(XrSession session, XrLocalizationEnableEventsInfoML const * info)} */
     public static int nxrEnableLocalizationEventsML(XrSession session, long info) {
-        long __functionAddress = session.getCapabilities().xrEnableLocalizationEventsML;
-        if (CHECKS) {
-            check(__functionAddress);
-        }
-        return callPPI(session.address(), info, __functionAddress);
+        var __functionAddress = session.capabilities().xrEnableLocalizationEventsML;
+        return $.EnableLocalizationEventsML(__functionAddress, session.address(), info);
     }
 
     /** {@code XrResult xrEnableLocalizationEventsML(XrSession session, XrLocalizationEnableEventsInfoML const * info)} */
-    @NativeType("XrResult")
-    public static int xrEnableLocalizationEventsML(XrSession session, @NativeType("XrLocalizationEnableEventsInfoML const *") XrLocalizationEnableEventsInfoML info) {
+    public static @NativeType("XrResult") int xrEnableLocalizationEventsML(XrSession session, @NativeType("XrLocalizationEnableEventsInfoML const *") XrLocalizationEnableEventsInfoML info) {
         return nxrEnableLocalizationEventsML(session, info.address());
     }
 
@@ -94,16 +105,12 @@ public class MLLocalizationMap {
 
     /** {@code XrResult xrQueryLocalizationMapsML(XrSession session, XrLocalizationMapQueryInfoBaseHeaderML const * queryInfo, uint32_t mapCapacityInput, uint32_t * mapCountOutput, XrLocalizationMapML * maps)} */
     public static int nxrQueryLocalizationMapsML(XrSession session, long queryInfo, int mapCapacityInput, long mapCountOutput, long maps) {
-        long __functionAddress = session.getCapabilities().xrQueryLocalizationMapsML;
-        if (CHECKS) {
-            check(__functionAddress);
-        }
-        return callPPPPI(session.address(), queryInfo, mapCapacityInput, mapCountOutput, maps, __functionAddress);
+        var __functionAddress = session.capabilities().xrQueryLocalizationMapsML;
+        return $.QueryLocalizationMapsML(__functionAddress, session.address(), queryInfo, mapCapacityInput, mapCountOutput, maps);
     }
 
     /** {@code XrResult xrQueryLocalizationMapsML(XrSession session, XrLocalizationMapQueryInfoBaseHeaderML const * queryInfo, uint32_t mapCapacityInput, uint32_t * mapCountOutput, XrLocalizationMapML * maps)} */
-    @NativeType("XrResult")
-    public static int xrQueryLocalizationMapsML(XrSession session, @NativeType("XrLocalizationMapQueryInfoBaseHeaderML const *") @Nullable XrLocalizationMapQueryInfoBaseHeaderML queryInfo, @NativeType("uint32_t *") IntBuffer mapCountOutput, @NativeType("XrLocalizationMapML *") XrLocalizationMapML.@Nullable Buffer maps) {
+    public static @NativeType("XrResult") int xrQueryLocalizationMapsML(XrSession session, @Nullable @NativeType("XrLocalizationMapQueryInfoBaseHeaderML const *") XrLocalizationMapQueryInfoBaseHeaderML queryInfo, @NativeType("uint32_t *") IntBuffer mapCountOutput, @NativeType("XrLocalizationMapML *") XrLocalizationMapML.@Nullable Buffer maps) {
         if (CHECKS) {
             check(mapCountOutput, 1);
         }
@@ -114,16 +121,12 @@ public class MLLocalizationMap {
 
     /** {@code XrResult xrRequestMapLocalizationML(XrSession session, XrMapLocalizationRequestInfoML const * requestInfo)} */
     public static int nxrRequestMapLocalizationML(XrSession session, long requestInfo) {
-        long __functionAddress = session.getCapabilities().xrRequestMapLocalizationML;
-        if (CHECKS) {
-            check(__functionAddress);
-        }
-        return callPPI(session.address(), requestInfo, __functionAddress);
+        var __functionAddress = session.capabilities().xrRequestMapLocalizationML;
+        return $.RequestMapLocalizationML(__functionAddress, session.address(), requestInfo);
     }
 
     /** {@code XrResult xrRequestMapLocalizationML(XrSession session, XrMapLocalizationRequestInfoML const * requestInfo)} */
-    @NativeType("XrResult")
-    public static int xrRequestMapLocalizationML(XrSession session, @NativeType("XrMapLocalizationRequestInfoML const *") XrMapLocalizationRequestInfoML requestInfo) {
+    public static @NativeType("XrResult") int xrRequestMapLocalizationML(XrSession session, @NativeType("XrMapLocalizationRequestInfoML const *") XrMapLocalizationRequestInfoML requestInfo) {
         return nxrRequestMapLocalizationML(session, requestInfo.address());
     }
 
@@ -131,17 +134,15 @@ public class MLLocalizationMap {
 
     /** {@code XrResult xrImportLocalizationMapML(XrSession session, XrLocalizationMapImportInfoML const * importInfo, XrUuidEXT * mapUuid)} */
     public static int nxrImportLocalizationMapML(XrSession session, long importInfo, long mapUuid) {
-        long __functionAddress = session.getCapabilities().xrImportLocalizationMapML;
+        var __functionAddress = session.capabilities().xrImportLocalizationMapML;
         if (CHECKS) {
-            check(__functionAddress);
             XrLocalizationMapImportInfoML.validate(importInfo);
         }
-        return callPPPI(session.address(), importInfo, mapUuid, __functionAddress);
+        return $.ImportLocalizationMapML(__functionAddress, session.address(), importInfo, mapUuid);
     }
 
     /** {@code XrResult xrImportLocalizationMapML(XrSession session, XrLocalizationMapImportInfoML const * importInfo, XrUuidEXT * mapUuid)} */
-    @NativeType("XrResult")
-    public static int xrImportLocalizationMapML(XrSession session, @NativeType("XrLocalizationMapImportInfoML const *") XrLocalizationMapImportInfoML importInfo, @NativeType("XrUuidEXT *") @Nullable XrUuidEXT mapUuid) {
+    public static @NativeType("XrResult") int xrImportLocalizationMapML(XrSession session, @NativeType("XrLocalizationMapImportInfoML const *") XrLocalizationMapImportInfoML importInfo, @Nullable @NativeType("XrUuidEXT *") XrUuidEXT mapUuid) {
         return nxrImportLocalizationMapML(session, importInfo.address(), memAddressSafe(mapUuid));
     }
 
@@ -149,16 +150,12 @@ public class MLLocalizationMap {
 
     /** {@code XrResult xrCreateExportedLocalizationMapML(XrSession session, XrUuidEXT const * mapUuid, XrExportedLocalizationMapML * map)} */
     public static int nxrCreateExportedLocalizationMapML(XrSession session, long mapUuid, long map) {
-        long __functionAddress = session.getCapabilities().xrCreateExportedLocalizationMapML;
-        if (CHECKS) {
-            check(__functionAddress);
-        }
-        return callPPPI(session.address(), mapUuid, map, __functionAddress);
+        var __functionAddress = session.capabilities().xrCreateExportedLocalizationMapML;
+        return $.CreateExportedLocalizationMapML(__functionAddress, session.address(), mapUuid, map);
     }
 
     /** {@code XrResult xrCreateExportedLocalizationMapML(XrSession session, XrUuidEXT const * mapUuid, XrExportedLocalizationMapML * map)} */
-    @NativeType("XrResult")
-    public static int xrCreateExportedLocalizationMapML(XrSession session, @NativeType("XrUuidEXT const *") XrUuidEXT mapUuid, @NativeType("XrExportedLocalizationMapML *") PointerBuffer map) {
+    public static @NativeType("XrResult") int xrCreateExportedLocalizationMapML(XrSession session, @NativeType("XrUuidEXT const *") XrUuidEXT mapUuid, @NativeType("XrExportedLocalizationMapML *") PointerBuffer map) {
         if (CHECKS) {
             check(map, 1);
         }
@@ -168,29 +165,21 @@ public class MLLocalizationMap {
     // --- [ xrDestroyExportedLocalizationMapML ] ---
 
     /** {@code XrResult xrDestroyExportedLocalizationMapML(XrExportedLocalizationMapML map)} */
-    @NativeType("XrResult")
-    public static int xrDestroyExportedLocalizationMapML(XrExportedLocalizationMapML map) {
-        long __functionAddress = map.getCapabilities().xrDestroyExportedLocalizationMapML;
-        if (CHECKS) {
-            check(__functionAddress);
-        }
-        return callPI(map.address(), __functionAddress);
+    public static @NativeType("XrResult") int xrDestroyExportedLocalizationMapML(XrExportedLocalizationMapML map) {
+        var __functionAddress = map.capabilities().xrDestroyExportedLocalizationMapML;
+        return $.DestroyExportedLocalizationMapML(__functionAddress, map.address());
     }
 
     // --- [ xrGetExportedLocalizationMapDataML ] ---
 
     /** {@code XrResult xrGetExportedLocalizationMapDataML(XrExportedLocalizationMapML map, uint32_t bufferCapacityInput, uint32_t * bufferCountOutput, char * buffer)} */
     public static int nxrGetExportedLocalizationMapDataML(XrExportedLocalizationMapML map, int bufferCapacityInput, long bufferCountOutput, long buffer) {
-        long __functionAddress = map.getCapabilities().xrGetExportedLocalizationMapDataML;
-        if (CHECKS) {
-            check(__functionAddress);
-        }
-        return callPPPI(map.address(), bufferCapacityInput, bufferCountOutput, buffer, __functionAddress);
+        var __functionAddress = map.capabilities().xrGetExportedLocalizationMapDataML;
+        return $.GetExportedLocalizationMapDataML(__functionAddress, map.address(), bufferCapacityInput, bufferCountOutput, buffer);
     }
 
     /** {@code XrResult xrGetExportedLocalizationMapDataML(XrExportedLocalizationMapML map, uint32_t bufferCapacityInput, uint32_t * bufferCountOutput, char * buffer)} */
-    @NativeType("XrResult")
-    public static int xrGetExportedLocalizationMapDataML(XrExportedLocalizationMapML map, @NativeType("uint32_t *") IntBuffer bufferCountOutput, @NativeType("char *") @Nullable ByteBuffer buffer) {
+    public static @NativeType("XrResult") int xrGetExportedLocalizationMapDataML(XrExportedLocalizationMapML map, @NativeType("uint32_t *") IntBuffer bufferCountOutput, @Nullable @NativeType("char *") ByteBuffer buffer) {
         if (CHECKS) {
             check(bufferCountOutput, 1);
         }

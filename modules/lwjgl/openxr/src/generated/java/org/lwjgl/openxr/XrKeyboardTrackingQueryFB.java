@@ -13,7 +13,6 @@ import org.lwjgl.*;
 import org.lwjgl.system.*;
 
 import static org.lwjgl.system.MemoryUtil.*;
-import static org.lwjgl.system.MemoryStack.*;
 
 /**
  * <pre>{@code
@@ -38,7 +37,7 @@ public class XrKeyboardTrackingQueryFB extends Struct<XrKeyboardTrackingQueryFB>
         FLAGS;
 
     static {
-        Layout layout = __struct(
+        var layout = __struct(
             __member(4),
             __member(POINTER_SIZE),
             __member(8)
@@ -68,21 +67,19 @@ public class XrKeyboardTrackingQueryFB extends Struct<XrKeyboardTrackingQueryFB>
      * <p>The created instance holds a strong reference to the container object.</p>
      */
     public XrKeyboardTrackingQueryFB(ByteBuffer container) {
-        super(memAddress(container), __checkContainer(container, SIZEOF));
+        __checkContainer(container, SIZEOF);
+        super(memAddress(container), container);
     }
 
     @Override
     public int sizeof() { return SIZEOF; }
 
     /** @return the value of the {@code type} field. */
-    @NativeType("XrStructureType")
-    public int type() { return ntype(address()); }
+    public @NativeType("XrStructureType") int type() { return ntype(address()); }
     /** @return the value of the {@code next} field. */
-    @NativeType("void *")
-    public long next() { return nnext(address()); }
+    public @NativeType("void *") long next() { return nnext(address()); }
     /** @return the value of the {@code flags} field. */
-    @NativeType("XrKeyboardTrackingQueryFlagsFB")
-    public long flags() { return nflags(address()); }
+    public @NativeType("XrKeyboardTrackingQueryFlagsFB") long flags() { return nflags(address()); }
 
     /** Sets the specified value to the {@code type} field. */
     public XrKeyboardTrackingQueryFB type(@NativeType("XrStructureType") int value) { ntype(address(), value); return this; }
@@ -102,7 +99,6 @@ public class XrKeyboardTrackingQueryFB extends Struct<XrKeyboardTrackingQueryFB>
         type(type);
         next(next);
         flags(flags);
-
         return this;
     }
 
@@ -132,7 +128,7 @@ public class XrKeyboardTrackingQueryFB extends Struct<XrKeyboardTrackingQueryFB>
 
     /** Returns a new {@code XrKeyboardTrackingQueryFB} instance allocated with {@link BufferUtils}. */
     public static XrKeyboardTrackingQueryFB create() {
-        ByteBuffer container = BufferUtils.createByteBuffer(SIZEOF);
+        var container = BufferUtils.createByteBuffer(SIZEOF);
         return new XrKeyboardTrackingQueryFB(memAddress(container), container);
     }
 
@@ -170,7 +166,7 @@ public class XrKeyboardTrackingQueryFB extends Struct<XrKeyboardTrackingQueryFB>
      * @param capacity the buffer capacity
      */
     public static XrKeyboardTrackingQueryFB.Buffer create(int capacity) {
-        ByteBuffer container = __create(capacity, SIZEOF);
+        var container = __create(capacity, SIZEOF);
         return new Buffer(memAddress(container), container, -1, 0, capacity, capacity);
     }
 
@@ -229,11 +225,11 @@ public class XrKeyboardTrackingQueryFB extends Struct<XrKeyboardTrackingQueryFB>
 
     // -----------------------------------
 
-    /** Unsafe version of {@link #type}. */
+    /** Unsafe version of {@link #type() type}. */
     public static int ntype(long struct) { return memGetInt(struct + XrKeyboardTrackingQueryFB.TYPE); }
-    /** Unsafe version of {@link #next}. */
+    /** Unsafe version of {@link #next() next}. */
     public static long nnext(long struct) { return memGetAddress(struct + XrKeyboardTrackingQueryFB.NEXT); }
-    /** Unsafe version of {@link #flags}. */
+    /** Unsafe version of {@link #flags() flags}. */
     public static long nflags(long struct) { return memGetLong(struct + XrKeyboardTrackingQueryFB.FLAGS); }
 
     /** Unsafe version of {@link #type(int) type}. */
@@ -287,14 +283,11 @@ public class XrKeyboardTrackingQueryFB extends Struct<XrKeyboardTrackingQueryFB>
         }
 
         /** @return the value of the {@code type} field. */
-        @NativeType("XrStructureType")
-        public int type() { return XrKeyboardTrackingQueryFB.ntype(address()); }
+        public @NativeType("XrStructureType") int type() { return XrKeyboardTrackingQueryFB.ntype(address()); }
         /** @return the value of the {@code next} field. */
-        @NativeType("void *")
-        public long next() { return XrKeyboardTrackingQueryFB.nnext(address()); }
+        public @NativeType("void *") long next() { return XrKeyboardTrackingQueryFB.nnext(address()); }
         /** @return the value of the {@code flags} field. */
-        @NativeType("XrKeyboardTrackingQueryFlagsFB")
-        public long flags() { return XrKeyboardTrackingQueryFB.nflags(address()); }
+        public @NativeType("XrKeyboardTrackingQueryFlagsFB") long flags() { return XrKeyboardTrackingQueryFB.nflags(address()); }
 
         /** Sets the specified value to the {@code type} field. */
         public XrKeyboardTrackingQueryFB.Buffer type(@NativeType("XrStructureType") int value) { XrKeyboardTrackingQueryFB.ntype(address(), value); return this; }

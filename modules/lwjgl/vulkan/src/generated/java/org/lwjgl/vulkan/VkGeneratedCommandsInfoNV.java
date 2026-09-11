@@ -14,7 +14,6 @@ import org.lwjgl.system.*;
 
 import static org.lwjgl.system.Checks.*;
 import static org.lwjgl.system.MemoryUtil.*;
-import static org.lwjgl.system.MemoryStack.*;
 
 /**
  * <pre><code>
@@ -63,7 +62,7 @@ public class VkGeneratedCommandsInfoNV extends Struct<VkGeneratedCommandsInfoNV>
         SEQUENCESINDEXOFFSET;
 
     static {
-        Layout layout = __struct(
+        var layout = __struct(
             __member(4),
             __member(POINTER_SIZE),
             __member(4),
@@ -117,57 +116,43 @@ public class VkGeneratedCommandsInfoNV extends Struct<VkGeneratedCommandsInfoNV>
      * <p>The created instance holds a strong reference to the container object.</p>
      */
     public VkGeneratedCommandsInfoNV(ByteBuffer container) {
-        super(memAddress(container), __checkContainer(container, SIZEOF));
+        __checkContainer(container, SIZEOF);
+        super(memAddress(container), container);
     }
 
     @Override
     public int sizeof() { return SIZEOF; }
 
     /** @return the value of the {@code sType} field. */
-    @NativeType("VkStructureType")
-    public int sType() { return nsType(address()); }
+    public @NativeType("VkStructureType") int sType() { return nsType(address()); }
     /** @return the value of the {@code pNext} field. */
-    @NativeType("void const *")
-    public long pNext() { return npNext(address()); }
+    public @NativeType("void const *") long pNext() { return npNext(address()); }
     /** @return the value of the {@code pipelineBindPoint} field. */
-    @NativeType("VkPipelineBindPoint")
-    public int pipelineBindPoint() { return npipelineBindPoint(address()); }
+    public @NativeType("VkPipelineBindPoint") int pipelineBindPoint() { return npipelineBindPoint(address()); }
     /** @return the value of the {@code pipeline} field. */
-    @NativeType("VkPipeline")
-    public long pipeline() { return npipeline(address()); }
+    public @NativeType("VkPipeline") long pipeline() { return npipeline(address()); }
     /** @return the value of the {@code indirectCommandsLayout} field. */
-    @NativeType("VkIndirectCommandsLayoutNV")
-    public long indirectCommandsLayout() { return nindirectCommandsLayout(address()); }
+    public @NativeType("VkIndirectCommandsLayoutNV") long indirectCommandsLayout() { return nindirectCommandsLayout(address()); }
     /** @return the value of the {@code streamCount} field. */
-    @NativeType("uint32_t")
-    public int streamCount() { return nstreamCount(address()); }
+    public @NativeType("uint32_t") int streamCount() { return nstreamCount(address()); }
     /** @return a {@link VkIndirectCommandsStreamNV.Buffer} view of the struct array pointed to by the {@code pStreams} field. */
-    @NativeType("VkIndirectCommandsStreamNV const *")
-    public VkIndirectCommandsStreamNV.Buffer pStreams() { return npStreams(address()); }
+    public @NativeType("VkIndirectCommandsStreamNV const *") VkIndirectCommandsStreamNV.Buffer pStreams() { return npStreams(address()); }
     /** @return the value of the {@code sequencesCount} field. */
-    @NativeType("uint32_t")
-    public int sequencesCount() { return nsequencesCount(address()); }
+    public @NativeType("uint32_t") int sequencesCount() { return nsequencesCount(address()); }
     /** @return the value of the {@code preprocessBuffer} field. */
-    @NativeType("VkBuffer")
-    public long preprocessBuffer() { return npreprocessBuffer(address()); }
+    public @NativeType("VkBuffer") long preprocessBuffer() { return npreprocessBuffer(address()); }
     /** @return the value of the {@code preprocessOffset} field. */
-    @NativeType("VkDeviceSize")
-    public long preprocessOffset() { return npreprocessOffset(address()); }
+    public @NativeType("VkDeviceSize") long preprocessOffset() { return npreprocessOffset(address()); }
     /** @return the value of the {@code preprocessSize} field. */
-    @NativeType("VkDeviceSize")
-    public long preprocessSize() { return npreprocessSize(address()); }
+    public @NativeType("VkDeviceSize") long preprocessSize() { return npreprocessSize(address()); }
     /** @return the value of the {@code sequencesCountBuffer} field. */
-    @NativeType("VkBuffer")
-    public long sequencesCountBuffer() { return nsequencesCountBuffer(address()); }
+    public @NativeType("VkBuffer") long sequencesCountBuffer() { return nsequencesCountBuffer(address()); }
     /** @return the value of the {@code sequencesCountOffset} field. */
-    @NativeType("VkDeviceSize")
-    public long sequencesCountOffset() { return nsequencesCountOffset(address()); }
+    public @NativeType("VkDeviceSize") long sequencesCountOffset() { return nsequencesCountOffset(address()); }
     /** @return the value of the {@code sequencesIndexBuffer} field. */
-    @NativeType("VkBuffer")
-    public long sequencesIndexBuffer() { return nsequencesIndexBuffer(address()); }
+    public @NativeType("VkBuffer") long sequencesIndexBuffer() { return nsequencesIndexBuffer(address()); }
     /** @return the value of the {@code sequencesIndexOffset} field. */
-    @NativeType("VkDeviceSize")
-    public long sequencesIndexOffset() { return nsequencesIndexOffset(address()); }
+    public @NativeType("VkDeviceSize") long sequencesIndexOffset() { return nsequencesIndexOffset(address()); }
 
     /** Sets the specified value to the {@code sType} field. */
     public VkGeneratedCommandsInfoNV sType(@NativeType("VkStructureType") int value) { nsType(address(), value); return this; }
@@ -231,7 +216,6 @@ public class VkGeneratedCommandsInfoNV extends Struct<VkGeneratedCommandsInfoNV>
         sequencesCountOffset(sequencesCountOffset);
         sequencesIndexBuffer(sequencesIndexBuffer);
         sequencesIndexOffset(sequencesIndexOffset);
-
         return this;
     }
 
@@ -261,7 +245,7 @@ public class VkGeneratedCommandsInfoNV extends Struct<VkGeneratedCommandsInfoNV>
 
     /** Returns a new {@code VkGeneratedCommandsInfoNV} instance allocated with {@link BufferUtils}. */
     public static VkGeneratedCommandsInfoNV create() {
-        ByteBuffer container = BufferUtils.createByteBuffer(SIZEOF);
+        var container = BufferUtils.createByteBuffer(SIZEOF);
         return new VkGeneratedCommandsInfoNV(memAddress(container), container);
     }
 
@@ -299,7 +283,7 @@ public class VkGeneratedCommandsInfoNV extends Struct<VkGeneratedCommandsInfoNV>
      * @param capacity the buffer capacity
      */
     public static VkGeneratedCommandsInfoNV.Buffer create(int capacity) {
-        ByteBuffer container = __create(capacity, SIZEOF);
+        var container = __create(capacity, SIZEOF);
         return new Buffer(memAddress(container), container, -1, 0, capacity, capacity);
     }
 
@@ -358,35 +342,35 @@ public class VkGeneratedCommandsInfoNV extends Struct<VkGeneratedCommandsInfoNV>
 
     // -----------------------------------
 
-    /** Unsafe version of {@link #sType}. */
+    /** Unsafe version of {@link #sType() sType}. */
     public static int nsType(long struct) { return memGetInt(struct + VkGeneratedCommandsInfoNV.STYPE); }
-    /** Unsafe version of {@link #pNext}. */
+    /** Unsafe version of {@link #pNext() pNext}. */
     public static long npNext(long struct) { return memGetAddress(struct + VkGeneratedCommandsInfoNV.PNEXT); }
-    /** Unsafe version of {@link #pipelineBindPoint}. */
+    /** Unsafe version of {@link #pipelineBindPoint() pipelineBindPoint}. */
     public static int npipelineBindPoint(long struct) { return memGetInt(struct + VkGeneratedCommandsInfoNV.PIPELINEBINDPOINT); }
-    /** Unsafe version of {@link #pipeline}. */
+    /** Unsafe version of {@link #pipeline() pipeline}. */
     public static long npipeline(long struct) { return memGetLong(struct + VkGeneratedCommandsInfoNV.PIPELINE); }
-    /** Unsafe version of {@link #indirectCommandsLayout}. */
+    /** Unsafe version of {@link #indirectCommandsLayout() indirectCommandsLayout}. */
     public static long nindirectCommandsLayout(long struct) { return memGetLong(struct + VkGeneratedCommandsInfoNV.INDIRECTCOMMANDSLAYOUT); }
-    /** Unsafe version of {@link #streamCount}. */
+    /** Unsafe version of {@link #streamCount() streamCount}. */
     public static int nstreamCount(long struct) { return memGetInt(struct + VkGeneratedCommandsInfoNV.STREAMCOUNT); }
-    /** Unsafe version of {@link #pStreams}. */
+    /** Unsafe version of {@link #pStreams() pStreams}. */
     public static VkIndirectCommandsStreamNV.Buffer npStreams(long struct) { return VkIndirectCommandsStreamNV.create(memGetAddress(struct + VkGeneratedCommandsInfoNV.PSTREAMS), nstreamCount(struct)); }
-    /** Unsafe version of {@link #sequencesCount}. */
+    /** Unsafe version of {@link #sequencesCount() sequencesCount}. */
     public static int nsequencesCount(long struct) { return memGetInt(struct + VkGeneratedCommandsInfoNV.SEQUENCESCOUNT); }
-    /** Unsafe version of {@link #preprocessBuffer}. */
+    /** Unsafe version of {@link #preprocessBuffer() preprocessBuffer}. */
     public static long npreprocessBuffer(long struct) { return memGetLong(struct + VkGeneratedCommandsInfoNV.PREPROCESSBUFFER); }
-    /** Unsafe version of {@link #preprocessOffset}. */
+    /** Unsafe version of {@link #preprocessOffset() preprocessOffset}. */
     public static long npreprocessOffset(long struct) { return memGetLong(struct + VkGeneratedCommandsInfoNV.PREPROCESSOFFSET); }
-    /** Unsafe version of {@link #preprocessSize}. */
+    /** Unsafe version of {@link #preprocessSize() preprocessSize}. */
     public static long npreprocessSize(long struct) { return memGetLong(struct + VkGeneratedCommandsInfoNV.PREPROCESSSIZE); }
-    /** Unsafe version of {@link #sequencesCountBuffer}. */
+    /** Unsafe version of {@link #sequencesCountBuffer() sequencesCountBuffer}. */
     public static long nsequencesCountBuffer(long struct) { return memGetLong(struct + VkGeneratedCommandsInfoNV.SEQUENCESCOUNTBUFFER); }
-    /** Unsafe version of {@link #sequencesCountOffset}. */
+    /** Unsafe version of {@link #sequencesCountOffset() sequencesCountOffset}. */
     public static long nsequencesCountOffset(long struct) { return memGetLong(struct + VkGeneratedCommandsInfoNV.SEQUENCESCOUNTOFFSET); }
-    /** Unsafe version of {@link #sequencesIndexBuffer}. */
+    /** Unsafe version of {@link #sequencesIndexBuffer() sequencesIndexBuffer}. */
     public static long nsequencesIndexBuffer(long struct) { return memGetLong(struct + VkGeneratedCommandsInfoNV.SEQUENCESINDEXBUFFER); }
-    /** Unsafe version of {@link #sequencesIndexOffset}. */
+    /** Unsafe version of {@link #sequencesIndexOffset() sequencesIndexOffset}. */
     public static long nsequencesIndexOffset(long struct) { return memGetLong(struct + VkGeneratedCommandsInfoNV.SEQUENCESINDEXOFFSET); }
 
     /** Unsafe version of {@link #sType(int) sType}. */
@@ -402,7 +386,10 @@ public class VkGeneratedCommandsInfoNV extends Struct<VkGeneratedCommandsInfoNV>
     /** Sets the specified value to the {@code streamCount} field of the specified {@code struct}. */
     public static void nstreamCount(long struct, int value) { memPutInt(struct + VkGeneratedCommandsInfoNV.STREAMCOUNT, value); }
     /** Unsafe version of {@link #pStreams(VkIndirectCommandsStreamNV.Buffer) pStreams}. */
-    public static void npStreams(long struct, VkIndirectCommandsStreamNV.Buffer value) { memPutAddress(struct + VkGeneratedCommandsInfoNV.PSTREAMS, value.address()); nstreamCount(struct, value.remaining()); }
+    public static void npStreams(long struct, VkIndirectCommandsStreamNV.Buffer value) {
+        memPutAddress(struct + VkGeneratedCommandsInfoNV.PSTREAMS, value.address());
+        nstreamCount(struct, value.remaining());
+    }
     /** Unsafe version of {@link #sequencesCount(int) sequencesCount}. */
     public static void nsequencesCount(long struct, int value) { memPutInt(struct + VkGeneratedCommandsInfoNV.SEQUENCESCOUNT, value); }
     /** Unsafe version of {@link #preprocessBuffer(long) preprocessBuffer}. */
@@ -473,50 +460,35 @@ public class VkGeneratedCommandsInfoNV extends Struct<VkGeneratedCommandsInfoNV>
         }
 
         /** @return the value of the {@code sType} field. */
-        @NativeType("VkStructureType")
-        public int sType() { return VkGeneratedCommandsInfoNV.nsType(address()); }
+        public @NativeType("VkStructureType") int sType() { return VkGeneratedCommandsInfoNV.nsType(address()); }
         /** @return the value of the {@code pNext} field. */
-        @NativeType("void const *")
-        public long pNext() { return VkGeneratedCommandsInfoNV.npNext(address()); }
+        public @NativeType("void const *") long pNext() { return VkGeneratedCommandsInfoNV.npNext(address()); }
         /** @return the value of the {@code pipelineBindPoint} field. */
-        @NativeType("VkPipelineBindPoint")
-        public int pipelineBindPoint() { return VkGeneratedCommandsInfoNV.npipelineBindPoint(address()); }
+        public @NativeType("VkPipelineBindPoint") int pipelineBindPoint() { return VkGeneratedCommandsInfoNV.npipelineBindPoint(address()); }
         /** @return the value of the {@code pipeline} field. */
-        @NativeType("VkPipeline")
-        public long pipeline() { return VkGeneratedCommandsInfoNV.npipeline(address()); }
+        public @NativeType("VkPipeline") long pipeline() { return VkGeneratedCommandsInfoNV.npipeline(address()); }
         /** @return the value of the {@code indirectCommandsLayout} field. */
-        @NativeType("VkIndirectCommandsLayoutNV")
-        public long indirectCommandsLayout() { return VkGeneratedCommandsInfoNV.nindirectCommandsLayout(address()); }
+        public @NativeType("VkIndirectCommandsLayoutNV") long indirectCommandsLayout() { return VkGeneratedCommandsInfoNV.nindirectCommandsLayout(address()); }
         /** @return the value of the {@code streamCount} field. */
-        @NativeType("uint32_t")
-        public int streamCount() { return VkGeneratedCommandsInfoNV.nstreamCount(address()); }
+        public @NativeType("uint32_t") int streamCount() { return VkGeneratedCommandsInfoNV.nstreamCount(address()); }
         /** @return a {@link VkIndirectCommandsStreamNV.Buffer} view of the struct array pointed to by the {@code pStreams} field. */
-        @NativeType("VkIndirectCommandsStreamNV const *")
-        public VkIndirectCommandsStreamNV.Buffer pStreams() { return VkGeneratedCommandsInfoNV.npStreams(address()); }
+        public @NativeType("VkIndirectCommandsStreamNV const *") VkIndirectCommandsStreamNV.Buffer pStreams() { return VkGeneratedCommandsInfoNV.npStreams(address()); }
         /** @return the value of the {@code sequencesCount} field. */
-        @NativeType("uint32_t")
-        public int sequencesCount() { return VkGeneratedCommandsInfoNV.nsequencesCount(address()); }
+        public @NativeType("uint32_t") int sequencesCount() { return VkGeneratedCommandsInfoNV.nsequencesCount(address()); }
         /** @return the value of the {@code preprocessBuffer} field. */
-        @NativeType("VkBuffer")
-        public long preprocessBuffer() { return VkGeneratedCommandsInfoNV.npreprocessBuffer(address()); }
+        public @NativeType("VkBuffer") long preprocessBuffer() { return VkGeneratedCommandsInfoNV.npreprocessBuffer(address()); }
         /** @return the value of the {@code preprocessOffset} field. */
-        @NativeType("VkDeviceSize")
-        public long preprocessOffset() { return VkGeneratedCommandsInfoNV.npreprocessOffset(address()); }
+        public @NativeType("VkDeviceSize") long preprocessOffset() { return VkGeneratedCommandsInfoNV.npreprocessOffset(address()); }
         /** @return the value of the {@code preprocessSize} field. */
-        @NativeType("VkDeviceSize")
-        public long preprocessSize() { return VkGeneratedCommandsInfoNV.npreprocessSize(address()); }
+        public @NativeType("VkDeviceSize") long preprocessSize() { return VkGeneratedCommandsInfoNV.npreprocessSize(address()); }
         /** @return the value of the {@code sequencesCountBuffer} field. */
-        @NativeType("VkBuffer")
-        public long sequencesCountBuffer() { return VkGeneratedCommandsInfoNV.nsequencesCountBuffer(address()); }
+        public @NativeType("VkBuffer") long sequencesCountBuffer() { return VkGeneratedCommandsInfoNV.nsequencesCountBuffer(address()); }
         /** @return the value of the {@code sequencesCountOffset} field. */
-        @NativeType("VkDeviceSize")
-        public long sequencesCountOffset() { return VkGeneratedCommandsInfoNV.nsequencesCountOffset(address()); }
+        public @NativeType("VkDeviceSize") long sequencesCountOffset() { return VkGeneratedCommandsInfoNV.nsequencesCountOffset(address()); }
         /** @return the value of the {@code sequencesIndexBuffer} field. */
-        @NativeType("VkBuffer")
-        public long sequencesIndexBuffer() { return VkGeneratedCommandsInfoNV.nsequencesIndexBuffer(address()); }
+        public @NativeType("VkBuffer") long sequencesIndexBuffer() { return VkGeneratedCommandsInfoNV.nsequencesIndexBuffer(address()); }
         /** @return the value of the {@code sequencesIndexOffset} field. */
-        @NativeType("VkDeviceSize")
-        public long sequencesIndexOffset() { return VkGeneratedCommandsInfoNV.nsequencesIndexOffset(address()); }
+        public @NativeType("VkDeviceSize") long sequencesIndexOffset() { return VkGeneratedCommandsInfoNV.nsequencesIndexOffset(address()); }
 
         /** Sets the specified value to the {@code sType} field. */
         public VkGeneratedCommandsInfoNV.Buffer sType(@NativeType("VkStructureType") int value) { VkGeneratedCommandsInfoNV.nsType(address(), value); return this; }

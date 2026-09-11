@@ -14,7 +14,6 @@ import org.lwjgl.system.*;
 
 import static org.lwjgl.system.Checks.*;
 import static org.lwjgl.system.MemoryUtil.*;
-import static org.lwjgl.system.MemoryStack.*;
 
 /**
  * <pre><code>
@@ -51,7 +50,7 @@ public class VkRenderPassCreateInfo extends Struct<VkRenderPassCreateInfo> imple
         PDEPENDENCIES;
 
     static {
-        Layout layout = __struct(
+        var layout = __struct(
             __member(4),
             __member(POINTER_SIZE),
             __member(4),
@@ -93,39 +92,31 @@ public class VkRenderPassCreateInfo extends Struct<VkRenderPassCreateInfo> imple
      * <p>The created instance holds a strong reference to the container object.</p>
      */
     public VkRenderPassCreateInfo(ByteBuffer container) {
-        super(memAddress(container), __checkContainer(container, SIZEOF));
+        __checkContainer(container, SIZEOF);
+        super(memAddress(container), container);
     }
 
     @Override
     public int sizeof() { return SIZEOF; }
 
     /** @return the value of the {@code sType} field. */
-    @NativeType("VkStructureType")
-    public int sType() { return nsType(address()); }
+    public @NativeType("VkStructureType") int sType() { return nsType(address()); }
     /** @return the value of the {@code pNext} field. */
-    @NativeType("void const *")
-    public long pNext() { return npNext(address()); }
+    public @NativeType("void const *") long pNext() { return npNext(address()); }
     /** @return the value of the {@code flags} field. */
-    @NativeType("VkRenderPassCreateFlags")
-    public int flags() { return nflags(address()); }
+    public @NativeType("VkRenderPassCreateFlags") int flags() { return nflags(address()); }
     /** @return the value of the {@code attachmentCount} field. */
-    @NativeType("uint32_t")
-    public int attachmentCount() { return nattachmentCount(address()); }
+    public @NativeType("uint32_t") int attachmentCount() { return nattachmentCount(address()); }
     /** @return a {@link VkAttachmentDescription.Buffer} view of the struct array pointed to by the {@code pAttachments} field. */
-    @NativeType("VkAttachmentDescription const *")
-    public VkAttachmentDescription.@Nullable Buffer pAttachments() { return npAttachments(address()); }
+    public @NativeType("VkAttachmentDescription const *") VkAttachmentDescription.@Nullable Buffer pAttachments() { return npAttachments(address()); }
     /** @return the value of the {@code subpassCount} field. */
-    @NativeType("uint32_t")
-    public int subpassCount() { return nsubpassCount(address()); }
+    public @NativeType("uint32_t") int subpassCount() { return nsubpassCount(address()); }
     /** @return a {@link VkSubpassDescription.Buffer} view of the struct array pointed to by the {@code pSubpasses} field. */
-    @NativeType("VkSubpassDescription const *")
-    public VkSubpassDescription.Buffer pSubpasses() { return npSubpasses(address()); }
+    public @NativeType("VkSubpassDescription const *") VkSubpassDescription.Buffer pSubpasses() { return npSubpasses(address()); }
     /** @return the value of the {@code dependencyCount} field. */
-    @NativeType("uint32_t")
-    public int dependencyCount() { return ndependencyCount(address()); }
+    public @NativeType("uint32_t") int dependencyCount() { return ndependencyCount(address()); }
     /** @return a {@link VkSubpassDependency.Buffer} view of the struct array pointed to by the {@code pDependencies} field. */
-    @NativeType("VkSubpassDependency const *")
-    public VkSubpassDependency.@Nullable Buffer pDependencies() { return npDependencies(address()); }
+    public @NativeType("VkSubpassDependency const *") VkSubpassDependency.@Nullable Buffer pDependencies() { return npDependencies(address()); }
 
     /** Sets the specified value to the {@code sType} field. */
     public VkRenderPassCreateInfo sType(@NativeType("VkStructureType") int value) { nsType(address(), value); return this; }
@@ -171,7 +162,6 @@ public class VkRenderPassCreateInfo extends Struct<VkRenderPassCreateInfo> imple
         pAttachments(pAttachments);
         pSubpasses(pSubpasses);
         pDependencies(pDependencies);
-
         return this;
     }
 
@@ -201,7 +191,7 @@ public class VkRenderPassCreateInfo extends Struct<VkRenderPassCreateInfo> imple
 
     /** Returns a new {@code VkRenderPassCreateInfo} instance allocated with {@link BufferUtils}. */
     public static VkRenderPassCreateInfo create() {
-        ByteBuffer container = BufferUtils.createByteBuffer(SIZEOF);
+        var container = BufferUtils.createByteBuffer(SIZEOF);
         return new VkRenderPassCreateInfo(memAddress(container), container);
     }
 
@@ -239,7 +229,7 @@ public class VkRenderPassCreateInfo extends Struct<VkRenderPassCreateInfo> imple
      * @param capacity the buffer capacity
      */
     public static VkRenderPassCreateInfo.Buffer create(int capacity) {
-        ByteBuffer container = __create(capacity, SIZEOF);
+        var container = __create(capacity, SIZEOF);
         return new Buffer(memAddress(container), container, -1, 0, capacity, capacity);
     }
 
@@ -298,23 +288,23 @@ public class VkRenderPassCreateInfo extends Struct<VkRenderPassCreateInfo> imple
 
     // -----------------------------------
 
-    /** Unsafe version of {@link #sType}. */
+    /** Unsafe version of {@link #sType() sType}. */
     public static int nsType(long struct) { return memGetInt(struct + VkRenderPassCreateInfo.STYPE); }
-    /** Unsafe version of {@link #pNext}. */
+    /** Unsafe version of {@link #pNext() pNext}. */
     public static long npNext(long struct) { return memGetAddress(struct + VkRenderPassCreateInfo.PNEXT); }
-    /** Unsafe version of {@link #flags}. */
+    /** Unsafe version of {@link #flags() flags}. */
     public static int nflags(long struct) { return memGetInt(struct + VkRenderPassCreateInfo.FLAGS); }
-    /** Unsafe version of {@link #attachmentCount}. */
+    /** Unsafe version of {@link #attachmentCount() attachmentCount}. */
     public static int nattachmentCount(long struct) { return memGetInt(struct + VkRenderPassCreateInfo.ATTACHMENTCOUNT); }
-    /** Unsafe version of {@link #pAttachments}. */
+    /** Unsafe version of {@link #pAttachments() pAttachments}. */
     public static VkAttachmentDescription.@Nullable Buffer npAttachments(long struct) { return VkAttachmentDescription.createSafe(memGetAddress(struct + VkRenderPassCreateInfo.PATTACHMENTS), nattachmentCount(struct)); }
-    /** Unsafe version of {@link #subpassCount}. */
+    /** Unsafe version of {@link #subpassCount() subpassCount}. */
     public static int nsubpassCount(long struct) { return memGetInt(struct + VkRenderPassCreateInfo.SUBPASSCOUNT); }
-    /** Unsafe version of {@link #pSubpasses}. */
+    /** Unsafe version of {@link #pSubpasses() pSubpasses}. */
     public static VkSubpassDescription.Buffer npSubpasses(long struct) { return VkSubpassDescription.create(memGetAddress(struct + VkRenderPassCreateInfo.PSUBPASSES), nsubpassCount(struct)); }
-    /** Unsafe version of {@link #dependencyCount}. */
+    /** Unsafe version of {@link #dependencyCount() dependencyCount}. */
     public static int ndependencyCount(long struct) { return memGetInt(struct + VkRenderPassCreateInfo.DEPENDENCYCOUNT); }
-    /** Unsafe version of {@link #pDependencies}. */
+    /** Unsafe version of {@link #pDependencies() pDependencies}. */
     public static VkSubpassDependency.@Nullable Buffer npDependencies(long struct) { return VkSubpassDependency.createSafe(memGetAddress(struct + VkRenderPassCreateInfo.PDEPENDENCIES), ndependencyCount(struct)); }
 
     /** Unsafe version of {@link #sType(int) sType}. */
@@ -326,15 +316,24 @@ public class VkRenderPassCreateInfo extends Struct<VkRenderPassCreateInfo> imple
     /** Sets the specified value to the {@code attachmentCount} field of the specified {@code struct}. */
     public static void nattachmentCount(long struct, int value) { memPutInt(struct + VkRenderPassCreateInfo.ATTACHMENTCOUNT, value); }
     /** Unsafe version of {@link #pAttachments(VkAttachmentDescription.Buffer) pAttachments}. */
-    public static void npAttachments(long struct, VkAttachmentDescription.@Nullable Buffer value) { memPutAddress(struct + VkRenderPassCreateInfo.PATTACHMENTS, memAddressSafe(value)); nattachmentCount(struct, value == null ? 0 : value.remaining()); }
+    public static void npAttachments(long struct, VkAttachmentDescription.@Nullable Buffer value) {
+        memPutAddress(struct + VkRenderPassCreateInfo.PATTACHMENTS, memAddressSafe(value));
+        nattachmentCount(struct, value == null ? 0 : value.remaining());
+    }
     /** Sets the specified value to the {@code subpassCount} field of the specified {@code struct}. */
     public static void nsubpassCount(long struct, int value) { memPutInt(struct + VkRenderPassCreateInfo.SUBPASSCOUNT, value); }
     /** Unsafe version of {@link #pSubpasses(VkSubpassDescription.Buffer) pSubpasses}. */
-    public static void npSubpasses(long struct, VkSubpassDescription.Buffer value) { memPutAddress(struct + VkRenderPassCreateInfo.PSUBPASSES, value.address()); nsubpassCount(struct, value.remaining()); }
+    public static void npSubpasses(long struct, VkSubpassDescription.Buffer value) {
+        memPutAddress(struct + VkRenderPassCreateInfo.PSUBPASSES, value.address());
+        nsubpassCount(struct, value.remaining());
+    }
     /** Sets the specified value to the {@code dependencyCount} field of the specified {@code struct}. */
     public static void ndependencyCount(long struct, int value) { memPutInt(struct + VkRenderPassCreateInfo.DEPENDENCYCOUNT, value); }
     /** Unsafe version of {@link #pDependencies(VkSubpassDependency.Buffer) pDependencies}. */
-    public static void npDependencies(long struct, VkSubpassDependency.@Nullable Buffer value) { memPutAddress(struct + VkRenderPassCreateInfo.PDEPENDENCIES, memAddressSafe(value)); ndependencyCount(struct, value == null ? 0 : value.remaining()); }
+    public static void npDependencies(long struct, VkSubpassDependency.@Nullable Buffer value) {
+        memPutAddress(struct + VkRenderPassCreateInfo.PDEPENDENCIES, memAddressSafe(value));
+        ndependencyCount(struct, value == null ? 0 : value.remaining());
+    }
 
     /**
      * Validates pointer members that should not be {@code NULL}.
@@ -346,7 +345,7 @@ public class VkRenderPassCreateInfo extends Struct<VkRenderPassCreateInfo> imple
             check(memGetAddress(struct + VkRenderPassCreateInfo.PATTACHMENTS));
         }
         int subpassCount = nsubpassCount(struct);
-        long pSubpasses = memGetAddress(struct + VkRenderPassCreateInfo.PSUBPASSES);
+        var pSubpasses = memGetAddress(struct + VkRenderPassCreateInfo.PSUBPASSES);
         check(pSubpasses);
         validate(pSubpasses, subpassCount, VkSubpassDescription.SIZEOF, VkSubpassDescription::validate);
         if (ndependencyCount(struct) != 0) {
@@ -398,32 +397,23 @@ public class VkRenderPassCreateInfo extends Struct<VkRenderPassCreateInfo> imple
         }
 
         /** @return the value of the {@code sType} field. */
-        @NativeType("VkStructureType")
-        public int sType() { return VkRenderPassCreateInfo.nsType(address()); }
+        public @NativeType("VkStructureType") int sType() { return VkRenderPassCreateInfo.nsType(address()); }
         /** @return the value of the {@code pNext} field. */
-        @NativeType("void const *")
-        public long pNext() { return VkRenderPassCreateInfo.npNext(address()); }
+        public @NativeType("void const *") long pNext() { return VkRenderPassCreateInfo.npNext(address()); }
         /** @return the value of the {@code flags} field. */
-        @NativeType("VkRenderPassCreateFlags")
-        public int flags() { return VkRenderPassCreateInfo.nflags(address()); }
+        public @NativeType("VkRenderPassCreateFlags") int flags() { return VkRenderPassCreateInfo.nflags(address()); }
         /** @return the value of the {@code attachmentCount} field. */
-        @NativeType("uint32_t")
-        public int attachmentCount() { return VkRenderPassCreateInfo.nattachmentCount(address()); }
+        public @NativeType("uint32_t") int attachmentCount() { return VkRenderPassCreateInfo.nattachmentCount(address()); }
         /** @return a {@link VkAttachmentDescription.Buffer} view of the struct array pointed to by the {@code pAttachments} field. */
-        @NativeType("VkAttachmentDescription const *")
-        public VkAttachmentDescription.@Nullable Buffer pAttachments() { return VkRenderPassCreateInfo.npAttachments(address()); }
+        public @NativeType("VkAttachmentDescription const *") VkAttachmentDescription.@Nullable Buffer pAttachments() { return VkRenderPassCreateInfo.npAttachments(address()); }
         /** @return the value of the {@code subpassCount} field. */
-        @NativeType("uint32_t")
-        public int subpassCount() { return VkRenderPassCreateInfo.nsubpassCount(address()); }
+        public @NativeType("uint32_t") int subpassCount() { return VkRenderPassCreateInfo.nsubpassCount(address()); }
         /** @return a {@link VkSubpassDescription.Buffer} view of the struct array pointed to by the {@code pSubpasses} field. */
-        @NativeType("VkSubpassDescription const *")
-        public VkSubpassDescription.Buffer pSubpasses() { return VkRenderPassCreateInfo.npSubpasses(address()); }
+        public @NativeType("VkSubpassDescription const *") VkSubpassDescription.Buffer pSubpasses() { return VkRenderPassCreateInfo.npSubpasses(address()); }
         /** @return the value of the {@code dependencyCount} field. */
-        @NativeType("uint32_t")
-        public int dependencyCount() { return VkRenderPassCreateInfo.ndependencyCount(address()); }
+        public @NativeType("uint32_t") int dependencyCount() { return VkRenderPassCreateInfo.ndependencyCount(address()); }
         /** @return a {@link VkSubpassDependency.Buffer} view of the struct array pointed to by the {@code pDependencies} field. */
-        @NativeType("VkSubpassDependency const *")
-        public VkSubpassDependency.@Nullable Buffer pDependencies() { return VkRenderPassCreateInfo.npDependencies(address()); }
+        public @NativeType("VkSubpassDependency const *") VkSubpassDependency.@Nullable Buffer pDependencies() { return VkRenderPassCreateInfo.npDependencies(address()); }
 
         /** Sets the specified value to the {@code sType} field. */
         public VkRenderPassCreateInfo.Buffer sType(@NativeType("VkStructureType") int value) { VkRenderPassCreateInfo.nsType(address(), value); return this; }

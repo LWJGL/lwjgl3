@@ -10,7 +10,6 @@ import java.nio.*;
 import org.lwjgl.system.*;
 
 import static org.lwjgl.system.Checks.*;
-import static org.lwjgl.system.JNI.*;
 import static org.lwjgl.system.MemoryStack.*;
 import static org.lwjgl.system.MemoryUtil.*;
 
@@ -91,8 +90,7 @@ public class EXTFramebufferObject {
     // --- [ glIsRenderbufferEXT ] ---
 
     /** {@code GLboolean glIsRenderbufferEXT(GLuint renderbuffer)} */
-    @NativeType("GLboolean")
-    public static native boolean glIsRenderbufferEXT(@NativeType("GLuint") int renderbuffer);
+    public static native @NativeType("GLboolean") boolean glIsRenderbufferEXT(@NativeType("GLuint") int renderbuffer);
 
     // --- [ glBindRenderbufferEXT ] ---
 
@@ -111,9 +109,10 @@ public class EXTFramebufferObject {
 
     /** {@code void glDeleteRenderbuffersEXT(GLsizei n, GLuint const * renderbuffers)} */
     public static void glDeleteRenderbuffersEXT(@NativeType("GLuint const *") int renderbuffer) {
-        MemoryStack stack = stackGet(); int stackPointer = stack.getPointer();
+        var stack = stackGet();
+        var stackPointer = stack.getPointer();
         try {
-            IntBuffer renderbuffers = stack.ints(renderbuffer);
+            var renderbuffers = stack.ints(renderbuffer);
             nglDeleteRenderbuffersEXT(1, memAddress(renderbuffers));
         } finally {
             stack.setPointer(stackPointer);
@@ -131,11 +130,11 @@ public class EXTFramebufferObject {
     }
 
     /** {@code void glGenRenderbuffersEXT(GLsizei n, GLuint * renderbuffers)} */
-    @NativeType("void")
-    public static int glGenRenderbuffersEXT() {
-        MemoryStack stack = stackGet(); int stackPointer = stack.getPointer();
+    public static @NativeType("void") int glGenRenderbuffersEXT() {
+        var stack = stackGet();
+        var stackPointer = stack.getPointer();
         try {
-            IntBuffer renderbuffers = stack.callocInt(1);
+            var renderbuffers = stack.callocInt(1);
             nglGenRenderbuffersEXT(1, memAddress(renderbuffers));
             return renderbuffers.get(0);
         } finally {
@@ -162,11 +161,11 @@ public class EXTFramebufferObject {
     }
 
     /** {@code void glGetRenderbufferParameterivEXT(GLenum target, GLenum pname, GLint * params)} */
-    @NativeType("void")
-    public static int glGetRenderbufferParameteriEXT(@NativeType("GLenum") int target, @NativeType("GLenum") int pname) {
-        MemoryStack stack = stackGet(); int stackPointer = stack.getPointer();
+    public static @NativeType("void") int glGetRenderbufferParameteriEXT(@NativeType("GLenum") int target, @NativeType("GLenum") int pname) {
+        var stack = stackGet();
+        var stackPointer = stack.getPointer();
         try {
-            IntBuffer params = stack.callocInt(1);
+            var params = stack.callocInt(1);
             nglGetRenderbufferParameterivEXT(target, pname, memAddress(params));
             return params.get(0);
         } finally {
@@ -177,8 +176,7 @@ public class EXTFramebufferObject {
     // --- [ glIsFramebufferEXT ] ---
 
     /** {@code GLboolean glIsFramebufferEXT(GLuint framebuffer)} */
-    @NativeType("GLboolean")
-    public static native boolean glIsFramebufferEXT(@NativeType("GLuint") int framebuffer);
+    public static native @NativeType("GLboolean") boolean glIsFramebufferEXT(@NativeType("GLuint") int framebuffer);
 
     // --- [ glBindFramebufferEXT ] ---
 
@@ -197,9 +195,10 @@ public class EXTFramebufferObject {
 
     /** {@code void glDeleteFramebuffersEXT(GLsizei n, GLuint const * framebuffers)} */
     public static void glDeleteFramebuffersEXT(@NativeType("GLuint const *") int framebuffer) {
-        MemoryStack stack = stackGet(); int stackPointer = stack.getPointer();
+        var stack = stackGet();
+        var stackPointer = stack.getPointer();
         try {
-            IntBuffer framebuffers = stack.ints(framebuffer);
+            var framebuffers = stack.ints(framebuffer);
             nglDeleteFramebuffersEXT(1, memAddress(framebuffers));
         } finally {
             stack.setPointer(stackPointer);
@@ -217,11 +216,11 @@ public class EXTFramebufferObject {
     }
 
     /** {@code void glGenFramebuffersEXT(GLsizei n, GLuint * framebuffers)} */
-    @NativeType("void")
-    public static int glGenFramebuffersEXT() {
-        MemoryStack stack = stackGet(); int stackPointer = stack.getPointer();
+    public static @NativeType("void") int glGenFramebuffersEXT() {
+        var stack = stackGet();
+        var stackPointer = stack.getPointer();
         try {
-            IntBuffer framebuffers = stack.callocInt(1);
+            var framebuffers = stack.callocInt(1);
             nglGenFramebuffersEXT(1, memAddress(framebuffers));
             return framebuffers.get(0);
         } finally {
@@ -232,8 +231,7 @@ public class EXTFramebufferObject {
     // --- [ glCheckFramebufferStatusEXT ] ---
 
     /** {@code GLenum glCheckFramebufferStatusEXT(GLenum target)} */
-    @NativeType("GLenum")
-    public static native int glCheckFramebufferStatusEXT(@NativeType("GLenum") int target);
+    public static native @NativeType("GLenum") int glCheckFramebufferStatusEXT(@NativeType("GLenum") int target);
 
     // --- [ glFramebufferTexture1DEXT ] ---
 
@@ -269,11 +267,11 @@ public class EXTFramebufferObject {
     }
 
     /** {@code void glGetFramebufferAttachmentParameterivEXT(GLenum target, GLenum attachment, GLenum pname, GLint * params)} */
-    @NativeType("void")
-    public static int glGetFramebufferAttachmentParameteriEXT(@NativeType("GLenum") int target, @NativeType("GLenum") int attachment, @NativeType("GLenum") int pname) {
-        MemoryStack stack = stackGet(); int stackPointer = stack.getPointer();
+    public static @NativeType("void") int glGetFramebufferAttachmentParameteriEXT(@NativeType("GLenum") int target, @NativeType("GLenum") int attachment, @NativeType("GLenum") int pname) {
+        var stack = stackGet();
+        var stackPointer = stack.getPointer();
         try {
-            IntBuffer params = stack.callocInt(1);
+            var params = stack.callocInt(1);
             nglGetFramebufferAttachmentParameterivEXT(target, attachment, pname, memAddress(params));
             return params.get(0);
         } finally {
@@ -285,61 +283,5 @@ public class EXTFramebufferObject {
 
     /** {@code void glGenerateMipmapEXT(GLenum target)} */
     public static native void glGenerateMipmapEXT(@NativeType("GLenum") int target);
-
-    /** {@code void glDeleteRenderbuffersEXT(GLsizei n, GLuint const * renderbuffers)} */
-    public static void glDeleteRenderbuffersEXT(@NativeType("GLuint const *") int[] renderbuffers) {
-        long __functionAddress = GL.getICD().glDeleteRenderbuffersEXT;
-        if (CHECKS) {
-            check(__functionAddress);
-        }
-        callPV(renderbuffers.length, renderbuffers, __functionAddress);
-    }
-
-    /** {@code void glGenRenderbuffersEXT(GLsizei n, GLuint * renderbuffers)} */
-    public static void glGenRenderbuffersEXT(@NativeType("GLuint *") int[] renderbuffers) {
-        long __functionAddress = GL.getICD().glGenRenderbuffersEXT;
-        if (CHECKS) {
-            check(__functionAddress);
-        }
-        callPV(renderbuffers.length, renderbuffers, __functionAddress);
-    }
-
-    /** {@code void glGetRenderbufferParameterivEXT(GLenum target, GLenum pname, GLint * params)} */
-    public static void glGetRenderbufferParameterivEXT(@NativeType("GLenum") int target, @NativeType("GLenum") int pname, @NativeType("GLint *") int[] params) {
-        long __functionAddress = GL.getICD().glGetRenderbufferParameterivEXT;
-        if (CHECKS) {
-            check(__functionAddress);
-            check(params, 1);
-        }
-        callPV(target, pname, params, __functionAddress);
-    }
-
-    /** {@code void glDeleteFramebuffersEXT(GLsizei n, GLuint const * framebuffers)} */
-    public static void glDeleteFramebuffersEXT(@NativeType("GLuint const *") int[] framebuffers) {
-        long __functionAddress = GL.getICD().glDeleteFramebuffersEXT;
-        if (CHECKS) {
-            check(__functionAddress);
-        }
-        callPV(framebuffers.length, framebuffers, __functionAddress);
-    }
-
-    /** {@code void glGenFramebuffersEXT(GLsizei n, GLuint * framebuffers)} */
-    public static void glGenFramebuffersEXT(@NativeType("GLuint *") int[] framebuffers) {
-        long __functionAddress = GL.getICD().glGenFramebuffersEXT;
-        if (CHECKS) {
-            check(__functionAddress);
-        }
-        callPV(framebuffers.length, framebuffers, __functionAddress);
-    }
-
-    /** {@code void glGetFramebufferAttachmentParameterivEXT(GLenum target, GLenum attachment, GLenum pname, GLint * params)} */
-    public static void glGetFramebufferAttachmentParameterivEXT(@NativeType("GLenum") int target, @NativeType("GLenum") int attachment, @NativeType("GLenum") int pname, @NativeType("GLint *") int[] params) {
-        long __functionAddress = GL.getICD().glGetFramebufferAttachmentParameterivEXT;
-        if (CHECKS) {
-            check(__functionAddress);
-            check(params, 1);
-        }
-        callPV(target, attachment, pname, params, __functionAddress);
-    }
 
 }

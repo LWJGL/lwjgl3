@@ -13,7 +13,6 @@ import org.lwjgl.*;
 import org.lwjgl.system.*;
 
 import static org.lwjgl.system.MemoryUtil.*;
-import static org.lwjgl.system.MemoryStack.*;
 
 /**
  * <pre><code>
@@ -102,7 +101,7 @@ public class NkStyleWindow extends Struct<NkStyleWindow> implements NativeResour
         NkColor.createSafe(NULL);
         NkVec2.createSafe(NULL);
 
-        Layout layout = __struct(
+        var layout = __struct(
             __member(NkStyleWindowHeader.SIZEOF, NkStyleWindowHeader.ALIGNOF),
             __member(NkStyleItem.SIZEOF, NkStyleItem.ALIGNOF),
             __member(NkColor.SIZEOF, NkColor.ALIGNOF),
@@ -190,45 +189,35 @@ public class NkStyleWindow extends Struct<NkStyleWindow> implements NativeResour
      * <p>The created instance holds a strong reference to the container object.</p>
      */
     public NkStyleWindow(ByteBuffer container) {
-        super(memAddress(container), __checkContainer(container, SIZEOF));
+        __checkContainer(container, SIZEOF);
+        super(memAddress(container), container);
     }
 
     @Override
     public int sizeof() { return SIZEOF; }
 
     /** @return a {@link NkStyleWindowHeader} view of the {@code header} field. */
-    @NativeType("struct nk_style_window_header")
-    public NkStyleWindowHeader header() { return nheader(address()); }
+    public @NativeType("struct nk_style_window_header") NkStyleWindowHeader header() { return nheader(address()); }
     /** @return a {@link NkStyleItem} view of the {@code fixed_background} field. */
-    @NativeType("struct nk_style_item")
-    public NkStyleItem fixed_background() { return nfixed_background(address()); }
+    public @NativeType("struct nk_style_item") NkStyleItem fixed_background() { return nfixed_background(address()); }
     /** @return a {@link NkColor} view of the {@code background} field. */
-    @NativeType("struct nk_color")
-    public NkColor background() { return nbackground(address()); }
+    public @NativeType("struct nk_color") NkColor background() { return nbackground(address()); }
     /** @return a {@link NkColor} view of the {@code border_color} field. */
-    @NativeType("struct nk_color")
-    public NkColor border_color() { return nborder_color(address()); }
+    public @NativeType("struct nk_color") NkColor border_color() { return nborder_color(address()); }
     /** @return a {@link NkColor} view of the {@code popup_border_color} field. */
-    @NativeType("struct nk_color")
-    public NkColor popup_border_color() { return npopup_border_color(address()); }
+    public @NativeType("struct nk_color") NkColor popup_border_color() { return npopup_border_color(address()); }
     /** @return a {@link NkColor} view of the {@code combo_border_color} field. */
-    @NativeType("struct nk_color")
-    public NkColor combo_border_color() { return ncombo_border_color(address()); }
+    public @NativeType("struct nk_color") NkColor combo_border_color() { return ncombo_border_color(address()); }
     /** @return a {@link NkColor} view of the {@code contextual_border_color} field. */
-    @NativeType("struct nk_color")
-    public NkColor contextual_border_color() { return ncontextual_border_color(address()); }
+    public @NativeType("struct nk_color") NkColor contextual_border_color() { return ncontextual_border_color(address()); }
     /** @return a {@link NkColor} view of the {@code menu_border_color} field. */
-    @NativeType("struct nk_color")
-    public NkColor menu_border_color() { return nmenu_border_color(address()); }
+    public @NativeType("struct nk_color") NkColor menu_border_color() { return nmenu_border_color(address()); }
     /** @return a {@link NkColor} view of the {@code group_border_color} field. */
-    @NativeType("struct nk_color")
-    public NkColor group_border_color() { return ngroup_border_color(address()); }
+    public @NativeType("struct nk_color") NkColor group_border_color() { return ngroup_border_color(address()); }
     /** @return a {@link NkColor} view of the {@code tooltip_border_color} field. */
-    @NativeType("struct nk_color")
-    public NkColor tooltip_border_color() { return ntooltip_border_color(address()); }
+    public @NativeType("struct nk_color") NkColor tooltip_border_color() { return ntooltip_border_color(address()); }
     /** @return a {@link NkStyleItem} view of the {@code scaler} field. */
-    @NativeType("struct nk_style_item")
-    public NkStyleItem scaler() { return nscaler(address()); }
+    public @NativeType("struct nk_style_item") NkStyleItem scaler() { return nscaler(address()); }
     /** @return the value of the {@code border} field. */
     public float border() { return nborder(address()); }
     /** @return the value of the {@code combo_border} field. */
@@ -248,41 +237,29 @@ public class NkStyleWindow extends Struct<NkStyleWindow> implements NativeResour
     /** @return the value of the {@code rounding} field. */
     public float rounding() { return nrounding(address()); }
     /** @return a {@link NkVec2} view of the {@code spacing} field. */
-    @NativeType("struct nk_vec2")
-    public NkVec2 spacing() { return nspacing(address()); }
+    public @NativeType("struct nk_vec2") NkVec2 spacing() { return nspacing(address()); }
     /** @return a {@link NkVec2} view of the {@code scrollbar_size} field. */
-    @NativeType("struct nk_vec2")
-    public NkVec2 scrollbar_size() { return nscrollbar_size(address()); }
+    public @NativeType("struct nk_vec2") NkVec2 scrollbar_size() { return nscrollbar_size(address()); }
     /** @return a {@link NkVec2} view of the {@code min_size} field. */
-    @NativeType("struct nk_vec2")
-    public NkVec2 min_size() { return nmin_size(address()); }
+    public @NativeType("struct nk_vec2") NkVec2 min_size() { return nmin_size(address()); }
     /** @return a {@link NkVec2} view of the {@code padding} field. */
-    @NativeType("struct nk_vec2")
-    public NkVec2 padding() { return npadding(address()); }
+    public @NativeType("struct nk_vec2") NkVec2 padding() { return npadding(address()); }
     /** @return a {@link NkVec2} view of the {@code group_padding} field. */
-    @NativeType("struct nk_vec2")
-    public NkVec2 group_padding() { return ngroup_padding(address()); }
+    public @NativeType("struct nk_vec2") NkVec2 group_padding() { return ngroup_padding(address()); }
     /** @return a {@link NkVec2} view of the {@code popup_padding} field. */
-    @NativeType("struct nk_vec2")
-    public NkVec2 popup_padding() { return npopup_padding(address()); }
+    public @NativeType("struct nk_vec2") NkVec2 popup_padding() { return npopup_padding(address()); }
     /** @return a {@link NkVec2} view of the {@code combo_padding} field. */
-    @NativeType("struct nk_vec2")
-    public NkVec2 combo_padding() { return ncombo_padding(address()); }
+    public @NativeType("struct nk_vec2") NkVec2 combo_padding() { return ncombo_padding(address()); }
     /** @return a {@link NkVec2} view of the {@code contextual_padding} field. */
-    @NativeType("struct nk_vec2")
-    public NkVec2 contextual_padding() { return ncontextual_padding(address()); }
+    public @NativeType("struct nk_vec2") NkVec2 contextual_padding() { return ncontextual_padding(address()); }
     /** @return a {@link NkVec2} view of the {@code menu_padding} field. */
-    @NativeType("struct nk_vec2")
-    public NkVec2 menu_padding() { return nmenu_padding(address()); }
+    public @NativeType("struct nk_vec2") NkVec2 menu_padding() { return nmenu_padding(address()); }
     /** @return a {@link NkVec2} view of the {@code tooltip_padding} field. */
-    @NativeType("struct nk_vec2")
-    public NkVec2 tooltip_padding() { return ntooltip_padding(address()); }
+    public @NativeType("struct nk_vec2") NkVec2 tooltip_padding() { return ntooltip_padding(address()); }
     /** @return the value of the {@code tooltip_origin} field. */
-    @NativeType("enum nk_tooltip_pos")
-    public int tooltip_origin() { return ntooltip_origin(address()); }
+    public @NativeType("enum nk_tooltip_pos") int tooltip_origin() { return ntooltip_origin(address()); }
     /** @return a {@link NkVec2} view of the {@code tooltip_offset} field. */
-    @NativeType("struct nk_vec2")
-    public NkVec2 tooltip_offset() { return ntooltip_offset(address()); }
+    public @NativeType("struct nk_vec2") NkVec2 tooltip_offset() { return ntooltip_offset(address()); }
 
     /** Copies the specified {@link NkStyleWindowHeader} to the {@code header} field. */
     public NkStyleWindow header(@NativeType("struct nk_style_window_header") NkStyleWindowHeader value) { nheader(address(), value); return this; }
@@ -460,7 +437,6 @@ public class NkStyleWindow extends Struct<NkStyleWindow> implements NativeResour
         tooltip_padding(tooltip_padding);
         tooltip_origin(tooltip_origin);
         tooltip_offset(tooltip_offset);
-
         return this;
     }
 
@@ -490,7 +466,7 @@ public class NkStyleWindow extends Struct<NkStyleWindow> implements NativeResour
 
     /** Returns a new {@code NkStyleWindow} instance allocated with {@link BufferUtils}. */
     public static NkStyleWindow create() {
-        ByteBuffer container = BufferUtils.createByteBuffer(SIZEOF);
+        var container = BufferUtils.createByteBuffer(SIZEOF);
         return new NkStyleWindow(memAddress(container), container);
     }
 
@@ -528,7 +504,7 @@ public class NkStyleWindow extends Struct<NkStyleWindow> implements NativeResour
      * @param capacity the buffer capacity
      */
     public static NkStyleWindow.Buffer create(int capacity) {
-        ByteBuffer container = __create(capacity, SIZEOF);
+        var container = __create(capacity, SIZEOF);
         return new Buffer(memAddress(container), container, -1, 0, capacity, capacity);
     }
 
@@ -587,69 +563,69 @@ public class NkStyleWindow extends Struct<NkStyleWindow> implements NativeResour
 
     // -----------------------------------
 
-    /** Unsafe version of {@link #header}. */
+    /** Unsafe version of {@link #header() header}. */
     public static NkStyleWindowHeader nheader(long struct) { return NkStyleWindowHeader.create(struct + NkStyleWindow.HEADER); }
-    /** Unsafe version of {@link #fixed_background}. */
+    /** Unsafe version of {@link #fixed_background() fixed_background}. */
     public static NkStyleItem nfixed_background(long struct) { return NkStyleItem.create(struct + NkStyleWindow.FIXED_BACKGROUND); }
-    /** Unsafe version of {@link #background}. */
+    /** Unsafe version of {@link #background() background}. */
     public static NkColor nbackground(long struct) { return NkColor.create(struct + NkStyleWindow.BACKGROUND); }
-    /** Unsafe version of {@link #border_color}. */
+    /** Unsafe version of {@link #border_color() border_color}. */
     public static NkColor nborder_color(long struct) { return NkColor.create(struct + NkStyleWindow.BORDER_COLOR); }
-    /** Unsafe version of {@link #popup_border_color}. */
+    /** Unsafe version of {@link #popup_border_color() popup_border_color}. */
     public static NkColor npopup_border_color(long struct) { return NkColor.create(struct + NkStyleWindow.POPUP_BORDER_COLOR); }
-    /** Unsafe version of {@link #combo_border_color}. */
+    /** Unsafe version of {@link #combo_border_color() combo_border_color}. */
     public static NkColor ncombo_border_color(long struct) { return NkColor.create(struct + NkStyleWindow.COMBO_BORDER_COLOR); }
-    /** Unsafe version of {@link #contextual_border_color}. */
+    /** Unsafe version of {@link #contextual_border_color() contextual_border_color}. */
     public static NkColor ncontextual_border_color(long struct) { return NkColor.create(struct + NkStyleWindow.CONTEXTUAL_BORDER_COLOR); }
-    /** Unsafe version of {@link #menu_border_color}. */
+    /** Unsafe version of {@link #menu_border_color() menu_border_color}. */
     public static NkColor nmenu_border_color(long struct) { return NkColor.create(struct + NkStyleWindow.MENU_BORDER_COLOR); }
-    /** Unsafe version of {@link #group_border_color}. */
+    /** Unsafe version of {@link #group_border_color() group_border_color}. */
     public static NkColor ngroup_border_color(long struct) { return NkColor.create(struct + NkStyleWindow.GROUP_BORDER_COLOR); }
-    /** Unsafe version of {@link #tooltip_border_color}. */
+    /** Unsafe version of {@link #tooltip_border_color() tooltip_border_color}. */
     public static NkColor ntooltip_border_color(long struct) { return NkColor.create(struct + NkStyleWindow.TOOLTIP_BORDER_COLOR); }
-    /** Unsafe version of {@link #scaler}. */
+    /** Unsafe version of {@link #scaler() scaler}. */
     public static NkStyleItem nscaler(long struct) { return NkStyleItem.create(struct + NkStyleWindow.SCALER); }
-    /** Unsafe version of {@link #border}. */
+    /** Unsafe version of {@link #border() border}. */
     public static float nborder(long struct) { return memGetFloat(struct + NkStyleWindow.BORDER); }
-    /** Unsafe version of {@link #combo_border}. */
+    /** Unsafe version of {@link #combo_border() combo_border}. */
     public static float ncombo_border(long struct) { return memGetFloat(struct + NkStyleWindow.COMBO_BORDER); }
-    /** Unsafe version of {@link #contextual_border}. */
+    /** Unsafe version of {@link #contextual_border() contextual_border}. */
     public static float ncontextual_border(long struct) { return memGetFloat(struct + NkStyleWindow.CONTEXTUAL_BORDER); }
-    /** Unsafe version of {@link #menu_border}. */
+    /** Unsafe version of {@link #menu_border() menu_border}. */
     public static float nmenu_border(long struct) { return memGetFloat(struct + NkStyleWindow.MENU_BORDER); }
-    /** Unsafe version of {@link #group_border}. */
+    /** Unsafe version of {@link #group_border() group_border}. */
     public static float ngroup_border(long struct) { return memGetFloat(struct + NkStyleWindow.GROUP_BORDER); }
-    /** Unsafe version of {@link #tooltip_border}. */
+    /** Unsafe version of {@link #tooltip_border() tooltip_border}. */
     public static float ntooltip_border(long struct) { return memGetFloat(struct + NkStyleWindow.TOOLTIP_BORDER); }
-    /** Unsafe version of {@link #popup_border}. */
+    /** Unsafe version of {@link #popup_border() popup_border}. */
     public static float npopup_border(long struct) { return memGetFloat(struct + NkStyleWindow.POPUP_BORDER); }
-    /** Unsafe version of {@link #min_row_height_padding}. */
+    /** Unsafe version of {@link #min_row_height_padding() min_row_height_padding}. */
     public static float nmin_row_height_padding(long struct) { return memGetFloat(struct + NkStyleWindow.MIN_ROW_HEIGHT_PADDING); }
-    /** Unsafe version of {@link #rounding}. */
+    /** Unsafe version of {@link #rounding() rounding}. */
     public static float nrounding(long struct) { return memGetFloat(struct + NkStyleWindow.ROUNDING); }
-    /** Unsafe version of {@link #spacing}. */
+    /** Unsafe version of {@link #spacing() spacing}. */
     public static NkVec2 nspacing(long struct) { return NkVec2.create(struct + NkStyleWindow.SPACING); }
-    /** Unsafe version of {@link #scrollbar_size}. */
+    /** Unsafe version of {@link #scrollbar_size() scrollbar_size}. */
     public static NkVec2 nscrollbar_size(long struct) { return NkVec2.create(struct + NkStyleWindow.SCROLLBAR_SIZE); }
-    /** Unsafe version of {@link #min_size}. */
+    /** Unsafe version of {@link #min_size() min_size}. */
     public static NkVec2 nmin_size(long struct) { return NkVec2.create(struct + NkStyleWindow.MIN_SIZE); }
-    /** Unsafe version of {@link #padding}. */
+    /** Unsafe version of {@link #padding() padding}. */
     public static NkVec2 npadding(long struct) { return NkVec2.create(struct + NkStyleWindow.PADDING); }
-    /** Unsafe version of {@link #group_padding}. */
+    /** Unsafe version of {@link #group_padding() group_padding}. */
     public static NkVec2 ngroup_padding(long struct) { return NkVec2.create(struct + NkStyleWindow.GROUP_PADDING); }
-    /** Unsafe version of {@link #popup_padding}. */
+    /** Unsafe version of {@link #popup_padding() popup_padding}. */
     public static NkVec2 npopup_padding(long struct) { return NkVec2.create(struct + NkStyleWindow.POPUP_PADDING); }
-    /** Unsafe version of {@link #combo_padding}. */
+    /** Unsafe version of {@link #combo_padding() combo_padding}. */
     public static NkVec2 ncombo_padding(long struct) { return NkVec2.create(struct + NkStyleWindow.COMBO_PADDING); }
-    /** Unsafe version of {@link #contextual_padding}. */
+    /** Unsafe version of {@link #contextual_padding() contextual_padding}. */
     public static NkVec2 ncontextual_padding(long struct) { return NkVec2.create(struct + NkStyleWindow.CONTEXTUAL_PADDING); }
-    /** Unsafe version of {@link #menu_padding}. */
+    /** Unsafe version of {@link #menu_padding() menu_padding}. */
     public static NkVec2 nmenu_padding(long struct) { return NkVec2.create(struct + NkStyleWindow.MENU_PADDING); }
-    /** Unsafe version of {@link #tooltip_padding}. */
+    /** Unsafe version of {@link #tooltip_padding() tooltip_padding}. */
     public static NkVec2 ntooltip_padding(long struct) { return NkVec2.create(struct + NkStyleWindow.TOOLTIP_PADDING); }
-    /** Unsafe version of {@link #tooltip_origin}. */
+    /** Unsafe version of {@link #tooltip_origin() tooltip_origin}. */
     public static int ntooltip_origin(long struct) { return memGetInt(struct + NkStyleWindow.TOOLTIP_ORIGIN); }
-    /** Unsafe version of {@link #tooltip_offset}. */
+    /** Unsafe version of {@link #tooltip_offset() tooltip_offset}. */
     public static NkVec2 ntooltip_offset(long struct) { return NkVec2.create(struct + NkStyleWindow.TOOLTIP_OFFSET); }
 
     /** Unsafe version of {@link #header(NkStyleWindowHeader) header}. */
@@ -761,38 +737,27 @@ public class NkStyleWindow extends Struct<NkStyleWindow> implements NativeResour
         }
 
         /** @return a {@link NkStyleWindowHeader} view of the {@code header} field. */
-        @NativeType("struct nk_style_window_header")
-        public NkStyleWindowHeader header() { return NkStyleWindow.nheader(address()); }
+        public @NativeType("struct nk_style_window_header") NkStyleWindowHeader header() { return NkStyleWindow.nheader(address()); }
         /** @return a {@link NkStyleItem} view of the {@code fixed_background} field. */
-        @NativeType("struct nk_style_item")
-        public NkStyleItem fixed_background() { return NkStyleWindow.nfixed_background(address()); }
+        public @NativeType("struct nk_style_item") NkStyleItem fixed_background() { return NkStyleWindow.nfixed_background(address()); }
         /** @return a {@link NkColor} view of the {@code background} field. */
-        @NativeType("struct nk_color")
-        public NkColor background() { return NkStyleWindow.nbackground(address()); }
+        public @NativeType("struct nk_color") NkColor background() { return NkStyleWindow.nbackground(address()); }
         /** @return a {@link NkColor} view of the {@code border_color} field. */
-        @NativeType("struct nk_color")
-        public NkColor border_color() { return NkStyleWindow.nborder_color(address()); }
+        public @NativeType("struct nk_color") NkColor border_color() { return NkStyleWindow.nborder_color(address()); }
         /** @return a {@link NkColor} view of the {@code popup_border_color} field. */
-        @NativeType("struct nk_color")
-        public NkColor popup_border_color() { return NkStyleWindow.npopup_border_color(address()); }
+        public @NativeType("struct nk_color") NkColor popup_border_color() { return NkStyleWindow.npopup_border_color(address()); }
         /** @return a {@link NkColor} view of the {@code combo_border_color} field. */
-        @NativeType("struct nk_color")
-        public NkColor combo_border_color() { return NkStyleWindow.ncombo_border_color(address()); }
+        public @NativeType("struct nk_color") NkColor combo_border_color() { return NkStyleWindow.ncombo_border_color(address()); }
         /** @return a {@link NkColor} view of the {@code contextual_border_color} field. */
-        @NativeType("struct nk_color")
-        public NkColor contextual_border_color() { return NkStyleWindow.ncontextual_border_color(address()); }
+        public @NativeType("struct nk_color") NkColor contextual_border_color() { return NkStyleWindow.ncontextual_border_color(address()); }
         /** @return a {@link NkColor} view of the {@code menu_border_color} field. */
-        @NativeType("struct nk_color")
-        public NkColor menu_border_color() { return NkStyleWindow.nmenu_border_color(address()); }
+        public @NativeType("struct nk_color") NkColor menu_border_color() { return NkStyleWindow.nmenu_border_color(address()); }
         /** @return a {@link NkColor} view of the {@code group_border_color} field. */
-        @NativeType("struct nk_color")
-        public NkColor group_border_color() { return NkStyleWindow.ngroup_border_color(address()); }
+        public @NativeType("struct nk_color") NkColor group_border_color() { return NkStyleWindow.ngroup_border_color(address()); }
         /** @return a {@link NkColor} view of the {@code tooltip_border_color} field. */
-        @NativeType("struct nk_color")
-        public NkColor tooltip_border_color() { return NkStyleWindow.ntooltip_border_color(address()); }
+        public @NativeType("struct nk_color") NkColor tooltip_border_color() { return NkStyleWindow.ntooltip_border_color(address()); }
         /** @return a {@link NkStyleItem} view of the {@code scaler} field. */
-        @NativeType("struct nk_style_item")
-        public NkStyleItem scaler() { return NkStyleWindow.nscaler(address()); }
+        public @NativeType("struct nk_style_item") NkStyleItem scaler() { return NkStyleWindow.nscaler(address()); }
         /** @return the value of the {@code border} field. */
         public float border() { return NkStyleWindow.nborder(address()); }
         /** @return the value of the {@code combo_border} field. */
@@ -812,41 +777,29 @@ public class NkStyleWindow extends Struct<NkStyleWindow> implements NativeResour
         /** @return the value of the {@code rounding} field. */
         public float rounding() { return NkStyleWindow.nrounding(address()); }
         /** @return a {@link NkVec2} view of the {@code spacing} field. */
-        @NativeType("struct nk_vec2")
-        public NkVec2 spacing() { return NkStyleWindow.nspacing(address()); }
+        public @NativeType("struct nk_vec2") NkVec2 spacing() { return NkStyleWindow.nspacing(address()); }
         /** @return a {@link NkVec2} view of the {@code scrollbar_size} field. */
-        @NativeType("struct nk_vec2")
-        public NkVec2 scrollbar_size() { return NkStyleWindow.nscrollbar_size(address()); }
+        public @NativeType("struct nk_vec2") NkVec2 scrollbar_size() { return NkStyleWindow.nscrollbar_size(address()); }
         /** @return a {@link NkVec2} view of the {@code min_size} field. */
-        @NativeType("struct nk_vec2")
-        public NkVec2 min_size() { return NkStyleWindow.nmin_size(address()); }
+        public @NativeType("struct nk_vec2") NkVec2 min_size() { return NkStyleWindow.nmin_size(address()); }
         /** @return a {@link NkVec2} view of the {@code padding} field. */
-        @NativeType("struct nk_vec2")
-        public NkVec2 padding() { return NkStyleWindow.npadding(address()); }
+        public @NativeType("struct nk_vec2") NkVec2 padding() { return NkStyleWindow.npadding(address()); }
         /** @return a {@link NkVec2} view of the {@code group_padding} field. */
-        @NativeType("struct nk_vec2")
-        public NkVec2 group_padding() { return NkStyleWindow.ngroup_padding(address()); }
+        public @NativeType("struct nk_vec2") NkVec2 group_padding() { return NkStyleWindow.ngroup_padding(address()); }
         /** @return a {@link NkVec2} view of the {@code popup_padding} field. */
-        @NativeType("struct nk_vec2")
-        public NkVec2 popup_padding() { return NkStyleWindow.npopup_padding(address()); }
+        public @NativeType("struct nk_vec2") NkVec2 popup_padding() { return NkStyleWindow.npopup_padding(address()); }
         /** @return a {@link NkVec2} view of the {@code combo_padding} field. */
-        @NativeType("struct nk_vec2")
-        public NkVec2 combo_padding() { return NkStyleWindow.ncombo_padding(address()); }
+        public @NativeType("struct nk_vec2") NkVec2 combo_padding() { return NkStyleWindow.ncombo_padding(address()); }
         /** @return a {@link NkVec2} view of the {@code contextual_padding} field. */
-        @NativeType("struct nk_vec2")
-        public NkVec2 contextual_padding() { return NkStyleWindow.ncontextual_padding(address()); }
+        public @NativeType("struct nk_vec2") NkVec2 contextual_padding() { return NkStyleWindow.ncontextual_padding(address()); }
         /** @return a {@link NkVec2} view of the {@code menu_padding} field. */
-        @NativeType("struct nk_vec2")
-        public NkVec2 menu_padding() { return NkStyleWindow.nmenu_padding(address()); }
+        public @NativeType("struct nk_vec2") NkVec2 menu_padding() { return NkStyleWindow.nmenu_padding(address()); }
         /** @return a {@link NkVec2} view of the {@code tooltip_padding} field. */
-        @NativeType("struct nk_vec2")
-        public NkVec2 tooltip_padding() { return NkStyleWindow.ntooltip_padding(address()); }
+        public @NativeType("struct nk_vec2") NkVec2 tooltip_padding() { return NkStyleWindow.ntooltip_padding(address()); }
         /** @return the value of the {@code tooltip_origin} field. */
-        @NativeType("enum nk_tooltip_pos")
-        public int tooltip_origin() { return NkStyleWindow.ntooltip_origin(address()); }
+        public @NativeType("enum nk_tooltip_pos") int tooltip_origin() { return NkStyleWindow.ntooltip_origin(address()); }
         /** @return a {@link NkVec2} view of the {@code tooltip_offset} field. */
-        @NativeType("struct nk_vec2")
-        public NkVec2 tooltip_offset() { return NkStyleWindow.ntooltip_offset(address()); }
+        public @NativeType("struct nk_vec2") NkVec2 tooltip_offset() { return NkStyleWindow.ntooltip_offset(address()); }
 
         /** Copies the specified {@link NkStyleWindowHeader} to the {@code header} field. */
         public NkStyleWindow.Buffer header(@NativeType("struct nk_style_window_header") NkStyleWindowHeader value) { NkStyleWindow.nheader(address(), value); return this; }

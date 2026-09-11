@@ -7,15 +7,33 @@ package org.lwjgl.opengl;
 
 import org.jspecify.annotations.*;
 
+import java.lang.foreign.*;
 import java.nio.*;
 
 import org.lwjgl.system.*;
+import org.lwjgl.system.ffm.*;
 
 import static org.lwjgl.system.Checks.*;
-import static org.lwjgl.system.JNI.*;
 import static org.lwjgl.system.MemoryUtil.*;
+import static org.lwjgl.system.ffm.FFM.*;
 
 public class GLXAMDGPUAssociation {
+
+    public static final Binding $ = ffmGenerate(Binding.class, GL.LIBRARY_CONFIG);
+
+    @FFMFunctionAddress
+    @FFMPrefix("glX")
+    public interface Binding {
+        void BlitContextFramebufferAMD(MemorySegment __functionAddress, @FFMPointer long dstCtx, int srcX0, int srcY0, int srcX1, int srcY1, int dstX0, int dstY0, int dstX1, int dstY1, @FFMUnsigned int mask, @FFMUnsigned int filter);
+        @FFMPointer long CreateAssociatedContextAMD(MemorySegment __functionAddress, @FFMUnsigned int id, @FFMNullable @FFMPointer long share_list);
+        @FFMPointer long CreateAssociatedContextAttribsAMD(MemorySegment __functionAddress, @FFMUnsigned int id, @FFMNullable @FFMPointer long share_list, @FFMPointer long attribList);
+        @FFMBooleanInt boolean DeleteAssociatedContextAMD(MemorySegment __functionAddress, @FFMPointer long ctx);
+        int GetContextGPUIDAMD(MemorySegment __functionAddress, @FFMPointer long ctx);
+        @FFMPointer long GetCurrentAssociatedContextAMD(MemorySegment __functionAddress);
+        int GetGPUIDsAMD(MemorySegment __functionAddress, @FFMUnsigned int maxCount, @FFMNullable @FFMPointer long ids);
+        int GetGPUInfoAMD(MemorySegment __functionAddress, @FFMUnsigned int id, int property, @FFMUnsigned int dataType, @FFMUnsigned int size, @FFMPointer long data);
+        @FFMBooleanInt boolean MakeAssociatedContextCurrentAMD(MemorySegment __functionAddress, @FFMPointer long ctx);
+    }
 
     public static final int
         GLX_GPU_VENDOR_AMD                = 0x1F00,
@@ -37,40 +55,28 @@ public class GLXAMDGPUAssociation {
 
     /** {@code void glXBlitContextFramebufferAMD(GLXContext dstCtx, GLint srcX0, GLint srcY0, GLint srcX1, GLint srcY1, GLint dstX0, GLint dstY0, GLint dstX1, GLint dstY1, GLbitfield mask, GLenum filter)} */
     public static void glXBlitContextFramebufferAMD(@NativeType("GLXContext") long dstCtx, @NativeType("GLint") int srcX0, @NativeType("GLint") int srcY0, @NativeType("GLint") int srcX1, @NativeType("GLint") int srcY1, @NativeType("GLint") int dstX0, @NativeType("GLint") int dstY0, @NativeType("GLint") int dstX1, @NativeType("GLint") int dstY1, @NativeType("GLbitfield") int mask, @NativeType("GLenum") int filter) {
-        long __functionAddress = GL.getCapabilitiesGLXClient().glXBlitContextFramebufferAMD;
-        if (CHECKS) {
-            check(__functionAddress);
-            check(dstCtx);
-        }
-        callPV(dstCtx, srcX0, srcY0, srcX1, srcY1, dstX0, dstY0, dstX1, dstY1, mask, filter, __functionAddress);
+        var __functionAddress = GL.getCapabilitiesGLXClient().glXBlitContextFramebufferAMD;
+        $.BlitContextFramebufferAMD(__functionAddress, dstCtx, srcX0, srcY0, srcX1, srcY1, dstX0, dstY0, dstX1, dstY1, mask, filter);
     }
 
     // --- [ glXCreateAssociatedContextAMD ] ---
 
     /** {@code GLXContext glXCreateAssociatedContextAMD(unsigned int id, GLXContext share_list)} */
-    @NativeType("GLXContext")
-    public static long glXCreateAssociatedContextAMD(@NativeType("unsigned int") int id, @NativeType("GLXContext") long share_list) {
-        long __functionAddress = GL.getCapabilitiesGLXClient().glXCreateAssociatedContextAMD;
-        if (CHECKS) {
-            check(__functionAddress);
-        }
-        return callPP(id, share_list, __functionAddress);
+    public static @NativeType("GLXContext") long glXCreateAssociatedContextAMD(@NativeType("unsigned int") int id, @NativeType("GLXContext") long share_list) {
+        var __functionAddress = GL.getCapabilitiesGLXClient().glXCreateAssociatedContextAMD;
+        return $.CreateAssociatedContextAMD(__functionAddress, id, share_list);
     }
 
     // --- [ glXCreateAssociatedContextAttribsAMD ] ---
 
     /** {@code GLXContext glXCreateAssociatedContextAttribsAMD(unsigned int id, GLXContext share_list, int const * attribList)} */
     public static long nglXCreateAssociatedContextAttribsAMD(int id, long share_list, long attribList) {
-        long __functionAddress = GL.getCapabilitiesGLXClient().glXCreateAssociatedContextAttribsAMD;
-        if (CHECKS) {
-            check(__functionAddress);
-        }
-        return callPPP(id, share_list, attribList, __functionAddress);
+        var __functionAddress = GL.getCapabilitiesGLXClient().glXCreateAssociatedContextAttribsAMD;
+        return $.CreateAssociatedContextAttribsAMD(__functionAddress, id, share_list, attribList);
     }
 
     /** {@code GLXContext glXCreateAssociatedContextAttribsAMD(unsigned int id, GLXContext share_list, int const * attribList)} */
-    @NativeType("GLXContext")
-    public static long glXCreateAssociatedContextAttribsAMD(@NativeType("unsigned int") int id, @NativeType("GLXContext") long share_list, @NativeType("int const *") IntBuffer attribList) {
+    public static @NativeType("GLXContext") long glXCreateAssociatedContextAttribsAMD(@NativeType("unsigned int") int id, @NativeType("GLXContext") long share_list, @NativeType("int const *") IntBuffer attribList) {
         if (CHECKS) {
             checkNT(attribList);
         }
@@ -80,55 +86,37 @@ public class GLXAMDGPUAssociation {
     // --- [ glXDeleteAssociatedContextAMD ] ---
 
     /** {@code Bool glXDeleteAssociatedContextAMD(GLXContext ctx)} */
-    @NativeType("Bool")
-    public static boolean glXDeleteAssociatedContextAMD(@NativeType("GLXContext") long ctx) {
-        long __functionAddress = GL.getCapabilitiesGLXClient().glXDeleteAssociatedContextAMD;
-        if (CHECKS) {
-            check(__functionAddress);
-            check(ctx);
-        }
-        return callPI(ctx, __functionAddress) != 0;
+    public static @NativeType("Bool") boolean glXDeleteAssociatedContextAMD(@NativeType("GLXContext") long ctx) {
+        var __functionAddress = GL.getCapabilitiesGLXClient().glXDeleteAssociatedContextAMD;
+        return $.DeleteAssociatedContextAMD(__functionAddress, ctx);
     }
 
     // --- [ glXGetContextGPUIDAMD ] ---
 
     /** {@code unsigned int glXGetContextGPUIDAMD(GLXContext ctx)} */
-    @NativeType("unsigned int")
-    public static int glXGetContextGPUIDAMD(@NativeType("GLXContext") long ctx) {
-        long __functionAddress = GL.getCapabilitiesGLXClient().glXGetContextGPUIDAMD;
-        if (CHECKS) {
-            check(__functionAddress);
-            check(ctx);
-        }
-        return callPI(ctx, __functionAddress);
+    public static @NativeType("unsigned int") int glXGetContextGPUIDAMD(@NativeType("GLXContext") long ctx) {
+        var __functionAddress = GL.getCapabilitiesGLXClient().glXGetContextGPUIDAMD;
+        return $.GetContextGPUIDAMD(__functionAddress, ctx);
     }
 
     // --- [ glXGetCurrentAssociatedContextAMD ] ---
 
     /** {@code GLXContext glXGetCurrentAssociatedContextAMD(void)} */
-    @NativeType("GLXContext")
-    public static long glXGetCurrentAssociatedContextAMD() {
-        long __functionAddress = GL.getCapabilitiesGLXClient().glXGetCurrentAssociatedContextAMD;
-        if (CHECKS) {
-            check(__functionAddress);
-        }
-        return callP(__functionAddress);
+    public static @NativeType("GLXContext") long glXGetCurrentAssociatedContextAMD() {
+        var __functionAddress = GL.getCapabilitiesGLXClient().glXGetCurrentAssociatedContextAMD;
+        return $.GetCurrentAssociatedContextAMD(__functionAddress);
     }
 
     // --- [ glXGetGPUIDsAMD ] ---
 
     /** {@code unsigned int glXGetGPUIDsAMD(unsigned int maxCount, unsigned int * ids)} */
     public static int nglXGetGPUIDsAMD(int maxCount, long ids) {
-        long __functionAddress = GL.getCapabilitiesGLXClient().glXGetGPUIDsAMD;
-        if (CHECKS) {
-            check(__functionAddress);
-        }
-        return callPI(maxCount, ids, __functionAddress);
+        var __functionAddress = GL.getCapabilitiesGLXClient().glXGetGPUIDsAMD;
+        return $.GetGPUIDsAMD(__functionAddress, maxCount, ids);
     }
 
     /** {@code unsigned int glXGetGPUIDsAMD(unsigned int maxCount, unsigned int * ids)} */
-    @NativeType("unsigned int")
-    public static int glXGetGPUIDsAMD(@NativeType("unsigned int *") @Nullable IntBuffer ids) {
+    public static @NativeType("unsigned int") int glXGetGPUIDsAMD(@Nullable @NativeType("unsigned int *") IntBuffer ids) {
         return nglXGetGPUIDsAMD(remainingSafe(ids), memAddressSafe(ids));
     }
 
@@ -136,11 +124,8 @@ public class GLXAMDGPUAssociation {
 
     /** {@code int glXGetGPUInfoAMD(unsigned int id, int property, GLenum dataType, unsigned int size, void * data)} */
     public static int nglXGetGPUInfoAMD(int id, int property, int dataType, int size, long data) {
-        long __functionAddress = GL.getCapabilitiesGLXClient().glXGetGPUInfoAMD;
-        if (CHECKS) {
-            check(__functionAddress);
-        }
-        return callPI(id, property, dataType, size, data, __functionAddress);
+        var __functionAddress = GL.getCapabilitiesGLXClient().glXGetGPUInfoAMD;
+        return $.GetGPUInfoAMD(__functionAddress, id, property, dataType, size, data);
     }
 
     /** {@code int glXGetGPUInfoAMD(unsigned int id, int property, GLenum dataType, unsigned int size, void * data)} */
@@ -151,35 +136,9 @@ public class GLXAMDGPUAssociation {
     // --- [ glXMakeAssociatedContextCurrentAMD ] ---
 
     /** {@code Bool glXMakeAssociatedContextCurrentAMD(GLXContext ctx)} */
-    @NativeType("Bool")
-    public static boolean glXMakeAssociatedContextCurrentAMD(@NativeType("GLXContext") long ctx) {
-        long __functionAddress = GL.getCapabilitiesGLXClient().glXMakeAssociatedContextCurrentAMD;
-        if (CHECKS) {
-            check(__functionAddress);
-            check(ctx);
-        }
-        return callPI(ctx, __functionAddress) != 0;
-    }
-
-    /** {@code GLXContext glXCreateAssociatedContextAttribsAMD(unsigned int id, GLXContext share_list, int const * attribList)} */
-    @NativeType("GLXContext")
-    public static long glXCreateAssociatedContextAttribsAMD(@NativeType("unsigned int") int id, @NativeType("GLXContext") long share_list, @NativeType("int const *") int[] attribList) {
-        long __functionAddress = GL.getCapabilitiesGLXClient().glXCreateAssociatedContextAttribsAMD;
-        if (CHECKS) {
-            check(__functionAddress);
-            checkNT(attribList);
-        }
-        return callPPP(id, share_list, attribList, __functionAddress);
-    }
-
-    /** {@code unsigned int glXGetGPUIDsAMD(unsigned int maxCount, unsigned int * ids)} */
-    @NativeType("unsigned int")
-    public static int glXGetGPUIDsAMD(@NativeType("unsigned int *") int @Nullable [] ids) {
-        long __functionAddress = GL.getCapabilitiesGLXClient().glXGetGPUIDsAMD;
-        if (CHECKS) {
-            check(__functionAddress);
-        }
-        return callPI(lengthSafe(ids), ids, __functionAddress);
+    public static @NativeType("Bool") boolean glXMakeAssociatedContextCurrentAMD(@NativeType("GLXContext") long ctx) {
+        var __functionAddress = GL.getCapabilitiesGLXClient().glXMakeAssociatedContextCurrentAMD;
+        return $.MakeAssociatedContextCurrentAMD(__functionAddress, ctx);
     }
 
 }

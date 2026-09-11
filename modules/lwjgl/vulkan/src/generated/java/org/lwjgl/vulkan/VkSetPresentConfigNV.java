@@ -13,7 +13,6 @@ import org.lwjgl.*;
 import org.lwjgl.system.*;
 
 import static org.lwjgl.system.MemoryUtil.*;
-import static org.lwjgl.system.MemoryStack.*;
 
 /**
  * <pre>{@code
@@ -40,7 +39,7 @@ public class VkSetPresentConfigNV extends Struct<VkSetPresentConfigNV> implement
         PRESENTCONFIGFEEDBACK;
 
     static {
-        Layout layout = __struct(
+        var layout = __struct(
             __member(4),
             __member(POINTER_SIZE),
             __member(4),
@@ -72,24 +71,21 @@ public class VkSetPresentConfigNV extends Struct<VkSetPresentConfigNV> implement
      * <p>The created instance holds a strong reference to the container object.</p>
      */
     public VkSetPresentConfigNV(ByteBuffer container) {
-        super(memAddress(container), __checkContainer(container, SIZEOF));
+        __checkContainer(container, SIZEOF);
+        super(memAddress(container), container);
     }
 
     @Override
     public int sizeof() { return SIZEOF; }
 
     /** @return the value of the {@code sType} field. */
-    @NativeType("VkStructureType")
-    public int sType() { return nsType(address()); }
+    public @NativeType("VkStructureType") int sType() { return nsType(address()); }
     /** @return the value of the {@code pNext} field. */
-    @NativeType("void const *")
-    public long pNext() { return npNext(address()); }
+    public @NativeType("void const *") long pNext() { return npNext(address()); }
     /** @return the value of the {@code numFramesPerBatch} field. */
-    @NativeType("uint32_t")
-    public int numFramesPerBatch() { return nnumFramesPerBatch(address()); }
+    public @NativeType("uint32_t") int numFramesPerBatch() { return nnumFramesPerBatch(address()); }
     /** @return the value of the {@code presentConfigFeedback} field. */
-    @NativeType("uint32_t")
-    public int presentConfigFeedback() { return npresentConfigFeedback(address()); }
+    public @NativeType("uint32_t") int presentConfigFeedback() { return npresentConfigFeedback(address()); }
 
     /** Sets the specified value to the {@code sType} field. */
     public VkSetPresentConfigNV sType(@NativeType("VkStructureType") int value) { nsType(address(), value); return this; }
@@ -113,7 +109,6 @@ public class VkSetPresentConfigNV extends Struct<VkSetPresentConfigNV> implement
         pNext(pNext);
         numFramesPerBatch(numFramesPerBatch);
         presentConfigFeedback(presentConfigFeedback);
-
         return this;
     }
 
@@ -143,7 +138,7 @@ public class VkSetPresentConfigNV extends Struct<VkSetPresentConfigNV> implement
 
     /** Returns a new {@code VkSetPresentConfigNV} instance allocated with {@link BufferUtils}. */
     public static VkSetPresentConfigNV create() {
-        ByteBuffer container = BufferUtils.createByteBuffer(SIZEOF);
+        var container = BufferUtils.createByteBuffer(SIZEOF);
         return new VkSetPresentConfigNV(memAddress(container), container);
     }
 
@@ -181,7 +176,7 @@ public class VkSetPresentConfigNV extends Struct<VkSetPresentConfigNV> implement
      * @param capacity the buffer capacity
      */
     public static VkSetPresentConfigNV.Buffer create(int capacity) {
-        ByteBuffer container = __create(capacity, SIZEOF);
+        var container = __create(capacity, SIZEOF);
         return new Buffer(memAddress(container), container, -1, 0, capacity, capacity);
     }
 
@@ -240,13 +235,13 @@ public class VkSetPresentConfigNV extends Struct<VkSetPresentConfigNV> implement
 
     // -----------------------------------
 
-    /** Unsafe version of {@link #sType}. */
+    /** Unsafe version of {@link #sType() sType}. */
     public static int nsType(long struct) { return memGetInt(struct + VkSetPresentConfigNV.STYPE); }
-    /** Unsafe version of {@link #pNext}. */
+    /** Unsafe version of {@link #pNext() pNext}. */
     public static long npNext(long struct) { return memGetAddress(struct + VkSetPresentConfigNV.PNEXT); }
-    /** Unsafe version of {@link #numFramesPerBatch}. */
+    /** Unsafe version of {@link #numFramesPerBatch() numFramesPerBatch}. */
     public static int nnumFramesPerBatch(long struct) { return memGetInt(struct + VkSetPresentConfigNV.NUMFRAMESPERBATCH); }
-    /** Unsafe version of {@link #presentConfigFeedback}. */
+    /** Unsafe version of {@link #presentConfigFeedback() presentConfigFeedback}. */
     public static int npresentConfigFeedback(long struct) { return memGetInt(struct + VkSetPresentConfigNV.PRESENTCONFIGFEEDBACK); }
 
     /** Unsafe version of {@link #sType(int) sType}. */
@@ -302,17 +297,13 @@ public class VkSetPresentConfigNV extends Struct<VkSetPresentConfigNV> implement
         }
 
         /** @return the value of the {@code sType} field. */
-        @NativeType("VkStructureType")
-        public int sType() { return VkSetPresentConfigNV.nsType(address()); }
+        public @NativeType("VkStructureType") int sType() { return VkSetPresentConfigNV.nsType(address()); }
         /** @return the value of the {@code pNext} field. */
-        @NativeType("void const *")
-        public long pNext() { return VkSetPresentConfigNV.npNext(address()); }
+        public @NativeType("void const *") long pNext() { return VkSetPresentConfigNV.npNext(address()); }
         /** @return the value of the {@code numFramesPerBatch} field. */
-        @NativeType("uint32_t")
-        public int numFramesPerBatch() { return VkSetPresentConfigNV.nnumFramesPerBatch(address()); }
+        public @NativeType("uint32_t") int numFramesPerBatch() { return VkSetPresentConfigNV.nnumFramesPerBatch(address()); }
         /** @return the value of the {@code presentConfigFeedback} field. */
-        @NativeType("uint32_t")
-        public int presentConfigFeedback() { return VkSetPresentConfigNV.npresentConfigFeedback(address()); }
+        public @NativeType("uint32_t") int presentConfigFeedback() { return VkSetPresentConfigNV.npresentConfigFeedback(address()); }
 
         /** Sets the specified value to the {@code sType} field. */
         public VkSetPresentConfigNV.Buffer sType(@NativeType("VkStructureType") int value) { VkSetPresentConfigNV.nsType(address(), value); return this; }

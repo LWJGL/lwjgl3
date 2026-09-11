@@ -10,47 +10,43 @@ import org.jspecify.annotations.*;
 import java.nio.*;
 
 import org.lwjgl.system.*;
+import org.lwjgl.system.ffm.*;
 
-import static org.lwjgl.system.APIUtil.*;
 import static org.lwjgl.system.Checks.*;
-import static org.lwjgl.system.JNI.*;
 import static org.lwjgl.system.MemoryStack.*;
 import static org.lwjgl.system.MemoryUtil.*;
+import static org.lwjgl.system.ffm.FFM.*;
 
 public class SDLMouse {
 
-    /** Contains the function pointers loaded from {@code SDL.getLibrary()}. */
-    public static final class Functions {
+    public static final Binding $ = ffmGenerate(Binding.class, SDL.LIBRARY_CONFIG);
 
-        private Functions() {}
-
-        /** Function address. */
-        public static final long
-            HasMouse                   = apiGetFunctionAddress(SDL.getLibrary(), "SDL_HasMouse"),
-            GetMice                    = apiGetFunctionAddress(SDL.getLibrary(), "SDL_GetMice"),
-            GetMouseNameForID          = apiGetFunctionAddress(SDL.getLibrary(), "SDL_GetMouseNameForID"),
-            GetMouseFocus              = apiGetFunctionAddress(SDL.getLibrary(), "SDL_GetMouseFocus"),
-            GetMouseState              = apiGetFunctionAddress(SDL.getLibrary(), "SDL_GetMouseState"),
-            GetGlobalMouseState        = apiGetFunctionAddress(SDL.getLibrary(), "SDL_GetGlobalMouseState"),
-            GetRelativeMouseState      = apiGetFunctionAddress(SDL.getLibrary(), "SDL_GetRelativeMouseState"),
-            WarpMouseInWindow          = apiGetFunctionAddress(SDL.getLibrary(), "SDL_WarpMouseInWindow"),
-            WarpMouseGlobal            = apiGetFunctionAddress(SDL.getLibrary(), "SDL_WarpMouseGlobal"),
-            SetRelativeMouseTransform  = apiGetFunctionAddress(SDL.getLibrary(), "SDL_SetRelativeMouseTransform"),
-            SetWindowRelativeMouseMode = apiGetFunctionAddress(SDL.getLibrary(), "SDL_SetWindowRelativeMouseMode"),
-            GetWindowRelativeMouseMode = apiGetFunctionAddress(SDL.getLibrary(), "SDL_GetWindowRelativeMouseMode"),
-            CaptureMouse               = apiGetFunctionAddress(SDL.getLibrary(), "SDL_CaptureMouse"),
-            CreateCursor               = apiGetFunctionAddress(SDL.getLibrary(), "SDL_CreateCursor"),
-            CreateColorCursor          = apiGetFunctionAddress(SDL.getLibrary(), "SDL_CreateColorCursor"),
-            CreateAnimatedCursor       = apiGetFunctionAddress(SDL.getLibrary(), "SDL_CreateAnimatedCursor"),
-            CreateSystemCursor         = apiGetFunctionAddress(SDL.getLibrary(), "SDL_CreateSystemCursor"),
-            SetCursor                  = apiGetFunctionAddress(SDL.getLibrary(), "SDL_SetCursor"),
-            GetCursor                  = apiGetFunctionAddress(SDL.getLibrary(), "SDL_GetCursor"),
-            GetDefaultCursor           = apiGetFunctionAddress(SDL.getLibrary(), "SDL_GetDefaultCursor"),
-            DestroyCursor              = apiGetFunctionAddress(SDL.getLibrary(), "SDL_DestroyCursor"),
-            ShowCursor                 = apiGetFunctionAddress(SDL.getLibrary(), "SDL_ShowCursor"),
-            HideCursor                 = apiGetFunctionAddress(SDL.getLibrary(), "SDL_HideCursor"),
-            CursorVisible              = apiGetFunctionAddress(SDL.getLibrary(), "SDL_CursorVisible");
-
+    @FFMPrefix("SDL_")
+    public interface Binding {
+        boolean HasMouse();
+        @FFMPointer long GetMice(@FFMPointer long count);
+        @FFMPointer long GetMouseNameForID(@FFMUnsigned int instance_id);
+        @FFMPointer long GetMouseFocus();
+        int GetMouseState(@FFMNullable @FFMPointer long x, @FFMNullable @FFMPointer long y);
+        int GetGlobalMouseState(@FFMNullable @FFMPointer long x, @FFMNullable @FFMPointer long y);
+        int GetRelativeMouseState(@FFMNullable @FFMPointer long x, @FFMNullable @FFMPointer long y);
+        void WarpMouseInWindow(@FFMNullable @FFMPointer long window, float x, float y);
+        boolean WarpMouseGlobal(float x, float y);
+        boolean SetRelativeMouseTransform(@FFMPointer long callback, @FFMNullable @FFMPointer long userdata);
+        boolean SetWindowRelativeMouseMode(@FFMPointer long window, boolean enabled);
+        boolean GetWindowRelativeMouseMode(@FFMPointer long window);
+        boolean CaptureMouse(boolean enabled);
+        @FFMPointer long CreateCursor(@FFMPointer long data, @FFMPointer long mask, int w, int h, int hot_x, int hot_y);
+        @FFMPointer long CreateColorCursor(@FFMPointer long surface, int hot_x, int hot_y);
+        @FFMPointer long CreateAnimatedCursor(@FFMPointer long frames, int frame_count, int hot_x, int hot_y);
+        @FFMPointer long CreateSystemCursor(@FFMUnsigned int id);
+        boolean SetCursor(@FFMNullable @FFMPointer long cursor);
+        @FFMPointer long GetCursor();
+        @FFMPointer long GetDefaultCursor();
+        void DestroyCursor(@FFMNullable @FFMPointer long cursor);
+        boolean ShowCursor();
+        boolean HideCursor();
+        boolean CursorVisible();
     }
 
     public static final int
@@ -101,27 +97,19 @@ public class SDLMouse {
     // --- [ SDL_HasMouse ] ---
 
     /** {@code bool SDL_HasMouse(void)} */
-    @NativeType("bool")
-    public static boolean SDL_HasMouse() {
-        long __functionAddress = Functions.HasMouse;
-        return invokeZ(__functionAddress);
+    public static @NativeType("bool") boolean SDL_HasMouse() {
+        return $.HasMouse();
     }
 
     // --- [ SDL_GetMice ] ---
 
     /** {@code SDL_MouseID * SDL_GetMice(int * count)} */
-    public static long nSDL_GetMice(long count) {
-        long __functionAddress = Functions.GetMice;
-        return invokePP(count, __functionAddress);
-    }
-
-    /** {@code SDL_MouseID * SDL_GetMice(int * count)} */
-    @NativeType("SDL_MouseID *")
-    public static @Nullable IntBuffer SDL_GetMice() {
-        MemoryStack stack = stackGet(); int stackPointer = stack.getPointer();
-        IntBuffer count = stack.callocInt(1);
+    public static @Nullable @NativeType("SDL_MouseID *") IntBuffer SDL_GetMice() {
+        var stack = stackGet();
+        var stackPointer = stack.getPointer();
+        var count = stack.callocInt(1);
         try {
-            long __result = nSDL_GetMice(memAddress(count));
+            var __result = $.GetMice(memAddress(count));
             return memIntBufferSafe(__result, count.get(0));
         } finally {
             stack.setPointer(stackPointer);
@@ -131,267 +119,178 @@ public class SDLMouse {
     // --- [ SDL_GetMouseNameForID ] ---
 
     /** {@code char const * SDL_GetMouseNameForID(SDL_MouseID instance_id)} */
-    public static long nSDL_GetMouseNameForID(int instance_id) {
-        long __functionAddress = Functions.GetMouseNameForID;
-        return invokeP(instance_id, __functionAddress);
-    }
-
-    /** {@code char const * SDL_GetMouseNameForID(SDL_MouseID instance_id)} */
-    @NativeType("char const *")
-    public static @Nullable String SDL_GetMouseNameForID(@NativeType("SDL_MouseID") int instance_id) {
-        long __result = nSDL_GetMouseNameForID(instance_id);
+    public static @Nullable @NativeType("char const *") String SDL_GetMouseNameForID(@NativeType("SDL_MouseID") int instance_id) {
+        var __result = $.GetMouseNameForID(instance_id);
         return memUTF8Safe(__result);
     }
 
     // --- [ SDL_GetMouseFocus ] ---
 
     /** {@code SDL_Window * SDL_GetMouseFocus(void)} */
-    @NativeType("SDL_Window *")
-    public static long SDL_GetMouseFocus() {
-        long __functionAddress = Functions.GetMouseFocus;
-        return invokeP(__functionAddress);
+    public static @NativeType("SDL_Window *") long SDL_GetMouseFocus() {
+        return $.GetMouseFocus();
     }
 
     // --- [ SDL_GetMouseState ] ---
 
     /** {@code SDL_MouseButtonFlags SDL_GetMouseState(float * x, float * y)} */
-    public static int nSDL_GetMouseState(long x, long y) {
-        long __functionAddress = Functions.GetMouseState;
-        return invokePPI(x, y, __functionAddress);
-    }
-
-    /** {@code SDL_MouseButtonFlags SDL_GetMouseState(float * x, float * y)} */
-    @NativeType("SDL_MouseButtonFlags")
-    public static int SDL_GetMouseState(@NativeType("float *") @Nullable FloatBuffer x, @NativeType("float *") @Nullable FloatBuffer y) {
+    public static @NativeType("SDL_MouseButtonFlags") int SDL_GetMouseState(@Nullable @NativeType("float *") FloatBuffer x, @Nullable @NativeType("float *") FloatBuffer y) {
         if (CHECKS) {
             checkSafe(x, 1);
             checkSafe(y, 1);
         }
-        return nSDL_GetMouseState(memAddressSafe(x), memAddressSafe(y));
+        return $.GetMouseState(memAddressSafe(x), memAddressSafe(y));
     }
 
     // --- [ SDL_GetGlobalMouseState ] ---
 
     /** {@code SDL_MouseButtonFlags SDL_GetGlobalMouseState(float * x, float * y)} */
-    public static int nSDL_GetGlobalMouseState(long x, long y) {
-        long __functionAddress = Functions.GetGlobalMouseState;
-        return invokePPI(x, y, __functionAddress);
-    }
-
-    /** {@code SDL_MouseButtonFlags SDL_GetGlobalMouseState(float * x, float * y)} */
-    @NativeType("SDL_MouseButtonFlags")
-    public static int SDL_GetGlobalMouseState(@NativeType("float *") @Nullable FloatBuffer x, @NativeType("float *") @Nullable FloatBuffer y) {
+    public static @NativeType("SDL_MouseButtonFlags") int SDL_GetGlobalMouseState(@Nullable @NativeType("float *") FloatBuffer x, @Nullable @NativeType("float *") FloatBuffer y) {
         if (CHECKS) {
             checkSafe(x, 1);
             checkSafe(y, 1);
         }
-        return nSDL_GetGlobalMouseState(memAddressSafe(x), memAddressSafe(y));
+        return $.GetGlobalMouseState(memAddressSafe(x), memAddressSafe(y));
     }
 
     // --- [ SDL_GetRelativeMouseState ] ---
 
     /** {@code SDL_MouseButtonFlags SDL_GetRelativeMouseState(float * x, float * y)} */
-    public static int nSDL_GetRelativeMouseState(long x, long y) {
-        long __functionAddress = Functions.GetRelativeMouseState;
-        return invokePPI(x, y, __functionAddress);
-    }
-
-    /** {@code SDL_MouseButtonFlags SDL_GetRelativeMouseState(float * x, float * y)} */
-    @NativeType("SDL_MouseButtonFlags")
-    public static int SDL_GetRelativeMouseState(@NativeType("float *") @Nullable FloatBuffer x, @NativeType("float *") @Nullable FloatBuffer y) {
+    public static @NativeType("SDL_MouseButtonFlags") int SDL_GetRelativeMouseState(@Nullable @NativeType("float *") FloatBuffer x, @Nullable @NativeType("float *") FloatBuffer y) {
         if (CHECKS) {
             checkSafe(x, 1);
             checkSafe(y, 1);
         }
-        return nSDL_GetRelativeMouseState(memAddressSafe(x), memAddressSafe(y));
+        return $.GetRelativeMouseState(memAddressSafe(x), memAddressSafe(y));
     }
 
     // --- [ SDL_WarpMouseInWindow ] ---
 
     /** {@code void SDL_WarpMouseInWindow(SDL_Window * window, float x, float y)} */
     public static void SDL_WarpMouseInWindow(@NativeType("SDL_Window *") long window, float x, float y) {
-        long __functionAddress = Functions.WarpMouseInWindow;
-        invokePV(window, x, y, __functionAddress);
+        $.WarpMouseInWindow(window, x, y);
     }
 
     // --- [ SDL_WarpMouseGlobal ] ---
 
     /** {@code bool SDL_WarpMouseGlobal(float x, float y)} */
-    @NativeType("bool")
-    public static boolean SDL_WarpMouseGlobal(float x, float y) {
-        long __functionAddress = Functions.WarpMouseGlobal;
-        return invokeZ(x, y, __functionAddress);
+    public static @NativeType("bool") boolean SDL_WarpMouseGlobal(float x, float y) {
+        return $.WarpMouseGlobal(x, y);
     }
 
     // --- [ SDL_SetRelativeMouseTransform ] ---
 
     /** {@code bool SDL_SetRelativeMouseTransform(SDL_MouseMotionTransformCallback callback, void * userdata)} */
-    public static boolean nSDL_SetRelativeMouseTransform(long callback, long userdata) {
-        long __functionAddress = Functions.SetRelativeMouseTransform;
-        return invokePPZ(callback, userdata, __functionAddress);
-    }
-
-    /** {@code bool SDL_SetRelativeMouseTransform(SDL_MouseMotionTransformCallback callback, void * userdata)} */
-    @NativeType("bool")
-    public static boolean SDL_SetRelativeMouseTransform(@NativeType("SDL_MouseMotionTransformCallback") SDL_MouseMotionTransformCallbackI callback, @NativeType("void *") long userdata) {
-        return nSDL_SetRelativeMouseTransform(callback.address(), userdata);
+    public static @NativeType("bool") boolean SDL_SetRelativeMouseTransform(SDL_MouseMotionTransformCallback callback, @NativeType("void *") long userdata) {
+        return $.SetRelativeMouseTransform(callback.address(), userdata);
     }
 
     // --- [ SDL_SetWindowRelativeMouseMode ] ---
 
     /** {@code bool SDL_SetWindowRelativeMouseMode(SDL_Window * window, bool enabled)} */
-    @NativeType("bool")
-    public static boolean SDL_SetWindowRelativeMouseMode(@NativeType("SDL_Window *") long window, @NativeType("bool") boolean enabled) {
-        long __functionAddress = Functions.SetWindowRelativeMouseMode;
-        if (CHECKS) {
-            check(window);
-        }
-        return invokePZ(window, enabled, __functionAddress);
+    public static @NativeType("bool") boolean SDL_SetWindowRelativeMouseMode(@NativeType("SDL_Window *") long window, @NativeType("bool") boolean enabled) {
+        return $.SetWindowRelativeMouseMode(window, enabled);
     }
 
     // --- [ SDL_GetWindowRelativeMouseMode ] ---
 
     /** {@code bool SDL_GetWindowRelativeMouseMode(SDL_Window * window)} */
-    @NativeType("bool")
-    public static boolean SDL_GetWindowRelativeMouseMode(@NativeType("SDL_Window *") long window) {
-        long __functionAddress = Functions.GetWindowRelativeMouseMode;
-        if (CHECKS) {
-            check(window);
-        }
-        return invokePZ(window, __functionAddress);
+    public static @NativeType("bool") boolean SDL_GetWindowRelativeMouseMode(@NativeType("SDL_Window *") long window) {
+        return $.GetWindowRelativeMouseMode(window);
     }
 
     // --- [ SDL_CaptureMouse ] ---
 
     /** {@code bool SDL_CaptureMouse(bool enabled)} */
-    @NativeType("bool")
-    public static boolean SDL_CaptureMouse(@NativeType("bool") boolean enabled) {
-        long __functionAddress = Functions.CaptureMouse;
-        return invokeZ(enabled, __functionAddress);
+    public static @NativeType("bool") boolean SDL_CaptureMouse(@NativeType("bool") boolean enabled) {
+        return $.CaptureMouse(enabled);
     }
 
     // --- [ SDL_CreateCursor ] ---
 
     /** {@code SDL_Cursor * SDL_CreateCursor(Uint8 const * data, Uint8 const * mask, int w, int h, int hot_x, int hot_y)} */
-    public static long nSDL_CreateCursor(long data, long mask, int w, int h, int hot_x, int hot_y) {
-        long __functionAddress = Functions.CreateCursor;
-        return invokePPP(data, mask, w, h, hot_x, hot_y, __functionAddress);
-    }
-
-    /** {@code SDL_Cursor * SDL_CreateCursor(Uint8 const * data, Uint8 const * mask, int w, int h, int hot_x, int hot_y)} */
-    @NativeType("SDL_Cursor *")
-    public static long SDL_CreateCursor(@NativeType("Uint8 const *") ByteBuffer data, @NativeType("Uint8 const *") ByteBuffer mask, int w, int h, int hot_x, int hot_y) {
+    public static @NativeType("SDL_Cursor *") long SDL_CreateCursor(@NativeType("Uint8 const *") ByteBuffer data, @NativeType("Uint8 const *") ByteBuffer mask, int w, int h, int hot_x, int hot_y) {
         if (CHECKS) {
             check(data, (w * h) >> 3);
             check(mask, (w * h) >> 3);
         }
-        return nSDL_CreateCursor(memAddress(data), memAddress(mask), w, h, hot_x, hot_y);
+        return $.CreateCursor(memAddress(data), memAddress(mask), w, h, hot_x, hot_y);
     }
 
     // --- [ SDL_CreateColorCursor ] ---
 
     /** {@code SDL_Cursor * SDL_CreateColorCursor(SDL_Surface * surface, int hot_x, int hot_y)} */
-    public static long nSDL_CreateColorCursor(long surface, int hot_x, int hot_y) {
-        long __functionAddress = Functions.CreateColorCursor;
-        return invokePP(surface, hot_x, hot_y, __functionAddress);
-    }
-
-    /** {@code SDL_Cursor * SDL_CreateColorCursor(SDL_Surface * surface, int hot_x, int hot_y)} */
-    @NativeType("SDL_Cursor *")
-    public static long SDL_CreateColorCursor(@NativeType("SDL_Surface *") SDL_Surface surface, int hot_x, int hot_y) {
-        return nSDL_CreateColorCursor(surface.address(), hot_x, hot_y);
+    public static @NativeType("SDL_Cursor *") long SDL_CreateColorCursor(@NativeType("SDL_Surface *") SDL_Surface surface, int hot_x, int hot_y) {
+        return $.CreateColorCursor(surface.address(), hot_x, hot_y);
     }
 
     // --- [ SDL_CreateAnimatedCursor ] ---
 
     /** {@code SDL_Cursor * SDL_CreateAnimatedCursor(SDL_CursorFrameInfo * frames, int frame_count, int hot_x, int hot_y)} */
-    public static long nSDL_CreateAnimatedCursor(long frames, int frame_count, int hot_x, int hot_y) {
-        long __functionAddress = Functions.CreateAnimatedCursor;
-        return invokePP(frames, frame_count, hot_x, hot_y, __functionAddress);
-    }
-
-    /** {@code SDL_Cursor * SDL_CreateAnimatedCursor(SDL_CursorFrameInfo * frames, int frame_count, int hot_x, int hot_y)} */
-    @NativeType("SDL_Cursor *")
-    public static long SDL_CreateAnimatedCursor(@NativeType("SDL_CursorFrameInfo *") SDL_CursorFrameInfo.Buffer frames, int hot_x, int hot_y) {
-        return nSDL_CreateAnimatedCursor(frames.address(), frames.remaining(), hot_x, hot_y);
+    public static @NativeType("SDL_Cursor *") long SDL_CreateAnimatedCursor(@NativeType("SDL_CursorFrameInfo *") SDL_CursorFrameInfo.Buffer frames, int hot_x, int hot_y) {
+        return $.CreateAnimatedCursor(frames.address(), frames.remaining(), hot_x, hot_y);
     }
 
     // --- [ SDL_CreateSystemCursor ] ---
 
     /** {@code SDL_Cursor * SDL_CreateSystemCursor(SDL_SystemCursor id)} */
-    @NativeType("SDL_Cursor *")
-    public static long SDL_CreateSystemCursor(@NativeType("SDL_SystemCursor") int id) {
-        long __functionAddress = Functions.CreateSystemCursor;
-        return invokeP(id, __functionAddress);
+    public static @NativeType("SDL_Cursor *") long SDL_CreateSystemCursor(@NativeType("SDL_SystemCursor") int id) {
+        return $.CreateSystemCursor(id);
     }
 
     // --- [ SDL_SetCursor ] ---
 
     /** {@code bool SDL_SetCursor(SDL_Cursor * cursor)} */
-    @NativeType("bool")
-    public static boolean SDL_SetCursor(@NativeType("SDL_Cursor *") long cursor) {
-        long __functionAddress = Functions.SetCursor;
-        return invokePZ(cursor, __functionAddress);
+    public static @NativeType("bool") boolean SDL_SetCursor(@NativeType("SDL_Cursor *") long cursor) {
+        return $.SetCursor(cursor);
     }
 
     // --- [ SDL_GetCursor ] ---
 
     /** {@code SDL_Cursor * SDL_GetCursor(void)} */
-    @NativeType("SDL_Cursor *")
-    public static long SDL_GetCursor() {
-        long __functionAddress = Functions.GetCursor;
-        return invokeP(__functionAddress);
+    public static @NativeType("SDL_Cursor *") long SDL_GetCursor() {
+        return $.GetCursor();
     }
 
     // --- [ SDL_GetDefaultCursor ] ---
 
     /** {@code SDL_Cursor * SDL_GetDefaultCursor(void)} */
-    @NativeType("SDL_Cursor *")
-    public static long SDL_GetDefaultCursor() {
-        long __functionAddress = Functions.GetDefaultCursor;
-        return invokeP(__functionAddress);
+    public static @NativeType("SDL_Cursor *") long SDL_GetDefaultCursor() {
+        return $.GetDefaultCursor();
     }
 
     // --- [ SDL_DestroyCursor ] ---
 
     /** {@code void SDL_DestroyCursor(SDL_Cursor * cursor)} */
     public static void SDL_DestroyCursor(@NativeType("SDL_Cursor *") long cursor) {
-        long __functionAddress = Functions.DestroyCursor;
-        invokePV(cursor, __functionAddress);
+        $.DestroyCursor(cursor);
     }
 
     // --- [ SDL_ShowCursor ] ---
 
     /** {@code bool SDL_ShowCursor(void)} */
-    @NativeType("bool")
-    public static boolean SDL_ShowCursor() {
-        long __functionAddress = Functions.ShowCursor;
-        return invokeZ(__functionAddress);
+    public static @NativeType("bool") boolean SDL_ShowCursor() {
+        return $.ShowCursor();
     }
 
     // --- [ SDL_HideCursor ] ---
 
     /** {@code bool SDL_HideCursor(void)} */
-    @NativeType("bool")
-    public static boolean SDL_HideCursor() {
-        long __functionAddress = Functions.HideCursor;
-        return invokeZ(__functionAddress);
+    public static @NativeType("bool") boolean SDL_HideCursor() {
+        return $.HideCursor();
     }
 
     // --- [ SDL_CursorVisible ] ---
 
     /** {@code bool SDL_CursorVisible(void)} */
-    @NativeType("bool")
-    public static boolean SDL_CursorVisible() {
-        long __functionAddress = Functions.CursorVisible;
-        return invokeZ(__functionAddress);
+    public static @NativeType("bool") boolean SDL_CursorVisible() {
+        return $.CursorVisible();
     }
 
     // --- [ SDL_BUTTON_MASK ] ---
 
     /** {@code uint32_t SDL_BUTTON_MASK(uint32_t X)} */
-    @NativeType("uint32_t")
-    private static int SDL_BUTTON_MASK(@NativeType("uint32_t") int X) {
+    private static @NativeType("uint32_t") int SDL_BUTTON_MASK(@NativeType("uint32_t") int X) {
         return 1 << (X - 1);
     }
 

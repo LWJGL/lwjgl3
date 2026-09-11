@@ -5,27 +5,22 @@
  */
 package org.lwjgl.glfw;
 
-import org.lwjgl.system.*;
-
-import static org.lwjgl.system.APIUtil.*;
-import static org.lwjgl.system.Checks.*;
-import static org.lwjgl.system.JNI.*;
-
 import org.jspecify.annotations.*;
 
+import org.lwjgl.system.*;
+import org.lwjgl.system.ffm.*;
+
+import static org.lwjgl.system.APIUtil.*;
 import static org.lwjgl.system.MemoryUtil.*;
+import static org.lwjgl.system.ffm.FFM.*;
 
 public class GLFWNativeWGL {
 
-    /** Contains the function pointers loaded from {@code GLFW.getLibrary()}. */
-    public static final class Functions {
+    public static final Binding $ = ffmGenerate(Binding.class, GLFW.LIBRARY_CONFIG);
 
-        private Functions() {}
-
-        /** Function address. */
-        public static final long
-            GetWGLContext = apiGetFunctionAddress(GLFW.getLibrary(), "glfwGetWGLContext");
-
+    @FFMPrefix("glfw")
+    public interface Binding {
+        @FFMPointer long GetWGLContext(@FFMPointer long window);
     }
 
     protected GLFWNativeWGL() {
@@ -35,13 +30,8 @@ public class GLFWNativeWGL {
     // --- [ glfwGetWGLContext ] ---
 
     /** {@code HGLRC glfwGetWGLContext(GLFWwindow * window)} */
-    @NativeType("HGLRC")
-    public static long glfwGetWGLContext(@NativeType("GLFWwindow *") long window) {
-        long __functionAddress = Functions.GetWGLContext;
-        if (CHECKS) {
-            check(window);
-        }
-        return invokePP(window, __functionAddress);
+    public static @NativeType("HGLRC") long glfwGetWGLContext(@NativeType("GLFWwindow *") long window) {
+        return $.GetWGLContext(window);
     }
 
     /**
@@ -52,12 +42,12 @@ public class GLFWNativeWGL {
      * @param sharedLibrary a {@code FunctionProvider} instance that will be cast to {@code SharedLibrary}
      */
     public static void setPath(FunctionProvider sharedLibrary) {
-        if (!(sharedLibrary instanceof SharedLibrary)) {
+        if (!(sharedLibrary instanceof SharedLibrary library)) {
             apiLog("GLFW OpenGL path override not set: Function provider is not a shared library.");
             return;
         }
 
-        String path = ((SharedLibrary)sharedLibrary).getPath();
+        var path = library.getPath();
         if (path == null) {
             apiLog("GLFW OpenGL path override not set: Could not resolve the shared library path.");
             return;

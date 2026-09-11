@@ -13,7 +13,6 @@ import org.lwjgl.*;
 import org.lwjgl.system.*;
 
 import static org.lwjgl.system.MemoryUtil.*;
-import static org.lwjgl.system.MemoryStack.*;
 
 /**
  * <pre>{@code
@@ -45,7 +44,7 @@ public class IOURingRSRCUpdate2 extends Struct<IOURingRSRCUpdate2> implements Na
         RESV2;
 
     static {
-        Layout layout = __struct(
+        var layout = __struct(
             __member(4),
             __member(4),
             __member(8),
@@ -81,24 +80,21 @@ public class IOURingRSRCUpdate2 extends Struct<IOURingRSRCUpdate2> implements Na
      * <p>The created instance holds a strong reference to the container object.</p>
      */
     public IOURingRSRCUpdate2(ByteBuffer container) {
-        super(memAddress(container), __checkContainer(container, SIZEOF));
+        __checkContainer(container, SIZEOF);
+        super(memAddress(container), container);
     }
 
     @Override
     public int sizeof() { return SIZEOF; }
 
     /** @return the value of the {@code offset} field. */
-    @NativeType("__u32")
-    public int offset() { return noffset(address()); }
+    public @NativeType("__u32") int offset() { return noffset(address()); }
     /** @return the value of the {@code data} field. */
-    @NativeType("__u64")
-    public long data() { return ndata(address()); }
+    public @NativeType("__u64") long data() { return ndata(address()); }
     /** @return the value of the {@code tags} field. */
-    @NativeType("__u64")
-    public long tags() { return ntags(address()); }
+    public @NativeType("__u64") long tags() { return ntags(address()); }
     /** @return the value of the {@code nr} field. */
-    @NativeType("__u32")
-    public int nr() { return nnr(address()); }
+    public @NativeType("__u32") int nr() { return nnr(address()); }
 
     /** Sets the specified value to the {@code offset} field. */
     public IOURingRSRCUpdate2 offset(@NativeType("__u32") int value) { noffset(address(), value); return this; }
@@ -120,7 +116,6 @@ public class IOURingRSRCUpdate2 extends Struct<IOURingRSRCUpdate2> implements Na
         data(data);
         tags(tags);
         nr(nr);
-
         return this;
     }
 
@@ -150,7 +145,7 @@ public class IOURingRSRCUpdate2 extends Struct<IOURingRSRCUpdate2> implements Na
 
     /** Returns a new {@code IOURingRSRCUpdate2} instance allocated with {@link BufferUtils}. */
     public static IOURingRSRCUpdate2 create() {
-        ByteBuffer container = BufferUtils.createByteBuffer(SIZEOF);
+        var container = BufferUtils.createByteBuffer(SIZEOF);
         return new IOURingRSRCUpdate2(memAddress(container), container);
     }
 
@@ -188,7 +183,7 @@ public class IOURingRSRCUpdate2 extends Struct<IOURingRSRCUpdate2> implements Na
      * @param capacity the buffer capacity
      */
     public static IOURingRSRCUpdate2.Buffer create(int capacity) {
-        ByteBuffer container = __create(capacity, SIZEOF);
+        var container = __create(capacity, SIZEOF);
         return new Buffer(memAddress(container), container, -1, 0, capacity, capacity);
     }
 
@@ -247,14 +242,14 @@ public class IOURingRSRCUpdate2 extends Struct<IOURingRSRCUpdate2> implements Na
 
     // -----------------------------------
 
-    /** Unsafe version of {@link #offset}. */
+    /** Unsafe version of {@link #offset() offset}. */
     public static int noffset(long struct) { return memGetInt(struct + IOURingRSRCUpdate2.OFFSET); }
     static int nresv(long struct) { return memGetInt(struct + IOURingRSRCUpdate2.RESV); }
-    /** Unsafe version of {@link #data}. */
+    /** Unsafe version of {@link #data() data}. */
     public static long ndata(long struct) { return memGetLong(struct + IOURingRSRCUpdate2.DATA); }
-    /** Unsafe version of {@link #tags}. */
+    /** Unsafe version of {@link #tags() tags}. */
     public static long ntags(long struct) { return memGetLong(struct + IOURingRSRCUpdate2.TAGS); }
-    /** Unsafe version of {@link #nr}. */
+    /** Unsafe version of {@link #nr() nr}. */
     public static int nnr(long struct) { return memGetInt(struct + IOURingRSRCUpdate2.NR); }
     static int nresv2(long struct) { return memGetInt(struct + IOURingRSRCUpdate2.RESV2); }
 
@@ -313,17 +308,13 @@ public class IOURingRSRCUpdate2 extends Struct<IOURingRSRCUpdate2> implements Na
         }
 
         /** @return the value of the {@code offset} field. */
-        @NativeType("__u32")
-        public int offset() { return IOURingRSRCUpdate2.noffset(address()); }
+        public @NativeType("__u32") int offset() { return IOURingRSRCUpdate2.noffset(address()); }
         /** @return the value of the {@code data} field. */
-        @NativeType("__u64")
-        public long data() { return IOURingRSRCUpdate2.ndata(address()); }
+        public @NativeType("__u64") long data() { return IOURingRSRCUpdate2.ndata(address()); }
         /** @return the value of the {@code tags} field. */
-        @NativeType("__u64")
-        public long tags() { return IOURingRSRCUpdate2.ntags(address()); }
+        public @NativeType("__u64") long tags() { return IOURingRSRCUpdate2.ntags(address()); }
         /** @return the value of the {@code nr} field. */
-        @NativeType("__u32")
-        public int nr() { return IOURingRSRCUpdate2.nnr(address()); }
+        public @NativeType("__u32") int nr() { return IOURingRSRCUpdate2.nnr(address()); }
 
         /** Sets the specified value to the {@code offset} field. */
         public IOURingRSRCUpdate2.Buffer offset(@NativeType("__u32") int value) { IOURingRSRCUpdate2.noffset(address(), value); return this; }

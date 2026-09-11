@@ -14,7 +14,6 @@ import org.lwjgl.system.*;
 
 import static org.lwjgl.system.Checks.*;
 import static org.lwjgl.system.MemoryUtil.*;
-import static org.lwjgl.system.MemoryStack.*;
 
 /**
  * <pre>{@code
@@ -42,7 +41,7 @@ public class EGLClientPixmapHI extends Struct<EGLClientPixmapHI> implements Nati
         ISTRIDE;
 
     static {
-        Layout layout = __struct(
+        var layout = __struct(
             __member(POINTER_SIZE),
             __member(4),
             __member(4),
@@ -74,24 +73,21 @@ public class EGLClientPixmapHI extends Struct<EGLClientPixmapHI> implements Nati
      * <p>The created instance holds a strong reference to the container object.</p>
      */
     public EGLClientPixmapHI(ByteBuffer container) {
-        super(memAddress(container), __checkContainer(container, SIZEOF));
+        __checkContainer(container, SIZEOF);
+        super(memAddress(container), container);
     }
 
     @Override
     public int sizeof() { return SIZEOF; }
 
     /** @return a {@link ByteBuffer} view of the data pointed to by the {@code pData} field. */
-    @NativeType("void *")
-    public ByteBuffer pData(int capacity) { return npData(address(), capacity); }
+    public @NativeType("void *") ByteBuffer pData(int capacity) { return npData(address(), capacity); }
     /** @return the value of the {@code iWidth} field. */
-    @NativeType("EGLint")
-    public int iWidth() { return niWidth(address()); }
+    public @NativeType("EGLint") int iWidth() { return niWidth(address()); }
     /** @return the value of the {@code iHeight} field. */
-    @NativeType("EGLint")
-    public int iHeight() { return niHeight(address()); }
+    public @NativeType("EGLint") int iHeight() { return niHeight(address()); }
     /** @return the value of the {@code iStride} field. */
-    @NativeType("EGLint")
-    public int iStride() { return niStride(address()); }
+    public @NativeType("EGLint") int iStride() { return niStride(address()); }
 
     /** Sets the address of the specified {@link ByteBuffer} to the {@code pData} field. */
     public EGLClientPixmapHI pData(@NativeType("void *") ByteBuffer value) { npData(address(), value); return this; }
@@ -113,7 +109,6 @@ public class EGLClientPixmapHI extends Struct<EGLClientPixmapHI> implements Nati
         iWidth(iWidth);
         iHeight(iHeight);
         iStride(iStride);
-
         return this;
     }
 
@@ -143,7 +138,7 @@ public class EGLClientPixmapHI extends Struct<EGLClientPixmapHI> implements Nati
 
     /** Returns a new {@code EGLClientPixmapHI} instance allocated with {@link BufferUtils}. */
     public static EGLClientPixmapHI create() {
-        ByteBuffer container = BufferUtils.createByteBuffer(SIZEOF);
+        var container = BufferUtils.createByteBuffer(SIZEOF);
         return new EGLClientPixmapHI(memAddress(container), container);
     }
 
@@ -181,7 +176,7 @@ public class EGLClientPixmapHI extends Struct<EGLClientPixmapHI> implements Nati
      * @param capacity the buffer capacity
      */
     public static EGLClientPixmapHI.Buffer create(int capacity) {
-        ByteBuffer container = __create(capacity, SIZEOF);
+        var container = __create(capacity, SIZEOF);
         return new Buffer(memAddress(container), container, -1, 0, capacity, capacity);
     }
 
@@ -242,11 +237,11 @@ public class EGLClientPixmapHI extends Struct<EGLClientPixmapHI> implements Nati
 
     /** Unsafe version of {@link #pData(int) pData}. */
     public static ByteBuffer npData(long struct, int capacity) { return memByteBuffer(memGetAddress(struct + EGLClientPixmapHI.PDATA), capacity); }
-    /** Unsafe version of {@link #iWidth}. */
+    /** Unsafe version of {@link #iWidth() iWidth}. */
     public static int niWidth(long struct) { return memGetInt(struct + EGLClientPixmapHI.IWIDTH); }
-    /** Unsafe version of {@link #iHeight}. */
+    /** Unsafe version of {@link #iHeight() iHeight}. */
     public static int niHeight(long struct) { return memGetInt(struct + EGLClientPixmapHI.IHEIGHT); }
-    /** Unsafe version of {@link #iStride}. */
+    /** Unsafe version of {@link #iStride() iStride}. */
     public static int niStride(long struct) { return memGetInt(struct + EGLClientPixmapHI.ISTRIDE); }
 
     /** Unsafe version of {@link #pData(ByteBuffer) pData}. */
@@ -311,17 +306,13 @@ public class EGLClientPixmapHI extends Struct<EGLClientPixmapHI> implements Nati
         }
 
         /** @return a {@link ByteBuffer} view of the data pointed to by the {@code pData} field. */
-        @NativeType("void *")
-        public ByteBuffer pData(int capacity) { return EGLClientPixmapHI.npData(address(), capacity); }
+        public @NativeType("void *") ByteBuffer pData(int capacity) { return EGLClientPixmapHI.npData(address(), capacity); }
         /** @return the value of the {@code iWidth} field. */
-        @NativeType("EGLint")
-        public int iWidth() { return EGLClientPixmapHI.niWidth(address()); }
+        public @NativeType("EGLint") int iWidth() { return EGLClientPixmapHI.niWidth(address()); }
         /** @return the value of the {@code iHeight} field. */
-        @NativeType("EGLint")
-        public int iHeight() { return EGLClientPixmapHI.niHeight(address()); }
+        public @NativeType("EGLint") int iHeight() { return EGLClientPixmapHI.niHeight(address()); }
         /** @return the value of the {@code iStride} field. */
-        @NativeType("EGLint")
-        public int iStride() { return EGLClientPixmapHI.niStride(address()); }
+        public @NativeType("EGLint") int iStride() { return EGLClientPixmapHI.niStride(address()); }
 
         /** Sets the address of the specified {@link ByteBuffer} to the {@code pData} field. */
         public EGLClientPixmapHI.Buffer pData(@NativeType("void *") ByteBuffer value) { EGLClientPixmapHI.npData(address(), value); return this; }

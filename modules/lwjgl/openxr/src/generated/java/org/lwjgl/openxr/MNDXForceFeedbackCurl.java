@@ -5,12 +5,23 @@
  */
 package org.lwjgl.openxr;
 
+import java.lang.foreign.*;
+
 import org.lwjgl.system.*;
+import org.lwjgl.system.ffm.*;
 
 import static org.lwjgl.system.Checks.*;
-import static org.lwjgl.system.JNI.*;
+import static org.lwjgl.system.ffm.FFM.*;
 
 public class MNDXForceFeedbackCurl {
+
+    public static final Binding $ = ffmGenerate(Binding.class, XR.LIBRARY_CONFIG);
+
+    @FFMFunctionAddress
+    @FFMPrefix("xr")
+    public interface Binding {
+        int ApplyForceFeedbackCurlMNDX(MemorySegment __functionAddress, @FFMPointer long handTracker, @FFMPointer long locations);
+    }
 
     public static final int XR_MNDX_force_feedback_curl_SPEC_VERSION = 1;
 
@@ -35,17 +46,15 @@ public class MNDXForceFeedbackCurl {
 
     /** {@code XrResult xrApplyForceFeedbackCurlMNDX(XrHandTrackerEXT handTracker, XrForceFeedbackCurlApplyLocationsMNDX const * locations)} */
     public static int nxrApplyForceFeedbackCurlMNDX(XrHandTrackerEXT handTracker, long locations) {
-        long __functionAddress = handTracker.getCapabilities().xrApplyForceFeedbackCurlMNDX;
+        var __functionAddress = handTracker.capabilities().xrApplyForceFeedbackCurlMNDX;
         if (CHECKS) {
-            check(__functionAddress);
             XrForceFeedbackCurlApplyLocationsMNDX.validate(locations);
         }
-        return callPPI(handTracker.address(), locations, __functionAddress);
+        return $.ApplyForceFeedbackCurlMNDX(__functionAddress, handTracker.address(), locations);
     }
 
     /** {@code XrResult xrApplyForceFeedbackCurlMNDX(XrHandTrackerEXT handTracker, XrForceFeedbackCurlApplyLocationsMNDX const * locations)} */
-    @NativeType("XrResult")
-    public static int xrApplyForceFeedbackCurlMNDX(XrHandTrackerEXT handTracker, @NativeType("XrForceFeedbackCurlApplyLocationsMNDX const *") XrForceFeedbackCurlApplyLocationsMNDX locations) {
+    public static @NativeType("XrResult") int xrApplyForceFeedbackCurlMNDX(XrHandTrackerEXT handTracker, @NativeType("XrForceFeedbackCurlApplyLocationsMNDX const *") XrForceFeedbackCurlApplyLocationsMNDX locations) {
         return nxrApplyForceFeedbackCurlMNDX(handTracker, locations.address());
     }
 

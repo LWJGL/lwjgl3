@@ -13,7 +13,6 @@ import org.lwjgl.*;
 import org.lwjgl.system.*;
 
 import static org.lwjgl.system.MemoryUtil.*;
-import static org.lwjgl.system.MemoryStack.*;
 
 /**
  * <pre>{@code
@@ -42,7 +41,7 @@ public class XrSystemSpatialContainerPropertiesEXT extends Struct<XrSystemSpatia
         SUPPORTSIMMERSIVE;
 
     static {
-        Layout layout = __struct(
+        var layout = __struct(
             __member(4),
             __member(POINTER_SIZE),
             __member(4),
@@ -76,27 +75,23 @@ public class XrSystemSpatialContainerPropertiesEXT extends Struct<XrSystemSpatia
      * <p>The created instance holds a strong reference to the container object.</p>
      */
     public XrSystemSpatialContainerPropertiesEXT(ByteBuffer container) {
-        super(memAddress(container), __checkContainer(container, SIZEOF));
+        __checkContainer(container, SIZEOF);
+        super(memAddress(container), container);
     }
 
     @Override
     public int sizeof() { return SIZEOF; }
 
     /** @return the value of the {@code type} field. */
-    @NativeType("XrStructureType")
-    public int type() { return ntype(address()); }
+    public @NativeType("XrStructureType") int type() { return ntype(address()); }
     /** @return the value of the {@code next} field. */
-    @NativeType("void *")
-    public long next() { return nnext(address()); }
+    public @NativeType("void *") long next() { return nnext(address()); }
     /** @return the value of the {@code maxSpatialContainerCount} field. */
-    @NativeType("uint32_t")
-    public int maxSpatialContainerCount() { return nmaxSpatialContainerCount(address()); }
+    public @NativeType("uint32_t") int maxSpatialContainerCount() { return nmaxSpatialContainerCount(address()); }
     /** @return the value of the {@code supportsBounded} field. */
-    @NativeType("XrBool32")
-    public boolean supportsBounded() { return nsupportsBounded(address()) != 0; }
+    public @NativeType("XrBool32") boolean supportsBounded() { return nsupportsBounded(address()) != 0; }
     /** @return the value of the {@code supportsImmersive} field. */
-    @NativeType("XrBool32")
-    public boolean supportsImmersive() { return nsupportsImmersive(address()) != 0; }
+    public @NativeType("XrBool32") boolean supportsImmersive() { return nsupportsImmersive(address()) != 0; }
 
     /** Sets the specified value to the {@code type} field. */
     public XrSystemSpatialContainerPropertiesEXT type(@NativeType("XrStructureType") int value) { ntype(address(), value); return this; }
@@ -112,7 +107,6 @@ public class XrSystemSpatialContainerPropertiesEXT extends Struct<XrSystemSpatia
     ) {
         type(type);
         next(next);
-
         return this;
     }
 
@@ -142,7 +136,7 @@ public class XrSystemSpatialContainerPropertiesEXT extends Struct<XrSystemSpatia
 
     /** Returns a new {@code XrSystemSpatialContainerPropertiesEXT} instance allocated with {@link BufferUtils}. */
     public static XrSystemSpatialContainerPropertiesEXT create() {
-        ByteBuffer container = BufferUtils.createByteBuffer(SIZEOF);
+        var container = BufferUtils.createByteBuffer(SIZEOF);
         return new XrSystemSpatialContainerPropertiesEXT(memAddress(container), container);
     }
 
@@ -180,7 +174,7 @@ public class XrSystemSpatialContainerPropertiesEXT extends Struct<XrSystemSpatia
      * @param capacity the buffer capacity
      */
     public static XrSystemSpatialContainerPropertiesEXT.Buffer create(int capacity) {
-        ByteBuffer container = __create(capacity, SIZEOF);
+        var container = __create(capacity, SIZEOF);
         return new Buffer(memAddress(container), container, -1, 0, capacity, capacity);
     }
 
@@ -239,15 +233,15 @@ public class XrSystemSpatialContainerPropertiesEXT extends Struct<XrSystemSpatia
 
     // -----------------------------------
 
-    /** Unsafe version of {@link #type}. */
+    /** Unsafe version of {@link #type() type}. */
     public static int ntype(long struct) { return memGetInt(struct + XrSystemSpatialContainerPropertiesEXT.TYPE); }
-    /** Unsafe version of {@link #next}. */
+    /** Unsafe version of {@link #next() next}. */
     public static long nnext(long struct) { return memGetAddress(struct + XrSystemSpatialContainerPropertiesEXT.NEXT); }
-    /** Unsafe version of {@link #maxSpatialContainerCount}. */
+    /** Unsafe version of {@link #maxSpatialContainerCount() maxSpatialContainerCount}. */
     public static int nmaxSpatialContainerCount(long struct) { return memGetInt(struct + XrSystemSpatialContainerPropertiesEXT.MAXSPATIALCONTAINERCOUNT); }
-    /** Unsafe version of {@link #supportsBounded}. */
+    /** Unsafe version of {@link #supportsBounded() supportsBounded}. */
     public static int nsupportsBounded(long struct) { return memGetInt(struct + XrSystemSpatialContainerPropertiesEXT.SUPPORTSBOUNDED); }
-    /** Unsafe version of {@link #supportsImmersive}. */
+    /** Unsafe version of {@link #supportsImmersive() supportsImmersive}. */
     public static int nsupportsImmersive(long struct) { return memGetInt(struct + XrSystemSpatialContainerPropertiesEXT.SUPPORTSIMMERSIVE); }
 
     /** Unsafe version of {@link #type(int) type}. */
@@ -299,20 +293,15 @@ public class XrSystemSpatialContainerPropertiesEXT extends Struct<XrSystemSpatia
         }
 
         /** @return the value of the {@code type} field. */
-        @NativeType("XrStructureType")
-        public int type() { return XrSystemSpatialContainerPropertiesEXT.ntype(address()); }
+        public @NativeType("XrStructureType") int type() { return XrSystemSpatialContainerPropertiesEXT.ntype(address()); }
         /** @return the value of the {@code next} field. */
-        @NativeType("void *")
-        public long next() { return XrSystemSpatialContainerPropertiesEXT.nnext(address()); }
+        public @NativeType("void *") long next() { return XrSystemSpatialContainerPropertiesEXT.nnext(address()); }
         /** @return the value of the {@code maxSpatialContainerCount} field. */
-        @NativeType("uint32_t")
-        public int maxSpatialContainerCount() { return XrSystemSpatialContainerPropertiesEXT.nmaxSpatialContainerCount(address()); }
+        public @NativeType("uint32_t") int maxSpatialContainerCount() { return XrSystemSpatialContainerPropertiesEXT.nmaxSpatialContainerCount(address()); }
         /** @return the value of the {@code supportsBounded} field. */
-        @NativeType("XrBool32")
-        public boolean supportsBounded() { return XrSystemSpatialContainerPropertiesEXT.nsupportsBounded(address()) != 0; }
+        public @NativeType("XrBool32") boolean supportsBounded() { return XrSystemSpatialContainerPropertiesEXT.nsupportsBounded(address()) != 0; }
         /** @return the value of the {@code supportsImmersive} field. */
-        @NativeType("XrBool32")
-        public boolean supportsImmersive() { return XrSystemSpatialContainerPropertiesEXT.nsupportsImmersive(address()) != 0; }
+        public @NativeType("XrBool32") boolean supportsImmersive() { return XrSystemSpatialContainerPropertiesEXT.nsupportsImmersive(address()) != 0; }
 
         /** Sets the specified value to the {@code type} field. */
         public XrSystemSpatialContainerPropertiesEXT.Buffer type(@NativeType("XrStructureType") int value) { XrSystemSpatialContainerPropertiesEXT.ntype(address(), value); return this; }

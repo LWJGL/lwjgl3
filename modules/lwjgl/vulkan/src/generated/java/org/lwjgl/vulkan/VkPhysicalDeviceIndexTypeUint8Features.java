@@ -13,7 +13,6 @@ import org.lwjgl.*;
 import org.lwjgl.system.*;
 
 import static org.lwjgl.system.MemoryUtil.*;
-import static org.lwjgl.system.MemoryStack.*;
 
 /**
  * <pre>{@code
@@ -38,7 +37,7 @@ public class VkPhysicalDeviceIndexTypeUint8Features extends Struct<VkPhysicalDev
         INDEXTYPEUINT8;
 
     static {
-        Layout layout = __struct(
+        var layout = __struct(
             __member(4),
             __member(POINTER_SIZE),
             __member(4)
@@ -68,21 +67,19 @@ public class VkPhysicalDeviceIndexTypeUint8Features extends Struct<VkPhysicalDev
      * <p>The created instance holds a strong reference to the container object.</p>
      */
     public VkPhysicalDeviceIndexTypeUint8Features(ByteBuffer container) {
-        super(memAddress(container), __checkContainer(container, SIZEOF));
+        __checkContainer(container, SIZEOF);
+        super(memAddress(container), container);
     }
 
     @Override
     public int sizeof() { return SIZEOF; }
 
     /** @return the value of the {@code sType} field. */
-    @NativeType("VkStructureType")
-    public int sType() { return nsType(address()); }
+    public @NativeType("VkStructureType") int sType() { return nsType(address()); }
     /** @return the value of the {@code pNext} field. */
-    @NativeType("void *")
-    public long pNext() { return npNext(address()); }
+    public @NativeType("void *") long pNext() { return npNext(address()); }
     /** @return the value of the {@code indexTypeUint8} field. */
-    @NativeType("VkBool32")
-    public boolean indexTypeUint8() { return nindexTypeUint8(address()) != 0; }
+    public @NativeType("VkBool32") boolean indexTypeUint8() { return nindexTypeUint8(address()) != 0; }
 
     /** Sets the specified value to the {@code sType} field. */
     public VkPhysicalDeviceIndexTypeUint8Features sType(@NativeType("VkStructureType") int value) { nsType(address(), value); return this; }
@@ -102,7 +99,6 @@ public class VkPhysicalDeviceIndexTypeUint8Features extends Struct<VkPhysicalDev
         sType(sType);
         pNext(pNext);
         indexTypeUint8(indexTypeUint8);
-
         return this;
     }
 
@@ -132,7 +128,7 @@ public class VkPhysicalDeviceIndexTypeUint8Features extends Struct<VkPhysicalDev
 
     /** Returns a new {@code VkPhysicalDeviceIndexTypeUint8Features} instance allocated with {@link BufferUtils}. */
     public static VkPhysicalDeviceIndexTypeUint8Features create() {
-        ByteBuffer container = BufferUtils.createByteBuffer(SIZEOF);
+        var container = BufferUtils.createByteBuffer(SIZEOF);
         return new VkPhysicalDeviceIndexTypeUint8Features(memAddress(container), container);
     }
 
@@ -170,7 +166,7 @@ public class VkPhysicalDeviceIndexTypeUint8Features extends Struct<VkPhysicalDev
      * @param capacity the buffer capacity
      */
     public static VkPhysicalDeviceIndexTypeUint8Features.Buffer create(int capacity) {
-        ByteBuffer container = __create(capacity, SIZEOF);
+        var container = __create(capacity, SIZEOF);
         return new Buffer(memAddress(container), container, -1, 0, capacity, capacity);
     }
 
@@ -229,11 +225,11 @@ public class VkPhysicalDeviceIndexTypeUint8Features extends Struct<VkPhysicalDev
 
     // -----------------------------------
 
-    /** Unsafe version of {@link #sType}. */
+    /** Unsafe version of {@link #sType() sType}. */
     public static int nsType(long struct) { return memGetInt(struct + VkPhysicalDeviceIndexTypeUint8Features.STYPE); }
-    /** Unsafe version of {@link #pNext}. */
+    /** Unsafe version of {@link #pNext() pNext}. */
     public static long npNext(long struct) { return memGetAddress(struct + VkPhysicalDeviceIndexTypeUint8Features.PNEXT); }
-    /** Unsafe version of {@link #indexTypeUint8}. */
+    /** Unsafe version of {@link #indexTypeUint8() indexTypeUint8}. */
     public static int nindexTypeUint8(long struct) { return memGetInt(struct + VkPhysicalDeviceIndexTypeUint8Features.INDEXTYPEUINT8); }
 
     /** Unsafe version of {@link #sType(int) sType}. */
@@ -287,14 +283,11 @@ public class VkPhysicalDeviceIndexTypeUint8Features extends Struct<VkPhysicalDev
         }
 
         /** @return the value of the {@code sType} field. */
-        @NativeType("VkStructureType")
-        public int sType() { return VkPhysicalDeviceIndexTypeUint8Features.nsType(address()); }
+        public @NativeType("VkStructureType") int sType() { return VkPhysicalDeviceIndexTypeUint8Features.nsType(address()); }
         /** @return the value of the {@code pNext} field. */
-        @NativeType("void *")
-        public long pNext() { return VkPhysicalDeviceIndexTypeUint8Features.npNext(address()); }
+        public @NativeType("void *") long pNext() { return VkPhysicalDeviceIndexTypeUint8Features.npNext(address()); }
         /** @return the value of the {@code indexTypeUint8} field. */
-        @NativeType("VkBool32")
-        public boolean indexTypeUint8() { return VkPhysicalDeviceIndexTypeUint8Features.nindexTypeUint8(address()) != 0; }
+        public @NativeType("VkBool32") boolean indexTypeUint8() { return VkPhysicalDeviceIndexTypeUint8Features.nindexTypeUint8(address()) != 0; }
 
         /** Sets the specified value to the {@code sType} field. */
         public VkPhysicalDeviceIndexTypeUint8Features.Buffer sType(@NativeType("VkStructureType") int value) { VkPhysicalDeviceIndexTypeUint8Features.nsType(address(), value); return this; }

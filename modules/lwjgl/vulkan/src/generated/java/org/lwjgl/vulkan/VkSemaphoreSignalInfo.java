@@ -13,7 +13,6 @@ import org.lwjgl.*;
 import org.lwjgl.system.*;
 
 import static org.lwjgl.system.MemoryUtil.*;
-import static org.lwjgl.system.MemoryStack.*;
 
 /**
  * <pre>{@code
@@ -40,7 +39,7 @@ public class VkSemaphoreSignalInfo extends Struct<VkSemaphoreSignalInfo> impleme
         VALUE;
 
     static {
-        Layout layout = __struct(
+        var layout = __struct(
             __member(4),
             __member(POINTER_SIZE),
             __member(8),
@@ -72,24 +71,21 @@ public class VkSemaphoreSignalInfo extends Struct<VkSemaphoreSignalInfo> impleme
      * <p>The created instance holds a strong reference to the container object.</p>
      */
     public VkSemaphoreSignalInfo(ByteBuffer container) {
-        super(memAddress(container), __checkContainer(container, SIZEOF));
+        __checkContainer(container, SIZEOF);
+        super(memAddress(container), container);
     }
 
     @Override
     public int sizeof() { return SIZEOF; }
 
     /** @return the value of the {@code sType} field. */
-    @NativeType("VkStructureType")
-    public int sType() { return nsType(address()); }
+    public @NativeType("VkStructureType") int sType() { return nsType(address()); }
     /** @return the value of the {@code pNext} field. */
-    @NativeType("void const *")
-    public long pNext() { return npNext(address()); }
+    public @NativeType("void const *") long pNext() { return npNext(address()); }
     /** @return the value of the {@code semaphore} field. */
-    @NativeType("VkSemaphore")
-    public long semaphore() { return nsemaphore(address()); }
+    public @NativeType("VkSemaphore") long semaphore() { return nsemaphore(address()); }
     /** @return the value of the {@code value} field. */
-    @NativeType("uint64_t")
-    public long value() { return nvalue(address()); }
+    public @NativeType("uint64_t") long value() { return nvalue(address()); }
 
     /** Sets the specified value to the {@code sType} field. */
     public VkSemaphoreSignalInfo sType(@NativeType("VkStructureType") int value) { nsType(address(), value); return this; }
@@ -113,7 +109,6 @@ public class VkSemaphoreSignalInfo extends Struct<VkSemaphoreSignalInfo> impleme
         pNext(pNext);
         semaphore(semaphore);
         value(value);
-
         return this;
     }
 
@@ -143,7 +138,7 @@ public class VkSemaphoreSignalInfo extends Struct<VkSemaphoreSignalInfo> impleme
 
     /** Returns a new {@code VkSemaphoreSignalInfo} instance allocated with {@link BufferUtils}. */
     public static VkSemaphoreSignalInfo create() {
-        ByteBuffer container = BufferUtils.createByteBuffer(SIZEOF);
+        var container = BufferUtils.createByteBuffer(SIZEOF);
         return new VkSemaphoreSignalInfo(memAddress(container), container);
     }
 
@@ -181,7 +176,7 @@ public class VkSemaphoreSignalInfo extends Struct<VkSemaphoreSignalInfo> impleme
      * @param capacity the buffer capacity
      */
     public static VkSemaphoreSignalInfo.Buffer create(int capacity) {
-        ByteBuffer container = __create(capacity, SIZEOF);
+        var container = __create(capacity, SIZEOF);
         return new Buffer(memAddress(container), container, -1, 0, capacity, capacity);
     }
 
@@ -240,13 +235,13 @@ public class VkSemaphoreSignalInfo extends Struct<VkSemaphoreSignalInfo> impleme
 
     // -----------------------------------
 
-    /** Unsafe version of {@link #sType}. */
+    /** Unsafe version of {@link #sType() sType}. */
     public static int nsType(long struct) { return memGetInt(struct + VkSemaphoreSignalInfo.STYPE); }
-    /** Unsafe version of {@link #pNext}. */
+    /** Unsafe version of {@link #pNext() pNext}. */
     public static long npNext(long struct) { return memGetAddress(struct + VkSemaphoreSignalInfo.PNEXT); }
-    /** Unsafe version of {@link #semaphore}. */
+    /** Unsafe version of {@link #semaphore() semaphore}. */
     public static long nsemaphore(long struct) { return memGetLong(struct + VkSemaphoreSignalInfo.SEMAPHORE); }
-    /** Unsafe version of {@link #value}. */
+    /** Unsafe version of {@link #value() value}. */
     public static long nvalue(long struct) { return memGetLong(struct + VkSemaphoreSignalInfo.VALUE); }
 
     /** Unsafe version of {@link #sType(int) sType}. */
@@ -302,17 +297,13 @@ public class VkSemaphoreSignalInfo extends Struct<VkSemaphoreSignalInfo> impleme
         }
 
         /** @return the value of the {@code sType} field. */
-        @NativeType("VkStructureType")
-        public int sType() { return VkSemaphoreSignalInfo.nsType(address()); }
+        public @NativeType("VkStructureType") int sType() { return VkSemaphoreSignalInfo.nsType(address()); }
         /** @return the value of the {@code pNext} field. */
-        @NativeType("void const *")
-        public long pNext() { return VkSemaphoreSignalInfo.npNext(address()); }
+        public @NativeType("void const *") long pNext() { return VkSemaphoreSignalInfo.npNext(address()); }
         /** @return the value of the {@code semaphore} field. */
-        @NativeType("VkSemaphore")
-        public long semaphore() { return VkSemaphoreSignalInfo.nsemaphore(address()); }
+        public @NativeType("VkSemaphore") long semaphore() { return VkSemaphoreSignalInfo.nsemaphore(address()); }
         /** @return the value of the {@code value} field. */
-        @NativeType("uint64_t")
-        public long value() { return VkSemaphoreSignalInfo.nvalue(address()); }
+        public @NativeType("uint64_t") long value() { return VkSemaphoreSignalInfo.nvalue(address()); }
 
         /** Sets the specified value to the {@code sType} field. */
         public VkSemaphoreSignalInfo.Buffer sType(@NativeType("VkStructureType") int value) { VkSemaphoreSignalInfo.nsType(address(), value); return this; }

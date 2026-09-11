@@ -13,7 +13,6 @@ import org.lwjgl.*;
 import org.lwjgl.system.*;
 
 import static org.lwjgl.system.MemoryUtil.*;
-import static org.lwjgl.system.MemoryStack.*;
 
 /**
  * <pre>{@code
@@ -40,7 +39,7 @@ public class VkImportMemoryMetalHandleInfoEXT extends Struct<VkImportMemoryMetal
         HANDLE;
 
     static {
-        Layout layout = __struct(
+        var layout = __struct(
             __member(4),
             __member(POINTER_SIZE),
             __member(4),
@@ -72,24 +71,21 @@ public class VkImportMemoryMetalHandleInfoEXT extends Struct<VkImportMemoryMetal
      * <p>The created instance holds a strong reference to the container object.</p>
      */
     public VkImportMemoryMetalHandleInfoEXT(ByteBuffer container) {
-        super(memAddress(container), __checkContainer(container, SIZEOF));
+        __checkContainer(container, SIZEOF);
+        super(memAddress(container), container);
     }
 
     @Override
     public int sizeof() { return SIZEOF; }
 
     /** @return the value of the {@code sType} field. */
-    @NativeType("VkStructureType")
-    public int sType() { return nsType(address()); }
+    public @NativeType("VkStructureType") int sType() { return nsType(address()); }
     /** @return the value of the {@code pNext} field. */
-    @NativeType("void const *")
-    public long pNext() { return npNext(address()); }
+    public @NativeType("void const *") long pNext() { return npNext(address()); }
     /** @return the value of the {@code handleType} field. */
-    @NativeType("VkExternalMemoryHandleTypeFlagBits")
-    public int handleType() { return nhandleType(address()); }
+    public @NativeType("VkExternalMemoryHandleTypeFlagBits") int handleType() { return nhandleType(address()); }
     /** @return the value of the {@code handle} field. */
-    @NativeType("void *")
-    public long handle() { return nhandle(address()); }
+    public @NativeType("void *") long handle() { return nhandle(address()); }
 
     /** Sets the specified value to the {@code sType} field. */
     public VkImportMemoryMetalHandleInfoEXT sType(@NativeType("VkStructureType") int value) { nsType(address(), value); return this; }
@@ -113,7 +109,6 @@ public class VkImportMemoryMetalHandleInfoEXT extends Struct<VkImportMemoryMetal
         pNext(pNext);
         handleType(handleType);
         handle(handle);
-
         return this;
     }
 
@@ -143,7 +138,7 @@ public class VkImportMemoryMetalHandleInfoEXT extends Struct<VkImportMemoryMetal
 
     /** Returns a new {@code VkImportMemoryMetalHandleInfoEXT} instance allocated with {@link BufferUtils}. */
     public static VkImportMemoryMetalHandleInfoEXT create() {
-        ByteBuffer container = BufferUtils.createByteBuffer(SIZEOF);
+        var container = BufferUtils.createByteBuffer(SIZEOF);
         return new VkImportMemoryMetalHandleInfoEXT(memAddress(container), container);
     }
 
@@ -181,7 +176,7 @@ public class VkImportMemoryMetalHandleInfoEXT extends Struct<VkImportMemoryMetal
      * @param capacity the buffer capacity
      */
     public static VkImportMemoryMetalHandleInfoEXT.Buffer create(int capacity) {
-        ByteBuffer container = __create(capacity, SIZEOF);
+        var container = __create(capacity, SIZEOF);
         return new Buffer(memAddress(container), container, -1, 0, capacity, capacity);
     }
 
@@ -240,13 +235,13 @@ public class VkImportMemoryMetalHandleInfoEXT extends Struct<VkImportMemoryMetal
 
     // -----------------------------------
 
-    /** Unsafe version of {@link #sType}. */
+    /** Unsafe version of {@link #sType() sType}. */
     public static int nsType(long struct) { return memGetInt(struct + VkImportMemoryMetalHandleInfoEXT.STYPE); }
-    /** Unsafe version of {@link #pNext}. */
+    /** Unsafe version of {@link #pNext() pNext}. */
     public static long npNext(long struct) { return memGetAddress(struct + VkImportMemoryMetalHandleInfoEXT.PNEXT); }
-    /** Unsafe version of {@link #handleType}. */
+    /** Unsafe version of {@link #handleType() handleType}. */
     public static int nhandleType(long struct) { return memGetInt(struct + VkImportMemoryMetalHandleInfoEXT.HANDLETYPE); }
-    /** Unsafe version of {@link #handle}. */
+    /** Unsafe version of {@link #handle() handle}. */
     public static long nhandle(long struct) { return memGetAddress(struct + VkImportMemoryMetalHandleInfoEXT.HANDLE); }
 
     /** Unsafe version of {@link #sType(int) sType}. */
@@ -302,17 +297,13 @@ public class VkImportMemoryMetalHandleInfoEXT extends Struct<VkImportMemoryMetal
         }
 
         /** @return the value of the {@code sType} field. */
-        @NativeType("VkStructureType")
-        public int sType() { return VkImportMemoryMetalHandleInfoEXT.nsType(address()); }
+        public @NativeType("VkStructureType") int sType() { return VkImportMemoryMetalHandleInfoEXT.nsType(address()); }
         /** @return the value of the {@code pNext} field. */
-        @NativeType("void const *")
-        public long pNext() { return VkImportMemoryMetalHandleInfoEXT.npNext(address()); }
+        public @NativeType("void const *") long pNext() { return VkImportMemoryMetalHandleInfoEXT.npNext(address()); }
         /** @return the value of the {@code handleType} field. */
-        @NativeType("VkExternalMemoryHandleTypeFlagBits")
-        public int handleType() { return VkImportMemoryMetalHandleInfoEXT.nhandleType(address()); }
+        public @NativeType("VkExternalMemoryHandleTypeFlagBits") int handleType() { return VkImportMemoryMetalHandleInfoEXT.nhandleType(address()); }
         /** @return the value of the {@code handle} field. */
-        @NativeType("void *")
-        public long handle() { return VkImportMemoryMetalHandleInfoEXT.nhandle(address()); }
+        public @NativeType("void *") long handle() { return VkImportMemoryMetalHandleInfoEXT.nhandle(address()); }
 
         /** Sets the specified value to the {@code sType} field. */
         public VkImportMemoryMetalHandleInfoEXT.Buffer sType(@NativeType("VkStructureType") int value) { VkImportMemoryMetalHandleInfoEXT.nsType(address(), value); return this; }

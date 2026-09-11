@@ -13,9 +13,6 @@ import org.lwjgl.*;
 import org.lwjgl.system.*;
 
 import static org.lwjgl.system.MemoryUtil.*;
-import static org.lwjgl.system.MemoryStack.*;
-
-import org.lwjgl.egl.*;
 
 /**
  * <pre><code>
@@ -60,7 +57,7 @@ public class XrSwapchainStateSamplerOpenGLESFB extends Struct<XrSwapchainStateSa
     static {
         XrColor4f.createSafe(NULL);
 
-        Layout layout = __struct(
+        var layout = __struct(
             __member(4),
             __member(POINTER_SIZE),
             __member(4),
@@ -108,42 +105,33 @@ public class XrSwapchainStateSamplerOpenGLESFB extends Struct<XrSwapchainStateSa
      * <p>The created instance holds a strong reference to the container object.</p>
      */
     public XrSwapchainStateSamplerOpenGLESFB(ByteBuffer container) {
-        super(memAddress(container), __checkContainer(container, SIZEOF));
+        __checkContainer(container, SIZEOF);
+        super(memAddress(container), container);
     }
 
     @Override
     public int sizeof() { return SIZEOF; }
 
     /** @return the value of the {@code type} field. */
-    @NativeType("XrStructureType")
-    public int type() { return ntype(address()); }
+    public @NativeType("XrStructureType") int type() { return ntype(address()); }
     /** @return the value of the {@code next} field. */
-    @NativeType("void *")
-    public long next() { return nnext(address()); }
+    public @NativeType("void *") long next() { return nnext(address()); }
     /** @return the value of the {@code minFilter} field. */
-    @NativeType("EGLenum")
-    public int minFilter() { return nminFilter(address()); }
+    public @NativeType("EGLenum") int minFilter() { return nminFilter(address()); }
     /** @return the value of the {@code magFilter} field. */
-    @NativeType("EGLenum")
-    public int magFilter() { return nmagFilter(address()); }
+    public @NativeType("EGLenum") int magFilter() { return nmagFilter(address()); }
     /** @return the value of the {@code wrapModeS} field. */
-    @NativeType("EGLenum")
-    public int wrapModeS() { return nwrapModeS(address()); }
+    public @NativeType("EGLenum") int wrapModeS() { return nwrapModeS(address()); }
     /** @return the value of the {@code wrapModeT} field. */
-    @NativeType("EGLenum")
-    public int wrapModeT() { return nwrapModeT(address()); }
+    public @NativeType("EGLenum") int wrapModeT() { return nwrapModeT(address()); }
     /** @return the value of the {@code swizzleRed} field. */
-    @NativeType("EGLenum")
-    public int swizzleRed() { return nswizzleRed(address()); }
+    public @NativeType("EGLenum") int swizzleRed() { return nswizzleRed(address()); }
     /** @return the value of the {@code swizzleGreen} field. */
-    @NativeType("EGLenum")
-    public int swizzleGreen() { return nswizzleGreen(address()); }
+    public @NativeType("EGLenum") int swizzleGreen() { return nswizzleGreen(address()); }
     /** @return the value of the {@code swizzleBlue} field. */
-    @NativeType("EGLenum")
-    public int swizzleBlue() { return nswizzleBlue(address()); }
+    public @NativeType("EGLenum") int swizzleBlue() { return nswizzleBlue(address()); }
     /** @return the value of the {@code swizzleAlpha} field. */
-    @NativeType("EGLenum")
-    public int swizzleAlpha() { return nswizzleAlpha(address()); }
+    public @NativeType("EGLenum") int swizzleAlpha() { return nswizzleAlpha(address()); }
     /** @return the value of the {@code maxAnisotropy} field. */
     public float maxAnisotropy() { return nmaxAnisotropy(address()); }
     /** @return a {@link XrColor4f} view of the {@code borderColor} field. */
@@ -205,7 +193,6 @@ public class XrSwapchainStateSamplerOpenGLESFB extends Struct<XrSwapchainStateSa
         swizzleAlpha(swizzleAlpha);
         maxAnisotropy(maxAnisotropy);
         borderColor(borderColor);
-
         return this;
     }
 
@@ -235,7 +222,7 @@ public class XrSwapchainStateSamplerOpenGLESFB extends Struct<XrSwapchainStateSa
 
     /** Returns a new {@code XrSwapchainStateSamplerOpenGLESFB} instance allocated with {@link BufferUtils}. */
     public static XrSwapchainStateSamplerOpenGLESFB create() {
-        ByteBuffer container = BufferUtils.createByteBuffer(SIZEOF);
+        var container = BufferUtils.createByteBuffer(SIZEOF);
         return new XrSwapchainStateSamplerOpenGLESFB(memAddress(container), container);
     }
 
@@ -278,7 +265,7 @@ public class XrSwapchainStateSamplerOpenGLESFB extends Struct<XrSwapchainStateSa
      * @param capacity the buffer capacity
      */
     public static XrSwapchainStateSamplerOpenGLESFB.Buffer create(int capacity) {
-        ByteBuffer container = __create(capacity, SIZEOF);
+        var container = __create(capacity, SIZEOF);
         return new Buffer(memAddress(container), container, -1, 0, capacity, capacity);
     }
 
@@ -342,29 +329,29 @@ public class XrSwapchainStateSamplerOpenGLESFB extends Struct<XrSwapchainStateSa
 
     // -----------------------------------
 
-    /** Unsafe version of {@link #type}. */
+    /** Unsafe version of {@link #type() type}. */
     public static int ntype(long struct) { return memGetInt(struct + XrSwapchainStateSamplerOpenGLESFB.TYPE); }
-    /** Unsafe version of {@link #next}. */
+    /** Unsafe version of {@link #next() next}. */
     public static long nnext(long struct) { return memGetAddress(struct + XrSwapchainStateSamplerOpenGLESFB.NEXT); }
-    /** Unsafe version of {@link #minFilter}. */
+    /** Unsafe version of {@link #minFilter() minFilter}. */
     public static int nminFilter(long struct) { return memGetInt(struct + XrSwapchainStateSamplerOpenGLESFB.MINFILTER); }
-    /** Unsafe version of {@link #magFilter}. */
+    /** Unsafe version of {@link #magFilter() magFilter}. */
     public static int nmagFilter(long struct) { return memGetInt(struct + XrSwapchainStateSamplerOpenGLESFB.MAGFILTER); }
-    /** Unsafe version of {@link #wrapModeS}. */
+    /** Unsafe version of {@link #wrapModeS() wrapModeS}. */
     public static int nwrapModeS(long struct) { return memGetInt(struct + XrSwapchainStateSamplerOpenGLESFB.WRAPMODES); }
-    /** Unsafe version of {@link #wrapModeT}. */
+    /** Unsafe version of {@link #wrapModeT() wrapModeT}. */
     public static int nwrapModeT(long struct) { return memGetInt(struct + XrSwapchainStateSamplerOpenGLESFB.WRAPMODET); }
-    /** Unsafe version of {@link #swizzleRed}. */
+    /** Unsafe version of {@link #swizzleRed() swizzleRed}. */
     public static int nswizzleRed(long struct) { return memGetInt(struct + XrSwapchainStateSamplerOpenGLESFB.SWIZZLERED); }
-    /** Unsafe version of {@link #swizzleGreen}. */
+    /** Unsafe version of {@link #swizzleGreen() swizzleGreen}. */
     public static int nswizzleGreen(long struct) { return memGetInt(struct + XrSwapchainStateSamplerOpenGLESFB.SWIZZLEGREEN); }
-    /** Unsafe version of {@link #swizzleBlue}. */
+    /** Unsafe version of {@link #swizzleBlue() swizzleBlue}. */
     public static int nswizzleBlue(long struct) { return memGetInt(struct + XrSwapchainStateSamplerOpenGLESFB.SWIZZLEBLUE); }
-    /** Unsafe version of {@link #swizzleAlpha}. */
+    /** Unsafe version of {@link #swizzleAlpha() swizzleAlpha}. */
     public static int nswizzleAlpha(long struct) { return memGetInt(struct + XrSwapchainStateSamplerOpenGLESFB.SWIZZLEALPHA); }
-    /** Unsafe version of {@link #maxAnisotropy}. */
+    /** Unsafe version of {@link #maxAnisotropy() maxAnisotropy}. */
     public static float nmaxAnisotropy(long struct) { return memGetFloat(struct + XrSwapchainStateSamplerOpenGLESFB.MAXANISOTROPY); }
-    /** Unsafe version of {@link #borderColor}. */
+    /** Unsafe version of {@link #borderColor() borderColor}. */
     public static XrColor4f nborderColor(long struct) { return XrColor4f.create(struct + XrSwapchainStateSamplerOpenGLESFB.BORDERCOLOR); }
 
     /** Unsafe version of {@link #type(int) type}. */
@@ -436,35 +423,25 @@ public class XrSwapchainStateSamplerOpenGLESFB extends Struct<XrSwapchainStateSa
         }
 
         /** @return the value of the {@code type} field. */
-        @NativeType("XrStructureType")
-        public int type() { return XrSwapchainStateSamplerOpenGLESFB.ntype(address()); }
+        public @NativeType("XrStructureType") int type() { return XrSwapchainStateSamplerOpenGLESFB.ntype(address()); }
         /** @return the value of the {@code next} field. */
-        @NativeType("void *")
-        public long next() { return XrSwapchainStateSamplerOpenGLESFB.nnext(address()); }
+        public @NativeType("void *") long next() { return XrSwapchainStateSamplerOpenGLESFB.nnext(address()); }
         /** @return the value of the {@code minFilter} field. */
-        @NativeType("EGLenum")
-        public int minFilter() { return XrSwapchainStateSamplerOpenGLESFB.nminFilter(address()); }
+        public @NativeType("EGLenum") int minFilter() { return XrSwapchainStateSamplerOpenGLESFB.nminFilter(address()); }
         /** @return the value of the {@code magFilter} field. */
-        @NativeType("EGLenum")
-        public int magFilter() { return XrSwapchainStateSamplerOpenGLESFB.nmagFilter(address()); }
+        public @NativeType("EGLenum") int magFilter() { return XrSwapchainStateSamplerOpenGLESFB.nmagFilter(address()); }
         /** @return the value of the {@code wrapModeS} field. */
-        @NativeType("EGLenum")
-        public int wrapModeS() { return XrSwapchainStateSamplerOpenGLESFB.nwrapModeS(address()); }
+        public @NativeType("EGLenum") int wrapModeS() { return XrSwapchainStateSamplerOpenGLESFB.nwrapModeS(address()); }
         /** @return the value of the {@code wrapModeT} field. */
-        @NativeType("EGLenum")
-        public int wrapModeT() { return XrSwapchainStateSamplerOpenGLESFB.nwrapModeT(address()); }
+        public @NativeType("EGLenum") int wrapModeT() { return XrSwapchainStateSamplerOpenGLESFB.nwrapModeT(address()); }
         /** @return the value of the {@code swizzleRed} field. */
-        @NativeType("EGLenum")
-        public int swizzleRed() { return XrSwapchainStateSamplerOpenGLESFB.nswizzleRed(address()); }
+        public @NativeType("EGLenum") int swizzleRed() { return XrSwapchainStateSamplerOpenGLESFB.nswizzleRed(address()); }
         /** @return the value of the {@code swizzleGreen} field. */
-        @NativeType("EGLenum")
-        public int swizzleGreen() { return XrSwapchainStateSamplerOpenGLESFB.nswizzleGreen(address()); }
+        public @NativeType("EGLenum") int swizzleGreen() { return XrSwapchainStateSamplerOpenGLESFB.nswizzleGreen(address()); }
         /** @return the value of the {@code swizzleBlue} field. */
-        @NativeType("EGLenum")
-        public int swizzleBlue() { return XrSwapchainStateSamplerOpenGLESFB.nswizzleBlue(address()); }
+        public @NativeType("EGLenum") int swizzleBlue() { return XrSwapchainStateSamplerOpenGLESFB.nswizzleBlue(address()); }
         /** @return the value of the {@code swizzleAlpha} field. */
-        @NativeType("EGLenum")
-        public int swizzleAlpha() { return XrSwapchainStateSamplerOpenGLESFB.nswizzleAlpha(address()); }
+        public @NativeType("EGLenum") int swizzleAlpha() { return XrSwapchainStateSamplerOpenGLESFB.nswizzleAlpha(address()); }
         /** @return the value of the {@code maxAnisotropy} field. */
         public float maxAnisotropy() { return XrSwapchainStateSamplerOpenGLESFB.nmaxAnisotropy(address()); }
         /** @return a {@link XrColor4f} view of the {@code borderColor} field. */

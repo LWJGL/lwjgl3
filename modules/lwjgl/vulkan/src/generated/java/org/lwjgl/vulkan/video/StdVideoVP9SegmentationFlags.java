@@ -13,7 +13,6 @@ import org.lwjgl.*;
 import org.lwjgl.system.*;
 
 import static org.lwjgl.system.MemoryUtil.*;
-import static org.lwjgl.system.MemoryStack.*;
 
 /**
  * <pre>{@code
@@ -39,7 +38,7 @@ public class StdVideoVP9SegmentationFlags extends Struct<StdVideoVP9Segmentation
         BITFIELD1;
 
     static {
-        Layout layout = __struct(
+        var layout = __struct(
             __member(4),
             __member(4)
         );
@@ -67,24 +66,21 @@ public class StdVideoVP9SegmentationFlags extends Struct<StdVideoVP9Segmentation
      * <p>The created instance holds a strong reference to the container object.</p>
      */
     public StdVideoVP9SegmentationFlags(ByteBuffer container) {
-        super(memAddress(container), __checkContainer(container, SIZEOF));
+        __checkContainer(container, SIZEOF);
+        super(memAddress(container), container);
     }
 
     @Override
     public int sizeof() { return SIZEOF; }
 
     /** @return the value of the {@code segmentation_update_map} field. */
-    @NativeType("uint32_t")
-    public boolean segmentation_update_map() { return nsegmentation_update_map(address()) != 0; }
+    public @NativeType("uint32_t") boolean segmentation_update_map() { return nsegmentation_update_map(address()) != 0; }
     /** @return the value of the {@code segmentation_temporal_update} field. */
-    @NativeType("uint32_t")
-    public boolean segmentation_temporal_update() { return nsegmentation_temporal_update(address()) != 0; }
+    public @NativeType("uint32_t") boolean segmentation_temporal_update() { return nsegmentation_temporal_update(address()) != 0; }
     /** @return the value of the {@code segmentation_update_data} field. */
-    @NativeType("uint32_t")
-    public boolean segmentation_update_data() { return nsegmentation_update_data(address()) != 0; }
+    public @NativeType("uint32_t") boolean segmentation_update_data() { return nsegmentation_update_data(address()) != 0; }
     /** @return the value of the {@code segmentation_abs_or_delta_update} field. */
-    @NativeType("uint32_t")
-    public boolean segmentation_abs_or_delta_update() { return nsegmentation_abs_or_delta_update(address()) != 0; }
+    public @NativeType("uint32_t") boolean segmentation_abs_or_delta_update() { return nsegmentation_abs_or_delta_update(address()) != 0; }
 
     /** Sets the specified value to the {@code segmentation_update_map} field. */
     public StdVideoVP9SegmentationFlags segmentation_update_map(@NativeType("uint32_t") boolean value) { nsegmentation_update_map(address(), value ? 1 : 0); return this; }
@@ -106,7 +102,6 @@ public class StdVideoVP9SegmentationFlags extends Struct<StdVideoVP9Segmentation
         segmentation_temporal_update(segmentation_temporal_update);
         segmentation_update_data(segmentation_update_data);
         segmentation_abs_or_delta_update(segmentation_abs_or_delta_update);
-
         return this;
     }
 
@@ -136,7 +131,7 @@ public class StdVideoVP9SegmentationFlags extends Struct<StdVideoVP9Segmentation
 
     /** Returns a new {@code StdVideoVP9SegmentationFlags} instance allocated with {@link BufferUtils}. */
     public static StdVideoVP9SegmentationFlags create() {
-        ByteBuffer container = BufferUtils.createByteBuffer(SIZEOF);
+        var container = BufferUtils.createByteBuffer(SIZEOF);
         return new StdVideoVP9SegmentationFlags(memAddress(container), container);
     }
 
@@ -174,7 +169,7 @@ public class StdVideoVP9SegmentationFlags extends Struct<StdVideoVP9Segmentation
      * @param capacity the buffer capacity
      */
     public static StdVideoVP9SegmentationFlags.Buffer create(int capacity) {
-        ByteBuffer container = __create(capacity, SIZEOF);
+        var container = __create(capacity, SIZEOF);
         return new Buffer(memAddress(container), container, -1, 0, capacity, capacity);
     }
 
@@ -234,13 +229,13 @@ public class StdVideoVP9SegmentationFlags extends Struct<StdVideoVP9Segmentation
     // -----------------------------------
 
     static int nbitfield0(long struct) { return memGetInt(struct + StdVideoVP9SegmentationFlags.BITFIELD0); }
-    /** Unsafe version of {@link #segmentation_update_map}. */
+    /** Unsafe version of {@link #segmentation_update_map() segmentation_update_map}. */
     public static int nsegmentation_update_map(long struct) { return nbitfield0(struct) & 0x00_00_00_01; }
-    /** Unsafe version of {@link #segmentation_temporal_update}. */
+    /** Unsafe version of {@link #segmentation_temporal_update() segmentation_temporal_update}. */
     public static int nsegmentation_temporal_update(long struct) { return (nbitfield0(struct) & 0x00_00_00_02) >>> 1; }
-    /** Unsafe version of {@link #segmentation_update_data}. */
+    /** Unsafe version of {@link #segmentation_update_data() segmentation_update_data}. */
     public static int nsegmentation_update_data(long struct) { return (nbitfield0(struct) & 0x00_00_00_04) >>> 2; }
-    /** Unsafe version of {@link #segmentation_abs_or_delta_update}. */
+    /** Unsafe version of {@link #segmentation_abs_or_delta_update() segmentation_abs_or_delta_update}. */
     public static int nsegmentation_abs_or_delta_update(long struct) { return (nbitfield0(struct) & 0x00_00_00_08) >>> 3; }
     static int nbitfield1(long struct) { return memGetInt(struct + StdVideoVP9SegmentationFlags.BITFIELD1); }
     static int nreserved(long struct) { return nbitfield1(struct) & 0x0F_FF_FF_FF; }
@@ -301,17 +296,13 @@ public class StdVideoVP9SegmentationFlags extends Struct<StdVideoVP9Segmentation
         }
 
         /** @return the value of the {@code segmentation_update_map} field. */
-        @NativeType("uint32_t")
-        public boolean segmentation_update_map() { return StdVideoVP9SegmentationFlags.nsegmentation_update_map(address()) != 0; }
+        public @NativeType("uint32_t") boolean segmentation_update_map() { return StdVideoVP9SegmentationFlags.nsegmentation_update_map(address()) != 0; }
         /** @return the value of the {@code segmentation_temporal_update} field. */
-        @NativeType("uint32_t")
-        public boolean segmentation_temporal_update() { return StdVideoVP9SegmentationFlags.nsegmentation_temporal_update(address()) != 0; }
+        public @NativeType("uint32_t") boolean segmentation_temporal_update() { return StdVideoVP9SegmentationFlags.nsegmentation_temporal_update(address()) != 0; }
         /** @return the value of the {@code segmentation_update_data} field. */
-        @NativeType("uint32_t")
-        public boolean segmentation_update_data() { return StdVideoVP9SegmentationFlags.nsegmentation_update_data(address()) != 0; }
+        public @NativeType("uint32_t") boolean segmentation_update_data() { return StdVideoVP9SegmentationFlags.nsegmentation_update_data(address()) != 0; }
         /** @return the value of the {@code segmentation_abs_or_delta_update} field. */
-        @NativeType("uint32_t")
-        public boolean segmentation_abs_or_delta_update() { return StdVideoVP9SegmentationFlags.nsegmentation_abs_or_delta_update(address()) != 0; }
+        public @NativeType("uint32_t") boolean segmentation_abs_or_delta_update() { return StdVideoVP9SegmentationFlags.nsegmentation_abs_or_delta_update(address()) != 0; }
 
         /** Sets the specified value to the {@code segmentation_update_map} field. */
         public StdVideoVP9SegmentationFlags.Buffer segmentation_update_map(@NativeType("uint32_t") boolean value) { StdVideoVP9SegmentationFlags.nsegmentation_update_map(address(), value ? 1 : 0); return this; }

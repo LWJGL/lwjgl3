@@ -7,15 +7,29 @@ package org.lwjgl.vulkan;
 
 import org.jspecify.annotations.*;
 
+import java.lang.foreign.*;
 import java.nio.*;
 
 import org.lwjgl.system.*;
+import org.lwjgl.system.ffm.*;
 
 import static org.lwjgl.system.Checks.*;
-import static org.lwjgl.system.JNI.*;
 import static org.lwjgl.system.MemoryUtil.*;
+import static org.lwjgl.system.ffm.FFM.*;
 
 public class NVOpticalFlow {
+
+    public static final Binding $ = ffmGenerate(Binding.class, VK.LIBRARY_CONFIG);
+
+    @FFMFunctionAddress
+    @FFMPrefix("vk")
+    public interface Binding {
+        int GetPhysicalDeviceOpticalFlowImageFormatsNV(MemorySegment __functionAddress, @FFMPointer long physicalDevice, @FFMPointer long pOpticalFlowImageFormatInfo, @FFMPointer long pFormatCount, @FFMNullable @FFMPointer long pImageFormatProperties);
+        int CreateOpticalFlowSessionNV(MemorySegment __functionAddress, @FFMPointer long device, @FFMPointer long pCreateInfo, @FFMNullable @FFMPointer long pAllocator, @FFMPointer long pSession);
+        void DestroyOpticalFlowSessionNV(MemorySegment __functionAddress, @FFMPointer long device, long session, @FFMNullable @FFMPointer long pAllocator);
+        int BindOpticalFlowSessionImageNV(MemorySegment __functionAddress, @FFMPointer long device, long session, @FFMUnsigned int bindingPoint, long view, @FFMUnsigned int layout);
+        void CmdOpticalFlowExecuteNV(MemorySegment __functionAddress, @FFMPointer long commandBuffer, long session, @FFMPointer long pExecuteInfo);
+    }
 
     public static final int VK_NV_OPTICAL_FLOW_SPEC_VERSION = 1;
 
@@ -98,16 +112,12 @@ public class NVOpticalFlow {
 
     /** {@code VkResult vkGetPhysicalDeviceOpticalFlowImageFormatsNV(VkPhysicalDevice physicalDevice, VkOpticalFlowImageFormatInfoNV const * pOpticalFlowImageFormatInfo, uint32_t * pFormatCount, VkOpticalFlowImageFormatPropertiesNV * pImageFormatProperties)} */
     public static int nvkGetPhysicalDeviceOpticalFlowImageFormatsNV(VkPhysicalDevice physicalDevice, long pOpticalFlowImageFormatInfo, long pFormatCount, long pImageFormatProperties) {
-        long __functionAddress = physicalDevice.getCapabilities().vkGetPhysicalDeviceOpticalFlowImageFormatsNV;
-        if (CHECKS) {
-            check(__functionAddress);
-        }
-        return callPPPPI(physicalDevice.address(), pOpticalFlowImageFormatInfo, pFormatCount, pImageFormatProperties, __functionAddress);
+        var __functionAddress = physicalDevice.capabilities().vkGetPhysicalDeviceOpticalFlowImageFormatsNV;
+        return $.GetPhysicalDeviceOpticalFlowImageFormatsNV(__functionAddress, physicalDevice.address(), pOpticalFlowImageFormatInfo, pFormatCount, pImageFormatProperties);
     }
 
     /** {@code VkResult vkGetPhysicalDeviceOpticalFlowImageFormatsNV(VkPhysicalDevice physicalDevice, VkOpticalFlowImageFormatInfoNV const * pOpticalFlowImageFormatInfo, uint32_t * pFormatCount, VkOpticalFlowImageFormatPropertiesNV * pImageFormatProperties)} */
-    @NativeType("VkResult")
-    public static int vkGetPhysicalDeviceOpticalFlowImageFormatsNV(VkPhysicalDevice physicalDevice, @NativeType("VkOpticalFlowImageFormatInfoNV const *") VkOpticalFlowImageFormatInfoNV pOpticalFlowImageFormatInfo, @NativeType("uint32_t *") IntBuffer pFormatCount, @NativeType("VkOpticalFlowImageFormatPropertiesNV *") VkOpticalFlowImageFormatPropertiesNV.@Nullable Buffer pImageFormatProperties) {
+    public static @NativeType("VkResult") int vkGetPhysicalDeviceOpticalFlowImageFormatsNV(VkPhysicalDevice physicalDevice, @NativeType("VkOpticalFlowImageFormatInfoNV const *") VkOpticalFlowImageFormatInfoNV pOpticalFlowImageFormatInfo, @NativeType("uint32_t *") IntBuffer pFormatCount, @NativeType("VkOpticalFlowImageFormatPropertiesNV *") VkOpticalFlowImageFormatPropertiesNV.@Nullable Buffer pImageFormatProperties) {
         if (CHECKS) {
             check(pFormatCount, 1);
             checkSafe(pImageFormatProperties, pFormatCount.get(pFormatCount.position()));
@@ -119,16 +129,12 @@ public class NVOpticalFlow {
 
     /** {@code VkResult vkCreateOpticalFlowSessionNV(VkDevice device, VkOpticalFlowSessionCreateInfoNV const * pCreateInfo, VkAllocationCallbacks const * pAllocator, VkOpticalFlowSessionNV * pSession)} */
     public static int nvkCreateOpticalFlowSessionNV(VkDevice device, long pCreateInfo, long pAllocator, long pSession) {
-        long __functionAddress = device.getCapabilities().vkCreateOpticalFlowSessionNV;
-        if (CHECKS) {
-            check(__functionAddress);
-        }
-        return callPPPPI(device.address(), pCreateInfo, pAllocator, pSession, __functionAddress);
+        var __functionAddress = device.capabilities().vkCreateOpticalFlowSessionNV;
+        return $.CreateOpticalFlowSessionNV(__functionAddress, device.address(), pCreateInfo, pAllocator, pSession);
     }
 
     /** {@code VkResult vkCreateOpticalFlowSessionNV(VkDevice device, VkOpticalFlowSessionCreateInfoNV const * pCreateInfo, VkAllocationCallbacks const * pAllocator, VkOpticalFlowSessionNV * pSession)} */
-    @NativeType("VkResult")
-    public static int vkCreateOpticalFlowSessionNV(VkDevice device, @NativeType("VkOpticalFlowSessionCreateInfoNV const *") VkOpticalFlowSessionCreateInfoNV pCreateInfo, @NativeType("VkAllocationCallbacks const *") @Nullable VkAllocationCallbacks pAllocator, @NativeType("VkOpticalFlowSessionNV *") LongBuffer pSession) {
+    public static @NativeType("VkResult") int vkCreateOpticalFlowSessionNV(VkDevice device, @NativeType("VkOpticalFlowSessionCreateInfoNV const *") VkOpticalFlowSessionCreateInfoNV pCreateInfo, @Nullable @NativeType("VkAllocationCallbacks const *") VkAllocationCallbacks pAllocator, @NativeType("VkOpticalFlowSessionNV *") LongBuffer pSession) {
         if (CHECKS) {
             check(pSession, 1);
         }
@@ -139,68 +145,37 @@ public class NVOpticalFlow {
 
     /** {@code void vkDestroyOpticalFlowSessionNV(VkDevice device, VkOpticalFlowSessionNV session, VkAllocationCallbacks const * pAllocator)} */
     public static void nvkDestroyOpticalFlowSessionNV(VkDevice device, long session, long pAllocator) {
-        long __functionAddress = device.getCapabilities().vkDestroyOpticalFlowSessionNV;
-        if (CHECKS) {
-            check(__functionAddress);
-        }
-        callPJPV(device.address(), session, pAllocator, __functionAddress);
+        var __functionAddress = device.capabilities().vkDestroyOpticalFlowSessionNV;
+        $.DestroyOpticalFlowSessionNV(__functionAddress, device.address(), session, pAllocator);
     }
 
     /** {@code void vkDestroyOpticalFlowSessionNV(VkDevice device, VkOpticalFlowSessionNV session, VkAllocationCallbacks const * pAllocator)} */
-    public static void vkDestroyOpticalFlowSessionNV(VkDevice device, @NativeType("VkOpticalFlowSessionNV") long session, @NativeType("VkAllocationCallbacks const *") @Nullable VkAllocationCallbacks pAllocator) {
+    public static void vkDestroyOpticalFlowSessionNV(VkDevice device, @NativeType("VkOpticalFlowSessionNV") long session, @Nullable @NativeType("VkAllocationCallbacks const *") VkAllocationCallbacks pAllocator) {
         nvkDestroyOpticalFlowSessionNV(device, session, memAddressSafe(pAllocator));
     }
 
     // --- [ vkBindOpticalFlowSessionImageNV ] ---
 
     /** {@code VkResult vkBindOpticalFlowSessionImageNV(VkDevice device, VkOpticalFlowSessionNV session, VkOpticalFlowSessionBindingPointNV bindingPoint, VkImageView view, VkImageLayout layout)} */
-    @NativeType("VkResult")
-    public static int vkBindOpticalFlowSessionImageNV(VkDevice device, @NativeType("VkOpticalFlowSessionNV") long session, @NativeType("VkOpticalFlowSessionBindingPointNV") int bindingPoint, @NativeType("VkImageView") long view, @NativeType("VkImageLayout") int layout) {
-        long __functionAddress = device.getCapabilities().vkBindOpticalFlowSessionImageNV;
-        if (CHECKS) {
-            check(__functionAddress);
-        }
-        return callPJJI(device.address(), session, bindingPoint, view, layout, __functionAddress);
+    public static @NativeType("VkResult") int vkBindOpticalFlowSessionImageNV(VkDevice device, @NativeType("VkOpticalFlowSessionNV") long session, @NativeType("VkOpticalFlowSessionBindingPointNV") int bindingPoint, @NativeType("VkImageView") long view, @NativeType("VkImageLayout") int layout) {
+        var __functionAddress = device.capabilities().vkBindOpticalFlowSessionImageNV;
+        return $.BindOpticalFlowSessionImageNV(__functionAddress, device.address(), session, bindingPoint, view, layout);
     }
 
     // --- [ vkCmdOpticalFlowExecuteNV ] ---
 
     /** {@code void vkCmdOpticalFlowExecuteNV(VkCommandBuffer commandBuffer, VkOpticalFlowSessionNV session, VkOpticalFlowExecuteInfoNV const * pExecuteInfo)} */
     public static void nvkCmdOpticalFlowExecuteNV(VkCommandBuffer commandBuffer, long session, long pExecuteInfo) {
-        long __functionAddress = commandBuffer.getCapabilities().vkCmdOpticalFlowExecuteNV;
+        var __functionAddress = commandBuffer.capabilities().vkCmdOpticalFlowExecuteNV;
         if (CHECKS) {
-            check(__functionAddress);
             VkOpticalFlowExecuteInfoNV.validate(pExecuteInfo);
         }
-        callPJPV(commandBuffer.address(), session, pExecuteInfo, __functionAddress);
+        $.CmdOpticalFlowExecuteNV(__functionAddress, commandBuffer.address(), session, pExecuteInfo);
     }
 
     /** {@code void vkCmdOpticalFlowExecuteNV(VkCommandBuffer commandBuffer, VkOpticalFlowSessionNV session, VkOpticalFlowExecuteInfoNV const * pExecuteInfo)} */
     public static void vkCmdOpticalFlowExecuteNV(VkCommandBuffer commandBuffer, @NativeType("VkOpticalFlowSessionNV") long session, @NativeType("VkOpticalFlowExecuteInfoNV const *") VkOpticalFlowExecuteInfoNV pExecuteInfo) {
         nvkCmdOpticalFlowExecuteNV(commandBuffer, session, pExecuteInfo.address());
-    }
-
-    /** {@code VkResult vkGetPhysicalDeviceOpticalFlowImageFormatsNV(VkPhysicalDevice physicalDevice, VkOpticalFlowImageFormatInfoNV const * pOpticalFlowImageFormatInfo, uint32_t * pFormatCount, VkOpticalFlowImageFormatPropertiesNV * pImageFormatProperties)} */
-    @NativeType("VkResult")
-    public static int vkGetPhysicalDeviceOpticalFlowImageFormatsNV(VkPhysicalDevice physicalDevice, @NativeType("VkOpticalFlowImageFormatInfoNV const *") VkOpticalFlowImageFormatInfoNV pOpticalFlowImageFormatInfo, @NativeType("uint32_t *") int[] pFormatCount, @NativeType("VkOpticalFlowImageFormatPropertiesNV *") VkOpticalFlowImageFormatPropertiesNV.@Nullable Buffer pImageFormatProperties) {
-        long __functionAddress = physicalDevice.getCapabilities().vkGetPhysicalDeviceOpticalFlowImageFormatsNV;
-        if (CHECKS) {
-            check(__functionAddress);
-            check(pFormatCount, 1);
-            checkSafe(pImageFormatProperties, pFormatCount[0]);
-        }
-        return callPPPPI(physicalDevice.address(), pOpticalFlowImageFormatInfo.address(), pFormatCount, memAddressSafe(pImageFormatProperties), __functionAddress);
-    }
-
-    /** {@code VkResult vkCreateOpticalFlowSessionNV(VkDevice device, VkOpticalFlowSessionCreateInfoNV const * pCreateInfo, VkAllocationCallbacks const * pAllocator, VkOpticalFlowSessionNV * pSession)} */
-    @NativeType("VkResult")
-    public static int vkCreateOpticalFlowSessionNV(VkDevice device, @NativeType("VkOpticalFlowSessionCreateInfoNV const *") VkOpticalFlowSessionCreateInfoNV pCreateInfo, @NativeType("VkAllocationCallbacks const *") @Nullable VkAllocationCallbacks pAllocator, @NativeType("VkOpticalFlowSessionNV *") long[] pSession) {
-        long __functionAddress = device.getCapabilities().vkCreateOpticalFlowSessionNV;
-        if (CHECKS) {
-            check(__functionAddress);
-            check(pSession, 1);
-        }
-        return callPPPPI(device.address(), pCreateInfo.address(), memAddressSafe(pAllocator), pSession, __functionAddress);
     }
 
 }

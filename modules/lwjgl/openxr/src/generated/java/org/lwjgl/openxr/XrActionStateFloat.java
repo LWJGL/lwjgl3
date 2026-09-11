@@ -13,7 +13,6 @@ import org.lwjgl.*;
 import org.lwjgl.system.*;
 
 import static org.lwjgl.system.MemoryUtil.*;
-import static org.lwjgl.system.MemoryStack.*;
 
 /**
  * <pre>{@code
@@ -44,7 +43,7 @@ public class XrActionStateFloat extends Struct<XrActionStateFloat> implements Na
         ISACTIVE;
 
     static {
-        Layout layout = __struct(
+        var layout = __struct(
             __member(4),
             __member(POINTER_SIZE),
             __member(4),
@@ -80,29 +79,25 @@ public class XrActionStateFloat extends Struct<XrActionStateFloat> implements Na
      * <p>The created instance holds a strong reference to the container object.</p>
      */
     public XrActionStateFloat(ByteBuffer container) {
-        super(memAddress(container), __checkContainer(container, SIZEOF));
+        __checkContainer(container, SIZEOF);
+        super(memAddress(container), container);
     }
 
     @Override
     public int sizeof() { return SIZEOF; }
 
     /** @return the value of the {@code type} field. */
-    @NativeType("XrStructureType")
-    public int type() { return ntype(address()); }
+    public @NativeType("XrStructureType") int type() { return ntype(address()); }
     /** @return the value of the {@code next} field. */
-    @NativeType("void *")
-    public long next() { return nnext(address()); }
+    public @NativeType("void *") long next() { return nnext(address()); }
     /** @return the value of the {@code currentState} field. */
     public float currentState() { return ncurrentState(address()); }
     /** @return the value of the {@code changedSinceLastSync} field. */
-    @NativeType("XrBool32")
-    public boolean changedSinceLastSync() { return nchangedSinceLastSync(address()) != 0; }
+    public @NativeType("XrBool32") boolean changedSinceLastSync() { return nchangedSinceLastSync(address()) != 0; }
     /** @return the value of the {@code lastChangeTime} field. */
-    @NativeType("XrTime")
-    public long lastChangeTime() { return nlastChangeTime(address()); }
+    public @NativeType("XrTime") long lastChangeTime() { return nlastChangeTime(address()); }
     /** @return the value of the {@code isActive} field. */
-    @NativeType("XrBool32")
-    public boolean isActive() { return nisActive(address()) != 0; }
+    public @NativeType("XrBool32") boolean isActive() { return nisActive(address()) != 0; }
 
     /** Sets the specified value to the {@code type} field. */
     public XrActionStateFloat type(@NativeType("XrStructureType") int value) { ntype(address(), value); return this; }
@@ -134,7 +129,6 @@ public class XrActionStateFloat extends Struct<XrActionStateFloat> implements Na
         changedSinceLastSync(changedSinceLastSync);
         lastChangeTime(lastChangeTime);
         isActive(isActive);
-
         return this;
     }
 
@@ -164,7 +158,7 @@ public class XrActionStateFloat extends Struct<XrActionStateFloat> implements Na
 
     /** Returns a new {@code XrActionStateFloat} instance allocated with {@link BufferUtils}. */
     public static XrActionStateFloat create() {
-        ByteBuffer container = BufferUtils.createByteBuffer(SIZEOF);
+        var container = BufferUtils.createByteBuffer(SIZEOF);
         return new XrActionStateFloat(memAddress(container), container);
     }
 
@@ -202,7 +196,7 @@ public class XrActionStateFloat extends Struct<XrActionStateFloat> implements Na
      * @param capacity the buffer capacity
      */
     public static XrActionStateFloat.Buffer create(int capacity) {
-        ByteBuffer container = __create(capacity, SIZEOF);
+        var container = __create(capacity, SIZEOF);
         return new Buffer(memAddress(container), container, -1, 0, capacity, capacity);
     }
 
@@ -261,17 +255,17 @@ public class XrActionStateFloat extends Struct<XrActionStateFloat> implements Na
 
     // -----------------------------------
 
-    /** Unsafe version of {@link #type}. */
+    /** Unsafe version of {@link #type() type}. */
     public static int ntype(long struct) { return memGetInt(struct + XrActionStateFloat.TYPE); }
-    /** Unsafe version of {@link #next}. */
+    /** Unsafe version of {@link #next() next}. */
     public static long nnext(long struct) { return memGetAddress(struct + XrActionStateFloat.NEXT); }
-    /** Unsafe version of {@link #currentState}. */
+    /** Unsafe version of {@link #currentState() currentState}. */
     public static float ncurrentState(long struct) { return memGetFloat(struct + XrActionStateFloat.CURRENTSTATE); }
-    /** Unsafe version of {@link #changedSinceLastSync}. */
+    /** Unsafe version of {@link #changedSinceLastSync() changedSinceLastSync}. */
     public static int nchangedSinceLastSync(long struct) { return memGetInt(struct + XrActionStateFloat.CHANGEDSINCELASTSYNC); }
-    /** Unsafe version of {@link #lastChangeTime}. */
+    /** Unsafe version of {@link #lastChangeTime() lastChangeTime}. */
     public static long nlastChangeTime(long struct) { return memGetLong(struct + XrActionStateFloat.LASTCHANGETIME); }
-    /** Unsafe version of {@link #isActive}. */
+    /** Unsafe version of {@link #isActive() isActive}. */
     public static int nisActive(long struct) { return memGetInt(struct + XrActionStateFloat.ISACTIVE); }
 
     /** Unsafe version of {@link #type(int) type}. */
@@ -331,22 +325,17 @@ public class XrActionStateFloat extends Struct<XrActionStateFloat> implements Na
         }
 
         /** @return the value of the {@code type} field. */
-        @NativeType("XrStructureType")
-        public int type() { return XrActionStateFloat.ntype(address()); }
+        public @NativeType("XrStructureType") int type() { return XrActionStateFloat.ntype(address()); }
         /** @return the value of the {@code next} field. */
-        @NativeType("void *")
-        public long next() { return XrActionStateFloat.nnext(address()); }
+        public @NativeType("void *") long next() { return XrActionStateFloat.nnext(address()); }
         /** @return the value of the {@code currentState} field. */
         public float currentState() { return XrActionStateFloat.ncurrentState(address()); }
         /** @return the value of the {@code changedSinceLastSync} field. */
-        @NativeType("XrBool32")
-        public boolean changedSinceLastSync() { return XrActionStateFloat.nchangedSinceLastSync(address()) != 0; }
+        public @NativeType("XrBool32") boolean changedSinceLastSync() { return XrActionStateFloat.nchangedSinceLastSync(address()) != 0; }
         /** @return the value of the {@code lastChangeTime} field. */
-        @NativeType("XrTime")
-        public long lastChangeTime() { return XrActionStateFloat.nlastChangeTime(address()); }
+        public @NativeType("XrTime") long lastChangeTime() { return XrActionStateFloat.nlastChangeTime(address()); }
         /** @return the value of the {@code isActive} field. */
-        @NativeType("XrBool32")
-        public boolean isActive() { return XrActionStateFloat.nisActive(address()) != 0; }
+        public @NativeType("XrBool32") boolean isActive() { return XrActionStateFloat.nisActive(address()) != 0; }
 
         /** Sets the specified value to the {@code type} field. */
         public XrActionStateFloat.Buffer type(@NativeType("XrStructureType") int value) { XrActionStateFloat.ntype(address(), value); return this; }

@@ -13,7 +13,6 @@ import org.lwjgl.*;
 import org.lwjgl.system.*;
 
 import static org.lwjgl.system.MemoryUtil.*;
-import static org.lwjgl.system.MemoryStack.*;
 
 /**
  * <pre>{@code
@@ -43,7 +42,7 @@ public class SpvcMslShaderInterfaceVar2 extends Struct<SpvcMslShaderInterfaceVar
         RATE;
 
     static {
-        Layout layout = __struct(
+        var layout = __struct(
             __member(4),
             __member(4),
             __member(4),
@@ -77,27 +76,23 @@ public class SpvcMslShaderInterfaceVar2 extends Struct<SpvcMslShaderInterfaceVar
      * <p>The created instance holds a strong reference to the container object.</p>
      */
     public SpvcMslShaderInterfaceVar2(ByteBuffer container) {
-        super(memAddress(container), __checkContainer(container, SIZEOF));
+        __checkContainer(container, SIZEOF);
+        super(memAddress(container), container);
     }
 
     @Override
     public int sizeof() { return SIZEOF; }
 
     /** @return the value of the {@code location} field. */
-    @NativeType("unsigned")
-    public int location() { return nlocation(address()); }
+    public @NativeType("unsigned") int location() { return nlocation(address()); }
     /** @return the value of the {@code format} field. */
-    @NativeType("spvc_msl_shader_variable_format")
-    public int format() { return nformat(address()); }
+    public @NativeType("spvc_msl_shader_variable_format") int format() { return nformat(address()); }
     /** @return the value of the {@code builtin} field. */
-    @NativeType("SpvBuiltIn")
-    public int builtin() { return nbuiltin(address()); }
+    public @NativeType("SpvBuiltIn") int builtin() { return nbuiltin(address()); }
     /** @return the value of the {@code vecsize} field. */
-    @NativeType("unsigned")
-    public int vecsize() { return nvecsize(address()); }
+    public @NativeType("unsigned") int vecsize() { return nvecsize(address()); }
     /** @return the value of the {@code rate} field. */
-    @NativeType("spvc_msl_shader_variable_rate")
-    public int rate() { return nrate(address()); }
+    public @NativeType("spvc_msl_shader_variable_rate") int rate() { return nrate(address()); }
 
     /** Sets the specified value to the {@code location} field. */
     public SpvcMslShaderInterfaceVar2 location(@NativeType("unsigned") int value) { nlocation(address(), value); return this; }
@@ -123,7 +118,6 @@ public class SpvcMslShaderInterfaceVar2 extends Struct<SpvcMslShaderInterfaceVar
         builtin(builtin);
         vecsize(vecsize);
         rate(rate);
-
         return this;
     }
 
@@ -153,7 +147,7 @@ public class SpvcMslShaderInterfaceVar2 extends Struct<SpvcMslShaderInterfaceVar
 
     /** Returns a new {@code SpvcMslShaderInterfaceVar2} instance allocated with {@link BufferUtils}. */
     public static SpvcMslShaderInterfaceVar2 create() {
-        ByteBuffer container = BufferUtils.createByteBuffer(SIZEOF);
+        var container = BufferUtils.createByteBuffer(SIZEOF);
         return new SpvcMslShaderInterfaceVar2(memAddress(container), container);
     }
 
@@ -191,7 +185,7 @@ public class SpvcMslShaderInterfaceVar2 extends Struct<SpvcMslShaderInterfaceVar
      * @param capacity the buffer capacity
      */
     public static SpvcMslShaderInterfaceVar2.Buffer create(int capacity) {
-        ByteBuffer container = __create(capacity, SIZEOF);
+        var container = __create(capacity, SIZEOF);
         return new Buffer(memAddress(container), container, -1, 0, capacity, capacity);
     }
 
@@ -250,15 +244,15 @@ public class SpvcMslShaderInterfaceVar2 extends Struct<SpvcMslShaderInterfaceVar
 
     // -----------------------------------
 
-    /** Unsafe version of {@link #location}. */
+    /** Unsafe version of {@link #location() location}. */
     public static int nlocation(long struct) { return memGetInt(struct + SpvcMslShaderInterfaceVar2.LOCATION); }
-    /** Unsafe version of {@link #format}. */
+    /** Unsafe version of {@link #format() format}. */
     public static int nformat(long struct) { return memGetInt(struct + SpvcMslShaderInterfaceVar2.FORMAT); }
-    /** Unsafe version of {@link #builtin}. */
+    /** Unsafe version of {@link #builtin() builtin}. */
     public static int nbuiltin(long struct) { return memGetInt(struct + SpvcMslShaderInterfaceVar2.BUILTIN); }
-    /** Unsafe version of {@link #vecsize}. */
+    /** Unsafe version of {@link #vecsize() vecsize}. */
     public static int nvecsize(long struct) { return memGetInt(struct + SpvcMslShaderInterfaceVar2.VECSIZE); }
-    /** Unsafe version of {@link #rate}. */
+    /** Unsafe version of {@link #rate() rate}. */
     public static int nrate(long struct) { return memGetInt(struct + SpvcMslShaderInterfaceVar2.RATE); }
 
     /** Unsafe version of {@link #location(int) location}. */
@@ -316,20 +310,15 @@ public class SpvcMslShaderInterfaceVar2 extends Struct<SpvcMslShaderInterfaceVar
         }
 
         /** @return the value of the {@code location} field. */
-        @NativeType("unsigned")
-        public int location() { return SpvcMslShaderInterfaceVar2.nlocation(address()); }
+        public @NativeType("unsigned") int location() { return SpvcMslShaderInterfaceVar2.nlocation(address()); }
         /** @return the value of the {@code format} field. */
-        @NativeType("spvc_msl_shader_variable_format")
-        public int format() { return SpvcMslShaderInterfaceVar2.nformat(address()); }
+        public @NativeType("spvc_msl_shader_variable_format") int format() { return SpvcMslShaderInterfaceVar2.nformat(address()); }
         /** @return the value of the {@code builtin} field. */
-        @NativeType("SpvBuiltIn")
-        public int builtin() { return SpvcMslShaderInterfaceVar2.nbuiltin(address()); }
+        public @NativeType("SpvBuiltIn") int builtin() { return SpvcMslShaderInterfaceVar2.nbuiltin(address()); }
         /** @return the value of the {@code vecsize} field. */
-        @NativeType("unsigned")
-        public int vecsize() { return SpvcMslShaderInterfaceVar2.nvecsize(address()); }
+        public @NativeType("unsigned") int vecsize() { return SpvcMslShaderInterfaceVar2.nvecsize(address()); }
         /** @return the value of the {@code rate} field. */
-        @NativeType("spvc_msl_shader_variable_rate")
-        public int rate() { return SpvcMslShaderInterfaceVar2.nrate(address()); }
+        public @NativeType("spvc_msl_shader_variable_rate") int rate() { return SpvcMslShaderInterfaceVar2.nrate(address()); }
 
         /** Sets the specified value to the {@code location} field. */
         public SpvcMslShaderInterfaceVar2.Buffer location(@NativeType("unsigned") int value) { SpvcMslShaderInterfaceVar2.nlocation(address(), value); return this; }

@@ -14,7 +14,6 @@ import org.lwjgl.system.*;
 
 import static org.lwjgl.system.Checks.*;
 import static org.lwjgl.system.MemoryUtil.*;
-import static org.lwjgl.system.MemoryStack.*;
 
 /**
  * <pre>{@code
@@ -37,7 +36,7 @@ public class FMOD_DSP_PARAMETER_DYNAMIC_RESPONSE extends Struct<FMOD_DSP_PARAMET
         RMS;
 
     static {
-        Layout layout = __struct(
+        var layout = __struct(
             __member(4),
             __array(4, 32)
         );
@@ -65,7 +64,8 @@ public class FMOD_DSP_PARAMETER_DYNAMIC_RESPONSE extends Struct<FMOD_DSP_PARAMET
      * <p>The created instance holds a strong reference to the container object.</p>
      */
     public FMOD_DSP_PARAMETER_DYNAMIC_RESPONSE(ByteBuffer container) {
-        super(memAddress(container), __checkContainer(container, SIZEOF));
+        __checkContainer(container, SIZEOF);
+        super(memAddress(container), container);
     }
 
     @Override
@@ -74,8 +74,7 @@ public class FMOD_DSP_PARAMETER_DYNAMIC_RESPONSE extends Struct<FMOD_DSP_PARAMET
     /** @return the value of the {@code numchannels} field. */
     public int numchannels() { return nnumchannels(address()); }
     /** @return a {@link FloatBuffer} view of the {@code rms} field. */
-    @NativeType("float[32]")
-    public FloatBuffer rms() { return nrms(address()); }
+    public @NativeType("float[32]") FloatBuffer rms() { return nrms(address()); }
     /** @return the value at the specified index of the {@code rms} field. */
     public float rms(int index) { return nrms(address(), index); }
 
@@ -93,7 +92,6 @@ public class FMOD_DSP_PARAMETER_DYNAMIC_RESPONSE extends Struct<FMOD_DSP_PARAMET
     ) {
         numchannels(numchannels);
         rms(rms);
-
         return this;
     }
 
@@ -123,7 +121,7 @@ public class FMOD_DSP_PARAMETER_DYNAMIC_RESPONSE extends Struct<FMOD_DSP_PARAMET
 
     /** Returns a new {@code FMOD_DSP_PARAMETER_DYNAMIC_RESPONSE} instance allocated with {@link BufferUtils}. */
     public static FMOD_DSP_PARAMETER_DYNAMIC_RESPONSE create() {
-        ByteBuffer container = BufferUtils.createByteBuffer(SIZEOF);
+        var container = BufferUtils.createByteBuffer(SIZEOF);
         return new FMOD_DSP_PARAMETER_DYNAMIC_RESPONSE(memAddress(container), container);
     }
 
@@ -161,7 +159,7 @@ public class FMOD_DSP_PARAMETER_DYNAMIC_RESPONSE extends Struct<FMOD_DSP_PARAMET
      * @param capacity the buffer capacity
      */
     public static FMOD_DSP_PARAMETER_DYNAMIC_RESPONSE.Buffer create(int capacity) {
-        ByteBuffer container = __create(capacity, SIZEOF);
+        var container = __create(capacity, SIZEOF);
         return new Buffer(memAddress(container), container, -1, 0, capacity, capacity);
     }
 
@@ -220,26 +218,24 @@ public class FMOD_DSP_PARAMETER_DYNAMIC_RESPONSE extends Struct<FMOD_DSP_PARAMET
 
     // -----------------------------------
 
-    /** Unsafe version of {@link #numchannels}. */
+    /** Unsafe version of {@link #numchannels() numchannels}. */
     public static int nnumchannels(long struct) { return memGetInt(struct + FMOD_DSP_PARAMETER_DYNAMIC_RESPONSE.NUMCHANNELS); }
-    /** Unsafe version of {@link #rms}. */
+    /** Unsafe version of {@link #rms() rms}. */
     public static FloatBuffer nrms(long struct) { return memFloatBuffer(struct + FMOD_DSP_PARAMETER_DYNAMIC_RESPONSE.RMS, 32); }
     /** Unsafe version of {@link #rms(int) rms}. */
-    public static float nrms(long struct, int index) {
-        return memGetFloat(struct + FMOD_DSP_PARAMETER_DYNAMIC_RESPONSE.RMS + check(index, 32) * 4);
-    }
+    public static float nrms(long struct, int index) { return memGetFloat(struct + FMOD_DSP_PARAMETER_DYNAMIC_RESPONSE.RMS + check(index, 32) * 4); }
 
     /** Unsafe version of {@link #numchannels(int) numchannels}. */
     public static void nnumchannels(long struct, int value) { memPutInt(struct + FMOD_DSP_PARAMETER_DYNAMIC_RESPONSE.NUMCHANNELS, value); }
     /** Unsafe version of {@link #rms(FloatBuffer) rms}. */
     public static void nrms(long struct, FloatBuffer value) {
-        if (CHECKS) { checkGT(value, 32); }
+        if (CHECKS) {
+            checkGT(value, 32);
+        }
         memCopy(memAddress(value), struct + FMOD_DSP_PARAMETER_DYNAMIC_RESPONSE.RMS, value.remaining() * 4);
     }
     /** Unsafe version of {@link #rms(int, float) rms}. */
-    public static void nrms(long struct, int index, float value) {
-        memPutFloat(struct + FMOD_DSP_PARAMETER_DYNAMIC_RESPONSE.RMS + check(index, 32) * 4, value);
-    }
+    public static void nrms(long struct, int index, float value) { memPutFloat(struct + FMOD_DSP_PARAMETER_DYNAMIC_RESPONSE.RMS + check(index, 32) * 4, value); }
 
     // -----------------------------------
 
@@ -287,8 +283,7 @@ public class FMOD_DSP_PARAMETER_DYNAMIC_RESPONSE extends Struct<FMOD_DSP_PARAMET
         /** @return the value of the {@code numchannels} field. */
         public int numchannels() { return FMOD_DSP_PARAMETER_DYNAMIC_RESPONSE.nnumchannels(address()); }
         /** @return a {@link FloatBuffer} view of the {@code rms} field. */
-        @NativeType("float[32]")
-        public FloatBuffer rms() { return FMOD_DSP_PARAMETER_DYNAMIC_RESPONSE.nrms(address()); }
+        public @NativeType("float[32]") FloatBuffer rms() { return FMOD_DSP_PARAMETER_DYNAMIC_RESPONSE.nrms(address()); }
         /** @return the value at the specified index of the {@code rms} field. */
         public float rms(int index) { return FMOD_DSP_PARAMETER_DYNAMIC_RESPONSE.nrms(address(), index); }
 

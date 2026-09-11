@@ -13,7 +13,6 @@ import org.lwjgl.*;
 import org.lwjgl.system.*;
 
 import static org.lwjgl.system.MemoryUtil.*;
-import static org.lwjgl.system.MemoryStack.*;
 
 /**
  * <pre><code>
@@ -42,7 +41,7 @@ public class XrSpatialContainerCreateInfoEXT extends Struct<XrSpatialContainerCr
     static {
         XrExtent3Df.createSafe(NULL);
 
-        Layout layout = __struct(
+        var layout = __struct(
             __member(4),
             __member(POINTER_SIZE),
             __member(4),
@@ -74,21 +73,19 @@ public class XrSpatialContainerCreateInfoEXT extends Struct<XrSpatialContainerCr
      * <p>The created instance holds a strong reference to the container object.</p>
      */
     public XrSpatialContainerCreateInfoEXT(ByteBuffer container) {
-        super(memAddress(container), __checkContainer(container, SIZEOF));
+        __checkContainer(container, SIZEOF);
+        super(memAddress(container), container);
     }
 
     @Override
     public int sizeof() { return SIZEOF; }
 
     /** @return the value of the {@code type} field. */
-    @NativeType("XrStructureType")
-    public int type() { return ntype(address()); }
+    public @NativeType("XrStructureType") int type() { return ntype(address()); }
     /** @return the value of the {@code next} field. */
-    @NativeType("void const *")
-    public long next() { return nnext(address()); }
+    public @NativeType("void const *") long next() { return nnext(address()); }
     /** @return the value of the {@code graphicsPresentation} field. */
-    @NativeType("XrSpatialContainerGraphicsPresentationEXT")
-    public int graphicsPresentation() { return ngraphicsPresentation(address()); }
+    public @NativeType("XrSpatialContainerGraphicsPresentationEXT") int graphicsPresentation() { return ngraphicsPresentation(address()); }
     /** @return a {@link XrExtent3Df} view of the {@code suggestedBounds} field. */
     public XrExtent3Df suggestedBounds() { return nsuggestedBounds(address()); }
 
@@ -116,7 +113,6 @@ public class XrSpatialContainerCreateInfoEXT extends Struct<XrSpatialContainerCr
         next(next);
         graphicsPresentation(graphicsPresentation);
         suggestedBounds(suggestedBounds);
-
         return this;
     }
 
@@ -146,7 +142,7 @@ public class XrSpatialContainerCreateInfoEXT extends Struct<XrSpatialContainerCr
 
     /** Returns a new {@code XrSpatialContainerCreateInfoEXT} instance allocated with {@link BufferUtils}. */
     public static XrSpatialContainerCreateInfoEXT create() {
-        ByteBuffer container = BufferUtils.createByteBuffer(SIZEOF);
+        var container = BufferUtils.createByteBuffer(SIZEOF);
         return new XrSpatialContainerCreateInfoEXT(memAddress(container), container);
     }
 
@@ -184,7 +180,7 @@ public class XrSpatialContainerCreateInfoEXT extends Struct<XrSpatialContainerCr
      * @param capacity the buffer capacity
      */
     public static XrSpatialContainerCreateInfoEXT.Buffer create(int capacity) {
-        ByteBuffer container = __create(capacity, SIZEOF);
+        var container = __create(capacity, SIZEOF);
         return new Buffer(memAddress(container), container, -1, 0, capacity, capacity);
     }
 
@@ -243,13 +239,13 @@ public class XrSpatialContainerCreateInfoEXT extends Struct<XrSpatialContainerCr
 
     // -----------------------------------
 
-    /** Unsafe version of {@link #type}. */
+    /** Unsafe version of {@link #type() type}. */
     public static int ntype(long struct) { return memGetInt(struct + XrSpatialContainerCreateInfoEXT.TYPE); }
-    /** Unsafe version of {@link #next}. */
+    /** Unsafe version of {@link #next() next}. */
     public static long nnext(long struct) { return memGetAddress(struct + XrSpatialContainerCreateInfoEXT.NEXT); }
-    /** Unsafe version of {@link #graphicsPresentation}. */
+    /** Unsafe version of {@link #graphicsPresentation() graphicsPresentation}. */
     public static int ngraphicsPresentation(long struct) { return memGetInt(struct + XrSpatialContainerCreateInfoEXT.GRAPHICSPRESENTATION); }
-    /** Unsafe version of {@link #suggestedBounds}. */
+    /** Unsafe version of {@link #suggestedBounds() suggestedBounds}. */
     public static XrExtent3Df nsuggestedBounds(long struct) { return XrExtent3Df.create(struct + XrSpatialContainerCreateInfoEXT.SUGGESTEDBOUNDS); }
 
     /** Unsafe version of {@link #type(int) type}. */
@@ -305,14 +301,11 @@ public class XrSpatialContainerCreateInfoEXT extends Struct<XrSpatialContainerCr
         }
 
         /** @return the value of the {@code type} field. */
-        @NativeType("XrStructureType")
-        public int type() { return XrSpatialContainerCreateInfoEXT.ntype(address()); }
+        public @NativeType("XrStructureType") int type() { return XrSpatialContainerCreateInfoEXT.ntype(address()); }
         /** @return the value of the {@code next} field. */
-        @NativeType("void const *")
-        public long next() { return XrSpatialContainerCreateInfoEXT.nnext(address()); }
+        public @NativeType("void const *") long next() { return XrSpatialContainerCreateInfoEXT.nnext(address()); }
         /** @return the value of the {@code graphicsPresentation} field. */
-        @NativeType("XrSpatialContainerGraphicsPresentationEXT")
-        public int graphicsPresentation() { return XrSpatialContainerCreateInfoEXT.ngraphicsPresentation(address()); }
+        public @NativeType("XrSpatialContainerGraphicsPresentationEXT") int graphicsPresentation() { return XrSpatialContainerCreateInfoEXT.ngraphicsPresentation(address()); }
         /** @return a {@link XrExtent3Df} view of the {@code suggestedBounds} field. */
         public XrExtent3Df suggestedBounds() { return XrSpatialContainerCreateInfoEXT.nsuggestedBounds(address()); }
 

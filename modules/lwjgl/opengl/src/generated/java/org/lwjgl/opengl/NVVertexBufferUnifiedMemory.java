@@ -10,7 +10,6 @@ import java.nio.*;
 import org.lwjgl.system.*;
 
 import static org.lwjgl.system.Checks.*;
-import static org.lwjgl.system.JNI.*;
 import static org.lwjgl.system.MemoryStack.*;
 import static org.lwjgl.system.MemoryUtil.*;
 
@@ -123,26 +122,16 @@ public class NVVertexBufferUnifiedMemory {
     }
 
     /** {@code void glGetIntegerui64i_vNV(GLenum value, GLuint index, GLuint64EXT * result)} */
-    @NativeType("void")
-    public static long glGetIntegerui64iNV(@NativeType("GLenum") int value, @NativeType("GLuint") int index) {
-        MemoryStack stack = stackGet(); int stackPointer = stack.getPointer();
+    public static @NativeType("void") long glGetIntegerui64iNV(@NativeType("GLenum") int value, @NativeType("GLuint") int index) {
+        var stack = stackGet();
+        var stackPointer = stack.getPointer();
         try {
-            LongBuffer result = stack.callocLong(1);
+            var result = stack.callocLong(1);
             nglGetIntegerui64i_vNV(value, index, memAddress(result));
             return result.get(0);
         } finally {
             stack.setPointer(stackPointer);
         }
-    }
-
-    /** {@code void glGetIntegerui64i_vNV(GLenum value, GLuint index, GLuint64EXT * result)} */
-    public static void glGetIntegerui64i_vNV(@NativeType("GLenum") int value, @NativeType("GLuint") int index, @NativeType("GLuint64EXT *") long[] result) {
-        long __functionAddress = GL.getICD().glGetIntegerui64i_vNV;
-        if (CHECKS) {
-            check(__functionAddress);
-            check(result, 1);
-        }
-        callPV(value, index, result, __functionAddress);
     }
 
 }

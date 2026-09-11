@@ -11,12 +11,10 @@ import java.nio.*;
 
 import org.lwjgl.*;
 import org.lwjgl.system.*;
+import org.lwjgl.vulkan.*;
 
 import static org.lwjgl.system.Checks.*;
 import static org.lwjgl.system.MemoryUtil.*;
-import static org.lwjgl.system.MemoryStack.*;
-
-import org.lwjgl.vulkan.*;
 
 /**
  * <pre>{@code
@@ -95,7 +93,7 @@ public class ktxVulkanFunctions extends Struct<ktxVulkanFunctions> implements Na
         VKWAITFORFENCES;
 
     static {
-        Layout layout = __struct(
+        var layout = __struct(
             __member(POINTER_SIZE),
             __member(POINTER_SIZE),
             __member(POINTER_SIZE),
@@ -179,102 +177,73 @@ public class ktxVulkanFunctions extends Struct<ktxVulkanFunctions> implements Na
      * <p>The created instance holds a strong reference to the container object.</p>
      */
     public ktxVulkanFunctions(ByteBuffer container) {
-        super(memAddress(container), __checkContainer(container, SIZEOF));
+        __checkContainer(container, SIZEOF);
+        super(memAddress(container), container);
     }
 
     @Override
     public int sizeof() { return SIZEOF; }
 
     /** @return the value of the {@code vkGetInstanceProcAddr} field. */
-    @NativeType("PFN_vkGetInstanceProcAddr")
-    public long vkGetInstanceProcAddr() { return nvkGetInstanceProcAddr(address()); }
+    public @NativeType("PFN_vkGetInstanceProcAddr") long vkGetInstanceProcAddr() { return nvkGetInstanceProcAddr(address()); }
     /** @return the value of the {@code vkGetDeviceProcAddr} field. */
-    @NativeType("PFN_vkGetDeviceProcAddr")
-    public long vkGetDeviceProcAddr() { return nvkGetDeviceProcAddr(address()); }
+    public @NativeType("PFN_vkGetDeviceProcAddr") long vkGetDeviceProcAddr() { return nvkGetDeviceProcAddr(address()); }
     /** @return the value of the {@code vkAllocateCommandBuffers} field. */
-    @NativeType("PFN_vkAllocateCommandBuffers")
-    public long vkAllocateCommandBuffers() { return nvkAllocateCommandBuffers(address()); }
+    public @NativeType("PFN_vkAllocateCommandBuffers") long vkAllocateCommandBuffers() { return nvkAllocateCommandBuffers(address()); }
     /** @return the value of the {@code vkAllocateMemory} field. */
-    @NativeType("PFN_vkAllocateMemory")
-    public long vkAllocateMemory() { return nvkAllocateMemory(address()); }
+    public @NativeType("PFN_vkAllocateMemory") long vkAllocateMemory() { return nvkAllocateMemory(address()); }
     /** @return the value of the {@code vkBeginCommandBuffer} field. */
-    @NativeType("PFN_vkBeginCommandBuffer")
-    public long vkBeginCommandBuffer() { return nvkBeginCommandBuffer(address()); }
+    public @NativeType("PFN_vkBeginCommandBuffer") long vkBeginCommandBuffer() { return nvkBeginCommandBuffer(address()); }
     /** @return the value of the {@code vkBindBufferMemory} field. */
-    @NativeType("PFN_vkBindBufferMemory")
-    public long vkBindBufferMemory() { return nvkBindBufferMemory(address()); }
+    public @NativeType("PFN_vkBindBufferMemory") long vkBindBufferMemory() { return nvkBindBufferMemory(address()); }
     /** @return the value of the {@code vkBindImageMemory} field. */
-    @NativeType("PFN_vkBindImageMemory")
-    public long vkBindImageMemory() { return nvkBindImageMemory(address()); }
+    public @NativeType("PFN_vkBindImageMemory") long vkBindImageMemory() { return nvkBindImageMemory(address()); }
     /** @return the value of the {@code vkCmdBlitImage} field. */
-    @NativeType("PFN_vkCmdBlitImage")
-    public long vkCmdBlitImage() { return nvkCmdBlitImage(address()); }
+    public @NativeType("PFN_vkCmdBlitImage") long vkCmdBlitImage() { return nvkCmdBlitImage(address()); }
     /** @return the value of the {@code vkCmdCopyBufferToImage} field. */
-    @NativeType("PFN_vkCmdCopyBufferToImage")
-    public long vkCmdCopyBufferToImage() { return nvkCmdCopyBufferToImage(address()); }
+    public @NativeType("PFN_vkCmdCopyBufferToImage") long vkCmdCopyBufferToImage() { return nvkCmdCopyBufferToImage(address()); }
     /** @return the value of the {@code vkCmdPipelineBarrier} field. */
-    @NativeType("PFN_vkCmdPipelineBarrier")
-    public long vkCmdPipelineBarrier() { return nvkCmdPipelineBarrier(address()); }
+    public @NativeType("PFN_vkCmdPipelineBarrier") long vkCmdPipelineBarrier() { return nvkCmdPipelineBarrier(address()); }
     /** @return the value of the {@code vkCreateImage} field. */
-    @NativeType("PFN_vkCreateImage")
-    public long vkCreateImage() { return nvkCreateImage(address()); }
+    public @NativeType("PFN_vkCreateImage") long vkCreateImage() { return nvkCreateImage(address()); }
     /** @return the value of the {@code vkDestroyImage} field. */
-    @NativeType("PFN_vkDestroyImage")
-    public long vkDestroyImage() { return nvkDestroyImage(address()); }
+    public @NativeType("PFN_vkDestroyImage") long vkDestroyImage() { return nvkDestroyImage(address()); }
     /** @return the value of the {@code vkCreateBuffer} field. */
-    @NativeType("PFN_vkCreateBuffer")
-    public long vkCreateBuffer() { return nvkCreateBuffer(address()); }
+    public @NativeType("PFN_vkCreateBuffer") long vkCreateBuffer() { return nvkCreateBuffer(address()); }
     /** @return the value of the {@code vkDestroyBuffer} field. */
-    @NativeType("PFN_vkDestroyBuffer")
-    public long vkDestroyBuffer() { return nvkDestroyBuffer(address()); }
+    public @NativeType("PFN_vkDestroyBuffer") long vkDestroyBuffer() { return nvkDestroyBuffer(address()); }
     /** @return the value of the {@code vkCreateFence} field. */
-    @NativeType("PFN_vkCreateFence")
-    public long vkCreateFence() { return nvkCreateFence(address()); }
+    public @NativeType("PFN_vkCreateFence") long vkCreateFence() { return nvkCreateFence(address()); }
     /** @return the value of the {@code vkDestroyFence} field. */
-    @NativeType("PFN_vkDestroyFence")
-    public long vkDestroyFence() { return nvkDestroyFence(address()); }
+    public @NativeType("PFN_vkDestroyFence") long vkDestroyFence() { return nvkDestroyFence(address()); }
     /** @return the value of the {@code vkEndCommandBuffer} field. */
-    @NativeType("PFN_vkEndCommandBuffer")
-    public long vkEndCommandBuffer() { return nvkEndCommandBuffer(address()); }
+    public @NativeType("PFN_vkEndCommandBuffer") long vkEndCommandBuffer() { return nvkEndCommandBuffer(address()); }
     /** @return the value of the {@code vkFreeCommandBuffers} field. */
-    @NativeType("PFN_vkFreeCommandBuffers")
-    public long vkFreeCommandBuffers() { return nvkFreeCommandBuffers(address()); }
+    public @NativeType("PFN_vkFreeCommandBuffers") long vkFreeCommandBuffers() { return nvkFreeCommandBuffers(address()); }
     /** @return the value of the {@code vkFreeMemory} field. */
-    @NativeType("PFN_vkFreeMemory")
-    public long vkFreeMemory() { return nvkFreeMemory(address()); }
+    public @NativeType("PFN_vkFreeMemory") long vkFreeMemory() { return nvkFreeMemory(address()); }
     /** @return the value of the {@code vkGetBufferMemoryRequirements} field. */
-    @NativeType("PFN_vkGetBufferMemoryRequirements")
-    public long vkGetBufferMemoryRequirements() { return nvkGetBufferMemoryRequirements(address()); }
+    public @NativeType("PFN_vkGetBufferMemoryRequirements") long vkGetBufferMemoryRequirements() { return nvkGetBufferMemoryRequirements(address()); }
     /** @return the value of the {@code vkGetImageMemoryRequirements} field. */
-    @NativeType("PFN_vkGetImageMemoryRequirements")
-    public long vkGetImageMemoryRequirements() { return nvkGetImageMemoryRequirements(address()); }
+    public @NativeType("PFN_vkGetImageMemoryRequirements") long vkGetImageMemoryRequirements() { return nvkGetImageMemoryRequirements(address()); }
     /** @return the value of the {@code vkGetImageSubresourceLayout} field. */
-    @NativeType("PFN_vkGetImageSubresourceLayout")
-    public long vkGetImageSubresourceLayout() { return nvkGetImageSubresourceLayout(address()); }
+    public @NativeType("PFN_vkGetImageSubresourceLayout") long vkGetImageSubresourceLayout() { return nvkGetImageSubresourceLayout(address()); }
     /** @return the value of the {@code vkGetPhysicalDeviceImageFormatProperties} field. */
-    @NativeType("PFN_vkGetPhysicalDeviceImageFormatProperties")
-    public long vkGetPhysicalDeviceImageFormatProperties() { return nvkGetPhysicalDeviceImageFormatProperties(address()); }
+    public @NativeType("PFN_vkGetPhysicalDeviceImageFormatProperties") long vkGetPhysicalDeviceImageFormatProperties() { return nvkGetPhysicalDeviceImageFormatProperties(address()); }
     /** @return the value of the {@code vkGetPhysicalDeviceFormatProperties} field. */
-    @NativeType("PFN_vkGetPhysicalDeviceFormatProperties")
-    public long vkGetPhysicalDeviceFormatProperties() { return nvkGetPhysicalDeviceFormatProperties(address()); }
+    public @NativeType("PFN_vkGetPhysicalDeviceFormatProperties") long vkGetPhysicalDeviceFormatProperties() { return nvkGetPhysicalDeviceFormatProperties(address()); }
     /** @return the value of the {@code vkGetPhysicalDeviceMemoryProperties} field. */
-    @NativeType("PFN_vkGetPhysicalDeviceMemoryProperties")
-    public long vkGetPhysicalDeviceMemoryProperties() { return nvkGetPhysicalDeviceMemoryProperties(address()); }
+    public @NativeType("PFN_vkGetPhysicalDeviceMemoryProperties") long vkGetPhysicalDeviceMemoryProperties() { return nvkGetPhysicalDeviceMemoryProperties(address()); }
     /** @return the value of the {@code vkMapMemory} field. */
-    @NativeType("PFN_vkMapMemory")
-    public long vkMapMemory() { return nvkMapMemory(address()); }
+    public @NativeType("PFN_vkMapMemory") long vkMapMemory() { return nvkMapMemory(address()); }
     /** @return the value of the {@code vkQueueSubmit} field. */
-    @NativeType("PFN_vkQueueSubmit")
-    public long vkQueueSubmit() { return nvkQueueSubmit(address()); }
+    public @NativeType("PFN_vkQueueSubmit") long vkQueueSubmit() { return nvkQueueSubmit(address()); }
     /** @return the value of the {@code vkQueueWaitIdle} field. */
-    @NativeType("PFN_vkQueueWaitIdle")
-    public long vkQueueWaitIdle() { return nvkQueueWaitIdle(address()); }
+    public @NativeType("PFN_vkQueueWaitIdle") long vkQueueWaitIdle() { return nvkQueueWaitIdle(address()); }
     /** @return the value of the {@code vkUnmapMemory} field. */
-    @NativeType("PFN_vkUnmapMemory")
-    public long vkUnmapMemory() { return nvkUnmapMemory(address()); }
+    public @NativeType("PFN_vkUnmapMemory") long vkUnmapMemory() { return nvkUnmapMemory(address()); }
     /** @return the value of the {@code vkWaitForFences} field. */
-    @NativeType("PFN_vkWaitForFences")
-    public long vkWaitForFences() { return nvkWaitForFences(address()); }
+    public @NativeType("PFN_vkWaitForFences") long vkWaitForFences() { return nvkWaitForFences(address()); }
 
     /** Sets the specified value to the {@code vkGetInstanceProcAddr} field. */
     public ktxVulkanFunctions vkGetInstanceProcAddr(@NativeType("PFN_vkGetInstanceProcAddr") long value) { nvkGetInstanceProcAddr(address(), value); return this; }
@@ -400,7 +369,6 @@ public class ktxVulkanFunctions extends Struct<ktxVulkanFunctions> implements Na
         vkQueueWaitIdle(vkQueueWaitIdle);
         vkUnmapMemory(vkUnmapMemory);
         vkWaitForFences(vkWaitForFences);
-
         return this;
     }
 
@@ -430,7 +398,7 @@ public class ktxVulkanFunctions extends Struct<ktxVulkanFunctions> implements Na
 
     /** Returns a new {@code ktxVulkanFunctions} instance allocated with {@link BufferUtils}. */
     public static ktxVulkanFunctions create() {
-        ByteBuffer container = BufferUtils.createByteBuffer(SIZEOF);
+        var container = BufferUtils.createByteBuffer(SIZEOF);
         return new ktxVulkanFunctions(memAddress(container), container);
     }
 
@@ -468,7 +436,7 @@ public class ktxVulkanFunctions extends Struct<ktxVulkanFunctions> implements Na
      * @param capacity the buffer capacity
      */
     public static ktxVulkanFunctions.Buffer create(int capacity) {
-        ByteBuffer container = __create(capacity, SIZEOF);
+        var container = __create(capacity, SIZEOF);
         return new Buffer(memAddress(container), container, -1, 0, capacity, capacity);
     }
 
@@ -527,65 +495,65 @@ public class ktxVulkanFunctions extends Struct<ktxVulkanFunctions> implements Na
 
     // -----------------------------------
 
-    /** Unsafe version of {@link #vkGetInstanceProcAddr}. */
+    /** Unsafe version of {@link #vkGetInstanceProcAddr() vkGetInstanceProcAddr}. */
     public static long nvkGetInstanceProcAddr(long struct) { return memGetAddress(struct + ktxVulkanFunctions.VKGETINSTANCEPROCADDR); }
-    /** Unsafe version of {@link #vkGetDeviceProcAddr}. */
+    /** Unsafe version of {@link #vkGetDeviceProcAddr() vkGetDeviceProcAddr}. */
     public static long nvkGetDeviceProcAddr(long struct) { return memGetAddress(struct + ktxVulkanFunctions.VKGETDEVICEPROCADDR); }
-    /** Unsafe version of {@link #vkAllocateCommandBuffers}. */
+    /** Unsafe version of {@link #vkAllocateCommandBuffers() vkAllocateCommandBuffers}. */
     public static long nvkAllocateCommandBuffers(long struct) { return memGetAddress(struct + ktxVulkanFunctions.VKALLOCATECOMMANDBUFFERS); }
-    /** Unsafe version of {@link #vkAllocateMemory}. */
+    /** Unsafe version of {@link #vkAllocateMemory() vkAllocateMemory}. */
     public static long nvkAllocateMemory(long struct) { return memGetAddress(struct + ktxVulkanFunctions.VKALLOCATEMEMORY); }
-    /** Unsafe version of {@link #vkBeginCommandBuffer}. */
+    /** Unsafe version of {@link #vkBeginCommandBuffer() vkBeginCommandBuffer}. */
     public static long nvkBeginCommandBuffer(long struct) { return memGetAddress(struct + ktxVulkanFunctions.VKBEGINCOMMANDBUFFER); }
-    /** Unsafe version of {@link #vkBindBufferMemory}. */
+    /** Unsafe version of {@link #vkBindBufferMemory() vkBindBufferMemory}. */
     public static long nvkBindBufferMemory(long struct) { return memGetAddress(struct + ktxVulkanFunctions.VKBINDBUFFERMEMORY); }
-    /** Unsafe version of {@link #vkBindImageMemory}. */
+    /** Unsafe version of {@link #vkBindImageMemory() vkBindImageMemory}. */
     public static long nvkBindImageMemory(long struct) { return memGetAddress(struct + ktxVulkanFunctions.VKBINDIMAGEMEMORY); }
-    /** Unsafe version of {@link #vkCmdBlitImage}. */
+    /** Unsafe version of {@link #vkCmdBlitImage() vkCmdBlitImage}. */
     public static long nvkCmdBlitImage(long struct) { return memGetAddress(struct + ktxVulkanFunctions.VKCMDBLITIMAGE); }
-    /** Unsafe version of {@link #vkCmdCopyBufferToImage}. */
+    /** Unsafe version of {@link #vkCmdCopyBufferToImage() vkCmdCopyBufferToImage}. */
     public static long nvkCmdCopyBufferToImage(long struct) { return memGetAddress(struct + ktxVulkanFunctions.VKCMDCOPYBUFFERTOIMAGE); }
-    /** Unsafe version of {@link #vkCmdPipelineBarrier}. */
+    /** Unsafe version of {@link #vkCmdPipelineBarrier() vkCmdPipelineBarrier}. */
     public static long nvkCmdPipelineBarrier(long struct) { return memGetAddress(struct + ktxVulkanFunctions.VKCMDPIPELINEBARRIER); }
-    /** Unsafe version of {@link #vkCreateImage}. */
+    /** Unsafe version of {@link #vkCreateImage() vkCreateImage}. */
     public static long nvkCreateImage(long struct) { return memGetAddress(struct + ktxVulkanFunctions.VKCREATEIMAGE); }
-    /** Unsafe version of {@link #vkDestroyImage}. */
+    /** Unsafe version of {@link #vkDestroyImage() vkDestroyImage}. */
     public static long nvkDestroyImage(long struct) { return memGetAddress(struct + ktxVulkanFunctions.VKDESTROYIMAGE); }
-    /** Unsafe version of {@link #vkCreateBuffer}. */
+    /** Unsafe version of {@link #vkCreateBuffer() vkCreateBuffer}. */
     public static long nvkCreateBuffer(long struct) { return memGetAddress(struct + ktxVulkanFunctions.VKCREATEBUFFER); }
-    /** Unsafe version of {@link #vkDestroyBuffer}. */
+    /** Unsafe version of {@link #vkDestroyBuffer() vkDestroyBuffer}. */
     public static long nvkDestroyBuffer(long struct) { return memGetAddress(struct + ktxVulkanFunctions.VKDESTROYBUFFER); }
-    /** Unsafe version of {@link #vkCreateFence}. */
+    /** Unsafe version of {@link #vkCreateFence() vkCreateFence}. */
     public static long nvkCreateFence(long struct) { return memGetAddress(struct + ktxVulkanFunctions.VKCREATEFENCE); }
-    /** Unsafe version of {@link #vkDestroyFence}. */
+    /** Unsafe version of {@link #vkDestroyFence() vkDestroyFence}. */
     public static long nvkDestroyFence(long struct) { return memGetAddress(struct + ktxVulkanFunctions.VKDESTROYFENCE); }
-    /** Unsafe version of {@link #vkEndCommandBuffer}. */
+    /** Unsafe version of {@link #vkEndCommandBuffer() vkEndCommandBuffer}. */
     public static long nvkEndCommandBuffer(long struct) { return memGetAddress(struct + ktxVulkanFunctions.VKENDCOMMANDBUFFER); }
-    /** Unsafe version of {@link #vkFreeCommandBuffers}. */
+    /** Unsafe version of {@link #vkFreeCommandBuffers() vkFreeCommandBuffers}. */
     public static long nvkFreeCommandBuffers(long struct) { return memGetAddress(struct + ktxVulkanFunctions.VKFREECOMMANDBUFFERS); }
-    /** Unsafe version of {@link #vkFreeMemory}. */
+    /** Unsafe version of {@link #vkFreeMemory() vkFreeMemory}. */
     public static long nvkFreeMemory(long struct) { return memGetAddress(struct + ktxVulkanFunctions.VKFREEMEMORY); }
-    /** Unsafe version of {@link #vkGetBufferMemoryRequirements}. */
+    /** Unsafe version of {@link #vkGetBufferMemoryRequirements() vkGetBufferMemoryRequirements}. */
     public static long nvkGetBufferMemoryRequirements(long struct) { return memGetAddress(struct + ktxVulkanFunctions.VKGETBUFFERMEMORYREQUIREMENTS); }
-    /** Unsafe version of {@link #vkGetImageMemoryRequirements}. */
+    /** Unsafe version of {@link #vkGetImageMemoryRequirements() vkGetImageMemoryRequirements}. */
     public static long nvkGetImageMemoryRequirements(long struct) { return memGetAddress(struct + ktxVulkanFunctions.VKGETIMAGEMEMORYREQUIREMENTS); }
-    /** Unsafe version of {@link #vkGetImageSubresourceLayout}. */
+    /** Unsafe version of {@link #vkGetImageSubresourceLayout() vkGetImageSubresourceLayout}. */
     public static long nvkGetImageSubresourceLayout(long struct) { return memGetAddress(struct + ktxVulkanFunctions.VKGETIMAGESUBRESOURCELAYOUT); }
-    /** Unsafe version of {@link #vkGetPhysicalDeviceImageFormatProperties}. */
+    /** Unsafe version of {@link #vkGetPhysicalDeviceImageFormatProperties() vkGetPhysicalDeviceImageFormatProperties}. */
     public static long nvkGetPhysicalDeviceImageFormatProperties(long struct) { return memGetAddress(struct + ktxVulkanFunctions.VKGETPHYSICALDEVICEIMAGEFORMATPROPERTIES); }
-    /** Unsafe version of {@link #vkGetPhysicalDeviceFormatProperties}. */
+    /** Unsafe version of {@link #vkGetPhysicalDeviceFormatProperties() vkGetPhysicalDeviceFormatProperties}. */
     public static long nvkGetPhysicalDeviceFormatProperties(long struct) { return memGetAddress(struct + ktxVulkanFunctions.VKGETPHYSICALDEVICEFORMATPROPERTIES); }
-    /** Unsafe version of {@link #vkGetPhysicalDeviceMemoryProperties}. */
+    /** Unsafe version of {@link #vkGetPhysicalDeviceMemoryProperties() vkGetPhysicalDeviceMemoryProperties}. */
     public static long nvkGetPhysicalDeviceMemoryProperties(long struct) { return memGetAddress(struct + ktxVulkanFunctions.VKGETPHYSICALDEVICEMEMORYPROPERTIES); }
-    /** Unsafe version of {@link #vkMapMemory}. */
+    /** Unsafe version of {@link #vkMapMemory() vkMapMemory}. */
     public static long nvkMapMemory(long struct) { return memGetAddress(struct + ktxVulkanFunctions.VKMAPMEMORY); }
-    /** Unsafe version of {@link #vkQueueSubmit}. */
+    /** Unsafe version of {@link #vkQueueSubmit() vkQueueSubmit}. */
     public static long nvkQueueSubmit(long struct) { return memGetAddress(struct + ktxVulkanFunctions.VKQUEUESUBMIT); }
-    /** Unsafe version of {@link #vkQueueWaitIdle}. */
+    /** Unsafe version of {@link #vkQueueWaitIdle() vkQueueWaitIdle}. */
     public static long nvkQueueWaitIdle(long struct) { return memGetAddress(struct + ktxVulkanFunctions.VKQUEUEWAITIDLE); }
-    /** Unsafe version of {@link #vkUnmapMemory}. */
+    /** Unsafe version of {@link #vkUnmapMemory() vkUnmapMemory}. */
     public static long nvkUnmapMemory(long struct) { return memGetAddress(struct + ktxVulkanFunctions.VKUNMAPMEMORY); }
-    /** Unsafe version of {@link #vkWaitForFences}. */
+    /** Unsafe version of {@link #vkWaitForFences() vkWaitForFences}. */
     public static long nvkWaitForFences(long struct) { return memGetAddress(struct + ktxVulkanFunctions.VKWAITFORFENCES); }
 
     /** Unsafe version of {@link #vkGetInstanceProcAddr(long) vkGetInstanceProcAddr}. */
@@ -666,39 +634,39 @@ public class ktxVulkanFunctions extends Struct<ktxVulkanFunctions> implements Na
      * @param device   a Vulkan device
      */
     public ktxVulkanFunctions set(VkInstance instance, VkDevice device) {
-        VKCapabilitiesInstance ic = instance.getCapabilities();
-        VKCapabilitiesDevice   dc = device.getCapabilities();
+        var ic = instance.capabilities();
+        var dc = device.capabilities();
         this
             .vkGetInstanceProcAddr(VK.getFunctionProvider().getFunctionAddress("vkGetInstanceProcAddr"))
-            .vkGetDeviceProcAddr(dc.vkGetDeviceProcAddr)
-            .vkAllocateCommandBuffers(dc.vkAllocateCommandBuffers)
-            .vkAllocateMemory(dc.vkAllocateMemory)
-            .vkBeginCommandBuffer(dc.vkBeginCommandBuffer)
-            .vkBindBufferMemory(dc.vkBindBufferMemory)
-            .vkBindImageMemory(dc.vkBindImageMemory)
-            .vkCmdBlitImage(dc.vkCmdBlitImage)
-            .vkCmdCopyBufferToImage(dc.vkCmdCopyBufferToImage)
-            .vkCmdPipelineBarrier(dc.vkCmdPipelineBarrier)
-            .vkCreateImage(dc.vkCreateImage)
-            .vkDestroyImage(dc.vkDestroyImage)
-            .vkCreateBuffer(dc.vkCreateBuffer)
-            .vkDestroyBuffer(dc.vkDestroyBuffer)
-            .vkCreateFence(dc.vkCreateFence)
-            .vkDestroyFence(dc.vkDestroyFence)
-            .vkEndCommandBuffer(dc.vkEndCommandBuffer)
-            .vkFreeCommandBuffers(dc.vkFreeCommandBuffers)
-            .vkFreeMemory(dc.vkFreeMemory)
-            .vkGetBufferMemoryRequirements(dc.vkGetBufferMemoryRequirements)
-            .vkGetImageMemoryRequirements(dc.vkGetImageMemoryRequirements)
-            .vkGetImageSubresourceLayout(dc.vkGetImageSubresourceLayout)
-            .vkGetPhysicalDeviceImageFormatProperties(ic.vkGetPhysicalDeviceImageFormatProperties)
-            .vkGetPhysicalDeviceFormatProperties(ic.vkGetPhysicalDeviceFormatProperties)
-            .vkGetPhysicalDeviceMemoryProperties(ic.vkGetPhysicalDeviceMemoryProperties)
-            .vkMapMemory(dc.vkMapMemory)
-            .vkQueueSubmit(dc.vkQueueSubmit)
-            .vkQueueWaitIdle(dc.vkQueueWaitIdle)
-            .vkUnmapMemory(dc.vkUnmapMemory)
-            .vkWaitForFences(dc.vkWaitForFences);
+            .vkGetDeviceProcAddr(dc.vkGetDeviceProcAddr.address())
+            .vkAllocateCommandBuffers(dc.vkAllocateCommandBuffers.address())
+            .vkAllocateMemory(dc.vkAllocateMemory.address())
+            .vkBeginCommandBuffer(dc.vkBeginCommandBuffer.address())
+            .vkBindBufferMemory(dc.vkBindBufferMemory.address())
+            .vkBindImageMemory(dc.vkBindImageMemory.address())
+            .vkCmdBlitImage(dc.vkCmdBlitImage.address())
+            .vkCmdCopyBufferToImage(dc.vkCmdCopyBufferToImage.address())
+            .vkCmdPipelineBarrier(dc.vkCmdPipelineBarrier.address())
+            .vkCreateImage(dc.vkCreateImage.address())
+            .vkDestroyImage(dc.vkDestroyImage.address())
+            .vkCreateBuffer(dc.vkCreateBuffer.address())
+            .vkDestroyBuffer(dc.vkDestroyBuffer.address())
+            .vkCreateFence(dc.vkCreateFence.address())
+            .vkDestroyFence(dc.vkDestroyFence.address())
+            .vkEndCommandBuffer(dc.vkEndCommandBuffer.address())
+            .vkFreeCommandBuffers(dc.vkFreeCommandBuffers.address())
+            .vkFreeMemory(dc.vkFreeMemory.address())
+            .vkGetBufferMemoryRequirements(dc.vkGetBufferMemoryRequirements.address())
+            .vkGetImageMemoryRequirements(dc.vkGetImageMemoryRequirements.address())
+            .vkGetImageSubresourceLayout(dc.vkGetImageSubresourceLayout.address())
+            .vkGetPhysicalDeviceImageFormatProperties(ic.vkGetPhysicalDeviceImageFormatProperties.address())
+            .vkGetPhysicalDeviceFormatProperties(ic.vkGetPhysicalDeviceFormatProperties.address())
+            .vkGetPhysicalDeviceMemoryProperties(ic.vkGetPhysicalDeviceMemoryProperties.address())
+            .vkMapMemory(dc.vkMapMemory.address())
+            .vkQueueSubmit(dc.vkQueueSubmit.address())
+            .vkQueueWaitIdle(dc.vkQueueWaitIdle.address())
+            .vkUnmapMemory(dc.vkUnmapMemory.address())
+            .vkWaitForFences(dc.vkWaitForFences.address());
         return this;
     }
 
@@ -746,95 +714,65 @@ public class ktxVulkanFunctions extends Struct<ktxVulkanFunctions> implements Na
         }
 
         /** @return the value of the {@code vkGetInstanceProcAddr} field. */
-        @NativeType("PFN_vkGetInstanceProcAddr")
-        public long vkGetInstanceProcAddr() { return ktxVulkanFunctions.nvkGetInstanceProcAddr(address()); }
+        public @NativeType("PFN_vkGetInstanceProcAddr") long vkGetInstanceProcAddr() { return ktxVulkanFunctions.nvkGetInstanceProcAddr(address()); }
         /** @return the value of the {@code vkGetDeviceProcAddr} field. */
-        @NativeType("PFN_vkGetDeviceProcAddr")
-        public long vkGetDeviceProcAddr() { return ktxVulkanFunctions.nvkGetDeviceProcAddr(address()); }
+        public @NativeType("PFN_vkGetDeviceProcAddr") long vkGetDeviceProcAddr() { return ktxVulkanFunctions.nvkGetDeviceProcAddr(address()); }
         /** @return the value of the {@code vkAllocateCommandBuffers} field. */
-        @NativeType("PFN_vkAllocateCommandBuffers")
-        public long vkAllocateCommandBuffers() { return ktxVulkanFunctions.nvkAllocateCommandBuffers(address()); }
+        public @NativeType("PFN_vkAllocateCommandBuffers") long vkAllocateCommandBuffers() { return ktxVulkanFunctions.nvkAllocateCommandBuffers(address()); }
         /** @return the value of the {@code vkAllocateMemory} field. */
-        @NativeType("PFN_vkAllocateMemory")
-        public long vkAllocateMemory() { return ktxVulkanFunctions.nvkAllocateMemory(address()); }
+        public @NativeType("PFN_vkAllocateMemory") long vkAllocateMemory() { return ktxVulkanFunctions.nvkAllocateMemory(address()); }
         /** @return the value of the {@code vkBeginCommandBuffer} field. */
-        @NativeType("PFN_vkBeginCommandBuffer")
-        public long vkBeginCommandBuffer() { return ktxVulkanFunctions.nvkBeginCommandBuffer(address()); }
+        public @NativeType("PFN_vkBeginCommandBuffer") long vkBeginCommandBuffer() { return ktxVulkanFunctions.nvkBeginCommandBuffer(address()); }
         /** @return the value of the {@code vkBindBufferMemory} field. */
-        @NativeType("PFN_vkBindBufferMemory")
-        public long vkBindBufferMemory() { return ktxVulkanFunctions.nvkBindBufferMemory(address()); }
+        public @NativeType("PFN_vkBindBufferMemory") long vkBindBufferMemory() { return ktxVulkanFunctions.nvkBindBufferMemory(address()); }
         /** @return the value of the {@code vkBindImageMemory} field. */
-        @NativeType("PFN_vkBindImageMemory")
-        public long vkBindImageMemory() { return ktxVulkanFunctions.nvkBindImageMemory(address()); }
+        public @NativeType("PFN_vkBindImageMemory") long vkBindImageMemory() { return ktxVulkanFunctions.nvkBindImageMemory(address()); }
         /** @return the value of the {@code vkCmdBlitImage} field. */
-        @NativeType("PFN_vkCmdBlitImage")
-        public long vkCmdBlitImage() { return ktxVulkanFunctions.nvkCmdBlitImage(address()); }
+        public @NativeType("PFN_vkCmdBlitImage") long vkCmdBlitImage() { return ktxVulkanFunctions.nvkCmdBlitImage(address()); }
         /** @return the value of the {@code vkCmdCopyBufferToImage} field. */
-        @NativeType("PFN_vkCmdCopyBufferToImage")
-        public long vkCmdCopyBufferToImage() { return ktxVulkanFunctions.nvkCmdCopyBufferToImage(address()); }
+        public @NativeType("PFN_vkCmdCopyBufferToImage") long vkCmdCopyBufferToImage() { return ktxVulkanFunctions.nvkCmdCopyBufferToImage(address()); }
         /** @return the value of the {@code vkCmdPipelineBarrier} field. */
-        @NativeType("PFN_vkCmdPipelineBarrier")
-        public long vkCmdPipelineBarrier() { return ktxVulkanFunctions.nvkCmdPipelineBarrier(address()); }
+        public @NativeType("PFN_vkCmdPipelineBarrier") long vkCmdPipelineBarrier() { return ktxVulkanFunctions.nvkCmdPipelineBarrier(address()); }
         /** @return the value of the {@code vkCreateImage} field. */
-        @NativeType("PFN_vkCreateImage")
-        public long vkCreateImage() { return ktxVulkanFunctions.nvkCreateImage(address()); }
+        public @NativeType("PFN_vkCreateImage") long vkCreateImage() { return ktxVulkanFunctions.nvkCreateImage(address()); }
         /** @return the value of the {@code vkDestroyImage} field. */
-        @NativeType("PFN_vkDestroyImage")
-        public long vkDestroyImage() { return ktxVulkanFunctions.nvkDestroyImage(address()); }
+        public @NativeType("PFN_vkDestroyImage") long vkDestroyImage() { return ktxVulkanFunctions.nvkDestroyImage(address()); }
         /** @return the value of the {@code vkCreateBuffer} field. */
-        @NativeType("PFN_vkCreateBuffer")
-        public long vkCreateBuffer() { return ktxVulkanFunctions.nvkCreateBuffer(address()); }
+        public @NativeType("PFN_vkCreateBuffer") long vkCreateBuffer() { return ktxVulkanFunctions.nvkCreateBuffer(address()); }
         /** @return the value of the {@code vkDestroyBuffer} field. */
-        @NativeType("PFN_vkDestroyBuffer")
-        public long vkDestroyBuffer() { return ktxVulkanFunctions.nvkDestroyBuffer(address()); }
+        public @NativeType("PFN_vkDestroyBuffer") long vkDestroyBuffer() { return ktxVulkanFunctions.nvkDestroyBuffer(address()); }
         /** @return the value of the {@code vkCreateFence} field. */
-        @NativeType("PFN_vkCreateFence")
-        public long vkCreateFence() { return ktxVulkanFunctions.nvkCreateFence(address()); }
+        public @NativeType("PFN_vkCreateFence") long vkCreateFence() { return ktxVulkanFunctions.nvkCreateFence(address()); }
         /** @return the value of the {@code vkDestroyFence} field. */
-        @NativeType("PFN_vkDestroyFence")
-        public long vkDestroyFence() { return ktxVulkanFunctions.nvkDestroyFence(address()); }
+        public @NativeType("PFN_vkDestroyFence") long vkDestroyFence() { return ktxVulkanFunctions.nvkDestroyFence(address()); }
         /** @return the value of the {@code vkEndCommandBuffer} field. */
-        @NativeType("PFN_vkEndCommandBuffer")
-        public long vkEndCommandBuffer() { return ktxVulkanFunctions.nvkEndCommandBuffer(address()); }
+        public @NativeType("PFN_vkEndCommandBuffer") long vkEndCommandBuffer() { return ktxVulkanFunctions.nvkEndCommandBuffer(address()); }
         /** @return the value of the {@code vkFreeCommandBuffers} field. */
-        @NativeType("PFN_vkFreeCommandBuffers")
-        public long vkFreeCommandBuffers() { return ktxVulkanFunctions.nvkFreeCommandBuffers(address()); }
+        public @NativeType("PFN_vkFreeCommandBuffers") long vkFreeCommandBuffers() { return ktxVulkanFunctions.nvkFreeCommandBuffers(address()); }
         /** @return the value of the {@code vkFreeMemory} field. */
-        @NativeType("PFN_vkFreeMemory")
-        public long vkFreeMemory() { return ktxVulkanFunctions.nvkFreeMemory(address()); }
+        public @NativeType("PFN_vkFreeMemory") long vkFreeMemory() { return ktxVulkanFunctions.nvkFreeMemory(address()); }
         /** @return the value of the {@code vkGetBufferMemoryRequirements} field. */
-        @NativeType("PFN_vkGetBufferMemoryRequirements")
-        public long vkGetBufferMemoryRequirements() { return ktxVulkanFunctions.nvkGetBufferMemoryRequirements(address()); }
+        public @NativeType("PFN_vkGetBufferMemoryRequirements") long vkGetBufferMemoryRequirements() { return ktxVulkanFunctions.nvkGetBufferMemoryRequirements(address()); }
         /** @return the value of the {@code vkGetImageMemoryRequirements} field. */
-        @NativeType("PFN_vkGetImageMemoryRequirements")
-        public long vkGetImageMemoryRequirements() { return ktxVulkanFunctions.nvkGetImageMemoryRequirements(address()); }
+        public @NativeType("PFN_vkGetImageMemoryRequirements") long vkGetImageMemoryRequirements() { return ktxVulkanFunctions.nvkGetImageMemoryRequirements(address()); }
         /** @return the value of the {@code vkGetImageSubresourceLayout} field. */
-        @NativeType("PFN_vkGetImageSubresourceLayout")
-        public long vkGetImageSubresourceLayout() { return ktxVulkanFunctions.nvkGetImageSubresourceLayout(address()); }
+        public @NativeType("PFN_vkGetImageSubresourceLayout") long vkGetImageSubresourceLayout() { return ktxVulkanFunctions.nvkGetImageSubresourceLayout(address()); }
         /** @return the value of the {@code vkGetPhysicalDeviceImageFormatProperties} field. */
-        @NativeType("PFN_vkGetPhysicalDeviceImageFormatProperties")
-        public long vkGetPhysicalDeviceImageFormatProperties() { return ktxVulkanFunctions.nvkGetPhysicalDeviceImageFormatProperties(address()); }
+        public @NativeType("PFN_vkGetPhysicalDeviceImageFormatProperties") long vkGetPhysicalDeviceImageFormatProperties() { return ktxVulkanFunctions.nvkGetPhysicalDeviceImageFormatProperties(address()); }
         /** @return the value of the {@code vkGetPhysicalDeviceFormatProperties} field. */
-        @NativeType("PFN_vkGetPhysicalDeviceFormatProperties")
-        public long vkGetPhysicalDeviceFormatProperties() { return ktxVulkanFunctions.nvkGetPhysicalDeviceFormatProperties(address()); }
+        public @NativeType("PFN_vkGetPhysicalDeviceFormatProperties") long vkGetPhysicalDeviceFormatProperties() { return ktxVulkanFunctions.nvkGetPhysicalDeviceFormatProperties(address()); }
         /** @return the value of the {@code vkGetPhysicalDeviceMemoryProperties} field. */
-        @NativeType("PFN_vkGetPhysicalDeviceMemoryProperties")
-        public long vkGetPhysicalDeviceMemoryProperties() { return ktxVulkanFunctions.nvkGetPhysicalDeviceMemoryProperties(address()); }
+        public @NativeType("PFN_vkGetPhysicalDeviceMemoryProperties") long vkGetPhysicalDeviceMemoryProperties() { return ktxVulkanFunctions.nvkGetPhysicalDeviceMemoryProperties(address()); }
         /** @return the value of the {@code vkMapMemory} field. */
-        @NativeType("PFN_vkMapMemory")
-        public long vkMapMemory() { return ktxVulkanFunctions.nvkMapMemory(address()); }
+        public @NativeType("PFN_vkMapMemory") long vkMapMemory() { return ktxVulkanFunctions.nvkMapMemory(address()); }
         /** @return the value of the {@code vkQueueSubmit} field. */
-        @NativeType("PFN_vkQueueSubmit")
-        public long vkQueueSubmit() { return ktxVulkanFunctions.nvkQueueSubmit(address()); }
+        public @NativeType("PFN_vkQueueSubmit") long vkQueueSubmit() { return ktxVulkanFunctions.nvkQueueSubmit(address()); }
         /** @return the value of the {@code vkQueueWaitIdle} field. */
-        @NativeType("PFN_vkQueueWaitIdle")
-        public long vkQueueWaitIdle() { return ktxVulkanFunctions.nvkQueueWaitIdle(address()); }
+        public @NativeType("PFN_vkQueueWaitIdle") long vkQueueWaitIdle() { return ktxVulkanFunctions.nvkQueueWaitIdle(address()); }
         /** @return the value of the {@code vkUnmapMemory} field. */
-        @NativeType("PFN_vkUnmapMemory")
-        public long vkUnmapMemory() { return ktxVulkanFunctions.nvkUnmapMemory(address()); }
+        public @NativeType("PFN_vkUnmapMemory") long vkUnmapMemory() { return ktxVulkanFunctions.nvkUnmapMemory(address()); }
         /** @return the value of the {@code vkWaitForFences} field. */
-        @NativeType("PFN_vkWaitForFences")
-        public long vkWaitForFences() { return ktxVulkanFunctions.nvkWaitForFences(address()); }
+        public @NativeType("PFN_vkWaitForFences") long vkWaitForFences() { return ktxVulkanFunctions.nvkWaitForFences(address()); }
 
         /** Sets the specified value to the {@code vkGetInstanceProcAddr} field. */
         public ktxVulkanFunctions.Buffer vkGetInstanceProcAddr(@NativeType("PFN_vkGetInstanceProcAddr") long value) { ktxVulkanFunctions.nvkGetInstanceProcAddr(address(), value); return this; }

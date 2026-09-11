@@ -5,8 +5,6 @@
  */
 package org.lwjgl.opengl;
 
-import org.lwjgl.system.*;
-
 public class ARBTextureBarrier {
 
     static { GL.initialize(); }

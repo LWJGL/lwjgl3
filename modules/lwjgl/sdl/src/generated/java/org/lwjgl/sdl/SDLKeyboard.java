@@ -10,47 +10,43 @@ import org.jspecify.annotations.*;
 import java.nio.*;
 
 import org.lwjgl.system.*;
+import org.lwjgl.system.ffm.*;
 
-import static org.lwjgl.system.APIUtil.*;
 import static org.lwjgl.system.Checks.*;
-import static org.lwjgl.system.JNI.*;
 import static org.lwjgl.system.MemoryStack.*;
 import static org.lwjgl.system.MemoryUtil.*;
+import static org.lwjgl.system.ffm.FFM.*;
 
 public class SDLKeyboard {
 
-    /** Contains the function pointers loaded from {@code SDL.getLibrary()}. */
-    public static final class Functions {
+    public static final Binding $ = ffmGenerate(Binding.class, SDL.LIBRARY_CONFIG);
 
-        private Functions() {}
-
-        /** Function address. */
-        public static final long
-            HasKeyboard                  = apiGetFunctionAddress(SDL.getLibrary(), "SDL_HasKeyboard"),
-            GetKeyboards                 = apiGetFunctionAddress(SDL.getLibrary(), "SDL_GetKeyboards"),
-            GetKeyboardNameForID         = apiGetFunctionAddress(SDL.getLibrary(), "SDL_GetKeyboardNameForID"),
-            GetKeyboardFocus             = apiGetFunctionAddress(SDL.getLibrary(), "SDL_GetKeyboardFocus"),
-            GetKeyboardState             = apiGetFunctionAddress(SDL.getLibrary(), "SDL_GetKeyboardState"),
-            ResetKeyboard                = apiGetFunctionAddress(SDL.getLibrary(), "SDL_ResetKeyboard"),
-            GetModState                  = apiGetFunctionAddress(SDL.getLibrary(), "SDL_GetModState"),
-            SetModState                  = apiGetFunctionAddress(SDL.getLibrary(), "SDL_SetModState"),
-            GetKeyFromScancode           = apiGetFunctionAddress(SDL.getLibrary(), "SDL_GetKeyFromScancode"),
-            GetScancodeFromKey           = apiGetFunctionAddress(SDL.getLibrary(), "SDL_GetScancodeFromKey"),
-            SetScancodeName              = apiGetFunctionAddress(SDL.getLibrary(), "SDL_SetScancodeName"),
-            GetScancodeName              = apiGetFunctionAddress(SDL.getLibrary(), "SDL_GetScancodeName"),
-            GetScancodeFromName          = apiGetFunctionAddress(SDL.getLibrary(), "SDL_GetScancodeFromName"),
-            GetKeyName                   = apiGetFunctionAddress(SDL.getLibrary(), "SDL_GetKeyName"),
-            GetKeyFromName               = apiGetFunctionAddress(SDL.getLibrary(), "SDL_GetKeyFromName"),
-            StartTextInput               = apiGetFunctionAddress(SDL.getLibrary(), "SDL_StartTextInput"),
-            StartTextInputWithProperties = apiGetFunctionAddress(SDL.getLibrary(), "SDL_StartTextInputWithProperties"),
-            TextInputActive              = apiGetFunctionAddress(SDL.getLibrary(), "SDL_TextInputActive"),
-            StopTextInput                = apiGetFunctionAddress(SDL.getLibrary(), "SDL_StopTextInput"),
-            ClearComposition             = apiGetFunctionAddress(SDL.getLibrary(), "SDL_ClearComposition"),
-            SetTextInputArea             = apiGetFunctionAddress(SDL.getLibrary(), "SDL_SetTextInputArea"),
-            GetTextInputArea             = apiGetFunctionAddress(SDL.getLibrary(), "SDL_GetTextInputArea"),
-            HasScreenKeyboardSupport     = apiGetFunctionAddress(SDL.getLibrary(), "SDL_HasScreenKeyboardSupport"),
-            ScreenKeyboardShown          = apiGetFunctionAddress(SDL.getLibrary(), "SDL_ScreenKeyboardShown");
-
+    @FFMPrefix("SDL_")
+    public interface Binding {
+        boolean HasKeyboard();
+        @FFMPointer long GetKeyboards(@FFMPointer long count);
+        @FFMPointer long GetKeyboardNameForID(@FFMUnsigned int instance_id);
+        @FFMPointer long GetKeyboardFocus();
+        @FFMPointer long GetKeyboardState(@FFMPointer long numkeys);
+        void ResetKeyboard();
+        short GetModState();
+        void SetModState(@FFMUnsigned short modstate);
+        int GetKeyFromScancode(@FFMUnsigned int scancode, @FFMUnsigned short modstate, boolean key_event);
+        int GetScancodeFromKey(@FFMUnsigned int key, @FFMNullable @FFMPointer long modstate);
+        boolean SetScancodeName(@FFMUnsigned int scancode, @FFMPointer long name);
+        @FFMPointer long GetScancodeName(@FFMUnsigned int scancode);
+        int GetScancodeFromName(@FFMPointer long name);
+        @FFMPointer long GetKeyName(@FFMUnsigned int key);
+        int GetKeyFromName(@FFMPointer long name);
+        boolean StartTextInput(@FFMPointer long window);
+        boolean StartTextInputWithProperties(@FFMPointer long window, @FFMUnsigned int props);
+        boolean TextInputActive(@FFMPointer long window);
+        boolean StopTextInput(@FFMPointer long window);
+        boolean ClearComposition(@FFMPointer long window);
+        boolean SetTextInputArea(@FFMPointer long window, @FFMNullable @FFMPointer long rect, int cursor);
+        boolean GetTextInputArea(@FFMPointer long window, @FFMNullable @FFMPointer long rect, @FFMNullable @FFMPointer long cursor);
+        boolean HasScreenKeyboardSupport();
+        boolean ScreenKeyboardShown(@FFMPointer long window);
     }
 
     public static final int
@@ -84,27 +80,19 @@ public class SDLKeyboard {
     // --- [ SDL_HasKeyboard ] ---
 
     /** {@code bool SDL_HasKeyboard(void)} */
-    @NativeType("bool")
-    public static boolean SDL_HasKeyboard() {
-        long __functionAddress = Functions.HasKeyboard;
-        return invokeZ(__functionAddress);
+    public static @NativeType("bool") boolean SDL_HasKeyboard() {
+        return $.HasKeyboard();
     }
 
     // --- [ SDL_GetKeyboards ] ---
 
     /** {@code SDL_KeyboardID * SDL_GetKeyboards(int * count)} */
-    public static long nSDL_GetKeyboards(long count) {
-        long __functionAddress = Functions.GetKeyboards;
-        return invokePP(count, __functionAddress);
-    }
-
-    /** {@code SDL_KeyboardID * SDL_GetKeyboards(int * count)} */
-    @NativeType("SDL_KeyboardID *")
-    public static @Nullable IntBuffer SDL_GetKeyboards() {
-        MemoryStack stack = stackGet(); int stackPointer = stack.getPointer();
-        IntBuffer count = stack.callocInt(1);
+    public static @Nullable @NativeType("SDL_KeyboardID *") IntBuffer SDL_GetKeyboards() {
+        var stack = stackGet();
+        var stackPointer = stack.getPointer();
+        var count = stack.callocInt(1);
         try {
-            long __result = nSDL_GetKeyboards(memAddress(count));
+            var __result = $.GetKeyboards(memAddress(count));
             return memIntBufferSafe(__result, count.get(0));
         } finally {
             stack.setPointer(stackPointer);
@@ -114,42 +102,27 @@ public class SDLKeyboard {
     // --- [ SDL_GetKeyboardNameForID ] ---
 
     /** {@code char const * SDL_GetKeyboardNameForID(SDL_KeyboardID instance_id)} */
-    public static long nSDL_GetKeyboardNameForID(int instance_id) {
-        long __functionAddress = Functions.GetKeyboardNameForID;
-        return invokeP(instance_id, __functionAddress);
-    }
-
-    /** {@code char const * SDL_GetKeyboardNameForID(SDL_KeyboardID instance_id)} */
-    @NativeType("char const *")
-    public static @Nullable String SDL_GetKeyboardNameForID(@NativeType("SDL_KeyboardID") int instance_id) {
-        long __result = nSDL_GetKeyboardNameForID(instance_id);
+    public static @Nullable @NativeType("char const *") String SDL_GetKeyboardNameForID(@NativeType("SDL_KeyboardID") int instance_id) {
+        var __result = $.GetKeyboardNameForID(instance_id);
         return memUTF8Safe(__result);
     }
 
     // --- [ SDL_GetKeyboardFocus ] ---
 
     /** {@code SDL_Window * SDL_GetKeyboardFocus(void)} */
-    @NativeType("SDL_Window *")
-    public static long SDL_GetKeyboardFocus() {
-        long __functionAddress = Functions.GetKeyboardFocus;
-        return invokeP(__functionAddress);
+    public static @NativeType("SDL_Window *") long SDL_GetKeyboardFocus() {
+        return $.GetKeyboardFocus();
     }
 
     // --- [ SDL_GetKeyboardState ] ---
 
     /** {@code bool const * SDL_GetKeyboardState(int * numkeys)} */
-    public static long nSDL_GetKeyboardState(long numkeys) {
-        long __functionAddress = Functions.GetKeyboardState;
-        return invokePP(numkeys, __functionAddress);
-    }
-
-    /** {@code bool const * SDL_GetKeyboardState(int * numkeys)} */
-    @NativeType("bool const *")
-    public static @Nullable ByteBuffer SDL_GetKeyboardState() {
-        MemoryStack stack = stackGet(); int stackPointer = stack.getPointer();
-        IntBuffer numkeys = stack.callocInt(1);
+    public static @Nullable @NativeType("bool const *") ByteBuffer SDL_GetKeyboardState() {
+        var stack = stackGet();
+        var stackPointer = stack.getPointer();
+        var numkeys = stack.callocInt(1);
         try {
-            long __result = nSDL_GetKeyboardState(memAddress(numkeys));
+            var __result = $.GetKeyboardState(memAddress(numkeys));
             return memByteBufferSafe(__result, numkeys.get(0));
         } finally {
             stack.setPointer(stackPointer);
@@ -160,110 +133,76 @@ public class SDLKeyboard {
 
     /** {@code void SDL_ResetKeyboard(void)} */
     public static void SDL_ResetKeyboard() {
-        long __functionAddress = Functions.ResetKeyboard;
-        invokeV(__functionAddress);
+        $.ResetKeyboard();
     }
 
     // --- [ SDL_GetModState ] ---
 
     /** {@code SDL_Keymod SDL_GetModState(void)} */
-    @NativeType("SDL_Keymod")
-    public static short SDL_GetModState() {
-        long __functionAddress = Functions.GetModState;
-        return invokeC(__functionAddress);
+    public static @NativeType("SDL_Keymod") short SDL_GetModState() {
+        return $.GetModState();
     }
 
     // --- [ SDL_SetModState ] ---
 
     /** {@code void SDL_SetModState(SDL_Keymod modstate)} */
     public static void SDL_SetModState(@NativeType("SDL_Keymod") short modstate) {
-        long __functionAddress = Functions.SetModState;
-        invokeCV(modstate, __functionAddress);
+        $.SetModState(modstate);
     }
 
     // --- [ SDL_GetKeyFromScancode ] ---
 
     /** {@code SDL_Keycode SDL_GetKeyFromScancode(SDL_Scancode scancode, SDL_Keymod modstate, bool key_event)} */
-    @NativeType("SDL_Keycode")
-    public static int SDL_GetKeyFromScancode(@NativeType("SDL_Scancode") int scancode, @NativeType("SDL_Keymod") short modstate, @NativeType("bool") boolean key_event) {
-        long __functionAddress = Functions.GetKeyFromScancode;
-        return invokeCI(scancode, modstate, key_event, __functionAddress);
+    public static @NativeType("SDL_Keycode") int SDL_GetKeyFromScancode(@NativeType("SDL_Scancode") int scancode, @NativeType("SDL_Keymod") short modstate, @NativeType("bool") boolean key_event) {
+        return $.GetKeyFromScancode(scancode, modstate, key_event);
     }
 
     // --- [ SDL_GetScancodeFromKey ] ---
 
     /** {@code SDL_Scancode SDL_GetScancodeFromKey(SDL_Keycode key, SDL_Keymod * modstate)} */
-    public static int nSDL_GetScancodeFromKey(int key, long modstate) {
-        long __functionAddress = Functions.GetScancodeFromKey;
-        return invokePI(key, modstate, __functionAddress);
-    }
-
-    /** {@code SDL_Scancode SDL_GetScancodeFromKey(SDL_Keycode key, SDL_Keymod * modstate)} */
-    @NativeType("SDL_Scancode")
-    public static int SDL_GetScancodeFromKey(@NativeType("SDL_Keycode") int key, @NativeType("SDL_Keymod *") @Nullable ShortBuffer modstate) {
+    public static @NativeType("SDL_Scancode") int SDL_GetScancodeFromKey(@NativeType("SDL_Keycode") int key, @Nullable @NativeType("SDL_Keymod *") ShortBuffer modstate) {
         if (CHECKS) {
             checkSafe(modstate, 1);
         }
-        return nSDL_GetScancodeFromKey(key, memAddressSafe(modstate));
+        return $.GetScancodeFromKey(key, memAddressSafe(modstate));
     }
 
     // --- [ SDL_SetScancodeName ] ---
 
     /** {@code bool SDL_SetScancodeName(SDL_Scancode scancode, char const * name)} */
-    public static boolean nSDL_SetScancodeName(int scancode, long name) {
-        long __functionAddress = Functions.SetScancodeName;
-        return invokePZ(scancode, name, __functionAddress);
-    }
-
-    /** {@code bool SDL_SetScancodeName(SDL_Scancode scancode, char const * name)} */
-    @NativeType("bool")
-    public static boolean SDL_SetScancodeName(@NativeType("SDL_Scancode") int scancode, @NativeType("char const *") ByteBuffer name) {
+    public static @NativeType("bool") boolean SDL_SetScancodeName(@NativeType("SDL_Scancode") int scancode, @NativeType("char const *") ByteBuffer name) {
         if (CHECKS) {
             checkNT1(name);
         }
-        return nSDL_SetScancodeName(scancode, memAddress(name));
+        return $.SetScancodeName(scancode, memAddress(name));
     }
 
     // --- [ SDL_GetScancodeName ] ---
 
     /** {@code char const * SDL_GetScancodeName(SDL_Scancode scancode)} */
-    public static long nSDL_GetScancodeName(int scancode) {
-        long __functionAddress = Functions.GetScancodeName;
-        return invokeP(scancode, __functionAddress);
-    }
-
-    /** {@code char const * SDL_GetScancodeName(SDL_Scancode scancode)} */
-    @NativeType("char const *")
-    public static @Nullable String SDL_GetScancodeName(@NativeType("SDL_Scancode") int scancode) {
-        long __result = nSDL_GetScancodeName(scancode);
+    public static @Nullable @NativeType("char const *") String SDL_GetScancodeName(@NativeType("SDL_Scancode") int scancode) {
+        var __result = $.GetScancodeName(scancode);
         return memUTF8Safe(__result);
     }
 
     // --- [ SDL_GetScancodeFromName ] ---
 
     /** {@code SDL_Scancode SDL_GetScancodeFromName(char const * name)} */
-    public static int nSDL_GetScancodeFromName(long name) {
-        long __functionAddress = Functions.GetScancodeFromName;
-        return invokePI(name, __functionAddress);
-    }
-
-    /** {@code SDL_Scancode SDL_GetScancodeFromName(char const * name)} */
-    @NativeType("SDL_Scancode")
-    public static int SDL_GetScancodeFromName(@NativeType("char const *") ByteBuffer name) {
+    public static @NativeType("SDL_Scancode") int SDL_GetScancodeFromName(@NativeType("char const *") ByteBuffer name) {
         if (CHECKS) {
             checkNT1(name);
         }
-        return nSDL_GetScancodeFromName(memAddress(name));
+        return $.GetScancodeFromName(memAddress(name));
     }
 
     /** {@code SDL_Scancode SDL_GetScancodeFromName(char const * name)} */
-    @NativeType("SDL_Scancode")
-    public static int SDL_GetScancodeFromName(@NativeType("char const *") CharSequence name) {
-        MemoryStack stack = stackGet(); int stackPointer = stack.getPointer();
+    public static @NativeType("SDL_Scancode") int SDL_GetScancodeFromName(@NativeType("char const *") CharSequence name) {
+        var stack = stackGet();
+        var stackPointer = stack.getPointer();
         try {
             stack.nUTF8(name, true);
-            long nameEncoded = stack.getPointerAddress();
-            return nSDL_GetScancodeFromName(nameEncoded);
+            var nameEncoded = stack.getPointerAddress();
+            return $.GetScancodeFromName(nameEncoded);
         } finally {
             stack.setPointer(stackPointer);
         }
@@ -272,43 +211,29 @@ public class SDLKeyboard {
     // --- [ SDL_GetKeyName ] ---
 
     /** {@code char const * SDL_GetKeyName(SDL_Keycode key)} */
-    public static long nSDL_GetKeyName(int key) {
-        long __functionAddress = Functions.GetKeyName;
-        return invokeP(key, __functionAddress);
-    }
-
-    /** {@code char const * SDL_GetKeyName(SDL_Keycode key)} */
-    @NativeType("char const *")
-    public static @Nullable String SDL_GetKeyName(@NativeType("SDL_Keycode") int key) {
-        long __result = nSDL_GetKeyName(key);
+    public static @Nullable @NativeType("char const *") String SDL_GetKeyName(@NativeType("SDL_Keycode") int key) {
+        var __result = $.GetKeyName(key);
         return memUTF8Safe(__result);
     }
 
     // --- [ SDL_GetKeyFromName ] ---
 
     /** {@code SDL_Keycode SDL_GetKeyFromName(char const * name)} */
-    public static int nSDL_GetKeyFromName(long name) {
-        long __functionAddress = Functions.GetKeyFromName;
-        return invokePI(name, __functionAddress);
-    }
-
-    /** {@code SDL_Keycode SDL_GetKeyFromName(char const * name)} */
-    @NativeType("SDL_Keycode")
-    public static int SDL_GetKeyFromName(@NativeType("char const *") ByteBuffer name) {
+    public static @NativeType("SDL_Keycode") int SDL_GetKeyFromName(@NativeType("char const *") ByteBuffer name) {
         if (CHECKS) {
             checkNT1(name);
         }
-        return nSDL_GetKeyFromName(memAddress(name));
+        return $.GetKeyFromName(memAddress(name));
     }
 
     /** {@code SDL_Keycode SDL_GetKeyFromName(char const * name)} */
-    @NativeType("SDL_Keycode")
-    public static int SDL_GetKeyFromName(@NativeType("char const *") CharSequence name) {
-        MemoryStack stack = stackGet(); int stackPointer = stack.getPointer();
+    public static @NativeType("SDL_Keycode") int SDL_GetKeyFromName(@NativeType("char const *") CharSequence name) {
+        var stack = stackGet();
+        var stackPointer = stack.getPointer();
         try {
             stack.nUTF8(name, true);
-            long nameEncoded = stack.getPointerAddress();
-            return nSDL_GetKeyFromName(nameEncoded);
+            var nameEncoded = stack.getPointerAddress();
+            return $.GetKeyFromName(nameEncoded);
         } finally {
             stack.setPointer(stackPointer);
         }
@@ -317,123 +242,71 @@ public class SDLKeyboard {
     // --- [ SDL_StartTextInput ] ---
 
     /** {@code bool SDL_StartTextInput(SDL_Window * window)} */
-    @NativeType("bool")
-    public static boolean SDL_StartTextInput(@NativeType("SDL_Window *") long window) {
-        long __functionAddress = Functions.StartTextInput;
-        if (CHECKS) {
-            check(window);
-        }
-        return invokePZ(window, __functionAddress);
+    public static @NativeType("bool") boolean SDL_StartTextInput(@NativeType("SDL_Window *") long window) {
+        return $.StartTextInput(window);
     }
 
     // --- [ SDL_StartTextInputWithProperties ] ---
 
     /** {@code bool SDL_StartTextInputWithProperties(SDL_Window * window, SDL_PropertiesID props)} */
-    @NativeType("bool")
-    public static boolean SDL_StartTextInputWithProperties(@NativeType("SDL_Window *") long window, @NativeType("SDL_PropertiesID") int props) {
-        long __functionAddress = Functions.StartTextInputWithProperties;
-        if (CHECKS) {
-            check(window);
-        }
-        return invokePZ(window, props, __functionAddress);
+    public static @NativeType("bool") boolean SDL_StartTextInputWithProperties(@NativeType("SDL_Window *") long window, @NativeType("SDL_PropertiesID") int props) {
+        return $.StartTextInputWithProperties(window, props);
     }
 
     // --- [ SDL_TextInputActive ] ---
 
     /** {@code bool SDL_TextInputActive(SDL_Window * window)} */
-    @NativeType("bool")
-    public static boolean SDL_TextInputActive(@NativeType("SDL_Window *") long window) {
-        long __functionAddress = Functions.TextInputActive;
-        if (CHECKS) {
-            check(window);
-        }
-        return invokePZ(window, __functionAddress);
+    public static @NativeType("bool") boolean SDL_TextInputActive(@NativeType("SDL_Window *") long window) {
+        return $.TextInputActive(window);
     }
 
     // --- [ SDL_StopTextInput ] ---
 
     /** {@code bool SDL_StopTextInput(SDL_Window * window)} */
-    @NativeType("bool")
-    public static boolean SDL_StopTextInput(@NativeType("SDL_Window *") long window) {
-        long __functionAddress = Functions.StopTextInput;
-        if (CHECKS) {
-            check(window);
-        }
-        return invokePZ(window, __functionAddress);
+    public static @NativeType("bool") boolean SDL_StopTextInput(@NativeType("SDL_Window *") long window) {
+        return $.StopTextInput(window);
     }
 
     // --- [ SDL_ClearComposition ] ---
 
     /** {@code bool SDL_ClearComposition(SDL_Window * window)} */
-    @NativeType("bool")
-    public static boolean SDL_ClearComposition(@NativeType("SDL_Window *") long window) {
-        long __functionAddress = Functions.ClearComposition;
-        if (CHECKS) {
-            check(window);
-        }
-        return invokePZ(window, __functionAddress);
+    public static @NativeType("bool") boolean SDL_ClearComposition(@NativeType("SDL_Window *") long window) {
+        return $.ClearComposition(window);
     }
 
     // --- [ SDL_SetTextInputArea ] ---
 
     /** {@code bool SDL_SetTextInputArea(SDL_Window * window, SDL_Rect const * rect, int cursor)} */
-    public static boolean nSDL_SetTextInputArea(long window, long rect, int cursor) {
-        long __functionAddress = Functions.SetTextInputArea;
-        if (CHECKS) {
-            check(window);
-        }
-        return invokePPZ(window, rect, cursor, __functionAddress);
-    }
-
-    /** {@code bool SDL_SetTextInputArea(SDL_Window * window, SDL_Rect const * rect, int cursor)} */
-    @NativeType("bool")
-    public static boolean SDL_SetTextInputArea(@NativeType("SDL_Window *") long window, @NativeType("SDL_Rect const *") SDL_Rect.@Nullable Buffer rect, int cursor) {
+    public static @NativeType("bool") boolean SDL_SetTextInputArea(@NativeType("SDL_Window *") long window, @NativeType("SDL_Rect const *") SDL_Rect.@Nullable Buffer rect, int cursor) {
         if (CHECKS) {
             checkSafe(rect, 1);
         }
-        return nSDL_SetTextInputArea(window, memAddressSafe(rect), cursor);
+        return $.SetTextInputArea(window, memAddressSafe(rect), cursor);
     }
 
     // --- [ SDL_GetTextInputArea ] ---
 
     /** {@code bool SDL_GetTextInputArea(SDL_Window * window, SDL_Rect * rect, int * cursor)} */
-    public static boolean nSDL_GetTextInputArea(long window, long rect, long cursor) {
-        long __functionAddress = Functions.GetTextInputArea;
-        if (CHECKS) {
-            check(window);
-        }
-        return invokePPPZ(window, rect, cursor, __functionAddress);
-    }
-
-    /** {@code bool SDL_GetTextInputArea(SDL_Window * window, SDL_Rect * rect, int * cursor)} */
-    @NativeType("bool")
-    public static boolean SDL_GetTextInputArea(@NativeType("SDL_Window *") long window, @NativeType("SDL_Rect *") SDL_Rect.@Nullable Buffer rect, @NativeType("int *") @Nullable IntBuffer cursor) {
+    public static @NativeType("bool") boolean SDL_GetTextInputArea(@NativeType("SDL_Window *") long window, @NativeType("SDL_Rect *") SDL_Rect.@Nullable Buffer rect, @Nullable @NativeType("int *") IntBuffer cursor) {
         if (CHECKS) {
             checkSafe(rect, 1);
             checkSafe(cursor, 1);
         }
-        return nSDL_GetTextInputArea(window, memAddressSafe(rect), memAddressSafe(cursor));
+        return $.GetTextInputArea(window, memAddressSafe(rect), memAddressSafe(cursor));
     }
 
     // --- [ SDL_HasScreenKeyboardSupport ] ---
 
     /** {@code bool SDL_HasScreenKeyboardSupport(void)} */
-    @NativeType("bool")
-    public static boolean SDL_HasScreenKeyboardSupport() {
-        long __functionAddress = Functions.HasScreenKeyboardSupport;
-        return invokeZ(__functionAddress);
+    public static @NativeType("bool") boolean SDL_HasScreenKeyboardSupport() {
+        return $.HasScreenKeyboardSupport();
     }
 
     // --- [ SDL_ScreenKeyboardShown ] ---
 
     /** {@code bool SDL_ScreenKeyboardShown(SDL_Window * window)} */
-    @NativeType("bool")
-    public static boolean SDL_ScreenKeyboardShown(@NativeType("SDL_Window *") long window) {
-        long __functionAddress = Functions.ScreenKeyboardShown;
-        if (CHECKS) {
-            check(window);
-        }
-        return invokePZ(window, __functionAddress);
+    public static @NativeType("bool") boolean SDL_ScreenKeyboardShown(@NativeType("SDL_Window *") long window) {
+        return $.ScreenKeyboardShown(window);
     }
 
 }

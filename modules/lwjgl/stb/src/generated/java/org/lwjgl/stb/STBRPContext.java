@@ -14,7 +14,6 @@ import org.lwjgl.system.*;
 
 import static org.lwjgl.system.Checks.*;
 import static org.lwjgl.system.MemoryUtil.*;
-import static org.lwjgl.system.MemoryStack.*;
 
 /**
  * <pre><code>
@@ -54,7 +53,7 @@ public class STBRPContext extends Struct<STBRPContext> implements NativeResource
     static {
         STBRPNode.createSafe(NULL);
 
-        Layout layout = __struct(
+        var layout = __struct(
             __member(4),
             __member(4),
             __member(4),
@@ -96,7 +95,8 @@ public class STBRPContext extends Struct<STBRPContext> implements NativeResource
      * <p>The created instance holds a strong reference to the container object.</p>
      */
     public STBRPContext(ByteBuffer container) {
-        super(memAddress(container), __checkContainer(container, SIZEOF));
+        __checkContainer(container, SIZEOF);
+        super(memAddress(container), container);
     }
 
     @Override
@@ -115,17 +115,13 @@ public class STBRPContext extends Struct<STBRPContext> implements NativeResource
     /** @return the value of the {@code num_nodes} field. */
     public int num_nodes() { return nnum_nodes(address()); }
     /** @return a {@link STBRPNode} view of the struct pointed to by the {@code active_head} field. */
-    @NativeType("stbrp_node *")
-    public @Nullable STBRPNode active_head() { return nactive_head(address()); }
+    public @Nullable @NativeType("stbrp_node *") STBRPNode active_head() { return nactive_head(address()); }
     /** @return a {@link STBRPNode} view of the struct pointed to by the {@code free_head} field. */
-    @NativeType("stbrp_node *")
-    public @Nullable STBRPNode free_head() { return nfree_head(address()); }
+    public @Nullable @NativeType("stbrp_node *") STBRPNode free_head() { return nfree_head(address()); }
     /** @return a {@link STBRPNode}.Buffer view of the {@code extra} field. */
-    @NativeType("stbrp_node[2]")
-    public STBRPNode.Buffer extra() { return nextra(address()); }
+    public @NativeType("stbrp_node[2]") STBRPNode.Buffer extra() { return nextra(address()); }
     /** @return a {@link STBRPNode} view of the struct at the specified index of the {@code extra} field. */
-    @NativeType("stbrp_node")
-    public STBRPNode extra(int index) { return nextra(address(), index); }
+    public @NativeType("stbrp_node") STBRPNode extra(int index) { return nextra(address(), index); }
 
     // -----------------------------------
 
@@ -141,7 +137,7 @@ public class STBRPContext extends Struct<STBRPContext> implements NativeResource
 
     /** Returns a new {@code STBRPContext} instance allocated with {@link BufferUtils}. */
     public static STBRPContext create() {
-        ByteBuffer container = BufferUtils.createByteBuffer(SIZEOF);
+        var container = BufferUtils.createByteBuffer(SIZEOF);
         return new STBRPContext(memAddress(container), container);
     }
 
@@ -179,7 +175,7 @@ public class STBRPContext extends Struct<STBRPContext> implements NativeResource
      * @param capacity the buffer capacity
      */
     public static STBRPContext.Buffer create(int capacity) {
-        ByteBuffer container = __create(capacity, SIZEOF);
+        var container = __create(capacity, SIZEOF);
         return new Buffer(memAddress(container), container, -1, 0, capacity, capacity);
     }
 
@@ -238,28 +234,26 @@ public class STBRPContext extends Struct<STBRPContext> implements NativeResource
 
     // -----------------------------------
 
-    /** Unsafe version of {@link #width}. */
+    /** Unsafe version of {@link #width() width}. */
     public static int nwidth(long struct) { return memGetInt(struct + STBRPContext.WIDTH); }
-    /** Unsafe version of {@link #height}. */
+    /** Unsafe version of {@link #height() height}. */
     public static int nheight(long struct) { return memGetInt(struct + STBRPContext.HEIGHT); }
-    /** Unsafe version of {@link #align}. */
+    /** Unsafe version of {@link #align() align}. */
     public static int nalign(long struct) { return memGetInt(struct + STBRPContext.ALIGN); }
-    /** Unsafe version of {@link #init_mode}. */
+    /** Unsafe version of {@link #init_mode() init_mode}. */
     public static int ninit_mode(long struct) { return memGetInt(struct + STBRPContext.INIT_MODE); }
-    /** Unsafe version of {@link #heuristic}. */
+    /** Unsafe version of {@link #heuristic() heuristic}. */
     public static int nheuristic(long struct) { return memGetInt(struct + STBRPContext.HEURISTIC); }
-    /** Unsafe version of {@link #num_nodes}. */
+    /** Unsafe version of {@link #num_nodes() num_nodes}. */
     public static int nnum_nodes(long struct) { return memGetInt(struct + STBRPContext.NUM_NODES); }
-    /** Unsafe version of {@link #active_head}. */
+    /** Unsafe version of {@link #active_head() active_head}. */
     public static @Nullable STBRPNode nactive_head(long struct) { return STBRPNode.createSafe(memGetAddress(struct + STBRPContext.ACTIVE_HEAD)); }
-    /** Unsafe version of {@link #free_head}. */
+    /** Unsafe version of {@link #free_head() free_head}. */
     public static @Nullable STBRPNode nfree_head(long struct) { return STBRPNode.createSafe(memGetAddress(struct + STBRPContext.FREE_HEAD)); }
-    /** Unsafe version of {@link #extra}. */
+    /** Unsafe version of {@link #extra() extra}. */
     public static STBRPNode.Buffer nextra(long struct) { return STBRPNode.create(struct + STBRPContext.EXTRA, 2); }
     /** Unsafe version of {@link #extra(int) extra}. */
-    public static STBRPNode nextra(long struct, int index) {
-        return STBRPNode.create(struct + STBRPContext.EXTRA + check(index, 2) * STBRPNode.SIZEOF);
-    }
+    public static STBRPNode nextra(long struct, int index) { return STBRPNode.create(struct + STBRPContext.EXTRA + check(index, 2) * STBRPNode.SIZEOF); }
 
     // -----------------------------------
 
@@ -317,17 +311,13 @@ public class STBRPContext extends Struct<STBRPContext> implements NativeResource
         /** @return the value of the {@code num_nodes} field. */
         public int num_nodes() { return STBRPContext.nnum_nodes(address()); }
         /** @return a {@link STBRPNode} view of the struct pointed to by the {@code active_head} field. */
-        @NativeType("stbrp_node *")
-        public @Nullable STBRPNode active_head() { return STBRPContext.nactive_head(address()); }
+        public @Nullable @NativeType("stbrp_node *") STBRPNode active_head() { return STBRPContext.nactive_head(address()); }
         /** @return a {@link STBRPNode} view of the struct pointed to by the {@code free_head} field. */
-        @NativeType("stbrp_node *")
-        public @Nullable STBRPNode free_head() { return STBRPContext.nfree_head(address()); }
+        public @Nullable @NativeType("stbrp_node *") STBRPNode free_head() { return STBRPContext.nfree_head(address()); }
         /** @return a {@link STBRPNode}.Buffer view of the {@code extra} field. */
-        @NativeType("stbrp_node[2]")
-        public STBRPNode.Buffer extra() { return STBRPContext.nextra(address()); }
+        public @NativeType("stbrp_node[2]") STBRPNode.Buffer extra() { return STBRPContext.nextra(address()); }
         /** @return a {@link STBRPNode} view of the struct at the specified index of the {@code extra} field. */
-        @NativeType("stbrp_node")
-        public STBRPNode extra(int index) { return STBRPContext.nextra(address(), index); }
+        public @NativeType("stbrp_node") STBRPNode extra(int index) { return STBRPContext.nextra(address(), index); }
 
     }
 

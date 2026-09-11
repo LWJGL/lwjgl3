@@ -5,25 +5,20 @@
  */
 package org.lwjgl.openxr;
 
-/** Wraps an {@code XrCameraCaptureSessionBD} handle. */
-public class XrCameraCaptureSessionBD extends DispatchableHandle {
+/**
+ * Wraps an {@code XrCameraCaptureSessionBD} handle.
+ *
+ * @param address        the native {@code XrCameraCaptureSessionBD} handle
+ * @param cameraDeviceBD the {@code XrCameraDeviceBD} from which {@code address} was created
+ */
+public record XrCameraCaptureSessionBD(
+    long address,
+    XrCameraDeviceBD cameraDeviceBD
+) implements DispatchableHandle {
 
-    private final XrCameraDeviceBD cameraDeviceBD;
-
-    /**
-     * Creates an {@code XrCameraCaptureSessionBD} using the specified native handle and {@code XrCameraDeviceBD}.
-     *
-     * @param handle         the native {@code XrCameraCaptureSessionBD} handle
-     * @param cameraDeviceBD the {@code XrCameraDeviceBD} from which {@code handle} was created
-     */
-    public XrCameraCaptureSessionBD(long handle, XrCameraDeviceBD cameraDeviceBD) {
-        super(handle, cameraDeviceBD.getCapabilities());
-        this.cameraDeviceBD = cameraDeviceBD;
-    }
-
-    /** Returns the {@code XrCameraDeviceBD} from which this handle was created. */
-    public XrCameraDeviceBD getCameraDeviceBD() {
-        return cameraDeviceBD;
+    @Override
+    public XRCapabilities capabilities() {
+        return cameraDeviceBD.capabilities();
     }
 
 }

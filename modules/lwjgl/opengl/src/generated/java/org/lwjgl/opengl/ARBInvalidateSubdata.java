@@ -79,14 +79,4 @@ public class ARBInvalidateSubdata {
         GL43C.glInvalidateSubFramebuffer(target, attachment, x, y, width, height);
     }
 
-    /** {@code void glInvalidateFramebuffer(GLenum target, GLsizei numAttachments, GLenum const * attachments)} */
-    public static void glInvalidateFramebuffer(@NativeType("GLenum") int target, @NativeType("GLenum const *") int[] attachments) {
-        GL43C.glInvalidateFramebuffer(target, attachments);
-    }
-
-    /** {@code void glInvalidateSubFramebuffer(GLenum target, GLsizei numAttachments, GLenum const * attachments, GLint x, GLint y, GLsizei width, GLsizei height)} */
-    public static void glInvalidateSubFramebuffer(@NativeType("GLenum") int target, @NativeType("GLenum const *") int[] attachments, @NativeType("GLint") int x, @NativeType("GLint") int y, @NativeType("GLsizei") int width, @NativeType("GLsizei") int height) {
-        GL43C.glInvalidateSubFramebuffer(target, attachments, x, y, width, height);
-    }
-
 }

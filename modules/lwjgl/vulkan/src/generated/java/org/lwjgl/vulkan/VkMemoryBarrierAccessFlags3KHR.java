@@ -13,7 +13,6 @@ import org.lwjgl.*;
 import org.lwjgl.system.*;
 
 import static org.lwjgl.system.MemoryUtil.*;
-import static org.lwjgl.system.MemoryStack.*;
 
 /**
  * <pre>{@code
@@ -40,7 +39,7 @@ public class VkMemoryBarrierAccessFlags3KHR extends Struct<VkMemoryBarrierAccess
         DSTACCESSMASK3;
 
     static {
-        Layout layout = __struct(
+        var layout = __struct(
             __member(4),
             __member(POINTER_SIZE),
             __member(8),
@@ -72,24 +71,21 @@ public class VkMemoryBarrierAccessFlags3KHR extends Struct<VkMemoryBarrierAccess
      * <p>The created instance holds a strong reference to the container object.</p>
      */
     public VkMemoryBarrierAccessFlags3KHR(ByteBuffer container) {
-        super(memAddress(container), __checkContainer(container, SIZEOF));
+        __checkContainer(container, SIZEOF);
+        super(memAddress(container), container);
     }
 
     @Override
     public int sizeof() { return SIZEOF; }
 
     /** @return the value of the {@code sType} field. */
-    @NativeType("VkStructureType")
-    public int sType() { return nsType(address()); }
+    public @NativeType("VkStructureType") int sType() { return nsType(address()); }
     /** @return the value of the {@code pNext} field. */
-    @NativeType("void const *")
-    public long pNext() { return npNext(address()); }
+    public @NativeType("void const *") long pNext() { return npNext(address()); }
     /** @return the value of the {@code srcAccessMask3} field. */
-    @NativeType("VkAccessFlags3KHR")
-    public long srcAccessMask3() { return nsrcAccessMask3(address()); }
+    public @NativeType("VkAccessFlags3KHR") long srcAccessMask3() { return nsrcAccessMask3(address()); }
     /** @return the value of the {@code dstAccessMask3} field. */
-    @NativeType("VkAccessFlags3KHR")
-    public long dstAccessMask3() { return ndstAccessMask3(address()); }
+    public @NativeType("VkAccessFlags3KHR") long dstAccessMask3() { return ndstAccessMask3(address()); }
 
     /** Sets the specified value to the {@code sType} field. */
     public VkMemoryBarrierAccessFlags3KHR sType(@NativeType("VkStructureType") int value) { nsType(address(), value); return this; }
@@ -113,7 +109,6 @@ public class VkMemoryBarrierAccessFlags3KHR extends Struct<VkMemoryBarrierAccess
         pNext(pNext);
         srcAccessMask3(srcAccessMask3);
         dstAccessMask3(dstAccessMask3);
-
         return this;
     }
 
@@ -143,7 +138,7 @@ public class VkMemoryBarrierAccessFlags3KHR extends Struct<VkMemoryBarrierAccess
 
     /** Returns a new {@code VkMemoryBarrierAccessFlags3KHR} instance allocated with {@link BufferUtils}. */
     public static VkMemoryBarrierAccessFlags3KHR create() {
-        ByteBuffer container = BufferUtils.createByteBuffer(SIZEOF);
+        var container = BufferUtils.createByteBuffer(SIZEOF);
         return new VkMemoryBarrierAccessFlags3KHR(memAddress(container), container);
     }
 
@@ -181,7 +176,7 @@ public class VkMemoryBarrierAccessFlags3KHR extends Struct<VkMemoryBarrierAccess
      * @param capacity the buffer capacity
      */
     public static VkMemoryBarrierAccessFlags3KHR.Buffer create(int capacity) {
-        ByteBuffer container = __create(capacity, SIZEOF);
+        var container = __create(capacity, SIZEOF);
         return new Buffer(memAddress(container), container, -1, 0, capacity, capacity);
     }
 
@@ -240,13 +235,13 @@ public class VkMemoryBarrierAccessFlags3KHR extends Struct<VkMemoryBarrierAccess
 
     // -----------------------------------
 
-    /** Unsafe version of {@link #sType}. */
+    /** Unsafe version of {@link #sType() sType}. */
     public static int nsType(long struct) { return memGetInt(struct + VkMemoryBarrierAccessFlags3KHR.STYPE); }
-    /** Unsafe version of {@link #pNext}. */
+    /** Unsafe version of {@link #pNext() pNext}. */
     public static long npNext(long struct) { return memGetAddress(struct + VkMemoryBarrierAccessFlags3KHR.PNEXT); }
-    /** Unsafe version of {@link #srcAccessMask3}. */
+    /** Unsafe version of {@link #srcAccessMask3() srcAccessMask3}. */
     public static long nsrcAccessMask3(long struct) { return memGetLong(struct + VkMemoryBarrierAccessFlags3KHR.SRCACCESSMASK3); }
-    /** Unsafe version of {@link #dstAccessMask3}. */
+    /** Unsafe version of {@link #dstAccessMask3() dstAccessMask3}. */
     public static long ndstAccessMask3(long struct) { return memGetLong(struct + VkMemoryBarrierAccessFlags3KHR.DSTACCESSMASK3); }
 
     /** Unsafe version of {@link #sType(int) sType}. */
@@ -302,17 +297,13 @@ public class VkMemoryBarrierAccessFlags3KHR extends Struct<VkMemoryBarrierAccess
         }
 
         /** @return the value of the {@code sType} field. */
-        @NativeType("VkStructureType")
-        public int sType() { return VkMemoryBarrierAccessFlags3KHR.nsType(address()); }
+        public @NativeType("VkStructureType") int sType() { return VkMemoryBarrierAccessFlags3KHR.nsType(address()); }
         /** @return the value of the {@code pNext} field. */
-        @NativeType("void const *")
-        public long pNext() { return VkMemoryBarrierAccessFlags3KHR.npNext(address()); }
+        public @NativeType("void const *") long pNext() { return VkMemoryBarrierAccessFlags3KHR.npNext(address()); }
         /** @return the value of the {@code srcAccessMask3} field. */
-        @NativeType("VkAccessFlags3KHR")
-        public long srcAccessMask3() { return VkMemoryBarrierAccessFlags3KHR.nsrcAccessMask3(address()); }
+        public @NativeType("VkAccessFlags3KHR") long srcAccessMask3() { return VkMemoryBarrierAccessFlags3KHR.nsrcAccessMask3(address()); }
         /** @return the value of the {@code dstAccessMask3} field. */
-        @NativeType("VkAccessFlags3KHR")
-        public long dstAccessMask3() { return VkMemoryBarrierAccessFlags3KHR.ndstAccessMask3(address()); }
+        public @NativeType("VkAccessFlags3KHR") long dstAccessMask3() { return VkMemoryBarrierAccessFlags3KHR.ndstAccessMask3(address()); }
 
         /** Sets the specified value to the {@code sType} field. */
         public VkMemoryBarrierAccessFlags3KHR.Buffer sType(@NativeType("VkStructureType") int value) { VkMemoryBarrierAccessFlags3KHR.nsType(address(), value); return this; }

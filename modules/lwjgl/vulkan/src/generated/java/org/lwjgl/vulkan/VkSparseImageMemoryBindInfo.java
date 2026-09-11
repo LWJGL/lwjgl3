@@ -14,7 +14,6 @@ import org.lwjgl.system.*;
 
 import static org.lwjgl.system.Checks.*;
 import static org.lwjgl.system.MemoryUtil.*;
-import static org.lwjgl.system.MemoryStack.*;
 
 /**
  * <pre><code>
@@ -39,7 +38,7 @@ public class VkSparseImageMemoryBindInfo extends Struct<VkSparseImageMemoryBindI
         PBINDS;
 
     static {
-        Layout layout = __struct(
+        var layout = __struct(
             __member(8),
             __member(4),
             __member(POINTER_SIZE)
@@ -69,21 +68,19 @@ public class VkSparseImageMemoryBindInfo extends Struct<VkSparseImageMemoryBindI
      * <p>The created instance holds a strong reference to the container object.</p>
      */
     public VkSparseImageMemoryBindInfo(ByteBuffer container) {
-        super(memAddress(container), __checkContainer(container, SIZEOF));
+        __checkContainer(container, SIZEOF);
+        super(memAddress(container), container);
     }
 
     @Override
     public int sizeof() { return SIZEOF; }
 
     /** @return the value of the {@code image} field. */
-    @NativeType("VkImage")
-    public long image() { return nimage(address()); }
+    public @NativeType("VkImage") long image() { return nimage(address()); }
     /** @return the value of the {@code bindCount} field. */
-    @NativeType("uint32_t")
-    public int bindCount() { return nbindCount(address()); }
+    public @NativeType("uint32_t") int bindCount() { return nbindCount(address()); }
     /** @return a {@link VkSparseImageMemoryBind.Buffer} view of the struct array pointed to by the {@code pBinds} field. */
-    @NativeType("VkSparseImageMemoryBind const *")
-    public VkSparseImageMemoryBind.Buffer pBinds() { return npBinds(address()); }
+    public @NativeType("VkSparseImageMemoryBind const *") VkSparseImageMemoryBind.Buffer pBinds() { return npBinds(address()); }
 
     /** Sets the specified value to the {@code image} field. */
     public VkSparseImageMemoryBindInfo image(@NativeType("VkImage") long value) { nimage(address(), value); return this; }
@@ -97,7 +94,6 @@ public class VkSparseImageMemoryBindInfo extends Struct<VkSparseImageMemoryBindI
     ) {
         image(image);
         pBinds(pBinds);
-
         return this;
     }
 
@@ -127,7 +123,7 @@ public class VkSparseImageMemoryBindInfo extends Struct<VkSparseImageMemoryBindI
 
     /** Returns a new {@code VkSparseImageMemoryBindInfo} instance allocated with {@link BufferUtils}. */
     public static VkSparseImageMemoryBindInfo create() {
-        ByteBuffer container = BufferUtils.createByteBuffer(SIZEOF);
+        var container = BufferUtils.createByteBuffer(SIZEOF);
         return new VkSparseImageMemoryBindInfo(memAddress(container), container);
     }
 
@@ -165,7 +161,7 @@ public class VkSparseImageMemoryBindInfo extends Struct<VkSparseImageMemoryBindI
      * @param capacity the buffer capacity
      */
     public static VkSparseImageMemoryBindInfo.Buffer create(int capacity) {
-        ByteBuffer container = __create(capacity, SIZEOF);
+        var container = __create(capacity, SIZEOF);
         return new Buffer(memAddress(container), container, -1, 0, capacity, capacity);
     }
 
@@ -224,11 +220,11 @@ public class VkSparseImageMemoryBindInfo extends Struct<VkSparseImageMemoryBindI
 
     // -----------------------------------
 
-    /** Unsafe version of {@link #image}. */
+    /** Unsafe version of {@link #image() image}. */
     public static long nimage(long struct) { return memGetLong(struct + VkSparseImageMemoryBindInfo.IMAGE); }
-    /** Unsafe version of {@link #bindCount}. */
+    /** Unsafe version of {@link #bindCount() bindCount}. */
     public static int nbindCount(long struct) { return memGetInt(struct + VkSparseImageMemoryBindInfo.BINDCOUNT); }
-    /** Unsafe version of {@link #pBinds}. */
+    /** Unsafe version of {@link #pBinds() pBinds}. */
     public static VkSparseImageMemoryBind.Buffer npBinds(long struct) { return VkSparseImageMemoryBind.create(memGetAddress(struct + VkSparseImageMemoryBindInfo.PBINDS), nbindCount(struct)); }
 
     /** Unsafe version of {@link #image(long) image}. */
@@ -236,7 +232,10 @@ public class VkSparseImageMemoryBindInfo extends Struct<VkSparseImageMemoryBindI
     /** Sets the specified value to the {@code bindCount} field of the specified {@code struct}. */
     public static void nbindCount(long struct, int value) { memPutInt(struct + VkSparseImageMemoryBindInfo.BINDCOUNT, value); }
     /** Unsafe version of {@link #pBinds(VkSparseImageMemoryBind.Buffer) pBinds}. */
-    public static void npBinds(long struct, VkSparseImageMemoryBind.Buffer value) { memPutAddress(struct + VkSparseImageMemoryBindInfo.PBINDS, value.address()); nbindCount(struct, value.remaining()); }
+    public static void npBinds(long struct, VkSparseImageMemoryBind.Buffer value) {
+        memPutAddress(struct + VkSparseImageMemoryBindInfo.PBINDS, value.address());
+        nbindCount(struct, value.remaining());
+    }
 
     /**
      * Validates pointer members that should not be {@code NULL}.
@@ -291,14 +290,11 @@ public class VkSparseImageMemoryBindInfo extends Struct<VkSparseImageMemoryBindI
         }
 
         /** @return the value of the {@code image} field. */
-        @NativeType("VkImage")
-        public long image() { return VkSparseImageMemoryBindInfo.nimage(address()); }
+        public @NativeType("VkImage") long image() { return VkSparseImageMemoryBindInfo.nimage(address()); }
         /** @return the value of the {@code bindCount} field. */
-        @NativeType("uint32_t")
-        public int bindCount() { return VkSparseImageMemoryBindInfo.nbindCount(address()); }
+        public @NativeType("uint32_t") int bindCount() { return VkSparseImageMemoryBindInfo.nbindCount(address()); }
         /** @return a {@link VkSparseImageMemoryBind.Buffer} view of the struct array pointed to by the {@code pBinds} field. */
-        @NativeType("VkSparseImageMemoryBind const *")
-        public VkSparseImageMemoryBind.Buffer pBinds() { return VkSparseImageMemoryBindInfo.npBinds(address()); }
+        public @NativeType("VkSparseImageMemoryBind const *") VkSparseImageMemoryBind.Buffer pBinds() { return VkSparseImageMemoryBindInfo.npBinds(address()); }
 
         /** Sets the specified value to the {@code image} field. */
         public VkSparseImageMemoryBindInfo.Buffer image(@NativeType("VkImage") long value) { VkSparseImageMemoryBindInfo.nimage(address(), value); return this; }

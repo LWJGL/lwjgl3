@@ -5,12 +5,23 @@
  */
 package org.lwjgl.openxr;
 
-import org.lwjgl.system.*;
+import java.lang.foreign.*;
 
-import static org.lwjgl.system.Checks.*;
-import static org.lwjgl.system.JNI.*;
+import org.lwjgl.system.*;
+import org.lwjgl.system.ffm.*;
+
+import static org.lwjgl.system.ffm.FFM.*;
 
 public class METABodyTrackingCalibration {
+
+    public static final Binding $ = ffmGenerate(Binding.class, XR.LIBRARY_CONFIG);
+
+    @FFMFunctionAddress
+    @FFMPrefix("xr")
+    public interface Binding {
+        int SuggestBodyTrackingCalibrationOverrideMETA(MemorySegment __functionAddress, @FFMPointer long bodyTracker, @FFMPointer long calibrationInfo);
+        int ResetBodyTrackingCalibrationMETA(MemorySegment __functionAddress, @FFMPointer long bodyTracker);
+    }
 
     public static final int XR_META_body_tracking_calibration_SPEC_VERSION = 1;
 
@@ -34,29 +45,21 @@ public class METABodyTrackingCalibration {
 
     /** {@code XrResult xrSuggestBodyTrackingCalibrationOverrideMETA(XrBodyTrackerFB bodyTracker, XrBodyTrackingCalibrationInfoMETA const * calibrationInfo)} */
     public static int nxrSuggestBodyTrackingCalibrationOverrideMETA(XrBodyTrackerFB bodyTracker, long calibrationInfo) {
-        long __functionAddress = bodyTracker.getCapabilities().xrSuggestBodyTrackingCalibrationOverrideMETA;
-        if (CHECKS) {
-            check(__functionAddress);
-        }
-        return callPPI(bodyTracker.address(), calibrationInfo, __functionAddress);
+        var __functionAddress = bodyTracker.capabilities().xrSuggestBodyTrackingCalibrationOverrideMETA;
+        return $.SuggestBodyTrackingCalibrationOverrideMETA(__functionAddress, bodyTracker.address(), calibrationInfo);
     }
 
     /** {@code XrResult xrSuggestBodyTrackingCalibrationOverrideMETA(XrBodyTrackerFB bodyTracker, XrBodyTrackingCalibrationInfoMETA const * calibrationInfo)} */
-    @NativeType("XrResult")
-    public static int xrSuggestBodyTrackingCalibrationOverrideMETA(XrBodyTrackerFB bodyTracker, @NativeType("XrBodyTrackingCalibrationInfoMETA const *") XrBodyTrackingCalibrationInfoMETA calibrationInfo) {
+    public static @NativeType("XrResult") int xrSuggestBodyTrackingCalibrationOverrideMETA(XrBodyTrackerFB bodyTracker, @NativeType("XrBodyTrackingCalibrationInfoMETA const *") XrBodyTrackingCalibrationInfoMETA calibrationInfo) {
         return nxrSuggestBodyTrackingCalibrationOverrideMETA(bodyTracker, calibrationInfo.address());
     }
 
     // --- [ xrResetBodyTrackingCalibrationMETA ] ---
 
     /** {@code XrResult xrResetBodyTrackingCalibrationMETA(XrBodyTrackerFB bodyTracker)} */
-    @NativeType("XrResult")
-    public static int xrResetBodyTrackingCalibrationMETA(XrBodyTrackerFB bodyTracker) {
-        long __functionAddress = bodyTracker.getCapabilities().xrResetBodyTrackingCalibrationMETA;
-        if (CHECKS) {
-            check(__functionAddress);
-        }
-        return callPI(bodyTracker.address(), __functionAddress);
+    public static @NativeType("XrResult") int xrResetBodyTrackingCalibrationMETA(XrBodyTrackerFB bodyTracker) {
+        var __functionAddress = bodyTracker.capabilities().xrResetBodyTrackingCalibrationMETA;
+        return $.ResetBodyTrackingCalibrationMETA(__functionAddress, bodyTracker.address());
     }
 
 }

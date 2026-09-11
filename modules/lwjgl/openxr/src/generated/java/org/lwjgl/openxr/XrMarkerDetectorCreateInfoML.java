@@ -13,7 +13,6 @@ import org.lwjgl.*;
 import org.lwjgl.system.*;
 
 import static org.lwjgl.system.MemoryUtil.*;
-import static org.lwjgl.system.MemoryStack.*;
 
 /**
  * <pre>{@code
@@ -40,7 +39,7 @@ public class XrMarkerDetectorCreateInfoML extends Struct<XrMarkerDetectorCreateI
         MARKERTYPE;
 
     static {
-        Layout layout = __struct(
+        var layout = __struct(
             __member(4),
             __member(POINTER_SIZE),
             __member(4),
@@ -72,24 +71,21 @@ public class XrMarkerDetectorCreateInfoML extends Struct<XrMarkerDetectorCreateI
      * <p>The created instance holds a strong reference to the container object.</p>
      */
     public XrMarkerDetectorCreateInfoML(ByteBuffer container) {
-        super(memAddress(container), __checkContainer(container, SIZEOF));
+        __checkContainer(container, SIZEOF);
+        super(memAddress(container), container);
     }
 
     @Override
     public int sizeof() { return SIZEOF; }
 
     /** @return the value of the {@code type} field. */
-    @NativeType("XrStructureType")
-    public int type() { return ntype(address()); }
+    public @NativeType("XrStructureType") int type() { return ntype(address()); }
     /** @return the value of the {@code next} field. */
-    @NativeType("void const *")
-    public long next() { return nnext(address()); }
+    public @NativeType("void const *") long next() { return nnext(address()); }
     /** @return the value of the {@code profile} field. */
-    @NativeType("XrMarkerDetectorProfileML")
-    public int profile() { return nprofile(address()); }
+    public @NativeType("XrMarkerDetectorProfileML") int profile() { return nprofile(address()); }
     /** @return the value of the {@code markerType} field. */
-    @NativeType("XrMarkerTypeML")
-    public int markerType() { return nmarkerType(address()); }
+    public @NativeType("XrMarkerTypeML") int markerType() { return nmarkerType(address()); }
 
     /** Sets the specified value to the {@code type} field. */
     public XrMarkerDetectorCreateInfoML type(@NativeType("XrStructureType") int value) { ntype(address(), value); return this; }
@@ -121,7 +117,6 @@ public class XrMarkerDetectorCreateInfoML extends Struct<XrMarkerDetectorCreateI
         next(next);
         profile(profile);
         markerType(markerType);
-
         return this;
     }
 
@@ -151,7 +146,7 @@ public class XrMarkerDetectorCreateInfoML extends Struct<XrMarkerDetectorCreateI
 
     /** Returns a new {@code XrMarkerDetectorCreateInfoML} instance allocated with {@link BufferUtils}. */
     public static XrMarkerDetectorCreateInfoML create() {
-        ByteBuffer container = BufferUtils.createByteBuffer(SIZEOF);
+        var container = BufferUtils.createByteBuffer(SIZEOF);
         return new XrMarkerDetectorCreateInfoML(memAddress(container), container);
     }
 
@@ -189,7 +184,7 @@ public class XrMarkerDetectorCreateInfoML extends Struct<XrMarkerDetectorCreateI
      * @param capacity the buffer capacity
      */
     public static XrMarkerDetectorCreateInfoML.Buffer create(int capacity) {
-        ByteBuffer container = __create(capacity, SIZEOF);
+        var container = __create(capacity, SIZEOF);
         return new Buffer(memAddress(container), container, -1, 0, capacity, capacity);
     }
 
@@ -248,13 +243,13 @@ public class XrMarkerDetectorCreateInfoML extends Struct<XrMarkerDetectorCreateI
 
     // -----------------------------------
 
-    /** Unsafe version of {@link #type}. */
+    /** Unsafe version of {@link #type() type}. */
     public static int ntype(long struct) { return memGetInt(struct + XrMarkerDetectorCreateInfoML.TYPE); }
-    /** Unsafe version of {@link #next}. */
+    /** Unsafe version of {@link #next() next}. */
     public static long nnext(long struct) { return memGetAddress(struct + XrMarkerDetectorCreateInfoML.NEXT); }
-    /** Unsafe version of {@link #profile}. */
+    /** Unsafe version of {@link #profile() profile}. */
     public static int nprofile(long struct) { return memGetInt(struct + XrMarkerDetectorCreateInfoML.PROFILE); }
-    /** Unsafe version of {@link #markerType}. */
+    /** Unsafe version of {@link #markerType() markerType}. */
     public static int nmarkerType(long struct) { return memGetInt(struct + XrMarkerDetectorCreateInfoML.MARKERTYPE); }
 
     /** Unsafe version of {@link #type(int) type}. */
@@ -310,17 +305,13 @@ public class XrMarkerDetectorCreateInfoML extends Struct<XrMarkerDetectorCreateI
         }
 
         /** @return the value of the {@code type} field. */
-        @NativeType("XrStructureType")
-        public int type() { return XrMarkerDetectorCreateInfoML.ntype(address()); }
+        public @NativeType("XrStructureType") int type() { return XrMarkerDetectorCreateInfoML.ntype(address()); }
         /** @return the value of the {@code next} field. */
-        @NativeType("void const *")
-        public long next() { return XrMarkerDetectorCreateInfoML.nnext(address()); }
+        public @NativeType("void const *") long next() { return XrMarkerDetectorCreateInfoML.nnext(address()); }
         /** @return the value of the {@code profile} field. */
-        @NativeType("XrMarkerDetectorProfileML")
-        public int profile() { return XrMarkerDetectorCreateInfoML.nprofile(address()); }
+        public @NativeType("XrMarkerDetectorProfileML") int profile() { return XrMarkerDetectorCreateInfoML.nprofile(address()); }
         /** @return the value of the {@code markerType} field. */
-        @NativeType("XrMarkerTypeML")
-        public int markerType() { return XrMarkerDetectorCreateInfoML.nmarkerType(address()); }
+        public @NativeType("XrMarkerTypeML") int markerType() { return XrMarkerDetectorCreateInfoML.nmarkerType(address()); }
 
         /** Sets the specified value to the {@code type} field. */
         public XrMarkerDetectorCreateInfoML.Buffer type(@NativeType("XrStructureType") int value) { XrMarkerDetectorCreateInfoML.ntype(address(), value); return this; }

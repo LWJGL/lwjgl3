@@ -14,7 +14,6 @@ import org.lwjgl.system.*;
 
 import static org.lwjgl.system.Checks.*;
 import static org.lwjgl.system.MemoryUtil.*;
-import static org.lwjgl.system.MemoryStack.*;
 
 /**
  * <pre>{@code
@@ -38,7 +37,7 @@ public class AIMetaDataEntry extends Struct<AIMetaDataEntry> implements NativeRe
         MDATA;
 
     static {
-        Layout layout = __struct(
+        var layout = __struct(
             __member(4),
             __member(POINTER_SIZE)
         );
@@ -66,18 +65,17 @@ public class AIMetaDataEntry extends Struct<AIMetaDataEntry> implements NativeRe
      * <p>The created instance holds a strong reference to the container object.</p>
      */
     public AIMetaDataEntry(ByteBuffer container) {
-        super(memAddress(container), __checkContainer(container, SIZEOF));
+        __checkContainer(container, SIZEOF);
+        super(memAddress(container), container);
     }
 
     @Override
     public int sizeof() { return SIZEOF; }
 
     /** @return the value of the {@code mType} field. */
-    @NativeType("aiMetadataType")
-    public int mType() { return nmType(address()); }
+    public @NativeType("aiMetadataType") int mType() { return nmType(address()); }
     /** @return a {@link ByteBuffer} view of the data pointed to by the {@code mData} field. */
-    @NativeType("void *")
-    public ByteBuffer mData(int capacity) { return nmData(address(), capacity); }
+    public @NativeType("void *") ByteBuffer mData(int capacity) { return nmData(address(), capacity); }
 
     /** Sets the specified value to the {@code mType} field. */
     public AIMetaDataEntry mType(@NativeType("aiMetadataType") int value) { nmType(address(), value); return this; }
@@ -91,7 +89,6 @@ public class AIMetaDataEntry extends Struct<AIMetaDataEntry> implements NativeRe
     ) {
         mType(mType);
         mData(mData);
-
         return this;
     }
 
@@ -121,7 +118,7 @@ public class AIMetaDataEntry extends Struct<AIMetaDataEntry> implements NativeRe
 
     /** Returns a new {@code AIMetaDataEntry} instance allocated with {@link BufferUtils}. */
     public static AIMetaDataEntry create() {
-        ByteBuffer container = BufferUtils.createByteBuffer(SIZEOF);
+        var container = BufferUtils.createByteBuffer(SIZEOF);
         return new AIMetaDataEntry(memAddress(container), container);
     }
 
@@ -159,7 +156,7 @@ public class AIMetaDataEntry extends Struct<AIMetaDataEntry> implements NativeRe
      * @param capacity the buffer capacity
      */
     public static AIMetaDataEntry.Buffer create(int capacity) {
-        ByteBuffer container = __create(capacity, SIZEOF);
+        var container = __create(capacity, SIZEOF);
         return new Buffer(memAddress(container), container, -1, 0, capacity, capacity);
     }
 
@@ -218,7 +215,7 @@ public class AIMetaDataEntry extends Struct<AIMetaDataEntry> implements NativeRe
 
     // -----------------------------------
 
-    /** Unsafe version of {@link #mType}. */
+    /** Unsafe version of {@link #mType() mType}. */
     public static int nmType(long struct) { return memGetInt(struct + AIMetaDataEntry.MTYPE); }
     /** Unsafe version of {@link #mData(int) mData}. */
     public static ByteBuffer nmData(long struct, int capacity) { return memByteBuffer(memGetAddress(struct + AIMetaDataEntry.MDATA), capacity); }
@@ -281,11 +278,9 @@ public class AIMetaDataEntry extends Struct<AIMetaDataEntry> implements NativeRe
         }
 
         /** @return the value of the {@code mType} field. */
-        @NativeType("aiMetadataType")
-        public int mType() { return AIMetaDataEntry.nmType(address()); }
+        public @NativeType("aiMetadataType") int mType() { return AIMetaDataEntry.nmType(address()); }
         /** @return a {@link ByteBuffer} view of the data pointed to by the {@code mData} field. */
-        @NativeType("void *")
-        public ByteBuffer mData(int capacity) { return AIMetaDataEntry.nmData(address(), capacity); }
+        public @NativeType("void *") ByteBuffer mData(int capacity) { return AIMetaDataEntry.nmData(address(), capacity); }
 
         /** Sets the specified value to the {@code mType} field. */
         public AIMetaDataEntry.Buffer mType(@NativeType("aiMetadataType") int value) { AIMetaDataEntry.nmType(address(), value); return this; }

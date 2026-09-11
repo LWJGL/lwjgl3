@@ -8,41 +8,31 @@ package org.lwjgl.system.rpmalloc;
 import org.jspecify.annotations.*;
 
 import org.lwjgl.system.*;
+import org.lwjgl.system.ffm.*;
 
 import static org.lwjgl.system.MemoryUtil.*;
+import static org.lwjgl.system.ffm.FFM.*;
 
 /** Callback function: {@link #invoke (* anonymous)} */
-public abstract class rpmalloc_interface_memory_commit extends Callback implements rpmalloc_interface_memory_commitI {
+@FunctionalInterface
+@NativeType("int (*) (void *, size_t)")
+public interface rpmalloc_interface_memory_commit extends Callback {
 
-    /**
-     * Creates a {@code rpmalloc_interface_memory_commit} instance from the specified function pointer.
-     *
-     * @return the new {@code rpmalloc_interface_memory_commit}
-     */
-    public static rpmalloc_interface_memory_commit create(long functionPointer) { return create(Callback.get(functionPointer), functionPointer); }
+    UpcallBinder<rpmalloc_interface_memory_commit> $ = ffmUpcall(rpmalloc_interface_memory_commit.class, RPmalloc.LazyInit.BINDER_CONFIG);
+
+    @Override
+    default UpcallBinder<rpmalloc_interface_memory_commit> binder() { return $; }
+
+    /** Creates a {@code rpmalloc_interface_memory_commit} instance from the specified function pointer. */
+    static rpmalloc_interface_memory_commit create(long functionPointer) { return $.container(Upcalls.get(functionPointer), functionPointer); }
 
     /** Like {@link #create(long) create}, but returns {@code null} if {@code functionPointer} is {@code NULL}. */
-    public static @Nullable rpmalloc_interface_memory_commit createSafe(long functionPointer) { return functionPointer == NULL ? null : create(functionPointer); }
+    static @Nullable rpmalloc_interface_memory_commit createSafe(long functionPointer) { return functionPointer == NULL ? null : create(functionPointer); }
 
-    /** Creates a {@code rpmalloc_interface_memory_commit} instance that delegates to the specified {@code rpmalloc_interface_memory_commitI} instance. */
-    public static rpmalloc_interface_memory_commit create(rpmalloc_interface_memory_commitI instance) { return create(instance, instance.address()); }
+    /** Creates a {@code rpmalloc_interface_memory_commit} instance that delegates to the specified callback. */
+    static rpmalloc_interface_memory_commit create(rpmalloc_interface_memory_commit instance) { return $.container(instance, instance.address()); }
 
-    private static rpmalloc_interface_memory_commit create(rpmalloc_interface_memory_commitI instance, long functionPointer) {
-        return instance instanceof rpmalloc_interface_memory_commit
-            ? (rpmalloc_interface_memory_commit)instance
-            : new rpmalloc_interface_memory_commit(functionPointer) {
-                @Override public int invoke(long address, long size) {
-                    return instance.invoke(address, size);
-                }
-            };
-    }
-
-    protected rpmalloc_interface_memory_commit() {
-        super(DESCRIPTOR);
-    }
-
-    rpmalloc_interface_memory_commit(long functionPointer) {
-        super(functionPointer);
-    }
+    /** {@code int (*) (void * address, size_t size)} */
+    int invoke(@FFMPointer @NativeType("void *") long address, @FFMPointer @NativeType("size_t") long size);
 
 }

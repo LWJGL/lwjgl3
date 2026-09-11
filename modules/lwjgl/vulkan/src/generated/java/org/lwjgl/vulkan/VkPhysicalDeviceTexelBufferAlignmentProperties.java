@@ -13,7 +13,6 @@ import org.lwjgl.*;
 import org.lwjgl.system.*;
 
 import static org.lwjgl.system.MemoryUtil.*;
-import static org.lwjgl.system.MemoryStack.*;
 
 /**
  * <pre>{@code
@@ -44,7 +43,7 @@ public class VkPhysicalDeviceTexelBufferAlignmentProperties extends Struct<VkPhy
         UNIFORMTEXELBUFFEROFFSETSINGLETEXELALIGNMENT;
 
     static {
-        Layout layout = __struct(
+        var layout = __struct(
             __member(4),
             __member(POINTER_SIZE),
             __member(8),
@@ -80,30 +79,25 @@ public class VkPhysicalDeviceTexelBufferAlignmentProperties extends Struct<VkPhy
      * <p>The created instance holds a strong reference to the container object.</p>
      */
     public VkPhysicalDeviceTexelBufferAlignmentProperties(ByteBuffer container) {
-        super(memAddress(container), __checkContainer(container, SIZEOF));
+        __checkContainer(container, SIZEOF);
+        super(memAddress(container), container);
     }
 
     @Override
     public int sizeof() { return SIZEOF; }
 
     /** @return the value of the {@code sType} field. */
-    @NativeType("VkStructureType")
-    public int sType() { return nsType(address()); }
+    public @NativeType("VkStructureType") int sType() { return nsType(address()); }
     /** @return the value of the {@code pNext} field. */
-    @NativeType("void *")
-    public long pNext() { return npNext(address()); }
+    public @NativeType("void *") long pNext() { return npNext(address()); }
     /** @return the value of the {@code storageTexelBufferOffsetAlignmentBytes} field. */
-    @NativeType("VkDeviceSize")
-    public long storageTexelBufferOffsetAlignmentBytes() { return nstorageTexelBufferOffsetAlignmentBytes(address()); }
+    public @NativeType("VkDeviceSize") long storageTexelBufferOffsetAlignmentBytes() { return nstorageTexelBufferOffsetAlignmentBytes(address()); }
     /** @return the value of the {@code storageTexelBufferOffsetSingleTexelAlignment} field. */
-    @NativeType("VkBool32")
-    public boolean storageTexelBufferOffsetSingleTexelAlignment() { return nstorageTexelBufferOffsetSingleTexelAlignment(address()) != 0; }
+    public @NativeType("VkBool32") boolean storageTexelBufferOffsetSingleTexelAlignment() { return nstorageTexelBufferOffsetSingleTexelAlignment(address()) != 0; }
     /** @return the value of the {@code uniformTexelBufferOffsetAlignmentBytes} field. */
-    @NativeType("VkDeviceSize")
-    public long uniformTexelBufferOffsetAlignmentBytes() { return nuniformTexelBufferOffsetAlignmentBytes(address()); }
+    public @NativeType("VkDeviceSize") long uniformTexelBufferOffsetAlignmentBytes() { return nuniformTexelBufferOffsetAlignmentBytes(address()); }
     /** @return the value of the {@code uniformTexelBufferOffsetSingleTexelAlignment} field. */
-    @NativeType("VkBool32")
-    public boolean uniformTexelBufferOffsetSingleTexelAlignment() { return nuniformTexelBufferOffsetSingleTexelAlignment(address()) != 0; }
+    public @NativeType("VkBool32") boolean uniformTexelBufferOffsetSingleTexelAlignment() { return nuniformTexelBufferOffsetSingleTexelAlignment(address()) != 0; }
 
     /** Sets the specified value to the {@code sType} field. */
     public VkPhysicalDeviceTexelBufferAlignmentProperties sType(@NativeType("VkStructureType") int value) { nsType(address(), value); return this; }
@@ -119,7 +113,6 @@ public class VkPhysicalDeviceTexelBufferAlignmentProperties extends Struct<VkPhy
     ) {
         sType(sType);
         pNext(pNext);
-
         return this;
     }
 
@@ -149,7 +142,7 @@ public class VkPhysicalDeviceTexelBufferAlignmentProperties extends Struct<VkPhy
 
     /** Returns a new {@code VkPhysicalDeviceTexelBufferAlignmentProperties} instance allocated with {@link BufferUtils}. */
     public static VkPhysicalDeviceTexelBufferAlignmentProperties create() {
-        ByteBuffer container = BufferUtils.createByteBuffer(SIZEOF);
+        var container = BufferUtils.createByteBuffer(SIZEOF);
         return new VkPhysicalDeviceTexelBufferAlignmentProperties(memAddress(container), container);
     }
 
@@ -187,7 +180,7 @@ public class VkPhysicalDeviceTexelBufferAlignmentProperties extends Struct<VkPhy
      * @param capacity the buffer capacity
      */
     public static VkPhysicalDeviceTexelBufferAlignmentProperties.Buffer create(int capacity) {
-        ByteBuffer container = __create(capacity, SIZEOF);
+        var container = __create(capacity, SIZEOF);
         return new Buffer(memAddress(container), container, -1, 0, capacity, capacity);
     }
 
@@ -246,17 +239,17 @@ public class VkPhysicalDeviceTexelBufferAlignmentProperties extends Struct<VkPhy
 
     // -----------------------------------
 
-    /** Unsafe version of {@link #sType}. */
+    /** Unsafe version of {@link #sType() sType}. */
     public static int nsType(long struct) { return memGetInt(struct + VkPhysicalDeviceTexelBufferAlignmentProperties.STYPE); }
-    /** Unsafe version of {@link #pNext}. */
+    /** Unsafe version of {@link #pNext() pNext}. */
     public static long npNext(long struct) { return memGetAddress(struct + VkPhysicalDeviceTexelBufferAlignmentProperties.PNEXT); }
-    /** Unsafe version of {@link #storageTexelBufferOffsetAlignmentBytes}. */
+    /** Unsafe version of {@link #storageTexelBufferOffsetAlignmentBytes() storageTexelBufferOffsetAlignmentBytes}. */
     public static long nstorageTexelBufferOffsetAlignmentBytes(long struct) { return memGetLong(struct + VkPhysicalDeviceTexelBufferAlignmentProperties.STORAGETEXELBUFFEROFFSETALIGNMENTBYTES); }
-    /** Unsafe version of {@link #storageTexelBufferOffsetSingleTexelAlignment}. */
+    /** Unsafe version of {@link #storageTexelBufferOffsetSingleTexelAlignment() storageTexelBufferOffsetSingleTexelAlignment}. */
     public static int nstorageTexelBufferOffsetSingleTexelAlignment(long struct) { return memGetInt(struct + VkPhysicalDeviceTexelBufferAlignmentProperties.STORAGETEXELBUFFEROFFSETSINGLETEXELALIGNMENT); }
-    /** Unsafe version of {@link #uniformTexelBufferOffsetAlignmentBytes}. */
+    /** Unsafe version of {@link #uniformTexelBufferOffsetAlignmentBytes() uniformTexelBufferOffsetAlignmentBytes}. */
     public static long nuniformTexelBufferOffsetAlignmentBytes(long struct) { return memGetLong(struct + VkPhysicalDeviceTexelBufferAlignmentProperties.UNIFORMTEXELBUFFEROFFSETALIGNMENTBYTES); }
-    /** Unsafe version of {@link #uniformTexelBufferOffsetSingleTexelAlignment}. */
+    /** Unsafe version of {@link #uniformTexelBufferOffsetSingleTexelAlignment() uniformTexelBufferOffsetSingleTexelAlignment}. */
     public static int nuniformTexelBufferOffsetSingleTexelAlignment(long struct) { return memGetInt(struct + VkPhysicalDeviceTexelBufferAlignmentProperties.UNIFORMTEXELBUFFEROFFSETSINGLETEXELALIGNMENT); }
 
     /** Unsafe version of {@link #sType(int) sType}. */
@@ -308,23 +301,17 @@ public class VkPhysicalDeviceTexelBufferAlignmentProperties extends Struct<VkPhy
         }
 
         /** @return the value of the {@code sType} field. */
-        @NativeType("VkStructureType")
-        public int sType() { return VkPhysicalDeviceTexelBufferAlignmentProperties.nsType(address()); }
+        public @NativeType("VkStructureType") int sType() { return VkPhysicalDeviceTexelBufferAlignmentProperties.nsType(address()); }
         /** @return the value of the {@code pNext} field. */
-        @NativeType("void *")
-        public long pNext() { return VkPhysicalDeviceTexelBufferAlignmentProperties.npNext(address()); }
+        public @NativeType("void *") long pNext() { return VkPhysicalDeviceTexelBufferAlignmentProperties.npNext(address()); }
         /** @return the value of the {@code storageTexelBufferOffsetAlignmentBytes} field. */
-        @NativeType("VkDeviceSize")
-        public long storageTexelBufferOffsetAlignmentBytes() { return VkPhysicalDeviceTexelBufferAlignmentProperties.nstorageTexelBufferOffsetAlignmentBytes(address()); }
+        public @NativeType("VkDeviceSize") long storageTexelBufferOffsetAlignmentBytes() { return VkPhysicalDeviceTexelBufferAlignmentProperties.nstorageTexelBufferOffsetAlignmentBytes(address()); }
         /** @return the value of the {@code storageTexelBufferOffsetSingleTexelAlignment} field. */
-        @NativeType("VkBool32")
-        public boolean storageTexelBufferOffsetSingleTexelAlignment() { return VkPhysicalDeviceTexelBufferAlignmentProperties.nstorageTexelBufferOffsetSingleTexelAlignment(address()) != 0; }
+        public @NativeType("VkBool32") boolean storageTexelBufferOffsetSingleTexelAlignment() { return VkPhysicalDeviceTexelBufferAlignmentProperties.nstorageTexelBufferOffsetSingleTexelAlignment(address()) != 0; }
         /** @return the value of the {@code uniformTexelBufferOffsetAlignmentBytes} field. */
-        @NativeType("VkDeviceSize")
-        public long uniformTexelBufferOffsetAlignmentBytes() { return VkPhysicalDeviceTexelBufferAlignmentProperties.nuniformTexelBufferOffsetAlignmentBytes(address()); }
+        public @NativeType("VkDeviceSize") long uniformTexelBufferOffsetAlignmentBytes() { return VkPhysicalDeviceTexelBufferAlignmentProperties.nuniformTexelBufferOffsetAlignmentBytes(address()); }
         /** @return the value of the {@code uniformTexelBufferOffsetSingleTexelAlignment} field. */
-        @NativeType("VkBool32")
-        public boolean uniformTexelBufferOffsetSingleTexelAlignment() { return VkPhysicalDeviceTexelBufferAlignmentProperties.nuniformTexelBufferOffsetSingleTexelAlignment(address()) != 0; }
+        public @NativeType("VkBool32") boolean uniformTexelBufferOffsetSingleTexelAlignment() { return VkPhysicalDeviceTexelBufferAlignmentProperties.nuniformTexelBufferOffsetSingleTexelAlignment(address()) != 0; }
 
         /** Sets the specified value to the {@code sType} field. */
         public VkPhysicalDeviceTexelBufferAlignmentProperties.Buffer sType(@NativeType("VkStructureType") int value) { VkPhysicalDeviceTexelBufferAlignmentProperties.nsType(address(), value); return this; }

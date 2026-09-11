@@ -14,7 +14,6 @@ import org.lwjgl.system.*;
 
 import static org.lwjgl.system.Checks.*;
 import static org.lwjgl.system.MemoryUtil.*;
-import static org.lwjgl.system.MemoryStack.*;
 
 /**
  * <pre><code>
@@ -41,7 +40,7 @@ public class VkShaderDescriptorSetAndBindingMappingInfoEXT extends Struct<VkShad
         PMAPPINGS;
 
     static {
-        Layout layout = __struct(
+        var layout = __struct(
             __member(4),
             __member(POINTER_SIZE),
             __member(4),
@@ -73,24 +72,21 @@ public class VkShaderDescriptorSetAndBindingMappingInfoEXT extends Struct<VkShad
      * <p>The created instance holds a strong reference to the container object.</p>
      */
     public VkShaderDescriptorSetAndBindingMappingInfoEXT(ByteBuffer container) {
-        super(memAddress(container), __checkContainer(container, SIZEOF));
+        __checkContainer(container, SIZEOF);
+        super(memAddress(container), container);
     }
 
     @Override
     public int sizeof() { return SIZEOF; }
 
     /** @return the value of the {@code sType} field. */
-    @NativeType("VkStructureType")
-    public int sType() { return nsType(address()); }
+    public @NativeType("VkStructureType") int sType() { return nsType(address()); }
     /** @return the value of the {@code pNext} field. */
-    @NativeType("void const *")
-    public long pNext() { return npNext(address()); }
+    public @NativeType("void const *") long pNext() { return npNext(address()); }
     /** @return the value of the {@code mappingCount} field. */
-    @NativeType("uint32_t")
-    public int mappingCount() { return nmappingCount(address()); }
+    public @NativeType("uint32_t") int mappingCount() { return nmappingCount(address()); }
     /** @return a {@link VkDescriptorSetAndBindingMappingEXT.Buffer} view of the struct array pointed to by the {@code pMappings} field. */
-    @NativeType("VkDescriptorSetAndBindingMappingEXT const *")
-    public VkDescriptorSetAndBindingMappingEXT.@Nullable Buffer pMappings() { return npMappings(address()); }
+    public @NativeType("VkDescriptorSetAndBindingMappingEXT const *") VkDescriptorSetAndBindingMappingEXT.@Nullable Buffer pMappings() { return npMappings(address()); }
 
     /** Sets the specified value to the {@code sType} field. */
     public VkShaderDescriptorSetAndBindingMappingInfoEXT sType(@NativeType("VkStructureType") int value) { nsType(address(), value); return this; }
@@ -110,7 +106,6 @@ public class VkShaderDescriptorSetAndBindingMappingInfoEXT extends Struct<VkShad
         sType(sType);
         pNext(pNext);
         pMappings(pMappings);
-
         return this;
     }
 
@@ -140,7 +135,7 @@ public class VkShaderDescriptorSetAndBindingMappingInfoEXT extends Struct<VkShad
 
     /** Returns a new {@code VkShaderDescriptorSetAndBindingMappingInfoEXT} instance allocated with {@link BufferUtils}. */
     public static VkShaderDescriptorSetAndBindingMappingInfoEXT create() {
-        ByteBuffer container = BufferUtils.createByteBuffer(SIZEOF);
+        var container = BufferUtils.createByteBuffer(SIZEOF);
         return new VkShaderDescriptorSetAndBindingMappingInfoEXT(memAddress(container), container);
     }
 
@@ -178,7 +173,7 @@ public class VkShaderDescriptorSetAndBindingMappingInfoEXT extends Struct<VkShad
      * @param capacity the buffer capacity
      */
     public static VkShaderDescriptorSetAndBindingMappingInfoEXT.Buffer create(int capacity) {
-        ByteBuffer container = __create(capacity, SIZEOF);
+        var container = __create(capacity, SIZEOF);
         return new Buffer(memAddress(container), container, -1, 0, capacity, capacity);
     }
 
@@ -237,13 +232,13 @@ public class VkShaderDescriptorSetAndBindingMappingInfoEXT extends Struct<VkShad
 
     // -----------------------------------
 
-    /** Unsafe version of {@link #sType}. */
+    /** Unsafe version of {@link #sType() sType}. */
     public static int nsType(long struct) { return memGetInt(struct + VkShaderDescriptorSetAndBindingMappingInfoEXT.STYPE); }
-    /** Unsafe version of {@link #pNext}. */
+    /** Unsafe version of {@link #pNext() pNext}. */
     public static long npNext(long struct) { return memGetAddress(struct + VkShaderDescriptorSetAndBindingMappingInfoEXT.PNEXT); }
-    /** Unsafe version of {@link #mappingCount}. */
+    /** Unsafe version of {@link #mappingCount() mappingCount}. */
     public static int nmappingCount(long struct) { return memGetInt(struct + VkShaderDescriptorSetAndBindingMappingInfoEXT.MAPPINGCOUNT); }
-    /** Unsafe version of {@link #pMappings}. */
+    /** Unsafe version of {@link #pMappings() pMappings}. */
     public static VkDescriptorSetAndBindingMappingEXT.@Nullable Buffer npMappings(long struct) { return VkDescriptorSetAndBindingMappingEXT.createSafe(memGetAddress(struct + VkShaderDescriptorSetAndBindingMappingInfoEXT.PMAPPINGS), nmappingCount(struct)); }
 
     /** Unsafe version of {@link #sType(int) sType}. */
@@ -253,7 +248,10 @@ public class VkShaderDescriptorSetAndBindingMappingInfoEXT extends Struct<VkShad
     /** Sets the specified value to the {@code mappingCount} field of the specified {@code struct}. */
     public static void nmappingCount(long struct, int value) { memPutInt(struct + VkShaderDescriptorSetAndBindingMappingInfoEXT.MAPPINGCOUNT, value); }
     /** Unsafe version of {@link #pMappings(VkDescriptorSetAndBindingMappingEXT.Buffer) pMappings}. */
-    public static void npMappings(long struct, VkDescriptorSetAndBindingMappingEXT.@Nullable Buffer value) { memPutAddress(struct + VkShaderDescriptorSetAndBindingMappingInfoEXT.PMAPPINGS, memAddressSafe(value)); nmappingCount(struct, value == null ? 0 : value.remaining()); }
+    public static void npMappings(long struct, VkDescriptorSetAndBindingMappingEXT.@Nullable Buffer value) {
+        memPutAddress(struct + VkShaderDescriptorSetAndBindingMappingInfoEXT.PMAPPINGS, memAddressSafe(value));
+        nmappingCount(struct, value == null ? 0 : value.remaining());
+    }
 
     /**
      * Validates pointer members that should not be {@code NULL}.
@@ -310,17 +308,13 @@ public class VkShaderDescriptorSetAndBindingMappingInfoEXT extends Struct<VkShad
         }
 
         /** @return the value of the {@code sType} field. */
-        @NativeType("VkStructureType")
-        public int sType() { return VkShaderDescriptorSetAndBindingMappingInfoEXT.nsType(address()); }
+        public @NativeType("VkStructureType") int sType() { return VkShaderDescriptorSetAndBindingMappingInfoEXT.nsType(address()); }
         /** @return the value of the {@code pNext} field. */
-        @NativeType("void const *")
-        public long pNext() { return VkShaderDescriptorSetAndBindingMappingInfoEXT.npNext(address()); }
+        public @NativeType("void const *") long pNext() { return VkShaderDescriptorSetAndBindingMappingInfoEXT.npNext(address()); }
         /** @return the value of the {@code mappingCount} field. */
-        @NativeType("uint32_t")
-        public int mappingCount() { return VkShaderDescriptorSetAndBindingMappingInfoEXT.nmappingCount(address()); }
+        public @NativeType("uint32_t") int mappingCount() { return VkShaderDescriptorSetAndBindingMappingInfoEXT.nmappingCount(address()); }
         /** @return a {@link VkDescriptorSetAndBindingMappingEXT.Buffer} view of the struct array pointed to by the {@code pMappings} field. */
-        @NativeType("VkDescriptorSetAndBindingMappingEXT const *")
-        public VkDescriptorSetAndBindingMappingEXT.@Nullable Buffer pMappings() { return VkShaderDescriptorSetAndBindingMappingInfoEXT.npMappings(address()); }
+        public @NativeType("VkDescriptorSetAndBindingMappingEXT const *") VkDescriptorSetAndBindingMappingEXT.@Nullable Buffer pMappings() { return VkShaderDescriptorSetAndBindingMappingInfoEXT.npMappings(address()); }
 
         /** Sets the specified value to the {@code sType} field. */
         public VkShaderDescriptorSetAndBindingMappingInfoEXT.Buffer sType(@NativeType("VkStructureType") int value) { VkShaderDescriptorSetAndBindingMappingInfoEXT.nsType(address(), value); return this; }

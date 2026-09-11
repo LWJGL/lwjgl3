@@ -13,7 +13,6 @@ import org.lwjgl.*;
 import org.lwjgl.system.*;
 
 import static org.lwjgl.system.MemoryUtil.*;
-import static org.lwjgl.system.MemoryStack.*;
 
 /**
  * <pre>{@code
@@ -38,7 +37,7 @@ public class VkMemoryOpaqueCaptureAddressAllocateInfo extends Struct<VkMemoryOpa
         OPAQUECAPTUREADDRESS;
 
     static {
-        Layout layout = __struct(
+        var layout = __struct(
             __member(4),
             __member(POINTER_SIZE),
             __member(8)
@@ -68,21 +67,19 @@ public class VkMemoryOpaqueCaptureAddressAllocateInfo extends Struct<VkMemoryOpa
      * <p>The created instance holds a strong reference to the container object.</p>
      */
     public VkMemoryOpaqueCaptureAddressAllocateInfo(ByteBuffer container) {
-        super(memAddress(container), __checkContainer(container, SIZEOF));
+        __checkContainer(container, SIZEOF);
+        super(memAddress(container), container);
     }
 
     @Override
     public int sizeof() { return SIZEOF; }
 
     /** @return the value of the {@code sType} field. */
-    @NativeType("VkStructureType")
-    public int sType() { return nsType(address()); }
+    public @NativeType("VkStructureType") int sType() { return nsType(address()); }
     /** @return the value of the {@code pNext} field. */
-    @NativeType("void const *")
-    public long pNext() { return npNext(address()); }
+    public @NativeType("void const *") long pNext() { return npNext(address()); }
     /** @return the value of the {@code opaqueCaptureAddress} field. */
-    @NativeType("uint64_t")
-    public long opaqueCaptureAddress() { return nopaqueCaptureAddress(address()); }
+    public @NativeType("uint64_t") long opaqueCaptureAddress() { return nopaqueCaptureAddress(address()); }
 
     /** Sets the specified value to the {@code sType} field. */
     public VkMemoryOpaqueCaptureAddressAllocateInfo sType(@NativeType("VkStructureType") int value) { nsType(address(), value); return this; }
@@ -102,7 +99,6 @@ public class VkMemoryOpaqueCaptureAddressAllocateInfo extends Struct<VkMemoryOpa
         sType(sType);
         pNext(pNext);
         opaqueCaptureAddress(opaqueCaptureAddress);
-
         return this;
     }
 
@@ -132,7 +128,7 @@ public class VkMemoryOpaqueCaptureAddressAllocateInfo extends Struct<VkMemoryOpa
 
     /** Returns a new {@code VkMemoryOpaqueCaptureAddressAllocateInfo} instance allocated with {@link BufferUtils}. */
     public static VkMemoryOpaqueCaptureAddressAllocateInfo create() {
-        ByteBuffer container = BufferUtils.createByteBuffer(SIZEOF);
+        var container = BufferUtils.createByteBuffer(SIZEOF);
         return new VkMemoryOpaqueCaptureAddressAllocateInfo(memAddress(container), container);
     }
 
@@ -170,7 +166,7 @@ public class VkMemoryOpaqueCaptureAddressAllocateInfo extends Struct<VkMemoryOpa
      * @param capacity the buffer capacity
      */
     public static VkMemoryOpaqueCaptureAddressAllocateInfo.Buffer create(int capacity) {
-        ByteBuffer container = __create(capacity, SIZEOF);
+        var container = __create(capacity, SIZEOF);
         return new Buffer(memAddress(container), container, -1, 0, capacity, capacity);
     }
 
@@ -229,11 +225,11 @@ public class VkMemoryOpaqueCaptureAddressAllocateInfo extends Struct<VkMemoryOpa
 
     // -----------------------------------
 
-    /** Unsafe version of {@link #sType}. */
+    /** Unsafe version of {@link #sType() sType}. */
     public static int nsType(long struct) { return memGetInt(struct + VkMemoryOpaqueCaptureAddressAllocateInfo.STYPE); }
-    /** Unsafe version of {@link #pNext}. */
+    /** Unsafe version of {@link #pNext() pNext}. */
     public static long npNext(long struct) { return memGetAddress(struct + VkMemoryOpaqueCaptureAddressAllocateInfo.PNEXT); }
-    /** Unsafe version of {@link #opaqueCaptureAddress}. */
+    /** Unsafe version of {@link #opaqueCaptureAddress() opaqueCaptureAddress}. */
     public static long nopaqueCaptureAddress(long struct) { return memGetLong(struct + VkMemoryOpaqueCaptureAddressAllocateInfo.OPAQUECAPTUREADDRESS); }
 
     /** Unsafe version of {@link #sType(int) sType}. */
@@ -287,14 +283,11 @@ public class VkMemoryOpaqueCaptureAddressAllocateInfo extends Struct<VkMemoryOpa
         }
 
         /** @return the value of the {@code sType} field. */
-        @NativeType("VkStructureType")
-        public int sType() { return VkMemoryOpaqueCaptureAddressAllocateInfo.nsType(address()); }
+        public @NativeType("VkStructureType") int sType() { return VkMemoryOpaqueCaptureAddressAllocateInfo.nsType(address()); }
         /** @return the value of the {@code pNext} field. */
-        @NativeType("void const *")
-        public long pNext() { return VkMemoryOpaqueCaptureAddressAllocateInfo.npNext(address()); }
+        public @NativeType("void const *") long pNext() { return VkMemoryOpaqueCaptureAddressAllocateInfo.npNext(address()); }
         /** @return the value of the {@code opaqueCaptureAddress} field. */
-        @NativeType("uint64_t")
-        public long opaqueCaptureAddress() { return VkMemoryOpaqueCaptureAddressAllocateInfo.nopaqueCaptureAddress(address()); }
+        public @NativeType("uint64_t") long opaqueCaptureAddress() { return VkMemoryOpaqueCaptureAddressAllocateInfo.nopaqueCaptureAddress(address()); }
 
         /** Sets the specified value to the {@code sType} field. */
         public VkMemoryOpaqueCaptureAddressAllocateInfo.Buffer sType(@NativeType("VkStructureType") int value) { VkMemoryOpaqueCaptureAddressAllocateInfo.nsType(address(), value); return this; }

@@ -13,7 +13,6 @@ import org.lwjgl.*;
 import org.lwjgl.system.*;
 
 import static org.lwjgl.system.MemoryUtil.*;
-import static org.lwjgl.system.MemoryStack.*;
 
 /**
  * <pre><code>
@@ -56,7 +55,7 @@ public class SDL_GPUGraphicsPipelineCreateInfo extends Struct<SDL_GPUGraphicsPip
         SDL_GPUDepthStencilState.createSafe(NULL);
         SDL_GPUGraphicsPipelineTargetInfo.createSafe(NULL);
 
-        Layout layout = __struct(
+        var layout = __struct(
             __member(POINTER_SIZE),
             __member(POINTER_SIZE),
             __member(SDL_GPUVertexInputState.SIZEOF, SDL_GPUVertexInputState.ALIGNOF),
@@ -98,23 +97,21 @@ public class SDL_GPUGraphicsPipelineCreateInfo extends Struct<SDL_GPUGraphicsPip
      * <p>The created instance holds a strong reference to the container object.</p>
      */
     public SDL_GPUGraphicsPipelineCreateInfo(ByteBuffer container) {
-        super(memAddress(container), __checkContainer(container, SIZEOF));
+        __checkContainer(container, SIZEOF);
+        super(memAddress(container), container);
     }
 
     @Override
     public int sizeof() { return SIZEOF; }
 
     /** @return the value of the {@code vertex_shader} field. */
-    @NativeType("SDL_GPUShader *")
-    public long vertex_shader() { return nvertex_shader(address()); }
+    public @NativeType("SDL_GPUShader *") long vertex_shader() { return nvertex_shader(address()); }
     /** @return the value of the {@code fragment_shader} field. */
-    @NativeType("SDL_GPUShader *")
-    public long fragment_shader() { return nfragment_shader(address()); }
+    public @NativeType("SDL_GPUShader *") long fragment_shader() { return nfragment_shader(address()); }
     /** @return a {@link SDL_GPUVertexInputState} view of the {@code vertex_input_state} field. */
     public SDL_GPUVertexInputState vertex_input_state() { return nvertex_input_state(address()); }
     /** @return the value of the {@code primitive_type} field. */
-    @NativeType("SDL_GPUPrimitiveType")
-    public int primitive_type() { return nprimitive_type(address()); }
+    public @NativeType("SDL_GPUPrimitiveType") int primitive_type() { return nprimitive_type(address()); }
     /** @return a {@link SDL_GPURasterizerState} view of the {@code rasterizer_state} field. */
     public SDL_GPURasterizerState rasterizer_state() { return nrasterizer_state(address()); }
     /** @return a {@link SDL_GPUMultisampleState} view of the {@code multisample_state} field. */
@@ -124,8 +121,7 @@ public class SDL_GPUGraphicsPipelineCreateInfo extends Struct<SDL_GPUGraphicsPip
     /** @return a {@link SDL_GPUGraphicsPipelineTargetInfo} view of the {@code target_info} field. */
     public SDL_GPUGraphicsPipelineTargetInfo target_info() { return ntarget_info(address()); }
     /** @return the value of the {@code props} field. */
-    @NativeType("SDL_PropertiesID")
-    public int props() { return nprops(address()); }
+    public @NativeType("SDL_PropertiesID") int props() { return nprops(address()); }
 
     /** Sets the specified value to the {@code vertex_shader} field. */
     public SDL_GPUGraphicsPipelineCreateInfo vertex_shader(@NativeType("SDL_GPUShader *") long value) { nvertex_shader(address(), value); return this; }
@@ -177,7 +173,6 @@ public class SDL_GPUGraphicsPipelineCreateInfo extends Struct<SDL_GPUGraphicsPip
         depth_stencil_state(depth_stencil_state);
         target_info(target_info);
         props(props);
-
         return this;
     }
 
@@ -207,7 +202,7 @@ public class SDL_GPUGraphicsPipelineCreateInfo extends Struct<SDL_GPUGraphicsPip
 
     /** Returns a new {@code SDL_GPUGraphicsPipelineCreateInfo} instance allocated with {@link BufferUtils}. */
     public static SDL_GPUGraphicsPipelineCreateInfo create() {
-        ByteBuffer container = BufferUtils.createByteBuffer(SIZEOF);
+        var container = BufferUtils.createByteBuffer(SIZEOF);
         return new SDL_GPUGraphicsPipelineCreateInfo(memAddress(container), container);
     }
 
@@ -245,7 +240,7 @@ public class SDL_GPUGraphicsPipelineCreateInfo extends Struct<SDL_GPUGraphicsPip
      * @param capacity the buffer capacity
      */
     public static SDL_GPUGraphicsPipelineCreateInfo.Buffer create(int capacity) {
-        ByteBuffer container = __create(capacity, SIZEOF);
+        var container = __create(capacity, SIZEOF);
         return new Buffer(memAddress(container), container, -1, 0, capacity, capacity);
     }
 
@@ -304,23 +299,23 @@ public class SDL_GPUGraphicsPipelineCreateInfo extends Struct<SDL_GPUGraphicsPip
 
     // -----------------------------------
 
-    /** Unsafe version of {@link #vertex_shader}. */
+    /** Unsafe version of {@link #vertex_shader() vertex_shader}. */
     public static long nvertex_shader(long struct) { return memGetAddress(struct + SDL_GPUGraphicsPipelineCreateInfo.VERTEX_SHADER); }
-    /** Unsafe version of {@link #fragment_shader}. */
+    /** Unsafe version of {@link #fragment_shader() fragment_shader}. */
     public static long nfragment_shader(long struct) { return memGetAddress(struct + SDL_GPUGraphicsPipelineCreateInfo.FRAGMENT_SHADER); }
-    /** Unsafe version of {@link #vertex_input_state}. */
+    /** Unsafe version of {@link #vertex_input_state() vertex_input_state}. */
     public static SDL_GPUVertexInputState nvertex_input_state(long struct) { return SDL_GPUVertexInputState.create(struct + SDL_GPUGraphicsPipelineCreateInfo.VERTEX_INPUT_STATE); }
-    /** Unsafe version of {@link #primitive_type}. */
+    /** Unsafe version of {@link #primitive_type() primitive_type}. */
     public static int nprimitive_type(long struct) { return memGetInt(struct + SDL_GPUGraphicsPipelineCreateInfo.PRIMITIVE_TYPE); }
-    /** Unsafe version of {@link #rasterizer_state}. */
+    /** Unsafe version of {@link #rasterizer_state() rasterizer_state}. */
     public static SDL_GPURasterizerState nrasterizer_state(long struct) { return SDL_GPURasterizerState.create(struct + SDL_GPUGraphicsPipelineCreateInfo.RASTERIZER_STATE); }
-    /** Unsafe version of {@link #multisample_state}. */
+    /** Unsafe version of {@link #multisample_state() multisample_state}. */
     public static SDL_GPUMultisampleState nmultisample_state(long struct) { return SDL_GPUMultisampleState.create(struct + SDL_GPUGraphicsPipelineCreateInfo.MULTISAMPLE_STATE); }
-    /** Unsafe version of {@link #depth_stencil_state}. */
+    /** Unsafe version of {@link #depth_stencil_state() depth_stencil_state}. */
     public static SDL_GPUDepthStencilState ndepth_stencil_state(long struct) { return SDL_GPUDepthStencilState.create(struct + SDL_GPUGraphicsPipelineCreateInfo.DEPTH_STENCIL_STATE); }
-    /** Unsafe version of {@link #target_info}. */
+    /** Unsafe version of {@link #target_info() target_info}. */
     public static SDL_GPUGraphicsPipelineTargetInfo ntarget_info(long struct) { return SDL_GPUGraphicsPipelineTargetInfo.create(struct + SDL_GPUGraphicsPipelineCreateInfo.TARGET_INFO); }
-    /** Unsafe version of {@link #props}. */
+    /** Unsafe version of {@link #props() props}. */
     public static int nprops(long struct) { return memGetInt(struct + SDL_GPUGraphicsPipelineCreateInfo.PROPS); }
 
     /** Unsafe version of {@link #vertex_shader(long) vertex_shader}. */
@@ -386,16 +381,13 @@ public class SDL_GPUGraphicsPipelineCreateInfo extends Struct<SDL_GPUGraphicsPip
         }
 
         /** @return the value of the {@code vertex_shader} field. */
-        @NativeType("SDL_GPUShader *")
-        public long vertex_shader() { return SDL_GPUGraphicsPipelineCreateInfo.nvertex_shader(address()); }
+        public @NativeType("SDL_GPUShader *") long vertex_shader() { return SDL_GPUGraphicsPipelineCreateInfo.nvertex_shader(address()); }
         /** @return the value of the {@code fragment_shader} field. */
-        @NativeType("SDL_GPUShader *")
-        public long fragment_shader() { return SDL_GPUGraphicsPipelineCreateInfo.nfragment_shader(address()); }
+        public @NativeType("SDL_GPUShader *") long fragment_shader() { return SDL_GPUGraphicsPipelineCreateInfo.nfragment_shader(address()); }
         /** @return a {@link SDL_GPUVertexInputState} view of the {@code vertex_input_state} field. */
         public SDL_GPUVertexInputState vertex_input_state() { return SDL_GPUGraphicsPipelineCreateInfo.nvertex_input_state(address()); }
         /** @return the value of the {@code primitive_type} field. */
-        @NativeType("SDL_GPUPrimitiveType")
-        public int primitive_type() { return SDL_GPUGraphicsPipelineCreateInfo.nprimitive_type(address()); }
+        public @NativeType("SDL_GPUPrimitiveType") int primitive_type() { return SDL_GPUGraphicsPipelineCreateInfo.nprimitive_type(address()); }
         /** @return a {@link SDL_GPURasterizerState} view of the {@code rasterizer_state} field. */
         public SDL_GPURasterizerState rasterizer_state() { return SDL_GPUGraphicsPipelineCreateInfo.nrasterizer_state(address()); }
         /** @return a {@link SDL_GPUMultisampleState} view of the {@code multisample_state} field. */
@@ -405,8 +397,7 @@ public class SDL_GPUGraphicsPipelineCreateInfo extends Struct<SDL_GPUGraphicsPip
         /** @return a {@link SDL_GPUGraphicsPipelineTargetInfo} view of the {@code target_info} field. */
         public SDL_GPUGraphicsPipelineTargetInfo target_info() { return SDL_GPUGraphicsPipelineCreateInfo.ntarget_info(address()); }
         /** @return the value of the {@code props} field. */
-        @NativeType("SDL_PropertiesID")
-        public int props() { return SDL_GPUGraphicsPipelineCreateInfo.nprops(address()); }
+        public @NativeType("SDL_PropertiesID") int props() { return SDL_GPUGraphicsPipelineCreateInfo.nprops(address()); }
 
         /** Sets the specified value to the {@code vertex_shader} field. */
         public SDL_GPUGraphicsPipelineCreateInfo.Buffer vertex_shader(@NativeType("SDL_GPUShader *") long value) { SDL_GPUGraphicsPipelineCreateInfo.nvertex_shader(address(), value); return this; }

@@ -13,7 +13,6 @@ import org.lwjgl.*;
 import org.lwjgl.system.*;
 
 import static org.lwjgl.system.MemoryUtil.*;
-import static org.lwjgl.system.MemoryStack.*;
 
 /**
  * <pre>{@code
@@ -46,7 +45,7 @@ public class VmaAllocationInfo extends Struct<VmaAllocationInfo> implements Nati
         PNAME;
 
     static {
-        Layout layout = __struct(
+        var layout = __struct(
             __member(4),
             __member(8),
             __member(8),
@@ -84,36 +83,29 @@ public class VmaAllocationInfo extends Struct<VmaAllocationInfo> implements Nati
      * <p>The created instance holds a strong reference to the container object.</p>
      */
     public VmaAllocationInfo(ByteBuffer container) {
-        super(memAddress(container), __checkContainer(container, SIZEOF));
+        __checkContainer(container, SIZEOF);
+        super(memAddress(container), container);
     }
 
     @Override
     public int sizeof() { return SIZEOF; }
 
     /** @return the value of the {@code memoryType} field. */
-    @NativeType("uint32_t")
-    public int memoryType() { return nmemoryType(address()); }
+    public @NativeType("uint32_t") int memoryType() { return nmemoryType(address()); }
     /** @return the value of the {@code deviceMemory} field. */
-    @NativeType("VkDeviceMemory")
-    public long deviceMemory() { return ndeviceMemory(address()); }
+    public @NativeType("VkDeviceMemory") long deviceMemory() { return ndeviceMemory(address()); }
     /** @return the value of the {@code offset} field. */
-    @NativeType("VkDeviceSize")
-    public long offset() { return noffset(address()); }
+    public @NativeType("VkDeviceSize") long offset() { return noffset(address()); }
     /** @return the value of the {@code size} field. */
-    @NativeType("VkDeviceSize")
-    public long size() { return nsize(address()); }
+    public @NativeType("VkDeviceSize") long size() { return nsize(address()); }
     /** @return the value of the {@code pMappedData} field. */
-    @NativeType("void *")
-    public long pMappedData() { return npMappedData(address()); }
+    public @NativeType("void *") long pMappedData() { return npMappedData(address()); }
     /** @return the value of the {@code pUserData} field. */
-    @NativeType("void *")
-    public long pUserData() { return npUserData(address()); }
+    public @NativeType("void *") long pUserData() { return npUserData(address()); }
     /** @return a {@link ByteBuffer} view of the null-terminated string pointed to by the {@code pName} field. */
-    @NativeType("char const *")
-    public @Nullable ByteBuffer pName() { return npName(address()); }
+    public @Nullable @NativeType("char const *") ByteBuffer pName() { return npName(address()); }
     /** @return the null-terminated string pointed to by the {@code pName} field. */
-    @NativeType("char const *")
-    public @Nullable String pNameString() { return npNameString(address()); }
+    public @Nullable @NativeType("char const *") String pNameString() { return npNameString(address()); }
 
     // -----------------------------------
 
@@ -129,7 +121,7 @@ public class VmaAllocationInfo extends Struct<VmaAllocationInfo> implements Nati
 
     /** Returns a new {@code VmaAllocationInfo} instance allocated with {@link BufferUtils}. */
     public static VmaAllocationInfo create() {
-        ByteBuffer container = BufferUtils.createByteBuffer(SIZEOF);
+        var container = BufferUtils.createByteBuffer(SIZEOF);
         return new VmaAllocationInfo(memAddress(container), container);
     }
 
@@ -167,7 +159,7 @@ public class VmaAllocationInfo extends Struct<VmaAllocationInfo> implements Nati
      * @param capacity the buffer capacity
      */
     public static VmaAllocationInfo.Buffer create(int capacity) {
-        ByteBuffer container = __create(capacity, SIZEOF);
+        var container = __create(capacity, SIZEOF);
         return new Buffer(memAddress(container), container, -1, 0, capacity, capacity);
     }
 
@@ -226,21 +218,21 @@ public class VmaAllocationInfo extends Struct<VmaAllocationInfo> implements Nati
 
     // -----------------------------------
 
-    /** Unsafe version of {@link #memoryType}. */
+    /** Unsafe version of {@link #memoryType() memoryType}. */
     public static int nmemoryType(long struct) { return memGetInt(struct + VmaAllocationInfo.MEMORYTYPE); }
-    /** Unsafe version of {@link #deviceMemory}. */
+    /** Unsafe version of {@link #deviceMemory() deviceMemory}. */
     public static long ndeviceMemory(long struct) { return memGetLong(struct + VmaAllocationInfo.DEVICEMEMORY); }
-    /** Unsafe version of {@link #offset}. */
+    /** Unsafe version of {@link #offset() offset}. */
     public static long noffset(long struct) { return memGetLong(struct + VmaAllocationInfo.OFFSET); }
-    /** Unsafe version of {@link #size}. */
+    /** Unsafe version of {@link #size() size}. */
     public static long nsize(long struct) { return memGetLong(struct + VmaAllocationInfo.SIZE); }
-    /** Unsafe version of {@link #pMappedData}. */
+    /** Unsafe version of {@link #pMappedData() pMappedData}. */
     public static long npMappedData(long struct) { return memGetAddress(struct + VmaAllocationInfo.PMAPPEDDATA); }
-    /** Unsafe version of {@link #pUserData}. */
+    /** Unsafe version of {@link #pUserData() pUserData}. */
     public static long npUserData(long struct) { return memGetAddress(struct + VmaAllocationInfo.PUSERDATA); }
-    /** Unsafe version of {@link #pName}. */
+    /** Unsafe version of {@link #pName() pName}. */
     public static @Nullable ByteBuffer npName(long struct) { return memByteBufferNT1Safe(memGetAddress(struct + VmaAllocationInfo.PNAME)); }
-    /** Unsafe version of {@link #pNameString}. */
+    /** Unsafe version of {@link #pNameString() pNameString}. */
     public static @Nullable String npNameString(long struct) { return memUTF8Safe(memGetAddress(struct + VmaAllocationInfo.PNAME)); }
 
     // -----------------------------------
@@ -287,29 +279,21 @@ public class VmaAllocationInfo extends Struct<VmaAllocationInfo> implements Nati
         }
 
         /** @return the value of the {@code memoryType} field. */
-        @NativeType("uint32_t")
-        public int memoryType() { return VmaAllocationInfo.nmemoryType(address()); }
+        public @NativeType("uint32_t") int memoryType() { return VmaAllocationInfo.nmemoryType(address()); }
         /** @return the value of the {@code deviceMemory} field. */
-        @NativeType("VkDeviceMemory")
-        public long deviceMemory() { return VmaAllocationInfo.ndeviceMemory(address()); }
+        public @NativeType("VkDeviceMemory") long deviceMemory() { return VmaAllocationInfo.ndeviceMemory(address()); }
         /** @return the value of the {@code offset} field. */
-        @NativeType("VkDeviceSize")
-        public long offset() { return VmaAllocationInfo.noffset(address()); }
+        public @NativeType("VkDeviceSize") long offset() { return VmaAllocationInfo.noffset(address()); }
         /** @return the value of the {@code size} field. */
-        @NativeType("VkDeviceSize")
-        public long size() { return VmaAllocationInfo.nsize(address()); }
+        public @NativeType("VkDeviceSize") long size() { return VmaAllocationInfo.nsize(address()); }
         /** @return the value of the {@code pMappedData} field. */
-        @NativeType("void *")
-        public long pMappedData() { return VmaAllocationInfo.npMappedData(address()); }
+        public @NativeType("void *") long pMappedData() { return VmaAllocationInfo.npMappedData(address()); }
         /** @return the value of the {@code pUserData} field. */
-        @NativeType("void *")
-        public long pUserData() { return VmaAllocationInfo.npUserData(address()); }
+        public @NativeType("void *") long pUserData() { return VmaAllocationInfo.npUserData(address()); }
         /** @return a {@link ByteBuffer} view of the null-terminated string pointed to by the {@code pName} field. */
-        @NativeType("char const *")
-        public @Nullable ByteBuffer pName() { return VmaAllocationInfo.npName(address()); }
+        public @Nullable @NativeType("char const *") ByteBuffer pName() { return VmaAllocationInfo.npName(address()); }
         /** @return the null-terminated string pointed to by the {@code pName} field. */
-        @NativeType("char const *")
-        public @Nullable String pNameString() { return VmaAllocationInfo.npNameString(address()); }
+        public @Nullable @NativeType("char const *") String pNameString() { return VmaAllocationInfo.npNameString(address()); }
 
     }
 

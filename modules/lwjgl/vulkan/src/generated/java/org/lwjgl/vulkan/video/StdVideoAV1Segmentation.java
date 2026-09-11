@@ -14,8 +14,6 @@ import org.lwjgl.system.*;
 
 import static org.lwjgl.system.Checks.*;
 import static org.lwjgl.system.MemoryUtil.*;
-import static org.lwjgl.system.MemoryStack.*;
-
 import static org.lwjgl.vulkan.video.STDVulkanVideoCodecAV1.*;
 
 /**
@@ -39,7 +37,7 @@ public class StdVideoAV1Segmentation extends Struct<StdVideoAV1Segmentation> imp
         FEATUREDATA;
 
     static {
-        Layout layout = __struct(
+        var layout = __struct(
             __array(1, STD_VIDEO_AV1_MAX_SEGMENTS),
             __array(2, STD_VIDEO_AV1_SEG_LVL_MAX)
         );
@@ -67,24 +65,21 @@ public class StdVideoAV1Segmentation extends Struct<StdVideoAV1Segmentation> imp
      * <p>The created instance holds a strong reference to the container object.</p>
      */
     public StdVideoAV1Segmentation(ByteBuffer container) {
-        super(memAddress(container), __checkContainer(container, SIZEOF));
+        __checkContainer(container, SIZEOF);
+        super(memAddress(container), container);
     }
 
     @Override
     public int sizeof() { return SIZEOF; }
 
     /** @return a {@link ByteBuffer} view of the {@code FeatureEnabled} field. */
-    @NativeType("uint8_t[STD_VIDEO_AV1_MAX_SEGMENTS]")
-    public ByteBuffer FeatureEnabled() { return nFeatureEnabled(address()); }
+    public @NativeType("uint8_t[STD_VIDEO_AV1_MAX_SEGMENTS]") ByteBuffer FeatureEnabled() { return nFeatureEnabled(address()); }
     /** @return the value at the specified index of the {@code FeatureEnabled} field. */
-    @NativeType("uint8_t")
-    public byte FeatureEnabled(int index) { return nFeatureEnabled(address(), index); }
+    public @NativeType("uint8_t") byte FeatureEnabled(int index) { return nFeatureEnabled(address(), index); }
     /** @return a {@link ShortBuffer} view of the {@code FeatureData} field. */
-    @NativeType("int16_t[STD_VIDEO_AV1_SEG_LVL_MAX]")
-    public ShortBuffer FeatureData() { return nFeatureData(address()); }
+    public @NativeType("int16_t[STD_VIDEO_AV1_SEG_LVL_MAX]") ShortBuffer FeatureData() { return nFeatureData(address()); }
     /** @return the value at the specified index of the {@code FeatureData} field. */
-    @NativeType("int16_t")
-    public short FeatureData(int index) { return nFeatureData(address(), index); }
+    public @NativeType("int16_t") short FeatureData(int index) { return nFeatureData(address(), index); }
 
     /** Copies the specified {@link ByteBuffer} to the {@code FeatureEnabled} field. */
     public StdVideoAV1Segmentation FeatureEnabled(@NativeType("uint8_t[STD_VIDEO_AV1_MAX_SEGMENTS]") ByteBuffer value) { nFeatureEnabled(address(), value); return this; }
@@ -102,7 +97,6 @@ public class StdVideoAV1Segmentation extends Struct<StdVideoAV1Segmentation> imp
     ) {
         FeatureEnabled(FeatureEnabled);
         FeatureData(FeatureData);
-
         return this;
     }
 
@@ -132,7 +126,7 @@ public class StdVideoAV1Segmentation extends Struct<StdVideoAV1Segmentation> imp
 
     /** Returns a new {@code StdVideoAV1Segmentation} instance allocated with {@link BufferUtils}. */
     public static StdVideoAV1Segmentation create() {
-        ByteBuffer container = BufferUtils.createByteBuffer(SIZEOF);
+        var container = BufferUtils.createByteBuffer(SIZEOF);
         return new StdVideoAV1Segmentation(memAddress(container), container);
     }
 
@@ -170,7 +164,7 @@ public class StdVideoAV1Segmentation extends Struct<StdVideoAV1Segmentation> imp
      * @param capacity the buffer capacity
      */
     public static StdVideoAV1Segmentation.Buffer create(int capacity) {
-        ByteBuffer container = __create(capacity, SIZEOF);
+        var container = __create(capacity, SIZEOF);
         return new Buffer(memAddress(container), container, -1, 0, capacity, capacity);
     }
 
@@ -229,37 +223,33 @@ public class StdVideoAV1Segmentation extends Struct<StdVideoAV1Segmentation> imp
 
     // -----------------------------------
 
-    /** Unsafe version of {@link #FeatureEnabled}. */
+    /** Unsafe version of {@link #FeatureEnabled() FeatureEnabled}. */
     public static ByteBuffer nFeatureEnabled(long struct) { return memByteBuffer(struct + StdVideoAV1Segmentation.FEATUREENABLED, STD_VIDEO_AV1_MAX_SEGMENTS); }
     /** Unsafe version of {@link #FeatureEnabled(int) FeatureEnabled}. */
-    public static byte nFeatureEnabled(long struct, int index) {
-        return memGetByte(struct + StdVideoAV1Segmentation.FEATUREENABLED + check(index, STD_VIDEO_AV1_MAX_SEGMENTS) * 1);
-    }
-    /** Unsafe version of {@link #FeatureData}. */
+    public static byte nFeatureEnabled(long struct, int index) { return memGetByte(struct + StdVideoAV1Segmentation.FEATUREENABLED + check(index, STD_VIDEO_AV1_MAX_SEGMENTS) * 1); }
+    /** Unsafe version of {@link #FeatureData() FeatureData}. */
     public static ShortBuffer nFeatureData(long struct) { return memShortBuffer(struct + StdVideoAV1Segmentation.FEATUREDATA, STD_VIDEO_AV1_SEG_LVL_MAX); }
     /** Unsafe version of {@link #FeatureData(int) FeatureData}. */
-    public static short nFeatureData(long struct, int index) {
-        return memGetShort(struct + StdVideoAV1Segmentation.FEATUREDATA + check(index, STD_VIDEO_AV1_SEG_LVL_MAX) * 2);
-    }
+    public static short nFeatureData(long struct, int index) { return memGetShort(struct + StdVideoAV1Segmentation.FEATUREDATA + check(index, STD_VIDEO_AV1_SEG_LVL_MAX) * 2); }
 
     /** Unsafe version of {@link #FeatureEnabled(ByteBuffer) FeatureEnabled}. */
     public static void nFeatureEnabled(long struct, ByteBuffer value) {
-        if (CHECKS) { checkGT(value, STD_VIDEO_AV1_MAX_SEGMENTS); }
+        if (CHECKS) {
+            checkGT(value, STD_VIDEO_AV1_MAX_SEGMENTS);
+        }
         memCopy(memAddress(value), struct + StdVideoAV1Segmentation.FEATUREENABLED, value.remaining() * 1);
     }
     /** Unsafe version of {@link #FeatureEnabled(int, byte) FeatureEnabled}. */
-    public static void nFeatureEnabled(long struct, int index, byte value) {
-        memPutByte(struct + StdVideoAV1Segmentation.FEATUREENABLED + check(index, STD_VIDEO_AV1_MAX_SEGMENTS) * 1, value);
-    }
+    public static void nFeatureEnabled(long struct, int index, byte value) { memPutByte(struct + StdVideoAV1Segmentation.FEATUREENABLED + check(index, STD_VIDEO_AV1_MAX_SEGMENTS) * 1, value); }
     /** Unsafe version of {@link #FeatureData(ShortBuffer) FeatureData}. */
     public static void nFeatureData(long struct, ShortBuffer value) {
-        if (CHECKS) { checkGT(value, STD_VIDEO_AV1_SEG_LVL_MAX); }
+        if (CHECKS) {
+            checkGT(value, STD_VIDEO_AV1_SEG_LVL_MAX);
+        }
         memCopy(memAddress(value), struct + StdVideoAV1Segmentation.FEATUREDATA, value.remaining() * 2);
     }
     /** Unsafe version of {@link #FeatureData(int, short) FeatureData}. */
-    public static void nFeatureData(long struct, int index, short value) {
-        memPutShort(struct + StdVideoAV1Segmentation.FEATUREDATA + check(index, STD_VIDEO_AV1_SEG_LVL_MAX) * 2, value);
-    }
+    public static void nFeatureData(long struct, int index, short value) { memPutShort(struct + StdVideoAV1Segmentation.FEATUREDATA + check(index, STD_VIDEO_AV1_SEG_LVL_MAX) * 2, value); }
 
     // -----------------------------------
 
@@ -305,17 +295,13 @@ public class StdVideoAV1Segmentation extends Struct<StdVideoAV1Segmentation> imp
         }
 
         /** @return a {@link ByteBuffer} view of the {@code FeatureEnabled} field. */
-        @NativeType("uint8_t[STD_VIDEO_AV1_MAX_SEGMENTS]")
-        public ByteBuffer FeatureEnabled() { return StdVideoAV1Segmentation.nFeatureEnabled(address()); }
+        public @NativeType("uint8_t[STD_VIDEO_AV1_MAX_SEGMENTS]") ByteBuffer FeatureEnabled() { return StdVideoAV1Segmentation.nFeatureEnabled(address()); }
         /** @return the value at the specified index of the {@code FeatureEnabled} field. */
-        @NativeType("uint8_t")
-        public byte FeatureEnabled(int index) { return StdVideoAV1Segmentation.nFeatureEnabled(address(), index); }
+        public @NativeType("uint8_t") byte FeatureEnabled(int index) { return StdVideoAV1Segmentation.nFeatureEnabled(address(), index); }
         /** @return a {@link ShortBuffer} view of the {@code FeatureData} field. */
-        @NativeType("int16_t[STD_VIDEO_AV1_SEG_LVL_MAX]")
-        public ShortBuffer FeatureData() { return StdVideoAV1Segmentation.nFeatureData(address()); }
+        public @NativeType("int16_t[STD_VIDEO_AV1_SEG_LVL_MAX]") ShortBuffer FeatureData() { return StdVideoAV1Segmentation.nFeatureData(address()); }
         /** @return the value at the specified index of the {@code FeatureData} field. */
-        @NativeType("int16_t")
-        public short FeatureData(int index) { return StdVideoAV1Segmentation.nFeatureData(address(), index); }
+        public @NativeType("int16_t") short FeatureData(int index) { return StdVideoAV1Segmentation.nFeatureData(address(), index); }
 
         /** Copies the specified {@link ByteBuffer} to the {@code FeatureEnabled} field. */
         public StdVideoAV1Segmentation.Buffer FeatureEnabled(@NativeType("uint8_t[STD_VIDEO_AV1_MAX_SEGMENTS]") ByteBuffer value) { StdVideoAV1Segmentation.nFeatureEnabled(address(), value); return this; }

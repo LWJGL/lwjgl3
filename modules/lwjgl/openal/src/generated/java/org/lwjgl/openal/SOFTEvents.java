@@ -7,17 +7,33 @@ package org.lwjgl.openal;
 
 import org.jspecify.annotations.*;
 
+import java.lang.foreign.*;
 import java.nio.*;
 
 import org.lwjgl.*;
-
 import org.lwjgl.system.*;
+import org.lwjgl.system.ffm.*;
 
 import static org.lwjgl.system.Checks.*;
-import static org.lwjgl.system.JNI.*;
 import static org.lwjgl.system.MemoryUtil.*;
+import static org.lwjgl.system.ffm.FFM.*;
 
 public class SOFTEvents {
+
+    public static final Binding $ = ffmGenerate(Binding.class, ALC.LIBRARY_CONFIG);
+
+    @FFMFunctionAddress
+    @FFMPrefix("al")
+    public interface Binding {
+        void EventControlSOFT(MemorySegment __functionAddress, int count, @FFMPointer long types, boolean enable);
+        void EventControlDirectSOFT(MemorySegment __functionAddress, @FFMPointer long context, int count, @FFMPointer long types, boolean enable);
+        void EventCallbackSOFT(MemorySegment __functionAddress, @FFMNullable @FFMPointer long callback, @FFMNullable @FFMPointer long userParam);
+        void EventCallbackDirectSOFT(MemorySegment __functionAddress, @FFMPointer long context, @FFMNullable @FFMPointer long callback, @FFMNullable @FFMPointer long userParam);
+        @FFMPointer long GetPointerSOFT(MemorySegment __functionAddress, int pname);
+        @FFMPointer long GetPointerDirectSOFT(MemorySegment __functionAddress, @FFMPointer long context, int pname);
+        void GetPointervSOFT(MemorySegment __functionAddress, int pname, @FFMPointer long values);
+        void GetPointervDirectSOFT(MemorySegment __functionAddress, @FFMPointer long context, int pname, @FFMPointer long values);
+    }
 
     public static final int
         AL_EVENT_CALLBACK_FUNCTION_SOFT   = 0x19A2,
@@ -36,11 +52,8 @@ public class SOFTEvents {
 
     /** {@code void alEventControlSOFT(ALsizei count, ALenum const * types, ALboolean enable)} */
     public static void nalEventControlSOFT(int count, long types, boolean enable) {
-        long __functionAddress = AL.getICD().alEventControlSOFT;
-        if (CHECKS) {
-            check(__functionAddress);
-        }
-        invokePV(count, types, enable, __functionAddress);
+        var __functionAddress = AL.getICD().alEventControlSOFT;
+        $.EventControlSOFT(__functionAddress, count, types, enable);
     }
 
     /** {@code void alEventControlSOFT(ALsizei count, ALenum const * types, ALboolean enable)} */
@@ -52,12 +65,8 @@ public class SOFTEvents {
 
     /** {@code void alEventControlDirectSOFT(ALCcontext * context, ALsizei count, ALenum const * types, ALboolean enable)} */
     public static void nalEventControlDirectSOFT(long context, int count, long types, boolean enable) {
-        long __functionAddress = AL.getICD().alEventControlDirectSOFT;
-        if (CHECKS) {
-            check(__functionAddress);
-            check(context);
-        }
-        invokePPV(context, count, types, enable, __functionAddress);
+        var __functionAddress = AL.getICD().alEventControlDirectSOFT;
+        $.EventControlDirectSOFT(__functionAddress, context, count, types, enable);
     }
 
     /** {@code void alEventControlDirectSOFT(ALCcontext * context, ALsizei count, ALenum const * types, ALboolean enable)} */
@@ -69,15 +78,12 @@ public class SOFTEvents {
 
     /** {@code void alEventCallbackSOFT(ALEVENTPROCSOFT callback, ALvoid * userParam)} */
     public static void nalEventCallbackSOFT(long callback, long userParam) {
-        long __functionAddress = AL.getICD().alEventCallbackSOFT;
-        if (CHECKS) {
-            check(__functionAddress);
-        }
-        invokePPV(callback, userParam, __functionAddress);
+        var __functionAddress = AL.getICD().alEventCallbackSOFT;
+        $.EventCallbackSOFT(__functionAddress, callback, userParam);
     }
 
     /** {@code void alEventCallbackSOFT(ALEVENTPROCSOFT callback, ALvoid * userParam)} */
-    public static void alEventCallbackSOFT(@NativeType("ALEVENTPROCSOFT") @Nullable SOFTEventProcI callback, @NativeType("ALvoid *") long userParam) {
+    public static void alEventCallbackSOFT(@Nullable @NativeType("ALEVENTPROCSOFT") SOFTEventProc callback, @NativeType("ALvoid *") long userParam) {
         nalEventCallbackSOFT(memAddressSafe(callback), userParam);
     }
 
@@ -85,53 +91,37 @@ public class SOFTEvents {
 
     /** {@code void alEventCallbackDirectSOFT(ALCcontext * context, ALEVENTPROCSOFT callback, ALvoid * userParam)} */
     public static void nalEventCallbackDirectSOFT(long context, long callback, long userParam) {
-        long __functionAddress = AL.getICD().alEventCallbackDirectSOFT;
-        if (CHECKS) {
-            check(__functionAddress);
-            check(context);
-        }
-        invokePPPV(context, callback, userParam, __functionAddress);
+        var __functionAddress = AL.getICD().alEventCallbackDirectSOFT;
+        $.EventCallbackDirectSOFT(__functionAddress, context, callback, userParam);
     }
 
     /** {@code void alEventCallbackDirectSOFT(ALCcontext * context, ALEVENTPROCSOFT callback, ALvoid * userParam)} */
-    public static void alEventCallbackDirectSOFT(@NativeType("ALCcontext *") long context, @NativeType("ALEVENTPROCSOFT") @Nullable SOFTEventProcI callback, @NativeType("ALvoid *") long userParam) {
+    public static void alEventCallbackDirectSOFT(@NativeType("ALCcontext *") long context, @Nullable @NativeType("ALEVENTPROCSOFT") SOFTEventProc callback, @NativeType("ALvoid *") long userParam) {
         nalEventCallbackDirectSOFT(context, memAddressSafe(callback), userParam);
     }
 
     // --- [ alGetPointerSOFT ] ---
 
     /** {@code ALvoid * alGetPointerSOFT(ALenum pname)} */
-    @NativeType("ALvoid *")
-    public static long alGetPointerSOFT(@NativeType("ALenum") int pname) {
-        long __functionAddress = AL.getICD().alGetPointerSOFT;
-        if (CHECKS) {
-            check(__functionAddress);
-        }
-        return invokeP(pname, __functionAddress);
+    public static @NativeType("ALvoid *") long alGetPointerSOFT(@NativeType("ALenum") int pname) {
+        var __functionAddress = AL.getICD().alGetPointerSOFT;
+        return $.GetPointerSOFT(__functionAddress, pname);
     }
 
     // --- [ alGetPointerDirectSOFT ] ---
 
     /** {@code ALvoid * alGetPointerDirectSOFT(ALCcontext * context, ALenum pname)} */
-    @NativeType("ALvoid *")
-    public static long alGetPointerDirectSOFT(@NativeType("ALCcontext *") long context, @NativeType("ALenum") int pname) {
-        long __functionAddress = AL.getICD().alGetPointerDirectSOFT;
-        if (CHECKS) {
-            check(__functionAddress);
-            check(context);
-        }
-        return invokePP(context, pname, __functionAddress);
+    public static @NativeType("ALvoid *") long alGetPointerDirectSOFT(@NativeType("ALCcontext *") long context, @NativeType("ALenum") int pname) {
+        var __functionAddress = AL.getICD().alGetPointerDirectSOFT;
+        return $.GetPointerDirectSOFT(__functionAddress, context, pname);
     }
 
     // --- [ alGetPointervSOFT ] ---
 
     /** {@code void alGetPointervSOFT(ALenum pname, ALvoid ** values)} */
     public static void nalGetPointervSOFT(int pname, long values) {
-        long __functionAddress = AL.getICD().alGetPointervSOFT;
-        if (CHECKS) {
-            check(__functionAddress);
-        }
-        invokePV(pname, values, __functionAddress);
+        var __functionAddress = AL.getICD().alGetPointervSOFT;
+        $.GetPointervSOFT(__functionAddress, pname, values);
     }
 
     /** {@code void alGetPointervSOFT(ALenum pname, ALvoid ** values)} */
@@ -146,12 +136,8 @@ public class SOFTEvents {
 
     /** {@code void alGetPointervDirectSOFT(ALCcontext * context, ALenum pname, ALvoid ** values)} */
     public static void nalGetPointervDirectSOFT(long context, int pname, long values) {
-        long __functionAddress = AL.getICD().alGetPointervDirectSOFT;
-        if (CHECKS) {
-            check(__functionAddress);
-            check(context);
-        }
-        invokePPV(context, pname, values, __functionAddress);
+        var __functionAddress = AL.getICD().alGetPointervDirectSOFT;
+        $.GetPointervDirectSOFT(__functionAddress, context, pname, values);
     }
 
     /** {@code void alGetPointervDirectSOFT(ALCcontext * context, ALenum pname, ALvoid ** values)} */
@@ -160,25 +146,6 @@ public class SOFTEvents {
             check(values, 1);
         }
         nalGetPointervDirectSOFT(context, pname, memAddress(values));
-    }
-
-    /** {@code void alEventControlSOFT(ALsizei count, ALenum const * types, ALboolean enable)} */
-    public static void alEventControlSOFT(@NativeType("ALenum const *") int[] types, @NativeType("ALboolean") boolean enable) {
-        long __functionAddress = AL.getICD().alEventControlSOFT;
-        if (CHECKS) {
-            check(__functionAddress);
-        }
-        invokePV(types.length, types, enable, __functionAddress);
-    }
-
-    /** {@code void alEventControlDirectSOFT(ALCcontext * context, ALsizei count, ALenum const * types, ALboolean enable)} */
-    public static void alEventControlDirectSOFT(@NativeType("ALCcontext *") long context, @NativeType("ALenum const *") int[] types, @NativeType("ALboolean") boolean enable) {
-        long __functionAddress = AL.getICD().alEventControlDirectSOFT;
-        if (CHECKS) {
-            check(__functionAddress);
-            check(context);
-        }
-        invokePPV(context, types.length, types, enable, __functionAddress);
     }
 
 }

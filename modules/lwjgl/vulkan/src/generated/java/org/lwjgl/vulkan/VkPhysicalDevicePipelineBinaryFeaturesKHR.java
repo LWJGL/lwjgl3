@@ -13,7 +13,6 @@ import org.lwjgl.*;
 import org.lwjgl.system.*;
 
 import static org.lwjgl.system.MemoryUtil.*;
-import static org.lwjgl.system.MemoryStack.*;
 
 /**
  * <pre>{@code
@@ -38,7 +37,7 @@ public class VkPhysicalDevicePipelineBinaryFeaturesKHR extends Struct<VkPhysical
         PIPELINEBINARIES;
 
     static {
-        Layout layout = __struct(
+        var layout = __struct(
             __member(4),
             __member(POINTER_SIZE),
             __member(4)
@@ -68,21 +67,19 @@ public class VkPhysicalDevicePipelineBinaryFeaturesKHR extends Struct<VkPhysical
      * <p>The created instance holds a strong reference to the container object.</p>
      */
     public VkPhysicalDevicePipelineBinaryFeaturesKHR(ByteBuffer container) {
-        super(memAddress(container), __checkContainer(container, SIZEOF));
+        __checkContainer(container, SIZEOF);
+        super(memAddress(container), container);
     }
 
     @Override
     public int sizeof() { return SIZEOF; }
 
     /** @return the value of the {@code sType} field. */
-    @NativeType("VkStructureType")
-    public int sType() { return nsType(address()); }
+    public @NativeType("VkStructureType") int sType() { return nsType(address()); }
     /** @return the value of the {@code pNext} field. */
-    @NativeType("void *")
-    public long pNext() { return npNext(address()); }
+    public @NativeType("void *") long pNext() { return npNext(address()); }
     /** @return the value of the {@code pipelineBinaries} field. */
-    @NativeType("VkBool32")
-    public boolean pipelineBinaries() { return npipelineBinaries(address()) != 0; }
+    public @NativeType("VkBool32") boolean pipelineBinaries() { return npipelineBinaries(address()) != 0; }
 
     /** Sets the specified value to the {@code sType} field. */
     public VkPhysicalDevicePipelineBinaryFeaturesKHR sType(@NativeType("VkStructureType") int value) { nsType(address(), value); return this; }
@@ -102,7 +99,6 @@ public class VkPhysicalDevicePipelineBinaryFeaturesKHR extends Struct<VkPhysical
         sType(sType);
         pNext(pNext);
         pipelineBinaries(pipelineBinaries);
-
         return this;
     }
 
@@ -132,7 +128,7 @@ public class VkPhysicalDevicePipelineBinaryFeaturesKHR extends Struct<VkPhysical
 
     /** Returns a new {@code VkPhysicalDevicePipelineBinaryFeaturesKHR} instance allocated with {@link BufferUtils}. */
     public static VkPhysicalDevicePipelineBinaryFeaturesKHR create() {
-        ByteBuffer container = BufferUtils.createByteBuffer(SIZEOF);
+        var container = BufferUtils.createByteBuffer(SIZEOF);
         return new VkPhysicalDevicePipelineBinaryFeaturesKHR(memAddress(container), container);
     }
 
@@ -170,7 +166,7 @@ public class VkPhysicalDevicePipelineBinaryFeaturesKHR extends Struct<VkPhysical
      * @param capacity the buffer capacity
      */
     public static VkPhysicalDevicePipelineBinaryFeaturesKHR.Buffer create(int capacity) {
-        ByteBuffer container = __create(capacity, SIZEOF);
+        var container = __create(capacity, SIZEOF);
         return new Buffer(memAddress(container), container, -1, 0, capacity, capacity);
     }
 
@@ -229,11 +225,11 @@ public class VkPhysicalDevicePipelineBinaryFeaturesKHR extends Struct<VkPhysical
 
     // -----------------------------------
 
-    /** Unsafe version of {@link #sType}. */
+    /** Unsafe version of {@link #sType() sType}. */
     public static int nsType(long struct) { return memGetInt(struct + VkPhysicalDevicePipelineBinaryFeaturesKHR.STYPE); }
-    /** Unsafe version of {@link #pNext}. */
+    /** Unsafe version of {@link #pNext() pNext}. */
     public static long npNext(long struct) { return memGetAddress(struct + VkPhysicalDevicePipelineBinaryFeaturesKHR.PNEXT); }
-    /** Unsafe version of {@link #pipelineBinaries}. */
+    /** Unsafe version of {@link #pipelineBinaries() pipelineBinaries}. */
     public static int npipelineBinaries(long struct) { return memGetInt(struct + VkPhysicalDevicePipelineBinaryFeaturesKHR.PIPELINEBINARIES); }
 
     /** Unsafe version of {@link #sType(int) sType}. */
@@ -287,14 +283,11 @@ public class VkPhysicalDevicePipelineBinaryFeaturesKHR extends Struct<VkPhysical
         }
 
         /** @return the value of the {@code sType} field. */
-        @NativeType("VkStructureType")
-        public int sType() { return VkPhysicalDevicePipelineBinaryFeaturesKHR.nsType(address()); }
+        public @NativeType("VkStructureType") int sType() { return VkPhysicalDevicePipelineBinaryFeaturesKHR.nsType(address()); }
         /** @return the value of the {@code pNext} field. */
-        @NativeType("void *")
-        public long pNext() { return VkPhysicalDevicePipelineBinaryFeaturesKHR.npNext(address()); }
+        public @NativeType("void *") long pNext() { return VkPhysicalDevicePipelineBinaryFeaturesKHR.npNext(address()); }
         /** @return the value of the {@code pipelineBinaries} field. */
-        @NativeType("VkBool32")
-        public boolean pipelineBinaries() { return VkPhysicalDevicePipelineBinaryFeaturesKHR.npipelineBinaries(address()) != 0; }
+        public @NativeType("VkBool32") boolean pipelineBinaries() { return VkPhysicalDevicePipelineBinaryFeaturesKHR.npipelineBinaries(address()) != 0; }
 
         /** Sets the specified value to the {@code sType} field. */
         public VkPhysicalDevicePipelineBinaryFeaturesKHR.Buffer sType(@NativeType("VkStructureType") int value) { VkPhysicalDevicePipelineBinaryFeaturesKHR.nsType(address(), value); return this; }

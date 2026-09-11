@@ -13,7 +13,6 @@ import org.lwjgl.*;
 import org.lwjgl.system.*;
 
 import static org.lwjgl.system.MemoryUtil.*;
-import static org.lwjgl.system.MemoryStack.*;
 
 /**
  * <pre>{@code
@@ -38,7 +37,7 @@ public class XrSwapchainCreateInfoColorSpaceSONY extends Struct<XrSwapchainCreat
         COLORSPACE;
 
     static {
-        Layout layout = __struct(
+        var layout = __struct(
             __member(4),
             __member(POINTER_SIZE),
             __member(4)
@@ -68,21 +67,19 @@ public class XrSwapchainCreateInfoColorSpaceSONY extends Struct<XrSwapchainCreat
      * <p>The created instance holds a strong reference to the container object.</p>
      */
     public XrSwapchainCreateInfoColorSpaceSONY(ByteBuffer container) {
-        super(memAddress(container), __checkContainer(container, SIZEOF));
+        __checkContainer(container, SIZEOF);
+        super(memAddress(container), container);
     }
 
     @Override
     public int sizeof() { return SIZEOF; }
 
     /** @return the value of the {@code type} field. */
-    @NativeType("XrStructureType")
-    public int type() { return ntype(address()); }
+    public @NativeType("XrStructureType") int type() { return ntype(address()); }
     /** @return the value of the {@code next} field. */
-    @NativeType("void const *")
-    public long next() { return nnext(address()); }
+    public @NativeType("void const *") long next() { return nnext(address()); }
     /** @return the value of the {@code colorSpace} field. */
-    @NativeType("XrColorSpaceSONY")
-    public int colorSpace() { return ncolorSpace(address()); }
+    public @NativeType("XrColorSpaceSONY") int colorSpace() { return ncolorSpace(address()); }
 
     /** Sets the specified value to the {@code type} field. */
     public XrSwapchainCreateInfoColorSpaceSONY type(@NativeType("XrStructureType") int value) { ntype(address(), value); return this; }
@@ -102,7 +99,6 @@ public class XrSwapchainCreateInfoColorSpaceSONY extends Struct<XrSwapchainCreat
         type(type);
         next(next);
         colorSpace(colorSpace);
-
         return this;
     }
 
@@ -132,7 +128,7 @@ public class XrSwapchainCreateInfoColorSpaceSONY extends Struct<XrSwapchainCreat
 
     /** Returns a new {@code XrSwapchainCreateInfoColorSpaceSONY} instance allocated with {@link BufferUtils}. */
     public static XrSwapchainCreateInfoColorSpaceSONY create() {
-        ByteBuffer container = BufferUtils.createByteBuffer(SIZEOF);
+        var container = BufferUtils.createByteBuffer(SIZEOF);
         return new XrSwapchainCreateInfoColorSpaceSONY(memAddress(container), container);
     }
 
@@ -170,7 +166,7 @@ public class XrSwapchainCreateInfoColorSpaceSONY extends Struct<XrSwapchainCreat
      * @param capacity the buffer capacity
      */
     public static XrSwapchainCreateInfoColorSpaceSONY.Buffer create(int capacity) {
-        ByteBuffer container = __create(capacity, SIZEOF);
+        var container = __create(capacity, SIZEOF);
         return new Buffer(memAddress(container), container, -1, 0, capacity, capacity);
     }
 
@@ -229,11 +225,11 @@ public class XrSwapchainCreateInfoColorSpaceSONY extends Struct<XrSwapchainCreat
 
     // -----------------------------------
 
-    /** Unsafe version of {@link #type}. */
+    /** Unsafe version of {@link #type() type}. */
     public static int ntype(long struct) { return memGetInt(struct + XrSwapchainCreateInfoColorSpaceSONY.TYPE); }
-    /** Unsafe version of {@link #next}. */
+    /** Unsafe version of {@link #next() next}. */
     public static long nnext(long struct) { return memGetAddress(struct + XrSwapchainCreateInfoColorSpaceSONY.NEXT); }
-    /** Unsafe version of {@link #colorSpace}. */
+    /** Unsafe version of {@link #colorSpace() colorSpace}. */
     public static int ncolorSpace(long struct) { return memGetInt(struct + XrSwapchainCreateInfoColorSpaceSONY.COLORSPACE); }
 
     /** Unsafe version of {@link #type(int) type}. */
@@ -287,14 +283,11 @@ public class XrSwapchainCreateInfoColorSpaceSONY extends Struct<XrSwapchainCreat
         }
 
         /** @return the value of the {@code type} field. */
-        @NativeType("XrStructureType")
-        public int type() { return XrSwapchainCreateInfoColorSpaceSONY.ntype(address()); }
+        public @NativeType("XrStructureType") int type() { return XrSwapchainCreateInfoColorSpaceSONY.ntype(address()); }
         /** @return the value of the {@code next} field. */
-        @NativeType("void const *")
-        public long next() { return XrSwapchainCreateInfoColorSpaceSONY.nnext(address()); }
+        public @NativeType("void const *") long next() { return XrSwapchainCreateInfoColorSpaceSONY.nnext(address()); }
         /** @return the value of the {@code colorSpace} field. */
-        @NativeType("XrColorSpaceSONY")
-        public int colorSpace() { return XrSwapchainCreateInfoColorSpaceSONY.ncolorSpace(address()); }
+        public @NativeType("XrColorSpaceSONY") int colorSpace() { return XrSwapchainCreateInfoColorSpaceSONY.ncolorSpace(address()); }
 
         /** Sets the specified value to the {@code type} field. */
         public XrSwapchainCreateInfoColorSpaceSONY.Buffer type(@NativeType("XrStructureType") int value) { XrSwapchainCreateInfoColorSpaceSONY.ntype(address(), value); return this; }

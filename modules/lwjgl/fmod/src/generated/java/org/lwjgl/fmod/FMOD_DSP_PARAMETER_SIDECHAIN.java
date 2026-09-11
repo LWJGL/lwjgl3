@@ -13,7 +13,6 @@ import org.lwjgl.*;
 import org.lwjgl.system.*;
 
 import static org.lwjgl.system.MemoryUtil.*;
-import static org.lwjgl.system.MemoryStack.*;
 
 /**
  * <pre>{@code
@@ -34,7 +33,7 @@ public class FMOD_DSP_PARAMETER_SIDECHAIN extends Struct<FMOD_DSP_PARAMETER_SIDE
         SIDECHAINENABLE;
 
     static {
-        Layout layout = __struct(
+        var layout = __struct(
             __member(4)
         );
 
@@ -60,15 +59,15 @@ public class FMOD_DSP_PARAMETER_SIDECHAIN extends Struct<FMOD_DSP_PARAMETER_SIDE
      * <p>The created instance holds a strong reference to the container object.</p>
      */
     public FMOD_DSP_PARAMETER_SIDECHAIN(ByteBuffer container) {
-        super(memAddress(container), __checkContainer(container, SIZEOF));
+        __checkContainer(container, SIZEOF);
+        super(memAddress(container), container);
     }
 
     @Override
     public int sizeof() { return SIZEOF; }
 
     /** @return the value of the {@code sidechainenable} field. */
-    @NativeType("FMOD_BOOL")
-    public int sidechainenable() { return nsidechainenable(address()); }
+    public @NativeType("FMOD_BOOL") int sidechainenable() { return nsidechainenable(address()); }
 
     /** Sets the specified value to the {@code sidechainenable} field. */
     public FMOD_DSP_PARAMETER_SIDECHAIN sidechainenable(@NativeType("FMOD_BOOL") int value) { nsidechainenable(address(), value); return this; }
@@ -99,7 +98,7 @@ public class FMOD_DSP_PARAMETER_SIDECHAIN extends Struct<FMOD_DSP_PARAMETER_SIDE
 
     /** Returns a new {@code FMOD_DSP_PARAMETER_SIDECHAIN} instance allocated with {@link BufferUtils}. */
     public static FMOD_DSP_PARAMETER_SIDECHAIN create() {
-        ByteBuffer container = BufferUtils.createByteBuffer(SIZEOF);
+        var container = BufferUtils.createByteBuffer(SIZEOF);
         return new FMOD_DSP_PARAMETER_SIDECHAIN(memAddress(container), container);
     }
 
@@ -137,7 +136,7 @@ public class FMOD_DSP_PARAMETER_SIDECHAIN extends Struct<FMOD_DSP_PARAMETER_SIDE
      * @param capacity the buffer capacity
      */
     public static FMOD_DSP_PARAMETER_SIDECHAIN.Buffer create(int capacity) {
-        ByteBuffer container = __create(capacity, SIZEOF);
+        var container = __create(capacity, SIZEOF);
         return new Buffer(memAddress(container), container, -1, 0, capacity, capacity);
     }
 
@@ -196,7 +195,7 @@ public class FMOD_DSP_PARAMETER_SIDECHAIN extends Struct<FMOD_DSP_PARAMETER_SIDE
 
     // -----------------------------------
 
-    /** Unsafe version of {@link #sidechainenable}. */
+    /** Unsafe version of {@link #sidechainenable() sidechainenable}. */
     public static int nsidechainenable(long struct) { return memGetInt(struct + FMOD_DSP_PARAMETER_SIDECHAIN.SIDECHAINENABLE); }
 
     /** Unsafe version of {@link #sidechainenable(int) sidechainenable}. */
@@ -246,8 +245,7 @@ public class FMOD_DSP_PARAMETER_SIDECHAIN extends Struct<FMOD_DSP_PARAMETER_SIDE
         }
 
         /** @return the value of the {@code sidechainenable} field. */
-        @NativeType("FMOD_BOOL")
-        public int sidechainenable() { return FMOD_DSP_PARAMETER_SIDECHAIN.nsidechainenable(address()); }
+        public @NativeType("FMOD_BOOL") int sidechainenable() { return FMOD_DSP_PARAMETER_SIDECHAIN.nsidechainenable(address()); }
 
         /** Sets the specified value to the {@code sidechainenable} field. */
         public FMOD_DSP_PARAMETER_SIDECHAIN.Buffer sidechainenable(@NativeType("FMOD_BOOL") int value) { FMOD_DSP_PARAMETER_SIDECHAIN.nsidechainenable(address(), value); return this; }

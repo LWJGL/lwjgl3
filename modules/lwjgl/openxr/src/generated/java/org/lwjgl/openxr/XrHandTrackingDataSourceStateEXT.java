@@ -13,7 +13,6 @@ import org.lwjgl.*;
 import org.lwjgl.system.*;
 
 import static org.lwjgl.system.MemoryUtil.*;
-import static org.lwjgl.system.MemoryStack.*;
 
 /**
  * <pre>{@code
@@ -40,7 +39,7 @@ public class XrHandTrackingDataSourceStateEXT extends Struct<XrHandTrackingDataS
         DATASOURCE;
 
     static {
-        Layout layout = __struct(
+        var layout = __struct(
             __member(4),
             __member(POINTER_SIZE),
             __member(4),
@@ -72,24 +71,21 @@ public class XrHandTrackingDataSourceStateEXT extends Struct<XrHandTrackingDataS
      * <p>The created instance holds a strong reference to the container object.</p>
      */
     public XrHandTrackingDataSourceStateEXT(ByteBuffer container) {
-        super(memAddress(container), __checkContainer(container, SIZEOF));
+        __checkContainer(container, SIZEOF);
+        super(memAddress(container), container);
     }
 
     @Override
     public int sizeof() { return SIZEOF; }
 
     /** @return the value of the {@code type} field. */
-    @NativeType("XrStructureType")
-    public int type() { return ntype(address()); }
+    public @NativeType("XrStructureType") int type() { return ntype(address()); }
     /** @return the value of the {@code next} field. */
-    @NativeType("void *")
-    public long next() { return nnext(address()); }
+    public @NativeType("void *") long next() { return nnext(address()); }
     /** @return the value of the {@code isActive} field. */
-    @NativeType("XrBool32")
-    public boolean isActive() { return nisActive(address()) != 0; }
+    public @NativeType("XrBool32") boolean isActive() { return nisActive(address()) != 0; }
     /** @return the value of the {@code dataSource} field. */
-    @NativeType("XrHandTrackingDataSourceEXT")
-    public int dataSource() { return ndataSource(address()); }
+    public @NativeType("XrHandTrackingDataSourceEXT") int dataSource() { return ndataSource(address()); }
 
     /** Sets the specified value to the {@code type} field. */
     public XrHandTrackingDataSourceStateEXT type(@NativeType("XrStructureType") int value) { ntype(address(), value); return this; }
@@ -105,7 +101,6 @@ public class XrHandTrackingDataSourceStateEXT extends Struct<XrHandTrackingDataS
     ) {
         type(type);
         next(next);
-
         return this;
     }
 
@@ -135,7 +130,7 @@ public class XrHandTrackingDataSourceStateEXT extends Struct<XrHandTrackingDataS
 
     /** Returns a new {@code XrHandTrackingDataSourceStateEXT} instance allocated with {@link BufferUtils}. */
     public static XrHandTrackingDataSourceStateEXT create() {
-        ByteBuffer container = BufferUtils.createByteBuffer(SIZEOF);
+        var container = BufferUtils.createByteBuffer(SIZEOF);
         return new XrHandTrackingDataSourceStateEXT(memAddress(container), container);
     }
 
@@ -173,7 +168,7 @@ public class XrHandTrackingDataSourceStateEXT extends Struct<XrHandTrackingDataS
      * @param capacity the buffer capacity
      */
     public static XrHandTrackingDataSourceStateEXT.Buffer create(int capacity) {
-        ByteBuffer container = __create(capacity, SIZEOF);
+        var container = __create(capacity, SIZEOF);
         return new Buffer(memAddress(container), container, -1, 0, capacity, capacity);
     }
 
@@ -232,13 +227,13 @@ public class XrHandTrackingDataSourceStateEXT extends Struct<XrHandTrackingDataS
 
     // -----------------------------------
 
-    /** Unsafe version of {@link #type}. */
+    /** Unsafe version of {@link #type() type}. */
     public static int ntype(long struct) { return memGetInt(struct + XrHandTrackingDataSourceStateEXT.TYPE); }
-    /** Unsafe version of {@link #next}. */
+    /** Unsafe version of {@link #next() next}. */
     public static long nnext(long struct) { return memGetAddress(struct + XrHandTrackingDataSourceStateEXT.NEXT); }
-    /** Unsafe version of {@link #isActive}. */
+    /** Unsafe version of {@link #isActive() isActive}. */
     public static int nisActive(long struct) { return memGetInt(struct + XrHandTrackingDataSourceStateEXT.ISACTIVE); }
-    /** Unsafe version of {@link #dataSource}. */
+    /** Unsafe version of {@link #dataSource() dataSource}. */
     public static int ndataSource(long struct) { return memGetInt(struct + XrHandTrackingDataSourceStateEXT.DATASOURCE); }
 
     /** Unsafe version of {@link #type(int) type}. */
@@ -290,17 +285,13 @@ public class XrHandTrackingDataSourceStateEXT extends Struct<XrHandTrackingDataS
         }
 
         /** @return the value of the {@code type} field. */
-        @NativeType("XrStructureType")
-        public int type() { return XrHandTrackingDataSourceStateEXT.ntype(address()); }
+        public @NativeType("XrStructureType") int type() { return XrHandTrackingDataSourceStateEXT.ntype(address()); }
         /** @return the value of the {@code next} field. */
-        @NativeType("void *")
-        public long next() { return XrHandTrackingDataSourceStateEXT.nnext(address()); }
+        public @NativeType("void *") long next() { return XrHandTrackingDataSourceStateEXT.nnext(address()); }
         /** @return the value of the {@code isActive} field. */
-        @NativeType("XrBool32")
-        public boolean isActive() { return XrHandTrackingDataSourceStateEXT.nisActive(address()) != 0; }
+        public @NativeType("XrBool32") boolean isActive() { return XrHandTrackingDataSourceStateEXT.nisActive(address()) != 0; }
         /** @return the value of the {@code dataSource} field. */
-        @NativeType("XrHandTrackingDataSourceEXT")
-        public int dataSource() { return XrHandTrackingDataSourceStateEXT.ndataSource(address()); }
+        public @NativeType("XrHandTrackingDataSourceEXT") int dataSource() { return XrHandTrackingDataSourceStateEXT.ndataSource(address()); }
 
         /** Sets the specified value to the {@code type} field. */
         public XrHandTrackingDataSourceStateEXT.Buffer type(@NativeType("XrStructureType") int value) { XrHandTrackingDataSourceStateEXT.ntype(address(), value); return this; }

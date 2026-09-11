@@ -13,7 +13,6 @@ import org.lwjgl.*;
 import org.lwjgl.system.*;
 
 import static org.lwjgl.system.MemoryUtil.*;
-import static org.lwjgl.system.MemoryStack.*;
 
 /**
  * <pre>{@code
@@ -36,7 +35,7 @@ public class StdVideoEncodeH264ReferenceListsInfoFlags extends Struct<StdVideoEn
         BITFIELD0;
 
     static {
-        Layout layout = __struct(
+        var layout = __struct(
             __member(4)
         );
 
@@ -62,18 +61,17 @@ public class StdVideoEncodeH264ReferenceListsInfoFlags extends Struct<StdVideoEn
      * <p>The created instance holds a strong reference to the container object.</p>
      */
     public StdVideoEncodeH264ReferenceListsInfoFlags(ByteBuffer container) {
-        super(memAddress(container), __checkContainer(container, SIZEOF));
+        __checkContainer(container, SIZEOF);
+        super(memAddress(container), container);
     }
 
     @Override
     public int sizeof() { return SIZEOF; }
 
     /** @return the value of the {@code ref_pic_list_modification_l0_flag} field. */
-    @NativeType("uint32_t")
-    public boolean ref_pic_list_modification_l0_flag() { return nref_pic_list_modification_l0_flag(address()) != 0; }
+    public @NativeType("uint32_t") boolean ref_pic_list_modification_l0_flag() { return nref_pic_list_modification_l0_flag(address()) != 0; }
     /** @return the value of the {@code ref_pic_list_modification_l1_flag} field. */
-    @NativeType("uint32_t")
-    public boolean ref_pic_list_modification_l1_flag() { return nref_pic_list_modification_l1_flag(address()) != 0; }
+    public @NativeType("uint32_t") boolean ref_pic_list_modification_l1_flag() { return nref_pic_list_modification_l1_flag(address()) != 0; }
 
     /** Sets the specified value to the {@code ref_pic_list_modification_l0_flag} field. */
     public StdVideoEncodeH264ReferenceListsInfoFlags ref_pic_list_modification_l0_flag(@NativeType("uint32_t") boolean value) { nref_pic_list_modification_l0_flag(address(), value ? 1 : 0); return this; }
@@ -87,7 +85,6 @@ public class StdVideoEncodeH264ReferenceListsInfoFlags extends Struct<StdVideoEn
     ) {
         ref_pic_list_modification_l0_flag(ref_pic_list_modification_l0_flag);
         ref_pic_list_modification_l1_flag(ref_pic_list_modification_l1_flag);
-
         return this;
     }
 
@@ -117,7 +114,7 @@ public class StdVideoEncodeH264ReferenceListsInfoFlags extends Struct<StdVideoEn
 
     /** Returns a new {@code StdVideoEncodeH264ReferenceListsInfoFlags} instance allocated with {@link BufferUtils}. */
     public static StdVideoEncodeH264ReferenceListsInfoFlags create() {
-        ByteBuffer container = BufferUtils.createByteBuffer(SIZEOF);
+        var container = BufferUtils.createByteBuffer(SIZEOF);
         return new StdVideoEncodeH264ReferenceListsInfoFlags(memAddress(container), container);
     }
 
@@ -155,7 +152,7 @@ public class StdVideoEncodeH264ReferenceListsInfoFlags extends Struct<StdVideoEn
      * @param capacity the buffer capacity
      */
     public static StdVideoEncodeH264ReferenceListsInfoFlags.Buffer create(int capacity) {
-        ByteBuffer container = __create(capacity, SIZEOF);
+        var container = __create(capacity, SIZEOF);
         return new Buffer(memAddress(container), container, -1, 0, capacity, capacity);
     }
 
@@ -215,9 +212,9 @@ public class StdVideoEncodeH264ReferenceListsInfoFlags extends Struct<StdVideoEn
     // -----------------------------------
 
     static int nbitfield0(long struct) { return memGetInt(struct + StdVideoEncodeH264ReferenceListsInfoFlags.BITFIELD0); }
-    /** Unsafe version of {@link #ref_pic_list_modification_l0_flag}. */
+    /** Unsafe version of {@link #ref_pic_list_modification_l0_flag() ref_pic_list_modification_l0_flag}. */
     public static int nref_pic_list_modification_l0_flag(long struct) { return nbitfield0(struct) & 0x00_00_00_01; }
-    /** Unsafe version of {@link #ref_pic_list_modification_l1_flag}. */
+    /** Unsafe version of {@link #ref_pic_list_modification_l1_flag() ref_pic_list_modification_l1_flag}. */
     public static int nref_pic_list_modification_l1_flag(long struct) { return (nbitfield0(struct) & 0x00_00_00_02) >>> 1; }
     static int nreserved(long struct) { return nbitfield0(struct) >>> 2; }
 
@@ -272,11 +269,9 @@ public class StdVideoEncodeH264ReferenceListsInfoFlags extends Struct<StdVideoEn
         }
 
         /** @return the value of the {@code ref_pic_list_modification_l0_flag} field. */
-        @NativeType("uint32_t")
-        public boolean ref_pic_list_modification_l0_flag() { return StdVideoEncodeH264ReferenceListsInfoFlags.nref_pic_list_modification_l0_flag(address()) != 0; }
+        public @NativeType("uint32_t") boolean ref_pic_list_modification_l0_flag() { return StdVideoEncodeH264ReferenceListsInfoFlags.nref_pic_list_modification_l0_flag(address()) != 0; }
         /** @return the value of the {@code ref_pic_list_modification_l1_flag} field. */
-        @NativeType("uint32_t")
-        public boolean ref_pic_list_modification_l1_flag() { return StdVideoEncodeH264ReferenceListsInfoFlags.nref_pic_list_modification_l1_flag(address()) != 0; }
+        public @NativeType("uint32_t") boolean ref_pic_list_modification_l1_flag() { return StdVideoEncodeH264ReferenceListsInfoFlags.nref_pic_list_modification_l1_flag(address()) != 0; }
 
         /** Sets the specified value to the {@code ref_pic_list_modification_l0_flag} field. */
         public StdVideoEncodeH264ReferenceListsInfoFlags.Buffer ref_pic_list_modification_l0_flag(@NativeType("uint32_t") boolean value) { StdVideoEncodeH264ReferenceListsInfoFlags.nref_pic_list_modification_l0_flag(address(), value ? 1 : 0); return this; }

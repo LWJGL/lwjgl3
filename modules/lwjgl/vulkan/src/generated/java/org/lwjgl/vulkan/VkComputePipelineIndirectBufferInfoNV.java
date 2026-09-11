@@ -13,7 +13,6 @@ import org.lwjgl.*;
 import org.lwjgl.system.*;
 
 import static org.lwjgl.system.MemoryUtil.*;
-import static org.lwjgl.system.MemoryStack.*;
 
 /**
  * <pre>{@code
@@ -42,7 +41,7 @@ public class VkComputePipelineIndirectBufferInfoNV extends Struct<VkComputePipel
         PIPELINEDEVICEADDRESSCAPTUREREPLAY;
 
     static {
-        Layout layout = __struct(
+        var layout = __struct(
             __member(4),
             __member(POINTER_SIZE),
             __member(8),
@@ -76,27 +75,23 @@ public class VkComputePipelineIndirectBufferInfoNV extends Struct<VkComputePipel
      * <p>The created instance holds a strong reference to the container object.</p>
      */
     public VkComputePipelineIndirectBufferInfoNV(ByteBuffer container) {
-        super(memAddress(container), __checkContainer(container, SIZEOF));
+        __checkContainer(container, SIZEOF);
+        super(memAddress(container), container);
     }
 
     @Override
     public int sizeof() { return SIZEOF; }
 
     /** @return the value of the {@code sType} field. */
-    @NativeType("VkStructureType")
-    public int sType() { return nsType(address()); }
+    public @NativeType("VkStructureType") int sType() { return nsType(address()); }
     /** @return the value of the {@code pNext} field. */
-    @NativeType("void const *")
-    public long pNext() { return npNext(address()); }
+    public @NativeType("void const *") long pNext() { return npNext(address()); }
     /** @return the value of the {@code deviceAddress} field. */
-    @NativeType("VkDeviceAddress")
-    public long deviceAddress() { return ndeviceAddress(address()); }
+    public @NativeType("VkDeviceAddress") long deviceAddress() { return ndeviceAddress(address()); }
     /** @return the value of the {@code size} field. */
-    @NativeType("VkDeviceSize")
-    public long size() { return nsize(address()); }
+    public @NativeType("VkDeviceSize") long size() { return nsize(address()); }
     /** @return the value of the {@code pipelineDeviceAddressCaptureReplay} field. */
-    @NativeType("VkDeviceAddress")
-    public long pipelineDeviceAddressCaptureReplay() { return npipelineDeviceAddressCaptureReplay(address()); }
+    public @NativeType("VkDeviceAddress") long pipelineDeviceAddressCaptureReplay() { return npipelineDeviceAddressCaptureReplay(address()); }
 
     /** Sets the specified value to the {@code sType} field. */
     public VkComputePipelineIndirectBufferInfoNV sType(@NativeType("VkStructureType") int value) { nsType(address(), value); return this; }
@@ -124,7 +119,6 @@ public class VkComputePipelineIndirectBufferInfoNV extends Struct<VkComputePipel
         deviceAddress(deviceAddress);
         size(size);
         pipelineDeviceAddressCaptureReplay(pipelineDeviceAddressCaptureReplay);
-
         return this;
     }
 
@@ -154,7 +148,7 @@ public class VkComputePipelineIndirectBufferInfoNV extends Struct<VkComputePipel
 
     /** Returns a new {@code VkComputePipelineIndirectBufferInfoNV} instance allocated with {@link BufferUtils}. */
     public static VkComputePipelineIndirectBufferInfoNV create() {
-        ByteBuffer container = BufferUtils.createByteBuffer(SIZEOF);
+        var container = BufferUtils.createByteBuffer(SIZEOF);
         return new VkComputePipelineIndirectBufferInfoNV(memAddress(container), container);
     }
 
@@ -192,7 +186,7 @@ public class VkComputePipelineIndirectBufferInfoNV extends Struct<VkComputePipel
      * @param capacity the buffer capacity
      */
     public static VkComputePipelineIndirectBufferInfoNV.Buffer create(int capacity) {
-        ByteBuffer container = __create(capacity, SIZEOF);
+        var container = __create(capacity, SIZEOF);
         return new Buffer(memAddress(container), container, -1, 0, capacity, capacity);
     }
 
@@ -251,15 +245,15 @@ public class VkComputePipelineIndirectBufferInfoNV extends Struct<VkComputePipel
 
     // -----------------------------------
 
-    /** Unsafe version of {@link #sType}. */
+    /** Unsafe version of {@link #sType() sType}. */
     public static int nsType(long struct) { return memGetInt(struct + VkComputePipelineIndirectBufferInfoNV.STYPE); }
-    /** Unsafe version of {@link #pNext}. */
+    /** Unsafe version of {@link #pNext() pNext}. */
     public static long npNext(long struct) { return memGetAddress(struct + VkComputePipelineIndirectBufferInfoNV.PNEXT); }
-    /** Unsafe version of {@link #deviceAddress}. */
+    /** Unsafe version of {@link #deviceAddress() deviceAddress}. */
     public static long ndeviceAddress(long struct) { return memGetLong(struct + VkComputePipelineIndirectBufferInfoNV.DEVICEADDRESS); }
-    /** Unsafe version of {@link #size}. */
+    /** Unsafe version of {@link #size() size}. */
     public static long nsize(long struct) { return memGetLong(struct + VkComputePipelineIndirectBufferInfoNV.SIZE); }
-    /** Unsafe version of {@link #pipelineDeviceAddressCaptureReplay}. */
+    /** Unsafe version of {@link #pipelineDeviceAddressCaptureReplay() pipelineDeviceAddressCaptureReplay}. */
     public static long npipelineDeviceAddressCaptureReplay(long struct) { return memGetLong(struct + VkComputePipelineIndirectBufferInfoNV.PIPELINEDEVICEADDRESSCAPTUREREPLAY); }
 
     /** Unsafe version of {@link #sType(int) sType}. */
@@ -317,20 +311,15 @@ public class VkComputePipelineIndirectBufferInfoNV extends Struct<VkComputePipel
         }
 
         /** @return the value of the {@code sType} field. */
-        @NativeType("VkStructureType")
-        public int sType() { return VkComputePipelineIndirectBufferInfoNV.nsType(address()); }
+        public @NativeType("VkStructureType") int sType() { return VkComputePipelineIndirectBufferInfoNV.nsType(address()); }
         /** @return the value of the {@code pNext} field. */
-        @NativeType("void const *")
-        public long pNext() { return VkComputePipelineIndirectBufferInfoNV.npNext(address()); }
+        public @NativeType("void const *") long pNext() { return VkComputePipelineIndirectBufferInfoNV.npNext(address()); }
         /** @return the value of the {@code deviceAddress} field. */
-        @NativeType("VkDeviceAddress")
-        public long deviceAddress() { return VkComputePipelineIndirectBufferInfoNV.ndeviceAddress(address()); }
+        public @NativeType("VkDeviceAddress") long deviceAddress() { return VkComputePipelineIndirectBufferInfoNV.ndeviceAddress(address()); }
         /** @return the value of the {@code size} field. */
-        @NativeType("VkDeviceSize")
-        public long size() { return VkComputePipelineIndirectBufferInfoNV.nsize(address()); }
+        public @NativeType("VkDeviceSize") long size() { return VkComputePipelineIndirectBufferInfoNV.nsize(address()); }
         /** @return the value of the {@code pipelineDeviceAddressCaptureReplay} field. */
-        @NativeType("VkDeviceAddress")
-        public long pipelineDeviceAddressCaptureReplay() { return VkComputePipelineIndirectBufferInfoNV.npipelineDeviceAddressCaptureReplay(address()); }
+        public @NativeType("VkDeviceAddress") long pipelineDeviceAddressCaptureReplay() { return VkComputePipelineIndirectBufferInfoNV.npipelineDeviceAddressCaptureReplay(address()); }
 
         /** Sets the specified value to the {@code sType} field. */
         public VkComputePipelineIndirectBufferInfoNV.Buffer sType(@NativeType("VkStructureType") int value) { VkComputePipelineIndirectBufferInfoNV.nsType(address(), value); return this; }

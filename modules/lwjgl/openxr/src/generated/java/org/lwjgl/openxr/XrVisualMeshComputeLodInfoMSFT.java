@@ -13,7 +13,6 @@ import org.lwjgl.*;
 import org.lwjgl.system.*;
 
 import static org.lwjgl.system.MemoryUtil.*;
-import static org.lwjgl.system.MemoryStack.*;
 
 /**
  * <pre>{@code
@@ -38,7 +37,7 @@ public class XrVisualMeshComputeLodInfoMSFT extends Struct<XrVisualMeshComputeLo
         LOD;
 
     static {
-        Layout layout = __struct(
+        var layout = __struct(
             __member(4),
             __member(POINTER_SIZE),
             __member(4)
@@ -68,21 +67,19 @@ public class XrVisualMeshComputeLodInfoMSFT extends Struct<XrVisualMeshComputeLo
      * <p>The created instance holds a strong reference to the container object.</p>
      */
     public XrVisualMeshComputeLodInfoMSFT(ByteBuffer container) {
-        super(memAddress(container), __checkContainer(container, SIZEOF));
+        __checkContainer(container, SIZEOF);
+        super(memAddress(container), container);
     }
 
     @Override
     public int sizeof() { return SIZEOF; }
 
     /** @return the value of the {@code type} field. */
-    @NativeType("XrStructureType")
-    public int type() { return ntype(address()); }
+    public @NativeType("XrStructureType") int type() { return ntype(address()); }
     /** @return the value of the {@code next} field. */
-    @NativeType("void const *")
-    public long next() { return nnext(address()); }
+    public @NativeType("void const *") long next() { return nnext(address()); }
     /** @return the value of the {@code lod} field. */
-    @NativeType("XrMeshComputeLodMSFT")
-    public int lod() { return nlod(address()); }
+    public @NativeType("XrMeshComputeLodMSFT") int lod() { return nlod(address()); }
 
     /** Sets the specified value to the {@code type} field. */
     public XrVisualMeshComputeLodInfoMSFT type(@NativeType("XrStructureType") int value) { ntype(address(), value); return this; }
@@ -102,7 +99,6 @@ public class XrVisualMeshComputeLodInfoMSFT extends Struct<XrVisualMeshComputeLo
         type(type);
         next(next);
         lod(lod);
-
         return this;
     }
 
@@ -132,7 +128,7 @@ public class XrVisualMeshComputeLodInfoMSFT extends Struct<XrVisualMeshComputeLo
 
     /** Returns a new {@code XrVisualMeshComputeLodInfoMSFT} instance allocated with {@link BufferUtils}. */
     public static XrVisualMeshComputeLodInfoMSFT create() {
-        ByteBuffer container = BufferUtils.createByteBuffer(SIZEOF);
+        var container = BufferUtils.createByteBuffer(SIZEOF);
         return new XrVisualMeshComputeLodInfoMSFT(memAddress(container), container);
     }
 
@@ -170,7 +166,7 @@ public class XrVisualMeshComputeLodInfoMSFT extends Struct<XrVisualMeshComputeLo
      * @param capacity the buffer capacity
      */
     public static XrVisualMeshComputeLodInfoMSFT.Buffer create(int capacity) {
-        ByteBuffer container = __create(capacity, SIZEOF);
+        var container = __create(capacity, SIZEOF);
         return new Buffer(memAddress(container), container, -1, 0, capacity, capacity);
     }
 
@@ -229,11 +225,11 @@ public class XrVisualMeshComputeLodInfoMSFT extends Struct<XrVisualMeshComputeLo
 
     // -----------------------------------
 
-    /** Unsafe version of {@link #type}. */
+    /** Unsafe version of {@link #type() type}. */
     public static int ntype(long struct) { return memGetInt(struct + XrVisualMeshComputeLodInfoMSFT.TYPE); }
-    /** Unsafe version of {@link #next}. */
+    /** Unsafe version of {@link #next() next}. */
     public static long nnext(long struct) { return memGetAddress(struct + XrVisualMeshComputeLodInfoMSFT.NEXT); }
-    /** Unsafe version of {@link #lod}. */
+    /** Unsafe version of {@link #lod() lod}. */
     public static int nlod(long struct) { return memGetInt(struct + XrVisualMeshComputeLodInfoMSFT.LOD); }
 
     /** Unsafe version of {@link #type(int) type}. */
@@ -287,14 +283,11 @@ public class XrVisualMeshComputeLodInfoMSFT extends Struct<XrVisualMeshComputeLo
         }
 
         /** @return the value of the {@code type} field. */
-        @NativeType("XrStructureType")
-        public int type() { return XrVisualMeshComputeLodInfoMSFT.ntype(address()); }
+        public @NativeType("XrStructureType") int type() { return XrVisualMeshComputeLodInfoMSFT.ntype(address()); }
         /** @return the value of the {@code next} field. */
-        @NativeType("void const *")
-        public long next() { return XrVisualMeshComputeLodInfoMSFT.nnext(address()); }
+        public @NativeType("void const *") long next() { return XrVisualMeshComputeLodInfoMSFT.nnext(address()); }
         /** @return the value of the {@code lod} field. */
-        @NativeType("XrMeshComputeLodMSFT")
-        public int lod() { return XrVisualMeshComputeLodInfoMSFT.nlod(address()); }
+        public @NativeType("XrMeshComputeLodMSFT") int lod() { return XrVisualMeshComputeLodInfoMSFT.nlod(address()); }
 
         /** Sets the specified value to the {@code type} field. */
         public XrVisualMeshComputeLodInfoMSFT.Buffer type(@NativeType("XrStructureType") int value) { XrVisualMeshComputeLodInfoMSFT.ntype(address(), value); return this; }

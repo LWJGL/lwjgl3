@@ -5,12 +5,25 @@
  */
 package org.lwjgl.egl;
 
-import org.lwjgl.system.*;
+import java.lang.foreign.*;
 
-import static org.lwjgl.system.Checks.*;
-import static org.lwjgl.system.JNI.*;
+import org.lwjgl.system.*;
+import org.lwjgl.system.ffm.*;
+
+import static org.lwjgl.system.ffm.FFM.*;
 
 public class EGL11 extends EGL10 {
+
+    public static final Binding $ = ffmGenerate(Binding.class, EGL.LIBRARY_CONFIG);
+
+    @FFMFunctionAddress
+    @FFMPrefix("egl")
+    public interface Binding {
+        @FFMBooleanInt boolean BindTexImage(MemorySegment __functionAddress, @FFMPointer long dpy, @FFMPointer long surface, int buffer);
+        @FFMBooleanInt boolean ReleaseTexImage(MemorySegment __functionAddress, @FFMPointer long dpy, @FFMPointer long surface, int buffer);
+        @FFMBooleanInt boolean SurfaceAttrib(MemorySegment __functionAddress, @FFMPointer long dpy, @FFMPointer long surface, int attribute, int value);
+        @FFMBooleanInt boolean SwapInterval(MemorySegment __functionAddress, @FFMPointer long dpy, int interval);
+    }
 
     public static final int
         EGL_BACK_BUFFER          = 0x3084,
@@ -35,56 +48,33 @@ public class EGL11 extends EGL10 {
     // --- [ eglBindTexImage ] ---
 
     /** {@code EGLBoolean eglBindTexImage(EGLDisplay dpy, EGLSurface surface, EGLint buffer)} */
-    @NativeType("EGLBoolean")
-    public static boolean eglBindTexImage(@NativeType("EGLDisplay") long dpy, @NativeType("EGLSurface") long surface, @NativeType("EGLint") int buffer) {
-        long __functionAddress = EGL.getCapabilities().eglBindTexImage;
-        if (CHECKS) {
-            check(__functionAddress);
-            check(dpy);
-            check(surface);
-        }
-        return callPPI(dpy, surface, buffer, __functionAddress) != 0;
+    public static @NativeType("EGLBoolean") boolean eglBindTexImage(@NativeType("EGLDisplay") long dpy, @NativeType("EGLSurface") long surface, @NativeType("EGLint") int buffer) {
+        var __functionAddress = EGL.getCapabilities().eglBindTexImage;
+        return $.BindTexImage(__functionAddress, dpy, surface, buffer);
     }
 
     // --- [ eglReleaseTexImage ] ---
 
     /** {@code EGLBoolean eglReleaseTexImage(EGLDisplay dpy, EGLSurface surface, EGLint buffer)} */
-    @NativeType("EGLBoolean")
-    public static boolean eglReleaseTexImage(@NativeType("EGLDisplay") long dpy, @NativeType("EGLSurface") long surface, @NativeType("EGLint") int buffer) {
-        long __functionAddress = EGL.getCapabilities().eglReleaseTexImage;
-        if (CHECKS) {
-            check(__functionAddress);
-            check(dpy);
-            check(surface);
-        }
-        return callPPI(dpy, surface, buffer, __functionAddress) != 0;
+    public static @NativeType("EGLBoolean") boolean eglReleaseTexImage(@NativeType("EGLDisplay") long dpy, @NativeType("EGLSurface") long surface, @NativeType("EGLint") int buffer) {
+        var __functionAddress = EGL.getCapabilities().eglReleaseTexImage;
+        return $.ReleaseTexImage(__functionAddress, dpy, surface, buffer);
     }
 
     // --- [ eglSurfaceAttrib ] ---
 
     /** {@code EGLBoolean eglSurfaceAttrib(EGLDisplay dpy, EGLSurface surface, EGLint attribute, EGLint value)} */
-    @NativeType("EGLBoolean")
-    public static boolean eglSurfaceAttrib(@NativeType("EGLDisplay") long dpy, @NativeType("EGLSurface") long surface, @NativeType("EGLint") int attribute, @NativeType("EGLint") int value) {
-        long __functionAddress = EGL.getCapabilities().eglSurfaceAttrib;
-        if (CHECKS) {
-            check(__functionAddress);
-            check(dpy);
-            check(surface);
-        }
-        return callPPI(dpy, surface, attribute, value, __functionAddress) != 0;
+    public static @NativeType("EGLBoolean") boolean eglSurfaceAttrib(@NativeType("EGLDisplay") long dpy, @NativeType("EGLSurface") long surface, @NativeType("EGLint") int attribute, @NativeType("EGLint") int value) {
+        var __functionAddress = EGL.getCapabilities().eglSurfaceAttrib;
+        return $.SurfaceAttrib(__functionAddress, dpy, surface, attribute, value);
     }
 
     // --- [ eglSwapInterval ] ---
 
     /** {@code EGLBoolean eglSwapInterval(EGLDisplay dpy, EGLint interval)} */
-    @NativeType("EGLBoolean")
-    public static boolean eglSwapInterval(@NativeType("EGLDisplay") long dpy, @NativeType("EGLint") int interval) {
-        long __functionAddress = EGL.getCapabilities().eglSwapInterval;
-        if (CHECKS) {
-            check(__functionAddress);
-            check(dpy);
-        }
-        return callPI(dpy, interval, __functionAddress) != 0;
+    public static @NativeType("EGLBoolean") boolean eglSwapInterval(@NativeType("EGLDisplay") long dpy, @NativeType("EGLint") int interval) {
+        var __functionAddress = EGL.getCapabilities().eglSwapInterval;
+        return $.SwapInterval(__functionAddress, dpy, interval);
     }
 
 }

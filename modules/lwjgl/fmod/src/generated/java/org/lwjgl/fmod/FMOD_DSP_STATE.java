@@ -14,7 +14,6 @@ import org.lwjgl.system.*;
 
 import static org.lwjgl.system.Checks.*;
 import static org.lwjgl.system.MemoryUtil.*;
-import static org.lwjgl.system.MemoryStack.*;
 
 /**
  * <pre><code>
@@ -50,7 +49,7 @@ public class FMOD_DSP_STATE extends Struct<FMOD_DSP_STATE> implements NativeReso
         SYSTEMOBJECT;
 
     static {
-        Layout layout = __struct(
+        var layout = __struct(
             __member(POINTER_SIZE),
             __member(POINTER_SIZE),
             __member(4),
@@ -90,32 +89,27 @@ public class FMOD_DSP_STATE extends Struct<FMOD_DSP_STATE> implements NativeReso
      * <p>The created instance holds a strong reference to the container object.</p>
      */
     public FMOD_DSP_STATE(ByteBuffer container) {
-        super(memAddress(container), __checkContainer(container, SIZEOF));
+        __checkContainer(container, SIZEOF);
+        super(memAddress(container), container);
     }
 
     @Override
     public int sizeof() { return SIZEOF; }
 
     /** @return the value of the {@code instance} field. */
-    @NativeType("void *")
-    public long instance() { return ninstance(address()); }
+    public @NativeType("void *") long instance() { return ninstance(address()); }
     /** @return the value of the {@code plugindata} field. */
-    @NativeType("void *")
-    public long plugindata() { return nplugindata(address()); }
+    public @NativeType("void *") long plugindata() { return nplugindata(address()); }
     /** @return the value of the {@code channelmask} field. */
-    @NativeType("FMOD_CHANNELMASK")
-    public int channelmask() { return nchannelmask(address()); }
+    public @NativeType("FMOD_CHANNELMASK") int channelmask() { return nchannelmask(address()); }
     /** @return the value of the {@code source_speakermode} field. */
-    @NativeType("FMOD_SPEAKERMODE")
-    public int source_speakermode() { return nsource_speakermode(address()); }
+    public @NativeType("FMOD_SPEAKERMODE") int source_speakermode() { return nsource_speakermode(address()); }
     /** @return a {@link FloatBuffer} view of the data pointed to by the {@code sidechaindata} field. */
-    @NativeType("float *")
-    public FloatBuffer sidechaindata() { return nsidechaindata(address()); }
+    public @NativeType("float *") FloatBuffer sidechaindata() { return nsidechaindata(address()); }
     /** @return the value of the {@code sidechainchannels} field. */
     public int sidechainchannels() { return nsidechainchannels(address()); }
     /** @return a {@link FMOD_DSP_STATE_FUNCTIONS} view of the struct pointed to by the {@code functions} field. */
-    @NativeType("FMOD_DSP_STATE_FUNCTIONS *")
-    public FMOD_DSP_STATE_FUNCTIONS functions() { return nfunctions(address()); }
+    public @NativeType("FMOD_DSP_STATE_FUNCTIONS *") FMOD_DSP_STATE_FUNCTIONS functions() { return nfunctions(address()); }
     /** @return the value of the {@code systemobject} field. */
     public int systemobject() { return nsystemobject(address()); }
 
@@ -151,7 +145,6 @@ public class FMOD_DSP_STATE extends Struct<FMOD_DSP_STATE> implements NativeReso
         sidechaindata(sidechaindata);
         functions(functions);
         systemobject(systemobject);
-
         return this;
     }
 
@@ -181,7 +174,7 @@ public class FMOD_DSP_STATE extends Struct<FMOD_DSP_STATE> implements NativeReso
 
     /** Returns a new {@code FMOD_DSP_STATE} instance allocated with {@link BufferUtils}. */
     public static FMOD_DSP_STATE create() {
-        ByteBuffer container = BufferUtils.createByteBuffer(SIZEOF);
+        var container = BufferUtils.createByteBuffer(SIZEOF);
         return new FMOD_DSP_STATE(memAddress(container), container);
     }
 
@@ -219,7 +212,7 @@ public class FMOD_DSP_STATE extends Struct<FMOD_DSP_STATE> implements NativeReso
      * @param capacity the buffer capacity
      */
     public static FMOD_DSP_STATE.Buffer create(int capacity) {
-        ByteBuffer container = __create(capacity, SIZEOF);
+        var container = __create(capacity, SIZEOF);
         return new Buffer(memAddress(container), container, -1, 0, capacity, capacity);
     }
 
@@ -278,21 +271,21 @@ public class FMOD_DSP_STATE extends Struct<FMOD_DSP_STATE> implements NativeReso
 
     // -----------------------------------
 
-    /** Unsafe version of {@link #instance}. */
+    /** Unsafe version of {@link #instance() instance}. */
     public static long ninstance(long struct) { return memGetAddress(struct + FMOD_DSP_STATE.INSTANCE); }
-    /** Unsafe version of {@link #plugindata}. */
+    /** Unsafe version of {@link #plugindata() plugindata}. */
     public static long nplugindata(long struct) { return memGetAddress(struct + FMOD_DSP_STATE.PLUGINDATA); }
-    /** Unsafe version of {@link #channelmask}. */
+    /** Unsafe version of {@link #channelmask() channelmask}. */
     public static int nchannelmask(long struct) { return memGetInt(struct + FMOD_DSP_STATE.CHANNELMASK); }
-    /** Unsafe version of {@link #source_speakermode}. */
+    /** Unsafe version of {@link #source_speakermode() source_speakermode}. */
     public static int nsource_speakermode(long struct) { return memGetInt(struct + FMOD_DSP_STATE.SOURCE_SPEAKERMODE); }
     /** Unsafe version of {@link #sidechaindata() sidechaindata}. */
     public static FloatBuffer nsidechaindata(long struct) { return memFloatBuffer(memGetAddress(struct + FMOD_DSP_STATE.SIDECHAINDATA), nsidechainchannels(struct)); }
-    /** Unsafe version of {@link #sidechainchannels}. */
+    /** Unsafe version of {@link #sidechainchannels() sidechainchannels}. */
     public static int nsidechainchannels(long struct) { return memGetInt(struct + FMOD_DSP_STATE.SIDECHAINCHANNELS); }
-    /** Unsafe version of {@link #functions}. */
+    /** Unsafe version of {@link #functions() functions}. */
     public static FMOD_DSP_STATE_FUNCTIONS nfunctions(long struct) { return FMOD_DSP_STATE_FUNCTIONS.create(memGetAddress(struct + FMOD_DSP_STATE.FUNCTIONS)); }
-    /** Unsafe version of {@link #systemobject}. */
+    /** Unsafe version of {@link #systemobject() systemobject}. */
     public static int nsystemobject(long struct) { return memGetInt(struct + FMOD_DSP_STATE.SYSTEMOBJECT); }
 
     /** Unsafe version of {@link #instance(long) instance}. */
@@ -304,7 +297,10 @@ public class FMOD_DSP_STATE extends Struct<FMOD_DSP_STATE> implements NativeReso
     /** Unsafe version of {@link #source_speakermode(int) source_speakermode}. */
     public static void nsource_speakermode(long struct, int value) { memPutInt(struct + FMOD_DSP_STATE.SOURCE_SPEAKERMODE, value); }
     /** Unsafe version of {@link #sidechaindata(FloatBuffer) sidechaindata}. */
-    public static void nsidechaindata(long struct, FloatBuffer value) { memPutAddress(struct + FMOD_DSP_STATE.SIDECHAINDATA, memAddress(value)); nsidechainchannels(struct, value.remaining()); }
+    public static void nsidechaindata(long struct, FloatBuffer value) {
+        memPutAddress(struct + FMOD_DSP_STATE.SIDECHAINDATA, memAddress(value));
+        nsidechainchannels(struct, value.remaining());
+    }
     /** Sets the specified value to the {@code sidechainchannels} field of the specified {@code struct}. */
     public static void nsidechainchannels(long struct, int value) { memPutInt(struct + FMOD_DSP_STATE.SIDECHAINCHANNELS, value); }
     /** Unsafe version of {@link #functions(FMOD_DSP_STATE_FUNCTIONS) functions}. */
@@ -321,7 +317,7 @@ public class FMOD_DSP_STATE extends Struct<FMOD_DSP_STATE> implements NativeReso
         check(memGetAddress(struct + FMOD_DSP_STATE.INSTANCE));
         check(memGetAddress(struct + FMOD_DSP_STATE.PLUGINDATA));
         check(memGetAddress(struct + FMOD_DSP_STATE.SIDECHAINDATA));
-        long functions = memGetAddress(struct + FMOD_DSP_STATE.FUNCTIONS);
+        var functions = memGetAddress(struct + FMOD_DSP_STATE.FUNCTIONS);
         check(functions);
         FMOD_DSP_STATE_FUNCTIONS.validate(functions);
     }
@@ -370,25 +366,19 @@ public class FMOD_DSP_STATE extends Struct<FMOD_DSP_STATE> implements NativeReso
         }
 
         /** @return the value of the {@code instance} field. */
-        @NativeType("void *")
-        public long instance() { return FMOD_DSP_STATE.ninstance(address()); }
+        public @NativeType("void *") long instance() { return FMOD_DSP_STATE.ninstance(address()); }
         /** @return the value of the {@code plugindata} field. */
-        @NativeType("void *")
-        public long plugindata() { return FMOD_DSP_STATE.nplugindata(address()); }
+        public @NativeType("void *") long plugindata() { return FMOD_DSP_STATE.nplugindata(address()); }
         /** @return the value of the {@code channelmask} field. */
-        @NativeType("FMOD_CHANNELMASK")
-        public int channelmask() { return FMOD_DSP_STATE.nchannelmask(address()); }
+        public @NativeType("FMOD_CHANNELMASK") int channelmask() { return FMOD_DSP_STATE.nchannelmask(address()); }
         /** @return the value of the {@code source_speakermode} field. */
-        @NativeType("FMOD_SPEAKERMODE")
-        public int source_speakermode() { return FMOD_DSP_STATE.nsource_speakermode(address()); }
+        public @NativeType("FMOD_SPEAKERMODE") int source_speakermode() { return FMOD_DSP_STATE.nsource_speakermode(address()); }
         /** @return a {@link FloatBuffer} view of the data pointed to by the {@code sidechaindata} field. */
-        @NativeType("float *")
-        public FloatBuffer sidechaindata() { return FMOD_DSP_STATE.nsidechaindata(address()); }
+        public @NativeType("float *") FloatBuffer sidechaindata() { return FMOD_DSP_STATE.nsidechaindata(address()); }
         /** @return the value of the {@code sidechainchannels} field. */
         public int sidechainchannels() { return FMOD_DSP_STATE.nsidechainchannels(address()); }
         /** @return a {@link FMOD_DSP_STATE_FUNCTIONS} view of the struct pointed to by the {@code functions} field. */
-        @NativeType("FMOD_DSP_STATE_FUNCTIONS *")
-        public FMOD_DSP_STATE_FUNCTIONS functions() { return FMOD_DSP_STATE.nfunctions(address()); }
+        public @NativeType("FMOD_DSP_STATE_FUNCTIONS *") FMOD_DSP_STATE_FUNCTIONS functions() { return FMOD_DSP_STATE.nfunctions(address()); }
         /** @return the value of the {@code systemobject} field. */
         public int systemobject() { return FMOD_DSP_STATE.nsystemobject(address()); }
 

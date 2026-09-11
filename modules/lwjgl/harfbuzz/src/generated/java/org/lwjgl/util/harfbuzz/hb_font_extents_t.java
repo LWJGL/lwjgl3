@@ -13,7 +13,6 @@ import org.lwjgl.*;
 import org.lwjgl.system.*;
 
 import static org.lwjgl.system.MemoryUtil.*;
-import static org.lwjgl.system.MemoryStack.*;
 
 /**
  * <pre>{@code
@@ -56,7 +55,7 @@ public class hb_font_extents_t extends Struct<hb_font_extents_t> implements Nati
         RESERVED1;
 
     static {
-        Layout layout = __struct(
+        var layout = __struct(
             __member(4),
             __member(4),
             __member(4),
@@ -104,21 +103,19 @@ public class hb_font_extents_t extends Struct<hb_font_extents_t> implements Nati
      * <p>The created instance holds a strong reference to the container object.</p>
      */
     public hb_font_extents_t(ByteBuffer container) {
-        super(memAddress(container), __checkContainer(container, SIZEOF));
+        __checkContainer(container, SIZEOF);
+        super(memAddress(container), container);
     }
 
     @Override
     public int sizeof() { return SIZEOF; }
 
     /** @return the value of the {@code ascender} field. */
-    @NativeType("hb_position_t")
-    public int ascender() { return nascender(address()); }
+    public @NativeType("hb_position_t") int ascender() { return nascender(address()); }
     /** @return the value of the {@code descender} field. */
-    @NativeType("hb_position_t")
-    public int descender() { return ndescender(address()); }
+    public @NativeType("hb_position_t") int descender() { return ndescender(address()); }
     /** @return the value of the {@code line_gap} field. */
-    @NativeType("hb_position_t")
-    public int line_gap() { return nline_gap(address()); }
+    public @NativeType("hb_position_t") int line_gap() { return nline_gap(address()); }
 
     /** Sets the specified value to the {@code ascender} field. */
     public hb_font_extents_t ascender(@NativeType("hb_position_t") int value) { nascender(address(), value); return this; }
@@ -136,7 +133,6 @@ public class hb_font_extents_t extends Struct<hb_font_extents_t> implements Nati
         ascender(ascender);
         descender(descender);
         line_gap(line_gap);
-
         return this;
     }
 
@@ -166,7 +162,7 @@ public class hb_font_extents_t extends Struct<hb_font_extents_t> implements Nati
 
     /** Returns a new {@code hb_font_extents_t} instance allocated with {@link BufferUtils}. */
     public static hb_font_extents_t create() {
-        ByteBuffer container = BufferUtils.createByteBuffer(SIZEOF);
+        var container = BufferUtils.createByteBuffer(SIZEOF);
         return new hb_font_extents_t(memAddress(container), container);
     }
 
@@ -204,7 +200,7 @@ public class hb_font_extents_t extends Struct<hb_font_extents_t> implements Nati
      * @param capacity the buffer capacity
      */
     public static hb_font_extents_t.Buffer create(int capacity) {
-        ByteBuffer container = __create(capacity, SIZEOF);
+        var container = __create(capacity, SIZEOF);
         return new Buffer(memAddress(container), container, -1, 0, capacity, capacity);
     }
 
@@ -263,11 +259,11 @@ public class hb_font_extents_t extends Struct<hb_font_extents_t> implements Nati
 
     // -----------------------------------
 
-    /** Unsafe version of {@link #ascender}. */
+    /** Unsafe version of {@link #ascender() ascender}. */
     public static int nascender(long struct) { return memGetInt(struct + hb_font_extents_t.ASCENDER); }
-    /** Unsafe version of {@link #descender}. */
+    /** Unsafe version of {@link #descender() descender}. */
     public static int ndescender(long struct) { return memGetInt(struct + hb_font_extents_t.DESCENDER); }
-    /** Unsafe version of {@link #line_gap}. */
+    /** Unsafe version of {@link #line_gap() line_gap}. */
     public static int nline_gap(long struct) { return memGetInt(struct + hb_font_extents_t.LINE_GAP); }
     static int nreserved9(long struct) { return memGetInt(struct + hb_font_extents_t.RESERVED9); }
     static int nreserved8(long struct) { return memGetInt(struct + hb_font_extents_t.RESERVED8); }
@@ -339,14 +335,11 @@ public class hb_font_extents_t extends Struct<hb_font_extents_t> implements Nati
         }
 
         /** @return the value of the {@code ascender} field. */
-        @NativeType("hb_position_t")
-        public int ascender() { return hb_font_extents_t.nascender(address()); }
+        public @NativeType("hb_position_t") int ascender() { return hb_font_extents_t.nascender(address()); }
         /** @return the value of the {@code descender} field. */
-        @NativeType("hb_position_t")
-        public int descender() { return hb_font_extents_t.ndescender(address()); }
+        public @NativeType("hb_position_t") int descender() { return hb_font_extents_t.ndescender(address()); }
         /** @return the value of the {@code line_gap} field. */
-        @NativeType("hb_position_t")
-        public int line_gap() { return hb_font_extents_t.nline_gap(address()); }
+        public @NativeType("hb_position_t") int line_gap() { return hb_font_extents_t.nline_gap(address()); }
 
         /** Sets the specified value to the {@code ascender} field. */
         public hb_font_extents_t.Buffer ascender(@NativeType("hb_position_t") int value) { hb_font_extents_t.nascender(address(), value); return this; }

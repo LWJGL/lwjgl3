@@ -13,7 +13,6 @@ import org.lwjgl.*;
 import org.lwjgl.system.*;
 
 import static org.lwjgl.system.MemoryUtil.*;
-import static org.lwjgl.system.MemoryStack.*;
 
 /**
  * <pre><code>
@@ -57,7 +56,7 @@ public class XrSpaceLocationDataKHR extends XrSpaceLocationData {
 
     /** Returns a new {@code XrSpaceLocationDataKHR} instance allocated with {@link BufferUtils}. */
     public static XrSpaceLocationDataKHR create() {
-        ByteBuffer container = BufferUtils.createByteBuffer(SIZEOF);
+        var container = BufferUtils.createByteBuffer(SIZEOF);
         return new XrSpaceLocationDataKHR(memAddress(container), container);
     }
 
@@ -95,7 +94,7 @@ public class XrSpaceLocationDataKHR extends XrSpaceLocationData {
      * @param capacity the buffer capacity
      */
     public static XrSpaceLocationDataKHR.Buffer create(int capacity) {
-        ByteBuffer container = __create(capacity, SIZEOF);
+        var container = __create(capacity, SIZEOF);
         return new Buffer(memAddress(container), container, -1, 0, capacity, capacity);
     }
 

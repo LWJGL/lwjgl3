@@ -13,7 +13,6 @@ import org.lwjgl.*;
 import org.lwjgl.system.*;
 
 import static org.lwjgl.system.MemoryUtil.*;
-import static org.lwjgl.system.MemoryStack.*;
 
 /**
  * <pre><code>
@@ -40,7 +39,7 @@ public class XrActionsSyncInfo extends Struct<XrActionsSyncInfo> implements Nati
         ACTIVEACTIONSETS;
 
     static {
-        Layout layout = __struct(
+        var layout = __struct(
             __member(4),
             __member(POINTER_SIZE),
             __member(4),
@@ -72,24 +71,21 @@ public class XrActionsSyncInfo extends Struct<XrActionsSyncInfo> implements Nati
      * <p>The created instance holds a strong reference to the container object.</p>
      */
     public XrActionsSyncInfo(ByteBuffer container) {
-        super(memAddress(container), __checkContainer(container, SIZEOF));
+        __checkContainer(container, SIZEOF);
+        super(memAddress(container), container);
     }
 
     @Override
     public int sizeof() { return SIZEOF; }
 
     /** @return the value of the {@code type} field. */
-    @NativeType("XrStructureType")
-    public int type() { return ntype(address()); }
+    public @NativeType("XrStructureType") int type() { return ntype(address()); }
     /** @return the value of the {@code next} field. */
-    @NativeType("void const *")
-    public long next() { return nnext(address()); }
+    public @NativeType("void const *") long next() { return nnext(address()); }
     /** @return the value of the {@code countActiveActionSets} field. */
-    @NativeType("uint32_t")
-    public int countActiveActionSets() { return ncountActiveActionSets(address()); }
+    public @NativeType("uint32_t") int countActiveActionSets() { return ncountActiveActionSets(address()); }
     /** @return a {@link XrActiveActionSet.Buffer} view of the struct array pointed to by the {@code activeActionSets} field. */
-    @NativeType("XrActiveActionSet const *")
-    public XrActiveActionSet.@Nullable Buffer activeActionSets() { return nactiveActionSets(address()); }
+    public @NativeType("XrActiveActionSet const *") XrActiveActionSet.@Nullable Buffer activeActionSets() { return nactiveActionSets(address()); }
 
     /** Sets the specified value to the {@code type} field. */
     public XrActionsSyncInfo type(@NativeType("XrStructureType") int value) { ntype(address(), value); return this; }
@@ -115,7 +111,6 @@ public class XrActionsSyncInfo extends Struct<XrActionsSyncInfo> implements Nati
         next(next);
         countActiveActionSets(countActiveActionSets);
         activeActionSets(activeActionSets);
-
         return this;
     }
 
@@ -145,7 +140,7 @@ public class XrActionsSyncInfo extends Struct<XrActionsSyncInfo> implements Nati
 
     /** Returns a new {@code XrActionsSyncInfo} instance allocated with {@link BufferUtils}. */
     public static XrActionsSyncInfo create() {
-        ByteBuffer container = BufferUtils.createByteBuffer(SIZEOF);
+        var container = BufferUtils.createByteBuffer(SIZEOF);
         return new XrActionsSyncInfo(memAddress(container), container);
     }
 
@@ -183,7 +178,7 @@ public class XrActionsSyncInfo extends Struct<XrActionsSyncInfo> implements Nati
      * @param capacity the buffer capacity
      */
     public static XrActionsSyncInfo.Buffer create(int capacity) {
-        ByteBuffer container = __create(capacity, SIZEOF);
+        var container = __create(capacity, SIZEOF);
         return new Buffer(memAddress(container), container, -1, 0, capacity, capacity);
     }
 
@@ -242,13 +237,13 @@ public class XrActionsSyncInfo extends Struct<XrActionsSyncInfo> implements Nati
 
     // -----------------------------------
 
-    /** Unsafe version of {@link #type}. */
+    /** Unsafe version of {@link #type() type}. */
     public static int ntype(long struct) { return memGetInt(struct + XrActionsSyncInfo.TYPE); }
-    /** Unsafe version of {@link #next}. */
+    /** Unsafe version of {@link #next() next}. */
     public static long nnext(long struct) { return memGetAddress(struct + XrActionsSyncInfo.NEXT); }
-    /** Unsafe version of {@link #countActiveActionSets}. */
+    /** Unsafe version of {@link #countActiveActionSets() countActiveActionSets}. */
     public static int ncountActiveActionSets(long struct) { return memGetInt(struct + XrActionsSyncInfo.COUNTACTIVEACTIONSETS); }
-    /** Unsafe version of {@link #activeActionSets}. */
+    /** Unsafe version of {@link #activeActionSets() activeActionSets}. */
     public static XrActiveActionSet.@Nullable Buffer nactiveActionSets(long struct) { return XrActiveActionSet.createSafe(memGetAddress(struct + XrActionsSyncInfo.ACTIVEACTIONSETS), ncountActiveActionSets(struct)); }
 
     /** Unsafe version of {@link #type(int) type}. */
@@ -258,7 +253,12 @@ public class XrActionsSyncInfo extends Struct<XrActionsSyncInfo> implements Nati
     /** Sets the specified value to the {@code countActiveActionSets} field of the specified {@code struct}. */
     public static void ncountActiveActionSets(long struct, int value) { memPutInt(struct + XrActionsSyncInfo.COUNTACTIVEACTIONSETS, value); }
     /** Unsafe version of {@link #activeActionSets(XrActiveActionSet.Buffer) activeActionSets}. */
-    public static void nactiveActionSets(long struct, XrActiveActionSet.@Nullable Buffer value) { memPutAddress(struct + XrActionsSyncInfo.ACTIVEACTIONSETS, memAddressSafe(value)); if (value != null) { ncountActiveActionSets(struct, value.remaining()); } }
+    public static void nactiveActionSets(long struct, XrActiveActionSet.@Nullable Buffer value) {
+        memPutAddress(struct + XrActionsSyncInfo.ACTIVEACTIONSETS, memAddressSafe(value));
+        if (value != null) {
+            ncountActiveActionSets(struct, value.remaining());
+        }
+    }
 
     // -----------------------------------
 
@@ -304,17 +304,13 @@ public class XrActionsSyncInfo extends Struct<XrActionsSyncInfo> implements Nati
         }
 
         /** @return the value of the {@code type} field. */
-        @NativeType("XrStructureType")
-        public int type() { return XrActionsSyncInfo.ntype(address()); }
+        public @NativeType("XrStructureType") int type() { return XrActionsSyncInfo.ntype(address()); }
         /** @return the value of the {@code next} field. */
-        @NativeType("void const *")
-        public long next() { return XrActionsSyncInfo.nnext(address()); }
+        public @NativeType("void const *") long next() { return XrActionsSyncInfo.nnext(address()); }
         /** @return the value of the {@code countActiveActionSets} field. */
-        @NativeType("uint32_t")
-        public int countActiveActionSets() { return XrActionsSyncInfo.ncountActiveActionSets(address()); }
+        public @NativeType("uint32_t") int countActiveActionSets() { return XrActionsSyncInfo.ncountActiveActionSets(address()); }
         /** @return a {@link XrActiveActionSet.Buffer} view of the struct array pointed to by the {@code activeActionSets} field. */
-        @NativeType("XrActiveActionSet const *")
-        public XrActiveActionSet.@Nullable Buffer activeActionSets() { return XrActionsSyncInfo.nactiveActionSets(address()); }
+        public @NativeType("XrActiveActionSet const *") XrActiveActionSet.@Nullable Buffer activeActionSets() { return XrActionsSyncInfo.nactiveActionSets(address()); }
 
         /** Sets the specified value to the {@code type} field. */
         public XrActionsSyncInfo.Buffer type(@NativeType("XrStructureType") int value) { XrActionsSyncInfo.ntype(address(), value); return this; }

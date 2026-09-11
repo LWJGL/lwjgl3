@@ -13,7 +13,6 @@ import org.lwjgl.*;
 import org.lwjgl.system.*;
 
 import static org.lwjgl.system.MemoryUtil.*;
-import static org.lwjgl.system.MemoryStack.*;
 
 /**
  * <pre>{@code
@@ -42,7 +41,7 @@ public class FMOD_DSP_PARAMETER_DESC_INT extends Struct<FMOD_DSP_PARAMETER_DESC_
         VALUENAMES;
 
     static {
-        Layout layout = __struct(
+        var layout = __struct(
             __member(4),
             __member(4),
             __member(4),
@@ -76,7 +75,8 @@ public class FMOD_DSP_PARAMETER_DESC_INT extends Struct<FMOD_DSP_PARAMETER_DESC_
      * <p>The created instance holds a strong reference to the container object.</p>
      */
     public FMOD_DSP_PARAMETER_DESC_INT(ByteBuffer container) {
-        super(memAddress(container), __checkContainer(container, SIZEOF));
+        __checkContainer(container, SIZEOF);
+        super(memAddress(container), container);
     }
 
     @Override
@@ -89,11 +89,9 @@ public class FMOD_DSP_PARAMETER_DESC_INT extends Struct<FMOD_DSP_PARAMETER_DESC_
     /** @return the value of the {@code defaultval} field. */
     public int defaultval() { return ndefaultval(address()); }
     /** @return the value of the {@code goestoinf} field. */
-    @NativeType("FMOD_BOOL")
-    public int goestoinf() { return ngoestoinf(address()); }
+    public @NativeType("FMOD_BOOL") int goestoinf() { return ngoestoinf(address()); }
     /** @return a {@link PointerBuffer} view of the data pointed to by the {@code valuenames} field. */
-    @NativeType("char const * const *")
-    public @Nullable PointerBuffer valuenames() { return nvaluenames(address()); }
+    public @Nullable @NativeType("char const * const *") PointerBuffer valuenames() { return nvaluenames(address()); }
 
     /** Sets the specified value to the {@code min} field. */
     public FMOD_DSP_PARAMETER_DESC_INT min(int value) { nmin(address(), value); return this; }
@@ -119,7 +117,6 @@ public class FMOD_DSP_PARAMETER_DESC_INT extends Struct<FMOD_DSP_PARAMETER_DESC_
         defaultval(defaultval);
         goestoinf(goestoinf);
         valuenames(valuenames);
-
         return this;
     }
 
@@ -149,7 +146,7 @@ public class FMOD_DSP_PARAMETER_DESC_INT extends Struct<FMOD_DSP_PARAMETER_DESC_
 
     /** Returns a new {@code FMOD_DSP_PARAMETER_DESC_INT} instance allocated with {@link BufferUtils}. */
     public static FMOD_DSP_PARAMETER_DESC_INT create() {
-        ByteBuffer container = BufferUtils.createByteBuffer(SIZEOF);
+        var container = BufferUtils.createByteBuffer(SIZEOF);
         return new FMOD_DSP_PARAMETER_DESC_INT(memAddress(container), container);
     }
 
@@ -187,7 +184,7 @@ public class FMOD_DSP_PARAMETER_DESC_INT extends Struct<FMOD_DSP_PARAMETER_DESC_
      * @param capacity the buffer capacity
      */
     public static FMOD_DSP_PARAMETER_DESC_INT.Buffer create(int capacity) {
-        ByteBuffer container = __create(capacity, SIZEOF);
+        var container = __create(capacity, SIZEOF);
         return new Buffer(memAddress(container), container, -1, 0, capacity, capacity);
     }
 
@@ -246,13 +243,13 @@ public class FMOD_DSP_PARAMETER_DESC_INT extends Struct<FMOD_DSP_PARAMETER_DESC_
 
     // -----------------------------------
 
-    /** Unsafe version of {@link #min}. */
+    /** Unsafe version of {@link #min() min}. */
     public static int nmin(long struct) { return memGetInt(struct + FMOD_DSP_PARAMETER_DESC_INT.MIN); }
-    /** Unsafe version of {@link #max}. */
+    /** Unsafe version of {@link #max() max}. */
     public static int nmax(long struct) { return memGetInt(struct + FMOD_DSP_PARAMETER_DESC_INT.MAX); }
-    /** Unsafe version of {@link #defaultval}. */
+    /** Unsafe version of {@link #defaultval() defaultval}. */
     public static int ndefaultval(long struct) { return memGetInt(struct + FMOD_DSP_PARAMETER_DESC_INT.DEFAULTVAL); }
-    /** Unsafe version of {@link #goestoinf}. */
+    /** Unsafe version of {@link #goestoinf() goestoinf}. */
     public static int ngoestoinf(long struct) { return memGetInt(struct + FMOD_DSP_PARAMETER_DESC_INT.GOESTOINF); }
     /** Unsafe version of {@link #valuenames() valuenames}. */
     public static @Nullable PointerBuffer nvaluenames(long struct) { return memPointerBufferSafe(memGetAddress(struct + FMOD_DSP_PARAMETER_DESC_INT.VALUENAMES), nmax(struct) - nmin(struct) + 1); }
@@ -318,11 +315,9 @@ public class FMOD_DSP_PARAMETER_DESC_INT extends Struct<FMOD_DSP_PARAMETER_DESC_
         /** @return the value of the {@code defaultval} field. */
         public int defaultval() { return FMOD_DSP_PARAMETER_DESC_INT.ndefaultval(address()); }
         /** @return the value of the {@code goestoinf} field. */
-        @NativeType("FMOD_BOOL")
-        public int goestoinf() { return FMOD_DSP_PARAMETER_DESC_INT.ngoestoinf(address()); }
+        public @NativeType("FMOD_BOOL") int goestoinf() { return FMOD_DSP_PARAMETER_DESC_INT.ngoestoinf(address()); }
         /** @return a {@link PointerBuffer} view of the data pointed to by the {@code valuenames} field. */
-        @NativeType("char const * const *")
-        public @Nullable PointerBuffer valuenames() { return FMOD_DSP_PARAMETER_DESC_INT.nvaluenames(address()); }
+        public @Nullable @NativeType("char const * const *") PointerBuffer valuenames() { return FMOD_DSP_PARAMETER_DESC_INT.nvaluenames(address()); }
 
         /** Sets the specified value to the {@code min} field. */
         public FMOD_DSP_PARAMETER_DESC_INT.Buffer min(int value) { FMOD_DSP_PARAMETER_DESC_INT.nmin(address(), value); return this; }

@@ -14,7 +14,6 @@ import org.lwjgl.system.*;
 
 import static org.lwjgl.system.Checks.*;
 import static org.lwjgl.system.MemoryUtil.*;
-import static org.lwjgl.system.MemoryStack.*;
 
 /**
  * <pre>{@code
@@ -53,7 +52,7 @@ public class XrFaceExpressionWeights2FB extends Struct<XrFaceExpressionWeights2F
         TIME;
 
     static {
-        Layout layout = __struct(
+        var layout = __struct(
             __member(4),
             __member(POINTER_SIZE),
             __member(4),
@@ -97,42 +96,33 @@ public class XrFaceExpressionWeights2FB extends Struct<XrFaceExpressionWeights2F
      * <p>The created instance holds a strong reference to the container object.</p>
      */
     public XrFaceExpressionWeights2FB(ByteBuffer container) {
-        super(memAddress(container), __checkContainer(container, SIZEOF));
+        __checkContainer(container, SIZEOF);
+        super(memAddress(container), container);
     }
 
     @Override
     public int sizeof() { return SIZEOF; }
 
     /** @return the value of the {@code type} field. */
-    @NativeType("XrStructureType")
-    public int type() { return ntype(address()); }
+    public @NativeType("XrStructureType") int type() { return ntype(address()); }
     /** @return the value of the {@code next} field. */
-    @NativeType("void *")
-    public long next() { return nnext(address()); }
+    public @NativeType("void *") long next() { return nnext(address()); }
     /** @return the value of the {@code weightCount} field. */
-    @NativeType("uint32_t")
-    public int weightCount() { return nweightCount(address()); }
+    public @NativeType("uint32_t") int weightCount() { return nweightCount(address()); }
     /** @return a {@link FloatBuffer} view of the data pointed to by the {@code weights} field. */
-    @NativeType("float *")
-    public FloatBuffer weights() { return nweights(address()); }
+    public @NativeType("float *") FloatBuffer weights() { return nweights(address()); }
     /** @return the value of the {@code confidenceCount} field. */
-    @NativeType("uint32_t")
-    public int confidenceCount() { return nconfidenceCount(address()); }
+    public @NativeType("uint32_t") int confidenceCount() { return nconfidenceCount(address()); }
     /** @return a {@link FloatBuffer} view of the data pointed to by the {@code confidences} field. */
-    @NativeType("float *")
-    public FloatBuffer confidences() { return nconfidences(address()); }
+    public @NativeType("float *") FloatBuffer confidences() { return nconfidences(address()); }
     /** @return the value of the {@code isValid} field. */
-    @NativeType("XrBool32")
-    public boolean isValid() { return nisValid(address()) != 0; }
+    public @NativeType("XrBool32") boolean isValid() { return nisValid(address()) != 0; }
     /** @return the value of the {@code isEyeFollowingBlendshapesValid} field. */
-    @NativeType("XrBool32")
-    public boolean isEyeFollowingBlendshapesValid() { return nisEyeFollowingBlendshapesValid(address()) != 0; }
+    public @NativeType("XrBool32") boolean isEyeFollowingBlendshapesValid() { return nisEyeFollowingBlendshapesValid(address()) != 0; }
     /** @return the value of the {@code dataSource} field. */
-    @NativeType("XrFaceTrackingDataSource2FB")
-    public int dataSource() { return ndataSource(address()); }
+    public @NativeType("XrFaceTrackingDataSource2FB") int dataSource() { return ndataSource(address()); }
     /** @return the value of the {@code time} field. */
-    @NativeType("XrTime")
-    public long time() { return ntime(address()); }
+    public @NativeType("XrTime") long time() { return ntime(address()); }
 
     /** Sets the specified value to the {@code type} field. */
     public XrFaceExpressionWeights2FB type(@NativeType("XrStructureType") int value) { ntype(address(), value); return this; }
@@ -174,7 +164,6 @@ public class XrFaceExpressionWeights2FB extends Struct<XrFaceExpressionWeights2F
         isEyeFollowingBlendshapesValid(isEyeFollowingBlendshapesValid);
         dataSource(dataSource);
         time(time);
-
         return this;
     }
 
@@ -204,7 +193,7 @@ public class XrFaceExpressionWeights2FB extends Struct<XrFaceExpressionWeights2F
 
     /** Returns a new {@code XrFaceExpressionWeights2FB} instance allocated with {@link BufferUtils}. */
     public static XrFaceExpressionWeights2FB create() {
-        ByteBuffer container = BufferUtils.createByteBuffer(SIZEOF);
+        var container = BufferUtils.createByteBuffer(SIZEOF);
         return new XrFaceExpressionWeights2FB(memAddress(container), container);
     }
 
@@ -242,7 +231,7 @@ public class XrFaceExpressionWeights2FB extends Struct<XrFaceExpressionWeights2F
      * @param capacity the buffer capacity
      */
     public static XrFaceExpressionWeights2FB.Buffer create(int capacity) {
-        ByteBuffer container = __create(capacity, SIZEOF);
+        var container = __create(capacity, SIZEOF);
         return new Buffer(memAddress(container), container, -1, 0, capacity, capacity);
     }
 
@@ -301,25 +290,25 @@ public class XrFaceExpressionWeights2FB extends Struct<XrFaceExpressionWeights2F
 
     // -----------------------------------
 
-    /** Unsafe version of {@link #type}. */
+    /** Unsafe version of {@link #type() type}. */
     public static int ntype(long struct) { return memGetInt(struct + XrFaceExpressionWeights2FB.TYPE); }
-    /** Unsafe version of {@link #next}. */
+    /** Unsafe version of {@link #next() next}. */
     public static long nnext(long struct) { return memGetAddress(struct + XrFaceExpressionWeights2FB.NEXT); }
-    /** Unsafe version of {@link #weightCount}. */
+    /** Unsafe version of {@link #weightCount() weightCount}. */
     public static int nweightCount(long struct) { return memGetInt(struct + XrFaceExpressionWeights2FB.WEIGHTCOUNT); }
     /** Unsafe version of {@link #weights() weights}. */
     public static FloatBuffer nweights(long struct) { return memFloatBuffer(memGetAddress(struct + XrFaceExpressionWeights2FB.WEIGHTS), nweightCount(struct)); }
-    /** Unsafe version of {@link #confidenceCount}. */
+    /** Unsafe version of {@link #confidenceCount() confidenceCount}. */
     public static int nconfidenceCount(long struct) { return memGetInt(struct + XrFaceExpressionWeights2FB.CONFIDENCECOUNT); }
     /** Unsafe version of {@link #confidences() confidences}. */
     public static FloatBuffer nconfidences(long struct) { return memFloatBuffer(memGetAddress(struct + XrFaceExpressionWeights2FB.CONFIDENCES), nconfidenceCount(struct)); }
-    /** Unsafe version of {@link #isValid}. */
+    /** Unsafe version of {@link #isValid() isValid}. */
     public static int nisValid(long struct) { return memGetInt(struct + XrFaceExpressionWeights2FB.ISVALID); }
-    /** Unsafe version of {@link #isEyeFollowingBlendshapesValid}. */
+    /** Unsafe version of {@link #isEyeFollowingBlendshapesValid() isEyeFollowingBlendshapesValid}. */
     public static int nisEyeFollowingBlendshapesValid(long struct) { return memGetInt(struct + XrFaceExpressionWeights2FB.ISEYEFOLLOWINGBLENDSHAPESVALID); }
-    /** Unsafe version of {@link #dataSource}. */
+    /** Unsafe version of {@link #dataSource() dataSource}. */
     public static int ndataSource(long struct) { return memGetInt(struct + XrFaceExpressionWeights2FB.DATASOURCE); }
-    /** Unsafe version of {@link #time}. */
+    /** Unsafe version of {@link #time() time}. */
     public static long ntime(long struct) { return memGetLong(struct + XrFaceExpressionWeights2FB.TIME); }
 
     /** Unsafe version of {@link #type(int) type}. */
@@ -329,11 +318,17 @@ public class XrFaceExpressionWeights2FB extends Struct<XrFaceExpressionWeights2F
     /** Sets the specified value to the {@code weightCount} field of the specified {@code struct}. */
     public static void nweightCount(long struct, int value) { memPutInt(struct + XrFaceExpressionWeights2FB.WEIGHTCOUNT, value); }
     /** Unsafe version of {@link #weights(FloatBuffer) weights}. */
-    public static void nweights(long struct, FloatBuffer value) { memPutAddress(struct + XrFaceExpressionWeights2FB.WEIGHTS, memAddress(value)); nweightCount(struct, value.remaining()); }
+    public static void nweights(long struct, FloatBuffer value) {
+        memPutAddress(struct + XrFaceExpressionWeights2FB.WEIGHTS, memAddress(value));
+        nweightCount(struct, value.remaining());
+    }
     /** Sets the specified value to the {@code confidenceCount} field of the specified {@code struct}. */
     public static void nconfidenceCount(long struct, int value) { memPutInt(struct + XrFaceExpressionWeights2FB.CONFIDENCECOUNT, value); }
     /** Unsafe version of {@link #confidences(FloatBuffer) confidences}. */
-    public static void nconfidences(long struct, FloatBuffer value) { memPutAddress(struct + XrFaceExpressionWeights2FB.CONFIDENCES, memAddress(value)); nconfidenceCount(struct, value.remaining()); }
+    public static void nconfidences(long struct, FloatBuffer value) {
+        memPutAddress(struct + XrFaceExpressionWeights2FB.CONFIDENCES, memAddress(value));
+        nconfidenceCount(struct, value.remaining());
+    }
     /** Unsafe version of {@link #isValid(boolean) isValid}. */
     public static void nisValid(long struct, int value) { memPutInt(struct + XrFaceExpressionWeights2FB.ISVALID, value); }
     /** Unsafe version of {@link #isEyeFollowingBlendshapesValid(boolean) isEyeFollowingBlendshapesValid}. */
@@ -397,35 +392,25 @@ public class XrFaceExpressionWeights2FB extends Struct<XrFaceExpressionWeights2F
         }
 
         /** @return the value of the {@code type} field. */
-        @NativeType("XrStructureType")
-        public int type() { return XrFaceExpressionWeights2FB.ntype(address()); }
+        public @NativeType("XrStructureType") int type() { return XrFaceExpressionWeights2FB.ntype(address()); }
         /** @return the value of the {@code next} field. */
-        @NativeType("void *")
-        public long next() { return XrFaceExpressionWeights2FB.nnext(address()); }
+        public @NativeType("void *") long next() { return XrFaceExpressionWeights2FB.nnext(address()); }
         /** @return the value of the {@code weightCount} field. */
-        @NativeType("uint32_t")
-        public int weightCount() { return XrFaceExpressionWeights2FB.nweightCount(address()); }
+        public @NativeType("uint32_t") int weightCount() { return XrFaceExpressionWeights2FB.nweightCount(address()); }
         /** @return a {@link FloatBuffer} view of the data pointed to by the {@code weights} field. */
-        @NativeType("float *")
-        public FloatBuffer weights() { return XrFaceExpressionWeights2FB.nweights(address()); }
+        public @NativeType("float *") FloatBuffer weights() { return XrFaceExpressionWeights2FB.nweights(address()); }
         /** @return the value of the {@code confidenceCount} field. */
-        @NativeType("uint32_t")
-        public int confidenceCount() { return XrFaceExpressionWeights2FB.nconfidenceCount(address()); }
+        public @NativeType("uint32_t") int confidenceCount() { return XrFaceExpressionWeights2FB.nconfidenceCount(address()); }
         /** @return a {@link FloatBuffer} view of the data pointed to by the {@code confidences} field. */
-        @NativeType("float *")
-        public FloatBuffer confidences() { return XrFaceExpressionWeights2FB.nconfidences(address()); }
+        public @NativeType("float *") FloatBuffer confidences() { return XrFaceExpressionWeights2FB.nconfidences(address()); }
         /** @return the value of the {@code isValid} field. */
-        @NativeType("XrBool32")
-        public boolean isValid() { return XrFaceExpressionWeights2FB.nisValid(address()) != 0; }
+        public @NativeType("XrBool32") boolean isValid() { return XrFaceExpressionWeights2FB.nisValid(address()) != 0; }
         /** @return the value of the {@code isEyeFollowingBlendshapesValid} field. */
-        @NativeType("XrBool32")
-        public boolean isEyeFollowingBlendshapesValid() { return XrFaceExpressionWeights2FB.nisEyeFollowingBlendshapesValid(address()) != 0; }
+        public @NativeType("XrBool32") boolean isEyeFollowingBlendshapesValid() { return XrFaceExpressionWeights2FB.nisEyeFollowingBlendshapesValid(address()) != 0; }
         /** @return the value of the {@code dataSource} field. */
-        @NativeType("XrFaceTrackingDataSource2FB")
-        public int dataSource() { return XrFaceExpressionWeights2FB.ndataSource(address()); }
+        public @NativeType("XrFaceTrackingDataSource2FB") int dataSource() { return XrFaceExpressionWeights2FB.ndataSource(address()); }
         /** @return the value of the {@code time} field. */
-        @NativeType("XrTime")
-        public long time() { return XrFaceExpressionWeights2FB.ntime(address()); }
+        public @NativeType("XrTime") long time() { return XrFaceExpressionWeights2FB.ntime(address()); }
 
         /** Sets the specified value to the {@code type} field. */
         public XrFaceExpressionWeights2FB.Buffer type(@NativeType("XrStructureType") int value) { XrFaceExpressionWeights2FB.ntype(address(), value); return this; }

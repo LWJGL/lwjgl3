@@ -10,7 +10,6 @@ import java.nio.*;
 import org.lwjgl.system.*;
 
 import static org.lwjgl.system.Checks.*;
-import static org.lwjgl.system.JNI.*;
 import static org.lwjgl.system.MemoryStack.*;
 import static org.lwjgl.system.MemoryUtil.*;
 
@@ -75,11 +74,11 @@ public class EXTSemaphore {
     }
 
     /** {@code void glGenSemaphoresEXT(GLsizei n, GLuint * semaphores)} */
-    @NativeType("void")
-    public static int glGenSemaphoresEXT() {
-        MemoryStack stack = stackGet(); int stackPointer = stack.getPointer();
+    public static @NativeType("void") int glGenSemaphoresEXT() {
+        var stack = stackGet();
+        var stackPointer = stack.getPointer();
         try {
-            IntBuffer semaphores = stack.callocInt(1);
+            var semaphores = stack.callocInt(1);
             nglGenSemaphoresEXT(1, memAddress(semaphores));
             return semaphores.get(0);
         } finally {
@@ -99,9 +98,10 @@ public class EXTSemaphore {
 
     /** {@code void glDeleteSemaphoresEXT(GLsizei n, GLuint const * semaphores)} */
     public static void glDeleteSemaphoresEXT(@NativeType("GLuint const *") int semaphore) {
-        MemoryStack stack = stackGet(); int stackPointer = stack.getPointer();
+        var stack = stackGet();
+        var stackPointer = stack.getPointer();
         try {
-            IntBuffer semaphores = stack.ints(semaphore);
+            var semaphores = stack.ints(semaphore);
             nglDeleteSemaphoresEXT(1, memAddress(semaphores));
         } finally {
             stack.setPointer(stackPointer);
@@ -111,8 +111,7 @@ public class EXTSemaphore {
     // --- [ glIsSemaphoreEXT ] ---
 
     /** {@code GLboolean glIsSemaphoreEXT(GLuint semaphore)} */
-    @NativeType("GLboolean")
-    public static native boolean glIsSemaphoreEXT(@NativeType("GLuint") int semaphore);
+    public static native @NativeType("GLboolean") boolean glIsSemaphoreEXT(@NativeType("GLuint") int semaphore);
 
     // --- [ glSemaphoreParameterui64vEXT ] ---
 
@@ -129,9 +128,10 @@ public class EXTSemaphore {
 
     /** {@code void glSemaphoreParameterui64vEXT(GLuint semaphore, GLenum pname, GLuint64 const * params)} */
     public static void glSemaphoreParameterui64EXT(@NativeType("GLuint") int semaphore, @NativeType("GLenum") int pname, @NativeType("GLuint64 const *") long param) {
-        MemoryStack stack = stackGet(); int stackPointer = stack.getPointer();
+        var stack = stackGet();
+        var stackPointer = stack.getPointer();
         try {
-            LongBuffer params = stack.longs(param);
+            var params = stack.longs(param);
             nglSemaphoreParameterui64vEXT(semaphore, pname, memAddress(params));
         } finally {
             stack.setPointer(stackPointer);
@@ -152,11 +152,11 @@ public class EXTSemaphore {
     }
 
     /** {@code void glGetSemaphoreParameterui64vEXT(GLuint semaphore, GLenum pname, GLuint64 * params)} */
-    @NativeType("void")
-    public static long glGetSemaphoreParameterui64EXT(@NativeType("GLuint") int semaphore, @NativeType("GLenum") int pname) {
-        MemoryStack stack = stackGet(); int stackPointer = stack.getPointer();
+    public static @NativeType("void") long glGetSemaphoreParameterui64EXT(@NativeType("GLuint") int semaphore, @NativeType("GLenum") int pname) {
+        var stack = stackGet();
+        var stackPointer = stack.getPointer();
         try {
-            LongBuffer params = stack.callocLong(1);
+            var params = stack.callocLong(1);
             nglGetSemaphoreParameterui64vEXT(semaphore, pname, memAddress(params));
             return params.get(0);
         } finally {
@@ -188,64 +188,6 @@ public class EXTSemaphore {
             check(dstLayouts, textures.remaining());
         }
         nglSignalSemaphoreEXT(semaphore, buffers.remaining(), memAddress(buffers), textures.remaining(), memAddress(textures), memAddress(dstLayouts));
-    }
-
-    /** {@code void glGenSemaphoresEXT(GLsizei n, GLuint * semaphores)} */
-    public static void glGenSemaphoresEXT(@NativeType("GLuint *") int[] semaphores) {
-        long __functionAddress = GL.getICD().glGenSemaphoresEXT;
-        if (CHECKS) {
-            check(__functionAddress);
-        }
-        callPV(semaphores.length, semaphores, __functionAddress);
-    }
-
-    /** {@code void glDeleteSemaphoresEXT(GLsizei n, GLuint const * semaphores)} */
-    public static void glDeleteSemaphoresEXT(@NativeType("GLuint const *") int[] semaphores) {
-        long __functionAddress = GL.getICD().glDeleteSemaphoresEXT;
-        if (CHECKS) {
-            check(__functionAddress);
-        }
-        callPV(semaphores.length, semaphores, __functionAddress);
-    }
-
-    /** {@code void glSemaphoreParameterui64vEXT(GLuint semaphore, GLenum pname, GLuint64 const * params)} */
-    public static void glSemaphoreParameterui64vEXT(@NativeType("GLuint") int semaphore, @NativeType("GLenum") int pname, @NativeType("GLuint64 const *") long[] params) {
-        long __functionAddress = GL.getICD().glSemaphoreParameterui64vEXT;
-        if (CHECKS) {
-            check(__functionAddress);
-            check(params, 1);
-        }
-        callPV(semaphore, pname, params, __functionAddress);
-    }
-
-    /** {@code void glGetSemaphoreParameterui64vEXT(GLuint semaphore, GLenum pname, GLuint64 * params)} */
-    public static void glGetSemaphoreParameterui64vEXT(@NativeType("GLuint") int semaphore, @NativeType("GLenum") int pname, @NativeType("GLuint64 *") long[] params) {
-        long __functionAddress = GL.getICD().glGetSemaphoreParameterui64vEXT;
-        if (CHECKS) {
-            check(__functionAddress);
-            check(params, 1);
-        }
-        callPV(semaphore, pname, params, __functionAddress);
-    }
-
-    /** {@code void glWaitSemaphoreEXT(GLuint semaphore, GLuint numBufferBarriers, GLuint const * buffers, GLuint numTextureBarriers, GLuint const * textures, GLenum const * srcLayouts)} */
-    public static void glWaitSemaphoreEXT(@NativeType("GLuint") int semaphore, @NativeType("GLuint const *") int[] buffers, @NativeType("GLuint const *") int[] textures, @NativeType("GLenum const *") int[] srcLayouts) {
-        long __functionAddress = GL.getICD().glWaitSemaphoreEXT;
-        if (CHECKS) {
-            check(__functionAddress);
-            check(srcLayouts, textures.length);
-        }
-        callPPPV(semaphore, buffers.length, buffers, textures.length, textures, srcLayouts, __functionAddress);
-    }
-
-    /** {@code void glSignalSemaphoreEXT(GLuint semaphore, GLuint numBufferBarriers, GLuint const * buffers, GLuint numTextureBarriers, GLuint const * textures, GLenum const * dstLayouts)} */
-    public static void glSignalSemaphoreEXT(@NativeType("GLuint") int semaphore, @NativeType("GLuint const *") int[] buffers, @NativeType("GLuint const *") int[] textures, @NativeType("GLenum const *") int[] dstLayouts) {
-        long __functionAddress = GL.getICD().glSignalSemaphoreEXT;
-        if (CHECKS) {
-            check(__functionAddress);
-            check(dstLayouts, textures.length);
-        }
-        callPPPV(semaphore, buffers.length, buffers, textures.length, textures, dstLayouts, __functionAddress);
     }
 
 }

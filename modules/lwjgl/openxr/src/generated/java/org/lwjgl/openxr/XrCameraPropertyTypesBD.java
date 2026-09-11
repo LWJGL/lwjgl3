@@ -13,7 +13,6 @@ import org.lwjgl.*;
 import org.lwjgl.system.*;
 
 import static org.lwjgl.system.MemoryUtil.*;
-import static org.lwjgl.system.MemoryStack.*;
 
 /**
  * <pre>{@code
@@ -42,7 +41,7 @@ public class XrCameraPropertyTypesBD extends Struct<XrCameraPropertyTypesBD> imp
         PROPERTYTYPES;
 
     static {
-        Layout layout = __struct(
+        var layout = __struct(
             __member(4),
             __member(POINTER_SIZE),
             __member(4),
@@ -76,27 +75,23 @@ public class XrCameraPropertyTypesBD extends Struct<XrCameraPropertyTypesBD> imp
      * <p>The created instance holds a strong reference to the container object.</p>
      */
     public XrCameraPropertyTypesBD(ByteBuffer container) {
-        super(memAddress(container), __checkContainer(container, SIZEOF));
+        __checkContainer(container, SIZEOF);
+        super(memAddress(container), container);
     }
 
     @Override
     public int sizeof() { return SIZEOF; }
 
     /** @return the value of the {@code type} field. */
-    @NativeType("XrStructureType")
-    public int type() { return ntype(address()); }
+    public @NativeType("XrStructureType") int type() { return ntype(address()); }
     /** @return the value of the {@code next} field. */
-    @NativeType("void *")
-    public long next() { return nnext(address()); }
+    public @NativeType("void *") long next() { return nnext(address()); }
     /** @return the value of the {@code propertyTypeCapacityInput} field. */
-    @NativeType("uint32_t")
-    public int propertyTypeCapacityInput() { return npropertyTypeCapacityInput(address()); }
+    public @NativeType("uint32_t") int propertyTypeCapacityInput() { return npropertyTypeCapacityInput(address()); }
     /** @return the value of the {@code propertyTypeCountOutput} field. */
-    @NativeType("uint32_t")
-    public int propertyTypeCountOutput() { return npropertyTypeCountOutput(address()); }
+    public @NativeType("uint32_t") int propertyTypeCountOutput() { return npropertyTypeCountOutput(address()); }
     /** @return a {@link IntBuffer} view of the data pointed to by the {@code propertyTypes} field. */
-    @NativeType("XrCameraPropertyTypeBD *")
-    public @Nullable IntBuffer propertyTypes() { return npropertyTypes(address()); }
+    public @Nullable @NativeType("XrCameraPropertyTypeBD *") IntBuffer propertyTypes() { return npropertyTypes(address()); }
 
     /** Sets the specified value to the {@code type} field. */
     public XrCameraPropertyTypesBD type(@NativeType("XrStructureType") int value) { ntype(address(), value); return this; }
@@ -124,7 +119,6 @@ public class XrCameraPropertyTypesBD extends Struct<XrCameraPropertyTypesBD> imp
         propertyTypeCapacityInput(propertyTypeCapacityInput);
         propertyTypeCountOutput(propertyTypeCountOutput);
         propertyTypes(propertyTypes);
-
         return this;
     }
 
@@ -154,7 +148,7 @@ public class XrCameraPropertyTypesBD extends Struct<XrCameraPropertyTypesBD> imp
 
     /** Returns a new {@code XrCameraPropertyTypesBD} instance allocated with {@link BufferUtils}. */
     public static XrCameraPropertyTypesBD create() {
-        ByteBuffer container = BufferUtils.createByteBuffer(SIZEOF);
+        var container = BufferUtils.createByteBuffer(SIZEOF);
         return new XrCameraPropertyTypesBD(memAddress(container), container);
     }
 
@@ -192,7 +186,7 @@ public class XrCameraPropertyTypesBD extends Struct<XrCameraPropertyTypesBD> imp
      * @param capacity the buffer capacity
      */
     public static XrCameraPropertyTypesBD.Buffer create(int capacity) {
-        ByteBuffer container = __create(capacity, SIZEOF);
+        var container = __create(capacity, SIZEOF);
         return new Buffer(memAddress(container), container, -1, 0, capacity, capacity);
     }
 
@@ -251,13 +245,13 @@ public class XrCameraPropertyTypesBD extends Struct<XrCameraPropertyTypesBD> imp
 
     // -----------------------------------
 
-    /** Unsafe version of {@link #type}. */
+    /** Unsafe version of {@link #type() type}. */
     public static int ntype(long struct) { return memGetInt(struct + XrCameraPropertyTypesBD.TYPE); }
-    /** Unsafe version of {@link #next}. */
+    /** Unsafe version of {@link #next() next}. */
     public static long nnext(long struct) { return memGetAddress(struct + XrCameraPropertyTypesBD.NEXT); }
-    /** Unsafe version of {@link #propertyTypeCapacityInput}. */
+    /** Unsafe version of {@link #propertyTypeCapacityInput() propertyTypeCapacityInput}. */
     public static int npropertyTypeCapacityInput(long struct) { return memGetInt(struct + XrCameraPropertyTypesBD.PROPERTYTYPECAPACITYINPUT); }
-    /** Unsafe version of {@link #propertyTypeCountOutput}. */
+    /** Unsafe version of {@link #propertyTypeCountOutput() propertyTypeCountOutput}. */
     public static int npropertyTypeCountOutput(long struct) { return memGetInt(struct + XrCameraPropertyTypesBD.PROPERTYTYPECOUNTOUTPUT); }
     /** Unsafe version of {@link #propertyTypes() propertyTypes}. */
     public static @Nullable IntBuffer npropertyTypes(long struct) { return memIntBufferSafe(memGetAddress(struct + XrCameraPropertyTypesBD.PROPERTYTYPES), npropertyTypeCapacityInput(struct)); }
@@ -271,7 +265,12 @@ public class XrCameraPropertyTypesBD extends Struct<XrCameraPropertyTypesBD> imp
     /** Unsafe version of {@link #propertyTypeCountOutput(int) propertyTypeCountOutput}. */
     public static void npropertyTypeCountOutput(long struct, int value) { memPutInt(struct + XrCameraPropertyTypesBD.PROPERTYTYPECOUNTOUTPUT, value); }
     /** Unsafe version of {@link #propertyTypes(IntBuffer) propertyTypes}. */
-    public static void npropertyTypes(long struct, @Nullable IntBuffer value) { memPutAddress(struct + XrCameraPropertyTypesBD.PROPERTYTYPES, memAddressSafe(value)); if (value != null) { npropertyTypeCapacityInput(struct, value.remaining()); } }
+    public static void npropertyTypes(long struct, @Nullable IntBuffer value) {
+        memPutAddress(struct + XrCameraPropertyTypesBD.PROPERTYTYPES, memAddressSafe(value));
+        if (value != null) {
+            npropertyTypeCapacityInput(struct, value.remaining());
+        }
+    }
 
     // -----------------------------------
 
@@ -317,20 +316,15 @@ public class XrCameraPropertyTypesBD extends Struct<XrCameraPropertyTypesBD> imp
         }
 
         /** @return the value of the {@code type} field. */
-        @NativeType("XrStructureType")
-        public int type() { return XrCameraPropertyTypesBD.ntype(address()); }
+        public @NativeType("XrStructureType") int type() { return XrCameraPropertyTypesBD.ntype(address()); }
         /** @return the value of the {@code next} field. */
-        @NativeType("void *")
-        public long next() { return XrCameraPropertyTypesBD.nnext(address()); }
+        public @NativeType("void *") long next() { return XrCameraPropertyTypesBD.nnext(address()); }
         /** @return the value of the {@code propertyTypeCapacityInput} field. */
-        @NativeType("uint32_t")
-        public int propertyTypeCapacityInput() { return XrCameraPropertyTypesBD.npropertyTypeCapacityInput(address()); }
+        public @NativeType("uint32_t") int propertyTypeCapacityInput() { return XrCameraPropertyTypesBD.npropertyTypeCapacityInput(address()); }
         /** @return the value of the {@code propertyTypeCountOutput} field. */
-        @NativeType("uint32_t")
-        public int propertyTypeCountOutput() { return XrCameraPropertyTypesBD.npropertyTypeCountOutput(address()); }
+        public @NativeType("uint32_t") int propertyTypeCountOutput() { return XrCameraPropertyTypesBD.npropertyTypeCountOutput(address()); }
         /** @return a {@link IntBuffer} view of the data pointed to by the {@code propertyTypes} field. */
-        @NativeType("XrCameraPropertyTypeBD *")
-        public @Nullable IntBuffer propertyTypes() { return XrCameraPropertyTypesBD.npropertyTypes(address()); }
+        public @Nullable @NativeType("XrCameraPropertyTypeBD *") IntBuffer propertyTypes() { return XrCameraPropertyTypesBD.npropertyTypes(address()); }
 
         /** Sets the specified value to the {@code type} field. */
         public XrCameraPropertyTypesBD.Buffer type(@NativeType("XrStructureType") int value) { XrCameraPropertyTypesBD.ntype(address(), value); return this; }

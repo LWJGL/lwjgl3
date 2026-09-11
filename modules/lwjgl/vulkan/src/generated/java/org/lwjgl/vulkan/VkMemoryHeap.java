@@ -34,7 +34,7 @@ public class VkMemoryHeap extends Struct<VkMemoryHeap> {
         FLAGS;
 
     static {
-        Layout layout = __struct(
+        var layout = __struct(
             __member(8),
             __member(4)
         );
@@ -62,18 +62,17 @@ public class VkMemoryHeap extends Struct<VkMemoryHeap> {
      * <p>The created instance holds a strong reference to the container object.</p>
      */
     public VkMemoryHeap(ByteBuffer container) {
-        super(memAddress(container), __checkContainer(container, SIZEOF));
+        __checkContainer(container, SIZEOF);
+        super(memAddress(container), container);
     }
 
     @Override
     public int sizeof() { return SIZEOF; }
 
     /** @return the value of the {@code size} field. */
-    @NativeType("VkDeviceSize")
-    public long size() { return nsize(address()); }
+    public @NativeType("VkDeviceSize") long size() { return nsize(address()); }
     /** @return the value of the {@code flags} field. */
-    @NativeType("VkMemoryHeapFlags")
-    public int flags() { return nflags(address()); }
+    public @NativeType("VkMemoryHeapFlags") int flags() { return nflags(address()); }
 
     // -----------------------------------
 
@@ -104,9 +103,9 @@ public class VkMemoryHeap extends Struct<VkMemoryHeap> {
 
     // -----------------------------------
 
-    /** Unsafe version of {@link #size}. */
+    /** Unsafe version of {@link #size() size}. */
     public static long nsize(long struct) { return memGetLong(struct + VkMemoryHeap.SIZE); }
-    /** Unsafe version of {@link #flags}. */
+    /** Unsafe version of {@link #flags() flags}. */
     public static int nflags(long struct) { return memGetInt(struct + VkMemoryHeap.FLAGS); }
 
     // -----------------------------------
@@ -153,11 +152,9 @@ public class VkMemoryHeap extends Struct<VkMemoryHeap> {
         }
 
         /** @return the value of the {@code size} field. */
-        @NativeType("VkDeviceSize")
-        public long size() { return VkMemoryHeap.nsize(address()); }
+        public @NativeType("VkDeviceSize") long size() { return VkMemoryHeap.nsize(address()); }
         /** @return the value of the {@code flags} field. */
-        @NativeType("VkMemoryHeapFlags")
-        public int flags() { return VkMemoryHeap.nflags(address()); }
+        public @NativeType("VkMemoryHeapFlags") int flags() { return VkMemoryHeap.nflags(address()); }
 
     }
 

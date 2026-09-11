@@ -14,7 +14,6 @@ import org.lwjgl.system.*;
 
 import static org.lwjgl.system.Checks.*;
 import static org.lwjgl.system.MemoryUtil.*;
-import static org.lwjgl.system.MemoryStack.*;
 
 /**
  * <pre><code>
@@ -43,7 +42,7 @@ public class XrSpatialAnchorFromPersistedAnchorCreateInfoMSFT extends Struct<XrS
     static {
         XrSpatialAnchorPersistenceNameMSFT.createSafe(NULL);
 
-        Layout layout = __struct(
+        var layout = __struct(
             __member(4),
             __member(POINTER_SIZE),
             __member(POINTER_SIZE),
@@ -75,21 +74,19 @@ public class XrSpatialAnchorFromPersistedAnchorCreateInfoMSFT extends Struct<XrS
      * <p>The created instance holds a strong reference to the container object.</p>
      */
     public XrSpatialAnchorFromPersistedAnchorCreateInfoMSFT(ByteBuffer container) {
-        super(memAddress(container), __checkContainer(container, SIZEOF));
+        __checkContainer(container, SIZEOF);
+        super(memAddress(container), container);
     }
 
     @Override
     public int sizeof() { return SIZEOF; }
 
     /** @return the value of the {@code type} field. */
-    @NativeType("XrStructureType")
-    public int type() { return ntype(address()); }
+    public @NativeType("XrStructureType") int type() { return ntype(address()); }
     /** @return the value of the {@code next} field. */
-    @NativeType("void const *")
-    public long next() { return nnext(address()); }
+    public @NativeType("void const *") long next() { return nnext(address()); }
     /** @return the value of the {@code spatialAnchorStore} field. */
-    @NativeType("XrSpatialAnchorStoreConnectionMSFT")
-    public long spatialAnchorStore() { return nspatialAnchorStore(address()); }
+    public @NativeType("XrSpatialAnchorStoreConnectionMSFT") long spatialAnchorStore() { return nspatialAnchorStore(address()); }
     /** @return a {@link XrSpatialAnchorPersistenceNameMSFT} view of the {@code spatialAnchorPersistenceName} field. */
     public XrSpatialAnchorPersistenceNameMSFT spatialAnchorPersistenceName() { return nspatialAnchorPersistenceName(address()); }
 
@@ -117,7 +114,6 @@ public class XrSpatialAnchorFromPersistedAnchorCreateInfoMSFT extends Struct<XrS
         next(next);
         spatialAnchorStore(spatialAnchorStore);
         spatialAnchorPersistenceName(spatialAnchorPersistenceName);
-
         return this;
     }
 
@@ -147,7 +143,7 @@ public class XrSpatialAnchorFromPersistedAnchorCreateInfoMSFT extends Struct<XrS
 
     /** Returns a new {@code XrSpatialAnchorFromPersistedAnchorCreateInfoMSFT} instance allocated with {@link BufferUtils}. */
     public static XrSpatialAnchorFromPersistedAnchorCreateInfoMSFT create() {
-        ByteBuffer container = BufferUtils.createByteBuffer(SIZEOF);
+        var container = BufferUtils.createByteBuffer(SIZEOF);
         return new XrSpatialAnchorFromPersistedAnchorCreateInfoMSFT(memAddress(container), container);
     }
 
@@ -185,7 +181,7 @@ public class XrSpatialAnchorFromPersistedAnchorCreateInfoMSFT extends Struct<XrS
      * @param capacity the buffer capacity
      */
     public static XrSpatialAnchorFromPersistedAnchorCreateInfoMSFT.Buffer create(int capacity) {
-        ByteBuffer container = __create(capacity, SIZEOF);
+        var container = __create(capacity, SIZEOF);
         return new Buffer(memAddress(container), container, -1, 0, capacity, capacity);
     }
 
@@ -244,13 +240,13 @@ public class XrSpatialAnchorFromPersistedAnchorCreateInfoMSFT extends Struct<XrS
 
     // -----------------------------------
 
-    /** Unsafe version of {@link #type}. */
+    /** Unsafe version of {@link #type() type}. */
     public static int ntype(long struct) { return memGetInt(struct + XrSpatialAnchorFromPersistedAnchorCreateInfoMSFT.TYPE); }
-    /** Unsafe version of {@link #next}. */
+    /** Unsafe version of {@link #next() next}. */
     public static long nnext(long struct) { return memGetAddress(struct + XrSpatialAnchorFromPersistedAnchorCreateInfoMSFT.NEXT); }
-    /** Unsafe version of {@link #spatialAnchorStore}. */
+    /** Unsafe version of {@link #spatialAnchorStore() spatialAnchorStore}. */
     public static long nspatialAnchorStore(long struct) { return memGetAddress(struct + XrSpatialAnchorFromPersistedAnchorCreateInfoMSFT.SPATIALANCHORSTORE); }
-    /** Unsafe version of {@link #spatialAnchorPersistenceName}. */
+    /** Unsafe version of {@link #spatialAnchorPersistenceName() spatialAnchorPersistenceName}. */
     public static XrSpatialAnchorPersistenceNameMSFT nspatialAnchorPersistenceName(long struct) { return XrSpatialAnchorPersistenceNameMSFT.create(struct + XrSpatialAnchorFromPersistedAnchorCreateInfoMSFT.SPATIALANCHORPERSISTENCENAME); }
 
     /** Unsafe version of {@link #type(int) type}. */
@@ -315,14 +311,11 @@ public class XrSpatialAnchorFromPersistedAnchorCreateInfoMSFT extends Struct<XrS
         }
 
         /** @return the value of the {@code type} field. */
-        @NativeType("XrStructureType")
-        public int type() { return XrSpatialAnchorFromPersistedAnchorCreateInfoMSFT.ntype(address()); }
+        public @NativeType("XrStructureType") int type() { return XrSpatialAnchorFromPersistedAnchorCreateInfoMSFT.ntype(address()); }
         /** @return the value of the {@code next} field. */
-        @NativeType("void const *")
-        public long next() { return XrSpatialAnchorFromPersistedAnchorCreateInfoMSFT.nnext(address()); }
+        public @NativeType("void const *") long next() { return XrSpatialAnchorFromPersistedAnchorCreateInfoMSFT.nnext(address()); }
         /** @return the value of the {@code spatialAnchorStore} field. */
-        @NativeType("XrSpatialAnchorStoreConnectionMSFT")
-        public long spatialAnchorStore() { return XrSpatialAnchorFromPersistedAnchorCreateInfoMSFT.nspatialAnchorStore(address()); }
+        public @NativeType("XrSpatialAnchorStoreConnectionMSFT") long spatialAnchorStore() { return XrSpatialAnchorFromPersistedAnchorCreateInfoMSFT.nspatialAnchorStore(address()); }
         /** @return a {@link XrSpatialAnchorPersistenceNameMSFT} view of the {@code spatialAnchorPersistenceName} field. */
         public XrSpatialAnchorPersistenceNameMSFT spatialAnchorPersistenceName() { return XrSpatialAnchorFromPersistedAnchorCreateInfoMSFT.nspatialAnchorPersistenceName(address()); }
 

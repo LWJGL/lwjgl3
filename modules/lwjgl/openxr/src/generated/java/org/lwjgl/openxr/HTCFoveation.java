@@ -5,12 +5,23 @@
  */
 package org.lwjgl.openxr;
 
+import java.lang.foreign.*;
+
 import org.lwjgl.system.*;
+import org.lwjgl.system.ffm.*;
 
 import static org.lwjgl.system.Checks.*;
-import static org.lwjgl.system.JNI.*;
+import static org.lwjgl.system.ffm.FFM.*;
 
 public class HTCFoveation {
+
+    public static final Binding $ = ffmGenerate(Binding.class, XR.LIBRARY_CONFIG);
+
+    @FFMFunctionAddress
+    @FFMPrefix("xr")
+    public interface Binding {
+        int ApplyFoveationHTC(MemorySegment __functionAddress, @FFMPointer long session, @FFMPointer long applyInfo);
+    }
 
     public static final int XR_HTC_foveation_SPEC_VERSION = 1;
 
@@ -33,10 +44,10 @@ public class HTCFoveation {
         XR_FOVEATION_LEVEL_MEDIUM_HTC = 2,
         XR_FOVEATION_LEVEL_HIGH_HTC   = 3;
 
-    public static final int
-        XR_FOVEATION_DYNAMIC_LEVEL_ENABLED_BIT_HTC               = 0x1,
-        XR_FOVEATION_DYNAMIC_CLEAR_FOV_ENABLED_BIT_HTC           = 0x2,
-        XR_FOVEATION_DYNAMIC_FOCAL_CENTER_OFFSET_ENABLED_BIT_HTC = 0x4;
+    public static final long
+        XR_FOVEATION_DYNAMIC_LEVEL_ENABLED_BIT_HTC               = 0x1L,
+        XR_FOVEATION_DYNAMIC_CLEAR_FOV_ENABLED_BIT_HTC           = 0x2L,
+        XR_FOVEATION_DYNAMIC_FOCAL_CENTER_OFFSET_ENABLED_BIT_HTC = 0x4L;
 
     protected HTCFoveation() {
         throw new UnsupportedOperationException();
@@ -46,17 +57,15 @@ public class HTCFoveation {
 
     /** {@code XrResult xrApplyFoveationHTC(XrSession session, XrFoveationApplyInfoHTC const * applyInfo)} */
     public static int nxrApplyFoveationHTC(XrSession session, long applyInfo) {
-        long __functionAddress = session.getCapabilities().xrApplyFoveationHTC;
+        var __functionAddress = session.capabilities().xrApplyFoveationHTC;
         if (CHECKS) {
-            check(__functionAddress);
             XrFoveationApplyInfoHTC.validate(applyInfo);
         }
-        return callPPI(session.address(), applyInfo, __functionAddress);
+        return $.ApplyFoveationHTC(__functionAddress, session.address(), applyInfo);
     }
 
     /** {@code XrResult xrApplyFoveationHTC(XrSession session, XrFoveationApplyInfoHTC const * applyInfo)} */
-    @NativeType("XrResult")
-    public static int xrApplyFoveationHTC(XrSession session, @NativeType("XrFoveationApplyInfoHTC const *") XrFoveationApplyInfoHTC applyInfo) {
+    public static @NativeType("XrResult") int xrApplyFoveationHTC(XrSession session, @NativeType("XrFoveationApplyInfoHTC const *") XrFoveationApplyInfoHTC applyInfo) {
         return nxrApplyFoveationHTC(session, applyInfo.address());
     }
 

@@ -43,7 +43,7 @@ public class FTC_Scaler extends Struct<FTC_Scaler> {
         Y_RES;
 
     static {
-        Layout layout = __struct(
+        var layout = __struct(
             __member(POINTER_SIZE),
             __member(4),
             __member(4),
@@ -79,30 +79,25 @@ public class FTC_Scaler extends Struct<FTC_Scaler> {
      * <p>The created instance holds a strong reference to the container object.</p>
      */
     public FTC_Scaler(ByteBuffer container) {
-        super(memAddress(container), __checkContainer(container, SIZEOF));
+        __checkContainer(container, SIZEOF);
+        super(memAddress(container), container);
     }
 
     @Override
     public int sizeof() { return SIZEOF; }
 
     /** @return the value of the {@code face_id} field. */
-    @NativeType("FTC_FaceID")
-    public long face_id() { return nface_id(address()); }
+    public @NativeType("FTC_FaceID") long face_id() { return nface_id(address()); }
     /** @return the value of the {@code width} field. */
-    @NativeType("FT_UInt")
-    public int width() { return nwidth(address()); }
+    public @NativeType("FT_UInt") int width() { return nwidth(address()); }
     /** @return the value of the {@code height} field. */
-    @NativeType("FT_UInt")
-    public int height() { return nheight(address()); }
+    public @NativeType("FT_UInt") int height() { return nheight(address()); }
     /** @return the value of the {@code pixel} field. */
-    @NativeType("FT_Int")
-    public int pixel() { return npixel(address()); }
+    public @NativeType("FT_Int") int pixel() { return npixel(address()); }
     /** @return the value of the {@code x_res} field. */
-    @NativeType("FT_UInt")
-    public int x_res() { return nx_res(address()); }
+    public @NativeType("FT_UInt") int x_res() { return nx_res(address()); }
     /** @return the value of the {@code y_res} field. */
-    @NativeType("FT_UInt")
-    public int y_res() { return ny_res(address()); }
+    public @NativeType("FT_UInt") int y_res() { return ny_res(address()); }
 
     // -----------------------------------
 
@@ -133,17 +128,17 @@ public class FTC_Scaler extends Struct<FTC_Scaler> {
 
     // -----------------------------------
 
-    /** Unsafe version of {@link #face_id}. */
+    /** Unsafe version of {@link #face_id() face_id}. */
     public static long nface_id(long struct) { return memGetAddress(struct + FTC_Scaler.FACE_ID); }
-    /** Unsafe version of {@link #width}. */
+    /** Unsafe version of {@link #width() width}. */
     public static int nwidth(long struct) { return memGetInt(struct + FTC_Scaler.WIDTH); }
-    /** Unsafe version of {@link #height}. */
+    /** Unsafe version of {@link #height() height}. */
     public static int nheight(long struct) { return memGetInt(struct + FTC_Scaler.HEIGHT); }
-    /** Unsafe version of {@link #pixel}. */
+    /** Unsafe version of {@link #pixel() pixel}. */
     public static int npixel(long struct) { return memGetInt(struct + FTC_Scaler.PIXEL); }
-    /** Unsafe version of {@link #x_res}. */
+    /** Unsafe version of {@link #x_res() x_res}. */
     public static int nx_res(long struct) { return memGetInt(struct + FTC_Scaler.X_RES); }
-    /** Unsafe version of {@link #y_res}. */
+    /** Unsafe version of {@link #y_res() y_res}. */
     public static int ny_res(long struct) { return memGetInt(struct + FTC_Scaler.Y_RES); }
 
     // -----------------------------------
@@ -190,23 +185,17 @@ public class FTC_Scaler extends Struct<FTC_Scaler> {
         }
 
         /** @return the value of the {@code face_id} field. */
-        @NativeType("FTC_FaceID")
-        public long face_id() { return FTC_Scaler.nface_id(address()); }
+        public @NativeType("FTC_FaceID") long face_id() { return FTC_Scaler.nface_id(address()); }
         /** @return the value of the {@code width} field. */
-        @NativeType("FT_UInt")
-        public int width() { return FTC_Scaler.nwidth(address()); }
+        public @NativeType("FT_UInt") int width() { return FTC_Scaler.nwidth(address()); }
         /** @return the value of the {@code height} field. */
-        @NativeType("FT_UInt")
-        public int height() { return FTC_Scaler.nheight(address()); }
+        public @NativeType("FT_UInt") int height() { return FTC_Scaler.nheight(address()); }
         /** @return the value of the {@code pixel} field. */
-        @NativeType("FT_Int")
-        public int pixel() { return FTC_Scaler.npixel(address()); }
+        public @NativeType("FT_Int") int pixel() { return FTC_Scaler.npixel(address()); }
         /** @return the value of the {@code x_res} field. */
-        @NativeType("FT_UInt")
-        public int x_res() { return FTC_Scaler.nx_res(address()); }
+        public @NativeType("FT_UInt") int x_res() { return FTC_Scaler.nx_res(address()); }
         /** @return the value of the {@code y_res} field. */
-        @NativeType("FT_UInt")
-        public int y_res() { return FTC_Scaler.ny_res(address()); }
+        public @NativeType("FT_UInt") int y_res() { return FTC_Scaler.ny_res(address()); }
 
     }
 

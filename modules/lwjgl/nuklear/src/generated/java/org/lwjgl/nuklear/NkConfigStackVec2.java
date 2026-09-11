@@ -22,7 +22,7 @@ import static org.lwjgl.system.MemoryUtil.*;
  * }</code></pre>
  */
 @NativeType("struct nk_config_stack_vec2")
-class NkConfigStackVec2 extends Struct<NkConfigStackVec2> {
+public class NkConfigStackVec2 extends Struct<NkConfigStackVec2> {
 
     /** The struct size in bytes. */
     public static final int SIZEOF;
@@ -38,7 +38,7 @@ class NkConfigStackVec2 extends Struct<NkConfigStackVec2> {
     static {
         NkConfigStackVec2Element.createSafe(NULL);
 
-        Layout layout = __struct(
+        var layout = __struct(
             __member(4),
             __array(NkConfigStackVec2Element.SIZEOF, NkConfigStackVec2Element.ALIGNOF, 16)
         );
@@ -65,8 +65,9 @@ class NkConfigStackVec2 extends Struct<NkConfigStackVec2> {
      *
      * <p>The created instance holds a strong reference to the container object.</p>
      */
-    NkConfigStackVec2(ByteBuffer container) {
-        super(memAddress(container), __checkContainer(container, SIZEOF));
+    public NkConfigStackVec2(ByteBuffer container) {
+        __checkContainer(container, SIZEOF);
+        super(memAddress(container), container);
     }
 
     @Override
@@ -75,11 +76,9 @@ class NkConfigStackVec2 extends Struct<NkConfigStackVec2> {
     /** @return the value of the {@code head} field. */
     public int head() { return nhead(address()); }
     /** @return a {@link NkConfigStackVec2Element}.Buffer view of the {@code elements} field. */
-    @NativeType("struct nk_config_stack_vec2_element[16]")
-    public NkConfigStackVec2Element.Buffer elements() { return nelements(address()); }
+    public @NativeType("struct nk_config_stack_vec2_element[16]") NkConfigStackVec2Element.Buffer elements() { return nelements(address()); }
     /** @return a {@link NkConfigStackVec2Element} view of the struct at the specified index of the {@code elements} field. */
-    @NativeType("struct nk_config_stack_vec2_element")
-    public NkConfigStackVec2Element elements(int index) { return nelements(address(), index); }
+    public @NativeType("struct nk_config_stack_vec2_element") NkConfigStackVec2Element elements(int index) { return nelements(address(), index); }
 
     // -----------------------------------
 
@@ -110,14 +109,12 @@ class NkConfigStackVec2 extends Struct<NkConfigStackVec2> {
 
     // -----------------------------------
 
-    /** Unsafe version of {@link #head}. */
+    /** Unsafe version of {@link #head() head}. */
     public static int nhead(long struct) { return memGetInt(struct + NkConfigStackVec2.HEAD); }
-    /** Unsafe version of {@link #elements}. */
+    /** Unsafe version of {@link #elements() elements}. */
     public static NkConfigStackVec2Element.Buffer nelements(long struct) { return NkConfigStackVec2Element.create(struct + NkConfigStackVec2.ELEMENTS, 16); }
     /** Unsafe version of {@link #elements(int) elements}. */
-    public static NkConfigStackVec2Element nelements(long struct, int index) {
-        return NkConfigStackVec2Element.create(struct + NkConfigStackVec2.ELEMENTS + check(index, 16) * NkConfigStackVec2Element.SIZEOF);
-    }
+    public static NkConfigStackVec2Element nelements(long struct, int index) { return NkConfigStackVec2Element.create(struct + NkConfigStackVec2.ELEMENTS + check(index, 16) * NkConfigStackVec2Element.SIZEOF); }
 
     // -----------------------------------
 
@@ -165,11 +162,9 @@ class NkConfigStackVec2 extends Struct<NkConfigStackVec2> {
         /** @return the value of the {@code head} field. */
         public int head() { return NkConfigStackVec2.nhead(address()); }
         /** @return a {@link NkConfigStackVec2Element}.Buffer view of the {@code elements} field. */
-        @NativeType("struct nk_config_stack_vec2_element[16]")
-        public NkConfigStackVec2Element.Buffer elements() { return NkConfigStackVec2.nelements(address()); }
+        public @NativeType("struct nk_config_stack_vec2_element[16]") NkConfigStackVec2Element.Buffer elements() { return NkConfigStackVec2.nelements(address()); }
         /** @return a {@link NkConfigStackVec2Element} view of the struct at the specified index of the {@code elements} field. */
-        @NativeType("struct nk_config_stack_vec2_element")
-        public NkConfigStackVec2Element elements(int index) { return NkConfigStackVec2.nelements(address(), index); }
+        public @NativeType("struct nk_config_stack_vec2_element") NkConfigStackVec2Element elements(int index) { return NkConfigStackVec2.nelements(address(), index); }
 
     }
 

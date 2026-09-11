@@ -6,9 +6,9 @@
 #include "common_tools.h"
 #include "opengles.h"
 
-typedef void (APIENTRY *glReadBufferIndexedEXTPROC) (jint, jint);
-typedef void (APIENTRY *glDrawBuffersIndexedEXTPROC) (jint, uintptr_t, uintptr_t);
-typedef void (APIENTRY *glGetIntegeri_vEXTPROC) (jint, jint, uintptr_t);
+typedef void (*glReadBufferIndexedEXTPROC) (jint, jint);
+typedef void (*glDrawBuffersIndexedEXTPROC) (jint, uintptr_t, uintptr_t);
+typedef void (*glGetIntegeri_vEXTPROC) (jint, jint, uintptr_t);
 
 EXTERN_C_ENTER
 
@@ -18,7 +18,7 @@ JNIEXPORT void JNICALL Java_org_lwjgl_opengles_EXTMultiviewDrawBuffers_glReadBuf
     glReadBufferIndexedEXT(src, index);
 }
 
-JNIEXPORT void JNICALL Java_org_lwjgl_opengles_EXTMultiviewDrawBuffers_nglDrawBuffersIndexedEXT__IJJ(JNIEnv *__env, jclass clazz, jint n, jlong locationAddress, jlong indicesAddress) {
+JNIEXPORT void JNICALL Java_org_lwjgl_opengles_EXTMultiviewDrawBuffers_nglDrawBuffersIndexedEXT(JNIEnv *__env, jclass clazz, jint n, jlong locationAddress, jlong indicesAddress) {
     glDrawBuffersIndexedEXTPROC glDrawBuffersIndexedEXT = (glDrawBuffersIndexedEXTPROC)tlsGetFunction(480);
     uintptr_t location = (uintptr_t)locationAddress;
     uintptr_t indices = (uintptr_t)indicesAddress;
@@ -26,7 +26,7 @@ JNIEXPORT void JNICALL Java_org_lwjgl_opengles_EXTMultiviewDrawBuffers_nglDrawBu
     glDrawBuffersIndexedEXT(n, location, indices);
 }
 
-JNIEXPORT void JNICALL Java_org_lwjgl_opengles_EXTMultiviewDrawBuffers_nglGetIntegeri_1vEXT__IIJ(JNIEnv *__env, jclass clazz, jint target, jint index, jlong dataAddress) {
+JNIEXPORT void JNICALL Java_org_lwjgl_opengles_EXTMultiviewDrawBuffers_nglGetIntegeri_1vEXT(JNIEnv *__env, jclass clazz, jint target, jint index, jlong dataAddress) {
     glGetIntegeri_vEXTPROC glGetIntegeri_vEXT = (glGetIntegeri_vEXTPROC)tlsGetFunction(481);
     uintptr_t data = (uintptr_t)dataAddress;
     UNUSED_PARAM(clazz)

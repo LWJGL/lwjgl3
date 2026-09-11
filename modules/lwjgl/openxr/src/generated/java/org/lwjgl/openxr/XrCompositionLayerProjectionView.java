@@ -13,7 +13,6 @@ import org.lwjgl.*;
 import org.lwjgl.system.*;
 
 import static org.lwjgl.system.MemoryUtil.*;
-import static org.lwjgl.system.MemoryStack.*;
 
 /**
  * <pre><code>
@@ -46,7 +45,7 @@ public class XrCompositionLayerProjectionView extends Struct<XrCompositionLayerP
         XrFovf.createSafe(NULL);
         XrSwapchainSubImage.createSafe(NULL);
 
-        Layout layout = __struct(
+        var layout = __struct(
             __member(4),
             __member(POINTER_SIZE),
             __member(XrPosef.SIZEOF, XrPosef.ALIGNOF),
@@ -80,18 +79,17 @@ public class XrCompositionLayerProjectionView extends Struct<XrCompositionLayerP
      * <p>The created instance holds a strong reference to the container object.</p>
      */
     public XrCompositionLayerProjectionView(ByteBuffer container) {
-        super(memAddress(container), __checkContainer(container, SIZEOF));
+        __checkContainer(container, SIZEOF);
+        super(memAddress(container), container);
     }
 
     @Override
     public int sizeof() { return SIZEOF; }
 
     /** @return the value of the {@code type} field. */
-    @NativeType("XrStructureType")
-    public int type() { return ntype(address()); }
+    public @NativeType("XrStructureType") int type() { return ntype(address()); }
     /** @return the value of the {@code next} field. */
-    @NativeType("void const *")
-    public long next() { return nnext(address()); }
+    public @NativeType("void const *") long next() { return nnext(address()); }
     /** @return a {@link XrPosef} view of the {@code pose} field. */
     public XrPosef pose() { return npose(address()); }
     /** @return a {@link XrFovf} view of the {@code fov} field. */
@@ -137,7 +135,6 @@ public class XrCompositionLayerProjectionView extends Struct<XrCompositionLayerP
         pose(pose);
         fov(fov);
         subImage(subImage);
-
         return this;
     }
 
@@ -167,7 +164,7 @@ public class XrCompositionLayerProjectionView extends Struct<XrCompositionLayerP
 
     /** Returns a new {@code XrCompositionLayerProjectionView} instance allocated with {@link BufferUtils}. */
     public static XrCompositionLayerProjectionView create() {
-        ByteBuffer container = BufferUtils.createByteBuffer(SIZEOF);
+        var container = BufferUtils.createByteBuffer(SIZEOF);
         return new XrCompositionLayerProjectionView(memAddress(container), container);
     }
 
@@ -205,7 +202,7 @@ public class XrCompositionLayerProjectionView extends Struct<XrCompositionLayerP
      * @param capacity the buffer capacity
      */
     public static XrCompositionLayerProjectionView.Buffer create(int capacity) {
-        ByteBuffer container = __create(capacity, SIZEOF);
+        var container = __create(capacity, SIZEOF);
         return new Buffer(memAddress(container), container, -1, 0, capacity, capacity);
     }
 
@@ -264,15 +261,15 @@ public class XrCompositionLayerProjectionView extends Struct<XrCompositionLayerP
 
     // -----------------------------------
 
-    /** Unsafe version of {@link #type}. */
+    /** Unsafe version of {@link #type() type}. */
     public static int ntype(long struct) { return memGetInt(struct + XrCompositionLayerProjectionView.TYPE); }
-    /** Unsafe version of {@link #next}. */
+    /** Unsafe version of {@link #next() next}. */
     public static long nnext(long struct) { return memGetAddress(struct + XrCompositionLayerProjectionView.NEXT); }
-    /** Unsafe version of {@link #pose}. */
+    /** Unsafe version of {@link #pose() pose}. */
     public static XrPosef npose(long struct) { return XrPosef.create(struct + XrCompositionLayerProjectionView.POSE); }
-    /** Unsafe version of {@link #fov}. */
+    /** Unsafe version of {@link #fov() fov}. */
     public static XrFovf nfov(long struct) { return XrFovf.create(struct + XrCompositionLayerProjectionView.FOV); }
-    /** Unsafe version of {@link #subImage}. */
+    /** Unsafe version of {@link #subImage() subImage}. */
     public static XrSwapchainSubImage nsubImage(long struct) { return XrSwapchainSubImage.create(struct + XrCompositionLayerProjectionView.SUBIMAGE); }
 
     /** Unsafe version of {@link #type(int) type}. */
@@ -339,11 +336,9 @@ public class XrCompositionLayerProjectionView extends Struct<XrCompositionLayerP
         }
 
         /** @return the value of the {@code type} field. */
-        @NativeType("XrStructureType")
-        public int type() { return XrCompositionLayerProjectionView.ntype(address()); }
+        public @NativeType("XrStructureType") int type() { return XrCompositionLayerProjectionView.ntype(address()); }
         /** @return the value of the {@code next} field. */
-        @NativeType("void const *")
-        public long next() { return XrCompositionLayerProjectionView.nnext(address()); }
+        public @NativeType("void const *") long next() { return XrCompositionLayerProjectionView.nnext(address()); }
         /** @return a {@link XrPosef} view of the {@code pose} field. */
         public XrPosef pose() { return XrCompositionLayerProjectionView.npose(address()); }
         /** @return a {@link XrFovf} view of the {@code fov} field. */

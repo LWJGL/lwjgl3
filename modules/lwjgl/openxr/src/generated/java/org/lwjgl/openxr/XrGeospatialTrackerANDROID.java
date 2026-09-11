@@ -5,25 +5,20 @@
  */
 package org.lwjgl.openxr;
 
-/** Wraps an {@code XrGeospatialTrackerANDROID} handle. */
-public class XrGeospatialTrackerANDROID extends DispatchableHandle {
+/**
+ * Wraps an {@code XrGeospatialTrackerANDROID} handle.
+ *
+ * @param address the native {@code XrGeospatialTrackerANDROID} handle
+ * @param session the {@code XrSession} from which {@code address} was created
+ */
+public record XrGeospatialTrackerANDROID(
+    long address,
+    XrSession session
+) implements DispatchableHandle {
 
-    private final XrSession session;
-
-    /**
-     * Creates an {@code XrGeospatialTrackerANDROID} using the specified native handle and {@code XrSession}.
-     *
-     * @param handle  the native {@code XrGeospatialTrackerANDROID} handle
-     * @param session the {@code XrSession} from which {@code handle} was created
-     */
-    public XrGeospatialTrackerANDROID(long handle, XrSession session) {
-        super(handle, session.getCapabilities());
-        this.session = session;
-    }
-
-    /** Returns the {@code XrSession} from which this handle was created. */
-    public XrSession getSession() {
-        return session;
+    @Override
+    public XRCapabilities capabilities() {
+        return session.capabilities();
     }
 
 }

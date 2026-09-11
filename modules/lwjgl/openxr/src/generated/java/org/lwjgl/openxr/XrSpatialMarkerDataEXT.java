@@ -13,7 +13,6 @@ import org.lwjgl.*;
 import org.lwjgl.system.*;
 
 import static org.lwjgl.system.MemoryUtil.*;
-import static org.lwjgl.system.MemoryStack.*;
 
 /**
  * <pre><code>
@@ -40,7 +39,7 @@ public class XrSpatialMarkerDataEXT extends Struct<XrSpatialMarkerDataEXT> imple
     static {
         XrSpatialBufferEXT.createSafe(NULL);
 
-        Layout layout = __struct(
+        var layout = __struct(
             __member(4),
             __member(4),
             __member(XrSpatialBufferEXT.SIZEOF, XrSpatialBufferEXT.ALIGNOF)
@@ -70,18 +69,17 @@ public class XrSpatialMarkerDataEXT extends Struct<XrSpatialMarkerDataEXT> imple
      * <p>The created instance holds a strong reference to the container object.</p>
      */
     public XrSpatialMarkerDataEXT(ByteBuffer container) {
-        super(memAddress(container), __checkContainer(container, SIZEOF));
+        __checkContainer(container, SIZEOF);
+        super(memAddress(container), container);
     }
 
     @Override
     public int sizeof() { return SIZEOF; }
 
     /** @return the value of the {@code capability} field. */
-    @NativeType("XrSpatialCapabilityEXT")
-    public int capability() { return ncapability(address()); }
+    public @NativeType("XrSpatialCapabilityEXT") int capability() { return ncapability(address()); }
     /** @return the value of the {@code markerId} field. */
-    @NativeType("uint32_t")
-    public int markerId() { return nmarkerId(address()); }
+    public @NativeType("uint32_t") int markerId() { return nmarkerId(address()); }
     /** @return a {@link XrSpatialBufferEXT} view of the {@code data} field. */
     public XrSpatialBufferEXT data() { return ndata(address()); }
 
@@ -103,7 +101,6 @@ public class XrSpatialMarkerDataEXT extends Struct<XrSpatialMarkerDataEXT> imple
         capability(capability);
         markerId(markerId);
         data(data);
-
         return this;
     }
 
@@ -133,7 +130,7 @@ public class XrSpatialMarkerDataEXT extends Struct<XrSpatialMarkerDataEXT> imple
 
     /** Returns a new {@code XrSpatialMarkerDataEXT} instance allocated with {@link BufferUtils}. */
     public static XrSpatialMarkerDataEXT create() {
-        ByteBuffer container = BufferUtils.createByteBuffer(SIZEOF);
+        var container = BufferUtils.createByteBuffer(SIZEOF);
         return new XrSpatialMarkerDataEXT(memAddress(container), container);
     }
 
@@ -171,7 +168,7 @@ public class XrSpatialMarkerDataEXT extends Struct<XrSpatialMarkerDataEXT> imple
      * @param capacity the buffer capacity
      */
     public static XrSpatialMarkerDataEXT.Buffer create(int capacity) {
-        ByteBuffer container = __create(capacity, SIZEOF);
+        var container = __create(capacity, SIZEOF);
         return new Buffer(memAddress(container), container, -1, 0, capacity, capacity);
     }
 
@@ -230,11 +227,11 @@ public class XrSpatialMarkerDataEXT extends Struct<XrSpatialMarkerDataEXT> imple
 
     // -----------------------------------
 
-    /** Unsafe version of {@link #capability}. */
+    /** Unsafe version of {@link #capability() capability}. */
     public static int ncapability(long struct) { return memGetInt(struct + XrSpatialMarkerDataEXT.CAPABILITY); }
-    /** Unsafe version of {@link #markerId}. */
+    /** Unsafe version of {@link #markerId() markerId}. */
     public static int nmarkerId(long struct) { return memGetInt(struct + XrSpatialMarkerDataEXT.MARKERID); }
-    /** Unsafe version of {@link #data}. */
+    /** Unsafe version of {@link #data() data}. */
     public static XrSpatialBufferEXT ndata(long struct) { return XrSpatialBufferEXT.create(struct + XrSpatialMarkerDataEXT.DATA); }
 
     /** Unsafe version of {@link #capability(int) capability}. */
@@ -288,11 +285,9 @@ public class XrSpatialMarkerDataEXT extends Struct<XrSpatialMarkerDataEXT> imple
         }
 
         /** @return the value of the {@code capability} field. */
-        @NativeType("XrSpatialCapabilityEXT")
-        public int capability() { return XrSpatialMarkerDataEXT.ncapability(address()); }
+        public @NativeType("XrSpatialCapabilityEXT") int capability() { return XrSpatialMarkerDataEXT.ncapability(address()); }
         /** @return the value of the {@code markerId} field. */
-        @NativeType("uint32_t")
-        public int markerId() { return XrSpatialMarkerDataEXT.nmarkerId(address()); }
+        public @NativeType("uint32_t") int markerId() { return XrSpatialMarkerDataEXT.nmarkerId(address()); }
         /** @return a {@link XrSpatialBufferEXT} view of the {@code data} field. */
         public XrSpatialBufferEXT data() { return XrSpatialMarkerDataEXT.ndata(address()); }
 

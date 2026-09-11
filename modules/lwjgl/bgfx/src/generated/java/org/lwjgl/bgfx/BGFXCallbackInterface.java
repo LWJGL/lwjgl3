@@ -14,7 +14,6 @@ import org.lwjgl.system.*;
 
 import static org.lwjgl.system.Checks.*;
 import static org.lwjgl.system.MemoryUtil.*;
-import static org.lwjgl.system.MemoryStack.*;
 
 /**
  * <pre><code>
@@ -36,7 +35,7 @@ public class BGFXCallbackInterface extends Struct<BGFXCallbackInterface> impleme
         VTBL;
 
     static {
-        Layout layout = __struct(
+        var layout = __struct(
             __member(POINTER_SIZE)
         );
 
@@ -62,15 +61,15 @@ public class BGFXCallbackInterface extends Struct<BGFXCallbackInterface> impleme
      * <p>The created instance holds a strong reference to the container object.</p>
      */
     public BGFXCallbackInterface(ByteBuffer container) {
-        super(memAddress(container), __checkContainer(container, SIZEOF));
+        __checkContainer(container, SIZEOF);
+        super(memAddress(container), container);
     }
 
     @Override
     public int sizeof() { return SIZEOF; }
 
     /** @return a {@link BGFXCallbackVtbl} view of the struct pointed to by the {@code vtbl} field. */
-    @NativeType("bgfx_callback_vtbl_t const *")
-    public BGFXCallbackVtbl vtbl() { return nvtbl(address()); }
+    public @NativeType("bgfx_callback_vtbl_t const *") BGFXCallbackVtbl vtbl() { return nvtbl(address()); }
 
     /** Sets the address of the specified {@link BGFXCallbackVtbl} to the {@code vtbl} field. */
     public BGFXCallbackInterface vtbl(@NativeType("bgfx_callback_vtbl_t const *") BGFXCallbackVtbl value) { nvtbl(address(), value); return this; }
@@ -101,7 +100,7 @@ public class BGFXCallbackInterface extends Struct<BGFXCallbackInterface> impleme
 
     /** Returns a new {@code BGFXCallbackInterface} instance allocated with {@link BufferUtils}. */
     public static BGFXCallbackInterface create() {
-        ByteBuffer container = BufferUtils.createByteBuffer(SIZEOF);
+        var container = BufferUtils.createByteBuffer(SIZEOF);
         return new BGFXCallbackInterface(memAddress(container), container);
     }
 
@@ -135,7 +134,7 @@ public class BGFXCallbackInterface extends Struct<BGFXCallbackInterface> impleme
 
     // -----------------------------------
 
-    /** Unsafe version of {@link #vtbl}. */
+    /** Unsafe version of {@link #vtbl() vtbl}. */
     public static BGFXCallbackVtbl nvtbl(long struct) { return BGFXCallbackVtbl.create(memGetAddress(struct + BGFXCallbackInterface.VTBL)); }
 
     /** Unsafe version of {@link #vtbl(BGFXCallbackVtbl) vtbl}. */
@@ -147,7 +146,7 @@ public class BGFXCallbackInterface extends Struct<BGFXCallbackInterface> impleme
      * @param struct the struct to validate
      */
     public static void validate(long struct) {
-        long vtbl = memGetAddress(struct + BGFXCallbackInterface.VTBL);
+        var vtbl = memGetAddress(struct + BGFXCallbackInterface.VTBL);
         check(vtbl);
         BGFXCallbackVtbl.validate(vtbl);
     }

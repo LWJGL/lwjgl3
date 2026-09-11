@@ -13,7 +13,6 @@ import org.lwjgl.*;
 import org.lwjgl.system.*;
 
 import static org.lwjgl.system.MemoryUtil.*;
-import static org.lwjgl.system.MemoryStack.*;
 
 /**
  * <pre>{@code
@@ -38,7 +37,7 @@ public class VkPhysicalDeviceCooperativeMatrixDecodeVectorFeaturesNV extends Str
         COOPERATIVEMATRIXDECODEVECTOR;
 
     static {
-        Layout layout = __struct(
+        var layout = __struct(
             __member(4),
             __member(POINTER_SIZE),
             __member(4)
@@ -68,21 +67,19 @@ public class VkPhysicalDeviceCooperativeMatrixDecodeVectorFeaturesNV extends Str
      * <p>The created instance holds a strong reference to the container object.</p>
      */
     public VkPhysicalDeviceCooperativeMatrixDecodeVectorFeaturesNV(ByteBuffer container) {
-        super(memAddress(container), __checkContainer(container, SIZEOF));
+        __checkContainer(container, SIZEOF);
+        super(memAddress(container), container);
     }
 
     @Override
     public int sizeof() { return SIZEOF; }
 
     /** @return the value of the {@code sType} field. */
-    @NativeType("VkStructureType")
-    public int sType() { return nsType(address()); }
+    public @NativeType("VkStructureType") int sType() { return nsType(address()); }
     /** @return the value of the {@code pNext} field. */
-    @NativeType("void *")
-    public long pNext() { return npNext(address()); }
+    public @NativeType("void *") long pNext() { return npNext(address()); }
     /** @return the value of the {@code cooperativeMatrixDecodeVector} field. */
-    @NativeType("VkBool32")
-    public boolean cooperativeMatrixDecodeVector() { return ncooperativeMatrixDecodeVector(address()) != 0; }
+    public @NativeType("VkBool32") boolean cooperativeMatrixDecodeVector() { return ncooperativeMatrixDecodeVector(address()) != 0; }
 
     /** Sets the specified value to the {@code sType} field. */
     public VkPhysicalDeviceCooperativeMatrixDecodeVectorFeaturesNV sType(@NativeType("VkStructureType") int value) { nsType(address(), value); return this; }
@@ -102,7 +99,6 @@ public class VkPhysicalDeviceCooperativeMatrixDecodeVectorFeaturesNV extends Str
         sType(sType);
         pNext(pNext);
         cooperativeMatrixDecodeVector(cooperativeMatrixDecodeVector);
-
         return this;
     }
 
@@ -132,7 +128,7 @@ public class VkPhysicalDeviceCooperativeMatrixDecodeVectorFeaturesNV extends Str
 
     /** Returns a new {@code VkPhysicalDeviceCooperativeMatrixDecodeVectorFeaturesNV} instance allocated with {@link BufferUtils}. */
     public static VkPhysicalDeviceCooperativeMatrixDecodeVectorFeaturesNV create() {
-        ByteBuffer container = BufferUtils.createByteBuffer(SIZEOF);
+        var container = BufferUtils.createByteBuffer(SIZEOF);
         return new VkPhysicalDeviceCooperativeMatrixDecodeVectorFeaturesNV(memAddress(container), container);
     }
 
@@ -170,7 +166,7 @@ public class VkPhysicalDeviceCooperativeMatrixDecodeVectorFeaturesNV extends Str
      * @param capacity the buffer capacity
      */
     public static VkPhysicalDeviceCooperativeMatrixDecodeVectorFeaturesNV.Buffer create(int capacity) {
-        ByteBuffer container = __create(capacity, SIZEOF);
+        var container = __create(capacity, SIZEOF);
         return new Buffer(memAddress(container), container, -1, 0, capacity, capacity);
     }
 
@@ -229,11 +225,11 @@ public class VkPhysicalDeviceCooperativeMatrixDecodeVectorFeaturesNV extends Str
 
     // -----------------------------------
 
-    /** Unsafe version of {@link #sType}. */
+    /** Unsafe version of {@link #sType() sType}. */
     public static int nsType(long struct) { return memGetInt(struct + VkPhysicalDeviceCooperativeMatrixDecodeVectorFeaturesNV.STYPE); }
-    /** Unsafe version of {@link #pNext}. */
+    /** Unsafe version of {@link #pNext() pNext}. */
     public static long npNext(long struct) { return memGetAddress(struct + VkPhysicalDeviceCooperativeMatrixDecodeVectorFeaturesNV.PNEXT); }
-    /** Unsafe version of {@link #cooperativeMatrixDecodeVector}. */
+    /** Unsafe version of {@link #cooperativeMatrixDecodeVector() cooperativeMatrixDecodeVector}. */
     public static int ncooperativeMatrixDecodeVector(long struct) { return memGetInt(struct + VkPhysicalDeviceCooperativeMatrixDecodeVectorFeaturesNV.COOPERATIVEMATRIXDECODEVECTOR); }
 
     /** Unsafe version of {@link #sType(int) sType}. */
@@ -287,14 +283,11 @@ public class VkPhysicalDeviceCooperativeMatrixDecodeVectorFeaturesNV extends Str
         }
 
         /** @return the value of the {@code sType} field. */
-        @NativeType("VkStructureType")
-        public int sType() { return VkPhysicalDeviceCooperativeMatrixDecodeVectorFeaturesNV.nsType(address()); }
+        public @NativeType("VkStructureType") int sType() { return VkPhysicalDeviceCooperativeMatrixDecodeVectorFeaturesNV.nsType(address()); }
         /** @return the value of the {@code pNext} field. */
-        @NativeType("void *")
-        public long pNext() { return VkPhysicalDeviceCooperativeMatrixDecodeVectorFeaturesNV.npNext(address()); }
+        public @NativeType("void *") long pNext() { return VkPhysicalDeviceCooperativeMatrixDecodeVectorFeaturesNV.npNext(address()); }
         /** @return the value of the {@code cooperativeMatrixDecodeVector} field. */
-        @NativeType("VkBool32")
-        public boolean cooperativeMatrixDecodeVector() { return VkPhysicalDeviceCooperativeMatrixDecodeVectorFeaturesNV.ncooperativeMatrixDecodeVector(address()) != 0; }
+        public @NativeType("VkBool32") boolean cooperativeMatrixDecodeVector() { return VkPhysicalDeviceCooperativeMatrixDecodeVectorFeaturesNV.ncooperativeMatrixDecodeVector(address()) != 0; }
 
         /** Sets the specified value to the {@code sType} field. */
         public VkPhysicalDeviceCooperativeMatrixDecodeVectorFeaturesNV.Buffer sType(@NativeType("VkStructureType") int value) { VkPhysicalDeviceCooperativeMatrixDecodeVectorFeaturesNV.nsType(address(), value); return this; }

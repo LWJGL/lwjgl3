@@ -13,7 +13,6 @@ import org.lwjgl.*;
 import org.lwjgl.system.*;
 
 import static org.lwjgl.system.MemoryUtil.*;
-import static org.lwjgl.system.MemoryStack.*;
 
 /**
  * <pre>{@code
@@ -40,7 +39,7 @@ public class XrFovf extends Struct<XrFovf> implements NativeResource {
         ANGLEDOWN;
 
     static {
-        Layout layout = __struct(
+        var layout = __struct(
             __member(4),
             __member(4),
             __member(4),
@@ -72,7 +71,8 @@ public class XrFovf extends Struct<XrFovf> implements NativeResource {
      * <p>The created instance holds a strong reference to the container object.</p>
      */
     public XrFovf(ByteBuffer container) {
-        super(memAddress(container), __checkContainer(container, SIZEOF));
+        __checkContainer(container, SIZEOF);
+        super(memAddress(container), container);
     }
 
     @Override
@@ -107,7 +107,6 @@ public class XrFovf extends Struct<XrFovf> implements NativeResource {
         angleRight(angleRight);
         angleUp(angleUp);
         angleDown(angleDown);
-
         return this;
     }
 
@@ -137,7 +136,7 @@ public class XrFovf extends Struct<XrFovf> implements NativeResource {
 
     /** Returns a new {@code XrFovf} instance allocated with {@link BufferUtils}. */
     public static XrFovf create() {
-        ByteBuffer container = BufferUtils.createByteBuffer(SIZEOF);
+        var container = BufferUtils.createByteBuffer(SIZEOF);
         return new XrFovf(memAddress(container), container);
     }
 
@@ -175,7 +174,7 @@ public class XrFovf extends Struct<XrFovf> implements NativeResource {
      * @param capacity the buffer capacity
      */
     public static XrFovf.Buffer create(int capacity) {
-        ByteBuffer container = __create(capacity, SIZEOF);
+        var container = __create(capacity, SIZEOF);
         return new Buffer(memAddress(container), container, -1, 0, capacity, capacity);
     }
 
@@ -234,13 +233,13 @@ public class XrFovf extends Struct<XrFovf> implements NativeResource {
 
     // -----------------------------------
 
-    /** Unsafe version of {@link #angleLeft}. */
+    /** Unsafe version of {@link #angleLeft() angleLeft}. */
     public static float nangleLeft(long struct) { return memGetFloat(struct + XrFovf.ANGLELEFT); }
-    /** Unsafe version of {@link #angleRight}. */
+    /** Unsafe version of {@link #angleRight() angleRight}. */
     public static float nangleRight(long struct) { return memGetFloat(struct + XrFovf.ANGLERIGHT); }
-    /** Unsafe version of {@link #angleUp}. */
+    /** Unsafe version of {@link #angleUp() angleUp}. */
     public static float nangleUp(long struct) { return memGetFloat(struct + XrFovf.ANGLEUP); }
-    /** Unsafe version of {@link #angleDown}. */
+    /** Unsafe version of {@link #angleDown() angleDown}. */
     public static float nangleDown(long struct) { return memGetFloat(struct + XrFovf.ANGLEDOWN); }
 
     /** Unsafe version of {@link #angleLeft(float) angleLeft}. */

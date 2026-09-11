@@ -11,9 +11,11 @@ import java.nio.*;
 
 import org.lwjgl.*;
 import org.lwjgl.system.*;
+import org.lwjgl.system.Struct;
+import org.lwjgl.system.ffm.*;
 
 import static org.lwjgl.system.MemoryUtil.*;
-import static org.lwjgl.system.MemoryStack.*;
+import static org.lwjgl.system.ffm.FFM.*;
 
 /**
  * <pre>{@code
@@ -45,7 +47,7 @@ public class STBVorbisInfo extends Struct<STBVorbisInfo> implements NativeResour
         MAX_FRAME_SIZE;
 
     static {
-        Layout layout = __struct(
+        var layout = __struct(
             __member(4),
             __member(4),
             __member(4),
@@ -65,6 +67,19 @@ public class STBVorbisInfo extends Struct<STBVorbisInfo> implements NativeResour
         MAX_FRAME_SIZE = layout.offsetof(5);
     }
 
+    /** Native layout model for by-value calls. */
+    public interface FFM {}
+
+    /** The FFM binder for this struct. */
+    public static final StructBinder<FFM> $ = ffmStruct(FFM.class, STB.LazyInit.BINDER_CONFIG)
+        .m("sample_rate", uint32_t)
+        .m("channels", int32_t)
+        .m("setup_memory_required", uint32_t)
+        .m("setup_temp_memory_required", uint32_t)
+        .m("temp_memory_required", uint32_t)
+        .m("max_frame_size", int32_t)
+        .build();
+
     protected STBVorbisInfo(long address, @Nullable ByteBuffer container) {
         super(address, container);
     }
@@ -81,26 +96,23 @@ public class STBVorbisInfo extends Struct<STBVorbisInfo> implements NativeResour
      * <p>The created instance holds a strong reference to the container object.</p>
      */
     public STBVorbisInfo(ByteBuffer container) {
-        super(memAddress(container), __checkContainer(container, SIZEOF));
+        __checkContainer(container, SIZEOF);
+        super(memAddress(container), container);
     }
 
     @Override
     public int sizeof() { return SIZEOF; }
 
     /** @return the value of the {@code sample_rate} field. */
-    @NativeType("unsigned int")
-    public int sample_rate() { return nsample_rate(address()); }
+    public @NativeType("unsigned int") int sample_rate() { return nsample_rate(address()); }
     /** @return the value of the {@code channels} field. */
     public int channels() { return nchannels(address()); }
     /** @return the value of the {@code setup_memory_required} field. */
-    @NativeType("unsigned int")
-    public int setup_memory_required() { return nsetup_memory_required(address()); }
+    public @NativeType("unsigned int") int setup_memory_required() { return nsetup_memory_required(address()); }
     /** @return the value of the {@code setup_temp_memory_required} field. */
-    @NativeType("unsigned int")
-    public int setup_temp_memory_required() { return nsetup_temp_memory_required(address()); }
+    public @NativeType("unsigned int") int setup_temp_memory_required() { return nsetup_temp_memory_required(address()); }
     /** @return the value of the {@code temp_memory_required} field. */
-    @NativeType("unsigned int")
-    public int temp_memory_required() { return ntemp_memory_required(address()); }
+    public @NativeType("unsigned int") int temp_memory_required() { return ntemp_memory_required(address()); }
     /** @return the value of the {@code max_frame_size} field. */
     public int max_frame_size() { return nmax_frame_size(address()); }
 
@@ -118,7 +130,7 @@ public class STBVorbisInfo extends Struct<STBVorbisInfo> implements NativeResour
 
     /** Returns a new {@code STBVorbisInfo} instance allocated with {@link BufferUtils}. */
     public static STBVorbisInfo create() {
-        ByteBuffer container = BufferUtils.createByteBuffer(SIZEOF);
+        var container = BufferUtils.createByteBuffer(SIZEOF);
         return new STBVorbisInfo(memAddress(container), container);
     }
 
@@ -156,7 +168,7 @@ public class STBVorbisInfo extends Struct<STBVorbisInfo> implements NativeResour
      * @param capacity the buffer capacity
      */
     public static STBVorbisInfo.Buffer create(int capacity) {
-        ByteBuffer container = __create(capacity, SIZEOF);
+        var container = __create(capacity, SIZEOF);
         return new Buffer(memAddress(container), container, -1, 0, capacity, capacity);
     }
 
@@ -215,17 +227,17 @@ public class STBVorbisInfo extends Struct<STBVorbisInfo> implements NativeResour
 
     // -----------------------------------
 
-    /** Unsafe version of {@link #sample_rate}. */
+    /** Unsafe version of {@link #sample_rate() sample_rate}. */
     public static int nsample_rate(long struct) { return memGetInt(struct + STBVorbisInfo.SAMPLE_RATE); }
-    /** Unsafe version of {@link #channels}. */
+    /** Unsafe version of {@link #channels() channels}. */
     public static int nchannels(long struct) { return memGetInt(struct + STBVorbisInfo.CHANNELS); }
-    /** Unsafe version of {@link #setup_memory_required}. */
+    /** Unsafe version of {@link #setup_memory_required() setup_memory_required}. */
     public static int nsetup_memory_required(long struct) { return memGetInt(struct + STBVorbisInfo.SETUP_MEMORY_REQUIRED); }
-    /** Unsafe version of {@link #setup_temp_memory_required}. */
+    /** Unsafe version of {@link #setup_temp_memory_required() setup_temp_memory_required}. */
     public static int nsetup_temp_memory_required(long struct) { return memGetInt(struct + STBVorbisInfo.SETUP_TEMP_MEMORY_REQUIRED); }
-    /** Unsafe version of {@link #temp_memory_required}. */
+    /** Unsafe version of {@link #temp_memory_required() temp_memory_required}. */
     public static int ntemp_memory_required(long struct) { return memGetInt(struct + STBVorbisInfo.TEMP_MEMORY_REQUIRED); }
-    /** Unsafe version of {@link #max_frame_size}. */
+    /** Unsafe version of {@link #max_frame_size() max_frame_size}. */
     public static int nmax_frame_size(long struct) { return memGetInt(struct + STBVorbisInfo.MAX_FRAME_SIZE); }
 
     // -----------------------------------
@@ -272,19 +284,15 @@ public class STBVorbisInfo extends Struct<STBVorbisInfo> implements NativeResour
         }
 
         /** @return the value of the {@code sample_rate} field. */
-        @NativeType("unsigned int")
-        public int sample_rate() { return STBVorbisInfo.nsample_rate(address()); }
+        public @NativeType("unsigned int") int sample_rate() { return STBVorbisInfo.nsample_rate(address()); }
         /** @return the value of the {@code channels} field. */
         public int channels() { return STBVorbisInfo.nchannels(address()); }
         /** @return the value of the {@code setup_memory_required} field. */
-        @NativeType("unsigned int")
-        public int setup_memory_required() { return STBVorbisInfo.nsetup_memory_required(address()); }
+        public @NativeType("unsigned int") int setup_memory_required() { return STBVorbisInfo.nsetup_memory_required(address()); }
         /** @return the value of the {@code setup_temp_memory_required} field. */
-        @NativeType("unsigned int")
-        public int setup_temp_memory_required() { return STBVorbisInfo.nsetup_temp_memory_required(address()); }
+        public @NativeType("unsigned int") int setup_temp_memory_required() { return STBVorbisInfo.nsetup_temp_memory_required(address()); }
         /** @return the value of the {@code temp_memory_required} field. */
-        @NativeType("unsigned int")
-        public int temp_memory_required() { return STBVorbisInfo.ntemp_memory_required(address()); }
+        public @NativeType("unsigned int") int temp_memory_required() { return STBVorbisInfo.ntemp_memory_required(address()); }
         /** @return the value of the {@code max_frame_size} field. */
         public int max_frame_size() { return STBVorbisInfo.nmax_frame_size(address()); }
 

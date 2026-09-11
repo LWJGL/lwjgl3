@@ -13,7 +13,6 @@ import org.lwjgl.*;
 import org.lwjgl.system.*;
 
 import static org.lwjgl.system.MemoryUtil.*;
-import static org.lwjgl.system.MemoryStack.*;
 
 /**
  * <pre><code>
@@ -41,7 +40,7 @@ public class CXIdxAttrInfo extends Struct<CXIdxAttrInfo> implements NativeResour
         CXCursor.createSafe(NULL);
         CXIdxLoc.createSafe(NULL);
 
-        Layout layout = __struct(
+        var layout = __struct(
             __member(4),
             __member(CXCursor.SIZEOF, CXCursor.ALIGNOF),
             __member(CXIdxLoc.SIZEOF, CXIdxLoc.ALIGNOF)
@@ -71,15 +70,15 @@ public class CXIdxAttrInfo extends Struct<CXIdxAttrInfo> implements NativeResour
      * <p>The created instance holds a strong reference to the container object.</p>
      */
     public CXIdxAttrInfo(ByteBuffer container) {
-        super(memAddress(container), __checkContainer(container, SIZEOF));
+        __checkContainer(container, SIZEOF);
+        super(memAddress(container), container);
     }
 
     @Override
     public int sizeof() { return SIZEOF; }
 
     /** @return the value of the {@code kind} field. */
-    @NativeType("CXIdxAttrKind")
-    public int kind() { return nkind(address()); }
+    public @NativeType("CXIdxAttrKind") int kind() { return nkind(address()); }
     /** @return a {@link CXCursor} view of the {@code cursor} field. */
     public CXCursor cursor() { return ncursor(address()); }
     /** @return a {@link CXIdxLoc} view of the {@code loc} field. */
@@ -99,7 +98,7 @@ public class CXIdxAttrInfo extends Struct<CXIdxAttrInfo> implements NativeResour
 
     /** Returns a new {@code CXIdxAttrInfo} instance allocated with {@link BufferUtils}. */
     public static CXIdxAttrInfo create() {
-        ByteBuffer container = BufferUtils.createByteBuffer(SIZEOF);
+        var container = BufferUtils.createByteBuffer(SIZEOF);
         return new CXIdxAttrInfo(memAddress(container), container);
     }
 
@@ -137,7 +136,7 @@ public class CXIdxAttrInfo extends Struct<CXIdxAttrInfo> implements NativeResour
      * @param capacity the buffer capacity
      */
     public static CXIdxAttrInfo.Buffer create(int capacity) {
-        ByteBuffer container = __create(capacity, SIZEOF);
+        var container = __create(capacity, SIZEOF);
         return new Buffer(memAddress(container), container, -1, 0, capacity, capacity);
     }
 
@@ -196,11 +195,11 @@ public class CXIdxAttrInfo extends Struct<CXIdxAttrInfo> implements NativeResour
 
     // -----------------------------------
 
-    /** Unsafe version of {@link #kind}. */
+    /** Unsafe version of {@link #kind() kind}. */
     public static int nkind(long struct) { return memGetInt(struct + CXIdxAttrInfo.KIND); }
-    /** Unsafe version of {@link #cursor}. */
+    /** Unsafe version of {@link #cursor() cursor}. */
     public static CXCursor ncursor(long struct) { return CXCursor.create(struct + CXIdxAttrInfo.CURSOR); }
-    /** Unsafe version of {@link #loc}. */
+    /** Unsafe version of {@link #loc() loc}. */
     public static CXIdxLoc nloc(long struct) { return CXIdxLoc.create(struct + CXIdxAttrInfo.LOC); }
 
     // -----------------------------------
@@ -247,8 +246,7 @@ public class CXIdxAttrInfo extends Struct<CXIdxAttrInfo> implements NativeResour
         }
 
         /** @return the value of the {@code kind} field. */
-        @NativeType("CXIdxAttrKind")
-        public int kind() { return CXIdxAttrInfo.nkind(address()); }
+        public @NativeType("CXIdxAttrKind") int kind() { return CXIdxAttrInfo.nkind(address()); }
         /** @return a {@link CXCursor} view of the {@code cursor} field. */
         public CXCursor cursor() { return CXIdxAttrInfo.ncursor(address()); }
         /** @return a {@link CXIdxLoc} view of the {@code loc} field. */

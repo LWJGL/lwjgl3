@@ -13,7 +13,6 @@ import org.lwjgl.*;
 import org.lwjgl.system.*;
 
 import static org.lwjgl.system.MemoryUtil.*;
-import static org.lwjgl.system.MemoryStack.*;
 
 /**
  * <pre>{@code
@@ -38,7 +37,7 @@ public class VkPerformanceMarkerInfoINTEL extends Struct<VkPerformanceMarkerInfo
         MARKER;
 
     static {
-        Layout layout = __struct(
+        var layout = __struct(
             __member(4),
             __member(POINTER_SIZE),
             __member(8)
@@ -68,21 +67,19 @@ public class VkPerformanceMarkerInfoINTEL extends Struct<VkPerformanceMarkerInfo
      * <p>The created instance holds a strong reference to the container object.</p>
      */
     public VkPerformanceMarkerInfoINTEL(ByteBuffer container) {
-        super(memAddress(container), __checkContainer(container, SIZEOF));
+        __checkContainer(container, SIZEOF);
+        super(memAddress(container), container);
     }
 
     @Override
     public int sizeof() { return SIZEOF; }
 
     /** @return the value of the {@code sType} field. */
-    @NativeType("VkStructureType")
-    public int sType() { return nsType(address()); }
+    public @NativeType("VkStructureType") int sType() { return nsType(address()); }
     /** @return the value of the {@code pNext} field. */
-    @NativeType("void const *")
-    public long pNext() { return npNext(address()); }
+    public @NativeType("void const *") long pNext() { return npNext(address()); }
     /** @return the value of the {@code marker} field. */
-    @NativeType("uint64_t")
-    public long marker() { return nmarker(address()); }
+    public @NativeType("uint64_t") long marker() { return nmarker(address()); }
 
     /** Sets the specified value to the {@code sType} field. */
     public VkPerformanceMarkerInfoINTEL sType(@NativeType("VkStructureType") int value) { nsType(address(), value); return this; }
@@ -102,7 +99,6 @@ public class VkPerformanceMarkerInfoINTEL extends Struct<VkPerformanceMarkerInfo
         sType(sType);
         pNext(pNext);
         marker(marker);
-
         return this;
     }
 
@@ -132,7 +128,7 @@ public class VkPerformanceMarkerInfoINTEL extends Struct<VkPerformanceMarkerInfo
 
     /** Returns a new {@code VkPerformanceMarkerInfoINTEL} instance allocated with {@link BufferUtils}. */
     public static VkPerformanceMarkerInfoINTEL create() {
-        ByteBuffer container = BufferUtils.createByteBuffer(SIZEOF);
+        var container = BufferUtils.createByteBuffer(SIZEOF);
         return new VkPerformanceMarkerInfoINTEL(memAddress(container), container);
     }
 
@@ -170,7 +166,7 @@ public class VkPerformanceMarkerInfoINTEL extends Struct<VkPerformanceMarkerInfo
      * @param capacity the buffer capacity
      */
     public static VkPerformanceMarkerInfoINTEL.Buffer create(int capacity) {
-        ByteBuffer container = __create(capacity, SIZEOF);
+        var container = __create(capacity, SIZEOF);
         return new Buffer(memAddress(container), container, -1, 0, capacity, capacity);
     }
 
@@ -229,11 +225,11 @@ public class VkPerformanceMarkerInfoINTEL extends Struct<VkPerformanceMarkerInfo
 
     // -----------------------------------
 
-    /** Unsafe version of {@link #sType}. */
+    /** Unsafe version of {@link #sType() sType}. */
     public static int nsType(long struct) { return memGetInt(struct + VkPerformanceMarkerInfoINTEL.STYPE); }
-    /** Unsafe version of {@link #pNext}. */
+    /** Unsafe version of {@link #pNext() pNext}. */
     public static long npNext(long struct) { return memGetAddress(struct + VkPerformanceMarkerInfoINTEL.PNEXT); }
-    /** Unsafe version of {@link #marker}. */
+    /** Unsafe version of {@link #marker() marker}. */
     public static long nmarker(long struct) { return memGetLong(struct + VkPerformanceMarkerInfoINTEL.MARKER); }
 
     /** Unsafe version of {@link #sType(int) sType}. */
@@ -287,14 +283,11 @@ public class VkPerformanceMarkerInfoINTEL extends Struct<VkPerformanceMarkerInfo
         }
 
         /** @return the value of the {@code sType} field. */
-        @NativeType("VkStructureType")
-        public int sType() { return VkPerformanceMarkerInfoINTEL.nsType(address()); }
+        public @NativeType("VkStructureType") int sType() { return VkPerformanceMarkerInfoINTEL.nsType(address()); }
         /** @return the value of the {@code pNext} field. */
-        @NativeType("void const *")
-        public long pNext() { return VkPerformanceMarkerInfoINTEL.npNext(address()); }
+        public @NativeType("void const *") long pNext() { return VkPerformanceMarkerInfoINTEL.npNext(address()); }
         /** @return the value of the {@code marker} field. */
-        @NativeType("uint64_t")
-        public long marker() { return VkPerformanceMarkerInfoINTEL.nmarker(address()); }
+        public @NativeType("uint64_t") long marker() { return VkPerformanceMarkerInfoINTEL.nmarker(address()); }
 
         /** Sets the specified value to the {@code sType} field. */
         public VkPerformanceMarkerInfoINTEL.Buffer sType(@NativeType("VkStructureType") int value) { VkPerformanceMarkerInfoINTEL.nsType(address(), value); return this; }

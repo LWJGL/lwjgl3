@@ -13,7 +13,6 @@ import org.lwjgl.*;
 import org.lwjgl.system.*;
 
 import static org.lwjgl.system.MemoryUtil.*;
-import static org.lwjgl.system.MemoryStack.*;
 
 /**
  * <pre><code>
@@ -52,7 +51,7 @@ public class VkVideoEncodeCapabilitiesKHR extends Struct<VkVideoEncodeCapabiliti
     static {
         VkExtent2D.createSafe(NULL);
 
-        Layout layout = __struct(
+        var layout = __struct(
             __member(4),
             __member(POINTER_SIZE),
             __member(4),
@@ -94,38 +93,31 @@ public class VkVideoEncodeCapabilitiesKHR extends Struct<VkVideoEncodeCapabiliti
      * <p>The created instance holds a strong reference to the container object.</p>
      */
     public VkVideoEncodeCapabilitiesKHR(ByteBuffer container) {
-        super(memAddress(container), __checkContainer(container, SIZEOF));
+        __checkContainer(container, SIZEOF);
+        super(memAddress(container), container);
     }
 
     @Override
     public int sizeof() { return SIZEOF; }
 
     /** @return the value of the {@code sType} field. */
-    @NativeType("VkStructureType")
-    public int sType() { return nsType(address()); }
+    public @NativeType("VkStructureType") int sType() { return nsType(address()); }
     /** @return the value of the {@code pNext} field. */
-    @NativeType("void *")
-    public long pNext() { return npNext(address()); }
+    public @NativeType("void *") long pNext() { return npNext(address()); }
     /** @return the value of the {@code flags} field. */
-    @NativeType("VkVideoEncodeCapabilityFlagsKHR")
-    public int flags() { return nflags(address()); }
+    public @NativeType("VkVideoEncodeCapabilityFlagsKHR") int flags() { return nflags(address()); }
     /** @return the value of the {@code rateControlModes} field. */
-    @NativeType("VkVideoEncodeRateControlModeFlagsKHR")
-    public int rateControlModes() { return nrateControlModes(address()); }
+    public @NativeType("VkVideoEncodeRateControlModeFlagsKHR") int rateControlModes() { return nrateControlModes(address()); }
     /** @return the value of the {@code maxRateControlLayers} field. */
-    @NativeType("uint32_t")
-    public int maxRateControlLayers() { return nmaxRateControlLayers(address()); }
+    public @NativeType("uint32_t") int maxRateControlLayers() { return nmaxRateControlLayers(address()); }
     /** @return the value of the {@code maxBitrate} field. */
-    @NativeType("uint64_t")
-    public long maxBitrate() { return nmaxBitrate(address()); }
+    public @NativeType("uint64_t") long maxBitrate() { return nmaxBitrate(address()); }
     /** @return the value of the {@code maxQualityLevels} field. */
-    @NativeType("uint32_t")
-    public int maxQualityLevels() { return nmaxQualityLevels(address()); }
+    public @NativeType("uint32_t") int maxQualityLevels() { return nmaxQualityLevels(address()); }
     /** @return a {@link VkExtent2D} view of the {@code encodeInputPictureGranularity} field. */
     public VkExtent2D encodeInputPictureGranularity() { return nencodeInputPictureGranularity(address()); }
     /** @return the value of the {@code supportedEncodeFeedbackFlags} field. */
-    @NativeType("VkVideoEncodeFeedbackFlagsKHR")
-    public int supportedEncodeFeedbackFlags() { return nsupportedEncodeFeedbackFlags(address()); }
+    public @NativeType("VkVideoEncodeFeedbackFlagsKHR") int supportedEncodeFeedbackFlags() { return nsupportedEncodeFeedbackFlags(address()); }
 
     /** Sets the specified value to the {@code sType} field. */
     public VkVideoEncodeCapabilitiesKHR sType(@NativeType("VkStructureType") int value) { nsType(address(), value); return this; }
@@ -141,7 +133,6 @@ public class VkVideoEncodeCapabilitiesKHR extends Struct<VkVideoEncodeCapabiliti
     ) {
         sType(sType);
         pNext(pNext);
-
         return this;
     }
 
@@ -171,7 +162,7 @@ public class VkVideoEncodeCapabilitiesKHR extends Struct<VkVideoEncodeCapabiliti
 
     /** Returns a new {@code VkVideoEncodeCapabilitiesKHR} instance allocated with {@link BufferUtils}. */
     public static VkVideoEncodeCapabilitiesKHR create() {
-        ByteBuffer container = BufferUtils.createByteBuffer(SIZEOF);
+        var container = BufferUtils.createByteBuffer(SIZEOF);
         return new VkVideoEncodeCapabilitiesKHR(memAddress(container), container);
     }
 
@@ -209,7 +200,7 @@ public class VkVideoEncodeCapabilitiesKHR extends Struct<VkVideoEncodeCapabiliti
      * @param capacity the buffer capacity
      */
     public static VkVideoEncodeCapabilitiesKHR.Buffer create(int capacity) {
-        ByteBuffer container = __create(capacity, SIZEOF);
+        var container = __create(capacity, SIZEOF);
         return new Buffer(memAddress(container), container, -1, 0, capacity, capacity);
     }
 
@@ -268,23 +259,23 @@ public class VkVideoEncodeCapabilitiesKHR extends Struct<VkVideoEncodeCapabiliti
 
     // -----------------------------------
 
-    /** Unsafe version of {@link #sType}. */
+    /** Unsafe version of {@link #sType() sType}. */
     public static int nsType(long struct) { return memGetInt(struct + VkVideoEncodeCapabilitiesKHR.STYPE); }
-    /** Unsafe version of {@link #pNext}. */
+    /** Unsafe version of {@link #pNext() pNext}. */
     public static long npNext(long struct) { return memGetAddress(struct + VkVideoEncodeCapabilitiesKHR.PNEXT); }
-    /** Unsafe version of {@link #flags}. */
+    /** Unsafe version of {@link #flags() flags}. */
     public static int nflags(long struct) { return memGetInt(struct + VkVideoEncodeCapabilitiesKHR.FLAGS); }
-    /** Unsafe version of {@link #rateControlModes}. */
+    /** Unsafe version of {@link #rateControlModes() rateControlModes}. */
     public static int nrateControlModes(long struct) { return memGetInt(struct + VkVideoEncodeCapabilitiesKHR.RATECONTROLMODES); }
-    /** Unsafe version of {@link #maxRateControlLayers}. */
+    /** Unsafe version of {@link #maxRateControlLayers() maxRateControlLayers}. */
     public static int nmaxRateControlLayers(long struct) { return memGetInt(struct + VkVideoEncodeCapabilitiesKHR.MAXRATECONTROLLAYERS); }
-    /** Unsafe version of {@link #maxBitrate}. */
+    /** Unsafe version of {@link #maxBitrate() maxBitrate}. */
     public static long nmaxBitrate(long struct) { return memGetLong(struct + VkVideoEncodeCapabilitiesKHR.MAXBITRATE); }
-    /** Unsafe version of {@link #maxQualityLevels}. */
+    /** Unsafe version of {@link #maxQualityLevels() maxQualityLevels}. */
     public static int nmaxQualityLevels(long struct) { return memGetInt(struct + VkVideoEncodeCapabilitiesKHR.MAXQUALITYLEVELS); }
-    /** Unsafe version of {@link #encodeInputPictureGranularity}. */
+    /** Unsafe version of {@link #encodeInputPictureGranularity() encodeInputPictureGranularity}. */
     public static VkExtent2D nencodeInputPictureGranularity(long struct) { return VkExtent2D.create(struct + VkVideoEncodeCapabilitiesKHR.ENCODEINPUTPICTUREGRANULARITY); }
-    /** Unsafe version of {@link #supportedEncodeFeedbackFlags}. */
+    /** Unsafe version of {@link #supportedEncodeFeedbackFlags() supportedEncodeFeedbackFlags}. */
     public static int nsupportedEncodeFeedbackFlags(long struct) { return memGetInt(struct + VkVideoEncodeCapabilitiesKHR.SUPPORTEDENCODEFEEDBACKFLAGS); }
 
     /** Unsafe version of {@link #sType(int) sType}. */
@@ -336,31 +327,23 @@ public class VkVideoEncodeCapabilitiesKHR extends Struct<VkVideoEncodeCapabiliti
         }
 
         /** @return the value of the {@code sType} field. */
-        @NativeType("VkStructureType")
-        public int sType() { return VkVideoEncodeCapabilitiesKHR.nsType(address()); }
+        public @NativeType("VkStructureType") int sType() { return VkVideoEncodeCapabilitiesKHR.nsType(address()); }
         /** @return the value of the {@code pNext} field. */
-        @NativeType("void *")
-        public long pNext() { return VkVideoEncodeCapabilitiesKHR.npNext(address()); }
+        public @NativeType("void *") long pNext() { return VkVideoEncodeCapabilitiesKHR.npNext(address()); }
         /** @return the value of the {@code flags} field. */
-        @NativeType("VkVideoEncodeCapabilityFlagsKHR")
-        public int flags() { return VkVideoEncodeCapabilitiesKHR.nflags(address()); }
+        public @NativeType("VkVideoEncodeCapabilityFlagsKHR") int flags() { return VkVideoEncodeCapabilitiesKHR.nflags(address()); }
         /** @return the value of the {@code rateControlModes} field. */
-        @NativeType("VkVideoEncodeRateControlModeFlagsKHR")
-        public int rateControlModes() { return VkVideoEncodeCapabilitiesKHR.nrateControlModes(address()); }
+        public @NativeType("VkVideoEncodeRateControlModeFlagsKHR") int rateControlModes() { return VkVideoEncodeCapabilitiesKHR.nrateControlModes(address()); }
         /** @return the value of the {@code maxRateControlLayers} field. */
-        @NativeType("uint32_t")
-        public int maxRateControlLayers() { return VkVideoEncodeCapabilitiesKHR.nmaxRateControlLayers(address()); }
+        public @NativeType("uint32_t") int maxRateControlLayers() { return VkVideoEncodeCapabilitiesKHR.nmaxRateControlLayers(address()); }
         /** @return the value of the {@code maxBitrate} field. */
-        @NativeType("uint64_t")
-        public long maxBitrate() { return VkVideoEncodeCapabilitiesKHR.nmaxBitrate(address()); }
+        public @NativeType("uint64_t") long maxBitrate() { return VkVideoEncodeCapabilitiesKHR.nmaxBitrate(address()); }
         /** @return the value of the {@code maxQualityLevels} field. */
-        @NativeType("uint32_t")
-        public int maxQualityLevels() { return VkVideoEncodeCapabilitiesKHR.nmaxQualityLevels(address()); }
+        public @NativeType("uint32_t") int maxQualityLevels() { return VkVideoEncodeCapabilitiesKHR.nmaxQualityLevels(address()); }
         /** @return a {@link VkExtent2D} view of the {@code encodeInputPictureGranularity} field. */
         public VkExtent2D encodeInputPictureGranularity() { return VkVideoEncodeCapabilitiesKHR.nencodeInputPictureGranularity(address()); }
         /** @return the value of the {@code supportedEncodeFeedbackFlags} field. */
-        @NativeType("VkVideoEncodeFeedbackFlagsKHR")
-        public int supportedEncodeFeedbackFlags() { return VkVideoEncodeCapabilitiesKHR.nsupportedEncodeFeedbackFlags(address()); }
+        public @NativeType("VkVideoEncodeFeedbackFlagsKHR") int supportedEncodeFeedbackFlags() { return VkVideoEncodeCapabilitiesKHR.nsupportedEncodeFeedbackFlags(address()); }
 
         /** Sets the specified value to the {@code sType} field. */
         public VkVideoEncodeCapabilitiesKHR.Buffer sType(@NativeType("VkStructureType") int value) { VkVideoEncodeCapabilitiesKHR.nsType(address(), value); return this; }

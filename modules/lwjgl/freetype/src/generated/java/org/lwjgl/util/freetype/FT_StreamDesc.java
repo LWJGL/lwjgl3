@@ -13,7 +13,6 @@ import org.lwjgl.*;
 import org.lwjgl.system.*;
 
 import static org.lwjgl.system.MemoryUtil.*;
-import static org.lwjgl.system.MemoryStack.*;
 
 /**
  * <pre>{@code
@@ -36,7 +35,7 @@ public class FT_StreamDesc extends Struct<FT_StreamDesc> implements NativeResour
         POINTER;
 
     static {
-        Layout layout = __union(
+        var layout = __union(
             __member(CLONG_SIZE),
             __member(POINTER_SIZE)
         );
@@ -64,7 +63,8 @@ public class FT_StreamDesc extends Struct<FT_StreamDesc> implements NativeResour
      * <p>The created instance holds a strong reference to the container object.</p>
      */
     public FT_StreamDesc(ByteBuffer container) {
-        super(memAddress(container), __checkContainer(container, SIZEOF));
+        __checkContainer(container, SIZEOF);
+        super(memAddress(container), container);
     }
 
     @Override
@@ -73,8 +73,7 @@ public class FT_StreamDesc extends Struct<FT_StreamDesc> implements NativeResour
     /** @return the value of the {@code value} field. */
     public long value() { return nvalue(address()); }
     /** @return the value of the {@code pointer} field. */
-    @NativeType("void *")
-    public long pointer() { return npointer(address()); }
+    public @NativeType("void *") long pointer() { return npointer(address()); }
 
     /** Sets the specified value to the {@code value} field. */
     public FT_StreamDesc value(long value) { nvalue(address(), value); return this; }
@@ -107,7 +106,7 @@ public class FT_StreamDesc extends Struct<FT_StreamDesc> implements NativeResour
 
     /** Returns a new {@code FT_StreamDesc} instance allocated with {@link BufferUtils}. */
     public static FT_StreamDesc create() {
-        ByteBuffer container = BufferUtils.createByteBuffer(SIZEOF);
+        var container = BufferUtils.createByteBuffer(SIZEOF);
         return new FT_StreamDesc(memAddress(container), container);
     }
 
@@ -145,7 +144,7 @@ public class FT_StreamDesc extends Struct<FT_StreamDesc> implements NativeResour
      * @param capacity the buffer capacity
      */
     public static FT_StreamDesc.Buffer create(int capacity) {
-        ByteBuffer container = __create(capacity, SIZEOF);
+        var container = __create(capacity, SIZEOF);
         return new Buffer(memAddress(container), container, -1, 0, capacity, capacity);
     }
 
@@ -204,9 +203,9 @@ public class FT_StreamDesc extends Struct<FT_StreamDesc> implements NativeResour
 
     // -----------------------------------
 
-    /** Unsafe version of {@link #value}. */
+    /** Unsafe version of {@link #value() value}. */
     public static long nvalue(long struct) { return memGetCLong(struct + FT_StreamDesc.VALUE); }
-    /** Unsafe version of {@link #pointer}. */
+    /** Unsafe version of {@link #pointer() pointer}. */
     public static long npointer(long struct) { return memGetAddress(struct + FT_StreamDesc.POINTER); }
 
     /** Unsafe version of {@link #value(long) value}. */
@@ -260,8 +259,7 @@ public class FT_StreamDesc extends Struct<FT_StreamDesc> implements NativeResour
         /** @return the value of the {@code value} field. */
         public long value() { return FT_StreamDesc.nvalue(address()); }
         /** @return the value of the {@code pointer} field. */
-        @NativeType("void *")
-        public long pointer() { return FT_StreamDesc.npointer(address()); }
+        public @NativeType("void *") long pointer() { return FT_StreamDesc.npointer(address()); }
 
         /** Sets the specified value to the {@code value} field. */
         public FT_StreamDesc.Buffer value(long value) { FT_StreamDesc.nvalue(address(), value); return this; }

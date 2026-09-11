@@ -13,7 +13,6 @@ import org.lwjgl.*;
 import org.lwjgl.system.*;
 
 import static org.lwjgl.system.MemoryUtil.*;
-import static org.lwjgl.system.MemoryStack.*;
 
 /**
  * <pre><code>
@@ -42,7 +41,7 @@ public class VkPipelineViewportWScalingStateCreateInfoNV extends Struct<VkPipeli
         PVIEWPORTWSCALINGS;
 
     static {
-        Layout layout = __struct(
+        var layout = __struct(
             __member(4),
             __member(POINTER_SIZE),
             __member(4),
@@ -76,27 +75,23 @@ public class VkPipelineViewportWScalingStateCreateInfoNV extends Struct<VkPipeli
      * <p>The created instance holds a strong reference to the container object.</p>
      */
     public VkPipelineViewportWScalingStateCreateInfoNV(ByteBuffer container) {
-        super(memAddress(container), __checkContainer(container, SIZEOF));
+        __checkContainer(container, SIZEOF);
+        super(memAddress(container), container);
     }
 
     @Override
     public int sizeof() { return SIZEOF; }
 
     /** @return the value of the {@code sType} field. */
-    @NativeType("VkStructureType")
-    public int sType() { return nsType(address()); }
+    public @NativeType("VkStructureType") int sType() { return nsType(address()); }
     /** @return the value of the {@code pNext} field. */
-    @NativeType("void const *")
-    public long pNext() { return npNext(address()); }
+    public @NativeType("void const *") long pNext() { return npNext(address()); }
     /** @return the value of the {@code viewportWScalingEnable} field. */
-    @NativeType("VkBool32")
-    public boolean viewportWScalingEnable() { return nviewportWScalingEnable(address()) != 0; }
+    public @NativeType("VkBool32") boolean viewportWScalingEnable() { return nviewportWScalingEnable(address()) != 0; }
     /** @return the value of the {@code viewportCount} field. */
-    @NativeType("uint32_t")
-    public int viewportCount() { return nviewportCount(address()); }
+    public @NativeType("uint32_t") int viewportCount() { return nviewportCount(address()); }
     /** @return a {@link VkViewportWScalingNV.Buffer} view of the struct array pointed to by the {@code pViewportWScalings} field. */
-    @NativeType("VkViewportWScalingNV const *")
-    public VkViewportWScalingNV.@Nullable Buffer pViewportWScalings() { return npViewportWScalings(address()); }
+    public @NativeType("VkViewportWScalingNV const *") VkViewportWScalingNV.@Nullable Buffer pViewportWScalings() { return npViewportWScalings(address()); }
 
     /** Sets the specified value to the {@code sType} field. */
     public VkPipelineViewportWScalingStateCreateInfoNV sType(@NativeType("VkStructureType") int value) { nsType(address(), value); return this; }
@@ -124,7 +119,6 @@ public class VkPipelineViewportWScalingStateCreateInfoNV extends Struct<VkPipeli
         viewportWScalingEnable(viewportWScalingEnable);
         viewportCount(viewportCount);
         pViewportWScalings(pViewportWScalings);
-
         return this;
     }
 
@@ -154,7 +148,7 @@ public class VkPipelineViewportWScalingStateCreateInfoNV extends Struct<VkPipeli
 
     /** Returns a new {@code VkPipelineViewportWScalingStateCreateInfoNV} instance allocated with {@link BufferUtils}. */
     public static VkPipelineViewportWScalingStateCreateInfoNV create() {
-        ByteBuffer container = BufferUtils.createByteBuffer(SIZEOF);
+        var container = BufferUtils.createByteBuffer(SIZEOF);
         return new VkPipelineViewportWScalingStateCreateInfoNV(memAddress(container), container);
     }
 
@@ -192,7 +186,7 @@ public class VkPipelineViewportWScalingStateCreateInfoNV extends Struct<VkPipeli
      * @param capacity the buffer capacity
      */
     public static VkPipelineViewportWScalingStateCreateInfoNV.Buffer create(int capacity) {
-        ByteBuffer container = __create(capacity, SIZEOF);
+        var container = __create(capacity, SIZEOF);
         return new Buffer(memAddress(container), container, -1, 0, capacity, capacity);
     }
 
@@ -251,15 +245,15 @@ public class VkPipelineViewportWScalingStateCreateInfoNV extends Struct<VkPipeli
 
     // -----------------------------------
 
-    /** Unsafe version of {@link #sType}. */
+    /** Unsafe version of {@link #sType() sType}. */
     public static int nsType(long struct) { return memGetInt(struct + VkPipelineViewportWScalingStateCreateInfoNV.STYPE); }
-    /** Unsafe version of {@link #pNext}. */
+    /** Unsafe version of {@link #pNext() pNext}. */
     public static long npNext(long struct) { return memGetAddress(struct + VkPipelineViewportWScalingStateCreateInfoNV.PNEXT); }
-    /** Unsafe version of {@link #viewportWScalingEnable}. */
+    /** Unsafe version of {@link #viewportWScalingEnable() viewportWScalingEnable}. */
     public static int nviewportWScalingEnable(long struct) { return memGetInt(struct + VkPipelineViewportWScalingStateCreateInfoNV.VIEWPORTWSCALINGENABLE); }
-    /** Unsafe version of {@link #viewportCount}. */
+    /** Unsafe version of {@link #viewportCount() viewportCount}. */
     public static int nviewportCount(long struct) { return memGetInt(struct + VkPipelineViewportWScalingStateCreateInfoNV.VIEWPORTCOUNT); }
-    /** Unsafe version of {@link #pViewportWScalings}. */
+    /** Unsafe version of {@link #pViewportWScalings() pViewportWScalings}. */
     public static VkViewportWScalingNV.@Nullable Buffer npViewportWScalings(long struct) { return VkViewportWScalingNV.createSafe(memGetAddress(struct + VkPipelineViewportWScalingStateCreateInfoNV.PVIEWPORTWSCALINGS), nviewportCount(struct)); }
 
     /** Unsafe version of {@link #sType(int) sType}. */
@@ -271,7 +265,12 @@ public class VkPipelineViewportWScalingStateCreateInfoNV extends Struct<VkPipeli
     /** Sets the specified value to the {@code viewportCount} field of the specified {@code struct}. */
     public static void nviewportCount(long struct, int value) { memPutInt(struct + VkPipelineViewportWScalingStateCreateInfoNV.VIEWPORTCOUNT, value); }
     /** Unsafe version of {@link #pViewportWScalings(VkViewportWScalingNV.Buffer) pViewportWScalings}. */
-    public static void npViewportWScalings(long struct, VkViewportWScalingNV.@Nullable Buffer value) { memPutAddress(struct + VkPipelineViewportWScalingStateCreateInfoNV.PVIEWPORTWSCALINGS, memAddressSafe(value)); if (value != null) { nviewportCount(struct, value.remaining()); } }
+    public static void npViewportWScalings(long struct, VkViewportWScalingNV.@Nullable Buffer value) {
+        memPutAddress(struct + VkPipelineViewportWScalingStateCreateInfoNV.PVIEWPORTWSCALINGS, memAddressSafe(value));
+        if (value != null) {
+            nviewportCount(struct, value.remaining());
+        }
+    }
 
     // -----------------------------------
 
@@ -317,20 +316,15 @@ public class VkPipelineViewportWScalingStateCreateInfoNV extends Struct<VkPipeli
         }
 
         /** @return the value of the {@code sType} field. */
-        @NativeType("VkStructureType")
-        public int sType() { return VkPipelineViewportWScalingStateCreateInfoNV.nsType(address()); }
+        public @NativeType("VkStructureType") int sType() { return VkPipelineViewportWScalingStateCreateInfoNV.nsType(address()); }
         /** @return the value of the {@code pNext} field. */
-        @NativeType("void const *")
-        public long pNext() { return VkPipelineViewportWScalingStateCreateInfoNV.npNext(address()); }
+        public @NativeType("void const *") long pNext() { return VkPipelineViewportWScalingStateCreateInfoNV.npNext(address()); }
         /** @return the value of the {@code viewportWScalingEnable} field. */
-        @NativeType("VkBool32")
-        public boolean viewportWScalingEnable() { return VkPipelineViewportWScalingStateCreateInfoNV.nviewportWScalingEnable(address()) != 0; }
+        public @NativeType("VkBool32") boolean viewportWScalingEnable() { return VkPipelineViewportWScalingStateCreateInfoNV.nviewportWScalingEnable(address()) != 0; }
         /** @return the value of the {@code viewportCount} field. */
-        @NativeType("uint32_t")
-        public int viewportCount() { return VkPipelineViewportWScalingStateCreateInfoNV.nviewportCount(address()); }
+        public @NativeType("uint32_t") int viewportCount() { return VkPipelineViewportWScalingStateCreateInfoNV.nviewportCount(address()); }
         /** @return a {@link VkViewportWScalingNV.Buffer} view of the struct array pointed to by the {@code pViewportWScalings} field. */
-        @NativeType("VkViewportWScalingNV const *")
-        public VkViewportWScalingNV.@Nullable Buffer pViewportWScalings() { return VkPipelineViewportWScalingStateCreateInfoNV.npViewportWScalings(address()); }
+        public @NativeType("VkViewportWScalingNV const *") VkViewportWScalingNV.@Nullable Buffer pViewportWScalings() { return VkPipelineViewportWScalingStateCreateInfoNV.npViewportWScalings(address()); }
 
         /** Sets the specified value to the {@code sType} field. */
         public VkPipelineViewportWScalingStateCreateInfoNV.Buffer sType(@NativeType("VkStructureType") int value) { VkPipelineViewportWScalingStateCreateInfoNV.nsType(address(), value); return this; }

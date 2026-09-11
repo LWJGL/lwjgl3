@@ -14,7 +14,6 @@ import org.lwjgl.system.*;
 
 import static org.lwjgl.system.Checks.*;
 import static org.lwjgl.system.MemoryUtil.*;
-import static org.lwjgl.system.MemoryStack.*;
 
 /**
  * <pre><code>
@@ -65,7 +64,7 @@ public class VkGpaSampleBeginInfoAMD extends Struct<VkGpaSampleBeginInfoAMD> imp
         TIMINGPOSTSAMPLE;
 
     static {
-        Layout layout = __struct(
+        var layout = __struct(
             __member(4),
             __member(POINTER_SIZE),
             __member(4),
@@ -121,60 +120,45 @@ public class VkGpaSampleBeginInfoAMD extends Struct<VkGpaSampleBeginInfoAMD> imp
      * <p>The created instance holds a strong reference to the container object.</p>
      */
     public VkGpaSampleBeginInfoAMD(ByteBuffer container) {
-        super(memAddress(container), __checkContainer(container, SIZEOF));
+        __checkContainer(container, SIZEOF);
+        super(memAddress(container), container);
     }
 
     @Override
     public int sizeof() { return SIZEOF; }
 
     /** @return the value of the {@code sType} field. */
-    @NativeType("VkStructureType")
-    public int sType() { return nsType(address()); }
+    public @NativeType("VkStructureType") int sType() { return nsType(address()); }
     /** @return the value of the {@code pNext} field. */
-    @NativeType("void const *")
-    public long pNext() { return npNext(address()); }
+    public @NativeType("void const *") long pNext() { return npNext(address()); }
     /** @return the value of the {@code sampleType} field. */
-    @NativeType("VkGpaSampleTypeAMD")
-    public int sampleType() { return nsampleType(address()); }
+    public @NativeType("VkGpaSampleTypeAMD") int sampleType() { return nsampleType(address()); }
     /** @return the value of the {@code sampleInternalOperations} field. */
-    @NativeType("VkBool32")
-    public boolean sampleInternalOperations() { return nsampleInternalOperations(address()) != 0; }
+    public @NativeType("VkBool32") boolean sampleInternalOperations() { return nsampleInternalOperations(address()) != 0; }
     /** @return the value of the {@code cacheFlushOnCounterCollection} field. */
-    @NativeType("VkBool32")
-    public boolean cacheFlushOnCounterCollection() { return ncacheFlushOnCounterCollection(address()) != 0; }
+    public @NativeType("VkBool32") boolean cacheFlushOnCounterCollection() { return ncacheFlushOnCounterCollection(address()) != 0; }
     /** @return the value of the {@code sqShaderMaskEnable} field. */
-    @NativeType("VkBool32")
-    public boolean sqShaderMaskEnable() { return nsqShaderMaskEnable(address()) != 0; }
+    public @NativeType("VkBool32") boolean sqShaderMaskEnable() { return nsqShaderMaskEnable(address()) != 0; }
     /** @return the value of the {@code sqShaderMask} field. */
-    @NativeType("VkGpaSqShaderStageFlagsAMD")
-    public int sqShaderMask() { return nsqShaderMask(address()); }
+    public @NativeType("VkGpaSqShaderStageFlagsAMD") int sqShaderMask() { return nsqShaderMask(address()); }
     /** @return the value of the {@code perfCounterCount} field. */
-    @NativeType("uint32_t")
-    public int perfCounterCount() { return nperfCounterCount(address()); }
+    public @NativeType("uint32_t") int perfCounterCount() { return nperfCounterCount(address()); }
     /** @return a {@link VkGpaPerfCounterAMD.Buffer} view of the struct array pointed to by the {@code pPerfCounters} field. */
-    @NativeType("VkGpaPerfCounterAMD const *")
-    public VkGpaPerfCounterAMD.Buffer pPerfCounters() { return npPerfCounters(address()); }
+    public @NativeType("VkGpaPerfCounterAMD const *") VkGpaPerfCounterAMD.Buffer pPerfCounters() { return npPerfCounters(address()); }
     /** @return the value of the {@code streamingPerfTraceSampleInterval} field. */
-    @NativeType("uint32_t")
-    public int streamingPerfTraceSampleInterval() { return nstreamingPerfTraceSampleInterval(address()); }
+    public @NativeType("uint32_t") int streamingPerfTraceSampleInterval() { return nstreamingPerfTraceSampleInterval(address()); }
     /** @return the value of the {@code perfCounterDeviceMemoryLimit} field. */
-    @NativeType("VkDeviceSize")
-    public long perfCounterDeviceMemoryLimit() { return nperfCounterDeviceMemoryLimit(address()); }
+    public @NativeType("VkDeviceSize") long perfCounterDeviceMemoryLimit() { return nperfCounterDeviceMemoryLimit(address()); }
     /** @return the value of the {@code sqThreadTraceEnable} field. */
-    @NativeType("VkBool32")
-    public boolean sqThreadTraceEnable() { return nsqThreadTraceEnable(address()) != 0; }
+    public @NativeType("VkBool32") boolean sqThreadTraceEnable() { return nsqThreadTraceEnable(address()) != 0; }
     /** @return the value of the {@code sqThreadTraceSuppressInstructionTokens} field. */
-    @NativeType("VkBool32")
-    public boolean sqThreadTraceSuppressInstructionTokens() { return nsqThreadTraceSuppressInstructionTokens(address()) != 0; }
+    public @NativeType("VkBool32") boolean sqThreadTraceSuppressInstructionTokens() { return nsqThreadTraceSuppressInstructionTokens(address()) != 0; }
     /** @return the value of the {@code sqThreadTraceDeviceMemoryLimit} field. */
-    @NativeType("VkDeviceSize")
-    public long sqThreadTraceDeviceMemoryLimit() { return nsqThreadTraceDeviceMemoryLimit(address()); }
+    public @NativeType("VkDeviceSize") long sqThreadTraceDeviceMemoryLimit() { return nsqThreadTraceDeviceMemoryLimit(address()); }
     /** @return the value of the {@code timingPreSample} field. */
-    @NativeType("VkPipelineStageFlags")
-    public int timingPreSample() { return ntimingPreSample(address()); }
+    public @NativeType("VkPipelineStageFlags") int timingPreSample() { return ntimingPreSample(address()); }
     /** @return the value of the {@code timingPostSample} field. */
-    @NativeType("VkPipelineStageFlags")
-    public int timingPostSample() { return ntimingPostSample(address()); }
+    public @NativeType("VkPipelineStageFlags") int timingPostSample() { return ntimingPostSample(address()); }
 
     /** Sets the specified value to the {@code sType} field. */
     public VkGpaSampleBeginInfoAMD sType(@NativeType("VkStructureType") int value) { nsType(address(), value); return this; }
@@ -242,7 +226,6 @@ public class VkGpaSampleBeginInfoAMD extends Struct<VkGpaSampleBeginInfoAMD> imp
         sqThreadTraceDeviceMemoryLimit(sqThreadTraceDeviceMemoryLimit);
         timingPreSample(timingPreSample);
         timingPostSample(timingPostSample);
-
         return this;
     }
 
@@ -272,7 +255,7 @@ public class VkGpaSampleBeginInfoAMD extends Struct<VkGpaSampleBeginInfoAMD> imp
 
     /** Returns a new {@code VkGpaSampleBeginInfoAMD} instance allocated with {@link BufferUtils}. */
     public static VkGpaSampleBeginInfoAMD create() {
-        ByteBuffer container = BufferUtils.createByteBuffer(SIZEOF);
+        var container = BufferUtils.createByteBuffer(SIZEOF);
         return new VkGpaSampleBeginInfoAMD(memAddress(container), container);
     }
 
@@ -310,7 +293,7 @@ public class VkGpaSampleBeginInfoAMD extends Struct<VkGpaSampleBeginInfoAMD> imp
      * @param capacity the buffer capacity
      */
     public static VkGpaSampleBeginInfoAMD.Buffer create(int capacity) {
-        ByteBuffer container = __create(capacity, SIZEOF);
+        var container = __create(capacity, SIZEOF);
         return new Buffer(memAddress(container), container, -1, 0, capacity, capacity);
     }
 
@@ -369,37 +352,37 @@ public class VkGpaSampleBeginInfoAMD extends Struct<VkGpaSampleBeginInfoAMD> imp
 
     // -----------------------------------
 
-    /** Unsafe version of {@link #sType}. */
+    /** Unsafe version of {@link #sType() sType}. */
     public static int nsType(long struct) { return memGetInt(struct + VkGpaSampleBeginInfoAMD.STYPE); }
-    /** Unsafe version of {@link #pNext}. */
+    /** Unsafe version of {@link #pNext() pNext}. */
     public static long npNext(long struct) { return memGetAddress(struct + VkGpaSampleBeginInfoAMD.PNEXT); }
-    /** Unsafe version of {@link #sampleType}. */
+    /** Unsafe version of {@link #sampleType() sampleType}. */
     public static int nsampleType(long struct) { return memGetInt(struct + VkGpaSampleBeginInfoAMD.SAMPLETYPE); }
-    /** Unsafe version of {@link #sampleInternalOperations}. */
+    /** Unsafe version of {@link #sampleInternalOperations() sampleInternalOperations}. */
     public static int nsampleInternalOperations(long struct) { return memGetInt(struct + VkGpaSampleBeginInfoAMD.SAMPLEINTERNALOPERATIONS); }
-    /** Unsafe version of {@link #cacheFlushOnCounterCollection}. */
+    /** Unsafe version of {@link #cacheFlushOnCounterCollection() cacheFlushOnCounterCollection}. */
     public static int ncacheFlushOnCounterCollection(long struct) { return memGetInt(struct + VkGpaSampleBeginInfoAMD.CACHEFLUSHONCOUNTERCOLLECTION); }
-    /** Unsafe version of {@link #sqShaderMaskEnable}. */
+    /** Unsafe version of {@link #sqShaderMaskEnable() sqShaderMaskEnable}. */
     public static int nsqShaderMaskEnable(long struct) { return memGetInt(struct + VkGpaSampleBeginInfoAMD.SQSHADERMASKENABLE); }
-    /** Unsafe version of {@link #sqShaderMask}. */
+    /** Unsafe version of {@link #sqShaderMask() sqShaderMask}. */
     public static int nsqShaderMask(long struct) { return memGetInt(struct + VkGpaSampleBeginInfoAMD.SQSHADERMASK); }
-    /** Unsafe version of {@link #perfCounterCount}. */
+    /** Unsafe version of {@link #perfCounterCount() perfCounterCount}. */
     public static int nperfCounterCount(long struct) { return memGetInt(struct + VkGpaSampleBeginInfoAMD.PERFCOUNTERCOUNT); }
-    /** Unsafe version of {@link #pPerfCounters}. */
+    /** Unsafe version of {@link #pPerfCounters() pPerfCounters}. */
     public static VkGpaPerfCounterAMD.Buffer npPerfCounters(long struct) { return VkGpaPerfCounterAMD.create(memGetAddress(struct + VkGpaSampleBeginInfoAMD.PPERFCOUNTERS), nperfCounterCount(struct)); }
-    /** Unsafe version of {@link #streamingPerfTraceSampleInterval}. */
+    /** Unsafe version of {@link #streamingPerfTraceSampleInterval() streamingPerfTraceSampleInterval}. */
     public static int nstreamingPerfTraceSampleInterval(long struct) { return memGetInt(struct + VkGpaSampleBeginInfoAMD.STREAMINGPERFTRACESAMPLEINTERVAL); }
-    /** Unsafe version of {@link #perfCounterDeviceMemoryLimit}. */
+    /** Unsafe version of {@link #perfCounterDeviceMemoryLimit() perfCounterDeviceMemoryLimit}. */
     public static long nperfCounterDeviceMemoryLimit(long struct) { return memGetLong(struct + VkGpaSampleBeginInfoAMD.PERFCOUNTERDEVICEMEMORYLIMIT); }
-    /** Unsafe version of {@link #sqThreadTraceEnable}. */
+    /** Unsafe version of {@link #sqThreadTraceEnable() sqThreadTraceEnable}. */
     public static int nsqThreadTraceEnable(long struct) { return memGetInt(struct + VkGpaSampleBeginInfoAMD.SQTHREADTRACEENABLE); }
-    /** Unsafe version of {@link #sqThreadTraceSuppressInstructionTokens}. */
+    /** Unsafe version of {@link #sqThreadTraceSuppressInstructionTokens() sqThreadTraceSuppressInstructionTokens}. */
     public static int nsqThreadTraceSuppressInstructionTokens(long struct) { return memGetInt(struct + VkGpaSampleBeginInfoAMD.SQTHREADTRACESUPPRESSINSTRUCTIONTOKENS); }
-    /** Unsafe version of {@link #sqThreadTraceDeviceMemoryLimit}. */
+    /** Unsafe version of {@link #sqThreadTraceDeviceMemoryLimit() sqThreadTraceDeviceMemoryLimit}. */
     public static long nsqThreadTraceDeviceMemoryLimit(long struct) { return memGetLong(struct + VkGpaSampleBeginInfoAMD.SQTHREADTRACEDEVICEMEMORYLIMIT); }
-    /** Unsafe version of {@link #timingPreSample}. */
+    /** Unsafe version of {@link #timingPreSample() timingPreSample}. */
     public static int ntimingPreSample(long struct) { return memGetInt(struct + VkGpaSampleBeginInfoAMD.TIMINGPRESAMPLE); }
-    /** Unsafe version of {@link #timingPostSample}. */
+    /** Unsafe version of {@link #timingPostSample() timingPostSample}. */
     public static int ntimingPostSample(long struct) { return memGetInt(struct + VkGpaSampleBeginInfoAMD.TIMINGPOSTSAMPLE); }
 
     /** Unsafe version of {@link #sType(int) sType}. */
@@ -419,7 +402,10 @@ public class VkGpaSampleBeginInfoAMD extends Struct<VkGpaSampleBeginInfoAMD> imp
     /** Sets the specified value to the {@code perfCounterCount} field of the specified {@code struct}. */
     public static void nperfCounterCount(long struct, int value) { memPutInt(struct + VkGpaSampleBeginInfoAMD.PERFCOUNTERCOUNT, value); }
     /** Unsafe version of {@link #pPerfCounters(VkGpaPerfCounterAMD.Buffer) pPerfCounters}. */
-    public static void npPerfCounters(long struct, VkGpaPerfCounterAMD.Buffer value) { memPutAddress(struct + VkGpaSampleBeginInfoAMD.PPERFCOUNTERS, value.address()); nperfCounterCount(struct, value.remaining()); }
+    public static void npPerfCounters(long struct, VkGpaPerfCounterAMD.Buffer value) {
+        memPutAddress(struct + VkGpaSampleBeginInfoAMD.PPERFCOUNTERS, value.address());
+        nperfCounterCount(struct, value.remaining());
+    }
     /** Unsafe version of {@link #streamingPerfTraceSampleInterval(int) streamingPerfTraceSampleInterval}. */
     public static void nstreamingPerfTraceSampleInterval(long struct, int value) { memPutInt(struct + VkGpaSampleBeginInfoAMD.STREAMINGPERFTRACESAMPLEINTERVAL, value); }
     /** Unsafe version of {@link #perfCounterDeviceMemoryLimit(long) perfCounterDeviceMemoryLimit}. */
@@ -488,53 +474,37 @@ public class VkGpaSampleBeginInfoAMD extends Struct<VkGpaSampleBeginInfoAMD> imp
         }
 
         /** @return the value of the {@code sType} field. */
-        @NativeType("VkStructureType")
-        public int sType() { return VkGpaSampleBeginInfoAMD.nsType(address()); }
+        public @NativeType("VkStructureType") int sType() { return VkGpaSampleBeginInfoAMD.nsType(address()); }
         /** @return the value of the {@code pNext} field. */
-        @NativeType("void const *")
-        public long pNext() { return VkGpaSampleBeginInfoAMD.npNext(address()); }
+        public @NativeType("void const *") long pNext() { return VkGpaSampleBeginInfoAMD.npNext(address()); }
         /** @return the value of the {@code sampleType} field. */
-        @NativeType("VkGpaSampleTypeAMD")
-        public int sampleType() { return VkGpaSampleBeginInfoAMD.nsampleType(address()); }
+        public @NativeType("VkGpaSampleTypeAMD") int sampleType() { return VkGpaSampleBeginInfoAMD.nsampleType(address()); }
         /** @return the value of the {@code sampleInternalOperations} field. */
-        @NativeType("VkBool32")
-        public boolean sampleInternalOperations() { return VkGpaSampleBeginInfoAMD.nsampleInternalOperations(address()) != 0; }
+        public @NativeType("VkBool32") boolean sampleInternalOperations() { return VkGpaSampleBeginInfoAMD.nsampleInternalOperations(address()) != 0; }
         /** @return the value of the {@code cacheFlushOnCounterCollection} field. */
-        @NativeType("VkBool32")
-        public boolean cacheFlushOnCounterCollection() { return VkGpaSampleBeginInfoAMD.ncacheFlushOnCounterCollection(address()) != 0; }
+        public @NativeType("VkBool32") boolean cacheFlushOnCounterCollection() { return VkGpaSampleBeginInfoAMD.ncacheFlushOnCounterCollection(address()) != 0; }
         /** @return the value of the {@code sqShaderMaskEnable} field. */
-        @NativeType("VkBool32")
-        public boolean sqShaderMaskEnable() { return VkGpaSampleBeginInfoAMD.nsqShaderMaskEnable(address()) != 0; }
+        public @NativeType("VkBool32") boolean sqShaderMaskEnable() { return VkGpaSampleBeginInfoAMD.nsqShaderMaskEnable(address()) != 0; }
         /** @return the value of the {@code sqShaderMask} field. */
-        @NativeType("VkGpaSqShaderStageFlagsAMD")
-        public int sqShaderMask() { return VkGpaSampleBeginInfoAMD.nsqShaderMask(address()); }
+        public @NativeType("VkGpaSqShaderStageFlagsAMD") int sqShaderMask() { return VkGpaSampleBeginInfoAMD.nsqShaderMask(address()); }
         /** @return the value of the {@code perfCounterCount} field. */
-        @NativeType("uint32_t")
-        public int perfCounterCount() { return VkGpaSampleBeginInfoAMD.nperfCounterCount(address()); }
+        public @NativeType("uint32_t") int perfCounterCount() { return VkGpaSampleBeginInfoAMD.nperfCounterCount(address()); }
         /** @return a {@link VkGpaPerfCounterAMD.Buffer} view of the struct array pointed to by the {@code pPerfCounters} field. */
-        @NativeType("VkGpaPerfCounterAMD const *")
-        public VkGpaPerfCounterAMD.Buffer pPerfCounters() { return VkGpaSampleBeginInfoAMD.npPerfCounters(address()); }
+        public @NativeType("VkGpaPerfCounterAMD const *") VkGpaPerfCounterAMD.Buffer pPerfCounters() { return VkGpaSampleBeginInfoAMD.npPerfCounters(address()); }
         /** @return the value of the {@code streamingPerfTraceSampleInterval} field. */
-        @NativeType("uint32_t")
-        public int streamingPerfTraceSampleInterval() { return VkGpaSampleBeginInfoAMD.nstreamingPerfTraceSampleInterval(address()); }
+        public @NativeType("uint32_t") int streamingPerfTraceSampleInterval() { return VkGpaSampleBeginInfoAMD.nstreamingPerfTraceSampleInterval(address()); }
         /** @return the value of the {@code perfCounterDeviceMemoryLimit} field. */
-        @NativeType("VkDeviceSize")
-        public long perfCounterDeviceMemoryLimit() { return VkGpaSampleBeginInfoAMD.nperfCounterDeviceMemoryLimit(address()); }
+        public @NativeType("VkDeviceSize") long perfCounterDeviceMemoryLimit() { return VkGpaSampleBeginInfoAMD.nperfCounterDeviceMemoryLimit(address()); }
         /** @return the value of the {@code sqThreadTraceEnable} field. */
-        @NativeType("VkBool32")
-        public boolean sqThreadTraceEnable() { return VkGpaSampleBeginInfoAMD.nsqThreadTraceEnable(address()) != 0; }
+        public @NativeType("VkBool32") boolean sqThreadTraceEnable() { return VkGpaSampleBeginInfoAMD.nsqThreadTraceEnable(address()) != 0; }
         /** @return the value of the {@code sqThreadTraceSuppressInstructionTokens} field. */
-        @NativeType("VkBool32")
-        public boolean sqThreadTraceSuppressInstructionTokens() { return VkGpaSampleBeginInfoAMD.nsqThreadTraceSuppressInstructionTokens(address()) != 0; }
+        public @NativeType("VkBool32") boolean sqThreadTraceSuppressInstructionTokens() { return VkGpaSampleBeginInfoAMD.nsqThreadTraceSuppressInstructionTokens(address()) != 0; }
         /** @return the value of the {@code sqThreadTraceDeviceMemoryLimit} field. */
-        @NativeType("VkDeviceSize")
-        public long sqThreadTraceDeviceMemoryLimit() { return VkGpaSampleBeginInfoAMD.nsqThreadTraceDeviceMemoryLimit(address()); }
+        public @NativeType("VkDeviceSize") long sqThreadTraceDeviceMemoryLimit() { return VkGpaSampleBeginInfoAMD.nsqThreadTraceDeviceMemoryLimit(address()); }
         /** @return the value of the {@code timingPreSample} field. */
-        @NativeType("VkPipelineStageFlags")
-        public int timingPreSample() { return VkGpaSampleBeginInfoAMD.ntimingPreSample(address()); }
+        public @NativeType("VkPipelineStageFlags") int timingPreSample() { return VkGpaSampleBeginInfoAMD.ntimingPreSample(address()); }
         /** @return the value of the {@code timingPostSample} field. */
-        @NativeType("VkPipelineStageFlags")
-        public int timingPostSample() { return VkGpaSampleBeginInfoAMD.ntimingPostSample(address()); }
+        public @NativeType("VkPipelineStageFlags") int timingPostSample() { return VkGpaSampleBeginInfoAMD.ntimingPostSample(address()); }
 
         /** Sets the specified value to the {@code sType} field. */
         public VkGpaSampleBeginInfoAMD.Buffer sType(@NativeType("VkStructureType") int value) { VkGpaSampleBeginInfoAMD.nsType(address(), value); return this; }

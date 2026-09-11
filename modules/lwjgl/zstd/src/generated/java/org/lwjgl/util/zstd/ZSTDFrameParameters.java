@@ -11,9 +11,11 @@ import java.nio.*;
 
 import org.lwjgl.*;
 import org.lwjgl.system.*;
+import org.lwjgl.system.Struct;
+import org.lwjgl.system.ffm.*;
 
 import static org.lwjgl.system.MemoryUtil.*;
-import static org.lwjgl.system.MemoryStack.*;
+import static org.lwjgl.system.ffm.FFM.*;
 
 /**
  * <pre>{@code
@@ -39,7 +41,7 @@ public class ZSTDFrameParameters extends Struct<ZSTDFrameParameters> implements 
         NODICTIDFLAG;
 
     static {
-        Layout layout = __struct(
+        var layout = __struct(
             __member(4),
             __member(4),
             __member(4)
@@ -52,6 +54,16 @@ public class ZSTDFrameParameters extends Struct<ZSTDFrameParameters> implements 
         CHECKSUMFLAG = layout.offsetof(1);
         NODICTIDFLAG = layout.offsetof(2);
     }
+
+    /** Native layout model for by-value calls. */
+    public interface FFM {}
+
+    /** The FFM binder for this struct. */
+    public static final StructBinder<FFM> $ = ffmStruct(FFM.class, Zstd.LazyInit.BINDER_CONFIG)
+        .m("contentSizeFlag", int32_t)
+        .m("checksumFlag", int32_t)
+        .m("noDictIDFlag", int32_t)
+        .build();
 
     protected ZSTDFrameParameters(long address, @Nullable ByteBuffer container) {
         super(address, container);
@@ -69,7 +81,8 @@ public class ZSTDFrameParameters extends Struct<ZSTDFrameParameters> implements 
      * <p>The created instance holds a strong reference to the container object.</p>
      */
     public ZSTDFrameParameters(ByteBuffer container) {
-        super(memAddress(container), __checkContainer(container, SIZEOF));
+        __checkContainer(container, SIZEOF);
+        super(memAddress(container), container);
     }
 
     @Override
@@ -98,7 +111,6 @@ public class ZSTDFrameParameters extends Struct<ZSTDFrameParameters> implements 
         contentSizeFlag(contentSizeFlag);
         checksumFlag(checksumFlag);
         noDictIDFlag(noDictIDFlag);
-
         return this;
     }
 
@@ -128,7 +140,7 @@ public class ZSTDFrameParameters extends Struct<ZSTDFrameParameters> implements 
 
     /** Returns a new {@code ZSTDFrameParameters} instance allocated with {@link BufferUtils}. */
     public static ZSTDFrameParameters create() {
-        ByteBuffer container = BufferUtils.createByteBuffer(SIZEOF);
+        var container = BufferUtils.createByteBuffer(SIZEOF);
         return new ZSTDFrameParameters(memAddress(container), container);
     }
 
@@ -166,7 +178,7 @@ public class ZSTDFrameParameters extends Struct<ZSTDFrameParameters> implements 
      * @param capacity the buffer capacity
      */
     public static ZSTDFrameParameters.Buffer create(int capacity) {
-        ByteBuffer container = __create(capacity, SIZEOF);
+        var container = __create(capacity, SIZEOF);
         return new Buffer(memAddress(container), container, -1, 0, capacity, capacity);
     }
 
@@ -225,11 +237,11 @@ public class ZSTDFrameParameters extends Struct<ZSTDFrameParameters> implements 
 
     // -----------------------------------
 
-    /** Unsafe version of {@link #contentSizeFlag}. */
+    /** Unsafe version of {@link #contentSizeFlag() contentSizeFlag}. */
     public static int ncontentSizeFlag(long struct) { return memGetInt(struct + ZSTDFrameParameters.CONTENTSIZEFLAG); }
-    /** Unsafe version of {@link #checksumFlag}. */
+    /** Unsafe version of {@link #checksumFlag() checksumFlag}. */
     public static int nchecksumFlag(long struct) { return memGetInt(struct + ZSTDFrameParameters.CHECKSUMFLAG); }
-    /** Unsafe version of {@link #noDictIDFlag}. */
+    /** Unsafe version of {@link #noDictIDFlag() noDictIDFlag}. */
     public static int nnoDictIDFlag(long struct) { return memGetInt(struct + ZSTDFrameParameters.NODICTIDFLAG); }
 
     /** Unsafe version of {@link #contentSizeFlag(int) contentSizeFlag}. */

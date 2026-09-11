@@ -13,7 +13,6 @@ import org.lwjgl.*;
 import org.lwjgl.system.*;
 
 import static org.lwjgl.system.MemoryUtil.*;
-import static org.lwjgl.system.MemoryStack.*;
 
 /**
  * <pre><code>
@@ -59,7 +58,7 @@ public class XrTrackablePlaneANDROID extends Struct<XrTrackablePlaneANDROID> imp
         XrPosef.createSafe(NULL);
         XrExtent2Df.createSafe(NULL);
 
-        Layout layout = __struct(
+        var layout = __struct(
             __member(4),
             __member(POINTER_SIZE),
             __member(4),
@@ -107,46 +106,37 @@ public class XrTrackablePlaneANDROID extends Struct<XrTrackablePlaneANDROID> imp
      * <p>The created instance holds a strong reference to the container object.</p>
      */
     public XrTrackablePlaneANDROID(ByteBuffer container) {
-        super(memAddress(container), __checkContainer(container, SIZEOF));
+        __checkContainer(container, SIZEOF);
+        super(memAddress(container), container);
     }
 
     @Override
     public int sizeof() { return SIZEOF; }
 
     /** @return the value of the {@code type} field. */
-    @NativeType("XrStructureType")
-    public int type() { return ntype(address()); }
+    public @NativeType("XrStructureType") int type() { return ntype(address()); }
     /** @return the value of the {@code next} field. */
-    @NativeType("void *")
-    public long next() { return nnext(address()); }
+    public @NativeType("void *") long next() { return nnext(address()); }
     /** @return the value of the {@code trackingState} field. */
-    @NativeType("XrTrackingStateANDROID")
-    public int trackingState() { return ntrackingState(address()); }
+    public @NativeType("XrTrackingStateANDROID") int trackingState() { return ntrackingState(address()); }
     /** @return a {@link XrPosef} view of the {@code centerPose} field. */
     public XrPosef centerPose() { return ncenterPose(address()); }
     /** @return a {@link XrExtent2Df} view of the {@code extents} field. */
     public XrExtent2Df extents() { return nextents(address()); }
     /** @return the value of the {@code planeType} field. */
-    @NativeType("XrPlaneTypeANDROID")
-    public int planeType() { return nplaneType(address()); }
+    public @NativeType("XrPlaneTypeANDROID") int planeType() { return nplaneType(address()); }
     /** @return the value of the {@code planeLabel} field. */
-    @NativeType("XrPlaneLabelANDROID")
-    public int planeLabel() { return nplaneLabel(address()); }
+    public @NativeType("XrPlaneLabelANDROID") int planeLabel() { return nplaneLabel(address()); }
     /** @return the value of the {@code subsumedByPlane} field. */
-    @NativeType("XrTrackableANDROID")
-    public long subsumedByPlane() { return nsubsumedByPlane(address()); }
+    public @NativeType("XrTrackableANDROID") long subsumedByPlane() { return nsubsumedByPlane(address()); }
     /** @return the value of the {@code lastUpdatedTime} field. */
-    @NativeType("XrTime")
-    public long lastUpdatedTime() { return nlastUpdatedTime(address()); }
+    public @NativeType("XrTime") long lastUpdatedTime() { return nlastUpdatedTime(address()); }
     /** @return the value of the {@code vertexCapacityInput} field. */
-    @NativeType("uint32_t")
-    public int vertexCapacityInput() { return nvertexCapacityInput(address()); }
+    public @NativeType("uint32_t") int vertexCapacityInput() { return nvertexCapacityInput(address()); }
     /** @return a {@link IntBuffer} view of the data pointed to by the {@code vertexCountOutput} field. */
-    @NativeType("uint32_t *")
-    public @Nullable IntBuffer vertexCountOutput(int capacity) { return nvertexCountOutput(address(), capacity); }
+    public @Nullable @NativeType("uint32_t *") IntBuffer vertexCountOutput(int capacity) { return nvertexCountOutput(address(), capacity); }
     /** @return a {@link XrVector2f.Buffer} view of the struct array pointed to by the {@code vertices} field. */
-    @NativeType("XrVector2f *")
-    public XrVector2f.@Nullable Buffer vertices() { return nvertices(address()); }
+    public @NativeType("XrVector2f *") XrVector2f.@Nullable Buffer vertices() { return nvertices(address()); }
 
     /** Sets the specified value to the {@code type} field. */
     public XrTrackablePlaneANDROID type(@NativeType("XrStructureType") int value) { ntype(address(), value); return this; }
@@ -206,7 +196,6 @@ public class XrTrackablePlaneANDROID extends Struct<XrTrackablePlaneANDROID> imp
         vertexCapacityInput(vertexCapacityInput);
         vertexCountOutput(vertexCountOutput);
         vertices(vertices);
-
         return this;
     }
 
@@ -236,7 +225,7 @@ public class XrTrackablePlaneANDROID extends Struct<XrTrackablePlaneANDROID> imp
 
     /** Returns a new {@code XrTrackablePlaneANDROID} instance allocated with {@link BufferUtils}. */
     public static XrTrackablePlaneANDROID create() {
-        ByteBuffer container = BufferUtils.createByteBuffer(SIZEOF);
+        var container = BufferUtils.createByteBuffer(SIZEOF);
         return new XrTrackablePlaneANDROID(memAddress(container), container);
     }
 
@@ -274,7 +263,7 @@ public class XrTrackablePlaneANDROID extends Struct<XrTrackablePlaneANDROID> imp
      * @param capacity the buffer capacity
      */
     public static XrTrackablePlaneANDROID.Buffer create(int capacity) {
-        ByteBuffer container = __create(capacity, SIZEOF);
+        var container = __create(capacity, SIZEOF);
         return new Buffer(memAddress(container), container, -1, 0, capacity, capacity);
     }
 
@@ -333,29 +322,29 @@ public class XrTrackablePlaneANDROID extends Struct<XrTrackablePlaneANDROID> imp
 
     // -----------------------------------
 
-    /** Unsafe version of {@link #type}. */
+    /** Unsafe version of {@link #type() type}. */
     public static int ntype(long struct) { return memGetInt(struct + XrTrackablePlaneANDROID.TYPE); }
-    /** Unsafe version of {@link #next}. */
+    /** Unsafe version of {@link #next() next}. */
     public static long nnext(long struct) { return memGetAddress(struct + XrTrackablePlaneANDROID.NEXT); }
-    /** Unsafe version of {@link #trackingState}. */
+    /** Unsafe version of {@link #trackingState() trackingState}. */
     public static int ntrackingState(long struct) { return memGetInt(struct + XrTrackablePlaneANDROID.TRACKINGSTATE); }
-    /** Unsafe version of {@link #centerPose}. */
+    /** Unsafe version of {@link #centerPose() centerPose}. */
     public static XrPosef ncenterPose(long struct) { return XrPosef.create(struct + XrTrackablePlaneANDROID.CENTERPOSE); }
-    /** Unsafe version of {@link #extents}. */
+    /** Unsafe version of {@link #extents() extents}. */
     public static XrExtent2Df nextents(long struct) { return XrExtent2Df.create(struct + XrTrackablePlaneANDROID.EXTENTS); }
-    /** Unsafe version of {@link #planeType}. */
+    /** Unsafe version of {@link #planeType() planeType}. */
     public static int nplaneType(long struct) { return memGetInt(struct + XrTrackablePlaneANDROID.PLANETYPE); }
-    /** Unsafe version of {@link #planeLabel}. */
+    /** Unsafe version of {@link #planeLabel() planeLabel}. */
     public static int nplaneLabel(long struct) { return memGetInt(struct + XrTrackablePlaneANDROID.PLANELABEL); }
-    /** Unsafe version of {@link #subsumedByPlane}. */
+    /** Unsafe version of {@link #subsumedByPlane() subsumedByPlane}. */
     public static long nsubsumedByPlane(long struct) { return memGetLong(struct + XrTrackablePlaneANDROID.SUBSUMEDBYPLANE); }
-    /** Unsafe version of {@link #lastUpdatedTime}. */
+    /** Unsafe version of {@link #lastUpdatedTime() lastUpdatedTime}. */
     public static long nlastUpdatedTime(long struct) { return memGetLong(struct + XrTrackablePlaneANDROID.LASTUPDATEDTIME); }
-    /** Unsafe version of {@link #vertexCapacityInput}. */
+    /** Unsafe version of {@link #vertexCapacityInput() vertexCapacityInput}. */
     public static int nvertexCapacityInput(long struct) { return memGetInt(struct + XrTrackablePlaneANDROID.VERTEXCAPACITYINPUT); }
     /** Unsafe version of {@link #vertexCountOutput(int) vertexCountOutput}. */
     public static @Nullable IntBuffer nvertexCountOutput(long struct, int capacity) { return memIntBufferSafe(memGetAddress(struct + XrTrackablePlaneANDROID.VERTEXCOUNTOUTPUT), capacity); }
-    /** Unsafe version of {@link #vertices}. */
+    /** Unsafe version of {@link #vertices() vertices}. */
     public static XrVector2f.@Nullable Buffer nvertices(long struct) { return XrVector2f.createSafe(memGetAddress(struct + XrTrackablePlaneANDROID.VERTICES), nvertexCapacityInput(struct)); }
 
     /** Unsafe version of {@link #type(int) type}. */
@@ -381,7 +370,12 @@ public class XrTrackablePlaneANDROID extends Struct<XrTrackablePlaneANDROID> imp
     /** Unsafe version of {@link #vertexCountOutput(IntBuffer) vertexCountOutput}. */
     public static void nvertexCountOutput(long struct, @Nullable IntBuffer value) { memPutAddress(struct + XrTrackablePlaneANDROID.VERTEXCOUNTOUTPUT, memAddressSafe(value)); }
     /** Unsafe version of {@link #vertices(XrVector2f.Buffer) vertices}. */
-    public static void nvertices(long struct, XrVector2f.@Nullable Buffer value) { memPutAddress(struct + XrTrackablePlaneANDROID.VERTICES, memAddressSafe(value)); if (value != null) { nvertexCapacityInput(struct, value.remaining()); } }
+    public static void nvertices(long struct, XrVector2f.@Nullable Buffer value) {
+        memPutAddress(struct + XrTrackablePlaneANDROID.VERTICES, memAddressSafe(value));
+        if (value != null) {
+            nvertexCapacityInput(struct, value.remaining());
+        }
+    }
 
     // -----------------------------------
 
@@ -427,39 +421,29 @@ public class XrTrackablePlaneANDROID extends Struct<XrTrackablePlaneANDROID> imp
         }
 
         /** @return the value of the {@code type} field. */
-        @NativeType("XrStructureType")
-        public int type() { return XrTrackablePlaneANDROID.ntype(address()); }
+        public @NativeType("XrStructureType") int type() { return XrTrackablePlaneANDROID.ntype(address()); }
         /** @return the value of the {@code next} field. */
-        @NativeType("void *")
-        public long next() { return XrTrackablePlaneANDROID.nnext(address()); }
+        public @NativeType("void *") long next() { return XrTrackablePlaneANDROID.nnext(address()); }
         /** @return the value of the {@code trackingState} field. */
-        @NativeType("XrTrackingStateANDROID")
-        public int trackingState() { return XrTrackablePlaneANDROID.ntrackingState(address()); }
+        public @NativeType("XrTrackingStateANDROID") int trackingState() { return XrTrackablePlaneANDROID.ntrackingState(address()); }
         /** @return a {@link XrPosef} view of the {@code centerPose} field. */
         public XrPosef centerPose() { return XrTrackablePlaneANDROID.ncenterPose(address()); }
         /** @return a {@link XrExtent2Df} view of the {@code extents} field. */
         public XrExtent2Df extents() { return XrTrackablePlaneANDROID.nextents(address()); }
         /** @return the value of the {@code planeType} field. */
-        @NativeType("XrPlaneTypeANDROID")
-        public int planeType() { return XrTrackablePlaneANDROID.nplaneType(address()); }
+        public @NativeType("XrPlaneTypeANDROID") int planeType() { return XrTrackablePlaneANDROID.nplaneType(address()); }
         /** @return the value of the {@code planeLabel} field. */
-        @NativeType("XrPlaneLabelANDROID")
-        public int planeLabel() { return XrTrackablePlaneANDROID.nplaneLabel(address()); }
+        public @NativeType("XrPlaneLabelANDROID") int planeLabel() { return XrTrackablePlaneANDROID.nplaneLabel(address()); }
         /** @return the value of the {@code subsumedByPlane} field. */
-        @NativeType("XrTrackableANDROID")
-        public long subsumedByPlane() { return XrTrackablePlaneANDROID.nsubsumedByPlane(address()); }
+        public @NativeType("XrTrackableANDROID") long subsumedByPlane() { return XrTrackablePlaneANDROID.nsubsumedByPlane(address()); }
         /** @return the value of the {@code lastUpdatedTime} field. */
-        @NativeType("XrTime")
-        public long lastUpdatedTime() { return XrTrackablePlaneANDROID.nlastUpdatedTime(address()); }
+        public @NativeType("XrTime") long lastUpdatedTime() { return XrTrackablePlaneANDROID.nlastUpdatedTime(address()); }
         /** @return the value of the {@code vertexCapacityInput} field. */
-        @NativeType("uint32_t")
-        public int vertexCapacityInput() { return XrTrackablePlaneANDROID.nvertexCapacityInput(address()); }
+        public @NativeType("uint32_t") int vertexCapacityInput() { return XrTrackablePlaneANDROID.nvertexCapacityInput(address()); }
         /** @return a {@link IntBuffer} view of the data pointed to by the {@code vertexCountOutput} field. */
-        @NativeType("uint32_t *")
-        public @Nullable IntBuffer vertexCountOutput(int capacity) { return XrTrackablePlaneANDROID.nvertexCountOutput(address(), capacity); }
+        public @Nullable @NativeType("uint32_t *") IntBuffer vertexCountOutput(int capacity) { return XrTrackablePlaneANDROID.nvertexCountOutput(address(), capacity); }
         /** @return a {@link XrVector2f.Buffer} view of the struct array pointed to by the {@code vertices} field. */
-        @NativeType("XrVector2f *")
-        public XrVector2f.@Nullable Buffer vertices() { return XrTrackablePlaneANDROID.nvertices(address()); }
+        public @NativeType("XrVector2f *") XrVector2f.@Nullable Buffer vertices() { return XrTrackablePlaneANDROID.nvertices(address()); }
 
         /** Sets the specified value to the {@code type} field. */
         public XrTrackablePlaneANDROID.Buffer type(@NativeType("XrStructureType") int value) { XrTrackablePlaneANDROID.ntype(address(), value); return this; }

@@ -13,7 +13,6 @@ import org.lwjgl.*;
 import org.lwjgl.system.*;
 
 import static org.lwjgl.system.MemoryUtil.*;
-import static org.lwjgl.system.MemoryStack.*;
 
 /**
  * <pre>{@code
@@ -38,7 +37,7 @@ public class VkPhysicalDeviceFragmentDensityMap2FeaturesEXT extends Struct<VkPhy
         FRAGMENTDENSITYMAPDEFERRED;
 
     static {
-        Layout layout = __struct(
+        var layout = __struct(
             __member(4),
             __member(POINTER_SIZE),
             __member(4)
@@ -68,21 +67,19 @@ public class VkPhysicalDeviceFragmentDensityMap2FeaturesEXT extends Struct<VkPhy
      * <p>The created instance holds a strong reference to the container object.</p>
      */
     public VkPhysicalDeviceFragmentDensityMap2FeaturesEXT(ByteBuffer container) {
-        super(memAddress(container), __checkContainer(container, SIZEOF));
+        __checkContainer(container, SIZEOF);
+        super(memAddress(container), container);
     }
 
     @Override
     public int sizeof() { return SIZEOF; }
 
     /** @return the value of the {@code sType} field. */
-    @NativeType("VkStructureType")
-    public int sType() { return nsType(address()); }
+    public @NativeType("VkStructureType") int sType() { return nsType(address()); }
     /** @return the value of the {@code pNext} field. */
-    @NativeType("void *")
-    public long pNext() { return npNext(address()); }
+    public @NativeType("void *") long pNext() { return npNext(address()); }
     /** @return the value of the {@code fragmentDensityMapDeferred} field. */
-    @NativeType("VkBool32")
-    public boolean fragmentDensityMapDeferred() { return nfragmentDensityMapDeferred(address()) != 0; }
+    public @NativeType("VkBool32") boolean fragmentDensityMapDeferred() { return nfragmentDensityMapDeferred(address()) != 0; }
 
     /** Sets the specified value to the {@code sType} field. */
     public VkPhysicalDeviceFragmentDensityMap2FeaturesEXT sType(@NativeType("VkStructureType") int value) { nsType(address(), value); return this; }
@@ -102,7 +99,6 @@ public class VkPhysicalDeviceFragmentDensityMap2FeaturesEXT extends Struct<VkPhy
         sType(sType);
         pNext(pNext);
         fragmentDensityMapDeferred(fragmentDensityMapDeferred);
-
         return this;
     }
 
@@ -132,7 +128,7 @@ public class VkPhysicalDeviceFragmentDensityMap2FeaturesEXT extends Struct<VkPhy
 
     /** Returns a new {@code VkPhysicalDeviceFragmentDensityMap2FeaturesEXT} instance allocated with {@link BufferUtils}. */
     public static VkPhysicalDeviceFragmentDensityMap2FeaturesEXT create() {
-        ByteBuffer container = BufferUtils.createByteBuffer(SIZEOF);
+        var container = BufferUtils.createByteBuffer(SIZEOF);
         return new VkPhysicalDeviceFragmentDensityMap2FeaturesEXT(memAddress(container), container);
     }
 
@@ -170,7 +166,7 @@ public class VkPhysicalDeviceFragmentDensityMap2FeaturesEXT extends Struct<VkPhy
      * @param capacity the buffer capacity
      */
     public static VkPhysicalDeviceFragmentDensityMap2FeaturesEXT.Buffer create(int capacity) {
-        ByteBuffer container = __create(capacity, SIZEOF);
+        var container = __create(capacity, SIZEOF);
         return new Buffer(memAddress(container), container, -1, 0, capacity, capacity);
     }
 
@@ -229,11 +225,11 @@ public class VkPhysicalDeviceFragmentDensityMap2FeaturesEXT extends Struct<VkPhy
 
     // -----------------------------------
 
-    /** Unsafe version of {@link #sType}. */
+    /** Unsafe version of {@link #sType() sType}. */
     public static int nsType(long struct) { return memGetInt(struct + VkPhysicalDeviceFragmentDensityMap2FeaturesEXT.STYPE); }
-    /** Unsafe version of {@link #pNext}. */
+    /** Unsafe version of {@link #pNext() pNext}. */
     public static long npNext(long struct) { return memGetAddress(struct + VkPhysicalDeviceFragmentDensityMap2FeaturesEXT.PNEXT); }
-    /** Unsafe version of {@link #fragmentDensityMapDeferred}. */
+    /** Unsafe version of {@link #fragmentDensityMapDeferred() fragmentDensityMapDeferred}. */
     public static int nfragmentDensityMapDeferred(long struct) { return memGetInt(struct + VkPhysicalDeviceFragmentDensityMap2FeaturesEXT.FRAGMENTDENSITYMAPDEFERRED); }
 
     /** Unsafe version of {@link #sType(int) sType}. */
@@ -287,14 +283,11 @@ public class VkPhysicalDeviceFragmentDensityMap2FeaturesEXT extends Struct<VkPhy
         }
 
         /** @return the value of the {@code sType} field. */
-        @NativeType("VkStructureType")
-        public int sType() { return VkPhysicalDeviceFragmentDensityMap2FeaturesEXT.nsType(address()); }
+        public @NativeType("VkStructureType") int sType() { return VkPhysicalDeviceFragmentDensityMap2FeaturesEXT.nsType(address()); }
         /** @return the value of the {@code pNext} field. */
-        @NativeType("void *")
-        public long pNext() { return VkPhysicalDeviceFragmentDensityMap2FeaturesEXT.npNext(address()); }
+        public @NativeType("void *") long pNext() { return VkPhysicalDeviceFragmentDensityMap2FeaturesEXT.npNext(address()); }
         /** @return the value of the {@code fragmentDensityMapDeferred} field. */
-        @NativeType("VkBool32")
-        public boolean fragmentDensityMapDeferred() { return VkPhysicalDeviceFragmentDensityMap2FeaturesEXT.nfragmentDensityMapDeferred(address()) != 0; }
+        public @NativeType("VkBool32") boolean fragmentDensityMapDeferred() { return VkPhysicalDeviceFragmentDensityMap2FeaturesEXT.nfragmentDensityMapDeferred(address()) != 0; }
 
         /** Sets the specified value to the {@code sType} field. */
         public VkPhysicalDeviceFragmentDensityMap2FeaturesEXT.Buffer sType(@NativeType("VkStructureType") int value) { VkPhysicalDeviceFragmentDensityMap2FeaturesEXT.nsType(address(), value); return this; }

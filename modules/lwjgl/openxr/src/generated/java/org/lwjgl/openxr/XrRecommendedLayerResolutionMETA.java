@@ -13,7 +13,6 @@ import org.lwjgl.*;
 import org.lwjgl.system.*;
 
 import static org.lwjgl.system.MemoryUtil.*;
-import static org.lwjgl.system.MemoryStack.*;
 
 /**
  * <pre><code>
@@ -42,7 +41,7 @@ public class XrRecommendedLayerResolutionMETA extends Struct<XrRecommendedLayerR
     static {
         XrExtent2Di.createSafe(NULL);
 
-        Layout layout = __struct(
+        var layout = __struct(
             __member(4),
             __member(POINTER_SIZE),
             __member(XrExtent2Di.SIZEOF, XrExtent2Di.ALIGNOF),
@@ -74,23 +73,21 @@ public class XrRecommendedLayerResolutionMETA extends Struct<XrRecommendedLayerR
      * <p>The created instance holds a strong reference to the container object.</p>
      */
     public XrRecommendedLayerResolutionMETA(ByteBuffer container) {
-        super(memAddress(container), __checkContainer(container, SIZEOF));
+        __checkContainer(container, SIZEOF);
+        super(memAddress(container), container);
     }
 
     @Override
     public int sizeof() { return SIZEOF; }
 
     /** @return the value of the {@code type} field. */
-    @NativeType("XrStructureType")
-    public int type() { return ntype(address()); }
+    public @NativeType("XrStructureType") int type() { return ntype(address()); }
     /** @return the value of the {@code next} field. */
-    @NativeType("void *")
-    public long next() { return nnext(address()); }
+    public @NativeType("void *") long next() { return nnext(address()); }
     /** @return a {@link XrExtent2Di} view of the {@code recommendedImageDimensions} field. */
     public XrExtent2Di recommendedImageDimensions() { return nrecommendedImageDimensions(address()); }
     /** @return the value of the {@code isValid} field. */
-    @NativeType("XrBool32")
-    public boolean isValid() { return nisValid(address()) != 0; }
+    public @NativeType("XrBool32") boolean isValid() { return nisValid(address()) != 0; }
 
     /** Sets the specified value to the {@code type} field. */
     public XrRecommendedLayerResolutionMETA type(@NativeType("XrStructureType") int value) { ntype(address(), value); return this; }
@@ -106,7 +103,6 @@ public class XrRecommendedLayerResolutionMETA extends Struct<XrRecommendedLayerR
     ) {
         type(type);
         next(next);
-
         return this;
     }
 
@@ -136,7 +132,7 @@ public class XrRecommendedLayerResolutionMETA extends Struct<XrRecommendedLayerR
 
     /** Returns a new {@code XrRecommendedLayerResolutionMETA} instance allocated with {@link BufferUtils}. */
     public static XrRecommendedLayerResolutionMETA create() {
-        ByteBuffer container = BufferUtils.createByteBuffer(SIZEOF);
+        var container = BufferUtils.createByteBuffer(SIZEOF);
         return new XrRecommendedLayerResolutionMETA(memAddress(container), container);
     }
 
@@ -174,7 +170,7 @@ public class XrRecommendedLayerResolutionMETA extends Struct<XrRecommendedLayerR
      * @param capacity the buffer capacity
      */
     public static XrRecommendedLayerResolutionMETA.Buffer create(int capacity) {
-        ByteBuffer container = __create(capacity, SIZEOF);
+        var container = __create(capacity, SIZEOF);
         return new Buffer(memAddress(container), container, -1, 0, capacity, capacity);
     }
 
@@ -233,13 +229,13 @@ public class XrRecommendedLayerResolutionMETA extends Struct<XrRecommendedLayerR
 
     // -----------------------------------
 
-    /** Unsafe version of {@link #type}. */
+    /** Unsafe version of {@link #type() type}. */
     public static int ntype(long struct) { return memGetInt(struct + XrRecommendedLayerResolutionMETA.TYPE); }
-    /** Unsafe version of {@link #next}. */
+    /** Unsafe version of {@link #next() next}. */
     public static long nnext(long struct) { return memGetAddress(struct + XrRecommendedLayerResolutionMETA.NEXT); }
-    /** Unsafe version of {@link #recommendedImageDimensions}. */
+    /** Unsafe version of {@link #recommendedImageDimensions() recommendedImageDimensions}. */
     public static XrExtent2Di nrecommendedImageDimensions(long struct) { return XrExtent2Di.create(struct + XrRecommendedLayerResolutionMETA.RECOMMENDEDIMAGEDIMENSIONS); }
-    /** Unsafe version of {@link #isValid}. */
+    /** Unsafe version of {@link #isValid() isValid}. */
     public static int nisValid(long struct) { return memGetInt(struct + XrRecommendedLayerResolutionMETA.ISVALID); }
 
     /** Unsafe version of {@link #type(int) type}. */
@@ -291,16 +287,13 @@ public class XrRecommendedLayerResolutionMETA extends Struct<XrRecommendedLayerR
         }
 
         /** @return the value of the {@code type} field. */
-        @NativeType("XrStructureType")
-        public int type() { return XrRecommendedLayerResolutionMETA.ntype(address()); }
+        public @NativeType("XrStructureType") int type() { return XrRecommendedLayerResolutionMETA.ntype(address()); }
         /** @return the value of the {@code next} field. */
-        @NativeType("void *")
-        public long next() { return XrRecommendedLayerResolutionMETA.nnext(address()); }
+        public @NativeType("void *") long next() { return XrRecommendedLayerResolutionMETA.nnext(address()); }
         /** @return a {@link XrExtent2Di} view of the {@code recommendedImageDimensions} field. */
         public XrExtent2Di recommendedImageDimensions() { return XrRecommendedLayerResolutionMETA.nrecommendedImageDimensions(address()); }
         /** @return the value of the {@code isValid} field. */
-        @NativeType("XrBool32")
-        public boolean isValid() { return XrRecommendedLayerResolutionMETA.nisValid(address()) != 0; }
+        public @NativeType("XrBool32") boolean isValid() { return XrRecommendedLayerResolutionMETA.nisValid(address()) != 0; }
 
         /** Sets the specified value to the {@code type} field. */
         public XrRecommendedLayerResolutionMETA.Buffer type(@NativeType("XrStructureType") int value) { XrRecommendedLayerResolutionMETA.ntype(address(), value); return this; }

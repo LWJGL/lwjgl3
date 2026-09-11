@@ -11,8 +11,6 @@ import java.nio.*;
 
 import org.lwjgl.system.*;
 
-import static org.lwjgl.system.Checks.*;
-
 public class KHRImage {
 
     public static final int EGL_NATIVE_PIXMAP_KHR = 0x30B0;
@@ -31,23 +29,15 @@ public class KHRImage {
     }
 
     /** {@code EGLImageKHR eglCreateImageKHR(EGLDisplay dpy, EGLContext ctx, EGLenum target, EGLClientBuffer buffer, EGLint const * attrib_list)} */
-    @NativeType("EGLImageKHR")
-    public static long eglCreateImageKHR(@NativeType("EGLDisplay") long dpy, @NativeType("EGLContext") long ctx, @NativeType("EGLenum") int target, @NativeType("EGLClientBuffer") long buffer, @NativeType("EGLint const *") @Nullable IntBuffer attrib_list) {
+    public static @NativeType("EGLImageKHR") long eglCreateImageKHR(@NativeType("EGLDisplay") long dpy, @NativeType("EGLContext") long ctx, @NativeType("EGLenum") int target, @NativeType("EGLClientBuffer") long buffer, @Nullable @NativeType("EGLint const *") IntBuffer attrib_list) {
         return KHRImageBase.eglCreateImageKHR(dpy, ctx, target, buffer, attrib_list);
     }
 
     // --- [ eglDestroyImageKHR ] ---
 
     /** {@code EGLBoolean eglDestroyImageKHR(EGLDisplay dpy, EGLImageKHR image)} */
-    @NativeType("EGLBoolean")
-    public static boolean eglDestroyImageKHR(@NativeType("EGLDisplay") long dpy, @NativeType("EGLImageKHR") long image) {
+    public static @NativeType("EGLBoolean") boolean eglDestroyImageKHR(@NativeType("EGLDisplay") long dpy, @NativeType("EGLImageKHR") long image) {
         return KHRImageBase.eglDestroyImageKHR(dpy, image);
-    }
-
-    /** {@code EGLImageKHR eglCreateImageKHR(EGLDisplay dpy, EGLContext ctx, EGLenum target, EGLClientBuffer buffer, EGLint const * attrib_list)} */
-    @NativeType("EGLImageKHR")
-    public static long eglCreateImageKHR(@NativeType("EGLDisplay") long dpy, @NativeType("EGLContext") long ctx, @NativeType("EGLenum") int target, @NativeType("EGLClientBuffer") long buffer, @NativeType("EGLint const *") int @Nullable [] attrib_list) {
-        return KHRImageBase.eglCreateImageKHR(dpy, ctx, target, buffer, attrib_list);
     }
 
 }

@@ -13,7 +13,6 @@ import org.lwjgl.*;
 import org.lwjgl.system.*;
 
 import static org.lwjgl.system.MemoryUtil.*;
-import static org.lwjgl.system.MemoryStack.*;
 
 /**
  * <pre><code>
@@ -48,7 +47,7 @@ public class VkAccelerationStructureGeometryMicromapDataKHR extends Struct<VkAcc
         TRIANGLEARRAYSTRIDE;
 
     static {
-        Layout layout = __struct(
+        var layout = __struct(
             __member(4),
             __member(POINTER_SIZE),
             __member(4),
@@ -88,36 +87,29 @@ public class VkAccelerationStructureGeometryMicromapDataKHR extends Struct<VkAcc
      * <p>The created instance holds a strong reference to the container object.</p>
      */
     public VkAccelerationStructureGeometryMicromapDataKHR(ByteBuffer container) {
-        super(memAddress(container), __checkContainer(container, SIZEOF));
+        __checkContainer(container, SIZEOF);
+        super(memAddress(container), container);
     }
 
     @Override
     public int sizeof() { return SIZEOF; }
 
     /** @return the value of the {@code sType} field. */
-    @NativeType("VkStructureType")
-    public int sType() { return nsType(address()); }
+    public @NativeType("VkStructureType") int sType() { return nsType(address()); }
     /** @return the value of the {@code pNext} field. */
-    @NativeType("void const *")
-    public long pNext() { return npNext(address()); }
+    public @NativeType("void const *") long pNext() { return npNext(address()); }
     /** @return the value of the {@code usageCountsCount} field. */
-    @NativeType("uint32_t")
-    public int usageCountsCount() { return nusageCountsCount(address()); }
+    public @NativeType("uint32_t") int usageCountsCount() { return nusageCountsCount(address()); }
     /** @return a {@link VkMicromapUsageKHR.Buffer} view of the struct array pointed to by the {@code pUsageCounts} field. */
-    @NativeType("VkMicromapUsageKHR const *")
-    public VkMicromapUsageKHR.@Nullable Buffer pUsageCounts() { return npUsageCounts(address()); }
+    public @NativeType("VkMicromapUsageKHR const *") VkMicromapUsageKHR.@Nullable Buffer pUsageCounts() { return npUsageCounts(address()); }
     /** @return a {@link PointerBuffer} view of the data pointed to by the {@code ppUsageCounts} field. */
-    @NativeType("VkMicromapUsageKHR const * const *")
-    public @Nullable PointerBuffer ppUsageCounts() { return nppUsageCounts(address()); }
+    public @Nullable @NativeType("VkMicromapUsageKHR const * const *") PointerBuffer ppUsageCounts() { return nppUsageCounts(address()); }
     /** @return the value of the {@code data} field. */
-    @NativeType("VkDeviceAddress")
-    public long data() { return ndata(address()); }
+    public @NativeType("VkDeviceAddress") long data() { return ndata(address()); }
     /** @return the value of the {@code triangleArray} field. */
-    @NativeType("VkDeviceAddress")
-    public long triangleArray() { return ntriangleArray(address()); }
+    public @NativeType("VkDeviceAddress") long triangleArray() { return ntriangleArray(address()); }
     /** @return the value of the {@code triangleArrayStride} field. */
-    @NativeType("VkDeviceSize")
-    public long triangleArrayStride() { return ntriangleArrayStride(address()); }
+    public @NativeType("VkDeviceSize") long triangleArrayStride() { return ntriangleArrayStride(address()); }
 
     /** Sets the specified value to the {@code sType} field. */
     public VkAccelerationStructureGeometryMicromapDataKHR sType(@NativeType("VkStructureType") int value) { nsType(address(), value); return this; }
@@ -157,7 +149,6 @@ public class VkAccelerationStructureGeometryMicromapDataKHR extends Struct<VkAcc
         data(data);
         triangleArray(triangleArray);
         triangleArrayStride(triangleArrayStride);
-
         return this;
     }
 
@@ -187,7 +178,7 @@ public class VkAccelerationStructureGeometryMicromapDataKHR extends Struct<VkAcc
 
     /** Returns a new {@code VkAccelerationStructureGeometryMicromapDataKHR} instance allocated with {@link BufferUtils}. */
     public static VkAccelerationStructureGeometryMicromapDataKHR create() {
-        ByteBuffer container = BufferUtils.createByteBuffer(SIZEOF);
+        var container = BufferUtils.createByteBuffer(SIZEOF);
         return new VkAccelerationStructureGeometryMicromapDataKHR(memAddress(container), container);
     }
 
@@ -225,7 +216,7 @@ public class VkAccelerationStructureGeometryMicromapDataKHR extends Struct<VkAcc
      * @param capacity the buffer capacity
      */
     public static VkAccelerationStructureGeometryMicromapDataKHR.Buffer create(int capacity) {
-        ByteBuffer container = __create(capacity, SIZEOF);
+        var container = __create(capacity, SIZEOF);
         return new Buffer(memAddress(container), container, -1, 0, capacity, capacity);
     }
 
@@ -284,21 +275,21 @@ public class VkAccelerationStructureGeometryMicromapDataKHR extends Struct<VkAcc
 
     // -----------------------------------
 
-    /** Unsafe version of {@link #sType}. */
+    /** Unsafe version of {@link #sType() sType}. */
     public static int nsType(long struct) { return memGetInt(struct + VkAccelerationStructureGeometryMicromapDataKHR.STYPE); }
-    /** Unsafe version of {@link #pNext}. */
+    /** Unsafe version of {@link #pNext() pNext}. */
     public static long npNext(long struct) { return memGetAddress(struct + VkAccelerationStructureGeometryMicromapDataKHR.PNEXT); }
-    /** Unsafe version of {@link #usageCountsCount}. */
+    /** Unsafe version of {@link #usageCountsCount() usageCountsCount}. */
     public static int nusageCountsCount(long struct) { return memGetInt(struct + VkAccelerationStructureGeometryMicromapDataKHR.USAGECOUNTSCOUNT); }
-    /** Unsafe version of {@link #pUsageCounts}. */
+    /** Unsafe version of {@link #pUsageCounts() pUsageCounts}. */
     public static VkMicromapUsageKHR.@Nullable Buffer npUsageCounts(long struct) { return VkMicromapUsageKHR.createSafe(memGetAddress(struct + VkAccelerationStructureGeometryMicromapDataKHR.PUSAGECOUNTS), nusageCountsCount(struct)); }
     /** Unsafe version of {@link #ppUsageCounts() ppUsageCounts}. */
     public static @Nullable PointerBuffer nppUsageCounts(long struct) { return memPointerBufferSafe(memGetAddress(struct + VkAccelerationStructureGeometryMicromapDataKHR.PPUSAGECOUNTS), nusageCountsCount(struct)); }
-    /** Unsafe version of {@link #data}. */
+    /** Unsafe version of {@link #data() data}. */
     public static long ndata(long struct) { return memGetLong(struct + VkAccelerationStructureGeometryMicromapDataKHR.DATA); }
-    /** Unsafe version of {@link #triangleArray}. */
+    /** Unsafe version of {@link #triangleArray() triangleArray}. */
     public static long ntriangleArray(long struct) { return memGetLong(struct + VkAccelerationStructureGeometryMicromapDataKHR.TRIANGLEARRAY); }
-    /** Unsafe version of {@link #triangleArrayStride}. */
+    /** Unsafe version of {@link #triangleArrayStride() triangleArrayStride}. */
     public static long ntriangleArrayStride(long struct) { return memGetLong(struct + VkAccelerationStructureGeometryMicromapDataKHR.TRIANGLEARRAYSTRIDE); }
 
     /** Unsafe version of {@link #sType(int) sType}. */
@@ -362,29 +353,21 @@ public class VkAccelerationStructureGeometryMicromapDataKHR extends Struct<VkAcc
         }
 
         /** @return the value of the {@code sType} field. */
-        @NativeType("VkStructureType")
-        public int sType() { return VkAccelerationStructureGeometryMicromapDataKHR.nsType(address()); }
+        public @NativeType("VkStructureType") int sType() { return VkAccelerationStructureGeometryMicromapDataKHR.nsType(address()); }
         /** @return the value of the {@code pNext} field. */
-        @NativeType("void const *")
-        public long pNext() { return VkAccelerationStructureGeometryMicromapDataKHR.npNext(address()); }
+        public @NativeType("void const *") long pNext() { return VkAccelerationStructureGeometryMicromapDataKHR.npNext(address()); }
         /** @return the value of the {@code usageCountsCount} field. */
-        @NativeType("uint32_t")
-        public int usageCountsCount() { return VkAccelerationStructureGeometryMicromapDataKHR.nusageCountsCount(address()); }
+        public @NativeType("uint32_t") int usageCountsCount() { return VkAccelerationStructureGeometryMicromapDataKHR.nusageCountsCount(address()); }
         /** @return a {@link VkMicromapUsageKHR.Buffer} view of the struct array pointed to by the {@code pUsageCounts} field. */
-        @NativeType("VkMicromapUsageKHR const *")
-        public VkMicromapUsageKHR.@Nullable Buffer pUsageCounts() { return VkAccelerationStructureGeometryMicromapDataKHR.npUsageCounts(address()); }
+        public @NativeType("VkMicromapUsageKHR const *") VkMicromapUsageKHR.@Nullable Buffer pUsageCounts() { return VkAccelerationStructureGeometryMicromapDataKHR.npUsageCounts(address()); }
         /** @return a {@link PointerBuffer} view of the data pointed to by the {@code ppUsageCounts} field. */
-        @NativeType("VkMicromapUsageKHR const * const *")
-        public @Nullable PointerBuffer ppUsageCounts() { return VkAccelerationStructureGeometryMicromapDataKHR.nppUsageCounts(address()); }
+        public @Nullable @NativeType("VkMicromapUsageKHR const * const *") PointerBuffer ppUsageCounts() { return VkAccelerationStructureGeometryMicromapDataKHR.nppUsageCounts(address()); }
         /** @return the value of the {@code data} field. */
-        @NativeType("VkDeviceAddress")
-        public long data() { return VkAccelerationStructureGeometryMicromapDataKHR.ndata(address()); }
+        public @NativeType("VkDeviceAddress") long data() { return VkAccelerationStructureGeometryMicromapDataKHR.ndata(address()); }
         /** @return the value of the {@code triangleArray} field. */
-        @NativeType("VkDeviceAddress")
-        public long triangleArray() { return VkAccelerationStructureGeometryMicromapDataKHR.ntriangleArray(address()); }
+        public @NativeType("VkDeviceAddress") long triangleArray() { return VkAccelerationStructureGeometryMicromapDataKHR.ntriangleArray(address()); }
         /** @return the value of the {@code triangleArrayStride} field. */
-        @NativeType("VkDeviceSize")
-        public long triangleArrayStride() { return VkAccelerationStructureGeometryMicromapDataKHR.ntriangleArrayStride(address()); }
+        public @NativeType("VkDeviceSize") long triangleArrayStride() { return VkAccelerationStructureGeometryMicromapDataKHR.ntriangleArrayStride(address()); }
 
         /** Sets the specified value to the {@code sType} field. */
         public VkAccelerationStructureGeometryMicromapDataKHR.Buffer sType(@NativeType("VkStructureType") int value) { VkAccelerationStructureGeometryMicromapDataKHR.nsType(address(), value); return this; }

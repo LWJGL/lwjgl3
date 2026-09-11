@@ -13,7 +13,6 @@ import org.lwjgl.*;
 import org.lwjgl.system.*;
 
 import static org.lwjgl.system.MemoryUtil.*;
-import static org.lwjgl.system.MemoryStack.*;
 
 /**
  * <pre>{@code
@@ -38,7 +37,7 @@ public class VkPhysicalDevicePresentBarrierFeaturesNV extends Struct<VkPhysicalD
         PRESENTBARRIER;
 
     static {
-        Layout layout = __struct(
+        var layout = __struct(
             __member(4),
             __member(POINTER_SIZE),
             __member(4)
@@ -68,21 +67,19 @@ public class VkPhysicalDevicePresentBarrierFeaturesNV extends Struct<VkPhysicalD
      * <p>The created instance holds a strong reference to the container object.</p>
      */
     public VkPhysicalDevicePresentBarrierFeaturesNV(ByteBuffer container) {
-        super(memAddress(container), __checkContainer(container, SIZEOF));
+        __checkContainer(container, SIZEOF);
+        super(memAddress(container), container);
     }
 
     @Override
     public int sizeof() { return SIZEOF; }
 
     /** @return the value of the {@code sType} field. */
-    @NativeType("VkStructureType")
-    public int sType() { return nsType(address()); }
+    public @NativeType("VkStructureType") int sType() { return nsType(address()); }
     /** @return the value of the {@code pNext} field. */
-    @NativeType("void *")
-    public long pNext() { return npNext(address()); }
+    public @NativeType("void *") long pNext() { return npNext(address()); }
     /** @return the value of the {@code presentBarrier} field. */
-    @NativeType("VkBool32")
-    public boolean presentBarrier() { return npresentBarrier(address()) != 0; }
+    public @NativeType("VkBool32") boolean presentBarrier() { return npresentBarrier(address()) != 0; }
 
     /** Sets the specified value to the {@code sType} field. */
     public VkPhysicalDevicePresentBarrierFeaturesNV sType(@NativeType("VkStructureType") int value) { nsType(address(), value); return this; }
@@ -102,7 +99,6 @@ public class VkPhysicalDevicePresentBarrierFeaturesNV extends Struct<VkPhysicalD
         sType(sType);
         pNext(pNext);
         presentBarrier(presentBarrier);
-
         return this;
     }
 
@@ -132,7 +128,7 @@ public class VkPhysicalDevicePresentBarrierFeaturesNV extends Struct<VkPhysicalD
 
     /** Returns a new {@code VkPhysicalDevicePresentBarrierFeaturesNV} instance allocated with {@link BufferUtils}. */
     public static VkPhysicalDevicePresentBarrierFeaturesNV create() {
-        ByteBuffer container = BufferUtils.createByteBuffer(SIZEOF);
+        var container = BufferUtils.createByteBuffer(SIZEOF);
         return new VkPhysicalDevicePresentBarrierFeaturesNV(memAddress(container), container);
     }
 
@@ -170,7 +166,7 @@ public class VkPhysicalDevicePresentBarrierFeaturesNV extends Struct<VkPhysicalD
      * @param capacity the buffer capacity
      */
     public static VkPhysicalDevicePresentBarrierFeaturesNV.Buffer create(int capacity) {
-        ByteBuffer container = __create(capacity, SIZEOF);
+        var container = __create(capacity, SIZEOF);
         return new Buffer(memAddress(container), container, -1, 0, capacity, capacity);
     }
 
@@ -229,11 +225,11 @@ public class VkPhysicalDevicePresentBarrierFeaturesNV extends Struct<VkPhysicalD
 
     // -----------------------------------
 
-    /** Unsafe version of {@link #sType}. */
+    /** Unsafe version of {@link #sType() sType}. */
     public static int nsType(long struct) { return memGetInt(struct + VkPhysicalDevicePresentBarrierFeaturesNV.STYPE); }
-    /** Unsafe version of {@link #pNext}. */
+    /** Unsafe version of {@link #pNext() pNext}. */
     public static long npNext(long struct) { return memGetAddress(struct + VkPhysicalDevicePresentBarrierFeaturesNV.PNEXT); }
-    /** Unsafe version of {@link #presentBarrier}. */
+    /** Unsafe version of {@link #presentBarrier() presentBarrier}. */
     public static int npresentBarrier(long struct) { return memGetInt(struct + VkPhysicalDevicePresentBarrierFeaturesNV.PRESENTBARRIER); }
 
     /** Unsafe version of {@link #sType(int) sType}. */
@@ -287,14 +283,11 @@ public class VkPhysicalDevicePresentBarrierFeaturesNV extends Struct<VkPhysicalD
         }
 
         /** @return the value of the {@code sType} field. */
-        @NativeType("VkStructureType")
-        public int sType() { return VkPhysicalDevicePresentBarrierFeaturesNV.nsType(address()); }
+        public @NativeType("VkStructureType") int sType() { return VkPhysicalDevicePresentBarrierFeaturesNV.nsType(address()); }
         /** @return the value of the {@code pNext} field. */
-        @NativeType("void *")
-        public long pNext() { return VkPhysicalDevicePresentBarrierFeaturesNV.npNext(address()); }
+        public @NativeType("void *") long pNext() { return VkPhysicalDevicePresentBarrierFeaturesNV.npNext(address()); }
         /** @return the value of the {@code presentBarrier} field. */
-        @NativeType("VkBool32")
-        public boolean presentBarrier() { return VkPhysicalDevicePresentBarrierFeaturesNV.npresentBarrier(address()) != 0; }
+        public @NativeType("VkBool32") boolean presentBarrier() { return VkPhysicalDevicePresentBarrierFeaturesNV.npresentBarrier(address()) != 0; }
 
         /** Sets the specified value to the {@code sType} field. */
         public VkPhysicalDevicePresentBarrierFeaturesNV.Buffer sType(@NativeType("VkStructureType") int value) { VkPhysicalDevicePresentBarrierFeaturesNV.nsType(address(), value); return this; }

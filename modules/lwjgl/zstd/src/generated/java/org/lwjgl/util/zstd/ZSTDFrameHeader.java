@@ -13,7 +13,6 @@ import org.lwjgl.*;
 import org.lwjgl.system.*;
 
 import static org.lwjgl.system.MemoryUtil.*;
-import static org.lwjgl.system.MemoryStack.*;
 
 /**
  * <pre>{@code
@@ -51,7 +50,7 @@ public class ZSTDFrameHeader extends Struct<ZSTDFrameHeader> implements NativeRe
         _RESERVED2;
 
     static {
-        Layout layout = __struct(
+        var layout = __struct(
             __member(8),
             __member(8),
             __member(4),
@@ -93,33 +92,27 @@ public class ZSTDFrameHeader extends Struct<ZSTDFrameHeader> implements NativeRe
      * <p>The created instance holds a strong reference to the container object.</p>
      */
     public ZSTDFrameHeader(ByteBuffer container) {
-        super(memAddress(container), __checkContainer(container, SIZEOF));
+        __checkContainer(container, SIZEOF);
+        super(memAddress(container), container);
     }
 
     @Override
     public int sizeof() { return SIZEOF; }
 
     /** @return the value of the {@code frameContentSize} field. */
-    @NativeType("unsigned long long")
-    public long frameContentSize() { return nframeContentSize(address()); }
+    public @NativeType("unsigned long long") long frameContentSize() { return nframeContentSize(address()); }
     /** @return the value of the {@code windowSize} field. */
-    @NativeType("unsigned long long")
-    public long windowSize() { return nwindowSize(address()); }
+    public @NativeType("unsigned long long") long windowSize() { return nwindowSize(address()); }
     /** @return the value of the {@code blockSizeMax} field. */
-    @NativeType("unsigned int")
-    public int blockSizeMax() { return nblockSizeMax(address()); }
+    public @NativeType("unsigned int") int blockSizeMax() { return nblockSizeMax(address()); }
     /** @return the value of the {@code frameType} field. */
-    @NativeType("ZSTD_FrameType_e")
-    public int frameType() { return nframeType(address()); }
+    public @NativeType("ZSTD_FrameType_e") int frameType() { return nframeType(address()); }
     /** @return the value of the {@code headerSize} field. */
-    @NativeType("unsigned int")
-    public int headerSize() { return nheaderSize(address()); }
+    public @NativeType("unsigned int") int headerSize() { return nheaderSize(address()); }
     /** @return the value of the {@code dictID} field. */
-    @NativeType("unsigned int")
-    public int dictID() { return ndictID(address()); }
+    public @NativeType("unsigned int") int dictID() { return ndictID(address()); }
     /** @return the value of the {@code checksumFlag} field. */
-    @NativeType("unsigned int")
-    public int checksumFlag() { return nchecksumFlag(address()); }
+    public @NativeType("unsigned int") int checksumFlag() { return nchecksumFlag(address()); }
 
     // -----------------------------------
 
@@ -135,7 +128,7 @@ public class ZSTDFrameHeader extends Struct<ZSTDFrameHeader> implements NativeRe
 
     /** Returns a new {@code ZSTDFrameHeader} instance allocated with {@link BufferUtils}. */
     public static ZSTDFrameHeader create() {
-        ByteBuffer container = BufferUtils.createByteBuffer(SIZEOF);
+        var container = BufferUtils.createByteBuffer(SIZEOF);
         return new ZSTDFrameHeader(memAddress(container), container);
     }
 
@@ -173,7 +166,7 @@ public class ZSTDFrameHeader extends Struct<ZSTDFrameHeader> implements NativeRe
      * @param capacity the buffer capacity
      */
     public static ZSTDFrameHeader.Buffer create(int capacity) {
-        ByteBuffer container = __create(capacity, SIZEOF);
+        var container = __create(capacity, SIZEOF);
         return new Buffer(memAddress(container), container, -1, 0, capacity, capacity);
     }
 
@@ -232,19 +225,19 @@ public class ZSTDFrameHeader extends Struct<ZSTDFrameHeader> implements NativeRe
 
     // -----------------------------------
 
-    /** Unsafe version of {@link #frameContentSize}. */
+    /** Unsafe version of {@link #frameContentSize() frameContentSize}. */
     public static long nframeContentSize(long struct) { return memGetLong(struct + ZSTDFrameHeader.FRAMECONTENTSIZE); }
-    /** Unsafe version of {@link #windowSize}. */
+    /** Unsafe version of {@link #windowSize() windowSize}. */
     public static long nwindowSize(long struct) { return memGetLong(struct + ZSTDFrameHeader.WINDOWSIZE); }
-    /** Unsafe version of {@link #blockSizeMax}. */
+    /** Unsafe version of {@link #blockSizeMax() blockSizeMax}. */
     public static int nblockSizeMax(long struct) { return memGetInt(struct + ZSTDFrameHeader.BLOCKSIZEMAX); }
-    /** Unsafe version of {@link #frameType}. */
+    /** Unsafe version of {@link #frameType() frameType}. */
     public static int nframeType(long struct) { return memGetInt(struct + ZSTDFrameHeader.FRAMETYPE); }
-    /** Unsafe version of {@link #headerSize}. */
+    /** Unsafe version of {@link #headerSize() headerSize}. */
     public static int nheaderSize(long struct) { return memGetInt(struct + ZSTDFrameHeader.HEADERSIZE); }
-    /** Unsafe version of {@link #dictID}. */
+    /** Unsafe version of {@link #dictID() dictID}. */
     public static int ndictID(long struct) { return memGetInt(struct + ZSTDFrameHeader.DICTID); }
-    /** Unsafe version of {@link #checksumFlag}. */
+    /** Unsafe version of {@link #checksumFlag() checksumFlag}. */
     public static int nchecksumFlag(long struct) { return memGetInt(struct + ZSTDFrameHeader.CHECKSUMFLAG); }
     static int n_reserved1(long struct) { return memGetInt(struct + ZSTDFrameHeader._RESERVED1); }
     static int n_reserved2(long struct) { return memGetInt(struct + ZSTDFrameHeader._RESERVED2); }
@@ -293,26 +286,19 @@ public class ZSTDFrameHeader extends Struct<ZSTDFrameHeader> implements NativeRe
         }
 
         /** @return the value of the {@code frameContentSize} field. */
-        @NativeType("unsigned long long")
-        public long frameContentSize() { return ZSTDFrameHeader.nframeContentSize(address()); }
+        public @NativeType("unsigned long long") long frameContentSize() { return ZSTDFrameHeader.nframeContentSize(address()); }
         /** @return the value of the {@code windowSize} field. */
-        @NativeType("unsigned long long")
-        public long windowSize() { return ZSTDFrameHeader.nwindowSize(address()); }
+        public @NativeType("unsigned long long") long windowSize() { return ZSTDFrameHeader.nwindowSize(address()); }
         /** @return the value of the {@code blockSizeMax} field. */
-        @NativeType("unsigned int")
-        public int blockSizeMax() { return ZSTDFrameHeader.nblockSizeMax(address()); }
+        public @NativeType("unsigned int") int blockSizeMax() { return ZSTDFrameHeader.nblockSizeMax(address()); }
         /** @return the value of the {@code frameType} field. */
-        @NativeType("ZSTD_FrameType_e")
-        public int frameType() { return ZSTDFrameHeader.nframeType(address()); }
+        public @NativeType("ZSTD_FrameType_e") int frameType() { return ZSTDFrameHeader.nframeType(address()); }
         /** @return the value of the {@code headerSize} field. */
-        @NativeType("unsigned int")
-        public int headerSize() { return ZSTDFrameHeader.nheaderSize(address()); }
+        public @NativeType("unsigned int") int headerSize() { return ZSTDFrameHeader.nheaderSize(address()); }
         /** @return the value of the {@code dictID} field. */
-        @NativeType("unsigned int")
-        public int dictID() { return ZSTDFrameHeader.ndictID(address()); }
+        public @NativeType("unsigned int") int dictID() { return ZSTDFrameHeader.ndictID(address()); }
         /** @return the value of the {@code checksumFlag} field. */
-        @NativeType("unsigned int")
-        public int checksumFlag() { return ZSTDFrameHeader.nchecksumFlag(address()); }
+        public @NativeType("unsigned int") int checksumFlag() { return ZSTDFrameHeader.nchecksumFlag(address()); }
 
     }
 

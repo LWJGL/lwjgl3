@@ -10,23 +10,19 @@ import org.jspecify.annotations.*;
 import java.nio.*;
 
 import org.lwjgl.system.*;
+import org.lwjgl.system.ffm.*;
 
-import static org.lwjgl.system.APIUtil.*;
 import static org.lwjgl.system.Checks.*;
-import static org.lwjgl.system.JNI.*;
 import static org.lwjgl.system.MemoryUtil.*;
+import static org.lwjgl.system.ffm.FFM.*;
 
 public class SDLPower {
 
-    /** Contains the function pointers loaded from {@code SDL.getLibrary()}. */
-    public static final class Functions {
+    public static final Binding $ = ffmGenerate(Binding.class, SDL.LIBRARY_CONFIG);
 
-        private Functions() {}
-
-        /** Function address. */
-        public static final long
-            GetPowerInfo = apiGetFunctionAddress(SDL.getLibrary(), "SDL_GetPowerInfo");
-
+    @FFMPrefix("SDL_")
+    public interface Binding {
+        int GetPowerInfo(@FFMNullable @FFMPointer long seconds, @FFMNullable @FFMPointer long percent);
     }
 
     public static final int
@@ -44,19 +40,12 @@ public class SDLPower {
     // --- [ SDL_GetPowerInfo ] ---
 
     /** {@code SDL_PowerState SDL_GetPowerInfo(int * seconds, int * percent)} */
-    public static int nSDL_GetPowerInfo(long seconds, long percent) {
-        long __functionAddress = Functions.GetPowerInfo;
-        return invokePPI(seconds, percent, __functionAddress);
-    }
-
-    /** {@code SDL_PowerState SDL_GetPowerInfo(int * seconds, int * percent)} */
-    @NativeType("SDL_PowerState")
-    public static int SDL_GetPowerInfo(@NativeType("int *") @Nullable IntBuffer seconds, @NativeType("int *") @Nullable IntBuffer percent) {
+    public static @NativeType("SDL_PowerState") int SDL_GetPowerInfo(@Nullable @NativeType("int *") IntBuffer seconds, @Nullable @NativeType("int *") IntBuffer percent) {
         if (CHECKS) {
             checkSafe(seconds, 1);
             checkSafe(percent, 1);
         }
-        return nSDL_GetPowerInfo(memAddressSafe(seconds), memAddressSafe(percent));
+        return $.GetPowerInfo(memAddressSafe(seconds), memAddressSafe(percent));
     }
 
 }

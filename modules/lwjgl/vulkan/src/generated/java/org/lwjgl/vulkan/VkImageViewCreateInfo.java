@@ -13,7 +13,6 @@ import org.lwjgl.*;
 import org.lwjgl.system.*;
 
 import static org.lwjgl.system.MemoryUtil.*;
-import static org.lwjgl.system.MemoryStack.*;
 
 /**
  * <pre><code>
@@ -51,7 +50,7 @@ public class VkImageViewCreateInfo extends Struct<VkImageViewCreateInfo> impleme
         VkComponentMapping.createSafe(NULL);
         VkImageSubresourceRange.createSafe(NULL);
 
-        Layout layout = __struct(
+        var layout = __struct(
             __member(4),
             __member(POINTER_SIZE),
             __member(4),
@@ -91,30 +90,25 @@ public class VkImageViewCreateInfo extends Struct<VkImageViewCreateInfo> impleme
      * <p>The created instance holds a strong reference to the container object.</p>
      */
     public VkImageViewCreateInfo(ByteBuffer container) {
-        super(memAddress(container), __checkContainer(container, SIZEOF));
+        __checkContainer(container, SIZEOF);
+        super(memAddress(container), container);
     }
 
     @Override
     public int sizeof() { return SIZEOF; }
 
     /** @return the value of the {@code sType} field. */
-    @NativeType("VkStructureType")
-    public int sType() { return nsType(address()); }
+    public @NativeType("VkStructureType") int sType() { return nsType(address()); }
     /** @return the value of the {@code pNext} field. */
-    @NativeType("void const *")
-    public long pNext() { return npNext(address()); }
+    public @NativeType("void const *") long pNext() { return npNext(address()); }
     /** @return the value of the {@code flags} field. */
-    @NativeType("VkImageViewCreateFlags")
-    public int flags() { return nflags(address()); }
+    public @NativeType("VkImageViewCreateFlags") int flags() { return nflags(address()); }
     /** @return the value of the {@code image} field. */
-    @NativeType("VkImage")
-    public long image() { return nimage(address()); }
+    public @NativeType("VkImage") long image() { return nimage(address()); }
     /** @return the value of the {@code viewType} field. */
-    @NativeType("VkImageViewType")
-    public int viewType() { return nviewType(address()); }
+    public @NativeType("VkImageViewType") int viewType() { return nviewType(address()); }
     /** @return the value of the {@code format} field. */
-    @NativeType("VkFormat")
-    public int format() { return nformat(address()); }
+    public @NativeType("VkFormat") int format() { return nformat(address()); }
     /** @return a {@link VkComponentMapping} view of the {@code components} field. */
     public VkComponentMapping components() { return ncomponents(address()); }
     /** @return a {@link VkImageSubresourceRange} view of the {@code subresourceRange} field. */
@@ -184,7 +178,6 @@ public class VkImageViewCreateInfo extends Struct<VkImageViewCreateInfo> impleme
         format(format);
         components(components);
         subresourceRange(subresourceRange);
-
         return this;
     }
 
@@ -214,7 +207,7 @@ public class VkImageViewCreateInfo extends Struct<VkImageViewCreateInfo> impleme
 
     /** Returns a new {@code VkImageViewCreateInfo} instance allocated with {@link BufferUtils}. */
     public static VkImageViewCreateInfo create() {
-        ByteBuffer container = BufferUtils.createByteBuffer(SIZEOF);
+        var container = BufferUtils.createByteBuffer(SIZEOF);
         return new VkImageViewCreateInfo(memAddress(container), container);
     }
 
@@ -252,7 +245,7 @@ public class VkImageViewCreateInfo extends Struct<VkImageViewCreateInfo> impleme
      * @param capacity the buffer capacity
      */
     public static VkImageViewCreateInfo.Buffer create(int capacity) {
-        ByteBuffer container = __create(capacity, SIZEOF);
+        var container = __create(capacity, SIZEOF);
         return new Buffer(memAddress(container), container, -1, 0, capacity, capacity);
     }
 
@@ -311,21 +304,21 @@ public class VkImageViewCreateInfo extends Struct<VkImageViewCreateInfo> impleme
 
     // -----------------------------------
 
-    /** Unsafe version of {@link #sType}. */
+    /** Unsafe version of {@link #sType() sType}. */
     public static int nsType(long struct) { return memGetInt(struct + VkImageViewCreateInfo.STYPE); }
-    /** Unsafe version of {@link #pNext}. */
+    /** Unsafe version of {@link #pNext() pNext}. */
     public static long npNext(long struct) { return memGetAddress(struct + VkImageViewCreateInfo.PNEXT); }
-    /** Unsafe version of {@link #flags}. */
+    /** Unsafe version of {@link #flags() flags}. */
     public static int nflags(long struct) { return memGetInt(struct + VkImageViewCreateInfo.FLAGS); }
-    /** Unsafe version of {@link #image}. */
+    /** Unsafe version of {@link #image() image}. */
     public static long nimage(long struct) { return memGetLong(struct + VkImageViewCreateInfo.IMAGE); }
-    /** Unsafe version of {@link #viewType}. */
+    /** Unsafe version of {@link #viewType() viewType}. */
     public static int nviewType(long struct) { return memGetInt(struct + VkImageViewCreateInfo.VIEWTYPE); }
-    /** Unsafe version of {@link #format}. */
+    /** Unsafe version of {@link #format() format}. */
     public static int nformat(long struct) { return memGetInt(struct + VkImageViewCreateInfo.FORMAT); }
-    /** Unsafe version of {@link #components}. */
+    /** Unsafe version of {@link #components() components}. */
     public static VkComponentMapping ncomponents(long struct) { return VkComponentMapping.create(struct + VkImageViewCreateInfo.COMPONENTS); }
-    /** Unsafe version of {@link #subresourceRange}. */
+    /** Unsafe version of {@link #subresourceRange() subresourceRange}. */
     public static VkImageSubresourceRange nsubresourceRange(long struct) { return VkImageSubresourceRange.create(struct + VkImageViewCreateInfo.SUBRESOURCERANGE); }
 
     /** Unsafe version of {@link #sType(int) sType}. */
@@ -389,23 +382,17 @@ public class VkImageViewCreateInfo extends Struct<VkImageViewCreateInfo> impleme
         }
 
         /** @return the value of the {@code sType} field. */
-        @NativeType("VkStructureType")
-        public int sType() { return VkImageViewCreateInfo.nsType(address()); }
+        public @NativeType("VkStructureType") int sType() { return VkImageViewCreateInfo.nsType(address()); }
         /** @return the value of the {@code pNext} field. */
-        @NativeType("void const *")
-        public long pNext() { return VkImageViewCreateInfo.npNext(address()); }
+        public @NativeType("void const *") long pNext() { return VkImageViewCreateInfo.npNext(address()); }
         /** @return the value of the {@code flags} field. */
-        @NativeType("VkImageViewCreateFlags")
-        public int flags() { return VkImageViewCreateInfo.nflags(address()); }
+        public @NativeType("VkImageViewCreateFlags") int flags() { return VkImageViewCreateInfo.nflags(address()); }
         /** @return the value of the {@code image} field. */
-        @NativeType("VkImage")
-        public long image() { return VkImageViewCreateInfo.nimage(address()); }
+        public @NativeType("VkImage") long image() { return VkImageViewCreateInfo.nimage(address()); }
         /** @return the value of the {@code viewType} field. */
-        @NativeType("VkImageViewType")
-        public int viewType() { return VkImageViewCreateInfo.nviewType(address()); }
+        public @NativeType("VkImageViewType") int viewType() { return VkImageViewCreateInfo.nviewType(address()); }
         /** @return the value of the {@code format} field. */
-        @NativeType("VkFormat")
-        public int format() { return VkImageViewCreateInfo.nformat(address()); }
+        public @NativeType("VkFormat") int format() { return VkImageViewCreateInfo.nformat(address()); }
         /** @return a {@link VkComponentMapping} view of the {@code components} field. */
         public VkComponentMapping components() { return VkImageViewCreateInfo.ncomponents(address()); }
         /** @return a {@link VkImageSubresourceRange} view of the {@code subresourceRange} field. */

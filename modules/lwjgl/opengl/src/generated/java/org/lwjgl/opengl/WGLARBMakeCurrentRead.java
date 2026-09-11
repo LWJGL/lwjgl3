@@ -5,12 +5,23 @@
  */
 package org.lwjgl.opengl;
 
-import org.lwjgl.system.*;
+import java.lang.foreign.*;
 
-import static org.lwjgl.system.Checks.*;
-import static org.lwjgl.system.JNI.*;
+import org.lwjgl.system.*;
+import org.lwjgl.system.ffm.*;
+
+import static org.lwjgl.system.ffm.FFM.*;
 
 public class WGLARBMakeCurrentRead {
+
+    public static final Binding $ = ffmGenerate(Binding.class, GL.LIBRARY_CONFIG);
+
+    @FFMFunctionAddress
+    @FFMPrefix("wgl")
+    public interface Binding {
+        @FFMBooleanInt boolean MakeContextCurrentARB(MemorySegment __functionAddress, @FFMPointer long drawDC, @FFMPointer long readDC, @FFMPointer long hglrc);
+        @FFMPointer long GetCurrentReadDCARB(MemorySegment __functionAddress);
+    }
 
     public static final int
         ERROR_INVALID_PIXEL_TYPE_ARB           = 0x2043,
@@ -23,28 +34,17 @@ public class WGLARBMakeCurrentRead {
     // --- [ wglMakeContextCurrentARB ] ---
 
     /** {@code BOOL wglMakeContextCurrentARB(HDC drawDC, HDC readDC, HGLRC hglrc)} */
-    @NativeType("BOOL")
-    public static boolean wglMakeContextCurrentARB(@NativeType("HDC") long drawDC, @NativeType("HDC") long readDC, @NativeType("HGLRC") long hglrc) {
-        long __functionAddress = GL.getCapabilitiesWGL().wglMakeContextCurrentARB;
-        if (CHECKS) {
-            check(__functionAddress);
-            check(drawDC);
-            check(readDC);
-            check(hglrc);
-        }
-        return callPPPI(drawDC, readDC, hglrc, __functionAddress) != 0;
+    public static @NativeType("BOOL") boolean wglMakeContextCurrentARB(@NativeType("HDC") long drawDC, @NativeType("HDC") long readDC, @NativeType("HGLRC") long hglrc) {
+        var __functionAddress = GL.getCapabilitiesWGL().wglMakeContextCurrentARB;
+        return $.MakeContextCurrentARB(__functionAddress, drawDC, readDC, hglrc);
     }
 
     // --- [ wglGetCurrentReadDCARB ] ---
 
     /** {@code HDC wglGetCurrentReadDCARB(void)} */
-    @NativeType("HDC")
-    public static long wglGetCurrentReadDCARB() {
-        long __functionAddress = GL.getCapabilitiesWGL().wglGetCurrentReadDCARB;
-        if (CHECKS) {
-            check(__functionAddress);
-        }
-        return callP(__functionAddress);
+    public static @NativeType("HDC") long wglGetCurrentReadDCARB() {
+        var __functionAddress = GL.getCapabilitiesWGL().wglGetCurrentReadDCARB;
+        return $.GetCurrentReadDCARB(__functionAddress);
     }
 
 }

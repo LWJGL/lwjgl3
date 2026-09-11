@@ -14,7 +14,6 @@ import org.lwjgl.system.*;
 
 import static org.lwjgl.system.Checks.*;
 import static org.lwjgl.system.MemoryUtil.*;
-import static org.lwjgl.system.MemoryStack.*;
 
 /**
  * <pre>{@code
@@ -61,7 +60,7 @@ public class VkCuLaunchInfoNVX extends Struct<VkCuLaunchInfoNVX> implements Nati
         PEXTRAS;
 
     static {
-        Layout layout = __struct(
+        var layout = __struct(
             __member(4),
             __member(POINTER_SIZE),
             __member(8),
@@ -113,54 +112,41 @@ public class VkCuLaunchInfoNVX extends Struct<VkCuLaunchInfoNVX> implements Nati
      * <p>The created instance holds a strong reference to the container object.</p>
      */
     public VkCuLaunchInfoNVX(ByteBuffer container) {
-        super(memAddress(container), __checkContainer(container, SIZEOF));
+        __checkContainer(container, SIZEOF);
+        super(memAddress(container), container);
     }
 
     @Override
     public int sizeof() { return SIZEOF; }
 
     /** @return the value of the {@code sType} field. */
-    @NativeType("VkStructureType")
-    public int sType() { return nsType(address()); }
+    public @NativeType("VkStructureType") int sType() { return nsType(address()); }
     /** @return the value of the {@code pNext} field. */
-    @NativeType("void const *")
-    public long pNext() { return npNext(address()); }
+    public @NativeType("void const *") long pNext() { return npNext(address()); }
     /** @return the value of the {@code function} field. */
-    @NativeType("VkCuFunctionNVX")
-    public long function() { return nfunction(address()); }
+    public @NativeType("VkCuFunctionNVX") long function() { return nfunction(address()); }
     /** @return the value of the {@code gridDimX} field. */
-    @NativeType("uint32_t")
-    public int gridDimX() { return ngridDimX(address()); }
+    public @NativeType("uint32_t") int gridDimX() { return ngridDimX(address()); }
     /** @return the value of the {@code gridDimY} field. */
-    @NativeType("uint32_t")
-    public int gridDimY() { return ngridDimY(address()); }
+    public @NativeType("uint32_t") int gridDimY() { return ngridDimY(address()); }
     /** @return the value of the {@code gridDimZ} field. */
-    @NativeType("uint32_t")
-    public int gridDimZ() { return ngridDimZ(address()); }
+    public @NativeType("uint32_t") int gridDimZ() { return ngridDimZ(address()); }
     /** @return the value of the {@code blockDimX} field. */
-    @NativeType("uint32_t")
-    public int blockDimX() { return nblockDimX(address()); }
+    public @NativeType("uint32_t") int blockDimX() { return nblockDimX(address()); }
     /** @return the value of the {@code blockDimY} field. */
-    @NativeType("uint32_t")
-    public int blockDimY() { return nblockDimY(address()); }
+    public @NativeType("uint32_t") int blockDimY() { return nblockDimY(address()); }
     /** @return the value of the {@code blockDimZ} field. */
-    @NativeType("uint32_t")
-    public int blockDimZ() { return nblockDimZ(address()); }
+    public @NativeType("uint32_t") int blockDimZ() { return nblockDimZ(address()); }
     /** @return the value of the {@code sharedMemBytes} field. */
-    @NativeType("uint32_t")
-    public int sharedMemBytes() { return nsharedMemBytes(address()); }
+    public @NativeType("uint32_t") int sharedMemBytes() { return nsharedMemBytes(address()); }
     /** @return the value of the {@code paramCount} field. */
-    @NativeType("size_t")
-    public long paramCount() { return nparamCount(address()); }
+    public @NativeType("size_t") long paramCount() { return nparamCount(address()); }
     /** @return a {@link PointerBuffer} view of the data pointed to by the {@code pParams} field. */
-    @NativeType("void const * const *")
-    public @Nullable PointerBuffer pParams() { return npParams(address()); }
+    public @Nullable @NativeType("void const * const *") PointerBuffer pParams() { return npParams(address()); }
     /** @return the value of the {@code extraCount} field. */
-    @NativeType("size_t")
-    public long extraCount() { return nextraCount(address()); }
+    public @NativeType("size_t") long extraCount() { return nextraCount(address()); }
     /** @return a {@link PointerBuffer} view of the data pointed to by the {@code pExtras} field. */
-    @NativeType("void const * const *")
-    public @Nullable PointerBuffer pExtras() { return npExtras(address()); }
+    public @Nullable @NativeType("void const * const *") PointerBuffer pExtras() { return npExtras(address()); }
 
     /** Sets the specified value to the {@code sType} field. */
     public VkCuLaunchInfoNVX sType(@NativeType("VkStructureType") int value) { nsType(address(), value); return this; }
@@ -216,7 +202,6 @@ public class VkCuLaunchInfoNVX extends Struct<VkCuLaunchInfoNVX> implements Nati
         sharedMemBytes(sharedMemBytes);
         pParams(pParams);
         pExtras(pExtras);
-
         return this;
     }
 
@@ -246,7 +231,7 @@ public class VkCuLaunchInfoNVX extends Struct<VkCuLaunchInfoNVX> implements Nati
 
     /** Returns a new {@code VkCuLaunchInfoNVX} instance allocated with {@link BufferUtils}. */
     public static VkCuLaunchInfoNVX create() {
-        ByteBuffer container = BufferUtils.createByteBuffer(SIZEOF);
+        var container = BufferUtils.createByteBuffer(SIZEOF);
         return new VkCuLaunchInfoNVX(memAddress(container), container);
     }
 
@@ -284,7 +269,7 @@ public class VkCuLaunchInfoNVX extends Struct<VkCuLaunchInfoNVX> implements Nati
      * @param capacity the buffer capacity
      */
     public static VkCuLaunchInfoNVX.Buffer create(int capacity) {
-        ByteBuffer container = __create(capacity, SIZEOF);
+        var container = __create(capacity, SIZEOF);
         return new Buffer(memAddress(container), container, -1, 0, capacity, capacity);
     }
 
@@ -343,31 +328,31 @@ public class VkCuLaunchInfoNVX extends Struct<VkCuLaunchInfoNVX> implements Nati
 
     // -----------------------------------
 
-    /** Unsafe version of {@link #sType}. */
+    /** Unsafe version of {@link #sType() sType}. */
     public static int nsType(long struct) { return memGetInt(struct + VkCuLaunchInfoNVX.STYPE); }
-    /** Unsafe version of {@link #pNext}. */
+    /** Unsafe version of {@link #pNext() pNext}. */
     public static long npNext(long struct) { return memGetAddress(struct + VkCuLaunchInfoNVX.PNEXT); }
-    /** Unsafe version of {@link #function}. */
+    /** Unsafe version of {@link #function() function}. */
     public static long nfunction(long struct) { return memGetLong(struct + VkCuLaunchInfoNVX.FUNCTION); }
-    /** Unsafe version of {@link #gridDimX}. */
+    /** Unsafe version of {@link #gridDimX() gridDimX}. */
     public static int ngridDimX(long struct) { return memGetInt(struct + VkCuLaunchInfoNVX.GRIDDIMX); }
-    /** Unsafe version of {@link #gridDimY}. */
+    /** Unsafe version of {@link #gridDimY() gridDimY}. */
     public static int ngridDimY(long struct) { return memGetInt(struct + VkCuLaunchInfoNVX.GRIDDIMY); }
-    /** Unsafe version of {@link #gridDimZ}. */
+    /** Unsafe version of {@link #gridDimZ() gridDimZ}. */
     public static int ngridDimZ(long struct) { return memGetInt(struct + VkCuLaunchInfoNVX.GRIDDIMZ); }
-    /** Unsafe version of {@link #blockDimX}. */
+    /** Unsafe version of {@link #blockDimX() blockDimX}. */
     public static int nblockDimX(long struct) { return memGetInt(struct + VkCuLaunchInfoNVX.BLOCKDIMX); }
-    /** Unsafe version of {@link #blockDimY}. */
+    /** Unsafe version of {@link #blockDimY() blockDimY}. */
     public static int nblockDimY(long struct) { return memGetInt(struct + VkCuLaunchInfoNVX.BLOCKDIMY); }
-    /** Unsafe version of {@link #blockDimZ}. */
+    /** Unsafe version of {@link #blockDimZ() blockDimZ}. */
     public static int nblockDimZ(long struct) { return memGetInt(struct + VkCuLaunchInfoNVX.BLOCKDIMZ); }
-    /** Unsafe version of {@link #sharedMemBytes}. */
+    /** Unsafe version of {@link #sharedMemBytes() sharedMemBytes}. */
     public static int nsharedMemBytes(long struct) { return memGetInt(struct + VkCuLaunchInfoNVX.SHAREDMEMBYTES); }
-    /** Unsafe version of {@link #paramCount}. */
+    /** Unsafe version of {@link #paramCount() paramCount}. */
     public static long nparamCount(long struct) { return memGetAddress(struct + VkCuLaunchInfoNVX.PARAMCOUNT); }
     /** Unsafe version of {@link #pParams() pParams}. */
     public static @Nullable PointerBuffer npParams(long struct) { return memPointerBufferSafe(memGetAddress(struct + VkCuLaunchInfoNVX.PPARAMS), (int)nparamCount(struct)); }
-    /** Unsafe version of {@link #extraCount}. */
+    /** Unsafe version of {@link #extraCount() extraCount}. */
     public static long nextraCount(long struct) { return memGetAddress(struct + VkCuLaunchInfoNVX.EXTRACOUNT); }
     /** Unsafe version of {@link #pExtras() pExtras}. */
     public static @Nullable PointerBuffer npExtras(long struct) { return memPointerBufferSafe(memGetAddress(struct + VkCuLaunchInfoNVX.PEXTRAS), (int)nextraCount(struct)); }
@@ -395,11 +380,17 @@ public class VkCuLaunchInfoNVX extends Struct<VkCuLaunchInfoNVX> implements Nati
     /** Sets the specified value to the {@code paramCount} field of the specified {@code struct}. */
     public static void nparamCount(long struct, long value) { memPutAddress(struct + VkCuLaunchInfoNVX.PARAMCOUNT, value); }
     /** Unsafe version of {@link #pParams(PointerBuffer) pParams}. */
-    public static void npParams(long struct, @Nullable PointerBuffer value) { memPutAddress(struct + VkCuLaunchInfoNVX.PPARAMS, memAddressSafe(value)); nparamCount(struct, value == null ? 0 : value.remaining()); }
+    public static void npParams(long struct, @Nullable PointerBuffer value) {
+        memPutAddress(struct + VkCuLaunchInfoNVX.PPARAMS, memAddressSafe(value));
+        nparamCount(struct, value == null ? 0 : value.remaining());
+    }
     /** Sets the specified value to the {@code extraCount} field of the specified {@code struct}. */
     public static void nextraCount(long struct, long value) { memPutAddress(struct + VkCuLaunchInfoNVX.EXTRACOUNT, value); }
     /** Unsafe version of {@link #pExtras(PointerBuffer) pExtras}. */
-    public static void npExtras(long struct, @Nullable PointerBuffer value) { memPutAddress(struct + VkCuLaunchInfoNVX.PEXTRAS, memAddressSafe(value)); nextraCount(struct, value == null ? 0 : value.remaining()); }
+    public static void npExtras(long struct, @Nullable PointerBuffer value) {
+        memPutAddress(struct + VkCuLaunchInfoNVX.PEXTRAS, memAddressSafe(value));
+        nextraCount(struct, value == null ? 0 : value.remaining());
+    }
 
     /**
      * Validates pointer members that should not be {@code NULL}.
@@ -459,47 +450,33 @@ public class VkCuLaunchInfoNVX extends Struct<VkCuLaunchInfoNVX> implements Nati
         }
 
         /** @return the value of the {@code sType} field. */
-        @NativeType("VkStructureType")
-        public int sType() { return VkCuLaunchInfoNVX.nsType(address()); }
+        public @NativeType("VkStructureType") int sType() { return VkCuLaunchInfoNVX.nsType(address()); }
         /** @return the value of the {@code pNext} field. */
-        @NativeType("void const *")
-        public long pNext() { return VkCuLaunchInfoNVX.npNext(address()); }
+        public @NativeType("void const *") long pNext() { return VkCuLaunchInfoNVX.npNext(address()); }
         /** @return the value of the {@code function} field. */
-        @NativeType("VkCuFunctionNVX")
-        public long function() { return VkCuLaunchInfoNVX.nfunction(address()); }
+        public @NativeType("VkCuFunctionNVX") long function() { return VkCuLaunchInfoNVX.nfunction(address()); }
         /** @return the value of the {@code gridDimX} field. */
-        @NativeType("uint32_t")
-        public int gridDimX() { return VkCuLaunchInfoNVX.ngridDimX(address()); }
+        public @NativeType("uint32_t") int gridDimX() { return VkCuLaunchInfoNVX.ngridDimX(address()); }
         /** @return the value of the {@code gridDimY} field. */
-        @NativeType("uint32_t")
-        public int gridDimY() { return VkCuLaunchInfoNVX.ngridDimY(address()); }
+        public @NativeType("uint32_t") int gridDimY() { return VkCuLaunchInfoNVX.ngridDimY(address()); }
         /** @return the value of the {@code gridDimZ} field. */
-        @NativeType("uint32_t")
-        public int gridDimZ() { return VkCuLaunchInfoNVX.ngridDimZ(address()); }
+        public @NativeType("uint32_t") int gridDimZ() { return VkCuLaunchInfoNVX.ngridDimZ(address()); }
         /** @return the value of the {@code blockDimX} field. */
-        @NativeType("uint32_t")
-        public int blockDimX() { return VkCuLaunchInfoNVX.nblockDimX(address()); }
+        public @NativeType("uint32_t") int blockDimX() { return VkCuLaunchInfoNVX.nblockDimX(address()); }
         /** @return the value of the {@code blockDimY} field. */
-        @NativeType("uint32_t")
-        public int blockDimY() { return VkCuLaunchInfoNVX.nblockDimY(address()); }
+        public @NativeType("uint32_t") int blockDimY() { return VkCuLaunchInfoNVX.nblockDimY(address()); }
         /** @return the value of the {@code blockDimZ} field. */
-        @NativeType("uint32_t")
-        public int blockDimZ() { return VkCuLaunchInfoNVX.nblockDimZ(address()); }
+        public @NativeType("uint32_t") int blockDimZ() { return VkCuLaunchInfoNVX.nblockDimZ(address()); }
         /** @return the value of the {@code sharedMemBytes} field. */
-        @NativeType("uint32_t")
-        public int sharedMemBytes() { return VkCuLaunchInfoNVX.nsharedMemBytes(address()); }
+        public @NativeType("uint32_t") int sharedMemBytes() { return VkCuLaunchInfoNVX.nsharedMemBytes(address()); }
         /** @return the value of the {@code paramCount} field. */
-        @NativeType("size_t")
-        public long paramCount() { return VkCuLaunchInfoNVX.nparamCount(address()); }
+        public @NativeType("size_t") long paramCount() { return VkCuLaunchInfoNVX.nparamCount(address()); }
         /** @return a {@link PointerBuffer} view of the data pointed to by the {@code pParams} field. */
-        @NativeType("void const * const *")
-        public @Nullable PointerBuffer pParams() { return VkCuLaunchInfoNVX.npParams(address()); }
+        public @Nullable @NativeType("void const * const *") PointerBuffer pParams() { return VkCuLaunchInfoNVX.npParams(address()); }
         /** @return the value of the {@code extraCount} field. */
-        @NativeType("size_t")
-        public long extraCount() { return VkCuLaunchInfoNVX.nextraCount(address()); }
+        public @NativeType("size_t") long extraCount() { return VkCuLaunchInfoNVX.nextraCount(address()); }
         /** @return a {@link PointerBuffer} view of the data pointed to by the {@code pExtras} field. */
-        @NativeType("void const * const *")
-        public @Nullable PointerBuffer pExtras() { return VkCuLaunchInfoNVX.npExtras(address()); }
+        public @Nullable @NativeType("void const * const *") PointerBuffer pExtras() { return VkCuLaunchInfoNVX.npExtras(address()); }
 
         /** Sets the specified value to the {@code sType} field. */
         public VkCuLaunchInfoNVX.Buffer sType(@NativeType("VkStructureType") int value) { VkCuLaunchInfoNVX.nsType(address(), value); return this; }

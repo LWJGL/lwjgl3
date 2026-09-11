@@ -14,7 +14,6 @@ import org.lwjgl.system.*;
 
 import static org.lwjgl.system.Checks.*;
 import static org.lwjgl.system.MemoryUtil.*;
-import static org.lwjgl.system.MemoryStack.*;
 
 /**
  * <pre>{@code
@@ -38,7 +37,7 @@ public class SpvcEntryPoint extends Struct<SpvcEntryPoint> implements NativeReso
         NAME;
 
     static {
-        Layout layout = __struct(
+        var layout = __struct(
             __member(4),
             __member(POINTER_SIZE)
         );
@@ -66,21 +65,19 @@ public class SpvcEntryPoint extends Struct<SpvcEntryPoint> implements NativeReso
      * <p>The created instance holds a strong reference to the container object.</p>
      */
     public SpvcEntryPoint(ByteBuffer container) {
-        super(memAddress(container), __checkContainer(container, SIZEOF));
+        __checkContainer(container, SIZEOF);
+        super(memAddress(container), container);
     }
 
     @Override
     public int sizeof() { return SIZEOF; }
 
     /** @return the value of the {@code execution_model} field. */
-    @NativeType("SpvExecutionModel")
-    public int execution_model() { return nexecution_model(address()); }
+    public @NativeType("SpvExecutionModel") int execution_model() { return nexecution_model(address()); }
     /** @return a {@link ByteBuffer} view of the null-terminated string pointed to by the {@code name} field. */
-    @NativeType("char const *")
-    public ByteBuffer name() { return nname(address()); }
+    public @NativeType("char const *") ByteBuffer name() { return nname(address()); }
     /** @return the null-terminated string pointed to by the {@code name} field. */
-    @NativeType("char const *")
-    public String nameString() { return nnameString(address()); }
+    public @NativeType("char const *") String nameString() { return nnameString(address()); }
 
     /** Sets the specified value to the {@code execution_model} field. */
     public SpvcEntryPoint execution_model(@NativeType("SpvExecutionModel") int value) { nexecution_model(address(), value); return this; }
@@ -94,7 +91,6 @@ public class SpvcEntryPoint extends Struct<SpvcEntryPoint> implements NativeReso
     ) {
         execution_model(execution_model);
         name(name);
-
         return this;
     }
 
@@ -124,7 +120,7 @@ public class SpvcEntryPoint extends Struct<SpvcEntryPoint> implements NativeReso
 
     /** Returns a new {@code SpvcEntryPoint} instance allocated with {@link BufferUtils}. */
     public static SpvcEntryPoint create() {
-        ByteBuffer container = BufferUtils.createByteBuffer(SIZEOF);
+        var container = BufferUtils.createByteBuffer(SIZEOF);
         return new SpvcEntryPoint(memAddress(container), container);
     }
 
@@ -162,7 +158,7 @@ public class SpvcEntryPoint extends Struct<SpvcEntryPoint> implements NativeReso
      * @param capacity the buffer capacity
      */
     public static SpvcEntryPoint.Buffer create(int capacity) {
-        ByteBuffer container = __create(capacity, SIZEOF);
+        var container = __create(capacity, SIZEOF);
         return new Buffer(memAddress(container), container, -1, 0, capacity, capacity);
     }
 
@@ -221,18 +217,20 @@ public class SpvcEntryPoint extends Struct<SpvcEntryPoint> implements NativeReso
 
     // -----------------------------------
 
-    /** Unsafe version of {@link #execution_model}. */
+    /** Unsafe version of {@link #execution_model() execution_model}. */
     public static int nexecution_model(long struct) { return memGetInt(struct + SpvcEntryPoint.EXECUTION_MODEL); }
-    /** Unsafe version of {@link #name}. */
+    /** Unsafe version of {@link #name() name}. */
     public static ByteBuffer nname(long struct) { return memByteBufferNT1(memGetAddress(struct + SpvcEntryPoint.NAME)); }
-    /** Unsafe version of {@link #nameString}. */
+    /** Unsafe version of {@link #nameString() nameString}. */
     public static String nnameString(long struct) { return memUTF8(memGetAddress(struct + SpvcEntryPoint.NAME)); }
 
     /** Unsafe version of {@link #execution_model(int) execution_model}. */
     public static void nexecution_model(long struct, int value) { memPutInt(struct + SpvcEntryPoint.EXECUTION_MODEL, value); }
     /** Unsafe version of {@link #name(ByteBuffer) name}. */
     public static void nname(long struct, ByteBuffer value) {
-        if (CHECKS) { checkNT1(value); }
+        if (CHECKS) {
+            checkNT1(value);
+        }
         memPutAddress(struct + SpvcEntryPoint.NAME, memAddress(value));
     }
 
@@ -289,14 +287,11 @@ public class SpvcEntryPoint extends Struct<SpvcEntryPoint> implements NativeReso
         }
 
         /** @return the value of the {@code execution_model} field. */
-        @NativeType("SpvExecutionModel")
-        public int execution_model() { return SpvcEntryPoint.nexecution_model(address()); }
+        public @NativeType("SpvExecutionModel") int execution_model() { return SpvcEntryPoint.nexecution_model(address()); }
         /** @return a {@link ByteBuffer} view of the null-terminated string pointed to by the {@code name} field. */
-        @NativeType("char const *")
-        public ByteBuffer name() { return SpvcEntryPoint.nname(address()); }
+        public @NativeType("char const *") ByteBuffer name() { return SpvcEntryPoint.nname(address()); }
         /** @return the null-terminated string pointed to by the {@code name} field. */
-        @NativeType("char const *")
-        public String nameString() { return SpvcEntryPoint.nnameString(address()); }
+        public @NativeType("char const *") String nameString() { return SpvcEntryPoint.nnameString(address()); }
 
         /** Sets the specified value to the {@code execution_model} field. */
         public SpvcEntryPoint.Buffer execution_model(@NativeType("SpvExecutionModel") int value) { SpvcEntryPoint.nexecution_model(address(), value); return this; }

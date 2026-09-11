@@ -7,39 +7,33 @@ package org.lwjgl.opengl;
 
 import org.jspecify.annotations.*;
 
+import java.lang.foreign.*;
 import java.nio.*;
 
 import org.lwjgl.system.*;
+import org.lwjgl.system.ffm.*;
 
 import static org.lwjgl.system.APIUtil.*;
 import static org.lwjgl.system.Checks.*;
-import static org.lwjgl.system.JNI.*;
 import static org.lwjgl.system.MemoryStack.*;
 import static org.lwjgl.system.MemoryUtil.*;
-
-import org.lwjgl.system.windows.*;
+import static org.lwjgl.system.ffm.FFM.*;
 
 public class WGL {
 
-    static { GL.initialize(); }
+    public static final Binding $ = ffmGenerate(Binding.class, GL.LIBRARY_CONFIG);
 
-    /** Contains the function pointers loaded from {@code GL.getFunctionProvider()}. */
-    public static final class Functions {
-
-        private Functions() {}
-
-        /** Function address. */
-        public static final long
-            CreateContext      = apiGetFunctionAddress(GL.getFunctionProvider(), "wglCreateContext"),
-            CreateLayerContext = apiGetFunctionAddress(GL.getFunctionProvider(), "wglCreateLayerContext"),
-            CopyContext        = apiGetFunctionAddress(GL.getFunctionProvider(), "wglCopyContext"),
-            DeleteContext      = apiGetFunctionAddress(GL.getFunctionProvider(), "wglDeleteContext"),
-            GetCurrentContext  = apiGetFunctionAddress(GL.getFunctionProvider(), "wglGetCurrentContext"),
-            GetCurrentDC       = apiGetFunctionAddress(GL.getFunctionProvider(), "wglGetCurrentDC"),
-            GetProcAddress     = apiGetFunctionAddress(GL.getFunctionProvider(), "wglGetProcAddress"),
-            MakeCurrent        = apiGetFunctionAddress(GL.getFunctionProvider(), "wglMakeCurrent"),
-            ShareLists         = apiGetFunctionAddress(GL.getFunctionProvider(), "wglShareLists");
-
+    @FFMPrefix("wgl")
+    public interface Binding {
+        @FFMPointer long CreateContext(@FFMCaptureCallState("GetLastError") MemorySegment _GetLastError, @FFMPointer long hdc);
+        @FFMPointer long CreateLayerContext(@FFMCaptureCallState("GetLastError") MemorySegment _GetLastError, @FFMPointer long hdc, int layerPlane);
+        @FFMBooleanInt boolean CopyContext(@FFMCaptureCallState("GetLastError") MemorySegment _GetLastError, @FFMPointer long src, @FFMPointer long dst, @FFMUnsigned int mask);
+        @FFMBooleanInt boolean DeleteContext(@FFMCaptureCallState("GetLastError") MemorySegment _GetLastError, @FFMPointer long context);
+        @FFMPointer long GetCurrentContext(@FFMCaptureCallState("GetLastError") MemorySegment _GetLastError);
+        @FFMPointer long GetCurrentDC();
+        @FFMPointer long GetProcAddress(@FFMCaptureCallState("GetLastError") MemorySegment _GetLastError, @FFMPointer long proc);
+        @FFMBooleanInt boolean MakeCurrent(@FFMCaptureCallState("GetLastError") MemorySegment _GetLastError, @FFMNullable @FFMPointer long hdc, @FFMNullable @FFMPointer long hglrc);
+        @FFMBooleanInt boolean ShareLists(@FFMCaptureCallState("GetLastError") MemorySegment _GetLastError, @FFMPointer long hglrc1, @FFMPointer long hglrc2);
     }
 
     public static final int
@@ -86,20 +80,19 @@ public class WGL {
     // --- [ wglCreateContext ] ---
 
     /** {@code HGLRC wglCreateContext(HDC hdc)} */
-    public static native long nwglCreateContext(long _GetLastError, long hdc, long __functionAddress);
-
-    /** {@code HGLRC wglCreateContext(HDC hdc)} */
     public static long nwglCreateContext(long _GetLastError, long hdc) {
-        long __functionAddress = Functions.CreateContext;
-        if (CHECKS) {
-            check(hdc);
+        try (var stack = stackPush()) {
+            var __state = MemorySegment.ofAddress(stack.nmalloc(CAPTURE_STATE_LAYOUT_ALIGNMENT, CAPTURE_STATE_LAYOUT_SIZE)).reinterpret(CAPTURE_STATE_LAYOUT_SIZE);
+            long __result = $.CreateContext(__state, hdc);
+            if (_GetLastError != NULL) {
+                memPutInt(_GetLastError, memGetInt(__state.address() + CAPTURE_STATE_OFFSET_GetLastError));
+            }
+            return __result;
         }
-        return nwglCreateContext(_GetLastError, hdc, __functionAddress);
     }
 
     /** {@code HGLRC wglCreateContext(HDC hdc)} */
-    @NativeType("HGLRC")
-    public static long wglCreateContext(@NativeType("DWORD *") @Nullable IntBuffer _GetLastError, @NativeType("HDC") long hdc) {
+    public static @NativeType("HGLRC") long wglCreateContext(@Nullable @NativeType("DWORD *") IntBuffer _GetLastError, @NativeType("HDC") long hdc) {
         if (CHECKS) {
             checkSafe(_GetLastError, 1);
         }
@@ -109,20 +102,19 @@ public class WGL {
     // --- [ wglCreateLayerContext ] ---
 
     /** {@code HGLRC wglCreateLayerContext(HDC hdc, int layerPlane)} */
-    public static native long nwglCreateLayerContext(long _GetLastError, long hdc, int layerPlane, long __functionAddress);
-
-    /** {@code HGLRC wglCreateLayerContext(HDC hdc, int layerPlane)} */
     public static long nwglCreateLayerContext(long _GetLastError, long hdc, int layerPlane) {
-        long __functionAddress = Functions.CreateLayerContext;
-        if (CHECKS) {
-            check(hdc);
+        try (var stack = stackPush()) {
+            var __state = MemorySegment.ofAddress(stack.nmalloc(CAPTURE_STATE_LAYOUT_ALIGNMENT, CAPTURE_STATE_LAYOUT_SIZE)).reinterpret(CAPTURE_STATE_LAYOUT_SIZE);
+            long __result = $.CreateLayerContext(__state, hdc, layerPlane);
+            if (_GetLastError != NULL) {
+                memPutInt(_GetLastError, memGetInt(__state.address() + CAPTURE_STATE_OFFSET_GetLastError));
+            }
+            return __result;
         }
-        return nwglCreateLayerContext(_GetLastError, hdc, layerPlane, __functionAddress);
     }
 
     /** {@code HGLRC wglCreateLayerContext(HDC hdc, int layerPlane)} */
-    @NativeType("HGLRC")
-    public static long wglCreateLayerContext(@NativeType("DWORD *") @Nullable IntBuffer _GetLastError, @NativeType("HDC") long hdc, int layerPlane) {
+    public static @NativeType("HGLRC") long wglCreateLayerContext(@Nullable @NativeType("DWORD *") IntBuffer _GetLastError, @NativeType("HDC") long hdc, int layerPlane) {
         if (CHECKS) {
             checkSafe(_GetLastError, 1);
         }
@@ -132,21 +124,19 @@ public class WGL {
     // --- [ wglCopyContext ] ---
 
     /** {@code BOOL wglCopyContext(HGLRC src, HGLRC dst, UINT mask)} */
-    public static native int nwglCopyContext(long _GetLastError, long src, long dst, int mask, long __functionAddress);
-
-    /** {@code BOOL wglCopyContext(HGLRC src, HGLRC dst, UINT mask)} */
     public static int nwglCopyContext(long _GetLastError, long src, long dst, int mask) {
-        long __functionAddress = Functions.CopyContext;
-        if (CHECKS) {
-            check(src);
-            check(dst);
+        try (var stack = stackPush()) {
+            var __state = MemorySegment.ofAddress(stack.nmalloc(CAPTURE_STATE_LAYOUT_ALIGNMENT, CAPTURE_STATE_LAYOUT_SIZE)).reinterpret(CAPTURE_STATE_LAYOUT_SIZE);
+            int __result = $.CopyContext(__state, src, dst, mask) ? 1 : 0;
+            if (_GetLastError != NULL) {
+                memPutInt(_GetLastError, memGetInt(__state.address() + CAPTURE_STATE_OFFSET_GetLastError));
+            }
+            return __result;
         }
-        return nwglCopyContext(_GetLastError, src, dst, mask, __functionAddress);
     }
 
     /** {@code BOOL wglCopyContext(HGLRC src, HGLRC dst, UINT mask)} */
-    @NativeType("BOOL")
-    public static boolean wglCopyContext(@NativeType("DWORD *") @Nullable IntBuffer _GetLastError, @NativeType("HGLRC") long src, @NativeType("HGLRC") long dst, @NativeType("UINT") int mask) {
+    public static @NativeType("BOOL") boolean wglCopyContext(@Nullable @NativeType("DWORD *") IntBuffer _GetLastError, @NativeType("HGLRC") long src, @NativeType("HGLRC") long dst, @NativeType("UINT") int mask) {
         if (CHECKS) {
             checkSafe(_GetLastError, 1);
         }
@@ -156,20 +146,19 @@ public class WGL {
     // --- [ wglDeleteContext ] ---
 
     /** {@code BOOL wglDeleteContext(HGLRC context)} */
-    public static native int nwglDeleteContext(long _GetLastError, long context, long __functionAddress);
-
-    /** {@code BOOL wglDeleteContext(HGLRC context)} */
     public static int nwglDeleteContext(long _GetLastError, long context) {
-        long __functionAddress = Functions.DeleteContext;
-        if (CHECKS) {
-            check(context);
+        try (var stack = stackPush()) {
+            var __state = MemorySegment.ofAddress(stack.nmalloc(CAPTURE_STATE_LAYOUT_ALIGNMENT, CAPTURE_STATE_LAYOUT_SIZE)).reinterpret(CAPTURE_STATE_LAYOUT_SIZE);
+            int __result = $.DeleteContext(__state, context) ? 1 : 0;
+            if (_GetLastError != NULL) {
+                memPutInt(_GetLastError, memGetInt(__state.address() + CAPTURE_STATE_OFFSET_GetLastError));
+            }
+            return __result;
         }
-        return nwglDeleteContext(_GetLastError, context, __functionAddress);
     }
 
     /** {@code BOOL wglDeleteContext(HGLRC context)} */
-    @NativeType("BOOL")
-    public static boolean wglDeleteContext(@NativeType("DWORD *") @Nullable IntBuffer _GetLastError, @NativeType("HGLRC") long context) {
+    public static @NativeType("BOOL") boolean wglDeleteContext(@Nullable @NativeType("DWORD *") IntBuffer _GetLastError, @NativeType("HGLRC") long context) {
         if (CHECKS) {
             checkSafe(_GetLastError, 1);
         }
@@ -179,17 +168,19 @@ public class WGL {
     // --- [ wglGetCurrentContext ] ---
 
     /** {@code HGLRC wglGetCurrentContext(void)} */
-    public static native long nwglGetCurrentContext(long _GetLastError, long __functionAddress);
-
-    /** {@code HGLRC wglGetCurrentContext(void)} */
     public static long nwglGetCurrentContext(long _GetLastError) {
-        long __functionAddress = Functions.GetCurrentContext;
-        return nwglGetCurrentContext(_GetLastError, __functionAddress);
+        try (var stack = stackPush()) {
+            var __state = MemorySegment.ofAddress(stack.nmalloc(CAPTURE_STATE_LAYOUT_ALIGNMENT, CAPTURE_STATE_LAYOUT_SIZE)).reinterpret(CAPTURE_STATE_LAYOUT_SIZE);
+            long __result = $.GetCurrentContext(__state);
+            if (_GetLastError != NULL) {
+                memPutInt(_GetLastError, memGetInt(__state.address() + CAPTURE_STATE_OFFSET_GetLastError));
+            }
+            return __result;
+        }
     }
 
     /** {@code HGLRC wglGetCurrentContext(void)} */
-    @NativeType("HGLRC")
-    public static long wglGetCurrentContext(@NativeType("DWORD *") @Nullable IntBuffer _GetLastError) {
+    public static @NativeType("HGLRC") long wglGetCurrentContext(@Nullable @NativeType("DWORD *") IntBuffer _GetLastError) {
         if (CHECKS) {
             checkSafe(_GetLastError, 1);
         }
@@ -199,26 +190,26 @@ public class WGL {
     // --- [ wglGetCurrentDC ] ---
 
     /** {@code HDC wglGetCurrentDC(void)} */
-    @NativeType("HDC")
-    public static long wglGetCurrentDC() {
-        long __functionAddress = Functions.GetCurrentDC;
-        return callP(__functionAddress);
+    public static @NativeType("HDC") long wglGetCurrentDC() {
+        return $.GetCurrentDC();
     }
 
     // --- [ wglGetProcAddress ] ---
 
     /** {@code PROC wglGetProcAddress(LPCSTR proc)} */
-    public static native long nwglGetProcAddress(long _GetLastError, long proc, long __functionAddress);
-
-    /** {@code PROC wglGetProcAddress(LPCSTR proc)} */
     public static long nwglGetProcAddress(long _GetLastError, long proc) {
-        long __functionAddress = Functions.GetProcAddress;
-        return nwglGetProcAddress(_GetLastError, proc, __functionAddress);
+        try (var stack = stackPush()) {
+            var __state = MemorySegment.ofAddress(stack.nmalloc(CAPTURE_STATE_LAYOUT_ALIGNMENT, CAPTURE_STATE_LAYOUT_SIZE)).reinterpret(CAPTURE_STATE_LAYOUT_SIZE);
+            long __result = $.GetProcAddress(__state, proc);
+            if (_GetLastError != NULL) {
+                memPutInt(_GetLastError, memGetInt(__state.address() + CAPTURE_STATE_OFFSET_GetLastError));
+            }
+            return __result;
+        }
     }
 
     /** {@code PROC wglGetProcAddress(LPCSTR proc)} */
-    @NativeType("PROC")
-    public static long wglGetProcAddress(@NativeType("DWORD *") @Nullable IntBuffer _GetLastError, @NativeType("LPCSTR") ByteBuffer proc) {
+    public static @NativeType("PROC") long wglGetProcAddress(@Nullable @NativeType("DWORD *") IntBuffer _GetLastError, @NativeType("LPCSTR") ByteBuffer proc) {
         if (CHECKS) {
             checkSafe(_GetLastError, 1);
             checkNT1(proc);
@@ -227,15 +218,15 @@ public class WGL {
     }
 
     /** {@code PROC wglGetProcAddress(LPCSTR proc)} */
-    @NativeType("PROC")
-    public static long wglGetProcAddress(@NativeType("DWORD *") @Nullable IntBuffer _GetLastError, @NativeType("LPCSTR") CharSequence proc) {
+    public static @NativeType("PROC") long wglGetProcAddress(@Nullable @NativeType("DWORD *") IntBuffer _GetLastError, @NativeType("LPCSTR") CharSequence proc) {
         if (CHECKS) {
             checkSafe(_GetLastError, 1);
         }
-        MemoryStack stack = stackGet(); int stackPointer = stack.getPointer();
+        var stack = stackGet();
+        var stackPointer = stack.getPointer();
         try {
             stack.nASCII(proc, true);
-            long procEncoded = stack.getPointerAddress();
+            var procEncoded = stack.getPointerAddress();
             return nwglGetProcAddress(memAddressSafe(_GetLastError), procEncoded);
         } finally {
             stack.setPointer(stackPointer);
@@ -245,17 +236,19 @@ public class WGL {
     // --- [ wglMakeCurrent ] ---
 
     /** {@code BOOL wglMakeCurrent(HDC hdc, HGLRC hglrc)} */
-    public static native int nwglMakeCurrent(long _GetLastError, long hdc, long hglrc, long __functionAddress);
-
-    /** {@code BOOL wglMakeCurrent(HDC hdc, HGLRC hglrc)} */
     public static int nwglMakeCurrent(long _GetLastError, long hdc, long hglrc) {
-        long __functionAddress = Functions.MakeCurrent;
-        return nwglMakeCurrent(_GetLastError, hdc, hglrc, __functionAddress);
+        try (var stack = stackPush()) {
+            var __state = MemorySegment.ofAddress(stack.nmalloc(CAPTURE_STATE_LAYOUT_ALIGNMENT, CAPTURE_STATE_LAYOUT_SIZE)).reinterpret(CAPTURE_STATE_LAYOUT_SIZE);
+            int __result = $.MakeCurrent(__state, hdc, hglrc) ? 1 : 0;
+            if (_GetLastError != NULL) {
+                memPutInt(_GetLastError, memGetInt(__state.address() + CAPTURE_STATE_OFFSET_GetLastError));
+            }
+            return __result;
+        }
     }
 
     /** {@code BOOL wglMakeCurrent(HDC hdc, HGLRC hglrc)} */
-    @NativeType("BOOL")
-    public static boolean wglMakeCurrent(@NativeType("DWORD *") @Nullable IntBuffer _GetLastError, @NativeType("HDC") long hdc, @NativeType("HGLRC") long hglrc) {
+    public static @NativeType("BOOL") boolean wglMakeCurrent(@Nullable @NativeType("DWORD *") IntBuffer _GetLastError, @NativeType("HDC") long hdc, @NativeType("HGLRC") long hglrc) {
         if (CHECKS) {
             checkSafe(_GetLastError, 1);
         }
@@ -265,21 +258,19 @@ public class WGL {
     // --- [ wglShareLists ] ---
 
     /** {@code BOOL wglShareLists(HGLRC hglrc1, HGLRC hglrc2)} */
-    public static native int nwglShareLists(long _GetLastError, long hglrc1, long hglrc2, long __functionAddress);
-
-    /** {@code BOOL wglShareLists(HGLRC hglrc1, HGLRC hglrc2)} */
     public static int nwglShareLists(long _GetLastError, long hglrc1, long hglrc2) {
-        long __functionAddress = Functions.ShareLists;
-        if (CHECKS) {
-            check(hglrc1);
-            check(hglrc2);
+        try (var stack = stackPush()) {
+            var __state = MemorySegment.ofAddress(stack.nmalloc(CAPTURE_STATE_LAYOUT_ALIGNMENT, CAPTURE_STATE_LAYOUT_SIZE)).reinterpret(CAPTURE_STATE_LAYOUT_SIZE);
+            int __result = $.ShareLists(__state, hglrc1, hglrc2) ? 1 : 0;
+            if (_GetLastError != NULL) {
+                memPutInt(_GetLastError, memGetInt(__state.address() + CAPTURE_STATE_OFFSET_GetLastError));
+            }
+            return __result;
         }
-        return nwglShareLists(_GetLastError, hglrc1, hglrc2, __functionAddress);
     }
 
     /** {@code BOOL wglShareLists(HGLRC hglrc1, HGLRC hglrc2)} */
-    @NativeType("BOOL")
-    public static boolean wglShareLists(@NativeType("DWORD *") @Nullable IntBuffer _GetLastError, @NativeType("HGLRC") long hglrc1, @NativeType("HGLRC") long hglrc2) {
+    public static @NativeType("BOOL") boolean wglShareLists(@Nullable @NativeType("DWORD *") IntBuffer _GetLastError, @NativeType("HGLRC") long hglrc1, @NativeType("HGLRC") long hglrc2) {
         if (CHECKS) {
             checkSafe(_GetLastError, 1);
         }

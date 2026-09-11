@@ -9,8 +9,6 @@ import java.nio.*;
 
 import org.lwjgl.system.*;
 
-import static org.lwjgl.system.Checks.*;
-import static org.lwjgl.system.JNI.*;
 import static org.lwjgl.system.MemoryStack.*;
 import static org.lwjgl.system.MemoryUtil.*;
 
@@ -37,11 +35,11 @@ public class APPLEFence {
     }
 
     /** {@code void glGenFencesAPPLE(GLsizei n, GLuint * fences)} */
-    @NativeType("void")
-    public static int glGenFencesAPPLE() {
-        MemoryStack stack = stackGet(); int stackPointer = stack.getPointer();
+    public static @NativeType("void") int glGenFencesAPPLE() {
+        var stack = stackGet();
+        var stackPointer = stack.getPointer();
         try {
-            IntBuffer fences = stack.callocInt(1);
+            var fences = stack.callocInt(1);
             nglGenFencesAPPLE(1, memAddress(fences));
             return fences.get(0);
         } finally {
@@ -61,9 +59,10 @@ public class APPLEFence {
 
     /** {@code void glDeleteFencesAPPLE(GLsizei n, GLuint const * fences)} */
     public static void glDeleteFencesAPPLE(@NativeType("GLuint const *") int fence) {
-        MemoryStack stack = stackGet(); int stackPointer = stack.getPointer();
+        var stack = stackGet();
+        var stackPointer = stack.getPointer();
         try {
-            IntBuffer fences = stack.ints(fence);
+            var fences = stack.ints(fence);
             nglDeleteFencesAPPLE(1, memAddress(fences));
         } finally {
             stack.setPointer(stackPointer);
@@ -78,14 +77,12 @@ public class APPLEFence {
     // --- [ glIsFenceAPPLE ] ---
 
     /** {@code GLboolean glIsFenceAPPLE(GLuint fence)} */
-    @NativeType("GLboolean")
-    public static native boolean glIsFenceAPPLE(@NativeType("GLuint") int fence);
+    public static native @NativeType("GLboolean") boolean glIsFenceAPPLE(@NativeType("GLuint") int fence);
 
     // --- [ glTestFenceAPPLE ] ---
 
     /** {@code GLboolean glTestFenceAPPLE(GLuint fence)} */
-    @NativeType("GLboolean")
-    public static native boolean glTestFenceAPPLE(@NativeType("GLuint") int fence);
+    public static native @NativeType("GLboolean") boolean glTestFenceAPPLE(@NativeType("GLuint") int fence);
 
     // --- [ glFinishFenceAPPLE ] ---
 
@@ -95,30 +92,11 @@ public class APPLEFence {
     // --- [ glTestObjectAPPLE ] ---
 
     /** {@code GLboolean glTestObjectAPPLE(GLenum object, GLuint name)} */
-    @NativeType("GLboolean")
-    public static native boolean glTestObjectAPPLE(@NativeType("GLenum") int object, @NativeType("GLuint") int name);
+    public static native @NativeType("GLboolean") boolean glTestObjectAPPLE(@NativeType("GLenum") int object, @NativeType("GLuint") int name);
 
     // --- [ glFinishObjectAPPLE ] ---
 
     /** {@code void glFinishObjectAPPLE(GLenum object, GLint name)} */
     public static native void glFinishObjectAPPLE(@NativeType("GLenum") int object, @NativeType("GLint") int name);
-
-    /** {@code void glGenFencesAPPLE(GLsizei n, GLuint * fences)} */
-    public static void glGenFencesAPPLE(@NativeType("GLuint *") int[] fences) {
-        long __functionAddress = GL.getICD().glGenFencesAPPLE;
-        if (CHECKS) {
-            check(__functionAddress);
-        }
-        callPV(fences.length, fences, __functionAddress);
-    }
-
-    /** {@code void glDeleteFencesAPPLE(GLsizei n, GLuint const * fences)} */
-    public static void glDeleteFencesAPPLE(@NativeType("GLuint const *") int[] fences) {
-        long __functionAddress = GL.getICD().glDeleteFencesAPPLE;
-        if (CHECKS) {
-            check(__functionAddress);
-        }
-        callPV(fences.length, fences, __functionAddress);
-    }
 
 }

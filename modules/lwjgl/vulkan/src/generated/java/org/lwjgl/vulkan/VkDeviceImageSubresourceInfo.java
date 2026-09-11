@@ -14,7 +14,6 @@ import org.lwjgl.system.*;
 
 import static org.lwjgl.system.Checks.*;
 import static org.lwjgl.system.MemoryUtil.*;
-import static org.lwjgl.system.MemoryStack.*;
 
 /**
  * <pre><code>
@@ -41,7 +40,7 @@ public class VkDeviceImageSubresourceInfo extends Struct<VkDeviceImageSubresourc
         PSUBRESOURCE;
 
     static {
-        Layout layout = __struct(
+        var layout = __struct(
             __member(4),
             __member(POINTER_SIZE),
             __member(POINTER_SIZE),
@@ -73,24 +72,21 @@ public class VkDeviceImageSubresourceInfo extends Struct<VkDeviceImageSubresourc
      * <p>The created instance holds a strong reference to the container object.</p>
      */
     public VkDeviceImageSubresourceInfo(ByteBuffer container) {
-        super(memAddress(container), __checkContainer(container, SIZEOF));
+        __checkContainer(container, SIZEOF);
+        super(memAddress(container), container);
     }
 
     @Override
     public int sizeof() { return SIZEOF; }
 
     /** @return the value of the {@code sType} field. */
-    @NativeType("VkStructureType")
-    public int sType() { return nsType(address()); }
+    public @NativeType("VkStructureType") int sType() { return nsType(address()); }
     /** @return the value of the {@code pNext} field. */
-    @NativeType("void const *")
-    public long pNext() { return npNext(address()); }
+    public @NativeType("void const *") long pNext() { return npNext(address()); }
     /** @return a {@link VkImageCreateInfo} view of the struct pointed to by the {@code pCreateInfo} field. */
-    @NativeType("VkImageCreateInfo const *")
-    public VkImageCreateInfo pCreateInfo() { return npCreateInfo(address()); }
+    public @NativeType("VkImageCreateInfo const *") VkImageCreateInfo pCreateInfo() { return npCreateInfo(address()); }
     /** @return a {@link VkImageSubresource2} view of the struct pointed to by the {@code pSubresource} field. */
-    @NativeType("VkImageSubresource2 const *")
-    public VkImageSubresource2 pSubresource() { return npSubresource(address()); }
+    public @NativeType("VkImageSubresource2 const *") VkImageSubresource2 pSubresource() { return npSubresource(address()); }
 
     /** Sets the specified value to the {@code sType} field. */
     public VkDeviceImageSubresourceInfo sType(@NativeType("VkStructureType") int value) { nsType(address(), value); return this; }
@@ -114,7 +110,6 @@ public class VkDeviceImageSubresourceInfo extends Struct<VkDeviceImageSubresourc
         pNext(pNext);
         pCreateInfo(pCreateInfo);
         pSubresource(pSubresource);
-
         return this;
     }
 
@@ -144,7 +139,7 @@ public class VkDeviceImageSubresourceInfo extends Struct<VkDeviceImageSubresourc
 
     /** Returns a new {@code VkDeviceImageSubresourceInfo} instance allocated with {@link BufferUtils}. */
     public static VkDeviceImageSubresourceInfo create() {
-        ByteBuffer container = BufferUtils.createByteBuffer(SIZEOF);
+        var container = BufferUtils.createByteBuffer(SIZEOF);
         return new VkDeviceImageSubresourceInfo(memAddress(container), container);
     }
 
@@ -182,7 +177,7 @@ public class VkDeviceImageSubresourceInfo extends Struct<VkDeviceImageSubresourc
      * @param capacity the buffer capacity
      */
     public static VkDeviceImageSubresourceInfo.Buffer create(int capacity) {
-        ByteBuffer container = __create(capacity, SIZEOF);
+        var container = __create(capacity, SIZEOF);
         return new Buffer(memAddress(container), container, -1, 0, capacity, capacity);
     }
 
@@ -241,13 +236,13 @@ public class VkDeviceImageSubresourceInfo extends Struct<VkDeviceImageSubresourc
 
     // -----------------------------------
 
-    /** Unsafe version of {@link #sType}. */
+    /** Unsafe version of {@link #sType() sType}. */
     public static int nsType(long struct) { return memGetInt(struct + VkDeviceImageSubresourceInfo.STYPE); }
-    /** Unsafe version of {@link #pNext}. */
+    /** Unsafe version of {@link #pNext() pNext}. */
     public static long npNext(long struct) { return memGetAddress(struct + VkDeviceImageSubresourceInfo.PNEXT); }
-    /** Unsafe version of {@link #pCreateInfo}. */
+    /** Unsafe version of {@link #pCreateInfo() pCreateInfo}. */
     public static VkImageCreateInfo npCreateInfo(long struct) { return VkImageCreateInfo.create(memGetAddress(struct + VkDeviceImageSubresourceInfo.PCREATEINFO)); }
-    /** Unsafe version of {@link #pSubresource}. */
+    /** Unsafe version of {@link #pSubresource() pSubresource}. */
     public static VkImageSubresource2 npSubresource(long struct) { return VkImageSubresource2.create(memGetAddress(struct + VkDeviceImageSubresourceInfo.PSUBRESOURCE)); }
 
     /** Unsafe version of {@link #sType(int) sType}. */
@@ -313,17 +308,13 @@ public class VkDeviceImageSubresourceInfo extends Struct<VkDeviceImageSubresourc
         }
 
         /** @return the value of the {@code sType} field. */
-        @NativeType("VkStructureType")
-        public int sType() { return VkDeviceImageSubresourceInfo.nsType(address()); }
+        public @NativeType("VkStructureType") int sType() { return VkDeviceImageSubresourceInfo.nsType(address()); }
         /** @return the value of the {@code pNext} field. */
-        @NativeType("void const *")
-        public long pNext() { return VkDeviceImageSubresourceInfo.npNext(address()); }
+        public @NativeType("void const *") long pNext() { return VkDeviceImageSubresourceInfo.npNext(address()); }
         /** @return a {@link VkImageCreateInfo} view of the struct pointed to by the {@code pCreateInfo} field. */
-        @NativeType("VkImageCreateInfo const *")
-        public VkImageCreateInfo pCreateInfo() { return VkDeviceImageSubresourceInfo.npCreateInfo(address()); }
+        public @NativeType("VkImageCreateInfo const *") VkImageCreateInfo pCreateInfo() { return VkDeviceImageSubresourceInfo.npCreateInfo(address()); }
         /** @return a {@link VkImageSubresource2} view of the struct pointed to by the {@code pSubresource} field. */
-        @NativeType("VkImageSubresource2 const *")
-        public VkImageSubresource2 pSubresource() { return VkDeviceImageSubresourceInfo.npSubresource(address()); }
+        public @NativeType("VkImageSubresource2 const *") VkImageSubresource2 pSubresource() { return VkDeviceImageSubresourceInfo.npSubresource(address()); }
 
         /** Sets the specified value to the {@code sType} field. */
         public VkDeviceImageSubresourceInfo.Buffer sType(@NativeType("VkStructureType") int value) { VkDeviceImageSubresourceInfo.nsType(address(), value); return this; }

@@ -13,7 +13,6 @@ import org.lwjgl.*;
 import org.lwjgl.system.*;
 
 import static org.lwjgl.system.MemoryUtil.*;
-import static org.lwjgl.system.MemoryStack.*;
 
 /**
  * <pre>{@code
@@ -40,7 +39,7 @@ public class VkWriteDescriptorSetAccelerationStructureKHR extends Struct<VkWrite
         PACCELERATIONSTRUCTURES;
 
     static {
-        Layout layout = __struct(
+        var layout = __struct(
             __member(4),
             __member(POINTER_SIZE),
             __member(4),
@@ -72,24 +71,21 @@ public class VkWriteDescriptorSetAccelerationStructureKHR extends Struct<VkWrite
      * <p>The created instance holds a strong reference to the container object.</p>
      */
     public VkWriteDescriptorSetAccelerationStructureKHR(ByteBuffer container) {
-        super(memAddress(container), __checkContainer(container, SIZEOF));
+        __checkContainer(container, SIZEOF);
+        super(memAddress(container), container);
     }
 
     @Override
     public int sizeof() { return SIZEOF; }
 
     /** @return the value of the {@code sType} field. */
-    @NativeType("VkStructureType")
-    public int sType() { return nsType(address()); }
+    public @NativeType("VkStructureType") int sType() { return nsType(address()); }
     /** @return the value of the {@code pNext} field. */
-    @NativeType("void const *")
-    public long pNext() { return npNext(address()); }
+    public @NativeType("void const *") long pNext() { return npNext(address()); }
     /** @return the value of the {@code accelerationStructureCount} field. */
-    @NativeType("uint32_t")
-    public int accelerationStructureCount() { return naccelerationStructureCount(address()); }
+    public @NativeType("uint32_t") int accelerationStructureCount() { return naccelerationStructureCount(address()); }
     /** @return a {@link LongBuffer} view of the data pointed to by the {@code pAccelerationStructures} field. */
-    @NativeType("VkAccelerationStructureKHR const *")
-    public @Nullable LongBuffer pAccelerationStructures() { return npAccelerationStructures(address()); }
+    public @Nullable @NativeType("VkAccelerationStructureKHR const *") LongBuffer pAccelerationStructures() { return npAccelerationStructures(address()); }
 
     /** Sets the specified value to the {@code sType} field. */
     public VkWriteDescriptorSetAccelerationStructureKHR sType(@NativeType("VkStructureType") int value) { nsType(address(), value); return this; }
@@ -113,7 +109,6 @@ public class VkWriteDescriptorSetAccelerationStructureKHR extends Struct<VkWrite
         pNext(pNext);
         accelerationStructureCount(accelerationStructureCount);
         pAccelerationStructures(pAccelerationStructures);
-
         return this;
     }
 
@@ -143,7 +138,7 @@ public class VkWriteDescriptorSetAccelerationStructureKHR extends Struct<VkWrite
 
     /** Returns a new {@code VkWriteDescriptorSetAccelerationStructureKHR} instance allocated with {@link BufferUtils}. */
     public static VkWriteDescriptorSetAccelerationStructureKHR create() {
-        ByteBuffer container = BufferUtils.createByteBuffer(SIZEOF);
+        var container = BufferUtils.createByteBuffer(SIZEOF);
         return new VkWriteDescriptorSetAccelerationStructureKHR(memAddress(container), container);
     }
 
@@ -181,7 +176,7 @@ public class VkWriteDescriptorSetAccelerationStructureKHR extends Struct<VkWrite
      * @param capacity the buffer capacity
      */
     public static VkWriteDescriptorSetAccelerationStructureKHR.Buffer create(int capacity) {
-        ByteBuffer container = __create(capacity, SIZEOF);
+        var container = __create(capacity, SIZEOF);
         return new Buffer(memAddress(container), container, -1, 0, capacity, capacity);
     }
 
@@ -240,11 +235,11 @@ public class VkWriteDescriptorSetAccelerationStructureKHR extends Struct<VkWrite
 
     // -----------------------------------
 
-    /** Unsafe version of {@link #sType}. */
+    /** Unsafe version of {@link #sType() sType}. */
     public static int nsType(long struct) { return memGetInt(struct + VkWriteDescriptorSetAccelerationStructureKHR.STYPE); }
-    /** Unsafe version of {@link #pNext}. */
+    /** Unsafe version of {@link #pNext() pNext}. */
     public static long npNext(long struct) { return memGetAddress(struct + VkWriteDescriptorSetAccelerationStructureKHR.PNEXT); }
-    /** Unsafe version of {@link #accelerationStructureCount}. */
+    /** Unsafe version of {@link #accelerationStructureCount() accelerationStructureCount}. */
     public static int naccelerationStructureCount(long struct) { return memGetInt(struct + VkWriteDescriptorSetAccelerationStructureKHR.ACCELERATIONSTRUCTURECOUNT); }
     /** Unsafe version of {@link #pAccelerationStructures() pAccelerationStructures}. */
     public static @Nullable LongBuffer npAccelerationStructures(long struct) { return memLongBufferSafe(memGetAddress(struct + VkWriteDescriptorSetAccelerationStructureKHR.PACCELERATIONSTRUCTURES), naccelerationStructureCount(struct)); }
@@ -256,7 +251,12 @@ public class VkWriteDescriptorSetAccelerationStructureKHR extends Struct<VkWrite
     /** Sets the specified value to the {@code accelerationStructureCount} field of the specified {@code struct}. */
     public static void naccelerationStructureCount(long struct, int value) { memPutInt(struct + VkWriteDescriptorSetAccelerationStructureKHR.ACCELERATIONSTRUCTURECOUNT, value); }
     /** Unsafe version of {@link #pAccelerationStructures(LongBuffer) pAccelerationStructures}. */
-    public static void npAccelerationStructures(long struct, @Nullable LongBuffer value) { memPutAddress(struct + VkWriteDescriptorSetAccelerationStructureKHR.PACCELERATIONSTRUCTURES, memAddressSafe(value)); if (value != null) { naccelerationStructureCount(struct, value.remaining()); } }
+    public static void npAccelerationStructures(long struct, @Nullable LongBuffer value) {
+        memPutAddress(struct + VkWriteDescriptorSetAccelerationStructureKHR.PACCELERATIONSTRUCTURES, memAddressSafe(value));
+        if (value != null) {
+            naccelerationStructureCount(struct, value.remaining());
+        }
+    }
 
     // -----------------------------------
 
@@ -302,17 +302,13 @@ public class VkWriteDescriptorSetAccelerationStructureKHR extends Struct<VkWrite
         }
 
         /** @return the value of the {@code sType} field. */
-        @NativeType("VkStructureType")
-        public int sType() { return VkWriteDescriptorSetAccelerationStructureKHR.nsType(address()); }
+        public @NativeType("VkStructureType") int sType() { return VkWriteDescriptorSetAccelerationStructureKHR.nsType(address()); }
         /** @return the value of the {@code pNext} field. */
-        @NativeType("void const *")
-        public long pNext() { return VkWriteDescriptorSetAccelerationStructureKHR.npNext(address()); }
+        public @NativeType("void const *") long pNext() { return VkWriteDescriptorSetAccelerationStructureKHR.npNext(address()); }
         /** @return the value of the {@code accelerationStructureCount} field. */
-        @NativeType("uint32_t")
-        public int accelerationStructureCount() { return VkWriteDescriptorSetAccelerationStructureKHR.naccelerationStructureCount(address()); }
+        public @NativeType("uint32_t") int accelerationStructureCount() { return VkWriteDescriptorSetAccelerationStructureKHR.naccelerationStructureCount(address()); }
         /** @return a {@link LongBuffer} view of the data pointed to by the {@code pAccelerationStructures} field. */
-        @NativeType("VkAccelerationStructureKHR const *")
-        public @Nullable LongBuffer pAccelerationStructures() { return VkWriteDescriptorSetAccelerationStructureKHR.npAccelerationStructures(address()); }
+        public @Nullable @NativeType("VkAccelerationStructureKHR const *") LongBuffer pAccelerationStructures() { return VkWriteDescriptorSetAccelerationStructureKHR.npAccelerationStructures(address()); }
 
         /** Sets the specified value to the {@code sType} field. */
         public VkWriteDescriptorSetAccelerationStructureKHR.Buffer sType(@NativeType("VkStructureType") int value) { VkWriteDescriptorSetAccelerationStructureKHR.nsType(address(), value); return this; }

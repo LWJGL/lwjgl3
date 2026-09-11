@@ -6,148 +6,148 @@
 #include "common_tools.h"
 #include "opengl.h"
 
-typedef void (APIENTRY *glVertexAttribL1i64NVPROC) (jint, jlong);
-typedef void (APIENTRY *glVertexAttribL2i64NVPROC) (jint, jlong, jlong);
-typedef void (APIENTRY *glVertexAttribL3i64NVPROC) (jint, jlong, jlong, jlong);
-typedef void (APIENTRY *glVertexAttribL4i64NVPROC) (jint, jlong, jlong, jlong, jlong);
-typedef void (APIENTRY *glVertexAttribL1i64vNVPROC) (jint, uintptr_t);
-typedef void (APIENTRY *glVertexAttribL2i64vNVPROC) (jint, uintptr_t);
-typedef void (APIENTRY *glVertexAttribL3i64vNVPROC) (jint, uintptr_t);
-typedef void (APIENTRY *glVertexAttribL4i64vNVPROC) (jint, uintptr_t);
-typedef void (APIENTRY *glVertexAttribL1ui64NVPROC) (jint, jlong);
-typedef void (APIENTRY *glVertexAttribL2ui64NVPROC) (jint, jlong, jlong);
-typedef void (APIENTRY *glVertexAttribL3ui64NVPROC) (jint, jlong, jlong, jlong);
-typedef void (APIENTRY *glVertexAttribL4ui64NVPROC) (jint, jlong, jlong, jlong, jlong);
-typedef void (APIENTRY *glVertexAttribL1ui64vNVPROC) (jint, uintptr_t);
-typedef void (APIENTRY *glVertexAttribL2ui64vNVPROC) (jint, uintptr_t);
-typedef void (APIENTRY *glVertexAttribL3ui64vNVPROC) (jint, uintptr_t);
-typedef void (APIENTRY *glVertexAttribL4ui64vNVPROC) (jint, uintptr_t);
-typedef void (APIENTRY *glGetVertexAttribLi64vNVPROC) (jint, jint, uintptr_t);
-typedef void (APIENTRY *glGetVertexAttribLui64vNVPROC) (jint, jint, uintptr_t);
-typedef void (APIENTRY *glVertexAttribLFormatNVPROC) (jint, jint, jint, jint);
+typedef void (*glVertexAttribL1i64NVPROC) (jint, jlong);
+typedef void (*glVertexAttribL2i64NVPROC) (jint, jlong, jlong);
+typedef void (*glVertexAttribL3i64NVPROC) (jint, jlong, jlong, jlong);
+typedef void (*glVertexAttribL4i64NVPROC) (jint, jlong, jlong, jlong, jlong);
+typedef void (*glVertexAttribL1i64vNVPROC) (jint, uintptr_t);
+typedef void (*glVertexAttribL2i64vNVPROC) (jint, uintptr_t);
+typedef void (*glVertexAttribL3i64vNVPROC) (jint, uintptr_t);
+typedef void (*glVertexAttribL4i64vNVPROC) (jint, uintptr_t);
+typedef void (*glVertexAttribL1ui64NVPROC) (jint, jlong);
+typedef void (*glVertexAttribL2ui64NVPROC) (jint, jlong, jlong);
+typedef void (*glVertexAttribL3ui64NVPROC) (jint, jlong, jlong, jlong);
+typedef void (*glVertexAttribL4ui64NVPROC) (jint, jlong, jlong, jlong, jlong);
+typedef void (*glVertexAttribL1ui64vNVPROC) (jint, uintptr_t);
+typedef void (*glVertexAttribL2ui64vNVPROC) (jint, uintptr_t);
+typedef void (*glVertexAttribL3ui64vNVPROC) (jint, uintptr_t);
+typedef void (*glVertexAttribL4ui64vNVPROC) (jint, uintptr_t);
+typedef void (*glGetVertexAttribLi64vNVPROC) (jint, jint, uintptr_t);
+typedef void (*glGetVertexAttribLui64vNVPROC) (jint, jint, uintptr_t);
+typedef void (*glVertexAttribLFormatNVPROC) (jint, jint, jint, jint);
 
 EXTERN_C_ENTER
 
 JNIEXPORT void JNICALL Java_org_lwjgl_opengl_NVVertexAttribInteger64bit_glVertexAttribL1i64NV(JNIEnv *__env, jclass clazz, jint index, jlong x) {
-    glVertexAttribL1i64NVPROC glVertexAttribL1i64NV = (glVertexAttribL1i64NVPROC)tlsGetFunction(2221);
+    glVertexAttribL1i64NVPROC glVertexAttribL1i64NV = (glVertexAttribL1i64NVPROC)tlsGetFunction(2225);
     UNUSED_PARAM(clazz)
     glVertexAttribL1i64NV(index, x);
 }
 
 JNIEXPORT void JNICALL Java_org_lwjgl_opengl_NVVertexAttribInteger64bit_glVertexAttribL2i64NV(JNIEnv *__env, jclass clazz, jint index, jlong x, jlong y) {
-    glVertexAttribL2i64NVPROC glVertexAttribL2i64NV = (glVertexAttribL2i64NVPROC)tlsGetFunction(2222);
+    glVertexAttribL2i64NVPROC glVertexAttribL2i64NV = (glVertexAttribL2i64NVPROC)tlsGetFunction(2226);
     UNUSED_PARAM(clazz)
     glVertexAttribL2i64NV(index, x, y);
 }
 
 JNIEXPORT void JNICALL Java_org_lwjgl_opengl_NVVertexAttribInteger64bit_glVertexAttribL3i64NV(JNIEnv *__env, jclass clazz, jint index, jlong x, jlong y, jlong z) {
-    glVertexAttribL3i64NVPROC glVertexAttribL3i64NV = (glVertexAttribL3i64NVPROC)tlsGetFunction(2223);
+    glVertexAttribL3i64NVPROC glVertexAttribL3i64NV = (glVertexAttribL3i64NVPROC)tlsGetFunction(2227);
     UNUSED_PARAM(clazz)
     glVertexAttribL3i64NV(index, x, y, z);
 }
 
 JNIEXPORT void JNICALL Java_org_lwjgl_opengl_NVVertexAttribInteger64bit_glVertexAttribL4i64NV(JNIEnv *__env, jclass clazz, jint index, jlong x, jlong y, jlong z, jlong w) {
-    glVertexAttribL4i64NVPROC glVertexAttribL4i64NV = (glVertexAttribL4i64NVPROC)tlsGetFunction(2224);
+    glVertexAttribL4i64NVPROC glVertexAttribL4i64NV = (glVertexAttribL4i64NVPROC)tlsGetFunction(2228);
     UNUSED_PARAM(clazz)
     glVertexAttribL4i64NV(index, x, y, z, w);
 }
 
-JNIEXPORT void JNICALL Java_org_lwjgl_opengl_NVVertexAttribInteger64bit_nglVertexAttribL1i64vNV__IJ(JNIEnv *__env, jclass clazz, jint index, jlong vAddress) {
-    glVertexAttribL1i64vNVPROC glVertexAttribL1i64vNV = (glVertexAttribL1i64vNVPROC)tlsGetFunction(2225);
+JNIEXPORT void JNICALL Java_org_lwjgl_opengl_NVVertexAttribInteger64bit_nglVertexAttribL1i64vNV(JNIEnv *__env, jclass clazz, jint index, jlong vAddress) {
+    glVertexAttribL1i64vNVPROC glVertexAttribL1i64vNV = (glVertexAttribL1i64vNVPROC)tlsGetFunction(2229);
     uintptr_t v = (uintptr_t)vAddress;
     UNUSED_PARAM(clazz)
     glVertexAttribL1i64vNV(index, v);
 }
 
-JNIEXPORT void JNICALL Java_org_lwjgl_opengl_NVVertexAttribInteger64bit_nglVertexAttribL2i64vNV__IJ(JNIEnv *__env, jclass clazz, jint index, jlong vAddress) {
-    glVertexAttribL2i64vNVPROC glVertexAttribL2i64vNV = (glVertexAttribL2i64vNVPROC)tlsGetFunction(2226);
+JNIEXPORT void JNICALL Java_org_lwjgl_opengl_NVVertexAttribInteger64bit_nglVertexAttribL2i64vNV(JNIEnv *__env, jclass clazz, jint index, jlong vAddress) {
+    glVertexAttribL2i64vNVPROC glVertexAttribL2i64vNV = (glVertexAttribL2i64vNVPROC)tlsGetFunction(2230);
     uintptr_t v = (uintptr_t)vAddress;
     UNUSED_PARAM(clazz)
     glVertexAttribL2i64vNV(index, v);
 }
 
-JNIEXPORT void JNICALL Java_org_lwjgl_opengl_NVVertexAttribInteger64bit_nglVertexAttribL3i64vNV__IJ(JNIEnv *__env, jclass clazz, jint index, jlong vAddress) {
-    glVertexAttribL3i64vNVPROC glVertexAttribL3i64vNV = (glVertexAttribL3i64vNVPROC)tlsGetFunction(2227);
+JNIEXPORT void JNICALL Java_org_lwjgl_opengl_NVVertexAttribInteger64bit_nglVertexAttribL3i64vNV(JNIEnv *__env, jclass clazz, jint index, jlong vAddress) {
+    glVertexAttribL3i64vNVPROC glVertexAttribL3i64vNV = (glVertexAttribL3i64vNVPROC)tlsGetFunction(2231);
     uintptr_t v = (uintptr_t)vAddress;
     UNUSED_PARAM(clazz)
     glVertexAttribL3i64vNV(index, v);
 }
 
-JNIEXPORT void JNICALL Java_org_lwjgl_opengl_NVVertexAttribInteger64bit_nglVertexAttribL4i64vNV__IJ(JNIEnv *__env, jclass clazz, jint index, jlong vAddress) {
-    glVertexAttribL4i64vNVPROC glVertexAttribL4i64vNV = (glVertexAttribL4i64vNVPROC)tlsGetFunction(2228);
+JNIEXPORT void JNICALL Java_org_lwjgl_opengl_NVVertexAttribInteger64bit_nglVertexAttribL4i64vNV(JNIEnv *__env, jclass clazz, jint index, jlong vAddress) {
+    glVertexAttribL4i64vNVPROC glVertexAttribL4i64vNV = (glVertexAttribL4i64vNVPROC)tlsGetFunction(2232);
     uintptr_t v = (uintptr_t)vAddress;
     UNUSED_PARAM(clazz)
     glVertexAttribL4i64vNV(index, v);
 }
 
 JNIEXPORT void JNICALL Java_org_lwjgl_opengl_NVVertexAttribInteger64bit_glVertexAttribL1ui64NV(JNIEnv *__env, jclass clazz, jint index, jlong x) {
-    glVertexAttribL1ui64NVPROC glVertexAttribL1ui64NV = (glVertexAttribL1ui64NVPROC)tlsGetFunction(2229);
+    glVertexAttribL1ui64NVPROC glVertexAttribL1ui64NV = (glVertexAttribL1ui64NVPROC)tlsGetFunction(2233);
     UNUSED_PARAM(clazz)
     glVertexAttribL1ui64NV(index, x);
 }
 
 JNIEXPORT void JNICALL Java_org_lwjgl_opengl_NVVertexAttribInteger64bit_glVertexAttribL2ui64NV(JNIEnv *__env, jclass clazz, jint index, jlong x, jlong y) {
-    glVertexAttribL2ui64NVPROC glVertexAttribL2ui64NV = (glVertexAttribL2ui64NVPROC)tlsGetFunction(2230);
+    glVertexAttribL2ui64NVPROC glVertexAttribL2ui64NV = (glVertexAttribL2ui64NVPROC)tlsGetFunction(2234);
     UNUSED_PARAM(clazz)
     glVertexAttribL2ui64NV(index, x, y);
 }
 
 JNIEXPORT void JNICALL Java_org_lwjgl_opengl_NVVertexAttribInteger64bit_glVertexAttribL3ui64NV(JNIEnv *__env, jclass clazz, jint index, jlong x, jlong y, jlong z) {
-    glVertexAttribL3ui64NVPROC glVertexAttribL3ui64NV = (glVertexAttribL3ui64NVPROC)tlsGetFunction(2231);
+    glVertexAttribL3ui64NVPROC glVertexAttribL3ui64NV = (glVertexAttribL3ui64NVPROC)tlsGetFunction(2235);
     UNUSED_PARAM(clazz)
     glVertexAttribL3ui64NV(index, x, y, z);
 }
 
 JNIEXPORT void JNICALL Java_org_lwjgl_opengl_NVVertexAttribInteger64bit_glVertexAttribL4ui64NV(JNIEnv *__env, jclass clazz, jint index, jlong x, jlong y, jlong z, jlong w) {
-    glVertexAttribL4ui64NVPROC glVertexAttribL4ui64NV = (glVertexAttribL4ui64NVPROC)tlsGetFunction(2232);
+    glVertexAttribL4ui64NVPROC glVertexAttribL4ui64NV = (glVertexAttribL4ui64NVPROC)tlsGetFunction(2236);
     UNUSED_PARAM(clazz)
     glVertexAttribL4ui64NV(index, x, y, z, w);
 }
 
-JNIEXPORT void JNICALL Java_org_lwjgl_opengl_NVVertexAttribInteger64bit_nglVertexAttribL1ui64vNV__IJ(JNIEnv *__env, jclass clazz, jint index, jlong vAddress) {
-    glVertexAttribL1ui64vNVPROC glVertexAttribL1ui64vNV = (glVertexAttribL1ui64vNVPROC)tlsGetFunction(2233);
+JNIEXPORT void JNICALL Java_org_lwjgl_opengl_NVVertexAttribInteger64bit_nglVertexAttribL1ui64vNV(JNIEnv *__env, jclass clazz, jint index, jlong vAddress) {
+    glVertexAttribL1ui64vNVPROC glVertexAttribL1ui64vNV = (glVertexAttribL1ui64vNVPROC)tlsGetFunction(2237);
     uintptr_t v = (uintptr_t)vAddress;
     UNUSED_PARAM(clazz)
     glVertexAttribL1ui64vNV(index, v);
 }
 
-JNIEXPORT void JNICALL Java_org_lwjgl_opengl_NVVertexAttribInteger64bit_nglVertexAttribL2ui64vNV__IJ(JNIEnv *__env, jclass clazz, jint index, jlong vAddress) {
-    glVertexAttribL2ui64vNVPROC glVertexAttribL2ui64vNV = (glVertexAttribL2ui64vNVPROC)tlsGetFunction(2234);
+JNIEXPORT void JNICALL Java_org_lwjgl_opengl_NVVertexAttribInteger64bit_nglVertexAttribL2ui64vNV(JNIEnv *__env, jclass clazz, jint index, jlong vAddress) {
+    glVertexAttribL2ui64vNVPROC glVertexAttribL2ui64vNV = (glVertexAttribL2ui64vNVPROC)tlsGetFunction(2238);
     uintptr_t v = (uintptr_t)vAddress;
     UNUSED_PARAM(clazz)
     glVertexAttribL2ui64vNV(index, v);
 }
 
-JNIEXPORT void JNICALL Java_org_lwjgl_opengl_NVVertexAttribInteger64bit_nglVertexAttribL3ui64vNV__IJ(JNIEnv *__env, jclass clazz, jint index, jlong vAddress) {
-    glVertexAttribL3ui64vNVPROC glVertexAttribL3ui64vNV = (glVertexAttribL3ui64vNVPROC)tlsGetFunction(2235);
+JNIEXPORT void JNICALL Java_org_lwjgl_opengl_NVVertexAttribInteger64bit_nglVertexAttribL3ui64vNV(JNIEnv *__env, jclass clazz, jint index, jlong vAddress) {
+    glVertexAttribL3ui64vNVPROC glVertexAttribL3ui64vNV = (glVertexAttribL3ui64vNVPROC)tlsGetFunction(2239);
     uintptr_t v = (uintptr_t)vAddress;
     UNUSED_PARAM(clazz)
     glVertexAttribL3ui64vNV(index, v);
 }
 
-JNIEXPORT void JNICALL Java_org_lwjgl_opengl_NVVertexAttribInteger64bit_nglVertexAttribL4ui64vNV__IJ(JNIEnv *__env, jclass clazz, jint index, jlong vAddress) {
-    glVertexAttribL4ui64vNVPROC glVertexAttribL4ui64vNV = (glVertexAttribL4ui64vNVPROC)tlsGetFunction(2236);
+JNIEXPORT void JNICALL Java_org_lwjgl_opengl_NVVertexAttribInteger64bit_nglVertexAttribL4ui64vNV(JNIEnv *__env, jclass clazz, jint index, jlong vAddress) {
+    glVertexAttribL4ui64vNVPROC glVertexAttribL4ui64vNV = (glVertexAttribL4ui64vNVPROC)tlsGetFunction(2240);
     uintptr_t v = (uintptr_t)vAddress;
     UNUSED_PARAM(clazz)
     glVertexAttribL4ui64vNV(index, v);
 }
 
-JNIEXPORT void JNICALL Java_org_lwjgl_opengl_NVVertexAttribInteger64bit_nglGetVertexAttribLi64vNV__IIJ(JNIEnv *__env, jclass clazz, jint index, jint pname, jlong paramsAddress) {
-    glGetVertexAttribLi64vNVPROC glGetVertexAttribLi64vNV = (glGetVertexAttribLi64vNVPROC)tlsGetFunction(2237);
+JNIEXPORT void JNICALL Java_org_lwjgl_opengl_NVVertexAttribInteger64bit_nglGetVertexAttribLi64vNV(JNIEnv *__env, jclass clazz, jint index, jint pname, jlong paramsAddress) {
+    glGetVertexAttribLi64vNVPROC glGetVertexAttribLi64vNV = (glGetVertexAttribLi64vNVPROC)tlsGetFunction(2241);
     uintptr_t params = (uintptr_t)paramsAddress;
     UNUSED_PARAM(clazz)
     glGetVertexAttribLi64vNV(index, pname, params);
 }
 
-JNIEXPORT void JNICALL Java_org_lwjgl_opengl_NVVertexAttribInteger64bit_nglGetVertexAttribLui64vNV__IIJ(JNIEnv *__env, jclass clazz, jint index, jint pname, jlong paramsAddress) {
-    glGetVertexAttribLui64vNVPROC glGetVertexAttribLui64vNV = (glGetVertexAttribLui64vNVPROC)tlsGetFunction(2238);
+JNIEXPORT void JNICALL Java_org_lwjgl_opengl_NVVertexAttribInteger64bit_nglGetVertexAttribLui64vNV(JNIEnv *__env, jclass clazz, jint index, jint pname, jlong paramsAddress) {
+    glGetVertexAttribLui64vNVPROC glGetVertexAttribLui64vNV = (glGetVertexAttribLui64vNVPROC)tlsGetFunction(2242);
     uintptr_t params = (uintptr_t)paramsAddress;
     UNUSED_PARAM(clazz)
     glGetVertexAttribLui64vNV(index, pname, params);
 }
 
 JNIEXPORT void JNICALL Java_org_lwjgl_opengl_NVVertexAttribInteger64bit_glVertexAttribLFormatNV(JNIEnv *__env, jclass clazz, jint index, jint size, jint type, jint stride) {
-    glVertexAttribLFormatNVPROC glVertexAttribLFormatNV = (glVertexAttribLFormatNVPROC)tlsGetFunction(2239);
+    glVertexAttribLFormatNVPROC glVertexAttribLFormatNV = (glVertexAttribLFormatNVPROC)tlsGetFunction(2243);
     UNUSED_PARAM(clazz)
     glVertexAttribLFormatNV(index, size, type, stride);
 }

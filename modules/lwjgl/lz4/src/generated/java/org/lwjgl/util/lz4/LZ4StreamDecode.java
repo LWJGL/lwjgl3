@@ -13,7 +13,6 @@ import org.lwjgl.system.*;
 
 import static org.lwjgl.system.Checks.*;
 import static org.lwjgl.system.MemoryUtil.*;
-
 import static org.lwjgl.util.lz4.LZ4.LZ4_STREAMDECODE_MINSIZE;
 
 /**
@@ -40,7 +39,7 @@ public class LZ4StreamDecode extends Struct<LZ4StreamDecode> {
     static {
         LZ4StreamDecodeInternal.createSafe(NULL);
 
-        Layout layout = __union(
+        var layout = __union(
             __array(1, LZ4_STREAMDECODE_MINSIZE),
             __member(LZ4StreamDecodeInternal.SIZEOF, LZ4StreamDecodeInternal.ALIGNOF)
         );
@@ -68,21 +67,19 @@ public class LZ4StreamDecode extends Struct<LZ4StreamDecode> {
      * <p>The created instance holds a strong reference to the container object.</p>
      */
     public LZ4StreamDecode(ByteBuffer container) {
-        super(memAddress(container), __checkContainer(container, SIZEOF));
+        __checkContainer(container, SIZEOF);
+        super(memAddress(container), container);
     }
 
     @Override
     public int sizeof() { return SIZEOF; }
 
     /** @return a {@link ByteBuffer} view of the {@code minStateSize} field. */
-    @NativeType("char[LZ4_STREAMDECODE_MINSIZE]")
-    public ByteBuffer minStateSize() { return nminStateSize(address()); }
+    public @NativeType("char[LZ4_STREAMDECODE_MINSIZE]") ByteBuffer minStateSize() { return nminStateSize(address()); }
     /** @return the value at the specified index of the {@code minStateSize} field. */
-    @NativeType("char")
-    public byte minStateSize(int index) { return nminStateSize(address(), index); }
+    public @NativeType("char") byte minStateSize(int index) { return nminStateSize(address(), index); }
     /** @return a {@link LZ4StreamDecodeInternal} view of the {@code internal_donotuse} field. */
-    @NativeType("LZ4_streamDecode_t_internal")
-    public LZ4StreamDecodeInternal internal_donotuse() { return ninternal_donotuse(address()); }
+    public @NativeType("LZ4_streamDecode_t_internal") LZ4StreamDecodeInternal internal_donotuse() { return ninternal_donotuse(address()); }
 
     // -----------------------------------
 
@@ -113,13 +110,11 @@ public class LZ4StreamDecode extends Struct<LZ4StreamDecode> {
 
     // -----------------------------------
 
-    /** Unsafe version of {@link #minStateSize}. */
+    /** Unsafe version of {@link #minStateSize() minStateSize}. */
     public static ByteBuffer nminStateSize(long struct) { return memByteBuffer(struct + LZ4StreamDecode.MINSTATESIZE, LZ4_STREAMDECODE_MINSIZE); }
     /** Unsafe version of {@link #minStateSize(int) minStateSize}. */
-    public static byte nminStateSize(long struct, int index) {
-        return memGetByte(struct + LZ4StreamDecode.MINSTATESIZE + check(index, LZ4_STREAMDECODE_MINSIZE) * 1);
-    }
-    /** Unsafe version of {@link #internal_donotuse}. */
+    public static byte nminStateSize(long struct, int index) { return memGetByte(struct + LZ4StreamDecode.MINSTATESIZE + check(index, LZ4_STREAMDECODE_MINSIZE) * 1); }
+    /** Unsafe version of {@link #internal_donotuse() internal_donotuse}. */
     public static LZ4StreamDecodeInternal ninternal_donotuse(long struct) { return LZ4StreamDecodeInternal.create(struct + LZ4StreamDecode.INTERNAL_DONOTUSE); }
 
     // -----------------------------------
@@ -166,14 +161,11 @@ public class LZ4StreamDecode extends Struct<LZ4StreamDecode> {
         }
 
         /** @return a {@link ByteBuffer} view of the {@code minStateSize} field. */
-        @NativeType("char[LZ4_STREAMDECODE_MINSIZE]")
-        public ByteBuffer minStateSize() { return LZ4StreamDecode.nminStateSize(address()); }
+        public @NativeType("char[LZ4_STREAMDECODE_MINSIZE]") ByteBuffer minStateSize() { return LZ4StreamDecode.nminStateSize(address()); }
         /** @return the value at the specified index of the {@code minStateSize} field. */
-        @NativeType("char")
-        public byte minStateSize(int index) { return LZ4StreamDecode.nminStateSize(address(), index); }
+        public @NativeType("char") byte minStateSize(int index) { return LZ4StreamDecode.nminStateSize(address(), index); }
         /** @return a {@link LZ4StreamDecodeInternal} view of the {@code internal_donotuse} field. */
-        @NativeType("LZ4_streamDecode_t_internal")
-        public LZ4StreamDecodeInternal internal_donotuse() { return LZ4StreamDecode.ninternal_donotuse(address()); }
+        public @NativeType("LZ4_streamDecode_t_internal") LZ4StreamDecodeInternal internal_donotuse() { return LZ4StreamDecode.ninternal_donotuse(address()); }
 
     }
 

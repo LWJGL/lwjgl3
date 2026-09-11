@@ -6,8 +6,8 @@
 #include "common_tools.h"
 #include "opengles.h"
 
-typedef void (APIENTRY *glLabelObjectEXTPROC) (jint, jint, jint, uintptr_t);
-typedef void (APIENTRY *glGetObjectLabelEXTPROC) (jint, jint, jint, uintptr_t, uintptr_t);
+typedef void (*glLabelObjectEXTPROC) (jint, jint, jint, uintptr_t);
+typedef void (*glGetObjectLabelEXTPROC) (jint, jint, jint, uintptr_t, uintptr_t);
 
 EXTERN_C_ENTER
 
@@ -18,7 +18,7 @@ JNIEXPORT void JNICALL Java_org_lwjgl_opengles_EXTDebugLabel_nglLabelObjectEXT(J
     glLabelObjectEXT(type, object, length, label);
 }
 
-JNIEXPORT void JNICALL Java_org_lwjgl_opengles_EXTDebugLabel_nglGetObjectLabelEXT__IIIJJ(JNIEnv *__env, jclass clazz, jint type, jint object, jint bufSize, jlong lengthAddress, jlong labelAddress) {
+JNIEXPORT void JNICALL Java_org_lwjgl_opengles_EXTDebugLabel_nglGetObjectLabelEXT(JNIEnv *__env, jclass clazz, jint type, jint object, jint bufSize, jlong lengthAddress, jlong labelAddress) {
     glGetObjectLabelEXTPROC glGetObjectLabelEXT = (glGetObjectLabelEXTPROC)tlsGetFunction(401);
     uintptr_t length = (uintptr_t)lengthAddress;
     uintptr_t label = (uintptr_t)labelAddress;

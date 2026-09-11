@@ -9,8 +9,6 @@ import java.nio.*;
 
 import org.lwjgl.system.*;
 
-import static org.lwjgl.system.Checks.*;
-import static org.lwjgl.system.JNI.*;
 import static org.lwjgl.system.MemoryUtil.*;
 
 public class NVMemoryAttachment {
@@ -72,14 +70,5 @@ public class NVMemoryAttachment {
 
     /** {@code void glNamedBufferAttachMemoryNV(GLuint buffer, GLuint memory, GLuint64 offset)} */
     public static native void glNamedBufferAttachMemoryNV(@NativeType("GLuint") int buffer, @NativeType("GLuint") int memory, @NativeType("GLuint64") long offset);
-
-    /** {@code void glGetMemoryObjectDetachedResourcesuivNV(GLuint memory, GLenum pname, GLint first, GLsizei count, GLuint * params)} */
-    public static void glGetMemoryObjectDetachedResourcesuivNV(@NativeType("GLuint") int memory, @NativeType("GLenum") int pname, @NativeType("GLint") int first, @NativeType("GLuint *") int[] params) {
-        long __functionAddress = GL.getICD().glGetMemoryObjectDetachedResourcesuivNV;
-        if (CHECKS) {
-            check(__functionAddress);
-        }
-        callPV(memory, pname, first, params.length, params, __functionAddress);
-    }
 
 }

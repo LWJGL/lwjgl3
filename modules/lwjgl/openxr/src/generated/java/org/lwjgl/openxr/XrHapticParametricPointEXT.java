@@ -13,7 +13,6 @@ import org.lwjgl.*;
 import org.lwjgl.system.*;
 
 import static org.lwjgl.system.MemoryUtil.*;
-import static org.lwjgl.system.MemoryStack.*;
 
 /**
  * <pre>{@code
@@ -36,7 +35,7 @@ public class XrHapticParametricPointEXT extends Struct<XrHapticParametricPointEX
         VALUE;
 
     static {
-        Layout layout = __struct(
+        var layout = __struct(
             __member(8),
             __member(4)
         );
@@ -64,15 +63,15 @@ public class XrHapticParametricPointEXT extends Struct<XrHapticParametricPointEX
      * <p>The created instance holds a strong reference to the container object.</p>
      */
     public XrHapticParametricPointEXT(ByteBuffer container) {
-        super(memAddress(container), __checkContainer(container, SIZEOF));
+        __checkContainer(container, SIZEOF);
+        super(memAddress(container), container);
     }
 
     @Override
     public int sizeof() { return SIZEOF; }
 
     /** @return the value of the {@code time} field. */
-    @NativeType("XrDuration")
-    public long time() { return ntime(address()); }
+    public @NativeType("XrDuration") long time() { return ntime(address()); }
     /** @return the value of the {@code value} field. */
     public float value() { return nvalue(address()); }
 
@@ -88,7 +87,6 @@ public class XrHapticParametricPointEXT extends Struct<XrHapticParametricPointEX
     ) {
         time(time);
         value(value);
-
         return this;
     }
 
@@ -118,7 +116,7 @@ public class XrHapticParametricPointEXT extends Struct<XrHapticParametricPointEX
 
     /** Returns a new {@code XrHapticParametricPointEXT} instance allocated with {@link BufferUtils}. */
     public static XrHapticParametricPointEXT create() {
-        ByteBuffer container = BufferUtils.createByteBuffer(SIZEOF);
+        var container = BufferUtils.createByteBuffer(SIZEOF);
         return new XrHapticParametricPointEXT(memAddress(container), container);
     }
 
@@ -156,7 +154,7 @@ public class XrHapticParametricPointEXT extends Struct<XrHapticParametricPointEX
      * @param capacity the buffer capacity
      */
     public static XrHapticParametricPointEXT.Buffer create(int capacity) {
-        ByteBuffer container = __create(capacity, SIZEOF);
+        var container = __create(capacity, SIZEOF);
         return new Buffer(memAddress(container), container, -1, 0, capacity, capacity);
     }
 
@@ -215,9 +213,9 @@ public class XrHapticParametricPointEXT extends Struct<XrHapticParametricPointEX
 
     // -----------------------------------
 
-    /** Unsafe version of {@link #time}. */
+    /** Unsafe version of {@link #time() time}. */
     public static long ntime(long struct) { return memGetLong(struct + XrHapticParametricPointEXT.TIME); }
-    /** Unsafe version of {@link #value}. */
+    /** Unsafe version of {@link #value() value}. */
     public static float nvalue(long struct) { return memGetFloat(struct + XrHapticParametricPointEXT.VALUE); }
 
     /** Unsafe version of {@link #time(long) time}. */
@@ -269,8 +267,7 @@ public class XrHapticParametricPointEXT extends Struct<XrHapticParametricPointEX
         }
 
         /** @return the value of the {@code time} field. */
-        @NativeType("XrDuration")
-        public long time() { return XrHapticParametricPointEXT.ntime(address()); }
+        public @NativeType("XrDuration") long time() { return XrHapticParametricPointEXT.ntime(address()); }
         /** @return the value of the {@code value} field. */
         public float value() { return XrHapticParametricPointEXT.nvalue(address()); }
 

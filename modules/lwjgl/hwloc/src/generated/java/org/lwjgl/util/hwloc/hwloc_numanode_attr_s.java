@@ -34,7 +34,7 @@ public class hwloc_numanode_attr_s extends Struct<hwloc_numanode_attr_s> {
         MEMORY_TIER;
 
     static {
-        Layout layout = __struct(
+        var layout = __struct(
             __member(8),
             __member(4)
         );
@@ -62,15 +62,15 @@ public class hwloc_numanode_attr_s extends Struct<hwloc_numanode_attr_s> {
      * <p>The created instance holds a strong reference to the container object.</p>
      */
     public hwloc_numanode_attr_s(ByteBuffer container) {
-        super(memAddress(container), __checkContainer(container, SIZEOF));
+        __checkContainer(container, SIZEOF);
+        super(memAddress(container), container);
     }
 
     @Override
     public int sizeof() { return SIZEOF; }
 
     /** @return the value of the {@code local_memory} field. */
-    @NativeType("hwloc_uint64_t")
-    public long local_memory() { return nlocal_memory(address()); }
+    public @NativeType("hwloc_uint64_t") long local_memory() { return nlocal_memory(address()); }
     /** @return the value of the {@code memory_tier} field. */
     public int memory_tier() { return nmemory_tier(address()); }
 
@@ -103,9 +103,9 @@ public class hwloc_numanode_attr_s extends Struct<hwloc_numanode_attr_s> {
 
     // -----------------------------------
 
-    /** Unsafe version of {@link #local_memory}. */
+    /** Unsafe version of {@link #local_memory() local_memory}. */
     public static long nlocal_memory(long struct) { return memGetLong(struct + hwloc_numanode_attr_s.LOCAL_MEMORY); }
-    /** Unsafe version of {@link #memory_tier}. */
+    /** Unsafe version of {@link #memory_tier() memory_tier}. */
     public static int nmemory_tier(long struct) { return memGetInt(struct + hwloc_numanode_attr_s.MEMORY_TIER); }
 
     // -----------------------------------
@@ -152,8 +152,7 @@ public class hwloc_numanode_attr_s extends Struct<hwloc_numanode_attr_s> {
         }
 
         /** @return the value of the {@code local_memory} field. */
-        @NativeType("hwloc_uint64_t")
-        public long local_memory() { return hwloc_numanode_attr_s.nlocal_memory(address()); }
+        public @NativeType("hwloc_uint64_t") long local_memory() { return hwloc_numanode_attr_s.nlocal_memory(address()); }
         /** @return the value of the {@code memory_tier} field. */
         public int memory_tier() { return hwloc_numanode_attr_s.nmemory_tier(address()); }
 

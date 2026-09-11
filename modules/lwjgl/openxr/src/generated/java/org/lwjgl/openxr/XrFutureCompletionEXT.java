@@ -13,7 +13,6 @@ import org.lwjgl.*;
 import org.lwjgl.system.*;
 
 import static org.lwjgl.system.MemoryUtil.*;
-import static org.lwjgl.system.MemoryStack.*;
 
 /**
  * <pre>{@code
@@ -38,7 +37,7 @@ public class XrFutureCompletionEXT extends Struct<XrFutureCompletionEXT> impleme
         FUTURERESULT;
 
     static {
-        Layout layout = __struct(
+        var layout = __struct(
             __member(4),
             __member(POINTER_SIZE),
             __member(4)
@@ -68,21 +67,19 @@ public class XrFutureCompletionEXT extends Struct<XrFutureCompletionEXT> impleme
      * <p>The created instance holds a strong reference to the container object.</p>
      */
     public XrFutureCompletionEXT(ByteBuffer container) {
-        super(memAddress(container), __checkContainer(container, SIZEOF));
+        __checkContainer(container, SIZEOF);
+        super(memAddress(container), container);
     }
 
     @Override
     public int sizeof() { return SIZEOF; }
 
     /** @return the value of the {@code type} field. */
-    @NativeType("XrStructureType")
-    public int type() { return ntype(address()); }
+    public @NativeType("XrStructureType") int type() { return ntype(address()); }
     /** @return the value of the {@code next} field. */
-    @NativeType("void *")
-    public long next() { return nnext(address()); }
+    public @NativeType("void *") long next() { return nnext(address()); }
     /** @return the value of the {@code futureResult} field. */
-    @NativeType("XrResult")
-    public int futureResult() { return nfutureResult(address()); }
+    public @NativeType("XrResult") int futureResult() { return nfutureResult(address()); }
 
     /** Sets the specified value to the {@code type} field. */
     public XrFutureCompletionEXT type(@NativeType("XrStructureType") int value) { ntype(address(), value); return this; }
@@ -102,7 +99,6 @@ public class XrFutureCompletionEXT extends Struct<XrFutureCompletionEXT> impleme
         type(type);
         next(next);
         futureResult(futureResult);
-
         return this;
     }
 
@@ -132,7 +128,7 @@ public class XrFutureCompletionEXT extends Struct<XrFutureCompletionEXT> impleme
 
     /** Returns a new {@code XrFutureCompletionEXT} instance allocated with {@link BufferUtils}. */
     public static XrFutureCompletionEXT create() {
-        ByteBuffer container = BufferUtils.createByteBuffer(SIZEOF);
+        var container = BufferUtils.createByteBuffer(SIZEOF);
         return new XrFutureCompletionEXT(memAddress(container), container);
     }
 
@@ -175,7 +171,7 @@ public class XrFutureCompletionEXT extends Struct<XrFutureCompletionEXT> impleme
      * @param capacity the buffer capacity
      */
     public static XrFutureCompletionEXT.Buffer create(int capacity) {
-        ByteBuffer container = __create(capacity, SIZEOF);
+        var container = __create(capacity, SIZEOF);
         return new Buffer(memAddress(container), container, -1, 0, capacity, capacity);
     }
 
@@ -239,11 +235,11 @@ public class XrFutureCompletionEXT extends Struct<XrFutureCompletionEXT> impleme
 
     // -----------------------------------
 
-    /** Unsafe version of {@link #type}. */
+    /** Unsafe version of {@link #type() type}. */
     public static int ntype(long struct) { return memGetInt(struct + XrFutureCompletionEXT.TYPE); }
-    /** Unsafe version of {@link #next}. */
+    /** Unsafe version of {@link #next() next}. */
     public static long nnext(long struct) { return memGetAddress(struct + XrFutureCompletionEXT.NEXT); }
-    /** Unsafe version of {@link #futureResult}. */
+    /** Unsafe version of {@link #futureResult() futureResult}. */
     public static int nfutureResult(long struct) { return memGetInt(struct + XrFutureCompletionEXT.FUTURERESULT); }
 
     /** Unsafe version of {@link #type(int) type}. */
@@ -297,14 +293,11 @@ public class XrFutureCompletionEXT extends Struct<XrFutureCompletionEXT> impleme
         }
 
         /** @return the value of the {@code type} field. */
-        @NativeType("XrStructureType")
-        public int type() { return XrFutureCompletionEXT.ntype(address()); }
+        public @NativeType("XrStructureType") int type() { return XrFutureCompletionEXT.ntype(address()); }
         /** @return the value of the {@code next} field. */
-        @NativeType("void *")
-        public long next() { return XrFutureCompletionEXT.nnext(address()); }
+        public @NativeType("void *") long next() { return XrFutureCompletionEXT.nnext(address()); }
         /** @return the value of the {@code futureResult} field. */
-        @NativeType("XrResult")
-        public int futureResult() { return XrFutureCompletionEXT.nfutureResult(address()); }
+        public @NativeType("XrResult") int futureResult() { return XrFutureCompletionEXT.nfutureResult(address()); }
 
         /** Sets the specified value to the {@code type} field. */
         public XrFutureCompletionEXT.Buffer type(@NativeType("XrStructureType") int value) { XrFutureCompletionEXT.ntype(address(), value); return this; }

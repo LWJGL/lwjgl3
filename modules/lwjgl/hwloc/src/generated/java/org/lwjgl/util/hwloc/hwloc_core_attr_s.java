@@ -32,7 +32,7 @@ public class hwloc_core_attr_s extends Struct<hwloc_core_attr_s> {
         CPUKIND;
 
     static {
-        Layout layout = __struct(
+        var layout = __struct(
             __member(4)
         );
 
@@ -58,7 +58,8 @@ public class hwloc_core_attr_s extends Struct<hwloc_core_attr_s> {
      * <p>The created instance holds a strong reference to the container object.</p>
      */
     public hwloc_core_attr_s(ByteBuffer container) {
-        super(memAddress(container), __checkContainer(container, SIZEOF));
+        __checkContainer(container, SIZEOF);
+        super(memAddress(container), container);
     }
 
     @Override
@@ -96,7 +97,7 @@ public class hwloc_core_attr_s extends Struct<hwloc_core_attr_s> {
 
     // -----------------------------------
 
-    /** Unsafe version of {@link #cpukind}. */
+    /** Unsafe version of {@link #cpukind() cpukind}. */
     public static int ncpukind(long struct) { return memGetInt(struct + hwloc_core_attr_s.CPUKIND); }
 
     // -----------------------------------

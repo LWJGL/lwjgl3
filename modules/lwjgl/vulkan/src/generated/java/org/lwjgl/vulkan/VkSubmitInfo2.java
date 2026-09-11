@@ -14,7 +14,6 @@ import org.lwjgl.system.*;
 
 import static org.lwjgl.system.Checks.*;
 import static org.lwjgl.system.MemoryUtil.*;
-import static org.lwjgl.system.MemoryStack.*;
 
 /**
  * <pre><code>
@@ -51,7 +50,7 @@ public class VkSubmitInfo2 extends Struct<VkSubmitInfo2> implements NativeResour
         PSIGNALSEMAPHOREINFOS;
 
     static {
-        Layout layout = __struct(
+        var layout = __struct(
             __member(4),
             __member(POINTER_SIZE),
             __member(4),
@@ -93,39 +92,31 @@ public class VkSubmitInfo2 extends Struct<VkSubmitInfo2> implements NativeResour
      * <p>The created instance holds a strong reference to the container object.</p>
      */
     public VkSubmitInfo2(ByteBuffer container) {
-        super(memAddress(container), __checkContainer(container, SIZEOF));
+        __checkContainer(container, SIZEOF);
+        super(memAddress(container), container);
     }
 
     @Override
     public int sizeof() { return SIZEOF; }
 
     /** @return the value of the {@code sType} field. */
-    @NativeType("VkStructureType")
-    public int sType() { return nsType(address()); }
+    public @NativeType("VkStructureType") int sType() { return nsType(address()); }
     /** @return the value of the {@code pNext} field. */
-    @NativeType("void const *")
-    public long pNext() { return npNext(address()); }
+    public @NativeType("void const *") long pNext() { return npNext(address()); }
     /** @return the value of the {@code flags} field. */
-    @NativeType("VkSubmitFlags")
-    public int flags() { return nflags(address()); }
+    public @NativeType("VkSubmitFlags") int flags() { return nflags(address()); }
     /** @return the value of the {@code waitSemaphoreInfoCount} field. */
-    @NativeType("uint32_t")
-    public int waitSemaphoreInfoCount() { return nwaitSemaphoreInfoCount(address()); }
+    public @NativeType("uint32_t") int waitSemaphoreInfoCount() { return nwaitSemaphoreInfoCount(address()); }
     /** @return a {@link VkSemaphoreSubmitInfo.Buffer} view of the struct array pointed to by the {@code pWaitSemaphoreInfos} field. */
-    @NativeType("VkSemaphoreSubmitInfo const *")
-    public VkSemaphoreSubmitInfo.@Nullable Buffer pWaitSemaphoreInfos() { return npWaitSemaphoreInfos(address()); }
+    public @NativeType("VkSemaphoreSubmitInfo const *") VkSemaphoreSubmitInfo.@Nullable Buffer pWaitSemaphoreInfos() { return npWaitSemaphoreInfos(address()); }
     /** @return the value of the {@code commandBufferInfoCount} field. */
-    @NativeType("uint32_t")
-    public int commandBufferInfoCount() { return ncommandBufferInfoCount(address()); }
+    public @NativeType("uint32_t") int commandBufferInfoCount() { return ncommandBufferInfoCount(address()); }
     /** @return a {@link VkCommandBufferSubmitInfo.Buffer} view of the struct array pointed to by the {@code pCommandBufferInfos} field. */
-    @NativeType("VkCommandBufferSubmitInfo const *")
-    public VkCommandBufferSubmitInfo.@Nullable Buffer pCommandBufferInfos() { return npCommandBufferInfos(address()); }
+    public @NativeType("VkCommandBufferSubmitInfo const *") VkCommandBufferSubmitInfo.@Nullable Buffer pCommandBufferInfos() { return npCommandBufferInfos(address()); }
     /** @return the value of the {@code signalSemaphoreInfoCount} field. */
-    @NativeType("uint32_t")
-    public int signalSemaphoreInfoCount() { return nsignalSemaphoreInfoCount(address()); }
+    public @NativeType("uint32_t") int signalSemaphoreInfoCount() { return nsignalSemaphoreInfoCount(address()); }
     /** @return a {@link VkSemaphoreSubmitInfo.Buffer} view of the struct array pointed to by the {@code pSignalSemaphoreInfos} field. */
-    @NativeType("VkSemaphoreSubmitInfo const *")
-    public VkSemaphoreSubmitInfo.@Nullable Buffer pSignalSemaphoreInfos() { return npSignalSemaphoreInfos(address()); }
+    public @NativeType("VkSemaphoreSubmitInfo const *") VkSemaphoreSubmitInfo.@Nullable Buffer pSignalSemaphoreInfos() { return npSignalSemaphoreInfos(address()); }
 
     /** Sets the specified value to the {@code sType} field. */
     public VkSubmitInfo2 sType(@NativeType("VkStructureType") int value) { nsType(address(), value); return this; }
@@ -169,7 +160,6 @@ public class VkSubmitInfo2 extends Struct<VkSubmitInfo2> implements NativeResour
         pWaitSemaphoreInfos(pWaitSemaphoreInfos);
         pCommandBufferInfos(pCommandBufferInfos);
         pSignalSemaphoreInfos(pSignalSemaphoreInfos);
-
         return this;
     }
 
@@ -199,7 +189,7 @@ public class VkSubmitInfo2 extends Struct<VkSubmitInfo2> implements NativeResour
 
     /** Returns a new {@code VkSubmitInfo2} instance allocated with {@link BufferUtils}. */
     public static VkSubmitInfo2 create() {
-        ByteBuffer container = BufferUtils.createByteBuffer(SIZEOF);
+        var container = BufferUtils.createByteBuffer(SIZEOF);
         return new VkSubmitInfo2(memAddress(container), container);
     }
 
@@ -237,7 +227,7 @@ public class VkSubmitInfo2 extends Struct<VkSubmitInfo2> implements NativeResour
      * @param capacity the buffer capacity
      */
     public static VkSubmitInfo2.Buffer create(int capacity) {
-        ByteBuffer container = __create(capacity, SIZEOF);
+        var container = __create(capacity, SIZEOF);
         return new Buffer(memAddress(container), container, -1, 0, capacity, capacity);
     }
 
@@ -296,23 +286,23 @@ public class VkSubmitInfo2 extends Struct<VkSubmitInfo2> implements NativeResour
 
     // -----------------------------------
 
-    /** Unsafe version of {@link #sType}. */
+    /** Unsafe version of {@link #sType() sType}. */
     public static int nsType(long struct) { return memGetInt(struct + VkSubmitInfo2.STYPE); }
-    /** Unsafe version of {@link #pNext}. */
+    /** Unsafe version of {@link #pNext() pNext}. */
     public static long npNext(long struct) { return memGetAddress(struct + VkSubmitInfo2.PNEXT); }
-    /** Unsafe version of {@link #flags}. */
+    /** Unsafe version of {@link #flags() flags}. */
     public static int nflags(long struct) { return memGetInt(struct + VkSubmitInfo2.FLAGS); }
-    /** Unsafe version of {@link #waitSemaphoreInfoCount}. */
+    /** Unsafe version of {@link #waitSemaphoreInfoCount() waitSemaphoreInfoCount}. */
     public static int nwaitSemaphoreInfoCount(long struct) { return memGetInt(struct + VkSubmitInfo2.WAITSEMAPHOREINFOCOUNT); }
-    /** Unsafe version of {@link #pWaitSemaphoreInfos}. */
+    /** Unsafe version of {@link #pWaitSemaphoreInfos() pWaitSemaphoreInfos}. */
     public static VkSemaphoreSubmitInfo.@Nullable Buffer npWaitSemaphoreInfos(long struct) { return VkSemaphoreSubmitInfo.createSafe(memGetAddress(struct + VkSubmitInfo2.PWAITSEMAPHOREINFOS), nwaitSemaphoreInfoCount(struct)); }
-    /** Unsafe version of {@link #commandBufferInfoCount}. */
+    /** Unsafe version of {@link #commandBufferInfoCount() commandBufferInfoCount}. */
     public static int ncommandBufferInfoCount(long struct) { return memGetInt(struct + VkSubmitInfo2.COMMANDBUFFERINFOCOUNT); }
-    /** Unsafe version of {@link #pCommandBufferInfos}. */
+    /** Unsafe version of {@link #pCommandBufferInfos() pCommandBufferInfos}. */
     public static VkCommandBufferSubmitInfo.@Nullable Buffer npCommandBufferInfos(long struct) { return VkCommandBufferSubmitInfo.createSafe(memGetAddress(struct + VkSubmitInfo2.PCOMMANDBUFFERINFOS), ncommandBufferInfoCount(struct)); }
-    /** Unsafe version of {@link #signalSemaphoreInfoCount}. */
+    /** Unsafe version of {@link #signalSemaphoreInfoCount() signalSemaphoreInfoCount}. */
     public static int nsignalSemaphoreInfoCount(long struct) { return memGetInt(struct + VkSubmitInfo2.SIGNALSEMAPHOREINFOCOUNT); }
-    /** Unsafe version of {@link #pSignalSemaphoreInfos}. */
+    /** Unsafe version of {@link #pSignalSemaphoreInfos() pSignalSemaphoreInfos}. */
     public static VkSemaphoreSubmitInfo.@Nullable Buffer npSignalSemaphoreInfos(long struct) { return VkSemaphoreSubmitInfo.createSafe(memGetAddress(struct + VkSubmitInfo2.PSIGNALSEMAPHOREINFOS), nsignalSemaphoreInfoCount(struct)); }
 
     /** Unsafe version of {@link #sType(int) sType}. */
@@ -324,15 +314,24 @@ public class VkSubmitInfo2 extends Struct<VkSubmitInfo2> implements NativeResour
     /** Sets the specified value to the {@code waitSemaphoreInfoCount} field of the specified {@code struct}. */
     public static void nwaitSemaphoreInfoCount(long struct, int value) { memPutInt(struct + VkSubmitInfo2.WAITSEMAPHOREINFOCOUNT, value); }
     /** Unsafe version of {@link #pWaitSemaphoreInfos(VkSemaphoreSubmitInfo.Buffer) pWaitSemaphoreInfos}. */
-    public static void npWaitSemaphoreInfos(long struct, VkSemaphoreSubmitInfo.@Nullable Buffer value) { memPutAddress(struct + VkSubmitInfo2.PWAITSEMAPHOREINFOS, memAddressSafe(value)); nwaitSemaphoreInfoCount(struct, value == null ? 0 : value.remaining()); }
+    public static void npWaitSemaphoreInfos(long struct, VkSemaphoreSubmitInfo.@Nullable Buffer value) {
+        memPutAddress(struct + VkSubmitInfo2.PWAITSEMAPHOREINFOS, memAddressSafe(value));
+        nwaitSemaphoreInfoCount(struct, value == null ? 0 : value.remaining());
+    }
     /** Sets the specified value to the {@code commandBufferInfoCount} field of the specified {@code struct}. */
     public static void ncommandBufferInfoCount(long struct, int value) { memPutInt(struct + VkSubmitInfo2.COMMANDBUFFERINFOCOUNT, value); }
     /** Unsafe version of {@link #pCommandBufferInfos(VkCommandBufferSubmitInfo.Buffer) pCommandBufferInfos}. */
-    public static void npCommandBufferInfos(long struct, VkCommandBufferSubmitInfo.@Nullable Buffer value) { memPutAddress(struct + VkSubmitInfo2.PCOMMANDBUFFERINFOS, memAddressSafe(value)); ncommandBufferInfoCount(struct, value == null ? 0 : value.remaining()); }
+    public static void npCommandBufferInfos(long struct, VkCommandBufferSubmitInfo.@Nullable Buffer value) {
+        memPutAddress(struct + VkSubmitInfo2.PCOMMANDBUFFERINFOS, memAddressSafe(value));
+        ncommandBufferInfoCount(struct, value == null ? 0 : value.remaining());
+    }
     /** Sets the specified value to the {@code signalSemaphoreInfoCount} field of the specified {@code struct}. */
     public static void nsignalSemaphoreInfoCount(long struct, int value) { memPutInt(struct + VkSubmitInfo2.SIGNALSEMAPHOREINFOCOUNT, value); }
     /** Unsafe version of {@link #pSignalSemaphoreInfos(VkSemaphoreSubmitInfo.Buffer) pSignalSemaphoreInfos}. */
-    public static void npSignalSemaphoreInfos(long struct, VkSemaphoreSubmitInfo.@Nullable Buffer value) { memPutAddress(struct + VkSubmitInfo2.PSIGNALSEMAPHOREINFOS, memAddressSafe(value)); nsignalSemaphoreInfoCount(struct, value == null ? 0 : value.remaining()); }
+    public static void npSignalSemaphoreInfos(long struct, VkSemaphoreSubmitInfo.@Nullable Buffer value) {
+        memPutAddress(struct + VkSubmitInfo2.PSIGNALSEMAPHOREINFOS, memAddressSafe(value));
+        nsignalSemaphoreInfoCount(struct, value == null ? 0 : value.remaining());
+    }
 
     /**
      * Validates pointer members that should not be {@code NULL}.
@@ -345,7 +344,7 @@ public class VkSubmitInfo2 extends Struct<VkSubmitInfo2> implements NativeResour
         }
         int commandBufferInfoCount = ncommandBufferInfoCount(struct);
         if (commandBufferInfoCount != 0) {
-            long pCommandBufferInfos = memGetAddress(struct + VkSubmitInfo2.PCOMMANDBUFFERINFOS);
+            var pCommandBufferInfos = memGetAddress(struct + VkSubmitInfo2.PCOMMANDBUFFERINFOS);
             check(pCommandBufferInfos);
             validate(pCommandBufferInfos, commandBufferInfoCount, VkCommandBufferSubmitInfo.SIZEOF, VkCommandBufferSubmitInfo::validate);
         }
@@ -398,32 +397,23 @@ public class VkSubmitInfo2 extends Struct<VkSubmitInfo2> implements NativeResour
         }
 
         /** @return the value of the {@code sType} field. */
-        @NativeType("VkStructureType")
-        public int sType() { return VkSubmitInfo2.nsType(address()); }
+        public @NativeType("VkStructureType") int sType() { return VkSubmitInfo2.nsType(address()); }
         /** @return the value of the {@code pNext} field. */
-        @NativeType("void const *")
-        public long pNext() { return VkSubmitInfo2.npNext(address()); }
+        public @NativeType("void const *") long pNext() { return VkSubmitInfo2.npNext(address()); }
         /** @return the value of the {@code flags} field. */
-        @NativeType("VkSubmitFlags")
-        public int flags() { return VkSubmitInfo2.nflags(address()); }
+        public @NativeType("VkSubmitFlags") int flags() { return VkSubmitInfo2.nflags(address()); }
         /** @return the value of the {@code waitSemaphoreInfoCount} field. */
-        @NativeType("uint32_t")
-        public int waitSemaphoreInfoCount() { return VkSubmitInfo2.nwaitSemaphoreInfoCount(address()); }
+        public @NativeType("uint32_t") int waitSemaphoreInfoCount() { return VkSubmitInfo2.nwaitSemaphoreInfoCount(address()); }
         /** @return a {@link VkSemaphoreSubmitInfo.Buffer} view of the struct array pointed to by the {@code pWaitSemaphoreInfos} field. */
-        @NativeType("VkSemaphoreSubmitInfo const *")
-        public VkSemaphoreSubmitInfo.@Nullable Buffer pWaitSemaphoreInfos() { return VkSubmitInfo2.npWaitSemaphoreInfos(address()); }
+        public @NativeType("VkSemaphoreSubmitInfo const *") VkSemaphoreSubmitInfo.@Nullable Buffer pWaitSemaphoreInfos() { return VkSubmitInfo2.npWaitSemaphoreInfos(address()); }
         /** @return the value of the {@code commandBufferInfoCount} field. */
-        @NativeType("uint32_t")
-        public int commandBufferInfoCount() { return VkSubmitInfo2.ncommandBufferInfoCount(address()); }
+        public @NativeType("uint32_t") int commandBufferInfoCount() { return VkSubmitInfo2.ncommandBufferInfoCount(address()); }
         /** @return a {@link VkCommandBufferSubmitInfo.Buffer} view of the struct array pointed to by the {@code pCommandBufferInfos} field. */
-        @NativeType("VkCommandBufferSubmitInfo const *")
-        public VkCommandBufferSubmitInfo.@Nullable Buffer pCommandBufferInfos() { return VkSubmitInfo2.npCommandBufferInfos(address()); }
+        public @NativeType("VkCommandBufferSubmitInfo const *") VkCommandBufferSubmitInfo.@Nullable Buffer pCommandBufferInfos() { return VkSubmitInfo2.npCommandBufferInfos(address()); }
         /** @return the value of the {@code signalSemaphoreInfoCount} field. */
-        @NativeType("uint32_t")
-        public int signalSemaphoreInfoCount() { return VkSubmitInfo2.nsignalSemaphoreInfoCount(address()); }
+        public @NativeType("uint32_t") int signalSemaphoreInfoCount() { return VkSubmitInfo2.nsignalSemaphoreInfoCount(address()); }
         /** @return a {@link VkSemaphoreSubmitInfo.Buffer} view of the struct array pointed to by the {@code pSignalSemaphoreInfos} field. */
-        @NativeType("VkSemaphoreSubmitInfo const *")
-        public VkSemaphoreSubmitInfo.@Nullable Buffer pSignalSemaphoreInfos() { return VkSubmitInfo2.npSignalSemaphoreInfos(address()); }
+        public @NativeType("VkSemaphoreSubmitInfo const *") VkSemaphoreSubmitInfo.@Nullable Buffer pSignalSemaphoreInfos() { return VkSubmitInfo2.npSignalSemaphoreInfos(address()); }
 
         /** Sets the specified value to the {@code sType} field. */
         public VkSubmitInfo2.Buffer sType(@NativeType("VkStructureType") int value) { VkSubmitInfo2.nsType(address(), value); return this; }

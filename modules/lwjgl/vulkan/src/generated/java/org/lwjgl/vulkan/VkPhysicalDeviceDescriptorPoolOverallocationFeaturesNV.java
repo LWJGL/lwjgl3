@@ -13,7 +13,6 @@ import org.lwjgl.*;
 import org.lwjgl.system.*;
 
 import static org.lwjgl.system.MemoryUtil.*;
-import static org.lwjgl.system.MemoryStack.*;
 
 /**
  * <pre>{@code
@@ -38,7 +37,7 @@ public class VkPhysicalDeviceDescriptorPoolOverallocationFeaturesNV extends Stru
         DESCRIPTORPOOLOVERALLOCATION;
 
     static {
-        Layout layout = __struct(
+        var layout = __struct(
             __member(4),
             __member(POINTER_SIZE),
             __member(4)
@@ -68,21 +67,19 @@ public class VkPhysicalDeviceDescriptorPoolOverallocationFeaturesNV extends Stru
      * <p>The created instance holds a strong reference to the container object.</p>
      */
     public VkPhysicalDeviceDescriptorPoolOverallocationFeaturesNV(ByteBuffer container) {
-        super(memAddress(container), __checkContainer(container, SIZEOF));
+        __checkContainer(container, SIZEOF);
+        super(memAddress(container), container);
     }
 
     @Override
     public int sizeof() { return SIZEOF; }
 
     /** @return the value of the {@code sType} field. */
-    @NativeType("VkStructureType")
-    public int sType() { return nsType(address()); }
+    public @NativeType("VkStructureType") int sType() { return nsType(address()); }
     /** @return the value of the {@code pNext} field. */
-    @NativeType("void *")
-    public long pNext() { return npNext(address()); }
+    public @NativeType("void *") long pNext() { return npNext(address()); }
     /** @return the value of the {@code descriptorPoolOverallocation} field. */
-    @NativeType("VkBool32")
-    public boolean descriptorPoolOverallocation() { return ndescriptorPoolOverallocation(address()) != 0; }
+    public @NativeType("VkBool32") boolean descriptorPoolOverallocation() { return ndescriptorPoolOverallocation(address()) != 0; }
 
     /** Sets the specified value to the {@code sType} field. */
     public VkPhysicalDeviceDescriptorPoolOverallocationFeaturesNV sType(@NativeType("VkStructureType") int value) { nsType(address(), value); return this; }
@@ -102,7 +99,6 @@ public class VkPhysicalDeviceDescriptorPoolOverallocationFeaturesNV extends Stru
         sType(sType);
         pNext(pNext);
         descriptorPoolOverallocation(descriptorPoolOverallocation);
-
         return this;
     }
 
@@ -132,7 +128,7 @@ public class VkPhysicalDeviceDescriptorPoolOverallocationFeaturesNV extends Stru
 
     /** Returns a new {@code VkPhysicalDeviceDescriptorPoolOverallocationFeaturesNV} instance allocated with {@link BufferUtils}. */
     public static VkPhysicalDeviceDescriptorPoolOverallocationFeaturesNV create() {
-        ByteBuffer container = BufferUtils.createByteBuffer(SIZEOF);
+        var container = BufferUtils.createByteBuffer(SIZEOF);
         return new VkPhysicalDeviceDescriptorPoolOverallocationFeaturesNV(memAddress(container), container);
     }
 
@@ -170,7 +166,7 @@ public class VkPhysicalDeviceDescriptorPoolOverallocationFeaturesNV extends Stru
      * @param capacity the buffer capacity
      */
     public static VkPhysicalDeviceDescriptorPoolOverallocationFeaturesNV.Buffer create(int capacity) {
-        ByteBuffer container = __create(capacity, SIZEOF);
+        var container = __create(capacity, SIZEOF);
         return new Buffer(memAddress(container), container, -1, 0, capacity, capacity);
     }
 
@@ -229,11 +225,11 @@ public class VkPhysicalDeviceDescriptorPoolOverallocationFeaturesNV extends Stru
 
     // -----------------------------------
 
-    /** Unsafe version of {@link #sType}. */
+    /** Unsafe version of {@link #sType() sType}. */
     public static int nsType(long struct) { return memGetInt(struct + VkPhysicalDeviceDescriptorPoolOverallocationFeaturesNV.STYPE); }
-    /** Unsafe version of {@link #pNext}. */
+    /** Unsafe version of {@link #pNext() pNext}. */
     public static long npNext(long struct) { return memGetAddress(struct + VkPhysicalDeviceDescriptorPoolOverallocationFeaturesNV.PNEXT); }
-    /** Unsafe version of {@link #descriptorPoolOverallocation}. */
+    /** Unsafe version of {@link #descriptorPoolOverallocation() descriptorPoolOverallocation}. */
     public static int ndescriptorPoolOverallocation(long struct) { return memGetInt(struct + VkPhysicalDeviceDescriptorPoolOverallocationFeaturesNV.DESCRIPTORPOOLOVERALLOCATION); }
 
     /** Unsafe version of {@link #sType(int) sType}. */
@@ -287,14 +283,11 @@ public class VkPhysicalDeviceDescriptorPoolOverallocationFeaturesNV extends Stru
         }
 
         /** @return the value of the {@code sType} field. */
-        @NativeType("VkStructureType")
-        public int sType() { return VkPhysicalDeviceDescriptorPoolOverallocationFeaturesNV.nsType(address()); }
+        public @NativeType("VkStructureType") int sType() { return VkPhysicalDeviceDescriptorPoolOverallocationFeaturesNV.nsType(address()); }
         /** @return the value of the {@code pNext} field. */
-        @NativeType("void *")
-        public long pNext() { return VkPhysicalDeviceDescriptorPoolOverallocationFeaturesNV.npNext(address()); }
+        public @NativeType("void *") long pNext() { return VkPhysicalDeviceDescriptorPoolOverallocationFeaturesNV.npNext(address()); }
         /** @return the value of the {@code descriptorPoolOverallocation} field. */
-        @NativeType("VkBool32")
-        public boolean descriptorPoolOverallocation() { return VkPhysicalDeviceDescriptorPoolOverallocationFeaturesNV.ndescriptorPoolOverallocation(address()) != 0; }
+        public @NativeType("VkBool32") boolean descriptorPoolOverallocation() { return VkPhysicalDeviceDescriptorPoolOverallocationFeaturesNV.ndescriptorPoolOverallocation(address()) != 0; }
 
         /** Sets the specified value to the {@code sType} field. */
         public VkPhysicalDeviceDescriptorPoolOverallocationFeaturesNV.Buffer sType(@NativeType("VkStructureType") int value) { VkPhysicalDeviceDescriptorPoolOverallocationFeaturesNV.nsType(address(), value); return this; }

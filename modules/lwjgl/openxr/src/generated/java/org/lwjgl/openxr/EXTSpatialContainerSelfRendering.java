@@ -5,12 +5,25 @@
  */
 package org.lwjgl.openxr;
 
+import java.lang.foreign.*;
+
 import org.lwjgl.system.*;
+import org.lwjgl.system.ffm.*;
 
 import static org.lwjgl.system.Checks.*;
-import static org.lwjgl.system.JNI.*;
+import static org.lwjgl.system.ffm.FFM.*;
 
 public class EXTSpatialContainerSelfRendering {
+
+    public static final Binding $ = ffmGenerate(Binding.class, XR.LIBRARY_CONFIG);
+
+    @FFMFunctionAddress
+    @FFMPrefix("xr")
+    public interface Binding {
+        int BeginSpatialContainerRenderingEXT(MemorySegment __functionAddress, @FFMPointer long session, @FFMPointer long beginInfo);
+        int EndSpatialContainerRenderingEXT(MemorySegment __functionAddress, @FFMPointer long session, @FFMPointer long endInfo);
+        int LocateSpatialContainerViewsEXT(MemorySegment __functionAddress, @FFMPointer long session, @FFMPointer long locateInfo, @FFMUnsigned int viewStateCount, @FFMPointer long viewStates, @FFMUnsigned int viewCount, @FFMPointer long views);
+    }
 
     public static final int XR_EXT_spatial_container_self_rendering_SPEC_VERSION = 1;
 
@@ -44,17 +57,15 @@ public class EXTSpatialContainerSelfRendering {
 
     /** {@code XrResult xrBeginSpatialContainerRenderingEXT(XrSession session, XrSpatialContainerBeginInfoEXT const * beginInfo)} */
     public static int nxrBeginSpatialContainerRenderingEXT(XrSession session, long beginInfo) {
-        long __functionAddress = session.getCapabilities().xrBeginSpatialContainerRenderingEXT;
+        var __functionAddress = session.capabilities().xrBeginSpatialContainerRenderingEXT;
         if (CHECKS) {
-            check(__functionAddress);
             XrSpatialContainerBeginInfoEXT.validate(beginInfo);
         }
-        return callPPI(session.address(), beginInfo, __functionAddress);
+        return $.BeginSpatialContainerRenderingEXT(__functionAddress, session.address(), beginInfo);
     }
 
     /** {@code XrResult xrBeginSpatialContainerRenderingEXT(XrSession session, XrSpatialContainerBeginInfoEXT const * beginInfo)} */
-    @NativeType("XrResult")
-    public static int xrBeginSpatialContainerRenderingEXT(XrSession session, @NativeType("XrSpatialContainerBeginInfoEXT const *") XrSpatialContainerBeginInfoEXT beginInfo) {
+    public static @NativeType("XrResult") int xrBeginSpatialContainerRenderingEXT(XrSession session, @NativeType("XrSpatialContainerBeginInfoEXT const *") XrSpatialContainerBeginInfoEXT beginInfo) {
         return nxrBeginSpatialContainerRenderingEXT(session, beginInfo.address());
     }
 
@@ -62,17 +73,15 @@ public class EXTSpatialContainerSelfRendering {
 
     /** {@code XrResult xrEndSpatialContainerRenderingEXT(XrSession session, XrSpatialContainerEndInfoEXT const * endInfo)} */
     public static int nxrEndSpatialContainerRenderingEXT(XrSession session, long endInfo) {
-        long __functionAddress = session.getCapabilities().xrEndSpatialContainerRenderingEXT;
+        var __functionAddress = session.capabilities().xrEndSpatialContainerRenderingEXT;
         if (CHECKS) {
-            check(__functionAddress);
             XrSpatialContainerEndInfoEXT.validate(endInfo);
         }
-        return callPPI(session.address(), endInfo, __functionAddress);
+        return $.EndSpatialContainerRenderingEXT(__functionAddress, session.address(), endInfo);
     }
 
     /** {@code XrResult xrEndSpatialContainerRenderingEXT(XrSession session, XrSpatialContainerEndInfoEXT const * endInfo)} */
-    @NativeType("XrResult")
-    public static int xrEndSpatialContainerRenderingEXT(XrSession session, @NativeType("XrSpatialContainerEndInfoEXT const *") XrSpatialContainerEndInfoEXT endInfo) {
+    public static @NativeType("XrResult") int xrEndSpatialContainerRenderingEXT(XrSession session, @NativeType("XrSpatialContainerEndInfoEXT const *") XrSpatialContainerEndInfoEXT endInfo) {
         return nxrEndSpatialContainerRenderingEXT(session, endInfo.address());
     }
 
@@ -80,17 +89,15 @@ public class EXTSpatialContainerSelfRendering {
 
     /** {@code XrResult xrLocateSpatialContainerViewsEXT(XrSession session, XrSpatialContainerViewsLocateInfoEXT const * locateInfo, uint32_t viewStateCount, XrSpatialContainerViewStateEXT * viewStates, uint32_t viewCount, XrView * views)} */
     public static int nxrLocateSpatialContainerViewsEXT(XrSession session, long locateInfo, int viewStateCount, long viewStates, int viewCount, long views) {
-        long __functionAddress = session.getCapabilities().xrLocateSpatialContainerViewsEXT;
+        var __functionAddress = session.capabilities().xrLocateSpatialContainerViewsEXT;
         if (CHECKS) {
-            check(__functionAddress);
             XrSpatialContainerViewsLocateInfoEXT.validate(locateInfo);
         }
-        return callPPPPI(session.address(), locateInfo, viewStateCount, viewStates, viewCount, views, __functionAddress);
+        return $.LocateSpatialContainerViewsEXT(__functionAddress, session.address(), locateInfo, viewStateCount, viewStates, viewCount, views);
     }
 
     /** {@code XrResult xrLocateSpatialContainerViewsEXT(XrSession session, XrSpatialContainerViewsLocateInfoEXT const * locateInfo, uint32_t viewStateCount, XrSpatialContainerViewStateEXT * viewStates, uint32_t viewCount, XrView * views)} */
-    @NativeType("XrResult")
-    public static int xrLocateSpatialContainerViewsEXT(XrSession session, @NativeType("XrSpatialContainerViewsLocateInfoEXT const *") XrSpatialContainerViewsLocateInfoEXT locateInfo, @NativeType("XrSpatialContainerViewStateEXT *") XrSpatialContainerViewStateEXT.Buffer viewStates, @NativeType("XrView *") XrView.Buffer views) {
+    public static @NativeType("XrResult") int xrLocateSpatialContainerViewsEXT(XrSession session, @NativeType("XrSpatialContainerViewsLocateInfoEXT const *") XrSpatialContainerViewsLocateInfoEXT locateInfo, @NativeType("XrSpatialContainerViewStateEXT *") XrSpatialContainerViewStateEXT.Buffer viewStates, @NativeType("XrView *") XrView.Buffer views) {
         return nxrLocateSpatialContainerViewsEXT(session, locateInfo.address(), viewStates.remaining(), viewStates.address(), views.remaining(), views.address());
     }
 

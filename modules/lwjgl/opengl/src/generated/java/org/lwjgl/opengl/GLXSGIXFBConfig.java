@@ -7,20 +7,33 @@ package org.lwjgl.opengl;
 
 import org.jspecify.annotations.*;
 
+import java.lang.foreign.*;
 import java.nio.*;
 
 import org.lwjgl.*;
-
 import org.lwjgl.system.*;
-
-import static org.lwjgl.system.Checks.*;
-import static org.lwjgl.system.JNI.*;
-import static org.lwjgl.system.MemoryStack.*;
-import static org.lwjgl.system.MemoryUtil.*;
-
+import org.lwjgl.system.ffm.*;
 import org.lwjgl.system.linux.*;
 
+import static org.lwjgl.system.Checks.*;
+import static org.lwjgl.system.MemoryStack.*;
+import static org.lwjgl.system.MemoryUtil.*;
+import static org.lwjgl.system.ffm.FFM.*;
+
 public class GLXSGIXFBConfig {
+
+    public static final Binding $ = ffmGenerate(Binding.class, GL.LIBRARY_CONFIG);
+
+    @FFMFunctionAddress
+    @FFMPrefix("glX")
+    public interface Binding {
+        int GetFBConfigAttribSGIX(MemorySegment __functionAddress, @FFMPointer long display, @FFMPointer long config, int attribute, @FFMPointer long value);
+        @FFMPointer long ChooseFBConfigSGIX(MemorySegment __functionAddress, @FFMPointer long display, int screen, @FFMNullable @FFMPointer long attrib_list, @FFMPointer long nelements);
+        @FFMPointer long CreateGLXPixmapWithConfigSGIX(MemorySegment __functionAddress, @FFMPointer long display, @FFMPointer long config, @FFMCLong @FFMUnsigned long pixmap);
+        @FFMPointer long CreateContextWithConfigSGIX(MemorySegment __functionAddress, @FFMPointer long display, @FFMPointer long config, int render_type, @FFMPointer long share_list, @FFMBooleanInt boolean direct);
+        @FFMPointer long GetVisualFromFBConfigSGIX(MemorySegment __functionAddress, @FFMPointer long display, @FFMPointer long config);
+        @FFMPointer long GetFBConfigFromVisualSGIX(MemorySegment __functionAddress, @FFMPointer long display, @FFMPointer long vis);
+    }
 
     public static final int
         GLX_DRAWABLE_TYPE_SGIX = 0x8010,
@@ -51,13 +64,8 @@ public class GLXSGIXFBConfig {
 
     /** {@code int glXGetFBConfigAttribSGIX(Display * display, GLXFBConfigSGIX config, int attribute, int * value)} */
     public static int nglXGetFBConfigAttribSGIX(long display, long config, int attribute, long value) {
-        long __functionAddress = GL.getCapabilitiesGLXClient().glXGetFBConfigAttribSGIX;
-        if (CHECKS) {
-            check(__functionAddress);
-            check(display);
-            check(config);
-        }
-        return callPPPI(display, config, attribute, value, __functionAddress);
+        var __functionAddress = GL.getCapabilitiesGLXClient().glXGetFBConfigAttribSGIX;
+        return $.GetFBConfigAttribSGIX(__functionAddress, display, config, attribute, value);
     }
 
     /** {@code int glXGetFBConfigAttribSGIX(Display * display, GLXFBConfigSGIX config, int attribute, int * value)} */
@@ -72,24 +80,20 @@ public class GLXSGIXFBConfig {
 
     /** {@code GLXFBConfigSGIX * glXChooseFBConfigSGIX(Display * display, int screen, int const * attrib_list, int * nelements)} */
     public static long nglXChooseFBConfigSGIX(long display, int screen, long attrib_list, long nelements) {
-        long __functionAddress = GL.getCapabilitiesGLXClient().glXChooseFBConfigSGIX;
-        if (CHECKS) {
-            check(__functionAddress);
-            check(display);
-        }
-        return callPPPP(display, screen, attrib_list, nelements, __functionAddress);
+        var __functionAddress = GL.getCapabilitiesGLXClient().glXChooseFBConfigSGIX;
+        return $.ChooseFBConfigSGIX(__functionAddress, display, screen, attrib_list, nelements);
     }
 
     /** {@code GLXFBConfigSGIX * glXChooseFBConfigSGIX(Display * display, int screen, int const * attrib_list, int * nelements)} */
-    @NativeType("GLXFBConfigSGIX *")
-    public static @Nullable PointerBuffer glXChooseFBConfigSGIX(@NativeType("Display *") long display, int screen, @NativeType("int const *") @Nullable IntBuffer attrib_list) {
+    public static @Nullable @NativeType("GLXFBConfigSGIX *") PointerBuffer glXChooseFBConfigSGIX(@NativeType("Display *") long display, int screen, @Nullable @NativeType("int const *") IntBuffer attrib_list) {
         if (CHECKS) {
             checkNTSafe(attrib_list);
         }
-        MemoryStack stack = stackGet(); int stackPointer = stack.getPointer();
-        IntBuffer nelements = stack.callocInt(1);
+        var stack = stackGet();
+        var stackPointer = stack.getPointer();
+        var nelements = stack.callocInt(1);
         try {
-            long __result = nglXChooseFBConfigSGIX(display, screen, memAddressSafe(attrib_list), memAddress(nelements));
+            var __result = nglXChooseFBConfigSGIX(display, screen, memAddressSafe(attrib_list), memAddress(nelements));
             return memPointerBufferSafe(__result, nelements.get(0));
         } finally {
             stack.setPointer(stackPointer);
@@ -99,49 +103,30 @@ public class GLXSGIXFBConfig {
     // --- [ glXCreateGLXPixmapWithConfigSGIX ] ---
 
     /** {@code GLXPixmap glXCreateGLXPixmapWithConfigSGIX(Display * display, GLXFBConfig config, Pixmap pixmap)} */
-    @NativeType("GLXPixmap")
-    public static long glXCreateGLXPixmapWithConfigSGIX(@NativeType("Display *") long display, @NativeType("GLXFBConfig") long config, @NativeType("Pixmap") long pixmap) {
-        long __functionAddress = GL.getCapabilitiesGLXClient().glXCreateGLXPixmapWithConfigSGIX;
-        if (CHECKS) {
-            check(__functionAddress);
-            check(display);
-            check(config);
-        }
-        return callPPNP(display, config, pixmap, __functionAddress);
+    public static @NativeType("GLXPixmap") long glXCreateGLXPixmapWithConfigSGIX(@NativeType("Display *") long display, @NativeType("GLXFBConfig") long config, @NativeType("Pixmap") long pixmap) {
+        var __functionAddress = GL.getCapabilitiesGLXClient().glXCreateGLXPixmapWithConfigSGIX;
+        return $.CreateGLXPixmapWithConfigSGIX(__functionAddress, display, config, pixmap);
     }
 
     // --- [ glXCreateContextWithConfigSGIX ] ---
 
     /** {@code GLXContext glXCreateContextWithConfigSGIX(Display * display, GLXFBConfig config, int render_type, GLXContext share_list, Bool direct)} */
-    @NativeType("GLXContext")
-    public static long glXCreateContextWithConfigSGIX(@NativeType("Display *") long display, @NativeType("GLXFBConfig") long config, int render_type, @NativeType("GLXContext") long share_list, @NativeType("Bool") boolean direct) {
-        long __functionAddress = GL.getCapabilitiesGLXClient().glXCreateContextWithConfigSGIX;
-        if (CHECKS) {
-            check(__functionAddress);
-            check(display);
-            check(config);
-            check(share_list);
-        }
-        return callPPPP(display, config, render_type, share_list, direct ? 1 : 0, __functionAddress);
+    public static @NativeType("GLXContext") long glXCreateContextWithConfigSGIX(@NativeType("Display *") long display, @NativeType("GLXFBConfig") long config, int render_type, @NativeType("GLXContext") long share_list, @NativeType("Bool") boolean direct) {
+        var __functionAddress = GL.getCapabilitiesGLXClient().glXCreateContextWithConfigSGIX;
+        return $.CreateContextWithConfigSGIX(__functionAddress, display, config, render_type, share_list, direct);
     }
 
     // --- [ glXGetVisualFromFBConfigSGIX ] ---
 
     /** {@code XVisualInfo * glXGetVisualFromFBConfigSGIX(Display * display, GLXFBConfig config)} */
     public static long nglXGetVisualFromFBConfigSGIX(long display, long config) {
-        long __functionAddress = GL.getCapabilitiesGLXClient().glXGetVisualFromFBConfigSGIX;
-        if (CHECKS) {
-            check(__functionAddress);
-            check(display);
-            check(config);
-        }
-        return callPPP(display, config, __functionAddress);
+        var __functionAddress = GL.getCapabilitiesGLXClient().glXGetVisualFromFBConfigSGIX;
+        return $.GetVisualFromFBConfigSGIX(__functionAddress, display, config);
     }
 
     /** {@code XVisualInfo * glXGetVisualFromFBConfigSGIX(Display * display, GLXFBConfig config)} */
-    @NativeType("XVisualInfo *")
-    public static @Nullable XVisualInfo glXGetVisualFromFBConfigSGIX(@NativeType("Display *") long display, @NativeType("GLXFBConfig") long config) {
-        long __result = nglXGetVisualFromFBConfigSGIX(display, config);
+    public static @Nullable @NativeType("XVisualInfo *") XVisualInfo glXGetVisualFromFBConfigSGIX(@NativeType("Display *") long display, @NativeType("GLXFBConfig") long config) {
+        var __result = nglXGetVisualFromFBConfigSGIX(display, config);
         return XVisualInfo.createSafe(__result);
     }
 
@@ -149,50 +134,16 @@ public class GLXSGIXFBConfig {
 
     /** {@code GLXFBConfigSGIX glXGetFBConfigFromVisualSGIX(Display * display, XVisualInfo * vis)} */
     public static long nglXGetFBConfigFromVisualSGIX(long display, long vis) {
-        long __functionAddress = GL.getCapabilitiesGLXClient().glXGetFBConfigFromVisualSGIX;
+        var __functionAddress = GL.getCapabilitiesGLXClient().glXGetFBConfigFromVisualSGIX;
         if (CHECKS) {
-            check(__functionAddress);
-            check(display);
             XVisualInfo.validate(vis);
         }
-        return callPPP(display, vis, __functionAddress);
+        return $.GetFBConfigFromVisualSGIX(__functionAddress, display, vis);
     }
 
     /** {@code GLXFBConfigSGIX glXGetFBConfigFromVisualSGIX(Display * display, XVisualInfo * vis)} */
-    @NativeType("GLXFBConfigSGIX")
-    public static long glXGetFBConfigFromVisualSGIX(@NativeType("Display *") long display, @NativeType("XVisualInfo *") XVisualInfo vis) {
+    public static @NativeType("GLXFBConfigSGIX") long glXGetFBConfigFromVisualSGIX(@NativeType("Display *") long display, @NativeType("XVisualInfo *") XVisualInfo vis) {
         return nglXGetFBConfigFromVisualSGIX(display, vis.address());
-    }
-
-    /** {@code int glXGetFBConfigAttribSGIX(Display * display, GLXFBConfigSGIX config, int attribute, int * value)} */
-    public static int glXGetFBConfigAttribSGIX(@NativeType("Display *") long display, @NativeType("GLXFBConfigSGIX") long config, int attribute, @NativeType("int *") int[] value) {
-        long __functionAddress = GL.getCapabilitiesGLXClient().glXGetFBConfigAttribSGIX;
-        if (CHECKS) {
-            check(__functionAddress);
-            check(display);
-            check(config);
-            check(value, 1);
-        }
-        return callPPPI(display, config, attribute, value, __functionAddress);
-    }
-
-    /** {@code GLXFBConfigSGIX * glXChooseFBConfigSGIX(Display * display, int screen, int const * attrib_list, int * nelements)} */
-    @NativeType("GLXFBConfigSGIX *")
-    public static @Nullable PointerBuffer glXChooseFBConfigSGIX(@NativeType("Display *") long display, int screen, @NativeType("int const *") int @Nullable [] attrib_list) {
-        long __functionAddress = GL.getCapabilitiesGLXClient().glXChooseFBConfigSGIX;
-        if (CHECKS) {
-            check(__functionAddress);
-            check(display);
-            checkNTSafe(attrib_list);
-        }
-        MemoryStack stack = stackGet(); int stackPointer = stack.getPointer();
-        IntBuffer nelements = stack.callocInt(1);
-        try {
-            long __result = callPPPP(display, screen, attrib_list, memAddress(nelements), __functionAddress);
-            return memPointerBufferSafe(__result, nelements.get(0));
-        } finally {
-            stack.setPointer(stackPointer);
-        }
     }
 
 }

@@ -14,7 +14,6 @@ import org.lwjgl.system.*;
 
 import static org.lwjgl.system.Checks.*;
 import static org.lwjgl.system.MemoryUtil.*;
-import static org.lwjgl.system.MemoryStack.*;
 
 /**
  * <pre>{@code
@@ -39,7 +38,7 @@ public class VkQueryLowLatencySupportNV extends Struct<VkQueryLowLatencySupportN
         PQUERIEDLOWLATENCYDATA;
 
     static {
-        Layout layout = __struct(
+        var layout = __struct(
             __member(4),
             __member(POINTER_SIZE),
             __member(POINTER_SIZE)
@@ -69,21 +68,19 @@ public class VkQueryLowLatencySupportNV extends Struct<VkQueryLowLatencySupportN
      * <p>The created instance holds a strong reference to the container object.</p>
      */
     public VkQueryLowLatencySupportNV(ByteBuffer container) {
-        super(memAddress(container), __checkContainer(container, SIZEOF));
+        __checkContainer(container, SIZEOF);
+        super(memAddress(container), container);
     }
 
     @Override
     public int sizeof() { return SIZEOF; }
 
     /** @return the value of the {@code sType} field. */
-    @NativeType("VkStructureType")
-    public int sType() { return nsType(address()); }
+    public @NativeType("VkStructureType") int sType() { return nsType(address()); }
     /** @return the value of the {@code pNext} field. */
-    @NativeType("void const *")
-    public long pNext() { return npNext(address()); }
+    public @NativeType("void const *") long pNext() { return npNext(address()); }
     /** @return the value of the {@code pQueriedLowLatencyData} field. */
-    @NativeType("void *")
-    public long pQueriedLowLatencyData() { return npQueriedLowLatencyData(address()); }
+    public @NativeType("void *") long pQueriedLowLatencyData() { return npQueriedLowLatencyData(address()); }
 
     /** Sets the specified value to the {@code sType} field. */
     public VkQueryLowLatencySupportNV sType(@NativeType("VkStructureType") int value) { nsType(address(), value); return this; }
@@ -103,7 +100,6 @@ public class VkQueryLowLatencySupportNV extends Struct<VkQueryLowLatencySupportN
         sType(sType);
         pNext(pNext);
         pQueriedLowLatencyData(pQueriedLowLatencyData);
-
         return this;
     }
 
@@ -133,7 +129,7 @@ public class VkQueryLowLatencySupportNV extends Struct<VkQueryLowLatencySupportN
 
     /** Returns a new {@code VkQueryLowLatencySupportNV} instance allocated with {@link BufferUtils}. */
     public static VkQueryLowLatencySupportNV create() {
-        ByteBuffer container = BufferUtils.createByteBuffer(SIZEOF);
+        var container = BufferUtils.createByteBuffer(SIZEOF);
         return new VkQueryLowLatencySupportNV(memAddress(container), container);
     }
 
@@ -171,7 +167,7 @@ public class VkQueryLowLatencySupportNV extends Struct<VkQueryLowLatencySupportN
      * @param capacity the buffer capacity
      */
     public static VkQueryLowLatencySupportNV.Buffer create(int capacity) {
-        ByteBuffer container = __create(capacity, SIZEOF);
+        var container = __create(capacity, SIZEOF);
         return new Buffer(memAddress(container), container, -1, 0, capacity, capacity);
     }
 
@@ -230,11 +226,11 @@ public class VkQueryLowLatencySupportNV extends Struct<VkQueryLowLatencySupportN
 
     // -----------------------------------
 
-    /** Unsafe version of {@link #sType}. */
+    /** Unsafe version of {@link #sType() sType}. */
     public static int nsType(long struct) { return memGetInt(struct + VkQueryLowLatencySupportNV.STYPE); }
-    /** Unsafe version of {@link #pNext}. */
+    /** Unsafe version of {@link #pNext() pNext}. */
     public static long npNext(long struct) { return memGetAddress(struct + VkQueryLowLatencySupportNV.PNEXT); }
-    /** Unsafe version of {@link #pQueriedLowLatencyData}. */
+    /** Unsafe version of {@link #pQueriedLowLatencyData() pQueriedLowLatencyData}. */
     public static long npQueriedLowLatencyData(long struct) { return memGetAddress(struct + VkQueryLowLatencySupportNV.PQUERIEDLOWLATENCYDATA); }
 
     /** Unsafe version of {@link #sType(int) sType}. */
@@ -297,14 +293,11 @@ public class VkQueryLowLatencySupportNV extends Struct<VkQueryLowLatencySupportN
         }
 
         /** @return the value of the {@code sType} field. */
-        @NativeType("VkStructureType")
-        public int sType() { return VkQueryLowLatencySupportNV.nsType(address()); }
+        public @NativeType("VkStructureType") int sType() { return VkQueryLowLatencySupportNV.nsType(address()); }
         /** @return the value of the {@code pNext} field. */
-        @NativeType("void const *")
-        public long pNext() { return VkQueryLowLatencySupportNV.npNext(address()); }
+        public @NativeType("void const *") long pNext() { return VkQueryLowLatencySupportNV.npNext(address()); }
         /** @return the value of the {@code pQueriedLowLatencyData} field. */
-        @NativeType("void *")
-        public long pQueriedLowLatencyData() { return VkQueryLowLatencySupportNV.npQueriedLowLatencyData(address()); }
+        public @NativeType("void *") long pQueriedLowLatencyData() { return VkQueryLowLatencySupportNV.npQueriedLowLatencyData(address()); }
 
         /** Sets the specified value to the {@code sType} field. */
         public VkQueryLowLatencySupportNV.Buffer sType(@NativeType("VkStructureType") int value) { VkQueryLowLatencySupportNV.nsType(address(), value); return this; }

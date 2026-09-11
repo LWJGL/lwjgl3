@@ -13,7 +13,6 @@ import org.lwjgl.*;
 import org.lwjgl.system.*;
 
 import static org.lwjgl.system.MemoryUtil.*;
-import static org.lwjgl.system.MemoryStack.*;
 
 /**
  * <pre>{@code
@@ -36,7 +35,7 @@ public class VkSurfaceFormatKHR extends Struct<VkSurfaceFormatKHR> implements Na
         COLORSPACE;
 
     static {
-        Layout layout = __struct(
+        var layout = __struct(
             __member(4),
             __member(4)
         );
@@ -64,18 +63,17 @@ public class VkSurfaceFormatKHR extends Struct<VkSurfaceFormatKHR> implements Na
      * <p>The created instance holds a strong reference to the container object.</p>
      */
     public VkSurfaceFormatKHR(ByteBuffer container) {
-        super(memAddress(container), __checkContainer(container, SIZEOF));
+        __checkContainer(container, SIZEOF);
+        super(memAddress(container), container);
     }
 
     @Override
     public int sizeof() { return SIZEOF; }
 
     /** @return the value of the {@code format} field. */
-    @NativeType("VkFormat")
-    public int format() { return nformat(address()); }
+    public @NativeType("VkFormat") int format() { return nformat(address()); }
     /** @return the value of the {@code colorSpace} field. */
-    @NativeType("VkColorSpaceKHR")
-    public int colorSpace() { return ncolorSpace(address()); }
+    public @NativeType("VkColorSpaceKHR") int colorSpace() { return ncolorSpace(address()); }
 
     // -----------------------------------
 
@@ -91,7 +89,7 @@ public class VkSurfaceFormatKHR extends Struct<VkSurfaceFormatKHR> implements Na
 
     /** Returns a new {@code VkSurfaceFormatKHR} instance allocated with {@link BufferUtils}. */
     public static VkSurfaceFormatKHR create() {
-        ByteBuffer container = BufferUtils.createByteBuffer(SIZEOF);
+        var container = BufferUtils.createByteBuffer(SIZEOF);
         return new VkSurfaceFormatKHR(memAddress(container), container);
     }
 
@@ -129,7 +127,7 @@ public class VkSurfaceFormatKHR extends Struct<VkSurfaceFormatKHR> implements Na
      * @param capacity the buffer capacity
      */
     public static VkSurfaceFormatKHR.Buffer create(int capacity) {
-        ByteBuffer container = __create(capacity, SIZEOF);
+        var container = __create(capacity, SIZEOF);
         return new Buffer(memAddress(container), container, -1, 0, capacity, capacity);
     }
 
@@ -188,9 +186,9 @@ public class VkSurfaceFormatKHR extends Struct<VkSurfaceFormatKHR> implements Na
 
     // -----------------------------------
 
-    /** Unsafe version of {@link #format}. */
+    /** Unsafe version of {@link #format() format}. */
     public static int nformat(long struct) { return memGetInt(struct + VkSurfaceFormatKHR.FORMAT); }
-    /** Unsafe version of {@link #colorSpace}. */
+    /** Unsafe version of {@link #colorSpace() colorSpace}. */
     public static int ncolorSpace(long struct) { return memGetInt(struct + VkSurfaceFormatKHR.COLORSPACE); }
 
     // -----------------------------------
@@ -237,11 +235,9 @@ public class VkSurfaceFormatKHR extends Struct<VkSurfaceFormatKHR> implements Na
         }
 
         /** @return the value of the {@code format} field. */
-        @NativeType("VkFormat")
-        public int format() { return VkSurfaceFormatKHR.nformat(address()); }
+        public @NativeType("VkFormat") int format() { return VkSurfaceFormatKHR.nformat(address()); }
         /** @return the value of the {@code colorSpace} field. */
-        @NativeType("VkColorSpaceKHR")
-        public int colorSpace() { return VkSurfaceFormatKHR.ncolorSpace(address()); }
+        public @NativeType("VkColorSpaceKHR") int colorSpace() { return VkSurfaceFormatKHR.ncolorSpace(address()); }
 
     }
 

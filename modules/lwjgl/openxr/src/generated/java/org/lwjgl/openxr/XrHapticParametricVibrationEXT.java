@@ -14,7 +14,6 @@ import org.lwjgl.system.*;
 
 import static org.lwjgl.system.Checks.*;
 import static org.lwjgl.system.MemoryUtil.*;
-import static org.lwjgl.system.MemoryStack.*;
 
 /**
  * <pre><code>
@@ -55,7 +54,7 @@ public class XrHapticParametricVibrationEXT extends Struct<XrHapticParametricVib
         STREAMFRAMETYPE;
 
     static {
-        Layout layout = __struct(
+        var layout = __struct(
             __member(4),
             __member(POINTER_SIZE),
             __member(4),
@@ -101,43 +100,35 @@ public class XrHapticParametricVibrationEXT extends Struct<XrHapticParametricVib
      * <p>The created instance holds a strong reference to the container object.</p>
      */
     public XrHapticParametricVibrationEXT(ByteBuffer container) {
-        super(memAddress(container), __checkContainer(container, SIZEOF));
+        __checkContainer(container, SIZEOF);
+        super(memAddress(container), container);
     }
 
     @Override
     public int sizeof() { return SIZEOF; }
 
     /** @return the value of the {@code type} field. */
-    @NativeType("XrStructureType")
-    public int type() { return ntype(address()); }
+    public @NativeType("XrStructureType") int type() { return ntype(address()); }
     /** @return the value of the {@code next} field. */
-    @NativeType("void const *")
-    public long next() { return nnext(address()); }
+    public @NativeType("void const *") long next() { return nnext(address()); }
     /** @return the value of the {@code amplitudePointCount} field. */
-    @NativeType("uint32_t")
-    public int amplitudePointCount() { return namplitudePointCount(address()); }
+    public @NativeType("uint32_t") int amplitudePointCount() { return namplitudePointCount(address()); }
     /** @return a {@link XrHapticParametricPointEXT.Buffer} view of the struct array pointed to by the {@code amplitudePoints} field. */
-    @NativeType("XrHapticParametricPointEXT const *")
-    public XrHapticParametricPointEXT.Buffer amplitudePoints() { return namplitudePoints(address()); }
+    public @NativeType("XrHapticParametricPointEXT const *") XrHapticParametricPointEXT.Buffer amplitudePoints() { return namplitudePoints(address()); }
     /** @return the value of the {@code frequencyPointCount} field. */
-    @NativeType("uint32_t")
-    public int frequencyPointCount() { return nfrequencyPointCount(address()); }
+    public @NativeType("uint32_t") int frequencyPointCount() { return nfrequencyPointCount(address()); }
     /** @return a {@link XrHapticParametricPointEXT.Buffer} view of the struct array pointed to by the {@code frequencyPoints} field. */
-    @NativeType("XrHapticParametricPointEXT const *")
-    public XrHapticParametricPointEXT.@Nullable Buffer frequencyPoints() { return nfrequencyPoints(address()); }
+    public @NativeType("XrHapticParametricPointEXT const *") XrHapticParametricPointEXT.@Nullable Buffer frequencyPoints() { return nfrequencyPoints(address()); }
     /** @return the value of the {@code transientCount} field. */
-    @NativeType("uint32_t")
-    public int transientCount() { return ntransientCount(address()); }
+    public @NativeType("uint32_t") int transientCount() { return ntransientCount(address()); }
     /** @return a {@link XrHapticParametricTransientEXT.Buffer} view of the struct array pointed to by the {@code transients} field. */
-    @NativeType("XrHapticParametricTransientEXT const *")
-    public XrHapticParametricTransientEXT.@Nullable Buffer transients() { return ntransients(address()); }
+    public @NativeType("XrHapticParametricTransientEXT const *") XrHapticParametricTransientEXT.@Nullable Buffer transients() { return ntransients(address()); }
     /** @return the value of the {@code minFrequencyHz} field. */
     public float minFrequencyHz() { return nminFrequencyHz(address()); }
     /** @return the value of the {@code maxFrequencyHz} field. */
     public float maxFrequencyHz() { return nmaxFrequencyHz(address()); }
     /** @return the value of the {@code streamFrameType} field. */
-    @NativeType("XrHapticParametricStreamFrameTypeEXT")
-    public int streamFrameType() { return nstreamFrameType(address()); }
+    public @NativeType("XrHapticParametricStreamFrameTypeEXT") int streamFrameType() { return nstreamFrameType(address()); }
 
     /** Sets the specified value to the {@code type} field. */
     public XrHapticParametricVibrationEXT type(@NativeType("XrStructureType") int value) { ntype(address(), value); return this; }
@@ -185,7 +176,6 @@ public class XrHapticParametricVibrationEXT extends Struct<XrHapticParametricVib
         minFrequencyHz(minFrequencyHz);
         maxFrequencyHz(maxFrequencyHz);
         streamFrameType(streamFrameType);
-
         return this;
     }
 
@@ -215,7 +205,7 @@ public class XrHapticParametricVibrationEXT extends Struct<XrHapticParametricVib
 
     /** Returns a new {@code XrHapticParametricVibrationEXT} instance allocated with {@link BufferUtils}. */
     public static XrHapticParametricVibrationEXT create() {
-        ByteBuffer container = BufferUtils.createByteBuffer(SIZEOF);
+        var container = BufferUtils.createByteBuffer(SIZEOF);
         return new XrHapticParametricVibrationEXT(memAddress(container), container);
     }
 
@@ -258,7 +248,7 @@ public class XrHapticParametricVibrationEXT extends Struct<XrHapticParametricVib
      * @param capacity the buffer capacity
      */
     public static XrHapticParametricVibrationEXT.Buffer create(int capacity) {
-        ByteBuffer container = __create(capacity, SIZEOF);
+        var container = __create(capacity, SIZEOF);
         return new Buffer(memAddress(container), container, -1, 0, capacity, capacity);
     }
 
@@ -322,27 +312,27 @@ public class XrHapticParametricVibrationEXT extends Struct<XrHapticParametricVib
 
     // -----------------------------------
 
-    /** Unsafe version of {@link #type}. */
+    /** Unsafe version of {@link #type() type}. */
     public static int ntype(long struct) { return memGetInt(struct + XrHapticParametricVibrationEXT.TYPE); }
-    /** Unsafe version of {@link #next}. */
+    /** Unsafe version of {@link #next() next}. */
     public static long nnext(long struct) { return memGetAddress(struct + XrHapticParametricVibrationEXT.NEXT); }
-    /** Unsafe version of {@link #amplitudePointCount}. */
+    /** Unsafe version of {@link #amplitudePointCount() amplitudePointCount}. */
     public static int namplitudePointCount(long struct) { return memGetInt(struct + XrHapticParametricVibrationEXT.AMPLITUDEPOINTCOUNT); }
-    /** Unsafe version of {@link #amplitudePoints}. */
+    /** Unsafe version of {@link #amplitudePoints() amplitudePoints}. */
     public static XrHapticParametricPointEXT.Buffer namplitudePoints(long struct) { return XrHapticParametricPointEXT.create(memGetAddress(struct + XrHapticParametricVibrationEXT.AMPLITUDEPOINTS), namplitudePointCount(struct)); }
-    /** Unsafe version of {@link #frequencyPointCount}. */
+    /** Unsafe version of {@link #frequencyPointCount() frequencyPointCount}. */
     public static int nfrequencyPointCount(long struct) { return memGetInt(struct + XrHapticParametricVibrationEXT.FREQUENCYPOINTCOUNT); }
-    /** Unsafe version of {@link #frequencyPoints}. */
+    /** Unsafe version of {@link #frequencyPoints() frequencyPoints}. */
     public static XrHapticParametricPointEXT.@Nullable Buffer nfrequencyPoints(long struct) { return XrHapticParametricPointEXT.createSafe(memGetAddress(struct + XrHapticParametricVibrationEXT.FREQUENCYPOINTS), nfrequencyPointCount(struct)); }
-    /** Unsafe version of {@link #transientCount}. */
+    /** Unsafe version of {@link #transientCount() transientCount}. */
     public static int ntransientCount(long struct) { return memGetInt(struct + XrHapticParametricVibrationEXT.TRANSIENTCOUNT); }
-    /** Unsafe version of {@link #transients}. */
+    /** Unsafe version of {@link #transients() transients}. */
     public static XrHapticParametricTransientEXT.@Nullable Buffer ntransients(long struct) { return XrHapticParametricTransientEXT.createSafe(memGetAddress(struct + XrHapticParametricVibrationEXT.TRANSIENTS), ntransientCount(struct)); }
-    /** Unsafe version of {@link #minFrequencyHz}. */
+    /** Unsafe version of {@link #minFrequencyHz() minFrequencyHz}. */
     public static float nminFrequencyHz(long struct) { return memGetFloat(struct + XrHapticParametricVibrationEXT.MINFREQUENCYHZ); }
-    /** Unsafe version of {@link #maxFrequencyHz}. */
+    /** Unsafe version of {@link #maxFrequencyHz() maxFrequencyHz}. */
     public static float nmaxFrequencyHz(long struct) { return memGetFloat(struct + XrHapticParametricVibrationEXT.MAXFREQUENCYHZ); }
-    /** Unsafe version of {@link #streamFrameType}. */
+    /** Unsafe version of {@link #streamFrameType() streamFrameType}. */
     public static int nstreamFrameType(long struct) { return memGetInt(struct + XrHapticParametricVibrationEXT.STREAMFRAMETYPE); }
 
     /** Unsafe version of {@link #type(int) type}. */
@@ -352,15 +342,28 @@ public class XrHapticParametricVibrationEXT extends Struct<XrHapticParametricVib
     /** Sets the specified value to the {@code amplitudePointCount} field of the specified {@code struct}. */
     public static void namplitudePointCount(long struct, int value) { memPutInt(struct + XrHapticParametricVibrationEXT.AMPLITUDEPOINTCOUNT, value); }
     /** Unsafe version of {@link #amplitudePoints(XrHapticParametricPointEXT.Buffer) amplitudePoints}. */
-    public static void namplitudePoints(long struct, XrHapticParametricPointEXT.Buffer value) { memPutAddress(struct + XrHapticParametricVibrationEXT.AMPLITUDEPOINTS, value.address()); namplitudePointCount(struct, value.remaining()); }
+    public static void namplitudePoints(long struct, XrHapticParametricPointEXT.Buffer value) {
+        memPutAddress(struct + XrHapticParametricVibrationEXT.AMPLITUDEPOINTS, value.address());
+        namplitudePointCount(struct, value.remaining());
+    }
     /** Sets the specified value to the {@code frequencyPointCount} field of the specified {@code struct}. */
     public static void nfrequencyPointCount(long struct, int value) { memPutInt(struct + XrHapticParametricVibrationEXT.FREQUENCYPOINTCOUNT, value); }
     /** Unsafe version of {@link #frequencyPoints(XrHapticParametricPointEXT.Buffer) frequencyPoints}. */
-    public static void nfrequencyPoints(long struct, XrHapticParametricPointEXT.@Nullable Buffer value) { memPutAddress(struct + XrHapticParametricVibrationEXT.FREQUENCYPOINTS, memAddressSafe(value)); if (value != null) { nfrequencyPointCount(struct, value.remaining()); } }
+    public static void nfrequencyPoints(long struct, XrHapticParametricPointEXT.@Nullable Buffer value) {
+        memPutAddress(struct + XrHapticParametricVibrationEXT.FREQUENCYPOINTS, memAddressSafe(value));
+        if (value != null) {
+            nfrequencyPointCount(struct, value.remaining());
+        }
+    }
     /** Sets the specified value to the {@code transientCount} field of the specified {@code struct}. */
     public static void ntransientCount(long struct, int value) { memPutInt(struct + XrHapticParametricVibrationEXT.TRANSIENTCOUNT, value); }
     /** Unsafe version of {@link #transients(XrHapticParametricTransientEXT.Buffer) transients}. */
-    public static void ntransients(long struct, XrHapticParametricTransientEXT.@Nullable Buffer value) { memPutAddress(struct + XrHapticParametricVibrationEXT.TRANSIENTS, memAddressSafe(value)); if (value != null) { ntransientCount(struct, value.remaining()); } }
+    public static void ntransients(long struct, XrHapticParametricTransientEXT.@Nullable Buffer value) {
+        memPutAddress(struct + XrHapticParametricVibrationEXT.TRANSIENTS, memAddressSafe(value));
+        if (value != null) {
+            ntransientCount(struct, value.remaining());
+        }
+    }
     /** Unsafe version of {@link #minFrequencyHz(float) minFrequencyHz}. */
     public static void nminFrequencyHz(long struct, float value) { memPutFloat(struct + XrHapticParametricVibrationEXT.MINFREQUENCYHZ, value); }
     /** Unsafe version of {@link #maxFrequencyHz(float) maxFrequencyHz}. */
@@ -421,36 +424,27 @@ public class XrHapticParametricVibrationEXT extends Struct<XrHapticParametricVib
         }
 
         /** @return the value of the {@code type} field. */
-        @NativeType("XrStructureType")
-        public int type() { return XrHapticParametricVibrationEXT.ntype(address()); }
+        public @NativeType("XrStructureType") int type() { return XrHapticParametricVibrationEXT.ntype(address()); }
         /** @return the value of the {@code next} field. */
-        @NativeType("void const *")
-        public long next() { return XrHapticParametricVibrationEXT.nnext(address()); }
+        public @NativeType("void const *") long next() { return XrHapticParametricVibrationEXT.nnext(address()); }
         /** @return the value of the {@code amplitudePointCount} field. */
-        @NativeType("uint32_t")
-        public int amplitudePointCount() { return XrHapticParametricVibrationEXT.namplitudePointCount(address()); }
+        public @NativeType("uint32_t") int amplitudePointCount() { return XrHapticParametricVibrationEXT.namplitudePointCount(address()); }
         /** @return a {@link XrHapticParametricPointEXT.Buffer} view of the struct array pointed to by the {@code amplitudePoints} field. */
-        @NativeType("XrHapticParametricPointEXT const *")
-        public XrHapticParametricPointEXT.Buffer amplitudePoints() { return XrHapticParametricVibrationEXT.namplitudePoints(address()); }
+        public @NativeType("XrHapticParametricPointEXT const *") XrHapticParametricPointEXT.Buffer amplitudePoints() { return XrHapticParametricVibrationEXT.namplitudePoints(address()); }
         /** @return the value of the {@code frequencyPointCount} field. */
-        @NativeType("uint32_t")
-        public int frequencyPointCount() { return XrHapticParametricVibrationEXT.nfrequencyPointCount(address()); }
+        public @NativeType("uint32_t") int frequencyPointCount() { return XrHapticParametricVibrationEXT.nfrequencyPointCount(address()); }
         /** @return a {@link XrHapticParametricPointEXT.Buffer} view of the struct array pointed to by the {@code frequencyPoints} field. */
-        @NativeType("XrHapticParametricPointEXT const *")
-        public XrHapticParametricPointEXT.@Nullable Buffer frequencyPoints() { return XrHapticParametricVibrationEXT.nfrequencyPoints(address()); }
+        public @NativeType("XrHapticParametricPointEXT const *") XrHapticParametricPointEXT.@Nullable Buffer frequencyPoints() { return XrHapticParametricVibrationEXT.nfrequencyPoints(address()); }
         /** @return the value of the {@code transientCount} field. */
-        @NativeType("uint32_t")
-        public int transientCount() { return XrHapticParametricVibrationEXT.ntransientCount(address()); }
+        public @NativeType("uint32_t") int transientCount() { return XrHapticParametricVibrationEXT.ntransientCount(address()); }
         /** @return a {@link XrHapticParametricTransientEXT.Buffer} view of the struct array pointed to by the {@code transients} field. */
-        @NativeType("XrHapticParametricTransientEXT const *")
-        public XrHapticParametricTransientEXT.@Nullable Buffer transients() { return XrHapticParametricVibrationEXT.ntransients(address()); }
+        public @NativeType("XrHapticParametricTransientEXT const *") XrHapticParametricTransientEXT.@Nullable Buffer transients() { return XrHapticParametricVibrationEXT.ntransients(address()); }
         /** @return the value of the {@code minFrequencyHz} field. */
         public float minFrequencyHz() { return XrHapticParametricVibrationEXT.nminFrequencyHz(address()); }
         /** @return the value of the {@code maxFrequencyHz} field. */
         public float maxFrequencyHz() { return XrHapticParametricVibrationEXT.nmaxFrequencyHz(address()); }
         /** @return the value of the {@code streamFrameType} field. */
-        @NativeType("XrHapticParametricStreamFrameTypeEXT")
-        public int streamFrameType() { return XrHapticParametricVibrationEXT.nstreamFrameType(address()); }
+        public @NativeType("XrHapticParametricStreamFrameTypeEXT") int streamFrameType() { return XrHapticParametricVibrationEXT.nstreamFrameType(address()); }
 
         /** Sets the specified value to the {@code type} field. */
         public XrHapticParametricVibrationEXT.Buffer type(@NativeType("XrStructureType") int value) { XrHapticParametricVibrationEXT.ntype(address(), value); return this; }

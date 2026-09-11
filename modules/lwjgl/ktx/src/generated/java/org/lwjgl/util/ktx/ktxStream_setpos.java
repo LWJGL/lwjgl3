@@ -8,41 +8,31 @@ package org.lwjgl.util.ktx;
 import org.jspecify.annotations.*;
 
 import org.lwjgl.system.*;
+import org.lwjgl.system.ffm.*;
 
 import static org.lwjgl.system.MemoryUtil.*;
+import static org.lwjgl.system.ffm.FFM.*;
 
 /** Callback function: {@link #invoke ktxStream_setpos} */
-public abstract class ktxStream_setpos extends Callback implements ktxStream_setposI {
+@FunctionalInterface
+@NativeType("ktxStream_setpos")
+public interface ktxStream_setpos extends Callback {
 
-    /**
-     * Creates a {@code ktxStream_setpos} instance from the specified function pointer.
-     *
-     * @return the new {@code ktxStream_setpos}
-     */
-    public static ktxStream_setpos create(long functionPointer) { return create(Callback.get(functionPointer), functionPointer); }
+    UpcallBinder<ktxStream_setpos> $ = ffmUpcall(ktxStream_setpos.class, KTX.LazyInit.BINDER_CONFIG);
+
+    @Override
+    default UpcallBinder<ktxStream_setpos> binder() { return $; }
+
+    /** Creates a {@code ktxStream_setpos} instance from the specified function pointer. */
+    static ktxStream_setpos create(long functionPointer) { return $.container(Upcalls.get(functionPointer), functionPointer); }
 
     /** Like {@link #create(long) create}, but returns {@code null} if {@code functionPointer} is {@code NULL}. */
-    public static @Nullable ktxStream_setpos createSafe(long functionPointer) { return functionPointer == NULL ? null : create(functionPointer); }
+    static @Nullable ktxStream_setpos createSafe(long functionPointer) { return functionPointer == NULL ? null : create(functionPointer); }
 
-    /** Creates a {@code ktxStream_setpos} instance that delegates to the specified {@code ktxStream_setposI} instance. */
-    public static ktxStream_setpos create(ktxStream_setposI instance) { return create(instance, instance.address()); }
+    /** Creates a {@code ktxStream_setpos} instance that delegates to the specified callback. */
+    static ktxStream_setpos create(ktxStream_setpos instance) { return $.container(instance, instance.address()); }
 
-    private static ktxStream_setpos create(ktxStream_setposI instance, long functionPointer) {
-        return instance instanceof ktxStream_setpos
-            ? (ktxStream_setpos)instance
-            : new ktxStream_setpos(functionPointer) {
-                @Override public int invoke(long str, long offset) {
-                    return instance.invoke(str, offset);
-                }
-            };
-    }
-
-    protected ktxStream_setpos() {
-        super(DESCRIPTOR);
-    }
-
-    ktxStream_setpos(long functionPointer) {
-        super(functionPointer);
-    }
+    /** {@code KTX_error_code (* ktxStream_setpos) (ktxStream * str, ktx_off_t const offset)} */
+    @FFMUnsigned @NativeType("KTX_error_code") int invoke(@FFMPointer @NativeType("ktxStream *") long str, @NativeType("ktx_off_t const") long offset);
 
 }

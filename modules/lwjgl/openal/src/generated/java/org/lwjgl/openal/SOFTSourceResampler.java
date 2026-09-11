@@ -7,13 +7,24 @@ package org.lwjgl.openal;
 
 import org.jspecify.annotations.*;
 
-import org.lwjgl.system.*;
+import java.lang.foreign.*;
 
-import static org.lwjgl.system.Checks.*;
-import static org.lwjgl.system.JNI.*;
+import org.lwjgl.system.*;
+import org.lwjgl.system.ffm.*;
+
 import static org.lwjgl.system.MemoryUtil.*;
+import static org.lwjgl.system.ffm.FFM.*;
 
 public class SOFTSourceResampler {
+
+    public static final Binding $ = ffmGenerate(Binding.class, ALC.LIBRARY_CONFIG);
+
+    @FFMFunctionAddress
+    @FFMPrefix("al")
+    public interface Binding {
+        @FFMPointer long GetStringiSOFT(MemorySegment __functionAddress, int pname, int index);
+        @FFMPointer long GetStringiDirectSOFT(MemorySegment __functionAddress, @FFMPointer long context, int pname, int index);
+    }
 
     public static final int
         AL_NUM_RESAMPLERS_SOFT    = 0x1210,
@@ -31,17 +42,13 @@ public class SOFTSourceResampler {
 
     /** {@code ALchar const * alGetStringiSOFT(ALenum pname, ALsizei index)} */
     public static long nalGetStringiSOFT(int pname, int index) {
-        long __functionAddress = AL.getICD().alGetStringiSOFT;
-        if (CHECKS) {
-            check(__functionAddress);
-        }
-        return invokeP(pname, index, __functionAddress);
+        var __functionAddress = AL.getICD().alGetStringiSOFT;
+        return $.GetStringiSOFT(__functionAddress, pname, index);
     }
 
     /** {@code ALchar const * alGetStringiSOFT(ALenum pname, ALsizei index)} */
-    @NativeType("ALchar const *")
-    public static @Nullable String alGetStringiSOFT(@NativeType("ALenum") int pname, @NativeType("ALsizei") int index) {
-        long __result = nalGetStringiSOFT(pname, index);
+    public static @Nullable @NativeType("ALchar const *") String alGetStringiSOFT(@NativeType("ALenum") int pname, @NativeType("ALsizei") int index) {
+        var __result = nalGetStringiSOFT(pname, index);
         return memUTF8Safe(__result);
     }
 
@@ -49,18 +56,13 @@ public class SOFTSourceResampler {
 
     /** {@code ALchar const * alGetStringiDirectSOFT(ALCcontext * context, ALenum pname, ALsizei index)} */
     public static long nalGetStringiDirectSOFT(long context, int pname, int index) {
-        long __functionAddress = AL.getICD().alGetStringiDirectSOFT;
-        if (CHECKS) {
-            check(__functionAddress);
-            check(context);
-        }
-        return invokePP(context, pname, index, __functionAddress);
+        var __functionAddress = AL.getICD().alGetStringiDirectSOFT;
+        return $.GetStringiDirectSOFT(__functionAddress, context, pname, index);
     }
 
     /** {@code ALchar const * alGetStringiDirectSOFT(ALCcontext * context, ALenum pname, ALsizei index)} */
-    @NativeType("ALchar const *")
-    public static @Nullable String alGetStringiDirectSOFT(@NativeType("ALCcontext *") long context, @NativeType("ALenum") int pname, @NativeType("ALsizei") int index) {
-        long __result = nalGetStringiDirectSOFT(context, pname, index);
+    public static @Nullable @NativeType("ALchar const *") String alGetStringiDirectSOFT(@NativeType("ALCcontext *") long context, @NativeType("ALenum") int pname, @NativeType("ALsizei") int index) {
+        var __result = nalGetStringiDirectSOFT(context, pname, index);
         return memUTF8Safe(__result);
     }
 

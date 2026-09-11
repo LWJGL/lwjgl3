@@ -7,15 +7,34 @@ package org.lwjgl.egl;
 
 import org.jspecify.annotations.*;
 
-import org.lwjgl.*;
+import java.lang.foreign.*;
 
+import org.lwjgl.*;
 import org.lwjgl.system.*;
+import org.lwjgl.system.ffm.*;
 
 import static org.lwjgl.system.Checks.*;
-import static org.lwjgl.system.JNI.*;
 import static org.lwjgl.system.MemoryUtil.*;
+import static org.lwjgl.system.ffm.FFM.*;
 
 public class EGL15 extends EGL14 {
+
+    public static final Binding $ = ffmGenerate(Binding.class, EGL.LIBRARY_CONFIG);
+
+    @FFMFunctionAddress
+    @FFMPrefix("egl")
+    public interface Binding {
+        @FFMPointer long CreateSync(MemorySegment __functionAddress, @FFMPointer long dpy, @FFMUnsigned int type, @FFMNullable @FFMPointer long attrib_list);
+        @FFMBooleanInt boolean DestroySync(MemorySegment __functionAddress, @FFMPointer long dpy, @FFMPointer long sync);
+        int ClientWaitSync(MemorySegment __functionAddress, @FFMPointer long dpy, @FFMPointer long sync, int flags, long timeout);
+        @FFMBooleanInt boolean GetSyncAttrib(MemorySegment __functionAddress, @FFMPointer long dpy, @FFMPointer long sync, int attribute, @FFMPointer long value);
+        @FFMPointer long CreateImage(MemorySegment __functionAddress, @FFMPointer long dpy, @FFMNullable @FFMPointer long ctx, @FFMUnsigned int target, @FFMNullable @FFMPointer long buffer, @FFMNullable @FFMPointer long attrib_list);
+        @FFMBooleanInt boolean DestroyImage(MemorySegment __functionAddress, @FFMPointer long dpy, @FFMPointer long image);
+        @FFMPointer long GetPlatformDisplay(MemorySegment __functionAddress, @FFMUnsigned int platform, @FFMNullable @FFMPointer long native_display, @FFMNullable @FFMPointer long attrib_list);
+        @FFMPointer long CreatePlatformWindowSurface(MemorySegment __functionAddress, @FFMPointer long dpy, @FFMPointer long config, @FFMPointer long native_window, @FFMNullable @FFMPointer long attrib_list);
+        @FFMPointer long CreatePlatformPixmapSurface(MemorySegment __functionAddress, @FFMPointer long dpy, @FFMPointer long config, @FFMPointer long native_pixmap, @FFMNullable @FFMPointer long attrib_list);
+        @FFMBooleanInt boolean WaitSync(MemorySegment __functionAddress, @FFMPointer long dpy, @FFMPointer long sync, int flags);
+    }
 
     public static final int
         EGL_CONTEXT_MAJOR_VERSION                      = 0x3098,
@@ -72,67 +91,44 @@ public class EGL15 extends EGL14 {
 
     /** {@code EGLSync eglCreateSync(EGLDisplay dpy, EGLenum type, EGLAttrib const * attrib_list)} */
     public static long neglCreateSync(long dpy, int type, long attrib_list) {
-        long __functionAddress = EGL.getCapabilities().eglCreateSync;
-        if (CHECKS) {
-            check(__functionAddress);
-            check(dpy);
-        }
-        return callPPP(dpy, type, attrib_list, __functionAddress);
+        var __functionAddress = EGL.getCapabilities().eglCreateSync;
+        return $.CreateSync(__functionAddress, dpy, type, attrib_list);
     }
 
     /** {@code EGLSync eglCreateSync(EGLDisplay dpy, EGLenum type, EGLAttrib const * attrib_list)} */
-    @NativeType("EGLSync")
-    public static long eglCreateSync(@NativeType("EGLDisplay") long dpy, @NativeType("EGLenum") int type, @NativeType("EGLAttrib const *") PointerBuffer attrib_list) {
+    public static @NativeType("EGLSync") long eglCreateSync(@NativeType("EGLDisplay") long dpy, @NativeType("EGLenum") int type, @Nullable @NativeType("EGLAttrib const *") PointerBuffer attrib_list) {
         if (CHECKS) {
-            checkNT(attrib_list, EGL10.EGL_NONE);
+            checkNTSafe(attrib_list, EGL10.EGL_NONE);
         }
-        return neglCreateSync(dpy, type, memAddress(attrib_list));
+        return neglCreateSync(dpy, type, memAddressSafe(attrib_list));
     }
 
     // --- [ eglDestroySync ] ---
 
     /** {@code EGLBoolean eglDestroySync(EGLDisplay dpy, EGLSync sync)} */
-    @NativeType("EGLBoolean")
-    public static boolean eglDestroySync(@NativeType("EGLDisplay") long dpy, @NativeType("EGLSync") long sync) {
-        long __functionAddress = EGL.getCapabilities().eglDestroySync;
-        if (CHECKS) {
-            check(__functionAddress);
-            check(dpy);
-            check(sync);
-        }
-        return callPPI(dpy, sync, __functionAddress) != 0;
+    public static @NativeType("EGLBoolean") boolean eglDestroySync(@NativeType("EGLDisplay") long dpy, @NativeType("EGLSync") long sync) {
+        var __functionAddress = EGL.getCapabilities().eglDestroySync;
+        return $.DestroySync(__functionAddress, dpy, sync);
     }
 
     // --- [ eglClientWaitSync ] ---
 
     /** {@code EGLint eglClientWaitSync(EGLDisplay dpy, EGLSync sync, EGLint flags, EGLTime timeout)} */
-    @NativeType("EGLint")
-    public static int eglClientWaitSync(@NativeType("EGLDisplay") long dpy, @NativeType("EGLSync") long sync, @NativeType("EGLint") int flags, @NativeType("EGLTime") long timeout) {
-        long __functionAddress = EGL.getCapabilities().eglClientWaitSync;
-        if (CHECKS) {
-            check(__functionAddress);
-            check(dpy);
-            check(sync);
-        }
-        return callPPJI(dpy, sync, flags, timeout, __functionAddress);
+    public static @NativeType("EGLint") int eglClientWaitSync(@NativeType("EGLDisplay") long dpy, @NativeType("EGLSync") long sync, @NativeType("EGLint") int flags, @NativeType("EGLTime") long timeout) {
+        var __functionAddress = EGL.getCapabilities().eglClientWaitSync;
+        return $.ClientWaitSync(__functionAddress, dpy, sync, flags, timeout);
     }
 
     // --- [ eglGetSyncAttrib ] ---
 
     /** {@code EGLBoolean eglGetSyncAttrib(EGLDisplay dpy, EGLSync sync, EGLint attribute, EGLAttrib const * value)} */
     public static int neglGetSyncAttrib(long dpy, long sync, int attribute, long value) {
-        long __functionAddress = EGL.getCapabilities().eglGetSyncAttrib;
-        if (CHECKS) {
-            check(__functionAddress);
-            check(dpy);
-            check(sync);
-        }
-        return callPPPI(dpy, sync, attribute, value, __functionAddress);
+        var __functionAddress = EGL.getCapabilities().eglGetSyncAttrib;
+        return $.GetSyncAttrib(__functionAddress, dpy, sync, attribute, value) ? 1 : 0;
     }
 
     /** {@code EGLBoolean eglGetSyncAttrib(EGLDisplay dpy, EGLSync sync, EGLint attribute, EGLAttrib const * value)} */
-    @NativeType("EGLBoolean")
-    public static boolean eglGetSyncAttrib(@NativeType("EGLDisplay") long dpy, @NativeType("EGLSync") long sync, @NativeType("EGLint") int attribute, @NativeType("EGLAttrib const *") PointerBuffer value) {
+    public static @NativeType("EGLBoolean") boolean eglGetSyncAttrib(@NativeType("EGLDisplay") long dpy, @NativeType("EGLSync") long sync, @NativeType("EGLint") int attribute, @NativeType("EGLAttrib const *") PointerBuffer value) {
         if (CHECKS) {
             check(value, 1);
         }
@@ -143,19 +139,12 @@ public class EGL15 extends EGL14 {
 
     /** {@code EGLImage eglCreateImage(EGLDisplay dpy, EGLContext ctx, EGLenum target, EGLClientBuffer buffer, EGLAttrib const * attrib_list)} */
     public static long neglCreateImage(long dpy, long ctx, int target, long buffer, long attrib_list) {
-        long __functionAddress = EGL.getCapabilities().eglCreateImage;
-        if (CHECKS) {
-            check(__functionAddress);
-            check(dpy);
-            check(ctx);
-            check(buffer);
-        }
-        return callPPPPP(dpy, ctx, target, buffer, attrib_list, __functionAddress);
+        var __functionAddress = EGL.getCapabilities().eglCreateImage;
+        return $.CreateImage(__functionAddress, dpy, ctx, target, buffer, attrib_list);
     }
 
     /** {@code EGLImage eglCreateImage(EGLDisplay dpy, EGLContext ctx, EGLenum target, EGLClientBuffer buffer, EGLAttrib const * attrib_list)} */
-    @NativeType("EGLImage")
-    public static long eglCreateImage(@NativeType("EGLDisplay") long dpy, @NativeType("EGLContext") long ctx, @NativeType("EGLenum") int target, @NativeType("EGLClientBuffer") long buffer, @NativeType("EGLAttrib const *") @Nullable PointerBuffer attrib_list) {
+    public static @NativeType("EGLImage") long eglCreateImage(@NativeType("EGLDisplay") long dpy, @NativeType("EGLContext") long ctx, @NativeType("EGLenum") int target, @NativeType("EGLClientBuffer") long buffer, @Nullable @NativeType("EGLAttrib const *") PointerBuffer attrib_list) {
         if (CHECKS) {
             checkNTSafe(attrib_list, EGL10.EGL_NONE);
         }
@@ -165,32 +154,21 @@ public class EGL15 extends EGL14 {
     // --- [ eglDestroyImage ] ---
 
     /** {@code EGLBoolean eglDestroyImage(EGLDisplay dpy, EGLImage image)} */
-    @NativeType("EGLBoolean")
-    public static boolean eglDestroyImage(@NativeType("EGLDisplay") long dpy, @NativeType("EGLImage") long image) {
-        long __functionAddress = EGL.getCapabilities().eglDestroyImage;
-        if (CHECKS) {
-            check(__functionAddress);
-            check(dpy);
-            check(image);
-        }
-        return callPPI(dpy, image, __functionAddress) != 0;
+    public static @NativeType("EGLBoolean") boolean eglDestroyImage(@NativeType("EGLDisplay") long dpy, @NativeType("EGLImage") long image) {
+        var __functionAddress = EGL.getCapabilities().eglDestroyImage;
+        return $.DestroyImage(__functionAddress, dpy, image);
     }
 
     // --- [ eglGetPlatformDisplay ] ---
 
     /** {@code EGLDisplay eglGetPlatformDisplay(EGLenum platform, void * native_display, EGLAttrib const * attrib_list)} */
     public static long neglGetPlatformDisplay(int platform, long native_display, long attrib_list) {
-        long __functionAddress = EGL.getCapabilities().eglGetPlatformDisplay;
-        if (CHECKS) {
-            check(__functionAddress);
-            check(native_display);
-        }
-        return callPPP(platform, native_display, attrib_list, __functionAddress);
+        var __functionAddress = EGL.getCapabilities().eglGetPlatformDisplay;
+        return $.GetPlatformDisplay(__functionAddress, platform, native_display, attrib_list);
     }
 
     /** {@code EGLDisplay eglGetPlatformDisplay(EGLenum platform, void * native_display, EGLAttrib const * attrib_list)} */
-    @NativeType("EGLDisplay")
-    public static long eglGetPlatformDisplay(@NativeType("EGLenum") int platform, @NativeType("void *") long native_display, @NativeType("EGLAttrib const *") @Nullable PointerBuffer attrib_list) {
+    public static @NativeType("EGLDisplay") long eglGetPlatformDisplay(@NativeType("EGLenum") int platform, @NativeType("void *") long native_display, @Nullable @NativeType("EGLAttrib const *") PointerBuffer attrib_list) {
         if (CHECKS) {
             checkNTSafe(attrib_list, EGL10.EGL_NONE);
         }
@@ -201,19 +179,12 @@ public class EGL15 extends EGL14 {
 
     /** {@code EGLSurface eglCreatePlatformWindowSurface(EGLDisplay dpy, EGLConfig config, void * native_window, EGLAttrib const * attrib_list)} */
     public static long neglCreatePlatformWindowSurface(long dpy, long config, long native_window, long attrib_list) {
-        long __functionAddress = EGL.getCapabilities().eglCreatePlatformWindowSurface;
-        if (CHECKS) {
-            check(__functionAddress);
-            check(dpy);
-            check(config);
-            check(native_window);
-        }
-        return callPPPPP(dpy, config, native_window, attrib_list, __functionAddress);
+        var __functionAddress = EGL.getCapabilities().eglCreatePlatformWindowSurface;
+        return $.CreatePlatformWindowSurface(__functionAddress, dpy, config, native_window, attrib_list);
     }
 
     /** {@code EGLSurface eglCreatePlatformWindowSurface(EGLDisplay dpy, EGLConfig config, void * native_window, EGLAttrib const * attrib_list)} */
-    @NativeType("EGLSurface")
-    public static long eglCreatePlatformWindowSurface(@NativeType("EGLDisplay") long dpy, @NativeType("EGLConfig") long config, @NativeType("void *") long native_window, @NativeType("EGLAttrib const *") @Nullable PointerBuffer attrib_list) {
+    public static @NativeType("EGLSurface") long eglCreatePlatformWindowSurface(@NativeType("EGLDisplay") long dpy, @NativeType("EGLConfig") long config, @NativeType("void *") long native_window, @Nullable @NativeType("EGLAttrib const *") PointerBuffer attrib_list) {
         if (CHECKS) {
             checkNTSafe(attrib_list, EGL10.EGL_NONE);
         }
@@ -224,19 +195,12 @@ public class EGL15 extends EGL14 {
 
     /** {@code EGLSurface eglCreatePlatformPixmapSurface(EGLDisplay dpy, EGLConfig config, void * native_pixmap, EGLAttrib const * attrib_list)} */
     public static long neglCreatePlatformPixmapSurface(long dpy, long config, long native_pixmap, long attrib_list) {
-        long __functionAddress = EGL.getCapabilities().eglCreatePlatformPixmapSurface;
-        if (CHECKS) {
-            check(__functionAddress);
-            check(dpy);
-            check(config);
-            check(native_pixmap);
-        }
-        return callPPPPP(dpy, config, native_pixmap, attrib_list, __functionAddress);
+        var __functionAddress = EGL.getCapabilities().eglCreatePlatformPixmapSurface;
+        return $.CreatePlatformPixmapSurface(__functionAddress, dpy, config, native_pixmap, attrib_list);
     }
 
     /** {@code EGLSurface eglCreatePlatformPixmapSurface(EGLDisplay dpy, EGLConfig config, void * native_pixmap, EGLAttrib const * attrib_list)} */
-    @NativeType("EGLSurface")
-    public static long eglCreatePlatformPixmapSurface(@NativeType("EGLDisplay") long dpy, @NativeType("EGLConfig") long config, @NativeType("void *") long native_pixmap, @NativeType("EGLAttrib const *") @Nullable PointerBuffer attrib_list) {
+    public static @NativeType("EGLSurface") long eglCreatePlatformPixmapSurface(@NativeType("EGLDisplay") long dpy, @NativeType("EGLConfig") long config, @NativeType("void *") long native_pixmap, @Nullable @NativeType("EGLAttrib const *") PointerBuffer attrib_list) {
         if (CHECKS) {
             checkNTSafe(attrib_list, EGL10.EGL_NONE);
         }
@@ -246,15 +210,9 @@ public class EGL15 extends EGL14 {
     // --- [ eglWaitSync ] ---
 
     /** {@code EGLBoolean eglWaitSync(EGLDisplay dpy, EGLSync sync, EGLint flags)} */
-    @NativeType("EGLBoolean")
-    public static boolean eglWaitSync(@NativeType("EGLDisplay") long dpy, @NativeType("EGLSync") long sync, @NativeType("EGLint") int flags) {
-        long __functionAddress = EGL.getCapabilities().eglWaitSync;
-        if (CHECKS) {
-            check(__functionAddress);
-            check(dpy);
-            check(sync);
-        }
-        return callPPI(dpy, sync, flags, __functionAddress) != 0;
+    public static @NativeType("EGLBoolean") boolean eglWaitSync(@NativeType("EGLDisplay") long dpy, @NativeType("EGLSync") long sync, @NativeType("EGLint") int flags) {
+        var __functionAddress = EGL.getCapabilities().eglWaitSync;
+        return $.WaitSync(__functionAddress, dpy, sync, flags);
     }
 
 }

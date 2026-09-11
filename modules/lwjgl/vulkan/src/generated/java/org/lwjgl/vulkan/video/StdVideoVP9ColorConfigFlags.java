@@ -13,7 +13,6 @@ import org.lwjgl.*;
 import org.lwjgl.system.*;
 
 import static org.lwjgl.system.MemoryUtil.*;
-import static org.lwjgl.system.MemoryStack.*;
 
 /**
  * <pre>{@code
@@ -35,7 +34,7 @@ public class StdVideoVP9ColorConfigFlags extends Struct<StdVideoVP9ColorConfigFl
         BITFIELD0;
 
     static {
-        Layout layout = __struct(
+        var layout = __struct(
             __member(4)
         );
 
@@ -61,15 +60,15 @@ public class StdVideoVP9ColorConfigFlags extends Struct<StdVideoVP9ColorConfigFl
      * <p>The created instance holds a strong reference to the container object.</p>
      */
     public StdVideoVP9ColorConfigFlags(ByteBuffer container) {
-        super(memAddress(container), __checkContainer(container, SIZEOF));
+        __checkContainer(container, SIZEOF);
+        super(memAddress(container), container);
     }
 
     @Override
     public int sizeof() { return SIZEOF; }
 
     /** @return the value of the {@code color_range} field. */
-    @NativeType("uint32_t")
-    public boolean color_range() { return ncolor_range(address()) != 0; }
+    public @NativeType("uint32_t") boolean color_range() { return ncolor_range(address()) != 0; }
 
     /** Sets the specified value to the {@code color_range} field. */
     public StdVideoVP9ColorConfigFlags color_range(@NativeType("uint32_t") boolean value) { ncolor_range(address(), value ? 1 : 0); return this; }
@@ -100,7 +99,7 @@ public class StdVideoVP9ColorConfigFlags extends Struct<StdVideoVP9ColorConfigFl
 
     /** Returns a new {@code StdVideoVP9ColorConfigFlags} instance allocated with {@link BufferUtils}. */
     public static StdVideoVP9ColorConfigFlags create() {
-        ByteBuffer container = BufferUtils.createByteBuffer(SIZEOF);
+        var container = BufferUtils.createByteBuffer(SIZEOF);
         return new StdVideoVP9ColorConfigFlags(memAddress(container), container);
     }
 
@@ -138,7 +137,7 @@ public class StdVideoVP9ColorConfigFlags extends Struct<StdVideoVP9ColorConfigFl
      * @param capacity the buffer capacity
      */
     public static StdVideoVP9ColorConfigFlags.Buffer create(int capacity) {
-        ByteBuffer container = __create(capacity, SIZEOF);
+        var container = __create(capacity, SIZEOF);
         return new Buffer(memAddress(container), container, -1, 0, capacity, capacity);
     }
 
@@ -198,7 +197,7 @@ public class StdVideoVP9ColorConfigFlags extends Struct<StdVideoVP9ColorConfigFl
     // -----------------------------------
 
     static int nbitfield0(long struct) { return memGetInt(struct + StdVideoVP9ColorConfigFlags.BITFIELD0); }
-    /** Unsafe version of {@link #color_range}. */
+    /** Unsafe version of {@link #color_range() color_range}. */
     public static int ncolor_range(long struct) { return nbitfield0(struct) & 0x00_00_00_01; }
     static int nreserved(long struct) { return nbitfield0(struct) >>> 1; }
 
@@ -251,8 +250,7 @@ public class StdVideoVP9ColorConfigFlags extends Struct<StdVideoVP9ColorConfigFl
         }
 
         /** @return the value of the {@code color_range} field. */
-        @NativeType("uint32_t")
-        public boolean color_range() { return StdVideoVP9ColorConfigFlags.ncolor_range(address()) != 0; }
+        public @NativeType("uint32_t") boolean color_range() { return StdVideoVP9ColorConfigFlags.ncolor_range(address()) != 0; }
 
         /** Sets the specified value to the {@code color_range} field. */
         public StdVideoVP9ColorConfigFlags.Buffer color_range(@NativeType("uint32_t") boolean value) { StdVideoVP9ColorConfigFlags.ncolor_range(address(), value ? 1 : 0); return this; }

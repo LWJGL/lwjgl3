@@ -13,7 +13,6 @@ import org.lwjgl.*;
 import org.lwjgl.system.*;
 
 import static org.lwjgl.system.MemoryUtil.*;
-import static org.lwjgl.system.MemoryStack.*;
 
 /**
  * <pre>{@code
@@ -40,7 +39,7 @@ public class VkPhysicalDeviceImage2DViewOf3DFeaturesEXT extends Struct<VkPhysica
         SAMPLER2DVIEWOF3D;
 
     static {
-        Layout layout = __struct(
+        var layout = __struct(
             __member(4),
             __member(POINTER_SIZE),
             __member(4),
@@ -72,24 +71,21 @@ public class VkPhysicalDeviceImage2DViewOf3DFeaturesEXT extends Struct<VkPhysica
      * <p>The created instance holds a strong reference to the container object.</p>
      */
     public VkPhysicalDeviceImage2DViewOf3DFeaturesEXT(ByteBuffer container) {
-        super(memAddress(container), __checkContainer(container, SIZEOF));
+        __checkContainer(container, SIZEOF);
+        super(memAddress(container), container);
     }
 
     @Override
     public int sizeof() { return SIZEOF; }
 
     /** @return the value of the {@code sType} field. */
-    @NativeType("VkStructureType")
-    public int sType() { return nsType(address()); }
+    public @NativeType("VkStructureType") int sType() { return nsType(address()); }
     /** @return the value of the {@code pNext} field. */
-    @NativeType("void *")
-    public long pNext() { return npNext(address()); }
+    public @NativeType("void *") long pNext() { return npNext(address()); }
     /** @return the value of the {@code image2DViewOf3D} field. */
-    @NativeType("VkBool32")
-    public boolean image2DViewOf3D() { return nimage2DViewOf3D(address()) != 0; }
+    public @NativeType("VkBool32") boolean image2DViewOf3D() { return nimage2DViewOf3D(address()) != 0; }
     /** @return the value of the {@code sampler2DViewOf3D} field. */
-    @NativeType("VkBool32")
-    public boolean sampler2DViewOf3D() { return nsampler2DViewOf3D(address()) != 0; }
+    public @NativeType("VkBool32") boolean sampler2DViewOf3D() { return nsampler2DViewOf3D(address()) != 0; }
 
     /** Sets the specified value to the {@code sType} field. */
     public VkPhysicalDeviceImage2DViewOf3DFeaturesEXT sType(@NativeType("VkStructureType") int value) { nsType(address(), value); return this; }
@@ -113,7 +109,6 @@ public class VkPhysicalDeviceImage2DViewOf3DFeaturesEXT extends Struct<VkPhysica
         pNext(pNext);
         image2DViewOf3D(image2DViewOf3D);
         sampler2DViewOf3D(sampler2DViewOf3D);
-
         return this;
     }
 
@@ -143,7 +138,7 @@ public class VkPhysicalDeviceImage2DViewOf3DFeaturesEXT extends Struct<VkPhysica
 
     /** Returns a new {@code VkPhysicalDeviceImage2DViewOf3DFeaturesEXT} instance allocated with {@link BufferUtils}. */
     public static VkPhysicalDeviceImage2DViewOf3DFeaturesEXT create() {
-        ByteBuffer container = BufferUtils.createByteBuffer(SIZEOF);
+        var container = BufferUtils.createByteBuffer(SIZEOF);
         return new VkPhysicalDeviceImage2DViewOf3DFeaturesEXT(memAddress(container), container);
     }
 
@@ -181,7 +176,7 @@ public class VkPhysicalDeviceImage2DViewOf3DFeaturesEXT extends Struct<VkPhysica
      * @param capacity the buffer capacity
      */
     public static VkPhysicalDeviceImage2DViewOf3DFeaturesEXT.Buffer create(int capacity) {
-        ByteBuffer container = __create(capacity, SIZEOF);
+        var container = __create(capacity, SIZEOF);
         return new Buffer(memAddress(container), container, -1, 0, capacity, capacity);
     }
 
@@ -240,13 +235,13 @@ public class VkPhysicalDeviceImage2DViewOf3DFeaturesEXT extends Struct<VkPhysica
 
     // -----------------------------------
 
-    /** Unsafe version of {@link #sType}. */
+    /** Unsafe version of {@link #sType() sType}. */
     public static int nsType(long struct) { return memGetInt(struct + VkPhysicalDeviceImage2DViewOf3DFeaturesEXT.STYPE); }
-    /** Unsafe version of {@link #pNext}. */
+    /** Unsafe version of {@link #pNext() pNext}. */
     public static long npNext(long struct) { return memGetAddress(struct + VkPhysicalDeviceImage2DViewOf3DFeaturesEXT.PNEXT); }
-    /** Unsafe version of {@link #image2DViewOf3D}. */
+    /** Unsafe version of {@link #image2DViewOf3D() image2DViewOf3D}. */
     public static int nimage2DViewOf3D(long struct) { return memGetInt(struct + VkPhysicalDeviceImage2DViewOf3DFeaturesEXT.IMAGE2DVIEWOF3D); }
-    /** Unsafe version of {@link #sampler2DViewOf3D}. */
+    /** Unsafe version of {@link #sampler2DViewOf3D() sampler2DViewOf3D}. */
     public static int nsampler2DViewOf3D(long struct) { return memGetInt(struct + VkPhysicalDeviceImage2DViewOf3DFeaturesEXT.SAMPLER2DVIEWOF3D); }
 
     /** Unsafe version of {@link #sType(int) sType}. */
@@ -302,17 +297,13 @@ public class VkPhysicalDeviceImage2DViewOf3DFeaturesEXT extends Struct<VkPhysica
         }
 
         /** @return the value of the {@code sType} field. */
-        @NativeType("VkStructureType")
-        public int sType() { return VkPhysicalDeviceImage2DViewOf3DFeaturesEXT.nsType(address()); }
+        public @NativeType("VkStructureType") int sType() { return VkPhysicalDeviceImage2DViewOf3DFeaturesEXT.nsType(address()); }
         /** @return the value of the {@code pNext} field. */
-        @NativeType("void *")
-        public long pNext() { return VkPhysicalDeviceImage2DViewOf3DFeaturesEXT.npNext(address()); }
+        public @NativeType("void *") long pNext() { return VkPhysicalDeviceImage2DViewOf3DFeaturesEXT.npNext(address()); }
         /** @return the value of the {@code image2DViewOf3D} field. */
-        @NativeType("VkBool32")
-        public boolean image2DViewOf3D() { return VkPhysicalDeviceImage2DViewOf3DFeaturesEXT.nimage2DViewOf3D(address()) != 0; }
+        public @NativeType("VkBool32") boolean image2DViewOf3D() { return VkPhysicalDeviceImage2DViewOf3DFeaturesEXT.nimage2DViewOf3D(address()) != 0; }
         /** @return the value of the {@code sampler2DViewOf3D} field. */
-        @NativeType("VkBool32")
-        public boolean sampler2DViewOf3D() { return VkPhysicalDeviceImage2DViewOf3DFeaturesEXT.nsampler2DViewOf3D(address()) != 0; }
+        public @NativeType("VkBool32") boolean sampler2DViewOf3D() { return VkPhysicalDeviceImage2DViewOf3DFeaturesEXT.nsampler2DViewOf3D(address()) != 0; }
 
         /** Sets the specified value to the {@code sType} field. */
         public VkPhysicalDeviceImage2DViewOf3DFeaturesEXT.Buffer sType(@NativeType("VkStructureType") int value) { VkPhysicalDeviceImage2DViewOf3DFeaturesEXT.nsType(address(), value); return this; }

@@ -5,12 +5,22 @@
  */
 package org.lwjgl.vulkan;
 
-import org.lwjgl.system.*;
+import java.lang.foreign.*;
 
-import static org.lwjgl.system.Checks.*;
-import static org.lwjgl.system.JNI.*;
+import org.lwjgl.system.*;
+import org.lwjgl.system.ffm.*;
+
+import static org.lwjgl.system.ffm.FFM.*;
 
 public class HUAWEIInvocationMask {
+
+    public static final Binding $ = ffmGenerate(Binding.class, VK.LIBRARY_CONFIG);
+
+    @FFMFunctionAddress
+    @FFMPrefix("vk")
+    public interface Binding {
+        void CmdBindInvocationMaskHUAWEI(MemorySegment __functionAddress, @FFMPointer long commandBuffer, long imageView, @FFMUnsigned int imageLayout);
+    }
 
     public static final int VK_HUAWEI_INVOCATION_MASK_SPEC_VERSION = 1;
 
@@ -32,11 +42,8 @@ public class HUAWEIInvocationMask {
 
     /** {@code void vkCmdBindInvocationMaskHUAWEI(VkCommandBuffer commandBuffer, VkImageView imageView, VkImageLayout imageLayout)} */
     public static void vkCmdBindInvocationMaskHUAWEI(VkCommandBuffer commandBuffer, @NativeType("VkImageView") long imageView, @NativeType("VkImageLayout") int imageLayout) {
-        long __functionAddress = commandBuffer.getCapabilities().vkCmdBindInvocationMaskHUAWEI;
-        if (CHECKS) {
-            check(__functionAddress);
-        }
-        callPJV(commandBuffer.address(), imageView, imageLayout, __functionAddress);
+        var __functionAddress = commandBuffer.capabilities().vkCmdBindInvocationMaskHUAWEI;
+        $.CmdBindInvocationMaskHUAWEI(__functionAddress, commandBuffer.address(), imageView, imageLayout);
     }
 
 }

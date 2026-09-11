@@ -14,7 +14,6 @@ import org.lwjgl.system.*;
 
 import static org.lwjgl.system.Checks.*;
 import static org.lwjgl.system.MemoryUtil.*;
-import static org.lwjgl.system.MemoryStack.*;
 
 /**
  * <pre><code>
@@ -53,7 +52,7 @@ public class VkDescriptorUpdateTemplateCreateInfo extends Struct<VkDescriptorUpd
         SET;
 
     static {
-        Layout layout = __struct(
+        var layout = __struct(
             __member(4),
             __member(POINTER_SIZE),
             __member(4),
@@ -97,42 +96,33 @@ public class VkDescriptorUpdateTemplateCreateInfo extends Struct<VkDescriptorUpd
      * <p>The created instance holds a strong reference to the container object.</p>
      */
     public VkDescriptorUpdateTemplateCreateInfo(ByteBuffer container) {
-        super(memAddress(container), __checkContainer(container, SIZEOF));
+        __checkContainer(container, SIZEOF);
+        super(memAddress(container), container);
     }
 
     @Override
     public int sizeof() { return SIZEOF; }
 
     /** @return the value of the {@code sType} field. */
-    @NativeType("VkStructureType")
-    public int sType() { return nsType(address()); }
+    public @NativeType("VkStructureType") int sType() { return nsType(address()); }
     /** @return the value of the {@code pNext} field. */
-    @NativeType("void const *")
-    public long pNext() { return npNext(address()); }
+    public @NativeType("void const *") long pNext() { return npNext(address()); }
     /** @return the value of the {@code flags} field. */
-    @NativeType("VkDescriptorUpdateTemplateCreateFlags")
-    public int flags() { return nflags(address()); }
+    public @NativeType("VkDescriptorUpdateTemplateCreateFlags") int flags() { return nflags(address()); }
     /** @return the value of the {@code descriptorUpdateEntryCount} field. */
-    @NativeType("uint32_t")
-    public int descriptorUpdateEntryCount() { return ndescriptorUpdateEntryCount(address()); }
+    public @NativeType("uint32_t") int descriptorUpdateEntryCount() { return ndescriptorUpdateEntryCount(address()); }
     /** @return a {@link VkDescriptorUpdateTemplateEntry.Buffer} view of the struct array pointed to by the {@code pDescriptorUpdateEntries} field. */
-    @NativeType("VkDescriptorUpdateTemplateEntry const *")
-    public VkDescriptorUpdateTemplateEntry.Buffer pDescriptorUpdateEntries() { return npDescriptorUpdateEntries(address()); }
+    public @NativeType("VkDescriptorUpdateTemplateEntry const *") VkDescriptorUpdateTemplateEntry.Buffer pDescriptorUpdateEntries() { return npDescriptorUpdateEntries(address()); }
     /** @return the value of the {@code templateType} field. */
-    @NativeType("VkDescriptorUpdateTemplateType")
-    public int templateType() { return ntemplateType(address()); }
+    public @NativeType("VkDescriptorUpdateTemplateType") int templateType() { return ntemplateType(address()); }
     /** @return the value of the {@code descriptorSetLayout} field. */
-    @NativeType("VkDescriptorSetLayout")
-    public long descriptorSetLayout() { return ndescriptorSetLayout(address()); }
+    public @NativeType("VkDescriptorSetLayout") long descriptorSetLayout() { return ndescriptorSetLayout(address()); }
     /** @return the value of the {@code pipelineBindPoint} field. */
-    @NativeType("VkPipelineBindPoint")
-    public int pipelineBindPoint() { return npipelineBindPoint(address()); }
+    public @NativeType("VkPipelineBindPoint") int pipelineBindPoint() { return npipelineBindPoint(address()); }
     /** @return the value of the {@code pipelineLayout} field. */
-    @NativeType("VkPipelineLayout")
-    public long pipelineLayout() { return npipelineLayout(address()); }
+    public @NativeType("VkPipelineLayout") long pipelineLayout() { return npipelineLayout(address()); }
     /** @return the value of the {@code set} field. */
-    @NativeType("uint32_t")
-    public int set() { return nset(address()); }
+    public @NativeType("uint32_t") int set() { return nset(address()); }
 
     /** Sets the specified value to the {@code sType} field. */
     public VkDescriptorUpdateTemplateCreateInfo sType(@NativeType("VkStructureType") int value) { nsType(address(), value); return this; }
@@ -176,7 +166,6 @@ public class VkDescriptorUpdateTemplateCreateInfo extends Struct<VkDescriptorUpd
         pipelineBindPoint(pipelineBindPoint);
         pipelineLayout(pipelineLayout);
         set(set);
-
         return this;
     }
 
@@ -206,7 +195,7 @@ public class VkDescriptorUpdateTemplateCreateInfo extends Struct<VkDescriptorUpd
 
     /** Returns a new {@code VkDescriptorUpdateTemplateCreateInfo} instance allocated with {@link BufferUtils}. */
     public static VkDescriptorUpdateTemplateCreateInfo create() {
-        ByteBuffer container = BufferUtils.createByteBuffer(SIZEOF);
+        var container = BufferUtils.createByteBuffer(SIZEOF);
         return new VkDescriptorUpdateTemplateCreateInfo(memAddress(container), container);
     }
 
@@ -244,7 +233,7 @@ public class VkDescriptorUpdateTemplateCreateInfo extends Struct<VkDescriptorUpd
      * @param capacity the buffer capacity
      */
     public static VkDescriptorUpdateTemplateCreateInfo.Buffer create(int capacity) {
-        ByteBuffer container = __create(capacity, SIZEOF);
+        var container = __create(capacity, SIZEOF);
         return new Buffer(memAddress(container), container, -1, 0, capacity, capacity);
     }
 
@@ -303,25 +292,25 @@ public class VkDescriptorUpdateTemplateCreateInfo extends Struct<VkDescriptorUpd
 
     // -----------------------------------
 
-    /** Unsafe version of {@link #sType}. */
+    /** Unsafe version of {@link #sType() sType}. */
     public static int nsType(long struct) { return memGetInt(struct + VkDescriptorUpdateTemplateCreateInfo.STYPE); }
-    /** Unsafe version of {@link #pNext}. */
+    /** Unsafe version of {@link #pNext() pNext}. */
     public static long npNext(long struct) { return memGetAddress(struct + VkDescriptorUpdateTemplateCreateInfo.PNEXT); }
-    /** Unsafe version of {@link #flags}. */
+    /** Unsafe version of {@link #flags() flags}. */
     public static int nflags(long struct) { return memGetInt(struct + VkDescriptorUpdateTemplateCreateInfo.FLAGS); }
-    /** Unsafe version of {@link #descriptorUpdateEntryCount}. */
+    /** Unsafe version of {@link #descriptorUpdateEntryCount() descriptorUpdateEntryCount}. */
     public static int ndescriptorUpdateEntryCount(long struct) { return memGetInt(struct + VkDescriptorUpdateTemplateCreateInfo.DESCRIPTORUPDATEENTRYCOUNT); }
-    /** Unsafe version of {@link #pDescriptorUpdateEntries}. */
+    /** Unsafe version of {@link #pDescriptorUpdateEntries() pDescriptorUpdateEntries}. */
     public static VkDescriptorUpdateTemplateEntry.Buffer npDescriptorUpdateEntries(long struct) { return VkDescriptorUpdateTemplateEntry.create(memGetAddress(struct + VkDescriptorUpdateTemplateCreateInfo.PDESCRIPTORUPDATEENTRIES), ndescriptorUpdateEntryCount(struct)); }
-    /** Unsafe version of {@link #templateType}. */
+    /** Unsafe version of {@link #templateType() templateType}. */
     public static int ntemplateType(long struct) { return memGetInt(struct + VkDescriptorUpdateTemplateCreateInfo.TEMPLATETYPE); }
-    /** Unsafe version of {@link #descriptorSetLayout}. */
+    /** Unsafe version of {@link #descriptorSetLayout() descriptorSetLayout}. */
     public static long ndescriptorSetLayout(long struct) { return memGetLong(struct + VkDescriptorUpdateTemplateCreateInfo.DESCRIPTORSETLAYOUT); }
-    /** Unsafe version of {@link #pipelineBindPoint}. */
+    /** Unsafe version of {@link #pipelineBindPoint() pipelineBindPoint}. */
     public static int npipelineBindPoint(long struct) { return memGetInt(struct + VkDescriptorUpdateTemplateCreateInfo.PIPELINEBINDPOINT); }
-    /** Unsafe version of {@link #pipelineLayout}. */
+    /** Unsafe version of {@link #pipelineLayout() pipelineLayout}. */
     public static long npipelineLayout(long struct) { return memGetLong(struct + VkDescriptorUpdateTemplateCreateInfo.PIPELINELAYOUT); }
-    /** Unsafe version of {@link #set}. */
+    /** Unsafe version of {@link #set() set}. */
     public static int nset(long struct) { return memGetInt(struct + VkDescriptorUpdateTemplateCreateInfo.SET); }
 
     /** Unsafe version of {@link #sType(int) sType}. */
@@ -333,7 +322,10 @@ public class VkDescriptorUpdateTemplateCreateInfo extends Struct<VkDescriptorUpd
     /** Sets the specified value to the {@code descriptorUpdateEntryCount} field of the specified {@code struct}. */
     public static void ndescriptorUpdateEntryCount(long struct, int value) { memPutInt(struct + VkDescriptorUpdateTemplateCreateInfo.DESCRIPTORUPDATEENTRYCOUNT, value); }
     /** Unsafe version of {@link #pDescriptorUpdateEntries(VkDescriptorUpdateTemplateEntry.Buffer) pDescriptorUpdateEntries}. */
-    public static void npDescriptorUpdateEntries(long struct, VkDescriptorUpdateTemplateEntry.Buffer value) { memPutAddress(struct + VkDescriptorUpdateTemplateCreateInfo.PDESCRIPTORUPDATEENTRIES, value.address()); ndescriptorUpdateEntryCount(struct, value.remaining()); }
+    public static void npDescriptorUpdateEntries(long struct, VkDescriptorUpdateTemplateEntry.Buffer value) {
+        memPutAddress(struct + VkDescriptorUpdateTemplateCreateInfo.PDESCRIPTORUPDATEENTRIES, value.address());
+        ndescriptorUpdateEntryCount(struct, value.remaining());
+    }
     /** Unsafe version of {@link #templateType(int) templateType}. */
     public static void ntemplateType(long struct, int value) { memPutInt(struct + VkDescriptorUpdateTemplateCreateInfo.TEMPLATETYPE, value); }
     /** Unsafe version of {@link #descriptorSetLayout(long) descriptorSetLayout}. */
@@ -398,35 +390,25 @@ public class VkDescriptorUpdateTemplateCreateInfo extends Struct<VkDescriptorUpd
         }
 
         /** @return the value of the {@code sType} field. */
-        @NativeType("VkStructureType")
-        public int sType() { return VkDescriptorUpdateTemplateCreateInfo.nsType(address()); }
+        public @NativeType("VkStructureType") int sType() { return VkDescriptorUpdateTemplateCreateInfo.nsType(address()); }
         /** @return the value of the {@code pNext} field. */
-        @NativeType("void const *")
-        public long pNext() { return VkDescriptorUpdateTemplateCreateInfo.npNext(address()); }
+        public @NativeType("void const *") long pNext() { return VkDescriptorUpdateTemplateCreateInfo.npNext(address()); }
         /** @return the value of the {@code flags} field. */
-        @NativeType("VkDescriptorUpdateTemplateCreateFlags")
-        public int flags() { return VkDescriptorUpdateTemplateCreateInfo.nflags(address()); }
+        public @NativeType("VkDescriptorUpdateTemplateCreateFlags") int flags() { return VkDescriptorUpdateTemplateCreateInfo.nflags(address()); }
         /** @return the value of the {@code descriptorUpdateEntryCount} field. */
-        @NativeType("uint32_t")
-        public int descriptorUpdateEntryCount() { return VkDescriptorUpdateTemplateCreateInfo.ndescriptorUpdateEntryCount(address()); }
+        public @NativeType("uint32_t") int descriptorUpdateEntryCount() { return VkDescriptorUpdateTemplateCreateInfo.ndescriptorUpdateEntryCount(address()); }
         /** @return a {@link VkDescriptorUpdateTemplateEntry.Buffer} view of the struct array pointed to by the {@code pDescriptorUpdateEntries} field. */
-        @NativeType("VkDescriptorUpdateTemplateEntry const *")
-        public VkDescriptorUpdateTemplateEntry.Buffer pDescriptorUpdateEntries() { return VkDescriptorUpdateTemplateCreateInfo.npDescriptorUpdateEntries(address()); }
+        public @NativeType("VkDescriptorUpdateTemplateEntry const *") VkDescriptorUpdateTemplateEntry.Buffer pDescriptorUpdateEntries() { return VkDescriptorUpdateTemplateCreateInfo.npDescriptorUpdateEntries(address()); }
         /** @return the value of the {@code templateType} field. */
-        @NativeType("VkDescriptorUpdateTemplateType")
-        public int templateType() { return VkDescriptorUpdateTemplateCreateInfo.ntemplateType(address()); }
+        public @NativeType("VkDescriptorUpdateTemplateType") int templateType() { return VkDescriptorUpdateTemplateCreateInfo.ntemplateType(address()); }
         /** @return the value of the {@code descriptorSetLayout} field. */
-        @NativeType("VkDescriptorSetLayout")
-        public long descriptorSetLayout() { return VkDescriptorUpdateTemplateCreateInfo.ndescriptorSetLayout(address()); }
+        public @NativeType("VkDescriptorSetLayout") long descriptorSetLayout() { return VkDescriptorUpdateTemplateCreateInfo.ndescriptorSetLayout(address()); }
         /** @return the value of the {@code pipelineBindPoint} field. */
-        @NativeType("VkPipelineBindPoint")
-        public int pipelineBindPoint() { return VkDescriptorUpdateTemplateCreateInfo.npipelineBindPoint(address()); }
+        public @NativeType("VkPipelineBindPoint") int pipelineBindPoint() { return VkDescriptorUpdateTemplateCreateInfo.npipelineBindPoint(address()); }
         /** @return the value of the {@code pipelineLayout} field. */
-        @NativeType("VkPipelineLayout")
-        public long pipelineLayout() { return VkDescriptorUpdateTemplateCreateInfo.npipelineLayout(address()); }
+        public @NativeType("VkPipelineLayout") long pipelineLayout() { return VkDescriptorUpdateTemplateCreateInfo.npipelineLayout(address()); }
         /** @return the value of the {@code set} field. */
-        @NativeType("uint32_t")
-        public int set() { return VkDescriptorUpdateTemplateCreateInfo.nset(address()); }
+        public @NativeType("uint32_t") int set() { return VkDescriptorUpdateTemplateCreateInfo.nset(address()); }
 
         /** Sets the specified value to the {@code sType} field. */
         public VkDescriptorUpdateTemplateCreateInfo.Buffer sType(@NativeType("VkStructureType") int value) { VkDescriptorUpdateTemplateCreateInfo.nsType(address(), value); return this; }

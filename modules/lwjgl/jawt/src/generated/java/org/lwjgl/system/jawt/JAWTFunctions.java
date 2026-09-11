@@ -7,28 +7,36 @@ package org.lwjgl.system.jawt;
 
 import org.jspecify.annotations.*;
 
+import java.awt.Component;
+import java.awt.Frame;
+import java.lang.foreign.*;
+import java.lang.invoke.*;
+
 import org.lwjgl.system.*;
+import org.lwjgl.system.ffm.*;
 
 import static org.lwjgl.system.APIUtil.*;
 import static org.lwjgl.system.Checks.*;
-import static org.lwjgl.system.JNI.*;
-
-import java.awt.Component;
-import java.awt.Frame;
+import static org.lwjgl.system.ffm.FFM.*;
 
 public class JAWTFunctions {
 
     private static final SharedLibrary JAWT = Library.loadNative(JAWTFunctions.class, "org.lwjgl.jawt", Configuration.JAWT_LIBRARY_NAME, "jawt", apiFindLibrary(System.getProperty("java.home"), "jawt"));
 
-    /** Contains the function pointers loaded from the jawt {@link SharedLibrary}. */
-    public static final class Functions {
+    static final FFMConfig LIBRARY_CONFIG = apiGetFFMConfig(JAWT, MethodHandles.lookup());
 
-        private Functions() {}
+    public static final Binding $ = ffmGenerate(Binding.class, LIBRARY_CONFIG);
 
-        /** Function address. */
-        public static final long
-            GetAWT = apiGetFunctionAddress(JAWT, Pointer.BITS64 || Platform.get() != Platform.WINDOWS ? "JAWT_GetAWT" : "_JAWT_GetAWT@8");
+    @FFMFunctionAddress
+    @FFMPrefix("JAWT_")
+    public interface Binding {
 
+        MemorySegment GetAWT = apiGetFunctionAddress(JAWT, "JAWT_GetAWT");
+        int DrawingSurface_Lock(MemorySegment __functionAddress, @FFMPointer long ds);
+        @FFMPointer long DrawingSurface_GetDrawingSurfaceInfo(MemorySegment __functionAddress, @FFMPointer long ds);
+        void DrawingSurface_FreeDrawingSurfaceInfo(MemorySegment __functionAddress, @FFMPointer long dsi);
+        void DrawingSurface_Unlock(MemorySegment __functionAddress, @FFMPointer long ds);
+        void FreeDrawingSurface(MemorySegment __functionAddress, @FFMPointer long ds);
     }
 
     /** Returns the jawt {@link SharedLibrary}. */
@@ -61,13 +69,12 @@ public class JAWTFunctions {
 
     /** {@code jboolean JAWT_GetAWT(JAWT * awt)} */
     public static boolean nJAWT_GetAWT(long awt) {
-        long __functionAddress = Functions.GetAWT;
+        var __functionAddress = Binding.GetAWT.address();
         return nJAWT_GetAWT(awt, __functionAddress);
     }
 
     /** {@code jboolean JAWT_GetAWT(JAWT * awt)} */
-    @NativeType("jboolean")
-    public static boolean JAWT_GetAWT(@NativeType("JAWT *") JAWT awt) {
+    public static @NativeType("jboolean") boolean JAWT_GetAWT(@NativeType("JAWT *") JAWT awt) {
         return nJAWT_GetAWT(awt.address());
     }
 
@@ -75,15 +82,11 @@ public class JAWTFunctions {
 
     /** {@code jint JAWT_DrawingSurface_Lock(JAWT_DrawingSurface * ds, void * __functionAddress)} */
     public static int nJAWT_DrawingSurface_Lock(long ds, long __functionAddress) {
-        if (CHECKS) {
-            check(__functionAddress);
-        }
-        return callPI(ds, __functionAddress);
+        return $.DrawingSurface_Lock(MemorySegment.ofAddress(__functionAddress), ds);
     }
 
     /** {@code jint JAWT_DrawingSurface_Lock(JAWT_DrawingSurface * ds, void * __functionAddress)} */
-    @NativeType("jint")
-    public static int JAWT_DrawingSurface_Lock(@NativeType("JAWT_DrawingSurface *") JAWTDrawingSurface ds, @NativeType("void *") long __functionAddress) {
+    public static @NativeType("jint") int JAWT_DrawingSurface_Lock(@NativeType("JAWT_DrawingSurface *") JAWTDrawingSurface ds, @NativeType("void *") long __functionAddress) {
         return nJAWT_DrawingSurface_Lock(ds.address(), __functionAddress);
     }
 
@@ -91,16 +94,12 @@ public class JAWTFunctions {
 
     /** {@code JAWT_DrawingSurfaceInfo * JAWT_DrawingSurface_GetDrawingSurfaceInfo(JAWT_DrawingSurface * ds, void * __functionAddress)} */
     public static long nJAWT_DrawingSurface_GetDrawingSurfaceInfo(long ds, long __functionAddress) {
-        if (CHECKS) {
-            check(__functionAddress);
-        }
-        return callPP(ds, __functionAddress);
+        return $.DrawingSurface_GetDrawingSurfaceInfo(MemorySegment.ofAddress(__functionAddress), ds);
     }
 
     /** {@code JAWT_DrawingSurfaceInfo * JAWT_DrawingSurface_GetDrawingSurfaceInfo(JAWT_DrawingSurface * ds, void * __functionAddress)} */
-    @NativeType("JAWT_DrawingSurfaceInfo *")
-    public static @Nullable JAWTDrawingSurfaceInfo JAWT_DrawingSurface_GetDrawingSurfaceInfo(@NativeType("JAWT_DrawingSurface *") JAWTDrawingSurface ds, @NativeType("void *") long __functionAddress) {
-        long __result = nJAWT_DrawingSurface_GetDrawingSurfaceInfo(ds.address(), __functionAddress);
+    public static @Nullable @NativeType("JAWT_DrawingSurfaceInfo *") JAWTDrawingSurfaceInfo JAWT_DrawingSurface_GetDrawingSurfaceInfo(@NativeType("JAWT_DrawingSurface *") JAWTDrawingSurface ds, @NativeType("void *") long __functionAddress) {
+        var __result = nJAWT_DrawingSurface_GetDrawingSurfaceInfo(ds.address(), __functionAddress);
         return JAWTDrawingSurfaceInfo.createSafe(__result);
     }
 
@@ -108,10 +107,7 @@ public class JAWTFunctions {
 
     /** {@code void JAWT_DrawingSurface_FreeDrawingSurfaceInfo(JAWT_DrawingSurfaceInfo * dsi, void * __functionAddress)} */
     public static void nJAWT_DrawingSurface_FreeDrawingSurfaceInfo(long dsi, long __functionAddress) {
-        if (CHECKS) {
-            check(__functionAddress);
-        }
-        callPV(dsi, __functionAddress);
+        $.DrawingSurface_FreeDrawingSurfaceInfo(MemorySegment.ofAddress(__functionAddress), dsi);
     }
 
     /** {@code void JAWT_DrawingSurface_FreeDrawingSurfaceInfo(JAWT_DrawingSurfaceInfo * dsi, void * __functionAddress)} */
@@ -123,10 +119,7 @@ public class JAWTFunctions {
 
     /** {@code void JAWT_DrawingSurface_Unlock(JAWT_DrawingSurface * ds, void * __functionAddress)} */
     public static void nJAWT_DrawingSurface_Unlock(long ds, long __functionAddress) {
-        if (CHECKS) {
-            check(__functionAddress);
-        }
-        callPV(ds, __functionAddress);
+        $.DrawingSurface_Unlock(MemorySegment.ofAddress(__functionAddress), ds);
     }
 
     /** {@code void JAWT_DrawingSurface_Unlock(JAWT_DrawingSurface * ds, void * __functionAddress)} */
@@ -140,12 +133,11 @@ public class JAWTFunctions {
     public static native long nJAWT_GetDrawingSurface(Object target, long __functionAddress);
 
     /** {@code JAWT_DrawingSurface * JAWT_GetDrawingSurface(jobject target, void * __functionAddress)} */
-    @NativeType("JAWT_DrawingSurface *")
-    public static @Nullable JAWTDrawingSurface JAWT_GetDrawingSurface(@NativeType("jobject") Object target, @NativeType("void *") long __functionAddress) {
+    public static @Nullable @NativeType("JAWT_DrawingSurface *") JAWTDrawingSurface JAWT_GetDrawingSurface(@NativeType("jobject") Object target, @NativeType("void *") long __functionAddress) {
         if (CHECKS) {
             check(__functionAddress);
         }
-        long __result = nJAWT_GetDrawingSurface(target, __functionAddress);
+        var __result = nJAWT_GetDrawingSurface(target, __functionAddress);
         return JAWTDrawingSurface.createSafe(__result);
     }
 
@@ -153,10 +145,7 @@ public class JAWTFunctions {
 
     /** {@code void JAWT_FreeDrawingSurface(JAWT_DrawingSurface * ds, void * __functionAddress)} */
     public static void nJAWT_FreeDrawingSurface(long ds, long __functionAddress) {
-        if (CHECKS) {
-            check(__functionAddress);
-        }
-        callPV(ds, __functionAddress);
+        $.FreeDrawingSurface(MemorySegment.ofAddress(__functionAddress), ds);
     }
 
     /** {@code void JAWT_FreeDrawingSurface(JAWT_DrawingSurface * ds, void * __functionAddress)} */
@@ -196,8 +185,7 @@ public class JAWTFunctions {
     public static native @Nullable Component nJAWT_GetComponent(long platformInfo, long __functionAddress);
 
     /** {@code jobject JAWT_GetComponent(void * platformInfo, void * __functionAddress)} */
-    @NativeType("jobject")
-    public static @Nullable Component JAWT_GetComponent(@NativeType("void *") long platformInfo, @NativeType("void *") long __functionAddress) {
+    public static @Nullable @NativeType("jobject") Component JAWT_GetComponent(@NativeType("void *") long platformInfo, @NativeType("void *") long __functionAddress) {
         if (CHECKS) {
             check(platformInfo);
             check(__functionAddress);
@@ -211,8 +199,7 @@ public class JAWTFunctions {
     public static native @Nullable Frame nJAWT_CreateEmbeddedFrame(long platformInfo, long __functionAddress);
 
     /** {@code jobject JAWT_CreateEmbeddedFrame(void * platformInfo, void * __functionAddress)} */
-    @NativeType("jobject")
-    public static @Nullable Frame JAWT_CreateEmbeddedFrame(@NativeType("void *") long platformInfo, @NativeType("void *") long __functionAddress) {
+    public static @Nullable @NativeType("jobject") Frame JAWT_CreateEmbeddedFrame(@NativeType("void *") long platformInfo, @NativeType("void *") long __functionAddress) {
         if (CHECKS) {
             check(platformInfo);
             check(__functionAddress);

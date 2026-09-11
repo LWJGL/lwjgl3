@@ -13,7 +13,6 @@ import org.lwjgl.*;
 import org.lwjgl.system.*;
 
 import static org.lwjgl.system.MemoryUtil.*;
-import static org.lwjgl.system.MemoryStack.*;
 
 /**
  * <pre>{@code
@@ -40,7 +39,7 @@ public class XrEventDataSpatialContainerInteractableChangedEXT extends Struct<Xr
         INTERACTABLE;
 
     static {
-        Layout layout = __struct(
+        var layout = __struct(
             __member(4),
             __member(POINTER_SIZE),
             __member(POINTER_SIZE),
@@ -72,24 +71,21 @@ public class XrEventDataSpatialContainerInteractableChangedEXT extends Struct<Xr
      * <p>The created instance holds a strong reference to the container object.</p>
      */
     public XrEventDataSpatialContainerInteractableChangedEXT(ByteBuffer container) {
-        super(memAddress(container), __checkContainer(container, SIZEOF));
+        __checkContainer(container, SIZEOF);
+        super(memAddress(container), container);
     }
 
     @Override
     public int sizeof() { return SIZEOF; }
 
     /** @return the value of the {@code type} field. */
-    @NativeType("XrStructureType")
-    public int type() { return ntype(address()); }
+    public @NativeType("XrStructureType") int type() { return ntype(address()); }
     /** @return the value of the {@code next} field. */
-    @NativeType("void const *")
-    public long next() { return nnext(address()); }
+    public @NativeType("void const *") long next() { return nnext(address()); }
     /** @return the value of the {@code spatialContainer} field. */
-    @NativeType("XrSpatialContainerEXT")
-    public long spatialContainer() { return nspatialContainer(address()); }
+    public @NativeType("XrSpatialContainerEXT") long spatialContainer() { return nspatialContainer(address()); }
     /** @return the value of the {@code interactable} field. */
-    @NativeType("XrBool32")
-    public boolean interactable() { return ninteractable(address()) != 0; }
+    public @NativeType("XrBool32") boolean interactable() { return ninteractable(address()) != 0; }
 
     /** Sets the specified value to the {@code type} field. */
     public XrEventDataSpatialContainerInteractableChangedEXT type(@NativeType("XrStructureType") int value) { ntype(address(), value); return this; }
@@ -105,7 +101,6 @@ public class XrEventDataSpatialContainerInteractableChangedEXT extends Struct<Xr
     ) {
         type(type);
         next(next);
-
         return this;
     }
 
@@ -135,7 +130,7 @@ public class XrEventDataSpatialContainerInteractableChangedEXT extends Struct<Xr
 
     /** Returns a new {@code XrEventDataSpatialContainerInteractableChangedEXT} instance allocated with {@link BufferUtils}. */
     public static XrEventDataSpatialContainerInteractableChangedEXT create() {
-        ByteBuffer container = BufferUtils.createByteBuffer(SIZEOF);
+        var container = BufferUtils.createByteBuffer(SIZEOF);
         return new XrEventDataSpatialContainerInteractableChangedEXT(memAddress(container), container);
     }
 
@@ -178,7 +173,7 @@ public class XrEventDataSpatialContainerInteractableChangedEXT extends Struct<Xr
      * @param capacity the buffer capacity
      */
     public static XrEventDataSpatialContainerInteractableChangedEXT.Buffer create(int capacity) {
-        ByteBuffer container = __create(capacity, SIZEOF);
+        var container = __create(capacity, SIZEOF);
         return new Buffer(memAddress(container), container, -1, 0, capacity, capacity);
     }
 
@@ -242,13 +237,13 @@ public class XrEventDataSpatialContainerInteractableChangedEXT extends Struct<Xr
 
     // -----------------------------------
 
-    /** Unsafe version of {@link #type}. */
+    /** Unsafe version of {@link #type() type}. */
     public static int ntype(long struct) { return memGetInt(struct + XrEventDataSpatialContainerInteractableChangedEXT.TYPE); }
-    /** Unsafe version of {@link #next}. */
+    /** Unsafe version of {@link #next() next}. */
     public static long nnext(long struct) { return memGetAddress(struct + XrEventDataSpatialContainerInteractableChangedEXT.NEXT); }
-    /** Unsafe version of {@link #spatialContainer}. */
+    /** Unsafe version of {@link #spatialContainer() spatialContainer}. */
     public static long nspatialContainer(long struct) { return memGetAddress(struct + XrEventDataSpatialContainerInteractableChangedEXT.SPATIALCONTAINER); }
-    /** Unsafe version of {@link #interactable}. */
+    /** Unsafe version of {@link #interactable() interactable}. */
     public static int ninteractable(long struct) { return memGetInt(struct + XrEventDataSpatialContainerInteractableChangedEXT.INTERACTABLE); }
 
     /** Unsafe version of {@link #type(int) type}. */
@@ -300,17 +295,13 @@ public class XrEventDataSpatialContainerInteractableChangedEXT extends Struct<Xr
         }
 
         /** @return the value of the {@code type} field. */
-        @NativeType("XrStructureType")
-        public int type() { return XrEventDataSpatialContainerInteractableChangedEXT.ntype(address()); }
+        public @NativeType("XrStructureType") int type() { return XrEventDataSpatialContainerInteractableChangedEXT.ntype(address()); }
         /** @return the value of the {@code next} field. */
-        @NativeType("void const *")
-        public long next() { return XrEventDataSpatialContainerInteractableChangedEXT.nnext(address()); }
+        public @NativeType("void const *") long next() { return XrEventDataSpatialContainerInteractableChangedEXT.nnext(address()); }
         /** @return the value of the {@code spatialContainer} field. */
-        @NativeType("XrSpatialContainerEXT")
-        public long spatialContainer() { return XrEventDataSpatialContainerInteractableChangedEXT.nspatialContainer(address()); }
+        public @NativeType("XrSpatialContainerEXT") long spatialContainer() { return XrEventDataSpatialContainerInteractableChangedEXT.nspatialContainer(address()); }
         /** @return the value of the {@code interactable} field. */
-        @NativeType("XrBool32")
-        public boolean interactable() { return XrEventDataSpatialContainerInteractableChangedEXT.ninteractable(address()) != 0; }
+        public @NativeType("XrBool32") boolean interactable() { return XrEventDataSpatialContainerInteractableChangedEXT.ninteractable(address()) != 0; }
 
         /** Sets the specified value to the {@code type} field. */
         public XrEventDataSpatialContainerInteractableChangedEXT.Buffer type(@NativeType("XrStructureType") int value) { XrEventDataSpatialContainerInteractableChangedEXT.ntype(address(), value); return this; }

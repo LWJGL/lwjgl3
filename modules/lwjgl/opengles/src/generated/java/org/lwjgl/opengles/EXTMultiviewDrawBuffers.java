@@ -10,7 +10,6 @@ import java.nio.*;
 import org.lwjgl.system.*;
 
 import static org.lwjgl.system.Checks.*;
-import static org.lwjgl.system.JNI.*;
 import static org.lwjgl.system.MemoryStack.*;
 import static org.lwjgl.system.MemoryUtil.*;
 
@@ -64,36 +63,16 @@ public class EXTMultiviewDrawBuffers {
     }
 
     /** {@code void glGetIntegeri_vEXT(GLenum target, GLuint index, GLint * data)} */
-    @NativeType("void")
-    public static int glGetIntegeriEXT(@NativeType("GLenum") int target, @NativeType("GLuint") int index) {
-        MemoryStack stack = stackGet(); int stackPointer = stack.getPointer();
+    public static @NativeType("void") int glGetIntegeriEXT(@NativeType("GLenum") int target, @NativeType("GLuint") int index) {
+        var stack = stackGet();
+        var stackPointer = stack.getPointer();
         try {
-            IntBuffer data = stack.callocInt(1);
+            var data = stack.callocInt(1);
             nglGetIntegeri_vEXT(target, index, memAddress(data));
             return data.get(0);
         } finally {
             stack.setPointer(stackPointer);
         }
-    }
-
-    /** {@code void glDrawBuffersIndexedEXT(GLint n, GLenum const * location, GLint const * indices)} */
-    public static void glDrawBuffersIndexedEXT(@NativeType("GLenum const *") int[] location, @NativeType("GLint const *") int[] indices) {
-        long __functionAddress = GLES.getICD().glDrawBuffersIndexedEXT;
-        if (CHECKS) {
-            check(__functionAddress);
-            check(indices, location.length);
-        }
-        callPPV(location.length, location, indices, __functionAddress);
-    }
-
-    /** {@code void glGetIntegeri_vEXT(GLenum target, GLuint index, GLint * data)} */
-    public static void glGetIntegeri_vEXT(@NativeType("GLenum") int target, @NativeType("GLuint") int index, @NativeType("GLint *") int[] data) {
-        long __functionAddress = GLES.getICD().glGetIntegeri_vEXT;
-        if (CHECKS) {
-            check(__functionAddress);
-            check(data, 1);
-        }
-        callPV(target, index, data, __functionAddress);
     }
 
 }

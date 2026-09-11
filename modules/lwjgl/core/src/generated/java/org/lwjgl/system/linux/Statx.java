@@ -14,7 +14,6 @@ import org.lwjgl.system.*;
 
 import static org.lwjgl.system.Checks.*;
 import static org.lwjgl.system.MemoryUtil.*;
-import static org.lwjgl.system.MemoryStack.*;
 
 /**
  * <pre><code>
@@ -82,7 +81,7 @@ public class Statx extends Struct<Statx> implements NativeResource {
     static {
         StatxTimestamp.createSafe(NULL);
 
-        Layout layout = __struct(
+        var layout = __struct(
             __member(4),
             __member(4),
             __member(8),
@@ -152,72 +151,53 @@ public class Statx extends Struct<Statx> implements NativeResource {
      * <p>The created instance holds a strong reference to the container object.</p>
      */
     public Statx(ByteBuffer container) {
-        super(memAddress(container), __checkContainer(container, SIZEOF));
+        __checkContainer(container, SIZEOF);
+        super(memAddress(container), container);
     }
 
     @Override
     public int sizeof() { return SIZEOF; }
 
     /** @return the value of the {@code stx_mask} field. */
-    @NativeType("__u32")
-    public int stx_mask() { return nstx_mask(address()); }
+    public @NativeType("__u32") int stx_mask() { return nstx_mask(address()); }
     /** @return the value of the {@code stx_blksize} field. */
-    @NativeType("__u32")
-    public int stx_blksize() { return nstx_blksize(address()); }
+    public @NativeType("__u32") int stx_blksize() { return nstx_blksize(address()); }
     /** @return the value of the {@code stx_attributes} field. */
-    @NativeType("__u64")
-    public long stx_attributes() { return nstx_attributes(address()); }
+    public @NativeType("__u64") long stx_attributes() { return nstx_attributes(address()); }
     /** @return the value of the {@code stx_nlink} field. */
-    @NativeType("__u32")
-    public int stx_nlink() { return nstx_nlink(address()); }
+    public @NativeType("__u32") int stx_nlink() { return nstx_nlink(address()); }
     /** @return the value of the {@code stx_uid} field. */
-    @NativeType("__u32")
-    public int stx_uid() { return nstx_uid(address()); }
+    public @NativeType("__u32") int stx_uid() { return nstx_uid(address()); }
     /** @return the value of the {@code stx_gid} field. */
-    @NativeType("__u32")
-    public int stx_gid() { return nstx_gid(address()); }
+    public @NativeType("__u32") int stx_gid() { return nstx_gid(address()); }
     /** @return the value of the {@code stx_mode} field. */
-    @NativeType("__u16")
-    public short stx_mode() { return nstx_mode(address()); }
+    public @NativeType("__u16") short stx_mode() { return nstx_mode(address()); }
     /** @return the value of the {@code stx_ino} field. */
-    @NativeType("__u64")
-    public long stx_ino() { return nstx_ino(address()); }
+    public @NativeType("__u64") long stx_ino() { return nstx_ino(address()); }
     /** @return the value of the {@code stx_size} field. */
-    @NativeType("__u64")
-    public long stx_size() { return nstx_size(address()); }
+    public @NativeType("__u64") long stx_size() { return nstx_size(address()); }
     /** @return the value of the {@code stx_blocks} field. */
-    @NativeType("__u64")
-    public long stx_blocks() { return nstx_blocks(address()); }
+    public @NativeType("__u64") long stx_blocks() { return nstx_blocks(address()); }
     /** @return the value of the {@code stx_attributes_mask} field. */
-    @NativeType("__u64")
-    public long stx_attributes_mask() { return nstx_attributes_mask(address()); }
+    public @NativeType("__u64") long stx_attributes_mask() { return nstx_attributes_mask(address()); }
     /** @return a {@link StatxTimestamp} view of the {@code stx_atime} field. */
-    @NativeType("struct statx_timestamp")
-    public StatxTimestamp stx_atime() { return nstx_atime(address()); }
+    public @NativeType("struct statx_timestamp") StatxTimestamp stx_atime() { return nstx_atime(address()); }
     /** @return a {@link StatxTimestamp} view of the {@code stx_btime} field. */
-    @NativeType("struct statx_timestamp")
-    public StatxTimestamp stx_btime() { return nstx_btime(address()); }
+    public @NativeType("struct statx_timestamp") StatxTimestamp stx_btime() { return nstx_btime(address()); }
     /** @return a {@link StatxTimestamp} view of the {@code stx_ctime} field. */
-    @NativeType("struct statx_timestamp")
-    public StatxTimestamp stx_ctime() { return nstx_ctime(address()); }
+    public @NativeType("struct statx_timestamp") StatxTimestamp stx_ctime() { return nstx_ctime(address()); }
     /** @return a {@link StatxTimestamp} view of the {@code stx_mtime} field. */
-    @NativeType("struct statx_timestamp")
-    public StatxTimestamp stx_mtime() { return nstx_mtime(address()); }
+    public @NativeType("struct statx_timestamp") StatxTimestamp stx_mtime() { return nstx_mtime(address()); }
     /** @return the value of the {@code stx_rdev_major} field. */
-    @NativeType("__u32")
-    public int stx_rdev_major() { return nstx_rdev_major(address()); }
+    public @NativeType("__u32") int stx_rdev_major() { return nstx_rdev_major(address()); }
     /** @return the value of the {@code stx_rdev_minor} field. */
-    @NativeType("__u32")
-    public int stx_rdev_minor() { return nstx_rdev_minor(address()); }
+    public @NativeType("__u32") int stx_rdev_minor() { return nstx_rdev_minor(address()); }
     /** @return the value of the {@code stx_dev_major} field. */
-    @NativeType("__u32")
-    public int stx_dev_major() { return nstx_dev_major(address()); }
+    public @NativeType("__u32") int stx_dev_major() { return nstx_dev_major(address()); }
     /** @return the value of the {@code stx_dev_minor} field. */
-    @NativeType("__u32")
-    public int stx_dev_minor() { return nstx_dev_minor(address()); }
+    public @NativeType("__u32") int stx_dev_minor() { return nstx_dev_minor(address()); }
     /** @return the value of the {@code stx_mnt_id} field. */
-    @NativeType("__u64")
-    public long stx_mnt_id() { return nstx_mnt_id(address()); }
+    public @NativeType("__u64") long stx_mnt_id() { return nstx_mnt_id(address()); }
 
     /** Sets the specified value to the {@code stx_mask} field. */
     public Statx stx_mask(@NativeType("__u32") int value) { nstx_mask(address(), value); return this; }
@@ -311,7 +291,6 @@ public class Statx extends Struct<Statx> implements NativeResource {
         stx_dev_major(stx_dev_major);
         stx_dev_minor(stx_dev_minor);
         stx_mnt_id(stx_mnt_id);
-
         return this;
     }
 
@@ -341,7 +320,7 @@ public class Statx extends Struct<Statx> implements NativeResource {
 
     /** Returns a new {@code Statx} instance allocated with {@link BufferUtils}. */
     public static Statx create() {
-        ByteBuffer container = BufferUtils.createByteBuffer(SIZEOF);
+        var container = BufferUtils.createByteBuffer(SIZEOF);
         return new Statx(memAddress(container), container);
     }
 
@@ -379,7 +358,7 @@ public class Statx extends Struct<Statx> implements NativeResource {
      * @param capacity the buffer capacity
      */
     public static Statx.Buffer create(int capacity) {
-        ByteBuffer container = __create(capacity, SIZEOF);
+        var container = __create(capacity, SIZEOF);
         return new Buffer(memAddress(container), container, -1, 0, capacity, capacity);
     }
 
@@ -438,55 +417,51 @@ public class Statx extends Struct<Statx> implements NativeResource {
 
     // -----------------------------------
 
-    /** Unsafe version of {@link #stx_mask}. */
+    /** Unsafe version of {@link #stx_mask() stx_mask}. */
     public static int nstx_mask(long struct) { return memGetInt(struct + Statx.STX_MASK); }
-    /** Unsafe version of {@link #stx_blksize}. */
+    /** Unsafe version of {@link #stx_blksize() stx_blksize}. */
     public static int nstx_blksize(long struct) { return memGetInt(struct + Statx.STX_BLKSIZE); }
-    /** Unsafe version of {@link #stx_attributes}. */
+    /** Unsafe version of {@link #stx_attributes() stx_attributes}. */
     public static long nstx_attributes(long struct) { return memGetLong(struct + Statx.STX_ATTRIBUTES); }
-    /** Unsafe version of {@link #stx_nlink}. */
+    /** Unsafe version of {@link #stx_nlink() stx_nlink}. */
     public static int nstx_nlink(long struct) { return memGetInt(struct + Statx.STX_NLINK); }
-    /** Unsafe version of {@link #stx_uid}. */
+    /** Unsafe version of {@link #stx_uid() stx_uid}. */
     public static int nstx_uid(long struct) { return memGetInt(struct + Statx.STX_UID); }
-    /** Unsafe version of {@link #stx_gid}. */
+    /** Unsafe version of {@link #stx_gid() stx_gid}. */
     public static int nstx_gid(long struct) { return memGetInt(struct + Statx.STX_GID); }
-    /** Unsafe version of {@link #stx_mode}. */
+    /** Unsafe version of {@link #stx_mode() stx_mode}. */
     public static short nstx_mode(long struct) { return memGetShort(struct + Statx.STX_MODE); }
     static ShortBuffer n__spare0(long struct) { return memShortBuffer(struct + Statx.__SPARE0, 1); }
-    static short n__spare0(long struct, int index) {
-        return memGetShort(struct + Statx.__SPARE0 + check(index, 1) * 2);
-    }
-    /** Unsafe version of {@link #stx_ino}. */
+    static short n__spare0(long struct, int index) { return memGetShort(struct + Statx.__SPARE0 + check(index, 1) * 2); }
+    /** Unsafe version of {@link #stx_ino() stx_ino}. */
     public static long nstx_ino(long struct) { return memGetLong(struct + Statx.STX_INO); }
-    /** Unsafe version of {@link #stx_size}. */
+    /** Unsafe version of {@link #stx_size() stx_size}. */
     public static long nstx_size(long struct) { return memGetLong(struct + Statx.STX_SIZE); }
-    /** Unsafe version of {@link #stx_blocks}. */
+    /** Unsafe version of {@link #stx_blocks() stx_blocks}. */
     public static long nstx_blocks(long struct) { return memGetLong(struct + Statx.STX_BLOCKS); }
-    /** Unsafe version of {@link #stx_attributes_mask}. */
+    /** Unsafe version of {@link #stx_attributes_mask() stx_attributes_mask}. */
     public static long nstx_attributes_mask(long struct) { return memGetLong(struct + Statx.STX_ATTRIBUTES_MASK); }
-    /** Unsafe version of {@link #stx_atime}. */
+    /** Unsafe version of {@link #stx_atime() stx_atime}. */
     public static StatxTimestamp nstx_atime(long struct) { return StatxTimestamp.create(struct + Statx.STX_ATIME); }
-    /** Unsafe version of {@link #stx_btime}. */
+    /** Unsafe version of {@link #stx_btime() stx_btime}. */
     public static StatxTimestamp nstx_btime(long struct) { return StatxTimestamp.create(struct + Statx.STX_BTIME); }
-    /** Unsafe version of {@link #stx_ctime}. */
+    /** Unsafe version of {@link #stx_ctime() stx_ctime}. */
     public static StatxTimestamp nstx_ctime(long struct) { return StatxTimestamp.create(struct + Statx.STX_CTIME); }
-    /** Unsafe version of {@link #stx_mtime}. */
+    /** Unsafe version of {@link #stx_mtime() stx_mtime}. */
     public static StatxTimestamp nstx_mtime(long struct) { return StatxTimestamp.create(struct + Statx.STX_MTIME); }
-    /** Unsafe version of {@link #stx_rdev_major}. */
+    /** Unsafe version of {@link #stx_rdev_major() stx_rdev_major}. */
     public static int nstx_rdev_major(long struct) { return memGetInt(struct + Statx.STX_RDEV_MAJOR); }
-    /** Unsafe version of {@link #stx_rdev_minor}. */
+    /** Unsafe version of {@link #stx_rdev_minor() stx_rdev_minor}. */
     public static int nstx_rdev_minor(long struct) { return memGetInt(struct + Statx.STX_RDEV_MINOR); }
-    /** Unsafe version of {@link #stx_dev_major}. */
+    /** Unsafe version of {@link #stx_dev_major() stx_dev_major}. */
     public static int nstx_dev_major(long struct) { return memGetInt(struct + Statx.STX_DEV_MAJOR); }
-    /** Unsafe version of {@link #stx_dev_minor}. */
+    /** Unsafe version of {@link #stx_dev_minor() stx_dev_minor}. */
     public static int nstx_dev_minor(long struct) { return memGetInt(struct + Statx.STX_DEV_MINOR); }
-    /** Unsafe version of {@link #stx_mnt_id}. */
+    /** Unsafe version of {@link #stx_mnt_id() stx_mnt_id}. */
     public static long nstx_mnt_id(long struct) { return memGetLong(struct + Statx.STX_MNT_ID); }
     static long n__spare2(long struct) { return memGetLong(struct + Statx.__SPARE2); }
     static LongBuffer n__spare3(long struct) { return memLongBuffer(struct + Statx.__SPARE3, 12); }
-    static long n__spare3(long struct, int index) {
-        return memGetLong(struct + Statx.__SPARE3 + check(index, 12) * 8);
-    }
+    static long n__spare3(long struct, int index) { return memGetLong(struct + Statx.__SPARE3 + check(index, 12) * 8); }
 
     /** Unsafe version of {@link #stx_mask(int) stx_mask}. */
     public static void nstx_mask(long struct, int value) { memPutInt(struct + Statx.STX_MASK, value); }
@@ -503,12 +478,12 @@ public class Statx extends Struct<Statx> implements NativeResource {
     /** Unsafe version of {@link #stx_mode(short) stx_mode}. */
     public static void nstx_mode(long struct, short value) { memPutShort(struct + Statx.STX_MODE, value); }
     static void n__spare0(long struct, ShortBuffer value) {
-        if (CHECKS) { checkGT(value, 1); }
+        if (CHECKS) {
+            checkGT(value, 1);
+        }
         memCopy(memAddress(value), struct + Statx.__SPARE0, value.remaining() * 2);
     }
-    static void n__spare0(long struct, int index, short value) {
-        memPutShort(struct + Statx.__SPARE0 + check(index, 1) * 2, value);
-    }
+    static void n__spare0(long struct, int index, short value) { memPutShort(struct + Statx.__SPARE0 + check(index, 1) * 2, value); }
     /** Unsafe version of {@link #stx_ino(long) stx_ino}. */
     public static void nstx_ino(long struct, long value) { memPutLong(struct + Statx.STX_INO, value); }
     /** Unsafe version of {@link #stx_size(long) stx_size}. */
@@ -537,12 +512,12 @@ public class Statx extends Struct<Statx> implements NativeResource {
     public static void nstx_mnt_id(long struct, long value) { memPutLong(struct + Statx.STX_MNT_ID, value); }
     static void n__spare2(long struct, long value) { memPutLong(struct + Statx.__SPARE2, value); }
     static void n__spare3(long struct, LongBuffer value) {
-        if (CHECKS) { checkGT(value, 12); }
+        if (CHECKS) {
+            checkGT(value, 12);
+        }
         memCopy(memAddress(value), struct + Statx.__SPARE3, value.remaining() * 8);
     }
-    static void n__spare3(long struct, int index, long value) {
-        memPutLong(struct + Statx.__SPARE3 + check(index, 12) * 8, value);
-    }
+    static void n__spare3(long struct, int index, long value) { memPutLong(struct + Statx.__SPARE3 + check(index, 12) * 8, value); }
 
     // -----------------------------------
 
@@ -588,65 +563,45 @@ public class Statx extends Struct<Statx> implements NativeResource {
         }
 
         /** @return the value of the {@code stx_mask} field. */
-        @NativeType("__u32")
-        public int stx_mask() { return Statx.nstx_mask(address()); }
+        public @NativeType("__u32") int stx_mask() { return Statx.nstx_mask(address()); }
         /** @return the value of the {@code stx_blksize} field. */
-        @NativeType("__u32")
-        public int stx_blksize() { return Statx.nstx_blksize(address()); }
+        public @NativeType("__u32") int stx_blksize() { return Statx.nstx_blksize(address()); }
         /** @return the value of the {@code stx_attributes} field. */
-        @NativeType("__u64")
-        public long stx_attributes() { return Statx.nstx_attributes(address()); }
+        public @NativeType("__u64") long stx_attributes() { return Statx.nstx_attributes(address()); }
         /** @return the value of the {@code stx_nlink} field. */
-        @NativeType("__u32")
-        public int stx_nlink() { return Statx.nstx_nlink(address()); }
+        public @NativeType("__u32") int stx_nlink() { return Statx.nstx_nlink(address()); }
         /** @return the value of the {@code stx_uid} field. */
-        @NativeType("__u32")
-        public int stx_uid() { return Statx.nstx_uid(address()); }
+        public @NativeType("__u32") int stx_uid() { return Statx.nstx_uid(address()); }
         /** @return the value of the {@code stx_gid} field. */
-        @NativeType("__u32")
-        public int stx_gid() { return Statx.nstx_gid(address()); }
+        public @NativeType("__u32") int stx_gid() { return Statx.nstx_gid(address()); }
         /** @return the value of the {@code stx_mode} field. */
-        @NativeType("__u16")
-        public short stx_mode() { return Statx.nstx_mode(address()); }
+        public @NativeType("__u16") short stx_mode() { return Statx.nstx_mode(address()); }
         /** @return the value of the {@code stx_ino} field. */
-        @NativeType("__u64")
-        public long stx_ino() { return Statx.nstx_ino(address()); }
+        public @NativeType("__u64") long stx_ino() { return Statx.nstx_ino(address()); }
         /** @return the value of the {@code stx_size} field. */
-        @NativeType("__u64")
-        public long stx_size() { return Statx.nstx_size(address()); }
+        public @NativeType("__u64") long stx_size() { return Statx.nstx_size(address()); }
         /** @return the value of the {@code stx_blocks} field. */
-        @NativeType("__u64")
-        public long stx_blocks() { return Statx.nstx_blocks(address()); }
+        public @NativeType("__u64") long stx_blocks() { return Statx.nstx_blocks(address()); }
         /** @return the value of the {@code stx_attributes_mask} field. */
-        @NativeType("__u64")
-        public long stx_attributes_mask() { return Statx.nstx_attributes_mask(address()); }
+        public @NativeType("__u64") long stx_attributes_mask() { return Statx.nstx_attributes_mask(address()); }
         /** @return a {@link StatxTimestamp} view of the {@code stx_atime} field. */
-        @NativeType("struct statx_timestamp")
-        public StatxTimestamp stx_atime() { return Statx.nstx_atime(address()); }
+        public @NativeType("struct statx_timestamp") StatxTimestamp stx_atime() { return Statx.nstx_atime(address()); }
         /** @return a {@link StatxTimestamp} view of the {@code stx_btime} field. */
-        @NativeType("struct statx_timestamp")
-        public StatxTimestamp stx_btime() { return Statx.nstx_btime(address()); }
+        public @NativeType("struct statx_timestamp") StatxTimestamp stx_btime() { return Statx.nstx_btime(address()); }
         /** @return a {@link StatxTimestamp} view of the {@code stx_ctime} field. */
-        @NativeType("struct statx_timestamp")
-        public StatxTimestamp stx_ctime() { return Statx.nstx_ctime(address()); }
+        public @NativeType("struct statx_timestamp") StatxTimestamp stx_ctime() { return Statx.nstx_ctime(address()); }
         /** @return a {@link StatxTimestamp} view of the {@code stx_mtime} field. */
-        @NativeType("struct statx_timestamp")
-        public StatxTimestamp stx_mtime() { return Statx.nstx_mtime(address()); }
+        public @NativeType("struct statx_timestamp") StatxTimestamp stx_mtime() { return Statx.nstx_mtime(address()); }
         /** @return the value of the {@code stx_rdev_major} field. */
-        @NativeType("__u32")
-        public int stx_rdev_major() { return Statx.nstx_rdev_major(address()); }
+        public @NativeType("__u32") int stx_rdev_major() { return Statx.nstx_rdev_major(address()); }
         /** @return the value of the {@code stx_rdev_minor} field. */
-        @NativeType("__u32")
-        public int stx_rdev_minor() { return Statx.nstx_rdev_minor(address()); }
+        public @NativeType("__u32") int stx_rdev_minor() { return Statx.nstx_rdev_minor(address()); }
         /** @return the value of the {@code stx_dev_major} field. */
-        @NativeType("__u32")
-        public int stx_dev_major() { return Statx.nstx_dev_major(address()); }
+        public @NativeType("__u32") int stx_dev_major() { return Statx.nstx_dev_major(address()); }
         /** @return the value of the {@code stx_dev_minor} field. */
-        @NativeType("__u32")
-        public int stx_dev_minor() { return Statx.nstx_dev_minor(address()); }
+        public @NativeType("__u32") int stx_dev_minor() { return Statx.nstx_dev_minor(address()); }
         /** @return the value of the {@code stx_mnt_id} field. */
-        @NativeType("__u64")
-        public long stx_mnt_id() { return Statx.nstx_mnt_id(address()); }
+        public @NativeType("__u64") long stx_mnt_id() { return Statx.nstx_mnt_id(address()); }
 
         /** Sets the specified value to the {@code stx_mask} field. */
         public Statx.Buffer stx_mask(@NativeType("__u32") int value) { Statx.nstx_mask(address(), value); return this; }

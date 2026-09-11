@@ -13,7 +13,6 @@ import org.lwjgl.*;
 import org.lwjgl.system.*;
 
 import static org.lwjgl.system.MemoryUtil.*;
-import static org.lwjgl.system.MemoryStack.*;
 
 /**
  * <pre>{@code
@@ -40,7 +39,7 @@ public class VkPipelineTessellationStateCreateInfo extends Struct<VkPipelineTess
         PATCHCONTROLPOINTS;
 
     static {
-        Layout layout = __struct(
+        var layout = __struct(
             __member(4),
             __member(POINTER_SIZE),
             __member(4),
@@ -72,24 +71,21 @@ public class VkPipelineTessellationStateCreateInfo extends Struct<VkPipelineTess
      * <p>The created instance holds a strong reference to the container object.</p>
      */
     public VkPipelineTessellationStateCreateInfo(ByteBuffer container) {
-        super(memAddress(container), __checkContainer(container, SIZEOF));
+        __checkContainer(container, SIZEOF);
+        super(memAddress(container), container);
     }
 
     @Override
     public int sizeof() { return SIZEOF; }
 
     /** @return the value of the {@code sType} field. */
-    @NativeType("VkStructureType")
-    public int sType() { return nsType(address()); }
+    public @NativeType("VkStructureType") int sType() { return nsType(address()); }
     /** @return the value of the {@code pNext} field. */
-    @NativeType("void const *")
-    public long pNext() { return npNext(address()); }
+    public @NativeType("void const *") long pNext() { return npNext(address()); }
     /** @return the value of the {@code flags} field. */
-    @NativeType("VkPipelineTessellationStateCreateFlags")
-    public int flags() { return nflags(address()); }
+    public @NativeType("VkPipelineTessellationStateCreateFlags") int flags() { return nflags(address()); }
     /** @return the value of the {@code patchControlPoints} field. */
-    @NativeType("uint32_t")
-    public int patchControlPoints() { return npatchControlPoints(address()); }
+    public @NativeType("uint32_t") int patchControlPoints() { return npatchControlPoints(address()); }
 
     /** Sets the specified value to the {@code sType} field. */
     public VkPipelineTessellationStateCreateInfo sType(@NativeType("VkStructureType") int value) { nsType(address(), value); return this; }
@@ -117,7 +113,6 @@ public class VkPipelineTessellationStateCreateInfo extends Struct<VkPipelineTess
         pNext(pNext);
         flags(flags);
         patchControlPoints(patchControlPoints);
-
         return this;
     }
 
@@ -147,7 +142,7 @@ public class VkPipelineTessellationStateCreateInfo extends Struct<VkPipelineTess
 
     /** Returns a new {@code VkPipelineTessellationStateCreateInfo} instance allocated with {@link BufferUtils}. */
     public static VkPipelineTessellationStateCreateInfo create() {
-        ByteBuffer container = BufferUtils.createByteBuffer(SIZEOF);
+        var container = BufferUtils.createByteBuffer(SIZEOF);
         return new VkPipelineTessellationStateCreateInfo(memAddress(container), container);
     }
 
@@ -185,7 +180,7 @@ public class VkPipelineTessellationStateCreateInfo extends Struct<VkPipelineTess
      * @param capacity the buffer capacity
      */
     public static VkPipelineTessellationStateCreateInfo.Buffer create(int capacity) {
-        ByteBuffer container = __create(capacity, SIZEOF);
+        var container = __create(capacity, SIZEOF);
         return new Buffer(memAddress(container), container, -1, 0, capacity, capacity);
     }
 
@@ -244,13 +239,13 @@ public class VkPipelineTessellationStateCreateInfo extends Struct<VkPipelineTess
 
     // -----------------------------------
 
-    /** Unsafe version of {@link #sType}. */
+    /** Unsafe version of {@link #sType() sType}. */
     public static int nsType(long struct) { return memGetInt(struct + VkPipelineTessellationStateCreateInfo.STYPE); }
-    /** Unsafe version of {@link #pNext}. */
+    /** Unsafe version of {@link #pNext() pNext}. */
     public static long npNext(long struct) { return memGetAddress(struct + VkPipelineTessellationStateCreateInfo.PNEXT); }
-    /** Unsafe version of {@link #flags}. */
+    /** Unsafe version of {@link #flags() flags}. */
     public static int nflags(long struct) { return memGetInt(struct + VkPipelineTessellationStateCreateInfo.FLAGS); }
-    /** Unsafe version of {@link #patchControlPoints}. */
+    /** Unsafe version of {@link #patchControlPoints() patchControlPoints}. */
     public static int npatchControlPoints(long struct) { return memGetInt(struct + VkPipelineTessellationStateCreateInfo.PATCHCONTROLPOINTS); }
 
     /** Unsafe version of {@link #sType(int) sType}. */
@@ -306,17 +301,13 @@ public class VkPipelineTessellationStateCreateInfo extends Struct<VkPipelineTess
         }
 
         /** @return the value of the {@code sType} field. */
-        @NativeType("VkStructureType")
-        public int sType() { return VkPipelineTessellationStateCreateInfo.nsType(address()); }
+        public @NativeType("VkStructureType") int sType() { return VkPipelineTessellationStateCreateInfo.nsType(address()); }
         /** @return the value of the {@code pNext} field. */
-        @NativeType("void const *")
-        public long pNext() { return VkPipelineTessellationStateCreateInfo.npNext(address()); }
+        public @NativeType("void const *") long pNext() { return VkPipelineTessellationStateCreateInfo.npNext(address()); }
         /** @return the value of the {@code flags} field. */
-        @NativeType("VkPipelineTessellationStateCreateFlags")
-        public int flags() { return VkPipelineTessellationStateCreateInfo.nflags(address()); }
+        public @NativeType("VkPipelineTessellationStateCreateFlags") int flags() { return VkPipelineTessellationStateCreateInfo.nflags(address()); }
         /** @return the value of the {@code patchControlPoints} field. */
-        @NativeType("uint32_t")
-        public int patchControlPoints() { return VkPipelineTessellationStateCreateInfo.npatchControlPoints(address()); }
+        public @NativeType("uint32_t") int patchControlPoints() { return VkPipelineTessellationStateCreateInfo.npatchControlPoints(address()); }
 
         /** Sets the specified value to the {@code sType} field. */
         public VkPipelineTessellationStateCreateInfo.Buffer sType(@NativeType("VkStructureType") int value) { VkPipelineTessellationStateCreateInfo.nsType(address(), value); return this; }

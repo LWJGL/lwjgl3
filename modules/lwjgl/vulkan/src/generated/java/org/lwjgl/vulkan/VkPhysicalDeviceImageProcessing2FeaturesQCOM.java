@@ -13,7 +13,6 @@ import org.lwjgl.*;
 import org.lwjgl.system.*;
 
 import static org.lwjgl.system.MemoryUtil.*;
-import static org.lwjgl.system.MemoryStack.*;
 
 /**
  * <pre>{@code
@@ -38,7 +37,7 @@ public class VkPhysicalDeviceImageProcessing2FeaturesQCOM extends Struct<VkPhysi
         TEXTUREBLOCKMATCH2;
 
     static {
-        Layout layout = __struct(
+        var layout = __struct(
             __member(4),
             __member(POINTER_SIZE),
             __member(4)
@@ -68,21 +67,19 @@ public class VkPhysicalDeviceImageProcessing2FeaturesQCOM extends Struct<VkPhysi
      * <p>The created instance holds a strong reference to the container object.</p>
      */
     public VkPhysicalDeviceImageProcessing2FeaturesQCOM(ByteBuffer container) {
-        super(memAddress(container), __checkContainer(container, SIZEOF));
+        __checkContainer(container, SIZEOF);
+        super(memAddress(container), container);
     }
 
     @Override
     public int sizeof() { return SIZEOF; }
 
     /** @return the value of the {@code sType} field. */
-    @NativeType("VkStructureType")
-    public int sType() { return nsType(address()); }
+    public @NativeType("VkStructureType") int sType() { return nsType(address()); }
     /** @return the value of the {@code pNext} field. */
-    @NativeType("void *")
-    public long pNext() { return npNext(address()); }
+    public @NativeType("void *") long pNext() { return npNext(address()); }
     /** @return the value of the {@code textureBlockMatch2} field. */
-    @NativeType("VkBool32")
-    public boolean textureBlockMatch2() { return ntextureBlockMatch2(address()) != 0; }
+    public @NativeType("VkBool32") boolean textureBlockMatch2() { return ntextureBlockMatch2(address()) != 0; }
 
     /** Sets the specified value to the {@code sType} field. */
     public VkPhysicalDeviceImageProcessing2FeaturesQCOM sType(@NativeType("VkStructureType") int value) { nsType(address(), value); return this; }
@@ -102,7 +99,6 @@ public class VkPhysicalDeviceImageProcessing2FeaturesQCOM extends Struct<VkPhysi
         sType(sType);
         pNext(pNext);
         textureBlockMatch2(textureBlockMatch2);
-
         return this;
     }
 
@@ -132,7 +128,7 @@ public class VkPhysicalDeviceImageProcessing2FeaturesQCOM extends Struct<VkPhysi
 
     /** Returns a new {@code VkPhysicalDeviceImageProcessing2FeaturesQCOM} instance allocated with {@link BufferUtils}. */
     public static VkPhysicalDeviceImageProcessing2FeaturesQCOM create() {
-        ByteBuffer container = BufferUtils.createByteBuffer(SIZEOF);
+        var container = BufferUtils.createByteBuffer(SIZEOF);
         return new VkPhysicalDeviceImageProcessing2FeaturesQCOM(memAddress(container), container);
     }
 
@@ -170,7 +166,7 @@ public class VkPhysicalDeviceImageProcessing2FeaturesQCOM extends Struct<VkPhysi
      * @param capacity the buffer capacity
      */
     public static VkPhysicalDeviceImageProcessing2FeaturesQCOM.Buffer create(int capacity) {
-        ByteBuffer container = __create(capacity, SIZEOF);
+        var container = __create(capacity, SIZEOF);
         return new Buffer(memAddress(container), container, -1, 0, capacity, capacity);
     }
 
@@ -229,11 +225,11 @@ public class VkPhysicalDeviceImageProcessing2FeaturesQCOM extends Struct<VkPhysi
 
     // -----------------------------------
 
-    /** Unsafe version of {@link #sType}. */
+    /** Unsafe version of {@link #sType() sType}. */
     public static int nsType(long struct) { return memGetInt(struct + VkPhysicalDeviceImageProcessing2FeaturesQCOM.STYPE); }
-    /** Unsafe version of {@link #pNext}. */
+    /** Unsafe version of {@link #pNext() pNext}. */
     public static long npNext(long struct) { return memGetAddress(struct + VkPhysicalDeviceImageProcessing2FeaturesQCOM.PNEXT); }
-    /** Unsafe version of {@link #textureBlockMatch2}. */
+    /** Unsafe version of {@link #textureBlockMatch2() textureBlockMatch2}. */
     public static int ntextureBlockMatch2(long struct) { return memGetInt(struct + VkPhysicalDeviceImageProcessing2FeaturesQCOM.TEXTUREBLOCKMATCH2); }
 
     /** Unsafe version of {@link #sType(int) sType}. */
@@ -287,14 +283,11 @@ public class VkPhysicalDeviceImageProcessing2FeaturesQCOM extends Struct<VkPhysi
         }
 
         /** @return the value of the {@code sType} field. */
-        @NativeType("VkStructureType")
-        public int sType() { return VkPhysicalDeviceImageProcessing2FeaturesQCOM.nsType(address()); }
+        public @NativeType("VkStructureType") int sType() { return VkPhysicalDeviceImageProcessing2FeaturesQCOM.nsType(address()); }
         /** @return the value of the {@code pNext} field. */
-        @NativeType("void *")
-        public long pNext() { return VkPhysicalDeviceImageProcessing2FeaturesQCOM.npNext(address()); }
+        public @NativeType("void *") long pNext() { return VkPhysicalDeviceImageProcessing2FeaturesQCOM.npNext(address()); }
         /** @return the value of the {@code textureBlockMatch2} field. */
-        @NativeType("VkBool32")
-        public boolean textureBlockMatch2() { return VkPhysicalDeviceImageProcessing2FeaturesQCOM.ntextureBlockMatch2(address()) != 0; }
+        public @NativeType("VkBool32") boolean textureBlockMatch2() { return VkPhysicalDeviceImageProcessing2FeaturesQCOM.ntextureBlockMatch2(address()) != 0; }
 
         /** Sets the specified value to the {@code sType} field. */
         public VkPhysicalDeviceImageProcessing2FeaturesQCOM.Buffer sType(@NativeType("VkStructureType") int value) { VkPhysicalDeviceImageProcessing2FeaturesQCOM.nsType(address(), value); return this; }

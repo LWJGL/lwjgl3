@@ -13,7 +13,6 @@ import org.lwjgl.*;
 import org.lwjgl.system.*;
 
 import static org.lwjgl.system.MemoryUtil.*;
-import static org.lwjgl.system.MemoryStack.*;
 
 /**
  * <pre><code>
@@ -38,7 +37,7 @@ public class VkPerformanceValueINTEL extends Struct<VkPerformanceValueINTEL> imp
     static {
         VkPerformanceValueDataINTEL.createSafe(NULL);
 
-        Layout layout = __struct(
+        var layout = __struct(
             __member(4),
             __member(VkPerformanceValueDataINTEL.SIZEOF, VkPerformanceValueDataINTEL.ALIGNOF)
         );
@@ -66,15 +65,15 @@ public class VkPerformanceValueINTEL extends Struct<VkPerformanceValueINTEL> imp
      * <p>The created instance holds a strong reference to the container object.</p>
      */
     public VkPerformanceValueINTEL(ByteBuffer container) {
-        super(memAddress(container), __checkContainer(container, SIZEOF));
+        __checkContainer(container, SIZEOF);
+        super(memAddress(container), container);
     }
 
     @Override
     public int sizeof() { return SIZEOF; }
 
     /** @return the value of the {@code type} field. */
-    @NativeType("VkPerformanceValueTypeINTEL")
-    public int type() { return ntype(address()); }
+    public @NativeType("VkPerformanceValueTypeINTEL") int type() { return ntype(address()); }
     /** @return a {@link VkPerformanceValueDataINTEL} view of the {@code data} field. */
     public VkPerformanceValueDataINTEL data() { return ndata(address()); }
 
@@ -92,7 +91,7 @@ public class VkPerformanceValueINTEL extends Struct<VkPerformanceValueINTEL> imp
 
     /** Returns a new {@code VkPerformanceValueINTEL} instance allocated with {@link BufferUtils}. */
     public static VkPerformanceValueINTEL create() {
-        ByteBuffer container = BufferUtils.createByteBuffer(SIZEOF);
+        var container = BufferUtils.createByteBuffer(SIZEOF);
         return new VkPerformanceValueINTEL(memAddress(container), container);
     }
 
@@ -130,7 +129,7 @@ public class VkPerformanceValueINTEL extends Struct<VkPerformanceValueINTEL> imp
      * @param capacity the buffer capacity
      */
     public static VkPerformanceValueINTEL.Buffer create(int capacity) {
-        ByteBuffer container = __create(capacity, SIZEOF);
+        var container = __create(capacity, SIZEOF);
         return new Buffer(memAddress(container), container, -1, 0, capacity, capacity);
     }
 
@@ -189,9 +188,9 @@ public class VkPerformanceValueINTEL extends Struct<VkPerformanceValueINTEL> imp
 
     // -----------------------------------
 
-    /** Unsafe version of {@link #type}. */
+    /** Unsafe version of {@link #type() type}. */
     public static int ntype(long struct) { return memGetInt(struct + VkPerformanceValueINTEL.TYPE); }
-    /** Unsafe version of {@link #data}. */
+    /** Unsafe version of {@link #data() data}. */
     public static VkPerformanceValueDataINTEL ndata(long struct) { return VkPerformanceValueDataINTEL.create(struct + VkPerformanceValueINTEL.DATA); }
 
     // -----------------------------------
@@ -238,8 +237,7 @@ public class VkPerformanceValueINTEL extends Struct<VkPerformanceValueINTEL> imp
         }
 
         /** @return the value of the {@code type} field. */
-        @NativeType("VkPerformanceValueTypeINTEL")
-        public int type() { return VkPerformanceValueINTEL.ntype(address()); }
+        public @NativeType("VkPerformanceValueTypeINTEL") int type() { return VkPerformanceValueINTEL.ntype(address()); }
         /** @return a {@link VkPerformanceValueDataINTEL} view of the {@code data} field. */
         public VkPerformanceValueDataINTEL data() { return VkPerformanceValueINTEL.ndata(address()); }
 

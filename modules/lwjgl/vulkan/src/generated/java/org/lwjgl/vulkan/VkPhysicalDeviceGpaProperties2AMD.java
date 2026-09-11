@@ -13,7 +13,6 @@ import org.lwjgl.*;
 import org.lwjgl.system.*;
 
 import static org.lwjgl.system.MemoryUtil.*;
-import static org.lwjgl.system.MemoryStack.*;
 
 /**
  * <pre>{@code
@@ -38,7 +37,7 @@ public class VkPhysicalDeviceGpaProperties2AMD extends Struct<VkPhysicalDeviceGp
         REVISIONID;
 
     static {
-        Layout layout = __struct(
+        var layout = __struct(
             __member(4),
             __member(POINTER_SIZE),
             __member(4)
@@ -68,21 +67,19 @@ public class VkPhysicalDeviceGpaProperties2AMD extends Struct<VkPhysicalDeviceGp
      * <p>The created instance holds a strong reference to the container object.</p>
      */
     public VkPhysicalDeviceGpaProperties2AMD(ByteBuffer container) {
-        super(memAddress(container), __checkContainer(container, SIZEOF));
+        __checkContainer(container, SIZEOF);
+        super(memAddress(container), container);
     }
 
     @Override
     public int sizeof() { return SIZEOF; }
 
     /** @return the value of the {@code sType} field. */
-    @NativeType("VkStructureType")
-    public int sType() { return nsType(address()); }
+    public @NativeType("VkStructureType") int sType() { return nsType(address()); }
     /** @return the value of the {@code pNext} field. */
-    @NativeType("void *")
-    public long pNext() { return npNext(address()); }
+    public @NativeType("void *") long pNext() { return npNext(address()); }
     /** @return the value of the {@code revisionId} field. */
-    @NativeType("uint32_t")
-    public int revisionId() { return nrevisionId(address()); }
+    public @NativeType("uint32_t") int revisionId() { return nrevisionId(address()); }
 
     /** Sets the specified value to the {@code sType} field. */
     public VkPhysicalDeviceGpaProperties2AMD sType(@NativeType("VkStructureType") int value) { nsType(address(), value); return this; }
@@ -98,7 +95,6 @@ public class VkPhysicalDeviceGpaProperties2AMD extends Struct<VkPhysicalDeviceGp
     ) {
         sType(sType);
         pNext(pNext);
-
         return this;
     }
 
@@ -128,7 +124,7 @@ public class VkPhysicalDeviceGpaProperties2AMD extends Struct<VkPhysicalDeviceGp
 
     /** Returns a new {@code VkPhysicalDeviceGpaProperties2AMD} instance allocated with {@link BufferUtils}. */
     public static VkPhysicalDeviceGpaProperties2AMD create() {
-        ByteBuffer container = BufferUtils.createByteBuffer(SIZEOF);
+        var container = BufferUtils.createByteBuffer(SIZEOF);
         return new VkPhysicalDeviceGpaProperties2AMD(memAddress(container), container);
     }
 
@@ -166,7 +162,7 @@ public class VkPhysicalDeviceGpaProperties2AMD extends Struct<VkPhysicalDeviceGp
      * @param capacity the buffer capacity
      */
     public static VkPhysicalDeviceGpaProperties2AMD.Buffer create(int capacity) {
-        ByteBuffer container = __create(capacity, SIZEOF);
+        var container = __create(capacity, SIZEOF);
         return new Buffer(memAddress(container), container, -1, 0, capacity, capacity);
     }
 
@@ -225,11 +221,11 @@ public class VkPhysicalDeviceGpaProperties2AMD extends Struct<VkPhysicalDeviceGp
 
     // -----------------------------------
 
-    /** Unsafe version of {@link #sType}. */
+    /** Unsafe version of {@link #sType() sType}. */
     public static int nsType(long struct) { return memGetInt(struct + VkPhysicalDeviceGpaProperties2AMD.STYPE); }
-    /** Unsafe version of {@link #pNext}. */
+    /** Unsafe version of {@link #pNext() pNext}. */
     public static long npNext(long struct) { return memGetAddress(struct + VkPhysicalDeviceGpaProperties2AMD.PNEXT); }
-    /** Unsafe version of {@link #revisionId}. */
+    /** Unsafe version of {@link #revisionId() revisionId}. */
     public static int nrevisionId(long struct) { return memGetInt(struct + VkPhysicalDeviceGpaProperties2AMD.REVISIONID); }
 
     /** Unsafe version of {@link #sType(int) sType}. */
@@ -281,14 +277,11 @@ public class VkPhysicalDeviceGpaProperties2AMD extends Struct<VkPhysicalDeviceGp
         }
 
         /** @return the value of the {@code sType} field. */
-        @NativeType("VkStructureType")
-        public int sType() { return VkPhysicalDeviceGpaProperties2AMD.nsType(address()); }
+        public @NativeType("VkStructureType") int sType() { return VkPhysicalDeviceGpaProperties2AMD.nsType(address()); }
         /** @return the value of the {@code pNext} field. */
-        @NativeType("void *")
-        public long pNext() { return VkPhysicalDeviceGpaProperties2AMD.npNext(address()); }
+        public @NativeType("void *") long pNext() { return VkPhysicalDeviceGpaProperties2AMD.npNext(address()); }
         /** @return the value of the {@code revisionId} field. */
-        @NativeType("uint32_t")
-        public int revisionId() { return VkPhysicalDeviceGpaProperties2AMD.nrevisionId(address()); }
+        public @NativeType("uint32_t") int revisionId() { return VkPhysicalDeviceGpaProperties2AMD.nrevisionId(address()); }
 
         /** Sets the specified value to the {@code sType} field. */
         public VkPhysicalDeviceGpaProperties2AMD.Buffer sType(@NativeType("VkStructureType") int value) { VkPhysicalDeviceGpaProperties2AMD.nsType(address(), value); return this; }

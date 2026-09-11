@@ -13,7 +13,6 @@ import org.lwjgl.*;
 import org.lwjgl.system.*;
 
 import static org.lwjgl.system.MemoryUtil.*;
-import static org.lwjgl.system.MemoryStack.*;
 
 /**
  * <pre>{@code
@@ -34,7 +33,7 @@ public class VkRefreshCycleDurationGOOGLE extends Struct<VkRefreshCycleDurationG
         REFRESHDURATION;
 
     static {
-        Layout layout = __struct(
+        var layout = __struct(
             __member(8)
         );
 
@@ -60,15 +59,15 @@ public class VkRefreshCycleDurationGOOGLE extends Struct<VkRefreshCycleDurationG
      * <p>The created instance holds a strong reference to the container object.</p>
      */
     public VkRefreshCycleDurationGOOGLE(ByteBuffer container) {
-        super(memAddress(container), __checkContainer(container, SIZEOF));
+        __checkContainer(container, SIZEOF);
+        super(memAddress(container), container);
     }
 
     @Override
     public int sizeof() { return SIZEOF; }
 
     /** @return the value of the {@code refreshDuration} field. */
-    @NativeType("uint64_t")
-    public long refreshDuration() { return nrefreshDuration(address()); }
+    public @NativeType("uint64_t") long refreshDuration() { return nrefreshDuration(address()); }
 
     // -----------------------------------
 
@@ -84,7 +83,7 @@ public class VkRefreshCycleDurationGOOGLE extends Struct<VkRefreshCycleDurationG
 
     /** Returns a new {@code VkRefreshCycleDurationGOOGLE} instance allocated with {@link BufferUtils}. */
     public static VkRefreshCycleDurationGOOGLE create() {
-        ByteBuffer container = BufferUtils.createByteBuffer(SIZEOF);
+        var container = BufferUtils.createByteBuffer(SIZEOF);
         return new VkRefreshCycleDurationGOOGLE(memAddress(container), container);
     }
 
@@ -122,7 +121,7 @@ public class VkRefreshCycleDurationGOOGLE extends Struct<VkRefreshCycleDurationG
      * @param capacity the buffer capacity
      */
     public static VkRefreshCycleDurationGOOGLE.Buffer create(int capacity) {
-        ByteBuffer container = __create(capacity, SIZEOF);
+        var container = __create(capacity, SIZEOF);
         return new Buffer(memAddress(container), container, -1, 0, capacity, capacity);
     }
 
@@ -181,7 +180,7 @@ public class VkRefreshCycleDurationGOOGLE extends Struct<VkRefreshCycleDurationG
 
     // -----------------------------------
 
-    /** Unsafe version of {@link #refreshDuration}. */
+    /** Unsafe version of {@link #refreshDuration() refreshDuration}. */
     public static long nrefreshDuration(long struct) { return memGetLong(struct + VkRefreshCycleDurationGOOGLE.REFRESHDURATION); }
 
     // -----------------------------------
@@ -228,8 +227,7 @@ public class VkRefreshCycleDurationGOOGLE extends Struct<VkRefreshCycleDurationG
         }
 
         /** @return the value of the {@code refreshDuration} field. */
-        @NativeType("uint64_t")
-        public long refreshDuration() { return VkRefreshCycleDurationGOOGLE.nrefreshDuration(address()); }
+        public @NativeType("uint64_t") long refreshDuration() { return VkRefreshCycleDurationGOOGLE.nrefreshDuration(address()); }
 
     }
 

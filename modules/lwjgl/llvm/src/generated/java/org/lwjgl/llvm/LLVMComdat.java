@@ -8,28 +8,24 @@ package org.lwjgl.llvm;
 import java.nio.*;
 
 import org.lwjgl.system.*;
+import org.lwjgl.system.ffm.*;
 
-import static org.lwjgl.system.APIUtil.*;
 import static org.lwjgl.system.Checks.*;
-import static org.lwjgl.system.JNI.*;
 import static org.lwjgl.system.MemoryStack.*;
 import static org.lwjgl.system.MemoryUtil.*;
+import static org.lwjgl.system.ffm.FFM.*;
 
 public class LLVMComdat {
 
-    /** Contains the function pointers loaded from {@code LLVMCore.getLibrary()}. */
-    public static final class Functions {
+    public static final Binding $ = ffmGenerate(Binding.class, LLVMCore.LIBRARY_CONFIG);
 
-        private Functions() {}
-
-        /** Function address. */
-        public static final long
-            GetOrInsertComdat      = apiGetFunctionAddress(LLVMCore.getLibrary(), "LLVMGetOrInsertComdat"),
-            GetComdat              = apiGetFunctionAddress(LLVMCore.getLibrary(), "LLVMGetComdat"),
-            SetComdat              = apiGetFunctionAddress(LLVMCore.getLibrary(), "LLVMSetComdat"),
-            GetComdatSelectionKind = apiGetFunctionAddress(LLVMCore.getLibrary(), "LLVMGetComdatSelectionKind"),
-            SetComdatSelectionKind = apiGetFunctionAddress(LLVMCore.getLibrary(), "LLVMSetComdatSelectionKind");
-
+    @FFMPrefix("LLVM")
+    public interface Binding {
+        @FFMPointer long GetOrInsertComdat(@FFMPointer long M, @FFMPointer long Name);
+        @FFMPointer long GetComdat(@FFMPointer long V);
+        void SetComdat(@FFMPointer long V, @FFMPointer long C);
+        int GetComdatSelectionKind(@FFMPointer long C);
+        void SetComdatSelectionKind(@FFMPointer long C, @FFMUnsigned int Kind);
     }
 
     public static final int
@@ -46,31 +42,21 @@ public class LLVMComdat {
     // --- [ LLVMGetOrInsertComdat ] ---
 
     /** {@code LLVMComdatRef LLVMGetOrInsertComdat(LLVMModuleRef M, char const * Name)} */
-    public static long nLLVMGetOrInsertComdat(long M, long Name) {
-        long __functionAddress = Functions.GetOrInsertComdat;
-        if (CHECKS) {
-            check(M);
-        }
-        return invokePPP(M, Name, __functionAddress);
-    }
-
-    /** {@code LLVMComdatRef LLVMGetOrInsertComdat(LLVMModuleRef M, char const * Name)} */
-    @NativeType("LLVMComdatRef")
-    public static long LLVMGetOrInsertComdat(@NativeType("LLVMModuleRef") long M, @NativeType("char const *") ByteBuffer Name) {
+    public static @NativeType("LLVMComdatRef") long LLVMGetOrInsertComdat(@NativeType("LLVMModuleRef") long M, @NativeType("char const *") ByteBuffer Name) {
         if (CHECKS) {
             checkNT1(Name);
         }
-        return nLLVMGetOrInsertComdat(M, memAddress(Name));
+        return $.GetOrInsertComdat(M, memAddress(Name));
     }
 
     /** {@code LLVMComdatRef LLVMGetOrInsertComdat(LLVMModuleRef M, char const * Name)} */
-    @NativeType("LLVMComdatRef")
-    public static long LLVMGetOrInsertComdat(@NativeType("LLVMModuleRef") long M, @NativeType("char const *") CharSequence Name) {
-        MemoryStack stack = stackGet(); int stackPointer = stack.getPointer();
+    public static @NativeType("LLVMComdatRef") long LLVMGetOrInsertComdat(@NativeType("LLVMModuleRef") long M, @NativeType("char const *") CharSequence Name) {
+        var stack = stackGet();
+        var stackPointer = stack.getPointer();
         try {
             stack.nUTF8(Name, true);
-            long NameEncoded = stack.getPointerAddress();
-            return nLLVMGetOrInsertComdat(M, NameEncoded);
+            var NameEncoded = stack.getPointerAddress();
+            return $.GetOrInsertComdat(M, NameEncoded);
         } finally {
             stack.setPointer(stackPointer);
         }
@@ -79,48 +65,29 @@ public class LLVMComdat {
     // --- [ LLVMGetComdat ] ---
 
     /** {@code LLVMComdatRef LLVMGetComdat(LLVMValueRef V)} */
-    @NativeType("LLVMComdatRef")
-    public static long LLVMGetComdat(@NativeType("LLVMValueRef") long V) {
-        long __functionAddress = Functions.GetComdat;
-        if (CHECKS) {
-            check(V);
-        }
-        return invokePP(V, __functionAddress);
+    public static @NativeType("LLVMComdatRef") long LLVMGetComdat(@NativeType("LLVMValueRef") long V) {
+        return $.GetComdat(V);
     }
 
     // --- [ LLVMSetComdat ] ---
 
     /** {@code void LLVMSetComdat(LLVMValueRef V, LLVMComdatRef C)} */
     public static void LLVMSetComdat(@NativeType("LLVMValueRef") long V, @NativeType("LLVMComdatRef") long C) {
-        long __functionAddress = Functions.SetComdat;
-        if (CHECKS) {
-            check(V);
-            check(C);
-        }
-        invokePPV(V, C, __functionAddress);
+        $.SetComdat(V, C);
     }
 
     // --- [ LLVMGetComdatSelectionKind ] ---
 
     /** {@code LLVMComdatSelectionKind LLVMGetComdatSelectionKind(LLVMComdatRef C)} */
-    @NativeType("LLVMComdatSelectionKind")
-    public static int LLVMGetComdatSelectionKind(@NativeType("LLVMComdatRef") long C) {
-        long __functionAddress = Functions.GetComdatSelectionKind;
-        if (CHECKS) {
-            check(C);
-        }
-        return invokePI(C, __functionAddress);
+    public static @NativeType("LLVMComdatSelectionKind") int LLVMGetComdatSelectionKind(@NativeType("LLVMComdatRef") long C) {
+        return $.GetComdatSelectionKind(C);
     }
 
     // --- [ LLVMSetComdatSelectionKind ] ---
 
     /** {@code void LLVMSetComdatSelectionKind(LLVMComdatRef C, LLVMComdatSelectionKind Kind)} */
     public static void LLVMSetComdatSelectionKind(@NativeType("LLVMComdatRef") long C, @NativeType("LLVMComdatSelectionKind") int Kind) {
-        long __functionAddress = Functions.SetComdatSelectionKind;
-        if (CHECKS) {
-            check(C);
-        }
-        invokePV(C, Kind, __functionAddress);
+        $.SetComdatSelectionKind(C, Kind);
     }
 
 }

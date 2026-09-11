@@ -5,12 +5,23 @@
  */
 package org.lwjgl.openxr;
 
+import java.lang.foreign.*;
+
 import org.lwjgl.system.*;
+import org.lwjgl.system.ffm.*;
 
 import static org.lwjgl.system.Checks.*;
-import static org.lwjgl.system.JNI.*;
+import static org.lwjgl.system.ffm.FFM.*;
 
 public class METARecommendedLayerResolution {
+
+    public static final Binding $ = ffmGenerate(Binding.class, XR.LIBRARY_CONFIG);
+
+    @FFMFunctionAddress
+    @FFMPrefix("xr")
+    public interface Binding {
+        int GetRecommendedLayerResolutionMETA(MemorySegment __functionAddress, @FFMPointer long session, @FFMPointer long info, @FFMPointer long resolution);
+    }
 
     public static final int XR_META_recommended_layer_resolution_SPEC_VERSION = 1;
 
@@ -28,17 +39,15 @@ public class METARecommendedLayerResolution {
 
     /** {@code XrResult xrGetRecommendedLayerResolutionMETA(XrSession session, XrRecommendedLayerResolutionGetInfoMETA const * info, XrRecommendedLayerResolutionMETA * resolution)} */
     public static int nxrGetRecommendedLayerResolutionMETA(XrSession session, long info, long resolution) {
-        long __functionAddress = session.getCapabilities().xrGetRecommendedLayerResolutionMETA;
+        var __functionAddress = session.capabilities().xrGetRecommendedLayerResolutionMETA;
         if (CHECKS) {
-            check(__functionAddress);
             XrRecommendedLayerResolutionGetInfoMETA.validate(info);
         }
-        return callPPPI(session.address(), info, resolution, __functionAddress);
+        return $.GetRecommendedLayerResolutionMETA(__functionAddress, session.address(), info, resolution);
     }
 
     /** {@code XrResult xrGetRecommendedLayerResolutionMETA(XrSession session, XrRecommendedLayerResolutionGetInfoMETA const * info, XrRecommendedLayerResolutionMETA * resolution)} */
-    @NativeType("XrResult")
-    public static int xrGetRecommendedLayerResolutionMETA(XrSession session, @NativeType("XrRecommendedLayerResolutionGetInfoMETA const *") XrRecommendedLayerResolutionGetInfoMETA info, @NativeType("XrRecommendedLayerResolutionMETA *") XrRecommendedLayerResolutionMETA resolution) {
+    public static @NativeType("XrResult") int xrGetRecommendedLayerResolutionMETA(XrSession session, @NativeType("XrRecommendedLayerResolutionGetInfoMETA const *") XrRecommendedLayerResolutionGetInfoMETA info, @NativeType("XrRecommendedLayerResolutionMETA *") XrRecommendedLayerResolutionMETA resolution) {
         return nxrGetRecommendedLayerResolutionMETA(session, info.address(), resolution.address());
     }
 

@@ -13,8 +13,6 @@ import org.lwjgl.*;
 import org.lwjgl.system.*;
 
 import static org.lwjgl.system.MemoryUtil.*;
-import static org.lwjgl.system.MemoryStack.*;
-
 import static org.lwjgl.vulkan.VK10.*;
 
 /**
@@ -38,7 +36,7 @@ public class VkExtensionProperties extends Struct<VkExtensionProperties> impleme
         SPECVERSION;
 
     static {
-        Layout layout = __struct(
+        var layout = __struct(
             __array(1, VK_MAX_EXTENSION_NAME_SIZE),
             __member(4)
         );
@@ -66,21 +64,19 @@ public class VkExtensionProperties extends Struct<VkExtensionProperties> impleme
      * <p>The created instance holds a strong reference to the container object.</p>
      */
     public VkExtensionProperties(ByteBuffer container) {
-        super(memAddress(container), __checkContainer(container, SIZEOF));
+        __checkContainer(container, SIZEOF);
+        super(memAddress(container), container);
     }
 
     @Override
     public int sizeof() { return SIZEOF; }
 
     /** @return a {@link ByteBuffer} view of the {@code extensionName} field. */
-    @NativeType("char[VK_MAX_EXTENSION_NAME_SIZE]")
-    public ByteBuffer extensionName() { return nextensionName(address()); }
+    public @NativeType("char[VK_MAX_EXTENSION_NAME_SIZE]") ByteBuffer extensionName() { return nextensionName(address()); }
     /** @return the null-terminated string stored in the {@code extensionName} field. */
-    @NativeType("char[VK_MAX_EXTENSION_NAME_SIZE]")
-    public String extensionNameString() { return nextensionNameString(address()); }
+    public @NativeType("char[VK_MAX_EXTENSION_NAME_SIZE]") String extensionNameString() { return nextensionNameString(address()); }
     /** @return the value of the {@code specVersion} field. */
-    @NativeType("uint32_t")
-    public int specVersion() { return nspecVersion(address()); }
+    public @NativeType("uint32_t") int specVersion() { return nspecVersion(address()); }
 
     // -----------------------------------
 
@@ -96,7 +92,7 @@ public class VkExtensionProperties extends Struct<VkExtensionProperties> impleme
 
     /** Returns a new {@code VkExtensionProperties} instance allocated with {@link BufferUtils}. */
     public static VkExtensionProperties create() {
-        ByteBuffer container = BufferUtils.createByteBuffer(SIZEOF);
+        var container = BufferUtils.createByteBuffer(SIZEOF);
         return new VkExtensionProperties(memAddress(container), container);
     }
 
@@ -134,7 +130,7 @@ public class VkExtensionProperties extends Struct<VkExtensionProperties> impleme
      * @param capacity the buffer capacity
      */
     public static VkExtensionProperties.Buffer create(int capacity) {
-        ByteBuffer container = __create(capacity, SIZEOF);
+        var container = __create(capacity, SIZEOF);
         return new Buffer(memAddress(container), container, -1, 0, capacity, capacity);
     }
 
@@ -193,11 +189,11 @@ public class VkExtensionProperties extends Struct<VkExtensionProperties> impleme
 
     // -----------------------------------
 
-    /** Unsafe version of {@link #extensionName}. */
+    /** Unsafe version of {@link #extensionName() extensionName}. */
     public static ByteBuffer nextensionName(long struct) { return memByteBuffer(struct + VkExtensionProperties.EXTENSIONNAME, VK_MAX_EXTENSION_NAME_SIZE); }
-    /** Unsafe version of {@link #extensionNameString}. */
+    /** Unsafe version of {@link #extensionNameString() extensionNameString}. */
     public static String nextensionNameString(long struct) { return memUTF8(struct + VkExtensionProperties.EXTENSIONNAME); }
-    /** Unsafe version of {@link #specVersion}. */
+    /** Unsafe version of {@link #specVersion() specVersion}. */
     public static int nspecVersion(long struct) { return memGetInt(struct + VkExtensionProperties.SPECVERSION); }
 
     // -----------------------------------
@@ -244,14 +240,11 @@ public class VkExtensionProperties extends Struct<VkExtensionProperties> impleme
         }
 
         /** @return a {@link ByteBuffer} view of the {@code extensionName} field. */
-        @NativeType("char[VK_MAX_EXTENSION_NAME_SIZE]")
-        public ByteBuffer extensionName() { return VkExtensionProperties.nextensionName(address()); }
+        public @NativeType("char[VK_MAX_EXTENSION_NAME_SIZE]") ByteBuffer extensionName() { return VkExtensionProperties.nextensionName(address()); }
         /** @return the null-terminated string stored in the {@code extensionName} field. */
-        @NativeType("char[VK_MAX_EXTENSION_NAME_SIZE]")
-        public String extensionNameString() { return VkExtensionProperties.nextensionNameString(address()); }
+        public @NativeType("char[VK_MAX_EXTENSION_NAME_SIZE]") String extensionNameString() { return VkExtensionProperties.nextensionNameString(address()); }
         /** @return the value of the {@code specVersion} field. */
-        @NativeType("uint32_t")
-        public int specVersion() { return VkExtensionProperties.nspecVersion(address()); }
+        public @NativeType("uint32_t") int specVersion() { return VkExtensionProperties.nspecVersion(address()); }
 
     }
 

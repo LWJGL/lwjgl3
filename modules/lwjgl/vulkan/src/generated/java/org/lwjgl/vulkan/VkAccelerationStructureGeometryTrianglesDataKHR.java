@@ -13,7 +13,6 @@ import org.lwjgl.*;
 import org.lwjgl.system.*;
 
 import static org.lwjgl.system.MemoryUtil.*;
-import static org.lwjgl.system.MemoryStack.*;
 
 /**
  * <pre><code>
@@ -52,7 +51,7 @@ public class VkAccelerationStructureGeometryTrianglesDataKHR extends Struct<VkAc
     static {
         VkDeviceOrHostAddressConstKHR.createSafe(NULL);
 
-        Layout layout = __struct(
+        var layout = __struct(
             __member(4),
             __member(POINTER_SIZE),
             __member(4),
@@ -94,32 +93,27 @@ public class VkAccelerationStructureGeometryTrianglesDataKHR extends Struct<VkAc
      * <p>The created instance holds a strong reference to the container object.</p>
      */
     public VkAccelerationStructureGeometryTrianglesDataKHR(ByteBuffer container) {
-        super(memAddress(container), __checkContainer(container, SIZEOF));
+        __checkContainer(container, SIZEOF);
+        super(memAddress(container), container);
     }
 
     @Override
     public int sizeof() { return SIZEOF; }
 
     /** @return the value of the {@code sType} field. */
-    @NativeType("VkStructureType")
-    public int sType() { return nsType(address()); }
+    public @NativeType("VkStructureType") int sType() { return nsType(address()); }
     /** @return the value of the {@code pNext} field. */
-    @NativeType("void const *")
-    public long pNext() { return npNext(address()); }
+    public @NativeType("void const *") long pNext() { return npNext(address()); }
     /** @return the value of the {@code vertexFormat} field. */
-    @NativeType("VkFormat")
-    public int vertexFormat() { return nvertexFormat(address()); }
+    public @NativeType("VkFormat") int vertexFormat() { return nvertexFormat(address()); }
     /** @return a {@link VkDeviceOrHostAddressConstKHR} view of the {@code vertexData} field. */
     public VkDeviceOrHostAddressConstKHR vertexData() { return nvertexData(address()); }
     /** @return the value of the {@code vertexStride} field. */
-    @NativeType("VkDeviceSize")
-    public long vertexStride() { return nvertexStride(address()); }
+    public @NativeType("VkDeviceSize") long vertexStride() { return nvertexStride(address()); }
     /** @return the value of the {@code maxVertex} field. */
-    @NativeType("uint32_t")
-    public int maxVertex() { return nmaxVertex(address()); }
+    public @NativeType("uint32_t") int maxVertex() { return nmaxVertex(address()); }
     /** @return the value of the {@code indexType} field. */
-    @NativeType("VkIndexType")
-    public int indexType() { return nindexType(address()); }
+    public @NativeType("VkIndexType") int indexType() { return nindexType(address()); }
     /** @return a {@link VkDeviceOrHostAddressConstKHR} view of the {@code indexData} field. */
     public VkDeviceOrHostAddressConstKHR indexData() { return nindexData(address()); }
     /** @return a {@link VkDeviceOrHostAddressConstKHR} view of the {@code transformData} field. */
@@ -181,7 +175,6 @@ public class VkAccelerationStructureGeometryTrianglesDataKHR extends Struct<VkAc
         indexType(indexType);
         indexData(indexData);
         transformData(transformData);
-
         return this;
     }
 
@@ -211,7 +204,7 @@ public class VkAccelerationStructureGeometryTrianglesDataKHR extends Struct<VkAc
 
     /** Returns a new {@code VkAccelerationStructureGeometryTrianglesDataKHR} instance allocated with {@link BufferUtils}. */
     public static VkAccelerationStructureGeometryTrianglesDataKHR create() {
-        ByteBuffer container = BufferUtils.createByteBuffer(SIZEOF);
+        var container = BufferUtils.createByteBuffer(SIZEOF);
         return new VkAccelerationStructureGeometryTrianglesDataKHR(memAddress(container), container);
     }
 
@@ -249,7 +242,7 @@ public class VkAccelerationStructureGeometryTrianglesDataKHR extends Struct<VkAc
      * @param capacity the buffer capacity
      */
     public static VkAccelerationStructureGeometryTrianglesDataKHR.Buffer create(int capacity) {
-        ByteBuffer container = __create(capacity, SIZEOF);
+        var container = __create(capacity, SIZEOF);
         return new Buffer(memAddress(container), container, -1, 0, capacity, capacity);
     }
 
@@ -308,23 +301,23 @@ public class VkAccelerationStructureGeometryTrianglesDataKHR extends Struct<VkAc
 
     // -----------------------------------
 
-    /** Unsafe version of {@link #sType}. */
+    /** Unsafe version of {@link #sType() sType}. */
     public static int nsType(long struct) { return memGetInt(struct + VkAccelerationStructureGeometryTrianglesDataKHR.STYPE); }
-    /** Unsafe version of {@link #pNext}. */
+    /** Unsafe version of {@link #pNext() pNext}. */
     public static long npNext(long struct) { return memGetAddress(struct + VkAccelerationStructureGeometryTrianglesDataKHR.PNEXT); }
-    /** Unsafe version of {@link #vertexFormat}. */
+    /** Unsafe version of {@link #vertexFormat() vertexFormat}. */
     public static int nvertexFormat(long struct) { return memGetInt(struct + VkAccelerationStructureGeometryTrianglesDataKHR.VERTEXFORMAT); }
-    /** Unsafe version of {@link #vertexData}. */
+    /** Unsafe version of {@link #vertexData() vertexData}. */
     public static VkDeviceOrHostAddressConstKHR nvertexData(long struct) { return VkDeviceOrHostAddressConstKHR.create(struct + VkAccelerationStructureGeometryTrianglesDataKHR.VERTEXDATA); }
-    /** Unsafe version of {@link #vertexStride}. */
+    /** Unsafe version of {@link #vertexStride() vertexStride}. */
     public static long nvertexStride(long struct) { return memGetLong(struct + VkAccelerationStructureGeometryTrianglesDataKHR.VERTEXSTRIDE); }
-    /** Unsafe version of {@link #maxVertex}. */
+    /** Unsafe version of {@link #maxVertex() maxVertex}. */
     public static int nmaxVertex(long struct) { return memGetInt(struct + VkAccelerationStructureGeometryTrianglesDataKHR.MAXVERTEX); }
-    /** Unsafe version of {@link #indexType}. */
+    /** Unsafe version of {@link #indexType() indexType}. */
     public static int nindexType(long struct) { return memGetInt(struct + VkAccelerationStructureGeometryTrianglesDataKHR.INDEXTYPE); }
-    /** Unsafe version of {@link #indexData}. */
+    /** Unsafe version of {@link #indexData() indexData}. */
     public static VkDeviceOrHostAddressConstKHR nindexData(long struct) { return VkDeviceOrHostAddressConstKHR.create(struct + VkAccelerationStructureGeometryTrianglesDataKHR.INDEXDATA); }
-    /** Unsafe version of {@link #transformData}. */
+    /** Unsafe version of {@link #transformData() transformData}. */
     public static VkDeviceOrHostAddressConstKHR ntransformData(long struct) { return VkDeviceOrHostAddressConstKHR.create(struct + VkAccelerationStructureGeometryTrianglesDataKHR.TRANSFORMDATA); }
 
     /** Unsafe version of {@link #sType(int) sType}. */
@@ -390,25 +383,19 @@ public class VkAccelerationStructureGeometryTrianglesDataKHR extends Struct<VkAc
         }
 
         /** @return the value of the {@code sType} field. */
-        @NativeType("VkStructureType")
-        public int sType() { return VkAccelerationStructureGeometryTrianglesDataKHR.nsType(address()); }
+        public @NativeType("VkStructureType") int sType() { return VkAccelerationStructureGeometryTrianglesDataKHR.nsType(address()); }
         /** @return the value of the {@code pNext} field. */
-        @NativeType("void const *")
-        public long pNext() { return VkAccelerationStructureGeometryTrianglesDataKHR.npNext(address()); }
+        public @NativeType("void const *") long pNext() { return VkAccelerationStructureGeometryTrianglesDataKHR.npNext(address()); }
         /** @return the value of the {@code vertexFormat} field. */
-        @NativeType("VkFormat")
-        public int vertexFormat() { return VkAccelerationStructureGeometryTrianglesDataKHR.nvertexFormat(address()); }
+        public @NativeType("VkFormat") int vertexFormat() { return VkAccelerationStructureGeometryTrianglesDataKHR.nvertexFormat(address()); }
         /** @return a {@link VkDeviceOrHostAddressConstKHR} view of the {@code vertexData} field. */
         public VkDeviceOrHostAddressConstKHR vertexData() { return VkAccelerationStructureGeometryTrianglesDataKHR.nvertexData(address()); }
         /** @return the value of the {@code vertexStride} field. */
-        @NativeType("VkDeviceSize")
-        public long vertexStride() { return VkAccelerationStructureGeometryTrianglesDataKHR.nvertexStride(address()); }
+        public @NativeType("VkDeviceSize") long vertexStride() { return VkAccelerationStructureGeometryTrianglesDataKHR.nvertexStride(address()); }
         /** @return the value of the {@code maxVertex} field. */
-        @NativeType("uint32_t")
-        public int maxVertex() { return VkAccelerationStructureGeometryTrianglesDataKHR.nmaxVertex(address()); }
+        public @NativeType("uint32_t") int maxVertex() { return VkAccelerationStructureGeometryTrianglesDataKHR.nmaxVertex(address()); }
         /** @return the value of the {@code indexType} field. */
-        @NativeType("VkIndexType")
-        public int indexType() { return VkAccelerationStructureGeometryTrianglesDataKHR.nindexType(address()); }
+        public @NativeType("VkIndexType") int indexType() { return VkAccelerationStructureGeometryTrianglesDataKHR.nindexType(address()); }
         /** @return a {@link VkDeviceOrHostAddressConstKHR} view of the {@code indexData} field. */
         public VkDeviceOrHostAddressConstKHR indexData() { return VkAccelerationStructureGeometryTrianglesDataKHR.nindexData(address()); }
         /** @return a {@link VkDeviceOrHostAddressConstKHR} view of the {@code transformData} field. */

@@ -5,15 +5,25 @@
  */
 package org.lwjgl.vulkan;
 
+import java.lang.foreign.*;
 import java.nio.*;
 
 import org.lwjgl.system.*;
+import org.lwjgl.system.ffm.*;
 
-import static org.lwjgl.system.Checks.*;
-import static org.lwjgl.system.JNI.*;
 import static org.lwjgl.system.MemoryUtil.*;
+import static org.lwjgl.system.ffm.FFM.*;
 
 public class NVScissorExclusive {
+
+    public static final Binding $ = ffmGenerate(Binding.class, VK.LIBRARY_CONFIG);
+
+    @FFMFunctionAddress
+    @FFMPrefix("vk")
+    public interface Binding {
+        void CmdSetExclusiveScissorEnableNV(MemorySegment __functionAddress, @FFMPointer long commandBuffer, @FFMUnsigned int firstExclusiveScissor, @FFMUnsigned int exclusiveScissorCount, @FFMPointer long pExclusiveScissorEnables);
+        void CmdSetExclusiveScissorNV(MemorySegment __functionAddress, @FFMPointer long commandBuffer, @FFMUnsigned int firstExclusiveScissor, @FFMUnsigned int exclusiveScissorCount, @FFMPointer long pExclusiveScissors);
+    }
 
     public static final int VK_NV_SCISSOR_EXCLUSIVE_SPEC_VERSION = 2;
 
@@ -35,11 +45,8 @@ public class NVScissorExclusive {
 
     /** {@code void vkCmdSetExclusiveScissorEnableNV(VkCommandBuffer commandBuffer, uint32_t firstExclusiveScissor, uint32_t exclusiveScissorCount, VkBool32 const * pExclusiveScissorEnables)} */
     public static void nvkCmdSetExclusiveScissorEnableNV(VkCommandBuffer commandBuffer, int firstExclusiveScissor, int exclusiveScissorCount, long pExclusiveScissorEnables) {
-        long __functionAddress = commandBuffer.getCapabilities().vkCmdSetExclusiveScissorEnableNV;
-        if (CHECKS) {
-            check(__functionAddress);
-        }
-        callPPV(commandBuffer.address(), firstExclusiveScissor, exclusiveScissorCount, pExclusiveScissorEnables, __functionAddress);
+        var __functionAddress = commandBuffer.capabilities().vkCmdSetExclusiveScissorEnableNV;
+        $.CmdSetExclusiveScissorEnableNV(__functionAddress, commandBuffer.address(), firstExclusiveScissor, exclusiveScissorCount, pExclusiveScissorEnables);
     }
 
     /** {@code void vkCmdSetExclusiveScissorEnableNV(VkCommandBuffer commandBuffer, uint32_t firstExclusiveScissor, uint32_t exclusiveScissorCount, VkBool32 const * pExclusiveScissorEnables)} */
@@ -51,25 +58,13 @@ public class NVScissorExclusive {
 
     /** {@code void vkCmdSetExclusiveScissorNV(VkCommandBuffer commandBuffer, uint32_t firstExclusiveScissor, uint32_t exclusiveScissorCount, VkRect2D const * pExclusiveScissors)} */
     public static void nvkCmdSetExclusiveScissorNV(VkCommandBuffer commandBuffer, int firstExclusiveScissor, int exclusiveScissorCount, long pExclusiveScissors) {
-        long __functionAddress = commandBuffer.getCapabilities().vkCmdSetExclusiveScissorNV;
-        if (CHECKS) {
-            check(__functionAddress);
-        }
-        callPPV(commandBuffer.address(), firstExclusiveScissor, exclusiveScissorCount, pExclusiveScissors, __functionAddress);
+        var __functionAddress = commandBuffer.capabilities().vkCmdSetExclusiveScissorNV;
+        $.CmdSetExclusiveScissorNV(__functionAddress, commandBuffer.address(), firstExclusiveScissor, exclusiveScissorCount, pExclusiveScissors);
     }
 
     /** {@code void vkCmdSetExclusiveScissorNV(VkCommandBuffer commandBuffer, uint32_t firstExclusiveScissor, uint32_t exclusiveScissorCount, VkRect2D const * pExclusiveScissors)} */
     public static void vkCmdSetExclusiveScissorNV(VkCommandBuffer commandBuffer, @NativeType("uint32_t") int firstExclusiveScissor, @NativeType("VkRect2D const *") VkRect2D.Buffer pExclusiveScissors) {
         nvkCmdSetExclusiveScissorNV(commandBuffer, firstExclusiveScissor, pExclusiveScissors.remaining(), pExclusiveScissors.address());
-    }
-
-    /** {@code void vkCmdSetExclusiveScissorEnableNV(VkCommandBuffer commandBuffer, uint32_t firstExclusiveScissor, uint32_t exclusiveScissorCount, VkBool32 const * pExclusiveScissorEnables)} */
-    public static void vkCmdSetExclusiveScissorEnableNV(VkCommandBuffer commandBuffer, @NativeType("uint32_t") int firstExclusiveScissor, @NativeType("VkBool32 const *") int[] pExclusiveScissorEnables) {
-        long __functionAddress = commandBuffer.getCapabilities().vkCmdSetExclusiveScissorEnableNV;
-        if (CHECKS) {
-            check(__functionAddress);
-        }
-        callPPV(commandBuffer.address(), firstExclusiveScissor, pExclusiveScissorEnables.length, pExclusiveScissorEnables, __functionAddress);
     }
 
 }

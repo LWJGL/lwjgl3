@@ -8,41 +8,31 @@ package org.lwjgl.nuklear;
 import org.jspecify.annotations.*;
 
 import org.lwjgl.system.*;
+import org.lwjgl.system.ffm.*;
 
 import static org.lwjgl.system.MemoryUtil.*;
+import static org.lwjgl.system.ffm.FFM.*;
 
 /** Callback function: {@link #invoke nk_value_getter} */
-public abstract class NkValueGetter extends Callback implements NkValueGetterI {
+@FunctionalInterface
+@NativeType("nk_value_getter")
+public interface NkValueGetter extends Callback {
 
-    /**
-     * Creates a {@code NkValueGetter} instance from the specified function pointer.
-     *
-     * @return the new {@code NkValueGetter}
-     */
-    public static NkValueGetter create(long functionPointer) { return create(Callback.get(functionPointer), functionPointer); }
+    UpcallBinder<NkValueGetter> $ = ffmUpcall(NkValueGetter.class, Nuklear.LazyInit.BINDER_CONFIG);
+
+    @Override
+    default UpcallBinder<NkValueGetter> binder() { return $; }
+
+    /** Creates a {@code NkValueGetter} instance from the specified function pointer. */
+    static NkValueGetter create(long functionPointer) { return $.container(Upcalls.get(functionPointer), functionPointer); }
 
     /** Like {@link #create(long) create}, but returns {@code null} if {@code functionPointer} is {@code NULL}. */
-    public static @Nullable NkValueGetter createSafe(long functionPointer) { return functionPointer == NULL ? null : create(functionPointer); }
+    static @Nullable NkValueGetter createSafe(long functionPointer) { return functionPointer == NULL ? null : create(functionPointer); }
 
-    /** Creates a {@code NkValueGetter} instance that delegates to the specified {@code NkValueGetterI} instance. */
-    public static NkValueGetter create(NkValueGetterI instance) { return create(instance, instance.address()); }
+    /** Creates a {@code NkValueGetter} instance that delegates to the specified callback. */
+    static NkValueGetter create(NkValueGetter instance) { return $.container(instance, instance.address()); }
 
-    private static NkValueGetter create(NkValueGetterI instance, long functionPointer) {
-        return instance instanceof NkValueGetter
-            ? (NkValueGetter)instance
-            : new NkValueGetter(functionPointer) {
-                @Override public float invoke(long userdata, int index) {
-                    return instance.invoke(userdata, index);
-                }
-            };
-    }
-
-    protected NkValueGetter() {
-        super(DESCRIPTOR);
-    }
-
-    NkValueGetter(long functionPointer) {
-        super(functionPointer);
-    }
+    /** {@code float (* nk_value_getter) (void * userdata, int index)} */
+    float invoke(@FFMPointer @NativeType("void *") long userdata, int index);
 
 }

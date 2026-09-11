@@ -13,7 +13,6 @@ import org.lwjgl.*;
 import org.lwjgl.system.*;
 
 import static org.lwjgl.system.MemoryUtil.*;
-import static org.lwjgl.system.MemoryStack.*;
 
 /**
  * <pre>{@code
@@ -39,7 +38,7 @@ public class OpenHow extends Struct<OpenHow> implements NativeResource {
         RESOLVE;
 
     static {
-        Layout layout = __struct(
+        var layout = __struct(
             __member(8),
             __member(8),
             __member(8)
@@ -69,21 +68,19 @@ public class OpenHow extends Struct<OpenHow> implements NativeResource {
      * <p>The created instance holds a strong reference to the container object.</p>
      */
     public OpenHow(ByteBuffer container) {
-        super(memAddress(container), __checkContainer(container, SIZEOF));
+        __checkContainer(container, SIZEOF);
+        super(memAddress(container), container);
     }
 
     @Override
     public int sizeof() { return SIZEOF; }
 
     /** @return the value of the {@code flags} field. */
-    @NativeType("__u64")
-    public long flags() { return nflags(address()); }
+    public @NativeType("__u64") long flags() { return nflags(address()); }
     /** @return the value of the {@code mode} field. */
-    @NativeType("__u64")
-    public long mode() { return nmode(address()); }
+    public @NativeType("__u64") long mode() { return nmode(address()); }
     /** @return the value of the {@code resolve} field. */
-    @NativeType("__u64")
-    public long resolve() { return nresolve(address()); }
+    public @NativeType("__u64") long resolve() { return nresolve(address()); }
 
     /** Sets the specified value to the {@code flags} field. */
     public OpenHow flags(@NativeType("__u64") long value) { nflags(address(), value); return this; }
@@ -101,7 +98,6 @@ public class OpenHow extends Struct<OpenHow> implements NativeResource {
         flags(flags);
         mode(mode);
         resolve(resolve);
-
         return this;
     }
 
@@ -131,7 +127,7 @@ public class OpenHow extends Struct<OpenHow> implements NativeResource {
 
     /** Returns a new {@code OpenHow} instance allocated with {@link BufferUtils}. */
     public static OpenHow create() {
-        ByteBuffer container = BufferUtils.createByteBuffer(SIZEOF);
+        var container = BufferUtils.createByteBuffer(SIZEOF);
         return new OpenHow(memAddress(container), container);
     }
 
@@ -169,7 +165,7 @@ public class OpenHow extends Struct<OpenHow> implements NativeResource {
      * @param capacity the buffer capacity
      */
     public static OpenHow.Buffer create(int capacity) {
-        ByteBuffer container = __create(capacity, SIZEOF);
+        var container = __create(capacity, SIZEOF);
         return new Buffer(memAddress(container), container, -1, 0, capacity, capacity);
     }
 
@@ -228,11 +224,11 @@ public class OpenHow extends Struct<OpenHow> implements NativeResource {
 
     // -----------------------------------
 
-    /** Unsafe version of {@link #flags}. */
+    /** Unsafe version of {@link #flags() flags}. */
     public static long nflags(long struct) { return memGetLong(struct + OpenHow.FLAGS); }
-    /** Unsafe version of {@link #mode}. */
+    /** Unsafe version of {@link #mode() mode}. */
     public static long nmode(long struct) { return memGetLong(struct + OpenHow.MODE); }
-    /** Unsafe version of {@link #resolve}. */
+    /** Unsafe version of {@link #resolve() resolve}. */
     public static long nresolve(long struct) { return memGetLong(struct + OpenHow.RESOLVE); }
 
     /** Unsafe version of {@link #flags(long) flags}. */
@@ -286,14 +282,11 @@ public class OpenHow extends Struct<OpenHow> implements NativeResource {
         }
 
         /** @return the value of the {@code flags} field. */
-        @NativeType("__u64")
-        public long flags() { return OpenHow.nflags(address()); }
+        public @NativeType("__u64") long flags() { return OpenHow.nflags(address()); }
         /** @return the value of the {@code mode} field. */
-        @NativeType("__u64")
-        public long mode() { return OpenHow.nmode(address()); }
+        public @NativeType("__u64") long mode() { return OpenHow.nmode(address()); }
         /** @return the value of the {@code resolve} field. */
-        @NativeType("__u64")
-        public long resolve() { return OpenHow.nresolve(address()); }
+        public @NativeType("__u64") long resolve() { return OpenHow.nresolve(address()); }
 
         /** Sets the specified value to the {@code flags} field. */
         public OpenHow.Buffer flags(@NativeType("__u64") long value) { OpenHow.nflags(address(), value); return this; }

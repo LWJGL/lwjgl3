@@ -5,15 +5,27 @@
  */
 package org.lwjgl.openal;
 
+import java.lang.foreign.*;
 import java.nio.*;
 
 import org.lwjgl.system.*;
+import org.lwjgl.system.ffm.*;
 
-import static org.lwjgl.system.Checks.*;
-import static org.lwjgl.system.JNI.*;
 import static org.lwjgl.system.MemoryUtil.*;
+import static org.lwjgl.system.ffm.FFM.*;
 
 public class SOFTSourceStartDelay {
+
+    public static final Binding $ = ffmGenerate(Binding.class, ALC.LIBRARY_CONFIG);
+
+    @FFMFunctionAddress
+    @FFMPrefix("al")
+    public interface Binding {
+        void SourcePlayAtTimeSOFT(MemorySegment __functionAddress, @FFMUnsigned int source, long start_time);
+        void SourcePlayAtTimeDirectSOFT(MemorySegment __functionAddress, @FFMPointer long context, @FFMUnsigned int source, long start_time);
+        void SourcePlayAtTimevSOFT(MemorySegment __functionAddress, int n, @FFMPointer long sources, long start_time);
+        void SourcePlayAtTimevDirectSOFT(MemorySegment __functionAddress, @FFMPointer long context, int n, @FFMPointer long sources, long start_time);
+    }
 
     protected SOFTSourceStartDelay() {
         throw new UnsupportedOperationException();
@@ -22,42 +34,29 @@ public class SOFTSourceStartDelay {
     // --- [ alSourcePlayAtTimeSOFT ] ---
 
     /** {@code ALvoid alSourcePlayAtTimeSOFT(ALuint source, ALint64SOFT start_time)} */
-    @NativeType("ALvoid")
-    public static void alSourcePlayAtTimeSOFT(@NativeType("ALuint") int source, @NativeType("ALint64SOFT") long start_time) {
-        long __functionAddress = AL.getICD().alSourcePlayAtTimeSOFT;
-        if (CHECKS) {
-            check(__functionAddress);
-        }
-        invokeJV(source, start_time, __functionAddress);
+    public static @NativeType("ALvoid") void alSourcePlayAtTimeSOFT(@NativeType("ALuint") int source, @NativeType("ALint64SOFT") long start_time) {
+        var __functionAddress = AL.getICD().alSourcePlayAtTimeSOFT;
+        $.SourcePlayAtTimeSOFT(__functionAddress, source, start_time);
     }
 
     // --- [ alSourcePlayAtTimeDirectSOFT ] ---
 
     /** {@code ALvoid alSourcePlayAtTimeDirectSOFT(ALCcontext * context, ALuint source, ALint64SOFT start_time)} */
-    @NativeType("ALvoid")
-    public static void alSourcePlayAtTimeDirectSOFT(@NativeType("ALCcontext *") long context, @NativeType("ALuint") int source, @NativeType("ALint64SOFT") long start_time) {
-        long __functionAddress = AL.getICD().alSourcePlayAtTimeDirectSOFT;
-        if (CHECKS) {
-            check(__functionAddress);
-            check(context);
-        }
-        invokePJV(context, source, start_time, __functionAddress);
+    public static @NativeType("ALvoid") void alSourcePlayAtTimeDirectSOFT(@NativeType("ALCcontext *") long context, @NativeType("ALuint") int source, @NativeType("ALint64SOFT") long start_time) {
+        var __functionAddress = AL.getICD().alSourcePlayAtTimeDirectSOFT;
+        $.SourcePlayAtTimeDirectSOFT(__functionAddress, context, source, start_time);
     }
 
     // --- [ alSourcePlayAtTimevSOFT ] ---
 
     /** {@code ALvoid alSourcePlayAtTimevSOFT(ALsizei n, ALuint const * sources, ALint64SOFT start_time)} */
     public static void nalSourcePlayAtTimevSOFT(int n, long sources, long start_time) {
-        long __functionAddress = AL.getICD().alSourcePlayAtTimevSOFT;
-        if (CHECKS) {
-            check(__functionAddress);
-        }
-        invokePJV(n, sources, start_time, __functionAddress);
+        var __functionAddress = AL.getICD().alSourcePlayAtTimevSOFT;
+        $.SourcePlayAtTimevSOFT(__functionAddress, n, sources, start_time);
     }
 
     /** {@code ALvoid alSourcePlayAtTimevSOFT(ALsizei n, ALuint const * sources, ALint64SOFT start_time)} */
-    @NativeType("ALvoid")
-    public static void alSourcePlayAtTimevSOFT(@NativeType("ALuint const *") IntBuffer sources, @NativeType("ALint64SOFT") long start_time) {
+    public static @NativeType("ALvoid") void alSourcePlayAtTimevSOFT(@NativeType("ALuint const *") IntBuffer sources, @NativeType("ALint64SOFT") long start_time) {
         nalSourcePlayAtTimevSOFT(sources.remaining(), memAddress(sources), start_time);
     }
 
@@ -65,39 +64,13 @@ public class SOFTSourceStartDelay {
 
     /** {@code ALvoid alSourcePlayAtTimevDirectSOFT(ALCcontext * context, ALsizei n, ALuint const * sources, ALint64SOFT start_time)} */
     public static void nalSourcePlayAtTimevDirectSOFT(long context, int n, long sources, long start_time) {
-        long __functionAddress = AL.getICD().alSourcePlayAtTimevDirectSOFT;
-        if (CHECKS) {
-            check(__functionAddress);
-            check(context);
-        }
-        invokePPJV(context, n, sources, start_time, __functionAddress);
+        var __functionAddress = AL.getICD().alSourcePlayAtTimevDirectSOFT;
+        $.SourcePlayAtTimevDirectSOFT(__functionAddress, context, n, sources, start_time);
     }
 
     /** {@code ALvoid alSourcePlayAtTimevDirectSOFT(ALCcontext * context, ALsizei n, ALuint const * sources, ALint64SOFT start_time)} */
-    @NativeType("ALvoid")
-    public static void alSourcePlayAtTimevDirectSOFT(@NativeType("ALCcontext *") long context, @NativeType("ALuint const *") IntBuffer sources, @NativeType("ALint64SOFT") long start_time) {
+    public static @NativeType("ALvoid") void alSourcePlayAtTimevDirectSOFT(@NativeType("ALCcontext *") long context, @NativeType("ALuint const *") IntBuffer sources, @NativeType("ALint64SOFT") long start_time) {
         nalSourcePlayAtTimevDirectSOFT(context, sources.remaining(), memAddress(sources), start_time);
-    }
-
-    /** {@code ALvoid alSourcePlayAtTimevSOFT(ALsizei n, ALuint const * sources, ALint64SOFT start_time)} */
-    @NativeType("ALvoid")
-    public static void alSourcePlayAtTimevSOFT(@NativeType("ALuint const *") int[] sources, @NativeType("ALint64SOFT") long start_time) {
-        long __functionAddress = AL.getICD().alSourcePlayAtTimevSOFT;
-        if (CHECKS) {
-            check(__functionAddress);
-        }
-        invokePJV(sources.length, sources, start_time, __functionAddress);
-    }
-
-    /** {@code ALvoid alSourcePlayAtTimevDirectSOFT(ALCcontext * context, ALsizei n, ALuint const * sources, ALint64SOFT start_time)} */
-    @NativeType("ALvoid")
-    public static void alSourcePlayAtTimevDirectSOFT(@NativeType("ALCcontext *") long context, @NativeType("ALuint const *") int[] sources, @NativeType("ALint64SOFT") long start_time) {
-        long __functionAddress = AL.getICD().alSourcePlayAtTimevDirectSOFT;
-        if (CHECKS) {
-            check(__functionAddress);
-            check(context);
-        }
-        invokePPJV(context, sources.length, sources, start_time, __functionAddress);
     }
 
 }

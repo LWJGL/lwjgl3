@@ -13,7 +13,6 @@ import org.lwjgl.*;
 import org.lwjgl.system.*;
 
 import static org.lwjgl.system.MemoryUtil.*;
-import static org.lwjgl.system.MemoryStack.*;
 
 /**
  * <pre>{@code
@@ -50,7 +49,7 @@ public class JAWT extends Struct<JAWT> implements NativeResource {
         SYNTHESIZEWINDOWACTIVATION;
 
     static {
-        Layout layout = __struct(
+        var layout = __struct(
             __member(4),
             __member(POINTER_SIZE),
             __member(POINTER_SIZE),
@@ -92,39 +91,31 @@ public class JAWT extends Struct<JAWT> implements NativeResource {
      * <p>The created instance holds a strong reference to the container object.</p>
      */
     public JAWT(ByteBuffer container) {
-        super(memAddress(container), __checkContainer(container, SIZEOF));
+        __checkContainer(container, SIZEOF);
+        super(memAddress(container), container);
     }
 
     @Override
     public int sizeof() { return SIZEOF; }
 
     /** @return the value of the {@code version} field. */
-    @NativeType("jint")
-    public int version() { return nversion(address()); }
+    public @NativeType("jint") int version() { return nversion(address()); }
     /** @return the value of the {@code GetDrawingSurface} field. */
-    @NativeType("void *")
-    public long GetDrawingSurface() { return nGetDrawingSurface(address()); }
+    public @NativeType("void *") long GetDrawingSurface() { return nGetDrawingSurface(address()); }
     /** @return the value of the {@code FreeDrawingSurface} field. */
-    @NativeType("void *")
-    public long FreeDrawingSurface() { return nFreeDrawingSurface(address()); }
+    public @NativeType("void *") long FreeDrawingSurface() { return nFreeDrawingSurface(address()); }
     /** @return the value of the {@code Lock} field. */
-    @NativeType("void *")
-    public long Lock() { return nLock(address()); }
+    public @NativeType("void *") long Lock() { return nLock(address()); }
     /** @return the value of the {@code Unlock} field. */
-    @NativeType("void *")
-    public long Unlock() { return nUnlock(address()); }
+    public @NativeType("void *") long Unlock() { return nUnlock(address()); }
     /** @return the value of the {@code GetComponent} field. */
-    @NativeType("void *")
-    public long GetComponent() { return nGetComponent(address()); }
+    public @NativeType("void *") long GetComponent() { return nGetComponent(address()); }
     /** @return the value of the {@code CreateEmbeddedFrame} field. */
-    @NativeType("void *")
-    public long CreateEmbeddedFrame() { return nCreateEmbeddedFrame(address()); }
+    public @NativeType("void *") long CreateEmbeddedFrame() { return nCreateEmbeddedFrame(address()); }
     /** @return the value of the {@code SetBounds} field. */
-    @NativeType("void *")
-    public long SetBounds() { return nSetBounds(address()); }
+    public @NativeType("void *") long SetBounds() { return nSetBounds(address()); }
     /** @return the value of the {@code SynthesizeWindowActivation} field. */
-    @NativeType("void *")
-    public long SynthesizeWindowActivation() { return nSynthesizeWindowActivation(address()); }
+    public @NativeType("void *") long SynthesizeWindowActivation() { return nSynthesizeWindowActivation(address()); }
 
     /** Sets the specified value to the {@code version} field. */
     public JAWT version(@NativeType("jint") int value) { nversion(address(), value); return this; }
@@ -155,7 +146,7 @@ public class JAWT extends Struct<JAWT> implements NativeResource {
 
     /** Returns a new {@code JAWT} instance allocated with {@link BufferUtils}. */
     public static JAWT create() {
-        ByteBuffer container = BufferUtils.createByteBuffer(SIZEOF);
+        var container = BufferUtils.createByteBuffer(SIZEOF);
         return new JAWT(memAddress(container), container);
     }
 
@@ -189,23 +180,23 @@ public class JAWT extends Struct<JAWT> implements NativeResource {
 
     // -----------------------------------
 
-    /** Unsafe version of {@link #version}. */
+    /** Unsafe version of {@link #version() version}. */
     public static int nversion(long struct) { return memGetInt(struct + JAWT.VERSION); }
-    /** Unsafe version of {@link #GetDrawingSurface}. */
+    /** Unsafe version of {@link #GetDrawingSurface() GetDrawingSurface}. */
     public static long nGetDrawingSurface(long struct) { return memGetAddress(struct + JAWT.GETDRAWINGSURFACE); }
-    /** Unsafe version of {@link #FreeDrawingSurface}. */
+    /** Unsafe version of {@link #FreeDrawingSurface() FreeDrawingSurface}. */
     public static long nFreeDrawingSurface(long struct) { return memGetAddress(struct + JAWT.FREEDRAWINGSURFACE); }
-    /** Unsafe version of {@link #Lock}. */
+    /** Unsafe version of {@link #Lock() Lock}. */
     public static long nLock(long struct) { return memGetAddress(struct + JAWT.LOCK); }
-    /** Unsafe version of {@link #Unlock}. */
+    /** Unsafe version of {@link #Unlock() Unlock}. */
     public static long nUnlock(long struct) { return memGetAddress(struct + JAWT.UNLOCK); }
-    /** Unsafe version of {@link #GetComponent}. */
+    /** Unsafe version of {@link #GetComponent() GetComponent}. */
     public static long nGetComponent(long struct) { return memGetAddress(struct + JAWT.GETCOMPONENT); }
-    /** Unsafe version of {@link #CreateEmbeddedFrame}. */
+    /** Unsafe version of {@link #CreateEmbeddedFrame() CreateEmbeddedFrame}. */
     public static long nCreateEmbeddedFrame(long struct) { return memGetAddress(struct + JAWT.CREATEEMBEDDEDFRAME); }
-    /** Unsafe version of {@link #SetBounds}. */
+    /** Unsafe version of {@link #SetBounds() SetBounds}. */
     public static long nSetBounds(long struct) { return memGetAddress(struct + JAWT.SETBOUNDS); }
-    /** Unsafe version of {@link #SynthesizeWindowActivation}. */
+    /** Unsafe version of {@link #SynthesizeWindowActivation() SynthesizeWindowActivation}. */
     public static long nSynthesizeWindowActivation(long struct) { return memGetAddress(struct + JAWT.SYNTHESIZEWINDOWACTIVATION); }
 
     /** Unsafe version of {@link #version(int) version}. */

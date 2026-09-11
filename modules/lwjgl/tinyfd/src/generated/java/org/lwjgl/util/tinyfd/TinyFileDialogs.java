@@ -7,23 +7,45 @@ package org.lwjgl.util.tinyfd;
 
 import org.jspecify.annotations.*;
 
+import java.lang.invoke.*;
 import java.nio.*;
 
 import org.lwjgl.*;
-
 import org.lwjgl.system.*;
+import org.lwjgl.system.ffm.*;
 
+import static org.lwjgl.system.APIUtil.*;
 import static org.lwjgl.system.Checks.*;
 import static org.lwjgl.system.MemoryStack.*;
 import static org.lwjgl.system.MemoryUtil.*;
+import static org.lwjgl.system.ffm.FFM.*;
 
 public class TinyFileDialogs {
 
-    static {
-        Library.loadSystem(System::load, System::loadLibrary, TinyFileDialogs.class, "org.lwjgl.tinyfd", Platform.mapLibraryNameBundled("lwjgl_tinyfd"));
-        if (Platform.get() == Platform.WINDOWS) {
-            tinyfd_setGlobalInt("tinyfd_winUtf8", 1);
-        }
+    private static final SharedLibrary TINYFD = Library.loadNative(TinyFileDialogs.class, "org.lwjgl.tinyfd", Configuration.TINYFD_LIBRARY_NAME.get(Platform.mapLibraryNameBundled("lwjgl_tinyfd")), true);
+
+    static final FFMConfig LIBRARY_CONFIG = apiGetFFMConfig(TINYFD, MethodHandles.lookup());
+
+    public static final Binding $ = ffmGenerate(Binding.class, LIBRARY_CONFIG);
+
+    @FFMPrefix("tinyfd_")
+    public interface Binding {
+        @FFMPointer long getGlobalChar(@FFMPointer long aCharVariableName);
+        int getGlobalInt(@FFMPointer long aIntVariableName);
+        int setGlobalInt(@FFMPointer long aIntVariableName, int aValue);
+        void beep();
+        int notifyPopup(@FFMNullable @FFMPointer long aTitle, @FFMNullable @FFMPointer long aMessage, @FFMPointer long aIconType);
+        int messageBox(@FFMNullable @FFMPointer long aTitle, @FFMNullable @FFMPointer long aMessage, @FFMPointer long aDialogType, @FFMPointer long aIconType, int aDefaultButton);
+        @FFMPointer long inputBox(@FFMNullable @FFMPointer long aTitle, @FFMNullable @FFMPointer long aMessage, @FFMNullable @FFMPointer long aDefaultInput);
+        @FFMPointer long saveFileDialog(@FFMNullable @FFMPointer long aTitle, @FFMNullable @FFMPointer long aDefaultPathAndOrFile, int aNumOfFilterPatterns, @FFMNullable @FFMPointer long aFilterPatterns, @FFMNullable @FFMPointer long aSingleFilterDescription);
+        @FFMPointer long openFileDialog(@FFMNullable @FFMPointer long aTitle, @FFMNullable @FFMPointer long aDefaultPathAndOrFile, int aNumOfFilterPatterns, @FFMNullable @FFMPointer long aFilterPatterns, @FFMNullable @FFMPointer long aSingleFilterDescription, @FFMBooleanInt boolean aAllowMultipleSelects);
+        @FFMPointer long selectFolderDialog(@FFMNullable @FFMPointer long aTitle, @FFMNullable @FFMPointer long aDefaultPath);
+        @FFMPointer long colorChooser(@FFMNullable @FFMPointer long aTitle, @FFMNullable @FFMPointer long aDefaultHexRGB, @FFMNullable @FFMPointer long aDefaultRGB, @FFMPointer long aoResultRGB);
+    }
+
+    /** Returns the tinyfd {@link SharedLibrary}. */
+    public static SharedLibrary getLibrary() {
+        return TINYFD;
     }
 
     public static final String
@@ -36,6 +58,12 @@ public class TinyFileDialogs {
         tinyfd_forceConsole       = "tinyfd_forceConsole",
         tinyfd_winUtf8            = "tinyfd_winUtf8";
 
+    static {
+        if (Platform.get() == Platform.WINDOWS) {
+            tinyfd_setGlobalInt("tinyfd_winUtf8", 1);
+        }
+    }
+
     protected TinyFileDialogs() {
         throw new UnsupportedOperationException();
     }
@@ -43,26 +71,22 @@ public class TinyFileDialogs {
     // --- [ tinyfd_getGlobalChar ] ---
 
     /** {@code char const * tinyfd_getGlobalChar(char const * aCharVariableName)} */
-    public static native long ntinyfd_getGlobalChar(long aCharVariableName);
-
-    /** {@code char const * tinyfd_getGlobalChar(char const * aCharVariableName)} */
-    @NativeType("char const *")
-    public static @Nullable String tinyfd_getGlobalChar(@NativeType("char const *") ByteBuffer aCharVariableName) {
+    public static @Nullable @NativeType("char const *") String tinyfd_getGlobalChar(@NativeType("char const *") ByteBuffer aCharVariableName) {
         if (CHECKS) {
             checkNT1(aCharVariableName);
         }
-        long __result = ntinyfd_getGlobalChar(memAddress(aCharVariableName));
+        var __result = $.getGlobalChar(memAddress(aCharVariableName));
         return memASCIISafe(__result);
     }
 
     /** {@code char const * tinyfd_getGlobalChar(char const * aCharVariableName)} */
-    @NativeType("char const *")
-    public static @Nullable String tinyfd_getGlobalChar(@NativeType("char const *") CharSequence aCharVariableName) {
-        MemoryStack stack = stackGet(); int stackPointer = stack.getPointer();
+    public static @Nullable @NativeType("char const *") String tinyfd_getGlobalChar(@NativeType("char const *") CharSequence aCharVariableName) {
+        var stack = stackGet();
+        var stackPointer = stack.getPointer();
         try {
             stack.nASCII(aCharVariableName, true);
-            long aCharVariableNameEncoded = stack.getPointerAddress();
-            long __result = ntinyfd_getGlobalChar(aCharVariableNameEncoded);
+            var aCharVariableNameEncoded = stack.getPointerAddress();
+            var __result = $.getGlobalChar(aCharVariableNameEncoded);
             return memASCIISafe(__result);
         } finally {
             stack.setPointer(stackPointer);
@@ -72,23 +96,21 @@ public class TinyFileDialogs {
     // --- [ tinyfd_getGlobalInt ] ---
 
     /** {@code int tinyfd_getGlobalInt(char const * aIntVariableName)} */
-    public static native int ntinyfd_getGlobalInt(long aIntVariableName);
-
-    /** {@code int tinyfd_getGlobalInt(char const * aIntVariableName)} */
     public static int tinyfd_getGlobalInt(@NativeType("char const *") ByteBuffer aIntVariableName) {
         if (CHECKS) {
             checkNT1(aIntVariableName);
         }
-        return ntinyfd_getGlobalInt(memAddress(aIntVariableName));
+        return $.getGlobalInt(memAddress(aIntVariableName));
     }
 
     /** {@code int tinyfd_getGlobalInt(char const * aIntVariableName)} */
     public static int tinyfd_getGlobalInt(@NativeType("char const *") CharSequence aIntVariableName) {
-        MemoryStack stack = stackGet(); int stackPointer = stack.getPointer();
+        var stack = stackGet();
+        var stackPointer = stack.getPointer();
         try {
             stack.nASCII(aIntVariableName, true);
-            long aIntVariableNameEncoded = stack.getPointerAddress();
-            return ntinyfd_getGlobalInt(aIntVariableNameEncoded);
+            var aIntVariableNameEncoded = stack.getPointerAddress();
+            return $.getGlobalInt(aIntVariableNameEncoded);
         } finally {
             stack.setPointer(stackPointer);
         }
@@ -97,23 +119,21 @@ public class TinyFileDialogs {
     // --- [ tinyfd_setGlobalInt ] ---
 
     /** {@code int tinyfd_setGlobalInt(char const * aIntVariableName, int aValue)} */
-    public static native int ntinyfd_setGlobalInt(long aIntVariableName, int aValue);
-
-    /** {@code int tinyfd_setGlobalInt(char const * aIntVariableName, int aValue)} */
     public static int tinyfd_setGlobalInt(@NativeType("char const *") ByteBuffer aIntVariableName, int aValue) {
         if (CHECKS) {
             checkNT1(aIntVariableName);
         }
-        return ntinyfd_setGlobalInt(memAddress(aIntVariableName), aValue);
+        return $.setGlobalInt(memAddress(aIntVariableName), aValue);
     }
 
     /** {@code int tinyfd_setGlobalInt(char const * aIntVariableName, int aValue)} */
     public static int tinyfd_setGlobalInt(@NativeType("char const *") CharSequence aIntVariableName, int aValue) {
-        MemoryStack stack = stackGet(); int stackPointer = stack.getPointer();
+        var stack = stackGet();
+        var stackPointer = stack.getPointer();
         try {
             stack.nASCII(aIntVariableName, true);
-            long aIntVariableNameEncoded = stack.getPointerAddress();
-            return ntinyfd_setGlobalInt(aIntVariableNameEncoded, aValue);
+            var aIntVariableNameEncoded = stack.getPointerAddress();
+            return $.setGlobalInt(aIntVariableNameEncoded, aValue);
         } finally {
             stack.setPointer(stackPointer);
         }
@@ -122,34 +142,34 @@ public class TinyFileDialogs {
     // --- [ tinyfd_beep ] ---
 
     /** {@code void tinyfd_beep(void)} */
-    public static native void tinyfd_beep();
+    public static void tinyfd_beep() {
+        $.beep();
+    }
 
     // --- [ tinyfd_notifyPopup ] ---
 
     /** {@code int tinyfd_notifyPopup(char const * aTitle, char const * aMessage, char const * aIconType)} */
-    public static native int ntinyfd_notifyPopup(long aTitle, long aMessage, long aIconType);
-
-    /** {@code int tinyfd_notifyPopup(char const * aTitle, char const * aMessage, char const * aIconType)} */
-    public static int tinyfd_notifyPopup(@NativeType("char const *") @Nullable ByteBuffer aTitle, @NativeType("char const *") @Nullable ByteBuffer aMessage, @NativeType("char const *") ByteBuffer aIconType) {
+    public static int tinyfd_notifyPopup(@Nullable @NativeType("char const *") ByteBuffer aTitle, @Nullable @NativeType("char const *") ByteBuffer aMessage, @NativeType("char const *") ByteBuffer aIconType) {
         if (CHECKS) {
             checkNT1Safe(aTitle);
             checkNT1Safe(aMessage);
             checkNT1(aIconType);
         }
-        return ntinyfd_notifyPopup(memAddressSafe(aTitle), memAddressSafe(aMessage), memAddress(aIconType));
+        return $.notifyPopup(memAddressSafe(aTitle), memAddressSafe(aMessage), memAddress(aIconType));
     }
 
     /** {@code int tinyfd_notifyPopup(char const * aTitle, char const * aMessage, char const * aIconType)} */
-    public static int tinyfd_notifyPopup(@NativeType("char const *") @Nullable CharSequence aTitle, @NativeType("char const *") @Nullable CharSequence aMessage, @NativeType("char const *") CharSequence aIconType) {
-        MemoryStack stack = stackGet(); int stackPointer = stack.getPointer();
+    public static int tinyfd_notifyPopup(@Nullable @NativeType("char const *") CharSequence aTitle, @Nullable @NativeType("char const *") CharSequence aMessage, @NativeType("char const *") CharSequence aIconType) {
+        var stack = stackGet();
+        var stackPointer = stack.getPointer();
         try {
             stack.nUTF8Safe(aTitle, true);
-            long aTitleEncoded = aTitle == null ? NULL : stack.getPointerAddress();
+            var aTitleEncoded = aTitle == null ? NULL : stack.getPointerAddress();
             stack.nUTF8Safe(aMessage, true);
-            long aMessageEncoded = aMessage == null ? NULL : stack.getPointerAddress();
+            var aMessageEncoded = aMessage == null ? NULL : stack.getPointerAddress();
             stack.nASCII(aIconType, true);
-            long aIconTypeEncoded = stack.getPointerAddress();
-            return ntinyfd_notifyPopup(aTitleEncoded, aMessageEncoded, aIconTypeEncoded);
+            var aIconTypeEncoded = stack.getPointerAddress();
+            return $.notifyPopup(aTitleEncoded, aMessageEncoded, aIconTypeEncoded);
         } finally {
             stack.setPointer(stackPointer);
         }
@@ -158,32 +178,30 @@ public class TinyFileDialogs {
     // --- [ tinyfd_messageBox ] ---
 
     /** {@code int tinyfd_messageBox(char const * aTitle, char const * aMessage, char const * aDialogType, char const * aIconType, int aDefaultButton)} */
-    public static native int ntinyfd_messageBox(long aTitle, long aMessage, long aDialogType, long aIconType, int aDefaultButton);
-
-    /** {@code int tinyfd_messageBox(char const * aTitle, char const * aMessage, char const * aDialogType, char const * aIconType, int aDefaultButton)} */
-    public static int tinyfd_messageBox(@NativeType("char const *") @Nullable ByteBuffer aTitle, @NativeType("char const *") @Nullable ByteBuffer aMessage, @NativeType("char const *") ByteBuffer aDialogType, @NativeType("char const *") ByteBuffer aIconType, int aDefaultButton) {
+    public static int tinyfd_messageBox(@Nullable @NativeType("char const *") ByteBuffer aTitle, @Nullable @NativeType("char const *") ByteBuffer aMessage, @NativeType("char const *") ByteBuffer aDialogType, @NativeType("char const *") ByteBuffer aIconType, int aDefaultButton) {
         if (CHECKS) {
             checkNT1Safe(aTitle);
             checkNT1Safe(aMessage);
             checkNT1(aDialogType);
             checkNT1(aIconType);
         }
-        return ntinyfd_messageBox(memAddressSafe(aTitle), memAddressSafe(aMessage), memAddress(aDialogType), memAddress(aIconType), aDefaultButton);
+        return $.messageBox(memAddressSafe(aTitle), memAddressSafe(aMessage), memAddress(aDialogType), memAddress(aIconType), aDefaultButton);
     }
 
     /** {@code int tinyfd_messageBox(char const * aTitle, char const * aMessage, char const * aDialogType, char const * aIconType, int aDefaultButton)} */
-    public static int tinyfd_messageBox(@NativeType("char const *") @Nullable CharSequence aTitle, @NativeType("char const *") @Nullable CharSequence aMessage, @NativeType("char const *") CharSequence aDialogType, @NativeType("char const *") CharSequence aIconType, int aDefaultButton) {
-        MemoryStack stack = stackGet(); int stackPointer = stack.getPointer();
+    public static int tinyfd_messageBox(@Nullable @NativeType("char const *") CharSequence aTitle, @Nullable @NativeType("char const *") CharSequence aMessage, @NativeType("char const *") CharSequence aDialogType, @NativeType("char const *") CharSequence aIconType, int aDefaultButton) {
+        var stack = stackGet();
+        var stackPointer = stack.getPointer();
         try {
             stack.nUTF8Safe(aTitle, true);
-            long aTitleEncoded = aTitle == null ? NULL : stack.getPointerAddress();
+            var aTitleEncoded = aTitle == null ? NULL : stack.getPointerAddress();
             stack.nUTF8Safe(aMessage, true);
-            long aMessageEncoded = aMessage == null ? NULL : stack.getPointerAddress();
+            var aMessageEncoded = aMessage == null ? NULL : stack.getPointerAddress();
             stack.nASCII(aDialogType, true);
-            long aDialogTypeEncoded = stack.getPointerAddress();
+            var aDialogTypeEncoded = stack.getPointerAddress();
             stack.nASCII(aIconType, true);
-            long aIconTypeEncoded = stack.getPointerAddress();
-            return ntinyfd_messageBox(aTitleEncoded, aMessageEncoded, aDialogTypeEncoded, aIconTypeEncoded, aDefaultButton);
+            var aIconTypeEncoded = stack.getPointerAddress();
+            return $.messageBox(aTitleEncoded, aMessageEncoded, aDialogTypeEncoded, aIconTypeEncoded, aDefaultButton);
         } finally {
             stack.setPointer(stackPointer);
         }
@@ -192,32 +210,28 @@ public class TinyFileDialogs {
     // --- [ tinyfd_inputBox ] ---
 
     /** {@code char const * tinyfd_inputBox(char const * aTitle, char const * aMessage, char const * aDefaultInput)} */
-    public static native long ntinyfd_inputBox(long aTitle, long aMessage, long aDefaultInput);
-
-    /** {@code char const * tinyfd_inputBox(char const * aTitle, char const * aMessage, char const * aDefaultInput)} */
-    @NativeType("char const *")
-    public static @Nullable String tinyfd_inputBox(@NativeType("char const *") @Nullable ByteBuffer aTitle, @NativeType("char const *") @Nullable ByteBuffer aMessage, @NativeType("char const *") @Nullable ByteBuffer aDefaultInput) {
+    public static @Nullable @NativeType("char const *") String tinyfd_inputBox(@Nullable @NativeType("char const *") ByteBuffer aTitle, @Nullable @NativeType("char const *") ByteBuffer aMessage, @Nullable @NativeType("char const *") ByteBuffer aDefaultInput) {
         if (CHECKS) {
             checkNT1Safe(aTitle);
             checkNT1Safe(aMessage);
             checkNT1Safe(aDefaultInput);
         }
-        long __result = ntinyfd_inputBox(memAddressSafe(aTitle), memAddressSafe(aMessage), memAddressSafe(aDefaultInput));
+        var __result = $.inputBox(memAddressSafe(aTitle), memAddressSafe(aMessage), memAddressSafe(aDefaultInput));
         return memUTF8Safe(__result);
     }
 
     /** {@code char const * tinyfd_inputBox(char const * aTitle, char const * aMessage, char const * aDefaultInput)} */
-    @NativeType("char const *")
-    public static @Nullable String tinyfd_inputBox(@NativeType("char const *") @Nullable CharSequence aTitle, @NativeType("char const *") @Nullable CharSequence aMessage, @NativeType("char const *") @Nullable CharSequence aDefaultInput) {
-        MemoryStack stack = stackGet(); int stackPointer = stack.getPointer();
+    public static @Nullable @NativeType("char const *") String tinyfd_inputBox(@Nullable @NativeType("char const *") CharSequence aTitle, @Nullable @NativeType("char const *") CharSequence aMessage, @Nullable @NativeType("char const *") CharSequence aDefaultInput) {
+        var stack = stackGet();
+        var stackPointer = stack.getPointer();
         try {
             stack.nUTF8Safe(aTitle, true);
-            long aTitleEncoded = aTitle == null ? NULL : stack.getPointerAddress();
+            var aTitleEncoded = aTitle == null ? NULL : stack.getPointerAddress();
             stack.nUTF8Safe(aMessage, true);
-            long aMessageEncoded = aMessage == null ? NULL : stack.getPointerAddress();
+            var aMessageEncoded = aMessage == null ? NULL : stack.getPointerAddress();
             stack.nUTF8Safe(aDefaultInput, true);
-            long aDefaultInputEncoded = aDefaultInput == null ? NULL : stack.getPointerAddress();
-            long __result = ntinyfd_inputBox(aTitleEncoded, aMessageEncoded, aDefaultInputEncoded);
+            var aDefaultInputEncoded = aDefaultInput == null ? NULL : stack.getPointerAddress();
+            var __result = $.inputBox(aTitleEncoded, aMessageEncoded, aDefaultInputEncoded);
             return memUTF8Safe(__result);
         } finally {
             stack.setPointer(stackPointer);
@@ -227,32 +241,28 @@ public class TinyFileDialogs {
     // --- [ tinyfd_saveFileDialog ] ---
 
     /** {@code char const * tinyfd_saveFileDialog(char const * aTitle, char const * aDefaultPathAndOrFile, int aNumOfFilterPatterns, char const * const * aFilterPatterns, char const * aSingleFilterDescription)} */
-    public static native long ntinyfd_saveFileDialog(long aTitle, long aDefaultPathAndOrFile, int aNumOfFilterPatterns, long aFilterPatterns, long aSingleFilterDescription);
-
-    /** {@code char const * tinyfd_saveFileDialog(char const * aTitle, char const * aDefaultPathAndOrFile, int aNumOfFilterPatterns, char const * const * aFilterPatterns, char const * aSingleFilterDescription)} */
-    @NativeType("char const *")
-    public static @Nullable String tinyfd_saveFileDialog(@NativeType("char const *") @Nullable ByteBuffer aTitle, @NativeType("char const *") @Nullable ByteBuffer aDefaultPathAndOrFile, @NativeType("char const * const *") @Nullable PointerBuffer aFilterPatterns, @NativeType("char const *") @Nullable ByteBuffer aSingleFilterDescription) {
+    public static @Nullable @NativeType("char const *") String tinyfd_saveFileDialog(@Nullable @NativeType("char const *") ByteBuffer aTitle, @Nullable @NativeType("char const *") ByteBuffer aDefaultPathAndOrFile, @Nullable @NativeType("char const * const *") PointerBuffer aFilterPatterns, @Nullable @NativeType("char const *") ByteBuffer aSingleFilterDescription) {
         if (CHECKS) {
             checkNT1Safe(aTitle);
             checkNT1Safe(aDefaultPathAndOrFile);
             checkNT1Safe(aSingleFilterDescription);
         }
-        long __result = ntinyfd_saveFileDialog(memAddressSafe(aTitle), memAddressSafe(aDefaultPathAndOrFile), remainingSafe(aFilterPatterns), memAddressSafe(aFilterPatterns), memAddressSafe(aSingleFilterDescription));
+        var __result = $.saveFileDialog(memAddressSafe(aTitle), memAddressSafe(aDefaultPathAndOrFile), remainingSafe(aFilterPatterns), memAddressSafe(aFilterPatterns), memAddressSafe(aSingleFilterDescription));
         return memUTF8Safe(__result);
     }
 
     /** {@code char const * tinyfd_saveFileDialog(char const * aTitle, char const * aDefaultPathAndOrFile, int aNumOfFilterPatterns, char const * const * aFilterPatterns, char const * aSingleFilterDescription)} */
-    @NativeType("char const *")
-    public static @Nullable String tinyfd_saveFileDialog(@NativeType("char const *") @Nullable CharSequence aTitle, @NativeType("char const *") @Nullable CharSequence aDefaultPathAndOrFile, @NativeType("char const * const *") @Nullable PointerBuffer aFilterPatterns, @NativeType("char const *") @Nullable CharSequence aSingleFilterDescription) {
-        MemoryStack stack = stackGet(); int stackPointer = stack.getPointer();
+    public static @Nullable @NativeType("char const *") String tinyfd_saveFileDialog(@Nullable @NativeType("char const *") CharSequence aTitle, @Nullable @NativeType("char const *") CharSequence aDefaultPathAndOrFile, @Nullable @NativeType("char const * const *") PointerBuffer aFilterPatterns, @Nullable @NativeType("char const *") CharSequence aSingleFilterDescription) {
+        var stack = stackGet();
+        var stackPointer = stack.getPointer();
         try {
             stack.nUTF8Safe(aTitle, true);
-            long aTitleEncoded = aTitle == null ? NULL : stack.getPointerAddress();
+            var aTitleEncoded = aTitle == null ? NULL : stack.getPointerAddress();
             stack.nUTF8Safe(aDefaultPathAndOrFile, true);
-            long aDefaultPathAndOrFileEncoded = aDefaultPathAndOrFile == null ? NULL : stack.getPointerAddress();
+            var aDefaultPathAndOrFileEncoded = aDefaultPathAndOrFile == null ? NULL : stack.getPointerAddress();
             stack.nUTF8Safe(aSingleFilterDescription, true);
-            long aSingleFilterDescriptionEncoded = aSingleFilterDescription == null ? NULL : stack.getPointerAddress();
-            long __result = ntinyfd_saveFileDialog(aTitleEncoded, aDefaultPathAndOrFileEncoded, remainingSafe(aFilterPatterns), memAddressSafe(aFilterPatterns), aSingleFilterDescriptionEncoded);
+            var aSingleFilterDescriptionEncoded = aSingleFilterDescription == null ? NULL : stack.getPointerAddress();
+            var __result = $.saveFileDialog(aTitleEncoded, aDefaultPathAndOrFileEncoded, remainingSafe(aFilterPatterns), memAddressSafe(aFilterPatterns), aSingleFilterDescriptionEncoded);
             return memUTF8Safe(__result);
         } finally {
             stack.setPointer(stackPointer);
@@ -262,32 +272,28 @@ public class TinyFileDialogs {
     // --- [ tinyfd_openFileDialog ] ---
 
     /** {@code char const * tinyfd_openFileDialog(char const * aTitle, char const * aDefaultPathAndOrFile, int aNumOfFilterPatterns, char const * const * aFilterPatterns, char const * aSingleFilterDescription, int aAllowMultipleSelects)} */
-    public static native long ntinyfd_openFileDialog(long aTitle, long aDefaultPathAndOrFile, int aNumOfFilterPatterns, long aFilterPatterns, long aSingleFilterDescription, int aAllowMultipleSelects);
-
-    /** {@code char const * tinyfd_openFileDialog(char const * aTitle, char const * aDefaultPathAndOrFile, int aNumOfFilterPatterns, char const * const * aFilterPatterns, char const * aSingleFilterDescription, int aAllowMultipleSelects)} */
-    @NativeType("char const *")
-    public static @Nullable String tinyfd_openFileDialog(@NativeType("char const *") @Nullable ByteBuffer aTitle, @NativeType("char const *") @Nullable ByteBuffer aDefaultPathAndOrFile, @NativeType("char const * const *") @Nullable PointerBuffer aFilterPatterns, @NativeType("char const *") @Nullable ByteBuffer aSingleFilterDescription, @NativeType("int") boolean aAllowMultipleSelects) {
+    public static @Nullable @NativeType("char const *") String tinyfd_openFileDialog(@Nullable @NativeType("char const *") ByteBuffer aTitle, @Nullable @NativeType("char const *") ByteBuffer aDefaultPathAndOrFile, @Nullable @NativeType("char const * const *") PointerBuffer aFilterPatterns, @Nullable @NativeType("char const *") ByteBuffer aSingleFilterDescription, @NativeType("int") boolean aAllowMultipleSelects) {
         if (CHECKS) {
             checkNT1Safe(aTitle);
             checkNT1Safe(aDefaultPathAndOrFile);
             checkNT1Safe(aSingleFilterDescription);
         }
-        long __result = ntinyfd_openFileDialog(memAddressSafe(aTitle), memAddressSafe(aDefaultPathAndOrFile), remainingSafe(aFilterPatterns), memAddressSafe(aFilterPatterns), memAddressSafe(aSingleFilterDescription), aAllowMultipleSelects ? 1 : 0);
+        var __result = $.openFileDialog(memAddressSafe(aTitle), memAddressSafe(aDefaultPathAndOrFile), remainingSafe(aFilterPatterns), memAddressSafe(aFilterPatterns), memAddressSafe(aSingleFilterDescription), aAllowMultipleSelects);
         return memUTF8Safe(__result);
     }
 
     /** {@code char const * tinyfd_openFileDialog(char const * aTitle, char const * aDefaultPathAndOrFile, int aNumOfFilterPatterns, char const * const * aFilterPatterns, char const * aSingleFilterDescription, int aAllowMultipleSelects)} */
-    @NativeType("char const *")
-    public static @Nullable String tinyfd_openFileDialog(@NativeType("char const *") @Nullable CharSequence aTitle, @NativeType("char const *") @Nullable CharSequence aDefaultPathAndOrFile, @NativeType("char const * const *") @Nullable PointerBuffer aFilterPatterns, @NativeType("char const *") @Nullable CharSequence aSingleFilterDescription, @NativeType("int") boolean aAllowMultipleSelects) {
-        MemoryStack stack = stackGet(); int stackPointer = stack.getPointer();
+    public static @Nullable @NativeType("char const *") String tinyfd_openFileDialog(@Nullable @NativeType("char const *") CharSequence aTitle, @Nullable @NativeType("char const *") CharSequence aDefaultPathAndOrFile, @Nullable @NativeType("char const * const *") PointerBuffer aFilterPatterns, @Nullable @NativeType("char const *") CharSequence aSingleFilterDescription, @NativeType("int") boolean aAllowMultipleSelects) {
+        var stack = stackGet();
+        var stackPointer = stack.getPointer();
         try {
             stack.nUTF8Safe(aTitle, true);
-            long aTitleEncoded = aTitle == null ? NULL : stack.getPointerAddress();
+            var aTitleEncoded = aTitle == null ? NULL : stack.getPointerAddress();
             stack.nUTF8Safe(aDefaultPathAndOrFile, true);
-            long aDefaultPathAndOrFileEncoded = aDefaultPathAndOrFile == null ? NULL : stack.getPointerAddress();
+            var aDefaultPathAndOrFileEncoded = aDefaultPathAndOrFile == null ? NULL : stack.getPointerAddress();
             stack.nUTF8Safe(aSingleFilterDescription, true);
-            long aSingleFilterDescriptionEncoded = aSingleFilterDescription == null ? NULL : stack.getPointerAddress();
-            long __result = ntinyfd_openFileDialog(aTitleEncoded, aDefaultPathAndOrFileEncoded, remainingSafe(aFilterPatterns), memAddressSafe(aFilterPatterns), aSingleFilterDescriptionEncoded, aAllowMultipleSelects ? 1 : 0);
+            var aSingleFilterDescriptionEncoded = aSingleFilterDescription == null ? NULL : stack.getPointerAddress();
+            var __result = $.openFileDialog(aTitleEncoded, aDefaultPathAndOrFileEncoded, remainingSafe(aFilterPatterns), memAddressSafe(aFilterPatterns), aSingleFilterDescriptionEncoded, aAllowMultipleSelects);
             return memUTF8Safe(__result);
         } finally {
             stack.setPointer(stackPointer);
@@ -297,29 +303,25 @@ public class TinyFileDialogs {
     // --- [ tinyfd_selectFolderDialog ] ---
 
     /** {@code char const * tinyfd_selectFolderDialog(char const * aTitle, char const * aDefaultPath)} */
-    public static native long ntinyfd_selectFolderDialog(long aTitle, long aDefaultPath);
-
-    /** {@code char const * tinyfd_selectFolderDialog(char const * aTitle, char const * aDefaultPath)} */
-    @NativeType("char const *")
-    public static @Nullable String tinyfd_selectFolderDialog(@NativeType("char const *") @Nullable ByteBuffer aTitle, @NativeType("char const *") @Nullable ByteBuffer aDefaultPath) {
+    public static @Nullable @NativeType("char const *") String tinyfd_selectFolderDialog(@Nullable @NativeType("char const *") ByteBuffer aTitle, @Nullable @NativeType("char const *") ByteBuffer aDefaultPath) {
         if (CHECKS) {
             checkNT1Safe(aTitle);
             checkNT1Safe(aDefaultPath);
         }
-        long __result = ntinyfd_selectFolderDialog(memAddressSafe(aTitle), memAddressSafe(aDefaultPath));
+        var __result = $.selectFolderDialog(memAddressSafe(aTitle), memAddressSafe(aDefaultPath));
         return memUTF8Safe(__result);
     }
 
     /** {@code char const * tinyfd_selectFolderDialog(char const * aTitle, char const * aDefaultPath)} */
-    @NativeType("char const *")
-    public static @Nullable String tinyfd_selectFolderDialog(@NativeType("char const *") @Nullable CharSequence aTitle, @NativeType("char const *") @Nullable CharSequence aDefaultPath) {
-        MemoryStack stack = stackGet(); int stackPointer = stack.getPointer();
+    public static @Nullable @NativeType("char const *") String tinyfd_selectFolderDialog(@Nullable @NativeType("char const *") CharSequence aTitle, @Nullable @NativeType("char const *") CharSequence aDefaultPath) {
+        var stack = stackGet();
+        var stackPointer = stack.getPointer();
         try {
             stack.nUTF8Safe(aTitle, true);
-            long aTitleEncoded = aTitle == null ? NULL : stack.getPointerAddress();
+            var aTitleEncoded = aTitle == null ? NULL : stack.getPointerAddress();
             stack.nUTF8Safe(aDefaultPath, true);
-            long aDefaultPathEncoded = aDefaultPath == null ? NULL : stack.getPointerAddress();
-            long __result = ntinyfd_selectFolderDialog(aTitleEncoded, aDefaultPathEncoded);
+            var aDefaultPathEncoded = aDefaultPath == null ? NULL : stack.getPointerAddress();
+            var __result = $.selectFolderDialog(aTitleEncoded, aDefaultPathEncoded);
             return memUTF8Safe(__result);
         } finally {
             stack.setPointer(stackPointer);
@@ -329,35 +331,31 @@ public class TinyFileDialogs {
     // --- [ tinyfd_colorChooser ] ---
 
     /** {@code char const * tinyfd_colorChooser(char const * aTitle, char const * aDefaultHexRGB, unsigned char * aDefaultRGB, unsigned char * aoResultRGB)} */
-    public static native long ntinyfd_colorChooser(long aTitle, long aDefaultHexRGB, long aDefaultRGB, long aoResultRGB);
-
-    /** {@code char const * tinyfd_colorChooser(char const * aTitle, char const * aDefaultHexRGB, unsigned char * aDefaultRGB, unsigned char * aoResultRGB)} */
-    @NativeType("char const *")
-    public static @Nullable String tinyfd_colorChooser(@NativeType("char const *") @Nullable ByteBuffer aTitle, @NativeType("char const *") @Nullable ByteBuffer aDefaultHexRGB, @NativeType("unsigned char *") @Nullable ByteBuffer aDefaultRGB, @NativeType("unsigned char *") ByteBuffer aoResultRGB) {
+    public static @Nullable @NativeType("char const *") String tinyfd_colorChooser(@Nullable @NativeType("char const *") ByteBuffer aTitle, @Nullable @NativeType("char const *") ByteBuffer aDefaultHexRGB, @Nullable @NativeType("unsigned char *") ByteBuffer aDefaultRGB, @NativeType("unsigned char *") ByteBuffer aoResultRGB) {
         if (CHECKS) {
             checkNT1Safe(aTitle);
             checkNT1Safe(aDefaultHexRGB);
             checkSafe(aDefaultRGB, 3);
             check(aoResultRGB, 3);
         }
-        long __result = ntinyfd_colorChooser(memAddressSafe(aTitle), memAddressSafe(aDefaultHexRGB), memAddressSafe(aDefaultRGB), memAddress(aoResultRGB));
+        var __result = $.colorChooser(memAddressSafe(aTitle), memAddressSafe(aDefaultHexRGB), memAddressSafe(aDefaultRGB), memAddress(aoResultRGB));
         return memUTF8Safe(__result);
     }
 
     /** {@code char const * tinyfd_colorChooser(char const * aTitle, char const * aDefaultHexRGB, unsigned char * aDefaultRGB, unsigned char * aoResultRGB)} */
-    @NativeType("char const *")
-    public static @Nullable String tinyfd_colorChooser(@NativeType("char const *") @Nullable CharSequence aTitle, @NativeType("char const *") @Nullable CharSequence aDefaultHexRGB, @NativeType("unsigned char *") @Nullable ByteBuffer aDefaultRGB, @NativeType("unsigned char *") ByteBuffer aoResultRGB) {
+    public static @Nullable @NativeType("char const *") String tinyfd_colorChooser(@Nullable @NativeType("char const *") CharSequence aTitle, @Nullable @NativeType("char const *") CharSequence aDefaultHexRGB, @Nullable @NativeType("unsigned char *") ByteBuffer aDefaultRGB, @NativeType("unsigned char *") ByteBuffer aoResultRGB) {
         if (CHECKS) {
             checkSafe(aDefaultRGB, 3);
             check(aoResultRGB, 3);
         }
-        MemoryStack stack = stackGet(); int stackPointer = stack.getPointer();
+        var stack = stackGet();
+        var stackPointer = stack.getPointer();
         try {
             stack.nUTF8Safe(aTitle, true);
-            long aTitleEncoded = aTitle == null ? NULL : stack.getPointerAddress();
+            var aTitleEncoded = aTitle == null ? NULL : stack.getPointerAddress();
             stack.nASCIISafe(aDefaultHexRGB, true);
-            long aDefaultHexRGBEncoded = aDefaultHexRGB == null ? NULL : stack.getPointerAddress();
-            long __result = ntinyfd_colorChooser(aTitleEncoded, aDefaultHexRGBEncoded, memAddressSafe(aDefaultRGB), memAddress(aoResultRGB));
+            var aDefaultHexRGBEncoded = aDefaultHexRGB == null ? NULL : stack.getPointerAddress();
+            var __result = $.colorChooser(aTitleEncoded, aDefaultHexRGBEncoded, memAddressSafe(aDefaultRGB), memAddress(aoResultRGB));
             return memUTF8Safe(__result);
         } finally {
             stack.setPointer(stackPointer);

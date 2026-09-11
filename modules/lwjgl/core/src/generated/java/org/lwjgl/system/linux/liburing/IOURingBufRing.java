@@ -14,7 +14,6 @@ import org.lwjgl.system.*;
 
 import static org.lwjgl.system.Checks.*;
 import static org.lwjgl.system.MemoryUtil.*;
-import static org.lwjgl.system.MemoryStack.*;
 
 /**
  * <pre><code>
@@ -48,7 +47,7 @@ public class IOURingBufRing extends Struct<IOURingBufRing> implements NativeReso
         BUFS;
 
     static {
-        Layout layout = __struct(
+        var layout = __struct(
             __union(
                 __struct(
                     __member(8),
@@ -86,30 +85,25 @@ public class IOURingBufRing extends Struct<IOURingBufRing> implements NativeReso
      * <p>The created instance holds a strong reference to the container object.</p>
      */
     public IOURingBufRing(ByteBuffer container) {
-        super(memAddress(container), __checkContainer(container, SIZEOF));
+        __checkContainer(container, SIZEOF);
+        super(memAddress(container), container);
     }
 
     @Override
     public int sizeof() { return SIZEOF; }
 
     /** @return the value of the {@code resv1} field. */
-    @NativeType("__u64")
-    public long resv1() { return nresv1(address()); }
+    public @NativeType("__u64") long resv1() { return nresv1(address()); }
     /** @return the value of the {@code resv2} field. */
-    @NativeType("__u32")
-    public int resv2() { return nresv2(address()); }
+    public @NativeType("__u32") int resv2() { return nresv2(address()); }
     /** @return the value of the {@code resv3} field. */
-    @NativeType("__u16")
-    public short resv3() { return nresv3(address()); }
+    public @NativeType("__u16") short resv3() { return nresv3(address()); }
     /** @return the value of the {@code tail} field. */
-    @NativeType("__u16")
-    public short tail() { return ntail(address()); }
+    public @NativeType("__u16") short tail() { return ntail(address()); }
     /** @return a {@link IOURingBuf}.Buffer view of the {@code bufs} field. */
-    @NativeType("struct io_uring_buf[0]")
-    public IOURingBuf.Buffer bufs() { return nbufs(address()); }
+    public @NativeType("struct io_uring_buf[0]") IOURingBuf.Buffer bufs() { return nbufs(address()); }
     /** @return a {@link IOURingBuf} view of the struct at the specified index of the {@code bufs} field. */
-    @NativeType("struct io_uring_buf")
-    public IOURingBuf bufs(int index) { return nbufs(address(), index); }
+    public @NativeType("struct io_uring_buf") IOURingBuf bufs(int index) { return nbufs(address(), index); }
 
     /** Sets the specified value to the {@code resv1} field. */
     public IOURingBufRing resv1(@NativeType("__u64") long value) { nresv1(address(), value); return this; }
@@ -154,7 +148,7 @@ public class IOURingBufRing extends Struct<IOURingBufRing> implements NativeReso
 
     /** Returns a new {@code IOURingBufRing} instance allocated with {@link BufferUtils}. */
     public static IOURingBufRing create() {
-        ByteBuffer container = BufferUtils.createByteBuffer(SIZEOF);
+        var container = BufferUtils.createByteBuffer(SIZEOF);
         return new IOURingBufRing(memAddress(container), container);
     }
 
@@ -192,7 +186,7 @@ public class IOURingBufRing extends Struct<IOURingBufRing> implements NativeReso
      * @param capacity the buffer capacity
      */
     public static IOURingBufRing.Buffer create(int capacity) {
-        ByteBuffer container = __create(capacity, SIZEOF);
+        var container = __create(capacity, SIZEOF);
         return new Buffer(memAddress(container), container, -1, 0, capacity, capacity);
     }
 
@@ -251,20 +245,18 @@ public class IOURingBufRing extends Struct<IOURingBufRing> implements NativeReso
 
     // -----------------------------------
 
-    /** Unsafe version of {@link #resv1}. */
+    /** Unsafe version of {@link #resv1() resv1}. */
     public static long nresv1(long struct) { return memGetLong(struct + IOURingBufRing.RESV1); }
-    /** Unsafe version of {@link #resv2}. */
+    /** Unsafe version of {@link #resv2() resv2}. */
     public static int nresv2(long struct) { return memGetInt(struct + IOURingBufRing.RESV2); }
-    /** Unsafe version of {@link #resv3}. */
+    /** Unsafe version of {@link #resv3() resv3}. */
     public static short nresv3(long struct) { return memGetShort(struct + IOURingBufRing.RESV3); }
-    /** Unsafe version of {@link #tail}. */
+    /** Unsafe version of {@link #tail() tail}. */
     public static short ntail(long struct) { return memGetShort(struct + IOURingBufRing.TAIL); }
-    /** Unsafe version of {@link #bufs}. */
+    /** Unsafe version of {@link #bufs() bufs}. */
     public static IOURingBuf.Buffer nbufs(long struct) { return IOURingBuf.create(struct + IOURingBufRing.BUFS, 0); }
     /** Unsafe version of {@link #bufs(int) bufs}. */
-    public static IOURingBuf nbufs(long struct, int index) {
-        return IOURingBuf.create(struct + IOURingBufRing.BUFS + check(index, 0) * IOURingBuf.SIZEOF);
-    }
+    public static IOURingBuf nbufs(long struct, int index) { return IOURingBuf.create(struct + IOURingBufRing.BUFS + check(index, 0) * IOURingBuf.SIZEOF); }
 
     /** Unsafe version of {@link #resv1(long) resv1}. */
     public static void nresv1(long struct, long value) { memPutLong(struct + IOURingBufRing.RESV1, value); }
@@ -276,13 +268,13 @@ public class IOURingBufRing extends Struct<IOURingBufRing> implements NativeReso
     public static void ntail(long struct, short value) { memPutShort(struct + IOURingBufRing.TAIL, value); }
     /** Unsafe version of {@link #bufs(IOURingBuf.Buffer) bufs}. */
     public static void nbufs(long struct, IOURingBuf.Buffer value) {
-        if (CHECKS) { checkGT(value, 0); }
+        if (CHECKS) {
+            checkGT(value, 0);
+        }
         memCopy(value.address(), struct + IOURingBufRing.BUFS, value.remaining() * IOURingBuf.SIZEOF);
     }
     /** Unsafe version of {@link #bufs(int, IOURingBuf) bufs}. */
-    public static void nbufs(long struct, int index, IOURingBuf value) {
-        memCopy(value.address(), struct + IOURingBufRing.BUFS + check(index, 0) * IOURingBuf.SIZEOF, IOURingBuf.SIZEOF);
-    }
+    public static void nbufs(long struct, int index, IOURingBuf value) { memCopy(value.address(), struct + IOURingBufRing.BUFS + check(index, 0) * IOURingBuf.SIZEOF, IOURingBuf.SIZEOF); }
 
     // -----------------------------------
 
@@ -328,23 +320,17 @@ public class IOURingBufRing extends Struct<IOURingBufRing> implements NativeReso
         }
 
         /** @return the value of the {@code resv1} field. */
-        @NativeType("__u64")
-        public long resv1() { return IOURingBufRing.nresv1(address()); }
+        public @NativeType("__u64") long resv1() { return IOURingBufRing.nresv1(address()); }
         /** @return the value of the {@code resv2} field. */
-        @NativeType("__u32")
-        public int resv2() { return IOURingBufRing.nresv2(address()); }
+        public @NativeType("__u32") int resv2() { return IOURingBufRing.nresv2(address()); }
         /** @return the value of the {@code resv3} field. */
-        @NativeType("__u16")
-        public short resv3() { return IOURingBufRing.nresv3(address()); }
+        public @NativeType("__u16") short resv3() { return IOURingBufRing.nresv3(address()); }
         /** @return the value of the {@code tail} field. */
-        @NativeType("__u16")
-        public short tail() { return IOURingBufRing.ntail(address()); }
+        public @NativeType("__u16") short tail() { return IOURingBufRing.ntail(address()); }
         /** @return a {@link IOURingBuf}.Buffer view of the {@code bufs} field. */
-        @NativeType("struct io_uring_buf[0]")
-        public IOURingBuf.Buffer bufs() { return IOURingBufRing.nbufs(address()); }
+        public @NativeType("struct io_uring_buf[0]") IOURingBuf.Buffer bufs() { return IOURingBufRing.nbufs(address()); }
         /** @return a {@link IOURingBuf} view of the struct at the specified index of the {@code bufs} field. */
-        @NativeType("struct io_uring_buf")
-        public IOURingBuf bufs(int index) { return IOURingBufRing.nbufs(address(), index); }
+        public @NativeType("struct io_uring_buf") IOURingBuf bufs(int index) { return IOURingBufRing.nbufs(address(), index); }
 
         /** Sets the specified value to the {@code resv1} field. */
         public IOURingBufRing.Buffer resv1(@NativeType("__u64") long value) { IOURingBufRing.nresv1(address(), value); return this; }

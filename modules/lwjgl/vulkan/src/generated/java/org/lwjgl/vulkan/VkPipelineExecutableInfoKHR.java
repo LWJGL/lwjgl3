@@ -13,7 +13,6 @@ import org.lwjgl.*;
 import org.lwjgl.system.*;
 
 import static org.lwjgl.system.MemoryUtil.*;
-import static org.lwjgl.system.MemoryStack.*;
 
 /**
  * <pre>{@code
@@ -40,7 +39,7 @@ public class VkPipelineExecutableInfoKHR extends Struct<VkPipelineExecutableInfo
         EXECUTABLEINDEX;
 
     static {
-        Layout layout = __struct(
+        var layout = __struct(
             __member(4),
             __member(POINTER_SIZE),
             __member(8),
@@ -72,24 +71,21 @@ public class VkPipelineExecutableInfoKHR extends Struct<VkPipelineExecutableInfo
      * <p>The created instance holds a strong reference to the container object.</p>
      */
     public VkPipelineExecutableInfoKHR(ByteBuffer container) {
-        super(memAddress(container), __checkContainer(container, SIZEOF));
+        __checkContainer(container, SIZEOF);
+        super(memAddress(container), container);
     }
 
     @Override
     public int sizeof() { return SIZEOF; }
 
     /** @return the value of the {@code sType} field. */
-    @NativeType("VkStructureType")
-    public int sType() { return nsType(address()); }
+    public @NativeType("VkStructureType") int sType() { return nsType(address()); }
     /** @return the value of the {@code pNext} field. */
-    @NativeType("void const *")
-    public long pNext() { return npNext(address()); }
+    public @NativeType("void const *") long pNext() { return npNext(address()); }
     /** @return the value of the {@code pipeline} field. */
-    @NativeType("VkPipeline")
-    public long pipeline() { return npipeline(address()); }
+    public @NativeType("VkPipeline") long pipeline() { return npipeline(address()); }
     /** @return the value of the {@code executableIndex} field. */
-    @NativeType("uint32_t")
-    public int executableIndex() { return nexecutableIndex(address()); }
+    public @NativeType("uint32_t") int executableIndex() { return nexecutableIndex(address()); }
 
     /** Sets the specified value to the {@code sType} field. */
     public VkPipelineExecutableInfoKHR sType(@NativeType("VkStructureType") int value) { nsType(address(), value); return this; }
@@ -113,7 +109,6 @@ public class VkPipelineExecutableInfoKHR extends Struct<VkPipelineExecutableInfo
         pNext(pNext);
         pipeline(pipeline);
         executableIndex(executableIndex);
-
         return this;
     }
 
@@ -143,7 +138,7 @@ public class VkPipelineExecutableInfoKHR extends Struct<VkPipelineExecutableInfo
 
     /** Returns a new {@code VkPipelineExecutableInfoKHR} instance allocated with {@link BufferUtils}. */
     public static VkPipelineExecutableInfoKHR create() {
-        ByteBuffer container = BufferUtils.createByteBuffer(SIZEOF);
+        var container = BufferUtils.createByteBuffer(SIZEOF);
         return new VkPipelineExecutableInfoKHR(memAddress(container), container);
     }
 
@@ -181,7 +176,7 @@ public class VkPipelineExecutableInfoKHR extends Struct<VkPipelineExecutableInfo
      * @param capacity the buffer capacity
      */
     public static VkPipelineExecutableInfoKHR.Buffer create(int capacity) {
-        ByteBuffer container = __create(capacity, SIZEOF);
+        var container = __create(capacity, SIZEOF);
         return new Buffer(memAddress(container), container, -1, 0, capacity, capacity);
     }
 
@@ -240,13 +235,13 @@ public class VkPipelineExecutableInfoKHR extends Struct<VkPipelineExecutableInfo
 
     // -----------------------------------
 
-    /** Unsafe version of {@link #sType}. */
+    /** Unsafe version of {@link #sType() sType}. */
     public static int nsType(long struct) { return memGetInt(struct + VkPipelineExecutableInfoKHR.STYPE); }
-    /** Unsafe version of {@link #pNext}. */
+    /** Unsafe version of {@link #pNext() pNext}. */
     public static long npNext(long struct) { return memGetAddress(struct + VkPipelineExecutableInfoKHR.PNEXT); }
-    /** Unsafe version of {@link #pipeline}. */
+    /** Unsafe version of {@link #pipeline() pipeline}. */
     public static long npipeline(long struct) { return memGetLong(struct + VkPipelineExecutableInfoKHR.PIPELINE); }
-    /** Unsafe version of {@link #executableIndex}. */
+    /** Unsafe version of {@link #executableIndex() executableIndex}. */
     public static int nexecutableIndex(long struct) { return memGetInt(struct + VkPipelineExecutableInfoKHR.EXECUTABLEINDEX); }
 
     /** Unsafe version of {@link #sType(int) sType}. */
@@ -302,17 +297,13 @@ public class VkPipelineExecutableInfoKHR extends Struct<VkPipelineExecutableInfo
         }
 
         /** @return the value of the {@code sType} field. */
-        @NativeType("VkStructureType")
-        public int sType() { return VkPipelineExecutableInfoKHR.nsType(address()); }
+        public @NativeType("VkStructureType") int sType() { return VkPipelineExecutableInfoKHR.nsType(address()); }
         /** @return the value of the {@code pNext} field. */
-        @NativeType("void const *")
-        public long pNext() { return VkPipelineExecutableInfoKHR.npNext(address()); }
+        public @NativeType("void const *") long pNext() { return VkPipelineExecutableInfoKHR.npNext(address()); }
         /** @return the value of the {@code pipeline} field. */
-        @NativeType("VkPipeline")
-        public long pipeline() { return VkPipelineExecutableInfoKHR.npipeline(address()); }
+        public @NativeType("VkPipeline") long pipeline() { return VkPipelineExecutableInfoKHR.npipeline(address()); }
         /** @return the value of the {@code executableIndex} field. */
-        @NativeType("uint32_t")
-        public int executableIndex() { return VkPipelineExecutableInfoKHR.nexecutableIndex(address()); }
+        public @NativeType("uint32_t") int executableIndex() { return VkPipelineExecutableInfoKHR.nexecutableIndex(address()); }
 
         /** Sets the specified value to the {@code sType} field. */
         public VkPipelineExecutableInfoKHR.Buffer sType(@NativeType("VkStructureType") int value) { VkPipelineExecutableInfoKHR.nsType(address(), value); return this; }

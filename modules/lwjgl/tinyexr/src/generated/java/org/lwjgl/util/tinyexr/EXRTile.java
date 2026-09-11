@@ -14,7 +14,6 @@ import org.lwjgl.system.*;
 
 import static org.lwjgl.system.Checks.*;
 import static org.lwjgl.system.MemoryUtil.*;
-import static org.lwjgl.system.MemoryStack.*;
 
 /**
  * <pre>{@code
@@ -47,7 +46,7 @@ public class EXRTile extends Struct<EXRTile> implements NativeResource {
         IMAGES;
 
     static {
-        Layout layout = __struct(
+        var layout = __struct(
             __member(4),
             __member(4),
             __member(4),
@@ -85,7 +84,8 @@ public class EXRTile extends Struct<EXRTile> implements NativeResource {
      * <p>The created instance holds a strong reference to the container object.</p>
      */
     public EXRTile(ByteBuffer container) {
-        super(memAddress(container), __checkContainer(container, SIZEOF));
+        __checkContainer(container, SIZEOF);
+        super(memAddress(container), container);
     }
 
     @Override
@@ -104,8 +104,7 @@ public class EXRTile extends Struct<EXRTile> implements NativeResource {
     /** @return the value of the {@code height} field. */
     public int height() { return nheight(address()); }
     /** @return a {@link PointerBuffer} view of the data pointed to by the {@code images} field. */
-    @NativeType("unsigned char **")
-    public PointerBuffer images(int capacity) { return nimages(address(), capacity); }
+    public @NativeType("unsigned char **") PointerBuffer images(int capacity) { return nimages(address(), capacity); }
 
     /** Sets the specified value to the {@code offset_x} field. */
     public EXRTile offset_x(int value) { noffset_x(address(), value); return this; }
@@ -139,7 +138,6 @@ public class EXRTile extends Struct<EXRTile> implements NativeResource {
         width(width);
         height(height);
         images(images);
-
         return this;
     }
 
@@ -169,7 +167,7 @@ public class EXRTile extends Struct<EXRTile> implements NativeResource {
 
     /** Returns a new {@code EXRTile} instance allocated with {@link BufferUtils}. */
     public static EXRTile create() {
-        ByteBuffer container = BufferUtils.createByteBuffer(SIZEOF);
+        var container = BufferUtils.createByteBuffer(SIZEOF);
         return new EXRTile(memAddress(container), container);
     }
 
@@ -207,7 +205,7 @@ public class EXRTile extends Struct<EXRTile> implements NativeResource {
      * @param capacity the buffer capacity
      */
     public static EXRTile.Buffer create(int capacity) {
-        ByteBuffer container = __create(capacity, SIZEOF);
+        var container = __create(capacity, SIZEOF);
         return new Buffer(memAddress(container), container, -1, 0, capacity, capacity);
     }
 
@@ -266,17 +264,17 @@ public class EXRTile extends Struct<EXRTile> implements NativeResource {
 
     // -----------------------------------
 
-    /** Unsafe version of {@link #offset_x}. */
+    /** Unsafe version of {@link #offset_x() offset_x}. */
     public static int noffset_x(long struct) { return memGetInt(struct + EXRTile.OFFSET_X); }
-    /** Unsafe version of {@link #offset_y}. */
+    /** Unsafe version of {@link #offset_y() offset_y}. */
     public static int noffset_y(long struct) { return memGetInt(struct + EXRTile.OFFSET_Y); }
-    /** Unsafe version of {@link #level_x}. */
+    /** Unsafe version of {@link #level_x() level_x}. */
     public static int nlevel_x(long struct) { return memGetInt(struct + EXRTile.LEVEL_X); }
-    /** Unsafe version of {@link #level_y}. */
+    /** Unsafe version of {@link #level_y() level_y}. */
     public static int nlevel_y(long struct) { return memGetInt(struct + EXRTile.LEVEL_Y); }
-    /** Unsafe version of {@link #width}. */
+    /** Unsafe version of {@link #width() width}. */
     public static int nwidth(long struct) { return memGetInt(struct + EXRTile.WIDTH); }
-    /** Unsafe version of {@link #height}. */
+    /** Unsafe version of {@link #height() height}. */
     public static int nheight(long struct) { return memGetInt(struct + EXRTile.HEIGHT); }
     /** Unsafe version of {@link #images(int) images}. */
     public static PointerBuffer nimages(long struct, int capacity) { return memPointerBuffer(memGetAddress(struct + EXRTile.IMAGES), capacity); }
@@ -361,8 +359,7 @@ public class EXRTile extends Struct<EXRTile> implements NativeResource {
         /** @return the value of the {@code height} field. */
         public int height() { return EXRTile.nheight(address()); }
         /** @return a {@link PointerBuffer} view of the data pointed to by the {@code images} field. */
-        @NativeType("unsigned char **")
-        public PointerBuffer images(int capacity) { return EXRTile.nimages(address(), capacity); }
+        public @NativeType("unsigned char **") PointerBuffer images(int capacity) { return EXRTile.nimages(address(), capacity); }
 
         /** Sets the specified value to the {@code offset_x} field. */
         public EXRTile.Buffer offset_x(int value) { EXRTile.noffset_x(address(), value); return this; }

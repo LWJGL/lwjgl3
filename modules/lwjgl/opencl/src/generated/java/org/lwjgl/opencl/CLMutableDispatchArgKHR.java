@@ -13,7 +13,6 @@ import org.lwjgl.*;
 import org.lwjgl.system.*;
 
 import static org.lwjgl.system.MemoryUtil.*;
-import static org.lwjgl.system.MemoryStack.*;
 
 /**
  * <pre>{@code
@@ -39,7 +38,7 @@ public class CLMutableDispatchArgKHR extends Struct<CLMutableDispatchArgKHR> imp
         ARG_VALUE;
 
     static {
-        Layout layout = __struct(
+        var layout = __struct(
             __member(4),
             __member(POINTER_SIZE),
             __member(POINTER_SIZE)
@@ -69,21 +68,19 @@ public class CLMutableDispatchArgKHR extends Struct<CLMutableDispatchArgKHR> imp
      * <p>The created instance holds a strong reference to the container object.</p>
      */
     public CLMutableDispatchArgKHR(ByteBuffer container) {
-        super(memAddress(container), __checkContainer(container, SIZEOF));
+        __checkContainer(container, SIZEOF);
+        super(memAddress(container), container);
     }
 
     @Override
     public int sizeof() { return SIZEOF; }
 
     /** @return the value of the {@code arg_index} field. */
-    @NativeType("cl_uint")
-    public int arg_index() { return narg_index(address()); }
+    public @NativeType("cl_uint") int arg_index() { return narg_index(address()); }
     /** @return the value of the {@code arg_size} field. */
-    @NativeType("size_t")
-    public long arg_size() { return narg_size(address()); }
+    public @NativeType("size_t") long arg_size() { return narg_size(address()); }
     /** @return a {@link ByteBuffer} view of the data pointed to by the {@code arg_value} field. */
-    @NativeType("void const *")
-    public @Nullable ByteBuffer arg_value() { return narg_value(address()); }
+    public @Nullable @NativeType("void const *") ByteBuffer arg_value() { return narg_value(address()); }
 
     /** Sets the specified value to the {@code arg_index} field. */
     public CLMutableDispatchArgKHR arg_index(@NativeType("cl_uint") int value) { narg_index(address(), value); return this; }
@@ -101,7 +98,6 @@ public class CLMutableDispatchArgKHR extends Struct<CLMutableDispatchArgKHR> imp
         arg_index(arg_index);
         arg_size(arg_size);
         arg_value(arg_value);
-
         return this;
     }
 
@@ -131,7 +127,7 @@ public class CLMutableDispatchArgKHR extends Struct<CLMutableDispatchArgKHR> imp
 
     /** Returns a new {@code CLMutableDispatchArgKHR} instance allocated with {@link BufferUtils}. */
     public static CLMutableDispatchArgKHR create() {
-        ByteBuffer container = BufferUtils.createByteBuffer(SIZEOF);
+        var container = BufferUtils.createByteBuffer(SIZEOF);
         return new CLMutableDispatchArgKHR(memAddress(container), container);
     }
 
@@ -169,7 +165,7 @@ public class CLMutableDispatchArgKHR extends Struct<CLMutableDispatchArgKHR> imp
      * @param capacity the buffer capacity
      */
     public static CLMutableDispatchArgKHR.Buffer create(int capacity) {
-        ByteBuffer container = __create(capacity, SIZEOF);
+        var container = __create(capacity, SIZEOF);
         return new Buffer(memAddress(container), container, -1, 0, capacity, capacity);
     }
 
@@ -228,9 +224,9 @@ public class CLMutableDispatchArgKHR extends Struct<CLMutableDispatchArgKHR> imp
 
     // -----------------------------------
 
-    /** Unsafe version of {@link #arg_index}. */
+    /** Unsafe version of {@link #arg_index() arg_index}. */
     public static int narg_index(long struct) { return memGetInt(struct + CLMutableDispatchArgKHR.ARG_INDEX); }
-    /** Unsafe version of {@link #arg_size}. */
+    /** Unsafe version of {@link #arg_size() arg_size}. */
     public static long narg_size(long struct) { return memGetAddress(struct + CLMutableDispatchArgKHR.ARG_SIZE); }
     /** Unsafe version of {@link #arg_value() arg_value}. */
     public static @Nullable ByteBuffer narg_value(long struct) { return memByteBufferSafe(memGetAddress(struct + CLMutableDispatchArgKHR.ARG_VALUE), (int)narg_size(struct)); }
@@ -240,7 +236,10 @@ public class CLMutableDispatchArgKHR extends Struct<CLMutableDispatchArgKHR> imp
     /** Sets the specified value to the {@code arg_size} field of the specified {@code struct}. */
     public static void narg_size(long struct, long value) { memPutAddress(struct + CLMutableDispatchArgKHR.ARG_SIZE, value); }
     /** Unsafe version of {@link #arg_value(ByteBuffer) arg_value}. */
-    public static void narg_value(long struct, @Nullable ByteBuffer value) { memPutAddress(struct + CLMutableDispatchArgKHR.ARG_VALUE, memAddressSafe(value)); narg_size(struct, value == null ? 0 : value.remaining()); }
+    public static void narg_value(long struct, @Nullable ByteBuffer value) {
+        memPutAddress(struct + CLMutableDispatchArgKHR.ARG_VALUE, memAddressSafe(value));
+        narg_size(struct, value == null ? 0 : value.remaining());
+    }
 
     // -----------------------------------
 
@@ -286,14 +285,11 @@ public class CLMutableDispatchArgKHR extends Struct<CLMutableDispatchArgKHR> imp
         }
 
         /** @return the value of the {@code arg_index} field. */
-        @NativeType("cl_uint")
-        public int arg_index() { return CLMutableDispatchArgKHR.narg_index(address()); }
+        public @NativeType("cl_uint") int arg_index() { return CLMutableDispatchArgKHR.narg_index(address()); }
         /** @return the value of the {@code arg_size} field. */
-        @NativeType("size_t")
-        public long arg_size() { return CLMutableDispatchArgKHR.narg_size(address()); }
+        public @NativeType("size_t") long arg_size() { return CLMutableDispatchArgKHR.narg_size(address()); }
         /** @return a {@link ByteBuffer} view of the data pointed to by the {@code arg_value} field. */
-        @NativeType("void const *")
-        public @Nullable ByteBuffer arg_value() { return CLMutableDispatchArgKHR.narg_value(address()); }
+        public @Nullable @NativeType("void const *") ByteBuffer arg_value() { return CLMutableDispatchArgKHR.narg_value(address()); }
 
         /** Sets the specified value to the {@code arg_index} field. */
         public CLMutableDispatchArgKHR.Buffer arg_index(@NativeType("cl_uint") int value) { CLMutableDispatchArgKHR.narg_index(address(), value); return this; }

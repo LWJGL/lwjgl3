@@ -13,7 +13,6 @@ import org.lwjgl.*;
 import org.lwjgl.system.*;
 
 import static org.lwjgl.system.MemoryUtil.*;
-import static org.lwjgl.system.MemoryStack.*;
 
 /**
  * <pre><code>
@@ -48,7 +47,7 @@ public class VkClusterAccelerationStructureInputInfoNV extends Struct<VkClusterA
     static {
         VkClusterAccelerationStructureOpInputNV.createSafe(NULL);
 
-        Layout layout = __struct(
+        var layout = __struct(
             __member(4),
             __member(POINTER_SIZE),
             __member(4),
@@ -86,30 +85,25 @@ public class VkClusterAccelerationStructureInputInfoNV extends Struct<VkClusterA
      * <p>The created instance holds a strong reference to the container object.</p>
      */
     public VkClusterAccelerationStructureInputInfoNV(ByteBuffer container) {
-        super(memAddress(container), __checkContainer(container, SIZEOF));
+        __checkContainer(container, SIZEOF);
+        super(memAddress(container), container);
     }
 
     @Override
     public int sizeof() { return SIZEOF; }
 
     /** @return the value of the {@code sType} field. */
-    @NativeType("VkStructureType")
-    public int sType() { return nsType(address()); }
+    public @NativeType("VkStructureType") int sType() { return nsType(address()); }
     /** @return the value of the {@code pNext} field. */
-    @NativeType("void *")
-    public long pNext() { return npNext(address()); }
+    public @NativeType("void *") long pNext() { return npNext(address()); }
     /** @return the value of the {@code maxAccelerationStructureCount} field. */
-    @NativeType("uint32_t")
-    public int maxAccelerationStructureCount() { return nmaxAccelerationStructureCount(address()); }
+    public @NativeType("uint32_t") int maxAccelerationStructureCount() { return nmaxAccelerationStructureCount(address()); }
     /** @return the value of the {@code flags} field. */
-    @NativeType("VkBuildAccelerationStructureFlagsKHR")
-    public int flags() { return nflags(address()); }
+    public @NativeType("VkBuildAccelerationStructureFlagsKHR") int flags() { return nflags(address()); }
     /** @return the value of the {@code opType} field. */
-    @NativeType("VkClusterAccelerationStructureOpTypeNV")
-    public int opType() { return nopType(address()); }
+    public @NativeType("VkClusterAccelerationStructureOpTypeNV") int opType() { return nopType(address()); }
     /** @return the value of the {@code opMode} field. */
-    @NativeType("VkClusterAccelerationStructureOpModeNV")
-    public int opMode() { return nopMode(address()); }
+    public @NativeType("VkClusterAccelerationStructureOpModeNV") int opMode() { return nopMode(address()); }
     /** @return a {@link VkClusterAccelerationStructureOpInputNV} view of the {@code opInput} field. */
     public VkClusterAccelerationStructureOpInputNV opInput() { return nopInput(address()); }
 
@@ -149,7 +143,6 @@ public class VkClusterAccelerationStructureInputInfoNV extends Struct<VkClusterA
         opType(opType);
         opMode(opMode);
         opInput(opInput);
-
         return this;
     }
 
@@ -179,7 +172,7 @@ public class VkClusterAccelerationStructureInputInfoNV extends Struct<VkClusterA
 
     /** Returns a new {@code VkClusterAccelerationStructureInputInfoNV} instance allocated with {@link BufferUtils}. */
     public static VkClusterAccelerationStructureInputInfoNV create() {
-        ByteBuffer container = BufferUtils.createByteBuffer(SIZEOF);
+        var container = BufferUtils.createByteBuffer(SIZEOF);
         return new VkClusterAccelerationStructureInputInfoNV(memAddress(container), container);
     }
 
@@ -217,7 +210,7 @@ public class VkClusterAccelerationStructureInputInfoNV extends Struct<VkClusterA
      * @param capacity the buffer capacity
      */
     public static VkClusterAccelerationStructureInputInfoNV.Buffer create(int capacity) {
-        ByteBuffer container = __create(capacity, SIZEOF);
+        var container = __create(capacity, SIZEOF);
         return new Buffer(memAddress(container), container, -1, 0, capacity, capacity);
     }
 
@@ -276,19 +269,19 @@ public class VkClusterAccelerationStructureInputInfoNV extends Struct<VkClusterA
 
     // -----------------------------------
 
-    /** Unsafe version of {@link #sType}. */
+    /** Unsafe version of {@link #sType() sType}. */
     public static int nsType(long struct) { return memGetInt(struct + VkClusterAccelerationStructureInputInfoNV.STYPE); }
-    /** Unsafe version of {@link #pNext}. */
+    /** Unsafe version of {@link #pNext() pNext}. */
     public static long npNext(long struct) { return memGetAddress(struct + VkClusterAccelerationStructureInputInfoNV.PNEXT); }
-    /** Unsafe version of {@link #maxAccelerationStructureCount}. */
+    /** Unsafe version of {@link #maxAccelerationStructureCount() maxAccelerationStructureCount}. */
     public static int nmaxAccelerationStructureCount(long struct) { return memGetInt(struct + VkClusterAccelerationStructureInputInfoNV.MAXACCELERATIONSTRUCTURECOUNT); }
-    /** Unsafe version of {@link #flags}. */
+    /** Unsafe version of {@link #flags() flags}. */
     public static int nflags(long struct) { return memGetInt(struct + VkClusterAccelerationStructureInputInfoNV.FLAGS); }
-    /** Unsafe version of {@link #opType}. */
+    /** Unsafe version of {@link #opType() opType}. */
     public static int nopType(long struct) { return memGetInt(struct + VkClusterAccelerationStructureInputInfoNV.OPTYPE); }
-    /** Unsafe version of {@link #opMode}. */
+    /** Unsafe version of {@link #opMode() opMode}. */
     public static int nopMode(long struct) { return memGetInt(struct + VkClusterAccelerationStructureInputInfoNV.OPMODE); }
-    /** Unsafe version of {@link #opInput}. */
+    /** Unsafe version of {@link #opInput() opInput}. */
     public static VkClusterAccelerationStructureOpInputNV nopInput(long struct) { return VkClusterAccelerationStructureOpInputNV.create(struct + VkClusterAccelerationStructureInputInfoNV.OPINPUT); }
 
     /** Unsafe version of {@link #sType(int) sType}. */
@@ -350,23 +343,17 @@ public class VkClusterAccelerationStructureInputInfoNV extends Struct<VkClusterA
         }
 
         /** @return the value of the {@code sType} field. */
-        @NativeType("VkStructureType")
-        public int sType() { return VkClusterAccelerationStructureInputInfoNV.nsType(address()); }
+        public @NativeType("VkStructureType") int sType() { return VkClusterAccelerationStructureInputInfoNV.nsType(address()); }
         /** @return the value of the {@code pNext} field. */
-        @NativeType("void *")
-        public long pNext() { return VkClusterAccelerationStructureInputInfoNV.npNext(address()); }
+        public @NativeType("void *") long pNext() { return VkClusterAccelerationStructureInputInfoNV.npNext(address()); }
         /** @return the value of the {@code maxAccelerationStructureCount} field. */
-        @NativeType("uint32_t")
-        public int maxAccelerationStructureCount() { return VkClusterAccelerationStructureInputInfoNV.nmaxAccelerationStructureCount(address()); }
+        public @NativeType("uint32_t") int maxAccelerationStructureCount() { return VkClusterAccelerationStructureInputInfoNV.nmaxAccelerationStructureCount(address()); }
         /** @return the value of the {@code flags} field. */
-        @NativeType("VkBuildAccelerationStructureFlagsKHR")
-        public int flags() { return VkClusterAccelerationStructureInputInfoNV.nflags(address()); }
+        public @NativeType("VkBuildAccelerationStructureFlagsKHR") int flags() { return VkClusterAccelerationStructureInputInfoNV.nflags(address()); }
         /** @return the value of the {@code opType} field. */
-        @NativeType("VkClusterAccelerationStructureOpTypeNV")
-        public int opType() { return VkClusterAccelerationStructureInputInfoNV.nopType(address()); }
+        public @NativeType("VkClusterAccelerationStructureOpTypeNV") int opType() { return VkClusterAccelerationStructureInputInfoNV.nopType(address()); }
         /** @return the value of the {@code opMode} field. */
-        @NativeType("VkClusterAccelerationStructureOpModeNV")
-        public int opMode() { return VkClusterAccelerationStructureInputInfoNV.nopMode(address()); }
+        public @NativeType("VkClusterAccelerationStructureOpModeNV") int opMode() { return VkClusterAccelerationStructureInputInfoNV.nopMode(address()); }
         /** @return a {@link VkClusterAccelerationStructureOpInputNV} view of the {@code opInput} field. */
         public VkClusterAccelerationStructureOpInputNV opInput() { return VkClusterAccelerationStructureInputInfoNV.nopInput(address()); }
 

@@ -13,7 +13,6 @@ import org.lwjgl.*;
 import org.lwjgl.system.*;
 
 import static org.lwjgl.system.MemoryUtil.*;
-import static org.lwjgl.system.MemoryStack.*;
 
 /**
  * <pre>{@code
@@ -36,7 +35,7 @@ public class VkIndirectCommandsExecutionSetTokenEXT extends Struct<VkIndirectCom
         SHADERSTAGES;
 
     static {
-        Layout layout = __struct(
+        var layout = __struct(
             __member(4),
             __member(4)
         );
@@ -64,18 +63,17 @@ public class VkIndirectCommandsExecutionSetTokenEXT extends Struct<VkIndirectCom
      * <p>The created instance holds a strong reference to the container object.</p>
      */
     public VkIndirectCommandsExecutionSetTokenEXT(ByteBuffer container) {
-        super(memAddress(container), __checkContainer(container, SIZEOF));
+        __checkContainer(container, SIZEOF);
+        super(memAddress(container), container);
     }
 
     @Override
     public int sizeof() { return SIZEOF; }
 
     /** @return the value of the {@code type} field. */
-    @NativeType("VkIndirectExecutionSetInfoTypeEXT")
-    public int type() { return ntype(address()); }
+    public @NativeType("VkIndirectExecutionSetInfoTypeEXT") int type() { return ntype(address()); }
     /** @return the value of the {@code shaderStages} field. */
-    @NativeType("VkShaderStageFlags")
-    public int shaderStages() { return nshaderStages(address()); }
+    public @NativeType("VkShaderStageFlags") int shaderStages() { return nshaderStages(address()); }
 
     /** Sets the specified value to the {@code type} field. */
     public VkIndirectCommandsExecutionSetTokenEXT type(@NativeType("VkIndirectExecutionSetInfoTypeEXT") int value) { ntype(address(), value); return this; }
@@ -89,7 +87,6 @@ public class VkIndirectCommandsExecutionSetTokenEXT extends Struct<VkIndirectCom
     ) {
         type(type);
         shaderStages(shaderStages);
-
         return this;
     }
 
@@ -119,7 +116,7 @@ public class VkIndirectCommandsExecutionSetTokenEXT extends Struct<VkIndirectCom
 
     /** Returns a new {@code VkIndirectCommandsExecutionSetTokenEXT} instance allocated with {@link BufferUtils}. */
     public static VkIndirectCommandsExecutionSetTokenEXT create() {
-        ByteBuffer container = BufferUtils.createByteBuffer(SIZEOF);
+        var container = BufferUtils.createByteBuffer(SIZEOF);
         return new VkIndirectCommandsExecutionSetTokenEXT(memAddress(container), container);
     }
 
@@ -157,7 +154,7 @@ public class VkIndirectCommandsExecutionSetTokenEXT extends Struct<VkIndirectCom
      * @param capacity the buffer capacity
      */
     public static VkIndirectCommandsExecutionSetTokenEXT.Buffer create(int capacity) {
-        ByteBuffer container = __create(capacity, SIZEOF);
+        var container = __create(capacity, SIZEOF);
         return new Buffer(memAddress(container), container, -1, 0, capacity, capacity);
     }
 
@@ -216,9 +213,9 @@ public class VkIndirectCommandsExecutionSetTokenEXT extends Struct<VkIndirectCom
 
     // -----------------------------------
 
-    /** Unsafe version of {@link #type}. */
+    /** Unsafe version of {@link #type() type}. */
     public static int ntype(long struct) { return memGetInt(struct + VkIndirectCommandsExecutionSetTokenEXT.TYPE); }
-    /** Unsafe version of {@link #shaderStages}. */
+    /** Unsafe version of {@link #shaderStages() shaderStages}. */
     public static int nshaderStages(long struct) { return memGetInt(struct + VkIndirectCommandsExecutionSetTokenEXT.SHADERSTAGES); }
 
     /** Unsafe version of {@link #type(int) type}. */
@@ -270,11 +267,9 @@ public class VkIndirectCommandsExecutionSetTokenEXT extends Struct<VkIndirectCom
         }
 
         /** @return the value of the {@code type} field. */
-        @NativeType("VkIndirectExecutionSetInfoTypeEXT")
-        public int type() { return VkIndirectCommandsExecutionSetTokenEXT.ntype(address()); }
+        public @NativeType("VkIndirectExecutionSetInfoTypeEXT") int type() { return VkIndirectCommandsExecutionSetTokenEXT.ntype(address()); }
         /** @return the value of the {@code shaderStages} field. */
-        @NativeType("VkShaderStageFlags")
-        public int shaderStages() { return VkIndirectCommandsExecutionSetTokenEXT.nshaderStages(address()); }
+        public @NativeType("VkShaderStageFlags") int shaderStages() { return VkIndirectCommandsExecutionSetTokenEXT.nshaderStages(address()); }
 
         /** Sets the specified value to the {@code type} field. */
         public VkIndirectCommandsExecutionSetTokenEXT.Buffer type(@NativeType("VkIndirectExecutionSetInfoTypeEXT") int value) { VkIndirectCommandsExecutionSetTokenEXT.ntype(address(), value); return this; }

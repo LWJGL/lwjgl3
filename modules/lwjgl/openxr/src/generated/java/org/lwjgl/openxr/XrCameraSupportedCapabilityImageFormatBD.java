@@ -13,7 +13,6 @@ import org.lwjgl.*;
 import org.lwjgl.system.*;
 
 import static org.lwjgl.system.MemoryUtil.*;
-import static org.lwjgl.system.MemoryStack.*;
 
 /**
  * <pre>{@code
@@ -42,7 +41,7 @@ public class XrCameraSupportedCapabilityImageFormatBD extends Struct<XrCameraSup
         FORMATS;
 
     static {
-        Layout layout = __struct(
+        var layout = __struct(
             __member(4),
             __member(POINTER_SIZE),
             __member(4),
@@ -76,27 +75,23 @@ public class XrCameraSupportedCapabilityImageFormatBD extends Struct<XrCameraSup
      * <p>The created instance holds a strong reference to the container object.</p>
      */
     public XrCameraSupportedCapabilityImageFormatBD(ByteBuffer container) {
-        super(memAddress(container), __checkContainer(container, SIZEOF));
+        __checkContainer(container, SIZEOF);
+        super(memAddress(container), container);
     }
 
     @Override
     public int sizeof() { return SIZEOF; }
 
     /** @return the value of the {@code type} field. */
-    @NativeType("XrStructureType")
-    public int type() { return ntype(address()); }
+    public @NativeType("XrStructureType") int type() { return ntype(address()); }
     /** @return the value of the {@code next} field. */
-    @NativeType("void *")
-    public long next() { return nnext(address()); }
+    public @NativeType("void *") long next() { return nnext(address()); }
     /** @return the value of the {@code formatCapacityInput} field. */
-    @NativeType("uint32_t")
-    public int formatCapacityInput() { return nformatCapacityInput(address()); }
+    public @NativeType("uint32_t") int formatCapacityInput() { return nformatCapacityInput(address()); }
     /** @return the value of the {@code formatCountOutput} field. */
-    @NativeType("uint32_t")
-    public int formatCountOutput() { return nformatCountOutput(address()); }
+    public @NativeType("uint32_t") int formatCountOutput() { return nformatCountOutput(address()); }
     /** @return a {@link IntBuffer} view of the data pointed to by the {@code formats} field. */
-    @NativeType("XrCameraImageFormatBD *")
-    public @Nullable IntBuffer formats() { return nformats(address()); }
+    public @Nullable @NativeType("XrCameraImageFormatBD *") IntBuffer formats() { return nformats(address()); }
 
     /** Sets the specified value to the {@code type} field. */
     public XrCameraSupportedCapabilityImageFormatBD type(@NativeType("XrStructureType") int value) { ntype(address(), value); return this; }
@@ -112,7 +107,6 @@ public class XrCameraSupportedCapabilityImageFormatBD extends Struct<XrCameraSup
     ) {
         type(type);
         next(next);
-
         return this;
     }
 
@@ -142,7 +136,7 @@ public class XrCameraSupportedCapabilityImageFormatBD extends Struct<XrCameraSup
 
     /** Returns a new {@code XrCameraSupportedCapabilityImageFormatBD} instance allocated with {@link BufferUtils}. */
     public static XrCameraSupportedCapabilityImageFormatBD create() {
-        ByteBuffer container = BufferUtils.createByteBuffer(SIZEOF);
+        var container = BufferUtils.createByteBuffer(SIZEOF);
         return new XrCameraSupportedCapabilityImageFormatBD(memAddress(container), container);
     }
 
@@ -185,7 +179,7 @@ public class XrCameraSupportedCapabilityImageFormatBD extends Struct<XrCameraSup
      * @param capacity the buffer capacity
      */
     public static XrCameraSupportedCapabilityImageFormatBD.Buffer create(int capacity) {
-        ByteBuffer container = __create(capacity, SIZEOF);
+        var container = __create(capacity, SIZEOF);
         return new Buffer(memAddress(container), container, -1, 0, capacity, capacity);
     }
 
@@ -249,13 +243,13 @@ public class XrCameraSupportedCapabilityImageFormatBD extends Struct<XrCameraSup
 
     // -----------------------------------
 
-    /** Unsafe version of {@link #type}. */
+    /** Unsafe version of {@link #type() type}. */
     public static int ntype(long struct) { return memGetInt(struct + XrCameraSupportedCapabilityImageFormatBD.TYPE); }
-    /** Unsafe version of {@link #next}. */
+    /** Unsafe version of {@link #next() next}. */
     public static long nnext(long struct) { return memGetAddress(struct + XrCameraSupportedCapabilityImageFormatBD.NEXT); }
-    /** Unsafe version of {@link #formatCapacityInput}. */
+    /** Unsafe version of {@link #formatCapacityInput() formatCapacityInput}. */
     public static int nformatCapacityInput(long struct) { return memGetInt(struct + XrCameraSupportedCapabilityImageFormatBD.FORMATCAPACITYINPUT); }
-    /** Unsafe version of {@link #formatCountOutput}. */
+    /** Unsafe version of {@link #formatCountOutput() formatCountOutput}. */
     public static int nformatCountOutput(long struct) { return memGetInt(struct + XrCameraSupportedCapabilityImageFormatBD.FORMATCOUNTOUTPUT); }
     /** Unsafe version of {@link #formats() formats}. */
     public static @Nullable IntBuffer nformats(long struct) { return memIntBufferSafe(memGetAddress(struct + XrCameraSupportedCapabilityImageFormatBD.FORMATS), nformatCapacityInput(struct)); }
@@ -309,20 +303,15 @@ public class XrCameraSupportedCapabilityImageFormatBD extends Struct<XrCameraSup
         }
 
         /** @return the value of the {@code type} field. */
-        @NativeType("XrStructureType")
-        public int type() { return XrCameraSupportedCapabilityImageFormatBD.ntype(address()); }
+        public @NativeType("XrStructureType") int type() { return XrCameraSupportedCapabilityImageFormatBD.ntype(address()); }
         /** @return the value of the {@code next} field. */
-        @NativeType("void *")
-        public long next() { return XrCameraSupportedCapabilityImageFormatBD.nnext(address()); }
+        public @NativeType("void *") long next() { return XrCameraSupportedCapabilityImageFormatBD.nnext(address()); }
         /** @return the value of the {@code formatCapacityInput} field. */
-        @NativeType("uint32_t")
-        public int formatCapacityInput() { return XrCameraSupportedCapabilityImageFormatBD.nformatCapacityInput(address()); }
+        public @NativeType("uint32_t") int formatCapacityInput() { return XrCameraSupportedCapabilityImageFormatBD.nformatCapacityInput(address()); }
         /** @return the value of the {@code formatCountOutput} field. */
-        @NativeType("uint32_t")
-        public int formatCountOutput() { return XrCameraSupportedCapabilityImageFormatBD.nformatCountOutput(address()); }
+        public @NativeType("uint32_t") int formatCountOutput() { return XrCameraSupportedCapabilityImageFormatBD.nformatCountOutput(address()); }
         /** @return a {@link IntBuffer} view of the data pointed to by the {@code formats} field. */
-        @NativeType("XrCameraImageFormatBD *")
-        public @Nullable IntBuffer formats() { return XrCameraSupportedCapabilityImageFormatBD.nformats(address()); }
+        public @Nullable @NativeType("XrCameraImageFormatBD *") IntBuffer formats() { return XrCameraSupportedCapabilityImageFormatBD.nformats(address()); }
 
         /** Sets the specified value to the {@code type} field. */
         public XrCameraSupportedCapabilityImageFormatBD.Buffer type(@NativeType("XrStructureType") int value) { XrCameraSupportedCapabilityImageFormatBD.ntype(address(), value); return this; }

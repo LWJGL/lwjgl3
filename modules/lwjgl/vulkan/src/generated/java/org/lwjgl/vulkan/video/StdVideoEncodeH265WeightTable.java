@@ -14,8 +14,6 @@ import org.lwjgl.system.*;
 
 import static org.lwjgl.system.Checks.*;
 import static org.lwjgl.system.MemoryUtil.*;
-import static org.lwjgl.system.MemoryStack.*;
-
 import static org.lwjgl.vulkan.video.STDVulkanVideoCodecH265.*;
 
 /**
@@ -59,7 +57,7 @@ public class StdVideoEncodeH265WeightTable extends Struct<StdVideoEncodeH265Weig
     static {
         StdVideoEncodeH265WeightTableFlags.createSafe(NULL);
 
-        Layout layout = __struct(
+        var layout = __struct(
             __member(StdVideoEncodeH265WeightTableFlags.SIZEOF, StdVideoEncodeH265WeightTableFlags.ALIGNOF),
             __member(1),
             __member(1),
@@ -105,7 +103,8 @@ public class StdVideoEncodeH265WeightTable extends Struct<StdVideoEncodeH265Weig
      * <p>The created instance holds a strong reference to the container object.</p>
      */
     public StdVideoEncodeH265WeightTable(ByteBuffer container) {
-        super(memAddress(container), __checkContainer(container, SIZEOF));
+        __checkContainer(container, SIZEOF);
+        super(memAddress(container), container);
     }
 
     @Override
@@ -114,59 +113,41 @@ public class StdVideoEncodeH265WeightTable extends Struct<StdVideoEncodeH265Weig
     /** @return a {@link StdVideoEncodeH265WeightTableFlags} view of the {@code flags} field. */
     public StdVideoEncodeH265WeightTableFlags flags() { return nflags(address()); }
     /** @return the value of the {@code luma_log2_weight_denom} field. */
-    @NativeType("uint8_t")
-    public byte luma_log2_weight_denom() { return nluma_log2_weight_denom(address()); }
+    public @NativeType("uint8_t") byte luma_log2_weight_denom() { return nluma_log2_weight_denom(address()); }
     /** @return the value of the {@code delta_chroma_log2_weight_denom} field. */
-    @NativeType("int8_t")
-    public byte delta_chroma_log2_weight_denom() { return ndelta_chroma_log2_weight_denom(address()); }
+    public @NativeType("int8_t") byte delta_chroma_log2_weight_denom() { return ndelta_chroma_log2_weight_denom(address()); }
     /** @return a {@link ByteBuffer} view of the {@code delta_luma_weight_l0} field. */
-    @NativeType("int8_t[STD_VIDEO_H265_MAX_NUM_LIST_REF]")
-    public ByteBuffer delta_luma_weight_l0() { return ndelta_luma_weight_l0(address()); }
+    public @NativeType("int8_t[STD_VIDEO_H265_MAX_NUM_LIST_REF]") ByteBuffer delta_luma_weight_l0() { return ndelta_luma_weight_l0(address()); }
     /** @return the value at the specified index of the {@code delta_luma_weight_l0} field. */
-    @NativeType("int8_t")
-    public byte delta_luma_weight_l0(int index) { return ndelta_luma_weight_l0(address(), index); }
+    public @NativeType("int8_t") byte delta_luma_weight_l0(int index) { return ndelta_luma_weight_l0(address(), index); }
     /** @return a {@link ByteBuffer} view of the {@code luma_offset_l0} field. */
-    @NativeType("int8_t[STD_VIDEO_H265_MAX_NUM_LIST_REF]")
-    public ByteBuffer luma_offset_l0() { return nluma_offset_l0(address()); }
+    public @NativeType("int8_t[STD_VIDEO_H265_MAX_NUM_LIST_REF]") ByteBuffer luma_offset_l0() { return nluma_offset_l0(address()); }
     /** @return the value at the specified index of the {@code luma_offset_l0} field. */
-    @NativeType("int8_t")
-    public byte luma_offset_l0(int index) { return nluma_offset_l0(address(), index); }
+    public @NativeType("int8_t") byte luma_offset_l0(int index) { return nluma_offset_l0(address(), index); }
     /** @return a {@link ByteBuffer} view of the {@code delta_chroma_weight_l0} field. */
-    @NativeType("int8_t[STD_VIDEO_H265_MAX_CHROMA_PLANES]")
-    public ByteBuffer delta_chroma_weight_l0() { return ndelta_chroma_weight_l0(address()); }
+    public @NativeType("int8_t[STD_VIDEO_H265_MAX_CHROMA_PLANES]") ByteBuffer delta_chroma_weight_l0() { return ndelta_chroma_weight_l0(address()); }
     /** @return the value at the specified index of the {@code delta_chroma_weight_l0} field. */
-    @NativeType("int8_t")
-    public byte delta_chroma_weight_l0(int index) { return ndelta_chroma_weight_l0(address(), index); }
+    public @NativeType("int8_t") byte delta_chroma_weight_l0(int index) { return ndelta_chroma_weight_l0(address(), index); }
     /** @return a {@link ByteBuffer} view of the {@code delta_chroma_offset_l0} field. */
-    @NativeType("int8_t[STD_VIDEO_H265_MAX_CHROMA_PLANES]")
-    public ByteBuffer delta_chroma_offset_l0() { return ndelta_chroma_offset_l0(address()); }
+    public @NativeType("int8_t[STD_VIDEO_H265_MAX_CHROMA_PLANES]") ByteBuffer delta_chroma_offset_l0() { return ndelta_chroma_offset_l0(address()); }
     /** @return the value at the specified index of the {@code delta_chroma_offset_l0} field. */
-    @NativeType("int8_t")
-    public byte delta_chroma_offset_l0(int index) { return ndelta_chroma_offset_l0(address(), index); }
+    public @NativeType("int8_t") byte delta_chroma_offset_l0(int index) { return ndelta_chroma_offset_l0(address(), index); }
     /** @return a {@link ByteBuffer} view of the {@code delta_luma_weight_l1} field. */
-    @NativeType("int8_t[STD_VIDEO_H265_MAX_NUM_LIST_REF]")
-    public ByteBuffer delta_luma_weight_l1() { return ndelta_luma_weight_l1(address()); }
+    public @NativeType("int8_t[STD_VIDEO_H265_MAX_NUM_LIST_REF]") ByteBuffer delta_luma_weight_l1() { return ndelta_luma_weight_l1(address()); }
     /** @return the value at the specified index of the {@code delta_luma_weight_l1} field. */
-    @NativeType("int8_t")
-    public byte delta_luma_weight_l1(int index) { return ndelta_luma_weight_l1(address(), index); }
+    public @NativeType("int8_t") byte delta_luma_weight_l1(int index) { return ndelta_luma_weight_l1(address(), index); }
     /** @return a {@link ByteBuffer} view of the {@code luma_offset_l1} field. */
-    @NativeType("int8_t[STD_VIDEO_H265_MAX_NUM_LIST_REF]")
-    public ByteBuffer luma_offset_l1() { return nluma_offset_l1(address()); }
+    public @NativeType("int8_t[STD_VIDEO_H265_MAX_NUM_LIST_REF]") ByteBuffer luma_offset_l1() { return nluma_offset_l1(address()); }
     /** @return the value at the specified index of the {@code luma_offset_l1} field. */
-    @NativeType("int8_t")
-    public byte luma_offset_l1(int index) { return nluma_offset_l1(address(), index); }
+    public @NativeType("int8_t") byte luma_offset_l1(int index) { return nluma_offset_l1(address(), index); }
     /** @return a {@link ByteBuffer} view of the {@code delta_chroma_weight_l1} field. */
-    @NativeType("int8_t[STD_VIDEO_H265_MAX_CHROMA_PLANES]")
-    public ByteBuffer delta_chroma_weight_l1() { return ndelta_chroma_weight_l1(address()); }
+    public @NativeType("int8_t[STD_VIDEO_H265_MAX_CHROMA_PLANES]") ByteBuffer delta_chroma_weight_l1() { return ndelta_chroma_weight_l1(address()); }
     /** @return the value at the specified index of the {@code delta_chroma_weight_l1} field. */
-    @NativeType("int8_t")
-    public byte delta_chroma_weight_l1(int index) { return ndelta_chroma_weight_l1(address(), index); }
+    public @NativeType("int8_t") byte delta_chroma_weight_l1(int index) { return ndelta_chroma_weight_l1(address(), index); }
     /** @return a {@link ByteBuffer} view of the {@code delta_chroma_offset_l1} field. */
-    @NativeType("int8_t[STD_VIDEO_H265_MAX_CHROMA_PLANES]")
-    public ByteBuffer delta_chroma_offset_l1() { return ndelta_chroma_offset_l1(address()); }
+    public @NativeType("int8_t[STD_VIDEO_H265_MAX_CHROMA_PLANES]") ByteBuffer delta_chroma_offset_l1() { return ndelta_chroma_offset_l1(address()); }
     /** @return the value at the specified index of the {@code delta_chroma_offset_l1} field. */
-    @NativeType("int8_t")
-    public byte delta_chroma_offset_l1(int index) { return ndelta_chroma_offset_l1(address(), index); }
+    public @NativeType("int8_t") byte delta_chroma_offset_l1(int index) { return ndelta_chroma_offset_l1(address(), index); }
 
     /** Copies the specified {@link StdVideoEncodeH265WeightTableFlags} to the {@code flags} field. */
     public StdVideoEncodeH265WeightTable flags(StdVideoEncodeH265WeightTableFlags value) { nflags(address(), value); return this; }
@@ -234,7 +215,6 @@ public class StdVideoEncodeH265WeightTable extends Struct<StdVideoEncodeH265Weig
         luma_offset_l1(luma_offset_l1);
         delta_chroma_weight_l1(delta_chroma_weight_l1);
         delta_chroma_offset_l1(delta_chroma_offset_l1);
-
         return this;
     }
 
@@ -264,7 +244,7 @@ public class StdVideoEncodeH265WeightTable extends Struct<StdVideoEncodeH265Weig
 
     /** Returns a new {@code StdVideoEncodeH265WeightTable} instance allocated with {@link BufferUtils}. */
     public static StdVideoEncodeH265WeightTable create() {
-        ByteBuffer container = BufferUtils.createByteBuffer(SIZEOF);
+        var container = BufferUtils.createByteBuffer(SIZEOF);
         return new StdVideoEncodeH265WeightTable(memAddress(container), container);
     }
 
@@ -302,7 +282,7 @@ public class StdVideoEncodeH265WeightTable extends Struct<StdVideoEncodeH265Weig
      * @param capacity the buffer capacity
      */
     public static StdVideoEncodeH265WeightTable.Buffer create(int capacity) {
-        ByteBuffer container = __create(capacity, SIZEOF);
+        var container = __create(capacity, SIZEOF);
         return new Buffer(memAddress(container), container, -1, 0, capacity, capacity);
     }
 
@@ -361,60 +341,44 @@ public class StdVideoEncodeH265WeightTable extends Struct<StdVideoEncodeH265Weig
 
     // -----------------------------------
 
-    /** Unsafe version of {@link #flags}. */
+    /** Unsafe version of {@link #flags() flags}. */
     public static StdVideoEncodeH265WeightTableFlags nflags(long struct) { return StdVideoEncodeH265WeightTableFlags.create(struct + StdVideoEncodeH265WeightTable.FLAGS); }
-    /** Unsafe version of {@link #luma_log2_weight_denom}. */
+    /** Unsafe version of {@link #luma_log2_weight_denom() luma_log2_weight_denom}. */
     public static byte nluma_log2_weight_denom(long struct) { return memGetByte(struct + StdVideoEncodeH265WeightTable.LUMA_LOG2_WEIGHT_DENOM); }
-    /** Unsafe version of {@link #delta_chroma_log2_weight_denom}. */
+    /** Unsafe version of {@link #delta_chroma_log2_weight_denom() delta_chroma_log2_weight_denom}. */
     public static byte ndelta_chroma_log2_weight_denom(long struct) { return memGetByte(struct + StdVideoEncodeH265WeightTable.DELTA_CHROMA_LOG2_WEIGHT_DENOM); }
-    /** Unsafe version of {@link #delta_luma_weight_l0}. */
+    /** Unsafe version of {@link #delta_luma_weight_l0() delta_luma_weight_l0}. */
     public static ByteBuffer ndelta_luma_weight_l0(long struct) { return memByteBuffer(struct + StdVideoEncodeH265WeightTable.DELTA_LUMA_WEIGHT_L0, STD_VIDEO_H265_MAX_NUM_LIST_REF); }
     /** Unsafe version of {@link #delta_luma_weight_l0(int) delta_luma_weight_l0}. */
-    public static byte ndelta_luma_weight_l0(long struct, int index) {
-        return memGetByte(struct + StdVideoEncodeH265WeightTable.DELTA_LUMA_WEIGHT_L0 + check(index, STD_VIDEO_H265_MAX_NUM_LIST_REF) * 1);
-    }
-    /** Unsafe version of {@link #luma_offset_l0}. */
+    public static byte ndelta_luma_weight_l0(long struct, int index) { return memGetByte(struct + StdVideoEncodeH265WeightTable.DELTA_LUMA_WEIGHT_L0 + check(index, STD_VIDEO_H265_MAX_NUM_LIST_REF) * 1); }
+    /** Unsafe version of {@link #luma_offset_l0() luma_offset_l0}. */
     public static ByteBuffer nluma_offset_l0(long struct) { return memByteBuffer(struct + StdVideoEncodeH265WeightTable.LUMA_OFFSET_L0, STD_VIDEO_H265_MAX_NUM_LIST_REF); }
     /** Unsafe version of {@link #luma_offset_l0(int) luma_offset_l0}. */
-    public static byte nluma_offset_l0(long struct, int index) {
-        return memGetByte(struct + StdVideoEncodeH265WeightTable.LUMA_OFFSET_L0 + check(index, STD_VIDEO_H265_MAX_NUM_LIST_REF) * 1);
-    }
-    /** Unsafe version of {@link #delta_chroma_weight_l0}. */
+    public static byte nluma_offset_l0(long struct, int index) { return memGetByte(struct + StdVideoEncodeH265WeightTable.LUMA_OFFSET_L0 + check(index, STD_VIDEO_H265_MAX_NUM_LIST_REF) * 1); }
+    /** Unsafe version of {@link #delta_chroma_weight_l0() delta_chroma_weight_l0}. */
     public static ByteBuffer ndelta_chroma_weight_l0(long struct) { return memByteBuffer(struct + StdVideoEncodeH265WeightTable.DELTA_CHROMA_WEIGHT_L0, STD_VIDEO_H265_MAX_CHROMA_PLANES); }
     /** Unsafe version of {@link #delta_chroma_weight_l0(int) delta_chroma_weight_l0}. */
-    public static byte ndelta_chroma_weight_l0(long struct, int index) {
-        return memGetByte(struct + StdVideoEncodeH265WeightTable.DELTA_CHROMA_WEIGHT_L0 + check(index, STD_VIDEO_H265_MAX_CHROMA_PLANES) * 1);
-    }
-    /** Unsafe version of {@link #delta_chroma_offset_l0}. */
+    public static byte ndelta_chroma_weight_l0(long struct, int index) { return memGetByte(struct + StdVideoEncodeH265WeightTable.DELTA_CHROMA_WEIGHT_L0 + check(index, STD_VIDEO_H265_MAX_CHROMA_PLANES) * 1); }
+    /** Unsafe version of {@link #delta_chroma_offset_l0() delta_chroma_offset_l0}. */
     public static ByteBuffer ndelta_chroma_offset_l0(long struct) { return memByteBuffer(struct + StdVideoEncodeH265WeightTable.DELTA_CHROMA_OFFSET_L0, STD_VIDEO_H265_MAX_CHROMA_PLANES); }
     /** Unsafe version of {@link #delta_chroma_offset_l0(int) delta_chroma_offset_l0}. */
-    public static byte ndelta_chroma_offset_l0(long struct, int index) {
-        return memGetByte(struct + StdVideoEncodeH265WeightTable.DELTA_CHROMA_OFFSET_L0 + check(index, STD_VIDEO_H265_MAX_CHROMA_PLANES) * 1);
-    }
-    /** Unsafe version of {@link #delta_luma_weight_l1}. */
+    public static byte ndelta_chroma_offset_l0(long struct, int index) { return memGetByte(struct + StdVideoEncodeH265WeightTable.DELTA_CHROMA_OFFSET_L0 + check(index, STD_VIDEO_H265_MAX_CHROMA_PLANES) * 1); }
+    /** Unsafe version of {@link #delta_luma_weight_l1() delta_luma_weight_l1}. */
     public static ByteBuffer ndelta_luma_weight_l1(long struct) { return memByteBuffer(struct + StdVideoEncodeH265WeightTable.DELTA_LUMA_WEIGHT_L1, STD_VIDEO_H265_MAX_NUM_LIST_REF); }
     /** Unsafe version of {@link #delta_luma_weight_l1(int) delta_luma_weight_l1}. */
-    public static byte ndelta_luma_weight_l1(long struct, int index) {
-        return memGetByte(struct + StdVideoEncodeH265WeightTable.DELTA_LUMA_WEIGHT_L1 + check(index, STD_VIDEO_H265_MAX_NUM_LIST_REF) * 1);
-    }
-    /** Unsafe version of {@link #luma_offset_l1}. */
+    public static byte ndelta_luma_weight_l1(long struct, int index) { return memGetByte(struct + StdVideoEncodeH265WeightTable.DELTA_LUMA_WEIGHT_L1 + check(index, STD_VIDEO_H265_MAX_NUM_LIST_REF) * 1); }
+    /** Unsafe version of {@link #luma_offset_l1() luma_offset_l1}. */
     public static ByteBuffer nluma_offset_l1(long struct) { return memByteBuffer(struct + StdVideoEncodeH265WeightTable.LUMA_OFFSET_L1, STD_VIDEO_H265_MAX_NUM_LIST_REF); }
     /** Unsafe version of {@link #luma_offset_l1(int) luma_offset_l1}. */
-    public static byte nluma_offset_l1(long struct, int index) {
-        return memGetByte(struct + StdVideoEncodeH265WeightTable.LUMA_OFFSET_L1 + check(index, STD_VIDEO_H265_MAX_NUM_LIST_REF) * 1);
-    }
-    /** Unsafe version of {@link #delta_chroma_weight_l1}. */
+    public static byte nluma_offset_l1(long struct, int index) { return memGetByte(struct + StdVideoEncodeH265WeightTable.LUMA_OFFSET_L1 + check(index, STD_VIDEO_H265_MAX_NUM_LIST_REF) * 1); }
+    /** Unsafe version of {@link #delta_chroma_weight_l1() delta_chroma_weight_l1}. */
     public static ByteBuffer ndelta_chroma_weight_l1(long struct) { return memByteBuffer(struct + StdVideoEncodeH265WeightTable.DELTA_CHROMA_WEIGHT_L1, STD_VIDEO_H265_MAX_CHROMA_PLANES); }
     /** Unsafe version of {@link #delta_chroma_weight_l1(int) delta_chroma_weight_l1}. */
-    public static byte ndelta_chroma_weight_l1(long struct, int index) {
-        return memGetByte(struct + StdVideoEncodeH265WeightTable.DELTA_CHROMA_WEIGHT_L1 + check(index, STD_VIDEO_H265_MAX_CHROMA_PLANES) * 1);
-    }
-    /** Unsafe version of {@link #delta_chroma_offset_l1}. */
+    public static byte ndelta_chroma_weight_l1(long struct, int index) { return memGetByte(struct + StdVideoEncodeH265WeightTable.DELTA_CHROMA_WEIGHT_L1 + check(index, STD_VIDEO_H265_MAX_CHROMA_PLANES) * 1); }
+    /** Unsafe version of {@link #delta_chroma_offset_l1() delta_chroma_offset_l1}. */
     public static ByteBuffer ndelta_chroma_offset_l1(long struct) { return memByteBuffer(struct + StdVideoEncodeH265WeightTable.DELTA_CHROMA_OFFSET_L1, STD_VIDEO_H265_MAX_CHROMA_PLANES); }
     /** Unsafe version of {@link #delta_chroma_offset_l1(int) delta_chroma_offset_l1}. */
-    public static byte ndelta_chroma_offset_l1(long struct, int index) {
-        return memGetByte(struct + StdVideoEncodeH265WeightTable.DELTA_CHROMA_OFFSET_L1 + check(index, STD_VIDEO_H265_MAX_CHROMA_PLANES) * 1);
-    }
+    public static byte ndelta_chroma_offset_l1(long struct, int index) { return memGetByte(struct + StdVideoEncodeH265WeightTable.DELTA_CHROMA_OFFSET_L1 + check(index, STD_VIDEO_H265_MAX_CHROMA_PLANES) * 1); }
 
     /** Unsafe version of {@link #flags(StdVideoEncodeH265WeightTableFlags) flags}. */
     public static void nflags(long struct, StdVideoEncodeH265WeightTableFlags value) { memCopy(value.address(), struct + StdVideoEncodeH265WeightTable.FLAGS, StdVideoEncodeH265WeightTableFlags.SIZEOF); }
@@ -424,76 +388,76 @@ public class StdVideoEncodeH265WeightTable extends Struct<StdVideoEncodeH265Weig
     public static void ndelta_chroma_log2_weight_denom(long struct, byte value) { memPutByte(struct + StdVideoEncodeH265WeightTable.DELTA_CHROMA_LOG2_WEIGHT_DENOM, value); }
     /** Unsafe version of {@link #delta_luma_weight_l0(ByteBuffer) delta_luma_weight_l0}. */
     public static void ndelta_luma_weight_l0(long struct, ByteBuffer value) {
-        if (CHECKS) { checkGT(value, STD_VIDEO_H265_MAX_NUM_LIST_REF); }
+        if (CHECKS) {
+            checkGT(value, STD_VIDEO_H265_MAX_NUM_LIST_REF);
+        }
         memCopy(memAddress(value), struct + StdVideoEncodeH265WeightTable.DELTA_LUMA_WEIGHT_L0, value.remaining() * 1);
     }
     /** Unsafe version of {@link #delta_luma_weight_l0(int, byte) delta_luma_weight_l0}. */
-    public static void ndelta_luma_weight_l0(long struct, int index, byte value) {
-        memPutByte(struct + StdVideoEncodeH265WeightTable.DELTA_LUMA_WEIGHT_L0 + check(index, STD_VIDEO_H265_MAX_NUM_LIST_REF) * 1, value);
-    }
+    public static void ndelta_luma_weight_l0(long struct, int index, byte value) { memPutByte(struct + StdVideoEncodeH265WeightTable.DELTA_LUMA_WEIGHT_L0 + check(index, STD_VIDEO_H265_MAX_NUM_LIST_REF) * 1, value); }
     /** Unsafe version of {@link #luma_offset_l0(ByteBuffer) luma_offset_l0}. */
     public static void nluma_offset_l0(long struct, ByteBuffer value) {
-        if (CHECKS) { checkGT(value, STD_VIDEO_H265_MAX_NUM_LIST_REF); }
+        if (CHECKS) {
+            checkGT(value, STD_VIDEO_H265_MAX_NUM_LIST_REF);
+        }
         memCopy(memAddress(value), struct + StdVideoEncodeH265WeightTable.LUMA_OFFSET_L0, value.remaining() * 1);
     }
     /** Unsafe version of {@link #luma_offset_l0(int, byte) luma_offset_l0}. */
-    public static void nluma_offset_l0(long struct, int index, byte value) {
-        memPutByte(struct + StdVideoEncodeH265WeightTable.LUMA_OFFSET_L0 + check(index, STD_VIDEO_H265_MAX_NUM_LIST_REF) * 1, value);
-    }
+    public static void nluma_offset_l0(long struct, int index, byte value) { memPutByte(struct + StdVideoEncodeH265WeightTable.LUMA_OFFSET_L0 + check(index, STD_VIDEO_H265_MAX_NUM_LIST_REF) * 1, value); }
     /** Unsafe version of {@link #delta_chroma_weight_l0(ByteBuffer) delta_chroma_weight_l0}. */
     public static void ndelta_chroma_weight_l0(long struct, ByteBuffer value) {
-        if (CHECKS) { checkGT(value, STD_VIDEO_H265_MAX_CHROMA_PLANES); }
+        if (CHECKS) {
+            checkGT(value, STD_VIDEO_H265_MAX_CHROMA_PLANES);
+        }
         memCopy(memAddress(value), struct + StdVideoEncodeH265WeightTable.DELTA_CHROMA_WEIGHT_L0, value.remaining() * 1);
     }
     /** Unsafe version of {@link #delta_chroma_weight_l0(int, byte) delta_chroma_weight_l0}. */
-    public static void ndelta_chroma_weight_l0(long struct, int index, byte value) {
-        memPutByte(struct + StdVideoEncodeH265WeightTable.DELTA_CHROMA_WEIGHT_L0 + check(index, STD_VIDEO_H265_MAX_CHROMA_PLANES) * 1, value);
-    }
+    public static void ndelta_chroma_weight_l0(long struct, int index, byte value) { memPutByte(struct + StdVideoEncodeH265WeightTable.DELTA_CHROMA_WEIGHT_L0 + check(index, STD_VIDEO_H265_MAX_CHROMA_PLANES) * 1, value); }
     /** Unsafe version of {@link #delta_chroma_offset_l0(ByteBuffer) delta_chroma_offset_l0}. */
     public static void ndelta_chroma_offset_l0(long struct, ByteBuffer value) {
-        if (CHECKS) { checkGT(value, STD_VIDEO_H265_MAX_CHROMA_PLANES); }
+        if (CHECKS) {
+            checkGT(value, STD_VIDEO_H265_MAX_CHROMA_PLANES);
+        }
         memCopy(memAddress(value), struct + StdVideoEncodeH265WeightTable.DELTA_CHROMA_OFFSET_L0, value.remaining() * 1);
     }
     /** Unsafe version of {@link #delta_chroma_offset_l0(int, byte) delta_chroma_offset_l0}. */
-    public static void ndelta_chroma_offset_l0(long struct, int index, byte value) {
-        memPutByte(struct + StdVideoEncodeH265WeightTable.DELTA_CHROMA_OFFSET_L0 + check(index, STD_VIDEO_H265_MAX_CHROMA_PLANES) * 1, value);
-    }
+    public static void ndelta_chroma_offset_l0(long struct, int index, byte value) { memPutByte(struct + StdVideoEncodeH265WeightTable.DELTA_CHROMA_OFFSET_L0 + check(index, STD_VIDEO_H265_MAX_CHROMA_PLANES) * 1, value); }
     /** Unsafe version of {@link #delta_luma_weight_l1(ByteBuffer) delta_luma_weight_l1}. */
     public static void ndelta_luma_weight_l1(long struct, ByteBuffer value) {
-        if (CHECKS) { checkGT(value, STD_VIDEO_H265_MAX_NUM_LIST_REF); }
+        if (CHECKS) {
+            checkGT(value, STD_VIDEO_H265_MAX_NUM_LIST_REF);
+        }
         memCopy(memAddress(value), struct + StdVideoEncodeH265WeightTable.DELTA_LUMA_WEIGHT_L1, value.remaining() * 1);
     }
     /** Unsafe version of {@link #delta_luma_weight_l1(int, byte) delta_luma_weight_l1}. */
-    public static void ndelta_luma_weight_l1(long struct, int index, byte value) {
-        memPutByte(struct + StdVideoEncodeH265WeightTable.DELTA_LUMA_WEIGHT_L1 + check(index, STD_VIDEO_H265_MAX_NUM_LIST_REF) * 1, value);
-    }
+    public static void ndelta_luma_weight_l1(long struct, int index, byte value) { memPutByte(struct + StdVideoEncodeH265WeightTable.DELTA_LUMA_WEIGHT_L1 + check(index, STD_VIDEO_H265_MAX_NUM_LIST_REF) * 1, value); }
     /** Unsafe version of {@link #luma_offset_l1(ByteBuffer) luma_offset_l1}. */
     public static void nluma_offset_l1(long struct, ByteBuffer value) {
-        if (CHECKS) { checkGT(value, STD_VIDEO_H265_MAX_NUM_LIST_REF); }
+        if (CHECKS) {
+            checkGT(value, STD_VIDEO_H265_MAX_NUM_LIST_REF);
+        }
         memCopy(memAddress(value), struct + StdVideoEncodeH265WeightTable.LUMA_OFFSET_L1, value.remaining() * 1);
     }
     /** Unsafe version of {@link #luma_offset_l1(int, byte) luma_offset_l1}. */
-    public static void nluma_offset_l1(long struct, int index, byte value) {
-        memPutByte(struct + StdVideoEncodeH265WeightTable.LUMA_OFFSET_L1 + check(index, STD_VIDEO_H265_MAX_NUM_LIST_REF) * 1, value);
-    }
+    public static void nluma_offset_l1(long struct, int index, byte value) { memPutByte(struct + StdVideoEncodeH265WeightTable.LUMA_OFFSET_L1 + check(index, STD_VIDEO_H265_MAX_NUM_LIST_REF) * 1, value); }
     /** Unsafe version of {@link #delta_chroma_weight_l1(ByteBuffer) delta_chroma_weight_l1}. */
     public static void ndelta_chroma_weight_l1(long struct, ByteBuffer value) {
-        if (CHECKS) { checkGT(value, STD_VIDEO_H265_MAX_CHROMA_PLANES); }
+        if (CHECKS) {
+            checkGT(value, STD_VIDEO_H265_MAX_CHROMA_PLANES);
+        }
         memCopy(memAddress(value), struct + StdVideoEncodeH265WeightTable.DELTA_CHROMA_WEIGHT_L1, value.remaining() * 1);
     }
     /** Unsafe version of {@link #delta_chroma_weight_l1(int, byte) delta_chroma_weight_l1}. */
-    public static void ndelta_chroma_weight_l1(long struct, int index, byte value) {
-        memPutByte(struct + StdVideoEncodeH265WeightTable.DELTA_CHROMA_WEIGHT_L1 + check(index, STD_VIDEO_H265_MAX_CHROMA_PLANES) * 1, value);
-    }
+    public static void ndelta_chroma_weight_l1(long struct, int index, byte value) { memPutByte(struct + StdVideoEncodeH265WeightTable.DELTA_CHROMA_WEIGHT_L1 + check(index, STD_VIDEO_H265_MAX_CHROMA_PLANES) * 1, value); }
     /** Unsafe version of {@link #delta_chroma_offset_l1(ByteBuffer) delta_chroma_offset_l1}. */
     public static void ndelta_chroma_offset_l1(long struct, ByteBuffer value) {
-        if (CHECKS) { checkGT(value, STD_VIDEO_H265_MAX_CHROMA_PLANES); }
+        if (CHECKS) {
+            checkGT(value, STD_VIDEO_H265_MAX_CHROMA_PLANES);
+        }
         memCopy(memAddress(value), struct + StdVideoEncodeH265WeightTable.DELTA_CHROMA_OFFSET_L1, value.remaining() * 1);
     }
     /** Unsafe version of {@link #delta_chroma_offset_l1(int, byte) delta_chroma_offset_l1}. */
-    public static void ndelta_chroma_offset_l1(long struct, int index, byte value) {
-        memPutByte(struct + StdVideoEncodeH265WeightTable.DELTA_CHROMA_OFFSET_L1 + check(index, STD_VIDEO_H265_MAX_CHROMA_PLANES) * 1, value);
-    }
+    public static void ndelta_chroma_offset_l1(long struct, int index, byte value) { memPutByte(struct + StdVideoEncodeH265WeightTable.DELTA_CHROMA_OFFSET_L1 + check(index, STD_VIDEO_H265_MAX_CHROMA_PLANES) * 1, value); }
 
     // -----------------------------------
 
@@ -541,59 +505,41 @@ public class StdVideoEncodeH265WeightTable extends Struct<StdVideoEncodeH265Weig
         /** @return a {@link StdVideoEncodeH265WeightTableFlags} view of the {@code flags} field. */
         public StdVideoEncodeH265WeightTableFlags flags() { return StdVideoEncodeH265WeightTable.nflags(address()); }
         /** @return the value of the {@code luma_log2_weight_denom} field. */
-        @NativeType("uint8_t")
-        public byte luma_log2_weight_denom() { return StdVideoEncodeH265WeightTable.nluma_log2_weight_denom(address()); }
+        public @NativeType("uint8_t") byte luma_log2_weight_denom() { return StdVideoEncodeH265WeightTable.nluma_log2_weight_denom(address()); }
         /** @return the value of the {@code delta_chroma_log2_weight_denom} field. */
-        @NativeType("int8_t")
-        public byte delta_chroma_log2_weight_denom() { return StdVideoEncodeH265WeightTable.ndelta_chroma_log2_weight_denom(address()); }
+        public @NativeType("int8_t") byte delta_chroma_log2_weight_denom() { return StdVideoEncodeH265WeightTable.ndelta_chroma_log2_weight_denom(address()); }
         /** @return a {@link ByteBuffer} view of the {@code delta_luma_weight_l0} field. */
-        @NativeType("int8_t[STD_VIDEO_H265_MAX_NUM_LIST_REF]")
-        public ByteBuffer delta_luma_weight_l0() { return StdVideoEncodeH265WeightTable.ndelta_luma_weight_l0(address()); }
+        public @NativeType("int8_t[STD_VIDEO_H265_MAX_NUM_LIST_REF]") ByteBuffer delta_luma_weight_l0() { return StdVideoEncodeH265WeightTable.ndelta_luma_weight_l0(address()); }
         /** @return the value at the specified index of the {@code delta_luma_weight_l0} field. */
-        @NativeType("int8_t")
-        public byte delta_luma_weight_l0(int index) { return StdVideoEncodeH265WeightTable.ndelta_luma_weight_l0(address(), index); }
+        public @NativeType("int8_t") byte delta_luma_weight_l0(int index) { return StdVideoEncodeH265WeightTable.ndelta_luma_weight_l0(address(), index); }
         /** @return a {@link ByteBuffer} view of the {@code luma_offset_l0} field. */
-        @NativeType("int8_t[STD_VIDEO_H265_MAX_NUM_LIST_REF]")
-        public ByteBuffer luma_offset_l0() { return StdVideoEncodeH265WeightTable.nluma_offset_l0(address()); }
+        public @NativeType("int8_t[STD_VIDEO_H265_MAX_NUM_LIST_REF]") ByteBuffer luma_offset_l0() { return StdVideoEncodeH265WeightTable.nluma_offset_l0(address()); }
         /** @return the value at the specified index of the {@code luma_offset_l0} field. */
-        @NativeType("int8_t")
-        public byte luma_offset_l0(int index) { return StdVideoEncodeH265WeightTable.nluma_offset_l0(address(), index); }
+        public @NativeType("int8_t") byte luma_offset_l0(int index) { return StdVideoEncodeH265WeightTable.nluma_offset_l0(address(), index); }
         /** @return a {@link ByteBuffer} view of the {@code delta_chroma_weight_l0} field. */
-        @NativeType("int8_t[STD_VIDEO_H265_MAX_CHROMA_PLANES]")
-        public ByteBuffer delta_chroma_weight_l0() { return StdVideoEncodeH265WeightTable.ndelta_chroma_weight_l0(address()); }
+        public @NativeType("int8_t[STD_VIDEO_H265_MAX_CHROMA_PLANES]") ByteBuffer delta_chroma_weight_l0() { return StdVideoEncodeH265WeightTable.ndelta_chroma_weight_l0(address()); }
         /** @return the value at the specified index of the {@code delta_chroma_weight_l0} field. */
-        @NativeType("int8_t")
-        public byte delta_chroma_weight_l0(int index) { return StdVideoEncodeH265WeightTable.ndelta_chroma_weight_l0(address(), index); }
+        public @NativeType("int8_t") byte delta_chroma_weight_l0(int index) { return StdVideoEncodeH265WeightTable.ndelta_chroma_weight_l0(address(), index); }
         /** @return a {@link ByteBuffer} view of the {@code delta_chroma_offset_l0} field. */
-        @NativeType("int8_t[STD_VIDEO_H265_MAX_CHROMA_PLANES]")
-        public ByteBuffer delta_chroma_offset_l0() { return StdVideoEncodeH265WeightTable.ndelta_chroma_offset_l0(address()); }
+        public @NativeType("int8_t[STD_VIDEO_H265_MAX_CHROMA_PLANES]") ByteBuffer delta_chroma_offset_l0() { return StdVideoEncodeH265WeightTable.ndelta_chroma_offset_l0(address()); }
         /** @return the value at the specified index of the {@code delta_chroma_offset_l0} field. */
-        @NativeType("int8_t")
-        public byte delta_chroma_offset_l0(int index) { return StdVideoEncodeH265WeightTable.ndelta_chroma_offset_l0(address(), index); }
+        public @NativeType("int8_t") byte delta_chroma_offset_l0(int index) { return StdVideoEncodeH265WeightTable.ndelta_chroma_offset_l0(address(), index); }
         /** @return a {@link ByteBuffer} view of the {@code delta_luma_weight_l1} field. */
-        @NativeType("int8_t[STD_VIDEO_H265_MAX_NUM_LIST_REF]")
-        public ByteBuffer delta_luma_weight_l1() { return StdVideoEncodeH265WeightTable.ndelta_luma_weight_l1(address()); }
+        public @NativeType("int8_t[STD_VIDEO_H265_MAX_NUM_LIST_REF]") ByteBuffer delta_luma_weight_l1() { return StdVideoEncodeH265WeightTable.ndelta_luma_weight_l1(address()); }
         /** @return the value at the specified index of the {@code delta_luma_weight_l1} field. */
-        @NativeType("int8_t")
-        public byte delta_luma_weight_l1(int index) { return StdVideoEncodeH265WeightTable.ndelta_luma_weight_l1(address(), index); }
+        public @NativeType("int8_t") byte delta_luma_weight_l1(int index) { return StdVideoEncodeH265WeightTable.ndelta_luma_weight_l1(address(), index); }
         /** @return a {@link ByteBuffer} view of the {@code luma_offset_l1} field. */
-        @NativeType("int8_t[STD_VIDEO_H265_MAX_NUM_LIST_REF]")
-        public ByteBuffer luma_offset_l1() { return StdVideoEncodeH265WeightTable.nluma_offset_l1(address()); }
+        public @NativeType("int8_t[STD_VIDEO_H265_MAX_NUM_LIST_REF]") ByteBuffer luma_offset_l1() { return StdVideoEncodeH265WeightTable.nluma_offset_l1(address()); }
         /** @return the value at the specified index of the {@code luma_offset_l1} field. */
-        @NativeType("int8_t")
-        public byte luma_offset_l1(int index) { return StdVideoEncodeH265WeightTable.nluma_offset_l1(address(), index); }
+        public @NativeType("int8_t") byte luma_offset_l1(int index) { return StdVideoEncodeH265WeightTable.nluma_offset_l1(address(), index); }
         /** @return a {@link ByteBuffer} view of the {@code delta_chroma_weight_l1} field. */
-        @NativeType("int8_t[STD_VIDEO_H265_MAX_CHROMA_PLANES]")
-        public ByteBuffer delta_chroma_weight_l1() { return StdVideoEncodeH265WeightTable.ndelta_chroma_weight_l1(address()); }
+        public @NativeType("int8_t[STD_VIDEO_H265_MAX_CHROMA_PLANES]") ByteBuffer delta_chroma_weight_l1() { return StdVideoEncodeH265WeightTable.ndelta_chroma_weight_l1(address()); }
         /** @return the value at the specified index of the {@code delta_chroma_weight_l1} field. */
-        @NativeType("int8_t")
-        public byte delta_chroma_weight_l1(int index) { return StdVideoEncodeH265WeightTable.ndelta_chroma_weight_l1(address(), index); }
+        public @NativeType("int8_t") byte delta_chroma_weight_l1(int index) { return StdVideoEncodeH265WeightTable.ndelta_chroma_weight_l1(address(), index); }
         /** @return a {@link ByteBuffer} view of the {@code delta_chroma_offset_l1} field. */
-        @NativeType("int8_t[STD_VIDEO_H265_MAX_CHROMA_PLANES]")
-        public ByteBuffer delta_chroma_offset_l1() { return StdVideoEncodeH265WeightTable.ndelta_chroma_offset_l1(address()); }
+        public @NativeType("int8_t[STD_VIDEO_H265_MAX_CHROMA_PLANES]") ByteBuffer delta_chroma_offset_l1() { return StdVideoEncodeH265WeightTable.ndelta_chroma_offset_l1(address()); }
         /** @return the value at the specified index of the {@code delta_chroma_offset_l1} field. */
-        @NativeType("int8_t")
-        public byte delta_chroma_offset_l1(int index) { return StdVideoEncodeH265WeightTable.ndelta_chroma_offset_l1(address(), index); }
+        public @NativeType("int8_t") byte delta_chroma_offset_l1(int index) { return StdVideoEncodeH265WeightTable.ndelta_chroma_offset_l1(address(), index); }
 
         /** Copies the specified {@link StdVideoEncodeH265WeightTableFlags} to the {@code flags} field. */
         public StdVideoEncodeH265WeightTable.Buffer flags(StdVideoEncodeH265WeightTableFlags value) { StdVideoEncodeH265WeightTable.nflags(address(), value); return this; }

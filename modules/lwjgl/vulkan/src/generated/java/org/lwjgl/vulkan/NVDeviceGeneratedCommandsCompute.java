@@ -5,12 +5,25 @@
  */
 package org.lwjgl.vulkan;
 
+import java.lang.foreign.*;
+
 import org.lwjgl.system.*;
+import org.lwjgl.system.ffm.*;
 
 import static org.lwjgl.system.Checks.*;
-import static org.lwjgl.system.JNI.*;
+import static org.lwjgl.system.ffm.FFM.*;
 
 public class NVDeviceGeneratedCommandsCompute {
+
+    public static final Binding $ = ffmGenerate(Binding.class, VK.LIBRARY_CONFIG);
+
+    @FFMFunctionAddress
+    @FFMPrefix("vk")
+    public interface Binding {
+        void GetPipelineIndirectMemoryRequirementsNV(MemorySegment __functionAddress, @FFMPointer long device, @FFMPointer long pCreateInfo, @FFMPointer long pMemoryRequirements);
+        void CmdUpdatePipelineIndirectBufferNV(MemorySegment __functionAddress, @FFMPointer long commandBuffer, @FFMUnsigned int pipelineBindPoint, long pipeline);
+        long GetPipelineIndirectDeviceAddressNV(MemorySegment __functionAddress, @FFMPointer long device, @FFMPointer long pInfo);
+    }
 
     public static final int VK_NV_DEVICE_GENERATED_COMMANDS_COMPUTE_SPEC_VERSION = 2;
 
@@ -35,12 +48,11 @@ public class NVDeviceGeneratedCommandsCompute {
 
     /** {@code void vkGetPipelineIndirectMemoryRequirementsNV(VkDevice device, VkComputePipelineCreateInfo const * pCreateInfo, VkMemoryRequirements2 * pMemoryRequirements)} */
     public static void nvkGetPipelineIndirectMemoryRequirementsNV(VkDevice device, long pCreateInfo, long pMemoryRequirements) {
-        long __functionAddress = device.getCapabilities().vkGetPipelineIndirectMemoryRequirementsNV;
+        var __functionAddress = device.capabilities().vkGetPipelineIndirectMemoryRequirementsNV;
         if (CHECKS) {
-            check(__functionAddress);
             VkComputePipelineCreateInfo.validate(pCreateInfo);
         }
-        callPPPV(device.address(), pCreateInfo, pMemoryRequirements, __functionAddress);
+        $.GetPipelineIndirectMemoryRequirementsNV(__functionAddress, device.address(), pCreateInfo, pMemoryRequirements);
     }
 
     /** {@code void vkGetPipelineIndirectMemoryRequirementsNV(VkDevice device, VkComputePipelineCreateInfo const * pCreateInfo, VkMemoryRequirements2 * pMemoryRequirements)} */
@@ -52,27 +64,20 @@ public class NVDeviceGeneratedCommandsCompute {
 
     /** {@code void vkCmdUpdatePipelineIndirectBufferNV(VkCommandBuffer commandBuffer, VkPipelineBindPoint pipelineBindPoint, VkPipeline pipeline)} */
     public static void vkCmdUpdatePipelineIndirectBufferNV(VkCommandBuffer commandBuffer, @NativeType("VkPipelineBindPoint") int pipelineBindPoint, @NativeType("VkPipeline") long pipeline) {
-        long __functionAddress = commandBuffer.getCapabilities().vkCmdUpdatePipelineIndirectBufferNV;
-        if (CHECKS) {
-            check(__functionAddress);
-        }
-        callPJV(commandBuffer.address(), pipelineBindPoint, pipeline, __functionAddress);
+        var __functionAddress = commandBuffer.capabilities().vkCmdUpdatePipelineIndirectBufferNV;
+        $.CmdUpdatePipelineIndirectBufferNV(__functionAddress, commandBuffer.address(), pipelineBindPoint, pipeline);
     }
 
     // --- [ vkGetPipelineIndirectDeviceAddressNV ] ---
 
     /** {@code VkDeviceAddress vkGetPipelineIndirectDeviceAddressNV(VkDevice device, VkPipelineIndirectDeviceAddressInfoNV const * pInfo)} */
     public static long nvkGetPipelineIndirectDeviceAddressNV(VkDevice device, long pInfo) {
-        long __functionAddress = device.getCapabilities().vkGetPipelineIndirectDeviceAddressNV;
-        if (CHECKS) {
-            check(__functionAddress);
-        }
-        return callPPJ(device.address(), pInfo, __functionAddress);
+        var __functionAddress = device.capabilities().vkGetPipelineIndirectDeviceAddressNV;
+        return $.GetPipelineIndirectDeviceAddressNV(__functionAddress, device.address(), pInfo);
     }
 
     /** {@code VkDeviceAddress vkGetPipelineIndirectDeviceAddressNV(VkDevice device, VkPipelineIndirectDeviceAddressInfoNV const * pInfo)} */
-    @NativeType("VkDeviceAddress")
-    public static long vkGetPipelineIndirectDeviceAddressNV(VkDevice device, @NativeType("VkPipelineIndirectDeviceAddressInfoNV const *") VkPipelineIndirectDeviceAddressInfoNV pInfo) {
+    public static @NativeType("VkDeviceAddress") long vkGetPipelineIndirectDeviceAddressNV(VkDevice device, @NativeType("VkPipelineIndirectDeviceAddressInfoNV const *") VkPipelineIndirectDeviceAddressInfoNV pInfo) {
         return nvkGetPipelineIndirectDeviceAddressNV(device, pInfo.address());
     }
 

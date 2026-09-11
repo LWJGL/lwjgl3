@@ -13,7 +13,6 @@ import org.lwjgl.*;
 import org.lwjgl.system.*;
 
 import static org.lwjgl.system.MemoryUtil.*;
-import static org.lwjgl.system.MemoryStack.*;
 
 /**
  * <pre>{@code
@@ -38,7 +37,7 @@ public class XrSystemSpatialEntitySharingPropertiesMETA extends Struct<XrSystemS
         SUPPORTSSPATIALENTITYSHARING;
 
     static {
-        Layout layout = __struct(
+        var layout = __struct(
             __member(4),
             __member(POINTER_SIZE),
             __member(4)
@@ -68,21 +67,19 @@ public class XrSystemSpatialEntitySharingPropertiesMETA extends Struct<XrSystemS
      * <p>The created instance holds a strong reference to the container object.</p>
      */
     public XrSystemSpatialEntitySharingPropertiesMETA(ByteBuffer container) {
-        super(memAddress(container), __checkContainer(container, SIZEOF));
+        __checkContainer(container, SIZEOF);
+        super(memAddress(container), container);
     }
 
     @Override
     public int sizeof() { return SIZEOF; }
 
     /** @return the value of the {@code type} field. */
-    @NativeType("XrStructureType")
-    public int type() { return ntype(address()); }
+    public @NativeType("XrStructureType") int type() { return ntype(address()); }
     /** @return the value of the {@code next} field. */
-    @NativeType("void *")
-    public long next() { return nnext(address()); }
+    public @NativeType("void *") long next() { return nnext(address()); }
     /** @return the value of the {@code supportsSpatialEntitySharing} field. */
-    @NativeType("XrBool32")
-    public boolean supportsSpatialEntitySharing() { return nsupportsSpatialEntitySharing(address()) != 0; }
+    public @NativeType("XrBool32") boolean supportsSpatialEntitySharing() { return nsupportsSpatialEntitySharing(address()) != 0; }
 
     /** Sets the specified value to the {@code type} field. */
     public XrSystemSpatialEntitySharingPropertiesMETA type(@NativeType("XrStructureType") int value) { ntype(address(), value); return this; }
@@ -98,7 +95,6 @@ public class XrSystemSpatialEntitySharingPropertiesMETA extends Struct<XrSystemS
     ) {
         type(type);
         next(next);
-
         return this;
     }
 
@@ -128,7 +124,7 @@ public class XrSystemSpatialEntitySharingPropertiesMETA extends Struct<XrSystemS
 
     /** Returns a new {@code XrSystemSpatialEntitySharingPropertiesMETA} instance allocated with {@link BufferUtils}. */
     public static XrSystemSpatialEntitySharingPropertiesMETA create() {
-        ByteBuffer container = BufferUtils.createByteBuffer(SIZEOF);
+        var container = BufferUtils.createByteBuffer(SIZEOF);
         return new XrSystemSpatialEntitySharingPropertiesMETA(memAddress(container), container);
     }
 
@@ -166,7 +162,7 @@ public class XrSystemSpatialEntitySharingPropertiesMETA extends Struct<XrSystemS
      * @param capacity the buffer capacity
      */
     public static XrSystemSpatialEntitySharingPropertiesMETA.Buffer create(int capacity) {
-        ByteBuffer container = __create(capacity, SIZEOF);
+        var container = __create(capacity, SIZEOF);
         return new Buffer(memAddress(container), container, -1, 0, capacity, capacity);
     }
 
@@ -225,11 +221,11 @@ public class XrSystemSpatialEntitySharingPropertiesMETA extends Struct<XrSystemS
 
     // -----------------------------------
 
-    /** Unsafe version of {@link #type}. */
+    /** Unsafe version of {@link #type() type}. */
     public static int ntype(long struct) { return memGetInt(struct + XrSystemSpatialEntitySharingPropertiesMETA.TYPE); }
-    /** Unsafe version of {@link #next}. */
+    /** Unsafe version of {@link #next() next}. */
     public static long nnext(long struct) { return memGetAddress(struct + XrSystemSpatialEntitySharingPropertiesMETA.NEXT); }
-    /** Unsafe version of {@link #supportsSpatialEntitySharing}. */
+    /** Unsafe version of {@link #supportsSpatialEntitySharing() supportsSpatialEntitySharing}. */
     public static int nsupportsSpatialEntitySharing(long struct) { return memGetInt(struct + XrSystemSpatialEntitySharingPropertiesMETA.SUPPORTSSPATIALENTITYSHARING); }
 
     /** Unsafe version of {@link #type(int) type}. */
@@ -281,14 +277,11 @@ public class XrSystemSpatialEntitySharingPropertiesMETA extends Struct<XrSystemS
         }
 
         /** @return the value of the {@code type} field. */
-        @NativeType("XrStructureType")
-        public int type() { return XrSystemSpatialEntitySharingPropertiesMETA.ntype(address()); }
+        public @NativeType("XrStructureType") int type() { return XrSystemSpatialEntitySharingPropertiesMETA.ntype(address()); }
         /** @return the value of the {@code next} field. */
-        @NativeType("void *")
-        public long next() { return XrSystemSpatialEntitySharingPropertiesMETA.nnext(address()); }
+        public @NativeType("void *") long next() { return XrSystemSpatialEntitySharingPropertiesMETA.nnext(address()); }
         /** @return the value of the {@code supportsSpatialEntitySharing} field. */
-        @NativeType("XrBool32")
-        public boolean supportsSpatialEntitySharing() { return XrSystemSpatialEntitySharingPropertiesMETA.nsupportsSpatialEntitySharing(address()) != 0; }
+        public @NativeType("XrBool32") boolean supportsSpatialEntitySharing() { return XrSystemSpatialEntitySharingPropertiesMETA.nsupportsSpatialEntitySharing(address()) != 0; }
 
         /** Sets the specified value to the {@code type} field. */
         public XrSystemSpatialEntitySharingPropertiesMETA.Buffer type(@NativeType("XrStructureType") int value) { XrSystemSpatialEntitySharingPropertiesMETA.ntype(address(), value); return this; }

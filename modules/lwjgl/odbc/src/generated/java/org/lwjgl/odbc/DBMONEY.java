@@ -13,7 +13,6 @@ import org.lwjgl.*;
 import org.lwjgl.system.*;
 
 import static org.lwjgl.system.MemoryUtil.*;
-import static org.lwjgl.system.MemoryStack.*;
 
 /**
  * <pre>{@code
@@ -36,7 +35,7 @@ public class DBMONEY extends Struct<DBMONEY> implements NativeResource {
         MNYLOW;
 
     static {
-        Layout layout = __struct(
+        var layout = __struct(
             __member(4),
             __member(4)
         );
@@ -64,18 +63,17 @@ public class DBMONEY extends Struct<DBMONEY> implements NativeResource {
      * <p>The created instance holds a strong reference to the container object.</p>
      */
     public DBMONEY(ByteBuffer container) {
-        super(memAddress(container), __checkContainer(container, SIZEOF));
+        __checkContainer(container, SIZEOF);
+        super(memAddress(container), container);
     }
 
     @Override
     public int sizeof() { return SIZEOF; }
 
     /** @return the value of the {@code mnyhigh} field. */
-    @NativeType("LONG")
-    public int mnyhigh() { return nmnyhigh(address()); }
+    public @NativeType("LONG") int mnyhigh() { return nmnyhigh(address()); }
     /** @return the value of the {@code mnylow} field. */
-    @NativeType("ULONG")
-    public int mnylow() { return nmnylow(address()); }
+    public @NativeType("ULONG") int mnylow() { return nmnylow(address()); }
 
     /** Sets the specified value to the {@code mnyhigh} field. */
     public DBMONEY mnyhigh(@NativeType("LONG") int value) { nmnyhigh(address(), value); return this; }
@@ -89,7 +87,6 @@ public class DBMONEY extends Struct<DBMONEY> implements NativeResource {
     ) {
         mnyhigh(mnyhigh);
         mnylow(mnylow);
-
         return this;
     }
 
@@ -119,7 +116,7 @@ public class DBMONEY extends Struct<DBMONEY> implements NativeResource {
 
     /** Returns a new {@code DBMONEY} instance allocated with {@link BufferUtils}. */
     public static DBMONEY create() {
-        ByteBuffer container = BufferUtils.createByteBuffer(SIZEOF);
+        var container = BufferUtils.createByteBuffer(SIZEOF);
         return new DBMONEY(memAddress(container), container);
     }
 
@@ -157,7 +154,7 @@ public class DBMONEY extends Struct<DBMONEY> implements NativeResource {
      * @param capacity the buffer capacity
      */
     public static DBMONEY.Buffer create(int capacity) {
-        ByteBuffer container = __create(capacity, SIZEOF);
+        var container = __create(capacity, SIZEOF);
         return new Buffer(memAddress(container), container, -1, 0, capacity, capacity);
     }
 
@@ -216,9 +213,9 @@ public class DBMONEY extends Struct<DBMONEY> implements NativeResource {
 
     // -----------------------------------
 
-    /** Unsafe version of {@link #mnyhigh}. */
+    /** Unsafe version of {@link #mnyhigh() mnyhigh}. */
     public static int nmnyhigh(long struct) { return memGetInt(struct + DBMONEY.MNYHIGH); }
-    /** Unsafe version of {@link #mnylow}. */
+    /** Unsafe version of {@link #mnylow() mnylow}. */
     public static int nmnylow(long struct) { return memGetInt(struct + DBMONEY.MNYLOW); }
 
     /** Unsafe version of {@link #mnyhigh(int) mnyhigh}. */
@@ -270,11 +267,9 @@ public class DBMONEY extends Struct<DBMONEY> implements NativeResource {
         }
 
         /** @return the value of the {@code mnyhigh} field. */
-        @NativeType("LONG")
-        public int mnyhigh() { return DBMONEY.nmnyhigh(address()); }
+        public @NativeType("LONG") int mnyhigh() { return DBMONEY.nmnyhigh(address()); }
         /** @return the value of the {@code mnylow} field. */
-        @NativeType("ULONG")
-        public int mnylow() { return DBMONEY.nmnylow(address()); }
+        public @NativeType("ULONG") int mnylow() { return DBMONEY.nmnylow(address()); }
 
         /** Sets the specified value to the {@code mnyhigh} field. */
         public DBMONEY.Buffer mnyhigh(@NativeType("LONG") int value) { DBMONEY.nmnyhigh(address(), value); return this; }

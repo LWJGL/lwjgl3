@@ -13,7 +13,6 @@ import org.lwjgl.*;
 import org.lwjgl.system.*;
 
 import static org.lwjgl.system.MemoryUtil.*;
-import static org.lwjgl.system.MemoryStack.*;
 
 /**
  * <pre>{@code
@@ -38,7 +37,7 @@ public class VkThrottleHintSubmitInfoSEC extends Struct<VkThrottleHintSubmitInfo
         THROTTLEHINT;
 
     static {
-        Layout layout = __struct(
+        var layout = __struct(
             __member(4),
             __member(POINTER_SIZE),
             __member(4)
@@ -68,21 +67,19 @@ public class VkThrottleHintSubmitInfoSEC extends Struct<VkThrottleHintSubmitInfo
      * <p>The created instance holds a strong reference to the container object.</p>
      */
     public VkThrottleHintSubmitInfoSEC(ByteBuffer container) {
-        super(memAddress(container), __checkContainer(container, SIZEOF));
+        __checkContainer(container, SIZEOF);
+        super(memAddress(container), container);
     }
 
     @Override
     public int sizeof() { return SIZEOF; }
 
     /** @return the value of the {@code sType} field. */
-    @NativeType("VkStructureType")
-    public int sType() { return nsType(address()); }
+    public @NativeType("VkStructureType") int sType() { return nsType(address()); }
     /** @return the value of the {@code pNext} field. */
-    @NativeType("void const *")
-    public long pNext() { return npNext(address()); }
+    public @NativeType("void const *") long pNext() { return npNext(address()); }
     /** @return the value of the {@code throttleHint} field. */
-    @NativeType("VkThrottleHintTypeSEC")
-    public int throttleHint() { return nthrottleHint(address()); }
+    public @NativeType("VkThrottleHintTypeSEC") int throttleHint() { return nthrottleHint(address()); }
 
     /** Sets the specified value to the {@code sType} field. */
     public VkThrottleHintSubmitInfoSEC sType(@NativeType("VkStructureType") int value) { nsType(address(), value); return this; }
@@ -102,7 +99,6 @@ public class VkThrottleHintSubmitInfoSEC extends Struct<VkThrottleHintSubmitInfo
         sType(sType);
         pNext(pNext);
         throttleHint(throttleHint);
-
         return this;
     }
 
@@ -132,7 +128,7 @@ public class VkThrottleHintSubmitInfoSEC extends Struct<VkThrottleHintSubmitInfo
 
     /** Returns a new {@code VkThrottleHintSubmitInfoSEC} instance allocated with {@link BufferUtils}. */
     public static VkThrottleHintSubmitInfoSEC create() {
-        ByteBuffer container = BufferUtils.createByteBuffer(SIZEOF);
+        var container = BufferUtils.createByteBuffer(SIZEOF);
         return new VkThrottleHintSubmitInfoSEC(memAddress(container), container);
     }
 
@@ -170,7 +166,7 @@ public class VkThrottleHintSubmitInfoSEC extends Struct<VkThrottleHintSubmitInfo
      * @param capacity the buffer capacity
      */
     public static VkThrottleHintSubmitInfoSEC.Buffer create(int capacity) {
-        ByteBuffer container = __create(capacity, SIZEOF);
+        var container = __create(capacity, SIZEOF);
         return new Buffer(memAddress(container), container, -1, 0, capacity, capacity);
     }
 
@@ -229,11 +225,11 @@ public class VkThrottleHintSubmitInfoSEC extends Struct<VkThrottleHintSubmitInfo
 
     // -----------------------------------
 
-    /** Unsafe version of {@link #sType}. */
+    /** Unsafe version of {@link #sType() sType}. */
     public static int nsType(long struct) { return memGetInt(struct + VkThrottleHintSubmitInfoSEC.STYPE); }
-    /** Unsafe version of {@link #pNext}. */
+    /** Unsafe version of {@link #pNext() pNext}. */
     public static long npNext(long struct) { return memGetAddress(struct + VkThrottleHintSubmitInfoSEC.PNEXT); }
-    /** Unsafe version of {@link #throttleHint}. */
+    /** Unsafe version of {@link #throttleHint() throttleHint}. */
     public static int nthrottleHint(long struct) { return memGetInt(struct + VkThrottleHintSubmitInfoSEC.THROTTLEHINT); }
 
     /** Unsafe version of {@link #sType(int) sType}. */
@@ -287,14 +283,11 @@ public class VkThrottleHintSubmitInfoSEC extends Struct<VkThrottleHintSubmitInfo
         }
 
         /** @return the value of the {@code sType} field. */
-        @NativeType("VkStructureType")
-        public int sType() { return VkThrottleHintSubmitInfoSEC.nsType(address()); }
+        public @NativeType("VkStructureType") int sType() { return VkThrottleHintSubmitInfoSEC.nsType(address()); }
         /** @return the value of the {@code pNext} field. */
-        @NativeType("void const *")
-        public long pNext() { return VkThrottleHintSubmitInfoSEC.npNext(address()); }
+        public @NativeType("void const *") long pNext() { return VkThrottleHintSubmitInfoSEC.npNext(address()); }
         /** @return the value of the {@code throttleHint} field. */
-        @NativeType("VkThrottleHintTypeSEC")
-        public int throttleHint() { return VkThrottleHintSubmitInfoSEC.nthrottleHint(address()); }
+        public @NativeType("VkThrottleHintTypeSEC") int throttleHint() { return VkThrottleHintSubmitInfoSEC.nthrottleHint(address()); }
 
         /** Sets the specified value to the {@code sType} field. */
         public VkThrottleHintSubmitInfoSEC.Buffer sType(@NativeType("VkStructureType") int value) { VkThrottleHintSubmitInfoSEC.nsType(address(), value); return this; }

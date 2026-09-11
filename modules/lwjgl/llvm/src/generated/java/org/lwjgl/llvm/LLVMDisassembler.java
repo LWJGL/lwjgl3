@@ -10,29 +10,25 @@ import org.jspecify.annotations.*;
 import java.nio.*;
 
 import org.lwjgl.system.*;
+import org.lwjgl.system.ffm.*;
 
-import static org.lwjgl.system.APIUtil.*;
 import static org.lwjgl.system.Checks.*;
-import static org.lwjgl.system.JNI.*;
 import static org.lwjgl.system.MemoryStack.*;
 import static org.lwjgl.system.MemoryUtil.*;
+import static org.lwjgl.system.ffm.FFM.*;
 
 public class LLVMDisassembler {
 
-    /** Contains the function pointers loaded from {@code LLVMCore.getLibrary()}. */
-    public static final class Functions {
+    public static final Binding $ = ffmGenerate(Binding.class, LLVMCore.LIBRARY_CONFIG);
 
-        private Functions() {}
-
-        /** Function address. */
-        public static final long
-            CreateDisasm            = apiGetFunctionAddress(LLVMCore.getLibrary(), "LLVMCreateDisasm"),
-            CreateDisasmCPU         = apiGetFunctionAddress(LLVMCore.getLibrary(), "LLVMCreateDisasmCPU"),
-            CreateDisasmCPUFeatures = apiGetFunctionAddress(LLVMCore.getLibrary(), "LLVMCreateDisasmCPUFeatures"),
-            SetDisasmOptions        = apiGetFunctionAddress(LLVMCore.getLibrary(), "LLVMSetDisasmOptions"),
-            DisasmDispose           = apiGetFunctionAddress(LLVMCore.getLibrary(), "LLVMDisasmDispose"),
-            DisasmInstruction       = apiGetFunctionAddress(LLVMCore.getLibrary(), "LLVMDisasmInstruction");
-
+    @FFMPrefix("LLVM")
+    public interface Binding {
+        @FFMPointer long CreateDisasm(@FFMPointer long TripleName, @FFMNullable @FFMPointer long DisInfo, int TagType, @FFMNullable @FFMPointer long GetOpInfo, @FFMNullable @FFMPointer long SymbolLookUp);
+        @FFMPointer long CreateDisasmCPU(@FFMPointer long Triple, @FFMPointer long CPU, @FFMNullable @FFMPointer long DisInfo, int TagType, @FFMNullable @FFMPointer long GetOpInfo, @FFMNullable @FFMPointer long SymbolLookUp);
+        @FFMPointer long CreateDisasmCPUFeatures(@FFMPointer long Triple, @FFMPointer long CPU, @FFMPointer long Features, @FFMNullable @FFMPointer long DisInfo, int TagType, @FFMNullable @FFMPointer long GetOpInfo, @FFMNullable @FFMPointer long SymbolLookUp);
+        int SetDisasmOptions(@FFMPointer long DC, long Options);
+        void DisasmDispose(@FFMPointer long DC);
+        long DisasmInstruction(@FFMPointer long DC, @FFMPointer long Bytes, long BytesSize, long PC, @FFMPointer long OutString, long OutStringSize);
     }
 
     public static final int
@@ -80,28 +76,21 @@ public class LLVMDisassembler {
     // --- [ LLVMCreateDisasm ] ---
 
     /** {@code LLVMDisasmContextRef LLVMCreateDisasm(char const * TripleName, void * DisInfo, int TagType, int (*) (void *, uint64_t, uint64_t, uint64_t, uint64_t, int, void *) GetOpInfo, char const * (*) (void *, uint64_t, uint64_t *, uint64_t, char const **) SymbolLookUp)} */
-    public static long nLLVMCreateDisasm(long TripleName, long DisInfo, int TagType, long GetOpInfo, long SymbolLookUp) {
-        long __functionAddress = Functions.CreateDisasm;
-        return invokePPPPP(TripleName, DisInfo, TagType, GetOpInfo, SymbolLookUp, __functionAddress);
-    }
-
-    /** {@code LLVMDisasmContextRef LLVMCreateDisasm(char const * TripleName, void * DisInfo, int TagType, int (*) (void *, uint64_t, uint64_t, uint64_t, uint64_t, int, void *) GetOpInfo, char const * (*) (void *, uint64_t, uint64_t *, uint64_t, char const **) SymbolLookUp)} */
-    @NativeType("LLVMDisasmContextRef")
-    public static long LLVMCreateDisasm(@NativeType("char const *") ByteBuffer TripleName, @NativeType("void *") long DisInfo, int TagType, @NativeType("int (*) (void *, uint64_t, uint64_t, uint64_t, uint64_t, int, void *)") @Nullable LLVMOpInfoCallbackI GetOpInfo, @NativeType("char const * (*) (void *, uint64_t, uint64_t *, uint64_t, char const **)") @Nullable LLVMSymbolLookupCallbackI SymbolLookUp) {
+    public static @NativeType("LLVMDisasmContextRef") long LLVMCreateDisasm(@NativeType("char const *") ByteBuffer TripleName, @NativeType("void *") long DisInfo, int TagType, @Nullable @NativeType("int (*) (void *, uint64_t, uint64_t, uint64_t, uint64_t, int, void *)") LLVMOpInfoCallback GetOpInfo, @Nullable @NativeType("char const * (*) (void *, uint64_t, uint64_t *, uint64_t, char const **)") LLVMSymbolLookupCallback SymbolLookUp) {
         if (CHECKS) {
             checkNT1(TripleName);
         }
-        return nLLVMCreateDisasm(memAddress(TripleName), DisInfo, TagType, memAddressSafe(GetOpInfo), memAddressSafe(SymbolLookUp));
+        return $.CreateDisasm(memAddress(TripleName), DisInfo, TagType, memAddressSafe(GetOpInfo), memAddressSafe(SymbolLookUp));
     }
 
     /** {@code LLVMDisasmContextRef LLVMCreateDisasm(char const * TripleName, void * DisInfo, int TagType, int (*) (void *, uint64_t, uint64_t, uint64_t, uint64_t, int, void *) GetOpInfo, char const * (*) (void *, uint64_t, uint64_t *, uint64_t, char const **) SymbolLookUp)} */
-    @NativeType("LLVMDisasmContextRef")
-    public static long LLVMCreateDisasm(@NativeType("char const *") CharSequence TripleName, @NativeType("void *") long DisInfo, int TagType, @NativeType("int (*) (void *, uint64_t, uint64_t, uint64_t, uint64_t, int, void *)") @Nullable LLVMOpInfoCallbackI GetOpInfo, @NativeType("char const * (*) (void *, uint64_t, uint64_t *, uint64_t, char const **)") @Nullable LLVMSymbolLookupCallbackI SymbolLookUp) {
-        MemoryStack stack = stackGet(); int stackPointer = stack.getPointer();
+    public static @NativeType("LLVMDisasmContextRef") long LLVMCreateDisasm(@NativeType("char const *") CharSequence TripleName, @NativeType("void *") long DisInfo, int TagType, @Nullable @NativeType("int (*) (void *, uint64_t, uint64_t, uint64_t, uint64_t, int, void *)") LLVMOpInfoCallback GetOpInfo, @Nullable @NativeType("char const * (*) (void *, uint64_t, uint64_t *, uint64_t, char const **)") LLVMSymbolLookupCallback SymbolLookUp) {
+        var stack = stackGet();
+        var stackPointer = stack.getPointer();
         try {
             stack.nUTF8(TripleName, true);
-            long TripleNameEncoded = stack.getPointerAddress();
-            return nLLVMCreateDisasm(TripleNameEncoded, DisInfo, TagType, memAddressSafe(GetOpInfo), memAddressSafe(SymbolLookUp));
+            var TripleNameEncoded = stack.getPointerAddress();
+            return $.CreateDisasm(TripleNameEncoded, DisInfo, TagType, memAddressSafe(GetOpInfo), memAddressSafe(SymbolLookUp));
         } finally {
             stack.setPointer(stackPointer);
         }
@@ -110,31 +99,24 @@ public class LLVMDisassembler {
     // --- [ LLVMCreateDisasmCPU ] ---
 
     /** {@code LLVMDisasmContextRef LLVMCreateDisasmCPU(char const * Triple, char const * CPU, void * DisInfo, int TagType, int (*) (void *, uint64_t, uint64_t, uint64_t, uint64_t, int, void *) GetOpInfo, char const * (*) (void *, uint64_t, uint64_t *, uint64_t, char const **) SymbolLookUp)} */
-    public static long nLLVMCreateDisasmCPU(long Triple, long CPU, long DisInfo, int TagType, long GetOpInfo, long SymbolLookUp) {
-        long __functionAddress = Functions.CreateDisasmCPU;
-        return invokePPPPPP(Triple, CPU, DisInfo, TagType, GetOpInfo, SymbolLookUp, __functionAddress);
-    }
-
-    /** {@code LLVMDisasmContextRef LLVMCreateDisasmCPU(char const * Triple, char const * CPU, void * DisInfo, int TagType, int (*) (void *, uint64_t, uint64_t, uint64_t, uint64_t, int, void *) GetOpInfo, char const * (*) (void *, uint64_t, uint64_t *, uint64_t, char const **) SymbolLookUp)} */
-    @NativeType("LLVMDisasmContextRef")
-    public static long LLVMCreateDisasmCPU(@NativeType("char const *") ByteBuffer Triple, @NativeType("char const *") ByteBuffer CPU, @NativeType("void *") long DisInfo, int TagType, @NativeType("int (*) (void *, uint64_t, uint64_t, uint64_t, uint64_t, int, void *)") @Nullable LLVMOpInfoCallbackI GetOpInfo, @NativeType("char const * (*) (void *, uint64_t, uint64_t *, uint64_t, char const **)") @Nullable LLVMSymbolLookupCallbackI SymbolLookUp) {
+    public static @NativeType("LLVMDisasmContextRef") long LLVMCreateDisasmCPU(@NativeType("char const *") ByteBuffer Triple, @NativeType("char const *") ByteBuffer CPU, @NativeType("void *") long DisInfo, int TagType, @Nullable @NativeType("int (*) (void *, uint64_t, uint64_t, uint64_t, uint64_t, int, void *)") LLVMOpInfoCallback GetOpInfo, @Nullable @NativeType("char const * (*) (void *, uint64_t, uint64_t *, uint64_t, char const **)") LLVMSymbolLookupCallback SymbolLookUp) {
         if (CHECKS) {
             checkNT1(Triple);
             checkNT1(CPU);
         }
-        return nLLVMCreateDisasmCPU(memAddress(Triple), memAddress(CPU), DisInfo, TagType, memAddressSafe(GetOpInfo), memAddressSafe(SymbolLookUp));
+        return $.CreateDisasmCPU(memAddress(Triple), memAddress(CPU), DisInfo, TagType, memAddressSafe(GetOpInfo), memAddressSafe(SymbolLookUp));
     }
 
     /** {@code LLVMDisasmContextRef LLVMCreateDisasmCPU(char const * Triple, char const * CPU, void * DisInfo, int TagType, int (*) (void *, uint64_t, uint64_t, uint64_t, uint64_t, int, void *) GetOpInfo, char const * (*) (void *, uint64_t, uint64_t *, uint64_t, char const **) SymbolLookUp)} */
-    @NativeType("LLVMDisasmContextRef")
-    public static long LLVMCreateDisasmCPU(@NativeType("char const *") CharSequence Triple, @NativeType("char const *") CharSequence CPU, @NativeType("void *") long DisInfo, int TagType, @NativeType("int (*) (void *, uint64_t, uint64_t, uint64_t, uint64_t, int, void *)") @Nullable LLVMOpInfoCallbackI GetOpInfo, @NativeType("char const * (*) (void *, uint64_t, uint64_t *, uint64_t, char const **)") @Nullable LLVMSymbolLookupCallbackI SymbolLookUp) {
-        MemoryStack stack = stackGet(); int stackPointer = stack.getPointer();
+    public static @NativeType("LLVMDisasmContextRef") long LLVMCreateDisasmCPU(@NativeType("char const *") CharSequence Triple, @NativeType("char const *") CharSequence CPU, @NativeType("void *") long DisInfo, int TagType, @Nullable @NativeType("int (*) (void *, uint64_t, uint64_t, uint64_t, uint64_t, int, void *)") LLVMOpInfoCallback GetOpInfo, @Nullable @NativeType("char const * (*) (void *, uint64_t, uint64_t *, uint64_t, char const **)") LLVMSymbolLookupCallback SymbolLookUp) {
+        var stack = stackGet();
+        var stackPointer = stack.getPointer();
         try {
             stack.nUTF8(Triple, true);
-            long TripleEncoded = stack.getPointerAddress();
+            var TripleEncoded = stack.getPointerAddress();
             stack.nUTF8(CPU, true);
-            long CPUEncoded = stack.getPointerAddress();
-            return nLLVMCreateDisasmCPU(TripleEncoded, CPUEncoded, DisInfo, TagType, memAddressSafe(GetOpInfo), memAddressSafe(SymbolLookUp));
+            var CPUEncoded = stack.getPointerAddress();
+            return $.CreateDisasmCPU(TripleEncoded, CPUEncoded, DisInfo, TagType, memAddressSafe(GetOpInfo), memAddressSafe(SymbolLookUp));
         } finally {
             stack.setPointer(stackPointer);
         }
@@ -143,34 +125,27 @@ public class LLVMDisassembler {
     // --- [ LLVMCreateDisasmCPUFeatures ] ---
 
     /** {@code LLVMDisasmContextRef LLVMCreateDisasmCPUFeatures(char const * Triple, char const * CPU, char const * Features, void * DisInfo, int TagType, int (*) (void *, uint64_t, uint64_t, uint64_t, uint64_t, int, void *) GetOpInfo, char const * (*) (void *, uint64_t, uint64_t *, uint64_t, char const **) SymbolLookUp)} */
-    public static long nLLVMCreateDisasmCPUFeatures(long Triple, long CPU, long Features, long DisInfo, int TagType, long GetOpInfo, long SymbolLookUp) {
-        long __functionAddress = Functions.CreateDisasmCPUFeatures;
-        return invokePPPPPPP(Triple, CPU, Features, DisInfo, TagType, GetOpInfo, SymbolLookUp, __functionAddress);
-    }
-
-    /** {@code LLVMDisasmContextRef LLVMCreateDisasmCPUFeatures(char const * Triple, char const * CPU, char const * Features, void * DisInfo, int TagType, int (*) (void *, uint64_t, uint64_t, uint64_t, uint64_t, int, void *) GetOpInfo, char const * (*) (void *, uint64_t, uint64_t *, uint64_t, char const **) SymbolLookUp)} */
-    @NativeType("LLVMDisasmContextRef")
-    public static long LLVMCreateDisasmCPUFeatures(@NativeType("char const *") ByteBuffer Triple, @NativeType("char const *") ByteBuffer CPU, @NativeType("char const *") ByteBuffer Features, @NativeType("void *") long DisInfo, int TagType, @NativeType("int (*) (void *, uint64_t, uint64_t, uint64_t, uint64_t, int, void *)") @Nullable LLVMOpInfoCallbackI GetOpInfo, @NativeType("char const * (*) (void *, uint64_t, uint64_t *, uint64_t, char const **)") @Nullable LLVMSymbolLookupCallbackI SymbolLookUp) {
+    public static @NativeType("LLVMDisasmContextRef") long LLVMCreateDisasmCPUFeatures(@NativeType("char const *") ByteBuffer Triple, @NativeType("char const *") ByteBuffer CPU, @NativeType("char const *") ByteBuffer Features, @NativeType("void *") long DisInfo, int TagType, @Nullable @NativeType("int (*) (void *, uint64_t, uint64_t, uint64_t, uint64_t, int, void *)") LLVMOpInfoCallback GetOpInfo, @Nullable @NativeType("char const * (*) (void *, uint64_t, uint64_t *, uint64_t, char const **)") LLVMSymbolLookupCallback SymbolLookUp) {
         if (CHECKS) {
             checkNT1(Triple);
             checkNT1(CPU);
             checkNT1(Features);
         }
-        return nLLVMCreateDisasmCPUFeatures(memAddress(Triple), memAddress(CPU), memAddress(Features), DisInfo, TagType, memAddressSafe(GetOpInfo), memAddressSafe(SymbolLookUp));
+        return $.CreateDisasmCPUFeatures(memAddress(Triple), memAddress(CPU), memAddress(Features), DisInfo, TagType, memAddressSafe(GetOpInfo), memAddressSafe(SymbolLookUp));
     }
 
     /** {@code LLVMDisasmContextRef LLVMCreateDisasmCPUFeatures(char const * Triple, char const * CPU, char const * Features, void * DisInfo, int TagType, int (*) (void *, uint64_t, uint64_t, uint64_t, uint64_t, int, void *) GetOpInfo, char const * (*) (void *, uint64_t, uint64_t *, uint64_t, char const **) SymbolLookUp)} */
-    @NativeType("LLVMDisasmContextRef")
-    public static long LLVMCreateDisasmCPUFeatures(@NativeType("char const *") CharSequence Triple, @NativeType("char const *") CharSequence CPU, @NativeType("char const *") CharSequence Features, @NativeType("void *") long DisInfo, int TagType, @NativeType("int (*) (void *, uint64_t, uint64_t, uint64_t, uint64_t, int, void *)") @Nullable LLVMOpInfoCallbackI GetOpInfo, @NativeType("char const * (*) (void *, uint64_t, uint64_t *, uint64_t, char const **)") @Nullable LLVMSymbolLookupCallbackI SymbolLookUp) {
-        MemoryStack stack = stackGet(); int stackPointer = stack.getPointer();
+    public static @NativeType("LLVMDisasmContextRef") long LLVMCreateDisasmCPUFeatures(@NativeType("char const *") CharSequence Triple, @NativeType("char const *") CharSequence CPU, @NativeType("char const *") CharSequence Features, @NativeType("void *") long DisInfo, int TagType, @Nullable @NativeType("int (*) (void *, uint64_t, uint64_t, uint64_t, uint64_t, int, void *)") LLVMOpInfoCallback GetOpInfo, @Nullable @NativeType("char const * (*) (void *, uint64_t, uint64_t *, uint64_t, char const **)") LLVMSymbolLookupCallback SymbolLookUp) {
+        var stack = stackGet();
+        var stackPointer = stack.getPointer();
         try {
             stack.nUTF8(Triple, true);
-            long TripleEncoded = stack.getPointerAddress();
+            var TripleEncoded = stack.getPointerAddress();
             stack.nUTF8(CPU, true);
-            long CPUEncoded = stack.getPointerAddress();
+            var CPUEncoded = stack.getPointerAddress();
             stack.nUTF8(Features, true);
-            long FeaturesEncoded = stack.getPointerAddress();
-            return nLLVMCreateDisasmCPUFeatures(TripleEncoded, CPUEncoded, FeaturesEncoded, DisInfo, TagType, memAddressSafe(GetOpInfo), memAddressSafe(SymbolLookUp));
+            var FeaturesEncoded = stack.getPointerAddress();
+            return $.CreateDisasmCPUFeatures(TripleEncoded, CPUEncoded, FeaturesEncoded, DisInfo, TagType, memAddressSafe(GetOpInfo), memAddressSafe(SymbolLookUp));
         } finally {
             stack.setPointer(stackPointer);
         }
@@ -180,39 +155,21 @@ public class LLVMDisassembler {
 
     /** {@code int LLVMSetDisasmOptions(LLVMDisasmContextRef DC, uint64_t Options)} */
     public static int LLVMSetDisasmOptions(@NativeType("LLVMDisasmContextRef") long DC, @NativeType("uint64_t") long Options) {
-        long __functionAddress = Functions.SetDisasmOptions;
-        if (CHECKS) {
-            check(DC);
-        }
-        return invokePJI(DC, Options, __functionAddress);
+        return $.SetDisasmOptions(DC, Options);
     }
 
     // --- [ LLVMDisasmDispose ] ---
 
     /** {@code void LLVMDisasmDispose(LLVMDisasmContextRef DC)} */
     public static void LLVMDisasmDispose(@NativeType("LLVMDisasmContextRef") long DC) {
-        long __functionAddress = Functions.DisasmDispose;
-        if (CHECKS) {
-            check(DC);
-        }
-        invokePV(DC, __functionAddress);
+        $.DisasmDispose(DC);
     }
 
     // --- [ LLVMDisasmInstruction ] ---
 
     /** {@code size_t LLVMDisasmInstruction(LLVMDisasmContextRef DC, uint8_t * Bytes, uint64_t BytesSize, uint64_t PC, char * OutString, size_t OutStringSize)} */
-    public static long nLLVMDisasmInstruction(long DC, long Bytes, long BytesSize, long PC, long OutString, long OutStringSize) {
-        long __functionAddress = Functions.DisasmInstruction;
-        if (CHECKS) {
-            check(DC);
-        }
-        return invokePPJJPPP(DC, Bytes, BytesSize, PC, OutString, OutStringSize, __functionAddress);
-    }
-
-    /** {@code size_t LLVMDisasmInstruction(LLVMDisasmContextRef DC, uint8_t * Bytes, uint64_t BytesSize, uint64_t PC, char * OutString, size_t OutStringSize)} */
-    @NativeType("size_t")
-    public static long LLVMDisasmInstruction(@NativeType("LLVMDisasmContextRef") long DC, @NativeType("uint8_t *") ByteBuffer Bytes, @NativeType("uint64_t") long PC, @NativeType("char *") ByteBuffer OutString) {
-        return nLLVMDisasmInstruction(DC, memAddress(Bytes), Bytes.remaining(), PC, memAddress(OutString), OutString.remaining());
+    public static @NativeType("size_t") long LLVMDisasmInstruction(@NativeType("LLVMDisasmContextRef") long DC, @NativeType("uint8_t *") ByteBuffer Bytes, @NativeType("uint64_t") long PC, @NativeType("char *") ByteBuffer OutString) {
+        return $.DisasmInstruction(DC, memAddress(Bytes), (long)Bytes.remaining(), PC, memAddress(OutString), (long)OutString.remaining());
     }
 
 }

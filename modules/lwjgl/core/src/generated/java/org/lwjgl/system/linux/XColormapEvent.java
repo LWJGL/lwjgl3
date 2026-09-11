@@ -14,7 +14,6 @@ import org.lwjgl.system.*;
 
 import static org.lwjgl.system.Checks.*;
 import static org.lwjgl.system.MemoryUtil.*;
-import static org.lwjgl.system.MemoryStack.*;
 
 /**
  * <pre>{@code
@@ -49,7 +48,7 @@ public class XColormapEvent extends Struct<XColormapEvent> implements NativeReso
         STATE;
 
     static {
-        Layout layout = __struct(
+        var layout = __struct(
             __member(4),
             __member(CLONG_SIZE),
             __member(4),
@@ -89,7 +88,8 @@ public class XColormapEvent extends Struct<XColormapEvent> implements NativeReso
      * <p>The created instance holds a strong reference to the container object.</p>
      */
     public XColormapEvent(ByteBuffer container) {
-        super(memAddress(container), __checkContainer(container, SIZEOF));
+        __checkContainer(container, SIZEOF);
+        super(memAddress(container), container);
     }
 
     @Override
@@ -98,20 +98,15 @@ public class XColormapEvent extends Struct<XColormapEvent> implements NativeReso
     /** @return the value of the {@code type} field. */
     public int type() { return ntype(address()); }
     /** @return the value of the {@code serial} field. */
-    @NativeType("unsigned long")
-    public long serial() { return nserial(address()); }
+    public @NativeType("unsigned long") long serial() { return nserial(address()); }
     /** @return the value of the {@code send_event} field. */
-    @NativeType("Bool")
-    public boolean send_event() { return nsend_event(address()) != 0; }
+    public @NativeType("Bool") boolean send_event() { return nsend_event(address()) != 0; }
     /** @return the value of the {@code display} field. */
-    @NativeType("Display *")
-    public long display() { return ndisplay(address()); }
+    public @NativeType("Display *") long display() { return ndisplay(address()); }
     /** @return the value of the {@code window} field. */
-    @NativeType("Window")
-    public long window() { return nwindow(address()); }
+    public @NativeType("Window") long window() { return nwindow(address()); }
     /** @return the value of the {@code colormap} field. */
-    @NativeType("Colormap")
-    public long colormap() { return ncolormap(address()); }
+    public @NativeType("Colormap") long colormap() { return ncolormap(address()); }
     /** @return the value of the {@code new} field. */
     public int new$() { return nnew$(address()); }
     /** @return the value of the {@code state} field. */
@@ -153,7 +148,6 @@ public class XColormapEvent extends Struct<XColormapEvent> implements NativeReso
         colormap(colormap);
         new$(new$);
         state(state);
-
         return this;
     }
 
@@ -183,7 +177,7 @@ public class XColormapEvent extends Struct<XColormapEvent> implements NativeReso
 
     /** Returns a new {@code XColormapEvent} instance allocated with {@link BufferUtils}. */
     public static XColormapEvent create() {
-        ByteBuffer container = BufferUtils.createByteBuffer(SIZEOF);
+        var container = BufferUtils.createByteBuffer(SIZEOF);
         return new XColormapEvent(memAddress(container), container);
     }
 
@@ -221,7 +215,7 @@ public class XColormapEvent extends Struct<XColormapEvent> implements NativeReso
      * @param capacity the buffer capacity
      */
     public static XColormapEvent.Buffer create(int capacity) {
-        ByteBuffer container = __create(capacity, SIZEOF);
+        var container = __create(capacity, SIZEOF);
         return new Buffer(memAddress(container), container, -1, 0, capacity, capacity);
     }
 
@@ -280,21 +274,21 @@ public class XColormapEvent extends Struct<XColormapEvent> implements NativeReso
 
     // -----------------------------------
 
-    /** Unsafe version of {@link #type}. */
+    /** Unsafe version of {@link #type() type}. */
     public static int ntype(long struct) { return memGetInt(struct + XColormapEvent.TYPE); }
-    /** Unsafe version of {@link #serial}. */
-    public static long nserial(long struct) { return memGetCLong(struct + XColormapEvent.SERIAL); }
-    /** Unsafe version of {@link #send_event}. */
+    /** Unsafe version of {@link #serial() serial}. */
+    public static long nserial(long struct) { return memGetCULong(struct + XColormapEvent.SERIAL); }
+    /** Unsafe version of {@link #send_event() send_event}. */
     public static int nsend_event(long struct) { return memGetInt(struct + XColormapEvent.SEND_EVENT); }
-    /** Unsafe version of {@link #display}. */
+    /** Unsafe version of {@link #display() display}. */
     public static long ndisplay(long struct) { return memGetAddress(struct + XColormapEvent.DISPLAY); }
-    /** Unsafe version of {@link #window}. */
-    public static long nwindow(long struct) { return memGetCLong(struct + XColormapEvent.WINDOW); }
-    /** Unsafe version of {@link #colormap}. */
-    public static long ncolormap(long struct) { return memGetCLong(struct + XColormapEvent.COLORMAP); }
-    /** Unsafe version of {@link #new$}. */
+    /** Unsafe version of {@link #window() window}. */
+    public static long nwindow(long struct) { return memGetCULong(struct + XColormapEvent.WINDOW); }
+    /** Unsafe version of {@link #colormap() colormap}. */
+    public static long ncolormap(long struct) { return memGetCULong(struct + XColormapEvent.COLORMAP); }
+    /** Unsafe version of {@link #new$() new$}. */
     public static int nnew$(long struct) { return memGetInt(struct + XColormapEvent.NEW); }
-    /** Unsafe version of {@link #state}. */
+    /** Unsafe version of {@link #state() state}. */
     public static int nstate(long struct) { return memGetInt(struct + XColormapEvent.STATE); }
 
     /** Unsafe version of {@link #type(int) type}. */
@@ -369,20 +363,15 @@ public class XColormapEvent extends Struct<XColormapEvent> implements NativeReso
         /** @return the value of the {@code type} field. */
         public int type() { return XColormapEvent.ntype(address()); }
         /** @return the value of the {@code serial} field. */
-        @NativeType("unsigned long")
-        public long serial() { return XColormapEvent.nserial(address()); }
+        public @NativeType("unsigned long") long serial() { return XColormapEvent.nserial(address()); }
         /** @return the value of the {@code send_event} field. */
-        @NativeType("Bool")
-        public boolean send_event() { return XColormapEvent.nsend_event(address()) != 0; }
+        public @NativeType("Bool") boolean send_event() { return XColormapEvent.nsend_event(address()) != 0; }
         /** @return the value of the {@code display} field. */
-        @NativeType("Display *")
-        public long display() { return XColormapEvent.ndisplay(address()); }
+        public @NativeType("Display *") long display() { return XColormapEvent.ndisplay(address()); }
         /** @return the value of the {@code window} field. */
-        @NativeType("Window")
-        public long window() { return XColormapEvent.nwindow(address()); }
+        public @NativeType("Window") long window() { return XColormapEvent.nwindow(address()); }
         /** @return the value of the {@code colormap} field. */
-        @NativeType("Colormap")
-        public long colormap() { return XColormapEvent.ncolormap(address()); }
+        public @NativeType("Colormap") long colormap() { return XColormapEvent.ncolormap(address()); }
         /** @return the value of the {@code new} field. */
         public int new$() { return XColormapEvent.nnew$(address()); }
         /** @return the value of the {@code state} field. */

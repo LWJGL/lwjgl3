@@ -13,7 +13,6 @@ import org.lwjgl.*;
 import org.lwjgl.system.*;
 
 import static org.lwjgl.system.MemoryUtil.*;
-import static org.lwjgl.system.MemoryStack.*;
 
 /**
  * <pre><code>
@@ -54,7 +53,7 @@ public class VkSurfaceCapabilitiesKHR extends Struct<VkSurfaceCapabilitiesKHR> i
     static {
         VkExtent2D.createSafe(NULL);
 
-        Layout layout = __struct(
+        var layout = __struct(
             __member(4),
             __member(4),
             __member(VkExtent2D.SIZEOF, VkExtent2D.ALIGNOF),
@@ -98,18 +97,17 @@ public class VkSurfaceCapabilitiesKHR extends Struct<VkSurfaceCapabilitiesKHR> i
      * <p>The created instance holds a strong reference to the container object.</p>
      */
     public VkSurfaceCapabilitiesKHR(ByteBuffer container) {
-        super(memAddress(container), __checkContainer(container, SIZEOF));
+        __checkContainer(container, SIZEOF);
+        super(memAddress(container), container);
     }
 
     @Override
     public int sizeof() { return SIZEOF; }
 
     /** @return the value of the {@code minImageCount} field. */
-    @NativeType("uint32_t")
-    public int minImageCount() { return nminImageCount(address()); }
+    public @NativeType("uint32_t") int minImageCount() { return nminImageCount(address()); }
     /** @return the value of the {@code maxImageCount} field. */
-    @NativeType("uint32_t")
-    public int maxImageCount() { return nmaxImageCount(address()); }
+    public @NativeType("uint32_t") int maxImageCount() { return nmaxImageCount(address()); }
     /** @return a {@link VkExtent2D} view of the {@code currentExtent} field. */
     public VkExtent2D currentExtent() { return ncurrentExtent(address()); }
     /** @return a {@link VkExtent2D} view of the {@code minImageExtent} field. */
@@ -117,20 +115,15 @@ public class VkSurfaceCapabilitiesKHR extends Struct<VkSurfaceCapabilitiesKHR> i
     /** @return a {@link VkExtent2D} view of the {@code maxImageExtent} field. */
     public VkExtent2D maxImageExtent() { return nmaxImageExtent(address()); }
     /** @return the value of the {@code maxImageArrayLayers} field. */
-    @NativeType("uint32_t")
-    public int maxImageArrayLayers() { return nmaxImageArrayLayers(address()); }
+    public @NativeType("uint32_t") int maxImageArrayLayers() { return nmaxImageArrayLayers(address()); }
     /** @return the value of the {@code supportedTransforms} field. */
-    @NativeType("VkSurfaceTransformFlagsKHR")
-    public int supportedTransforms() { return nsupportedTransforms(address()); }
+    public @NativeType("VkSurfaceTransformFlagsKHR") int supportedTransforms() { return nsupportedTransforms(address()); }
     /** @return the value of the {@code currentTransform} field. */
-    @NativeType("VkSurfaceTransformFlagBitsKHR")
-    public int currentTransform() { return ncurrentTransform(address()); }
+    public @NativeType("VkSurfaceTransformFlagBitsKHR") int currentTransform() { return ncurrentTransform(address()); }
     /** @return the value of the {@code supportedCompositeAlpha} field. */
-    @NativeType("VkCompositeAlphaFlagsKHR")
-    public int supportedCompositeAlpha() { return nsupportedCompositeAlpha(address()); }
+    public @NativeType("VkCompositeAlphaFlagsKHR") int supportedCompositeAlpha() { return nsupportedCompositeAlpha(address()); }
     /** @return the value of the {@code supportedUsageFlags} field. */
-    @NativeType("VkImageUsageFlags")
-    public int supportedUsageFlags() { return nsupportedUsageFlags(address()); }
+    public @NativeType("VkImageUsageFlags") int supportedUsageFlags() { return nsupportedUsageFlags(address()); }
 
     // -----------------------------------
 
@@ -146,7 +139,7 @@ public class VkSurfaceCapabilitiesKHR extends Struct<VkSurfaceCapabilitiesKHR> i
 
     /** Returns a new {@code VkSurfaceCapabilitiesKHR} instance allocated with {@link BufferUtils}. */
     public static VkSurfaceCapabilitiesKHR create() {
-        ByteBuffer container = BufferUtils.createByteBuffer(SIZEOF);
+        var container = BufferUtils.createByteBuffer(SIZEOF);
         return new VkSurfaceCapabilitiesKHR(memAddress(container), container);
     }
 
@@ -184,7 +177,7 @@ public class VkSurfaceCapabilitiesKHR extends Struct<VkSurfaceCapabilitiesKHR> i
      * @param capacity the buffer capacity
      */
     public static VkSurfaceCapabilitiesKHR.Buffer create(int capacity) {
-        ByteBuffer container = __create(capacity, SIZEOF);
+        var container = __create(capacity, SIZEOF);
         return new Buffer(memAddress(container), container, -1, 0, capacity, capacity);
     }
 
@@ -243,25 +236,25 @@ public class VkSurfaceCapabilitiesKHR extends Struct<VkSurfaceCapabilitiesKHR> i
 
     // -----------------------------------
 
-    /** Unsafe version of {@link #minImageCount}. */
+    /** Unsafe version of {@link #minImageCount() minImageCount}. */
     public static int nminImageCount(long struct) { return memGetInt(struct + VkSurfaceCapabilitiesKHR.MINIMAGECOUNT); }
-    /** Unsafe version of {@link #maxImageCount}. */
+    /** Unsafe version of {@link #maxImageCount() maxImageCount}. */
     public static int nmaxImageCount(long struct) { return memGetInt(struct + VkSurfaceCapabilitiesKHR.MAXIMAGECOUNT); }
-    /** Unsafe version of {@link #currentExtent}. */
+    /** Unsafe version of {@link #currentExtent() currentExtent}. */
     public static VkExtent2D ncurrentExtent(long struct) { return VkExtent2D.create(struct + VkSurfaceCapabilitiesKHR.CURRENTEXTENT); }
-    /** Unsafe version of {@link #minImageExtent}. */
+    /** Unsafe version of {@link #minImageExtent() minImageExtent}. */
     public static VkExtent2D nminImageExtent(long struct) { return VkExtent2D.create(struct + VkSurfaceCapabilitiesKHR.MINIMAGEEXTENT); }
-    /** Unsafe version of {@link #maxImageExtent}. */
+    /** Unsafe version of {@link #maxImageExtent() maxImageExtent}. */
     public static VkExtent2D nmaxImageExtent(long struct) { return VkExtent2D.create(struct + VkSurfaceCapabilitiesKHR.MAXIMAGEEXTENT); }
-    /** Unsafe version of {@link #maxImageArrayLayers}. */
+    /** Unsafe version of {@link #maxImageArrayLayers() maxImageArrayLayers}. */
     public static int nmaxImageArrayLayers(long struct) { return memGetInt(struct + VkSurfaceCapabilitiesKHR.MAXIMAGEARRAYLAYERS); }
-    /** Unsafe version of {@link #supportedTransforms}. */
+    /** Unsafe version of {@link #supportedTransforms() supportedTransforms}. */
     public static int nsupportedTransforms(long struct) { return memGetInt(struct + VkSurfaceCapabilitiesKHR.SUPPORTEDTRANSFORMS); }
-    /** Unsafe version of {@link #currentTransform}. */
+    /** Unsafe version of {@link #currentTransform() currentTransform}. */
     public static int ncurrentTransform(long struct) { return memGetInt(struct + VkSurfaceCapabilitiesKHR.CURRENTTRANSFORM); }
-    /** Unsafe version of {@link #supportedCompositeAlpha}. */
+    /** Unsafe version of {@link #supportedCompositeAlpha() supportedCompositeAlpha}. */
     public static int nsupportedCompositeAlpha(long struct) { return memGetInt(struct + VkSurfaceCapabilitiesKHR.SUPPORTEDCOMPOSITEALPHA); }
-    /** Unsafe version of {@link #supportedUsageFlags}. */
+    /** Unsafe version of {@link #supportedUsageFlags() supportedUsageFlags}. */
     public static int nsupportedUsageFlags(long struct) { return memGetInt(struct + VkSurfaceCapabilitiesKHR.SUPPORTEDUSAGEFLAGS); }
 
     // -----------------------------------
@@ -308,11 +301,9 @@ public class VkSurfaceCapabilitiesKHR extends Struct<VkSurfaceCapabilitiesKHR> i
         }
 
         /** @return the value of the {@code minImageCount} field. */
-        @NativeType("uint32_t")
-        public int minImageCount() { return VkSurfaceCapabilitiesKHR.nminImageCount(address()); }
+        public @NativeType("uint32_t") int minImageCount() { return VkSurfaceCapabilitiesKHR.nminImageCount(address()); }
         /** @return the value of the {@code maxImageCount} field. */
-        @NativeType("uint32_t")
-        public int maxImageCount() { return VkSurfaceCapabilitiesKHR.nmaxImageCount(address()); }
+        public @NativeType("uint32_t") int maxImageCount() { return VkSurfaceCapabilitiesKHR.nmaxImageCount(address()); }
         /** @return a {@link VkExtent2D} view of the {@code currentExtent} field. */
         public VkExtent2D currentExtent() { return VkSurfaceCapabilitiesKHR.ncurrentExtent(address()); }
         /** @return a {@link VkExtent2D} view of the {@code minImageExtent} field. */
@@ -320,20 +311,15 @@ public class VkSurfaceCapabilitiesKHR extends Struct<VkSurfaceCapabilitiesKHR> i
         /** @return a {@link VkExtent2D} view of the {@code maxImageExtent} field. */
         public VkExtent2D maxImageExtent() { return VkSurfaceCapabilitiesKHR.nmaxImageExtent(address()); }
         /** @return the value of the {@code maxImageArrayLayers} field. */
-        @NativeType("uint32_t")
-        public int maxImageArrayLayers() { return VkSurfaceCapabilitiesKHR.nmaxImageArrayLayers(address()); }
+        public @NativeType("uint32_t") int maxImageArrayLayers() { return VkSurfaceCapabilitiesKHR.nmaxImageArrayLayers(address()); }
         /** @return the value of the {@code supportedTransforms} field. */
-        @NativeType("VkSurfaceTransformFlagsKHR")
-        public int supportedTransforms() { return VkSurfaceCapabilitiesKHR.nsupportedTransforms(address()); }
+        public @NativeType("VkSurfaceTransformFlagsKHR") int supportedTransforms() { return VkSurfaceCapabilitiesKHR.nsupportedTransforms(address()); }
         /** @return the value of the {@code currentTransform} field. */
-        @NativeType("VkSurfaceTransformFlagBitsKHR")
-        public int currentTransform() { return VkSurfaceCapabilitiesKHR.ncurrentTransform(address()); }
+        public @NativeType("VkSurfaceTransformFlagBitsKHR") int currentTransform() { return VkSurfaceCapabilitiesKHR.ncurrentTransform(address()); }
         /** @return the value of the {@code supportedCompositeAlpha} field. */
-        @NativeType("VkCompositeAlphaFlagsKHR")
-        public int supportedCompositeAlpha() { return VkSurfaceCapabilitiesKHR.nsupportedCompositeAlpha(address()); }
+        public @NativeType("VkCompositeAlphaFlagsKHR") int supportedCompositeAlpha() { return VkSurfaceCapabilitiesKHR.nsupportedCompositeAlpha(address()); }
         /** @return the value of the {@code supportedUsageFlags} field. */
-        @NativeType("VkImageUsageFlags")
-        public int supportedUsageFlags() { return VkSurfaceCapabilitiesKHR.nsupportedUsageFlags(address()); }
+        public @NativeType("VkImageUsageFlags") int supportedUsageFlags() { return VkSurfaceCapabilitiesKHR.nsupportedUsageFlags(address()); }
 
     }
 

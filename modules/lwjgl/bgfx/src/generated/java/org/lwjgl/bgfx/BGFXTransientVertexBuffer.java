@@ -14,7 +14,6 @@ import org.lwjgl.system.*;
 
 import static org.lwjgl.system.Checks.*;
 import static org.lwjgl.system.MemoryUtil.*;
-import static org.lwjgl.system.MemoryStack.*;
 
 /**
  * <pre>{@code
@@ -46,7 +45,7 @@ public class BGFXTransientVertexBuffer extends Struct<BGFXTransientVertexBuffer>
         LAYOUTHANDLE;
 
     static {
-        Layout layout = __struct(
+        var layout = __struct(
             __member(POINTER_SIZE),
             __member(4),
             __member(4),
@@ -82,30 +81,25 @@ public class BGFXTransientVertexBuffer extends Struct<BGFXTransientVertexBuffer>
      * <p>The created instance holds a strong reference to the container object.</p>
      */
     public BGFXTransientVertexBuffer(ByteBuffer container) {
-        super(memAddress(container), __checkContainer(container, SIZEOF));
+        __checkContainer(container, SIZEOF);
+        super(memAddress(container), container);
     }
 
     @Override
     public int sizeof() { return SIZEOF; }
 
     /** @return a {@link ByteBuffer} view of the data pointed to by the {@code data} field. */
-    @NativeType("uint8_t *")
-    public ByteBuffer data() { return ndata(address()); }
+    public @NativeType("uint8_t *") ByteBuffer data() { return ndata(address()); }
     /** @return the value of the {@code size} field. */
-    @NativeType("uint32_t")
-    public int size() { return nsize(address()); }
+    public @NativeType("uint32_t") int size() { return nsize(address()); }
     /** @return the value of the {@code startVertex} field. */
-    @NativeType("uint32_t")
-    public int startVertex() { return nstartVertex(address()); }
+    public @NativeType("uint32_t") int startVertex() { return nstartVertex(address()); }
     /** @return the value of the {@code stride} field. */
-    @NativeType("uint16_t")
-    public short stride() { return nstride(address()); }
+    public @NativeType("uint16_t") short stride() { return nstride(address()); }
     /** @return the value of the {@code handle} field. */
-    @NativeType("bgfx_vertex_buffer_handle_t")
-    public short handle() { return nhandle(address()); }
+    public @NativeType("bgfx_vertex_buffer_handle_t") short handle() { return nhandle(address()); }
     /** @return the value of the {@code layoutHandle} field. */
-    @NativeType("bgfx_vertex_layout_handle_t")
-    public short layoutHandle() { return nlayoutHandle(address()); }
+    public @NativeType("bgfx_vertex_layout_handle_t") short layoutHandle() { return nlayoutHandle(address()); }
 
     /** Sets the address of the specified {@link ByteBuffer} to the {@code data} field. */
     public BGFXTransientVertexBuffer data(@NativeType("uint8_t *") ByteBuffer value) { ndata(address(), value); return this; }
@@ -131,7 +125,6 @@ public class BGFXTransientVertexBuffer extends Struct<BGFXTransientVertexBuffer>
         stride(stride);
         handle(handle);
         layoutHandle(layoutHandle);
-
         return this;
     }
 
@@ -161,7 +154,7 @@ public class BGFXTransientVertexBuffer extends Struct<BGFXTransientVertexBuffer>
 
     /** Returns a new {@code BGFXTransientVertexBuffer} instance allocated with {@link BufferUtils}. */
     public static BGFXTransientVertexBuffer create() {
-        ByteBuffer container = BufferUtils.createByteBuffer(SIZEOF);
+        var container = BufferUtils.createByteBuffer(SIZEOF);
         return new BGFXTransientVertexBuffer(memAddress(container), container);
     }
 
@@ -199,7 +192,7 @@ public class BGFXTransientVertexBuffer extends Struct<BGFXTransientVertexBuffer>
      * @param capacity the buffer capacity
      */
     public static BGFXTransientVertexBuffer.Buffer create(int capacity) {
-        ByteBuffer container = __create(capacity, SIZEOF);
+        var container = __create(capacity, SIZEOF);
         return new Buffer(memAddress(container), container, -1, 0, capacity, capacity);
     }
 
@@ -260,19 +253,22 @@ public class BGFXTransientVertexBuffer extends Struct<BGFXTransientVertexBuffer>
 
     /** Unsafe version of {@link #data() data}. */
     public static ByteBuffer ndata(long struct) { return memByteBuffer(memGetAddress(struct + BGFXTransientVertexBuffer.DATA), nsize(struct)); }
-    /** Unsafe version of {@link #size}. */
+    /** Unsafe version of {@link #size() size}. */
     public static int nsize(long struct) { return memGetInt(struct + BGFXTransientVertexBuffer.SIZE); }
-    /** Unsafe version of {@link #startVertex}. */
+    /** Unsafe version of {@link #startVertex() startVertex}. */
     public static int nstartVertex(long struct) { return memGetInt(struct + BGFXTransientVertexBuffer.STARTVERTEX); }
-    /** Unsafe version of {@link #stride}. */
+    /** Unsafe version of {@link #stride() stride}. */
     public static short nstride(long struct) { return memGetShort(struct + BGFXTransientVertexBuffer.STRIDE); }
-    /** Unsafe version of {@link #handle}. */
+    /** Unsafe version of {@link #handle() handle}. */
     public static short nhandle(long struct) { return memGetShort(struct + BGFXTransientVertexBuffer.HANDLE); }
-    /** Unsafe version of {@link #layoutHandle}. */
+    /** Unsafe version of {@link #layoutHandle() layoutHandle}. */
     public static short nlayoutHandle(long struct) { return memGetShort(struct + BGFXTransientVertexBuffer.LAYOUTHANDLE); }
 
     /** Unsafe version of {@link #data(ByteBuffer) data}. */
-    public static void ndata(long struct, ByteBuffer value) { memPutAddress(struct + BGFXTransientVertexBuffer.DATA, memAddress(value)); nsize(struct, value.remaining()); }
+    public static void ndata(long struct, ByteBuffer value) {
+        memPutAddress(struct + BGFXTransientVertexBuffer.DATA, memAddress(value));
+        nsize(struct, value.remaining());
+    }
     /** Sets the specified value to the {@code size} field of the specified {@code struct}. */
     public static void nsize(long struct, int value) { memPutInt(struct + BGFXTransientVertexBuffer.SIZE, value); }
     /** Unsafe version of {@link #startVertex(int) startVertex}. */
@@ -337,23 +333,17 @@ public class BGFXTransientVertexBuffer extends Struct<BGFXTransientVertexBuffer>
         }
 
         /** @return a {@link ByteBuffer} view of the data pointed to by the {@code data} field. */
-        @NativeType("uint8_t *")
-        public ByteBuffer data() { return BGFXTransientVertexBuffer.ndata(address()); }
+        public @NativeType("uint8_t *") ByteBuffer data() { return BGFXTransientVertexBuffer.ndata(address()); }
         /** @return the value of the {@code size} field. */
-        @NativeType("uint32_t")
-        public int size() { return BGFXTransientVertexBuffer.nsize(address()); }
+        public @NativeType("uint32_t") int size() { return BGFXTransientVertexBuffer.nsize(address()); }
         /** @return the value of the {@code startVertex} field. */
-        @NativeType("uint32_t")
-        public int startVertex() { return BGFXTransientVertexBuffer.nstartVertex(address()); }
+        public @NativeType("uint32_t") int startVertex() { return BGFXTransientVertexBuffer.nstartVertex(address()); }
         /** @return the value of the {@code stride} field. */
-        @NativeType("uint16_t")
-        public short stride() { return BGFXTransientVertexBuffer.nstride(address()); }
+        public @NativeType("uint16_t") short stride() { return BGFXTransientVertexBuffer.nstride(address()); }
         /** @return the value of the {@code handle} field. */
-        @NativeType("bgfx_vertex_buffer_handle_t")
-        public short handle() { return BGFXTransientVertexBuffer.nhandle(address()); }
+        public @NativeType("bgfx_vertex_buffer_handle_t") short handle() { return BGFXTransientVertexBuffer.nhandle(address()); }
         /** @return the value of the {@code layoutHandle} field. */
-        @NativeType("bgfx_vertex_layout_handle_t")
-        public short layoutHandle() { return BGFXTransientVertexBuffer.nlayoutHandle(address()); }
+        public @NativeType("bgfx_vertex_layout_handle_t") short layoutHandle() { return BGFXTransientVertexBuffer.nlayoutHandle(address()); }
 
         /** Sets the address of the specified {@link ByteBuffer} to the {@code data} field. */
         public BGFXTransientVertexBuffer.Buffer data(@NativeType("uint8_t *") ByteBuffer value) { BGFXTransientVertexBuffer.ndata(address(), value); return this; }
